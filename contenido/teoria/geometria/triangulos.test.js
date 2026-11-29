@@ -611,3 +611,11 @@ test('cabos: todo código de error de la unidad está en su informe, con la secc
   const faltan = [...codigos].filter(c => !nombra(informe, c) && !nombra(transversal, c)).sort();
   assert.deepEqual(faltan, [], `códigos sin describir en geometria-ideas-erroneas.md: ${faltan.join(', ')}`);
 });
+
+test('«En el mundo» (28 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    assert.equal(i.mundo.pregunta.opciones.filter(o => o.correcta).length, 1, i.id);
+  }
+});

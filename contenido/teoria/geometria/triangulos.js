@@ -524,6 +524,277 @@
     throw new Error('casoMariposa sin caso');
   }
 
+  // ---------- En el mundo (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea, que explica la regla de esa idea. Colores de la unidad: ángulos interiores en carmín (h),
+  // exteriores en turquesa (i); en la idea 4, los dos lados dados en naranja (o) y turquesa (i); en la idea 5, la altura
+  // (la plomada) en naranja. Los SVG son dibujos de prueba, sin escala salvo que lo digan. Datos verificados en la web el
+  // 29 nov; las cuentas se rehacen aquí (MW.*) y no se escriben a mano.
+  // No delatan Predice: nada trae «suman más de 180°» ni «Entre 15 cm y 65 cm», ni 360°, ni 30° (idea 6), ni el lado corto.
+  const mO = t => ({ v: 'c-o', t });
+  const r2 = n => Math.round(n * 100) / 100;
+  const pt = (c, r, a) => [r2(c[0] + r * Math.cos(a * Math.PI / 180)), r2(c[1] - r * Math.sin(a * Math.PI / 180))];
+  // Arco de a1 a a2 (grados, contra el reloj, con y hacia arriba) alrededor de c.
+  const arcoSVG = (c, r, a1, a2, estilo) => { const p = pt(c, r, a1), q = pt(c, r, a2); return `<path d="M${p[0]} ${p[1]} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${q[0]} ${q[1]}" fill="none" ${estilo}/>`; };
+  const dirDe = (p, q) => ((Math.atan2(p[1] - q[1], q[0] - p[0]) * 180 / Math.PI) + 360) % 360; // de p a q, en grados de 0 a 360 (y arriba)
+  const tx = (x, y, t, extra = '') => `<text x="${r2(x)}" y="${r2(y)}" ${extra}>${t}</text>`;
+  const svgDe = (alto, cuerpo) => `<svg viewBox="0 0 330 ${alto}" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">${cuerpo}</svg>`;
+  const ln = (p, q, estilo) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${estilo}/>`;
+  const H = 'style="stroke:var(--c-h)" stroke-width="2.5"', Ii = 'style="stroke:var(--c-i)" stroke-width="2.5"';
+  const tH = 'style="fill:var(--c-h)" font-weight="700"', tI = 'style="fill:var(--c-i)" font-weight="700"', tO = 'style="fill:var(--c-o)" font-weight="700"';
+  const tinta = 'stroke="currentColor" stroke-width="2.5"', gris = 'style="fill:var(--muted)"';
+
+  // Idea 1: la media luna de Aristarco. En la media luna, el ángulo en la Luna es recto; Aristarco midió 87° en la
+  // Tierra (Sobre los tamaños y distancias del Sol y la Luna); hoy se miden unos 89,85°. Sol a unos 389 veces la distancia
+  // a la Luna (149,6 millones de km ÷ 384 400 km); 390 ÷ 19 ≈ 20,5: «veinte veces».
+  const MW = { ari: 87, hoy: 89.85 };
+  MW.sAri = 180 - 90 - MW.ari; MW.sHoy = r2(180 - 90 - MW.hoy);
+  const svgLuna = (() => {
+    const T = [50, 235], L = [50, 70], S = [290, 70];
+    const aT = dirDe(T, S);
+    return svgDe(275, `${ln(T, L, tinta)}${ln(L, S, tinta)}${ln(T, S, tinta)}
+      <path d="M${L[0]} ${L[1] + 16} h16 v-16" fill="none" ${H}/>
+      ${arcoSVG(T, 34, aT, 90, H)}${arcoSVG(S, 46, 180, dirDe(S, T), H)}
+      <circle cx="${T[0]}" cy="${T[1]}" r="9" fill="currentColor" fill-opacity=".55"/>
+      <circle cx="${L[0]}" cy="${L[1]}" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M${L[0]} ${L[1] - 9} A9 9 0 0 1 ${L[0]} ${L[1] + 9} Z" fill="currentColor" fill-opacity=".55"/>
+      <circle cx="${S[0]}" cy="${S[1]}" r="13" fill="currentColor" fill-opacity=".3"/>
+      ${tx(T[0] + 16, T[1] + 6, 'Tierra', 'fill="currentColor"')}${tx(L[0] + 16, L[1] - 10, 'Luna', 'fill="currentColor"')}${tx(S[0] - 6, S[1] - 20, 'Sol', 'fill="currentColor" text-anchor="middle"')}
+      ${tx(T[0] + 10, T[1] - 42, `${MW.ari}°`, tH)}${tx(S[0] - 62, S[1] + 22, `${MW.sAri}°`, tH)}${tx(L[0] + 22, L[1] + 32, '90°', tH)}
+      ${tx(165, 268, 'Media luna, dibujo sin escala', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO1 = {
+    hecho: 'La media luna dice qué tan lejos está el Sol',
+    parrafos: [
+      `Cuando ves la media luna, con justo la mitad de su cara iluminada, la Luna forma un ángulo recto entre la Tierra y el Sol. Hace unos 2300 años, Aristarco de Samos midió el ángulo que hay en la Tierra, entre la Luna y el Sol, y obtuvo ${MW.ari}°.`,
+      ['Los tres ángulos de ese triángulo suman 180°, así que el ángulo en el Sol, m∠S, es lo que queda:',
+        { linea: [dH('m∠S'), ` = 180° − 90° − ${MW.ari}° = `, dH(`${MW.sAri}°`)] },
+        'Con un ángulo tan cerrado en el Sol, Aristarco calculó que el Sol está unas 19 veces más lejos que la Luna.'],
+      `Las medidas de hoy dan en la Tierra un ángulo todavía más cercano a 90°, y el Sol resulta unas 390 veces más lejos que la Luna. La regla no falló: un error de menos de 3° en un ángulo casi recto cambió la distancia unas veinte veces.`,
+    ],
+    figura: { svg: svgLuna,
+      alt: `El triángulo que forman la Tierra, la Luna y el Sol en la media luna, sin escala: 90° en la Luna, ${MW.ari}° en la Tierra y ${MW.sAri}° en el Sol.` },
+    pregunta: {
+      texto: `Las medidas de hoy dan unos ${f(MW.hoy, 2)}° para el ángulo en la Tierra durante la media luna. ¿Cuánto mide el ángulo en el Sol?`,
+      opciones: [
+        { id: 'c', texto: `Unos ${f(MW.sHoy, 2)}°`, correcta: true },
+        { id: 'sin-recto', texto: `Unos ${f(180 - MW.hoy, 2)}°, lo que le falta a ${f(MW.hoy, 2)}° para 180°`, error: 'GE-TRI6',
+          siFuera: 'Restar de 180° está bien, porque los tres ángulos suman eso. Pero en la media luna el ángulo en la Luna mide 90°, y también hay que restarlo.' },
+        { id: 'vuelta', texto: `Unos ${f(360 - 90 - MW.hoy, 2)}°, lo que falta para una vuelta`, error: 'GE-TRI5',
+          siFuera: 'Buscar lo que falta es el camino correcto. Pero los ángulos de un triángulo no completan una vuelta: suman 180°, que es la mitad de una vuelta.' },
+        { id: 'tamano', texto: 'No se puede saber sin las distancias en kilómetros', error: 'GE-ANG1',
+          siFuera: 'Es cierto que los lados de ese triángulo miden cientos de miles de kilómetros o más. Pero los ángulos no dependen del tamaño: la suma de 180° vale igual en una hoja y en el cielo.' },
+      ],
+      porque: `Los tres ángulos suman 180°, así que el ángulo en el Sol mide 180° − 90° − ${f(MW.hoy, 2)}° = ${f(MW.sHoy, 2)}°. Es tan pequeño que el Sol tiene que estar muchísimo más lejos que la Luna.`,
+    },
+    fuente: 'Aristarco, Sobre los tamaños y distancias del Sol y la Luna (87°); ángulo actual de unos 89,85°: Plus Magazine, Universidad de Cambridge.',
+  };
+
+  // Idea 2: la tortuga de Logo y Scratch gira el ángulo exterior (Abelson y diSessa, Turtle Geometry, 1981: con giros de
+  // 60° sale medio hexágono). Sin 360° ni «una vuelta» (la Predice de la idea 2 es la suma de los tres giros).
+  const ROBOT = { a: 35, b: 80 }; ROBOT.giro = ROBOT.a + ROBOT.b; ROBOT.c = 180 - ROBOT.giro;
+  const svgTortuga = (() => {
+    const lado = 74;
+    const camino = (x0, y0, giro, n) => { const ps = [[x0, y0]]; let d = 0; for (let k = 0; k < n; k++) { ps.push(pt(ps[ps.length - 1], lado, d)); d += giro; } return ps; };
+    const h = camino(28, 200, 60, 3), t = camino(185, 200, 120, 3);
+    const poli = ps => `<polyline points="${ps.map(p => p.join(',')).join(' ')}" fill="none" ${tinta} stroke-linejoin="round"/>`;
+    const giroEn = (ps, i, g) => { const p = ps[i], d0 = dirDe(ps[i - 1], p); return `${ln(p, pt(p, 30, d0), 'stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"')}${arcoSVG(p, 20, d0, d0 + g, Ii)}${tx(...pt(p, 34, d0 + g / 2), `${g}°`, `${tI} text-anchor="middle"`)}`; };
+    return svgDe(265, `${poli(h)}${poli(t)}${giroEn(h, 1, 60)}${giroEn(t, 1, 120)}
+      <circle cx="${h[0][0]}" cy="${h[0][1]}" r="5" fill="currentColor"/><circle cx="${t[0][0]}" cy="${t[0][1]}" r="5" fill="currentColor"/>
+      ${tx(78, 30, 'Gira 60°', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(237, 30, 'Gira 120°', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(78, 232, 'queda abierto', `text-anchor="middle" ${gris}`)}${tx(237, 232, 'se cierra', `text-anchor="middle" ${gris}`)}
+      ${tx(165, 258, 'Los dos caminos, con lados iguales', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO2 = {
+    hecho: 'Para cerrar un triángulo, el robot gira el ángulo exterior',
+    parrafos: [
+      'En la programación con tortuga, como en Logo o en Scratch, un robot avanza dibujando una raya y en cada esquina gira un ángulo. Quien quiere un triángulo equilátero suele ordenar giros de 60°, el ángulo de adentro, y el robot dibuja medio hexágono, una figura que se queda abierta.',
+      ['El robot no gira el ángulo de la esquina sino su exterior, porque deja de seguir la prolongación del lado por el que llegó y toma el lado nuevo. Ese exterior mide lo que suman los dos interiores lejanos:',
+        { linea: [dI('giro en C'), ' = ', dH('60°'), ' + ', dH('60°'), ' = ', dI('120°')] },
+        'Con giros de 120° en cada esquina, el robot vuelve a su punto de partida y el triángulo queda cerrado.'],
+    ],
+    figura: { svg: svgTortuga,
+      alt: 'Dos caminos del robot con lados iguales. Con giros de 60° salen tres lados de un hexágono y la figura queda abierta; con giros de 120° sale un triángulo cerrado.' },
+    pregunta: {
+      texto: `Un robot dibuja un triángulo con ángulos de ${ROBOT.a}° en A y ${ROBOT.b}° en B, y lo recorre de A a B, de B a C y de C a A. ¿Cuánto gira en la esquina C?`,
+      opciones: [
+        { id: 'c', texto: `${ROBOT.giro}°`, correcta: true },
+        { id: 'interior', texto: `${ROBOT.c}°, el ángulo de la esquina C`, error: 'GE-EXT4',
+          siFuera: 'Calcular el ángulo en C con la suma de 180° está bien hecho. Pero el robot no gira ese ángulo: gira el exterior, que forma el lado nuevo con la prolongación del lado por el que llegó.' },
+        { id: 'uno', texto: `${180 - ROBOT.a}°, lo que le falta a ${ROBOT.a}° para 180°`, error: 'GE-EXT5',
+          siFuera: 'Buscar un ángulo que complete 180° va bien encaminado. Pero el exterior en C suma los dos interiores lejanos, el de A y el de B, y no se saca de uno solo.' },
+        { id: 'resta', texto: `${ROBOT.b - ROBOT.a}°, la diferencia entre ${ROBOT.b}° y ${ROBOT.a}°`, error: 'GE-EXT6',
+          siFuera: 'Usar los dos ángulos lejanos es lo correcto. Pero el exterior los suma, no los resta: los dos interiores lejanos juntos miden lo mismo que el giro.' },
+      ],
+      porque: `En C el robot gira el ángulo exterior, que mide lo que suman los dos interiores que no están a su lado: ${ROBOT.a}° + ${ROBOT.b}° = ${ROBOT.giro}°.`,
+    },
+    fuente: 'Abelson y diSessa, Turtle Geometry (MIT Press, 1981): con giros de 60° en vez de 120°, la tortuga dibuja medio hexágono.',
+  };
+
+  // Idea 3: doblar el ángulo de la proa (regla de navegación; USNI Proceedings, «Note on navigation», 1907; Paddling
+  // Light). El exterior en Q mide 2α = α + m∠I, así que m∠I = α y el triángulo PQI es isósceles: QI = PQ. Usa la regla
+  // en su sentido inverso (ángulos iguales, lados iguales). Ángulos de la pregunta: 40° y 80° (sin 30° ni 60°).
+  const PROA = { a: 40, km: 3 }; PROA.b = 2 * PROA.a;
+  const svgProa = (() => {
+    const al = 35, P = [40, 225], Q = [190, 225], I = pt(Q, 150, 2 * al);
+    const marca = (p, q) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = dirDe(p, q) + 90; return ln(pt(m, 7, d), pt(m, -7, d), 'stroke="currentColor" stroke-width="2"'); };
+    return svgDe(275, `${ln(P, [310, 225], 'stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"')}${ln(P, Q, tinta)}${ln(P, I, tinta)}${ln(Q, I, tinta)}
+      ${arcoSVG(P, 40, 0, al, H)}${arcoSVG(Q, 28, 0, 2 * al, Ii)}${arcoSVG(I, 30, dirDe(I, P), dirDe(I, Q), H)}
+      ${marca(P, Q)}${marca(Q, I)}
+      <circle cx="${I[0]}" cy="${I[1]}" r="10" fill="currentColor" fill-opacity=".35"/>
+      ${tx(P[0] - 4, P[1] + 22, 'P', 'fill="currentColor" font-weight="700"')}${tx(Q[0] - 4, Q[1] + 22, 'Q', 'fill="currentColor" font-weight="700"')}${tx(I[0] + 14, I[1] + 4, 'I, la isla', 'fill="currentColor" font-weight="700"')}
+      ${tx(P[0] + 46, P[1] - 8, 'α', tH)}${tx(Q[0] + 30, Q[1] - 22, '2α', tI)}${tx(...pt(I, 46, (dirDe(I, P) + dirDe(I, Q)) / 2), 'α', `${tH} text-anchor="middle"`)}
+      ${tx(300, 216, 'rumbo', `text-anchor="end" ${gris}`)}
+      ${tx(165, 266, 'La lancha va de P a Q. Sin escala.', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO3 = {
+    hecho: 'El doble del ángulo en la proa da la distancia',
+    parrafos: [
+      'Los manuales de navegación enseñan a medir la distancia a una isla sin ningún aparato que mida distancias. La lancha sigue un rumbo recto y anota el ángulo entre su rumbo y la isla, y cuando ese ángulo llega al doble, la distancia que avanzó es igual a la que la separa de la isla.',
+      ['Llama P y Q a las dos posiciones de la lancha, I a la isla y α al primer ángulo. En Q el ángulo mide 2α y es exterior al triángulo PQI, así que el ángulo en la isla es lo que le falta a α para llegar a 2α:',
+        { linea: [dH('m∠I'), ' = ', dI('2α'), ' − ', dH('α'), ' = ', dH('α')] }],
+      'Los ángulos en P y en I son iguales, así que también son iguales los lados que tienen enfrente, QI y PQ. La lancha está de la isla a la misma distancia que avanzó, y esa distancia sale de su velocidad y del tiempo que pasó.',
+    ],
+    figura: { svg: svgProa,
+      alt: 'La lancha avanza en línea recta de P a Q y ve la isla I. El ángulo en P es α, el exterior en Q es 2α y el ángulo en la isla es α; los lados PQ y QI llevan la misma marca.' },
+    pregunta: {
+      texto: `Una lancha del Titicaca ve una isla a ${PROA.a}° de su rumbo y, después de avanzar ${PROA.km} km en línea recta, la ve a ${PROA.b}°. ¿A qué distancia está de la isla en ese momento?`,
+      opciones: [
+        { id: 'c', texto: `A ${PROA.km} km, lo mismo que avanzó`, correcta: true },
+        { id: 'doble', texto: `A ${2 * PROA.km} km, porque el ángulo se duplicó`, error: 'GE-ISO-doble',
+          siFuera: 'Es cierto que el ángulo se duplicó. Pero duplicar un ángulo no duplica un lado: lo que hace es dejar dos ángulos iguales en el triángulo, y con ellos, dos lados iguales.' },
+        { id: 'mitad', texto: `A ${f(PROA.km / 2)} km, la mitad de lo que avanzó`, error: 'GE-ISO-mitad',
+          siFuera: `Pensar que la lancha se acercó está bien, porque el ángulo creció. Pero los ángulos en la primera posición y en la isla miden ${PROA.a}° cada uno, y frente a ellos hay lados iguales.` },
+        { id: 'falta', texto: 'No se sabe sin medir el ángulo en la isla', error: 'GE-ISO3',
+          siFuera: `Ese ángulo sí hace falta, es cierto. Pero no hay que medirlo, porque el ángulo de ${PROA.b}° es exterior y mide lo mismo que ${PROA.a}° más el ángulo en la isla.` },
+      ],
+      porque: `El ángulo de ${PROA.b}° es exterior al triángulo, así que el ángulo en la isla mide ${PROA.b}° − ${PROA.a}° = ${PROA.a}°, igual que en la primera posición. Frente a ángulos iguales hay lados iguales: la isla está a ${PROA.km} km.`,
+    },
+    fuente: 'Regla de doblar el ángulo de la proa: U.S. Naval Institute Proceedings, «Note on navigation» (1907); Paddling Light, navegación en kayak.',
+  };
+
+  // Idea 4: la distancia de la Tierra a Venus (NASA, Venus Fact Sheet: de 38,2 a 261 millones de km; diámetro aparente
+  // de 9,7″ a 66,1″, 6,8 veces). Órbitas medias: Venus 108,2 y Tierra 149,6 millones de km (se redondean a 108 y 150);
+  // Marte 227,9 (228). No se usan 15, 25, 40 ni 65 (la lámpara de la Predice).
+  const PLA = { t: 150, v: 108, m: 228 };
+  PLA.vMin = PLA.t - PLA.v; PLA.vMax = PLA.t + PLA.v; PLA.mMin = PLA.m - PLA.t; PLA.mMax = PLA.m + PLA.t;
+  const svgVenus = (() => {
+    const S = [150, 140], k = 0.75, T = pt(S, PLA.t * k, 0), V = pt(S, PLA.v * k, 115);
+    return svgDe(275, `<circle cx="${S[0]}" cy="${S[1]}" r="${PLA.t * k}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <circle cx="${S[0]}" cy="${S[1]}" r="${PLA.v * k}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      ${ln(S, T, 'style="stroke:var(--c-o)" stroke-width="4" stroke-linecap="round"')}${ln(S, V, 'style="stroke:var(--c-i)" stroke-width="4" stroke-linecap="round"')}${ln(T, V, tinta)}
+      <circle cx="${S[0]}" cy="${S[1]}" r="12" fill="currentColor" fill-opacity=".35"/><circle cx="${T[0]}" cy="${T[1]}" r="7" fill="currentColor"/><circle cx="${V[0]}" cy="${V[1]}" r="6" fill="currentColor"/>
+      ${tx(S[0] - 14, S[1] + 28, 'Sol', 'fill="currentColor"')}${tx(T[0] - 22, T[1] + 26, 'Tierra', 'fill="currentColor"')}${tx(V[0] - 52, V[1] - 6, 'Venus', 'fill="currentColor"')}
+      ${tx(S[0] + 54, S[1] + 20, `${PLA.t}`, `${tO} text-anchor="middle"`)}${tx(S[0] - 34, S[1] - 18, `${PLA.v}`, `${tI} text-anchor="middle"`)}
+      ${tx(165, 268, 'Millones de km. Sin escala.', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO4 = {
+    hecho: 'Venus se ve casi siete veces más ancho de cerca',
+    parrafos: [
+      `Venus gira alrededor del Sol a unos ${PLA.v} millones de kilómetros, y la Tierra, a unos ${PLA.t} millones. El Sol, Venus y la Tierra forman casi siempre un triángulo, y sus lados cambian a medida que los dos planetas avanzan por sus órbitas.`,
+      ['Por la desigualdad triangular, la distancia entre la Tierra y Venus queda entre la diferencia y la suma de esas dos distancias, en millones de kilómetros:',
+        { linea: [mO(`${PLA.t}`), ' − ', dI(`${PLA.v}`), ` = ${PLA.vMin}`, '   ·   ', mO(`${PLA.t}`), ' + ', dI(`${PLA.v}`), ` = ${PLA.vMax}`] },
+        'En esos extremos los tres quedan en una recta, sin triángulo. Las medidas reales, 38 y 261 millones, se apartan un poco porque las órbitas no son círculos exactos.'],
+      'Por eso Venus cambia tanto en un telescopio: en su punto más cercano se ve casi siete veces más ancho que en el más lejano. En el más cercano, además, queda entre la Tierra y el Sol, con su cara iluminada hacia el otro lado.',
+    ],
+    figura: { svg: svgVenus,
+      alt: `Las órbitas de Venus y de la Tierra alrededor del Sol, sin escala. El Sol queda a ${PLA.t} millones de km de la Tierra y a ${PLA.v} millones de Venus, y la línea de la Tierra a Venus cierra el triángulo.` },
+    pregunta: {
+      texto: `Marte gira alrededor del Sol a unos ${PLA.m} millones de kilómetros. Si las órbitas fueran círculos, ¿entre qué distancias de la Tierra se movería Marte?`,
+      opciones: [
+        { id: 'c', texto: `Entre ${PLA.mMin} y ${PLA.mMax} millones de km`, correcta: true },
+        { id: 'cero', texto: `Entre 0 y ${PLA.mMax} millones de km`, error: 'GE-DT2',
+          siFuera: `El tope de arriba, la suma, está bien. Pero Marte nunca baja de la diferencia: alineados, con la Tierra entre el Sol y Marte, siguen a ${PLA.mMin} millones de km.` },
+        { id: 'suma', texto: `Siempre a ${PLA.mMax} millones de km`, error: 'GE-DT1',
+          siFuera: 'Sumar las dos distancias da el caso más lejano, con el Sol entre los dos planetas. Pero los planetas se mueven y el triángulo cambia, así que la distancia toma todo un rango.' },
+        { id: 'mayor', texto: `Entre ${PLA.mMin} y ${PLA.m} millones de km`, error: 'GE-DT-mayor',
+          siFuera: 'El límite de abajo, la diferencia, está bien. Pero el lado entre los planetas sí puede ser el más largo del triángulo: con el Sol en medio, llega casi a la suma.' },
+      ],
+      porque: `La distancia entre los planetas es un lado del triángulo que forman con el Sol, así que queda entre ${PLA.m} − ${PLA.t} = ${PLA.mMin} y ${PLA.m} + ${PLA.t} = ${PLA.mMax} millones de km.`,
+    },
+    fuente: 'NASA, Venus Fact Sheet: de 38,2 a 261 millones de km de la Tierra y diámetro aparente de 9,7″ a 66,1″.',
+  };
+
+  // Idea 5: el nivel en A de las zanjas de infiltración (cartilla «Aparato A» de SCIAF: marca del centro y calibración
+  // girando las patas; Forest Trends, CUBHIC 2.0, 2022: zanjas en curvas a nivel). Las patas iguales hacen un isósceles:
+  // la mediana del vértice es la altura, y la plomada (vertical) en el punto medio deja el travesaño horizontal.
+  const svgNivel = (() => {
+    const A = [165, 34], B = [60, 236], C = [270, 236], y = 168;
+    const enPata = (p, q) => [r2(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])), y];
+    const b1 = enPata(A, B), b2 = enPata(A, C), M = [165, y];
+    return svgDe(275, `${ln([20, 236], [310, 236], 'stroke="currentColor" stroke-opacity=".4" stroke-width="2"')}
+      ${ln(A, B, 'stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-opacity=".7"')}${ln(A, C, 'stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-opacity=".7"')}${ln(b1, b2, 'stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-opacity=".7"')}
+      ${ln(A, [165, 200], 'style="stroke:var(--c-o)" stroke-width="2"')}<circle cx="165" cy="205" r="7" style="fill:var(--c-o)"/>
+      ${ln([165, y - 9], [165, y + 9], 'stroke="currentColor" stroke-width="3"')}
+      <path d="M165 ${y + 14} h-10 v-10" fill="none" style="stroke:var(--c-o)" stroke-width="1.8"/>
+      ${tx(165, 229, 'plomada', `${tO} text-anchor="middle"`)}${tx(173, 188, 'centro', 'fill="currentColor"')}
+      ${tx(165, 262, 'Patas iguales. Dibujo de prueba.', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO5 = {
+    hecho: 'Un nivel en A traza zanjas que guardan la lluvia',
+    parrafos: [
+      'En las laderas de la sierra, las zanjas de infiltración siguen una curva a nivel, para que la lluvia se quede y entre en la tierra en vez de correr cuesta abajo. Para trazar esa curva se usa un nivel en A, con dos patas iguales, un travesaño marcado al centro y una plomada que cuelga del vértice.',
+      'Las patas iguales hacen del nivel un triángulo isósceles, y en él la mediana que baja del vértice al centro del travesaño es también su altura. La plomada siempre cuelga vertical, así que, cuando pasa por la marca del centro, el travesaño queda horizontal y las dos patas pisan a la misma altura.',
+    ],
+    figura: { svg: svgNivel,
+      alt: 'Un nivel en A sobre el suelo, con dos patas iguales y un travesaño. La plomada cuelga del vértice y pasa justo por la marca del centro del travesaño.' },
+    pregunta: {
+      texto: 'Al construir un nivel en A, una pata quedó 4 cm más corta que la otra. ¿La marca del centro del travesaño sigue diciendo cuándo está a nivel?',
+      opciones: [
+        { id: 'c', texto: 'No: con patas distintas, la altura no cae en el centro', correcta: true },
+        { id: 'medio', texto: 'Sí: la plomada siempre cae en el centro del travesaño', error: 'GE8',
+          siFuera: 'Es cierto que la plomada sale del vértice, como la mediana. Pero la plomada marca la altura, y la altura y la mediana coinciden solo cuando las dos patas son iguales.' },
+        { id: 'bisectriz', texto: 'Sí: la plomada parte en dos el ángulo de arriba', error: 'GE-LN1',
+          siFuera: 'Ver la plomada como una línea notable que sale del vértice está bien. Pero, como cuelga vertical, es una altura, y la bisectriz coincide con ella solo en el isósceles.' },
+      ],
+      porque: 'La plomada cuelga vertical y marca la altura del triángulo. Con patas distintas, la altura y la mediana son líneas distintas, y a nivel la plomada no pasa por el centro: por eso el nivel se calibra antes de usarlo.',
+    },
+    fuente: 'Nivel en A, marca del centro y calibración: cartilla «Aparato A» de SCIAF; zanjas en curvas a nivel: Forest Trends, CUBHIC 2.0 (2022).',
+  };
+
+  // Idea 6: la escuadra de dos espejos a 45° (Wikipedia, «Optical square»; doble reflexión y sextante: Wikipedia,
+  // «Sextant»). Cada espejo es una bisectriz del ángulo del rayo (comprobado aparte con vectores: con el ángulo A en el
+  // cruce de la línea que llega y la que sale, el espejo en B es la bisectriz exterior y el de C la interior, y forman
+  // m∠A ÷ 2). Sin 30° (la respuesta de la Predice de la idea 6).
+  const ESP = { m: 40 }; ESP.giro = 2 * ESP.m;
+  const svgEspejos = (() => {
+    const A = [70, 225], B = [250, 225], C = [70, 95];
+    const ib = (dirDe(B, A) + dirDe(B, C)) / 2, ic = (dirDe(C, B) + dirDe(C, A)) / 2;
+    const espejo = (p, d, estilo) => ln(pt(p, 26, d), pt(p, -26, d), `${estilo} stroke-width="6" stroke-linecap="round"`);
+    const flecha = (p, d) => `<path d="M${pt(p, 9, d + 150).join(' ')} L${p.join(' ')} L${pt(p, 9, d - 150).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+    return svgDe(280, `${ln([12, 225], B, tinta)}${ln(B, C, tinta)}${ln(C, [70, 22], tinta)}${ln(A, C, 'stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"')}
+      ${flecha([150, 225], 0)}${flecha(pt(B, 110, dirDe(B, C)), dirDe(B, C))}${flecha([70, 40], 90)}
+      ${espejo(B, ib + 90, 'style="stroke:var(--c-i)"')}${espejo(C, ic, 'style="stroke:var(--c-h)"')}
+      <path d="M${A[0]} ${A[1] - 18} h18 v18" fill="none" ${H}/>
+      ${tx(A[0] - 14, A[1] + 22, 'A', 'fill="currentColor" font-weight="700"')}${tx(B[0] + 8, B[1] + 22, 'B', 'fill="currentColor" font-weight="700"')}${tx(C[0] - 22, C[1] + 4, 'C', 'fill="currentColor" font-weight="700"')}
+      ${tx(A[0] + 24, A[1] - 22, '90°', tH)}${tx(B[0] + 26, B[1] - 26, 'espejo', tI)}${tx(C[0] + 32, C[1] - 22, 'espejo', tH)}
+      ${tx(100, 248, 'luz que llega', gris)}${tx(80, 34, 'luz que sale', gris)}
+      ${tx(165, 272, 'El camino de la luz. Sin escala.', `text-anchor="middle" ${gris}`)}`);
+  })();
+  const MUNDO6 = {
+    hecho: 'Dos espejos a 45° muestran siempre un ángulo recto',
+    parrafos: [
+      'Para trazar un lindero o los cimientos de una casa en ángulo recto, los agrimensores usaron mucho tiempo la escuadra de espejos, que lleva dos espejos fijos a 45°. Por su ventana ves de frente una estaca y, encima, el reflejo de otra, y cuando una tapa a la otra, las dos estacas forman 90° desde donde estás.',
+      ['Cada espejo deja el rayo que llega y el que sale con ángulos iguales a sus dos lados, como una bisectriz. En el triángulo que dibuja la luz, un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo A, el que gira la luz:',
+        { linea: [{ frac: [dH('90°'), '2'] }, ' = 45°'] }],
+      'La regla no pregunta cómo se reparten los otros dos ángulos, así que no importa por dónde entra la luz: aunque la mano tiemble, la escuadra marca 90°. Con el mismo principio, el sextante de los marinos tiene un arco de 60° y mide ángulos de hasta 120°.',
+    ],
+    figura: { svg: svgEspejos,
+      alt: 'La luz llega por la recta AB, rebota en un espejo en B, va hasta otro espejo en C y sale siguiendo la recta AC. Las dos rectas forman 90° en A.' },
+    pregunta: {
+      texto: `Un fabricante arma una escuadra con los espejos a ${ESP.m}° en vez de 45°. ¿Qué ángulo mostrará entre las dos estacas que se tapan?`,
+      opciones: [
+        { id: 'c', texto: `${ESP.giro}°`, correcta: true },
+        { id: 'igual', texto: `${ESP.m}°, lo mismo que forman los espejos`, error: 'GE-BIS11',
+          siFuera: 'Es cierto que el ángulo de la escuadra sale de los espejos. Pero los espejos se cruzan con la mitad del ángulo que gira la luz, así que ese ángulo es el doble.' },
+        { id: 'mitad', texto: `${ESP.m / 2}°, la mitad de lo que forman los espejos`, error: 'GE-BIS13',
+          siFuera: 'Ver que aparece una mitad está bien. Pero la mitad es el ángulo entre los espejos, no el que gira la luz: el que se parte en dos es el ángulo entre las estacas.' },
+        { id: 'interior', texto: `${90 + ESP.m / 2}°, que es 90° más la mitad de ${ESP.m}°`, error: 'GE-BIS4',
+          siFuera: 'Esa es la regla de dos bisectrices interiores. Aquí un espejo es interior y el otro exterior, y entonces se cruzan con la mitad del ángulo, sin sumar 90°.' },
+      ],
+      porque: `Un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo que gira la luz. Si esa mitad mide ${ESP.m}°, el ángulo entero mide ${ESP.giro}°.`,
+    },
+    fuente: 'Escuadra de dos espejos a 45°: Wikipedia, «Optical square»; doble reflexión y arco de 60° del sextante: Wikipedia, «Sextant».',
+  };
+
   const suma = {
     id: 'suma-de-angulos',
     titulo: 'Suma de ángulos interiores',
@@ -613,6 +884,7 @@
       // la regla (al lado de la cartulina entera, el rótulo de la esquina del medio se leía como de la base).
       dibujo: { pieza: GO, datos: { objeto: 'cartulina', b: BJ, c: CJ, angulos: AJ(BJ, CJ), paralela: 0 }, estado: {} },
     },
+    mundo: MUNDO1,
     // Así se resuelve: un recto con una diferencia, o un ángulo que es el doble de otro. «Ahora tú» pide otras cosas: el
     // tercer ángulo, la clase, la razón, la x y la mariposa.
     resuelve: {
@@ -1054,6 +1326,7 @@
       // Dibujo propio (docs/teoria.md 4i): la plaza con los tres exteriores y sus letras D, E y F, como en la ecuación.
       dibujo: { pieza: GO, datos: PRED2(true, { exteriores: { A: {}, B: {}, C: {} }, angulos: { A: {}, B: {}, C: {} }, letraE: true, letraF: true }), estado: {} },
     },
+    mundo: MUNDO2,
     // Así se resuelve: un exterior que es el triple de un interior, o dos exteriores que dan el tercer interior. «Ahora
     // tú» pide otras cosas: el exterior directo, con x, un interior desde el exterior, la suma de los tres y la flecha.
     resuelve: {
@@ -1474,6 +1747,7 @@
       voz: 'Lado y ángulo se miran de frente.',
       dibujo: { pieza: GO, datos: TRI(65, 65, { llaves: LL_AB_AC, angulos: { A: {}, B: { marcas: 2 }, C: { marcas: 2 } } }), estado: {} },
     },
+    mundo: MUNDO3,
     // Así se resuelve: el ángulo de la punta que le gana a los de la base por una diferencia, o el exterior de un
     // isósceles. «Ahora tú» pide la base, la punta, el recíproco, el lado mayor y la cadena.
     resuelve: {
@@ -1850,6 +2124,7 @@
       condicion: 'las desigualdades son estrictas. Para tres largos, basta que el mayor sea menor que la suma de los otros dos.',
       voz: 'Los extremos no cuentan: ahí la figura es un segmento.',
     },
+    mundo: MUNDO4,
     // Así se resuelve: ¿forman triángulo tres largos?, o el punto interior. «Ahora tú» pide el conteo, el máximo,
     // el mínimo, el isósceles y la diagonal.
     resuelve: {
@@ -2245,6 +2520,7 @@
       // la mediana y la bisectriz son un solo camino, con las tres marcas, y sus pies se juntan (H = M = F).
       dibujo: { pieza: GO, datos: { objeto: 'caserio', ax: 3, ay: AY5, lineas: LIN5, llaves: [{ de: 'A', a: 'B', marcas: 2 }, { de: 'A', a: 'C', marcas: 2 }] }, estado: {} },
     },
+    mundo: MUNDO5,
     // Así se resuelve: la bisectriz con x y la mediana con x. «Ahora tú» pide reconocer la línea, dónde cae la altura,
     // ∠BAH, ∠AFC y el ángulo entre la altura y la bisectriz.
     resuelve: {
@@ -2674,6 +2950,7 @@
       dibujo: { pieza: GO, datos: { objeto: 'parque', b: 65, c: 55, I: 0, E: 0, Q: 0, mitades: {}, angulos: { A: { color: 'h' } }, libres: [{ en: 'A', dir: 165, dist: 24, texto: 'm∠A = 60°', color: 'h' }, { en: 'E', dir: 20, dist: 40, texto: 'm∠BEC = 30°' }],
         BIC: { texto: '120°' }, BEC: {}, BQC: { texto: '60°' }, pileta: false, alto: 350 }, estado: {} },
     },
+    mundo: MUNDO6,
     // Así se resuelve: el cruce E con x y el cruce I con x, con las tres reglas en los datos. «Ahora tú» pide ∠BIC, ∠BEC,
     // ∠BQC, ∠BIC desde B y C, y el inverso desde I.
     resuelve: {
