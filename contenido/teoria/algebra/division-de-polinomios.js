@@ -137,6 +137,8 @@
   //      (mersenne.org, nota de prensa M136279841). Si 2ⁿ − 1 es primo, n es primo (mersenne.org, «Mersenne math»).
   //      No se usa el 2¹¹ − 1 = 2047 del ejemplo de razonamiento-matematico.razonamiento-inductivo.
   // No se dice «factor» ni «raíz» (no se adelanta Factorización; lo vigila la prueba propia).
+  // Revisión del Escribidor Escribano (29 nov): la fuente decía «de 5 bits» en los avisos, y se lee antes de la
+  // pregunta, que pide justo eso; ahora nombra solo el divisor.
   const MUNDO_ALGORITMO = (() => {
     const bits = 16, corto = 5;
     // Un paquete: los datos en tinta y, al final, el control (el resto) en naranja.
@@ -170,10 +172,13 @@
         ],
         porque: `El resto tiene grado menor que el divisor, así que llega como mucho a x⁴. De x⁴ al término sin x hay ${corto} coeficientes: ${corto} bits.`,
       },
-      fuente: 'Especificación USB 2.0, §8.3.5: CRC de 16 bits (x¹⁶ + x¹⁵ + x² + 1) en los datos y de 5 bits (x⁵ + x² + 1) en los avisos.',
+      fuente: 'Especificación USB 2.0, §8.3.5: CRC de 16 bits (x¹⁶ + x¹⁵ + x² + 1) en los datos y x⁵ + x² + 1 en los paquetes de aviso.',
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): el párrafo 3 decía que cada cifra mal elegida dejaba mal las
+  // siguientes, que es la respuesta de la pregunta; ahora solo dice que el chip elegía mal una cifra, y el alumno deduce el
+  // arrastre con la regla.
   const MUNDO_HORNER = {
     hecho: 'Una casilla mal llenada le costó millones a Intel',
     parrafos: [
@@ -181,7 +186,7 @@
       ['El Pentium divide como en el cuaderno: cada cifra del cociente sale de mirar solo el comienzo de lo que queda y el comienzo del divisor, en una tabla guardada en el chip. ',
         'Después le resta el divisor por esa cifra y sigue con lo que queda, igual que en la regla:',
         { linea: ['lo que queda = lo anterior − ', DV('d'), ' · (', QC('término de q'), ')'] }],
-      'Cinco casillas de esa tabla tenían 0 en vez de 2, y cada cifra mal elegida dejaba mal lo que quedaba para las siguientes. Intel apartó 475 millones de dólares para cambiar los chips.',
+      'Cinco casillas de esa tabla tenían 0 en vez de 2, así que en algunas divisiones el chip elegía mal una cifra del cociente. Intel apartó 475 millones de dólares para cambiar los chips.',
     ],
     pregunta: {
       texto: 'En una división de polinomios, el primer término del cociente sale mal. ¿Qué pasa con los términos que siguen?',
@@ -196,6 +201,9 @@
     fuente: 'Error de división del Pentium: C. Moler, «Pentium Division Bug Revisited» (MathWorks); cargo de 475 millones, Intel, enero de 1995.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): «por eso un tratamiento tarda en hacer efecto» no es cierto en general
+  // (la primera toma ya actúa y hay dosis de carga); ahora dice que tarda en llegar a su nivel estable. Incisos de la
+  // primera oración del párrafo 2 se dejan (el tope de 60 palabras no da para más).
   const MUNDO_RUFFINI = (() => {
     const a = 0.5, tomas = [1, 1, 1, 1], abajo = ruffini(tomas, a);
     const aq = 0.25, dq = 100, preg = ruffini([dq, dq, dq], aq);
@@ -214,7 +222,7 @@
         ['Si la vida media es igual al tiempo entre tomas, antes de cada toma queda la mitad, y la cuenta, en dosis, es la fila de abajo de Ruffini con ', NA('a'), ' = 0,5:',
           { linea: ['en el cuerpo = toma + ', NA('0,5'), ' · anterior'] },
           { linea: [abajo.map(v => f(v, 4)).join('   ')] },
-          'Tras cuatro o cinco vidas medias hay casi dos dosis y la cantidad deja de subir: por eso un tratamiento tarda en hacer efecto.'],
+          'Tras cuatro o cinco vidas medias hay casi dos dosis y la cantidad casi no sube: es el nivel estable, que no llega con la primera toma.'],
       ],
       figura: fig,
       pregunta: {
@@ -231,6 +239,8 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): «Esa ley» no tenía antecedente (el párrafo 1 no nombra ninguna ley);
+  // «kilos» pasa a kilogramos (kg), como pide la casa en ciencias.
   const MUNDO_K = (() => {
     const w = 10, c = 2, techo = w / c, w2 = 12, c2 = 3;
     // La cosecha 10x ÷ (2x + 1) sube y se acerca al techo 5 (línea discontinua violeta) sin pasarlo.
@@ -245,32 +255,34 @@
       <text x="${X0 - 8}" y="${py(techo) + 5}" text-anchor="end" font-size="15" font-weight="800" style="fill:var(--c-f)">${techo}</text>
       <path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/>
       <text x="${X0 + AX}" y="${Y0 + 22}" text-anchor="end" font-size="13" fill="currentColor">plantas por m²</text>
-      <text x="${X0 + 6}" y="${Y0 - AY - 14}" font-size="13" fill="currentColor">kilos por m²</text>
+      <text x="${X0 + 6}" y="${Y0 - AY - 14}" font-size="13" fill="currentColor">kg por m²</text>
       <text x="${X0 + AX}" y="${py(techo) - 8}" text-anchor="end" font-size="12" style="fill:var(--c-f)">techo de la cosecha</text>
     </svg>`;
     return {
       hecho: 'Sembrar más apretado no aumenta la cosecha sin fin',
       parrafos: [
         'En una chacra, cada planta compite con sus vecinas por la luz, el agua y los nutrientes, así que con más plantas cada una crece menos. Los agrónomos midieron que en muchos cultivos la cosecha por metro cuadrado sube con las primeras plantas y después casi no cambia, aunque se siembre más apretado.',
-        [`Esa ley se escribe como una división entre un divisor de la forma cx + b. En un cultivo de ejemplo, con x plantas por metro cuadrado, la cosecha es ${w}x ÷ (`, DV(`${c}x + 1`), ') kilos, y la tabla de Ruffini con x = −1/2 da el cociente falso ', String(w), ', que se divide entre ', NA(String(c)), ':',
+        [`Esa medida se escribe como una división entre un divisor de la forma cx + b. En un cultivo de ejemplo, con x plantas por metro cuadrado, la cosecha es ${w}x ÷ (`, DV(`${c}x + 1`), ') kilogramos, y la tabla de Ruffini con x = −1/2 da el cociente falso ', String(w), ', que se divide entre ', NA(String(c)), ':',
           { linea: [`${w}x = (`, DV(`${c}x + 1`), ') · ', QC(String(techo)), ' + (', RS(`−${techo}`), ')'] }],
-        `Entonces la cosecha es el cociente ${techo} menos ${techo} repartido entre ${c}x + 1, y esa parte se achica cuando x crece: la cosecha se acerca a ${techo} kilos sin pasarlos.`,
+        `Entonces la cosecha es el cociente ${techo} menos ${techo} repartido entre ${c}x + 1, y esa parte se achica cuando x crece: la cosecha se acerca a ${techo} kilogramos sin pasarlos.`,
       ],
-      figura: { svg, alt: `Una curva que sube rápido y después se aplana: la cosecha por metro cuadrado según cuántas plantas hay. Se acerca a una línea discontinua en ${techo} kilos, el techo de la cosecha, sin pasarla.` },
+      figura: { svg, alt: `Una curva que sube rápido y después se aplana: la cosecha por metro cuadrado según cuántas plantas hay. Se acerca a una línea discontinua en ${techo} kg, el techo de la cosecha, sin pasarla.` },
       pregunta: {
-        texto: [`En otro cultivo de ejemplo, la cosecha por metro cuadrado es ${w2}x ÷ (`, DV(`${c2}x + 1`), ') kilos. ¿A qué valor se acerca si se siembra cada vez más apretado?'],
+        texto: [`En otro cultivo de ejemplo, la cosecha por metro cuadrado es ${w2}x ÷ (`, DV(`${c2}x + 1`), ') kg. ¿A qué valor se acerca si se siembra cada vez más apretado?'],
         opciones: [
-          { id: 'c', texto: `${f(w2 / c2)} kilos`, correcta: true },
-          { id: 'falso', texto: `${w2} kilos`, error: 'TAL-K-FALSO', siFuera: `Bien la tabla con x = −1/3, que da ${w2}. Pero ese es el cociente falso: el divisor empieza con ${c2}x, y el cociente es ${w2} entre ${c2}.` },
-          { id: 'por', texto: `${w2 * c2} kilos`, error: 'TAL-K-POR', siFuera: `Bien que el ${c2} del divisor cambia el cociente falso. Pero se divide entre ${c2}, no se multiplica: ${w2} ÷ ${c2}.` },
+          { id: 'c', texto: `${f(w2 / c2)} kg`, correcta: true },
+          { id: 'falso', texto: `${w2} kg`, error: 'TAL-K-FALSO', siFuera: `Bien la tabla con x = −1/3, que da ${w2}. Pero ese es el cociente falso: el divisor empieza con ${c2}x, y el cociente es ${w2} entre ${c2}.` },
+          { id: 'por', texto: `${w2 * c2} kg`, error: 'TAL-K-POR', siFuera: `Bien que el ${c2} del divisor cambia el cociente falso. Pero se divide entre ${c2}, no se multiplica: ${w2} ÷ ${c2}.` },
           { id: 'sube', texto: 'A ninguno: crece sin parar', error: 'TAL-K-SIN-TECHO', siFuera: `Es cierto que con más plantas la cosecha sube. Pero el resto repartido entre ${c2}x + 1 se achica, y la cosecha queda pegada al cociente.` },
         ],
-        porque: `La tabla con x = −1/3 da el cociente falso ${w2}, y el cociente es ${w2} entre ${c2}, que da ${f(w2 / c2)}. El resto entre ${c2}x + 1 se achica, así que la cosecha se acerca a ${f(w2 / c2)} kilos.`,
+        porque: `La tabla con x = −1/3 da el cociente falso ${w2}, y el cociente es ${w2} entre ${c2}, que da ${f(w2 / c2)}. El resto entre ${c2}x + 1 se achica, así que la cosecha se acerca a ${f(w2 / c2)} kg.`,
       },
       fuente: 'Ley del rendimiento recíproco 1/w = ad + b (Holliday, 1960; Bleasdale y Nelder, 1960): la cosecha por área tiene un techo.',
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): «13 en total» parecía la cuenta de fdlibm, que usa solo potencias
+  // impares y hace menos; ahora la comparación es la de un polinomio cualquiera de grado 13.
   const MUNDO_RESTO = (() => {
     const P = [2, 1, 0, -3, 4], a = -1, fila = ruffini(P, a), grado = 13;
     const separadas = grado * (grado + 1) / 2;
@@ -278,9 +290,9 @@
       hecho: 'El celular calcula el seno con una tabla de Ruffini',
       parrafos: [
         `Los celulares y las computadoras no guardan el seno de cada ángulo: lo calculan cada vez con un polinomio que da casi el mismo valor. La biblioteca fdlibm, que trae Android, usa un polinomio de grado ${grado} y lo calcula anidado, como en la tabla de Ruffini, sin hallar cada potencia aparte.`,
-        ['Por la regla, el valor de un polinomio en un número es el resto de dividirlo entre x menos ese número, y la tabla de Ruffini halla ese resto:',
+        ['Por la regla, el valor de un polinomio en un número es el resto de dividirlo entre x menos ese número, que la tabla de Ruffini halla:',
           { linea: ['D(', NA('a'), ') = ', RS('resto'), ' de D(x) ÷ (', DV('x − a'), ')'] },
-          `La tabla pide una multiplicación por casilla, ${grado} en total, mientras que hallar cada potencia por separado pide ${separadas}. Con menos cuentas, el celular responde más rápido y redondea menos veces.`],
+          `Para un polinomio cualquiera de grado ${grado}, la tabla pide ${grado} multiplicaciones, y hallar cada potencia por separado pide ${separadas}. Con menos cuentas, el celular responde más rápido y redondea menos veces.`],
       ],
       pregunta: {
         texto: 'Para hallar P(−1) de P(x) = 2x⁴ + x³ − 3x + 4, la computadora usa la tabla de Ruffini. ¿Qué división hace y qué sale?',
@@ -296,6 +308,8 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): 2¹⁵ − 1 también se divide entre 31 (2⁵ − 1), así que «¿Cuál es?» tenía
+  // dos respuestas; ahora pregunta cuál de las opciones lo divide.
   const MUNDO_NOTABLES = (() => {
     const n = 9, k = 3, x = 2 ** k, N = 2 ** n - 1, q = N / (x - 1);
     const N2 = 2 ** 15 - 1;
@@ -309,7 +323,7 @@
           'Por eso el proyecto descarta sin calcular todos los exponentes que no son primos, y gasta su tiempo solo en los demás.'],
       ],
       pregunta: {
-        texto: `El número 2¹⁵ − 1 vale ${f(N2)}. Como 15 = 3 · 5, se divide exacto entre otro número. ¿Cuál es?`,
+        texto: `El número 2¹⁵ − 1 vale ${f(N2)}. Como 15 = 3 · 5, se divide exacto entre otros números. ¿Cuál de estos lo divide exacto?`,
         opciones: [
           { id: 'c', texto: '7', correcta: true },
           { id: 'tres', texto: '3', error: 'TAL-CN-EXPONENTE', siFuera: `Bien usar que 15 = 3 · 5. Pero el número es 8⁵ − 1, y se divide entre 8 − 1, no entre 3: ${f(N2)} entre 3 no es exacto.` },
