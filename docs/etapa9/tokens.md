@@ -121,3 +121,4 @@ contra los límites semanales de los planes.
 | piloto «En el mundo» (física, química, RM, verbal) | revisión del Escribidor Escribano | 278 960 | 18 min 45 s | 75 herramientas |
 | piloto «En el mundo» (matemáticas, 4 unidades) | revisión del Escribidor Escribano | 264 280 | 24 min 39 s | 53 herramientas |
 | quimica.geometria-molecular | «En el mundo» (4 ideas) | 278 775 | 22 min 9 s | 71 herramientas |
+| quimica.tabla-periodica | «En el mundo» (4 ideas) | 242 523 | 27 min 35 s | 61 herramientas |
