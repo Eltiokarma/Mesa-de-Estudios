@@ -907,35 +907,42 @@
       voz: 'El primero que está en las dos listas.',
       dibujo: { pieza: BO, datos: plancha(12, 18, { hasta: 40 }), estado: {} },
     },
-    // En el mundo (docs/teoria.md, 4k): el turno minero 14 × 7. Su ciclo de 21 días y la semana de 7 coinciden por
-    // primera vez en el MCM (violeta, como el boleto con los dos premios); como 21 ya es múltiplo de 7, cada subida cae el
-    // mismo día de la semana. La pregunta lleva la regla a un ciclo de 30 días, que no es semanas justas. No repite
-    // alarmas, pastillas, camiones, corredores, combis ni losetas de los ejemplos y de la apertura.
+    // En el mundo (docs/teoria.md, 4k): las cigarras periódicas de 13 y de 17 años. Las dos crías salen juntas por
+    // primera vez en el MCM (violeta, como el boleto con los dos premios); como 13 y 17 son primos, el MCM es su
+    // producto, 221, y coinciden muy pocas veces. La pregunta lleva la regla a un ciclo que ya es múltiplo del otro.
+    // No repite alarmas, pastillas, camiones, corredores, combis ni losetas de los ejemplos y de la apertura.
+    // Revisión del Escribidor Escribano (28 nov): reemplaza al turno minero 14 × 7, que repetía el corrimiento de los
+    // días de la semana de la apertura de Divisibilidad (el 28 de julio que cae otro día) y era casi un problema con
+    // contexto (MCM(21, 7) = 21 no pide la regla), y cuya fuente (Sunafil, Res. 123-2022-TFL) y el turno 20 × 10 no se
+    // pudieron confirmar. Datos verificados en la búsqueda (29 nov): en 2024 salieron juntas la cría XIII (17 años) y la
+    // XIX (13 años), algo que no pasaba desde 1803, y la próxima vez será en 2245 (Smithsonian, National Geographic,
+    // Wikipedia «Brood XIX»). Que los ciclos primos protejan de depredadores es una hipótesis, y se dice como tal.
     mundo: (() => {
-      const T = 14, D = 7, ciclo = T + D, S = 7, C2 = 30, m1 = mcm(ciclo, S), m2 = mcm(C2, S);
+      const A = 13, B = 17, m1 = mcm(A, B), antes = 1803, P = 4, C = 16, m2 = mcm(P, C), m3 = mcm(P, B);
       return {
-        hecho: `El turno ${T} × ${D} cae siempre el mismo día`,
+        hecho: `Dos crías de cigarras salieron juntas tras ${m1} años`,
         parrafos: [
-          [`En la minería del Perú es común la jornada atípica de ${T} × ${D}: el trabajador pasa ${T} días en la mina, con turnos de 12 horas, y baja a su casa a descansar ${D} días. `,
-            `Su ciclo dura ${ciclo} días y la semana, ${S}, así que los dos vuelven a empezar juntos por primera vez en su MCM:`,
-            { linea: [`${ciclo} = ${ciclo / S} × ${S}`, SEP, `MCM(${ciclo}, ${S}) = `, ml(String(m1))] }],
-          [`Como ${ciclo} ya es múltiplo de ${S}, cada ciclo dura tres semanas justas, y si el minero sube un lunes, todas sus subidas caen en lunes. `,
-            'Su familia puede saber con meses de anticipación qué semanas lo tendrá en casa, porque el calendario de su turno se repite igual cada tres semanas.'],
+          [`En Estados Unidos hay cigarras que pasan bajo tierra ${A} o ${B} años, según la cría, y salen todas juntas, por miles de millones, cuando se cumple su ciclo. `,
+            `En 2024 salieron a la vez una cría de ${A} años y otra de ${B}, que no coincidían desde ${antes}, porque sus ciclos se juntan por primera vez en su MCM:`,
+            { linea: [`MCM(${A}, ${B}) = ${A} × ${B} = `, ml(String(m1))] },
+            { linea: [`${antes} + ${m1} = ${antes + m1}`] }],
+          [`Como ${A} y ${B} son primos, no comparten ningún factor y su MCM es su producto, así que la próxima salida juntas será en ${antes + 2 * m1}. `,
+            'Algunos biólogos proponen que por eso estos ciclos son primos: un depredador que aparece cada pocos años coincide con ellos muy pocas veces.'],
         ],
         pregunta: {
-          texto: `Si una mina usara un turno de 20 × 10, con un ciclo de ${C2} días, y el minero subiera un lunes, ¿cada cuántos días volvería a subir en lunes?`,
+          texto: `Supón un depredador que abunda cada ${P} años y una cigarra con un ciclo de ${C}. ¿Cada cuántos años coincidirían?`,
           opciones: [
-            { id: 'c', texto: `Cada ${m2} días`, correcta: true },
-            { id: 'ciclo', texto: `Cada ${C2} días, al terminar cada ciclo`, error: 'AT-CICLO',
-              siFuera: `Es cierto que cada ${C2} días empieza un ciclo nuevo. Pero ${C2} días no son semanas justas: el ciclo siguiente empieza ${C2 % S} días más adelante en la semana, en miércoles.` },
-            { id: 'suma', texto: `Cada ${C2 + S} días`, error: 'AT-SUMA',
-              siFuera: `Juntar el ciclo y la semana está bien, pero sumarlos no: ${C2 + S} no es múltiplo de ${C2}, así que ese día no empieza ningún ciclo.` },
-            { id: 'nunca', texto: `Nunca, porque ${C2} no es múltiplo de ${S}`, error: 'AT-NUNCA',
-              siFuera: `Es cierto que ${C2} no es múltiplo de ${S}, así que el ciclo siguiente no empieza en lunes. Pero dos números siempre tienen múltiplos comunes, y el menor de ${C2} y ${S} llega a los ${m2 / C2} ciclos.` },
+            { id: 'c', texto: `Cada ${m2} años`, correcta: true },
+            { id: 'producto', texto: `Cada ${P * C} años`, error: 'AT-PRODUCTO',
+              siFuera: `Es cierto que con ${A} y ${B} el MCM es el producto. Pero ${C} ya es múltiplo de ${P}, así que el primer múltiplo común es el mismo ${C}.` },
+            { id: 'mcd', texto: `Cada ${P} años`, error: 'AT-MCD',
+              siFuera: `Es cierto que ${P} divide a los dos ciclos. Pero ese es su MCD; la coincidencia es un múltiplo de los dos, y ${P} no es múltiplo de ${C}.` },
+            { id: 'suma', texto: `Cada ${P + C} años`, error: 'AT-SUMA',
+              siFuera: `Juntar los dos ciclos está bien, pero no se suman: ${P + C} no es múltiplo de ${C}, así que ese año no sale la cigarra.` },
           ],
-          porque: `${C2} = 2 × 3 × 5 y ${S} es primo, así que el MCM lleva todos esos primos: 2 × 3 × 5 × ${S} = ${m2}. Son ${m2 / C2} ciclos de ${C2} días y ${m2 / S} semanas.`,
+          porque: `Como ${C} = ${P} × ${C / P}, el ${C} ya es múltiplo de ${P} y es el MCM: coincidirían en cada salida. Con ${B}, que es primo, el MCM sería ${P} × ${B} = ${m3} años.`,
         },
-        fuente: 'Régimen minero 14 × 7 con turnos de 12 horas: Perú Gestiona, «Régimen laboral minero en Perú 2026»; Sunafil, Res. 123-2022-TFL.',
+        fuente: 'Crías XIII (17 años) y XIX (13 años) de cigarras periódicas, juntas en 2024 y antes en 1803: Smithsonian y National Geographic (2024).',
       };
     })(),
     // Así se resuelve: el cuadrado más pequeño con losetas. «Ahora tú» pide el primer boleto con los dos premios, la hora
@@ -2112,6 +2119,9 @@
     // 16 días y la pareja Sentinel-2, cada 5; los días con alguna foto se cuentan con inclusión y exclusión, y los días con
     // las dos son los múltiplos del MCM (violeta). Como 16 y 5 son PESI, en cada tramo de 80 días coinciden una sola vez,
     // pasen cuando pasen. No repite rifas, boletos ni premios del juego y de los ejemplos.
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 2 decía que la NASA arma el HLS «por eso», por las nubes
+    // del altiplano; ahora las nubes del altiplano son el ejemplo y el HLS, lo que hace la NASA. Cuentas rehechas:
+    // MCM(16, 5) = 80, 5 + 16 − 1 = 20; con Landsat 8 y 9, MCM(8, 5) = 40, 10 + 16 − 2 = 24.
     mundo: (() => {
       const A = 16, B = 5, L = mcm(A, B), nA = L / A, nB = L / B, nAB = L / L, tot = nA + nB - nAB;
       const A2 = 8, M2 = mcm(A2, B), nA2 = L / A2, nAB2 = L / M2, tot2 = nA2 + nB - nAB2;
@@ -2123,7 +2133,7 @@
             { linea: [`días con foto = ${L} ÷ ${A} + ${L} ÷ ${B} − ${L} ÷ `, ml(String(L))] },
             { linea: [`días con foto = ${nA} + ${nB} − ${nAB} = ${tot}`] }],
           [`El día en que pasan los dos da una sola fecha con foto, y por eso se resta una vez; juntas, las dos misiones dan una foto cada ${L / tot} días en promedio. `,
-            'En la temporada de lluvias del altiplano las nubes tapan muchas fotos, y por eso la NASA junta las de los dos satélites en un producto llamado HLS.'],
+            'Las nubes tapan muchas fotos, como en las lluvias del altiplano, y por eso conviene juntar las dos misiones, como hace la NASA con su producto HLS.'],
         ],
         pregunta: {
           texto: `El Landsat 9 se sumó al Landsat 8, y entre los dos pasan cada ${A2} días. Con Sentinel-2, que pasa cada ${B}, ¿cuántos días de cada ${L} tienen al menos una foto?`,
@@ -2506,6 +2516,13 @@
     // continua 128/31 dice que en 128 años se juntan 31 días, y el juliano, que se quedó con el primer cociente, ponía 32.
     // La pregunta corta la escalera en el tercer cociente: 33/8, el ciclo del calendario iraní. Lo que sobra en naranja y
     // el MCD (675 s) en turquesa. No dice que dos MCD coincidan (es la Predice de esta idea).
+    // Revisión del Escribidor Escribano (28 nov): «el calendario ya iba 10 días adelantado» era al revés: con años de más,
+    // el juliano se atrasa y el equinoccio cae antes en la fecha (11 de marzo en vez del 21 de Nicea, 325); por eso se
+    // saltaron días hacia adelante. Los 10 días se cuentan desde 325, no desde César: (1582 − 325) ÷ 128 ≈ 9,8. El
+    // ciclo de 33 años con 8 bisiestos es una aproximación aritmética del calendario iraní, que hoy se fija por el
+    // equinoccio observado (Heydari-Malayeri, 2004): el porque lo dice con cautela. Las cuentas de Euclides, rehechas:
+    // 86 400 = 4 × 20 925 + 2700; 20 925 = 7 × 2700 + 2025; 2700 = 2025 + 675; 2025 = 3 × 675; [4; 7, 1, 3] = 128/31;
+    // [4; 7, 1] = 33/8; [4; 7] = 29/7.
     mundo: (() => {
       const DIA = 86400, EXTRA = 5 * 3600 + 48 * 60 + 45, qs = [], filas = [];
       let x = DIA, y = EXTRA;
@@ -2522,7 +2539,7 @@
           [`Los cocientes ${qs.slice(0, -1).join(', ')} y ${qs[qs.length - 1]} arman la fracción continua de un día entre el pedazo:`,
             { linea: [{ frac: [fn(DIA), fn(EXTRA)] }, ' = ', ...escalera(qs), ' = ', { frac: [String(num), String(den)] }] },
             `Eso quiere decir que cada ${num} años se juntan ${den} días enteros, y el calendario juliano, que se quedó con el primer cociente, ponía un bisiesto cada ${qs[0]} años: ${num / qs[0]} en ${num} años, uno de más.`],
-          ['Ese día de más se fue sumando, y hacia 1582 el calendario ya iba 10 días adelantado respecto de las estaciones, así que se quitaron 10 días: al jueves 4 de octubre le siguió el viernes 15.'],
+          ['Ese día de más se fue sumando, y hacia 1582 el equinoccio de marzo ya caía el 11, diez días antes que en el año 325. Para devolverlo a su fecha se quitaron 10 días del calendario: al jueves 4 de octubre le siguió el viernes 15.'],
         ],
         pregunta: {
           texto: `Si cortas la escalera después del tercer cociente, el ${qs[2]}, sale una regla más fina que la del juliano. ¿Cuántos bisiestos pide y en cuántos años?`,
@@ -2535,7 +2552,7 @@
             { id: 'primero', texto: `1 bisiesto cada ${qs[0]} años`, error: 'AT-EUC-PRIMERO',
               siFuera: `Es cierto que el primer cociente, ${qs[0]}, da la regla del juliano. Pero los cocientes que siguen la corrigen, y por eso la escalera con tres cocientes da otro número.` },
           ],
-          porque: `Con ${qs.slice(0, 3).join(', ')}, la escalera es ${qs[0]} + 1/(${qs[1]} + 1/${qs[2]}), que vale ${n3}/${d3}: ${d3} bisiestos cada ${n3} años. Es el ciclo de ${n3} años que usa el calendario iraní.`,
+          porque: `Con ${qs.slice(0, 3).join(', ')}, la escalera es ${qs[0]} + 1/(${qs[1]} + 1/${qs[2]}), que vale ${n3}/${d3}: ${d3} bisiestos cada ${n3} años. Es el ciclo de ${n3} años con que se suele calcular el calendario iraní.`,
         },
         fuente: 'Año trópico de 365,24219 días (5 h 48 min 45 s) y reforma de 1582: Britannica, «Calendar»; ciclo iraní de 33 años: Heydari-Malayeri (2004).',
       };
