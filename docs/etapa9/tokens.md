@@ -125,3 +125,4 @@ contra los límites semanales de los planes.
 | quimica.mol-y-composicion | «En el mundo» (6 ideas) | 302 876 | 29 min 27 s | 73 herramientas |
 | quimica.nomenclatura-inorganica | «En el mundo» (6 ideas) | 270 587 | 29 min 29 s | 80 herramientas |
 | quimica.enlace-quimico | «En el mundo» (5 ideas) | 321 163 | 31 min 47 s | 92 herramientas |
+| quimica.materia-y-energia | «En el mundo» (6 ideas) | 332 112 | 32 min | 110 herramientas |
