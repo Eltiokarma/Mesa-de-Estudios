@@ -843,33 +843,37 @@
       condicion: 'la cuenta sale de las filas y columnas de la figura. Un caso más solo la comprueba: si falla, se descarta.',
       voz: 'Primero escribe los casos; después, la regla.',
     },
-    // En el mundo: los puntos de experiencia de Minecraft. Cada nivel cuesta 2 × nivel + 7 (7, 9, 11…) hasta el 16, y
-    // el total para llegar al nivel n es n × (n + 6); para el 16, 352 (Minecraft Wiki, «Experience»; calculadoras que lo
-    // citan). Es la regla de la idea: el paso cambia y cada total se escribe con su lugar. No usa chapitas ni la figura 10
-    // (Predice: 110, que la pregunta evita); la pregunta pide el nivel 12.
+    // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): los puntos de Minecraft se
+    // cambiaron por el árbol de los antepasados, porque el curso tenía demasiados juegos, una regla de diseño de un juego
+    // es floja para el criterio 9 y aritmética (potenciación, idea 5) ya usa los niveles de Pokémon (criterio 10, aviso del
+    // integrador). Datos verificados en la web el 29 nov: sin repetidos, la generación n hacia atrás tiene 2^n lugares;
+    // con 30 generaciones son unos 1070 millones, más que la población del mundo de la Edad Media, y por eso los lugares
+    // se repiten (implexo; Wikipedia, «Pedigree collapse»). La población mundial hacia el año 1200 se estima en unos
+    // 400 millones (estimaciones citadas allí y en otras fuentes; se dice «menos de quinientos millones»). Es la regla de
+    // la idea: el paso cambia (se duplica) y cada caso se escribe con su lugar. Las velitas de la idea 2 (1, 2, 4, 8, 16,
+    // y luego 31) no se nombran. Sin chapitas ni la figura 10 (Predice: 110).
     mundo: {
-      hecho: 'En Minecraft, cada nivel cuesta más puntos que el anterior',
+      hecho: 'Tus antepasados tienen que repetirse',
       parrafos: [
-        'En Minecraft, los puntos de experiencia que juntas te suben de nivel, pero cada nivel pide más que el anterior: del 0 al 1 piden 7 puntos, del 1 al 2 piden 9, y así, dos más cada vez, hasta el nivel 16. Por eso los primeros niveles se suben rápido y los siguientes, cada vez más despacio.',
-        ['Como el paso cambia, sumar 7 + 9 + 11… nivel por nivel es largo. Si n es el nivel, cada total escrito con su lugar deja ver la cuenta:',
-          { linea: [O('1 × 7'), ' = 7   ·   ', O('2 × 8'), ' = 16   ·   ', O('3 × 9'), ' = 27'] },
-          { linea: ['nivel ', N, ':   ', N, ' × (', N, ' + 6)'] },
-          'Con n = 16 salen 16 × 22 = 352 puntos, el total que da la wiki del juego para llegar a ese nivel.'],
+        ['Cada persona tiene 2 padres, 4 abuelos y 8 bisabuelos, y en cada generación hacia atrás el número se duplica, así que el paso no es siempre el mismo. Para contar una generación lejana sin dibujar el árbol, conviene escribir cada caso con su número de lugar:',
+          { linea: ['1.ª: 2   ·   2.ª: 2 × 2 = 4   ·   3.ª: 2 × 2 × 2 = 8'] },
+          { linea: ['generación ', N, ': 2 multiplicado ', N, ' veces'] }],
+        'Treinta generaciones atrás, hace unos ochocientos años, la cuenta da más de mil millones de lugares en tu árbol, y en ese tiempo vivían en el mundo menos de quinientos millones de personas. Por eso muchos lugares del árbol los ocupa la misma persona, que llega hasta ti por varios caminos.',
       ],
       pregunta: {
-        texto: 'Desde el nivel 0, ¿cuántos puntos de experiencia hacen falta para llegar al nivel 12?',
+        texto: 'Contando hacia atrás, ¿cuántos lugares tiene tu árbol en la quinta generación, la de los padres de tus tatarabuelos?',
         opciones: [
-          { id: 'c', texto: '216 puntos', correcta: true },
-          { id: 'lineal', texto: '84 puntos', error: 'RMP86',
-            siFuera: 'Es cierto que el primer nivel cuesta 7 puntos, pero los siguientes cuestan 9, 11, 13…: no se suma siempre lo mismo.' },
-          { id: 'cuadrado', texto: '144 puntos', error: 'RMP166',
-            siFuera: 'Bien que uno de los factores es el nivel, 12. Pero el otro es seis más que el nivel, como en 1 × 7 y 2 × 8: es 12 × 18.' },
-          { id: 'ultimo', texto: '29 puntos', error: 'RMP160',
-            siFuera: 'Es verdad que pasar del 11 al 12 cuesta 29 puntos. Pero la pregunta pide el total desde el nivel 0, con todos los niveles de antes.' },
+          { id: 'c', texto: '32 lugares', correcta: true },
+          { id: 'suma', texto: '10 lugares', error: 'RMP-PASO-FIJO',
+            siFuera: 'Es cierto que cada persona trae 2 padres, pero no se suman 2 cada vez: cada generación duplica a la anterior, porque cada uno de ellos tiene sus propios 2 padres.' },
+          { id: 'cuarta', texto: '16 lugares', error: 'RMP169',
+            siFuera: 'Bien que cada generación se duplica, pero 16 son tus tatarabuelos, la cuarta generación. Sus padres están un lugar más atrás.' },
+          { id: 'cuadrado', texto: '25 lugares', error: 'RMP-CUADRADO',
+            siFuera: 'Escribir el caso con su lugar va bien, pero la cuenta no es el lugar por sí mismo, 5 × 5: es el 2 multiplicado tantas veces como dice el lugar.' },
         ],
-        porque: 'Cada total es el nivel por seis más que el nivel, como 3 × 9 = 27. Para el nivel 12, la cuenta es 12 × 18 = 216 puntos.',
+        porque: 'Cada generación duplica la anterior: 2, 4, 8, 16 y 32. Escrita con su lugar, la quinta es 2 × 2 × 2 × 2 × 2 = 32.',
       },
-      fuente: 'Minecraft Wiki, «Experience»: 2 × nivel + 7 puntos por nivel hasta el 16 y 352 en total para llegar al 16.',
+      fuente: 'Wikipedia, «Pedigree collapse» (implexo): 30 generaciones dan más de mil millones de lugares, más que la población de entonces.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 la figura k de (n + 1) × (n + 1) o (n + 1) × (n + 2) · 1 qué figura tiene T con
@@ -1140,32 +1144,35 @@
       condicion: 'cada fila sigue la misma regla. En una fila par se promedian las dos del medio: (15 + 17) ÷ 2 = 16.',
       voz: 'Cada fila con su número; la de prueba, aparte.',
     },
-    // En el mundo: el cuadro de distancias de los atlas de carreteras se imprime como triángulo, porque la distancia de A a
-    // B es la de B a A (Wikipedia, «Road map»: matriz simétrica, solo un triángulo). La fila de la ciudad n trae n − 1
-    // distancias; el total es filas × promedio, la regla de la idea. 24 departamentos (Lima incluido); Puno tiene 13
-    // provincias (INEI, DGE 2025). No usa latas, impares ni cubos (Predice: 1000). Las cuentas, recalculadas abajo.
+    // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): el cuadro de distancias de los
+    // atlas se cambió por la primera central telefónica, porque el cuadro era flojo para el criterio 9 (un cuadro impreso
+    // no causa nada) y la central es lo que el conteo obligó a inventar. Misma cuenta: el teléfono n necesita n − 1 cables
+    // nuevos y el total es filas × promedio, la regla de la idea. Datos verificados en la web el 29 nov: la primera central
+    // comercial abrió el 28 de enero de 1878 en New Haven con 21 abonados y una centralita de George Coy (Connecticut
+    // History, NPS «Site of the First Telephone Exchange»); los primeros teléfonos se alquilaban en pares unidos entre sí
+    // (Wikipedia, «Telephone exchange»). 21 × 20 ÷ 2 = 210, recalculado. No usa latas, impares ni cubos (Predice: 1000).
     mundo: {
-      hecho: 'Los cuadros de distancias de los mapas son triángulos',
+      hecho: 'Los teléfonos necesitaron una central para no llenarse de cables',
       parrafos: [
-        'Los atlas de carreteras traen un cuadro con la distancia entre cada par de ciudades. No se imprime como un cuadrado completo, porque de Puno a Juliaca hay lo mismo que de Juliaca a Puno: va solo la mitad, un triángulo con una fila por ciudad.',
-        ['En el triángulo, la fila de la ciudad número n trae n − 1 distancias, una por cada ciudad anterior. Para las 24 capitales de departamento del Perú, las 23 filas con números promedian 12 distancias:',
-          { linea: [O('23'), ' × ', I('12'), ' = 276 distancias'] },
-          'El cuadrado completo tendría 576 casillas, más del doble, porque repetiría cada distancia y pondría la de cada ciudad consigo misma.'],
+        'Los primeros teléfonos se alquilaban en pares unidos por un cable, y para hablar con más personas había que tender un cable hasta cada una. Si todos quieren hablar con todos, el teléfono número n necesita un cable nuevo hacia cada uno de los n − 1 anteriores, como las filas de un triángulo.',
+        ['La primera central comercial abrió en 1878 en New Haven, en Estados Unidos, con 21 abonados. Unirlos a todos de dos en dos habría pedido 20 filas que promedian 10,5 cables:',
+          { linea: [O('20'), ' × ', I('10,5'), ' = 210 cables'] },
+          'Con la central, en cambio, cada abonado necesitaba un solo cable hasta ella, y allí se conectaba a mano a quien llamaba con quien recibía la llamada.'],
       ],
       pregunta: {
-        texto: 'Un cuadro de distancias junta las 13 capitales de provincia de Puno. ¿Cuántas distancias trae el triángulo?',
+        texto: 'Una empresa quiere unir con cables directos, de dos en dos, los teléfonos de sus 30 oficinas. ¿Cuántos cables necesita?',
         opciones: [
-          { id: 'c', texto: '78 distancias', correcta: true },
-          { id: 'cuadrado', texto: '169 distancias', error: 'RMP166',
-            siFuera: 'Es cierto que 13 × 13 son 169 casillas, pero ese es el cuadrado completo: repite cada distancia y pone la de cada ciudad consigo misma.' },
-          { id: 'dos', texto: '156 distancias', error: 'RMP167',
-            siFuera: 'Es verdad que cada ciudad tiene 12 distancias a las demás. Pero así cada distancia se cuenta dos veces, una desde cada ciudad, y el triángulo la pone una sola vez.' },
-          { id: 'misma', texto: '91 distancias', error: 'RMP161',
-            siFuera: 'Bien que cada fila trae una distancia más que la anterior. Pero la fila de la ciudad número n trae n − 1, porque la distancia de una ciudad a sí misma no va.' },
+          { id: 'c', texto: '435 cables', correcta: true },
+          { id: 'cuadrado', texto: '900 cables', error: 'RMP166',
+            siFuera: 'Es cierto que 30 × 30 son 900, pero así cada cable se cuenta dos veces, una desde cada punta, y además se une cada teléfono consigo mismo.' },
+          { id: 'dos', texto: '870 cables', error: 'RMP167',
+            siFuera: 'Es verdad que cada teléfono necesita 29 cables hacia los demás. Pero cada cable une a dos teléfonos, y así se cuenta dos veces, una desde cada punta.' },
+          { id: 'misma', texto: '465 cables', error: 'RMP161',
+            siFuera: 'Bien que cada fila trae un cable más que la anterior. Pero el teléfono número n trae n − 1 cables nuevos, porque no se une consigo mismo.' },
         ],
-        porque: 'Las filas de la ciudad 2 a la 13 traen de 1 a 12 distancias. Son 12 filas que promedian 6,5, y 12 × 6,5 = 78.',
+        porque: 'Las filas de los teléfonos 2 al 30 traen de 1 a 29 cables. Son 29 filas que promedian 15, y 29 × 15 = 435.',
       },
-      fuente: 'Wikipedia, «Road map» (el cuadro de distancias es simétrico y se imprime un triángulo); provincias de Puno: INEI.',
+      fuente: 'Connecticut History y NPS: primera central comercial, New Haven, 28 de enero de 1878, 21 abonados; Wikipedia, «Telephone exchange».',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 el último número de la fila k del arreglo de 1, 2, 3… · 1 la suma de una fila lejana
@@ -1753,32 +1760,35 @@
       condicion: 'el ciclo empieza en el lugar 1; si antes hay términos que no se repiten, se descuentan primero.',
       voz: 'No cuentes todo: divide y mira lo que sobra.',
     },
-    // En el mundo: la rotación del vóley (FIVB, Reglas Oficiales de Voleibol, regla 7.6: al recuperar el saque, el equipo
-    // rota un lugar en el sentido del reloj; la de la posición 2 pasa a la 1 y saca). El orden se repite cada 6. No usa
-    // pulseras ni el lugar 50 (Predice: verde). Se evita decir que todas sacan (la líbero cambia eso). Pregunta: empieza
-    // en la 5; tras 16 rotaciones, residuo 4: 4, 3, 2, 1 → posición 1. El error de contar al revés da la 3.
+    // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la rotación del vóley se
+    // cambió por el orden de los días de la semana, porque el curso tenía demasiados juegos y deportes. Datos verificados
+    // en la web el 29 nov: Dion Casio (Historia romana 37.18-19) explica el orden de los días con las horas planetarias:
+    // los siete astros, de más lejano a más cercano (Saturno, Júpiter, Marte, Sol, Venus, Mercurio, Luna), se reparten
+    // en ciclo las 24 horas, y cada día toma el astro de su primera hora (Wikipedia, «Planetary hours»; artículo de
+    // Bultrighini, UCL). Cuentas recalculadas: hora 25 → residuo 4, el Sol; hora 49 → residuo 0, la Luna (el último del
+    // ciclo, como en la regla); hora 73 → residuo 3, Marte. No usa pulseras ni el lugar 50 (Predice: verde).
     mundo: {
-      hecho: 'El orden del vóley se repite cada seis rotaciones',
+      hecho: 'El orden de la semana sale de siete astros',
       parrafos: [
-        'En el vóley, cada equipo tiene seis jugadoras en posiciones numeradas del 1 al 6, y la de la posición 1 es la que saca. Según el reglamento de la FIVB, cada vez que el equipo recupera el saque, todas avanzan un lugar en el sentido del reloj: la de la posición 2 pasa a la 1 y saca.',
-        ['Una jugadora que empieza en la posición 3 pasa por la 2, la 1, la 6, la 5 y la 4, y vuelve a la 3 en la sexta rotación. Tras 20 rotaciones, basta dividir entre 6 y avanzar lo que dice el residuo:',
-          { linea: ['20 = ', I('6'), ' × 3 + ', O('2'), '   →   posición 1'] },
-          'Así, al elegir el orden inicial, el entrenador decide quién sacará en cada rotación.'],
+        'Los astrónomos antiguos conocían siete astros que se mueven en el cielo y los ordenaban del más lejano al más cercano: Saturno, Júpiter, Marte, el Sol, Venus, Mercurio y la Luna. Según el historiador Dion Casio, las horas del día se repartían entre ellos en ese ciclo, y cada día tomaba el nombre del astro de su primera hora.',
+        ['Si la primera hora del sábado es de Saturno, la del domingo es la hora 25, y la del lunes, la hora 49:',
+          { linea: ['25 = ', I('7'), ' × 3 + ', O('4'), '   →   el Sol'] },
+          { linea: ['49 = ', I('7'), ' × 7 + ', O('0'), '   →   la Luna'] },
+          'Por eso al día del Sol le sigue el de la Luna, el lunes, y en inglés el domingo todavía se llama Sunday, que quiere decir «día del Sol».'],
       ],
       pregunta: {
-        texto: 'Una jugadora empieza el set en la posición 5. Después de 16 rotaciones, ¿en qué posición está?',
+        texto: 'Siguiendo el mismo ciclo, la primera hora del martes es la hora 73. ¿Qué astro le da su nombre al martes?',
+        orden: 'fijo',
         opciones: [
-          { id: 'c', texto: 'En la 1, la del saque', correcta: true },
-          { id: 'reves', texto: 'En la 3', error: 'RMP161',
-            siFuera: 'Bien que 16 deja residuo 4 y que cuentas cuatro lugares. Pero las jugadoras avanzan en el sentido del reloj, de la 2 a la 1: desde la 5 van a la 4, la 3, la 2 y la 1.' },
-          { id: 'vuelta', texto: 'En la 5, donde empezó', error: 'RMP171',
-            siFuera: 'Es cierto que vuelve a la 5 cada seis rotaciones. Pero 16 no es múltiplo de 6: después de 12 rotaciones le quedan 4 más.' },
-          { id: 'primera', texto: 'En la 4', error: 'RMP169',
-            siFuera: 'La 4 es donde queda después de la primera rotación. En la rotación 16, el residuo de dividir entre 6 es 4, y toca el cuarto lugar del ciclo.' },
+          { id: 'c', texto: 'Marte', correcta: true },
+          { id: 'desde-cero', texto: 'Júpiter', error: 'RMP169',
+            siFuera: 'Bien que 73 deja residuo 3, pero el residuo 3 es el tercer astro del ciclo, contando a Saturno como el primero: Saturno, Júpiter y Marte.' },
+          { id: 'division', texto: 'El Sol', error: 'RMP171',
+            siFuera: 'Es cierto que manda el ciclo de siete, pero 73 no deja residuo 4: 73 = 7 × 10 + 3, y el residuo 3 toca el tercer astro.' },
         ],
-        porque: 'Desde la 5, la jugadora recorre la 4, la 3, la 2, la 1, la 6 y la 5, un ciclo de seis. Como 16 = 6 × 2 + 4, toca el cuarto lugar: la posición 1.',
+        porque: 'Como 73 = 7 × 10 + 3, después de diez ciclos completos toca el tercer astro: Saturno, Júpiter y Marte. Por eso el martes es el día de Marte.',
       },
-      fuente: 'FIVB, Reglas Oficiales de Voleibol, regla 7.6 (orden de rotación).',
+      fuente: 'Dion Casio, Historia romana 37.18-19 (las horas de los astros y el orden de los días); Wikipedia, «Planetary hours».',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 una pulsera de 6 colores · 1 un número que empieza con una cifra y sigue con un
