@@ -317,17 +317,22 @@
   // Nakatsu (JR West) copió la relación del ave con el agua, no el tema de los trenes. La pregunta pide la misma decisión
   // con otro problema del mismo tren, el ruido del pantógrafo, que se resolvió con la pluma de la lechuza. El cuaderno es
   // un apunte de ejemplo, no un documento de JR West.
+  // Revisión del Escribidor Escribano (29 nov): se queda. No es lenguaje cotidiano, pero es lo que una analogía bien hecha
+  // permite en el mundo (copiar una relación, no un tema), y el tren y el ave se reconocen sin saber de ingeniería. La
+  // nariz nueva bajó el estruendo, no lo borró del todo: «sin estruendo» pasó a «con mucho menos estruendo», y el título,
+  // de «le quitó» a «le bajó». El «martín pescador» no adelanta la Predice de la idea 5 («pescador : pescar»): aquí es el
+  // nombre de un ave y no se dice la relación persona y acción.
   const APUNTE_TREN = papel('cuaderno', 'Apunte de ejemplo', 'El tren y el ave', 'un ingeniero', 'su equipo', [
     'El tren entra muy rápido al túnel y empuja el aire que tiene delante.',
     'El martín pescador entra muy rápido al agua y casi no salpica.']);
   APUNTE_TREN.frase = { etiqueta: 'Oración puente', t: 'Entra muy rápido a un lugar más apretado sin dar un golpe.' };
   const MUNDO_1 = {
-    hecho: 'Un ave le quitó el estruendo al tren bala',
+    hecho: 'Un ave le bajó el estruendo al tren bala',
     parrafos: [
       'En Japón, el tren bala hacía un estruendo cada vez que salía de un túnel, porque al entrar empujaba el aire como un pistón. Eiji Nakatsu, ingeniero de la empresa JR West y observador de aves, no buscó la solución en otros trenes: la buscó en el martín pescador, un ave que se zambulle en el río casi sin salpicar.',
       ['Nakatsu no copió un tema sino una relación, la que une a cada uno con su lugar:',
         { linea: [cubre('martín pescador : agua'), '  ::  ', cubre('tren : túnel')] },
-        'Los dos pasan muy rápido a un lugar más apretado y empujan de golpe lo que tienen delante. Con una nariz larga y afilada como ese pico, el tren de la serie 500 salió de los túneles sin estruendo desde 1997.'],
+        'Los dos pasan muy rápido a un lugar más apretado y empujan de golpe lo que tienen delante. Con una nariz larga y afilada como ese pico, desde 1997 el tren de la serie 500 sale de los túneles con mucho menos estruendo.'],
     ],
     figura: { pieza: 'rv-soporte', datos: APUNTE_TREN, estado: { marcas: { frase: 'i' } } },
     pregunta: {
@@ -1797,6 +1802,9 @@
       respuesta: [buena('E'), ': niñera : niños'] },
   ];
 
+  // Revisión del Escribidor Escribano (29 nov): se queda. Plutón es astronomía, pero lo que cuenta es una consecuencia
+  // del lenguaje: una oración puente muy amplia dejaba pasar dos pares, y la UAI tuvo que agregarle un rasgo, que es la
+  // regla de esta idea. Se parece al «muy amplia» de definiciones (el jugo y el néctar), pero aquí la oración une pares.
   // «En el mundo» de la idea 5 (29 nov): la definición de planeta de la UAI (resoluciones 5A y 6A, 24 de agosto de 2006).
   // Con «gira alrededor del Sol y es redondo», los pares «Tierra : Sol» y «Plutón : Sol» pasaban igual; el rasgo «despejó
   // su órbita» deja pasar solo a los ocho. La pregunta lo aplica a Eris, que la UAI también puso entre los planetas
