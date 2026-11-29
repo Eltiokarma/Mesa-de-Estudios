@@ -187,3 +187,4 @@ contra los límites semanales de los planes.
 | mesa de Gerson (química, física, aritmética) | aplicar decisiones | 305 583 | 22 min | 83 herramientas |
 | razonamiento-verbal.sentido-contextual | «En el mundo» (5 ideas) | 250 483 | 15 min | 59 herramientas |
 | razonamiento-verbal.tema-e-idea-principal | «En el mundo» (4 ideas) | 256 802 | 18 min | 74 herramientas |
+| razonamiento-matematico (revisor: las cinco unidades) | revisión de «En el mundo» | 357 216 | 28 min | 118 herramientas |
