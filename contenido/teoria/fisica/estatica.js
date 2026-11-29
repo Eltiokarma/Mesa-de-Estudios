@@ -352,6 +352,8 @@
     const pColibri = mColibri * G, pDron = mDron * G;
 
     // 2. La hamaca: dos correas iguales inclinadas θ sobre la horizontal; cada una jala P / (2 · sen θ).
+    // Revisión del Escribidor Escribano (28 nov): «se trata como el nudo de la regla» pasa a «es una partícula en
+    // equilibrio»: la regla habla de partículas y el nudo es del juego.
     const jalonHamaca = (Pv, ang) => Pv / (2 * Math.sin(rad(ang)));
     const vecesTenso = jalonHamaca(1, 10);
     const pPersona = 600, tPersona = jalonHamaca(pPersona, 45), tRedondo = Math.round(tPersona / 10) * 10;
@@ -382,6 +384,12 @@
     })();
 
     // 3. Placa de Nazca: unos 6 a 7 cm por año (IGP); en un siglo trabado, la placa avanza unos 6 a 7 m.
+    // Revisión del Escribidor Escribano (28 nov): la pregunta de antes («¿qué pasó con el rozamiento estático?», «creció lo
+    // mismo que el empujón») la respondía el segundo párrafo, que dice eso mismo. Ahora pregunta por el tope, la otra mitad
+    // de la regla: con más normal, el contacto aguanta más (la resistencia por rozamiento crece con la presión normal, ley
+    // de Byerlee, 1978). «Avanza unos 6 a 7 m sin que el contacto se deslice» sonaba a contradicción; ahora dice que el
+    // contacto no deja pasar esos metros y que el sismo los suelta. Verificado: 6 a 7 cm por año y las tres zonas trabadas
+    // (IGP; columna de H. Tavera en El Peruano, 2026); otras notas del IGP dan 7 a 8 cm.
     const cmAnio = [6, 7], mSiglo = cmAnio.map(c => c * 100 / 100);
 
     // 5. Grúa torre Liebherr 340 EC-B 12 (ficha técnica): 12 t hasta 24,4 m y 2,4 t a 78 m.
@@ -442,7 +450,7 @@
         hecho: 'Una hamaca muy tensa puede arrancar sus ganchos',
         parrafos: [
           'En las lanchas que van de Yurimaguas a Iquitos por los ríos Huallaga y Marañón, los pasajeros viajan unos tres días y duermen en hamacas que amarran a las vigas del techo. Las hamacas se cuelgan con las correas inclinadas, dejando que bajen en el medio, y no tensas como una cuerda de tender ropa.',
-          ['La hamaca con la persona se trata como el nudo de la regla: las partes de lado de las dos correas se cancelan, y sus partes hacia arriba suman el peso:',
+          ['La hamaca con la persona es una partícula en equilibrio: las partes de lado de las dos correas se cancelan, y sus partes hacia arriba suman el peso:',
             { linea: ['2 · ', T, ' · sen θ = ', P] },
             `Con las correas a 10° de la horizontal, cada una jalaría unas ${f(vecesTenso, 1)} veces tu peso, y una viga o un gancho débil podría ceder.`],
         ],
@@ -470,20 +478,20 @@
           ['Mientras no se desliza, el contacto se porta como el ropero: el rozamiento estático entre las rocas crece año tras año lo mismo que el empujón, hasta su tope.',
             { linea: [fs, ' ≤ ', sub('μ', 's'), ' · ', N] },
             'Cuando el empujón lo supera, las rocas resbalan, y el rozamiento cinético, que es menor, no alcanza a frenarlas a tiempo: ese resbalón de golpe es el terremoto.'],
-          `Al detenerse, el contacto vuelve a trabarse y el empujón empieza a juntarse otra vez; en un siglo trabado, la placa avanza unos ${mSiglo[0]} a ${mSiglo[1]} m sin que el contacto se deslice.`,
+          `Al detenerse, el contacto vuelve a trabarse y el empujón empieza a juntarse otra vez: en un siglo trabado, la placa de Nazca avanza unos ${mSiglo[0]} a ${mSiglo[1]} m que el contacto no deja pasar, y el siguiente sismo los suelta.`,
         ],
         pregunta: {
-          texto: 'En un tramo trabado, este año la placa empuja un poco más que el año pasado, y el contacto sigue sin deslizarse. ¿Qué pasó con el rozamiento estático entre las rocas?',
+          texto: 'En otro tramo trabado, las rocas de las dos placas se aprietan con más fuerza entre sí, y son igual de ásperas. ¿Qué cambia antes de que el contacto resbale?',
           opciones: [
-            { id: 'c', texto: 'Creció lo mismo que el empujón de la placa', correcta: true },
-            { id: 'aspereza', texto: 'Sigue igual, porque lo fija la aspereza de la roca', error: 'RZ-MUS',
-              siFuera: 'Es cierto que la aspereza de la roca fija algo: el tope, lo más que puede frenar. Pero mientras no se desliza, el rozamiento estático no vale su tope, sino lo justo para igualar el empujón.' },
-            { id: 'cero', texto: 'Es cero, porque las rocas no se deslizan', error: 'RZ-CERO',
-              siFuera: 'Es cierto que las rocas no se deslizan, pero justamente por eso hay rozamiento. Si nada las frenara, el empujón de la placa las haría resbalar en cuanto creciera.' },
-            { id: 'tope', texto: 'Ya llegó a su tope, porque lleva años trabado', error: 'E10',
-              siFuera: 'Si ya estuviera en su tope, el empujón de este año habría hecho resbalar las rocas en un sismo. Que el contacto siga trabado dice que el rozamiento todavía está por debajo de su tope.' },
+            { id: 'c', texto: 'Aguanta un empujón mayor antes de resbalar', correcta: true },
+            { id: 'aspereza', texto: 'Nada, porque el tope lo fija solo la aspereza', error: 'RZ-MUS',
+              siFuera: 'Es cierto que la aspereza fija algo: el coeficiente. Pero el tope del rozamiento estático es ese coeficiente por la normal, y si las rocas se aprietan más, la normal crece y el tope también.' },
+            { id: 'ahora', texto: 'Ya frena más ahora, aunque la placa empuje igual', error: 'E10',
+              siFuera: 'Es cierto que su tope sube con la normal. Pero mientras no se desliza, el rozamiento estático no vale su tope: vale lo justo para igualar el empujón, y si el empujón es el mismo, el rozamiento también.' },
+            { id: 'area', texto: 'Nada, mientras el área de contacto siga igual', error: 'RZ-AREA',
+              siFuera: 'Es cierto que parece que más roca tocándose debería trabar más. Pero el tope del rozamiento no depende del área: es el coeficiente por la normal, y aquí la normal creció.' },
           ],
-          porque: 'Mientras no se desliza, el rozamiento estático iguala al empujón, sea cual sea. Si el empujón crece y el contacto sigue quieto, el rozamiento creció lo mismo, todavía por debajo de su tope.',
+          porque: 'El tope del rozamiento estático es el coeficiente por la normal. Con la misma aspereza y más normal, el tope sube, y la placa tiene que empujar más antes de que el contacto resbale.',
         },
         fuente: 'Convergencia de 6 a 7 cm por año y zonas trabadas frente a Lima, Nasca y Moquegua-Tacna: IGP; sismos por rozamiento: Brace y Byerlee (1966).',
       },
