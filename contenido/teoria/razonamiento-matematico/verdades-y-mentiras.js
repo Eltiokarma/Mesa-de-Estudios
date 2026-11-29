@@ -338,13 +338,17 @@
     // En el mundo (docs/teoria.md, 4k): reCAPTCHA suponía que leías bien y lo comprobaba con la palabra que ya conocía
     // (von Ahn y otros, Science 2008). No usa «Yo digo la verdad» (Predice) ni tarjetas de personas; la pregunta es otra
     // situación: dos lectores pasan la revisión y no coinciden, y pasar la revisión no prueba que los dos leyeron bien.
+    // Revisión del Escribidor Escribano (29 nov): verificado en la web. Los «más de 440 millones de palabras» son del
+    // primer año de funcionamiento (Carnegie Mellon, nota del 14 ago 2008, y el artículo de Science); el texto decía «hasta
+    // 2008» y ahora dice «en su primer año». El año 2007 sale de fuentes secundarias (von Ahn lo creó ese año) y concuerda
+    // con ese primer año; se deja.
     mundo: {
       hecho: 'Copiar dos palabras torcidas ayudó a leer libros antiguos',
       parrafos: [
         'Desde 2007, muchas páginas de internet te pedían copiar dos palabras torcidas antes de dejarte entrar, con un sistema llamado reCAPTCHA. La computadora ya conocía una de las dos, y la otra salía de libros y periódicos antiguos escaneados que los programas de lectura automática no habían logrado descifrar.',
         ['Con la palabra conocida, el sistema revisaba tu respuesta como tú revisas una frase después de suponer una tarjeta:',
           { linea: [O('lees bien'), ': la palabra conocida sale ', I('bien escrita')] },
-          'Si la escribías mal, esa suposición chocaba y tu lectura de la otra palabra se descartaba; si la escribías bien, tu lectura se guardaba. Así se transcribieron más de 440 millones de palabras hasta 2008.'],
+          'Si la escribías mal, esa suposición chocaba y tu lectura de la otra palabra se descartaba; si la escribías bien, tu lectura se guardaba. Así, en su primer año, se descifraron más de 440 millones de palabras.'],
       ],
       pregunta: {
         texto: 'Dos personas escriben bien la palabra conocida, pero cada una lee distinto la palabra desconocida. ¿Qué se puede asegurar?',
@@ -1108,10 +1112,12 @@
     // En el mundo: la clave dicotómica (Lamarck, Flore françoise, 1778) funciona porque cada paso trae dos frases que se
     // contradicen. No usa culpables ni el queque (Predice); la pregunta junta esta idea con la 2: «más de 5 cm» y «menos
     // de 5 cm» no se contradicen, porque fallan juntas con 5 cm justos.
+    // Revisión del Escribidor Escribano (29 nov): verificado en la web. La portada de la Flore françoise dice 1778, pero
+    // la obra salió en 1779 (aprobación de la Academia del 6 feb 1779; BHL e IPNI la fechan en 1779). El texto pasa a 1779.
     mundo: {
       hecho: 'Las claves de plantas preguntan siempre con dos frases opuestas',
       parrafos: [
-        'Para saber qué planta tienes en la mano, los botánicos usan una clave dicotómica, una lista de pasos que en cada uno ofrece dos frases opuestas, como «hojas simples» y «hojas compuestas». Lamarck la usó en 1778 en su Flora francesa para que cualquiera pudiera reconocer plantas, y hoy la traen las guías de árboles, insectos y aves.',
+        'Para saber qué planta tienes en la mano, los botánicos usan una clave dicotómica, una lista de pasos que en cada uno ofrece dos frases opuestas, como «hojas simples» y «hojas compuestas». Lamarck la usó en 1779 en su Flora francesa para que cualquiera pudiera reconocer plantas, y hoy la traen las guías de árboles, insectos y aves.',
         'Cada paso sirve porque sus dos frases se contradicen: tu planta cumple una y falla la otra, así que en cada paso hay un solo camino y nunca dos. Si un paso dijera «hojas rojas» y «hojas amarillas», una planta de hojas verdes fallaría las dos frases y la clave te dejaría sin salida.',
       ],
       pregunta: {
@@ -1125,7 +1131,7 @@
         ],
         porque: 'Dos frases se contradicen si toda hoja cumple justo una de ellas. Una hoja de 5 cm justos no cumple ninguna, así que el paso debería decir «5 cm o menos» en la segunda frase.',
       },
-      fuente: 'Britannica, «Flore française» (Lamarck, 1778): claves dicotómicas con pares de caracteres opuestos.',
+      fuente: 'Britannica, «Flore française» (Lamarck): claves dicotómicas con pares opuestos; BHL e IPNI, publicada en 1779.',
     },
     ejemplos: null,   // EJEMPLOS_CONTRA, abajo
     // Así se resuelve: cinco sospechosos y solo uno miente; se busca el par, se cree a los de fuera y se comprueba. Todo sale
@@ -1266,6 +1272,9 @@
     // En el mundo: en el examen de admisión solo una alternativa es cierta; si dos se contradicen, la correcta está entre
     // ellas (por eso las guías de redacción de exámenes evitan esos pares: Haladyna, Downing y Rodriguez, 2002). No usa
     // mochilas ni la pelota (Predice). Las letras A a D son alternativas, como en los ejemplos tipo examen.
+    // Revisión del Escribidor Escribano (29 nov): verificado en la web. Infobae (15 ago 2025) da para 2026-I 20 puntos por
+    // acierto y −1,125 por error, según el reglamento de San Marcos; Andina repite la misma escala para 2025-II y 2026-II.
+    // No se abrió el reglamento oficial; el dato se deja.
     mundo: {
       hecho: 'En el examen de admisión, solo una alternativa es correcta',
       parrafos: [
@@ -1771,30 +1780,33 @@
       voz: 'Una frase supuesta cierta obliga a la otra.',
       dibujo: { pieza: VZ, datos: Object.assign(podioDe(SOL5[0]), { seguroPodio: true, habla: hablaP(F5, SOL5[0]) }), estado: {} },
     },
-    // En el mundo: con tres distancias a satélites, el receptor GPS queda entre dos puntos y uno solo es cierto; descarta
-    // el que choca (lejos de la Tierra o con una rapidez imposible). Trimble, «GPS Tutorial». No usa el podio (Predice).
+    // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): el GPS se cambió por la sombra
+    // que fecha una foto, porque el GPS ya está en cuatro-operaciones (reinicio de la semana GPS; criterio 10). Datos
+    // verificados en la web el 29 nov: quienes verifican fotos miden las sombras; en la mañana apuntan al oeste, se acortan
+    // hacia el mediodía y en la tarde apuntan al este, y el largo solo da la altura del Sol (Bellingcat, «Using the Sun and
+    // the Shadows for Geolocation», 2020, y «Unsure When a Video or Photo was Taken?», 2021). Que la misma altura se repita
+    // en la mañana y en la tarde es la simetría del camino del Sol. La pregunta pide la cadena al revés (tarde → este) y no
+    // la trae el texto. No usa el podio (Predice).
     mundo: {
-      hecho: 'Con tres satélites, el GPS duda entre dos puntos',
+      hecho: 'La sombra delata si una foto es de la mañana',
       parrafos: [
-        'Para ubicarte, el receptor GPS de tu celular mide a qué distancia está de cada satélite. Con tres de esas distancias, las cuentas dejan dos puntos posibles, y el celular está en uno solo; un cuarto satélite hace falta para corregir el reloj.',
-        ['Son dos frases, «está en el punto 1» y «está en el punto 2», y una sola es cierta:',
-          { linea: [O('supón cierto el punto 1'), ': ', I('el punto 2 es falso')] },
-          'Casi siempre, uno de los dos puntos queda lejos de la Tierra, en el espacio, y eso choca con lo que se sabe; el receptor lo descarta y se queda con el otro.'],
+        'Para comprobar cuándo se tomó una foto que circula por internet, los periodistas que verifican noticias miden la sombra de un poste o de una persona. El largo de la sombra dice qué tan alto estaba el Sol, pero el Sol pasa por esa misma altura dos veces al día, una vez en la mañana y otra en la tarde.',
+        ['Son dos frases, «es de la mañana» y «es de la tarde», y una sola es cierta:',
+          { linea: [O('supón que es de la mañana'), ': ', I('es falso que sea de la tarde')] },
+          'En la mañana el Sol está hacia el este y las sombras apuntan al oeste. Si la sombra de la foto apunta al este, esa suposición choca con lo que se ve, y la foto es de la tarde.'],
       ],
       pregunta: {
-        texto: 'Un receptor quieto sobre una mesa en Puno obtiene dos puntos posibles. Si estuviera en el segundo, se movería a 5000 km/h. ¿Dónde está?',
+        texto: 'En un video, la sombra de un poste apunta al oeste. Quien lo comparte dice: «Lo grabé a las 4 de la tarde». ¿Qué puedes asegurar?',
         opciones: [
-          { id: 'c', texto: 'En el primero, porque el segundo choca con lo que se sabe', correcta: true },
-          { id: 'dos', texto: 'En los dos: las medidas dan ambos puntos', error: 'RMP150',
-            siFuera: 'Es cierto que las medidas dejan los dos puntos. Pero el receptor está en un solo lugar: de las dos frases, una es cierta y la otra, falsa.' },
-          { id: 'ninguno', texto: 'En ninguno: si un punto falla, falla la medida', error: 'RMP150',
-            siFuera: 'Es verdad que el segundo punto choca con lo que se sabe. Pero eso solo lo descarta a él: si una de las dos frases es falsa, la otra es la cierta.' },
-          { id: 'nada', texto: 'No se sabe sin otra medida', error: 'RMP78',
-            siFuera: 'Para esto no hace falta otra medida: una de las dos frases es cierta, y la del segundo punto choca con un receptor quieto. Queda el primero.' },
+          { id: 'c', texto: 'Que esa hora es falsa: el video es de la mañana', correcta: true },
+          { id: 'largo', texto: 'Nada: el Sol pasa dos veces por la misma altura', error: 'RMP78',
+            siFuera: 'Es cierto que el largo de la sombra no decide entre la mañana y la tarde. Pero la sombra también tiene un lado, y ese lado sí decide cuál de las dos frases es la cierta.' },
+          { id: 'cree', texto: 'Que es de la tarde, porque lo dice quien lo grabó', error: 'RMP150',
+            siFuera: 'Es verdad que quien lo grabó sabe la hora, pero su frase se comprueba como cualquier otra: si fuera de la tarde, la sombra apuntaría al este, y apunta al oeste.' },
         ],
-        porque: 'Una sola de las dos frases es cierta. Si fuera cierto el segundo punto, un receptor quieto se movería a 5000 km/h: eso choca, así que la cierta es la del primero.',
+        porque: 'Supón que es de la tarde: el Sol estaría hacia el oeste y la sombra apuntaría al este. Eso choca con la sombra del video, así que la cierta es la otra frase, la de la mañana.',
       },
-      fuente: 'Trimble, «GPS Tutorial» (tres distancias dejan dos puntos y uno se descarta); Penn State, «Satellite Ranging».',
+      fuente: 'Bellingcat, «Using the Sun and the Shadows for Geolocation» (2020): las sombras apuntan al oeste en la mañana y al este en la tarde.',
     },
     ejemplos: null,   // EJEMPLOS_VYM, abajo
     resuelve: {
