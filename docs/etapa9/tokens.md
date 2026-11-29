@@ -160,3 +160,4 @@ contra los límites semanales de los planes.
 | algebra.ecuaciones-polinomiales | «En el mundo» (6 ideas) | 272 165 | 29 min | 62 herramientas |
 | aritmetica (revisor B: primos, potenciación, racionales) | revisión de «En el mundo» | 286 825 | 25 min | 65 herramientas |
 | geometria.segmentos-y-angulos | «En el mundo» (6 ideas) | 308 064 | 26 min | 79 herramientas |
+| algebra (revisor B: division, polinomios, ecuaciones) | revisión de «En el mundo» | 266 231 | 19 min | 60 herramientas |
