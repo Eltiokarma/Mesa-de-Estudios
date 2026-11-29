@@ -330,7 +330,7 @@
 
   // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
   // Contextos distintos entre sí y de la apertura (la bolsa del mercado entre dos personas): los sismos y las
-  // estaciones del IGP (1), el viento de costado en la pista de Juliaca (2), las retenidas de los postes de luz (3) y un
+  // estaciones del IGP (1), el acelerómetro del celular (2; antes, el viento de costado en la pista de Juliaca), las retenidas de los postes de luz (3) y un
   // panel solar en Juliaca en junio y en diciembre (4). Las cuentas las hace el código; los datos van con su fuente.
   // Colores: los de la tabla de la cabecera (el viento, el primer cable y la luz en naranja; el segundo cable y el panel
   // en turquesa; la resultante y el rumbo del sismo en violeta; los ángulos en carmín; la distancia en tinta).
@@ -361,24 +361,32 @@
       <text x="${EPI[0]}" y="${EPI[1] + 30}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--c-f);stroke:var(--card)" stroke-width="5" paint-order="stroke">epicentro</text>
     </svg>`;
 
-    // 2. Pista 12/30 de Juliaca; viento de costado probado en el A320: 38 nudos (1 nudo = 1,852 km/h).
-    const kmhA320 = 38 * 1.852;
-    const vientoA = 40, angA = 10, vientoB = 25, angB = 80;
-    const costA = vientoA * senG(angA), costB = vientoB * senG(angB);
-    const Vv = { v: 'c-o', t: 'v', m: 'primero' };
-    const O = [92, 176], LV = 210, AV = 35, TIP = [O[0] + LV * cosG(AV), O[1] - LV * senG(AV)];
-    const svgViento = `<svg viewBox="0 0 440 260" width="440" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="24" y="190" width="392" height="40" rx="4" style="fill:var(--line)"/>
-      <line x1="40" y1="210" x2="400" y2="210" style="stroke:var(--card)" stroke-width="3" stroke-dasharray="18 14"/>
-      <text x="400" y="252" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--muted)">la pista</text>
-      <line x1="${O[0]}" y1="${O[1]}" x2="${r1(TIP[0])}" y2="${O[1]}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
-      <line x1="${r1(TIP[0])}" y1="${O[1]}" x2="${r1(TIP[0])}" y2="${r1(TIP[1])}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
-      ${punta(O[0], O[1], TIP[0], TIP[1], 'var(--c-o)')}
-      ${arco(O[0], O[1], 46, 0, AV)}
-      <text x="${O[0] + 54}" y="${O[1] - 9}" font-size="19" font-weight="800" style="fill:var(--c-h)">θ</text>
-      <text x="${r1(TIP[0] - 70)}" y="${r1(TIP[1] - 4)}" text-anchor="end" font-size="18" font-weight="800" style="fill:var(--c-o)">viento v</text>
-      <text x="${r1((O[0] + TIP[0]) / 2 + 50)}" y="${O[1] - 8}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o)">a lo largo</text>
-      <text x="${r1(TIP[0] + 10)}" y="${r1((O[1] + TIP[1]) / 2 + 6)}" font-size="16" font-weight="800" style="fill:var(--c-o)">de costado</text>
+    // 2. El acelerómetro del celular mide la gravedad a lo largo de los ejes del aparato (Android Developers, «Sensor
+    // coordinate system» y «Motion sensors»: x a lo ancho, y a lo largo; parado, y marca unos 9,8 m/s²). θ se mide desde
+    // el lado largo, así que ese lado lleva el coseno (la condición de la regla lo avisa). Revisión del Escribidor
+    // Escribano (28 nov): reemplaza al viento de costado en la pista de Juliaca, porque ese aeropuerto ya sale en MRUV
+    // (idea 2, el largo de la pista) y los 38 nudos del A320 solo estaban citados en un foro. Que la pantalla gire
+    // «a grandes rasgos» cuando la componente del lado corto pasa a ser la mayor es una simplificación: el sistema usa
+    // umbrales con margen, por eso el texto lo dice con cautela y la pregunta usa 65°, lejos de los 45°.
+    const gCel = 9.8, angCel = 65;
+    const gLargo = gCel * cosG(angCel), gCorto = gCel * senG(angCel);
+    const Gg = { v: 'c-o', t: 'g', m: 'primero' };
+    const CC = [220, 120], AT = 35, LG = 120, LL = 210, WW = 112;
+    const uL = [-senG(AT), cosG(AT)], uC = [cosG(AT), senG(AT)];      // lado largo y lado corto, en la pantalla (y hacia abajo)
+    const PL = [CC[0] + LG * cosG(AT) * uL[0], CC[1] + LG * cosG(AT) * uL[1]], TG = [CC[0], CC[1] + LG];
+    const svgCelular = `<svg viewBox="0 0 440 290" width="440" height="290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="rotate(${AT} ${CC[0]} ${CC[1]})">
+        <rect x="${CC[0] - WW / 2}" y="${CC[1] - LL / 2}" width="${WW}" height="${LL}" rx="16" style="fill:var(--card)" stroke="currentColor" stroke-width="3.5"/>
+        <rect x="${CC[0] - WW / 2 + 9}" y="${CC[1] - LL / 2 + 20}" width="${WW - 18}" height="${LL - 40}" rx="5" style="fill:var(--line)"/>
+      </g>
+      <line x1="${CC[0]}" y1="${CC[1]}" x2="${r1(PL[0])}" y2="${r1(PL[1])}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
+      <line x1="${r1(PL[0])}" y1="${r1(PL[1])}" x2="${TG[0]}" y2="${TG[1]}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
+      ${punta(CC[0], CC[1], TG[0], TG[1], 'var(--c-o)')}
+      ${arco(CC[0], CC[1], 44, -90 - AT, -90)}
+      <text x="${CC[0] - 14}" y="${CC[1] + 64}" text-anchor="end" font-size="19" font-weight="800" style="fill:var(--c-h);stroke:var(--card)" stroke-width="5" paint-order="stroke">θ</text>
+      <text x="${TG[0] + 12}" y="${TG[1] - 30}" font-size="19" font-weight="800" font-style="italic" style="fill:var(--c-o);stroke:var(--card)" stroke-width="5" paint-order="stroke">g</text>
+      <text x="${r1(PL[0] - 12)}" y="${r1(PL[1] + 30)}" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--c-o);stroke:var(--card)" stroke-width="5" paint-order="stroke">lado largo</text>
+      <text x="${r1((PL[0] + TG[0]) / 2 + 10)}" y="${TG[1] + 32}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o);stroke:var(--card)" stroke-width="5" paint-order="stroke">lado corto</text>
     </svg>`;
 
     // 3. Retenidas: en un poste donde la línea dobla, los dos cables jalan con un ángulo θ entre ellos y su resultante
@@ -463,27 +471,30 @@
       },
 
       componentes: {
-        hecho: 'Al avión que aterriza le estorba el viento de costado',
+        // Revisión del Escribidor Escribano (28 nov): hecho nuevo (el celular que gira la pantalla) en lugar del viento
+        // de costado en la pista de Juliaca, que repetía el aeropuerto de MRUV idea 2.
+        hecho: 'Tu celular gira la pantalla porque mide la gravedad',
         parrafos: [
-          'La pista del aeropuerto de Juliaca se llama 12/30 porque apunta a los rumbos de 120° y 300°, contados desde el norte magnético y sin el último cero. El viento casi nunca sopla a lo largo de ella, y lo que decide si un avión puede aterrizar no es todo el viento, sino la parte de costado.',
-          ['Por eso los pilotos parten el viento en dos componentes, como cualquier vector, con la pista como eje x y con θ, el ángulo entre el viento y la pista:',
-            { linea: [sub(Vv, 'pista'), ' = ', Vv, ' cos ', th] },
-            { linea: [sub(Vv, 'costado'), ' = ', Vv, ' sen ', th] }],
-          [`La parte a lo largo de la pista no saca al avión de su línea, pero la de costado lo empuja hacia un lado. Para el Airbus A320, el fabricante informa aterrizajes probados con unos 38 nudos de viento de costado, unos ${f(kmhA320, 0)} km/h, ráfagas incluidas.`],
+          'Cuando pones el celular de costado para ver un video, la pantalla gira sola y se pone horizontal. Lo logra con un acelerómetro, un sensor que lleva adentro y que mide la gravedad a lo largo de los ejes del aparato: uno sigue el lado largo y otro, el lado corto.',
+          ['La gravedad siempre apunta hacia abajo, pero el sensor solo mide sus componentes, como las de cualquier vector, con θ, el ángulo entre la gravedad y el lado largo:',
+            { linea: [sub(Gg, 'largo'), ' = ', Gg, ' cos ', th] },
+            { linea: [sub(Gg, 'corto'), ' = ', Gg, ' sen ', th] },
+            'Como aquí θ se mide desde el lado largo, el coseno va con ese lado y el seno, con el corto.'],
+          'Con el celular parado, θ vale 0° y toda la gravedad cae sobre el lado largo. Al inclinarlo, esa parte se achica y crece la del lado corto; a grandes rasgos, cuando la del lado corto pasa a ser la mayor, el sistema gira la pantalla.',
         ],
-        figura: { svg: svgViento, alt: 'Una pista vista desde arriba y una flecha naranja de viento que forma un ángulo θ con ella. La flecha se parte en dos líneas punteadas: una a lo largo de la pista y otra de costado.' },
+        figura: { svg: svgCelular, alt: 'Un celular inclinado y una flecha naranja de la gravedad que apunta hacia abajo y forma un ángulo θ con el lado largo. La flecha se parte en dos líneas punteadas: una a lo largo del lado largo y otra a lo largo del lado corto.' },
         pregunta: {
-          texto: `Sobre la pista de Juliaca soplan, en dos días distintos, un viento de ${vientoA} km/h que forma ${angA}° con la pista y otro de ${vientoB} km/h que forma ${angB}°. ¿Cuál empuja más al avión de costado?`,
+          texto: `Inclinas el celular ${angCel}° desde la posición parada, sin acostarlo sobre la mesa. ¿Qué lado del celular recibe la parte más grande de la gravedad?`,
           opciones: [
-            { id: 'c', texto: `El de ${vientoB} km/h, casi atravesado a la pista`, correcta: true },
-            { id: 'fuerte', texto: `El de ${vientoA} km/h, porque es el viento más fuerte`, error: 'C-MODULO',
-              siFuera: `Es cierto que ${vientoA} km/h es más viento que ${vientoB} km/h. Pero casi todo ese viento va a lo largo de la pista: su parte de costado es ${vientoA} · sen ${angA}°, unos ${f(costA, 1)} km/h.` },
-            { id: 'recto', texto: 'Ninguno: solo un viento a 90° empuja de costado', error: 'C-RECTO',
-              siFuera: 'Es cierto que a 90° todo el viento va de costado. Pero con cualquier otro ángulo el viento también tiene una parte de costado, el viento por sen θ, que solo desaparece cuando sopla a lo largo de la pista.' },
+            { id: 'c', texto: `El lado corto: unos ${f(gCorto, 1)} m/s², contra ${f(gLargo, 1)} m/s²`, correcta: true },
+            { id: 'cambia', texto: `El lado largo: unos ${f(gCorto, 1)} m/s², contra ${f(gLargo, 1)} m/s²`, error: 'C-SENO',
+              siFuera: `Hiciste bien las dos cuentas, pero cambiaste el seno y el coseno de lado. Como θ se mide desde el lado largo, a ese lado le toca g cos ${angCel}°, unos ${f(gLargo, 1)} m/s².` },
+            { id: 'igual', texto: 'Los dos igual: la gravedad no cambia al girar el celular', error: 'C-MODULO',
+              siFuera: `Es cierto que la gravedad sigue siendo la misma, ${f(gCel, 1)} m/s² hacia abajo. Pero sus componentes dependen de cómo está girado el celular: cambian con el seno y el coseno de θ.` },
           ],
-          porque: `La parte de costado es el viento por el seno de su ángulo con la pista: ${vientoA} · sen ${angA}° da unos ${f(costA, 1)} km/h y ${vientoB} · sen ${angB}° da unos ${f(costB, 1)} km/h. Manda la componente, no el viento entero.`,
+          porque: `El lado largo recibe ${f(gCel, 1)} · cos ${angCel}°, unos ${f(gLargo, 1)} m/s², y el corto, ${f(gCel, 1)} · sen ${angCel}°, unos ${f(gCorto, 1)} m/s². Por eso, con la rotación automática activada, la pantalla se pone horizontal.`,
         },
-        fuente: 'Pista 12/30 de Juliaca: Wikipedia y SkyVector. Viento de costado probado del A320: FCOM de Airbus, citado en PPRuNe.',
+        fuente: 'Ejes del acelerómetro y gravedad medida en cada eje (9,81 m/s² en reposo): documentación de sensores de Android (AOSP).',
       },
 
       resultante: {
