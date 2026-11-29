@@ -231,6 +231,35 @@
       respuesta: [letra('E'), ', HClO₄ > HClO₂ > Cl₂ > KCl'] },
   ];
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k): el cromo del curtido (+3) y el del cromato (+6), que la IARC
+  // clasifica como cancerígeno. Los EO salen del motor. La pregunta pide el EO en el CrO₄²⁻: el texto no lo dice.
+  const CR_CURTE = M.oxidacion('Cr(OH)SO4').valor.Cr, CR_CROMATO = M.oxidacion('CrO4^2-').valor.Cr;
+  const MUNDO_EO = {
+    hecho: 'El cromo del curtido y el cromo cancerígeno',
+    parrafos: [
+      'En las curtiembres del Perú, la piel de vaca se vuelve cuero en un baño de sulfato básico de cromo, la sal curtiente más usada. En las aguas que salen de una curtiembre también puede aparecer cromo como ion cromato, que la Agencia Internacional para la Investigación del Cáncer clasifica como cancerígeno, y al del curtiente no.',
+      ['La diferencia está en el EO del cromo, y la suma de los EO lo calcula. En el curtiente, Cr(OH)SO₄, el OH⁻ aporta −1 y el SO₄²⁻, −2, y el cromo los compensa:',
+        { linea: [EOf, ' (Cr) + (−1) + (−2) = ', Cq('0')] },
+        `Por eso a ese cromo se le llama cromo(${ROM[CR_CURTE]}), y con otro EO el mismo elemento forma otra sustancia, mucho más peligrosa.`],
+    ],
+    figura: fichas([{ t: `Cr ${sg(CR_CURTE)}`, carga: CR_CURTE, n: 1, color: 'f' }, { t: 'OH⁻ −1', carga: -1, n: 1 }, { t: 'SO₄²⁻ −2', carga: -2, n: 1 }],
+      { neta: 'suma de los EO', alt: `Fichas del sulfato básico de cromo: el cromo con ${sg(CR_CURTE)}, el OH⁻ con −1 y el SO₄²⁻ con −2; la suma de los EO es 0.` }),
+    pregunta: {
+      texto: ['¿Qué ', EOf, ' tiene el cromo en el ion cromato, CrO₄²⁻, el que puede aparecer en las aguas de una curtiembre?'],
+      opciones: [
+        { id: 'c', texto: sg(CR_CROMATO), correcta: true },
+        { id: 'cero', texto: sg(CR_CROMATO + 2), error: 'QM-OX-CARGA',
+          siFuera: 'Es cierto que los cuatro oxígenos aportan −8. Pero el cromato es un ion con carga −2, así que la suma de los EO tiene que dar −2 y no 0.' },
+        { id: 'signo', texto: sg(CR_CROMATO + 4), error: 'QM-OX-SIGNO',
+          siFuera: 'Es cierto que la suma tiene que dar la carga del ion. Pero esa carga es −2, no +2: el cromo compensa los −8 de los oxígenos y deja sobrando dos cargas negativas.' },
+        { id: 'carga', texto: '−2', error: 'QM-OX-CUAL',
+          siFuera: 'Es cierto que el −2 está escrito en el ion. Pero es la carga de todo el cromato, no el EO del cromo: es lo que queda después de sumar el cromo y los cuatro oxígenos.' },
+      ],
+      porque: 'Los cuatro oxígenos aportan −8 y la suma debe dar −2, la carga del ion, así que el cromo tiene +6. Por eso a ese cromo se le llama cromo(VI) o hexavalente.',
+    },
+    fuente: 'Sulfato básico de cromo en curtiembres: Rev. Soc. Quím. Perú; cromo(VI) en el grupo 1 de la IARC y cromo(III) en el grupo 3.',
+  };
+
   const oxidacion = {
     id: 'estados-oxidacion',
     titulo: 'Estados de oxidación',
@@ -302,6 +331,7 @@
       dibujo: fichas([{ t: 'Cr +6', carga: 6, n: 2, color: 'f' }, { t: 'O₇ 7·(−2)', carga: -14, n: 1 }], { neta: 'suma de los EO',
         alt: 'Fichas del ion Cr₂O₇²⁻: dos cromos con +6 y siete oxígenos con −2; la suma de los EO es −2, la carga del ion.' }),
     },
+    mundo: MUNDO_EO,
     resuelve: {
       pieza: 'quim-fichas',
       generar(s) {
@@ -499,6 +529,36 @@
       respuesta: [letra('E'), ', Br₂O₇'] },
   ];
 
+  // «En el mundo» de la idea 2: dos óxidos del nitrógeno, el N₂O del dentista y el NO₂ del escape, que solo el prefijo
+  // separa. El nombre del N₂O y el EO del NO salen del motor; el NO₂ no lo nombra el motor (N con +4 no entra en sus
+  // óxidos), así que su nombre sistemático va escrito. La pregunta pide el Stock del NO, sin repetir la Predice del PbO₂.
+  const N_NO = M.oxidacion('NO').valor.N;
+  const MUNDO_NOMBRES = {
+    hecho: 'El gas del dentista y el gas del escape',
+    parrafos: [
+      'En algunos consultorios dentales, al paciente nervioso le dan a respirar oxígeno mezclado con N₂O, un gas que lo calma y le baja el dolor sin dormirlo. Los motores de autos y buses sueltan otro gas de nitrógeno y oxígeno, el NO₂, que irrita las vías respiratorias y empeora el asma de quien lo respira seguido.',
+      ['Pedir «óxido de nitrógeno» en un hospital no diría cuál de los dos quieres, y la diferencia importa mucho. El nombre sistemático la dice, porque cuenta los átomos con prefijos:',
+        { linea: ['N₂O: ', M.nombrar('N2O').sistematica, SEP, 'NO₂: dióxido de nitrógeno'] },
+        'Cambiar un prefijo por otro es cambiar de gas, y en un hospital eso sería cambiar un calmante por un gas que irrita los pulmones.'],
+    ],
+    figura: NOMS({ titulo: 'Dos óxidos del nitrógeno', formula: 'N₂O   y   NO₂',
+      filas: [{ sistema: 'N₂O', nombre: M.nombrar('N2O').sistematica }, { sistema: 'NO₂', nombre: 'dióxido de nitrógeno' }] }),
+    pregunta: {
+      texto: 'El escape también suelta NO, que en el aire se vuelve NO₂. ¿Cuál es el nombre Stock del NO?',
+      opciones: [
+        { id: 'c', texto: `óxido de nitrógeno(${ROM[N_NO]})`, correcta: true },
+        { id: 'uno', texto: 'óxido de nitrógeno(I)', error: 'QM-ROMANO',
+          siFuera: 'Es cierto que el NO tiene un solo nitrógeno y un solo oxígeno. Pero el romano no cuenta átomos: dice el EO del nitrógeno, que compensa el −2 del oxígeno.' },
+        { id: 'sin', texto: 'óxido de nitrógeno', error: 'QM-UN-NOMBRE',
+          siFuera: 'Es cierto que el NO es un óxido de nitrógeno. Pero el nitrógeno forma varios, como el N₂O y el NO₂, y sin el romano el nombre no diría cuál es.' },
+        { id: 'mezcla', texto: `monóxido de nitrógeno(${ROM[N_NO]})`, error: 'QM-MEZCLA-SISTEMAS',
+          siFuera: 'Es cierto que «monóxido de nitrógeno» describe al NO, pero ese es su nombre sistemático. La Stock no usa prefijos: dice «óxido de» y el EO en romanos, sin mezclar los dos sistemas.' },
+      ],
+      porque: 'En el NO, el oxígeno aporta −2 y la suma debe dar 0, así que el nitrógeno tiene +2. La Stock no cuenta átomos: escribe ese EO en romanos después del elemento.',
+    },
+    fuente: 'Óxido nitroso con oxígeno en odontología: American Dental Association; dióxido de nitrógeno y salud: EPA (Estados Unidos).',
+  };
+
   const tipos = {
     id: 'tres-nombres',
     titulo: 'Óxidos y sus tres nombres',
@@ -566,6 +626,7 @@
       condicion: 'el compuesto es un solo elemento unido al oxígeno y, para el romano o la terminación, el elemento tiene más de un EO. Con uno solo no hay dos óxidos que distinguir, y el nombre no lleva ninguno: óxido de sodio.',
       voz: 'Antes de nombrar, mira qué sistema te piden.',
     },
+    mundo: MUNDO_NOMBRES,
     resuelve: {
       generar(s) {
         const [e, v] = RES2[(s % RES2.length + RES2.length) % RES2.length], f = oxidoDe(e, v), n = M.nombrar(f), at = M.atomos(f);
@@ -741,6 +802,33 @@
       respuesta: [letra('D'), ', CaO₂'] },
   ];
 
+  // «En el mundo» de la idea 3: el hidruro de calcio (Hydrolith) que infla globos meteorológicos al mojarse. El H con
+  // −1 del hidruro y el H con +1 del agua forman H₂. Los EO salen del motor. La pregunta: por qué el CH₄ no hace lo mismo.
+  const OX_CAH2 = M.oxidacion('CaH2').valor, OX_CH4 = M.oxidacion('CH4').valor;
+  const MUNDO_HIDRURO = {
+    hecho: 'Un polvo que infla globos al mojarse',
+    parrafos: [
+      'Para inflar globos meteorológicos lejos de una fábrica de gas, durante décadas se usó hidruro de calcio, CaH₂, un polvo que se vendía con el nombre de Hydrolith. Basta echarle agua para que suelte hidrógeno, un gas mucho más liviano que el aire, y por eso hay que guardarlo lejos de la humedad.',
+      ['El hidrógeno sale de dos lados: del hidruro, donde el calcio le cedió un electrón a cada H, y del agua, donde el H está unido al oxígeno:',
+        { linea: [`CaH₂: Ca ${sg(OX_CAH2.Ca)}, H `, Eo(sg(OX_CAH2.H)), SEP, 'H₂O: H ', Eo('+1'), ', O −2'] },
+        'Un H con −1 y otro con +1 se juntan en una molécula de H₂, con EO 0, y así el hidruro suelta hidrógeno al tocar el agua.'],
+    ],
+    figura: fichas([{ t: `Ca ${sg(OX_CAH2.Ca)}`, carga: OX_CAH2.Ca, n: 1, color: 'o' }, { t: `H ${sg(OX_CAH2.H)}`, carga: OX_CAH2.H, n: 2, color: 'f' }],
+      { neta: 'suma de los EO', alt: `Fichas del CaH₂: un calcio con ${sg(OX_CAH2.Ca)} y dos hidrógenos con ${sg(OX_CAH2.H)}; la suma de los EO es 0.` }),
+    pregunta: {
+      texto: 'El metano, CH₄, también es un compuesto del hidrógeno, pero no suelta H₂ cuando se moja. ¿Por qué?',
+      opciones: [
+        { id: 'c', texto: `Junto al carbono, un no metal, su H tiene ${sg(OX_CH4.H)}, como en el agua`, correcta: true },
+        { id: 'signo', texto: 'Su H tiene −1, pero el carbono lo retiene más que el calcio', error: 'QM-HIDRURO-SIGNO',
+          siFuera: 'Es cierto que al CH₄ a veces se le llama hidruro, como al CaH₂. Pero el H tiene −1 solo junto a un metal que le cede un electrón, y el carbono es un no metal.' },
+        { id: 'cuenta', texto: 'Tiene cuatro H, el doble que el CaH₂, y eso lo vuelve estable', error: 'QM-CUENTA-H',
+          siFuera: 'Es cierto que el CH₄ tiene el doble de H. Pero no decide cuántos H hay, sino qué EO tiene cada uno, y eso depende de a quién está unido el hidrógeno.' },
+      ],
+      porque: 'El H tiene −1 solo junto a un metal, que le cede un electrón. Junto al carbono, un no metal, tiene +1, igual que en el agua, y dos H con +1 no forman H₂.',
+    },
+    fuente: 'Hidruro de calcio (Hydrolith) para inflar globos meteorológicos: «Calcium hydride», Wikipedia; generador de hidrógeno, CSULB.',
+  };
+
   const peroxidos = {
     id: 'peroxidos-hidruros',
     titulo: 'Peróxidos, hidruros e hidrácidos',
@@ -808,6 +896,7 @@
       condicion: 'la suma no da la carga con O −2 y H +1. Entonces mira a los vecinos: junto a un metal de EO fijo, el O está en un peróxido, y el H junto a un metal está en un hidruro.',
       voz: 'La suma de los EO manda sobre los valores de siempre.',
     },
+    mundo: MUNDO_HIDRURO,
     resuelve: {
       pieza: 'quim-fichas',
       generar(s) {
@@ -983,6 +1072,33 @@
       respuesta: [letra('A'), ', ', Eo('+9')] },
   ];
 
+  // «En el mundo» de la idea 4: la cal que pela el maíz del mote. La cal viva (CaO), óxido básico, con agua da cal
+  // apagada, Ca(OH)₂, y sus OH⁻ ablandan la cáscara. Nombres y EO del motor. La pregunta: el EO del calcio no cambia.
+  const CA_CAL = M.oxidacion('Ca(OH)2').valor.Ca;
+  const MUNDO_CAL = {
+    hecho: 'La cal que pela el maíz del mote',
+    parrafos: [
+      'Para preparar mote pelado, en muchas casas y plantas de la sierra se cocina el maíz con cal hasta que la cáscara del grano se suelta, y después se lava varias veces para quitarle la cal. La cal viva es óxido de calcio, CaO, y al echarla en el agua de la olla se vuelve cal apagada.',
+      ['El calcio es un metal, así que su óxido es básico y con agua forma un hidróxido, con un OH⁻ por cada unidad de EO del calcio:',
+        { linea: ['CaO + H₂O → ', Ca_('Ca'), An('(OH)₂')] },
+        'Esos OH⁻ vuelven básica el agua de cocción, y es esa base la que ablanda la cáscara del maíz hasta que se desprende al frotarlo.'],
+    ],
+    figura: NOMS({ titulo: 'La cal del mote', formula: [Ca_('Ca'), An('(OH)₂')],
+      filas: [{ sistema: 'Cal viva', nombre: `CaO, ${M.nombrar('CaO').stock}` }, { sistema: 'Cal apagada', nombre: `Ca(OH)₂, ${M.nombrar('Ca(OH)2').stock}` }] }),
+    pregunta: {
+      texto: ['En la cal viva, CaO, el calcio tiene +2. ¿Qué ', EOf, ' tiene el calcio en la cal apagada, Ca(OH)₂?'],
+      opciones: [
+        { id: 'c', texto: `${sg(CA_CAL)}, el mismo que en la cal viva`, correcta: true },
+        { id: 'doble', texto: `${sg(2 * CA_CAL)}, porque ahora lleva dos OH⁻`, error: 'QM-EO-SUMA',
+          siFuera: 'Es cierto que la cal apagada lleva dos OH⁻. Pero cada OH⁻ aporta −1, así que los dos suman −2, y al calcio le basta el mismo EO que tenía en el CaO para compensarlos.' },
+        { id: 'cero', texto: '0, porque la cal apagada no tiene carga', error: 'QM-EO-CARGA',
+          siFuera: 'Es cierto que la cal apagada es neutra. Pero 0 es la suma de todos los EO, no el EO del calcio: el calcio aporta su parte y los dos OH⁻, la suya.' },
+      ],
+      porque: 'Al sumar el agua, el óxido gana átomos, pero el calcio no cambia de EO: sigue con +2, y por eso lleva dos OH⁻, uno por cada unidad de su EO.',
+    },
+    fuente: 'Pelado del maíz para mote con cal: PromPerú, boletín del maíz mote; Archivos Latinoamericanos de Nutrición (2003).',
+  };
+
   const funciones = {
     id: 'arbol-funciones',
     titulo: 'Hidróxidos y oxácidos',
@@ -1056,6 +1172,7 @@
       condicion: 'el no metal no es el P ni el B, que suman tres moléculas de agua a su óxido: H₃PO₄. Con una sola agua saldría HPO₃, que no es el ácido fosfórico del examen.',
       voz: 'El EO no cambia: solo se suman átomos.',
     },
+    mundo: MUNDO_CAL,
     resuelve: {
       generar(s) {
         const [e, v] = RES4[((s % RES4.length) + RES4.length) % RES4.length], met = esMetal(e);
@@ -1248,6 +1365,33 @@
       respuesta: [letra('C'), ', clorito de potasio'] },
   ];
 
+  // «En el mundo» de la idea 5: la pasta dental lleva fluoruro (el anión F⁻ del ácido fluorhídrico), no flúor (el gas
+  // F₂). Nombres del motor. La pregunta pide el nombre del SnF₂, que también se usa en pastas dentales.
+  const MUNDO_FLUORURO = {
+    hecho: 'La pasta dental lleva fluoruro, no flúor',
+    parrafos: [
+      'El Ministerio de Salud recomienda una pasta dental con 1000 a 1500 ppm de fluoruro, que ayuda al esmalte de los dientes a resistir la caries. En la lista de ingredientes dice fluoruro de sodio, NaF, o monofluorofosfato de sodio, aunque en la caja se lea «con flúor».',
+      ['El flúor solo, F₂, es un gas amarillo pálido, venenoso y corrosivo, que reacciona con casi todo. El fluoruro es el anión F⁻ que deja el ácido fluorhídrico al soltar su H⁺, y por eso su nombre cambia el -⁠hídrico por -⁠uro:',
+        { linea: ['HF → ', An('F⁻'), ' (fluoruro)', SEP, Ca_('Na⁺'), ' + ', An('F⁻'), ` → NaF, ${M.nombrar('NaF').stock}`] },
+        'Así, el nombre de la sal avisa que el flúor está como ion y no como gas.'],
+    ],
+    figura: NOMS({ formula: [Ca_('Na'), An('F')], filas: [{ sistema: 'Sale del ácido', nombre: 'ácido fluorhídrico, HF' }, { sistema: 'Nombre de la sal', nombre: M.nombrar('NaF').stock }] }),
+    pregunta: {
+      texto: 'Algunas pastas dentales llevan SnF₂, y el estaño puede tener EO +2 o +4. ¿Cómo se llama esa sal?',
+      opciones: [
+        { id: 'c', texto: M.nombrar('SnF2').stock, correcta: true },
+        { id: 'ato', texto: 'fluorato de estaño(II)', error: 'QM-URO-ATO',
+          siFuera: 'Es cierto que muchas sales terminan en -⁠ato, como el sulfato. Pero -⁠ato sale de un ácido -⁠ico, con oxígeno, y el F⁻ viene del ácido fluorhídrico, que no tiene oxígeno.' },
+        { id: 'sin', texto: 'fluoruro de estaño', error: 'QM-UN-NOMBRE',
+          siFuera: 'Es cierto que el anión se llama fluoruro. Pero el estaño tiene dos EO, y sin el romano el nombre no diría si es el de +2 o el de +4, que forman sales distintas.' },
+        { id: 'hidrico', texto: 'fluorhídrico de estaño(II)', error: 'QM-SIN-CAMBIO',
+          siFuera: 'Es cierto que el F⁻ viene del ácido fluorhídrico. Pero al soltar su H⁺, el ácido se vuelve un anión, y su terminación -⁠hídrico cambia a -⁠uro.' },
+      ],
+      porque: 'El F⁻ viene de un ácido sin oxígeno, así que lleva -⁠uro. Como el estaño tiene dos EO, el romano dice cuál: con dos F⁻ de −1, el estaño tiene +2.',
+    },
+    fuente: 'Pasta de 1000 a 1500 ppm: Minsa, guía de práctica clínica de caries (2017); flúor F₂: NOAA CAMEO; fluoruros dentales: ADA.',
+  };
+
   const sales = {
     id: 'sales',
     titulo: 'Sales haloideas y oxisales',
@@ -1321,6 +1465,7 @@
       condicion: 'cada ion va entero y el de varios átomos, si se repite, va entre paréntesis; sin ellos, el subíndice tocaría solo a su último átomo. La sal es haloidea si su anión no tiene oxígeno, y oxisal si lo tiene.',
       voz: 'Primero los iones y sus cargas; después la proporción.',
     },
+    mundo: MUNDO_FLUORURO,
     resuelve: {
       pieza: 'quim-fichas',
       generar(s) {
@@ -1484,6 +1629,34 @@
       respuesta: [letra('C'), ', CuSO₄·5H₂O'] },
   ];
 
+  // «En el mundo» de la idea 6: el polvo de hornear trae su propio ácido, sales ácidas (fosfato monocálcico, pirofosfato
+  // ácido de sodio) que sueltan H⁺ al bicarbonato. Nombre del motor. La pregunta: qué sal puede soltar H⁺ (sin el yeso).
+  const MUNDO_HORNEAR = {
+    hecho: 'El polvo de hornear trae su propio ácido',
+    parrafos: [
+      'El bicarbonato solo no hace crecer bien un queque, porque necesita un ácido de la receta, como el limón o el yogur, para soltar su gas. El polvo de hornear trae ese ácido en el mismo sobre: además del bicarbonato lleva fosfato monocálcico o pirofosfato ácido de sodio, que actúan al mojarse o al calentarse.',
+      ['Esas dos son sales ácidas: su anión todavía tiene H del ácido del que viene, y en la masa húmeda los suelta como H⁺, igual que un ácido; el fosfato monocálcico, por ejemplo, se escribe así:',
+        { linea: [Ca_('Ca'), An('(H₂PO₄)₂'), SEP, M.nombrar('Ca(H2PO4)2').tradicional] },
+        'Esos H⁺ son los que el bicarbonato necesitaba, y por eso con polvo de hornear basta agregar leche o agua, sin limón.'],
+    ],
+    figura: fichas([{ t: 'Ca²⁺', carga: 2, n: 1, color: 'o' }, { t: 'H₂PO₄⁻', carga: -1, n: 2, color: 'i' }],
+      { neta: 'carga neta', alt: 'Fichas del fosfato monocálcico: un Ca²⁺ y dos H₂PO₄⁻, cada uno con dos H que todavía puede soltar; la carga neta es 0.' }),
+    pregunta: {
+      texto: '¿Cuál de estas sales podría hacer, como el fosfato monocálcico, el trabajo del ácido en un polvo de hornear?',
+      opciones: [
+        { id: 'c', texto: 'NaH₂PO₄, con dos H en su anión', correcta: true },
+        { id: 'hidrato', texto: 'Na₂SO₄·10H₂O, que tiene veinte H', error: 'QM-HIDRATO',
+          siFuera: 'Es cierto que esa sal tiene veinte H. Pero todos están en el agua del cristal, que entra entera y neutra, y el sulfato no tiene ningún H que pueda soltar como H⁺.' },
+        { id: 'basica', texto: 'Mg(OH)Cl, que tiene un H', error: 'QM-OH-ACIDO',
+          siFuera: 'Es cierto que el Mg(OH)Cl tiene un H. Pero ese H está en el OH⁻, la parte de base de una sal básica, y un OH⁻ no suelta H⁺: más bien reacciona con ellos.' },
+        { id: 'carbonato', texto: 'Na₂CO₃, que viene del ácido carbónico', error: 'QM-CLASE-SAL',
+          siFuera: 'Es cierto que el carbonato viene de un ácido. Pero el CO₃²⁻ ya soltó los dos H del ácido carbónico, y una sal sin H en su anión no tiene H⁺ que soltar.' },
+      ],
+      porque: 'Una sal ácida conserva H en su anión y los puede soltar como H⁺. En el NaH₂PO₄, el H₂PO₄⁻ guarda dos H del ácido fosfórico; los H del agua de un hidrato o de un OH⁻ no cuentan.',
+    },
+    fuente: 'Sales ácidas del polvo de hornear: LibreTexts, Química de la cocina (5.5); ficha técnica del polvo para hornear Fleischmann.',
+  };
+
   const especiales = {
     id: 'sales-acidas-basicas-hidratadas',
     titulo: 'Sales ácidas, básicas e hidratadas',
@@ -1550,6 +1723,7 @@
       condicion: 'el agua del hidrato se cuenta sin carga; si la tomaras por OH⁻ o H⁺, la sal dejaría de ser neutra. El hidrato se nombra con prefijo: CuSO₄·5H₂O, sulfato de cobre(II) pentahidratado.',
       voz: 'Una ficha distinta decide la clase.',
     },
+    mundo: MUNDO_HORNEAR,
     resuelve: {
       pieza: 'quim-fichas',
       generar(s) {
