@@ -149,3 +149,4 @@ contra los límites semanales de los planes.
 | aritmetica.mcd-y-mcm | «En el mundo» (6 ideas) | 305 500 | 22 min 28 s | 71 herramientas |
 | aritmetica.cuatro-operaciones | «En el mundo» (7 ideas) | 263 722 | 23 min | 65 herramientas |
 | aritmetica.numeros-primos-y-divisores | «En el mundo» (6 ideas) | 276 392 | 30 min | 79 herramientas |
+| aritmetica.potenciacion-y-radicacion | «En el mundo» (6 ideas) | 219 039 | 13 min 37 s | 40 herramientas |
