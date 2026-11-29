@@ -96,6 +96,34 @@ test('lleva calidad 2 (cerrada el 20 nov tras el lector en frío y el auditor)',
   assert.equal(def.calidad, 2);
 });
 
+// «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente, entre la regla y «Así se resuelve».
+// Los números del hecho y de la pregunta se rehacen aquí con otras masas (IUPAC), para que no dependan del motor.
+test('«En el mundo» en las seis ideas, con fuente y cuentas rehechas aparte', () => {
+  const Teoria = require('../../../nucleo/teoria.js');
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+  const plano = x => JSON.stringify(x);
+  const [p1, p2, p3, p4, p5, p6] = def.ideas.map(i => plano(i.mundo));
+  // Plomo común (NIST): 1,4 % de 203,973 u, 24,1 % de 205,974 u, 22,1 % de 206,976 u y 52,4 % de 207,977 u.
+  const pb = (1.4 * 203.973 + 24.1 * 205.974 + 22.1 * 206.976 + 52.4 * 207.977) / 100;
+  assert.ok(Math.abs(pb - 207.2) < 0.05 && p1.includes('207,2 u'), `plomo ${pb}`);
+  // Suero oral: 13,5 g de glucosa (180,16 g/mol) son unos 0,075 mol; el mismo número de moles de sodio pesa unos 1,7 g.
+  assert.ok(Math.abs(13.5 / 180.16 - 0.075) < 0.001 && p2.includes('0,075 mol') && p2.includes('1,7 g'));
+  assert.ok(Math.abs(180.16 / 22.99 - 7.8) < 0.05 && /casi ocho veces/.test(p2));
+  // Clorofila a, C₅₅H₇₂MgN₄O₅: 137 átomos y 4 N; 0,5 mol piden 2 mol de N.
+  assert.ok(p3.includes('2 mol, porque cada molécula lleva 4 átomos de N') && p3.includes('68,5 mol'));
+  // Flúor: en Na₂PO₃F (143,95 g/mol) es el 13,2 %, y 0,76 g de sal traen 0,1 g; en NaF (41,99 g/mol), 0,32 g traen 0,14 g.
+  const mfp = 2 * 22.99 + 30.974 + 3 * 15.999 + 18.998;
+  assert.ok(Math.abs(100 * 18.998 / mfp - 13.2) < 0.05 && p4.includes('13,2 %') && p4.includes('unos 0,1 g de flúor'));
+  assert.ok(Math.abs(0.32 * 18.998 / 41.988 - 0.14) < 0.005 && p4.includes('Unos 0,14 g') && p4.includes('Unos 0,18 g'));
+  // Quinina, C₂₀H₂₄N₂O₂ (324,4 g/mol): empírica C₁₀H₁₂NO, la mitad.
+  assert.ok(p5.includes('C₂₀H₂₄N₂O₂') && p5.includes('C₁₀H₁₂NO') && p5.includes('324 g/mol') && p5.includes('162 g/mol'));
+  // Galón: 3,785 L por 0,74 kg/L ≈ 2,8 kg; 8,887 kg de CO₂ es más del triple.
+  assert.ok(Math.abs(3.785 * 0.74 - 2.8) < 0.05 && 8.887 / 2.8 > 3 && p6.includes('2,8 kg') && p6.includes('8,9 kg'));
+});
+
 test('colores del mapa: m naranja, M turquesa, n violeta, N y % carmín; nada en verde', () => {
   const visto = { 'c-o': new Set(), 'c-i': new Set(), 'c-f': new Set(), 'c-h': new Set() }, verde = [];
   const ir = (x, seen = new Set()) => { if (!x || typeof x !== 'object' || seen.has(x)) return; seen.add(x);

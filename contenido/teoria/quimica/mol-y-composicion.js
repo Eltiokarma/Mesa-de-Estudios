@@ -281,6 +281,43 @@
       solucion: { texto: `Un átomo de carbono-12 pesa 12 u, y uno de X pesa ${Number.isInteger(k) ? `${t} veces eso` : `${t} de eso`}, así que se multiplican los 12 u por ${t}.`, ecuacion: [`${t} × 12 = `, Mm(uTxt(bien))] } };
   }
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el plomo no tiene una sola masa atómica. Tres de sus
+  // cuatro isótopos (206, 207 y 208) salen de la desintegración del uranio y del torio, así que la mezcla cambia de una
+  // roca a otra; desde el informe de 2021 (publicado en 2022) la IUPAC/CIAAW da el intervalo [206,14; 207,94]. El extremo
+  // bajo se midió en una monacita escocesa con casi todo plomo-206 (Zhu y otros, Pure Appl. Chem., 2021), que es la
+  // respuesta de la pregunta. Las razones de isótopos del plomo sirven para saber de dónde vino el plomo de la sangre de
+  // un niño (estudios en Francia y en el Perú, 2003). Abundancias del plomo común (NIST): 1,4; 24,1; 22,1 y 52,4 %; su
+  // promedio da 207,2 u. Sin el cloro (juego y misión) ni el magnesio (Predice); el cobre es de la apertura.
+  const PB = [['²⁰⁴Pb', 203.973, 1.4], ['²⁰⁶Pb', 205.974, 24.1], ['²⁰⁷Pb', 206.976, 22.1], ['²⁰⁸Pb', 207.977, 52.4]];
+  const MUNDO_PROM = {
+    hecho: 'El plomo no tiene una sola masa atómica',
+    parrafos: [
+      'El plomo de la naturaleza es una mezcla de cuatro isótopos, y tres de ellos se forman cuando se desintegran el uranio y el torio que hay en las rocas. Por eso la mezcla cambia de un yacimiento a otro, y desde 2022 la IUPAC no le da al plomo un solo número, sino un intervalo.',
+      ['Cada roca da su propio promedio pesado, según su mezcla, y todos caen dentro de este tramo:',
+        { linea: [Mm('masa atómica'), ' del plomo: entre ', Mm('206,14 u'), ' y ', Mm('207,94 u')] },
+        'La mezcla de isótopos queda como una huella de la roca, y con ella los científicos averiguan si el plomo de la sangre de un niño vino de la gasolina antigua, de una mina o de una pintura vieja.'],
+    ],
+    // Una barra por isótopo (en una sola barra de 100 %, el tramo del plomo-204, de 1,4 %, no dejaba leer su rótulo).
+    figura: { alt: `Abundancia de los isótopos del plomo común: ${PB.map(([nom, , p]) => `${nom} ${f(p, 1)} %`).join(', ')}. Su promedio pesado da ${f(prom(PB), 1)} u.`,
+      svg: `<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+        <text x="170" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Plomo común: masa atómica ${f(prom(PB), 1)} u</text>
+        ${PB.map(([nom, , p], i) => `<text x="60" y="${62 + i * 34}" text-anchor="end" font-size="15" font-weight="700" fill="currentColor">${nom}</text>
+        <rect x="68" y="${48 + i * 34}" width="${(p * 3.4).toFixed(1)}" height="20" rx="4" style="fill:var(--c-h)" fill-opacity=".85"/>
+        <text x="${(74 + p * 3.4).toFixed(1)}" y="${63 + i * 34}" font-size="14" style="fill:var(--c-h)">${f(p, 1)} %</text>`).join('')}
+      </svg>` },
+    pregunta: {
+      texto: 'En algunos minerales con uranio, casi todo el plomo es plomo-206, de 205,97 u. ¿Qué masa atómica tiene ese plomo?',
+      opciones: [
+        { id: 'c', texto: 'Cerca de 206 u, menos que el 207,2 u de la tabla', correcta: true },
+        { id: 'tabla', texto: '207,2 u, porque la tabla da un solo valor por elemento', error: 'QM-MASA-FIJA',
+          siFuera: 'Es cierto que la tabla suele dar un solo número, y para casi todos los elementos alcanza. Pero es el promedio de una mezcla: si casi todos los átomos son plomo-206, el promedio queda pegado a su masa.' },
+        { id: 'uranio', texto: 'Más de 207,2 u, porque ese plomo viene del uranio, que pesa más', error: 'QM-MASA-ORIGEN',
+          siFuera: 'Es cierto que el uranio pesa mucho más, pero al desintegrarse pierde partículas y lo que queda es plomo-206. El promedio depende de los isótopos que hay ahora en la roca, no del átomo del que salieron.' },
+      ],
+      porque: 'El promedio pesado se corre hacia el isótopo que más abunda. Si casi todos los átomos son plomo-206, la masa atómica queda cerca de 206 u: en un mineral así se midieron 206,14 u.',
+    },
+    fuente: 'Intervalo del plomo: IUPAC/CIAAW (2021); abundancias: NIST; huella del plomo en la sangre: estudios de Francia y del Perú.',
+  };
   const masaProm = {
     id: 'masa-atomica-promedio',
     titulo: 'Masa atómica promedio',
@@ -349,6 +386,7 @@
       voz: 'Pesa más en el promedio el isótopo que más abunda.',
       dibujo: barraIso('Cloro: masa atómica 35,45 u', [['cloro-35', 75.76], ['cloro-37', 24.24]]),
     },
+    mundo: MUNDO_PROM,
     resuelve: {
       pieza: 'quim-composicion',
       generar(s) {
@@ -527,6 +565,33 @@
       solucion: { texto: `Como la masa molar, ${f(M, 1)} g/mol, está en gramos, primero los ${mg} mg pasan a ${f(mg / 1000, 2)} g. La masa entre M da los moles, y los moles por Nₐ dan las moléculas.`, ecuacion: [N_, ' = ', { frac: [f(mg / 1000, 2), f(M, 1)] }, ` · 6,02 × 10²³${ig(bien, cien(bien, 3))}`, Nn(cien(bien, 3))] } };
   }
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el suero oral se arma contando moles. Fórmula de la OMS y
+  // UNICEF de osmolaridad reducida (2002), por litro: 2,6 g de NaCl, 2,9 g de citrato trisódico, 1,5 g de KCl y 13,5 g de
+  // glucosa; glucosa 75 mmol/L y sodio 75 mmol/L (el sodio viene del NaCl y del citrato). La glucosa ayuda al intestino a
+  // absorber el sodio, y con él el agua: por eso la receta fija las dos cantidades en moles. Las cuentas salen de aquí:
+  // 13,5/180 = 0,075 mol; 0,075 · 23 ≈ 1,7 g de sodio; 180/23 ≈ 7,8. Sin el agua ni el azúcar de Predice (18 g, 342 g/mol).
+  const GLU = Mde('C6H12O6'), NA_G = 0.075 * MASAS.Na;
+  const MUNDO_MOL = {
+    hecho: 'El suero oral se arma contando moles, no gramos',
+    parrafos: [
+      'Los sobres de sales de rehidratación oral, el suero que se toma contra la deshidratación por diarrea, siguen una receta de la OMS. Un litro preparado lleva 13,5 g de glucosa, C₆H₁₂O₆, y también sodio, que viene de la sal común y de otra sal, el citrato de sodio.',
+      [`En el intestino, la glucosa ayuda a absorber el sodio, y con el sodio entra el agua, así que la OMS fija las dos cantidades en moles. La glucosa tiene una masa molar de ${f(GLU, 0)} g/mol:`,
+        { linea: [n_, ' = ', { frac: [Ms('13,5 g'), Mm(`${f(GLU, 0)} g/mol`)] }, ig(13.5 / GLU, f(13.5 / GLU, 3)), Mo(`${f(13.5 / GLU, 3)} mol`)] },
+        `El sodio suma también ${f(13.5 / GLU, 3)} mol, aunque pesa solo unos ${f(NA_G, 1)} g, porque cada átomo de sodio pesa mucho menos.`],
+    ],
+    pregunta: {
+      texto: 'Si una mezcla llevara 13,5 g de glucosa y también 13,5 g de sodio, ¿cómo serían sus cantidades en moles?',
+      opciones: [
+        { id: 'c', texto: 'Habría casi ocho veces más moles de sodio que de glucosa', correcta: true },
+        { id: 'igual', texto: 'Iguales, porque las dos pesan lo mismo', error: 'ES4',
+          siFuera: `Es cierto que las dos masas son iguales, pero un mol de sodio pesa ${f(MASAS.Na, 0)} g y uno de glucosa, ${f(GLU, 0)} g. A igual masa, hay más moles de la sustancia que tiene la masa molar más chica.` },
+        { id: 'atomos', texto: 'Más moles de glucosa, porque cada molécula trae muchos átomos', error: 'ES6',
+          siFuera: 'Es cierto que una molécula de glucosa tiene muchos átomos y el sodio es uno solo. Pero por eso mismo cada molécula de glucosa pesa más, y en 13,5 g caben menos.' },
+      ],
+      porque: `Los moles salen de dividir la masa entre la masa molar. Con la misma masa, el sodio, de ${f(MASAS.Na, 0)} g/mol, da casi ocho veces más moles que la glucosa, de ${f(GLU, 0)} g/mol, porque ${f(GLU, 0)} entre ${f(MASAS.Na, 0)} es ${f(GLU / MASAS.Na, 1)}.`,
+    },
+    fuente: 'Sales de rehidratación oral de osmolaridad reducida: composición de la OMS y UNICEF (2002).',
+  };
   const mol = {
     id: 'mol-masa-molar',
     titulo: 'Mol y masa molar',
@@ -602,6 +667,7 @@
       dibujo: { pieza: 'quim-mol', datos: { vista: 'cuenta', formula: 'H₂O', cabeza: ['átomos', 'masa (g/mol)'],
         filas: [{ el: 'H', por: '2', total: '2 · 1 = 2' }, { el: 'O', por: '1', total: '16' }, { el: '', por: 'M:', total: '18 g/mol', color: 'i' }] }, estado: {} },
     },
+    mundo: MUNDO_MOL,
     resuelve: {
       pieza: 'quim-mol',
       generar(s) {
@@ -777,6 +843,35 @@
       solucion: { texto: `Los moles de ${e} son ${f(n, 2)} · ${c} = ${f(n * c, 2)} mol, y cada mol trae Nₐ átomos.`, ecuacion: [N_, `(${e === 'N' ? 'nitrógeno' : e}) = ${f(n * c, 2)} · 6,02 × 10²³${ig(n * c * NAV, cien(n * c * NAV, 3))}`, Nn(cien(n * c * NAV, 3))] } };
   }
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): sin magnesio, las hojas amarillean. Clorofila a,
+  // C₅₅H₇₂MgN₄O₅ (PubChem CID 6266510; ChEBI 18230): un solo Mg en el centro, unido a cuatro N. Falta de magnesio:
+  // amarillo entre las nervaduras de las hojas viejas, porque la planta lleva el Mg a las hojas nuevas (Penn State,
+  // Plant Science, «Magnesium deficiency»). La pregunta va al nitrógeno de la misma fórmula: 0,5 · 4 = 2 mol. Sin el
+  // Al₂(SO₄)₃ de Predice ni el H₂SO₄ de la misión.
+  const CLORO_AT = MM.totalAtomos('C55H72MgN4O5');
+  const MUNDO_REL = {
+    hecho: 'Sin magnesio, las hojas de una planta se ponen amarillas',
+    parrafos: [
+      'La clorofila, que les da el color verde a las hojas y les permite atrapar la luz del sol, es una molécula grande, C₅₅H₇₂MgN₄O₅. En su centro hay un solo átomo de magnesio, rodeado por cuatro átomos de nitrógeno.',
+      ['Como cada molécula trae su único átomo de magnesio, la planta necesita tantos moles de magnesio como moles de clorofila quiere armar:',
+        { linea: [n_, '(Mg) = ', n_, '(clorofila) × 1'] },
+        'Por eso, en un suelo pobre en magnesio, la planta arma menos clorofila y sus hojas viejas se ponen amarillas entre las nervaduras, porque el poco magnesio que tiene se va a las hojas nuevas.'],
+    ],
+    pregunta: {
+      texto: '¿Cuántos moles de átomos de nitrógeno necesita una planta para armar 0,5 mol de clorofila?',
+      opciones: [
+        { id: 'c', texto: `${f(0.5 * 4, 0)} mol, porque cada molécula lleva 4 átomos de N`, correcta: true },
+        { id: 'mismos', texto: '0,5 mol, los mismos que de clorofila', error: 'ES18',
+          siFuera: 'Es cierto que con el magnesio los moles son los mismos, porque hay uno solo en cada molécula. Pero de nitrógeno hay 4 en cada molécula, así que los 0,5 mol se multiplican por 4.' },
+        { id: 'uno', texto: '4 mol, los que dice la fórmula', error: 'QM-POR-N',
+          siFuera: 'Los 4 N están bien contados, pero 4 mol de nitrógeno son los que lleva 1 mol de clorofila. Aquí la planta arma solo 0,5 mol, así que necesita la mitad.' },
+        { id: 'todos', texto: `${f(0.5 * CLORO_AT, 1)} mol: 0,5 por los ${CLORO_AT} átomos de la molécula`, error: 'QM-TODOS-ATOMOS',
+          siFuera: `Multiplicar por los 0,5 mol está bien, pero ${CLORO_AT} son todos los átomos de la molécula, de cinco elementos. Para el nitrógeno solo cuentan los 4 de su subíndice.` },
+      ],
+      porque: 'Los moles de un elemento son los moles del compuesto por los átomos de ese elemento en una molécula. La clorofila tiene 4 N, así que 0,5 mol de clorofila piden el cuádruple: 2 mol de nitrógeno.',
+    },
+    fuente: 'Fórmula de la clorofila a: PubChem y ChEBI; falta de magnesio en las hojas: Penn State, Plant Science.',
+  };
   const relaciones = {
     id: 'relaciones-en-formula',
     titulo: 'Moles de átomos en una fórmula',
@@ -846,6 +941,7 @@
       voz: 'Cuenta primero los átomos de una unidad y después multiplica por los moles.',
       dibujo: cuenta('Al2(SO4)3', 2, [{ el: 'Al', por: '2', total: '4 mol', color: 'f' }, { el: 'S', por: '3', total: '6 mol', color: 'f' }, { el: 'O', por: '3 × 4 = 12', total: '24 mol', color: 'f' }]),
     },
+    mundo: MUNDO_REL,
     resuelve: {
       pieza: 'quim-mol',
       generar(s) {
@@ -1004,6 +1100,36 @@
         ecuacion: [a > 1 ? { frac: [`${f(M, 0)} − ${16 * b}`, String(a)] } : `${f(M, 0)} − ${16 * b}`, ' = ', Mm(f(Ma, 2))] } };
   }
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): la pasta dental cuenta el flúor, no la sal. Una pasta
+  // necesita al menos 1000 ppm de fluoruro soluble para proteger contra la caries (Vertientes, UNAM); las etiquetas dicen
+  // «monofluorofosfato de sodio 0,76 % (1000 ppm de flúor)» y «fluoruro de sodio 0,32 % (1450 ppm)» (etiquetas de DailyMed
+  // y de Open Food Facts). Las cuentas salen del motor: F en Na₂PO₃F, 100 · 19/144 ≈ 13,2 %, y 0,76 · 0,132 ≈ 0,10 g;
+  // F en NaF, 19/42 ≈ 45 %, y 0,32 · 19/42 ≈ 0,14 g. Sin el metano (Predice), la urea (Mira) ni el SO₂ (misión).
+  const MFP = 'Na2PO3F', pF = pctDe(MFP, 'F'), pFNa = pctDe('NaF', 'F');
+  const MUNDO_PCT = {
+    hecho: 'La pasta dental cuenta el flúor, no la sal',
+    parrafos: [
+      'El flúor protege el esmalte de los dientes contra la caries, y para eso una pasta dental necesita al menos 1000 partes de flúor por millón, es decir, 0,1 g de flúor en cada 100 g de pasta. Pero la pasta no trae flúor suelto, sino una sal que lo contiene, como el monofluorofosfato de sodio, Na₂PO₃F.',
+      [`Una pasta común trae 0,76 % de esa sal, no de flúor, porque el flúor es solo una parte de su masa. En un mol de Na₂PO₃F, que pesa ${f(Mde(MFP), 0)} g, el flúor pone ${f(MASAS.F, 0)} g:`,
+        { linea: ecPct(MFP, 'F') },
+        `Así, 0,76 g de la sal en 100 g de pasta traen unos ${f(0.76 * pF / 100, 2)} g de flúor, lo que pide la protección.`],
+    ],
+    figura: barras4(MFP, 'F'),
+    pregunta: {
+      texto: `Otra pasta trae 0,32 g de fluoruro de sodio, NaF, en cada 100 g. En un mol de NaF, de ${f(Mde('NaF'), 0)} g, el sodio pone ${f(MASAS.Na, 0)} g y el flúor, ${f(MASAS.F, 0)} g. ¿Cuánto flúor trae esa pasta en 100 g?`,
+      opciones: [
+        { id: 'c', texto: `Unos ${f(0.32 * pFNa / 100, 2)} g`, correcta: true },
+        { id: 'toda', texto: '0,32 g', error: 'QM-SAL-ENTERA',
+          siFuera: `Sería así si la sal fuera solo flúor. Pero en el NaF el sodio pone ${f(MASAS.Na, 0)} g de cada ${f(Mde('NaF'), 0)} g, más de la mitad de la masa, y el flúor es lo que queda.` },
+        { id: 'mitad', texto: '0,16 g', error: 'ES19',
+          siFuera: `Es cierto que la mitad de los átomos del NaF son de flúor. Pero en masa cuenta lo que pesa cada uno: el flúor pone ${f(MASAS.F, 0)} g de cada ${f(Mde('NaF'), 0)} g, un poco menos de la mitad.` },
+        { id: 'sodio', texto: `Unos ${f(0.32 * pctDe('NaF', 'Na') / 100, 2)} g`, error: 'QM-PORCENTAJE',
+          siFuera: `La cuenta de masas está bien hecha, pero ${f(MASAS.Na, 0)} g de cada ${f(Mde('NaF'), 0)} g es la parte del sodio, y la pasta cuenta el flúor.` },
+      ],
+      porque: `El flúor pone ${f(MASAS.F, 0)} g de cada ${f(Mde('NaF'), 0)} g de NaF, cerca del ${f(pFNa, 0)} % de su masa. Por eso 0,32 g de la sal traen unos ${f(0.32 * pFNa / 100, 2)} g de flúor, unas 1450 partes por millón.`,
+    },
+    fuente: 'Flúor mínimo contra la caries: revista Vertientes, UNAM; contenido de las pastas: etiquetas en DailyMed y Open Food Facts.',
+  };
   const composicion = {
     id: 'composicion-formula-empirica',
     titulo: 'Composición centesimal',
@@ -1073,6 +1199,7 @@
       condicion: 'M es la masa molar de la fórmula completa, también con el agua cuando el compuesto es un hidrato; con la masa de la sal sin agua, el porcentaje sale más alto de lo que es.',
       voz: 'Pesa la masa de cada átomo, no solo cuántos hay.',
     },
+    mundo: MUNDO_PCT,
     resuelve: {
       pieza: 'quim-composicion',
       generar(s) {
@@ -1254,6 +1381,36 @@
     throw new Error('sin caso de molecular');
   }
 
+  // «En el mundo» de la idea 5 (29 nov; docs/teoria.md, 4k): la quinina y la malva de Perkin. La corteza del árbol de
+  // la quina (el del escudo nacional) se usó durante siglos contra la malaria; de ella se saca la quinina, C₂₀H₂₄N₂O₂,
+  // de 324 g/mol con las masas redondeadas. En 1856, a los 18 años, William Perkin quiso fabricarla en su casa uniendo
+  // dos moléculas de aliltoluidina, C₁₀H₁₃N, guiado solo por las fórmulas (2 C₁₀H₁₃N + 3 O → C₂₀H₂₄N₂O₂ + H₂O), y obtuvo
+  // la mauveína, el primer colorante sintético (Imperial College London, «Molecule of the Month»). El análisis y la
+  // empírica salen del motor. Sin el N₂O₃ de Predice ni el CH₃ de la misión; el CH₂O es de «Lee».
+  const QUI = 'C20H24N2O2', EQ = MM.empirica(MM.composicion(QUI).porcentajes), EQF = bonita(EQ.formula);
+  const MQ = MM.molecular(EQ.formula, Mde(QUI));
+  const pQ = e => `${f(pctDe(QUI, e), 1)} %`;
+  const MUNDO_EMP = {
+    hecho: 'Buscando quinina, Perkin halló el primer colorante sintético',
+    parrafos: [
+      `La corteza del árbol de la quina, el del escudo del Perú, fue durante siglos el remedio contra la malaria, y de ella se saca la quinina. Su análisis da ${pQ('C')} de carbono, ${pQ('H')} de hidrógeno, ${pQ('N')} de nitrógeno y ${pQ('O')} de oxígeno, y de ahí sale su fórmula empírica, ${EQF}.`,
+      [`Esa fórmula empírica dice solo la razón más simple entre los átomos de la quinina. Para saber cuántos tiene la molécula hace falta su masa molar, que se mide aparte y vale ${f(Mde(QUI), 0)} g/mol, mientras que la empírica pesa:`,
+        { linea: [M_, `(${EQF}) = ${Object.entries(EQ.subindices).map(([e, k]) => (k > 1 ? `${k} · ${f(MASAS[e], 0)}` : f(MASAS[e], 0))).join(' + ')} = `, Mm(`${f(EQ.M, 0)} g/mol`)] }],
+      'En 1856, William Perkin, un estudiante inglés de 18 años, quiso fabricar quinina en su casa guiándose solo por las fórmulas. No lo logró, porque contar átomos no dice cómo se unen, pero obtuvo un tinte morado, la malva, el primer colorante sintético de la historia.',
+    ],
+    pregunta: {
+      texto: `Con su masa molar de ${f(Mde(QUI), 0)} g/mol, ¿cuál es la fórmula molecular de la quinina?`,
+      opciones: [
+        { id: 'c', texto: bonita(MQ.formula), correcta: true },
+        { id: 'empirica', texto: `${EQF}, la que da el análisis`, error: 'QM-EMPIRICA-MOLECULAR',
+          siFuera: `Es cierto que el análisis da ${EQF}, pero esa fórmula pesa ${f(EQ.M, 0)} g/mol, la mitad de lo que pesa la molécula. La molecular repite la empírica tantas veces como cabe en la masa molar.` },
+        { id: 'estructura', texto: 'No se sabe sin ver cómo se unen los átomos', error: 'QM-FORMULA-ESTRUCTURA',
+          siFuera: 'Es cierto que la fórmula no dice cómo se unen los átomos, y eso le faltó a Perkin. Pero para contarlos basta la masa molar, que dice cuántas veces cabe la empírica en la molécula.' },
+      ],
+      porque: `La masa molar, ${f(Mde(QUI), 0)} g/mol, es el doble de la masa de la empírica, ${f(EQ.M, 0)} g/mol, así que la molécula repite dos veces la empírica y cada subíndice se duplica.`,
+    },
+    fuente: 'Fórmula de la quinina y el intento de Perkin en 1856: Imperial College London, «Molecule of the Month» (mauveína).',
+  };
   const empirica = {
     id: 'formula-empirica-molecular',
     titulo: 'Fórmula empírica y molecular',
@@ -1332,6 +1489,7 @@
       condicion: 'cada porcentaje se lee como gramos en 100 g del compuesto y k sale entero; si no sale entero, algo se calculó mal. Sin la masa molar, solo se halla la empírica.',
       voz: 'Gramos, después moles, después la razón entera.',
     },
+    mundo: MUNDO_EMP,
     resuelve: {
       pieza: 'quim-composicion',
       generar(s) {
@@ -1485,6 +1643,35 @@
       solucion: { texto: `Con los mismos ${base} g de ${el}, el ${a} lleva ${o1} g de O y el ${b}, ${o2} g; se comparan solo esos oxígenos, y la razón se simplifica:`, ecuacion: [`${o1} : ${o2} = ${bien}`] } };
   }
 
+  // «En el mundo» de la idea 6 (29 nov; docs/teoria.md, 4k): un galón de gasolina deja más de 8 kg de CO₂. EPA
+  // («Greenhouse Gas Emissions from a Typical Passenger Vehicle»): 8887 g de CO₂ por galón (3,785 L). La gasolina pesa
+  // de 0,71 a 0,77 kg/L (base de sustancias del JRC), así que el galón pesa unos 2,8 kg: el CO₂ pesa más del triple
+  // (8,887/2,8 ≈ 3,2). Lo explica Lavoisier con su condición: el sistema está cerrado solo si se cuenta el oxígeno del
+  // aire. La pregunta va al propano de una cocina. Sin el carbón y el CO de Mira y Predice ni el agua del juego.
+  const GAL_L = 3.785, GAL_KG = GAL_L * 0.74;
+  const MUNDO_LEY = {
+    hecho: 'Un galón de gasolina deja unos 9 kg de CO₂',
+    parrafos: [
+      `En los grifos del Perú, la gasolina se vende por galones, y un galón, de unos ${f(GAL_L, 1)} litros, pesa cerca de ${f(GAL_KG, 1)} kg. Según la agencia ambiental de Estados Unidos, el motor que quema ese galón echa por el tubo de escape unos 8,9 kg de dióxido de carbono, más del triple de lo que pesaba la gasolina.`,
+      ['La masa no aparece de la nada: el carbono de la gasolina se une al oxígeno del aire que entra al motor. Si se cuenta todo lo que entra y todo lo que sale, la balanza cuadra, como pide Lavoisier:',
+        { linea: [m_, ' (gasolina + oxígeno) = ', m_, ' (CO₂ + agua)'] },
+        'Por eso cada galón ahorrado deja en el aire varios kilos menos de un gas que calienta el planeta.'],
+    ],
+    pregunta: {
+      texto: 'En una cocina se queman por completo 10 kg de propano. ¿Cuánto pesan, juntos, el CO₂ y el vapor de agua que salen?',
+      opciones: [
+        { id: 'c', texto: 'Más de 10 kg, porque se suma el oxígeno del aire', correcta: true },
+        { id: 'igual', texto: '10 kg justos, porque la masa se conserva', error: 'QM-SISTEMA-ABIERTO',
+          siFuera: 'Es cierto que la masa se conserva, pero hay que contar todo lo que entra. Al propano se le une el oxígeno del aire, así que lo que sale pesa los 10 kg más ese oxígeno.' },
+        { id: 'calor', texto: 'Menos de 10 kg, porque parte de la masa se va en calor', error: 'QM-MASA-CALOR',
+          siFuera: 'Es cierto que la llama suelta mucho calor, pero el calor no se lleva una masa que una balanza pueda notar. Los átomos del propano siguen todos en el CO₂ y en el agua.' },
+        { id: 'nada', texto: 'Casi nada, porque el propano desaparece al quemarse', error: 'ES13',
+          siFuera: 'Es cierto que el propano ya no se ve, pero sus átomos no se pierden: el carbono y el hidrógeno salen unidos al oxígeno, como CO₂ y vapor de agua, que tampoco se ven.' },
+      ],
+      porque: 'Al quemarse, el propano se une al oxígeno del aire. La masa se conserva si se cuenta todo: lo que sale pesa los 10 kg de propano más el oxígeno que se les unió.',
+    },
+    fuente: 'CO₂ por galón: EPA, «Greenhouse Gas Emissions from a Typical Passenger Vehicle»; densidad de la gasolina: JRC.',
+  };
   const leyes = {
     id: 'leyes-ponderales',
     titulo: 'Leyes ponderales',
@@ -1560,6 +1747,7 @@
       voz: 'Antes de calcular, revisa que la masa cuadre.',
       dibujo: barrasCO(32, false),
     },
+    mundo: MUNDO_LEY,
     resuelve: {
       pieza: 'quim-composicion',
       generar(s) {
