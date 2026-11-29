@@ -155,3 +155,6 @@ contra los límites semanales de los planes.
 | algebra.binomio-de-newton | «En el mundo» (6 ideas) | 308 332 | 26 min | 66 herramientas |
 | algebra.polinomios | «En el mundo» (6 ideas) | 288 085 | 19 min 53 s | 67 herramientas |
 | algebra.factorizacion | «En el mundo» (6 ideas) | 338 795 | 28 min | 82 herramientas |
+| aritmetica (revisor A: cuatro-operaciones, numeracion, divisibilidad, mcd-y-mcm) | revisión de «En el mundo» | 272 270 | 27 min | 67 herramientas |
+| algebra.exponentes-y-productos-notables | «En el mundo» (3 ideas) | 268 496 | 20 min | 75 herramientas |
+| algebra.ecuaciones-polinomiales | «En el mundo» (6 ideas) | 272 165 | 29 min | 62 herramientas |
