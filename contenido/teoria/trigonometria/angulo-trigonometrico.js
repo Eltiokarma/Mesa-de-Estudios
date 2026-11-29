@@ -107,7 +107,7 @@
   // No repiten la apertura (el minutero de 7:00 a 8:15) ni los objetos de los ejemplos y las Predice (timón, tapa, caño,
   // reloj, transportador, lupa, rueda del triciclo, calculadora). Las cuentas las hace el código; los datos, con su fuente.
   //   1. El 900 de la patineta: 2 × 360° + 180°; los giros de la rampa terminan a media vuelta (signo: −540° también).
-  //   2. El metro: del ecuador al polo, 10 000 km = 100ᵍ, así que 1ᵍ de meridiano mide 100 km y 1°, unos 111 km.
+  //   2. El metro: del ecuador al polo, 10 000 km = 100ᵍ, así que 1ᵍ de meridiano mide 100 km (9° = 10ᵍ, 1000 km).
   //   3. Las coordenadas del celular: 15° 29′ no es 15,29°, porque el grado tiene 60 minutos (error de unos 21 km).
   //   4. El giroscopio del celular entrega el giro en rad/s: π rad = 180°.
   //   5. El mediodía de Juliaca: la Tierra gira 180° en 12 h (S/180 = C/200 = R/π = h/12); 5° de longitud, 20 minutos.
@@ -189,16 +189,18 @@
         ${txt(cx + 84, cy - 92, '10 000 km', { a: 'start', fs: 18 })}
         ${txt(cx + 84, cy - 72, 'del ecuador al polo', { a: 'start', fs: 15 })}`);
     })();
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se quitó el «1° ≈ 111 km», que repetía la
+    // idea 3 de esta unidad y rozaba la milla náutica de física (movimiento circular, idea 1) y la misión geodésica de
+    // congruencia. El párrafo 2 queda en la conversión 9° = 10ᵍ, que es lo que pide la pregunta.
     const metro = {
       hecho: 'Un grado centesimal de meridiano mide 100 km',
       parrafos: [
         ['En 1791, Francia definió el metro como la diezmillonésima parte de la distancia del ecuador al polo, medida sobre un meridiano. Ese tramo de 10 000 km es un cuarto de vuelta alrededor del centro de la Tierra, y en grados centesimales mide 100ᵍ:',
           { linea: [dI('1ᵍ'), ` → 10 000 km ÷ 100 = ${KM_G} km`] },
           'Por eso la vuelta entera por los polos mide unos 40 000 km: son 400ᵍ.'],
-        ['El grado sexagesimal abre más, porque la misma vuelta se parte en menos pedazos. Como 9° y 10ᵍ son el mismo giro, un grado sexagesimal de meridiano mide más de 100 km:',
+        ['El grado sexagesimal abre más, porque la misma vuelta se parte en menos pedazos, así que cubre algo más de 100 km de meridiano. Como 9° y 10ᵍ son el mismo giro, cubren el mismo tramo:',
           { linea: [dH('9°'), ' = ', dI('10ᵍ'), ` → ${String(10 * KM_G)} km`] },
-          { linea: [dH('1°'), ` → ${String(10 * KM_G)} km ÷ 9 ≈ ${f(KM_S, 0)} km`] },
-          `Esos ${f(KM_S, 0)} km por grado son los que usan los mapas para pasar de grados de latitud a kilómetros.`],
+          'Así, con un mapa en grados sexagesimales, la latitud se pasa a grados centesimales antes de usar los 100 km por grado.'],
       ],
       figura: { svg: tierra, alt: 'La Tierra cortada por un meridiano. Del ecuador al polo hay un cuarto de vuelta alrededor del centro, que mide 100 grados centesimales y 10 000 km de arco.' },
       pregunta: {
