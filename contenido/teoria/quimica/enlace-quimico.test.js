@@ -139,6 +139,11 @@ test('las cinco ideas en el orden de la propuesta; pasaría el validador con cal
     ['estructura de Lewis', 'par libre', 'enlace múltiple'], ['enlace dativo', 'octeto incompleto', 'octeto expandido', 'radical libre'],
     ['resonancia', 'híbrido de resonancia', 'orden de enlace', 'carga formal']]);
   assert.equal(cat.nombre, 'Enlace químico');
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
 });
 
 function lecturas(i) {

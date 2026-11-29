@@ -358,6 +358,61 @@
       respuesta: [letra('C'), ', iónico y covalente apolar'] },
   ];
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): la filigrana de plata de Catacaos. Un metal solo deja que
+  // sus capas de iones se deslicen dentro del mar de electrones; en la sal, correr una capa pone cargas iguales frente a
+  // frente y el cristal se parte. Fuentes: Municipalidad de Catacaos (gob.pe, «Filigrana»: hilos finos de plata;
+  // Patrimonio Cultural de la Nación, RDN 576/INC, 18 mar 2010) y LibreTexts («Metallic Bonds», «Structure and Bonding in
+  // Metals»: los iones se reacomodan en el mar sin romper enlaces; en un iónico, la capa corrida junta cargas iguales).
+  // No repite la apertura (la sal que no se derrite en la sartén) ni el cable de los ejemplos; no usa el foquito (Predice).
+  const SVG_CAPAS = (() => {
+    const fila = (x0, y, signos, color) => signos.map((s, k) => `<circle cx="${x0 + k * 34}" cy="${y}" r="13" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/>
+      <text x="${x0 + k * 34}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(${color})">${s}</text>`).join('');
+    const mar = (x0, y0) => [[0, 0], [17, 22], [51, 8], [85, 26], [119, 4], [34, 50], [68, 58], [102, 46], [10, 76], [90, 80]]
+      .map(([dx, dy]) => `<circle cx="${x0 + dx}" cy="${y0 + dy}" r="3.5" style="fill:var(--c-f)"/>`).join('');
+    return `<svg viewBox="0 0 520 300" width="520" height="300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="260" y1="12" x2="260" y2="288" style="stroke:var(--line)" stroke-width="2"/>
+    <text x="130" y="30" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">Plata: se estira</text>
+    <text x="390" y="30" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">Sal: se parte</text>
+    ${mar(62, 82)}
+    ${fila(62, 100, ['+', '+', '+', '+', '+'], '--c-h')}
+    ${fila(96, 150, ['+', '+', '+', '+', '+'], '--c-h')}
+    <path d="M70 196H170" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M160 188l12 8l-12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="130" y="232" text-anchor="middle" font-size="16" style="fill:var(--muted)">la capa de abajo se corre</text>
+    <text x="130" y="256" text-anchor="middle" font-size="16" style="fill:var(--muted)">y el mar de electrones</text>
+    <text x="130" y="280" text-anchor="middle" font-size="16" style="fill:var(--muted)">la sigue uniendo</text>
+    ${fila(322, 100, ['+', '−', '+', '−', '+'], '--c-h')}
+    ${fila(322, 150, ['+', '−', '+', '−', '+'], '--c-h')}
+    ${[0, 2, 4].map(k => `<path d="M${322 + k * 34} 116V134" style="stroke:var(--c-h)" stroke-width="2.5" stroke-dasharray="3 3"/>`).join('')}
+    <path d="M330 196H430" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M420 188l12 8l-12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="390" y="232" text-anchor="middle" font-size="16" style="fill:var(--muted)">la capa de abajo se corre</text>
+    <text x="390" y="256" text-anchor="middle" font-size="16" style="fill:var(--muted)">y quedan cargas iguales</text>
+    <text x="390" y="280" text-anchor="middle" font-size="16" style="fill:var(--muted)">frente a frente</text>
+  </svg>`;
+  })();
+  const MUNDO_TRES = {
+    hecho: 'En Catacaos, la plata se estira en hilos finísimos',
+    parrafos: [
+      'En Catacaos, en Piura, los artesanos de la filigrana estiran la plata en hilos muy finos y con ellos tejen aretes, broches y figuras. Ese arte es Patrimonio Cultural de la Nación desde 2010. Un grano de sal, en cambio, no se deja estirar: si lo aprietas con fuerza o lo golpeas, se parte en pedacitos.',
+      'La plata es un metal solo, así que sus iones están metidos en un mar de electrones que comparten todos. Cuando el artesano la estira, las capas de iones se deslizan unas sobre otras, y el mar de electrones las sigue uniendo en su nuevo lugar.',
+      ['La sal une un metal con un no metal, y basta correr una capa de sus iones para que las cargas iguales queden frente a frente:',
+        { linea: [Cq('Na⁺'), ' frente a ', Cq('Na⁺'), SEP, Cq('Cl⁻'), ' frente a ', Cq('Cl⁻')] },
+        'Esas cargas iguales se rechazan, y por eso el grano se parte justo por la capa que se corrió.'],
+    ],
+    figura: { svg: SVG_CAPAS, alt: 'Dos paneles. A la izquierda, la plata: dos capas de iones positivos dentro de un mar de electrones; la capa de abajo se corre y el mar la sigue uniendo. A la derecha, la sal: dos capas de iones positivos y negativos; al correrse la de abajo, quedan cargas iguales frente a frente y el cristal se parte.' },
+    pregunta: {
+      texto: 'Un artesano quiere hacer hilos con tres materiales sólidos. ¿Cuál se dejará estirar sin romperse?',
+      opciones: [
+        { id: 'c', texto: 'Un trozo de cobre', correcta: true },
+        { id: 'sal', texto: 'Un cristal de sal de roca, duro y brillante', error: 'QM-BRILLO-METAL',
+          siFuera: 'Es cierto que un cristal de sal brilla y es duro. Pero une un metal con un no metal: al correr una capa de iones, las cargas iguales quedan frente a frente, se rechazan y el cristal se parte.' },
+        { id: 'azufre', texto: 'Un trozo de azufre, amarillo como el oro', error: 'QM-COLOR-METAL',
+          siFuera: 'Es cierto que el azufre se parece al oro por su color. Pero es un no metal: sus átomos comparten pares con vecinos fijos, sin un mar de electrones que los siga uniendo, y al estirarlo se desmorona.' },
+      ],
+      porque: 'El cobre es un metal solo: sus iones están en un mar de electrones, y al estirarlo sus capas se deslizan sin soltarse. Ni la sal ni el azufre tienen ese mar.',
+    },
+    fuente: 'Filigrana de plata de Catacaos: Municipalidad de Catacaos (gob.pe); metales e iónicos al deformarse: LibreTexts.',
+  };
+
   const tres = {
     id: 'tres-enlaces',
     titulo: 'Iónico, covalente y metálico',
@@ -431,6 +486,7 @@
       voz: 'Primero mira los elementos; la ΔEN solo confirma.',
       dibujo: lupa([CAJA_SAL, CAJA_AGUA_SAL, CAJA_COBRE], { separacion: 18, alt: 'Las tres lupas: iones fijos en la sal seca, iones sueltos en el agua con sal y el cobre con su mar de electrones.' }),
     },
+    mundo: MUNDO_TRES,
     resuelve: {
       pieza: 'quim-enlace',
       generar(s) {
@@ -682,6 +738,36 @@
       respuesta: [letra('D'), ', 10 electrones cada uno'] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): los hornos del acero se forran con MgO. El magnesio entrega
+  // dos electrones y el oxígeno recibe dos: los dos iones quedan con los electrones del neón y con carga doble. El NaF
+  // tiene iones con los mismos 10 electrones, pero de carga simple: la comparación es justa (mismos electrones, otra
+  // carga). Fuentes: MgO funde a 2852 °C y forra hornos de acero, cemento y vidrio (Engineers Ireland, «Sintermagnesia
+  // production»); NaF, unos 990 °C (Honeywell, 990 °C; otras tablas, 993 °C), y su uso en pastas dentales; CaO, más de
+  // 2500 °C (Britannica 2572 °C; otras tablas 2613 °C). El acero funde hacia los 1500 °C (hierro, 1538 °C, CRC). No usa
+  // la sal (apertura) ni el Mg₃N₂ (Predice).
+  const MUNDO_IONICO = {
+    hecho: 'Los hornos del acero se forran por dentro con MgO',
+    parrafos: [
+      'El acero se funde a unos 1500 °C, así que el horno donde se prepara no puede derretirse con él. Por eso muchos hornos de acero, de cemento y de vidrio se forran por dentro con ladrillos de MgO, que en la industria se llama magnesia y aguanta hasta 2852 °C sin fundirse.',
+      ['El magnesio entrega sus dos electrones de valencia y el oxígeno recibe los dos que le faltan para 8, así que los dos iones quedan con los electrones del neón y con carga doble:',
+        { linea: [Cq('Mg²⁺'), ' y ', Cq('O²⁻'), SEP, '(+2) + (−2) = 0', SEP, 'MgO'] },
+        'El NaF que llevan algunas pastas dentales también tiene iones con los electrones del neón, pero de carga simple, y se funde a unos 990 °C.'],
+      ['Con el doble de carga en cada ion, la atracción entre los iones es mucho más fuerte, y separarlos para fundir el sólido pide mucho más calor.'],
+    ],
+    pregunta: {
+      texto: 'La cal viva, que une calcio (grupo 2) con oxígeno, también se usa en hornos. ¿Qué esperas de la temperatura a la que se funde?',
+      opciones: [
+        { id: 'c', texto: 'Muy alta, como la del MgO: sus iones tienen carga doble', correcta: true },
+        { id: 'igual', texto: 'Como la del NaF, porque los dos son iónicos', error: 'QM-IONICO-IGUAL',
+          siFuera: 'Es cierto que los dos son iónicos y que sus iones tienen los electrones de un gas noble. Pero el calcio entrega dos electrones y el oxígeno recibe dos: con carga doble, esos iones se atraen mucho más.' },
+        { id: 'debil', texto: 'Baja, porque el calcio queda débil al entregar dos electrones', error: 'QM-ION-DEBIL',
+          siFuera: 'Es cierto que el calcio entrega dos electrones. Pero al entregarlos no se debilita: queda con los electrones de un gas noble y con carga doble, que atrae con fuerza a cada ion del oxígeno.' },
+      ],
+      porque: 'El calcio, del grupo 2, entrega dos electrones y el oxígeno recibe dos: sus iones tienen carga doble, como en el MgO, y por eso la cal viva se funde a más de 2500 °C.',
+    },
+    fuente: 'Hornos con MgO (2852 °C): Engineers Ireland; NaF (unos 990 °C) y CaO (más de 2500 °C): Honeywell y Britannica.',
+  };
+
   const ionico = {
     id: 'enlace-ionico',
     titulo: 'Enlace iónico: iones y fórmula',
@@ -761,6 +847,7 @@
       voz: 'Cuenta lo que entrega y lo que recibe: deben ser iguales.',
       dibujo: simb(filasCompuesto('Al', 'O').filas, { transfiere: filasCompuesto('Al', 'O').transfiere }),
     },
+    mundo: MUNDO_IONICO,
     resuelve: {
       pieza: 'quim-enlace',
       generar(s) {
@@ -1029,6 +1116,58 @@
       respuesta: [letra('B'), ', FVV'] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): el fósforo en el silicio de un panel solar. Cada silicio
+  // comparte un par con cada uno de sus cuatro vecinos y completa 8; el fósforo trae 5 electrones de valencia, completa 8
+  // con cuatro pares y el quinto no cabe en ningún enlace: queda suelto y lleva la corriente (silicio de tipo n).
+  // Fuentes: HyperPhysics («The Doping of Semiconductors») y TU Delft OCW (Solar Energy, sección 6B); paneles solares en
+  // las islas de los Uros, casi 800 familias (Andina), y la mayoría de los paneles son de silicio cristalino (Argus
+  // Media). La pregunta va al germanio, que trae 4 como el silicio. No usa el N₂ (Predice) ni moléculas de las misiones.
+  const SVG_SILICIO = (() => {
+    const P = [[110, 70], [210, 70], [310, 70], [110, 170], [210, 170], [310, 170], [110, 270], [210, 270], [310, 270]];
+    const lado = (a, b) => {
+      const [x1, y1] = P[a], [x2, y2] = P[b], h = y1 === y2, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const linea = `<line x1="${h ? x1 + 26 : x1}" y1="${h ? y1 : y1 + 26}" x2="${h ? x2 - 26 : x2}" y2="${h ? y2 : y2 - 26}" stroke="currentColor" stroke-width="2"/>`;
+      const puntos = h ? [[mx - 9, my - 9], [mx + 9, my - 9]] : [[mx - 9, my - 9], [mx - 9, my + 9]];
+      return linea + puntos.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" style="fill:var(--c-f)"/>`).join('');
+    };
+    const pares = [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8]];
+    return `<svg viewBox="0 0 520 330" width="520" height="330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${pares.map(([a, b]) => lado(a, b)).join('')}
+    ${P.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="24" style="fill:var(--card)" stroke="currentColor" stroke-width="${k === 4 ? 3.5 : 2}"/>
+    <text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">${k === 4 ? 'P' : 'Si'}</text>`).join('')}
+    <circle cx="238" cy="142" r="5" style="fill:var(--c-f)"/>
+    <path d="M246 136L352 104" style="stroke:var(--c-f)" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="358" y="100" font-size="17" font-weight="700" style="fill:var(--c-f)">el quinto electrón</text>
+    <text x="358" y="122" font-size="17" font-weight="700" style="fill:var(--c-f)">del P: queda suelto</text>
+    <text x="358" y="190" font-size="16" style="fill:var(--muted)">cada raya con dos</text>
+    <text x="358" y="210" font-size="16" style="fill:var(--muted)">puntos es un par</text>
+    <text x="358" y="230" font-size="16" style="fill:var(--muted)">compartido</text>
+  </svg>`;
+  })();
+  const MUNDO_LEWIS = {
+    hecho: 'Los paneles solares llevan fósforo metido en el silicio',
+    parrafos: [
+      'En las islas de los Uros, en el lago Titicaca, cientos de familias tienen luz eléctrica gracias a paneles solares, y la mayoría de los paneles se hacen de silicio. Pero el silicio puro casi no conduce la corriente, así que en una de sus capas se cambian unos pocos átomos de silicio por átomos de fósforo.',
+      ['En el cristal, cada silicio comparte un par de electrones con cada uno de sus cuatro vecinos. El fósforo, en cambio, trae un electrón de valencia más que el silicio:',
+        { linea: ['Si: ', El('4 e⁻'), ' de valencia', SEP, 'P: ', El('5 e⁻'), ' de valencia'] },
+        { linea: ['P con cuatro pares compartidos: ', El('8 e⁻'), ' alrededor'] },
+        'Con esos cuatro pares, el fósforo ya tiene sus 8, y el quinto electrón no cabe en ningún enlace: queda suelto y es el que lleva la corriente.'],
+    ],
+    figura: { svg: SVG_SILICIO, alt: 'Un trozo plano del cristal de silicio: nueve átomos en cuadrícula, unidos por rayas con dos puntos, cada una un par compartido. El del centro es un fósforo; además de sus cuatro pares, tiene un electrón suelto que no está en ningún enlace.' },
+    pregunta: {
+      texto: 'Si en vez de fósforo pusieras germanio, que tiene 4 electrones de valencia como el silicio, ¿quedaría algún electrón suelto?',
+      opciones: [
+        { id: 'c', texto: 'No: sus cuatro electrones caben en los cuatro pares', correcta: true },
+        { id: 'sobra', texto: 'Sí, uno, porque todo átomo nuevo trae uno de más', error: 'QM-IMPUREZA-SOBRA',
+          siFuera: 'Es cierto que con el fósforo sobra uno. Pero sobra porque el fósforo trae 5 electrones y en los pares con sus vecinos solo caben 4; el germanio trae 4, justo los que caben.' },
+        { id: 'cuatro', texto: 'Sí, cuatro, porque el germanio no comparte sus electrones', error: 'QM-SIN-ENLACE',
+          siFuera: 'Sería así si el germanio no se uniera a sus vecinos. Como el silicio, le faltan 4 para tener 8, y los consigue compartiendo un par con cada uno de sus cuatro vecinos.' },
+      ],
+      porque: 'El germanio pone uno de sus 4 electrones en cada par con sus cuatro vecinos y queda con 8 alrededor, igual que el silicio, así que no sobra ninguno.',
+    },
+    fuente: 'Silicio con fósforo: HyperPhysics y TU Delft (energía solar); paneles solares en los Uros: Andina.',
+  };
+
   const lewisIdea = {
     id: 'lewis-octeto',
     titulo: 'Estructuras de Lewis y octeto',
@@ -1106,6 +1245,7 @@
       voz: 'Primero cuenta los electrones; después dibuja.',
       dibujo: lewisDib('CO2'),
     },
+    mundo: MUNDO_LEWIS,
     resuelve: {
       pieza: 'quim-molecula',
       generar(s) {
@@ -1362,6 +1502,35 @@
       respuesta: [letra('C'), ', el nitrógeno'] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): el CO de un brasero se pega al hierro de la hemoglobina con
+  // un enlace dativo (el carbono pone su par libre) y le quita el lugar al oxígeno. Fuentes: StatPearls (NCBI), «Carbon
+  // Monoxide Toxicity»: afinidad 200 a 250 veces la del O₂; StatPearls, «Cyanide Toxicity»: el CN⁻ se une al hierro de
+  // la citocromo c oxidasa. El dibujo del CO no se muestra (su triple enlace se parece al N₂ de la Predice de la idea 3).
+  // No usa el NH₄⁺ (Predice) ni las especies de las misiones (NH₄⁺, H₃O⁺, BF₄⁻, AlCl₄⁻, H₃N–BF₃).
+  const MUNDO_DATIVO = {
+    hecho: 'El CO de un brasero ocupa el lugar del oxígeno',
+    parrafos: [
+      'Un brasero que arde en un cuarto cerrado suelta CO, un gas que no se ve ni huele, y en invierno hay familias que se intoxican así mientras duermen. El CO es peligroso porque se pega al hierro de la hemoglobina, la proteína de la sangre que lleva el oxígeno, de 200 a 250 veces más fuerte que el oxígeno.',
+      ['El carbono del CO tiene un par libre, y el hierro de la hemoglobina tiene un lugar vacío donde recibirlo, así que el carbono pone los dos electrones del enlace:',
+        { linea: ['C → Fe: el carbono pone los ', El('2 e⁻'), ' del par'] },
+        'Es un enlace dativo, y mientras el CO ocupa ese lugar del hierro, el oxígeno no puede unirse ahí y la sangre deja de llevarlo al cuerpo.'],
+    ],
+    pregunta: {
+      texto: 'El ion CN⁻, un veneno de acción rápida, se une al hierro de una proteína de las células con el par libre de su carbono. ¿Qué enlace forma?',
+      opciones: [
+        { id: 'c', texto: 'Un enlace dativo: el carbono pone los dos electrones', correcta: true },
+        { id: 'ionico', texto: 'Un enlace iónico, porque el CN⁻ tiene carga', error: 'QM-DATIVO-IONICO',
+          siFuera: 'Es cierto que el CN⁻ tiene carga negativa. Pero aquí no le entrega electrones al hierro: comparte con él un par, y un par compartido es un enlace covalente, aunque lo ponga un solo átomo.' },
+        { id: 'uno', texto: 'Un enlace común, en el que cada átomo pone un electrón', error: 'QM-DATIVO-UNO',
+          siFuera: 'Así son la mayoría de los enlaces covalentes, bien visto. Pero aquí el carbono pone su par libre entero y el hierro solo ofrece su lugar vacío: los dos electrones vienen del mismo átomo.' },
+        { id: 'hierro', texto: 'Un enlace dativo en el que el hierro pone el par', error: 'QM-DATIVO-ACEPTA',
+          siFuera: 'Es cierto que es un enlace dativo. Pero el par lo pone el átomo que lo tiene libre, y ese es el carbono del CN⁻; el hierro solo lo recibe en su lugar vacío.' },
+      ],
+      porque: 'El carbono del CN⁻ pone su par libre entero y el hierro lo recibe: un solo átomo pone los dos electrones del enlace, y eso es un enlace dativo, como el del CO.',
+    },
+    fuente: 'Afinidad del CO por la hemoglobina (200 a 250 veces la del O₂) y el CN⁻ en el hierro de las células: StatPearls (NCBI).',
+  };
+
   const excepciones = {
     id: 'dativo-excepciones',
     titulo: 'Enlace dativo y excepciones al octeto',
@@ -1442,6 +1611,7 @@
       voz: 'El octeto es una guía: cuenta los electrones siempre.',
       dibujo: radial('PCl5', { alt: 'Estructura de Lewis del PCl₅: el fósforo con cinco enlaces, 10 electrones alrededor.' }),
     },
+    mundo: MUNDO_DATIVO,
     resuelve: {
       pieza: 'quim-molecula',
       generar(s) {
@@ -1694,6 +1864,49 @@
       respuesta: [letra('E'), ', 0, +1 y −1'] },
   ];
 
+  // «En el mundo» de la idea 5 (29 nov; docs/teoria.md, 4k): el limón suelta su H⁺ y el alcohol casi no. Al soltarlo, el
+  // grupo COOH queda como COO⁻, que tiene dos dibujos válidos con la carga en uno u otro oxígeno; el ion real es el
+  // híbrido y sus dos C–O miden lo mismo, 127 pm. En el ion del alcohol la carga quedaría en un solo oxígeno.
+  // Fuente: LibreTexts, «Structure and Properties of Carboxylic Acids» (los dos C–O del carboxilato, 1,27 Å; la carga
+  // repartida entre los dos oxígenos frente al alcóxido, sin resonancia). La pregunta pide el porqué; el texto no lo dice.
+  // No usa el CH₃COO⁻ de los ejemplos ni el HCOO⁻ de las misiones, ni el NO₃⁻ (Predice). Sin nombres de compuestos.
+  const COO = (x0, k) => {
+    const id = s => `${s}${k}`, doble = k === 0 ? 'a' : 'b', simple = k === 0 ? 'b' : 'a';
+    return {
+      atomos: [At(id('r'), 'R', x0 - 1.25, 0), At(id('c'), 'C', x0, 0), At(id('a'), 'O', x0 + 0.75, -1), At(id('b'), 'O', x0 + 0.75, 1)],
+      enlaces: [Bo(id('r'), id('c')), Bo(id('c'), id(doble), 2), Bo(id('c'), id(simple))],
+      pares: [...Pa(id(doble), doble === 'a' ? -110 : 110, doble === 'a' ? -10 : 10), ...Pa(id(simple), 0, simple === 'a' ? -90 : 90, simple === 'a' ? -170 : 170)],
+      cargas: [{ en: id(simple), t: '−', ang: simple === 'a' ? 40 : -40, color: 'h' }],
+    };
+  };
+  const COO_DIB = (() => {
+    const a = COO(0, 0), b = COO(3.9, 1);
+    return { pieza: 'quim-molecula', datos: { atomos: [...a.atomos, ...b.atomos], enlaces: [...a.enlaces, ...b.enlaces], pares: [...a.pares, ...b.pares],
+      cargas: [...a.cargas, ...b.cargas], textos: [{ x: 1.85, y: 0, t: '↔', peso: 700 }], escala: 46, alto: 190,
+      alt: 'Los dos dibujos del grupo COO⁻ que queda cuando el limón suelta su H⁺: en el primero, el oxígeno de arriba lleva el doble enlace y el de abajo la carga negativa; en el segundo, al revés. R es el resto de la molécula.' }, estado: {} };
+  })();
+  const MUNDO_RES = {
+    hecho: 'El limón suelta su H⁺; el alcohol, casi nada',
+    parrafos: [
+      'El jugo de limón es agrio porque sus moléculas sueltan iones H⁺ en el agua, y cada una los suelta desde sus grupos COOH. El alcohol de farmacia también tiene un grupo O–H en cada molécula, pero casi no lo suelta: por eso no pone rojo un papel indicador, como sí lo hace el limón.',
+      ['Cuando un grupo COOH suelta su H⁺, queda un grupo COO⁻ que se puede dibujar de dos maneras, con la carga negativa en uno o en el otro oxígeno. El ion real es el híbrido de los dos dibujos, y sus dos enlaces C–O se miden iguales:',
+        { linea: ['los dos C–O del COO⁻: 127 pm cada uno'] }],
+    ],
+    figura: COO_DIB,
+    pregunta: {
+      texto: '¿Por qué el alcohol, que también tiene un grupo O–H, casi no suelta su H⁺ en el agua?',
+      opciones: [
+        { id: 'c', texto: 'Su ion tendría un solo dibujo, con la carga en un oxígeno', correcta: true },
+        { id: 'hidrogenos', texto: 'Tiene menos átomos de hidrógeno que la molécula del limón', error: 'QM-H-CUENTA',
+          siFuera: 'Es cierto que la molécula del limón tiene muchos hidrógenos. Pero solo se sueltan los que están en un grupo O–H, y el alcohol también tiene uno; lo que cambia es cómo queda el ion que se forma.' },
+        { id: 'ionico', texto: 'El limón es iónico y el alcohol, covalente', error: 'EN5',
+          siFuera: 'Es cierto que el alcohol es covalente. Pero las moléculas del limón también lo son: unen carbono, hidrógeno y oxígeno, tres no metales que comparten pares, y aun así sueltan H⁺ en el agua.' },
+      ],
+      porque: 'Al soltar su H⁺, el alcohol dejaría la carga en un solo oxígeno, sin otro dibujo posible. En el COO⁻ esa carga se reparte entre dos oxígenos, y un ion así jala con menos fuerza al H⁺.',
+    },
+    fuente: 'Enlaces C–O de 127 pm en el ion COO⁻ y su carga repartida frente a la del alcohol: LibreTexts (Carboxylic Acids).',
+  };
+
   const resonancia = {
     id: 'resonancia',
     titulo: 'Resonancia',
@@ -1774,6 +1987,7 @@
       voz: 'Varios dibujos, una sola especie.',
       dibujo: triangular('C', null, { alt: 'Híbrido del CO₃²⁻: tres enlaces C–O iguales, cada uno de orden 4/3.' }),
     },
+    mundo: MUNDO_RES,
     resuelve: {
       pieza: 'quim-molecula',
       generar(s) {
