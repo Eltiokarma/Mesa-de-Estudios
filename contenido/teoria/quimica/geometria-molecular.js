@@ -671,14 +671,20 @@
   // la linaza se enrancia antes. La regla de la idea pone un pi en cada doble, fuera de la línea entre los carbonos. La
   // pregunta cuenta los pi de la cadena de la linaza (solo entre carbonos: el grupo C=O de su extremo no se pregunta).
   // No escribe la hibridación del acetileno (Predice) ni toca la polaridad ni la ebullición de las ideas 3 y 4.
+  // Revisión del Escribidor Escribano (28 nov): los factores 12 y 25 vienen de reseñas que citan a Holman y Elmer (1947),
+  // que no se abrió, y el informe de Fisheries and Oceans Canada da rangos (10-12 y 16-25). El texto ya no da las dos
+  // cifras como medidas: dice «más de diez veces» y «todavía más rápido». El mecanismo también estaba simplificado de más:
+  // el oxígeno no ataca el pi, sino los carbonos vecinos a cada doble (posiciones alílicas y, entre dos dobles,
+  // bisalílicas). El texto ya no dice que el pi quede «más expuesto»; dice que el ataque empieza junto a cada doble, así
+  // que contar los pi es contar los puntos de partida. Por confirmar abriendo el artículo de 1947 antes de publicar.
   const MUNDO_HIB = {
     hecho: 'El aceite se pone rancio por sus enlaces dobles',
     parrafos: [
       'Una botella de aceite abierta se pone rancia con los meses, porque el oxígeno del aire ataca sus cadenas de carbono y les cambia el olor y el sabor. El ataque empieza junto a los enlaces dobles C=C de cada cadena, así que importa cuántos dobles tiene.',
-      'En pruebas de laboratorio, una cadena con dos dobles se oxida unas 12 veces más rápido que una con uno solo, y una con tres, unas 25 veces más rápido. El aceite de oliva tiene sobre todo cadenas con un doble, y el de linaza, cadenas con tres; por eso la linaza se enrancia mucho antes.',
+      'En pruebas de laboratorio, una cadena con dos dobles se oxidó más de diez veces más rápido que una con uno solo, y una con tres, más rápido todavía. El aceite de oliva tiene sobre todo cadenas con un doble, y el de linaza, sobre todo cadenas con tres; por eso la linaza se enrancia mucho antes.',
       ['Según la regla, cada enlace doble tiene un sigma y además un pi:',
         { linea: ['C=C: 1 σ + 1 π'] },
-        'El sigma va en la línea que une a los dos carbonos, y el pi queda por encima y por debajo de ella, más expuesto. Cada doble es un punto débil de la cadena, y el oxígeno empieza su ataque junto a esos puntos.'],
+        'El sigma va en la línea que une a los dos carbonos, y el pi queda por encima y por debajo de ella. El oxígeno empieza su ataque en los carbonos vecinos a cada doble, así que cada pi marca un punto débil de la cadena.'],
     ],
     figura: { pieza: 'quim-molecula', datos: {
       atomos: [Ah('a', 'CH₂', -1.95, 0.35), Ah('b', 'CH', -0.65, -0.35), Ah('c', 'CH', 0.65, -0.35), Ah('d', 'CH₂', 1.95, 0.35)],
@@ -699,7 +705,7 @@
       ],
       porque: 'Todo enlace tiene un sigma, y cada doble suma un pi, así que tres dobles dan tres pi. Son tres puntos débiles por cadena, frente al único del aceite de oliva, y por eso la linaza se enrancia antes.',
     },
-    fuente: 'Oxidación de cadenas con 1, 2 y 3 dobles: Holman y Elmer, JAOCS (1947); composición de aceites de oliva y linaza, PMC.',
+    fuente: 'Cadenas con 1, 2 y 3 dobles: Holman y Elmer (1947), citado por Fisheries and Oceans Canada; aceites de oliva y linaza: PMC.',
   };
 
   const hibridacion = {
@@ -1362,6 +1368,8 @@
   // alcohol, a 82,5 °C (ACS, Molecule of the Week). La pregunta va a la butanona (79,6 °C, ATSDR, tabla de Weast 1988):
   // la misma atracción que la acetona y un carbono más, así que hierve más alto que ella y todavía por debajo del alcohol.
   // No usa el hielo de la apertura y del ejemplo, la olla de Juliaca, el metanol del juego ni el H₂S de la Predice.
+  // Revisión del Escribidor Escribano (28 nov): «El quitaesmalte común es acetona» pasa a «suele ser», porque también se
+  // venden quitaesmaltes sin acetona (de acetato de etilo).
   const SVG_EB = (() => {
     const y0 = 250, esc = 2, barra = (x, t, nom, txt) => `<rect x="${x}" y="${y0 - t * esc}" width="90" height="${t * esc}" rx="6" style="fill:var(--c-h)" fill-opacity=".85"/>
       <text x="${x + 45}" y="${y0 - t * esc - 12}" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--c-h)">${txt}</text>
@@ -1375,7 +1383,7 @@
   const MUNDO_FZ = {
     hecho: 'El quitaesmalte se evapora antes que el alcohol isopropílico',
     parrafos: [
-      ['El quitaesmalte común es acetona, y el alcohol que se vende para limpiar equipos electrónicos es alcohol isopropílico. Las dos moléculas tienen tres carbonos, un oxígeno en el carbono del medio y casi la misma masa, pero no hierven a la misma temperatura:',
+      ['El quitaesmalte común suele ser acetona, y el alcohol que se vende para limpiar equipos electrónicos es alcohol isopropílico. Las dos moléculas tienen tres carbonos, un oxígeno en el carbono del medio y casi la misma masa, pero no hierven a la misma temperatura:',
         { linea: ['acetona: ', Te('56 °C'), SEP, 'alcohol isopropílico: ', Te('82,5 °C')] }],
       'La diferencia está en cómo se atraen las moléculas entre sí. El alcohol tiene un H unido a su oxígeno y forma puentes de hidrógeno con las vecinas, mientras que la acetona solo se atrae por dipolo-dipolo y London. Con menos atracción, las moléculas de acetona se separan antes, y por eso el quitaesmalte se evapora enseguida.',
     ],
