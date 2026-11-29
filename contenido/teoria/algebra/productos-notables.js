@@ -365,9 +365,10 @@
   //      condición de 1 en 10 000 de la pregunta es un caso supuesto, no un dato.
   //   2. (Cambiado el 28 nov: el horizonte repetía geometria.circunferencia; ahora es el método de Fermat, con sus
   //      fuentes encima de MUNDO_SXD.)
-  //   3. Dilatación: aluminio, 25 y 75 millonésimas por °C (lineal y de volumen); acero, 12 y 35; β ≈ 3α (OpenStax,
-  //      College Physics, 13.2, tabla 13.2).
-  //   4. Lado del dodecágono regular: 2R sen 15° = R(√6 − √2)/2 ≈ 0,5176 R (MathWorld, «Regular Dodecagon»).
+  //   3. (Cambiado el 29 nov: la dilatación era de física; ahora, los tres sensores que votan en un avión, con sus
+  //      fuentes encima de MUNDO_CUBO.)
+  //   4. (Cambiado el 29 nov: el reloj era un problema con contexto; ahora, el algoritmo de Gauss y Legendre para π,
+  //      con sus fuentes encima de MUNDO_RD.)
   //   5. La señal PARE (R-1) es octogonal, de fondo rojo y letras blancas (Manual de Dispositivos de Control de Tránsito
   //      Automotor del MTC, RD 26-2024-MTC/18). POR VERIFICAR en el manual mismo: la forma se confirmó en fuentes
   //      secundarias (Interseguro; la lista de señales peruanas de OpenStreetMap) porque el PDF no abrió desde esta
@@ -462,74 +463,76 @@
     };
   })();
 
-  // Revisión del Escribidor Escribano (28 nov): «el acero repite la cuenta con 12 y unas 35» decía una igualdad que no es
-  // (35 no es 3 · 12); ahora «casi el triple». Cuentas rehechas: b = 0,025 cm, 3a²b = 7,5 cm³ (0,75 %), 3ab² = 0,01875.
-  // Nota para Gerson: el hecho es de física (coeficiente de dilatación); lo explica la regla del cubo, pero se siente de
-  // física y no de la vida diaria.
+  // Pase del 29 nov (revisión aparte, docs/teoria.md 4k, criterios 9 a 11): la dilatación del metal se cambió porque es
+  // de física y Gerson la dio por floja; ahora, los tres sensores de un avión que votan. Las ocho piezas del cubo son los
+  // ocho casos de tres sensores (cada uno funciona, a, o falla, b): a³, tres a²b, tres ab² y b³. Datos verificados en la
+  // web el 29 nov: ATSB, informe del vuelo QF72 (A330, AO-2008-070): tres ADIRU con su sensor de ángulo de ataque, y las
+  // computadoras de vuelo comparan cada valor con la mediana de los tres para descartar el que se aleja. KNKT, informe
+  // final del vuelo 610 de Lion Air (29 oct 2018, publicado el 25 oct 2019): el MCAS del 737 MAX dependía de un solo
+  // sensor, que estaba descalibrado 21°, y eso contribuyó al accidente. La falla de 1 en 1000 por sensor es un supuesto,
+  // no un dato del fabricante; el texto dice que la cuenta vale si cada sensor falla por su cuenta (en el A320, el hielo
+  // llegó a bloquear dos sensores a la vez: EASA AD 2015-0135). Cuentas: 3ab² + b³ con b = 0,001 ≈ 3,0 · 10⁻⁶; con
+  // b = 0,01, 2,98 · 10⁻⁴. Sin números de la Predice (7, 10, 343, 133) ni de «Así se resuelve».
   const MUNDO_CUBO = (() => {
-    const a = 10, b = a * 25e-6 * 100, v1 = 3 * a * a * b, v2 = 3 * a * b * b, v3 = b ** 3;
+    const b = 0.001, a = 1 - b, voto = 3 * a * b * b + b ** 3;
+    const b2 = 0.01, a2 = 1 - b2, voto2 = 3 * a2 * b2 * b2 + b2 ** 3;
     return {
-      hecho: 'El calor agranda el volumen el triple que el largo',
+      hecho: 'Por qué un avión lleva tres sensores que votan',
       parrafos: [
-        'Las tablas de física dicen cuánto se alarga cada centímetro de un metal por cada grado que se calienta, y para el aluminio son 25 millonésimas. La misma tabla da para su volumen 75 millonésimas por grado, justo el triple, y para el acero da 12 y 35, casi el triple.',
-        ['Un cubo de aluminio de ', T1(`${a} cm`), ` de arista que se calienta 100 °C alarga cada arista `, T2(`${f(b, 3)} cm`), ', y el cubo nuevo se parte en las ocho piezas:',
-          { linea: ['(', T1(a), ' + ', T2(f(b, 3)), ')³ = ', T1('1000'), ' + ', PM(f(v1, 1)), ' + ', f(v2, 5), ' + ', T2(f(v3, 9))] },
-          `Las tres piezas a²b, placas delgadas, suman ${f(v1, 1)} cm³, el ${f(v1 / 10, 2)} % del cubo, mientras la arista creció el ${f(b * 10, 2)} %; las demás piezas son tan finas que las tablas no las cuentan.`],
+        'Aviones como el Airbus A330 llevan tres sensores del ángulo con que el ala corta el aire, y sus computadoras descartan la lectura que se aleja del valor del medio. En 2018, en cambio, un sistema del Boeing 737 MAX que dependía de un solo sensor, mal calibrado, contribuyó a la caída de un avión de Lion Air.',
+        ['Si cada sensor funciona con probabilidad ', T1('a'), ' y falla con ', T2('b'), ', los tres reparten los casos en las ocho piezas del cubo:',
+          { linea: ['(', T1('a'), ' + ', T2('b'), ')³ = ', T1('a'), '³ + ', PM('3a²b'), ' + 3', T1('a'), T2('b'), '² + ', T2('b'), '³ = 1'] },
+          `Si falla uno, ganan el voto los otros dos, y el avión solo se engaña en 3ab² y b³. Si los sensores fallan por separado, 1 vez en 1000 cada uno, pasa unas ${f(voto * 1e6, 0)} veces en un millón.`],
       ],
       pregunta: {
-        texto: 'El acero se alarga unas 12 millonésimas por cada grado. ¿Cuánto crece su volumen por grado, más o menos?',
+        texto: 'Si cada sensor fallara 1 vez de cada 100, con b igual a 0,01, ¿qué parte de las veces se equivocaría el voto de los tres?',
         opciones: [
-          { id: 'c', texto: 'Unas 36 millonésimas', correcta: true },
-          { id: 'igual', texto: 'Unas 12 millonésimas, lo mismo que el largo', error: 'TAL-CUBO-IGUAL', siFuera: 'Bien que el volumen crezca con el largo. Pero crecen las tres aristas, y cada una aporta su placa: son tres placas, no una.' },
-          { id: 'dos', texto: 'Unas 24 millonésimas', error: 'TAL-CUBO-AREA', siFuera: 'Bien que crezca más que el largo. Pero el doble es lo que crece un área, con sus dos franjas; un cubo tiene tres placas.' },
-          { id: 'cubo', texto: 'Unas 1728 millonésimas, 12 al cubo', error: 'AL8', siFuera: 'Bien pensar en el cubo. Pero se eleva al cubo la arista entera, 1 más lo que crece, y casi todo sale en las tres placas.' },
+          { id: 'c', texto: 'Casi 3 de cada 10 000', correcta: true },
+          { id: 'tres', texto: '1 de cada millón, si fallan los tres', error: 'AL8',
+            siFuera: 'Bien que b³ sea un caso en que el voto se equivoca. Pero también se equivoca cuando fallan dos: faltan las tres piezas ab², que pesan mucho más.' },
+          { id: 'medio', texto: '3 de cada 100', error: 'TAL-CUBO-TRES',
+            siFuera: 'Bien contar tres maneras. Pero en las piezas a²b falla uno solo, y ahí los otros dos ganan el voto; el voto se equivoca en ab² y b³.' },
+          { id: 'uno', texto: '1 de cada 100, como un sensor solo', error: 'TAL-CUBO-IGUAL',
+            siFuera: 'Bien que cada sensor falle 1 vez de cada 100. Pero el voto necesita que fallen dos a la vez, y eso es mucho más raro.' },
         ],
-        porque: 'Con arista 1 + b, el cubo es 1 + 3b + 3b² + b³, y con b tan chico solo pesan las tres placas: 3 · 12 = 36 millonésimas (las tablas dan 35).',
+        porque: `El voto se equivoca en 3ab² + b³ = 3 · ${f(a2, 2)} · ${f(b2 * b2, 4)} + ${f(b2 ** 3, 6)} ≈ ${f(voto2, 6)}, casi 3 de cada 10 000.`,
       },
-      fuente: 'OpenStax, College Physics, sección 13.2 y tabla 13.2: aluminio 25 y 75, acero 12 y 35 millonésimas por °C.',
+      fuente: 'ATSB, informe del vuelo QF72 (AO-2008-070): tres sensores y su valor del medio; KNKT, informe final del vuelo 610 de Lion Air.',
     };
   })();
 
+  // Pase del 29 nov (revisión aparte, docs/teoria.md 4k, criterios 9 a 11): la distancia entre dos marcas del reloj se
+  // cambió porque era un problema con contexto (Gerson la dio por floja); ahora, por qué el algoritmo de Gauss y Legendre
+  // da π tan rápido. Lo que el promedio de x e y le lleva a su media geométrica es (x + y − 2√(xy))/2, el radicando de
+  // un radical doble, que la regla vuelve (√x − √y)²/2: la diferencia sale al cuadrado y las cifras que coinciden se
+  // duplican en cada paso. Datos verificados en la web el 29 nov: D. Takahashi, página del cálculo (Universidad de
+  // Tsukuba, hpcs.cs.tsukuba.ac.jp/~daisuke/pi.html) y nota de prensa del 17 ago 2009: 2 576 980 370 000 cifras con el
+  // algoritmo de Gauss y Legendre, comprobadas con el de Borwein; que el algoritmo duplica las cifras correctas en cada
+  // paso es su propiedad conocida (convergencia cuadrática). Cuentas: x = 1, y = 0,98 → 0,99 − √0,98 ≈ 0,00005; con 3 y
+  // 2, √(5 − 2√6) = √3 − √2 ≈ 0,32 y (5 − 2√6)/2 ≈ 0,05. Sin el 7 − 2√12 de la Predice.
   const MUNDO_RD = (() => {
-    const s6 = Math.sqrt(6), s2 = Math.sqrt(2), d = s6 - s2, D = s6 + s2;
-    // El reloj: 12 marcas en un círculo de radio 2 dm (90 px), y la cuerda entre las 12 y la 1.
-    const cx = 150, cy = 140, r = 100, pt = (k, rr) => [cx + rr * Math.sin(k * Math.PI / 6), cy - rr * Math.cos(k * Math.PI / 6)].map(n => Math.round(n * 10) / 10);
-    const marcas = Array.from({ length: 12 }, (_, k) => { const [x1, y1] = pt(k, r - 12), [x2, y2] = pt(k, r); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="3"/>`; }).join('');
-    const [ax, ay] = pt(0, r), [bx, by] = pt(1, r);
-    const svg = `<svg viewBox="0 0 300 280" width="300" height="280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="2"/>
-      ${marcas}
-      <line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" style="stroke:var(--muted)" stroke-width="2"/>
-      <line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" style="stroke:var(--muted)" stroke-width="2"/>
-      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" style="stroke:var(--c-f)" stroke-width="4"/>
-      <circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>
-      <text x="${cx - 46}" y="${cy - 40}" font-size="15" fill="currentColor">2 dm</text>
-      <text x="${cx + 14}" y="${cy - 52}" font-size="14" fill="currentColor">30°</text>
-      <text x="${(ax + bx) / 2 + 8}" y="${ay - 6}" font-size="20" font-weight="800" style="fill:var(--c-f)">d</text>
-      <text x="${cx}" y="270" text-anchor="middle" font-size="13" style="fill:var(--muted)">doce marcas, una cada 30°</text>
-    </svg>`;
+    const x = 1, y = 0.98, paso = (x + y) / 2 - Math.sqrt(x * y);
+    const s3 = Math.sqrt(3), s2 = Math.sqrt(2);
+    const xx = T1('x'), yy = T2('y');
     return {
-      hecho: 'La distancia entre dos marcas seguidas de un reloj',
+      hecho: 'Por qué un método de Gauss calcula π tan rápido',
       parrafos: [
-        ['Las doce marcas de las horas de un reloj de pared reparten la vuelta en partes iguales de 30°. En un reloj de 2 dm de radio, Pitágoras y la mitad de un triángulo equilátero dan la distancia d entre dos marcas seguidas, y sale con una raíz dentro de otra:',
-          { linea: ['d = ', { raiz: ['8 − 2', { raiz: ['12'] }] }, ' dm'] }],
-        ['Para calcularla con raíces conocidas sirve la regla: ', T1('6'), ' y ', T2('2'), ' suman 8 y multiplican 12, así que se abre en dos raíces simples:',
-          { linea: [{ raiz: ['8 − 2', { raiz: ['12'] }] }, ' = ', T1('√6'), ' − ', T2('√2'), ` ≈ ${f(s6, 3)} − ${f(s2, 3)} ≈ ${f(d, 3)} dm`] },
-          `Dos marcas seguidas quedan a unos ${f(d * 10, 2)} cm, un poco más que la mitad del radio, y con esa abertura un compás recorre el borde en doce pasos iguales.`],
+        'En 2009, el equipo de Daisuke Takahashi, de la Universidad de Tsukuba, calculó más de 2,5 billones de cifras de π con el algoritmo de Gauss y Legendre. Entre otras cuentas, en cada paso el algoritmo cambia dos números por su promedio y por la raíz de su producto, que se llama media geométrica.',
+        ['Lo que el promedio de ', xx, ' e ', yy, ' le lleva a su media geométrica tiene arriba lo que va dentro de un radical doble, y la regla lo vuelve un cuadrado:',
+          { linea: [{ frac: [[xx, ' + ', yy], '2'] }, ' − ', { raiz: [xx, yy] }, ' = ', { frac: [[xx, ' + ', yy, ' − 2', { raiz: [xx, yy] }], '2'] }, ' = ', { frac: [['(', { raiz: [xx] }, ' − ', { raiz: [yy] }, ')²'], '2'] }] },
+          `Como la diferencia sale al cuadrado, dos números separados por ${f(x - y, 2)} quedan a unas ${f(paso, 5)} después de un paso, y las cifras en que coinciden casi se duplican.`],
       ],
-      figura: { svg, alt: 'Un reloj de 2 dm de radio con sus doce marcas, una cada 30°. Dos radios van a la marca de las 12 y a la de la 1, y entre esas dos marcas está la distancia d.' },
       pregunta: {
-        texto: [
-          'En el mismo reloj, la marca de las 12 y la de las 5 están a ', { raiz: ['8 + 2', { raiz: ['12'] }] }, ' dm. ¿A qué es igual esa distancia?'],
+        texto: ['Con 3 y 2, el doble de lo que el promedio le lleva a la media geométrica es 5 − 2√6. ¿A qué es igual ', { raiz: ['5 − 2', { raiz: ['6'] }] }, '?'],
         opciones: [
-          { id: 'c', texto: '√6 + √2', correcta: true },
-          { id: 'reparte', texto: '√8 + √12', error: 'AL9', siFuera: 'Bien buscar dos raíces simples. Pero la raíz grande no se reparte sobre la suma: √8 + √12 da casi 6,3 dm, más que el diámetro del reloj.' },
-          { id: 'par', texto: '√7 + 1', error: 'TAL-RD-PRODUCTO', siFuera: 'Bien: 7 + 1 = 8. Pero 7 · 1 = 7, no 12; los dos números tienen que sumar 8 y también multiplicar 12.' },
-          { id: 'signo', texto: '√6 − √2', error: 'TAL-RD-SIGNO', siFuera: 'Bien 6 y 2, que suman 8 y multiplican 12. Pero adentro hay un más, y el signo de afuera es el mismo.' },
+          { id: 'c', texto: '√3 − √2', correcta: true },
+          { id: 'reparte', texto: '√5 − √6', error: 'AL9', siFuera: 'Bien buscar dos raíces simples. Pero la raíz grande no se reparte sobre la resta, y √5 − √6 sale negativo, como ninguna raíz.' },
+          { id: 'orden', texto: '√2 − √3', error: 'TAL-RD-ORDEN', siFuera: 'Bien 3 y 2, que suman 5 y multiplican 6. Pero √2 − √3 es negativo, y una raíz no lo es: va primero la raíz mayor.' },
+          { id: 'par', texto: '√4 − 1, que es 1', error: 'TAL-RD-PRODUCTO', siFuera: 'Bien: 4 + 1 = 5. Pero 4 · 1 = 4, no 6; los dos números tienen que sumar 5 y también multiplicar 6.' },
         ],
-        porque: `Se buscan dos números que sumen 8 y multipliquen 12: 6 y 2. Con más adentro va más afuera, √6 + √2 ≈ ${f(D, 2)} dm, casi el diámetro.`,
+        porque: `3 y 2 suman 5 y multiplican 6, así que la raíz es √3 − √2 ≈ ${f(s3 - s2, 2)}; su cuadrado entre 2 da unas ${f((s3 - s2) ** 2 / 2, 2)}, lo que 2,5 le lleva a √6.`,
       },
-      fuente: 'Lado del dodecágono regular de radio R: 2R sen 15° = R(√6 − √2)/2, unos 0,5176 R (MathWorld, Regular Dodecagon).',
+      fuente: 'D. Takahashi, Universidad de Tsukuba (2009): 2 576 980 370 000 cifras de π con el algoritmo de Gauss y Legendre.',
     };
   })();
 
