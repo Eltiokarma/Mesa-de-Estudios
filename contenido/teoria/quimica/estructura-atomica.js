@@ -997,30 +997,34 @@
       respuesta: [letra('D'), ', que el hidrógeno dé pocos colores'] },
   ];
 
-  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el letrero de neón. Bohr: el electrón solo ocupa niveles
-  // fijos y, al bajar, suelta la diferencia como luz de un color fijo; por eso el neón brilla siempre rojo anaranjado y,
-  // para el azul, los letreros usan argón con un poco de mercurio. La pregunta va al átomo sin niveles (antes de Bohr):
-  // bajadas de cualquier tamaño, luz de todos los colores. No repite la prueba de llama (ejemplo «La firma de cada
-  // elemento») ni el castillo de la apertura. Fuentes: APS News (dic. 2015, «Neon lights debut at Paris Motor Show»:
-  // Claude, 1910, tubos rojos), NIST (el neón da rojo anaranjado) e IAEI Magazine (tabla de gases: argón con mercurio, azul).
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): la luz de sodio de los postes. Bohr: el electrón solo ocupa
+  // niveles fijos y, al bajar, suelta la diferencia como luz de un color fijo; por eso la lámpara de vapor de sodio da
+  // casi toda su luz en el amarillo anaranjado (líneas D, 589,0 y 589,6 nm; en las de alta presión, ensanchadas) y bajo
+  // ella los colores se ven apagados (índice de reproducción cromática muy bajo). La pregunta va al átomo sin niveles
+  // (antes de Bohr): bajadas de cualquier tamaño, luz de todos los colores. Fuentes: RP Photonics, «Sodium vapor lamps»;
+  // recambio de luminarias de sodio por LED en Lima y Callao (Enel X, nota en Corresponsables; caso de La Punta, Signify).
+  // Revisión del Escribidor Escribano (28 nov): antes era el letrero de neón, pero el neón de los letreros ya está en
+  // «Tabla periódica» (Lee de la idea 1, ejemplos y glosario) y en un ejemplo de «Mol y composición»: un hecho, una vez
+  // (4k, criterio 10). Se pasó a la lámpara de sodio y se conservó la pregunta. Ojo: el ejemplo «La firma de cada
+  // elemento» usa el amarillo del sodio en la llama; aquí la consecuencia es otra (los colores apagados de la calle).
   const MUNDO_MODELOS = {
-    hecho: 'El neón de un letrero brilla siempre rojo anaranjado',
+    hecho: 'Bajo las lámparas de sodio, los colores se apagan',
     parrafos: [
-      'Un letrero de neón es un tubo de vidrio con un poco de gas neón y un electrodo en cada punta. Cuando pasa la corriente, el gas brilla con un rojo anaranjado que es siempre el mismo, y para que un tubo dé luz azul, el fabricante tiene que cambiar de gas: usa argón con un poco de mercurio.',
-      'La corriente les da energía a los electrones del neón, que suben a niveles más altos. Al bajar, cada electrón suelta la diferencia de energía entre dos niveles, y como los niveles del neón son fijos, esas diferencias también lo son: salen siempre los mismos colores, que juntos se ven rojo anaranjado.',
+      'En muchas calles del Perú, los postes que todavía no se cambian a LED alumbran con una luz amarilla anaranjada, la de las lámparas de vapor de sodio. Bajo esa luz, la ropa y los autos pierden sus colores y casi todo se ve en tonos de amarillo, marrón y gris.',
+      'La corriente les da energía a los electrones del sodio, que suben a niveles más altos. Al bajar, cada electrón suelta la diferencia de energía entre dos niveles, y como los niveles del sodio son fijos, casi toda la luz sale amarilla anaranjada, y un objeto no puede mostrar un color que no le llega.',
     ],
     pregunta: {
-      texto: 'Antes de Bohr, se pensaba que el electrón podía tener cualquier energía. Si fuera así, ¿qué luz daría el tubo de neón?',
+      texto: 'Antes de Bohr, se pensaba que el electrón podía tener cualquier energía. Si fuera así, ¿qué luz daría la lámpara de sodio?',
       opciones: [
         { id: 'c', texto: 'Una mezcla de todos los colores, sin un color propio', correcta: true },
-        { id: 'gas', texto: 'El mismo rojo anaranjado, porque ese color es del neón', error: 'QM-COLOR-SUSTANCIA',
-          siFuera: 'Es cierto que el rojo anaranjado es propio del neón. Pero lo que fija ese color son sus niveles: si el electrón pudiera tener cualquier energía, bajaría en saltos de cualquier tamaño y saldría luz de todos los colores.' },
+        { id: 'gas', texto: 'El mismo amarillo anaranjado, porque ese color es del sodio', error: 'QM-COLOR-SUSTANCIA',
+          siFuera: 'Es cierto que el amarillo anaranjado es propio del sodio. Pero lo que fija ese color son sus niveles: si el electrón pudiera tener cualquier energía, bajaría en saltos de cualquier tamaño y saldría luz de todos los colores.' },
         { id: 'corriente', texto: 'Su color dependería solo de cuánta corriente le das', error: 'QM-COLOR-INTENSIDAD',
-          siFuera: 'Es cierto que con más corriente el tubo brilla más, porque más electrones suben y bajan. Pero sin niveles fijos cada bajada podría ser de cualquier tamaño, así que con poca o con mucha corriente saldrían todos los colores.' },
+          siFuera: 'Es cierto que con más corriente la lámpara brilla más, porque más electrones suben y bajan. Pero sin niveles fijos cada bajada podría ser de cualquier tamaño, así que con poca o con mucha corriente saldrían todos los colores.' },
       ],
-      porque: 'Con niveles fijos, cada bajada suelta una energía fija, que es un color fijo. Sin niveles, las bajadas serían de cualquier tamaño, y la luz del tubo traería todos los colores mezclados.',
+      porque: 'Con niveles fijos, cada bajada suelta una energía fija, que es un color fijo. Sin niveles, las bajadas serían de cualquier tamaño, y la lámpara daría todos los colores mezclados.',
     },
-    fuente: 'Letreros de neón y el color de cada gas: APS News (2015), NIST e IAEI Magazine; modelo de Bohr (1913).',
+    fuente: 'Lámparas de vapor de sodio: RP Photonics; recambio a LED en Lima y Callao: Enel X; modelo de Bohr (1913).',
   };
 
   const modelos = {
@@ -1390,27 +1394,30 @@
   // el oxígeno. Fuentes: History.com y World History Encyclopedia (Hindenburg, Lakehurst, 6 de mayo de 1937, 36 muertos de
   // 97 a bordo; diseñado para helio, inflado con hidrógeno por la restricción de exportación de EE. UU.). La pregunta pide
   // los niveles 1 y 2 (10, el neón): ni el 32 de Predice ni su cuenta.
+  // Revisión del Escribidor Escribano (28 nov): el Hindenburg se queda, porque no está en otra parte de la app, pero se
+  // quitaron «los globos de las fiestas» y el neón de la pregunta: los globos de helio y el neón de los letreros abren la
+  // idea 1 de «Tabla periódica» («Tres gases tranquilos… ¿Será casualidad?»), y una pregunta que ya decía que el átomo de
+  // 10 electrones «tampoco reacciona» le quitaba la sorpresa a esa tarjeta. La pregunta pasa al tercer electrón del litio,
+  // que no cabe en el nivel 1 (ni el 32 de Predice ni el electrón 37 de la idea 4).
   const MUNDO_CUANTICOS = {
-    hecho: 'El globo de helio no arde; el de hidrógeno, sí',
+    hecho: 'El Hindenburg ardió porque iba inflado con hidrógeno',
     parrafos: [
-      'El 6 de mayo de 1937, el dirigible Hindenburg se incendió al aterrizar en Estados Unidos, y murieron 36 de las 97 personas que llevaba. Iba inflado con hidrógeno, que arde al juntarse con el oxígeno del aire, aunque lo habían diseñado para helio, el gas que no arde y que hoy infla los globos de las fiestas.',
+      'El 6 de mayo de 1937, el dirigible Hindenburg se incendió al aterrizar en Estados Unidos, y murieron 36 de las 97 personas que llevaba. Iba inflado con hidrógeno, que arde al juntarse con el oxígeno del aire, aunque lo habían diseñado para llevar helio, un gas que no arde.',
       ['En el nivel 1, ℓ solo puede valer 0, así que ese piso tiene un único orbital, el 1s, y guarda dos electrones:',
         { linea: ['n = 1:  2 · 1² = ', Ee('2 electrones')] },
         'El helio tiene dos electrones y llena ese nivel: no le sobra ni le falta ninguno para compartir. El hidrógeno tiene uno solo y deja libre un sitio, que llena al unirse con el oxígeno del aire.'],
     ],
     figura: HOTEL([{ nombre: '1s', e: 2 }], { rotulo: 'Helio: el piso 1, lleno con dos' }),
     pregunta: {
-      texto: 'Un átomo que llena por completo sus niveles 1 y 2, y nada más, tampoco reacciona. ¿Cuántos electrones tiene?',
+      texto: 'El litio tiene tres electrones, uno más que el helio. ¿En qué nivel queda el tercero?',
       opciones: [
-        { id: 'c', texto: '10', correcta: true },
-        { id: 'ultimo', texto: '8', error: 'QM-SOLO-ULTIMO',
-          siFuera: 'Ocho electrones caben en el nivel 2, bien contados. Pero el átomo también llena el nivel 1, que guarda otros dos, y esos electrones cuentan igual.' },
-        { id: 'orbitales', texto: '5', error: 'QM-ORBITAL-ELECTRON',
-          siFuera: 'Cinco son los orbitales de los niveles 1 y 2 juntos, uno en el primero y cuatro en el segundo. Pero en cada orbital caben dos electrones, así que faltó multiplicar por 2.' },
-        { id: '2n', texto: '6', error: 'QM-2N',
-          siFuera: 'Es cierto que el nivel 1 guarda dos electrones. Pero el nivel 2 no guarda cuatro: tiene el 2s y el 2p, con cuatro orbitales, así que guarda 2 · 2² = 8.' },
+        { id: 'c', texto: 'En el nivel 2, porque el nivel 1 ya está lleno', correcta: true },
+        { id: 'nivel1', texto: 'En el nivel 1, junto a los otros dos', error: 'QM-NIVEL-SIN-TOPE',
+          siFuera: 'Es cierto que el nivel 1 es el de menor energía y se ocupa primero. Pero en ese nivel ℓ solo vale 0: tiene un orbital y caben dos electrones, así que el tercero ya no entra.' },
+        { id: 'orbital', texto: 'En otro orbital del nivel 1, porque el 1s está lleno', error: 'QM-L-RANGO',
+          siFuera: 'Es cierto que el 1s lleno no recibe un tercer electrón. Pero el nivel 1 no tiene otro orbital: ℓ llega hasta n − 1, y con n = 1 solo vale 0. El tercero sube al nivel 2.' },
       ],
-      porque: 'El nivel 1 guarda 2 · 1² = 2 electrones y el nivel 2, 2 · 2² = 8: juntos son 10, los del neón, otro gas que no arde.',
+      porque: 'En el nivel 1, ℓ solo vale 0: hay un orbital, el 1s, y caben 2 · 1² = 2 electrones. El litio ya los ocupa con dos, y su tercer electrón tiene que ir al nivel 2.',
     },
     fuente: 'Hindenburg (1937, 36 muertos de 97, inflado con hidrógeno): History.com y World History Encyclopedia.',
   };
@@ -1819,10 +1826,14 @@
   // mayoría de los detectores de humo. Fuentes: Los Alamos, Actinide Research Quarterly («Source of the actinide
   // concept»); LBL, «Glenn Seaborg's Greatest Hits». Al principio se escogieron las tierras raras y el neodimio, pero
   // «Tabla periódica» (idea 3) ya los usa (29 nov): un hecho, una vez. La pregunta va a la fila 6 (4f contra 5d y 6p).
+  // Revisión del Escribidor Escribano (28 nov): «la mayoría de los detectores» pasó a «muchos detectores» (en los
+  // edificios abundan los fotoeléctricos, sin americio; no se pudo confirmar la proporción) y se nombra el americio-241;
+  // la pregunta dice el precio del 6s con su cuenta, y el porque ya no habla de «la fila suelta de arriba», que no se
+  // entendía: las tierras raras van en una fila aparte, debajo de la tabla.
   const MUNDO_CONFIG = {
     hecho: 'El americio de los detectores se halló moviendo una fila',
     parrafos: [
-      'La mayoría de los detectores de humo que ves en el techo de oficinas y centros comerciales lleva una pizca de americio, un elemento que se fabrica en reactores nucleares. El químico Glenn Seaborg y su equipo lo identificaron en 1944, después de fallar mientras lo buscaban con la química de otros metales.',
+      'Muchos detectores de humo, los que se ponen en el techo de casas y oficinas, llevan una pizca de americio-241, un elemento que se fabrica en reactores nucleares. El químico Glenn Seaborg y su equipo lo identificaron en 1944, después de fallar mientras lo buscaban con la química de otros metales.',
       ['Hasta entonces, la tabla ponía al uranio debajo del wolframio, como si en la fila 7 se llenara el 6d. Pero después del 7s el 5f empata con el 6d y gana por su menor n:',
         { linea: ['7s: 7 + 0 = 7'] },
         { linea: ['5f: 5 + 3 = 8   ·   6d: 6 + 2 = 8'] },
@@ -1831,7 +1842,7 @@
     ],
     figura: HOTEL([{ nombre: '7s', e: 2 }, { nombre: '5f', e: 7 }, { nombre: '6d', e: 0, vacia: true }], { precios: true, rotulo: 'Americio: [Rn] 7s² 5f⁷' }),
     pregunta: {
-      texto: 'En la fila 6, la del oro, el último nivel es el 6s, que cuesta 6. ¿Qué subnivel se llena después?',
+      texto: 'En la fila 6, la del oro, primero se llena el 6s, que cuesta 6 + 0 = 6. ¿Qué subnivel se llena después?',
       opciones: [
         { id: 'c', texto: 'El 4f, que empata con el 5d y tiene menor n', correcta: true },
         { id: '6p', texto: 'El 6p, porque está en el mismo piso que el 6s', error: 'QM-PISO-ANTES',
@@ -1839,7 +1850,7 @@
         { id: '5d', texto: 'El 5d, porque un subnivel d se llena antes que uno f', error: 'QM-D-ANTES-F',
           siFuera: 'Es cierto que en la fila 4 el 3d entra después del 4s. Pero manda el precio, no la letra: el 5d cuesta 5 + 2 = 7, igual que el 4f, y a igual precio gana el de menor n.' },
       ],
-      porque: 'El 4f, el 5d y el 6p cuestan 7, y a igual n + ℓ se llena primero el de menor n, el 4f: por eso las tierras raras forman la fila suelta de arriba.',
+      porque: 'El 4f, el 5d y el 6p cuestan 7, y a igual n + ℓ se llena primero el de menor n, el 4f: por eso las tierras raras van en una fila aparte, debajo de la tabla.',
     },
     fuente: 'Seaborg y los actínidos (1944): Los Alamos, Actinide Research Quarterly, y LBL; americio en detectores de humo.',
   };
