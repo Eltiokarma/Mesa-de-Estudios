@@ -336,6 +336,10 @@
   // que se derrite (cambio de estado) y después se vuelve caramelo (sustancias nuevas; H. McGee, On Food and Cooking).
   // Sin la virulana (apertura), sin el agua de cal ni el vinagre de los ejemplos, sin el precipitado (Predice) ni el
   // agua que hierve (misión).
+  // Revisión del Escribidor Escribano (28 nov): la pregunta del azúcar que se derrite y se vuelve caramelo repetía el objeto
+  // de la apertura de enlace-quimico (el azúcar que se vuelve caramelo en la sartén). Pasa al pan que se tuesta (las
+  // reacciones de Maillard forman sustancias marrones nuevas; H. McGee, On Food and Cooking) frente a la mantequilla que
+  // se derrite junto a la hornilla (cambio de estado). Mismos errores y misma regla.
   const MUNDO_IND = {
     hecho: 'La palta cortada se pone marrón con el aire',
     parrafos: [
@@ -343,19 +347,19 @@
       'Al cortarla, unas sustancias de la pulpa quedan expuestas al oxígeno del aire, y una enzima de la palta las hace reaccionar. Así se forman pigmentos marrones que antes no estaban, y el cambio de color es el indicio de esa sustancia nueva. El limón frena a la enzima con su acidez, y el plástico la deja sin oxígeno.',
     ],
     pregunta: {
-      texto: 'Al calentar azúcar en una olla, primero se derrite en un líquido claro y después se vuelve un caramelo marrón. ¿Cuál de esos dos cambios es indicio de una reacción química?',
+      texto: 'Al tostar pan, su cara se pone marrón; un trozo de mantequilla dejado junto a la hornilla, en cambio, se derrite. ¿Cuál de esos dos cambios es indicio de una reacción química?',
       opciones: [
-        { id: 'c', texto: 'El paso a caramelo marrón, porque se forman sustancias nuevas', correcta: true },
-        { id: 'derrite', texto: 'El derretido, porque el azúcar sólido se vuelve líquido', error: 'QM-CAMBIO-ESTADO',
-          siFuera: 'Es cierto que el azúcar cambia de aspecto al derretirse, pero el líquido claro todavía es azúcar: pasar de sólido a líquido es un cambio de estado, como el del hielo, y no forma sustancias nuevas.' },
+        { id: 'c', texto: 'El pan que se pone marrón, porque se forman sustancias nuevas', correcta: true },
+        { id: 'derrite', texto: 'La mantequilla, porque pasa de sólida a líquida', error: 'QM-CAMBIO-ESTADO',
+          siFuera: 'Es cierto que la mantequilla cambia de aspecto al derretirse, pero el líquido todavía es mantequilla: pasar de sólido a líquido es un cambio de estado, como el del hielo, y no forma sustancias nuevas.' },
         { id: 'dos', texto: 'Los dos, porque en los dos cambia lo que se ve', error: 'QM-INDICIO-ASPECTO',
-          siFuera: 'Es cierto que en los dos pasos cambia el aspecto, pero un indicio solo cuenta si viene de una sustancia nueva. El derretido es un cambio de estado; el color marrón sí trae sustancias que antes no estaban.' },
+          siFuera: 'Es cierto que en los dos casos cambia el aspecto, pero un indicio solo cuenta si viene de una sustancia nueva. La mantequilla solo cambia de estado; el marrón del pan sí trae sustancias que antes no estaban.' },
         { id: 'ninguno', texto: 'Ninguno, porque no sale un gas ni cae un sólido', error: 'QM-INDICIO-GAS',
-          siFuera: 'Es cierto que el gas y el sólido nuevo son indicios, pero no son los únicos: un cambio de color que viene de una sustancia nueva también lo es, y el caramelo ya no es azúcar.' },
+          siFuera: 'Es cierto que el gas y el sólido nuevo son indicios, pero no son los únicos: un cambio de color que viene de una sustancia nueva también lo es, como la costra marrón del pan.' },
       ],
-      porque: 'Derretirse es un cambio de estado: el líquido claro sigue siendo azúcar y, al enfriarse, se endurece otra vez. El color marrón aparece después, cuando el calor rompe el azúcar en sustancias nuevas: ese es el indicio de reacción.',
+      porque: 'Derretirse es un cambio de estado: la mantequilla líquida sigue siendo mantequilla y, al enfriarse, se endurece otra vez. El marrón del pan viene de sustancias nuevas que forma el calor: ese es el indicio de reacción.',
     },
-    fuente: 'Pardeamiento de la palta: Live Science y McGill (Office for Science and Society); caramelo: H. McGee, On Food and Cooking.',
+    fuente: 'Pardeamiento de la palta: Live Science y McGill (Office for Science and Society); pan tostado: H. McGee, On Food and Cooking.',
   };
 
   const indicios = {
@@ -613,6 +617,8 @@
   // Ojo: la chicha de materia-y-energia usa la misma ecuación para contar moléculas, no su calor. La pregunta va al
   // aluminio de los fuegos artificiales (chispas blancas: Scientific American, «Pyrotechnics»): adición y exotérmica.
   // Sin el horno de cal (Predice), el metano (Mira), la termita ni la fotosíntesis (ejemplos).
+  // Revisión del Escribidor Escribano (28 nov): «se mide su temperatura todos los días» no estaba en las fuentes; pasa a
+  // «se vigila su temperatura», que es lo que dicen.
   const FERM = MB.balancear('C6H12O6 -> C2H5OH + CO2').coefs, ALOX = MB.balancear('Al + O2 -> Al2O3').coefs;
   const MUNDO_CLA = {
     hecho: 'El mosto del pisco se calienta solo al fermentar',
@@ -621,7 +627,7 @@
       ['Las levaduras convierten el azúcar de la uva en alcohol y en dióxido de carbono, que es el gas de las burbujas:',
         { linea: [`C₆H₁₂O₆ → ${FERM[1]} C₂H₅OH + ${FERM[2]} CO₂ + calor`] },   // sin violeta: el coeficiente se estrena en la idea 3
         'Una sola sustancia forma dos, así que es una descomposición, y el calor sale con los productos, así que además es exotérmica.'],
-      'Si ese calor no se va, el mosto puede pasar de 35 °C, y a esa temperatura las levaduras sufren y la fermentación se puede detener. Por eso, mientras el mosto fermenta, en la bodega se mide su temperatura todos los días.',
+      'Si ese calor no se va, el mosto puede pasar de 35 °C, y a esa temperatura las levaduras sufren y la fermentación se puede detener. Por eso, mientras el mosto fermenta, en la bodega se vigila su temperatura y se enfría si hace falta.',
     ],
     pregunta: {
       texto: `En los fuegos artificiales, el polvo de aluminio arde con chispas blancas: ${ALOX[0]} Al + ${ALOX[1]} O₂ → ${ALOX[2]} Al₂O₃ + calor. ¿Cómo se clasifica esta reacción?`,
@@ -884,6 +890,8 @@
   // coeficientes y la cuenta de átomos los da el motor. La pregunta va a la estearina del sebo (triestearina, C57H110O6):
   // por una molécula, 57 CO2 y 55 H2O; con los enteros más pequeños la ecuación quema 2 (de ahí el distractor 114 y 110).
   // Sin el metano (juego), el H2O2 (Predice), el Fe2O3 (Mira), el C2H2 ni el propano (ejemplos).
+  // Revisión del Escribidor Escribano (28 nov): «Al pesar esos productos» era falso: Meerman y Brown calcularon las masas
+  // con la ecuación y las masas molares, no pesaron nada. Pasa a «al calcular la masa de esos productos».
   const GRASA = 'C55H104O6 + O2 -> CO2 + H2O', CS_G = MB.balancear(GRASA).coefs, AT_G = MB.atomos('C55H104O6');
   const AT_E = MB.atomos('C57H110O6'), CS_E = MB.balancear('C57H110O6 + O2 -> CO2 + H2O').coefs;
   const nCO2 = AT_E.C, nH2O = AT_E.H / 2;
@@ -894,7 +902,7 @@
       ['Para llegar a ese resultado, balancearon la quema de una molécula típica de la grasa del cuerpo humano:',
         { linea: ecCoefs(GRASA, CS_G) },
         `Los ${AT_G.C} carbonos de la grasa salen en ${CS_G[2]} moléculas de CO₂ y sus ${AT_G.H} hidrógenos, de dos en dos, en ${CS_G[3]} de agua, porque ningún átomo se pierde.`],
-      'Al pesar esos productos, los investigadores hallaron que de cada 10 kg de grasa unos 8,4 kg salen por los pulmones como CO₂ y solo 1,6 kg como agua.',
+      'Al calcular la masa de esos productos, los investigadores hallaron que de cada 10 kg de grasa unos 8,4 kg salen por los pulmones como CO₂ y solo 1,6 kg como agua.',
     ],
     figura: { pieza: 'quim-reaccion', datos: { vista: 'inventario', ecuacion: ecCoefs(GRASA, CS_G),
       filas: [{ et: 'C', izq: String(AT_G.C), der: String(CS_G[2]), igual: true }, { et: 'H', izq: String(AT_G.H), der: `${CS_G[3]} × 2`, igual: true },
@@ -1707,6 +1715,11 @@
   // alcalina y su pH ronda 11. Semirreacciones y global del motor. La pregunta va a la fabricación (Cl2 → ClO⁻ en medio
   // básico), con los errores del motor (con H⁺, electrones al revés, sin electrones). Sin el permanganato (juego) ni el
   // nitrato (Predice y Mira).
+  // Revisión del Escribidor Escribano (28 nov): «el cloruro del ácido» solo vale para el ácido muriático; con otros ácidos
+  // de limpiadores, el cloruro lo trae la misma lejía, que se fabrica con Cl₂ + 2 NaOH → NaCl + NaClO + H₂O y lleva
+  // cloruro de sodio. El texto ahora lo dice, y eso prepara la pregunta de la fabricación. Sobre la lejía y la idea 5 de
+  // nomenclatura: allí la lejía solo sale en ejemplos (el EO del cloro en el HClO, el nombre del NaClO), no en su «En el
+  // mundo»; aquí el hecho es otro, el peligro de mezclarla, y no se siente repetido.
   const S_RED = MB.semirreaccion('ClO^-', 'Cl2', 'acido'), S_OX = MB.semirreaccion('Cl^-', 'Cl2', 'acido');
   const GLOB = 'ClO^- + Cl^- + H^+ -> Cl2 + H2O', CS_L = MB.balancear(GLOB).coefs;
   const S_FAB = MB.semirreaccion('Cl2', 'ClO^-', 'basico');
@@ -1716,7 +1729,7 @@
     hecho: 'La lejía con un limpiador ácido suelta cloro',
     parrafos: [
       'La etiqueta de la lejía advierte que no se mezcle con otros limpiadores, y el peligro mayor está en los ácidos, como el ácido muriático o algunos limpiadores de inodoro. Con ellos, la lejía suelta cloro, un gas amarillo verdoso que irrita los ojos y la garganta y que, en un baño cerrado, puede dañar los pulmones.',
-      ['En medio ácido, el hipoclorito de la lejía se reduce a cloro y el cloruro del ácido se oxida a cloro:',
+      ['En medio ácido, el hipoclorito de la lejía se reduce a cloro, y el cloruro, que trae la misma lejía o el ácido muriático, se oxida a cloro:',
         { linea: semiF(S_RED) },
         { linea: semiF(S_OX) },
         'Con los electrones ya iguales, las dos mitades se suman, y lo que se repite a los dos lados se cancela:',
