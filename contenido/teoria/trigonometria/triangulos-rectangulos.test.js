@@ -258,3 +258,11 @@ test('cierre: los Datos traen el valor de cada recíproca que usa el resuelto, y
   }
   assert.deepEqual([...new Set(malos.map(m => m.replace(/ \d+:/, ' #:')))].slice(0, 10), []);
 });
+
+// «En el mundo» (28 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente, después de la regla.
+test('«En el mundo» en las cinco ideas, después de la regla y con fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});

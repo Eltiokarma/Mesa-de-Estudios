@@ -576,6 +576,211 @@
     };
   }
 
+  // «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que su regla explica. No repiten la
+  // apertura (la barrera del estacionamiento) ni los objetos de los ejemplos y las Predice (cometa, escalera, tobogán,
+  // tirolesa, antena, poste, sombra, globo, faro, lancha, cerro, combi, dron, letrero, estatua, pantalla). Las cuentas
+  // las hace el código; los datos medidos llevan su fuente.
+  //   1. Los pozos inclinados de Camisea: la inclinación se mide desde la vertical, así que la profundidad es el adyacente.
+  //   2. Las luces bajas del auto: la altura del faro es el opuesto y el alcance del haz, h · cot θ.
+  //   3. Las luces PAPI de la pista: la elevación del avión vista desde las luces es la depresión con que el piloto las ve.
+  //   4. Liu Hui y la isla (año 263): dos visuales a la misma cima; al restar, la distancia por el mar se cancela.
+  //   5. El mirador de Nazca: φ = diferencia de las depresiones de los dos bordes; subir a 13 m abre el ángulo.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const tg = g => Math.tan(g * RAD), atg = x => Math.atan(x) * GRA;
+    const svg = (vb, cuerpo) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit">${cuerpo}</svg>`;
+    const txt = (x, y, t, o = {}) => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 17}" font-weight="700" style="fill:${o.c ? `var(--c-${o.c})` : 'currentColor'};stroke:var(--card)" stroke-width="4" paint-order="stroke">${t}</text>`;
+    const lin = (x1, y1, x2, y2, o = {}) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" style="stroke:${o.c ? `var(--c-${o.c})` : o.m ? 'var(--muted)' : 'currentColor'}" stroke-width="${o.w || 3}"${o.d ? ` stroke-dasharray="${o.d}"` : ''} stroke-linecap="round"/>`;
+    // Arco de un ángulo con vértice (cx, cy), entre las direcciones a0 y a1 (grados, antihorario desde el eje x, y hacia arriba).
+    const arco = (cx, cy, r, a0, a1) => {
+      const p = a => [r1(cx + r * Math.cos(a * RAD)), r1(cy - r * Math.sin(a * RAD))];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1);
+      return `<path d="M${x0} ${y0}A${r} ${r} 0 0 ${a1 > a0 ? 0 : 1} ${x1} ${y1}" fill="none" style="stroke:var(--c-h)" stroke-width="3"/>`;
+    };
+    const lado = (t, c) => ({ v: `c-${c}`, t });
+
+    // 1. Camisea: un tramo recto de pozo, inclinado θ desde la vertical (SLB Energy Glossary: profundidad medida y vertical).
+    const P1 = { L: 2000, g: 30 }, P1b = { L: 1200, g: 60 };
+    const prof = (p) => p.L * Math.cos(p.g * RAD), desv = (p) => p.L * Math.sin(p.g * RAD);
+    const pozo = (() => {
+      const px = 150, py = 60, L = 200, ex = px + L * Math.sin(P1.g * RAD), ey = py + L * Math.cos(P1.g * RAD);
+      return svg('0 0 420 300', `
+        ${lin(20, py, 400, py, { m: true })}
+        <rect x="${px - 34}" y="${py - 22}" width="68" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+        ${txt(px, py - 30, 'plataforma', { fs: 15 })}
+        ${lin(px, py, px, ey, { c: 'i', w: 5 })}
+        ${lin(px, ey, ex, ey, { c: 'o', w: 5 })}
+        ${lin(px, py, ex, ey, { w: 4 })}
+        <path d="M${px + 14} ${r1(ey)}v-14h-14" fill="none" stroke="currentColor" stroke-width="2"/>
+        ${arco(px, py, 52, 270, 270 + P1.g)}
+        ${txt(px + 20, py + 74, 'θ', { c: 'h', fs: 20 })}
+        ${txt(r1((px + ex) / 2 + 14), r1((py + ey) / 2), `pozo: ${P1.L} m`, { fs: 16, a: 'start' })}
+        ${txt(px - 10, r1((py + ey) / 2), 'profundidad', { c: 'i', fs: 15, a: 'end' })}
+        ${txt(px - 10, r1((py + ey) / 2 + 20), `≈ ${Math.round(prof(P1))} m`, { c: 'i', fs: 15, a: 'end' })}
+        ${txt(r1((px + ex) / 2), ey + 26, `desvío: ${Math.round(desv(P1))} m`, { c: 'o', fs: 16 })}`);
+    })();
+    const pozos = {
+      hecho: 'Un pozo de gas inclinado baja menos que su largo',
+      parrafos: [
+        'En Camisea, en la selva del Cusco, el gas se saca sin abrir carreteras: cada plataforma es un claro chico en el bosque, al que se llega en helicóptero o por río. Desde una misma plataforma se perforan varios pozos inclinados, que llegan a distintos puntos del yacimiento sin talar el bosque que queda encima.',
+        ['En un tramo recto, el pozo es la hipotenusa, y su inclinación ', dH('θ'), ' se mide desde la vertical. Por eso la profundidad toca a ', dH('θ'), ` y es el cateto adyacente, mientras el desvío hacia el costado queda enfrente. Para un tramo de ${P1.L} m que se inclina ${P1.g}° desde la vertical, los dos catetos miden:`,
+          { linea: junto([lado('profundidad', 'i'), ` = ${P1.L} m · cos ${P1.g}° ≈ `, lado(`${Math.round(prof(P1))} m`, 'i')]) },
+          { linea: junto([lado('desvío', 'o'), ` = ${P1.L} m · sen ${P1.g}° = `, lado(`${Math.round(desv(P1))} m`, 'o')]) }],
+        'Quien perfora necesita los dos números: el largo del pozo dice cuánta tubería se mete, pero la presión del lodo en el fondo depende solo de la profundidad vertical.',
+      ],
+      figura: { svg: pozo, alt: `Un pozo recto de ${P1.L} m que baja desde una plataforma inclinado ${P1.g}° respecto de la vertical. La profundidad vertical, unos ${Math.round(prof(P1))} m, va en turquesa junto al ángulo; el desvío hacia el costado, ${Math.round(desv(P1))} m, va en naranja al fondo.` },
+      pregunta: {
+        texto: `Otro tramo recto de pozo mide ${f(P1b.L, 0).replace(' ', '')} m y se inclina ${P1b.g}° respecto de la vertical. ¿Cuánto baja en profundidad vertical?`,
+        opciones: [
+          { id: 'c', texto: `${Math.round(prof(P1b))} m`, correcta: true },
+          { id: 'seno', texto: `Unos ${Math.round(desv(P1b))} m`, error: 'TR9',
+            siFuera: `Multiplicar el largo por una razón de ${P1b.g}° está bien. Pero aquí el ángulo se mide desde la vertical: la profundidad toca el ángulo, es el adyacente, y lo da el coseno.` },
+          { id: 'igual', texto: `${P1b.L} m, lo mismo que el pozo`, error: 'RES-IGUAL',
+            siFuera: 'Es cierto que el pozo baja todo el tiempo. Pero también se va hacia el costado, y el cateto vertical es más corto que la hipotenusa.' },
+          { id: 'divide', texto: `${Math.round(P1b.L / Math.cos(P1b.g * RAD))} m`, error: 'RES-DIVIDE',
+            siFuera: `Usar cos ${P1b.g}° está bien. Pero el pozo es la hipotenusa, el lado más largo: el cateto sale de multiplicar, no de dividir.` },
+        ],
+        porque: `Desde la vertical, la profundidad toca los ${P1b.g}° y es el adyacente: el largo por cos ${P1b.g}°, que vale 1/2, da ${Math.round(prof(P1b))} m. Cuanto más se inclina el pozo, menos baja.`,
+      },
+      fuente: 'Camisea sin carreteras, con pozos direccionales (BID; IAPG); profundidad medida y vertical (Energy Glossary de SLB).',
+    };
+
+    // 2. Luces bajas: inclinación inicial de −1 % a −1,5 % para faros a 0,8 m o menos (Reglamento 48 de la CEPE, 6.2.6).
+    const HF = 0.65, T1 = 0.01, T2 = 0.015, T3 = 0.005;
+    const alc = t => HF / t;
+    const faros = {
+      hecho: 'Un centímetro por metro decide hasta dónde alumbran los faros',
+      parrafos: [
+        ['Las luces bajas de un auto apuntan un poco hacia abajo, para alumbrar la pista sin encandilar a quien viene de frente. El Reglamento 48 de la ONU pide que un faro a menos de 80 cm del suelo baje entre 1 y 1,5 cm por metro, así que el ángulo ', dH('θ'), ' del haz con la pista cumple:',
+          { linea: junto([`${f(T1, 2)} ≤ tan `, dH('θ'), ` ≤ ${f(T2, 3)}`]) }],
+        ['La altura del faro sobre la pista, ', hh, ', queda frente a ', dH('θ'), '; la distancia ', dd, ' hasta el punto donde el haz llega a la pista va junto a ', dH('θ'), ' y es el cateto adyacente. ', `Para un faro que está a ${f(HF * 100, 0)} cm del suelo, por ejemplo, el alcance sale así:`,
+          { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m · ${f(1 / T1, 0)} = `, lado(`${f(alc(T1), 0)} m`, 'i')]) },
+          { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m ÷ ${f(T2, 3)} ≈ `, lado(`${f(alc(T2), 0)} m`, 'i')]) }],
+        [`Bajar medio centímetro más por cada metro acorta el alcance en unos ${f(alc(T1) - alc(T2), 0)} m, y por eso la revisión técnica mide la distancia de alumbrado de las luces bajas.`],
+      ],
+      pregunta: {
+        texto: `Con la maletera llena, la trompa se levanta y ese faro de ${f(HF * 100, 0)} cm baja solo ${f(T3 * 100, 1)} cm por metro: tan θ = ${f(T3, 3)}. ¿A qué distancia del faro llega el haz a la pista?`,
+        opciones: [
+          { id: 'c', texto: `A unos ${f(alc(T3), 0)} m del faro`, correcta: true },
+          { id: 'cerca', texto: `A unos ${f(alc(T1) / 2, 1)} m, más cerca que antes`, error: 'RES-MITAD',
+            siFuera: 'Ver que la tangente bajó a la mitad está bien. Pero un haz menos inclinado tarda más en llegar a la pista: la distancia es la altura por la cotangente, y la cotangente se duplica.' },
+          { id: 'tan', texto: `A ${f(HF * T3 * 100, 3)} cm del faro`, error: 'TR9',
+            siFuera: 'Usar la tangente está bien, porque une los dos catetos. Pero la tangente pone la altura arriba; para hallar la distancia, la que va arriba es la cotangente.' },
+          { id: 'igual', texto: `A ${f(alc(T1), 0)} m, igual que antes`, error: 'RES-IGUAL',
+            siFuera: 'Es cierto que el faro sigue a la misma altura. Pero el ángulo cambió, y con un ángulo menor el mismo cateto opuesto da un adyacente más largo.' },
+        ],
+        porque: `La distancia es la altura del faro por cot θ, que ahora vale ${f(1 / T3, 0)}: ${f(HF, 2)} m · ${f(1 / T3, 0)} = ${f(alc(T3), 0)} m. Por eso muchos autos traen una perilla para bajar los faros cuando van cargados.`,
+      },
+      fuente: 'Faros a 0,8 m o menos: de −1 % a −1,5 % (Reglamento 48 de la CEPE, 6.2.6); revisión técnica de luces (MTC).',
+    };
+
+    // 3. PAPI: cuatro luces a 2° 30′, 2° 50′, 3° 10′ y 3° 30′ para una senda de 3° (OACI, anexo 14; CASA).
+    const PAPI = [2.5, 2 + 50 / 60, 3 + 10 / 60, 3.5], DP = 3000, DQ = 2000, HQ = 150;
+    const gm = g => { const G = Math.floor(g + 1e-9), m = Math.round((g - G) * 60); return m ? `${G}°\u00a0${m}′` : `${G}°`; };
+    const papi = {
+      hecho: 'Cuatro luces le dicen al piloto si baja bien',
+      parrafos: [
+        `Junto a la pista de muchos aeropuertos hay cuatro luces en fila, llamadas PAPI, que guían al piloto en el aterrizaje. Cada luz se ve blanca desde arriba de su ángulo y roja desde abajo, y sus ángulos de elevación, medidos desde la horizontal de la pista, son ${PAPI.map(gm).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`,
+        ['Desde la cabina, el piloto ve las luces con un ángulo de depresión, y la depresión desde arriba mide lo mismo que la elevación desde abajo. Si va por la senda de 3°, ve dos luces blancas y dos rojas; a ', `${f(DP / 1000, 0)} km`, ' de las luces, medidos por el suelo, esa senda pide esta altura:',
+          { linea: junto([hh, ` = ${f(DP, 0).replace(' ', '')} m · tan 3° ≈ `, lado(`${f(DP * tg(3), 0)} m`, 'o')]) }],
+        'Si baja demasiado, las cuatro luces se ponen rojas, y el piloto sabe que debe subir antes de llegar a la pista.',
+      ],
+      pregunta: {
+        texto: `Un avión está a ${f(DQ / 1000, 0)} km de las luces, medidos por el suelo, y vuela ${HQ} m sobre ellas. Con tan\u00a03°\u00a030′ ≈ ${f(tg(3.5), 3)}, ¿qué ve el piloto?`,
+        opciones: [
+          { id: 'c', texto: 'Cuatro luces blancas: va más alto que la senda', correcta: true },
+          { id: 'senda', texto: 'Dos blancas y dos rojas: va por la senda', error: 'ELEV-APROX',
+            siFuera: `Comparar con la senda de 3° está bien. Pero a ${f(DQ / 1000, 0)} km la senda pide unos ${f(DQ * tg(3), 0)} m, y ${HQ} m queda incluso sobre los ${f(DQ * tg(3.5), 0)} m de la luz más alta.` },
+          { id: 'rojas', texto: 'Cuatro luces rojas: va demasiado bajo', error: 'ELEV-VERTICAL',
+            siFuera: `Pensar que la altura decide el color está bien. Pero a más altura la elevación crece, y desde arriba de su ángulo cada luz se ve blanca.` },
+          { id: 'ojos', texto: 'Depende de la altura de los ojos del piloto', error: 'ELEV-OJOS',
+            siFuera: `Es cierto que la regla suma la altura del ojo cuando la visual sale de él. Pero aquí los ${HQ} m ya se cuentan desde las luces, y unos metros más no cambian nada.` },
+        ],
+        porque: `La luz más alta pide ${f(DQ, 0).replace(' ', '')} m · ${f(tg(3.5), 3)} ≈ ${f(DQ * tg(3.5), 0)} m. Con ${HQ} m, el avión ve todas las luces desde arriba de sus ángulos, así que las cuatro se ven blancas.`,
+      },
+      fuente: 'Ángulos de las luces PAPI para una senda de 3° (OACI, anexo 14; nota de práctica 11 de aeropuertos de Australia).',
+    };
+
+    // 4. Liu Hui, Haidao Suanjing (263), problema 1: postes de 3 zhang (5 bu), 1000 bu de separación, 123 y 127 bu.
+    const POS = 5, SEPB = 1000, A1 = 123, A2 = 127, LI = 300;
+    const DIF = SEPB + A2 - A1, HI = DIF / (A2 / POS - A1 / POS), SB = String(SEPB), SD = String(DIF);
+    const isla = {
+      hecho: 'Liu Hui midió una isla sin cruzar el mar',
+      parrafos: [
+        `Hacia el año 263, el matemático chino Liu Hui explicó cómo medir la altura de una isla sin cruzar el mar. En su primer problema clava en la playa dos postes de 3 zhang, que son 5 bu, separados ${SB} bu y en línea con la isla; el zhang y el bu eran medidas chinas de largo.`,
+        [`Con los ojos en el suelo, el observador se aleja de cada poste hasta ver la cima en su punta: ${A1} bu del primero y ${A2} bu del segundo, así que las cotangentes son ${A1}/${POS} y ${A2}/${POS}. Los dos puntos de mira quedan así de separados:`,
+          { linea: [junto(`${SB} + ${A2} − ${A1} = ${SD} bu`)] },
+          'Como las visuales comparten la altura ', hh, ', la regla da:',
+          { linea: junto([`${SD} = `, hh, ' · (', frac(`${A2}`, `${POS}`), ' − ', frac(`${A1}`, `${POS}`), ')']) },
+          { linea: junto([hh, ` = ${f(HI, 0).replace(' ', '')} bu`]) }],
+        `Es el resultado del libro, 4 li y ${Math.round(HI - 4 * LI)} bu, porque cada li tenía ${LI} bu, y la distancia por el mar hasta el pie de la isla nunca entró en la cuenta.`,
+      ],
+      pregunta: {
+        texto: '¿Por qué Liu Hui necesitó dos miradas desde dos puntos y no le bastó con una sola?',
+        opciones: [
+          { id: 'c', texto: 'Con una sola no se sabe la distancia al pie de la isla', correcta: true },
+          { id: 'promedio', texto: 'Para promediar dos medidas y que el error sea menor', error: 'DOS-PROMEDIO',
+            siFuera: 'Repetir una medida sí ayuda a reducir el error. Pero estas dos miradas no repiten nada: salen de puntos distintos, y es la resta entre ellas la que da la altura.' },
+          { id: 'partes', texto: 'Una mirada da el ángulo y la otra da la altura', error: 'DOS-PARTES',
+            siFuera: 'Es cierto que hacen falta dos datos. Pero cada mirada da lo mismo, una cotangente; ninguna da la altura sola, que sale de comparar las dos.' },
+          { id: 'lejos', texto: 'Porque desde un solo punto la cima no se alcanza a ver', error: 'DOS-VISTA',
+            siFuera: 'Es cierto que la isla estaba muy lejos. Pero el observador veía la cima desde los dos puntos; el problema no era verla, sino no conocer la distancia hasta ella.' },
+        ],
+        porque: 'Una mirada sola da una ecuación con dos incógnitas, la altura y la distancia al pie. Al restar las distancias de las dos miradas, la parte del mar se cancela y queda solo la altura.',
+      },
+      fuente: 'Liu Hui, Haidao Suanjing (año 263), problema 1: postes de 3 zhang, 1000 bu, 123 y 127 bu, isla de 4 li 55 bu.',
+    };
+
+    // 5. Mirador de Nazca (13 m, 1976; Lonely Planet, Atlas Obscura). La figura de 20 m a 70 m es un ejemplo.
+    const N0 = 20, N1 = 70, OJO = 1.5, TORRE = 13, BAJA = 6;
+    const phi = h => atg(h / N0) - atg(h / N1);
+    const fTorre = phi(TORRE + OJO), fSuelo = phi(OJO), fBaja = phi(BAJA + OJO);
+    const fis = h => [dH('φ'), ` ≈ ${f(atg(h / N0), 1)}° − ${f(atg(h / N1), 1)}° ≈ `, dH(`${f(phi(h), 1)}°`)];
+    const nazca = (() => {
+      const k = 4.2, x0 = 96, y0 = 150, ey = y0 - (TORRE + OJO) * k, gy = y0 - OJO * k * 2;
+      const a = x0 + N0 * k, b = x0 + N1 * k;
+      return svg('0 0 410 210', `
+        ${lin(10, y0, 400, y0, { m: true })}
+        ${lin(a, y0, b, y0, { c: 'i', w: 8 })}
+        ${lin(x0 - 8, y0, x0 - 8, y0 - TORRE * k, { w: 3 })}${lin(x0 + 8, y0, x0 + 8, y0 - TORRE * k, { w: 3 })}
+        ${lin(x0 - 14, y0 - TORRE * k, x0 + 14, y0 - TORRE * k, { w: 4 })}
+        ${lin(x0 - 30, y0, x0 - 30, ey, { c: 'o', w: 4 })}
+        ${txt(x0 - 38, (y0 + ey) / 2 + 6, `${f(TORRE + OJO, 1)} m`, { c: 'o', fs: 15, a: 'end' })}
+        ${lin(x0, ey, a, y0, { w: 2.5 })}${lin(x0, ey, b, y0, { w: 2.5 })}
+        ${arco(x0, ey, 56, -atg((TORRE + OJO) / N0), -atg((TORRE + OJO) / N1))}
+        ${txt(x0 + 6, ey - 16, `φ ≈ ${f(fTorre, 1)}° desde la torre`, { c: 'h', fs: 15, a: 'start' })}
+        ${lin(x0 + 20, gy, a, y0, { m: true, d: '6 5', w: 2 })}${lin(x0 + 20, gy, b, y0, { m: true, d: '6 5', w: 2 })}
+        ${txt((a + b) / 2, y0 + 24, `figura: de ${N0} m a ${N1} m`, { c: 'i', fs: 15 })}
+        ${txt((a + b) / 2, y0 + 48, `desde el suelo (punteado): φ ≈ ${f(fSuelo, 1)}°`, { fs: 14 })}`);
+    })();
+    const mirador = {
+      hecho: 'Desde la torre de Nazca, las figuras se abren',
+      parrafos: [
+        `Las figuras de Nazca están trazadas en el suelo de la pampa y miden decenas de metros, como el colibrí, de unos 95 m de largo. Para verlas sin pisarlas, en 1976 se levantó junto a la Panamericana una torre mirador de ${TORRE} m, desde la que se distinguen el árbol, las manos y el lagarto.`,
+        ['Desde tus ojos, cada borde de una figura se ve con un ángulo de depresión, y la figura ocupa el ángulo ', dH('φ'), ' entre las dos visuales. Para una figura que fuera de ', `${N0} m a ${N1} m`, ' del pie de la torre, con los ojos a ', lado(`${f(OJO, 1)} m`, 'o'), ' en el suelo o a ', lado(`${f(TORRE + OJO, 1)} m`, 'o'), ' en la torre:',
+          { linea: junto(['suelo: '].concat(fis(OJO))) },
+          { linea: junto(['torre: '].concat(fis(TORRE + OJO))) },
+        ],
+        `Con la misma figura y la misma distancia por el suelo, subir a la torre abre el ángulo casi ${f(fTorre / fSuelo, 0)} veces, y lo que abajo parecía un sendero aplastado toma su forma.`,
+      ],
+      figura: { svg: nazca, alt: `Una torre de ${TORRE} m junto a una figura tendida en el suelo, de ${N0} m a ${N1} m de su pie. Desde los ojos, a ${f(TORRE + OJO, 1)} m, dos visuales llegan a los bordes de la figura y abren un ángulo φ de unos ${f(fTorre, 1)}°; desde el suelo, las visuales casi se juntan.` },
+      pregunta: {
+        texto: `Si la torre midiera ${BAJA} m, con los ojos a ${f(BAJA + OJO, 1)} m, ¿cómo se vería esa misma figura, que va de ${N0} m a ${N1} m de su pie?`,
+        opciones: [
+          { id: 'c', texto: `Más chica que desde la torre: φ ≈ ${f(fBaja, 1)}°`, correcta: true },
+          { id: 'igual', texto: 'Igual, porque la figura mide lo mismo', error: 'OBS-TAMANO',
+            siFuera: 'Es cierto que la figura no cambia. Pero lo que ves es el ángulo entre las dos visuales, y ese ángulo depende de desde qué altura miras.' },
+          { id: 'cerca', texto: 'Más grande, porque tus ojos quedan más cerca de ella', error: 'OBS-CERCA',
+            siFuera: 'Es cierto que bajando quedas un poco más cerca de la figura. Pero las dos visuales se acercan al suelo y se juntan: las dos depresiones bajan y su diferencia se achica.' },
+        ],
+        porque: `Con los ojos a ${f(BAJA + OJO, 1)} m, las depresiones de los bordes son unos ${f(atg((BAJA + OJO) / N0), 1)}° y ${f(atg((BAJA + OJO) / N1), 1)}°: su diferencia, φ ≈ ${f(fBaja, 1)}°, es menor que la de la torre.`,
+      },
+      fuente: 'Mirador de 13 m, de 1976, junto a la Panamericana (Lonely Planet; Atlas Obscura); colibrí de unos 93 a 96 m.',
+    };
+
+    return { pozos, faros, papi, isla, mirador };
+  })();
+
   const unLado = {
     id: 'un-lado-un-angulo',
     titulo: 'La hipotenusa y un ángulo',
@@ -652,6 +857,7 @@
       voz: 'El cateto es menor que la hipotenusa: por eso se multiplica.',
       dibujo: { pieza: VI, datos: triFig(3, 4, { h: 'H', t: 'θ', co: 'H · sen θ', ca: 'H · cos θ' }, { escala: true }), estado: {} },
     },
+    mundo: MUNDO.pozos,
     // Así se resuelve: la escalera en la pared o el tobogán. «Ahora tú» pide otras cosas (la cometa, el cable, el
     // triángulo, el perímetro y el examen con letras).
     resuelve: {
@@ -1064,6 +1270,7 @@
       voz: 'El buscado en el numerador: así nunca divides.',
       dibujo: { pieza: VI, datos: triFig(3, 4, { h: 'H', t: 'θ', co: 'CO', ca: 'CA' }, { escala: true }), estado: {} },
     },
+    mundo: MUNDO.faros,
     resuelve: { pieza: VI, generar: resuelve2 },
     ahoraTu: {
       pieza: VI,
@@ -1499,6 +1706,7 @@
         lados: [{ de: [0, 0], a: [dv, y], como: 'vista' }, { de: [dv + 4, 0], a: [dv + 4, y], como: 'cota', color: 'o', texto: 'h', lado: -1, sep: 8 }, { de: [0, 0], a: [dv, 0], como: 'cota', color: 'i', texto: 'd', lado: -1, sep: 12 }],
         angulos: [{ en: [0, 0], de: [dv, 0], a: [dv, y], texto: 'θ' }, { en: [dv, y], de: [0, y], a: [0, 0], texto: 'θ' }] }; })(), estado: {} },
     },
+    mundo: MUNDO.papi,
     resuelve: { pieza: VI, generar: resuelve3 },
     ahoraTu: {
       pieza: VI,
@@ -1919,6 +2127,7 @@
       voz: 'Una sola altura para los dos triángulos.',
       dibujo: { pieza: VI, datos: cerroFig(12, 30, 53, { h: 'h', a: 'α', b: 'β', m: 'd₁ − d₂', d2: 'd₂' }, { tipo: 'edificio', quien: 'ojo', escala: true }), estado: {} },
     },
+    mundo: MUNDO.isla,
     resuelve: { pieza: VI, generar: resuelve4 },
     ahoraTu: {
       pieza: VI,
@@ -2275,6 +2484,7 @@
       voz: 'Resta ángulos, no alturas.',
       dibujo: { pieza: VI, datos: letreroFig(10, 3, 8, { h1: 'h₁', h2: 'h₂', d: 'd', a: 'α', b: 'β', f: 'φ' }, { escala: true }), estado: {} },
     },
+    mundo: MUNDO.mirador,
     resuelve: { pieza: VI, generar: resuelve5 },
     ahoraTu: {
       pieza: VI,
