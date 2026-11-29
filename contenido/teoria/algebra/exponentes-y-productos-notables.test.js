@@ -99,6 +99,7 @@ function lecturas(i) {
   add('predice', [i.predice.pregunta, i.predice.datos, i.predice.opciones.map(o => o.texto)]);
   for (const [k, p] of i.mira.pasos.entries()) add(`mira ${k + 1}`, [p.texto, p.ecuacion]);
   add('regla', [i.regla.texto, i.regla.ecuacion]);
+  if (i.mundo) add('mundo', [i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta.texto, i.mundo.pregunta.opciones.map(o => o.texto), i.mundo.pregunta.porque]);
   for (const [k, e] of i.ejemplos.entries()) add(`ejemplo ${k + 1}`, [e.enunciado, e.datos, e.solucion, e.respuesta]);
   for (let s = 0; s < 60; s++) {
     const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
@@ -107,6 +108,14 @@ function lecturas(i) {
   }
   return out;
 }
+
+// «En el mundo» (pase del 29 nov; docs/teoria.md, 4k): las tres ideas lo traen, después de la regla, con su fuente.
+test('las tres ideas traen «En el mundo» entre la regla y «Así se resuelve», con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});
 
 test('la tabla de colores de la unidad: primer dato naranja, segundo turquesa, resultado violeta', () => {
   // El índice y el exponente de adentro, magnitudes propias desde la ronda 2 del lector (18 nov).

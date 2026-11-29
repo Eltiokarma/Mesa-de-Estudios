@@ -415,6 +415,58 @@
   // «Mira»: la hoja doblada 3 veces se desdobla; cada paso divide las capas entre 2, hasta 1 capa y la hoja abierta.
   const MIRA = { objeto: 'hoja', pasos: [{ m: 3 }, { m: 2 }, { m: 0 }, { m: 3, abierta: true, parte: '1/8' }, { m: 3, abierta: true, parte: '1/8' }] };
 
+  // «En el mundo» de la idea 1 (pase del 29 nov; docs/teoria.md, 4k): las direcciones IPv4 son cuatro números de 8 bits,
+  // así que hay (2⁸)⁴ = 2³² direcciones (potencia de potencia), menos que personas en el mundo; LACNIC entregó su último
+  // bloque libre el 19 ago 2020 (anuncio de LACNIC, verificado en la web el 29 nov). La pregunta pide cuántas veces más
+  // direcciones da IPv6 (128 bits, RFC 8200): 2¹²⁸ ÷ 2³² = 2⁹⁶ (dividir resta). Sin el 2⁻³ ni el 1/8 de la Predice ni
+  // los 32 capas de la misión (el 32 de aquí es de bits, en el exponente). Colores: el 8 de cada número, primer
+  // exponente (naranja); los 4 números, segundo exponente (turquesa); el 32, resultado (violeta).
+  const MUNDO_LEYES = (() => {
+    const bits = 8, grupos = 4, total = bits * grupos, v6 = 128;
+    const millones = Math.round(2 ** total / 1e6);
+    const nums = [192, 168, 1, 1];
+    // Cuatro grupos de 8 casillas: llena la casilla que vale 1 en el número de arriba.
+    const S = 9, G = 1, W = bits * (S + G) - G, X0 = 12, DX = W + 12;
+    const grupo = (n, k) => {
+      const x = X0 + k * DX, b = n.toString(2).padStart(bits, '0');
+      let s = `<text x="${x + W / 2}" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${n}</text>`;
+      for (let i = 0; i < bits; i++) s += `<rect x="${x + i * (S + G)}" y="44" width="${S}" height="${S + 5}" rx="1.5" style="fill:var(--c-o);stroke:var(--c-o)" fill-opacity="${b[i] === '1' ? '.85' : '.12'}" stroke-width="1"/>`;
+      s += `<text x="${x + W / 2}" y="80" text-anchor="middle" font-size="12" style="fill:var(--c-o)">${bits} bits</text>`;
+      return s + (k < grupos - 1 ? `<text x="${x + W + 6}" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">.</text>` : '');
+    };
+    const ancho = X0 * 2 + grupos * DX - 12;
+    const svg = `<svg viewBox="0 0 ${ancho} 128" width="${ancho}" height="128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${nums.map(grupo).join('')}
+      <text x="${ancho / 2}" y="108" text-anchor="middle" font-size="14" font-weight="800"><tspan style="fill:var(--c-i)">${grupos} números</tspan><tspan fill="currentColor"> de </tspan><tspan style="fill:var(--c-o)">${bits} bits</tspan><tspan fill="currentColor">: </tspan><tspan style="fill:var(--c-f)">${total} bits</tspan></text>
+    </svg>`;
+    return {
+      hecho: `América Latina se quedó sin direcciones de ${total} bits`,
+      parrafos: [
+        ['Cada aparato que se conecta a internet necesita una dirección, y en el sistema más usado, IPv4, esa dirección son cuatro números del 0 al 255 separados por puntos, como la del dibujo, que abre la página de un router. ',
+          `Cada número se guarda en ${bits} bits, casillas que valen 0 o 1, y cada casilla duplica los valores posibles:`,
+          { linea: [pw('2', e1(bits)), ` = ${2 ** bits} valores por número`] }],
+        ['Con cuatro números de 256 valores cada uno, las direcciones posibles son una potencia de potencia:',
+          { linea: [{ sup: [{ par: [pw('2', e1(bits))] }, e2(grupos)] }, ' = ', pw('2', [e1(bits), ' · ', e2(grupos)]), ' = ', pw('2', res(total)), ` ≈ ${millones} millones`] },
+          'Son menos direcciones que personas en el mundo, y en agosto de 2020 LACNIC, el registro de América Latina, entregó su último bloque libre. Desde entonces, muchos operadores hacen que varias casas compartan una sola dirección mientras pasan a IPv6, que usa más bits.'],
+      ],
+      figura: { svg, alt: `La dirección de un router, con los números 192, 168, 1 y 1 separados por puntos, dibujada como cuatro grupos de ${bits} casillas, una por bit, con las casillas que valen 1 llenas: ${grupos} números de ${bits} bits suman ${total} bits.` },
+      pregunta: {
+        texto: `Una dirección IPv6 tiene ${v6} bits, cuatro veces los ${total} de una IPv4. ¿Cuántas veces más direcciones hay en IPv6 que en IPv4?`,
+        opciones: [
+          { id: 'c', texto: `${pot(2, v6 - total)} veces`, correcta: true },
+          { id: 'cuatro', texto: 'Cuatro veces, como los bits', error: 'TAL-EXP-LINEAL',
+            siFuera: `Bien que ${v6} sea cuatro veces ${total}. Pero cada bit más duplica las direcciones, así que se comparan potencias: hay que dividir ${pot(2, v6)} entre ${pot(2, total)}.` },
+          { id: 'divide', texto: `${pot(2, v6 / total)} veces, o sea ${2 ** (v6 / total)}`, error: 'TAL-EXP-DIVIDE',
+            siFuera: `Bien comparar los exponentes de la misma base. Pero al dividir potencias los exponentes se restan, no se dividen: queda ${v6} − ${total}.` },
+          { id: 'suma', texto: `${pot(2, v6 + total)} veces`, error: 'TAL-EXP-COCIENTE',
+            siFuera: 'Bien usar la base 2 en las dos. Pero sumar los exponentes es multiplicar las cantidades; para saber cuántas veces cabe una en la otra, se divide.' },
+        ],
+        porque: `Hay ${pot(2, v6)} direcciones IPv6 y ${pot(2, total)} IPv4; al dividir potencias de la misma base se restan los exponentes, y ${pot(2, v6)} ÷ ${pot(2, total)} = ${pot(2, v6 - total)}, un número de ${String(2n ** BigInt(v6 - total)).length} cifras.`,
+      },
+      fuente: 'LACNIC, anuncio del agotamiento de IPv4 (19 ago 2020); IPv4 de 32 bits (RFC 791) e IPv6 de 128 bits (RFC 8200).',
+    };
+  })();
+
   const leyes = {
     id: 'leyes-exponentes',
     titulo: 'El exponente cuenta factores',
@@ -506,6 +558,7 @@
       condicion: 'a ≠ 0 con exponente 0 o negativo, con la misma base. El exponente toca solo su base: −2⁴ = −16; (−2)⁴ = 16.',
       voz: 'Misma base primero; después, sumar, restar o multiplicar exponentes.',
     },
+    mundo: MUNDO_LEYES,
     // Así se resuelve: el valor de una expresión con las tres leyes (potencia de potencia, producto y división). «Ahora
     // tú» pide otra cosa: escribir como una sola potencia, el valor de un producto, un dato sin hallar x o una base común.
     resuelve: {
@@ -809,6 +862,42 @@
       respuesta: [letra('C'), ', ', res('4√3')] },
   ];
 
+  // «En el mundo» de la idea 2 (pase del 29 nov): el margen de error de una encuesta, en el caso más desfavorable y con
+  // 95 % de confianza, es 0,98 ÷ √(entrevistados). Ficha técnica de Ipsos para Perú21 (11 y 12 jun 2026): 1207
+  // personas, ±2,8 % (verificada en la web el 29 nov). Bajarlo a la mitad pide cuadruplicar la muestra porque la raíz se
+  // reparte en un producto: √(4 · N) = √4 · √N. La pregunta (300 personas, la cuarta parte de 1200) es propia. Sin el
+  // √((−5)²) de la Predice ni los 100 m² de la misión. Colores: el 4, primer radicando (naranja); los entrevistados,
+  // segundo radicando (turquesa).
+  const MUNDO_RADICALES = (() => {
+    const N = 1207, k = 4, z95 = 0.98, marg = n => 100 * z95 / Math.sqrt(n);
+    const n0 = 1200, n1 = n0 / k;
+    return {
+      hecho: 'Por qué las encuestas entrevistan a unas 1200 personas',
+      parrafos: [
+        [`En junio de 2026, Ipsos entrevistó a ${N} personas de todo el Perú y publicó un margen de error de más o menos ${f(marg(N), 1)} %, con una confianza de 95 %. `,
+          `En el caso más desfavorable, ese margen sale de dividir ${f(z95, 2)} entre la raíz cuadrada del número de entrevistados:`,
+          { linea: ['margen ≈ ', { frac: [f(z95, 2), { raiz: [r2(N)] }] }, ` ≈ ${f(marg(N), 1)} %`] }],
+        ['Bajar el margen a la mitad pide el doble de raíz en el denominador, y la raíz se reparte en un producto:',
+          { linea: [{ raiz: [[r1(k), ' · ', r2(N)]] }, ' = ', { raiz: [r1(k)] }, ' · ', { raiz: [r2(N)] }] },
+          `Como la raíz de 4 es 2, hay que entrevistar al cuádruple de personas, unas ${Math.round(k * N / 100) * 100}, para ganar ${f(marg(N) / 2, 1)} puntos. Por eso las encuestas nacionales se quedan cerca de ${n0} personas, con un margen de casi 3 %.`],
+      ],
+      pregunta: {
+        texto: `Una encuesta solo de Arequipa entrevista a ${n1} personas, la cuarta parte de ${n0}. ¿Qué margen de error tiene, más o menos?`,
+        opciones: [
+          { id: 'c', texto: `Unos ${f(marg(n1), 1)} %, el doble del nacional`, correcta: true },
+          { id: 'prop', texto: `Unos ${f(marg(n0) * k, 1)} %, cuatro veces el nacional`, error: 'TAL-RAIZ-PROP',
+            siFuera: 'Bien que con menos personas el margen crezca. Pero el margen depende de la raíz del número de entrevistados, y cuatro veces menos gente divide esa raíz solo entre 2.' },
+          { id: 'igual', texto: `Unos ${f(marg(n0), 1)} %, igual que el nacional`, error: 'TAL-RAIZ-IGUAL',
+            siFuera: 'Es cierto que se pregunta igual y con el mismo método. Pero con menos personas la raíz del denominador es menor, y el margen crece.' },
+          { id: 'menos', texto: `Unos ${f(marg(n0) / k, 1)} %, la cuarta parte del nacional`, error: 'TAL-RAIZ-MENOS',
+            siFuera: 'Bien que la cuarta parte de la gente cambie el margen. Pero menos entrevistados dan menos información, así que el margen crece, no baja.' },
+        ],
+        porque: `Como ${n0} = ${k} · ${n1}, la raíz se reparte: √${n0} = √${k} · √${n1} = 2 · √${n1}. Con la mitad de raíz en el denominador, el margen se duplica: ${f(z95, 2)} ÷ √${n1} ≈ ${f(marg(n1), 1)} %.`,
+      },
+      fuente: 'Ipsos Perú, ficha técnica de la encuesta para Perú21 (11 y 12 jun 2026): 1207 entrevistados, margen de ±2,8 % al 95 %.',
+    };
+  })();
+
   const radicales = {
     id: 'radicales',
     titulo: 'La raíz cuadrada es un lado',
@@ -908,6 +997,7 @@
       condicion: 'a, b ≥ 0 en √(a · b) y √(a + b); √(x²) = |x| vale para todo x. La cúbica admite negativos: ∛(−8) = −2.',
       voz: 'Primero lo de adentro; la raíz al final.',
     },
+    mundo: MUNDO_RADICALES,
     // Así se resuelve: sacar de una raíz su cuadrado más grande. «Ahora tú» pide otra cosa: la raíz del cuadrado de un
     // número, dos biohuertos que se juntan, un producto de raíces, una resta que sale negativa o una suma de raíces.
     resuelve: {
@@ -1199,6 +1289,42 @@
   const EXPS = { '1/3': 3, '1/2': 2, 1: 1, 2: 1 / 2, 3: 1 / 3 };
   // El exponente del juego: el denominador de 1/2 y 1/3 es el índice (turquesa); el resto, en tinta.
   const expo = e => (/^1\/\d$/.test(e) ? ['1/', idx(e.slice(2))] : e);
+  // «En el mundo» de la idea 3 (pase del 29 nov): la ley de Kleiber. El gasto de energía en reposo crece como la masa
+  // elevada a 3/4 (M. Kleiber, Hilgardia 6, 1932, de la rata al novillo; verificado en la web el 29 nov). En alpacas a
+  // 4200 m, 82,6 kcal de energía metabolizable al día por kg elevado a 3/4 (Roque-Huanca y otros, Rev. Inv. Vet. Perú
+  // 31(4), 2020; el valor se leyó en el resumen que devolvió la búsqueda, el PDF no se pudo abrir desde esta sesión).
+  // 16 elevado a 3/4 = (⁴√16)³ = 8; la pregunta, 625 elevado a 3/4 = 125. Sin el 27 elevado a 2/3 ni los 9 dm² de la
+  // Predice, ni el 64 de la misión. Colores: el 3, exponente de adentro (naranja); el 4, índice (turquesa); el valor,
+  // resultado (violeta).
+  const MUNDO_FRAC = (() => {
+    const r = 16, M = 625, cuy = 1, alp = 64;
+    const k = v => Math.round(v ** 0.25), pot34 = v => Math.round(v ** 0.75);
+    const tres4 = [ead('3'), '/', idx('4')];
+    return {
+      hecho: 'Kilo por kilo, un animal chico gasta más energía',
+      parrafos: [
+        'En 1932, Max Kleiber midió el calor que producen en reposo animales desde la rata hasta el novillo, y vio que ese gasto crece como la masa elevada a 3/4. Con esa regla se calculan hoy las raciones: un estudio peruano en alpacas criadas a 4200 m midió 82,6 kcal al día por cada kg elevado a 3/4.',
+        [`Si un animal tiene ${r} veces la masa de otro, el exponente 3/4 pide la raíz cuarta y después el cubo:`,
+          { linea: [pw(r, tres4), ' = ', { sup: [{ par: [{ raiz: [String(r)], indice: idx('4') }] }, ead('3')] }, ' = ', pw(k(r), ead('3')), ' = ', res(pot34(r))] },
+          `Gasta ${pot34(r)} veces más energía, así que cada kilo del grande gasta la mitad que uno del chico. Por eso un cuy de ${cuy} kg gasta, kilo por kilo, casi el triple que una alpaca de ${alp} kg.`],
+      ],
+      pregunta: {
+        texto: `Una vaca de ${M} kg tiene ${M} veces la masa de un cuy de 1 kg. Según la ley de Kleiber, ¿cuántas veces más energía gasta en reposo?`,
+        opciones: [
+          { id: 'c', texto: `${pot34(M)} veces`, correcta: true },
+          { id: 'uno', texto: `${M} veces, lo mismo que la masa`, error: 'TAL-FRAC-UNO',
+            siFuera: 'Sería cierto si el gasto creciera igual que la masa, con exponente 1. Pero Kleiber midió un exponente de 3/4, menor que 1, y el gasto crece menos.' },
+          { id: 'medio', texto: `${k(M)} veces, la raíz cuarta`, error: 'TAL-FRAC-MEDIO',
+            siFuera: `Bien: la raíz cuarta de ${M} es ${k(M)}, porque el denominador 4 es el índice. Falta el numerador, 3: esa raíz va al cubo.` },
+          { id: 'por', texto: `${f(M * 3 / 4, 2)} veces, sus tres cuartas partes`, error: 'TAL-EXP-POR',
+            siFuera: `Usar el 3 y el 4 está bien. Pero ${M} · 3/4 multiplica la masa por el exponente, y un exponente no multiplica: dice qué raíz y qué potencia sacar.` },
+        ],
+        porque: `${M} elevado a 3/4 es (⁴√${M})³; como ${k(M)} · ${k(M)} · ${k(M)} · ${k(M)} = ${M}, la raíz cuarta es ${k(M)} y su cubo, ${pot34(M)}: cada kilo de la vaca gasta la quinta parte que el del cuy.`,
+      },
+      fuente: 'M. Kleiber, «Body size and metabolism», Hilgardia 6 (1932); Roque-Huanca y otros, Rev. Inv. Vet. Perú 31(4), 2020.',
+    };
+  })();
+
   const fraccionario = {
     id: 'exponente-fraccionario',
     titulo: 'La raíz es un exponente fraccionario',
@@ -1291,6 +1417,7 @@
       condicion: 'a ≥ 0 con n par; con n impar, a puede ser negativo: ∛(−8) = −2. Con a ≥ 0, m/n se simplifica.',
       voz: 'El numerador va de exponente; el denominador, de índice.',
     },
+    mundo: MUNDO_FRAC,
     // Así se resuelve: el producto de dos raíces de x como una sola potencia. «Ahora tú» pide otra cosa: pasar una raíz a
     // exponente, el valor de una potencia, una suma de potencias, una raíz anidada o el exponente escondido.
     resuelve: {
