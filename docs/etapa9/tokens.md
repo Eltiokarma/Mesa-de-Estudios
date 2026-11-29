@@ -120,3 +120,4 @@ contra los límites semanales de los planes.
 | geometria.proporcionalidad-y-semejanza | piloto «En el mundo» (6 ideas) | 304 198 | 26 min 47 s | 62 herramientas |
 | piloto «En el mundo» (física, química, RM, verbal) | revisión del Escribidor Escribano | 278 960 | 18 min 45 s | 75 herramientas |
 | piloto «En el mundo» (matemáticas, 4 unidades) | revisión del Escribidor Escribano | 264 280 | 24 min 39 s | 53 herramientas |
+| quimica.geometria-molecular | «En el mundo» (4 ideas) | 278 775 | 22 min 9 s | 71 herramientas |
