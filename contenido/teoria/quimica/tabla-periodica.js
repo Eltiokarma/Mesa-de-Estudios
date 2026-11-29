@@ -389,6 +389,34 @@
   ];
 
   // «Mira»: la tira ya cortada en filas de 8 y, después, la tabla hasta el periodo 5 (una sola figura con escenas).
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el arsénico de los pozos de Juliaca. El arsénico está debajo
+  // del fósforo, en el grupo 15, y su arseniato se porta como el fosfato: las células lo toman por error. La pregunta pasa
+  // al calcio de los huesos y al estroncio, debajo de él. Fuentes: Mamani (2019), revista de la UNAJ (20 pozos entubados
+  // de Juliaca, media de 73,5 µg/L de arsénico; límite de la OMS, 10 µg/L); Finnegan y Chen (2012), Frontiers in
+  // Physiology 3:182 (el arseniato entra por los transportadores de fosfato y lo reemplaza al formar ATP); estroncio en el
+  // hueso: ATSDR, «Toxicological Profile for Strontium». No usa números del juego ni de Predice.
+  const MUNDO_LEY = {
+    hecho: 'El arsénico del agua se cuela donde va el fósforo',
+    parrafos: [
+      'En muchos pozos de Juliaca, el agua trae arsénico disuelto, aunque se vea limpia. Un estudio de 20 pozos de la ciudad midió en promedio 73,5 µg/L, más de siete veces el límite de 10 µg/L que fija la Organización Mundial de la Salud.',
+      ['Tus células guardan la energía de los alimentos con ayuda del fosfato, que lleva fósforo. El arsénico está en la columna del fósforo, justo debajo de él:',
+        { linea: [Z, ' (P) = ', Pz(15), SEP, Z, ' (As) = ', Pz(33), SEP, Gr('grupo 15'), ': los dos'] },
+        'En el agua forma arseniato, tan parecido al fosfato que las células lo usan en su lugar; pero el arseniato no guarda la energía, y beber esa agua por años enferma.'],
+    ],
+    figura: TABLA({ marcas: {}, periodos: 4, columna: { grupo: 15, color: 'h' }, resaltar: [{ Z: 15 }, { Z: 33 }], rotulo: 'P (15) y, debajo, As (33)' }),
+    pregunta: {
+      texto: ['Tus huesos se arman con calcio, que tiene ', Z, ' = 20. ¿Qué elemento esperas que el cuerpo guarde en los huesos como si fuera calcio?'],
+      opciones: [
+        { id: 'c', texto: 'El estroncio, de Z = 38, que está debajo del calcio', correcta: true },
+        { id: 'vecino', texto: 'El potasio, de Z = 19, su vecino de número', error: 'QM-FILA-COLUMNA',
+          siFuera: 'El potasio va justo antes que el calcio, cierto, pero los vecinos de fila no se portan igual: uno es alcalino y el otro, alcalinotérreo. El parecido está en la columna, y debajo del calcio está el estroncio.' },
+        { id: 'metal', texto: 'El hierro, de Z = 26, porque también es un metal', error: 'QM-METAL-BASTA',
+          siFuera: 'Es cierto que los dos son metales, pero eso no basta para portarse igual: el sodio y el oro también lo son. Lo que se repite es el lugar en la columna, y debajo del calcio está el estroncio.' },
+      ],
+      porque: 'El estroncio está en la columna del calcio, el grupo 2, y los elementos de una misma columna se portan parecido. Por eso el cuerpo lo lleva a los huesos como si fuera calcio.',
+    },
+    fuente: 'Arsénico en 20 pozos de Juliaca: Mamani (2019), UNAJ; límite: OMS; arseniato y fosfato: Finnegan y Chen (2012); estroncio: ATSDR.',
+  };
   const TIRA8 = { vista: 'tira', desde: 3, hasta: 20, porFila: 8, cabeza: true };
   const ley = {
     id: 'periodos-grupos-bloques',
@@ -483,6 +511,7 @@
       // Dibujo propio: la tabla entera (7 periodos), con las tres familias marcadas hasta el radón.
       dibujo: TABLA({ periodos: 7 }),
     },
+    mundo: MUNDO_LEY,
     resuelve: {
       pieza: 'quim-tira',
       generar(s) {
@@ -790,6 +819,45 @@
       respuesta: [letra('B'), ', ', Pe('periodo 5'), ', ', Gr('grupo 2 (IIA)')] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): las baterías de sodio. El litio de la batería suelta su único
+  // electrón de valencia; el sodio, con la configuración terminada en 3s¹, también tiene uno y va en el mismo grupo IA, así
+  // que puede hacer el mismo trabajo. Fuentes: CATL presentó en abril de 2025 su marca Naxtra de baterías de sodio para
+  // autos (SCMP; S&P Global Mobility); abundancia del sodio y del litio en la corteza: USGS. La pregunta pasa al potasio,
+  // que también se ensaya en baterías (baterías de ion potasio: revisiones en Chemical Reviews). Sin números de Predice.
+  const SVG_LITIO_SODIO = (() => {
+    const caja = (x, s, conf, per) => `<rect x="${x}" y="40" width="130" height="150" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <text x="${x + 65}" y="118" text-anchor="middle" font-size="44" font-weight="800" fill="currentColor">${s}</text>
+    <circle cx="${x + 65}" cy="66" r="7" style="fill:var(--c-f)"/>
+    <text x="${x + 65}" y="160" text-anchor="middle" font-size="17" fill="currentColor">${conf}</text>
+    <text x="${x + 65}" y="216" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--c-i)">${per}</text>`;
+    return `<svg viewBox="0 0 320 250" width="320" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <text x="160" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Un punto de Lewis cada uno</text>
+    ${caja(20, 'Li', '1s² 2s¹', 'periodo 2')}${caja(170, 'Na', '[Ne] 3s¹', 'periodo 3')}
+    <text x="160" y="242" text-anchor="middle" font-size="15" style="fill:var(--c-h)">los dos en el grupo IA</text>
+  </svg>`;
+  })();
+  const MUNDO_UBICACION = {
+    hecho: 'El sodio de la sal reemplaza al litio en baterías',
+    parrafos: [
+      'La batería de tu celular es de litio: cuando la usas, sus átomos de litio sueltan electrones que recorren el circuito, y cuando la cargas los recuperan. En 2025, la empresa china CATL presentó baterías de sodio para autos eléctricos, porque el sodio sale de la sal común y abunda mucho más que el litio.',
+      ['El sodio puede hacer el trabajo del litio porque su configuración termina igual, con un electrón en el nivel más alto:',
+        { linea: ['Li: 1s² ', Ee('2s¹'), SEP, 'Na: [Ne] ', Ee('3s¹')] },
+        'Los dos tienen un electrón de valencia y un solo punto de Lewis, así que van en el grupo IA y sueltan ese electrón del mismo modo. El sodio está un periodo más abajo porque tiene un nivel más.'],
+    ],
+    figura: { svg: SVG_LITIO_SODIO, alt: 'Las casillas del litio (1s² 2s¹, periodo 2) y del sodio ([Ne] 3s¹, periodo 3), cada una con un solo punto de Lewis arriba; abajo dice que los dos van en el grupo IA.' },
+    pregunta: {
+      texto: 'También se ensayan baterías de potasio, cuya configuración es [Ar] 4s¹. ¿Por qué el potasio podría hacer el mismo trabajo que el litio?',
+      opciones: [
+        { id: 'c', texto: 'Tiene un solo electrón de valencia, como el litio', correcta: true },
+        { id: 'todos', texto: 'Tiene 19 electrones, y todos le sirven para unirse', error: 'QM-TODOS-VALENCIA',
+          siFuera: 'Es cierto que el potasio tiene 19 electrones, pero 18 son los del argón, en niveles de adentro. Solo el 4s¹ está en el nivel más alto, y ese único electrón es el que suelta, como el litio.' },
+        { id: 'nivel', texto: 'Está en el grupo IVA, porque su nivel más alto es el 4', error: 'QM-NIVEL-GRUPO',
+          siFuera: 'Es cierto que su nivel más alto es el 4, pero ese número da el periodo. El grupo lo dan los electrones de ese nivel, y el potasio tiene uno solo: grupo IA, como el litio.' },
+      ],
+      porque: 'En la batería, el litio suelta su único electrón de valencia. El potasio, [Ar] 4s¹, también tiene uno solo en su nivel más alto, y por eso va en el grupo IA, con el litio y el sodio.',
+    },
+    fuente: 'Baterías de sodio Naxtra: CATL (abril de 2025), en SCMP y S&P Global Mobility; abundancia del sodio y del litio: USGS.',
+  };
   const yodo = 53;
   const ubicacion = {
     id: 'ubicacion-lewis',
@@ -871,6 +939,7 @@
       voz: 'Primero el nivel más alto; después, cuenta.',
       dibujo: lewis(16),
     },
+    mundo: MUNDO_UBICACION,
     resuelve: {
       pieza: 'quim-tira',
       generar(s) {
@@ -1142,6 +1211,47 @@
       respuesta: [letra('C'), ', X y R: ', Gr('grupo 13 (IIIA)')] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): el neodimio de los imanes y su vecino, el praseodimio. Los
+  // dos son del bloque f: su último electrón cae en el 4f, dos niveles por dentro, y afuera los dos tienen el mismo 6s².
+  // Por eso se portan casi igual y separarlos pide decenas de pasos. Fuentes: USGS (imanes de neodimio, hierro y boro, los
+  // más fuertes; unos 300 kg de neodimio por el imán de un aerogenerador); Servicio Geológico de Wyoming (las tierras raras
+  // son casi indistinguibles); separación Pr/Nd con 62 etapas de extracción (Mining, 2023, y Rare Metals, 2024).
+  // Configuraciones de Pr, Nd y Eu: NIST. La pregunta pasa al europio. Sin números del juego ni de Predice.
+  const SVG_PR_ND = (() => {
+    const caja = (x, z, s, f) => `<rect x="${x}" y="44" width="130" height="150" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <text x="${x + 10}" y="66" font-size="16" font-weight="700" style="fill:var(--c-o)">${z}</text>
+    <text x="${x + 65}" y="112" text-anchor="middle" font-size="42" font-weight="800" fill="currentColor">${s}</text>
+    <text x="${x + 65}" y="150" text-anchor="middle" font-size="20" font-weight="800" style="fill:var(--c-f)">6s²</text>
+    <text x="${x + 65}" y="178" text-anchor="middle" font-size="17" style="fill:var(--muted)">${f}</text>`;
+    return `<svg viewBox="0 0 320 250" width="320" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <text x="160" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Dos vecinos del bloque f</text>
+    ${caja(20, 59, 'Pr', '4f³ por dentro')}${caja(170, 60, 'Nd', '4f⁴ por dentro')}
+    <text x="160" y="228" text-anchor="middle" font-size="15" fill="currentColor">Afuera, los mismos dos electrones</text>
+  </svg>`;
+  })();
+  const MUNDO_BLOQUES = {
+    hecho: 'El neodimio de los imanes cuesta separarlo de su vecino',
+    parrafos: [
+      'Los imanes más fuertes que se fabrican son de neodimio, hierro y boro, y van en los celulares, en los motores de los autos eléctricos y en los aerogeneradores. Para el imán de un solo aerogenerador hacen falta unos 300 kg de neodimio.',
+      'El neodimio sale de la roca mezclado con el praseodimio, su vecino de número, y para separarlos hay que repetir decenas de veces un mismo proceso.',
+      ['Los dos están en el bloque f, porque su último electrón cae en el 4f, y su nivel más alto es el 6:',
+        { linea: ['Pr: [Xe] ', Ee('6s²'), ' 4f³', SEP, 'Nd: [Xe] ', Ee('6s²'), ' 4f⁴'] },
+        'El electrón en que se diferencian queda dos niveles por dentro, en el nivel 4. Afuera, donde el átomo se une con otros, los dos tienen los mismos dos electrones, y por eso se portan casi igual.'],
+    ],
+    figura: { svg: SVG_PR_ND, alt: 'Las casillas del praseodimio (59) y del neodimio (60): las dos llevan afuera 6s² en violeta, y por dentro una tiene 4f³ y la otra 4f⁴.' },
+    pregunta: {
+      texto: 'El europio, otro elemento de esa misma fila aparte, tiene la configuración [Xe] 6s² 4f⁷. ¿En qué periodo y en qué bloque está?',
+      opciones: [
+        { id: 'c', texto: 'Periodo 6, bloque f', correcta: true },
+        { id: 'periodo-f', texto: 'Periodo 4, bloque f', error: 'QM-PERIODO-D',
+          siFuera: 'El 4f fue el último en llenarse, cierto, y por eso da el bloque. Pero el periodo es el nivel más alto con electrones, y el europio tiene dos en el 6s.' },
+        { id: 'bloque-s', texto: 'Periodo 6, bloque s', error: 'QM-BLOQUE-AFUERA',
+          siFuera: 'El 6s² es el nivel de afuera, cierto, y por eso da el periodo. Pero el bloque es el subnivel donde cae el último electrón, y en el europio ese electrón cae en el 4f.' },
+      ],
+      porque: 'El periodo es el nivel más alto con electrones, el 6, y el bloque es el subnivel donde cae el último electrón, el 4f. Por eso el europio va con el neodimio en el bloque f.',
+    },
+    fuente: 'Imanes de neodimio: USGS; separación del praseodimio y el neodimio: Mining (2023); configuraciones: NIST.',
+  };
   const bloquesT = {
     id: 'bloques-transicion',
     titulo: 'Bloques y metales de transición',
@@ -1216,6 +1326,7 @@
       voz: 'El periodo, por el nivel de afuera; el grupo, sumando.',
       dibujo: TRANS({}),
     },
+    mundo: MUNDO_BLOQUES,
     resuelve: {
       pieza: 'quim-tira',
       generar(s) {
@@ -1477,6 +1588,34 @@
       respuesta: [letra('D'), ', X: ', Gr('grupo 1')] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): el sodio, el potasio y el cloro de las sales de
+  // rehidratación oral. Los metales (a la izquierda de la escalera) pierden electrones y los no metales (a la derecha) los
+  // ganan, así que en la sangre andan como Na⁺, K⁺ y Cl⁻ y no como el metal o el gas. La pregunta pasa al calcio (Ca²⁺).
+  // Fuentes: OMS y UNICEF, SRO de osmolaridad reducida (por litro: 2,6 g de cloruro de sodio, 1,5 g de cloruro de potasio,
+  // 2,9 g de citrato trisódico y 13,5 g de glucosa), en MSF Medical Guidelines; Manual MSD, «Terapia de rehidratación oral».
+  // No toca el silicio ni el foquito de Predice.
+  const MUNDO_METALES = {
+    hecho: 'En tu sangre, el sodio y el cloro son iones',
+    parrafos: [
+      'Cuando una diarrea fuerte te deshidrata, se toman sales de rehidratación oral, un polvo que se disuelve en un litro de agua. El sobre lleva cloruro de sodio y cloruro de potasio, porque con la diarrea el cuerpo pierde sodio, potasio y cloro junto con el agua.',
+      ['Ese sodio no es el metal que reacciona con violencia en el agua, ni ese cloro, el gas tóxico. El sodio y el potasio, a la izquierda de la escalera, pierden un electrón; el cloro, a la derecha, gana uno:',
+        { linea: ['Na⁺', SEP, 'K⁺', SEP, 'Cl⁻'] },
+        'Así viajan en la sangre, como iones que reparten el agua del cuerpo y llevan las señales de los nervios.'],
+    ],
+    figura: TABLA0({ periodos: 4, escalera: true, resaltar: [{ Z: 11 }, { Z: 19 }, { Z: 17 }], rotulo: 'Na y K pierden; Cl gana' }),
+    pregunta: {
+      texto: 'El calcio de la leche está a la izquierda de la escalera, en el grupo 2. ¿Cómo esperas que ande en tu sangre?',
+      opciones: [
+        { id: 'c', texto: 'Como ion positivo, porque perdió electrones', correcta: true },
+        { id: 'gana', texto: 'Como ion negativo, porque ganó electrones', error: 'QM-METAL-GANA',
+          siFuera: 'Ganar electrones es lo que hacen los no metales, como el cloro, a la derecha de la escalera. El calcio está a la izquierda, con los metales, y los metales pierden electrones: queda con carga positiva.' },
+        { id: 'metal', texto: 'Como un metal brillante, igual que un trozo de calcio puro', error: 'QM-ELEMENTO-LIBRE',
+          siFuera: 'Es cierto que el calcio puro es un metal que brilla, pero en la sangre no anda así, como tampoco el sodio de las sales. Al perder sus electrones de afuera, queda como ion positivo.' },
+      ],
+      porque: 'El calcio está a la izquierda de la escalera, con los metales, y los metales pierden electrones. Por eso anda en la sangre como ion positivo, igual que el sodio y el potasio.',
+    },
+    fuente: 'Sales de rehidratación oral de osmolaridad reducida: OMS y UNICEF, en MSF Medical Guidelines; Manual MSD.',
+  };
   const metales = {
     id: 'metales-no-metales',
     titulo: 'Metales, no metales y semimetales',
@@ -1550,6 +1689,7 @@
       voz: 'Ubica la casilla respecto de la escalera.',
       dibujo: TABLA0({ periodos: 6, escalera: true, resaltar: SEMIMETALES.map(x => ({ Z: x })) }),
     },
+    mundo: MUNDO_METALES,
     resuelve: {
       pieza: 'quim-tira',
       generar(s) {
