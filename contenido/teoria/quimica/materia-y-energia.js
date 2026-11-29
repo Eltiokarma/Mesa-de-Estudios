@@ -506,6 +506,39 @@
       respuesta: [dR('2 fases y 4 componentes')] },
   ];
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el oxígeno medicinal sale del aire, que es una mezcla.
+  // Datos: aire seco con 78,08 % de N₂, 20,95 % de O₂ y 0,93 % de Ar en volumen (IUPAC Gold Book; Penn State, Meteo 300),
+  // así que de cada 100 moléculas unas 21 son de O₂. Oxígeno medicinal de las plantas criogénicas: 99 % o más (monografía
+  // USP «Oxygen»; de conocimiento general, no se reabrió la monografía). Oxígeno al 93 % de plantas PSA: lo aprobó el
+  // Perú en 2020 (DU 076-2020, RM 918-2020-MINSA, que lo incluye en el petitorio; Ley 31113; DS 010-2021-SA); el resto es
+  // sobre todo argón y algo de nitrógeno, porque la PSA retiene el N₂ y no separa el argón. Lo explica la regla de esta
+  // idea (contar clases de partícula, no mirar el aspecto). No toca la Predice del hielo ni la misión del vaso.
+  // Figura: dos lupas de quim-particulas (aire: 4 N₂ y 1 O₂, sin el argón, que es menos de 1 %; balón: solo O₂).
+  const MUNDO_SUSTANCIA = {
+    hecho: 'El oxígeno del hospital se separa del aire',
+    parrafos: [
+      'En 2020 y 2021, durante la pandemia de COVID-19, muchos pacientes del Perú necesitaron oxígeno medicinal, y sus familias hicieron colas para recargar balones. El aire también tiene oxígeno, pero no le alcanza a un pulmón enfermo, porque de cada 100 moléculas del aire solo unas 21 son de O₂.',
+      'El aire se ve como un solo gas, pero tiene varias clases de partícula repartidas en una sola fase: N₂, O₂ y un poco de argón, Ar. Como es una mezcla, se puede separar, y las plantas lo enfrían hasta volverlo líquido para apartar un oxígeno con 99 % o más de O₂.',
+    ],
+    figura: { pieza: 'quim-particulas', estado: {}, datos: { atomos: AT1, especies: ESP1, alto: 130, separacion: 30, cajas: [
+      { titulo: 'Aire', particulas: [{ e: 'N2', n: 4 }, { e: 'O2', n: 1 }], rotulo: 'N₂ y O₂' },
+      { titulo: 'Balón de oxígeno', particulas: [{ e: 'O2', n: 5 }], rotulo: 'solo O₂' },
+    ], alt: 'Dos lupas. En la del aire hay cuatro moléculas de nitrógeno, N₂, y una de oxígeno, O₂: dos clases de partícula. En la del balón de oxígeno medicinal hay cinco moléculas de O₂, una sola clase.' } },
+    pregunta: {
+      texto: 'En 2020, el Perú también aprobó el oxígeno medicinal al 93 %, que sale de plantas que no enfrían el aire. El resto de ese gas es argón y algo de nitrógeno. ¿Qué es ese gas?',
+      opciones: [
+        { id: 'c', texto: 'Una mezcla homogénea, aunque casi todo sea oxígeno', correcta: true },
+        { id: 'casi', texto: 'Una sustancia pura, porque casi todo es oxígeno', error: 'QM-CASI-PURA',
+          siFuera: 'Casi todo es O₂, bien visto, y por eso le sirve al paciente. Pero basta otra clase de partícula para que sea mezcla: el argón y el nitrógeno siguen ahí, repartidos en la misma fase.' },
+        { id: 'nombre', texto: 'Un elemento, porque se vende con el nombre de oxígeno', error: 'QM-NOMBRE-PURO',
+          siFuera: 'Se llama oxígeno, cierto, porque eso es lo que el paciente necesita. Pero el nombre con que se vende no cuenta partículas: el gas trae O₂, Ar y N₂, tres clases, así que es una mezcla.' },
+        { id: 'hetero', texto: 'Una mezcla heterogénea, porque tiene tres gases distintos', error: 'QM-COMPONENTES-FASES',
+          siFuera: 'Tiene tres gases distintos, bien contados, y por eso es mezcla. Pero los gases se reparten parejo, sin bordes entre ellos, así que forman una sola fase y la mezcla es homogénea.' },
+      ],
+      porque: 'Una sustancia pura tiene una sola clase de partícula. Este gas trae O₂, Ar y N₂ repartidos en una sola fase, así que es una mezcla homogénea, aunque el O₂ sea casi todo.',
+    },
+    fuente: 'Aire seco: IUPAC Gold Book; oxígeno al 93 %: RM 918-2020-MINSA y Ley 31113; oxígeno medicinal al 99 %: USP.',
+  };
   const sustancia = {
     id: 'sustancia-mezcla',
     titulo: '¿Sustancia pura o mezcla?',
@@ -590,6 +623,7 @@
       condicion: 'cuentas las partículas y no te guías por el aspecto: lo disuelto queda dentro de la fase del líquido, y el hielo es la misma agua en otra fase. Si no, el agua con hielo parece una mezcla y el agua salada, dos fases.',
       voz: 'Primero cuenta clases de partícula; después, fases.',
     },
+    mundo: MUNDO_SUSTANCIA,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso1(s, true)).
     resuelve: {
       pieza: 'quim-vasos',
@@ -980,6 +1014,59 @@
       respuesta: [dR('Filtración'), ' y después ', dR('evaporación')] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el lactodensímetro del centro de acopio. Reglamento de
+  // la Leche y Productos Lácteos (DS 007-2017-MINAGRI, art. 8): la leche cruda tiene a 15 °C una densidad de 1,0296 a
+  // 1,0340 g/mL; el método usual es la NTP 202.008. El agua, unos 1,00 g/mL: la leche aguada baja la lectura. (La grasa
+  // también la mueve un poco: quitar crema la sube; por eso el acopio mide además la grasa. El texto no lo dice para no
+  // cargarlo; no lo contradice.) Lo explica la regla: la densidad es intensiva, así que un vaso bien revuelto dice lo
+  // mismo que el porongo entero. No toca la Predice de las dos ollas ni la misión del oro (19,3 g/cm³).
+  // Figura: dos probetas con su lactodensímetro (SVG); en la leche con agua, el flotador se hunde más.
+  const lacto2 = (cx, baja, titulo, rot, pie) => {
+    const sup = 120, y0 = 70 + baja, bulbo = 205 + baja;
+    let marcas = '';
+    for (let y = y0 + 8; y < bulbo - 26; y += 10) marcas += `<line x1="${cx - 5}" y1="${y}" x2="${cx + 1}" y2="${y}" stroke="currentColor" stroke-width="1.5"/>`;
+    return `<text x="${cx}" y="32" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${titulo}</text>
+      <path d="M${cx - 52} 52L${cx - 52} 262Q${cx - 52} 272 ${cx - 42} 272L${cx + 42} 272Q${cx + 52} 272 ${cx + 52} 262L${cx + 52} 52" style="fill:var(--card)" stroke="currentColor" stroke-width="3"/>
+      <rect x="${cx - 50}" y="${sup}" width="100" height="150" rx="8" fill="currentColor" fill-opacity=".1"/>
+      <line x1="${cx - 50}" y1="${sup}" x2="${cx + 50}" y2="${sup}" stroke="currentColor" stroke-width="2"/>
+      <rect x="${cx - 6}" y="${y0}" width="12" height="${bulbo - y0 - 20}" rx="5" style="fill:var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+      <ellipse cx="${cx}" cy="${bulbo}" rx="17" ry="30" style="fill:var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+      ${marcas}
+      <line x1="${cx - 18}" y1="${sup}" x2="${cx + 18}" y2="${sup}" style="stroke:var(--c-f)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${cx + 18}" y1="${sup}" x2="${cx + 56}" y2="${sup}" style="stroke:var(--c-f)" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="${cx + 60}" y="${sup + 6}" font-size="18" font-weight="800" style="fill:var(--c-f)">${rot}</text>
+      <text x="${cx}" y="300" text-anchor="middle" font-size="19" style="fill:var(--muted)">${pie}</text>`;
+  };
+  const MUNDO_PROPIEDADES = {
+    hecho: 'Un vaso de leche delata el agua del porongo',
+    parrafos: [
+      'En un centro de acopio, donde los ganaderos entregan su leche cada mañana, se mete un lactodensímetro en una muestra. Es un flotador de vidrio con una escala, que se hunde más cuanto menos densa es la leche, y su lectura se toma justo en la superficie.',
+      ['Según el reglamento peruano, la leche cruda a 15 °C tiene entre 1,0296 g y 1,0340 g en cada mL. El agua tiene menos gramos en cada mL, así que la leche aguada queda por debajo:',
+        { linea: [rho, ' (leche cruda) ≥ 1,0296 g/mL'] },
+        { linea: [rho, ' (agua) ≈ 1,00 g/mL'] },
+        'Por eso una lectura baja delata el agua que se le echó, aunque la leche aguada se vea igual de blanca.'],
+    ],
+    figura: {
+      svg: `<svg viewBox="0 0 520 312" width="520" height="312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="260" y1="12" x2="260" y2="300" style="stroke:var(--line)" stroke-width="2"/>
+        ${lacto2(100, 0, 'Leche cruda', 'ρ mayor', 'se hunde menos')}
+        ${lacto2(352, 34, 'Leche con agua', 'ρ menor', 'se hunde más')}
+      </svg>`,
+      alt: 'Dos probetas con leche y un lactodensímetro flotando en cada una. En la leche cruda, el flotador sobresale más; en la leche con agua, que es menos densa, se hunde más y la superficie marca una lectura menor.',
+    },
+    pregunta: {
+      texto: 'El acopiador mide con el lactodensímetro solo un vaso de leche, sacado de un porongo de 30 L bien revuelto. ¿Qué dice esa medida sobre todo el porongo?',
+      opciones: [
+        { id: 'c', texto: 'Su misma densidad, porque no depende de la cantidad', correcta: true },
+        { id: 'todo', texto: 'Nada: hay que medir los 30 L, porque hay más leche', error: 'QM-INTENSIVA-EXT',
+          siFuera: 'Con 30 L hay más masa y más volumen, es cierto. Pero la densidad divide la masa entre el volumen, y los dos crecen a la par: si la leche está bien revuelta, cada vaso tiene la misma densidad.' },
+        { id: 'pesa', texto: 'Que el porongo es mucho más denso, porque pesa más', error: 'QM-DENSIDAD-MASA',
+          siFuera: 'El porongo pesa mucho más que el vaso, bien. Pero también ocupa mucho más: la densidad compara la masa con el volumen, y esa proporción es la misma en el vaso y en el porongo.' },
+      ],
+      porque: 'La densidad es una propiedad intensiva: no cambia con la cantidad de muestra. Si la leche está bien revuelta, un vaso tiene la misma densidad que todo el porongo y basta para delatar el agua.',
+    },
+    fuente: 'Densidad de la leche cruda: Reglamento de la Leche y Productos Lácteos, DS 007-2017-MINAGRI, art. 8; método: NTP 202.008.',
+  };
   const propiedades = {
     id: 'propiedades',
     titulo: 'Lo que no cambia al partir',
@@ -1072,6 +1159,7 @@
       condicion: 'separas con una propiedad en que los componentes difieren: el filtro retiene el sólido sin disolver, la decantación usa la densidad, la destilación usa la ebullición y el imán atrae al hierro. Si los dos la comparten, el método los deja juntos.',
       voz: 'Antes de calcular, pregunta si la propiedad depende de cuánto hay.',
     },
+    mundo: MUNDO_PROPIEDADES,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso2(s, true)).
     resuelve: {
       pieza: 'quim-cocina',
@@ -1511,6 +1599,31 @@
       respuesta: [dR('2 CO₂')] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): el curado del concreto. ACI, citado en Dialnet y en la
+  // guía de curado de Sika: curar es mantener húmedo el concreto varios días para que el cemento reaccione con el agua
+  // (hidratación); si se seca muy rápido se raja y no alcanza su resistencia; al menos 7 días. Lo explica la regla: el
+  // cemento no se «seca», forma sustancias nuevas con el agua (cambio químico); el adobe de la pregunta sí se seca: su
+  // agua sale como H₂O (cambio físico). Sin otro cambio nuclear que el carbono-14 (prueba de la unidad: la idea 3 no
+  // nombra uranio ni partículas subatómicas). No toca la Predice de la botella que suda ni la misión.
+  const MUNDO_CAMBIOS = {
+    hecho: 'El concreto fresco se riega para que endurezca',
+    parrafos: [
+      'Después de vaciar el techo de una casa, los albañiles lo mojan con agua o lo cubren con plástico durante al menos siete días. Si el sol y el viento lo secan antes, el concreto se raja y queda más débil de lo que debía.',
+      'El cemento no endurece porque se seque, sino porque reacciona con el agua: sus partículas y las del agua forman sustancias nuevas que pegan la arena y las piedras. Es un cambio químico, y el agua que se evapora antes de tiempo ya no puede tomar parte en él.',
+    ],
+    pregunta: {
+      texto: 'Un adobe de barro también se endurece al sol mientras pierde su agua. ¿Es el mismo tipo de cambio que el del cemento?',
+      opciones: [
+        { id: 'c', texto: 'No: el adobe se seca y su agua sale como H₂O', correcta: true },
+        { id: 'igual', texto: 'Sí: los dos se endurecen, así que es el mismo cambio', error: 'QM-ASPECTO-CAMBIO',
+          siFuera: 'Los dos se endurecen, bien visto. Pero el tipo de cambio lo deciden las partículas y no el aspecto: el cemento forma sustancias nuevas con el agua, y el barro solo pierde agua que sigue siendo H₂O.' },
+        { id: 'quimico', texto: 'Sí, los dos son químicos, porque el agua desaparece', error: 'QM-DESAPARECE-QUIMICO',
+          siFuera: 'El agua deja de verse en el adobe, cierto. Pero no desaparece: se va al aire como vapor, con las mismas moléculas H₂O. Que algo se vaya de la vista no lo vuelve un cambio químico.' },
+      ],
+      porque: 'Al secarse el adobe, sus moléculas de agua siguen siendo H₂O, solo que en el aire: es un cambio físico. En el cemento, el agua se une a otras partículas y forma sustancias nuevas: es químico.',
+    },
+    fuente: 'Curado del concreto (ACI): Dialnet y guía técnica «Curado del concreto» de Sika; al menos siete días húmedo.',
+  };
   const cambios = {
     id: 'fisico-quimico-nuclear',
     titulo: '¿Siguen siendo las mismas partículas?',
@@ -1599,6 +1712,7 @@
       condicion: 'comparas las partículas de antes y de después, porque el aspecto engaña. Del mismo modo, una propiedad es física si se mide sin transformar la sustancia, como la densidad, y química si solo se ve al transformarla, como arder.',
       voz: 'Primero el inventario de partículas; el aspecto puede engañar.',
     },
+    mundo: MUNDO_CAMBIOS,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso3(s, true)).
     resuelve: {
       pieza: 'quim-vasos',
@@ -1925,6 +2039,35 @@
       respuesta: [dR('418 kJ')] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): el vapor quema más que el agua hirviendo. Calor latente
+  // de vaporización del agua a 100 °C: unos 2257 J/g, 540 cal/g (OpenStax Chemistry 2e, §10.3; el mismo dato de «Mira»).
+  // Un gramo de vapor a 100 °C que se condensa y baja a 37 °C le da a la piel 540 + 63 = 603 cal; un gramo de agua a
+  // 100 °C, solo 63 cal: casi diez veces menos (603/63 = 9,6). Las cuentas las hace el código (Q4M). La pregunta va al
+  // cántaro de barro sin barniz, que enfría el agua por evaporación (Pinto y Zubizarreta, 1995; Maldita.es, 2021: el
+  // barnizado no enfría). No toca la Predice del hielo (0 °C) ni la misión (87 °C en Juliaca).
+  const Q4M = (() => { const L = 540, ce = 1, dT = 100 - 37; return { L, ce, dT, agua: ce * dT, vapor: L + ce * dT }; })();
+  const MUNDO_CALOR = {
+    hecho: 'El vapor quema más que el agua hirviendo',
+    parrafos: [
+      'Una nube de vapor que sale de una olla puede causar una quemadura más grave que unas gotas de agua hirviendo, aunque los dos estén a la misma temperatura. La diferencia no se ve en el termómetro, sino en el cambio de estado que ocurre sobre la piel.',
+      [`Al tocar la piel, el vapor se vuelve líquido y le entrega su calor latente sin enfriarse; recién después se enfría como agua. Con 1 g de vapor, de 100 °C a los 37 °C de la piel:`,
+        { linea: [vO('1 g'), ' · ', vI(`${Q4M.L} cal/g`), ' = ', dR(`${Q4M.L} cal`)] },
+        { linea: [vO('1 g'), ' · ', vI('1 cal/(g·°C)'), ' · ', vD(`${Q4M.dT} °C`), ' = ', dR(`${Q4M.agua} cal`)] },
+        `El agua hirviendo solo entrega la segunda parte, así que el vapor le da casi diez veces más calor.`],
+    ],
+    pregunta: {
+      texto: 'Un cántaro de barro sin barniz deja salir un poco de agua por sus poros, y esa agua se evapora por fuera. ¿Por qué el agua de adentro se mantiene fresca?',
+      opciones: [
+        { id: 'c', texto: 'Al evaporarse, esa agua toma calor del barro y del agua', correcta: true },
+        { id: 'barro', texto: 'Porque el barro es un material frío que no se calienta', error: 'QM-MATERIAL-FRIO',
+          siFuera: 'El barro se siente fresco al tocarlo, bien. Pero un material no fabrica frío: un cántaro barnizado, que no deja salir agua, no enfría. Lo que enfría es el agua que se evapora y se lleva calor.' },
+        { id: 'frio', texto: 'Porque la evaporación hace entrar el frío del aire', error: 'QM-FRIO-SUSTANCIA',
+          siFuera: 'Pensaste en la evaporación, y es la clave. Pero el frío no es algo que entre: el agua, para volverse vapor, toma calor del cántaro, y el agua de adentro se queda con menos calor.' },
+      ],
+      porque: 'Para pasar de líquido a gas, cada gramo de agua necesita su calor latente. Esa agua lo toma de lo que tiene más cerca, el barro y el agua de adentro, y por eso los enfría.',
+    },
+    fuente: 'Calor latente del agua: OpenStax Chemistry 2e, §10.3; enfriamiento del cántaro poroso: Pinto y Zubizarreta (1995).',
+  };
   const calor = {
     id: 'calor-sensible-latente',
     titulo: 'Calor que no sube la temperatura',
@@ -2011,6 +2154,7 @@
       condicion: 'la sustancia es pura y la presión no cambia; si la presión baja, el agua hierve antes, como en Juliaca. Para leer un punto, K = °C + 273 y °F = 1,8 · °C + 32; para una variación no se suma nada.',
       voz: 'Antes de usar una fórmula, pregunta en qué tramo estás.',
     },
+    mundo: MUNDO_CALOR,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso4(s, true)).
     resuelve: {
       pieza: 'quim-cocina',
@@ -2358,6 +2502,36 @@
       : Object.assign({}, c.solucion, { texto: potencias(c.solucion.texto), ecuacion: c.solucion.ecuacion && potencias(c.solucion.ecuacion) }) } : {},
     c.opciones ? { opciones: c.opciones.map(o => Object.assign({}, o, { texto: potencias(o.texto), siFuera: o.siFuera && potCorto(o.siFuera) })) } : {});
 
+  // «En el mundo» de la idea 5 (29 nov; docs/teoria.md, 4k): el róver Perseverance y su MMRTG. NASA y JPL: 4,8 kg de
+  // dióxido de plutonio (sobre todo plutonio-238), unos 2000 W de calor al inicio y unos 110 W de electricidad; el calor
+  // que sobra calienta el róver en las noches de Marte; se espera que funcione al menos 14 años. Las cuentas las hace el
+  // código (M5M): en un año, 2000 W · 3,156 × 10⁷ s ≈ 6,3 × 10¹⁰ J, y Δm = E/c² ≈ 7 × 10⁻⁷ kg (0,7 mg). La pregunta va a la
+  // batería de un celular, química. Sin el Sol, el helio ni «un poquito menos» (Predice) y sin la misión (5,2 mg).
+  const M5M = (() => { const P = 2000, s = 365.25 * 24 * 3600, E = P * s, dm = E / 9e16; return { E, dm }; })();
+  const cien5 = x => { const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${f(Math.round(m * 10) / 10)} × 10${String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`; };
+  const MUNDO_MASA = {
+    hecho: 'El róver Perseverance funciona con unos kilos de plutonio',
+    parrafos: [
+      'El róver Perseverance recorre Marte desde 2021, y su energía no sale de paneles solares, sino de 4,8 kg de dióxido de plutonio. Sus átomos de plutonio-238 cambian solos de elemento y sueltan unos 2000 W de calor, que dan unos 110 W de electricidad y abrigan al róver en las noches marcianas.',
+      [`Como el combustible suelta energía todo el tiempo, su masa baja un poco. En un año, 2000 W dan unos ${cien5(M5M.E)} J, y la masa que falta es esa energía entre c²:`,
+        { linea: [dmO, ' = ', { frac: [Ef, c2i] }] },
+        { linea: [dmO, ' = ', { frac: [dR(`${cien5(M5M.E)} J`), vI('9 × 10¹⁶ m²/s²')] }] },
+        { linea: [dmO, ' ≈ ', vO(`${cien5(M5M.dm)} kg`)] },
+        'Es menos de un miligramo por año, y por eso unos kilos de combustible bastan para darle energía al róver durante unos 14 años.'],
+    ],
+    pregunta: {
+      texto: 'La batería de un celular también entrega energía al descargarse, aunque por una reacción química. ¿Qué pasa con su masa mientras se descarga?',
+      opciones: [
+        { id: 'c', texto: 'Baja, pero tan poco que ninguna balanza lo nota', correcta: true },
+        { id: 'nuclear', texto: 'No cambia: solo pierde masa un cambio nuclear', error: 'QM-SOLO-NUCLEAR',
+          siFuera: 'Es cierto que la masa que falta se nota en un cambio nuclear, porque sale muchísima energía. Pero la regla vale para todo sistema que suelta energía: en la batería también falta masa, solo que es diminuta.' },
+        { id: 'gramos', texto: 'Baja varios gramos, porque se gasta el material de adentro', error: 'QM-MASA-MATERIAL',
+          siFuera: 'El material de adentro sí cambia, cierto, porque es una reacción química. Pero sus átomos se quedan en la batería; solo falta la masa que se llevó la energía, que es esa energía entre c², mucho menos que un gramo.' },
+      ],
+      porque: 'Toda energía que sale se lleva masa: la masa que falta es la energía entre c². Una batería suelta tan poca energía, comparada con c², que la masa que le falta no se puede pesar.',
+    },
+    fuente: 'Perseverance y su MMRTG: NASA y JPL (4,8 kg de dióxido de plutonio, unos 2000 W de calor, 110 W eléctricos, 14 años).',
+  };
   const energia = {
     id: 'masa-energia',
     titulo: 'Poca masa, muchísima energía',
@@ -2438,6 +2612,7 @@
       condicion: 'Δm es la masa de antes menos la de después, en kilogramos, y no la masa total; así, la energía E sale en joules. Con la masa entera, o en gramos, la energía sale demasiado grande.',
       voz: 'La masa no se vuelve energía entera: solo la diferencia.',
     },
+    mundo: MUNDO_MASA,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso5(s, true)).
     resuelve: {
       pieza: 'quim-cocina',
@@ -2821,6 +2996,42 @@
       respuesta: [v6t('11 460 años'), ' más'] },
   ];
 
+  // «En el mundo» de la idea 6 (29 nov; docs/teoria.md, 4k): el uranio natural trae poco uranio-235. Vidas medias:
+  // U-238, 4,468 × 10⁹ años; U-235, 7,04 × 10⁸ años (Britannica; Wikipedia, «Natural uranium»); Th-232, 1,40 × 10¹⁰ años
+  // (NNDC; CIAAW). Uranio natural: 0,72 % de U-235; las centrales usan uranio enriquecido de 3 a 5 % (OIEA: «menos de
+  // 5 %»). Edad de la Tierra: unos 4540 millones de años (USGS). Las cuentas las hace el código (VM6M): 4540/4470 ≈ 1,0,
+  // 4540/704 ≈ 6,4 (de U-235 queda 1/2^6,4 ≈ 1/87, menos de 1/64) y, para el torio, 4540/14 000 ≈ 0,3 (queda un 80 %).
+  // Sin el carbono-14 del hueso (Predice y misión) y con otros números. Figura: dos curvas de quim-cocina, una por tipo.
+  const VM6M = (() => { const t = 4540, u8 = 4470, u5 = 704, th = 14000;
+    return { t, u8, u5, th, n8: t / u8, n5: t / u5, nth: t / th }; })();
+  const curvaU6 = (titulo, vm) => { const xmax = VM6M.t, pts = Array.from({ length: 41 }, (_, i) => [xmax * i / 40, 100 * 2 ** -(xmax * i / 40 / vm)]);
+    return { tipo: 'curva', titulo, puntos: pts, xmax: xmax * 1.35, ymin: 0, ymax: 110, xMarcas: [0, xmax], yMarcas: [0, 50, 100],
+      x: 't', y: '% que queda', colorX: 'i', colorY: 'o', completa: false }; };
+  const MUNDO_VIDA = {
+    hecho: 'El uranio de las minas trae poco uranio-235',
+    parrafos: [
+      'Las centrales nucleares necesitan uranio-235, el tipo de uranio que se parte con facilidad, pero el uranio que sale de las minas solo trae un 0,7 % de ese tipo: casi todo es uranio-238. Por eso, antes de usarlo, se enriquece en plantas especiales hasta tener de 3 a 5 % de uranio-235.',
+      [`Los dos tipos se desintegran desde que se formó la Tierra, hace unos ${VM6M.t} millones de años, pero a ritmos muy distintos. El uranio-238 tiene una vida media de unos ${VM6M.u8} millones de años, así que en ese tiempo pasó casi una sola:`,
+        { linea: [nS, ' = ', { frac: [tS, thS] }, ' = ', { frac: [v6t(`${VM6M.t}`), v6v(`${VM6M.u8}`)] }, ' ≈ ', v6n(f(Math.round(VM6M.n8)))] }],
+      [`El uranio-235, con una vida media de ${VM6M.u5} millones de años, ya pasó más de seis vidas medias en el mismo tiempo:`,
+        { linea: [nS, ' = ', { frac: [v6t(`${VM6M.t}`), v6v(`${VM6M.u5}`)] }, ' ≈ ', v6n(f(Math.round(VM6M.n5 * 10) / 10))] },
+        'Del uranio-235 con que nació la Tierra queda menos de 1/64, mientras que del uranio-238 queda cerca de la mitad.'],
+    ],
+    figura: Object.assign({ pieza: 'quim-cocina' }, coc([curvaU6('Uranio-238', VM6M.u8), curvaU6('Uranio-235', VM6M.u5)],
+      { alt: `Dos curvas del porcentaje que queda de cada tipo de uranio desde que se formó la Tierra, de 0 a ${VM6M.t} millones de años. La del uranio-238 baja despacio y termina cerca del 50 %; la del uranio-235 cae rápido y termina cerca de 0 %.` })),
+    pregunta: {
+      texto: 'El torio-232 también está en las rocas desde que se formó la Tierra, y su vida media es de unos 14 000 millones de años. ¿Cuánto queda del torio con que nació la Tierra?',
+      opciones: [
+        { id: 'c', texto: 'Más de la mitad: aún no pasa ni una vida media', correcta: true },
+        { id: 'nada', texto: 'Casi nada, porque lleva miles de millones de años', error: 'QM-VM-TIEMPO-LARGO',
+          siFuera: 'Miles de millones de años son muchísimo para nosotros, cierto. Pero lo que cuenta es cuántas vidas medias caben en ese tiempo: 4540 entre 14 000 da menos de una, así que todavía no se fue ni la mitad.' },
+        { id: 'mitad', texto: 'La mitad, porque eso es lo que deja una vida media', error: 'QM-VM-SIEMPRE-MITAD',
+          siFuera: 'Una vida media sí deja la mitad, bien recordado. Pero los 4540 millones de años que pasaron son mucho menos que 14 000 millones: no alcanzan para una vida media, así que queda más de la mitad.' },
+      ],
+      porque: `Las vidas medias que caben son el tiempo entre la vida media: 4540 entre 14 000 da cerca de ${f(Math.round(VM6M.nth * 10) / 10)}. Como no llega a una, todavía no se desintegró ni la mitad del torio.`,
+    },
+    fuente: 'Vidas medias: NNDC (torio-232) y Britannica (uranio); uranio natural y enriquecido: OIEA; edad de la Tierra: USGS.',
+  };
   const vida = {
     id: 'vida-media',
     titulo: 'La mitad cada cierto tiempo',
@@ -2898,6 +3109,7 @@
       condicion: 'el tiempo t y la vida media están en la misma unidad; si uno va en días y el otro en semanas, n sale mal. Lo desintegrado es m₀ − m, y la fracción que queda es 1/2ⁿ.',
       voz: 'Cada vida media parte en dos lo que queda.',
     },
+    mundo: MUNDO_VIDA,
     // Así se resuelve: el mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (caso6(s, true)).
     resuelve: {
       pieza: 'quim-cocina',

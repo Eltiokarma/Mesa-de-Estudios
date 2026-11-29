@@ -527,3 +527,10 @@ test('segunda pasada: la clase de partícula incluye la pareja de iones de la sa
   assert.match(r, /clase de partícula es un tipo de molécula, de átomo o de par de iones/, r);
   assert.match(r, /NaCl/, r);
 });
+
+test('«En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});
