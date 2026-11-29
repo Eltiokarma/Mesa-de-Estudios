@@ -128,3 +128,4 @@ contra los límites semanales de los planes.
 | quimica.materia-y-energia | «En el mundo» (6 ideas) | 332 112 | 32 min | 110 herramientas |
 | quimica.reacciones-y-balance | «En el mundo» (6 ideas) | 339 362 | 33 min 47 s | 98 herramientas |
 | quimica.estructura-atomica | «En el mundo» (6 ideas) | 325 474 | 35 min 19 s | 88 herramientas |
+| química B (enlace, geometría molecular, nomenclatura, reacciones) | revisión del Escribidor Escribano | 336 536 | 15 min 47 s | 88 herramientas |
