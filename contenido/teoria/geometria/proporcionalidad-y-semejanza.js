@@ -685,50 +685,64 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     fuente: 'Tamaños A4 y A3: norma ISO 216. Zoom de 141 % de A4 a A3 y de 71 % de A3 a A4: manuales de fotocopiadoras Canon.',
   };
 
-  // Idea 6: un triángulo con monedas en las esquinas se equilibra en un solo punto (ley de la palanca y Ceva).
-  const MON = { A: 1, B: 2, C: 3 }, MON2 = { A: 6, B: 1, C: 2 };
-  const svgMonedas = (() => {
-    const A = [40, 172], B = [290, 172], C = [120, 42], m = MON, M = m.A + m.B + m.C;
-    const en = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
-    const F = en(A, B, m.B / (m.A + m.B)), D = en(B, C, m.C / (m.B + m.C)), E = en(C, A, m.A / (m.C + m.A));
-    const G = [(m.A * A[0] + m.B * B[0] + m.C * C[0]) / M, (m.A * A[1] + m.B * B[1] + m.C * C[1]) / M];
-    const pila = (P, n, dx, dy) => Array.from({ length: n }, (_, i) => `<ellipse cx="${r1(P[0] + dx)}" cy="${r1(P[1] + dy - i * 5)}" rx="11" ry="4" fill="currentColor" fill-opacity=".55" stroke="currentColor"/>`).join('');
-    const ln = (P, Q, c) => `<line x1="${r1(P[0])}" y1="${r1(P[1])}" x2="${r1(Q[0])}" y2="${r1(Q[1])}" style="stroke:var(${c})" stroke-width="2" stroke-dasharray="6 4"/>`;
-    return `<svg viewBox="0 0 330 236" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
-      <path d="M${A.join(' ')} L${B.join(' ')} L${C.join(' ')} Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      ${ln(C, F, '--c-o')}${ln(A, D, '--c-o')}${ln(B, E, '--c-o')}
-      ${[F, D, E].map(P => `<circle cx="${r1(P[0])}" cy="${r1(P[1])}" r="3.5" fill="currentColor"/>`).join('')}
-      <circle cx="${r1(G[0])}" cy="${r1(G[1])}" r="6" style="fill:var(--c-i)"/>
-      ${pila(A, m.A, -20, 2)}${pila(B, m.B, 20, 2)}${pila(C, m.C, 0, -10)}
-      ${txt(A[0], A[1] + 24, 'A', 'text-anchor="middle" font-weight="800" fill="currentColor"')}${txt(B[0], B[1] + 24, 'B', 'text-anchor="middle" font-weight="800" fill="currentColor"')}${txt(C[0] - 26, C[1] + 4, 'C', 'font-weight="800" fill="currentColor"')}
-      ${txt(F[0], F[1] + 18, 'F', 'text-anchor="middle" fill="currentColor"')}${txt(D[0] + 8, D[1], 'D', 'fill="currentColor"')}${txt(E[0] - 10, E[1], 'E', 'text-anchor="end" fill="currentColor"')}
-      
-      ${txt(165, 210, `${m.A} moneda en A, ${m.B} en B y ${m.C} en C`, 'text-anchor="middle" style="fill:var(--muted)"')}${txt(165, 228, 'El punto de equilibrio va en turquesa.', 'text-anchor="middle" style="fill:var(--c-i)" font-weight="700"')}
+  // Idea 6: el centro de una carretera dibujada en perspectiva. Revisión del Escribidor Escribano (29 nov, pase a todas las
+  // unidades): reemplaza el triángulo de cartulina con monedas, que en el piloto se juzgó un problema vestido de vida
+  // (docs/teoria.md, 4k, criterio 9). Hecho verificado en la web el 29 nov: en perspectiva, el centro de una cara se halla
+  // cruzando sus diagonales, y desde ahí se parte en mitades (Envato Tuts+, «Technical drawing for beginners: an
+  // introduction to perspective»; Clip Studio Paint, «Fundamentos de la perspectiva»). La cuenta es propia: en el triángulo
+  // VAB, AD, BC y VM son cevianas que pasan por P; Ceva da AM/MB · BD/DV · VC/CA = 1, y como CD ∥ AB, Thales da
+  // VC/CA = VD/DB, así que AM/MB = 1. El dibujo pone V corrido a un lado para que se vea que no importa. Sin «1, también»
+  // (la Predice de esta idea).
+  const svgPista = (() => {
+    const V = [146, 40], A = [28, 206], B = [296, 206], t = 0.5;
+    const en = (P, Q, k) => [P[0] + (Q[0] - P[0]) * k, P[1] + (Q[1] - P[1]) * k];
+    const C = en(A, V, t), D = en(B, V, t), M = en(A, B, 0.5);
+    const ln = (P, Q, o) => `<line x1="${r1(P[0])}" y1="${r1(P[1])}" x2="${r1(Q[0])}" y2="${r1(Q[1])}" ${o}/>`;
+    // P, el cruce de AD y BC: sale de resolver las dos rectas.
+    const cruce = (p1, p2, p3, p4) => { const d = (p1[0] - p2[0]) * (p3[1] - p4[1]) - (p1[1] - p2[1]) * (p3[0] - p4[0]);
+      const a = p1[0] * p2[1] - p1[1] * p2[0], b = p3[0] * p4[1] - p3[1] * p4[0];
+      return [(a * (p3[0] - p4[0]) - (p1[0] - p2[0]) * b) / d, (a * (p3[1] - p4[1]) - (p1[1] - p2[1]) * b) / d]; };
+    const P = cruce(A, D, B, C);
+    return `<svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${ln([8, V[1]], [322, V[1]], 'stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"')}
+      <path d="M${r1(A[0])} ${r1(A[1])}L${r1(B[0])} ${r1(B[1])}L${r1(D[0])} ${r1(D[1])}L${r1(C[0])} ${r1(C[1])}Z" style="fill:var(--muted)" fill-opacity=".18"/>
+      ${ln(A, V, 'stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"')}${ln(B, V, 'stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"')}
+      ${ln(A, C, 'stroke="currentColor" stroke-width="2.5"')}${ln(B, D, 'stroke="currentColor" stroke-width="2.5"')}${ln(A, B, 'stroke="currentColor" stroke-width="2.5"')}${ln(C, D, 'stroke="currentColor" stroke-width="2.5"')}
+      ${ln(A, D, 'style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 4"')}${ln(B, C, 'style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 4"')}
+      ${ln(V, M, 'style="stroke:var(--c-o)" stroke-width="3"')}
+      ${[V, P, M].map(Q => `<circle cx="${r1(Q[0])}" cy="${r1(Q[1])}" r="4" fill="currentColor"/>`).join('')}
+      ${txt(V[0], V[1] - 10, 'V', 'text-anchor="middle" font-weight="800" fill="currentColor"')}
+      ${txt(A[0], A[1] + 20, 'A', 'text-anchor="middle" font-weight="800" fill="currentColor"')}${txt(B[0], B[1] + 20, 'B', 'text-anchor="middle" font-weight="800" fill="currentColor"')}
+      ${txt(C[0] - 10, C[1] + 4, 'C', 'text-anchor="end" font-weight="800" fill="currentColor"')}${txt(D[0] + 10, D[1] + 4, 'D', 'font-weight="800" fill="currentColor"')}
+      ${txt(P[0] + 10, P[1] + 4, 'P', 'font-weight="800" fill="currentColor"')}${txt(M[0], M[1] + 20, 'M', 'text-anchor="middle" font-weight="800" style="fill:var(--c-o)"')}
+      ${txt(316, V[1] - 8, 'horizonte', 'text-anchor="end" style="fill:var(--muted)"')}
+      ${txt(165, 244, 'Un tramo de carretera dibujado en perspectiva.', 'text-anchor="middle" style="fill:var(--muted)"')}
     </svg>`;
   })();
   const MUNDO6 = {
-    hecho: 'Un triángulo con monedas se equilibra en un solo punto',
+    hecho: 'El dibujante halla el centro de una carretera sin medir',
     parrafos: [
-      'Pon una moneda de un sol en un extremo de una regla liviana y dos monedas en el otro: la regla se equilibra sobre un lápiz en un punto más cerca de las dos monedas. Es la ley de la palanca, que ya escribió Arquímedes, y dice que los dos tramos de la regla van al revés que los pesos.',
-      `Ahora pon ${MON.A} moneda en la esquina A de un triángulo de cartulina, ${MON.B} en B y ${MON.C} en C. El triángulo se equilibra sobre el filo de una regla puesta en la línea que va de una esquina al punto de equilibrio del lado de enfrente.`,
-      ['Esas tres líneas pasan por un mismo punto, porque dando la vuelta el producto de las razones vale 1:',
-        { linea: [{ frac: [dO('AF'), dI('FB')] }, ' · ', { frac: [dO('BD'), dI('DC')] }, ' · ', { frac: [dO('CE'), dI('EA')] }, ' = ',
-          { frac: [dO(`${MON.B}`), dI(`${MON.A}`)] }, ' · ', { frac: [dO(`${MON.C}`), dI(`${MON.B}`)] }, ' · ', { frac: [dO(`${MON.A}`), dI(`${MON.C}`)] }, ' = 1'] },
-        'Sobre ese punto, y solo sobre ese, el triángulo queda quieto en la punta de un lápiz, si la cartulina pesa poco al lado de las monedas.'],
+      'Cuando un dibujante pinta una carretera recta que se aleja de frente, sus dos bordes, que en la realidad son paralelos, se juntan en el dibujo en un punto del horizonte, el punto de fuga V. Para trazar la línea del centro no mide nada: cruza las diagonales de un tramo y une su cruce con V.',
+      ['En el dibujo, el tramo y V forman el triángulo VAB, con las esquinas de adelante en A y B y las del fondo en C y D. Las diagonales AD y BC se cruzan en P, y la recta de V que pasa por P es la tercera ceviana, que llega a AB en M:',
+        { linea: [{ frac: [dO('AM'), dI('MB')] }, ' · ', { frac: [dO('BD'), dI('DV')] }, ' · ', { frac: [dO('VC'), dI('CA')] }, ' = 1'] }],
+      ['El borde del fondo, CD, también sale paralelo al de adelante en el dibujo, así que Thales corta VA y VB en la misma razón:',
+        { linea: [{ frac: [dO('VC'), dI('CA')] }, ' = ', { frac: [dO('VD'), dI('DB')] }] }],
     ],
-    figura: { svg: svgMonedas, alt: `Un triángulo ABC con ${MON.A} moneda en A, ${MON.B} en B y ${MON.C} en C. Las tres líneas que van de cada esquina al punto de equilibrio del lado de enfrente se cruzan en un solo punto.` },
+    figura: { svg: svgPista, alt: 'Un tramo de carretera en perspectiva: sus bordes AC y BD se juntan en el punto de fuga V. Las diagonales AD y BC se cruzan en P, y la recta de V por P llega al borde de adelante en M.' },
     pregunta: {
-      texto: `Con ${MON2.A} monedas en A, ${MON2.B} en B y ${MON2.C} en C, las líneas de A y de B dan BD/DC = ${MON2.C / MON2.B} y CE/EA = ${MON2.A / MON2.C}. ¿Cuánto vale AF/FB?`,
+      texto: 'En el dibujo, ¿por qué la recta que sale de V y pasa por P llega justo a la mitad del borde AB?',
       opciones: [
-        { id: 'c', texto: `1/${MON2.A}: F queda más cerca de A`, correcta: true },
-        { id: 'producto', texto: `${MON2.A}, porque ${MON2.C / MON2.B} · ${MON2.A / MON2.C} = ${MON2.A}`, error: 'GE-CEV-producto',
-          siFuera: `Multiplicar las dos razones está bien. Pero el producto de las tres tiene que valer 1, así que la tercera es la que, multiplicada por ${MON2.A}, da 1.` },
-        { id: 'suma', texto: `${MON2.C / MON2.B + MON2.A / MON2.C}, porque ${MON2.C / MON2.B} + ${MON2.A / MON2.C} = ${MON2.C / MON2.B + MON2.A / MON2.C}`, error: 'GE-CEV-suma',
-          siFuera: 'Juntar las dos razones que se conocen está bien. Pero Ceva las multiplica, no las suma: el producto de las tres razones, dando la vuelta, vale 1.' },
+        { id: 'c', texto: 'Con CD paralelo a AB, Ceva deja AM/MB = 1', correcta: true },
+        { id: 'centro', texto: 'Porque V queda encima del centro de la carretera', error: 'GE-CEV-fuga-centro',
+          siFuera: 'Es cierto que en muchos dibujos V queda al medio. Pero aquí V está corrido a un lado y la recta igual llega a la mitad, porque lo que la lleva ahí es que CD sea paralelo a AB.' },
+        { id: 'diagonales', texto: 'Porque las diagonales AD y BC miden lo mismo', error: 'GE-CEV-diagonales',
+          siFuera: 'Es cierto que en la carretera de verdad las diagonales miden lo mismo. Pero en el dibujo una sale más larga que la otra, y la recta igual llega a la mitad, porque Ceva solo usa las razones.' },
+        { id: 'mitad', texto: 'Porque P parte cada diagonal en dos mitades', error: 'GE-CEV-diag-mitad',
+          siFuera: 'Es cierto que en la carretera de verdad P parte cada diagonal en dos mitades. Pero en el dibujo no, porque el tramo del fondo sale más corto; la recta llega a la mitad de AB por Ceva.' },
       ],
-      porque: `Dando la vuelta, AF/FB · ${MON2.C / MON2.B} · ${MON2.A / MON2.C} = 1, así que AF/FB = 1/${MON2.A}. Con ${MON2.A} monedas en A, el punto de equilibrio del lado AB queda cerca de esa esquina pesada.`,
+      porque: 'Dando la vuelta, AM/MB · BD/DV · VC/CA = 1. Como CD es paralelo a AB, VC/CA = VD/DB, así que las dos últimas razones se cancelan y queda AM/MB = 1.',
     },
-    fuente: 'Ley de la palanca: Arquímedes, «Sobre el equilibrio de los planos». Equilibrio de pesos en un triángulo: geometría de masas.',
+    fuente: 'Centro de una cara en perspectiva por el cruce de sus diagonales: Envato Tuts+, «An introduction to perspective»; Clip Studio Paint.',
   };
 
   const ideaThales = {
