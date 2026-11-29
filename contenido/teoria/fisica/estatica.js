@@ -331,6 +331,238 @@
       dibujo: est(abajo ? figBalanza({ mano: true, cuerpo: ob.cuerpo, texto: `${m} kg`, lectura: '? N', fz: { P: Pv, F: Fm, N: 0, tP: `P = ${N_(Pv)}`, tF: `F = ${N_(Fm)}`, tN: 'N = ?' }, dcl: { titulo: 'DCL', sinEscala: true } })
         : figBalanza({ cuerda: true, cuerpo: ob.cuerpo, texto: `${m} kg`, lectura: '? N', fz: { P: Pv, T: Fm, N: 0, tP: `P = ${N_(Pv)}`, tT: `T = ${N_(Fm)}`, tN: 'N = ?' }, dcl: { titulo: 'DCL', sinEscala: true } })) };
   }
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (la manija de la puerta y el tubo de la llave de ruedas): el colibrí
+  // gigante de los Andes (1), las hamacas de las lanchas del Amazonas (2), las placas trabadas frente a la costa (3), la
+  // báscula digital (4), la grúa torre de una obra (5) y el pesaje de camiones eje por eje (6). Las cuentas las hace el
+  // código; los datos medidos van con su fuente. No usan las retenidas de postes (Vectores) ni los 30° de la misión de la
+  // idea 2 (cada cable jala todo el peso), ni dicen «el peso por la distancia», el acierto de la misión de la idea 5.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    // Flecha de SVG: palo y punta, con el color de su clase de fuerza.
+    const flecha = (x1, y1, x2, y2, c, w = 4) => {
+      const a = Math.atan2(y2 - y1, x2 - x1), p = 12, s = 0.45;
+      const bx = x2 - p * 0.8 * Math.cos(a), by = y2 - p * 0.8 * Math.sin(a);
+      return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" style="stroke:var(${c})" stroke-width="${w}" stroke-linecap="round"/>
+        <path d="M${r1(x2)} ${r1(y2)}L${r1(x2 - p * Math.cos(a - s))} ${r1(y2 - p * Math.sin(a - s))}L${r1(x2 - p * Math.cos(a + s))} ${r1(y2 - p * Math.sin(a + s))}Z" style="fill:var(${c})"/>`;
+    };
+
+    // 1. El colibrí gigante (unos 20 g; Fernández, 2010) y un dron de reparto de 2 kg quieto en el aire.
+    const mColibri = 0.02, mDron = 2;
+    const pColibri = mColibri * G, pDron = mDron * G;
+
+    // 2. La hamaca: dos correas iguales inclinadas θ sobre la horizontal; cada una jala P / (2 · sen θ).
+    const jalonHamaca = (Pv, ang) => Pv / (2 * Math.sin(rad(ang)));
+    const vecesTenso = jalonHamaca(1, 10);
+    const pPersona = 600, tPersona = jalonHamaca(pPersona, 45), tRedondo = Math.round(tPersona / 10) * 10;
+    const tUnaSola = Math.round(pPersona / Math.sin(rad(45)) / 10) * 10;
+    // Dibujo: dos vigas, la hamaca colgada con comba y, en una correa, su jalón; el peso al centro.
+    const svgHamaca = (() => {
+      const ang = 20, xa = 40, xb = 380, ya = 40, largo = 90;
+      const ca = Math.cos(rad(ang)), sa = Math.sin(rad(ang));
+      const pa = [xa + largo * ca, ya + largo * sa], pb = [xb - largo * ca, ya + largo * sa];
+      const ym = pa[1] + 34;
+      return `<svg viewBox="0 0 420 250" width="420" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="${xa - 30}" y="${ya - 14}" width="34" height="14" rx="2" fill="currentColor"/>
+        <rect x="${xb - 4}" y="${ya - 14}" width="34" height="14" rx="2" fill="currentColor"/>
+        <line x1="${xa}" y1="${ya}" x2="${r1(pa[0])}" y2="${r1(pa[1])}" stroke="currentColor" stroke-width="3"/>
+        <line x1="${xb}" y1="${ya}" x2="${r1(pb[0])}" y2="${r1(pb[1])}" stroke="currentColor" stroke-width="3"/>
+        <path d="M${r1(pa[0])} ${r1(pa[1])}Q210 ${r1(ym + 40)} ${r1(pb[0])} ${r1(pb[1])}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        ${flecha(pa[0], pa[1], pa[0] - 80 * ca, pa[1] - 80 * sa, '--c-o')}
+        ${flecha(pb[0], pb[1], pb[0] + 80 * ca, pb[1] - 80 * sa, '--c-o')}
+        ${flecha(210, ym + 22, 210, ym + 110, '--c-h')}
+        <text x="${r1(pa[0] - 40 * ca + 8)}" y="${r1(pa[1] - 40 * sa + 30)}" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-o)">T</text>
+        <text x="${r1(pb[0] + 40 * ca - 20)}" y="${r1(pb[1] - 40 * sa + 30)}" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-o)">T</text>
+        <text x="224" y="${r1(ym + 100)}" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-h)">P</text>
+        <line x1="${xa}" y1="${ya}" x2="${xa + 120}" y2="${ya}" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M${xa + 60} ${ya}A60 60 0 0 1 ${r1(xa + 60 * ca)} ${r1(ya + 60 * sa)}" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="${xa + 68}" y="${ya + 17}" font-size="18" fill="currentColor">θ</text>
+        <text x="210" y="240" text-anchor="middle" font-size="17" style="fill:var(--muted)">mientras más tendidas las correas, más jalan</text>
+      </svg>`;
+    })();
+
+    // 3. Placa de Nazca: unos 6 a 7 cm por año (IGP); en un siglo trabado, la placa avanza unos 6 a 7 m.
+    const cmAnio = [6, 7], mSiglo = cmAnio.map(c => c * 100 / 100);
+
+    // 5. Grúa torre Liebherr 340 EC-B 12 (ficha técnica): 12 t hasta 24,4 m y 2,4 t a 78 m.
+    const cCerca = 12, dCerca = 24.4, cPunta = 2.4, dPunta = 78;
+    const vecesTorque = dPunta / dCerca;
+    const balde = { d1: 20, d2: 60 };
+    const svgGrua = (() => {
+      const xm = 120, yj = 70, esc = 3.4;
+      const xc = xm + dCerca * esc, xp = xm + dPunta * esc * 0.98;
+      return `<svg viewBox="0 0 420 300" width="420" height="300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="${xm - 8}" y="${yj}" width="16" height="210" style="fill:var(--card)" stroke="currentColor" stroke-width="3"/>
+        <line x1="20" y1="${yj}" x2="${r1(xm + dPunta * esc)}" y2="${yj}" stroke="currentColor" stroke-width="7"/>
+        <rect x="26" y="${yj + 4}" width="44" height="36" rx="3" fill="currentColor"/>
+        <text x="48" y="${yj + 62}" text-anchor="middle" font-size="16" style="fill:var(--muted)">contrapeso</text>
+        <line x1="0" y1="280" x2="420" y2="280" stroke="currentColor" stroke-width="3"/>
+        <line x1="${r1(xc)}" y1="${yj}" x2="${r1(xc)}" y2="${yj + 70}" stroke="currentColor" stroke-width="2"/>
+        <rect x="${r1(xc - 22)}" y="${yj + 70}" width="44" height="40" rx="3" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="${r1(xc)}" y="${yj + 96}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">12 t</text>
+        <line x1="${r1(xp)}" y1="${yj}" x2="${r1(xp)}" y2="${yj + 40}" stroke="currentColor" stroke-width="2"/>
+        <rect x="${r1(xp - 13)}" y="${yj + 40}" width="26" height="22" rx="3" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="${r1(xp - 20)}" y="${yj + 57}" text-anchor="end" font-size="18" font-weight="800" fill="currentColor">2,4 t</text>
+        ${flecha(xc, yj + 112, xc, yj + 172, '--c-h')}
+        ${flecha(xp, yj + 64, xp, yj + 92, '--c-h', 3)}
+        <line x1="${xm}" y1="${yj - 22}" x2="${r1(xc)}" y2="${yj - 22}" stroke="currentColor" stroke-width="1.5"/>
+        <text x="${r1((xm + xc) / 2)}" y="${yj - 30}" text-anchor="middle" font-size="16" fill="currentColor">24,4 m</text>
+        <line x1="${xm}" y1="${yj - 48}" x2="${r1(xp)}" y2="${yj - 48}" stroke="currentColor" stroke-width="1.5"/>
+        <text x="${r1((xm + xp) / 2)}" y="${yj - 56}" text-anchor="middle" font-size="16" fill="currentColor">78 m</text>
+        <text x="${xm + 20}" y="270" font-size="16" style="fill:var(--muted)">mástil</text>
+      </svg>`;
+    })();
+
+    return {
+      parejas: {
+        hecho: 'En la altura, el colibrí gigante aletea más rápido',
+        parrafos: [
+          `El colibrí gigante, el más grande que existe, tiene una masa de unos ${f(mColibri * 1000, 0)} g y vive en los Andes del Perú. Para tomar el néctar de una flor se queda quieto en el aire, y un estudio de 2010 midió cómo lo hace en dos lugares de los Andes peruanos con unos 3700 m de diferencia de altura.`,
+          ['Quieto en el aire, el colibrí cumple la primera ley: el aire lo empuja hacia arriba con tanta fuerza como su peso. Ese empujón es la pareja del que sus alas le dan al aire hacia abajo, y por la tercera ley los dos miden lo mismo:',
+            { linea: [sub(F, 'aire → ave'), ' = ', sub(F, 'ave → aire'), ' = ', P, ` = ${f(pColibri, 1)} N`] }],
+          'En la altura el aire es menos denso, y cada aleteo empuja menos aire hacia abajo. Por eso el estudio encontró que allí el colibrí abre más sus alas y aletea más rápido: necesita el mismo empujón de siempre con un aire más delgado.',
+        ],
+        pregunta: {
+          texto: `Un dron de reparto de ${mDron} kg se queda quieto en el aire sobre Juliaca, a unos 3800 m de altura. ¿Con cuánta fuerza empujan sus hélices al aire hacia abajo?`,
+          opciones: [
+            { id: 'c', texto: `${N_(pDron)}, lo mismo que pesa el dron`, correcta: true },
+            { id: 'mas', texto: `Más de ${N_(pDron)}, porque si no, se caería`, error: 'ES-MAS-PESO',
+              siFuera: `Es cierto que con menos empujón el dron bajaría. Pero con más empujón no se quedaría quieto: subiría. Quieto en el aire, el empujón hacia arriba iguala justo al peso, ${N_(pDron)}.` },
+            { id: 'delgado', texto: `Menos de ${N_(pDron)}, porque el aire de Juliaca es delgado`, error: 'ES-AIRE-ALTURA',
+              siFuera: `Es cierto que el aire de Juliaca es menos denso, y por eso las hélices giran más rápido que en la costa. Pero lo que tienen que lograr no cambia: un empujón igual al peso del dron.` },
+            { id: 'cero', texto: '0 N, porque el dron no se mueve', error: 'ES-QUIETO-CERO',
+              siFuera: `Es cierto que el dron no se mueve, pero eso dice que sus fuerzas suman cero, no que no haya fuerzas. Su peso lo jala hacia abajo, y algo tiene que empujarlo hacia arriba.` },
+          ],
+          porque: `Quieto, el dron necesita que el aire lo empuje hacia arriba con ${N_(pDron)}, lo que pesa. Ese empujón es la pareja del que las hélices le dan al aire, así que también mide ${N_(pDron)}.`,
+        },
+        fuente: 'Vuelo quieto del colibrí gigante a dos alturas de los Andes del Perú: R. Fernández, tesis, Universidad de California en Berkeley (2010).',
+      },
+
+      cables: {
+        hecho: 'Una hamaca muy tensa puede arrancar sus ganchos',
+        parrafos: [
+          'En las lanchas que van de Yurimaguas a Iquitos por los ríos Huallaga y Marañón, los pasajeros viajan unos tres días y duermen en hamacas que amarran a las vigas del techo. Las hamacas se cuelgan con las correas inclinadas, dejando que bajen en el medio, y no tensas como una cuerda de tender ropa.',
+          ['La hamaca con la persona se trata como el nudo de la regla: las partes de lado de las dos correas se cancelan, y sus partes hacia arriba suman el peso:',
+            { linea: ['2 · ', T, ' · sen θ = ', P] },
+            `Con las correas a 10° de la horizontal, cada una jalaría unas ${f(vecesTenso, 1)} veces tu peso, y una viga o un gancho débil podría ceder.`],
+        ],
+        figura: { svg: svgHamaca, alt: 'Una hamaca colgada de dos vigas, con comba en el medio. Cada correa forma un ángulo θ con la horizontal y jala hacia su viga; el peso apunta hacia abajo desde el centro.' },
+        pregunta: {
+          texto: `Una persona de ${N_(pPersona)} se echa en una hamaca cuyas correas forman 45° con la horizontal, y sen 45° ≈ 0,71. ¿Con cuánta fuerza jala cada correa?`,
+          opciones: [
+            { id: 'c', texto: `Unos ${N_(tRedondo)}`, correcta: true },
+            { id: 'mitad', texto: `${N_(pPersona / 2)}, la mitad del peso`, error: 'E8',
+              siFuera: `La mitad valdría si las correas colgaran verticales, porque cada una subiría con todo su jalón. Inclinadas a 45°, solo una parte de cada jalón sube, así que cada correa jala más de ${N_(pPersona / 2)}.` },
+            { id: 'todo', texto: `${N_(pPersona)}, todo el peso`, error: 'ST-T',
+              siFuera: `Es cierto que una correa inclinada jala más que la mitad del peso. Pero son dos, y entre las dos suben ${N_(pPersona)}: cada una sube ${N_(pPersona / 2)}, y a 45° eso le pide menos que el peso entero.` },
+            { id: 'una', texto: `Unos ${N_(tUnaSola)}`, error: 'ST-COMP',
+              siFuera: `Ese valor sale si una sola correa subiera los ${N_(pPersona)}. Son dos correas, y cada una sube solo la mitad del peso, así que jala la mitad de lo que calculaste.` },
+          ],
+          porque: `Las partes hacia arriba de las dos correas suman ${N_(pPersona)}, así que cada una sube ${N_(pPersona / 2)}. Como a 45° sube solo 0,71 de su jalón, cada correa jala unos ${N_(tRedondo)}, más de la mitad del peso.`,
+        },
+        fuente: 'Viaje de tres días en lancha de Yurimaguas a Iquitos durmiendo en hamaca: guías de viajeros (South America Backpacker, How to Peru).',
+      },
+
+      roce: {
+        hecho: 'Las placas trabadas guardan su empujón hasta el sismo',
+        parrafos: [
+          `Frente a la costa del Perú, la placa de Nazca se mete por debajo de la placa Sudamericana a unos ${cmAnio[0]} a ${cmAnio[1]} cm por año. Según el Instituto Geofísico del Perú, frente a Lima, Nasca y Moquegua-Tacna las dos placas están trabadas: la de Nazca sigue empujando, pero el contacto entre ellas no se desliza.`,
+          ['Mientras no se desliza, el contacto se porta como el ropero: el rozamiento estático entre las rocas crece año tras año lo mismo que el empujón, hasta su tope.',
+            { linea: [fs, ' ≤ ', sub('μ', 's'), ' · ', N] },
+            'Cuando el empujón lo supera, las rocas resbalan, y el rozamiento cinético, que es menor, no alcanza a frenarlas a tiempo: ese resbalón de golpe es el terremoto.'],
+          `Al detenerse, el contacto vuelve a trabarse y el empujón empieza a juntarse otra vez; en un siglo trabado, la placa avanza unos ${mSiglo[0]} a ${mSiglo[1]} m sin que el contacto se deslice.`,
+        ],
+        pregunta: {
+          texto: 'En un tramo trabado, este año la placa empuja un poco más que el año pasado, y el contacto sigue sin deslizarse. ¿Qué pasó con el rozamiento estático entre las rocas?',
+          opciones: [
+            { id: 'c', texto: 'Creció lo mismo que el empujón de la placa', correcta: true },
+            { id: 'aspereza', texto: 'Sigue igual, porque lo fija la aspereza de la roca', error: 'RZ-MUS',
+              siFuera: 'Es cierto que la aspereza de la roca fija algo: el tope, lo más que puede frenar. Pero mientras no se desliza, el rozamiento estático no vale su tope, sino lo justo para igualar el empujón.' },
+            { id: 'cero', texto: 'Es cero, porque las rocas no se deslizan', error: 'RZ-CERO',
+              siFuera: 'Es cierto que las rocas no se deslizan, pero justamente por eso hay rozamiento. Si nada las frenara, el empujón de la placa las haría resbalar en cuanto creciera.' },
+            { id: 'tope', texto: 'Ya llegó a su tope, porque lleva años trabado', error: 'E10',
+              siFuera: 'Si ya estuviera en su tope, el empujón de este año habría hecho resbalar las rocas en un sismo. Que el contacto siga trabado dice que el rozamiento todavía está por debajo de su tope.' },
+          ],
+          porque: 'Mientras no se desliza, el rozamiento estático iguala al empujón, sea cual sea. Si el empujón crece y el contacto sigue quieto, el rozamiento creció lo mismo, todavía por debajo de su tope.',
+        },
+        fuente: 'Convergencia de 6 a 7 cm por año y zonas trabadas frente a Lima, Nasca y Moquegua-Tacna: IGP; sismos por rozamiento: Brace y Byerlee (1966).',
+      },
+
+      resorte: {
+        hecho: 'Tu báscula digital mide cuánto se dobla un metal',
+        parrafos: [
+          'Una báscula de baño digital no tiene un resorte en espiral como la balanza del mercado. Debajo de la tabla hay unas piezas de metal llamadas celdas de carga, con unos sensores pegados que cambian su resistencia eléctrica cuando el metal se estira o se encoge.',
+          ['Cada pieza se porta como un resorte muy duro: se deforma en proporción a la fuerza que recibe, y casi nunca más de unas milésimas de su largo.',
+            { linea: [Fe, ' = k · x'] },
+            'Por eso la báscula convierte la deformación en tu peso multiplicando siempre por un mismo número, y vuelve a marcar cero cuando te bajas.'],
+        ],
+        pregunta: {
+          texto: 'Alguien apoya sobre una báscula de baño un motor de 300 kg, mucho más de lo que está hecha para medir. ¿Qué le puede pasar a la báscula?',
+          opciones: [
+            { id: 'c', texto: 'Queda deformada y ya no marca cero sin nada encima', correcta: true },
+            { id: 'marca', texto: 'Marca 300 kg, porque el metal se dobla en proporción', error: 'RS-LIMITE',
+              siFuera: 'Es cierto que el metal se deforma en proporción a la fuerza, pero solo hasta su límite. Pasado ese límite la deformación deja de ser proporcional, y lo que marque ya no es el peso del motor.' },
+            { id: 'vuelve', texto: 'Nada: el metal siempre vuelve a su forma', error: 'RS-SIEMPRE',
+              siFuera: 'Es cierto que el metal vuelve a su forma después de cada persona que se pesa. Pero eso pasa solo si no se pasa de su límite; con 300 kg puede quedar doblado para siempre.' },
+            { id: 'encima', texto: 'Mide mal solo mientras el motor esté encima', error: 'RS-MIENTRAS',
+              siFuera: 'Mientras el metal no pase de su límite, eso es lo que pasa. Pero 300 kg lo pueden llevar más allá, y entonces queda deformado aunque quites el motor, y marca mal después.' },
+          ],
+          porque: 'La ley de Hooke vale mientras el metal no pase de su límite. Más allá, el metal queda deformado, y la báscula marca algo aunque no tenga nada encima.',
+        },
+        fuente: 'Celdas de carga con galgas extensiométricas en las básculas digitales: SparkFun, «Getting Started with Load Cells».',
+      },
+
+      torque: {
+        hecho: 'La grúa torre levanta menos carga en la punta',
+        parrafos: [
+          `En las obras de edificios altos se usan grúas torre, con una pluma horizontal por donde corre la carga. Una de ellas puede levantar ${f(cCerca, 0)} t hasta ${f(dCerca, 1)} m del mástil, pero en la punta de su pluma, a ${dPunta} m, solo levanta ${f(cPunta, 1)} t, la quinta parte.`,
+          ['El mástil tiene que aguantar el torque que la carga hace a su alrededor, y ese torque crece con el brazo:',
+            { linea: ['τ = ', P, ' · d'] },
+            `A ${dPunta} m, cada tonelada hace ${f(vecesTorque, 1)} veces el torque que haría a ${f(dCerca, 1)} m. Por eso la carga permitida baja tanto, y al otro lado del mástil la grúa lleva un contrapeso de bloques de concreto.`],
+        ],
+        figura: { svg: svgGrua, alt: 'Una grúa torre con su pluma horizontal y el contrapeso al otro lado del mástil. Cerca del mástil, a 24,4 m, cuelgan 12 t; en la punta, a 78 m, solo 2,4 t.' },
+        pregunta: {
+          texto: `La grúa lleva un balde de concreto de 2 t a ${balde.d1} m del mástil y lo corre hasta ${balde.d2} m. ¿Cómo cambia el torque que el balde hace sobre el mástil?`,
+          opciones: [
+            { id: 'c', texto: `Se multiplica por ${f(balde.d2 / balde.d1, 0)}, como el brazo`, correcta: true },
+            { id: 'igual', texto: 'No cambia, porque el balde pesa lo mismo', error: 'TQ-IGUAL',
+              siFuera: `Es cierto que el balde pesa lo mismo y el cable jala lo mismo. Pero el torque no es solo la fuerza: es la fuerza por su brazo, y el brazo pasó de ${balde.d1} m a ${balde.d2} m.` },
+            { id: 'nueve', texto: `Se multiplica por ${f((balde.d2 / balde.d1) ** 2, 0)}, el cuadrado del brazo`, error: 'TQ-CUADRADO',
+              siFuera: 'El torque crece con el brazo, pero no con su cuadrado: es la fuerza por el brazo, una sola vez. Con el triple de brazo y la misma fuerza, el torque es el triple.' },
+            { id: 'tercio', texto: 'Se reduce a la tercera parte, porque está más lejos', error: 'TQ-INV',
+              siFuera: 'Es cierto que lejos del eje basta menos fuerza para hacer girar algo. Pero aquí la fuerza no cambia, y con más brazo esa misma fuerza hace más torque, no menos.' },
+          ],
+          porque: `El balde pesa lo mismo en los dos lugares, y su brazo pasa de ${balde.d1} m a ${balde.d2} m, el triple. Como el torque es la fuerza por el brazo, también se triplica.`,
+        },
+        fuente: 'Grúa torre Liebherr 340 EC-B 12: 12 t hasta 24,4 m y 2,4 t a 78 m de alcance (ficha técnica, LECTURA Specs).',
+      },
+
+      rigido: {
+        hecho: 'Los camiones se pesan eje por eje',
+        parrafos: [
+          'En las estaciones de pesaje de las carreteras, la Sutran no solo mira cuánto pesa un camión: lo pesa eje por eje, porque el Reglamento Nacional de Vehículos pone un máximo para cada eje además del total. Un camión puede estar dentro de su peso total y aun así ser multado por llevar un eje sobrecargado.',
+          ['El camión quieto es un cuerpo rígido sobre dos apoyos, sus ejes: las fuerzas de los ejes suman el peso, y sus torques respecto de cualquier punto suman cero.',
+            { linea: [sub(N, 'del'), ' + ', sub(N, 'tras'), ' = ', P] },
+            'Por eso la carga corrida hacia atrás sobrecarga el eje trasero, y un eje con el doble de carga gasta el pavimento entre 8 y 16 veces más.'],
+        ],
+        pregunta: {
+          texto: 'Un camión lleva su carga corrida hacia atrás, sobre el eje trasero. Si la acomodan más adelante, sin cambiar el peso total, ¿qué pasa con las fuerzas de los dos ejes?',
+          opciones: [
+            { id: 'c', texto: 'La del delantero sube y la del trasero baja lo mismo', correcta: true },
+            { id: 'igual', texto: 'No cambian, porque el peso total es el mismo', error: 'RG-SIN-TORQUE',
+              siFuera: 'Es cierto que las dos fuerzas suman lo mismo, el peso total. Pero cómo se reparten lo deciden los torques: con la carga más adelante, el eje delantero tiene que empujar más.' },
+            { id: 'dos', texto: 'Las dos suben, porque la carga queda más al medio', error: 'RG-DOS-SUBEN',
+              siFuera: 'Es cierto que la carga queda mejor repartida. Pero las dos fuerzas no pueden subir a la vez, porque juntas siempre suman el peso, que no cambió: si una crece, la otra baja lo mismo.' },
+            { id: 'solo', texto: 'Solo sube la del delantero; la del trasero no cambia', error: 'RG-SOLO-UNA',
+              siFuera: 'Es cierto que el eje delantero carga más. Pero las dos fuerzas suman el peso total, así que lo que gana el eje delantero lo pierde el trasero.' },
+          ],
+          porque: 'Los torques respecto del eje trasero piden que el delantero empuje más cuando la carga se le acerca. Como las dos fuerzas siguen sumando el peso total, el trasero baja lo mismo que sube el delantero.',
+        },
+        fuente: 'Pesos por eje: Reglamento Nacional de Vehículos (D. S. 058-2003-MTC, anexo IV); daño por eje: ensayo AASHO (1956-1960) y FHWA.',
+      },
+    };
+  })();
+
   const dcl = {
     id: 'diagrama-y-parejas',
     titulo: 'Primera y tercera ley de Newton',
@@ -411,6 +643,7 @@
     },
     // Así se resuelve: la caja de herramientas o el balde (otra lista que «Ahora tú») y, en las semillas impares, dos
     // libros apilados sobre la mesa.
+    mundo: MUNDO.parejas,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
@@ -856,6 +1089,7 @@
     },
     // Así se resuelve: un letrero o un farol con cables iguales (otra lista que «Ahora tú») y, en las semillas impares,
     // la cuerda horizontal que jala la lámpara hacia la pared.
+    mundo: MUNDO.cables,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
@@ -1236,6 +1470,7 @@
     },
     // Así se resuelve: un estante o una mesa (otra lista que «Ahora tú»), quietos o deslizando, y en las semillas impares la
     // caja en una rampa de 53°.
+    mundo: MUNDO.roce,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
@@ -1655,6 +1890,7 @@
     },
     // Así se resuelve: la constante con una medida (semillas pares) y el largo total de un resorte que se encoge bajo una
     // caja (impares); «Ahora tú» pide x, k con otra pregunta, el largo estirado y el examen.
+    mundo: MUNDO.resorte,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
@@ -2040,6 +2276,7 @@
     },
     // Así se resuelve: la palanca con un peso que se levanta (semillas pares) y el torque de una fuerza inclinada en una
     // puerta (impares). «Ahora tú» trae otros casos: torque perpendicular, sube y baja, llave inclinada y barreta.
+    mundo: MUNDO.torque,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
@@ -2409,6 +2646,7 @@
     },
     // Así se resuelve: el tablón con un balde (semillas pares) y la barra sobre un solo caballete (impares); «Ahora tú»
     // trae el pintor, la carga que equilibra, el voladizo y la escalera.
+    mundo: MUNDO.rigido,
     resuelve: {
       pieza: 'fis-estatica',
       generar(sm) {
