@@ -329,6 +329,35 @@
       solucion: { texto: `I: ${af[0][2]}. II: ${af[1][2]}. III: ${af[2][2]}.`, ecuacion: [clave] } };
   }
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): la palta cortada que se pone marrón. Cambio de color que viene
+  // de una sustancia nueva: la polifenol oxidasa de la pulpa hace reaccionar sus fenoles con el oxígeno del aire y forma
+  // pigmentos marrones (melaninas); el limón la frena con su acidez y el plástico pegado le quita el aire. Fuentes: Live
+  // Science («Why do avocados turn brown so quickly») y McGill, Office for Science and Society. La pregunta va al azúcar
+  // que se derrite (cambio de estado) y después se vuelve caramelo (sustancias nuevas; H. McGee, On Food and Cooking).
+  // Sin la virulana (apertura), sin el agua de cal ni el vinagre de los ejemplos, sin el precipitado (Predice) ni el
+  // agua que hierve (misión).
+  const MUNDO_IND = {
+    hecho: 'La palta cortada se pone marrón con el aire',
+    parrafos: [
+      'Si partes una palta y dejas la mitad sobre la mesa, al poco rato su pulpa verde empieza a ponerse marrón. Por eso en la cocina se le echa jugo de limón o se cubre la pulpa con un plástico bien pegado, que no deje pasar el aire.',
+      'Al cortarla, unas sustancias de la pulpa quedan expuestas al oxígeno del aire, y una enzima de la palta las hace reaccionar. Así se forman pigmentos marrones que antes no estaban, y el cambio de color es el indicio de esa sustancia nueva. El limón frena a la enzima con su acidez, y el plástico la deja sin oxígeno.',
+    ],
+    pregunta: {
+      texto: 'Al calentar azúcar en una olla, primero se derrite en un líquido claro y después se vuelve un caramelo marrón. ¿Cuál de esos dos cambios es indicio de una reacción química?',
+      opciones: [
+        { id: 'c', texto: 'El paso a caramelo marrón, porque se forman sustancias nuevas', correcta: true },
+        { id: 'derrite', texto: 'El derretido, porque el azúcar sólido se vuelve líquido', error: 'QM-CAMBIO-ESTADO',
+          siFuera: 'Es cierto que el azúcar cambia de aspecto al derretirse, pero el líquido claro todavía es azúcar: pasar de sólido a líquido es un cambio de estado, como el del hielo, y no forma sustancias nuevas.' },
+        { id: 'dos', texto: 'Los dos, porque en los dos cambia lo que se ve', error: 'QM-INDICIO-ASPECTO',
+          siFuera: 'Es cierto que en los dos pasos cambia el aspecto, pero un indicio solo cuenta si viene de una sustancia nueva. El derretido es un cambio de estado; el color marrón sí trae sustancias que antes no estaban.' },
+        { id: 'ninguno', texto: 'Ninguno, porque no sale un gas ni cae un sólido', error: 'QM-INDICIO-GAS',
+          siFuera: 'Es cierto que el gas y el sólido nuevo son indicios, pero no son los únicos: un cambio de color que viene de una sustancia nueva también lo es, y el caramelo ya no es azúcar.' },
+      ],
+      porque: 'Derretirse es un cambio de estado: el líquido claro sigue siendo azúcar y, al enfriarse, se endurece otra vez. El color marrón aparece después, cuando el calor rompe el azúcar en sustancias nuevas: ese es el indicio de reacción.',
+    },
+    fuente: 'Pardeamiento de la palta: Live Science y McGill (Office for Science and Society); caramelo: H. McGee, On Food and Cooking.',
+  };
+
   const indicios = {
     id: 'indicios',
     titulo: 'Indicios y ecuación química',
@@ -402,6 +431,7 @@
       condicion: 'el indicio viene de una sustancia nueva, y no de un cambio de estado o de una disolución, como el agua que hierve o la soda cáustica (NaOH) que calienta al disolverse.',
       voz: 'Primero lee los estados; después busca la sustancia nueva.',
     },
+    mundo: MUNDO_IND,
     resuelve: {
       generar(s) {
         const [ec, visto, tipo, nombre] = RES1[idx(s, RES1.length)], ts = terminos(ec), prods = ts.filter(x => x.lado === 'p');
@@ -575,6 +605,40 @@
       solucion: { texto: `Solo esta es de ${k}, porque ${POR_QUE[k]}, y además es ${c}.`, ecuacion: [ecCal(base)] } };
   }
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el mosto del pisco se calienta solo al fermentar. Una
+  // sustancia da dos (descomposición) y el calor sale con los productos (exotérmica): una reacción, dos etiquetas, y una
+  // descomposición que no absorbe calor. AWRI («Fermentation temperature»): la fermentación libera calor y sobre 35 °C las
+  // levaduras sufren y la fermentación se puede detener; Winemaker: sin pérdidas, un mosto subiría unos 25 °C. Ica es el
+  // mayor productor de uva para pisco y su mosto fermenta en tanques con la temperatura vigilada (estudios en Redalyc).
+  // Ojo: la chicha de materia-y-energia usa la misma ecuación para contar moléculas, no su calor. La pregunta va al
+  // aluminio de los fuegos artificiales (chispas blancas: Scientific American, «Pyrotechnics»): adición y exotérmica.
+  // Sin el horno de cal (Predice), el metano (Mira), la termita ni la fotosíntesis (ejemplos).
+  const FERM = MB.balancear('C6H12O6 -> C2H5OH + CO2').coefs, ALOX = MB.balancear('Al + O2 -> Al2O3').coefs;
+  const MUNDO_CLA = {
+    hecho: 'El mosto del pisco se calienta solo al fermentar',
+    parrafos: [
+      'En las bodegas de Ica, el jugo de uva recién exprimido, que se llama mosto, fermenta en tanques durante varios días antes de destilarse para hacer pisco. Mientras fermenta, el mosto burbujea y se calienta solo, aunque nadie lo ponga al fuego.',
+      ['Las levaduras convierten el azúcar de la uva en alcohol y en dióxido de carbono, que es el gas de las burbujas:',
+        { linea: [`C₆H₁₂O₆ → ${FERM[1]} C₂H₅OH + ${FERM[2]} CO₂ + calor`] },   // sin violeta: el coeficiente se estrena en la idea 3
+        'Una sola sustancia forma dos, así que es una descomposición, y el calor sale con los productos, así que además es exotérmica.'],
+      'Si ese calor no se va, el mosto puede pasar de 35 °C, y a esa temperatura las levaduras sufren y la fermentación se puede detener. Por eso, mientras el mosto fermenta, en la bodega se mide su temperatura todos los días.',
+    ],
+    pregunta: {
+      texto: `En los fuegos artificiales, el polvo de aluminio arde con chispas blancas: ${ALOX[0]} Al + ${ALOX[1]} O₂ → ${ALOX[2]} Al₂O₃ + calor. ¿Cómo se clasifica esta reacción?`,
+      opciones: [
+        { id: 'c', texto: 'Adición y exotérmica', correcta: true },
+        { id: 'endo', texto: 'Adición y endotérmica, porque hay que encenderla', error: 'QM-CALOR-INICIO',
+          siFuera: 'La forma está bien, porque dos sustancias forman una. Pero que haga falta una chispa para empezar no la vuelve endotérmica: lo que decide es dónde está escrito el calor, y aquí sale con los productos.' },
+        { id: 'descomp', texto: 'Descomposición, porque el metal se deshace en polvo blanco', error: 'QM-CLASIF-REVES',
+          siFuera: 'Es cierto que el metal brillante desaparece y queda un polvo blanco, pero la flecha va de dos sustancias a una sola. Sería una descomposición si una sustancia formara varias, y aquí pasa lo contrario.' },
+        { id: 'simple', texto: 'Desplazamiento simple, porque entra un elemento suelto', error: 'QM-CLASIF',
+          siFuera: 'Es cierto que el aluminio entra suelto, pero no toma el lugar de nadie: en un desplazamiento simple el elemento suelto saca a otro de un compuesto, y aquí los dos reactivos son elementos.' },
+      ],
+      porque: 'Dos sustancias, el aluminio y el oxígeno, forman una sola, el Al₂O₃, así que es una adición. El calor está escrito con los productos porque sale de la reacción, y por eso es exotérmica aunque haya que encenderla.',
+    },
+    fuente: 'Calor de la fermentación: Australian Wine Research Institute (AWRI); chispas de aluminio: Scientific American, «Pyrotechnics».',
+  };
+
   const clasif = {
     id: 'clasificar',
     titulo: 'Clases de reacciones',
@@ -640,6 +704,7 @@
       condicion: 'se lee la ecuación de izquierda a derecha y el calor aparte: va con los productos si se libera (exotérmica) y con los reactivos si se absorbe (endotérmica).',
       voz: 'Primero la forma; después, dónde está el calor.',
     },
+    mundo: MUNDO_CLA,
     resuelve: {
       generar(s) {
         const ec = RES2[idx(s, RES2.length)], k = formaDe(ec), c = calorDe(ec);
@@ -813,6 +878,44 @@
       solucion: { texto: `Se igualan primero el C y el H, y al final el O: ${cuentaTxt(cs, base)}.`, ecuacion: ecCoefs(base, cs) } };
   }
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): al bajar de peso, la grasa sale sobre todo al respirar.
+  // Meerman y Brown, BMJ 2014 (349: g7257): balancearon la oxidación de un triglicérido típico del cuerpo,
+  // C55H104O6 + 78 O2 → 55 CO2 + 52 H2O, y de 10 kg de grasa salen 8,4 kg como CO2 (84 %) y 1,6 kg como agua. Los
+  // coeficientes y la cuenta de átomos los da el motor. La pregunta va a la estearina del sebo (triestearina, C57H110O6):
+  // por una molécula, 57 CO2 y 55 H2O; con los enteros más pequeños la ecuación quema 2 (de ahí el distractor 114 y 110).
+  // Sin el metano (juego), el H2O2 (Predice), el Fe2O3 (Mira), el C2H2 ni el propano (ejemplos).
+  const GRASA = 'C55H104O6 + O2 -> CO2 + H2O', CS_G = MB.balancear(GRASA).coefs, AT_G = MB.atomos('C55H104O6');
+  const AT_E = MB.atomos('C57H110O6'), CS_E = MB.balancear('C57H110O6 + O2 -> CO2 + H2O').coefs;
+  const nCO2 = AT_E.C, nH2O = AT_E.H / 2;
+  const MUNDO_TAN = {
+    hecho: 'Al bajar de peso, la grasa sale al respirar',
+    parrafos: [
+      'Cuando una persona baja de peso, la grasa que pierde no desaparece convertida en calor ni se va sobre todo con el sudor. En 2014, dos investigadores de Australia calcularon que la mayor parte sale por los pulmones, como dióxido de carbono que se exhala al respirar.',
+      ['Para llegar a ese resultado, balancearon la quema de una molécula típica de la grasa del cuerpo humano:',
+        { linea: ecCoefs(GRASA, CS_G) },
+        `Los ${AT_G.C} carbonos de la grasa salen en ${CS_G[2]} moléculas de CO₂ y sus ${AT_G.H} hidrógenos, de dos en dos, en ${CS_G[3]} de agua, porque ningún átomo se pierde.`],
+      'Al pesar esos productos, los investigadores hallaron que de cada 10 kg de grasa unos 8,4 kg salen por los pulmones como CO₂ y solo 1,6 kg como agua.',
+    ],
+    figura: { pieza: 'quim-reaccion', datos: { vista: 'inventario', ecuacion: ecCoefs(GRASA, CS_G),
+      filas: [{ et: 'C', izq: String(AT_G.C), der: String(CS_G[2]), igual: true }, { et: 'H', izq: String(AT_G.H), der: `${CS_G[3]} × 2`, igual: true },
+        { et: 'O', izq: String(AT_G.O + 2 * CS_G[1]), der: String(2 * CS_G[2] + CS_G[3]), igual: AT_G.O + 2 * CS_G[1] === 2 * CS_G[2] + CS_G[3] }],
+      alt: `La quema de una molécula de grasa, C₅₅H₁₀₄O₆ + ${CS_G[1]} O₂ → ${CS_G[2]} CO₂ + ${CS_G[3]} H₂O, contada átomo por átomo: ${AT_G.C} C, ${AT_G.H} H y ${AT_G.O + 2 * CS_G[1]} O a cada lado.` }, estado: {} },
+    pregunta: {
+      texto: 'El sebo de res tiene mucha estearina, una grasa de fórmula C₅₇H₁₁₀O₆. ¿Cuántas moléculas de CO₂ y de H₂O forma una molécula de estearina al quemarse del todo?',
+      opciones: [
+        { id: 'c', texto: `${nCO2} CO₂ y ${nH2O} H₂O`, correcta: true },
+        { id: 'sub', texto: `${nCO2} CO₂ y ${AT_E.H} H₂O`, error: 'S-IGN',
+          siFuera: `El carbono está bien contado, con un CO₂ por cada C. Pero cada molécula de agua lleva 2 hidrógenos, así que los ${AT_E.H} H de la grasa alcanzan para ${nH2O} H₂O y no para ${AT_E.H}.` },
+        { id: 'par', texto: `${nCO2} CO₂ y ${nCO2} H₂O, un agua por cada carbono`, error: 'QM-UNO-A-UNO',
+          siFuera: `Es cierto que sale un CO₂ por cada carbono, pero el agua no se cuenta con el carbono: se cuenta con los hidrógenos, y ${AT_E.H} H, de dos en dos, dan ${nH2O} H₂O.` },
+        { id: 'dos', texto: `${CS_E[2]} CO₂ y ${CS_E[3]} H₂O`, error: 'H-MIN',
+          siFuera: `Esos son los coeficientes de la ecuación con los enteros más pequeños, pero esa ecuación quema ${CS_E[0]} moléculas de estearina, y una sola molécula da la mitad de cada producto.` },
+      ],
+      porque: `Ningún átomo se pierde: los ${AT_E.C} carbonos salen en ${nCO2} CO₂, uno en cada molécula, y los ${AT_E.H} hidrógenos salen de dos en dos, en ${nH2O} H₂O. El oxígeno que falta lo pone el aire que se respira.`,
+    },
+    fuente: 'Meerman y Brown, «When somebody loses weight, where does the fat go?», BMJ, 2014.',
+  };
+
   const tanteo = {
     id: 'tanteo',
     titulo: 'Balance por tanteo',
@@ -885,6 +988,7 @@
       condicion: 'se usan los enteros más pequeños; si sale una fracción, todos los coeficientes se multiplican por su denominador.',
       voz: 'Inventario igual antes y después, elemento por elemento.',
     },
+    mundo: MUNDO_TAN,
     resuelve: {
       generar(s) {
         const base = RES3[idx(s, RES3.length)], cs = bal(base), e = MB.ecuacion(base), pasosT = MB.balancear(base).pasos || [];
@@ -1055,6 +1159,41 @@
       solucion: { texto: `${capi(eoVa(ec, ox))} y se oxida; ${eoVa(ec, red)} y se reduce, así que el oxidante es el ${bonita(R.agenteOxidante[0])}.`, ecuacion: [clave] } };
   }
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): la plata ennegrecida que se limpia con papel aluminio, agua
+  // caliente y bicarbonato. La mancha es Ag2S (el azufre del aire y de algunos alimentos); 3 Ag2S + 2 Al → 6 Ag + Al2S3:
+  // el aluminio se oxida y la plata se reduce sin que participe el oxígeno (la condición de la regla). Fuentes: LibreTexts
+  // (UC Davis, «Cleaning Silverware: Electrochemical Reaction») y Compound Interest («Removing tarnish from silver»). El
+  // Al2S3 se descompone en el agua (huele a huevo podrido); no se dice. Los EO y el oxidante salen del motor. La pregunta
+  // va a una lámina de zinc en lugar del aluminio (caso vecino, no medido). Sin el alto horno (Predice) ni el zinc en
+  // sulfato de cobre (Mira y juego): aquí el zinc reduce a la plata.
+  const PLATA = 'Ag2S + Al -> Ag + Al2S3', CS_P = MB.balancear(PLATA).coefs, RX_P = MB.redox(MB.escribir(PLATA, CS_P));
+  const eoAg = MB.oxidacion('Ag2S').porElemento.Ag, eoAl = MB.oxidacion('Al2S3').porElemento.Al;
+  const MUNDO_RED = {
+    hecho: 'El papel aluminio le devuelve el brillo a la plata',
+    parrafos: [
+      'Los cubiertos y las joyas de plata se ponen negros con el tiempo, porque el azufre del aire y de algunos alimentos, como el huevo, forma con la plata una capa de sulfuro de plata. Para limpiarlos sin frotar, se ponen sobre papel aluminio en agua caliente con bicarbonato, y en pocos minutos vuelven a brillar.',
+      ['En el agua, los dos metales cambian de EO sin que participe el oxígeno:',
+        { linea: ecCoefs(PLATA, CS_P) },
+        { linea: ['Al: ', EOc('0'), ' → ', EOc(sg(eoAl)), SEP, 'Ag: ', EOc(sg(eoAg)), ' → ', EOc('0')] },
+        'Cada aluminio sube de EO y se oxida, y cada ion plata baja y vuelve a ser metal. Así la mancha negra se convierte otra vez en plata, y la pieza no pierde la plata que quitaría un frotado: lo que se gasta es el aluminio.'],
+    ],
+    figura: rectaEO([saltoEO('Al', 0, eoAl, 1), saltoEO('Ag', eoAg, 0, 2)], { alt: `Recta del EO: el aluminio sube de 0 a ${sg(eoAl)} y se oxida; la plata baja de ${sg(eoAg)} a 0 y se reduce.` }),
+    pregunta: {
+      texto: 'Si en lugar de papel aluminio usaras una lámina de zinc, que pasa de EO 0 a +2, ¿cuál sería el agente reductor y cuál el oxidante?',
+      opciones: [
+        { id: 'c', texto: `El zinc es el reductor, y el ${bonita(RX_P.agenteOxidante[0])}, el oxidante`, correcta: true },
+        { id: 'zn-ox', texto: 'El zinc es el oxidante, porque es el que se oxida', error: 'EC9',
+          siFuera: 'Es cierto que el zinc se oxida, porque su EO sube de 0 a +2. Pero el agente se nombra por lo que le hace al otro, y el zinc reduce a la plata: es el reductor.' },
+        { id: 'ag-red', texto: 'La plata metálica es el reductor, porque se forma', error: 'QM-AGENTE',
+          siFuera: 'La plata sí cambia de EO, pero la plata metálica es un producto, y los agentes siempre son reactivos: el oxidante es el reactivo que trae la plata que baja.' },
+        { id: 'nada', texto: 'Ninguno, porque en esta reacción no hay oxígeno', error: 'EC9',
+          siFuera: 'Es cierto que aquí no participa el oxígeno, pero una redox no lo necesita: basta que cambie algún EO, y el zinc sube de 0 a +2 mientras la plata baja.' },
+      ],
+      porque: `El zinc sube de 0 a +2: se oxida y, al darle electrones a la plata, la reduce, así que es el reductor. El ${bonita(RX_P.agenteOxidante[0])} trae la plata que baja de ${sg(eoAg)} a 0, así que es el oxidante.`,
+    },
+    fuente: 'Limpieza de la plata con aluminio: LibreTexts (UC Davis, «Cleaning Silverware») y Compound Interest.',
+  };
+
   const redox = {
     id: 'oxida-reduce',
     titulo: 'Oxidación, reducción y agentes',
@@ -1117,6 +1256,7 @@
       condicion: 'algún EO cambia, aunque no haya oxígeno; los agentes se buscan entre los reactivos, nunca entre los productos.',
       voz: 'El nombre del agente es lo que le hace al otro.',
     },
+    mundo: MUNDO_RED,
     resuelve: {
       generar(s) {
         const ec = RES4[idx(s, RES4.length)], r = rx(ec), ox = r.seOxida[0], red = r.seReduce[0];
@@ -1282,6 +1422,41 @@
       solucion: { texto: `En los reactivos, el ${el} tiene EO ${sg(a)}; en los productos, una parte sube a ${sg(sube)} y otra baja a ${sg(baja)}.`, ecuacion: [`${el}: ${sg(baja)} ← ${sg(a)} → ${sg(sube)}`] } };
   }
 
+  // «En el mundo» de la idea 5 (29 nov; docs/teoria.md, 4k): sin oxígeno disuelto, el cianuro no disuelve el oro. Ecuación
+  // de Elsner, 4 Au + 8 CN⁻ + O2 + 2 H2O → 4 [Au(CN)2]⁻ + 4 OH⁻ (Silverstein y Zhang, J. Undergrad. Chem. Res., 2025;
+  // Wikipedia, «Gold cyanidation»): el oxígeno es el que recibe los electrones del oro. Yanacocha (Cajamarca) riega sus
+  // pilas de mineral con solución cianurada (ProActivo; Energiminas, 2025). El motor no tiene masa del oro, así que los
+  // coeficientes salen de la misma ecuación con plata (el motor da 4, 8, 1, 2, 4 y 4) y los saltos, de los EO. La pregunta
+  // va al H2O2, que se ha probado como ayuda del oxígeno en la lixiviación (patentes US 5250272 y US 5275791): sus dos O
+  // bajan de −1 a −2. Sin el alto horno (Predice) ni el árbol de plata (juego).
+  const ELSNER = MB.balancear('Ag + CN^- + O2 + H2O -> Ag(CN)2^- + OH^-').coefs;
+  const eAu = 1 * (1 - 0), eO2 = 2 * (0 - (-2)), nAu = eO2 / eAu;
+  const eoO_p = MB.oxidacion('H2O2').porElemento.O, eH2O2 = 2 * (eoO_p - (-2)), nAuP = eH2O2 / eAu;
+  const MUNDO_EO = {
+    hecho: 'Sin oxígeno, el cianuro no disuelve el oro',
+    parrafos: [
+      'En minas de oro como Yanacocha, en Cajamarca, el mineral molido se apila en grandes pilas y se riega con una solución de cianuro, que va disolviendo el oro durante semanas. Esa disolución solo avanza si el agua lleva oxígeno disuelto, porque el oro no puede soltar sus electrones si nadie los recibe.',
+      ['En la solución, cada átomo de oro pasa de EO 0 a +1, y cada molécula de O₂ trae dos oxígenos que bajan de 0 a −2. Así se cuentan los electrones que pierde el oro y los que gana el O₂:',
+        { linea: ['Au: 1 × 1 = ', ELc(eAu), SEP, 'O₂: 2 × 2 = ', ELc(eO2)] }],
+      [`Para que no quede ningún electrón suelto, cada O₂ recibe los electrones de ${nAu} átomos de oro, y por eso la ecuación de la mina lleva un O₂ por cada ${nAu} Au:`,
+        { linea: [COEF(ELSNER[0]), ' Au + ', COEF(ELSNER[1]), ' CN⁻ + O₂ + ', COEF(ELSNER[3]), ' H₂O → ', COEF(ELSNER[4]), ' [Au(CN)₂]⁻ + ', COEF(ELSNER[5]), ' OH⁻'] }],
+    ],
+    figura: rectaEO([saltoEO('Au', 0, 1, 1), saltoEO('O', 0, -2, 2)], { alt: 'Recta del EO: el oro sube de 0 a +1 y se oxida; el oxígeno baja de 0 a −2 y se reduce.' }),
+    pregunta: {
+      texto: 'Para ayudar al oxígeno, se ha probado echar agua oxigenada, H₂O₂, cuyos dos oxígenos bajan de −1 a −2. ¿De cuántos átomos de oro recibe electrones cada H₂O₂?',
+      opciones: [
+        { id: 'c', texto: String(nAuP), correcta: true },
+        { id: 'como-o2', texto: `${nAu}, igual que el O₂, porque también trae dos oxígenos`, error: 'QM-SALTO-EO',
+          siFuera: `Es cierto que el H₂O₂ también trae dos oxígenos, pero cada uno baja solo de −1 a −2, un electrón y no dos. Así, cada H₂O₂ gana ${eH2O2} electrones, que son los de ${nAuP} átomos de oro.` },
+        { id: 'uno', texto: '1, porque es una sola molécula', error: 'S-IGN',
+          siFuera: `Es cierto que se cuenta por molécula, pero el H₂O₂ trae dos oxígenos que ganan un electrón cada uno, y cada oro pierde solo uno: hacen falta ${nAuP} átomos de oro.` },
+      ],
+      porque: `Cada oxígeno del H₂O₂ baja de −1 a −2 y gana un electrón, así que la molécula gana ${eH2O2}. Como cada átomo de oro pierde 1, los electrones se igualan con ${nAuP} átomos de oro por cada H₂O₂.`,
+      orden: 'fijo',
+    },
+    fuente: 'Ecuación de Elsner: Silverstein y Zhang (2025) y Wikipedia, «Gold cyanidation»; cianuro en Yanacocha: ProActivo y Energiminas.',
+  };
+
   const cambioEO = {
     id: 'cambio-eo',
     titulo: 'Electrones perdidos, electrones ganados',
@@ -1348,6 +1523,7 @@
       condicion: 'al final cuadran todos los elementos, también los que no cambian de EO. También vale si un mismo elemento sube y baja a la vez: es una dismutación.',
       voz: 'Ningún electrón queda suelto.',
     },
+    mundo: MUNDO_EO,
     resuelve: {
       generar(s) {
         const base = RES5[idx(s, RES5.length)], cs = bal(base), R = rx5(base), fs = [...MB.ecuacion(base).reactivos, ...MB.ecuacion(base).productos].map(t => t.f);
@@ -1523,6 +1699,46 @@
       solucion: { texto: `En medio ácido van ${nH} H⁺ a ${lado(lH)}; se suman otros tantos OH⁻ a cada lado y se cancela el agua que se repite.`, ecuacion: semiF(r) } };
   }
 
+  // «En el mundo» de la idea 6 (29 nov; docs/teoria.md, 4k): la lejía mezclada con un ácido suelta cloro. El hipoclorito
+  // se reduce a Cl2 y el cloruro se oxida a Cl2; al sumar las semirreacciones de medio ácido queda
+  // ClO⁻ + Cl⁻ + 2 H⁺ → Cl2 + H2O: los H⁺ son reactivos. Fuentes: Departamento de Salud de Washington («Dangers of mixing
+  // bleach with cleaners») y CDC (MMWR): el cloro irrita ojos y garganta y daña los pulmones; Universidad de Bristol
+  // (molécula del mes, «Bleach») y Wikipedia («Liquid bleach»): la lejía se hace con cloro y soda, lleva soda que la deja
+  // alcalina y su pH ronda 11. Semirreacciones y global del motor. La pregunta va a la fabricación (Cl2 → ClO⁻ en medio
+  // básico), con los errores del motor (con H⁺, electrones al revés, sin electrones). Sin el permanganato (juego) ni el
+  // nitrato (Predice y Mira).
+  const S_RED = MB.semirreaccion('ClO^-', 'Cl2', 'acido'), S_OX = MB.semirreaccion('Cl^-', 'Cl2', 'acido');
+  const GLOB = 'ClO^- + Cl^- + H^+ -> Cl2 + H2O', CS_L = MB.balancear(GLOB).coefs;
+  const S_FAB = MB.semirreaccion('Cl2', 'ClO^-', 'basico');
+  // El texto del motor («Cl2 + 4OH^- -> 2ClO^- + 2H2O + 2e^-») como va en el libro, para las opciones.
+  const semiTxt = t => t.split(/\s*->\s*/).map(l => l.split(/\s+\+\s+/).map(x => { const m = x.match(/^(\d*)(.*)$/); return `${m[1] ? `${m[1]} ` : ''}${bonita(m[2])}`; }).join(' + ')).join(' → ');
+  const MUNDO_IE = {
+    hecho: 'La lejía con un limpiador ácido suelta cloro',
+    parrafos: [
+      'La etiqueta de la lejía advierte que no se mezcle con otros limpiadores, y el peligro mayor está en los ácidos, como el ácido muriático o algunos limpiadores de inodoro. Con ellos, la lejía suelta cloro, un gas amarillo verdoso que irrita los ojos y la garganta y que, en un baño cerrado, puede dañar los pulmones.',
+      ['En medio ácido, el hipoclorito de la lejía se reduce a cloro y el cloruro del ácido se oxida a cloro:',
+        { linea: semiF(S_RED) },
+        { linea: semiF(S_OX) },
+        'Con los electrones ya iguales, las dos mitades se suman, y lo que se repite a los dos lados se cancela:',
+        { linea: ecCoefs(GLOB, CS_L) }],
+      ['Los H⁺ del ácido quedan como reactivos, así que sin ellos esta reacción no avanza. Por eso la lejía se fabrica con un poco de soda, que la deja básica y con muy pocos H⁺, y el peligro empieza cuando le echas un ácido.'],
+    ],
+    pregunta: {
+      texto: 'Para fabricar la lejía se hace lo contrario: el cloro se burbujea en soda, que es un medio básico. ¿Cómo queda la semirreacción en que el Cl₂ pasa a ClO⁻?',
+      opciones: [
+        { id: 'c', texto: semiTxt(S_FAB.texto), correcta: true },
+        { id: 'conH', texto: semiTxt(S_FAB.errores.conH), error: 'QM-MEDIO',
+          siFuera: 'Los átomos y la carga cuadran, pero así queda en medio ácido. En la soda casi no hay H⁺: en medio básico se suman OH⁻ a los dos lados, y cada H⁺ con su OH⁻ forma una H₂O.' },
+        { id: 'reves', texto: semiTxt(S_FAB.errores.electronesAlReves.texto), error: 'QM-E-LADO',
+          siFuera: `El O y el H cuadran, pero la carga no: queda ${sgC(S_FAB.errores.electronesAlReves.cargaIzq)} a la izquierda y ${sgC(S_FAB.errores.electronesAlReves.cargaDer)} a la derecha. El cloro sube de 0 a +1 y pierde electrones, que se escriben con los productos.` },
+        { id: 'sinE', texto: semiTxt(S_FAB.errores.sinElectrones.texto), error: 'W-CAR',
+          siFuera: `Los átomos cuadran, pero la carga no: queda ${sgC(S_FAB.errores.sinElectrones.cargaIzq)} a la izquierda y ${sgC(S_FAB.errores.sinElectrones.cargaDer)} a la derecha. Faltan los ${S_FAB.electrones} electrones que pierde el cloro, que van a la derecha.` },
+      ],
+      porque: `El Cl₂ pasa de 0 a +1 en el ClO⁻: se oxida, y sus ${S_FAB.electrones} electrones van a la derecha. En medio básico, los OH⁻ de la soda ponen el oxígeno que falta, y del otro lado queda agua.`,
+    },
+    fuente: 'Lejía con ácidos: Departamento de Salud de Washington y CDC (MMWR); lejía y soda: Universidad de Bristol y Wikipedia.',
+  };
+
   const ionE = {
     id: 'ion-electron',
     titulo: 'Ion-electrón: ácido y básico',
@@ -1593,6 +1809,7 @@
       condicion: 'el medio es ácido, con H⁺. En medio básico se hace lo mismo y al final se suman a cada lado tantos OH⁻ como H⁺ haya: cada H⁺ con un OH⁻ forma una H₂O.',
       voz: 'Átomos primero; la carga cierra con electrones.',
     },
+    mundo: MUNDO_IE,
     resuelve: {
       generar(s) {
         const [o, red] = RES6[idx(s, RES6.length)], x = MB.ionElectron(o, red, 'acido'), hH = x.coef('H^+');
