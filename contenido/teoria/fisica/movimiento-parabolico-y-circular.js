@@ -324,14 +324,17 @@
   // Ubinas (4) y el ojo de halcón del tenis (5). Las cuentas las hace el código; los datos medidos van con su fuente.
   // 1. Caída de un vehículo (método de caídas: Noon, 1994; el aire no cambia la cuenta en un auto: Embry-Riddle, 2008).
   // Números propios, ni los del juego (45 m, 10 m/s) ni los de Predice: el auto baja 5 m y cae a 18 m del borde.
+  // Revisión del Escribidor Escribano (28 nov): el método vale si el auto sale de lado; ahora lo dice el primer párrafo
+  // («si el auto dejó un borde plano»). Se queda el auto: el de la frenada en curva (círculo de Kamm) se cambió por el
+  // guepardo en movimiento circular, para que la física no sea «todo autos».
   const MUNDO_1 = (() => {
     const h = 5, x = 18, t = Math.sqrt(2 * h / G), v = x / t;
     const hA = 5, hB = 20, d = 20, tA = Math.sqrt(2 * hA / G), tB = Math.sqrt(2 * hB / G);
     return {
       hecho: 'La caída de un auto revela a qué rapidez iba',
       parrafos: [
-        'Cuando un auto se sale de una carretera y cae a un desnivel, los peritos de tránsito pueden calcular a qué rapidez iba sin haberlo visto. ' +
-          'Les basta medir cuánto bajó y a qué distancia del borde tocó el suelo por primera vez, y en algo tan pesado como un auto el aire casi no cambia esa cuenta.',
+        'Cuando un auto se sale de una carretera y cae a un desnivel, los peritos de tránsito pueden calcular a qué rapidez iba. ' +
+          'Si el auto dejó un borde plano, les basta medir cuánto bajó y a qué distancia del borde tocó el suelo por primera vez, y en algo tan pesado el aire casi no cambia esa cuenta.',
         [`Mientras vuela, el auto avanza parejo de lado y cae como si lo soltaran, así que lo que dura en el aire lo pone solo la altura. Si bajó ${h} m y tocó el suelo a ${x} m del borde:`,
           { linea: [Mt, ' = √(2 · ', Mh, ' ÷ ', Mg, `) = √(2 · ${h} ÷ 10) = `, pt(`${f(t, 0)} s`)] },
           { linea: [Mv0, ' = ', Mx, ' ÷ ', Mt, ' = ', px(`${x} m`), ' ÷ ', pt(`${f(t, 0)} s`), ' = ', pv(`${f(v, 0)} m/s`)] },
@@ -741,6 +744,11 @@
   // 2. La piedra que rebota en el agua (Clanet, Hersen y Bocquet, Nature, 2004; Bocquet, Am. J. Phys., 2003): el rebote
   // pide un camino poco inclinado al llegar. Números propios: 10 m/s desde 1,25 m (de pie) y desde 0,45 m (agachado).
   // No usa los 15, 20 ni 25 m/s de Predice.
+  // Revisión del Escribidor Escribano (28 nov): el primer párrafo decía que el disco «rebotaba con un camino inclinado
+  // unos 20°». Los 20° del artículo de Nature son la inclinación de la cara del disco (el «ángulo mágico»), no la de su
+  // camino; ahora lo dice así, y lo del camino poco inclinado queda atribuido a Bocquet (2003). Se quitó el 3,5 m/s, que
+  // no hacía falta. El título y la pregunta hablan ahora del camino («su camino debe llegar plano», «¿cómo llega su
+  // camino?»), para no confundirlo con la inclinación de la piedra.
   const MUNDO_2 = (() => {
     const vx = 10, hPie = 1.25, hAg = 0.45;
     const vyPie = Math.sqrt(2 * G * hPie), vyAg = Math.sqrt(2 * G * hAg);
@@ -776,21 +784,21 @@
       <text x="${n(pie.xf + 40)}" y="${agua + 52}" font-size="17" font-weight="800" fill="currentColor">${f(aPie, 0)}°</text>
     </svg>`;
     return {
-      hecho: 'Para que una piedra rebote, debe llegar poco inclinada',
+      hecho: 'Para que una piedra rebote, su camino debe llegar plano',
       parrafos: [
-        'Para hacer rebotar una piedra plana sobre el lago, importa mucho cómo llega al agua. En los experimentos de Clanet, Hersen y Bocquet, publicados en la revista Nature en 2004, un disco que llegaba a 3,5 m/s rebotaba con un camino inclinado unos 20° respecto del agua, y Bocquet explica que los buenos rebotes piden un camino poco inclinado.',
+        'Para que una piedra plana rebote en el lago, importa mucho cómo llega al agua. En los experimentos de Clanet, Hersen y Bocquet, publicados en la revista Nature en 2004, un disco rebotaba mejor con su cara inclinada unos 20° sobre el agua, y Bocquet explica que además su camino tiene que llegar poco inclinado.',
         [`La velocidad con que llega la piedra es tangente a su camino, y su inclinación compara lo que baja con lo que avanza. Lanzada de lado a ${vx} m/s desde ${f(hPie, 2)} m, la piedra llega con ${f(vyPie, 0)} m/s hacia abajo:`,
           { linea: ['tan θ = ', Mvy, ' ÷ ', Mvx, ' = ', pv(f(vyPie, 0)), ' ÷ ', pv(vx), ` = ${f(vyPie / vx, 1)}   →   θ ≈ ${f(aPie, 0)}°`] },
           ], [`Agachado, desde ${f(hAg, 2)} m, la piedra llega con ${f(vyAg, 0)} m/s hacia abajo y unos ${f(aAg, 0)}°: con la misma rapidez de lado, el camino llega más plano y la piedra rebota mejor.`],
       ],
       figura: { svg, alt: `Dos caminos de una piedra lanzada de lado a la misma rapidez hacia el agua: desde ${f(hPie, 2)} m, de pie, llega inclinada unos ${f(aPie, 0)}°; desde ${f(hAg, 2)} m, agachado, llega más plana, con unos ${f(aAg, 0)}°. Una flecha naranja marca la velocidad al llegar.` },
       pregunta: {
-        texto: `Desde los mismos ${f(hPie, 2)} m, otra persona lanza la piedra de lado al doble de rapidez. ¿Cómo llega la piedra al agua?`,
+        texto: `Desde los mismos ${f(hPie, 2)} m, otra persona lanza la piedra de lado al doble de rapidez. ¿Cómo llega su camino al agua?`,
         opciones: [
-          { id: 'c', texto: 'Menos inclinada: baja igual y avanza el doble', correcta: true },
-          { id: 'igual', texto: 'Igual de inclinada: cae desde la misma altura', error: 'TP-SOLO-VY',
+          { id: 'c', texto: 'Menos inclinado: baja igual y avanza el doble', correcta: true },
+          { id: 'igual', texto: 'Igual de inclinado: cae desde la misma altura', error: 'TP-SOLO-VY',
             siFuera: 'Es cierto que, desde la misma altura, llega con la misma velocidad hacia abajo. Pero la inclinación compara esa velocidad con la de lado, y con el doble de velocidad de lado el camino llega más plano.' },
-          { id: 'mas', texto: 'Más inclinada: llega más rápido y golpea más fuerte', error: 'TP-V-CONSTANTE',
+          { id: 'mas', texto: 'Más inclinado: llega más rápido y golpea más fuerte', error: 'TP-V-CONSTANTE',
             siFuera: 'Es cierto que llega con más rapidez. Pero lo que creció es la velocidad de lado, que no inclina el camino hacia abajo: avanza más por cada metro que baja, así que el camino llega más plano.' },
         ],
         porque: `Desde la misma altura, la piedra llega con los mismos ${f(vyPie, 0)} m/s hacia abajo, pero con el doble de velocidad de lado. La tangente del ángulo queda en la mitad, y el camino llega a unos ${f(aDoble, 0)}°.`,
@@ -1192,16 +1200,20 @@
 
   // 3. El salto largo de Jarrion Lawson, plata en el Mundial de Londres 2017 con 8,44 m (informe biomecánico de la IAAF,
   // 2017: 9,56 m/s de lado y 3,51 m/s hacia arriba al despegar). No usa los 25 m/s, 53° ni 15 m/s de Predice.
+  // Revisión del Escribidor Escribano (28 nov): verificado en la web (resumen del informe de Leeds Beckett): Lawson,
+  // segundo, tuvo la mayor velocidad de lado de la final (9,56 m/s) y la menor hacia arriba (3,51 m/s); «del grupo que
+  // midió el informe» pasa a «de la final». El último párrafo cerraba con «correr más rápido no lo deja más tiempo en el
+  // aire», que respondía la pregunta; se quitó.
   const MUNDO_3 = (() => {
     const vx = 9.56, vy = 3.51, tv = 2 * vy / G;
     return {
       hecho: 'En el salto largo, la subida decide cuánto vuelas',
       parrafos: [
         'En el Mundial de Atletismo de Londres 2017, el estadounidense Jarrion Lawson ganó la medalla de plata en salto largo con 8,44 m. ' +
-          `Al despegar de la tabla iba a ${f(vx, 2)} m/s de lado, la mayor entre los saltadores que midió el informe, y solo a ${f(vy, 2)} m/s hacia arriba, la menor de ese grupo.`,
+          `Al despegar de la tabla iba a ${f(vx, 2)} m/s de lado, la mayor de la final, y solo a ${f(vy, 2)} m/s hacia arriba, la menor.`,
         [`Lo que dura el vuelo lo decide la componente que sube: la gravedad le quita esos ${f(vy, 2)} m/s en la subida y se los devuelve en la bajada. Si cayera a la misma altura de la que despegó:`,
           { linea: [Mtv, ' = 2 · ', Mv0y, ' ÷ ', Mg, ' = 2 · ', pv(f(vy, 2)), ' ÷ ', pa('10'), ' ≈ ', pt(`${f(tv, 1)} s`)] },
-          ], ['En el salto de verdad vuela algo más, porque cae con el cuerpo más bajo que al despegar. Por eso el saltador busca ganar velocidad hacia arriba en la tabla sin perder la de lado: correr más rápido no lo deja más tiempo en el aire.'],
+          ], ['En el salto de verdad vuela algo más, porque cae con el cuerpo más bajo que al despegar. Por eso, en la tabla, el saltador busca ganar velocidad hacia arriba sin perder demasiada de la que trae de lado.'],
       ],
       pregunta: {
         texto: 'Otro saltador despega con la misma velocidad hacia arriba que Lawson, pero más rápido de lado. ¿Qué cambia en su vuelo?',
@@ -1577,6 +1589,9 @@
   // 4. Los bloques del volcán Ubinas, Moquegua (IGP, reporte del 19 de abril de 2014: fragmentos hasta 2500 m del cráter;
   // Querapi, a 4 km al sur, evacuado el 17 de abril). La pregunta usa 35° y 55°, no los 30° y 60° de la misión ni el doble
   // de rapidez de Predice. La figura muestra tres salidas con la misma rapidez (20°, 45° y 75°), sin aire y a un mismo nivel.
+  // Revisión del Escribidor Escribano (28 nov): verificado en los reportes del IGP de 2014 (explosión del 19 de abril,
+  // fragmentos a unos 2500 m; Querapi, a unos 4 km) y en la presentación del Perú a la OACI (evacuación del 17 de abril).
+  // «Corren un poco ese ángulo» pasa a «cambian»: «correr» tenía dos sentidos.
   const MUNDO_4 = (() => {
     const a1 = 35, a2 = 55;
     const S = 300, ox = 40, piso = 190, n = v => v.toFixed(1);
@@ -1603,7 +1618,7 @@
           'Dos días antes, las autoridades habían evacuado Querapi, el pueblo más cercano, que está a unos 4 km al sur del cráter.',
         ['Cada bloque sale con su propio ángulo, y la componente que sube decide cuánto sube y cuánto vuela; el alcance es la componente de lado por ese tiempo de vuelo:',
           { linea: [MR, ' = ', Mv0x, ' · ', Mtv] },
-          ], ['Por eso los bloques que salen casi verticales suben más que ninguno, pero caen cerca del cráter. Sin aire y sobre un piso parejo, los que llegarían más lejos saldrían a 45°; el aire y las laderas corren un poco ese ángulo.'],
+          ], ['Por eso los bloques que salen casi verticales suben más que ninguno, pero caen cerca del cráter. Sin aire y sobre un piso parejo, los que llegarían más lejos saldrían a 45°; el aire y las laderas cambian un poco ese ángulo.'],
       ],
       figura: { svg, alt: 'Tres bloques salen del cráter con la misma rapidez y distinto ángulo. El de 75° sube más alto pero cae cerca; el de 20° va bajo y cae a media distancia; el de 45° llega más lejos.' },
       pregunta: {
@@ -1972,33 +1987,38 @@
   const PARTICULAS = [[2, 2, 2], [3, 6, 2], [1, 4, 3], [4, 4, 4], [3, 6, 4], [2, 4, 3], [6, 12, 4], [1, 7, 5], [3, 6, 6], [2, 8, 6]];
   const TRAYECTORIAS = [[10, 20], [5, 10], [10, 30], [20, 20], [15, 30], [5, 20]];
 
-  // 5. El ojo de halcón (Hawk-Eye) del tenis: diez cámaras a unas 340 fotos por segundo y un error que la ITF limita a
-  // 5 mm. Entre dos fotos, un saque a 160 km/h avanza unos 13 cm (cuenta del código). No usa la distancia de Predice.
+  // 5. El ojo de halcón (Hawk-Eye) del tenis: unas 340 fotos por segundo y un error que la ITF limita a 5 mm. Entre dos
+  // fotos, un saque a 160 km/h avanza unos 13 cm (cuenta del código). No usa la distancia de Predice.
+  // Revisión del Escribidor Escribano (28 nov): verificado en la web: 340 fotos por segundo (CNBC, 2023, y el sitio de
+  // Hawk-Eye) y 12 cámaras por cancha en el US Open (ESPN, NPR; no diez); el límite de 5 mm de la ITF (IEEE Spectrum).
+  // La pregunta de antes («¿cómo sabe dónde botó?») la respondía el mismo párrafo; ahora pide usar la ecuación de x en
+  // otro caso: a qué distancia queda el punto calculado si el instante sale con una milésima de segundo de error.
   const MUNDO_5 = (() => {
     const fps = 340, kmh = 160, entre = kmh / 3.6 / fps * 100;
+    const vb = 30, cm = vb * 0.001 * 100;   // 30 m/s de lado al botar y 0,001 s de error en el instante: 3 cm
     return {
       hecho: 'El ojo de halcón calcula un bote que nadie fotografió',
       parrafos: [
-        `En los grandes torneos de tenis, el sistema Hawk-Eye, llamado ojo de halcón, sigue la pelota con diez cámaras que toman unas ${fps} fotos por segundo. ` +
+        `En los grandes torneos de tenis, el sistema Hawk-Eye, llamado ojo de halcón, sigue la pelota con una docena de cámaras que toman unas ${fps} fotos por segundo. ` +
           `Un saque a ${kmh} km/h avanza unos ${f(entre, 0)} cm entre una foto y la siguiente, así que puede no haber ninguna foto justo en el instante del bote.`,
         ['Con las fotos, la computadora halla la posición de la pelota en cada eje y ajusta una ecuación para cada coordenada, todas con el mismo reloj. Después busca el instante en que la altura vale cero:',
           { linea: [My, '(', Mt, ') = 0'] },
           ], ['Con ese mismo instante, las ecuaciones de los otros ejes dicen en qué punto tocó el piso. La Federación Internacional de Tenis acepta estos sistemas si su error promedio es menor de 5 mm.'],
       ],
       pregunta: {
-        texto: 'Una foto capta la pelota justo antes del bote y la siguiente, justo después. ¿Cómo sabe el ojo de halcón dónde botó?',
+        texto: `Una pelota bota mientras avanza de lado a ${vb} m/s. Si la computadora hallara el instante del bote con una milésima de segundo de error, ¿a qué distancia del bote real quedaría el punto calculado?`,
         opciones: [
-          { id: 'c', texto: 'Halla cuándo la altura vale cero y calcula ahí dónde estaba', correcta: true },
-          { id: 'medio', texto: 'Toma el punto medio entre las dos fotos', error: 'C-LINEAL',
-            siFuera: 'Es cierto que el bote ocurrió entre las dos fotos. Pero el punto medio solo serviría si la pelota se moviera en línea recta y pareja, y antes del bote cae cada vez más rápido y después sube.' },
-          { id: 'baja', texto: 'Usa la foto en que la pelota está más baja', error: 'TP-FOTO',
-            siFuera: 'Es cierto que esa foto está cerca del bote. Pero en ella la pelota todavía está en el aire y le faltan unos centímetros por avanzar, mucho más que los 5 mm de error permitidos.' },
-          { id: 'nopuede', texto: 'No puede: necesita una foto en el instante del bote', error: 'TP-SOLO-VER',
-            siFuera: 'Es cierto que ninguna foto muestra el bote. Pero las ecuaciones dicen dónde está la pelota en cualquier instante, también entre dos fotos, porque cada coordenada sigue su propia regla con el mismo reloj.' },
+          { id: 'c', texto: `Unos ${f(cm, 0)} cm, más que los 5 mm permitidos`, correcta: true },
+          { id: 'mm', texto: `Unos ${f(cm, 0)} mm, menos que los 5 mm permitidos`, error: 'U-M-MM',
+            siFuera: `Multiplicar la rapidez por el tiempo está bien, pero ${vb} m/s por 0,001 s dan 0,03 m, que son ${f(cm, 0)} cm: diez veces más que ${f(cm, 0)} mm.` },
+          { id: 'nada', texto: 'Nada, porque el punto lo da la altura, que vale cero', error: 'TP-SOLO-Y',
+            siFuera: 'Es cierto que la altura dice cuándo botó la pelota. Pero el punto sale de poner ese instante en la ecuación de x, y si el instante está mal, x también lo está.' },
+          { id: 'diez', texto: `Unos ${f(cm * 10, 0)} cm, como si fuera un centésimo`, error: 'U-MILESIMA',
+            siFuera: `Es cierto que el punto calculado se aleja lo que la pelota avanza en ese error. Pero una milésima de segundo es 0,001 s, no 0,01 s, y en ella la pelota avanza ${f(cm, 0)} cm.` },
         ],
-        porque: 'Cada coordenada tiene su ecuación con el mismo reloj. La de la altura dice en qué instante la pelota toca el piso, y las de los otros ejes, con ese instante, dicen en qué punto lo tocó.',
+        porque: `En la ecuación de x, el error del instante pasa al punto: ${vb} m/s por 0,001 s son 0,03 m, ${f(cm, 0)} cm. Por eso el instante del bote tiene que salir mucho más preciso.`,
       },
-      fuente: 'Hawk-Eye: diez cámaras a 340 fotos por segundo (Hawk-Eye Innovations, CNBC 2023); límite de 5 mm de la ITF.',
+      fuente: 'Hawk-Eye: unas 340 fotos por segundo y 12 cámaras por cancha (CNBC, 2023; ESPN); límite de 5 mm de la ITF (IEEE Spectrum).',
     };
   })();
 
