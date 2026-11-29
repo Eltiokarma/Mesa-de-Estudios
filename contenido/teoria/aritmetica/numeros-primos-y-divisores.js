@@ -450,13 +450,17 @@
     // En el mundo (docs/teoria.md, 4k; pase del 29 nov): el mensaje de Arecibo. 1679 = 23 × 73 tiene dos formas, la fila
     // y un rectángulo, y por eso cuatro divisores; la pregunta pide el caso primo (1693, comprobado con cálculo), que solo
     // da la fila. Divisores y primos en turquesa (envase), como en la regla.
+    // Revisión del Escribidor Escribano (28 nov): el 23 del rectángulo es la respuesta de la misión de esta idea. Se deja:
+    // el momento va después de Juega, el 23 es parte del hecho (no se puede cambiar) y no adelanta nada que el alumno no
+    // haya hecho ya. El cierre del párrafo 2 decía «solo se acomodan en 23 columnas de 73 filas o al revés», que olvidaba
+    // la fila; ahora dice «fuera de la fila».
     mundo: {
       hecho: 'El mensaje de Arecibo cabe en un solo rectángulo',
       parrafos: [
         'En 1974, el radiotelescopio de Arecibo, en Puerto Rico, envió hacia un grupo lejano de estrellas un mensaje de 1679 pulsos de radio. Quien lo reciba tiene que acomodar los pulsos en filas iguales para ver el dibujo, que muestra los números del 1 al 10, la doble hélice del ADN, una figura humana y el sistema solar.',
         ['Sus autores eligieron 1679 porque es el producto de dos primos, así que tiene una sola forma además de la fila de 1679:',
           { linea: ['1679 = ', bas(23), ' × ', bas(73)] },
-          'Cada forma da dos divisores, de modo que 1679 tiene cuatro, y los pulsos solo se acomodan en 23 columnas de 73 filas o al revés: uno de esos dos rectángulos muestra el dibujo.'],
+          'Cada forma da dos divisores, de modo que 1679 tiene cuatro, y fuera de la fila solo quedan los rectángulos de 23 por 73 y de 73 por 23: uno de los dos muestra el dibujo.'],
       ],
       pregunta: {
         texto: '¿Por qué un mensaje de 1693 pulsos no habría servido para mandar un dibujo?',
@@ -820,13 +824,16 @@
     // En el mundo (4k; pase del 29 nov): la comprobación de Goldbach hasta 4 × 10¹⁸ (Oliveira e Silva, Herzog y Pardi,
     // 2014) con una criba de Eratóstenes por tramos. Que basten los primos hasta 2 × 10⁹ es la regla de la idea aplicada,
     // no un dato del artículo. La pregunta usa 1 000 000 (ni el 100 de la Predice ni sus primos 7 y 11).
+    // Revisión del Escribidor Escribano (28 nov): «un equipo de la Universidad de Aveiro» pasa a «el equipo de
+    // Tomás Oliveira e Silva, de la Universidad de Aveiro» (Herzog y Pardi no son de Aveiro), y «la raíz» suelta pasa a
+    // «la raíz cuadrada», con el nombre de la regla; párrafos recortados al tope de 60 palabras.
     mundo: {
       hecho: 'Una criba comprobó a Goldbach hasta cuatro trillones',
       parrafos: [
-        'En una carta de 1742 al matemático Euler, Christian Goldbach planteó la idea que hoy se enuncia así: todo número par mayor que 2 es la suma de dos primos. Nadie lo ha demostrado todavía, pero en 2012 un equipo de la Universidad de Aveiro, en Portugal, lo comprobó para todos los pares hasta cuatro trillones.',
-        ['Para saber qué números eran primos, sus computadoras usaron una criba de Eratóstenes que avanza por tramos. Como todo divisor que pasa de la raíz tiene su pareja por debajo, bastó tachar con los primos que no pasan de ella:',
+        'En una carta de 1742 al matemático Euler, Christian Goldbach planteó la idea que se enuncia así: todo número par mayor que 2 es la suma de dos primos. Nadie lo ha demostrado todavía, pero en 2012 el equipo de Tomás Oliveira e Silva, de la Universidad de Aveiro, en Portugal, lo comprobó para todos los pares hasta cuatro trillones.',
+        ['Para saber qué números eran primos, sus computadoras usaron una criba de Eratóstenes que avanza por tramos. Como un divisor que pasa de la raíz cuadrada tiene su pareja por debajo, bastó tachar con los primos hasta la raíz del mayor número:',
           { linea: [{ raiz: ['4 × 10¹⁸'] }, ' = 2 × 10⁹'] },
-          'Así, la lista de primos para tachar llegaba solo hasta dos mil millones, y no hasta los cuatro trillones revisados.'],
+          'Así, la lista de primos para tachar llegaba solo a dos mil millones, no a cuatro trillones.'],
       ],
       pregunta: {
         texto: 'Para tachar con la criba todos los compuestos hasta 1 000 000, ¿hasta qué número necesitas tener la lista de primos?',
@@ -1201,13 +1208,16 @@
     // En el mundo (4k; pase del 29 nov): la coma pitagórica. Doce quintas de 3/2 contra siete octavas piden 3¹² = 2¹⁹,
     // imposible por la factorización única; el temperamento igual reparte la diferencia (unos 23,5 cents, 2 por quinta).
     // Primos en turquesa (envase). Nada de PESI ni del 8 y el 15 de la Predice.
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 2 cerraba con «ninguna potencia de 3 iguala a una de 2», que
+    // es la opción correcta de la pregunta dicha antes de preguntarla; ahora solo afirma el caso de 3¹² y 2¹⁹, y la
+    // generalización queda para el alumno. «Al juntar los doses» y «en los dos últimos» se dicen con su referente.
     mundo: {
       hecho: 'Doce quintas perfectas no cierran con siete octavas',
       parrafos: [
         'Dos notas separadas por una quinta, como do y sol, suenan limpias juntas cuando la frecuencia del sol es justo 3/2 de la del do, y una octava más arriba la frecuencia es el doble. Si subes de quinta en quinta doce veces, pasas por las doce notas y esperas caer en un do siete octavas más arriba.',
-        ['Para caer exacto, multiplicar doce veces por 3/2 tendría que igualar a duplicar siete veces, y al juntar los doses se ve que no:',
+        ['Para caer exacto, multiplicar doce veces por 3/2 tendría que dar lo mismo que duplicar siete veces, y si pasas los doses a un lado, se ve que no:',
           { linea: [{ sup: ['(3/2)', '12'] }, ' ≠ ', { sup: ['2', '7'] }, '   ·   ', { sup: [bas(3), '12'] }, ' ≠ ', { sup: [bas(2), '19'] }] },
-          'En los dos últimos, uno tiene puros treses y el otro, puros doses; como la factorización en primos es una sola, ninguna potencia de 3 iguala a una de 2.'],
+          'En la segunda desigualdad, un lado tiene puros treses y el otro, puros doses; como la factorización en primos es una sola, esos dos números no pueden ser iguales.'],
         ['Por eso las doce quintas se pasan del do por un poco más del 1 %, una diferencia que el oído nota:',
           { linea: ['531 441 ÷ 524 288 ≈ 1,0136'] },
           'El piano reparte ese error entre todas: en la afinación de hoy, cada quinta queda un poco más corta que la perfecta, y así las doce notas cierran el círculo.'],
@@ -1600,6 +1610,7 @@
     // En el mundo (4k; pase del 29 nov): las 5040 familias de Platón (Las leyes, V, 737e–738b). 5040 = 2⁴ × 3² × 5 × 7
     // tiene 60 divisores; Platón cuenta 59 sin el propio 5040. La cuenta va con los «+ 1» a la vista, sin escribir la de
     // la Predice (720). La pregunta: el doble, 10 080, con 72 divisores (ni el 48 ni el 10 de la misión).
+    // Revisión del Escribidor Escribano (28 nov): «todas las de 1 a 10 grupos seguidas» pasa a «…, sin saltarse ninguna».
     mundo: {
       hecho: 'Platón eligió 5040 familias por sus muchos divisores',
       parrafos: [
@@ -1607,7 +1618,7 @@
         ['Con la regla de esta idea se ve de dónde salen esas maneras, porque cada divisor elige cuántas veces entra cada primo:',
           { linea: ['5040 = ', { sup: [bas(2), '4'] }, ' × ', { sup: [bas(3), '2'] }, ' × ', bas(5), ' × ', bas(7)] },
           { linea: ['(4 + 1) × (2 + 1) × (1 + 1) × (1 + 1) = ', res('60 divisores')] },
-          'Platón cuenta 59 divisiones porque deja fuera al propio 5040, y entre ellas están todas las de 1 a 10 grupos seguidas.'],
+          'Platón cuenta 59 divisiones porque deja fuera al propio 5040, y entre ellas están todas las de 1 a 10 grupos, sin saltarse ninguna.'],
       ],
       pregunta: {
         texto: 'Si la ciudad tuviera el doble de familias, 10 080 = 2⁵ × 3² × 5 × 7, ¿cuántos divisores tendría ese número?',
@@ -1962,54 +1973,65 @@
       condicion: 'entran los primos distintos de N, sin exponentes. Con p primo, del 1 al p solo p no es PESI con p.',
       voz: 'Cada primo deja su parte.',
     },
-    // En el mundo (4k; pase del 29 nov): estrellas de un solo trazo. Con n puntos en un círculo, el salto k recorre todos
-    // cuando k y n son PESI: hay φ(n) saltos que sirven. φ(5) = 4 da la estrella de cinco puntas; φ(6) = 2 solo da el
-    // hexágono, y la estrella de seis puntas son dos triángulos. En la figura, el trazo que sale del primer punto va en
-    // turquesa y los puntos que deja sin tocar, con su triángulo, en naranja (lo que sobra). La pregunta: 9 puntos, φ = 6.
+    // En el mundo (4k; pase del 29 nov), cambiado en la revisión. Revisión del Escribidor Escribano (28 nov): la estrella
+    // de seis puntas que no sale de un trazo era un problema vestido de dibujo (criterio 9: no decía qué causa el concepto
+    // en el mundo). Se cambia por el mismo cálculo en un objeto real: el satén. En un satén parejo («regular») de n hilos,
+    // cada pasada amarra un hilo de cada n y la siguiente amarra el que está k lugares más allá; k sirve si es PESI con n
+    // (recorre todos los hilos antes de repetirse) y no es 1 ni n − 1 (esos dan la diagonal de una sarga, la tela del
+    // jean). Con 5 hilos sirven 2 y 3; con 4 y con 6 no sirve ninguno: no existe satén parejo de 4 ni de 6 hilos.
+    // Fuentes: Britannica, «Basic weaves» (un satén pide al menos cinco hilos, verificado en la web); el apunte «Satins»
+    // del archivo de tejidos de la Universidad de Arizona (contador sin divisor común con n, que no sea n − 1, y ningún
+    // satén verdadero de seis: visto en un extracto de búsqueda, sin abrir el PDF); Grünbaum y Shephard, «Satins and
+    // twills», 1980 (de memoria, por confirmar). Que con 4 tampoco salga es cuenta propia (φ(4) = 2: el 1 y el 3). En la figura, los amarres de cada hilo en turquesa y los hilos que quedan sin amarrar
+    // con salto 2 en seis hilos, en naranja (lo que sobra). La pregunta: 8 hilos, φ(8) = 4, sirven 3 y 5.
     mundo: {
-      hecho: 'La estrella de seis puntas no sale de un trazo',
+      hecho: 'Con seis hilos no sale un satén parejo',
       parrafos: [
-        'Una manera de dibujar una estrella es marcar puntos iguales alrededor de un círculo y unirlos saltando siempre la misma cantidad. Con cinco puntos y saltos de dos en dos, el lápiz pasa por todos y vuelve al inicio, y la estrella sale entera sin levantarlo; con seis puntos, en cambio, ningún salto la dibuja de un solo trazo.',
-        ['El trazo toca todos los puntos cuando el salto no comparte ningún primo con la cantidad de puntos, y la función de Euler cuenta esos saltos:',
+        'El satén brilla porque sus hilos largos pasan por encima de varios hilos cruzados y se amarran pocas veces. En un satén de cinco hilos, cada pasada amarra uno de cada cinco, y la siguiente amarra el que está dos lugares más allá, de modo que en cinco pasadas cada hilo queda amarrado una vez.',
+        ['Un salto sirve si no comparte ningún primo con la cantidad de hilos, porque así pasa por todos antes de repetirse, y la función de Euler cuenta esos saltos:',
           { linea: [res('φ(5)'), ' = 5 × (1 − 1/', bas(5), ') = ', res(4)] },
           { linea: [res('φ(6)'), ' = 6 × (1 − 1/', bas(2), ') × (1 − 1/', bas(3), ') = ', res(2)] },
-          'Con seis puntos solo sirven los saltos de 1 y de 5, que dibujan el hexágono, y por eso la estrella de seis puntas son dos triángulos cruzados.'],
+          'Con seis hilos solo sirven los saltos de 1 y de 5; el de 2, por ejemplo, amarra tres hilos y deja otros tres sueltos.'],
+        'Tampoco sirven el salto de 1 ni el de un hilo menos que el total, porque ponen los amarres pegados en diagonal, como en la tela del jean. Con cinco hilos quedan los saltos de 2 y de 3, y con seis no queda ninguno: por eso no existe un satén parejo de seis hilos.',
       ],
       figura: {
         svg: (() => {
-          const pt = (cx, n, i) => {
-            const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
-            return [Math.round((cx + 62 * Math.cos(a)) * 10) / 10, Math.round((92 + 62 * Math.sin(a)) * 10) / 10];
+          // Cuadrícula de n hilos por n pasadas: la pasada f amarra el hilo (k × f) mod n.
+          const tela = (x0, n, k, lado) => {
+            const amarra = new Set(Array.from({ length: n }, (_, f) => (k * f) % n));
+            let out = '';
+            for (let c = 0; c < n; c++) {
+              if (!amarra.has(c)) out += `<rect x="${x0 + c * lado}" y="20" width="${lado}" height="${n * lado}" style="fill:var(--c-o)" opacity="0.28"/>`;
+            }
+            for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) {
+              const am = (k * f) % n === c;
+              out += `<rect x="${x0 + c * lado + 2}" y="${20 + f * lado + 2}" width="${lado - 4}" height="${lado - 4}" rx="3" ${am ? 'style="fill:var(--c-i)"' : 'fill="none" style="stroke:var(--line)" stroke-width="1.5"'}/>`;
+            }
+            return out;
           };
-          const camino = (cx, n, orden, color) => `<polygon points="${orden.map(i => pt(cx, n, i).join(',')).join(' ')}" fill="none" style="stroke:var(${color})" stroke-width="4" stroke-linejoin="round"/>`;
-          const puntos = (cx, n, fuera) => Array.from({ length: n }, (_, i) => {
-            const [x, y] = pt(cx, n, i);
-            return `<circle cx="${x}" cy="${y}" r="7" style="fill:${fuera.includes(i) ? 'var(--c-o)' : 'var(--c-i)'}"/>`;
-          }).join('');
           return `<svg viewBox="0 0 400 210" width="400" height="210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <line x1="200" y1="14" x2="200" y2="196" style="stroke:var(--line)" stroke-width="2"/>
-            ${camino(100, 5, [0, 2, 4, 1, 3], '--c-i')}${puntos(100, 5, [])}
-            ${camino(300, 6, [1, 3, 5], '--c-o')}${camino(300, 6, [0, 2, 4], '--c-i')}${puntos(300, 6, [1, 3, 5])}
-            <text x="100" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">5 puntos, salto de 2</text>
-            <text x="300" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">6 puntos, salto de 2</text>
+            ${tela(30, 5, 2, 28)}${tela(228, 6, 2, 24)}
+            <text x="100" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">5 hilos, salto de 2</text>
+            <text x="300" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">6 hilos, salto de 2</text>
           </svg>`;
         })(),
-        alt: 'A la izquierda, cinco puntos unidos de dos en dos: un solo trazo dibuja la estrella. A la derecha, seis puntos: el salto de dos cierra un triángulo y deja tres puntos sin tocar, que forman otro triángulo.',
+        alt: 'Dos cuadrículas de tela. A la izquierda, cinco hilos y cinco pasadas: con salto de dos, cada hilo queda amarrado una vez. A la derecha, seis hilos: con salto de dos solo se amarran tres hilos y los otros tres quedan sueltos.',
       },
       pregunta: {
-        texto: 'Con 9 puntos alrededor de un círculo, ¿cuántos saltos del 1 al 8 pasan por todos los puntos sin levantar el lápiz?',
+        texto: 'Con 8 hilos, ¿qué saltos sirven para tejer un satén parejo?',
         opciones: [
-          { id: 'c', texto: '6 saltos', correcta: true },
-          { id: 'impar', texto: '8 saltos, todos, porque 9 es impar', error: 'AT-EULER-IMPAR',
-            siFuera: 'Es cierto que con 9 puntos no falla el salto de 2, como fallaba con 6. Pero el salto de 3 se cierra en un triángulo después de tocar 3 puntos, y lo mismo pasa con el de 6.' },
-          { id: 'primos', texto: '4 saltos, los primos 2, 3, 5 y 7', error: 'AT-EULER-PRIMOS',
-            siFuera: 'Es cierto que 2, 5 y 7 sirven. Pero el salto no tiene que ser primo, solo no compartir primos con 9: el 1, el 4 y el 8 también sirven, y el 3 no.' },
-          { id: 'copia', texto: '2 saltos, como con 6 puntos', error: 'AT-EULER-COPIA',
-            siFuera: 'Es cierto que 9, como 6, tiene al 3 de divisor. Pero 9 no tiene al 2, así que solo se quitan los múltiplos de 3, que son un tercio de los saltos.' },
+          { id: 'c', texto: 'Los saltos de 3 y de 5', correcta: true },
+          { id: 'primos', texto: 'Los de 2, 3, 5 y 7, que son primos', error: 'AT-EULER-PRIMOS',
+            siFuera: 'Es cierto que 3 y 5 sirven. Pero el salto no tiene que ser primo: el 2 comparte el primo 2 con 8 y deja hilos sueltos, y el 7, un hilo menos que el total, da la diagonal.' },
+          { id: 'copia', texto: 'Ninguno, porque 8 es par, como 6', error: 'AT-EULER-COPIA',
+            siFuera: 'Es cierto que 8, como 6, tiene al 2 de divisor. Pero 6 también tiene al 3, que le quita el salto de 3; con 8 solo fallan los saltos pares, y entre los impares quedan 3 y 5.' },
+          { id: 'todos', texto: 'Todos los saltos del 2 al 6', error: 'AT-EULER-SIN-PESI',
+            siFuera: 'Es cierto que el 1 y el 7 se descartan por la diagonal. Pero los saltos de 2, 4 y 6 comparten el primo 2 con 8, así que repiten los amarres y dejan hilos sueltos.' },
         ],
-        porque: 'El único primo de 9 es el 3, que quita un tercio y deja seis de los nueve. Solo fallan los saltos de 3 y de 6, que se cierran en un triángulo antes de tocar todos los puntos.',
+        porque: 'El único primo de 8 es el 2, así que sirven los saltos impares: φ(8) = 4, que son 1, 3, 5 y 7. Sin el 1 y el 7, que dan la diagonal, quedan 3 y 5.',
       },
-      fuente: 'Polígonos estrellados {n/k}: el trazo es uno solo si n y k son PESI; el hexagrama {6/2} son dos triángulos (MathWorld, Star Polygon).',
+      fuente: 'Satén de 5 hilos o más (Britannica, «Basic weaves»); saltos PESI con n, sin 1 ni n − 1 (U. de Arizona, archivo de tejidos).',
     },
     // Así se resuelve: φ de un número con dos primos, que hay que factorizar. «Ahora tú» pide otra cosa: φ con la forma
     // canónica dada, con tres primos o una potencia, las fracciones irreductibles y las mayores que 1/2.
@@ -2368,13 +2390,19 @@
     // norma FIPS 186-5 para los primos de las claves RSA (de unas 309 cifras en las de 2048 bits). 341 = 11 × 31 engaña
     // a la base 2 (2³⁴⁰ deja 1) y no a la 3 (deja 56), comprobado con cálculo. Restos en naranja (sobra). Ni el 101 ni el
     // 100 de la Predice.
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 2 cerraba con «Si el resto sale distinto de 1, el número es
+    // compuesto con seguridad, aunque nadie conozca todavía ninguno de sus divisores», que es la opción correcta de la
+    // pregunta; ahora cierra con lo que pasa si el resto sale 1 (queda como candidato), y lo otro lo deduce el alumno.
+    // «Su raíz cuadrada todavía tiene unas 150» pasa a «más de 150» (un primo de 309 cifras tiene raíz de 155). El RSA
+    // comparte tema con las claves de impresoras de álgebra (productos notables), pero el hecho es otro: allí se rompe
+    // una clave, aquí se fabrican sus primos. Se deja sin nombrar RSA en el texto.
     mundo: {
       hecho: 'Así se reconoce un primo de 300 cifras',
       parrafos: [
-        'Para crear ciertas claves de seguridad, una computadora necesita números primos de unas 300 cifras, y con ellos la criba no sirve, porque su raíz cuadrada todavía tiene unas 150. En lugar de buscar divisores, el programa elige un número impar al azar y le aplica una prueba que sale del teorema de Fermat.',
+        'Para crear ciertas claves de seguridad, una computadora necesita números primos de unas 300 cifras, y con ellos la criba no sirve, porque su raíz cuadrada todavía tiene más de 150. En lugar de buscar divisores, el programa elige un número impar al azar y le aplica una prueba que sale del teorema de Fermat.',
         ['La prueba calcula el resto de una potencia, algo que una computadora hace en un instante aunque el exponente sea enorme. Si N fuera un primo impar, no dividiría a 2, y Fermat obliga a que quede 1:',
           { linea: ['N primo impar:   ', { sup: ['2', 'N − 1'] }, ' deja resto ', sob(1), ' entre N'] },
-          'Si el resto sale distinto de 1, el número es compuesto con seguridad, aunque nadie conozca todavía ninguno de sus divisores.'],
+          'Si el resto sale 1, el número pasa la prueba y queda como candidato a primo.'],
         ['La prueba tiene una trampa, porque algunos compuestos también dejan resto 1, como 341, que es 11 por 31:',
           { linea: [{ sup: ['2', '340'] }, ' deja resto ', sob(1), ' entre 341   ·   ', { sup: ['3', '340'] }, ' deja resto ', sob(56)] },
           'Por eso los programas repiten la prueba con varias bases, en una versión reforzada que se llama prueba de Miller y Rabin.'],
