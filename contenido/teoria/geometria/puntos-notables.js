@@ -516,13 +516,15 @@
   // código (regla 1) y los datos van con su fuente. Ninguno trae la respuesta de una Predice ni de una misión (8 cm de A;
   // fuera, al otro lado de BC; 3 m; fuera, más allá de B; 4 circunferencias; los tres centros de la recta de Euler).
   // Hechos (lista común del pase): vela y centro de esfuerzo; punto Nemo; rótulo de mapas (polylabel); puntos de fuga y
-  // fotos recortadas; sextante y error fijo; ventilador de tres aspas.
+  // fotos recortadas; sextante y error fijo; el problema de Euler de 1765 (antes, el ventilador de tres aspas).
   const fx = (n, d = 2) => Kit.formatear(n, d);
   const heron = (a, b, c) => { const s = (a + b + c) / 2; return { s, S: Math.sqrt(s * (s - a) * (s - b) * (s - c)) }; };
 
   // Idea 1: la vela. Vela de 7,2 m de alto: G a un tercio de la altura sobre la botavara.
   const VELA = { alto: 7.2, base: 3.6 };
   VELA.g = VELA.alto / 3;
+  // Mesa de Gerson (29 nov): se quitó el párrafo 3 (el balance del velero que gira hacia el viento), porque roza
+  // física. La pregunta y el porqué no dependían de él; la fuente ya no nombra el balance.
   const MUNDO_BAR = {
     hecho: 'El viento empuja la vela en su baricentro',
     parrafos: [
@@ -531,7 +533,6 @@
       [`G deja dos partes de la mediana hacia la punta y una hacia la botavara, así que en una vela de ${fx(VELA.alto)} m de alto el centro de esfuerzo queda a esta altura:`,
         { linea: [`${fx(VELA.alto)} m ÷ 3 = `, dI(`${fx(VELA.g)} m`), '   sobre la botavara'] },
         'A esa altura actúa todo el empuje, y por eso una vela más alta inclina más el velero con el mismo viento.'],
-      'El diseñador cuida también dónde cae ese punto a lo largo del casco: si queda muy atrás de la quilla, el velero tiende a girar hacia el viento y el timonel tiene que forzar el timón todo el tiempo.',
     ],
     figura: figO(nt({
       pts: { A: [0, VELA.alto], B: [0, 0], C: [VELA.base, 0], M: [VELA.base / 2, 0], N: [0, VELA.alto / 2], G: [VELA.base / 3, VELA.g], '~h': [0, VELA.g] },
@@ -555,7 +556,7 @@
       ],
       porque: 'G parte la mediana que baja de la punta en 2 : 1, así que siempre queda a un tercio de la altura sobre la botavara. Con la botavara más larga, G se corre hacia atrás, pero no sube ni baja.',
     },
-    fuente: 'Centro de esfuerzo de la vela por medianas y balance del velero: Duckworks Magazine, «Balance»; diy-wood-boat.com, «Sail balance».',
+    fuente: 'Centro de esfuerzo de la vela por el cruce de sus medianas: Duckworks Magazine, «Balance»; diy-wood-boat.com, «Sail balance».',
   };
 
   // Idea 2: el punto Nemo, a 2688 km de tres tierras (NOAA). Pregunta: m∠BOC = 2 · 50°.
@@ -723,50 +724,56 @@
     fuente: 'Bowditch, American Practical Navigator, cap. 3 (error constante y estrellas repartidas); onboardintelligence.com, Celestial Navigation.',
   };
 
-  // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se conserva el hecho, pero se corrige lo que no
-  // se sostenía. El punto de equilibrio de tres aspas iguales no es el baricentro de las puntas, sino un punto de la recta
-  // OG (el centro de masa de cada aspa está a un mismo radio), que cae en O solo si G cae en O; el texto ya lo dice así.
-  // «Un aspa se tuerce y queda corrida 15°» no pasa en un ventilador de techo (los soportes vienen fijos a 120°): ahora es
-  // un supuesto («si un soporte quedara corrido»). La patente US 11 512 709 no se pudo verificar y sale de la fuente; el
-  // error de posición angular de cada pala sí es una entrada documentada de DNV Bladed («Hub imbalances»).
-  // Idea 6: el ventilador de tres aspas. Figura: un aspa corrida 15° (90°, 225° y 330°). Pregunta: 100°, 130° y 130°.
-  const fanPts = (() => {
-    const O = [0, 0], r = 4, P = U.polar(O, r, 90), Q = U.polar(O, r, 225), S = U.polar(O, r, 330);
-    const G = [(P[0] + Q[0] + S[0]) / 3, (P[1] + Q[1] + S[1]) / 3], u = [G[0] - O[0], G[1] - O[1]], n = Math.hypot(u[0], u[1]);
-    return { A: P, B: Q, C: S, O, G, '~e1': [O[0] - u[0] / n * 3, O[1] - u[1] / n * 3], '~e2': [O[0] + u[0] / n * 4.2, O[1] + u[1] / n * 4.2] };
+  // Mesa de Gerson (29 nov): fuera el ventilador de tres aspas. La recta de Euler no tiene un uso real documentado
+  // (una búsqueda del 29 nov solo halló afirmaciones sin respaldo), así que el hecho se dice con cautela: es el problema
+  // de geometría donde apareció la regla. Datos verificados en la web el 29 nov: L. Euler, «Solutio facilis problematum
+  // quorundam geometricorum difficillimorum», Novi Commentarii Academiae Scientiarum Petropolitanae 11 (tomo de 1765,
+  // impreso en 1767), pp. 103-123, E325: rehacer un triángulo a partir de su ortocentro, baricentro, incentro y
+  // circuncentro; ahí sale que O, G y H están alineados. J. Stern, «Euler's triangle determination problem», Forum
+  // Geometricorum 7 (2007), pp. 1-9, y P. Yiu, Journal for Geometry and Graphics 12 (2008): el problema se plantea con O,
+  // H e I. Pregunta: OH = 7,5 cm (no entero, para no repetir los OH = 3k de «Así se resuelve»): OG = 2,5 y GH = 5.
+  // Figura: un triángulo escaleno propio, en línea discontinua (el triángulo borrado), con O, G y H calculados.
+  const eulPts = (() => {
+    const A = [-2, 5], B = [-4, 0], C = [5, 0];
+    const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+    const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), q = P => P[0] ** 2 + P[1] ** 2;
+    const O = [(q(A) * (B[1] - C[1]) + q(B) * (C[1] - A[1]) + q(C) * (A[1] - B[1])) / d,
+      (q(A) * (C[0] - B[0]) + q(B) * (A[0] - C[0]) + q(C) * (B[0] - A[0])) / d];
+    const H = [3 * G[0] - 2 * O[0], 3 * G[1] - 2 * O[1]];   // GH = 2 · OG, con G entre O y H
+    return { A, B, C, O, G, H };
   })();
+  const EULD = { OH: 7.5 };
+  EULD.OG = EULD.OH / 3; EULD.GH = 2 * EULD.OG; EULD.N = EULD.OH / 2;
   const MUNDO_EUL = {
-    hecho: 'Tres aspas fuera de los 120° sacuden el ventilador',
+    hecho: 'Euler mostró cómo rehacer un triángulo desde sus centros',
     parrafos: [
-      'Las aspas de un ventilador de techo miden lo mismo, así que sus puntas quedan en una circunferencia centrada en el motor, y el centro de giro es el circuncentro O del triángulo que forman las puntas. ' +
-        'Como las aspas pesan igual, su punto de equilibrio cae en O solo si el baricentro G de ese triángulo también cae ahí.',
-      'La regla dice cuándo pasa: O y G son un mismo punto solo en el triángulo equilátero, con las aspas a 120°, y por eso el motor trae sus tres soportes repartidos así. ' +
-        'Si un soporte quedara corrido 15°, G se separaría de O sobre la recta de Euler y el ventilador se bambolearía en cada vuelta.',
+      'En un trabajo de 1765, Leonhard Euler resolvió cómo reconstruir un triángulo borrado si solo quedan marcados los puntos donde estaban su circuncentro O, su baricentro G, su ortocentro H y su incentro I. ' +
+        'Era un problema de pura geometría, no de ingeniería, y sus cuentas dejaron una regla que vale para cualquier triángulo.',
+      ['Es la regla de esta idea: G está en el segmento que une O con H, a un tercio del camino desde O, porque', { linea: [dO('GH'), ' = 2 · ', dI('OG')] },
+        'Por eso el problema que hoy lleva el nombre de Euler pide solo O, H e I: con O y H marcados, el baricentro G ya queda dicho y no aporta un dato nuevo.'],
     ],
     figura: figO(nt({
-      pts: fanPts,
-      segs: [['O', 'A', { grosor: 'variable' }], ['O', 'B', { grosor: 'variable' }], ['O', 'C', { grosor: 'variable' }],
-        ['A', 'B', { grosor: 'fino', discontinua: true }], ['B', 'C', { grosor: 'fino', discontinua: true }], ['C', 'A', { grosor: 'fino', discontinua: true }],
-        ['~e1', '~e2', { grosor: 'fino', discontinua: true }], ['O', 'G', { color: 'i', grosor: 'variable' }]],
-      circs: [{ centro: 'O', r: 4, grosor: 'fino' }],
-      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 330 }, O: { lado: 135 }, G: { lado: 300 } },
-      fijas: ['A', 'B', 'C', 'O', 'G'], alto: 280, vista: { x: [-5.4, 5.4], y: [-5, 5.2] },
-      alt: 'Las tres aspas de un ventilador, si un aspa quedara corrida 15°. El centro de giro O y el baricentro G de las puntas quedan separados sobre la recta de Euler, en línea discontinua.',
+      pts: eulPts,
+      segs: [['A', 'B', { grosor: 'fino', discontinua: true }], ['B', 'C', { grosor: 'fino', discontinua: true }], ['C', 'A', { grosor: 'fino', discontinua: true }],
+        ['O', 'G', { color: 'i', grosor: 'variable' }], ['G', 'H', { color: 'o', grosor: 'variable' }]],
+      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, O: { lado: 315 }, G: { lado: 45 }, H: { lado: 180 } },
+      fijas: ['A', 'B', 'C', 'O', 'G', 'H'], alto: 250,
+      alt: 'Un triángulo borrado, en línea discontinua, del que quedan su circuncentro O, su baricentro G y su ortocentro H en una misma recta; el tramo GH es el doble del tramo OG.',
     })),
     pregunta: {
-      texto: 'Otro ventilador tiene sus tres aspas separadas por ángulos de 100°, 130° y 130°. ¿Gira sin sacudirse?',
+      texto: `De un triángulo borrado quedan marcados O y H, a ${fx(EULD.OH, 1)} cm uno del otro. ¿Dónde estaba su baricentro G?`,
       opciones: [
-        { id: 'c', texto: 'No: G queda en el eje de simetría, pero separado de O', correcta: true },
-        { id: 'simetrico', texto: 'Sí, porque dos ángulos iguales lo hacen simétrico', error: 'GE-EU-isosceles',
-          siFuera: 'Es cierto que con dos ángulos iguales las puntas forman un isósceles, y sus centros quedan en su eje de simetría. Pero estar en una misma recta no es estar juntos: O y G solo coinciden en el equilátero.' },
-        { id: 'largo', texto: 'Sí, porque las tres aspas miden lo mismo', error: 'GE-EU-largo',
-          siFuera: 'Que las aspas midan lo mismo pone a O en el centro de giro. Pero sin sacudirse gira solo si G también está ahí, y eso depende de los ángulos entre las aspas.' },
-        { id: 'medir', texto: 'No se sabe sin el largo de las aspas', error: 'GE-EU-medir',
-          siFuera: 'El largo cambia el tamaño del triángulo de las puntas, no su forma. Con 100°, 130° y 130°, ese triángulo no es equilátero, sea cual sea el largo.' },
+        { id: 'c', texto: `En OH, a ${fx(EULD.OG, 1)} cm de O y ${fx(EULD.GH, 0)} cm de H`, correcta: true },
+        { id: 'medio', texto: `En el punto medio de OH, a ${fx(EULD.N, 2)} cm de cada uno`, error: 'GE-EU-medio',
+          siFuera: 'Es cierto que en el punto medio de OH hay un centro, pero es el de la circunferencia de nueve puntos. G queda más cerca de O, porque GH es el doble de OG.' },
+        { id: 'invierte', texto: `En OH, a ${fx(EULD.OG, 1)} cm de H y ${fx(EULD.GH, 0)} cm de O`, error: 'GE-EU-invierte',
+          siFuera: 'Es cierto que G parte OH en un tercio y dos tercios. Pero el tramo doble es GH, así que el tercio corto queda del lado de O.' },
+        { id: 'incentro', texto: 'No se sabe sin el incentro I', error: 'GE-EU-incentro',
+          siFuera: 'Es cierto que Euler usó también el incentro para rehacer el triángulo. Pero G no depende de I: está en la recta de O y H, con GH = 2 · OG.' },
       ],
-      porque: 'Con 100°, 130° y 130°, las puntas forman un triángulo isósceles: O y G quedan en su eje de simetría, que es la recta de Euler, pero separados. Solo con las tres aspas a 120° coinciden.',
+      porque: `G está entre O y H con GH = 2 · OG, así que OH mide tres veces OG: OG = ${fx(EULD.OH, 1)} ÷ 3 = ${fx(EULD.OG, 1)} cm y GH = ${fx(EULD.GH, 0)} cm.`,
     },
-    fuente: 'Desbalance por error en la posición angular de una pala: DNV, Bladed, «Hub imbalances». Rotor balanceado: ISO 21940-11.',
+    fuente: 'Euler, Novi Commentarii Acad. Sci. Petropolitanae 11 (1765), E325; J. Stern, Forum Geometricorum 7 (2007): el problema con O, H e I.',
   };
 
   const ideaBaricentro = {
