@@ -235,6 +235,49 @@
       condicion: 'cada figura se arma desde la anterior agregando siempre lo mismo; de la figura 1 a la n hay n − 1 pasos.',
       voz: 'La figura lejana sale de la construcción, no de dibujarla.',
     },
+    // En el mundo (docs/teoria.md, 4k): las celdas del panal comparten paredes, y eso ahorra cera, que a la colmena le
+    // cuesta unos 8 kg de miel por kilo (Bees for Development Journal 120; Te Ara; el valor exacto varía entre 6,7 y
+    // 8,8 kg según el ensayo de 1946, por eso «unos»). Es la regla de la idea: la primera trae 6 y cada nueva, 5. No usa
+    // fósforos ni la fila de 20 (Predice); la pregunta es otra fila (15 celdas). Figura: 4 celdas, la primera en naranja y
+    // las paredes nuevas en turquesa, como en el juego.
+    mundo: (() => {
+      const r = 30, w = Math.round(r * Math.sqrt(3)), y0 = 70, x0 = 72;
+      const seg = (a, b, c) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(${c})" stroke-width="4" stroke-linecap="round"/>`;
+      let s = '';
+      for (let i = 0; i < 4; i++) {
+        const cx = x0 + i * w, h = Math.round(w / 2), q = Math.round(r / 2);
+        const P = [[cx, y0 - r], [cx + h, y0 - q], [cx + h, y0 + q], [cx, y0 + r], [cx - h, y0 + q], [cx - h, y0 - q]];
+        const col = i === 0 ? '--c-o' : '--c-i';
+        for (let k = 0; k < 6; k++) if (i === 0 || k !== 4) s += seg(P[k], P[(k + 1) % 6], col);
+        s += `<text x="${cx}" y="${y0 + r + 30}" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(${col})">${i === 0 ? '6' : '+ 5'}</text>`;
+      }
+      const svg = `<svg viewBox="0 0 300 150" width="300" height="150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}
+    <text x="150" y="146" text-anchor="middle" font-size="14" style="fill:var(--muted)">La pared de la izquierda ya estaba</text></svg>`;
+      return {
+        hecho: 'Las abejas ahorran cera porque sus celdas comparten paredes',
+        parrafos: [
+          'Las abejas guardan la miel y crían a sus larvas en celdas de cera de seis paredes, y esa cera les cuesta cara: para fabricar 1 kg de cera, la colmena gasta unos 8 kg de miel. Por eso no construyen celdas sueltas, sino que pegan cada celda nueva a las que ya están hechas.',
+          ['En una fila del panal, la primera celda tiene 6 paredes y cada celda nueva comparte una con la anterior, así que trae solo 5, y una fila de 10 celdas tiene:',
+            { linea: [O('6'), ' + ', I('5'), ' × 9 = 51 paredes'] },
+            'Diez celdas sueltas necesitarían 60 paredes, y en el panal de verdad el ahorro es todavía mayor, porque cada celda también se apoya en la fila de abajo.'],
+        ],
+        figura: { svg, alt: 'Una fila de cuatro celdas de panal: la primera con sus 6 paredes en naranja y cada celda siguiente con 5 paredes nuevas en turquesa, porque la de la izquierda ya estaba.' },
+        pregunta: {
+          texto: 'Una fila del panal tiene 15 celdas. ¿Cuántas paredes de cera tiene la fila?',
+          opciones: [
+            { id: 'c', texto: '76 paredes', correcta: true },
+            { id: 'seis', texto: '90 paredes', error: 'RMP1',
+              siFuera: 'Es cierto que cada celda tiene 6 paredes, pero dos celdas vecinas comparten una, y esa pared común se cuenta una sola vez.' },
+            { id: 'cinco', texto: '75 paredes', error: 'RMP160',
+              siFuera: 'Es cierto que cada celda nueva trae 5 paredes. Pero la primera no comparte ninguna y trae 6, así que falta una pared.' },
+            { id: 'prop', texto: '78 paredes', error: 'RM2',
+              siFuera: 'Bien que 15 celdas son tres filas de 5, y una fila de 5 tiene 26 paredes. Pero al pegar las tres filas comparten dos paredes, que 3 × 26 cuenta de más.' },
+          ],
+          porque: 'La primera celda trae 6 paredes y cada una de las otras 14 trae 5, porque comparte una con su vecina: 6 + 5 × 14 = 76.',
+        },
+        fuente: 'Cera y miel: Bees for Development Journal 120 (2016) y Te Ara, enciclopedia de Nueva Zelanda («Domestic hives»).',
+      };
+    })(),
     ejemplos: null,
     // Así se resuelve: casitas y columnas de dos pisos (directo e inverso). «Ahora tú» usa cuadrados y triángulos.
     resuelve: {
@@ -488,6 +531,33 @@
       ecuacion: [{ llave: ['un caso que falla'], nota: 'contraejemplo', color: 'c-i' }, ' la descarta'],
       condicion: 'muchos casos que cumplen no prueban la regla: uno más puede descartarla, nunca probarla. Si caben varias reglas, decide el enunciado.',
       voz: 'Muchos casos no prueban; uno solo puede descartar.',
+    },
+    // En el mundo: la regla de Titius y Bode (0,4 + 0,3 × 2^k UA) acertó con Mercurio a Saturno, con Urano (1781) y con
+    // Ceres (1801), y Neptuno (1846, 30,1 UA frente a 38,8) la descartó; nadie explicaba por qué valdría. Datos: U. de
+    // Oregon (ASTR 121, tabla de 38,8 y 30,11) y JRASC 95 (2001), p. 135. Bode la publicó en 1772 (Titius, 1766). Urano
+    // a 19,2 UA frente a 19,6; Ceres a 2,77 frente a 2,8. No usa velitas, primos ni listas de la idea (Predice, ejemplos).
+    mundo: {
+      hecho: 'Una regla acertó con ocho astros y falló con Neptuno',
+      parrafos: [
+        'En 1772, Johann Bode difundió una lista con la distancia de cada planeta al Sol, en unidades astronómicas (1 UA es la distancia de la Tierra al Sol). Acertaba con los seis planetas conocidos y dejaba un hueco a 2,8 UA; después, Urano apareció en 1781 a 19,2 UA, cerca de los 19,6 pedidos, y Ceres llenó el hueco.',
+        ['Muchos la tomaron por una ley de la naturaleza, aunque nadie sabía explicar por qué las órbitas tendrían que seguirla. En 1846 se descubrió Neptuno, y su distancia no cuadró:',
+          { linea: ['la lista pedía 38,8 UA   ·   se midió ', I('30,1 UA')] },
+          'Ese solo planeta bastó para descartarla, y la mayoría de los astrónomos la toma hoy por una coincidencia de números, no por una ley.'],
+      ],
+      pregunta: {
+        texto: 'Si Neptuno hubiera aparecido a 38,8 UA, como pedía la lista, ¿la regla habría quedado probada?',
+        opciones: [
+          { id: 'c', texto: 'No: un caso más que cumple no la prueba', correcta: true },
+          { id: 'nueve', texto: 'Sí: serían nueve casos seguidos que cumplen', error: 'RMP162',
+            siFuera: 'Es cierto que habría un caso más a favor. Pero muchos casos que cumplen no prueban una regla: el planeta siguiente todavía podría fallar, y nadie explicaba por qué las órbitas se arman así.' },
+          { id: 'anuncio', texto: 'Sí: ya había anunciado a Urano y a Ceres', error: 'RMP162',
+            siFuera: 'Es verdad que acertar antes de mirar impresiona más que acertar después. Pero Urano y Ceres siguen siendo casos que cumplen: dan confianza en la hipótesis, no la prueban.' },
+          { id: 'falsa', texto: 'No: ya había fallado con Urano', error: 'RMP165',
+            siFuera: 'Urano quedó a 19,2 UA y la lista pedía 19,6, tan cerca como los demás planetas, así que cumplía. Lo que faltaba para probar la regla era explicar por qué vale.' },
+        ],
+        porque: 'Un caso que cumple solo suma confianza en la hipótesis. Para probar la regla había que explicar por qué las órbitas tendrían que seguirla, y eso nadie lo logró.',
+      },
+      fuente: 'Distancias de la regla y medidas: Universidad de Oregon (ASTR 121) y J. R. Astron. Soc. Canada 95 (2001), p. 135.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 el primer n que falla en 2 × n + 1 o en 2 × n × n + 11 · 1 dos reglas para 2, 5, 11.
@@ -773,6 +843,34 @@
       condicion: 'la cuenta sale de las filas y columnas de la figura. Un caso más solo la comprueba: si falla, se descarta.',
       voz: 'Primero escribe los casos; después, la regla.',
     },
+    // En el mundo: los puntos de experiencia de Minecraft. Cada nivel cuesta 2 × nivel + 7 (7, 9, 11…) hasta el 16, y
+    // el total para llegar al nivel n es n × (n + 6); para el 16, 352 (Minecraft Wiki, «Experience»; calculadoras que lo
+    // citan). Es la regla de la idea: el paso cambia y cada total se escribe con su lugar. No usa chapitas ni la figura 10
+    // (Predice: 110, que la pregunta evita); la pregunta pide el nivel 12.
+    mundo: {
+      hecho: 'En Minecraft, cada nivel cuesta más puntos que el anterior',
+      parrafos: [
+        'En Minecraft, los puntos de experiencia que juntas te suben de nivel, pero cada nivel pide más que el anterior: del 0 al 1 piden 7 puntos, del 1 al 2 piden 9, y así, dos más cada vez, hasta el nivel 16. Por eso los primeros niveles se suben rápido y los siguientes, cada vez más despacio.',
+        ['Como el paso cambia, sumar 7 + 9 + 11… nivel por nivel es largo. Si n es el nivel, cada total escrito con su lugar deja ver la cuenta:',
+          { linea: [O('1 × 7'), ' = 7   ·   ', O('2 × 8'), ' = 16   ·   ', O('3 × 9'), ' = 27'] },
+          { linea: ['nivel ', N, ':   ', N, ' × (', N, ' + 6)'] },
+          'Con n = 16 salen 16 × 22 = 352 puntos, el total que da la wiki del juego para llegar a ese nivel.'],
+      ],
+      pregunta: {
+        texto: 'Desde el nivel 0, ¿cuántos puntos de experiencia hacen falta para llegar al nivel 12?',
+        opciones: [
+          { id: 'c', texto: '216 puntos', correcta: true },
+          { id: 'lineal', texto: '84 puntos', error: 'RMP86',
+            siFuera: 'Es cierto que el primer nivel cuesta 7 puntos, pero los siguientes cuestan 9, 11, 13…: no se suma siempre lo mismo.' },
+          { id: 'cuadrado', texto: '144 puntos', error: 'RMP166',
+            siFuera: 'Bien que uno de los factores es el nivel, 12. Pero el otro es seis más que el nivel, como en 1 × 7 y 2 × 8: es 12 × 18.' },
+          { id: 'ultimo', texto: '29 puntos', error: 'RMP160',
+            siFuera: 'Es verdad que pasar del 11 al 12 cuesta 29 puntos. Pero la pregunta pide el total desde el nivel 0, con todos los niveles de antes.' },
+        ],
+        porque: 'Cada total es el nivel por seis más que el nivel, como 3 × 9 = 27. Para el nivel 12, la cuenta es 12 × 18 = 216 puntos.',
+      },
+      fuente: 'Minecraft Wiki, «Experience»: 2 × nivel + 7 puntos por nivel hasta el 16 y 352 en total para llegar al 16.',
+    },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 la figura k de (n + 1) × (n + 1) o (n + 1) × (n + 2) · 1 qué figura tiene T con
     // n × (n + 2). «Ahora tú» usa n × (n + 1), n × (n + 2) en directo y los números triangulares.
@@ -1041,6 +1139,33 @@
       ecuacion: [{ llave: [N], nota: 'latas', color: 'c-o' }, ' × ', { llave: [N, ' × ', N], nota: 'su promedio', color: 'c-i' }, ' = ', { sup: [N, '3'] }],
       condicion: 'cada fila sigue la misma regla. En una fila par se promedian las dos del medio: (15 + 17) ÷ 2 = 16.',
       voz: 'Cada fila con su número; la de prueba, aparte.',
+    },
+    // En el mundo: el cuadro de distancias de los atlas de carreteras se imprime como triángulo, porque la distancia de A a
+    // B es la de B a A (Wikipedia, «Road map»: matriz simétrica, solo un triángulo). La fila de la ciudad n trae n − 1
+    // distancias; el total es filas × promedio, la regla de la idea. 24 departamentos (Lima incluido); Puno tiene 13
+    // provincias (INEI, DGE 2025). No usa latas, impares ni cubos (Predice: 1000). Las cuentas, recalculadas abajo.
+    mundo: {
+      hecho: 'Los cuadros de distancias de los mapas son triángulos',
+      parrafos: [
+        'Los atlas de carreteras traen un cuadro con la distancia entre cada par de ciudades. No se imprime como un cuadrado completo, porque de Puno a Juliaca hay lo mismo que de Juliaca a Puno: va solo la mitad, un triángulo con una fila por ciudad.',
+        ['En el triángulo, la fila de la ciudad número n trae n − 1 distancias, una por cada ciudad anterior. Para las 24 capitales de departamento del Perú, las 23 filas con números promedian 12 distancias:',
+          { linea: [O('23'), ' × ', I('12'), ' = 276 distancias'] },
+          'El cuadrado completo tendría 576 casillas, más del doble, porque repetiría cada distancia y pondría la de cada ciudad consigo misma.'],
+      ],
+      pregunta: {
+        texto: 'Un cuadro de distancias junta las 13 capitales de provincia de Puno. ¿Cuántas distancias trae el triángulo?',
+        opciones: [
+          { id: 'c', texto: '78 distancias', correcta: true },
+          { id: 'cuadrado', texto: '169 distancias', error: 'RMP166',
+            siFuera: 'Es cierto que 13 × 13 son 169 casillas, pero ese es el cuadrado completo: repite cada distancia y pone la de cada ciudad consigo misma.' },
+          { id: 'dos', texto: '156 distancias', error: 'RMP167',
+            siFuera: 'Es verdad que cada ciudad tiene 12 distancias a las demás. Pero así cada distancia se cuenta dos veces, una desde cada ciudad, y el triángulo la pone una sola vez.' },
+          { id: 'misma', texto: '91 distancias', error: 'RMP161',
+            siFuera: 'Bien que cada fila trae una distancia más que la anterior. Pero la fila de la ciudad número n trae n − 1, porque la distancia de una ciudad a sí misma no va.' },
+        ],
+        porque: 'Las filas de la ciudad 2 a la 13 traen de 1 a 12 distancias. Son 12 filas que promedian 6,5, y 12 × 6,5 = 78.',
+      },
+      fuente: 'Wikipedia, «Road map» (el cuadro de distancias es simétrico y se imprime un triángulo); provincias de Puno: INEI.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 el último número de la fila k del arreglo de 1, 2, 3… · 1 la suma de una fila lejana
@@ -1311,6 +1436,33 @@
       ecuacion: [{ llave: ['casos 1, 2, 3'], nota: 'se calculan', color: 'c-o' }, ' ⇒ patrón', '   ·   ', { llave: ['caso 4'], nota: 'lo comprueba', color: 'c-i' }],
       condicion: 'las cifras se repiten siempre igual. El caso de prueba no se usa para encontrar el patrón; si falla, lo descarta.',
       voz: 'Lo que la calculadora no muestra, lo dicen los casos chicos.',
+    },
+    // En el mundo: la disponibilidad «en nueves» de los servicios de internet (Wikipedia, «High availability», tabla:
+    // 99,9 % → 8,76 h, 99,999 % → 5,26 min al año; AWS Well-Architected, pilar de fiabilidad). Casos 1, 2 y 3 nueves y el
+    // porqué: cada nueve corre el 1 de lo que falta un lugar. 365 días = 525 600 minutos. Sin multiplicar nueves (Predice:
+    // 225, la suma de cifras); la pregunta es otro caso, seis nueves: 0,5256 min ≈ 32 s.
+    mundo: {
+      hecho: 'Cada nueve de más divide entre 10 el tiempo caído',
+      parrafos: [
+        'Las empresas que guardan datos en la nube, como las que sostienen las aplicaciones de tu celular, prometen que su servicio funcionará cierto porcentaje del año. Ese porcentaje se dice en nueves: 99,9 % son «tres nueves» y 99,999 %, «cinco nueves», y aunque la diferencia parece mínima, cambia mucho el tiempo que el servicio puede estar caído.',
+        ['Con 1, 2 y 3 nueves queda sin servicio el 10 %, el 1 % y el 0,1 % del año: cada nueve corre la cifra 1 un lugar a la derecha y divide entre 10 el tiempo caído:',
+          { linea: [O('90 %'), ' → 36,5 días   ·   ', O('99 %'), ' → 3,65 días   ·   ', O('99,9 %'), ' → 8,76 horas'] },
+          'Un año tiene 525 600 minutos, así que cinco nueves dejan solo 5,26 minutos sin servicio, la meta clásica de la telefonía.'],
+      ],
+      pregunta: {
+        texto: 'Un servicio promete seis nueves, 99,9999 %. ¿Cuánto tiempo puede estar caído en un año?',
+        opciones: [
+          { id: 'c', texto: 'Unos 32 segundos', correcta: true },
+          { id: 'cinco', texto: 'Unos 5 minutos', error: 'RMP169',
+            siFuera: 'Es cierto que cinco nueves permiten unos 5 minutos al año. Pero aquí hay un nueve más, y ese nueve divide otra vez entre 10 el tiempo caído.' },
+          { id: 'corre', texto: 'Unos 3 segundos', error: 'RMP161',
+            siFuera: 'Bien que cada nueve divide entre 10. Pero de cinco a seis nueves se divide una sola vez: 5,26 minutos pasan a 0,526 minutos, que son unos 32 segundos.' },
+          { id: 'cero', texto: 'Nada: 99,9999 % ya es todo el año', error: 'RMP170',
+            siFuera: 'Es verdad que 99,9999 % está muy cerca de 100 %, pero no llega: falta 0,0001 % del año, y eso es tiempo sin servicio.' },
+        ],
+        porque: 'Seis nueves dejan sin servicio el 0,0001 % del año, la décima parte de lo que dejan cinco. Si cinco permiten 5,26 minutos, seis permiten 0,526 minutos, unos 32 segundos.',
+      },
+      fuente: 'Wikipedia, «High availability» (tabla de los nueves); Amazon Web Services, Well-Architected, pilar de fiabilidad.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 la suma de cifras de 99…9 × 99…9 con 30 a 80 nueves · 1 la cifra del medio de
@@ -1600,6 +1752,33 @@
       ecuacion: ['lugar ÷ ', { llave: ['largo'], nota: 'del ciclo', color: 'c-i' }, ' ⇒ ', { llave: ['residuo'], nota: 'cuál toca', color: 'c-o' }],
       condicion: 'el ciclo empieza en el lugar 1; si antes hay términos que no se repiten, se descuentan primero.',
       voz: 'No cuentes todo: divide y mira lo que sobra.',
+    },
+    // En el mundo: la rotación del vóley (FIVB, Reglas Oficiales de Voleibol, regla 7.6: al recuperar el saque, el equipo
+    // rota un lugar en el sentido del reloj; la de la posición 2 pasa a la 1 y saca). El orden se repite cada 6. No usa
+    // pulseras ni el lugar 50 (Predice: verde). Se evita decir que todas sacan (la líbero cambia eso). Pregunta: empieza
+    // en la 5; tras 16 rotaciones, residuo 4: 4, 3, 2, 1 → posición 1. El error de contar al revés da la 3.
+    mundo: {
+      hecho: 'El orden del vóley se repite cada seis rotaciones',
+      parrafos: [
+        'En el vóley, cada equipo tiene seis jugadoras en posiciones numeradas del 1 al 6, y la de la posición 1 es la que saca. Según el reglamento de la FIVB, cada vez que el equipo recupera el saque, todas avanzan un lugar en el sentido del reloj: la de la posición 2 pasa a la 1 y saca.',
+        ['Una jugadora que empieza en la posición 3 pasa por la 2, la 1, la 6, la 5 y la 4, y vuelve a la 3 en la sexta rotación. Tras 20 rotaciones, basta dividir entre 6 y avanzar lo que dice el residuo:',
+          { linea: ['20 = ', I('6'), ' × 3 + ', O('2'), '   →   posición 1'] },
+          'Así, al elegir el orden inicial, el entrenador decide quién sacará en cada rotación.'],
+      ],
+      pregunta: {
+        texto: 'Una jugadora empieza el set en la posición 5. Después de 16 rotaciones, ¿en qué posición está?',
+        opciones: [
+          { id: 'c', texto: 'En la 1, la del saque', correcta: true },
+          { id: 'reves', texto: 'En la 3', error: 'RMP161',
+            siFuera: 'Bien que 16 deja residuo 4 y que cuentas cuatro lugares. Pero las jugadoras avanzan en el sentido del reloj, de la 2 a la 1: desde la 5 van a la 4, la 3, la 2 y la 1.' },
+          { id: 'vuelta', texto: 'En la 5, donde empezó', error: 'RMP171',
+            siFuera: 'Es cierto que vuelve a la 5 cada seis rotaciones. Pero 16 no es múltiplo de 6: después de 12 rotaciones le quedan 4 más.' },
+          { id: 'primera', texto: 'En la 4', error: 'RMP169',
+            siFuera: 'La 4 es donde queda después de la primera rotación. En la rotación 16, el residuo de dividir entre 6 es 4, y toca el cuarto lugar del ciclo.' },
+        ],
+        porque: 'Desde la 5, la jugadora recorre la 4, la 3, la 2, la 1, la 6 y la 5, un ciclo de seis. Como 16 = 6 × 2 + 4, toca el cuarto lugar: la posición 1.',
+      },
+      fuente: 'FIVB, Reglas Oficiales de Voleibol, regla 7.6 (orden de rotación).',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 una pulsera de 6 colores · 1 un número que empieza con una cifra y sigue con un
