@@ -335,6 +335,32 @@
       // Dibujo propio de la regla: las cuatro suposiciones del juego, lado a lado (lo que se compara se ve junto).
       dibujo: { pieza: VZ, datos: { habla: hablaKK(J1, FJ1, { tarjetas: false }), casos: tablaCasos(J1, FJ1, suposiciones(J1), { seguro: true }) }, estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): reCAPTCHA suponía que leías bien y lo comprobaba con la palabra que ya conocía
+    // (von Ahn y otros, Science 2008). No usa «Yo digo la verdad» (Predice) ni tarjetas de personas; la pregunta es otra
+    // situación: dos lectores pasan la revisión y no coinciden, y pasar la revisión no prueba que los dos leyeron bien.
+    mundo: {
+      hecho: 'Copiar dos palabras torcidas ayudó a leer libros antiguos',
+      parrafos: [
+        'Desde 2007, muchas páginas de internet te pedían copiar dos palabras torcidas antes de dejarte entrar, con un sistema llamado reCAPTCHA. La computadora ya conocía una de las dos, y la otra salía de libros y periódicos antiguos escaneados que los programas de lectura automática no habían logrado descifrar.',
+        ['Con la palabra conocida, el sistema revisaba tu respuesta como tú revisas una frase después de suponer una tarjeta:',
+          { linea: [O('lees bien'), ': la palabra conocida sale ', I('bien escrita')] },
+          'Si la escribías mal, esa suposición chocaba y tu lectura de la otra palabra se descartaba; si la escribías bien, tu lectura se guardaba. Así se transcribieron más de 440 millones de palabras hasta 2008.'],
+      ],
+      pregunta: {
+        texto: 'Dos personas escriben bien la palabra conocida, pero cada una lee distinto la palabra desconocida. ¿Qué se puede asegurar?',
+        opciones: [
+          { id: 'c', texto: 'Que una de las dos leyó mal esa palabra, o las dos', correcta: true },
+          { id: 'dos-bien', texto: 'Que las dos leyeron bien, porque pasaron la revisión', error: 'RMP49',
+            siFuera: 'Es cierto que las dos acertaron la palabra conocida, y por eso ninguna suposición chocó. Pero escribieron cosas distintas de la otra palabra, y dos lecturas distintas de una misma palabra no pueden estar bien a la vez.' },
+          { id: 'dos-mal', texto: 'Que las dos leyeron mal, porque no coinciden', error: 'RMP77',
+            siFuera: 'Puede pasar que las dos se equivoquen, pero no es seguro. Que no coincidan solo obliga a que falle una; la otra pudo leer bien.' },
+          { id: 'nada', texto: 'Nada: la revisión no dice nada de la otra palabra', error: 'RMP78',
+            siFuera: 'Es verdad que la revisión no asegura la otra palabra. Pero aquí sí se sabe algo: como las dos lecturas son distintas, no pueden estar bien las dos.' },
+        ],
+        porque: 'Pasar la revisión solo dice que la suposición de cada una no chocó con la palabra conocida. Como leyeron distinto la otra, no pueden tener razón las dos; por eso el sistema esperaba que varias personas coincidieran.',
+      },
+      fuente: 'Von Ahn y otros, «reCAPTCHA: Human-based character recognition via web security measures», Science 321 (2008).',
+    },
     ejemplos: null,   // se completa abajo (EJEMPLOS_SUP)
     // Así se resuelve: tres personas; se supone la tarjeta de una, se sigue la cadena que obligan las frases y se descarta
     // la rama que choca. Cada paso de la cadena sale de cadena() y el choque, de chocaEn: nada se escribe a mano.
@@ -715,6 +741,30 @@
       condicion: 'una frase y su contraria nunca valen lo mismo. Con «menos de 5», lo contrario es «5 o más».',
       voz: 'Antes de negar, piensa: ¿con qué caso se rompe la frase?',
     },
+    // En el mundo: la segunda vuelta del Perú (Constitución, art. 111) depende de «ninguno pasa de la mitad»; su contraria
+    // dice cuándo no hace falta. No usa notas ni «todos aprobaron» (Predice); la pregunta es el borde de «más de»: la mitad
+    // justa (RMP147).
+    mundo: {
+      hecho: 'Con la mitad justa de los votos, hay segunda vuelta',
+      parrafos: [
+        'El artículo 111 de la Constitución del Perú dice que gana la presidencia el candidato que obtiene más de la mitad de los votos, sin contar los votos en blanco ni los viciados. Si ninguno de los candidatos lo logra, se hace una segunda elección entre los dos más votados.',
+        ['Esa frase con «ninguno» decide si hay segunda vuelta, y su contraria dice cuándo no hace falta:',
+          { linea: ['contrario de «ninguno pasa de la mitad» = ', I('«al menos uno pasa de la mitad»')] },
+          'Basta que un solo candidato pase de la mitad para que la elección se defina en la primera vuelta.'],
+      ],
+      pregunta: {
+        texto: 'En una elección, el candidato más votado obtiene la mitad justa de los votos válidos. ¿Hay segunda vuelta?',
+        opciones: [
+          { id: 'c', texto: 'Sí: la mitad justa no es más de la mitad', correcta: true },
+          { id: 'mayoria', texto: 'No: con la mitad ya tiene la mayoría', error: 'RMP147',
+            siFuera: 'Es cierto que ningún otro candidato lo supera. Pero la Constitución pide más de la mitad, y lo contrario de «más de la mitad» es «la mitad o menos»: la mitad justa queda de ese lado.' },
+          { id: 'blancos', texto: 'Depende de cuántos votaron en blanco', error: 'RMP63',
+            siFuera: 'Los votos en blanco cambian cuántos votos válidos hay, pero la pregunta ya habla de los válidos. Con la mitad justa de ellos, el candidato no pasa de la mitad.' },
+        ],
+        porque: 'Para ganar en la primera vuelta hay que pasar de la mitad. Con la mitad justa, ningún candidato pasa de la mitad, así que se cumple la condición de la segunda vuelta.',
+      },
+      fuente: 'Constitución Política del Perú (1993), artículo 111; Ley Orgánica de Elecciones 26859, artículo 18.',
+    },
     ejemplos: null,   // se completa abajo (EJEMPLOS_NEG)
     // Así se resuelve y «Ahora tú»: un mentiroso dice una frase con «todos», «ninguno», «más de» o «menos de»; se escribe
     // su contraria. El nivel examen de «Ahora tú»: tres frases de un mentiroso sobre su edad, que juntas la fijan.
@@ -1055,6 +1105,28 @@
       condicion: 'una es la negación de la otra. «Fue Ana» y «Fue Beto» no se contradicen: pueden fallar juntas.',
       voz: 'Antes de suponer, busca el par que se contradice.',
     },
+    // En el mundo: la clave dicotómica (Lamarck, Flore françoise, 1778) funciona porque cada paso trae dos frases que se
+    // contradicen. No usa culpables ni el queque (Predice); la pregunta junta esta idea con la 2: «más de 5 cm» y «menos
+    // de 5 cm» no se contradicen, porque fallan juntas con 5 cm justos.
+    mundo: {
+      hecho: 'Las claves de plantas preguntan siempre con dos frases opuestas',
+      parrafos: [
+        'Para saber qué planta tienes en la mano, los botánicos usan una clave dicotómica, una lista de pasos que en cada uno ofrece dos frases opuestas, como «hojas simples» y «hojas compuestas». Lamarck la usó en 1778 en su Flora francesa para que cualquiera pudiera reconocer plantas, y hoy la traen las guías de árboles, insectos y aves.',
+        'Cada paso sirve porque sus dos frases se contradicen: tu planta cumple una y falla la otra, así que en cada paso hay un solo camino y nunca dos. Si un paso dijera «hojas rojas» y «hojas amarillas», una planta de hojas verdes fallaría las dos frases y la clave te dejaría sin salida.',
+      ],
+      pregunta: {
+        texto: 'En una clave, un paso dice «hojas de más de 5 cm» y «hojas de menos de 5 cm». ¿Se contradicen?',
+        opciones: [
+          { id: 'c', texto: 'No: una hoja de 5 cm justos falla las dos', correcta: true },
+          { id: 'mas-menos', texto: 'Sí: una dice más y la otra, menos', error: 'RMP147',
+            siFuera: 'Es cierto que las dos frases miran a lados opuestos del 5. Pero para contradecirse, una tiene que decir justo lo contrario de la otra, y lo contrario de «más de 5 cm» es «5 cm o menos».' },
+          { id: 'ambas', texto: 'Sí: ninguna hoja puede cumplir las dos', error: 'RMP148',
+            siFuera: 'Es verdad que las dos no se cumplen a la vez. Pero contradecirse pide además que no puedan fallar juntas, y con una hoja de 5 cm justos fallan las dos.' },
+        ],
+        porque: 'Dos frases se contradicen si toda hoja cumple justo una de ellas. Una hoja de 5 cm justos no cumple ninguna, así que el paso debería decir «5 cm o menos» en la segunda frase.',
+      },
+      fuente: 'Britannica, «Flore française» (Lamarck, 1778): claves dicotómicas con pares de caracteres opuestos.',
+    },
     ejemplos: null,   // EJEMPLOS_CONTRA, abajo
     // Así se resuelve: cinco sospechosos y solo uno miente; se busca el par, se cree a los de fuera y se comprueba. Todo sale
     // de paresC, cumpleC y valorC. «Ahora tú» pregunta quién fue o quién miente, con 4 o 5.
@@ -1190,6 +1262,30 @@
       ecuacion: [{ llave: ['el par que se contradice'], nota: 'ahí está el veraz' }, '   ·   ', { llave: ['los demás'], nota: 'mienten' }, ': ', { llave: ['lo contrario de lo que dicen'], nota: 'es cierto', color: 'c-i' }],
       condicion: 'el dato dice cuántas frases son ciertas. Con «solo uno miente» es al revés: el mentiroso está en el par.',
       voz: 'Lee bien el dato: ¿cuántos dicen la verdad?',
+    },
+    // En el mundo: en el examen de admisión solo una alternativa es cierta; si dos se contradicen, la correcta está entre
+    // ellas (por eso las guías de redacción de exámenes evitan esos pares: Haladyna, Downing y Rodriguez, 2002). No usa
+    // mochilas ni la pelota (Predice). Las letras A a D son alternativas, como en los ejemplos tipo examen.
+    mundo: {
+      hecho: 'En el examen de admisión, solo una alternativa es correcta',
+      parrafos: [
+        'En el proceso 2026-I, el examen de admisión de San Marcos tuvo 100 preguntas de opción múltiple con una sola respuesta correcta, y cada respuesta equivocada restaba 1,125 puntos. Cada alternativa dice algo sobre la respuesta, así que en cada pregunta una sola alternativa es cierta y las demás son falsas.',
+        'Por eso, si dos alternativas se contradicen, la correcta está entre esas dos, y lo contrario de cada una de las otras es cierto. La revisión de Haladyna, Downing y Rodriguez (2002), una guía para quienes redactan exámenes, pide evitar los pares de alternativas que delatan dónde está la respuesta.',
+      ],
+      pregunta: {
+        texto: 'Una pregunta tiene cuatro alternativas y una sola es correcta: A) el número es par, B) es mayor que 10, C) es impar, D) es 7. ¿Qué se sabe del número?',
+        opciones: [
+          { id: 'c', texto: 'Es 10 o menos, y no es 7', correcta: true },
+          { id: 'siete', texto: 'Es 7, porque es impar y no pasa de 10', error: 'RMP149',
+            siFuera: 'Es cierto que el 7 es impar y no pasa de 10. Pero entonces C y D serían correctas a la vez, y en esta pregunta solo una alternativa lo es.' },
+          { id: 'mayor', texto: 'Es mayor que 10', error: 'RMP149',
+            siFuera: 'Eso dice B, que está fuera del par que se contradice: es falsa. Lo cierto es su contraria, que el número es 10 o menos.' },
+          { id: 'nada', texto: 'Nada, sin saber cuál alternativa es la correcta', error: 'RMP78',
+            siFuera: 'No se sabe si la correcta es A o C, pero B y D son falsas, y sus contrarias son ciertas: el número no pasa de 10 ni es 7.' },
+        ],
+        porque: 'A y C se contradicen, así que la correcta está entre ellas. B y D quedan falsas, y sus contrarias son ciertas: el número es 10 o menos, y no es 7.',
+      },
+      fuente: 'UNMSM, examen 2026-I (Infobae, 15 ago 2025); Haladyna, Downing y Rodriguez, Applied Measurement in Education 15 (2002).',
     },
     ejemplos: null,   // EJEMPLOS_VERAZ, abajo
     resuelve: {
@@ -1675,6 +1771,31 @@
       voz: 'Una frase supuesta cierta obliga a la otra.',
       dibujo: { pieza: VZ, datos: Object.assign(podioDe(SOL5[0]), { seguroPodio: true, habla: hablaP(F5, SOL5[0]) }), estado: {} },
     },
+    // En el mundo: con tres distancias a satélites, el receptor GPS queda entre dos puntos y uno solo es cierto; descarta
+    // el que choca (lejos de la Tierra o con una rapidez imposible). Trimble, «GPS Tutorial». No usa el podio (Predice).
+    mundo: {
+      hecho: 'Con tres satélites, el GPS duda entre dos puntos',
+      parrafos: [
+        'Para ubicarte, el receptor GPS de tu celular mide a qué distancia está de cada satélite. Con tres de esas distancias, las cuentas dejan dos puntos posibles, y el celular está en uno solo; un cuarto satélite hace falta para corregir el reloj.',
+        ['Son dos frases, «está en el punto 1» y «está en el punto 2», y una sola es cierta:',
+          { linea: [O('supón cierto el punto 1'), ': ', I('el punto 2 es falso')] },
+          'Casi siempre, uno de los dos puntos queda lejos de la Tierra, en el espacio, y eso choca con lo que se sabe; el receptor lo descarta y se queda con el otro.'],
+      ],
+      pregunta: {
+        texto: 'Un receptor quieto sobre una mesa en Puno obtiene dos puntos posibles. Si estuviera en el segundo, se movería a 5000 km/h. ¿Dónde está?',
+        opciones: [
+          { id: 'c', texto: 'En el primero, porque el segundo choca con lo que se sabe', correcta: true },
+          { id: 'dos', texto: 'En los dos: las medidas dan ambos puntos', error: 'RMP150',
+            siFuera: 'Es cierto que las medidas dejan los dos puntos. Pero el receptor está en un solo lugar: de las dos frases, una es cierta y la otra, falsa.' },
+          { id: 'ninguno', texto: 'En ninguno: si un punto falla, falla la medida', error: 'RMP150',
+            siFuera: 'Es verdad que el segundo punto choca con lo que se sabe. Pero eso solo lo descarta a él: si una de las dos frases es falsa, la otra es la cierta.' },
+          { id: 'nada', texto: 'No se sabe sin otra medida', error: 'RMP78',
+            siFuera: 'Para esto no hace falta otra medida: una de las dos frases es cierta, y la del segundo punto choca con un receptor quieto. Queda el primero.' },
+        ],
+        porque: 'Una sola de las dos frases es cierta. Si fuera cierto el segundo punto, un receptor quieto se movería a 5000 km/h: eso choca, así que la cierta es la del primero.',
+      },
+      fuente: 'Trimble, «GPS Tutorial» (tres distancias dejan dos puntos y uno se descarta); Penn State, «Satellite Ranging».',
+    },
     ejemplos: null,   // EJEMPLOS_VYM, abajo
     resuelve: {
       pieza: VZ,
@@ -2000,6 +2121,29 @@
       condicion: 'la frase cuenta a todos los del grupo, también a quien la dice. «Por lo menos 2»: 2 o más.',
       voz: 'Dos cuentas que tienen que coincidir.',
       dibujo: { pieza: VZ, datos: { escena: 'tarjetas', habla: hablaK(G6, F6, MIENTEN6).map(h => Object.assign(h, { papelTarjeta: 'seguro' })) }, estado: {} },
+    },
+    // En el mundo: WhatsApp marca «Reenviado muchas veces» (abr 2020, un chat a la vez, 70 % menos). Quienes reenvían la
+    // misma frase tienen la misma tarjeta: contar cuántos son no la vuelve cierta. No usa la ronda de tres (Predice).
+    mundo: {
+      hecho: 'WhatsApp marca con dos flechas lo reenviado muchas veces',
+      parrafos: [
+        'En WhatsApp, un mensaje que ya pasó por una cadena de cinco reenvíos o más llega con dos flechas y la etiqueta «Reenviado muchas veces», que avisa que no lo escribió quien te lo manda. Desde abril de 2020 se reenvía a un solo chat a la vez, y en tres semanas esos mensajes bajaron 70 %.',
+        'Que muchos manden un mensaje no lo vuelve más cierto. Todos los que lo reenvían repiten la misma frase, así que tienen la misma tarjeta: si la frase es falsa, fallan juntos, sean cinco o quinientos, y si es cierta, aciertan juntos.',
+      ],
+      pregunta: {
+        texto: 'Cinco compañeros te reenvían el aviso «El simulacro se cambió de día», y otro te escribe «El simulacro no se cambió de día». ¿Qué se puede asegurar?',
+        opciones: [
+          { id: 'c', texto: 'Los cinco aciertan juntos o fallan juntos, y el sexto, al revés', correcta: true },
+          { id: 'mas', texto: 'Que el simulacro se cambió, porque son más', error: 'RMP144',
+            siFuera: 'Es cierto que cinco dicen lo mismo y uno solo dice lo contrario. Pero repiten una misma frase, así que tienen la misma tarjeta: si esa frase es falsa, fallan los cinco a la vez.' },
+          { id: 'sexto', texto: 'Que acierta el sexto, porque lo escribió él mismo', error: 'RMP77',
+            siFuera: 'Puede ser que el sexto acierte, pero no es seguro: si el simulacro sí se cambió, el que falla es él, y los cinco aciertan juntos.' },
+          { id: 'nada', texto: 'Nada: cada uno pudo equivocarse por su lado', error: 'RMP78',
+            siFuera: 'Sí se sabe algo: los cinco dicen la misma frase, así que no puede acertar uno y fallar otro. Y como el sexto dice lo contrario, él queda al revés.' },
+        ],
+        porque: 'Los cinco repiten la misma frase, así que tienen la misma tarjeta. El sexto dice justo lo contrario: si los cinco aciertan, él falla, y si fallan, él acierta. Contar cuántos son no decide nada.',
+      },
+      fuente: 'WhatsApp, «Keeping WhatsApp Personal and Private» (7 abr 2020); TechCrunch, 27 abr 2020 (baja de 70 %).',
     },
     ejemplos: null,   // EJEMPLOS_CUANTOS, abajo
     resuelve: {
