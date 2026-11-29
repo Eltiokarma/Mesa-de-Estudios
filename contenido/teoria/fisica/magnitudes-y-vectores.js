@@ -262,12 +262,17 @@
     const mO = t => ({ v: 'c-o', t, m: 'dada' }), mF = t => ({ v: 'c-i', t, m: 'factor' }), mR = t => ({ v: 'c-f', t, m: 'pedida' });
     const mM = t => ({ v: 'c-o', t, m: 'magnitud' }), mX = t => ({ v: 'c-f', t, m: 'incógnita' });
     // 1. Mars Climate Orbiter (NASA, 1999): 1 lbf·s = 4,448 N·s; periapsis prevista 226 km, real unos 57 km.
+    // Revisión del Escribidor Escribano (28 nov): cifras confirmadas en el comunicado de JPL del 24 sep 1999 (57 km) y
+    // en la junta investigadora (unos 170 km más abajo de lo previsto: 226 − 57 = 169). La fuente suma el comunicado.
     const LBF = 4.4482216, LB = 0.45359237, maleta = 50;
     const kgMaleta = maleta * LB, kgInv = maleta / 0.45;
     // 2. Bloqueador: 2 mg/cm² en la prueba del FPS (FDA); piel de un adulto, unos 1,7 m² (valor de referencia 1,73 m²).
+    // Revisión del Escribidor Escribano (28 nov): la cita de Ou-Yang estaba mal (decía 66, 1001); es J. Am. Acad.
+    // Dermatol. 67 (2012) 1220-1227, y su resumen confirma FPS 70 → 19 con 0,5 mg/cm². El estudio lo pagó un fabricante.
     const piel = 1.7, cm2 = piel * 100 * 100, gCuerpo = 2 * cm2 / 1000, cm2Mal = piel * 100, mgMal = 2 * cm2Mal;
     const cara = 5, cmCara = cara * 10 * 10, mgCara = 2 * cmCara;
     // 3. Paso de caminar a correr con número de Froude 0,5 (Alexander; Kram y otros, 1997): v = √(0,5 · g · L).
+    // Revisión del Escribidor Escribano (28 nov): «solo una raíz las junta en m/s» pasa a decir qué hace la raíz («las combina para dar m/s»).
     const kFr = Math.sqrt(0.5), gT = 9.8, pierna = 0.9, vCambio = kFr * Math.sqrt(gT * pierna);
     return {
       unidades: {
@@ -289,7 +294,7 @@
           ],
           porque: `Una libra es menos que un kilogramo, así que ${maleta} lb son menos de ${maleta} kg: por 0,45 dan unos ${f(kgMaleta, 0)} kg. Anotar ${maleta} kg sin el factor cambia lo medido, como le pasó a la sonda.`,
         },
-        fuente: 'NASA, informe de la junta investigadora de la Mars Climate Orbiter (fase I, 10 nov 1999); 1 lb = 0,453 592 37 kg (NIST).',
+        fuente: 'NASA, junta investigadora de la Mars Climate Orbiter (fase I, 10 nov 1999) y comunicado de JPL (sep 1999); 1 lb = 0,453 592 37 kg.',
       },
       areas: {
         hecho: 'El bloqueador protege si cubre cada centímetro cuadrado',
@@ -312,13 +317,13 @@
           ],
           porque: `Cada dm² es un cuadro de 10 cm por 10 cm, así que guarda 100 cm². Los ${cara} dm² son ${f(cmCara, 0)} cm², y con 2 mg en cada uno dan ${f(mgCara, 0)} mg, que es ${f(mgCara / 1000, 0)} g.`,
         },
-        fuente: 'FDA, 21 CFR 201.327 (FPS medido con 2 mg/cm²); Ou-Yang y otros, J. Am. Acad. Dermatol. 66 (2012) 1001 (FPS 70 a 0,5 mg/cm²).',
+        fuente: 'FDA, 21 CFR 201.327 (FPS medido con 2 mg/cm²); Ou-Yang y otros, J. Am. Acad. Dermatol. 67 (2012) 1220 (FPS 70 a 0,5 mg/cm²).',
       },
       homogeneidad: {
         hecho: 'El largo de tus piernas decide cuándo empiezas a correr',
         parrafos: [
           'Cuando apuras el paso para alcanzar una combi, llega un momento en que caminar ya no te basta y empiezas a trotar sin pensarlo. Los adultos hacen ese cambio a unos 2 m/s, y un niño, que tiene las piernas más cortas, lo hace antes: por eso trota al lado de su papá mientras él todavía camina.',
-          ['Si esa rapidez depende únicamente de la gravedad g y del largo L de la pierna, solo una raíz las junta en m/s:',
+          ['Si esa rapidez depende únicamente de la gravedad g y del largo L de la pierna, solo una raíz las combina para dar m/s:',
             { linea: [mX('v'), ' = ', mX('k'), ' · √(', mM('g'), ' · ', mM('L'), ')'] },
             { linea: ['√(m/s² · m) = √(m²/s²) = m/s'] },
             'Las personas cambian de paso con ', mX('k'), ` cerca de ${f(kFr, 1)}, así que una pierna de ${f(pierna, 1)} m da unos ${f(vCambio, 1)} m/s. En experimentos que simulan menos gravedad, el cambio llegó a menor rapidez.`],
