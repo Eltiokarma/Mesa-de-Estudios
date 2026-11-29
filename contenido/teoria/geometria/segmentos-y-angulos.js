@@ -437,6 +437,310 @@
     };
   }
 
+  // ── «En el mundo» (docs/teoria.md, 4k; pase del 29 nov). Un hecho real por idea, que su regla explica, con fuente.
+  // Hechos de esta unidad (no se repiten en otra): el jalón mal alineado al medir con wincha (idea 1), el correlador de
+  // fugas de Sedapal (idea 2), la danza de la abeja (idea 3), el cruce sesgado de calles (idea 4), la ruta recta en la
+  // carta de Mercator (idea 5) y las curvas de vuelta del zigzag de la carretera Hiram Bingham (idea 6). Ninguno escribe
+  // la respuesta de una Predice (10 km, 15 m, el reloj de pulsera, 90°, 8°, «a y b») ni de una misión (14 km, 1,5 m,
+  // 180°, 60°, 120°, 90). Colores: los de la unidad (tramos naranja y turquesa; ángulo dado en carmín, su compañero en
+  // turquesa, lo que se pide en tinta). Las cuentas las hace el código.
+  const mH = t => ({ v: 'c-h', t });
+  const r1m = n => Math.round(n * 10) / 10;
+  const tx = (x, y, t, at = '') => `<text x="${r1m(x)}" y="${r1m(y)}" ${at}>${t}</text>`;
+  const RAD = Math.PI / 180;
+  // Arco de un ángulo con vértice (cx, cy), radio r, de la dirección a1 a la a2 (grados, contra el reloj, y hacia arriba).
+  const arco = (cx, cy, r, a1, a2, color) => {
+    const p = a => [r1m(cx + r * Math.cos(a * RAD)), r1m(cy - r * Math.sin(a * RAD))];
+    const [x1, y1] = p(a1), [x2, y2] = p(a2);
+    return `<path d="M${x1} ${y1}A${r} ${r} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} 0 ${x2} ${y2}" fill="none" style="stroke:${color}" stroke-width="3"/>`;
+  };
+
+  // Idea 1: el jalón B, corrido del alineamiento entre A y C, alarga la suma de los dos tramos de wincha.
+  const JAL = { ac: 30, fuera: 0.6 };
+  JAL.tramo = Math.hypot(JAL.ac / 2, JAL.fuera);
+  JAL.suma = 2 * JAL.tramo;
+  JAL.cm = (JAL.suma - JAL.ac) * 100;
+  const svgJalon = (() => {
+    const y = 150, xa = 30, xc = 300, xb = 165, yb = 92;
+    const jalon = (x, yy, L) => `<line x1="${x}" y1="${yy - 52}" x2="${x}" y2="${yy}" stroke="currentColor" stroke-width="5"/>
+      <line x1="${x}" y1="${yy - 52}" x2="${x}" y2="${yy - 39}" style="stroke:var(--card)" stroke-width="3"/><line x1="${x}" y1="${yy - 26}" x2="${x}" y2="${yy - 13}" style="stroke:var(--card)" stroke-width="3"/>
+      ${tx(x, yy + 20, L, 'text-anchor="middle" fill="currentColor" font-weight="700"')}`;
+    return `<svg viewBox="0 0 330 230" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <line x1="${xa}" y1="${y}" x2="${xc}" y2="${y}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="${xa}" y1="${y}" x2="${xb}" y2="${yb}" style="stroke:var(--c-o)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${xb}" y1="${yb}" x2="${xc}" y2="${y}" style="stroke:var(--c-i)" stroke-width="4" stroke-linecap="round"/>
+      ${jalon(xa, y, 'A')}${jalon(xc, y, 'C')}${jalon(xb, yb, '')}${tx(xb - 12, yb - 38, 'B', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      <line x1="${xb}" y1="${yb + 4}" x2="${xb}" y2="${y - 4}" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      ${tx(xb + 8, (yb + y) / 2 + 12, `${f(JAL.fuera)} m`, 'style="fill:var(--muted)"')}
+      ${tx((xa + xb) / 2 - 10, (y + yb) / 2 - 8, `${f(JAL.tramo, 2)} m`, 'style="fill:var(--c-o)" font-weight="700" text-anchor="end"')}
+      ${tx((xb + xc) / 2 + 10, (y + yb) / 2 - 8, `${f(JAL.tramo, 2)} m`, 'style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(165, y + 40, `AC = ${JAL.ac} m por la línea recta`, 'text-anchor="middle" fill="currentColor"')}
+      ${tx(165, y + 62, 'El corrimiento de B va exagerado', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO1 = {
+    hecho: 'Un jalón fuera de la línea alarga la medida',
+    parrafos: [
+      `Para medir un lindero largo con una wincha de ${JAL.ac} m, el topógrafo lo parte en tramos y marca cada punta con un jalón, una vara pintada de rojo y blanco. Antes de medir, alinea los jalones con los dos extremos, mirando desde atrás del primero hasta que todos se tapen entre sí.`,
+      [`Si el jalón B queda ${f(JAL.fuera)} m a un costado, a mitad de camino entre A y C, la wincha mide dos tramos que ya no van por la recta AC:`,
+        { linea: junto([dO('AB'), ' + ', dI('BC'), ` ≈ ${f(JAL.suma, 2)} m > ${JAL.ac} m = AC`]) },
+        `Son ${f(JAL.cm)} cm de más en una sola medida de ${JAL.ac} m, y en un lindero de muchos tramos ese error se repite en cada jalón mal puesto.`],
+    ],
+    figura: { svg: svgJalon,
+      alt: `Tres jalones: A y C en los extremos de una línea recta de ${JAL.ac} m, y B corrido ${f(JAL.fuera)} m a un costado. La wincha va de A a B y de B a C, y cada tramo mide ${f(JAL.tramo, 2)} m.` },
+    pregunta: {
+      texto: '¿Puede un jalón mal alineado hacer que la medida salga más corta que la distancia real entre los extremos?',
+      opciones: [
+        { id: 'c', texto: 'No: fuera de la recta, los dos tramos siempre suman más', correcta: true },
+        { id: 'lado', texto: 'Sí, si el jalón se corre hacia el otro costado', error: 'GE-SEG19',
+          siFuera: 'Es cierto que el costado cambia el dibujo. Pero de cualquier lado B queda fuera de la recta AC, y los dos tramos suman más que AC.' },
+        { id: 'compensa', texto: 'Sí, si otro jalón se corre al lado contrario y se compensan', error: 'GE-SEG-compensa',
+          siFuera: 'Es cierto que algunos errores se compensan entre sí. Pero este no: cada jalón fuera de la recta alarga su propio tramo, y lo que alarga cada uno se suma.' },
+        { id: 'poco', texto: 'Sí, si el jalón se corre apenas unos centímetros', error: 'GE-SEG-poco',
+          siFuera: 'Es cierto que con un corrimiento chico el error se vuelve chico. Pero sigue siendo de más: solo con B en la recta AC los tramos suman exactamente AC.' },
+      ],
+      porque: 'Si B está en el segmento AC, sus dos tramos suman AC; si queda fuera, por cualquier lado, el camino por B es más largo. Por eso este error siempre agrega, nunca quita.',
+    },
+    fuente: 'Error por falta de alineación al medir con cinta: Topografía I, Facultad de Ingeniería de la UdelaR (Uruguay), y apuntes de la UNLP.',
+  };
+
+  // Idea 2: el correlador de fugas. Los dos caminos del ruido son AB y BC; la fuga está a (AB − BC) / 2 del punto medio.
+  const FUGA = { ac: 100, dif: 26 };
+  FUGA.ab = (FUGA.ac + FUGA.dif) / 2; FUGA.bc = (FUGA.ac - FUGA.dif) / 2; FUGA.bm = FUGA.dif / 2;
+  const FUGA2 = { ac: 80, dif: 28 };
+  FUGA2.bm = FUGA2.dif / 2; FUGA2.corto = (FUGA2.ac - FUGA2.dif) / 2;
+  const svgFuga = (() => {
+    const y = 120, x0 = 30, L = 270, X = d => x0 + L * d / FUGA.ac, xb = X(FUGA.ab), xm = X(FUGA.ac / 2);
+    const ondas = [10, 18, 26].map(r => `<path d="M${r1m(xb - r)} ${y - 10}A${r} ${r} 0 0 1 ${r1m(xb + r)} ${y - 10}" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/>`).join('');
+    return `<svg viewBox="0 0 330 220" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <rect x="10" y="${y - 104}" width="310" height="22" style="fill:var(--line)"/>
+      ${tx(165, y - 88, 'pista', 'text-anchor="middle" style="fill:var(--muted)"')}
+      <line x1="${x0}" y1="${y}" x2="${r1m(xb)}" y2="${y}" style="stroke:var(--c-o)" stroke-width="8" stroke-linecap="round"/>
+      <line x1="${r1m(xb)}" y1="${y}" x2="${x0 + L}" y2="${y}" style="stroke:var(--c-i)" stroke-width="8" stroke-linecap="round"/>
+      ${ondas}
+      <circle cx="${r1m(xb)}" cy="${y}" r="6" fill="currentColor"/>
+      <rect x="${x0 - 8}" y="${y - 14}" width="16" height="28" rx="3" fill="currentColor"/><rect x="${x0 + L - 8}" y="${y - 14}" width="16" height="28" rx="3" fill="currentColor"/>
+      <line x1="${r1m(xm)}" y1="${y - 16}" x2="${r1m(xm)}" y2="${y + 16}" stroke="currentColor" stroke-width="2"/>
+      ${tx(x0, y + 32, 'A', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(x0 + L, y + 32, 'C', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(xm, y + 32, 'M', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(xb, y - 40, 'B, la fuga', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx((x0 + xb) / 2, y + 52, `${f(FUGA.ab)} m`, 'text-anchor="middle" style="fill:var(--c-o)" font-weight="700"')}
+      ${tx((xb + x0 + L) / 2 + 6, y + 52, `${f(FUGA.bc)} m`, 'text-anchor="middle" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(165, y + 84, 'Un sensor en cada válvula, A y C', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO2 = {
+    hecho: 'Dos sensores ubican una fuga escondida bajo la pista',
+    parrafos: [
+      'Sedapal busca con correladores las fugas de agua que no salen a la superficie en Lima y Callao. El equipo pone un sensor en cada punta de un tramo de tubería, en dos válvulas A y C, y escucha el ruido de la fuga B, que corre por el tubo hacia los dos lados.',
+      [`El ruido llega antes al sensor más cercano, y el equipo convierte esa ventaja de tiempo en metros: el camino AB es ${FUGA.dif} m más largo que BC. La fuga queda a la mitad de esa diferencia del punto medio M:`,
+        { linea: ['BM = ', { frac: [[dO('AB'), ' − ', dI('BC')], '2'] }, ` = ${FUGA.dif} m ÷ 2 = ${FUGA.bm} m`] },
+        `Con las válvulas a ${FUGA.ac} m, la cuadrilla rompe la pista a ${FUGA.ab} m de A.`],
+    ],
+    figura: { svg: svgFuga,
+      alt: `Un tubo bajo la pista entre dos válvulas, A y C, separadas ${FUGA.ac} m, con un sensor en cada una. La fuga B está a ${FUGA.ab} m de A y a ${FUGA.bc} m de C, pasado el punto medio M.` },
+    pregunta: {
+      texto: `En otro tramo, los sensores están a ${FUGA2.ac} m uno de otro, y el ruido recorrió ${FUGA2.dif} m más hacia un sensor que hacia el otro. ¿Dónde está la fuga?`,
+      opciones: [
+        { id: 'c', texto: `A ${FUGA2.bm} m del punto medio, hacia el sensor que la oyó primero`, correcta: true },
+        { id: 'entera', texto: `A ${FUGA2.dif} m del punto medio, hacia el sensor que la oyó primero`, error: 'GE-SEG12',
+          siFuera: `Es cierto que la fuga se corre hacia el sensor que la oyó primero. Pero ${FUGA2.dif} m es la diferencia entre los dos caminos del ruido, y del punto medio la fuga se aleja solo la mitad.` },
+        { id: 'sensor', texto: `A ${FUGA2.dif} m del sensor que la oyó primero`, error: 'GE-SEG-diferencia',
+          siFuera: `Es cierto que los ${FUGA2.dif} m salen de comparar los dos caminos. Pero son su diferencia, no el camino corto, que mide (${FUGA2.ac} − ${FUGA2.dif}) ÷ 2 = ${FUGA2.corto} m.` },
+        { id: 'medio', texto: `En el punto medio, a ${FUGA2.ac / 2} m de cada sensor`, error: 'GE-SEG-medio',
+          siFuera: `Es cierto que el punto medio está a ${FUGA2.ac / 2} m de cada sensor. Pero con la fuga ahí el ruido llegaría a la vez a los dos, sin ninguna diferencia.` },
+      ],
+      porque: `Los dos caminos del ruido, AB y BC, suman ${FUGA2.ac} m y se diferencian en ${FUGA2.dif} m. La fuga se aleja del punto medio la mitad de esa diferencia, ${FUGA2.dif} m ÷ 2 = ${FUGA2.bm} m, hacia el sensor más cercano.`,
+    },
+    fuente: 'Sedapal en gob.pe (2025): geófonos y correladores para fugas no visibles; principio del correlador: patente US 4 289 019.',
+  };
+
+  // Idea 3: la danza de la abeja. El ángulo del tramo recto con la vertical copia el de las flores con el Sol.
+  const ABEJA = { ang: 40 };
+  const svgAbeja = (() => {
+    const a = ABEJA.ang;
+    const rayo = (cx, cy, ang, L, at) => `<line x1="${cx}" y1="${cy}" x2="${r1m(cx + L * Math.cos(ang * RAD))}" y2="${r1m(cy - L * Math.sin(ang * RAD))}" ${at}/>`;
+    // Campo (izquierda): la colmena abajo, el Sol arriba y las flores a 40° a la derecha del Sol.
+    const c1 = [70, 175], c2 = [245, 175];
+    return `<svg viewBox="0 0 330 240" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      ${tx(85, 22, 'En el campo', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(245, 22, 'En el panal', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      <line x1="165" y1="10" x2="165" y2="230" style="stroke:var(--line)" stroke-width="2"/>
+      ${rayo(c1[0], c1[1], 90, 120, 'stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"')}
+      ${rayo(c1[0], c1[1], 90 - a, 100, 'style="stroke:var(--c-o)" stroke-width="3"')}
+      <circle cx="${c1[0]}" cy="${c1[1] - 130}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      ${tx(c1[0] - 16, c1[1] - 126, 'Sol', 'text-anchor="end" fill="currentColor"')}
+      <circle cx="${r1m(c1[0] + 100 * Math.cos((90 - a) * RAD))}" cy="${r1m(c1[1] - 100 * Math.sin((90 - a) * RAD))}" r="6" style="fill:var(--c-o)"/>
+      ${tx(c1[0] + 100 * Math.cos((90 - a) * RAD) - 4, c1[1] - 100 * Math.sin((90 - a) * RAD) - 12, 'flores', 'text-anchor="middle" style="fill:var(--c-o)"')}
+      ${arco(c1[0], c1[1], 40, 90 - a, 90, 'var(--c-h)')}${tx(c1[0] + 18, c1[1] - 50, `${a}°`, 'style="fill:var(--c-h)" font-weight="700"')}
+      <rect x="${c1[0] - 16}" y="${c1[1]}" width="32" height="22" rx="4" fill="currentColor"/>
+      ${tx(c1[0], c1[1] + 40, 'colmena', 'text-anchor="middle" style="fill:var(--muted)"')}
+      <rect x="185" y="38" width="120" height="180" rx="6" style="fill:var(--line)"/>
+      ${rayo(c2[0], c2[1], 90, 120, 'stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"')}
+      ${tx(c2[0] - 6, 56, 'vertical', 'text-anchor="end" style="fill:var(--muted)"')}
+      ${rayo(c2[0], c2[1], 90 - a, 80, 'style="stroke:var(--c-o)" stroke-width="4" stroke-dasharray="3 4" stroke-linecap="round"')}
+      ${arco(c2[0], c2[1], 40, 90 - a, 90, 'var(--c-h)')}${tx(c2[0] + 18, c2[1] - 50, `${a}°`, 'style="fill:var(--c-h)" font-weight="700"')}
+      ${tx(c2[0], 236, 'el tramo recto del baile', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO3 = {
+    hecho: 'La abeja señala las flores con un ángulo',
+    parrafos: [
+      'Cuando una abeja obrera encuentra flores, vuelve a la colmena y baila sobre el panal, que cuelga en posición vertical y a oscuras. Su baile dibuja un ocho con un tramo recto en el medio, donde la abeja menea el abdomen, y ese tramo apunta hacia donde están las flores.',
+      [`Como adentro no se ve el Sol, la abeja usa la vertical del panal en su lugar: si las flores están ${ABEJA.ang}° a la derecha del Sol, el tramo recto va ${ABEJA.ang}° a la derecha de la vertical.`,
+        { linea: junto(['Sol y flores: ', mH(`${ABEJA.ang}°`), SEP, 'vertical y tramo recto: ', mH(`${ABEJA.ang}°`)]) },
+        'La distancia va aparte: cuanto más lejos están las flores, más tiempo dura el meneo del tramo recto.'],
+    ],
+    figura: { svg: svgAbeja,
+      alt: `A la izquierda, en el campo: el Sol arriba de la colmena y las flores ${ABEJA.ang}° a su derecha. A la derecha, en el panal: el tramo recto del baile forma ${ABEJA.ang}° con la vertical.` },
+    pregunta: {
+      texto: 'A la misma hora, otra abeja de la colmena halla flores en la misma dirección, pero al triple de distancia. ¿Qué cambia en su baile?',
+      opciones: [
+        { id: 'c', texto: 'El ángulo con la vertical sigue igual; cambia lo que dura el meneo', correcta: true },
+        { id: 'triple', texto: 'El ángulo se triplica, porque las flores están más lejos', error: 'GE-ANG-largo',
+          siFuera: 'Es cierto que algo del baile tiene que avisar la distancia. Pero un ángulo mide cuánto se abren dos direcciones, y la de las flores respecto del Sol no cambió.' },
+        { id: 'chico', texto: 'El ángulo se achica, porque de lejos la dirección se ve más angosta', error: 'GE-ANG-lejos',
+          siFuera: 'Es cierto que de lejos las cosas se ven más chicas. Pero el ángulo no depende del largo de sus lados: alargar los rayos no cambia su abertura.' },
+      ],
+      porque: 'El ángulo mide la abertura entre la dirección del Sol y la de las flores, no cuánto hay que volar. La dirección es la misma, así que el ángulo también; la distancia la avisa lo que dura el meneo.',
+    },
+    fuente: 'Danza de la abeja: K. von Frisch, conferencia del Nobel (1973), y NC State Extension, «Honey bee dance language».',
+  };
+
+  // Idea 4: el cruce sesgado. La avenida es una recta: del lado incómodo, el chofer mira el suplemento del ángulo del cruce.
+  const CRUCE = { ang: 70 }, CRUCE2 = { ang: 50 };
+  CRUCE.sup = 180 - CRUCE.ang; CRUCE2.sup = 180 - CRUCE2.ang;
+  const svgCruce = (() => {
+    const vx = 165, vy = 112, a = CRUCE.ang, L = 95;
+    // La calle llega desde abajo y a la izquierda; su prolongación (hacia donde mira el chofer, punteada) forma 70° con
+    // el lado derecho de la avenida y 110° con el izquierdo.
+    const pt = (ang, r) => [r1m(vx + r * Math.cos(ang * RAD)), r1m(vy - r * Math.sin(ang * RAD))];
+    const [ex, ey] = pt(180 + a, L), [bx, by] = pt(180 + a, 0.72 * L), [fx, fy] = pt(a, 88);
+    const [l1x, l1y] = pt(a / 2, 62), [l2x, l2y] = pt((a + 180) / 2, 72);
+    return `<svg viewBox="0 0 330 240" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <rect x="0" y="${vy - 16}" width="330" height="32" style="fill:var(--line)"/>
+      <line x1="${vx}" y1="${vy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="22" opacity=".18"/>
+      <line x1="${vx}" y1="${vy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="2"/>
+      <line x1="${vx}" y1="${vy}" x2="${fx}" y2="${fy}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="0" y1="${vy}" x2="330" y2="${vy}" stroke="currentColor" stroke-width="2"/>
+      ${arco(vx, vy, 40, 0, a, 'var(--c-h)')}
+      ${arco(vx, vy, 54, a, 180, 'var(--c-i)')}
+      ${tx(l1x, l1y + 5, `${a}°`, 'style="fill:var(--c-h)" font-weight="700" text-anchor="middle"')}
+      ${tx(l2x, l2y + 5, `${CRUCE.sup}°`, 'style="fill:var(--c-i)" font-weight="700" text-anchor="middle"')}
+      <rect x="${bx - 8}" y="${by - 13}" width="16" height="26" rx="4" fill="currentColor" transform="rotate(${90 - a} ${bx} ${by})"/>
+      ${tx(fx + 6, fy + 4, 'hacia donde mira', 'style="fill:var(--muted)"')}
+      ${tx(232, vy + 36, 'avenida', 'style="fill:var(--muted)"')}
+      ${tx(165, 230, 'la calle llega sesgada a la avenida', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO4 = {
+    hecho: 'Un cruce sesgado obliga a mirar por encima del hombro',
+    parrafos: [
+      [`Cuando una calle llega a una avenida en ángulo recto, el chofer que espera en la esquina gira la cabeza lo mismo a cada lado para ver los autos. Si la calle llega sesgada, la línea de la calle, hacia donde mira el chofer, forma ${CRUCE.ang}° con un lado de la avenida y el suplemento con el otro:`,
+        { linea: ['S(', mH(`${CRUCE.ang}°`), ') = 180° − ', mH(`${CRUCE.ang}°`), ' = ', dI(`${CRUCE.sup}°`)] }],
+      `Para ver los autos del segundo lado, tiene que girar la mirada ${CRUCE.sup}°, casi por encima del hombro. Los manuales de tránsito de Estados Unidos advierten que los cruces sesgados les cuestan más a los choferes mayores, que no pueden girar tanto el cuello, y por eso piden que las vías se crucen en ángulo recto o cerca de él.`,
+    ],
+    figura: { svg: svgCruce,
+      alt: `Una calle llega sesgada a una avenida recta y un auto espera al final. La prolongación de la calle, hacia donde mira el chofer, forma ${CRUCE.ang}° con un lado de la avenida y ${CRUCE.sup}° con el otro.` },
+    pregunta: {
+      texto: `En otra esquina, la línea de la calle forma ${CRUCE2.ang}° con un lado de la avenida. ¿Cuánto tiene que girar la mirada el chofer para ver el otro lado?`,
+      opciones: [
+        { id: 'c', texto: `${CRUCE2.sup}°`, correcta: true },
+        { id: 'comp', texto: `${90 - CRUCE2.ang}°: lo que a ${CRUCE2.ang}° le falta para el ángulo recto`, error: 'GE-CS1',
+          siFuera: `Es cierto que ${90 - CRUCE2.ang}° completa a ${CRUCE2.ang}° hasta el ángulo recto. Pero la avenida es una recta, y los dos ángulos que forma con la calle completan 180°, no un recto.` },
+        { id: 'igual', texto: `${CRUCE2.ang}°, porque la calle forma el mismo ángulo con los dos lados`, error: 'GE-CS-igual',
+          siFuera: `Es cierto que en un cruce hay ángulos iguales: los opuestos por el vértice. Pero los dos ángulos que la línea de la calle forma con los lados de la avenida son adyacentes y completan la recta.` },
+        { id: 'vuelta', texto: `${360 - CRUCE2.ang}°: lo que a ${CRUCE2.ang}° le falta para una vuelta`, error: 'GE-CS-vuelta',
+          siFuera: `Es cierto que ${CRUCE2.ang}° y ${360 - CRUCE2.ang}° completan una vuelta. Pero la mirada no da la vuelta entera: va de la calle a un lado de la avenida, que es una recta.` },
+      ],
+      porque: `La avenida es una recta, así que los dos ángulos que forma con la calle son adyacentes y suman 180°. Del otro lado queda el suplemento: 180° − ${CRUCE2.ang}° = ${CRUCE2.sup}°.`,
+    },
+    fuente: 'FHWA, Handbook for Designing Roadways for the Aging Population, cap. 2 (cruces sesgados), con la guía de AASHTO.',
+  };
+
+  // Idea 5: la ruta recta en la carta de Mercator corta a todos los meridianos con el mismo ángulo (correspondientes).
+  const MERC = { ang: 50 }, MERC2 = { ang: 35 };
+  MERC2.sur = 180 - MERC2.ang;
+  const svgMercator = (() => {
+    const a = MERC.ang, xs = [70, 120, 170, 220], y0 = 22, y1 = 206;
+    // La ruta sube hacia el noreste: forma 50° con el norte de cada meridiano.
+    const pend = Math.tan((90 - a) * RAD), xA = 30, yA = 204, xB = 248;
+    const yEn = x => yA - (x - xA) * pend;
+    const cruces = xs.map(x => [x, r1m(yEn(x))]);
+    return `<svg viewBox="0 0 330 240" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <rect x="10" y="${y0 - 10}" width="310" height="${y1 - y0 + 20}" rx="4" style="fill:var(--line)"/>
+      ${xs.map(x => `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="currentColor" stroke-width="1.5"/>`).join('')}
+      <line x1="${xA}" y1="${yA}" x2="${xB}" y2="${r1m(yEn(xB))}" style="stroke:var(--c-o)" stroke-width="3"/>
+      ${cruces.map(([x, y]) => arco(x, y, 24, 90 - a, 90, 'var(--c-h)') + tx(x + 6, y - 28, `${a}°`, 'style="fill:var(--c-h)" font-weight="700"')).join('')}
+      ${tx(xs[0] - 8, y0 + 12, 'N', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(165, 226, 'Carta de Mercator: los meridianos, paralelos', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO5 = {
+    hecho: 'Con la carta de Mercator, el rumbo no cambia',
+    parrafos: [
+      'Los barcos navegan con la carta de Mercator, publicada en 1569, en la que los meridianos, que van de norte a sur, se dibujan como rectas paralelas. Una ruta recta trazada en esa carta es una secante que corta a todos los meridianos, uno tras otro.',
+      [`Como los meridianos son paralelos, la ruta forma con el norte de cada uno el mismo ángulo, porque son ángulos correspondientes. Si con el primero forma ${MERC.ang}°, forma ${MERC.ang}° con todos, y ese ángulo es el rumbo: el timonel lo sigue con la brújula desde la salida y no lo cambia en todo el viaje.`],
+    ],
+    figura: { svg: svgMercator,
+      alt: `Una carta de Mercator con cuatro meridianos paralelos y una ruta recta que los cruza. En cada cruce, la ruta forma ${MERC.ang}° con el norte del meridiano.` },
+    pregunta: {
+      texto: `En la carta, una ruta recta forma ${MERC2.ang}° con el norte del primer meridiano, hacia el este. ¿Qué ángulo forma con el sur del meridiano siguiente, también hacia el este?`,
+      opciones: [
+        { id: 'c', texto: `${MERC2.sur}°`, correcta: true },
+        { id: 'igual', texto: `${MERC2.ang}°, porque la ruta forma el mismo ángulo en cada cruce`, error: 'GE-PAR-todos',
+          siFuera: `Es cierto que la ruta forma ${MERC2.ang}° con el norte de cada meridiano. Pero con el sur, del mismo lado, queda el ángulo vecino, que completa la recta del meridiano.` },
+        { id: 'comp', texto: `${90 - MERC2.ang}°: lo que a ${MERC2.ang}° le falta para el ángulo recto`, error: 'GE-CS1',
+          siFuera: `Es cierto que ${MERC2.ang}° y ${90 - MERC2.ang}° completan un ángulo recto. Pero el norte y el sur de un meridiano forman una recta, y los dos ángulos de la ruta de ese lado suman 180°.` },
+        { id: 'vuelta', texto: `${360 - MERC2.sur}°: lo que falta para completar la vuelta`, error: 'GE-PAR-vuelta',
+          siFuera: `Es cierto que alrededor de un cruce los cuatro ángulos completan 360°. Pero del lado este solo hay dos, el del norte y el del sur, y suman 180°.` },
+      ],
+      porque: `Con el norte del meridiano siguiente, la ruta forma el ángulo correspondiente: ${MERC2.ang}°. El del sur, del mismo lado, es su vecino en la recta del meridiano: 180° − ${MERC2.ang}° = ${MERC2.sur}°.`,
+    },
+    fuente: 'Carta de Mercator (1569) y loxodromas: Esri ArcGIS Blog, «Mercator\'s 500th birthday» (A. Buckley, 2012).',
+  };
+
+  // Idea 6: las curvas de vuelta. Las curvas de nivel hacen de paralelas y la vuelta del zigzag es el quiebre: a + b.
+  const VUELTA = { a: 15, b: 12 }, VUELTA2 = { a: 9, b: 7 };
+  VUELTA.x = VUELTA.a + VUELTA.b; VUELTA2.x = VUELTA2.a + VUELTA2.b;
+  const svgVuelta = (() => {
+    const vx = 290, vy = 125, a = VUELTA.a, b = VUELTA.b, L = 250;
+    const P = [r1m(vx - L * Math.cos(a * RAD)), r1m(vy + L * Math.sin(a * RAD))];
+    const Q = [r1m(vx - L * Math.cos(b * RAD)), r1m(vy - L * Math.sin(b * RAD))];
+    const niveles = [P[1], vy - 30, vy + 30, Q[1]].map(y => `<line x1="10" y1="${r1m(y)}" x2="320" y2="${r1m(y)}" style="stroke:var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/>`).join('');
+    return `<svg viewBox="0 0 330 240" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      ${niveles}
+      <polyline points="${P.join(' ')} ${vx} ${vy} ${Q.join(' ')}" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      ${arco(P[0], P[1], 70, 0, a, 'var(--c-h)')}${tx(P[0] + 76, P[1] - 4, `${a}°`, 'style="fill:var(--c-h)" font-weight="700"')}
+      ${arco(Q[0], Q[1], 70, -b, 0, 'var(--c-h)')}${tx(Q[0] + 76, Q[1] + 16, `${b}°`, 'style="fill:var(--c-h)" font-weight="700"')}
+      ${arco(vx, vy, 40, 180 - b, 180 + a, 'currentColor')}${tx(vx - 46, vy + 5, `${VUELTA.x}°`, 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(165, 228, 'Las curvas de nivel, casi paralelas', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO6 = {
+    hecho: 'En una ladera empinada, el zigzag dobla más cerrado',
+    parrafos: [
+      'La carretera Hiram Bingham sube en zigzag desde Aguas Calientes hasta Machu Picchu, y en unos 9 km de camino gana unos 400 m de altura. En un mapa, la ladera se dibuja con curvas de nivel, las líneas que unen los puntos de la misma altura, que en una ladera pareja salen casi paralelas.',
+      ['Cada tramo cruza las curvas de nivel con un ángulo chico, para que la subida sea suave, y la vuelta dobla entre dos de esas paralelas, así que mide la suma de los dos ángulos:',
+        { linea: ['la vuelta: ', mH(`${VUELTA.a}°`), ' + ', mH(`${VUELTA.b}°`), ` = ${VUELTA.x}°`] },
+        'Por eso, con tramos más suaves la vuelta sale más cerrada, y el manual de carreteras del MTC la llama curva de vuelta.'],
+    ],
+    figura: { svg: svgVuelta,
+      alt: `Un tramo de zigzag sobre curvas de nivel casi paralelas: el tramo de abajo las cruza con ${VUELTA.a}°, el de arriba con ${VUELTA.b}°, y la vuelta entre los dos mide ${VUELTA.x}°.` },
+    pregunta: {
+      texto: `En una ladera más empinada, los tramos tienen que cruzar las curvas de nivel con menos ángulo: ${VUELTA2.a}° uno y ${VUELTA2.b}° el otro. ¿Cuánto mide la vuelta?`,
+      opciones: [
+        { id: 'c', texto: `${VUELTA2.x}°`, correcta: true },
+        { id: 'afuera', texto: `${180 - VUELTA2.x}°: lo que a la suma le falta para 180°`, error: 'GE-QB-afuera',
+          siFuera: `Es cierto que ${VUELTA2.a}° y ${VUELTA2.b}° juntos dan ${VUELTA2.x}°, y que una recta mide 180°. Pero el quiebre no es el ángulo de afuera: entre paralelas, mide la suma de los dos ángulos del lado del vértice.` },
+        { id: 'resta', texto: `${VUELTA2.a - VUELTA2.b}°, la diferencia entre los dos tramos`, error: 'GE-QB-resta',
+          siFuera: 'Es cierto que los dos tramos no cruzan igual las curvas de nivel. Pero la regla no resta: el quiebre junta el ángulo de un tramo con su paralela y el del otro con la suya.' },
+        { id: 'abierta', texto: 'Más abierta que antes, porque la ladera es más empinada', error: 'GE-QB-abierta',
+          siFuera: 'Es cierto que la ladera empinada cambia la vuelta. Pero la cambia al revés: los tramos cruzan las paralelas con ángulos más chicos, y su suma, que es la vuelta, también sale más chica.' },
+      ],
+      porque: `Las curvas de nivel hacen de paralelas y la vuelta es el quiebre, así que mide ${VUELTA2.a}° + ${VUELTA2.b}° = ${VUELTA2.x}°. Con tramos más suaves, la curva de vuelta sale más cerrada.`,
+    },
+    fuente: 'Carretera Hiram Bingham, 8,9 km desde Aguas Calientes (dangerousroads.org); «curvas de vuelta»: Manual de Carreteras DG-2018, MTC.',
+  };
+
   const suma = {
     id: 'suma-de-segmentos',
     titulo: 'Suma de segmentos',
@@ -534,6 +838,7 @@
     },
     // Así se resuelve: cuatro paraderos en orden y el tramo del medio con dos restas. «Ahora tú» pide otras cosas: qué
     // punto está entre los otros, tramos que se pisan, la razón con k y dos de examen.
+    mundo: MUNDO1,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -984,6 +1289,7 @@
     },
     // Así se resuelve: las dos mitades con expresiones (se igualan). «Ahora tú» pide otras cosas: BM con B entre los
     // extremos, dos puntos medios, el punto equidistante con una diferencia y un punto de afuera.
+    mundo: MUNDO2,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1368,6 +1674,7 @@
     },
     // Así se resuelve: el ángulo que falta entre dos consecutivos y su clase. «Ahora tú» pide la clase de una suma, el
     // reloj, consecutivos con x y la vuelta alrededor de un punto.
+    mundo: MUNDO3,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1727,6 +2034,7 @@
     },
     // Así se resuelve: la bisectriz y el suplemento juntos (A, O y E en una recta). «Ahora tú» pide las bisectrices de dos
     // consecutivos, ecuaciones con C(x) y S(x) y el mayor entero.
+    mundo: MUNDO4,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2061,6 +2369,7 @@
       dibujo: esc({ objeto: 'rieles', theta: 60, letras: true, angulos: ['ad', 'ai', 'bi', 'bd'].flatMap(c => ['P', 'Q'].map(k => ({ cruce: k, cuad: c, texto: c === 'ad' || c === 'bi' ? 'θ' : '180° − θ', color: c === 'ad' || c === 'bi' ? 'h' : 'i' }))) }),
     },
     // Así se resuelve: un par con nombre y dos expresiones. «Ahora tú» no dice el par: hay que reconocerlo en la figura.
+    mundo: MUNDO5,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2371,6 +2680,7 @@
     },
     // Así se resuelve: se conoce el quiebre y un tramo; se pide el otro. «Ahora tú» pide el quiebre, un tramo que es
     // varias veces el otro, el ángulo de afuera y el serrucho.
+    mundo: MUNDO6,
     resuelve: {
       pieza: GO,
       generar(s) {
