@@ -1136,6 +1136,8 @@
   const RT = { d: 12, d1: 6, v1: 120, d2: 6, v2: 60, limite: 90 };
   const rtT1 = RT.d1 / RT.v1 * 60, rtT2 = RT.d2 / RT.v2 * 60, rtT = rtT1 + rtT2;   // minutos
   const rtMedia = RT.d / (rtT / 60), rtProm = (RT.v1 + RT.v2) / 2;
+  // Revisión del Escribidor Escribano (28 nov): «los minutos que el auto se ahorró yendo rápido ya quedaron fuera del
+  // tiempo total» se leía al revés (como si ese tiempo no contara); ahora dice que el tiempo total ya salió corto.
   const MUNDO_A3 = {
     hecho: 'El radar de tramo no se engaña con un frenazo',
     parrafos: [
@@ -1143,7 +1145,7 @@
         'Cada cámara lee la placa del auto y anota la hora exacta en que pasa, y una computadora divide la distancia entre las dos cámaras entre el tiempo que tardó el auto.',
       ['Esa cuenta es la rapidez media de la regla, con la distancia d que hay por la carretera entre las dos cámaras:',
         { linea: [Mrm, ' = ', frac('d', MDt)] },
-        'Por eso frenar justo antes de la segunda cámara no sirve de mucho: los minutos que el auto se ahorró yendo rápido ya quedaron fuera del tiempo total, y unos segundos lentos al final casi no lo cambian.'],
+        'Por eso frenar justo antes de la segunda cámara no sirve de mucho: el tiempo total ya salió corto por los kilómetros hechos a toda velocidad, y unos segundos lentos al final casi no lo alargan.'],
     ],
     pregunta: {
       texto: [`Entre dos cámaras hay ${RT.d} km. Un auto recorre los primeros ${RT.d1} km a `, pv(`${RT.v1} km/h`), ` y los últimos ${RT.d2} km a `, pv(`${RT.v2} km/h`), '. ¿Qué rapidez media registra el sistema?'],
@@ -1511,6 +1513,9 @@
   const TC = { v: 250, aviso: 48, orden: 35, vAtras: 250, vAdelante: 230 };
   const tcCierre = TC.v + TC.v, tcD = tcCierre * TC.aviso;          // de frente: 500 m/s y 24 000 m
   const tcAlc = tcD / (TC.vAtras - TC.vAdelante);                     // por detrás, a la misma separación
+  // Revisión del Escribidor Escribano (28 nov): 48 s y 35 s confirmados como el nivel 7 de sensibilidad (de 20 000 a
+  // 42 000 pies) en el folleto de la FAA «Introduction to TCAS II Version 7.1» (copia en SKYbrary) y en SKYbrary; la
+  // fuente suma el folleto.
   const MUNDO_A4 = {
     hecho: 'El avión avisa por segundos, no por kilómetros',
     parrafos: [
@@ -1532,7 +1537,7 @@
       ],
       porque: `Van hacia el mismo lado, así que la separación se cierra con la resta: ${TC.vAtras} − ${TC.vAdelante} = ${TC.vAtras - TC.vAdelante} m/s. Los ${f(tcD, 0)} m se cierran en ${f(tcD, 0)} ÷ ${TC.vAtras - TC.vAdelante} = ${Math.round(tcAlc)} s.`,
     },
-    fuente: 'Tiempos de aviso del sistema anticolisión (TCAS II) a gran altura: FAA, «TCAS awareness», presentación de 2012.',
+    fuente: 'Tiempos de aviso del TCAS II a gran altura: FAA, «Introduction to TCAS II Version 7.1» (2011) y «TCAS awareness» (2012).',
   };
 
   const encuentro = {
@@ -1907,6 +1912,8 @@
   const CO = { orbita: 7.8, suelo: 0.46 };
   const coEste = CO.orbita - CO.suelo, coOeste = -CO.orbita - CO.suelo;
   const coPit = Math.sqrt(CO.orbita ** 2 + CO.suelo ** 2);
+  // Revisión del Escribidor Escribano (28 nov): «el cohete solo gana unos 7,34 km/s con su combustible» era falso tal
+  // como se leía (un cohete gasta bastante más por el aire y la gravedad); ahora dice solo lo que el giro le ahorra.
   const MvCS = sub(Mv, 'cohete/suelo'), MvCo = sub(Mv, 'cohete'), MvS = sub(Mv, 'suelo');
   const MUNDO_A5 = {
     hecho: 'Los cohetes despegan hacia el este para ganar velocidad',
@@ -1916,7 +1923,7 @@
       [`Para quedarse en una órbita baja, un satélite necesita unos ${f(CO.orbita, 1)} km/s vistos desde fuera de la Tierra. ` +
         'Desde el suelo, con + hacia el este, el cohete se ve con su velocidad menos la del suelo:',
         { linea: [MvCS, ' = ', MvCo, ' − ', MvS, ' = ', pv(f(CO.orbita, 1)), ' − ', pv(f(CO.suelo, 2)), ' = ', pv(`${f(coEste, 2)} km/s`)] },
-        `El giro le regala casi medio kilómetro por segundo, y el cohete solo gana unos ${f(coEste, 2)} km/s con su combustible.`],
+        'El giro le regala casi medio kilómetro por segundo, que el cohete ya no tiene que ganar quemando combustible.'],
     ],
     pregunta: {
       texto: ['Si un cohete despegara de Kourou hacia el oeste, contra el giro de la Tierra, ¿cuánta rapidez tendría que ganar respecto al suelo para llegar a los mismos ', pv(`${f(CO.orbita, 1)} km/s`), ' vistos desde fuera?'],
