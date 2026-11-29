@@ -169,3 +169,4 @@ contra los límites semanales de los planes.
 | geometria.puntos-notables | «En el mundo» (6 ideas) | 333 426 | 32 min | 90 herramientas |
 | trigonometria.angulos-en-posicion-normal | «En el mundo» (5 ideas) | 322 625 | 28 min | 83 herramientas |
 | geometria.triangulos | «En el mundo» (6 ideas) | 334 753 | 38 min | 84 herramientas |
+| geometria (revisor A: segmentos, circunferencia, congruencia) | revisión de «En el mundo» | 265 777 | 16 min | 64 herramientas |
