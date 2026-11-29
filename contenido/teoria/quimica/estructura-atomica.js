@@ -557,6 +557,35 @@
       respuesta: [letra('A'), ', 76 partículas'] },
   ];
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el yodo-131 y la tiroides. Los isótopos tienen el mismo Z y
+  // reaccionan igual, así que la tiroides guarda el yodo-131 como si fuera yodo común; el núcleo del yodo-131 sí cambia
+  // (proceso nuclear: pasa a xenón-131) y su radiación daña la glándula. Fuentes: OMS, preguntas sobre el yoduro de
+  // potasio en emergencias nucleares (2025: bloquea la captación del yodo radiactivo) y sobre Chernóbil (más de 6000
+  // casos de cáncer de tiroides hasta 2005 entre quienes tomaron leche con yodo radiactivo siendo niños). Números propios
+  // (Z = 53; N = 74 y 78), ninguno del juego, de Predice ni de «Ahora tú». No toca el Na⁺ de la Predice.
+  const MUNDO_NUCLEO = {
+    hecho: 'La tiroides no distingue el yodo radiactivo del común',
+    parrafos: [
+      'La tiroides usa el yodo de la sal yodada para fabricar sus hormonas. En 1986, el accidente de la central nuclear de Chernóbil soltó yodo-131, que es radiactivo, y ese yodo cayó sobre los pastos y pasó a la leche; entre quienes tomaron esa leche siendo niños hubo después miles de casos de cáncer de tiroides.',
+      ['El yodo-131 y el yodo común, el yodo-127, tienen los mismos 53 protones y solo difieren en sus neutrones:',
+        { linea: ['127 = ', Pz('53'), ' + ', Nn('74'), '   ·   131 = ', Pz('53'), ' + ', Nn('78')] },
+        'Son isótopos, así que reaccionan igual y la tiroides guarda los dos sin distinguirlos. Su diferencia está en el núcleo: el del yodo-131 se transforma en xenón y suelta la radiación que daña la glándula.'],
+    ],
+    figura: ATOMO({ atomos: [{ Z: 53, N: 74, e: null, titulo: 'yodo-127', rotulo: 'A = 127' }, { Z: 53, N: 78, e: null, titulo: 'yodo-131', rotulo: 'A = 131' }] }),
+    pregunta: {
+      texto: 'Ante un accidente así, la OMS recomienda tomar a tiempo pastillas de yoduro de potasio, que llevan yodo-127. ¿Por qué protegen la tiroides?',
+      opciones: [
+        { id: 'c', texto: 'La tiroides se llena de yodo común y guarda menos yodo-131', correcta: true },
+        { id: 'anula', texto: 'El yodo común anula la radiación que suelta el yodo-131', error: 'QM-ISOTOPO-ANULA',
+          siFuera: 'Es cierto que la pastilla protege del yodo-131. Pero el yodo común no cambia el núcleo del otro, y el yodo-131 que entra sigue soltando radiación: la pastilla sirve porque la tiroides, ya llena, guarda menos yodo-131.' },
+        { id: 'otro', texto: 'Con otros neutrones, el yodo-131 es otro elemento y se rechaza', error: 'QM-ISOTOPO-ELEMENTO',
+          siFuera: 'Es cierto que el yodo-131 tiene más neutrones que el común. Pero el elemento lo deciden los protones, y los dos tienen 53: el yodo-131 es yodo, y si la tiroides tiene sitio, lo guarda igual.' },
+      ],
+      porque: 'Los dos son isótopos del yodo, con 53 protones, y reaccionan igual: la tiroides no elige entre ellos. Si ya está llena de yodo-127, le queda poco sitio para el yodo-131.',
+    },
+    fuente: 'Yoduro de potasio ante el yodo-131 y cáncer de tiroides tras Chernóbil (más de 6000 casos hasta 2005): OMS.',
+  };
+
   const nucleo = {
     id: 'nucleo-identidad',
     titulo: 'Partículas, isótopos e iones',
@@ -654,6 +683,7 @@
       // mostraba el carbono-14 que pasa a nitrógeno-14 junto a «el núcleo no cambia».
       dibujo: ATOMO({ atomos: [{ Z: 11, N: 12, titulo: 'sodio' }, { Z: 11, N: 12, e: 10, titulo: 'Na', carga: 1, sale: { n: 1 }, rotulo: 'carga: 11 − 10 = +1', rotuloColor: 'h' }] }),
     },
+    mundo: MUNDO_NUCLEO,
     resuelve: {
       pieza: 'quim-atomo',
       generar(s) {
@@ -967,6 +997,32 @@
       respuesta: [letra('D'), ', que el hidrógeno dé pocos colores'] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el letrero de neón. Bohr: el electrón solo ocupa niveles
+  // fijos y, al bajar, suelta la diferencia como luz de un color fijo; por eso el neón brilla siempre rojo anaranjado y,
+  // para el azul, los letreros usan argón con un poco de mercurio. La pregunta va al átomo sin niveles (antes de Bohr):
+  // bajadas de cualquier tamaño, luz de todos los colores. No repite la prueba de llama (ejemplo «La firma de cada
+  // elemento») ni el castillo de la apertura. Fuentes: APS News (dic. 2015, «Neon lights debut at Paris Motor Show»:
+  // Claude, 1910, tubos rojos), NIST (el neón da rojo anaranjado) e IAEI Magazine (tabla de gases: argón con mercurio, azul).
+  const MUNDO_MODELOS = {
+    hecho: 'El neón de un letrero brilla siempre rojo anaranjado',
+    parrafos: [
+      'Un letrero de neón es un tubo de vidrio con un poco de gas neón y un electrodo en cada punta. Cuando pasa la corriente, el gas brilla con un rojo anaranjado que es siempre el mismo, y para que un tubo dé luz azul, el fabricante tiene que cambiar de gas: usa argón con un poco de mercurio.',
+      'La corriente les da energía a los electrones del neón, que suben a niveles más altos. Al bajar, cada electrón suelta la diferencia de energía entre dos niveles, y como los niveles del neón son fijos, esas diferencias también lo son: salen siempre los mismos colores, que juntos se ven rojo anaranjado.',
+    ],
+    pregunta: {
+      texto: 'Antes de Bohr, se pensaba que el electrón podía tener cualquier energía. Si fuera así, ¿qué luz daría el tubo de neón?',
+      opciones: [
+        { id: 'c', texto: 'Una mezcla de todos los colores, sin un color propio', correcta: true },
+        { id: 'gas', texto: 'El mismo rojo anaranjado, porque ese color es del neón', error: 'QM-COLOR-SUSTANCIA',
+          siFuera: 'Es cierto que el rojo anaranjado es propio del neón. Pero lo que fija ese color son sus niveles: si el electrón pudiera tener cualquier energía, bajaría en saltos de cualquier tamaño y saldría luz de todos los colores.' },
+        { id: 'corriente', texto: 'Su color dependería solo de cuánta corriente le das', error: 'QM-COLOR-INTENSIDAD',
+          siFuera: 'Es cierto que con más corriente el tubo brilla más, porque más electrones suben y bajan. Pero sin niveles fijos cada bajada podría ser de cualquier tamaño, así que con poca o con mucha corriente saldrían todos los colores.' },
+      ],
+      porque: 'Con niveles fijos, cada bajada suelta una energía fija, que es un color fijo. Sin niveles, las bajadas serían de cualquier tamaño, y la luz del tubo traería todos los colores mezclados.',
+    },
+    fuente: 'Letreros de neón y el color de cada gas: APS News (2015), NIST e IAEI Magazine; modelo de Bohr (1913).',
+  };
+
   const modelos = {
     id: 'modelos-atomicos',
     titulo: 'Modelos atómicos',
@@ -1056,6 +1112,7 @@
       voz: 'Un modelo vale por lo que explica, no por lo bonito del dibujo.',
     },
     // Así se resuelve: el verdadero o falso de «Ahora tú» (tipo examen), con otra semilla.
+    mundo: MUNDO_MODELOS,
     resuelve: {
       pieza: 'quim-lamina',
       generar(s) {
@@ -1328,6 +1385,36 @@
       respuesta: [letra('B'), ', ', Oo(10), ' orbitales'] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): el helio que no arde. En el nivel 1, ℓ solo vale 0: un
+  // orbital y dos electrones (2n²). El helio llena su único nivel; el hidrógeno deja un sitio libre y lo llena al unirse con
+  // el oxígeno. Fuentes: History.com y World History Encyclopedia (Hindenburg, Lakehurst, 6 de mayo de 1937, 36 muertos de
+  // 97 a bordo; diseñado para helio, inflado con hidrógeno por la restricción de exportación de EE. UU.). La pregunta pide
+  // los niveles 1 y 2 (10, el neón): ni el 32 de Predice ni su cuenta.
+  const MUNDO_CUANTICOS = {
+    hecho: 'El globo de helio no arde; el de hidrógeno, sí',
+    parrafos: [
+      'El 6 de mayo de 1937, el dirigible Hindenburg se incendió al aterrizar en Estados Unidos, y murieron 36 de las 97 personas que llevaba. Iba inflado con hidrógeno, que arde al juntarse con el oxígeno del aire, aunque lo habían diseñado para helio, el gas que no arde y que hoy infla los globos de las fiestas.',
+      ['En el nivel 1, ℓ solo puede valer 0, así que ese piso tiene un único orbital, el 1s, y guarda dos electrones:',
+        { linea: ['n = 1:  2 · 1² = ', Ee('2 electrones')] },
+        'El helio tiene dos electrones y llena ese nivel: no le sobra ni le falta ninguno para compartir. El hidrógeno tiene uno solo y deja libre un sitio, que llena al unirse con el oxígeno del aire.'],
+    ],
+    figura: HOTEL([{ nombre: '1s', e: 2 }], { rotulo: 'Helio: el piso 1, lleno con dos' }),
+    pregunta: {
+      texto: 'Un átomo que llena por completo sus niveles 1 y 2, y nada más, tampoco reacciona. ¿Cuántos electrones tiene?',
+      opciones: [
+        { id: 'c', texto: '10', correcta: true },
+        { id: 'ultimo', texto: '8', error: 'QM-SOLO-ULTIMO',
+          siFuera: 'Ocho electrones caben en el nivel 2, bien contados. Pero el átomo también llena el nivel 1, que guarda otros dos, y esos electrones cuentan igual.' },
+        { id: 'orbitales', texto: '5', error: 'QM-ORBITAL-ELECTRON',
+          siFuera: 'Cinco son los orbitales de los niveles 1 y 2 juntos, uno en el primero y cuatro en el segundo. Pero en cada orbital caben dos electrones, así que faltó multiplicar por 2.' },
+        { id: '2n', texto: '6', error: 'QM-2N',
+          siFuera: 'Es cierto que el nivel 1 guarda dos electrones. Pero el nivel 2 no guarda cuatro: tiene el 2s y el 2p, con cuatro orbitales, así que guarda 2 · 2² = 8.' },
+      ],
+      porque: 'El nivel 1 guarda 2 · 1² = 2 electrones y el nivel 2, 2 · 2² = 8: juntos son 10, los del neón, otro gas que no arde.',
+    },
+    fuente: 'Hindenburg (1937, 36 muertos de 97, inflado con hidrógeno): History.com y World History Encyclopedia.',
+  };
+
   const cuanticos = {
     id: 'numeros-cuanticos',
     titulo: 'Niveles, subniveles y orbitales',
@@ -1414,6 +1501,7 @@
     },
     // Así se resuelve: los tres primeros tipos de «Ahora tú» (orbitales de un subnivel, electrones de un subnivel y de
     // un nivel), con otras semillas y las mismas cuentas (2ℓ + 1 y dos por orbital).
+    mundo: MUNDO_CUANTICOS,
     resuelve: {
       pieza: 'quim-hotel',
       generar(s) {
@@ -1723,6 +1811,39 @@
       respuesta: [letra('E'), ', ', Z, ' = ', Pz(33)] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): el americio y la fila de los actínidos. Hasta 1944 la tabla
+  // ponía al uranio entre los metales del bloque d, debajo del wolframio, y con esa química no se identificaban los
+  // elementos 95 y 96. Seaborg propuso que desde el actinio se llena una capa f, como el 4f de las tierras raras; con la
+  // química del europio y del gadolinio identificaron el americio y el curio (1944-1945). Lo explica el orden de llenado:
+  // después del 7s (7), el 5f y el 6d cuestan 8 y gana el de menor n. El americio va en la cámara de ionización de la
+  // mayoría de los detectores de humo. Fuentes: Los Alamos, Actinide Research Quarterly («Source of the actinide
+  // concept»); LBL, «Glenn Seaborg's Greatest Hits». Al principio se escogieron las tierras raras y el neodimio, pero
+  // «Tabla periódica» (idea 3) ya los usa (29 nov): un hecho, una vez. La pregunta va a la fila 6 (4f contra 5d y 6p).
+  const MUNDO_CONFIG = {
+    hecho: 'El americio de los detectores se halló moviendo una fila',
+    parrafos: [
+      'La mayoría de los detectores de humo que ves en el techo de oficinas y centros comerciales lleva una pizca de americio, un elemento que se fabrica en reactores nucleares. El químico Glenn Seaborg y su equipo lo identificaron en 1944, después de fallar mientras lo buscaban con la química de otros metales.',
+      ['Hasta entonces, la tabla ponía al uranio debajo del wolframio, como si en la fila 7 se llenara el 6d. Pero después del 7s el 5f empata con el 6d y gana por su menor n:',
+        { linea: ['7s: 7 + 0 = 7'] },
+        { linea: ['5f: 5 + 3 = 8   ·   6d: 6 + 2 = 8'] },
+        'Seaborg propuso que desde ahí se llena el 5f, un subnivel f como el que llenan las tierras raras en la fila 6.'],
+      'Con esa idea buscaron el elemento 95 con la química del europio, la tierra rara que tiene su mismo lugar en la fila de arriba, y así lo separaron: era el americio.',
+    ],
+    figura: HOTEL([{ nombre: '7s', e: 2 }, { nombre: '5f', e: 7 }, { nombre: '6d', e: 0, vacia: true }], { precios: true, rotulo: 'Americio: [Rn] 7s² 5f⁷' }),
+    pregunta: {
+      texto: 'En la fila 6, la del oro, el último nivel es el 6s, que cuesta 6. ¿Qué subnivel se llena después?',
+      opciones: [
+        { id: 'c', texto: 'El 4f, que empata con el 5d y tiene menor n', correcta: true },
+        { id: '6p', texto: 'El 6p, porque está en el mismo piso que el 6s', error: 'QM-PISO-ANTES',
+          siFuera: 'Es cierto que el 6p está en el mismo piso que el 6s. Pero cuesta 6 + 1 = 7, igual que el 4f y el 5d, y a igual precio se llena primero el de menor n.' },
+        { id: '5d', texto: 'El 5d, porque un subnivel d se llena antes que uno f', error: 'QM-D-ANTES-F',
+          siFuera: 'Es cierto que en la fila 4 el 3d entra después del 4s. Pero manda el precio, no la letra: el 5d cuesta 5 + 2 = 7, igual que el 4f, y a igual precio gana el de menor n.' },
+      ],
+      porque: 'El 4f, el 5d y el 6p cuestan 7, y a igual n + ℓ se llena primero el de menor n, el 4f: por eso las tierras raras forman la fila suelta de arriba.',
+    },
+    fuente: 'Seaborg y los actínidos (1944): Los Alamos, Actinide Research Quarterly, y LBL; americio en detectores de humo.',
+  };
+
   const configuracion = {
     id: 'configuracion-electronica',
     titulo: 'Configuración electrónica',
@@ -1811,6 +1932,7 @@
     },
     // Así se resuelve: la configuración completa de un átomo neutro del cuarto piso (Z de 21 a 36), del mismo tipo que
     // el primer «Ahora tú», con otras semillas; las cuentas, del mismo configNeutro.
+    mundo: MUNDO_CONFIG,
     resuelve: {
       pieza: 'quim-hotel',
       generar(s) {
@@ -2072,6 +2194,36 @@
       respuesta: [letra('C'), ', [Kr] 5s² 4d¹⁰'] },
   ];
 
+  // «En el mundo» de la idea 5 (29 nov; docs/teoria.md, 4k): el bloqueador de óxido de zinc. El Zn²⁺ pierde primero los
+  // dos del 4s (mayor n) y conserva el 3d lleno; sin sitio libre cerca, solo la luz ultravioleta paga el salto de un
+  // electrón (en el sólido, al 4s vacío del zinc): absorbe el UV y devuelve la luz visible, por eso se ve blanco. La
+  // pregunta va al Cu²⁺ (3d⁹, con un sitio libre: absorbe luz visible y se ve azul en agua). Fuentes: Cole y otros,
+  // Photodermatology, Photoimmunology & Photomedicine (2016, PubMed 26431814: el óxido de zinc protege sobre todo
+  // absorbiendo el UV; en la luz visible casi no absorbe y refleja); color del Cu²⁺ (3d⁹) frente al Zn²⁺ (3d¹⁰) incoloro
+  // y el sulfato de zinc incoloro en agua: textos de química inorgánica. No usa el hierro ni el sulfato ferroso de Predice.
+  const MUNDO_IONES = {
+    hecho: 'El bloqueador de óxido de zinc se ve blanco',
+    parrafos: [
+      'En el altiplano, donde el sol de mediodía quema la piel más rápido que en la costa, muchos bloqueadores llevan óxido de zinc, el polvo que pinta de blanco la crema. Ese polvo absorbe casi toda la luz ultravioleta, que es la que quema, y devuelve la luz visible de todos los colores, por eso se ve blanco.',
+      ['En ese óxido, el zinc está como Zn²⁺: pierde primero los dos electrones del 4s, el nivel más alto, y conserva lleno el 3d:',
+        { linea: ['Zn: [Ar] 4s² 3d¹⁰   ·   ', 'Zn²⁺: [Ar] 3d¹⁰'] },
+        'Para absorber luz, un electrón tiene que saltar a un sitio libre, y como el 3d está lleno, el más cercano queda tan arriba que solo la luz ultravioleta paga ese salto.'],
+    ],
+    figura: CAJAS([{ nombre: '4s', e: 2, cajas: 1, sale: 2 }, { nombre: '3d', e: 10, cajas: 5 }], { rotulo: 'Zn²⁺: [Ar] 3d¹⁰, lleno' }),
+    pregunta: {
+      texto: 'Disuelto en agua, el sulfato de cobre da un líquido azul, porque su Cu²⁺ absorbe parte de la luz visible. ¿Qué tiene el Cu²⁺ que no tiene el Zn²⁺?',
+      opciones: [
+        { id: 'c', texto: 'Un sitio libre en su 3d, que queda con 9 electrones', correcta: true },
+        { id: 'ultimo', texto: 'Electrones en el 4s, porque pierde primero los del 3d', error: 'QM-ULTIMO',
+          siFuera: 'Es cierto que en el cobre el 3d se llenó después del 4s. Pero quitar electrones no deshace el llenado: el Cu²⁺ pierde primero el del 4s, el nivel más alto, y uno del 3d, que queda con 9.' },
+        { id: 'sulfato', texto: 'Nada: el azul lo pone el sulfato, no el cobre', error: 'QM-COLOR-ANION',
+          siFuera: 'Es cierto que el sulfato también está en el líquido. Pero el sulfato de zinc, con el mismo sulfato, da un líquido transparente: el azul viene del Cu²⁺, que tiene un sitio libre en su 3d.' },
+      ],
+      porque: 'El cobre es [Ar] 4s¹ 3d¹⁰, y el Cu²⁺ pierde el del 4s, el nivel más alto, y uno del 3d. Su 3d queda con 9 y un sitio libre tan cerca que la luz visible alcanza para el salto.',
+    },
+    fuente: 'Óxido de zinc, filtro que absorbe el ultravioleta: Cole y otros, Photodermatol. Photoimmunol. Photomed. (2016).',
+  };
+
   const configIones = {
     id: 'configuracion-iones',
     titulo: 'Configuración de los iones',
@@ -2162,6 +2314,7 @@
       dibujo: CAJAS([{ nombre: '4s', e: 2, cajas: 1, sale: 2 }, { nombre: '3d', e: 6, cajas: 5, sale: 1 }], { rotulo: 'Fe³⁺: [Ar] 3d⁵' }),
     },
     // Así se resuelve: la configuración de un catión con d, del mismo tipo que el tercer «Ahora tú», con otras semillas.
+    mundo: MUNDO_IONES,
     resuelve: {
       pieza: 'quim-objeto',
       generar(s) {
@@ -2446,6 +2599,35 @@
       respuesta: [letra('A'), ', (5; 1; 0; −½)'] },
   ];
 
+  // «En el mundo» de la idea 6 (29 nov; docs/teoria.md, 4k): el contraste de gadolinio. El Gd³⁺ es [Xe] 4f⁷: siete
+  // electrones en siete orbitales, uno por caja por Hund, siete solos, el máximo posible; muy paramagnético, acorta el
+  // tiempo de relajación del agua y los tejidos se ven más claros en la imagen T1. Fuentes: revisiones en PMC (NIH) sobre
+  // agentes de contraste de gadolinio (PMC4537356 y PMC9221011: 4f⁷, siete electrones desapareados, el mayor número posible;
+  // decenas de millones de estudios con contraste al año). La pregunta va al Lu³⁺ (4f¹⁴, diamagnético). Ni el Fe²⁺ ni sus
+  // 4 solos de Predice.
+  const MUNDO_HUND = {
+    hecho: 'El gadolinio aclara las imágenes de una resonancia magnética',
+    parrafos: [
+      'Para ver mejor un tumor o una inflamación en una resonancia magnética, en el hospital inyectan un contraste con gadolinio, una de las tierras raras. En el mundo se hacen decenas de millones de estos estudios cada año, porque el gadolinio hace que los tejidos a los que llega se vean más claros en la imagen.',
+      ['En el contraste, el gadolinio está como ion Gd³⁺, con siete electrones en el 4f:',
+        { linea: ['Gd³⁺: [Xe] 4f⁷'] },
+        'Como el 4f tiene siete orbitales, por la regla de Hund cada electrón ocupa una caja vacía y los siete quedan solos, el máximo posible. Sus imanes no se anulan, así que el Gd³⁺ es muy paramagnético y cambia cómo responde el agua cercana.'],
+    ],
+    figura: CAJAS([{ nombre: '4f', e: 7, cajas: 7 }], { ml: true, desapareados: true, rotulo: 'Gd³⁺: 4f⁷, siete electrones solos' }),
+    pregunta: {
+      texto: 'El lutecio, que cierra la misma fila de tierras raras, forma el ion Lu³⁺, con 14 electrones en el 4f. ¿Serviría igual de contraste?',
+      opciones: [
+        { id: 'c', texto: 'No: sus 14 electrones forman 7 parejas y sus imanes se anulan', correcta: true },
+        { id: 'mas', texto: 'Sí, y mejor: tiene el doble de electrones en el 4f', error: 'QM-MAS-E-MAS-IMAN',
+          siFuera: 'Es cierto que el Lu³⁺ tiene el doble de electrones en el 4f. Pero lo que siente el imán son los electrones solos, y con 14 electrones en 7 cajas todos tienen pareja: el Lu³⁺ es diamagnético.' },
+        { id: 'cajas', texto: 'Sí, igual: sus siete cajas tienen electrones', error: 'QM-CAJA-OCUPADA',
+          siFuera: 'Es cierto que las siete cajas del 4f tienen electrones. Pero en cada una hay dos, de espín opuesto, y sus imanes se anulan: lo que cuenta son las cajas con un electrón solo, y no queda ninguna.' },
+      ],
+      porque: 'Con 14 electrones, después de poner uno en cada una de las 7 cajas, cada caja recibe un segundo de espín opuesto: no queda ninguno solo y el Lu³⁺ es diamagnético.',
+    },
+    fuente: 'Gd³⁺ (4f⁷, siete electrones solos) en los contrastes de resonancia magnética: revisiones en PMC, NIH.',
+  };
+
   const desapareados = {
     id: 'desapareados-isoelectronicos',
     titulo: 'Hund y el último electrón',
@@ -2540,6 +2722,7 @@
       dibujo: { pieza: 'quim-cajas', datos: { paleta: 'zne', ml: true, desapareados: true, filas: [{ nombre: '3d', e: 6, cajas: 5 }], ultimos: [{ fila: 0, caja: 0, j: 1 }], rotulo: 'Fe²⁺: (3; 2; −2; −½)' } },
     },
     // Así se resuelve: los desapareados de un ion con d, del mismo tipo que el quinto «Ahora tú», con otras semillas.
+    mundo: MUNDO_HUND,
     resuelve: {
       pieza: 'quim-cajas',
       generar(s) {

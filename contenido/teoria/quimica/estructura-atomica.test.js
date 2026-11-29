@@ -40,6 +40,11 @@ const fichas = x => (x === null || x === undefined || typeof x !== 'object' ? []
   : typeof x.v === 'string' && /^c-/.test(x.v) ? [x] : Object.values(x).flatMap(fichas));
 
 test('las seis ideas en el orden aprobado, con los id que guardan el avance', () => {
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente, después de la regla.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   assert.deepEqual(def.ideas.map(i => i.id), ['nucleo-identidad', 'modelos-atomicos', 'numeros-cuanticos', 'configuracion-electronica', 'configuracion-iones', 'desapareados-isoelectronicos']);
   assert.deepEqual(def.ideas.map(i => i.titulo), ['Partículas, isótopos e iones', 'Modelos atómicos', 'Niveles, subniveles y orbitales', 'Configuración electrónica', 'Configuración de los iones', 'Hund y el último electrón']);
   assert.deepEqual(def.laboratorioIdeas, { 'nube-orbital': ['numeros-cuanticos'], 'arma-ion': ['nucleo-identidad'], 'cajas-ion': ['configuracion-iones', 'desapareados-isoelectronicos'] });
@@ -93,6 +98,8 @@ function lecturas(i) {
   add('predice', [i.predice.pregunta, i.predice.datos, i.predice.opciones.map(o => [o.texto, o.siFuera])]);
   for (const [k, p] of i.mira.pasos.entries()) add(`mira ${k + 1}`, [p.texto, p.ecuacion]);
   add('regla', [i.regla.texto, i.regla.ecuacion, i.regla.condicion]);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): lo que se lee también lleva los colores de la unidad.
+  if (i.mundo) add('mundo', [i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta.texto, i.mundo.pregunta.opciones.map(o => [o.texto, o.siFuera]), i.mundo.pregunta.porque]);
   for (const [k, e] of i.ejemplos.entries()) add(`ejemplo ${k + 1}`, [e.enunciado, e.alternativas, e.datos, e.solucion.map(x => [x.texto, x.ecuacion]), e.respuesta]);
   for (let s = 0; s < 60; s++) {
     const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
@@ -110,6 +117,7 @@ function figuras(i) {
   i.mira.pasos.forEach((p, k) => con(`mira ${k + 1}`, { datos: i.mira.datos, estado: p.estado }, i.mira.pieza));
   i.ejemplos.forEach((e, k) => con(`ejemplo ${k + 1}`, e.figura));
   if (i.regla.dibujo) con('regla', i.regla.dibujo, i.regla.dibujo.pieza || i.mira.pieza);
+  if (i.mundo && i.mundo.figura) con('mundo', i.mundo.figura, i.mundo.figura.pieza);
   for (let s = 0; s < 60; s++) {
     const a = i.ahoraTu.generar(s);
     if (a.dibujo) con(`ahora tú ${s}`, a.dibujo, i.ahoraTu.pieza);
