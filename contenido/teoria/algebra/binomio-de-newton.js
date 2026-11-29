@@ -360,16 +360,15 @@
   // Un hecho real que la regla de cada idea explica, con su fuente, y una pregunta que se responde con esa regla en otro
   // caso. Ninguno repite las tres monedas de la apertura ni los objetos de los ejemplos (cenefas, losetas), ninguno trae
   // la respuesta de una Predice (Teoria.problemas, regla mundo-predice) y las cuentas las hace el código. Contextos
-  // distintos en cada idea: el museo de ciencia (tabla de Galton), el laboratorio (cloro), la medicina (PCR), la lectura (braille), la
+  // distintos en cada idea: el museo de ciencia (tabla de Galton), el laboratorio (cloro), la computadora (código 8b/10b), la lectura (braille), la
   // electricidad (líneas de alta tensión) y el celular (PIN). Datos verificados en la web el 29 nov:
   //   1. (Cambiado el 29 nov: el trigo repetía la genética; ahora, la tabla de Galton, con sus fuentes encima de
   //      MUNDO_TRIGO, que conserva el nombre para no mover la idea.)
   //   2. Cloro: 75,76 % de cloro-35 y 24,24 % de cloro-37 (CIAAW), más o menos 3 a 1; con dos cloros, los picos M, M + 2
   //      y M + 4 del espectro de masas en 9:6:1 (Chemguide, «The M+2 peak»; LibreTexts, compuestos con halógenos). Con
   //      tres cloros, (3 + 1)³ da 27:27:9:1 (con las abundancias exactas, 100 : 96 : 31 : 3).
-  //   3. Regla de Wallace (Wallace y otros, Nucleic Acids Research 6: 3543-3557, 1979): Td = 2(A + T) + 4(G + C) °C,
-  //      solo para cebadores cortos (guía de cebadores de Cornell; OpenWetWare, «Primer Tm estimation methods»). El
-  //      cebador de 14 letras y el de 12 son casos propios. La PCR es la prueba molecular de la covid-19.
+  //   3. (Cambiado el 29 nov por la mesa de Gerson: la regla de Wallace de la PCR; ahora, el código 8b/10b, con sus
+  //      fuentes encima de MUNDO_BITS.)
   //   4. Celda de braille: 6 puntos, 64 combinaciones contando la vacía; braille de 8 puntos, 256 (BANA, «Eight-dot
   //      braille»; Wikipedia, «Braille Patterns»). Las cifras son las letras de la a a la j después del signo de número
   //      (⠼, puntos 3-4-5-6, el mismo en el braille del español). Las 27 letras del español con sus mayúsculas y las 10
@@ -469,29 +468,40 @@
     };
   })();
 
-  const MUNDO_PCR = (() => {
-    const n = 14, T = 44, k = (T - 2 * n) / 2, T2 = T + 1;
+  // Mesa de Gerson (29 nov): la regla de Wallace de la PCR quedaba forzada en un binomio y era biología molecular; se
+  // cambia por el código 8b/10b, donde cada bit elige de verdad entre dos valores, como cada paréntesis. Datos verificados
+  // en la web el 29 nov: A. X. Widmer y P. A. Franaszek, «A DC-Balanced, Partitioned-Block, 8B/10B Transmission Code»,
+  // IBM Journal of Research and Development 27 (1983); patente US 4 486 739 (IBM): cada palabra de 10 bits tiene
+  // desequilibrio 0, +2 o −2 (cinco y cinco, seis y cuatro, cuatro y seis); lo usan Serial ATA, PCI Express 1.x y 2.x y
+  // USB 3.0, entre otros (el USB ya sale en division-de-polinomios por su CRC: aquí se nombra el cable SATA del disco).
+  // Cuentas: 10 − 2k = 0 da k = 5; con 9 bits, k = 4,5; la pregunta, 10 − 2k = 2, da k = 4 ceros y 6 unos. Sin los
+  // números de la Predice ((x² + 1/x)⁵, exponentes 10, 7, 4, 1, −2, −5).
+  const MUNDO_BITS = (() => {
+    const n = 10, k = n / 2, n9 = 9, d = 2, kd = (n - d) / 2;
+    const uno = PA('x'), cero = SB('x⁻¹'), kk = SB('k');
     return {
-      hecho: 'Las letras G y C sostienen más el ADN',
+      hecho: 'Los cables rápidos equilibran sus unos y sus ceros',
       parrafos: [
-        'La prueba molecular PCR, la que detecta la covid-19, copia un trozo de ADN con cebadores, hebras cortas que se pegan al ADN buscado y se sueltan al calentarse. Un par G con C se sostiene con tres puentes de hidrógeno y un par A con T, con dos, así que cada G o C retrasa la separación.',
-        ['Para cebadores cortos, los laboratorios usan la regla de Wallace: cada A o T suma 2 °C y cada G o C suma 4 °C. Es como elevar un binomio a la cantidad n de letras, donde cada letra elige ', PA('x²'), ' o ', SB('x⁴'), ', y el exponente del término con ', SB('k'), ' letras G o C es la temperatura:',
-          { linea: ['(', PA('x²'), ' + ', SB('x⁴'), ')ⁿ   →   2(n − ', SB('k'), ') + 4', SB('k'), ' = 2n + 2', SB('k')] }],
-        [`Con ${n} letras el exponente es ${2 * n} + 2k, y para que el cebador se suelte a ${T} °C:`,
-          { linea: [`${2 * n} + 2`, SB('k'), ` = ${T}   →   `, SB('k'), ` = ${k}`] },
-          `Para ${T2} °C, k saldría ${f((T2 - 2 * n) / 2, 1)}, que no es natural, de modo que con esta regla ningún cebador de ${n} letras se suelta a ${T2} °C.`],
+        `El cable SATA, que une el disco de una computadora con la placa madre, manda cada byte de 8 bits como una palabra de ${n} bits, con el código 8b/10b que IBM publicó en 1983. Así cada palabra lleva casi tantos unos como ceros, y el voltaje promedio de la línea no se desvía hacia un lado.`,
+        [`Cada bit elige un 1 o un 0, como cada paréntesis de un binomio. Si cada 1 vale `, uno, ' y cada 0 vale ', cero, ', el exponente dice cuántos unos sobran, y en el término con ', kk, ' ceros vale:',
+          { linea: ['(', uno, ' + ', cero, `)${'¹⁰'}   →   1 · (${n} − `, kk, ') − 1 · ', kk, ` = ${n} − 2`, kk] },
+          { linea: [`${n} − 2`, kk, ' = 0   →   ', kk, ` = ${k}`] },
+          `Con ${n9} bits, k saldría ${f(n9 / 2, 1)}, que no es natural, y ninguna palabra de ${n9} bits queda equilibrada.`],
       ],
       pregunta: {
-        texto: 'Un cebador corto de 12 letras debe soltarse a 38 °C según la regla de Wallace. ¿Cuántas letras G o C necesita?',
+        texto: `El código también usa palabras de ${n} bits a las que les sobran ${d} unos, con exponente ${d}. ¿Cuántos unos tienen?`,
         opciones: [
-          { id: 'c', texto: String((38 - 24) / 2), correcta: true },
-          { id: 'mitad', texto: '6, la mitad de las letras', error: 'TAL-BN-MITAD', siFuera: 'Mitad y mitad es un buen punto de partida, pero con 6 letras G o C el exponente es 24 + 12 = 36: ese cebador se suelta a 36 °C.' },
-          { id: 'cuatro', texto: '9 o 10, porque 38 entre 4 da 9,5', error: 'TAL-BN-UNO', siFuera: 'Bien que cada G o C sume 4. Pero las letras A o T también suman 2 cada una: el exponente es 2(12 − k) + 4k, no solo 4k.' },
-          { id: 'dos', texto: '19, porque 38 entre 2 da 19', error: 'TAL-BN-UNO', siFuera: 'Bien que cada letra sume al menos 2. Pero 19 letras no caben en un cebador de 12: las que suman 4 son las G o C.' },
+          { id: 'c', texto: `${n - kd} unos y ${kd} ceros`, correcta: true },
+          { id: 'exp', texto: `${d} unos y ${n - d} ceros`, error: 'TAL-BN-EXPONENTES',
+            siFuera: `Bien que el exponente sea ${d}. Pero el exponente cuenta cuántos unos sobran, no cuántos hay: con ${d} unos y ${n - d} ceros sobrarían ${n - 2 * d} ceros.` },
+          { id: 'resta', texto: `${n - d} unos, porque ${n} − ${d} = ${n - d}`, error: 'TAL-BN-SIN-DESPEJAR',
+            siFuera: `Bien partir de ${n} − ${d}. Pero ese ${n - d} es 2k, así que falta dividir entre 2; con ${n - d} unos y ${d} ceros sobrarían ${n - 2 * d} unos.` },
+          { id: 'mitad', texto: `${k + d} unos, la mitad más ${d}`, error: 'TAL-BN-MITAD',
+            siFuera: `Bien partir de ${k} y ${k}. Pero cada 0 que pasa a 1 sube el exponente en 2: con ${k + d} unos y ${k - d} ceros sobran ${2 * d}.` },
         ],
-        porque: 'Con 12 letras el exponente es 24 + 2k; igualado a 38 da 2k = 14 y k = 7, un número natural, así que ese cebador existe.',
+        porque: `Con exponente ${d}, ${n} − 2k = ${d} da k = ${kd} ceros, un número natural, así que la palabra lleva ${n - kd} unos y ${kd} ceros.`,
       },
-      fuente: 'Wallace y otros (1979), Nucleic Acids Research 6: 3543: Td = 2(A + T) + 4(G + C); guía de cebadores de Cornell.',
+      fuente: 'Widmer y Franaszek, IBM Journal of Research and Development 27 (1983); patente US 4 486 739: palabras de desequilibrio 0 o ±2.',
     };
   })();
 
@@ -1404,7 +1414,7 @@
       voz: 'Primero el exponente en función de k; después, igualar.',
     },
     // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
-    mundo: MUNDO_PCR,
+    mundo: MUNDO_BITS,
     // Así se resuelve: el término independiente de (c·xᵖ + 1/x^q)ⁿ, con número en a. «Ahora tú» pide el independiente de
     // (xᵖ + c/x^q)ⁿ, un coeficiente de xᵐ, si existe y dónde, y n desde el lugar.
     resuelve: {
