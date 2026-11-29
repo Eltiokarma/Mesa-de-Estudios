@@ -184,3 +184,4 @@ contra los límites semanales de los planes.
 | razonamiento-verbal.cohesion-y-coherencia | «En el mundo» (5 ideas) | 296 607 | 19 min | 72 herramientas |
 | mesa de Gerson (álgebra y geometría) | aplicar decisiones | 271 790 | 16 min | 68 herramientas |
 | razonamiento-verbal.definiciones | «En el mundo» (5 ideas) | 239 313 | 20 min | 74 herramientas |
+| mesa de Gerson (química, física, aritmética) | aplicar decisiones | 305 583 | 22 min | 83 herramientas |
