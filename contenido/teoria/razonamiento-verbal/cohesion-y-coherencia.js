@@ -361,6 +361,9 @@
   // Constitución y Ley 31988). Dos libros de Cívica que parecen chocar y no chocan, porque hablan de años distintos; la
   // pregunta pide la otra salida de la regla, la parte distinta (diputados y senadores del mismo año). Los apuntes y los
   // afiches son propios.
+  // Revisión del Escribidor Escribano (29 nov): la Ley 31988 dice «como mínimo» 60 senadores y 130 diputados; los números
+  // de los afiches se verificaron con lo que pasó: en julio de 2026 juramentaron 60 senadores y 130 diputados para el
+  // periodo 2026-2031 (El Peruano, 23 a 28 de julio de 2026). La fuente lo dice ahora.
   const APUNTES_CIVICA = papel('cuaderno', 'Apuntes de Cívica de ejemplo', 'El Congreso', 'una alumna', 'su repaso', [
     oracion('m1', 'Según [p:un libro de 2020], el Congreso tenía [x:una sola cámara].'),
     oracion('m2', 'Según [q:un libro de 2026], el Congreso tiene [y:dos cámaras].')]);
@@ -382,7 +385,7 @@
       ]),
       porque: 'Los dos afiches hablan del Congreso y del mismo año, pero no de la misma parte: uno cuenta los diputados y el otro, los senadores. Para chocar, tendrían que dar dos números para la misma cámara.',
     },
-    fuente: 'Constitución del Perú, art. 90 (texto de 1993 y Ley 31988, 20 de marzo de 2024). Los apuntes y los afiches son ejemplos propios.',
+    fuente: 'Constitución, art. 90 (1993) y Ley 31988 (2024); El Peruano, julio de 2026: juraron 60 senadores y 130 diputados. Ejemplos propios.',
   };
 
   const noContradiccion = {
@@ -1089,13 +1092,17 @@
   // Técnica Legislativa del Congreso). Es el caso que pedía la nota de coherencia de la apertura: cuando antes hay dos
   // personas que pueden hacer la acción, sustituir o callar deja dos lecturas y toca repetir. El contrato es propio; la
   // pregunta, una receta de la posta (propia), con dos nombres masculinos que pueden caer pesado.
+  // Revisión del Escribidor Escribano (29 nov): la cita se comprobó el 29 nov con un buscador, que la devuelve de la
+  // «Guía para la redacción de proposiciones legislativas» (diputados.congreso.gob.pe, subida en agosto de 2026, en su
+  // tabla sobre sinónimos); el PDF no se pudo abrir desde esta sesión, así que conviene que Gerson lo abra antes de
+  // publicar. «Pide no usar sinónimos» pasó a «pide no cambiar un término por su sinónimo», que es lo que dice la cita.
   const CONTRATO = papel('folleto', 'Contrato de alquiler de ejemplo', 'Cláusula 5', 'el arrendador', 'el arrendatario', [
     oracion('c1', '[p:El arrendador] entrega la casa [q:al arrendatario] el 1 de marzo.'),
     oracion('c2', 'Si [w:no cumple] el contrato, pagará una multa de un mes de renta.')]);
   const MUNDO_3 = {
     hecho: 'Las leyes repiten la palabra en vez de cambiarla',
     parrafos: [
-      'La guía con que la Cámara de Diputados del Perú enseña a redactar proyectos de ley, que sigue el Manual de Técnica Legislativa del Congreso, pide no usar sinónimos: «emplee siempre el mismo término para expresar el mismo concepto». En una ley, cambiar un nombre por otro puede hacer creer que se habla de otra persona o de otra cosa.',
+      'La guía con que la Cámara de Diputados enseña a redactar proyectos de ley, que sigue el Manual de Técnica Legislativa del Congreso, pide no cambiar un término por su sinónimo: «emplee siempre el mismo término para expresar el mismo concepto». En una ley, cambiar un nombre por otro puede hacer creer que se habla de otra persona o cosa.',
       ['El riesgo crece con un pronombre o un nombre callado si antes hay dos personas que pueden hacer la acción. En este contrato, «si no cumple» se recupera de quien hizo algo justo antes:',
         { linea: [prop('si no cumple'), ' → ', prop('el arrendador'), ', que entrega la casa'] },
         'Si la multa era para quien recibe la casa, el contrato tiene que repetir «el arrendatario», aunque gaste unas palabras más.'],
@@ -1469,16 +1476,18 @@
   // «En el mundo» de la idea 4: el experimento de Haviland y Clark (1974) sobre lo dado y lo nuevo. La oración que parte
   // de algo sin presentar se entiende más lento, porque el lector arma el puente solo. Las dos versiones van traducidas;
   // la pregunta (la chompa de la feria) es propia.
-  const VERSIONES = { soporte: 'mural', lugar: 'Las dos versiones del experimento, en español', hojas: [
-    { id: 'a', titulo: 'Versión 1', de: 'los psicólogos', para: 'el lector', oraciones: ors('a', ['Sacamos [p:la cerveza] del auto.', '[q:La cerveza] estaba tibia.']) },
-    { id: 'b', titulo: 'Versión 2', de: 'los psicólogos', para: 'el lector', oraciones: ors('b', ['Revisamos las cosas del paseo.', '[q:La cerveza] estaba tibia.']) }] };
+  // Revisión del Escribidor Escribano (29 nov): el original habla de cerveza («We got some beer out of the trunk. The
+  // beer was warm.»); para un público escolar va «la gaseosa», y el texto y la figura dicen que el ejemplo está adaptado.
+  const VERSIONES = { soporte: 'mural', lugar: 'El experimento, adaptado al español', hojas: [
+    { id: 'a', titulo: 'Versión 1', de: 'los psicólogos', para: 'el lector', oraciones: ors('a', ['Sacamos [p:la gaseosa] del auto.', '[q:La gaseosa] estaba tibia.']) },
+    { id: 'b', titulo: 'Versión 2', de: 'los psicólogos', para: 'el lector', oraciones: ors('b', ['Revisamos las cosas del paseo.', '[q:La gaseosa] estaba tibia.']) }] };
   const MUNDO_4 = {
     hecho: 'Lo que nadie presentó se entiende más lento',
     parrafos: [
-      'En 1974, los psicólogos Susan Haviland y Herbert Clark midieron cuánto tardaban unas personas en entender una oración como «La cerveza estaba tibia». Si antes habían leído que alguien sacó cerveza del auto, la entendían más rápido que si antes solo se hablaba de revisar las cosas del paseo, donde nadie había nombrado la cerveza.',
-      ['En la segunda versión, la oración parte de «la cerveza» como si el lector ya la conociera, y el lector tiene que armar un puente por su cuenta:',
-        { linea: ['ya dicha: ', cubre('la cerveza'), ' → se entiende enseguida'] },
-        { linea: ['sin presentar: ', prop('la cerveza'), ' → hay que suponer de dónde sale'] },
+      'En 1974, los psicólogos Susan Haviland y Herbert Clark midieron cuánto tardaban unas personas en entender una oración como «La gaseosa estaba tibia» (en el experimento era otra bebida). Si antes habían leído que alguien sacó la gaseosa del auto, la entendían más rápido que si antes solo se hablaba de revisar las cosas del paseo.',
+      ['En la segunda versión, la oración parte de «la gaseosa» como si el lector ya la conociera, y el lector tiene que armar un puente por su cuenta:',
+        { linea: ['ya dicha: ', cubre('la gaseosa'), ' → se entiende enseguida'] },
+        { linea: ['sin presentar: ', prop('la gaseosa'), ' → hay que suponer de dónde sale'] },
         'Cada puente cuesta una fracción de segundo, y en un texto largo esas demoras se van sumando.'],
     ],
     figura: { pieza: 'rv-soporte', datos: VERSIONES, estado: { marcas: { a1p: 'i', a2q: 'i', b2q: 'o' } } },
@@ -1824,18 +1833,26 @@
       respuesta: [buena('E'), ': al empezar, pensaban que no lograrían criarlos'] },
   ];
 
-  // «En el mundo» de la idea 5: el juego de la oración siguiente con que Google entrenó a BERT (2018) y por qué lo cambió
-  // ALBERT (2019): una oración de otro texto se descarta por el tema, sin probar si encaja. La regla pide las tres
-  // pruebas; la pregunta (el totoral del lago) es propia.
+  // «En el mundo» de la idea 5 (pase del 29 nov). Revisión del Escribidor Escribano (29 nov): el hecho anterior (el
+  // juego de la oración siguiente de BERT, 2018, y su cambio en ALBERT, 2019) se cambió, porque la idea 2 ya trae un
+  // programa que lee (el desafío de Winograd) y la nota del integrador pedía variar uno. Hecho nuevo: el robo del rucio
+  // en el Quijote. En la primera edición (Madrid, Juan de la Cuesta, 1605), Sancho se lamenta del robo de su burro sin
+  // que ningún pasaje lo cuente, y más adelante vuelve a andar en él sin explicación. La segunda edición del mismo año
+  // agregó el robo en el capítulo 23, pero Sancho sigue montando el rucio en ese capítulo y en el 25 (estudios sobre las
+  // ediciones de 1605: F. Rico; apéndice «Pérdida y recuperación del asno de Sancho» de la edición del Instituto
+  // Cervantes y la RAE). En la segunda parte (1615, capítulos 3 y 4), Sansón Carrasco nombra el descuido y Sancho cuenta
+  // que se lo robaron mientras dormía. Verificado con buscador el 29 nov; las páginas de las ediciones no se pudieron
+  // abrir desde esta sesión. Las tres pruebas de la regla: la queja nombra un robo que nada preparó, y el pasaje agregado
+  // lo prepara pero choca. La pregunta (el totoral del lago) es propia y no cambia.
   const TOTORAL = papel('folleto', 'Texto de ejemplo sobre el lago Titicaca', 'El totoral', 'el club de ciencias', 'los visitantes',
     ors('t', ['El totoral cubre las orillas del lago.', '[w:¿…?]', 'Por eso, cuando el totoral se quema, esas aves pierden sus nidos.']));
   const MUNDO_5 = {
-    hecho: 'Google entrenó un programa para reconocer la oración siguiente',
+    hecho: 'A la primera edición del Quijote le faltó un robo',
     parrafos: [
-      'En 2018, Google presentó BERT, un programa que aprendió a leer con miles de millones de palabras, y en 2019 lo usó en una de cada diez búsquedas en inglés de Estados Unidos. Parte de su entrenamiento era un juego: recibía dos oraciones y decía si la segunda seguía a la primera o venía de otro texto.',
-      ['En 2019, un equipo de Google propuso que ese juego era demasiado fácil: la oración de otro texto casi siempre cambia de tema, y bastaba notarlo, sin aprender si una oración del mismo tema encajaba:',
-        { linea: ['mismo tema  ≠  ', cubre('retoma lo de antes'), ' + ', cubre('prepara lo que sigue'), ' + sin choque'] },
-        'Por eso, en su programa ALBERT, lo cambiaron por un juego más difícil: decir si dos oraciones vecinas estaban en orden o al revés.'],
+      'En la primera edición del Quijote, de 1605, Sancho Panza se queja de pronto de que le robaron su burro, el rucio, aunque ninguna página había contado ese robo. Varios capítulos después, Sancho vuelve a andar en el rucio, y tampoco se cuenta cómo lo recuperó.',
+      ['La queja nombra un robo que ninguna oración había preparado. Ese mismo año, la segunda edición agregó un pasaje con el robo, pero Sancho seguía montando el rucio poco después:',
+        { linea: [cubre('prepara la queja'), ' + ', prop('choca con lo que sigue')] },
+        'En la segunda parte, de 1615, un personaje comenta ese descuido del autor, y Sancho cuenta por fin cómo le robaron el rucio mientras dormía.'],
     ],
     figura: { pieza: 'rv-soporte', datos: TOTORAL, estado: {} },
     pregunta: {
@@ -1847,7 +1864,7 @@
       ]),
       porque: 'La oración que encaja se apoya en el totoral de la 1, presenta las aves que la 3 llama «esas aves» y no choca con que pierdan sus nidos.',
     },
-    fuente: 'Devlin y otros (2018), BERT; Lan y otros (2019), ALBERT; Google, «Understanding searches better than ever before» (25 oct 2019).',
+    fuente: 'Cervantes, Don Quijote (Madrid, 1605, primera y segunda edición; 1615, segunda parte, capítulos 3 y 4). La pregunta es un ejemplo propio.',
   };
 
   const incluir = {
