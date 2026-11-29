@@ -313,6 +313,34 @@
       respuesta: [buena('E'), ': herrero : martillo'] },
   ];
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): el tren bala de la serie 500 y el martín pescador. Eiji
+  // Nakatsu (JR West) copió la relación del ave con el agua, no el tema de los trenes. La pregunta pide la misma decisión
+  // con otro problema del mismo tren, el ruido del pantógrafo, que se resolvió con la pluma de la lechuza. El cuaderno es
+  // un apunte de ejemplo, no un documento de JR West.
+  const APUNTE_TREN = papel('cuaderno', 'Apunte de ejemplo', 'El tren y el ave', 'un ingeniero', 'su equipo', [
+    'El tren entra muy rápido al túnel y empuja el aire que tiene delante.',
+    'El martín pescador entra muy rápido al agua y casi no salpica.']);
+  APUNTE_TREN.frase = { etiqueta: 'Oración puente', t: 'Entra muy rápido a un lugar más apretado sin dar un golpe.' };
+  const MUNDO_1 = {
+    hecho: 'Un ave le quitó el estruendo al tren bala',
+    parrafos: [
+      'En Japón, el tren bala hacía un estruendo cada vez que salía de un túnel, porque al entrar empujaba el aire como un pistón. Eiji Nakatsu, ingeniero de la empresa JR West y observador de aves, no buscó la solución en otros trenes: la buscó en el martín pescador, un ave que se zambulle en el río casi sin salpicar.',
+      ['Nakatsu no copió un tema sino una relación, la que une a cada uno con su lugar:',
+        { linea: [cubre('martín pescador : agua'), '  ::  ', cubre('tren : túnel')] },
+        'Los dos pasan muy rápido a un lugar más apretado y empujan de golpe lo que tienen delante. Con una nariz larga y afilada como ese pico, el tren de la serie 500 salió de los túneles sin estruendo desde 1997.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: APUNTE_TREN, estado: { marcas: { frase: 'i' } } },
+    pregunta: {
+      texto: 'El mismo tren hacía ruido en el pantógrafo, el brazo que toca el cable de arriba, porque cortaba el aire con fuerza. ¿En qué ave convenía buscar la solución?',
+      opciones: opciones('la lechuza, que vuela casi sin hacer ruido', [
+        ['el halcón peregrino, el ave más rápida, como el tren', 'RV15', 'Es cierto que el halcón y el tren comparten la rapidez. Pero ese es el tema, no el problema: hace falta un ave que corte el aire sin hacer ruido.'],
+        ['el martín pescador otra vez, porque ya le sirvió al tren', 'RV17', 'Bien visto que el martín pescador ya ayudó a ese tren. Pero su pico resolvía otra relación, la de entrar sin golpe a un lugar apretado, y no la del ruido.'],
+        ['la paloma, que vive cerca de las vías del tren', 'RV15', 'Notaste que la paloma está cerca del tren, en el mismo lugar. Pero estar cerca no es unirse igual: la paloma no corta el aire en silencio.'],
+      ]),
+      porque: 'El problema nuevo pide otra oración puente: «corta el aire sin hacer ruido». La cumple la lechuza, y Nakatsu copió los bordes dentados de sus plumas en el brazo del pantógrafo.',
+    },
+    fuente: 'JR West y Eiji Nakatsu, recogido por Trellis (GreenBiz) y Wikipedia, «500 Series Shinkansen». El apunte es un ejemplo propio.',
+  };
   const relacionNoTema = {
     id: 'relacion-no-tema',
     titulo: 'La relación, no el tema',
@@ -388,6 +416,7 @@
       voz: 'Vuelve a esta regla cuando dudes con un par.',
       condicion: 'la oración es verdadera con el par base y con el otro par, y dice más que «usa» o «tiene que ver».',
     },
+    mundo: MUNDO_1,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -702,6 +731,32 @@
       respuesta: [buena('E'), ': olluco : tubérculo'] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov): la leche sin lactosa no sirve para la alergia a la leche (Clínica Mayo y Mass
+  // General). La lactosa es una pieza de la leche, que también tiene proteínas, grasa y agua; quitarla deja las proteínas
+  // que causan la alergia. La pregunta pide el par de la misma relación con otro todo (el huevo). La etiqueta es propia.
+  const ETIQUETA_LECHE = papel('cartel', 'Etiqueta de ejemplo', 'Leche sin lactosa', 'la planta lechera', 'quienes la compran', [
+    'Sin lactosa: para quienes no digieren bien el azúcar de la leche.',
+    'Contiene proteínas de leche: no es apta para personas alérgicas a la leche.']);
+  const MUNDO_2 = {
+    hecho: 'Sin lactosa no quiere decir sin leche',
+    parrafos: [
+      'La leche sin lactosa ayuda a quien no digiere bien la lactosa, el azúcar de la leche. Según la Clínica Mayo, la alergia a la leche la causan sus proteínas, la caseína y el suero, y el Hospital General de Massachusetts advierte que la leche sin lactosa las conserva, así que no sirve para un niño alérgico.',
+      ['La etiqueta se entiende cuando le pones su oración puente al par lactosa y leche, porque la lactosa no es un tipo de leche sino una de sus piezas:',
+        { linea: [cubre('lactosa'), ' es una pieza de la leche   ·   las otras: ', cubre('proteínas, grasa, agua')] },
+        'Quitar una pieza deja todas las demás, así que la leche sin lactosa sigue teniendo la caseína que le hace daño al niño alérgico.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: ETIQUETA_LECHE, estado: { marcas: { k2: 'i' } } },
+    pregunta: {
+      texto: '¿Qué par guarda la misma relación que «lactosa : leche»?',
+      opciones: opciones('clara : huevo', [
+        ['leche de cabra : leche', 'RVA2', 'Las dos hablan de leche, bien. Pero la leche de cabra es un tipo de leche, y la lactosa no lo es: es una de sus piezas.'],
+        ['gota : charco', 'RVA7', 'Es cierto que la gota está dentro del charco. Pero el charco está hecho solo de muchas gotas iguales, y la leche tiene piezas de varios tipos.'],
+        ['vaca : leche', 'RV15', 'Vaca y leche son del mismo tema, bien. Pero la vaca no es una pieza de la leche: es el animal que la produce.'],
+      ]),
+      porque: 'La lactosa es una pieza de la leche, que también tiene proteínas, grasa y agua. La clara es una pieza del huevo, que también tiene yema y cáscara: la misma oración puente.',
+    },
+    fuente: 'Clínica Mayo, «Milk allergy»; Mass General for Children, «Lactose-free vs. dairy-free». La etiqueta es un ejemplo propio.',
+  };
   const parteClase = {
     id: 'parte-o-clase',
     titulo: 'Clase o parte',
@@ -774,6 +829,7 @@
       voz: 'Vuelve a esta regla cuando dudes con un par.',
       condicion: 'la oración puente se lee entera y es verdadera: «todo pétalo es una flor» es falsa.',
     },
+    mundo: MUNDO_2,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1028,6 +1084,30 @@
       respuesta: [buena('E'), ': roce : ampolla'] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov): las Pléyades de junio y la lluvia en los Andes (Orlove, Chiang y Cane, Nature,
+  // 2000). Las Pléyades opacas vienen antes que la sequía y la anuncian, pero no la producen: las dos son efectos de El
+  // Niño (nubes altas y finas en junio, menos lluvia meses después). La pregunta corrige la frase de un vecino que toma
+  // lo que viene antes por la causa. Sin figura: la línea del párrafo 2 ya dice qué produce a qué.
+  const MUNDO_3 = {
+    hecho: 'Las Pléyades opacas avisan la sequía, pero no la causan',
+    parrafos: [
+      'En los Andes del Perú y de Bolivia, muchos campesinos miran las Pléyades, un grupo de estrellas, en las madrugadas de fines de junio. Si se ven brillantes, esperan buenas lluvias; si se ven opacas, retrasan la siembra de la papa. En el año 2000, un estudio publicado en la revista Nature encontró que ese aviso tiene base.',
+      ['El estudio también mostró que las estrellas no producen la falta de lluvia. En los años de El Niño hay más nubes altas y muy finas, que apagan las Pléyades en junio, y meses después llueve menos:',
+        { linea: [cubre('El Niño'), ' → nubes finas → Pléyades opacas'] },
+        { linea: [cubre('El Niño'), ' → menos lluvia en la siembra'] },
+        'Las Pléyades opacas vienen antes que la sequía sin ser su causa, porque las dos son efectos de El Niño.'],
+    ],
+    pregunta: {
+      texto: 'En la feria, un vecino dice: «Este año las Pléyades salieron opacas, y ellas son las que traen la sequía». ¿Qué le corriges con la regla?',
+      opciones: opciones('Que vengan antes no las vuelve causa de la sequía', [
+        ['Nada: lo que viene antes siempre es la causa', 'RVA1', 'Es cierto que las Pléyades se ven meses antes de la sequía. Pero venir antes no es producir: las nubes de El Niño apagan las estrellas y, por otro lado, quitan la lluvia.'],
+        ['Que está al revés: la sequía apaga las Pléyades', 'RV16', 'Bien que buscas quién produce a quién. Pero la sequía llega meses después de junio, así que no puede apagar unas estrellas que ya se vieron opacas.'],
+        ['Nada: estrellas y lluvia son del mismo tema, el clima', 'RV15', 'Las dos sirven para decidir la siembra, bien. Pero que dos cosas hablen del mismo tema no dice que una produzca a la otra.'],
+      ]),
+      porque: 'Las Pléyades opacas y la sequía son dos efectos de una misma causa, El Niño. Que las estrellas se apaguen antes sirve de aviso, pero venir antes no es ser la causa.',
+    },
+    fuente: 'Orlove, Chiang y Cane, «Forecasting Andean rainfall and crop yield from the influence of El Niño on Pleiades visibility», Nature 403 (2000).',
+  };
   const claseCausa = {
     id: 'clase-y-causa',
     titulo: 'El orden de la relación',
@@ -1101,6 +1181,7 @@
       voz: 'Vuelve a esta regla cuando dudes con un par.',
       condicion: 'la oración puente se arma con el par base en su orden, y con el otro par se lee igual.',
     },
+    mundo: MUNDO_3,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1350,6 +1431,32 @@
       respuesta: [buena('E'), ': fácil : difícil'] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov): «inflammable» y «flammable» son sinónimos en inglés, y la NFPA pidió en los
+  // años veinte escribir «flammable» porque se leía el «in-» como negación. En castellano, el DPD dice que el «in-» de
+  // «inflamable» refuerza y que el antónimo es «ininflamable». La pregunta pide la tercera relación de la regla, la
+  // intensidad, con los avisos del SGA (H226 inflamables, H225 muy inflamables, H224 extremadamente inflamables).
+  const ETIQUETA_BIDON = papel('cartel', 'Etiqueta de ejemplo', 'Alcohol para limpieza', 'el fabricante', 'quienes lo usan', [
+    'Peligro: líquido y vapores muy inflamables.',
+    'Mantener lejos del calor, de las chispas y de las llamas.']);
+  const MUNDO_4 = {
+    hecho: 'El «in-» de «inflamable» no quiere decir «no»',
+    parrafos: [
+      'En inglés, «inflammable» y «flammable» son sinónimos, porque las dos dicen que algo arde con facilidad. En los años veinte, la Asociación Nacional de Protección contra el Fuego de Estados Unidos pidió usar «flammable» en lugar de «inflammable», porque mucha gente leía el «in-» como un «no» y creía que «inflammable» decía lo contrario.',
+      ['El castellano tiene la misma trampa, y el Diccionario panhispánico de dudas la aclara: el «in-» de «inflamable» viene del latín y refuerza, no niega. Sobre el rasgo de arder, las dos palabras dicen lo opuesto:',
+        { linea: [cubre('inflamable'), ': arde con facilidad   ·   ', cubre('ininflamable'), ': no arde'] },
+        'Por eso el antónimo de «inflamable» es «ininflamable», y la forma «flamable», tomada del inglés, no es adecuada en español.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: ETIQUETA_BIDON, estado: { marcas: { k1: 'i' } } },
+    pregunta: {
+      texto: 'Las etiquetas de los productos químicos usan tres avisos: «inflamables», «muy inflamables» y «extremadamente inflamables». ¿Qué relación hay entre «inflamable» y «extremadamente inflamable»?',
+      opciones: opciones('Intensidad: la segunda dice lo mismo en mayor grado', [
+        ['Sinónimos: las dos dicen que el líquido arde', 'RVA3', 'Hablan del mismo rasgo, arder, y del mismo lado, bien. Pero la etiqueta las separa porque una dice más: el líquido arde con mucha más facilidad.'],
+        ['Antónimos: una arde poco y la otra mucho', 'RVA3', 'Notaste que no arden igual. Pero arder poco no es lo opuesto de arder mucho: lo opuesto de «inflamable» es «ininflamable», que no arde.'],
+      ]),
+      porque: 'Las dos palabras hablan del mismo rasgo, arder, y están del mismo lado. «Extremadamente inflamable» lo dice en mayor grado, así que la relación es de intensidad.',
+    },
+    fuente: 'DPD, «inflamable» (rae.es); Merriam-Webster sobre la NFPA en los años veinte; avisos H224 a H226 del SGA (INSST, NTP 880).',
+  };
   const sinAnt = {
     id: 'sinonimo-antonimo',
     titulo: 'Sinónimos y antónimos en un rasgo',
@@ -1424,6 +1531,7 @@
       voz: 'Vuelve a esta regla cuando dudes con un par.',
       condicion: 'las dos palabras hablan del mismo rasgo (ánimo, temperatura, tamaño); si hablan de rasgos distintos, no son antónimos.',
     },
+    mundo: MUNDO_4,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1689,6 +1797,34 @@
       respuesta: [buena('E'), ': niñera : niños'] },
   ];
 
+  // «En el mundo» de la idea 5 (29 nov): la definición de planeta de la UAI (resoluciones 5A y 6A, 24 de agosto de 2006).
+  // Con «gira alrededor del Sol y es redondo», los pares «Tierra : Sol» y «Plutón : Sol» pasaban igual; el rasgo «despejó
+  // su órbita» deja pasar solo a los ocho. La pregunta lo aplica a Eris, que la UAI también puso entre los planetas
+  // enanos. El cuaderno es un apunte de ejemplo.
+  const APUNTE_PLANETA = papel('cuaderno', 'Apunte de ejemplo', 'Qué es un planeta (2006)', 'una alumna', 'su clase de Ciencias', [
+    'Gira alrededor del Sol.',
+    'Es casi redondo por su propia gravedad.',
+    'Despejó la vecindad de su órbita.']);
+  const MUNDO_5 = {
+    hecho: 'En 2006, Plutón dejó de contar como planeta',
+    parrafos: [
+      'En 2005, un equipo de astrónomos de Estados Unidos anunció Eris, un cuerpo helado más allá de Neptuno con más masa que Plutón. Si Plutón era un planeta, Eris también tenía que serlo, y detrás podían venir decenas más, así que la Unión Astronómica Internacional tuvo que decir con exactitud qué es un planeta.',
+      ['La oración «gira alrededor del Sol y es redondo» era muy amplia, porque dejaba pasar a «Tierra : Sol» y a «Plutón : Sol». En 2006, la Unión le agregó a esa oración un tercer rasgo:',
+        { linea: ['planeta = ', cubre('gira alrededor del Sol'), ' + ', cubre('es redondo'), ' + ', justo('despejó su órbita')] },
+        'Plutón comparte su camino con miles de cuerpos helados y no lo cumple, así que ahora es un planeta enano y los libros cuentan ocho planetas.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: APUNTE_PLANETA, estado: { marcas: { k3: 'f' } } },
+    pregunta: {
+      texto: 'Eris tiene más masa que Plutón, es redonda y gira alrededor del Sol. ¿Es un planeta con la definición de 2006?',
+      opciones: opciones('No, porque tampoco despejó su órbita', [
+        ['Sí, porque es redonda y gira alrededor del Sol', 'RVA5', 'Es cierto que Eris cumple esas dos partes. Pero sin el tercer rasgo la oración queda muy amplia: así dejaba pasar también a Plutón.'],
+        ['Sí, porque tiene más masa que Plutón', 'RV21', 'Bien que la comparas con Plutón. Pero la definición no pide más masa que otro cuerpo: pide un rasgo distinto, haber despejado su órbita.'],
+        ['No, porque está más lejos del Sol que Plutón', 'RV21', 'Es verdad que Eris está más lejos. Pero la distancia no es un rasgo de la definición: un cuerpo lejano podría cumplir los tres.'],
+      ]),
+      porque: 'Con el rasgo de 2006, la oración deja pasar solo a los cuerpos que despejaron su órbita. Eris comparte su zona con otros cuerpos helados, como Plutón, así que también es un planeta enano.',
+    },
+    fuente: 'Unión Astronómica Internacional, resoluciones 5A y 6A del 24 de agosto de 2006 (iau.org); NASA, «Eris».',
+  };
   const puenteJusta = {
     id: 'puente-justa',
     titulo: 'La oración puente justa',
@@ -1765,6 +1901,7 @@
       voz: 'Vuelve a esta regla cuando dudes con un par.',
       condicion: 'la oración vale para el par base y para un solo par; si vale para dos, le falta un rasgo.',
     },
+    mundo: MUNDO_5,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
