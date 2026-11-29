@@ -1301,10 +1301,12 @@
     },
     // En el mundo: el error de transposición en la caja. Dos números con las mismas cifras tienen la misma suma de cifras
     // y dejan el mismo resto entre 9, así que su diferencia es múltiplo de 9 (con la resta de restos de la idea 2).
+    // Revisión del Escribidor Escribano (28 nov): «lo más probable» pasa a «es probable»; las guías de contabilidad
+    // lo dan como una pista, no como la causa más probable. Cuentas rehechas: 1810 − 1180 = 630 = 9 × 70; 1253 − 1235 = 18.
     mundo: {
       hecho: 'Un descuadre múltiplo de 9 delata dos cifras cambiadas',
       parrafos: [
-        'Al cerrar la caja de una tienda, quien la atiende compara lo que anotó con el dinero que cobró, y a veces le falta o le sobra. Los contadores usan una pista para buscar el error: si la diferencia es múltiplo de 9, lo más probable es que se haya anotado un monto con dos cifras en el orden equivocado.',
+        'Al cerrar la caja de una tienda, quien la atiende compara lo que anotó con el dinero que cobró, y a veces le falta o le sobra. Los contadores usan una pista para buscar el error: si la diferencia es múltiplo de 9, es probable que se haya anotado un monto con dos cifras en el orden equivocado.',
         ['La pista funciona porque un número y el que sale de cambiar el orden de sus cifras tienen la misma suma de cifras, y por eso dejan el mismo resto entre 9. Al restarlos, ese resto se cancela:',
           { linea: ['1810 − 1180 = 630 = ', bas(9), ' × 70'] },
           'No es una prueba, porque otros errores también dan múltiplos de 9, pero dice qué montos conviene revisar primero.'],
@@ -2046,11 +2048,16 @@
     },
     // En el mundo: el ISBN de 10 cifras (hasta 2007). Cada cifra por su peso, se suma y se reduce entre 11; la cifra de
     // control completa el múltiplo de 11, y cuando tendría que valer 10 se escribe X. No es el código de barras (RM).
+    // Revisión del Escribidor Escribano (28 nov): los pesos del ISBN (10 a 1) son una convención, no lo que deja cada
+    // potencia de 10 entre 11 (eso daría +1, −1…), así que la regla de la idea explica el procedimiento (cifra por
+    // peso, sumar, reducir) pero no de dónde salen los pesos. El párrafo 2 lo dice ahora para que el alumno no busque
+    // las potencias de 10 detrás de 10, 9, 8… Cuenta rehecha: 0·10 + 3·9 + 0·8 + 6·7 + 4·6 + 0·5 + 6·4 + 1·3 + 5·2 +
+    // 2·1 = 132 = 11 × 12. Pregunta: 100 deja resto 1 entre 11, faltan 10 → X.
     mundo: {
       hecho: 'El ISBN de diez cifras descubre dos cifras cambiadas',
       parrafos: [
         'Hasta 2007, cada libro llevaba un ISBN de diez cifras, el código con que bibliotecas y librerías lo identifican. La última es una cifra de control: cada cifra se multiplica por su peso, que baja de 10 en la primera a 1 en la última, y la suma tiene que ser múltiplo de 11.',
-        ['Cuando la cifra que completa el múltiplo de 11 es 10, se escribe X, porque el 10 no cabe en un solo lugar. En el ISBN 0-306-40615-2, que es el ejemplo de los manuales, la cuenta cuadra:',
+        ['Esos pesos se eligieron así, sin salir de las potencias de 10, pero se usan como en la regla: cifra por peso, se suma y se reduce entre 11. Si la cifra que completa el múltiplo es 10, se escribe X, porque no cabe en un lugar. Con el ISBN 0-306-40615-2, la cuenta cuadra:',
           { linea: ['0 × 10 + 3 × 9 + 0 × 8 + … + 5 × 2 + 2 × 1 = 132 = ', bas(11), ' × 12'] }],
         'Como dos lugares vecinos pesan distinto, cambiar de orden dos cifras vecinas mueve la suma en lo que se diferencian, de 1 a 9, y nunca deja otro múltiplo de 11: el error salta a la vista. Una suma de cifras sin pesos, como la del criterio del 9, no lo notaría.',
       ],
@@ -2416,13 +2423,17 @@
     },
     // En el mundo: el redondeo en efectivo. Sin monedas de 1 y 5 céntimos, todas las monedas son múltiplos de 10
     // céntimos: es la condición de la regla (si las dos monedas son múltiplos de un número y la cuenta no, es imposible).
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 3 decía que el Código «manda redondear a favor del
+    // cliente» y lo colgaba de un «Por eso». El art. 44 de la Ley 29571 prohíbe redondear en perjuicio del consumidor,
+    // salvo que este lo acepte expresamente al pagar (verificado en la búsqueda, 29 nov: cita del artículo e Indecopi,
+    // que pone el ejemplo de S/ 5,69 → S/ 5,60 en efectivo). Ahora lo dice así.
     mundo: {
       hecho: 'Sin céntimos sueltos, el pago en efectivo se redondea',
       parrafos: [
         'El Banco Central de Reserva del Perú retiró de circulación la moneda de 1 céntimo en 2011 y la de 5 céntimos en 2019, porque ya casi no se usaban para pagar. Desde entonces, la moneda más chica que circula es la de 10 céntimos, y todas las demás son múltiplos de ella.',
         ['Con monedas que son todas múltiplos de 10 céntimos, cualquier pago en efectivo suma un múltiplo de 10 céntimos, así que un total de S/\u00a09,94 no se puede pagar justo:',
           { linea: ['994 céntimos = ', bas('10 céntimos'), ' × 99 + ', sob('4 céntimos')] }],
-        'Por eso el Código de Protección y Defensa del Consumidor manda redondear a favor del cliente el total que se paga en efectivo: paga S/\u00a09,90. Con tarjeta o con una billetera digital se cobra el monto exacto.',
+        'El Código de Protección y Defensa del Consumidor prohíbe redondear ese total en contra del cliente, salvo que él lo acepte, así que en efectivo paga S/\u00a09,90. Con tarjeta o con una billetera digital se cobra el monto exacto.',
       ],
       pregunta: {
         texto: 'Si solo tienes monedas de 20 y de 50 céntimos, ¿cuál de estos totales no puedes pagar justo: S/\u00a00,30, S/\u00a00,90 o S/\u00a01,10?',
