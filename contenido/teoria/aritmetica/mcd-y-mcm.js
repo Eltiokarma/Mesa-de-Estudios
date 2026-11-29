@@ -907,42 +907,43 @@
       voz: 'El primero que está en las dos listas.',
       dibujo: { pieza: BO, datos: plancha(12, 18, { hasta: 40 }), estado: {} },
     },
-    // En el mundo (docs/teoria.md, 4k): las cigarras periódicas de 13 y de 17 años. Las dos crías salen juntas por
-    // primera vez en el MCM (violeta, como el boleto con los dos premios); como 13 y 17 son primos, el MCM es su
-    // producto, 221, y coinciden muy pocas veces. La pregunta lleva la regla a un ciclo que ya es múltiplo del otro.
-    // No repite alarmas, pastillas, camiones, corredores, combis ni losetas de los ejemplos y de la apertura.
-    // Revisión del Escribidor Escribano (28 nov): reemplaza al turno minero 14 × 7, que repetía el corrimiento de los
-    // días de la semana de la apertura de Divisibilidad (el 28 de julio que cae otro día) y era casi un problema con
-    // contexto (MCM(21, 7) = 21 no pide la regla), y cuya fuente (Sunafil, Res. 123-2022-TFL) y el turno 20 × 10 no se
-    // pudieron confirmar. Datos verificados en la búsqueda (29 nov): en 2024 salieron juntas la cría XIII (17 años) y la
-    // XIX (13 años), algo que no pasaba desde 1803, y la próxima vez será en 2245 (Smithsonian, National Geographic,
-    // Wikipedia «Brood XIX»). Que los ciclos primos protejan de depredadores es una hipótesis, y se dice como tal.
+    // En el mundo (docs/teoria.md, 4k): el turno minero 14 × 7. Su ciclo de 21 días y la semana de 7 coinciden por
+    // primera vez en el MCM (violeta, como el boleto con los dos premios); como 21 ya es múltiplo de 7, cada subida cae el
+    // mismo día de la semana. La pregunta lleva la regla a un ciclo de 30 días, que no es semanas justas. No repite
+    // alarmas, pastillas, camiones, corredores, combis ni losetas de los ejemplos y de la apertura.
+    // Mesa de Gerson (29 nov): vuelve el turno minero 14 × 7, tal como estaba antes de la revisión (reemplaza a las
+    // cigarras de 13 y 17 años). Gerson decidió conservar el hecho. Fuente buscada de nuevo (29 nov): el 14 × 7 con turnos
+    // de 12 horas como jornada atípica común en la minería peruana (Noticiero Contable; Perú Gestiona); el Tribunal
+    // Constitucional fijó en 2006 el test para que una jornada acumulativa respete los máximos (Exp. 4635-2004-AA/TC,
+    // sindicato de Toquepala); y la Res. 123-2022-Sunafil/TFL trata de una mina de Pasco que pasó del 14 × 7 al 20 × 10
+    // durante la emergencia sanitaria (leído en el resumen de la búsqueda; el PDF de LP Derecho no se pudo abrir desde la
+    // sesión). Por eso el 20 × 10 sigue en la pregunta como supuesto («si una mina usara»). La redacción no copia la
+    // apertura de Divisibilidad (el 28 de julio que se corre): aquí el ciclo cae justo en semanas.
     mundo: (() => {
-      const A = 13, B = 17, m1 = mcm(A, B), antes = 1803, P = 4, C = 16, m2 = mcm(P, C), m3 = mcm(P, B);
+      const T = 14, D = 7, ciclo = T + D, S = 7, C2 = 30, m1 = mcm(ciclo, S), m2 = mcm(C2, S);
       return {
-        hecho: `Dos crías de cigarras salieron juntas tras ${m1} años`,
+        hecho: `El turno ${T} × ${D} cae siempre el mismo día`,
         parrafos: [
-          [`En Estados Unidos hay cigarras que pasan bajo tierra ${A} o ${B} años, según la cría, y salen todas juntas, por miles de millones, cuando se cumple su ciclo. `,
-            `En 2024 salieron a la vez una cría de ${A} años y otra de ${B}, que no coincidían desde ${antes}, porque sus ciclos se juntan por primera vez en su MCM:`,
-            { linea: [`MCM(${A}, ${B}) = ${A} × ${B} = `, ml(String(m1))] },
-            { linea: [`${antes} + ${m1} = ${antes + m1}`] }],
-          [`Como ${A} y ${B} son primos, no comparten ningún factor y su MCM es su producto, así que la próxima salida juntas será en ${antes + 2 * m1}. `,
-            'Algunos biólogos proponen que por eso estos ciclos son primos: un depredador que aparece cada pocos años coincide con ellos muy pocas veces.'],
+          [`En la minería del Perú es común la jornada atípica de ${T} × ${D}: el trabajador pasa ${T} días en la mina, con turnos de 12 horas, y baja a su casa a descansar ${D} días. `,
+            `Su ciclo dura ${ciclo} días y la semana, ${S}, así que los dos vuelven a empezar juntos por primera vez en su MCM:`,
+            { linea: [`${ciclo} = ${ciclo / S} × ${S}`, SEP, `MCM(${ciclo}, ${S}) = `, ml(String(m1))] }],
+          [`Como ${ciclo} ya es múltiplo de ${S}, cada ciclo dura tres semanas justas, y si el minero sube un lunes, todas sus subidas caen en lunes. `,
+            'Su familia puede saber con meses de anticipación qué semanas lo tendrá en casa, porque el calendario de su turno se repite igual cada tres semanas.'],
         ],
         pregunta: {
-          texto: `Supón un depredador que abunda cada ${P} años y una cigarra con un ciclo de ${C}. ¿Cada cuántos años coincidirían?`,
+          texto: `Si una mina usara un turno de 20 × 10, con un ciclo de ${C2} días, y el minero subiera un lunes, ¿cada cuántos días volvería a subir en lunes?`,
           opciones: [
-            { id: 'c', texto: `Cada ${m2} años`, correcta: true },
-            { id: 'producto', texto: `Cada ${P * C} años`, error: 'AT-PRODUCTO',
-              siFuera: `Es cierto que con ${A} y ${B} el MCM es el producto. Pero ${C} ya es múltiplo de ${P}, así que el primer múltiplo común es el mismo ${C}.` },
-            { id: 'mcd', texto: `Cada ${P} años`, error: 'AT-MCD',
-              siFuera: `Es cierto que ${P} divide a los dos ciclos. Pero ese es su MCD; la coincidencia es un múltiplo de los dos, y ${P} no es múltiplo de ${C}.` },
-            { id: 'suma', texto: `Cada ${P + C} años`, error: 'AT-SUMA',
-              siFuera: `Juntar los dos ciclos está bien, pero no se suman: ${P + C} no es múltiplo de ${C}, así que ese año no sale la cigarra.` },
+            { id: 'c', texto: `Cada ${m2} días`, correcta: true },
+            { id: 'ciclo', texto: `Cada ${C2} días, al terminar cada ciclo`, error: 'AT-CICLO',
+              siFuera: `Es cierto que cada ${C2} días empieza un ciclo nuevo. Pero ${C2} días no son semanas justas: el ciclo siguiente empieza ${C2 % S} días más adelante en la semana, en miércoles.` },
+            { id: 'suma', texto: `Cada ${C2 + S} días`, error: 'AT-SUMA',
+              siFuera: `Juntar el ciclo y la semana está bien, pero sumarlos no: ${C2 + S} no es múltiplo de ${C2}, así que ese día no empieza ningún ciclo.` },
+            { id: 'nunca', texto: `Nunca, porque ${C2} no es múltiplo de ${S}`, error: 'AT-NUNCA',
+              siFuera: `Es cierto que ${C2} no es múltiplo de ${S}, así que el ciclo siguiente no empieza en lunes. Pero dos números siempre tienen múltiplos comunes, y el menor de ${C2} y ${S} llega a los ${m2 / C2} ciclos.` },
           ],
-          porque: `Como ${C} = ${P} × ${C / P}, el ${C} ya es múltiplo de ${P} y es el MCM: coincidirían en cada salida. Con ${B}, que es primo, el MCM sería ${P} × ${B} = ${m3} años.`,
+          porque: `${C2} = 2 × 3 × 5 y ${S} es primo, así que el MCM lleva todos esos primos: 2 × 3 × 5 × ${S} = ${m2}. Son ${m2 / C2} ciclos de ${C2} días y ${m2 / S} semanas.`,
         },
-        fuente: 'Crías XIII (17 años) y XIX (13 años) de cigarras periódicas, juntas en 2024 y antes en 1803: Smithsonian y National Geographic (2024).',
+        fuente: 'Turno minero 14 × 7 de 12 horas: Perú Gestiona (2026); jornadas atípicas: TC, Exp. 4635-2004-AA; Sunafil, Res. 123-2022-TFL.',
       };
     })(),
     // Así se resuelve: el cuadrado más pequeño con losetas. «Ahora tú» pide el primer boleto con los dos premios, la hora
