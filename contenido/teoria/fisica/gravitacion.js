@@ -127,10 +127,13 @@
       },
 
       energia: {
+        // Revisión del Escribidor Escribano (28 nov): «a pocos kilómetros de Desaguadero» no se pudo medir y pasa a «junto
+        // a la frontera con Bolivia»; «buena parte de esa energía» no tenía antecedente (el párrafo anterior habla de
+        // rapidez) y pasa a «buena parte de esa rapidez se la dio la gravedad».
         hecho: 'Una roca del espacio abrió un cráter en Carancas',
         parrafos: [
-          'El 15 de septiembre de 2007, cerca de Carancas, en Puno y a pocos kilómetros de Desaguadero, cayó una roca del espacio que abrió en la pampa un cráter de unos 13,5 m de ancho. Según el equipo que la estudió, antes de entrar al aire viajaba a unos 12 a 17 km/s, más rápido que cualquier bala.',
-          ['Buena parte de esa energía viene de la gravedad: mientras la roca se acerca desde muy lejos, su energía potencial baja de casi cero hasta este valor en el suelo, y lo que pierde lo gana como energía cinética:',
+          'El 15 de septiembre de 2007, cerca del pueblo de Carancas, en Puno, junto a la frontera con Bolivia, cayó una roca del espacio que abrió un cráter de unos 13,5 m de ancho. Según el equipo que la estudió, antes de entrar al aire viajaba a unos 12 a 17 km/s, más rápido que cualquier bala.',
+          ['Buena parte de esa rapidez se la dio la gravedad: mientras la roca se acerca desde muy lejos, su energía potencial baja de casi cero hasta este valor en el suelo, y lo que pierde lo gana como energía cinética:',
             { linea: [EPG, ' = −GM · ', m, ' / ', R, ` ≈ −${fmt(ePorKg, 0)} MJ, con `, m, ' = 1 kg'] },
             `Es la energía de unos ${fmt(tnt, 0)} kg de explosivo TNT por cada kilogramo de roca.`],
         ],
@@ -176,7 +179,10 @@
       },
 
       kepler: {
-        hecho: 'El verano del Perú dura menos que su invierno',
+        // Revisión del Escribidor Escribano (28 nov): el título hablaba del verano y el párrafo mide la mitad del año con
+        // primavera y verano (unos 179 días frente a 186, entre equinoccios; recalculado con los equinoccios de 2026-2027,
+        // de 178 a 179 días según la hora del Perú). El título ahora dice lo que el párrafo mide.
+        hecho: 'Primavera y verano duran una semana menos en el Perú',
         parrafos: [
           `La Tierra pasa más cerca del Sol a inicios de enero, a unos ${fmt(rPeri, 1)} millones de km, que a inicios de julio, a unos ${fmt(rAfe, 1)} millones, aunque esa diferencia no causa las estaciones. Entre equinoccios, la mitad del año con la primavera y el verano del Perú dura unos 179 días, y la otra mitad, unos 186.`,
           ['La línea que une la Tierra con el Sol barre áreas iguales en tiempos iguales, y en los extremos la separación por la rapidez da lo mismo:',
