@@ -468,6 +468,34 @@
       voz: 'Multiplica o divide arriba y abajo por el mismo número.',
       dibujo: { pieza: QU, datos: { bandejas: [bandeja(3, 5, { k: 5 })] }, estado: {} },
     },
+    // En el mundo: el compás de la música. 3/4 y 6/8 duran lo mismo (tres negras o seis corcheas, multiplicar por 2
+    // arriba y abajo), y por eso la marinera y la zamacueca alternan los dos compases sin que el pulso se atrase. La
+    // pregunta pide el equivalente de 2/4 (4/8), no de 3/5: no toca la Predice (15/25).
+    mundo: {
+      hecho: 'El compás de la marinera cambia sin cambiar de largo',
+      parrafos: [
+        ['En una partitura, el compás se escribe como una fracción de la redonda, la figura que hace de entero. ',
+          'En un compás de 3/4 caben ', pa('tres'), ' negras, que son ', ps('cuartos'), ' de redonda, y en uno de 6/8 caben ', pa('seis'), ' corcheas, que son ', ps('octavos'), '.'],
+        ['Si cada negra se corta en dos corcheas, el compás de 3/4 pasa a tener seis octavos y dura lo mismo:',
+          { linea: [{ frac: [[pa(3), ' × 2'], [ps(4), ' × 2']] }, ' = ', fr(6, 8)] },
+          'Por eso la música puede pasar de 6/8 a 3/4 sin atrasar el pulso; solo cambia el acento, que en 6/8 cae cada tres corcheas y en 3/4, cada dos.'],
+        'La marinera y la zamacueca, de la que viene, aprovechan esa igualdad: su música alterna compases de 6/8 y de 3/4, y ese vaivén entre dos acentos sobre el mismo largo es parte de su ritmo.',
+      ],
+      pregunta: {
+        texto: 'Un compás de 2/4 guarda dos negras. ¿Cuál de estos compases dura lo mismo que uno de 2/4?',
+        opciones: [
+          { id: 'c', texto: '4/8', correcta: true },
+          { id: 'suma', texto: '3/5', error: 'AT-SUMA-AMBOS',
+            siFuera: 'Es cierto que sumar 1 arriba y abajo cambia los dos números a la vez. Pero así cambia la parte: 3/5 de redonda dura más que 2/4, que es media redonda.' },
+          { id: 'abajo', texto: '2/8', error: 'AT-SOLO-ABAJO',
+            siFuera: 'Es cierto que las corcheas son la mitad de las negras. Pero si solo cambia el número de abajo, caben dos corcheas, y eso dura la mitad de 2/4.' },
+          { id: 'arriba', texto: '4/4', error: 'AT-SOLO-ARRIBA',
+            siFuera: 'Es cierto que cuatro es el doble de dos. Pero si solo cambia el número de arriba, caben cuatro negras, y eso dura el doble de 2/4.' },
+        ],
+        porque: 'Cada negra se corta en dos corcheas, así que se multiplica por 2 arriba y abajo: 2/4 es igual a 4/8, y los dos compases duran media redonda.',
+      },
+      fuente: 'Hemiola de 6/8 y 3/4 en la música hispanoamericana (Wikipedia, «Hemiola»); cueca y zamacueca (Berklee PULSE); El Peruano, «Zamacueca».',
+    },
     // Así se resuelve: la equivalente con un producto de términos dado. «Ahora tú» pide el término que falta, cuál es
     // equivalente, la irreductible, la suma y la diferencia de términos y cuántas tienen denominador de tres cifras.
     resuelve: {
@@ -877,6 +905,38 @@
       dibujo: { pieza: 'recta', datos: { min: 0, max: 2, paso: 0.5, cada: 2, decimales: 0, variable: '', filas: 2,
         elementos: [{ tipo: 'punto', x: 5 / 7, color: 'o', fila: 1, rotulo: '5/7' }, { tipo: 'punto', x: 7 / 9, color: 'f', fila: 2, rotulo: '7/9' }, { tipo: 'punto', x: 7 / 4, color: 'o', fila: 1, rotulo: '7/4' }] }, estado: {} },
     },
+    // En el mundo: la agudeza visual. La cartilla anota la vista como fracción (en metros, 6/…; en pies, 20/…) y la OMS
+    // llama deficiencia visual a una vista peor que 6/12: para saber si 20/30 o 20/70 pasan ese límite se compara en cruz.
+    // La recta muestra el ejemplo del texto (20/50 y 6/12), no las opciones de la pregunta.
+    mundo: {
+      hecho: 'La cartilla del oculista mide la vista con fracciones',
+      parrafos: [
+        ['En el consultorio, la vista se mide con una cartilla de letras que se lee desde 6 metros. ',
+          'El resultado es una fracción: arriba va la ', pa('distancia de la prueba'), ', y abajo, la ', ps('distancia'), ' desde la que una vista normal lee la fila más chica que lees tú.'],
+        ['La vista normal es 6/6, y una vista de 6/5, que es una fracción mayor que 1, es mejor que la normal. ',
+          'En Estados Unidos la prueba se hace a 20 pies, así que la misma vista se anota con otros números y se compara multiplicando en cruz:',
+          { linea: [fr(20, 50), ' < ', fr(6, 12)] },
+          { linea: ['20 × 12 = 240 < 300 = 50 × 6'] }],
+        'La Organización Mundial de la Salud llama deficiencia visual a una vista peor que 6/12 en el mejor ojo, así que una vista de 20/50 ya entra en ella.',
+      ],
+      figura: { pieza: 'recta', datos: { min: 0, max: 1.25, paso: 0.25, cada: 2, decimales: 1, variable: '', filas: 2,
+        elementos: [{ tipo: 'punto', x: 0.4, color: 'o', fila: 1, rotulo: '20/50' }, { tipo: 'punto', x: 0.5, color: 'f', fila: 2, rotulo: '6/12' },
+          { tipo: 'punto', x: 1, color: 'o', fila: 1, rotulo: '6/6' }, { tipo: 'punto', x: 1.2, color: 'o', fila: 2, rotulo: '6/5' }] }, estado: {} },
+      pregunta: {
+        texto: 'Dos personas tienen vistas de 20/30 y de 20/70, anotadas en pies. ¿Cuál de las dos vistas es mejor que 6/12?',
+        opciones: [
+          { id: 'c', texto: 'La de 20/30', correcta: true },
+          { id: 'abajo', texto: 'La de 20/70', error: 'AT-MAYOR-ABAJO',
+            siFuera: 'Es cierto que 70 es más que 30. Pero va abajo: una vista normal lee esa fila desde 70 pies, y en cruz 20 × 12 = 240 es menos que 70 × 6 = 420.' },
+          { id: 'arriba', texto: 'Las dos, porque 20 es más que 6', error: 'AT-SOLO-ARRIBA',
+            siFuera: 'Es cierto que 20 es mayor que 6. Pero arriba solo va la distancia de la prueba: se comparan las fracciones enteras, multiplicando en cruz.' },
+          { id: 'unidades', texto: 'Ninguna: pies y metros no se comparan', error: 'AT-DISTINTOS',
+            siFuera: 'Es cierto que pies y metros son unidades distintas. Pero en cada fracción las dos distancias van en la misma unidad, así que cada vista es un número y se compara en cruz.' },
+        ],
+        porque: 'En cruz, 20 × 12 = 240 es más que 6 × 30 = 180, así que 20/30 es mejor que 6/12. Con 20/70, 240 es menos que 420.',
+      },
+      fuente: 'Categorías de deficiencia visual por agudeza en el mejor ojo (OMS, nota «Ceguera y discapacidad visual»; CIE-11).',
+    },
     // Así se resuelve: una fracción entre dos dadas (con un denominador común y, si hace falta, el doble). «Ahora tú»
     // pide cuál es mayor, ordenar tres, la clase, el número mixto, cuántas irreductibles hay entre dos y la bolsa más
     // barata por kilo.
@@ -1280,6 +1340,34 @@
       condicion: 'las partes son del mismo entero. Arriba con arriba no se suma: 1/2 + 1/6 no es 2/8.',
       voz: 'La tarde se mide sobre lo que quedó.',
       dibujo: { pieza: QU, datos: { bandejas: [venta(1, 2, 1, 3)] }, estado: {} },
+    },
+    // En el mundo: el canon minero. La mitad del impuesto a la renta de la mina es canon (Ley 27506, art. 9); se reparte en
+    // 1/10, 1/4, 2/5 y 1/4 (art. 5, Ley 28322), y el gobierno regional pasa 1/5 de su cuarto a las universidades públicas:
+    // 1/5 × 1/4 × 1/2 = 1/40. La pregunta toma los 2/5 del departamento (1/5 del impuesto), no la Predice (1/2 y 1/3).
+    mundo: {
+      hecho: 'La parte del canon que llega a la universidad',
+      parrafos: [
+        ['Una empresa minera paga impuesto a la renta, y la mitad de ese impuesto vuelve como canon minero a la región donde está la mina. ',
+          'La ley reparte el canon así: un décimo para la municipalidad del distrito, un cuarto para las de la provincia, dos quintos para las del departamento y otro cuarto para el gobierno regional.'],
+        ['El gobierno regional pasa un quinto de su cuarto a las universidades públicas de la región. ',
+          'Ese quinto sale de ese cuarto, que sale de la mitad del impuesto, así que las tres fracciones se multiplican:',
+          { linea: [fr(1, 5), ' × ', fr(1, 4), ' × ', fr(1, 2), ' = ', frP(1, 40)] },
+          'De cada 40 soles de impuesto de la mina, a las universidades les llega uno, aunque la ley escriba su parte como un quinto.'],
+      ],
+      pregunta: {
+        texto: 'Las municipalidades del departamento reciben dos quintos del canon. ¿Qué parte del impuesto a la renta de la mina reciben?',
+        opciones: [
+          { id: 'c', texto: '1/5 del impuesto', correcta: true },
+          { id: 'total', texto: '2/5 del impuesto', error: 'AT-RESTO-TOTAL',
+            siFuera: 'Es cierto que la ley les da dos quintos. Pero son dos quintos del canon, que es la mitad del impuesto: hay que tomar 2/5 de esa mitad.' },
+          { id: 'ar12', texto: '3/7 del impuesto', error: 'AR12',
+            siFuera: 'Es cierto que en la cuenta entran 2/5 y 1/2. Pero una parte de otra parte se multiplica, y además arriba con arriba no se suma.' },
+          { id: 'suma', texto: '9/10 del impuesto', error: 'AT-SUMA-PARTES',
+            siFuera: 'Es cierto que 2/5 y 1/2 suman 9/10 con denominador común. Pero no son partes del mismo total: los 2/5 se toman de la mitad, así que se multiplican.' },
+        ],
+        porque: 'El canon es la mitad del impuesto y el departamento recibe 2/5 de esa mitad: 2/5 × 1/2 = 2/10, que es 1/5 del impuesto.',
+      },
+      fuente: 'Ley 27506 del Canon, art. 5 y 9, modificada por la Ley 28322 (2004); reparto del canon minero publicado por el MEF.',
     },
     // Así se resuelve: qué parte de lo que quedaba se vendió en la tarde, si se sabe lo que queda al final. «Ahora tú» pide
     // qué queda del queque, lo vendido en total, los kilos que quedan, hacia atrás, grifos y pérdidas con una ganancia.
@@ -1690,6 +1778,33 @@
       voz: 'Solo los primos de 10 dejan terminar.',
       dibujo: { pieza: TA, datos: tablaDiv(5, 24), estado: {} },
     },
+    // En el mundo: el galón de los grifos. Es el de EE. UU., 231 pulgadas cúbicas, y la pulgada mide 2,54 cm = 127/50
+    // desde 1959: el producto solo tiene 2 y 5 abajo y el galón sale en 3,785411784 L exactos. Al revés, el litro en
+    // galones tiene abajo 3 × 7 × 11 × 127³ y se repite (cuenta aparte en el informe del pase). No toca 7/40.
+    mundo: {
+      hecho: 'El galón del grifo mide 3,785411784 litros exactos',
+      parrafos: [
+        ['En los grifos del Perú, la gasolina se vende por galones, y la norma de combustibles dice que se usa el galón de Estados Unidos. ',
+          'Ese galón se define como 231 pulgadas cúbicas, y desde 1959 la pulgada mide exactamente 2,54 centímetros, una fracción que solo tiene los primos 2 y 5 abajo:',
+          { linea: ['2,54 = ', fr(254, 100), ' = ', fr(127, 50)] },
+          { linea: ['50 = 2 × 5²'] }],
+        ['Al multiplicar fracciones así, el denominador sigue teniendo solo los primos 2 y 5, de modo que el galón sale en centímetros cúbicos con un decimal que termina:',
+          { linea: ['231 × 2,54 × 2,54 × 2,54 = ', pe('3785,411784'), ' cm³'] },
+          'Por eso la equivalencia se escribe completa, 3,785411784 litros, y la norma peruana que pone 3,785 litros solo la redondea para abreviar.'],
+      ],
+      pregunta: {
+        texto: 'El galón mide 3,785411784 litros, un decimal que termina. Al revés, ¿qué decimal tiene un litro escrito en galones?',
+        opciones: [
+          { id: 'c', texto: 'Periódico: un bloque de cifras se repite sin fin', correcta: true },
+          { id: 'inverso', texto: 'Exacto, porque el galón en litros también es exacto', error: 'AT-INVERSO-EXACTO',
+            siFuera: 'Es cierto que 3,785411784 termina. Pero un litro es 1 entre ese número, y en esa fracción el 231 y el 127 pasan abajo, con los primos 3, 7, 11 y 127.' },
+          { id: 'irracional', texto: 'Irracional, porque no termina, como π', error: 'AT-INFINITO-IRRACIONAL',
+            siFuera: 'Es cierto que el decimal no termina. Pero un litro en galones es una fracción de enteros, así que su decimal repite un bloque: es racional, no como π.' },
+        ],
+        porque: 'Un litro es 1 entre 3,785411784 galones. Simplificada esa fracción, abajo quedan los primos 3, 7, 11 y 127, que no son 2 ni 5: el decimal se repite.',
+      },
+      fuente: 'Galón de EE. UU., 231 pulgadas cúbicas = 3,785411784 L (NIST, Handbook 44, apéndice C); glosario de combustibles del Perú.',
+    },
     // Así se resuelve: si una fracción que hay que simplificar da decimal exacto, y cuál es. «Ahora tú» pide cuál de cuatro
     // es exacta, cuántas cifras tiene un exacto, cuántas hay antes del bloque, cuál es irracional, el factorial y el lugar
     // lejano de un bloque.
@@ -2063,6 +2178,36 @@
       condicion: 'x tiene un bloque que se repite sin fin: su período. Así, 0,999… = 9/9 = 1.',
       voz: 'Alinea las colas y resta.',
     },
+    // En el mundo: el video de 29,97 cuadros por segundo de la norma NTSC (la de la televisión analógica del Perú) es
+    // 29,970029970029… = 30000/1001 (FFmpeg la guarda así); una hora tiene casi 108 cuadros menos que a 30, y el código de
+    // tiempo con salto se salta 108 números por hora. La pregunta pide 23,976023976… = 24000/1001. No toca 3/11.
+    mundo: {
+      hecho: 'El video de 29,97 cuadros por segundo es una fracción',
+      parrafos: [
+        ['Cuando llegó la televisión a color, la norma NTSC, que también usó el Perú, bajó un poco la velocidad del video, que era de 30 cuadros por segundo. ',
+          'Los programas de edición la muestran como 29,97, pero es un decimal periódico, con el bloque 970029 repetido sin fin desde la coma:',
+          { linea: ['29,970029970029…'] }],
+        ['Con la regla, el bloque de seis cifras va sobre seis nueves, y la parte entera se suma aparte:',
+          { linea: ['29 + ', fr('970 029', '999 999'), ' = 29 + ', fr(971, '1001')] },
+          { linea: ['29 + ', fr(971, '1001'), ' = ', frP('30 000', '1001')] },
+          'Por eso FFmpeg, un programa libre para editar video, guarda esa velocidad como 30 000/1001 y no como 29,97, que es un poco menor.'],
+        'Con esa fracción, una hora de video tiene casi 108 cuadros menos de los que tendría a 30 por segundo, y el código de tiempo de la televisión se salta 108 números cada hora para no adelantarse a la hora real.',
+      ],
+      pregunta: {
+        texto: 'El cine pasado a ese video va a 23,976023976023… cuadros por segundo, con el bloque 976023 desde la coma. ¿Qué fracción es?',
+        opciones: [
+          { id: 'c', texto: '24 000/1001', correcta: true },
+          { id: 'cortar', texto: '23 976/1000', error: 'AT-CORTAR',
+            siFuera: 'Es cierto que 23 976/1000 da 23,976. Pero ese decimal termina, y el del video sigue repitiendo el bloque 976023.' },
+          { id: 'nueves', texto: '23 + 976/999', error: 'AT-NUEVES',
+            siFuera: 'Es cierto que va un 9 por cada cifra del bloque. Pero el bloque es 976023, de seis cifras, así que van seis nueves y no tres.' },
+          { id: 'entero', texto: '23 976 023/999 999', error: 'AT-ENTERO-EN-BLOQUE',
+            siFuera: 'Es cierto que van seis nueves por las seis cifras del bloque. Pero el 23 es la parte entera: se suma aparte y no se pega al bloque.' },
+        ],
+        porque: 'El bloque de seis cifras va sobre seis nueves: 23 + 976 023/999 999 = 23 + 977/1001 = 24 000/1001.',
+      },
+      fuente: 'FFmpeg, sintaxis: ntsc = 30000/1001; código de tiempo con salto de 108 números por hora (SMPTE timecode); NTSC en el Perú (El Peruano).',
+    },
     // Así se resuelve: la generatriz de un decimal con parte entera y una cifra antes del bloque. «Ahora tú» pide la de un
     // decimal que se repite desde la coma, la de uno con una cifra antes, un exacto, la suma de dos, un porcentaje y un
     // producto: ninguno tiene parte entera.
@@ -2408,6 +2553,34 @@
       ecuacion: [{ llave: [enB('0,23', 6), ' = ', fr(2, 6), ' + ', fr(3, 36), ' = ', fr(5, 12)], nota: 'cada cifra, sobre su potencia de 6' }, SEP, { llave: [fr(1, 5), ' = ', enB('0,111…', 6)], nota: '5 no divide a 6' }],
       condicion: 'la fracción está simplificada. En base 10 esos primos son 2 y 5; en base B, las cifras van hasta B − 1.',
       voz: 'Los primos de la base deciden.',
+    },
+    // En el mundo: los minutos y segundos escriben la fracción de hora en base 60 = 2² × 3 × 5, así que tercios, cuartos,
+    // quintos y sextos de hora salen justos; la hora decimal francesa (1793 a 1795, base 10) dejaba el tercio del día en
+    // 3 h 33 min 33,333… s. La pregunta (1/7, 1/8, 1/9 de hora) no toca la Predice (1/5 en base 6).
+    mundo: {
+      hecho: 'Un tercio de hora son 20 minutos justos',
+      parrafos: [
+        ['Los minutos y los segundos escriben las fracciones de una hora en base 60: cada minuto es 1/60 de hora, y cada segundo es 1/60 de minuto. ',
+          'Como los primos de 60 son 2, 3 y 5, un tercio, un cuarto, un quinto y un sexto de hora salen justos, sin decimales:',
+          { linea: ['60 = 2² × 3 × 5'] },
+          { linea: [fr(1, 3), ' de hora = 20 min'] }],
+        ['En 1793, la Francia revolucionaria decretó un día de 10 horas, de 100 minutos cada una, con minutos de 100 segundos: todo en base 10. ',
+          'Con esa hora decimal, un tercio del día no salía justo, porque 3 no divide a 10:',
+          { linea: [fr(1, 3), ' del día = 3 h 33 min 33,333… s'] },
+          'Su uso obligatorio se suspendió en abril de 1795, y siguió en uso la hora de 60 minutos.'],
+      ],
+      pregunta: {
+        texto: '¿Cuál de estas partes de una hora no sale justa en minutos y segundos, sin decimales?',
+        opciones: [
+          { id: 'c', texto: '1/7 de hora', correcta: true },
+          { id: 'nueve', texto: '1/9 de hora', error: 'AT-DIVIDE-BASE',
+            siFuera: 'Es cierto que 9 no divide a 60. Pero basta que su único primo, el 3, divida a 60: 1/9 de hora son 6 min 40 s justos.' },
+          { id: 'ocho', texto: '1/8 de hora', error: 'AT-DIVIDE-BASE',
+            siFuera: 'Es cierto que 8 no divide a 60. Pero basta que su único primo, el 2, divida a 60: 1/8 de hora son 7 min 30 s justos.' },
+        ],
+        porque: 'El 7 no divide a 60, así que el resto vuelve sin fin: 1/7 de hora son 8 min 34,285714285714… s. Los primos de 8 y 9 sí dividen a 60.',
+      },
+      fuente: 'Hora decimal de la Revolución francesa, 1793 a 1795 (MacTutor, «Decimal time»); recíprocos en base 60 (MacTutor, «Babylonian numerals»).',
     },
     // Así se resuelve: escribir una fracción exacta en otra base (3/8 en base 4 y casos así). «Ahora tú» pide en cuál de
     // cuatro bases es exacta, un decimal de base B a fracción, la menor base, un bloque que se repite en base B y en
