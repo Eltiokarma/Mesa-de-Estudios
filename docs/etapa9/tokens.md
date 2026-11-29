@@ -147,3 +147,4 @@ contra los límites semanales de los planes.
 | aritmetica.numeracion | «En el mundo» (5 ideas) | 238 033 | 21 min | 51 herramientas |
 | aritmetica.divisibilidad | «En el mundo» (6 ideas) | 269 645 | 22 min | 61 herramientas |
 | aritmetica.mcd-y-mcm | «En el mundo» (6 ideas) | 305 500 | 22 min 28 s | 71 herramientas |
+| aritmetica.cuatro-operaciones | «En el mundo» (7 ideas) | 263 722 | 23 min | 65 herramientas |
