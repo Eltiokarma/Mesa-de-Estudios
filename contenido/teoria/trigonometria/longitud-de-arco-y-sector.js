@@ -144,6 +144,8 @@
     // 1. El láser a la Luna (NASA, 2020): sale con unos metros de ancho y llega con más de 2\u00a0km.
     const LUNA = 384400, MANCHA = 2, TH_L = MANCHA / LUNA;
     const PUNT = 0.0015, PARED = 100;                       // el puntero: 1,5 mrad; la pared, a 100 m
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): «el espejo del Apolo 11, que mide menos de un
+    // metro» salía de memoria. Ahora da su medida verificada: un panel de unos 46 cm de lado con 100 prismas (NASA, ILRS).
     const laser = svg('0 0 420 250', `
         <circle cx="34" cy="130" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
         <circle cx="372" cy="130" r="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 5"/>
@@ -164,7 +166,7 @@
         `Desde hace más de cincuenta años, algunos observatorios disparan pulsos de láser contra los espejos que dejaron en la Luna los astronautas del Apolo, para medir su distancia con un error de milímetros. El rayo sale del telescopio con unos pocos metros de ancho, pero llega a la Luna convertido en una mancha de más de ${MANCHA}\u00a0km.`,
         [`Visto desde el telescopio, el ancho de la mancha es casi un arco de circunferencia con centro en el telescopio y radio igual a la distancia a la Luna, porque a esa distancia el arco y la recta casi no se distinguen. Con la regla sale el ángulo `, th, ' que se abre el rayo en su viaje:',
           { linea: [junto([th, ' = ']), { frac: [[dI(`${MANCHA} km`)], [dO(`${f(LUNA, 0)} km`)]] }, junto([' ≈ ', dH(`${f(TH_L, 7)} rad`)])] }],
-        'Con un ángulo así de pequeño el rayo parece recto, pero casi cuatrocientos mil kilómetros de radio lo vuelven kilómetros de arco. Por eso el espejo del Apolo 11, que mide menos de un metro, recibe una parte diminuta de la luz: según la NASA, solo uno de cada 25 millones de fotones del láser llega a tocarlo.',
+        'Con un ángulo así de pequeño el rayo parece recto, pero casi cuatrocientos mil kilómetros de radio lo vuelven kilómetros de arco. Por eso el espejo del Apolo 11, un panel de unos 46 cm de lado, recibe una parte diminuta de la luz: según la NASA, solo uno de cada 25 millones de fotones del láser llega a tocarlo.',
       ],
       figura: { svg: laser, alt: `Un rayo láser sale de la Tierra hacia la Luna y se abre en un ángulo θ muy pequeño. La distancia, ${f(LUNA, 0)}\u00a0km, es el radio, en naranja; el ancho de la mancha en la Luna, más de ${MANCHA}\u00a0km, es el arco, en turquesa. El dibujo no está a escala.` },
       pregunta: {
@@ -180,7 +182,7 @@
         ],
         porque: `La distancia a la pared hace de radio y el ancho de la mancha es el arco: ${f(PUNT, 4)} rad por ${PARED}\u00a0m dan ${f(PUNT * PARED, 2)}\u00a0m. Por eso la mancha del puntero crece mientras más lejos apuntas.`,
       },
-      fuente: 'Rayo de unos metros que llega con más de 2\u00a0km y 1 fotón en 25 millones (NASA Goddard, 2020); punteros de 1,5 mrad (Optotronics).',
+      fuente: 'Mancha de más de 2\u00a0km y 1 fotón en 25 millones (NASA Goddard, 2020); espejo de 46\u00a0cm (ILRS de la NASA); punteros de 1,5 mrad (Optotronics).',
     };
 
     // 2. Las antenas de celular: tres sectores de 120° por torre; al acortar el alcance, el área cae con el cuadrado.
