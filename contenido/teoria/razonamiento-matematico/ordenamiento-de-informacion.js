@@ -334,6 +334,30 @@
       // Dibujo propio de la regla: la misma Ana y las tres pistas, lado a lado (lo que se compara se ve junto).
       dibujo: { pieza: OR, datos: { titulo: 'Ana, en el puesto 2, está…', tiras: TIRAS_R }, estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): la regla de las capas en Pachacamac (Uhle, 1896). «Debajo de» ordena sin pegar,
+    // como «a la izquierda de» en la banca: entre Tiwanaku y lo inca, Uhle ubicó otros estilos. No repite la apertura
+    // (piedra, papel o tijera) ni la Predice (la banca con dos «junto a»); la pregunta es otro corte, con estilos A y B.
+    mundo: {
+      hecho: 'Las capas de Pachacamac ordenaron culturas antes de tener fechas',
+      parrafos: [
+        'En 1896, el arqueólogo Max Uhle excavó en Pachacamac, al sur de Lima, un santuario ocupado desde la época del estilo Tiwanaku hasta la de los incas. Todavía no había manera de medir la edad de una vasija, pero en un corte del suelo lo que está más abajo se enterró antes que lo de encima.',
+        'En un corte, «debajo de» trabaja como «a la izquierda de» en la banca: ordena, pero no pega. Las capas dicen qué estilo es anterior, pero no que uno siga justo al otro, y por eso, entre el estilo Tiwanaku y el inca, Uhle pudo ubicar otros estilos de la costa.',
+      ],
+      pregunta: {
+        texto: 'En otro corte, una capa con cerámica de estilo A está debajo de una capa con cerámica de estilo B. ¿Qué se puede asegurar?',
+        opciones: [
+          { id: 'c', texto: 'El estilo A es anterior al estilo B', correcta: true },
+          { id: 'justo', texto: 'El estilo B llegó justo después del estilo A', error: 'RMP88',
+            siFuera: 'Es cierto que A es anterior, porque su capa está más abajo. Pero «debajo de» ordena sin pegar: entre las dos pudo haber otros estilos, o un largo tiempo sin nadie que dejara restos.' },
+          { id: 'alreves', texto: 'El estilo B es anterior, porque está encima', error: 'RMP64',
+            siFuera: 'Es verdad que B está encima, pero lo de encima se enterró después, cuando lo de abajo ya estaba ahí. La capa más honda es la más antigua.' },
+          { id: 'nada', texto: 'Nada: sin fechas no se sabe cuál es anterior', error: 'RMP78',
+            siFuera: 'Es cierto que no hay fechas, pero el orden no las necesita: la capa de abajo ya estaba en su lugar cuando se enterró la de arriba.' },
+        ],
+        porque: 'La capa de A quedó debajo, así que se enterró antes y su estilo es anterior. «Debajo de» solo ordena: no dice cuánto tiempo pasó ni si hubo otros estilos en medio.',
+      },
+      fuente: 'J. H. Rowe, «Max Uhle y la idea del tiempo en la arqueología americana» (1998); M. Uhle, Pachacamac (1903).',
+    },
     ejemplos: null,   // se completa abajo (EJEMPLOS_FILA)
     // Así se resuelve: el orden completo, probando los puestos de una persona y diciendo qué pista rompe cada puesto
     // que no vale; después, lo mismo con la siguiente. Cada razón se calcula: «rompe la
@@ -834,6 +858,29 @@
       voz: 'Antes de ubicar a alguien, prueba dónde cabe el bloque.',
       dibujo: { pieza: OR, datos: { escena: 'edificio', pisos: P2_PISOS, edificios: [edP2(P2_CASOS[0], 1, 0), edP2(P2_CASOS[1], 2, 0)].map(e => Object.assign(e, { enMedioDesde: 0 })) }, estado: {} },
     },
+    // En el mundo: los intervalos de la música se nombran contando las dos notas de las puntas (Britannica; T. Rush).
+    // El pentagrama es el edificio: cada nota, un piso. No usa los pisos ni los números de la Predice (tres más abajo).
+    mundo: {
+      hecho: 'La octava sube siete escalones y se llama octava',
+      parrafos: [
+        'En el pentagrama, cada nota ocupa un escalón, en una línea o en un espacio, y las notas suben en orden: do, re, mi, fa, sol, la, si y otra vez do. Los músicos nombran la distancia entre dos notas contando también las dos de las puntas, y por eso de do a mi hay una tercera.',
+        ['Es la cuenta de los pisos: el nombre cuenta las dos puntas, y la distancia, los escalones que se suben. Del do al do de arriba hay siete escalones y ocho notas:',
+          { linea: ['7 escalones + 1 = 8 notas, una octava'] },
+          'Por eso dos terceras seguidas, de do a mi y de mi a sol, forman una quinta: el mi se cuenta una sola vez.'],
+      ],
+      pregunta: {
+        texto: 'Una octava va de un do al do de arriba. ¿Cuántas notas quedan en medio de los dos do?',
+        opciones: [
+          { id: 'c', texto: 'Seis: re, mi, fa, sol, la y si', correcta: true },
+          { id: 'ocho', texto: 'Ocho, como dice su nombre', error: 'RMP1',
+            siFuera: 'Es cierto que la octava abarca ocho notas, pero en esas ocho están los dos do de las puntas. Si los quitas, en medio quedan dos notas menos.' },
+          { id: 'siete', texto: 'Siete, los escalones que se suben', error: 'RMP1',
+            siFuera: 'Siete es la distancia, los escalones que se suben de un do al otro. En medio queda una nota menos, porque el último escalón ya llega al do de arriba.' },
+        ],
+        porque: 'De un do al de arriba se suben siete escalones. Las notas en medio son la distancia menos uno: re, mi, fa, sol, la y si, que son seis.',
+      },
+      fuente: 'Encyclopaedia Britannica, «Interval (music)»; T. Rush, Music Theory for Musicians and Normal People, «Intervalos diatónicos».',
+    },
     ejemplos: null,   // EJEMPLOS_POS, abajo
     // Así se resuelve: el arreglo completo de un edificio, probando cada lugar del bloque y diciendo qué pista rompe cada
     // uno que no vale (se calcula: «rompe la pista N» solo si ningún arreglo con el bloque ahí la cumple). «Ahora tú»
@@ -1321,6 +1368,30 @@
       voz: 'Une las flechas que comparten a alguien.',
       dibujo: { pieza: OR, datos: { escena: 'talla', nombres: G3J, casos: [Object.assign(cadenaDe(G3J, PJ3.map(p => [p.menor, p.mayor])), { titulo: 'Ana y Ciro: sin cadena entre ellos' })] }, estado: {} },
     },
+    // En el mundo: la refracción con el optómetra se hace con comparaciones («¿mejor la 1 o la 2?»), sin medidas, y el
+    // empate («se ven igual») es la señal de que el eje del cilindro está bien (StatPearls; AAO EyeWiki). No usa tallas
+    // ni el «no es más alta» de la Predice; la pregunta es una cadena con tres lunas.
+    mundo: {
+      hecho: 'El optómetra encuentra tu medida sin que digas números',
+      parrafos: [
+        'Para recetarte lentes, el optómetra te pone delante dos lunas y te pregunta con cuál ves mejor las letras, con la uno o con la dos. No te pide que digas cuánto mejor, porque nadie puede ponerle un número a lo nítido que ve, pero cualquiera puede comparar dos imágenes.',
+        'Cada respuesta es una flecha de la luna peor a la mejor, y las flechas se encadenan, así que no hace falta probar todas las lunas contra todas. Decir que se ven igual también sirve: en la prueba del cilindro cruzado, ese empate indica que el eje del lente ya está bien puesto.',
+      ],
+      pregunta: {
+        texto: 'Con la luna 2 ves mejor que con la 1, y con la 1 ves mejor que con la 3. ¿Hace falta comparar la 2 con la 3?',
+        opciones: [
+          { id: 'c', texto: 'No: con la 2 ves mejor que con la 3', correcta: true },
+          { id: 'nunca', texto: 'Sí: esas dos lunas nunca se compararon', error: 'RMP78',
+            siFuera: 'Es cierto que la 2 y la 3 no se pusieron juntas. Pero hay una cadena que las une a través de la 1: la 3 perdió con la 1, y la 1 perdió con la 2.' },
+          { id: 'alreves', texto: 'No: con la 3 ves mejor que con la 2', error: 'RMP64',
+            siFuera: 'Es verdad que no hace falta otra prueba, pero la cadena va al revés: la 3 perdió con la 1, que a su vez perdió con la 2, así que la 3 queda última.' },
+          { id: 'igual', texto: 'Sí: la 2 y la 3 podrían verse igual', error: 'RMP141',
+            siFuera: 'El empate cabe cuando una respuesta dice «no veo mejor». Aquí las dos respuestas dicen «veo mejor», sin empate, y la cadena deja a la 2 por encima de la 3.' },
+        ],
+        porque: 'Las flechas van de la 3 a la 1 y de la 1 a la 2, y comparten la 1. Unidas forman una cadena de la 3 a la 2, así que con la 2 ves mejor sin otra prueba.',
+      },
+      fuente: 'StatPearls, «Subjective Refraction» (NCBI Bookshelf); AAO EyeWiki, «Cross-Cylinder Technique for Subjective Refraction».',
+    },
     ejemplos: null,   // EJEMPLOS_COMP, abajo
     // Así se resuelve: el orden completo, uniendo una a una las pistas que comparten a alguien (la cadena crece por un
     // extremo). «Ahora tú» pregunta otra cosa: un lugar de la cadena, qué no se puede asegurar, lo seguro con «no es
@@ -1710,6 +1781,32 @@
       voz: 'Busca primero qué par da la suma.',
       dibujo: { pieza: OR, datos: barrasP(), estado: {} },
     },
+    // En el mundo: desde 2022 la Conmebol definió por penales las llaves de ida y vuelta empatadas en el global (sin gol
+    // de visitante). Un global empatado es «Ana + Beto = Ciro + Dina» con goles: lo que A le sacó a B en un partido, B se
+    // lo devolvió en el otro. No usa edades ni sobres (Predice, juego); la pregunta es un marcador de ida.
+    mundo: {
+      hecho: 'Desde 2022, la Libertadores define por penales las llaves empatadas',
+      parrafos: [
+        'En la Copa Libertadores y en la Sudamericana, muchas llaves se juegan en dos partidos, uno en cada estadio, y pasa quien hace más goles entre los dos. Hasta 2021, si el global quedaba igual, avanzaba el equipo con más goles de visitante; desde 2022, la Conmebol manda esas llaves directo a los penales.',
+        ['Un global empatado dice más de lo que parece, porque los dos equipos, A y B, suman los mismos goles entre la ida y la vuelta:',
+          { linea: ['ida de A + vuelta de A = ida de B + vuelta de B'] },
+          'Lo que A le sacó a B en un partido, B se lo devolvió en el otro, así que cada uno ganó un partido por la misma diferencia, o empataron los dos.'],
+      ],
+      pregunta: {
+        texto: 'La ida terminó 3 a 1 para A, y la llave se definió por penales. ¿Qué se puede asegurar de la vuelta?',
+        opciones: [
+          { id: 'c', texto: 'B la ganó por dos goles de diferencia', correcta: true },
+          { id: 'marcador', texto: 'B la ganó 3 a 1', error: 'RMP77',
+            siFuera: 'Es cierto que un 3 a 1 para B deja el global empatado. Pero también lo dejan un 2 a 0 o un 4 a 2: lo seguro es la diferencia de dos goles, no el marcador.' },
+          { id: 'empate', texto: 'Terminó empatada', error: 'RMP143',
+            siFuera: 'Con un empate en la vuelta, A seguiría arriba por los dos goles que sacó en la ida, y la llave no habría llegado a los penales.' },
+          { id: 'nada', texto: 'Nada: no se sabe cuántos goles hubo en la vuelta', error: 'RMP78',
+            siFuera: 'Es verdad que no se sabe el marcador de la vuelta. Pero el global empatado obliga a B a recuperar en la vuelta los dos goles que perdió en la ida.' },
+        ],
+        porque: 'El global empatado iguala las dos sumas de goles. Como A le sacó dos goles a B en la ida, B le tuvo que sacar los mismos dos a A en la vuelta.',
+      },
+      fuente: 'Conmebol, anuncio del 25 de noviembre de 2021: sin gol de visitante desde 2022 (T13 y El Heraldo, 25 nov 2021).',
+    },
     ejemplos: null,   // EJEMPLOS_NUM, abajo
     // Así se resuelve: el reparto completo de cuatro sobres; primero qué par da la suma, después las comparaciones.
     // «Ahora tú» pregunta otra cosa: un monto con tres sobres, lo seguro con dos sumas iguales, una edad con valores
@@ -2089,6 +2186,30 @@
       voz: 'Fija a una persona y sigue contra el reloj.',
       dibujo: { pieza: OR, datos: Object.assign(mesaP({ mira: true }), { sentados: [{ s: 0, t: 'Ana' }, { s: S_ARRIBA, t: 'Dina' }] }), estado: { corte: 2 } },
     },
+    // En el mundo: las instrucciones del UNO (Mattel) dicen «a la izquierda» y otras ediciones «con el reloj»: es lo
+    // mismo porque todos miran al centro. La Reversa lo pasa a la derecha. La pregunta es «un giro no cambia el orden»;
+    // no dice de qué lado del dibujo queda la derecha de quien te mira (Predice).
+    mundo: {
+      hecho: 'En el UNO, la izquierda va con el reloj',
+      parrafos: [
+        'Las instrucciones del UNO dicen que empieza el jugador que está a la izquierda de quien reparte y que el juego sigue hacia la izquierda. Otras ediciones dicen lo mismo con otras palabras, porque escriben que el juego avanza en el sentido de las agujas del reloj.',
+        'Las dos frases coinciden porque todos miran al centro de la mesa, y así la izquierda de cada uno es la silla siguiente con el reloj. Cuando alguien echa una carta de Reversa, el juego cambia de sentido y pasa a la derecha de cada uno, contra el reloj.',
+      ],
+      pregunta: {
+        texto: 'Juegan cinco, y después de una Reversa el juego va contra el reloj. Si todos se corren una silla hacia el mismo lado, ¿cambia quién juega después de cada uno?',
+        opciones: [
+          { id: 'c', texto: 'No: cada uno conserva a sus dos vecinos', correcta: true },
+          { id: 'otros', texto: 'Sí: cada uno queda junto a otras personas', error: 'RMP89',
+            siFuera: 'Es cierto que cada uno cambió de silla. Pero todos se corrieron a la vez y hacia el mismo lado, así que cada uno sigue con los mismos vecinos a cada mano.' },
+          { id: 'sentido', texto: 'Sí: el juego vuelve a ir con el reloj', error: 'RMP140',
+            siFuera: 'El sentido del juego cambia con una carta de Reversa, no cuando todos se corren. Un giro de todos juntos no toca ni el sentido ni el orden de los turnos.' },
+          { id: 'lado', texto: 'Depende de hacia qué lado se corran', error: 'RMP78',
+            siFuera: 'Correrse hacia un lado o hacia el otro es un giro en los dos casos, y un giro mueve a todos juntos: el orden alrededor de la mesa no cambia.' },
+        ],
+        porque: 'Un giro mueve a todos juntos, así que cada uno sigue con los mismos vecinos. El juego sigue pasando a la derecha de cada uno, y el que juega después no cambia.',
+      },
+      fuente: 'Mattel, instrucciones oficiales de UNO (service.mattel.com, hoja 53641 y otras ediciones): a la izquierda, y la Reversa lo cambia.',
+    },
     ejemplos: null,   // EJEMPLOS_CIRC, abajo
     // Así se resuelve: la mesa completa, con la referencia abajo; se sienta a cada uno desde quien ya tiene silla,
     // siguiendo las pistas de derecha e izquierda, y se prueba lo que queda. «Ahora tú» pregunta otra cosa.
@@ -2459,6 +2580,32 @@
       voz: 'Antes de contar sillas, mira qué forma tiene la mesa.',
       // Dos pares, uno de arriba a abajo y otro de lado a lado (con los cuatro, las líneas formaban un cuadrado en el centro).
       dibujo: figCuad(2, { frente: [0, 2].map(i => ({ de: i, a: frQ(i, 2) })), marcas: [0, 2].flatMap(i => [{ s: i }, { s: frQ(i, 2) }]) }),
+    },
+    // En el mundo: los números de las pistas de aterrizaje (rumbo magnético entre 10, AIM 2-3-3) son 36 sillas de una
+    // mesa redonda, y las dos puntas de una pista están a media vuelta: difieren en 18 (Jorge Chávez, 16L-34R). No usa
+    // la mesa cuadrada ni la silla 1 de la Predice; la pregunta es otra pista.
+    mundo: {
+      hecho: 'Las dos puntas de una pista difieren en 18',
+      parrafos: [
+        'En cada punta de una pista de aterrizaje hay un número pintado: es el rumbo del avión que aterriza por ahí, en grados desde el norte magnético, dividido entre 10 y redondeado. Así, la vuelta entera del horizonte queda repartida en 36 rumbos, del 1 al 36, como una mesa redonda de 36 sillas.',
+        ['Las dos puntas de una pista apuntan en sentidos opuestos, una frente a la otra, y con 36 rumbos la de enfrente está a media vuelta, 18 rumbos más allá:',
+          { linea: ['16 + 18 = 34'] },
+          'Por eso una de las pistas del aeropuerto Jorge Chávez, en Lima, se llama 16L-34R, y sus letras dicen cuál de las dos pistas paralelas es.'],
+      ],
+      pregunta: {
+        texto: 'Una pista tiene pintado el 12 en una de sus puntas. ¿Qué número lleva la otra punta?',
+        opciones: [
+          { id: 'c', texto: '30', correcta: true },
+          { id: 'espejo', texto: '24', error: 'RMP64',
+            siFuera: 'Es cierto que la otra punta mira al lado contrario. Pero 24 sale de reflejar el 12 contra el 36, y lo que está enfrente no es el reflejo: está a media vuelta, 18 rumbos más allá.' },
+          { id: 'cuarto', texto: '21', error: 'RMP142',
+            siFuera: 'Es verdad que hay que avanzar desde el 12, pero 9 rumbos son un cuarto de vuelta, como doblar la esquina de la mesa. Enfrente está a media vuelta, que son 18 rumbos.' },
+          { id: 'mitad', texto: 'El 6, la mitad del 12', error: 'RMP1',
+            siFuera: 'Es cierto que media vuelta tiene que ver con una mitad, pero es la mitad de los 36 rumbos de la vuelta, y se suma al 12 en vez de partirlo.' },
+        ],
+        porque: 'Las dos puntas de la pista están a media vuelta. Con 36 rumbos, media vuelta son 18 más allá, y 12 + 18 da 30.',
+      },
+      fuente: 'FAA, Aeronautical Information Manual, 2-3-3 (números de pista); Perú Retail, pista 16L-34R del Jorge Chávez (dic. 2025).',
     },
     ejemplos: null,   // EJEMPLOS_FRENTE, abajo
     // Así se resuelve: la mesa cuadrada numerada, con cuatro personas; se sienta a cada uno desde el anterior (frente a,

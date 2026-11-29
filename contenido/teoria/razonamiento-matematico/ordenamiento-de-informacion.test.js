@@ -685,6 +685,11 @@ test('la unidad cumple el contrato de calidad 2, lo declara y conserva sus ids',
   assert.deepEqual(Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: cat.temas, semillas: 40 }), []);
   assert.deepEqual(Teoria.problemas(def, { temas: cat.temas }), []);
   assert.deepEqual(def.ideas.map(i => i.id), ['orden-lineal', 'posiciones', 'comparaciones', 'con-numeros', 'orden-circular', 'mesa-cuadrada']);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   // La letra de la respuesta de los 30 ejemplos de nivel examen: cada una 6 veces.
   const letras = def.ideas.flatMap(i => i.ejemplos.filter(e => e.alternativas).map(e => plano(e.respuesta)[0]));
   assert.deepEqual(['A', 'B', 'C', 'D', 'E'].map(l => letras.filter(x => x === l).length), [6, 6, 6, 6, 6]);
