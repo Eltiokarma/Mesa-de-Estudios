@@ -629,46 +629,51 @@
     fuente: 'Abelson y diSessa, Turtle Geometry (MIT Press, 1981): con giros de 60° en vez de 120°, la tortuga dibuja medio hexágono.',
   };
 
-  // Idea 3: doblar el ángulo de la proa (regla de navegación; USNI Proceedings, «Note on navigation», 1907; Paddling
-  // Light). El exterior en Q mide 2α = α + m∠I, así que m∠I = α y el triángulo PQI es isósceles: QI = PQ. Usa la regla
-  // en su sentido inverso (ángulos iguales, lados iguales). Ángulos de la pregunta: 40° y 80° (sin 30° ni 60°).
-  const PROA = { a: 40, km: 3 }; PROA.b = 2 * PROA.a;
-  const svgProa = (() => {
-    const al = 35, P = [40, 225], Q = [190, 225], I = pt(Q, 150, 2 * al);
-    const marca = (p, q) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = dirDe(p, q) + 90; return ln(pt(m, 7, d), pt(m, -7, d), 'stroke="currentColor" stroke-width="2"'); };
-    return svgDe(275, `${ln(P, [310, 225], 'stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"')}${ln(P, Q, tinta)}${ln(P, I, tinta)}${ln(Q, I, tinta)}
-      ${arcoSVG(P, 40, 0, al, H)}${arcoSVG(Q, 28, 0, 2 * al, Ii)}${arcoSVG(I, 30, dirDe(I, P), dirDe(I, Q), H)}
-      ${marca(P, Q)}${marca(Q, I)}
-      <circle cx="${I[0]}" cy="${I[1]}" r="10" fill="currentColor" fill-opacity=".35"/>
-      ${tx(P[0] - 4, P[1] + 22, 'P', 'fill="currentColor" font-weight="700"')}${tx(Q[0] - 4, Q[1] + 22, 'Q', 'fill="currentColor" font-weight="700"')}${tx(I[0] + 14, I[1] + 4, 'I, la isla', 'fill="currentColor" font-weight="700"')}
-      ${tx(P[0] + 46, P[1] - 8, 'α', tH)}${tx(Q[0] + 30, Q[1] - 22, '2α', tI)}${tx(...pt(I, 46, (dirDe(I, P) + dirDe(I, Q)) / 2), 'α', `${tH} text-anchor="middle"`)}
-      ${tx(300, 216, 'rumbo', `text-anchor="end" ${gris}`)}
-      ${tx(165, 266, 'La lancha va de P a Q. Sin escala.', `text-anchor="middle" ${gris}`)}`);
+  // Idea 3: los hilos de un cable. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): reemplaza la
+  // regla de doblar el ángulo de la proa, porque la navegación ya está en puntos-notables (idea 5, el sextante) y en
+  // congruencia (idea 5, los faros). Hecho verificado en la web el 29 nov: los conductores trenzados concéntricos tienen
+  // un hilo al centro y capas de 6, 12, 18… hilos, así que los comunes son de 7, 19, 37, 61 y 91 hilos (Prysmian,
+  // conductor AAC TransPowr; Fisk Alloy, «Stranded conductors»; patente US 10 818 411, hilos en hexágono). La regla
+  // explica la primera capa: dos hilos de afuera y el del centro, que se tocan, forman un equilátero (lados de dos
+  // radios), con 60° en el centro, y 6 · 60° = 360°. La pregunta usa la otra mitad de la regla (frente al lado menor, el
+  // ángulo menor) con un hilo del centro más grueso. No usa 30°, 15 cm ni 65 cm (Predice de las ideas 4 y 6).
+  const HIL = { n: 6, ang: 60 }; HIL.vuelta = HIL.n * HIL.ang;
+  const svgHilos = (() => {
+    const O = [165, 128], r = 34, d = 2 * r;
+    const cs = [0, 1, 2, 3, 4, 5].map(k => pt(O, d, HIL.ang * k));
+    const circ = (c, extra) => `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2" ${extra || ''}/>`;
+    const marca = (p, q) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], g = dirDe(p, q) + 90; return ln(pt(m, 7, g), pt(m, -7, g), 'stroke="currentColor" stroke-width="2"'); };
+    const P = cs[0], Q = cs[1];
+    return svgDe(270, `${circ(O)}${cs.map(c => circ(c)).join('')}
+      ${ln(O, P, tinta)}${ln(O, Q, tinta)}${ln(P, Q, tinta)}${marca(O, P)}${marca(O, Q)}${marca(P, Q)}
+      ${[O, P, Q].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="currentColor"/>`).join('')}
+      ${arcoSVG(O, 22, 0, HIL.ang, H)}${tx(...pt(O, 44, HIL.ang / 2), `${HIL.ang}°`, `${tH} text-anchor="middle"`)}
+      ${tx(165, 262, 'Un cable de 7 hilos, en un corte. Sin escala.', `text-anchor="middle" ${gris}`)}`);
   })();
   const MUNDO3 = {
-    hecho: 'El doble del ángulo en la proa da la distancia',
+    hecho: 'Seis hilos iguales caben justo alrededor de uno',
     parrafos: [
-      'Los manuales de navegación enseñan a medir la distancia a una isla sin ningún aparato que mida distancias. La lancha sigue un rumbo recto y anota el ángulo entre su rumbo y la isla, y cuando ese ángulo llega al doble, la distancia que avanzó es igual a la que la separa de la isla.',
-      ['Llama P y Q a las dos posiciones de la lancha, I a la isla y α al primer ángulo. En Q el ángulo mide 2α y es exterior al triángulo PQI, así que el ángulo en la isla es lo que le falta a α para llegar a 2α:',
-        { linea: [dH('m∠I'), ' = ', dI('2α'), ' − ', dH('α'), ' = ', dH('α')] }],
-      'Los ángulos en P y en I son iguales, así que también son iguales los lados que tienen enfrente, QI y PQ. La lancha está de la isla a la misma distancia que avanzó, y esa distancia sale de su velocidad y del tiempo que pasó.',
+      'Los cables de cobre o de aluminio que llevan la electricidad se arman con hilos iguales retorcidos juntos, y los más comunes tienen 7 hilos: uno al centro y seis alrededor. Los cables más gruesos suman capas y tienen 19, 37 o 61 hilos, con seis hilos más en cada capa nueva.',
+      ['Dos hilos vecinos de afuera y el hilo del centro se tocan, así que sus centros forman un triángulo con tres lados de dos radios. Es equilátero, con 60° en el centro, y seis de esos ángulos completan la vuelta:',
+        { linea: junto([`${HIL.n} · `, dH(`${HIL.ang}°`), ` = ${HIL.vuelta}°`]) },
+        'Por eso caben justo seis hilos en la primera capa, sin dejar un hueco y sin montarse uno sobre otro.'],
     ],
-    figura: { svg: svgProa,
-      alt: 'La lancha avanza en línea recta de P a Q y ve la isla I. El ángulo en P es α, el exterior en Q es 2α y el ángulo en la isla es α; los lados PQ y QI llevan la misma marca.' },
+    figura: { svg: svgHilos,
+      alt: 'El corte de un cable de 7 hilos: uno al centro y seis alrededor. Los centros del hilo del centro y de dos vecinos forman un triángulo de lados iguales, con 60° en el centro.' },
     pregunta: {
-      texto: `Una lancha del Titicaca ve una isla a ${PROA.a}° de su rumbo y, después de avanzar ${PROA.km} km en línea recta, la ve a ${PROA.b}°. ¿A qué distancia está de la isla en ese momento?`,
+      texto: 'Si el hilo del centro fuera más grueso que los seis de afuera, ¿cómo quedarían esos seis hilos alrededor de él?',
       opciones: [
-        { id: 'c', texto: `A ${PROA.km} km, lo mismo que avanzó`, correcta: true },
-        { id: 'doble', texto: `A ${2 * PROA.km} km, porque el ángulo se duplicó`, error: 'GE-ISO-doble',
-          siFuera: 'Es cierto que el ángulo se duplicó. Pero duplicar un ángulo no duplica un lado: lo que hace es dejar dos ángulos iguales en el triángulo, y con ellos, dos lados iguales.' },
-        { id: 'mitad', texto: `A ${f(PROA.km / 2)} km, la mitad de lo que avanzó`, error: 'GE-ISO-mitad',
-          siFuera: `Pensar que la lancha se acercó está bien, porque el ángulo creció. Pero los ángulos en la primera posición y en la isla miden ${PROA.a}° cada uno, y frente a ellos hay lados iguales.` },
-        { id: 'falta', texto: 'No se sabe sin medir el ángulo en la isla', error: 'GE-ISO3',
-          siFuera: `Ese ángulo sí hace falta, es cierto. Pero no hay que medirlo, porque el ángulo de ${PROA.b}° es exterior y mide lo mismo que ${PROA.a}° más el ángulo en la isla.` },
+        { id: 'c', texto: 'Con espacio sobrante, porque el ángulo en el centro baja de 60°', correcta: true },
+        { id: 'justo', texto: 'Cierran justo, porque los seis de afuera siguen iguales', error: 'GE-ISO-hilo-igual',
+          siFuera: 'Es cierto que los seis de afuera siguen iguales entre sí. Pero los lados que salen del centro se alargan, el triángulo deja de ser equilátero y cambia su ángulo en el centro.' },
+        { id: 'nocaben', texto: 'No caben, porque el hilo grueso ocupa más lugar', error: 'GE-ISO-hilo-grueso',
+          siFuera: 'Es cierto que el hilo grueso ocupa más lugar. Pero también deja una vuelta más larga a su alrededor, y su ángulo en el centro, frente al lado más corto, se achica.' },
+        { id: 'vuelta', texto: 'Cierran justo, porque la vuelta siempre mide 360°', error: 'GE-ISO-hilo-vuelta',
+          siFuera: 'Es cierto que la vuelta mide 360° con cualquier grosor. Pero seis ángulos la llenan solo si cada uno mide 60°, y con el centro más grueso cada ángulo mide menos.' },
       ],
-      porque: `El ángulo de ${PROA.b}° es exterior al triángulo, así que el ángulo en la isla mide ${PROA.b}° − ${PROA.a}° = ${PROA.a}°, igual que en la primera posición. Frente a ángulos iguales hay lados iguales: la isla está a ${PROA.km} km.`,
+      porque: 'El triángulo de los tres centros queda isósceles, y su lado de afuera, de dos radios chicos, es el menor. Frente al lado menor va el ángulo menor, que baja de 60°, y seis no llenan la vuelta.',
     },
-    fuente: 'Regla de doblar el ángulo de la proa: U.S. Naval Institute Proceedings, «Note on navigation» (1907); Paddling Light, navegación en kayak.',
+    fuente: 'Cables de 7, 19, 37, 61 y 91 hilos, con seis más en cada capa: Prysmian, conductor AAC TransPowr; Fisk Alloy, «Stranded conductors».',
   };
 
   // Idea 4: la distancia de la Tierra a Venus (NASA, Venus Fact Sheet: de 38,2 a 261 millones de km; diámetro aparente
@@ -713,6 +718,9 @@
     fuente: 'NASA, Venus Fact Sheet: de 38,2 a 261 millones de km de la Tierra y diámetro aparente de 9,7″ a 66,1″.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): la cartilla de SCIAF se confirmó en la web («Booklet A-frame», en español),
+  // y la guía de JIRCAS (green72) describe la calibración: se marca la plomada, se invierten las patas, se marca otra vez
+  // y el punto de nivel es el medio de las dos marcas. Se suma JIRCAS a la fuente.
   // Idea 5: el nivel en A de las zanjas de infiltración (cartilla «Aparato A» de SCIAF: marca del centro y calibración
   // girando las patas; Forest Trends, CUBHIC 2.0, 2022: zanjas en curvas a nivel). Las patas iguales hacen un isósceles:
   // la mediana del vértice es la altura, y la plomada (vertical) en el punto medio deja el travesaño horizontal.
@@ -747,7 +755,7 @@
       ],
       porque: 'La plomada cuelga vertical y marca la altura del triángulo. Con patas distintas, la altura y la mediana son líneas distintas, y a nivel la plomada no pasa por el centro: por eso el nivel se calibra antes de usarlo.',
     },
-    fuente: 'Nivel en A, marca del centro y calibración: cartilla «Aparato A» de SCIAF; zanjas en curvas a nivel: Forest Trends, CUBHIC 2.0 (2022).',
+    fuente: 'Nivel en A y su calibración: cartillas de SCIAF y de JIRCAS; zanjas en curvas a nivel: Forest Trends, CUBHIC 2.0 (2022).',
   };
 
   // Idea 6: la escuadra de dos espejos a 45° (Wikipedia, «Optical square»; doble reflexión y sextante: Wikipedia,
@@ -769,13 +777,16 @@
       ${tx(100, 248, 'luz que llega', gris)}${tx(80, 34, 'luz que sale', gris)}
       ${tx(165, 272, 'El camino de la luz. Sin escala.', `text-anchor="middle" ${gris}`)}`);
   })();
+  // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se quita la oración del sextante, porque la
+  // navegación ya está en puntos-notables (idea 5) y en congruencia (idea 5). Los 45° se verificaron en la web (Wikipedia,
+  // «Optical square»: dos espejos a 45° entre sí; NIST NBSIR 76-993, prismas de desvío constante de 90°).
   const MUNDO6 = {
     hecho: 'Dos espejos a 45° muestran siempre un ángulo recto',
     parrafos: [
       'Para trazar un lindero o los cimientos de una casa en ángulo recto, los agrimensores usaron mucho tiempo la escuadra de espejos, que lleva dos espejos fijos a 45°. Por su ventana ves de frente una estaca y, encima, el reflejo de otra, y cuando una tapa a la otra, las dos estacas forman 90° desde donde estás.',
       ['Cada espejo deja el rayo que llega y el que sale con ángulos iguales a sus dos lados, como una bisectriz. En el triángulo que dibuja la luz, un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo A, el que gira la luz:',
         { linea: [{ frac: [dH('90°'), '2'] }, ' = 45°'] }],
-      'La regla no pregunta cómo se reparten los otros dos ángulos, así que no importa por dónde entra la luz: aunque la mano tiemble, la escuadra marca 90°. Con el mismo principio, el sextante de los marinos tiene un arco de 60° y mide ángulos de hasta 120°.',
+      'La regla no pregunta cómo se reparten los otros dos ángulos, así que no importa por dónde entra la luz: aunque la mano tiemble, la escuadra marca 90°.',
     ],
     figura: { svg: svgEspejos,
       alt: 'La luz llega por la recta AB, rebota en un espejo en B, va hasta otro espejo en C y sale siguiendo la recta AC. Las dos rectas forman 90° en A.' },
@@ -792,7 +803,7 @@
       ],
       porque: `Un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo que gira la luz. Si esa mitad mide ${ESP.m}°, el ángulo entero mide ${ESP.giro}°.`,
     },
-    fuente: 'Escuadra de dos espejos a 45°: Wikipedia, «Optical square»; doble reflexión y arco de 60° del sextante: Wikipedia, «Sextant».',
+    fuente: 'Escuadra de dos espejos a 45° que gira la luz 90°: Wikipedia, «Optical square»; NIST, NBSIR 76-993.',
   };
 
   const suma = {
