@@ -145,3 +145,4 @@ contra los límites semanales de los planes.
 | física C (dinámica, gravitación, impulso) | revisión del Escribidor Escribano | 276 909 | 22 min | 55 herramientas |
 | física A (magnitudes, vectores, rectilíneo, MRUV) | revisión del Escribidor Escribano | 287 098 | 27 min 35 s | 86 herramientas |
 | aritmetica.numeracion | «En el mundo» (5 ideas) | 238 033 | 21 min | 51 herramientas |
+| aritmetica.divisibilidad | «En el mundo» (6 ideas) | 269 645 | 22 min | 61 herramientas |
