@@ -670,6 +670,9 @@
   // Idea 1: la misión geodésica (1736 a 1739) midió en el suelo una sola base, en Yaruquí (6273 toesas, 12 226 m: J. R.
   // Smith, FIG 2002), y lo demás con ángulos: ALA. El arco fue de unos 3° de meridiano; el grado en el ecuador salió más
   // corto que en Francia y en Laponia (MacTutor, La Condamine), señal de la Tierra achatada. «Más de 300 km» es 3 × 110,6.
+  // Revisión del Escribidor Escribano (29 nov): el párrafo 3 ya no escribe los 110,6 km del grado, que rozaban el
+  // «1° ≈ 111 km» del metro en ángulo trigonométrico (idea 2); basta decir que el grado del ecuador sale más corto. La
+  // segunda base, «para comprobar», se confirmó en Britannica («Geoid: the introduction of triangulation», 12,2 y 10,3 km).
   const GEOD = { base: 12.226, toesas: 6273, grados: 3, grado: 110.6 };
   GEOD.arco = GEOD.grados * GEOD.grado;
   const svgGeod = (() => {
@@ -695,7 +698,7 @@
       ['Lo demás lo obtuvieron midiendo ángulos con un instrumento, sin tender las cadenas. Desde las puntas A y B de la base apuntaban a una cumbre C y medían los dos ángulos:',
         { linea: [dO('AB'), ', ', dH('m∠A'), ' y ', dH('m∠B'), '   ⇒   △ABC queda fijo   (ALA)'] },
         'Un lado y los ángulos de sus puntas fijan el triángulo: AC y BC tenían un solo valor posible, y cada lado servía de base al triángulo siguiente.'],
-      `Con esa cadena de triángulos supieron que un grado de meridiano mide en el ecuador unos ${f(GEOD.grado)} km, menos que en Francia y que en Laponia: la Tierra está achatada en los polos.`,
+      'Con esa cadena de triángulos supieron que un grado de meridiano mide en el ecuador menos que en Francia y que en Laponia, y esa diferencia mostró que la Tierra está achatada en los polos.',
     ],
     figura: { svg: svgGeod,
       alt: `La base AB, de ${f(GEOD.base)} km, en naranja, con los ángulos medidos en A y en B hacia la cumbre C. Desde AC y BC sigue, punteada, una cadena de triángulos que se calculó solo con ángulos.` },
@@ -712,7 +715,7 @@
       ],
       porque: 'Con los tres ángulos la forma queda fija, pero no el tamaño: AAA no basta. Por eso hacía falta un lado medido, la base, para que ALA fijara el primer triángulo y, con él, todos los demás.',
     },
-    fuente: 'Base de Yaruquí de 6273 toesas (12 226 m) y arco de 3°: J. R. Smith, FIG 2002. El grado del ecuador, más corto: MacTutor, La Condamine.',
+    fuente: 'Base de Yaruquí de 6273 toesas (12 226 m), arco de 3° y segunda base: J. R. Smith, FIG 2002; Britannica. Grado más corto: MacTutor.',
   };
 
   // Idea 2: las dos mangas de una blusa son congruentes, una volteada. En una sola capa de tela, el molde se voltea
@@ -757,53 +760,56 @@
     fuente: 'Piquetes: uno al delantero y dos a la espalda (Univ. de Arkansas, «Pattern symbols»). Voltear el molde en una capa: foros de Oliver + S.',
   };
 
-  // Idea 3: la escuadra de centrar (cabezal de centrar de la escuadra combinada: Starrett; Fine Woodworking) tiene dos
-  // brazos en ángulo recto y una regla a 45° de cada uno, es decir, sobre la bisectriz. La barra toca cada brazo en su
-  // punto más cercano al centro, a un radio: el centro equidista de los lados, en perpendicular, y está en la regla.
-  // La bisectriz va punteada en tinta; PH en naranja y PK en turquesa, como en la idea.
-  const svgCentrar = (() => {
-    const O = [160, 226], L = 210, s = Math.SQRT1_2;
-    const brazo = d => ln(O[0], O[1], O[0] + d * L * s, O[1] - L * s, 'stroke="currentColor" stroke-width="7" stroke-linecap="round"');
-    const barra = (dist, conRadios) => {
-      const P = [O[0], O[1] - dist], r = dist * s, H = [P[0] - r * s, P[1] + r * s], K = [P[0] + r * s, P[1] + r * s];
-      return `<circle cx="${r1(P[0])}" cy="${r1(P[1])}" r="${r1(r)}" fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="${r1(P[0])}" cy="${r1(P[1])}" r="3.5" fill="currentColor"/>
-        ${conRadios ? ln(P[0], P[1], H[0], H[1], 'style="stroke:var(--c-o)" stroke-width="4"') + ln(P[0], P[1], K[0], K[1], 'style="stroke:var(--c-i)" stroke-width="4"')
-          + tx(H[0] - 6, H[1] + 16, 'H', 'fill="currentColor" font-weight="700" text-anchor="end"') + tx(K[0] + 6, K[1] + 16, 'K', 'fill="currentColor" font-weight="700"')
-          + tx(P[0] + 8, P[1] - 6, 'P', 'fill="currentColor" font-weight="700"') : ''}`;
-    };
+  // Idea 3: los dos oídos. Revisión del Escribidor Escribano (29 nov): se cambió la escuadra de centrar (repetía objeto y
+  // propósito con la idea 4 de circunferencia, y necesitaba que la tangente fuera perpendicular al radio, regla de otra
+  // unidad) por la diferencia de llegada del sonido a los dos oídos. Vista desde arriba, la cabeza tiene los oídos en A y
+  // B; una fuente justo adelante o justo atrás está en la mediatriz de AB, equidista de los dos y el sonido llega a la vez:
+  // por eso se confunden adelante y atrás (Wallach 1940: el giro de la cabeza deshace la duda; la forma de la oreja ayuda
+  // algo). La pregunta usa la regla al revés: si ya no llega a la vez, la fuente no equidista y no está en la mediatriz.
+  // PA en naranja y PB en turquesa, como en la regla; la mediatriz punteada en tinta.
+  const svgOidos = (() => {
+    const cx = 160, cy = 138, R = 40, A = [cx - R, cy], B = [cx + R, cy], P = [cx, 30], Q = [cx, 232];
+    const oreja = X => `<ellipse cx="${X[0]}" cy="${X[1]}" rx="6" ry="11" fill="currentColor"/>`;
     return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
-      ${brazo(-1)}${brazo(1)}
-      ${ln(O[0], O[1], O[0], 14, 'stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"')}
-      ${barra(55, false)}${barra(115, true)}
-      ${tx(O[0] + 10, 30, 'regla', 'style="fill:var(--muted)"')}
-      ${tx(O[0], 246, 'Dos barras contra los mismos brazos', 'text-anchor="middle" style="fill:var(--muted)"')}
+      ${ln(cx, 12, cx, 246, 'stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"')}
+      ${ln(Q[0], Q[1], A[0], A[1], 'style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="3 4"')}${ln(Q[0], Q[1], B[0], B[1], 'style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="3 4"')}
+      <circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M${cx - 9} ${cy - R + 2} L${cx} ${cy - R - 12} L${cx + 9} ${cy - R + 2}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      ${oreja(A)}${oreja(B)}
+      ${ln(P[0], P[1], A[0], A[1], 'style="stroke:var(--c-o)" stroke-width="3.5"')}${ln(P[0], P[1], B[0], B[1], 'style="stroke:var(--c-i)" stroke-width="3.5"')}
+      <circle cx="${P[0]}" cy="${P[1]}" r="6" fill="currentColor"/><circle cx="${Q[0]}" cy="${Q[1]}" r="5" style="fill:var(--muted)"/>
+      ${tx(P[0] + 12, P[1] + 5, 'P, adelante', 'fill="currentColor" font-weight="700"')}
+      ${tx(Q[0] + 12, Q[1] + 5, 'atrás', 'style="fill:var(--muted)"')}
+      ${tx(A[0] - 12, A[1] + 5, 'A', 'fill="currentColor" font-weight="700" text-anchor="end"')}${tx(B[0] + 12, B[1] + 5, 'B', 'fill="currentColor" font-weight="700"')}
+      ${tx(A[0] - 30, 74, 'PA', 'style="fill:var(--c-o)" font-weight="700" text-anchor="end"')}${tx(B[0] + 30, 74, 'PB', 'style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(cx - 8, 22, 'mediatriz de AB', 'text-anchor="end" style="fill:var(--muted)"')}
     </svg>`;
   })();
   const MUNDO3 = {
-    hecho: 'Una escuadra halla el centro de cualquier barra redonda',
+    hecho: 'Con la cabeza quieta, adelante y atrás se confunden',
     parrafos: [
-      'En una tornería o en un taller de carpintería, para perforar una barra redonda justo por su centro, primero hay que encontrar ese centro en la cara de la punta. Para eso se usa la escuadra de centrar: dos brazos que forman un ángulo recto y una regla que lo parte en dos ángulos de 45°.',
-      ['Se apoya la barra contra los brazos y se traza una raya por la regla. La barra toca los brazos en H y K, sus puntos más cercanos al centro P, que queda a un radio de cada brazo, en perpendicular:',
-        { linea: [dO('PH'), ' = ', dI('PK'), ' = radio de la barra'] },
-        'Así, P está en la bisectriz, la raya; otra raya, con la barra girada, la cruza en el centro.'],
+      'Para saber de dónde viene un sonido, tu cerebro compara cuándo llega a cada oído. Si la fuente está a tu derecha, el sonido llega antes al oído derecho, y esa diferencia, de menos de un milisegundo, le dice hacia qué lado mirar.',
+      ['Mira tu cabeza desde arriba, con los oídos en A y en B. Una fuente P que está justo adelante queda sobre la mediatriz de AB, así que equidista de los dos oídos:',
+        { linea: [dO('PA'), ' = ', dI('PB')] },
+        'El sonido recorre lo mismo hacia cada oído y llega a la vez, igual que si viniera de justo atrás, que también está sobre la mediatriz.'],
+      'Por eso, con la cabeza quieta, a veces no sabes si un sonido viene de adelante o de atrás, aunque la forma de la oreja ayuda un poco. Los estudios de audición muestran que basta un giro de la cabeza para salir de la duda.',
     ],
-    figura: { svg: svgCentrar,
-      alt: 'Una escuadra de centrar: dos brazos en ángulo recto y, punteada, la regla que parte el ángulo en dos. Dos barras redondas de distinto grosor tocan los dos brazos; sus centros quedan sobre la regla.' },
+    figura: { svg: svgOidos,
+      alt: 'Una cabeza vista desde arriba, con los oídos en A y B y la mediatriz de AB punteada. Una fuente P adelante, sobre la mediatriz, está a la misma distancia de A y de B; otra fuente atrás, también sobre la mediatriz.' },
     pregunta: {
-      texto: 'Si se cambia la barra por otra el doble de gruesa, apoyada también contra los dos brazos, ¿la raya trazada por la regla sigue pasando por su centro?',
+      texto: 'Giras la cabeza y el sonido ya no llega a la vez a tus dos oídos. ¿La fuente sigue sobre la mediatriz de tus oídos?',
       opciones: [
-        { id: 'c', texto: 'Sí, aunque el centro queda más lejos de la esquina', correcta: true },
-        { id: 'grosor', texto: 'No: la escuadra sirve para un solo grosor', error: 'GE-CON-M4',
-          siFuera: 'Es cierto que con otro grosor el centro cambia de lugar. Pero sigue a un radio de cada brazo, igual de lejos de los dos, y todo punto así dentro del ángulo está en la bisectriz.' },
-        { id: 'esquina', texto: 'Solo si la barra llega a tocar la esquina', error: 'GE-CON-M5',
-          siFuera: 'Es cierto que en la esquina se juntan los dos brazos. Pero una barra redonda no llega a la esquina; lo que importa es que toque los dos brazos, a la misma distancia de cada uno.' },
-        { id: 'corre', texto: 'Pasa cerca, pero se corre hacia un brazo', error: 'GE-CON-M10',
-          siFuera: 'Se correría si la barra quedara más cerca de un brazo que del otro. Tocando los dos, su centro está a un radio de cada uno, en perpendicular, y eso lo pone justo en la bisectriz.' },
+        { id: 'c', texto: 'No: si siguiera ahí, equidistaría de los dos oídos', correcta: true },
+        { id: 'fija', texto: 'Sí, porque la fuente no se movió de su lugar', error: 'GE-CON-oido-fija',
+          siFuera: 'Es cierto que la fuente sigue en el mismo lugar. Pero la mediatriz de tus oídos se mueve con tu cabeza, y al girarla dejó de pasar por la fuente.' },
+        { id: 'lejos', texto: 'Sí, si la fuente está lejos de la cabeza', error: 'GE-CON-oido-lejos',
+          siFuera: 'Es cierto que, de lejos, la diferencia de llegada se achica. Pero si el sonido no llega a la vez, la fuente no equidista de los oídos, y quien no equidista no está en la mediatriz.' },
+        { id: 'fuerte', texto: 'No se sabe sin medir qué tan fuerte suena', error: 'GE-CON-oido-fuerte',
+          siFuera: 'Es cierto que el oído también compara qué tan fuerte llega el sonido. Pero aquí basta la llegada: todo punto de la mediatriz equidista de los oídos, y su sonido llegaría a la vez.' },
       ],
-      porque: 'El centro de cualquier barra que toque los dos brazos está a un radio de cada uno, medido en perpendicular: equidista de los lados del ángulo, así que está sobre la bisectriz, que es la regla.',
+      porque: 'Todo punto de la mediatriz de AB equidista de A y de B, y su sonido llegaría a la vez a los dos oídos. Como ya no llega a la vez, la fuente no equidista: quedó fuera de la mediatriz.',
     },
-    fuente: 'Escuadra de centrar con la regla a 45° de sus brazos: catálogo de escuadras combinadas de Starrett; Fine Woodworking, «Centering head».',
+    fuente: 'Llegada del sonido a cada oído y confusión de adelante y atrás: H. Wallach, J. Exp. Psychol. 27 (1940); Frontiers in Neurosci. (2014).',
   };
 
   // Idea 4: la antena de Sierpinski (Puente, Romeu, Pous y Cardama, IEEE Trans. Antennas Propag. 46(4), 1998; UPC):
@@ -862,6 +868,9 @@
   // sextante el ángulo entre dos marcas de la carta. Con el recto en el bote, la distancia al punto medio M entre las
   // marcas es la mitad de la distancia entre ellas; con un ángulo más cerrado, el bote está más lejos de M. No se nombra
   // la circunferencia, que viene después en el curso. CM en turquesa, como en la idea; el ángulo en carmín.
+  // Revisión del Escribidor Escribano (29 nov): se queda, porque el hecho (no acercarse a rocas de la costa con dos faros)
+  // no es el de la idea 5 de puntos notables (rectas de posición con estrellas). Para que no se parezcan, el párrafo 1 ya
+  // no nombra el sextante ni «los manuales de navegación», que abren aquella; la fuente sigue siendo Bowditch, cap. 11.
   const FAROS = { d: 600 };
   FAROS.m = FAROS.d / 2; FAROS.raiz = FAROS.d / Math.SQRT2;
   const svgFaros = (() => {
@@ -888,7 +897,7 @@
   const MUNDO5 = {
     hecho: 'El ángulo entre dos faros aleja al bote de rocas',
     parrafos: [
-      'Cerca de una costa con rocas escondidas bajo el agua, los marinos miden con un sextante el ángulo entre dos marcas de la carta, como dos faros. Los manuales de navegación llaman a ese método ángulo horizontal de peligro, porque avisa si el bote se está acercando demasiado a las rocas.',
+      'Frente a una costa con rocas escondidas bajo el agua, el patrón de un bote puede saber si se está acercando a ellas sin mirar el fondo. Le basta medir, desde la cubierta, el ángulo que forman las visuales a dos faros que aparecen en su carta, un método que se llama ángulo horizontal de peligro.',
       ['Si el bote C ve los faros A y B en ángulo recto, AB es la hipotenusa y CM, la distancia al punto medio M, es su mediana:',
         { linea: [dI('CM'), ' = ', { frac: ['AB', '2'] }] },
         'Con un ángulo más cerrado, el bote queda más lejos de M; por eso, con rocas cerca de M, el ángulo no debe pasar del marcado en la carta.'],
