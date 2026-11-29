@@ -892,8 +892,10 @@ test('«En el mundo»: las seis ideas lo traen después de la regla, con fuente,
   const correcta = id => plano(idea(id).mundo.pregunta.opciones.find(o => o.correcta).texto);
   // B1: de 25 a 7 m/s en 2 s → −9 m/s², más fuerte que los 7 m/s² de la señal.
   assert.match(correcta('aceleracion'), /^Sí: pierde 9 m\/s/);
-  // B2: 21 % más de rapidez → 1,21² = 1,4641, unos 46 % más de pista.
-  assert.match(correcta('ecuaciones-mruv'), /46 %/);
+  // B2 (Mesa de Gerson, 29 nov): con la misma aceleración, v = a · t: 21 % más de rapidez → 21 % más de tiempo en la
+  // pista; el distractor del cuadrado lleva los 46 % de la pista (1,21² = 1,4641).
+  assert.match(correcta('ecuaciones-mruv'), /^Un 21 % más/);
+  assert.match(plano(idea('ecuaciones-mruv').mundo.pregunta.opciones.find(o => o.id === 'cuadrado').texto), /46 %/);
   // B3: triángulo de 1,2 m/s y 0,3 s → 0,18 m.
   assert.equal(correcta('pendiente-aceleracion'), '18 cm');
   // B4: −150 m/s² durante 0,1 s → −15 m/s, 54 km/h.

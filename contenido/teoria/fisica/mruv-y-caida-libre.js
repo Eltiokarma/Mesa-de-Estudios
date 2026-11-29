@@ -294,7 +294,7 @@
   // «En el mundo» de contenido/ (grep del 29 nov). Las cuentas las hace el código; los datos medidos van con su fuente.
   // Usa g = 9,8 m/s², el valor real, y no el 10 de los problemas: así tampoco repite el «10 m/s²» de la Predice de B6.
   // Errores de las preguntas: K3, K4, K-CUADRADO, DX-RECT, MRUV-LEE-PUNTO y C-VELOCIDAD son de la cabecera; los demás
-  // (MRUV-PISTA-LINEAL, MRUV-V2-DOBLE, MRUV-SIN-V, VT-PENDIENTE, AT-DIVIDE, AT-TRIANGULO, C-RAPIDEZ-MEDIA, C-RAPIDEZ-FIJA,
+  // (MRUV-T-CUADRADO, MRUV-T-IGUAL, VT-PENDIENTE, AT-DIVIDE, AT-TRIANGULO, C-RAPIDEZ-MEDIA, C-RAPIDEZ-FIJA,
   // C-IDA-Y-VUELTA) son hipótesis de diseño, nuevas del 29 nov.
   const MUNDO = (() => {
     const G_ = 9.8;
@@ -397,18 +397,21 @@
             { linea: [cuad(Mv), ' = 2 · ', Ma, ' · ', Mdx] },
             'Más rapidez pide bastante más pista, y como en ese aire los motores también empujan menos, la pista de Juliaca tiene que ser larga.'],
         ],
+        // Mesa de Gerson (29 nov): la pregunta pedía la misma cuenta que la Predice (la pista crece con el cuadrado de la
+        // rapidez, como el freno al doble de rápido). Ahora va al tiempo en la pista, con la otra ecuación de la regla:
+        // con la misma aceleración, v = a · t, así que el tiempo crece lo mismo que la rapidez (21 %) y la pista, más (46 %).
+        // Errores: MRUV-T-CUADRADO (le pone al tiempo el cuadrado de la pista) y MRUV-T-IGUAL (misma aceleración, mismo
+        // tiempo), hipótesis de diseño del 29 nov; MRUV-PISTA-LINEAL pasa al tiempo como la respuesta correcta.
         pregunta: {
-          texto: `Si un avión acelerara en Juliaca igual que en Lima, pero tuviera que despegar un ${masRapido} % más rápido, ¿cuánta más pista usaría?`,
+          texto: `Si un avión acelerara en Juliaca igual que en Lima, pero tuviera que despegar un ${masRapido} % más rápido, ¿cuánto más tiempo correría por la pista?`,
           opciones: [
-            { id: 'c', texto: `Casi la mitad más: unos ${masPista} % más`, correcta: true },
-            { id: 'lineal', texto: `Un ${masRapido} % más, lo mismo que crece la rapidez`, error: 'MRUV-PISTA-LINEAL',
-              siFuera: 'Es cierto que más rapidez pide más pista. Pero en la ecuación la rapidez va al cuadrado, así que la pista crece más que la rapidez, no lo mismo.' },
-            { id: 'doble', texto: `Un ${2 * masRapido} % más, el doble del ${masRapido} %`, error: 'MRUV-V2-DOBLE',
-              siFuera: `El 2 de la ecuación multiplica a la aceleración, no a la rapidez. La rapidez va al cuadrado: hay que multiplicar ${f(1 + masRapido / 100, 2)} por sí mismo, y eso no da el doble del aumento.` },
-            { id: 'igual', texto: 'La misma pista, porque acelera igual', error: 'MRUV-SIN-V',
-              siFuera: 'Es cierto que con la misma aceleración gana rapidez al mismo ritmo. Pero para llegar a una rapidez mayor necesita más tiempo, y en ese tiempo extra sigue recorriendo pista.' },
+            { id: 'c', texto: `Un ${masRapido} % más, lo mismo que crece la rapidez`, correcta: true },
+            { id: 'cuadrado', texto: `Unos ${masPista} % más, porque la rapidez va al cuadrado`, error: 'MRUV-T-CUADRADO',
+              siFuera: 'La rapidez va al cuadrado en la ecuación de la pista, que no usa el tiempo. El tiempo sale de la ecuación de la velocidad, donde la rapidez va sin cuadrado.' },
+            { id: 'igual', texto: 'El mismo tiempo, porque acelera igual', error: 'MRUV-T-IGUAL',
+              siFuera: 'Es cierto que con la misma aceleración gana rapidez al mismo ritmo. Pero tiene que llegar a una rapidez mayor, y a ese mismo ritmo necesita más segundos para juntarla.' },
           ],
-          porque: `Con la misma aceleración, la pista va con el cuadrado de la rapidez: ${f(1 + masRapido / 100, 2)} · ${f(1 + masRapido / 100, 2)} ≈ ${f(1 + masPista / 100, 2)}, es decir, unos ${masPista} % más de pista.`,
+          porque: `Con la misma aceleración, la rapidez crece lo mismo cada segundo: un ${masRapido}\u00a0% más de rapidez pide un ${masRapido}\u00a0% más de tiempo. La pista crece más, unos ${masPista}\u00a0%, porque en esos segundos extra el avión va más rápido.`,
         },
         fuente: 'Pista de 4200 m a 3825 m: documento de la OACI (2013); densidad del aire de la atmósfera estándar internacional (cálculo propio).',
       },
