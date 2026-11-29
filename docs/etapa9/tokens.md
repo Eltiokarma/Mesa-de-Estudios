@@ -143,3 +143,4 @@ contra los límites semanales de los planes.
 | fisica.estatica | (segundo aviso del mismo agente) | 294 644 total | 31 min | — |
 | física B (parabólico, circular, estática) | revisión del Escribidor Escribano | 284 260 | 20 min | 84 herramientas |
 | física C (dinámica, gravitación, impulso) | revisión del Escribidor Escribano | 276 909 | 22 min | 55 herramientas |
+| física A (magnitudes, vectores, rectilíneo, MRUV) | revisión del Escribidor Escribano | 287 098 | 27 min 35 s | 86 herramientas |

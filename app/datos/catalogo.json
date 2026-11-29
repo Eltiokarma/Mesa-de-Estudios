@@ -109,7 +109,7 @@
        "areas-volumenes": "Áreas y volúmenes",
        "homogeneidad": "Análisis dimensional"
       },
-      "terminos": 32
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/fisica/magnitudes-y-vectores.js"
     },
@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 35
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 23
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 38
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -385,7 +385,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 32
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 40
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -546,7 +546,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 62
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
