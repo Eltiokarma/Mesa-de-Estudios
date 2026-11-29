@@ -358,12 +358,16 @@
   // científica de «teoría»; la etiqueta usaba la de la calle. La pregunta, con otra teoría de un libro de Ciencias.
   // La hoja del libro es propia (no copia la etiqueta). Fuentes: Education Week (enero de 2005) y la definición de
   // teoría de la Academia Nacional de Ciencias de EE. UU. («explicación bien sustentada»).
+  // Revisión del Escribidor Escribano (29 nov): se queda. No nombra religión ni la polémica de fondo, y la confusión que
+  // muestra (teoría = suposición) es la misma que tiene un alumno de Juliaca; la pregunta la lleva a los sismos del Perú.
+  // El fallo se apoyó sobre todo en la separación entre Estado y religión; que la etiqueta engañaba sobre el valor de la
+  // evolución en la ciencia es una de sus razones, y por eso el texto dice ahora «entre otras razones».
   const LIBRO_TEORIA = papel('cuaderno', 'Libro de ejemplo', 'La evolución', 'el libro de Biología', 'alumnos de secundaria',
     [oracion('t1', 'La [w:teoría] de la evolución [p:explica cómo cambian los seres vivos y la sostienen los fósiles y el ADN].')]);
   const MUNDO_1 = {
     hecho: 'Un juez mandó quitar una etiqueta sobre la palabra teoría',
     parrafos: [
-      'En 2002, un distrito escolar de Georgia, en Estados Unidos, pegó en sus libros de Biología una etiqueta que decía que la evolución es una teoría y no un hecho. En enero de 2005, un juez federal ordenó quitarla, porque daba a los alumnos una idea equivocada del valor que la evolución tiene para la ciencia.',
+      'En 2002, un distrito escolar de Georgia, en Estados Unidos, pegó en sus libros de Biología una etiqueta que decía que la evolución es una teoría y no un hecho. En enero de 2005, un juez federal ordenó quitarla porque, entre otras razones, daba a los alumnos una idea equivocada del valor que la evolución tiene para la ciencia.',
       ['La etiqueta usaba la acepción de la calle, en la que una teoría es una suposición. En un libro de ciencias la pista es el tema mismo, y en esa acepción una teoría es una explicación que muchas pruebas sostienen:',
         { linea: [cubre('libro de ciencias'), ' → ', { negrita: 'teoría' }, ' = ', justo('explicación sostenida por pruebas')] },
         'Por eso «suposición» no reemplaza a «teoría» en un libro de Biología: le cambia lo que dice la oración.'],
@@ -742,16 +746,21 @@
   // código pasa a km/h) y los vidrios rotos que nadie vio (16 y 7 de cada 50). En inglés eran «hit» y «smashed»; aquí
   // van como «se golpearon» y «se destrozaron». Sin heridos: eran películas de choques de tránsito para enseñar.
   // La pregunta: la pregunta de un policía a un testigo que no empuja la respuesta.
+  // Revisión del Escribidor Escribano (29 nov): las cifras salen de dos experimentos distintos del mismo artículo
+  // (verificado en el PDF de la UCI): en el I, velocidades medias de 34,0 («hit») y 40,8 («smashed»); en el II, con otros
+  // 150 estudiantes y otra película, los vidrios rotos (16 y 7 de 50). El texto decía que eran los mismos estudiantes;
+  // ahora dice «en otro experimento» y «en promedio». Ojo: en el I, «collided» (39,3) quedó cerca de «smashed»; el
+  // texto no lo cita, y el `porque` ya no dice que «chocaron» sea neutro por el experimento, sino por su denotación.
   const KMH = mph => Math.round(mph * 1.609344);
   const HOJA_LOFTUS = papel('cuaderno', 'Hoja de ejemplo', 'Dos preguntas, una película', 'quienes hicieron el experimento', 'cada grupo de estudiantes',
     [oracion('v1', '¿A qué velocidad iban los autos cuando [w:se golpearon]?'), oracion('v2', '¿A qué velocidad iban los autos cuando [q:se destrozaron]?')]);
   const MUNDO_2 = {
     hecho: 'Un verbo cambió la velocidad que calcularon unos testigos',
     parrafos: [
-      'En 1974, los psicólogos Elizabeth Loftus y John Palmer mostraron a unos estudiantes películas de choques entre autos y les preguntaron a qué velocidad iban. A unos les preguntaron por los autos que «se golpearon» y a otros, por los autos que «se destrozaron», y cada grupo calculó una velocidad distinta.',
-      ['Los dos verbos tienen la misma denotación, el choque, pero el segundo suma una connotación de violencia:',
+      'En 1974, los psicólogos Elizabeth Loftus y John Palmer mostraron a unos estudiantes películas de choques entre autos y les preguntaron a qué velocidad iban. A unos les preguntaron por los autos que «se golpearon» y a otros, por los autos que «se destrozaron», y en promedio cada grupo calculó una velocidad distinta.',
+      ['Los dos verbos tienen la misma denotación, el choque, pero el segundo suma una connotación de violencia que subió el promedio:',
         { linea: [cubre('se golpearon'), ` → unos ${KMH(34.0)} km/h   ·   `, prop('se destrozaron'), ` → unos ${KMH(40.8)} km/h`] },
-        'Una semana después, 16 de los 50 estudiantes del verbo violento dijeron haber visto vidrios rotos, contra 7 de los 50 del otro, y en la película no había ninguno.'],
+        'En otro experimento, una semana después, 16 de 50 estudiantes que oyeron «se destrozaron» dijeron haber visto vidrios rotos, contra 7 de 50 con «se golpearon», y en esa película no había ninguno.'],
     ],
     figura: { pieza: 'rv-soporte', datos: HOJA_LOFTUS, estado: { marcas: { v1w: 'f', v2q: 'o' } } },
     pregunta: {
@@ -761,7 +770,7 @@
         ['¿A qué velocidad iban los autos cuando apenas se rozaron?', 'RVS3', 'Parece prudente no exagerar, bien. Pero «apenas se rozaron» empuja hacia el otro lado: le quita fuerza al choque y puede hacer recordar autos más lentos.'],
         ['¿Verdad que iban demasiado rápido?', 'RVS7', 'Habla de la velocidad, bien. Pero ya trae la opinión de quien pregunta, «demasiado rápido», y el testigo solo tiene que decir que sí.'],
       ]),
-      porque: '«Chocaron» describe lo que pasó sin juzgar cuánta violencia hubo. Un verbo con connotación, de más o de menos, se cuela en la memoria del testigo, como pasó con «se destrozaron».',
+      porque: '«Chocaron» nombra lo que pasó, la denotación que comparten los verbos, sin sumar ni quitar violencia. Un verbo con connotación, de más o de menos, se cuela en la memoria del testigo, como pasó con «se destrozaron».',
     },
     fuente: 'E. Loftus y J. Palmer, «Reconstruction of automobile destruction», Journal of Verbal Learning and Verbal Behavior (1974).',
   };
@@ -1112,32 +1121,37 @@
       respuesta: [buena('E'), ': expresaron'] },
   ];
 
-  // «En el mundo» de la idea 3: «posibilidad seria» en un informe de inteligencia de EE. UU. de 1951, que los colegas
-  // de Sherman Kent leyeron desde 20 % hasta 80 % (Kent, «Words of Estimative Probability», 1964; no se nombra el país
-  // del informe para no centrar el hecho en una guerra). El comodín encaja en todo y dice poco; el IPCC usa palabras
-  // con un tramo fijo (AR6, resumen en español: muy probable 90 % a 100 %, probable 66 % a 100 %). La pregunta, con 70 %:
-  // «probable» es la que no choca y dice más. El informe de la figura es un ejemplo propio.
-  const INFORME_CLIMA = papel('folleto', 'Informe de ejemplo', 'Lluvias del próximo verano', 'un equipo de clima', 'las autoridades',
-    [oracion('k1', 'Es [w:muy probable] que llueva menos en el sur, [q:con un 92 % de probabilidad].')]);
+  // «En el mundo» de la idea 3 (pase del 29 nov). Revisión del Escribidor Escribano (29 nov): el hecho anterior (la
+  // «posibilidad seria» de Sherman Kent, 1951, y la escala del IPCC) se cambió entero: el IPCC ya está en
+  // tema-e-idea-principal, idea 2, y el informe de inteligencia rozaba la guerra. Hecho nuevo: las dos frases que
+  // acompañan la fecha de un envase. Fuentes verificadas el 29 nov: Comisión Europea, estudio de febrero de 2018 sobre
+  // las fechas de las etiquetas (hasta 10 % de los unos 88 millones de toneladas de comida que se botan al año en la UE
+  // está ligado a las fechas; datos de 2012 o antes, y hay confusión entre las dos frases); EFSA, «Food date labelling»:
+  // «use by» (fecha de caducidad) es de seguridad y «best before» (consumir preferentemente antes del), de calidad. La
+  // pregunta, con un yogur que puede hacer daño: «no consumir después» no choca; la fecha sola es el comodín; «elaborado
+  // el» es del mismo campo. La etiqueta de la figura es un ejemplo propio.
+  const ETIQUETA_FECHA = papel('cartel', 'Etiqueta de ejemplo', 'Atún en aceite', 'la fábrica', 'los compradores',
+    [oracion('k1', '[w:Consumir preferentemente antes del] 20 de enero de 2028: [p:después puede perder sabor y color].')]);
   const MUNDO_3 = {
-    hecho: 'Una frase vaga dijo una cosa distinta a cada analista',
+    hecho: 'Dos frases de las etiquetas deciden qué comida se bota',
     parrafos: [
-      'En 1951, un informe de inteligencia de Estados Unidos dijo que un suceso que se temía era una «posibilidad seria». Sherman Kent, que dirigía la oficina que lo escribió, preguntó después a sus colegas qué probabilidad habían querido decir, y las respuestas fueron desde 20 % hasta 80 %.',
-      ['«Posibilidad seria» encaja en casi cualquier pronóstico, como un comodín, y por eso dice poco. El IPCC, el grupo de la ONU que evalúa el clima, usa palabras precisas, cada una con su tramo:',
-        { linea: [justo('muy probable'), ': de 90 % a 100 %   ·   ', justo('probable'), ': de 66 % a 100 %'] },
-        'Así, quien lee «muy probable» en un informe del clima sabe cuánto se espera que pase, sin adivinar.'],
+      'En 2018, un estudio de la Comisión Europea calculó que hasta 10 de cada 100 toneladas de comida que se botan al año en la Unión Europea tienen que ver con las fechas de los envases. Muchos compradores confunden las dos frases que acompañan esas fechas, y botan comida que todavía se podía comer.',
+      ['Cada frase nombra justo una cosa distinta, y la autoridad europea de seguridad de los alimentos las explica así:',
+        { linea: [justo('consumir preferentemente antes del'), ': después pierde calidad'] },
+        { linea: [justo('fecha de caducidad'), ': después ya no es seguro comerlo'] },
+        'Una fecha sola, sin ninguna frase, sería un comodín: encajaría con las dos lecturas y no diría cuál de ellas vale.'],
     ],
-    figura: { pieza: 'rv-soporte', datos: INFORME_CLIMA, estado: { marcas: { k1w: 'f', k1q: 'i' } } },
+    figura: { pieza: 'rv-soporte', datos: ETIQUETA_FECHA, estado: { marcas: { k1w: 'f', k1p: 'i' } } },
     pregunta: {
-      texto: 'Un informe del clima calcula un 70 % de probabilidad de que el próximo verano sea más seco. Con la escala del IPCC, ¿qué oración es la más precisa?',
-      opciones: opciones('Es probable que ocurra', [
-        ['Es muy probable que ocurra', 'RV23', 'Dice que se espera, bien. Pero «muy probable» pide 90 % o más, y 70 % no llega: la palabra choca con el número del informe.'],
-        ['Es posible que ocurra', 'RVS4', 'No es falsa, bien. Pero «posible» encaja con 10 % y con 90 %, como un comodín, y no dice cuánto se espera que ocurra.'],
-        ['Es seguro que ocurrirá', 'RVS3', 'Va en la misma dirección, bien. Pero «seguro» es mucho más fuerte: con 70 %, de cada diez casos así, unos tres no ocurren.'],
+      texto: 'Un yogur puede hacer daño si se come después de su fecha. ¿Qué frase de su envase lo dice con más precisión?',
+      opciones: opciones('No consumir después del 5 de enero', [
+        ['Consumir preferentemente antes del 5 de enero', 'RV23', 'Es una frase de etiqueta y lleva su fecha, bien. Pero dice que después el yogur solo pierde calidad, y eso choca con lo que pasa de verdad: después puede hacer daño.'],
+        ['Fecha: 5 de enero', 'RVS4', 'No es falsa, bien: el yogur tiene esa fecha. Pero una fecha sola es un comodín, porque encaja con las dos lecturas y no dice si después hace daño o solo sabe peor.'],
+        ['Elaborado el 5 de enero', 'RV19', 'Habla de las fechas del yogur, bien, que es el mismo campo. Pero nombra el día en que se hizo, y no el día desde el que comerlo puede hacer daño.'],
       ]),
-      porque: 'El 70 % cae en el tramo de «probable», de 66 % a 100 %, y no llega al de «muy probable». «Posible» no choca, pero encaja con cualquier número y dice menos.',
+      porque: 'Si después de la fecha el yogur puede hacer daño, la frase precisa es la de seguridad, «no consumir después». La de calidad choca con eso, y la fecha sola encaja con todo y dice poco.',
     },
-    fuente: 'Sherman Kent, «Words of Estimative Probability» (CIA, 1964); IPCC, Sexto Informe, resumen para responsables de políticas (2021).',
+    fuente: 'Comisión Europea, estudio sobre las fechas de los envases (2018); EFSA, «Food date labelling». La etiqueta es un ejemplo propio.',
   };
 
   const precision = {
@@ -1865,6 +1879,9 @@
   // experimentos: al leer, se aprende cerca del 15 % de las palabras desconocidas que se encuentran. Lo aprendido sale
   // de las pistas del texto; la cuenta de 1000 palabras nuevas es un supuesto propio y la hace el código. La pregunta,
   // con una pista de ejemplos («versátil»). La hoja de la figura es un ejemplo propio (la yareta, con una explicación).
+  // Revisión del Escribidor Escribano (29 nov): el 15 % es un promedio del metaanálisis, así que el texto dice «en
+  // promedio» y «calcularon»; la cuenta de las mil palabras va en condicional («si esa proporción se mantuviera»), porque
+  // es un supuesto y no un dato del estudio; «se aprenden con las pistas» pasa a «el lector usa las pistas».
   const N_NUEVAS = 1000, P_APRENDE = 0.15;
   const coma = x => String(x).replace('.', ',');
   const HOJA_YARETA = papel('cuaderno', 'Lectura de ejemplo', 'Plantas de la puna', 'el libro de Comunicación', 'alumnos de 5.º',
@@ -1872,8 +1889,8 @@
   const MUNDO_5 = {
     hecho: 'Leyendo se aprenden palabras que nadie te explicó',
     parrafos: [
-      'En 1999, los investigadores Swanborn y de Glopper juntaron los resultados de 20 experimentos y encontraron que, al leer un texto, los alumnos aprenden cerca del 15 % de las palabras desconocidas que encuentran, sin que nadie se las explique. La proporción cambia con el grado y con lo bien que lee cada alumno.',
-      ['Esas palabras se aprenden con las pistas que trae el texto, como una explicación, un ejemplo, un contraste o una consecuencia. Si en un año lees textos con mil palabras nuevas, la cuenta da:',
+      'En 1999, los investigadores Swanborn y de Glopper juntaron los resultados de 20 experimentos y calcularon que, al leer un texto, los alumnos aprenden en promedio cerca del 15 % de las palabras desconocidas que encuentran, sin que nadie se las explique. La proporción cambia con el grado y con lo bien que lee cada alumno.',
+      ['Para aprenderlas, el lector usa las pistas que trae el texto, como una explicación, un ejemplo, un contraste o una consecuencia. Si esa proporción se mantuviera y en un año leyeras textos con mil palabras nuevas, la cuenta daría:',
         { linea: [`${N_NUEVAS} × ${coma(P_APRENDE)} = `, justo(`${Math.round(N_NUEVAS * P_APRENDE)} palabras`)] },
         'Por eso leer mucho agranda el vocabulario, aunque cada texto enseñe pocas palabras.'],
     ],
