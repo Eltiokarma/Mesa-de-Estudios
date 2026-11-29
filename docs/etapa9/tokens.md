@@ -148,3 +148,4 @@ contra los límites semanales de los planes.
 | aritmetica.divisibilidad | «En el mundo» (6 ideas) | 269 645 | 22 min | 61 herramientas |
 | aritmetica.mcd-y-mcm | «En el mundo» (6 ideas) | 305 500 | 22 min 28 s | 71 herramientas |
 | aritmetica.cuatro-operaciones | «En el mundo» (7 ideas) | 263 722 | 23 min | 65 herramientas |
+| aritmetica.numeros-primos-y-divisores | «En el mundo» (6 ideas) | 276 392 | 30 min | 79 herramientas |
