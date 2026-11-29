@@ -152,3 +152,4 @@ contra los límites semanales de los planes.
 | aritmetica.potenciacion-y-radicacion | «En el mundo» (6 ideas) | 219 039 | 13 min 37 s | 40 herramientas |
 | algebra.division-de-polinomios | «En el mundo» (6 ideas) | 224 890 | 18 min | 71 herramientas |
 | aritmetica.numeros-racionales | «En el mundo» (6 ideas) | 296 474 | 19 min 52 s | 78 herramientas |
+| algebra.binomio-de-newton | «En el mundo» (6 ideas) | 308 332 | 26 min | 66 herramientas |
