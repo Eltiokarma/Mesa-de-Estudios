@@ -2704,7 +2704,7 @@
        "radicales": "La raíz cuadrada es un lado",
        "exponente-fraccionario": "La raíz es un exponente fraccionario"
       },
-      "terminos": 29
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/algebra/exponentes-y-productos-notables.js"
     },
@@ -2956,7 +2956,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
@@ -3066,7 +3066,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 49
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3125,7 +3125,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 60
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3586,7 +3586,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -4175,7 +4175,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 26
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
@@ -4235,7 +4235,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 38
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4291,7 +4291,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 39
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4351,7 +4351,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 39
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4409,7 +4409,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 32
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4469,7 +4469,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 53
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4523,7 +4523,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 37
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },

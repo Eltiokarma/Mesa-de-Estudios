@@ -158,3 +158,4 @@ contra los límites semanales de los planes.
 | aritmetica (revisor A: cuatro-operaciones, numeracion, divisibilidad, mcd-y-mcm) | revisión de «En el mundo» | 272 270 | 27 min | 67 herramientas |
 | algebra.exponentes-y-productos-notables | «En el mundo» (3 ideas) | 268 496 | 20 min | 75 herramientas |
 | algebra.ecuaciones-polinomiales | «En el mundo» (6 ideas) | 272 165 | 29 min | 62 herramientas |
+| aritmetica (revisor B: primos, potenciación, racionales) | revisión de «En el mundo» | 286 825 | 25 min | 65 herramientas |
