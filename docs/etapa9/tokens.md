@@ -176,3 +176,4 @@ contra los límites semanales de los planes.
 | trigonometria.longitud-de-arco-y-sector | «En el mundo» (5 ideas) | 305 699 | 34 min | 86 herramientas |
 | razonamiento-matematico.arreglos-numericos | «En el mundo» (6 ideas) | 266 725 | 20 min | 60 herramientas |
 | razonamiento-matematico.ordenamiento-de-informacion | «En el mundo» (6 ideas) | 253 124 | 18 min | 103 herramientas |
+| razonamiento-matematico.razonamiento-deductivo | «En el mundo» (5 ideas) | 220 332 | 22 min | 62 herramientas |
