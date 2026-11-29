@@ -462,7 +462,7 @@
         parrafos: [
           `PerúSAT-1, el satélite con que el Perú toma fotos de su territorio desde el espacio, fue lanzado en septiembre de 2016 y da vueltas a la Tierra a unos 695 km de altura. A esa altura avanza a unos ${f(vSat / 1000, 1)} km/s y completa cada vuelta en unos ${f(tSat, 0)} minutos, sin que nada lo empuje hacia adelante.`,
           ['La gravedad de la Tierra tira del satélite todo el tiempo hacia el centro del planeta, y en una vuelta a la misma altura el satélite avanza de lado a ese tirón:',
-            { linea: [Wpeso, ' = ', ...MG, ' · d · cos 90° = 0'] },
+            { linea: [Wpeso, ' = ', pp('F'), ' · d · cos 90° = 0'] }, // Gerson, 29 nov: F y no m · g, porque a 695 km la gravedad ya no vale g.
             'Por eso la gravedad, aunque jala muy fuerte, no lo ayuda ni lo frena: solo le dobla el camino, y el satélite sigue dando vueltas.'],
         ],
         figura: { svg: svgOrbita, alt: 'Una órbita alargada alrededor de la Tierra. En el tramo en que el satélite se aleja, su avance apunta hacia afuera y la gravedad apunta hacia la Tierra, con un ángulo de más de 90° entre las dos flechas.' },
