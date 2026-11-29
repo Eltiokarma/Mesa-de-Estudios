@@ -165,7 +165,7 @@
       figura: {
         pieza: 'ejes',
         datos: {
-          x: { min: 0, max: 36, paso: 4, nombre: 'dientes del piñón', decimales: 0, color: 'o' },
+          x: { min: 0, max: 36, paso: 6, nombre: 'dientes', decimales: 0, color: 'o' },
           y: { min: 0, max: 5, paso: 1, nombre: 'vueltas de la rueda', decimales: 0, color: 'i' },
           curvas: [],
           areas: [
