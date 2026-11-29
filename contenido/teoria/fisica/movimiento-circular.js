@@ -338,12 +338,14 @@
   // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
   // Contextos distintos entre sí, de la apertura (las ruedas en los videos) y de los ejemplos: las 200 millas del mar
   // peruano (1), el primer púlsar (2), las palas de un aerogenerador (3), la clotoide de las carreteras (4), el freno de
-  // una amoladora (5) y el círculo de Kamm de las llantas (6). Las cuentas las hace el código; los datos medidos van con
+  // una amoladora (5) y el guepardo que frena antes de girar (6). Las cuentas las hace el código; los datos medidos van con
   // su fuente. Ninguno trae la respuesta de una Predice (2π rad, 0,5 s, dos vueltas, «hacia el centro», 18 rad, «solo la
   // centrípeta»): lo vigila la regla mundo-predice.
   const MUNDO = (() => {
     const RT = 6371; // km, radio medio de la Tierra
     // 1. La milla náutica: el arco de un minuto de latitud (Mónaco, 1929: 1852 m). Las 200 millas (D. S. 781, 1947).
+    // Revisión del Escribidor Escribano (28 nov): el título decía que la milla «mide un minuto de arco», mezclando un
+    // largo con un ángulo; ahora dice que es el arco de un minuto.
     const minuto = PI / 10800, sMilla = minuto * RT, grado = PI / 180, sGrado = grado * RT;
     const r1 = n => (Math.round(n * 10) / 10).toFixed(1);
     // La Tierra de perfil: un ángulo de un minuto, agrandado para que se vea, con su arco en violeta.
@@ -368,9 +370,14 @@
     })();
 
     // 2. El primer púlsar (Bell y Hewish, 1967): un pulso cada 1,337 s. El del Cangrejo: unos 33 ms.
+    // Revisión del Escribidor Escribano (28 nov): Bell era estudiante de doctorado; se dice así.
     const Tbell = 1.3373, fBell = 1 / Tbell, Tcang = 0.033, fCang = 1 / Tcang, wCang = 2 * PI / Tcang;
 
     // 3. Turbina de referencia de 5 MW del NREL: palas de 63 m, 12,1 rpm.
+    // Revisión del Escribidor Escribano (28 nov): el texto dejaba creer que los 290 km/h eran de Wayra. Ahora separa los
+    // dos: Wayra es el parque más grande del Perú (310 MW con Wayra Extensión, cuyas palas miden unos 76 m: Enel e
+    // Infomercado), y la cuenta es de la turbina de referencia del NREL. «Dura varias veces más» no estaba en la fuente;
+    // Bech y otros (2018) calculan que la vida del borde pasaría «de unos pocos años» a la vida entera de la turbina.
     const wTur = 12.1 * 2 * PI / 60, rTur = 63, vTur = wTur * rTur, rMed = 21, vMed = wTur * rMed;
 
     // 4. La clotoide: un bus a 15 m/s; la curva final de 90 m y un punto de la transición con 180 m.
@@ -409,12 +416,19 @@
     const w0Am = 8500 * 2 * PI / 60, w0r = Math.round(w0Am), tAm = 2, alAm = -w0r / tAm;
     const thAm = w0r * tAm + 0.5 * alAm * tAm * tAm, vueltasAm = w0Am * tAm / 2 / (2 * PI), vueltas4 = 2 * vueltasAm;
 
-    // 6. El círculo de Kamm: doblar con 5 m/s² y frenar con 5 m/s²; la pregunta, 6 y 8.
-    const aEj = Math.hypot(5, 5);
+    // 6. El guepardo que afloja antes de girar (Wilson y otros, Biology Letters, 2013: baja la rapidez de 5 a 8 s antes
+    // del final para poder girar, y el total de lo que piden sus patas, entre cambiar de rapidez y doblar, casi no cambia;
+    // Nature, 2013: collares en guepardos de Botsuana). La cuenta es un caso supuesto: doblar con 12 m/s² y frenar con
+    // 5 m/s² (la prensa cita giros de más de 1,3 g, unos 13 m/s²); la pregunta, 8 y 6.
+    // Revisión del Escribidor Escribano (28 nov): antes era el círculo de Kamm de las llantas de un auto. Se cambió porque
+    // la física ya tenía muchos autos (la caída en parabólico, la frenada con lluvia, las luces de freno, la clotoide y los
+    // camiones) y porque el tope de las llantas es de dinámica. El guepardo trae el mismo hecho, frenar antes de girar,
+    // dicho con aceleraciones y sin vehículo; el guepardo de Magnitudes es otro hecho (su rapidez).
+    const acG = 12, atG = 5, aEj = Math.hypot(acG, atG);
 
     return {
       arco: {
-        hecho: 'Cada milla del mar mide un minuto de arco',
+        hecho: 'Una milla náutica es el arco de un minuto',
         parrafos: [
           'En 1947, el Perú declaró como suyo el mar que llega hasta 200 millas de su costa, y esas son millas náuticas, las que usan los barcos y los aviones. Cada milla náutica mide 1852 m, así que las 200 millas del mar peruano son unos 370 km.',
           ['La milla náutica nació del tamaño de la Tierra: es el arco de meridiano, s, que corresponde a un ángulo θ de un minuto de latitud, la sexagésima parte de un grado. Si se pasa ese ángulo a radianes y se multiplica por el radio de la Tierra, R, de unos 6371 km, sale la milla:',
@@ -441,7 +455,7 @@
       periodo: {
         hecho: 'Una estrella que gira como el foco de un faro',
         parrafos: [
-          `En noviembre de 1967, Jocelyn Bell, estudiante de la Universidad de Cambridge, encontró en los registros de un radiotelescopio unos pulsos que llegaban del espacio cada ${f(Tbell, 2)} s, sin adelantarse ni atrasarse. Eran tan parejos que su equipo llegó a considerar que podían ser señales de otra civilización.`,
+          `En noviembre de 1967, Jocelyn Bell, estudiante de doctorado en la Universidad de Cambridge, encontró en los registros de un radiotelescopio unos pulsos que llegaban del espacio cada ${f(Tbell, 2)} s, sin adelantarse ni atrasarse. Eran tan parejos que su equipo llegó a considerar que podían ser señales de otra civilización.`,
           ['Eran una estrella de neutrones, del tamaño de una ciudad, que gira y lanza un haz de ondas de radio como el foco de un faro. En cada vuelta, el haz barre la Tierra una vez y llega un pulso, así que el tiempo entre dos pulsos es el período T del giro, y su frecuencia f es:',
             { linea: ['f = ', { frac: ['1', MT] }, ' = ', { frac: ['1', pt(`${f(Tbell, 2)} s`)] }, ` ≈ ${f(fBell, 2)} Hz`] }],
           'Por eso los astrónomos pueden medir con un reloj cuánto gira una estrella que nadie alcanza a ver girar.',
@@ -463,12 +477,12 @@
       },
 
       tangencial: {
-        hecho: 'La punta del aerogenerador corre a casi 290 km/h',
+        hecho: 'La punta de una pala pasa los 280 km/h',
         parrafos: [
-          `En Marcona, Ica, giran los aerogeneradores del parque Wayra, el más grande del Perú. Un aerogenerador grande, como el de referencia con que los ingenieros los estudian, tiene palas de ${rTur} m y gira despacio, a 12,1 vueltas por minuto, más o menos una vuelta cada ${f(60 / 12.1, 0)} s.`,
+          `En Marcona, Ica, giran los aerogeneradores de Wayra, el parque eólico más grande del Perú, y los más nuevos tienen palas de unos 76 m. Para estudiar máquinas así, los ingenieros usan un aerogenerador de referencia con palas de ${rTur} m que gira despacio, a 12,1 vueltas por minuto, más o menos una vuelta cada ${f(60 / 12.1, 0)} s.`,
           ['Todos los puntos de la pala giran con la misma velocidad angular, pero la punta, que está más lejos del eje, recorre el círculo más grande en el mismo tiempo:',
             { linea: [Mv, ' = ', Mw, ' · r = ', pv(`${f(wTur, 2)} rad/s`), ` · ${rTur} m ≈ `, pv(`${f(vTur, 0)} m/s`)] }],
-          'A esa rapidez, las gotas de lluvia golpean el borde de la punta y lo gastan antes que el resto de la pala. Los ingenieros proponen girar más lento durante los aguaceros fuertes, y con eso el borde dura varias veces más.',
+          'A esa rapidez, las gotas de lluvia golpean el borde de la punta y lo gastan antes que el resto de la pala. Los ingenieros proponen girar más lento durante los aguaceros fuertes, y calculan que así el borde pasaría de durar pocos años a durar toda la vida de la máquina.',
         ],
         pregunta: {
           texto: `En esa misma pala, ¿a qué rapidez golpea la lluvia un punto que está a ${rMed} m del eje, a un tercio del largo?`,
@@ -483,7 +497,7 @@
           ],
           porque: `Toda la pala gira con ${f(wTur, 2)} rad/s, y la rapidez de cada punto es esa velocidad angular por su distancia al eje: ${f(wTur, 2)} · ${rMed} da unos ${f(vMed, 0)} m/s, un tercio de la punta.`,
         },
-        fuente: 'Turbina de referencia de 5 MW del NREL (Jonkman y otros, 2009); erosión y rapidez de la punta: Bech y otros (Wind Energy Science, 2018).',
+        fuente: 'Turbina de referencia del NREL (Jonkman y otros, 2009); erosión de la punta: Bech y otros (Wind Energy Science, 2018); Wayra: Enel.',
       },
 
       centripeta: {
@@ -537,27 +551,27 @@
       },
 
       total: {
-        hecho: 'Se frena antes de la curva, no en medio',
+        hecho: 'El guepardo afloja la carrera antes de girar',
         parrafos: [
-          'Las llantas de un auto no pueden darle cualquier aceleración: en cada piso hay un tope, y ese tope vale para la aceleración total, sea para frenar, para doblar o para las dos cosas a la vez. Los ingenieros dibujan ese tope como un círculo, que se llama círculo de Kamm.',
-          ['En plena curva, el auto ya gasta parte del tope en la aceleración centrípeta, y si además frena, le suma una tangencial que forma ángulo recto con ella. Un auto que dobla con 5 m/s² y frena con otros 5 m/s² les pide a sus llantas:',
-            { linea: [Ma, ' = ', { raiz: [{ sup: [MaT, '2'] }, ' + ', { sup: [Mac, '2'] }] }, ' = ', { raiz: [{ sup: [pa('5'), '2'] }, ' + ', { sup: [pa('5'), '2'] }] }, ' ≈ ', pa(`${f(aEj, 1)} m/s²`)] }],
-          'Es más que cada una por separado, y por eso un frenazo que en la recta no hace patinar puede sacar al auto de la curva. Por eso lo seguro es frenar en la recta, antes de entrar en la curva.',
+          'En Botsuana, unos investigadores pusieron collares con GPS y sensores de aceleración a guepardos salvajes y registraron sus carreras de caza. Encontraron que el guepardo acelera primero para acercarse a su presa, pero que entre 5 y 8 s antes del final baja su rapidez, para poder seguir los giros bruscos con que la presa trata de escaparse.',
+          [`Al doblar, el guepardo tiene aceleración centrípeta, y si a la vez frena, le suma una tangencial que forma ángulo recto con ella. Si doblara con ${acG} m/s² y frenara con ${atG} m/s², la aceleración total que les pediría a sus patas sería:`,
+            { linea: [Ma, ' = ', { raiz: [{ sup: [MaT, '2'] }, ' + ', { sup: [Mac, '2'] }] }, ' = ', { raiz: [{ sup: [pa(String(atG)), '2'] }, ' + ', { sup: [pa(String(acG)), '2'] }] }, ' = ', pa(`${f(aEj, 0)} m/s²`)] }],
+          'Es más que cada una por separado, y el estudio encontró que ese total casi no cambia durante la carrera, como si sus patas tuvieran un tope de agarre. Por eso el guepardo frena antes de los giros: así puede gastar todo ese tope en doblar.',
         ],
         pregunta: {
-          texto: 'Un auto dobla una curva con una aceleración centrípeta de 6 m/s², y el chofer frena con 8 m/s². ¿Qué aceleración total les pide a sus llantas?',
+          texto: 'Un guepardo dobla tras su presa con una aceleración centrípeta de 8 m/s², y a la vez frena con 6 m/s². ¿Qué aceleración total les pide a sus patas?',
           opciones: [
             { id: 'c', texto: '10 m/s²', correcta: true },
             { id: 'suma', texto: '14 m/s²', error: 'MC-SUMA',
-              siFuera: 'Es cierto que las dos aceleraciones cuentan, pero forman ángulo recto: una va a lo largo del camino y la otra apunta al centro de la curva. Por eso no se suman como números, sino con Pitágoras.' },
-            { id: 'solo', texto: '8 m/s², la del freno', error: 'MC-SOLO-AT',
-              siFuera: 'El freno da la aceleración más grande, pero la curva sigue pidiendo la suya, que forma ángulo recto con la del freno. La total es la diagonal, y sale mayor que las dos.' },
+              siFuera: 'Es cierto que las dos aceleraciones cuentan, pero forman ángulo recto: una va a lo largo del camino y la otra apunta al centro del giro. Por eso no se suman como números, sino con Pitágoras.' },
+            { id: 'solo', texto: '8 m/s², la del giro', error: 'MC-SOLO-AC',
+              siFuera: 'El giro pide la aceleración más grande, pero la frenada sigue pidiendo la suya, que forma ángulo recto con la del giro. La total es la diagonal, y sale mayor que las dos.' },
             { id: 'resta', texto: '2 m/s²', error: 'MC-RESTA',
               siFuera: 'Restar serviría si las dos aceleraciones apuntaran en sentidos opuestos sobre una misma línea. Aquí forman ángulo recto, y la total, con Pitágoras, es mayor que cada una.' },
           ],
-          porque: 'La tangencial del freno y la centrípeta de la curva forman ángulo recto, así que la total es la diagonal: la raíz de 8² + 6² da 10 m/s², más que cada una sola.',
+          porque: 'La tangencial de la frenada y la centrípeta del giro forman ángulo recto, así que la total es la diagonal: la raíz de 6² + 8² da 10 m/s², más que cada una sola.',
         },
-        fuente: 'Círculo de Kamm, o de fricción, de las llantas: W. F. Milliken y D. L. Milliken, Race Car Vehicle Dynamics (SAE, 1995).',
+        fuente: 'Guepardos salvajes con collares en Botsuana: A. M. Wilson y otros, Nature 498 (2013) y Biology Letters 9 (2013).',
       },
     };
   })();
