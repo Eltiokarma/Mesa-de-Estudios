@@ -425,6 +425,35 @@
       respuesta: [buena('D'), ': deja entrar a la olla y al cucharón'] },
   ];
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): el jugo y el néctar del Codex Alimentarius. Los dos son
+  // bebidas de fruta (la clase); el rasgo «hecha solo con la fruta» deja fuera al néctar, que lleva agua y azúcar. La
+  // pregunta quita el rasgo y pide ver qué vecino se cuela. Colores de la idea: lo que entra, i; la definición justa, f.
+  const FIG_JUGO = { casos: { titulo: 'Bebidas de la tienda', cols: ['Bebida', 'Fruta', 'Agregado'], anchos: [140, 56, 98],
+    filas: [{ id: 'b1', celdas: ['jugo de naranja', 'toda', 'nada'] }, { id: 'b2', celdas: ['néctar de durazno', 'parte', 'agua, azúcar'] },
+      { id: 'b3', celdas: ['refresco de piña', 'poca', 'agua, azúcar'] }] },
+    entrada: { termino: 'jugo de fruta', rotulo: 'Ficha de la norma', partes: [{ id: 'g', papel: 'Clase' }, { id: 'r', papel: 'Rasgo' }] } };
+  const MUNDO_1 = {
+    hecho: 'Una caja de néctar no puede decir «jugo»',
+    parrafos: [
+      'La norma internacional de los jugos, el Codex Alimentarius, separa dos bebidas que en la tienda parecen iguales. El jugo de fruta se obtiene solo de la fruta, mientras que el néctar es jugo con agua y azúcar agregadas, y en muchas frutas basta que una cuarta parte sea jugo.',
+      ['Las dos bebidas están hechas con fruta, y esa es su clase común en la definición. Lo que las separa es un rasgo que el néctar no tiene:',
+        { linea: [justo('jugo'), ' = bebida de fruta + ', cubre('hecha solo con la fruta')] },
+        'Por ese rasgo, la caja del néctar tiene que decir «néctar», y en Europa ningún jugo puede llevar azúcar agregada desde 2013.'],
+    ],
+    figura: { pieza: 'rv-definicion', datos: FIG_JUGO,
+      estado: { partes: { g: 'bebida de fruta', r: 'hecha solo con la fruta' }, color: 'f', filas: { b1: 'i' }, tenue: ['b2', 'b3'], sello: { t: 'Justa: el néctar queda fuera', c: 'f' } } },
+    pregunta: {
+      texto: 'Si una norma dijera solo «jugo: bebida hecha con fruta», ¿qué pasaría con las cajas de néctar?',
+      opciones: opciones('También podrían decir «jugo»: la definición sería muy amplia', [
+        ['Nada cambia, porque todo jugo se hace con fruta', 'RVD2', 'Es cierto que todo jugo se hace con fruta. Pero el néctar también, así que entra: sin el rasgo que los separa, la definición deja pasar al vecino.'],
+        ['Sería muy estrecha: dejaría fuera al jugo de naranja', 'RVD4', 'Bien que pruebas un caso de jugo. Pero el de naranja se hace con fruta y sigue dentro: quitar un rasgo no deja fuera a nadie, deja entrar de más.'],
+        ['Sería la definición del néctar, y no la del jugo', 'RVD7', 'Notaste que el néctar entra. Pero el jugo de naranja también entra: la frase no define al vecino, junta a los dos porque solo trae la clase.'],
+      ]),
+      porque: 'Con la clase sola, «bebida hecha con fruta», entran el jugo y el néctar. El rasgo «hecha solo con la fruta» es el que deja fuera al vecino.',
+    },
+    fuente: 'Codex Alimentarius, norma CXS 247-2005 de zumos (jugos) y néctares; Directiva 2012/12/UE, sin azúcar agregada en los zumos.',
+  };
+
   const claseRasgo = {
     id: 'genero-diferencia',
     titulo: 'Clase y rasgo que separa',
@@ -501,6 +530,7 @@
       ecuacion: ['definición = ', { llave: [{ negrita: 'clase' }], nota: '¿qué es?' }, ' + ', { llave: [{ negrita: 'rasgo que separa' }], nota: 'solo ella lo tiene' }],
       condicion: 'la clase es la más cercana que contiene a todos los casos, y ningún vecino tiene todos los rasgos.',
     },
+    mundo: MUNDO_1,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -841,6 +871,33 @@
       respuesta: [buena('C'), ': deja fuera a la cuchara de palo'] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov): el dolor de pecho es frecuente en el infarto, pero no está en todos (Canto y
+  // otros, JAMA 2012). Los médicos lo definen por el rasgo que está siempre. La pregunta lleva la regla a la gripe, que
+  // no siempre da fiebre (CDC). Las barras van en naranja: lo que una definición por el dolor dejaría fuera.
+  const FIG_INFARTO = { soporte: 'folleto', lugar: 'Registro de infartos de Estados Unidos', hojas: [{ id: 'g', titulo: 'Llegaron sin dolor de pecho',
+    de: 'Canto y otros, JAMA 2012', para: 'médicos y pacientes',
+    barras: { titulo: 'De cada 100 personas con infarto', max: 100, items: [{ id: 'g1', t: 'Mujeres', v: 42 }, { id: 'g2', t: 'Hombres', v: 31 }],
+      nota: 'Hombres: 30,7 de cada 100, redondeado. Más de un millón de casos, de 1994 a 2006.' } }] };
+  const MUNDO_2 = {
+    hecho: 'Hay infartos que llegan sin dolor de pecho',
+    parrafos: [
+      'Un registro de Estados Unidos revisó más de un millón de infartos atendidos entre 1994 y 2006, y la revista JAMA publicó sus resultados en 2012. Llegaron al hospital sin dolor de pecho 42 de cada 100 mujeres con infarto y casi 31 de cada 100 hombres.',
+      ['El dolor de pecho es frecuente en el infarto, pero no está en todos los casos. Por eso los médicos lo definen por lo que sí pasa en todos:',
+        { linea: [justo('infarto'), ' = daño del músculo del corazón + ', cubre('porque le faltó sangre')] },
+        'Una definición por el dolor quedaría muy estrecha, y quien esperara sentirlo podría tardar en pedir ayuda.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: FIG_INFARTO, estado: { marcas: { g1: 'o', g2: 'o' } } },
+    pregunta: {
+      texto: 'Un afiche dice: «Gripe: infección por el virus de la influenza que da fiebre alta». Pero hay personas con gripe que no tienen fiebre. ¿Qué le pasa a esa definición?',
+      opciones: opciones('Es muy estrecha: deja fuera a quien tiene gripe sin fiebre', [
+        ['Está bien, porque casi todos con gripe tienen fiebre', 'RVD1', 'Es cierto que la fiebre es muy frecuente en la gripe. Pero casi todos no es todos: quien tiene gripe sin fiebre queda fuera, y la definición es muy estrecha.'],
+        ['Es muy amplia: entran otras fiebres, como la del dengue', 'RVD5', 'Bien que buscas vecinos que se cuelen. Pero la definición pide el virus de la influenza, y el dengue no lo trae: queda fuera. Lo que falla es la gripe sin fiebre, que tampoco entra.'],
+      ]),
+      porque: 'La fiebre alta es frecuente en la gripe, pero no está en todos los casos. Un rasgo que falta en uno deja fuera a ese caso, y la definición queda muy estrecha.',
+    },
+    fuente: 'Canto y otros, JAMA 307 (2012), registro NRMI de 1 143 513 pacientes; CDC, síntomas de la gripe.',
+  };
+
   const rasgoNecesario = {
     id: 'rasgo-necesario',
     titulo: 'Necesario, no solo frecuente',
@@ -909,6 +966,7 @@
       ecuacion: ['rasgo que define = ', { llave: [{ negrita: 'en todos los casos' }], nota: 'ni muy estrecha' }, ' + ', { llave: [{ negrita: 'en ningún vecino' }], nota: 'ni muy amplia' }],
       condicion: 'el rasgo es necesario (lo tienen todos los casos del concepto) y suficiente (no lo tiene ningún vecino).',
     },
+    mundo: MUNDO_2,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1189,6 +1247,33 @@
       respuesta: [buena('D'), ': tormenta'] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov): la receta con la DCI (Digemid, 2024). La palabra de la receta no es la más
+  // general («medicamento para el dolor») ni la más específica (una marca). La pregunta es de la forma de la idea: una
+  // definición y cinco palabras, con la más general, el vecino, la de otra clase y la más específica.
+  const RECETA = { soporte: 'cuaderno', lugar: 'Receta de ejemplo', hojas: [{ id: 'q', titulo: 'Receta médica', de: 'la médica del centro de salud', para: 'la farmacia',
+    oraciones: ora('q', ['Paracetamol 500 mg, en tabletas.']) }] };
+  const MUNDO_3 = {
+    hecho: 'En la receta va el nombre del principio activo',
+    parrafos: [
+      'En el Perú, la receta médica tiene que llevar la denominación común internacional del medicamento, su DCI, que es el nombre de su principio activo, como «paracetamol» o «amoxicilina». La marca puede ir al lado, pero no basta, porque una marca nombra solo uno de los productos que traen ese principio activo.',
+      ['Las palabras para un medicamento van de lo general a lo específico, y la receta usa la del medio:',
+        { linea: [prop('medicamento para el dolor'), '  →  ', justo('paracetamol 500 mg'), '  →  ', prop('una marca de paracetamol')] },
+        'Con la primera, la farmacia no sabe qué darte; con la última, solo puede venderte ese producto y no el genérico, que suele costar menos.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: RECETA, estado: { marcas: { q1: 'f' } } },
+    pregunta: {
+      texto: '¿Qué palabra se ajusta a esta definición: «medicamento que se vende con el nombre de su principio activo, sin nombre de marca»?',
+      opciones: opciones('medicamento genérico', [
+        ['medicamento', 'RVD9', 'Es la clase con que empieza la definición, bien. Pero se queda corta: no dice nada del nombre ni de la marca, y también entran los de marca.'],
+        ['medicamento de marca', 'RVD7', 'Es un medicamento, como pide la clase. Pero cambia el rasgo: se vende con un nombre comercial, justo lo que la definición deja fuera.'],
+        ['principio activo', 'RVD11', 'Es del mismo tema y aparece en la definición. Pero es la sustancia que cura, no el medicamento que se vende: es de otra clase.'],
+        ['genérico de paracetamol', 'RVD10', 'Cumple todo lo que dice la definición, pero agrega un rasgo que no está en ella: que su principio activo sea el paracetamol.'],
+      ]),
+      porque: 'La definición empieza por «medicamento» y pide un rasgo: venderse con el nombre del principio activo, sin marca. «Medicamento genérico» tiene la clase y el rasgo, y no agrega ninguno.',
+    },
+    fuente: 'Digemid, comunicado 007-2024 (la receta con la DCI); Ley 29459, artículo 7; Ley 32033 (2024), de los genéricos en DCI.',
+  };
+
   const definicionPalabra = {
     id: 'definicion-a-palabra',
     titulo: 'De la definición a la palabra',
@@ -1258,6 +1343,7 @@
       ecuacion: ['la palabra = ', { llave: [{ negrita: 'la misma clase' }], nota: 'primero' }, ' + ', { llave: [{ negrita: 'cada rasgo' }], nota: 'ni uno menos, ni uno más' }],
       condicion: 'la palabra es de la clase con que empieza la definición y tiene cada rasgo que dice, sin agregar otro.',
     },
+    mundo: MUNDO_3,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1533,6 +1619,32 @@
       respuesta: [buena('C'), ': zona oscura que deja un cuerpo al tapar la luz'] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov): «comida chatarra» es sentido figurado; el manual de los octógonos (Ley 30021,
+  // DS 012-2018-SA) define cada advertencia con una clase y un rasgo que se mide. La pregunta trae otra frase figurada.
+  const OCTOGONO = { soporte: 'cartel', lugar: 'Parámetros de ejemplo', hojas: [{ id: 'k', titulo: 'Octógono en una bebida', de: 'Manual de Advertencias Publicitarias', para: 'fabricantes y fiscalizadores',
+    tabla: { titulo: 'En 100 ml de bebida', cols: ['Alto en', 'Desde'], filas: [{ id: 'k1', celdas: ['azúcar', '5 g'] }, { id: 'k2', celdas: ['sodio', '100 mg'] },
+      { id: 'k3', celdas: ['grasas saturadas', '3 g'] }], nota: 'Segunda fase, desde el 17 de setiembre de 2021.' } }] };
+  const MUNDO_4 = {
+    hecho: 'La ley de los octógonos no define «comida chatarra»',
+    parrafos: [
+      'A la Ley 30021, de alimentación saludable para niños y adolescentes, mucha gente la llama «ley de la comida chatarra». Pero «chatarra» es fierro viejo, y llamar así a una galleta es sentido figurado, que compara la galleta con fierro viejo y no dice qué la hace dañina.',
+      ['Por eso el manual del Ministerio de Salud define cada octógono con una clase y un rasgo que se mide. Para el octógono de azúcar en una bebida, el manual dice esto:',
+        { linea: [justo('alto en azúcar'), ' = bebida + ', cubre('5 g o más de azúcar en 100 ml')] },
+        'Así, quien revisa la etiqueta mira ese número y no tiene que adivinar qué cosa es chatarra.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: OCTOGONO, estado: { marcas: { k1: 'i', k2: 'i', k3: 'i' } } },
+    pregunta: {
+      texto: 'Un afiche del quiosco dice: «La gaseosa es una bomba de azúcar». ¿Sirve esa frase para decidir qué bebida lleva octógono?',
+      opciones: opciones('No: compara, y no da un rasgo que se pueda medir', [
+        ['Sí, porque dice «es», como una definición', 'RVD14', 'Es verdad que tiene la forma de una definición, con su «es». Pero tener esa forma no es definir: llamar «bomba» a la gaseosa compara, y no dice cuánta azúcar tiene.'],
+        ['No, porque repite la palabra que define', 'RVD12', 'Bien que la descartas. Pero no da vueltas en círculo: «bomba» no repite «gaseosa». Su falla es otra: compara con otra cosa, en sentido figurado.'],
+        ['No, porque es una definición negativa', 'RVD13', 'Bien que la descartas. Pero la frase no niega nada: dice que la gaseosa «es» una bomba. Su falla es que compara la gaseosa con otra cosa.'],
+      ]),
+      porque: '«Bomba de azúcar» compara la gaseosa con otra cosa, en sentido figurado, y no da clase ni rasgo. El octógono se decide con un rasgo medido: los gramos de azúcar en 100 ml.',
+    },
+    fuente: 'Ley 30021; Manual de Advertencias Publicitarias (DS 012-2018-SA), parámetros de la segunda fase según el Minsa (setiembre de 2021).',
+  };
+
   const definicionDefectuosa = {
     id: 'definicion-defectuosa',
     titulo: 'Cuando la definición no define',
@@ -1598,6 +1710,7 @@
       ecuacion: [{ llave: [{ negrita: 'repite' }], nota: 'circular' }, ' · ', { llave: [{ negrita: 'solo niega' }], nota: 'negativa' }, ' · ', { llave: [{ negrita: 'compara' }], nota: 'figurada' }],
       condicion: 'una definición negativa vale solo si la palabra nombra una falta, como «soltero: persona que no está casada».',
     },
+    mundo: MUNDO_4,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1922,6 +2035,32 @@
       respuesta: [buena('A'), ': lugar u objeto sagrado al que se le hacían ofrendas'] },
   ];
 
+  // «En el mundo» de la idea 5 (29 nov): la Ley 30490 define «persona adulta mayor» con todas sus letras (60 años o
+  // más); los requisitos de Pensión 65 son de otro texto y no la definen. La pregunta pide aplicar la oración que define.
+  const LEYES = { soporte: 'mural', lugar: 'Mural de la municipalidad', hojas: [
+    { id: 'y', titulo: 'Ley 30490, artículo 2', de: 'el Congreso', para: 'todos', oraciones: ora('y', ['Es persona adulta mayor quien tiene 60 o más años de edad.']) },
+    { id: 'z', titulo: 'Pensión 65', de: 'el Midis', para: 'quienes la piden', chica: true, oraciones: ora('z', ['Pide 65 años o más, no tener pensión y un hogar en pobreza extrema.']) }] };
+  const MUNDO_5 = {
+    hecho: 'Una ley dice desde qué edad eres adulto mayor',
+    parrafos: [
+      'La Ley 30490, de la persona adulta mayor, tiene una oración que define el término con todas sus letras: es adulta mayor la persona que tiene 60 o más años. Esa edad importa, porque otra ley, la 27408, da atención preferente a los adultos mayores en los lugares de atención al público.',
+      ['Otros textos hablan de los adultos mayores y piden más cosas, pero no los definen. Pensión 65, el programa del Midis, pide todo esto para dar su pago:',
+        { linea: [prop('65 años o más'), ' + ', prop('sin pensión'), ' + ', prop('hogar en pobreza extrema')] },
+        'Son requisitos de un programa y no la definición de la ley, así que no le quitan a nadie de 60 su lugar preferente.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: LEYES, estado: { marcas: { y1: 'i', z1: 'o' } } },
+    pregunta: {
+      texto: 'Tu abuela tiene 62 años y todavía atiende su tienda en Juliaca. Según la Ley 30490, ¿es persona adulta mayor?',
+      opciones: opciones('Sí: tiene más de 60, y la ley no pide nada más', [
+        ['No, porque todavía trabaja y no se jubiló', 'RV11', 'Es cierto que mucha gente deja de trabajar a esa edad. Pero la oración que define pide nada más la edad: dejar de trabajar es un rasgo que agregaste tú.'],
+        ['No, porque Pensión 65 pide 65 años', 'RVD15', 'Bien que recuerdas ese dato. Pero es un requisito de otro texto, el del programa, y no la oración que define el término en esta ley.'],
+        ['Solo si su hogar está en pobreza extrema', 'RV11', 'Es cierto que la pobreza cuenta para Pensión 65. Pero la ley no la pone en su definición: ese «solo si» agrega algo que el texto no dice.'],
+      ]),
+      porque: 'La oración que define dice «60 o más años», sin otra condición. La respuesta repite esa oración: el trabajo, la pensión o la pobreza son datos de otros textos.',
+    },
+    fuente: 'Ley 30490, artículo 2 (2016); Ley 27408, de atención preferente; requisitos de Pensión 65 en gob.pe (Midis).',
+  };
+
   const definicionTexto = {
     id: 'definicion-en-texto',
     titulo: 'La definición dentro del texto',
@@ -1988,6 +2127,7 @@
       ecuacion: ['el término = ', { llave: [{ negrita: 'la clase del texto' }], nota: 'la misma' }, ' + ', { llave: [{ negrita: 'su rasgo' }], nota: 'sin agregar nada' }],
       condicion: 'el texto lo define con todas sus letras («es», «se llama»); si hay que deducirlo de pistas, no lo define.',
     },
+    mundo: MUNDO_5,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
