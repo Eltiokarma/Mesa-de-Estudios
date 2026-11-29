@@ -288,14 +288,21 @@
   // respuesta de la pregunta. Las razones de isótopos del plomo sirven para saber de dónde vino el plomo de la sangre de
   // un niño (estudios en Francia y en el Perú, 2003). Abundancias del plomo común (NIST): 1,4; 24,1; 22,1 y 52,4 %; su
   // promedio da 207,2 u. Sin el cloro (juego y misión) ni el magnesio (Predice); el cobre es de la apertura.
+  // Revisión del Escribidor Escribano (28 nov): la CIAAW recomendó el intervalo el 6 de mayo de 2021 (aviso de la IUPAC,
+  // «Standard atomic weight of lead revised»; tabla de 2021 publicada en 2022), así que el párrafo dice «desde 2021». El
+  // extremo alto, 207,94, viene de una monacita (rica en torio, plomo-208); el bajo, 206,14, de un material con plomo de
+  // uranio, como dice la pregunta (corrige lo de «monacita escocesa» de arriba). El estudio del Perú de 2003 existe:
+  // Naeher y otros, «Use of isotope ratios to identify sources contributing to pediatric lead poisoning in Peru», Arch.
+  // Environ. Health 58(9):579-589. No se pudo leer su resumen, así que el texto ya no nombra las fuentes del plomo
+  // (gasolina, mina, pintura): dice solo que el estudio buscó de dónde venía.
   const PB = [['²⁰⁴Pb', 203.973, 1.4], ['²⁰⁶Pb', 205.974, 24.1], ['²⁰⁷Pb', 206.976, 22.1], ['²⁰⁸Pb', 207.977, 52.4]];
   const MUNDO_PROM = {
     hecho: 'El plomo no tiene una sola masa atómica',
     parrafos: [
-      'El plomo de la naturaleza es una mezcla de cuatro isótopos, y tres de ellos se forman cuando se desintegran el uranio y el torio que hay en las rocas. Por eso la mezcla cambia de un yacimiento a otro, y desde 2022 la IUPAC no le da al plomo un solo número, sino un intervalo.',
+      'El plomo de la naturaleza es una mezcla de cuatro isótopos, y tres de ellos se forman cuando se desintegran el uranio y el torio que hay en las rocas. Por eso la mezcla cambia de un yacimiento a otro, y desde 2021 la IUPAC no le da al plomo un solo número, sino un intervalo.',
       ['Cada roca da su propio promedio pesado, según su mezcla, y todos caen dentro de este tramo:',
         { linea: [Mm('masa atómica'), ' del plomo: entre ', Mm('206,14 u'), ' y ', Mm('207,94 u')] },
-        'La mezcla de isótopos queda como una huella de la roca, y con ella los científicos averiguan si el plomo de la sangre de un niño vino de la gasolina antigua, de una mina o de una pintura vieja.'],
+        'La mezcla de isótopos queda como una huella de la roca, y en el Perú un estudio de 2003 la usó para buscar de dónde venía el plomo que tenían en la sangre unos niños.'],
     ],
     // Una barra por isótopo (en una sola barra de 100 %, el tramo del plomo-204, de 1,4 %, no dejaba leer su rótulo).
     figura: { alt: `Abundancia de los isótopos del plomo común: ${PB.map(([nom, , p]) => `${nom} ${f(p, 1)} %`).join(', ')}. Su promedio pesado da ${f(prom(PB), 1)} u.`,
@@ -316,7 +323,7 @@
       ],
       porque: 'El promedio pesado se corre hacia el isótopo que más abunda. Si casi todos los átomos son plomo-206, la masa atómica queda cerca de 206 u: en un mineral así se midieron 206,14 u.',
     },
-    fuente: 'Intervalo del plomo: IUPAC/CIAAW (2021); abundancias: NIST; huella del plomo en la sangre: estudios de Francia y del Perú.',
+    fuente: 'Intervalo del plomo: IUPAC/CIAAW (2021); abundancias: NIST; huella del plomo en niños del Perú: Naeher y otros (2003).',
   };
   const masaProm = {
     id: 'masa-atomica-promedio',
@@ -1648,6 +1655,9 @@
   // de 0,71 a 0,77 kg/L (base de sustancias del JRC), así que el galón pesa unos 2,8 kg: el CO₂ pesa más del triple
   // (8,887/2,8 ≈ 3,2). Lo explica Lavoisier con su condición: el sistema está cerrado solo si se cuenta el oxígeno del
   // aire. La pregunta va al propano de una cocina. Sin el carbón y el CO de Mira y Predice ni el agua del juego.
+  // Revisión del Escribidor Escribano (28 nov): el cierre «Por eso cada galón ahorrado deja en el aire varios kilos menos…»
+  // era moraleja y su «por eso» no salía de Lavoisier; ahora cierra con una consecuencia contada por el código
+  // (8,887 kg por galón · 365 días ≈ 3,2 t al año).
   const GAL_L = 3.785, GAL_KG = GAL_L * 0.74;
   const MUNDO_LEY = {
     hecho: 'Un galón de gasolina deja unos 9 kg de CO₂',
@@ -1655,7 +1665,7 @@
       `En los grifos del Perú, la gasolina se vende por galones, y un galón, de unos ${f(GAL_L, 1)} litros, pesa cerca de ${f(GAL_KG, 1)} kg. Según la agencia ambiental de Estados Unidos, el motor que quema ese galón echa por el tubo de escape unos 8,9 kg de dióxido de carbono, más del triple de lo que pesaba la gasolina.`,
       ['La masa no aparece de la nada: el carbono de la gasolina se une al oxígeno del aire que entra al motor. Si se cuenta todo lo que entra y todo lo que sale, la balanza cuadra, como pide Lavoisier:',
         { linea: [m_, ' (gasolina + oxígeno) = ', m_, ' (CO₂ + agua)'] },
-        'Por eso cada galón ahorrado deja en el aire varios kilos menos de un gas que calienta el planeta.'],
+        `Así, un auto que gasta un galón al día echa unas ${f(8.887 * 365 / 1000, 1)} toneladas de ese gas en un año.`],
     ],
     pregunta: {
       texto: 'En una cocina se queman por completo 10 kg de propano. ¿Cuánto pesan, juntos, el CO₂ y el vapor de agua que salen?',
