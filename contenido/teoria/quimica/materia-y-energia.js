@@ -2509,15 +2509,20 @@
   // batería de un celular, química. Sin el Sol, el helio ni «un poquito menos» (Predice) y sin la misión (5,2 mg).
   const M5M = (() => { const P = 2000, s = 365.25 * 24 * 3600, E = P * s, dm = E / 9e16; return { E, dm }; })();
   const cien5 = x => { const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${f(Math.round(m * 10) / 10)} × 10${String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`; };
+  // Revisión del Escribidor Escribano (28 nov): el cierre decía que, por faltar menos de un miligramo al año, «unos kilos
+  // de combustible bastan… durante unos 14 años». Ese «por eso» no se sostiene: lo que dura el combustible lo decide la
+  // vida media del plutonio-238 (unos 88 años), no la masa que se lleva la energía, y cada año se desintegran decenas de
+  // gramos de plutonio que siguen ahí como uranio. Ahora cierra comparando la masa que falta con un grano de arroz (unos
+  // 20 a 30 mg), que es lo que la regla explica. Los 14 años quedan en la fuente.
   const MUNDO_MASA = {
     hecho: 'El róver Perseverance funciona con unos kilos de plutonio',
     parrafos: [
-      'El róver Perseverance recorre Marte desde 2021, y su energía no sale de paneles solares, sino de 4,8 kg de dióxido de plutonio. Sus átomos de plutonio-238 cambian solos de elemento y sueltan unos 2000 W de calor, que dan unos 110 W de electricidad y abrigan al róver en las noches marcianas.',
-      [`Como el combustible suelta energía todo el tiempo, su masa baja un poco. En un año, 2000 W dan unos ${cien5(M5M.E)} J, y la masa que falta es esa energía entre c²:`,
+      'El róver Perseverance recorre Marte desde 2021, y su energía no sale de paneles solares, sino de 4,8 kg de dióxido de plutonio. Sus átomos de plutonio-238 cambian solos de elemento y sueltan unos 2000\u00a0W de calor, que dan unos 110\u00a0W de electricidad y abrigan al róver en las noches marcianas.',
+      [`Como el combustible suelta energía todo el tiempo, su masa baja un poco. En un año, 2000\u00a0W dan unos ${cien5(M5M.E)} J, y la masa que falta es esa energía entre c²:`,
         { linea: [dmO, ' = ', { frac: [Ef, c2i] }] },
         { linea: [dmO, ' = ', { frac: [dR(`${cien5(M5M.E)} J`), vI('9 × 10¹⁶ m²/s²')] }] },
         { linea: [dmO, ' ≈ ', vO(`${cien5(M5M.dm)} kg`)] },
-        'Es menos de un miligramo por año, y por eso unos kilos de combustible bastan para darle energía al róver durante unos 14 años.'],
+        'Es menos de un miligramo por año: la energía de un año entero sale de menos masa que la de un grano de arroz.'],
     ],
     pregunta: {
       texto: 'La batería de un celular también entrega energía al descargarse, aunque por una reacción química. ¿Qué pasa con su masa mientras se descarga?',
@@ -3007,11 +3012,13 @@
   const curvaU6 = (titulo, vm) => { const xmax = VM6M.t, pts = Array.from({ length: 41 }, (_, i) => [xmax * i / 40, 100 * 2 ** -(xmax * i / 40 / vm)]);
     return { tipo: 'curva', titulo, puntos: pts, xmax: xmax * 1.35, ymin: 0, ymax: 110, xMarcas: [0, xmax], yMarcas: [0, 50, 100],
       x: 't', y: '% que queda', colorX: 'i', colorY: 'o', completa: false }; };
+  // Revisión del Escribidor Escribano (28 nov): «pasó casi una sola» dejaba la palabra en el aire y era inexacto (4540
+  // entre 4470 da 1,02, un poco más de una): ahora dice «pasó apenas una vida media».
   const MUNDO_VIDA = {
     hecho: 'El uranio de las minas trae poco uranio-235',
     parrafos: [
       'Las centrales nucleares necesitan uranio-235, el tipo de uranio que se parte con facilidad, pero el uranio que sale de las minas solo trae un 0,7 % de ese tipo: casi todo es uranio-238. Por eso, antes de usarlo, se enriquece en plantas especiales hasta tener de 3 a 5 % de uranio-235.',
-      [`Los dos tipos se desintegran desde que se formó la Tierra, hace unos ${VM6M.t} millones de años, pero a ritmos muy distintos. El uranio-238 tiene una vida media de unos ${VM6M.u8} millones de años, así que en ese tiempo pasó casi una sola:`,
+      [`Los dos tipos se desintegran desde que se formó la Tierra, hace unos ${VM6M.t} millones de años, pero a ritmos muy distintos. El uranio-238 tiene una vida media de unos ${VM6M.u8} millones de años, así que en ese tiempo pasó apenas una vida media:`,
         { linea: [nS, ' = ', { frac: [tS, thS] }, ' = ', { frac: [v6t(`${VM6M.t}`), v6v(`${VM6M.u8}`)] }, ' ≈ ', v6n(f(Math.round(VM6M.n8)))] }],
       [`El uranio-235, con una vida media de ${VM6M.u5} millones de años, ya pasó más de seis vidas medias en el mismo tiempo:`,
         { linea: [nS, ' = ', { frac: [v6t(`${VM6M.t}`), v6v(`${VM6M.u5}`)] }, ' ≈ ', v6n(f(Math.round(VM6M.n5 * 10) / 10))] },
