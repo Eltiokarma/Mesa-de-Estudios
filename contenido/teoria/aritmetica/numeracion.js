@@ -559,6 +559,34 @@
       condicion: 'n es 2 o más. Con varias cifras, no se empieza con 0: 05 es 5. Sin base escrita, es 10.',
       voz: 'Junta hasta que ningún orden llegue a n.',
     },
+    // En el mundo (pase del 29 nov): la memoria flash del celular. Cada nivel de carga de una celda es una cifra, de 0 a
+    // n − 1: con 2 niveles, base 2; con 16 (QLC), base 16. La consecuencia: más niveles guardan más, pero se gastan antes.
+    // Fuente: Samsung, white paper del SSD 860 QVO (16 niveles, menor resistencia que TLC). No usa 44, 100 ni la base 5
+    // de la Predice. Base en turquesa y cifras en naranja, como en la unidad.
+    mundo: {
+      hecho: 'La memoria del celular guarda cifras con niveles de carga',
+      parrafos: [
+        'Las fotos de tu celular se guardan en una memoria flash, hecha de miles de millones de celdas que retienen carga eléctrica. En las primeras memorias, cada celda distinguía solo dos niveles, vacía o cargada, así que guardaba una cifra de base 2: un 0 o un 1.',
+        ['Con dos niveles, ninguna celda puede guardar un 2, porque dos de un orden ya forman 1 del siguiente:',
+          { linea: [cif('1'), ' + ', cif('1'), ' = ', num('10', 2)] },
+          'Las memorias QLC de hoy distinguen 16 niveles en cada celda, así que cada una guarda una cifra de base 16, del 0 al 15, tanto como cuatro celdas de dos niveles.'],
+        'El precio es que los 16 niveles quedan muy juntos, y Samsung explica que por eso esas celdas aguantan menos escrituras antes de gastarse que las de 8 niveles.',
+      ],
+      pregunta: {
+        texto: 'Las memorias TLC distinguen 8 niveles de carga en cada celda. Si cada nivel es una cifra, ¿qué cifras puede guardar una celda?',
+        opciones: [
+          { id: 'c', texto: 'Las cifras del 0 al 7', correcta: true },
+          { id: 'uno', texto: 'Las cifras del 1 al 8', error: 'AT-DESDE-UNO',
+            siFuera: 'Es cierto que son 8 cifras distintas. Pero la celda en su nivel más bajo también guarda una cifra, el 0, así que las 8 cifras empiezan en 0 y terminan en 7.' },
+          { id: 'ocho', texto: 'Las cifras del 0 al 8', error: 'AT-CIFRA-B',
+            siFuera: 'Es cierto que se empieza en 0. Pero del 0 al 8 hay 9 cifras, una más que los niveles: en base 8 ninguna cifra llega a 8, porque ocho de un orden forman 1 del siguiente.' },
+          { id: 'diez', texto: 'Las cifras del 0 al 9, como siempre', error: 'AT-DECIMAL',
+            siFuera: 'Es cierto que esas son las cifras de base 10. Pero la celda solo tiene 8 niveles, así que no le alcanzan para el 8 ni para el 9.' },
+        ],
+        porque: 'Con 8 niveles, la celda guarda cifras de base 8: el nivel más bajo es el 0 y el más alto es el 7, porque ninguna cifra llega a la base.',
+      },
+      fuente: 'Samsung, «Samsung SSD 860 QVO White paper»: celdas de 2, 8 y 16 niveles, y menor resistencia de las de 16.',
+    },
     // Así se resuelve: empacar un montón en bolsitas y cajas (dos rondas) y escribir la etiqueta. «Ahora tú» pide otra
     // cosa: la cifra que no existe, la menor base, el numeral que sigue o lo que queda cuando llegan caramelos.
     resuelve: {
@@ -950,6 +978,33 @@
       ecuacion: [num('abc', 'n'), ' = ', cif('a'), ' × ', pot('n', '2'), ' + ', cif('b'), ' × ', bas('n'), ' + ', cif('c'), SEP, pot('n', '2'), ' = ', bas('n'), ' × ', bas('n')],
       condicion: 'La raya: a, b y c son cifras, no un producto. La primera no es 0; un 0 ocupa su lugar.',
       voz: 'Cada cifra por lo que vale su lugar, y se suma todo.',
+    },
+    // En el mundo (pase del 29 nov): Schaerbeek, elecciones belgas del 18 de mayo de 2003. Una máquina contó 4096 votos
+    // de más; los peritos lo atribuyeron a una cifra binaria de la memoria que pasó sola de 0 a 1 (lo dicen como lo más
+    // probable, no como hecho probado). El salto es lo que vale el lugar: 2¹² = 4096. Fuentes por búsqueda: Wikipedia
+    // («Electronic voting in Belgium»), Dawn (2003); el informe de los expertos no se pudo abrir desde la sesión.
+    mundo: {
+      hecho: 'Una cifra cambiada sumó 4096 votos en Bélgica',
+      parrafos: [
+        'En las elecciones belgas del 18 de mayo de 2003, una máquina de voto de Schaerbeek, en Bruselas, le contó 4096 votos de más a un candidato. El error saltó a la vista porque ese candidato tenía más votos que toda su lista, algo imposible en ese sistema.',
+        ['Los peritos concluyeron que lo más probable era que una cifra binaria de la memoria hubiera pasado sola de 0 a 1. El conteo de votos subió justo lo que vale el lugar de esa cifra:',
+          { linea: [pot('2', '12'), ' = 4096'] },
+          'Un salto que es justo una potencia de 2 delata una cifra cambiada, no muchos votos mal contados.'],
+      ],
+      pregunta: {
+        texto: 'En un contador en base 2, la cuarta cifra desde la derecha pasa de 0 a 1, y las demás no cambian. ¿Cuánto sube el número?',
+        opciones: [
+          { id: 'c', texto: 'Sube 8', correcta: true },
+          { id: 'sin-unidades', texto: 'Sube 16', error: 'AT-SIN-UNIDADES',
+            siFuera: 'Es cierto que cada lugar vale el doble del anterior. Pero el primer lugar desde la derecha vale 1, así que el cuarto vale 2 al cubo, no 2 a la cuarta.' },
+          { id: 'suma', texto: 'Sube 1', error: 'AT-SUMA',
+            siFuera: 'Es cierto que la cifra solo subió de 0 a 1. Pero esa cifra no cuenta unidades sueltas: cuenta grupos del tamaño de su lugar.' },
+          { id: 'decimal', texto: 'Sube 1000', error: 'AT-DECIMAL',
+            siFuera: 'Es cierto que el cambio se escribe 1000 en base 2. Pero en base 2 el lugar de ese 1 vale 2 × 2 × 2, no mil.' },
+        ],
+        porque: 'Desde la derecha, los lugares de base 2 valen 1, 2, 4 y 8. Una cifra que pasa de 0 a 1 en el cuarto lugar suma lo que vale ese lugar.',
+      },
+      fuente: 'Elecciones belgas del 18 de mayo de 2003, Schaerbeek (Wikipedia, «Electronic voting in Belgium»; Dawn, 2003).',
     },
     // Así se resuelve: la misma etiqueta en dos puestos (cuánto más tiene el de bolsitas grandes). «Ahora tú» pide otra
     // cosa: el valor de un pedido, el mayor de cuatro, la descomposición con letras, a̅b̅ + b̅a̅ y el mayor de k cifras.
@@ -1343,6 +1398,35 @@
       condicion: 'El número no cambia, su escritura sí. Entre bases que no son 10, se pasa por base 10; la nueva, en verde.',
       voz: 'Divide hasta llegar a 0 y lee los restos desde el último.',
     },
+    // En el mundo (pase del 29 nov): el código de color #RRGGBB, que escribe cada luz (0 a 255) en base 16 con dos
+    // cifras. El rojo 200 pasa a C8 con la regla de la idea; la consecuencia es que cada luz cabe en dos cifras. Fuente:
+    // MDN, «<hex-color>» (CSS Color 4). No usa 19, la base 3 ni 201 de la Predice; no nombra la cifra B (vale 11, que
+    // es la respuesta de la Predice de la idea 4). Cantidad en violeta, base en turquesa y restos (cifras) en naranja.
+    mundo: {
+      hecho: 'Los colores de una pantalla se escriben en base 16',
+      parrafos: [
+        'En una app de diseño, cada color de la pantalla se arma con tres luces, roja, verde y azul, y cada una se elige de 0 a 255. El código del color, como #C80000, escribe esas tres cantidades en base 16, con dos cifras para cada luz.',
+        ['Las cifras de base 16 siguen después del 9 con letras: la A vale 10 y la F vale 15. Para escribir un rojo de 200 en base 16, se divide entre 16 hasta llegar a 0:',
+          { linea: [cant('200'), ' = 12 × ', bas('16'), ' + ', cif('8')] },
+          { linea: ['12 = 0 × ', bas('16'), ' + ', cif('12')] },
+          'El primer resto, 8, es la cifra de la derecha, y el último, 12, se escribe C, así que el rojo queda C8.'],
+        'Por eso cada luz cabe siempre en dos cifras de base 16, porque la mayor, 255, se escribe FF; en base 10 harían falta tres, y el código de un color tendría nueve cifras en vez de seis.',
+      ],
+      pregunta: {
+        texto: 'En el selector de color eliges una luz verde de 90. ¿Qué par de cifras escribe el código para el verde?',
+        opciones: [
+          { id: 'c', texto: '5A', correcta: true },
+          { id: 'orden', texto: 'A5', error: 'AT-ORDEN',
+            siFuera: 'Es cierto que las cifras son 5 y A, porque 90 entre 16 da cociente 5 y resto 10. Pero el primer resto es lo que quedó suelto, y va a la derecha.' },
+          { id: 'resto', texto: '510', error: 'AT-RESTO-DECIMAL',
+            siFuera: 'Es cierto que el cociente es 5 y el resto es 10. Pero un resto es una sola cifra, y en base 16 el 10 se escribe con la letra A.' },
+          { id: 'copia', texto: '90', error: 'AT-DECIMAL',
+            siFuera: 'Es cierto que la luz verde vale 90. Pero el código escribe ese número en base 16, y para eso hay que dividir entre 16 y leer los restos.' },
+        ],
+        porque: '90 entre 16 da cociente 5 y resto 10, que es la cifra A; 5 entre 16 da cociente 0 y resto 5. Leídos desde el último, los restos dan 5A.',
+      },
+      fuente: 'MDN Web Docs, «<hex-color>»: cada par de cifras de base 16 da una luz de 0 (00) a 255 (FF), según CSS Color 4.',
+    },
     // Así se resuelve: un cambio de base entre dos bases que no son 10, pasando por base 10 (la segunda base en verde).
     // «Ahora tú» pide otra cosa: de base 10 a otra, el reempaque de un pedido, la suma de cifras y los paquetes.
     resuelve: {
@@ -1712,6 +1796,33 @@
       condicion: 'Con raya, a y b son cifras; a no es 0. Una letra de dos numerales es menor que sus dos bases.',
       voz: 'La ecuación da la base; las cifras dicen si sirve.',
     },
+    // En el mundo (pase del 29 nov): Locke (1912) y los quipus. Ningún grupo tiene más de nueve nudos (p. 328: «Not more
+    // than nine single knots are found in one group, the number system being strictly decimal») y el cordón de arriba
+    // suma los colgantes por los que pasa (p. 330). Leído en archive.org (jstor-659935). El cero del tramo vacío no entra
+    // (Ascher y Ascher, sin abrir). La pregunta usa 5 nudos: no 7 (la base de la misión) ni 8 (la de la Predice).
+    mundo: {
+      hecho: 'Los nudos de los quipus dicen su propia base',
+      parrafos: [
+        'En 1912, el estadounidense Leland Locke publicó cómo se leen los números de los quipus incas. Los nudos simples se agrupan en filas, cada fila vale según su distancia al cordón principal, y Locke notó que ningún grupo tenía más de nueve nudos.',
+        ['Nueve nudos son la cifra 9, así que la base tenía que ser mayor que 9. El cordón de arriba, además, guarda la suma de los colgantes por los que pasa, y esa suma da una ecuación en la base:',
+          { linea: [cif('a'), ' × ', bas('n'), ' + ', cif('b'), ' = ', cant('suma de los colgantes')] },
+          'Con la base 10 la suma cuadra, y así Locke confirmó que los quipus cuentan de diez en diez.'],
+      ],
+      pregunta: {
+        texto: 'En un quipu, uno de los grupos tiene 5 nudos. Sin hacer ninguna suma, ¿qué bases descarta ese grupo?',
+        opciones: [
+          { id: 'c', texto: 'Todas las bases de 5 o menos', correcta: true },
+          { id: 'igual', texto: 'Solo la base 5', error: 'AT-CIFRA-B',
+            siFuera: 'Es cierto que la base 5 no sirve, porque en base 5 no existe la cifra 5. Pero por la misma razón tampoco sirven las bases 4, 3 y 2.' },
+          { id: 'mayores', texto: 'Todas las bases mayores que 5', error: 'AT-COTA-INVERTIDA',
+            siFuera: 'Es cierto que la cifra 5 pone un límite a la base. Pero es un piso y no un techo: en las bases mayores que 5, la cifra 5 sí existe.' },
+          { id: 'ninguna', texto: 'Ninguna, porque sin la suma no se sabe nada', error: 'AT-SIN-COTA',
+            siFuera: 'Es cierto que la suma fija el valor exacto de la base. Pero cada cifra que se ve ya pone un piso, porque la base tiene que ser mayor que ella.' },
+        ],
+        porque: 'Una cifra siempre es menor que su base, así que la cifra 5 solo existe de la base 6 en adelante, y las bases de 5 o menos quedan descartadas.',
+      },
+      fuente: 'Locke, L. L. (1912), «The Ancient Quipu, a Peruvian Knot Record», American Anthropologist 14: 325-332, pp. 328 y 330.',
+    },
     // Así se resuelve: una etiqueta de tres cifras, probando bases desde la menor posible (con una base mayor vale más).
     // «Ahora tú» pide otra cosa: dos cifras con ecuación directa, otra etiqueta del mismo puesto, acotar y el mayor
     // numeral con suma de cifras.
@@ -2070,6 +2181,31 @@
         SEP, 'en base ', bas(5), ', tres cifras: de ', num('100', 5), ' = 25 a ', num('444', 5), ' = 124'],
       condicion: 'p: el primero; u: el último; k: cifras de cada uno. En los boletos, n = 10. El último bloque puede quedar incompleto.',
       voz: 'Separa los bloques y cuenta cada uno con el primero y el último.',
+    },
+    // En el mundo (pase del 29 nov): el contador de vistas de YouTube y Gangnam Style (diciembre de 2014). El mayor
+    // numeral de 31 cifras en base 2 es 2³¹ − 1; YouTube anunció que ya había pasado a 64 cifras. Fuentes: Guinness
+    // World Records, BBC, TechCrunch (por búsqueda). No usa 100, 192 ni 492/200 de la Predice y la misión.
+    mundo: {
+      hecho: 'Gangnam Style pasó el tope del contador de YouTube',
+      parrafos: [
+        ['Hasta 2014, YouTube guardaba las vistas de cada video con 32 cifras en base 2, y reservaba una de ellas para el signo. Con 31 cifras para el número, el mayor que podía marcar era el de 31 unos:',
+          { linea: [{ sup: [bas('2'), cif('31')] }, ' − 1 = 2 147 483 647'] }],
+        'En diciembre de 2014, el video de Gangnam Style, del cantante surcoreano Psy, superó ese número, y YouTube anunció que ya había llevado el contador a 64 cifras en base 2. Con 63 cifras para el número, el tope nuevo pasa de nueve trillones de vistas.',
+      ],
+      pregunta: {
+        texto: 'Un contador sin signo guarda números de 16 cifras en base 2. ¿Cuál es el mayor número que puede marcar?',
+        opciones: [
+          { id: 'c', texto: '65 535', correcta: true },
+          { id: 'cuantos', texto: '65 536', error: 'AT-CONTEO',
+            siFuera: 'Es cierto que con 16 cifras en base 2 se escriben 65 536 números distintos. Pero uno de ellos es el 0, así que el mayor es uno menos.' },
+          { id: 'producto', texto: '32', error: 'AT-EXPONENTE',
+            siFuera: 'Es cierto que la cuenta usa el 16 y el 2. Pero cada lugar vale el doble del anterior, así que el 2 va elevado a 16, no multiplicado por 16.' },
+          { id: 'decimal', texto: 'El número de 16 nueves', error: 'AT-DECIMAL',
+            siFuera: 'Es cierto que el mayor numeral repite la cifra mayor. Pero en base 2 la cifra mayor es el 1, no el 9.' },
+        ],
+        porque: 'El mayor numeral de 16 cifras en base 2 repite 16 veces la cifra 1, y vale 2 elevado a 16 menos 1, que es 65 535.',
+      },
+      fuente: 'Guinness World Records, «First YouTube video to require a 64-bit counter»; BBC y TechCrunch, diciembre de 2014.',
     },
     // Así se resuelve: boletos que no empiezan en el 1 (del a, de dos cifras, al z, de tres). «Ahora tú» pide otra cosa:
     // del 1 al N, al revés, cuántos de k cifras en base n y en cuántas bases N tiene tres cifras.
