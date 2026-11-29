@@ -360,12 +360,10 @@
   // Un hecho real que la regla de cada idea explica, con su fuente, y una pregunta que se responde con esa regla en otro
   // caso. Ninguno repite las tres monedas de la apertura ni los objetos de los ejemplos (cenefas, losetas), ninguno trae
   // la respuesta de una Predice (Teoria.problemas, regla mundo-predice) y las cuentas las hace el código. Contextos
-  // distintos en cada idea: el campo (trigo), el laboratorio (cloro), la medicina (PCR), la lectura (braille), la
+  // distintos en cada idea: el museo de ciencia (tabla de Galton), el laboratorio (cloro), la medicina (PCR), la lectura (braille), la
   // electricidad (líneas de alta tensión) y el celular (PIN). Datos verificados en la web el 29 nov:
-  //   1. Nilsson-Ehle (1909, Kreuzungsuntersuchungen an Hafer und Weizen): tres genes de dos alelos, efecto sumado, y en
-  //      la segunda generación siete tonos de grano en 1:6:15:20:15:6:1, 63 rojos por 1 blanco (Pierce, Genetics
-  //      Essentials, 3.ª ed., cap. 17, «Kernel color in wheat»). Cada planta de esa generación recibe seis copias, cada
-  //      una roja o blanca con la misma probabilidad: el número de rojas sigue la fila 6 de Pascal.
+  //   1. (Cambiado el 29 nov: el trigo repetía la genética; ahora, la tabla de Galton, con sus fuentes encima de
+  //      MUNDO_TRIGO, que conserva el nombre para no mover la idea.)
   //   2. Cloro: 75,76 % de cloro-35 y 24,24 % de cloro-37 (CIAAW), más o menos 3 a 1; con dos cloros, los picos M, M + 2
   //      y M + 4 del espectro de masas en 9:6:1 (Chemguide, «The M+2 peak»; LibreTexts, compuestos con halógenos). Con
   //      tres cloros, (3 + 1)³ da 27:27:9:1 (con las abundancias exactas, 100 : 96 : 31 : 3).
@@ -384,28 +382,52 @@
   //   6. B. Schneier, «Improving the Security of Four-Digit PINs on Cell Phones» (blog, enero de 2012): las huellas de la
   //      pantalla dejan 24 órdenes si el PIN tiene cuatro dígitos distintos y 36 si repite uno. La pregunta de dos
   //      teclas (14) es un caso propio.
+  // Pase del 29 nov (revisión aparte, docs/teoria.md 4k, criterio 10): el trigo de Nilsson-Ehle se cambió porque la
+  // genética se repetía cuatro veces en el curso (queda solo la fibrosis quística de productos-notables); ahora, la tabla
+  // de Galton. Datos verificados en la web el 29 nov: F. Galton, Natural Inheritance (1889), pp. 63-70, describe el
+  // tablero (lo mencionó en 1875 y 1877); cada bolita rebota a la izquierda o a la derecha en cada fila de clavos, y la
+  // casilla k de abajo es la de las bolitas que fueron k veces a la derecha, con C(n, k) caminos (Wikipedia, «Galton
+  // board»; MathWorld, «Galton Board»). Con el tablero bien nivelado, cada lado sale la mitad de las veces. Las seis
+  // filas son un caso propio. Sin el 10 de la Predice ((a + b)⁵, a³b²).
   const MUNDO_TRIGO = (() => {
-    const n = 6, filaT = fila(n);
+    const n = 6, filaT = fila(n), total = 2 ** n;
+    // El tablero: seis filas de clavos y las siete casillas, con montones de alto 1, 6, 15, 20, 15, 6 y 1.
+    const C = 150, DX = 30, DY = 22, Y0 = 30;
+    let clavos = '';
+    for (let r = 0; r < n; r++) for (let k = 0; k <= r; k++) clavos += `<circle cx="${C + (k - r / 2) * DX}" cy="${Y0 + r * DY}" r="3.5" fill="currentColor"/>`;
+    const base = Y0 + n * DY + 120, U = 5.2;
+    const montones = filaT.map((c, k) => {
+      const x = C + (k - n / 2) * DX;
+      return `<rect x="${x - 11}" y="${base - c * U}" width="22" height="${c * U}" rx="2" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".3" stroke-width="2"/>
+      <text x="${x}" y="${base + 18}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${c}</text>`;
+    }).join('');
+    const svg = `<svg viewBox="0 0 300 330" width="300" height="330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="${C}" cy="${Y0 - 18}" r="6" style="fill:var(--c-o)"/>
+      ${clavos}${montones}
+      <line x1="40" y1="${base}" x2="260" y2="${base}" stroke="currentColor" stroke-width="2"/>
+      <text x="150" y="${base + 42}" text-anchor="middle" font-size="13" style="fill:var(--muted)">caminos que llegan a cada casilla, de ${total}</text>
+    </svg>`;
     return {
-      hecho: 'Los siete tonos del grano de trigo',
+      hecho: 'En la tabla de Galton, casi todo cae al medio',
       parrafos: [
-        'En 1909, el genetista Herman Nilsson-Ehle cruzó un trigo de grano rojo oscuro con uno de grano blanco, y después cruzó entre sí a las hijas. En la generación siguiente salieron granos de siete tonos, del rojo oscuro al blanco, y solo 1 de cada 64 plantas dio granos tan blancos como los de la planta inicial.',
-        ['El color lo deciden tres genes, y cada planta recibe seis copias de ellos, cada una roja o blanca, como seis paréntesis donde se elige ', PA('a'), ', la copia roja, o ', SB('b'), ', la blanca. Los coeficientes cuentan de cuántas maneras se reúne cada tono:',
+        'La tabla de Galton, que Francis Galton describió en 1889 y que hoy se ve en museos de ciencia, es un tablero con filas de clavos. Cada bolita rebota en un clavo de cada fila, a la izquierda o a la derecha, y abajo cientos de bolitas forman un montón alto en el medio y bajo en las orillas.',
+        ['Con seis filas, cada bolita elige seis veces, como seis paréntesis donde se elige ', PA('a'), ', a la izquierda, o ', SB('b'), ', a la derecha. Si fue k veces a la derecha cae en la casilla k, y el coeficiente cuenta sus caminos:',
           { linea: ['(', PA('a'), ' + ', SB('b'), ')⁶ = ', ...filaT.map((c, k) => [k ? ' + ' : '', c === 1 ? '' : BU(c), ...ab(n, k)]).flat()] },
         ],
-        'Cuantas más copias rojas recibe una planta, más oscuro sale su grano. Los tonos del medio se forman de muchas maneras y los extremos de una sola, así que casi todos los granos salen de un rojo intermedio, y el rojo más oscuro es tan raro como el blanco.',
+        `De los ${total} caminos, ${filaT[3]} llegan a la casilla del medio y uno solo a cada orilla, así que el medio recibe unas ${filaT[3]} veces más bolitas que cada borde.`,
       ],
+      figura: { svg, alt: `Una tabla de Galton con seis filas de clavos y siete casillas abajo. Los montones de las casillas tienen alto ${filaT.join(', ')}: el más alto está en el medio.` },
       pregunta: {
-        texto: 'En esa misma cruza, ¿qué parte de las plantas da granos con cinco copias blancas y una sola copia roja?',
+        texto: 'En esa tabla de seis filas, ¿qué parte de las bolitas cae en la casilla de las que fueron cinco veces a la derecha?',
         opciones: [
-          { id: 'c', texto: `${filaT[5]} de cada 64`, correcta: true },
-          { id: 'equi', texto: '1 de cada 7', error: 'TAL-BN-EQUI', siFuera: 'Bien que haya siete tonos posibles, de cero a seis copias rojas. Pero los tonos no salen igual de seguido: cada uno sale de tantas maneras como dice su coeficiente.' },
-          { id: 'exp', texto: '5 de cada 64', error: 'TAL-BN-EXPONENTES', siFuera: 'Bien contar entre 64. Pero el 5 es cuántas copias blancas hay, el exponente de b; el coeficiente cuenta de cuántas maneras se elige cuál copia es la roja.' },
-          { id: 'uno', texto: '1 de cada 64, como el blanco', error: 'DIS', siFuera: 'Bien que se parezca al grano blanco, que sale de una sola manera. Pero con una copia roja hay varias maneras, una por cada copia que puede ser la roja.' },
+          { id: 'c', texto: `${filaT[5]} de cada ${total}`, correcta: true },
+          { id: 'equi', texto: '1 de cada 7', error: 'TAL-BN-EQUI', siFuera: 'Bien que haya siete casillas, de cero a seis vueltas a la derecha. Pero las casillas no reciben lo mismo: cada una recibe tantos caminos como dice su coeficiente.' },
+          { id: 'exp', texto: `5 de cada ${total}`, error: 'TAL-BN-EXPONENTES', siFuera: `Bien contar entre ${total}. Pero el 5 es cuántas veces fue a la derecha, el exponente de b; el coeficiente cuenta en qué fila pudo ir a la izquierda.` },
+          { id: 'uno', texto: `1 de cada ${total}, como la orilla`, error: 'DIS', siFuera: 'Bien que se parezca a la orilla, a la que llega un solo camino. Pero con una vuelta a la izquierda hay varios caminos, uno por cada fila donde puede darla.' },
         ],
-        porque: `Cinco blancas y una roja es el término ${filaT[5]}ab⁵: la copia roja puede ser cualquiera de las seis. Es el mismo ${filaT[1]} de cinco rojas y una blanca, porque elegir la roja deja dichas las blancas.`,
+        porque: `Cinco a la derecha y una a la izquierda es el término ${filaT[5]}ab⁵: la vuelta a la izquierda puede ir en cualquiera de las seis filas, y cada fila da un camino distinto.`,
       },
-      fuente: 'H. Nilsson-Ehle (1909), color del grano de trigo: siete tonos en 1:6:15:20:15:6:1 (Pierce, Genetics Essentials, cap. 17).',
+      fuente: 'F. Galton, Natural Inheritance (1889), pp. 63-70: la tabla de clavos; MathWorld, «Galton Board».',
     };
   })();
 
@@ -676,7 +698,7 @@
         alt: 'Triángulo de Pascal hasta la fila 5: 1, 5, 10, 10, 5, 1; el 10 suma el 4 y el 6 de arriba' }),
       voz: 'En el triángulo de Pascal, cada número suma los dos de encima.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_TRIGO,
     // Así se resuelve: el coeficiente de un término de (x + y)ⁿ, con la simetría para la cuenta corta. «Ahora tú» pide el
     // coeficiente en (a + b)ⁿ, la fila siguiente de Pascal, las cenefas y n desde dos coeficientes iguales.
@@ -1028,7 +1050,7 @@
         alt: 'Los siete términos de (x − 2)⁶ con su lugar y su k: x⁶, −12x⁵, 60x⁴, −160x³, 240x², −192x y 64' }),
       voz: 'Es el binomio de Newton: el lugar va uno adelante de las veces de b.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_CLORO,
     // Así se resuelve: el término de un lugar de (2x + q)ⁿ. «Ahora tú» pide el término de (x ± q)ⁿ o (px ± q)ⁿ, un
     // coeficiente con signo, el lugar de un término y n desde un término.
@@ -1381,7 +1403,7 @@
       dibujo: CE({ objeto: 'grupos', letras: ['x²', '1/x'], filas: [0, 1, 2, 3, 4, 5, 6].map(k => ({ patron: patrones(6, k)[0], rotulo: lasN(k), cuenta: 12 - 3 * k === 0 ? 'exponente 0' : `x${sup(12 - 3 * k)}` })) }),
       voz: 'Primero el exponente en función de k; después, igualar.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_PCR,
     // Así se resuelve: el término independiente de (c·xᵖ + 1/x^q)ⁿ, con número en a. «Ahora tú» pide el independiente de
     // (xᵖ + c/x^q)ⁿ, un coeficiente de xᵐ, si existe y dónde, y n desde el lugar.
@@ -1697,7 +1719,7 @@
       dibujo: CE(gruposN(4, { abajo: [['S = 1 + 4 + 6 + 4 + 1 = 16 = 2⁴', 'f', 700]] })),
       voz: 'Todas las cenefas de n losetas son 2ⁿ.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_BRAILLE,
     // Así se resuelve: la suma de coeficientes de un binomio con dos letras. «Ahora tú» pide cuántos términos, el central,
     // la suma de (px + q)ⁿ y cuántos términos desde la suma.
@@ -2041,7 +2063,7 @@
       condicion: 'x está entre −1 y 1, para que la suma se acerque al valor exacto. Con α natural, en k = α + 1 el factor (α − k + 1)/k vale 0 y corta el desarrollo.',
       voz: 'La misma cuenta del combinatorio, con α arriba.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_CABLE,
     // Así se resuelve: el coeficiente de x² en (1 + cx)^α. «Ahora tú» pide el de x² y el de x³ en (1 + x) elevado a α, cuántos
     // términos tiene y una aproximación con tres términos.
@@ -2367,7 +2389,7 @@
         abajo: [['4!/(2! 1! 1!) = 12;  4!/4! = 1', 'f', 700]] }),
       voz: 'n! ordena todo; cada color repetido se divide.',
     },
-    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
     mundo: MUNDO_PIN,
     // Así se resuelve: un coeficiente de (x + y + m)ⁿ, con el número elevado. «Ahora tú» pide el de (a + b + c)ⁿ, cuántos
     // términos, el de (x + my + z)ⁿ y la suma de coeficientes con signos.
