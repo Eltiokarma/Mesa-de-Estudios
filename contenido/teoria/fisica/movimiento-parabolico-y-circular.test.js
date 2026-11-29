@@ -193,7 +193,9 @@ test('la unidad pasa el validador común, y A1 trae todo lo del contrato', () =>
   }
   for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(A1[k], k);
   assert.ok(A1.juega.mision && A1.juega.leyenda && A1.juega.resumen);
-  assert.deepEqual(Teoria.momentosDe(A1), ['lee', 'juega', 'predice', 'mira', 'regla', 'resuelve', 'ahora-tu']);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente.
+  assert.deepEqual(Teoria.momentosDe(A1), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu']);
+  assert.ok(A1.mundo && A1.mundo.fuente, 'A1: mundo con fuente');
   // Las palabras que A1 estrena, cada una con su aproximación de todos los días y 3 ejemplos.
   const mias = Glosario.porIdea(def)[0];
   assert.deepEqual(mias.map(g => g.termino).sort(), ['alcance horizontal', 'tiempo de vuelo', 'tiro horizontal', 'trayectoria']);
@@ -463,7 +465,8 @@ test('A2 a A5: el contrato de cada idea, sus palabras y sus 15 ejemplos', () => 
     const i = I(k);
     for (const c of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[c], `${k}: ${c}`);
     assert.ok(i.juega.mision && i.juega.leyenda && i.juega.resumen && i.juega.pieza === 'fis-tiro', k);
-    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'resuelve', 'ahora-tu'], k);
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], k);
+    assert.ok(i.mundo && i.mundo.fuente, `${k}: mundo con fuente`);
     const mias = por[def.ideas.indexOf(i)];
     assert.deepEqual(mias.map(g => g.termino).sort(), PALABRAS[k].sort(), `${k}: palabras`);
     for (const g of mias) assert.ok(g.simple && g.ejemplos.length >= 3, g.termino);

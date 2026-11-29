@@ -318,6 +318,42 @@
   // piso, tarda un número entero de segundos y la pared queda a media altura o más lejos (la cota de la altura cabe).
   const PAREDES = [[45, 20, 40], [45, 15, 30], [80, 20, 40], [80, 20, 60], [80, 15, 45], [80, 25, 50], [80, 25, 75], [20, 10, 10], [20, 15, 15], [20, 20, 20]];
 
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí, de la apertura (la moneda en el bus) y de los ejemplos (el tren, la avioneta, el caño):
+  // el perito que reconstruye un choque (1), la piedra que rebota en el agua (2), el salto largo (3), los bloques del
+  // Ubinas (4) y el ojo de halcón del tenis (5). Las cuentas las hace el código; los datos medidos van con su fuente.
+  // 1. Caída de un vehículo (método de caídas: Noon, 1994; el aire no cambia la cuenta en un auto: Embry-Riddle, 2008).
+  // Números propios, ni los del juego (45 m, 10 m/s) ni los de Predice: el auto baja 5 m y cae a 18 m del borde.
+  const MUNDO_1 = (() => {
+    const h = 5, x = 18, t = Math.sqrt(2 * h / G), v = x / t;
+    const hA = 5, hB = 20, d = 20, tA = Math.sqrt(2 * hA / G), tB = Math.sqrt(2 * hB / G);
+    return {
+      hecho: 'La caída de un auto revela a qué rapidez iba',
+      parrafos: [
+        'Cuando un auto se sale de una carretera y cae a un desnivel, los peritos de tránsito pueden calcular a qué rapidez iba sin haberlo visto. ' +
+          'Les basta medir cuánto bajó y a qué distancia del borde tocó el suelo por primera vez, y en algo tan pesado como un auto el aire casi no cambia esa cuenta.',
+        [`Mientras vuela, el auto avanza parejo de lado y cae como si lo soltaran, así que lo que dura en el aire lo pone solo la altura. Si bajó ${h} m y tocó el suelo a ${x} m del borde:`,
+          { linea: [Mt, ' = √(2 · ', Mh, ' ÷ ', Mg, `) = √(2 · ${h} ÷ 10) = `, pt(`${f(t, 0)} s`)] },
+          { linea: [Mv0, ' = ', Mx, ' ÷ ', Mt, ' = ', px(`${x} m`), ' ÷ ', pt(`${f(t, 0)} s`), ' = ', pv(`${f(v, 0)} m/s`)] },
+          `Son unos ${f(v * 3.6, 0)} km/h, la rapidez con que el auto dejó la carretera, aunque nadie la haya medido.`],
+      ],
+      pregunta: {
+        texto: `Dos autos salieron de lado por dos bordes distintos, y los dos tocaron el suelo a ${d} m del borde. El primero bajó ${hA} m y el segundo, ${hB} m. ¿Cuál iba más rápido?`,
+        opciones: [
+          { id: 'c', texto: `El que bajó ${hA} m, y al doble de rapidez`, correcta: true },
+          { id: 'cuatro', texto: `El que bajó ${hA} m, y a cuatro veces la rapidez`, error: 'PR1',
+            siFuera: `Es cierto que el que bajó ${hA} m iba más rápido. Pero con cuatro veces la altura, el auto vuela ${f(tB, 0)} s en vez de ${f(tA, 0)} s, solo el doble, así que la rapidez también es el doble.` },
+          { id: 'igual', texto: `Iban igual de rápido, porque cayeron a ${d} m`, error: 'TP-PISO',
+            siFuera: `Es cierto que los dos avanzaron ${d} m de lado. Pero el que bajó ${hB} m estuvo ${f(tB, 0)} s en el aire y el otro solo ${f(tA, 0)} s, y avanzar lo mismo en menos tiempo pide más rapidez.` },
+          { id: 'alto', texto: `El que bajó ${hB} m, porque la caída lo aceleró`, error: 'TP-VY',
+            siFuera: `Es cierto que al caer más gana más rapidez hacia abajo. Pero el perito busca la rapidez de lado con que dejó la carretera, y esa no la cambia la caída: ${d} m en ${f(tB, 0)} s son ${f(d / tB, 0)} m/s.` },
+        ],
+        porque: `Desde ${hA} m, el auto vuela ${f(tA, 0)} s y avanza ${d} m de lado, así que iba a ${f(d / tA, 0)} m/s. Desde ${hB} m vuela ${f(tB, 0)} s, y avanzar los mismos ${d} m le pide solo ${f(d / tB, 0)} m/s.`,
+      },
+      fuente: 'Método de caídas: R. Noon, Engineering Analysis of Vehicular Accidents (CRC, 1994); efecto del aire: Embry-Riddle (2008).',
+    };
+  })();
+
   const tiroHorizontal = {
     id: 'un-reloj-dos-ejes',
     titulo: 'Tiro horizontal: dos movimientos',
@@ -398,6 +434,7 @@
       ecuacion: [Mx, ' = ', { llave: [Mv0, ' · ', Mt], nota: 'de lado: parejo', color: 'c-o' }, '   ·   ', Mh, ' = ', { llave: ['½ · ', Mg, ' · ', Mt2], nota: 'hacia abajo: caída libre', color: 'c-h' }],
       condicion: 'la piedra sale de lado, no hay resistencia del aire y g = 10 m/s²; h se mide hacia abajo desde donde sale. Si sale inclinada, ya lleva velocidad hacia arriba o hacia abajo y no cae como la soltada.',
     },
+    mundo: MUNDO_1,
     // Así se resuelve: dos preguntas que «Ahora tú» no hace (la altura de la azotea con el alcance, y la canica en cm).
     resuelve: {
       pieza: 'fis-tiro',
@@ -701,6 +738,67 @@
   // Rapideces de lado y ángulo (37° o 53°) cuyo instante sale con un decimal: t = v₀·tan θ ÷ 10.
   const ANGULOS = [[20, 37], [4, 37], [8, 37], [16, 37], [12, 37], [15, 53], [6, 53], [12, 53], [9, 53], [18, 53], [20, 53]];
 
+  // 2. La piedra que rebota en el agua (Clanet, Hersen y Bocquet, Nature, 2004; Bocquet, Am. J. Phys., 2003): el rebote
+  // pide un camino poco inclinado al llegar. Números propios: 10 m/s desde 1,25 m (de pie) y desde 0,45 m (agachado).
+  // No usa los 15, 20 ni 25 m/s de Predice.
+  const MUNDO_2 = (() => {
+    const vx = 10, hPie = 1.25, hAg = 0.45;
+    const vyPie = Math.sqrt(2 * G * hPie), vyAg = Math.sqrt(2 * G * hAg);
+    const grados = r => Math.atan(r) * 180 / Math.PI;
+    const aPie = grados(vyPie / vx), aAg = grados(vyAg / vx), aDoble = grados(vyPie / (2 * vx));
+    // Figura: los dos caminos a la misma escala en los dos ejes (60 px por metro), para que los ángulos se vean de verdad.
+    const S = 60, x0 = 40, agua = 130, n = v => v.toFixed(1);
+    const camino = (h) => {
+      const tt = Math.sqrt(2 * h / G), pts = [];
+      for (let i = 0; i <= 24; i++) { const t = tt * i / 24; pts.push(`${n(x0 + S * vx * t)},${n(agua - S * (h - G * t * t / 2))}`); }
+      return { d: 'M' + pts.join('L'), xf: x0 + S * vx * tt };
+    };
+    const pie = camino(hPie), ag = camino(hAg);
+    const flecha = (xf, vy) => {
+      const L = 46, nv = Math.hypot(vx, vy), ux = vx / nv, uy = vy / nv;
+      const a = Math.atan2(uy, ux), p = 11, s = 0.45, bx = xf + ux * (L - 8), by = agua + uy * (L - 8);
+      const ex = xf + ux * L, ey = agua + uy * L;
+      return `<line x1="${n(xf)}" y1="${agua}" x2="${n(bx)}" y2="${n(by)}" style="stroke:var(--c-o)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M${n(ex)} ${n(ey)}L${n(ex - p * Math.cos(a - s))} ${n(ey - p * Math.sin(a - s))}L${n(ex - p * Math.cos(a + s))} ${n(ey - p * Math.sin(a + s))}Z" style="fill:var(--c-o)"/>`;
+    };
+    const svg = `<svg viewBox="0 0 420 200" width="420" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="0" y="${agua}" width="420" height="70" style="fill:var(--line)"/>
+      <line x1="0" y1="${agua}" x2="420" y2="${agua}" stroke="currentColor" stroke-width="2.5"/>
+      <path d="${pie.d}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="${ag.d}" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="${x0}" cy="${n(agua - S * hPie)}" r="6" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="${x0}" cy="${n(agua - S * hAg)}" r="6" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M${x0 - 22} ${agua}V${n(agua - S * hPie)}M${x0 - 28} ${n(agua - S * hPie)}h12" fill="none" style="stroke:var(--c-f)" stroke-width="2.5"/>
+      <text x="${x0 - 4}" y="${n(agua - S * hPie - 14)}" font-size="16" font-weight="800" style="fill:var(--c-f)">de pie, ${f(hPie, 2)} m</text>
+      <text x="${x0 + 14}" y="${n(agua - S * hAg - 10)}" font-size="16" font-weight="800" style="fill:var(--c-f)">agachado, ${f(hAg, 2)} m</text>
+      ${flecha(ag.xf, vyAg)}${flecha(pie.xf, vyPie)}
+      <text x="${n(ag.xf - 6)}" y="${agua + 46}" text-anchor="end" font-size="17" font-weight="800" fill="currentColor">${f(aAg, 0)}°</text>
+      <text x="${n(pie.xf + 40)}" y="${agua + 52}" font-size="17" font-weight="800" fill="currentColor">${f(aPie, 0)}°</text>
+    </svg>`;
+    return {
+      hecho: 'Para que una piedra rebote, debe llegar poco inclinada',
+      parrafos: [
+        'Para hacer rebotar una piedra plana sobre el lago, importa mucho cómo llega al agua. En los experimentos de Clanet, Hersen y Bocquet, publicados en la revista Nature en 2004, un disco que llegaba a 3,5 m/s rebotaba con un camino inclinado unos 20° respecto del agua, y Bocquet explica que los buenos rebotes piden un camino poco inclinado.',
+        [`La velocidad con que llega la piedra es tangente a su camino, y su inclinación compara lo que baja con lo que avanza. Lanzada de lado a ${vx} m/s desde ${f(hPie, 2)} m, la piedra llega con ${f(vyPie, 0)} m/s hacia abajo:`,
+          { linea: ['tan θ = ', Mvy, ' ÷ ', Mvx, ' = ', pv(f(vyPie, 0)), ' ÷ ', pv(vx), ` = ${f(vyPie / vx, 1)}   →   θ ≈ ${f(aPie, 0)}°`] },
+          ], [`Agachado, desde ${f(hAg, 2)} m, la piedra llega con ${f(vyAg, 0)} m/s hacia abajo y unos ${f(aAg, 0)}°: con la misma rapidez de lado, el camino llega más plano y la piedra rebota mejor.`],
+      ],
+      figura: { svg, alt: `Dos caminos de una piedra lanzada de lado a la misma rapidez hacia el agua: desde ${f(hPie, 2)} m, de pie, llega inclinada unos ${f(aPie, 0)}°; desde ${f(hAg, 2)} m, agachado, llega más plana, con unos ${f(aAg, 0)}°. Una flecha naranja marca la velocidad al llegar.` },
+      pregunta: {
+        texto: `Desde los mismos ${f(hPie, 2)} m, otra persona lanza la piedra de lado al doble de rapidez. ¿Cómo llega la piedra al agua?`,
+        opciones: [
+          { id: 'c', texto: 'Menos inclinada: baja igual y avanza el doble', correcta: true },
+          { id: 'igual', texto: 'Igual de inclinada: cae desde la misma altura', error: 'TP-SOLO-VY',
+            siFuera: 'Es cierto que, desde la misma altura, llega con la misma velocidad hacia abajo. Pero la inclinación compara esa velocidad con la de lado, y con el doble de velocidad de lado el camino llega más plano.' },
+          { id: 'mas', texto: 'Más inclinada: llega más rápido y golpea más fuerte', error: 'TP-V-CONSTANTE',
+            siFuera: 'Es cierto que llega con más rapidez. Pero lo que creció es la velocidad de lado, que no inclina el camino hacia abajo: avanza más por cada metro que baja, así que el camino llega más plano.' },
+        ],
+        porque: `Desde la misma altura, la piedra llega con los mismos ${f(vyPie, 0)} m/s hacia abajo, pero con el doble de velocidad de lado. La tangente del ángulo queda en la mitad, y el camino llega a unos ${f(aDoble, 0)}°.`,
+      },
+      fuente: 'Clanet, Hersen y Bocquet, «Secrets of successful stone-skipping», Nature 427 (2004); L. Bocquet, Am. J. Phys. 71 (2003).',
+    };
+  })();
+
   const velocidadVuelo = {
     id: 'velocidad-en-vuelo',
     titulo: 'La velocidad en cada instante',
@@ -781,6 +879,7 @@
       ecuacion: [Mvx, ' = ', Mv0, '   ·   ', Mvy, ' = ', Mg, ' · ', Mt, '   ·   ', Mv, ' = ', raiz([cuadrado(Mvx), ' + ', cuadrado(Mvy)])],
       condicion: 'el tiro es horizontal, no hay resistencia del aire y la velocidad vertical se mide hacia abajo; tan θ es la velocidad hacia abajo entre la de lado. Con aire, la velocidad de lado se iría frenando.',
     },
+    mundo: MUNDO_2,
     // Así se resuelve: el ángulo con que llega (con la altura) y el instante de los 45°; «Ahora tú» pregunta otras cosas.
     resuelve: {
       pieza: 'fis-tiro',
@@ -1091,6 +1190,36 @@
   const INSTANTES = [[25, 53, 3], [25, 37, 1], [15, 53, 2], [20, 53, 1], [10, 37, 1], [20, 30, 1.5], [25, 53, 1], [20, 37, 0.5], [15, 37, 1.5]];
   const figPatada = (v0, a, extra) => { const c = comp(v0, a); return tiroH(Object.assign({ plataforma: 'piso', objeto: 'pelota', ancho: Math.max(c.vx * 2 * c.vy / G * 1.1, 12), vx: c.vx, vy: c.vy, t: 0, flecha: { texto: ms(v0) }, angulo: { texto: `${a}°` } }, extra)); };
 
+  // 3. El salto largo de Jarrion Lawson, plata en el Mundial de Londres 2017 con 8,44 m (informe biomecánico de la IAAF,
+  // 2017: 9,56 m/s de lado y 3,51 m/s hacia arriba al despegar). No usa los 25 m/s, 53° ni 15 m/s de Predice.
+  const MUNDO_3 = (() => {
+    const vx = 9.56, vy = 3.51, tv = 2 * vy / G;
+    return {
+      hecho: 'En el salto largo, la subida decide cuánto vuelas',
+      parrafos: [
+        'En el Mundial de Atletismo de Londres 2017, el estadounidense Jarrion Lawson ganó la medalla de plata en salto largo con 8,44 m. ' +
+          `Al despegar de la tabla iba a ${f(vx, 2)} m/s de lado, la mayor entre los saltadores que midió el informe, y solo a ${f(vy, 2)} m/s hacia arriba, la menor de ese grupo.`,
+        [`Lo que dura el vuelo lo decide la componente que sube: la gravedad le quita esos ${f(vy, 2)} m/s en la subida y se los devuelve en la bajada. Si cayera a la misma altura de la que despegó:`,
+          { linea: [Mtv, ' = 2 · ', Mv0y, ' ÷ ', Mg, ' = 2 · ', pv(f(vy, 2)), ' ÷ ', pa('10'), ' ≈ ', pt(`${f(tv, 1)} s`)] },
+          ], ['En el salto de verdad vuela algo más, porque cae con el cuerpo más bajo que al despegar. Por eso el saltador busca ganar velocidad hacia arriba en la tabla sin perder la de lado: correr más rápido no lo deja más tiempo en el aire.'],
+      ],
+      pregunta: {
+        texto: 'Otro saltador despega con la misma velocidad hacia arriba que Lawson, pero más rápido de lado. ¿Qué cambia en su vuelo?',
+        opciones: [
+          { id: 'c', texto: 'Vuela el mismo tiempo y llega más lejos', correcta: true },
+          { id: 'mas', texto: 'Vuela más tiempo, porque va más rápido', error: 'P2',
+            siFuera: 'Es cierto que va más rápido. Pero esa rapidez es de lado, y lo que dura el vuelo lo decide la velocidad hacia arriba, que es la misma; su tiempo en el aire no cambia.' },
+          { id: 'igual', texto: 'Vuela el mismo tiempo y llega igual de lejos', error: 'TP-ALCANCE-TIEMPO',
+            siFuera: 'Es cierto que vuela el mismo tiempo. Pero en ese tiempo avanza de lado más rápido, y lo que avanza es la velocidad de lado por el tiempo de vuelo: llega más lejos.' },
+          { id: 'menos', texto: 'Vuela menos tiempo, porque cruza más rápido', error: 'P2',
+            siFuera: 'Es cierto que cruza el foso más rápido. Pero el tiempo no se acorta por eso: la gravedad tarda lo mismo en frenar y devolver la misma velocidad hacia arriba.' },
+        ],
+        porque: 'La velocidad hacia arriba es la misma, así que la gravedad tarda lo mismo en frenarla y devolverla: vuela el mismo tiempo. Con más velocidad de lado, en ese tiempo avanza más.',
+      },
+      fuente: 'Biomechanical report for the IAAF World Championships London 2017, long jump men (IAAF y Leeds Beckett University, 2017).',
+    };
+  })();
+
   const oblicuo = {
     id: 'tiro-oblicuo',
     titulo: 'Lanzar con ángulo',
@@ -1169,6 +1298,7 @@
       // Desde A3 el eje vertical apunta hacia arriba (decisión 13) y la regla traduce el «±» de la academia (propuesta §1).
       condicion: 'no hay resistencia del aire y se toma el eje vertical hacia arriba, así que al subir la velocidad es positiva y al bajar, negativa; la academia usa ± ½ · g · t², y aquí el signo lo da el eje.',
     },
+    mundo: MUNDO_3,
     // Así se resuelve: desde una azotea (dos raíces) y la rapidez en un instante; «Ahora tú» pregunta otras cosas.
     resuelve: {
       pieza: 'fis-tiro',
@@ -1444,6 +1574,53 @@
   const VECES = [[3, 'el triple de esa rapidez'], [1.5, '1,5 veces esa rapidez'], [0.5, 'la mitad de esa rapidez']];
   const figTiro4 = (v0, a, extra) => { const m = medidas(v0, a); return tiroH(Object.assign({ plataforma: 'piso', objeto: 'pelota', ancho: Math.max(m.R * 1.1, 12), vx: m.vx, vy: m.vy, t: 0, flecha: { texto: ms(v0) }, angulo: { texto: `${a}°` } }, extra)); };
 
+  // 4. Los bloques del volcán Ubinas, Moquegua (IGP, reporte del 19 de abril de 2014: fragmentos hasta 2500 m del cráter;
+  // Querapi, a 4 km al sur, evacuado el 17 de abril). La pregunta usa 35° y 55°, no los 30° y 60° de la misión ni el doble
+  // de rapidez de Predice. La figura muestra tres salidas con la misma rapidez (20°, 45° y 75°), sin aire y a un mismo nivel.
+  const MUNDO_4 = (() => {
+    const a1 = 35, a2 = 55;
+    const S = 300, ox = 40, piso = 190, n = v => v.toFixed(1);
+    const arco = (a, ancho, guion) => {
+      const r = rad(a), R = Math.sin(2 * r), pts = [];
+      for (let i = 0; i <= 30; i++) { const u = i / 30, x = R * u, y = Math.tan(r) * x - x * x / (2 * Math.cos(r) ** 2); pts.push(`${n(ox + S * x)},${n(piso - S * y)}`); }
+      return { d: `<path d="M${pts.join('L')}" fill="none" stroke="currentColor" stroke-width="${ancho}" ${guion ? 'stroke-dasharray="7 6"' : ''}/>`, xf: ox + S * R };
+    };
+    const A = arco(20, 2.5, true), B = arco(45, 4, false), C = arco(75, 2.5, true);
+    const svg = `<svg viewBox="0 0 420 250" width="420" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M${ox - 34} ${piso}L${ox - 8} ${piso - 18}H${ox + 8}L${ox + 34} ${piso}Z" style="fill:var(--line)" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="0" y1="${piso}" x2="420" y2="${piso}" stroke="currentColor" stroke-width="2.5"/>
+      ${A.d}${B.d}${C.d}
+      <text x="${n(ox + C.xf / 2 - ox / 2 + 14)}" y="${n(piso - S * Math.sin(rad(75)) ** 2 / 2 + 4)}" font-size="17" font-weight="800" fill="currentColor">75°</text>
+      <text x="${n(A.xf)}" y="${piso + 24}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">20°</text>
+      <text x="${n(B.xf)}" y="${piso + 24}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">45°</text>
+      <path d="M${ox} ${piso + 36}H${n(B.xf)}M${ox} ${piso + 30}v12M${n(B.xf)} ${piso + 30}v12" fill="none" style="stroke:var(--c-f)" stroke-width="2.5"/>
+      <text x="${n((ox + B.xf) / 2)}" y="${piso + 56}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-f)">el que llega más lejos</text>
+    </svg>`;
+    return {
+      hecho: 'El Ubinas lanzó bloques a 2,5 km de su cráter',
+      parrafos: [
+        'El 19 de abril de 2014, una explosión del volcán Ubinas, en Moquegua, lanzó fragmentos incandescentes que cayeron hasta 2500 m del cráter, según el Instituto Geofísico del Perú. ' +
+          'Dos días antes, las autoridades habían evacuado Querapi, el pueblo más cercano, que está a unos 4 km al sur del cráter.',
+        ['Cada bloque sale con su propio ángulo, y la componente que sube decide cuánto sube y cuánto vuela; el alcance es la componente de lado por ese tiempo de vuelo:',
+          { linea: [MR, ' = ', Mv0x, ' · ', Mtv] },
+          ], ['Por eso los bloques que salen casi verticales suben más que ninguno, pero caen cerca del cráter. Sin aire y sobre un piso parejo, los que llegarían más lejos saldrían a 45°; el aire y las laderas corren un poco ese ángulo.'],
+      ],
+      figura: { svg, alt: 'Tres bloques salen del cráter con la misma rapidez y distinto ángulo. El de 75° sube más alto pero cae cerca; el de 20° va bajo y cae a media distancia; el de 45° llega más lejos.' },
+      pregunta: {
+        texto: `En otra explosión, dos bloques salen con la misma rapidez, uno a ${a1}° y otro a ${a2}°. Sin aire y sobre un piso parejo, ¿cuál cae más lejos?`,
+        opciones: [
+          { id: 'c', texto: 'Caen a la misma distancia del cráter', correcta: true },
+          { id: 'alto', texto: `El de ${a2}°, porque sube más alto`, error: 'TP-ALTO-LEJOS',
+            siFuera: `Es cierto que el de ${a2}° sube más y vuela más tiempo. Pero su componente de lado es menor, y lo que gana en tiempo lo pierde en avance.` },
+          { id: 'lado', texto: `El de ${a1}°, porque sale más de lado`, error: 'TP-LADO-LEJOS',
+            siFuera: `Es cierto que el de ${a1}° avanza más rápido de lado. Pero su componente que sube es menor y vuela menos tiempo, y el alcance es la componente de lado por ese tiempo.` },
+        ],
+        porque: `Los dos ángulos suman 90°: uno queda 10° por encima de 45° y el otro, 10° por debajo. El de ${a2}° vuela más tiempo pero avanza más lento, el de ${a1}° al revés, y los dos alcances salen iguales.`,
+      },
+      fuente: 'Instituto Geofísico del Perú, reporte del volcán Ubinas de abril de 2014 (fragmentos hasta 2500 m; evacuación de Querapi).',
+    };
+  })();
+
   const alcance = {
     id: 'altura-y-alcance',
     titulo: 'Altura máxima y alcance',
@@ -1517,6 +1694,7 @@
       ecuacion: [MH, ' = ', { frac: [cuadrado(Mv0y), ['2', Mg]] }, '   ·   ', MR, ' = ', Mv0x, ' · ', { llave: [Mtv], nota: 'tiempo de vuelo', color: 'c-i' }, '   ·   ', MR, ' = ', { frac: [[cuadrado(Mv0), ' · sen 2θ'], Mg] }],
       condicion: 'sale del piso y cae al mismo nivel, no hay resistencia del aire y se toma el eje vertical hacia arriba. Si cae más abajo, como desde una azotea, vuela más tiempo y estas fórmulas ya no sirven.',
     },
+    mundo: MUNDO_4,
     // Así se resuelve: la rapidez con el alcance a 37° (y su complementario) y el alcance a otra rapidez.
     resuelve: {
       pieza: 'fis-tiro',
@@ -1794,6 +1972,36 @@
   const PARTICULAS = [[2, 2, 2], [3, 6, 2], [1, 4, 3], [4, 4, 4], [3, 6, 4], [2, 4, 3], [6, 12, 4], [1, 7, 5], [3, 6, 6], [2, 8, 6]];
   const TRAYECTORIAS = [[10, 20], [5, 10], [10, 30], [20, 20], [15, 30], [5, 20]];
 
+  // 5. El ojo de halcón (Hawk-Eye) del tenis: diez cámaras a unas 340 fotos por segundo y un error que la ITF limita a
+  // 5 mm. Entre dos fotos, un saque a 160 km/h avanza unos 13 cm (cuenta del código). No usa la distancia de Predice.
+  const MUNDO_5 = (() => {
+    const fps = 340, kmh = 160, entre = kmh / 3.6 / fps * 100;
+    return {
+      hecho: 'El ojo de halcón calcula un bote que nadie fotografió',
+      parrafos: [
+        `En los grandes torneos de tenis, el sistema Hawk-Eye, llamado ojo de halcón, sigue la pelota con diez cámaras que toman unas ${fps} fotos por segundo. ` +
+          `Un saque a ${kmh} km/h avanza unos ${f(entre, 0)} cm entre una foto y la siguiente, así que puede no haber ninguna foto justo en el instante del bote.`,
+        ['Con las fotos, la computadora halla la posición de la pelota en cada eje y ajusta una ecuación para cada coordenada, todas con el mismo reloj. Después busca el instante en que la altura vale cero:',
+          { linea: [My, '(', Mt, ') = 0'] },
+          ], ['Con ese mismo instante, las ecuaciones de los otros ejes dicen en qué punto tocó el piso. La Federación Internacional de Tenis acepta estos sistemas si su error promedio es menor de 5 mm.'],
+      ],
+      pregunta: {
+        texto: 'Una foto capta la pelota justo antes del bote y la siguiente, justo después. ¿Cómo sabe el ojo de halcón dónde botó?',
+        opciones: [
+          { id: 'c', texto: 'Halla cuándo la altura vale cero y calcula ahí dónde estaba', correcta: true },
+          { id: 'medio', texto: 'Toma el punto medio entre las dos fotos', error: 'C-LINEAL',
+            siFuera: 'Es cierto que el bote ocurrió entre las dos fotos. Pero el punto medio solo serviría si la pelota se moviera en línea recta y pareja, y antes del bote cae cada vez más rápido y después sube.' },
+          { id: 'baja', texto: 'Usa la foto en que la pelota está más baja', error: 'TP-FOTO',
+            siFuera: 'Es cierto que esa foto está cerca del bote. Pero en ella la pelota todavía está en el aire y le faltan unos centímetros por avanzar, mucho más que los 5 mm de error permitidos.' },
+          { id: 'nopuede', texto: 'No puede: necesita una foto en el instante del bote', error: 'TP-SOLO-VER',
+            siFuera: 'Es cierto que ninguna foto muestra el bote. Pero las ecuaciones dicen dónde está la pelota en cualquier instante, también entre dos fotos, porque cada coordenada sigue su propia regla con el mismo reloj.' },
+        ],
+        porque: 'Cada coordenada tiene su ecuación con el mismo reloj. La de la altura dice en qué instante la pelota toca el piso, y las de los otros ejes, con ese instante, dicen en qué punto lo tocó.',
+      },
+      fuente: 'Hawk-Eye: diez cámaras a 340 fotos por segundo (Hawk-Eye Innovations, CNBC 2023); límite de 5 mm de la ITF.',
+    };
+  })();
+
   const ecuaciones = {
     id: 'ecuaciones-en-el-plano',
     titulo: 'Ecuaciones del movimiento en el plano',
@@ -1869,6 +2077,7 @@
       // que es al origen. Y el cambio de y (al norte, en el dron; la altura, en un tiro) se dice aquí.
       condicion: 'la aceleración es constante en cada eje (en el dron, cero), con d como distancia al origen; en un tiro visto de costado, y es la altura y su aceleración es −g. Si la aceleración cambia, estas ecuaciones no sirven.',
     },
+    mundo: MUNDO_5,
     // Así se resuelve: la ecuación de la trayectoria y leer la salida de las dos ecuaciones; «Ahora tú» pregunta otras cosas.
     resuelve: {
       pieza: 'fis-tiro',
