@@ -95,6 +95,8 @@
   const letra = L => ({ negrita: [L] });
   // Entre dos relaciones de una misma ecuación.
   const SEP = '   ·   ';
+  // En el mundo de la idea 4: el volumen de todo el oro extraído (219 891 t entre 19,3 t/m³), redondeado a centenas.
+  const ORO_M3 = Math.round(219891 / 19.3 / 100) * 100;
   // Una potencia con el exponente en turquesa (ideas 1 y 2): { sup: ['2', ⁴] }. Con exponente 1, el primo solo.
   const px = (p, e) => (e === 1 ? String(p) : [String(p), ex(sup(e))]);
   // La factorización como ecuación: 2³ × 3 × 5², con los exponentes en turquesa.
@@ -486,6 +488,35 @@
       voz: 'Un solo exponente impar basta para que no sea cuadrado.',
       dibujo: { pieza: TA, datos: tablaFact(F600, { par: true, por: true }), estado: { fila: [0, 1] } },
     },
+    // En el mundo: las cajas del sudoku. El lado del tablero tiene que ser un cuadrado perfecto para que las cajas sean
+    // cuadradas: 9 = 3² y 16 = 2⁴ dan cajas de 3 × 3 y 4 × 4; 12 = 2² × 3 obliga a cajas de 3 × 4 (Dodeka de The Times).
+    // No escribe el 6 de la Predice como respuesta: el sudoku pequeño se nombra por sus cajas de 2 × 3.
+    mundo: {
+      hecho: 'El sudoku de 12 por lado usa cajas rectangulares',
+      parrafos: [
+        ['En el sudoku clásico, cada fila, cada columna y cada caja de 3 × 3 llevan las cifras del 1 al 9 sin repetir ninguna. ',
+          'La caja puede ser cuadrada porque el lado del tablero es un cuadrado perfecto, y lo mismo pasa en el sudoku de 16 por lado, que usa cajas de 4 × 4:',
+          { linea: [nu(9), ' = ', px(3, 2)] },
+          { linea: [nu(16), ' = ', px(2, 4)] }],
+        ['El sudoku de 12 por lado que publica The Times reparte su tablero en 12 cajas de 3 × 4, porque ninguna caja cuadrada sirve:',
+          { linea: [nu(12), ' = ', px(2, 2), ' × 3'] },
+          'El 3 tiene exponente 1, que es impar, así que 12 no es un cuadrado perfecto y la caja tiene que ser un rectángulo, como en los sudokus para niños de cajas de 2 × 3.'],
+      ],
+      pregunta: {
+        texto: 'Un fabricante quiere un sudoku con cajas cuadradas. ¿Cuál de estos lados de tablero se lo permite?',
+        opciones: [
+          { id: 'c', texto: '36, que es 2² × 3²', correcta: true },
+          { id: 'uno', texto: '18, que es 2 × 3²', error: 'AT-UN-PRIMO',
+            siFuera: 'Es cierto que el 3² tiene exponente par. Pero el 2 tiene exponente 1, que es impar, así que 18 no es un cuadrado perfecto.' },
+          { id: 'par', texto: '8, que es un número par', error: 'AT-NUMERO-PAR',
+            siFuera: 'Es cierto que 8 es par, pero lo que se mira es el exponente: 8 = 2³, con exponente 3, que es impar.' },
+          { id: 'cubo', texto: '27, que es 3³', error: 'AT-CUBO',
+            siFuera: 'Es cierto que 27 es un cubo perfecto, con exponente múltiplo de 3. Pero para un cuadrado el exponente tiene que ser par, y 3 no lo es.' },
+        ],
+        porque: 'En 36 = 2² × 3² los dos exponentes son pares, así que 36 es el cuadrado de 2 × 3 y el tablero admite cajas cuadradas de 6 × 6.',
+      },
+      fuente: 'Variantes del sudoku: 6 × 6 con cajas de 2 × 3, Dodeka Sudoku de The Times (12 × 12, cajas de 3 × 4) y 16 × 16 (Wikipedia, «Sudoku»).',
+    },
     // Así se resuelve: el menor multiplicador para un cubo (con el 5). «Ahora tú» pide cuál es cuadrado, el multiplicador
     // para cuadrado y para cubo (con el 7), el menor divisor para cubo y cuántos divisores son cuadrados.
     resuelve: { pieza: TA, generar: resuelveCubo },
@@ -824,6 +855,31 @@
       voz: 'El criterio descarta; para confirmar hay que comprobar.',
       dibujo: { pieza: TA, datos: tablaCifras(), estado: {} },
     },
+    // En el mundo: la prueba de las cifras finales en las computadoras. GMP mira los últimos 8 bits: solo 44 de 256
+    // terminaciones pueden cerrar un cuadrado, y descarta así 212 / 256 ≈ 82,8 % de los que no lo son (manual de GMP).
+    mundo: {
+      hecho: 'Las computadoras descartan cuadrados mirando cómo termina el número',
+      parrafos: [
+        ['Para saber si un número de cientos de cifras es un cuadrado perfecto, sacar su raíz le cuesta tiempo incluso a una computadora. ',
+          'Por eso GMP, la biblioteca con la que muchos programas calculan con números enormes, mira primero cómo termina el número.'],
+        ['La computadora guarda los números en base 2, y GMP mira sus últimas ocho cifras binarias, que tienen 256 terminaciones posibles. ',
+          'Solo 44 de ellas pueden cerrar un cuadrado, así que las otras 212 descartan el número sin sacar ninguna raíz:',
+          { linea: ['212 ÷ 256 ≈ ' + f(212 / 256 * 100, 0) + ' %'] },
+          'Así descarta casi todos los que no son cuadrados, y solo saca la raíz de los que pasan.'],
+      ],
+      pregunta: {
+        texto: 'Un número enorme pasa la prueba de las últimas cifras de GMP. ¿Qué se puede concluir?',
+        opciones: [
+          { id: 'c', texto: 'Puede ser cuadrado; hay que sacar su raíz para saberlo', correcta: true },
+          { id: 'si', texto: 'Es un cuadrado perfecto, porque termina como uno', error: 'H-TERM',
+            siFuera: 'Es cierto que termina como termina un cuadrado. Pero eso solo es necesario: 41 termina en 1, como 81, y no es un cuadrado.' },
+          { id: 'casi', texto: 'Es cuadrado, porque la prueba ya descartó a casi todos', error: 'AT-PORCENTAJE',
+            siFuera: 'Es cierto que la prueba descarta a la mayoría de los que no son cuadrados. Pero algunos la pasan igual, y por eso GMP todavía saca la raíz.' },
+        ],
+        porque: 'La cifra final solo descarta: terminar bien es necesario, pero no suficiente. Para confirmar que es un cuadrado, hay que sacar la raíz y comprobarla.',
+      },
+      fuente: 'Manual de GMP, «Perfect Square Algorithm»: residuos módulo 256, 44 posibles, 82,8 % de los que no son cuadrados descartados.',
+    },
     // Así se resuelve: de tres números, cuáles se descartan. «Ahora tú» pide cuál no puede ser, la cifra final de un
     // cuadrado, la cifra tapada (examen) y uno que pasa el criterio sin ser cuadrado.
     resuelve: { generar: resuelveDescartar },
@@ -1153,6 +1209,30 @@
       condicion: 'N es un entero positivo. Si N es cuadrado perfecto, r = 0 y la raíz es exacta; rₑ y r + rₑ = 2k + 1 solo se usan cuando no lo es.',
       voz: 'Sobra todo lo que no completa el borde.',
       dibujo: { pieza: CU, datos: { bandejas: [{ k: 6, sobran: 5, siguiente: true, pie: [['k = '], ['6', 'f', 700], ['; r = '], ['5', 'h', 700], ['; rₑ = 8']] }], alto: 240 }, estado: {} },
+    },
+    // En el mundo: el mosaico de las cámaras de seguridad. Los grabadores ofrecen mosaicos de 4, 9, 16, 25 y 36
+    // recuadros (guía de Hikvision); con 10 cámaras se usa el de 4 × 4 y quedan rₑ = 6 recuadros negros.
+    mundo: {
+      hecho: 'El monitor de las cámaras de seguridad deja recuadros negros',
+      parrafos: [
+        ['En muchas tiendas y edificios, un grabador muestra todas las cámaras de seguridad a la vez en un monitor partido en recuadros iguales. ',
+          'Los grabadores de Hikvision ofrecen, según el modelo, mosaicos de 4, 9, 16, 25 y 36 recuadros, que son cuadrados de 2 a 6 por lado.'],
+        ['Con 10 cámaras, el mosaico de 3 × 3 deja una afuera, así que el grabador usa el de 4 × 4 y quedan 6 recuadros negros:',
+          { linea: [[ra(3), '²'], ' ≤ ', nu(10), ' < ', [ra(4), '²'], SEP, re('r'), ' = ', nu(10), ' − 9 = ', re(1), SEP, 'rₑ = 16 − ', nu(10), ' = 6'] },
+          'La cámara que sobra y los 6 recuadros que faltan suman los 7 recuadros del borde que el mosaico de 4 × 4 agrega al de 3 × 3.'],
+      ],
+      pregunta: {
+        texto: 'Un mercado tiene 20 cámaras y usa el menor mosaico cuadrado donde caben todas. ¿Cuántos recuadros quedan negros?',
+        opciones: [
+          { id: 'c', texto: '5', correcta: true },
+          { id: 'sobran', texto: '4', error: 'AT-SOBRA-POR-FALTA',
+            siFuera: 'Es cierto que 20 − 16 = 4 cámaras no caben en el mosaico de 4 × 4. Pero esas son las que sobran; los recuadros negros son los que faltan en el de 5 × 5.' },
+          { id: 'borde', texto: '9', error: 'AT-BORDE',
+            siFuera: 'Es cierto que el borde que agrega el mosaico de 5 × 5 tiene 9 recuadros. Pero 4 de ellos se llenan con las cámaras que sobraron.' },
+        ],
+        porque: 'Como 4² ≤ 20 < 5², en el de 4 × 4 sobran 4 cámaras y se usa el de 5 × 5, donde faltan 25 − 20 = 5: sobran y faltan suman 2 × 4 + 1 = 9.',
+      },
+      fuente: 'Hikvision, «How to change Live View on local monitor»: divisiones de 1, 4, 6, 8, 9, 16, 25, 32, 36 y 64 ventanas según el modelo.',
     },
     // Así se resuelve: raíz y los dos residuos de un N, comprobando por los dos caminos. «Ahora tú» pide raíz y residuo, lo
     // que falta, el número desde k y r, el mayor N con raíz k y el número desde sus dos residuos (examen).
@@ -1496,6 +1576,31 @@
       voz: 'Un cubo crece por tres caras a la vez.',
       dibujo: cuboDe(728, true, { sinR: true }),
     },
+    // En el mundo: todo el oro extraído en la historia (Consejo Mundial del Oro, fines de 2025: 219 891 t). Con unas
+    // 19,3 t por m³ ocupa unos 11 400 m³: llena un cubo de 22 m y no alcanza para uno de 23 m. Las cuentas, en código.
+    mundo: {
+      hecho: 'Todo el oro de la historia cabe en un cubo',
+      parrafos: [
+        ['Según el Consejo Mundial del Oro, a fines de 2025 la humanidad había extraído en toda su historia unas 219 891 toneladas de oro. ',
+          'Cada metro cúbico de oro pesa unas 19,3 toneladas, así que todo ese oro ocupa unos ' + f(ORO_M3, 0) + ' metros cúbicos:',
+          { linea: ['219 891 ÷ 19,3 ≈ ', nu(ORO_M3)] }],
+        ['Fundido en un solo bloque, ese oro llenaría un cubo de 22 m de arista, como un edificio de unos siete pisos, y todavía sobraría algo:',
+          { linea: [[ra(22), '³'], ' = ', nu(22 ** 3), ' ≤ ', nu(ORO_M3), ' < ', nu(23 ** 3), ' = ', [ra(23), '³']] },
+          'Como el volumen crece con el cubo de la arista, una cantidad que parece enorme se junta en un bloque de lado corto.'],
+      ],
+      pregunta: {
+        texto: 'Si el oro extraído llegara a 13 000 m³, ¿de cuántos metros sería la arista del mayor cubo macizo que se puede armar, en metros enteros?',
+        opciones: [
+          { id: 'c', texto: '23 m', correcta: true },
+          { id: 'pasa', texto: '24 m', error: 'AT-REDONDEA',
+            siFuera: 'Es cierto que 13 000 queda un poco más cerca de 24³ que de 23³. Pero 24³ = 13 824 ya pasa de 13 000, y no alcanza el oro para ese cubo.' },
+          { id: 'cuadrado', texto: '114 m', error: 'AT-RAIZ-CUADRADA',
+            siFuera: 'Es cierto que 114² = 12 996 queda justo debajo de 13 000. Pero eso es un cuadrado, y el bloque tiene alto, largo y ancho: va la raíz cúbica.' },
+        ],
+        porque: '23³ = 12 167 ≤ 13 000 < 13 824 = 24³, así que la raíz cúbica entera es 23 y sobran 13 000 − 12 167 = 833 m³ de oro.',
+      },
+      fuente: 'Consejo Mundial del Oro (gold.org), existencias sobre la superficie a fines de 2025: 219 891 t; densidad del oro, 19,3 g/cm³.',
+    },
     // Así se resuelve: raíz cúbica entera y residuo de cuatro cifras. «Ahora tú» pide raíz y residuo, los cubitos para el
     // siguiente, el número desde k y r, el mayor con raíz k y la raíz de un cubo por su cifra final (examen).
     resuelve: { generar: resuelveCubica },
@@ -1820,6 +1925,32 @@
       ecuacion: [{ llave: ['última − primera + 1'], nota: 'cuántos cuadrados hay' }, SEP, '31 − 10 + 1 = 22'],
       condicion: 'se cuentan los dos extremos. Los números que son cuadrado y cubo a la vez son sextas potencias: al contar «cuadrados o cubos», se restan una vez.',
       voz: 'Cada cuadrado, una base.',
+    },
+    // En el mundo: la paradoja de Galileo (Dos nuevas ciencias, 1638): hay un cuadrado por cada entero y, aun así, los
+    // cuadrados se vuelven raros. Las cuentas (10 hasta 100, 100 hasta 10 000) salen de la regla de las bases.
+    mundo: {
+      hecho: 'Galileo y los cuadrados que se vuelven escasos',
+      parrafos: [
+        ['En su libro Dos nuevas ciencias, de 1638, Galileo comparó los cuadrados perfectos con todos los números enteros y encontró algo que parece una contradicción. ',
+          'Hay tantos cuadrados como enteros, porque cada entero tiene su cuadrado, y sin embargo los cuadrados son solo una parte de los números.'],
+        ['Contar las bases muestra cuán pequeña es esa parte: de 1 a 100 hay 10 cuadrados, y de 1 a 10 000 hay 100, con bases de 1 a 100:',
+          { linea: ['100 − 1 + 1 = 100'] },
+          'Entre los primeros cien números, uno de cada diez es un cuadrado, y entre los primeros diez mil solo lo es uno de cada cien.'],
+      ],
+      pregunta: {
+        texto: '¿Cuántos cuadrados perfectos hay de 1 a 1 000 000?',
+        opciones: [
+          { id: 'c', texto: '1 000', correcta: true },
+          { id: 'sinuno', texto: '999', error: 'AT-SIN-MAS-UNO',
+            siFuera: 'Es cierto que las bases van de 1 a 1 000. Pero la resta 1 000 − 1 deja fuera una de ellas, y los dos extremos se cuentan.' },
+          { id: 'misma', texto: '10 000', error: 'AT-MISMA-PARTE',
+            siFuera: 'Es cierto que hasta 10 000 uno de cada cien es cuadrado. Pero esa parte se achica: la última base es √1 000 000 = 1 000.' },
+          { id: 'decimo', texto: '100 000', error: 'AT-UNO-DE-DIEZ',
+            siFuera: 'Es cierto que hasta 100 uno de cada diez es cuadrado. Pero los cuadrados se espacian cada vez más; lo que se cuenta son las bases.' },
+        ],
+        porque: 'Las bases van de 1 a 1 000, porque 1 000² = 1 000 000, así que hay 1 000 − 1 + 1 = 1 000 cuadrados: uno de cada mil números.',
+      },
+      fuente: 'Galileo Galilei, Discorsi e dimostrazioni matematiche intorno a due nuove scienze (Leiden, 1638), primera jornada.',
     },
     // Así se resuelve: cuadrados de a hasta b con cuatro cifras. «Ahora tú» pide cuadrados entre dos números de tres y
     // cuatro cifras, cuadrados o cubos de n cifras, cubos en un tramo y cuadrados o cubos sin repetir (examen).
@@ -2157,6 +2288,32 @@
       ecuacion: [{ llave: [ra('x'), '² ≤ ', nu('N'), ' < (', ra('x'), ' + 0,1)²'], nota: 'el tramo encierra a N' }, SEP, ra('x'), ' ≤ √', nu('N'), ' < ', ra('x'), ' + 0,1'],
       condicion: 'N es positivo, y el error es menor que el paso. Si N es una suma, primero se suma: la raíz no se reparte, √(9 + 16) = 5, no 7.',
       voz: 'Comprueba siempre elevando al cuadrado.',
+    },
+    // En el mundo: la escala de números f de las cámaras. Cada paso deja pasar la mitad de luz, así que los cuadrados de
+    // la serie se duplican y cada número es una raíz aproximada: 5,6 es √32 por defecto; f/11 es √128.
+    mundo: {
+      hecho: 'Los números del lente de una cámara son raíces',
+      parrafos: [
+        ['En el lente de una cámara, el número f dice qué tan abierto está el diafragma, y la escala clásica es f/2, f/2,8, f/4, f/5,6, f/8 y f/11. ',
+          'Cada paso de la escala deja entrar la mitad de luz que el anterior, porque la luz que entra baja con el cuadrado del número f.'],
+        ['Por eso cada número f es la raíz de un número que se duplica paso a paso, de 4 a 8, 16, 32 y así, y el 5,6 es la aproximación por defecto de √32:',
+          { linea: [[ra('5,6'), '²'], ' = 31,36 ≤ ', nu(32), ' < 32,49 = ', [ra('5,7'), '²']] },
+          'Así, quien saca una foto con poca luz sabe que pasar de f/4 a f/2,8 duplica la luz sin hacer ninguna cuenta.'],
+      ],
+      pregunta: {
+        texto: 'Después de f/8 viene f/11, que es la raíz de 128 redondeada. ¿Entre qué décimas está √128?',
+        opciones: [
+          { id: 'c', texto: 'Entre 11,3 y 11,4', correcta: true },
+          { id: 'rotulo', texto: 'Entre 11,0 y 11,1', error: 'AT-COMPROBAR',
+            siFuera: 'Es cierto que el lente escribe 11. Pero 11,1² = 123,21 todavía es menor que 128, así que la raíz está más arriba.' },
+          { id: 'medio', texto: 'Entre 11,5 y 11,6', error: 'AT-MEDIO',
+            siFuera: 'Eso pasaría si 128 quedara en el medio de 11² = 121 y 12² = 144, pero está más cerca de 121.' },
+          { id: 'mitad', texto: 'Entre 64,0 y 64,1', error: 'AT-MITAD',
+            siFuera: 'Es cierto que 64 es la mitad de 128. Pero la raíz busca el número que multiplicado por sí mismo da 128, y 64 × 64 da mucho más.' },
+        ],
+        porque: '11,3² = 127,69 ≤ 128 < 129,96 = 11,4², así que √128 está entre 11,3 y 11,4; el lente lo redondea a 11.',
+      },
+      fuente: 'Escala de números f en potencias de √2 y la luz que baja con su cuadrado (Wikipedia, «F-number»; HyperPhysics, «f-stop»).',
     },
     // Así se resuelve: encerrar por décimas una raíz de dos cifras. «Ahora tú» pide décimas, centésimas (un terreno, de
     // examen), la aproximación por defecto o por exceso y la raíz de una suma.
