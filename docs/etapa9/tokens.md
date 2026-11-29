@@ -182,3 +182,5 @@ contra los límites semanales de los planes.
 | razonamiento-verbal.analogias | «En el mundo» (5 ideas) | 280 037 | 16 min | 52 herramientas |
 | razonamiento-matematico.verdades-y-mentiras | «En el mundo» (6 ideas) | 313 191 | 24 min | 67 herramientas |
 | razonamiento-verbal.cohesion-y-coherencia | «En el mundo» (5 ideas) | 296 607 | 19 min | 72 herramientas |
+| mesa de Gerson (álgebra y geometría) | aplicar decisiones | 271 790 | 16 min | 68 herramientas |
+| razonamiento-verbal.definiciones | «En el mundo» (5 ideas) | 239 313 | 20 min | 74 herramientas |
