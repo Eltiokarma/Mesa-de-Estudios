@@ -745,27 +745,31 @@
   // production»); NaF, unos 990 °C (Honeywell, 990 °C; otras tablas, 993 °C), y su uso en pastas dentales; CaO, más de
   // 2500 °C (Britannica 2572 °C; otras tablas 2613 °C). El acero funde hacia los 1500 °C (hierro, 1538 °C, CRC). No usa
   // la sal (apertura) ni el Mg₃N₂ (Predice).
+  // Revisión del Escribidor Escribano (28 nov): el NaF ya no se presenta como el de «algunas pastas dentales» (la pasta
+  // dental es el hecho de mol-y-composicion, idea 4), y la pregunta pasa de la cal viva (CaO) al SrO, porque la cal viva
+  // es el objeto del «En el mundo» de nomenclatura (idea 4, el mote) y del horno de cal de la Predice de reacciones. El
+  // SrO se funde a unos 2430 a 2531 °C según la tabla (Wikipedia, 2531 °C; American Elements, 2430 °C): «más de 2400 °C».
   const MUNDO_IONICO = {
     hecho: 'Los hornos del acero se forran por dentro con MgO',
     parrafos: [
       'El acero se funde a unos 1500 °C, así que el horno donde se prepara no puede derretirse con él. Por eso muchos hornos de acero, de cemento y de vidrio se forran por dentro con ladrillos de MgO, que en la industria se llama magnesia y aguanta hasta 2852 °C sin fundirse.',
       ['El magnesio entrega sus dos electrones de valencia y el oxígeno recibe los dos que le faltan para 8, así que los dos iones quedan con los electrones del neón y con carga doble:',
         { linea: [Cq('Mg²⁺'), ' y ', Cq('O²⁻'), SEP, '(+2) + (−2) = 0', SEP, 'MgO'] },
-        'El NaF que llevan algunas pastas dentales también tiene iones con los electrones del neón, pero de carga simple, y se funde a unos 990 °C.'],
+        'El fluoruro de sodio, NaF, también tiene iones con los electrones del neón, pero de carga simple, y se funde a unos 990 °C.'],
       ['Con el doble de carga en cada ion, la atracción entre los iones es mucho más fuerte, y separarlos para fundir el sólido pide mucho más calor.'],
     ],
     pregunta: {
-      texto: 'La cal viva, que une calcio (grupo 2) con oxígeno, también se usa en hornos. ¿Qué esperas de la temperatura a la que se funde?',
+      texto: 'El óxido de estroncio, SrO, une el estroncio (grupo 2) con el oxígeno. ¿Qué esperas de la temperatura a la que se funde?',
       opciones: [
         { id: 'c', texto: 'Muy alta, como la del MgO: sus iones tienen carga doble', correcta: true },
         { id: 'igual', texto: 'Como la del NaF, porque los dos son iónicos', error: 'QM-IONICO-IGUAL',
-          siFuera: 'Es cierto que los dos son iónicos y que sus iones tienen los electrones de un gas noble. Pero el calcio entrega dos electrones y el oxígeno recibe dos: con carga doble, esos iones se atraen mucho más.' },
-        { id: 'debil', texto: 'Baja, porque el calcio queda débil al entregar dos electrones', error: 'QM-ION-DEBIL',
-          siFuera: 'Es cierto que el calcio entrega dos electrones. Pero al entregarlos no se debilita: queda con los electrones de un gas noble y con carga doble, que atrae con fuerza a cada ion del oxígeno.' },
+          siFuera: 'Es cierto que los dos son iónicos y que sus iones tienen los electrones de un gas noble. Pero el estroncio entrega dos electrones y el oxígeno recibe dos: con carga doble, esos iones se atraen mucho más.' },
+        { id: 'debil', texto: 'Baja, porque el estroncio queda débil al entregar dos electrones', error: 'QM-ION-DEBIL',
+          siFuera: 'Es cierto que el estroncio entrega dos electrones. Pero al entregarlos no se debilita: queda con los electrones de un gas noble y con carga doble, que atrae con fuerza a cada ion del oxígeno.' },
       ],
-      porque: 'El calcio, del grupo 2, entrega dos electrones y el oxígeno recibe dos: sus iones tienen carga doble, como en el MgO, y por eso la cal viva se funde a más de 2500 °C.',
+      porque: 'El estroncio, del grupo 2, entrega dos electrones y el oxígeno recibe dos: sus iones tienen carga doble, como en el MgO, y por eso el SrO se funde a más de 2400 °C.',
     },
-    fuente: 'Hornos con MgO (2852 °C): Engineers Ireland; NaF (unos 990 °C) y CaO (más de 2500 °C): Honeywell y Britannica.',
+    fuente: 'Hornos con MgO (2852 °C): Engineers Ireland; NaF (unos 990 °C): Honeywell; SrO (2430 a 2531 °C): American Elements.',
   };
 
   const ionico = {
@@ -1507,10 +1511,12 @@
   // Monoxide Toxicity»: afinidad 200 a 250 veces la del O₂; StatPearls, «Cyanide Toxicity»: el CN⁻ se une al hierro de
   // la citocromo c oxidasa. El dibujo del CO no se muestra (su triple enlace se parece al N₂ de la Predice de la idea 3).
   // No usa el NH₄⁺ (Predice) ni las especies de las misiones (NH₄⁺, H₃O⁺, BF₄⁻, AlCl₄⁻, H₃N–BF₃).
+  // Revisión del Escribidor Escribano (28 nov): «en invierno hay familias que se intoxican así mientras duermen» no traía
+  // fuente; pasa a una advertencia que no afirma una estadística: dormir con el brasero encendido en un cuarto cerrado.
   const MUNDO_DATIVO = {
     hecho: 'El CO de un brasero ocupa el lugar del oxígeno',
     parrafos: [
-      'Un brasero que arde en un cuarto cerrado suelta CO, un gas que no se ve ni huele, y en invierno hay familias que se intoxican así mientras duermen. El CO es peligroso porque se pega al hierro de la hemoglobina, la proteína de la sangre que lleva el oxígeno, de 200 a 250 veces más fuerte que el oxígeno.',
+      'Un brasero que arde en un cuarto cerrado suelta CO, un gas que no se ve ni huele, y por eso es peligroso dormir con el brasero encendido. El CO es peligroso porque se pega al hierro de la hemoglobina, la proteína de la sangre que lleva el oxígeno, de 200 a 250 veces más fuerte que el oxígeno.',
       ['El carbono del CO tiene un par libre, y el hierro de la hemoglobina tiene un lugar vacío donde recibirlo, así que el carbono pone los dos electrones del enlace:',
         { linea: ['C → Fe: el carbono pone los ', El('2 e⁻'), ' del par'] },
         'Es un enlace dativo, y mientras el CO ocupa ese lugar del hierro, el oxígeno no puede unirse ahí y la sangre deja de llevarlo al cuerpo.'],
@@ -1870,6 +1876,10 @@
   // Fuente: LibreTexts, «Structure and Properties of Carboxylic Acids» (los dos C–O del carboxilato, 1,27 Å; la carga
   // repartida entre los dos oxígenos frente al alcóxido, sin resonancia). La pregunta pide el porqué; el texto no lo dice.
   // No usa el CH₃COO⁻ de los ejemplos ni el HCOO⁻ de las misiones, ni el NO₃⁻ (Predice). Sin nombres de compuestos.
+  // Revisión del Escribidor Escribano (28 nov): la regla de la idea dice qué es el híbrido, pero no que una carga
+  // repartida jale menos al H⁺; sin ese paso, la pregunta («¿por qué el alcohol casi no suelta su H⁺?») no se respondía
+  // con lo que el alumno tiene. El párrafo 2 lo dice ahora para el COO⁻; aplicarlo al alcohol, que solo tiene un dibujo,
+  // queda para el alumno. «Sus moléculas» del jugo pasa a «el ácido del limón».
   const COO = (x0, k) => {
     const id = s => `${s}${k}`, doble = k === 0 ? 'a' : 'b', simple = k === 0 ? 'b' : 'a';
     return {
@@ -1888,9 +1898,10 @@
   const MUNDO_RES = {
     hecho: 'El limón suelta su H⁺; el alcohol, casi nada',
     parrafos: [
-      'El jugo de limón es agrio porque sus moléculas sueltan iones H⁺ en el agua, y cada una los suelta desde sus grupos COOH. El alcohol de farmacia también tiene un grupo O–H en cada molécula, pero casi no lo suelta: por eso no pone rojo un papel indicador, como sí lo hace el limón.',
-      ['Cuando un grupo COOH suelta su H⁺, queda un grupo COO⁻ que se puede dibujar de dos maneras, con la carga negativa en uno o en el otro oxígeno. El ion real es el híbrido de los dos dibujos, y sus dos enlaces C–O se miden iguales:',
-        { linea: ['los dos C–O del COO⁻: 127 pm cada uno'] }],
+      'El jugo de limón es agrio porque las moléculas de su ácido sueltan iones H⁺ en el agua desde sus grupos COOH. El alcohol de farmacia también tiene un grupo O–H en cada molécula, pero casi no lo suelta: por eso no pone rojo un papel indicador, como sí lo hace el limón.',
+      ['Al soltar su H⁺, el grupo COOH queda como COO⁻, que tiene dos dibujos, con la carga negativa en uno u otro oxígeno. El ion real es su híbrido, y sus dos enlaces C–O miden lo mismo:',
+        { linea: ['los dos C–O del COO⁻: 127 pm cada uno'] },
+        'Con la carga repartida entre dos oxígenos, ninguno la tiene entera, y el ion jala con menos fuerza al H⁺ que soltó.'],
     ],
     figura: COO_DIB,
     pregunta: {
