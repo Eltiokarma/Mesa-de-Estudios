@@ -357,6 +357,34 @@
       respuesta: [buena('E'), ': 1 y 4'] },
   ];
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): el Congreso que pasó de una cámara a dos (art. 90 de la
+  // Constitución y Ley 31988). Dos libros de Cívica que parecen chocar y no chocan, porque hablan de años distintos; la
+  // pregunta pide la otra salida de la regla, la parte distinta (diputados y senadores del mismo año). Los apuntes y los
+  // afiches son propios.
+  const APUNTES_CIVICA = papel('cuaderno', 'Apuntes de Cívica de ejemplo', 'El Congreso', 'una alumna', 'su repaso', [
+    oracion('m1', 'Según [p:un libro de 2020], el Congreso tenía [x:una sola cámara].'),
+    oracion('m2', 'Según [q:un libro de 2026], el Congreso tiene [y:dos cámaras].')]);
+  const MUNDO_1 = {
+    hecho: 'El Congreso del Perú volvió a tener dos cámaras',
+    parrafos: [
+      'Durante más de treinta años, el artículo 90 de la Constitución de 1993 dijo que el Congreso «consta de cámara única». En marzo de 2024, la Ley 31988 cambió ese artículo, y el Congreso elegido en abril de 2026 ya tiene dos cámaras: la de Senadores y la de Diputados.',
+      ['Por eso, un libro de Cívica impreso en 2020 y otro impreso este año parecen chocar, aunque los dos dicen la verdad sobre el Congreso de su año:',
+        { linea: [cubre('libro de 2020'), ': una cámara   ·   ', cubre('libro de 2026'), ': dos cámaras'] },
+        'Chocarían si hablaran del mismo año, porque un Congreso no puede tener una cámara y dos cámaras a la vez.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: APUNTES_CIVICA, estado: { marcas: { m1p: 'i', m2q: 'i', m1x: 'f', m2y: 'f' } } },
+    pregunta: {
+      texto: 'Un afiche de 2026 dice: «El Congreso tiene 130 diputados». Otro afiche, del mismo año, dice: «El Congreso tiene 60 senadores». ¿Se contradicen?',
+      opciones: opciones('No: cada afiche cuenta una cámara distinta', [
+        ['Sí: dan dos números distintos del mismo Congreso', 'RVK2', 'Es cierto que los dos afiches hablan del Congreso de 2026. Pero los 130 son los diputados y los 60, los senadores: cada número cuenta una parte distinta, y dos partes distintas no chocan.'],
+        ['No: los afiches se hicieron en años distintos', 'RVK18', 'Hiciste bien en buscar un tiempo distinto, que es lo que salvó a los dos libros. Pero los dos afiches son de 2026: lo que cambia aquí es la parte del Congreso que cuenta cada uno.'],
+        ['Sí: les falta un conector que los una', 'RVK1', 'Es cierto que no hay conector entre los dos afiches. Pero un conector no crea ni quita un choque: lo que decide es si hablan de lo mismo, de la misma parte y a la vez.'],
+      ]),
+      porque: 'Los dos afiches hablan del Congreso y del mismo año, pero no de la misma parte: uno cuenta los diputados y el otro, los senadores. Para chocar, tendrían que dar dos números para la misma cámara.',
+    },
+    fuente: 'Constitución del Perú, art. 90 (texto de 1993 y Ley 31988, 20 de marzo de 2024). Los apuntes y los afiches son ejemplos propios.',
+  };
+
   const noContradiccion = {
     id: 'no-contradiccion',
     titulo: 'Un texto que no se contradice',
@@ -428,6 +456,7 @@
       voz: 'Antes de decir que chocan, pregunta: ¿de lo mismo y a la vez?',
       condicion: 'las dos oraciones hablan de lo mismo y de la misma parte, en el mismo momento y en boca de la misma persona.',
     },
+    mundo: MUNDO_1,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) { return resuelveDe(RESUELVE_1[s % RESUELVE_1.length], REGLA1); },
@@ -699,6 +728,32 @@
       respuesta: [buena('E'), ': él, al hermano; la, a la chompa'] },
   ];
 
+  // «En el mundo» de la idea 2: el desafío de Winograd (IJCAI-16, Nueva York). El pronombre concuerda con dos nombres y
+  // solo el sentido decide; la oración de ejemplo del desafío va traducida, y la pregunta es propia (el referente no es
+  // el nombre más cercano, y repetir no hace falta porque el sentido elige: el caso contrario al de la idea 3).
+  const PREGUNTA_WINOGRAD = papel('cartel', 'Oración de ejemplo del desafío de Winograd, en español', 'Pregunta de ejemplo', 'los organizadores', 'los programas', [
+    oracion('g1', '[p:Los concejales] les negaron el permiso [q:a los manifestantes] porque [w:ellos] temían la violencia.')]);
+  const MUNDO_2 = {
+    hecho: 'Los pronombres que las computadoras no sabían leer',
+    parrafos: [
+      'En 2016, en Nueva York, se hizo la primera competencia del desafío de Winograd, que mide si un programa entiende lo que lee. Cada pregunta trae un pronombre que concuerda con dos nombres, y solo el sentido decide su referente. El mejor programa acertó el 58 %; un grupo de personas, en una prueba aparte, acertó el 91 %.',
+      ['La oración de ejemplo del desafío dice, en español, «Los concejales les negaron el permiso a los manifestantes porque ellos temían la violencia». El pronombre «ellos» concuerda con los dos grupos, y el sentido elige a uno:',
+        { linea: [{ negrita: 'ellos' }, ' → ', cubre('los concejales'), ': temían la violencia'] },
+        'Si «temían» se cambia por «promovían», el referente pasa a ser los manifestantes, y ninguna otra palabra de la oración cambia.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: PREGUNTA_WINOGRAD, estado: { marcas: { g1p: 'i', g1q: 'o', g1w: 'f' } } },
+    pregunta: {
+      texto: 'Una vecina cuenta: «Los turistas les compraron agua a los ambulantes porque ellos tenían sed». ¿A quién se refiere «ellos»?',
+      opciones: opciones('A los turistas, que compraron el agua', [
+        ['A los ambulantes, el nombre más cercano', 'RV27', 'Los ambulantes están justo antes de «ellos» y concuerdan, es cierto. Pero puestos en su lugar no dan sentido: quien tiene sed es quien compra el agua, no quien la ofrece.'],
+        ['A los dos grupos, porque concuerda con ambos', 'RVK6', 'Viste bien que «ellos» concuerda con los turistas y con los ambulantes. Pero la concordancia solo descarta; entre los dos que quedan decide el sentido, y la sed explica la compra de los turistas.'],
+        ['No se sabe: falta repetir el nombre', 'RVK8', 'Repetir «los turistas» lo haría más claro, es cierto. Pero no hace falta: el sentido ya elige a uno, porque la sed explica por qué alguien compra agua.'],
+      ]),
+      porque: 'Los dos grupos concuerdan con «ellos», así que decide el sentido: puestos en lugar del pronombre, solo los turistas explican la compra, porque quien tiene sed compra agua.',
+    },
+    fuente: 'Davis, Morgenstern y Ortiz, «The First Winograd Schema Challenge at IJCAI-16», AI Magazine (2017). La pregunta es un ejemplo propio.',
+  };
+
   const referencia = {
     id: 'referente',
     titulo: 'A quién se refiere',
@@ -768,6 +823,7 @@
       voz: 'Pon el referente en lugar del pronombre y relee.',
       condicion: 'al poner el referente en lugar del pronombre, la oración se lee bien y tiene sentido.',
     },
+    mundo: MUNDO_2,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) { return resuelveDe(RESUELVE_2[s % RESUELVE_2.length], REGLA2); },
@@ -1029,6 +1085,34 @@
       respuesta: [buena('E'), ': este dulce'] },
   ];
 
+  // «En el mundo» de la idea 3: en una ley se repite el mismo término (guía de la Cámara de Diputados, según el Manual de
+  // Técnica Legislativa del Congreso). Es el caso que pedía la nota de coherencia de la apertura: cuando antes hay dos
+  // personas que pueden hacer la acción, sustituir o callar deja dos lecturas y toca repetir. El contrato es propio; la
+  // pregunta, una receta de la posta (propia), con dos nombres masculinos que pueden caer pesado.
+  const CONTRATO = papel('folleto', 'Contrato de alquiler de ejemplo', 'Cláusula 5', 'el arrendador', 'el arrendatario', [
+    oracion('c1', '[p:El arrendador] entrega la casa [q:al arrendatario] el 1 de marzo.'),
+    oracion('c2', 'Si [w:no cumple] el contrato, pagará una multa de un mes de renta.')]);
+  const MUNDO_3 = {
+    hecho: 'Las leyes repiten la palabra en vez de cambiarla',
+    parrafos: [
+      'La guía con que la Cámara de Diputados del Perú enseña a redactar proyectos de ley, que sigue el Manual de Técnica Legislativa del Congreso, pide no usar sinónimos: «emplee siempre el mismo término para expresar el mismo concepto». En una ley, cambiar un nombre por otro puede hacer creer que se habla de otra persona o de otra cosa.',
+      ['El riesgo crece con un pronombre o un nombre callado si antes hay dos personas que pueden hacer la acción. En este contrato, «si no cumple» se recupera de quien hizo algo justo antes:',
+        { linea: [prop('si no cumple'), ' → ', prop('el arrendador'), ', que entrega la casa'] },
+        'Si la multa era para quien recibe la casa, el contrato tiene que repetir «el arrendatario», aunque gaste unas palabras más.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: CONTRATO, estado: { marcas: { c1p: 'o', c1q: 'i' } } },
+    pregunta: {
+      texto: 'Una receta de la posta dice: «Tome el jarabe después del almuerzo. Si ¿…? le cae pesado, llame a la posta». Quien la escribió quiere hablar del jarabe. ¿Qué va en el espacio?',
+      opciones: opciones('el jarabe', [
+        ['este', 'RVK17', 'Un demostrativo evita repetir, bien pensado. Pero «este» apunta al último nombre, el almuerzo, y se entendería que hay que llamar si el almuerzo cae pesado.'],
+        ['nada: se calla el nombre', 'RVK16', 'Es cierto que callar sirve cuando lo dicho justo antes elige a uno. Pero aquí justo antes se nombran el jarabe y el almuerzo, y cualquiera de los dos puede caer pesado: callar deja las dos lecturas.'],
+        ['el remedio', 'RVK8', 'Es cierto que el jarabe es un remedio. Pero la receta no lo nombró así, y quien la lee puede pensar que «el remedio» es otro medicamento: en un documento se repite el mismo nombre.'],
+      ]),
+      porque: 'Antes hay dos nombres masculinos que pueden caer pesado, el jarabe y el almuerzo. «Este» apunta al almuerzo y callar deja las dos lecturas: solo repetir «el jarabe» deja una.',
+    },
+    fuente: 'Cámara de Diputados del Perú, «Guía para la redacción de proposiciones legislativas» (2026). El contrato y la receta son ejemplos propios.',
+  };
+
   const recursos = {
     id: 'repetir-sustituir-callar',
     titulo: 'Repetir, sustituir o callar',
@@ -1101,6 +1185,7 @@
       voz: 'Antes de callar un nombre, mira quién hizo algo justo antes.',
       condicion: 'lo que se calla ya se dijo justo antes, y el verbo va en la persona y el número de quien hace la acción.',
     },
+    mundo: MUNDO_3,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) { return resuelveDe(RESUELVE_3[s % RESUELVE_3.length], REGLA3); },
@@ -1381,6 +1466,33 @@
       respuesta: [buena('E'), ': la 5'] },
   ];
 
+  // «En el mundo» de la idea 4: el experimento de Haviland y Clark (1974) sobre lo dado y lo nuevo. La oración que parte
+  // de algo sin presentar se entiende más lento, porque el lector arma el puente solo. Las dos versiones van traducidas;
+  // la pregunta (la chompa de la feria) es propia.
+  const VERSIONES = { soporte: 'mural', lugar: 'Las dos versiones del experimento, en español', hojas: [
+    { id: 'a', titulo: 'Versión 1', de: 'los psicólogos', para: 'el lector', oraciones: ors('a', ['Sacamos [p:la cerveza] del auto.', '[q:La cerveza] estaba tibia.']) },
+    { id: 'b', titulo: 'Versión 2', de: 'los psicólogos', para: 'el lector', oraciones: ors('b', ['Revisamos las cosas del paseo.', '[q:La cerveza] estaba tibia.']) }] };
+  const MUNDO_4 = {
+    hecho: 'Lo que nadie presentó se entiende más lento',
+    parrafos: [
+      'En 1974, los psicólogos Susan Haviland y Herbert Clark midieron cuánto tardaban unas personas en entender una oración como «La cerveza estaba tibia». Si antes habían leído que alguien sacó cerveza del auto, la entendían más rápido que si antes solo se hablaba de revisar las cosas del paseo, donde nadie había nombrado la cerveza.',
+      ['En la segunda versión, la oración parte de «la cerveza» como si el lector ya la conociera, y el lector tiene que armar un puente por su cuenta:',
+        { linea: ['ya dicha: ', cubre('la cerveza'), ' → se entiende enseguida'] },
+        { linea: ['sin presentar: ', prop('la cerveza'), ' → hay que suponer de dónde sale'] },
+        'Cada puente cuesta una fracción de segundo, y en un texto largo esas demoras se van sumando.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: VERSIONES, estado: { marcas: { a1p: 'i', a2q: 'i', b2q: 'o' } } },
+    pregunta: {
+      texto: 'Un folleto empieza así: «Mi tío compró una chompa de alpaca en la feria de Juliaca». ¿Qué segunda oración sigue el hilo sin que el lector tenga que suponer nada?',
+      opciones: opciones('La chompa lo abriga en las noches de helada.', [
+        ['La casera le rebajó diez soles por pagar en efectivo.', 'RVK3', 'Es cierto que en una feria hay caseras, y por eso se puede adivinar quién es. Pero el folleto no la presentó: el lector tiene que suponer que ella atendió al tío.'],
+        ['Por eso, la tienda cerró temprano.', 'RVK1', 'El «por eso» parece unir bien las dos oraciones. Pero nadie presentó ninguna tienda, y comprar una chompa en la feria no explica que una tienda cierre temprano.'],
+      ]),
+      porque: 'La oración de la helada parte de la chompa, que la primera ya presentó, y le agrega algo nuevo: que abriga. Las otras parten de algo que nadie nombró, y el lector tiene que suponer de dónde sale.',
+    },
+    fuente: 'Haviland y Clark, «What\'s new? Acquiring new information as a process in comprehension» (1974), experimento con lectores.',
+  };
+
   const progresion = {
     id: 'conocido-y-nuevo',
     titulo: 'Lo conocido trae lo nuevo',
@@ -1449,6 +1561,7 @@
       voz: 'Pregunta a cada oración: ¿de dónde sacas lo que nombras primero?',
       condicion: 'lo que una oración toma como conocido ya se dijo antes en el texto.',
     },
+    mundo: MUNDO_4,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) { return resuelveDe(RESUELVE_4[s % RESUELVE_4.length], REGLA4); },
@@ -1711,6 +1824,32 @@
       respuesta: [buena('E'), ': al empezar, pensaban que no lograrían criarlos'] },
   ];
 
+  // «En el mundo» de la idea 5: el juego de la oración siguiente con que Google entrenó a BERT (2018) y por qué lo cambió
+  // ALBERT (2019): una oración de otro texto se descarta por el tema, sin probar si encaja. La regla pide las tres
+  // pruebas; la pregunta (el totoral del lago) es propia.
+  const TOTORAL = papel('folleto', 'Texto de ejemplo sobre el lago Titicaca', 'El totoral', 'el club de ciencias', 'los visitantes',
+    ors('t', ['El totoral cubre las orillas del lago.', '[w:¿…?]', 'Por eso, cuando el totoral se quema, esas aves pierden sus nidos.']));
+  const MUNDO_5 = {
+    hecho: 'Google entrenó un programa para reconocer la oración siguiente',
+    parrafos: [
+      'En 2018, Google presentó BERT, un programa que aprendió a leer con miles de millones de palabras, y en 2019 lo usó en una de cada diez búsquedas en inglés de Estados Unidos. Parte de su entrenamiento era un juego: recibía dos oraciones y decía si la segunda seguía a la primera o venía de otro texto.',
+      ['En 2019, un equipo de Google propuso que ese juego era demasiado fácil: la oración de otro texto casi siempre cambia de tema, y bastaba notarlo, sin aprender si una oración del mismo tema encajaba:',
+        { linea: ['mismo tema  ≠  ', cubre('retoma lo de antes'), ' + ', cubre('prepara lo que sigue'), ' + sin choque'] },
+        'Por eso, en su programa ALBERT, lo cambiaron por un juego más difícil: decir si dos oraciones vecinas estaban en orden o al revés.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: TOTORAL, estado: {} },
+    pregunta: {
+      texto: 'En un texto sobre el lago Titicaca falta la oración 2: «El totoral cubre las orillas del lago. ¿…? Por eso, cuando el totoral se quema, esas aves pierden sus nidos». ¿Qué oración va en el espacio?',
+      opciones: opciones('Entre la totora anidan muchas aves del lago.', [
+        ['Las aves del lago comen peces pequeños.', 'RVK11', 'Prepara «esas aves», es cierto, y habla del mismo lago. Pero no se apoya en el totoral: si las aves solo comen peces, quemar la totora no explica que pierdan sus nidos.'],
+        ['El totoral crece donde el agua es poco profunda.', 'RVK12', 'Retoma el totoral de la 1, bien. Pero no presenta ninguna ave, y la 3 habla de «esas aves» como si ya se hubieran nombrado.'],
+        ['En el totoral no anida ningún ave.', 'RVK3', 'Es cierto que habla del totoral y de las aves, así que parece encajar. Pero choca con la 3, que dice que las aves pierden sus nidos cuando el totoral se quema.'],
+      ]),
+      porque: 'La oración que encaja se apoya en el totoral de la 1, presenta las aves que la 3 llama «esas aves» y no choca con que pierdan sus nidos.',
+    },
+    fuente: 'Devlin y otros (2018), BERT; Lan y otros (2019), ALBERT; Google, «Understanding searches better than ever before» (25 oct 2019).',
+  };
+
   const incluir = {
     id: 'incluir',
     titulo: 'La oración que falta',
@@ -1779,6 +1918,7 @@
       voz: 'Una sola prueba no basta: pasa las tres.',
       condicion: 'la oración se lee bien con la de antes, con la de después y con el texto entero.',
     },
+    mundo: MUNDO_5,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) { return resuelveDe(RESUELVE_5[s % RESUELVE_5.length], REGLA5); },

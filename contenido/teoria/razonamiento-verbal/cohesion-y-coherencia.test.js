@@ -57,6 +57,8 @@ function figuras(idea) {
 function preguntas(idea) {
   const out = [], ps = idea.predice;
   out.push({ q: 'predice', ops: ps.opciones.map(o => ({ t: o.texto, ok: !!o.correcta, error: o.error, siFuera: o.siFuera })), codigos: true, texto: textoFig(ps.dibujo.datos) });
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): su pregunta pasa por las mismas medidas que Predice.
+  if (idea.mundo) out.push({ q: 'mundo', ops: idea.mundo.pregunta.opciones.map(o => ({ t: o.texto, ok: !!o.correcta, error: o.error, siFuera: o.siFuera })), codigos: true });
   const vistos = new Set();
   for (let s = 0; s < SEMILLAS; s++) {
     const A = idea.ahoraTu.generar(s), k = plano(A.pregunta) + JSON.stringify(A.dibujo.datos);
@@ -87,6 +89,11 @@ test('la unidad tiene las cinco ideas en orden, y cada término del glosario tra
   assert.deepEqual(IDEAS.map(i => i.id), IDS);
   for (const g of def.glosario) assert.ok((g.ejemplos || []).length >= 3 && g.simple, `«${g.termino}»: simple y tres ejemplos`);
   assert.deepEqual(porIdea.map(l => l.length), [4, 4, 3, 2, 2], 'cada idea estrena sus términos');
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente.
+  for (const i of IDEAS) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
 });
 
 test('con calidad 2 (simulada), el validador no encuentra nada (200 semillas) y la unidad no agrega excepciones', () => {
