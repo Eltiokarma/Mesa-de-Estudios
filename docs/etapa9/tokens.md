@@ -137,3 +137,4 @@ contra los límites semanales de los planes.
 | fisica.movimiento-parabolico-y-circular | «En el mundo» (5 ideas) | 277 957 | 22 min 56 s | 66 herramientas |
 | fisica.gravitacion | «En el mundo» (6 ideas) | 259 359 | 17 min 19 s | 54 herramientas |
 | fisica.estatica | «En el mundo» (6 ideas) | 290 926 | 20 min 22 s | 71 herramientas |
+| fisica.movimiento-circular | «En el mundo» (6 ideas) | 316 904 | 20 min 28 s | 77 herramientas |
