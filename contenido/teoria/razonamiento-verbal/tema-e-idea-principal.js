@@ -479,6 +479,29 @@
       respuesta: [buena('A'), ': la crianza de truchas que crece y ensucia el agua'] },
   ];
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): la clasificación Dewey de las bibliotecas. El número de un
+  // libro es su tema: si queda estrecho deja fuera una parte, si queda amplio el libro se aleja de los de su asunto. La
+  // pregunta suma un lugar que abre el libro y no es su tema. Números verificados: 500, 590, 598 (OCLC).
+  const MUNDO_1 = {
+    hecho: 'Un libro mal clasificado se pierde en la biblioteca',
+    parrafos: [
+      'Bibliotecas de más de 135 países ordenan sus libros con la clasificación decimal Dewey, que le da un número a cada asunto. El número va pegado en el lomo y decide el estante, así que quien busca un asunto encuentra juntos todos los libros que tratan de él.',
+      ['Para darle su número, el bibliotecario busca el tema de todo el libro, y los números de Dewey van de lo amplio a lo estrecho:',
+        { linea: ['500 ciencias naturales   ·   590 animales   ·   598 aves'] },
+        'Un libro sobre cóndores y picaflores va en el 598, porque los dos son aves; con el 590 quedaría entre libros de peces e insectos, lejos de quien busca aves.'],
+    ],
+    pregunta: {
+      texto: 'Un libro trata de las vicuñas, los cóndores y las mariposas de la puna, y empieza con el viaje de su autora a Puno. ¿En qué número va mejor?',
+      opciones: opciones('En el 590, el de los animales', [
+        ['En el 598, el de las aves', 'RV3', 'Viste bien que el cóndor es un ave y que el 598 es su número. Pero las vicuñas y las mariposas no son aves: ese número deja fuera dos partes del libro.'],
+        ['En el 500, el de las ciencias naturales', 'RV2', 'Es cierto que el libro es de ciencias naturales. Pero ese número también le serviría a uno de física o de química, y el libro quedaría lejos de los otros de animales.'],
+        ['Con los libros sobre Puno, por el viaje del comienzo', 'RV64', 'Notaste bien que el libro empieza en Puno. Pero el viaje solo abre el libro: lo que trata de principio a fin son tres clases de animales.'],
+      ]),
+      porque: 'Las vicuñas, los cóndores y las mariposas son animales, así que el 590 cubre las tres partes del libro y no le serviría a uno de física. El 598 dejaría fuera dos de ellas.',
+    },
+    fuente: 'OCLC, Dewey Decimal Classification: clases 500, 590 y 598, y su uso en bibliotecas de más de 135 países (oclc.org).',
+  };
+
   const temaMedida = {
     id: 'tema',
     titulo: 'El tema y su medida',
@@ -554,6 +577,7 @@
       ecuacion: [{ llave: [justo('tema')], nota: 'una frase', color: 'c-f' }, ' cubre ', { llave: [cubre('todas las oraciones')], nota: 'ni estrecha', color: 'c-i' }, ' y ', { llave: ['solo este texto'], nota: 'ni amplia' }],
       condicion: 'la frase cubre todas las oraciones; una persona o un lugar que abre el texto no siempre es su tema.',
     },
+    mundo: MUNDO_1,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -953,6 +977,30 @@
       respuesta: [buena('C'), ': las noticias del celular llegan rápido, pero hay que comprobarlas'] },
   ];
 
+  // «En el mundo» de la idea 2: el resumen del IPCC para los gobiernos (2021). Cada parte lleva un título que nombra (el
+  // tema) y una oración destacada que afirma (la idea principal). La pregunta pide qué le falta a otro título de la misma
+  // parte para ser idea. Títulos y oración traducidos por nosotros, sin copiar el texto entero.
+  const MUNDO_2 = {
+    hecho: 'El resumen del clima se escribe con afirmaciones',
+    parrafos: [
+      'El IPCC, el grupo de expertos creado por la ONU para reunir lo que se sabe del cambio climático, acompaña cada informe con un resumen para los gobiernos. En 2021, unos 300 delegados de los países revisaron ese resumen línea por línea durante once días, y lo aprobaron el 6 de agosto.',
+      ['Cada parte del resumen lleva un encabezado que solo nombra su asunto y, debajo, una oración destacada que afirma algo de él:',
+        { linea: ['encabezado: «El estado actual del clima»'] },
+        { linea: [justo('oración destacada'), ': la influencia humana calentó la atmósfera, el océano y la tierra'] },
+        'La oración destacada se puede creer o negar, y por eso un gobierno puede citarla y decidir con ella; el encabezado solo no le da nada que creer ni negar.'],
+    ],
+    pregunta: {
+      texto: 'Otra parte del mismo resumen trata de los climas que podrían venir y lleva el encabezado «Futuros posibles del clima». ¿Qué le falta a ese encabezado para ser la idea principal de esa parte?',
+      opciones: opciones('Afirmar algo de esos futuros, que se pueda creer o negar', [
+        ['Nada, porque ya dice de qué trata la parte', 'RV65', 'Es cierto que el encabezado dice de qué trata la parte. Pero solo nombra el asunto: «futuros posibles del clima» no es cierto ni falso, y la idea principal sí lo es.'],
+        ['Un número, como los grados que podría subir la temperatura', 'RV1', 'Es cierto que el resumen trae muchas cifras. Pero un número solo es un dato de la parte; la idea principal afirma algo que cubre todo lo que la parte dice.'],
+        ['Nombrar el planeta entero, para que cubra más', 'RV2', 'Viste bien que la idea principal cubre toda la parte. Pero un encabezado más amplio sigue sin afirmar nada, y además les serviría a otras partes del resumen.'],
+      ]),
+      porque: 'La idea principal es el tema más lo que la parte afirma de él. El encabezado ya trae el tema; le falta decir algo de esos futuros que se pueda creer o negar.',
+    },
+    fuente: 'IPCC, Sexto Informe, Grupo I, Resumen para responsables de políticas (2021), A.1; ENB-IISD. Traducción propia.',
+  };
+
   const temaIdea = {
     id: 'tema-e-idea',
     titulo: 'Lo que el texto afirma',
@@ -1024,6 +1072,7 @@
       ecuacion: [{ llave: [justo('idea principal')], nota: 'se puede creer o negar', color: 'c-f' }, ' = ', { llave: ['tema'], nota: 'de qué trata' }, ' + ', { llave: ['lo que afirma'], nota: 'todo el texto' }],
       condicion: 'afirma algo y cubre todas las oraciones; si solo nombra, es el tema; si cubre una parte, es un detalle.',
     },
+    mundo: MUNDO_2,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1408,6 +1457,35 @@
       respuesta: [buena('A'), ': subrayar la 4 y tachar la 6'] },
   ];
 
+  // «En el mundo» de la idea 3: la pirámide invertida de las noticias. Se corta por abajo porque las secundarias sostienen
+  // a la principal y sin una de ellas la principal sigue en pie. La pregunta usa una nota propia que no sigue del todo la
+  // pirámide: lo que se corta es lo que no le responde a la principal, no lo último.
+  const NOTA_CANCHAS = { soporte: 'folleto', lugar: 'Nota de ejemplo de un diario', hojas: [{ id: 'n', titulo: 'Canchas abiertas para escolares', de: 'la redacción', para: 'quienes leen el diario', oraciones: ora('n', [
+    'Desde el lunes, el polideportivo del distrito abrirá sus canchas a los escolares todos los sábados.',
+    'Los alumnos entrarán gratis si muestran su carné escolar en la puerta.',
+    'El polideportivo se inauguró hace diez años con un campeonato de vóley.',
+    'La municipalidad tomó la medida porque en el distrito hay pocas canchas públicas.']) }] };
+  const MUNDO_3 = {
+    hecho: 'Las noticias se pueden recortar desde el último párrafo',
+    parrafos: [
+      'Muchas noticias se escriben en «pirámide invertida»: lo más importante va arriba y lo demás baja en orden de importancia. Cuando a un diario impreso le falta espacio porque entró más publicidad, quien arma la página puede cortar los últimos párrafos sin releer la nota, porque se supone que ahí no queda nada esencial.',
+      ['El corte funciona por cómo se apoyan las oraciones: arriba va la principal, y las de abajo le dan un porqué, un cómo o un ejemplo.',
+        { linea: [justo('principal'), ' ← ', cubre('secundarias'), ': ¿por qué? ¿cómo? ¿por ejemplo?'] },
+        'Sin la última secundaria, la principal sigue en pie y la nota se entiende igual, aunque pierda un detalle que el lector no extraña.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: NOTA_CANCHAS, estado: {} },
+    pregunta: {
+      texto: 'Por falta de espacio, el diario tiene que quitar una oración de esta nota de ejemplo. ¿Cuál conviene cortar?',
+      opciones: opciones('La oración 3, la de la inauguración', [
+        ['La oración 4, porque es la última', 'RV30', 'Es cierto que en la pirámide se corta por abajo. Pero la 4 da el porqué de la principal, y la 3 no le responde nada: cuenta otra cosa del polideportivo.'],
+        ['La oración 2, la del carné escolar', 'RV30', 'Viste bien que el carné es un detalle práctico. Pero le responde «¿cómo entran?» a la principal: sin esa oración, nadie sabría que la entrada es gratis.'],
+        ['La oración 1, porque el titular ya la repite', 'RV4', 'Es cierto que el titular resume la noticia. Pero la 1 es la principal: sin ella, el carné y la razón quedarían sueltos, sin decir de qué canchas hablan.'],
+      ]),
+      porque: 'La 3 no le responde nada a la principal: no dice cómo ni por qué se abren las canchas. Las oraciones 2 y 4 la sostienen, aunque la 4 vaya al final.',
+    },
+    fuente: 'Guía «La estructura de la noticia» (UC3M, OCW); material de periodismo de la Xunta de Galicia. La nota es propia.',
+  };
+
   const jerarquia = {
     id: 'jerarquia',
     titulo: 'Principal y secundarias',
@@ -1492,6 +1570,7 @@
       ecuacion: [{ llave: [justo('principal')], nota: 'manda', color: 'c-f' }, ' ← ', { llave: [cubre('secundarias')], nota: '¿por qué? ¿cómo? ¿por ejemplo? ¿qué corrige?', color: 'c-i' }],
       condicion: 'sin una secundaria, la principal sigue en pie; sin la principal, las demás quedan sueltas; lo que no le responde, sobra.',
     },
+    mundo: MUNDO_3,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1862,6 +1941,29 @@
       respuesta: [buena('E'), ': si los colegios deben enseñar a cocinar'] },
   ];
 
+  // «En el mundo» de la idea 4: Sumner y otros (BMJ, 2014), notas de prensa de salud que dicen más que el estudio. Es la
+  // alternativa que agrega: el estudio cubre animales y la nota afirma algo de personas. La pregunta pide el título de una
+  // noticia sobre un estudio propio, sin datos reales, con la amplia, la estrecha y la que agrega.
+  const MUNDO_4 = {
+    hecho: 'Muchas noticias de salud dicen más que el estudio',
+    parrafos: [
+      'En 2014, un equipo de la Universidad de Cardiff comparó 462 notas de prensa sobre salud, de 20 universidades británicas, con los estudios que anunciaban. Encontró que muchas notas decían más que el estudio: por ejemplo, contaban como un hecho en personas lo que solo se había probado en animales.',
+      ['Esas notas fallan como una alternativa de examen que agrega: el estudio cubre a los animales, y la nota afirma algo de las personas.',
+        { linea: [cubre('lo que probó el estudio'), ': animales   ·   ', prop('lo que dice la nota'), ': personas'] },
+        'Cuando una nota de prensa daba ese salto, 86 de cada 100 noticias que salieron de ella lo repitieron, así que el error llegó a quienes solo leen el diario.'],
+    ],
+    pregunta: {
+      texto: 'Un estudio hecho solo en ratones encontró que una sustancia de una planta les bajó la presión de la sangre. ¿Qué título le queda mejor a la noticia?',
+      opciones: opciones('En ratones, una sustancia de una planta bajó la presión', [
+        ['Una planta que también baja la presión de la sangre en las personas', 'RV66', 'Viste bien que la noticia trata de bajar la presión. Pero el estudio se hizo solo en ratones: ese título agrega a las personas, que el estudio no probó.'],
+        ['La presión de la sangre', 'RV2', 'Es cierto que el estudio trata de la presión. Pero el título le serviría a cualquier noticia sobre presión, y no dice nada de la planta ni de los ratones.'],
+        ['Los ratones de un laboratorio', 'RV3', 'Notaste bien que el estudio se hizo en ratones. Pero el título deja fuera la planta y lo que les pasó con la presión, que es lo que la noticia cuenta.'],
+      ]),
+      porque: 'El buen título cubre lo que el estudio probó y nada más: la sustancia, la presión y los ratones. Si dice «personas», agrega algo que el estudio no sostiene.',
+    },
+    fuente: 'Sumner y otros, BMJ 2014; 349: g7015 (462 notas de prensa de 2011, 20 universidades del Reino Unido; 86 %).',
+  };
+
   const alternativas = {
     id: 'alternativas',
     titulo: 'Elegir en el examen',
@@ -1925,6 +2027,7 @@
       ecuacion: [{ llave: [justo('la correcta')], nota: 'la medida del texto', color: 'c-f' }, ' cubre ', { llave: [cubre('texto y gráfico')], nota: 'todo', color: 'c-i' }, ' y ', { llave: ['nada más'], nota: 'no agrega' }],
       condicion: 'cubre todo el texto y su gráfico; se tacha la que sirve a otro texto, deja algo fuera o dice más.',
     },
+    mundo: MUNDO_4,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
