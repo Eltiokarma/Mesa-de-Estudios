@@ -469,6 +469,9 @@
   //      (Ansys OpticStudio; patentes de lentes de celular). La ecuación de la pregunta es propia.
   //   6. Ley de Poiseuille: con la misma presión y flujo laminar, el caudal crece con r⁴ (OpenStax, College Physics 2e,
   //      §12.4). 0,5^(1/4) ≈ 0,841: el radio baja un 16 % (cálculo). No es tema de «Fluidos» (allí, sin viscosidad).
+  // Revisión del Escribidor Escribano (29 nov): «se comprueban» pasa a «pueden comprobarse» (no todas las consultas
+  // usan DNSSEC) y se dice para qué sirve la firma; «El método clásico, el de Adi Shamir» dejaba creer que la IANA nombra a
+  // Shamir, y ahora dice que es el método clásico para repartir un secreto así.
   const MUNDO_GRADO = (() => {
     const total = 7, basta = 5, g = basta - 1;
     // Dos parábolas que pasan por los mismos dos puntos: con solo dos pedazos, el secreto (el valor en 0) no queda fijo.
@@ -491,8 +494,8 @@
     return {
       hecho: 'Siete personas guardan pedazos de una llave de internet',
       parrafos: [
-        `Las direcciones de internet se comprueban con firmas digitales que dependen de una llave maestra, la del sistema DNSSEC. Sus copias de respaldo están protegidas por otra llave, repartida en ${total === 7 ? 'siete' : total} pedazos entre ${total === 7 ? 'siete' : total} personas de países distintos, y bastan ${basta === 5 ? 'cinco' : basta} de esos pedazos para rearmarla si se pierde todo lo demás.`,
-        [`El método clásico, el de Adi Shamir, esconde el secreto en un polinomio de grado ${g}, y cada pedazo es un punto de su gráfica. `,
+        `Las direcciones de internet pueden comprobarse con firmas digitales, para que nadie te lleve a una página falsa, y esas firmas dependen de una llave maestra, la del sistema DNSSEC. Sus copias de respaldo se cierran con otra llave, repartida en ${total === 7 ? 'siete' : total} pedazos entre ${total === 7 ? 'siete' : total} personas de países distintos, y bastan ${basta === 5 ? 'cinco' : basta} para rearmarla.`,
+        [`El método clásico para repartir así un secreto, el de Adi Shamir, lo esconde en un polinomio de grado ${g}, y cada pedazo es un punto de su gráfica. `,
           `Dos polinomios distintos de grado ${g} no pasan por los mismos ${basta === 5 ? 'cinco' : basta} puntos, porque su resta tendría demasiadas raíces:`,
           { linea: [`P(x) − Q(x): grado ${g} o menos, y como mucho `, RA(String(g)), ' raíces'] },
           `Por eso ${basta === 5 ? 'cinco' : basta} pedazos dejan un solo polinomio, y ${g === 4 ? 'cuatro' : g} dejan infinitos.`],
@@ -513,6 +516,9 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): se dice qué es una firma de Bitcoin; «la recta reemplazada en la curva»
+  // y «curva de juguete» no se entendían a la primera, y ahora el párrafo muestra el reemplazo, (x + 1)² = x³ + 1. El título
+  // decía que Bitcoin «halla» un punto.
   const MUNDO_VIETE = (() => {
     // La curva de juguete y² = x³ + 1 y la recta y = x + 1: (x + 1)² = x³ + 1 deja x³ − x² − 2x = 0.
     const cub = [1, -1, -2, 0], xs0 = [0, 2], suma = -cub[1] / cub[0], x3 = suma - xs0[0] - xs0[1];
@@ -535,20 +541,20 @@
       <text x="150" y="252" text-anchor="middle" font-size="13" style="fill:var(--muted)">la recta corta la curva en tres puntos</text>
     </svg>`;
     return {
-      hecho: 'Bitcoin halla un tercer punto sin resolver la cúbica',
+      hecho: 'Bitcoin suma puntos de su curva sin resolver una cúbica',
       parrafos: [
-        ['Las firmas de Bitcoin y de muchas conexiones seguras de internet se calculan sobre una curva elíptica, y la de Bitcoin tiene esta ecuación:',
+        ['Las firmas digitales que prueban quién manda cada pago de Bitcoin, y las de muchas conexiones seguras de internet, se calculan sobre una curva elíptica, que en Bitcoin tiene esta ecuación:',
           { linea: ['y² = x³ + 7'] },
           'Para «sumar» dos de sus puntos se traza la recta que pasa por ambos, y el resultado sale del tercer punto donde esa recta vuelve a cortar la curva.'],
-        ['En una curva de juguete, la recta reemplazada en la curva deja una cúbica cuyas raíces son las x de los tres cortes:',
-          { linea: ['y² = x³ + 1;   y = x + 1   ⇒   x³ − x² − 2x = 0'] },
-          `Las tres raíces suman −b/a, que aquí vale ${f(suma)}, y la tercera sale de restar las dos x conocidas:`,
+        ['Con la curva y² = x³ + 1 y la recta y = x + 1, reemplazar la y deja una cúbica cuyas raíces son las x de los tres cortes:',
+          { linea: ['(x + 1)² = x³ + 1   ⇒   x³ − x² − 2x = 0'] },
+          `Las tres raíces suman −b/a = ${f(suma)}, y la tercera sale de restar las dos x conocidas:`,
           { linea: [RA('x₃'), ` = ${f(suma)} − ${f(xs0[0])} − ${f(xs0[1])} = `, RA(f(x3))] },
-          'La computadora no resuelve la cúbica: le basta esa resta, hecha con números de 78 cifras.'],
+          'La computadora no resuelve la cúbica: le basta esa resta, con números de 78 cifras.'],
       ],
       figura: { svg, alt: 'La curva y² = x³ + 1 y la recta y = x + 1, que la corta en tres puntos violeta: (0; 1), (2; 3) y (−1; 0).' },
       pregunta: {
-        texto: `Al reemplazar otra recta en otra curva queda ${poli(Q)} = 0, y dos cortes tienen x = ${f(qr[0])} y x = ${f(qr[1])}. ¿Cuál es la x del tercero?`,
+        texto: `Con otra curva y otra recta, el reemplazo deja ${poli(Q)} = 0, y dos cortes tienen x = ${f(qr[0])} y x = ${f(qr[1])}. ¿Cuál es la x del tercero?`,
         opciones: [
           { id: 'c', texto: f(qr[2]), correcta: true },
           { id: 'signo', texto: f(-qs - qr[0] - qr[1]), error: 'TAL-SIGNO-VIETE',
@@ -564,6 +570,8 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): el giro de una planta real es «unos 137,5°»; el que es raíz exacta de
+  // x² − 3x + 1 es el del modelo de Vogel, y el párrafo 2 ahora lo dice.
   const MUNDO_RACIONALES = (() => {
     const giro = (3 - Math.sqrt(5)) / 2, grados = 360 * giro, P = x => x * x - 3 * x + 1;
     const Q = x => x * x + 3 * x - 1, qr = (Math.sqrt(13) - 3) / 2;   // la pregunta: x² + 3x − 1 = 0, raíz ≈ 0,303
@@ -582,7 +590,7 @@
       hecho: 'El girasol reparte sus semillas con un giro irracional',
       parrafos: [
         `En la cabeza de un girasol, cada semilla nueva nace girada unos ${f(grados, 1)}° respecto de la anterior, que es casi exactamente ${f(giro, 3)} de vuelta. Si ese giro fuera una fracción como 2/5 de vuelta, la sexta semilla caería en la misma dirección que la primera, y las semillas formarían cinco rayos rectos con huecos vacíos entre ellos.`,
-        ['Esa parte de vuelta es una raíz de un polinomio con coeficientes enteros, y la lista de candidatos racionales que deja la regla es muy corta:',
+        ['En el modelo de Vogel, esa parte de vuelta es una raíz exacta de un polinomio con coeficientes enteros, y la lista de candidatos racionales que deja la regla es muy corta:',
           { linea: ['x² − 3x + 1 = 0;   candidatos: ', NP('1'), ' y ', NP('−1')] },
           { linea: [`P(1) = ${f(P(1))};   P(−1) = ${f(P(-1))}`] },
           'Ninguno de los dos da 0, así que el giro no es una fracción: ninguna dirección se repite, y las semillas se reparten parejas, sin rayos ni huecos.'],
@@ -606,17 +614,20 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): «una raíz real vale 1» se daba por dicho sin decir de dónde sale. La regla
+  // asegura que hay una raíz real (y con ella una recta que el giro deja en su sitio); que esa recta no quede de cabeza sale
+  // de otra propiedad de los giros, y ahora el texto separa las dos cosas en vez de colar la segunda.
   const MUNDO_PAREJA = {
     hecho: 'En cada saque, dos puntos del balón repiten su lugar',
     parrafos: [
       'En un partido de fútbol, el balón se coloca en el centro de la cancha para el primer saque y otra vez después de cada gol. Entre un saque y otro rueda, vuela y gira de muchas maneras, pero al volver al centro siempre hay dos puntos de su superficie justo donde estaban en el primer saque.',
-      ['Llevar el balón de una posición a la otra equivale a un solo giro alrededor de su centro, y ese giro se describe con una ecuación de tercer grado con coeficientes reales. Sus raíces no reales llegan en pareja, así que las tres raíces se reparten de una de estas dos formas:',
+      ['Llevar el balón de una posición a la otra equivale a un solo giro alrededor de su centro. Para hallar su eje se plantea una ecuación de tercer grado con coeficientes reales, cuyas raíces reales marcan las rectas que el giro deja en su sitio, y sus raíces no reales llegan en pareja:',
         { linea: ['3 = ', RA('1 real'), ' + 2 no reales'] },
         { linea: ['o bien   3 = ', RA('3 reales')] }],
-      ['Siempre queda al menos una raíz real, y en un giro como este una raíz real vale 1 y marca la recta que no se mueve, el eje. Los dos puntos donde ese eje sale del balón son los que no cambiaron de lugar, como demostró Leonhard Euler en 1775.'],
+      ['En los dos casos queda una raíz real, y con ella el eje, una recta que el giro no saca de su sitio. Como un giro no refleja el balón como un espejo, el eje tampoco queda de cabeza, y sus dos puntas siguen en su lugar, como demostró Leonhard Euler en 1775.'],
     ],
     pregunta: {
-      texto: 'El giro de una hoja sobre la mesa, alrededor de un punto, se describe con una ecuación de segundo grado con coeficientes reales. ¿Tiene siempre una raíz real?',
+      texto: 'Para el giro de una hoja sobre la mesa, alrededor de un punto, se plantea una ecuación de segundo grado con coeficientes reales. ¿Tiene siempre una raíz real?',
       orden: 'fijo',
       opciones: [
         { id: 'c', texto: 'No siempre: sus dos raíces pueden ser una pareja no real', correcta: true },
@@ -632,6 +643,8 @@
     fuente: 'Teorema de rotación de Euler (1775); ejercicio «Fixed point on football», Wikiversity.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): «y la lente queda redonda» no se seguía del perfil par; ahora dice que el
+  // perfil, girado alrededor del centro, forma la lente entera.
   const MUNDO_BICUAD = (() => {
     const u1 = 16, u2 = 25, b = -(u1 + u2), c = u1 * u2;   // la pregunta: u² − 41u + 400 = 0
     // Corte de una lente: el perfil es el mismo a los dos lados del centro; una altura marca dos puntos opuestos.
@@ -653,10 +666,10 @@
       hecho: 'Las lentes del celular solo usan potencias pares',
       parrafos: [
         'Las lentes de la cámara de un celular son piezas de plástico moldeado que no son trozos de una esfera. Su perfil, la altura de la superficie a la distancia r del centro, se escribe con potencias pares de r: un término base que depende de r² y otros de ajuste con r⁴, r⁶ y r⁸.',
-        ['Como r y −r tienen el mismo cuadrado, el perfil sale igual a los dos lados del centro, y la lente queda redonda. ',
-          'Para buscar una altura se cambia r² por u, y cada u positivo da dos puntos opuestos del corte:',
+        ['Como r y −r tienen el mismo cuadrado, el perfil sale igual a los dos lados del centro, y al girarlo se forma la lente entera. ',
+          'Para buscar una altura se cambia r² por u, y cada u positivo da dos puntos opuestos:',
           { linea: [VA('u'), ' = r²   ⇒   r = √', VA('u'), '   o   r = −√', VA('u')] },
-          'Son los extremos de un mismo anillo, que tiene esa altura en toda su vuelta.'],
+          'Son los extremos de un anillo que tiene esa altura en toda su vuelta.'],
       ],
       figura: { svg, alt: 'Corte de una lente: su perfil es igual a los dos lados del centro, y una línea de altura fija lo corta en dos puntos violeta, r y −r.' },
       pregunta: {
@@ -675,19 +688,26 @@
     };
   })();
 
+  // Revisión del Escribidor Escribano (29 nov): la placa que deja una arteria en la mitad y «pasa la mitad de la sangre»
+  // eran engañosos como medicina (en reposo, el cuerpo compensa una arteria angosta dilatando los vasos finos hasta que el
+  // estrechamiento es grande). El hecho pasa a lo que la ley sí explica en el cuerpo: los vasos más finos regulan el flujo
+  // angostándose un poco, como los de la piel con frío (HyperPhysics, «Poiseuille's Law»; Alba, Castellani y Charkoudian,
+  // Experimental Physiology 104, 2019, sobre la vasoconstricción de la piel por frío; verificado en la web el 29 nov).
+  // Sigue siendo física de fluidos con viscosidad, que el curso de Física no enseña (fisica/fluidos.js trabaja sin ella):
+  // queda anotado para Gerson.
   const MUNDO_BINOMICA = (() => {
     const mitad = Math.pow(0.5, 1 / 4), baja = Math.round((1 - mitad) * 100), den = 81, q = Math.pow(1 / den, 1 / 4);
     return {
-      hecho: 'Una arteria algo angosta deja pasar mucha menos sangre',
+      hecho: 'Angostar un poco un vaso frena mucho la sangre',
       parrafos: [
-        ['Por un vaso sanguíneo, con la misma presión, la sangre que pasa en cada segundo crece con la cuarta potencia del radio: es la ley de Poiseuille. Si una placa de grasa deja el radio de una arteria en la mitad, el flujo baja dieciséis veces, porque un medio a la cuarta es esto:',
+        ['Por un vaso sanguíneo, con la misma presión, la sangre que pasa en cada segundo crece con la cuarta potencia del radio: es la ley de Poiseuille. Si el radio de un vaso queda en la mitad, el flujo baja dieciséis veces, porque un medio a la cuarta es esto:',
           { linea: ['(1/2)⁴ = 1/16'] }],
-        ['Al revés, para saber cuánto se estrecha el radio si el flujo queda en la mitad, se resuelve una ecuación de dos términos:',
+        ['Al revés, si el flujo debe quedar en la mitad, el radio cumple una ecuación de dos términos:',
           { linea: ['x⁴ = 1/2   ⇒   x ≈ ', RA(f(mitad)), '   o   x ≈ ', RA(f(-mitad))] },
-          `Tiene dos raíces reales y opuestas y dos no reales, y solo la positiva es un radio. Basta que el radio baje un ${baja} % para que pase la mitad de la sangre.`],
+          `De sus cuatro raíces, solo la positiva es un radio: basta angostarlo un ${baja} %. Por eso el cuerpo regula la sangre angostando un poco sus vasos más finos, como pasa en la piel con frío, para perder menos calor.`],
       ],
       pregunta: {
-        texto: `Si el flujo de una arteria quedara en 1/${den} del normal, con la misma presión, el radio cumpliría x⁴ = 1/${den}. ¿Qué parte del radio normal le queda?`,
+        texto: `Si el flujo de un vaso quedara en 1/${den} del normal, con la misma presión, el radio cumpliría x⁴ = 1/${den}. ¿Qué parte del radio normal le queda?`,
         orden: 'fijo',
         opciones: [
           { id: 'c', texto: fr(1, Math.round(1 / q)), correcta: true },
@@ -700,7 +720,7 @@
         ],
         porque: `En x⁴ = 1/${den}, n = 4 es par y el número es positivo: hay dos raíces reales opuestas, 1/${Math.round(1 / q)} y −1/${Math.round(1 / q)}. Solo 1/${Math.round(1 / q)} es un radio; las otras dos raíces no son reales.`,
       },
-      fuente: 'OpenStax, College Physics 2e, §12.4 «Viscosity and Laminar Flow; Poiseuille’s Law»: el flujo crece con r⁴.',
+      fuente: 'OpenStax, College Physics 2e, §12.4 (flujo ∝ r⁴); Alba y otros, Exp. Physiol. 104 (2019): la piel con frío.',
     };
   })();
 
