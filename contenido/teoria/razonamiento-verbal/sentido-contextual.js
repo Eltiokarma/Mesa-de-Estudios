@@ -353,6 +353,33 @@
     respuesta: [buena(R.buena), ': ', R.sop.alternativas.find(a => a.id === R.buena).t],
   }, extra);
 
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; pase del 29 nov): la etiqueta de los libros de Biología de Cobb
+  // County (Georgia), que un juez mandó quitar en 2005. En el libro de ciencias, la pista (el tema) pide la acepción
+  // científica de «teoría»; la etiqueta usaba la de la calle. La pregunta, con otra teoría de un libro de Ciencias.
+  // La hoja del libro es propia (no copia la etiqueta). Fuentes: Education Week (enero de 2005) y la definición de
+  // teoría de la Academia Nacional de Ciencias de EE. UU. («explicación bien sustentada»).
+  const LIBRO_TEORIA = papel('cuaderno', 'Libro de ejemplo', 'La evolución', 'el libro de Biología', 'alumnos de secundaria',
+    [oracion('t1', 'La [w:teoría] de la evolución [p:explica cómo cambian los seres vivos y la sostienen los fósiles y el ADN].')]);
+  const MUNDO_1 = {
+    hecho: 'Un juez mandó quitar una etiqueta sobre la palabra teoría',
+    parrafos: [
+      'En 2002, un distrito escolar de Georgia, en Estados Unidos, pegó en sus libros de Biología una etiqueta que decía que la evolución es una teoría y no un hecho. En enero de 2005, un juez federal ordenó quitarla, porque daba a los alumnos una idea equivocada del valor que la evolución tiene para la ciencia.',
+      ['La etiqueta usaba la acepción de la calle, en la que una teoría es una suposición. En un libro de ciencias la pista es el tema mismo, y en esa acepción una teoría es una explicación que muchas pruebas sostienen:',
+        { linea: [cubre('libro de ciencias'), ' → ', { negrita: 'teoría' }, ' = ', justo('explicación sostenida por pruebas')] },
+        'Por eso «suposición» no reemplaza a «teoría» en un libro de Biología: le cambia lo que dice la oración.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: LIBRO_TEORIA, estado: { marcas: { t1w: 'f', t1p: 'i' } } },
+    pregunta: {
+      texto: 'Un libro de Ciencias dice: «La teoría de la tectónica de placas explica por qué tiembla tanto en el Perú». ¿Qué expresión reemplaza a «teoría» en esa oración?',
+      opciones: opciones('explicación que las pruebas respaldan', [
+        ['suposición que nadie comprobó', 'RV18', 'Es una acepción de «teoría», bien: la de la calle. Pero la oración está en un libro de Ciencias y explica los sismos, y en esa acepción la teoría está sostenida por pruebas.'],
+        ['opinión personal de quien escribió el libro', 'RV19', 'Una opinión también es algo que se piensa, bien. Pero no dice lo mismo: la tectónica de placas no es lo que piensa el autor, sino lo que muestran las mediciones de muchos científicos.'],
+      ]),
+      porque: 'La pista es el libro de Ciencias y lo que la teoría explica, los sismos. En esa acepción, una teoría es una explicación que muchas pruebas sostienen, y su reemplazo tiene que ser de esa acepción.',
+    },
+    fuente: 'Selman contra el distrito escolar de Cobb County, fallo de enero de 2005 (Education Week); Academia Nacional de Ciencias de EE. UU.',
+  };
+
   const acepcion = {
     id: 'acepcion',
     titulo: 'La oración elige la acepción',
@@ -425,6 +452,7 @@
       voz: 'Vuelve a esta regla cuando dudes con una palabra.',
       condicion: 'el reemplazo, puesto en lugar de la palabra, deja la oración diciendo lo mismo (sinónimo) o lo contrario (antónimo).',
     },
+    mundo: MUNDO_1,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -709,6 +737,35 @@
       respuesta: [buena('E'), ': una queja por el precio'] },
   ];
 
+  // «En el mundo» de la idea 2: el experimento de Loftus y Palmer (1974). Los dos verbos tienen la misma denotación
+  // (el choque) y el violento suma una connotación que sube la velocidad recordada (34,0 y 40,8 millas por hora, que el
+  // código pasa a km/h) y los vidrios rotos que nadie vio (16 y 7 de cada 50). En inglés eran «hit» y «smashed»; aquí
+  // van como «se golpearon» y «se destrozaron». Sin heridos: eran películas de choques de tránsito para enseñar.
+  // La pregunta: la pregunta de un policía a un testigo que no empuja la respuesta.
+  const KMH = mph => Math.round(mph * 1.609344);
+  const HOJA_LOFTUS = papel('cuaderno', 'Hoja de ejemplo', 'Dos preguntas, una película', 'quienes hicieron el experimento', 'cada grupo de estudiantes',
+    [oracion('v1', '¿A qué velocidad iban los autos cuando [w:se golpearon]?'), oracion('v2', '¿A qué velocidad iban los autos cuando [q:se destrozaron]?')]);
+  const MUNDO_2 = {
+    hecho: 'Un verbo cambió la velocidad que calcularon unos testigos',
+    parrafos: [
+      'En 1974, los psicólogos Elizabeth Loftus y John Palmer mostraron a unos estudiantes películas de choques entre autos y les preguntaron a qué velocidad iban. A unos les preguntaron por los autos que «se golpearon» y a otros, por los autos que «se destrozaron», y cada grupo calculó una velocidad distinta.',
+      ['Los dos verbos tienen la misma denotación, el choque, pero el segundo suma una connotación de violencia:',
+        { linea: [cubre('se golpearon'), ` → unos ${KMH(34.0)} km/h   ·   `, prop('se destrozaron'), ` → unos ${KMH(40.8)} km/h`] },
+        'Una semana después, 16 de los 50 estudiantes del verbo violento dijeron haber visto vidrios rotos, contra 7 de los 50 del otro, y en la película no había ninguno.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: HOJA_LOFTUS, estado: { marcas: { v1w: 'f', v2q: 'o' } } },
+    pregunta: {
+      texto: 'Un policía va a preguntarle a un testigo por un choque en una avenida de Juliaca. ¿Qué pregunta no le empuja la respuesta con lo que valora?',
+      opciones: opciones('¿A qué velocidad iban los autos cuando chocaron?', [
+        ['¿A qué velocidad iban los autos cuando se destrozaron?', 'RVS2', 'Pregunta lo mismo, bien: la velocidad. Pero «se destrozaron» suma violencia, y esa connotación empuja al testigo a recordar autos más rápidos, como en el experimento.'],
+        ['¿A qué velocidad iban los autos cuando apenas se rozaron?', 'RVS3', 'Parece prudente no exagerar, bien. Pero «apenas se rozaron» empuja hacia el otro lado: le quita fuerza al choque y puede hacer recordar autos más lentos.'],
+        ['¿Verdad que iban demasiado rápido?', 'RVS7', 'Habla de la velocidad, bien. Pero ya trae la opinión de quien pregunta, «demasiado rápido», y el testigo solo tiene que decir que sí.'],
+      ]),
+      porque: '«Chocaron» describe lo que pasó sin juzgar cuánta violencia hubo. Un verbo con connotación, de más o de menos, se cuela en la memoria del testigo, como pasó con «se destrozaron».',
+    },
+    fuente: 'E. Loftus y J. Palmer, «Reconstruction of automobile destruction», Journal of Verbal Learning and Verbal Behavior (1974).',
+  };
+
   const denotaConnota = {
     id: 'denota-connota',
     titulo: 'Lo que dice y cómo valora',
@@ -780,6 +837,7 @@
       voz: 'Vuelve a esta regla cuando dudes con una palabra.',
       condicion: 'el reemplazo describe lo mismo y valora igual, con la misma fuerza: «esquelético» no reemplaza a «delgado».',
     },
+    mundo: MUNDO_2,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1054,6 +1112,34 @@
       respuesta: [buena('E'), ': expresaron'] },
   ];
 
+  // «En el mundo» de la idea 3: «posibilidad seria» en un informe de inteligencia de EE. UU. de 1951, que los colegas
+  // de Sherman Kent leyeron desde 20 % hasta 80 % (Kent, «Words of Estimative Probability», 1964; no se nombra el país
+  // del informe para no centrar el hecho en una guerra). El comodín encaja en todo y dice poco; el IPCC usa palabras
+  // con un tramo fijo (AR6, resumen en español: muy probable 90 % a 100 %, probable 66 % a 100 %). La pregunta, con 70 %:
+  // «probable» es la que no choca y dice más. El informe de la figura es un ejemplo propio.
+  const INFORME_CLIMA = papel('folleto', 'Informe de ejemplo', 'Lluvias del próximo verano', 'un equipo de clima', 'las autoridades',
+    [oracion('k1', 'Es [w:muy probable] que llueva menos en el sur, [q:con un 92 % de probabilidad].')]);
+  const MUNDO_3 = {
+    hecho: 'Una frase vaga dijo una cosa distinta a cada analista',
+    parrafos: [
+      'En 1951, un informe de inteligencia de Estados Unidos dijo que un suceso que se temía era una «posibilidad seria». Sherman Kent, que dirigía la oficina que lo escribió, preguntó después a sus colegas qué probabilidad habían querido decir, y las respuestas fueron desde 20 % hasta 80 %.',
+      ['«Posibilidad seria» encaja en casi cualquier pronóstico, como un comodín, y por eso dice poco. El IPCC, el grupo de la ONU que evalúa el clima, usa palabras precisas, cada una con su tramo:',
+        { linea: [justo('muy probable'), ': de 90 % a 100 %   ·   ', justo('probable'), ': de 66 % a 100 %'] },
+        'Así, quien lee «muy probable» en un informe del clima sabe cuánto se espera que pase, sin adivinar.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: INFORME_CLIMA, estado: { marcas: { k1w: 'f', k1q: 'i' } } },
+    pregunta: {
+      texto: 'Un informe del clima calcula un 70 % de probabilidad de que el próximo verano sea más seco. Con la escala del IPCC, ¿qué oración es la más precisa?',
+      opciones: opciones('Es probable que ocurra', [
+        ['Es muy probable que ocurra', 'RV23', 'Dice que se espera, bien. Pero «muy probable» pide 90 % o más, y 70 % no llega: la palabra choca con el número del informe.'],
+        ['Es posible que ocurra', 'RVS4', 'No es falsa, bien. Pero «posible» encaja con 10 % y con 90 %, como un comodín, y no dice cuánto se espera que ocurra.'],
+        ['Es seguro que ocurrirá', 'RVS3', 'Va en la misma dirección, bien. Pero «seguro» es mucho más fuerte: con 70 %, de cada diez casos así, unos tres no ocurren.'],
+      ]),
+      porque: 'El 70 % cae en el tramo de «probable», de 66 % a 100 %, y no llega al de «muy probable». «Posible» no choca, pero encaja con cualquier número y dice menos.',
+    },
+    fuente: 'Sherman Kent, «Words of Estimative Probability» (CIA, 1964); IPCC, Sexto Informe, resumen para responsables de políticas (2021).',
+  };
+
   const precision = {
     id: 'palabra-precisa',
     titulo: 'La palabra precisa',
@@ -1125,6 +1211,7 @@
       voz: 'Vuelve a esta regla cuando dudes con una palabra.',
       condicion: 'la palabra va con el objeto, el tiempo y el resto de la oración, y dice más que un comodín.',
     },
+    mundo: MUNDO_3,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1400,6 +1487,33 @@
       respuesta: [buena('E'), ': sacó de su lugar'] },
   ];
 
+  // «En el mundo» de la idea 4: la primera imagen de un agujero negro (Event Horizon Telescope, M87, 10 de abril de
+  // 2019; unos 6500 millones de veces la masa del Sol). La NASA explica que no son agujeros sino materia apretada en un
+  // espacio pequeño: leído en sentido literal, «agujero» no encaja con la masa del texto, y se busca el parecido (lo que
+  // cae no sale, ni la luz, y se ve negro). La pregunta, con otra metáfora de un libro de ciencias (la mitocondria).
+  // El folleto del planetario es un ejemplo propio.
+  const FOLLETO_M87 = papel('folleto', 'Folleto de ejemplo', 'La primera foto', 'el planetario', 'los visitantes',
+    [oracion('a1', 'El [w:agujero] negro de M87 [p:tiene unos 6500 millones de veces la masa del Sol].')]);
+  const MUNDO_4 = {
+    hecho: 'Un agujero negro no es un hueco en el espacio',
+    parrafos: [
+      'En abril de 2019, un equipo internacional de astrónomos mostró la primera imagen de un agujero negro, en la galaxia M87: un anillo de luz alrededor de una mancha oscura. La NASA explica que, a pesar de su nombre, un agujero negro no es un hueco, sino muchísima materia apretada en un espacio muy pequeño.',
+      ['Leído en sentido literal, «agujero» no encaja con lo que dice el texto, porque un hueco no tiene masa y este tiene la de miles de millones de soles. Entonces se busca el parecido:',
+        { linea: [{ negrita: 'agujero' }, ': lo que cae adentro ', justo('no vuelve a salir, ni la luz')] },
+        'Por eso el centro de la imagen se ve negro, como la boca de un pozo sin fondo.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: FOLLETO_M87, estado: { marcas: { a1w: 'f', a1p: 'i' } } },
+    pregunta: {
+      texto: 'Un libro de Biología dice: «La mitocondria es la central eléctrica de la célula». ¿Cómo se lee «central eléctrica» en esa oración?',
+      opciones: opciones('En sentido figurado: produce la energía que la célula usa', [
+        ['En sentido literal: genera corriente eléctrica con cables y enchufes', 'RVS5', 'Es lo que hace una central eléctrica de verdad, bien. Pero una célula no tiene cables ni enchufes: leída tal cual, la expresión no encaja con el libro de Biología.'],
+        ['En sentido figurado: es la parte que manda a las demás', 'RV21', 'Viste bien que la expresión va en sentido figurado. Pero el parecido está en otro rasgo: una central eléctrica no da órdenes, sino que entrega energía.'],
+      ]),
+      porque: 'Una célula no tiene cables, así que la lectura literal no encaja. El parecido es lo que hace una central eléctrica: entrega energía, como la mitocondria a su célula.',
+    },
+    fuente: 'NASA Ciencia, «Agujeros negros» (ciencia.nasa.gov); Event Horizon Telescope, imagen de M87 presentada el 10 de abril de 2019.',
+  };
+
   const figurado = {
     id: 'sentido-figurado',
     titulo: 'Literal o figurado',
@@ -1471,6 +1585,7 @@
       voz: 'Vuelve a esta regla cuando dudes con una expresión.',
       condicion: 'la lectura figurada encaja con todo el texto y con su tono; si la literal ya encaja, se queda la literal.',
     },
+    mundo: MUNDO_4,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {
@@ -1746,6 +1861,35 @@
       respuesta: [buena('E'), ': secos y sin vida'] },
   ];
 
+  // «En el mundo» de la idea 5: la revisión de Swanborn y de Glopper (Review of Educational Research, 1999), 20
+  // experimentos: al leer, se aprende cerca del 15 % de las palabras desconocidas que se encuentran. Lo aprendido sale
+  // de las pistas del texto; la cuenta de 1000 palabras nuevas es un supuesto propio y la hace el código. La pregunta,
+  // con una pista de ejemplos («versátil»). La hoja de la figura es un ejemplo propio (la yareta, con una explicación).
+  const N_NUEVAS = 1000, P_APRENDE = 0.15;
+  const coma = x => String(x).replace('.', ',');
+  const HOJA_YARETA = papel('cuaderno', 'Lectura de ejemplo', 'Plantas de la puna', 'el libro de Comunicación', 'alumnos de 5.º',
+    [oracion('y1', 'La [w:yareta], [p:una planta que forma cojines verdes y duros], crece en la puna.')]);
+  const MUNDO_5 = {
+    hecho: 'Leyendo se aprenden palabras que nadie te explicó',
+    parrafos: [
+      'En 1999, los investigadores Swanborn y de Glopper juntaron los resultados de 20 experimentos y encontraron que, al leer un texto, los alumnos aprenden cerca del 15 % de las palabras desconocidas que encuentran, sin que nadie se las explique. La proporción cambia con el grado y con lo bien que lee cada alumno.',
+      ['Esas palabras se aprenden con las pistas que trae el texto, como una explicación, un ejemplo, un contraste o una consecuencia. Si en un año lees textos con mil palabras nuevas, la cuenta da:',
+        { linea: [`${N_NUEVAS} × ${coma(P_APRENDE)} = `, justo(`${Math.round(N_NUEVAS * P_APRENDE)} palabras`)] },
+        'Por eso leer mucho agranda el vocabulario, aunque cada texto enseñe pocas palabras.'],
+    ],
+    figura: { pieza: 'rv-soporte', datos: HOJA_YARETA, estado: { marcas: { y1w: 'f', y1p: 'i' } } },
+    pregunta: {
+      texto: 'Un aviso del mercado dice: «La quinua es un grano versátil: con ella se hacen sopas, panes, refrescos y hasta galletas». ¿Qué significa «versátil»?',
+      opciones: opciones('que sirve para muchos usos distintos', [
+        ['que crece bien en el altiplano', 'RVS7', 'Es cierto que la quinua crece en el altiplano. Pero el aviso no lo dice: es una idea tuya, y el significado sale de lo que el texto sí trae.'],
+        ['que alimenta mucho más que otros granos del mercado', 'RV19', 'Habla de la comida, bien, como el aviso. Pero lo que viene después de los dos puntos no dice cuánto alimenta, sino cuántas cosas se hacen con la quinua.'],
+        ['que sirve para una sola comida', 'RVS1', 'Buscaste un significado en el aviso, bien. Pero los ejemplos dicen lo contrario: sopas, panes, refrescos y galletas son muchas comidas, no una.'],
+      ]),
+      porque: 'La pista va después de los dos puntos: unos ejemplos, sopas, panes, refrescos y galletas. Si con la quinua se hace todo eso, versátil es lo que sirve para muchos usos distintos.',
+    },
+    fuente: 'M. Swanborn y K. de Glopper, «Incidental word learning while reading: a meta-analysis», Review of Educational Research (1999).',
+  };
+
   const inferencia = {
     id: 'inferir-significado',
     titulo: 'El significado sale de las pistas',
@@ -1818,6 +1962,7 @@
       voz: 'Vuelve a esta regla cuando te encuentres una palabra nueva.',
       condicion: 'la pista está en el texto y habla de la palabra; una idea propia o un detalle cercano no bastan.',
     },
+    mundo: MUNDO_5,
     resuelve: {
       pieza: 'rv-soporte',
       generar(s) {

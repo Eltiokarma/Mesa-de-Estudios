@@ -47,6 +47,8 @@ function figuras(idea) {
     out.push({ q: `ahora tú ${s}`, pieza: idea.ahoraTu.pieza, d: A.dibujo, antes: true }, { q: `ahora tú ${s} solución`, pieza: idea.ahoraTu.pieza, d: A.solucion.dibujo });
   }
   idea.ejemplos.forEach((e, k) => out.push({ q: `ejemplo ${k + 1}`, pieza: e.figura.pieza, d: e.figura, antes: true }));
+  // «En el mundo» (29 nov): su figura ya trae las marcas, porque muestra el hecho; no es una pregunta sin responder.
+  if (idea.mundo && idea.mundo.figura) out.push({ q: 'mundo', pieza: idea.mundo.figura.pieza || idea.pieza, d: idea.mundo.figura });
   return out;
 }
 // La palabra en negrita de un soporte.
@@ -55,6 +57,7 @@ const negrita = d => { for (const h of d.hojas || []) for (const o of h.oracione
 function preguntas(idea) {
   const out = [], ps = idea.predice;
   out.push({ q: 'predice', ops: ps.opciones.map(o => ({ t: o.texto, ok: !!o.correcta, error: o.error })), codigos: true });
+  if (idea.mundo) out.push({ q: 'mundo', ops: idea.mundo.pregunta.opciones.map(o => ({ t: o.texto, ok: !!o.correcta, error: o.error })), codigos: true });
   const vistos = new Set();
   for (let s = 0; s < SEMILLAS; s++) {
     const A = idea.ahoraTu.generar(s), k = plano(A.pregunta) + JSON.stringify(A.dibujo.datos);
@@ -195,7 +198,7 @@ test('ninguna palabra de dos lecturas para un alumno peruano', () => {
   // «caliente» (enojado), «vivo» (astuto), «fresco» (descarado), «bravo», «rico», «jalar», «palta» (vergüenza), «piña»
   // (mala suerte), «prendido», «despierto» (listo): en una oración sin contexto se leen de dos maneras.
   const MALOS = /\b(caliente|calientes|vivo|viva|fresco|fresca|bravo|brava|rico|rica|jalar|jaló|piña|prendido|despierto)\b/i;
-  const todo = JSON.stringify(IDEAS.map(i => [i.lee, i.juega.controles, i.predice.opciones, i.ejemplos.map(e => [e.enunciado, e.figura.datos]),
+  const todo = JSON.stringify(IDEAS.map(i => [i.lee, i.mundo, i.juega.controles, i.predice.opciones, i.ejemplos.map(e => [e.enunciado, e.figura.datos]),
     [...Array(12).keys()].map(s => [i.ahoraTu.generar(s).opciones, i.ahoraTu.generar(s).dibujo.datos, i.resuelve.generar(s).dibujo.datos])]));
   const m = todo.match(MALOS);
   assert.ok(!m, `aparece «${m && m[0]}»`);
@@ -214,7 +217,7 @@ test('las oraciones en trozos dicen lo mismo que su texto entero (el texto alter
 
 // ---------- Cierre (19 nov): auditor y lectores en frío A y B (rutinas/auditoria/ y rutinas/frio/) ----------
 // Cada prueba falla con la versión de antes del cierre.
-const TODO = () => JSON.stringify(IDEAS.map(i => [i.titulo, i.temas, i.pregunta, i.actividad, i.lee, i.juega.consigna, i.juega.mision.texto, i.juega.leyenda, i.juega.controles,
+const TODO = () => JSON.stringify(IDEAS.map(i => [i.titulo, i.temas, i.pregunta, i.actividad, i.lee, i.mundo, i.juega.consigna, i.juega.mision.texto, i.juega.leyenda, i.juega.controles,
   i.predice, i.mira.pasos, i.regla, i.ejemplos.map(e => [e.enunciado, e.datos, e.figura.datos, e.solucion, e.respuesta]),
   [...Array(12).keys()].map(s => [i.resuelve.generar(s), i.ahoraTu.generar(s)])]).concat(def.glosario));
 const soportes = () => IDEAS.flatMap(i => figuras(i).map(f => f.d.datos));
