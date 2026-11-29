@@ -615,6 +615,9 @@
     fuente: 'Medio grado en los ocho cortes de un marco deja una cuña de 4°: Fine Woodworking (2011) y Popular Woodworking, sobre ingletes.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se juzgó si es un problema con contexto. Se
+  // queda: la consecuencia es real (unir n centrales todas con todas pide n(n − 1)/2 enlaces, y por eso las redes troncales
+  // usan anillos y no mallas completas), y la regla de esta idea es justo la que mide lo que falta. Sin cambios de texto.
   // Idea 3: la red de fibra en anillo (Wikipedia, «Network topology» y «Ring network»): n cables; unir todas con todas
   // pide n(n − 1)/2, y los que faltan son las diagonales, n(n − 3)/2. Texto con 7 centrales (14), pregunta con 13 (65).
   const RED = 7, RED2 = 13, nDiag = n => n * (n - 3) / 2;
@@ -710,6 +713,10 @@
     fuente: 'Clivaje a 56° y 124° en los anfíboles y a 87° y 93° en los piroxenos: Britannica, «amphibole»; Universidad de Minnesota, «Pyroxene».',
   };
 
+  // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la hoja A4 ya es el objeto de la idea 5 de
+  // proporcionalidad-y-semejanza (A4 a A3), así que aquí la hoja pasa a ser una hoja de cuaderno, sin medidas: el doblez
+  // da un cuadrado con cualquier hoja rectangular. HOJA queda solo para las proporciones del dibujo. La opción «la hoja A4
+  // tiene una forma especial» pasa a «sus cuatro esquinas son rectas» (creer que basta el rectángulo).
   // Idea 5: el cuadrado de papel que sale de una hoja A4 (21 por 29,7 cm, ISO 216) doblando una esquina sobre el borde
   // largo y cortando la tira (Origami Resource Center, «How to cut a square from a rectangle»). El doblez es la diagonal
   // AC del pedazo y, como todo doblez, queda perpendicular a BD, la línea entre la esquina B y el punto D donde cayó. La
@@ -729,20 +736,19 @@
       ${tx(C[0] + 10, C[1] + 5, 'C', 'font-weight="800" fill="currentColor"')}
       ${tx(D[0] - 10, D[1] + 5, 'D', 'text-anchor="end" font-weight="800" fill="currentColor"')}
       ${tx(C[0] + 12, C[1] - 36, 'doblez', 'style="fill:var(--c-o)" font-weight="700"')}
-      ${tx(x0 - 12, y0 + HOJA.a * s / 2 + 5, `${f(HOJA.a)} cm`, 'text-anchor="end" fill="currentColor"')}
       ${tx(x0 + HOJA.a * s / 2, r1(y0 + (HOJA.a + HOJA.b) * s / 2 + 5), 'tira que se corta', 'text-anchor="middle" fill="currentColor"')}
     </svg>`;
   })();
   const MUNDO5 = {
-    hecho: 'Una hoja A4 doblada en una esquina da un cuadrado',
+    hecho: 'Una hoja doblada en una esquina da un cuadrado',
     parrafos: [
-      `Para hacer una grulla de papel hace falta una hoja cuadrada, y quien tiene una hoja A4, de ${f(HOJA.a)} cm por ${f(HOJA.b)} cm, la saca sin usar regla. Dobla una esquina de arriba hasta que el borde corto quede encima del borde largo, y corta la tira de ${f(HOJA.b - HOJA.a)} cm que sobra abajo.`,
+      'Para hacer una grulla de papel hace falta una hoja cuadrada, y quien solo tiene una hoja de cuaderno la saca sin usar regla. Dobla una esquina de arriba hasta que el borde corto quede encima del borde largo, y corta la tira que sobra abajo.',
       ['Al desdoblar queda un rectángulo, porque sus cuatro esquinas son rectas, y el doblez es su diagonal AC. La esquina B cayó sobre el punto D, y todo doblez queda perpendicular a la línea que une una esquina con el punto donde cae:',
         { linea: junto([dO('AC'), ' ⟂ ', dI('BD')]) },
         'Así, el doblez y esa línea son las dos diagonales de la pieza.'],
     ],
     figura: { svg: svgHoja,
-      alt: `Una hoja A4 con la pieza de arriba, ABCD, de ${f(HOJA.a)} cm de ancho. El doblez es la diagonal AC; la línea punteada BD une la esquina B con el punto D, donde cayó. Abajo queda la tira que se corta.` },
+      alt: `Una hoja de cuaderno con la pieza de arriba, ABCD, que se queda al cortar la tira. El doblez es la diagonal AC; la línea punteada BD une la esquina B con el punto D, donde cayó. Abajo queda la tira que se corta.` },
     pregunta: {
       texto: '¿Por qué la pieza que queda es un cuadrado, aunque nadie haya medido sus cuatro lados?',
       opciones: [
@@ -751,14 +757,18 @@
           siFuera: 'Es cierto que sus diagonales miden lo mismo. Pero eso solo dice que es un rectángulo, y la hoja entera también lo era sin ser cuadrada.' },
         { id: 'medio', texto: 'Sus diagonales se cortan en su punto medio', error: 'GE-PC-medio',
           siFuera: 'Es cierto que sus diagonales se cortan en su punto medio. Pero eso lo cumple todo paralelogramo, también la hoja entera, y no la vuelve cuadrada.' },
-        { id: 'a4', texto: 'La hoja A4 tiene una forma especial', error: 'GE-PC-forma-hoja',
-          siFuera: 'Es cierto que la hoja A4 tiene una forma especial. Pero el doblez da un cuadrado con cualquier hoja rectangular, porque solo usa el borde corto.' },
+        { id: 'rectos', texto: 'Sus cuatro esquinas son rectas', error: 'GE-PC-solo-rectos',
+          siFuera: 'Es cierto que sus cuatro esquinas son rectas. Pero eso la hace rectángulo y nada más: la hoja entera también tenía cuatro esquinas rectas y no era cuadrada.' },
       ],
       porque: 'El doblez es una diagonal y queda perpendicular a la otra. Un rectángulo con diagonales perpendiculares también es rombo, con sus cuatro lados iguales, y lo que es rectángulo y rombo a la vez es un cuadrado.',
     },
-    fuente: 'Cuadrado de 21 cm sacado de una hoja A4 doblando una esquina: Origami Resource Center, «How to cut a square from a rectangle».',
+    fuente: 'Cuadrado sacado de una hoja rectangular doblando una esquina: Origami Resource Center, «How to cut a square from a rectangle».',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): los 58 mm del puente se confirmaron en la web (guías de lutería: «57 a 58 mm
+  // entre centros de las cuerdas en el puente»; las guitarras de inicios del siglo XIX tenían 39 mm en la cejuela y 59 en el
+  // puente). Los 43 mm de la cejuela no se pudieron confirmar desde esta sesión (la búsqueda solo da el ancho de la cejuela,
+  // de 50 a 52 mm); el texto ya dice «unos 43 mm», que cuadra con ese ancho menos los bordes. Queda por confirmar.
   // Idea 6: las cuerdas de una guitarra clásica. Entre las de los extremos, 43,1 mm en la cejuela (Graph Tech NuBone;
   // se escribe «unos 43 mm») y unos 58 mm en el puente (guías de luthería: 57 a 58 mm). El traste 12 está a la mitad del
   // largo de la cuerda (Wikipedia, «Fret»): va por la mediana, (58 + 43) ÷ 2 = 50,5 mm. Pregunta: 36 y 50 → 43 mm.
@@ -805,7 +815,7 @@
       ],
       porque: `El traste 12 va por la mediana del trapecio de las dos cuerdas de los extremos, así que su separación es la semisuma de las bases: (${mm(GUI2.puente)} + ${mm(GUI2.ceja)}) ÷ 2 = ${mm(GUI2.medio)}.`,
     },
-    fuente: 'Cuerdas a 43,1 mm en la cejuela (Graph Tech NuBone) y a unos 58 mm en el puente; el traste 12, a la mitad (Wikipedia, «Fret»).',
+    fuente: 'Cuerdas a unos 43 mm en la cejuela (Graph Tech NuBone) y a 57 o 58 mm en el puente (lutería); el traste 12, a la mitad (Wikipedia, «Fret»).',
   };
 
   const sumaIdea = {
