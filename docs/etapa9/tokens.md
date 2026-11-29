@@ -142,3 +142,4 @@ contra los límites semanales de los planes.
 | fisica.impulso-y-choques | «En el mundo» (6 ideas) | 284 843 | 21 min 54 s | 81 herramientas |
 | fisica.estatica | (segundo aviso del mismo agente) | 294 644 total | 31 min | — |
 | física B (parabólico, circular, estática) | revisión del Escribidor Escribano | 284 260 | 20 min | 84 herramientas |
+| física C (dinámica, gravitación, impulso) | revisión del Escribidor Escribano | 276 909 | 22 min | 55 herramientas |
