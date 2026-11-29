@@ -164,3 +164,4 @@ contra los límites semanales de los planes.
 | algebra (revisor A: productos-notables, factorizacion, binomio, exponentes) | revisión de «En el mundo» | 313 595 | 22 min | 95 herramientas |
 | geometria.circunferencia | «En el mundo» (6 ideas) | 308 345 | 25 min | 77 herramientas |
 | geometria.congruencia | «En el mundo» (6 ideas) | 255 935 | 25 min | 74 herramientas |
+| trigonometria.angulo-trigonometrico | «En el mundo» (5 ideas) | 297 940 | 25 min | 73 herramientas |
