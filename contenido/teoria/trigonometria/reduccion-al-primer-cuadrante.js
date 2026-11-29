@@ -207,6 +207,10 @@
         ${remolino(px + 44, py - 20, false)}${remolino(qx + 44, qy + 20, true)}
         ${txt(px + 44, py - 48, 'antihorario', { fs: 15 })}${txt(qx + 44, qy + 58, 'horario', { fs: 15 })}`);
     })();
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): el corte de «unos 5°» se queda, ahora con
+    // fuente: Landsea (NOAA HRD, FAQ A15) pide al menos unos 500 km del ecuador, unos 4,5°, y el Observatorio de Hong
+    // Kong habla de más de 5°; el «7°» que se citó en el piloto no apareció en esas fuentes. Coriolis no está en ninguna
+    // unidad de física (grep en contenido/): el hecho se queda en la paridad del seno, sin explicar la fuerza.
     const ciclones = {
       hecho: 'Los ciclones giran al revés en cada hemisferio',
       parrafos: [
@@ -229,15 +233,18 @@
         ],
         porque: `La latitud de Lima es −${LIMA}°, y como sen(−θ) = −sen θ, su seno vale ≈ ${f(-SLIMA)}: el mismo tamaño que a ${LIMA}° norte, con el signo del sur, que hace girar los ciclones en sentido horario.`,
       },
-      fuente: 'Giro de los ciclones en cada hemisferio y efecto de Coriolis nulo en el ecuador (NOAA); el efecto va con el seno de la latitud.',
+      fuente: 'Giro de los ciclones y Coriolis nulo en el ecuador (NOAA); casi ninguno se forma a menos de 5° (Observatorio de Hong Kong; Landsea, NOAA).',
     };
 
     // 4. El sensor del volante: 420° y 60° dejan el eje igual (sus razones son las mismas).
     const GV = 520, nV = Math.floor(GV / 360), restoV = GV - 360 * nV;
+    // Revisión del Escribidor Escribano (29 nov): «más de una vuelta hacia cada lado» no traía fuente. Ahora dice «algo
+    // más de una vuelta» y cita un caso: Tesla Model S, 2,33 vueltas de tope a tope (manual de servicio), unas 1,17 por
+    // lado; las guías generales dan de 2 a 3 vueltas de tope a tope en autos de pasajeros.
     const volante = {
       hecho: 'El sensor del volante tiene que contar las vueltas',
       parrafos: [
-        'En muchos autos, el volante da más de una vuelta hacia cada lado, y el control de estabilidad necesita saber cuánto lo giraste para frenar una llanta si el auto empieza a patinar. Para medirlo, un sensor magnético mira un imán que gira con el eje y marca, como una brújula, hacia dónde apunta.',
+        'En muchos autos, el volante da algo más de una vuelta hacia cada lado, y el control de estabilidad necesita saber cuánto lo giraste para frenar una llanta si el auto empieza a patinar. Para medirlo, un sensor magnético mira un imán que gira con el eje y marca, como una brújula, hacia dónde apunta.',
         ['Pero el imán vuelve a apuntar igual tras cada vuelta entera, porque quitarle vueltas a un giro no cambia sus razones:',
           { linea: ['sen 420° = sen(420° − 360°) = sen 60°'] },
           'Mirando solo el eje, girar 60° o 420° se ve idéntico, y por eso el sensor de Bosch usa dos engranajes de distinta relación: su combinación da el giro completo, hasta 780° hacia cada lado.'],
@@ -255,7 +262,7 @@
         ],
         porque: `En ${GV}° cabe una vuelta entera, n = ${nV}, y sobran ${GV}° − 360° = ${restoV}°. Ese ángulo tiene las mismas razones que ${GV}°, y el eje apunta igual en los dos casos.`,
       },
-      fuente: 'Sensor de volante de Bosch: dos engranajes de distinta relación y rango de ±780° (Bosch Mobility; hoja de datos LWS).',
+      fuente: 'Sensor Bosch LWS: dos engranajes y ±780° (Bosch Mobility); Tesla Model S: 2,33 vueltas de tope a tope (manual de servicio).',
     };
 
     // 5. Girar una foto 90°: (x, y) pasa a (−y, x); con 10°, las coordenadas salen con decimales.
