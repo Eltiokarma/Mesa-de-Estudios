@@ -178,3 +178,5 @@ contra los límites semanales de los planes.
 | razonamiento-matematico.ordenamiento-de-informacion | «En el mundo» (6 ideas) | 253 124 | 18 min | 103 herramientas |
 | razonamiento-matematico.razonamiento-deductivo | «En el mundo» (5 ideas) | 220 332 | 22 min | 62 herramientas |
 | razonamiento-matematico.razonamiento-inductivo | «En el mundo» (6 ideas) | 294 405 | 22 min | 65 herramientas |
+| trigonometria (revisor: las seis unidades) | revisión de «En el mundo» | 319 062 | 27 min | 98 herramientas |
+| razonamiento-verbal.analogias | «En el mundo» (5 ideas) | 280 037 | 16 min | 52 herramientas |
