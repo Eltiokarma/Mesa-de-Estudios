@@ -509,6 +509,260 @@
       ], cm),
       solucion: { texto: 'Como AG = 2 · GM, se plantea la ecuación:', ecuacion: junto([`3x − ${p} = 2x + ${2 * q}`, FL, `x = ${x}`, FL, 'AG = ', dF(cm(2 * gm))]) } };
   }
+  // ======================= En el mundo (Gerson, 28 nov; docs/teoria.md, 4k) =======================
+  // Un hecho real por idea, después de su regla, que esa regla explica, con una pregunta breve que se responde con ella.
+  // No repite la apertura (el centro de un triángulo de papel doblado) ni los contextos de los juegos y Predice
+  // (cartulina y lápiz, casas y tanque, parque y pileta, pueblos y trochas, avenidas y glorieta). Las cuentas las hace el
+  // código (regla 1) y los datos van con su fuente. Ninguno trae la respuesta de una Predice ni de una misión (8 cm de A;
+  // fuera, al otro lado de BC; 3 m; fuera, más allá de B; 4 circunferencias; los tres centros de la recta de Euler).
+  // Hechos (lista común del pase): vela y centro de esfuerzo; punto Nemo; rótulo de mapas (polylabel); puntos de fuga y
+  // fotos recortadas; sextante y error fijo; ventilador de tres aspas.
+  const fx = (n, d = 2) => Kit.formatear(n, d);
+  const heron = (a, b, c) => { const s = (a + b + c) / 2; return { s, S: Math.sqrt(s * (s - a) * (s - b) * (s - c)) }; };
+
+  // Idea 1: la vela. Vela de 7,2 m de alto: G a un tercio de la altura sobre la botavara.
+  const VELA = { alto: 7.2, base: 3.6 };
+  VELA.g = VELA.alto / 3;
+  const MUNDO_BAR = {
+    hecho: 'El viento empuja la vela en su baricentro',
+    parrafos: [
+      'Quien diseña un velero trata cada vela triangular como si todo el empuje del viento cayera en un solo punto, llamado centro de esfuerzo. ' +
+        'Para ubicarlo en el plano, traza dos medianas de la vela y marca el punto donde se cruzan: el centro de esfuerzo es el baricentro de la vela.',
+      [`G deja dos partes de la mediana hacia la punta y una hacia la botavara, así que en una vela de ${fx(VELA.alto)} m de alto el centro de esfuerzo queda a esta altura:`,
+        { linea: [`${fx(VELA.alto)} m ÷ 3 = `, dI(`${fx(VELA.g)} m`), '   sobre la botavara'] },
+        'A esa altura actúa todo el empuje, y por eso una vela más alta inclina más el velero con el mismo viento.'],
+      'El diseñador cuida también dónde cae ese punto a lo largo del casco: si queda muy atrás de la quilla, el velero tiende a girar hacia el viento y el timonel tiene que forzar el timón todo el tiempo.',
+    ],
+    figura: figO(nt({
+      pts: { A: [0, VELA.alto], B: [0, 0], C: [VELA.base, 0], M: [VELA.base / 2, 0], N: [0, VELA.alto / 2], G: [VELA.base / 3, VELA.g], '~h': [0, VELA.g] },
+      segs: [['A', 'B', { grosor: 'variable' }], ['B', 'C'], ['C', 'A'], ['A', 'G', { color: 'o', grosor: 'variable' }], ['G', 'M', { color: 'i', grosor: 'variable' }],
+        ['C', 'N', { discontinua: true }], ['G', '~h', { grosor: 'fino', discontinua: true }]],
+      lados: [{ de: 'B', a: '~h', texto: `${fx(VELA.g)} m`, color: 'i', ref: 'C', dist: 6 }],
+      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, M: { lado: 270 }, N: { lado: 180 }, G: { lado: 0 } },
+      fijas: ['A', 'B', 'C', 'M', 'N', 'G'], alto: 250,
+      alt: `Una vela triangular ABC con el mástil AB y la botavara BC. Las medianas AM y CN se cruzan en G, el centro de esfuerzo, a ${fx(VELA.g)} m sobre la botavara.`,
+    })),
+    pregunta: {
+      texto: 'Para otro velero se cambia la vela por una igual de alta, pero con la botavara más larga. ¿Qué pasa con la altura de su centro de esfuerzo?',
+      opciones: [
+        { id: 'c', texto: 'Sigue a un tercio de la altura, como antes', correcta: true },
+        { id: 'sube', texto: 'Sube, porque la vela nueva tiene más tela', error: 'GE-PN-area',
+          siFuera: 'Es cierto que la vela nueva tiene más tela y empuja más. Pero el baricentro queda a un tercio de la altura en cualquier triángulo, y la altura no cambió.' },
+        { id: 'mitad', texto: 'Queda a la mitad de la altura', error: 'GE-PN2',
+          siFuera: 'Es cierto que la mediana llega a la mitad de la botavara. Pero G no está en la mitad de la mediana: deja dos partes hacia la punta y una hacia la botavara.' },
+        { id: 'baja', texto: 'Baja, porque la base más ancha lo jala hacia abajo', error: 'GE-PN-base',
+          siFuera: 'Es cierto que G se corre hacia donde crece la tela. Pero al alargar la botavara la tela crece hacia atrás, así que G se corre hacia atrás y no baja.' },
+      ],
+      porque: 'G parte la mediana que baja de la punta en 2 : 1, así que siempre queda a un tercio de la altura sobre la botavara. Con la botavara más larga, G se corre hacia atrás, pero no sube ni baja.',
+    },
+    fuente: 'Centro de esfuerzo de la vela por medianas y balance del velero: Duckworks Magazine, «Balance»; diy-wood-boat.com, «Sail balance».',
+  };
+
+  // Idea 2: el punto Nemo, a 2688 km de tres tierras (NOAA). Pregunta: m∠BOC = 2 · 50°.
+  const NEMO = { R: 2688, A: 50 };
+  const nemoPts = (() => {
+    const O = [0, 0], r = 5, p = g => U.polar(O, r, g);
+    return { O, Ducie: p(125), 'Motu Nui': p(40), Maher: p(268) };
+  })();
+  const MUNDO_CIR = {
+    hecho: 'El punto Nemo, el mar más lejos de tierra',
+    parrafos: [
+      'En el océano Pacífico Sur hay un punto que está más lejos de tierra firme que cualquier otro lugar del mar: el punto Nemo, que calculó en 1992 el ingeniero Hrvoje Lukatela. ' +
+        'Como queda lejos de las rutas de los barcos, las agencias espaciales hacen caer ahí sus naves viejas, y planean hundir ahí la Estación Espacial Internacional.',
+      ['Ese punto está a la misma distancia de las tres tierras más cercanas: los islotes Ducie y Motu Nui, en el Pacífico, y la isla Maher, en la Antártida.',
+        { linea: [dI('R'), ` = ${fx(NEMO.R, 0)} km`] },
+        'Tenía que ser así: si estuviera más cerca de una, alejarse de ella daría un punto más aislado. Por eso es el circuncentro del triángulo que forman las tres islas.'],
+    ],
+    figura: figO(nt({
+      pts: nemoPts,
+      segs: [['O', 'Ducie', { color: 'i', grosor: 'variable' }], ['O', 'Motu Nui', { color: 'i', grosor: 'variable' }], ['O', 'Maher', { color: 'i', grosor: 'variable' }],
+        ['Ducie', 'Motu Nui', { grosor: 'fino', discontinua: true }], ['Motu Nui', 'Maher', { grosor: 'fino', discontinua: true }], ['Maher', 'Ducie', { grosor: 'fino', discontinua: true }]],
+      circs: [{ centro: 'O', r: 5, grosor: 'fino' }],
+      lados: [{ de: 'O', a: 'Motu Nui', texto: 'R', color: 'i', ref: 'Maher', dist: 4 }],
+      ver: { O: { lado: 200 }, Ducie: { lado: 135 }, 'Motu Nui': { lado: 30 }, Maher: { lado: 270 } },
+      fijas: ['O', 'Ducie', 'Motu Nui', 'Maher'], alto: 270, vista: { x: [-7.5, 7.5], y: [-6.8, 7.2] },
+      alt: `Esquema, no a escala: el punto Nemo, O, en el centro de una circunferencia que pasa por los islotes Ducie y Motu Nui y la isla Maher, los tres a ${fx(NEMO.R, 0)} km.`,
+    })),
+    pregunta: {
+      texto: `En un mapa, tres islas forman un triángulo acutángulo ABC, con un ángulo de ${NEMO.A}° en la isla A. ¿Qué ángulo forman en su circuncentro O las rectas que van a B y a C?`,
+      opciones: [
+        { id: 'c', texto: `${2 * NEMO.A}°`, correcta: true },
+        { id: 'igual', texto: `${NEMO.A}°`, error: 'GE-CC-igual',
+          siFuera: 'Es cierto que los dos ángulos miran el mismo lado BC. Pero el de O tiene su vértice en el centro de la circunferencia, y ese ángulo es el doble del ángulo en A.' },
+        { id: 'mitad', texto: `${NEMO.A / 2}°`, error: 'GE-CC-mitad',
+          siFuera: 'Relacionar los dos ángulos es buena idea, pero va al revés: el ángulo en el centro es el doble del ángulo en A, no la mitad.' },
+        { id: 'incentro', texto: `${90 + NEMO.A / 2}°`, error: 'GE-CC-incentro',
+          siFuera: `Sumar 90° y la mitad del ángulo da el ángulo en el incentro, que está a igual distancia de los lados. O está a igual distancia de las islas, y ahí el ángulo es el doble del de A.` },
+      ],
+      porque: `O es el centro de la circunferencia que pasa por las tres islas, así que el ángulo BOC es el doble del ángulo A: 2 · ${NEMO.A}° = ${2 * NEMO.A}°.`,
+    },
+    fuente: 'NOAA, «What is Point Nemo?»; Guinness World Records (Lukatela, 1992); Discover Magazine, sobre el destino de la Estación Espacial.',
+  };
+
+  // Idea 3: el nombre de una región en un mapa (polylabel). Región de 10, 17 y 21 km; pregunta: 30 km² y 30 km de perímetro.
+  const REG = { a: 21, b: 17, c: 10 };
+  Object.assign(REG, heron(REG.a, REG.b, REG.c)); REG.r = REG.S / REG.s;
+  const REG2 = { S: 30, p: 30 }; REG2.s = REG2.p / 2; REG2.r = REG2.S / REG2.s;
+  const regPts = (() => {
+    const B = [0, 0], C = [REG.a, 0], x = (REG.c * REG.c - REG.b * REG.b + REG.a * REG.a) / (2 * REG.a), A = [x, Math.sqrt(REG.c * REG.c - x * x)];
+    const k = centrosDe(A, B, C);
+    return { A, B, C, I: k.I, '~d': [k.I[0], 0] };
+  })();
+  const MUNDO_INC = {
+    hecho: 'Dónde escribe un mapa el nombre de una región',
+    parrafos: [
+      'Cuando una app de mapas escribe el nombre de una región, lo pone en el punto que queda más lejos de todos sus bordes, para que el nombre quepa grande sin salirse. ' +
+        'En 2016, la empresa Mapbox publicó un programa libre que encuentra ese punto, llamado polylabel, y lo usa para rotular sus mapas.',
+      'En una región con forma de triángulo, ese punto está a la misma distancia de los tres bordes, así que es el incentro, y el círculo más grande que cabe adentro es el de la inscrita.',
+      [`Su radio sale del área S y de la mitad del perímetro, s. Si los bordes miden ${REG.c} km, ${REG.b} km y ${REG.a} km, el área es de ${fx(REG.S)} km² y s mide ${fx(REG.s)} km:`,
+        { linea: [dI('r'), ` = ${fx(REG.S)} km² ÷ ${fx(REG.s)} km = `, dI(`${fx(REG.r)} km`)] },
+        'Ningún otro punto de la región deja tanto espacio libre para escribir su nombre.'],
+    ],
+    figura: figO(nt({
+      pts: regPts,
+      segs: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['I', '~d', { color: 'i', grosor: 'variable' }]],
+      circs: [{ centro: 'I', r: REG.r, grosor: 'fino' }],
+      lados: [{ de: 'I', a: '~d', texto: `${fx(REG.r)} km`, color: 'i', ref: 'C', dist: 6 }],
+      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, I: { lado: 90 } },
+      fijas: ['A', 'B', 'C', 'I'], alto: 220,
+      alt: `Una región triangular de lados ${REG.c} km, ${REG.b} km y ${REG.a} km con su inscrita: el incentro I queda a ${fx(REG.r)} km de los tres bordes.`,
+    })),
+    pregunta: {
+      texto: `Otra región triangular tiene ${REG2.S} km² de área y ${REG2.p} km de perímetro. ¿Cuál es el radio del círculo más grande donde cabe su nombre?`,
+      opciones: [
+        { id: 'c', texto: `${fx(REG2.r)} km`, correcta: true },
+        { id: 'perimetro', texto: `${fx(REG2.S / REG2.p)} km`, error: 'GE-IN-perimetro',
+          siFuera: `Dividir el área entre el perímetro es casi lo correcto, pero la regla divide el área entre la mitad del perímetro, que aquí es ${fx(REG2.s)} km.` },
+        { id: 'semi', texto: `${fx(REG2.s)} km`, error: 'GE-IN-semi',
+          siFuera: `Es cierto que hace falta la mitad del perímetro, ${fx(REG2.s)} km. Pero el radio no es esa mitad: sale de dividir el área entre ella.` },
+        { id: 'lados', texto: 'No se sabe sin los tres lados', error: 'GE-IN-lados',
+          siFuera: 'Con los tres lados podrías hallar el área, pero aquí ya la tienes: para el radio de la inscrita bastan el área y la mitad del perímetro.' },
+      ],
+      porque: `El punto más lejos de los tres bordes es el incentro, y su distancia a ellos es el radio de la inscrita: ${REG2.S} km² ÷ ${fx(REG2.s)} km = ${fx(REG2.r)} km.`,
+    },
+    fuente: 'V. Agafonkin, «A new algorithm for finding a visual center of a polygon», blog de Mapbox (2016); biblioteca polylabel.',
+  };
+
+  // Idea 4: los puntos de fuga de una foto; su ortocentro es el centro óptico. Pregunta: 180° − 70°.
+  const FUGA = { A: 70 };
+  const fugaPts = (() => {
+    const A = [-1.5, 9], B = [-8, -2], C = [9, -2], k = centrosDe(A, B, C), H = k.H, w = 2.7, h = 1.8;
+    return { A, B, C, H, '~fa': U.pie(A, B, C), '~fb': U.pie(B, A, C), '~fc': U.pie(C, A, B),
+      '~r1': [H[0] - w, H[1] - h], '~r2': [H[0] + w, H[1] - h], '~r3': [H[0] + w, H[1] + h], '~r4': [H[0] - w, H[1] + h] };
+  })();
+  const MUNDO_ORT = {
+    hecho: 'El centro de una foto delata si la recortaron',
+    parrafos: [
+      'En una foto de un edificio tomada desde abajo, las aristas que en realidad son paralelas se juntan en puntos de fuga: uno arriba, para las aristas verticales, y dos a los costados. ' +
+        'Como las tres direcciones del edificio son perpendiculares entre sí, las tres alturas del triángulo de esos puntos se cruzan en el centro óptico de la cámara.',
+      'En una foto entera, ese ortocentro cae en el centro de la imagen. ' +
+        'Un programa de la Universidad de Florencia lo usa para descubrir fotos recortadas: halla los puntos de fuga, traza las alturas y, si su cruce queda lejos del centro, alguien cortó la foto más de un lado que del otro.',
+    ],
+    figura: figO(nt({
+      pts: fugaPts,
+      segs: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A', '~fa', { discontinua: true }], ['B', '~fb', { discontinua: true }], ['C', '~fc', { discontinua: true }],
+        ['~r1', '~r2', { grosor: 'variable' }], ['~r2', '~r3', { grosor: 'variable' }], ['~r3', '~r4', { grosor: 'variable' }], ['~r4', '~r1', { grosor: 'variable' }]],
+      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, H: { lado: 45 } },
+      fijas: ['A', 'B', 'C', 'H'], alto: 250,
+      alt: 'Los tres puntos de fuga A, B y C de una foto forman un triángulo. Sus tres alturas, en línea discontinua, se cruzan en H, el centro del rectángulo de la foto.',
+    })),
+    pregunta: {
+      texto: `En otra foto, el triángulo de los puntos de fuga tiene un ángulo de ${FUGA.A}° en el punto de fuga de arriba. ¿Qué ángulo forman, en el centro de la foto, las alturas que salen de los otros dos?`,
+      opciones: [
+        { id: 'c', texto: `${180 - FUGA.A}°`, correcta: true },
+        { id: 'igual', texto: `${FUGA.A}°`, error: 'GE-OR-igual',
+          siFuera: 'Es cierto que el ángulo pedido está frente al de arriba. Pero en el cruce de las alturas el ángulo no repite el de arriba: lo completa hasta 180°.' },
+        { id: 'doble', texto: `${2 * FUGA.A}°`, error: 'GE-OR-circuncentro',
+          siFuera: 'El doble del ángulo es la regla del circuncentro, que está a igual distancia de las esquinas. En el cruce de las alturas, el ángulo es 180° menos el de arriba.' },
+        { id: 'incentro', texto: `${90 + FUGA.A / 2}°`, error: 'GE-OR-incentro',
+          siFuera: 'Sumar 90° y la mitad del ángulo es la regla del incentro, el cruce de las bisectrices. Aquí se cruzan alturas, y el ángulo es 180° menos el de arriba.' },
+      ],
+      porque: `El centro de la foto es el ortocentro H del triángulo de los puntos de fuga, que tiene sus tres ángulos agudos, así que el ángulo en H mide 180° − ${FUGA.A}° = ${180 - FUGA.A}°.`,
+    },
+    fuente: 'Caprile y Torre, IJCV 4 (1990): el centro óptico es el ortocentro; Fanfani, Iuliani y otros (Florencia, 2020): detector de recortes.',
+  };
+
+  // Idea 5: tres rectas de posición con un error fijo; el barco queda en el incentro o en un excentro.
+  const navPts = (() => {
+    const A = [1.5, 2.5], B = [0, 0], C = [4, 0], k = centrosDe(A, B, C), lejos = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    return { k, pts: { A, B, C, E: k.E, '~ab1': lejos(A, B, -0.25), '~ab2': lejos(A, B, 2.2), '~ac1': lejos(A, C, -0.25), '~ac2': lejos(A, C, 2.2),
+      '~bc1': lejos(B, C, -0.7), '~bc2': lejos(B, C, 1.7), '~d': U.pie(k.E, B, C) } };
+  })();
+  const MUNDO_EXC = {
+    hecho: 'Un barco puede estar fuera del triangulito de su mapa',
+    parrafos: [
+      'Con un sextante, un navegante mide el ángulo de tres estrellas sobre el horizonte, y cada medida le da una recta del mapa en la que está el barco. ' +
+        'Las tres rectas casi nunca se cruzan en un mismo punto: dejan un triangulito, y el barco está cerca de él, pero no siempre adentro.',
+      'Si el sextante tiene un error fijo, las tres rectas se corren la misma distancia, así que el barco queda a igual distancia de las rectas de los tres lados. ' +
+        'Cuando las estrellas rodean el barco, ese punto es el incentro; cuando las tres quedan en una misma mitad del horizonte, es un excentro, afuera del triangulito.',
+      'Por eso los manuales de navegación aconsejan elegir tres estrellas repartidas alrededor de todo el horizonte, separadas unos 120° entre sí.',
+    ],
+    figura: figO(nt({
+      pts: navPts.pts,
+      segs: [['~ab1', '~ab2'], ['~ac1', '~ac2'], ['~bc1', '~bc2'], ['A', 'E', { grosor: 'fino', discontinua: true }], ['B', 'E', { grosor: 'fino', discontinua: true }],
+        ['C', 'E', { grosor: 'fino', discontinua: true }], ['E', '~d', { color: 'i', grosor: 'variable' }]],
+      circs: [{ centro: 'E', r: navPts.k.ra, grosor: 'fino' }],
+      ver: { A: { lado: 90 }, B: { lado: 160 }, C: { lado: 20 }, E: { lado: 0 } },
+      fijas: ['A', 'B', 'C', 'E'], alto: 290,
+      vista: { x: [navPts.k.E[0] - navPts.k.ra - 1.2, navPts.k.E[0] + navPts.k.ra + 1.2], y: [navPts.k.E[1] - navPts.k.ra - 0.6, 3.9] },
+      alt: 'Tres rectas de posición forman el triangulito ABC. El barco está en E, afuera, frente a BC: allí se cortan la bisectriz interior de A y las exteriores de B y C, y la exinscrita toca las tres rectas.',
+    })),
+    pregunta: {
+      texto: 'Las tres estrellas quedaron en una misma mitad del horizonte, y el barco está frente al lado BC del triangulito ABC. ¿Qué rectas se cruzan donde está el barco?',
+      opciones: [
+        { id: 'c', texto: 'La bisectriz interior de A y las exteriores de B y C', correcta: true },
+        { id: 'exteriores', texto: 'Las tres bisectrices exteriores', error: 'GE-EX-todas',
+          siFuera: 'Es cierto que el barco está afuera, y por eso entran bisectrices exteriores. Pero el barco queda dentro del ángulo A, así que la bisectriz de A es la interior.' },
+        { id: 'interiores', texto: 'Las bisectrices interiores de B y de C', error: 'GE-EX-incentro',
+          siFuera: 'Es cierto que el punto está a igual distancia de las tres rectas, como el incentro. Pero las bisectrices interiores de B y de C se cortan adentro, en el incentro.' },
+        { id: 'mediatrices', texto: 'Las mediatrices de los tres lados', error: 'GE-EX-mediatriz',
+          siFuera: 'Las mediatrices dan puntos a igual distancia de las esquinas, no de las rectas. Aquí importa la distancia del barco a las tres rectas.' },
+      ],
+      porque: 'El barco está a igual distancia de las rectas de los tres lados y frente a BC, así que está en el excentro de BC: ahí se cortan la bisectriz interior de A y las exteriores de B y C.',
+    },
+    fuente: 'Bowditch, American Practical Navigator, cap. 3 (error constante y estrellas repartidas); onboardintelligence.com, Celestial Navigation.',
+  };
+
+  // Idea 6: el ventilador de tres aspas. Figura: un aspa corrida 15° (90°, 225° y 330°). Pregunta: 100°, 130° y 130°.
+  const fanPts = (() => {
+    const O = [0, 0], r = 4, P = U.polar(O, r, 90), Q = U.polar(O, r, 225), S = U.polar(O, r, 330);
+    const G = [(P[0] + Q[0] + S[0]) / 3, (P[1] + Q[1] + S[1]) / 3], u = [G[0] - O[0], G[1] - O[1]], n = Math.hypot(u[0], u[1]);
+    return { A: P, B: Q, C: S, O, G, '~e1': [O[0] - u[0] / n * 3, O[1] - u[1] / n * 3], '~e2': [O[0] + u[0] / n * 4.2, O[1] + u[1] / n * 4.2] };
+  })();
+  const MUNDO_EUL = {
+    hecho: 'Tres aspas fuera de los 120° sacuden el ventilador',
+    parrafos: [
+      'Las tres aspas de un ventilador de techo miden lo mismo, así que sus puntas quedan en una circunferencia centrada en el motor: el centro de giro es el circuncentro O del triángulo que forman las puntas. ' +
+        'Como las aspas pesan igual, su punto de equilibrio es el baricentro G de ese mismo triángulo.',
+      'El ventilador gira sin sacudirse solo si G cae en el centro de giro, y la regla dice cuándo: O y G son un mismo punto solo en el triángulo equilátero, con las aspas a 120°. ' +
+        'Si un aspa se tuerce y queda corrida 15°, G se separa de O sobre la recta de Euler y el ventilador se bambolea.',
+    ],
+    figura: figO(nt({
+      pts: fanPts,
+      segs: [['O', 'A', { grosor: 'variable' }], ['O', 'B', { grosor: 'variable' }], ['O', 'C', { grosor: 'variable' }],
+        ['A', 'B', { grosor: 'fino', discontinua: true }], ['B', 'C', { grosor: 'fino', discontinua: true }], ['C', 'A', { grosor: 'fino', discontinua: true }],
+        ['~e1', '~e2', { grosor: 'fino', discontinua: true }], ['O', 'G', { color: 'i', grosor: 'variable' }]],
+      circs: [{ centro: 'O', r: 4, grosor: 'fino' }],
+      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 330 }, O: { lado: 135 }, G: { lado: 300 } },
+      fijas: ['A', 'B', 'C', 'O', 'G'], alto: 280, vista: { x: [-5.4, 5.4], y: [-5, 5.2] },
+      alt: 'Las tres aspas de un ventilador, con un aspa corrida 15°. El centro de giro O y el baricentro G de las puntas quedan separados sobre la recta de Euler, en línea discontinua.',
+    })),
+    pregunta: {
+      texto: 'Otro ventilador tiene sus tres aspas separadas por ángulos de 100°, 130° y 130°. ¿Gira sin sacudirse?',
+      opciones: [
+        { id: 'c', texto: 'No: G queda en el eje de simetría, pero separado de O', correcta: true },
+        { id: 'simetrico', texto: 'Sí, porque dos ángulos iguales lo hacen simétrico', error: 'GE-EU-isosceles',
+          siFuera: 'Es cierto que con dos ángulos iguales las puntas forman un isósceles, y sus centros quedan en su eje de simetría. Pero estar en una misma recta no es estar juntos: O y G solo coinciden en el equilátero.' },
+        { id: 'largo', texto: 'Sí, porque las tres aspas miden lo mismo', error: 'GE-EU-largo',
+          siFuera: 'Que las aspas midan lo mismo pone a O en el centro de giro. Pero sin sacudirse gira solo si G también está ahí, y eso depende de los ángulos entre las aspas.' },
+        { id: 'medir', texto: 'No se sabe sin el largo de las aspas', error: 'GE-EU-medir',
+          siFuera: 'El largo cambia el tamaño del triángulo de las puntas, no su forma. Con 100°, 130° y 130°, ese triángulo no es equilátero, sea cual sea el largo.' },
+      ],
+      porque: 'Con 100°, 130° y 130°, las puntas forman un triángulo isósceles: O y G quedan en su eje de simetría, que es la recta de Euler, pero separados. Solo con las tres aspas a 120° coinciden.',
+    },
+    fuente: 'DNV, Bladed, «Hub imbalances» (error de ángulo entre palas y desbalance); patente US 11 512 709, ventilador de hélice.',
+  };
+
   const ideaBaricentro = {
     id: 'baricentro',
     titulo: 'El baricentro y las medianas',
@@ -594,6 +848,7 @@
       voz: 'Dos partes para el vértice, una para el lado.',
       dibujo: figO(figMed(T1.A, T1.B, T1.C, { medianas: ['A', 'B', 'C'], G: true, rot: { AG: '2k', GM: 'k' }, seis: 0, alt: 'El triángulo ABC con sus tres medianas: G parte AM en AG = 2k y GM = k; los seis triángulos tienen igual área.' })),
     },
+    mundo: MUNDO_BAR,
     resuelve: { pieza: GO, generar: resuelveBar },
     ahoraTu: {
       pieza: GO,
@@ -979,6 +1234,7 @@
       voz: 'Primero mira el ángulo mayor: te dice dónde queda O.',
       dibujo: figO(figReglaCirc()),
     },
+    mundo: MUNDO_CIR,
     resuelve: { pieza: GO, generar: resuelveCirc },
     ahoraTu: {
       pieza: GO,
@@ -1397,6 +1653,7 @@
       condicion: 'a es el lado BC, opuesto a A; s es la mitad del perímetro, y S, el área del triángulo. En el dibujo, x = s − a = 12 − 9 = 3.',
       voz: 'Para una tangente, resta del semiperímetro el lado de enfrente.',
     },
+    mundo: MUNDO_INC,
     resuelve: { pieza: GO, generar: resuelveIn },
     ahoraTu: {
       pieza: GO,
@@ -1779,6 +2036,7 @@
       voz: 'Las alturas llegan a escuadra; prolóngalas si caen fuera.',
       dibujo: fig4({ H: true, alturas: { A: 0, B: 0, C: 0 }, angA: true, angBHC: true, alt: 'Un triángulo acutángulo con sus tres alturas, que se cortan en H; el ángulo BHC (dos arcos) y el ángulo A (un arco) suman 180°.' }),
     },
+    mundo: MUNDO_ORT,
     resuelve: { pieza: GO, generar: resuelveOrto },
     ahoraTu: {
       pieza: GO,
@@ -2161,6 +2419,7 @@
       // (Cierre del 26 nov, lector B: la «s» junto a AB parecía s = AB, y el ángulo A de la fórmula no estaba marcado.)
       dibujo: fig5({ exs: { A: 0 }, bisE: 0, T: 0, angA: true, rot: { AT: 's' }, rotEn: { AT: 0.8 }, alt: 'El triángulo ABC con su excentro E, cruce de las bisectrices exteriores de B y C y de la interior de A; la exinscrita toca la prolongación de AB en T, y AT mide s.' }),
     },
+    mundo: MUNDO_EXC,
     resuelve: { pieza: GO, generar: resuelveEx },
     ahoraTu: {
       pieza: GO,
@@ -2525,6 +2784,7 @@
       condicion: 'el triángulo no es equilátero (en el equilátero, los cuatro centros coinciden). R es el radio de la circunscrita.',
       voz: 'Tres centros en fila, en razón 1 : 2. El incentro no entra.',
     },
+    mundo: MUNDO_EUL,
     resuelve: { pieza: GO, generar: resuelveEul },
     ahoraTu: {
       pieza: GO,
