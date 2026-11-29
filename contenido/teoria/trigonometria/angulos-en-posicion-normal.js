@@ -419,7 +419,7 @@
   //   2. Las fases de la Luna: con el eje x hacia el Sol, el signo de cos θ dice si es gibosa y el de sen θ, si crece.
   //   3. El paso cenital del Sol (día sin sombra): sombra entre poste = cot θ = x/y; en 90°, P(0, a) y la sombra vale 0.
   //   4. La Cruz del Sur: mirando al sur, las estrellas giran en sentido horario, 15° por hora; 3 h son −45°, en el IV.
-  //   5. Samoa (2011): de UTC −11 a UTC +13, −165° y 195° son coterminales; el reloj no cambió, la fecha sí.
+  //   5. El promedio del viento: 350° y −10° son coterminales; promediados así, 350° y 10° dan el norte y no el sur.
   //   (Juliaca en el mapa, su hora y el 900 de la patineta los usa «Ángulo trigonométrico»: no se repiten aquí.)
   // Palabras que no se escriben aquí (las Predice): «No está definida», «En el I», −12/13 y 1/2.
   const MUNDO = (() => {
@@ -568,43 +568,52 @@
       fuente: 'Giro horario de las estrellas alrededor del polo sur celeste (NASA, APOD); la Cruz del Sur como reloj (CSIRO, Double Helix).',
     };
 
-    // 5. Samoa (29 de diciembre de 2011): de UTC −11 a UTC +13; −165° y 195° son coterminales, y la fecha cuenta la vuelta.
-    const SA = -11, SB = 13, KI = 14;
-    const samoa = {
-      hecho: 'Samoa se saltó un viernes y sus relojes siguieron igual',
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): REEMPLAZADA Samoa y su cambio de huso
+    // horario. Con el mediodía de Juliaca (ángulo trigonométrico, idea 5) y la Cruz del Sur (idea 4), eran tres hechos
+    // de «la Tierra gira 15° por hora» en el curso. Nuevo: el promedio de la dirección del viento. 350° y 10° son casi el
+    // norte, pero su promedio directo da 180°; los equipos cambian 350° por su coterminal −10° antes de promediar (guía del
+    // anemómetro Vaisala WMT700, «Scalar averaging»). La dirección se cuenta desde el norte, sin sentido de giro: el texto
+    // no la llama θ, para no chocar con la posición normal ni con la idea 4.
+    // 5. El viento: 350° − 360° = −10°; el promedio de −10° y 10° es 0°. En la pregunta, 320° y 30° dan −5°, o 355°.
+    const VA = 350, VB = 10, QA = 320, QB = 30;
+    const prom = (a, b) => (a + b) / 2;
+    const QR = prom(QA - 360, QB), QM = prom(QA, QB), QF = prom(QA - 180, QB);
+    const enPlano = d => 90 - d;                     // del ángulo desde el norte (rosa del viento) al de la figura
+    const viento = {
+      hecho: 'Promediar mal el viento lo hace soplar del sur',
       parrafos: [
-        `Samoa, un país de islas del océano Pacífico, contaba su hora ${-SA} horas detrás de la de Greenwich. A fines de 2011 decidió contarla ${SB} horas adelante, para quedar en el mismo día que Australia y Nueva Zelanda, y por eso pasó del jueves 29 de diciembre al sábado 31 sin vivir el viernes.`,
-        ['Como la Tierra gira 15° cada hora, cada hora de diferencia con Greenwich es un ángulo de giro. Las dos horas de Samoa son ángulos coterminales, porque se diferencian en una vuelta entera:',
-          lin(`−${-SA} h × 15° = ${f(SA * 15)}°`),
-          lin(`${f(SA * 15)}° + 360° = ${SA * 15 + 360}° = ${SB} h × 15°`),
-          'Por eso los relojes de Samoa marcaron la misma hora antes y después del cambio, y solo cambió la fecha, que lleva la cuenta de las vueltas.'],
+        `Las estaciones del tiempo anotan de dónde viene el viento con un ángulo contado desde el norte, de 0° a 360°, y publican su promedio. Si en un minuto llega de ${VA}° y en el siguiente de ${VB}°, el viento sopla casi del norte las dos veces, pero el promedio de los dos números da ${prom(VA, VB)}°, el sur.`,
+        [`Como ${VA}° y −${360 - VA}° se diferencian en una vuelta entera, son coterminales y tienen el mismo lado final. Por eso hay equipos que, antes de promediar, cambian ${VA}° por −${360 - VA}°, y así el promedio queda en el norte:`,
+          lin(dH(`${VA}°`), ' − 360° = ', dH(`${f(VA - 360)}°`)),
+          { linea: [frac([dH(`${f(VA - 360)}°`), ' + ', dH(`${VB}°`)], '2'), ' = ', dH(`${f(prom(VA - 360, VB))}°`)] }],
       ],
       figura: { pieza: PZ, datos: {
-        ventana: { x: [-1.5, 1.7], y: [-1.3, 1.3] }, numeros: 0,
+        ventana: { x: [-1.7, 1.7], y: [-1.45, 1.35] }, numeros: 0, ejes: false,
         circulos: [{ cx: 0, cy: 0, r: 1, discontinua: true }],
-        rayos: [{ ang: SA * 15, largo: 1, grosor: 'variable' }],
-        arcos: [{ de: 0, a: SA * 15, r: 0.28, color: 'h', rotulo: `${f(SA * 15)}°` }, { de: 0, a: SB * 15, r: 0.5, color: 'h', rotulo: `${SB * 15}°` }],
-        puntos: [{ x: Math.cos(rad(SA * 15)), y: Math.sin(rad(SA * 15)), rotulo: 'Samoa', lado: 'so' }],
-        rotulos: [{ x: 1.06, y: 0.12, texto: 'Greenwich', ancla: 'start' }],
-        alt: `Dos giros desde el eje x, que apunta a Greenwich: uno de ${-SA * 15} grados en sentido horario y otro de ${SB * 15} grados en sentido antihorario. Los dos terminan en el mismo lado final, el de Samoa.`,
+        rayos: [{ ang: enPlano(VB), largo: 1, grosor: 'contorno' }, { ang: enPlano(VA), largo: 1, grosor: 'contorno' },
+          { ang: enPlano(0), largo: 0.8, color: 'h' }, { ang: enPlano(prom(VA, VB)), largo: 0.8, discontinua: true }],
+        rotulos: [{ x: 0, y: 1.2, texto: 'norte' }, { x: 0.42, y: 0.98, texto: `${VB}°`, ancla: 'start' },
+          { x: -0.42, y: 0.98, texto: `${VA}° = −${360 - VA}°`, ancla: 'end' },
+          { x: 0.22, y: 0.4, texto: 'promedio: 0°', ancla: 'start', color: 'h' }, { x: 0.1, y: -1.28, texto: `mal hecho: ${prom(VA, VB)}°`, ancla: 'start' }],
+        alt: `Una rosa del viento con el norte arriba. Dos lecturas, ${VB}° y ${VA}°, apuntan casi al norte, a cada lado de él; el promedio bien hecho, 0°, apunta al norte, y el promedio de los números, ${prom(VA, VB)}°, apunta al sur.`,
       }, estado: {} },
       pregunta: {
-        texto: `Las islas de la Línea, en Kiribati, cuentan su hora ${KI} horas adelante de Greenwich. ¿Con qué hora detrás de Greenwich comparten el reloj?`,
+        texto: `En un minuto el viento llega de ${QA}° y en el siguiente, de ${QB}°. ¿Qué promedio debería publicar la estación?`,
         opciones: [
-          { id: 'c', texto: '10 horas detrás, como Hawái', correcta: true },
-          { id: 'signo', texto: `${KI} horas detrás, con el mismo número`, error: 'TRCOT-SIGNO',
-            siFuera: `Buscar un ángulo negativo está bien pensado, porque se pide una hora detrás. Pero cambiar solo el signo no suma ni resta vueltas: ${KI * 15}° y −${KI * 15}° no tienen el mismo lado final.` },
-          { id: 'media', texto: '2 horas adelante, restando media vuelta', error: 'TRNEG-180',
-            siFuera: `Restarle algo a ${KI * 15}° está bien, pero tiene que ser una vuelta entera, 360°, y no media. Con 180° el lado final pasa al opuesto, y el reloj marcaría otra hora.` },
-          { id: 'mayor', texto: 'Con ninguna, porque pasa de 180°', error: 'TRIG-MAYOR',
-            siFuera: `Es cierto que ${KI * 15}° pasa de media vuelta. Pero un ángulo de más de 180° también tiene un coterminal negativo: basta restarle una vuelta entera.` },
+          { id: 'c', texto: `${f(QR + 360)}°, casi del norte`, correcta: true },
+          { id: 'directo', texto: `${f(QM)}°, casi del sur`, error: 'TRCOT-PROMEDIO',
+            siFuera: `Sumar y dividir entre 2 está bien hecho, pero ${QA}° y ${QB}° quedan a los dos lados del norte. Al promediar los números tal cual, el promedio salta al otro lado del círculo y apunta al sur.` },
+          { id: 'negativo', texto: `Ninguno, porque el promedio sale ${f(QR)}°`, error: 'TRIG-NEGATIVO',
+            siFuera: `Es cierto que ${f(QR)}° es un ángulo negativo. Pero un ángulo negativo también tiene su lado final, y su coterminal positivo, sumándole una vuelta, sí se puede publicar.` },
+          { id: 'media', texto: `${f(QF)}°, restándole media vuelta a ${QA}°`, error: 'TRNEG-180',
+            siFuera: `Cambiar ${QA}° antes de promediar es la idea, pero restándole una vuelta entera, 360°, y no media. Con 180° el lado final pasa al opuesto, y ${QA - 180}° ya no es un viento del norte.` },
         ],
-        porque: `${KI} horas adelante son ${KI} × 15° = ${KI * 15}°, y su coterminal negativo es ${KI * 15}° − 360° = ${f(KI * 15 - 360)}°, que son 10 horas detrás. Por eso esas islas y Hawái tienen la misma hora y distinta fecha.`,
+        porque: `${QA}° − 360° = ${f(QA - 360)}° tiene el mismo lado final que ${QA}°. El promedio de ${f(QA - 360)}° y ${QB}° es ${f(QR)}°, que se publica como su coterminal positivo, ${f(QR + 360)}°.`,
       },
-      fuente: 'Samoa pasó de UTC −11 a UTC +13 y se saltó el 30 de diciembre de 2011 (Wikipedia; EarthSky); Kiribati, UTC +14.',
+      fuente: 'Dirección del viento: 0° y 360° son el mismo norte, y se corrigen las lecturas a cada lado antes de promediar (Vaisala, guía del WMT700).',
     };
 
-    return { doom, luna, sol, cruz, samoa };
+    return { doom, luna, sol, cruz, viento };
   })();
 
   const razones = {
@@ -2102,7 +2111,7 @@
       voz: 'Las vueltas enteras no mueven el lado final.',
       dibujo: { pieza: PZ, datos: (() => { const d = bici(60, { sinArco: true, alt: 'Rueda de bicicleta: 60, 420 y menos 300 grados terminan en la misma válvula' }); d.arcos = [{ de: 0, a: 60, r: 0.9, color: 'h', rotulo: '60°' }, { de: 0, a: 420, r: 1.5, espiral: 6, color: 'h', rotulo: '420°' }, { de: 0, a: -300, r: 2.2, color: 'h', rotulo: '−300°' }]; return d; })(), estado: {} },
     },
-    mundo: MUNDO.samoa,
+    mundo: MUNDO.viento,
     resuelve: {
       generar(sem) {
         const g = RES5[((sem % RES5.length) + RES5.length) % RES5.length], m = mod360(g), n = (g - m) / 360;
