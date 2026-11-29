@@ -547,6 +547,17 @@ sentido, explicar el porqué); además:
    opciones incorrectas salen de errores reales de postulantes, como en Predice, y su `siFuera` empieza por lo que el
    alumno pensó bien. El `porque` explica con la regla, no repite la opción.
 8. **Corto:** dos párrafos bastan casi siempre; el tercero, solo si la consecuencia necesita un paso más.
+9. **Consecuencia real, no problema con contexto** (Gerson, 29 nov, al aprobar el piloto). Un reloj con sus marcas, una
+   tuerca o unas monedas sobre una cartulina son problemas vestidos de vida; no van. Va lo que el concepto *causa* o
+   *permite* en el mundo (por qué el potasio arde, por qué el oxígeno ocupa casi toda la roca, por qué se rompieron unas
+   claves). Tampoco va un hecho que pertenezca a otro curso (la dilatación es de física, no de productos notables).
+10. **Un hecho, una vez en toda la app.** Antes de elegirlo, busca que no esté ya en otra apertura, otro ejemplo u otro
+   «En el mundo» (`grep -ri` del objeto en `contenido/`): en el piloto se repitieron el eclipse y el horizonte.
+11. **Revisión aparte.** Lo escribe un agente y lo revisa otro con el Escribidor Escribano, como las aperturas.
+
+**Piloto aprobado (Gerson, 29 nov):** las 8 unidades del piloto (una por curso) quedan como modelo. El pase sigue a todas
+las unidades con `calidad: 2`, curso por curso; en ese pase se reemplazan los cuatro hechos flojos del piloto (álgebra
+ideas 3 y 4, geometría idea 6, trigonometría idea 3).
 
 ## 5. Topes de texto (los vigila `contenido/teoria/teoria.test.js`)
 
