@@ -103,6 +103,202 @@
     throw new Error(`${caso.name}: no salieron cuatro opciones distintas`);
   }
 
+  // ---------- «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que su regla explica ----------
+  // No repiten la apertura (el minutero de 7:00 a 8:15) ni los objetos de los ejemplos y las Predice (timón, tapa, caño,
+  // reloj, transportador, lupa, rueda del triciclo, calculadora). Las cuentas las hace el código; los datos, con su fuente.
+  //   1. El 900 de la patineta: 2 × 360° + 180°; los giros de la rampa terminan a media vuelta (signo: −540° también).
+  //   2. El metro: del ecuador al polo, 10 000 km = 100ᵍ, así que 1ᵍ de meridiano mide 100 km y 1°, unos 111 km.
+  //   3. Las coordenadas del celular: 15° 29′ no es 15,29°, porque el grado tiene 60 minutos (error de unos 21 km).
+  //   4. El giroscopio del celular entrega el giro en rad/s: π rad = 180°.
+  //   5. El mediodía de Juliaca: la Tierra gira 180° en 12 h (S/180 = C/200 = R/π = h/12); 5° de longitud, 20 minutos.
+  // Colores: los de la unidad (cabecera). La idea 1 va solo en carmín y tinta; los km y las horas, en tinta.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const svg = (vb, cuerpo) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit">${cuerpo}</svg>`;
+    const txt = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 17}" font-weight="700" style="fill:${o.c ? `var(--c-${o.c})` : 'currentColor'};stroke:var(--card)" stroke-width="4" paint-order="stroke">${t}</text>`;
+    const punta = (x, y, ang, color) => {
+      const p = 13, a = 0.5;
+      const q1 = [r1(x - p * Math.cos(ang - a)), r1(y - p * Math.sin(ang - a))], q2 = [r1(x - p * Math.cos(ang + a)), r1(y - p * Math.sin(ang + a))];
+      return `<path d="M${r1(x)} ${r1(y)}L${q1[0]} ${q1[1]}L${q2[0]} ${q2[1]}Z" style="fill:${color}"/>`;
+    };
+
+    // 1. El 900 de la patineta (Tony Hawk, X Games de 1999): dos vueltas y media en el aire.
+    const V900 = 900, VUELTAS = Math.floor(V900 / 360), SOBRA = V900 - 360 * VUELTAS;   // 2 vueltas y 180°
+    const rampa = (() => {
+      // Perfil de una pared de la rampa en U: piso, curva y pared vertical. Encima, el giro en espiral (2,5 vueltas).
+      const cx = 200, cy = 62, pts = [];
+      for (let i = 0; i <= 150; i++) {
+        const g = V900 * i / 150, rho = 9 + 31 * i / 150, a = (90 + g) * Math.PI / 180;   // empieza arriba, antihorario
+        pts.push([cx + rho * Math.cos(a), cy - rho * Math.sin(a)]);
+      }
+      const [xa, ya] = pts[pts.length - 2], [xb, yb] = pts[pts.length - 1];
+      return svg('0 0 300 310', `
+        <path d="M14 290H110A110 110 0 0 0 220 180V118" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <line x1="212" y1="118" x2="232" y2="118" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M196 228V146" fill="none" stroke="currentColor" stroke-width="3"/>${punta(196, 138, -Math.PI / 2, 'currentColor')}
+        <path d="M150 116V176" fill="none" stroke="currentColor" stroke-width="3"/>${punta(150, 184, Math.PI / 2, 'currentColor')}
+        ${txt(184, 204, 'sube', { a: 'end', fs: 16 })}${txt(184, 224, 'de frente', { a: 'end', fs: 16 })}
+        ${txt(138, 144, 'baja', { a: 'end', fs: 16 })}${txt(138, 164, 'de frente', { a: 'end', fs: 16 })}
+        <path d="M${pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L')}" fill="none" style="stroke:var(--c-h)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${punta(xb, yb, Math.atan2(yb - ya, xb - xa), 'var(--c-h)')}
+        ${txt(84, 50, `${V900}°`, { c: 'h', fs: 24 })}
+        ${txt(84, 76, `${VUELTAS} vueltas y media`, { fs: 15 })}`);
+    })();
+    const giro = {
+      hecho: 'El 900 de la patineta son dos vueltas y media',
+      parrafos: [
+        ['En la rampa en U de una pista de patinetas, el patinador sube de frente por una pared, gira en el aire y baja por esa misma pared. Los giros se nombran por su medida en grados, y el más famoso es el 900, que Tony Hawk logró por primera vez en una competencia, los X Games de 1999:',
+          { linea: [dH(`${V900}°`), ` = ${VUELTAS} × `, dH('360°'), ' + ', dH(`${SOBRA}°`)] }],
+        'Dos vueltas enteras lo dejarían mirando hacia arriba, como al despegar, y bajaría de espaldas; la media vuelta que sobra lo pone de frente a la bajada. Por eso estos giros miden 180°, 540°, 900° o 1260°, nunca un número redondo como 1000°. Si el patinador gira hacia el otro lado, el mismo truco mide −900°.',
+      ],
+      figura: { svg: rampa, alt: `La pared de una rampa de patineta vista de costado: una flecha sube de frente por la pared y otra baja de frente. Encima, el giro en el aire, una espiral de ${V900}°, dos vueltas y media.` },
+      pregunta: {
+        texto: 'Un patinador sube de frente por la pared y quiere bajar de frente por la misma pared. Entre −540°, 1080° y 1260°, ¿qué giros le sirven?',
+        opciones: [
+          { id: 'c', texto: [dH('−540°'), ' y ', dH('1260°')], correcta: true },
+          { id: 'negativo', texto: ['Solo ', dH('1260°'), ', porque ', dH('−540°'), ' es negativo'], error: 'TRIG-NEGATIVO',
+            siFuera: ['Es cierto que ', dH('−540°'), ' es negativo, porque ese giro va en sentido horario. Pero el signo solo dice hacia qué lado gira: una vuelta y media hacia la derecha también lo deja de frente a la bajada.'] },
+          { id: 'vueltas', texto: [dH('1080°'), ' y ', dH('1260°'), ', porque tienen más vueltas'], error: 'TRIG-MAS-VUELTAS',
+            siFuera: ['Pensar que más vueltas ayudan tiene sentido, porque son más difíciles. Pero ', dH('1080°'), ' son tres vueltas enteras, sin media vuelta que sobre: lo dejan mirando hacia arriba, como al despegar, y baja de espaldas.'] },
+          { id: 'todos', texto: 'Los tres, porque todos pasan de una vuelta', error: 'TRIG-PASA-VUELTA',
+            siFuera: ['Es cierto que los tres pasan de una vuelta. Pero lo que decide cómo baja es dónde termina el giro: ', dH('−540°'), ' y ', dH('1260°'), ' terminan a media vuelta del inicio, y ', dH('1080°'), ', en el mismo sitio.'] },
+        ],
+        porque: [dH('1260°'), ' son tres vueltas y media, y ', dH('−540°'), ' es una vuelta y media hacia el otro lado: los dos terminan a media vuelta de donde empezó. ', dH('1080°'), ' son tres vueltas justas.'],
+      },
+      fuente: 'Tony Hawk, primer 900 en competencia: X Games de San Francisco, 27 de junio de 1999 (Guinness World Records).',
+    };
+
+    // 2. El metro (Academia de Ciencias de Francia, 1791): del ecuador al polo, 10 000 km, que son 100ᵍ.
+    const CUARTO = 10000, KM_G = CUARTO / 100, KM_S = KM_G * 10 / 9;    // 100 km por grado centesimal; 111,1 por sexagesimal
+    const DLAT = 14.4;                                                  // Tacna (18,01° S) menos Tumbes (3,57° S)
+    const tierra = (() => {
+      const cx = 140, cy = 150, R = 100, a = 46;
+      const arcoC = `M${cx + R} ${cy}A${R} ${R} 0 0 0 ${cx} ${cy - R}`;
+      const arcoA = `M${cx + a} ${cy}A${a} ${a} 0 0 0 ${cx} ${cy - a}`;
+      return svg('0 0 390 280', `
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6"/>
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R}" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="currentColor" stroke-width="2.5"/>
+        <path d="${arcoC}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="${arcoA}" fill="none" style="stroke:var(--c-i)" stroke-width="4"/>
+        <circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>
+        ${txt(cx + 30, cy - 18, '100ᵍ', { c: 'i', a: 'start', fs: 18 })}
+        ${txt(cx, cy - R - 12, 'polo', { fs: 16 })}
+        ${txt(cx + R + 8, cy + 6, 'ecuador', { a: 'start', fs: 16 })}
+        ${txt(cx + 84, cy - 92, '10 000 km', { a: 'start', fs: 18 })}
+        ${txt(cx + 84, cy - 72, 'del ecuador al polo', { a: 'start', fs: 15 })}`);
+    })();
+    const metro = {
+      hecho: 'Un grado centesimal de meridiano mide 100 km',
+      parrafos: [
+        ['En 1791, Francia definió el metro como la diezmillonésima parte de la distancia del ecuador al polo, medida sobre un meridiano. Ese tramo de 10 000 km es un cuarto de vuelta alrededor del centro de la Tierra, y en grados centesimales mide 100ᵍ:',
+          { linea: [dI('1ᵍ'), ` → 10 000 km ÷ 100 = ${KM_G} km`] },
+          'Por eso la vuelta entera por los polos mide unos 40 000 km: son 400ᵍ.'],
+        ['El grado sexagesimal abre más, porque la misma vuelta se parte en menos pedazos. Como 9° y 10ᵍ son el mismo giro, un grado sexagesimal de meridiano mide más de 100 km:',
+          { linea: [dH('9°'), ' = ', dI('10ᵍ'), ` → ${String(10 * KM_G)} km`] },
+          { linea: [dH('1°'), ` → ${String(10 * KM_G)} km ÷ 9 ≈ ${f(KM_S, 0)} km`] },
+          `Esos ${f(KM_S, 0)} km por grado son los que usan los mapas para pasar de grados de latitud a kilómetros.`],
+      ],
+      figura: { svg: tierra, alt: 'La Tierra cortada por un meridiano. Del ecuador al polo hay un cuarto de vuelta alrededor del centro, que mide 100 grados centesimales y 10 000 km de arco.' },
+      pregunta: {
+        texto: ['Tacna está unos ', dH(`${f(DLAT, 1)}°`), ' de latitud más al sur que Tumbes. ¿Cuántos kilómetros las separan de norte a sur, más o menos?'],
+        opciones: [
+          { id: 'c', texto: `Unos ${String(Math.round(DLAT * 10 / 9 * KM_G))} km`, correcta: true },
+          { id: 'mismo', texto: `Unos ${String(Math.round(DLAT * KM_G))} km`, error: 'CONV-MISMO',
+            siFuera: ['Usar 100 km por grado está bien para los grados centesimales, porque así se definió el metro. Pero ', dH(`${f(DLAT, 1)}°`), ' son sexagesimales: antes hay que pasarlos a grados centesimales, que suman más.'] },
+          { id: 'inversa', texto: `Unos ${String(Math.round(DLAT * 9 / 10 * KM_G))} km`, error: 'CONV-INVERSA',
+            siFuera: 'Pasar a grados centesimales es el camino correcto. Pero se multiplica por 10/9, no por 9/10: cada grado sexagesimal abre más, así que el número de grados centesimales sale mayor.' },
+          { id: 'mapa', texto: 'No se sabe sin un mapa en grados centesimales', error: 'CONV-OTRO-MAPA',
+            siFuera: ['Es cierto que el dato viene en grados sexagesimales. Pero no hace falta otro mapa: como ', dH('9°'), ' y ', dI('10ᵍ'), ' son el mismo giro, la latitud se convierte con una multiplicación.'] },
+        ],
+        porque: [dH(`${f(DLAT, 1)}°`), ' por 10/9 dan ', dI(`${f(DLAT * 10 / 9, 0)}ᵍ`), `, y cada grado centesimal de meridiano mide unos 100 km: unos ${String(Math.round(DLAT * 10 / 9 * KM_G))} km de norte a sur.`],
+      },
+      fuente: 'El metro, diezmillonésima parte del ecuador al polo (Academia de Ciencias, 1791); Tumbes a 3,57° S y Tacna a 18,01° S.',
+    };
+
+    // 3. Las coordenadas del celular: Juliaca a 15° 29′ S (Google Maps acepta grados y minutos o grados con decimales).
+    const LAT = { g: 15, m: 29 }, DEC = LAT.g + LAT.m / 60, MAL = LAT.g + LAT.m / 100;
+    const ERR_KM = (DEC - MAL) * KM_S;                       // unos 21 km
+    const PM = 36;                                           // la pregunta: 15° 36′
+    const coordenadas = {
+      hecho: 'En el mapa, 15° 29′ no es 15,29°',
+      parrafos: [
+        ['Juliaca está a 15° 29′ de latitud sur, como escriben los mapas que cuentan en grados y minutos. Google Maps acepta esa forma, pero también la de grados con decimales, que es la que usan muchas apps del celular. Como un grado tiene 60 minutos, los 29′ son sexagésimos de grado, no centésimos:',
+          { linea: [`${LAT.m} ÷ 60 ≈ ${f(DEC - LAT.g, 3)}`, FL, dH(`${LAT.m}′`), ' ≈ ', dH(`${f(DEC - LAT.g, 3)}°`)] },
+          { linea: [dH(`${LAT.g}° ${LAT.m}′`), ' ≈ ', dH(`${f(DEC, 3)}°`)] }],
+        [`Si alguien toma esa latitud por ${f(MAL, 2)}°, lee los minutos como centésimos, y el punto que marca queda unos ${f(DEC - MAL, 2)}° más al norte. Cada grado de latitud mide unos ${f(KM_S, 0)} km, así que el error deja el punto a unos ${f(ERR_KM, 0)} km de la ciudad, fuera de sus calles.`],
+      ],
+      pregunta: {
+        texto: ['Un mapa marca un cerro a ', dH(`${LAT.g}° ${PM}′`), ' de latitud sur. ¿Cuánto es esa latitud en grados con decimales?'],
+        opciones: [
+          { id: 'c', texto: [dH(`${f(LAT.g + PM / 60, 2)}°`)], correcta: true },
+          { id: 'centesimos', texto: [dH(`${f(LAT.g + PM / 100, 2)}°`)], error: 'MIN-CENTESIMO',
+            siFuera: ['Dejar los 15 grados enteros está bien, porque no cambian. Pero ', dH(`${PM}′`), ` son ${PM} sexagésimos de grado, no ${PM} centésimos: se dividen entre 60.`] },
+          { id: 'segundos', texto: [dH(`${f(LAT.g + PM / 3600, 2)}°`)], error: 'MIN-SEGUNDO',
+            siFuera: 'Dividir los minutos está bien pensado, porque son partes de un grado. Pero entre 3600 se dividen los segundos; un minuto es un sexagésimo de grado, así que se divide entre 60.' },
+          { id: 'inversa', texto: [dH(`${f(LAT.g + (PM / 100) * 0.6, 3)}°`)], error: 'MIN-INVERSA',
+            siFuera: `Usar el 60 es la idea, porque un grado tiene 60 minutos. Pero multiplicar por 0,6 convierte centésimos de grado en minutos, el camino contrario: aquí los ${PM} minutos se dividen entre 60.` },
+        ],
+        porque: ['Un grado tiene 60 minutos, así que ', dH(`${PM}′`), ' son ', dH(`${f(PM / 60, 1)}°`), ` y la latitud es `, dH(`${f(LAT.g + PM / 60, 2)}°`), ', un poco más al sur que la de Juliaca.'],
+      },
+      fuente: 'Formatos de coordenadas (Ayuda de Google Maps); Juliaca a 15° 29′ S; un grado de latitud, unos 111 km (USGS).',
+    };
+
+    // 4. El giroscopio del celular (Android, SensorEvent): rad/s, con el giro antihorario positivo.
+    const G60 = 60, R60 = G60 * Math.PI / 180, R90 = Math.PI / 2;
+    const giroscopio = {
+      hecho: 'El giroscopio del celular mide tus giros en radianes',
+      parrafos: [
+        ['El celular tiene un giroscopio, un sensor que mide qué tan rápido gira el aparato: con él, un video de ', dH('360°'), ' cambia la vista cuando mueves el celular. En Android, ese sensor entrega el giro en radianes por segundo, la unidad del Sistema Internacional para los ángulos, y cuenta positivo el giro antihorario, como en esta unidad.'],
+        ['La app que te muestra grados tiene que convertir ese número, y para eso usa que media vuelta mide π radianes. Si giras el celular ', dH(`${G60}°`), ' en un segundo, el sensor no marca 60, sino un número cercano a 1:',
+          { linea: [dH(`${G60}°`), ' = ', dF('π/3 rad'), ' ≈ ', dF(`${f(R60, 2)} rad`)] }],
+      ],
+      pregunta: {
+        texto: 'Giras el celular un cuarto de vuelta en un segundo, siempre a la misma rapidez. ¿Qué número marca el giroscopio, en radianes por segundo?',
+        opciones: [
+          { id: 'c', texto: ['Cerca de ', dF(f(R90, 2))], correcta: true },
+          { id: 'grados', texto: dH('90'), error: 'RAD-GRADOS',
+            siFuera: ['Es cierto que un cuarto de vuelta mide ', dH('90°'), '. Pero el sensor no cuenta grados: cuenta radianes, y ', dH('90°'), ' son la mitad de π radianes.'] },
+          { id: 'vueltas', texto: '0,25', error: 'RAD-VUELTAS',
+            siFuera: 'Contar un cuarto de vuelta está bien, porque es lo que giró el celular. Pero el sensor no cuenta vueltas: cuenta radios de arco, y en un cuarto de vuelta cabe más de un radio y medio.' },
+          { id: 'media', texto: ['Cerca de ', dF(f(Math.PI, 2))], error: 'RAD-MEDIA',
+            siFuera: 'Usar π está bien, porque es la medida de media vuelta en radianes. Pero el celular giró solo un cuarto de vuelta, la mitad de eso.' },
+        ],
+        porque: ['Un cuarto de vuelta es ', dH('90°'), ', la mitad de ', dH('180°'), ', así que mide ', dF('π/2 rad'), ', cerca de ', dF(f(R90, 2)), '. El sensor marca ese número mientras dura el giro.'],
+      },
+      fuente: 'Android Developers, SensorEvent: el giroscopio mide en rad/s y el giro antihorario es positivo.',
+    };
+
+    // 5. El mediodía de Juliaca (70° 08′ O): la hora oficial es UTC−5, la del meridiano 75° O.
+    const HORA = 180 / 12, LON = 70, DIF = 75 - LON, MIN = DIF / HORA * 60;   // 15° por hora; 5° → 20 minutos
+    const mediodia = {
+      hecho: 'El mediodía solar de Juliaca llega antes de las 12',
+      parrafos: [
+        ['La Tierra da una vuelta en 24 horas, así que las horas son otra medida de su giro. Si ', S, ', ', Cc, ' y ', R, ' son los números del giro en cada sistema, la proporción de esta idea alcanza también a las horas, porque media vuelta dura 12:',
+          { linea: [{ frac: [S, '180'] }, ' = ', { frac: [Cc, '200'] }, ' = ', { frac: [R, 'π'] }, ' = ', { frac: ['horas', '12'] }] },
+          `En una hora, por ejemplo, la Tierra gira ${HORA}°, la doceava parte de 180°.`],
+        [`La hora oficial del Perú va cinco horas detrás de la de Greenwich: es la hora del sol en el meridiano ${5 * HORA}° oeste. Juliaca, a ${LON}° oeste, está casi ${DIF}° más al este, y la Tierra gira ${DIF}° en un tercio de hora. Por eso, en promedio, el sol de Juliaca llega a lo más alto hacia las 11:40.`],
+      ],
+      pregunta: {
+        texto: ['En una hora la Tierra gira ', dH(`${HORA}°`), '. ¿Cuánto mide ese giro en grados centesimales y en radianes?'],
+        opciones: [
+          { id: 'c', texto: ['≈ ', dI(`${f(200 / 12, 1)}ᵍ`), ' y ', dF('π/12 rad')], correcta: true },
+          { id: 'mismo', texto: [dI(`${HORA}ᵍ`), ' y ', dF(`π/${HORA} rad`)], error: 'SCR-MISMO',
+            siFuera: 'Es cierto que el giro es el mismo en los tres sistemas. Pero sus números no son iguales: el centesimal sale mayor, porque 200 es más que 180, y el de radianes sale de dividir π entre 12.' },
+          { id: 'inversa', texto: [dI(`${f(HORA * 0.9, 1)}ᵍ`), ' y ', dF('π/12 rad')], error: 'CONV-INVERSA',
+            siFuera: ['Los radianes están bien, porque una hora es la doceava parte de media vuelta. Pero ', Cc, ` sale de 200 entre 12, que es más que ${HORA}, no de multiplicar ${HORA} por 9/10.`] },
+          { id: 'radinv', texto: ['≈ ', dI(`${f(200 / 12, 1)}ᵍ`), ' y ', dF('12π rad')], error: 'SCR-RAD-INVERSO',
+            siFuera: 'El número centesimal está bien. Pero 12π radianes serían seis vueltas enteras: una hora es la doceava parte de media vuelta, así que el número de radianes es π entre 12.' },
+        ],
+        porque: ['Cada cociente vale 1/12: ', Cc, ` es 200 entre 12, unos ${f(200 / 12, 1)}, y `, R, ' es π entre 12. Los tres números miden el mismo giro de la Tierra en una hora.'],
+      },
+      fuente: 'Hora oficial del Perú, UTC−5; Juliaca a 70° 08′ O; mediodía solar de Juliaca hacia las 11:40 (tablas de salida y puesta del sol).',
+    };
+
+    return { giro, metro, coordenadas, giroscopio, mediodia };
+  })();
+
   // ---------- Idea 1 (rehecha, 19 nov): ángulo trigonométrico, giro con signo ----------
   // Propuesta: docs/etapa5/propuesta-trigonometria.md. Objeto de la primera pantalla: el timón de una combi, con una
   // cinta en el aro que marca la parte de arriba cuando las llantas van derechas (pieza trig-giro, dibujo de prueba).
@@ -466,6 +662,7 @@
       condicion: 'el giro se mide desde su lado inicial; puede pasar de una vuelta. Si se invierte la flecha, cambia el signo.',
       voz: 'Primero el sentido; después, el tamaño.',
     },
+    mundo: MUNDO.giro,
     // Así se resuelve: de las vueltas y el sentido a los grados con signo. «Ahora tú» pide otras cosas: dos giros
     // seguidos, de los grados a las vueltas, y la x de una figura con flechas contrarias.
     resuelve: {
@@ -803,6 +1000,7 @@
       condicion: 'los dos números miden el mismo giro: el signo no cambia. Antes de sumar o restar, todo va al mismo sistema.',
       voz: 'Dos escalas, un solo giro.',
     },
+    mundo: MUNDO.metro,
     // Así se resuelve: de sexagesimales a centesimales. «Ahora tú» va al revés, y además pide complementos y triángulos.
     resuelve: {
       pieza: OB,
@@ -1139,6 +1337,7 @@
       condicion: 'los minutos de un sistema no miden lo que los del otro. Para cambiar de sistema se pasa por los grados.',
       voz: 'Sesenta partes en uno; cien en el otro.',
     },
+    mundo: MUNDO.coordenadas,
     // Así se resuelve: un ángulo con minutos y segundos, a grados con decimales. «Ahora tú» pide otras cosas: decimales
     // y minutos sin segundos, restas con préstamo y cambios de sistema.
     resuelve: {
@@ -1475,6 +1674,7 @@
       condicion: 'arco y radio, en la misma unidad: el tamaño de la rueda no importa. Sin unidad escrita, el ángulo está en radianes.',
       voz: 'El radián compara dos largos; por eso no lleva centímetros.',
     },
+    mundo: MUNDO.giroscopio,
     // Así se resuelve: de radianes (con π) a grados sexagesimales. «Ahora tú» va al revés (de grados a radianes), y
     // además pide radianes sin π, radios que caben y triángulos en tres sistemas.
     resuelve: {
@@ -1767,6 +1967,7 @@
       condicion: 'S, C y R son los números de un mismo ángulo, con el mismo signo. La k es la misma.',
       voz: 'Tres números, una sola k.',
     },
+    mundo: MUNDO.mediodia,
     // Así se resuelve: de un número a los otros dos, con k. «Ahora tú» pide otra cosa: plantear una condición entre S
     // y C, simplificar una expresión o llegar a los radianes.
     resuelve: {

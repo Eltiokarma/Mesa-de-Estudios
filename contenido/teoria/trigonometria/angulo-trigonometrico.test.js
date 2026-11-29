@@ -47,6 +47,21 @@ test('orden nuevo: cinco ideas, con los id publicados y la idea nueva al final; 
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].length, m.id);
 });
 
+test('«En el mundo» (28 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente; la idea 1, solo en carmín', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+  const M = I1.mundo;
+  assert.deepEqual([...colores([M.parrafos, M.pregunta])], ['c-h'], 'idea 1: los textos de «En el mundo», solo en carmín');
+  for (const c of new Set(M.figura.svg.match(/var\(--c-[a-z]\)/g) || [])) assert.equal(c, 'var(--c-h)');
+  // El radián no se adelanta: «En el mundo» de las ideas 1 a 3 no habla de radianes.
+  for (const id of ['sentido-signo', 'tres-sistemas', 'minutos-decimales']) {
+    const m = idea(id).mundo;
+    assert.ok(!/\brad\b|radi[aá]n|π/.test(plano([m.hecho, m.parrafos, m.pregunta.texto, m.pregunta.opciones.map(o => [o.texto, o.siFuera]), m.pregunta.porque].flat(Infinity))), id);
+  }
+});
+
 test('nada adelantado: el radián no aparece antes de su idea, y ningún ejercicio pide un arco', () => {
   for (const id of ['sentido-signo', 'tres-sistemas', 'minutos-decimales']) {
     const i = idea(id), partes = [i.titulo, i.lee && i.lee.tarjetas.map(t => [t.titulo, t.texto]), i.juega.consigna, i.predice.pregunta, i.predice.opciones.map(o => [o.texto, o.siFuera]), i.mira.pasos.map(p => [p.texto, p.ecuacion]), i.regla.texto, i.regla.ecuacion, i.regla.condicion];
