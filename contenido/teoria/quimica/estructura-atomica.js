@@ -997,34 +997,36 @@
       respuesta: [letra('D'), ', que el hidrógeno dé pocos colores'] },
   ];
 
-  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): la luz de sodio de los postes. Bohr: el electrón solo ocupa
-  // niveles fijos y, al bajar, suelta la diferencia como luz de un color fijo; por eso la lámpara de vapor de sodio da
-  // casi toda su luz en el amarillo anaranjado (líneas D, 589,0 y 589,6 nm; en las de alta presión, ensanchadas) y bajo
-  // ella los colores se ven apagados (índice de reproducción cromática muy bajo). La pregunta va al átomo sin niveles
-  // (antes de Bohr): bajadas de cualquier tamaño, luz de todos los colores. Fuentes: RP Photonics, «Sodium vapor lamps»;
-  // recambio de luminarias de sodio por LED en Lima y Callao (Enel X, nota en Corresponsables; caso de La Punta, Signify).
-  // Revisión del Escribidor Escribano (28 nov): antes era el letrero de neón, pero el neón de los letreros ya está en
-  // «Tabla periódica» (Lee de la idea 1, ejemplos y glosario) y en un ejemplo de «Mol y composición»: un hecho, una vez
-  // (4k, criterio 10). Se pasó a la lámpara de sodio y se conservó la pregunta. Ojo: el ejemplo «La firma de cada
-  // elemento» usa el amarillo del sodio en la llama; aquí la consecuencia es otra (los colores apagados de la calle).
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k). Mesa de Gerson (29 nov): se cambió la lámpara de sodio de
+  // los postes, que repetía el amarillo del sodio del ejemplo «La firma de cada elemento» y de la apertura (la sal en la
+  // hornilla), por las auroras de los polos. Antes, en la revisión del 28 nov, ya se había descartado el letrero de neón
+  // (está en «Tabla periódica» y en «Mol y composición»). La regla de la idea lo explica: las partículas que manda el Sol
+  // suben de nivel a los electrones del oxígeno y del nitrógeno del aire, y al bajar sueltan la diferencia como luz de un
+  // color fijo, propio de los niveles de cada elemento. El oxígeno da el verde (557,7 nm, sobre todo de 100 a 200 km de
+  // altura) y el rojo (630,0 nm, más arriba); el nitrógeno, el azul y el violeta. La pregunta va a otro aspecto: un solo
+  // elemento da dos colores porque tiene varios niveles y cada par da su salto (no es el núcleo de la Predice, ni el
+  // hotel de las ideas siguientes). Fuentes: NASA Earth Observatory, «Auroras: dancing in the night»; National Park
+  // Service, «The colors of the aurora» (Lummerzheim). Sin el sodio, la llama ni el helio del Sol de la apertura.
+  // Errores: QM-COLOR-DISTANCIA (la distancia cambia el color) y QM-COLOR-INTENSIDAD (el color depende de la fuerza del
+  // choque), hipótesis de diseño del 29 nov.
   const MUNDO_MODELOS = {
-    hecho: 'Bajo las lámparas de sodio, los colores se apagan',
+    hecho: 'El verde de las auroras sale del oxígeno del aire',
     parrafos: [
-      'En muchas calles del Perú, los postes que todavía no se cambian a LED alumbran con una luz amarilla anaranjada, la de las lámparas de vapor de sodio. Bajo esa luz, la ropa y los autos pierden sus colores y casi todo se ve en tonos de amarillo, marrón y gris.',
-      'La corriente les da energía a los electrones del sodio, que suben a niveles más altos. Al bajar, cada electrón suelta la diferencia de energía entre dos niveles, y como los niveles del sodio son fijos, casi toda la luz sale amarilla anaranjada, y un objeto no puede mostrar un color que no le llega.',
+      'Cerca de los polos, las partículas que lanza el Sol chocan contra el aire a 100 km de altura o más, y lo hacen brillar en cortinas de luz que se llaman auroras. En las fotos se ven sobre todo verdes, y muchas veces con un borde rojo arriba o violeta abajo.',
+      'Los choques suben de nivel a los electrones del oxígeno y del nitrógeno del aire, y al bajar cada electrón suelta la diferencia de energía como luz de un color fijo. Los niveles del oxígeno dan el verde y los del nitrógeno, que son otros, dan el azul y el violeta: el color de la aurora dice qué gas brilla.',
     ],
     pregunta: {
-      texto: 'Antes de Bohr, se pensaba que el electrón podía tener cualquier energía. Si fuera así, ¿qué luz daría la lámpara de sodio?',
+      texto: 'En muchas auroras, la luz es verde abajo y roja más arriba, y las dos salen del oxígeno. ¿Cómo puede un solo elemento dar dos colores?',
       opciones: [
-        { id: 'c', texto: 'Una mezcla de todos los colores, sin un color propio', correcta: true },
-        { id: 'gas', texto: 'El mismo amarillo anaranjado, porque ese color es del sodio', error: 'QM-COLOR-SUSTANCIA',
-          siFuera: 'Es cierto que el amarillo anaranjado es propio del sodio. Pero lo que fija ese color son sus niveles: si el electrón pudiera tener cualquier energía, bajaría en saltos de cualquier tamaño y saldría luz de todos los colores.' },
-        { id: 'corriente', texto: 'Su color dependería solo de cuánta corriente le das', error: 'QM-COLOR-INTENSIDAD',
-          siFuera: 'Es cierto que con más corriente la lámpara brilla más, porque más electrones suben y bajan. Pero sin niveles fijos cada bajada podría ser de cualquier tamaño, así que con poca o con mucha corriente saldrían todos los colores.' },
+        { id: 'c', texto: 'Sus electrones bajan entre pares distintos de niveles', correcta: true },
+        { id: 'lejos', texto: 'El rojo es el mismo verde, visto desde más lejos', error: 'QM-COLOR-DISTANCIA',
+          siFuera: 'Es cierto que la luz de más arriba llega desde más lejos. Pero la distancia la vuelve más débil, sin cambiarle el color: el verde y el rojo son dos bajadas distintas entre niveles del oxígeno.' },
+        { id: 'choque', texto: 'Arriba los choques son más suaves y la luz cambia de color', error: 'QM-COLOR-INTENSIDAD',
+          siFuera: 'Es cierto que con más choques el aire brilla más. Pero el color no lo fija la fuerza del choque, sino la bajada entre dos niveles, y el rojo y el verde son dos bajadas distintas.' },
       ],
-      porque: 'Con niveles fijos, cada bajada suelta una energía fija, que es un color fijo. Sin niveles, las bajadas serían de cualquier tamaño, y la lámpara daría todos los colores mezclados.',
+      porque: 'Un elemento tiene varios niveles, y cada par de niveles da una bajada de energía fija, que es un color fijo. Por eso la firma del oxígeno no es un solo color: es su propio juego de colores.',
     },
-    fuente: 'Lámparas de vapor de sodio: RP Photonics; recambio a LED en Lima y Callao: Enel X; modelo de Bohr (1913).',
+    fuente: 'Colores de las auroras (oxígeno, verde y rojo; nitrógeno, azul y violeta): NASA Earth Observatory; National Park Service.',
   };
 
   const modelos = {
