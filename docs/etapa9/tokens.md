@@ -127,3 +127,4 @@ contra los límites semanales de los planes.
 | quimica.enlace-quimico | «En el mundo» (5 ideas) | 321 163 | 31 min 47 s | 92 herramientas |
 | quimica.materia-y-energia | «En el mundo» (6 ideas) | 332 112 | 32 min | 110 herramientas |
 | quimica.reacciones-y-balance | «En el mundo» (6 ideas) | 339 362 | 33 min 47 s | 98 herramientas |
+| quimica.estructura-atomica | «En el mundo» (6 ideas) | 325 474 | 35 min 19 s | 88 herramientas |
