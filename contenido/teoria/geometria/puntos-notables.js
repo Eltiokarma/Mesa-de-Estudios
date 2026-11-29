@@ -723,6 +723,12 @@
     fuente: 'Bowditch, American Practical Navigator, cap. 3 (error constante y estrellas repartidas); onboardintelligence.com, Celestial Navigation.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se conserva el hecho, pero se corrige lo que no
+  // se sostenía. El punto de equilibrio de tres aspas iguales no es el baricentro de las puntas, sino un punto de la recta
+  // OG (el centro de masa de cada aspa está a un mismo radio), que cae en O solo si G cae en O; el texto ya lo dice así.
+  // «Un aspa se tuerce y queda corrida 15°» no pasa en un ventilador de techo (los soportes vienen fijos a 120°): ahora es
+  // un supuesto («si un soporte quedara corrido»). La patente US 11 512 709 no se pudo verificar y sale de la fuente; el
+  // error de posición angular de cada pala sí es una entrada documentada de DNV Bladed («Hub imbalances»).
   // Idea 6: el ventilador de tres aspas. Figura: un aspa corrida 15° (90°, 225° y 330°). Pregunta: 100°, 130° y 130°.
   const fanPts = (() => {
     const O = [0, 0], r = 4, P = U.polar(O, r, 90), Q = U.polar(O, r, 225), S = U.polar(O, r, 330);
@@ -732,10 +738,10 @@
   const MUNDO_EUL = {
     hecho: 'Tres aspas fuera de los 120° sacuden el ventilador',
     parrafos: [
-      'Las tres aspas de un ventilador de techo miden lo mismo, así que sus puntas quedan en una circunferencia centrada en el motor: el centro de giro es el circuncentro O del triángulo que forman las puntas. ' +
-        'Como las aspas pesan igual, su punto de equilibrio es el baricentro G de ese mismo triángulo.',
-      'El ventilador gira sin sacudirse solo si G cae en el centro de giro, y la regla dice cuándo: O y G son un mismo punto solo en el triángulo equilátero, con las aspas a 120°. ' +
-        'Si un aspa se tuerce y queda corrida 15°, G se separa de O sobre la recta de Euler y el ventilador se bambolea.',
+      'Las aspas de un ventilador de techo miden lo mismo, así que sus puntas quedan en una circunferencia centrada en el motor, y el centro de giro es el circuncentro O del triángulo que forman las puntas. ' +
+        'Como las aspas pesan igual, su punto de equilibrio cae en O solo si el baricentro G de ese triángulo también cae ahí.',
+      'La regla dice cuándo pasa: O y G son un mismo punto solo en el triángulo equilátero, con las aspas a 120°, y por eso el motor trae sus tres soportes repartidos así. ' +
+        'Si un soporte quedara corrido 15°, G se separaría de O sobre la recta de Euler y el ventilador se bambolearía en cada vuelta.',
     ],
     figura: figO(nt({
       pts: fanPts,
@@ -745,7 +751,7 @@
       circs: [{ centro: 'O', r: 4, grosor: 'fino' }],
       ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 330 }, O: { lado: 135 }, G: { lado: 300 } },
       fijas: ['A', 'B', 'C', 'O', 'G'], alto: 280, vista: { x: [-5.4, 5.4], y: [-5, 5.2] },
-      alt: 'Las tres aspas de un ventilador, con un aspa corrida 15°. El centro de giro O y el baricentro G de las puntas quedan separados sobre la recta de Euler, en línea discontinua.',
+      alt: 'Las tres aspas de un ventilador, si un aspa quedara corrida 15°. El centro de giro O y el baricentro G de las puntas quedan separados sobre la recta de Euler, en línea discontinua.',
     })),
     pregunta: {
       texto: 'Otro ventilador tiene sus tres aspas separadas por ángulos de 100°, 130° y 130°. ¿Gira sin sacudirse?',
@@ -760,7 +766,7 @@
       ],
       porque: 'Con 100°, 130° y 130°, las puntas forman un triángulo isósceles: O y G quedan en su eje de simetría, que es la recta de Euler, pero separados. Solo con las tres aspas a 120° coinciden.',
     },
-    fuente: 'DNV, Bladed, «Hub imbalances» (error de ángulo entre palas y desbalance); patente US 11 512 709, ventilador de hélice.',
+    fuente: 'Desbalance por error en la posición angular de una pala: DNV, Bladed, «Hub imbalances». Rotor balanceado: ISO 21940-11.',
   };
 
   const ideaBaricentro = {
