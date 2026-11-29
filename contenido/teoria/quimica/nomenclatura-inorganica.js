@@ -233,11 +233,13 @@
 
   // «En el mundo» de la idea 1 (docs/teoria.md, 4k): el cromo del curtido (+3) y el del cromato (+6), que la IARC
   // clasifica como cancerígeno. Los EO salen del motor. La pregunta pide el EO en el CrO₄²⁻: el texto no lo dice.
+  // Revisión del Escribidor Escribano (28 nov): «…como cancerígeno, y al del curtiente no» no se leía de corrido; pasa a
+  // dos oraciones, la segunda con su verbo (la IARC pone al cromo(III) en el grupo 3: no lo clasifica como cancerígeno).
   const CR_CURTE = M.oxidacion('Cr(OH)SO4').valor.Cr, CR_CROMATO = M.oxidacion('CrO4^2-').valor.Cr;
   const MUNDO_EO = {
     hecho: 'El cromo del curtido y el cromo cancerígeno',
     parrafos: [
-      'En las curtiembres del Perú, la piel de vaca se vuelve cuero en un baño de sulfato básico de cromo, la sal curtiente más usada. En las aguas que salen de una curtiembre también puede aparecer cromo como ion cromato, que la Agencia Internacional para la Investigación del Cáncer clasifica como cancerígeno, y al del curtiente no.',
+      'En las curtiembres del Perú, la piel de vaca se vuelve cuero en un baño de sulfato básico de cromo, la sal curtiente más usada. En las aguas que salen de una curtiembre también puede aparecer cromo como ion cromato, que la Agencia Internacional para la Investigación del Cáncer clasifica como cancerígeno; al cromo del curtiente no lo clasifica así.',
       ['La diferencia está en el EO del cromo, y la suma de los EO lo calcula. En el curtiente, Cr(OH)SO₄, el OH⁻ aporta −1 y el SO₄²⁻, −2, y el cromo los compensa:',
         { linea: [EOf, ' (Cr) + (−1) + (−2) = ', Cq('0')] },
         `Por eso a ese cromo se le llama cromo(${ROM[CR_CURTE]}), y con otro EO el mismo elemento forma otra sustancia, mucho más peligrosa.`],
@@ -804,11 +806,15 @@
 
   // «En el mundo» de la idea 3: el hidruro de calcio (Hydrolith) que infla globos meteorológicos al mojarse. El H con
   // −1 del hidruro y el H con +1 del agua forman H₂. Los EO salen del motor. La pregunta: por qué el CH₄ no hace lo mismo.
+  // Revisión del Escribidor Escribano (28 nov): el «por eso» del primer párrafo colgaba de «más liviano que el aire»; la
+  // razón de guardarlo seco es que reacciona con el agua, y ahora lo dice. Que junto a un metal el H tenga −1 lo dice
+  // ya la regla de la idea y el juego lo pide antes de llegar aquí; el texto no da nada que la regla no haya dado, y el
+  // hidruro del texto (CaH₂) no está entre los de «Ahora tú» (AlH₃, KH, BaH₂, LiH).
   const OX_CAH2 = M.oxidacion('CaH2').valor, OX_CH4 = M.oxidacion('CH4').valor;
   const MUNDO_HIDRURO = {
     hecho: 'Un polvo que infla globos al mojarse',
     parrafos: [
-      'Para inflar globos meteorológicos lejos de una fábrica de gas, durante décadas se usó hidruro de calcio, CaH₂, un polvo que se vendía con el nombre de Hydrolith. Basta echarle agua para que suelte hidrógeno, un gas mucho más liviano que el aire, y por eso hay que guardarlo lejos de la humedad.',
+      'Para inflar globos meteorológicos lejos de una fábrica de gas, durante décadas se usó hidruro de calcio, CaH₂, un polvo que se vendía con el nombre de Hydrolith. Basta echarle agua para que suelte hidrógeno, un gas mucho más liviano que el aire; como reacciona con el agua, el polvo se guarda lejos de la humedad.',
       ['El hidrógeno sale de dos lados: del hidruro, donde el calcio le cedió un electrón a cada H, y del agua, donde el H está unido al oxígeno:',
         { linea: [`CaH₂: Ca ${sg(OX_CAH2.Ca)}, H `, Eo(sg(OX_CAH2.H)), SEP, 'H₂O: H ', Eo('+1'), ', O −2'] },
         'Un H con −1 y otro con +1 se juntan en una molécula de H₂, con EO 0, y así el hidruro suelta hidrógeno al tocar el agua.'],
@@ -1074,11 +1080,13 @@
 
   // «En el mundo» de la idea 4: la cal que pela el maíz del mote. La cal viva (CaO), óxido básico, con agua da cal
   // apagada, Ca(OH)₂, y sus OH⁻ ablandan la cáscara. Nombres y EO del motor. La pregunta: el EO del calcio no cambia.
+  // Revisión del Escribidor Escribano (28 nov): «en muchas casas y plantas» pasa a «en casas y en plantas», sin el
+  // cuantificador que no se midió. La cal viva queda aquí: la pregunta de enlace-quimico (idea 2) dejó el CaO por el SrO.
   const CA_CAL = M.oxidacion('Ca(OH)2').valor.Ca;
   const MUNDO_CAL = {
     hecho: 'La cal que pela el maíz del mote',
     parrafos: [
-      'Para preparar mote pelado, en muchas casas y plantas de la sierra se cocina el maíz con cal hasta que la cáscara del grano se suelta, y después se lava varias veces para quitarle la cal. La cal viva es óxido de calcio, CaO, y al echarla en el agua de la olla se vuelve cal apagada.',
+      'Para preparar mote pelado, en casas y en plantas de la sierra se cocina el maíz con cal hasta que la cáscara del grano se suelta, y después se lava varias veces para quitarle la cal. La cal viva es óxido de calcio, CaO, y al echarla en el agua de la olla se vuelve cal apagada.',
       ['El calcio es un metal, así que su óxido es básico y con agua forma un hidróxido, con un OH⁻ por cada unidad de EO del calcio:',
         { linea: ['CaO + H₂O → ', Ca_('Ca'), An('(OH)₂')] },
         'Esos OH⁻ vuelven básica el agua de cocción, y es esa base la que ablanda la cáscara del maíz hasta que se desprende al frotarlo.'],
@@ -1365,31 +1373,37 @@
       respuesta: [letra('C'), ', clorito de potasio'] },
   ];
 
-  // «En el mundo» de la idea 5: la pasta dental lleva fluoruro (el anión F⁻ del ácido fluorhídrico), no flúor (el gas
-  // F₂). Nombres del motor. La pregunta pide el nombre del SnF₂, que también se usa en pastas dentales.
-  const MUNDO_FLUORURO = {
-    hecho: 'La pasta dental lleva fluoruro, no flúor',
+  // «En el mundo» de la idea 5. Revisión del Escribidor Escribano (28 nov): el hecho anterior (la pasta dental lleva
+  // fluoruro, no flúor) repetía el objeto de mol-y-composicion, idea 4, que se queda; se cambia por otro donde el nombre
+  // correcto evita un error. El cloruro de sodio es la sal de la cocina; el clorato de sodio, NaClO₃, se usa sobre todo
+  // para preparar el dióxido de cloro que blanquea la pulpa de papel (más del 90 % del clorato: EPA, «Sodium Chlorate
+  // Supply Chain Profile», 2023; Nouryon) y es tóxico si se traga: rompe los glóbulos rojos (OEHHA, California, «Proposed
+  // Action Level for Chlorate»; casos clínicos de hemólisis por herbicidas de clorato). Las dos sales tienen sodio y
+  // cloro, y solo la terminación dice si el anión trae oxígeno. No se dice que arda con materia orgánica (no se verificó).
+  // Nombres del motor. La pregunta va al sulfato de potasio de los abonos (ni el K⁺ ni el SO₄²⁻ están en «Ahora tú»,
+  // que usa Mg²⁺, Ba²⁺, Zn²⁺, Cu²⁺, Fe²⁺, NH₄⁺ y BrO₃⁻, SO₃²⁻, IO⁻, ClO₄⁻, I⁻, PO₄³⁻, SeO₄²⁻), sin el nitrito (Predice).
+  const MUNDO_CLORATO = {
+    hecho: 'El clorato del papel no es la sal de mesa',
     parrafos: [
-      'El Ministerio de Salud recomienda una pasta dental con 1000 a 1500 ppm de fluoruro, que ayuda al esmalte de los dientes a resistir la caries. En la lista de ingredientes dice fluoruro de sodio, NaF, o monofluorofosfato de sodio, aunque en la caja se lea «con flúor».',
-      ['El flúor solo, F₂, es un gas amarillo pálido, venenoso y corrosivo, que reacciona con casi todo. El fluoruro es el anión F⁻ que deja el ácido fluorhídrico al soltar su H⁺, y por eso su nombre cambia el -⁠hídrico por -⁠uro:',
-        { linea: ['HF → ', An('F⁻'), ' (fluoruro)', SEP, Ca_('Na⁺'), ' + ', An('F⁻'), ` → NaF, ${M.nombrar('NaF').stock}`] },
-        'Así, el nombre de la sal avisa que el flúor está como ion y no como gas.'],
+      `La sal de la cocina es ${M.nombrar('NaCl').stock}, NaCl, y las fábricas de papel usan otra sal de sodio y cloro, el ${M.nombrar('NaClO3').stock}, NaClO₃. Con esa sal preparan el gas que blanquea la pulpa de madera del papel. El clorato, en cambio, es venenoso si se traga, porque rompe los glóbulos rojos de la sangre.`,
+      ['Las dos sales tienen sodio y cloro, pero sus aniones salen de ácidos distintos, y la terminación lo dice:',
+        { linea: ['HCl → ', An('Cl⁻'), ', cloruro', SEP, 'HClO₃ → ', An('ClO₃⁻'), ', clorato'] },
+        'Con -⁠uro, el anión viene de un ácido sin oxígeno; con -⁠ato, de un ácido -⁠ico, que sí lo tiene. Por eso un envase que dice «clorato» avisa que no es sal de mesa, aunque los nombres se parezcan.'],
     ],
-    figura: NOMS({ formula: [Ca_('Na'), An('F')], filas: [{ sistema: 'Sale del ácido', nombre: 'ácido fluorhídrico, HF' }, { sistema: 'Nombre de la sal', nombre: M.nombrar('NaF').stock }] }),
+    figura: NOMS({ titulo: 'Dos sales de sodio y cloro', formula: 'NaCl   y   NaClO₃',
+      filas: [{ sistema: 'NaCl', nombre: M.nombrar('NaCl').stock }, { sistema: 'NaClO₃', nombre: M.nombrar('NaClO3').stock }] }),
     pregunta: {
-      texto: 'Algunas pastas dentales llevan SnF₂, y el estaño puede tener EO +2 o +4. ¿Cómo se llama esa sal?',
+      texto: 'Un saco de abono dice «sulfato de potasio». ¿Qué te dice ese nombre sobre el anión de la sal?',
       opciones: [
-        { id: 'c', texto: M.nombrar('SnF2').stock, correcta: true },
-        { id: 'ato', texto: 'fluorato de estaño(II)', error: 'QM-URO-ATO',
-          siFuera: 'Es cierto que muchas sales terminan en -⁠ato, como el sulfato. Pero -⁠ato sale de un ácido -⁠ico, con oxígeno, y el F⁻ viene del ácido fluorhídrico, que no tiene oxígeno.' },
-        { id: 'sin', texto: 'fluoruro de estaño', error: 'QM-UN-NOMBRE',
-          siFuera: 'Es cierto que el anión se llama fluoruro. Pero el estaño tiene dos EO, y sin el romano el nombre no diría si es el de +2 o el de +4, que forman sales distintas.' },
-        { id: 'hidrico', texto: 'fluorhídrico de estaño(II)', error: 'QM-SIN-CAMBIO',
-          siFuera: 'Es cierto que el F⁻ viene del ácido fluorhídrico. Pero al soltar su H⁺, el ácido se vuelve un anión, y su terminación -⁠hídrico cambia a -⁠uro.' },
+        { id: 'c', texto: 'Tiene oxígeno: sale del ácido sulfúrico, H₂SO₄', correcta: true },
+        { id: 'uro', texto: 'No tiene oxígeno: es el mismo anión del sulfuro', error: 'QM-URO',
+          siFuera: 'Es cierto que el sulfato y el sulfuro llevan azufre. Pero -⁠uro sale de un ácido sin oxígeno, el H₂S, y -⁠ato sale de un ácido -⁠ico, el sulfúrico, que sí tiene oxígeno.' },
+        { id: 'ito', texto: 'Tiene oxígeno: sale del ácido sulfuroso, H₂SO₃', error: 'QM-ITO-ATO',
+          siFuera: 'Es cierto que el anión tiene oxígeno. Pero el ácido sulfuroso, que termina en -⁠oso, da el sulfito; el sulfato, con -⁠ato, sale del ácido sulfúrico, H₂SO₄.' },
       ],
-      porque: 'El F⁻ viene de un ácido sin oxígeno, así que lleva -⁠uro. Como el estaño tiene dos EO, el romano dice cuál: con dos F⁻ de −1, el estaño tiene +2.',
+      porque: 'La terminación -⁠ato sale de un ácido -⁠ico, y el ácido sulfúrico, H₂SO₄, tiene oxígeno: al soltar sus dos H⁺ deja el anión SO₄²⁻, el sulfato.',
     },
-    fuente: 'Pasta de 1000 a 1500 ppm: Minsa, guía de práctica clínica de caries (2017); flúor F₂: NOAA CAMEO; fluoruros dentales: ADA.',
+    fuente: 'Clorato de sodio para blanquear pulpa: EPA (2023) y Nouryon; su toxicidad: OEHHA (California).',
   };
 
   const sales = {
@@ -1465,7 +1479,7 @@
       condicion: 'cada ion va entero y el de varios átomos, si se repite, va entre paréntesis; sin ellos, el subíndice tocaría solo a su último átomo. La sal es haloidea si su anión no tiene oxígeno, y oxisal si lo tiene.',
       voz: 'Primero los iones y sus cargas; después la proporción.',
     },
-    mundo: MUNDO_FLUORURO,
+    mundo: MUNDO_CLORATO,
     resuelve: {
       pieza: 'quim-fichas',
       generar(s) {
@@ -1631,13 +1645,16 @@
 
   // «En el mundo» de la idea 6: el polvo de hornear trae su propio ácido, sales ácidas (fosfato monocálcico, pirofosfato
   // ácido de sodio) que sueltan H⁺ al bicarbonato. Nombre del motor. La pregunta: qué sal puede soltar H⁺ (sin el yeso).
+  // Revisión del Escribidor Escribano (28 nov): el distractor Na₂SO₄·10H₂O está en la lista de «Ahora tú» (AT6.clase), y su
+  // siFuera decía que es un hidrato: pasa a MgSO₄·7H₂O, la sal de Epsom, que no está en las misiones. El limón del
+  // ejemplo de ácido de la receta sale (es el objeto de enlace-quimico, idea 5); queda el yogur.
   const MUNDO_HORNEAR = {
     hecho: 'El polvo de hornear trae su propio ácido',
     parrafos: [
-      'El bicarbonato solo no hace crecer bien un queque, porque necesita un ácido de la receta, como el limón o el yogur, para soltar su gas. El polvo de hornear trae ese ácido en el mismo sobre: además del bicarbonato lleva fosfato monocálcico o pirofosfato ácido de sodio, que actúan al mojarse o al calentarse.',
+      'El bicarbonato solo no hace crecer bien un queque, porque necesita un ácido de la receta, como el del yogur, para soltar su gas. El polvo de hornear trae ese ácido en el mismo sobre: además del bicarbonato lleva fosfato monocálcico o pirofosfato ácido de sodio, que actúan al mojarse o al calentarse.',
       ['Esas dos son sales ácidas: su anión todavía tiene H del ácido del que viene, y en la masa húmeda los suelta como H⁺, igual que un ácido; el fosfato monocálcico, por ejemplo, se escribe así:',
         { linea: [Ca_('Ca'), An('(H₂PO₄)₂'), SEP, M.nombrar('Ca(H2PO4)2').tradicional] },
-        'Esos H⁺ son los que el bicarbonato necesitaba, y por eso con polvo de hornear basta agregar leche o agua, sin limón.'],
+        'Esos H⁺ son los que el bicarbonato necesitaba, y por eso con polvo de hornear basta agregar leche o agua, sin otro ácido.'],
     ],
     figura: fichas([{ t: 'Ca²⁺', carga: 2, n: 1, color: 'o' }, { t: 'H₂PO₄⁻', carga: -1, n: 2, color: 'i' }],
       { neta: 'carga neta', alt: 'Fichas del fosfato monocálcico: un Ca²⁺ y dos H₂PO₄⁻, cada uno con dos H que todavía puede soltar; la carga neta es 0.' }),
@@ -1645,8 +1662,8 @@
       texto: '¿Cuál de estas sales podría hacer, como el fosfato monocálcico, el trabajo del ácido en un polvo de hornear?',
       opciones: [
         { id: 'c', texto: 'NaH₂PO₄, con dos H en su anión', correcta: true },
-        { id: 'hidrato', texto: 'Na₂SO₄·10H₂O, que tiene veinte H', error: 'QM-HIDRATO',
-          siFuera: 'Es cierto que esa sal tiene veinte H. Pero todos están en el agua del cristal, que entra entera y neutra, y el sulfato no tiene ningún H que pueda soltar como H⁺.' },
+        { id: 'hidrato', texto: 'MgSO₄·7H₂O, que tiene catorce H', error: 'QM-HIDRATO',
+          siFuera: 'Es cierto que esa sal tiene catorce H. Pero todos están en el agua del cristal, que entra entera y neutra, y el sulfato no tiene ningún H que pueda soltar como H⁺.' },
         { id: 'basica', texto: 'Mg(OH)Cl, que tiene un H', error: 'QM-OH-ACIDO',
           siFuera: 'Es cierto que el Mg(OH)Cl tiene un H. Pero ese H está en el OH⁻, la parte de base de una sal básica, y un OH⁻ no suelta H⁺: más bien reacciona con ellos.' },
         { id: 'carbonato', texto: 'Na₂CO₃, que viene del ácido carbónico', error: 'QM-CLASE-SAL',
