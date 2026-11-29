@@ -857,15 +857,20 @@
     },
     // En el mundo: la prueba de las cifras finales en las computadoras. GMP mira los últimos 8 bits: solo 44 de 256
     // terminaciones pueden cerrar un cuadrado, y descarta así 212 / 256 ≈ 82,8 % de los que no lo son (manual de GMP).
+    // Revisión del Escribidor Escribano (28 nov): el hecho está en base 2 y la regla habla de la cifra final en base 10;
+    // el alumno no podía comprobar el «44 de 256». Ahora el párrafo 2 pasa primero por la regla (de las 10 cifras finales,
+    // solo 6 pueden cerrar un cuadrado) y presenta lo de GMP como la misma prueba en base 2. Se quitó el cierre «solo saca
+    // la raíz de los que pasan», que respondía la pregunta antes de hacerla. Verificado en el manual de GMP, «Perfect
+    // Square Algorithm» (29 nov): 44 valores módulo 256, 82,8 % de las entradas descartadas.
     mundo: {
       hecho: 'Las computadoras descartan cuadrados mirando cómo termina el número',
       parrafos: [
         ['Para saber si un número de cientos de cifras es un cuadrado perfecto, sacar su raíz le cuesta tiempo incluso a una computadora. ',
           'Por eso GMP, la biblioteca con la que muchos programas calculan con números enormes, mira primero cómo termina el número.'],
-        ['La computadora guarda los números en base 2, y GMP mira sus últimas ocho cifras binarias, que tienen 256 terminaciones posibles. ',
-          'Solo 44 de ellas pueden cerrar un cuadrado, así que las otras 212 descartan el número sin sacar ninguna raíz:',
+        'Es la misma prueba de la regla, en otra base: de las diez cifras finales en base 10, solo 0, 1, 4, 5, 6 y 9 pueden cerrar un cuadrado. La computadora guarda los números en base 2, y GMP mira sus últimas ocho cifras binarias, que tienen 256 terminaciones posibles.',
+        ['Solo 44 de esas terminaciones pueden cerrar un cuadrado, así que las otras 212 descartan el número:',
           { linea: ['212 ÷ 256 ≈ ' + f(212 / 256 * 100, 0) + ' %'] },
-          'Así descarta casi todos los que no son cuadrados, y solo saca la raíz de los que pasan.'],
+          'Así, más de cuatro de cada cinco números quedan descartados sin que la computadora saque ninguna raíz.'],
       ],
       pregunta: {
         texto: 'Un número enorme pasa la prueba de las últimas cifras de GMP. ¿Qué se puede concluir?',
@@ -878,7 +883,7 @@
         ],
         porque: 'La cifra final solo descarta: terminar bien es necesario, pero no suficiente. Para confirmar que es un cuadrado, hay que sacar la raíz y comprobarla.',
       },
-      fuente: 'Manual de GMP, «Perfect Square Algorithm»: residuos módulo 256, 44 posibles, 82,8 % de los que no son cuadrados descartados.',
+      fuente: 'Manual de GMP, «Perfect Square Algorithm»: residuos módulo 256, 44 posibles; descarta el 82,8 % de los números que prueba.',
     },
     // Así se resuelve: de tres números, cuáles se descartan. «Ahora tú» pide cuál no puede ser, la cifra final de un
     // cuadrado, la cifra tapada (examen) y uno que pasa el criterio sin ser cuadrado.
@@ -1212,12 +1217,15 @@
     },
     // En el mundo: el mosaico de las cámaras de seguridad. Los grabadores ofrecen mosaicos de 4, 9, 16, 25 y 36
     // recuadros (guía de Hikvision); con 10 cámaras se usa el de 4 × 4 y quedan rₑ = 6 recuadros negros.
+    // Revisión del Escribidor Escribano (28 nov): la guía también trae divisiones de 6, 8, 32 y 64 ventanas, así que
+    // «ofrecen mosaicos de 4, 9, 16, 25 y 36» pasa a «entre sus divisiones, mosaicos cuadrados de…», y el párrafo 2 dice
+    // que se habla de los mosaicos cuadrados.
     mundo: {
       hecho: 'El monitor de las cámaras de seguridad deja recuadros negros',
       parrafos: [
         ['En muchas tiendas y edificios, un grabador muestra todas las cámaras de seguridad a la vez en un monitor partido en recuadros iguales. ',
-          'Los grabadores de Hikvision ofrecen, según el modelo, mosaicos de 4, 9, 16, 25 y 36 recuadros, que son cuadrados de 2 a 6 por lado.'],
-        ['Con 10 cámaras, el mosaico de 3 × 3 deja una afuera, así que el grabador usa el de 4 × 4 y quedan 6 recuadros negros:',
+          'Entre sus divisiones, los grabadores de Hikvision ofrecen, según el modelo, mosaicos cuadrados de 4, 9, 16, 25 y 36 recuadros, de 2 a 6 por lado.'],
+        ['Con 10 cámaras y un mosaico cuadrado, el de 3 × 3 deja una afuera, así que se usa el de 4 × 4 y quedan 6 recuadros negros:',
           { linea: [[ra(3), '²'], ' ≤ ', nu(10), ' < ', [ra(4), '²'], SEP, re('r'), ' = ', nu(10), ' − 9 = ', re(1), SEP, 'rₑ = 16 − ', nu(10), ' = 6'] },
           'La cámara que sobra y los 6 recuadros que faltan suman los 7 recuadros del borde que el mosaico de 4 × 4 agrega al de 3 × 3.'],
       ],
@@ -1928,6 +1936,10 @@
     },
     // En el mundo: la paradoja de Galileo (Dos nuevas ciencias, 1638): hay un cuadrado por cada entero y, aun así, los
     // cuadrados se vuelven raros. Las cuentas (10 hasta 100, 100 hasta 10 000) salen de la regla de las bases.
+    // Revisión del Escribidor Escribano (28 nov): verificado en la traducción de Crew y De Salvio (primera jornada): los
+    // cuadrados son tantos como sus raíces, y son 1/10 de los números hasta 100, 1/100 hasta 10 000 y 1/1000 hasta un
+    // millón. El texto ahora le atribuye a Galileo la cuenta de las proporciones, que es suya, y no dice qué concluyó
+    // sobre el infinito. El millón de la pregunta también está en Galileo, pero no en el texto del momento.
     mundo: {
       hecho: 'Galileo y los cuadrados que se vuelven escasos',
       parrafos: [
@@ -1935,7 +1947,7 @@
           'Hay tantos cuadrados como enteros, porque cada entero tiene su cuadrado, y sin embargo los cuadrados son solo una parte de los números.'],
         ['Contar las bases muestra cuán pequeña es esa parte: de 1 a 100 hay 10 cuadrados, y de 1 a 10 000 hay 100, con bases de 1 a 100:',
           { linea: ['100 − 1 + 1 = 100'] },
-          'Entre los primeros cien números, uno de cada diez es un cuadrado, y entre los primeros diez mil solo lo es uno de cada cien.'],
+          'Galileo lo dijo así: entre los primeros cien números, uno de cada diez es un cuadrado, y entre los primeros diez mil solo lo es uno de cada cien.'],
       ],
       pregunta: {
         texto: '¿Cuántos cuadrados perfectos hay de 1 a 1 000 000?',
