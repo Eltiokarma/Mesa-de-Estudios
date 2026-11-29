@@ -653,6 +653,316 @@
       alt: 'El mismo triángulo tres veces; lo que se da va con trazo grueso y lo demás, punteado. Arriba, a la izquierda, dos lados y el ángulo entre ellos: LAL. Arriba, a la derecha, un lado y los dos ángulos de sus puntas: ALA. Abajo, los tres lados: LLL.' });
   }
 
+  // ---------- «En el mundo» (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea, que explica la regla de esa idea y no la de otra. La apertura (dos chacras con los mismos
+  // linderos y áreas distintas: el cuadrilátero se deforma y el triángulo no) no se repite: aquí no se habla de rigidez.
+  // Las cuentas las hace el código; los datos, con su fuente, se buscaron en la web el 29 nov. Colores de la unidad: lo
+  // que se da primero en naranja (o), lo segundo en turquesa (i), los ángulos en carmín (h) y lo demás en tinta.
+  const r1 = n => Math.round(n * 10) / 10;
+  const tx = (x, y, t, a = '') => `<text x="${r1(x)}" y="${r1(y)}" ${a}>${t}</text>`;
+  const ln = (x1, y1, x2, y2, a) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" ${a}/>`;
+  const arcoAng = (cx, cy, r, a1, a2, a = 'style="stroke:var(--c-h)" stroke-width="2.5" fill="none"') => {
+    const p = t => [cx + r * Math.cos(t * Math.PI / 180), cy - r * Math.sin(t * Math.PI / 180)];
+    const [x1, y1] = p(a1), [x2, y2] = p(a2);
+    return `<path d="M${r1(x1)} ${r1(y1)} A${r} ${r} 0 0 0 ${r1(x2)} ${r1(y2)}" ${a}/>`;
+  };
+
+  // Idea 1: la misión geodésica (1736 a 1739) midió en el suelo una sola base, en Yaruquí (6273 toesas, 12 226 m: J. R.
+  // Smith, FIG 2002), y lo demás con ángulos: ALA. El arco fue de unos 3° de meridiano; el grado en el ecuador salió más
+  // corto que en Francia y en Laponia (MacTutor, La Condamine), señal de la Tierra achatada. «Más de 300 km» es 3 × 110,6.
+  const GEOD = { base: 12.226, toesas: 6273, grados: 3, grado: 110.6 };
+  GEOD.arco = GEOD.grados * GEOD.grado;
+  const svgGeod = (() => {
+    const A = [40, 200], B = [130, 214], C = [96, 112], D = [196, 128], E = [150, 36], F = [262, 60];
+    const pts = { A, B, C, D, E, F };
+    const tinta = 'stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"';
+    const ang = (P, Q) => Math.atan2(-(Q[1] - P[1]), Q[0] - P[0]) * 180 / Math.PI;
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${[[B, C], [C, D], [B, D], [C, E], [D, E], [D, F], [E, F]].map(([p, q]) => ln(p[0], p[1], q[0], q[1], tinta)).join('')}
+      ${ln(A[0], A[1], C[0], C[1], 'stroke="currentColor" stroke-width="2"')}${ln(B[0], B[1], C[0], C[1], 'stroke="currentColor" stroke-width="2"')}
+      ${ln(A[0], A[1], B[0], B[1], 'style="stroke:var(--c-o)" stroke-width="6" stroke-linecap="round"')}
+      ${arcoAng(A[0], A[1], 24, ang(A, B), ang(A, C))}${arcoAng(B[0], B[1], 22, ang(B, C), ang(B, A) + 360)}
+      ${Object.entries(pts).map(([k, p]) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="currentColor"/>`).join('')}
+      ${tx(A[0] - 14, A[1] + 6, 'A', 'fill="currentColor" font-weight="700"')}${tx(B[0] + 8, B[1] + 6, 'B', 'fill="currentColor" font-weight="700"')}${tx(C[0] - 18, C[1] - 2, 'C', 'fill="currentColor" font-weight="700"')}
+      ${tx(14, 236, `base medida: ${f(GEOD.base)} km`, 'text-anchor="start" style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(250, 160, 'lo demás,', 'text-anchor="middle" style="fill:var(--muted)"')}${tx(250, 178, 'con ángulos', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO1 = {
+    hecho: 'Con una base y muchos ángulos se midió la Tierra',
+    parrafos: [
+      `Entre 1736 y 1739, científicos franceses y españoles midieron cerca de Quito, entonces parte del Virreinato del Perú, unos ${GEOD.grados} grados de meridiano: más de ${Math.floor(GEOD.arco / 100) * 100} km. Con cadenas sobre el suelo midieron solo dos bases: la de la llanura de Yaruquí, de ${GEOD.toesas} toesas o unos ${f(GEOD.base)} km, y otra al final, para comprobar.`,
+      ['Lo demás lo obtuvieron midiendo ángulos con un instrumento, sin tender las cadenas. Desde las puntas A y B de la base apuntaban a una cumbre C y medían los dos ángulos:',
+        { linea: [dO('AB'), ', ', dH('m∠A'), ' y ', dH('m∠B'), '   ⇒   △ABC queda fijo   (ALA)'] },
+        'Un lado y los ángulos de sus puntas fijan el triángulo: AC y BC tenían un solo valor posible, y cada lado servía de base al triángulo siguiente.'],
+      `Con esa cadena de triángulos supieron que un grado de meridiano mide en el ecuador unos ${f(GEOD.grado)} km, menos que en Francia y que en Laponia: la Tierra está achatada en los polos.`,
+    ],
+    figura: { svg: svgGeod,
+      alt: `La base AB, de ${f(GEOD.base)} km, en naranja, con los ángulos medidos en A y en B hacia la cumbre C. Desde AC y BC sigue, punteada, una cadena de triángulos que se calculó solo con ángulos.` },
+    pregunta: {
+      texto: 'Supón que en un triángulo de la cadena se hubieran medido solo sus tres ángulos, sin conocer ninguno de sus lados. ¿Qué no se podría saber de ese triángulo?',
+      opciones: [
+        { id: 'c', texto: 'Su tamaño: cuánto mide cada uno de sus lados', correcta: true },
+        { id: 'nada', texto: 'Nada: tres ángulos fijan el triángulo', error: 'GE-CON4',
+          siFuera: 'Es cierto que tres ángulos fijan la forma del triángulo. Pero con esos mismos ángulos hay triángulos chicos y enormes: sin un lado medido falta el tamaño, y por eso la misión midió la base.' },
+        { id: 'forma', texto: 'Su forma, porque los ángulos no la deciden', error: 'GE-CON-M1',
+          siFuera: 'Es cierto que algo queda sin saber. Pero los ángulos sí deciden la forma: dos triángulos con los mismos tres ángulos tienen la misma forma, y lo único que puede cambiar entre ellos es el tamaño.' },
+        { id: 'uno', texto: 'Solo el lado más largo; los otros dos salen de los ángulos', error: 'GE-CON-M2',
+          siFuera: 'Es cierto que, conocido un lado, los otros dos saldrían de los ángulos por ALA. Pero aquí no se conoce ninguno, así que no hay de dónde sacarlos: queda libre el tamaño entero.' },
+      ],
+      porque: 'Con los tres ángulos la forma queda fija, pero no el tamaño: AAA no basta. Por eso hacía falta un lado medido, la base, para que ALA fijara el primer triángulo y, con él, todos los demás.',
+    },
+    fuente: 'Base de Yaruquí de 6273 toesas (12 226 m) y arco de 3°: J. R. Smith, FIG 2002. El grado del ecuador, más corto: MacTutor, La Condamine.',
+  };
+
+  // Idea 2: las dos mangas de una blusa son congruentes, una volteada. En una sola capa de tela, el molde se voltea
+  // para cortar la segunda (si no, salen dos mangas del mismo lado: Oliver + S, foros de costura). Los piquetes dicen la
+  // pareja de cada borde: uno al delantero, dos a la espalda (Univ. de Arkansas, Intro to Apparel Production, «Pattern
+  // symbols»). Como en la idea, lo que empareja son las marcas, no la posición. Los bordes van en tinta.
+  const svgMangas = (() => {
+    // Una manga: copa curva arriba y puño abajo. El borde izquierdo lleva dos piquetes y el derecho, uno; la segunda es la
+    // primera reflejada (scale(-1, 1)), así que sus piquetes cambian de lado.
+    const manga = `<path d="M10 150 C 14 90, 30 40, 70 34 C 110 40, 126 90, 130 150 L 112 196 L 28 196 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M19 112 l -13 -6 l 4 14 Z M24 92 l -13 -6 l 4 14 Z" style="fill:var(--c-i)"/>
+      <path d="M121 100 l 13 -6 l -4 14 Z" style="fill:var(--c-o)"/>`;
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <g transform="translate(14 0)">${manga}</g>
+      <g transform="translate(306 0) scale(-1 1)">${manga}</g>
+      ${tx(84, 222, 'Primera manga', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(236, 222, 'Con el molde volteado', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(160, 244, 'Dos piquetes: espalda. Uno: delantero.', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO2 = {
+    hecho: 'El molde de una manga se voltea para la otra',
+    parrafos: [
+      'Una blusa lleva dos mangas iguales, pero una es el reflejo de la otra, como tu mano derecha y tu mano izquierda. Por eso, cuando la tela se corta en una sola capa, la costurera corta la primera manga y después voltea el molde para cortar la segunda.',
+      'Si se olvida de voltearlo, le salen dos mangas del mismo lado, un error que muchas costureras cuentan haber cometido. Volteada, la segunda manga es congruente con la primera, aunque cada borde que estaba a la derecha ahora queda a la izquierda.',
+      'Para no perder la pareja de cada borde, el molde trae piquetes, unas muescas pequeñas en la orilla: uno solo en el borde que se cose al delantero y dos en el que va a la espalda. Al coser, se junta piquete con piquete, sin fijarse en qué lado quedó cada borde.',
+    ],
+    figura: { svg: svgMangas,
+      alt: 'Dos mangas del mismo molde, una volteada. En la primera, el borde con dos piquetes está a la izquierda y el de un piquete, a la derecha; en la volteada, al revés.' },
+    pregunta: {
+      texto: 'En la primera manga, el borde con dos piquetes quedó a la izquierda. En la segunda, cortada con el molde volteado, ¿dónde queda ese borde y a qué se cose?',
+      opciones: [
+        { id: 'c', texto: 'A la derecha, y se cose a la espalda', correcta: true },
+        { id: 'pos', texto: 'A la izquierda, como en la primera manga', error: 'GE-CON17',
+          siFuera: 'Es cierto que las dos mangas salen del mismo molde. Pero al voltearlo, lo que estaba a la izquierda pasa a la derecha: los bordes se emparejan por sus piquetes, no por el lado donde quedan.' },
+        { id: 'delantero', texto: 'A la derecha, y ahora se cose al delantero', error: 'GE-CON-M3',
+          siFuera: 'Es cierto que el borde cambió de lado. Pero sigue siendo el de dos piquetes, y los dos piquetes van a la espalda: la pareja la dan las marcas, no la posición.' },
+        { id: 'medir', texto: 'No se sabe sin medir otra vez la manga', error: 'GE-CON18',
+          siFuera: 'Haría falta medir si las mangas no salieran del mismo molde. Como salen de él, son congruentes, y sus piquetes ya dicen qué borde corresponde a cuál.' },
+      ],
+      porque: 'Las dos mangas son congruentes: en la volteada, cada borde corresponde al de la primera que lleva las mismas marcas. El de dos piquetes cambia de lado, pero sigue yendo a la espalda.',
+    },
+    fuente: 'Piquetes: uno al delantero y dos a la espalda (Univ. de Arkansas, «Pattern symbols»). Voltear el molde en una capa: foros de Oliver + S.',
+  };
+
+  // Idea 3: la escuadra de centrar (cabezal de centrar de la escuadra combinada: Starrett; Fine Woodworking) tiene dos
+  // brazos en ángulo recto y una regla a 45° de cada uno, es decir, sobre la bisectriz. La barra toca cada brazo en su
+  // punto más cercano al centro, a un radio: el centro equidista de los lados, en perpendicular, y está en la regla.
+  // La bisectriz va punteada en tinta; PH en naranja y PK en turquesa, como en la idea.
+  const svgCentrar = (() => {
+    const O = [160, 226], L = 210, s = Math.SQRT1_2;
+    const brazo = d => ln(O[0], O[1], O[0] + d * L * s, O[1] - L * s, 'stroke="currentColor" stroke-width="7" stroke-linecap="round"');
+    const barra = (dist, conRadios) => {
+      const P = [O[0], O[1] - dist], r = dist * s, H = [P[0] - r * s, P[1] + r * s], K = [P[0] + r * s, P[1] + r * s];
+      return `<circle cx="${r1(P[0])}" cy="${r1(P[1])}" r="${r1(r)}" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="${r1(P[0])}" cy="${r1(P[1])}" r="3.5" fill="currentColor"/>
+        ${conRadios ? ln(P[0], P[1], H[0], H[1], 'style="stroke:var(--c-o)" stroke-width="4"') + ln(P[0], P[1], K[0], K[1], 'style="stroke:var(--c-i)" stroke-width="4"')
+          + tx(H[0] - 6, H[1] + 16, 'H', 'fill="currentColor" font-weight="700" text-anchor="end"') + tx(K[0] + 6, K[1] + 16, 'K', 'fill="currentColor" font-weight="700"')
+          + tx(P[0] + 8, P[1] - 6, 'P', 'fill="currentColor" font-weight="700"') : ''}`;
+    };
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${brazo(-1)}${brazo(1)}
+      ${ln(O[0], O[1], O[0], 14, 'stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"')}
+      ${barra(55, false)}${barra(115, true)}
+      ${tx(O[0] + 10, 30, 'regla', 'style="fill:var(--muted)"')}
+      ${tx(O[0], 246, 'Dos barras contra los mismos brazos', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO3 = {
+    hecho: 'Una escuadra halla el centro de cualquier barra redonda',
+    parrafos: [
+      'En una tornería o en un taller de carpintería, para perforar una barra redonda justo por su centro, primero hay que encontrar ese centro en la cara de la punta. Para eso se usa la escuadra de centrar: dos brazos que forman un ángulo recto y una regla que lo parte en dos ángulos de 45°.',
+      ['Se apoya la barra contra los brazos y se traza una raya por la regla. La barra toca los brazos en H y K, sus puntos más cercanos al centro P, que queda a un radio de cada brazo, en perpendicular:',
+        { linea: [dO('PH'), ' = ', dI('PK'), ' = radio de la barra'] },
+        'Así, P está en la bisectriz, la raya; otra raya, con la barra girada, la cruza en el centro.'],
+    ],
+    figura: { svg: svgCentrar,
+      alt: 'Una escuadra de centrar: dos brazos en ángulo recto y, punteada, la regla que parte el ángulo en dos. Dos barras redondas de distinto grosor tocan los dos brazos; sus centros quedan sobre la regla.' },
+    pregunta: {
+      texto: 'Si se cambia la barra por otra el doble de gruesa, apoyada también contra los dos brazos, ¿la raya trazada por la regla sigue pasando por su centro?',
+      opciones: [
+        { id: 'c', texto: 'Sí, aunque el centro queda más lejos de la esquina', correcta: true },
+        { id: 'grosor', texto: 'No: la escuadra sirve para un solo grosor', error: 'GE-CON-M4',
+          siFuera: 'Es cierto que con otro grosor el centro cambia de lugar. Pero sigue a un radio de cada brazo, igual de lejos de los dos, y todo punto así dentro del ángulo está en la bisectriz.' },
+        { id: 'esquina', texto: 'Solo si la barra llega a tocar la esquina', error: 'GE-CON-M5',
+          siFuera: 'Es cierto que en la esquina se juntan los dos brazos. Pero una barra redonda no llega a la esquina; lo que importa es que toque los dos brazos, a la misma distancia de cada uno.' },
+        { id: 'corre', texto: 'Pasa cerca, pero se corre hacia un brazo', error: 'GE-CON-M10',
+          siFuera: 'Se correría si la barra quedara más cerca de un brazo que del otro. Tocando los dos, su centro está a un radio de cada uno, en perpendicular, y eso lo pone justo en la bisectriz.' },
+      ],
+      porque: 'El centro de cualquier barra que toque los dos brazos está a un radio de cada uno, medido en perpendicular: equidista de los lados del ángulo, así que está sobre la bisectriz, que es la regla.',
+    },
+    fuente: 'Escuadra de centrar con la regla a 45° de sus brazos: catálogo de escuadras combinadas de Starrett; Fine Woodworking, «Centering head».',
+  };
+
+  // Idea 4: la antena de Sierpinski (Puente, Romeu, Pous y Cardama, IEEE Trans. Antennas Propag. 46(4), 1998; UPC):
+  // 8,9 cm de alto y cinco pasos; sus cinco bandas van separadas por el factor 2 de los pasos. Cada paso une puntos
+  // medios: las bases medias miden la mitad del lado que no tocan. MN en naranja y BC en turquesa, como en la idea.
+  const svgSierp = (() => {
+    const A = [160, 22], B = [30, 208], C = [290, 208];
+    const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const trazos = [];
+    const parte = (a, b, c, n) => {
+      if (!n) return;
+      const ab = m(a, b), ac = m(a, c), bc = m(b, c);
+      const est = n === 3 ? 'style="stroke:var(--c-o)" stroke-width="3"' : 'stroke="currentColor" stroke-width="1.2"';
+      trazos.push(ln(ab[0], ab[1], ac[0], ac[1], est), ln(ab[0], ab[1], bc[0], bc[1], est), ln(ac[0], ac[1], bc[0], bc[1], est));
+      parte(a, ab, ac, n - 1); parte(ab, b, bc, n - 1); parte(ac, bc, c, n - 1);
+    };
+    parte(A, B, C, 3);
+    const M = m(A, B), N = m(A, C);
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${ln(A[0], A[1], B[0], B[1], 'stroke="currentColor" stroke-width="2"')}${ln(A[0], A[1], C[0], C[1], 'stroke="currentColor" stroke-width="2"')}
+      ${ln(B[0], B[1], C[0], C[1], 'style="stroke:var(--c-i)" stroke-width="5"')}
+      ${trazos.join('')}
+      ${tx(A[0], A[1] - 6, 'A', 'text-anchor="middle" fill="currentColor" font-weight="700"')}${tx(B[0] - 6, B[1] + 16, 'B', 'text-anchor="end" fill="currentColor" font-weight="700"')}${tx(C[0] + 6, C[1] + 16, 'C', 'fill="currentColor" font-weight="700"')}
+      ${tx(M[0] - 8, M[1] + 4, 'M', 'text-anchor="end" fill="currentColor" font-weight="700"')}${tx(N[0] + 8, N[1] + 4, 'N', 'fill="currentColor" font-weight="700"')}
+      ${tx(160, 248, 'Tres pasos uniendo puntos medios', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO4 = {
+    hecho: 'Una antena de triángulos capta cinco bandas a la vez',
+    parrafos: [
+      'En 1998, un equipo de la Universidad Politécnica de Cataluña probó una antena con forma de triángulo de Sierpinski, de 8,9 cm de alto. Ese triángulo se arma uniendo los puntos medios de sus tres lados y repitiendo lo mismo en cada triángulo de las esquinas, paso tras paso.',
+      ['Cada segmento que une dos puntos medios es una base media, así que mide la mitad del lado que no toca, y le es paralelo:',
+        { linea: [dO('MN'), ' = ', { frac: [dI('BC'), '2'] }] },
+        'Por eso los triángulos de las esquinas tienen lados de la mitad, y después de cinco pasos la antena guarda triángulos de varios tamaños, cada uno la mitad del anterior.'],
+      'Cada tamaño de triángulo responde a su propia señal, y la antena captó cinco bandas separadas, cada una con casi el doble de frecuencia que la anterior: el mismo factor 2 que dejan las bases medias.',
+    ],
+    figura: { svg: svgSierp,
+      alt: 'Un triángulo ABC con su base BC en turquesa. Las tres bases medias, en naranja, lo parten en cuatro triángulos; en cada triángulo de las esquinas se repite el corte, más fino, dos veces más.' },
+    pregunta: {
+      texto: 'En el primer paso, las tres bases medias dejan vacío el triángulo del centro. Comparado con cada triángulo de las esquinas, ¿cómo es ese triángulo del centro?',
+      opciones: [
+        { id: 'c', texto: 'Congruente con ellos: sus lados también miden la mitad', correcta: true },
+        { id: 'grande', texto: 'Más grande, porque está en el centro', error: 'GE-CON-M6',
+          siFuera: 'Es cierto que está en el medio y toca a los otros tres. Pero sus lados son las tres bases medias, y cada una mide la mitad de un lado del grande, igual que los lados de las esquinas.' },
+        { id: 'igual', texto: 'Del mismo tamaño que el triángulo grande, pero volteado', error: 'GE-CON-M7',
+          siFuera: 'Es cierto que tiene la forma del grande, volteada. Pero sus lados son bases medias, y cada base media mide la mitad del lado que no toca: es más chico.' },
+        { id: 'tercio', texto: 'Más chico que ellos: sus lados miden un tercio', error: 'GE-CON21',
+          siFuera: 'Un tercio saldría si los puntos estuvieran a un tercio de cada lado. Están en la mitad, y la base media mide la mitad del tercer lado, como los lados de las esquinas.' },
+      ],
+      porque: 'Sus tres lados son bases medias, y cada una mide la mitad de un lado del grande, como los lados de los triángulos de las esquinas. Con los tres lados iguales, por LLL, los cuatro son congruentes.',
+    },
+    fuente: 'Puente, Romeu, Pous y Cardama, «On the behavior of the Sierpinski multiband fractal antenna», IEEE Trans. Antennas Propag. 46(4), 1998.',
+  };
+
+  // Idea 5: el ángulo horizontal de peligro (Bowditch, The American Practical Navigator, cap. 11): el marino mide con el
+  // sextante el ángulo entre dos marcas de la carta. Con el recto en el bote, la distancia al punto medio M entre las
+  // marcas es la mitad de la distancia entre ellas; con un ángulo más cerrado, el bote está más lejos de M. No se nombra
+  // la circunferencia, que viene después en el curso. CM en turquesa, como en la idea; el ángulo en carmín.
+  const FAROS = { d: 600 };
+  FAROS.m = FAROS.d / 2; FAROS.raiz = FAROS.d / Math.SQRT2;
+  const svgFaros = (() => {
+    const A = [40, 60], B = [280, 60], M = [160, 60], R = 120, t = 236 * Math.PI / 180;
+    const C = [M[0] + R * Math.cos(t), M[1] - R * Math.sin(t)];
+    const dir = P => Math.atan2(-(P[1] - C[1]), P[0] - C[0]) * 180 / Math.PI;
+    const a1 = dir(B), a2 = dir(A);
+    const u = [Math.cos(a1 * Math.PI / 180), -Math.sin(a1 * Math.PI / 180)], v = [Math.cos(a2 * Math.PI / 180), -Math.sin(a2 * Math.PI / 180)], k = 16;
+    const esq = `M${r1(C[0] + k * u[0])} ${r1(C[1] + k * u[1])} L${r1(C[0] + k * (u[0] + v[0]))} ${r1(C[1] + k * (u[1] + v[1]))} L${r1(C[0] + k * v[0])} ${r1(C[1] + k * v[1])}`;
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <rect x="0" y="0" width="320" height="52" style="fill:var(--line)" opacity=".5"/>
+      ${ln(A[0], A[1], B[0], B[1], 'stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"')}
+      ${ln(C[0], C[1], A[0], A[1], 'stroke="currentColor" stroke-width="2"')}${ln(C[0], C[1], B[0], B[1], 'stroke="currentColor" stroke-width="2"')}
+      ${ln(C[0], C[1], M[0], M[1], 'style="stroke:var(--c-i)" stroke-width="5" stroke-linecap="round"')}
+      <path d="${esq}" fill="none" style="stroke:var(--c-h)" stroke-width="2.5"/>
+      ${[A, B].map(p => `<rect x="${p[0] - 6}" y="${p[1] - 22}" width="12" height="22" fill="currentColor"/>`).join('')}
+      <circle cx="${M[0]}" cy="${M[1]}" r="3.5" fill="currentColor"/>
+      <path d="M${r1(C[0] - 14)} ${r1(C[1] - 2)} L${r1(C[0] + 14)} ${r1(C[1] - 2)} L${r1(C[0] + 9)} ${r1(C[1] + 8)} L${r1(C[0] - 9)} ${r1(C[1] + 8)} Z" fill="currentColor"/>
+      ${tx(A[0] - 10, A[1] + 18, 'A', 'fill="currentColor" font-weight="700"')}${tx(B[0] + 2, B[1] + 18, 'B', 'fill="currentColor" font-weight="700"')}${tx(M[0] + 4, M[1] - 8, 'M', 'fill="currentColor" font-weight="700"')}
+      ${tx(C[0] - 20, C[1] + 4, 'C', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(60, 30, 'costa', 'style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO5 = {
+    hecho: 'El ángulo entre dos faros aleja al bote de rocas',
+    parrafos: [
+      'Cerca de una costa con rocas escondidas bajo el agua, los marinos miden con un sextante el ángulo entre dos marcas de la carta, como dos faros. Los manuales de navegación llaman a ese método ángulo horizontal de peligro, porque avisa si el bote se está acercando demasiado a las rocas.',
+      ['Si el bote C ve los faros A y B en ángulo recto, AB es la hipotenusa y CM, la distancia al punto medio M, es su mediana:',
+        { linea: [dI('CM'), ' = ', { frac: ['AB', '2'] }] },
+        'Con un ángulo más cerrado, el bote queda más lejos de M; por eso, con rocas cerca de M, el ángulo no debe pasar del marcado en la carta.'],
+    ],
+    figura: { svg: svgFaros,
+      alt: 'Dos faros, A y B, en la costa, y su punto medio M. Desde el bote C, las visuales a los dos faros forman un ángulo recto, y CM, en turquesa, une el bote con M.' },
+    pregunta: {
+      texto: `Dos faros están a ${FAROS.d} m uno del otro. Desde un bote, el ángulo entre ellos mide justo 90°. ¿A qué distancia está el bote del punto medio entre los faros?`,
+      opciones: [
+        { id: 'c', texto: `A ${FAROS.m} m`, correcta: true },
+        { id: 'todo', texto: `A ${FAROS.d} m, lo mismo que entre los faros`, error: 'GE-CON-M8',
+          siFuera: `Es cierto que los ${FAROS.d} m son el dato que importa. Pero el bote no está a esa distancia: con el recto en el bote, los ${FAROS.d} m son la hipotenusa, y la mediana mide su mitad.` },
+        { id: 'depende', texto: 'Depende de dónde esté el bote', error: 'GE-CON-M9',
+          siFuera: 'Es cierto que hay muchos lugares desde donde los faros se ven a 90°. Pero en todos ellos el recto queda en el bote, y la mediana a la hipotenusa mide siempre su mitad.' },
+        { id: 'raiz', texto: `A unos ${f(FAROS.raiz, 0)} m: ${FAROS.d} ÷ √2`, error: 'GE-CON-M11',
+          siFuera: `Dividir entre √2 da el cateto, la distancia del bote a cada faro, y solo si el bote está justo frente a M. Lo que se pide es la mediana, que mide la mitad de la hipotenusa.` },
+      ],
+      porque: `El ángulo recto está en el bote, así que la distancia entre los faros es la hipotenusa, y la distancia al punto medio es su mediana: mide la mitad, ${FAROS.m} m, desde cualquier lugar que vea los faros a 90°.`,
+    },
+    fuente: 'Ángulo horizontal de peligro entre dos marcas de la carta: Bowditch, The American Practical Navigator, cap. 11 (NGA, edición 2017).',
+  };
+
+  // Idea 6: las escaleras eléctricas van a 30° como máximo (norma EN 115-1; guía de planificación de KONE); solo las
+  // que suben hasta 6 m a 0,5 m/s o menos pueden ir a 35°. Con 30°, la altura queda frente a 30°: es el k del notable;
+  // el recorrido es 2k y el largo en el piso, k√3. La altura en naranja, el piso en turquesa y el recorrido en tinta.
+  const ESC = { h: 4 };
+  ESC.recorrido = 2 * ESC.h; ESC.piso = ESC.h * Math.sqrt(3);
+  const ESC2 = { h: 7 };
+  ESC2.recorrido = 2 * ESC2.h; ESC2.piso = ESC2.h * Math.sqrt(3); ESC2.r2 = ESC2.h * Math.SQRT2;
+  const svgEsc = (() => {
+    const s = 30, x0 = 40, y0 = 200, X = x0 + ESC.piso * s, Y = y0 - ESC.h * s;
+    const n = 8, esc = Array.from({ length: n }, (_, k) => {
+      const xa = x0 + (X - x0) * k / n, ya = y0 - (y0 - Y) * k / n, xb = x0 + (X - x0) * (k + 1) / n, yb = y0 - (y0 - Y) * (k + 1) / n;
+      return `M${r1(xa)} ${r1(ya)} L${r1(xa)} ${r1(yb)} L${r1(xb)} ${r1(yb)}`;
+    }).join(' ');
+    return `<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <path d="${esc}" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+      ${ln(x0, y0, X, Y, 'stroke="currentColor" stroke-width="3"')}
+      ${ln(x0, y0, X, y0, 'style="stroke:var(--c-i)" stroke-width="5"')}${ln(X, y0, X, Y, 'style="stroke:var(--c-o)" stroke-width="5"')}
+      ${arcoAng(x0, y0, 40, 0, 30)}
+      ${tx(x0 + 46, y0 - 8, '30°', 'style="fill:var(--c-h)" font-weight="700"')}
+      ${tx(X + 8, (y0 + Y) / 2 + 5, `${ESC.h} m`, 'style="fill:var(--c-o)" font-weight="700"')}
+      ${tx((x0 + X) / 2, y0 + 22, `${f(ESC.piso)} m`, 'text-anchor="middle" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx((x0 + X) / 2 - 22, (y0 + Y) / 2 - 14, `${ESC.recorrido} m`, 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(160, 246, 'La escalera vista de costado', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO6 = {
+    hecho: 'La escalera eléctrica recorre el doble de lo que sube',
+    parrafos: [
+      'Las escaleras eléctricas de un centro comercial suelen estar inclinadas 30°, el ángulo que la norma europea EN 115 fija como máximo para casi todas ellas. Solo las que suben 6 m o menos, y además avanzan más despacio, pueden llegar a inclinarse 35°.',
+      [`Con 30°, la escalera, el piso y la altura forman un notable de 30° y 60°, con la altura frente a 30°. Si la escalera sube ${ESC.h} m, esa altura es el k del notable:`,
+        { linea: ['recorrido = 2 × ', dO(`${ESC.h} m`), ` = ${ESC.recorrido} m`] },
+        { linea: [dI('largo en el piso'), ` = ${ESC.h}√3 m ≈ ${f(ESC.piso)} m`] },
+        'Por eso la escalera ocupa en el piso más de una vez y media lo que sube, y el edificio debe dejarle ese espacio.'],
+    ],
+    figura: { svg: svgEsc,
+      alt: `Una escalera eléctrica vista de costado, inclinada 30°: sube ${ESC.h} m, en naranja, ocupa ${f(ESC.piso)} m en el piso, en turquesa, y su recorrido inclinado mide ${ESC.recorrido} m.` },
+    pregunta: {
+      texto: `En un aeropuerto, una escalera eléctrica de 30° sube ${ESC2.h} m de un piso a otro. ¿Cuánto mide su recorrido inclinado, de abajo hasta arriba?`,
+      opciones: [
+        { id: 'c', texto: `${ESC2.recorrido} m`, correcta: true },
+        { id: 'piso', texto: `${ESC2.h}√3 m, unos ${f(ESC2.piso)} m`, error: 'GE-CON24',
+          siFuera: `Es cierto que ${ESC2.h}√3 m es una medida de esta escalera: el largo en el piso, frente a 60°. El recorrido es la hipotenusa, el doble del cateto frente a 30°.` },
+        { id: 'r2', texto: `${ESC2.h}√2 m, unos ${f(ESC2.r2)} m`, error: 'GE-CON15',
+          siFuera: `Es cierto que en un notable la hipotenusa lleva a veces √2. Pero eso pasa en el de 45°; esta escalera va a 30°, y su hipotenusa mide el doble del cateto frente a 30°.` },
+        { id: 'mitad', texto: `${f(ESC2.h / 2)} m, la mitad de lo que sube`, error: 'GE-CON14',
+          siFuera: 'Es cierto que en este notable hay algo que mide la mitad. Pero lo que mide la mitad es el cateto frente a 30°, la altura; el recorrido es el doble de ella, no la mitad.' },
+      ],
+      porque: `La altura de ${ESC2.h} m queda frente a 30°, así que es el k del notable; el recorrido es la hipotenusa, 2k, y mide ${ESC2.recorrido} m.`,
+    },
+    fuente: 'Norma EN 115-1: hasta 30°, o 35° si sube hasta 6 m y va a 0,5 m/s o menos; guía de planificación de escaleras de KONE.',
+  };
+
   const criterios = {
     id: 'criterios',
     titulo: 'Criterios de congruencia',
@@ -740,6 +1050,7 @@
       // Dibujo propio (docs/teoria.md 4i): el mismo tijeral tres veces, cada vez con las tres medidas de un criterio.
       dibujo: { pieza: GO, datos: figRegla(), estado: {} },
     },
+    mundo: MUNDO1,
     // Así se resuelve: dos ángulos y un lado que no está entre ellos (sale ALA con el tercer ángulo), o un ángulo igual
     // que en el segundo triángulo está en otro vértice. «Ahora tú» pide otras cosas: nombrar el criterio, el dato que
     // falta, cuántos triángulos da LLA, el lado común y la medida con x.
@@ -1254,6 +1565,7 @@
       // con D, E y F de uno, dos y tres arcos, y AB = DE = 24 cm.
       dibujo: { pieza: GO, datos: FIG_REGLA2, estado: {} },
     },
+    mundo: MUNDO2,
     // Así se resuelve: un ángulo con x en una congruencia escrita en otro orden (se iguala con su pareja y se halla otro
     // ángulo con la suma de 180°). «Ahora tú» pide lados por el orden de las letras, lados y ángulos por las marcas, el
     // cruce con x y la congruencia más isósceles.
@@ -1738,6 +2050,7 @@
       // (Auditoría del 19 nov, M9: la bisectriz ya tiene su dibujo en «Mira»; la regla muestra la mediatriz, con A, B y P.)
       dibujo: { pieza: GO, datos: figMapa({ dx: 0, y: 4 }, { manija: false, alt: 'El pozo P sobre la mediatriz de AB, punteada: PA = PB = 5 km.' }), estado: {} },
     },
+    mundo: MUNDO3,
     // Así se resuelve: los recíprocos (P equidista de los lados: m∠POX es la mitad de O; o P en la mediatriz con el ángulo
     // de P dado: el de la base). «Ahora tú» pide igualar las dos distancias, el perímetro con la mediatriz, la
     // perpendicular a la bisectriz y el ángulo de P en la mediatriz.
@@ -2240,6 +2553,7 @@
       voz: 'Primero ubica los puntos medios; después, el lado que no tocan.',
       dibujo: { pieza: GO, datos: figListon({ ax: 2.5, ay: 4 }, { manija: false, alt: 'El tijeral con su listón MN: une la mitad de AB y la mitad de AC, mide 4 m, la mitad de BC = 8 m, y va paralelo a BC.' }), estado: {} },
     },
+    mundo: MUNDO4,
     // Así se resuelve: el ángulo de N del lado de abajo (conjugados internos: m∠MNC = 180° − m∠C) o el perímetro de △AMN.
     // «Ahora tú» pide la base media o el lado, el recíproco, la base media con x, el triángulo de los puntos medios, dos
     // bases medias seguidas y el ángulo AMN.
@@ -2693,6 +3007,7 @@
       voz: 'Antes de usarla, busca el ángulo recto.',
       dibujo: { pieza: GO, datos: figJ5(50, { manija: false, cb: '', alt: 'La escalera AB de 4 m en la esquina recta C: la mediana CM mide 2 m, igual que MA y MB.' }), estado: {} },
     },
+    mundo: MUNDO5,
     // Así se resuelve: el ángulo en M que deja un isósceles (m∠BMC = 2·m∠A, el exterior) o el perímetro de △BMC. «Ahora
     // tú» pide la mediana o la hipotenusa, los ángulos que copia la mediana, la mediana con x, el ángulo entre la mediana y
     // la altura y el mayor cateto entero.
@@ -3154,6 +3469,7 @@
       voz: 'Reconoce el notable por sus ángulos, no por su posición.',
       dibujo: { pieza: GO, datos: figRegla6(), estado: {} },
     },
+    mundo: MUNDO6,
     // Así se resuelve: el perímetro de un notable a partir de un lado. «Ahora tú» pide completar un lado, el de 37° y 53°
     // con cosas del mundo, qué notable es, el isósceles de 120° y la altura que parte en dos notables.
     resuelve: {
