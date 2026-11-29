@@ -4781,7 +4781,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 53
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4885,7 +4885,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 56
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -5042,7 +5042,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 70
+      "terminos": 73
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5694,7 +5694,7 @@
        "radian": "El radián: un radio de arco",
        "formula-general": "S, C y R: fórmula general"
       },
-      "terminos": 34
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },
@@ -5840,7 +5840,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 41
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -5934,7 +5934,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 49
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
     },
@@ -5983,7 +5983,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 49
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
