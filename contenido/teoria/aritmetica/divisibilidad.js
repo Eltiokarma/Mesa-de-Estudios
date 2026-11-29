@@ -498,6 +498,29 @@
       condicion: 'd no es 0. El 0 es múltiplo de todos. En un tramo, se quitan los múltiplos de antes de su comienzo.',
       voz: 'Sin sueltos, es múltiplo. Los múltiplos van de d en d.',
     },
+    // En el mundo (29 nov; docs/teoria.md, 4k): el alto de un video tiene que llenar filas de bloques de 16; 1080 no
+    // es múltiplo de 16 y el codificador guarda 1088. Números propios (16, 1080, 720): no los de la rifa de Predice.
+    mundo: {
+      hecho: 'Los videos de 1080 líneas se guardan con 1088',
+      parrafos: [
+        'El video de tu celular no se guarda píxel por píxel, porque el formato H.264, el más usado, corta cada imagen en bloques de 16 por 16 píxeles y comprime cada bloque por separado. Por eso el alto de la imagen, contado en líneas, tiene que llenar filas de bloques completos.',
+        ['Un video de 1080 líneas de alto no llena filas completas, porque 1080 no es múltiplo de 16:',
+          { linea: ['1080 = ', bas(16), ' × 67 + ', sob(8)] },
+          'Para no dejar una fila de bloques a medias, el codificador guarda 1088 líneas, 68 filas completas, y anota que el reproductor debe recortar las 8 de abajo. El reproductor que no lee esa nota muestra 8 líneas de más al pie.'],
+      ],
+      pregunta: {
+        texto: 'Un video de 720 líneas de alto también se guarda en bloques de 16 por 16 píxeles. ¿Cuántas líneas de más tiene que guardar el codificador?',
+        opciones: [
+          { id: 'c', texto: 'Ninguna, porque 720 es múltiplo de 16', correcta: true },
+          { id: 'igual', texto: 'Las mismas 8 líneas que el video de 1080', error: 'AT-RELLENO-FIJO',
+            siFuera: 'Es cierto que los dos videos se guardan en bloques de 16 líneas. Pero las líneas de más completan lo que sobra al dividir el alto entre 16, y cada alto deja su propio resto.' },
+          { id: 'bloque', texto: 'Una fila entera de 16 líneas, por si acaso', error: 'AT-RELLENO-SIEMPRE',
+            siFuera: 'Es cierto que el relleno, cuando hace falta, completa una fila de bloques. Pero solo hace falta si sobran líneas, y un alto que es múltiplo de 16 no deja ninguna suelta.' },
+        ],
+        porque: 'Las 720 líneas llenan justo 45 filas de bloques, porque 16 por 45 da 720, y no sobra ninguna. El codificador solo agrega líneas cuando el alto deja resto al dividirlo entre 16, como pasa con 1080.',
+      },
+      fuente: 'Recomendación UIT-T H.264: macrobloques de 16 × 16 y recorte del cuadro en el SPS; caso 1920 × 1088 en los reportes de FFmpeg.',
+    },
     // Así se resuelve: cuántos premios hay en una plancha que no empieza en el 1 (los múltiplos de un tramo). «Ahora tú»
     // pide otra cosa: reconocer un múltiplo, el mayor o el menor con ciertas cifras, los premios desde el 1, los
     // múltiplos de tres cifras y un total que tiene que ser múltiplo.
@@ -869,6 +892,31 @@
         MU('d'), ' + ', sob('r'), ' = ', MU('d'), ' − ', { llave: [RE], nota: 'rₑ: lo que falta', color: 'c-f' }],
       condicion: 'r y s son restos entre el mismo d. Si r − s es negativo, se suma d. Y r + rₑ = d.',
       voz: 'Opera los restos y vuelve a empacar.',
+    },
+    // En el mundo: el cubo de Rubik. Cada movimiento de caras cambia el total de tercios girados de las esquinas en un
+    // múltiplo de 3; una esquina girada a mano deja resto 1 y el cubo no se arma. La pregunta junta tres restos de 1.
+    mundo: {
+      hecho: 'Una esquina girada sola deja el cubo sin solución',
+      parrafos: [
+        'Cada esquina de un cubo de Rubik puede estar derecha o girada uno o dos tercios de vuelta sobre sí misma, y se puede contar cuántos tercios lleva girados. Cuando mueves una cara, cuatro esquinas giran a la vez, y lo que cambia el total de tercios de las ocho esquinas es siempre un múltiplo de 3.',
+        ['Como el cubo armado empieza con 0 tercios, el total sigue siendo múltiplo de 3 después de cualquier movimiento. Si alguien saca una esquina y la vuelve a poner girada un tercio, el total deja resto 1 entre 3:',
+          { linea: ['total de tercios = ', MU(3), ' + ', sob(1)] },
+          'Ningún movimiento de caras puede quitar ese resto, así que el cubo ya no se arma sin desarmarlo.'],
+      ],
+      pregunta: {
+        texto: 'Alguien gira con la mano tres esquinas distintas, cada una un tercio de vuelta en el mismo sentido. ¿Se puede volver a armar el cubo moviendo solo sus caras?',
+        opciones: [
+          { id: 'c', texto: 'Sí, porque tres tercios juntos suman un múltiplo de 3', correcta: true },
+          { id: 'cada', texto: 'No, porque cada esquina girada sola es imposible', error: 'AT-RESTO-POR-PARTE',
+            siFuera: 'Es cierto que una esquina girada sola deja el cubo sin solución. Pero los movimientos cuidan el total de las ocho esquinas, y tres tercios juntos dejan ese total en un múltiplo de 3.' },
+          { id: 'tres', texto: 'No, porque ahora sobran 3 tercios en lugar de 1', error: 'AT-RESTO-SIN-EMPACAR',
+            siFuera: 'Es cierto que se agregaron 3 tercios al total. Pero 3 tercios completan un grupo de 3, así que el resto entre 3 vuelve a ser 0, como en el cubo armado.' },
+          { id: 'sentido', texto: 'Solo si una de las esquinas se gira al revés', error: 'AT-RESTO-CANCELA',
+            siFuera: 'Es cierto que un tercio hacia un lado y uno hacia el otro se compensan. Pero tres tercios en el mismo sentido también se compensan, porque juntos suman 3.' },
+        ],
+        porque: 'Los movimientos de caras cambian el total de tercios en múltiplos de 3. Las tres esquinas suman 3 tercios, que dejan resto 0 entre 3, y como esa era la condición rota, el cubo se puede armar.',
+      },
+      fuente: 'Teorema fundamental de la cubología (J. Mulholland, Simon Fraser University); estados imposibles del cubo, Ruwix.',
     },
     // Así se resuelve: tres pedidos que se juntan. «Ahora tú» pide otra cosa: varios pedidos iguales, una resta, «le
     // faltan k», una expresión y un cuadrado.
@@ -1251,6 +1299,31 @@
       condicion: 'en base 10, cifras de 0 a 9. Entre 8, las tres últimas cifras; entre 6, par y múltiplo de 3.',
       voz: 'Mira qué deja cada envase entre ese divisor.',
     },
+    // En el mundo: el error de transposición en la caja. Dos números con las mismas cifras tienen la misma suma de cifras
+    // y dejan el mismo resto entre 9, así que su diferencia es múltiplo de 9 (con la resta de restos de la idea 2).
+    mundo: {
+      hecho: 'Un descuadre múltiplo de 9 delata dos cifras cambiadas',
+      parrafos: [
+        'Al cerrar la caja de una tienda, quien la atiende compara lo que anotó con el dinero que cobró, y a veces le falta o le sobra. Los contadores usan una pista para buscar el error: si la diferencia es múltiplo de 9, lo más probable es que se haya anotado un monto con dos cifras en el orden equivocado.',
+        ['La pista funciona porque un número y el que sale de cambiar el orden de sus cifras tienen la misma suma de cifras, y por eso dejan el mismo resto entre 9. Al restarlos, ese resto se cancela:',
+          { linea: ['1810 − 1180 = 630 = ', bas(9), ' × 70'] },
+          'No es una prueba, porque otros errores también dan múltiplos de 9, pero dice qué montos conviene revisar primero.'],
+      ],
+      pregunta: {
+        texto: 'Una cajera anotó S/\u00a01235 donde debía anotar S/\u00a01253. Sin hacer la resta, ¿qué puedes asegurar del descuadre de su caja?',
+        opciones: [
+          { id: 'c', texto: 'Que es múltiplo de 9', correcta: true },
+          { id: 'diez', texto: 'Que es múltiplo de 10, porque las cifras son las mismas', error: 'AT-TRANSP-DIEZ',
+            siFuera: 'Es cierto que las cifras son las mismas. Pero lo que no cambia es su suma, y la suma de cifras dice el resto entre 9, no entre 10: el descuadre es de S/\u00a018.' },
+          { id: 'tres', texto: 'Que es múltiplo de 3, pero no de 9', error: 'AT-TRANSP-TRES',
+            siFuera: 'Es cierto que es múltiplo de 3. Pero la suma de cifras también decide el resto entre 9, y como no cambia, el descuadre es múltiplo de 9, que ya es múltiplo de 3.' },
+          { id: 'restar', texto: 'Nada, porque hay que restar para saberlo', error: 'AT-TRANSP-RESTA',
+            siFuera: 'Restar sirve para saber cuánto falta. Pero sin restar ya se sabe algo: los dos números tienen la misma suma de cifras, 11, y dejan el mismo resto entre 9.' },
+        ],
+        porque: 'Los dos números tienen las mismas cifras, que suman 11, así que dejan el mismo resto entre 9. Al restarlos, los restos iguales se cancelan y el descuadre queda múltiplo de 9: son S/\u00a018.',
+      },
+      fuente: 'Error de transposición y diferencia divisible entre 9: AccountingTools y Patriot Software (ejemplo de 1810 y 1180).',
+    },
     // Así se resuelve: el resto entre 9 de un pedido de cuatro cifras, con la comprobación por la división. «Ahora tú»
     // pide el resto entre 3 y entre 4, y cifras ocultas.
     resuelve: {
@@ -1612,6 +1685,32 @@
       condicion: 'el ciclo se halla calculando restos hasta que uno se repite.',
       voz: 'Busca el ciclo y reduce el exponente.',
     },
+    // En el mundo: la barajada perfecta (faro). Cada barajada duplica el lugar de la carta y le quita 51 si se pasa: los
+    // lugares son los restos de las potencias de 2 entre 51, con ciclo de largo 8. Números propios (2, 51), no los de 2 y 7.
+    mundo: {
+      hecho: 'Ocho barajadas perfectas devuelven la baraja a su orden',
+      parrafos: [
+        'Una barajada perfecta parte la baraja de 52 naipes en dos mitades de 26 e intercala sus cartas una por una, con la de arriba otra vez arriba; los magos la llaman faro. Si numeras los lugares desde 0, el de arriba, cada barajada duplica el lugar de cada carta y le quita 51 cuando se pasa de 51.',
+        ['Seguir una carta es calcular los restos de las potencias de 2 entre 51, y la del lugar 1 recorre este ciclo:',
+          { linea: [sob('2, 4, 8, 16, 32, 13, 26, 1')] },
+          'El ciclo se cierra en la octava barajada porque 2 elevado a 8 deja resto 1 entre 51, y entonces todas las cartas vuelven a su lugar a la vez:',
+          { linea: [{ sup: ['2', '8'] }, ' = 256 = ', bas(51), ' × 5 + ', sob(1)] }],
+      ],
+      pregunta: {
+        texto: 'En la misma baraja de 52 naipes, ¿en qué lugar queda, después de 9 barajadas perfectas, la carta que empezó en el lugar 1?',
+        opciones: [
+          { id: 'c', texto: 'En el lugar 2', correcta: true },
+          { id: 'vuelve', texto: 'En el lugar 1, porque ya completó su ciclo', error: 'AT-CICLO-PASADO',
+            siFuera: 'Es cierto que en la octava barajada la carta vuelve al lugar 1. Pero la novena barajada la mueve otra vez, igual que la primera, así que la lleva al lugar 2.' },
+          { id: 'suma', texto: 'En el lugar 19, dos lugares más por barajada', error: 'AT-CICLO-SUMA',
+            siFuera: 'Es cierto que la carta cambia de lugar en cada barajada. Pero cada barajada duplica su lugar, no le suma 2, y por eso los lugares son restos de potencias de 2.' },
+          { id: 'sin', texto: 'En el lugar 512, que es 2 elevado a 9', error: 'AT-POTENCIA-SIN-REDUCIR',
+            siFuera: 'Es cierto que 2 elevado a 9 da 512. Pero la baraja solo tiene lugares del 0 al 51, así que a 512 se le quita 51 todas las veces que se pueda, y queda 2.' },
+        ],
+        porque: 'El ciclo de la carta tiene largo 8, y 9 entre 8 deja resto 1. Por eso, después de 9 barajadas, la carta está donde estaba después de la primera, en el lugar 2.',
+      },
+      fuente: 'Diaconis, Graham y Kantor, «The mathematics of perfect shuffles», Advances in Applied Mathematics 4 (1983); barajada faro.',
+    },
     // Así se resuelve: el resto de una potencia de 3, 4 o 5 entre 7, con la tabla del ciclo. «Ahora tú» cambia de base y
     // de divisor, y pide además la última cifra, el día de la semana, una suma y la potencia de un múltiplo más algo.
     resuelve: {
@@ -1944,6 +2043,31 @@
       ecuacion: ['entre ', bas(11), ': ', { llave: [sob('+1, −1, +1, −1…')], nota: 'desde las unidades', color: 'c-o' }, SEP, 'entre ', bas(7), ': ', { llave: [sob('1, 3, 2, −1, −3, −2')], nota: 'desde las unidades', color: 'c-o' }, SEP, 'entre ', bas(13), ': ', { llave: [sob('1, −3, −4, −1, 3, 4')], nota: 'desde las unidades', color: 'c-o' }],
       condicion: 'los pesos van desde las unidades, de derecha a izquierda. Un peso negativo es lo que falta: 1 000 = 7 × 143 − 1.',
       voz: 'Cada cifra, por el peso de su lugar.',
+    },
+    // En el mundo: el ISBN de 10 cifras (hasta 2007). Cada cifra por su peso, se suma y se reduce entre 11; la cifra de
+    // control completa el múltiplo de 11, y cuando tendría que valer 10 se escribe X. No es el código de barras (RM).
+    mundo: {
+      hecho: 'El ISBN de diez cifras descubre dos cifras cambiadas',
+      parrafos: [
+        'Hasta 2007, cada libro llevaba un ISBN de diez cifras, el código con que bibliotecas y librerías lo identifican. La última es una cifra de control: cada cifra se multiplica por su peso, que baja de 10 en la primera a 1 en la última, y la suma tiene que ser múltiplo de 11.',
+        ['Cuando la cifra que completa el múltiplo de 11 es 10, se escribe X, porque el 10 no cabe en un solo lugar. En el ISBN 0-306-40615-2, que es el ejemplo de los manuales, la cuenta cuadra:',
+          { linea: ['0 × 10 + 3 × 9 + 0 × 8 + … + 5 × 2 + 2 × 1 = 132 = ', bas(11), ' × 12'] }],
+        'Como dos lugares vecinos pesan distinto, cambiar de orden dos cifras vecinas mueve la suma en lo que se diferencian, de 1 a 9, y nunca deja otro múltiplo de 11: el error salta a la vista. Una suma de cifras sin pesos, como la del criterio del 9, no lo notaría.',
+      ],
+      pregunta: {
+        texto: 'Las nueve primeras cifras de un ISBN, cada una por su peso, suman 100. ¿Qué cifra de control lleva al final?',
+        opciones: [
+          { id: 'c', texto: 'Una X, que vale 10', correcta: true },
+          { id: 'resto', texto: 'Un 1, que es el resto de 100 entre 11', error: 'AT-CONTROL-RESTO',
+            siFuera: 'Es cierto que 100 deja resto 1 entre 11. Pero la cifra de control no copia el resto: completa lo que falta para el siguiente múltiplo de 11, que es 110.' },
+          { id: 'cero', texto: 'Un 0, porque 100 ya termina en 0', error: 'AT-CONTROL-ULTIMA',
+            siFuera: 'Es cierto que 100 termina en 0, y eso dice que es múltiplo de 10. Pero el ISBN pide que la suma sea múltiplo de 11, y 100 deja resto 1 entre 11.' },
+          { id: 'cociente', texto: 'Un 9, porque 100 = 11 × 9 + 1', error: 'AT-CONTROL-COCIENTE',
+            siFuera: 'La división está bien hecha: 100 = 11 × 9 + 1. Pero el 9 dice cuántas veces cabe el 11, y la cifra de control tiene que completar lo que falta para el siguiente múltiplo.' },
+        ],
+        porque: 'La suma 100 deja resto 1 entre 11, así que le faltan 10 para llegar a 110, que es múltiplo de 11. La cifra de control pesa 1 y tendría que valer 10, y por eso se escribe X.',
+      },
+      fuente: 'ISBN de 10 cifras: pesos de 10 a 1, módulo 11 y X para el 10, hasta el 1 de enero de 2007 (Wikipedia, «ISBN»; MathWorld).',
     },
     // Así se resuelve: el resto entre 11 de un número de cinco cifras, con la comprobación. «Ahora tú» pide restos entre
     // 11 (de cuatro cifras) y entre 7, la cifra borrada de un boleto y cifras ocultas con el 7 y el 13.
@@ -2289,6 +2413,29 @@
       ecuacion: [bas(2), ' × ', { llave: [res('x')], nota: 'de S/ 2', color: 'c-f' }, ' + ', bas(5), ' × ', { llave: [res('y')], nota: 'de S/ 5', color: 'c-f' }, ' = 40', SEP, res('y'), ' sube de 2 en 2', SEP, res('x'), ' baja de 5 en 5'],
       condicion: 'x e y son enteros desde 0. Si las dos monedas son múltiplos de un número y la cuenta no, es imposible.',
       voz: 'Prueba una moneda; la otra sale de un múltiplo.',
+    },
+    // En el mundo: el redondeo en efectivo. Sin monedas de 1 y 5 céntimos, todas las monedas son múltiplos de 10
+    // céntimos: es la condición de la regla (si las dos monedas son múltiplos de un número y la cuenta no, es imposible).
+    mundo: {
+      hecho: 'Sin céntimos sueltos, el pago en efectivo se redondea',
+      parrafos: [
+        'El Banco Central de Reserva del Perú retiró de circulación la moneda de 1 céntimo en 2011 y la de 5 céntimos en 2019, porque ya casi no se usaban para pagar. Desde entonces, la moneda más chica que circula es la de 10 céntimos, y todas las demás son múltiplos de ella.',
+        ['Con monedas que son todas múltiplos de 10 céntimos, cualquier pago en efectivo suma un múltiplo de 10 céntimos, así que un total de S/\u00a09,94 no se puede pagar justo:',
+          { linea: ['994 céntimos = ', bas('10 céntimos'), ' × 99 + ', sob('4 céntimos')] }],
+        'Por eso el Código de Protección y Defensa del Consumidor manda redondear a favor del cliente el total que se paga en efectivo: paga S/\u00a09,90. Con tarjeta o con una billetera digital se cobra el monto exacto.',
+      ],
+      pregunta: {
+        texto: 'Si solo tienes monedas de 20 y de 50 céntimos, ¿cuál de estos totales no puedes pagar justo: S/\u00a00,30, S/\u00a00,90 o S/\u00a01,10?',
+        opciones: [
+          { id: 'c', texto: 'S/\u00a00,30', correcta: true },
+          { id: 'una', texto: 'S/\u00a00,90, que no es múltiplo de 20 ni de 50', error: 'AT-DIOF-UNA-CLASE',
+            siFuera: 'Es cierto que 90 céntimos no se pagan con una sola clase de moneda. Pero las dos clases se pueden juntar: una moneda de 50 céntimos y dos de 20 dan justo 90.' },
+          { id: 'basta', texto: 'Ninguno, porque los tres son múltiplos de 10 céntimos', error: 'AT-DIOF-BASTA',
+            siFuera: 'Es cierto que sin ser múltiplo de 10 céntimos no se paga justo. Pero serlo no basta: en 30 céntimos no cabe una moneda de 50, y 30 no es múltiplo de 20.' },
+        ],
+        porque: 'Sin monedas de 50 faltan 30 céntimos, que no son múltiplo de 20, y una de 50 ya se pasa. Los otros sí se pagan: 90 con una de 50 y dos de 20, y 110 con una y tres.',
+      },
+      fuente: 'BCRP, Circular 0033-2018-BCRP (retiro de la moneda de 5 céntimos desde 2019) y nota de 2011 (1 céntimo); Ley 29571, art. 44.',
     },
     // Así se resuelve: todas las compras de bolsas y cajas con un gasto fijo, listadas. «Ahora tú» pide cuántas maneras
     // (con monedas o billetes), la de menos monedas, la cuenta imposible y las bolsas con la mayor cantidad de cajas.

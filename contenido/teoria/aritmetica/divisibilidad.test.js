@@ -23,6 +23,7 @@ const path = require('node:path');
 const Kit = require('../../../nucleo/kit/kit.js');
 const Glosario = require('../../../nucleo/glosario.js');
 const E = require('../../../nucleo/ecuacion.js');
+const Teoria = require('../../../nucleo/teoria.js');
 const def = require('./divisibilidad.js');
 for (const r of def.requiere) require(path.join(__dirname, '..', '..', '..', r));
 const PZ = id => Kit.piezas[id];
@@ -54,6 +55,11 @@ test('seis ideas en el orden de la propuesta, con sus id, con calidad 2 y con la
   for (const l of ['N', 'd', 'k', 'q', 'r']) assert.ok(def.letras[l], `tabla de letras: ${l}`);
   // Las mesas siguen con sus ideas (los id no cambian).
   assert.deepEqual(def.laboratorioIdeas, { 'filas-grandes': ['filas-de-m'], 'juntar-sobrantes': ['restos-suman'], 'ciclos-largos': ['restos-potenciales'] });
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
 });
 
 test('{ mult }: el múltiplo con circulito se revisa, se dibuja y se lee «múltiplo de 7»', () => {
