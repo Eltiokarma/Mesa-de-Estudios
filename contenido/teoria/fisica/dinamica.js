@@ -411,6 +411,10 @@
 
     // 1. Lluvia: gotas de 5 mm a unos 9,1 m/s y de 0,5 mm a unos 2,1 m/s (Gunn y Kinzer, 1949). Sin aire, desde 1 km:
     const hNube = 1000, vSinAire = Math.sqrt(2 * G * hNube) * 3.6;
+    // Revisión del Escribidor Escribano (28 nov): la pregunta repetía la gota del párrafo, que ya trae la respuesta («el
+    // aire la frena tanto como su peso»); pasa a una paracaidista con el paracaídas cerrado, a rapidez fija. Unos 200 km/h
+    // es la rapidez límite que suelen dar los manuales de paracaidismo boca abajo (valor típico, no se cita medida).
+    const mPara = 80, PPara = mPara * G;
     const gota = (x, y, s) => `<path d="M${x} ${r1(y - 20 * s)}C${r1(x + 5 * s)} ${r1(y - 9 * s)} ${r1(x + 13 * s)} ${r1(y - 3 * s)} ${r1(x + 13 * s)} ${r1(y + 5 * s)}A${r1(13 * s)} ${r1(13 * s)} 0 0 1 ${r1(x - 13 * s)} ${r1(y + 5 * s)}C${r1(x - 13 * s)} ${r1(y - 3 * s)} ${r1(x - 5 * s)} ${r1(y - 9 * s)} ${x} ${r1(y - 20 * s)}Z" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
     const panelGota = (x, titulo, sub1, aire) => `<text x="${x}" y="28" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">${titulo}</text>
       <text x="${x}" y="52" text-anchor="middle" font-size="16" style="fill:var(--muted)">${sub1}</text>
@@ -494,28 +498,32 @@
         ],
         figura: { svg: svgGota, alt: 'Una gota de lluvia en dos momentos. Al salir de la nube, el aire la frena poco y su peso gana. Más abajo, la flecha del aire es tan larga como la del peso.' },
         pregunta: {
-          texto: 'Una gota grande ya baja a 9 m/s y sigue así hasta el suelo, sin ir más rápido ni más lento. ¿Cómo es la fuerza con que la frena el aire, comparada con su peso?',
+          texto: `Una paracaidista de ${mPara} kg, con todo su equipo, cae con el paracaídas cerrado a unos 200 km/h, sin ir más rápido ni más lento. ¿Con qué fuerza la frena el aire?`,
           opciones: [
-            { id: 'c', texto: 'Igual a su peso, en sentido contrario', correcta: true },
-            { id: 'menor', texto: 'Menor que su peso: si no, la gota no bajaría', error: 'DN-MOVER',
-              siFuera: 'Es cierto que la gota sigue bajando. Pero para bajar no hace falta que el peso gane: si la fuerza neta es nula, la velocidad no cambia, y la gota sigue bajando a 9 m/s.' },
-            { id: 'mayor', texto: 'Mayor que su peso: el aire es el que la frena', error: 'DN-FRENA',
-              siFuera: 'Es cierto que el aire la frena. Pero si la frenara con más fuerza que su peso, la fuerza neta apuntaría hacia arriba y la gota iría cada vez más lenta, y aquí no cambia de rapidez.' },
-            { id: 'cero', texto: 'Cero: la gota ya no acelera, así que no hay fuerzas', error: 'D3',
-              siFuera: 'Es cierto que la gota ya no acelera, y por eso la fuerza neta vale cero. Pero una suma nula no quiere decir que no haya fuerzas: el peso sigue jalando, y el aire lo equilibra.' },
+            { id: 'c', texto: `Con ${N_(PPara)}, hacia arriba`, correcta: true },
+            { id: 'menor', texto: `Con menos de ${N_(PPara)}: si no, no bajaría`, error: 'DN-MOVER',
+              siFuera: 'Es cierto que la paracaidista sigue bajando. Pero para bajar no hace falta que el peso gane: si la fuerza neta es nula, la velocidad no cambia, y ella sigue bajando a la misma rapidez.' },
+            { id: 'mayor', texto: `Con más de ${N_(PPara)}: el aire es el que la frena`, error: 'DN-FRENA',
+              siFuera: 'Es cierto que el aire la frena. Pero si la frenara con más fuerza que su peso, la fuerza neta apuntaría hacia arriba y ella iría cada vez más lenta, y aquí no cambia de rapidez.' },
+            { id: 'cero', texto: 'Con ninguna: ya no acelera, así que no hay fuerzas', error: 'D3',
+              siFuera: 'Es cierto que ya no acelera, y por eso la fuerza neta vale cero. Pero una suma nula no quiere decir que no haya fuerzas: el peso sigue jalando, y el aire lo equilibra.' },
           ],
-          porque: 'Si la gota no cambia de rapidez, su aceleración es cero, y por la segunda ley la fuerza neta también. Eso pasa cuando el aire la frena hacia arriba con la misma fuerza con que su peso la jala.',
+          porque: `Si no cambia de rapidez, su aceleración es cero, y por la segunda ley la fuerza neta también. El aire la frena hacia arriba tanto como la jala su peso: ${mPara} · 10 = ${N_(PPara)}.`,
         },
         fuente: 'Rapidez final de las gotas de lluvia medida por Gunn y Kinzer (1949), Journal of Meteorology 6, 243-248.',
       },
 
       masa: {
+        // Revisión del Escribidor Escribano (28 nov): «los astronautas flotan… nadie la aprieta» adelantaba la apertura de
+        // Gravitación (por qué flotan), y «aunque nada te jale hacia el piso» enseñaba que allá no hay gravedad, que es la
+        // idea que esa apertura desmiente. Ahora dice que la balanza marca cero, que no es por falta de gravedad y que la
+        // razón llega en Gravitación. SLAMMD se instaló en la Expedición 11 (2005), según la ficha del HRF-1.
         hecho: 'A los astronautas se les mide la masa empujándolos',
         parrafos: [
-          'En la Estación Espacial Internacional, los astronautas flotan junto con todo lo que los rodea, y una balanza de baño no les sirve: nadie la aprieta. Aun así, los médicos necesitan seguir cuánta masa tienen, porque en el espacio el cuerpo pierde músculo y hueso.',
+          'En la Estación Espacial Internacional, una balanza de baño marca cero aunque un astronauta se suba a ella, y no es porque allá falte la gravedad: la razón la verás en la unidad de Gravitación. Aun así, los médicos necesitan seguir cuánta masa tiene cada astronauta, porque en el espacio el cuerpo pierde músculo y hueso.',
           ['Para eso, la NASA usa un aparato llamado SLAMMD: dos resortes empujan al astronauta con una fuerza que el aparato conoce, y un sensor mide cuánto acelera. La masa sale de la segunda ley:',
             { linea: ['m = ', frac('ΣF', 'a')] },
-            'Funciona porque la masa no es lo que pesas, sino lo que cuesta acelerarte, y eso no cambia aunque nada te jale hacia el piso.'],
+            'Funciona porque la masa no es lo que marca una balanza, sino lo que cuesta acelerarte, y eso no cambia en ningún lugar.'],
         ],
         pregunta: {
           texto: `Los resortes del aparato empujan a una astronauta con ${N_(F2)} y ella acelera ${A_(a2)}. ¿Cuál es su masa?`,
@@ -525,8 +533,8 @@
               siFuera: `Dividir entre 10 pasa de un peso a una masa en la Tierra. Pero los ${N_(F2)} no son un peso: son el empujón de los resortes, que le da a la astronauta su aceleración.` },
             { id: 'por', texto: `${f(F2 * a2)} kg: la fuerza por la aceleración`, error: 'MP-POR',
               siFuera: 'Usar la fuerza y la aceleración está bien, pero la fuerza es la masa por la aceleración. Para despejar la masa se divide la fuerza entre la aceleración, no se multiplican.' },
-            { id: 'cero', texto: 'No se puede: en la estación no pesa nada', error: 'MP-LIVIANO',
-              siFuera: 'Es cierto que ninguna balanza marca su peso allá arriba. Pero la masa no es el peso: es lo que cuesta acelerarla, y los resortes la miden justo así, sin balanza.' },
+            { id: 'cero', texto: 'No se puede: allá la balanza marca cero', error: 'MP-LIVIANO',
+              siFuera: 'Es cierto que allá arriba la balanza marca cero. Pero la masa no es lo que marca una balanza: es lo que cuesta acelerarla, y los resortes la miden justo así, sin balanza.' },
           ],
           porque: `La masa es lo que cuesta acelerar un cuerpo, y la segunda ley la da: ${f(F2)} entre ${f(a2)} da ${f(m2)} kg, la misma masa que tendría en la Tierra.`,
         },
@@ -596,7 +604,8 @@
             { id: 'c', texto: 'Con ninguna: el pasajero se despega del asiento', correcta: true },
             { id: 'abs', texto: `Con ${N_(Math.abs(nPreg))} hacia arriba`, error: 'AS-NEGATIVA',
               siFuera: `La cuenta está bien hecha, pero da ${f(nPreg)} N, con signo menos: la normal tendría que apuntar hacia abajo. Un asiento solo puede empujar hacia arriba, así que no hace fuerza y el pasajero se separa.` },
-            { id: 'suma', texto: `Con ${N_(mPreg * (G - aPreg))}`, error: 'AS-SIGNO',
+            // Revisión del Escribidor Escribano (28 nov): 1320 N sin espacio (casa: cuatro cifras juntas).
+            { id: 'suma', texto: `Con ${N_(mPreg * (G - aPreg)).replace(/^(\d) (\d{3})/, '$1$2')}`, error: 'AS-SIGNO',
               siFuera: 'Sumar la g y la aceleración vale cuando el avión acelera hacia arriba. Aquí la aceleración apunta hacia abajo, así que con hacia arriba positivo entra con signo menos y resta.' },
             { id: 'peso', texto: `Con ${N_(mPreg * G)}, su peso`, error: 'N-MG',
               siFuera: 'El asiento empuja con el peso cuando el avión va a velocidad constante. Aquí el avión acelera hacia abajo, y la normal se aleja del peso tanto como manda la aceleración.' },
