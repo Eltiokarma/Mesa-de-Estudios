@@ -583,7 +583,7 @@
   //   1. Los pozos inclinados de Camisea: la inclinación se mide desde la vertical, así que la profundidad es el adyacente.
   //   2. Las luces bajas del auto: la altura del faro es el opuesto y el alcance del haz, h · cot θ.
   //   3. Las luces PAPI de la pista: la elevación del avión vista desde las luces es la depresión con que el piloto las ve.
-  //   4. Liu Hui y la isla (año 263): dos visuales a la misma cima; al restar, la distancia por el mar se cancela.
+  //   4. Las estrellas fugaces (Benzenberg y Brandes, 1798): dos visuales a la misma altura h desde dos puntos a 15 km.
   //   5. El mirador de Nazca: φ = diferencia de las depresiones de los dos bordes; subir a 13 m abre el ángulo.
   const MUNDO = (() => {
     const r1 = n => Math.round(n * 10) / 10;
@@ -648,18 +648,20 @@
     // 2. Luces bajas: inclinación inicial de −1 % a −1,5 % para faros a 0,8 m o menos (Reglamento 48 de la CEPE, 6.2.6).
     const HF = 0.65, T1 = 0.01, T2 = 0.015, T3 = 0.005;
     const alc = t => HF / t;
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): los 65 cm del faro no vienen del reglamento,
+    // que solo pide menos de 80 cm; ahora el texto y la pregunta lo dicen como ejemplo.
     const faros = {
       hecho: 'Un centímetro por metro decide hasta dónde alumbran los faros',
       parrafos: [
         ['Las luces bajas de un auto apuntan un poco hacia abajo, para alumbrar la pista sin encandilar a quien viene de frente. El Reglamento 48 de la ONU pide que un faro a menos de 80 cm del suelo baje entre 1 y 1,5 cm por metro, así que el ángulo ', dH('θ'), ' del haz con la pista cumple:',
           { linea: junto([`${f(T1, 2)} ≤ tan `, dH('θ'), ` ≤ ${f(T2, 3)}`]) }],
-        ['La altura del faro sobre la pista, ', hh, ', queda frente a ', dH('θ'), '; la distancia ', dd, ' hasta el punto donde el haz llega a la pista va junto a ', dH('θ'), ' y es el cateto adyacente. ', `Para un faro que está a ${f(HF * 100, 0)} cm del suelo, por ejemplo, el alcance sale así:`,
+        ['La altura del faro sobre la pista, ', hh, ', queda frente a ', dH('θ'), '; la distancia ', dd, ' hasta el punto donde el haz llega a la pista va junto a ', dH('θ'), ' y es el cateto adyacente. ', `La altura cambia de un auto a otro; si tomas como ejemplo un faro a ${f(HF * 100, 0)} cm del suelo, el alcance sale así:`,
           { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m · ${f(1 / T1, 0)} = `, lado(`${f(alc(T1), 0)} m`, 'i')]) },
           { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m ÷ ${f(T2, 3)} ≈ `, lado(`${f(alc(T2), 0)} m`, 'i')]) }],
         [`Bajar medio centímetro más por cada metro acorta el alcance en unos ${f(alc(T1) - alc(T2), 0)} m, y por eso la revisión técnica mide la distancia de alumbrado de las luces bajas.`],
       ],
       pregunta: {
-        texto: `Con la maletera llena, la trompa se levanta y ese faro de ${f(HF * 100, 0)} cm baja solo ${f(T3 * 100, 1)} cm por metro: tan θ = ${f(T3, 3)}. ¿A qué distancia del faro llega el haz a la pista?`,
+        texto: `Con la maletera llena, la trompa se levanta y el faro del ejemplo, a ${f(HF * 100, 0)} cm, baja solo ${f(T3 * 100, 1)} cm por metro: tan θ = ${f(T3, 3)}. ¿A qué distancia del faro llega el haz a la pista?`,
         opciones: [
           { id: 'c', texto: `A unos ${f(alc(T3), 0)} m del faro`, correcta: true },
           { id: 'cerca', texto: `A unos ${f(alc(T1) / 2, 1)} m, más cerca que antes`, error: 'RES-MITAD',
@@ -701,34 +703,54 @@
       fuente: 'Ángulos de las luces PAPI para una senda de 3° (OACI, anexo 14; nota de práctica 11 de aeropuertos de Australia).',
     };
 
-    // 4. Liu Hui, Haidao Suanjing (263), problema 1: postes de 3 zhang (5 bu), 1000 bu de separación, 123 y 127 bu.
-    const POS = 5, SEPB = 1000, A1 = 123, A2 = 127, LI = 300;
-    const DIF = SEPB + A2 - A1, HI = DIF / (A2 / POS - A1 / POS), SB = String(SEPB), SD = String(DIF);
-    const isla = {
-      hecho: 'Liu Hui midió una isla sin cruzar el mar',
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): REEMPLAZADA la isla de Liu Hui, que es un
+    // problema de un libro antiguo (docs/teoria.md, 4k, criterio 9: un problema con contexto, no una consecuencia). Nuevo:
+    // en 1798, Benzenberg y Brandes vieron las mismas estrellas fugaces desde dos puntos a 15 km y, con las dos visuales
+    // que comparten la altura, probaron que pasan muy por encima del clima (Jenniskens, «Meteor Showers and their Parent
+    // Comets», Cambridge, 2006; alturas finales de unos 35 a 126 km). El caso «entre los dos» es la versión más simple de
+    // su cuenta: el texto no da ángulos inventados, solo la regla. La pregunta pide el caso del mismo lado (se restan).
+    // 4. Las estrellas fugaces: 15 km = h · (cot α + cot β) cuando la estrella pasa entre los dos observadores.
+    const BASE_M = 15;
+    const meteoros = (() => {
+      const xa = 40, xb = 380, y0 = 190, xm = 270, ym = 40;
+      return svg('0 0 420 250', `
+        ${lin(10, y0, 410, y0, { m: true })}
+        ${lin(xa, y0, xm, ym)}${lin(xb, y0, xm, ym)}
+        ${lin(xm, y0, xm, ym, { c: 'o', w: 5 })}
+        ${lin(xa, y0 + 14, xm, y0 + 14, { c: 'i', w: 5 })}${lin(xm, y0 + 22, xb, y0 + 22, { c: 'i', w: 5 })}
+        ${lin(xm - 34, ym - 20, xm, ym, { w: 2, d: '5 5' })}
+        <circle cx="${xm}" cy="${ym}" r="6" fill="currentColor"/>
+        ${arco(xa, y0, 40, 0, Math.atan2(y0 - ym, xm - xa) * GRA)}${arco(xb, y0, 40, 180 - Math.atan2(y0 - ym, xb - xm) * GRA, 180)}
+        ${txt(xa + 46, y0 - 10, 'α', { c: 'h', a: 'start' })}${txt(xb - 46, y0 - 10, 'β', { c: 'h', a: 'end' })}
+        ${txt(xm + 10, (y0 + ym) / 2, 'h', { c: 'o', a: 'start', fs: 19 })}
+        ${txt((xa + xm) / 2, y0 + 44, 'h · cot α', { c: 'i', fs: 15 })}${txt((xm + xb) / 2, y0 + 52, 'h · cot β', { c: 'i', fs: 15 })}
+        ${txt(xa, y0 - 12, 'A', { a: 'middle' })}${txt(xb, y0 - 12, 'B', { a: 'middle' })}
+        ${txt(xm - 14, ym - 14, 'estrella fugaz', { fs: 15, a: 'end' })}`);
+    })();
+    const fugaces = {
+      hecho: 'Dos miradas probaron que las estrellas fugaces arden muy alto',
       parrafos: [
-        `Hacia el año 263, el matemático chino Liu Hui explicó cómo medir la altura de una isla sin cruzar el mar. En su primer problema clava en la playa dos postes de 3 zhang, que son 5 bu, separados ${SB} bu y en línea con la isla; el zhang y el bu eran medidas chinas de largo.`,
-        [`Con los ojos en el suelo, el observador se aleja de cada poste hasta ver la cima en su punta: ${A1} bu del primero y ${A2} bu del segundo, así que las cotangentes son ${A1}/${POS} y ${A2}/${POS}. Los dos puntos de mira quedan así de separados:`,
-          { linea: [junto(`${SB} + ${A2} − ${A1} = ${SD} bu`)] },
-          'Como las visuales comparten la altura ', hh, ', la regla da:',
-          { linea: junto([`${SD} = `, hh, ' · (', frac(`${A2}`, `${POS}`), ' − ', frac(`${A1}`, `${POS}`), ')']) },
-          { linea: junto([hh, ` = ${f(HI, 0).replace(' ', '')} bu`]) }],
-        `Es el resultado del libro, 4 li y ${Math.round(HI - 4 * LI)} bu, porque cada li tenía ${LI} bu, y la distancia por el mar hasta el pie de la isla nunca entró en la cuenta.`,
+        `En 1798, dos científicos alemanes, Johann Benzenberg y Heinrich Brandes, se pusieron a mirar el cielo de noche desde dos lugares separados unos ${BASE_M}\u00a0km. Cada uno anotaba hacia dónde y con qué ángulo de elevación veía cada estrella fugaz, y así juntaron 22 que los dos habían visto a la vez.`,
+        ['Nadie alcanza una estrella fugaz para medirla, pero las dos visuales llegan al mismo punto y comparten su altura ', hh, '. Si la estrella pasa sobre la línea que une a los observadores, el caso más simple, sus distancias al pie se suman:',
+          { linea: junto([`${BASE_M} km = `, hh, ' · (cot ', dH('α'), ' + cot ', dH('β'), ')']) },
+          'Con los dos ángulos medidos sale la altura, sin saber dónde queda el pie.'],
+        'Así hallaron alturas de varias decenas de kilómetros, y algunas pasaban de 100 km, muy por encima de las nubes que dan lluvia. Esas alturas mostraron que las estrellas fugaces no son un fenómeno del clima, sino algo que arde en lo alto de la atmósfera.',
       ],
+      figura: { svg: meteoros, alt: `Dos observadores, A y B, separados ${BASE_M} km, miran la misma estrella fugaz con los ángulos α y β. La altura h, en naranja, baja hasta el pie, que queda entre los dos; las distancias por el suelo, h · cot α y h · cot β, van en turquesa. El dibujo no está a escala.` },
       pregunta: {
-        texto: '¿Por qué Liu Hui necesitó dos miradas desde dos puntos y no le bastó con una sola?',
+        texto: 'Otra noche, una estrella fugaz pasa más allá de los dos observadores, del mismo lado de ambos. ¿Qué se hace ahora con sus dos distancias al pie?',
         opciones: [
-          { id: 'c', texto: 'Con una sola no se sabe la distancia al pie de la isla', correcta: true },
-          { id: 'promedio', texto: 'Para promediar dos medidas y que el error sea menor', error: 'DOS-PROMEDIO',
-            siFuera: 'Repetir una medida sí ayuda a reducir el error. Pero estas dos miradas no repiten nada: salen de puntos distintos, y es la resta entre ellas la que da la altura.' },
-          { id: 'partes', texto: 'Una mirada da el ángulo y la otra da la altura', error: 'DOS-PARTES',
-            siFuera: 'Es cierto que hacen falta dos datos. Pero cada mirada da lo mismo, una cotangente; ninguna da la altura sola, que sale de comparar las dos.' },
-          { id: 'lejos', texto: 'Porque desde un solo punto la cima no se alcanza a ver', error: 'DOS-VISTA',
-            siFuera: 'Es cierto que la isla estaba muy lejos. Pero el observador veía la cima desde los dos puntos; el problema no era verla, sino no conocer la distancia hasta ella.' },
+          { id: 'c', texto: `Se restan, y su diferencia son los ${BASE_M} km`, correcta: true },
+          { id: 'suma', texto: 'Se suman, como cuando pasa entre los dos', error: 'DOS-SIEMPRE-SUMA',
+            siFuera: `Sumar sirve cuando el pie queda entre los dos observadores, porque cada uno cubre una parte de los ${BASE_M} km. Si queda más allá de los dos, la distancia del más lejano incluye la del otro, y se restan.` },
+          { id: 'fuera', texto: 'Ninguna cuenta sirve: el pie quedó fuera del tramo', error: 'DOS-FUERA',
+            siFuera: `Es cierto que el pie ya no está entre los dos. Pero las dos visuales siguen compartiendo la altura h, y la diferencia de sus distancias al pie vuelve a dar los ${BASE_M} km.` },
+          { id: 'una', texto: 'Basta la mirada del observador más cercano', error: 'DOS-UNA',
+            siFuera: 'Mirar desde más cerca da un ángulo más abierto, pero una sola mirada deja dos incógnitas, la altura y la distancia al pie. Hace falta la otra para que esa distancia se cancele.' },
         ],
-        porque: 'Una mirada sola da una ecuación con dos incógnitas, la altura y la distancia al pie. Al restar las distancias de las dos miradas, la parte del mar se cancela y queda solo la altura.',
+        porque: `Del mismo lado, el pie queda más allá de los dos: la distancia del más lejano es la del cercano más los ${BASE_M} km. Al restarlas quedan los ${BASE_M} km, y la altura sale igual.`,
       },
-      fuente: 'Liu Hui, Haidao Suanjing (año 263), problema 1: postes de 3 zhang, 1000 bu, 123 y 127 bu, isla de 4 li 55 bu.',
+      fuente: 'Benzenberg y Brandes (1798): 22 estrellas fugaces vistas a la vez desde dos puntos a 15 km (Jenniskens, «Meteor Showers…», Cambridge, 2006).',
     };
 
     // 5. Mirador de Nazca (13 m, 1976; Lonely Planet, Atlas Obscura). La figura de 20 m a 70 m es un ejemplo.
@@ -778,7 +800,7 @@
       fuente: 'Mirador de 13 m, de 1976, junto a la Panamericana (Lonely Planet; Atlas Obscura); colibrí de unos 93 a 96 m.',
     };
 
-    return { pozos, faros, papi, isla, mirador };
+    return { pozos, faros, papi, fugaces, mirador };
   })();
 
   const unLado = {
@@ -2127,7 +2149,7 @@
       voz: 'Una sola altura para los dos triángulos.',
       dibujo: { pieza: VI, datos: cerroFig(12, 30, 53, { h: 'h', a: 'α', b: 'β', m: 'd₁ − d₂', d2: 'd₂' }, { tipo: 'edificio', quien: 'ojo', escala: true }), estado: {} },
     },
-    mundo: MUNDO.isla,
+    mundo: MUNDO.fugaces,
     resuelve: { pieza: VI, generar: resuelve4 },
     ahoraTu: {
       pieza: VI,
