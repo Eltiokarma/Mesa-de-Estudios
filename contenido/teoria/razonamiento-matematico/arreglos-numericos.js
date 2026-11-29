@@ -254,6 +254,30 @@
       condicion: 'el total dividido entre los grupos da un número entero y, además, los grupos se pueden armar con los números que hay.',
       voz: 'El total manda: se reparte parejo.',
     },
+    // En el mundo (docs/teoria.md, 4k; pase del 29 nov): el empate posible del Colegio Electoral de EE. UU. (538 ÷ 2 =
+    // 269) y el imposible con 531 electores (1912 a 1956, National Archives). No usa pares que no se arman (Predice):
+    // la pregunta es del total impar, que no da mitad entera.
+    mundo: {
+      hecho: 'Una elección de Estados Unidos puede terminar empatada',
+      parrafos: [
+        'Al presidente de los Estados Unidos lo eligen 538 electores, que se reparten entre los estados según su población, más tres de la capital, y en casi todos los estados el candidato que gana se lleva todos los electores de ese estado. Para ganar hacen falta 270, uno más que la mitad.',
+        ['Con dos candidatos, un empate pide que cada uno junte la mitad del total de electores:',
+          { linea: [O('538'), ' ÷ 2 = ', F('269')] },
+          'Como la cuenta sale entera y los estados se pueden agrupar de muchas maneras hasta sumar 269, el empate es posible, y la Constitución dice qué hacer si nadie llega a 270: elige la Cámara de Representantes.'],
+      ],
+      pregunta: {
+        texto: 'Entre las elecciones de 1912 y 1956 hubo 531 electores. ¿Podía haber entonces un empate entre dos candidatos?',
+        opciones: [
+          { id: 'no', texto: 'No: 531 no se parte en dos mitades enteras', correcta: true },
+          { id: 'estados', texto: 'Sí: los estados se podían agrupar de muchas maneras', error: 'RMP181',
+            siFuera: 'Es cierto que los estados se agrupan de muchas maneras, pero cada grupo tendría que sumar 531 ÷ 2 = 265,5, y con electores enteros esa suma no se arma.' },
+          { id: 'mitad', texto: 'Sí: 265 electores para cada candidato', error: 'RMP184',
+            siFuera: 'Partir el total a la mitad es la idea, pero 265 + 265 = 530: queda un elector más, y ese elector rompe el empate.' },
+        ],
+        porque: 'Un empate pide que cada candidato tenga la mitad del total. La mitad de 531 es 265,5, y como cada elector es una persona, ningún reparto en dos grupos iguales se arma.',
+      },
+      fuente: 'National Archives (EE. UU.), resultados del Colegio Electoral de 1912 a 1956 y de hoy; 270toWin, buscador de empates.',
+    },
     ejemplos: null,
     resuelve: {
       pieza: PZ,
@@ -636,6 +660,32 @@
       condicion: 'cada número va una sola vez, cada esquina está en dos lados y todas las líneas suman lo mismo.',
       voz: 'Lo compartido, una vez por cada línea.',
     },
+    // En el mundo: los aeropuertos cuentan a los que suben y a los que bajan (ACI, OACI), así que un vuelo nacional entra
+    // en dos registros y uno al extranjero, en uno. Es lo compartido del marco. Sin esquinas 1, 3 y 5 ni la suma 10 (Predice).
+    mundo: {
+      hecho: 'Un viaje de Lima a Juliaca se cuenta dos veces',
+      parrafos: [
+        'Cada aeropuerto informa cuántos pasajeros atendió en el año, y por norma internacional cuenta a los que suben a sus aviones y a los que bajan de ellos. Una persona que vuela de Lima a Juliaca entra en la cuenta de Lima, donde sube, y otra vez en la de Juliaca, donde baja.',
+        ['Ese viaje es como la esquina del marco, porque lo comparten dos aeropuertos del país; uno de Lima a Santiago de Chile solo entra en la cuenta de Lima. Al sumar los pasajeros de todos los aeropuertos del Perú, sale:',
+          { linea: ['aeropuertos juntos = ', O('todos los viajes'), ' + ', I('los viajes nacionales')] },
+          'Por eso la suma de los registros pasa de los viajes que de verdad se hicieron.'],
+      ],
+      pregunta: {
+        texto: 'Un día, 3000 personas vuelan entre ciudades del Perú y 1000 vuelan de Lima a otros países. ¿Cuántos pasajeros suman los registros de todos los aeropuertos del Perú?',
+        opciones: [
+          { id: 'una', texto: '4000', error: 'RMP1',
+            siFuera: 'Contar a cada persona una vez da los viajes, pero cada aeropuerto cuenta a los suyos: el viaje nacional entra en el registro de salida y en el de llegada.' },
+          { id: 'c', texto: '7000', correcta: true },
+          { id: 'todos', texto: '8000', error: 'RMP182',
+            siFuera: 'Es cierto que algo entra dos veces, pero solo los viajes nacionales: el que sale al extranjero llega a un aeropuerto de otro país, que no está en la suma.' },
+          { id: 'sin', texto: '6000', error: 'RMP63',
+            siFuera: 'Contar dos veces los viajes nacionales va bien, pero faltan los 1000 que salen al extranjero: ellos entran una vez, en el registro de Lima.' },
+        ],
+        porque: 'Los registros juntos suman todos los viajes, 4000, y otra vez los 3000 nacionales, porque cada uno sale de un aeropuerto del país y llega a otro: 4000 + 3000 = 7000.',
+        orden: 'fijo',
+      },
+      fuente: 'ACI, pasajeros totales de un aeropuerto (embarcados y desembarcados); OACI, instrucciones de los formularios de estadística.',
+    },
     ejemplos: null,
     // Así se resuelve: los mismos tres tipos con otras listas (impares o desde más arriba). «Ahora tú» usa otras.
     resuelve: {
@@ -983,6 +1033,47 @@
       condicion: 'algún arreglo alcanza esa suma usando cada tarjeta una sola vez.',
       voz: 'Primero la cota; después, armarla.',
     },
+    // En el mundo: en el Scrabble, la ficha del cruce cuenta en las dos palabras, con su premio (reglas de Hasbro), así
+    // que la más cara va en el cruce, como los números grandes en las esquinas. Sin marco cuadrado ni 15 (Predice).
+    // Figura: LUZ y ZONA cruzadas en la Z, sobre una casilla que dobla la letra; la Z en turquesa (lo compartido).
+    mundo: {
+      hecho: 'En el Scrabble, la ficha del cruce cuenta dos veces',
+      parrafos: [
+        'En el Scrabble, cada ficha vale según lo rara que es su letra: en el juego en español, la A vale 1 punto, la J vale 8 y la Z vale 10. Cuando una jugada forma dos palabras a la vez, una horizontal y otra vertical, el reglamento cuenta la ficha del cruce en las dos palabras.',
+        ['El cruce hace de esquina del marco, así que conviene dejar ahí la ficha más cara. Si el cruce cae en una casilla que dobla la letra, la Z se dobla en cada palabra:',
+          { linea: [I('10 × 2'), ' + ', I('10 × 2'), ' = 40 puntos'] },
+          'Fuera del cruce daría la mitad, siempre que las dos palabras se puedan armar con tus fichas.'],
+      ],
+      figura: {
+        svg: `<svg viewBox="0 0 320 196" width="320" height="196" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${[['L', 20, 14], ['U', 60, 14], ['O', 100, 54], ['N', 100, 94], ['A', 100, 134]].map(([l, x0, y0]) => `<rect x="${x0}" y="${y0}" width="36" height="36" rx="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/>
+    <text x="${x0 + 18}" y="${y0 + 25}" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">${l}</text>`).join('\n    ')}
+    <rect x="100" y="14" width="36" height="36" rx="5" style="fill:var(--card);stroke:var(--c-i)" stroke-width="3.5"/>
+    <text x="118" y="39" text-anchor="middle" font-size="20" font-weight="800" style="fill:var(--c-i)">Z</text>
+    <text x="236" y="40" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--c-i)">La Z está en</text>
+    <text x="236" y="64" text-anchor="middle" font-size="17" style="fill:var(--c-i)">LUZ y en ZONA</text>
+    <text x="236" y="104" text-anchor="middle" font-size="16" fill="currentColor">Casilla que dobla</text>
+    <text x="236" y="126" text-anchor="middle" font-size="16" fill="currentColor">la letra: 20 puntos</text>
+    <text x="236" y="148" text-anchor="middle" font-size="16" fill="currentColor">en cada palabra</text>
+  </svg>`,
+        alt: 'Las palabras LUZ, en horizontal, y ZONA, en vertical, se cruzan en la Z, que está sobre una casilla que dobla la letra y cuenta en las dos palabras.',
+      },
+      pregunta: {
+        texto: 'Vas a formar dos palabras que se cruzan en una casilla común, y en el cruce puede ir la J (8 puntos) o la E (1 punto). ¿Cuántos puntos más da la jugada con la J en el cruce?',
+        opciones: [
+          { id: 'cero', texto: '0 puntos: cada ficha se cuenta una sola vez', error: 'RMP1',
+            siFuera: 'Así sería si cada ficha entrara una sola vez, pero la del cruce está en las dos palabras y el reglamento la cuenta en cada una.' },
+          { id: 'ocho', texto: '8 puntos', error: 'RMP63',
+            siFuera: 'Es cierto que la J del cruce suma 8 una vez más, pero la E en el cruce también sumaba 1 una vez más: la ganancia es la diferencia.' },
+          { id: 'c', texto: '7 puntos', correcta: true },
+          { id: 'dieciseis', texto: '16 puntos', error: 'RMP185',
+            siFuera: 'Es cierto que la J del cruce se cuenta en las dos palabras, pero 16 es todo lo que aporta la J, y la pregunta la compara con la E en el cruce.' },
+        ],
+        porque: 'La ficha del cruce entra en las dos palabras. Con la J ahí, la jugada suma 8 una vez más; con la E, suma 1 una vez más, así que la diferencia es 8 − 1 = 7 puntos.',
+        orden: 'fijo',
+      },
+      fuente: 'Hasbro, reglas del Scrabble: cada letra y su premio cuentan en cada palabra que forman; valores en español de la FISE, en dCode.',
+    },
     ejemplos: null,
     // Así se resuelve: impares o pares, con la cuenta que no basta. «Ahora tú» usa números seguidos desde otro valor.
     resuelve: {
@@ -1257,6 +1348,35 @@
       ecuacion: [S, ' = ', T, ' ÷ n', SEP, { llave: [C], nota: 'el centro', color: 'c-i' }, ' = ', S, ' ÷ 3', SEP, 'a + b = 2 × ', C],
       condicion: 'el cuadrado es mágico; para el centro y las opuestas, además, es de 3 × 3, y a y b están en una línea que pasa por el centro, una a cada lado.',
       voz: 'Primero S; después, el centro.',
+    },
+    // En el mundo: el cuadrado de Subirachs en la fachada de la Pasión suma 33; con 1 a 16 sin repetir tendría que sumar
+    // 34, así que repitió el 10 y el 14 y quitó el 12 y el 16 (blog oficial de la Sagrada Familia). No nombra a Durero,
+    // que ya sale en los ejemplos y en la historia. Sin centro del 3 × 3 (Predice).
+    mundo: {
+      hecho: 'El cuadrado de la Sagrada Familia suma 33, no 34',
+      parrafos: [
+        'En la fachada de la Pasión de la Sagrada Familia, en Barcelona, el escultor Josep Maria Subirachs talló un cuadrado mágico de 4 × 4 cuyas filas, columnas y diagonales suman 33, la edad que la tradición le da a Jesús al morir. Para lograrlo repitió el 10 y el 14, y dejó fuera el 12 y el 16.',
+        ['Con los números del 1 al 16, sin repetir, el total es 136, y cada fila suma la cuarta parte:',
+          { linea: [S, ' = ', O('136'), ' ÷ 4 = ', F('34')] },
+          'Para que cada fila sume 33, el total de las dieciséis casillas tiene que ser:',
+          { linea: [T, ' = ', F('33'), ' × 4 = ', O('132')] },
+          'Por eso quitó el 12 y el 16, que suman 28, y repitió el 10 y el 14, que suman 24, cuatro menos.'],
+      ],
+      pregunta: {
+        texto: 'Un cuadrado mágico de 4 × 4 usa, sin repetir, los números del 2 al 17. ¿Cuánto suma cada fila?',
+        opciones: [
+          { id: 'igual', texto: '34', error: 'RMP63',
+            siFuera: 'Es cierto que 34 es la suma de un 4 × 4 con los números del 1 al 16, pero aquí cada número es uno más, y cada fila tiene cuatro.' },
+          { id: 'c', texto: '38', correcta: true },
+          { id: 'casilla', texto: '9,5', error: 'RMP1',
+            siFuera: 'Dividir el total es la idea, pero entre las 4 filas, no entre las 16 casillas: 9,5 es lo que vale en promedio una casilla.' },
+          { id: 'total', texto: '152', error: 'RMP61',
+            siFuera: 'Sumar los dieciséis números va bien, pero 152 es el total de las cuatro filas juntas; falta repartirlo entre ellas.' },
+        ],
+        porque: 'Del 2 al 17 cada número es uno más que en la lista del 1 al 16, así que el total sube de 136 a 152, y cada fila suma la cuarta parte: 152 ÷ 4 = 38.',
+        orden: 'fijo',
+      },
+      fuente: 'Basílica de la Sagrada Familia, blog oficial: «El cuadrado mágico de la fachada de la Pasión» (Josep Maria Subirachs).',
     },
     ejemplos: null,
     resuelve: {
@@ -1571,6 +1691,32 @@
       condicion: 'las líneas multiplican en vez de sumar, el cuadrado es de 3 × 3 y todos sus números son positivos.',
       voz: 'Donde sumabas, multiplica; donde restabas, divide.',
     },
+    // En el mundo: la forma 16:9 salió de la media geométrica de 4:3 y 2,35:1 (Kerns Powers, SMPTE, 1984): el medio de
+    // una línea que multiplica, como a × b = c × c. Sin 216 ni su centro (Predice).
+    mundo: {
+      hecho: 'La forma 16:9 nació para acomodar dos formatos',
+      parrafos: [
+        'En los años ochenta, la televisión tenía forma 4:3, con un ancho de 1,33 veces el alto, y muchas películas eran de 2,35 veces su alto. En 1984, el ingeniero Kerns Powers buscó la pantalla que mejor acomodara a los dos formatos, y su cuenta dio una forma muy cercana a la 16:9 de los televisores de hoy.',
+        ['El medio no es el promedio, 1,84: para que los dos pierdan lo mismo, del formato angosto a la pantalla y de la pantalla al ancho se multiplica por el mismo número, como en las casillas opuestas:',
+          { linea: ['1,33 × 2,35 ≈ 3,13 ≈ ', I('1,77'), ' × ', I('1,77')] },
+          'Así, en una pantalla 16:9, una serie vieja y una película pierden cada una cerca de la cuarta parte.'],
+      ],
+      pregunta: {
+        texto: 'Si los dos formatos extremos fueran 4:3 y uno de 3 veces el alto, ¿qué pantalla les haría perder a los dos la misma parte?',
+        opciones: [
+          { id: 'c', texto: 'Una de 2 veces el alto', correcta: true },
+          { id: 'promedio', texto: 'Una de 2,17 veces el alto', error: 'RMP65',
+            siFuera: 'Buscar el medio de los dos formatos es la idea, pero aquí se multiplica: el promedio sirve cuando se suma, y 2,17 deja perder más al formato 4:3.' },
+          { id: 'producto', texto: 'Una de 4 veces el alto', error: 'RMP61',
+            siFuera: 'Multiplicar los extremos va bien, y da 4, pero 4 es lo que da el medio multiplicado por sí mismo, no el medio.' },
+          { id: 'resta', texto: 'Una de 1,67 veces el alto', error: 'RMP63',
+            siFuera: 'Es cierto que 3 − 1,33 = 1,67, pero esa resta no deja a la pantalla entre los dos formatos: los extremos se multiplican.' },
+        ],
+        porque: 'Los extremos multiplican lo mismo que el medio por sí mismo: 4 ÷ 3 × 3 = 4, y 2 × 2 = 4. Con 2, de 4:3 a la pantalla y de la pantalla al formato ancho se multiplica por 1,5.',
+        orden: 'fijo',
+      },
+      fuente: 'SMPTE: propuesta de Kerns Powers (1984), media geométrica de 4:3 y 2,35:1; Scientific American, historia de las formas de pantalla.',
+    },
     ejemplos: null,
     resuelve: {
       pieza: PZ,
@@ -1870,6 +2016,32 @@
       ecuacion: [{ llave: ['1, 3, 3, 1'], nota: 'veces que sube cada uno', color: 'c-i' }, SEP, F('cima'), ' = 1.º + 3 × 2.º + 3 × 3.º + 4.º'],
       condicion: 'cada adobe vale justo la suma de los dos que tiene debajo, sin agregar ni quitar nada.',
       voz: 'Los del medio pesan más.',
+    },
+    // En el mundo: pyrDown de OpenCV achica una foto juntando cinco píxeles por dirección con los pesos 1, 4, 6, 4 y 1
+    // (la fila de cinco del muro) y divide entre su suma. Sin el muro 2, 5, 1, 3 ni su cima 23 (Predice).
+    mundo: {
+      hecho: 'Al achicar una foto, el píxel del centro pesa más',
+      parrafos: [
+        'Cuando un programa achica una foto a la mitad, cada píxel nuevo no copia uno solo de los viejos, sino que junta a varios vecinos para que la imagen salga suave. La biblioteca libre OpenCV, que se usa para procesar imágenes, junta cinco píxeles seguidos en cada dirección.',
+        ['Sus pesos son los de un muro con cinco adobes abajo, porque cada píxel cuenta tantas veces como caminos suben de él hasta la cima:',
+          { linea: [I('1, 4, 6, 4, 1')] },
+          'Al final divide entre 16, lo que suman los pesos, para que la foto no se aclare, y el píxel nuevo se parece sobre todo al del centro.'],
+      ],
+      pregunta: {
+        texto: 'En una fila, una raya brillante de un píxel, de valor 160, está entre píxeles negros, de valor 0. Si queda en el centro de los cinco, ¿cuánto vale el píxel nuevo?',
+        opciones: [
+          { id: 'copia', texto: '160', error: 'RMP186',
+            siFuera: 'Es cierto que el centro es el que más pesa, pero el píxel nuevo junta a los cinco, y los otros cuatro son negros.' },
+          { id: 'una', texto: '32', error: 'RMP1',
+            siFuera: 'Repartir entre los cinco píxeles sería justo si cada uno subiera por un solo camino, pero el del centro sube por seis de los dieciséis.' },
+          { id: 'c', texto: '60', correcta: true },
+          { id: 'orilla', texto: '10', error: 'RMP189',
+            siFuera: 'Dividir entre 16 va bien, pero el peso 1 es el de las orillas; el centro sube por seis caminos.' },
+        ],
+        porque: 'La raya está en el centro, que sube por 6 de los 16 caminos, y los píxeles negros no suman nada: 6 × 160 = 960, y 960 ÷ 16 = 60.',
+        orden: 'fijo',
+      },
+      fuente: 'OpenCV, tutorial «Image Pyramids»: pyrDown suaviza con el núcleo 1/256 hecho con 1, 4, 6, 4 y 1 en cada dirección.',
     },
     ejemplos: null,
     resuelve: {

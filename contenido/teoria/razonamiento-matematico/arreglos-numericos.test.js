@@ -133,6 +133,14 @@ function resolver(id, t) {
 }
 const valor = o => { const s = plano(o.texto); return /^[\d\s ,]+$/.test(s) ? num(s) : s; };
 
+// «En el mundo» (28 nov; docs/teoria.md, 4k; pase del 29 nov): las seis ideas lo traen, con su fuente, después de la regla.
+test('«En el mundo» en las seis ideas, entre la regla y «Así se resuelve», con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});
+
 test('juegos: la misión no está cumplida al abrir y se puede lograr en la grilla', () => {
   for (const i of def.ideas) {
     const j = i.juega, base = Teoria.inicio(j);
