@@ -411,6 +411,202 @@
   // «Así se resuelve»: un r que no es entero (se racionaliza). «Ahora tú» usa ternas pitagóricas: no se repiten.
   const RES1 = [[2, -3], [-1, 2], [-3, -1], [1, 3], [-2, 3], [3, -2], [-1, -3], [4, 1], [-4, 1], [1, -4]];
 
+  // «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que su regla explica. No repiten la
+  // apertura (los pedales) ni los objetos de Lee, Predice y ejemplos (la plaza, la rueda de la fortuna, la veleta, el
+  // reloj, la rueda de bicicleta), ni el minutero, la pista de 200 m o la barrera de las unidades vecinas. Las cuentas
+  // las hace el código; los datos medidos llevan su fuente (verificada en la web el 29 nov).
+  //   1. Doom (1993): adelante 50 y de costado 40 suman un P(50, 40) con r ≈ 64; los juegos de hoy dividen entre r.
+  //   2. Las fases de la Luna: con el eje x hacia el Sol, el signo de cos θ dice si es gibosa y el de sen θ, si crece.
+  //   3. El paso cenital del Sol (día sin sombra): sombra entre poste = cot θ = x/y; en 90°, P(0, a) y la sombra vale 0.
+  //   4. La Cruz del Sur: mirando al sur, las estrellas giran en sentido horario, 15° por hora; 3 h son −45°, en el IV.
+  //   5. Samoa (2011): de UTC −11 a UTC +13, −165° y 195° son coterminales; el reloj no cambió, la fecha sí.
+  //   (Juliaca en el mapa, su hora y el 900 de la patineta los usa «Ángulo trigonométrico»: no se repiten aquí.)
+  // Palabras que no se escriben aquí (las Predice): «No está definida», «En el I», −12/13 y 1/2.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const lin = (...p) => ({ linea: p.map(junto) });
+
+    // 1. Doom: avance de 50 hacia adelante y 40 de costado (SR40, Doom Wiki); SR50 en la pregunta.
+    const DA = 50, DC = 40, DR = Math.hypot(DA, DC), DT = Math.atan2(DC, DA) / rad(1), D5 = Math.hypot(50, 50);
+    const doom = {
+      hecho: 'En Doom, correr en diagonal te hacía más rápido',
+      parrafos: [
+        `En Doom, un videojuego de 1993, el programa le da al avance hacia adelante un valor de ${DA} y al avance de costado, uno de ${DC}. Si el jugador apretaba las dos teclas a la vez, el juego sumaba los dos avances sin corregirlos, y el personaje corría en diagonal más rápido que de frente.`,
+        ['Pon el origen en el personaje, el eje x hacia adelante y el eje y hacia su izquierda. Con las dos teclas, el avance es el punto P(50, 40), y su radio vector mide más que 50:',
+          lin('r = ', { raiz: [{ sup: [dI(`${DA}`), '2'] }, ' + ', { sup: [dO(`${DC}`), '2'] }] }, ` ≈ ${f(DR, 0)}`),
+          `Por eso el jugador avanzaba un ${f((DR / DA - 1) * 100, 0)} % más rápido, en una dirección que forma unos ${f(DT, 1)}° con el frente:`,
+          { linea: [junto(['cos ', th, ' = ']), frac(dI(`${DA}`), f(DR, 0)), junto([` ≈ ${f(DA / DR, 2)}`]), SEP, junto(['sen ', th, ' = ']), frac(dO(`${DC}`), f(DR, 0)), junto([` ≈ ${f(DC / DR, 2)}`])] }],
+        ['Los juegos de hoy quitan esa ventaja con las mismas razones: dividen x e y entre r, y con cos ', th, ' y sen ', th, ' reparten la misma rapidez en cualquier dirección.'],
+      ],
+      figura: { pieza: PZ, datos: {
+        ventana: { x: [-12, 72], y: [-10, 54] }, numeros: 0,
+        segmentos: [{ de: [0, 0], a: [DA, 0], color: 'i', rotulo: `x = ${DA}`, lado: 'adentro' }, { de: [DA, 0], a: [DA, DC], color: 'o', rotulo: `y = ${DC}` }, { de: [0, 0], a: [DA, DC], grosor: 'variable' }],
+        arcos: [{ de: 0, a: DT, r: 15, color: 'h', rotulo: 'θ' }],
+        puntos: [{ x: DA, y: DC, rotulo: 'P(50, 40)', lado: 'n' }],
+        rotulos: [{ x: 17, y: 22, texto: `r ≈ ${f(DR, 0)}` }, { x: 4, y: -6, texto: 'adelante', ancla: 'start' }],
+        alt: `El avance del personaje de Doom en un plano: ${DA} hacia adelante sobre el eje x, ${DC} de costado sobre el eje y, y el radio vector de unos ${f(DR, 0)} hasta P(50, 40), a unos ${f(DT, 1)} grados del frente.`,
+      }, estado: {} },
+      pregunta: {
+        texto: 'En Doom también se podía avanzar 50 hacia adelante y 50 de costado, hasta P(50, 50). ¿Cuánto vale sen θ en esa dirección?',
+        opciones: [
+          { id: 'c', texto: `≈ ${f(50 / D5, 2)}`, correcta: true },
+          { id: 'tan', texto: '1, porque los dos avances valen 50', error: 'TR11',
+            siFuera: `Dividir 50 entre 50 está bien hecho, pero ese cociente es y/x, la tangente. El seno divide la ordenada entre r, que mide unos ${f(D5, 1)}, más que 50.` },
+          { id: 'csc', texto: `≈ ${f(D5 / 50, 2)}, lo que crece la rapidez`, error: 'TRPN-INVERTIDA',
+            siFuera: `Es cierto que la rapidez crece unas ${f(D5 / 50, 2)} veces, porque r/y da eso. Pero r/y es la cosecante; el seno es el cociente al revés, y/r, y no pasa de 1.` },
+          { id: 'y', texto: '50, el avance de costado', error: 'TR7',
+            siFuera: `El 50 de costado es la ordenada y, bien leída. El seno la divide entre r, la distancia en línea recta hasta P, que mide unos ${f(D5, 1)}.` },
+        ],
+        porque: `El radio vector mide r = √(50² + 50²) ≈ ${f(D5, 1)}, y el seno divide la ordenada entre él: 50/${f(D5, 1)} ≈ ${f(50 / D5, 2)}. Un juego de hoy usa ese ${f(50 / D5, 2)} para que en diagonal el personaje no corra más rápido.`,
+      },
+      fuente: 'Straferunning en Doom: avance de 50 adelante y 40 de costado, unos 64 en diagonal, 128 %, a 38,7° (Doom Wiki).',
+    };
+
+    // 2. Las fases de la Luna: el mes lunar dura unos 29,5 días; con el eje x hacia el Sol, θ crece unos 12° por día.
+    const MES = 29.53, LT = 60, LQ = 135;
+    const luna = {
+      hecho: 'Dos signos dicen qué Luna verás esta noche',
+      parrafos: [
+        ['Mira la Tierra y la Luna desde arriba del polo norte, con el origen en la Tierra y el eje x apuntando hacia el Sol. La Luna da vueltas alrededor de la Tierra en sentido antihorario, y su ángulo ', th, ` con el Sol crece unos ${f(360 / MES, 0)}° por día, una vuelta cada ${f(MES, 1)} días.`],
+        ['Como r siempre es mayor que 0, cos ', th, ' lleva el signo de la abscisa ', X, '. Si es mayor que 0, la Luna está del lado del Sol y ves iluminada menos de su mitad; si es menor que 0, está del otro lado de la Tierra y ves más de la mitad: es la Luna gibosa.'],
+        ['El seno, que lleva el signo de la ordenada ', Y, ', dice si la fase avanza o retrocede. Con sen ', th, ' mayor que 0, la Luna es creciente y la ves desde la tarde; con sen ', th, ' menor que 0, es menguante y la ves de madrugada.'],
+      ],
+      figura: { pieza: PZ, datos: {
+        ventana: { x: [-1.5, 1.7], y: [-1.3, 1.3] }, numeros: 0,
+        circulos: [{ cx: 0, cy: 0, r: 1, discontinua: true }],
+        segmentos: [{ de: [0, 0], a: [Math.cos(rad(LT)), 0], color: 'i' }, { de: [Math.cos(rad(LT)), 0], a: [Math.cos(rad(LT)), Math.sin(rad(LT))], color: 'o' }, { de: [0, 0], a: [Math.cos(rad(LT)), Math.sin(rad(LT))], grosor: 'variable' }],
+        arcos: [{ de: 0, a: LT, r: 0.24, color: 'h', rotulo: 'θ' }],
+        puntos: [{ x: Math.cos(rad(LT)), y: Math.sin(rad(LT)), rotulo: 'Luna', lado: 'ne' }],
+        rotulos: [{ x: 1.12, y: 0.12, texto: 'hacia el Sol', ancla: 'start' }, { x: -0.4, y: -0.2, texto: 'Tierra' }, { x: 0.25, y: -0.2, texto: 'x > 0', color: 'i' }, { x: 0.72, y: 0.4, texto: 'y > 0', ancla: 'start' }],
+        alt: `La órbita de la Luna vista desde arriba del polo norte, con la Tierra en el origen y el eje x hacia el Sol. La Luna está a ${LT} grados, en el primer cuadrante, con su abscisa y su ordenada mayores que 0.`,
+      }, estado: {} },
+      pregunta: {
+        texto: ['Esta noche, la Luna está a ', th, ` = ${LQ}° del Sol, medido como en el dibujo. ¿Qué Luna ves en el cielo?`],
+        opciones: [
+          { id: 'c', texto: 'Gibosa creciente: más de la mitad y creciendo', correcta: true },
+          { id: 'solo-sen', texto: 'Creciente, con menos de la mitad iluminada', error: 'TRPN-SOLO-SENO',
+            siFuera: `Ver que es creciente está bien, porque sen ${LQ}° es mayor que 0. Pero ${LQ}° pasa de 90°: la abscisa x es menor que 0, y cos ${LQ}° también: ves más de la mitad.` },
+          { id: 'mengua', texto: 'Gibosa menguante, porque ya pasó de 90°', error: 'TRPN-SIGNO-SEN',
+            siFuera: `Es cierto que pasó de 90°, y por eso es gibosa. Pero la Luna mengua cuando la ordenada y es menor que 0, después de 180°, y en ${LQ}° todavía es mayor que 0.` },
+          { id: 'llena', texto: 'Luna llena, porque está lejos del Sol', error: 'TRPN-EJE',
+            siFuera: `La Luna llena está justo al otro lado del Sol, con ${'θ'} = 180°, sobre el eje x. En ${LQ}° le faltan ${180 - LQ}° para llegar, y todavía ves menos que su cara entera.` },
+        ],
+        porque: `En el cuadrante II, x es menor que 0 e y es mayor que 0. Por eso cos ${LQ}° es menor que 0 y ves más de la mitad, y sen ${LQ}° es mayor que 0: la fase crece.`,
+      },
+      fuente: 'Mes lunar de 29,5 días y fases según el ángulo con el Sol (NASA; tabla de fracción iluminada del USNO; Meeus, cap. 48).',
+    };
+
+    // 3. El paso cenital del Sol (IGP): en 90°, P(0, a) y la sombra entre el poste vale 0; al amanecer, P(a, 0).
+    const sol = {
+      hecho: 'El mediodía en que los postes no tienen sombra',
+      parrafos: [
+        'El Perú está entre el ecuador y el trópico, así que dos veces al año hay un mediodía en que el Sol pasa justo encima de tu cabeza. Según el IGP, en Lima pasó el 24 de octubre de 2021, y en Puno, el 5 de noviembre de 2023; ese momento se llama paso cenital.',
+        ['Pon el origen al pie de un poste, con el eje x en el suelo, el eje y hacia arriba y un punto P en el rayo que va hacia el Sol. El largo de la sombra dividido entre el alto del poste es la cotangente de la altura ', th, ' del Sol:',
+          { linea: [junto(['cot ', th, ' = ']), frac(X, Y), junto([' = ']), frac('sombra', 'alto del poste')] }],
+        ['En el paso cenital, ', th, ' = 90° y P queda sobre el eje y, en P(0, a). El 0 está arriba del cociente, así que la sombra mide 0 y el poste no proyecta sombra a ningún lado:',
+          { linea: [junto(['cot 90° = ']), frac(dI('0'), dO('a')), ' = 0'] }],
+      ],
+      figura: { pieza: PZ, datos: {
+        ventana: { x: [-2.2, 3.2], y: [-0.8, 4.4] }, numeros: 0,
+        rayos: [{ ang: 90, largo: 4, discontinua: true, punta: false }],
+        segmentos: [{ de: [0, 0], a: [0, 1.8], grosor: 'variable' }],
+        arcos: [{ de: 0, a: 90, r: 0.5, color: 'h', rotulo: 'θ' }],
+        puntos: [{ x: 0, y: 3.4, rotulo: 'P(0, a)', lado: 'e' }],
+        rotulos: [{ x: -0.15, y: -0.45, texto: 'pie del poste', ancla: 'end' }, { x: 0.35, y: 4.05, texto: 'hacia el Sol', ancla: 'start' }, { x: 1.7, y: -0.45, texto: 'sombra: 0' }],
+        alt: 'Un poste al pie del origen y el rayo hacia el Sol, que sube por el eje y: la altura del Sol es de 90 grados, el punto P está en (0, a) y el poste no tiene sombra.',
+      }, estado: {} },
+      pregunta: {
+        texto: ['Ese mismo día, justo cuando el Sol asoma en el horizonte, ', th, ' = 0°. ¿Cuánto mide entonces la sombra de un poste de 3 m?'],
+        opciones: [
+          { id: 'c', texto: 'No tiene largo: cot 0° divide entre 0', correcta: true },
+          { id: 'cero', texto: '0 m, porque hay un 0 en el cociente', error: 'TRPN-TAN-CERO',
+            siFuera: 'Ver el 0 está bien, porque en 0° la ordenada y vale 0. Pero ahora el 0 queda abajo, en a/0, y entre 0 no se puede dividir: no sale ningún largo.' },
+          { id: 'cos', texto: '3 m, porque a/a = 1', error: 'TR11',
+            siFuera: 'a/a = 1 es un cociente bien hecho, pero es x/r, el coseno de 0°. La sombra entre el poste es la cotangente, x/y, y en 0° la ordenada y vale 0.' },
+          { id: 'grande', texto: 'Un largo enorme, pero que se puede medir', error: 'TRPN-INFINITO',
+            siFuera: 'Es cierto que poco después del amanecer la sombra es larguísima, y crece más cuanto más bajo está el Sol. Pero justo en 0° el cociente es a/0, y eso no da ningún número.' },
+        ],
+        porque: 'Al amanecer, P está sobre el eje x, en P(a, 0). La cotangente divide x entre y = 0, así que no da ningún número: los rayos van paralelos al suelo y la sombra no termina.',
+      },
+      fuente: 'Paso cenital del Sol en Lima (24 de octubre de 2021) y en Puno (5 de noviembre de 2023), con datos del IGP (Exitosa; El Popular).',
+    };
+
+    // 4. Las estrellas del sur: mirando al sur, giran en sentido horario alrededor del polo sur celeste, unos 15° por hora.
+    const HH = 15, H3 = 3, HQ = 8;
+    const pe = [Math.cos(rad(-HH * H3)), Math.sin(rad(-HH * H3))];
+    const cruz = {
+      hecho: 'La Cruz del Sur gira como un reloj de noche',
+      parrafos: [
+        `Si miras hacia el sur en una noche despejada del altiplano, las estrellas parecen girar alrededor de un punto del cielo, el polo sur celeste, que queda cerca de la Cruz del Sur. Ese giro es el reflejo del giro de la Tierra: da una vuelta por día, unos ${HH}° por hora, y mirando al sur va en sentido horario.`,
+        ['Pon el origen en el polo sur celeste y el eje x hacia tu derecha. Una estrella que al anochecer está sobre el eje x hace un giro negativo, y tres horas después ya bajó al cuadrante IV:',
+          { linea: [junto([th, ` = −${HH}° por hora × ${H3} h = −${HH * H3}°`])] }],
+        'Por eso la Cruz del Sur sirve de reloj en las noches del hemisferio sur: si sabes dónde estaba al anochecer, el ángulo que giró después te dice cuántas horas pasaron.',
+      ],
+      figura: { pieza: PZ, datos: {
+        ventana: { x: [-1.5, 1.7], y: [-1.3, 1.3] }, numeros: 0,
+        circulos: [{ cx: 0, cy: 0, r: 1, discontinua: true }],
+        rayos: [{ ang: 0, largo: 1, grosor: 'contorno', discontinua: true, punta: false }],
+        segmentos: [{ de: [0, 0], a: [pe[0], 0], color: 'i', lado: 'adentro' }, { de: [pe[0], 0], a: pe, color: 'o' }, { de: [0, 0], a: pe, grosor: 'variable' }],
+        arcos: [{ de: 0, a: -HH * H3, r: 0.3, color: 'h', rotulo: 'θ' }],
+        puntos: [{ x: 1, y: 0, rotulo: 'al anochecer', lado: 'ne' }, { x: pe[0], y: pe[1], rotulo: '3 h después', lado: 'se' }],
+        rotulos: [{ x: -0.62, y: -0.2, texto: 'polo sur celeste' }],
+        alt: `El cielo del sur con el polo sur celeste en el origen: una estrella empieza sobre el eje x al anochecer y, tres horas después, giró ${HH * H3} grados en sentido horario y está en el cuarto cuadrante.`,
+      }, estado: {} },
+      pregunta: {
+        texto: `Una estrella está a la derecha del polo, sobre el eje x, a las ${HQ} de la noche. ¿En qué cuadrante estará a las 4 de la madrugada?`,
+        opciones: [
+          { id: 'c', texto: 'En el cuadrante III', correcta: true },
+          { id: 'ii', texto: 'En el cuadrante II', error: 'TR15',
+            siFuera: `Las ${HQ} horas sí dan un giro de ${HH * HQ}°. Pero mirando al sur las estrellas giran en sentido horario, ${'θ'} = −${HH * HQ}°, y ese giro baja primero: pasa por el IV y entra al III.` },
+          { id: 'iv', texto: 'En el cuadrante IV, porque gira hacia abajo', error: 'TRPN-TODO-IV',
+            siFuera: `Es cierto que empieza bajando por el IV. Pero el IV llega solo hasta −90°, que son 6 horas; con ${HQ} horas, la estrella ya pasó al III.` },
+          { id: 'vuelve', texto: 'Sobre el eje x, porque vuelve al mismo lugar', error: 'TRIG-VUELTA',
+            siFuera: `Es cierto que la estrella vuelve al mismo lugar, pero después de una vuelta entera, unas 24 horas. En ${HQ} horas da solo un tercio de vuelta.` },
+        ],
+        porque: `En ${HQ} horas la estrella gira ${HQ} × ${HH}° = ${HH * HQ}° en sentido horario, así que ${'θ'} = −${HH * HQ}°. De 0° a −90° recorre el IV, y de −90° a −180°, el III.`,
+      },
+      fuente: 'Giro horario de las estrellas alrededor del polo sur celeste (NASA, APOD); la Cruz del Sur como reloj (CSIRO, Double Helix).',
+    };
+
+    // 5. Samoa (29 de diciembre de 2011): de UTC −11 a UTC +13; −165° y 195° son coterminales, y la fecha cuenta la vuelta.
+    const SA = -11, SB = 13, KI = 14;
+    const samoa = {
+      hecho: 'Samoa se saltó un viernes y sus relojes siguieron igual',
+      parrafos: [
+        `Samoa, un país de islas del océano Pacífico, contaba su hora ${-SA} horas detrás de la de Greenwich. A fines de 2011 decidió contarla ${SB} horas adelante, para quedar en el mismo día que Australia y Nueva Zelanda, y por eso pasó del jueves 29 de diciembre al sábado 31 sin vivir el viernes.`,
+        ['Como la Tierra gira 15° cada hora, cada hora de diferencia con Greenwich es un ángulo de giro. Las dos horas de Samoa son ángulos coterminales, porque se diferencian en una vuelta entera:',
+          lin(`−${-SA} h × 15° = ${f(SA * 15)}°`),
+          lin(`${f(SA * 15)}° + 360° = ${SA * 15 + 360}° = ${SB} h × 15°`),
+          'Por eso los relojes de Samoa marcaron la misma hora antes y después del cambio, y solo cambió la fecha, que lleva la cuenta de las vueltas.'],
+      ],
+      figura: { pieza: PZ, datos: {
+        ventana: { x: [-1.5, 1.7], y: [-1.3, 1.3] }, numeros: 0,
+        circulos: [{ cx: 0, cy: 0, r: 1, discontinua: true }],
+        rayos: [{ ang: SA * 15, largo: 1, grosor: 'variable' }],
+        arcos: [{ de: 0, a: SA * 15, r: 0.28, color: 'h', rotulo: `${f(SA * 15)}°` }, { de: 0, a: SB * 15, r: 0.5, color: 'h', rotulo: `${SB * 15}°` }],
+        puntos: [{ x: Math.cos(rad(SA * 15)), y: Math.sin(rad(SA * 15)), rotulo: 'Samoa', lado: 'so' }],
+        rotulos: [{ x: 1.06, y: 0.12, texto: 'Greenwich', ancla: 'start' }],
+        alt: `Dos giros desde el eje x, que apunta a Greenwich: uno de ${-SA * 15} grados en sentido horario y otro de ${SB * 15} grados en sentido antihorario. Los dos terminan en el mismo lado final, el de Samoa.`,
+      }, estado: {} },
+      pregunta: {
+        texto: `Las islas de la Línea, en Kiribati, cuentan su hora ${KI} horas adelante de Greenwich. ¿Con qué hora detrás de Greenwich comparten el reloj?`,
+        opciones: [
+          { id: 'c', texto: '10 horas detrás, como Hawái', correcta: true },
+          { id: 'signo', texto: `${KI} horas detrás, con el mismo número`, error: 'TRCOT-SIGNO',
+            siFuera: `Buscar un ángulo negativo está bien pensado, porque se pide una hora detrás. Pero cambiar solo el signo no suma ni resta vueltas: ${KI * 15}° y −${KI * 15}° no tienen el mismo lado final.` },
+          { id: 'media', texto: '2 horas adelante, restando media vuelta', error: 'TRNEG-180',
+            siFuera: `Restarle algo a ${KI * 15}° está bien, pero tiene que ser una vuelta entera, 360°, y no media. Con 180° el lado final pasa al opuesto, y el reloj marcaría otra hora.` },
+          { id: 'mayor', texto: 'Con ninguna, porque pasa de 180°', error: 'TRIG-MAYOR',
+            siFuera: `Es cierto que ${KI * 15}° pasa de media vuelta. Pero un ángulo de más de 180° también tiene un coterminal negativo: basta restarle una vuelta entera.` },
+        ],
+        porque: `${KI} horas adelante son ${KI} × 15° = ${KI * 15}°, y su coterminal negativo es ${KI * 15}° − 360° = ${f(KI * 15 - 360)}°, que son 10 horas detrás. Por eso esas islas y Hawái tienen la misma hora y distinta fecha.`,
+      },
+      fuente: 'Samoa pasó de UTC −11 a UTC +13 y se saltó el 30 de diciembre de 2011 (Wikipedia; EarthSky); Kiribati, UTC +14.',
+    };
+
+    return { doom, luna, sol, cruz, samoa };
+  })();
+
   const razones = {
     id: 'razones-coordenadas',
     titulo: 'Las razones salen de P',
@@ -507,6 +703,7 @@
       voz: 'Es el triángulo de siempre, con signo: x, el adyacente, e y, el opuesto, pueden ser negativos; r, nunca.',
       dibujo: { pieza: PZ, datos: figP(-3, 2, { ventana: { x: [-4.5, 1.5], y: [-1, 3] }, rot: { x: 'x', y: 'y', r: 'r', p: 'P(x, y)' }, rArco: 0.45 }), estado: {} },
     },
+    mundo: MUNDO.doom,
     resuelve: {
       generar(sem) {
         const [x, y] = RES1[((sem % RES1.length) + RES1.length) % RES1.length], fn = sem % 2 ? 'sen' : 'cos';
@@ -917,6 +1114,7 @@
       dibujo: { pieza: PZ, datos: planoCuad({ rotulos: [{ x: 2.6, y: 3, texto: 'I: todas > 0' }, { x: -2.6, y: 3, texto: 'II: sen, csc > 0' }, { x: -2.6, y: -3, texto: 'III: tan, cot > 0' }, { x: 2.6, y: -3, texto: 'IV: cos, sec > 0' }],
         alt: 'Los cuatro cuadrantes con sus razones positivas: I todas, II seno y cosecante, III tangente y cotangente, IV coseno y secante' }), estado: {} },
     },
+    mundo: MUNDO.luna,
     resuelve: {
       generar(sem) {
         const [g1, f1, g2, f2, g3, f3] = RES2[((sem % RES2.length) + RES2.length) % RES2.length];
@@ -1253,6 +1451,7 @@
         puntos: [{ x: 40, y: 0, rotulo: '0°: (a, 0)', lado: 's' }, { x: 0, y: 40, rotulo: '90°: (0, a)', lado: 'e' }, { x: -40, y: 0, rotulo: '180°: (−a, 0)', lado: 's' }, { x: 0, y: -40, rotulo: '270°: (0, −a)', lado: 'e' }],
         alt: 'Los cuatro ángulos cuadrantales con sus puntos: 0 grados (a, 0), 90 (0, a), 180 (menos a, 0) y 270 (0, menos a)' }, estado: {} },
     },
+    mundo: MUNDO.sol,
     resuelve: {
       generar(sem) {
         const [p, f1, A, q, f2, B, f3, C] = RES3[((sem % RES3.length) + RES3.length) % RES3.length];
@@ -1565,6 +1764,7 @@
         rotulos: [{ x: 1.6, y: -1.5, texto: '1.º IV' }, { x: -1.6, y: -1.5, texto: '2.º III' }, { x: -1.6, y: 1.9, texto: '3.º II' }, { x: 1.6, y: 1.9, texto: '4.º I' }],
         alt: 'Reloj con los cuatro cuadrantes numerados en el orden del giro horario: primero el IV, después el III, el II y el I' }, estado: {} },
     },
+    mundo: MUNDO.cruz,
     resuelve: {
       generar(sem) {
         const [g, cx, ux, cy, uy] = RES4[((sem % RES4.length) + RES4.length) % RES4.length], fn = ['sen', 'cos', 'tan'][((sem % 3) + 3) % 3];
@@ -1902,6 +2102,7 @@
       voz: 'Las vueltas enteras no mueven el lado final.',
       dibujo: { pieza: PZ, datos: (() => { const d = bici(60, { sinArco: true, alt: 'Rueda de bicicleta: 60, 420 y menos 300 grados terminan en la misma válvula' }); d.arcos = [{ de: 0, a: 60, r: 0.9, color: 'h', rotulo: '60°' }, { de: 0, a: 420, r: 1.5, espiral: 6, color: 'h', rotulo: '420°' }, { de: 0, a: -300, r: 2.2, color: 'h', rotulo: '−300°' }]; return d; })(), estado: {} },
     },
+    mundo: MUNDO.samoa,
     resuelve: {
       generar(sem) {
         const g = RES5[((sem % RES5.length) + RES5.length) % RES5.length], m = mod360(g), n = (g - m) / 360;

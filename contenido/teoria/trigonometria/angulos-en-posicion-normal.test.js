@@ -228,3 +228,11 @@ test('cierre: el papel de circunferencia-trig no le da a esta unidad lo de «Red
     if (/(?<![\d,])(37|53)°/.test(t)) assert.match(q.enunciado, /convención del examen/, `${q.id}: 37° sin la convención`);
   }
 });
+
+// «En el mundo» (28 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente, después de la regla.
+test('«En el mundo» en las cinco ideas, después de la regla y con fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});
