@@ -128,8 +128,8 @@
   // unidades (hechos-usados del pase: Fermat y las impresoras, RSA, CRC, Horner, IGV, Hardy-Weinberg de la fibrosis).
   // Colores: los de la unidad (el factor que se saca, turquesa; el otro factor, violeta; el MCD, violeta).
   // Datos verificados en la web el 29 nov:
-  //   1. Mendel (1866), «Versuche über Pflanzen-Hybriden»: 315 amarillas lisas, 101 amarillas rugosas, 108 verdes lisas
-  //      y 32 verdes rugosas en la segunda generación, 556 en total (Britannica; traducción de Iowa State).
+  //   1. (Cambiado el 29 nov: Mendel repetía la genética; ahora, los tonos del teclado, con sus fuentes encima de
+  //      MUNDO_COMUN.)
   //   2. Biondi y Qeadan (2008), Tree-Ring Research 64(2): el ancho del anillo baja con la edad porque la madera nueva se
   //      reparte sobre una circunferencia cada vez mayor (efecto geométrico; incremento de área basal). Los radios y los
   //      anchos del ejemplo son propios.
@@ -137,9 +137,8 @@
   //      de n² productos; Karatsuba, de 23 años, lo refutó en menos de una semana (Wikipedia, «Karatsuba algorithm»;
   //      Scientific American). CPython: KARATSUBA_CUTOFF = 70 «dígitos» de 30 bits (Objects/longobject.c); las cifras
   //      decimales salen de la cuenta 70 · 30 · log₁₀ 2.
-  //   4. ABO: un gen con tres versiones (Bernstein, 1924). Taquile: tesis de Y. Apaza Maron (2015), 173 pobladores,
-  //      98 % del grupo O, 2 % del A, ninguno del B ni del AB (registro en repositorios latinoamericanos, U. de Chile).
-  //      POR VERIFICAR en la tesis misma: el registro no abrió desde esta sesión; los números salen del resumen.
+  //   4. (Cambiado el 29 nov: los grupos de Taquile repetían la genética; ahora, el filtro de Butterworth, con sus
+  //      fuentes encima de MUNDO_DOBLE.)
   //   5. QR: niveles de corrección L, M, Q y H, que recuperan cerca del 7, 15, 25 y 30 % (Thonky, QR Code Tutorial;
   //      Denso Wave). Reed-Solomon en vista BCH: la palabra es múltiplo de g(x) = (x − α⁰)(x − α¹)…, y el lector evalúa
   //      en esos números (síndromes); si todos dan 0, la da por buena (Wikipedia, «BCH code»; apuntes de Pitt).
@@ -147,32 +146,55 @@
   //      and Building: el tablón de 2 por 10 de canto aguanta 5 veces más que echado). Las medidas del ejemplo son propias.
   // Errores de las preguntas (hipótesis de diseño, como los TAL-* de la unidad): cada uno nombrado en su siFuera.
 
-  // Idea 1: la proporción 9 : 3 : 3 : 1 de Mendel se agrupa en (3A + V)(3L + R): color y forma van por separado.
+  // Idea 1: las 12 teclas del teléfono se agrupan en (f₁ + f₂ + f₃ + f₄)(c₁ + c₂ + c₃): 7 tonos arman 12 teclas.
+  // Pase del 29 nov (revisión aparte, docs/teoria.md 4k, criterio 10): las arvejas de Mendel se cambiaron porque la
+  // genética se repetía cuatro veces en el curso (queda solo la fibrosis quística de productos-notables). Datos
+  // verificados en la web el 29 nov: UIT-T, recomendación Q.23 (y ETSI ES 201 235): cada tecla suena con una frecuencia
+  // del grupo bajo (697, 770, 852 y 941 Hz), una por fila, y una del grupo alto (1209, 1336, 1477 y 1633 Hz), una por
+  // columna; la cuarta columna, con las teclas A, B, C y D, casi no se ve en los teléfonos comunes. La tecla 5 es
+  // 770 Hz con 1336 Hz. Escribir cada tecla como «fila por columna» es un modo de contar, no física del sonido (el
+  // sonido suma los dos tonos); el texto lo dice así. Sin números de la Predice (6x³ + 3x², 3x²(2x + 1)).
   const MUNDO_COMUN = (() => {
-    const AL = 315, AR = 101, VL = 108, VR = 32, total = AL + AR + VL + VR, lisas = AL + VL, rugosas = AR + VR;
+    const filas = [697, 770, 852, 941], cols = [1209, 1336, 1477];
+    const teclas = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+    const X = 110, Y = 46, W = 52, H = 40, G = 6;
+    const cel = teclas.map((t, i) => {
+      const c = i % 3, r = Math.floor(i / 3), x = X + c * (W + G), y = Y + r * (H + G);
+      return `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="7" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+      <text x="${x + W / 2}" y="${y + 27}" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${t}</text>`;
+    }).join('');
+    const rot = filas.map((hz, r) => `<text x="${X - 10}" y="${Y + r * (H + G) + 26}" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--c-f)">${hz} Hz</text>`).join('')
+      + cols.map((hz, c) => `<text x="${X + c * (W + G) + W / 2}" y="${Y - 12}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--c-i)">${hz}</text>`).join('');
+    const svg = `<svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${rot}${cel}
+      <text x="150" y="${Y + 4 * (H + G) + 22}" text-anchor="middle" font-size="13" style="fill:var(--muted)">cada tecla: el tono de su fila y el de su columna</text>
+    </svg>`;
+    const FC = FS('c₁ + c₂ + c₃');
     return {
-      hecho: 'Las arvejas de Mendel heredan color y forma por separado',
+      hecho: 'Siete tonos alcanzan para las doce teclas del teléfono',
       parrafos: [
-        `En 1866, Gregor Mendel publicó qué semillas salían al cruzar arvejas amarillas y lisas con arvejas verdes y rugosas. En la segunda generación contó ${total} semillas: ${AL} amarillas lisas, ${AR} amarillas rugosas, ${VL} verdes lisas y ${VR} verdes rugosas, casi en la proporción 9 : 3 : 3 : 1.`,
-        ['Con A por amarilla, V por verde, L por lisa y R por rugosa, la proporción es un polinomio sin nada común a sus cuatro términos, y agrupando de a dos aparece un binomio común:',
-          { linea: ['9AL + 3AR + 3VL + VR = 3A(', FS('3L + R'), ') + V(', FS('3L + R'), ')'] },
-          { linea: ['9AL + 3AR + 3VL + VR = (', FO('3A + V'), ')(', FS('3L + R'), ')'] },
-          'Dentro de cada color, la forma se reparte igual, tres lisas por cada rugosa: el color y la forma se heredan por separado.'],
+        'Cuando marcas un número o eliges una opción en un menú telefónico, cada tecla suena con dos tonos a la vez: uno grave, que dice su fila, y uno agudo, que dice su columna. La tecla 5 junta 770 Hz con 1336 Hz, y el sistema que escucha reconoce la tecla buscando solo siete tonos.',
+        ['Si escribes cada tecla como el tono f de su fila por el tono c de su columna, las doce teclas son doce términos sin nada común a todos, y agrupando por filas aparece un factor común:',
+          { linea: ['f₁c₁ + f₁c₂ + f₁c₃ + f₂c₁ + … + f₄c₃'] },
+          { linea: ['= f₁(c₁ + c₂ + c₃) + f₂(c₁ + c₂ + c₃) + …'] },
+          { linea: ['= (', FO('f₁ + f₂ + f₃ + f₄'), ')(', FC, ')'] },
+          'Un factor trae las cuatro filas y el otro, las tres columnas: con 4 + 3 = 7 tonos se arman 4 · 3 = 12 teclas.'],
       ],
+      figura: { svg, alt: 'El teclado de un teléfono, de cuatro filas y tres columnas. Al lado de cada fila va su tono grave, de 697 a 941 Hz, y encima de cada columna su tono agudo, de 1209 a 1477 Hz.' },
       pregunta: {
-        texto: 'Otro cruce de arvejas da semillas en la proporción 3AL + AR + 3VL + VR. ¿En qué dos factores se agrupa?',
+        texto: 'La norma de estos tonos trae una cuarta columna, con las teclas A, B, C y D. ¿Cuántos tonos necesita para sus 16 teclas?',
         opciones: [
-          { id: 'c', texto: '(A + V)(3L + R): mitad de cada color, y forma 3 a 1', correcta: true },
-          { id: 'copia', texto: '(3A + V)(3L + R), como en el cruce de Mendel', error: 'TAL-AGRUPA-COPIA',
-            siFuera: 'Bien que la forma siga 3 a 1. Pero (3A + V)(3L + R) da 9AL, y aquí las amarillas lisas son 3: el color va 1 a 1.' },
-          { id: 'uno', texto: '(A + V)(L + R): todo sale 1 a 1', error: 'TAL-AGRUPA-UNO',
-            siFuera: 'Bien el binomio A + V del color. Pero (A + V)(L + R) da AL + AR + VL + VR, las cuatro iguales, y aquí las lisas son el triple.' },
-          { id: 'nada', texto: 'No se factoriza: ningún término está en los cuatro', error: 'TAL-AGRUPA-NADA',
-            siFuera: 'Es cierto que nada es común a los cuatro términos. Para eso se agrupa de a dos: 3AL + AR es A(3L + R) y 3VL + VR es V(3L + R).' },
+          { id: 'c', texto: '8 tonos', correcta: true },
+          { id: 'uno', texto: '16 tonos, uno por tecla', error: 'TAL-AGRUPA-NADA',
+            siFuera: 'Es cierto que son 16 teclas distintas. Pero agrupando por filas salen dos factores, uno de filas y otro de columnas, y cada tecla junta un tono de cada factor.' },
+          { id: 'dos', texto: '32 tonos, dos por tecla', error: 'TAL-AGRUPA-DOS',
+            siFuera: 'Bien que cada tecla suene con dos tonos. Pero las teclas de una fila comparten su tono de fila, así que un mismo tono sirve a cuatro teclas.' },
+          { id: 'siete', texto: '7 tonos, como antes', error: 'TAL-AGRUPA-COPIA',
+            siFuera: 'Bien los 4 tonos de fila, que no cambian. Pero la cuarta columna trae su propio tono, y el factor de las columnas pasa de tres términos a cuatro.' },
         ],
-        porque: '3AL + AR es A(3L + R) y 3VL + VR es V(3L + R); sale (A + V)(3L + R): mitad amarillas y mitad verdes, y en cada color tres lisas por cada rugosa.',
+        porque: 'Agrupando por filas sale (f₁ + f₂ + f₃ + f₄)(c₁ + c₂ + c₃ + c₄): 4 tonos de fila más 4 de columna son 8, y 4 · 4 dan las 16 teclas.',
       },
-      fuente: 'G. Mendel, «Versuche über Pflanzen-Hybriden» (1866): 315, 101, 108 y 32 semillas en la segunda generación (Britannica).',
+      fuente: 'UIT-T, recomendación Q.23: cada tecla junta una frecuencia baja (697 a 941 Hz) con una alta (1209 a 1633 Hz).',
     };
   })();
 
@@ -248,33 +270,41 @@
     };
   })();
 
-  // Idea 4: los grupos sanguíneos salen de (x + y + r)(x + y + r); las tres aspas son las mezclas AB, AO y BO.
+  // Idea 4: el filtro de Butterworth de grado 4 se parte con el aspa doble especial en dos bloques de grado 2.
+  // Pase del 29 nov (revisión aparte, docs/teoria.md 4k, criterio 10): los grupos sanguíneos de Taquile se cambiaron
+  // porque la genética se repetía cuatro veces en el curso. Datos verificados en la web el 29 nov: los filtros de orden
+  // alto se programan como una cadena de secciones de segundo grado («biquads») porque, de golpe, son muy sensibles al
+  // redondeo de sus coeficientes y pueden volverse inestables (Wikipedia, «Digital biquad filter»; J. O. Smith III,
+  // CCRMA, «Series Second-Order Sections»). Polinomio normalizado de Butterworth de grado 4: (s² + 0,7654s + 1)
+  // (s² + 1,8478s + 1), con 0,7654 = 2 cos 67,5° y 1,8478 = 2 cos 22,5°; el producto de los dos es √2 (tablas de
+  // Butterworth). Que un ecualizador está hecho de filtros es conocido; el de cada celular no se verificó. La pregunta
+  // (s⁴ + 2s³ + 3s² + 2s + 1 = (s² + s + 1)²) es un caso de juguete. Sin el 9x² − 3x² = 6x² de la Predice.
   const MUNDO_DOBLE = (() => {
-    const O = 0.98, r = Math.sqrt(O), x = 1 - r, veces = 2 * r * x / (x * x);
-    const [qa, qb, qo] = [0.1, 0.1, 0.8], AA = qa * qa, AO = 2 * qo * qa, grupoA = AA + AO;
-    const pc = v => `${f(v * 100, 0)} %`;
+    const c1 = 2 * Math.cos(3 * Math.PI / 8), c2 = 2 * Math.cos(Math.PI / 8);
+    const k3 = c1 + c2, k2 = 2 + c1 * c2;
+    const d = v => f(v, 3);
     return {
-      hecho: 'En Taquile, casi todos son del grupo sanguíneo O',
+      hecho: 'Los ecualizadores se arman con bloques de grado 2',
       parrafos: [
-        `Tu grupo sanguíneo lo decide un solo gen con tres versiones, A, B y O: recibes una copia de tu madre y otra de tu padre, y el grupo O solo aparece si las dos copias son O. En la isla de Taquile, un estudio de 2015 tipificó a 173 personas, y el ${pc(O)} era del grupo O.`,
-        ['Si x, y y r son las partes de copias A, B y O, las parejas salen de multiplicar dos trinomios, y cada aspa da una mezcla:',
-          { linea: ['(', FS('x + y + r'), ')(', FO('x + y + r'), ') = x² + 2xy + y² + 2rx + 2ry + r²'] },
-          `Como el grupo O, r², vale ${f(O, 2)}, r es casi ${f(r, 2)}, y en el grupo A el aspa 2rx es unas ${f(Math.round(veces / 10) * 10, 0)} veces x²: casi todos llevan una copia O escondida.`],
+        'El ecualizador que sube los bajos de tu música está hecho de filtros, programas que dejan pasar unos sonidos y atenúan otros. Un filtro de grado alto calculado de golpe acumula errores de redondeo y puede descontrolarse, así que se programa como una cadena de bloques de grado 2.',
+        ['El filtro de Butterworth de grado 4, con la letra s en lugar de x, tiene sus extremos partidos en s² · s² y 1 · 1, que ya ponen 2s², y la columna del medio pone lo que falta:',
+          { linea: [`s⁴ + ${d(k3)}s³ + ${d(k2)}s² + ${d(k3)}s + 1`] },
+          { linea: [`${d(k2)}s² − 2s² = `, FO(`${d(c1 * c2)}s²`)] },
+          { linea: [FO(`${d(c1 * c2)}s²`), ` ≈ ${d(c1)}s · ${d(c2)}s`] },
+          { linea: [`= (s² + ${d(c1)}s + 1)(s² + ${d(c2)}s + 1)`] },
+          'Cada factor es un bloque, y el programa los aplica uno tras otro.'],
       ],
       pregunta: {
-        texto: `En otra población, las copias A son ${f(qa, 1)}, las B ${f(qb, 1)} y las O ${f(qo, 1)}. ¿Qué parte de la gente es del grupo A?`,
+        texto: 'Un filtro de juguete tiene el polinomio s⁴ + 2s³ + 3s² + 2s + 1, con los extremos partidos en s² · s² y 1 · 1. ¿Qué término en s² pone la columna del medio?',
         opciones: [
-          { id: 'c', texto: `El ${pc(grupoA)}`, correcta: true },
-          { id: 'cuad', texto: `El ${pc(AA)}`, error: 'TAL-DOBLE-SOLO-CUADRADO',
-            siFuera: `Bien que x², ${f(AA, 2)}, sea gente del grupo A, con dos copias A. Pero también es del grupo A quien tiene una copia A y una O: el aspa 2rx.` },
-          { id: 'aspa', texto: `El ${pc(AO)}`, error: 'TAL-DOBLE-SOLO-ASPA',
-            siFuera: `Bien el aspa 2rx, ${f(AO, 2)}, con una copia A y una O. Pero falta x², quien tiene las dos copias A, que también es del grupo A.` },
-          { id: 'copias', texto: `El ${pc(qa)}`, error: 'TAL-DOBLE-COPIAS',
-            siFuera: `Ese ${f(qa, 1)} es la parte de copias A, no de personas. Cada persona lleva dos copias, y es del grupo A con dos copias A o con una A y una O.` },
+          { id: 'c', texto: 's²', correcta: true },
+          { id: 'todo', texto: '3s²', error: 'TAL-DE-TODO', siFuera: 'Bien que la columna del medio aporte s². Pero los extremos ya ponen s² · 1 + 1 · s² = 2s², y la columna solo pone lo que falta.' },
+          { id: 'suma', texto: '5s²', error: 'TAL-DE-SUMA', siFuera: 'Bien los 2s² que ponen los extremos. Pero se restan del 3s², no se suman: la columna pone lo que falta para llegar a 3s².' },
+          { id: 'cruce', texto: '2s²', error: 'TAL-DE-CRUCE', siFuera: 'Bien s² · 1 + 1 · s² = 2s². Pero eso ya lo ponen los extremos; la columna del medio pone lo que falta.' },
         ],
-        porque: `El grupo A junta a quien tiene dos copias A, x² = ${f(AA, 2)}, y a quien tiene una A y una O, 2rx = 2 × ${f(qo, 1)} × ${f(qa, 1)} = ${f(AO, 2)}: en total ${f(grupoA, 2)}, el ${pc(grupoA)}.`,
+        porque: 'Los extremos ponen 2s²; falta 3s² − 2s² = s², que se parte en s · s, y sale (s² + s + 1)(s² + s + 1): las aspas dan 2s³ y 2s.',
       },
-      fuente: 'Y. Apaza, tesis (2015): 173 pobladores de Taquile, 98 % del grupo O; F. Bernstein (1924): un gen con tres versiones.',
+      fuente: 'Filtro de Butterworth de grado 4 en dos secciones de grado 2 (tablas de Butterworth; J. O. Smith III, CCRMA, «Biquad sections»).',
     };
   })();
 
