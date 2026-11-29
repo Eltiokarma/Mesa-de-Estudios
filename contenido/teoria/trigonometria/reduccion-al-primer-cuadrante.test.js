@@ -312,3 +312,11 @@ test('laboratorio: la invitación de la misma altura no se cumple con el mismo p
     assert.notDeepEqual(pa.puntos.slice(-1)[0], pb.puntos.slice(-1)[0], `con θ = 0° las parejas ${a} y ${b} dan el mismo P′`);
   }
 });
+
+test('«En el mundo» (28 nov; docs/teoria.md, 4k): las cinco ideas lo traen, después de la regla y con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    assert.equal(i.mundo.pregunta.opciones.filter(o => o.correcta).length, 1, `${i.id}: una sola correcta`);
+  }
+});

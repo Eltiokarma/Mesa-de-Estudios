@@ -76,6 +76,239 @@
   const nb = s => s.split(/\*\*(.+?)\*\*/).map((t, i) => (i % 2 ? neg(t) : t)).filter(t => t !== '');
   const letra = (alts, alt) => { const k = alts.indexOf(alt); if (k < 0) throw new Error(`«${alt}» no es alternativa`); return neg('ABCDE'[k]); };
 
+  // «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k; pase del 29 nov): un hecho real por idea, que su regla explica.
+  // No repiten la apertura (la laptop a 50° y 130°) ni los objetos de los ejemplos, las Predice y las misiones (veleta,
+  // rueda de la fortuna, reloj, rueda de bicicleta, ventilador), ni los hechos ya usados en trigonometría. Las cuentas las
+  // hace el código; los datos medidos llevan su fuente.
+  //   1. Venus, «de cabeza»: su inclinación de 177° deja un ángulo agudo de 3° con la órbita, y casi no hay estaciones.
+  //   2. Audífonos con cancelación de ruido: la otra onda va media vuelta después, sen(θ + 180°) = −sen θ.
+  //   3. Los ciclones: el desvío del viento va con sen θ de la latitud; en −θ cambia de signo y el giro se invierte.
+  //   4. El sensor del volante: el eje apunta igual a 60° y a 420°; Bosch cuenta las vueltas con dos engranajes.
+  //   5. Girar una foto 90°: la cofunción cambia x por y con un signo, y cada píxel cae sobre otro.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const sen = g => Math.sin(rad(g)), cos = g => Math.cos(rad(g));
+    const svg = (vb, cuerpo) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit">${cuerpo}</svg>`;
+    // Un punto a r del centro, en el ángulo g (antihorario desde la derecha; en pantalla, la y crece hacia abajo).
+    const pto = (cx, cy, r, g) => [r1(cx + r * cos(g)), r1(cy - r * sen(g))];
+    const arco = (cx, cy, r, a0, a1, c) => {
+      const [x0, y0] = pto(cx, cy, r, a0), [x1, y1] = pto(cx, cy, r, a1);
+      return `<path d="M${x0} ${y0}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 0 : 1} ${x1} ${y1}" fill="none" style="stroke:var(--c-${c})" stroke-width="3"/>`;
+    };
+    const txt = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 17}" font-weight="700" style="fill:${o.c ? `var(--c-${o.c})` : o.m ? 'var(--muted)' : 'currentColor'};stroke:var(--card)" stroke-width="4" paint-order="stroke">${t}</text>`;
+
+    // 1. Venus y la Tierra, de lado: la línea del plano de la órbita es el eje x y la del ecuador, el lado final.
+    const INC = { tierra: 23, venus: 177, urano: 98 };
+    const aVenus = 180 - INC.venus, aUrano = 180 - INC.urano;
+    const planeta = (x0, nombre, g, conAlfa) => {
+      const cx = x0 + 130, cy = 160, R = 56, L = 96, [ax, ay] = pto(cx, cy, L, g), [bx, by] = pto(cx, cy, L, g + 180);
+      return `${txt(cx, 34, nombre, { fs: 20 })}
+        <line x1="${x0 + 14}" y1="${cy}" x2="${x0 + 246}" y2="${cy}" style="stroke:var(--muted)" stroke-width="3" stroke-dasharray="8 7"/>
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="${bx}" y1="${by}" x2="${ax}" y2="${ay}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        ${arco(cx, cy, 30, 0, g, 'h')}
+        ${txt(g < 90 ? cx + 64 : cx, g < 90 ? cy - 6 : cy - R - 10, `θ = ${g}°`, { c: 'h', a: g < 90 ? 'start' : 'middle' })}
+        ${conAlfa ? `${arco(cx, cy, 80, g, 180, 'f')}${txt(cx - 84, cy + 30, `α = ${180 - g}°`, { c: 'f' })}` : ''}
+        ${txt(x0 + 246, cy + 30, 'órbita', { m: true, a: 'end', fs: 15 })}
+        ${txt(cx, cy + 116, conAlfa ? 'casi pegado a la órbita' : 'inclinado: hay estaciones', { m: true, fs: 15 })}`;
+    };
+    const figPlanetas = svg('0 0 520 300', `<line x1="260" y1="12" x2="260" y2="290" style="stroke:var(--line)" stroke-width="2"/>
+      ${planeta(0, 'La Tierra', INC.tierra, false)}${planeta(260, 'Venus', INC.venus, true)}`);
+    const referencia = {
+      hecho: 'Venus está casi de cabeza y no tiene estaciones',
+      parrafos: [
+        `Las estaciones existen porque el ecuador de un planeta está inclinado respecto del plano de su órbita, y en la Tierra esa inclinación mide unos ${INC.tierra}°. Venus gira al revés que la Tierra, y como la inclinación se mide en el sentido del giro, los astrónomos le dan unos ${INC.venus}°: el planeta está casi de cabeza.`,
+        ['Para el clima cuenta el ángulo agudo entre la línea del ecuador y la de la órbita, que es el ángulo de referencia ', al, ' de esa inclinación:',
+          { linea: [al, ' = 180° − ', dH(`${INC.venus}°`), ' = ', dF(`${aVenus}°`)] },
+          'Con un ecuador casi pegado a su órbita, el Sol del mediodía queda casi siempre sobre el ecuador de Venus, y el planeta casi no tiene estaciones.'],
+      ],
+      figura: { svg: figPlanetas, alt: `La Tierra y Venus vistos de lado, con la línea punteada del plano de la órbita. El ecuador de la Tierra forma ${INC.tierra}° con la órbita; el de Venus forma ${INC.venus}°, y su ángulo agudo con la órbita, α, mide apenas ${aVenus}°.` },
+      pregunta: {
+        texto: `Urano también tiene una inclinación mayor que 90°: unos ${INC.urano}°. ¿Cuánto mide el ángulo agudo entre su ecuador y su órbita?`,
+        opciones: [
+          { id: 'c', texto: `${aUrano}°`, correcta: true },
+          { id: 'eje-y', texto: `${INC.urano - 90}°`, error: 'TRRD-EJE-Y',
+            siFuera: `Ver que ${INC.urano}° pasa de 90° por poco está bien, pero esos ${INC.urano - 90}° separan el ecuador de la perpendicular a la órbita, que hace de eje y. El ángulo de referencia se mide hasta la órbita, el eje x.` },
+          { id: 'theta', texto: `${INC.urano}°`, error: 'TRRD-THETA',
+            siFuera: `Es cierto que ${INC.urano}° es la inclinación de Urano, pero no es un ángulo agudo. El ángulo agudo entre las dos líneas sale de restar la inclinación de 180°.` },
+          { id: 'formula', texto: `${360 - INC.urano}°`, error: 'TRRD-FORMULA',
+            siFuera: `Restar de 360° sirve cuando el ángulo termina en el cuadrante IV. Una inclinación de ${INC.urano}° termina en el II, donde el ángulo agudo se halla restándola de 180°.` },
+        ],
+        porque: `Como ${INC.urano}° termina en el cuadrante II, su ángulo agudo es 180° − ${INC.urano}° = ${aUrano}°. Con un ecuador tan parado, el Sol llega casi sobre los polos, y cada polo pasa unos 42 años de día y 42 de noche.`,
+      },
+      fuente: 'NASA: el eje de Venus, a unos 3°, no da estaciones notables; Urano se inclina 98° y cada polo pasa 42 años de luz y 42 de noche.',
+    };
+
+    // 2. Cancelación de ruido: la otra onda va media vuelta (180°) después que el ruido.
+    const S25 = sen(25), C25 = cos(25), S10 = sen(10);
+    const figOndas = (() => {
+      const x0 = 40, x1 = 500, cy = 112, A = 58, k = (x1 - x0) / 720;
+      const curva = d => Array.from({ length: 145 }, (_, i) => { const g = i * 5; return `${i ? 'L' : 'M'}${r1(x0 + g * k)} ${r1(cy - A * sen(g + d))}`; }).join('');
+      return svg('0 0 540 230', `
+        <line x1="${x0}" y1="${cy}" x2="${x1 + 8}" y2="${cy}" stroke="currentColor" stroke-width="2"/>
+        <path d="${curva(0)}" fill="none" style="stroke:var(--c-o)" stroke-width="4"/>
+        <path d="${curva(180)}" fill="none" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="9 7"/>
+        ${txt(r1(x0 + 90 * k), cy - A - 12, 'ruido', { c: 'o' })}
+        ${txt(r1(x0 + 270 * k), cy - A - 12, 'la otra onda', { c: 'o' })}
+        <line x1="${r1(x0 + 90 * k)}" y1="${cy + A + 26}" x2="${r1(x0 + 270 * k)}" y2="${cy + A + 26}" stroke="currentColor" stroke-width="2"/>
+        ${txt(r1(x0 + 180 * k), cy + A + 50, 'media vuelta: 180°', { fs: 15 })}
+        ${txt(x1, cy + A + 50, 'suma de las dos: 0', { m: true, a: 'end', fs: 15 })}`);
+    })();
+    const ruido = {
+      hecho: 'Audífonos que apagan el ruido con otro ruido',
+      parrafos: [
+        'Un zumbido parejo, como el del motor de un bus, es aire que se aprieta y se afloja muchas veces por segundo, y su empuje sube y baja como el seno de un ángulo que da vueltas. Los audífonos con cancelación de ruido lo escuchan con un micrófono y tocan otra onda igual, pero media vuelta atrasada.',
+        ['Media vuelta son 180°, así que, si el ruido va en un ángulo del cuadrante I, la otra onda va en uno del III, donde el seno es negativo:',
+          { linea: [`sen 190° = −sen 10° ≈ ${f(-S10)}`] },
+          'En cada instante las dos ondas empujan igual de fuerte en sentidos contrarios y se anulan; por eso el zumbido grave del motor casi desaparece.'],
+      ],
+      figura: { svg: figOndas, alt: 'Dos ondas con la forma del seno: el ruido, con línea llena, y la otra onda, punteada, corrida media vuelta. Donde una sube, la otra baja lo mismo, y su suma es cero.' },
+      pregunta: {
+        texto: `Cuando el ruido va en 155° de su ciclo, la otra onda va en 335°. Si sen 25° ≈ ${f(S25)}, ¿cuánto vale sen 335°?`,
+        opciones: [
+          { id: 'c', texto: `≈ ${f(-S25)}`, correcta: true },
+          { id: 'signo', texto: `≈ ${f(S25)}`, error: 'TRRD-SIGNO',
+            siFuera: 'Usar sen 25° está bien, porque 25° es el ángulo de referencia de 335°. Pero 335° termina en el cuadrante IV, debajo del eje x, donde el seno es negativo.' },
+          { id: 'cofuncion', texto: `≈ ${f(-C25)}`, error: 'TRRD-COFUNCION',
+            siFuera: `El signo menos está bien, porque en el IV el seno es negativo. Pero ${f(C25)} es cos 25°: con 360° − 25° la razón no cambia a su cofunción y sigue siendo el seno.` },
+          { id: 'cero', texto: '0, porque las dos ondas se anulan', error: 'TRRD-SUMA',
+            siFuera: 'Es cierto que las dos ondas se anulan, pero lo que da cero es su suma. Cada onda sola sigue empujando, y la de 335° empuja hacia el lado negativo.' },
+        ],
+        porque: `335° termina en el cuadrante IV y su ángulo de referencia es 360° − 335° = 25°. El seno conserva el tamaño de sen 25° y toma el signo del IV: ≈ ${f(-S25)}, lo contrario del ruido.`,
+      },
+      fuente: 'Cancelación activa: onda de igual amplitud y fase invertida, mejor con sonidos graves (Wikipedia, «Active noise control»; Sonos).',
+    };
+
+    // 3. Los ciclones giran al revés en cada hemisferio: el desvío del viento va con el seno de la latitud, y sen(−θ) = −sen θ.
+    // (Antes iba la confusión de adelante y atrás al oír, que ya usa geometria.congruencia: se cambió el 29 nov.)
+    const LAT = 15, LIMA = 12, SL = sen(LAT), SLIMA = sen(LIMA), CLIMA = cos(LIMA);
+    const figTierra = (() => {
+      const cx = 200, cy = 160, R = 110, g = 35, [px, py] = pto(cx, cy, R, g), [qx, qy] = pto(cx, cy, R, -g);
+      // Una flecha que da casi una vuelta alrededor de (x, y); horario = true en el sentido de las agujas del reloj.
+      const remolino = (x, y, horario) => {
+        const r = 17, a0 = horario ? 120 : 60, a1 = horario ? 120 - 290 : 60 + 290;
+        const [x0, y0] = pto(x, y, r, a0), [x1, y1] = pto(x, y, r, a1), t = a1 + (horario ? -90 : 90);
+        const [hx, hy] = pto(x1, y1, 9, t + (horario ? -150 : 150)), [kx, ky] = pto(x1, y1, 9, t + (horario ? 150 : -150));
+        return `<path d="M${x0} ${y0}A${r} ${r} 0 1 ${horario ? 1 : 0} ${x1} ${y1}" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M${hx} ${hy}L${x1} ${y1}L${kx} ${ky}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`;
+      };
+      return svg('0 0 420 320', `
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="${cx - R - 30}" y1="${cy}" x2="${cx + R + 30}" y2="${cy}" stroke="currentColor" stroke-width="2" stroke-dasharray="8 7"/>
+        <line x1="${cx}" y1="${cy - R - 24}" x2="${cx}" y2="${cy + R + 24}" style="stroke:var(--muted)" stroke-width="2"/>
+        ${txt(cx, cy - R - 32, 'polo norte', { m: true, fs: 15 })}${txt(cx - R - 26, cy - 10, 'ecuador', { m: true, a: 'start', fs: 15 })}
+        <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy}" x2="${qx}" y2="${qy}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${px}" y1="${py}" x2="${px}" y2="${cy}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${qx}" y1="${qy}" x2="${qx}" y2="${cy}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="${px}" cy="${py}" r="5" fill="currentColor"/><circle cx="${qx}" cy="${qy}" r="5" fill="currentColor"/>
+        ${arco(cx, cy, 46, 0, g, 'h')}${arco(cx, cy, 46, 0, -g, 'h')}
+        ${txt(cx + 58, cy - 12, 'θ', { c: 'h' })}${txt(cx + 58, cy + 28, '−θ', { c: 'h' })}
+        ${remolino(px + 44, py - 20, false)}${remolino(qx + 44, qy + 20, true)}
+        ${txt(px + 44, py - 48, 'antihorario', { fs: 15 })}${txt(qx + 44, qy + 58, 'horario', { fs: 15 })}`);
+    })();
+    const ciclones = {
+      hecho: 'Los ciclones giran al revés en cada hemisferio',
+      parrafos: [
+        ['Mientras la Tierra gira, el viento que corre sobre ella se desvía, y por eso el aire que entra a una tormenta grande termina girando a su alrededor. Ese desvío, llamado efecto de Coriolis, es proporcional al seno de la latitud ', th, ', que se cuenta positiva al norte del ecuador y negativa al sur.'],
+        [`Una ciudad a ${LAT}° sur y otra a ${LAT}° norte son reflejos en el ecuador, que hace de eje x:`,
+          { linea: [`sen(−${LAT}°) = −sen ${LAT}° ≈ ${f(-SL)}`] },
+          'Por eso los huracanes del norte giran en sentido antihorario, vistos desde arriba, y los del sur, en sentido horario; y como en el ecuador el seno vale cero, a menos de unos 5° de él casi no se forman.'],
+      ],
+      figura: { svg: figTierra, alt: 'La Tierra vista de lado, con el ecuador punteado como eje x. Un punto a la latitud θ, al norte, y su reflejo a −θ, al sur, quedan igual de lejos del ecuador; la tormenta del norte gira en sentido antihorario y la del sur, en sentido horario.' },
+      pregunta: {
+        texto: `Lima está a unos ${LIMA}° de latitud sur. Si sen ${LIMA}° ≈ ${f(SLIMA)}, ¿cuánto vale el seno de la latitud de Lima?`,
+        opciones: [
+          { id: 'c', texto: `≈ ${f(-SLIMA)}`, correcta: true },
+          { id: 'signo', texto: `≈ ${f(SLIMA)}`, error: 'TRNEG-TODO-POS',
+            siFuera: `El tamaño de sen ${LIMA}° está bien, pero la latitud de Lima, al sur, es −${LIMA}°. El seno del ángulo opuesto cambia de signo, como cambia la y al reflejar en el eje x.` },
+          { id: 'coseno', texto: `≈ ${f(CLIMA)}`, error: 'TRRD-PAR-IMPAR',
+            siFuera: `Ese es cos ${LIMA}°, y es cierto que el coseno no cambia al pasar a −${LIMA}°. Pero aquí se pide el seno, que sí cambia de signo.` },
+          { id: 'cero', texto: '0, porque Lima está cerca del ecuador', error: 'TRRD-CERCA-CERO',
+            siFuera: `Es cierto que Lima está más cerca del ecuador que de un polo, pero el seno vale cero solo en el ecuador mismo. A ${LIMA}° todavía hay desvío.` },
+        ],
+        porque: `La latitud de Lima es −${LIMA}°, y como sen(−θ) = −sen θ, su seno vale ≈ ${f(-SLIMA)}: el mismo tamaño que a ${LIMA}° norte, con el signo del sur, que hace girar los ciclones en sentido horario.`,
+      },
+      fuente: 'Giro de los ciclones en cada hemisferio y efecto de Coriolis nulo en el ecuador (NOAA); el efecto va con el seno de la latitud.',
+    };
+
+    // 4. El sensor del volante: 420° y 60° dejan el eje igual (sus razones son las mismas).
+    const GV = 520, nV = Math.floor(GV / 360), restoV = GV - 360 * nV;
+    const volante = {
+      hecho: 'El sensor del volante tiene que contar las vueltas',
+      parrafos: [
+        'En muchos autos, el volante da más de una vuelta hacia cada lado, y el control de estabilidad necesita saber cuánto lo giraste para frenar una llanta si el auto empieza a patinar. Para medirlo, un sensor magnético mira un imán que gira con el eje y marca, como una brújula, hacia dónde apunta.',
+        ['Pero el imán vuelve a apuntar igual tras cada vuelta entera, porque quitarle vueltas a un giro no cambia sus razones:',
+          { linea: ['sen 420° = sen(420° − 360°) = sen 60°'] },
+          'Mirando solo el eje, girar 60° o 420° se ve idéntico, y por eso el sensor de Bosch usa dos engranajes de distinta relación: su combinación da el giro completo, hasta 780° hacia cada lado.'],
+      ],
+      pregunta: {
+        texto: `Con el volante girado ${GV}°, ¿qué ángulo entre 0° y 360° marcaría un sensor que solo mira el eje?`,
+        opciones: [
+          { id: 'c', texto: `${restoV}°`, correcta: true },
+          { id: 'agudo', texto: `${180 - restoV}°`, error: 'TRRD-REF-POSICION',
+            siFuera: `Es cierto que ${180 - restoV}° es el ángulo de referencia de ${restoV}° y da el tamaño de sus razones. Pero el sensor marca hacia dónde apunta el eje, y ${180 - restoV}° y ${restoV}° apuntan a lados distintos.` },
+          { id: 'falta', texto: `${720 - GV}°`, error: 'TRRD-FALTA-VUELTA',
+            siFuera: `Pensar en dos vueltas está bien encaminado, pero 720° − ${GV}° = ${720 - GV}° es lo que falta para la segunda vuelta. Lo que marca el eje es lo que sobra después de la primera.` },
+          { id: 'todo', texto: `${GV}°`, error: 'TRRD-SIN-VUELTAS',
+            siFuera: 'Así lo miden los dos engranajes, que cuentan las vueltas. Un sensor que solo mira el eje no distingue una vuelta entera, y le quita 360° al giro.' },
+        ],
+        porque: `En ${GV}° cabe una vuelta entera, n = ${nV}, y sobran ${GV}° − 360° = ${restoV}°. Ese ángulo tiene las mismas razones que ${GV}°, y el eje apunta igual en los dos casos.`,
+      },
+      fuente: 'Sensor de volante de Bosch: dos engranajes de distinta relación y rango de ±780° (Bosch Mobility; hoja de datos LWS).',
+    };
+
+    // 5. Girar una foto 90°: (x, y) pasa a (−y, x); con 10°, las coordenadas salen con decimales.
+    const PX = [3, 5], C10 = cos(10);
+    const figPixeles = (() => {
+      const c = 26, cx = 210, cy = 150, P = [4, 1], Q = [-P[1], P[0]], aP = Math.atan2(P[1], P[0]) * 180 / Math.PI;
+      const sx = x => cx + x * c, sy = y => cy - y * c;
+      const celdas = [];
+      for (let i = -5; i <= 5; i++) celdas.push(`<line x1="${sx(i) - c / 2}" y1="${sy(5.5)}" x2="${sx(i) - c / 2}" y2="${sy(-5.5)}" style="stroke:var(--line)" stroke-width="1"/>`, `<line x1="${sx(-5.5)}" y1="${sy(i) - c / 2}" x2="${sx(5.5)}" y2="${sy(i) - c / 2}" style="stroke:var(--line)" stroke-width="1"/>`);
+      const pix = ([x, y]) => `<rect x="${sx(x) - c / 2 + 2}" y="${sy(y) - c / 2 + 2}" width="${c - 4}" height="${c - 4}" rx="3" fill="currentColor"/>`;
+      return svg('0 0 420 300', `${celdas.join('')}
+        <line x1="${sx(-5.5)}" y1="${cy}" x2="${sx(5.5)}" y2="${cy}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${cx}" y1="${sy(5.5)}" x2="${cx}" y2="${sy(-5.5)}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy}" x2="${sx(P[0])}" y2="${cy}" style="stroke:var(--c-i)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${sx(P[0])}" y1="${cy}" x2="${sx(P[0])}" y2="${sy(P[1])}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${cy}" x2="${sx(Q[0])}" y2="${cy}" style="stroke:var(--c-i)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${sx(Q[0])}" y1="${cy}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${cy}" x2="${sx(P[0])}" y2="${sy(P[1])}" stroke="currentColor" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy}" x2="${sx(Q[0])}" y2="${sy(Q[1])}" stroke="currentColor" stroke-width="2"/>
+        ${pix(P)}${pix(Q)}
+        ${arco(cx, cy, 70, 0, aP, 'h')}${arco(cx, cy, 44, aP, aP + 90, 'h')}
+        ${txt(cx + 84, cy - 4, 'φ', { c: 'h', a: 'start', fs: 16 })}
+        ${txt(sx(P[0]) + 18, sy(P[1]) - 14, `P (${P[0]}, ${P[1]})`, { a: 'start', fs: 16 })}
+        ${txt(sx(Q[0]) - 18, sy(Q[1]) - 4, `P′ (${f(Q[0])}, ${Q[1]})`, { a: 'end', fs: 16 })}
+        ${txt(cx + 40, cy - 50, '90°', { c: 'h', fs: 16 })}`);
+    })();
+    const foto = {
+      hecho: 'Girar una foto 90° no le quita nitidez; 10°, sí',
+      parrafos: [
+        ['Una foto es una cuadrícula de píxeles, y para girarla el programa calcula dónde cae cada uno. Si un píxel está a una distancia r del centro y forma un ángulo ', fi, ' con el eje x, al girar la foto 90° pasa a formar 90° + ', fi, ', y la cofunción da su x y su y nuevas, x′ e y′:',
+          { linea: [X, '′ = r · cos(90° + ', fi, ') = −r · sen ', fi, ' = −', Y] },
+          { linea: [Y, '′ = r · sen(90° + ', fi, ') = r · cos ', fi, ' = ', X] }],
+        `Las coordenadas nuevas son las viejas cambiadas de lugar, una con signo menos, así que cada píxel cae justo sobre otro píxel y la foto no pierde nada. Con 10°, en cambio, cos 10° ≈ ${f(C10)} da coordenadas con decimales: el píxel cae entre cuatro, y el programa tiene que mezclar sus colores.`,
+      ],
+      figura: { svg: figPixeles, alt: 'Una cuadrícula de píxeles con su centro. El píxel P, en (4, 1), gira 90° y cae justo sobre el píxel P′, en (−1, 4): la x y la y se cambian de lugar.' },
+      pregunta: {
+        texto: `Un píxel está en x = ${PX[0]} e y = ${PX[1]}, contados desde el centro. Si giras la foto 270° en sentido antihorario, ¿dónde queda?`,
+        opciones: [
+          { id: 'c', texto: `En (${PX[1]}, ${f(-PX[0])})`, correcta: true },
+          { id: 'noventa', texto: `En (${f(-PX[1])}, ${PX[0]})`, error: 'TRRD-GIRO-90',
+            siFuera: `Cambiar la x por la y está bien, porque con 270° la razón cambia a su cofunción. Pero (${f(-PX[1])}, ${PX[0]}) es el giro de 90°; con 270° + φ el píxel cae en el IV, con la y negativa.` },
+          { id: 'reflejo', texto: `En (${PX[0]}, ${f(-PX[1])})`, error: 'TRRD-REFLEJO',
+            siFuera: 'Es cierto que la y nueva es negativa, pero cambiar solo ese signo es reflejar la foto en el eje x. Un giro de 270° además cambia la x por la y.' },
+          { id: 'mediavuelta', texto: `En (${f(-PX[0])}, ${f(-PX[1])})`, error: 'TRRD-GIRO-180',
+            siFuera: 'Cambiar los dos signos es girar 180°: con 180° + φ la razón se queda y las coordenadas no se cambian de lugar. Con 270° sí se cambian.' },
+        ],
+        porque: `Con 270° + φ, el seno pasa a coseno y el coseno a seno, con los signos del cuadrante IV: la x nueva es la y vieja, ${PX[1]}, y la y nueva es la x vieja con signo menos, ${f(-PX[0])}.`,
+      },
+      fuente: 'Los giros de 90°, 180° y 270° no necesitan interpolar (documentación de Leptonica; jpegtran los hace sin pérdida); los demás ángulos, sí.',
+    };
+    return { referencia, ruido, ciclones, volante, foto };
+  })();
+
   // ---------- Cuadrante, ángulo de referencia y signos ----------
   const ROM = ['un eje', 'I', 'II', 'III', 'IV'];
   const cuad = g => { const m = mod360(g); return m % 90 === 0 ? 0 : Math.ceil(m / 90); };
@@ -490,6 +723,7 @@
       voz: 'α siempre llega al eje x: al este o al oeste, nunca al norte ni al sur.',
       dibujo: { pieza: PZ, datos: Object.assign(figRed(320, { alfa: true, rotTheta: '', rotAlfa: 'α', rotulos: [{ x: -2.1, y: -0.9, texto: 'θ', color: 'h' }] }), { alt: 'Ángulo θ en el cuadrante IV y su ángulo de referencia α, entre el lado final y el eje x positivo' }), estado: {} },
     },
+    mundo: MUNDO.referencia,
     resuelve: {
       generar(sem) {
         const g = RES1[((sem % RES1.length) + RES1.length) % RES1.length], q = cuad(g), a = refDe(g);
@@ -854,6 +1088,7 @@
       voz: 'El tamaño sale del agudo; el signo, del cuadrante del ángulo original.',
       dibujo: { pieza: PZ, datos: Object.assign(rueda(150, { alfa: true, gemela: true, tramos: true, rotTheta: '150°', rotAlfa: '30°' }), { alt: 'Rueda de la fortuna: la cabina a 150 grados y su gemela a 30 grados están a la misma altura' }), estado: {} },
     },
+    mundo: MUNDO.ruido,
     resuelve: {
       generar(sem) {
         const [fn, g] = RES2[((sem % RES2.length) + RES2.length) % RES2.length], q = cuad(g), a = refDe(g), s = signo(fn, q), ok = valorDe(fn, g);
@@ -1176,6 +1411,7 @@
       voz: 'Lo que usa la y cambia de signo; lo que usa solo x y r, no.',
       dibujo: { pieza: PZ, datos: figOp(50, { objeto: null, alt: 'Ángulos θ y −θ: sus puntos P y P′ comparten la x y tienen y opuestas' }), estado: {} },
     },
+    mundo: MUNDO.ciclones,
     resuelve: {
       generar(sem) {
         const [fn, g] = RES3[((sem % RES3.length) + RES3.length) % RES3.length], p = PAR[fn], q = cuad(g), a = refDe(g);
@@ -1482,6 +1718,7 @@
       voz: 'Primero las vueltas, después el agudo, al final el signo.',
       dibujo: { pieza: PZ, datos: Object.assign(bici(1110, { alfa: true, rotTheta: '1110°', rotAlfa: 'α' }), { alt: 'Rueda de bicicleta: 1110 grados son tres vueltas y 30 grados más' }), estado: {} },
     },
+    mundo: MUNDO.volante,
     resuelve: {
       generar(sem) {
         const [fn, g] = RES4[((sem % RES4.length) + RES4.length) % RES4.length], n = vueltasDe(g), m = g - 360 * n, q = cuad(m), a = refDe(m), ok = valorDe(fn, m);
@@ -1807,6 +2044,7 @@
       voz: 'Un cuarto de vuelta cambia x por y; media vuelta, no.',
       dibujo: { pieza: PZ, datos: figVent(30, { objeto: null, alt: 'Dos puntos a 30 y a 120 grados: la x de uno es, con signo menos, la y del otro' }), estado: {} },
     },
+    mundo: MUNDO.foto,
     resuelve: {
       generar(sem) {
         const [fn, K, s] = RES5[((sem % RES5.length) + RES5.length) % RES5.length], nueva = cofDe(fn, K), sg = sgCof(fn, K, s), q = cuad(K + s * 30), ok = `${sg < 0 ? '−' : ''}${nueva} φ`;
