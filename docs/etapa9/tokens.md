@@ -162,3 +162,4 @@ contra los límites semanales de los planes.
 | geometria.segmentos-y-angulos | «En el mundo» (6 ideas) | 308 064 | 26 min | 79 herramientas |
 | algebra (revisor B: division, polinomios, ecuaciones) | revisión de «En el mundo» | 266 231 | 19 min | 60 herramientas |
 | algebra (revisor A: productos-notables, factorizacion, binomio, exponentes) | revisión de «En el mundo» | 313 595 | 22 min | 95 herramientas |
+| geometria.circunferencia | «En el mundo» (6 ideas) | 308 345 | 25 min | 77 herramientas |
