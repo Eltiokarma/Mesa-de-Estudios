@@ -1388,7 +1388,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 47
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1451,7 +1451,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 40
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -1501,7 +1501,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 39
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1604,7 +1604,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 48
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1655,7 +1655,7 @@
        "forma-polaridad": "Polaridad de la molécula",
        "fuerzas-intermoleculares": "Fuerzas entre moléculas"
       },
-      "terminos": 41
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -1771,7 +1771,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 47
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -1827,7 +1827,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 48
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
