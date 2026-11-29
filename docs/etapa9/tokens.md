@@ -133,3 +133,4 @@ contra los límites semanales de los planes.
 | fisica.magnitudes-y-vectores | «En el mundo» (3 ideas) | 244 071 | 15 min 13 s | 65 herramientas |
 | fisica.mruv-y-caida-libre | «En el mundo» (6 ideas) | 234 145 | 17 min 26 s | 81 herramientas |
 | fisica.vectores | «En el mundo» (4 ideas) | 272 420 | 21 min 23 s | 89 herramientas |
+| fisica.movimiento-rectilineo | «En el mundo» (5 ideas) | 264 543 | 21 min 57 s | 74 herramientas |
