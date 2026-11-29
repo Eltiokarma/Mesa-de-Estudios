@@ -254,29 +254,36 @@
       condicion: 'el total dividido entre los grupos da un número entero y, además, los grupos se pueden armar con los números que hay.',
       voz: 'El total manda: se reparte parejo.',
     },
-    // En el mundo (docs/teoria.md, 4k; pase del 29 nov): el empate posible del Colegio Electoral de EE. UU. (538 ÷ 2 =
-    // 269) y el imposible con 531 electores (1912 a 1956, National Archives). No usa pares que no se arman (Predice):
-    // la pregunta es del total impar, que no da mitad entera.
+    // En el mundo (docs/teoria.md, 4k). Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): el empate
+    // del Colegio Electoral de EE. UU. se cambió por la herencia sin testamento, porque las elecciones ya estaban en la
+    // segunda vuelta peruana (verdades-y-mentiras, idea 2; criterio 10). Datos verificados en la web el 29 nov: Código
+    // Civil, art. 818 (todos los hijos tienen iguales derechos sucesorios), art. 831 (lo que el causante dio en vida a sus
+    // herederos forzosos se considera anticipo de herencia) y art. 833 (colación: el anticipo vuelve a la masa en especie o
+    // en valor), según los resúmenes de LP Derecho y conceptosjuridicos.com; no se abrió el texto oficial. El cálculo
+    // (anticipo sumado a la masa, la cuota menos el anticipo) es la colación por valor. Usa las dos ecuaciones de la regla:
+    // S = T ÷ hijos y x = S − lo que ya tiene. Sin pares ni mitades impares (Predice).
     mundo: {
-      hecho: 'Una elección de Estados Unidos puede terminar empatada',
+      hecho: 'Una herencia se reparte parejo, contando lo ya recibido',
       parrafos: [
-        'Al presidente de los Estados Unidos lo eligen 538 electores, que se reparten entre los estados según su población, más tres de la capital, y en casi todos los estados el candidato que gana se lleva todos los electores de ese estado. Para ganar hacen falta 270, uno más que la mitad.',
-        ['Con dos candidatos, un empate pide que cada uno junte la mitad del total de electores:',
-          { linea: [O('538'), ' ÷ 2 = ', F('269')] },
-          'Como la cuenta sale entera y los estados se pueden agrupar de muchas maneras hasta sumar 269, el empate es posible, y la Constitución dice qué hacer si nadie llega a 270: elige la Cámara de Representantes.'],
+        'Cuando una persona muere sin testamento y sus herederos son solo sus hijos, el Código Civil del Perú reparte la herencia entre ellos en partes iguales. Si en vida esa persona le regaló a uno de sus hijos una casa o un terreno, la ley cuenta ese regalo como un anticipo de la herencia.',
+        ['Por eso el valor del anticipo se suma a lo que dejó, y cada hijo recibe su parte menos lo que ya tiene:',
+          { linea: [S, ' = ', T, ' ÷ hijos', SEP, x, ' = ', S, ' − anticipo'] },
+          'Con cuatro hijos, S/\u00a0350 000 en la herencia y un anticipo de S/\u00a050 000 para Ana, el total es S/\u00a0', O('400 000'), ', cada parte es de S/\u00a0', F('100 000'), ' y Ana recibe S/\u00a0', { v: 'c-h', t: '50 000' }, '.'],
       ],
       pregunta: {
-        texto: 'Entre las elecciones de 1912 y 1956 hubo 531 electores. ¿Podía haber entonces un empate entre dos candidatos?',
+        texto: 'Un padre deja S/\u00a0120 000 a sus dos hijos, y en vida le dio S/\u00a040 000 a uno de ellos. ¿Cuánto recibe ese hijo de la herencia?',
         opciones: [
-          { id: 'no', texto: 'No: 531 no se parte en dos mitades enteras', correcta: true },
-          { id: 'estados', texto: 'Sí: los estados se podían agrupar de muchas maneras', error: 'RMP181',
-            siFuera: 'Es cierto que los estados se agrupan de muchas maneras, pero cada grupo tendría que sumar 531 ÷ 2 = 265,5, y con electores enteros esa suma no se arma.' },
-          { id: 'mitad', texto: 'Sí: 265 electores para cada candidato', error: 'RMP184',
-            siFuera: 'Partir el total a la mitad es la idea, pero 265 + 265 = 530: queda un elector más, y ese elector rompe el empate.' },
+          { id: 'c', texto: 'S/\u00a040 000', correcta: true },
+          { id: 'sin-anticipo', texto: 'S/\u00a060 000', error: 'RMP-HER-SIN',
+            siFuera: 'Partir lo que dejó entre los dos hijos es la idea, pero el anticipo también es parte de la herencia: el total es 120 000 + 40 000 = 160 000.' },
+          { id: 'resta-corta', texto: 'S/\u00a020 000', error: 'RMP-HER-RESTA',
+            siFuera: 'Es cierto que a ese hijo se le descuenta lo que ya recibió, pero su parte sale del total con el anticipo incluido: 160 000 ÷ 2 = 80 000.' },
+          { id: 'parte', texto: 'S/\u00a080 000', error: 'RMP-HER-PARTE',
+            siFuera: 'Es cierto que cada parte es de S/\u00a080 000, pero ese hijo ya tiene S/\u00a040 000 del anticipo, y solo recibe lo que le falta para completarla.' },
         ],
-        porque: 'Un empate pide que cada candidato tenga la mitad del total. La mitad de 531 es 265,5, y como cada elector es una persona, ningún reparto en dos grupos iguales se arma.',
+        porque: 'Con el anticipo, el total es 160 000 y cada parte, 80 000. Ese hijo ya tiene 40 000, así que recibe 80 000 − 40 000 = 40 000, y su hermano, los otros 80 000.',
       },
-      fuente: 'National Archives (EE. UU.), resultados del Colegio Electoral de 1912 a 1956 y de hoy; 270toWin, buscador de empates.',
+      fuente: 'Código Civil del Perú, arts. 818 (igualdad de los hijos), 831 (anticipo de herencia) y 833 (colación).',
     },
     ejemplos: null,
     resuelve: {
@@ -1691,31 +1698,35 @@
       condicion: 'las líneas multiplican en vez de sumar, el cuadrado es de 3 × 3 y todos sus números son positivos.',
       voz: 'Donde sumabas, multiplica; donde restabas, divide.',
     },
-    // En el mundo: la forma 16:9 salió de la media geométrica de 4:3 y 2,35:1 (Kerns Powers, SMPTE, 1984): el medio de
-    // una línea que multiplica, como a × b = c × c. Sin 216 ni su centro (Predice).
+    // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la forma 16:9 de Kerns Powers
+    // se cambió por la escala de magnitudes de las estrellas, porque las pantallas 16:9 ya están en mcd-y-mcm y en
+    // trigonometría (criterio 10). Datos verificados en la web el 29 nov: Hiparco (hacia 130 a. C.) ordenó las estrellas
+    // de la primera a la sexta magnitud, la sexta las más débiles a simple vista; Pogson (1856) fijó que cinco magnitudes
+    // son justo un factor 100 de brillo, unas 2,512 veces por magnitud (Britannica, «Norman Robert Pogson» y «photometry»;
+    // LCO, «Comparing magnitudes»). La magnitud del medio tiene la media geométrica del brillo: es la regla de las
+    // casillas opuestas, a × b = c × c. La pregunta (81 → 9) no usa 216 ni el 6 de la Predice, y un distractor es la
+    // tercera parte, el centro del cuadrado que suma (idea 4).
     mundo: {
-      hecho: 'La forma 16:9 nació para acomodar dos formatos',
+      hecho: 'El brillo de las estrellas se ordena multiplicando',
       parrafos: [
-        'En los años ochenta, la televisión tenía forma 4:3, con un ancho de 1,33 veces el alto, y muchas películas eran de 2,35 veces su alto. En 1984, el ingeniero Kerns Powers buscó la pantalla que mejor acomodara a los dos formatos, y su cuenta dio una forma muy cercana a la 16:9 de los televisores de hoy.',
-        ['El medio no es el promedio, 1,84: para que los dos pierdan lo mismo, del formato angosto a la pantalla y de la pantalla al ancho se multiplica por el mismo número, como en las casillas opuestas:',
-          { linea: ['1,33 × 2,35 ≈ 3,13 ≈ ', I('1,77'), ' × ', I('1,77')] },
-          'Así, en una pantalla 16:9, una serie vieja y una película pierden cada una cerca de la cuarta parte.'],
+        'Hace más de dos mil años, el astrónomo griego Hiparco ordenó las estrellas en seis magnitudes: las más brillantes eran de primera, y las más débiles que se ven a simple vista, de sexta. En 1856, Norman Pogson fijó la escala para que una estrella de magnitud 1 brille justo 100 veces más que una de magnitud 6.',
+        ['Cada magnitud de más divide el brillo entre el mismo número, así que la magnitud del medio, la 3,5, hace de centro entre las dos puntas:',
+          { linea: ['100 = ', I('10'), ' × ', I('10')] },
+          'Una estrella de magnitud 3,5 brilla 10 veces menos que una de magnitud 1 y 10 veces más que una de magnitud 6, no 50 veces.'],
       ],
       pregunta: {
-        texto: 'Si los dos formatos extremos fueran 4:3 y uno de 3 veces el alto, ¿qué pantalla les haría perder a los dos la misma parte?',
-        opciones: [
-          { id: 'c', texto: 'Una de 2 veces el alto', correcta: true },
-          { id: 'promedio', texto: 'Una de 2,17 veces el alto', error: 'RMP65',
-            siFuera: 'Buscar el medio de los dos formatos es la idea, pero aquí se multiplica: el promedio sirve cuando se suma, y 2,17 deja perder más al formato 4:3.' },
-          { id: 'producto', texto: 'Una de 4 veces el alto', error: 'RMP61',
-            siFuera: 'Multiplicar los extremos va bien, y da 4, pero 4 es lo que da el medio multiplicado por sí mismo, no el medio.' },
-          { id: 'resta', texto: 'Una de 1,67 veces el alto', error: 'RMP63',
-            siFuera: 'Es cierto que 3 − 1,33 = 1,67, pero esa resta no deja a la pantalla entre los dos formatos: los extremos se multiplican.' },
-        ],
-        porque: 'Los extremos multiplican lo mismo que el medio por sí mismo: 4 ÷ 3 × 3 = 4, y 2 × 2 = 4. Con 2, de 4:3 a la pantalla y de la pantalla al formato ancho se multiplica por 1,5.',
+        texto: 'La estrella A brilla 81 veces más que la estrella B, y la magnitud de la estrella C queda justo en medio de las dos. ¿Cuántas veces más que C brilla A?',
         orden: 'fijo',
+        opciones: [
+          { id: 'c', texto: '9 veces', correcta: true },
+          { id: 'mitad', texto: '40,5 veces', error: 'RMP65',
+            siFuera: 'Buscar el medio entre las dos estrellas es la idea, pero partir 81 por la mitad sirve cuando se suma, y el brillo se multiplica.' },
+          { id: 'tercio', texto: '27 veces', error: 'RMP-TERCIO',
+            siFuera: 'En el cuadrado que suma, el centro es la tercera parte. Aquí los dos pasos multiplican por el mismo número, y ese número por sí mismo da 81.' },
+        ],
+        porque: 'De A a C y de C a B el brillo cambia por el mismo número, y los dos pasos dan 81. Como 9 × 9 = 81, A brilla 9 veces más que C, y C, 9 veces más que B.',
       },
-      fuente: 'SMPTE: propuesta de Kerns Powers (1984), media geométrica de 4:3 y 2,35:1; Scientific American, historia de las formas de pantalla.',
+      fuente: 'Pogson (1856): cinco magnitudes son un factor 100 de brillo; Britannica, «Norman Robert Pogson»; LCO, «Comparing magnitudes».',
     },
     ejemplos: null,
     resuelve: {
