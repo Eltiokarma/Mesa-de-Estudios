@@ -98,6 +98,17 @@ test('seis ideas en el orden de la propuesta; los ids publicados se conservan; p
   assert.deepEqual(Teoria.pendientes(Object.assign({}, def, { calidad: 2 })), [], 'una unidad nueva no agrega excepciones');
   for (const ids of Object.values(def.laboratorioIdeas)) for (const id of ids) assert.ok(idea(id), id);
 });
+test('«En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente, sus colores y sin carmín ni verde', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    for (const fch of fichas([i.mundo.parrafos, i.mundo.pregunta.texto])) {
+      assert.ok(fch.m in def.colores, `${i.id} mundo: ficha «${fch.t}» sin magnitud`);
+      assert.equal(fch.v, `c-${def.colores[fch.m]}`, `${i.id} mundo: «${fch.t}» (${fch.m})`);
+    }
+    if (i.mundo.figura) assert.ok(!/var\(--c-[hd]\)/.test(i.mundo.figura.svg), `${i.id}: carmín o verde en la figura del mundo`);
+  }
+});
 
 test('cada idea estrena de 2 a 4 palabras con su aproximación y tres ejemplos', () => {
   Glosario.porIdea(def).forEach((es, k) => {

@@ -122,6 +122,246 @@
     valor: 'Valor numérico: se cambia cada letra por su número y se opera',
   };
 
+  // ---------- En el mundo (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea, que su regla explica, con su fuente y una pregunta que se responde con esa regla. Las cuentas
+  // las hace el código. Ninguno repite la apertura (la L de 10 por 10 sin la esquina de 3) ni los hechos de otras
+  // unidades (hechos-usados del pase: Fermat y las impresoras, RSA, CRC, Horner, IGV, Hardy-Weinberg de la fibrosis).
+  // Colores: los de la unidad (el factor que se saca, turquesa; el otro factor, violeta; el MCD, violeta).
+  // Datos verificados en la web el 29 nov:
+  //   1. Mendel (1866), «Versuche über Pflanzen-Hybriden»: 315 amarillas lisas, 101 amarillas rugosas, 108 verdes lisas
+  //      y 32 verdes rugosas en la segunda generación, 556 en total (Britannica; traducción de Iowa State).
+  //   2. Biondi y Qeadan (2008), Tree-Ring Research 64(2): el ancho del anillo baja con la edad porque la madera nueva se
+  //      reparte sobre una circunferencia cada vez mayor (efecto geométrico; incremento de área basal). Los radios y los
+  //      anchos del ejemplo son propios.
+  //   3. Karatsuba: en 1960, Kolmogórov conjeturó en su seminario que multiplicar dos números de n cifras pide del orden
+  //      de n² productos; Karatsuba, de 23 años, lo refutó en menos de una semana (Wikipedia, «Karatsuba algorithm»;
+  //      Scientific American). CPython: KARATSUBA_CUTOFF = 70 «dígitos» de 30 bits (Objects/longobject.c); las cifras
+  //      decimales salen de la cuenta 70 · 30 · log₁₀ 2.
+  //   4. ABO: un gen con tres versiones (Bernstein, 1924). Taquile: tesis de Y. Apaza Maron (2015), 173 pobladores,
+  //      98 % del grupo O, 2 % del A, ninguno del B ni del AB (registro en repositorios latinoamericanos, U. de Chile).
+  //      POR VERIFICAR en la tesis misma: el registro no abrió desde esta sesión; los números salen del resumen.
+  //   5. QR: niveles de corrección L, M, Q y H, que recuperan cerca del 7, 15, 25 y 30 % (Thonky, QR Code Tutorial;
+  //      Denso Wave). Reed-Solomon en vista BCH: la palabra es múltiplo de g(x) = (x − α⁰)(x − α¹)…, y el lector evalúa
+  //      en esos números (síndromes); si todos dan 0, la da por buena (Wikipedia, «BCH code»; apuntes de Pitt).
+  //   6. Módulo resistente de una sección rectangular: b · h²/6 (Wikipedia, «Section modulus»; Cyclopedia of Carpentry
+  //      and Building: el tablón de 2 por 10 de canto aguanta 5 veces más que echado). Las medidas del ejemplo son propias.
+  // Errores de las preguntas (hipótesis de diseño, como los TAL-* de la unidad): cada uno nombrado en su siFuera.
+
+  // Idea 1: la proporción 9 : 3 : 3 : 1 de Mendel se agrupa en (3A + V)(3L + R): color y forma van por separado.
+  const MUNDO_COMUN = (() => {
+    const AL = 315, AR = 101, VL = 108, VR = 32, total = AL + AR + VL + VR, lisas = AL + VL, rugosas = AR + VR;
+    return {
+      hecho: 'Las arvejas de Mendel heredan color y forma por separado',
+      parrafos: [
+        `En 1866, Gregor Mendel publicó qué semillas salían al cruzar arvejas amarillas y lisas con arvejas verdes y rugosas. En la segunda generación contó ${total} semillas: ${AL} amarillas lisas, ${AR} amarillas rugosas, ${VL} verdes lisas y ${VR} verdes rugosas, casi en la proporción 9 : 3 : 3 : 1.`,
+        ['Con A por amarilla, V por verde, L por lisa y R por rugosa, la proporción es un polinomio sin nada común a sus cuatro términos, y agrupando de a dos aparece un binomio común:',
+          { linea: ['9AL + 3AR + 3VL + VR = 3A(', FS('3L + R'), ') + V(', FS('3L + R'), ')'] },
+          { linea: ['9AL + 3AR + 3VL + VR = (', FO('3A + V'), ')(', FS('3L + R'), ')'] },
+          'Dentro de cada color, la forma se reparte igual, tres lisas por cada rugosa: el color y la forma se heredan por separado.'],
+      ],
+      pregunta: {
+        texto: 'Otro cruce de arvejas da semillas en la proporción 3AL + AR + 3VL + VR. ¿En qué dos factores se agrupa?',
+        opciones: [
+          { id: 'c', texto: '(A + V)(3L + R): mitad de cada color, y forma 3 a 1', correcta: true },
+          { id: 'copia', texto: '(3A + V)(3L + R), como en el cruce de Mendel', error: 'TAL-AGRUPA-COPIA',
+            siFuera: 'Bien que la forma siga 3 a 1. Pero (3A + V)(3L + R) da 9AL, y aquí las amarillas lisas son 3: el color va 1 a 1.' },
+          { id: 'uno', texto: '(A + V)(L + R): todo sale 1 a 1', error: 'TAL-AGRUPA-UNO',
+            siFuera: 'Bien el binomio A + V del color. Pero (A + V)(L + R) da AL + AR + VL + VR, las cuatro iguales, y aquí las lisas son el triple.' },
+          { id: 'nada', texto: 'No se factoriza: ningún término está en los cuatro', error: 'TAL-AGRUPA-NADA',
+            siFuera: 'Es cierto que nada es común a los cuatro términos. Para eso se agrupa de a dos: 3AL + AR es A(3L + R) y 3VL + VR es V(3L + R).' },
+        ],
+        porque: '3AL + AR es A(3L + R) y 3VL + VR es V(3L + R); sale (A + V)(3L + R): mitad amarillas y mitad verdes, y en cada color tres lisas por cada rugosa.',
+      },
+      fuente: 'G. Mendel, «Versuche über Pflanzen-Hybriden» (1866): 315, 101, 108 y 32 semillas en la segunda generación (Britannica).',
+    };
+  })();
+
+  // Idea 2: la madera de un año es una corona, π(R + r)(R − r): con la misma madera, el anillo adelgaza al crecer el radio.
+  const MUNDO_IDENT = (() => {
+    const madera = (r, w) => (2 * r + w) * w;                                   // (R + r)(R − r), sin el π
+    const ancho = (r, A) => (-2 * r + Math.sqrt(4 * r * r + 4 * A)) / 2;          // el w con (2r + w)w = A
+    const A0 = madera(10, 0.4), w20 = ancho(20, A0), w30 = ancho(30, A0);
+    // Figura: un tronco con anillos que adelgazan; dos anillos (uno de adentro y uno de afuera) con casi la misma madera.
+    const C = 140, radios = [16, 34, 50, 64, 76, 86, 94, 101];
+    const anillos = radios.map(r => `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4"/>`).join('');
+    const corona = (r1, r2, col) => `<path d="M${C - r2} ${C}a${r2} ${r2} 0 1 0 ${2 * r2} 0a${r2} ${r2} 0 1 0 ${-2 * r2} 0zM${C - r1} ${C}a${r1} ${r1} 0 1 1 ${2 * r1} 0a${r1} ${r1} 0 1 1 ${-2 * r1} 0z" style="fill:var(--${col})" fill-opacity=".35"/>`;
+    const svg = `<svg viewBox="0 0 280 320" width="280" height="320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="${C}" cy="${C}" r="${radios[radios.length - 1]}" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/>
+      ${corona(34, 50, 'c-f')}${corona(94, 101, 'c-f')}${anillos}
+      <circle cx="${C}" cy="${C}" r="3" fill="currentColor"/>
+      <text x="${C}" y="270" text-anchor="middle" font-size="14" fill="currentColor">un anillo de adentro, ancho,</text>
+      <text x="${C}" y="290" text-anchor="middle" font-size="14" fill="currentColor">y uno de afuera, delgado:</text>
+      <text x="${C}" y="310" text-anchor="middle" font-size="14" style="fill:var(--muted)">casi la misma madera</text>
+    </svg>`;
+    return {
+      hecho: 'Los anillos de un árbol adelgazan aunque crezca igual',
+      parrafos: [
+        'En el tronco cortado de un pino que crece donde hay una estación fría o seca se ve un anillo por cada año. Los anillos de adentro suelen ser anchos y los de afuera, cada vez más delgados, aunque el árbol siga sumando más o menos la misma madera cada año.',
+        ['La madera de un año es la corona entre el círculo de radio R y el del año anterior, de radio r:',
+          { linea: ['πR² − πr² = π(', FS('R + r'), ')(', FO('R − r'), ')'] },
+          `R − r es el ancho del anillo y R + r, casi el doble del radio: con la misma madera, un anillo de 4 mm a 10 cm del centro equivale a uno de ${f(w20 * 10, 1)} mm a 20 cm.`],
+      ],
+      figura: { svg, alt: 'El corte de un tronco con anillos que se hacen más delgados hacia afuera. Hay dos anillos marcados: uno ancho cerca del centro y uno delgado en el borde, con casi la misma madera.' },
+      pregunta: {
+        texto: 'Ese mismo pino, ya con 30 cm de radio, sigue sumando cada año la misma madera. ¿Qué ancho tendrá, más o menos, su anillo?',
+        opciones: [
+          { id: 'c', texto: `Unos ${f(w30 * 10, 1)} mm`, correcta: true },
+          { id: 'igual', texto: 'Unos 4 mm, como siempre', error: 'TAL-DIFCUAD-ANCHO',
+            siFuera: 'Bien que la madera de cada año sea la misma. Pero esa madera es (R + r)(R − r): si R + r se triplica, el ancho R − r tiene que achicarse.' },
+          { id: 'cuadrado', texto: `Unos ${f(4 / 9, 1)} mm`, error: 'TAL-DIFCUAD-AREA',
+            siFuera: 'Bien que el anillo se adelgace. Pero no va con el cuadrado del radio: la madera es (R + r)(R − r), y R + r solo se triplica.' },
+        ],
+        porque: `R + r pasa de unos 20 cm a unos 60 cm, el triple; para que (R + r)(R − r) no cambie, el ancho baja a poco más de la tercera parte, unos ${f(w30 * 10, 1)} mm.`,
+      },
+      fuente: 'Biondi y Qeadan (2008), Tree-Ring Research 64(2): el anillo adelgaza porque la madera nueva cubre un tronco más ancho.',
+    };
+  })();
+
+  // Idea 3: el término del medio del aspa es la suma en cruz; Karatsuba la saca con un solo producto.
+  const MUNDO_ASPA = (() => {
+    const cifras = Math.round(70 * 30 * Math.log10(2) / 10) * 10;                // unas 630 cifras decimales
+    const [a, b, c, d] = [4, 3, 5, 2], medio = (a + b) * (c + d) - a * c - b * d;
+    const [p, q, r, s] = [6, 1, 3, 5], todo = (p + q) * (r + s), m2 = todo - p * r - q * s;
+    return {
+      hecho: 'Una suma en cruz acelera las multiplicaciones de las computadoras',
+      parrafos: [
+        'Al multiplicar a mano dos números de 100 cifras, cada cifra de uno se multiplica por cada cifra del otro, y son 10 000 productos. En 1960, el matemático Andréi Kolmogórov creía que no había un camino más corto, y en menos de una semana un alumno de 23 años, Anatoli Karatsuba, encontró uno.',
+        [`Con x igual a 10, ${10 * a + b} es `, FS(`${a}x + ${b}`), ` y ${10 * c + d} es `, FO(`${c}x + ${d}`), '; en su producto, el término del medio es la suma en cruz del aspa, y Karatsuba la sacó con un solo producto:',
+          { linea: [`(${a} + ${b})(${c} + ${d}) = ${(a + b) * (c + d)}`] },
+          { linea: [`${a} × ${d} + ${b} × ${c} = ${(a + b) * (c + d)} − ${a * c} − ${b * d} = ${medio}`] },
+          `Bastan tres productos en lugar de cuatro, y Python repite la idea por partes cuando los dos números pasan de unas ${cifras} cifras.`],
+      ],
+      pregunta: {
+        texto: `Para ${10 * p + q} × ${10 * r + s}, Karatsuba calcula (${p} + ${q})(${r} + ${s}) = ${todo}, ${p} × ${r} = ${p * r} y ${q} × ${s} = ${q * s}. ¿Cuánto vale el término del medio?`,
+        opciones: [
+          { id: 'c', texto: String(m2), correcta: true },
+          { id: 'todo', texto: String(todo), error: 'TAL-ASPA-SIN-RESTA',
+            siFuera: `Bien el producto (${p} + ${q})(${r} + ${s}). Pero ese producto trae también los extremos ${p} × ${r} y ${q} × ${s}; hay que restarlos para que quede la suma en cruz.` },
+          { id: 'uno', texto: String(todo - p * r), error: 'TAL-ASPA-UN-EXTREMO',
+            siFuera: `Bien restar el ${p * r} de ${p} × ${r}. Pero (${p} + ${q})(${r} + ${s}) también trae ${q} × ${s}, el otro extremo: falta restar ${q * s}.` },
+          { id: 'otro', texto: String(todo - q * s), error: 'TAL-ASPA-UN-EXTREMO',
+            siFuera: `Bien restar el ${q * s} de ${q} × ${s}. Pero dentro del ${todo} también vino ${p} × ${r}, el otro extremo: falta restar ${p * r}.` },
+        ],
+        porque: `${todo} − ${p * r} − ${q * s} = ${m2}, que es la suma en cruz ${p} × ${s} + ${q} × ${r}. Por eso ${10 * p + q} × ${10 * r + s} es ${p * r * 100} + ${m2 * 10} + ${q * s} = ${(10 * p + q) * (10 * r + s)}.`,
+      },
+      fuente: 'Karatsuba y Ofman (1962); seminario de Kolmogórov de 1960 (Scientific American). CPython, KARATSUBA_CUTOFF en longobject.c.',
+    };
+  })();
+
+  // Idea 4: los grupos sanguíneos salen de (x + y + r)(x + y + r); las tres aspas son las mezclas AB, AO y BO.
+  const MUNDO_DOBLE = (() => {
+    const O = 0.98, r = Math.sqrt(O), x = 1 - r, veces = 2 * r * x / (x * x);
+    const [qa, qb, qo] = [0.1, 0.1, 0.8], AA = qa * qa, AO = 2 * qo * qa, grupoA = AA + AO;
+    const pc = v => `${f(v * 100, 0)} %`;
+    return {
+      hecho: 'En Taquile, casi todos son del grupo sanguíneo O',
+      parrafos: [
+        `Tu grupo sanguíneo lo decide un solo gen con tres versiones, A, B y O: recibes una copia de tu madre y otra de tu padre, y el grupo O solo aparece si las dos copias son O. En la isla de Taquile, un estudio de 2015 tipificó a 173 personas, y el ${pc(O)} era del grupo O.`,
+        ['Si x, y y r son las partes de copias A, B y O, las parejas salen de multiplicar dos trinomios, y cada aspa da una mezcla:',
+          { linea: ['(', FS('x + y + r'), ')(', FO('x + y + r'), ') = x² + 2xy + y² + 2rx + 2ry + r²'] },
+          `Como el grupo O, r², vale ${f(O, 2)}, r es casi ${f(r, 2)}, y en el grupo A el aspa 2rx es unas ${f(Math.round(veces / 10) * 10, 0)} veces x²: casi todos llevan una copia O escondida.`],
+      ],
+      pregunta: {
+        texto: `En otra población, las copias A son ${f(qa, 1)}, las B ${f(qb, 1)} y las O ${f(qo, 1)}. ¿Qué parte de la gente es del grupo A?`,
+        opciones: [
+          { id: 'c', texto: `El ${pc(grupoA)}`, correcta: true },
+          { id: 'cuad', texto: `El ${pc(AA)}`, error: 'TAL-DOBLE-SOLO-CUADRADO',
+            siFuera: `Bien que x², ${f(AA, 2)}, sea gente del grupo A, con dos copias A. Pero también es del grupo A quien tiene una copia A y una O: el aspa 2rx.` },
+          { id: 'aspa', texto: `El ${pc(AO)}`, error: 'TAL-DOBLE-SOLO-ASPA',
+            siFuera: `Bien el aspa 2rx, ${f(AO, 2)}, con una copia A y una O. Pero falta x², quien tiene las dos copias A, que también es del grupo A.` },
+          { id: 'copias', texto: `El ${pc(qa)}`, error: 'TAL-DOBLE-COPIAS',
+            siFuera: `Ese ${f(qa, 1)} es la parte de copias A, no de personas. Cada persona lleva dos copias, y es del grupo A con dos copias A o con una A y una O.` },
+        ],
+        porque: `El grupo A junta a quien tiene dos copias A, x² = ${f(AA, 2)}, y a quien tiene una A y una O, 2rx = 2 × ${f(qo, 1)} × ${f(qa, 1)} = ${f(AO, 2)}: en total ${f(grupoA, 2)}, el ${pc(grupoA)}.`,
+      },
+      fuente: 'Y. Apaza, tesis (2015): 173 pobladores de Taquile, 98 % del grupo O; F. Bernstein (1924): un gen con tres versiones.',
+    };
+  })();
+
+  // Idea 5: el lector de un código QR no divide: evalúa. Si los números fijos anulan el mensaje, los binomios son factores.
+  const MUNDO_FACTOR = (() => {
+    const svg = (() => {
+      // Un código QR de juguete (no se lee): sus tres esquinas de ubicación y módulos fijos, con un pedazo tapado.
+      const M = 10, N = 21, X = 40, Y = 20;
+      let s = '';
+      const esquina = (c, f) => `<rect x="${X + c * M}" y="${Y + f * M}" width="${7 * M}" height="${7 * M}" fill="currentColor"/><rect x="${X + (c + 1) * M}" y="${Y + (f + 1) * M}" width="${5 * M}" height="${5 * M}" style="fill:var(--card)"/><rect x="${X + (c + 2) * M}" y="${Y + (f + 2) * M}" width="${3 * M}" height="${3 * M}" fill="currentColor"/>`;
+      const libre = (c, f) => !((c < 8 && f < 8) || (c > 12 && f < 8) || (c < 8 && f > 12));
+      for (let f = 0; f < N; f++) for (let c = 0; c < N; c++) if (libre(c, f) && ((c * 7 + f * 13 + c * f) % 5 < 2)) s += `<rect x="${X + c * M}" y="${Y + f * M}" width="${M}" height="${M}" fill="currentColor"/>`;
+      return `<svg viewBox="0 0 290 290" width="290" height="290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="${X - 10}" y="${Y - 10}" width="${N * M + 20}" height="${N * M + 20}" style="fill:var(--card);stroke:var(--line)" stroke-width="1.5"/>
+        ${s}${esquina(0, 0)}${esquina(14, 0)}${esquina(0, 14)}
+        <rect x="${X + 12 * M}" y="${Y + 12 * M}" width="${7 * M}" height="${6 * M}" rx="6" style="fill:var(--c-o);stroke:var(--c-o)" fill-opacity=".55" stroke-width="2"/>
+        <text x="145" y="${Y + N * M + 34}" text-anchor="middle" font-size="14" fill="currentColor">un pedazo tapado: el lector igual lo lee</text>
+      </svg>`;
+    })();
+    const P2 = 0, P3 = 5;
+    return {
+      hecho: 'Un código QR se lee aunque le falte un pedazo',
+      parrafos: [
+        'Los códigos QR con que pagas en una bodega o entras a una página web se leen aunque estén manchados o rotos: según el nivel que eligió quien los hizo, recuperan hasta el 7 %, el 15 %, el 25 % o el 30 % de lo que guardan. Antes de corregir nada, el celular necesita saber si leyó bien.',
+        ['El mensaje se guarda como un polinomio c(x) con varios factores x − a, cada a un número fijo:',
+          { linea: ['c(x) = ', FS('(x − a₁)(x − a₂)(x − a₃) …'), ' · ', FO('q(x)')] },
+          'El lector reemplaza x por cada ', NA('a'), ', y si todo da 0, el teorema del factor asegura esos factores; si un valor no da 0, algo se dañó. Esas cuentas usan otra aritmética, de 256 números, con la misma regla.'],
+      ],
+      figura: { svg, alt: 'Un código QR dibujado, con sus tres cuadrados de las esquinas y un pedazo tapado por una mancha naranja en la esquina de abajo a la derecha.' },
+      pregunta: {
+        texto: `Un código de juguete acepta solo polinomios con los factores x − 2 y x − 3. Llega P(x) con P(2) = ${P2} y P(3) = ${P3}. ¿Qué concluye el lector?`,
+        opciones: [
+          { id: 'c', texto: 'Llegó dañado: x − 3 no es factor de P', correcta: true },
+          { id: 'uno', texto: 'Está bien: basta que P(2) dé 0', error: 'TAL-FACTOR-UNO',
+            siFuera: `Bien que P(2) = 0 asegure el factor x − 2. Pero el código pide los dos factores, y P(3) = ${P3} dice que x − 3 no está.` },
+          { id: 'valor', texto: `Está bien, y x − ${P3} es un factor de P`, error: 'TAL-FACTOR-VALOR',
+            siFuera: `Ese ${P3} es lo que vale P cuando x es 3, no un número que anule a P. Para que x − ${P3} fuera factor, P(${P3}) tendría que dar 0.` },
+        ],
+        porque: `Si x − 3 fuera factor, P(3) daría 0, porque ese factor vale 0 cuando x es 3. Da ${P3}, así que x − 3 no divide a P y el mensaje llegó con un error.`,
+      },
+      fuente: 'Reed-Solomon de los QR: múltiplo de (x − α⁰)(x − α¹)…, y el lector evalúa en esos números (Wikipedia, «BCH code»; Thonky).',
+    };
+  })();
+
+  // Idea 6: lo que aguanta un tablón va con b · h²; de canto contra echado, el MCD b · h deja h contra b.
+  const MUNDO_MCD = (() => {
+    const [b, h] = [5, 20], [b2, h2] = [4, 10];
+    // Figura: el mismo tablón, de canto y echado, con la carga encima; el MCD b · h es el mismo rectángulo.
+    const E = 5;   // px por cm
+    const corte = (x, y, w, alto, txtW, txtH) => `<rect x="${x}" y="${y}" width="${w * E}" height="${alto * E}" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".25" stroke-width="2"/>
+      <text x="${x + w * E / 2}" y="${y + alto * E + 20}" text-anchor="middle" font-size="15" fill="currentColor">${txtW}</text>
+      <text x="${x - 8}" y="${y + alto * E / 2 + 5}" text-anchor="end" font-size="15" fill="currentColor">${txtH}</text>
+      <path d="M${x + w * E / 2} ${y - 34}v24" stroke="currentColor" stroke-width="2.5"/><path d="M${x + w * E / 2 - 6} ${y - 18}l6 10l6 -10" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+    const svg = `<svg viewBox="-20 0 320 230" width="320" height="230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <text x="70" y="20" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">De canto</text>
+      <text x="215" y="20" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">Echado</text>
+      ${corte(58, 70, b, h, `b = ${b} cm`, `h = ${h} cm`)}
+      ${corte(165, 150, h, b, `${h} cm`, `${b} cm`)}
+      <text x="150" y="226" text-anchor="middle" font-size="13" style="fill:var(--muted)">el corte del mismo tablón; la flecha es la carga</text>
+    </svg>`;
+    return {
+      hecho: 'Un tablón parado aguanta más que uno echado',
+      parrafos: [
+        ['En los techos de madera, las vigas y los tablones van parados, de canto. La carga que aguanta un tablón de un largo dado antes de romperse es proporcional a esta expresión, donde b es el ancho y h el alto de su corte:',
+          { linea: ['b · h²'] },
+          'En esa expresión, el alto se multiplica dos veces y el ancho, solo una.'],
+        ['El mismo tablón echado cambia los papeles, porque su alto pasa a ser b y su ancho, h. El MCD de las dos expresiones lleva cada letra con su menor exponente, y al sacarlo queda la comparación:',
+          { linea: ['De canto:   b · h² = ', MM('b · h'), ' · h'] },
+          { linea: ['Echado:   h · b² = ', MM('b · h'), ' · b'] },
+          `De canto aguanta h entre b veces más, y un tablón de ${b} cm por ${h} cm aguanta ${f(h / b, 0)} veces más parado.`],
+      ],
+      figura: { svg, alt: `El corte de un mismo tablón de ${b} por ${h} cm dos veces: de canto, alto y angosto, y echado, ancho y bajo, con una flecha de la carga encima de cada uno.` },
+      pregunta: {
+        texto: `Un listón mide ${b2} cm de ancho y ${h2} cm de alto. ¿Cuántas veces más aguanta de canto que echado?`,
+        opciones: [
+          { id: 'c', texto: `${f(h2 / b2, 1)} veces`, correcta: true },
+          { id: 'cuad', texto: `${f((h2 * h2) / (b2 * b2), 2)} veces`, error: 'TAL-MCD-CUADRADOS',
+            siFuera: `Bien comparar ${h2} con ${b2}. Pero ${f((h2 * h2) / (b2 * b2), 2)} es ${h2}² entre ${b2}²: el MCD b · h ya se lleva una h y una b, y de cada lado queda una sola letra.` },
+          { id: 'igual', texto: 'Lo mismo, porque es la misma madera', error: 'TAL-MCD-AREA',
+            siFuera: `Es cierto que el área del corte, b · h, no cambia al voltearlo. Pero lo que aguanta va con el alto al cuadrado, y el alto cambia de ${b2} cm a ${h2} cm.` },
+        ],
+        porque: `Al sacar el MCD b · h, de canto queda h, que vale ${h2}, y echado queda b, que vale ${b2}; de canto aguanta ${h2} entre ${b2}, ${f(h2 / b2, 1)} veces más.`,
+      },
+      fuente: 'Módulo resistente de un corte rectangular, b · h²/6 (Cyclopedia of Carpentry and Building: el 2 × 10 de canto aguanta 5 veces más).',
+    };
+  })();
+
   // ---------- Idea 1: factor común y agrupación ----------
   // Propuesta: docs/etapa7/propuesta-algebra.md (§1 a §6, idea 1). Objeto: el pedido de 2 losetas y 4 tiras que Rubén
   // quiere poner en un solo pasadizo (alg-reparto, 'pasadizo'): el ancho más grande que deja usar todo el pedido es el
@@ -442,6 +682,8 @@
       voz: 'Si no hay nada común a todos, prueba agrupar de a dos.',
       dibujo: RP({ objeto: 'pasadizo', ancho: [2, 0], largo: [1, 2], pedido: PED1, sobran: false }),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_COMUN,
     // Así se resuelve: el factor común de un trinomio con dos letras. «Ahora tú» pide otra cosa: el término que sale
     // entero, el factor común de un binomio, el binomio volteado y la suma de los factores al agrupar.
     resuelve: {
@@ -810,6 +1052,8 @@
       voz: 'Cuando termines, revisa cada factor: ¿se abre otra vez?',
       dibujo: TB({ columnas: ['forma', 'se escribe'], filas: [['a² − b²', { t: '(a + b)(a − b)', fuerte: true }], ['a² ± 2ab + b²', { t: '(a ± b)²', fuerte: true }], ['a³ + b³', { t: '(a + b)(a² − ab + b²)', fuerte: true }], ['a³ − b³', { t: '(a − b)(a² + ab + b²)', fuerte: true }]], alt: 'Cuatro formas y su factorización: diferencia de cuadrados, cuadrado perfecto, suma de cubos y diferencia de cubos' }),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_IDENT,
     // Así se resuelve: un trinomio cuadrado perfecto con coeficiente. «Ahora tú» pide una diferencia de cuadrados, un
     // cuadrado perfecto con distractores, cubos y el número de factores primos; sus casos salen de otras semillas.
     resuelve: {
@@ -1182,6 +1426,8 @@
       voz: 'El signo del último término dice si los números tienen igual signo; el del medio, cuál manda.',
       dibujo: TB(aspaT({ a: ['2x', '1'], b: ['x', '3'], cruz: ['6x', 'x'], pie: '6x + x = 7x', alt: 'Aspa de 2x² + 7x + 3: en cruz 6x y x suman 7x' })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_ASPA,
     // Así se resuelve: un trinomio mónico con un número de cada signo. «Ahora tú» pide un factor con los dos negativos, un
     // primer término con coeficiente, dos letras y un trinomio en x².
     resuelve: {
@@ -1572,6 +1818,8 @@
       voz: 'Si un aspa no cuadra, cambia esa partición.',
       dibujo: TB(especialT({ fil: [['2x', '1'], ['3x', '2']], falta: '6x²', pie: '9x² − 3x² = 6x² = 2x · 3x', alt: 'Doble especial de x⁴ + 5x³ + 9x² + 7x + 2: falta 6x²' })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_DOBLE,
     // Así se resuelve: un aspa doble completa con signos. «Ahora tú» pide un factor, la suma de los factores, lo que falta
     // en x² y los factores primos de una doble especial.
     resuelve: {
@@ -1927,6 +2175,8 @@
       voz: 'El binomio lleva el número con el signo cambiado: x − a.',
       dibujo: CU(rufTabla(PJ5, 2, { cabeza: cabezaP(PJ5, 2) })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_FACTOR,
     // Así se resuelve: la factorización completa de una cúbica con tres números enteros que la anulan. «Ahora tú» pide el
     // binomio que sale de P(a) = 0, cuál divide, la suma de los factores y un principal distinto de 1.
     resuelve: {
@@ -2377,6 +2627,8 @@
       voz: 'El menor divide a los dos; el mayor es múltiplo de los dos.',
       dibujo: TB(Object.assign(tablaExp([['x − 1', 1, 2], ['x + 1', 1, 0]]), { alt: 'P = (x + 1)(x − 1) y Q = (x − 1)²: MCD x − 1 y MCM (x + 1)(x − 1)²' })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica; el bloque «En el mundo», antes de la idea 1.
+    mundo: MUNDO_MCD,
     // Así se resuelve: el MCD de dos trinomios que hay que factorizar con aspa. «Ahora tú» pide el MCD o el MCM de dos
     // factorizados, el grado del MCM de dos trinomios y el MCD de una cúbica y un trinomio evaluado en un número.
     resuelve: {
