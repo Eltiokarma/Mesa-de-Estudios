@@ -1593,29 +1593,33 @@
       condicion: 'la regla vale siempre, sin excepciones, y p y q significan lo mismo en todo el razonamiento.',
       voz: 'Con q o con «no p» quedan dos casos: no se concluye.',
     },
-    // En el mundo (docs/teoria.md, 4k, 29 nov): la huella de un archivo. «Si dos archivos son iguales, sus huellas son
-    // iguales»: la colisión de SHA-1 (Google y CWI, 2017) muestra que con q no se concluye p; la pregunta es la forma
-    // indirecta en una descarga. p en naranja y q en turquesa, como en la idea. No usa la calle ni la lluvia (Predice).
+    // En el mundo (docs/teoria.md, 4k). Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la colisión
+    // de SHA-1 se cambió por las conchas marinas de Darwin en los Andes, porque la criptografía ya estaba en aritmética y
+    // álgebra (RSA, Bitcoin, DNSSEC; criterio 10). Datos verificados en la web el 29 nov: en marzo de 1835, en el cruce de
+    // los Andes de Santiago a Mendoza por el paso del Portillo (Piuquenes), Darwin halló conchas marinas fósiles «a doce o
+    // trece mil pies» (unos 3700 a 4000 m) y lo explicó por el levantamiento del terreno (Darwin, Journal of Researches;
+    // Aguirre-Urreta y Vennari, Revista de la Asociación Geológica Argentina 64, 2009, sobre los fósiles de ese paso).
+    // La pregunta es «no p», que no concluye nada; la Predice es la forma indirecta con la pista seca, y no se usa.
     mundo: {
-      hecho: 'Dos archivos distintos con la misma huella, en 2017',
+      hecho: 'Conchas de mar en lo alto de los Andes',
       parrafos: [
-        ['Para comprobar que un archivo no cambió, los programas le calculan una huella, un código corto que sale de todo su contenido. La regla que usan es un condicional:',
-          { linea: ['si ', O('dos archivos son iguales'), ', entonces ', I('sus huellas son iguales')] },
-          'En febrero de 2017, Google y el instituto CWI de Ámsterdam mostraron dos archivos PDF distintos con la misma huella SHA-1, tras más de 9 trillones de cálculos.'],
-        'La regla no falló, porque dos huellas iguales nunca aseguraron dos archivos iguales: el condicional solo prohíbe archivos iguales con huellas distintas. Lo que cayó fue la confianza en SHA-1, y ese mismo año Chrome y Firefox dejaron de aceptar los certificados de páginas seguras firmados con ella.',
+        ['Las conchas fósiles de animales marinos se forman cuando quedan enterradas en el barro del fondo del mar, así que los geólogos leen las rocas con un condicional:',
+          { linea: ['si ', O('una roca guarda conchas marinas'), ', entonces ', I('se formó bajo el mar')] },
+          'En 1835, al cruzar la cordillera entre Chile y Argentina, Charles Darwin encontró conchas marinas fósiles en rocas que están a más de 3500 m de altura.'],
+        'Como en esas rocas pasaba la primera parte, Darwin concluyó la segunda: se formaron bajo el mar, y después el terreno subió miles de metros. La regla, en cambio, no dice nada de las rocas sin conchas, porque una roca formada bajo el mar puede no guardar ninguna.',
       ],
       pregunta: {
-        texto: 'Descargas un programa, y la huella de tu archivo no coincide con la que publica la página oficial. ¿Qué puedes asegurar?',
+        texto: 'En otro cerro de los Andes, una roca no tiene conchas marinas. ¿Qué se puede asegurar sobre dónde se formó?',
         opciones: [
-          { id: 'distinto', texto: 'Que tu archivo no es el que publicó la página', correcta: true },
-          { id: 'nada', texto: 'Nada: la regla solo habla de archivos iguales', error: 'RMP78',
-            siFuera: 'Es verdad que la regla empieza por los archivos iguales. Pero prohíbe un caso, archivos iguales con huellas distintas, y las huellas que tienes son distintas.' },
-          { id: 'virus', texto: 'Que el archivo trae un virus', error: 'RMP87',
-            siFuera: 'Puede ser, pero la regla no dice por qué cambió el archivo: también pudo cortarse la descarga. Solo asegura que no es el mismo archivo.' },
+          { id: 'nada', texto: 'Nada: la regla solo habla de rocas con conchas', correcta: true },
+          { id: 'fuera', texto: 'Que se formó fuera del mar', error: 'RMP-NIEGA-P',
+            siFuera: 'Sería así si la regla dijera que toda roca formada bajo el mar guarda conchas. Pero solo dice qué pasa cuando hay conchas, y una roca del fondo del mar puede no tener ninguna.' },
+          { id: 'nunca', texto: 'Que ese cerro nunca estuvo bajo el mar', error: 'RMP87',
+            siFuera: 'Es cierto que esa roca no prueba que el cerro estuvo bajo el mar. Pero no probar algo no es probar lo contrario: sin conchas, la regla no concluye nada.' },
         ],
-        porque: 'Si fuera el mismo archivo, la huella sería la misma. Como la huella es distinta, no es el mismo archivo: es la forma indirecta, que no falla.',
+        porque: 'El condicional solo prohíbe una roca con conchas marinas que no se formó bajo el mar. Aquí no hay conchas, y saber que no pasa la primera parte no basta para concluir la segunda.',
       },
-      fuente: 'Stevens y otros, «The first collision for full SHA-1», CRYPTO 2017; Google Security Blog (23 de febrero de 2017).',
+      fuente: 'C. Darwin, Journal of Researches (1839), cruce del paso del Portillo; Aguirre-Urreta y Vennari, Rev. Asoc. Geol. Argentina 64 (2009).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_SI)
     // Así se resuelve: una regla de todos los días y un dato, con la tabla de cuatro casos (semilla + 900).
@@ -1858,12 +1862,17 @@
     // En el mundo (docs/teoria.md, 4k, 29 nov): el Código Civil cuenta el grado de parentesco subiendo al tronco común y
     // bajando al otro (art. 236), y la Ley 26771 prohíbe el nepotismo hasta el cuarto grado. La pregunta pide el camino
     // del hijo del primo hermano (sube 2, baja 3). No usa padres que pescan ni el conteo de personas (Predice: «Tres»).
+    // Revisión del Escribidor Escribano (29 nov): verificado en la web. Art. 236: en la línea colateral el grado se cuenta
+    // subiendo de un pariente al tronco común y bajando al otro, y el parentesco «produce efectos civiles sólo hasta el
+    // cuarto grado» (de ahí «efectos civiles», antes «legales»). La Ley 26771 (1997), modificada por la Ley 31299 (2021),
+    // prohíbe nombrar o contratar, o influir en ello, a parientes hasta el cuarto grado de consanguinidad y el segundo de
+    // afinidad (informes de SERVIR); la fuente nombra la ley vigente. Textos leídos en resúmenes, no en El Peruano.
     mundo: {
       hecho: 'La ley peruana cuenta el parentesco por líneas del árbol',
       parrafos: [
         ['El Código Civil del Perú mide el parentesco en grados: desde una persona se sube hasta el antepasado que comparte con la otra y se baja hasta ella. Cada línea del camino es un grado, así que tu hermano está a 2 grados de ti, tu tío a 3 y tu primo hermano a 4:',
           { linea: ['primo hermano:  sube 2 + baja 2 = 4 grados'] }],
-        'El mismo artículo dice que este parentesco tiene efectos legales solo hasta el cuarto grado, y la Ley 26771 prohíbe que un funcionario con poder de contratar contrate a sus parientes dentro de ese límite. Por eso un alcalde no puede darle un puesto en su municipalidad a su primo hermano.',
+        'El mismo artículo dice que este parentesco tiene efectos civiles solo hasta el cuarto grado, y la Ley 26771 prohíbe que un funcionario con poder de contratar nombre o contrate a sus parientes dentro de ese límite. Por eso un alcalde no puede darle un puesto en su municipalidad a su primo hermano.',
       ],
       pregunta: {
         texto: 'Un alcalde quiere contratar al hijo de su primo hermano. ¿A cuántos grados está, y lo prohíbe la Ley 26771?',
@@ -1876,7 +1885,7 @@
         ],
         porque: 'Desde el alcalde se suben 2 líneas, hasta el abuelo común, y se bajan 3, hasta el hijo del primo. Son 5 grados, uno más que el límite de la ley.',
       },
-      fuente: 'Código Civil del Perú, art. 236 (grados de parentesco); Ley 26771 y su reglamento, D. S. 021-2000-PCM (nepotismo).',
+      fuente: 'Código Civil del Perú, art. 236 (grados de parentesco); Ley 26771, modificada por la Ley 31299 (nepotismo).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_FAMILIA)
     // Así se resuelve: una cadena de dos parentescos desde «mi», con el camino dibujado (semilla + 900).
