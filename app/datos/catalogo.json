@@ -3125,7 +3125,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 69
+      "terminos": 71
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -4728,7 +4728,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 38
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
