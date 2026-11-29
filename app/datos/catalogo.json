@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 29
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 42
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -1451,7 +1451,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 43
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -2756,7 +2756,7 @@
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
       },
-      "terminos": 39
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/algebra/productos-notables.js"
     },
@@ -4523,7 +4523,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 41
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },
@@ -4990,7 +4990,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 60
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },
@@ -5042,7 +5042,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 73
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5742,7 +5742,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 32
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -5790,7 +5790,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 45
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
     },
@@ -5840,7 +5840,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 44
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -5983,7 +5983,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 56
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6653,7 +6653,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 25
+      "terminos": 26
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6742,7 +6742,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 34
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6784,7 +6784,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 23
+      "terminos": 28
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -6864,7 +6864,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 23
+      "terminos": 27
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -6908,7 +6908,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 33
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -7499,7 +7499,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 30
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7599,7 +7599,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 34
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7763,7 +7763,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 28
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7855,7 +7855,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
