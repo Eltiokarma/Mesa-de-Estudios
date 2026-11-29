@@ -287,6 +287,224 @@
       respuesta: [neg('A'), ', ', pv('36 km/h')] },
   ];
 
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (las gotas de la ducha): las luces de freno que parpadean (1), la pista
+  // del aeropuerto de Juliaca (2), la ecografía del corazón (3), el registrador de choques de un auto (4), la torre de
+  // caída libre de Bremen (5) y el chorro de la Fuente Mágica de Lima (6). Ninguno está en otra apertura, ejemplo ni
+  // «En el mundo» de contenido/ (grep del 29 nov). Las cuentas las hace el código; los datos medidos van con su fuente.
+  // Usa g = 9,8 m/s², el valor real, y no el 10 de los problemas: así tampoco repite el «10 m/s²» de la Predice de B6.
+  // Errores de las preguntas: K3, K4, K-CUADRADO, DX-RECT, MRUV-LEE-PUNTO y C-VELOCIDAD son de la cabecera; los demás
+  // (MRUV-PISTA-LINEAL, MRUV-V2-DOBLE, MRUV-SIN-V, VT-PENDIENTE, AT-DIVIDE, AT-TRIANGULO, C-RAPIDEZ-MEDIA, C-RAPIDEZ-FIJA,
+  // C-IDA-Y-VUELTA) son hipótesis de diseño, nuevas del 29 nov.
+  const MUNDO = (() => {
+    const G_ = 9.8;
+    const gM = { v: 'c-h', t: 'g', m: 'aceleración' }, hM = { v: 'c-f', t: 'h', m: 'posición' }, HM = { v: 'c-f', t: 'H', m: 'posición' };
+    const ph_ = s => ({ v: 'c-f', t: String(s), m: 'posición' });
+    const cuad = x => ({ sup: [x, '2'] });
+
+    // 1. Señal de parada de emergencia: se enciende sobre 55 km/h si el auto frena con más de 7 m/s² (Kia Seltos;
+    // propuesta del GRE/GRRF para el Reglamento 48 de la ONU, autos M1). El caso de la pregunta: de 25 a 7 m/s en 2 s.
+    const v1 = 25, v2 = 7, dt1 = 2, a1 = (v2 - v1) / dt1;
+
+    // 2. Juliaca (3825 m): densidad del aire de la atmósfera estándar internacional; a igual sustentación, la rapidez
+    // de despegue va con 1/√ρ, y con la misma aceleración la pista va con v² (v² = 2·a·Δx).
+    const hJ = 3825, TJ = 288.15 - 0.0065 * hJ, pJ = 101325 * Math.pow(TJ / 288.15, 5.25588), rhoJ = pJ / (287.05 * TJ);
+    const fraccion = rhoJ / 1.225, masRapido = Math.round((Math.sqrt(1 / fraccion) - 1) * 100);
+    const masPista = Math.round(((1 + masRapido / 100) ** 2 - 1) * 100);
+
+    // 3. Ecografía: el área bajo la curva v–t de la sangre que sale del corazón (VTI) mide de 18 a 22 cm en un adulto
+    // sano. La pregunta: un triángulo de 1,2 m/s de alto y 0,3 s de base.
+    const vPico = 1.2, tEyec = 0.3, avance = vPico * tEyec / 2;
+    const ax0 = 60, ay0 = 150, ancho = 300, alto = 110;   // la figura: ejes de la curva v–t
+    const curva = [];
+    for (let k = 0; k <= 40; k++) {
+      const s = k / 40, v = Math.sin(Math.PI * Math.pow(s, 0.8)) ** 1.3;   // sube rápido y baja más despacio
+      curva.push(`${(ax0 + s * ancho * 0.8).toFixed(1)} ${(ay0 - v * alto).toFixed(1)}`);
+    }
+    const svgEco = `<svg viewBox="0 0 400 200" width="400" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M${curva.join('L')}Z" style="fill:var(--c-f)" fill-opacity="0.28"/>
+      <path d="M${curva.join('L')}" fill="none" style="stroke:var(--c-o)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="${ax0}" y1="${ay0}" x2="${ax0 + ancho + 10}" y2="${ay0}" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="${ax0}" y1="${ay0}" x2="${ax0}" y2="${ay0 - alto - 25}" stroke="currentColor" stroke-width="2.5"/>
+      <text x="${ax0 - 12}" y="${ay0 - alto - 12}" text-anchor="end" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-o)">v</text>
+      <text x="${ax0 + ancho + 10}" y="${ay0 + 26}" text-anchor="end" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-i)">t</text>
+      <text x="${ax0 + ancho * 0.34}" y="${ay0 - 30}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--c-f)">área = Δx</text>
+      <text x="${ax0 + ancho * 0.4}" y="${ay0 + 30}" text-anchor="middle" font-size="16" style="fill:var(--muted)">un latido</text>
+    </svg>`;
+
+    // 4. Registrador de datos de choque (EDR, 49 CFR 563): guarda el Δv acumulado cada 0,01 s durante 0,25 s.
+    // La pregunta: la a–t casi horizontal en −150 m/s² durante 0,1 s.
+    const aCh = -150, tCh = 0.1, dvCh = aCh * tCh;
+    const bx = 60, by = 50, sx = 2200, sy = 0.6;   // la figura: 0,1 s son 220 px y 150 m/s² son 90 px
+    const svgAt = `<svg viewBox="0 0 400 190" width="400" height="190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="${bx}" y="${by}" width="${tCh * sx}" height="${-aCh * sy}" style="fill:var(--c-o)" fill-opacity="0.25"/>
+      <line x1="${bx}" y1="${by - aCh * sy}" x2="${bx + tCh * sx}" y2="${by - aCh * sy}" style="stroke:var(--c-h)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="${bx + tCh * sx}" y1="${by - aCh * sy}" x2="${bx + tCh * sx}" y2="${by}" style="stroke:var(--c-h)" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <line x1="${bx}" y1="${by}" x2="${bx + 300}" y2="${by}" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="${bx}" y1="${by - 30}" x2="${bx}" y2="${by + 120}" stroke="currentColor" stroke-width="2.5"/>
+      <text x="${bx - 12}" y="${by - 14}" text-anchor="end" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-h)">a</text>
+      <text x="${bx + 300}" y="${by - 10}" text-anchor="end" font-size="20" font-weight="800" font-style="italic" style="fill:var(--c-i)">t</text>
+      <text x="${bx + tCh * sx}" y="${by - 10}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--c-i)">${f(tCh, 1)} s</text>
+      <text x="${bx - 8}" y="${by - aCh * sy + 6}" text-anchor="end" font-size="17" font-weight="700" style="fill:var(--c-h)">${fm(aCh)}</text>
+      <text x="${bx + tCh * sx / 2}" y="${by + 52}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--c-o)">área = Δv</text>
+      <text x="${bx + 140}" y="${by + 128}" text-anchor="middle" font-size="16" style="fill:var(--muted)">el choque, en m/s² y en s</text>
+    </svg>`;
+
+    // 5. Torre de caída de Bremen (ZARM): 110 m de caída libre en un tubo sin aire, 4,74 s.
+    const hB = 110, tB = Math.sqrt(2 * hB / G_), vB = G_ * tB;
+
+    // 6. La Fuente Mágica del Circuito Mágico del Agua: chorro de unos 80 m. Sin aire: v₀ = √(2·g·H), t = v₀/g.
+    const HF = 80, v0F = Math.sqrt(2 * G_ * HF), tF = v0F / G_;
+
+    return {
+      aceleracion: {
+        hecho: 'Al frenar muy fuerte, las luces de freno parpadean',
+        parrafos: [
+          'Muchos autos nuevos traen una señal de parada de emergencia: cuando el auto frena de golpe, sus luces de freno parpadean varias veces por segundo en vez de quedarse prendidas. Así, quien maneja detrás entiende enseguida que no es una frenada común y tiene más tiempo para frenar.',
+          ['El auto calcula cuánto baja su velocidad en cada segundo. En el Kia Seltos, por ejemplo, la señal se enciende si va a más de 55 km/h y su aceleración pasa de 7 m/s² contra el avance:',
+            { linea: [Ma, ' = ', { frac: [Mdv, Mdt] }, ' < ', pa('−7 m/s²')] },
+            'El auto todavía avanza, pero su velocidad baja, y por eso su aceleración lleva el signo contrario al de su velocidad.'],
+        ],
+        pregunta: {
+          texto: ['Un auto que va a ', pv(`${v1} m/s`), ' frena de golpe, y ', pt(`${dt1} s`), ' después va a ', pv(`${v2} m/s`), ', todavía hacia adelante. ¿Parpadean sus luces de freno?'],
+          opciones: [
+            { id: 'c', texto: `Sí: pierde ${f(-a1, 0)} m/s cada segundo, más que 7`, correcta: true },
+            { id: 'final', texto: `No: ${v2} m/s entre ${dt1} s da ${f(v2 / dt1, 1)} m/s², menos que 7`, error: 'K4',
+              siFuera: `Dividir entre el tiempo está bien, pero hay que dividir lo que cambió la velocidad, de ${v1} m/s a ${v2} m/s, y no la velocidad del final. Ese cambio es de ${v1 - v2} m/s.` },
+            { id: 'avanza', texto: 'No: mientras avanza, su aceleración apunta hacia adelante', error: 'K3',
+              siFuera: 'Es cierto que el auto sigue yendo hacia adelante. Pero la aceleración no dice hacia dónde va, sino hacia dónde cambia su velocidad, y al frenar cambia hacia atrás.' },
+            { id: 'cuadrado', texto: `No: ${v1 - v2} entre ${dt1}² da ${f((v1 - v2) / (dt1 * dt1), 1)} m/s², menos que 7`, error: 'K-CUADRADO',
+              siFuera: 'Restar las dos velocidades está bien, pero la aceleración divide ese cambio entre el tiempo, sin elevarlo al cuadrado: m/s entre s ya da m/s².' },
+          ],
+          porque: `La velocidad bajó ${v1 - v2} m/s en ${dt1} s, así que la aceleración es ${fm(a1)} m/s²: el signo menos dice que va contra el avance. Pasa de 7 m/s², y el auto iba a ${v1 * 3.6} km/h.`,
+        },
+        fuente: 'Señal de parada de emergencia: manual del Kia Seltos y propuesta del grupo GRE/GRRF de la ONU para el Reglamento 48 (7 m/s²).',
+      },
+
+      ecuaciones: {
+        hecho: 'La pista del aeropuerto de Juliaca mide 4200 m',
+        parrafos: [
+          `El aeropuerto Inca Manco Cápac, en Juliaca, está a ${hJ} m de altura y tiene una pista de 4200 m, más de cuatro kilómetros de asfalto. Allá arriba el aire es menos denso: cada metro cúbico tiene unos dos tercios del aire que hay a la orilla del mar, y las alas de un avión se apoyan en menos aire.`,
+          [`Para despegar, un avión debe correr sobre la pista cerca de un ${masRapido} % más rápido que en Lima. Si acelera parejo desde el reposo, la pista que usa sale de esta ecuación:`,
+            { linea: [cuad(Mv), ' = 2 · ', Ma, ' · ', Mdx] },
+            'Más rapidez pide bastante más pista, y como en ese aire los motores también empujan menos, la pista de Juliaca tiene que ser larga.'],
+        ],
+        pregunta: {
+          texto: `Si un avión acelerara en Juliaca igual que en Lima, pero tuviera que despegar un ${masRapido} % más rápido, ¿cuánta más pista usaría?`,
+          opciones: [
+            { id: 'c', texto: `Casi la mitad más: unos ${masPista} % más`, correcta: true },
+            { id: 'lineal', texto: `Un ${masRapido} % más, lo mismo que crece la rapidez`, error: 'MRUV-PISTA-LINEAL',
+              siFuera: 'Es cierto que más rapidez pide más pista. Pero en la ecuación la rapidez va al cuadrado, así que la pista crece más que la rapidez, no lo mismo.' },
+            { id: 'doble', texto: `Un ${2 * masRapido} % más, el doble del ${masRapido} %`, error: 'MRUV-V2-DOBLE',
+              siFuera: `El 2 de la ecuación multiplica a la aceleración, no a la rapidez. La rapidez va al cuadrado: hay que multiplicar ${f(1 + masRapido / 100, 2)} por sí mismo, y eso no da el doble del aumento.` },
+            { id: 'igual', texto: 'La misma pista, porque acelera igual', error: 'MRUV-SIN-V',
+              siFuera: 'Es cierto que con la misma aceleración gana rapidez al mismo ritmo. Pero para llegar a una rapidez mayor necesita más tiempo, y en ese tiempo extra sigue recorriendo pista.' },
+          ],
+          porque: `Con la misma aceleración, la pista va con el cuadrado de la rapidez: ${f(1 + masRapido / 100, 2)} · ${f(1 + masRapido / 100, 2)} ≈ ${f(1 + masPista / 100, 2)}, es decir, unos ${masPista} % más de pista.`,
+        },
+        fuente: 'Pista de 4200 m a 3825 m: documento de la OACI (2013); densidad del aire de la atmósfera estándar internacional (cálculo propio).',
+      },
+
+      vt: {
+        hecho: 'El ecógrafo mide cuánto avanza tu sangre en cada latido',
+        parrafos: [
+          'Con una ecografía del corazón, el médico mide la velocidad de la sangre que sale hacia la aorta, la arteria más grande del cuerpo, y la pantalla la dibuja como una gráfica de velocidad contra tiempo. En cada latido, la línea sube rápido, llega a su punto más alto y vuelve a bajar hasta cero.',
+          ['El área bajo esa curva es cuánto avanzó la sangre en un latido, y en un adulto sano suele medir de 18 cm a 22 cm:',
+            { linea: [Mdx, ' = área bajo la gráfica v–t'] },
+            'Si el área sale mucho más chica, el corazón está empujando poca sangre en cada latido, y el médico se entera sin tocar el corazón.'],
+        ],
+        figura: { svg: svgEco, alt: 'La gráfica velocidad–tiempo de la sangre en un latido: la línea sube rápido desde cero, llega a un punto alto y baja hasta cero. El área sombreada bajo la línea es lo que avanzó la sangre.' },
+        pregunta: {
+          texto: ['En otra persona, la velocidad de su sangre sube de cero a ', pv(`${f(vPico, 1)} m/s`), ' y vuelve a cero en ', pt(`${f(tEyec, 1)} s`), ', casi como un triángulo. ¿Cuánto avanza su sangre en ese latido?'],
+          opciones: [
+            { id: 'c', texto: [pdx(`${f(avance * 100, 0)} cm`)], correcta: true },
+            { id: 'rect', texto: [pdx(`${f(2 * avance * 100, 0)} cm`), ': base por altura'], error: 'DX-RECT',
+              siFuera: 'Calcular el área bajo la línea es el camino correcto. Pero esa línea forma casi un triángulo, no un rectángulo: la sangre no fue todo el latido a su velocidad más alta.' },
+            { id: 'divide', texto: [pdx(`${f(vPico / tEyec, 0)} m`), `: ${f(vPico, 1)} entre ${f(tEyec, 1)}`], error: 'VT-PENDIENTE',
+              siFuera: 'Dividir la velocidad entre el tiempo da cuánto cambia la velocidad en cada segundo, que es la pendiente. Lo que avanzó la sangre es el área bajo la línea, que multiplica.' },
+            { id: 'punto', texto: [pdx(`${f(vPico, 1)} m`), ': lo que marca el punto más alto'], error: 'MRUV-LEE-PUNTO',
+              siFuera: 'El punto más alto de la gráfica es una velocidad, en m/s, y dice qué tan rápido iba la sangre en ese instante. Lo que avanzó en todo el latido es el área bajo la línea.' },
+          ],
+          porque: `Lo que avanza la sangre es el área bajo la gráfica, y la de un triángulo es la mitad de base por altura: ½ · ${f(tEyec, 1)} · ${f(vPico, 1)} da ${f(avance, 2)} m, es decir, ${f(avance * 100, 0)} cm.`,
+        },
+        fuente: 'Integral velocidad–tiempo del tracto de salida del ventrículo izquierdo, de 18 a 22 cm: revisión en The Ultrasound Journal, 2020.',
+      },
+
+      graficas: {
+        hecho: 'El registrador del auto guarda cuánto cambió su velocidad',
+        parrafos: [
+          'Muchos autos con bolsas de aire llevan un registrador de datos, una especie de caja negra que se activa en un choque. En Estados Unidos, la norma pide que guarde, cada centésima de segundo y durante un cuarto de segundo, cuánto ha cambiado ya la velocidad del auto desde que empezó el golpe.',
+          ['El registrador no mide la velocidad: mide la aceleración con un sensor y va sumando el área bajo su gráfica a–t, que es lo que cambió la velocidad:',
+            { linea: [Mdv, ' = área bajo la gráfica a–t'] },
+            'Con ese dato, quienes investigan un choque saben qué tan fuerte fue el golpe que recibieron las personas que iban adentro.'],
+        ],
+        figura: { svg: svgAt, alt: `La gráfica aceleración–tiempo de un choque: una línea horizontal en ${fm(aCh)} m/s² que dura ${f(tCh, 1)} s, debajo del eje, con el área sombreada que es lo que cambió la velocidad.` },
+        pregunta: {
+          texto: ['En un choque, la gráfica a–t del registrador es casi una horizontal en ', pa(`${fm(aCh)} m/s²`), ' durante ', pt(`${f(tCh, 1)} s`), '. ¿Cuánto cambió la velocidad del auto?'],
+          opciones: [
+            { id: 'c', texto: [pv(`${fm(dvCh)} m/s`), `, unos ${f(-dvCh * 3.6, 0)} km/h menos`], correcta: true },
+            { id: 'divide', texto: [pv(`${fm(aCh / tCh)} m/s`), `: ${f(-aCh, 0)} entre ${f(tCh, 1)}`], error: 'AT-DIVIDE',
+              siFuera: 'Usar los dos datos de la gráfica está bien, pero el área de un rectángulo multiplica la altura por la base, no las divide. Un auto no cambia su velocidad en miles de m/s.' },
+            { id: 'punto', texto: [pv(`${fm(aCh)} m/s`), ': lo que marca la línea'], error: 'MRUV-LEE-PUNTO',
+              siFuera: 'La línea marca la aceleración, cuánto cambia la velocidad en cada segundo. El choque duró solo una décima de segundo, así que la velocidad cambió una décima de eso.' },
+            { id: 'triangulo', texto: [pv(`${fm(dvCh / 2)} m/s`), ': la mitad de base por altura'], error: 'AT-TRIANGULO',
+              siFuera: 'Buscar el área es lo correcto, pero una línea horizontal deja bajo ella un rectángulo, no un triángulo: el área es base por altura, sin dividir entre dos.' },
+          ],
+          porque: `El cambio de velocidad es el área bajo la a–t, aquí un rectángulo: ${fm(aCh)} · ${f(tCh, 1)} da ${fm(dvCh)} m/s, unos ${f(-dvCh * 3.6, 0)} km/h que el auto perdió en una décima de segundo.`,
+        },
+        fuente: 'Registrador de datos de eventos y su cambio de velocidad longitudinal, de 0 a 250 ms: norma 49 CFR 563 de Estados Unidos (NHTSA).',
+      },
+
+      caidaReposo: {
+        hecho: 'Una cápsula cae 110 m por un tubo sin aire',
+        parrafos: [
+          `En la ciudad alemana de Bremen hay una torre de 146 m con un tubo adentro, del que los científicos sacan casi todo el aire antes de cada prueba. Desde arriba sueltan una cápsula con un experimento, que cae ${hB} m y llega al fondo en ${f(tB, 2)} s, sobre un depósito de bolitas de espuma que la frena.`,
+          ['Sin aire que la frene, la cápsula está en caída libre desde el reposo, y su tiempo sale de la regla, con g = 9,8 m/s², su valor real:',
+            { linea: [hM, ' = ½ · ', gM, ' · ', cuad(Mt)] },
+            { linea: [ph_(hB), ' = ½ · ', pa('9,8'), ' · ', cuad(Mt), '   →   ', Mt, ' ≈ ', pt(`${f(tB, 2)} s`)] },
+            'Durante esos segundos, los experimentos de adentro se comportan como en una nave en órbita, y así se estudian llamas, líquidos y cristales sin salir de la Tierra.'],
+        ],
+        pregunta: {
+          texto: '¿Con qué rapidez llega la cápsula al fondo del tubo, justo antes de las bolitas de espuma?',
+          opciones: [
+            { id: 'c', texto: [`Unos `, pv(`${f(vB, 0)} m/s`), `, más de ${Math.floor(vB * 3.6 / 10) * 10} km/h`], correcta: true },
+            { id: 'media', texto: ['Unos ', pv(`${f(hB / tB, 0)} m/s`), `: ${hB} m entre ${f(tB, 2)} s`], error: 'C-RAPIDEZ-MEDIA',
+              siFuera: `Dividir la altura entre el tiempo da la rapidez media de toda la caída. Pero la cápsula sale quieta y gana rapidez todo el tiempo, así que al final va al doble de esa media.` },
+            { id: 'g', texto: ['Unos ', pv('9,8 m/s'), ', porque la gravedad no cambia'], error: 'C-VELOCIDAD',
+              siFuera: 'Es cierto que la gravedad no cambia mientras cae. Pero 9,8 m/s² es cuánto gana su velocidad en cada segundo, no la velocidad, que sigue creciendo segundo a segundo.' },
+            { id: 'cuadrado', texto: ['Unos ', pv(`${f(G_ * tB * tB, 0)} m/s`), `: 9,8 · ${f(tB, 2)}²`], error: 'K-CUADRADO',
+              siFuera: 'Multiplicar la gravedad por el tiempo es el camino. Pero la velocidad crece con t, sin elevarlo al cuadrado; el cuadrado va en la altura, en la fórmula de h.' },
+          ],
+          porque: `Desde el reposo, la velocidad crece 9,8 m/s en cada segundo, así que en ${f(tB, 2)} s llega a 9,8 · ${f(tB, 2)} ≈ ${f(vB, 0)} m/s. Es el doble de su rapidez media, porque salió quieta.`,
+        },
+        fuente: 'Torre de caída de Bremen: 110 m de caída libre en 4,74 s, en un tubo vaciado de aire (ZARM, Universidad de Bremen; ESA).',
+      },
+
+      caida: {
+        hecho: 'La Fuente Mágica de Lima lanza agua a 80 m',
+        parrafos: [
+          `En el Circuito Mágico del Agua, en Lima, la Fuente Mágica lanza un chorro de agua hacia arriba que llega a unos ${HF} m, más alto que un edificio de veinte pisos. Para llegar tan alto, el agua tiene que salir de la boquilla muy rápido, porque la gravedad le quita velocidad durante toda la subida.`,
+          ['Sin contar el aire, la velocidad del agua baja 9,8 m/s en cada segundo de subida, y en la punta del chorro llega a cero:',
+            { linea: ['0 = ', cuad(Mv0), ' − 2 · ', gM, ' · ', HM] },
+            { linea: [Mv0, ' = √(2 · ', pa('9,8'), ' · ', ph_(HF), ') ≈ ', pv(`${f(v0F, 0)} m/s`), ' ≈ ', pv(`${f(v0F * 3.6, 0)} km/h`)] },
+            'El aire frena bastante a un chorro tan alto, así que las bombas de la fuente tienen que lanzar el agua todavía más rápido que eso.'],
+        ],
+        pregunta: {
+          texto: `Sin contar el aire, ¿cuánto tarda el agua en subir desde la boquilla hasta la punta del chorro, a ${HF} m?`,
+          opciones: [
+            { id: 'c', texto: ['Unos ', pt(`${f(tF, 0)} s`)], correcta: true },
+            { id: 'fija', texto: ['Unos ', pt(`${f(HF / v0F, 0)} s`), `: ${HF} m entre ${f(v0F, 0)} m/s`], error: 'C-RAPIDEZ-FIJA',
+              siFuera: `Dividir la altura entre la rapidez serviría si el agua subiera siempre a ${f(v0F, 0)} m/s. Pero va perdiendo rapidez al subir, así que tarda más que eso.` },
+            { id: 'vuelta', texto: ['Unos ', pt(`${f(2 * tF, 0)} s`), ', lo que tarda en subir y volver a bajar'], error: 'C-IDA-Y-VUELTA',
+              siFuera: 'Es cierto que el agua tarda lo mismo en subir que en bajar. Pero la pregunta pide solo la subida, que es la mitad del viaje completo.' },
+          ],
+          porque: `Sin aire, el agua pierde 9,8 m/s en cada segundo de subida, y para perder sus ${f(v0F, 0)} m/s necesita ${f(v0F, 0)} ÷ 9,8, unos ${f(tF, 0)} s. Después tarda otro tanto en bajar.`,
+        },
+        fuente: 'Chorro de unos 80 m de la Fuente Mágica, Circuito Mágico del Agua (récord Guinness de 2007): agencia Andina y El Espectador.',
+      },
+    };
+  })();
+
   const aceleracion = {
     id: 'aceleracion',
     titulo: 'La aceleración',
@@ -366,6 +584,7 @@
       ecuacion: [Ma, ' = ', { frac: [Mdv, Mdt] }, ' = ', { frac: [[{ llave: [Mv], nota: 'al final', color: 'c-o' }, ' − ', { llave: [Mv0], nota: 'al inicio', color: 'c-o' }], Mdt] }, '   →   ', Mv, ' = ', Mv0, ' + ', Ma, ' · ', Mt],
       condicion: 'la aceleración no cambia y t se cuenta desde el instante en que la velocidad vale v₀. Si a cambia, Δv ÷ Δt da solo la aceleración media del tramo, y v = v₀ + a·t ya no sirve para un instante cualquiera.',
     },
+    mundo: MUNDO.aceleracion,
     resuelve: {
       pieza: 'fis-combi',
       generar(s) {
@@ -861,6 +1080,7 @@
         '   ·   ', { llave: [{ sup: [Mv, '2'] }, ' = ', { sup: [Mv0, '2'] }, ' + 2', Ma, Mdx], nota: ['sin ', Mt] }],
       condicion: 'la aceleración no cambia en el tramo y se escribe con su signo. Si la combi frena hasta v = 0, el tramo termina ahí: se queda quieta, y las ecuaciones seguirían contando un retroceso que no ocurre.',
     },
+    mundo: MUNDO.ecuaciones,
     resuelve: {
       pieza: 'fis-combi',
       generar(s) {
@@ -1281,6 +1501,7 @@
         areas: [{ puntos: [[0, 6], [4, 0]], color: 'f', rotulo: 'área +' }, { puntos: [[4, 0], [6, -3]], color: 'f', rotulo: 'área −' }],
         escalones: [{ t: 0.5, dt: 1, v: 5.25, a: -1.5, rotulo: 'pendiente: a' }] }),
     },
+    mundo: MUNDO.vt,
     resuelve: {
       pieza: 'fis-mruv',
       generar(s) {
@@ -1708,6 +1929,7 @@
       ecuacion: [Mx, ' = ', Mx0, ' + ', Mv0, Mt, ' + ½', Ma, Mt2, '   ·   ', Mv, ' = ', { llave: ['inclinación'], nota: 'de x–t', color: 'c-o' }, '   ·   ', Mdv, ' = ', { llave: ['área'], nota: 'bajo a–t', color: 'c-o' }],
       condicion: 'la aceleración de cada móvil no cambia en el tramo que se mira. Si cambia, la x–t deja de ser una sola parábola y la a–t deja de ser una sola horizontal: hay que leer cada tramo por separado.',
     },
+    mundo: MUNDO.graficas,
     resuelve: {
       pieza: 'fis-mruv',
       generar(s) {
@@ -2066,6 +2288,7 @@
         pelotas: [{ y: 0, chica: true, rotulo: 'canica', marcas: PASOS_B5.slice(0, 4) }, { y: 0, grande: true, rotulo: 'piedra', marcas: PASOS_B5.slice(0, 4) }],
         alt: 'El pabellón con la canica y la piedra en el patio y sus posiciones cada 0,2 s, iguales; una flecha violeta h baja desde la ventana, a 3,2 m, hasta el patio.' })),
     },
+    mundo: MUNDO.caidaReposo,
     resuelve: {
       pieza: 'fis-mruv',
       generar(s) {
@@ -2435,6 +2658,7 @@
       condicion: 'no hay aire, el movimiento ocurre cerca del suelo e y se mide hacia arriba desde donde sale; con ese eje, a = −g. Si se pone el 0 en otro lugar, como el patio, hay que sumar la altura de salida, y₀.',
       dibujo: pelotaB6(20, 2, { g: { texto: 'g' } }),
     },
+    mundo: MUNDO.caida,
     resuelve: {
       pieza: 'fis-mruv',
       generar(s) {

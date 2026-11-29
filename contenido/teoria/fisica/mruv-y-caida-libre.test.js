@@ -881,3 +881,26 @@ test('redacción: el distractor `por` del tiempo de vuelo nombra su error', () =
   }
   assert.ok(vistos > 0);
 });
+
+// ---------- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k) ----------
+test('«En el mundo»: las seis ideas lo traen después de la regla, con fuente, y la respuesta cuadra con un cálculo aparte', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente && i.mundo.pregunta.porque, `${i.id}: mundo con fuente y porque`);
+    assert.equal(i.mundo.pregunta.opciones.filter(o => o.correcta).length, 1, i.id);
+  }
+  const correcta = id => plano(idea(id).mundo.pregunta.opciones.find(o => o.correcta).texto);
+  // B1: de 25 a 7 m/s en 2 s → −9 m/s², más fuerte que los 7 m/s² de la señal.
+  assert.match(correcta('aceleracion'), /^Sí: pierde 9 m\/s/);
+  // B2: 21 % más de rapidez → 1,21² = 1,4641, unos 46 % más de pista.
+  assert.match(correcta('ecuaciones-mruv'), /46 %/);
+  // B3: triángulo de 1,2 m/s y 0,3 s → 0,18 m.
+  assert.equal(correcta('pendiente-aceleracion'), '18 cm');
+  // B4: −150 m/s² durante 0,1 s → −15 m/s, 54 km/h.
+  assert.match(correcta('graficas-xt-at'), /^−15 m\/s, unos 54 km\/h/);
+  // B5: 110 m con g = 9,8 → t = 4,74 s y v = 46 m/s.
+  assert.match(plano(idea('caida-reposo').mundo.parrafos[0]), /4,74 s/);
+  assert.match(correcta('caida-reposo'), /46 m\/s/);
+  // B6: 80 m con g = 9,8 → v₀ ≈ 39,6 m/s y unos 4 s de subida.
+  assert.equal(correcta('caida-libre'), 'Unos 4 s');
+});
