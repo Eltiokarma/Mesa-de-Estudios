@@ -16,6 +16,9 @@ test('Impulso y choques: seis ideas completas y noventa ejemplos, con calidad 2'
   const glosario = Glosario.porIdea(def);
   for (const [n, idea] of def.ideas.entries()) {
     for (const momento of ['lee', 'juega', 'predice', 'mira', 'regla', 'resuelve', 'ahoraTu']) assert.ok(idea[momento], `${idea.id}: ${momento}`);
+    // «En el mundo» (28 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+    assert.deepEqual(Teoria.momentosDe(idea), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu']);
+    assert.ok(idea.mundo && idea.mundo.fuente, `${idea.id}: mundo con fuente`);
     assert.equal(idea.ejemplos.length, 15, idea.id);
     for (const nivel of [1, 2, 3]) assert.equal(idea.ejemplos.filter(e => e.nivel === nivel).length, 5, `${idea.id}: nivel ${nivel}`);
     assert.ok(glosario[n].length >= 2 && glosario[n].length <= 4, `${idea.id}: estrena ${glosario[n].length} términos`);

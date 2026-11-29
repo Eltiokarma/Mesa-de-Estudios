@@ -1668,6 +1668,226 @@
       invitaciones: [{ texto: j.mision.texto, logrado: j.mision.logrado,
         bien: j.mision.bien, testigo: j.mision.testigo }] };
   };
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (dos monedas de un sol que chocan): el granizo del altiplano (1), las
+  // cucharas de una turbina Pelton (2), el nado a chorro de la pota (3), el martinete que clava pilotes (4), la prueba de rebote
+  // de las pelotas de fútbol (5) y el salto de Fosbury (6). Las cuentas las hace el código; los datos van con su fuente.
+  // Ninguno trae la respuesta de una Predice (6 kg·m/s, −10 N, 1 m/s, 1 m/s, 0,8 y 3 m/s): por eso la rapidez del granizo
+  // se escribe 11,2 m/s y el coeficiente de la pelota se da con dos decimales.
+  const MUNDO = (() => {
+    const icM = { v: 'c-f', t: 'm' }, icV = { v: 'c-o', t: 'v' }, icP = { v: 'c-i', t: 'p' }, icDP = ['Δ', icP];
+    const sb = (a, b) => ({ sub: [a, b] });
+    const coma = (n, d) => n.toFixed(d).replace('.', ',');
+    const flecha = (x1, y1, x2, y2, estilo, w = 4) => {
+      const a = Math.atan2(y2 - y1, x2 - x1), p = 12, s = 0.45, n = v => v.toFixed(1);
+      return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2 - 6 * Math.cos(a))}" y2="${n(y2 - 6 * Math.sin(a))}" style="stroke:${estilo}" stroke-width="${w}" stroke-linecap="round"/>
+        <path d="M${n(x2)} ${n(y2)}L${n(x2 - p * Math.cos(a - s))} ${n(y2 - p * Math.sin(a - s))}L${n(x2 - p * Math.cos(a + s))} ${n(y2 - p * Math.sin(a + s))}Z" style="fill:${estilo}"/>`;
+    };
+
+    // 1. Granizo de 2,5 cm (unos 40 km/h, el borde bajo del intervalo de NSSL para 1 pulgada) frente a una gota de 5 mm
+    // (unos 9 m/s, Gunn y Kinzer, 1949). Densidad del hielo del granizo, 900 kg/m³; del agua, 1000 kg/m³.
+    const esfera = (dm, rho) => rho * 4 / 3 * Math.PI * (dm / 2) ** 3;
+    const mG = esfera(0.025, 900), vG = 40 / 3.6, mL = esfera(0.005, 1000), vL = 9;
+    const pG = mG * vG, pL = mL * vL, veces = Math.floor(pG / pL / 10) * 10;
+
+    // 2. Cuchara ideal que devuelve el agua con la misma rapidez: 4 kg a 60 m/s.
+    const qm = 4, qv = 60, qI = qm * (-qv - qv);
+    const svgPelton = `<svg viewBox="0 0 460 230" width="460" height="230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="230" y1="10" x2="230" y2="220" style="stroke:var(--line)" stroke-width="2"/>
+      <text x="115" y="30" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">Placa plana</text>
+      ${flecha(20, 115, 150, 115, 'var(--c-o)', 6)}
+      <rect x="156" y="55" width="12" height="120" rx="3" style="fill:var(--line)" stroke="currentColor" stroke-width="2.5"/>
+      ${flecha(150, 104, 150, 62, 'var(--muted)', 3)}${flecha(150, 126, 150, 168, 'var(--muted)', 3)}
+      <text x="115" y="205" text-anchor="middle" font-size="16" style="fill:var(--muted)">el agua sale de costado</text>
+      <text x="345" y="30" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">Cuchara Pelton</text>
+      ${flecha(250, 115, 368, 115, 'var(--c-o)', 6)}
+      <path d="M392 58 Q330 115 392 172" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+      ${flecha(352, 96, 262, 74, 'var(--c-o)', 4)}${flecha(352, 134, 262, 156, 'var(--c-o)', 4)}
+      <text x="345" y="205" text-anchor="middle" font-size="16" style="fill:var(--muted)">el agua vuelve hacia atrás</text>
+    </svg>`;
+
+    // 3. Pota quieta de 12 kg que lanza 0,6 kg de agua a 8 m/s hacia atrás.
+    const pm = 12, am = 0.6, av = 8, pv = am * av / pm;
+
+    // 4. Martinete de caída: martillo de 3 t sobre un pilote de 1 t que bajan juntos. Lo que sigue como movimiento es
+    // mM ÷ (mM + mP), el factor de la fórmula de Hiley con e = 0.
+    const hM = 3, hP = 1;
+
+    // 5. Prueba FIFA Quality Pro: 2 m sobre una placa de acero, rebote de 135 cm a 155 cm.
+    const H = 2, hBaja = 1.35, hAlta = 1.55, eBaja = Math.sqrt(hBaja / H), eAlta = Math.sqrt(hAlta / H);
+    const h1 = 1.5, e2 = h1 / H, h2 = h1 * e2, hE = h1 * Math.sqrt(e2);
+
+    // 6. El saltador arqueado: tres partes con su masa y su altura respecto de la barra (cm, arriba positivo).
+    const partes = [[28, 10], [21, -15], [21, -15]];
+    const mTot = partes.reduce((s, [m]) => s + m, 0), yCM = partes.reduce((s, [m, y]) => s + m * y, 0) / mTot;
+    const ySimple = partes.reduce((s, [, y]) => s + y, 0) / partes.length, ySuma = partes.reduce((s, [, y]) => s + y, 0);
+    const svgFlop = (() => {
+      const yb = 125, esc = 3, Y = cm => yb - cm * esc;
+      const pt = [[118, Y(-15)], [210, Y(10)], [302, Y(-15)]];
+      const ctrl = 2 * Y(10) - (Y(-15) + Y(-15)) / 2; // la curva pasa por la cadera en su punto medio
+      return `<svg viewBox="0 0 420 240" width="420" height="240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="40" y1="${yb}" x2="380" y2="${yb}" stroke="currentColor" stroke-width="4" stroke-dasharray="14 8"/>
+      <text x="380" y="${yb - 10}" text-anchor="end" font-size="16" style="fill:var(--muted)">barra</text>
+      <path d="M${pt[0][0]} ${pt[0][1]} Q210 ${ctrl} ${pt[2][0]} ${pt[2][1]}" fill="none" style="stroke:var(--line)" stroke-width="16" stroke-linecap="round"/>
+      ${pt.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" style="fill:var(--c-f)"/>`).join('')}
+      <text x="${pt[0][0]}" y="${pt[0][1] + 34}" text-anchor="middle" font-size="16" style="fill:var(--c-f)">cabeza y hombros, 21 kg</text>
+      <text x="210" y="${pt[1][1] - 18}" text-anchor="middle" font-size="16" style="fill:var(--c-f)">cadera y tronco, 28 kg</text>
+      <text x="${pt[2][0]}" y="${pt[2][1] + 34}" text-anchor="middle" font-size="16" style="fill:var(--c-f)">piernas, 21 kg</text>
+    </svg>`;
+    })();
+
+    return {
+      'cantidad-movimiento': {
+        hecho: 'El granizo golpea el techo mucho más que la lluvia',
+        parrafos: [
+          `En el altiplano, una granizada suena sobre los techos de calamina como una lluvia de piedras y puede romper las hojas de la quinua y de la papa. Una gota de lluvia grande, de unos 5 mm, cae a unos ${vL} m/s, y un granizo de 2,5 cm cae a unos 40 km/h, que son ${coma(vG, 1)} m/s.`,
+          [`El granizo cae apenas un poco más rápido, pero su masa, unos ${Math.round(mG * 1000)} g de hielo, es más de cien veces la de la gota; con las masas en kilogramos:`,
+            { linea: [sb(icP, 'gota'), ` ≈ ${coma(mL, 6)} · ${vL} ≈ ${coma(pL, 4)} kg·m/s`] },
+            { linea: [sb(icP, 'granizo'), ` ≈ ${coma(mG, 4)} · ${coma(vG, 1)} ≈ ${coma(pG, 2)} kg·m/s`] },
+            `Por eso cada granizo trae más de ${veces} veces la cantidad de movimiento de una gota, y todo ese movimiento lo tienen que detener el techo o la planta.`],
+        ],
+        pregunta: {
+          texto: 'En una granizada, un granizo tiene 8 veces la masa de otro y cae 1,5 veces más rápido. ¿Cuántas veces mayor es su cantidad de movimiento?',
+          opciones: [
+            { id: 'c', texto: '12 veces mayor', correcta: true },
+            { id: 'masa', texto: '8 veces mayor, porque lo que manda es la masa', error: 'CM-MASA',
+              siFuera: 'Bien ver que la masa pesa mucho en la cuenta. Pero la cantidad de movimiento es la masa por la velocidad, y este granizo además cae más rápido: falta multiplicar también por 1,5.' },
+            { id: 'rapidez', texto: '1,5 veces mayor, porque lo que manda es la rapidez', error: 'CM-RAPIDEZ',
+              siFuera: 'Bien usar que cae 1,5 veces más rápido. Pero la masa también entra en la cantidad de movimiento, y aquí es 8 veces mayor: falta multiplicar por 8.' },
+            { id: 'suma', texto: '9,5 veces mayor, sumando los dos aumentos', error: 'CM-SUMA',
+              siFuera: 'Bien tomar en cuenta la masa y la rapidez a la vez. Pero la masa y la velocidad se multiplican en la fórmula, así que sus aumentos también se multiplican: 8 por 1,5, no 8 más 1,5.' },
+          ],
+          porque: 'La cantidad de movimiento es la masa por la velocidad, así que los dos aumentos se multiplican: 8 · 1,5 da 12. Por eso un granizo algo más grande y más rápido golpea mucho más.',
+        },
+        fuente: 'Rapidez del granizo: NSSL de la NOAA; de las gotas: Gunn y Kinzer (1949). Masas calculadas con la densidad del hielo y del agua.',
+      },
+
+      impulso: {
+        hecho: 'Las cucharas de una turbina Pelton devuelven el agua',
+        parrafos: [
+          'En la central Cañón del Pato, en Áncash, el agua baja por tuberías y sale por boquillas en chorros muy rápidos que golpean una rueda llena de cucharas. Esa rueda se llama turbina Pelton, y cada cuchara parte el chorro en dos y lo devuelve casi hacia atrás, con un giro de unos 165°.',
+          ['Una placa plana dejaría al agua sin velocidad a lo largo del chorro; la cuchara la hace volver con casi la misma rapidez v:',
+            { linea: ['placa:   ', icDP, ' = ', icM, ' · (0 − ', icV, ') = −', icM, ' · ', icV] },
+            { linea: ['cuchara:   ', icDP, ' ≈ ', icM, ' · (−', icV, ' − ', icV, ') = −2 · ', icM, ' · ', icV] },
+            'Con la cuchara, cada kilogramo de agua recibe casi el doble de impulso, y como el agua empuja a la rueda con un impulso igual y contrario, la mueve con casi el doble de fuerza.'],
+        ],
+        figura: { svg: svgPelton, alt: 'Dos chorros de agua iguales. A la izquierda, el chorro choca con una placa plana y el agua sale de costado, hacia arriba y hacia abajo. A la derecha, el chorro entra en una cuchara curva y el agua vuelve hacia atrás, casi por donde vino.' },
+        pregunta: {
+          texto: `Una cuchara ideal devuelve el agua con la misma rapidez. Llegan ${qm} kg de agua a ${qv} m/s, positivo hacia la rueda. ¿Qué impulso recibe esa agua?`,
+          opciones: [
+            { id: 'c', texto: `${f(qI, 0)} N·s`, correcta: true },
+            { id: 'placa', texto: `${f(qI / 2, 0)} N·s`, error: 'IC-PLACA',
+              siFuera: `Bien el signo: la cuchara empuja el agua hacia atrás. Pero así sale si el agua solo se frenara hasta cero, como en la placa; aquí además vuelve a ${qv} m/s hacia el otro lado.` },
+            { id: 'cero', texto: '0 N·s', error: 'IC-RAPIDEZ',
+              siFuera: 'Es cierto que la rapidez no cambia. Pero el impulso cambia la velocidad, que tiene sentido, y el agua pasa de ir hacia la rueda a ir en sentido contrario: su velocidad sí cambia.' },
+            { id: 'signo', texto: `+${f(-qI, 0)} N·s`, error: 'IC-PRED-SIGNO',
+              siFuera: `Bien el tamaño del cambio. Pero la velocidad final es −${qv} m/s y la inicial +${qv} m/s, así que el cambio es negativo: la cuchara empuja el agua hacia atrás.` },
+          ],
+          porque: `El cambio es la velocidad final menos la inicial: −${qv} − ${qv} da −${2 * qv} m/s, y por ${qm} kg da ${f(qI, 0)} N·s. Es el doble de lo que daría el agua frenada hasta cero.`,
+        },
+        fuente: 'Desvío de unos 165° en las cucharas Pelton: guías de diseño de turbinas; turbinas Pelton de Cañón del Pato: ANDRITZ.',
+      },
+
+      conservacion: {
+        hecho: 'La pota nada lanzando agua hacia atrás',
+        parrafos: [
+          'La pota, o calamar gigante, es una de las pescas más grandes del Perú: en 2023 se desembarcaron unas 581 000 toneladas en puertos como Paita. Para escapar o atacar rápido, la pota no depende de sus aletas, sino que llena de agua su manto y la expulsa de golpe por un tubo llamado sifón.',
+          ['La pota y el agua de su manto parten del reposo, y el empujón entre ellas es una fuerza interna del sistema, así que la suma sigue en cero:',
+            { linea: [sb({ v: 'c-i', t: 'P' }, 'total'), ' = ', sb(icM, 'pota'), ' · ', sb(icV, 'pota'), ' + ', sb(icM, 'agua'), ' · ', sb(icV, 'agua'), ' = 0'] },
+            'Si el agua sale hacia atrás, la pota sale hacia adelante, más despacio porque tiene más masa. Las motos acuáticas avanzan con la misma regla, empujando agua hacia atrás.'],
+        ],
+        pregunta: {
+          texto: `Una pota de ${f(pm, 0)} kg está quieta y lanza hacia atrás ${f(am, 1)} kg de agua a ${f(av, 0)} m/s. Sin contar el roce del agua, ¿con qué velocidad sale la pota?`,
+          opciones: [
+            { id: 'c', texto: `${f(pv, 1)} m/s hacia adelante`, correcta: true },
+            { id: 'igual', texto: `${f(av, 0)} m/s hacia adelante, como el chorro`, error: 'IC-PRED-IGUALES',
+              siFuera: `Bien el sentido: la pota sale al revés que el agua. Pero tiene ${f(pm / am, 0)} veces la masa del chorro, así que para compensar su cantidad de movimiento le basta mucha menos rapidez.` },
+            { id: 'atras', texto: `${f(pv, 1)} m/s hacia atrás, con el agua`, error: 'IC-PRED-SENTIDO',
+              siFuera: 'Bien el tamaño. Pero si la pota también fuera hacia atrás, la suma de las dos cantidades de movimiento ya no sería cero, y sin fuerza externa tiene que seguir en cero.' },
+            { id: 'multiplica', texto: `${f(pm * av / am, 0)} m/s hacia adelante`, error: 'IC-PRED-PROPORCIONAL',
+              siFuera: 'Bien comparar las masas de la pota y del agua. Pero dividiste al revés: la pota, con más masa, sale más despacio que el chorro, no más rápido.' },
+          ],
+          porque: `La suma sigue en cero: el agua lleva ${f(am, 1)} · ${f(av, 0)} = ${f(am * av, 1)} kg·m/s hacia atrás y la pota, ${f(am * av, 1)} kg·m/s hacia adelante. Entre ${f(pm, 0)} kg, da ${f(pv, 1)} m/s.`,
+        },
+        fuente: 'Desembarque de pota en 2023: Produce, citado por El Peruano; nado a chorro de los calamares: Anderson y Grosenbaugh, J. Exp. Biol., 2005.',
+      },
+
+      'elastico-inelastico': {
+        hecho: 'Para clavar pilotes conviene un martillo pesado',
+        parrafos: [
+          'Muchos puentes y muelles que se levantan sobre suelo blando se apoyan en pilotes, columnas largas de acero o de concreto que se clavan en el suelo a golpes. Una de las máquinas que los clavan, el martinete de caída, levanta un martillo de varias toneladas y lo suelta sobre la cabeza del pilote, una y otra vez.',
+          ['En cada golpe, el martillo y el pilote bajan juntos, como dos cuerpos que quedan unidos, y solo esta fracción de la energía cinética sigue como movimiento:',
+            { linea: [{ frac: [[sb('E', 'C,después')], [sb('E', 'C,antes')]] }, ' = ', { frac: [[sb(icM, 'martillo')], [sb(icM, 'martillo'), ' + ', sb(icM, 'pilote')]] }] },
+            'El resto se va en calor y en aplastar el pilote, y por eso los manuales prefieren un martillo pesado que cae poco a uno liviano que cae desde alto.'],
+        ],
+        pregunta: {
+          texto: `Un martillo de ${hM} t golpea un pilote de ${hP} t, y los dos bajan juntos. ¿Qué fracción de la energía cinética del martillo sigue como movimiento justo después?`,
+          opciones: [
+            { id: 'c', texto: `${hM}/${hM + hP}`, correcta: true },
+            { id: 'toda', texto: 'Toda, porque la cantidad de movimiento se conserva', error: 'CH-P-EC',
+              siFuera: 'Es cierto que la cantidad de movimiento se conserva en el golpe. Pero conservarla no obliga a conservar la energía cinética, y cuando los cuerpos quedan unidos siempre se pierde una parte.' },
+            { id: 'mitad', texto: 'La mitad, como en todo choque en que quedan unidos', error: 'CH-MITAD',
+              siFuera: 'Bien recordar que se pierde una parte. Pero la mitad queda solo cuando las dos masas son iguales; aquí el martillo tiene más masa que el pilote y conserva más.' },
+            { id: 'pilote', texto: `${hP}/${hM + hP}, la parte de la masa que es pilote`, error: 'CH-FRACCION-INVERSA',
+              siFuera: 'Bien comparar cada masa con la masa total. Pero la parte que sigue como movimiento es la del martillo: cuanto más pesado es, más rápido sigue bajando el conjunto.' },
+          ],
+          porque: `El conjunto sale con ${hM}/${hM + hP} de la velocidad del martillo, porque se conserva la cantidad de movimiento. Su energía cinética da ${hM}/${hM + hP} de la inicial; lo demás se transforma.`,
+        },
+        fuente: 'Factor (W + e²P) ÷ (W + P) de la fórmula de Hiley para hincar pilotes; martillo pesado con caída corta: manuales de pilotaje.',
+      },
+
+      restitucion: {
+        hecho: 'Una pelota oficial de fútbol tiene que rebotar parejo',
+        parrafos: [
+          'Para llevar el sello FIFA Quality Pro, que usan las pelotas de los torneos profesionales, cada pelota se deja caer diez veces desde 2 m sobre una placa de acero. En las diez caídas debe rebotar entre 135 cm y 155 cm, y entre su rebote más alto y el más bajo no puede haber más de 10 cm.',
+          ['Como el rebote h es e² veces la caída H, de las dos alturas sale el coeficiente de restitución e de la pelota con la placa:',
+            { linea: [`e = √(h ÷ H) = √(${coma(hBaja, 2)} ÷ ${H}) ≈ ${coma(eBaja, 2)}`] },
+            { linea: [`e = √(h ÷ H) = √(${coma(hAlta, 2)} ÷ ${H}) ≈ ${coma(eAlta, 2)}`] },
+            'Dos valores de e que parecen cercanos separan los botes en 20 cm, y por eso la prueba es estricta: así todas las pelotas botan casi igual.'],
+        ],
+        pregunta: {
+          texto: `Una pelota cae desde ${H} m sobre un piso fijo y sube ${coma(h1, 1)} m. Si la dejas seguir, ¿hasta qué altura sube en el segundo bote?`,
+          opciones: [
+            { id: 'c', texto: `${coma(h2, 3)} m`, correcta: true },
+            { id: 'resta', texto: `${coma(h1 - (H - h1), 0)} m: pierde ${coma(H - h1, 1)} m en cada bote`, error: 'CR-RESTA',
+              siFuera: `Bien notar que cada bote es más bajo. Pero la pelota no pierde los mismos ${coma(H - h1, 1)} m cada vez: pierde la misma fracción, porque cada bote sube e² veces la altura de la caída.` },
+            { id: 'e', texto: `Unos ${coma(hE, 1)} m: se multiplica por e`, error: 'CR-SIN-CUADRADO',
+              siFuera: 'Bien usar el mismo coeficiente en el segundo bote. Pero e relaciona rapideces, y la altura va con el cuadrado de la rapidez: hay que multiplicar por e², no por e.' },
+            { id: 'igual', texto: `${coma(h1, 1)} m otra vez: el mismo e da la misma altura`, error: 'CR-IGUAL',
+              siFuera: 'Es cierto que e no cambia de un bote al otro. Pero ahora la pelota cae desde menos altura, y la misma fracción de una caída más baja da un bote más bajo.' },
+          ],
+          porque: `El primer bote dice que e² = ${coma(h1, 1)} ÷ ${H} = ${coma(e2, 2)}. El segundo bote sube esa fracción de la nueva caída: ${coma(h1, 1)} · ${coma(e2, 2)} = ${coma(h2, 3)} m.`,
+        },
+        fuente: 'Prueba de rebote del programa FIFA Quality Pro (2 m sobre acero, de 135 cm a 155 cm), según informes de laboratorio de balones, 2025.',
+      },
+
+      'centro-masa': {
+        hecho: 'Fosbury pasó la barra de espaldas y ganó',
+        parrafos: [
+          'En los Juegos Olímpicos de México 1968, Dick Fosbury ganó el salto de altura con 2,24 m, un récord olímpico, saltando de una manera que casi nadie usaba: de espaldas a la barra y con el cuerpo arqueado. Hoy los saltadores de alto nivel usan ese estilo, que se conoce como Fosbury flop.',
+          ['Arqueado sobre la barra, el saltador lleva la cadera arriba y la cabeza y las piernas colgando, así que su centro de masa queda más bajo que la cadera:',
+            { linea: [sb('y', 'CM'), ' = ', { frac: [[sb(icM, '1'), ' · ', sb('y', '1'), ' + ', sb(icM, '2'), ' · ', sb('y', '2'), ' + ', sb(icM, '3'), ' · ', sb('y', '3')], [sb(icM, '1'), ' + ', sb(icM, '2'), ' + ', sb(icM, '3')]] }] },
+            'El empuje del pie decide hasta dónde sube ese centro, y como el cuerpo arqueado lo lleva bajo la cadera, la misma subida alcanza para una barra más alta.'],
+        ],
+        figura: { svg: svgFlop, alt: 'Un saltador arqueado sobre la barra, de espaldas. La cadera y el tronco, de 28 kg, van por encima de la barra; la cabeza con los hombros y las piernas, de 21 kg cada parte, cuelgan por debajo a los dos lados.' },
+        pregunta: {
+          texto: 'Un saltador cruza la barra arqueado. Su cadera y su tronco, 28 kg, van 10 cm sobre ella; su cabeza con los hombros, 21 kg, y sus piernas, 21 kg, van 15 cm debajo. ¿Dónde queda su centro de masa?',
+          opciones: [
+            { id: 'c', texto: `${f(-yCM, 0)} cm debajo de la barra`, correcta: true },
+            { id: 'cadera', texto: '10 cm sobre la barra, en la cadera', error: 'CT-PARTE-ALTA',
+              siFuera: 'Es cierto que la cadera es la parte del cuerpo que pasa más alto. Pero el centro de masa promedia todas las partes, y las que cuelgan bajo la barra suman más masa que la cadera.' },
+            { id: 'simple', texto: `Unos ${coma(-ySimple, 1)} cm debajo de la barra`, error: 'CT-MEDIA-SIMPLE',
+              siFuera: 'Bien promediar las tres alturas. Pero no ponderaste por las masas: la cadera, con 28 kg, cuenta más que cada una de las otras dos partes.' },
+            { id: 'suma', texto: `${f(-ySuma, 0)} cm debajo de la barra`, error: 'CT-SIN-DIVIDIR',
+              siFuera: 'Bien juntar las tres alturas con su signo. Pero sumarlas no da una posición: hay que multiplicar cada una por su masa y dividir el total entre los 70 kg.' },
+          ],
+          porque: `Cada altura se multiplica por su masa: 28 · 10 − 21 · 15 − 21 · 15 = ${f(partes.reduce((s, [m, y]) => s + m * y, 0), 0)} kg·cm. Entre ${mTot} kg, da ${f(yCM, 0)} cm: el centro pasa ${f(-yCM, 0)} cm bajo la barra.`,
+        },
+        fuente: 'Resultado de México 1968: Olympics.com; centro de masa en el salto de espaldas: Dapena, biomecánica del salto de altura, ISBS, 2002.',
+      },
+    };
+  })();
+
   return {
     unidad: 'fisica.impulso-y-choques', version: '0.4.0', calidad: 2, estado: 'completa',
     letras: {
@@ -1968,6 +2188,7 @@
       pregunta: '¿Qué cambia cuando ampliamos el sistema que estamos estudiando?',
       fuente: { titulo: 'OpenStax: Impulse and Collisions', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions' }
     },
-    ideas: ideasEtapa9.map(i => notar(i)),
+    // «En el mundo» se agrega después de notar(): sus textos no llevan subíndices escritos con «_».
+    ideas: ideasEtapa9.map(i => notar(i)).map(i => (MUNDO[i.id] ? Object.assign(i, { mundo: MUNDO[i.id] }) : i)),
   };
 });
