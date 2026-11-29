@@ -215,7 +215,7 @@
   // loseta, estaca, techo). Las cuentas las hace el código; los datos medidos llevan su fuente.
   //   1. El televisor: las pulgadas son la diagonal, la hipotenusa (lados en tinta, como en los ejercicios de la idea 1).
   //   2. El eclipse total: el Sol y la Luna dan casi la misma tangente, radio entre distancia.
-  //   3. La tuerca: el hexágono es seis equiláteros; la esquina queda más lejos que la cara (cos 30°).
+  //   3. La luz del Sol a 30°: el grosor de la capa de aire queda frente al ángulo, y el camino es el doble (sen 30°).
   //   4. Kefrén: la mitad de la base y la altura van como 3k y 4k.
   //   5. La torre de Pisa: el desplazamiento es opuesto a 3,97° y adyacente a 86,03° (cofunción).
   const MUNDO = (() => {
@@ -305,48 +305,56 @@
       fuente: 'El Sol, unas 400 veces más ancho y más lejos que la Luna (NASA Space Place; CfA Harvard); radios y distancias de NASA.',
     };
 
-    // 3. Tuerca hexagonal: seis equiláteros; del centro a una cara (adyacente a 30°) y a una esquina (hipotenusa).
-    const C30 = Math.sqrt(3) / 2, M8 = 13, M6 = 10;
-    const tuerca = (() => {
-      const cx = 160, cy = 150, R = 135, ap = R * C30;
-      const pts = [0, 60, 120, 180, 240, 300].map(a => `${r1(cx + R * Math.cos(a * RAD))},${r1(cy - R * Math.sin(a * RAD))}`).join(' ');
-      const ex = cx + R * Math.cos(30 * RAD), ey = cy - R * Math.sin(30 * RAD);   // la esquina de arriba a la derecha
-      return svg('0 0 380 340', `
-        <polygon points="${pts.split(' ').map(p => { const [x, y] = p.split(','); const a = Math.atan2(cy - y, x - cx) + Math.PI / 6; return `${r1(cx + R * Math.cos(a))},${r1(cy - R * Math.sin(a))}`; }).join(' ')}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
-        <line x1="${cx}" y1="${cy}" x2="${r1(cx + ap)}" y2="${cy}" style="stroke:var(--c-i)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${r1(cx + ap)}" y1="${cy}" x2="${r1(ex)}" y2="${r1(ey)}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
-        <line x1="${cx}" y1="${cy}" x2="${r1(ex)}" y2="${r1(ey)}" stroke="currentColor" stroke-width="3"/>
-        ${arco(cx, cy, 44, 0, 30)}${rot(r1(cx + ap), cy, 12)}
-        ${txt(cx + 50, cy - 7, '30°', { c: 'h', fs: 15, a: 'start' })}
-        ${txt(r1(cx + ap / 2), cy + 22, `${f(M8 / 2, 1)} mm`, { c: 'i', fs: 16 })}
-        ${txt(r1(ex + 6), r1(ey - 10), 'esquina', { fs: 16, a: 'start' })}
-        ${txt(cx + 20, 328, `llave de ${M8}: ${M8} mm de cara a cara`, { fs: 17 })}`);
+    // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la tuerca y la llave de 13 se juzgaron un
+    // problema con contexto en el piloto (docs/teoria.md, 4k, criterio 9). La reemplaza una consecuencia de sen 30° = 1/2:
+    // con el Sol a 30° sobre el horizonte, su luz cruza el doble de aire que con el Sol encima (masa de aire 1/cos z,
+    // Sandia PVPMC; con el Sol bajo, más aire y menos radiación, Te Ara). La capa pareja es el modelo plano, que vale
+    // bien con el Sol a más de unos 10° (a 30° la masa de aire exacta da 1,99). La pregunta va a 45°, no a 60°, para no
+    // traer el √3/2 de la Predice de esta idea.
+    // 3. La luz del Sol en la atmósfera: el grosor de la capa queda frente a la altura del Sol; el camino es la hipotenusa.
+    const S30 = 0.5, S45 = Math.SQRT2 / 2;
+    const atmosfera = (() => {
+      const x0 = 46, y0 = 236, G = 92, L = G / S30, cx = r1(x0 + L * Math.cos(30 * RAD)), yT = y0 - G;
+      return svg('0 0 420 300', `
+        <rect x="14" y="${yT}" width="392" height="${G}" style="fill:var(--line)" opacity="0.35"/>
+        <line x1="14" y1="${yT}" x2="406" y2="${yT}" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+        <line x1="14" y1="${y0}" x2="406" y2="${y0}" stroke="currentColor" stroke-width="3"/>
+        <line x1="${x0}" y1="${y0}" x2="${cx}" y2="${yT}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${yT}" x2="${r1(cx + 50 * Math.cos(30 * RAD))}" y2="${r1(yT - 50 * S30)}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="${r1(cx + 72 * Math.cos(30 * RAD))}" cy="${r1(yT - 72 * S30)}" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="${cx}" y1="${y0}" x2="${cx}" y2="${yT}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        ${arco(x0, y0, 52, 0, 30)}${rot(cx, y0, 14)}
+        ${txt(x0 + 58, y0 - 10, '30°', { c: 'h', fs: 16, a: 'start' })}
+        ${txt(cx + 10, r1(y0 - G / 2 + 6), 'grosor', { c: 'o', fs: 16, a: 'start' })}
+        ${txt(r1(x0 + L * Math.cos(30 * RAD) / 2 + 14), r1(y0 - G / 2 + 22), 'camino', { fs: 15, a: 'start' })}
+        ${txt(r1(cx + 72 * Math.cos(30 * RAD) - 22), r1(yT - 72 * S30 + 6), 'Sol', { fs: 15, a: 'end' })}
+        ${txt(396, yT + 24, 'capa de aire', { fs: 15, a: 'end' })}
+        ${txt(210, y0 + 30, 'suelo', { fs: 15 })}`);
     })();
     const notables = {
-      hecho: 'Por qué la llave de 13 hace girar la tuerca',
+      hecho: 'A 30°, la luz solar cruza el doble de aire',
       parrafos: [
-        `En la llanta de una bicicleta o en el motor de una mototaxi, las tuercas son hexágonos, y el número de la llave es la distancia entre dos caras planas paralelas. Una tuerca M8, por ejemplo, se ajusta con la llave de ${M8} mm porque mide ${M8} mm de una cara a la otra.`,
-        ['Un hexágono se parte en seis triángulos equiláteros que se juntan en el centro, y la mitad de uno de ellos es media señal. Su ángulo de 30° está en el centro, el cateto que lo toca llega a una cara y la hipotenusa llega a una esquina:',
-          { linea: [junto(['cos 30° = ']), { frac: [[dI(`${f(M8 / 2, 1)} mm`)], ['hasta la esquina']] }] },
-          { linea: [junto(['hasta la esquina = ']), { frac: [[dI(`${f(M8 / 2, 1)} mm`)], ['cos 30°']] }, junto([` ≈ ${f(M8 / 2 / C30, 1)} mm`])] }],
-        `Por eso la tuerca mide unos ${f(M8 / C30, 0)} mm de esquina a esquina, más que la boca de la llave, y no puede girar dentro de ella: la llave la empuja por las esquinas. Si usas una llave más floja, las esquinas resbalan, se liman y la tuerca se barre.`,
+        'La luz del Sol atraviesa la atmósfera antes de llegar a tu piel, y en el camino el aire le quita una parte, sobre todo de la ultravioleta, la que quema. Cuando el Sol está muy alto, su luz baja casi vertical y cruza poco aire; a primera hora de la mañana llega inclinada y cruza mucho más.',
+        ['Piensa la atmósfera como una capa de aire de grosor parejo. Con el Sol a 30° sobre el horizonte, el grosor de la capa queda frente a ese ángulo, y el camino inclinado de la luz es la hipotenusa de media señal:',
+          { linea: [junto(['sen 30° = ']), { frac: [[dO('grosor')], ['camino']] }, ' = 1/2'] },
+          { linea: [junto(['camino = 2 · ']), dO('grosor')] }],
+        'Por eso, con el Sol a 30°, su luz cruza el doble de aire que si el Sol estuviera justo encima, pierde más de su parte ultravioleta y quema menos. Quienes diseñan paneles solares llaman masa de aire a ese número, que con el Sol a 30° vale 2.',
       ],
-      figura: { svg: tuerca, alt: `Una tuerca hexagonal vista de frente, con el centro unido a una cara por un segmento turquesa de ${f(M8 / 2, 1)} mm y a una esquina por la hipotenusa; el ángulo de 30° está en el centro y el ángulo recto, en la cara.` },
+      figura: { svg: atmosfera, alt: 'Una capa de aire de grosor parejo sobre el suelo. La luz del Sol entra a 30° del horizonte y cruza la capa en diagonal; el grosor, en naranja, queda frente al ángulo de 30°, y el camino de la luz es la hipotenusa.' },
       pregunta: {
-        texto: `Una tuerca M6 se ajusta con la llave de ${M6} mm. Si sus esquinas no están limadas, ¿cuánto mide de esquina a esquina?`,
+        texto: 'Más tarde, el Sol está a 45° sobre el horizonte. ¿Cuántas veces el grosor de la capa recorre ahora su luz?',
         opciones: [
-          { id: 'c', texto: `≈ ${f(M6 / C30, 1)} mm`, correcta: true },
-          { id: 'mismo', texto: `${M6} mm, lo mismo que la llave`, error: 'NOT-MISMO',
-            siFuera: `Es cierto que la llave mide ${M6} mm, porque abraza la tuerca entre dos caras. Pero de cara a cara van dos catetos, y de esquina a esquina van dos hipotenusas, que son más largas.` },
-          { id: 'cuadrado', texto: `≈ ${f(M6 * Math.SQRT2, 1)} mm, como la diagonal de un cuadrado`, error: 'NOT-45',
-            siFuera: 'Buscar una figura notable está bien. Pero la tuerca no es un cuadrado partido: es un hexágono, y su medio triángulo es media señal, de 30° y 60°, no media loseta de 45°.' },
-          { id: 'por', texto: `≈ ${f(M6 * C30, 1)} mm`, error: 'NOT-MULTIPLICA',
-            siFuera: 'Usar cos 30° está bien, porque del centro a una cara va el cateto que toca 30°. Pero la hipotenusa es más larga que ese cateto: sale de dividir entre cos 30°, no de multiplicar.' },
+          { id: 'c', texto: `√2 ≈ ${f(1 / S45, 2)} veces`, correcta: true },
+          { id: 'por', texto: `√2/2 ≈ ${f(S45, 2)} veces`, error: 'NOT-MULTIPLICA',
+            siFuera: 'Usar sen 45° está bien, porque el grosor queda frente al ángulo. Pero el camino es la hipotenusa, más largo que el grosor: sale de dividir el grosor entre sen 45°, no de multiplicarlo.' },
+          { id: 'tan', texto: '1 vez, porque tan 45° = 1', error: 'TR9',
+            siFuera: 'Es cierto que tan 45° vale 1: el grosor y el tramo por el suelo miden igual. Pero la luz no va por el suelo, sino por la hipotenusa, que en media loseta mide √2 veces un cateto.' },
+          { id: 'senal', texto: `√3 ≈ ${f(Math.sqrt(3), 2)} veces`, error: 'NOT-TRIANGULO',
+            siFuera: 'Buscar una raíz exacta está bien, porque 45° es un ángulo notable. Pero √3 sale de media señal, de 30° y 60°; con 45° el triángulo es media loseta, de lados 1, 1 y √2.' },
         ],
-        porque: `Del centro a una cara hay ${f(M6 / 2)} mm, el cateto que toca 30°; la hipotenusa, hasta la esquina, es ese cateto entre cos 30°. Dos hipotenusas dan unos ${f(M6 / C30, 1)} mm.`,
+        porque: `El grosor queda frente a 45°, así que el camino es el grosor entre sen 45° = √2/2. Dividir entre √2/2 es multiplicar por 2/√2 = √2: unas ${f(1 / S45, 2)} veces el grosor.`,
       },
-      fuente: `Llave de ${M8} mm para la tuerca M8 y de ${M6} mm para la M6, entre caras (norma ISO 4032); la medida entre esquinas se calcula aquí.`,
+      fuente: 'Masa de aire: 1 entre el coseno del ángulo con la vertical; 2 con el Sol a 30° (Sandia, PVPMC). Sol bajo, menos radiación (Te Ara).',
     };
 
     // 4. Kefrén: base de 215,25 m y altura original de 143,5 m; la mitad de la base y la altura van como 3 y 4.
