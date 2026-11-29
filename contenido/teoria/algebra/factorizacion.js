@@ -739,8 +739,8 @@
         // El rearmado de la L (28 nov, puente con la apertura del cuadrado mordido): el triplay de Productos notables, con
         // letras y sin números, para que no responda la pregunta de la apertura (8 y 2) ni la predicción (x⁴ − 16).
         { titulo: 'Una L que se vuelve rectángulo', texto: 'A un cuadrado de lado a le cortas una esquina cuadrada de lado b, y queda una L de área a² − b². Si cortas la tira de abajo, la giras y la pegas al costado, la L se vuelve un rectángulo de a + b de largo por a − b de ancho, sin perder nada.',
-          ecuacion: ['a² − b² = (a + b)(a − b)'],
-          pieza: 'alg-objeto', dibujo: { pieza: 'alg-objeto', datos: { objeto: 'triplay', a: 5, b: 2, f: 1, unidad: '', ladoB: 'b', largo: 'a + b', corto: 'a − b' }, estado: {} } },
+          ecuacion: ['a² − b² = ', FS('(a + b)'), FO('(a − b)')],
+          pieza: 'alg-objeto', dibujo: { pieza: 'alg-objeto', datos: { objeto: 'triplay', a: 5, b: 2, f: 1, unidad: '', ladoB: 'b', largo: 'a + b', corto: 'a − b', colores: { largo: 'i', corto: 'f' } }, estado: {} } },
         { titulo: 'Qué mirar al jugar', texto: 'Vas a elegir el lado y las tiras. Mira qué lado arman los 9 cuadraditos y cuántas tiras pide ese piso.' },
       ],
     },

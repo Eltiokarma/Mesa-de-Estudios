@@ -534,6 +534,9 @@
   // true | '?' | false, area: texto | '?' | false (debajo), soloTablero: true (solo el rectángulo, sin plancha ni cortes),
   // esquina: false (sin la esquina aparte), rot: { top, tira, esquina, tablero } (rótulos adentro), pasos }.
   const TP = { x0: 52, y0: 34, alto: 170, ancho: 216 };
+  // Color de cada lado del tablero: violeta los dos por omisión; la unidad puede pedir uno por lado
+  // (datos.colores = { largo: 'i', corto: 'f' }; Gerson, 29 nov: en Factorización (a + b) va en turquesa y (a − b) en violeta).
+  const colTablero = d => Object.assign({ largo: 'f', corto: 'f' }, d.colores || {});
   function geoTriplay(d) {
     const a = Math.max(1, +d.a || 1), b = Math.min(Math.max(0, +d.b || 0), a - 0.5), f = d.f === 1 || d.f === true ? 1 : 0;
     const k = d.escala > 0 ? d.escala : Math.min(TP.alto / a, TP.ancho / (a + b));
@@ -554,8 +557,9 @@
       if (!solo && d.esquina !== false && B > 0) objetos.push({ que: 'esquina', x0: x0 + C, y0: y0 + C, x1: x0 + A, y1: y0 + A });
       if (d.lados !== false) {
         const L = rot(d.largo, `${fmt(a + b, 2)}${u}`), Cc = rot(d.corto, `${fmt(a - b, 2)}${u}`);
-        if (L) pon('lado', x0 + (A + B) / 2, y0 - 10, seg(L, 'f'));
-        if (Cc) pon('lado', x0 + A + B + 6, y0 + C / 2 + 5, seg(Cc, 'f'), 'start');
+        const cl = colTablero(d);
+        if (L) pon('lado', x0 + (A + B) / 2, y0 - 10, seg(L, cl.largo));
+        if (Cc) pon('lado', x0 + A + B + 6, y0 + C / 2 + 5, seg(Cc, cl.corto), 'start');
         const lb = rot(d.ladoB, `${fmt(b, 2)}${u}`);
         if (!solo && d.esquina !== false && lb && B > 0) pon('lado', x0 + A + 6, y0 + C + Math.max(B / 2 + 5, 15), seg(lb, 'i'), 'start');
       }
@@ -590,7 +594,7 @@
     let s = '';
     if (g.solo) {
       s += rect(x0, y0, A + B, C, ' class="alg-tablero" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2.5"');
-      s += `<path d="M${n2(x0)} ${n2(y0)}H${n2(x0 + A + B)}V${n2(y0 + C)}" stroke="var(--c-f)" stroke-width="4" fill="none"/>`;
+      { const cl = colTablero(d); s += `<path d="M${n2(x0)} ${n2(y0)}H${n2(x0 + A + B)}" stroke="var(--c-${cl.largo})" stroke-width="4" fill="none"/><path d="M${n2(x0 + A + B)} ${n2(y0)}V${n2(y0 + C)}" stroke="var(--c-${cl.corto})" stroke-width="4" fill="none"/>`; }
     } else if (g.f === 0) {
       s += rect(x0, y0, A, C, ' class="alg-pieza" data-pieza="top" fill="currentColor" fill-opacity="0.06"') + vetas(x0, y0, A, C, false);
       s += rect(x0, y0 + C, C, B, ' class="alg-pieza" data-pieza="tira" fill="currentColor" fill-opacity="0.06"') + vetas(x0, y0 + C, C, B, false);
@@ -605,7 +609,7 @@
       s += rect(x0 + A, y0, B, C, ' class="alg-pieza" data-pieza="tira" fill="currentColor" fill-opacity="0.1"') + vetas(x0 + A, y0, B, C, true);
       s += rect(x0, y0, A + B, C, ' class="alg-tablero" fill="none" stroke="currentColor" stroke-width="2.5"');
       s += `<path d="M${n2(x0 + A)} ${n2(y0)}V${n2(y0 + C)}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-      s += `<path d="M${n2(x0)} ${n2(y0)}H${n2(x0 + A + B)}V${n2(y0 + C)}" stroke="var(--c-f)" stroke-width="4" fill="none"/>`;
+      { const cl = colTablero(d); s += `<path d="M${n2(x0)} ${n2(y0)}H${n2(x0 + A + B)}" stroke="var(--c-${cl.largo})" stroke-width="4" fill="none"/><path d="M${n2(x0 + A + B)} ${n2(y0)}V${n2(y0 + C)}" stroke="var(--c-${cl.corto})" stroke-width="4" fill="none"/>`; }
       if (d.esquina !== false && B > 0) s += rect(x0 + C, y0 + C, B, B, ' class="alg-pieza" data-pieza="esquina" fill="var(--c-i)" fill-opacity="0.14" stroke="var(--c-i)" stroke-width="2" stroke-dasharray="5 4"');
     }
     for (const t of g.textos) s += texto(t.x, t.y, t.segs, { tam: t.tam, ancla: t.ancla });
