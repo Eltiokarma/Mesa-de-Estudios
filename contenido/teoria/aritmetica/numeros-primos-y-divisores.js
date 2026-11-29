@@ -447,6 +447,30 @@
       voz: 'Dos divisores, primo. Más de dos, compuesto.',
       dibujo: { pieza: BA, datos: { n: 35 }, estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k; pase del 29 nov): el mensaje de Arecibo. 1679 = 23 × 73 tiene dos formas, la fila
+    // y un rectángulo, y por eso cuatro divisores; la pregunta pide el caso primo (1693, comprobado con cálculo), que solo
+    // da la fila. Divisores y primos en turquesa (envase), como en la regla.
+    mundo: {
+      hecho: 'El mensaje de Arecibo cabe en un solo rectángulo',
+      parrafos: [
+        'En 1974, el radiotelescopio de Arecibo, en Puerto Rico, envió hacia un grupo lejano de estrellas un mensaje de 1679 pulsos de radio. Quien lo reciba tiene que acomodar los pulsos en filas iguales para ver el dibujo, que muestra los números del 1 al 10, la doble hélice del ADN, una figura humana y el sistema solar.',
+        ['Sus autores eligieron 1679 porque es el producto de dos primos, así que tiene una sola forma además de la fila de 1679:',
+          { linea: ['1679 = ', bas(23), ' × ', bas(73)] },
+          'Cada forma da dos divisores, de modo que 1679 tiene cuatro, y los pulsos solo se acomodan en 23 columnas de 73 filas o al revés: uno de esos dos rectángulos muestra el dibujo.'],
+      ],
+      pregunta: {
+        texto: '¿Por qué un mensaje de 1693 pulsos no habría servido para mandar un dibujo?',
+        opciones: [
+          { id: 'c', texto: '1693 es primo: sus pulsos solo caben en una fila', correcta: true },
+          { id: 'impar', texto: 'Porque 1693 es impar y no forma filas iguales', error: 'AT-PRIMO-IMPAR',
+            siFuera: 'Es cierto que 1693 es impar, pero eso no impide armar filas: 1679 también lo es y se acomoda en 23 columnas de 73 filas. A 1693 le falla otra cosa: solo lo dividen 1 y él mismo.' },
+          { id: 'muchas', texto: 'Porque admite tantos rectángulos que no se sabría cuál usar', error: 'AT-MUCHAS-FORMAS',
+            siFuera: 'Ese problema sí lo tendría un número como 1680, que tiene muchos divisores. Pero 1693 está en el otro extremo: ningún número entre 2 y 1692 lo divide, así que no forma ningún rectángulo de varias filas.' },
+        ],
+        porque: 'Un primo tiene solo dos divisores, 1 y él mismo, y eso le deja una sola forma: la fila. Con 1693 pulsos no hay un rectángulo de varias filas, así que no hay dibujo que armar.',
+      },
+      fuente: 'Mensaje de Arecibo (16 nov 1974): 1679 bits en 73 filas de 23, diseñado por Frank Drake; Observatorio de Arecibo.',
+    },
     // Así se resuelve: cuántas formas tiene un número que no es cuadrado. «Ahora tú» pide otra cosa: cuál es primo,
     // cuántos primos hay en una lista, cuántos divisores, las formas de un cuadrado, dos primos que suman un impar y un
     // divisor en un rango.
@@ -792,6 +816,30 @@
       ecuacion: [{ llave: ['p × p ≤ N'], nota: 'basta probar esos p' }, SEP, 'N = ', bas('d'), ' × ', bas('k'), SEP, bas('d'), '\u00a0≤\u00a0', { raiz: ['N'] }, '\u00a0o\u00a0', bas('k'), '\u00a0≤\u00a0', { raiz: ['N'] }],
       condicion: 'si un divisor pasa de la raíz cuadrada de N, su pareja no llega. Cada primo p tacha desde p × p.',
       voz: 'Se prueba hasta la raíz, con primos.',
+    },
+    // En el mundo (4k; pase del 29 nov): la comprobación de Goldbach hasta 4 × 10¹⁸ (Oliveira e Silva, Herzog y Pardi,
+    // 2014) con una criba de Eratóstenes por tramos. Que basten los primos hasta 2 × 10⁹ es la regla de la idea aplicada,
+    // no un dato del artículo. La pregunta usa 1 000 000 (ni el 100 de la Predice ni sus primos 7 y 11).
+    mundo: {
+      hecho: 'Una criba comprobó a Goldbach hasta cuatro trillones',
+      parrafos: [
+        'En una carta de 1742 al matemático Euler, Christian Goldbach planteó la idea que hoy se enuncia así: todo número par mayor que 2 es la suma de dos primos. Nadie lo ha demostrado todavía, pero en 2012 un equipo de la Universidad de Aveiro, en Portugal, lo comprobó para todos los pares hasta cuatro trillones.',
+        ['Para saber qué números eran primos, sus computadoras usaron una criba de Eratóstenes que avanza por tramos. Como todo divisor que pasa de la raíz tiene su pareja por debajo, bastó tachar con los primos que no pasan de ella:',
+          { linea: [{ raiz: ['4 × 10¹⁸'] }, ' = 2 × 10⁹'] },
+          'Así, la lista de primos para tachar llegaba solo hasta dos mil millones, y no hasta los cuatro trillones revisados.'],
+      ],
+      pregunta: {
+        texto: 'Para tachar con la criba todos los compuestos hasta 1 000 000, ¿hasta qué número necesitas tener la lista de primos?',
+        opciones: [
+          { id: 'c', texto: 'Hasta 1000, la raíz cuadrada de 1 000 000', correcta: true },
+          { id: 'mitad', texto: 'Hasta 500 000, la mitad de 1 000 000', error: 'AT-CRIBA-MITAD',
+            siFuera: 'Es cierto que ningún divisor, aparte del propio número, pasa de su mitad. Pero cada compuesto hasta 1 000 000 cae con un primo menor que 1000, porque su divisor más chico no pasa de la raíz.' },
+          { id: 'todos', texto: 'Hasta 1 000 000, porque hay que probar con todos', error: 'AT-CRIBA-TODOS',
+            siFuera: 'Probar con todos también daría la respuesta, pero casi todo ese trabajo sobra. Un compuesto es el producto de dos divisores, y el más chico de los dos nunca pasa de 1000.' },
+        ],
+        porque: 'Todo compuesto hasta 1 000 000 tiene un divisor que no pasa de la raíz, 1000, y el primo más chico que lo divide tampoco pasa de 1000. Los primos mayores ya no tachan nada nuevo.',
+      },
+      fuente: 'Oliveira e Silva, Herzog y Pardi, Mathematics of Computation 83 (2014): Goldbach comprobado hasta 4 × 10¹⁸ con una criba por tramos.',
     },
     // Así se resuelve: ¿es primo un número de tres cifras que sí lo es? «Ahora tú» pide otra cosa: el mayor primo con el
     // que hay que probar, el menor primo que divide, los primos de un tramo y primos en progresión.
@@ -1149,6 +1197,33 @@
       condicion: 'en N = pᵅ × qᵝ, p y q son primos, y α y β («alfa» y «beta») dicen cuántas veces entra cada uno.',
       voz: 'Una sola factorización. PESI: sin primos en común.',
       dibujo: { pieza: AR, datos: { arboles: [arbolDe(60, 4), arbolDe(60, 6)], pies: [[['60 = 4 × 15']], [['60 = 6 × 10']]] }, estado: {} },
+    },
+    // En el mundo (4k; pase del 29 nov): la coma pitagórica. Doce quintas de 3/2 contra siete octavas piden 3¹² = 2¹⁹,
+    // imposible por la factorización única; el temperamento igual reparte la diferencia (unos 23,5 cents, 2 por quinta).
+    // Primos en turquesa (envase). Nada de PESI ni del 8 y el 15 de la Predice.
+    mundo: {
+      hecho: 'Doce quintas perfectas no cierran con siete octavas',
+      parrafos: [
+        'Dos notas separadas por una quinta, como do y sol, suenan limpias juntas cuando la frecuencia del sol es justo 3/2 de la del do, y una octava más arriba la frecuencia es el doble. Si subes de quinta en quinta doce veces, pasas por las doce notas y esperas caer en un do siete octavas más arriba.',
+        ['Para caer exacto, multiplicar doce veces por 3/2 tendría que igualar a duplicar siete veces, y al juntar los doses se ve que no:',
+          { linea: [{ sup: ['(3/2)', '12'] }, ' ≠ ', { sup: ['2', '7'] }, '   ·   ', { sup: [bas(3), '12'] }, ' ≠ ', { sup: [bas(2), '19'] }] },
+          'En los dos últimos, uno tiene puros treses y el otro, puros doses; como la factorización en primos es una sola, ninguna potencia de 3 iguala a una de 2.'],
+        ['Por eso las doce quintas se pasan del do por un poco más del 1 %, una diferencia que el oído nota:',
+          { linea: ['531 441 ÷ 524 288 ≈ 1,0136'] },
+          'El piano reparte ese error entre todas: en la afinación de hoy, cada quinta queda un poco más corta que la perfecta, y así las doce notas cierran el círculo.'],
+      ],
+      pregunta: {
+        texto: 'Si sigues subiendo de quinta en quinta, ¿alguna cantidad de quintas perfectas cae exacto en un do de varias octavas más arriba?',
+        opciones: [
+          { id: 'c', texto: 'No, porque una potencia de 3 nunca es una potencia de 2', correcta: true },
+          { id: 'acerca', texto: 'Sí: con bastantes quintas, la diferencia termina en cero', error: 'AT-ACERCA-IGUALA',
+            siFuera: 'Es cierto que algunas cantidades se acercan más: 53 quintas casi caen en 31 octavas. Pero acercarse no es igualar, porque 3 elevado a 53 sigue hecho solo de treses y 2 elevado a 84, solo de doses.' },
+          { id: 'cuidado', texto: 'Sí, con doce quintas, si se afinan con más cuidado', error: 'AT-ERROR-DE-MEDIDA',
+            siFuera: 'Es cierto que afinar mal agranda la diferencia. Pero esta diferencia no sale de medir mal: con quintas perfectas, doce de ellas piden que 3 elevado a 12 sea igual a 2 elevado a 19.' },
+        ],
+        porque: 'Caer exacto pediría que una potencia de 3 sea igual a una potencia de 2. Eso daría dos factorizaciones distintas del mismo número, y la factorización en primos es una sola.',
+      },
+      fuente: 'Coma pitagórica, 531 441/524 288 o unos 23,5 cents (tablas de CCRMA, Stanford); el temperamento igual acorta cada quinta unos 2 cents.',
     },
     // Así se resuelve: la forma canónica por divisiones sucesivas. «Ahora tú» pide otra cosa: elegir la forma canónica
     // entre cuatro, cuántas veces entra el 2, cuál par es PESI y el exponente en un producto de potencias.
@@ -1522,6 +1597,31 @@
       condicion: 'antes de contar, N va en primos: 12³ = 2⁶ × 3³. Propios: todos menos N. Simples: el 1 y los primos.',
       voz: 'Exponente más uno, y se multiplican.',
     },
+    // En el mundo (4k; pase del 29 nov): las 5040 familias de Platón (Las leyes, V, 737e–738b). 5040 = 2⁴ × 3² × 5 × 7
+    // tiene 60 divisores; Platón cuenta 59 sin el propio 5040. La cuenta va con los «+ 1» a la vista, sin escribir la de
+    // la Predice (720). La pregunta: el doble, 10 080, con 72 divisores (ni el 48 ni el 10 de la misión).
+    mundo: {
+      hecho: 'Platón eligió 5040 familias por sus muchos divisores',
+      parrafos: [
+        'En Las leyes, escrito hacia el año 350 antes de Cristo, Platón diseña una ciudad con 5040 familias, cada una con su parcela de tierra. Explica que eligió ese número porque la ciudad tendría que repartirse en grupos iguales para la guerra, los impuestos y los repartos, y 5040 se deja partir de muchísimas maneras.',
+        ['Con la regla de esta idea se ve de dónde salen esas maneras, porque cada divisor elige cuántas veces entra cada primo:',
+          { linea: ['5040 = ', { sup: [bas(2), '4'] }, ' × ', { sup: [bas(3), '2'] }, ' × ', bas(5), ' × ', bas(7)] },
+          { linea: ['(4 + 1) × (2 + 1) × (1 + 1) × (1 + 1) = ', res('60 divisores')] },
+          'Platón cuenta 59 divisiones porque deja fuera al propio 5040, y entre ellas están todas las de 1 a 10 grupos seguidas.'],
+      ],
+      pregunta: {
+        texto: 'Si la ciudad tuviera el doble de familias, 10 080 = 2⁵ × 3² × 5 × 7, ¿cuántos divisores tendría ese número?',
+        opciones: [
+          { id: 'c', texto: '72 divisores', correcta: true },
+          { id: 'doble', texto: '120 divisores, el doble de los de 5040', error: 'AT-CD-DOBLE',
+            siFuera: 'Es cierto que 10 080 es el doble de 5040. Pero duplicar solo sube en uno el exponente del 2, de 4 a 5: ese primo pasa de 5 opciones a 6, y los divisores no se duplican.' },
+          { id: 'suma', texto: '13 divisores, sumando las opciones de cada primo', error: 'AT-CD-SUMA',
+            siFuera: 'Las opciones de cada primo están bien: 6, 3, 2 y 2. Pero cada divisor combina una opción de cada primo a la vez, así que las opciones se multiplican y no se suman.' },
+        ],
+        porque: 'El 2 pasa a tener 6 opciones, de 0 a 5 veces, y los otros primos siguen con 3, 2 y 2. Cada divisor combina una de cada uno: 6 por 3 por 2 por 2 da 72.',
+      },
+      fuente: 'Platón, Las leyes, libro V, 737e–738b (trad. de R. G. Bury): 5040 admite 59 divisiones, entre ellas todas del 1 al 10.',
+    },
     // Así se resuelve: la cantidad de divisores de un número que hay que factorizar. «Ahora tú» pide otra cosa: la
     // cantidad con la forma canónica dada, la suma, los que cumplen una condición, el exponente que falta y los compuestos.
     resuelve: {
@@ -1861,6 +1961,55 @@
       ecuacion: [{ llave: [res('φ(N)')], nota: 'los PESI con N' }, ' = N × (1 − 1/', bas('p'), ') × (1 − 1/', bas('q'), ')', SEP, 'φ(', bas('p'), ') = ', bas('p'), ' − 1'],
       condicion: 'entran los primos distintos de N, sin exponentes. Con p primo, del 1 al p solo p no es PESI con p.',
       voz: 'Cada primo deja su parte.',
+    },
+    // En el mundo (4k; pase del 29 nov): estrellas de un solo trazo. Con n puntos en un círculo, el salto k recorre todos
+    // cuando k y n son PESI: hay φ(n) saltos que sirven. φ(5) = 4 da la estrella de cinco puntas; φ(6) = 2 solo da el
+    // hexágono, y la estrella de seis puntas son dos triángulos. En la figura, el trazo que sale del primer punto va en
+    // turquesa y los puntos que deja sin tocar, con su triángulo, en naranja (lo que sobra). La pregunta: 9 puntos, φ = 6.
+    mundo: {
+      hecho: 'La estrella de seis puntas no sale de un trazo',
+      parrafos: [
+        'Una manera de dibujar una estrella es marcar puntos iguales alrededor de un círculo y unirlos saltando siempre la misma cantidad. Con cinco puntos y saltos de dos en dos, el lápiz pasa por todos y vuelve al inicio, y la estrella sale entera sin levantarlo; con seis puntos, en cambio, ningún salto la dibuja de un solo trazo.',
+        ['El trazo toca todos los puntos cuando el salto no comparte ningún primo con la cantidad de puntos, y la función de Euler cuenta esos saltos:',
+          { linea: [res('φ(5)'), ' = 5 × (1 − 1/', bas(5), ') = ', res(4)] },
+          { linea: [res('φ(6)'), ' = 6 × (1 − 1/', bas(2), ') × (1 − 1/', bas(3), ') = ', res(2)] },
+          'Con seis puntos solo sirven los saltos de 1 y de 5, que dibujan el hexágono, y por eso la estrella de seis puntas son dos triángulos cruzados.'],
+      ],
+      figura: {
+        svg: (() => {
+          const pt = (cx, n, i) => {
+            const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+            return [Math.round((cx + 62 * Math.cos(a)) * 10) / 10, Math.round((92 + 62 * Math.sin(a)) * 10) / 10];
+          };
+          const camino = (cx, n, orden, color) => `<polygon points="${orden.map(i => pt(cx, n, i).join(',')).join(' ')}" fill="none" style="stroke:var(${color})" stroke-width="4" stroke-linejoin="round"/>`;
+          const puntos = (cx, n, fuera) => Array.from({ length: n }, (_, i) => {
+            const [x, y] = pt(cx, n, i);
+            return `<circle cx="${x}" cy="${y}" r="7" style="fill:${fuera.includes(i) ? 'var(--c-o)' : 'var(--c-i)'}"/>`;
+          }).join('');
+          return `<svg viewBox="0 0 400 210" width="400" height="210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="200" y1="14" x2="200" y2="196" style="stroke:var(--line)" stroke-width="2"/>
+            ${camino(100, 5, [0, 2, 4, 1, 3], '--c-i')}${puntos(100, 5, [])}
+            ${camino(300, 6, [1, 3, 5], '--c-o')}${camino(300, 6, [0, 2, 4], '--c-i')}${puntos(300, 6, [1, 3, 5])}
+            <text x="100" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">5 puntos, salto de 2</text>
+            <text x="300" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">6 puntos, salto de 2</text>
+          </svg>`;
+        })(),
+        alt: 'A la izquierda, cinco puntos unidos de dos en dos: un solo trazo dibuja la estrella. A la derecha, seis puntos: el salto de dos cierra un triángulo y deja tres puntos sin tocar, que forman otro triángulo.',
+      },
+      pregunta: {
+        texto: 'Con 9 puntos alrededor de un círculo, ¿cuántos saltos del 1 al 8 pasan por todos los puntos sin levantar el lápiz?',
+        opciones: [
+          { id: 'c', texto: '6 saltos', correcta: true },
+          { id: 'impar', texto: '8 saltos, todos, porque 9 es impar', error: 'AT-EULER-IMPAR',
+            siFuera: 'Es cierto que con 9 puntos no falla el salto de 2, como fallaba con 6. Pero el salto de 3 se cierra en un triángulo después de tocar 3 puntos, y lo mismo pasa con el de 6.' },
+          { id: 'primos', texto: '4 saltos, los primos 2, 3, 5 y 7', error: 'AT-EULER-PRIMOS',
+            siFuera: 'Es cierto que 2, 5 y 7 sirven. Pero el salto no tiene que ser primo, solo no compartir primos con 9: el 1, el 4 y el 8 también sirven, y el 3 no.' },
+          { id: 'copia', texto: '2 saltos, como con 6 puntos', error: 'AT-EULER-COPIA',
+            siFuera: 'Es cierto que 9, como 6, tiene al 3 de divisor. Pero 9 no tiene al 2, así que solo se quitan los múltiplos de 3, que son un tercio de los saltos.' },
+        ],
+        porque: 'El único primo de 9 es el 3, que quita un tercio y deja seis de los nueve. Solo fallan los saltos de 3 y de 6, que se cierran en un triángulo antes de tocar todos los puntos.',
+      },
+      fuente: 'Polígonos estrellados {n/k}: el trazo es uno solo si n y k son PESI; el hexagrama {6/2} son dos triángulos (MathWorld, Star Polygon).',
     },
     // Así se resuelve: φ de un número con dos primos, que hay que factorizar. «Ahora tú» pide otra cosa: φ con la forma
     // canónica dada, con tres primos o una potencia, las fracciones irreductibles y las mayores que 1/2.
@@ -2214,6 +2363,34 @@
         { llave: ['1 × 2 × … × (', bas('p'), ' − 1)'], nota: 'el producto de 1 a p − 1' }, ' = ', MU('p'), ' − 1'],
       condicion: 'p es primo y a no es múltiplo de p (7⁶ deja 0 entre 7). p̊: un múltiplo de p.',
       voz: 'Con un primo, el día p − 1 deja 1.',
+    },
+    // En el mundo (4k; pase del 29 nov): la prueba de primalidad de Fermat, base de la de Miller y Rabin que usa la
+    // norma FIPS 186-5 para los primos de las claves RSA (de unas 309 cifras en las de 2048 bits). 341 = 11 × 31 engaña
+    // a la base 2 (2³⁴⁰ deja 1) y no a la 3 (deja 56), comprobado con cálculo. Restos en naranja (sobra). Ni el 101 ni el
+    // 100 de la Predice.
+    mundo: {
+      hecho: 'Así se reconoce un primo de 300 cifras',
+      parrafos: [
+        'Para crear ciertas claves de seguridad, una computadora necesita números primos de unas 300 cifras, y con ellos la criba no sirve, porque su raíz cuadrada todavía tiene unas 150. En lugar de buscar divisores, el programa elige un número impar al azar y le aplica una prueba que sale del teorema de Fermat.',
+        ['La prueba calcula el resto de una potencia, algo que una computadora hace en un instante aunque el exponente sea enorme. Si N fuera un primo impar, no dividiría a 2, y Fermat obliga a que quede 1:',
+          { linea: ['N primo impar:   ', { sup: ['2', 'N − 1'] }, ' deja resto ', sob(1), ' entre N'] },
+          'Si el resto sale distinto de 1, el número es compuesto con seguridad, aunque nadie conozca todavía ninguno de sus divisores.'],
+        ['La prueba tiene una trampa, porque algunos compuestos también dejan resto 1, como 341, que es 11 por 31:',
+          { linea: [{ sup: ['2', '340'] }, ' deja resto ', sob(1), ' entre 341   ·   ', { sup: ['3', '340'] }, ' deja resto ', sob(56)] },
+          'Por eso los programas repiten la prueba con varias bases, en una versión reforzada que se llama prueba de Miller y Rabin.'],
+      ],
+      pregunta: {
+        texto: 'Una computadora prueba un número impar N y obtiene que 2 elevado a N − 1 deja resto 5 entre N. ¿Qué puede concluir?',
+        opciones: [
+          { id: 'c', texto: 'N es compuesto, aunque no se sepa cuál es su divisor', correcta: true },
+          { id: 'cero', texto: 'N es primo, porque el resto no salió cero', error: 'AT-FERMAT-CERO',
+            siFuera: 'Es cierto que el resto no es cero, así que N no divide a esa potencia. Pero lo que Fermat le pide a un primo es resto 1, y un resto de 5 rompe esa regla.' },
+          { id: 'nada', texto: 'Nada todavía: hay que probar con otras bases', error: 'AT-FERMAT-INVERSO',
+            siFuera: 'Es cierto que hace falta probar con otras bases cuando el resto sale 1, porque un compuesto como 341 puede engañar. Pero un resto distinto de 1 ya basta: un primo impar nunca lo daría.' },
+        ],
+        porque: 'Si N fuera un primo impar, no dividiría a 2, y Fermat obliga a que la potencia N − 1 deje resto 1. Como dejó 5, N no puede ser primo.',
+      },
+      fuente: 'NIST, FIPS 186-5 (2023), apéndices A.1.3 y B.3.1: primos para claves RSA con la prueba de Miller y Rabin; 341, seudoprimo de base 2.',
     },
     // Así se resuelve: el resto de una potencia grande entre 11 o 13. «Ahora tú» pide otra cosa: entre 5 o 7, cuándo no
     // vale, Wilson y Wilson más un número.
