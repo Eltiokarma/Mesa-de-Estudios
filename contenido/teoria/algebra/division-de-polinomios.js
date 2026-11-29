@@ -111,6 +111,217 @@
     horner: 'Horner: a la izquierda, el primero de d y los demás con el signo cambiado; los productos se suman en diagonal',
   };
 
+  // ---------- «En el mundo» de las seis ideas (Gerson, 28 nov; docs/teoria.md, 4k) ----------
+  // Un hecho real que la regla de cada idea explica, con su fuente, y una pregunta que se responde con esa regla en otro
+  // caso. Ninguno repite la estafa piramidal de la apertura ni los objetos de los ejemplos y del juego (el pasadizo de
+  // Rubén, las losetas, la caja de cartulina, la calculadora con x = 10, la cadena que invita a 5), y ninguno trae la
+  // respuesta de una Predice (Teoria.problemas, regla mundo-predice). Las cuentas las hace el código.
+  // Datos verificados en la web el 29 nov:
+  //   1. USB 2.0 (especificación, §8.3.5): los paquetes de datos llevan un CRC de 16 bits con el divisor
+  //      x¹⁶ + x¹⁵ + x² + 1, y los paquetes cortos de aviso (token), uno de 5 bits con x⁵ + x² + 1. El control es el resto
+  //      de una división de polinomios de coeficientes 0 y 1 (patente US 9785595, que cita la especificación).
+  //   2. Error de división del Pentium (1994): la división SRT de base 4 elige cada cifra del cociente en una tabla con
+  //      los primeros bits de lo que queda y del divisor; cinco casillas de 1066 tenían 0 en vez de 2. 4195835 ÷ 3145727
+  //      da 1,333820449 y el Pentium daba 1,333739068 (T. Coe; C. Moler, MathWorks, «Pentium Division Bug Revisited»).
+  //      Intel anunció el 17 ene 1995 un cargo de 475 millones de dólares por cambiar los chips.
+  //   3. Acumulación de un medicamento con tomas repetidas: con la vida media igual al tiempo entre tomas, se llega al
+  //      50 %, 75 % y 87,5 % del estado estable (Certara) y a él en 4 o 5 vidas medias (StatPearls, «Elimination
+  //      Half-Life of Drugs», NCBI NBK554498). La dosis de 1 y la cuarta parte de la pregunta son de ejemplo.
+  //   4. Ley del rendimiento recíproco, 1/w = ad + b (Holliday, 1960; Bleasdale y Nelder, 1960; Shinozaki y Kira, 1956):
+  //      la cosecha por área, d · w, tiene un techo («ceiling yield», 1/a). Los números 10x ÷ (2x + 1) y 12x ÷ (3x + 1)
+  //      son de ejemplo, no medidas.
+  //   5. fdlibm (Sun, 1993; netlib, k_sin.c): sen x con un polinomio de grado 13 en [−π/4, π/4], evaluado anidado
+  //      (r = S2 + z·(S3 + z·(S4 + z·(S5 + z·S6)))); Java define StrictMath con fdlibm 5.3 y Android trae su copia
+  //      (android.googlesource.com, platform/external/fdlibm).
+  //   6. GIMPS: 2¹³⁶²⁷⁹⁸⁴¹ − 1, el mayor primo conocido, 41 024 320 cifras, hallado el 12 oct 2024 por Luke Durant
+  //      (mersenne.org, nota de prensa M136279841). Si 2ⁿ − 1 es primo, n es primo (mersenne.org, «Mersenne math»).
+  //      No se usa el 2¹¹ − 1 = 2047 del ejemplo de razonamiento-matematico.razonamiento-inductivo.
+  // No se dice «factor» ni «raíz» (no se adelanta Factorización; lo vigila la prueba propia).
+  const MUNDO_ALGORITMO = (() => {
+    const bits = 16, corto = 5;
+    // Un paquete: los datos en tinta y, al final, el control (el resto) en naranja.
+    const svg = `<svg viewBox="0 0 320 150" width="320" height="150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="10" y="40" width="210" height="44" rx="6" style="fill:var(--card);stroke:currentColor" stroke-width="2"/>
+      <text x="115" y="68" text-anchor="middle" font-size="15" fill="currentColor">datos: 0 1 1 0 1 0 0 1 …</text>
+      <rect x="226" y="40" width="84" height="44" rx="6" style="fill:var(--c-o);stroke:var(--c-o)" fill-opacity=".22" stroke-width="2"/>
+      <text x="268" y="60" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--c-o)">resto</text>
+      <text x="268" y="77" text-anchor="middle" font-size="13" style="fill:var(--c-o)">${bits} bits</text>
+      <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Un paquete del cable USB</text>
+      <text x="160" y="110" text-anchor="middle" font-size="12" style="fill:var(--muted)">el resto de dividir los datos</text>
+      <text x="160" y="128" text-anchor="middle" font-size="12" style="fill:var(--muted)">entre un polinomio de grado ${bits}</text>
+    </svg>`;
+    return {
+      hecho: 'El resto que vigila los datos del cable USB',
+      parrafos: [
+        `Cuando pasas fotos del celular a la computadora por un cable USB, cada paquete de datos lleva al final ${bits} bits de control. Los ceros y unos del paquete son los coeficientes de un polinomio larguísimo, que se divide entre uno fijo de grado ${bits}, y el control es el resto.`,
+        'La computadora rehace la división con lo que recibe, y si su resto no coincide con el control, sabe que algún bit cambió por el camino y pide el paquete otra vez.',
+        [`El control mide ${bits} bits por la regla, porque el resto tiene grado menor que el divisor y su término más alto es, como mucho, x¹⁵:`,
+          { linea: [DV('x¹⁶ + x¹⁵ + x² + 1'), '   →   ', RS('r'), ' llega como mucho a x¹⁵'] },
+          `Del x¹⁵ al término sin x hay ${bits} coeficientes, y cada uno es un bit, un 0 o un 1.`],
+      ],
+      figura: { svg, alt: `Un paquete del cable USB: una franja larga con los datos, ceros y unos, y al final una caja naranja de ${bits} bits, que es el resto de dividir los datos entre un polinomio de grado ${bits}.` },
+      pregunta: {
+        texto: [`Los paquetes cortos del USB, los que avisan a qué aparato va cada envío, se dividen entre `, DV('x⁵ + x² + 1'), '. ¿Cuántos bits tiene su resto?'],
+        opciones: [
+          { id: 'c', texto: String(corto), correcta: true },
+          { id: 'seis', texto: String(corto + 1), error: 'TAL-GRADO-RESTO', siFuera: `Bien contar los coeficientes hasta el término sin x. Pero el resto no llega a x⁵: su grado es menor que ${corto}, así que va de x⁴ al término sin x.` },
+          { id: 'cuatro', texto: String(corto - 1), error: 'TAL-RESTO-COC', siFuera: `Bien que el resto llega como mucho a x⁴. Pero de x⁴ al término sin x hay ${corto} coeficientes: x⁴, x³, x², x y el número solo.` },
+          { id: 'tres', texto: '3', error: 'TAL-GRADO-DIVISOR', siFuera: 'Bien mirar el divisor para saberlo. Pero 3 es cuántos términos tiene x⁵ + x² + 1; lo que manda es su grado, 5.' },
+        ],
+        porque: `El resto tiene grado menor que el divisor, así que llega como mucho a x⁴. De x⁴ al término sin x hay ${corto} coeficientes: ${corto} bits.`,
+      },
+      fuente: 'Especificación USB 2.0, §8.3.5: CRC de 16 bits (x¹⁶ + x¹⁵ + x² + 1) en los datos y de 5 bits (x⁵ + x² + 1) en los avisos.',
+    };
+  })();
+
+  const MUNDO_HORNER = {
+    hecho: 'Una casilla mal llenada le costó millones a Intel',
+    parrafos: [
+      'En 1994, el profesor Thomas Nicely descubrió que el procesador Pentium de Intel, que estaba en millones de computadoras, dividía mal algunos números. Al dividir 4 195 835 entre 3 145 727 debía salir 1,333820449, pero el Pentium daba 1,333739068, mal desde la cuarta cifra decimal.',
+      ['El Pentium divide como en el cuaderno: cada cifra del cociente sale de mirar solo el comienzo de lo que queda y el comienzo del divisor, en una tabla guardada en el chip. ',
+        'Después le resta el divisor por esa cifra y sigue con lo que queda, igual que en la regla:',
+        { linea: ['lo que queda = lo anterior − ', DV('d'), ' · (', QC('término de q'), ')'] }],
+      'Cinco casillas de esa tabla tenían 0 en vez de 2, y cada cifra mal elegida dejaba mal lo que quedaba para las siguientes. Intel apartó 475 millones de dólares para cambiar los chips.',
+    ],
+    pregunta: {
+      texto: 'En una división de polinomios, el primer término del cociente sale mal. ¿Qué pasa con los términos que siguen?',
+      opciones: [
+        { id: 'c', texto: 'También salen mal, porque salen de lo que queda', correcta: true },
+        { id: 'aparte', texto: 'Salen bien, porque cada uno sale de D', error: 'TAL-PASO-DESDE-D', siFuera: 'Bien que todo empieza en D. Pero solo el primer término sale de D; los demás salen de lo que queda al restar d por el anterior.' },
+        { id: 'resto', texto: 'Salen bien; solo cambia el resto', error: 'TAL-OLVIDA-RESTO', siFuera: 'Es cierto que el resto también cambia. Pero lo que queda ya está mal desde el primer paso, y de ahí salen todos los términos siguientes.' },
+      ],
+      porque: 'Cada término de q es el primero de lo que queda entre el primero de d, y lo que queda se calcula restando d por el término anterior: un error se arrastra.',
+      orden: 'fijo',
+    },
+    fuente: 'Error de división del Pentium: C. Moler, «Pentium Division Bug Revisited» (MathWorks); cargo de 475 millones, Intel, enero de 1995.',
+  };
+
+  const MUNDO_RUFFINI = (() => {
+    const a = 0.5, tomas = [1, 1, 1, 1], abajo = ruffini(tomas, a);
+    const aq = 0.25, dq = 100, preg = ruffini([dq, dq, dq], aq);
+    const fig = TB({
+      columnas: ['1.ª', '2.ª', '3.ª', '4.ª'],
+      filas: [tomas.map(t => f(t)), abajo.map(v => f(v, 4))],
+      rotulosFila: ['toma', 'cuerpo'],
+      separador: { fila: 1 },
+      pie: 'a = 0,5: toma + 0,5 · anterior',
+      alt: `Una fila de Ruffini con a = 0,5: arriba, cuatro tomas de 1 dosis; abajo, lo que hay en el cuerpo después de cada toma: ${abajo.map(v => f(v, 4)).join(', ')}.`,
+    });
+    return {
+      hecho: 'Por qué un medicamento se acumula en el cuerpo',
+      parrafos: [
+        'Cuando tomas un medicamento varias veces, cada toma se suma a lo que todavía queda de las anteriores, porque el cuerpo lo elimina de a pocos. El tiempo en que el cuerpo elimina la mitad de lo que tiene se llama vida media, y cada medicamento tiene la suya.',
+        ['Si la vida media es igual al tiempo entre tomas, antes de cada toma queda la mitad, y la cuenta, en dosis, es la fila de abajo de Ruffini con ', NA('a'), ' = 0,5:',
+          { linea: ['en el cuerpo = toma + ', NA('0,5'), ' · anterior'] },
+          { linea: [abajo.map(v => f(v, 4)).join('   ')] },
+          'Tras cuatro o cinco vidas medias hay casi dos dosis y la cantidad deja de subir: por eso un tratamiento tarda en hacer efecto.'],
+      ],
+      figura: fig,
+      pregunta: {
+        texto: `Con otro medicamento, de una toma a la siguiente queda la cuarta parte, y cada toma es de ${dq} mg. ¿Cuánto hay en el cuerpo después de la tercera toma?`,
+        opciones: [
+          { id: 'c', texto: `${f(preg[2])} mg`, correcta: true },
+          { id: 'suma', texto: `${f(3 * dq)} mg`, error: 'TAL-RUF-SIN-A', siFuera: `Bien sumar cada toma a lo anterior. Pero de lo anterior solo queda la cuarta parte: cada casilla es ${dq} + 0,25 · anterior.` },
+          { id: 'arriba', texto: `${f(dq + 2 * aq * dq)} mg`, error: 'TAL-RUF-ARRIBA', siFuera: `Bien usar 0,25 en cada paso. Pero 0,25 multiplica a la casilla anterior de abajo, no a la toma de arriba: ${dq} + 0,25 · ${f(preg[1])}.` },
+          { id: 'dos', texto: `${f(preg[1])} mg`, error: 'TAL-RUF-CORTA', siFuera: `Bien la cuenta, pero ${f(preg[1])} mg es lo que hay después de la segunda toma; falta una casilla más.` },
+        ],
+        porque: `Cada casilla nueva es la de arriba más 0,25 por la anterior: ${dq}, luego ${dq} + 0,25 · ${dq} = ${f(preg[1])} y después ${dq} + 0,25 · ${f(preg[1])} = ${f(preg[2])}.`,
+      },
+      fuente: 'StatPearls, «Elimination Half-Life of Drugs» (NCBI, NBK554498): con tomas regulares, el estado estable llega en 4 o 5 vidas medias.',
+    };
+  })();
+
+  const MUNDO_K = (() => {
+    const w = 10, c = 2, techo = w / c, w2 = 12, c2 = 3;
+    // La cosecha 10x ÷ (2x + 1) sube y se acerca al techo 5 (línea discontinua violeta) sin pasarlo.
+    const X0 = 44, Y0 = 150, AX = 250, AY = 120, xmax = 12, ymax = 6;
+    const px = x => X0 + x / xmax * AX, py = y => Y0 - y / ymax * AY;
+    let d = '';
+    for (let k = 0; k <= 60; k++) { const x = k / 60 * xmax; d += `${k ? 'L' : 'M'}${px(x).toFixed(1)} ${py(w * x / (c * x + 1)).toFixed(1)}`; }
+    const svg = `<svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="${X0}" y1="${Y0}" x2="${X0 + AX}" y2="${Y0}" stroke="currentColor" stroke-width="2"/>
+      <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - AY - 10}" stroke="currentColor" stroke-width="2"/>
+      <line x1="${X0}" y1="${py(techo)}" x2="${X0 + AX}" y2="${py(techo)}" style="stroke:var(--c-f)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="${X0 - 8}" y="${py(techo) + 5}" text-anchor="end" font-size="15" font-weight="800" style="fill:var(--c-f)">${techo}</text>
+      <path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="${X0 + AX}" y="${Y0 + 22}" text-anchor="end" font-size="13" fill="currentColor">plantas por m²</text>
+      <text x="${X0 + 6}" y="${Y0 - AY - 14}" font-size="13" fill="currentColor">kilos por m²</text>
+      <text x="${X0 + AX}" y="${py(techo) - 8}" text-anchor="end" font-size="12" style="fill:var(--c-f)">techo de la cosecha</text>
+    </svg>`;
+    return {
+      hecho: 'Sembrar más apretado no aumenta la cosecha sin fin',
+      parrafos: [
+        'En una chacra, cada planta compite con sus vecinas por la luz, el agua y los nutrientes, así que con más plantas cada una crece menos. Los agrónomos midieron que en muchos cultivos la cosecha por metro cuadrado sube con las primeras plantas y después casi no cambia, aunque se siembre más apretado.',
+        [`Esa ley se escribe como una división entre un divisor de la forma cx + b. En un cultivo de ejemplo, con x plantas por metro cuadrado, la cosecha es ${w}x ÷ (`, DV(`${c}x + 1`), ') kilos, y la tabla de Ruffini con x = −1/2 da el cociente falso ', String(w), ', que se divide entre ', NA(String(c)), ':',
+          { linea: [`${w}x = (`, DV(`${c}x + 1`), ') · ', QC(String(techo)), ' + (', RS(`−${techo}`), ')'] }],
+        `Entonces la cosecha es el cociente ${techo} menos ${techo} repartido entre ${c}x + 1, y esa parte se achica cuando x crece: la cosecha se acerca a ${techo} kilos sin pasarlos.`,
+      ],
+      figura: { svg, alt: `Una curva que sube rápido y después se aplana: la cosecha por metro cuadrado según cuántas plantas hay. Se acerca a una línea discontinua en ${techo} kilos, el techo de la cosecha, sin pasarla.` },
+      pregunta: {
+        texto: [`En otro cultivo de ejemplo, la cosecha por metro cuadrado es ${w2}x ÷ (`, DV(`${c2}x + 1`), ') kilos. ¿A qué valor se acerca si se siembra cada vez más apretado?'],
+        opciones: [
+          { id: 'c', texto: `${f(w2 / c2)} kilos`, correcta: true },
+          { id: 'falso', texto: `${w2} kilos`, error: 'TAL-K-FALSO', siFuera: `Bien la tabla con x = −1/3, que da ${w2}. Pero ese es el cociente falso: el divisor empieza con ${c2}x, y el cociente es ${w2} entre ${c2}.` },
+          { id: 'por', texto: `${w2 * c2} kilos`, error: 'TAL-K-POR', siFuera: `Bien que el ${c2} del divisor cambia el cociente falso. Pero se divide entre ${c2}, no se multiplica: ${w2} ÷ ${c2}.` },
+          { id: 'sube', texto: 'A ninguno: crece sin parar', error: 'TAL-K-SIN-TECHO', siFuera: `Es cierto que con más plantas la cosecha sube. Pero el resto repartido entre ${c2}x + 1 se achica, y la cosecha queda pegada al cociente.` },
+        ],
+        porque: `La tabla con x = −1/3 da el cociente falso ${w2}, y el cociente es ${w2} entre ${c2}, que da ${f(w2 / c2)}. El resto entre ${c2}x + 1 se achica, así que la cosecha se acerca a ${f(w2 / c2)} kilos.`,
+      },
+      fuente: 'Ley del rendimiento recíproco 1/w = ad + b (Holliday, 1960; Bleasdale y Nelder, 1960): la cosecha por área tiene un techo.',
+    };
+  })();
+
+  const MUNDO_RESTO = (() => {
+    const P = [2, 1, 0, -3, 4], a = -1, fila = ruffini(P, a), grado = 13;
+    const separadas = grado * (grado + 1) / 2;
+    return {
+      hecho: 'El celular calcula el seno con una tabla de Ruffini',
+      parrafos: [
+        `Los celulares y las computadoras no guardan el seno de cada ángulo: lo calculan cada vez con un polinomio que da casi el mismo valor. La biblioteca fdlibm, que trae Android, usa un polinomio de grado ${grado} y lo calcula anidado, como en la tabla de Ruffini, sin hallar cada potencia aparte.`,
+        ['Por la regla, el valor de un polinomio en un número es el resto de dividirlo entre x menos ese número, y la tabla de Ruffini halla ese resto:',
+          { linea: ['D(', NA('a'), ') = ', RS('resto'), ' de D(x) ÷ (', DV('x − a'), ')'] },
+          `La tabla pide una multiplicación por casilla, ${grado} en total, mientras que hallar cada potencia por separado pide ${separadas}. Con menos cuentas, el celular responde más rápido y redondea menos veces.`],
+      ],
+      pregunta: {
+        texto: 'Para hallar P(−1) de P(x) = 2x⁴ + x³ − 3x + 4, la computadora usa la tabla de Ruffini. ¿Qué división hace y qué sale?',
+        opciones: [
+          { id: 'c', texto: `Entre x + 1; el resto es ${f(fila[4])}`, correcta: true },
+          { id: 'signo', texto: `Entre x − 1; el resto es ${f(evaluar(P, 1))}`, error: 'PO2', siFuera: 'Bien usar la tabla y su última casilla. Pero x − 1 vale 0 con x = 1, y aquí se pide P(−1): el divisor es x + 1.' },
+          { id: 'primera', texto: `Entre x + 1; sale ${f(fila[0])}, la primera casilla`, error: 'TAL-RESTO-PRIMERA', siFuera: 'Bien el divisor x + 1. Pero la primera casilla solo baja el 2 de arriba; el valor es la última, el resto.' },
+          { id: 'sin0', texto: `Entre x + 1; el resto es ${f(ruffini([2, 1, -3, 4], a)[3])}`, error: 'PO1', siFuera: 'Bien el divisor y la última casilla. Pero a P le falta x², y su columna lleva 0: sin ella, la tabla se corre.' },
+        ],
+        porque: `P(−1) es el resto de dividir P entre x − (−1), que es x + 1. La tabla con −1 y el 0 de x² da abajo ${fila.map(v => f(v)).join(', ')}: el resto es ${f(fila[4])}.`,
+      },
+      fuente: 'fdlibm (netlib), k_sin.c: seno con un polinomio de grado 13 calculado anidado; Java (StrictMath) y Android usan fdlibm.',
+    };
+  })();
+
+  const MUNDO_NOTABLES = (() => {
+    const n = 9, k = 3, x = 2 ** k, N = 2 ** n - 1, q = N / (x - 1);
+    const N2 = 2 ** 15 - 1;
+    return {
+      hecho: 'Por qué los primos gigantes se buscan con exponente primo',
+      parrafos: [
+        'El número primo más grande que se conoce es 2 elevado a 136 279 841, menos 1, que tiene 41 024 320 cifras. Lo halló en octubre de 2024 Luke Durant, en un proyecto que revisa solo números de la forma 2ⁿ − 1, y solo los que tienen el exponente n primo.',
+        [`Si el exponente no es primo, el número se divide exacto sin hacer ninguna prueba. Con 2⁹ − 1 = ${N}, el 9 es 3 · 3, así que el número es 8³ − 1, y el cociente notable sale exacto:`,
+          { linea: ['(8³ − 1) ÷ (', DV('8 − 1'), ') = ', QC('8² + 8 + 1'), ' = ', QC(String(q))] },
+          { linea: [`${N} = `, DV('7'), ' · ', QC(String(q))] },
+          'Por eso el proyecto descarta sin calcular todos los exponentes que no son primos, y gasta su tiempo solo en los demás.'],
+      ],
+      pregunta: {
+        texto: `El número 2¹⁵ − 1 vale ${f(N2)}. Como 15 = 3 · 5, se divide exacto entre otro número. ¿Cuál es?`,
+        opciones: [
+          { id: 'c', texto: '7', correcta: true },
+          { id: 'tres', texto: '3', error: 'TAL-CN-EXPONENTE', siFuera: `Bien usar que 15 = 3 · 5. Pero el número es 8⁵ − 1, y se divide entre 8 − 1, no entre 3: ${f(N2)} entre 3 no es exacto.` },
+          { id: 'quince', texto: '15', error: 'TAL-CN-EXPONENTE', siFuera: `Bien mirar el exponente. Pero el cociente notable divide entre x − a, con x = 2³ = 8: se divide entre 7, no entre 15.` },
+          { id: 'cinco', texto: '5', error: 'TAL-CN-EXPONENTE', siFuera: `Bien partir 15 en 3 · 5. Pero el divisor es 2³ − 1, no el 5 del exponente: ${f(N2)} termina en 7 y no se divide entre 5.` },
+        ],
+        porque: `Como 15 = 3 · 5, el número es (2³)⁵ − 1 = 8⁵ − 1, y (x⁵ − 1) ÷ (x − 1) sale exacto con x = 8: ${f(N2)} = 7 · ${f(N2 / 7)}.`,
+      },
+      fuente: 'GIMPS (mersenne.org): 2¹³⁶²⁷⁹⁸⁴¹ − 1, 41 024 320 cifras, hallado por Luke Durant en octubre de 2024; si 2ⁿ − 1 es primo, n es primo.',
+    };
+  })();
+
   // ---------- Idea 1: algoritmo de la división ----------
   // Propuesta: docs/etapa6/propuesta-algebra.md (§1 a §6, idea 1). Objeto: el pasadizo de (x + 2) dm de ancho que Rubén
   // enchapa con su pedido de x² + 5x + 7 dm² (pieza alg-reparto, 'pasadizo'): el ancho es el divisor, el largo el cociente
@@ -418,6 +629,8 @@
       voz: 'Se divide mientras lo que queda alcance para otra vez el divisor.',
       dibujo: pasadizo(3),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_ALGORITMO,
     // Así se resuelve: armar D a partir de d, q y r. «Ahora tú» pide otra cosa: grados, suma de coeficientes y la
     // identidad evaluada en 0.
     resuelve: {
@@ -818,6 +1031,8 @@
       voz: 'Horner es esta misma cuenta en una tabla: se suma, y cada columna se divide entre el primero de d.',
       dibujo: CU(horner(DP2, dP2)),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_HORNER,
     // Así se resuelve: la división completa (cociente y resto). «Ahora tú» pide una parte: el primer término, un
     // coeficiente, el resto, o m y n para que sea exacta.
     resuelve: {
@@ -1148,6 +1363,8 @@
       voz: 'Las casillas de abajo, menos la última, son el cociente.',
       dibujo: CU(rufTabla(PR3, 2, { cabeza: cabezaRuf(PR3, 2) })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_RUFFINI,
     // Así se resuelve: la tabla entera con x + a y un 0 (cociente y resto). «Ahora tú» pide una casilla, el resto, el
     // cociente o la suma de sus coeficientes.
     resuelve: {
@@ -1489,6 +1706,8 @@
       voz: 'cx + b = c(x + b/c): la c pasa al cociente, no al resto.',
       dibujo: CU({ objeto: 'cuaderno', tipo: 'ruffini', coefs: ['6', '6', '1'], a: { t: '−1', c: 'i' }, medio: ['−6', '0'], abajo: [{ t: '6', c: 'f' }, { t: '0', c: 'f' }, { t: '1', c: 'o' }], cabeza: [lineaD(PED4, [2, 2])], pie: [[['q = 6x ÷ 2 = ', null, 400], ['3x', 'f', 700], ['    r = ', null, 400], ['1', 'o', 700]]] }),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_K,
     // Así se resuelve: cociente y resto a la vez con x entero. «Ahora tú» pide solo una parte o la suma.
     resuelve: {
       pieza: 'alg-reparto',
@@ -1846,6 +2065,8 @@
       voz: 'Si el divisor es de grado 2, el resto es mx + n: vale lo mismo que D donde el divisor vale 0.',
       dibujo: piso(2),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_RESTO,
     // Así se resuelve: el resto del volumen de una caja (San Marcos 2021, con otros números). «Ahora tú» pide restos de
     // polinomios dados, divisibilidad y el resto entre dos binomios.
     resuelve: {
@@ -2186,6 +2407,8 @@
       voz: 'Si x y a vienen con exponente, como x³ y y², cada uno cuenta como una letra.',
       dibujo: CU(rufTabla(P6, 2, { cabeza: cabezaRuf(P6, 2), flechas: false })),
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (bloque «En el mundo», antes de la idea 1).
+    mundo: MUNDO_NOTABLES,
     // Así se resuelve: un término con potencias en el divisor (cuántos términos y cuál va en el lugar k). «Ahora tú»
     // pide términos con x − y y x + y, el número de términos, el término central y los exponentes por hallar.
     resuelve: {

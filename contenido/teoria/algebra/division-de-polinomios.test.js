@@ -130,6 +130,12 @@ test('seis ideas en el orden de la propuesta; los ids publicados se conservan; p
   assert.deepEqual(Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: u.temas, semillas: 60 }), []);
   assert.deepEqual(Teoria.pendientes(Object.assign({}, def, { calidad: 2 })), [], 'una unidad nueva no agrega excepciones');
   for (const ids of Object.values(def.laboratorioIdeas)) for (const id of ids) assert.ok(idea(id), id);
+  for (const i of def.ideas) {
+    // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu']);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    if (i.mundo.figura && i.mundo.figura.svg) assert.ok(!/var\(--c-[hd]\)/.test(i.mundo.figura.svg), `${i.id}: carmín o verde en el SVG del mundo`);
+  }
 });
 
 test('cada idea estrena de 2 a 4 palabras con su aproximación y tres ejemplos', () => {
@@ -154,6 +160,7 @@ function lecturas(i) {
   add('predice', [i.predice.pregunta, i.predice.datos, i.predice.opciones.map(o => o.texto)]);
   for (const [k, p] of i.mira.pasos.entries()) add(`mira ${k + 1}`, [p.texto, p.ecuacion]);
   add('regla', [i.regla.texto, i.regla.ecuacion]);
+  if (i.mundo) { const m = i.mundo, p = m.pregunta; add('mundo', [m.hecho, m.parrafos, p.texto, p.opciones.map(o => [o.texto, o.siFuera]), p.porque]); }
   for (const [k, e] of i.ejemplos.entries()) add(`ejemplo ${k + 1}`, [e.enunciado, e.alternativas, e.datos, e.solucion, e.respuesta]);
   for (let s = 0; s < 60; s++) {
     const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
@@ -178,6 +185,7 @@ function figuras(i) {
   for (const t of i.lee.tarjetas) if (t.dibujo) figs.push(t.dibujo);
   for (const v of Teoria.grilla(i.juega.controles)) figs.push(i.juega.dibujo(v));
   figs.push(i.predice.dibujo, i.predice.revelar, i.regla.dibujo);
+  if (i.mundo && i.mundo.figura && i.mundo.figura.pieza) figs.push(i.mundo.figura);
   for (const p of i.mira.pasos) figs.push({ pieza: i.mira.pieza, datos: i.mira.datos, estado: p.estado });
   for (const e of i.ejemplos) if (e.figura) figs.push(e.figura);
   for (let s = 0; s < 30; s++) { const r = i.resuelve.generar(s); if (r.dibujo) figs.push(r.dibujo); for (const p of r.pasos) if (p.dibujo) figs.push(p.dibujo); const a = i.ahoraTu.generar(s); if (a.dibujo) figs.push(a.dibujo); }
@@ -262,6 +270,7 @@ test('toda igualdad de las ecuaciones es cierta (Mira, regla, ejemplos, «Así s
   for (const i of def.ideas) {
     for (const [k, p] of i.mira.pasos.entries()) igualdades(plano(p.ecuacion), `${i.id} mira ${k + 1}`);
     for (const t of i.lee.tarjetas) if (t.ecuacion) igualdades(plano(t.ecuacion), `${i.id} lee`);
+    if (i.mundo) for (const p of i.mundo.parrafos) if (Array.isArray(p)) for (const x of p) if (x && x.linea) igualdades(plano(x.linea), `${i.id} mundo`);
     for (const [k, e] of i.ejemplos.entries()) for (const l of e.solucion) if (l.ecuacion) igualdades(plano(l.ecuacion), `${i.id} ejemplo ${k + 1}`);
     for (const v of Teoria.grilla(i.juega.controles)) igualdades(plano(i.juega.lectura(v)).replace(/:.*$/, ''), `${i.id} lectura ${JSON.stringify(v)}`);
     for (let s = 0; s < 200; s++) {
