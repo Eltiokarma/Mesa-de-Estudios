@@ -1402,6 +1402,8 @@
     // cifras. El rojo 200 pasa a C8 con la regla de la idea; la consecuencia es que cada luz cabe en dos cifras. Fuente:
     // MDN, «<hex-color>» (CSS Color 4). No usa 19, la base 3 ni 201 de la Predice; no nombra la cifra B (vale 11, que
     // es la respuesta de la Predice de la idea 4). Cantidad en violeta, base en turquesa y restos (cifras) en naranja.
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 3 abría con «Por eso», sin antecedente (lo anterior es la
+    // conversión de 200, no la razón de las dos cifras). Ahora afirma de entrada y parte la oración en dos.
     mundo: {
       hecho: 'Los colores de una pantalla se escriben en base 16',
       parrafos: [
@@ -1410,7 +1412,7 @@
           { linea: [cant('200'), ' = 12 × ', bas('16'), ' + ', cif('8')] },
           { linea: ['12 = 0 × ', bas('16'), ' + ', cif('12')] },
           'El primer resto, 8, es la cifra de la derecha, y el último, 12, se escribe C, así que el rojo queda C8.'],
-        'Por eso cada luz cabe siempre en dos cifras de base 16, porque la mayor, 255, se escribe FF; en base 10 harían falta tres, y el código de un color tendría nueve cifras en vez de seis.',
+        'Cada luz cabe siempre en dos cifras de base 16, porque la mayor, 255, se escribe FF. En base 10 harían falta tres por luz, y el código de cada color tendría nueve cifras en vez de seis.',
       ],
       pregunta: {
         texto: 'En el selector de color eliges una luz verde de 90. ¿Qué par de cifras escribe el código para el verde?',
