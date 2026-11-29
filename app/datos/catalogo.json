@@ -3066,7 +3066,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3586,7 +3586,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -4833,7 +4833,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 60
+      "terminos": 62
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -4938,7 +4938,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 61
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
