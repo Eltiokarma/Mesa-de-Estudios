@@ -471,6 +471,10 @@
     // En el mundo: el compás de la música. 3/4 y 6/8 duran lo mismo (tres negras o seis corcheas, multiplicar por 2
     // arriba y abajo), y por eso la marinera y la zamacueca alternan los dos compases sin que el pulso se atrase. La
     // pregunta pide el equivalente de 2/4 (4/8), no de 3/5: no toca la Predice (15/25).
+    // Revisión del Escribidor Escribano (28 nov): en la web (29 nov) se confirmó que la marinera limeña se escribe en
+    // 6/8 y que los cantores alternan compases de 3/4 y 6/8 (un capítulo de tesis, sin abrir la tesis entera); la
+    // arequipeña va en 3/4. El párrafo 3 ya no afirma la alternancia para toda la música de la marinera y de la
+    // zamacueca: dice que se escribe en 6/8 y que suele cruzar ese acento con el de 3/4.
     mundo: {
       hecho: 'El compás de la marinera cambia sin cambiar de largo',
       parrafos: [
@@ -479,7 +483,7 @@
         ['Si cada negra se corta en dos corcheas, el compás de 3/4 pasa a tener seis octavos y dura lo mismo:',
           { linea: [{ frac: [[pa(3), ' × 2'], [ps(4), ' × 2']] }, ' = ', fr(6, 8)] },
           'Por eso la música puede pasar de 6/8 a 3/4 sin atrasar el pulso; solo cambia el acento, que en 6/8 cae cada tres corcheas y en 3/4, cada dos.'],
-        'La marinera y la zamacueca, de la que viene, aprovechan esa igualdad: su música alterna compases de 6/8 y de 3/4, y ese vaivén entre dos acentos sobre el mismo largo es parte de su ritmo.',
+        'La marinera limeña, que viene de la zamacueca, se escribe en 6/8, y sus cantores suelen alternar ese compás con el de 3/4: ese vaivén entre dos acentos sobre el mismo largo es parte de su ritmo.',
       ],
       pregunta: {
         texto: 'Un compás de 2/4 guarda dos negras. ¿Cuál de estos compases dura lo mismo que uno de 2/4?',
@@ -1344,12 +1348,16 @@
     // En el mundo: el canon minero. La mitad del impuesto a la renta de la mina es canon (Ley 27506, art. 9); se reparte en
     // 1/10, 1/4, 2/5 y 1/4 (art. 5, Ley 28322), y el gobierno regional pasa 1/5 de su cuarto a las universidades públicas:
     // 1/5 × 1/4 × 1/2 = 1/40. La pregunta toma los 2/5 del departamento (1/5 del impuesto), no la Predice (1/2 y 1/3).
+    // Revisión del Escribidor Escribano (28 nov): el reparto 10, 25, 40 y 25 % y el 20 % del gobierno regional para las
+    // universidades se confirmaron en el portal del MEF (29 nov). «Vuelve como canon» pasa a «se entrega como canon»
+    // (el impuesto no salió de la región), y la parte de las universidades la separa la ley, no la «pasa» el gobierno
+    // regional por su cuenta.
     mundo: {
       hecho: 'La parte del canon que llega a la universidad',
       parrafos: [
-        ['Una empresa minera paga impuesto a la renta, y la mitad de ese impuesto vuelve como canon minero a la región donde está la mina. ',
+        ['Una empresa minera paga impuesto a la renta, y la mitad de ese impuesto se entrega como canon minero a la región donde está la mina. ',
           'La ley reparte el canon así: un décimo para la municipalidad del distrito, un cuarto para las de la provincia, dos quintos para las del departamento y otro cuarto para el gobierno regional.'],
-        ['El gobierno regional pasa un quinto de su cuarto a las universidades públicas de la región. ',
+        ['Del cuarto del gobierno regional, la ley separa un quinto para las universidades públicas. ',
           'Ese quinto sale de ese cuarto, que sale de la mitad del impuesto, así que las tres fracciones se multiplican:',
           { linea: [fr(1, 5), ' × ', fr(1, 4), ' × ', fr(1, 2), ' = ', frP(1, 40)] },
           'De cada 40 soles de impuesto de la mina, a las universidades les llega uno, aunque la ley escriba su parte como un quinto.'],
@@ -1781,16 +1789,22 @@
     // En el mundo: el galón de los grifos. Es el de EE. UU., 231 pulgadas cúbicas, y la pulgada mide 2,54 cm = 127/50
     // desde 1959: el producto solo tiene 2 y 5 abajo y el galón sale en 3,785411784 L exactos. Al revés, el litro en
     // galones tiene abajo 3 × 7 × 11 × 127³ y se repite (cuenta aparte en el informe del pase). No toca 7/40.
+    // Revisión del Escribidor Escribano (28 nov): el galón del grifo ya sale en química (mol y composición, idea 6: el
+    // CO₂ por galón), con la misma frase de arranque. El hecho es otro (la definición exacta del galón), así que se deja,
+    // pero el arranque ya no repite «En los grifos del Perú, la gasolina se vende por galones». «La norma de combustibles
+    // dice que se usa el galón de Estados Unidos» no se pudo confirmar en el glosario (D. S. 032-2002-EM): un decreto del
+    // subsector iguala el galón a 3,785 litros, que es el de EE. UU. por su valor; el texto lo dice así. Queda para
+    // Gerson si prefiere cambiar el objeto.
     mundo: {
       hecho: 'El galón del grifo mide 3,785411784 litros exactos',
       parrafos: [
-        ['En los grifos del Perú, la gasolina se vende por galones, y la norma de combustibles dice que se usa el galón de Estados Unidos. ',
+        ['Las normas peruanas de combustibles igualan el galón a 3,785 litros, que es el valor redondeado del galón de Estados Unidos. ',
           'Ese galón se define como 231 pulgadas cúbicas, y desde 1959 la pulgada mide exactamente 2,54 centímetros, una fracción que solo tiene los primos 2 y 5 abajo:',
           { linea: ['2,54 = ', fr(254, 100), ' = ', fr(127, 50)] },
           { linea: ['50 = 2 × 5²'] }],
         ['Al multiplicar fracciones así, el denominador sigue teniendo solo los primos 2 y 5, de modo que el galón sale en centímetros cúbicos con un decimal que termina:',
           { linea: ['231 × 2,54 × 2,54 × 2,54 = ', pe('3785,411784'), ' cm³'] },
-          'Por eso la equivalencia se escribe completa, 3,785411784 litros, y la norma peruana que pone 3,785 litros solo la redondea para abreviar.'],
+          'Por eso la equivalencia se puede escribir completa, 3,785411784 litros, aunque las normas la abrevien en 3,785 litros.'],
       ],
       pregunta: {
         texto: 'El galón mide 3,785411784 litros, un decimal que termina. Al revés, ¿qué decimal tiene un litro escrito en galones?',
@@ -2557,6 +2571,9 @@
     // En el mundo: los minutos y segundos escriben la fracción de hora en base 60 = 2² × 3 × 5, así que tercios, cuartos,
     // quintos y sextos de hora salen justos; la hora decimal francesa (1793 a 1795, base 10) dejaba el tercio del día en
     // 3 h 33 min 33,333… s. La pregunta (1/7, 1/8, 1/9 de hora) no toca la Predice (1/5 en base 6).
+    // Revisión del Escribidor Escribano (28 nov): los siFuera decían «basta que su único primo divida a 60», que con solo
+    // minutos y segundos (dos cifras de base 60) no siempre basta (1/32 de hora son 112,5 s). Ahora dicen lo que pasa con
+    // 8 y con 9, sin la regla general.
     mundo: {
       hecho: 'Un tercio de hora son 20 minutos justos',
       parrafos: [
@@ -2574,9 +2591,9 @@
         opciones: [
           { id: 'c', texto: '1/7 de hora', correcta: true },
           { id: 'nueve', texto: '1/9 de hora', error: 'AT-DIVIDE-BASE',
-            siFuera: 'Es cierto que 9 no divide a 60. Pero basta que su único primo, el 3, divida a 60: 1/9 de hora son 6 min 40 s justos.' },
+            siFuera: 'Es cierto que 9 no divide a 60. Pero su único primo, el 3, sí lo divide, y la división termina: 1/9 de hora son 6 min 40 s justos.' },
           { id: 'ocho', texto: '1/8 de hora', error: 'AT-DIVIDE-BASE',
-            siFuera: 'Es cierto que 8 no divide a 60. Pero basta que su único primo, el 2, divida a 60: 1/8 de hora son 7 min 30 s justos.' },
+            siFuera: 'Es cierto que 8 no divide a 60. Pero su único primo, el 2, sí lo divide, y la división termina: 1/8 de hora son 7 min 30 s justos.' },
         ],
         porque: 'El 7 no divide a 60, así que el resto vuelve sin fin: 1/7 de hora son 8 min 34,285714285714… s. Los primos de 8 y 9 sí dividen a 60.',
       },
