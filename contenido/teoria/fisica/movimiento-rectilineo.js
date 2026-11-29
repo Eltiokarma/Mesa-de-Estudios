@@ -1132,10 +1132,7 @@
   // ---- En el mundo de A3: el radar de tramo de la DGT (España), que mide la rapidez media entre dos cámaras ----
   // El Perú controla la rapidez con cinemómetros en un punto (Sutran, 2026); no se encontró un control por tramo, así
   // que el hecho va con España, donde los primeros se pusieron en 2010 en los túneles de Guadarrama (A-6).
-  // La pregunta: 12 km entre cámaras, 6 km a 120 km/h y 6 km a 60 km/h; el sistema registra 12 km entre 9 min.
-  const RT = { d: 12, d1: 6, v1: 120, d2: 6, v2: 60, limite: 90 };
-  const rtT1 = RT.d1 / RT.v1 * 60, rtT2 = RT.d2 / RT.v2 * 60, rtT = rtT1 + rtT2;   // minutos
-  const rtMedia = RT.d / (rtT / 60), rtProm = (RT.v1 + RT.v2) / 2;
+  // Mesa de Gerson (29 nov): se quitaron las constantes de la pregunta anterior (12 km, 6 km a 120 km/h y 6 km a 60 km/h).
   // Revisión del Escribidor Escribano (28 nov): «los minutos que el auto se ahorró yendo rápido ya quedaron fuera del
   // tiempo total» se leía al revés (como si ese tiempo no contara); ahora dice que el tiempo total ya salió corto.
   const MUNDO_A3 = {
@@ -1147,20 +1144,27 @@
         { linea: [Mrm, ' = ', frac('d', MDt)] },
         'Por eso frenar justo antes de la segunda cámara no sirve de mucho: el tiempo total ya salió corto por los kilómetros hechos a toda velocidad, y unos segundos lentos al final casi no lo alargan.'],
     ],
+    // Mesa de Gerson (29 nov): la pregunta pedía la misma cuenta que la Predice (dos tramos iguales a dos rapideces, con
+    // el promedio como trampa). Ahora va a otro aspecto del hecho, la condición de la regla: el tiempo incluye las
+    // paradas. Quien corre y después se detiene unos minutos dentro del tramo baja su rapidez media sin restar ningún
+    // kilómetro, así que el radar de tramo puede no multarlo (Diario Motor, «Radares de tramo»: rebasar el límite y
+    // contrarrestar parando). Sin números que calcular. Errores: MED-SIN-PARADA (la parada no cuenta porque no suma
+    // distancia; es el que avisa la condición) y MED-INSTANTANEA (mirar la rapidez en un punto, como un radar fijo),
+    // hipótesis de diseño del 29 nov; MED-PROMEDIO, de la cabecera.
     pregunta: {
-      texto: [`Entre dos cámaras hay ${RT.d} km. Un auto recorre los primeros ${RT.d1} km a `, pv(`${RT.v1} km/h`), ` y los últimos ${RT.d2} km a `, pv(`${RT.v2} km/h`), '. ¿Qué rapidez media registra el sistema?'],
+      texto: ['Un conductor hace casi todo el tramo a ', pv('150\u00a0km/h'), ' y después se detiene unos minutos en un grifo, antes de la segunda cámara. ¿Qué registra el sistema?'],
       opciones: [
-        { id: 'c', texto: `${f(rtMedia, 0)} km/h`, correcta: true },
-        { id: 'promedio', texto: `${f(rtProm, 0)} km/h`, error: 'MED-PROMEDIO',
-          siFuera: `Promediar ${RT.v1} y ${RT.v2} serviría si los dos tramos duraran lo mismo. Pero a ${RT.v2} km/h el auto tarda ${f(rtT2, 0)} min y a ${RT.v1} km/h solo ${f(rtT1, 0)}, así que el tramo lento pesa el doble.` },
-        { id: 'ultimo', texto: `${RT.v2} km/h`, error: 'MED-TRAMO',
-          siFuera: `Es cierto que pasa la segunda cámara a ${RT.v2} km/h, pero el sistema no mira esa rapidez: divide los ${RT.d} km entre el tiempo de todo el recorrido.` },
-        { id: 'rapido', texto: `${RT.v1} km/h`, error: 'MED-UN-TIEMPO',
-          siFuera: `Esa es la rapidez del primer tramo; la rapidez media junta los ${RT.d} km con el tiempo de los dos tramos, y en el segundo el auto fue más lento.` },
+        { id: 'c', texto: 'Una rapidez media menor que 150\u00a0km/h, que puede quedar bajo el límite', correcta: true },
+        { id: 'parada', texto: '150\u00a0km/h, porque parado no recorre ningún kilómetro', error: 'MED-SIN-PARADA',
+          siFuera: 'Es cierto que parado no suma kilómetros a la distancia. Pero el reloj sigue corriendo: el tiempo es todo el que pasa entre las dos cámaras, con la parada adentro, y por eso la media baja.' },
+        { id: 'punto', texto: 'La rapidez con que pasa frente a la segunda cámara', error: 'MED-INSTANTANEA',
+          siFuera: 'Así mide un radar fijo, que mira un solo punto. El de tramo no mira ese instante: divide la distancia entre las dos cámaras entre todo el tiempo que tardó el auto.' },
+        { id: 'promedio', texto: '75\u00a0km/h, la mitad entre 150\u00a0km/h y 0\u00a0km/h', error: 'MED-PROMEDIO',
+          siFuera: 'Promediar dos rapideces serviría si duraran lo mismo, pero la carrera y la parada duran tiempos distintos. La media depende de cuántos minutos estuvo quieto, no de la mitad entre los dos números.' },
       ],
-      porque: `El sistema divide la distancia entre todo el tiempo: ${f(rtT1, 0)} min más ${f(rtT2, 0)} min son ${f(rtT, 0)} min, es decir ${f(rtT / 60, 2)} h, y ${RT.d} km entre ${f(rtT / 60, 2)} h dan ${f(rtMedia, 0)} km/h.`,
+      porque: 'La rapidez media es la distancia entre todo el tiempo, con las paradas: los minutos en el grifo alargan el tiempo sin sumar kilómetros. Por eso el radar de tramo puede no ver que corrió a 150\u00a0km/h.',
     },
-    fuente: 'Cómo funciona el radar de tramo: Dirección General de Tráfico de España (dgt.es), «Qué es un radar de tramo».',
+    fuente: 'Radar de tramo: Dirección General de Tráfico de España (dgt.es), «Qué es un radar de tramo»; parar dentro del tramo: Diario Motor.',
   };
 
   const medias = {
@@ -1510,9 +1514,8 @@
   // ---- En el mundo de A4: el anticolisión de los aviones (TCAS) avisa por el tiempo que falta para el encuentro ----
   // FAA, «TCAS awareness» (2012): el aviso de tráfico va de 20 a 48 s antes del punto de máximo acercamiento y la orden
   // de maniobra, de 15 a 35 s; a gran altura, 48 s y 35 s. Ese tiempo es la separación entre la rapidez con que se cierra.
-  const TC = { v: 250, aviso: 48, orden: 35, vAtras: 250, vAdelante: 230 };
+  const TC = { v: 250, aviso: 48, orden: 35, dRuta: 10000 };   // Mesa de Gerson (29 nov): 10 km detrás, misma rapidez
   const tcCierre = TC.v + TC.v, tcD = tcCierre * TC.aviso;          // de frente: 500 m/s y 24 000 m
-  const tcAlc = tcD / (TC.vAtras - TC.vAdelante);                     // por detrás, a la misma separación
   // Revisión del Escribidor Escribano (28 nov): 48 s y 35 s confirmados como el nivel 7 de sensibilidad (de 20 000 a
   // 42 000 pies) en el folleto de la FAA «Introduction to TCAS II Version 7.1» (copia en SKYbrary) y en SKYbrary; la
   // fuente suma el folleto.
@@ -1526,18 +1529,27 @@
         { linea: [pv(`${tcCierre} m/s`), ' × ', pt(`${TC.aviso} s`), ' = ', pD(`${f(tcD, 0)} m`)] },
         `Así, el primer aviso llegaría con los aviones todavía a unos ${f(tcD / 1000, 0)} km, y contar en segundos le asegura al piloto su tiempo para reaccionar aunque los aviones se acerquen muy rápido.`],
     ],
+    // Mesa de Gerson (29 nov): la pregunta pedía la misma cuenta que la Predice (un alcance con la resta de las
+    // velocidades). Ahora va a la condición de la regla: si la velocidad de A menos la de B no es positiva, la separación
+    // no se cierra y no hay encuentro, así que el sistema, que cuenta los segundos que faltan, no avisa. A 10 km están
+    // lejos del mínimo de distancia con que avisa aunque no se acerquen (DMOD de 1,3 NM, unos 2,4 km, para el aviso a gran
+    // altura; folleto de la FAA, tabla de umbrales), y el porqué lo dice. Errores: TCAS-TIEMPO-FIJO (avisar a los 48 s
+    // pase lo que pase) y TCAS-CERCA (avisar por ir en la misma ruta), hipótesis de diseño del 29 nov; VR-SUMA, de la
+    // cabecera.
     pregunta: {
-      texto: [`Ahora un avión va detrás de otro por la misma ruta, a ${f(tcD / 1000, 0)} km: el de atrás a `, pv(`${TC.vAtras} m/s`), ' y el de adelante a ', pv(`${TC.vAdelante} m/s`), '. ¿Cuánto tarda en alcanzarlo?'],
+      texto: [`Un avión vuela ${TC.dRuta / 1000} km detrás de otro, por la misma ruta y a la misma altura, los dos a `, pv(`${TC.v} m/s`), '. ¿Cuándo le avisa el sistema?'],
       opciones: [
-        { id: 'c', texto: `${Math.round(tcAlc)} s, unos ${f(tcAlc / 60, 0)} minutos`, correcta: true },
-        { id: 'suma', texto: `${TC.aviso} s, como si vinieran de frente`, error: 'VR-SUMA',
-          siFuera: `Es cierto que de frente se acercarían a ${tcCierre} m/s. Pero aquí van hacia el mismo lado, y el de adelante también avanza: la separación se cierra solo con lo que el de atrás le gana cada segundo.` },
-        { id: 'uno', texto: `${f(tcD / TC.vAtras, 0)} s, con la rapidez del de atrás`, error: 'VR-UNO',
-          siFuera: `Dividir entre ${TC.vAtras} m/s serviría si el de adelante estuviera quieto en el aire; como avanza a ${TC.vAdelante} m/s, el de atrás se le acerca mucho más despacio.` },
+        { id: 'c', texto: 'Nunca: la separación no se cierra y no hay encuentro', correcta: true },
+        { id: 'fijo', texto: `A los ${TC.aviso} s, como avisa siempre`, error: 'TCAS-TIEMPO-FIJO',
+          siFuera: `Es cierto que a gran altura avisa unos ${TC.aviso} s antes, pero antes del encuentro. Esos segundos son la separación entre la rapidez con que se cierra, y aquí no se cierra: nunca llegan a faltar ${TC.aviso} s.` },
+        { id: 'cerca', texto: 'Ya, porque van por la misma ruta y a la misma altura', error: 'TCAS-CERCA',
+          siFuera: 'Es cierto que van uno detrás del otro, y un choque pide estar en el mismo lugar. Pero también a la vez, y con la misma velocidad el de atrás nunca llega a donde está el de adelante.' },
+        { id: 'suma', texto: `A los ${f(TC.dRuta / tcCierre, 0)} s: ${f(TC.dRuta, 0)} m entre ${tcCierre} m/s`, error: 'VR-SUMA',
+          siFuera: `Sumar las rapideces sirve cuando vienen de frente. Aquí van hacia el mismo lado, así que la separación se cierra con la resta, ${TC.v} − ${TC.v} = 0 m/s.` },
       ],
-      porque: `Van hacia el mismo lado, así que la separación se cierra con la resta: ${TC.vAtras} − ${TC.vAdelante} = ${TC.vAtras - TC.vAdelante} m/s. Los ${f(tcD, 0)} m se cierran en ${f(tcD, 0)} ÷ ${TC.vAtras - TC.vAdelante} = ${Math.round(tcAlc)} s.`,
+      porque: `El sistema cuenta los segundos que faltan para el encuentro. Con ${TC.v} − ${TC.v} = 0 m/s, la separación no se cierra y no hay encuentro. Avisaría igual a menos de unos 2 km, su mínimo de distancia.`,
     },
-    fuente: 'Tiempos de aviso del TCAS II a gran altura: FAA, «Introduction to TCAS II Version 7.1» (2011) y «TCAS awareness» (2012).',
+    fuente: 'Tiempos y distancias de aviso del TCAS II a gran altura: FAA, «Introduction to TCAS II Version 7.1» (2011) y «TCAS awareness» (2012).',
   };
 
   const encuentro = {
