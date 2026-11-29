@@ -106,6 +106,11 @@ function lecturas(i) {
 test('las cuatro ideas en el orden de la propuesta; pasaría el validador con calidad 2; cada idea estrena sus palabras', () => {
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
   assert.deepEqual(def.ideas.map(i => i.id), ['forma-repulsion', 'hibridacion', 'forma-polaridad', 'fuerzas-intermoleculares']);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las cuatro ideas lo traen, con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   const cat = require('../../../catalogo/cursos/quimica.json').unidades.find(u => u.id === def.unidad);
   assert.deepEqual(cat.requiere, ['quimica.enlace-quimico']);
   const p = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: cat.temas, semillas: 60 });

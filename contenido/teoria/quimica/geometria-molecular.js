@@ -283,6 +283,67 @@
       respuesta: [letra('D'), ', VFV'] },
   ];
 
+  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el diamante y el grafito, los dos solo carbono. Con cuatro
+  // regiones, cada carbono del diamante manda sus enlaces a las puntas de un tetraedro y la red queda amarrada en tres
+  // dimensiones: raya a cualquier mineral (10 en la escala de Mohs). Con tres, los enlaces del grafito quedan en un plano,
+  // ninguno une una hoja con la de arriba y las hojas se quedan en el papel (Mohs 1,5). Fuentes: Miles Mineral Museum
+  // (ENMU), «Diamond and graphite»; C. Schaller (CSB/SJU), «Graphite». Pregunta en otro sólido: el cuarzo de la arena,
+  // con cada silicio en un tetraedro SiO₄ (Universidad de Minnesota, Common Minerals; Britannica); el cuarzo define el 7
+  // de Mohs y raya el vidrio. No escribe la forma del NH₃ (Predice de esta idea) ni la hibridación de la idea 2.
+  const SVG_CARBONO = (() => {
+    const C = (x, y) => `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`;
+    const cx = 130, cy = 140, puntas = [[0, -88], [-82, 38], [82, 38], [26, 82]];
+    const enl = puntas.map(([dx, dy]) => `<line x1="${cx}" y1="${cy}" x2="${cx + dx}" y2="${cy + dy}" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`).join('');
+    const arco = `<path d="M${cx} ${cy - 34}A34 34 0 0 0 ${Math.round(cx - 32)} ${Math.round(cy + 15)}" fill="none" style="stroke:var(--c-i)" stroke-width="3"/>`;
+    const izq = enl + arco + C(cx, cy) + puntas.map(([dx, dy]) => C(cx + dx, cy + dy)).join('')
+      + `<text x="${cx - 46}" y="${cy - 20}" text-anchor="end" font-size="19" font-weight="700" style="fill:var(--c-i)">109,5°</text>`;
+    // Tres hojas de grafito, cada una un panal de hexágonos visto en perspectiva (achatado), con un hueco entre hojas.
+    const r = 26, k = 0.5, x0 = 318;
+    const hoja = y => {
+      let d = '';
+      for (let i = 0; i < 3; i++) {
+        const hx = x0 + i * r * Math.sqrt(3);
+        const v = [0, 1, 2, 3, 4, 5].map(j => { const a = Math.PI / 180 * (60 * j - 30); return [Math.round(hx + r * Math.cos(a)), Math.round(y + k * r * Math.sin(a))]; });
+        d += `M${v.map(p => p.join(' ')).join('L')}Z`;
+      }
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+    };
+    const der = [72, 140, 208].map(hoja).join('')
+      + `<text x="363" y="104" text-anchor="middle" font-size="16" style="fill:var(--muted)">sin enlaces</text>`
+      + `<text x="363" y="122" text-anchor="middle" font-size="16" style="fill:var(--muted)">entre hojas</text>`;
+    const pie = (x, a, b, ang) => `<text x="${x}" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${a}</text>`
+      + `<text x="${x}" y="290" text-anchor="middle" font-size="19" style="fill:var(--muted)">${b}, <tspan style="fill:var(--c-i)">${ang}</tspan></text>`;
+    return `<svg viewBox="0 0 520 304" width="520" height="304" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="260" y1="16" x2="260" y2="290" style="stroke:var(--line)" stroke-width="2"/>
+      ${izq}${der}${pie(130, 'Diamante', '4 regiones', '109,5°')}${pie(390, 'Grafito', '3 regiones', '120°')}
+    </svg>`;
+  })();
+  const MUNDO_FORMA = {
+    hecho: 'El mismo carbono: el diamante corta y el grafito escribe',
+    parrafos: [
+      'El disco que corta porcelanato en una obra lleva granos de diamante, y la mina de tu lápiz es de grafito. Los dos son solo átomos de carbono, pero el diamante raya a cualquier otro mineral, mientras que el grafito es tan blando que se desarma sobre el papel.',
+      ['La diferencia está en cuántas regiones de electrones rodean a cada carbono, y en la forma que esas regiones le dan:',
+        { linea: ['diamante: 4 regiones, ', An('109,5°'), SEP, 'grafito: 3 regiones, ', An('120°')] },
+        'En el diamante, cada carbono se une a otros cuatro, que se alejan hacia las puntas de un tetraedro, así que la red queda amarrada en todas las direcciones.'],
+      'En el grafito, cada carbono se une a solo tres vecinos, y tres regiones se reparten en un plano. Todos los enlaces de una hoja quedan en ese plano y ninguno la une con la hoja de arriba, así que al escribir las hojas se separan y se quedan en el papel.',
+    ],
+    figura: { svg: SVG_CARBONO, alt: 'A la izquierda, un carbono del diamante unido a cuatro carbonos que apuntan a las puntas de un tetraedro, a 109,5°. A la derecha, tres hojas planas de grafito, cada una un panal de hexágonos, sin enlaces entre una hoja y la siguiente.' },
+    pregunta: {
+      texto: 'En el cuarzo de la arena, cada silicio se une a cuatro oxígenos y no tiene pares libres. ¿Cómo quedan esos cuatro enlaces?',
+      opciones: [
+        { id: 'c', texto: 'En un tetraedro, a 109,5°, hacia las tres dimensiones', correcta: true },
+        { id: 'cruz', texto: 'En cruz sobre un plano, a 90°, como en el papel', error: 'EN8',
+          siFuera: 'Es cierto que en el papel cuatro enlaces solo caben en cruz. Pero en el espacio las cuatro regiones pueden alejarse más, hacia las puntas de un tetraedro, y quedan a 109,5°.' },
+        { id: 'plano', texto: 'En un plano, a 120°, como las hojas del grafito', error: 'QM-FORMA-REGIONES',
+          siFuera: 'Es cierto que los enlaces del grafito quedan en un plano, pero cada carbono suyo tiene solo tres regiones. El silicio del cuarzo tiene cuatro, y cuatro regiones se separan más fuera del plano.' },
+        { id: 'pira', texto: 'En pirámide, con el silicio en la punta', error: 'EN9',
+          siFuera: 'Saldría una pirámide si una de las cuatro regiones fuera un par libre, que no se cuenta al nombrar la forma. El silicio no tiene pares libres: hay un oxígeno en cada punta del tetraedro.' },
+      ],
+      porque: 'El silicio tiene cuatro regiones, todas enlaces, y cuatro regiones se alejan hacia las puntas de un tetraedro. Por eso el cuarzo, como el diamante, es una red amarrada en tres dimensiones y raya el vidrio.',
+    },
+    fuente: 'Diamante y grafito: Miles Mineral Museum (ENMU) y C. Schaller (CSB/SJU); cuarzo: Universidad de Minnesota y Britannica.',
+  };
+
   const formaIdea = {
     id: 'forma-repulsion',
     titulo: 'Forma por repulsión de pares',
@@ -356,6 +417,7 @@
       voz: 'Cuenta las regiones, pero nombra la forma por los átomos.',
       dibujo: mol3d('H2O'),
     },
+    mundo: MUNDO_FORMA,
     resuelve: {
       pieza: 'quim-molecula-3d',
       generar(s) {
@@ -601,6 +663,45 @@
       respuesta: [letra('D'), ', VFF'] },
   ];
 
+  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el aceite que se pone rancio. El oxígeno del aire ataca las
+  // cadenas del aceite junto a sus enlaces dobles C=C; con dos dobles, la cadena se oxida unas 12 veces más rápido que con
+  // uno, y con tres, unas 25 veces (oleato : linoleato : linolenato ≈ 1 : 12 : 25, Holman y Elmer, JAOCS, 1947; el
+  // informe de Fisheries and Oceans Canada da 1 : 10-12 : 16-25 cerca de la temperatura ambiente). El aceite de oliva es
+  // sobre todo ácido oleico (un doble; unos 67 %), y el de linaza, ácido linolénico (tres dobles; de 49 a 64 %): por eso
+  // la linaza se enrancia antes. La regla de la idea pone un pi en cada doble, fuera de la línea entre los carbonos. La
+  // pregunta cuenta los pi de la cadena de la linaza (solo entre carbonos: el grupo C=O de su extremo no se pregunta).
+  // No escribe la hibridación del acetileno (Predice) ni toca la polaridad ni la ebullición de las ideas 3 y 4.
+  const MUNDO_HIB = {
+    hecho: 'El aceite se pone rancio por sus enlaces dobles',
+    parrafos: [
+      'Una botella de aceite abierta se pone rancia con los meses, porque el oxígeno del aire ataca sus cadenas de carbono y les cambia el olor y el sabor. El ataque empieza junto a los enlaces dobles C=C de cada cadena, así que importa cuántos dobles tiene.',
+      'En pruebas de laboratorio, una cadena con dos dobles se oxida unas 12 veces más rápido que una con uno solo, y una con tres, unas 25 veces más rápido. El aceite de oliva tiene sobre todo cadenas con un doble, y el de linaza, cadenas con tres; por eso la linaza se enrancia mucho antes.',
+      ['Según la regla, cada enlace doble tiene un sigma y además un pi:',
+        { linea: ['C=C: 1 σ + 1 π'] },
+        'El sigma va en la línea que une a los dos carbonos, y el pi queda por encima y por debajo de ella, más expuesto. Cada doble es un punto débil de la cadena, y el oxígeno empieza su ataque junto a esos puntos.'],
+    ],
+    figura: { pieza: 'quim-molecula', datos: {
+      atomos: [Ah('a', 'CH₂', -1.95, 0.35), Ah('b', 'CH', -0.65, -0.35), Ah('c', 'CH', 0.65, -0.35), Ah('d', 'CH₂', 1.95, 0.35)],
+      enlaces: [Bh('a', 'b'), Bh('b', 'c', 2), Bh('c', 'd')], pares: [],
+      textos: [{ x: 0, y: -1.05, t: '1 σ + 1 π' }, { x: -1.3, y: 0.75, t: '1 σ' }, { x: 1.3, y: 0.75, t: '1 σ' }],
+      escala: 62, alto: 170,
+      alt: 'Un tramo de la cadena de un aceite: cuatro carbonos con un enlace doble en el medio, que tiene un sigma y un pi, y enlaces simples a los lados, con un sigma cada uno.' }, estado: {} },
+    pregunta: {
+      texto: 'La cadena que más abunda en el aceite de linaza tiene tres enlaces dobles entre carbonos, y los demás son simples. ¿Cuántos enlaces pi hay entre sus carbonos?',
+      opciones: [
+        { id: 'c', texto: 'Tres, uno por cada doble', correcta: true },
+        { id: 'seis', texto: 'Seis, porque cada doble tiene dos pi', error: 'QM-PI-PARES',
+          siFuera: 'Es cierto que un doble tiene dos pares compartidos. Pero el primero va en la línea entre los carbonos y es el sigma; solo el segundo es pi, así que cada doble aporta uno.' },
+        { id: 'cero', texto: 'Ninguno, porque los pi solo están en los triples', error: 'QM-PI-TRIPLE',
+          siFuera: 'Es cierto que el triple tiene pi, y tiene dos. Pero el doble también tiene uno: después del sigma, el segundo par solo cabe por encima y por debajo de la línea, y eso es un pi.' },
+        { id: 'sigma', texto: 'Ninguno: un doble está hecho de dos sigma', error: 'QM-DOBLE-DOS-SIGMA',
+          siFuera: 'Es cierto que el doble une dos veces a los carbonos. Pero la línea entre ellos ya la ocupa el primer par, el sigma, y el segundo se forma por los costados: es un pi.' },
+      ],
+      porque: 'Todo enlace tiene un sigma, y cada doble suma un pi, así que tres dobles dan tres pi. Son tres puntos débiles por cadena, frente al único del aceite de oliva, y por eso la linaza se enrancia antes.',
+    },
+    fuente: 'Oxidación de cadenas con 1, 2 y 3 dobles: Holman y Elmer, JAOCS (1947); composición de aceites de oliva y linaza, PMC.',
+  };
+
   const hibridacion = {
     id: 'hibridacion',
     titulo: 'Hibridación y enlaces sigma y pi',
@@ -674,6 +775,7 @@
       voz: 'Regiones para la hibridación; rayas para sigma y pi.',
       dibujo: hcDib('C2H4'),
     },
+    mundo: MUNDO_HIB,
     resuelve: {
       pieza: 'quim-molecula',
       generar(s) {
@@ -884,6 +986,36 @@
       respuesta: [letra('C'), ', solo el CH₃Cl'] },
   ];
 
+  // «En el mundo» de la idea 3 (29 nov; docs/teoria.md, 4k): el horno microondas. Su campo eléctrico va y vuelve unos
+  // 2450 millones de veces por segundo (2,45 GHz) y hace girar a las moléculas polares, que al girar agitan a sus vecinas:
+  // eso es el calor. No es una frecuencia propia del agua (C. Baird, West Texas A&M, «Why are the microwaves in a
+  // microwave oven tuned to water?», 2014: el primer pico de resonancia del agua pasa de 1 THz); cualquier molécula polar
+  // gira. Una molécula apolar casi no se calienta (el hexano, por ejemplo, deja pasar las microondas). La pregunta va al
+  // NH₃ (polar, ya visto en la idea 1); no toca el CH₂Cl₂ de la Predice ni el peine de «Mira».
+  const MUNDO_POL = {
+    hecho: 'El microondas calienta el agua haciendo girar sus moléculas',
+    parrafos: [
+      'Un horno microondas calienta la comida con un campo eléctrico que va y vuelve unos 2450 millones de veces por segundo. Cada molécula de agua tiene un lado algo positivo y otro algo negativo, así que el campo la hace girar de ida y vuelta, y al girar agita a sus vecinas: esa agitación es el calor.',
+      ['El agua gira porque es polar: su forma angular no deja que sus dos flechas de dipolo se anulen.',
+        { linea: ['H₂O: ', mu, ' ≠ 0, gira', SEP, 'molécula apolar: ', mu, ' = 0, casi no gira'] },
+        'Una molécula apolar no tiene un lado que el campo pueda jalar, y por eso el horno casi no la calienta.'],
+    ],
+    pregunta: {
+      texto: 'El amoniaco, NH₃, tiene tres enlaces N–H polares y un par libre en el nitrógeno, en forma de pirámide. ¿El campo del microondas lo haría girar?',
+      opciones: [
+        { id: 'c', texto: 'Sí: sus tres flechas no se anulan y queda una flecha total', correcta: true },
+        { id: 'anula', texto: 'No: la pirámide reparte las flechas y se anulan', error: 'EN11',
+          siFuera: 'Es cierto que las tres flechas N–H son iguales. Pero no están en un plano: las tres apuntan hacia el nitrógeno, en la punta de la pirámide, así que se suman y dejan una flecha total.' },
+        { id: 'agua', texto: 'No: el horno está afinado solo para el agua', error: 'QM-MICROONDAS-AGUA',
+          siFuera: 'Es una idea muy difundida, y es cierto que el agua es lo que más abunda en la comida. Pero el horno no usa una frecuencia propia del agua: su campo hace girar a cualquier molécula polar.' },
+        { id: 'distintos', texto: 'Sí, porque tiene átomos distintos', error: 'EN11',
+          siFuera: 'Acierta en que gira, pero la razón no basta: el CO₂ también tiene átomos distintos y es apolar. Lo que decide es que las flechas del NH₃ no se anulan en el espacio.' },
+      ],
+      porque: 'El NH₃ tiene enlaces polares y su forma no anula las flechas: la suma deja un lado negativo, el del nitrógeno. Igual que al agua, el campo lo jala por ese lado y lo hace girar.',
+    },
+    fuente: 'Hornos microondas: C. Baird, West Texas A&M University (2014); polaridad del agua y del NH₃: OpenStax, Chemistry 2e, §7.6.',
+  };
+
   const polaridad = {
     id: 'forma-polaridad',
     titulo: 'Polaridad de la molécula',
@@ -958,6 +1090,7 @@
       voz: 'Primero la forma; después suma las flechas.',
       dibujo: mol3d('H2O', { dipolos: true, conPolar: true }),
     },
+    mundo: MUNDO_POL,
     resuelve: {
       pieza: 'quim-molecula-3d',
       generar(s) {
@@ -1223,6 +1356,46 @@
       respuesta: [letra('A'), ', FVF'] },
   ];
 
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): la acetona del quitaesmalte y el alcohol isopropílico. Las
+  // dos moléculas tienen tres carbonos, el oxígeno en el carbono del medio y casi la misma masa (58 y 60 g por mol), pero
+  // solo el alcohol tiene un H unido al O y forma puentes de hidrógeno: la acetona hierve a 56 °C (CRC Handbook) y el
+  // alcohol, a 82,5 °C (ACS, Molecule of the Week). La pregunta va a la butanona (79,6 °C, ATSDR, tabla de Weast 1988):
+  // la misma atracción que la acetona y un carbono más, así que hierve más alto que ella y todavía por debajo del alcohol.
+  // No usa el hielo de la apertura y del ejemplo, la olla de Juliaca, el metanol del juego ni el H₂S de la Predice.
+  const SVG_EB = (() => {
+    const y0 = 250, esc = 2, barra = (x, t, nom, txt) => `<rect x="${x}" y="${y0 - t * esc}" width="90" height="${t * esc}" rx="6" style="fill:var(--c-h)" fill-opacity=".85"/>
+      <text x="${x + 45}" y="${y0 - t * esc - 12}" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--c-h)">${txt}</text>
+      <text x="${x + 45}" y="${y0 + 30}" text-anchor="middle" font-size="19" fill="currentColor">${nom}</text>`;
+    return `<svg viewBox="0 0 420 330" width="420" height="330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="40" y1="${y0}" x2="380" y2="${y0}" stroke="currentColor" stroke-width="2.5"/>
+      ${barra(80, 56, 'acetona', '56 °C')}${barra(250, 82.5, 'alcohol', '82,5 °C')}
+      <text x="210" y="318" text-anchor="middle" font-size="17" style="fill:var(--muted)">temperatura de ebullición a 1 atm</text>
+    </svg>`;
+  })();
+  const MUNDO_FZ = {
+    hecho: 'El quitaesmalte se evapora antes que el alcohol isopropílico',
+    parrafos: [
+      ['El quitaesmalte común es acetona, y el alcohol que se vende para limpiar equipos electrónicos es alcohol isopropílico. Las dos moléculas tienen tres carbonos, un oxígeno en el carbono del medio y casi la misma masa, pero no hierven a la misma temperatura:',
+        { linea: ['acetona: ', Te('56 °C'), SEP, 'alcohol isopropílico: ', Te('82,5 °C')] }],
+      'La diferencia está en cómo se atraen las moléculas entre sí. El alcohol tiene un H unido a su oxígeno y forma puentes de hidrógeno con las vecinas, mientras que la acetona solo se atrae por dipolo-dipolo y London. Con menos atracción, las moléculas de acetona se separan antes, y por eso el quitaesmalte se evapora enseguida.',
+    ],
+    figura: { svg: SVG_EB, alt: 'Dos barras de temperatura de ebullición a 1 atm: la acetona, a 56 °C, y el alcohol isopropílico, más alta, a 82,5 °C.' },
+    pregunta: {
+      texto: 'La butanona, un solvente de pegamentos, tiene un carbono más que la acetona y tampoco tiene un H unido al oxígeno. ¿Cómo es su temperatura de ebullición?',
+      opciones: [
+        { id: 'c', texto: 'Más alta que la de la acetona, porque es más grande', correcta: true },
+        { id: 'igual', texto: 'Igual que la de la acetona, porque se atraen igual', error: 'QM-FZ-TAMANO',
+          siFuera: 'Es cierto que la butanona se atrae con las mismas fuerzas que la acetona, sin puentes. Pero es más grande y tiene más electrones, así que sus fuerzas de London pesan más.' },
+        { id: 'alcohol', texto: 'Más alta que la del alcohol, porque es la más pesada', error: 'EN16',
+          siFuera: 'Es cierto que pesa más que el alcohol isopropílico, 72 g por mol contra 60. Pero no forma puentes de hidrógeno, y un carbono más no alcanza para ganarle al alcohol.' },
+        { id: 'enlaces', texto: 'Más alta, porque al hervir rompe más enlaces C–H', error: 'EN14',
+          siFuera: 'Es cierto que tiene más enlaces C–H que la acetona, pero al hervir no se rompe ninguno: las moléculas se separan enteras. Lo que sube es la atracción entre ellas.' },
+      ],
+      porque: 'Con el mismo tipo de atracción, la molécula más grande se atrae más por London, y la butanona hierve a unos 80 °C, más alto que la acetona. Sin puentes, todavía queda por debajo del alcohol.',
+    },
+    fuente: 'Ebullición a 1 atm: acetona, CRC Handbook; alcohol isopropílico, ACS (Molecule of the Week); butanona, ATSDR (Weast, 1988).',
+  };
+
   const fuerzas = {
     id: 'fuerzas-intermoleculares',
     titulo: 'Fuerzas entre moléculas',
@@ -1300,6 +1473,7 @@
       condicion: 'las moléculas tienen un tamaño parecido, o si una forma puentes de hidrógeno, que ganan aun frente a una más pesada (NH₃ frente a PH₃). Sin puentes, una molécula mucho más grande puede hervir más alto por sus fuerzas de London, aunque sea apolar.',
       voz: 'Compara la atracción entre moléculas, no los enlaces de adentro.',
     },
+    mundo: MUNDO_FZ,
     resuelve: {
       pieza: 'quim-molecula',
       generar(s) {
