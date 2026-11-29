@@ -43,6 +43,8 @@
  *   (17 nov, «Ahora tú» de nivel de examen) C-SIGNO olvida el signo del cuadrante · C-AGUDO da el ángulo agudo por el
  *   ángulo desde +x · C-CUADRANTE usa la regla de otro cuadrante · C-TANGENTE invierte la tangente · V-EXTREMOS usa la
  *   máxima y la mínima como si fueran los módulos · V-MEDIO toma la mitad de máx + mín como la resultante
+ *   (29 nov, «En el mundo») C-RECTO cree que solo un viento a 90° tiene parte de costado · V-ANGULO cree que más
+ *   ángulo entre dos jalones da más resultante · PE-SIEMPRE cree que inclinar un panel siempre capta más
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -326,6 +328,212 @@
       respuesta: [dist('80 m'), ' más larga'] },
   ];
 
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (la bolsa del mercado entre dos personas): los sismos y las
+  // estaciones del IGP (1), el viento de costado en la pista de Juliaca (2), las retenidas de los postes de luz (3) y un
+  // panel solar en Juliaca en junio y en diciembre (4). Las cuentas las hace el código; los datos van con su fuente.
+  // Colores: los de la tabla de la cabecera (el viento, el primer cable y la luz en naranja; el segundo cable y el panel
+  // en turquesa; la resultante y el rumbo del sismo en violeta; los ángulos en carmín; la distancia en tinta).
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const punta = (x1, y1, x2, y2, estilo, w = 5) => {
+      const g = Math.atan2(y2 - y1, x2 - x1), p = 14, a = 0.45;
+      const bx = x2 - p * 0.8 * Math.cos(g), by = y2 - p * 0.8 * Math.sin(g);
+      return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" style="stroke:${estilo}" stroke-width="${w}" stroke-linecap="round"/>
+        <path d="M${r1(x2)} ${r1(y2)}L${r1(x2 - p * Math.cos(g - a))} ${r1(y2 - p * Math.sin(g - a))}L${r1(x2 - p * Math.cos(g + a))} ${r1(y2 - p * Math.sin(g + a))}Z" style="fill:${estilo}"/>`;
+    };
+    const arco = (cx, cy, rr, g1, g2) => { // de g1 a g2, en grados con el eje y hacia arriba
+      const p = g => [cx + rr * Math.cos(rad(g)), cy - rr * Math.sin(rad(g))];
+      const [x1, y1] = p(g1), [x2, y2] = p(g2);
+      return `<path d="M${r1(x1)} ${r1(y1)}A${rr} ${rr} 0 ${Math.abs(g2 - g1) > 180 ? 1 : 0} 0 ${r1(x2)} ${r1(y2)}" fill="none" style="stroke:var(--c-h)" stroke-width="3"/>`;
+    };
+
+    // 1. Una estación sísmica mide su distancia al sismo (por la demora entre las ondas P y S), no el rumbo: con tres
+    // estaciones, los tres círculos se cortan en el epicentro (IGP). El dibujo pone el epicentro y mide los radios.
+    const EPI = [220, 150], EST = [[130, 110], [305, 110], [230, 225]];
+    const radio = q => Math.hypot(q[0] - EPI[0], q[1] - EPI[1]);
+    const svgSismo = `<svg viewBox="0 0 440 320" width="440" height="320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${EST.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${r1(radio(q))}" fill="none" style="stroke:var(--muted)" stroke-width="2.5" stroke-dasharray="7 6"/>`).join('')}
+      ${punta(EST[0][0], EST[0][1], EPI[0], EPI[1], 'var(--c-f)')}
+      ${EST.map((q, k) => `<path d="M${q[0]} ${q[1] - 12}L${q[0] + 11} ${q[1] + 8}L${q[0] - 11} ${q[1] + 8}Z" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="${q[0]}" y="${q[1] + (k === 2 ? 30 : -20)}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor" style="stroke:var(--card)" stroke-width="5" paint-order="stroke">estación ${k + 1}</text>`).join('')}
+      <circle cx="${EPI[0]}" cy="${EPI[1]}" r="8" style="fill:var(--c-f)"/>
+      <text x="${EPI[0]}" y="${EPI[1] + 30}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--c-f);stroke:var(--card)" stroke-width="5" paint-order="stroke">epicentro</text>
+    </svg>`;
+
+    // 2. Pista 12/30 de Juliaca; viento de costado probado en el A320: 38 nudos (1 nudo = 1,852 km/h).
+    const kmhA320 = 38 * 1.852;
+    const vientoA = 40, angA = 10, vientoB = 25, angB = 80;
+    const costA = vientoA * senG(angA), costB = vientoB * senG(angB);
+    const Vv = { v: 'c-o', t: 'v', m: 'primero' };
+    const O = [92, 176], LV = 210, AV = 35, TIP = [O[0] + LV * cosG(AV), O[1] - LV * senG(AV)];
+    const svgViento = `<svg viewBox="0 0 440 260" width="440" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="24" y="190" width="392" height="40" rx="4" style="fill:var(--line)"/>
+      <line x1="40" y1="210" x2="400" y2="210" style="stroke:var(--card)" stroke-width="3" stroke-dasharray="18 14"/>
+      <text x="400" y="252" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--muted)">la pista</text>
+      <line x1="${O[0]}" y1="${O[1]}" x2="${r1(TIP[0])}" y2="${O[1]}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
+      <line x1="${r1(TIP[0])}" y1="${O[1]}" x2="${r1(TIP[0])}" y2="${r1(TIP[1])}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 6"/>
+      ${punta(O[0], O[1], TIP[0], TIP[1], 'var(--c-o)')}
+      ${arco(O[0], O[1], 46, 0, AV)}
+      <text x="${O[0] + 54}" y="${O[1] - 9}" font-size="19" font-weight="800" style="fill:var(--c-h)">θ</text>
+      <text x="${r1(TIP[0] - 70)}" y="${r1(TIP[1] - 4)}" text-anchor="end" font-size="18" font-weight="800" style="fill:var(--c-o)">viento v</text>
+      <text x="${r1((O[0] + TIP[0]) / 2 + 50)}" y="${O[1] - 8}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o)">a lo largo</text>
+      <text x="${r1(TIP[0] + 10)}" y="${r1((O[1] + TIP[1]) / 2 + 6)}" font-size="16" font-weight="800" style="fill:var(--c-o)">de costado</text>
+    </svg>`;
+
+    // 3. Retenidas: en un poste donde la línea dobla, los dos cables jalan con un ángulo θ entre ellos y su resultante
+    // empuja el poste hacia adentro de la curva (normas de Enel Colombia y ENSA Panamá). Cables de 1000 N.
+    const T = 1000, Rcab = g => Math.sqrt(2 * T * T * (1 + cosG(g)));
+    const R170 = Rcab(170), R100 = Rcab(100);
+    const PO = [220, 178], LC = 170, LF = 112, GC = 65; // cada cable, a 65° de la vertical: 130° entre los dos
+    const cab = s => [PO[0] + s * LC * senG(GC), PO[1] - LC * cosG(GC)];
+    const fle = s => [PO[0] + s * LF * senG(GC), PO[1] - LF * cosG(GC)];
+    const Rlar = 2 * LF * cosG(GC);
+    const svgPoste = `<svg viewBox="0 0 440 300" width="440" height="300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="${PO[0]}" y1="${PO[1]}" x2="${r1(cab(-1)[0])}" y2="${r1(cab(-1)[1])}" style="stroke:var(--muted)" stroke-width="2.5"/>
+      <line x1="${PO[0]}" y1="${PO[1]}" x2="${r1(cab(1)[0])}" y2="${r1(cab(1)[1])}" style="stroke:var(--muted)" stroke-width="2.5"/>
+      ${[-1, 1].map(s => `<circle cx="${r1(cab(s)[0])}" cy="${r1(cab(s)[1])}" r="9" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`).join('')}
+      ${arco(PO[0], PO[1], 40, 90 - GC, 90 + GC)}
+      <text x="${PO[0]}" y="${PO[1] - 48}" text-anchor="middle" font-size="19" font-weight="800" style="fill:var(--c-h)">θ</text>
+      ${punta(PO[0], PO[1], fle(-1)[0], fle(-1)[1], 'var(--c-o)')}
+      ${punta(PO[0], PO[1], fle(1)[0], fle(1)[1], 'var(--c-i)')}
+      ${punta(PO[0], PO[1], PO[0], PO[1] - Rlar, 'var(--c-f)', 6)}
+      <line x1="${PO[0]}" y1="${PO[1]}" x2="${PO[0]}" y2="276" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M${PO[0] - 12} 280h24" stroke="currentColor" stroke-width="3"/>
+      <circle cx="${PO[0]}" cy="${PO[1]}" r="11" style="fill:var(--card)" stroke="currentColor" stroke-width="3"/>
+      <text x="${r1(fle(-1)[0] - 6)}" y="${r1(fle(-1)[1] + 26)}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o)">cable A</text>
+      <text x="${r1(fle(1)[0] + 6)}" y="${r1(fle(1)[1] + 26)}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-i)">cable B</text>
+      <text x="${PO[0] + 12}" y="${r1(PO[1] - Rlar + 4)}" font-size="17" font-weight="800" style="fill:var(--c-f)">R</text>
+      <text x="${PO[0] + 14}" y="262" font-size="16" font-weight="800" fill="currentColor">retenida</text>
+      <text x="${PO[0] - 18}" y="${PO[1] + 6}" text-anchor="end" font-size="16" font-weight="800" fill="currentColor">poste</text>
+    </svg>`;
+
+    // 4. Juliaca está a 15,5° S. A mediodía, el sol queda a 90° − (15,5° + 23,44°) sobre el horizonte, hacia el norte, el
+    // 21 de junio, y a 90° − (23,44° − 15,5°), hacia el sur, el 21 de diciembre (PVEducation, «Elevation angle»).
+    const LAT = 15.5, DEC = 23.44;
+    const elevJun = 90 - (LAT + DEC), elevDic = 90 - (DEC - LAT);
+    const tiltJun = 90 - elevJun; // el panel inclinado mira de frente al sol de junio
+    const angPlanoJun = 90 - elevJun, angPlanoDic = 90 - elevDic, angIncDic = tiltJun + (90 - elevDic);
+    const ent = n => f(n, 0), cos2 = g => f(Math.cos(rad(g)), 2), pct = g => f(100 * Math.cos(rad(g)), 0);
+    const Ii = { v: 'c-o', t: 'I', m: 'primero' }, Ss = { v: 'c-i', t: 'S', m: 'segundo' };
+    // El dibujo: corte de norte a sur, el norte a la derecha; los rayos de junio llegan desde arriba a la derecha.
+    const SOLX = Math.cos(rad(elevJun)), SOLY = Math.sin(rad(elevJun)), SUELO = 232;
+    const planoC = [110, SUELO - 8], incA = [262, SUELO - 8 - 100 * Math.sin(rad(tiltJun))], incB = [262 + 100 * Math.cos(rad(tiltJun)), SUELO - 8];
+    const incC = [(incA[0] + incB[0]) / 2, (incA[1] + incB[1]) / 2];
+    const rayo = q => punta(q[0] + 120 * SOLX, q[1] - 120 * SOLY, q[0], q[1], 'var(--c-o)', 3.5);
+    const sobre = (q, t, g) => [q[0] + t * Math.cos(rad(g)), q[1] + t * Math.sin(rad(g))]; // a t del centro, a lo largo del panel
+    const svgPanel = `<svg viewBox="0 0 440 280" width="440" height="280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="16" y1="${SUELO}" x2="424" y2="${SUELO}" stroke="currentColor" stroke-width="3"/>
+      <text x="22" y="${SUELO + 30}" font-size="16" font-weight="800" style="fill:var(--muted)">sur</text>
+      <text x="418" y="${SUELO + 30}" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--muted)">norte</text>
+      <line x1="50" y1="${SUELO - 8}" x2="170" y2="${SUELO - 8}" style="stroke:var(--c-i)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="${r1(incA[0])}" y1="${r1(incA[1])}" x2="${r1(incB[0])}" y2="${r1(incB[1])}" style="stroke:var(--c-i)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="${r1(incA[0])}" y1="${r1(incA[1])}" x2="${r1(incA[0])}" y2="${SUELO}" stroke="currentColor" stroke-width="3"/>
+      <line x1="${planoC[0]}" y1="${planoC[1]}" x2="${planoC[0]}" y2="${planoC[1] - 130}" style="stroke:var(--muted)" stroke-width="2.5" stroke-dasharray="6 5"/>
+      ${[-40, 0, 40].map(t => rayo(sobre(planoC, t, 0))).join('')}
+      ${[-32, 0, 32].map(t => rayo(sobre(incC, t, tiltJun))).join('')}
+      ${arco(planoC[0], planoC[1], 62, elevJun, 90)}
+      <text x="${planoC[0] + 22}" y="${planoC[1] - 72}" font-size="19" font-weight="800" style="fill:var(--c-h)">θ</text>
+      <text x="110" y="${SUELO + 30}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-i)">echado</text>
+      <text x="${r1(incC[0])}" y="${SUELO + 30}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-i)">inclinado</text>
+      <text x="420" y="30" text-anchor="end" font-size="16" font-weight="800" style="fill:var(--c-o)">sol de junio</text>
+    </svg>`;
+
+    return {
+      escalar: {
+        hecho: 'Una estación sísmica sola no sabe dónde fue el sismo',
+        parrafos: [
+          'Cuando tiembla, el Instituto Geofísico del Perú (IGP) informa dónde estuvo el epicentro con una distancia y un rumbo desde un pueblo cercano, como «21 km al SO de Ilave», que dio un boletín de Puno en 2025. Con los dos datos, los equipos de emergencia saben hacia qué zona tienen que salir a revisar daños.',
+          'Una estación sísmica, en cambio, solo mide a qué distancia ocurrió el sismo, a partir del tiempo que pasa entre la llegada de dos tipos de ondas que viajan con distinta rapidez. Esa distancia es un escalar que no dice hacia dónde, así que en el mapa deja el sismo en cualquier punto de un círculo alrededor de la estación.',
+          'Por eso el IGP junta las distancias que miden tres estaciones o más, y el epicentro queda en el único punto donde se cortan sus círculos.',
+        ],
+        figura: { svg: svgSismo, alt: 'Tres estaciones sísmicas, cada una con un círculo punteado del radio de su distancia al sismo. Los tres círculos se cortan en un solo punto, el epicentro, y una flecha violeta va de la estación 1 al epicentro.' },
+        pregunta: {
+          texto: 'La estación de Juliaca calcula que un sismo ocurrió a 40 km de ella, y ninguna otra estación lo registró. ¿Qué se puede decir del lugar del sismo?',
+          opciones: [
+            { id: 'c', texto: 'Está a 40 km, pero puede ser en cualquier dirección', correcta: true },
+            { id: 'listo', texto: 'Ya está ubicado: a 40 km de la estación de Juliaca', error: 'ESC-SINRUMBO',
+              siFuera: 'Es cierto que 40 km es un dato medido y útil. Pero solo dice cuánto, no hacia dónde: hay puntos a 40 km al norte, al sur y a cualquier lado de Juliaca, y el sismo puede estar en cualquiera.' },
+            { id: 'nada', texto: 'Nada: con una sola estación no se sabe dónde fue', error: 'ESC-NADA',
+              siFuera: 'Es cierto que una estación sola no da el punto exacto. Pero los 40 km sí descartan mucho: el sismo no fue más cerca ni más lejos de la estación, y solo falta saber hacia qué lado.' },
+          ],
+          porque: 'Los 40 km son un escalar: dicen cuánto, pero no hacia dónde. Todos los puntos del círculo de 40 km alrededor de Juliaca cumplen ese dato, y solo un rumbo, o los círculos de otras estaciones, eligen uno.',
+        },
+        fuente: 'IGP: la distancia sale de la demora entre las ondas P y S, y con tres estaciones se ubica el sismo. Boletín sísmico 008-2025, COER Puno.',
+      },
+
+      componentes: {
+        hecho: 'Al avión que aterriza le estorba el viento de costado',
+        parrafos: [
+          'La pista del aeropuerto de Juliaca se llama 12/30 porque apunta a los rumbos de 120° y 300°, contados desde el norte magnético y sin el último cero. El viento casi nunca sopla a lo largo de ella, y lo que decide si un avión puede aterrizar no es todo el viento, sino la parte de costado.',
+          ['Por eso los pilotos parten el viento en dos componentes, como cualquier vector, con la pista como eje x y con θ, el ángulo entre el viento y la pista:',
+            { linea: [sub(Vv, 'pista'), ' = ', Vv, ' cos ', th] },
+            { linea: [sub(Vv, 'costado'), ' = ', Vv, ' sen ', th] }],
+          [`La parte a lo largo de la pista no saca al avión de su línea, pero la de costado lo empuja hacia un lado. Para el Airbus A320, el fabricante informa aterrizajes probados con unos 38 nudos de viento de costado, unos ${f(kmhA320, 0)} km/h, ráfagas incluidas.`],
+        ],
+        figura: { svg: svgViento, alt: 'Una pista vista desde arriba y una flecha naranja de viento que forma un ángulo θ con ella. La flecha se parte en dos líneas punteadas: una a lo largo de la pista y otra de costado.' },
+        pregunta: {
+          texto: `Sobre la pista de Juliaca soplan, en dos días distintos, un viento de ${vientoA} km/h que forma ${angA}° con la pista y otro de ${vientoB} km/h que forma ${angB}°. ¿Cuál empuja más al avión de costado?`,
+          opciones: [
+            { id: 'c', texto: `El de ${vientoB} km/h, casi atravesado a la pista`, correcta: true },
+            { id: 'fuerte', texto: `El de ${vientoA} km/h, porque es el viento más fuerte`, error: 'C-MODULO',
+              siFuera: `Es cierto que ${vientoA} km/h es más viento que ${vientoB} km/h. Pero casi todo ese viento va a lo largo de la pista: su parte de costado es ${vientoA} · sen ${angA}°, unos ${f(costA, 1)} km/h.` },
+            { id: 'recto', texto: 'Ninguno: solo un viento a 90° empuja de costado', error: 'C-RECTO',
+              siFuera: 'Es cierto que a 90° todo el viento va de costado. Pero con cualquier otro ángulo el viento también tiene una parte de costado, el viento por sen θ, que solo desaparece cuando sopla a lo largo de la pista.' },
+          ],
+          porque: `La parte de costado es el viento por el seno de su ángulo con la pista: ${vientoA} · sen ${angA}° da unos ${f(costA, 1)} km/h y ${vientoB} · sen ${angB}° da unos ${f(costB, 1)} km/h. Manda la componente, no el viento entero.`,
+        },
+        fuente: 'Pista 12/30 de Juliaca: Wikipedia y SkyVector. Viento de costado probado del A320: FCOM de Airbus, citado en PPRuNe.',
+      },
+
+      resultante: {
+        hecho: 'Los postes de las esquinas llevan un cable al suelo',
+        parrafos: [
+          'Si miras los postes de luz de tu calle, los de una línea recta se sostienen solos, mientras que el poste donde la línea dobla una esquina suele llevar un cable tenso que baja en diagonal al suelo. Ese cable se llama retenida, y las normas de las empresas eléctricas lo piden donde la línea cambia de dirección.',
+          ['Cada cable de la línea jala al poste hacia el poste siguiente, y los dos jalones se suman como vectores, con θ, el ángulo entre los dos cables:',
+            { linea: [{ sup: [R, '2'] }, ' = ', { sup: [A, '2'] }, ' + ', { sup: [B, '2'] }, ' + 2', A, B, ' cos ', th] }],
+          ['En la línea recta, θ vale 180° y los jalones se anulan. En la esquina no se anulan, y su resultante tumbaría el poste hacia adentro de la curva, así que la retenida se ancla del lado de afuera, en la bisectriz del ángulo, y jala en sentido contrario.'],
+        ],
+        figura: { svg: svgPoste, alt: 'Un poste visto desde arriba, con dos cables que salen hacia los postes vecinos formando un ángulo θ. Las flechas de los dos cables suman una resultante R hacia adentro de la curva, y la retenida va al suelo del lado opuesto.' },
+        pregunta: {
+          texto: 'En dos postes, los cables son iguales y jalan con la misma fuerza. En uno, los cables forman 170°; en el otro, 100°. ¿Cuál necesita la retenida más fuerte?',
+          opciones: [
+            { id: 'c', texto: 'El de 100°, donde la línea dobla más', correcta: true },
+            { id: 'mayor', texto: 'El de 170°, porque su ángulo es más grande', error: 'V-ANGULO',
+              siFuera: 'Es cierto que 170° es un ángulo mayor. Pero entre dos cables, un ángulo mayor quiere decir que jalan más en sentidos opuestos, y sus jalones se anulan más: a 180°, en la línea recta, se anulan del todo.' },
+            { id: 'igual', texto: 'Los dos igual, porque los cables jalan lo mismo', error: 'V-SUMA',
+              siFuera: 'Es cierto que en los dos postes cada cable jala igual. Pero la resultante no es la suma de los dos jalones como números: depende del ángulo entre ellos, por el término 2AB cos θ.' },
+          ],
+          porque: `Con cables iguales, la resultante crece cuando θ baja. Si cada cable jala con ${T} N, la resultante es de unos ${Math.round(R170)} N a 170° y de unos ${Math.round(R100)} N a 100°, y la retenida tiene que compensarla.`,
+        },
+        fuente: 'Retenidas en los postes donde la línea cambia de dirección, en la bisectriz del ángulo: normas de Enel Colombia (LA 412) y de ENSA Panamá.',
+      },
+
+      productos: {
+        hecho: 'En junio, el panel solar inclinado capta más sol',
+        parrafos: [
+          `Juliaca está a unos ${f(LAT, 1)}° al sur del ecuador, y en junio el sol de mediodía alumbra de frente al hemisferio norte. Por eso, el 21 de junio a mediodía, el sol de Juliaca no queda encima de las cabezas, sino a unos ${ent(elevJun)}° sobre el horizonte, del lado norte.`,
+          ['Un panel solar capta la luz según el producto escalar entre la luz y el panel: la intensidad del sol, I, por el área del panel, S, y por el coseno de θ, el ángulo entre los rayos y la recta perpendicular al panel.',
+            { linea: ['energía por segundo = ', Ii, ' · ', Ss, ' · cos ', th] }],
+          [`Un panel echado en el suelo recibe el sol de junio a unos ${ent(angPlanoJun)}° de su perpendicular y capta solo el ${pct(angPlanoJun)} % de lo que captaría de frente. Inclinado unos ${ent(tiltJun)}° hacia el norte, lo recibe de frente y lo capta entero.`],
+        ],
+        figura: { svg: svgPanel, alt: 'Corte de sur a norte con dos paneles solares: uno echado en el suelo, que recibe los rayos del sol de junio con un ángulo θ respecto de su perpendicular, y otro inclinado hacia el norte, que los recibe de frente.' },
+        pregunta: {
+          texto: `El 21 de diciembre a mediodía, el sol de Juliaca queda a unos ${ent(elevDic)}° sobre el horizonte, un poco hacia el sur. ¿Qué panel capta más sol ese día?`,
+          opciones: [
+            { id: 'c', texto: 'El panel echado en el suelo', correcta: true },
+            { id: 'siempre', texto: 'El inclinado al norte, porque inclinado siempre capta más', error: 'PE-SIEMPRE',
+              siFuera: 'En junio sí capta más el inclinado, porque el sol queda del lado norte. Pero en diciembre el sol está casi encima y un poco al sur, y el panel inclinado al norte queda girado hacia el otro lado.' },
+            { id: 'igual', texto: 'Los dos igual: es el mismo sol sobre el mismo panel', error: 'PE-MODULOS',
+              siFuera: 'Es cierto que el sol y el área de los paneles son los mismos. Pero el producto escalar también lleva el coseno del ángulo entre los rayos y la perpendicular del panel, y ese ángulo cambia con la inclinación.' },
+          ],
+          porque: `Cuenta el ángulo entre los rayos y la perpendicular del panel. En diciembre, el panel echado recibe el sol a unos ${ent(angPlanoDic)}°, con coseno ${cos2(angPlanoDic)}, y el inclinado, a unos ${ent(angIncDic)}°, con coseno ${cos2(angIncDic)}.`,
+        },
+        fuente: 'Altura del sol a mediodía: 90° − latitud ± 23,44° (PVEducation, «Elevation angle»); Juliaca a 15,5° S; luz captada con el coseno.',
+      },
+    };
+  })();
+
   const escalarOVector = {
     id: 'escalar-vector',
     titulo: 'Escalar o vector',
@@ -402,6 +610,7 @@
       texto: 'Una magnitud escalar queda dicha con un número y su unidad: 5 kg de papa no apuntan a ningún lado. Una vectorial necesita además hacia dónde, porque el mismo número lleva a lugares distintos: 300 m al noreste y 300 m al noroeste terminan lejos. Se dibuja como una flecha, y su largo es el módulo.',
       condicion: 'el dato vectorial dice hacia dónde va, con un rumbo como «al noroeste» o con «hacia arriba»; si falta, el dato queda incompleto y la llegada puede ser cualquier punto del círculo.',
     },
+    mundo: MUNDO.escalar,
     resuelve: {
       generar(s) {
         const r = azar(s + 700);
@@ -746,6 +955,7 @@
       // Lector en frío (17 nov): el «+» choca con la ley de cosenos del colegio; se dice por qué.
       condicion: 'θ es el ángulo entre A⃗ y B⃗ puestos cola con cola; si usas el de adentro del triángulo, 180° − θ, como en la ley del colegio, el término cambia de signo.',
     },
+    mundo: MUNDO.resultante,
     resuelve: {
       pieza: 'flechas',
       generar(s) {
@@ -1100,6 +1310,7 @@
       ecuacion: [vA, ' = ', { sub: [A, 'x'] }, 'î + ', { sub: [A, 'y'] }, 'ĵ', ';   ', A, ' = ', { llave: [{ raiz: [[{ sub: [A, 'x'] }, '²', ' + ', { sub: [A, 'y'] }, '²']] }], nota: 'el módulo', color: 'c-o' }, ';   ', u, ' = ', { llave: [{ frac: [vA, A] }], nota: 'û mide 1', color: 'c-f' }],
       condicion: 'los ejes son perpendiculares y θ se mide desde el eje x; así, A⃗ avanza A cos θ y sube A sen θ. Si θ se mide desde el eje y, el seno y el coseno se cambian de lugar.',
     },
+    mundo: MUNDO.componentes,
     resuelve: {
       pieza: 'flechas',
       generar(s) {
@@ -1487,6 +1698,7 @@
       ecuacion: [vA, ' · ', vB, ' = ', A, { llave: [B, ' cos ', th], nota: 'sombra de B⃗', color: 'c-i' }, ';   ', '|', vA, ' × ', vB, '| = ', { llave: [A, B, ' sen ', th], nota: 'área', color: 'c-f' }],
       condicion: 'θ es el ángulo entre A⃗ y B⃗ puestos cola con cola; si pones una flecha en la punta de la otra, el ángulo que ves es 180° − θ y el coseno cambia de signo.',
     },
+    mundo: MUNDO.productos,
     resuelve: {
       generar(s) {
         const r = azar(s + 800), tipo = s % 4;

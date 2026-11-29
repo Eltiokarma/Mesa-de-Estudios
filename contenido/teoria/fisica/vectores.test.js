@@ -34,6 +34,7 @@ function lecturas() {
     add(`${i.id} leyenda`, (j.leyenda || []).map(x => x.s));
     for (const v of Teoria.grilla(j.controles || [])) add(`${i.id} lectura`, j.lectura(v));
     add(`${i.id} predice`, [i.predice.pregunta, i.predice.datos, i.predice.opciones]);
+    add(`${i.id} mundo`, [i.mundo.parrafos, i.mundo.pregunta]);
     for (let s = 0; s < 60; s++) {
       const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
       add(`${i.id} ahoraTu ${s}`, [a.pregunta, a.datos, a.opciones, a.solucion]);
@@ -43,6 +44,14 @@ function lecturas() {
   return out;
 }
 const LEIDO = lecturas();
+
+// «En el mundo» (28 nov; docs/teoria.md, 4k): las cuatro ideas lo traen, con su fuente, después de la regla.
+test('las cuatro ideas traen «En el mundo» después de la regla', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
+});
 
 test('la prueba no corre en vacío: hay fichas de color en cada idea', () => {
   for (const i of def.ideas) assert.ok(LEIDO.filter(x => x.donde.startsWith(`${i.id} `)).length > 20, i.id);
