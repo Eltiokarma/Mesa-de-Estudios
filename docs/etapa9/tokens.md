@@ -154,3 +154,4 @@ contra los límites semanales de los planes.
 | aritmetica.numeros-racionales | «En el mundo» (6 ideas) | 296 474 | 19 min 52 s | 78 herramientas |
 | algebra.binomio-de-newton | «En el mundo» (6 ideas) | 308 332 | 26 min | 66 herramientas |
 | algebra.polinomios | «En el mundo» (6 ideas) | 288 085 | 19 min 53 s | 67 herramientas |
+| algebra.factorizacion | «En el mundo» (6 ideas) | 338 795 | 28 min | 82 herramientas |
