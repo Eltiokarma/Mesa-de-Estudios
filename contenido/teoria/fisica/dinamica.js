@@ -394,6 +394,244 @@
         cero: ['DN-UNA', 'El piso la frena hacia la izquierda, cierto, pero tu jalón hacia la derecha lo iguala. Como la suma de las fuerzas es cero, la velocidad no cambia y no hay aceleración.'],
         otro: ['W5', 'Jalas hacia la derecha, cierto, pero el piso frena con la misma fuerza hacia la izquierda. Sin fuerza neta no hay aceleración, y por eso la caja sigue a velocidad constante.'] } },
   ];
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (la combi empujada que se escapa): la lluvia y la garúa (1), la báscula
+  // de los astronautas (2), el trineo de las estatuas egipcias (3), los trenes de carga largos (4), la turbulencia del
+  // vuelo SQ321 (5) y las curvas del velódromo de la Videna (6). Las cuentas las hace el código; los datos medidos van con
+  // su fuente. La resistencia del aire va en turquesa, como el rozamiento: es el rozamiento con el aire.
+  const MUNDO = (() => {
+    const r1 = n => Math.round(n * 10) / 10;
+    const flecha = (x1, y1, x2, y2, c, w = 5, punteada = false) => {
+      const a = Math.atan2(y2 - y1, x2 - x1), p = 13, s = 0.45;
+      const bx = x2 - p * 0.8 * Math.cos(a), by = y2 - p * 0.8 * Math.sin(a);
+      return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round"${punteada ? ' stroke-dasharray="7 6"' : ''}/>
+        <path d="M${r1(x2)} ${r1(y2)}L${r1(x2 - p * Math.cos(a - s))} ${r1(y2 - p * Math.sin(a - s))}L${r1(x2 - p * Math.cos(a + s))} ${r1(y2 - p * Math.sin(a + s))}Z" style="fill:${c}"/>`;
+    };
+    const fAire = sub(fr, 'aire');
+
+    // 1. Lluvia: gotas de 5 mm a unos 9,1 m/s y de 0,5 mm a unos 2,1 m/s (Gunn y Kinzer, 1949). Sin aire, desde 1 km:
+    const hNube = 1000, vSinAire = Math.sqrt(2 * G * hNube) * 3.6;
+    const gota = (x, y, s) => `<path d="M${x} ${r1(y - 20 * s)}C${r1(x + 5 * s)} ${r1(y - 9 * s)} ${r1(x + 13 * s)} ${r1(y - 3 * s)} ${r1(x + 13 * s)} ${r1(y + 5 * s)}A${r1(13 * s)} ${r1(13 * s)} 0 0 1 ${r1(x - 13 * s)} ${r1(y + 5 * s)}C${r1(x - 13 * s)} ${r1(y - 3 * s)} ${r1(x - 5 * s)} ${r1(y - 9 * s)} ${x} ${r1(y - 20 * s)}Z" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const panelGota = (x, titulo, sub1, aire) => `<text x="${x}" y="28" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor">${titulo}</text>
+      <text x="${x}" y="52" text-anchor="middle" font-size="16" style="fill:var(--muted)">${sub1}</text>
+      ${flecha(x, 136, x, 136 - aire, 'var(--c-i)')}
+      ${flecha(x, 200, x, 270, 'var(--c-h)')}
+      ${gota(x, 172, 1.7)}
+      <text x="${x + 14}" y="${136 - aire + 16}" font-size="17" font-weight="800" style="fill:var(--c-i)">aire</text>
+      <text x="${x + 14}" y="262" font-size="17" font-weight="800" style="fill:var(--c-h)">peso</text>`;
+    const svgGota = `<svg viewBox="0 0 420 290" width="420" height="290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="210" y1="10" x2="210" y2="280" style="stroke:var(--line)" stroke-width="2"/>
+      ${panelGota(105, 'Al salir', 'casi sin frenar', 22)}
+      ${panelGota(315, 'Más abajo', 'rapidez fija', 70)}
+    </svg>`;
+
+    // 2. SLAMMD, en la Estación Espacial Internacional (NASA): dos resortes empujan con una fuerza conocida.
+    const F2 = 150, a2 = 2.5, m2 = F2 / a2;
+
+    // 3. Trineo de la estatua de Djehutihotep: 172 hombres; la arena húmeda deja el rozamiento en casi la mitad (Fall y otros, 2014).
+    const hombres = 172;
+
+    // 4. Tren de carga con una locomotora adelante: el enganche entre el vagón k y el k + 1 jala a los que quedan detrás.
+    const vagones = 40, corte = 30, detras = vagones - corte;
+    const svgTren = (() => {
+      const y = 112, w = 62, gap = 22, x0 = 16;
+      const caja = i => `<rect x="${x0 + i * (w + gap)}" y="${y - 36}" width="${w}" height="36" rx="4" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="${x0 + i * (w + gap) + 14}" cy="${y + 6}" r="7" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="${x0 + i * (w + gap) + w - 14}" cy="${y + 6}" r="7" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`;
+      const loco = `<path d="M${x0 + 4 * (w + gap)} ${y}V${y - 50}h40v14h${w - 40}V${y}Z" style="fill:var(--line)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="${x0 + 4 * (w + gap) + 14}" cy="${y + 6}" r="7" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="${x0 + 4 * (w + gap) + w - 14}" cy="${y + 6}" r="7" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`;
+      const enganches = [1, 2, 3, 4].map(k => {
+        const xe = x0 + k * (w + gap) - gap / 2;
+        return `<line x1="${xe - gap / 2}" y1="${y - 14}" x2="${xe + gap / 2}" y2="${y - 14}" stroke="currentColor" stroke-width="3"/>
+          ${flecha(xe - 8 * k, y - 66, xe + 8 * k, y - 66, 'var(--c-o)', 5)}
+          <text x="${xe}" y="${y - 84}" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--c-o)">${k}</text>`;
+      }).join('');
+      return `<svg viewBox="0 0 420 170" width="420" height="170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${[0, 1, 2, 3].map(caja).join('')}${loco}${enganches}
+        <line x1="8" y1="${y + 14}" x2="412" y2="${y + 14}" style="stroke:var(--muted)" stroke-width="2"/>
+        <text x="210" y="158" text-anchor="middle" font-size="16" style="fill:var(--muted)">cada enganche jala a tantos vagones como tiene detrás</text>
+      </svg>`;
+    })();
+
+    // 5. SQ321 (informe preliminar del TSIB de Singapur, 2024): de +1,35 g a −1,5 g en 0,6 s. El registro, en veces g,
+    // es N / (m · g) = 1 + a / g; con −1,5, a = −2,5 · g.
+    const regMin = -1.5, aTurb = (regMin - 1) * G;
+    const aPreg = -12, mPreg = 60, nPreg = mPreg * (G + aPreg);
+
+    // 6. Velódromo de la Videna (Lima 2019): 250 m por vuelta y curvas con 42° de inclinación.
+    const peralte = 42;
+    const svgCurva = (() => {
+      // El corte de la curva: la madera sube hacia afuera (a la derecha); el centro de la curva queda a la izquierda.
+      const t = rad(peralte), x0 = 160, y0 = 256, L = 300;
+      const x1 = x0 + L * Math.cos(t), y1 = y0 - L * Math.sin(t);
+      const px = x0 + 0.5 * L * Math.cos(t), py = y0 - 0.5 * L * Math.sin(t);
+      const nx = -Math.sin(t), ny = -Math.cos(t);
+      const cx = px + nx * 14, cy = py + ny * 14;
+      return `<svg viewBox="0 0 470 276" width="470" height="276" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M${x0} ${y0}L${r1(x1)} ${r1(y1)}L${r1(x1)} ${y0}Z" style="fill:var(--line)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="${x0 + 62}" y="${y0 - 12}" font-size="18" font-weight="800" fill="currentColor">${peralte}°</text>
+        ${flecha(cx, cy, cx + nx * 86, cy + ny * 86, 'var(--c-f)')}
+        ${flecha(cx, cy + 13, cx, cy + 84, 'var(--c-h)')}
+        ${flecha(cx - 14, cy, cx - 120, cy, 'currentColor', 4, true)}
+        <circle cx="${r1(cx)}" cy="${r1(cy)}" r="12" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="${r1(cx + nx * 86 - 8)}" y="${r1(cy + ny * 86 + 4)}" text-anchor="end" font-size="18" font-weight="800" style="fill:var(--c-f)">normal</text>
+        <text x="${r1(cx + 10)}" y="${r1(cy + 80)}" font-size="18" font-weight="800" style="fill:var(--c-h)">peso</text>
+        <text x="${r1(cx - 126)}" y="${r1(cy + 6)}" text-anchor="end" font-size="17" font-weight="800" fill="currentColor">al centro</text>
+      </svg>`;
+    })();
+
+    return {
+      segunda: {
+        hecho: 'La lluvia cae despacio porque el aire la frena',
+        parrafos: [
+          `Las gotas de lluvia salen de nubes que están a un kilómetro o más sobre tu cabeza, y sin aire llegarían al suelo a más de ${f(Math.floor(vSinAire / 100) * 100, 0)} km/h. Las más grandes, de unos 5 mm, llegan a solo unos 9 m/s, y las de la garúa de Lima, mucho más finas, a 2 m/s o menos.`,
+          ['Al salir, casi solo la jala su peso, y la gota acelera. Cuanto más rápido cae, más la frena el aire:',
+            { linea: [...SF, ' = ', P, ' − ', fAire] },
+            'Cuando el aire la frena tanto como su peso la jala, la suma da cero y deja de acelerar:',
+            { linea: ['a = ', frac('ΣF', 'm'), ' = 0'] },
+            'Desde ahí baja con la misma rapidez, y por eso la lluvia moja pero no lastima.'],
+        ],
+        figura: { svg: svgGota, alt: 'Una gota de lluvia en dos momentos. Al salir de la nube, el aire la frena poco y su peso gana. Más abajo, la flecha del aire es tan larga como la del peso.' },
+        pregunta: {
+          texto: 'Una gota grande ya baja a 9 m/s y sigue así hasta el suelo, sin ir más rápido ni más lento. ¿Cómo es la fuerza con que la frena el aire, comparada con su peso?',
+          opciones: [
+            { id: 'c', texto: 'Igual a su peso, en sentido contrario', correcta: true },
+            { id: 'menor', texto: 'Menor que su peso: si no, la gota no bajaría', error: 'DN-MOVER',
+              siFuera: 'Es cierto que la gota sigue bajando. Pero para bajar no hace falta que el peso gane: si la fuerza neta es nula, la velocidad no cambia, y la gota sigue bajando a 9 m/s.' },
+            { id: 'mayor', texto: 'Mayor que su peso: el aire es el que la frena', error: 'DN-FRENA',
+              siFuera: 'Es cierto que el aire la frena. Pero si la frenara con más fuerza que su peso, la fuerza neta apuntaría hacia arriba y la gota iría cada vez más lenta, y aquí no cambia de rapidez.' },
+            { id: 'cero', texto: 'Cero: la gota ya no acelera, así que no hay fuerzas', error: 'D3',
+              siFuera: 'Es cierto que la gota ya no acelera, y por eso la fuerza neta vale cero. Pero una suma nula no quiere decir que no haya fuerzas: el peso sigue jalando, y el aire lo equilibra.' },
+          ],
+          porque: 'Si la gota no cambia de rapidez, su aceleración es cero, y por la segunda ley la fuerza neta también. Eso pasa cuando el aire la frena hacia arriba con la misma fuerza con que su peso la jala.',
+        },
+        fuente: 'Rapidez final de las gotas de lluvia medida por Gunn y Kinzer (1949), Journal of Meteorology 6, 243-248.',
+      },
+
+      masa: {
+        hecho: 'A los astronautas se les mide la masa empujándolos',
+        parrafos: [
+          'En la Estación Espacial Internacional, los astronautas flotan junto con todo lo que los rodea, y una balanza de baño no les sirve: nadie la aprieta. Aun así, los médicos necesitan seguir cuánta masa tienen, porque en el espacio el cuerpo pierde músculo y hueso.',
+          ['Para eso, la NASA usa un aparato llamado SLAMMD: dos resortes empujan al astronauta con una fuerza que el aparato conoce, y un sensor mide cuánto acelera. La masa sale de la segunda ley:',
+            { linea: ['m = ', frac('ΣF', 'a')] },
+            'Funciona porque la masa no es lo que pesas, sino lo que cuesta acelerarte, y eso no cambia aunque nada te jale hacia el piso.'],
+        ],
+        pregunta: {
+          texto: `Los resortes del aparato empujan a una astronauta con ${N_(F2)} y ella acelera ${A_(a2)}. ¿Cuál es su masa?`,
+          opciones: [
+            { id: 'c', texto: `${f(m2)} kg`, correcta: true },
+            { id: 'g', texto: `${f(F2 / G)} kg: los ${N_(F2)} divididos entre 10`, error: 'MP-PESO',
+              siFuera: `Dividir entre 10 pasa de un peso a una masa en la Tierra. Pero los ${N_(F2)} no son un peso: son el empujón de los resortes, que le da a la astronauta su aceleración.` },
+            { id: 'por', texto: `${f(F2 * a2)} kg: la fuerza por la aceleración`, error: 'MP-POR',
+              siFuera: 'Usar la fuerza y la aceleración está bien, pero la fuerza es la masa por la aceleración. Para despejar la masa se divide la fuerza entre la aceleración, no se multiplican.' },
+            { id: 'cero', texto: 'No se puede: en la estación no pesa nada', error: 'MP-LIVIANO',
+              siFuera: 'Es cierto que ninguna balanza marca su peso allá arriba. Pero la masa no es el peso: es lo que cuesta acelerarla, y los resortes la miden justo así, sin balanza.' },
+          ],
+          porque: `La masa es lo que cuesta acelerar un cuerpo, y la segunda ley la da: ${f(F2)} entre ${f(a2)} da ${f(m2)} kg, la misma masa que tendría en la Tierra.`,
+        },
+        fuente: 'Space Linear Acceleration Mass Measurement Device (SLAMMD) de la NASA, en la Estación Espacial Internacional desde 2005.',
+      },
+
+      roce: {
+        hecho: 'Los egipcios mojaban la arena para arrastrar sus estatuas',
+        parrafos: [
+          `En la tumba de Djehutihotep, en Egipto, una pintura de hace casi 4000 años muestra a ${hombres} hombres que arrastran con cuerdas una estatua de unos 7 m sobre un trineo de madera. Delante del trineo, un hombre echa agua sobre la arena, y en 2014 unos físicos de Ámsterdam midieron por qué.`,
+          ['Mientras el trineo desliza, la arena lo frena con el coeficiente por la normal, y la normal es el peso del trineo con su estatua:',
+            { linea: [fk, ' = ', muk, ' · ', N] },
+            'El agua no cambia ese peso, pero con la humedad justa une los granos, y el coeficiente baja casi a la mitad. Con la mitad de rozamiento basta la mitad de la gente.'],
+        ],
+        pregunta: {
+          texto: `Sobre la arena mojada, ${hombres} hombres arrastran la estatua a rapidez constante. Si la arena estuviera seca y el coeficiente fuera el doble, ¿cuántos hombres harían falta, si cada uno jala igual?`,
+          opciones: [
+            { id: 'c', texto: `Unos ${hombres * 2}`, correcta: true },
+            { id: 'igual', texto: `Los mismos ${hombres}: la estatua pesa lo mismo`, error: 'RM-PESO',
+              siFuera: 'Es cierto que la estatua pesa lo mismo y que la normal no cambia. Pero el rozamiento es el coeficiente por la normal, y con el doble de coeficiente la arena frena el doble.' },
+            { id: 'mitad', texto: `Unos ${hombres / 2}: la arena seca agarra mejor`, error: 'RM-INV',
+              siFuera: 'Es cierto que la arena seca agarra mejor el trineo, pero agarrar mejor es frenar más. Con más coeficiente, el rozamiento crece, y hace falta más gente, no menos.' },
+            { id: 'cuad', texto: `Unos ${hombres * 4}: el doble por el doble`, error: 'RM-CUADRADO',
+              siFuera: 'Es cierto que el coeficiente se duplica, pero solo él cambia: la normal sigue siendo el peso de la estatua. El rozamiento crece al doble, no al cuádruple.' },
+          ],
+          porque: 'A rapidez constante, la gente jala tanto como frena la arena, y ese rozamiento es el coeficiente por la normal. Con el peso igual y el coeficiente doble, frena el doble, y hacen falta el doble de hombres.',
+        },
+        fuente: 'Fall y otros (2014), «Sliding friction on wet and dry sand», Physical Review Letters 112, 175502.',
+      },
+
+      bloques: {
+        hecho: 'Los trenes largos llevan locomotoras también en medio',
+        parrafos: [
+          'Los trenes de carga más largos, de más de cien vagones, no siempre llevan todas sus locomotoras adelante: muchos llevan otras en medio o al final, manejadas por radio desde la cabina delantera. Un informe de 2024 de las Academias Nacionales de Estados Unidos explica que repartirlas así ayuda a controlar las fuerzas dentro del tren.',
+          ['Los vagones aceleran juntos, como bloques unidos por una cuerda, y cada enganche jala solo a los de detrás. Sin el roce de las ruedas, su fuerza es la masa que arrastra por la aceleración:',
+            { linea: [T, ' = ', sub('m', 'detrás'), ' · a'] },
+            'Con una sola locomotora adelante, el primer enganche jala el tren entero; con otra en medio, cada enganche arrastra solo un tramo.'],
+        ],
+        figura: { svg: svgTren, alt: 'Una locomotora a la derecha jala cuatro vagones. Sobre cada enganche, una flecha y un número: el de la locomotora jala a 4 vagones, el siguiente a 3, luego a 2 y el último a 1, y las flechas se acortan hacia la cola.' },
+        pregunta: {
+          texto: `Un tren de ${vagones} vagones iguales acelera en una vía plana, con una sola locomotora adelante. ¿Cuánto jala el enganche entre el vagón ${corte} y el ${corte + 1}, comparado con el primer enganche?`,
+          opciones: [
+            { id: 'c', texto: 'La cuarta parte de lo que jala el primero', correcta: true },
+            { id: 'igual', texto: 'Lo mismo: la tensión es igual de punta a punta', error: 'PL-T-IGUAL',
+              siFuera: `Es cierto que una cuerda ideal jala igual en sus dos puntas. Pero aquí cada enganche es una cuerda distinta, y el que está tras el vagón ${corte} solo arrastra a los ${detras} que van detrás.` },
+            { id: 'tres', texto: `Tres cuartas partes: hay ${corte} vagones delante`, error: 'PL-DELANTE',
+              siFuera: `Contar vagones está bien, pero los ${corte} de adelante no cuelgan de ese enganche: los jala la locomotora por los otros enganches. Ese enganche solo acelera a los ${detras} que tiene detrás.` },
+            { id: 'cero', texto: 'Casi nada: lejos de la locomotora ya no se jala', error: 'PL-LEJOS',
+              siFuera: `Es cierto que lejos de la locomotora se jala menos. Pero los ${detras} vagones de la cola también aceleran, y para acelerarlos el enganche tiene que jalarlos con su masa por la aceleración.` },
+          ],
+          porque: `Todos los vagones aceleran igual, así que cada enganche jala la masa que tiene detrás por esa aceleración. El primero arrastra ${vagones} vagones, y el del vagón ${corte} solo ${detras}, la cuarta parte.`,
+        },
+        fuente: 'Academias Nacionales de Estados Unidos (2024), «Long Freight Trains: Ensuring Safe Operations, Mitigating Adverse Impacts».',
+      },
+
+      ascensor: {
+        hecho: 'El cinturón te sujeta cuando el asiento ya no puede',
+        parrafos: [
+          `El 21 de mayo de 2024, el vuelo SQ321 de Singapore Airlines, de Londres a Singapur, entró en una turbulencia muy fuerte. Según el informe preliminar de Singapur, en 0,6 s el registro de aceleración vertical del avión pasó de +1,35 g a ${f(regMin)} g, y los pasajeros sin cinturón se despegaron de sus asientos y muchos golpearon el techo.`,
+          ['Ese registro dice con cuántas veces tu peso te empuja el asiento, y sale de la regla de la balanza en el ascensor:',
+            { linea: [N, ' = m · (', g, ' + a)'] },
+            `Un registro de ${f(regMin)} g dice que el avión bajaba acelerando unos ${f(-aTurb, 0)} m/s², más que g. Para seguir sentado, el pasajero necesitaría que el asiento lo jale hacia abajo, y solo el cinturón puede hacerlo.`],
+        ],
+        pregunta: {
+          texto: `En una bajada brusca, el avión acelera ${f(-aPreg)} m/s² hacia abajo. ¿Con qué fuerza empuja el asiento a un pasajero de ${mPreg} kg sin cinturón?`,
+          opciones: [
+            { id: 'c', texto: 'Con ninguna: el pasajero se despega del asiento', correcta: true },
+            { id: 'abs', texto: `Con ${N_(Math.abs(nPreg))} hacia arriba`, error: 'AS-NEGATIVA',
+              siFuera: `La cuenta está bien hecha, pero da ${f(nPreg)} N, con signo menos: la normal tendría que apuntar hacia abajo. Un asiento solo puede empujar hacia arriba, así que no hace fuerza y el pasajero se separa.` },
+            { id: 'suma', texto: `Con ${N_(mPreg * (G - aPreg))}`, error: 'AS-SIGNO',
+              siFuera: 'Sumar la g y la aceleración vale cuando el avión acelera hacia arriba. Aquí la aceleración apunta hacia abajo, así que con hacia arriba positivo entra con signo menos y resta.' },
+            { id: 'peso', texto: `Con ${N_(mPreg * G)}, su peso`, error: 'N-MG',
+              siFuera: 'El asiento empuja con el peso cuando el avión va a velocidad constante. Aquí el avión acelera hacia abajo, y la normal se aleja del peso tanto como manda la aceleración.' },
+          ],
+          porque: `Con hacia arriba positivo, la regla da ${mPreg} · (10 − ${f(-aPreg)}) = ${f(nPreg)} N. Una normal negativa pediría que el asiento jale hacia abajo; como no puede, el pasajero sube y solo el cinturón lo sujeta.`,
+        },
+        fuente: 'Transport Safety Investigation Bureau de Singapur (29 may 2024), hallazgos preliminares del incidente del vuelo SQ321.',
+      },
+
+      circular: {
+        hecho: 'Las curvas del velódromo de Lima están inclinadas 42°',
+        parrafos: [
+          `El velódromo de la Videna, en San Luis, se construyó para los Juegos Panamericanos Lima 2019: su pista de madera mide 250 m por vuelta, y en las curvas se levanta hasta ${peralte}° de inclinación. Los ciclistas toman esas curvas a toda velocidad, pegados a la madera, con llantas tan delgadas como un dedo.`,
+          ['En una curva, la suma de las fuerzas apunta al centro. En la pista inclinada, la normal ya no apunta derecho hacia arriba: se inclina hacia el centro, y si el rozamiento no ayuda:',
+            { linea: [...SF, ' = ', N, ` · sen ${peralte}° = m · `, frac('v²', 'r')] },
+            'En una pista plana, toda esa fuerza tendría que ponerla el rozamiento de unas llantas delgadas; la madera inclinada la pone sin ayuda de ellas.'],
+        ],
+        figura: { svg: svgCurva, alt: `El corte de una curva del velódromo, inclinada ${peralte}°. Sobre el ciclista, el peso apunta hacia abajo y la normal, perpendicular a la madera, se inclina hacia el centro de la curva.` },
+        pregunta: {
+          texto: 'En la curva inclinada, si el rozamiento no ayuda, ¿qué fuerza lleva al ciclista hacia el centro de la curva?',
+          opciones: [
+            { id: 'c', texto: 'La parte de la normal que apunta al centro', correcta: true },
+            { id: 'centripeta', texto: 'La fuerza centrípeta, que se suma al peso y la normal', error: 'DC-SOLO',
+              siFuera: 'Es cierto que la suma de las fuerzas se llama fuerza centrípeta. Pero no es una fuerza más que se agrega: la ponen las que ya están, y aquí solo están el peso y la normal.' },
+            { id: 'centrifuga', texto: 'La fuerza centrífuga, que lo aprieta contra la madera', error: 'DC-INV',
+              siFuera: 'Es cierto que el ciclista siente que algo lo aprieta contra la madera. Pero eso se siente desde la bicicleta, que gira; desde el suelo no hay fuerza hacia afuera, y la que apunta al centro es la normal.' },
+            { id: 'peso', texto: 'El peso, que lo jala hacia la parte baja', error: 'DC-SIN-G',
+              siFuera: 'El peso jala hacia abajo, derecho, y no tiene ninguna parte de lado: no apunta al centro. La normal sí, porque es perpendicular a una madera inclinada.' },
+          ],
+          porque: 'La normal es perpendicular a la madera, y como la madera está inclinada, la normal también se inclina. Su parte de lado apunta al centro y es la suma de las fuerzas que pide la curva.',
+        },
+        fuente: 'Velódromo de la Videna, Lima 2019 (Andina y Proyecto Legado): pista de 250 m con curvas de 42° de inclinación.',
+      },
+    };
+  })();
   const segunda = {
     id: 'fuerza-neta-acelera',
     titulo: 'Segunda ley de Newton',
@@ -472,6 +710,7 @@
       condicion: 'las fuerzas se suman con su signo, la masa no cambia y todo se mira desde el piso, que no acelera; desde un vehículo que frena o acelera, las cosas se mueven sin que ninguna fuerza las empuje.',
       dibujo: est(REVELA1),
     },
+    mundo: MUNDO.segunda,
     // Así se resuelve: dos fuerzas opuestas sobre un trineo o una carreta (otra lista que «Ahora tú») y, en las semillas
     // impares, la distancia que recorre desde el reposo.
     resuelve: {
@@ -867,6 +1106,7 @@
       condicion: 'usas la g del lugar donde está el cuerpo, con la masa en kilogramos y el peso en newtons; con la g de la Tierra, en la Luna el peso saldría unas seis veces más grande.',
       dibujo: est(REVELA2),
     },
+    mundo: MUNDO.masa,
     // Así se resuelve: el peso en Marte desde el de la Tierra (dos pasos) o, en las semillas impares, levantar algo en
     // Marte (en «Ahora tú» se levanta en la Luna).
     resuelve: {
@@ -1276,6 +1516,7 @@
       dibujo: est(figPiso({ cosa: { tipo: 'caja', x: 92, w: 70, h: 44, texto: 'm' }, cuerda: true, ang: 37, largoCuerda: 50, fz: { P: 100, N: 40, F: 100, Fang: 37, tP: 'P⃗', tN: 'N⃗', tF: 'F⃗', f: 1, tf: 'f⃗_k', adir: 1 },
         alt: 'Un bloque jalado con una cuerda inclinada: la normal es el peso menos lo que levanta la cuerda; el rozamiento frena, y lo que sobra acelera.' })),
     },
+    mundo: MUNDO.roce,
     // Así se resuelve: jalar con una cuerda horizontal un saco o una maleta (otra lista que «Ahora tú») y, en las semillas
     // impares, la distancia de frenado de lo que se suelta.
     resuelve: {
@@ -1707,6 +1948,7 @@
       condicion: 'la cuerda no se estira ni pesa y la polea no frena, así que la tensión es la misma de punta a punta; con una polea pesada o una cuerda que pesa, cada tramo jala distinto.',
       dibujo: est(REVELA4),
     },
+    mundo: MUNDO.bloques,
     // Así se resuelve: la mesa lisa con su tensión (otras masas que «Ahora tú») y, en las semillas impares, la máquina de
     // Atwood con su aceleración.
     resuelve: {
@@ -2097,6 +2339,7 @@
       condicion: 'se mira desde el edificio, que es un sistema inercial porque no acelera, y no desde el ascensor; a velocidad constante, suba o baje, la balanza marca el peso.',
       dibujo: est(REVELA5),
     },
+    mundo: MUNDO.ascensor,
     // Así se resuelve: la balanza en un ascensor que sube acelerando o baja frenando (otras masas que «Ahora tú») y, en
     // las semillas impares, el cable del montacargas.
     resuelve: {
@@ -2468,6 +2711,7 @@
       condicion: 'se mira desde el suelo, que no gira, y se usa la rapidez en ese punto; desde el auto parece que algo te empuja hacia afuera, pero esa fuerza no existe.',
       dibujo: est(REVELA6),
     },
+    mundo: MUNDO.circular,
     // Así se resuelve: la cima de una loma (otros autos y radios que «Ahora tú») y, en las semillas impares, el columpio
     // en lo más bajo.
     resuelve: {

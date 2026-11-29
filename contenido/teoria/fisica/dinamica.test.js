@@ -36,7 +36,9 @@ test('seis ideas en el orden de la propuesta; los ids publicados se conservan; t
   for (const i of def.ideas) {
     for (const k of ['aprendizaje', 'actividad', 'pregunta', 'lee', 'resuelve']) assert.ok(i[k], `${i.id}: ${k}`);
     assert.ok(i.juega.mision && i.juega.leyenda && i.juega.resumen, i.id);
-    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'resuelve', 'ahora-tu']);
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu']);
+    // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
     // los campos que la app escribe como texto plano son cadenas (auditoría de Estática, A1)
     for (const t of [i.regla.texto, i.regla.condicion, i.juega.mision.texto, i.titulo, i.pregunta, i.actividad]) assert.equal(typeof t, 'string', i.id);
     assert.match(i.regla.condicion, /^[a-záéíóúñμ]/, `${i.id}: «Vale si» en minúscula`);
