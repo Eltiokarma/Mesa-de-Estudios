@@ -493,6 +493,321 @@
     throw new Error('casoDos sin caso');
   }
 
+  // ======================= En el mundo (Gerson, 28 nov; docs/teoria.md, 4k) =======================
+  // Un hecho real por idea, después de su regla, que esa regla explica, con una pregunta breve que se responde con ella.
+  // No repite la apertura (la bandeja del costurero y el limpiaparabrisas, paralelogramos articulados), la rigidez del
+  // triángulo (apertura de Congruencia) ni los contextos de los juegos y ejemplos (terreno, plaza y mototaxi, geoplano,
+  // marco de madera y sus cordeles, canal, apretones en ronda, cometa, señal de «Pare»). Las cuentas las hace el código
+  // (regla 1). Ninguno trae la respuesta de una Predice ni de una misión (540°, 70°, 35, «se cortan en la mitad de cada
+  // uno», «en ángulo recto», 3 m; n = 8, 70°, 90°, 3 m): en la idea 5 se dice «perpendicular», nunca «en ángulo recto».
+  const r1 = n => Math.round(n * 10) / 10;
+  const tx = (x, y, t, o = '') => `<text x="${r1(x)}" y="${r1(y)}" ${o}>${t}</text>`;
+  const mm = n => `${f(n)} mm`;
+
+  // Idea 1: cualquier cuadrilátero cubre el plano (giro de media vuelta en el punto medio de un lado; cut-the-knot,
+  // «Simple quadrilaterals tessellate the plane»): en cada vértice se juntan A, B, C y D, que suman 360°. La pregunta,
+  // con el triángulo: 3 esquinas suman 180°, hacen falta dos de cada una (6 copias). Rao (2017): solo 15 familias de
+  // pentágonos convexos cubren el plano (Quanta Magazine, 11 jul 2017).
+  const svgLosetas = (() => {
+    const Q = [[0, 0], [62, -6], [80, 38], [16, 50]].map(p => [p[0] * 1.7, p[1] * 1.7]), L = 'ABCD';
+    const sum = (p, q) => [p[0] + q[0], p[1] + q[1]], res = (p, q) => [p[0] - q[0], p[1] - q[1]];
+    const va = res(Q[2], Q[0]), vb = res(Q[3], Q[1]), AB = sum(Q[0], Q[1]);
+    const mov = (p, i, j) => [p[0] + i * va[0] + j * vb[0], p[1] + i * va[1] + j * vb[1]];
+    const tT = (i, j) => Q.map(p => mov(p, i, j)), tR = (i, j) => Q.map(p => mov(res(AB, p), i, j));
+    const O = [165, 112], P = p => [r1(O[0] + p[0]), r1(O[1] + p[1])];
+    const poli = (pts, o) => `<path d="M${pts.map(p => P(p).join(' ')).join('L')}Z" ${o}/>`;
+    let losetas = '';
+    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) losetas += poli(tT(i, j), 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"') + poli(tR(i, j), 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"');
+    // Las cuatro losetas del punto del medio: la esquina que cada una pone ahí.
+    const cuatro = [[tT(0, 0), 0], [tR(0, 0), 1], [tT(-1, 0), 2], [tR(0, 1), 3]];
+    let marcas = '';
+    for (const [t, k] of cuatro) {
+      const c = t[k], u = res(t[(k + 1) % 4], c), w = res(t[(k + 3) % 4], c);
+      const nu = Math.hypot(...u), nw = Math.hypot(...w), r = 20 + 7 * k;
+      const a = [u[0] / nu * r, u[1] / nu * r], b = [w[0] / nw * r, w[1] / nw * r];
+      const sweep = (u[0] * w[1] - u[1] * w[0]) > 0 ? 1 : 0;
+      const bis = [u[0] / nu + w[0] / nw, u[1] / nu + w[1] / nw], nb = Math.hypot(...bis);
+      marcas += poli(t, 'style="fill:var(--c-h)" fill-opacity=".12" stroke="none"');
+      marcas += `<path d="M${P(sum(c, a)).join(' ')}A${r} ${r} 0 0 ${sweep} ${P(sum(c, b)).join(' ')}" fill="none" style="stroke:var(--c-h)" stroke-width="2.5"/>`;
+      const e = P(sum(c, [bis[0] / nb * (r + 16), bis[1] / nb * (r + 16)]));
+      marcas += tx(e[0], e[1] + 5, L[k], 'text-anchor="middle" font-weight="800" style="fill:var(--c-h)"');
+    }
+    return `<svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <rect x="4" y="4" width="322" height="214" rx="6" fill="none" style="stroke:var(--line)"/>
+      <svg x="4" y="4" width="322" height="214" viewBox="4 4 322 214">${losetas}${marcas}</svg>
+      <circle cx="${O[0]}" cy="${O[1]}" r="3.5" fill="currentColor"/>
+      ${tx(165, 240, 'Copias de una misma loseta de cuatro lados', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO1 = {
+    hecho: 'Cualquier loseta de cuatro lados cubre el piso sin huecos',
+    parrafos: [
+      'Una loseta de cuatro lados cubre un piso entero sin dejar huecos, aunque sus lados y sus esquinas sean todos distintos y no tenga ningún lado paralelo a otro. Se ponen copias iguales, cada una girada media vuelta respecto de la de al lado, y en cada punto donde se tocan las esquinas se juntan cuatro losetas.',
+      ['Esas cuatro esquinas no son cuatro copias de una misma esquina: son A, B, C y D, una de cada loseta. Juntas llenan una vuelta entera alrededor del punto, porque suman lo mismo que los ángulos de un cuadrilátero:',
+        { linea: junto([dH('m∠A'), ' + ', dH('m∠B'), ' + ', dH('m∠C'), ' + ', dH('m∠D'), ' = (', nO(4), ' − 2) · 180° = 360°']) },
+        'Con losetas de cinco lados no pasa lo mismo: de los pentágonos convexos, solo quince familias de formas cubren un piso.'],
+    ],
+    figura: { svg: svgLosetas,
+      alt: 'Un piso cubierto con copias de una misma loseta de cuatro lados distintos, sin huecos. En el punto del medio se juntan cuatro losetas, y cada una pone ahí una esquina distinta: A, B, C y D.' },
+    pregunta: {
+      texto: '¿Cuántas copias de un mismo triángulo, de cualquier forma, se juntan alrededor de un punto del piso sin dejar huecos?',
+      opciones: [
+        { id: 'c', texto: 'Seis, con cada esquina del triángulo dos veces', correcta: true },
+        { id: 'tres', texto: 'Tres, una por cada esquina del triángulo', error: 'GE-POL-media-vuelta',
+          siFuera: 'Es cierto que cada esquina del triángulo tiene que estar. Pero las tres juntas suman 180°, media vuelta, y la otra media vuelta la llenan otras tres esquinas.' },
+        { id: 'cuatro', texto: 'Cuatro, como las losetas de cuatro lados', error: 'GE-POL-como-cuatro',
+          siFuera: 'Contar las losetas que tocan el punto está bien. Pero cuatro esquinas de un triángulo cualquiera no suman 360°: hacen falta dos de cada una.' },
+        { id: 'equi', texto: 'Ninguna, salvo que el triángulo sea equilátero', error: 'GE-POL-solo-regular',
+          siFuera: 'Con el equilátero sale fácil, porque sus esquinas miden 60°. Pero cualquier triángulo encaja: sus tres ángulos suman 180°, y dos veces cada uno llenan la vuelta.' },
+      ],
+      porque: 'Los ángulos de un triángulo suman (3 − 2) · 180° = 180°, media vuelta. Para llenar los 360° alrededor del punto hacen falta dos esquinas de cada tipo: seis triángulos.',
+    },
+    fuente: 'Todo cuadrilátero cubre el plano: cut-the-knot, «Simple quadrilaterals tessellate the plane». Pentágonos: Rao (2017), en Quanta Magazine.',
+  };
+
+  // Idea 2: el inglete de un marco. Fine Woodworking (2011): medio grado de error en los ocho cortes de un marco
+  // rectangular deja una cuña de 4° en la última unión; Popular Woodworking: «"close enough" times eight». Los giros de
+  // las esquinas (los exteriores) tienen que sumar 360°. Pregunta: seis lados, doce cortes → 6°.
+  const ING = { cortes: 8, error: 0.5 }, ING2 = { lados: 6, error: 0.5 };
+  ING.cuna = ING.cortes * ING.error; ING2.cortes = 2 * ING2.lados; ING2.cuna = ING2.cortes * ING2.error;
+  const svgMarco = (() => {
+    const x0 = 40, y0 = 24, x1 = 290, y1 = 184, g = 24;
+    const pieza = pts => `<path d="M${pts.map(p => p.join(' ')).join('L')}Z" style="fill:var(--card)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`;
+    // La cuña, dibujada con 26° para que se vea: vértice en la esquina de adentro, abierta hacia la de afuera.
+    const ax = x1 - g, ay = y0 + g, L = Math.hypot(g, g), a1 = (-45 - 13) * RAD, a2 = (-45 + 13) * RAD;
+    const cuna = `<path d="M${ax} ${ay}L${r1(ax + L * 0.72 * Math.cos(a1))} ${r1(ay + L * 0.72 * Math.sin(a1))}L${r1(ax + L * 0.72 * Math.cos(a2))} ${r1(ay + L * 0.72 * Math.sin(a2))}Z" style="fill:var(--c-i);stroke:var(--c-i)" fill-opacity=".35" stroke-width="2"/>`;
+    return `<svg viewBox="0 0 330 240" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${pieza([[x0, y0], [x1, y0], [x1 - g, y0 + g], [x0 + g, y0 + g]])}
+      ${pieza([[x1, y0], [x1, y1], [x1 - g, y1 - g], [x1 - g, y0 + g]])}
+      ${pieza([[x0, y1], [x1, y1], [x1 - g, y1 - g], [x0 + g, y1 - g]])}
+      ${pieza([[x0, y0], [x0, y1], [x0 + g, y1 - g], [x0 + g, y0 + g]])}
+      ${cuna}
+      ${tx(x1 - 70, y0 + 62, `cuña de ${gr(ING.cuna)}`, 'text-anchor="middle" font-weight="800" style="fill:var(--c-i)"')}
+      ${tx(165, 112, `${ING.cortes} cortes desviados ${gr(ING.error)}`, 'text-anchor="middle" fill="currentColor"')}
+      ${tx(165, 132, 'hacia el mismo lado', 'text-anchor="middle" fill="currentColor"')}
+      ${tx(165, 212, 'Un marco de cuadro con sus cuatro ingletes.', 'text-anchor="middle" style="fill:var(--muted)"')}
+      ${tx(165, 232, 'La cuña va dibujada más abierta para que se vea.', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO2 = {
+    hecho: 'Medio grado de error en cada inglete abre el marco',
+    parrafos: [
+      'Para armar un marco de cuadro, el carpintero corta las puntas de las cuatro varillas a 45°, con una sierra de ingletes. Si la sierra está desviada medio grado, cada corte sale apenas torcido, pero el error no queda repartido entre las esquinas: aparece entero en la última unión que se pega.',
+      ['Al recorrer el borde del marco, en cada esquina se gira un ángulo exterior, y los giros tienen que sumar una vuelta exacta. Si los ocho cortes se desvían medio grado hacia el mismo lado, sus errores se suman en vez de compensarse:',
+        { linea: junto([`${ING.cortes} · ${f(ING.error)}° = `, dI(gr(ING.cuna)), '   de diferencia con 360°']) },
+        'Esa diferencia es la rendija en forma de cuña que queda en la última esquina.'],
+    ],
+    figura: { svg: svgMarco,
+      alt: `Un marco de cuadro hecho con cuatro varillas cortadas a 45° en las puntas. Las uniones cierran bien, salvo la última, que deja una cuña abierta de ${gr(ING.cuna)}, dibujada más grande.` },
+    pregunta: {
+      texto: `Un marco de ${ING2.lados} lados lleva ${ING2.cortes} cortes, y todos salen desviados ${gr(ING2.error)} hacia el mismo lado. ¿Qué cuña queda en la última unión?`,
+      opciones: [
+        { id: 'c', texto: `Una cuña de ${gr(ING2.cuna)}`, correcta: true },
+        { id: 'esquinas', texto: `Una cuña de ${gr(ING2.lados * ING2.error)}, medio grado por esquina`, error: 'GE-POL-un-corte-por-esquina',
+          siFuera: `Repartir el error por esquinas está bien. Pero cada esquina junta dos cortes, uno de cada varilla, así que su giro se desvía ${gr(2 * ING2.error)}, no medio grado.` },
+        { id: 'uno', texto: `Una cuña de ${gr(ING2.error)}, el error de un corte`, error: 'GE-POL-error-suelto',
+          siFuera: `Es cierto que cada corte se desvía solo ${gr(ING2.error)}. Pero los giros de las ${ING2.lados} esquinas deben sumar 360°, y los ${ING2.cortes} errores se juntan en la última unión.` },
+        { id: 'nada', texto: 'Ninguna, porque los errores se compensan', error: 'GE-POL-se-compensa',
+          siFuera: 'Se compensarían si unos cortes se desviaran hacia un lado y otros hacia el otro. Aquí todos se desvían hacia el mismo lado, y sus errores se suman.' },
+      ],
+      porque: `Los ${ING2.lados} giros del marco tienen que sumar 360°. Cada esquina junta dos cortes desviados, así que su giro se aleja ${gr(2 * ING2.error)}, y en total la diferencia es ${ING2.cortes} · ${f(ING2.error)}° = ${gr(ING2.cuna)}.`,
+    },
+    fuente: 'Medio grado en los ocho cortes de un marco deja una cuña de 4°: Fine Woodworking (2011) y Popular Woodworking, sobre ingletes.',
+  };
+
+  // Idea 3: la red de fibra en anillo (Wikipedia, «Network topology» y «Ring network»): n cables; unir todas con todas
+  // pide n(n − 1)/2, y los que faltan son las diagonales, n(n − 3)/2. Texto con 7 centrales (14), pregunta con 13 (65).
+  const RED = 7, RED2 = 13, nDiag = n => n * (n - 3) / 2;
+  const svgRed = (() => {
+    const c = [165, 110], R = 84, pts = Array.from({ length: RED }, (_, k) => [c[0] + R * Math.sin(2 * Math.PI * k / RED), c[1] - R * Math.cos(2 * Math.PI * k / RED)]);
+    let d = '', s = '';
+    for (let a = 0; a < RED; a++) for (let b = a + 2; b < RED; b++) if (!(a === 0 && b === RED - 1)) d += `<line x1="${r1(pts[a][0])}" y1="${r1(pts[a][1])}" x2="${r1(pts[b][0])}" y2="${r1(pts[b][1])}" style="stroke:var(--c-o)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    for (let a = 0; a < RED; a++) { const b = (a + 1) % RED; s += `<line x1="${r1(pts[a][0])}" y1="${r1(pts[a][1])}" x2="${r1(pts[b][0])}" y2="${r1(pts[b][1])}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`; }
+    const nodos = pts.map(p => `<rect x="${r1(p[0] - 8)}" y="${r1(p[1] - 8)}" width="16" height="16" rx="3" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`).join('');
+    return `<svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${d}${s}${nodos}
+      ${tx(165, 222, `${RED} centrales: ${RED} cables en anillo`, 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(165, 242, `y ${nDiag(RED)} diagonales, punteadas`, 'text-anchor="middle" style="fill:var(--c-o)" font-weight="700"')}
+    </svg>`;
+  })();
+  const MUNDO3 = {
+    hecho: 'Las centrales de fibra óptica se unen en anillo',
+    parrafos: [
+      'Muchas redes de fibra óptica que llevan internet de una ciudad a otra unen sus centrales en anillo: cada central tiene un cable hasta cada una de sus dos vecinas. Si una excavadora corta un cable, los datos dan la vuelta por el otro lado del anillo y la red sigue funcionando.',
+      [`Unir cada central directamente con todas las demás costaría mucho más. Con ${RED} centrales, el anillo usa ${RED} cables, uno por lado, y los enlaces que faltan son las diagonales del polígono que forman:`,
+        { linea: junto([`de cada central:   `, nO(RED), ` − 3 = ${RED - 3}`]) },
+        { linea: junto(['en total:   ', nO(RED), ` · ${RED - 3} ÷ 2 = ${nDiag(RED)}   cables más`]) },
+        'Las diagonales crecen mucho más rápido que los lados, y por eso una red grande no une cada central con todas las demás.'],
+    ],
+    figura: { svg: svgRed,
+      alt: `Siete centrales de fibra óptica unidas en anillo por ${RED} cables, uno entre cada par de vecinas, y las ${nDiag(RED)} diagonales punteadas que harían falta para unir cada central con todas.` },
+    pregunta: {
+      texto: `Un anillo de fibra une ${RED2} centrales. ¿Cuántos cables más harían falta para unir directamente cada central con todas las que no son sus vecinas?`,
+      opciones: [
+        { id: 'c', texto: `${nDiag(RED2)}`, correcta: true },
+        { id: 'doble', texto: `${RED2 * (RED2 - 3)}`, error: 'GE-POL4',
+          siFuera: `Contar ${RED2 - 3} cables nuevos por central está bien. Pero cada cable une dos centrales, así que ${RED2} · ${RED2 - 3} cuenta cada cable dos veces: son la mitad.` },
+        { id: 'todos', texto: `${RED2 * (RED2 - 1) / 2}`, error: 'GE23',
+          siFuera: `Unir todos los pares de centrales da la red completa. Pero ${RED2} de esos cables, los de las vecinas, ya están en el anillo y no hacen falta.` },
+        { id: 'una', texto: `${RED2 - 3}`, error: 'GE-POL5',
+          siFuera: `Es cierto que de cada central saldrían ${RED2 - 3} cables nuevos. Pero las otras ${RED2 - 1} centrales también necesitan los suyos, y el total es mucho mayor.` },
+      ],
+      porque: `Cada central necesita un cable hasta cada central que no es su vecina, ${RED2} − 3 = ${RED2 - 3}. Como cada cable tiene dos puntas, el total es ${RED2} · ${RED2 - 3} ÷ 2 = ${nDiag(RED2)}.`,
+    },
+    fuente: 'Red en anillo y red de malla completa, que une n nodos con n(n − 1)/2 enlaces: Wikipedia, «Network topology» y «Ring network».',
+  };
+
+  // Idea 4: el clivaje de los anfíboles (56° y 124°) y de los piroxenos (87° y 93°): Britannica, «amphibole»;
+  // Universidad de Minnesota, «Pyroxene group». La andesita lleva hornblenda o piroxeno (Britannica, «andesite»).
+  // Pregunta: dando la vuelta desde 124°, las otras tres son 56°, 124° y 56°.
+  const CLIV = { hor: 56, aug: 87 };
+  const svgClivaje = (() => {
+    const rombo = (x, y, th, lado, nombre) => {
+      const t = th * RAD, u = [lado, 0], v = [lado * Math.cos(t), -lado * Math.sin(t)];
+      const P = [[x, y], [x + u[0], y], [x + u[0] + v[0], y + v[1]], [x + v[0], y + v[1]]];
+      const ang = [th, 180 - th, th, 180 - th];
+      let s = `<path d="M${P.map(p => `${r1(p[0])} ${r1(p[1])}`).join('L')}Z" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+      for (let k = 0; k < 4; k++) {
+        const c = P[k], a = P[(k + 1) % 4], b = P[(k + 3) % 4];
+        const ua = [(a[0] - c[0]) / lado, (a[1] - c[1]) / lado], ub = [(b[0] - c[0]) / lado, (b[1] - c[1]) / lado], r = 13;
+        const sw = (ua[0] * ub[1] - ua[1] * ub[0]) > 0 ? 1 : 0;
+        s += `<path d="M${r1(c[0] + ua[0] * r)} ${r1(c[1] + ua[1] * r)}A${r} ${r} 0 0 ${sw} ${r1(c[0] + ub[0] * r)} ${r1(c[1] + ub[1] * r)}" fill="none" style="stroke:var(--c-h)" stroke-width="2.5"/>`;
+        const bi = [ua[0] + ub[0], ua[1] + ub[1]], nb = Math.hypot(...bi), q = ang[k] < 70 ? 34 : 27;
+        s += tx(c[0] + bi[0] / nb * q, c[1] + bi[1] / nb * q + 5, `${f(ang[k])}°`, 'text-anchor="middle" font-weight="800" font-size="13" style="fill:var(--c-h)"');
+      }
+      return s + tx(x + (u[0] + v[0]) / 2, y + 30, nombre, 'text-anchor="middle" font-weight="700" fill="currentColor"');
+    };
+    return `<svg viewBox="0 70 330 162" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      ${rombo(14, 170, CLIV.hor, 92, 'hornblenda')}
+      ${rombo(196, 170, CLIV.aug, 92, 'augita')}
+      ${tx(165, 222, 'Las grietas del clivaje vistas en un corte', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO4 = {
+    hecho: 'Un solo ángulo distingue dos minerales negros de las rocas',
+    parrafos: [
+      'En las rocas volcánicas de los Andes, como la andesita, aparecen dos minerales negros que se parecen mucho: la hornblenda, que es un anfíbol, y la augita, que es un piroxeno. Los dos se parten siguiendo planos paralelos en dos direcciones, y en un corte esas grietas dibujan paralelogramos.',
+      ['Las esquinas de esos paralelogramos son la prueba que usan los geólogos para distinguirlos con una lupa. Como los lados de enfrente son paralelos, dos esquinas vecinas suman 180°, así que basta medir una:',
+        { linea: junto(['hornblenda:   ', dH(`${CLIV.hor}°`), ' + ', dH(`${180 - CLIV.hor}°`), ' = 180°']) },
+        { linea: junto(['augita:   ', dH(`${CLIV.aug}°`), ' + ', dH(`${180 - CLIV.aug}°`), ' = 180°']) },
+        `Una esquina de ${CLIV.hor}° o de ${180 - CLIV.hor}° delata a la hornblenda, y una casi recta delata a la augita.`],
+    ],
+    figura: { svg: svgClivaje,
+      alt: `Dos paralelogramos de clivaje. El de la hornblenda tiene esquinas de ${CLIV.hor}° y ${180 - CLIV.hor}°; el de la augita, casi un cuadrado, tiene esquinas de ${CLIV.aug}° y ${180 - CLIV.aug}°.` },
+    pregunta: {
+      texto: `En un corte de hornblenda, una esquina del paralelogramo mide ${180 - CLIV.hor}°. ¿Cuánto miden las otras tres, en orden alrededor de la figura?`,
+      opciones: [
+        { id: 'c', texto: `${CLIV.hor}°, ${180 - CLIV.hor}° y ${CLIV.hor}°`, correcta: true },
+        { id: 'iguales', texto: `${180 - CLIV.hor}°, ${180 - CLIV.hor}° y ${180 - CLIV.hor}°`, error: 'GE-PC-todas-iguales',
+          siFuera: `Es cierto que la esquina de enfrente mide lo mismo, ${180 - CLIV.hor}°. Pero las vecinas no: con los lados de enfrente paralelos, cada vecina completa 180° y mide ${CLIV.hor}°.` },
+        { id: 'juntas', texto: `${180 - CLIV.hor}°, ${CLIV.hor}° y ${CLIV.hor}°`, error: 'GE-PC-iguales-vecinas',
+          siFuera: `Usar ${180 - CLIV.hor}° y ${CLIV.hor}° está bien. Pero quedó al lado una esquina igual: en el paralelogramo, las esquinas iguales están enfrente y las distintas se alternan.` },
+        { id: 'medir', texto: 'No se sabe sin medir las otras tres', error: 'GE-PC3',
+          siFuera: 'Medir siempre ayuda a comprobar. Pero en un paralelogramo una esquina decide las otras: la de enfrente mide igual y cada vecina completa 180°.' },
+      ],
+      porque: `Los lados de enfrente son paralelos, así que cada vecina mide 180° − ${180 - CLIV.hor}° = ${CLIV.hor}° y la de enfrente mide igual que la dada: dando la vuelta, ${CLIV.hor}°, ${180 - CLIV.hor}° y ${CLIV.hor}°.`,
+    },
+    fuente: 'Clivaje a 56° y 124° en los anfíboles y a 87° y 93° en los piroxenos: Britannica, «amphibole»; Universidad de Minnesota, «Pyroxene».',
+  };
+
+  // Idea 5: el cuadrado de papel que sale de una hoja A4 (21 por 29,7 cm, ISO 216) doblando una esquina sobre el borde
+  // largo y cortando la tira (Origami Resource Center, «How to cut a square from a rectangle»). El doblez es la diagonal
+  // AC del pedazo y, como todo doblez, queda perpendicular a BD, la línea entre la esquina B y el punto D donde cayó. La
+  // pregunta es por qué sale cuadrado: rectángulo con diagonales perpendiculares, también rombo.
+  const HOJA = { a: 21, b: 29.7 };
+  const svgHoja = (() => {
+    const s = 6, x0 = 102, y0 = 14, A = [x0, y0], B = [x0 + HOJA.a * s, y0], C = [x0 + HOJA.a * s, y0 + HOJA.a * s], D = [x0, y0 + HOJA.a * s];
+    const ln = (p, q, o) => `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" ${o}/>`;
+    return `<svg viewBox="0 0 330 222" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <rect x="${x0}" y="${y0}" width="${r1(HOJA.a * s)}" height="${r1(HOJA.b * s)}" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="${x0}" y="${r1(D[1])}" width="${r1(HOJA.a * s)}" height="${r1((HOJA.b - HOJA.a) * s)}" style="fill:var(--muted)" fill-opacity=".25"/>
+      ${ln(D, C, 'stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"')}
+      ${ln(A, C, 'style="stroke:var(--c-o)" stroke-width="4" stroke-linecap="round"')}
+      ${ln(B, D, 'style="stroke:var(--c-i)" stroke-width="3" stroke-dasharray="6 4"')}
+      ${tx(A[0] - 10, A[1] + 10, 'A', 'text-anchor="end" font-weight="800" fill="currentColor"')}
+      ${tx(B[0] + 10, B[1] + 10, 'B', 'font-weight="800" fill="currentColor"')}
+      ${tx(C[0] + 10, C[1] + 5, 'C', 'font-weight="800" fill="currentColor"')}
+      ${tx(D[0] - 10, D[1] + 5, 'D', 'text-anchor="end" font-weight="800" fill="currentColor"')}
+      ${tx(C[0] + 12, C[1] - 36, 'doblez', 'style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(x0 - 12, y0 + HOJA.a * s / 2 + 5, `${f(HOJA.a)} cm`, 'text-anchor="end" fill="currentColor"')}
+      ${tx(x0 + HOJA.a * s / 2, r1(y0 + (HOJA.a + HOJA.b) * s / 2 + 5), 'tira que se corta', 'text-anchor="middle" fill="currentColor"')}
+    </svg>`;
+  })();
+  const MUNDO5 = {
+    hecho: 'Una hoja A4 doblada en una esquina da un cuadrado',
+    parrafos: [
+      `Para hacer una grulla de papel hace falta una hoja cuadrada, y quien tiene una hoja A4, de ${f(HOJA.a)} cm por ${f(HOJA.b)} cm, la saca sin usar regla. Dobla una esquina de arriba hasta que el borde corto quede encima del borde largo, y corta la tira de ${f(HOJA.b - HOJA.a)} cm que sobra abajo.`,
+      ['Al desdoblar queda un rectángulo, porque sus cuatro esquinas son rectas, y el doblez es su diagonal AC. La esquina B cayó sobre el punto D, y todo doblez queda perpendicular a la línea que une una esquina con el punto donde cae:',
+        { linea: junto([dO('AC'), ' ⟂ ', dI('BD')]) },
+        'Así, el doblez y esa línea son las dos diagonales de la pieza.'],
+    ],
+    figura: { svg: svgHoja,
+      alt: `Una hoja A4 con la pieza de arriba, ABCD, de ${f(HOJA.a)} cm de ancho. El doblez es la diagonal AC; la línea punteada BD une la esquina B con el punto D, donde cayó. Abajo queda la tira que se corta.` },
+    pregunta: {
+      texto: '¿Por qué la pieza que queda es un cuadrado, aunque nadie haya medido sus cuatro lados?',
+      opciones: [
+        { id: 'c', texto: 'Es un rectángulo con diagonales perpendiculares, y eso la hace rombo', correcta: true },
+        { id: 'iguales', texto: 'Sus dos diagonales miden lo mismo', error: 'GE-PC-diagonales-iguales',
+          siFuera: 'Es cierto que sus diagonales miden lo mismo. Pero eso solo dice que es un rectángulo, y la hoja entera también lo era sin ser cuadrada.' },
+        { id: 'medio', texto: 'Sus diagonales se cortan en su punto medio', error: 'GE-PC-medio',
+          siFuera: 'Es cierto que sus diagonales se cortan en su punto medio. Pero eso lo cumple todo paralelogramo, también la hoja entera, y no la vuelve cuadrada.' },
+        { id: 'a4', texto: 'La hoja A4 tiene una forma especial', error: 'GE-PC-forma-hoja',
+          siFuera: 'Es cierto que la hoja A4 tiene una forma especial. Pero el doblez da un cuadrado con cualquier hoja rectangular, porque solo usa el borde corto.' },
+      ],
+      porque: 'El doblez es una diagonal y queda perpendicular a la otra. Un rectángulo con diagonales perpendiculares también es rombo, con sus cuatro lados iguales, y lo que es rectángulo y rombo a la vez es un cuadrado.',
+    },
+    fuente: 'Cuadrado de 21 cm sacado de una hoja A4 doblando una esquina: Origami Resource Center, «How to cut a square from a rectangle».',
+  };
+
+  // Idea 6: las cuerdas de una guitarra clásica. Entre las de los extremos, 43,1 mm en la cejuela (Graph Tech NuBone;
+  // se escribe «unos 43 mm») y unos 58 mm en el puente (guías de luthería: 57 a 58 mm). El traste 12 está a la mitad del
+  // largo de la cuerda (Wikipedia, «Fret»): va por la mediana, (58 + 43) ÷ 2 = 50,5 mm. Pregunta: 36 y 50 → 43 mm.
+  const GUI = { ceja: 43, puente: 58 }, GUI2 = { ceja: 36, puente: 50 };
+  GUI.medio = (GUI.ceja + GUI.puente) / 2; GUI2.medio = (GUI2.ceja + GUI2.puente) / 2;
+  const svgGuitarra = (() => {
+    const s = 1.7, xa = 34, xb = 296, yc = 104, hc = GUI.ceja * s / 2, hp = GUI.puente * s / 2, xm = (xa + xb) / 2, hm = GUI.medio * s / 2;
+    const cuerdas = [0, 1, 2, 3, 4, 5].map(k => { const t = k / 5; return `<line x1="${xa}" y1="${r1(yc - hc + 2 * hc * t)}" x2="${xb}" y2="${r1(yc - hp + 2 * hp * t)}" stroke="currentColor" stroke-width="${k === 0 || k === 5 ? 2.6 : 1.2}"/>`; }).join('');
+    return `<svg viewBox="0 0 330 230" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
+      <path d="M${xa - 6} ${r1(yc - hc - 12)}L${xb + 6} ${r1(yc - hp - 12)}L${xb + 6} ${r1(yc + hp + 12)}L${xa - 6} ${r1(yc + hc + 12)}Z" style="fill:var(--muted)" fill-opacity=".12"/>
+      ${cuerdas}
+      <line x1="${xa}" y1="${r1(yc - hc - 6)}" x2="${xa}" y2="${r1(yc + hc + 6)}" style="stroke:var(--c-i)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="${xb}" y1="${r1(yc - hp - 6)}" x2="${xb}" y2="${r1(yc + hp + 6)}" style="stroke:var(--c-o)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="${xm}" y1="${r1(yc - hm - 10)}" x2="${xm}" y2="${r1(yc + hm + 10)}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+      ${tx(xa, 32, 'cejuela', 'text-anchor="middle" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(xa, 178, mm(GUI.ceja), 'text-anchor="middle" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(xb, 32, 'puente', 'text-anchor="middle" style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(xb, 178, mm(GUI.puente), 'text-anchor="middle" style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(xm, 32, 'traste 12', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(xm, 178, mm(GUI.medio), 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(165, 212, 'Las cuerdas vistas desde arriba. No está a escala.', 'text-anchor="middle" style="fill:var(--muted)"')}
+    </svg>`;
+  })();
+  const MUNDO6 = {
+    hecho: 'Las cuerdas de la guitarra se abren hacia el puente',
+    parrafos: [
+      `En una guitarra clásica, las seis cuerdas van rectas desde la cejuela, junto a la cabeza, hasta el puente, y se separan poco a poco. Entre las dos cuerdas de los extremos hay unos ${mm(GUI.ceja)} en la cejuela y unos ${mm(GUI.puente)} en el puente, dos piezas que van paralelas entre sí.`,
+      ['Las dos cuerdas de los extremos forman un trapecio con la cejuela y el puente, que son sus bases. El traste 12 está a la mitad del largo de las cuerdas, así que va por la mediana del trapecio:',
+        { linea: junto(['(', dO(mm(GUI.puente)), ' + ', dI(mm(GUI.ceja)), `) ÷ 2 = ${mm(GUI.medio)}`]) },
+        `Ahí, las cuerdas de los extremos ya están ${mm(GUI.medio - GUI.ceja)} más separadas que junto a la cejuela.`],
+    ],
+    figura: { svg: svgGuitarra,
+      alt: `Las seis cuerdas de una guitarra vistas desde arriba: se abren de ${mm(GUI.ceja)} en la cejuela a ${mm(GUI.puente)} en el puente, y en el traste 12, a la mitad, las de los extremos están a ${mm(GUI.medio)}.` },
+    pregunta: {
+      texto: `En una guitarra más chica, las cuerdas de los extremos están a ${mm(GUI2.ceja)} en la cejuela y a ${mm(GUI2.puente)} en el puente. ¿Qué separación tienen en el traste 12?`,
+      opciones: [
+        { id: 'c', texto: mm(GUI2.medio), correcta: true },
+        { id: 'resta', texto: mm(GUI2.puente - GUI2.ceja), error: 'GE-TRP2',
+          siFuera: `Restar dice cuánto se abren las cuerdas en todo su largo, ${mm(GUI2.puente - GUI2.ceja)}. Pero en el traste 12 van por la mitad: se abrieron la mitad de eso desde la cejuela.` },
+        { id: 'semi', texto: mm((GUI2.puente - GUI2.ceja) / 2), error: 'GE-TRP-crece',
+          siFuera: `Es cierto que hasta el traste 12 las cuerdas se abren ${mm((GUI2.puente - GUI2.ceja) / 2)} más. Pero eso es lo que crece la separación: falta sumarle los ${mm(GUI2.ceja)} de la cejuela.` },
+        { id: 'suma', texto: mm(GUI2.puente + GUI2.ceja), error: 'GE-TRP-sin-mitad',
+          siFuera: 'Sumar las dos separaciones va bien. Pero la mediana mide la mitad de esa suma, porque está a medio camino entre las dos bases.' },
+      ],
+      porque: `El traste 12 va por la mediana del trapecio de las dos cuerdas de los extremos, así que su separación es la semisuma de las bases: (${mm(GUI2.puente)} + ${mm(GUI2.ceja)}) ÷ 2 = ${mm(GUI2.medio)}.`,
+    },
+    fuente: 'Cuerdas a 43,1 mm en la cejuela (Graph Tech NuBone) y a unos 58 mm en el puente; el traste 12, a la mitad (Wikipedia, «Fret»).',
+  };
+
   const sumaIdea = {
     id: 'suma-de-angulos',
     titulo: 'Suma de ángulos interiores',
@@ -570,6 +885,7 @@
     },
     // Así se resuelve: el ángulo que falta en un hexágono con dos iguales, o el número de lados desde la suma (con otras
     // listas que «Ahora tú»).
+    mundo: MUNDO1,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -953,6 +1269,7 @@
       voz: 'Una vuelta entera, repartida entre las esquinas.',
     },
     // Así se resuelve: los lados desde el exterior (con otros números) o cada interior por dos caminos.
+    mundo: MUNDO2,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1249,6 +1566,7 @@
       dibujo: { pieza: GO, datos: figGeoplano(6, 0, { todas: 0, alt: 'Un geoplano de 6 clavos con sus 9 ligas entre clavos no vecinos: las 3 del clavo A, en naranja, y las otras 6, en negro.' }), estado: {} },
       voz: 'Multiplica y divide entre 2: cada diagonal se cuenta dos veces.',
     },
+    mundo: MUNDO3,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1645,6 +1963,7 @@
       voz: 'Enfrente, iguales; vecinos, 180°.',
     },
     // Así se resuelve: dos bisectrices vecinas (90°) o un perímetro con la diagonal partida.
+    mundo: MUNDO4,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2039,6 +2358,7 @@
       condicion: 'son paralelogramos (con todo lo de la idea anterior). Al revés también: diagonales iguales, rectángulo; perpendiculares, rombo.',
       voz: 'El cuadrado no pierde ningún nombre: es rectángulo y es rombo.',
     },
+    mundo: MUNDO5,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2381,6 +2701,7 @@
       condicion: 'BC ∥ AD, con AD la base mayor; vale se incline como se incline el trapecio.',
       voz: 'Suma y mitad para MN; resta y mitad para PQ.',
     },
+    mundo: MUNDO6,
     resuelve: {
       pieza: GO,
       generar(s) {

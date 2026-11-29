@@ -28,6 +28,11 @@ test('las seis ideas de la propuesta, en orden; se conservan los id de antes, su
   assert.deepEqual(ctr('suma-de-angulos'), ['n']);
   assert.deepEqual(ctr('diagonales'), ['n', 'v']);
   assert.deepEqual(ctr('paralelogramos'), ['t']);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, después de la regla y con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   assert.deepEqual(ctr('trapecios'), ['b', 'd']);
   assert.deepEqual(def.laboratorio.map(m => m.id), ['cuadrilatero-libre', 'paralelogramo-libre', 'trapecio-libre']);
   assert.ok(def.ideas.every(i => Teoria.palabras(i.titulo) <= 6));
@@ -294,6 +299,7 @@ function textosUnidad() {
     mete(`${i.id} consigna`, i.juega.consigna); mete(`${i.id} misión`, [i.juega.mision.texto, ' ', i.juega.mision.bien]);
     for (const v of casosJuego(i.juega)) mete(`${i.id} lectura ${JSON.stringify(v)}`, i.juega.lectura(v));
     mete(`${i.id} predice`, [i.predice.pregunta, ' ', i.predice.coincide, ' ', i.predice.noCoincide]);
+    if (i.mundo) for (const [campo, t] of Teoria.textoMundo(i.mundo)) mete(`${i.id} mundo ${campo}`, t);
     for (const o of i.predice.opciones) mete(`${i.id} predice ${o.id}`, o.siFuera || '');
     for (const p of i.mira.pasos) mete(`${i.id} mira`, [p.texto, ' ', p.ecuacion || '']);
     mete(`${i.id} regla`, [i.regla.texto, ' ', i.regla.ecuacion]);
