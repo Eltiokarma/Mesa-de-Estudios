@@ -132,3 +132,4 @@ contra los límites semanales de los planes.
 | química A (estructura, tabla, materia, mol) | revisión del Escribidor Escribano | 275 295 | 17 min | 85 herramientas |
 | fisica.magnitudes-y-vectores | «En el mundo» (3 ideas) | 244 071 | 15 min 13 s | 65 herramientas |
 | fisica.mruv-y-caida-libre | «En el mundo» (6 ideas) | 234 145 | 17 min 26 s | 81 herramientas |
+| fisica.vectores | «En el mundo» (4 ideas) | 272 420 | 21 min 23 s | 89 herramientas |
