@@ -165,3 +165,4 @@ contra los límites semanales de los planes.
 | geometria.circunferencia | «En el mundo» (6 ideas) | 308 345 | 25 min | 77 herramientas |
 | geometria.congruencia | «En el mundo» (6 ideas) | 255 935 | 25 min | 74 herramientas |
 | trigonometria.angulo-trigonometrico | «En el mundo» (5 ideas) | 297 940 | 25 min | 73 herramientas |
+| geometria.poligonos-y-cuadrilateros | «En el mundo» (6 ideas) | 348 222 | 33 min | 78 herramientas |
