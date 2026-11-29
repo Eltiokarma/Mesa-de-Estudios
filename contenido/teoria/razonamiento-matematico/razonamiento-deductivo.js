@@ -308,6 +308,45 @@
       condicion: 'una ✓ por fila y columna. «Ana entrena con quien juega vóley» junta a dos personas distintas: ✗ en Ana y vóley.',
       voz: 'Una ✓ no espera a que se sepa todo.',
     },
+    // En el mundo (docs/teoria.md, 4k, 29 nov): en un amigo secreto de tres, nadie se saca a sí mismo (✗ en la diagonal)
+    // y un solo papel deja un reparto: todas sus casillas son seguras. Los conteos salen de quedanR y marcasDe (regla 1).
+    // No usa el campeonato (Predice: «Ciro juega ajedrez»); la pregunta pasa a cuatro amigos, donde solo la columna de
+    // Beto queda segura.
+    mundo: (() => {
+      const nadie = k => Array.from({ length: k }, (_, q) => ({ q, c: q }));   // nadie se saca a sí mismo
+      const saca = { q: 0, c: 1, si: true };                                     // Ana sacó a Beto
+      const n3 = quedanR(3, nadie(3)).length, uno = quedanR(3, nadie(3).concat(saca)).length;
+      const n4 = quedanR(4, nadie(4).concat(saca)).length;
+      return {
+        hecho: 'En un amigo secreto de tres, el secreto dura poco',
+        parrafos: [
+          `En un amigo secreto, cada persona saca de una bolsa un papel con el nombre de quien recibirá su regalo, y nadie puede quedarse con su propio nombre. Con tres amigos, Ana, Beto y Ciro, los papeles se pueden repartir de 6 maneras, pero en ${6 - n3} de ellas alguien se saca a sí mismo, así que solo quedan ${n3}.`,
+          [`Los ${n3} repartos no coinciden en ninguna casilla: en uno, Ana le regala a Beto, y en el otro, a Ciro. Si Ana abre su papel y lee «Beto», queda ${uno === 1 ? 'un solo reparto' : `${uno} repartos`}, con todas sus casillas seguras:`,
+            { linea: ['Ana ', F('✓'), ' Beto   ·   Beto ', F('✓'), ' Ciro   ·   Ciro ', F('✓'), ' Ana'] },
+            'Con tres personas, quien abre su papel ya sabe quién le regala a quién.'],
+        ],
+        figura: {
+          pieza: OB,
+          datos: {
+            filas: P3, columnas: P3.map(x => `a ${x}`), marcas: marcasDe(3, nadie(3).concat(saca)),
+            pistas: [{ t: 'Nadie se saca a sí mismo.' }, { t: 'Ana sacó a Beto.' }], lineas: 2,
+          },
+          estado: {},
+        },
+        pregunta: {
+          texto: 'Ahora son cuatro amigos: Ana, Beto, Ciro y Dora. Ana abre su papel y lee «Beto». ¿Qué sabe Ana con certeza?',
+          opciones: [
+            { id: 'columna', texto: 'Que ni Ciro ni Dora sacaron a Beto', correcta: true },
+            { id: 'vuelta', texto: 'Que Beto la sacó a ella', error: 'RMP77',
+              siFuera: `Es cierto que Beto pudo sacarla, porque eso pasa en uno de los ${n4} repartos que quedan. En los otros dos, Beto le regala a Ciro o a Dora, así que no es seguro.` },
+            { id: 'nada', texto: 'Nada: su papel solo dice «Beto»', error: 'RMP78',
+              siFuera: 'Es cierto que el papel nombra solo a Beto, pero pone una ✓ en la fila de Ana y la columna de Beto. Esa ✓ tacha el resto de la columna: nadie más saca a Beto.' },
+          ],
+          porque: `La ✓ de Ana en la columna de Beto tacha el resto de esa columna, y nadie más saca a Beto. Lo demás cambia entre los ${n4} repartos que quedan, y no es seguro.`,
+        },
+        fuente: 'Repartos sin nadie con su nombre (desarreglos): 2 con 3 personas y 9 con 4, OEIS A000166.',
+      };
+    })(),
     ejemplos: null,   // se completa abajo (EJEMPLOS_CUADRO)
     // Así se resuelve: el reparto completo, con la cadena de ✓ contada por propagar(). «Ahora tú» no pide el reparto
     // completo: pide qué hace una persona, qué es seguro o cuál afirmación es verdadera.
@@ -893,6 +932,30 @@
       condicion: 'cada uno tiene una sola cosa de cada lista; una pista que nombra dos cosas habla de una misma persona.',
       voz: 'Una pista sin nombre también tacha casillas de las personas.',
     },
+    // En el mundo (docs/teoria.md, 4k, 29 nov): la historia clínica «anónima» del gobernador Weld (Sweeney, 1997). El
+    // registro del hospital une dos listas sin nombre (fecha, sexo y código postal con el diagnóstico); el padrón pasa esos
+    // datos a un nombre. Sin músicos ni ciudades (Predice: «Quena»). La pregunta es una encuesta del colegio en Juliaca.
+    mundo: {
+      hecho: 'Tres datos delataron el diagnóstico de un gobernador',
+      parrafos: [
+        'A mediados de los años 90, el estado de Massachusetts entregó a investigadores los registros de sus hospitales, sin nombres. Cada registro traía la fecha de nacimiento, el sexo, el código postal y el diagnóstico del paciente. La investigadora Latanya Sweeney compró por 20 dólares el padrón electoral de Cambridge, con esos tres datos al lado de cada nombre.',
+        ['El registro del hospital une dos listas sin nombrar a nadie. En Cambridge, seis personas nacieron el mismo día que el gobernador William Weld, tres eran hombres, y de esos tres, solo Weld vivía en su código postal:',
+          { linea: ['Weld ', F('✓'), ' fecha y código   y   fecha y código ', F('✓'), ' diagnóstico,   entonces Weld ', F('✓'), ' diagnóstico'] },
+          'Desde entonces, en Estados Unidos, los datos de salud publicados no traen el día de nacimiento ni el código postal completo.'],
+      ],
+      pregunta: {
+        texto: 'Una encuesta anónima del colegio pide la sección y el distrito. En la lista del aula, Lucía es la única de 5.º B que vive en Cabanillas. ¿Qué se sabe de la encuesta que dice «5.º B, Cabanillas»?',
+        opciones: [
+          { id: 'lucia', texto: 'Que la llenó Lucía', correcta: true },
+          { id: 'nada', texto: 'Nada: la encuesta no trae nombres', error: 'RMP78',
+            siFuera: 'Es cierto que la encuesta no nombra a nadie, pero la sección y el distrito pasan a la lista del aula, y ahí solo Lucía tiene los dos.' },
+          { id: 'seccion', texto: 'Solo que la llenó alguien de 5.º B', error: 'RMP63',
+            siFuera: 'Es cierto que la sección sola deja a todo 5.º B. Pero la encuesta también trae el distrito, y entre los de 5.º B solo una persona vive en Cabanillas.' },
+        ],
+        porque: 'La encuesta une la sección y el distrito sin nombre, y la lista del aula une esos dos datos con cada nombre. Solo Lucía tiene los dos, así que la encuesta pasa a ella.',
+      },
+      fuente: 'Sweeney, «k-anonymity: a model for protecting privacy» (2002); Ohm, «Broken Promises of Privacy», UCLA Law Review (2010).',
+    },
     ejemplos: null,   // se completa abajo (EJEMPLOS_LISTAS)
     // Así se resuelve: el reparto completo de 3 personas con dos listas, con al menos una pista que no nombra a nadie;
     // la cadena de deducciones la cuenta propagarL. «Ahora tú» no pide el reparto completo.
@@ -1256,6 +1319,48 @@
       condicion: 'cada premisa se dibuja tal como dice, sin agregar nada: «algunos» no dice cuáles ni cuántos.',
       voz: 'Una conclusión vale si resiste el dibujo que intenta romperla.',
     },
+    // En el mundo (docs/teoria.md, 4k, 29 nov): por qué los glóbulos O negativo sirven en una emergencia. Dos premisas
+    // (ningún glóbulo O tiene antígeno A; todo glóbulo atacado por anti-A lo tiene) y una conclusión que vale en todo
+    // dibujo. Naranja para el primer grupo (glóbulos O) y turquesa para el segundo (atacados), como en la idea. La
+    // pregunta usa otra forma (todos los AB tienen antígeno A): no repite la de Predice.
+    mundo: {
+      hecho: 'La sangre O negativo sirve en una emergencia para cualquiera',
+      parrafos: [
+        'Los glóbulos rojos llevan unas marcas, los antígenos, que dan el grupo sanguíneo. Los del grupo A llevan el antígeno A, los del grupo B, el antígeno B, y los del grupo O, ninguno de los dos. La sangre trae defensas, los anticuerpos, y el anti-A ataca a todo glóbulo con antígeno A, y solo a esos.',
+        ['Las premisas dejan el aro de los glóbulos O fuera del antígeno A, y el de los atacados, adentro. En todo dibujo que las respete, esos dos aros quedan separados:',
+          { linea: ['ningún ', O('glóbulo O'), ' tiene antígeno A   y   todo ', I('atacado por anti-A'), ' lo tiene:   ningún ', O('glóbulo O'), ' es ', I('atacado')] },
+          'Con el antígeno B pasa lo mismo, y por eso, en una emergencia sin tiempo de saber el grupo, se transfunden glóbulos O negativo, que tampoco tienen antígeno Rh.'],
+      ],
+      figura: {
+        svg: `<svg viewBox="0 0 440 250" width="440" height="250" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="150" cy="125" r="105" fill="none" style="stroke:currentColor" stroke-width="3"/>
+      <text x="150" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">antígeno A</text>
+      <circle cx="150" cy="140" r="60" style="fill:var(--c-i)" fill-opacity=".12"/>
+      <circle cx="150" cy="140" r="60" fill="none" style="stroke:var(--c-i)" stroke-width="3.5"/>
+      <text x="150" y="136" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-i)">atacados</text>
+      <text x="150" y="156" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-i)">por anti-A</text>
+      <circle cx="352" cy="125" r="62" style="fill:var(--c-o)" fill-opacity=".12"/>
+      <circle cx="352" cy="125" r="62" fill="none" style="stroke:var(--c-o)" stroke-width="3.5"/>
+      <text x="352" y="121" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o)">glóbulos</text>
+      <text x="352" y="141" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-o)">O</text>
+    </svg>`,
+        alt: 'Un aro grande del antígeno A con el aro de los glóbulos atacados por anti-A adentro; el aro de los glóbulos O queda aparte, sin tocarlo.',
+      },
+      pregunta: {
+        texto: 'La sangre de una persona del grupo B trae anti-A, que ataca a todo glóbulo con antígeno A. ¿Qué se asegura de los glóbulos del grupo AB, que llevan los dos antígenos?',
+        opciones: [
+          { id: 'todos', texto: 'Que el anti-A los ataca a todos', correcta: true },
+          { id: 'nada', texto: 'Nada: el anti-A ataca al grupo A, y estos son AB', error: 'RMP78',
+            siFuera: 'Es cierto que su grupo se llama AB y no A, pero la premisa habla del antígeno, no del nombre del grupo. Todo glóbulo AB lleva antígeno A, y eso basta para el ataque.' },
+          { id: 'algunos', texto: 'Que ataca solo a algunos, porque también llevan antígeno B', error: 'RMP74',
+            siFuera: 'Es verdad que llevan además el antígeno B, pero eso no les quita el A. Como todos los glóbulos AB tienen antígeno A, el anti-A los ataca a todos.' },
+          { id: 'protege', texto: 'Que no los ataca, porque el antígeno B los protege', error: 'RMP87',
+            siFuera: 'Sería así si un antígeno protegiera del otro, y ninguna premisa lo dice. Con las dos premisas tal como están, todo glóbulo con antígeno A es atacado.' },
+        ],
+        porque: 'El aro de los glóbulos AB queda dentro del aro del antígeno A, y ese aro queda dentro del de los atacados. En todo dibujo que respete las premisas, los AB caen adentro.',
+      },
+      fuente: 'Cruz Roja Americana, «O Blood Type»; Mayo Clinic, «Universal blood donor type: Is there such a thing?».',
+    },
     ejemplos: null,   // se completa abajo (EJEMPLOS_VENN)
     // Así se resuelve: un silogismo (formas 0 a 5), la primera premisa dibujada en el enunciado y los dibujos que cumplen
     // las dos en la solución. «Ahora tú» pregunta otra forma y otros grupos (semilla + 900).
@@ -1487,6 +1592,30 @@
       ecuacion: [{ llave: ['«si ', O('p'), ', entonces ', I('q'), '» y pasa ', O('p')], nota: 'forma directa' }, ' se concluye ', F('q'), '   ·   ', { llave: ['«si ', O('p'), ', entonces ', I('q'), '» y no pasa ', I('q')], nota: 'forma indirecta' }, ' se concluye ', F('no p')],
       condicion: 'la regla vale siempre, sin excepciones, y p y q significan lo mismo en todo el razonamiento.',
       voz: 'Con q o con «no p» quedan dos casos: no se concluye.',
+    },
+    // En el mundo (docs/teoria.md, 4k, 29 nov): la huella de un archivo. «Si dos archivos son iguales, sus huellas son
+    // iguales»: la colisión de SHA-1 (Google y CWI, 2017) muestra que con q no se concluye p; la pregunta es la forma
+    // indirecta en una descarga. p en naranja y q en turquesa, como en la idea. No usa la calle ni la lluvia (Predice).
+    mundo: {
+      hecho: 'Dos archivos distintos con la misma huella, en 2017',
+      parrafos: [
+        ['Para comprobar que un archivo no cambió, los programas le calculan una huella, un código corto que sale de todo su contenido. La regla que usan es un condicional:',
+          { linea: ['si ', O('dos archivos son iguales'), ', entonces ', I('sus huellas son iguales')] },
+          'En febrero de 2017, Google y el instituto CWI de Ámsterdam mostraron dos archivos PDF distintos con la misma huella SHA-1, tras más de 9 trillones de cálculos.'],
+        'La regla no falló, porque dos huellas iguales nunca aseguraron dos archivos iguales: el condicional solo prohíbe archivos iguales con huellas distintas. Lo que cayó fue la confianza en SHA-1, y ese mismo año Chrome y Firefox dejaron de aceptar los certificados de páginas seguras firmados con ella.',
+      ],
+      pregunta: {
+        texto: 'Descargas un programa, y la huella de tu archivo no coincide con la que publica la página oficial. ¿Qué puedes asegurar?',
+        opciones: [
+          { id: 'distinto', texto: 'Que tu archivo no es el que publicó la página', correcta: true },
+          { id: 'nada', texto: 'Nada: la regla solo habla de archivos iguales', error: 'RMP78',
+            siFuera: 'Es verdad que la regla empieza por los archivos iguales. Pero prohíbe un caso, archivos iguales con huellas distintas, y las huellas que tienes son distintas.' },
+          { id: 'virus', texto: 'Que el archivo trae un virus', error: 'RMP87',
+            siFuera: 'Puede ser, pero la regla no dice por qué cambió el archivo: también pudo cortarse la descarga. Solo asegura que no es el mismo archivo.' },
+        ],
+        porque: 'Si fuera el mismo archivo, la huella sería la misma. Como la huella es distinta, no es el mismo archivo: es la forma indirecta, que no falla.',
+      },
+      fuente: 'Stevens y otros, «The first collision for full SHA-1», CRYPTO 2017; Google Security Blog (23 de febrero de 2017).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_SI)
     // Así se resuelve: una regla de todos los días y un dato, con la tabla de cuatro casos (semilla + 900).
@@ -1725,6 +1854,29 @@
       // Sin «sexo» (lector en frío, ronda 2: no se entendía): dicho con las palabras de todos los días.
       condicion: 'no se supone nada que el enunciado no diga: hombre o mujer, casado, hijo único. Cada uno cuenta una vez.',
       voz: 'Primero «mi»; después, cada palabra es un paso.',
+    },
+    // En el mundo (docs/teoria.md, 4k, 29 nov): el Código Civil cuenta el grado de parentesco subiendo al tronco común y
+    // bajando al otro (art. 236), y la Ley 26771 prohíbe el nepotismo hasta el cuarto grado. La pregunta pide el camino
+    // del hijo del primo hermano (sube 2, baja 3). No usa padres que pescan ni el conteo de personas (Predice: «Tres»).
+    mundo: {
+      hecho: 'La ley peruana cuenta el parentesco por líneas del árbol',
+      parrafos: [
+        ['El Código Civil del Perú mide el parentesco en grados: desde una persona se sube hasta el antepasado que comparte con la otra y se baja hasta ella. Cada línea del camino es un grado, así que tu hermano está a 2 grados de ti, tu tío a 3 y tu primo hermano a 4:',
+          { linea: ['primo hermano:  sube 2 + baja 2 = 4 grados'] }],
+        'El mismo artículo dice que este parentesco tiene efectos legales solo hasta el cuarto grado, y la Ley 26771 prohíbe que un funcionario con poder de contratar contrate a sus parientes dentro de ese límite. Por eso un alcalde no puede darle un puesto en su municipalidad a su primo hermano.',
+      ],
+      pregunta: {
+        texto: 'Un alcalde quiere contratar al hijo de su primo hermano. ¿A cuántos grados está, y lo prohíbe la Ley 26771?',
+        opciones: [
+          { id: 'cinco', texto: 'A 5 grados, fuera del límite de la ley', correcta: true },
+          { id: 'cuatro', texto: 'A 4 grados, porque también es su primo', error: 'RMP61',
+            siFuera: 'Es cierto que el camino pasa por el primo hermano, que está a 4 grados. Pero su hijo está una línea más abajo, y esa línea también cuenta.' },
+          { id: 'piso', texto: 'A 1 grado, porque está un piso más abajo', error: 'RMP63',
+            siFuera: 'Contar pisos sirve en línea recta, de padre a hijo. Con un primo no se baja directo: hay que subir hasta el abuelo común y bajar por la otra rama.' },
+        ],
+        porque: 'Desde el alcalde se suben 2 líneas, hasta el abuelo común, y se bajan 3, hasta el hijo del primo. Son 5 grados, uno más que el límite de la ley.',
+      },
+      fuente: 'Código Civil del Perú, art. 236 (grados de parentesco); Ley 26771 y su reglamento, D. S. 021-2000-PCM (nepotismo).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_FAMILIA)
     // Así se resuelve: una cadena de dos parentescos desde «mi», con el camino dibujado (semilla + 900).
