@@ -305,12 +305,20 @@
     // 1. Señal de parada de emergencia: se enciende sobre 55 km/h si el auto frena con más de 7 m/s² (Kia Seltos;
     // propuesta del GRE/GRRF para el Reglamento 48 de la ONU, autos M1). El caso de la pregunta: de 25 a 7 m/s en 2 s.
     const v1 = 25, v2 = 7, dt1 = 2, a1 = (v2 - v1) / dt1;
+    // Revisión del Escribidor Escribano (28 nov): los 55 km/h y 7 m/s² salen igual en manuales de Kia de varios
+    // modelos y mercados (ownersmanual.kia.com, en_GB 2022-2023) y de Genesis, no solo en el del Seltos de la India; el
+    // texto pasa a «en varios modelos de Kia». Los 7 m/s² del GRE/GRRF son de una propuesta de 2006 (luego se habló de
+    // 6 m/s²), así que la fuente la nombra como propuesta y el texto no dice que sea la regla de la ONU.
 
     // 2. Juliaca (3825 m): densidad del aire de la atmósfera estándar internacional; a igual sustentación, la rapidez
     // de despegue va con 1/√ρ, y con la misma aceleración la pista va con v² (v² = 2·a·Δx).
     const hJ = 3825, TJ = 288.15 - 0.0065 * hJ, pJ = 101325 * Math.pow(TJ / 288.15, 5.25588), rhoJ = pJ / (287.05 * TJ);
     const fraccion = rhoJ / 1.225, masRapido = Math.round((Math.sqrt(1 / fraccion) - 1) * 100);
     const masPista = Math.round(((1 + masRapido / 100) ** 2 - 1) * 100);
+    // Revisión del Escribidor Escribano (28 nov): el 21 % es cálculo propio con la atmósfera estándar (−10 °C a esa
+    // altura); de día Juliaca es más tibia, el aire es aún menos denso y la diferencia crece. El texto lo dice con su
+    // condición («en ese aire», el de los dos tercios de la atmósfera estándar, y «del mismo peso»). Este hecho se queda; el aeropuerto sale de
+    // Vectores (idea 2), que ahora usa el acelerómetro del celular.
 
     // 3. Ecografía: el área bajo la curva v–t de la sangre que sale del corazón (VTI) mide de 18 a 22 cm en un adulto
     // sano. La pregunta: un triángulo de 1,2 m/s de alto y 0,3 s de base.
@@ -361,7 +369,7 @@
         hecho: 'Al frenar muy fuerte, las luces de freno parpadean',
         parrafos: [
           'Muchos autos nuevos traen una señal de parada de emergencia: cuando el auto frena de golpe, sus luces de freno parpadean varias veces por segundo en vez de quedarse prendidas. Así, quien maneja detrás entiende enseguida que no es una frenada común y tiene más tiempo para frenar.',
-          ['El auto calcula cuánto baja su velocidad en cada segundo. En el Kia Seltos, por ejemplo, la señal se enciende si va a más de 55 km/h y su aceleración pasa de 7 m/s² contra el avance:',
+          ['El auto calcula cuánto baja su velocidad en cada segundo. En varios modelos de Kia, la señal se enciende si va a más de 55 km/h y su aceleración pasa de 7 m/s² contra el avance:',
             { linea: [Ma, ' = ', { frac: [Mdv, Mdt] }, ' < ', pa('−7 m/s²')] },
             'El auto todavía avanza, pero su velocidad baja, y por eso su aceleración lleva el signo contrario al de su velocidad.'],
         ],
@@ -378,14 +386,14 @@
           ],
           porque: `La velocidad bajó ${v1 - v2} m/s en ${dt1} s, así que la aceleración es ${fm(a1)} m/s²: el signo menos dice que va contra el avance. Pasa de 7 m/s², y el auto iba a ${v1 * 3.6} km/h.`,
         },
-        fuente: 'Señal de parada de emergencia: manual del Kia Seltos y propuesta del grupo GRE/GRRF de la ONU para el Reglamento 48 (7 m/s²).',
+        fuente: 'Señal de parada de emergencia: manuales de Kia (55 km/h y 7 m/s²); propuesta GRE/GRRF de 2006 para el Reglamento 48 (ONU).',
       },
 
       ecuaciones: {
         hecho: 'La pista del aeropuerto de Juliaca mide 4200 m',
         parrafos: [
-          `El aeropuerto Inca Manco Cápac, en Juliaca, está a ${hJ} m de altura y tiene una pista de 4200 m, más de cuatro kilómetros de asfalto. Allá arriba el aire es menos denso: cada metro cúbico tiene unos dos tercios del aire que hay a la orilla del mar, y las alas de un avión se apoyan en menos aire.`,
-          [`Para despegar, un avión debe correr sobre la pista cerca de un ${masRapido} % más rápido que en Lima. Si acelera parejo desde el reposo, la pista que usa sale de esta ecuación:`,
+          `El aeropuerto Inca Manco Cápac, en Juliaca, está a ${hJ}\u00a0m de altura y tiene una pista de 4200\u00a0m, más de cuatro kilómetros de asfalto. Allá arriba el aire es menos denso: cada metro cúbico tiene unos dos tercios del aire que hay a la orilla del mar, y las alas de un avión se apoyan en menos aire.`,
+          [`En ese aire, un avión del mismo peso necesita correr cerca de un ${masRapido} % más rápido que en Lima para despegar. Si acelera parejo desde el reposo, la pista que usa sale de esta ecuación:`,
             { linea: [cuad(Mv), ' = 2 · ', Ma, ' · ', Mdx] },
             'Más rapidez pide bastante más pista, y como en ese aire los motores también empujan menos, la pista de Juliaca tiene que ser larga.'],
         ],
