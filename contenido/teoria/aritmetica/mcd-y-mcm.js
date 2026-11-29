@@ -483,6 +483,53 @@
       voz: 'El que entra en todos, y el más grande.',
       dibujo: { pieza: CI, datos: rollos([24, 36], 12), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): la forma 20:9 de una pantalla de celular. El cuadrado de píxeles más grande que
+    // llena la pantalla sin sobrante es el MCD del ancho y del alto (turquesa, como el trozo de cinta); con el mismo
+    // cuadrado, un video 16:9 deja libres 4 columnas, las bandas negras. Datos: ficha del Samsung Galaxy A03 (720 × 1600,
+    // 20:9) y los formatos 720p y 1440p (16:9). No repite rollos, bolsas, cartones, terrenos ni tablas de los ejemplos.
+    mundo: (() => {
+      const W = 1600, H = 720, g = mcd(W, H), V = 1280, gv = mcd(V, H), M2 = [2560, 1440], g2 = mcd(...M2);
+      const cols = W / g, filas = H / g, colsV = V / gv, libres = cols - colsV;
+      // La pantalla en cuadrados de g píxeles: el video al centro (turquesa claro) y las bandas a los lados (tinta).
+      const c = 16, x0 = 20, y0 = 34, lado = libres / 2;
+      const celdas = [];
+      for (let i = 0; i < cols; i++) for (let j = 0; j < filas; j++) {
+        const banda = i < lado || i >= cols - lado;
+        celdas.push(`<rect x="${x0 + i * c}" y="${y0 + j * c}" width="${c}" height="${c}" ${banda ? 'fill="currentColor" fill-opacity=".72" style="stroke:var(--c-i)"' : 'style="fill:var(--c-i);stroke:var(--c-i)" fill-opacity=".16"'} stroke-width="1"/>`);
+      }
+      const svg = `<svg viewBox="0 0 360 236" width="360" height="236" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="${x0 + cols * c / 2}" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${W} píxeles: ${cols} cuadrados</text>
+        ${celdas.join('')}
+        <rect x="${x0 + lado * c}" y="${y0}" width="${c}" height="${c}" fill="none" style="stroke:var(--c-i)" stroke-width="3"/>
+        <text x="${x0 + cols * c / 2}" y="${y0 + filas * c + 24}" text-anchor="middle" font-size="15" fill="currentColor">video ${colsV}:${filas} al centro, bandas a los lados</text>
+        <text x="${x0 + cols * c / 2}" y="${y0 + filas * c + 48}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--c-i)">cada cuadrado: ${g} píxeles por lado</text>
+      </svg>`;
+      return {
+        hecho: `El ${cols}:${filas} de tu celular sale del MCD`,
+        parrafos: [
+          [`La caja del Samsung Galaxy A03, un celular de gama baja, anuncia una pantalla de ${W} × ${H} píxeles con forma ${cols}:${filas}. `,
+            'Ese par sale del cuadrado más grande que llena la pantalla sin sobrante, el MCD del ancho y del alto:',
+            { linea: [`MCD(${W}, ${H}) = `, dv(String(g))] },
+            { linea: [`${W} = ${cols} × `, dv(String(g)), SEP, `${H} = ${filas} × `, dv(String(g))] },
+            `Caben ${cols} a lo largo y ${filas} a lo ancho, y ninguno más grande entra exacto.`],
+          [`Un video de alta definición, de ${V} × ${H} píxeles, tiene forma ${colsV}:${filas}, porque su MCD también es ${gv} y con ese cuadrado salen ${colsV} a lo largo. `,
+            `Por eso, cuando giras el celular para verlo, el video llena el alto y deja libres ${libres} columnas, que se ven como dos bandas negras a los lados.`],
+        ],
+        figura: { svg, alt: `Una pantalla dividida en ${cols} por ${filas} cuadrados de ${g} píxeles. Las ${colsV} columnas del centro son el video ${colsV}:${filas}; las ${lado} columnas de cada lado quedan oscuras, como bandas negras.` },
+        pregunta: {
+          texto: `Un monitor de ${M2[0]} × ${M2[1]} píxeles se describe, como el celular, con los dos números más chicos posibles. ¿Qué forma tiene?`,
+          opciones: [
+            { id: 'c', texto: `${M2[0] / g2}:${M2[1] / g2}`, correcta: true },
+            { id: 'nomax', texto: `${M2[0] / g}:${M2[1] / g}`, error: 'AT-NOMAX',
+              siFuera: `Es cierto que ${g} entra exacto en ${M2[0]} y en ${M2[1]}, así que es un divisor común. Pero no es el mayor: ${g2} también entra en los dos, y con él quedan números más chicos.` },
+            { id: 'diez', texto: `${M2[0] / 10}:${M2[1] / 10}`, error: 'AT-DIVIDE-10',
+              siFuera: `Es cierto que al quitar el cero de los dos quedan números enteros. Pero ${M2[0] / 10} y ${M2[1] / 10} todavía comparten divisores, así que la forma se puede escribir con números más chicos.` },
+          ],
+          porque: `El mayor número que divide exacto a ${M2[0]} y a ${M2[1]} es ${g2}: caben ${M2[0] / g2} cuadrados a lo largo y ${M2[1] / g2} a lo ancho. Por eso un video ${colsV}:${filas} llena ese monitor sin bandas negras.`,
+        },
+        fuente: 'Samsung Galaxy A03: 720 × 1600 píxeles, 20:9 (GSMArena); formatos 720p y 1440p, 16:9 (Wikipedia, «720p» y «1440p»).',
+      };
+    })(),
     // Así se resuelve (auditoría, M3): la mayor cantidad de bolsas iguales con dos sabores, que es el MCD, y qué lleva cada
     // una. «Ahora tú» pide el trozo de dos o de tres rollos, cuántos trozos salen, el MCD de dos números en primos, largos
     // con decimales y parcelas cuadradas: ninguna de esas es esta pregunta.
@@ -860,6 +907,37 @@
       voz: 'El primero que está en las dos listas.',
       dibujo: { pieza: BO, datos: plancha(12, 18, { hasta: 40 }), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): el turno minero 14 × 7. Su ciclo de 21 días y la semana de 7 coinciden por
+    // primera vez en el MCM (violeta, como el boleto con los dos premios); como 21 ya es múltiplo de 7, cada subida cae el
+    // mismo día de la semana. La pregunta lleva la regla a un ciclo de 30 días, que no es semanas justas. No repite
+    // alarmas, pastillas, camiones, corredores, combis ni losetas de los ejemplos y de la apertura.
+    mundo: (() => {
+      const T = 14, D = 7, ciclo = T + D, S = 7, C2 = 30, m1 = mcm(ciclo, S), m2 = mcm(C2, S);
+      return {
+        hecho: `El turno ${T} × ${D} cae siempre el mismo día`,
+        parrafos: [
+          [`En la minería del Perú es común la jornada atípica de ${T} × ${D}: el trabajador pasa ${T} días en la mina, con turnos de 12 horas, y baja a su casa a descansar ${D} días. `,
+            `Su ciclo dura ${ciclo} días y la semana, ${S}, así que los dos vuelven a empezar juntos por primera vez en su MCM:`,
+            { linea: [`${ciclo} = ${ciclo / S} × ${S}`, SEP, `MCM(${ciclo}, ${S}) = `, ml(String(m1))] }],
+          [`Como ${ciclo} ya es múltiplo de ${S}, cada ciclo dura tres semanas justas, y si el minero sube un lunes, todas sus subidas caen en lunes. `,
+            'Su familia puede saber con meses de anticipación qué semanas lo tendrá en casa, porque el calendario de su turno se repite igual cada tres semanas.'],
+        ],
+        pregunta: {
+          texto: `Si una mina usara un turno de 20 × 10, con un ciclo de ${C2} días, y el minero subiera un lunes, ¿cada cuántos días volvería a subir en lunes?`,
+          opciones: [
+            { id: 'c', texto: `Cada ${m2} días`, correcta: true },
+            { id: 'ciclo', texto: `Cada ${C2} días, al terminar cada ciclo`, error: 'AT-CICLO',
+              siFuera: `Es cierto que cada ${C2} días empieza un ciclo nuevo. Pero ${C2} días no son semanas justas: el ciclo siguiente empieza ${C2 % S} días más adelante en la semana, en miércoles.` },
+            { id: 'suma', texto: `Cada ${C2 + S} días`, error: 'AT-SUMA',
+              siFuera: `Juntar el ciclo y la semana está bien, pero sumarlos no: ${C2 + S} no es múltiplo de ${C2}, así que ese día no empieza ningún ciclo.` },
+            { id: 'nunca', texto: `Nunca, porque ${C2} no es múltiplo de ${S}`, error: 'AT-NUNCA',
+              siFuera: `Es cierto que ${C2} no es múltiplo de ${S}, así que el ciclo siguiente no empieza en lunes. Pero dos números siempre tienen múltiplos comunes, y el menor de ${C2} y ${S} llega a los ${m2 / C2} ciclos.` },
+          ],
+          porque: `${C2} = 2 × 3 × 5 y ${S} es primo, así que el MCM lleva todos esos primos: 2 × 3 × 5 × ${S} = ${m2}. Son ${m2 / C2} ciclos de ${C2} días y ${m2 / S} semanas.`,
+        },
+        fuente: 'Régimen minero 14 × 7 con turnos de 12 horas: Perú Gestiona, «Régimen laboral minero en Perú 2026»; Sunafil, Res. 123-2022-TFL.',
+      };
+    })(),
     // Así se resuelve: el cuadrado más pequeño con losetas. «Ahora tú» pide el primer boleto con los dos premios, la hora
     // en que dos alarmas vuelven a sonar, tres pastillas, el MCM en primos, la tercera coincidencia y las tomas.
     resuelve: {
@@ -1241,6 +1319,39 @@
       voz: 'Dos números: MCD por MCM es su producto.',
       dibujo: { pieza: CI, datos: cuatroCintas(12, 16), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): los dientes que «cazan» (hunting tooth) en el diferencial de un auto. Con piñón A
+    // y corona B, A = MCD × p y B = MCD × q: cada diente del piñón toca q dientes distintos de la corona, y el mismo par
+    // vuelve a tocarse cuando pasan MCM = MCD × p × q dientes. Con 41 y 11 (relación 3,73), el MCD es 1 y cada diente
+    // toca los 41; con 44 y 11 tocaría siempre los mismos 4. MCD en turquesa y MCM en violeta, como en la regla.
+    mundo: (() => {
+      const P = 11, C = 41, g = mcd(P, C), M = mcm(P, C), C2 = 44, g2 = mcd(P, C2);
+      const a = 8, b = 30, ga = mcd(a, b), pa = a / ga, qa = b / ga;
+      return {
+        hecho: `La corona de ${C} dientes se gasta pareja`,
+        parrafos: [
+          [`En el diferencial de un auto, un engranaje chico, el piñón, hace girar a uno grande, la corona; en la relación de 3,73, la corona tiene ${C} dientes y el piñón, ${P}. `,
+            `Como son PESI, su MCD es 1, y el mismo par de dientes vuelve a tocarse cuando pasan tantos dientes como su MCM:`,
+            { linea: [ml('MCM'), ' = ', dv(String(g)), ` × ${P} × ${C} = `, ml(String(M))] }],
+          [`En ese tiempo, el piñón da ${C} vueltas y cada diente suyo toca una vez los ${C} dientes de la corona. `,
+            `Con una corona de ${C2}, el MCD sería ${g2} y los cocientes, ${P / g2} y ${C2 / g2}, así que cada diente del piñón caería siempre sobre los mismos ${C2 / g2}, y uno picado los dañaría una y otra vez.`],
+          [`Por eso los fabricantes eligen coronas y piñones con números de dientes que no comparten divisores, como ${C} y ${P} o ${C} y 10.`],
+        ],
+        pregunta: {
+          texto: `Supón un piñón de ${a} dientes que hace girar una corona de ${b}. ¿Con cuántos dientes distintos de la corona llega a chocar cada diente del piñón?`,
+          opciones: [
+            { id: 'c', texto: `Con ${qa}`, correcta: true },
+            { id: 'todos', texto: `Con los ${b}, como en la corona de ${C}`, error: 'AT-TODOS',
+              siFuera: `Es cierto que con ${C} y ${P} cada diente toca todos. Pero ${a} y ${b} comparten el divisor ${ga}, así que cada diente del piñón vuelve a su punto de partida antes de tocar toda la corona.` },
+            { id: 'p', texto: `Con ${pa}`, error: 'AT-COCIENTE-P',
+              siFuera: `Bien buscar los cocientes, ${pa} y ${qa}. Pero ${pa} cuenta las vueltas que da la corona; los dientes de la corona que toca cada diente del piñón los cuenta el otro cociente.` },
+            { id: 'mcd', texto: `Con ${ga}`, error: 'AT-MCD',
+              siFuera: `Bien hallar el MCD, que es ${ga}. Pero el MCD no cuenta dientes tocados: separa los dientes de la corona en ${ga} grupos, y cada diente del piñón recorre un grupo entero.` },
+          ],
+          porque: `${a} = ${ga} × ${pa} y ${b} = ${ga} × ${qa}, con ${pa} y ${qa} PESI. El mismo par vuelve cuando el piñón da ${qa} vueltas y la corona ${pa}, y en ese tiempo cada diente del piñón toca ${qa} dientes distintos.`,
+        },
+        fuente: 'Diferencial 3,73 (41 y 11 dientes) y desgaste parejo de los dientes que «cazan»: Shop Press, «Hunting tooth gearsets».',
+      };
+    })(),
     // Así se resuelve: la suma de dos números con su MCD y su MCM, desde los cocientes. «Ahora tú» pide el otro número,
     // el MCM desde el producto, el MCD o el MCM de k × A y k × B, la suma desde la diferencia y cuántos pares hay.
     resuelve: {
@@ -1601,6 +1712,39 @@
       voz: 'Sin lo que sobra, es un múltiplo común.',
       dibujo: { pieza: RP, datos: empaca(25, [4, 6]), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): el ciclo de 60 años del calendario chino, que Lima ve cada Año Nuevo chino en la
+    // calle Capón. El tronco sale del resto entre 10 y el animal, del resto entre 12; la rata de madera, que abre el ciclo,
+    // deja resto 4 con los dos, así que N − 4 es múltiplo del MCM, 60. Consecuencia: el kanreki japonés, el cumpleaños 60.
+    // Lo que sobra en naranja y el MCM en violeta, como en la regla. No repite caramelos ni bolsitas de doña Juana.
+    mundo: (() => {
+      const N = 1984, r = N % 10, M = mcm(10, 12), F = 1966, F2 = F + M;
+      return {
+        hecho: `El calendario chino vuelve a empezar cada ${M} años`,
+        parrafos: [
+          ['En febrero de 2026, la calle Capón, del Barrio Chino de Lima, recibió el año del caballo de fuego. ',
+            'El calendario chino nombra cada año con dos listas que avanzan juntas: el tronco, que lleva un elemento como la madera o el fuego, sale del resto de dividir el año entre 10, y el animal, del resto entre 12.'],
+          [`El ciclo empieza con la rata de madera, que cae en los años que dejan resto ${r} con los dos divisores, como ${N}:`,
+            { linea: [`${N} = 10 × ${(N - r) / 10} + `, sb(String(r)), SEP, `${N} = 12 × ${(N - r) / 12} + `, sb(String(r))] },
+            `Si se quita ese ${r}, queda un múltiplo de 10 y de 12, y por lo tanto de su MCM, así que cada año N de la rata de madera tiene esta forma:`,
+            { linea: ['N = ', MU(ml(String(M))), ' + ', sb(String(r))] }],
+          [`Por eso una persona cumple ${M} años en un año con el mismo nombre que el año en que nació, y en Japón ese cumpleaños tiene nombre propio, kanreki, que quiere decir «regreso del calendario».`],
+        ],
+        pregunta: {
+          texto: `Quien nació en ${F}, otro año del caballo de fuego, ¿en qué año volvió a vivir un año del caballo de fuego?`,
+          opciones: [
+            { id: 'c', texto: `En ${F2}`, correcta: true },
+            { id: 'animal', texto: `En ${F + 12}`, error: 'AT-RESTO-SOLO-12',
+              siFuera: `Es cierto que ${F + 12} deja con 12 el mismo resto que ${F}, así que es año del caballo. Pero con 10 deja otro resto, y su tronco ya no es el del fuego.` },
+            { id: 'tronco', texto: `En ${F + 10}`, error: 'AT-RESTO-SOLO-10',
+              siFuera: `Es cierto que ${F + 10} deja con 10 el mismo resto que ${F}, así que tiene el mismo tronco. Pero con 12 deja otro resto, y su animal ya no es el caballo.` },
+            { id: 'producto', texto: `En ${F + 10 * 12}`, error: 'AT-RESTO-PRODUCTO',
+              siFuera: `Es cierto que en ${F + 10 * 12} los dos restos se repiten. Pero no es la primera vez: ya se repiten antes, con un múltiplo común de 10 y de 12 más chico.` },
+          ],
+          porque: `Un año del caballo de fuego deja con 10 y con 12 los mismos restos que ${F}, así que la diferencia es múltiplo de 10 y de 12. La menor es el MCM, ${M}, y ${F} + ${M} = ${F2}.`,
+        },
+        fuente: 'Ciclo de 60 años y kanreki: Wikipedia, «Sexagenary cycle» y «Sixtieth birthday in the Sinosphere»; Año Nuevo chino 2026 en Capón: Andina.',
+      };
+    })(),
     // Así se resuelve (auditoría, M3): cuántos números de dos cifras dejan el mismo resto. «Ahora tú» pide el menor con el
     // mismo resto, restos distintos con lo mismo que falta, el menor y el mayor de tres cifras, y un tercer divisor sin
     // sobrante: ninguno cuenta cuántos hay.
@@ -1964,6 +2108,39 @@
       voz: 'Lo que se cuenta dos veces se resta una vez.',
       dibujo: { pieza: BO, datos: plancha(4, 6, { hasta: 120 }), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): dos misiones de satélites que fotografían un mismo campo. Landsat 8 pasa cada
+    // 16 días y la pareja Sentinel-2, cada 5; los días con alguna foto se cuentan con inclusión y exclusión, y los días con
+    // las dos son los múltiplos del MCM (violeta). Como 16 y 5 son PESI, en cada tramo de 80 días coinciden una sola vez,
+    // pasen cuando pasen. No repite rifas, boletos ni premios del juego y de los ejemplos.
+    mundo: (() => {
+      const A = 16, B = 5, L = mcm(A, B), nA = L / A, nB = L / B, nAB = L / L, tot = nA + nB - nAB;
+      const A2 = 8, M2 = mcm(A2, B), nA2 = L / A2, nAB2 = L / M2, tot2 = nA2 + nB - nAB2;
+      return {
+        hecho: 'Dos satélites juntos fotografían tu chacra más seguido',
+        parrafos: [
+          [`Para seguir desde el espacio cómo crece un cultivo se usan fotos gratuitas: el satélite Landsat 8 pasa sobre un mismo lugar cada ${A} días, y la pareja de satélites Sentinel-2, cada ${B}. `,
+            `Los dos pasan el mismo día cada ${L} días, que es su MCM, y en ese tramo los días con foto se cuentan así:`,
+            { linea: [`días con foto = ${L} ÷ ${A} + ${L} ÷ ${B} − ${L} ÷ `, ml(String(L))] },
+            { linea: [`días con foto = ${nA} + ${nB} − ${nAB} = ${tot}`] }],
+          [`El día en que pasan los dos da una sola fecha con foto, y por eso se resta una vez; juntas, las dos misiones dan una foto cada ${L / tot} días en promedio. `,
+            'En la temporada de lluvias del altiplano las nubes tapan muchas fotos, y por eso la NASA junta las de los dos satélites en un producto llamado HLS.'],
+        ],
+        pregunta: {
+          texto: `El Landsat 9 se sumó al Landsat 8, y entre los dos pasan cada ${A2} días. Con Sentinel-2, que pasa cada ${B}, ¿cuántos días de cada ${L} tienen al menos una foto?`,
+          opciones: [
+            { id: 'c', texto: `${tot2} días`, correcta: true },
+            { id: 'suma', texto: `${nA2 + nB} días`, error: 'AT-IE-SUMA',
+              siFuera: `Bien contar ${nA2} días de Landsat y ${nB} de Sentinel-2. Pero los días en que pasan los dos se contaron dos veces, y hay que restarlos una vez.` },
+            { id: 'doble', texto: `${nA2 + nB - 2 * nAB2} días`, error: 'AT-IE-DOBLE',
+              siFuera: `Bien quitar los días en que pasan los dos, que son ${nAB2}. Pero se quitan una vez, no dos, porque cada uno se había contado dos veces.` },
+            { id: 'uno', texto: `${nA2 + nB - 1} días`, error: 'AT-IE-UNO',
+              siFuera: `Es cierto que con el Landsat 8 solo coincidían un día. Pero el MCM de ${A2} y ${B} es más chico que ${L}: cabe ${nAB2} veces en esos días, así que coinciden ${nAB2} días.` },
+          ],
+          porque: `Landsat pasa ${nA2} veces y Sentinel-2, ${nB}. Pasan juntos en los múltiplos del MCM de ${A2} y ${B}, que caben ${nAB2} veces en ${L} días, y ${nA2} + ${nB} − ${nAB2} = ${tot2}.`,
+        },
+        fuente: 'Revisitas de Landsat 8 y 9 (16 y 8 días) y de Sentinel-2 (5 días): Li y Roy (2017), Remote Sensing; NASA Earthdata, proyecto HLS.',
+      };
+    })(),
     // Así se resuelve (auditoría, M3): cuántos son múltiplos de A pero no de B, sin premios de por medio. «Ahora tú» pide
     // los de los dos a la vez, los de uno o de otro, los boletos sin premio, los de un solo premio, un tramo que no
     // empieza en 1 y tachar con tres primos.
@@ -2324,6 +2501,45 @@
       voz: 'Lo que sobra pasa a medir.',
       dibujo: { pieza: CI, datos: filasEuclides(91, 35), estado: {} },
     },
+    // En el mundo (docs/teoria.md, 4k): por qué el calendario juliano se desfasó. Euclides entre el día (86 400 s) y lo
+    // que el año tiene de más sobre 365 días (5 h 48 min 45 s, 20 925 s) da los cocientes 4, 7, 1 y 3: la fracción
+    // continua 128/31 dice que en 128 años se juntan 31 días, y el juliano, que se quedó con el primer cociente, ponía 32.
+    // La pregunta corta la escalera en el tercer cociente: 33/8, el ciclo del calendario iraní. Lo que sobra en naranja y
+    // el MCD (675 s) en turquesa. No dice que dos MCD coincidan (es la Predice de esta idea).
+    mundo: (() => {
+      const DIA = 86400, EXTRA = 5 * 3600 + 48 * 60 + 45, qs = [], filas = [];
+      let x = DIA, y = EXTRA;
+      while (y) { const q = Math.floor(x / y), r = x % y; qs.push(q); filas.push([x, q, y, r]); [x, y] = [y, r]; }
+      const g = x, [num, den] = valorFC(qs), [n3, d3] = valorFC(qs.slice(0, 3)), [n2, d2] = valorFC(qs.slice(0, 2));
+      const fn = n => (n >= 10000 ? f(n, 0) : String(n));
+      const linea = ([a, q, b, r]) => ({ linea: r ? [`${fn(a)} = ${q} × ${fn(b)} + `, sb(fn(r))] : [`${fn(a)} = ${q} × `, dv(fn(b))] });
+      return {
+        hecho: `El juliano ponía un bisiesto de más cada ${num} años`,
+        parrafos: [
+          [`El año de las estaciones dura 365 días, 5 horas, 48 minutos y 45 segundos, y ese pedazo de día que sobra es el que obliga a poner años bisiestos. `,
+            'Si mides el día con ese pedazo, y después el pedazo con lo que sobró, como en el algoritmo de Euclides, salen estas divisiones, todo en segundos:',
+            ...filas.map(linea)],
+          [`Los cocientes ${qs.slice(0, -1).join(', ')} y ${qs[qs.length - 1]} arman la fracción continua de un día entre el pedazo:`,
+            { linea: [{ frac: [fn(DIA), fn(EXTRA)] }, ' = ', ...escalera(qs), ' = ', { frac: [String(num), String(den)] }] },
+            `Eso quiere decir que cada ${num} años se juntan ${den} días enteros, y el calendario juliano, que se quedó con el primer cociente, ponía un bisiesto cada ${qs[0]} años: ${num / qs[0]} en ${num} años, uno de más.`],
+          ['Ese día de más se fue sumando, y hacia 1582 el calendario ya iba 10 días adelantado respecto de las estaciones, así que se quitaron 10 días: al jueves 4 de octubre le siguió el viernes 15.'],
+        ],
+        pregunta: {
+          texto: `Si cortas la escalera después del tercer cociente, el ${qs[2]}, sale una regla más fina que la del juliano. ¿Cuántos bisiestos pide y en cuántos años?`,
+          opciones: [
+            { id: 'c', texto: `${d3} bisiestos cada ${n3} años`, correcta: true },
+            { id: 'dos', texto: `${d2} bisiestos cada ${n2} años`, error: 'AT-EUC-CORTA',
+              siFuera: `Es cierto que con el ${qs[0]} y el ${qs[1]} salen ${d2} bisiestos cada ${n2} años. Pero cortar después del ${qs[2]} deja un escalón más, y ese escalón cambia el resultado.` },
+            { id: 'suma', texto: `1 bisiesto cada ${qs[0] + qs[1] + qs[2]} años`, error: 'AT-EUC-SUMA',
+              siFuera: `Juntar los tres cocientes está bien, pero no se suman: en la escalera, cada cociente va debajo de la raya de la fracción del cociente anterior.` },
+            { id: 'primero', texto: `1 bisiesto cada ${qs[0]} años`, error: 'AT-EUC-PRIMERO',
+              siFuera: `Es cierto que el primer cociente, ${qs[0]}, da la regla del juliano. Pero los cocientes que siguen la corrigen, y por eso la escalera con tres cocientes da otro número.` },
+          ],
+          porque: `Con ${qs.slice(0, 3).join(', ')}, la escalera es ${qs[0]} + 1/(${qs[1]} + 1/${qs[2]}), que vale ${n3}/${d3}: ${d3} bisiestos cada ${n3} años. Es el ciclo de ${n3} años que usa el calendario iraní.`,
+        },
+        fuente: 'Año trópico de 365,24219 días (5 h 48 min 45 s) y reforma de 1582: Britannica, «Calendar»; ciclo iraní de 33 años: Heydari-Malayeri (2004).',
+      };
+    })(),
     // Así se resuelve: el MCD de dos números grandes por divisiones sucesivas, con la fracción continua al final. «Ahora
     // tú» pide el MCD, la división que sigue, la fracción continua, el valor de una fracción continua y la suma de dos
     // números desde sus cocientes.

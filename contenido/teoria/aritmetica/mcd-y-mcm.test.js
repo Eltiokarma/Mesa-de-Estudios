@@ -641,3 +641,12 @@ test('lectores en frío: condiciones que se leen como frase, letras p y q del di
   assert.match(JSON.stringify(idea('multiplos-tramo').regla.ecuacion), /de\\u00a0A|de A/);
   assert.ok(JSON.stringify(idea('multiplos-tramo').regla.ecuacion).includes('de B'), 'de B sin partir');
 });
+
+test('«En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen después de la regla, con fuente y colores de la unidad', () => {
+  const Teoria = require('../../../nucleo/teoria.js');
+  for (const I of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(I), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], I.id);
+    assert.ok(I.mundo && I.mundo.fuente, `${I.id}: mundo con fuente`);
+    for (const x of fichas(I.mundo)) assert.equal(x.v, `c-${def.colores[x.m]}`, `${I.id}: ${JSON.stringify(x)}`);
+  }
+});
