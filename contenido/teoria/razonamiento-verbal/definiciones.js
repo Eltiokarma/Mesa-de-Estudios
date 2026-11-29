@@ -425,6 +425,11 @@
       respuesta: [buena('D'), ': deja entrar a la olla y al cucharón'] },
   ];
 
+  // Revisión del Escribidor Escribano (29 nov): «en muchas frutas basta que una cuarta parte sea jugo» pasó a «en algunas
+  // frutas»: el mínimo de jugo del néctar cambia con la fruta (de 25 % a 50 % en el anexo de la norma) y no se pudo
+  // contar cuántas están en 25 %. Por verificar en el texto de CXS 247-2005: si el Codex deja agregar algo de azúcar a
+  // ciertos jugos (la Directiva 2012/12/UE dice que en Europa «ya no» se autoriza, así que antes sí), «se obtiene solo de
+  // la fruta» es una simplificación que conviene revisar.
   // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): el jugo y el néctar del Codex Alimentarius. Los dos son
   // bebidas de fruta (la clase); el rasgo «hecha solo con la fruta» deja fuera al néctar, que lleva agua y azúcar. La
   // pregunta quita el rasgo y pide ver qué vecino se cuela. Colores de la idea: lo que entra, i; la definición justa, f.
@@ -435,7 +440,7 @@
   const MUNDO_1 = {
     hecho: 'Una caja de néctar no puede decir «jugo»',
     parrafos: [
-      'La norma internacional de los jugos, el Codex Alimentarius, separa dos bebidas que en la tienda parecen iguales. El jugo de fruta se obtiene solo de la fruta, mientras que el néctar es jugo con agua y azúcar agregadas, y en muchas frutas basta que una cuarta parte sea jugo.',
+      'La norma internacional de los jugos, el Codex Alimentarius, separa dos bebidas que en la tienda parecen iguales. El jugo de fruta se obtiene solo de la fruta, mientras que el néctar es jugo con agua y azúcar agregadas, y en algunas frutas basta que una cuarta parte sea jugo.',
       ['Las dos bebidas están hechas con fruta, y esa es su clase común en la definición. Lo que las separa es un rasgo que el néctar no tiene:',
         { linea: [justo('jugo'), ' = bebida de fruta + ', cubre('hecha solo con la fruta')] },
         'Por ese rasgo, la caja del néctar tiene que decir «néctar», y en Europa ningún jugo puede llevar azúcar agregada desde 2013.'],
