@@ -174,3 +174,4 @@ contra los límites semanales de los planes.
 | trigonometria.reduccion-al-primer-cuadrante | «En el mundo» (5 ideas) | 317 912 | 25 min | 84 herramientas |
 | geometria (revisor B: poligonos, puntos, triangulos, proporcionalidad 6) | revisión de «En el mundo» | 290 134 | 22 min | 84 herramientas |
 | trigonometria.longitud-de-arco-y-sector | «En el mundo» (5 ideas) | 305 699 | 34 min | 86 herramientas |
+| razonamiento-matematico.arreglos-numericos | «En el mundo» (6 ideas) | 266 725 | 20 min | 60 herramientas |
