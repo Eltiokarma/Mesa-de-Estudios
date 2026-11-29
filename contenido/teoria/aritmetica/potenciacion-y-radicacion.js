@@ -1215,33 +1215,39 @@
       voz: 'Sobra todo lo que no completa el borde.',
       dibujo: { pieza: CU, datos: { bandejas: [{ k: 6, sobran: 5, siguiente: true, pie: [['k = '], ['6', 'f', 700], ['; r = '], ['5', 'h', 700], ['; rₑ = 8']] }], alto: 240 }, estado: {} },
     },
-    // En el mundo: el mosaico de las cámaras de seguridad. Los grabadores ofrecen mosaicos de 4, 9, 16, 25 y 36
-    // recuadros (guía de Hikvision); con 10 cámaras se usa el de 4 × 4 y quedan rₑ = 6 recuadros negros.
-    // Revisión del Escribidor Escribano (28 nov): la guía también trae divisiones de 6, 8, 32 y 64 ventanas, así que
-    // «ofrecen mosaicos de 4, 9, 16, 25 y 36» pasa a «entre sus divisiones, mosaicos cuadrados de…», y el párrafo 2 dice
-    // que se habla de los mosaicos cuadrados.
-    mundo: {
-      hecho: 'El monitor de las cámaras de seguridad deja recuadros negros',
-      parrafos: [
-        ['En muchas tiendas y edificios, un grabador muestra todas las cámaras de seguridad a la vez en un monitor partido en recuadros iguales. ',
-          'Entre sus divisiones, los grabadores de Hikvision ofrecen, según el modelo, mosaicos cuadrados de 4, 9, 16, 25 y 36 recuadros, de 2 a 6 por lado.'],
-        ['Con 10 cámaras y un mosaico cuadrado, el de 3 × 3 deja una afuera, así que se usa el de 4 × 4 y quedan 6 recuadros negros:',
-          { linea: [[ra(3), '²'], ' ≤ ', nu(10), ' < ', [ra(4), '²'], SEP, re('r'), ' = ', nu(10), ' − 9 = ', re(1), SEP, 'rₑ = 16 − ', nu(10), ' = 6'] },
-          'La cámara que sobra y los 6 recuadros que faltan suman los 7 recuadros del borde que el mosaico de 4 × 4 agrega al de 3 × 3.'],
-      ],
-      pregunta: {
-        texto: 'Un mercado tiene 20 cámaras y usa el menor mosaico cuadrado donde caben todas. ¿Cuántos recuadros quedan negros?',
-        opciones: [
-          { id: 'c', texto: '5', correcta: true },
-          { id: 'sobran', texto: '4', error: 'AT-SOBRA-POR-FALTA',
-            siFuera: 'Es cierto que 20 − 16 = 4 cámaras no caben en el mosaico de 4 × 4. Pero esas son las que sobran; los recuadros negros son los que faltan en el de 5 × 5.' },
-          { id: 'borde', texto: '9', error: 'AT-BORDE',
-            siFuera: 'Es cierto que el borde que agrega el mosaico de 5 × 5 tiene 9 recuadros. Pero 4 de ellos se llenan con las cámaras que sobraron.' },
+    // En el mundo. Mesa de Gerson (29 nov): se cambió el mosaico de las cámaras de seguridad, que rozaba el problema con
+    // contexto, por la bandera de 49 estrellas de Estados Unidos. Orden ejecutiva de Eisenhower del 3 de enero de 1959:
+    // siete filas de siete estrellas, en uso desde el 4 de julio de 1959; Hawái entró el 21 de agosto de 1959 y la de 50,
+    // en nueve filas que alternan seis y cinco, rige desde el 4 de julio de 1960 (Smithsonian, «Facts about the United
+    // States flag»; Flags of the World, «U.S. 49-star flag»). La regla lo explica: 49 = 7² y 7² ≤ 50 < 8², así que con
+    // 50 sobra una del cuadrado de 7 × 7 y no alcanzan para el de 8 × 8. La pregunta pide lo que falta, rₑ = 64 − 50 =
+    // 14 (la Predice pide el mayor sobrante, 2k). Errores: AT-BORDE (el borde entero, sin restar la que sobra) y
+    // AT-SIGUIENTE (creer que el número que sigue ya es cuadrado), hipótesis de diseño del 29 nov.
+    mundo: (() => {
+      const k = 7, N = 50, sig = (k + 1) ** 2, falta = sig - N, borde = 2 * k + 1;
+      return {
+        hecho: `Las ${k * k} estrellas cabían en un cuadrado; las ${N}, no`,
+        parrafos: [
+          [`En julio de 1959, cuando Alaska ya era el estado ${k * k} de Estados Unidos, la bandera de ese país pasó a tener ${k * k} estrellas, ordenadas en siete filas de siete. `,
+            `Solo un año después la reemplazó la bandera de ${N} estrellas, porque había entrado Hawái, y esas estrellas van en nueve filas que alternan seis y cinco.`],
+          [`El ${k * k} es un cuadrado perfecto, pero el ${N} queda entre dos cuadrados seguidos:`,
+            { linea: [alK(k), ' ≤ ', nu(N), ' < ', alK(k + 1), SEP, re('r'), ' = ', nu(N), ` − ${k * k} = `, re(N - k * k)] },
+            `Con ${N} estrellas, una sobra del cuadrado de ${k} × ${k} y las demás no alcanzan para llenar el de ${k + 1} × ${k + 1}, así que la bandera necesitaba otra forma, una que no dejara lugares vacíos.`],
         ],
-        porque: 'Como 4² ≤ 20 < 5², en el de 4 × 4 sobran 4 cámaras y se usa el de 5 × 5, donde faltan 25 − 20 = 5: sobran y faltan suman 2 × 4 + 1 = 9.',
-      },
-      fuente: 'Hikvision, «How to change Live View on local monitor»: divisiones de 1, 4, 6, 8, 9, 16, 25, 32, 36 y 64 ventanas según el modelo.',
-    },
+        pregunta: {
+          texto: `Si Estados Unidos sumara más estados, ¿cuántos más necesitaría, como mínimo, para volver a poner sus estrellas en un cuadrado?`,
+          opciones: [
+            { id: 'c', texto: String(falta), correcta: true },
+            { id: 'borde', texto: String(borde), error: 'AT-BORDE',
+              siFuera: `Es cierto que el borde que el cuadrado de ${k + 1} × ${k + 1} le agrega al de ${k} × ${k} tiene ${borde} lugares. Pero una de las ${N} estrellas ya ocupa uno de ellos.` },
+            { id: 'siguiente', texto: '1', error: 'AT-SIGUIENTE',
+              siFuera: `Es cierto que ${N + 1} es el número que sigue a ${N}. Pero ${N + 1} no es un cuadrado perfecto: después de ${k}² = ${k * k}, el siguiente cuadrado es ${k + 1}² = ${sig}.` },
+          ],
+          porque: `Como ${k}² ≤ ${N} < ${k + 1}², el cuadrado siguiente es ${sig} y faltan ${sig} − ${N} = ${falta}. Lo que sobra y lo que falta llenan el borde: 1 + ${falta} = ${borde}.`,
+        },
+        fuente: 'Orden de Eisenhower del 3 de enero de 1959 (siete filas de siete) y bandera de 50 estrellas: Smithsonian; Flags of the World.',
+      };
+    })(),
     // Así se resuelve: raíz y los dos residuos de un N, comprobando por los dos caminos. «Ahora tú» pide raíz y residuo, lo
     // que falta, el número desde k y r, el mayor N con raíz k y el número desde sus dos residuos (examen).
     resuelve: { pieza: CU, generar: resuelveDosCaminos },
@@ -1934,36 +1940,43 @@
       condicion: 'se cuentan los dos extremos. Los números que son cuadrado y cubo a la vez son sextas potencias: al contar «cuadrados o cubos», se restan una vez.',
       voz: 'Cada cuadrado, una base.',
     },
-    // En el mundo: la paradoja de Galileo (Dos nuevas ciencias, 1638): hay un cuadrado por cada entero y, aun así, los
-    // cuadrados se vuelven raros. Las cuentas (10 hasta 100, 100 hasta 10 000) salen de la regla de las bases.
-    // Revisión del Escribidor Escribano (28 nov): verificado en la traducción de Crew y De Salvio (primera jornada): los
-    // cuadrados son tantos como sus raíces, y son 1/10 de los números hasta 100, 1/100 hasta 10 000 y 1/1000 hasta un
-    // millón. El texto ahora le atribuye a Galileo la cuenta de las proporciones, que es suya, y no dice qué concluyó
-    // sobre el infinito. El millón de la pregunta también está en Galileo, pero no en el texto del momento.
-    mundo: {
-      hecho: 'Galileo y los cuadrados que se vuelven escasos',
-      parrafos: [
-        ['En su libro Dos nuevas ciencias, de 1638, Galileo comparó los cuadrados perfectos con todos los números enteros y encontró algo que parece una contradicción. ',
-          'Hay tantos cuadrados como enteros, porque cada entero tiene su cuadrado, y sin embargo los cuadrados son solo una parte de los números.'],
-        ['Contar las bases muestra cuán pequeña es esa parte: de 1 a 100 hay 10 cuadrados, y de 1 a 10 000 hay 100, con bases de 1 a 100:',
-          { linea: ['100 − 1 + 1 = 100'] },
-          'Galileo lo dijo así: entre los primeros cien números, uno de cada diez es un cuadrado, y entre los primeros diez mil solo lo es uno de cada cien.'],
-      ],
-      pregunta: {
-        texto: '¿Cuántos cuadrados perfectos hay de 1 a 1 000 000?',
-        opciones: [
-          { id: 'c', texto: '1 000', correcta: true },
-          { id: 'sinuno', texto: '999', error: 'AT-SIN-MAS-UNO',
-            siFuera: 'Es cierto que las bases van de 1 a 1 000. Pero la resta 1 000 − 1 deja fuera una de ellas, y los dos extremos se cuentan.' },
-          { id: 'misma', texto: '10 000', error: 'AT-MISMA-PARTE',
-            siFuera: 'Es cierto que hasta 10 000 uno de cada cien es cuadrado. Pero esa parte se achica: la última base es √1 000 000 = 1 000.' },
-          { id: 'decimo', texto: '100 000', error: 'AT-UNO-DE-DIEZ',
-            siFuera: 'Es cierto que hasta 100 uno de cada diez es cuadrado. Pero los cuadrados se espacian cada vez más; lo que se cuenta son las bases.' },
+    // En el mundo. Mesa de Gerson (29 nov): se cambió la paradoja de Galileo, que es una idea de matemática y no una
+    // consecuencia en el mundo, por la experiencia de Pokémon. En el grupo «medio rápido» (Medium Fast), el más común
+    // desde la primera generación, el nivel n pide n³ puntos y el 100 pide 1 000 000 (Bulbapedia, «Experience»). La regla
+    // lo explica: los niveles de un tramo de puntos son los cubos que caen en él, y se cuentan por sus bases; como los
+    // cubos se separan, los mismos puntos dan muchos niveles al principio y pocos al final. La pregunta: de 729 000 = 90³
+    // a 1 000 000 = 100³, bases de 91 a 100, 10 niveles; los mismos 271 000 puntos desde cero dan 64 (64³ = 262 144 y
+    // 65³ = 274 625). La Predice cuenta cuadrados de tres cifras (22); aquí son cubos, con el extremo de abajo que ya
+    // estaba. Errores: AT-SIN-MAS-UNO (de la idea), AT-EXTREMO-DE-MAS (contar el nivel que ya tenía) y
+    // AT-MISMA-EXPERIENCIA (mismos puntos, mismos niveles), hipótesis de diseño del 29 nov.
+    mundo: (() => {
+      const k0 = 90, k1 = 100, nuevos = k1 - (k0 + 1) + 1, puntos = k1 ** 3 - k0 ** 3;
+      let alInicio = 0; while ((alInicio + 1) ** 3 <= puntos) alInicio++;
+      return {
+        hecho: 'En Pokémon, los últimos niveles cuestan cada vez más',
+        parrafos: [
+          ['En los juegos de Pokémon, cada Pokémon junta puntos de experiencia al ganar combates y sube de nivel al llegar a ciertas cantidades. ',
+            'En el grupo de crecimiento más común, llamado «medio rápido», el nivel n se alcanza con n³ puntos, así que el nivel 100, el último, pide un millón:',
+            { linea: ['nivel ', ra('n'), ': ', [ra('n'), '³'], ' puntos', SEP, [ra(k1), '³'], ' = ', nu(f(k1 ** 3, 0))] }],
+          ['Como los cubos se separan cada vez más, con la misma experiencia se suben muchos niveles al principio y muy pocos al final. ',
+            'Para saber cuántos niveles hay en un tramo de puntos, no hace falta revisarlos uno por uno: se cuentan las bases de los cubos que caen en ese tramo.'],
         ],
-        porque: 'Las bases van de 1 a 1 000, porque 1 000² = 1 000 000, así que hay 1 000 − 1 + 1 = 1 000 cuadrados: uno de cada mil números.',
-      },
-      fuente: 'Galileo Galilei, Discorsi e dimostrazioni matematiche intorno a due nuove scienze (Leiden, 1638), primera jornada.',
-    },
+        pregunta: {
+          texto: `Un Pokémon de ese grupo tiene ${f(k0 ** 3, 0)} puntos, justo los del nivel ${k0}, y junta hasta ${f(k1 ** 3, 0)}. ¿Cuántos niveles nuevos alcanza?`,
+          opciones: [
+            { id: 'c', texto: String(nuevos), correcta: true },
+            { id: 'sinuno', texto: String(nuevos - 1), error: 'AT-SIN-MAS-UNO',
+              siFuera: `Es cierto que los niveles nuevos van del ${k0 + 1} al ${k1}. Pero la resta ${k1} − ${k0 + 1} deja fuera uno de ellos, y los dos extremos se cuentan.` },
+            { id: 'extremo', texto: String(nuevos + 1), error: 'AT-EXTREMO-DE-MAS',
+              siFuera: `Es cierto que del ${k0} al ${k1} hay ${nuevos + 1} números. Pero el nivel ${k0} ya lo tenía al empezar, así que los niveles nuevos empiezan en el ${k0 + 1}.` },
+            { id: 'misma', texto: `${alInicio}, como con sus primeros ${f(puntos, 0)} puntos`, error: 'AT-MISMA-EXPERIENCIA',
+              siFuera: `Es cierto que con sus primeros ${f(puntos, 0)} puntos un Pokémon llega al nivel ${alInicio}. Pero arriba los cubos están más separados, y los mismos puntos alcanzan para muchos menos niveles.` },
+          ],
+          porque: `El nivel ${k0} ya lo tenía y ${k1}³ = ${f(k1 ** 3, 0)}, así que los niveles nuevos tienen bases del ${k0 + 1} al ${k1}: son ${k1} − ${k0 + 1} + 1 = ${nuevos}. Al principio, esos mismos puntos llevaban hasta el nivel ${alInicio}.`,
+        },
+        fuente: 'Bulbapedia, «Experience»: en el grupo Medium Fast, el más común, el nivel n pide n³ puntos y el nivel 100, 1 000 000.',
+      };
+    })(),
     // Así se resuelve: cuadrados de a hasta b con cuatro cifras. «Ahora tú» pide cuadrados entre dos números de tres y
     // cuatro cifras, cuadrados o cubos de n cifras, cubos en un tramo y cuadrados o cubos sin repetir (examen).
     resuelve: { generar: resuelveEntre },
