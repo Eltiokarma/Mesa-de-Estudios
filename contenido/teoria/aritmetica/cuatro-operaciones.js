@@ -84,6 +84,10 @@
   const COLORES = { envase: 'i', muda: 'o', busca: 'f' };
   const ficha = m => t => ({ v: `c-${COLORES[m]}`, t: String(t), m });
   const bas = ficha('envase'), lleva = ficha('muda'), res = ficha('busca');
+  // «En el mundo» de la idea 5 (el reloj del Patriot): las décimas de segundo de h horas y el error que juntan, con
+  // 0,000000095 s por décima (GAO, IMTEC-92-26). La cuenta la hace el código.
+  const MUNDO_DECIMAS = h => String(h * 3600 * 10).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const MUNDO_ERROR = h => (0.000000095 * h * 3600 * 10).toFixed(2).replace(".", ",");
   // Un numeral que se opera (tinta) y uno del resultado (violeta), con la base de subíndice entre paréntesis, en
   // turquesa: 34₍₅₎. En base 10 no se escribe la base.
   const conBase = (c, base) => (base === 10 || base === undefined ? null : bas(`(${base})`));
@@ -582,6 +586,33 @@
       ecuacion: [{ llave: ['columna'], nota: 'sus cifras + lo que llega' }, ' = ', { llave: [lleva('L'), ' × ', bas('n')], nota: 'L: se lleva', color: 'c-o' }, ' + ', { llave: [res('c')], nota: 'c: se anota', color: 'c-f' }, SEP, '0 ≤ ', res('c'), ' ≤ ', bas('n'), ' − 1'],
       condicion: 'Con varios sumandos se puede llevar 2 o más. La última llevada también se anota: abre una columna nueva.',
       voz: 'Lo que llena un envase sube; lo que sobra se anota.',
+    },
+    // En el mundo (docs/teoria.md, 4k): la semana del GPS. Se cuenta en base 2 con 10 cifras, y la última llevada no
+    // tiene columna donde anotarse: el 6 de abril de 2019 la cuenta volvió a 0. La llevada en naranja, la base en
+    // turquesa. La pregunta pasa al mensaje moderno de 13 cifras, donde la llevada final sí abre una columna.
+    mundo: {
+      hecho: 'Una llevada sin columna devolvió los GPS a 1999',
+      parrafos: [
+        ['Cada satélite GPS transmite, junto con la hora, un número que cuenta las semanas. El mensaje de siempre lo escribe en base 2 con solo 10 cifras, así que el mayor número que cabe es ',
+          sumN('1111111111', 2), ', que en base 10 es 1023.'],
+        ['Una semana después, cada columna junta 2, anota 0 y lleva 1 a la siguiente, hasta que la última llevada pide una columna once que el mensaje no tiene:',
+          { linea: [sumN('1111111111', 2), ' + 1 = ', lleva('1'), sumN('0000000000', 2)] }],
+        'Esa llevada se pierde y la cuenta de semanas vuelve a 0, como pasó el 6 de abril de 2019: los receptores sin actualizar podían marcar una fecha de agosto de 1999, 1024 semanas antes, o dejar de dar la hora y la posición.',
+      ],
+      pregunta: {
+        texto: ['Las señales modernas del GPS escriben la semana con 13 cifras en base 2. ¿Qué marcan una semana después de ', sumN('1111111111', 2), '?'],
+        opciones: [
+          { id: 'c', texto: [sumN('10000000000', 2)], correcta: true },
+          { id: 'vuelta', texto: [sumN('0000000000', 2)], error: 'AT-LLEVA-FINAL',
+            siFuera: 'Es cierto que las diez columnas se llenan y quedan en 0. Pero con 13 cifras hay sitio para la última llevada: abre la columna once y se anota.' },
+          { id: 'decimal', texto: [sumN('1111111112', 2)], error: 'AT-DECIMAL',
+            siFuera: 'Sumar 1 a las unidades está bien. Pero en base 2 la cifra mayor es 1: al juntar 2, la columna anota 0 y lleva 1.' },
+          { id: 'una', texto: [sumN('1111111110', 2)], error: 'AT-LLEVA-OLVIDA',
+            siFuera: 'Bien: las unidades juntan 2, anotan 0 y llevan 1. Pero esa llevada llena también la columna siguiente, y así hasta la última.' },
+        ],
+        porque: 'En base 2, cada 2 de una columna forman 1 de la siguiente, y la llevada recorre las diez columnas. Con 13 cifras, la última llevada abre la columna once: queda un 1 seguido de diez ceros.',
+      },
+      fuente: 'GPS.gov, «GPS Week Number Rollover» (2019); OMI, aviso sobre el reinicio de la semana GPS (2019).',
     },
     // Así se resuelve: juntar dos pedidos de otro puesto (dos sumandos de tres cifras en base n, con dos llevadas o más),
     // columna por columna, y comprobar en base 10. «Ahora tú» pide otra cosa: cuánto se lleva, tres sumandos, la base
@@ -1101,6 +1132,33 @@
       condicion: 'Un 0 no presta: se abre lo de su izquierda y ese 0 queda en 9 (n − 1 en base n).',
       voz: 'Lo que no alcanza se abre; el que presta queda con uno menos.',
     },
+    // En el mundo: la edad para votar. El padrón de las Elecciones Generales del 12 de abril de 2026 incluyó a quienes
+    // cumplían 18 hasta ese día (Reniec). La edad es una resta con préstamo en otra base: 12 meses forman un año. El año
+    // que presta en naranja, los 12 meses en turquesa y lo que se busca en violeta.
+    mundo: {
+      hecho: 'Cumplir 18 años un día tarde deja sin votar',
+      parrafos: [
+        'Para las Elecciones Generales del 12 de abril de 2026, el padrón electoral incluyó a quienes cumplían 18 años hasta ese mismo día: según el Reniec, fueron 298 269 jóvenes. Quien los cumplió después no votó ese día ni en la segunda vuelta del 7 de junio, porque el padrón ya estaba cerrado.',
+        ['La edad sale de restar la fecha de nacimiento de la fecha de la elección, columna por columna: días, meses y años, donde 12 meses forman un año. Para alguien nacido el 5 de mayo de 2008, los días dan 12 − 5 = 7, pero los meses no alcanzan y se abre un año:',
+          { linea: ['meses: 4 + ', bas('12'), ' − 5 = ', res('11')] },
+          { linea: ['años: ', lleva('2025'), ' − 2008 = ', res('17')] }],
+        'Esa persona tenía 17 años, 11 meses y 7 días, así que no podía votar, aunque la resta de los años sola, 2026 − 2008, da justo 18.',
+      ],
+      pregunta: {
+        texto: 'Luis nació el 2 de noviembre de 2007. Restando columna por columna, ¿qué edad tenía el 12 de abril de 2026?',
+        opciones: [
+          { id: 'c', texto: '18 años, 5 meses y 10 días', correcta: true },
+          { id: 'menor', texto: '19 años, 7 meses y 10 días', error: 'AT-MENOR-MAYOR',
+            siFuera: 'Restar los días está bien. Pero en los meses no se resta el menor del mayor: 4 no alcanza para quitar 11, así que se abre un año en 12 meses.' },
+          { id: 'sin', texto: '19 años, 5 meses y 10 días', error: 'AT-SIN-DESCONTAR',
+            siFuera: 'Bien: abriste un año y 16 − 11 da 5 meses. Pero el año que prestó queda con uno menos: de 2025 se resta 2007, no de 2026.' },
+          { id: 'mitad', texto: '18 años, 7 meses y 10 días', error: 'AT-PRESTA-AL-REVES',
+            siFuera: 'Es cierto que el año prestó y quedó en 2025. Pero después se resta lo de abajo de lo de arriba: los meses son 16 − 11 = 5, no 11 − 4.' },
+        ],
+        porque: 'Los días dan 12 − 2 = 10. En los meses, 4 no alcanza para quitar 11: se abre un año, que da 16 − 11 = 5 meses, y quedan 2025 − 2007 = 18 años. Luis podía votar.',
+      },
+      fuente: 'Reniec, notas sobre el padrón de las Elecciones Generales 2026 y la segunda vuelta (gob.pe, marzo a mayo de 2026).',
+    },
     // Así se resuelve: una resta en base n que cruza un 0 (302₍₅₎ − 143₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide otra cosa: restas en base 10 con varios ceros, en base n de 4 cifras, cuántos envases se
     // abren o la cifra de una columna.
@@ -1469,6 +1527,32 @@
       ecuacion: [res('CA(N)'), ' = ', { llave: [{ sup: [bas('10'), 'k'] }], nota: 'k: cifras de N', color: 'c-i' }, ' − N', SEP, 'N + ', res('CA(N)'), ' = ', { sup: [bas('10'), 'k'] }],
       condicion: 'Atajo: cada cifra se resta de 9, y la última que no es 0, de 10; los ceros del final se quedan.',
       voz: 'Lo que falta para llenar la meta.',
+    },
+    // En el mundo: el procesador resta sumando. Usa el complemento aritmético en base 2 (complemento a dos) y descarta la
+    // llevada que no cabe: un solo circuito suma y resta. El complemento en violeta, la llevada descartada en naranja.
+    // La pregunta vuelve a la base 10 con otra máquina que solo suma; no usa 4 073 ni 740.
+    mundo: {
+      hecho: 'El procesador de tu celular resta sumando',
+      parrafos: [
+        'El procesador de un celular hace sus cuentas en base 2 con un circuito que suma, y para restar usa ese mismo circuito. Le suma al primer número el complemento aritmético del segundo, que saca con el atajo de la regla: cambia cada 0 por 1 y cada 1 por 0, y al final le suma 1.',
+        ['Con 4 cifras, para restar 6 − 3 suma 0110 y el complemento de 0011, que es 1101:',
+          { linea: [sumN('0110', 2), ' + ', resN('1101', 2), ' = ', lleva('1'), sumN('0011', 2)] },
+          'La llevada de la izquierda no cabe en las 4 columnas y se descarta, así que queda 0011, que es 3: el mismo circuito sirve para sumar y para restar.'],
+      ],
+      pregunta: {
+        texto: 'Una calculadora de 4 cifras que solo sabe sumar tiene que restar 6 000 − 1 250. ¿Qué número le suma a 6 000?',
+        opciones: [
+          { id: 'c', texto: '8 750', correcta: true },
+          { id: 'nueve', texto: '8 749', error: 'AT-CA9',
+            siFuera: 'Restar de 9 las primeras cifras está bien. Pero la última cifra que no es 0, el 5, se resta de 10, y el 0 del final se queda.' },
+          { id: 'meta', texto: '98 750', error: 'AT-CA-K',
+            siFuera: 'Es cierto que a 1 250 le faltan 98 750 para llegar a 100 000. Pero 1 250 tiene cuatro cifras, así que su meta es 10 000.' },
+          { id: 'resta', texto: '4 750', error: 'AT-RESULTADO',
+            siFuera: 'Es cierto que 6 000 − 1 250 da 4 750. Pero la calculadora no sabe restar: llega a ese número sumando otro y descartando la llevada.' },
+        ],
+        porque: 'El complemento de 1 250 es lo que le falta para llegar a 10 000: 8 750. La calculadora suma 6 000 + 8 750 = 14 750, descarta la llevada y quedan 4 750.',
+      },
+      fuente: 'Resta con el sumador y el complemento a dos: Patterson y Hennessy, «Computer Organization and Design» (la ALU).',
     },
     // Así se resuelve: el complemento de un número con ceros al final (3 740 → 6 260 es el caso de la escena), con el
     // atajo y su comprobación. «Ahora tú» pide un 0 en medio, la base n, el número desde su complemento o cifras ocultas.
@@ -1894,6 +1978,33 @@
       condicion: 'Con a mayor que c. La diferencia es 099, 198, 297… hasta 891: 9 en medio y extremos que suman 9.',
       voz: 'Columna por columna: cada una le deja algo a la siguiente.',
     },
+    // En el mundo: la suma sin llevar del código naval japonés JN-25 (segunda guerra mundial). Sin llevadas, cada
+    // columna va sola; con la suma de siempre, la llevada de la anterior decide la cifra, que es la regla. La pregunta
+    // pide la columna que no recibe llevada. (No usa la caja que descuadra por cifras volteadas: es de Divisibilidad.)
+    mundo: {
+      hecho: 'La marina japonesa cifraba sus mensajes sumando sin llevar',
+      parrafos: [
+        'En la Segunda Guerra Mundial, la marina japonesa escribía cada palabra de un mensaje como un grupo de cinco cifras, sacado de un libro de códigos llamado JN-25. Antes de transmitirlo, le sumaba otro número secreto de cinco cifras, pero sin llevar: cada columna se sumaba sola y se anotaba solo su última cifra.',
+        ['Así, el código 80469 con el número secreto 32470 salía al aire como 12839, aunque la suma de siempre da otra cosa:',
+          { linea: ['sin llevar: 80469 y 32470 → ', res('12839')] },
+          { linea: ['llevando: 80469 + 32470 = ', res('112939')] }],
+        'Sin llevadas, ninguna columna depende de su vecina, así que los criptógrafos de Estados Unidos podían quitar el número secreto columna por columna; leer esos mensajes los ayudó a anticipar el ataque a Midway, en junio de 1942.',
+      ],
+      pregunta: {
+        texto: 'Con la suma de siempre, llevando, ¿qué cifra del resultado depende solo de las dos cifras de su propia columna?',
+        opciones: [
+          { id: 'c', texto: 'La de las unidades', correcta: true },
+          { id: 'todas', texto: 'Todas, como en la suma sin llevar', error: 'AT-LLEVA-OLVIDA',
+            siFuera: 'Es cierto que sin llevar cada columna va sola. Pero llevando, a cada columna le puede llegar 1 de la anterior, así que su cifra depende también de la columna de su derecha.' },
+          { id: 'izq', texto: 'La de la izquierda, la más alta', error: 'AT-COLUMNA-ALTA',
+            siFuera: 'Es cierto que la cifra de la izquierda es la última que se anota. Pero por eso recibe lo que llevan las anteriores: es la que más depende de las otras.' },
+          { id: 'ninguna', texto: 'Ninguna, porque todas pueden recibir una llevada', error: 'AT-LLEVA-TODAS',
+            siFuera: 'Bien visto que la llevada cambia las columnas. Pero a las unidades no les llega nada, porque no hay columna a su derecha: su cifra la deciden solo sus dos cifras.' },
+        ],
+        porque: 'Desde las unidades, cada columna recibe lo que lleva la anterior, y eso decide su cifra. Las unidades son la primera columna: no les llega llevada, así que su cifra sale solo de sus dos cifras.',
+      },
+      fuente: 'NSA, «JN-25» (historia criptológica), con la suma sin llevar del código; NSA, «The Battle of Midway» (2021).',
+    },
     // Así se resuelve: una suma con dos manchas (una en cada sumando), columna por columna. «Ahora tú» pide restas
     // manchadas, una mancha de una suma, un número menos su reverso o el mayor a̅b̅c̅ con su reverso.
     resuelve: {
@@ -2283,6 +2394,32 @@
       dibujo: { pieza: PU, datos: { n: 27, bolsitas: 7, extra: 3, colorCifras: false, escala: ESC_M5, regla: [[['Cada bolsa: 24'], [' + '], ['3', 'f', 700], [' caramelos']]], rotulos: { bolsitas: '7 bolsas: sube 3 × 7' } }, estado: {} },
       voz: 'Cada bolsa recibe lo mismo: se multiplica.',
     },
+    // En el mundo: el reloj del Patriot (Dhahran, 1991). Cada décima de segundo llevaba el mismo error diminuto, así que
+    // el error total es ese error por la cantidad de décimas: el producto que cambia por lo que cambia cada «bolsa».
+    // La cuenta la hace el código. Lo que sube el producto, en violeta.
+    mundo: {
+      hecho: 'Un error diminuto, repetido millones de veces, desvió un misil',
+      parrafos: [
+        'En la guerra del Golfo, en 1991, una batería de misiles Patriot defendía la ciudad de Dhahran, en Arabia Saudita. Su computadora contaba el tiempo en décimas de segundo, pero no podía guardar 0,1 exacto y anotaba cada décima con un error de unos 0,000000095 s.',
+        ['Cada décima contada es como una bolsa a la que le falta el mismo poquito, así que el error total es ese error por la cantidad de décimas. Tras 100 horas encendida, la batería llevaba ' + MUNDO_DECIMAS(100) + ' décimas contadas:',
+          { linea: ['0,000000095 s × ' + MUNDO_DECIMAS(100) + ' ≈ ', res(MUNDO_ERROR(100) + ' s')] }],
+        'En ese tiempo, un misil Scud recorre más de medio kilómetro, así que el 25 de febrero la batería lo buscó en el lugar equivocado y el Scud cayó sobre un cuartel: murieron 28 soldados.',
+      ],
+      pregunta: {
+        texto: 'Si la batería hubiera estado encendida 50 horas en lugar de 100, ¿cuánto error de tiempo habría acumulado?',
+        opciones: [
+          { id: 'c', texto: 'Unos ' + MUNDO_ERROR(50) + ' s, la mitad', correcta: true },
+          { id: 'igual', texto: 'Los mismos ' + MUNDO_ERROR(100) + ' s, porque el error de cada décima no cambia', error: 'AT-SUBE-SOLO',
+            siFuera: 'Es cierto que el error de cada décima no cambia. Pero el total es ese error por la cantidad de décimas, y en 50 horas se cuenta la mitad.' },
+          { id: 'una', texto: 'Unos 0,000000095 s, el error de una décima', error: 'AT-SUBE-MISMO',
+            siFuera: 'Ese es el error de una sola décima, bien leído. Pero los errores se juntan: en 50 horas hay ' + MUNDO_DECIMAS(50) + ' décimas, y cada una suma el suyo.' },
+          { id: 'doble', texto: 'Unos ' + MUNDO_ERROR(200) + ' s, el doble', error: 'AT-MULTIPLICA',
+            siFuera: 'Es cierto que el error depende de las horas. Pero 50 horas son menos que 100: hay menos décimas, así que el error baja a la mitad.' },
+        ],
+        porque: 'El error total es el error de cada décima por la cantidad de décimas. En 50 horas hay ' + MUNDO_DECIMAS(50) + ' décimas, la mitad, así que el error también es la mitad: unos ' + MUNDO_ERROR(50) + ' s.',
+      },
+      fuente: 'GAO, «Patriot Missile Defense: Software Problem Led to System Failure at Dhahran» (IMTEC-92-26, 1992); Skeel, SIAM News (1992).',
+    },
     // Así se resuelve: multiplicar por una cifra en base n (34₍₅₎ × 3 = 212₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide el factor que falta, cuánto sube, los dos aumentos, la base n con otras trampas o un
     // producto manchado.
@@ -2641,6 +2778,33 @@
       condicion: 'Siempre 0 ≤ r < d: el mayor resto es d − 1. Si r = 0, la división es exacta, sin resto por exceso.',
       voz: 'Sueltos y huecos llenan una bolsita.',
     },
+    // En el mundo: el cobro por minuto entero de los celulares, que OSIPTEL prohibió en 1996 (Resolución 019-96-CD).
+    // Redondear al minuto es dividir por exceso: el cliente pagaba el resto por exceso sin hablar. r en naranja, rₑ en
+    // violeta y el minuto (60 s, el divisor) en turquesa.
+    mundo: {
+      hecho: 'Cobrar por minutos enteros hacía pagar segundos no hablados',
+      parrafos: [
+        'En 1996, las empresas de celulares del Perú cobraban cada llamada por minutos enteros, así que una llamada de 2 minutos y 10 segundos se pagaba como si durara 3 minutos. Ese mismo año, OSIPTEL prohibió ese redondeo con su Resolución 019-96-CD, porque cobraba más por el mismo tiempo de conversación.',
+        ['Contar minutos enteros es dividir por exceso: la llamada llena 2 minutos, le sobran 10 segundos y se cobra un minuto más, que trae los segundos que faltan para llenarlo:',
+          { linea: ['130 s = ', bas('60'), ' × 2 + ', lleva('10'), ' = ', bas('60'), ' × 3 − ', res('50')] },
+          { linea: [lleva('10'), ' + ', res('50'), ' = ', bas('60')] },
+          'Esos 50 segundos son el resto por exceso, y el cliente los pagaba sin haberlos hablado.'],
+      ],
+      pregunta: {
+        texto: 'Con el cobro por minutos enteros, ¿cuántos segundos pagaba sin hablar alguien cuya llamada duró 4 minutos y 25 segundos?',
+        opciones: [
+          { id: 'c', texto: '35 segundos', correcta: true },
+          { id: 'defecto', texto: '25 segundos, los que pasan de 4 minutos', error: 'AT-EXCESO-IGUAL',
+            siFuera: 'Es cierto que la llamada pasa 25 segundos de los 4 minutos. Pero esos sí se hablaron: sin hablar se paga lo que falta para llenar el quinto minuto.' },
+          { id: 'minuto', texto: '60 segundos, un minuto entero de más', error: 'AT-EXCESO-DIVISOR',
+            siFuera: 'Es cierto que se cobra un minuto más. Pero en ese quinto minuto se hablaron 25 segundos; sin hablar quedan solo los que faltan para llenarlo.' },
+          { id: 'nada', texto: 'Ninguno, porque la llamada llena 4 minutos', error: 'AT-EXCESO-CAMBIA',
+            siFuera: 'Por defecto, la llamada sí llena 4 minutos. Pero el cobro era por exceso: se contaba un minuto más, el quinto, aunque no se llenara.' },
+        ],
+        porque: 'La llamada llena 4 minutos y le sobran 25 segundos, que son el resto por defecto. Los dos restos suman un minuto, así que el resto por exceso es 60 − 25 = 35 segundos.',
+      },
+      fuente: 'OSIPTEL, Resolución 019-96-CD/OSIPTEL (agosto de 1996) y su exposición de motivos, sobre el redondeo al minuto.',
+    },
     // Así se resuelve: el dividendo desde el cociente por defecto y el resto por exceso (23 × 15 + 14 = 359 es el caso de
     // la escena). «Ahora tú» pide el resto por exceso, el dividendo con otras trampas, restos relacionados y los repartos.
     resuelve: {
@@ -2976,6 +3140,32 @@
       ecuacion: ['A × B: ', res('cifras de A + cifras de B'), ' o una menos', SEP, 'A ÷ B: ', res('cifras de A − cifras de B'), ' o una más'],
       condicion: 'Con potencias: A² es A × A; se aplica la regla a cada producto o se miran los extremos.',
       voz: 'Sin hacer la cuenta: el menor y el mayor.',
+    },
+    // En el mundo: Excel guarda 15 cifras significativas (Microsoft, KB 269370). El producto de dos números de 8 cifras
+    // tiene 15 o 16, así que a veces pierde la última. Las cantidades de cifras, en violeta.
+    mundo: {
+      hecho: 'Una hoja de cálculo no guarda más de 15 cifras',
+      parrafos: [
+        'Excel, la hoja de cálculo de Microsoft, guarda cada número con 15 cifras significativas como máximo, y cambia por ceros las que siguen a la decimoquinta. Por eso un número de tarjeta de crédito de 16 cifras, escrito como número, pierde su última cifra, y Microsoft recomienda escribirlo como texto.',
+        ['Un producto también puede pasar de 15 cifras sin que nadie lo note. Si multiplicas dos números de 8 cifras, el menor caso y el mayor acotan las cifras del producto:',
+          { linea: ['10 000 000 × 10 000 000 = 10¹⁴   →   ', res('15 cifras')] },
+          { linea: ['99 999 999 × 99 999 999 = 9 999 999 800 000 001   →   ', res('16 cifras')] },
+          'Cuando el producto sale de 16 cifras, Excel muestra su última cifra cambiada por un 0, y la cuenta deja de ser exacta.'],
+      ],
+      pregunta: {
+        texto: 'En Excel multiplicas un número de 9 cifras por otro de 7 cifras. ¿Cuántas cifras puede tener el producto?',
+        opciones: [
+          { id: 'c', texto: '15 o 16 cifras', correcta: true },
+          { id: 'max', texto: 'Siempre 16 cifras', error: 'AT-COTA-MAX',
+            siFuera: 'Sumar las cifras de los dos factores está bien: da 16. Pero el menor caso, 100 000 000 × 1 000 000, tiene una cifra menos: 15.' },
+          { id: 'mult', texto: '63 cifras', error: 'AT-COTA-PRODUCTO',
+            siFuera: 'Es cierto que las cifras del producto dependen de las de los factores. Pero se suman, no se multiplican, como en 10⁸ × 10⁶ = 10¹⁴.' },
+          { id: 'mas', texto: '16 o 17 cifras', error: 'AT-LLEVA-UNO',
+            siFuera: 'Bien: el producto puede tener 16 cifras. Pero no llega a 17, porque el mayor caso es menor que 10⁹ × 10⁷ = 10¹⁶, que ya tiene 17.' },
+        ],
+        porque: 'El menor caso, 10⁸ × 10⁶ = 10¹⁴, tiene 15 cifras, y el mayor no llega a 10¹⁶, que tiene 17. Si el producto sale de 16 cifras, Excel cambia la última por un 0.',
+      },
+      fuente: 'Microsoft, «Last digits are changed to zeros when you type long numbers in cells of Excel» (KB 269370).',
     },
     // Así se resuelve: si un producto cabe siempre en la calculadora (la tabla de extremos). «Ahora tú» pide cifras de un
     // producto, de un cociente, de potencias y de un factor desde el producto.
