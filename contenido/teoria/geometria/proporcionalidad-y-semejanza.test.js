@@ -346,3 +346,18 @@ test('lector B: el pozo P tiene letra en Lee; la regla de áreas dice cuál es S
   const foto = idea('area-y-escala').lee.tarjetas[0].dibujo.datos, p = ptsDe(foto);
   assert.ok(dist(p.e, p.f) > 1.2 * dist(p.a, p.b));
 });
+
+// ---------- «En el mundo» (docs/teoria.md, 4k) ----------
+// Gerson, 29 nov: Ceva y Menelao sin En el mundo.
+test('«En el mundo»: las ideas 1 a 5 lo traen después de la regla, con fuente; la 6 no lo tiene', () => {
+  def.ideas.forEach((i, n) => {
+    if (n < 5) {
+      assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+      assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    } else {
+      assert.equal(i.id, 'ceva-menelao');
+      assert.equal(i.mundo, undefined, 'ceva-menelao: sin mundo');
+      assert.ok(!Teoria.momentosDe(i).includes('mundo'), 'ceva-menelao: sin el momento');
+    }
+  });
+});

@@ -436,7 +436,8 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
   // el total; ahora ese atajo da 45 m, que no es la respuesta.
   const PRED1 = 'En otro barrio, la avenida 1 tiene AB = 30 m y BC = 50 m. En la avenida 2, del primer jirón al tercero hay DF = 160 m. ¿Cuánto mide DE?';
   // ======================= En el mundo (Gerson, 28 nov; docs/teoria.md, 4k) =======================
-  // Un hecho real por idea, después de su regla, que esa regla explica, con una pregunta breve que se responde con ella.
+  // Un hecho real en las ideas 1 a 5 (la 6, Ceva y Menelao, va sin él por decisión de Gerson, 29 nov), después de su
+  // regla, que esa regla explica, con una pregunta breve que se responde con ella.
   // No repite la apertura (la foto de 10 por 15 ampliada a 20 por 25) ni los contextos de los ejemplos y juegos (calles,
   // terreno, canal, poste y sombra, rampa y puntal, fotos, mayólicas). Las cuentas las hace el código (regla 1); los
   // datos van con su fuente. Ninguno trae la respuesta de una Predice ni de una misión (60 m, 4 y 6 m, 4 m, 2 cm, la
@@ -685,65 +686,8 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     fuente: 'Tamaños A4 y A3: norma ISO 216. Zoom de 141 % de A4 a A3 y de 71 % de A3 a A4: manuales de fotocopiadoras Canon.',
   };
 
-  // Idea 6: el centro de una carretera dibujada en perspectiva. Revisión del Escribidor Escribano (29 nov, pase a todas las
-  // unidades): reemplaza el triángulo de cartulina con monedas, que en el piloto se juzgó un problema vestido de vida
-  // (docs/teoria.md, 4k, criterio 9). Hecho verificado en la web el 29 nov: en perspectiva, el centro de una cara se halla
-  // cruzando sus diagonales, y desde ahí se parte en mitades (Envato Tuts+, «Technical drawing for beginners: an
-  // introduction to perspective»; Clip Studio Paint, «Fundamentos de la perspectiva»). La cuenta es propia: en el triángulo
-  // VAB, AD, BC y VM son cevianas que pasan por P; Ceva da AM/MB · BD/DV · VC/CA = 1, y como CD ∥ AB, Thales da
-  // VC/CA = VD/DB, así que AM/MB = 1. El dibujo pone V corrido a un lado para que se vea que no importa. Sin «1, también»
-  // (la Predice de esta idea).
-  const svgPista = (() => {
-    const V = [146, 40], A = [28, 206], B = [296, 206], t = 0.5;
-    const en = (P, Q, k) => [P[0] + (Q[0] - P[0]) * k, P[1] + (Q[1] - P[1]) * k];
-    const C = en(A, V, t), D = en(B, V, t), M = en(A, B, 0.5);
-    const ln = (P, Q, o) => `<line x1="${r1(P[0])}" y1="${r1(P[1])}" x2="${r1(Q[0])}" y2="${r1(Q[1])}" ${o}/>`;
-    // P, el cruce de AD y BC: sale de resolver las dos rectas.
-    const cruce = (p1, p2, p3, p4) => { const d = (p1[0] - p2[0]) * (p3[1] - p4[1]) - (p1[1] - p2[1]) * (p3[0] - p4[0]);
-      const a = p1[0] * p2[1] - p1[1] * p2[0], b = p3[0] * p4[1] - p3[1] * p4[0];
-      return [(a * (p3[0] - p4[0]) - (p1[0] - p2[0]) * b) / d, (a * (p3[1] - p4[1]) - (p1[1] - p2[1]) * b) / d]; };
-    const P = cruce(A, D, B, C);
-    return `<svg viewBox="0 0 330 250" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="14">
-      ${ln([8, V[1]], [322, V[1]], 'stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"')}
-      <path d="M${r1(A[0])} ${r1(A[1])}L${r1(B[0])} ${r1(B[1])}L${r1(D[0])} ${r1(D[1])}L${r1(C[0])} ${r1(C[1])}Z" style="fill:var(--muted)" fill-opacity=".18"/>
-      ${ln(A, V, 'stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"')}${ln(B, V, 'stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"')}
-      ${ln(A, C, 'stroke="currentColor" stroke-width="2.5"')}${ln(B, D, 'stroke="currentColor" stroke-width="2.5"')}${ln(A, B, 'stroke="currentColor" stroke-width="2.5"')}${ln(C, D, 'stroke="currentColor" stroke-width="2.5"')}
-      ${ln(A, D, 'style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 4"')}${ln(B, C, 'style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 4"')}
-      ${ln(V, M, 'style="stroke:var(--c-o)" stroke-width="3"')}
-      ${[V, P, M].map(Q => `<circle cx="${r1(Q[0])}" cy="${r1(Q[1])}" r="4" fill="currentColor"/>`).join('')}
-      ${txt(V[0], V[1] - 10, 'V', 'text-anchor="middle" font-weight="800" fill="currentColor"')}
-      ${txt(A[0], A[1] + 20, 'A', 'text-anchor="middle" font-weight="800" fill="currentColor"')}${txt(B[0], B[1] + 20, 'B', 'text-anchor="middle" font-weight="800" fill="currentColor"')}
-      ${txt(C[0] - 10, C[1] + 4, 'C', 'text-anchor="end" font-weight="800" fill="currentColor"')}${txt(D[0] + 10, D[1] + 4, 'D', 'font-weight="800" fill="currentColor"')}
-      ${txt(P[0] + 10, P[1] + 4, 'P', 'font-weight="800" fill="currentColor"')}${txt(M[0], M[1] + 20, 'M', 'text-anchor="middle" font-weight="800" style="fill:var(--c-o)"')}
-      ${txt(316, V[1] - 8, 'horizonte', 'text-anchor="end" style="fill:var(--muted)"')}
-      ${txt(165, 244, 'Un tramo de carretera dibujado en perspectiva.', 'text-anchor="middle" style="fill:var(--muted)"')}
-    </svg>`;
-  })();
-  const MUNDO6 = {
-    hecho: 'El dibujante halla el centro de una carretera sin medir',
-    parrafos: [
-      'Cuando un dibujante pinta una carretera recta que se aleja de frente, sus dos bordes, que en la realidad son paralelos, se juntan en el dibujo en un punto del horizonte, el punto de fuga V. Para trazar la línea del centro no mide nada: cruza las diagonales de un tramo y une su cruce con V.',
-      ['En el dibujo, el tramo y V forman el triángulo VAB, con las esquinas de adelante en A y B y las del fondo en C y D. Las diagonales AD y BC se cruzan en P, y la recta de V que pasa por P es la tercera ceviana, que llega a AB en M:',
-        { linea: [{ frac: [dO('AM'), dI('MB')] }, ' · ', { frac: [dO('BD'), dI('DV')] }, ' · ', { frac: [dO('VC'), dI('CA')] }, ' = 1'] }],
-      ['El borde del fondo, CD, también sale paralelo al de adelante en el dibujo, así que Thales corta VA y VB en la misma razón:',
-        { linea: [{ frac: [dO('VC'), dI('CA')] }, ' = ', { frac: [dO('VD'), dI('DB')] }] }],
-    ],
-    figura: { svg: svgPista, alt: 'Un tramo de carretera en perspectiva: sus bordes AC y BD se juntan en el punto de fuga V. Las diagonales AD y BC se cruzan en P, y la recta de V por P llega al borde de adelante en M.' },
-    pregunta: {
-      texto: 'En el dibujo, ¿por qué la recta que sale de V y pasa por P llega justo a la mitad del borde AB?',
-      opciones: [
-        { id: 'c', texto: 'Con CD paralelo a AB, Ceva deja AM/MB = 1', correcta: true },
-        { id: 'centro', texto: 'Porque V queda encima del centro de la carretera', error: 'GE-CEV-fuga-centro',
-          siFuera: 'Es cierto que en muchos dibujos V queda al medio. Pero aquí V está corrido a un lado y la recta igual llega a la mitad, porque lo que la lleva ahí es que CD sea paralelo a AB.' },
-        { id: 'diagonales', texto: 'Porque las diagonales AD y BC miden lo mismo', error: 'GE-CEV-diagonales',
-          siFuera: 'Es cierto que en la carretera de verdad las diagonales miden lo mismo. Pero en el dibujo una sale más larga que la otra, y la recta igual llega a la mitad, porque Ceva solo usa las razones.' },
-        { id: 'mitad', texto: 'Porque P parte cada diagonal en dos mitades', error: 'GE-CEV-diag-mitad',
-          siFuera: 'Es cierto que en la carretera de verdad P parte cada diagonal en dos mitades. Pero en el dibujo no, porque el tramo del fondo sale más corto; la recta llega a la mitad de AB por Ceva.' },
-      ],
-      porque: 'Dando la vuelta, AM/MB · BD/DV · VC/CA = 1. Como CD es paralelo a AB, VC/CA = VD/DB, así que las dos últimas razones se cancelan y queda AM/MB = 1.',
-    },
-    fuente: 'Centro de una cara en perspectiva por el cruce de sus diagonales: Envato Tuts+, «An introduction to perspective»; Clip Studio Paint.',
-  };
+  // Mesa de Gerson (29 nov): Ceva y Menelao sin En el mundo. Se quitó MUNDO6 (el centro de una carretera dibujada en
+  // perspectiva), su figura y sus fuentes (Envato Tuts+, Clip Studio Paint), que solo servían a ese hecho.
 
   const ideaThales = {
     id: 'thales',
@@ -2666,7 +2610,6 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       voz: 'Escribe las tres razones dando la vuelta, sin saltarte un tramo.',
       dibujo: figO(figReglaCM()),
     },
-    mundo: MUNDO6,
     resuelve: { pieza: GO, generar: resuelveCM },
     ahoraTu: {
       pieza: GO,
