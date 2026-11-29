@@ -335,6 +335,233 @@
       respuesta: [neg('B'), ', unos ', ps('143°')] },
   ];
 
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí, de la apertura (las ruedas en los videos) y de los ejemplos: las 200 millas del mar
+  // peruano (1), el primer púlsar (2), las palas de un aerogenerador (3), la clotoide de las carreteras (4), el freno de
+  // una amoladora (5) y el círculo de Kamm de las llantas (6). Las cuentas las hace el código; los datos medidos van con
+  // su fuente. Ninguno trae la respuesta de una Predice (2π rad, 0,5 s, dos vueltas, «hacia el centro», 18 rad, «solo la
+  // centrípeta»): lo vigila la regla mundo-predice.
+  const MUNDO = (() => {
+    const RT = 6371; // km, radio medio de la Tierra
+    // 1. La milla náutica: el arco de un minuto de latitud (Mónaco, 1929: 1852 m). Las 200 millas (D. S. 781, 1947).
+    const minuto = PI / 10800, sMilla = minuto * RT, grado = PI / 180, sGrado = grado * RT;
+    const r1 = n => (Math.round(n * 10) / 10).toFixed(1);
+    // La Tierra de perfil: un ángulo de un minuto, agrandado para que se vea, con su arco en violeta.
+    const tierra = (() => {
+      const cx = 160, cy = 150, R = 118, a1 = rad(-118), a2 = rad(-62);
+      const p = a => [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+      const [x1, y1] = p(a1), [x2, y2] = p(a2), [xm, ym] = p(rad(-90));
+      const q = 30, [qx1, qy1] = [cx + q * Math.cos(a1), cy + q * Math.sin(a1)], [qx2, qy2] = [cx + q * Math.cos(a2), cy + q * Math.sin(a2)];
+      return `<svg viewBox="0 0 320 290" width="320" height="290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--muted);fill-opacity:0.18" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${r1(x1)}" y2="${r1(y1)}" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M${r1(x1)} ${r1(y1)}A${R} ${R} 0 0 1 ${r1(x2)} ${r1(y2)}" fill="none" style="stroke:var(--c-f)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M${r1(qx1)} ${r1(qy1)}A${q} ${q} 0 0 1 ${r1(qx2)} ${r1(qy2)}" fill="none" style="stroke:var(--c-f)" stroke-width="3"/>
+        <text x="${cx}" y="${cy - q - 8}" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--c-f)">θ</text>
+        <text x="${r1(xm)}" y="${r1(ym - 14)}" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--c-f)">s = 1 milla</text>
+        <text x="${cx + 54}" y="${cy - 34}" font-size="18" font-weight="800" fill="currentColor">R</text>
+        <circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>
+        <text x="${cx}" y="${cy + 26}" text-anchor="middle" font-size="16" style="fill:var(--muted)">centro de la Tierra</text>
+        <text x="${cx}" y="282" text-anchor="middle" font-size="16" style="fill:var(--muted)">ángulo agrandado: es 1 minuto</text>
+      </svg>`;
+    })();
+
+    // 2. El primer púlsar (Bell y Hewish, 1967): un pulso cada 1,337 s. El del Cangrejo: unos 33 ms.
+    const Tbell = 1.3373, fBell = 1 / Tbell, Tcang = 0.033, fCang = 1 / Tcang, wCang = 2 * PI / Tcang;
+
+    // 3. Turbina de referencia de 5 MW del NREL: palas de 63 m, 12,1 rpm.
+    const wTur = 12.1 * 2 * PI / 60, rTur = 63, vTur = wTur * rTur, rMed = 21, vMed = wTur * rMed;
+
+    // 4. La clotoide: un bus a 15 m/s; la curva final de 90 m y un punto de la transición con 180 m.
+    const vBus = 15, rCurva = 90, acCurva = vBus * vBus / rCurva, acMedio = vBus * vBus / (2 * rCurva);
+    // Planta del camino: recta, clotoide (la curvatura crece pareja con el largo) y arco. Las flechas carmín son a_c,
+    // de largo proporcional a la curvatura, hacia el centro de la curva en cada punto.
+    const clotoide = (() => {
+      const Rpx = 70, L = 110, recta = 100, paso = 1;
+      let x = 20, y = 150, h = 0; const pts = [[x, y]], marcas = [];
+      const avanza = (k, n, marca) => { for (let i = 0; i < n; i++) { const kk = typeof k === 'function' ? k(i) : k; h += kk * paso; x += Math.cos(h) * paso; y -= Math.sin(h) * paso; pts.push([x, y]); if (marca && marca.includes(i)) marcas.push([x, y, h, kk]); } };
+      avanza(0, recta, [50]);
+      avanza(i => (i + 1) / L / Rpx, L, [55]);
+      avanza(1 / Rpx, Math.round(Rpx * PI * 0.3), [32]);
+      const fle = ([px, py, hh, k]) => {
+        const largo = 40 * k * Rpx, nx = -Math.sin(hh), ny = -Math.cos(hh); // a la izquierda del avance: hacia el centro de la curva
+        const ex = px + nx * largo, ey = py + ny * largo, a = Math.atan2(ny, nx), pu = 10, s = 0.5;
+        return `<line x1="${r1(px)}" y1="${r1(py)}" x2="${r1(ex - nx * 4)}" y2="${r1(ey - ny * 4)}" style="stroke:var(--c-h)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M${r1(ex)} ${r1(ey)}L${r1(ex - pu * Math.cos(a - s))} ${r1(ey - pu * Math.sin(a - s))}M${r1(ex)} ${r1(ey)}L${r1(ex - pu * Math.cos(a + s))} ${r1(ey - pu * Math.sin(a + s))}" fill="none" style="stroke:var(--c-h)" stroke-width="3.5" stroke-linecap="round"/>`;
+      };
+      const tramo = (i0, i1) => pts.slice(i0, i1 + 1).map(([px, py], i) => `${i ? 'L' : 'M'}${r1(px)} ${r1(py)}`).join('');
+      const fin = pts.length - 1, [, mT, mC] = marcas;
+      const ancho = Math.ceil(Math.max(...pts.map(q => q[0])) + 70);
+      return `<svg viewBox="0 0 ${ancho} 188" width="${ancho}" height="188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="${tramo(0, recta)}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="${tramo(recta, recta + L)}" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="10 6"/>
+        <path d="${tramo(recta + L, fin)}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        ${fle(mT)}${fle(mC)}
+        <text x="70" y="178" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">recta</text>
+        <text x="${r1(mT[0])}" y="178" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">clotoide</text>
+        <text x="${r1(mC[0] + 14)}" y="${r1(mC[1] + 6)}" font-size="16" font-weight="800" fill="currentColor">curva</text>
+        <text x="${r1(mC[0] - 66)}" y="${r1(mC[1] - 26)}" font-size="18" font-weight="800" style="fill:var(--c-h)">a<tspan font-size="13" dy="4">c</tspan></text>
+      </svg>`;
+    })();
+
+    // 5. Amoladora con freno eléctrico: 8500 rpm y 2 s o menos (Makita). Frenado parejo, como un MCUV.
+    const w0Am = 8500 * 2 * PI / 60, w0r = Math.round(w0Am), tAm = 2, alAm = -w0r / tAm;
+    const thAm = w0r * tAm + 0.5 * alAm * tAm * tAm, vueltasAm = w0Am * tAm / 2 / (2 * PI), vueltas4 = 2 * vueltasAm;
+
+    // 6. El círculo de Kamm: doblar con 5 m/s² y frenar con 5 m/s²; la pregunta, 6 y 8.
+    const aEj = Math.hypot(5, 5);
+
+    return {
+      arco: {
+        hecho: 'Cada milla del mar mide un minuto de arco',
+        parrafos: [
+          'En 1947, el Perú declaró como suyo el mar que llega hasta 200 millas de su costa, y esas son millas náuticas, las que usan los barcos y los aviones. Cada milla náutica mide 1852 m, así que las 200 millas del mar peruano son unos 370 km.',
+          ['La milla náutica nació del tamaño de la Tierra: es el arco de meridiano, s, que corresponde a un ángulo θ de un minuto de latitud, la sexagésima parte de un grado. Si se pasa ese ángulo a radianes y se multiplica por el radio de la Tierra, R, de unos 6371 km, sale la milla:',
+            { linea: [Ms, ' = ', Mth, ' · R = ', ps(`${f(minuto, 6)} rad`), ` · ${RT} km ≈ `, ps(`${f(sMilla, 2)} km`)] }],
+          'Por eso un piloto o un pescador que lee en su carta cuántos minutos cambió su latitud sabe, sin otra cuenta, cuántas millas avanzó hacia el norte o hacia el sur.',
+        ],
+        figura: { svg: tierra, alt: 'La Tierra de perfil, con su centro. Dos radios R salen del centro y forman un ángulo θ, agrandado en el dibujo; entre ellos, sobre la superficie, el arco s, que mide una milla náutica cuando θ es un minuto.' },
+        pregunta: {
+          texto: 'Un barco pesquero navega hacia el sur siguiendo un meridiano, y su latitud cambia 1°, que son 60 minutos. ¿Cuántos kilómetros recorrió?',
+          opciones: [
+            { id: 'c', texto: `Unos ${f(sGrado, 0)} km`, correcta: true },
+            { id: 'grados', texto: `Unos ${RT} km`, error: 'AN-GRADOS',
+              siFuera: `Multiplicar el ángulo por el radio está bien, pero el ángulo va en radianes. Un grado es solo una parte chica de radián, unos ${f(grado, 4)} rad, y con 1 en su lugar sale 57 veces más.` },
+            { id: 'minuto', texto: `Unos ${f(sMilla, 2)} km`, error: 'AN-MINUTO',
+              siFuera: 'Ese es el arco de un solo minuto, una milla. Un grado tiene 60 minutos, así que el barco recorrió 60 millas, un arco sesenta veces más largo.' },
+            { id: 'millas', texto: 'Unos 60 km', error: 'U-MILLA',
+              siFuera: `Es cierto que un grado son 60 minutos y que cada minuto es una milla. Pero son 60 millas náuticas, no 60 km, y cada milla mide unos ${f(sMilla, 2)} km.` },
+          ],
+          porque: `Un grado es π/180 rad, unos ${f(grado, 4)} rad. Por el radio de la Tierra da un arco de unos ${f(sGrado, 0)} km, que son las 60 millas de un grado.`,
+        },
+        fuente: 'Milla náutica de 1852 m: Conferencia Hidrográfica Internacional (Mónaco, 1929); 200 millas: Decreto Supremo 781 (1947).',
+      },
+
+      periodo: {
+        hecho: 'Una estrella que gira como el foco de un faro',
+        parrafos: [
+          `En noviembre de 1967, Jocelyn Bell, estudiante de la Universidad de Cambridge, encontró en los registros de un radiotelescopio unos pulsos que llegaban del espacio cada ${f(Tbell, 2)} s, sin adelantarse ni atrasarse. Eran tan parejos que su equipo llegó a considerar que podían ser señales de otra civilización.`,
+          ['Eran una estrella de neutrones, del tamaño de una ciudad, que gira y lanza un haz de ondas de radio como el foco de un faro. En cada vuelta, el haz barre la Tierra una vez y llega un pulso, así que el tiempo entre dos pulsos es el período T del giro, y su frecuencia f es:',
+            { linea: ['f = ', { frac: ['1', MT] }, ' = ', { frac: ['1', pt(`${f(Tbell, 2)} s`)] }, ` ≈ ${f(fBell, 2)} Hz`] }],
+          'Por eso los astrónomos pueden medir con un reloj cuánto gira una estrella que nadie alcanza a ver girar.',
+        ],
+        pregunta: {
+          texto: `El púlsar del Cangrejo, que quedó de una estrella que estalló en el año 1054, manda un pulso cada ${f(Tcang, 3)} s. ¿Cuántas vueltas da en cada segundo?`,
+          opciones: [
+            { id: 'c', texto: `Unas ${f(fCang, 0)} vueltas`, correcta: true },
+            { id: 'tf', texto: `${f(Tcang, 3)} vueltas`, error: 'MC-T-F',
+              siFuera: `El ${f(Tcang, 3)} s es lo que tarda una vuelta, el período. Lo que se pide es cuántas vueltas caben en un segundo, la frecuencia, y en un segundo caben muchas vueltas así de cortas.` },
+            { id: 'w', texto: `Unas ${f(wCang, 0)} vueltas`, error: 'MC-2PI-DE-MAS',
+              siFuera: `Dividir 2π entre el período da la velocidad angular, unos ${f(wCang, 0)} rad/s, que cuenta radianes y no vueltas. Como cada vuelta tiene 2π rad, las vueltas son muchas menos.` },
+            { id: 'lee', texto: '33 vueltas', error: 'MC-LEE',
+              siFuera: `El 33 sale de leer los milisegundos del período, ${f(Tcang, 3)} s, como si fueran vueltas. Para contar las vueltas de un segundo hay que dividir un segundo entre lo que tarda cada una.` },
+          ],
+          porque: `Si cada vuelta tarda ${f(Tcang, 3)} s, en un segundo caben 1 entre ${f(Tcang, 3)} vueltas, unas ${f(fCang, 0)}. Es la frecuencia, el inverso del período: su faro barre la Tierra ${f(fCang, 0)} veces por segundo.`,
+        },
+        fuente: 'Descubrimiento del primer púlsar: Hewish, Bell y otros (Nature, 1968); período del Cangrejo, unos 33 ms (Arecibo, 1968).',
+      },
+
+      tangencial: {
+        hecho: 'La punta del aerogenerador corre a casi 290 km/h',
+        parrafos: [
+          `En Marcona, Ica, giran los aerogeneradores del parque Wayra, el más grande del Perú. Un aerogenerador grande, como el de referencia con que los ingenieros los estudian, tiene palas de ${rTur} m y gira despacio, a 12,1 vueltas por minuto, más o menos una vuelta cada ${f(60 / 12.1, 0)} s.`,
+          ['Todos los puntos de la pala giran con la misma velocidad angular, pero la punta, que está más lejos del eje, recorre el círculo más grande en el mismo tiempo:',
+            { linea: [Mv, ' = ', Mw, ' · r = ', pv(`${f(wTur, 2)} rad/s`), ` · ${rTur} m ≈ `, pv(`${f(vTur, 0)} m/s`)] }],
+          'A esa rapidez, las gotas de lluvia golpean el borde de la punta y lo gastan antes que el resto de la pala. Los ingenieros proponen girar más lento durante los aguaceros fuertes, y con eso el borde dura varias veces más.',
+        ],
+        pregunta: {
+          texto: `En esa misma pala, ¿a qué rapidez golpea la lluvia un punto que está a ${rMed} m del eje, a un tercio del largo?`,
+          opciones: [
+            { id: 'c', texto: `Unos ${f(vMed, 0)} m/s`, correcta: true },
+            { id: 'igual', texto: `Unos ${f(vTur, 0)} m/s, como la punta`, error: 'MC-V-IGUAL',
+              siFuera: 'Es cierto que ese punto gira con la misma velocidad angular que la punta, porque es la misma pala. Pero en cada vuelta recorre un círculo tres veces más chico, así que va más lento.' },
+            { id: 'cuad', texto: `Unos ${f(vTur / 9, 0)} m/s`, error: 'PR-CUADRADO',
+              siFuera: 'Ir más lento cerca del eje está bien pensado, pero la rapidez es proporcional a la distancia, sin cuadrado: a un tercio del largo va a un tercio de la rapidez, no a un noveno.' },
+            { id: 'inv', texto: `Unos ${3 * Math.round(vTur)} m/s`, error: 'PR-INV',
+              siFuera: 'Multiplicar por 3 sería cierto si el punto estuviera tres veces más lejos del eje. Está tres veces más cerca, y cerca del eje el círculo es más chico y el punto va más lento.' },
+          ],
+          porque: `Toda la pala gira con ${f(wTur, 2)} rad/s, y la rapidez de cada punto es esa velocidad angular por su distancia al eje: ${f(wTur, 2)} · ${rMed} da unos ${f(vMed, 0)} m/s, un tercio de la punta.`,
+        },
+        fuente: 'Turbina de referencia de 5 MW del NREL (Jonkman y otros, 2009); erosión y rapidez de la punta: Bech y otros (Wind Energy Science, 2018).',
+      },
+
+      centripeta: {
+        hecho: 'Las curvas de la carretera se cierran de a poco',
+        parrafos: [
+          'En las carreteras del Perú, una recta casi nunca pasa de golpe a una curva circular. El Manual de Carreteras del MTC, el DG-2018, pone entre las dos una curva de transición, la clotoide, cuyo radio empieza enorme y se va achicando hasta llegar al de la curva.',
+          ['En la recta, un bus que va parejo no tiene aceleración centrípeta, y en la curva sí, porque su velocidad cambia de dirección. Para un bus que va a 15 m/s por una curva de 90 m de radio:',
+            { linea: [Mac, ' = ', { frac: [{ sup: [Mv, '2'] }, 'r'] }, ' = ', { frac: [{ sup: [pv(String(vBus)), '2'] }, String(rCurva)] }, ' = ', pa(`${f(acCurva, 1)} m/s²`)] }],
+          `Sin la clotoide, esa aceleración saltaría de cero a ${f(acCurva, 1)} m/s² en un instante, y el chofer tendría que girar el timón de golpe. Con ella, el radio baja de a poco y la aceleración crece también de a poco.`,
+        ],
+        figura: { svg: clotoide, alt: 'Una carretera vista desde arriba: una recta sin flecha de aceleración, después la clotoide, punteada, con una flecha corta de aceleración centrípeta, y al final la curva, con una flecha más larga que apunta al centro de la curva.' },
+        pregunta: {
+          texto: `En la clotoide hay un punto donde el radio todavía mide ${2 * rCurva} m, el doble del final. ¿Qué aceleración centrípeta tiene allí el mismo bus, a ${vBus} m/s?`,
+          opciones: [
+            { id: 'c', texto: `${f(acMedio, 2)} m/s², la mitad`, correcta: true },
+            { id: 'cuad', texto: `${f(acCurva / 4, 3)} m/s², la cuarta parte`, error: 'PR-CUADRADO',
+              siFuera: 'Elevar al cuadrado le toca a la rapidez, no al radio. El radio está en el denominador sin cuadrado, así que el doble de radio deja la mitad de la aceleración.' },
+            { id: 'igual', texto: `${f(acCurva, 1)} m/s², la misma`, error: 'MC-SOLO-V',
+              siFuera: 'Es cierto que el bus va con la misma rapidez. Pero la aceleración centrípeta depende también del radio: en una curva más abierta, la dirección de la velocidad cambia más despacio.' },
+            { id: 'inv', texto: `${f(acCurva * 2, 0)} m/s², el doble`, error: 'PR-INV',
+              siFuera: 'Un radio más grande parece pedir más aceleración, pero es al revés: con más radio la curva es más abierta, la dirección cambia más despacio y la aceleración baja.' },
+          ],
+          porque: `Con la misma rapidez, la aceleración centrípeta es inversa al radio: 15² entre ${2 * rCurva} da ${f(acMedio, 2)} m/s². Por eso, en la clotoide, la aceleración crece a medida que el radio se achica.`,
+        },
+        fuente: 'Curvas de transición (clotoide) del Manual de Carreteras: Diseño Geométrico DG-2018 del MTC (R. D. 03-2018-MTC/14).',
+      },
+
+      mcuv: {
+        hecho: 'La amoladora sigue girando después de soltar el gatillo',
+        parrafos: [
+          'Una amoladora, la herramienta que corta fierro en los talleres y en las obras, hace girar su disco hasta 8500 vueltas por minuto. Algunas traen un freno eléctrico que, según su fabricante, detiene el disco en 2 s o menos después de soltar el gatillo.',
+          [`Si el freno lo detiene parejo, como en un MCUV, el disco pierde lo mismo de velocidad angular en cada segundo, y con 8500 rpm, que son unos ${w0r} rad/s, sale:`,
+            { linea: [Mal, ' = ', { frac: [['0 − ', pv(String(w0r))], pt(String(tAm))] }, ' = ', pa(`${f(alAm, 0)} rad/s²`)] },
+            { linea: [Mth, ' = ', pv(String(w0r)), ' · ', pt(String(tAm)), ' + ½ · (', pa(f(alAm, 0)), ') · ', { sup: [pt(String(tAm)), '2'] }, ' = ', ps(`${f(thAm, 0)} rad`), ' ≈ ', ps(`${f(vueltasAm, 0)} vueltas`)] }],
+          'Aun con freno, el disco da más de cien vueltas después de soltarlo. Por eso los manuales piden no dejar la amoladora hasta que el disco pare: si toca el suelo girando, puede arrancarse de las manos.',
+        ],
+        pregunta: {
+          texto: `Si el freno tardara 4 s en vez de 2 s, siempre parejo y desde las mismas 8500 rpm, ¿cuántas vueltas daría el disco hasta pararse?`,
+          opciones: [
+            { id: 'c', texto: `Unas ${f(vueltas4, 0)} vueltas, el doble`, correcta: true },
+            { id: 'igual', texto: `Unas ${f(vueltasAm, 0)} vueltas, las mismas`, error: 'MC-MISMA-W0',
+              siFuera: 'Es cierto que parte de la misma velocidad angular. Pero las vueltas dependen también de cuánto dura el frenado: si dura el doble, gira el doble de tiempo con la misma velocidad media.' },
+            { id: 'cuatro', texto: `Unas ${f(2 * vueltas4, 0)} vueltas, cuatro veces más`, error: 'MC-T2-FRENO',
+              siFuera: 'El giro crece con t² cuando algo arranca del reposo con la misma α. Aquí α cambia: con el doble de tiempo, el freno quita velocidad la mitad de rápido, y las vueltas solo se duplican.' },
+            { id: 'mitad', texto: `Unas ${f(vueltasAm / 2, 0)} vueltas, la mitad`, error: 'PR-INV',
+              siFuera: 'Un freno más lento parece dar menos vueltas, pero es al revés: el disco sigue girando más tiempo antes de pararse, así que da más vueltas, no menos.' },
+          ],
+          porque: `Frenando parejo, la velocidad angular media es la mitad de la inicial, unos ${f(w0r / 2, 0)} rad/s, en los dos casos. Con el doble de tiempo, el disco gira el doble: unos ${2 * w0r} rad, ${f(vueltas4, 0)} vueltas.`,
+        },
+        fuente: 'Freno de 2 s o menos y 8500 rpm: amoladora Makita XAG16; no dejarla hasta que el disco pare: advertencias de seguridad de Bosch.',
+      },
+
+      total: {
+        hecho: 'Se frena antes de la curva, no en medio',
+        parrafos: [
+          'Las llantas de un auto no pueden darle cualquier aceleración: en cada piso hay un tope, y ese tope vale para la aceleración total, sea para frenar, para doblar o para las dos cosas a la vez. Los ingenieros dibujan ese tope como un círculo, que se llama círculo de Kamm.',
+          ['En plena curva, el auto ya gasta parte del tope en la aceleración centrípeta, y si además frena, le suma una tangencial que forma ángulo recto con ella. Un auto que dobla con 5 m/s² y frena con otros 5 m/s² les pide a sus llantas:',
+            { linea: [Ma, ' = ', { raiz: [{ sup: [MaT, '2'] }, ' + ', { sup: [Mac, '2'] }] }, ' = ', { raiz: [{ sup: [pa('5'), '2'] }, ' + ', { sup: [pa('5'), '2'] }] }, ' ≈ ', pa(`${f(aEj, 1)} m/s²`)] }],
+          'Es más que cada una por separado, y por eso un frenazo que en la recta no hace patinar puede sacar al auto de la curva. Por eso lo seguro es frenar en la recta, antes de entrar en la curva.',
+        ],
+        pregunta: {
+          texto: 'Un auto dobla una curva con una aceleración centrípeta de 6 m/s², y el chofer frena con 8 m/s². ¿Qué aceleración total les pide a sus llantas?',
+          opciones: [
+            { id: 'c', texto: '10 m/s²', correcta: true },
+            { id: 'suma', texto: '14 m/s²', error: 'MC-SUMA',
+              siFuera: 'Es cierto que las dos aceleraciones cuentan, pero forman ángulo recto: una va a lo largo del camino y la otra apunta al centro de la curva. Por eso no se suman como números, sino con Pitágoras.' },
+            { id: 'solo', texto: '8 m/s², la del freno', error: 'MC-SOLO-AT',
+              siFuera: 'El freno da la aceleración más grande, pero la curva sigue pidiendo la suya, que forma ángulo recto con la del freno. La total es la diagonal, y sale mayor que las dos.' },
+            { id: 'resta', texto: '2 m/s²', error: 'MC-RESTA',
+              siFuera: 'Restar serviría si las dos aceleraciones apuntaran en sentidos opuestos sobre una misma línea. Aquí forman ángulo recto, y la total, con Pitágoras, es mayor que cada una.' },
+          ],
+          porque: 'La tangencial del freno y la centrípeta de la curva forman ángulo recto, así que la total es la diagonal: la raíz de 8² + 6² da 10 m/s², más que cada una sola.',
+        },
+        fuente: 'Círculo de Kamm, o de fricción, de las llantas: W. F. Milliken y D. L. Milliken, Race Car Vehicle Dynamics (SAE, 1995).',
+      },
+    };
+  })();
+
   // Casos de «Ahora tú» y «Así se resuelve» de B1. Ninguno es el de Predice (la vuelta entera de la rueda).
   const OBJ_B1 = [
     { quien: 'tu cabina', donde: 'La rueda de la fortuna', r: [6, 8, 12], fig: (giro, o) => figRueda(Object.assign({ giro }, o)) },
@@ -415,6 +642,7 @@
       ecuacion: [Ms, ' = ', { llave: [Mth, ' · r'], nota: 'θ en radianes', color: 'c-f' }],
       condicion: 'θ está en radianes: con grados, θ · r sale unas 57 veces más grande. Si una rueda rueda sin resbalar, avanza lo que mide el arco de su borde; si patina, avanza menos.',
     },
+    mundo: MUNDO.arco,
     // Así se resuelve: dos preguntas que «Ahora tú» no hace (el radio con el arco, y de radianes a grados).
     resuelve: {
       pieza: 'fis-giro',
@@ -790,6 +1018,7 @@
       ecuacion: ['f = ', { frac: ['1', MT] }, ';   ', Mw, ' = ', { llave: [{ frac: ['2π', MT] }], nota: 'una vuelta en un período', color: 'c-o' }],
       condicion: 'el giro es parejo, con el tiempo en segundos: 1 Hz es una vuelta por segundo y 1 rpm, una vuelta por minuto. Si el giro se acelera, cada vuelta tarda distinto y no hay un solo período.',
     },
+    mundo: MUNDO.periodo,
     // Así se resuelve: de la frecuencia al período (en Hz, no en rpm) y de ω a rpm; «Ahora tú» va de rpm o de T.
     resuelve: {
       pieza: 'fis-giro',
@@ -1167,6 +1396,7 @@
       ecuacion: [Mv, ' = ', Mw, ' · r;   ', { llave: [sub(Mw, '1'), ' · ', sub('r', '1'), ' = ', sub(Mw, '2'), ' · ', sub('r', '2')], nota: 'faja, cadena o contacto', color: 'c-o' }],
       condicion: 'la faja, la cadena o el contacto no resbalan: así los bordes van a la misma v. Las ruedas en un mismo eje, en cambio, comparten la ω. Si la faja patina, el borde de la segunda va más lento.',
     },
+    mundo: MUNDO.tangencial,
     // Así se resuelve: con el período (el carrusel) y con dos ruedas en contacto en rpm; «Ahora tú» va con ω, con dos
     // puntos de un disco, con fajas en rad/s y con tres ruedas.
     resuelve: {
@@ -1539,6 +1769,7 @@
       ecuacion: [{ llave: [Mac], nota: 'hacia el centro', color: 'c-h' }, ' = ', { frac: [cuad(Mv), 'r'] }, ' = ', cuad(Mw), ' · r'],
       condicion: 'la rapidez es constante y v⃗ va tangente al círculo; si la rapidez cambia, hay además otra aceleración. Con ω, la velocidad angular, se usa v = ω · r y sale ω² · r, en m/s².',
     },
+    mundo: MUNDO.centripeta,
     // Así se resuelve: la rapidez con a_c y r, y a_c con el período; «Ahora tú» va con v, con ω, con km/h y con razones.
     resuelve: {
       pieza: 'fis-giro',
@@ -1902,6 +2133,7 @@
       ecuacion: [Mal, ' = ', { frac: [['Δ', Mw], ['Δ', Mt]] }, ';   ', Mw, ' = ', Mw0, ' + ', Mal, ' · ', Mt, ';   ', Mth, ' = ', Mw0, ' · ', Mt, ' + ', { llave: ['½ · ', Mal, ' · ', Mt2], nota: 'lo que suma α', color: 'c-h' }],
       condicion: 'α es constante y θ va en radianes; si α cambia, estas ecuaciones no sirven. Sin el tiempo vale ω² = ω₀² + 2α · θ. Si frena, α es negativa.',
     },
+    mundo: MUNDO.mcuv,
     // Así se resuelve: α sin el tiempo (con ω²) y el ángulo con la ω media; «Ahora tú» pide α con el tiempo, ω, θ con t²
     // y el frenado con vueltas.
     resuelve: {
@@ -2271,6 +2503,7 @@
       // La figura de la regla muestra las dos partes y la total (lector en frío B: la de Mira era el caso sin a_T).
       dibujo: giroF(carruselB6(2, { total: true, alt: 'El carrusel que arranca, a los 2 s: la aceleración tangencial a lo largo del giro, la centrípeta hacia el centro y la total en diagonal.' })),
     },
+    mundo: MUNDO.total,
     // Así se resuelve: el ángulo entre a⃗ y v⃗ y la a_T que falta; «Ahora tú» pide a_T, la total, el arranque y el instante.
     resuelve: {
       pieza: 'fis-giro',
