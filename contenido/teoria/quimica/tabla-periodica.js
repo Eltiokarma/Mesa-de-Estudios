@@ -395,10 +395,15 @@
   // de Juliaca, media de 73,5 µg/L de arsénico; límite de la OMS, 10 µg/L); Finnegan y Chen (2012), Frontiers in
   // Physiology 3:182 (el arseniato entra por los transportadores de fosfato y lo reemplaza al formar ATP); estroncio en el
   // hueso: ATSDR, «Toxicological Profile for Strontium». No usa números del juego ni de Predice.
+  // Revisión del Escribidor Escribano (28 nov): no se pudo abrir el artículo de la UNAJ con los 73,5 µg/L de 20 pozos
+  // (core.ac.uk y el repositorio no respondían desde la sesión). Lo que sí se encontró: la OPS/CEPIS halló arsénico alto en
+  // los pozos tubulares de Juliaca, y una tesis de la UPeU (2019) midió hasta 0,05 mg/L (50 µg/L, cinco veces el límite).
+  // Por eso el párrafo dice «varias veces ese límite» sin la media ni el número de pozos. Si Gerson confirma el artículo,
+  // la cifra puede volver con su cita.
   const MUNDO_LEY = {
     hecho: 'El arsénico del agua se cuela donde va el fósforo',
     parrafos: [
-      'En muchos pozos de Juliaca, el agua trae arsénico disuelto, aunque se vea limpia. Un estudio de 20 pozos de la ciudad midió en promedio 73,5 µg/L, más de siete veces el límite de 10 µg/L que fija la Organización Mundial de la Salud.',
+      'En varios pozos de Juliaca, el agua trae arsénico disuelto, aunque se vea limpia. Los análisis de esos pozos han medido más arsénico que el límite de 10 µg/L que fija la Organización Mundial de la Salud, y en algunos, varias veces ese límite.',
       ['Tus células guardan la energía de los alimentos con ayuda del fosfato, que lleva fósforo. El arsénico está en la columna del fósforo, justo debajo de él:',
         { linea: [Z, ' (P) = ', Pz(15), SEP, Z, ' (As) = ', Pz(33), SEP, Gr('grupo 15'), ': los dos'] },
         'En el agua forma arseniato, tan parecido al fosfato que las células lo usan en su lugar; pero el arseniato no guarda la energía, y beber esa agua por años enferma.'],
@@ -415,7 +420,7 @@
       ],
       porque: 'El estroncio está en la columna del calcio, el grupo 2, y los elementos de una misma columna se portan parecido. Por eso el cuerpo lo lleva a los huesos como si fuera calcio.',
     },
-    fuente: 'Arsénico en 20 pozos de Juliaca: Mamani (2019), UNAJ; límite: OMS; arseniato y fosfato: Finnegan y Chen (2012); estroncio: ATSDR.',
+    fuente: 'Arsénico en pozos de Juliaca: OPS/CEPIS y tesis de la UPeU (2019); límite: OMS; arseniato: Finnegan y Chen (2012); estroncio: ATSDR.',
   };
   const TIRA8 = { vista: 'tira', desde: 3, hasta: 20, porFila: 8, cabeza: true };
   const ley = {
@@ -836,10 +841,14 @@
     <text x="160" y="242" text-anchor="middle" font-size="15" style="fill:var(--c-h)">los dos en el grupo IA</text>
   </svg>`;
   })();
+  // Revisión del Escribidor Escribano (28 nov): «el sodio sale de la sal común» pasó a «el mismo de la sal común» (el sodio
+  // de las baterías se obtiene sobre todo de carbonato de sodio, no necesariamente de la sal), y la opción «Está en el
+  // grupo IVA» no respondía a «¿por qué podría hacer el mismo trabajo?»: ahora es el error de creer que un nivel más da
+  // más electrones de valencia, con el mismo código.
   const MUNDO_UBICACION = {
     hecho: 'El sodio de la sal reemplaza al litio en baterías',
     parrafos: [
-      'La batería de tu celular es de litio: cuando la usas, sus átomos de litio sueltan electrones que recorren el circuito, y cuando la cargas los recuperan. En 2025, la empresa china CATL presentó baterías de sodio para autos eléctricos, porque el sodio sale de la sal común y abunda mucho más que el litio.',
+      'La batería de tu celular es de litio: cuando la usas, sus átomos de litio sueltan electrones que recorren el circuito, y cuando la cargas los recuperan. En 2025, la empresa china CATL presentó baterías de sodio para autos eléctricos, porque el sodio, el mismo de la sal común, abunda mucho más que el litio.',
       ['El sodio puede hacer el trabajo del litio porque su configuración termina igual, con un electrón en el nivel más alto:',
         { linea: ['Li: 1s² ', Ee('2s¹'), SEP, 'Na: [Ne] ', Ee('3s¹')] },
         'Los dos tienen un electrón de valencia y un solo punto de Lewis, así que van en el grupo IA y sueltan ese electrón del mismo modo. El sodio está un periodo más abajo porque tiene un nivel más.'],
@@ -851,8 +860,8 @@
         { id: 'c', texto: 'Tiene un solo electrón de valencia, como el litio', correcta: true },
         { id: 'todos', texto: 'Tiene 19 electrones, y todos le sirven para unirse', error: 'QM-TODOS-VALENCIA',
           siFuera: 'Es cierto que el potasio tiene 19 electrones, pero 18 son los del argón, en niveles de adentro. Solo el 4s¹ está en el nivel más alto, y ese único electrón es el que suelta, como el litio.' },
-        { id: 'nivel', texto: 'Está en el grupo IVA, porque su nivel más alto es el 4', error: 'QM-NIVEL-GRUPO',
-          siFuera: 'Es cierto que su nivel más alto es el 4, pero ese número da el periodo. El grupo lo dan los electrones de ese nivel, y el potasio tiene uno solo: grupo IA, como el litio.' },
+        { id: 'nivel', texto: 'Tiene un nivel más que el sodio, así que suelta más electrones', error: 'QM-NIVEL-GRUPO',
+          siFuera: 'Es cierto que el potasio tiene un nivel más que el sodio, y por eso va un periodo más abajo. Pero en su nivel más alto tiene un solo electrón, el 4s¹, el único que suelta, como el litio.' },
       ],
       porque: 'En la batería, el litio suelta su único electrón de valencia. El potasio, [Ar] 4s¹, también tiene uno solo en su nivel más alto, y por eso va en el grupo IA, con el litio y el sodio.',
     },
@@ -1229,10 +1238,16 @@
     <text x="160" y="228" text-anchor="middle" font-size="15" fill="currentColor">Afuera, los mismos dos electrones</text>
   </svg>`;
   })();
+  // Revisión del Escribidor Escribano (28 nov): el USGS dice que los imanes de un aerogenerador gigante llevan «hasta
+  // 320 kg» de neodimio (pie de imagen «High-tech and green-tech uses rare metals»); no es «el imán de un solo
+  // aerogenerador» cualquiera. Las 62 etapas no salen en el texto («decenas de veces» basta y es cierto). Configuraciones
+  // de Pr (4f³ 6s²), Nd (4f⁴ 6s²) y Eu (4f⁷ 6s²): las de la tabla de NIST, de memoria y coincidentes con cualquier texto.
+  // La pregunta decía «de esa misma fila aparte», que los párrafos no presentan; ahora dice que el europio sale de las
+  // mismas rocas (bastnasita y monacita) que el neodimio.
   const MUNDO_BLOQUES = {
     hecho: 'El neodimio de los imanes cuesta separarlo de su vecino',
     parrafos: [
-      'Los imanes más fuertes que se fabrican son de neodimio, hierro y boro, y van en los celulares, en los motores de los autos eléctricos y en los aerogeneradores. Para el imán de un solo aerogenerador hacen falta unos 300 kg de neodimio.',
+      'Los imanes más fuertes que se fabrican son de neodimio, hierro y boro, y van en los celulares, en los motores de los autos eléctricos y en los aerogeneradores. Los imanes de un aerogenerador gigante pueden llevar hasta unos 300 kg de neodimio.',
       'El neodimio sale de la roca mezclado con el praseodimio, su vecino de número, y para separarlos hay que repetir decenas de veces un mismo proceso.',
       ['Los dos están en el bloque f, porque su último electrón cae en el 4f, y su nivel más alto es el 6:',
         { linea: ['Pr: [Xe] ', Ee('6s²'), ' 4f³', SEP, 'Nd: [Xe] ', Ee('6s²'), ' 4f⁴'] },
@@ -1240,7 +1255,7 @@
     ],
     figura: { svg: SVG_PR_ND, alt: 'Las casillas del praseodimio (59) y del neodimio (60): las dos llevan afuera 6s² en violeta, y por dentro una tiene 4f³ y la otra 4f⁴.' },
     pregunta: {
-      texto: 'El europio, otro elemento de esa misma fila aparte, tiene la configuración [Xe] 6s² 4f⁷. ¿En qué periodo y en qué bloque está?',
+      texto: 'El europio, que sale de las mismas rocas que el neodimio, tiene la configuración [Xe] 6s² 4f⁷. ¿En qué periodo y en qué bloque está?',
       opciones: [
         { id: 'c', texto: 'Periodo 6, bloque f', correcta: true },
         { id: 'periodo-f', texto: 'Periodo 4, bloque f', error: 'QM-PERIODO-D',
@@ -1250,7 +1265,7 @@
       ],
       porque: 'El periodo es el nivel más alto con electrones, el 6, y el bloque es el subnivel donde cae el último electrón, el 4f. Por eso el europio va con el neodimio en el bloque f.',
     },
-    fuente: 'Imanes de neodimio: USGS; separación del praseodimio y el neodimio: Mining (2023); configuraciones: NIST.',
+    fuente: 'Imanes de neodimio (hasta 320 kg en un aerogenerador gigante): USGS; separación Pr/Nd: Mining (2023); configuraciones: NIST.',
   };
   const bloquesT = {
     id: 'bloques-transicion',
@@ -1588,33 +1603,37 @@
       respuesta: [letra('D'), ', X: ', Gr('grupo 1')] },
   ];
 
-  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): el sodio, el potasio y el cloro de las sales de
-  // rehidratación oral. Los metales (a la izquierda de la escalera) pierden electrones y los no metales (a la derecha) los
-  // ganan, así que en la sangre andan como Na⁺, K⁺ y Cl⁻ y no como el metal o el gas. La pregunta pasa al calcio (Ca²⁺).
-  // Fuentes: OMS y UNICEF, SRO de osmolaridad reducida (por litro: 2,6 g de cloruro de sodio, 1,5 g de cloruro de potasio,
-  // 2,9 g de citrato trisódico y 13,5 g de glucosa), en MSF Medical Guidelines; Manual MSD, «Terapia de rehidratación oral».
-  // No toca el silicio ni el foquito de Predice.
+  // «En el mundo» de la idea 4 (29 nov; docs/teoria.md, 4k): la pila de zinc y aire de los audífonos. El zinc, metal (a
+  // la izquierda de la escalera), pierde electrones; el oxígeno del aire, no metal (a la derecha), los gana. La pila viene
+  // con una lengüeta que tapa los agujeros del aire: mientras está puesta no da corriente; al quitarla entra el oxígeno y
+  // en cerca de un minuto la pila funciona. Fuentes: Energizer, «Zinc Air Prismatic Handbook / Application Manual»
+  // (la lengüeta da la vida en estante; airearla unos 30 s a 1 min antes de usarla); preguntas frecuentes de Costco y
+  // Beltone sobre pilas de audífonos. La pregunta pasa al aluminio de las pilas de aluminio y aire, que se ensayan.
+  // Revisión del Escribidor Escribano (28 nov): antes eran las sales de rehidratación oral y los iones Na⁺, K⁺ y Cl⁻ en la
+  // sangre, pero «Mol y composición» (idea 2) cuenta el mismo suero en moles, con un hecho mejor amarrado a su regla: un
+  // hecho, una vez (4k, criterio 10). Se buscó un objeto que no esté en la app (grep de «audífono» y «zinc y aire» en
+  // contenido/: nada; la pila de zinc y cobre de «Electroquímica» es otra). Sin el silicio ni el foquito de Predice.
   const MUNDO_METALES = {
-    hecho: 'En tu sangre, el sodio y el cloro son iones',
+    hecho: 'La pila del audífono funciona recién cuando entra aire',
     parrafos: [
-      'Cuando una diarrea fuerte te deshidrata, se toman sales de rehidratación oral, un polvo que se disuelve en un litro de agua. El sobre lleva cloruro de sodio y cloruro de potasio, porque con la diarrea el cuerpo pierde sodio, potasio y cloro junto con el agua.',
-      ['Ese sodio no es el metal que reacciona con violencia en el agua, ni ese cloro, el gas tóxico. El sodio y el potasio, a la izquierda de la escalera, pierden un electrón; el cloro, a la derecha, gana uno:',
-        { linea: ['Na⁺', SEP, 'K⁺', SEP, 'Cl⁻'] },
-        'Así viajan en la sangre, como iones que reparten el agua del cuerpo y llevan las señales de los nervios.'],
+      'Las pilas chatas y redondas de los audífonos vienen con una lengüeta de plástico pegada encima. Mientras la lengüeta está puesta, la pila no da corriente; cuando la quitas, el aire entra por unos agujeritos y en cerca de un minuto la pila ya puede hacer funcionar el audífono.',
+      ['Adentro hay polvo de zinc, un metal de la izquierda de la escalera, y del aire entra oxígeno, un no metal de la derecha. El zinc pierde electrones y el oxígeno los gana:',
+        { linea: ['Zn: pierde 2 e⁻', SEP, 'O: gana 2 e⁻'] },
+        'Esos electrones van del zinc al oxígeno por el circuito del audífono, y ese paso es la corriente; sin aire, el zinc no tiene a quién dárselos.'],
     ],
-    figura: TABLA0({ periodos: 4, escalera: true, resaltar: [{ Z: 11 }, { Z: 19 }, { Z: 17 }], rotulo: 'Na y K pierden; Cl gana' }),
+    figura: TABLA0({ periodos: 4, escalera: true, columna: { grupo: '3–12', color: 'h' }, resaltar: [{ Z: 8 }], rotulo: 'Zn (en «Sc a Zn») pierde; O gana' }),
     pregunta: {
-      texto: 'El calcio de la leche está a la izquierda de la escalera, en el grupo 2. ¿Cómo esperas que ande en tu sangre?',
+      texto: 'También se ensayan pilas de aluminio y aire. ¿Qué hace el aluminio en esa pila?',
       opciones: [
-        { id: 'c', texto: 'Como ion positivo, porque perdió electrones', correcta: true },
-        { id: 'gana', texto: 'Como ion negativo, porque ganó electrones', error: 'QM-METAL-GANA',
-          siFuera: 'Ganar electrones es lo que hacen los no metales, como el cloro, a la derecha de la escalera. El calcio está a la izquierda, con los metales, y los metales pierden electrones: queda con carga positiva.' },
-        { id: 'metal', texto: 'Como un metal brillante, igual que un trozo de calcio puro', error: 'QM-ELEMENTO-LIBRE',
-          siFuera: 'Es cierto que el calcio puro es un metal que brilla, pero en la sangre no anda así, como tampoco el sodio de las sales. Al perder sus electrones de afuera, queda como ion positivo.' },
+        { id: 'c', texto: 'Pierde electrones, porque es un metal, como el zinc', correcta: true },
+        { id: 'gana', texto: 'Gana electrones, porque se los quita al oxígeno', error: 'QM-METAL-GANA',
+          siFuera: 'Es cierto que en la pila el aluminio y el oxígeno se pasan electrones. Pero ganarlos es lo que hace el oxígeno, un no metal; el aluminio está a la izquierda de la escalera, con los metales, y los pierde.' },
+        { id: 'semi', texto: 'Ninguna de las dos cosas, porque es un semimetal pegado a la escalera', error: 'QM-ESCALERA-SEMIMETAL',
+          siFuera: 'Es cierto que el aluminio está pegado a la escalera, pero del lado izquierdo: brilla, conduce y es un metal. Los semimetales, como el boro o el germanio, son los que bordean la escalera sin ser metales.' },
       ],
-      porque: 'El calcio está a la izquierda de la escalera, con los metales, y los metales pierden electrones. Por eso anda en la sangre como ion positivo, igual que el sodio y el potasio.',
+      porque: 'El aluminio está a la izquierda de la escalera, con los metales, y los metales pierden electrones. En la pila se los da al oxígeno del aire, que es un no metal y los gana, como con el zinc.',
     },
-    fuente: 'Sales de rehidratación oral de osmolaridad reducida: OMS y UNICEF, en MSF Medical Guidelines; Manual MSD.',
+    fuente: 'Pilas de zinc y aire de los audífonos: Energizer, manual de aplicación; preguntas frecuentes de Costco y Beltone.',
   };
   const metales = {
     id: 'metales-no-metales',
