@@ -40,6 +40,11 @@ test('partición: cada unidad con sus ideas, sus mesas y sus palabras, sin repet
   assert.deepEqual(def.ideas.map(i => i.id), ['mru', 'grafica-xt', 'desplazamiento-distancia', 'encuentro', 'velocidad-relativa']);
   assert.deepEqual(mruv.ideas.map(i => i.id), ['aceleracion', 'ecuaciones-mruv', 'pendiente-aceleracion', 'graficas-xt-at', 'caida-reposo', 'caida-libre']);
   assert.deepEqual(def.laboratorio.map(m => m.id), ['encuentro-libre']);
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las cinco ideas lo traen, después de la regla y con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   assert.deepEqual(mruv.laboratorio.map(m => m.id).sort(), ['ida-vuelta', 'pista-libre', 'recta-vt']);
   const t1 = new Set(def.glosario.map(g => Glosario.clave(g.termino)));
   for (const g of mruv.glosario) assert.ok(!t1.has(Glosario.clave(g.termino)), `«${g.termino}» en las dos unidades`);
