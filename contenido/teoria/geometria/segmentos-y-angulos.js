@@ -504,6 +504,8 @@
     fuente: 'Error por falta de alineación al medir con cinta: Topografía I, Facultad de Ingeniería de la UdelaR (Uruguay), y apuntes de la UNLP.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): «a la mitad de esa diferencia del punto medio» se leía mal; ahora la fuga
+  // queda «corrida del punto medio M la mitad de esa diferencia».
   // Idea 2: el correlador de fugas. Los dos caminos del ruido son AB y BC; la fuga está a (AB − BC) / 2 del punto medio.
   const FUGA = { ac: 100, dif: 26 };
   FUGA.ab = (FUGA.ac + FUGA.dif) / 2; FUGA.bc = (FUGA.ac - FUGA.dif) / 2; FUGA.bm = FUGA.dif / 2;
@@ -532,7 +534,7 @@
     hecho: 'Dos sensores ubican una fuga escondida bajo la pista',
     parrafos: [
       'Sedapal busca con correladores las fugas de agua que no salen a la superficie en Lima y Callao. El equipo pone un sensor en cada punta de un tramo de tubería, en dos válvulas A y C, y escucha el ruido de la fuga B, que corre por el tubo hacia los dos lados.',
-      [`El ruido llega antes al sensor más cercano, y el equipo convierte esa ventaja de tiempo en metros: el camino AB es ${FUGA.dif} m más largo que BC. La fuga queda a la mitad de esa diferencia del punto medio M:`,
+      [`El ruido llega antes al sensor más cercano, y el equipo convierte esa ventaja de tiempo en metros: el camino AB es ${FUGA.dif} m más largo que BC. La fuga queda corrida del punto medio M la mitad de esa diferencia:`,
         { linea: ['BM = ', { frac: [[dO('AB'), ' − ', dI('BC')], '2'] }, ` = ${FUGA.dif} m ÷ 2 = ${FUGA.bm} m`] },
         `Con las válvulas a ${FUGA.ac} m, la cuadrilla rompe la pista a ${FUGA.ab} m de A.`],
     ],
@@ -554,6 +556,8 @@
     fuente: 'Sedapal en gob.pe (2025): geófonos y correladores para fugas no visibles; principio del correlador: patente US 4 289 019.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): «La distancia va aparte» casi daba la respuesta de la pregunta; ahora el
+  // párrafo solo dice que el meneo avisa la distancia, y lo que pasa con el ángulo lo decide la regla.
   // Idea 3: la danza de la abeja. El ángulo del tramo recto con la vertical copia el de las flores con el Sol.
   const ABEJA = { ang: 40 };
   const svgAbeja = (() => {
@@ -587,7 +591,7 @@
       'Cuando una abeja obrera encuentra flores, vuelve a la colmena y baila sobre el panal, que cuelga en posición vertical y a oscuras. Su baile dibuja un ocho con un tramo recto en el medio, donde la abeja menea el abdomen, y ese tramo apunta hacia donde están las flores.',
       [`Como adentro no se ve el Sol, la abeja usa la vertical del panal en su lugar: si las flores están ${ABEJA.ang}° a la derecha del Sol, el tramo recto va ${ABEJA.ang}° a la derecha de la vertical.`,
         { linea: junto(['Sol y flores: ', mH(`${ABEJA.ang}°`), SEP, 'vertical y tramo recto: ', mH(`${ABEJA.ang}°`)]) },
-        'La distancia va aparte: cuanto más lejos están las flores, más tiempo dura el meneo del tramo recto.'],
+        'El meneo también avisa la distancia: cuanto más lejos están las flores, más tiempo dura el tramo recto.'],
     ],
     figura: { svg: svgAbeja,
       alt: `A la izquierda, en el campo: el Sol arriba de la colmena y las flores ${ABEJA.ang}° a su derecha. A la derecha, en el panal: el tramo recto del baile forma ${ABEJA.ang}° con la vertical.` },
@@ -656,6 +660,8 @@
     fuente: 'FHWA, Handbook for Designing Roadways for the Aging Population, cap. 2 (cruces sesgados), con la guía de AASHTO.',
   };
 
+  // Revisión del Escribidor Escribano (29 nov): «como… porque» decía dos veces la misma causa; ahora la oración dice
+  // que los ángulos son correspondientes y por eso iguales.
   // Idea 5: la ruta recta en la carta de Mercator corta a todos los meridianos con el mismo ángulo (correspondientes).
   const MERC = { ang: 50 }, MERC2 = { ang: 35 };
   MERC2.sur = 180 - MERC2.ang;
@@ -678,7 +684,7 @@
     hecho: 'Con la carta de Mercator, el rumbo no cambia',
     parrafos: [
       'Los barcos navegan con la carta de Mercator, publicada en 1569, en la que los meridianos, que van de norte a sur, se dibujan como rectas paralelas. Una ruta recta trazada en esa carta es una secante que corta a todos los meridianos, uno tras otro.',
-      [`Como los meridianos son paralelos, la ruta forma con el norte de cada uno el mismo ángulo, porque son ángulos correspondientes. Si con el primero forma ${MERC.ang}°, forma ${MERC.ang}° con todos, y ese ángulo es el rumbo: el timonel lo sigue con la brújula desde la salida y no lo cambia en todo el viaje.`],
+      [`Como los meridianos son paralelos, los ángulos que la ruta forma con el norte de cada uno son correspondientes, y por eso son iguales. Si con el primero forma ${MERC.ang}°, forma ${MERC.ang}° con todos, y ese ángulo es el rumbo: el timonel lo sigue con la brújula desde la salida y no lo cambia en todo el viaje.`],
     ],
     figura: { svg: svgMercator,
       alt: `Una carta de Mercator con cuatro meridianos paralelos y una ruta recta que los cruza. En cada cruce, la ruta forma ${MERC.ang}° con el norte del meridiano.` },
@@ -699,6 +705,11 @@
   };
 
   // Idea 6: las curvas de vuelta. Las curvas de nivel hacen de paralelas y la vuelta del zigzag es el quiebre: a + b.
+  // Revisión del Escribidor Escribano (29 nov): el texto ya no afirma que el manual del MTC las llame «curvas de vuelta»,
+  // porque la definición de la DG-2018 solo se vio en resúmenes de búsqueda; el cierre dice la consecuencia (ladera más
+  // empinada, vuelta más cerrada) sin delatar la pregunta, que pide el número. El ejemplo del glosario que nombraba el
+  // zigzag de un cerro se cambió, para que el zigzag salga una sola vez en la unidad. La opción «más abierta» se cambió
+  // por «la vuelta copia un solo tramo», porque el título y el cierre ya la descartaban.
   const VUELTA = { a: 15, b: 12 }, VUELTA2 = { a: 9, b: 7 };
   VUELTA.x = VUELTA.a + VUELTA.b; VUELTA2.x = VUELTA2.a + VUELTA2.b;
   const svgVuelta = (() => {
@@ -721,7 +732,7 @@
       'La carretera Hiram Bingham sube en zigzag desde Aguas Calientes hasta Machu Picchu, y en unos 9 km de camino gana unos 400 m de altura. En un mapa, la ladera se dibuja con curvas de nivel, las líneas que unen los puntos de la misma altura, que en una ladera pareja salen casi paralelas.',
       ['Cada tramo cruza las curvas de nivel con un ángulo chico, para que la subida sea suave, y la vuelta dobla entre dos de esas paralelas, así que mide la suma de los dos ángulos:',
         { linea: ['la vuelta: ', mH(`${VUELTA.a}°`), ' + ', mH(`${VUELTA.b}°`), ` = ${VUELTA.x}°`] },
-        'Por eso, con tramos más suaves la vuelta sale más cerrada, y el manual de carreteras del MTC la llama curva de vuelta.'],
+        'Por eso, en una ladera más empinada, donde cada tramo debe cruzar las curvas de nivel con menos ángulo, la vuelta sale más cerrada.'],
     ],
     figura: { svg: svgVuelta,
       alt: `Un tramo de zigzag sobre curvas de nivel casi paralelas: el tramo de abajo las cruza con ${VUELTA.a}°, el de arriba con ${VUELTA.b}°, y la vuelta entre los dos mide ${VUELTA.x}°.` },
@@ -733,12 +744,12 @@
           siFuera: `Es cierto que ${VUELTA2.a}° y ${VUELTA2.b}° juntos dan ${VUELTA2.x}°, y que una recta mide 180°. Pero el quiebre no es el ángulo de afuera: entre paralelas, mide la suma de los dos ángulos del lado del vértice.` },
         { id: 'resta', texto: `${VUELTA2.a - VUELTA2.b}°, la diferencia entre los dos tramos`, error: 'GE-QB-resta',
           siFuera: 'Es cierto que los dos tramos no cruzan igual las curvas de nivel. Pero la regla no resta: el quiebre junta el ángulo de un tramo con su paralela y el del otro con la suya.' },
-        { id: 'abierta', texto: 'Más abierta que antes, porque la ladera es más empinada', error: 'GE-QB-abierta',
-          siFuera: 'Es cierto que la ladera empinada cambia la vuelta. Pero la cambia al revés: los tramos cruzan las paralelas con ángulos más chicos, y su suma, que es la vuelta, también sale más chica.' },
+        { id: 'uno', texto: `${VUELTA2.a}°, lo mismo que el tramo de abajo`, error: 'GE-QB-uno',
+          siFuera: `Es cierto que la paralela por el vértice copia el ángulo del tramo de abajo. Pero también copia el del tramo de arriba, y la vuelta junta los dos: ${VUELTA2.a}° + ${VUELTA2.b}°.` },
       ],
-      porque: `Las curvas de nivel hacen de paralelas y la vuelta es el quiebre, así que mide ${VUELTA2.a}° + ${VUELTA2.b}° = ${VUELTA2.x}°. Con tramos más suaves, la curva de vuelta sale más cerrada.`,
+      porque: `Las curvas de nivel hacen de paralelas y la vuelta es el quiebre, así que mide ${VUELTA2.a}° + ${VUELTA2.b}° = ${VUELTA2.x}°. Con ángulos más chicos en los tramos, la vuelta sale más cerrada.`,
     },
-    fuente: 'Carretera Hiram Bingham, 8,9 km desde Aguas Calientes (dangerousroads.org); «curvas de vuelta»: Manual de Carreteras DG-2018, MTC.',
+    fuente: 'Carretera Hiram Bingham, 8,9 km desde Aguas Calientes (dangerousroads.org); curvas en laderas: Manual de Carreteras DG-2018, MTC.',
   };
 
   const suma = {
@@ -2918,7 +2929,7 @@
       // Idea 6.
       { termino: 'quiebre', formas: ['quiebre', 'quiebres'], def: 'Ángulo que forma una línea en el punto donde cambia de dirección.', ver: ['vértice'],
         simple: 'El ángulo donde un camino dobla.',
-        ejemplos: ['Donde el pasaje dobla, en V.', `Con tramos a 40° y 30° de sus avenidas, mide ${40 + 30}°.`, 'Cada vuelta del camino en zigzag de un cerro.'] },
+        ejemplos: ['Donde el pasaje dobla, en V.', `Con tramos a 40° y 30° de sus avenidas, mide ${40 + 30}°.`, 'El codo de un brazo doblado.'] },
       { termino: 'línea auxiliar', formas: ['paralela auxiliar', 'línea auxiliar', 'auxiliar'],
         def: 'Línea extra que se traza en la figura para hacer visible una relación y poder justificarla.',
         simple: 'Una línea de ayuda que trazas tú para ver la relación.',
