@@ -167,3 +167,4 @@ contra los límites semanales de los planes.
 | trigonometria.angulo-trigonometrico | «En el mundo» (5 ideas) | 297 940 | 25 min | 73 herramientas |
 | geometria.poligonos-y-cuadrilateros | «En el mundo» (6 ideas) | 348 222 | 33 min | 78 herramientas |
 | geometria.puntos-notables | «En el mundo» (6 ideas) | 333 426 | 32 min | 90 herramientas |
+| trigonometria.angulos-en-posicion-normal | «En el mundo» (5 ideas) | 322 625 | 28 min | 83 herramientas |
