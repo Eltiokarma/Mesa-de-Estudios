@@ -369,10 +369,8 @@
   //      fuentes encima de MUNDO_CUBO.)
   //   4. (Cambiado el 29 nov: el reloj era un problema con contexto; ahora, el algoritmo de Gauss y Legendre para π,
   //      con sus fuentes encima de MUNDO_RD.)
-  //   5. La señal PARE (R-1) es octogonal, de fondo rojo y letras blancas (Manual de Dispositivos de Control de Tránsito
-  //      Automotor del MTC, RD 26-2024-MTC/18). POR VERIFICAR en el manual mismo: la forma se confirmó en fuentes
-  //      secundarias (Interseguro; la lista de señales peruanas de OpenStreetMap) porque el PDF no abrió desde esta
-  //      sesión. La plancha de 60 cm es un supuesto, no la medida oficial de la señal.
+  //   5. (Cambiado el 29 nov por la mesa de Gerson: la señal de PARE era un problema con contexto; ahora, la resta de
+  //      raíces en una computadora, con sus fuentes encima de MUNDO_RAC.)
   // Revisión del Escribidor Escribano (28 nov): «enfermedad de los pulmones» pasa a «que daña sobre todo los pulmones»
   // (también daña el páncreas y el intestino), y «la esquina» se presenta como q² antes de usarla. Cuentas rehechas:
   // q = 0,02, 2pq = 0,0392 ≈ 1/25, 2pq/q² = 98; con q = 0,01, 2pq = 0,0198 ≈ 198 q².
@@ -467,19 +465,21 @@
   // de física y Gerson la dio por floja; ahora, los tres sensores de un avión que votan. Las ocho piezas del cubo son los
   // ocho casos de tres sensores (cada uno funciona, a, o falla, b): a³, tres a²b, tres ab² y b³. Datos verificados en la
   // web el 29 nov: ATSB, informe del vuelo QF72 (A330, AO-2008-070): tres ADIRU con su sensor de ángulo de ataque, y las
-  // computadoras de vuelo comparan cada valor con la mediana de los tres para descartar el que se aleja. KNKT, informe
-  // final del vuelo 610 de Lion Air (29 oct 2018, publicado el 25 oct 2019): el MCAS del 737 MAX dependía de un solo
-  // sensor, que estaba descalibrado 21°, y eso contribuyó al accidente. La falla de 1 en 1000 por sensor es un supuesto,
+  // computadoras de vuelo comparan cada valor con la mediana de los tres para descartar el que se aleja (el informe se
+  // cita solo por esa lógica, no por el incidente). La falla de 1 en 1000 por sensor es un supuesto,
   // no un dato del fabricante; el texto dice que la cuenta vale si cada sensor falla por su cuenta (en el A320, el hielo
   // llegó a bloquear dos sensores a la vez: EASA AD 2015-0135). Cuentas: 3ab² + b³ con b = 0,001 ≈ 3,0 · 10⁻⁶; con
   // b = 0,01, 2,98 · 10⁻⁴. Sin números de la Predice (7, 10, 343, 133) ni de «Así se resuelve».
+  // Mesa de Gerson (29 nov): fuera el accidente del 737 MAX de Lion Air y todo lo que gire en torno a accidentes con
+  // muertos. Queda solo el principio: el voto de tres sensores y el reparto de los ocho casos con (a + b)³. El A330 queda
+  // como ejemplo de avión con tres sensores; el informe del QF72 se cita solo por la lógica del valor del medio.
   const MUNDO_CUBO = (() => {
     const b = 0.001, a = 1 - b, voto = 3 * a * b * b + b ** 3;
     const b2 = 0.01, a2 = 1 - b2, voto2 = 3 * a2 * b2 * b2 + b2 ** 3;
     return {
       hecho: 'Por qué un avión lleva tres sensores que votan',
       parrafos: [
-        'Aviones como el Airbus A330 llevan tres sensores del ángulo con que el ala corta el aire, y sus computadoras descartan la lectura que se aleja del valor del medio. En 2018, en cambio, un sistema del Boeing 737 MAX que dependía de un solo sensor, mal calibrado, contribuyó a la caída de un avión de Lion Air.',
+        'Aviones como el Airbus A330 llevan tres sensores del ángulo con que el ala corta el aire, y sus computadoras comparan cada lectura con el valor del medio de las tres. Si una lectura se aleja de ese valor, la descartan, de modo que un solo sensor dañado no alcanza para engañar al avión.',
         ['Si cada sensor funciona con probabilidad ', T1('a'), ' y falla con ', T2('b'), ', los tres reparten los casos en las ocho piezas del cubo:',
           { linea: ['(', T1('a'), ' + ', T2('b'), ')³ = ', T1('a'), '³ + ', PM('3a²b'), ' + 3', T1('a'), T2('b'), '² + ', T2('b'), '³ = 1'] },
           `Si falla uno, ganan el voto los otros dos, y el avión solo se engaña en 3ab² y b³. Si los sensores fallan por separado, 1 vez en 1000 cada uno, pasa unas ${f(voto * 1e6, 0)} veces en un millón.`],
@@ -497,7 +497,7 @@
         ],
         porque: `El voto se equivoca en 3ab² + b³ = 3 · ${f(a2, 2)} · ${f(b2 * b2, 4)} + ${f(b2 ** 3, 6)} ≈ ${f(voto2, 6)}, casi 3 de cada 10 000.`,
       },
-      fuente: 'ATSB, informe del vuelo QF72 (AO-2008-070): tres sensores y su valor del medio; KNKT, informe final del vuelo 610 de Lion Air.',
+      fuente: 'ATSB, informe AO-2008-070 sobre el Airbus A330: tres sensores del ángulo del ala y su valor del medio.',
     };
   })();
 
@@ -536,43 +536,42 @@
     };
   })();
 
+  // Mesa de Gerson (29 nov): la señal de PARE cortada de una plancha era un problema con contexto; se cambia por lo que
+  // el conjugado le permite a una computadora: no perder cifras al restar dos raíces casi iguales. Datos verificados en
+  // la web el 29 nov: D. Goldberg, «What Every Computer Scientist Should Know About Floating-Point Arithmetic» (ACM
+  // Computing Surveys 23, 1991), sección «Cancellation»: la fórmula de la ecuación cuadrática se reescribe multiplicando
+  // arriba y abajo por el conjugado para no restar números casi iguales; el mismo arreglo en el texto de la Universidad
+  // de Texas (ALAFF, apéndice «Catastrophic cancellation»). Una computadora con números de doble precisión guarda unas
+  // 16 cifras significativas: Math.sqrt(1e16 + 1) − 1e8 da 0 en Node, y 1/(Math.sqrt(1e16 + 1) + 1e8) da 5e-9. La
+  // pregunta usa 10¹⁰ + 1 y 10⁵, sin los √5 y √3 de la Predice; el Excel de 15 cifras de aritmetica.cuatro-operaciones
+  // trata del producto, no de la resta. Las cuentas las hace el código.
   const MUNDO_RAC = (() => {
-    const W = 60, r2 = Math.SQRT2, c = W / (2 + r2), s = W / (1 + r2);
-    // La plancha cuadrada de W y el octágono que queda al cortarle las cuatro esquinas (a escala: 200 px son 60 cm).
-    const X = 50, Y = 30, L = 200, k = L * c / W;
-    const oct = [[X + k, Y], [X + L - k, Y], [X + L, Y + k], [X + L, Y + L - k], [X + L - k, Y + L], [X + k, Y + L], [X, Y + L - k], [X, Y + k]]
-      .map(([x, y]) => `${Math.round(x * 10) / 10},${Math.round(y * 10) / 10}`).join(' ');
-    const r1 = n => Math.round(n * 10) / 10;
-    const svg = `<svg viewBox="0 0 300 290" width="300" height="290" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="${X}" y="${Y}" width="${L}" height="${L}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
-      <polygon points="${oct}" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".2" stroke-width="3"/>
-      <text x="${X + L / 2}" y="${Y + L / 2 + 10}" text-anchor="middle" font-size="30" font-weight="800" style="fill:var(--c-f)">PARE</text>
-      <line x1="${X}" y1="${Y - 12}" x2="${r1(X + k)}" y2="${Y - 12}" stroke="currentColor" stroke-width="2"/>
-      <text x="${r1(X + k / 2)}" y="${Y - 18}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">c</text>
-      <text x="${X + L / 2}" y="${Y + L + 26}" text-anchor="middle" font-size="15" fill="currentColor">plancha de 60 cm de lado</text>
-      <text x="${X + L / 2}" y="${Y + L + 48}" text-anchor="middle" font-size="12" style="fill:var(--muted)">cada esquina es medio cuadrado de lado c</text>
-    </svg>`;
+    const N = 1e16, R = 1e8, malo = Math.sqrt(N + 1) - R, bueno = 1 / (Math.sqrt(N + 1) + R);
+    const N2 = 1e10, R2 = 1e5, bueno2 = 1 / (Math.sqrt(N2 + 1) + R2);
+    const dec = x => f(x, Math.ceil(-Math.log10(x)));
+    const A = '√(10¹⁶ + 1)', A2 = '√(10¹⁰ + 1)';
     return {
-      hecho: 'La señal de PARE se corta de una plancha cuadrada',
+      hecho: 'Una computadora pierde cifras al restar raíces casi iguales',
       parrafos: [
-        ['La señal de PARE es un octágono regular, y se puede cortar de una plancha cuadrada quitándole cuatro esquinas iguales en forma de triángulo. Cada esquina es medio cuadrado de lado c, así que su borde inclinado, que es un lado del octágono, mide c por √2, y el ancho de la plancha queda así:',
-          { linea: ['ancho = c + c√2 + c = c(2 + √2)'] }],
-        ['Para saber cuánto cortar en una plancha de 60 cm hay que dividir entre 2 + √2, un número cuyas cifras no terminan. Al multiplicar arriba y abajo por su conjugado, abajo queda 4 − 2 = 2:',
-          { linea: ['c = ', { frac: ['60', '2 + √2'] }, ' · ', { frac: [[F1('2 − √2')], [F1('2 − √2')]] }, ' = ', { frac: ['60(2 − √2)', '2'] }, ` = 30(2 − √2) ≈ ${f(c, 1)} cm`] },
-          `Basta marcar unos ${f(c, 1)} cm desde cada esquina de la plancha, y para hallarlos solo se resta √2 de 2 y se multiplica por 30.`],
+        `Una computadora guarda unas 16 cifras de cada número, así que al restar dos números casi iguales se anulan las primeras cifras y las que quedan pueden salir mal. Si se le pide ${A} − 10⁸, responde ${f(malo, 0)}, aunque la resta vale casi ${dec(bueno)}.`,
+        ['Por eso los textos de cálculo con computadora multiplican arriba y abajo por el conjugado, el mismo 1 de la regla, y la resta de raíces baja convertida en una suma, que no pierde cifras:',
+          { linea: ['√', aa, ' − √', bb, ' = ', { frac: [[aa, ' − ', bb], [F1('√a + √b')]] }] },
+          'Con ', aa, ' = 10¹⁶ + 1 y ', bb, ` = 10¹⁶, arriba queda 1, y la misma computadora responde ${dec(bueno)}, con todas sus cifras correctas.`],
       ],
-      figura: { svg, alt: 'Una plancha cuadrada de 60 cm de lado, en línea punteada, y dentro el octágono de la señal de PARE que queda al cortarle cuatro esquinas; cada esquina cortada es medio cuadrado de lado c.' },
       pregunta: {
-        texto: ['El lado de ese octágono mide ', { frac: ['60', '1 + √2'] }, ' cm. ¿Cómo se escribe sin raíz en el denominador?'],
+        texto: ['Con el conjugado, ¿a qué fracción es igual ', `${A2} − 10⁵`, '?'],
         opciones: [
-          { id: 'c', texto: '60(√2 − 1) cm', correcta: true },
-          { id: 'neg', texto: '60(1 − √2) cm', error: 'TAL-RAC-SIGNO', siFuera: 'Bien el conjugado 1 − √2. Pero abajo queda 1 − 2 = −1, y dividir entre −1 cambia el signo: un lado no es negativo.' },
-          { id: 'mismo', texto: '60(√2 + 1) cm', error: 'TAL-RAC-MISMO', siFuera: 'Bien multiplicar arriba y abajo. Pero por el mismo 1 + √2 abajo queda 3 + 2√2, que sigue con raíz; va el conjugado.' },
-          { id: 'reparte', texto: '60 + 60/√2 cm', error: 'TAL-RAC-REPARTE', siFuera: 'Bien separar arriba de abajo. Pero una fracción no se reparte sobre la suma de abajo: 60/(1 + √2) no es 60/1 + 60/√2.' },
+          { id: 'c', texto: [{ frac: ['1', `${A2} + 10⁵`] }], correcta: true },
+          { id: 'inversa', texto: [{ frac: ['1', `${A2} − 10⁵`] }], error: 'TAL-RAC-MISMO',
+            siFuera: 'Bien que arriba quede 1. Pero abajo queda el conjugado, que lleva suma; 1 entre la resta es el inverso de la resta, un número enorme.' },
+          { id: 'arriba', texto: `${A2} + 10⁵`, error: 'TAL-RAC-UNO',
+            siFuera: 'Bien elegir el conjugado. Pero multiplicar solo arriba cambia el valor: va arriba y abajo, y abajo queda la suma.' },
+          { id: 'reparte', texto: '√1 = 1', error: 'AL9',
+            siFuera: 'Bien que 10¹⁰ + 1 menos 10¹⁰ dé 1. Pero 10⁵ no está dentro de la raíz, y una raíz no se reparte sobre una resta.' },
         ],
-        porque: `Con el conjugado √2 − 1 arriba y abajo, abajo queda (√2 + 1)(√2 − 1) = 2 − 1 = 1, así que el lado mide 60(√2 − 1) ≈ ${f(s, 1)} cm.`,
+        porque: `Arriba queda (10¹⁰ + 1) − 10¹⁰ = 1 y abajo, la suma ${A2} + 10⁵, así que la resta vale 1 entre esa suma, casi ${dec(bueno2)}.`,
       },
-      fuente: 'MTC, Manual de Dispositivos de Control de Tránsito Automotor (RD 26-2024-MTC/18): la señal R-1 PARE es octogonal.',
+      fuente: 'D. Goldberg (1991), «What Every Computer Scientist Should Know About Floating-Point Arithmetic», sección «Cancellation».',
     };
   })();
 
