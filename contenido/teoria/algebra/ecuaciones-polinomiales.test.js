@@ -124,7 +124,12 @@ test('lleva calidad 2 y el validador no encuentra nada (60 semillas)', () => {
 
 test('las seis ideas, en orden y con sus ids publicados', () => {
   assert.deepEqual(def.ideas.map(i => i.id), IDS);
-  for (const i of def.ideas) assert.equal(i.ejemplos.length, 15);
+  for (const i of def.ideas) {
+    assert.equal(i.ejemplos.length, 15);
+    // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu']);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
 });
 
 test('un color fijo por magnitud; ni carmín ni verde (fichas y figuras)', () => {

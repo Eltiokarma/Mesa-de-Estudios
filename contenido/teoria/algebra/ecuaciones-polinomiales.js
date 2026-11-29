@@ -445,6 +445,265 @@
       respuesta: [letra('E'), ', ', RA('2')] },
   ];
 
+  // ---------- «En el mundo» de las seis ideas (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea, que explica la regla de esa idea, con números propios (no los del juego, de Predice ni de
+  // «Ahora tú») y sin repetir la apertura (la caja de cartulina). Datos buscados en la web el 29 nov; cada uno, con su
+  // fuente en `fuente` y el detalle aquí. Las cuentas las hace el código.
+  //   1. Llave de respaldo de la raíz de DNSSEC: la llave maestra de almacenamiento se reparte con un esquema de umbral
+  //      «cinco de siete» entre siete custodios (Recovery Key Share Holders) de distintos países (IANA, KSK Key Management
+  //      Policy v3.6). Los documentos de la IANA no nombran a Shamir; el texto dice «el método clásico», el de A. Shamir,
+  //      «How to share a secret», Communications of the ACM 22 (1979), que guarda el secreto en un polinomio de grado 4.
+  //   2. Bitcoin usa la curva secp256k1, y² = x³ + 7 módulo p = 2²⁵⁶ − 2³² − 977 (SEC 2; Bitcoin Wiki), un número de 78
+  //      cifras. Para sumar dos puntos distintos, x₃ = λ² − x₁ − x₂ (fórmulas explícitas, Stanford PBC notes): es la suma
+  //      de las raíces de la cúbica que deja la recta; el resultado es el tercer corte reflejado. La curva y² = x³ + 1 con
+  //      la recta y = x + 1 es un ejemplo propio.
+  //   3. Girasol: ángulo de divergencia de unos 137,5°, el ángulo de oro, 360° · (3 − √5)/2 (Vogel 1979, Mathematical
+  //      Biosciences 44, 179–189). (3 − √5)/2 ≈ 0,382 es raíz de x² − 3x + 1. Que un giro de 2/5 de vuelta forme cinco
+  //      rayos es aritmética: cinco giros suman dos vueltas enteras.
+  //   4. Teorema de rotación de Euler (1775): todo movimiento de un sólido con un punto fijo es un giro alrededor de un eje;
+  //      con el balón en el punto del centro, dos puntos opuestos del balón vuelven a su lugar (ejercicio «Fixed point on
+  //      football», Wikiversity). La cúbica es el polinomio característico del giro: coeficientes reales, al menos una raíz
+  //      real, y una raíz vale 1 (el eje).
+  //   5. Lentes asféricas de las cámaras de celular (Steinich y Blahnik, Zeiss, Advanced Optical Technologies 1, 2012):
+  //      su perfil se escribe con la superficie «Even Asphere», un término base que depende de r² y términos A₄r⁴, A₆r⁶…
+  //      (Ansys OpticStudio; patentes de lentes de celular). La ecuación de la pregunta es propia.
+  //   6. Ley de Poiseuille: con la misma presión y flujo laminar, el caudal crece con r⁴ (OpenStax, College Physics 2e,
+  //      §12.4). 0,5^(1/4) ≈ 0,841: el radio baja un 16 % (cálculo). No es tema de «Fluidos» (allí, sin viscosidad).
+  const MUNDO_GRADO = (() => {
+    const total = 7, basta = 5, g = basta - 1;
+    // Dos parábolas que pasan por los mismos dos puntos: con solo dos pedazos, el secreto (el valor en 0) no queda fijo.
+    const X0 = 40, Y0 = 190, E = 34;
+    const px = x => X0 + (x + 0.5) * E, py = y => Y0 - y * E;
+    const P = fn => { const pts = []; for (let i = 0; i <= 60; i++) { const x = -0.5 + i * 6 / 60, y = fn(x); if (y > -0.3 && y < 5.2) pts.push(`${px(x).toFixed(1)} ${py(y).toFixed(1)}`); } return 'M' + pts.join('L'); };
+    const p1 = x => 0.25 * (x - 1) * (x - 4) + 2, p2 = x => -0.25 * (x - 1) * (x - 4) + 2;   // pasan por (1; 2) y (4; 2)
+    const svg = `<svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="${px(-0.5)}" y1="${py(0)}" x2="${px(5.5)}" y2="${py(0)}" style="stroke:var(--line)" stroke-width="2"/>
+      <line x1="${px(0)}" y1="${py(-0.3)}" x2="${px(0)}" y2="${py(5.2)}" style="stroke:var(--line)" stroke-width="2"/>
+      <path d="${P(p1)}" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="${P(p2)}" fill="none" style="stroke:var(--muted)" stroke-width="3" stroke-dasharray="7 5"/>
+      <circle cx="${px(1)}" cy="${py(2)}" r="8" fill="currentColor"/>
+      <circle cx="${px(4)}" cy="${py(2)}" r="8" fill="currentColor"/>
+      <circle cx="${px(0)}" cy="${py(p1(0))}" r="5" fill="currentColor"/>
+      <circle cx="${px(0)}" cy="${py(p2(0))}" r="5" style="fill:var(--muted)"/>
+      <text x="150" y="228" text-anchor="middle" font-size="14" fill="currentColor" font-weight="800">dos pedazos: dos puntos</text>
+      <text x="150" y="249" text-anchor="middle" font-size="13" style="fill:var(--muted)">y dos parábolas distintas pasan por ellos</text>
+    </svg>`;
+    return {
+      hecho: 'Siete personas guardan pedazos de una llave de internet',
+      parrafos: [
+        `Las direcciones de internet se comprueban con firmas digitales que dependen de una llave maestra, la del sistema DNSSEC. Sus copias de respaldo están protegidas por otra llave, repartida en ${total === 7 ? 'siete' : total} pedazos entre ${total === 7 ? 'siete' : total} personas de países distintos, y bastan ${basta === 5 ? 'cinco' : basta} de esos pedazos para rearmarla si se pierde todo lo demás.`,
+        [`El método clásico, el de Adi Shamir, esconde el secreto en un polinomio de grado ${g}, y cada pedazo es un punto de su gráfica. `,
+          `Dos polinomios distintos de grado ${g} no pasan por los mismos ${basta === 5 ? 'cinco' : basta} puntos, porque su resta tendría demasiadas raíces:`,
+          { linea: [`P(x) − Q(x): grado ${g} o menos, y como mucho `, RA(String(g)), ' raíces'] },
+          `Por eso ${basta === 5 ? 'cinco' : basta} pedazos dejan un solo polinomio, y ${g === 4 ? 'cuatro' : g} dejan infinitos.`],
+      ],
+      figura: { svg, alt: 'Dos parábolas, una entera y otra punteada, que pasan por los mismos dos puntos marcados y cortan el eje vertical en lugares distintos: dos pedazos no bastan para un polinomio de grado 2.' },
+      pregunta: {
+        texto: 'Si el secreto se guardara en un polinomio de grado 2, ¿cuántos pedazos bastarían, como mínimo, para rearmarlo sin dudas?',
+        opciones: [
+          { id: 'c', texto: '3', correcta: true },
+          { id: 'grado', texto: '2', error: 'TAL-GRADO',
+            siFuera: 'Bien que el grado manda. Pero por dos puntos pasan muchas parábolas distintas, como en el dibujo: la resta de dos de ellas puede tener esas dos raíces.' },
+          { id: 'ninguna', texto: 'Ninguna cantidad alcanza', error: 'TAL-INFINITAS',
+            siFuera: 'Es cierto que por unos puntos pasan infinitas curvas. Pero de grado 2 pasa una sola por tres puntos: dos distintas darían una resta de grado 2 con tres raíces.' },
+        ],
+        porque: 'Dos polinomios distintos de grado 2 coinciden en 2 puntos como mucho, porque su resta tiene como mucho 2 raíces; con 3 pedazos queda uno solo.',
+      },
+      fuente: 'IANA, KSK Key Management Policy (llave de respaldo repartida 5 de 7); A. Shamir, «How to share a secret» (1979).',
+    };
+  })();
+
+  const MUNDO_VIETE = (() => {
+    // La curva de juguete y² = x³ + 1 y la recta y = x + 1: (x + 1)² = x³ + 1 deja x³ − x² − 2x = 0.
+    const cub = [1, -1, -2, 0], xs0 = [0, 2], suma = -cub[1] / cub[0], x3 = suma - xs0[0] - xs0[1];
+    // La pregunta: raíces 1, 5 y −3, en otra cúbica.
+    const qr = [1, 5, -3], Q = desdeRaices(qr), qs = -Q[1] / Q[0];
+    const X0 = 150, Y0 = 122, Ex = 42, Ey = 28;
+    const px = x => X0 + x * Ex, py = y => Y0 - y * Ey;
+    const rama = s => { const pts = []; for (let i = 0; i <= 80; i++) { const x = -1 + i * 3.3 / 80, y = s * Math.sqrt(Math.max(0, x ** 3 + 1)); if (y > -3.5 && y < 3.5) pts.push(`${px(x).toFixed(1)} ${py(y).toFixed(1)}`); } return pts; };
+    const arriba = rama(1), abajo = rama(-1).reverse();
+    const curvaP = 'M' + abajo.concat(arriba).join('L');
+    const svg = `<svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="${px(-3.2)}" y1="${py(0)}" x2="${px(3.2)}" y2="${py(0)}" style="stroke:var(--line)" stroke-width="2"/>
+      <line x1="${px(0)}" y1="${py(-3.6)}" x2="${px(0)}" y2="${py(3.6)}" style="stroke:var(--line)" stroke-width="2"/>
+      <path d="${curvaP}" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="${px(-1.5)}" y1="${py(-0.5)}" x2="${px(2.3)}" y2="${py(3.3)}" style="stroke:var(--muted)" stroke-width="2.5" stroke-dasharray="7 5"/>
+      ${[[0, 1], [2, 3], [x3, x3 + 1]].map(([x, y]) => `<circle cx="${px(x)}" cy="${py(y)}" r="7" style="fill:var(--c-f)"/>`).join('')}
+      <text x="${px(0) + 10}" y="${py(1) + 22}" font-size="15" font-weight="800" style="fill:var(--c-f)">(0; 1)</text>
+      <text x="${px(2) - 62}" y="${py(3) + 6}" font-size="15" font-weight="800" style="fill:var(--c-f)">(2; 3)</text>
+      <text x="${px(x3) - 70}" y="${py(0) + 24}" font-size="15" font-weight="800" style="fill:var(--c-f)">(${f(x3)}; 0)</text>
+      <text x="150" y="252" text-anchor="middle" font-size="13" style="fill:var(--muted)">la recta corta la curva en tres puntos</text>
+    </svg>`;
+    return {
+      hecho: 'Bitcoin halla un tercer punto sin resolver la cúbica',
+      parrafos: [
+        ['Las firmas de Bitcoin y de muchas conexiones seguras de internet se calculan sobre una curva elíptica, y la de Bitcoin tiene esta ecuación:',
+          { linea: ['y² = x³ + 7'] },
+          'Para «sumar» dos de sus puntos se traza la recta que pasa por ambos, y el resultado sale del tercer punto donde esa recta vuelve a cortar la curva.'],
+        ['En una curva de juguete, la recta reemplazada en la curva deja una cúbica cuyas raíces son las x de los tres cortes:',
+          { linea: ['y² = x³ + 1;   y = x + 1   ⇒   x³ − x² − 2x = 0'] },
+          `Las tres raíces suman −b/a, que aquí vale ${f(suma)}, y la tercera sale de restar las dos x conocidas:`,
+          { linea: [RA('x₃'), ` = ${f(suma)} − ${f(xs0[0])} − ${f(xs0[1])} = `, RA(f(x3))] },
+          'La computadora no resuelve la cúbica: le basta esa resta, hecha con números de 78 cifras.'],
+      ],
+      figura: { svg, alt: 'La curva y² = x³ + 1 y la recta y = x + 1, que la corta en tres puntos violeta: (0; 1), (2; 3) y (−1; 0).' },
+      pregunta: {
+        texto: `Al reemplazar otra recta en otra curva queda ${poli(Q)} = 0, y dos cortes tienen x = ${f(qr[0])} y x = ${f(qr[1])}. ¿Cuál es la x del tercero?`,
+        opciones: [
+          { id: 'c', texto: f(qr[2]), correcta: true },
+          { id: 'signo', texto: f(-qs - qr[0] - qr[1]), error: 'TAL-SIGNO-VIETE',
+            siFuera: `Bien restar las dos x conocidas. Pero la suma es −b/a: con b = ${f(Q[1])}, vale ${f(qs)}, no ${f(-qs)}.` },
+          { id: 'suma', texto: f(qs + qr[0] + qr[1]), error: 'TAL-VIETE-SUMA',
+            siFuera: `Bien partir de la suma, ${f(qs)}. Pero las dos x conocidas ya están dentro de esa suma: se restan, no se suman.` },
+          { id: 'total', texto: f(qs), error: 'TAL-VIETE-TOTAL',
+            siFuera: `Bien que las tres raíces suman ${f(qs)}. Pero ese es el total de las tres: falta quitarle las dos x que ya conoces.` },
+        ],
+        porque: `Las tres raíces suman −b/a = ${f(qs)}, y las conocidas suman ${f(qr[0] + qr[1])}, así que la tercera es ${f(qs)} − ${f(qr[0] + qr[1])} = ${f(qr[2])}; el producto, −d/a = ${f(-Q[3])}, lo confirma.`,
+      },
+      fuente: 'Curva secp256k1 de Bitcoin (SEC 2; Bitcoin Wiki); suma de puntos x₃ = λ² − x₁ − x₂ (Stanford, «Explicit addition formulae»).',
+    };
+  })();
+
+  const MUNDO_RACIONALES = (() => {
+    const giro = (3 - Math.sqrt(5)) / 2, grados = 360 * giro, P = x => x * x - 3 * x + 1;
+    const Q = x => x * x + 3 * x - 1, qr = (Math.sqrt(13) - 3) / 2;   // la pregunta: x² + 3x − 1 = 0, raíz ≈ 0,303
+    // Dos cabezas: con 2/5 de vuelta salen cinco rayos; con el giro del girasol, las semillas se reparten parejas.
+    const cabeza = (cx, frac, n) => { let s = ''; for (let k = 1; k <= n; k++) { const r = 5.6 * Math.sqrt(k), a = 2 * Math.PI * frac * k; s += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(118 + r * Math.sin(a)).toFixed(1)}" r="3.2" fill="currentColor"/>`; } return s; };
+    const svg = `<svg viewBox="0 0 320 250" width="320" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${cabeza(80, 2 / 5, 150)}
+      ${cabeza(240, giro, 150)}
+      <line x1="160" y1="20" x2="160" y2="215" style="stroke:var(--line)" stroke-width="2"/>
+      <text x="80" y="222" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">2/5 de vuelta</text>
+      <text x="80" y="242" text-anchor="middle" font-size="13" style="fill:var(--muted)">cinco rayos y huecos</text>
+      <text x="240" y="222" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">${f(giro, 3)} de vuelta</text>
+      <text x="240" y="242" text-anchor="middle" font-size="13" style="fill:var(--muted)">el giro del girasol</text>
+    </svg>`;
+    return {
+      hecho: 'El girasol reparte sus semillas con un giro irracional',
+      parrafos: [
+        `En la cabeza de un girasol, cada semilla nueva nace girada unos ${f(grados, 1)}° respecto de la anterior, que es casi exactamente ${f(giro, 3)} de vuelta. Si ese giro fuera una fracción como 2/5 de vuelta, la sexta semilla caería en la misma dirección que la primera, y las semillas formarían cinco rayos rectos con huecos vacíos entre ellos.`,
+        ['Esa parte de vuelta es una raíz de un polinomio con coeficientes enteros, y la lista de candidatos racionales que deja la regla es muy corta:',
+          { linea: ['x² − 3x + 1 = 0;   candidatos: ', NP('1'), ' y ', NP('−1')] },
+          { linea: [`P(1) = ${f(P(1))};   P(−1) = ${f(P(-1))}`] },
+          'Ninguno de los dos da 0, así que el giro no es una fracción: ninguna dirección se repite, y las semillas se reparten parejas, sin rayos ni huecos.'],
+      ],
+      figura: { svg, alt: 'Dos cabezas de girasol dibujadas con puntos: con un giro de 2/5 de vuelta las semillas forman cinco rayos con huecos; con el giro del girasol, de unos 0,382 de vuelta, se reparten parejas.' },
+      pregunta: {
+        texto: `En un modelo, otra planta gira cada hoja la parte de vuelta que cumple x² + 3x − 1 = 0, unos ${f(qr, 3)}. ¿Llegará alguna hoja a quedar justo encima de la primera?`,
+        orden: 'fijo',
+        opciones: [
+          { id: 'c', texto: 'No, porque ese giro no es una fracción', correcta: true },
+          { id: 'decimal', texto: `Sí, porque ${f(qr, 3)} es ${Math.round(qr * 1000)}/1000`, error: 'TAL-PQ-DECIMAL',
+            siFuera: `Bien que ${Math.round(qr * 1000)}/1000 es una fracción. Pero ${f(qr, 3)} es el giro redondeado; el exacto no es ninguna fracción, porque ningún candidato hace P = 0.` },
+          { id: 'enteros', texto: 'Sí, porque los coeficientes son enteros', error: 'TAL-PQ-ENTEROS',
+            siFuera: `Es cierto que los coeficientes son enteros. Pero eso solo da la lista de candidatos, 1 y −1, y P(1) = ${f(Q(1))} y P(−1) = ${f(Q(-1))}: ninguno es 0.` },
+          { id: 'todas', texto: 'No se sabe sin probar todas las fracciones', error: 'TAL-PQ-TODAS',
+            siFuera: 'Bien que hay infinitas fracciones. Pero la regla deja solo dos candidatos, 1 y −1, y basta probar esos dos para saberlo.' },
+        ],
+        porque: `Una fracción reducida que fuera raíz tendría arriba un divisor de −1 y abajo uno de 1: solo 1 o −1. P(1) = ${f(Q(1))} y P(−1) = ${f(Q(-1))}, así que el giro no se repite nunca.`,
+      },
+      fuente: 'H. Vogel, «A better way to construct the sunflower head», Mathematical Biosciences 44 (1979): giro de unos 137,5°.',
+    };
+  })();
+
+  const MUNDO_PAREJA = {
+    hecho: 'En cada saque, dos puntos del balón repiten su lugar',
+    parrafos: [
+      'En un partido de fútbol, el balón se coloca en el centro de la cancha para el primer saque y otra vez después de cada gol. Entre un saque y otro rueda, vuela y gira de muchas maneras, pero al volver al centro siempre hay dos puntos de su superficie justo donde estaban en el primer saque.',
+      ['Llevar el balón de una posición a la otra equivale a un solo giro alrededor de su centro, y ese giro se describe con una ecuación de tercer grado con coeficientes reales. Sus raíces no reales llegan en pareja, así que las tres raíces se reparten de una de estas dos formas:',
+        { linea: ['3 = ', RA('1 real'), ' + 2 no reales'] },
+        { linea: ['o bien   3 = ', RA('3 reales')] }],
+      ['Siempre queda al menos una raíz real, y en un giro como este una raíz real vale 1 y marca la recta que no se mueve, el eje. Los dos puntos donde ese eje sale del balón son los que no cambiaron de lugar, como demostró Leonhard Euler en 1775.'],
+    ],
+    pregunta: {
+      texto: 'El giro de una hoja sobre la mesa, alrededor de un punto, se describe con una ecuación de segundo grado con coeficientes reales. ¿Tiene siempre una raíz real?',
+      orden: 'fijo',
+      opciones: [
+        { id: 'c', texto: 'No siempre: sus dos raíces pueden ser una pareja no real', correcta: true },
+        { id: 'impar', texto: 'Sí, como la ecuación de tercer grado del balón', error: 'TAL-CONJ-IMPAR',
+          siFuera: 'Bien recordar que la de tercer grado siempre tiene una real. Pero eso pasa porque tres es impar: en grado 2, la pareja no real puede llevarse las dos raíces.' },
+        { id: 'coef', texto: 'Sí, porque sus coeficientes son reales', error: 'TAL-CONJ-COEF',
+          siFuera: 'Es cierto que sus coeficientes son reales. Pero eso solo obliga a que las raíces no reales lleguen en pareja, no a que haya una raíz real.' },
+        { id: 'nunca', texto: 'No, nunca tiene raíces reales', error: 'TAL-CONJ-NUNCA',
+          siFuera: 'Bien que puede no tener raíces reales. Pero a veces sí las tiene: si la hoja da media vuelta, por ejemplo, sus dos raíces son reales.' },
+      ],
+      porque: 'Con coeficientes reales, las raíces no reales llegan en pareja. En grado 3 una raíz se queda sin pareja y es real; en grado 2 la pareja puede ocupar las dos raíces, como en un giro de 90°.',
+    },
+    fuente: 'Teorema de rotación de Euler (1775); ejercicio «Fixed point on football», Wikiversity.',
+  };
+
+  const MUNDO_BICUAD = (() => {
+    const u1 = 16, u2 = 25, b = -(u1 + u2), c = u1 * u2;   // la pregunta: u² − 41u + 400 = 0
+    // Corte de una lente: el perfil es el mismo a los dos lados del centro; una altura marca dos puntos opuestos.
+    const X0 = 160, Y0 = 150, E = 26, z = r => 2.2 - 0.09 * r * r - 0.004 * r ** 4;
+    const pts = []; for (let i = 0; i <= 60; i++) { const r = -4.6 + i * 9.2 / 60; pts.push(`${(X0 + r * E).toFixed(1)} ${(Y0 - z(r) * E).toFixed(1)}`); }
+    const r0 = 3, h = z(r0);
+    const svg = `<svg viewBox="0 0 320 240" width="320" height="240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M${pts.join('L')}L${(X0 + 4.6 * E).toFixed(1)} ${Y0 + 22}L${(X0 - 4.6 * E).toFixed(1)} ${Y0 + 22}Z" style="fill:var(--muted)" fill-opacity=".18" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="${X0}" y1="40" x2="${X0}" y2="${Y0 + 30}" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="30" y1="${(Y0 - h * E).toFixed(1)}" x2="290" y2="${(Y0 - h * E).toFixed(1)}" style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="${X0 - r0 * E}" cy="${(Y0 - h * E).toFixed(1)}" r="7" style="fill:var(--c-f)"/>
+      <circle cx="${X0 + r0 * E}" cy="${(Y0 - h * E).toFixed(1)}" r="7" style="fill:var(--c-f)"/>
+      <text x="${X0 - r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">−r</text>
+      <text x="${X0 + r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">r</text>
+      <text x="${X0}" y="30" text-anchor="middle" font-size="13" style="fill:var(--muted)">centro</text>
+      <text x="160" y="212" text-anchor="middle" font-size="13" style="fill:var(--muted)">corte de una lente: la misma altura en r y en −r</text>
+    </svg>`;
+    return {
+      hecho: 'Las lentes del celular solo usan potencias pares',
+      parrafos: [
+        'Las lentes de la cámara de un celular son piezas de plástico moldeado que no son trozos de una esfera. Su perfil, la altura de la superficie a la distancia r del centro, se escribe con potencias pares de r: un término base que depende de r² y otros de ajuste con r⁴, r⁶ y r⁸.',
+        ['Como r y −r tienen el mismo cuadrado, el perfil sale igual a los dos lados del centro, y la lente queda redonda. ',
+          'Para buscar una altura se cambia r² por u, y cada u positivo da dos puntos opuestos del corte:',
+          { linea: [VA('u'), ' = r²   ⇒   r = √', VA('u'), '   o   r = −√', VA('u')] },
+          'Son los extremos de un mismo anillo, que tiene esa altura en toda su vuelta.'],
+      ],
+      figura: { svg, alt: 'Corte de una lente: su perfil es igual a los dos lados del centro, y una línea de altura fija lo corta en dos puntos violeta, r y −r.' },
+      pregunta: {
+        texto: `Al buscar una altura en el corte de una lente sale u² − ${f(-b)}u + ${f(c)} = 0, con u = r². ¿En cuántos puntos del corte tiene esa altura?`,
+        orden: 'fijo',
+        opciones: [
+          { id: 'c', texto: 'En 4 puntos', correcta: true },
+          { id: 'volver', texto: `En 2 puntos: ${f(u1)} y ${f(u2)}`, error: 'TAL-BICUAD-VOLVER',
+            siFuera: `Bien resolver en u: ${f(u1)} y ${f(u2)}. Pero u es r², y falta volver a r: cada valor positivo de u da dos puntos.` },
+          { id: 'positiva', texto: `En 2 puntos: r = ${f(Math.sqrt(u1))} y r = ${f(Math.sqrt(u2))}`, error: 'TAL-BICUAD-POSITIVA',
+            siFuera: `Bien volver a r. Pero r = −${f(Math.sqrt(u1))} y r = −${f(Math.sqrt(u2))} también son puntos del corte, al otro lado del centro.` },
+        ],
+        porque: `u² − ${f(-b)}u + ${f(c)} = (u − ${f(u1)})(u − ${f(u2)}). u = ${f(u1)} da r = ${f(Math.sqrt(u1))} y r = −${f(Math.sqrt(u1))}, y u = ${f(u2)} da r = ${f(Math.sqrt(u2))} y r = −${f(Math.sqrt(u2))}: cuatro puntos, en dos anillos.`,
+      },
+      fuente: 'T. Steinich y V. Blahnik (Zeiss), Advanced Optical Technologies 1 (2012); superficie «Even Asphere», Ansys OpticStudio.',
+    };
+  })();
+
+  const MUNDO_BINOMICA = (() => {
+    const mitad = Math.pow(0.5, 1 / 4), baja = Math.round((1 - mitad) * 100), den = 81, q = Math.pow(1 / den, 1 / 4);
+    return {
+      hecho: 'Una arteria algo angosta deja pasar mucha menos sangre',
+      parrafos: [
+        ['Por un vaso sanguíneo, con la misma presión, la sangre que pasa en cada segundo crece con la cuarta potencia del radio: es la ley de Poiseuille. Si una placa de grasa deja el radio de una arteria en la mitad, el flujo baja dieciséis veces, porque un medio a la cuarta es esto:',
+          { linea: ['(1/2)⁴ = 1/16'] }],
+        ['Al revés, para saber cuánto se estrecha el radio si el flujo queda en la mitad, se resuelve una ecuación de dos términos:',
+          { linea: ['x⁴ = 1/2   ⇒   x ≈ ', RA(f(mitad)), '   o   x ≈ ', RA(f(-mitad))] },
+          `Tiene dos raíces reales y opuestas y dos no reales, y solo la positiva es un radio. Basta que el radio baje un ${baja} % para que pase la mitad de la sangre.`],
+      ],
+      pregunta: {
+        texto: `Si el flujo de una arteria quedara en 1/${den} del normal, con la misma presión, el radio cumpliría x⁴ = 1/${den}. ¿Qué parte del radio normal le queda?`,
+        orden: 'fijo',
+        opciones: [
+          { id: 'c', texto: fr(1, Math.round(1 / q)), correcta: true },
+          { id: 'cuadrado', texto: fr(1, Math.round(1 / (q * q))), error: 'TAL-BIN-CUADRADO',
+            siFuera: `Bien que (1/${Math.round(1 / (q * q))})² da 1/${den}. Pero el exponente es 4: hace falta un número que a la cuarta, no al cuadrado, dé 1/${den}.` },
+          { id: 'negativa', texto: fr(-1, Math.round(1 / q)), error: 'TAL-BIN-NEGATIVA',
+            siFuera: `Es cierto que (−1/${Math.round(1 / q)})⁴ también da 1/${den}: es la otra raíz real. Pero un radio no puede ser negativo, así que no sirve aquí.` },
+          { id: 'lineal', texto: fr(1, den), error: 'TAL-BIN-LINEAL',
+            siFuera: 'Bien pensar que el radio se achica. Pero el flujo cambia con la cuarta potencia del radio, no en la misma proporción que el radio.' },
+        ],
+        porque: `En x⁴ = 1/${den}, n = 4 es par y el número es positivo: hay dos raíces reales opuestas, 1/${Math.round(1 / q)} y −1/${Math.round(1 / q)}. Solo 1/${Math.round(1 / q)} es un radio; las otras dos raíces no son reales.`,
+      },
+      fuente: 'OpenStax, College Physics 2e, §12.4 «Viscosity and Laminar Flow; Poiseuille’s Law»: el flujo crece con r⁴.',
+    };
+  })();
+
   const grado = {
     id: 'grado-raices',
     titulo: 'Raíces y grado',
@@ -524,6 +783,7 @@
         alt: 'x³ − x² + 4x − 4 = (x − 1)(x² + 4): una raíz real y dos no reales; 1 + 2 = 3, el grado' }),
       voz: 'La gráfica solo muestra las reales; el grado las cuenta todas.',
     },
+    mundo: MUNDO_GRADO,
     // Así se resuelve: cuántas reales y cuántas no reales de un P factorizado. «Ahora tú» pide el total, las reales
     // distintas, las no reales con Δ y el número de una raíz triple.
     resuelve: {
@@ -866,6 +1126,7 @@
       dibujo: TB({ columnas: ['de las raíces', 'se lee en P'], colorCol: ['f', 'o'], filas: [['suma', '−b/a'], ['productos de a dos', 'c/a'], ['producto', '−d/a']],
         alt: 'La suma de las raíces es −b/a; los productos de a dos suman c/a; el producto es −d/a' }),
     },
+    mundo: MUNDO_VIETE,
     // Así se resuelve: la suma de cuadrados de las raíces. «Ahora tú» pide la suma, el producto, la suma de inversos y el
     // coeficiente de x con dos raíces dadas.
     resuelve: {
@@ -1216,6 +1477,7 @@
       voz: 'La lista es corta, pero cada candidato se comprueba.',
       dibujo: cuaderno3(PJ3, -1, 2),
     },
+    mundo: MUNDO_RACIONALES,
     // Así se resuelve: la raíz no entera de una cúbica con principal 2 o 3. «Ahora tú» pide cuál no puede ser, cuántos
     // candidatos hay, las otras dos raíces y la arista mayor de una caja.
     resuelve: {
@@ -1550,6 +1812,7 @@
       condicion: 'para la pareja con √, los coeficientes son enteros o fracciones; para la pareja con i, basta que sean reales.',
       voz: 'La conjugada conserva el número sin √ ni i y cambia el signo de lo que lleva √ o i.',
     },
+    mundo: MUNDO_PAREJA,
     // Así se resuelve: la cúbica mónica con una raíz no real y una real. «Ahora tú» pide la compañera, el factor de grado
     // 2, el menor grado y la raíz real con el término independiente.
     resuelve: {
@@ -1892,6 +2155,7 @@
       condicion: 't = x + 1/x sirve si la ecuación se lee igual al revés; entre x², x² + 1/x² = t² − 2.',
       voz: 'Al final, siempre se vuelve a x.',
     },
+    mundo: MUNDO_BICUAD,
     // Así se resuelve: todas las raíces de una bicuadrada con u enteros cuadrados. «Ahora tú» pide cuántas son reales, la
     // mayor, la ecuación en t de una recíproca y la diferencia de precios.
     resuelve: {
@@ -2233,6 +2497,7 @@
       voz: 'Factoriza: un trinomio con discriminante negativo (Δ = b² − 4ac < 0) no da raíces reales.',
       dibujo: TB({ columnas: ['n', 'número > 0', 'número < 0'], filas: [['impar', '1 real', '1 real'], ['par', '2 reales opuestas', 'ninguna real']], alt: 'Raíces reales de xⁿ igual a un número: con n impar, una; con n par, dos si el número es positivo y ninguna si es negativo' }),
     },
+    mundo: MUNDO_BINOMICA,
     // Así se resuelve: las tres raíces de x³ = ±k³. «Ahora tú» pide cuántas reales, cuántas no reales, el producto de
     // las no reales de x³ = ±k³ y el producto de las cuatro raíces de x⁴ = k⁴.
     resuelve: {
