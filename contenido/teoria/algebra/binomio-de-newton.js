@@ -356,6 +356,239 @@
       respuesta: [letra('C'), ', ', BU('20a³b³')] },
   ];
 
+  // ---------- «En el mundo» de las seis ideas (pase del 29 nov; docs/teoria.md, 4k) ----------
+  // Un hecho real que la regla de cada idea explica, con su fuente, y una pregunta que se responde con esa regla en otro
+  // caso. Ninguno repite las tres monedas de la apertura ni los objetos de los ejemplos (cenefas, losetas), ninguno trae
+  // la respuesta de una Predice (Teoria.problemas, regla mundo-predice) y las cuentas las hace el código. Contextos
+  // distintos en cada idea: el campo (trigo), el laboratorio (cloro), la medicina (PCR), la lectura (braille), la
+  // electricidad (líneas de alta tensión) y el celular (PIN). Datos verificados en la web el 29 nov:
+  //   1. Nilsson-Ehle (1909, Kreuzungsuntersuchungen an Hafer und Weizen): tres genes de dos alelos, efecto sumado, y en
+  //      la segunda generación siete tonos de grano en 1:6:15:20:15:6:1, 63 rojos por 1 blanco (Pierce, Genetics
+  //      Essentials, 3.ª ed., cap. 17, «Kernel color in wheat»). Cada planta de esa generación recibe seis copias, cada
+  //      una roja o blanca con la misma probabilidad: el número de rojas sigue la fila 6 de Pascal.
+  //   2. Cloro: 75,76 % de cloro-35 y 24,24 % de cloro-37 (CIAAW), más o menos 3 a 1; con dos cloros, los picos M, M + 2
+  //      y M + 4 del espectro de masas en 9:6:1 (Chemguide, «The M+2 peak»; LibreTexts, compuestos con halógenos). Con
+  //      tres cloros, (3 + 1)³ da 27:27:9:1 (con las abundancias exactas, 100 : 96 : 31 : 3).
+  //   3. Regla de Wallace (Wallace y otros, Nucleic Acids Research 6: 3543-3557, 1979): Td = 2(A + T) + 4(G + C) °C,
+  //      solo para cebadores cortos (guía de cebadores de Cornell; OpenWetWare, «Primer Tm estimation methods»). El
+  //      cebador de 14 letras y el de 12 son casos propios. La PCR es la prueba molecular de la covid-19.
+  //   4. Celda de braille: 6 puntos, 64 combinaciones contando la vacía; braille de 8 puntos, 256 (BANA, «Eight-dot
+  //      braille»; Wikipedia, «Braille Patterns»). Las cifras son las letras de la a a la j después del signo de número
+  //      (⠼, puntos 3-4-5-6, el mismo en el braille del español). Las 27 letras del español con sus mayúsculas y las 10
+  //      cifras ya suman 64, más que las 63 celdas con algún punto.
+  //   5. Apagón del 14 ago 2003 (U.S.-Canada Power System Outage Task Force, informe final, abril de 2004): tres líneas de
+  //      345 kV de FirstEnergy en Ohio tocaron árboles sin podar; el calor, el poco viento y la corriente las hacen
+  //      colgar más (presentación de la FERC sobre el informe); unos 50 millones de personas sin luz. El vano de 300 m
+  //      y el modelo de dos tramos rectos son propios: con él, el sobrante es f²/150 (la catenaria real da 8f²/900, el
+  //      mismo crecimiento con f²).
+  //   6. B. Schneier, «Improving the Security of Four-Digit PINs on Cell Phones» (blog, enero de 2012): las huellas de la
+  //      pantalla dejan 24 órdenes si el PIN tiene cuatro dígitos distintos y 36 si repite uno. La pregunta de dos
+  //      teclas (14) es un caso propio.
+  const MUNDO_TRIGO = (() => {
+    const n = 6, filaT = fila(n);
+    return {
+      hecho: 'Los siete tonos del grano de trigo',
+      parrafos: [
+        'En 1909, el genetista Herman Nilsson-Ehle cruzó un trigo de grano rojo oscuro con uno de grano blanco, y después cruzó entre sí a las hijas. En la generación siguiente salieron granos de siete tonos, del rojo oscuro al blanco, y solo 1 de cada 64 plantas dio granos tan blancos como los de la planta inicial.',
+        ['El color lo deciden tres genes, y cada planta recibe seis copias de ellos, cada una roja o blanca, como seis paréntesis donde se elige ', PA('a'), ', la copia roja, o ', SB('b'), ', la blanca. Los coeficientes cuentan de cuántas maneras se reúne cada tono:',
+          { linea: ['(', PA('a'), ' + ', SB('b'), ')⁶ = ', ...filaT.map((c, k) => [k ? ' + ' : '', c === 1 ? '' : BU(c), ...ab(n, k)]).flat()] },
+        ],
+        'Cuantas más copias rojas recibe una planta, más oscuro sale su grano. Los tonos del medio se forman de muchas maneras y los extremos de una sola, así que casi todos los granos salen de un rojo intermedio, y el rojo más oscuro es tan raro como el blanco.',
+      ],
+      pregunta: {
+        texto: 'En esa misma cruza, ¿qué parte de las plantas da granos con cinco copias blancas y una sola copia roja?',
+        opciones: [
+          { id: 'c', texto: `${filaT[5]} de cada 64`, correcta: true },
+          { id: 'equi', texto: '1 de cada 7', error: 'TAL-BN-EQUI', siFuera: 'Bien que haya siete tonos posibles, de cero a seis copias rojas. Pero los tonos no salen igual de seguido: cada uno sale de tantas maneras como dice su coeficiente.' },
+          { id: 'exp', texto: '5 de cada 64', error: 'TAL-BN-EXPONENTES', siFuera: 'Bien contar entre 64. Pero el 5 es cuántas copias blancas hay, el exponente de b; el coeficiente cuenta de cuántas maneras se elige cuál copia es la roja.' },
+          { id: 'uno', texto: '1 de cada 64, como el blanco', error: 'DIS', siFuera: 'Bien que se parezca al grano blanco, que sale de una sola manera. Pero con una copia roja hay varias maneras, una por cada copia que puede ser la roja.' },
+        ],
+        porque: `Cinco blancas y una roja es el término ${filaT[5]}ab⁵: la copia roja puede ser cualquiera de las seis. Es el mismo ${filaT[1]} de cinco rojas y una blanca, porque elegir la roja deja dichas las blancas.`,
+      },
+      fuente: 'H. Nilsson-Ehle (1909), color del grano de trigo: siete tonos en 1:6:15:20:15:6:1 (Pierce, Genetics Essentials, cap. 17).',
+    };
+  })();
+
+  const MUNDO_CLORO = (() => {
+    const pesos = n => fila(n).map((c, k) => c * 3 ** (n - k));   // (3 + 1)ⁿ: k cloros pesados
+    const dos = pesos(2), tres = pesos(3);
+    // El espectro de un compuesto con dos cloros: tres barras en M, M + 2 y M + 4, de alto 9, 6 y 1 (misma escala).
+    const U = 20, BASE = 220;
+    const barras = dos.map((h, i) => {
+      const x = 70 + i * 80;
+      return `<rect x="${x}" y="${BASE - h * U}" width="40" height="${h * U}" rx="3" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".3" stroke-width="2"/>
+      <text x="${x + 20}" y="${BASE - h * U - 8}" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--c-f)">${h}</text>
+      <text x="${x + 20}" y="${BASE + 24}" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${i ? `M + ${2 * i}` : 'M'}</text>`;
+    }).join('');
+    const svg = `<svg viewBox="0 0 300 280" width="300" height="280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="50" y1="${BASE}" x2="270" y2="${BASE}" stroke="currentColor" stroke-width="2.5"/>
+      ${barras}
+      <text x="150" y="${BASE + 50}" text-anchor="middle" font-size="13" style="fill:var(--muted)">masa de la molécula, con dos átomos de cloro</text>
+    </svg>`;
+    return {
+      hecho: 'El cloro deja una firma de tres picos',
+      parrafos: [
+        'El cloro mezcla dos isótopos: de cada 100 átomos, unos 76 son de cloro-35 y unos 24 de cloro-37, más o menos 3 a 1. Por eso el espectrómetro de masas, la máquina que mide la masa de cada molécula, ve tres masas en un compuesto con dos cloros, separadas por 2 unidades.',
+        ['Cada cloro es un paréntesis que elige el liviano, que cuenta ', PA('3'), ', o el pesado, que cuenta ', SB('1'), ', y cada término lleva esos números elevados con su exponente:',
+          { linea: ['(', PA('3'), ' + ', SB('1'), ')² = ', PA('3²'), ' + 2 · ', PA('3'), ' · ', SB('1'), ' + ', SB('1²'), ' = ', BU(dos[0]), ' + ', BU(dos[1]), ' + ', BU(dos[2])] },
+          `La altura de cada pico dice cuántas moléculas tienen esa masa, y las tres quedan cerca de ${dos[0]}, ${dos[1]} y ${dos[2]}: con esa firma, un laboratorio sabe cuántos cloros trae una molécula.`],
+      ],
+      figura: { svg, alt: `Un espectro de masas con tres barras: en M, con dos cloros livianos, de alto ${dos[0]}; en M + 2, con uno de cada uno, de alto ${dos[1]}; y en M + 4, con dos pesados, de alto ${dos[2]}.` },
+      pregunta: {
+        texto: 'Una molécula con tres átomos de cloro, como el cloroformo, deja cuatro picos. ¿Qué alturas tienen, más o menos?',
+        opciones: [
+          { id: 'c', texto: `${tres.join(', ').replace(/, (\d+)$/, ' y $1')}`, correcta: true },
+          { id: 'blo', texto: '1, 3, 3 y 1', error: 'BLO', siFuera: 'Bien los coeficientes del cubo, 1, 3, 3 y 1. Pero el cloro liviano entra con su 3 cada vez que se elige, así que el primer pico es 3³ y no 1.' },
+          { id: 'fac', texto: '27, 9, 3 y 1', error: 'FAC', siFuera: 'Bien las potencias de 3, que salen de los cloros livianos. Pero falta el coeficiente: dos livianos y un pesado salen de tres maneras, según cuál cloro sea el pesado.' },
+        ],
+        porque: `Con tres cloros se eleva (3 + 1) al cubo: 1 · 27, 3 · 9, 3 · 3 y 1 · 1 dan ${tres.join(', ').replace(/, (\d+)$/, ' y $1')}, así que los dos primeros picos quedan casi iguales.`,
+      },
+      fuente: 'CIAAW: cloro-35 75,76 % y cloro-37 24,24 %; picos 9:6:1 con dos cloros (Chemguide, «The M+2 peak»).',
+    };
+  })();
+
+  const MUNDO_PCR = (() => {
+    const n = 14, T = 44, k = (T - 2 * n) / 2, T2 = T + 1;
+    return {
+      hecho: 'Las letras G y C sostienen más el ADN',
+      parrafos: [
+        'La prueba molecular PCR, la que detecta la covid-19, copia un trozo de ADN con cebadores, hebras cortas que se pegan al ADN buscado y se sueltan al calentarse. Un par G con C se sostiene con tres puentes de hidrógeno y un par A con T, con dos, así que cada G o C retrasa la separación.',
+        ['Para cebadores cortos, los laboratorios usan la regla de Wallace: cada A o T suma 2 °C y cada G o C suma 4 °C. Es como elevar un binomio a la cantidad n de letras, donde cada letra elige ', PA('x²'), ' o ', SB('x⁴'), ', y el exponente del término con ', SB('k'), ' letras G o C es la temperatura:',
+          { linea: ['(', PA('x²'), ' + ', SB('x⁴'), ')ⁿ   →   2(n − ', SB('k'), ') + 4', SB('k'), ' = 2n + 2', SB('k')] }],
+        [`Con ${n} letras el exponente es ${2 * n} + 2k, y para que el cebador se suelte a ${T} °C:`,
+          { linea: [`${2 * n} + 2`, SB('k'), ` = ${T}   →   `, SB('k'), ` = ${k}`] },
+          `Para ${T2} °C, k saldría ${f((T2 - 2 * n) / 2, 1)}, que no es natural, de modo que con esta regla ningún cebador de ${n} letras se suelta a ${T2} °C.`],
+      ],
+      pregunta: {
+        texto: 'Un cebador corto de 12 letras debe soltarse a 38 °C según la regla de Wallace. ¿Cuántas letras G o C necesita?',
+        opciones: [
+          { id: 'c', texto: String((38 - 24) / 2), correcta: true },
+          { id: 'mitad', texto: '6, la mitad de las letras', error: 'TAL-BN-MITAD', siFuera: 'Mitad y mitad es un buen punto de partida, pero con 6 letras G o C el exponente es 24 + 12 = 36: ese cebador se suelta a 36 °C.' },
+          { id: 'cuatro', texto: '9 o 10, porque 38 entre 4 da 9,5', error: 'TAL-BN-UNO', siFuera: 'Bien que cada G o C sume 4. Pero las letras A o T también suman 2 cada una: el exponente es 2(12 − k) + 4k, no solo 4k.' },
+          { id: 'dos', texto: '19, porque 38 entre 2 da 19', error: 'TAL-BN-UNO', siFuera: 'Bien que cada letra sume al menos 2. Pero 19 letras no caben en un cebador de 12: las que suman 4 son las G o C.' },
+        ],
+        porque: 'Con 12 letras el exponente es 24 + 2k; igualado a 38 da 2k = 14 y k = 7, un número natural, así que ese cebador existe.',
+      },
+      fuente: 'Wallace y otros (1979), Nucleic Acids Research 6: 3543: Td = 2(A + T) + 4(G + C); guía de cebadores de Cornell.',
+    };
+  })();
+
+  const MUNDO_BRAILLE = (() => {
+    const n = 6, celdas = 2 ** n, letras = 27, cifras = 10;
+    // Dos celdas: el signo de número (puntos 3, 4, 5 y 6) y la a (punto 1), que juntas se leen 1.
+    const celda = (x0, puntos, rotulo) => [0, 1].map(col => [0, 1, 2].map(fil => {
+      const p = col * 3 + fil + 1, cx = x0 + col * 34, cy = 60 + fil * 40, on = puntos.includes(p);
+      return on ? `<circle cx="${cx}" cy="${cy}" r="12" style="fill:var(--c-o);stroke:var(--c-o)" stroke-width="2"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="9" fill="none" style="stroke:var(--c-i)" stroke-width="2"/>`;
+    }).join('')).join('') + `<text x="${x0 + 17}" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${rotulo}</text>`;
+    const svg = `<svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="50" y="36" width="82" height="136" rx="10" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+      <rect x="168" y="36" width="82" height="136" rx="10" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+      ${celda(74, [3, 4, 5, 6], 'signo de número')}
+      ${celda(192, [1], 'a')}
+      <text x="150" y="236" text-anchor="middle" font-size="14" style="fill:var(--muted)">juntas se leen 1; lleno es relieve</text>
+    </svg>`;
+    return {
+      hecho: 'Por qué el braille necesita un signo de número',
+      parrafos: [
+        'Una celda de braille tiene seis puntos en dos columnas, y cada punto va en relieve o queda plano. Como las celdas no alcanzan para todo, el braille escribe las cifras del 1 al 0 con las letras de la a a la j, puestas después de un signo de número, y marca cada mayúscula con otro signo delante.',
+        ['Cada punto es un paréntesis que elige ', PA('relieve'), ' o ', SB('plano'), ', así que las celdas son los términos del desarrollo de (a + b)⁶, y para contarlas todas se pone cada letra igual a 1:',
+          { linea: [BU('S'), ` = (1 + 1)⁶ = 2⁶ = `, BU(celdas)] }],
+        `Son ${celdas} celdas contando la vacía, que sirve de espacio, y ${celdas - 1} con algún punto, mientras que las ${letras} letras del español, sus ${letras} mayúsculas y las ${cifras} cifras ya suman ${2 * letras + cifras}, sin contar las vocales con tilde.`,
+      ],
+      figura: { svg, alt: 'Dos celdas de braille de seis puntos: el signo de número, con cuatro puntos en relieve, y la letra a, con uno solo. Juntas se leen como la cifra 1.' },
+      pregunta: {
+        texto: 'El braille de computadora usa celdas de ocho puntos. ¿Cuántas celdas distintas hay, contando la vacía?',
+        opciones: [
+          { id: 'c', texto: f(2 ** 8, 0), correcta: true },
+          { id: 'grupos', texto: '9', error: 'TAL-BN-TERMINOS', siFuera: 'Es cierto que hay 9 grupos, de cero a ocho puntos en relieve, porque (a + b)⁸ tiene 9 términos. Pero cada grupo tiene varias celdas, y la suma las cuenta todas.' },
+          { id: 'doble', texto: '16', error: 'TAL-BN-DOS', siFuera: 'Bien que cada punto dé dos posibilidades. Pero las posibilidades de los ocho puntos se multiplican entre sí, 2 · 2 · … · 2, y no se suman.' },
+          { id: 'ord', texto: f(fact(8), 0), error: 'ORD', siFuera: '8! cuenta las maneras de ordenar ocho cosas distintas, pero aquí no se ordena nada: cada punto solo elige entre relieve y plano.' },
+        ],
+        porque: `Cada uno de los ocho puntos elige relieve o plano; con cada letra igual a 1, (1 + 1)⁸ = 2⁸ = ${f(2 ** 8, 0)} suma todas las celdas.`,
+      },
+      fuente: 'Braille: celda de 6 puntos con 64 combinaciones, contando la vacía, y braille de 8 puntos con 256 (BANA, «Eight-dot braille»).',
+    };
+  })();
+
+  const MUNDO_CABLE = (() => {
+    const s = 300, m = s / 2, sobra = fl => fl * fl / m, f1 = 6, f2 = 9, f3 = f1 * Math.SQRT2;
+    // Dos torres a 300 m y el cable en dos tramos rectos que bajan f en el medio (la flecha, agrandada).
+    const svg = `<svg viewBox="0 0 300 220" width="300" height="220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M30 170 L40 40 L50 170 M270 170 L260 40 L250 170" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="20" y1="170" x2="280" y2="170" style="stroke:var(--line)" stroke-width="2"/>
+      <line x1="40" y1="40" x2="260" y2="40" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path d="M40 40 L150 100 L260 40" fill="none" style="stroke:var(--c-o)" stroke-width="3"/>
+      <line x1="150" y1="40" x2="150" y2="100" style="stroke:var(--c-f)" stroke-width="2.5"/>
+      <text x="160" y="76" font-size="20" font-weight="800" style="fill:var(--c-f)">f</text>
+      <text x="95" y="32" text-anchor="middle" font-size="14" fill="currentColor">150 m</text>
+      <text x="205" y="32" text-anchor="middle" font-size="14" fill="currentColor">150 m</text>
+      <text x="150" y="200" text-anchor="middle" font-size="13" style="fill:var(--muted)">un vano de 300 m; la flecha va agrandada</text>
+    </svg>`;
+    return {
+      hecho: 'Unos centímetros de cable bajan metros la línea',
+      parrafos: [
+        'El 14 de agosto de 2003, tres líneas de alta tensión de Ohio, alargadas por el calor del verano y por la corriente que llevaban, bajaron hasta tocar árboles que no se habían podado y se apagaron. Esas fallas empezaron el apagón que dejó sin luz a unos 50 millones de personas en Estados Unidos y Canadá.',
+        ['Si el cable bajara en dos tramos rectos, cada mitad de un vano de 300 m con una flecha ', BU('f'), ', lo que baja en el medio, mediría por Pitágoras una raíz de exponente 1/2:',
+          { linea: [{ raiz: [`${m}² + `, BU('f'), '²'] }, ` = ${m} · `, { sup: ['(1 + x)', '1/2'] }, ` ≈ ${m} · (1 + x/2)`] },
+          `Aquí x es el cuadrado de f entre ${m}, tan chico que los términos siguientes casi no pesan.`],
+        ['Al juntar las dos mitades, el cable sobrante, lo que mide de más sobre los 300 m del vano, crece con el cuadrado de la flecha:',
+          { linea: [`sobrante ≈ 2 · ${m} · x/2 = `, BU('f'), `²/${m}`] },
+          { linea: [BU('f'), ` = ${f1} m   →   ${f1 * f1}/${m} = ${f(sobra(f1), 2)} m`] },
+          { linea: [BU('f'), ` = ${f2} m   →   ${f2 * f2}/${m} = ${f(sobra(f2), 2)} m`] },
+          `Bastan ${f((sobra(f2) - sobra(f1)) * 100, 0)} cm más de cable para que la flecha pase de ${f1} m a ${f2} m, y por eso un cable que el calor alarga un poco puede llegar a las ramas.`],
+      ],
+      figura: { svg, alt: 'Dos torres a 300 m una de otra y un cable que baja en dos tramos rectos hasta una flecha f en el medio; cada mitad cubre 150 m.' },
+      pregunta: {
+        texto: `En ese vano de 300 m, con ${f(sobra(f1) * 100, 0)} cm de cable sobrante, la flecha es de ${f1} m. ¿Cuánto baja si el sobrante se duplica?`,
+        opciones: [
+          { id: 'c', texto: `Unos ${f(f3, 1)} m`, correcta: true },
+          { id: 'doble', texto: `${2 * f1} m, el doble`, error: 'TAL-BN-PROP', siFuera: 'Bien que la flecha crezca con el sobrante. Pero el sobrante es f²/150: crece con el cuadrado de la flecha, así que al doble de sobrante la flecha crece menos que al doble.' },
+          { id: 'poco', texto: `Unos ${f(f1 + 0.2, 1)} m, casi igual`, error: 'TAL-BN-POCO', siFuera: `Bien que ${f(sobra(f1) * 100, 0)} cm sean poco al lado de 300 m. Pero la flecha no crece como el largo del cable, sino como la raíz del sobrante, y al duplicarlo crece bastante.` },
+          { id: 'cuad', texto: `${4 * f1} m, el cuádruple`, error: 'TAL-BN-CUAD', siFuera: 'Bien que haya un cuadrado en la cuenta. Pero el cuadrado está en la flecha: es el sobrante el que crece con f², así que la flecha crece con la raíz.' },
+        ],
+        porque: `Como el sobrante es f²/150, duplicarlo duplica f², y la flecha queda multiplicada por √2: ${f1} · √2 ≈ ${f(f3, 1)} m.`,
+      },
+      fuente: 'U.S.-Canada Power System Outage Task Force, informe final del apagón del 14 de agosto de 2003 (abril de 2004).',
+    };
+  })();
+
+  const MUNDO_PIN = (() => {
+    const tres = fact(4) / (fact(2) * fact(1) * fact(1)), dosTeclas = 2 * (fact(4) / fact(3)) + fact(4) / (fact(2) * fact(2));
+    // El teclado del celular con huellas en el 1 (dos veces), el 2 y el 3.
+    const tecla = (x, y, t, c) => `<rect x="${x}" y="${y}" width="56" height="44" rx="8" ${c ? `style="fill:var(--${c});stroke:var(--${c})" fill-opacity=".28"` : 'fill="none" style="stroke:var(--line)"'} stroke-width="2"/>
+      <text x="${x + 28}" y="${y + 29}" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${t}</text>`;
+    const marca = { 1: 'c-o', 2: 'c-i', 3: 'c-d' };
+    const teclas = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d, i) => tecla(60 + (i % 3) * 64, 20 + Math.floor(i / 3) * 52, d, marca[d])).join('') + tecla(124, 176, 0);
+    const svg = `<svg viewBox="0 0 300 260" width="300" height="260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${teclas}
+      <text x="150" y="248" text-anchor="middle" font-size="13" style="fill:var(--muted)">huellas en el 1, el 2 y el 3, sin el orden</text>
+    </svg>`;
+    return {
+      hecho: 'Un dígito repetido protege un poco más el PIN',
+      parrafos: [
+        `Los dedos dejan huellas en la pantalla del celular, y quien la mira contra la luz puede ver qué teclas se tocaron, aunque no en qué orden. En 2012, el experto en seguridad Bruce Schneier explicó que un PIN de cuatro dígitos distintos deja ${fact(4)} órdenes por probar, mientras que uno que repite un dígito deja ${3 * tres}.`,
+        ['Las huellas de un PIN como 1231 marcan tres teclas, y uno de los tres dígitos va dos veces. Cada lugar del PIN es un paréntesis que elige ', PA('1'), ', ', SB('2'), ' o ', TC('3'), ', como a, b y c; si el repetido es el 1, el PIN es un término a²bc, cuyo coeficiente cuenta los órdenes:',
+          { linea: [{ frac: ['4!', '2! · 1! · 1!'] }, ' = ', BU(tres)] }],
+        ['Como cualquiera de los tres dígitos puede ser el repetido, la cuenta se multiplica por 3:',
+          { linea: [`3 · `, BU(tres), ` = ${3 * tres}`] },
+          `Quedan ${3 * tres} PIN posibles, más que los ${fact(4)} de cuatro dígitos distintos, y quien intenta adivinar el PIN tiene más trabajo.`],
+      ],
+      figura: { svg, alt: 'El teclado numérico de un celular con huellas en tres teclas: el 1, el 2 y el 3. Las huellas dicen qué teclas se usaron, pero no en qué orden.' },
+      pregunta: {
+        texto: 'Si las huellas marcan solo dos teclas, ¿cuántos PIN de cuatro dígitos son posibles?',
+        opciones: [
+          { id: 'c', texto: String(dosTeclas), correcta: true },
+          { id: 'mitad', texto: String(fact(4) / (fact(2) * fact(2))), error: 'TAL-BN-MITAD', siFuera: 'Bien contar 4!/(2! · 2!) = 6 para dos y dos. Pero también puede ir uno tres veces y el otro una, a³b o ab³, con 4 órdenes cada uno.' },
+          { id: 'todos', texto: String(2 ** 4), error: 'TAL-BN-DOS', siFuera: 'Bien que cada lugar elija entre dos teclas: son 2⁴ = 16. Pero dos de esos, como 1111, dejarían una sola huella, y aquí se ven dos.' },
+          { id: 'ord', texto: String(fact(4)), error: 'ORD', siFuera: '4! = 24 sirve con cuatro dígitos distintos. Aquí se repiten, y cambiar entre sí dos dígitos iguales no da otro PIN.' },
+        ],
+        porque: `Con dos teclas, el PIN es a³b, a²b² o ab³: 4 + 6 + 4 = ${dosTeclas} órdenes, cada uno contado como 4! entre los factoriales de sus exponentes.`,
+      },
+      fuente: 'B. Schneier, «Improving the Security of Four-Digit PINs on Cell Phones» (2012): 24 órdenes con cuatro dígitos y 36 con tres.',
+    };
+  })();
+
   const pascal = {
     id: 'pascal-elecciones',
     titulo: 'Elegir en cada paréntesis',
@@ -443,6 +676,8 @@
         alt: 'Triángulo de Pascal hasta la fila 5: 1, 5, 10, 10, 5, 1; el 10 suma el 4 y el 6 de arriba' }),
       voz: 'En el triángulo de Pascal, cada número suma los dos de encima.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_TRIGO,
     // Así se resuelve: el coeficiente de un término de (x + y)ⁿ, con la simetría para la cuenta corta. «Ahora tú» pide el
     // coeficiente en (a + b)ⁿ, la fila siguiente de Pascal, las cenefas y n desde dos coeficientes iguales.
     resuelve: {
@@ -793,6 +1028,8 @@
         alt: 'Los siete términos de (x − 2)⁶ con su lugar y su k: x⁶, −12x⁵, 60x⁴, −160x³, 240x², −192x y 64' }),
       voz: 'Es el binomio de Newton: el lugar va uno adelante de las veces de b.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_CLORO,
     // Así se resuelve: el término de un lugar de (2x + q)ⁿ. «Ahora tú» pide el término de (x ± q)ⁿ o (px ± q)ⁿ, un
     // coeficiente con signo, el lugar de un término y n desde un término.
     resuelve: {
@@ -1144,6 +1381,8 @@
       dibujo: CE({ objeto: 'grupos', letras: ['x²', '1/x'], filas: [0, 1, 2, 3, 4, 5, 6].map(k => ({ patron: patrones(6, k)[0], rotulo: lasN(k), cuenta: 12 - 3 * k === 0 ? 'exponente 0' : `x${sup(12 - 3 * k)}` })) }),
       voz: 'Primero el exponente en función de k; después, igualar.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_PCR,
     // Así se resuelve: el término independiente de (c·xᵖ + 1/x^q)ⁿ, con número en a. «Ahora tú» pide el independiente de
     // (xᵖ + c/x^q)ⁿ, un coeficiente de xᵐ, si existe y dónde, y n desde el lugar.
     resuelve: {
@@ -1458,6 +1697,8 @@
       dibujo: CE(gruposN(4, { abajo: [['S = 1 + 4 + 6 + 4 + 1 = 16 = 2⁴', 'f', 700]] })),
       voz: 'Todas las cenefas de n losetas son 2ⁿ.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_BRAILLE,
     // Así se resuelve: la suma de coeficientes de un binomio con dos letras. «Ahora tú» pide cuántos términos, el central,
     // la suma de (px + q)ⁿ y cuántos términos desde la suma.
     resuelve: {
@@ -1800,6 +2041,8 @@
       condicion: 'x está entre −1 y 1, para que la suma se acerque al valor exacto. Con α natural, en k = α + 1 el factor (α − k + 1)/k vale 0 y corta el desarrollo.',
       voz: 'La misma cuenta del combinatorio, con α arriba.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_CABLE,
     // Así se resuelve: el coeficiente de x² en (1 + cx)^α. «Ahora tú» pide el de x² y el de x³ en (1 + x) elevado a α, cuántos
     // términos tiene y una aproximación con tres términos.
     resuelve: {
@@ -2124,6 +2367,8 @@
         abajo: [['4!/(2! 1! 1!) = 12;  4!/4! = 1', 'f', 700]] }),
       voz: 'n! ordena todo; cada color repetido se divide.',
     },
+    // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO).
+    mundo: MUNDO_PIN,
     // Así se resuelve: un coeficiente de (x + y + m)ⁿ, con el número elevado. «Ahora tú» pide el de (a + b + c)ⁿ, cuántos
     // términos, el de (x + my + z)ⁿ y la suma de coeficientes con signos.
     resuelve: {
