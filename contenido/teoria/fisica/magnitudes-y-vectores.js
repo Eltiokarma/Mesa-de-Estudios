@@ -46,6 +46,7 @@
  *   CONV-UNO un solo factor · CONV-INVERSO factor al revés · CONV-CUADRADO olvida elevar el factor
  *   CONV-CUBO eleva al cubo un factor de área (o al cuadrado uno de volumen) · CONV-PREFIJO confunde el valor de un prefijo
  *   DIM-UNO cree que basta un término · DIM-SUMA suma las dimensiones · DIM-NUMERO cree que un número suelto cambia la dimensión
+ *   CONV-SIN-FACTOR cambia la unidad sin el factor · DIM-INTUICION mete en la fórmula una magnitud porque «influye» («En el mundo»)
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -251,6 +252,95 @@
       respuesta: [dR('No'), ': va a 250 m/s; el sonido, a unos 340 m/s'] },
   ];
 
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí y de la apertura (el metro cúbico de 1000 L y el tanque de 1100 L): una sonda que se
+  // perdió en Marte por no aplicar un factor (1), el bloqueador que se mide por centímetro cuadrado de piel (2) y la
+  // rapidez a la que se pasa de caminar a correr, que sale del análisis dimensional (3). Colores de la tabla de la
+  // cabecera: lo dado naranja, el factor turquesa y lo pedido violeta (ideas 1 y 2); en la idea 3, las magnitudes con
+  // nombre (g, L) en naranja y la incógnita (k, v) en violeta. Las cuentas las hace el código; los datos, con su fuente.
+  const MUNDO = (() => {
+    const mO = t => ({ v: 'c-o', t, m: 'dada' }), mF = t => ({ v: 'c-i', t, m: 'factor' }), mR = t => ({ v: 'c-f', t, m: 'pedida' });
+    const mM = t => ({ v: 'c-o', t, m: 'magnitud' }), mX = t => ({ v: 'c-f', t, m: 'incógnita' });
+    // 1. Mars Climate Orbiter (NASA, 1999): 1 lbf·s = 4,448 N·s; periapsis prevista 226 km, real unos 57 km.
+    const LBF = 4.4482216, LB = 0.45359237, maleta = 50;
+    const kgMaleta = maleta * LB, kgInv = maleta / 0.45;
+    // 2. Bloqueador: 2 mg/cm² en la prueba del FPS (FDA); piel de un adulto, unos 1,7 m² (valor de referencia 1,73 m²).
+    const piel = 1.7, cm2 = piel * 100 * 100, gCuerpo = 2 * cm2 / 1000, cm2Mal = piel * 100, mgMal = 2 * cm2Mal;
+    const cara = 5, cmCara = cara * 10 * 10, mgCara = 2 * cmCara;
+    // 3. Paso de caminar a correr con número de Froude 0,5 (Alexander; Kram y otros, 1997): v = √(0,5 · g · L).
+    const kFr = Math.sqrt(0.5), gT = 9.8, pierna = 0.9, vCambio = kFr * Math.sqrt(gT * pierna);
+    return {
+      unidades: {
+        hecho: 'Una sonda de la NASA se perdió por una unidad',
+        parrafos: [
+          'En septiembre de 1999, la sonda Mars Climate Orbiter llegó a Marte y se perdió al entrar en su órbita. Dos programas se pasaban los datos del empujón de cada encendido de sus motores: uno los entregaba en libras-fuerza segundo (lbf·s), una unidad inglesa, y el otro los leía como si fueran newtons segundo (N·s).',
+          ['Las dos unidades miden el empujón de un motor, pero no tienen el mismo tamaño:',
+            { linea: [mF('1 lbf·s'), ' = ', mF(`${f(LBF, 2)} N·s`)] },
+            `Como nadie multiplicó por ese factor, el número quedó igual y el empujón se tomó ${f(LBF, 2)} veces más chico. La sonda pasó a unos 57 km de Marte, en vez de los 226 km previstos, y se cree que su atmósfera la destruyó.`],
+        ],
+        pregunta: {
+          texto: `Una balanza de viaje que mide en libras marca ${maleta} para una maleta, y una libra equivale a 0,45 kg. Si alguien anota ${maleta} kg sin convertir, ¿qué tan cierta es su anotación?`,
+          opciones: [
+            { id: 'c', texto: `Exagera: la maleta tiene unos ${f(kgMaleta, 0)} kg, menos de la mitad`, correcta: true },
+            { id: 'igual', texto: `Es cierta: el número sigue siendo ${maleta} y solo cambió la unidad`, error: 'CONV-SIN-FACTOR',
+              siFuera: `Tienes razón en que la maleta no cambió al anotarla. Pero si cambias la unidad sin el factor, el número ya no mide la misma masa: ${maleta} kg es más del doble de ${maleta} lb.` },
+            { id: 'inv', texto: `Se queda corta: la maleta tiene unos ${f(kgInv, 0)} kg`, error: 'CONV-INVERSO',
+              siFuera: `Usaste bien el factor 0,45, pero dividiste en vez de multiplicar. Una libra es menos que un kilogramo, así que ${maleta} libras son menos de ${maleta} kg, no más.` },
+          ],
+          porque: `Una libra es menos que un kilogramo, así que ${maleta} lb son menos de ${maleta} kg: por 0,45 dan unos ${f(kgMaleta, 0)} kg. Anotar ${maleta} kg sin el factor cambia lo medido, como le pasó a la sonda.`,
+        },
+        fuente: 'NASA, informe de la junta investigadora de la Mars Climate Orbiter (fase I, 10 nov 1999); 1 lb = 0,453 592 37 kg (NIST).',
+      },
+      areas: {
+        hecho: 'El bloqueador protege si cubre cada centímetro cuadrado',
+        parrafos: [
+          ['El número FPS del envase de un bloqueador se mide con una capa de 2 mg en cada centímetro cuadrado de piel. La piel de un adulto mide unos 1,7 m², y al pasarla a centímetros cuadrados el factor de largo entra dos veces:',
+            { linea: [mO(`${f(piel, 1)} m²`), ' × ', mF('(100 cm)²'), ' = ', mR(`${f(cm2, 0)} cm²`)] },
+            `Así, todo el cuerpo pide unos ${f(gCuerpo, 0)} g de crema, algo más de dos cucharadas grandes.`],
+          `Si haces la cuenta como con un largo, multiplicas una sola vez por 100 y te salen ${f(cm2Mal, 0)} cm², que piden apenas ${f(mgMal, 0)} mg, menos de medio gramo. Ponerse menos crema de la que pide el área baja la protección: en un estudio, con 0,5 mg en cada centímetro cuadrado, un bloqueador FPS 70 protegió como uno FPS 19.`,
+        ],
+        pregunta: {
+          texto: 'La cara y el cuello de una persona suman unos 5 dm² de piel, y 1 dm = 10 cm. ¿Cuánto bloqueador piden, con 2 mg en cada centímetro cuadrado?',
+          opciones: [
+            { id: 'c', texto: `${f(mgCara / 1000, 0)} g, porque ${cara} dm² son ${f(cmCara, 0)} cm²`, correcta: true },
+            { id: 'diez', texto: `${f(2 * cara * 10, 0)} mg, porque ${cara} dm² son ${f(cara * 10, 0)} cm²`, error: 'CONV-CUADRADO',
+              siFuera: 'Pasaste bien el decímetro a 10 cm, pero en un área el factor entra dos veces: cada dm² es un cuadro de 10 cm por 10 cm, y en él caben 100 cm².' },
+            { id: 'cubo', texto: `${f(2 * cara * 1000 / 1000, 0)} g, porque ${cara} dm² son ${f(cara * 1000, 0)} cm²`, error: 'CONV-CUBO',
+              siFuera: 'Elevaste el factor al cubo, como en un volumen, pero la piel es una superficie: tiene largo y ancho, no alto, así que el 10 entra solo dos veces.' },
+            { id: 'div', texto: `${f(2 * cara / 100, 1)} mg, porque ${cara} dm² son ${f(cara / 100, 2)} cm²`, error: 'CONV-INVERSO',
+              siFuera: 'Elevaste bien el factor al cuadrado, pero dividiste: de una unidad grande a una chica se multiplica, porque en cada dm² caben muchos cm².' },
+          ],
+          porque: `Cada dm² es un cuadro de 10 cm por 10 cm, así que guarda 100 cm². Los ${cara} dm² son ${f(cmCara, 0)} cm², y con 2 mg en cada uno dan ${f(mgCara, 0)} mg, que es ${f(mgCara / 1000, 0)} g.`,
+        },
+        fuente: 'FDA, 21 CFR 201.327 (FPS medido con 2 mg/cm²); Ou-Yang y otros, J. Am. Acad. Dermatol. 66 (2012) 1001 (FPS 70 a 0,5 mg/cm²).',
+      },
+      homogeneidad: {
+        hecho: 'El largo de tus piernas decide cuándo empiezas a correr',
+        parrafos: [
+          'Cuando apuras el paso para alcanzar una combi, llega un momento en que caminar ya no te basta y empiezas a trotar sin pensarlo. Los adultos hacen ese cambio a unos 2 m/s, y un niño, que tiene las piernas más cortas, lo hace antes: por eso trota al lado de su papá mientras él todavía camina.',
+          ['Si esa rapidez depende únicamente de la gravedad g y del largo L de la pierna, solo una raíz las junta en m/s:',
+            { linea: [mX('v'), ' = ', mX('k'), ' · √(', mM('g'), ' · ', mM('L'), ')'] },
+            { linea: ['√(m/s² · m) = √(m²/s²) = m/s'] },
+            'Las personas cambian de paso con ', mX('k'), ` cerca de ${f(kFr, 1)}, así que una pierna de ${f(pierna, 1)} m da unos ${f(vCambio, 1)} m/s. En experimentos que simulan menos gravedad, el cambio llegó a menor rapidez.`],
+        ],
+        pregunta: {
+          texto: ['¿Por qué la masa de la persona no puede aparecer en esa fórmula, junto a ', mM('g'), ' y ', mM('L'), '?'],
+          opciones: [
+            { id: 'c', texto: 'Ningún otro dato trae kilogramos para cancelar los suyos', correcta: true },
+            { id: 'pesado', texto: 'Sí aparece: una persona más pesada se cansa y corre antes', error: 'DIM-INTUICION',
+              siFuera: 'Es razonable pensar que el peso cansa. Pero si la masa entrara, la fórmula tendría kilogramos que nada cancela, y una rapidez solo tiene metros y segundos.' },
+            { id: 'numero', texto: 'Porque la masa es un número sin dimensión, como el ½', error: 'DIM-NUMERO',
+              siFuera: 'Es cierto que los números sueltos como el ½ no tienen dimensión. Pero la masa sí la tiene, M, y se mide en kilogramos: justo por eso no puede entrar sola.' },
+            { id: 'g', texto: 'Sí aparece, y se cancela con la g, que trae masa', error: 'DIM-UNIDAD',
+              siFuera: 'La gravedad es la que hace pesar a las cosas, pero g se mide en m/s²: no trae kilogramos, así que no puede cancelar los de la masa.' },
+          ],
+          porque: 'Una rapidez se mide en m/s, sin kilogramos. Si la masa entrara, sus kilogramos tendrían que cancelarse con los de otro dato, y ni g ni L los traen: la masa no puede estar en la fórmula.',
+        },
+        fuente: 'Kram, Domingo y Ferris, J. Exp. Biol. 200 (1997) 821-826; cambio de paso a unos 2 m/s, número de Froude 0,5 (Alexander; Hreljac).',
+      },
+    };
+  })();
+
   const unidades = {
     id: 'unidades',
     titulo: 'Cambiar de unidad',
@@ -327,6 +417,7 @@
       ecuacion: [{ frac: [['72 ', { tacha: 'km' }], ['1 ', { tacha: 'h' }]] }, ' × ', { llave: [{ frac: ['1000 m', ['1 ', { tacha: 'km' }]] }], nota: 'vale 1', color: 'c-i' }, ' × ', { llave: [{ frac: [['1 ', { tacha: 'h' }], '3600 s'] }], nota: 'vale 1', color: 'c-i' }, ' = 20 ', { frac: ['m', 's'] }],
       condicion: 'cada factor vale 1 y está puesto para que la unidad vieja se tache: va arriba si estaba abajo, y abajo si estaba arriba. Si lo pones al revés, la unidad vieja no se tacha y el número que sale no mide lo que pedían.',
     },
+    mundo: MUNDO.unidades,
     // «Así se resuelve» y «Ahora tú» son del mismo tipo con la misma semilla (docs/teoria.md 4e), pero con otro valor:
     // `otro` nunca elige el que toca en «Ahora tú» (auditoría, 17 nov: con la semilla 2 salían los dos iguales).
     resuelve: {
@@ -736,6 +827,7 @@
       ecuacion: ['1 m² = (100 cm)² = 10 000 cm²', '   ·   ', '1 m³ = (10 dm)³ = 1000 dm³ = 1000 L'],
       condicion: 'se cambia de unidad dentro de una misma magnitud, un área a otra área o un volumen a otro volumen. Un largo no se pasa a área: 2 m no son 4 m², porque falta saber el ancho.',
     },
+    mundo: MUNDO.areas,
     // Datos de largo, no la equivalencia ya elevada (auditoría, 17 nov): elevar al cuadrado o al cubo es lo que se
     // practica. Cinco tipos: hectáreas, m² a cm², litros a m³, cm³ a litros y m³ a cm³.
     resuelve: {
@@ -1173,6 +1265,7 @@
       ecuacion: ['[d] = [v · t] = [½ a · t²] = L'],
       condicion: 'cada término se escribe con M, L y T, sin contar los números sueltos como ½, que no tienen dimensión. Por eso una fórmula que cuadra todavía puede estar mal: si le falta el ½, sigue cuadrando.',
     },
+    mundo: MUNDO.homogeneidad,
     // Mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (docs/teoria.md 4e; auditoría, 17 nov: había
     // enunciados iguales): `otro` evita la fórmula o la pareja de letras que «Ahora tú» saca con esa semilla.
     resuelve: {

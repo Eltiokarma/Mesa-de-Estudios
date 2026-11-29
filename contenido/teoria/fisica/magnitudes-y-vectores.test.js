@@ -37,6 +37,7 @@ function lecturas() {
     add(`${i.id} leyenda`, (j.leyenda || []).map(x => x.s));
     for (const v of Teoria.grilla(j.controles || [])) add(`${i.id} lectura`, j.lectura(v));
     add(`${i.id} predice`, [i.predice.pregunta, i.predice.datos, i.predice.opciones]);
+    add(`${i.id} mundo`, [i.mundo.parrafos, i.mundo.pregunta]);   // «En el mundo» (29 nov): los mismos colores
     for (let s = 0; s < 60; s++) {
       const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
       add(`${i.id} ahoraTu ${s}`, [a.pregunta, a.datos, a.opciones, a.solucion]);
@@ -60,6 +61,14 @@ test('un color por magnitud en toda la unidad: cada ficha dice su magnitud y lle
     if (typeof f.t === 'string' && f.t in LETRA) assert.equal(f.v, LETRA[f.t], `${donde}: la letra ${f.t} en ${f.v}`);
   }
   for (const m of Object.keys(COLOR)) assert.ok(visto[m], `no salió ninguna ficha de «${m}»`);
+});
+
+// «En el mundo» (28 nov; docs/teoria.md, 4k): las tres ideas lo traen, con su fuente, entre la regla y «Así se resuelve».
+test('las tres ideas traen «En el mundo» con su fuente', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
 });
 
 test('los controles del juego llevan el color de lo que te dan', () => {
