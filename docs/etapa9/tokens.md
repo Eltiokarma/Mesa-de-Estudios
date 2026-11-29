@@ -172,3 +172,4 @@ contra los límites semanales de los planes.
 | geometria (revisor A: segmentos, circunferencia, congruencia) | revisión de «En el mundo» | 265 777 | 16 min | 64 herramientas |
 | trigonometria.triangulos-rectangulos | «En el mundo» (5 ideas) | 296 793 | 24 min | 79 herramientas |
 | trigonometria.reduccion-al-primer-cuadrante | «En el mundo» (5 ideas) | 317 912 | 25 min | 84 herramientas |
+| geometria (revisor B: poligonos, puntos, triangulos, proporcionalidad 6) | revisión de «En el mundo» | 290 134 | 22 min | 84 herramientas |
