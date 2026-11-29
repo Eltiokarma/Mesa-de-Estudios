@@ -527,6 +527,340 @@
       solucion: { texto: 'OA = OB: A y B se reparten lo que falta para 180°.', ecuacion: junto([`m∠OAB = (180° − ${g}°) ÷ 2 = `, dF(gr(x))]) } };
   }
 
+  // ---------- «En el mundo» (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea que explica la regla de esa idea, con su pregunta «Explícalo con la regla». Hechos elegidos para
+  // no repetir la apertura (el bote y el horizonte) ni los ejemplos: la forcípula del inventario forestal (1), los puntos
+  // PC y PT de una curva de carretera (2), los aspersores «cabeza a cabeza» (3), el centro de una tapa con una escuadra (4),
+  // la faja que abraza poco la polea chica (5) y la circunferencia peligrosa de la resección (6). Ninguno escribe la
+  // respuesta de una Predice ni de una misión. Los SVG siguen la regla de colores de la unidad: ángulos en carmín, el arco
+  // que abarca (o el lejano) en naranja y el otro en turquesa, radios turquesa y cuerdas naranja (idea 1), los tramos de la
+  // esquina en naranja (idea 2), el círculo grande naranja y el chico turquesa (idea 3); nada violeta ni verde.
+  const q1 = n => Math.round(n * 10) / 10;
+  const rad = g => g * Math.PI / 180;
+  const enC = (cx, cy, R, g) => [q1(cx + R * Math.cos(rad(g))), q1(cy - R * Math.sin(rad(g)))];
+  const tx = (x, y, t, a = '') => `<text x="${q1(x)}" y="${q1(y)}" ${a}>${t}</text>`;
+  // Arco de un ángulo con vértice V entre las direcciones a X y a Y (el menor de los dos), de radio p.
+  const arcoAng = (V, X, Y, p, color) => {
+    const a = Math.atan2(X[1] - V[1], X[0] - V[0]), b = Math.atan2(Y[1] - V[1], Y[0] - V[0]);
+    let d = b - a; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+    const P0 = [V[0] + p * Math.cos(a), V[1] + p * Math.sin(a)], P1 = [V[0] + p * Math.cos(a + d), V[1] + p * Math.sin(a + d)];
+    return `<path d="M${q1(P0[0])} ${q1(P0[1])}A${p} ${p} 0 0 ${d > 0 ? 1 : 0} ${q1(P1[0])} ${q1(P1[1])}" fill="none" style="stroke:var(--${color})" stroke-width="2.5"/>`;
+  };
+  const pie = (x, y, t) => tx(x, y, t, 'text-anchor="middle" style="fill:var(--muted)"');
+
+  // Idea 1: la forcípula. Dos brazos paralelos, tangentes al tronco: los radios a los dos contactos son una sola recta.
+  const svgForcipula = (() => {
+    const cx = 196, cy = 132, R = 78, yA = cy - R, yB = cy + R, xv = 64;
+    return `<svg viewBox="0 0 330 262" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--muted)" fill-opacity=".16" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="${cx}" cy="${cy}" r="${R - 22}" fill="none" style="stroke:var(--muted)" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="${R - 46}" fill="none" style="stroke:var(--muted)" stroke-width="1"/>
+      <rect x="${xv - 4}" y="${yA - 16}" width="9" height="${2 * R + 32}" fill="currentColor"/>
+      <rect x="${xv}" y="${yA - 7}" width="236" height="7" fill="currentColor"/>
+      <rect x="${xv}" y="${yB}" width="236" height="7" fill="currentColor"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yA}" style="stroke:var(--c-i)" stroke-width="3"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yB}" style="stroke:var(--c-i)" stroke-width="3"/>
+      <path d="M${cx} ${yA + 9}h9v-9M${cx} ${yB - 9}h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>
+      ${tx(cx + 9, cy + 5, 'O', 'fill="currentColor" font-weight="700"')}
+      ${tx(cx - 10, yA + 17, 'T₁', 'text-anchor="end" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(cx - 10, yB - 8, 'T₂', 'text-anchor="end" style="fill:var(--c-i)" font-weight="700"')}
+      <path d="M${xv - 16} ${yA}V${yB}M${xv - 22} ${yA}h12M${xv - 22} ${yB}h12" fill="none" style="stroke:var(--c-o)" stroke-width="2.5"/>
+      ${tx(xv - 24, cy, 'diámetro', `text-anchor="middle" style="fill:var(--c-o)" font-weight="700" transform="rotate(-90 ${xv - 24} ${cy})"`)}
+      ${pie(180, 254, 'El tronco visto desde arriba, con la forcípula')}
+    </svg>`;
+  })();
+  const MUNDO1 = {
+    hecho: 'La forcípula mide el grosor de un árbol sin rodearlo',
+    parrafos: [
+      'En un inventario forestal, cada árbol del bosque se mide a 1,30 m del suelo, más o menos a la altura del pecho, con una forcípula. Es una barra graduada con dos brazos rectos y paralelos: uno queda fijo en el cero y el otro corre hasta tocar el tronco por el lado de enfrente.',
+      ['Cada brazo toca el tronco redondo en un solo punto, así que es tangente, y el radio que llega a ese punto es perpendicular al brazo. Como los dos brazos son paralelos, los dos radios quedan en una misma recta que pasa por el centro:',
+        { linea: [dI('OT₁'), ' ⟂ brazo   y   ', dI('OT₂'), ' ⟂ brazo'] },
+        { linea: [dO('T₁T₂'), ' = diámetro del tronco'] }],
+      'Por eso la forcípula marca el diámetro sin dar la vuelta al árbol, y con ese número se calcula cuánta madera tiene cada uno.',
+    ],
+    figura: { svg: svgForcipula,
+      alt: 'Un tronco redondo visto desde arriba, entre los dos brazos paralelos de una forcípula. Los radios a los dos puntos de contacto son perpendiculares a los brazos y forman un diámetro, que la barra marca.' },
+    pregunta: {
+      texto: 'En un tronco redondo, el forestal gira la forcípula y la apoya en otra dirección. ¿Qué medida marca ahora?',
+      opciones: [
+        { id: 'c', texto: 'Lo mismo que antes: otra vez el diámetro', correcta: true },
+        { id: 'cuerda', texto: 'Menos, porque ahora los brazos tocan otra cuerda', error: 'GE-CIR-forcipula-cuerda',
+          siFuera: 'Es cierto que los puntos de contacto cambian al girar la forcípula. Pero los dos radios siguen perpendiculares a brazos paralelos, así que los contactos vuelven a ser los extremos de un diámetro.' },
+        { id: 'apretar', texto: 'Depende de cuánto se apriete el brazo contra el tronco', error: 'GE-CIR-forcipula-apretar',
+          siFuera: 'Apretar de más podría hundir la corteza, es cierto. Pero si los brazos solo tocan, cada uno es tangente y la forcípula marca el diámetro en cualquier dirección.' },
+        { id: 'mas', texto: 'Más, si los brazos tocan lejos de donde tocaban', error: 'GE-CIR-forcipula-mas',
+          siFuera: 'Mirar dónde tocan los brazos está bien. Pero en un tronco redondo ninguna cuerda pasa del diámetro, y los contactos de dos tangentes paralelas siempre son sus extremos.' },
+      ],
+      porque: 'En cualquier dirección, cada radio es perpendicular a su brazo y los dos quedan en línea: los contactos son los extremos de un diámetro, y en un tronco redondo todos miden igual. Un tronco aplastado sí cambia de lectura.',
+    },
+    fuente: 'Diámetro a 1,30 m con forcípula y dos diámetros cruzados: UNAM, «Medición del diámetro de un árbol»; URural, «Inventarios forestales».',
+  };
+
+  // Idea 2: la curva de una carretera. Las dos vías son tangentes al arco desde el PI: PI–PC = PI–PT.
+  const CURVA = { interior: 100 };   // ángulo entre las dos vías en el PI, solo para el dibujo
+  const svgCurva = (() => {
+    const PI = [165, 22], R = 150, m = rad(CURVA.interior / 2);
+    const T = R / Math.tan(m), dO2 = R / Math.sin(m);
+    const u1 = [-Math.sin(m), Math.cos(m)], u2 = [Math.sin(m), Math.cos(m)];
+    const PC = [PI[0] + T * u1[0], PI[1] + T * u1[1]], PT = [PI[0] + T * u2[0], PI[1] + T * u2[1]], O = [PI[0], PI[1] + dO2];
+    const L = T + 72, F1 = [PI[0] + L * u1[0], PI[1] + L * u1[1]], F2 = [PI[0] + L * u2[0], PI[1] + L * u2[1]];
+    const p = P => `${q1(P[0])} ${q1(P[1])}`;
+    const esq = (P, u) => { // marca de ángulo recto entre el radio (hacia O) y la vía, en el punto de contacto
+      const w = [(O[0] - P[0]) / R, (O[1] - P[1]) / R], s = 9, a = [P[0] + s * w[0], P[1] + s * w[1]], b = [a[0] + s * u[0], a[1] + s * u[1]], c = [P[0] + s * u[0], P[1] + s * u[1]];
+      return `<path d="M${p(a)}L${p(b)}L${p(c)}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    };
+    return `<svg viewBox="0 0 330 262" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <path d="M${p(F1)}L${p(PC)}A${R} ${R} 0 0 1 ${p(PT)}L${p(F2)}" fill="none" style="stroke:var(--muted)" stroke-width="12" stroke-linecap="round" stroke-opacity=".45"/>
+      <path d="M${p(F1)}L${p(PC)}A${R} ${R} 0 0 1 ${p(PT)}L${p(F2)}" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="${q1(PI[0])}" y1="${q1(PI[1])}" x2="${q1(PC[0])}" y2="${q1(PC[1])}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 5"/>
+      <line x1="${q1(PI[0])}" y1="${q1(PI[1])}" x2="${q1(PT[0])}" y2="${q1(PT[1])}" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="7 5"/>
+      <line x1="${q1(O[0])}" y1="${q1(O[1])}" x2="${q1(PC[0])}" y2="${q1(PC[1])}" style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="${q1(O[0])}" y1="${q1(O[1])}" x2="${q1(PT[0])}" y2="${q1(PT[1])}" style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="4 4"/>
+      ${esq(PC, u1)}${esq(PT, u2)}
+      <circle cx="${q1(PI[0])}" cy="${q1(PI[1])}" r="4.5" fill="currentColor"/>
+      <circle cx="${q1(PC[0])}" cy="${q1(PC[1])}" r="4.5" style="fill:var(--c-o)"/>
+      <circle cx="${q1(PT[0])}" cy="${q1(PT[1])}" r="4.5" style="fill:var(--c-o)"/>
+      <circle cx="${q1(O[0])}" cy="${q1(O[1])}" r="3.5" fill="currentColor"/>
+      ${tx(PI[0], PI[1] - 10, 'PI', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(PC[0] - 10, PC[1] - 6, 'PC', 'text-anchor="end" style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(PT[0] + 10, PT[1] - 6, 'PT', 'style="fill:var(--c-o)" font-weight="700"')}
+      ${tx(O[0] + 10, O[1] + 4, 'O', 'fill="currentColor" font-weight="700"')}
+      ${pie(165, 254, 'La curva toca las dos vías en PC y en PT')}
+    </svg>`;
+  })();
+  const CURVA2 = { pc: 85 };
+  const MUNDO2 = {
+    hecho: 'Una curva de carretera arranca y termina a igual distancia',
+    parrafos: [
+      'Cuando se diseña una carretera, primero se trazan sus tramos rectos, y donde dos de ellos se cruzarían se marca un punto llamado PI, el punto de intersección. La curva no pasa por el PI: es un arco de circunferencia que toca cada uno de los dos tramos rectos en un solo punto.',
+      ['Los dos tramos rectos son tangentes al arco desde un mismo punto, el PI, así que miden lo mismo hasta sus puntos de contacto: el PC, donde empieza la curva, y el PT, donde termina:',
+        { linea: [dO('PI a PC'), ' = ', dO('PI a PT')] },
+        'Por eso el topógrafo marca el final de la curva midiendo desde el PI, sobre la otra vía, lo mismo que midió hacia el comienzo.'],
+    ],
+    figura: { svg: svgCurva,
+      alt: 'Dos vías rectas que se cruzarían en el punto PI, unidas por un arco de circunferencia de centro O. El arco toca la primera vía en PC y la segunda en PT; los tramos de PI a PC y de PI a PT van punteados.' },
+    pregunta: {
+      texto: `En una curva, el PC está a ${CURVA2.pc} m del PI, medidos sobre la vía que llega. ¿A qué distancia del PI, sobre la vía que sale, queda el PT?`,
+      opciones: [
+        { id: 'c', texto: `A ${CURVA2.pc} m, lo mismo que el PC`, correcta: true },
+        { id: 'doble', texto: `A ${2 * CURVA2.pc} m, el doble`, error: 'GE-PIT-doble',
+          siFuera: `Es cierto que la curva tiene dos tramos rectos que la tocan. Pero cada tramo va del PI a su propio punto de contacto: ${CURVA2.pc} m es uno solo de ellos, y el otro mide igual.` },
+        { id: 'angulo', texto: 'Depende del ángulo entre las dos vías', error: 'GE-PIT-angulo',
+          siFuera: 'Es cierto que con otro ángulo cambian los tramos. Pero cambian los dos juntos: las dos tangentes trazadas desde un mismo punto siempre miden igual.' },
+        { id: 'arco', texto: `A más de ${CURVA2.pc} m, porque el arco mide más que la recta`, error: 'GE-PIT-arco',
+          siFuera: 'Es cierto que el arco es más largo que un tramo recto. Pero el PT se mide sobre la vía recta, desde el PI, y esa tangente mide lo mismo que la otra.' },
+      ],
+      porque: `El PC y el PT son los puntos de contacto de las dos tangentes que salen del PI, y dos tangentes trazadas desde un mismo punto miden igual: el PT también queda a ${CURVA2.pc} m del PI.`,
+    },
+    fuente: 'Curva horizontal simple, con PC y PT a la misma distancia T del PI: LibreTexts, Fundamentals of Transportation, «Horizontal Curves».',
+  };
+
+  // Idea 3: los aspersores «cabeza a cabeza». Con el mismo alcance r y los centros a d = r, los círculos de agua se cortan.
+  const ASP = { r: 14 }, ASP2 = { r1: 14, r2: 9, d: 25 };
+  ASP2.suma = ASP2.r1 + ASP2.r2; ASP2.seca = ASP2.d - ASP2.suma;
+  const svgAspersores = (() => {
+    const R = 70, y = 112, x1 = 125, x2 = x1 + R;
+    const chorro = (x, c) => [0, 60, 120, 180, 240, 300].map(g => { const [a, b] = enC(x, y, R * 0.55, g); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" style="stroke:var(--${c})" stroke-width="1.2" stroke-dasharray="2 5"/>`; }).join('');
+    return `<svg viewBox="0 0 330 248" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <circle cx="${x1}" cy="${y}" r="${R}" style="fill:var(--c-o);stroke:var(--c-o)" fill-opacity=".12" stroke-width="2.5"/>
+      <circle cx="${x2}" cy="${y}" r="${R}" style="fill:var(--c-i);stroke:var(--c-i)" fill-opacity=".12" stroke-width="2.5"/>
+      ${chorro(x1, 'c-o')}${chorro(x2, 'c-i')}
+      <circle cx="${x1}" cy="${y}" r="5" style="fill:var(--c-o)"/><circle cx="${x2}" cy="${y}" r="5" style="fill:var(--c-i)"/>
+      <line x1="${x1}" y1="${y}" x2="${q1(x1 + R * Math.cos(rad(110)))}" y2="${q1(y - R * Math.sin(rad(110)))}" style="stroke:var(--c-o)" stroke-width="2.5"/>
+      ${tx(x1 - 24, y - 34, `${ASP.r} m`, 'text-anchor="end" style="fill:var(--c-o)" font-weight="700"')}
+      <line x1="${x2}" y1="${y}" x2="${q1(x2 + R * Math.cos(rad(70)))}" y2="${q1(y - R * Math.sin(rad(70)))}" style="stroke:var(--c-i)" stroke-width="2.5"/>
+      ${tx(x2 + 24, y - 34, `${ASP.r} m`, 'style="fill:var(--c-i)" font-weight="700"')}
+      <path d="M${x1} ${y + 92}v-10M${x1} ${y + 87}H${x2}M${x2} ${y + 92}v-10" fill="none" stroke="currentColor" stroke-width="2"/>
+      ${tx((x1 + x2) / 2, y + 106, `d = ${ASP.r} m`, 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${pie(165, 240, 'Cada chorro llega hasta el aspersor vecino')}
+    </svg>`;
+  })();
+  const MUNDO3 = {
+    hecho: 'Cada aspersor debe mojar hasta el aspersor vecino',
+    parrafos: [
+      'Cuando se riega un pasto o una chacra con aspersores, cada chorro moja un círculo, y el borde de ese círculo recibe mucha menos agua que la parte cercana al aspersor. Por eso los fabricantes, como Rain Bird, recomiendan colocarlos «cabeza a cabeza»: separados lo que mide un alcance, de modo que cada chorro llegue hasta el aspersor vecino.',
+      [`Con dos aspersores de ${ASP.r} m de alcance puestos a ${ASP.r} m uno del otro, la distancia entre ellos queda entre la resta y la suma de los dos alcances:`,
+        { linea: [dO(`${ASP.r} m`), ' − ', dI(`${ASP.r} m`), ' < d < ', dO(`${ASP.r} m`), ' + ', dI(`${ASP.r} m`)] },
+        'Los dos círculos de agua son secantes, y la franja del medio recibe agua de los dos chorros.'],
+      'Si los aspersores se alejan más que la suma de sus alcances, los círculos quedan exteriores y entre ellos aparece pasto que ningún chorro moja.',
+    ],
+    figura: { svg: svgAspersores,
+      alt: `Dos círculos de agua de ${ASP.r} m de radio, con sus aspersores en el centro, a ${ASP.r} m uno del otro: cada borde pasa por el aspersor vecino y los dos círculos se cortan.` },
+    pregunta: {
+      texto: `Dos aspersores con alcances de ${ASP2.r1} m y ${ASP2.r2} m quedan a ${ASP2.d} m uno del otro. ¿Queda pasto sin mojar en la recta que los une?`,
+      opciones: [
+        { id: 'c', texto: `Sí: una franja de ${ASP2.seca} m que ningún chorro alcanza`, correcta: true },
+        { id: 'doble', texto: `No, porque ${ASP2.d} m es menos que el doble de ${ASP2.r1} m`, error: 'GE-POS-doble',
+          siFuera: `Comparar con los alcances está bien. Pero el doble de ${ASP2.r1} m serviría si los dos alcanzaran ${ASP2.r1} m; el chico llega solo a ${ASP2.r2} m, y lo que cuenta es la suma de los dos.` },
+        { id: 'resta', texto: `No, porque ${ASP2.d} m es más que la resta de los alcances`, error: 'GE-POS1',
+          siFuera: `Mirar la resta está bien: dice que el chico no queda dentro del grande. Pero falta el otro límite, la suma de ${ASP2.suma} m, y ${ASP2.d} m la pasa.` },
+        { id: 'uno', texto: `Sí: una franja de ${ASP2.d - ASP2.r1} m, lo que no alcanza el grande`, error: 'GE-POS-uno',
+          siFuera: `Restar el alcance del grande está bien para empezar. Pero desde el otro lado el chico también moja ${ASP2.r2} m, así que lo seco es menos.` },
+      ],
+      porque: `Los alcances suman ${ASP2.r1} + ${ASP2.r2} = ${ASP2.suma} m y los aspersores están a ${ASP2.d} m: los círculos de agua quedan exteriores, y en la recta que los une quedan ${ASP2.d} − ${ASP2.suma} = ${ASP2.seca} m sin mojar.`,
+    },
+    fuente: 'Espaciado «cabeza a cabeza», en que cada aspersor alcanza al vecino, para evitar zonas secas: Rain Bird, guías de diseño de riego.',
+  };
+
+  // Idea 4: el centro de una tapa con la esquina de una escuadra (Tales: el inscrito de 90° abarca media vuelta).
+  const svgEscuadra = (() => {
+    const cx = 160, cy = 120, R = 88, gA = 158, gB = -22, gP = 248;
+    const A = enC(cx, cy, R, gA), B = enC(cx, cy, R, gB), P = enC(cx, cy, R, gP);
+    const lejos = (X, k) => [q1(P[0] + (X[0] - P[0]) * k), q1(P[1] + (X[1] - P[1]) * k)];
+    const A2 = lejos(A, 1.16), B2 = lejos(B, 1.16);
+    const C2 = enC(cx, cy, R, 118), D2 = enC(cx, cy, R, 298);
+    const u = [(A[0] - P[0]), (A[1] - P[1])], v = [(B[0] - P[0]), (B[1] - P[1])];
+    const nu = Math.hypot(...u), nv = Math.hypot(...v), s = 12;
+    const m1 = [P[0] + s * u[0] / nu, P[1] + s * u[1] / nu], m2 = [m1[0] + s * v[0] / nv, m1[1] + s * v[1] / nv], m3 = [P[0] + s * v[0] / nv, P[1] + s * v[1] / nv];
+    return `<svg viewBox="0 0 330 262" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--muted)" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M${A[0]} ${A[1]}A${R} ${R} 0 0 1 ${B[0]} ${B[1]}" fill="none" style="stroke:var(--c-o)" stroke-width="5"/>
+      <path d="M${P[0]} ${P[1]}L${A2[0]} ${A2[1]}L${B2[0]} ${B2[1]}Z" style="fill:var(--muted)" fill-opacity=".25" stroke="currentColor" stroke-width="2"/>
+      <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="${C2[0]}" y1="${C2[1]}" x2="${D2[0]}" y2="${D2[1]}" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M${q1(m1[0])} ${q1(m1[1])}L${q1(m2[0])} ${q1(m2[1])}L${q1(m3[0])} ${q1(m3[1])}" fill="none" style="stroke:var(--c-h)" stroke-width="2.5"/>
+      <circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="currentColor"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="currentColor"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>
+      ${tx(A[0] - 10, A[1] - 6, 'A', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(B[0] + 10, B[1] + 4, 'B', 'fill="currentColor" font-weight="700"')}
+      ${tx(P[0] - 6, P[1] + 20, 'P', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(cx - 6, cy + 20, 'O', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(P[0] + 22, P[1] - 18, '90°', 'style="fill:var(--c-h)" font-weight="700"')}
+      ${tx(cx, cy - R - 10, 'arco AB: media vuelta', 'text-anchor="middle" style="fill:var(--c-o)" font-weight="700"')}
+      ${pie(165, 254, 'La esquina de la escuadra en P, sobre el borde')}
+    </svg>`;
+  })();
+  const ESQ = { g: 45 };
+  const MUNDO4 = {
+    hecho: 'Una escuadra encuentra el centro de una rueda de madera',
+    parrafos: [
+      'Para abrir el hueco del eje en el centro de una rueda de madera, el carpintero no necesita medir nada. Apoya la esquina recta de una escuadra sobre el borde de la rueda y marca los dos puntos, A y B, donde los lados de la escuadra cortan ese borde.',
+      ['La esquina es un ángulo inscrito de 90°, y un inscrito mide la mitad de su arco, así que el arco AB mide el doble:',
+        { linea: [dO('arco AB'), ' = 2 × ', dH('90°'), ', media vuelta'] },
+        'Los dos puntos marcados son los extremos de un diámetro. El carpintero repite la marca con la escuadra en otro lugar del borde, y donde se cruzan los dos diámetros está el centro.'],
+    ],
+    figura: { svg: svgEscuadra,
+      alt: 'Una rueda redonda con la esquina recta de una escuadra apoyada en el punto P del borde. Los lados de la escuadra cortan el borde en A y en B, el arco AB es media vuelta y AB es un diámetro que pasa por el centro O.' },
+    pregunta: {
+      texto: `Si se apoya en el borde la esquina de ${ESQ.g}° de otra escuadra, ¿qué arco queda entre los dos puntos marcados?`,
+      opciones: [
+        { id: 'c', texto: `${2 * ESQ.g}°, un cuarto de vuelta: no marca un diámetro`, correcta: true },
+        { id: 'igual', texto: `${ESQ.g}°, lo mismo que la esquina`, error: 'GE15',
+          siFuera: 'Igual que su arco mide el ángulo central, que tiene el vértice en el centro. La esquina está en el borde, así que abarca un arco del doble.' },
+        { id: 'diam', texto: 'Media vuelta, porque cualquier esquina marca un diámetro', error: 'GE-INS-diametro',
+          siFuera: `Es cierto para la esquina recta, que abarca media vuelta. Una esquina de ${ESQ.g}° abarca la mitad de ese arco, y sus marcas no son los extremos de un diámetro.` },
+        { id: 'mitad', texto: `${f(ESQ.g / 2)}°, la mitad de la esquina`, error: 'GE-INS-mitad',
+          siFuera: 'Usar la mitad está bien, pero va al revés: el ángulo inscrito es la mitad de su arco, así que el arco es el doble del ángulo.' },
+      ],
+      porque: `La esquina apoyada en el borde es un ángulo inscrito y mide la mitad del arco que abarca: con ${ESQ.g}°, el arco mide ${2 * ESQ.g}°, un cuarto de vuelta. Solo la esquina recta abarca media vuelta y marca un diámetro.`,
+    },
+    fuente: 'Centro de un círculo con una escuadra, por el teorema de Tales: Wikipedia, «Thales\'s theorem»; Theorem of the Day, «Thales\' Theorem».',
+  };
+
+  // Idea 5: la faja de dos poleas. Desde P, el ángulo entre los tramos es exterior a la polea chica: la faja toca el arco
+  // cercano, que mide menos de media vuelta. Factores de corrección de Machinery's Handbook (31.ª ed.): 1,00 a 180° y 0,82 a 120°.
+  const FAJA = { p: 34 }, FAJA2 = { p: 28 };
+  for (const F of [FAJA, FAJA2]) { F.cerca = 180 - F.p; F.lejos = 180 + F.p; }
+  const svgFaja = (() => {
+    const b = rad(FAJA.p / 2), r = 30, C = 170, Rg = r + C * Math.sin(b), y = 124, xs = 125, xg = xs + C, xP = xs - r / Math.sin(b);
+    const tp = (x, R, s) => [q1(x - R * Math.sin(b)), q1(y + s * R * Math.cos(b))];   // s = −1 arriba, +1 abajo
+    const sA = tp(xs, r, -1), sB = tp(xs, r, 1), gA = tp(xg, Rg, -1), gB = tp(xg, Rg, 1);
+    return `<svg viewBox="0 0 382 262" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <circle cx="${xs}" cy="${y}" r="${r}" style="fill:var(--muted)" fill-opacity=".2" stroke="currentColor" stroke-width="2"/>
+      <circle cx="${q1(xg)}" cy="${y}" r="${q1(Rg)}" style="fill:var(--muted)" fill-opacity=".2" stroke="currentColor" stroke-width="2"/>
+      <circle cx="${xs}" cy="${y}" r="3.5" fill="currentColor"/><circle cx="${q1(xg)}" cy="${y}" r="3.5" fill="currentColor"/>
+      <path d="M${sA[0]} ${sA[1]}A${r} ${r} 0 0 0 ${sB[0]} ${sB[1]}" fill="none" style="stroke:var(--c-i)" stroke-width="7"/>
+      <path d="M${sA[0]} ${sA[1]}A${r} ${r} 0 1 1 ${sB[0]} ${sB[1]}" fill="none" style="stroke:var(--c-o)" stroke-width="3" stroke-dasharray="5 4"/>
+      <path d="M${gA[0]} ${gA[1]}L${sA[0]} ${sA[1]}M${sB[0]} ${sB[1]}L${gB[0]} ${gB[1]}A${q1(Rg)} ${q1(Rg)} 0 1 0 ${gA[0]} ${gA[1]}" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M${sA[0]} ${sA[1]}L${q1(xP)} ${y}L${sB[0]} ${sB[1]}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+      ${arcoAng([xP, y], sA, sB, 30, 'c-h')}
+      <circle cx="${q1(xP)}" cy="${y}" r="4" fill="currentColor"/>
+      ${tx(xP - 2, y + 20, 'P', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(xP + 36, y + 5, `${FAJA.p}°`, 'style="fill:var(--c-h)" font-weight="700"')}
+      ${tx(xs - 8, y - r - 16, 'toca', 'text-anchor="end" style="fill:var(--c-i)" font-weight="700"')}
+      ${tx(xs + r + 5, y + 5, 'no toca', 'style="fill:var(--c-o)" font-weight="700"')}
+      ${pie(190, 254, 'La faja abraza el arco que da hacia P')}
+    </svg>`;
+  })();
+  const MUNDO5 = {
+    hecho: 'La faja resbala primero en la polea chica',
+    parrafos: [
+      'Un motor puede mover un molino de granos o una bomba de agua con una faja que abraza dos poleas de distinto tamaño. Los dos tramos rectos de la faja son tangentes a las poleas y, si los prolongas, se juntan en un punto P que queda fuera de ellas, del lado de la polea chica.',
+      [`Desde P, el ángulo entre los dos tramos es exterior a la polea chica: mide la mitad de la diferencia entre el arco lejano y el cercano, que juntos dan la vuelta entera. Si los tramos forman ${FAJA.p}°, salen estas dos cuentas:`,
+        { linea: ['(', dO('lejano'), ' − ', dI('cercano'), ') ÷ 2 = ', dH(`${FAJA.p}°`)] },
+        { linea: [dO('lejano'), ' + ', dI('cercano'), ' = 360°'] },
+        { linea: [dO(`lejano = ${FAJA.lejos}°`), '   y   ', dI(`cercano = ${FAJA.cerca}°`)] },
+        'La faja abraza la polea chica solo por el arco cercano, que da hacia P.'],
+      'Con menos de media vuelta de contacto, la faja agarra menos y resbala primero en la polea chica. Por eso las tablas de diseño rebajan lo que una faja puede transmitir cuando abraza poco: con un arco de 120°, solo 0,82 veces lo que transmite con media vuelta.',
+    ],
+    figura: { svg: svgFaja,
+      alt: `Una faja que une una polea chica y una grande. Sus dos tramos rectos, prolongados, se juntan en P formando ${FAJA.p}°. La faja toca el arco de la polea chica que da hacia P y no toca el arco del otro lado.` },
+    pregunta: {
+      texto: `En otra máquina, los dos tramos de la faja, prolongados, se juntan en P formando ${FAJA2.p}°. ¿Qué arco de la polea chica toca la faja?`,
+      opciones: [
+        { id: 'c', texto: `${FAJA2.cerca}°, el arco cercano a P`, correcta: true },
+        { id: 'copia', texto: `${FAJA2.p}°, lo mismo que el ángulo en P`, error: 'GE15',
+          siFuera: 'Es cierto que el ángulo en P depende de los arcos. Pero no copia ninguno: con el vértice fuera, mide la mitad de la diferencia entre el arco lejano y el cercano.' },
+        { id: 'lejos', texto: `${FAJA2.lejos}°, el arco del otro lado`, error: 'GE-EXT-lejano',
+          siFuera: `Calcular ${FAJA2.lejos}° está bien: es el arco lejano. Pero la faja llega desde P y abraza el lado de la polea chica que da hacia P, el arco cercano.` },
+        { id: 'sin2', texto: `${180 - FAJA2.p / 2}°, si no se divide entre 2`, error: 'GE16',
+          siFuera: `Restar los arcos está bien. Pero el ángulo en P es la mitad de esa resta, así que los arcos se diferencian en ${2 * FAJA2.p}°, no en ${FAJA2.p}°.` },
+      ],
+      porque: `Los arcos cumplen (lejano − cercano) ÷ 2 = ${FAJA2.p}° y suman 360°, así que el lejano mide ${FAJA2.lejos}° y el cercano, el que abraza la faja, ${FAJA2.cerca}°.`,
+    },
+    fuente: 'Arco de contacto en la polea chica y su factor de corrección (1,00 a 180° y 0,82 a 120°): Machinery\'s Handbook, 31.ª ed., correas en V.',
+  };
+
+  // Idea 6: la resección. Si el topógrafo P y los hitos A, B y C están en una circunferencia, ABCP es inscrito y el cálculo
+  // no puede ubicar P (la circunferencia peligrosa del problema de Snellius y Pothenot).
+  const HITO = { b: 125 };
+  HITO.p = 180 - HITO.b;
+  const svgReseccion = (() => {
+    const cx = 165, cy = 120, R = 90;
+    const A = enC(cx, cy, R, 165), B = enC(cx, cy, R, 92), C = enC(cx, cy, R, 15), P = enC(cx, cy, R, 262), P2 = enC(cx, cy, R, 222);
+    const hito = X => `<path d="M${X[0]} ${q1(X[1] - 9)}l7 13h-14Z" fill="currentColor"/>`;
+    return `<svg viewBox="0 0 330 262" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}L${C[0]} ${C[1]}L${P[0]} ${P[1]}Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M${A[0]} ${A[1]}L${P2[0]} ${P2[1]}L${C[0]} ${C[1]}" fill="none" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      ${arcoAng(B, A, C, 22, 'c-h')}${arcoAng(P, A, C, 22, 'c-h')}${arcoAng(P2, A, C, 18, 'c-h')}
+      ${hito(A)}${hito(B)}${hito(C)}
+      <circle cx="${P[0]}" cy="${P[1]}" r="5" fill="currentColor"/><circle cx="${P2[0]}" cy="${P2[1]}" r="4" style="fill:var(--muted)"/>
+      ${tx(A[0] - 12, A[1] + 4, 'A', 'text-anchor="end" fill="currentColor" font-weight="700"')}
+      ${tx(B[0], B[1] - 14, 'B', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(C[0] + 12, C[1] + 4, 'C', 'fill="currentColor" font-weight="700"')}
+      ${tx(P[0], P[1] + 22, 'P', 'text-anchor="middle" fill="currentColor" font-weight="700"')}
+      ${tx(P2[0] - 10, P2[1] + 12, 'P′', 'text-anchor="end" style="fill:var(--muted)" font-weight="700"')}
+      ${pie(165, 254, 'P y P′ ven los hitos A y C con el mismo ángulo')}
+    </svg>`;
+  })();
+  const MUNDO6 = {
+    hecho: 'Sobre la circunferencia peligrosa, el topógrafo no sabe dónde está',
+    parrafos: [
+      'Un topógrafo puede saber dónde está parado sin usar GPS: desde su punto P mide los ángulos hacia tres hitos, A, B y C, cuya ubicación ya está en el plano. Con esos ángulos, un cálculo llamado resección le devuelve la posición de P, salvo en un caso que los manuales de topografía advierten.',
+      ['Si P y los tres hitos están en una misma circunferencia, con B entre A y C del lado opuesto a P, ABCP es un cuadrilátero inscrito, y sus ángulos opuestos en B y en P se completan:',
+        { linea: [dH('m∠ABC'), ' + ', dH('m∠APC'), ' = 180°'] }],
+      'Cualquier otro punto P′ de ese mismo arco ve los hitos con los mismos ángulos, así que el cálculo no puede elegir entre P y P′. Por eso, antes de calcular, se revisa esa suma, y si se cumple, el topógrafo mide hacia un cuarto hito.',
+    ],
+    figura: { svg: svgReseccion,
+      alt: 'Tres hitos A, B y C y el topógrafo P sobre una misma circunferencia punteada, formando el cuadrilátero ABCP. Otro punto P′ del mismo arco ve los hitos A y C con el mismo ángulo que P.' },
+    pregunta: {
+      texto: `En el plano, el ángulo ABC entre los hitos mide ${HITO.b}°. ¿Qué ángulo APC, medido por el topógrafo, lo pondría sobre la circunferencia peligrosa?`,
+      opciones: [
+        { id: 'c', texto: `${HITO.p}°`, correcta: true },
+        { id: 'igual', texto: `${HITO.b}°, igual al ángulo en B`, error: 'GE-CIC-igual',
+          siFuera: 'Ángulos iguales los dan dos puntos del mismo arco, como P y P′. Pero P y B están en vértices opuestos del cuadrilátero, y los opuestos se completan hasta 180°.' },
+        { id: 'mitad', texto: `${f(HITO.b / 2)}°, la mitad de ${HITO.b}°`, error: 'GE-CIC-mitad',
+          siFuera: 'La mitad sirve entre un ángulo inscrito y su arco. Aquí se trata de dos ángulos opuestos de un cuadrilátero inscrito, que se completan hasta 180°.' },
+        { id: 'vuelta', texto: `${360 - HITO.b}°, lo que falta para 360°`, error: 'GE-CIC-vuelta',
+          siFuera: 'Completar la vuelta entera sirve para los arcos. Los ángulos opuestos de un cuadrilátero inscrito se completan hasta 180°, no hasta 360°.' },
+      ],
+      porque: `Si P está en la circunferencia de A, B y C, ABCP es un cuadrilátero inscrito y sus ángulos opuestos suman 180°: el caso peligroso llega si el topógrafo mide 180° − ${HITO.b}° = ${HITO.p}°.`,
+    },
+    fuente: 'Resección de Snellius y Pothenot, circunferencia peligrosa: Wikipedia, «Position resection and intersection»; FING (Udelar), topografía.',
+  };
+
   const tangentes = {
     id: 'tangentes',
     titulo: 'Radio, cuerda y tangente',
@@ -605,6 +939,7 @@
       dibujo: fig(figTanque(30, { radio: '50 cm', corteT: 0, piso: 'tangente', pisoX: 3.8, alt: 'El tanque: la perpendicular OM parte la superficie AB en dos; el piso, tangente, es perpendicular al radio OT.' })),
     },
     // Así se resuelve: el ancho del agua en un tanque echado (otros tanques que los ejemplos), o el radio desde la tangente.
+    mundo: MUNDO1,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1023,6 +1358,7 @@
       dibujo: fig(figPoncelet(8, 6, { textos: { a: 'a', b: 'b', c: 'c', r: 'r' }, cuadrado: true, sinLetras: true, alt: 'Poncelet: un triángulo rectángulo de catetos a y b e hipotenusa c, con su circunferencia inscrita de radio r; en el ángulo recto, los dos radios forman un cuadrado de lado r.' })),
     },
     // Así se resuelve: el cuarto lado con Pitot (otros números que «Ahora tú») o el radio con Poncelet (otros ternos).
+    mundo: MUNDO2,
     resuelve: {
       generar(s) {
         const r = azar(s + 900);
@@ -1357,6 +1693,7 @@
       voz: 'Calcula la suma y la resta de los radios, y ubica d.',
     },
     // Así se resuelve: la posición, o el radio que falta (otros números que «Ahora tú»).
+    mundo: MUNDO3,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -1707,6 +2044,7 @@
       voz: 'Ubica el vértice: en el centro, el arco entero; en el borde, la mitad.',
     },
     // Así se resuelve: el inscrito desde el central, o el semiinscrito con x (otros números que «Ahora tú»).
+    mundo: MUNDO4,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2044,6 +2382,7 @@
       voz: 'Adentro se suman; afuera, se restan. Siempre la mitad.',
     },
     // Así se resuelve: el exterior de dos tangentes con su arco lejano, o el interior con sus arcos (otros números).
+    mundo: MUNDO5,
     resuelve: {
       pieza: GO,
       generar(s) {
@@ -2350,6 +2689,7 @@
       voz: 'Antes de sumar 180°, mira si los cuatro están en la circunferencia.',
     },
     // Así se resuelve: el ángulo que falta, o ¿se puede inscribir? (otros números que «Ahora tú»).
+    mundo: MUNDO6,
     resuelve: {
       pieza: GO,
       generar(s) {

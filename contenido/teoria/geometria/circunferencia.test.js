@@ -493,3 +493,22 @@ test('auditoría: las letras del fotógrafo y de los faroles no se tocan en la m
     for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(!(c[i].x0 < c[j].x1 && c[j].x0 < c[i].x1 && c[i].y0 < c[j].y1 && c[j].y0 < c[i].y1), `${JSON.stringify(v)}: dos letras se tocan`);
   }
 });
+
+// ---------- «En el mundo» (29 nov; docs/teoria.md, 4k) ----------
+test('«En el mundo»: las seis ideas lo traen después de la regla, con fuente; sus SVG siguen los colores de la unidad', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    const s = i.mundo.figura && i.mundo.figura.svg;
+    assert.ok(s && !/NaN|undefined/.test(s), `${i.id}: SVG sano`);
+    assert.ok(!/var\(--c-f\)|var\(--c-d\)/.test(s), `${i.id}: violeta o verde en la figura`);
+    assert.ok(!/#[0-9a-f]{3,6}\b|rgb\(/i.test(s), `${i.id}: color suelto en la figura`);
+  }
+  // Las cuentas de los hechos, rehechas aparte.
+  const m = id => idea(id).mundo, corr = id => plano(m(id).pregunta.opciones.find(o => o.correcta).texto);
+  assert.match(corr('posiciones'), /^Sí: una franja de 2 m/);                 // 25 − (14 + 9)
+  assert.match(corr('inscrito'), /^90°/);                                      // esquina de 45°: arco del doble
+  assert.match(corr('interior-exterior'), /^152°/);                            // 180° − 28°
+  assert.match(corr('cuadrilatero-inscrito'), /^55°$/);                        // 180° − 125°
+  assert.match(corr('poncelet-pitot'), /^A 85 m/);
+});
