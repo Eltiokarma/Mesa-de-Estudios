@@ -76,6 +76,11 @@ const igual = (a, b) => JSON.stringify(vals(a)) === JSON.stringify(vals(b));
 test('seis ideas en el orden de la propuesta; los ids publicados se conservan y la unidad declara calidad 2', () => {
   assert.deepEqual(def.ideas.map(i => i.id), ['terminos-semejantes', 'valor-numerico', 'grados', 'completo-ordenado', 'igualdad', 'operaciones']);
   assert.equal(def.calidad, 2, 'cerrada el 19 nov tras el lector en frío y el auditor');
+  // «En el mundo» (29 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+  }
   assert.ok(def.ideas.length <= 6 && def.septimaIdea === undefined);
   const u = require('../../../catalogo/cursos/algebra.json').unidades.find(x => x.id === 'algebra.polinomios');
   assert.deepEqual(Teoria.problemas(def, { temas: u.temas, semillas: 60 }), []);

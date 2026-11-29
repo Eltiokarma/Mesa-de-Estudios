@@ -95,6 +95,235 @@
   }
   const sgn = v => (v < 0 ? '−' : '+');
 
+  // ---------- «En el mundo» de las seis ideas (docs/teoria.md, 4k; pase del 29 nov) ----------
+  // Un hecho real por idea que explica la regla de esa idea, distinto de la apertura (la distancia para detenerse de un
+  // auto) y de los ejemplos (el pedido de losetas de Rubén). Antes de elegir cada hecho se buscó en contenido/ que no
+  // estuviera en otra unidad (paquetes-año, cuarzo, peso volumétrico, TrueType, fórmula de Tanaka y dados de Sicherman:
+  // ninguno). Datos verificados en la web el 29 nov, cada uno con su fuente; las cuentas las hace el código.
+  // Colores: los de la unidad (cabecera), con sus fichas P1, P2 y RES: el primer polinomio o término naranja, el segundo
+  // turquesa, el resultado violeta; el número que entra en lugar de la letra, naranja (VXM). Nada en carmín ni en verde.
+  const VXM = ficha('valor de x');
+
+  // Idea 1. USPSTF, «Lung Cancer: Screening» (JAMA 2021;325(10):962-970): tomografía de baja dosis cada año entre los 50 y
+  // los 80 años con 20 paquetes-año o más, si la persona fuma o lo dejó hace menos de 15 años (en 2013 pedía 30 y 55
+  // años). Paquetes-año = paquetes al día × años de fumar. Ejemplo propio: 1 · 12 + 2 · 5 = 22; pregunta: 0,5 · 30 + 1 · 3
+  // = 18, que no llega a 20 (con 4 años saldría 19, pero «1 · 4 = 4» trae la Predice de la idea 3). Errores: sumar
+  // paquetes con años (34,5), mezclar las etapas ((0,5 + 1)(30 + 3) = 49,5) y contar solo los años (33).
+  const MUNDO_SEMEJANTES = (() => {
+    const e1 = 1 * 12, e2 = 2 * 5, q1 = 0.5 * 30, q2 = 1 * 3;
+    return {
+      hecho: 'Los médicos suman paquetes-año para decidir quién se examina',
+      parrafos: [
+        'Para saber cuánto humo de tabaco recibieron los pulmones de una persona, los médicos multiplican los paquetes que fumaba al día por los años que lo hizo. Ese producto se mide en paquetes-año, y dos paquetes diarios durante 10 años dan lo mismo que un paquete diario durante 20.',
+        ['Si alguien fumó 1 paquete al día durante 12 años y después 2 paquetes durante 5 años, cada etapa da un término con la misma parte literal, y por eso se suman:',
+          { linea: [P1(`${e1} paquetes-año`), ' + ', P2(`${e2} paquetes-año`), ' = ', RES(`${e1 + e2} paquetes-año`)] }],
+        ['En Estados Unidos, desde 2021 se recomienda una tomografía de pulmón cada año a quien tiene de 50 a 80 años y suma 20 paquetes-año o más, si todavía fuma o lo dejó hace menos de 15 años.'],
+      ],
+      pregunta: {
+        texto: 'Otra persona fumó medio paquete al día durante 30 años y después 1 paquete al día durante 3 años. ¿Cuántos paquetes-año suma?',
+        opciones: [
+          { id: 'c', texto: `${f(q1 + q2)}: todavía no llega a 20`, correcta: true },
+          { id: 'todo', texto: `${f(0.5 + 30 + 1 + 3)}: paquetes y años juntos`, error: 'TAL-NO-SEMEJ',
+            siFuera: 'Bien juntar las dos etapas. Pero los paquetes y los años no son términos semejantes: dentro de cada etapa se multiplican, 0,5 · 30 y 1 · 3.' },
+          { id: 'mezcla', texto: `${f((0.5 + 1) * (30 + 3))}: 1,5 paquetes durante 33 años`, error: 'TAL-SUMA-MULT',
+            siFuera: 'Bien multiplicar paquetes por años. Pero el medio paquete no duró 33 años: cada etapa da su propio término, y después se suman.' },
+          { id: 'anos', texto: `${f(30 + 3)}: los años que fumó`, error: 'TAL-PIDE',
+            siFuera: 'Bien los 33 años de fumar. Pero los paquetes-año miden también cuánto fumaba: cada etapa es paquetes por años.' },
+        ],
+        porque: `Cada etapa da paquetes-año: 0,5 · 30 = ${f(q1)} y 1 · 3 = ${f(q2)}. Son términos semejantes, así que se suman: ${f(q1)} + ${f(q2)} = ${f(q1 + q2)}, menos de 20.`,
+      },
+      fuente: 'USPSTF, «Lung Cancer: Screening» (JAMA, 2021): 50 a 80 años y 20 paquetes-año o más.',
+    };
+  })();
+
+  // Idea 2. Cristales de cuarzo de 32 768 Hz (diapasón): la frecuencia baja como β(T − T₀)², con β ≈ −0,034 ppm/°C² y
+  // T₀ = 25 °C (hoja técnica CTS TF32/TFE32, que da −13,6 ppm a 45 °C; Epson ECX-306; Microchip, «32.768 kHz Crystal
+  // Oscillator Temperature Drift»). El atraso, en millonésimas (ppm), es 0,034 (T − 25)²; 1 ppm son 0,0864 s por día.
+  // A −5 °C: 900 · 0,034 = 30,6 ppm, unos 2,6 s por día. Pregunta: −15 °C → (−40)² = 1600 → 54,4 ppm (unos 4,7 s por
+  // día). Errores: elevar sin paréntesis y cambiar el signo (−54,4) y perder el signo de −15 ((15 − 25)² = 100 → 3,4).
+  const MUNDO_VALOR = (() => {
+    const at = T => 0.034 * (T - 25) ** 2, dia = ppm => ppm * 0.0864;
+    const T1 = -5, T2 = -15;
+    // La parábola del atraso entre −10 °C y 50 °C (sin el −15 de la pregunta).
+    const X0 = 40, Y0 = 220, ex = T => X0 + (T + 10) * 4, ey = a => Y0 - a * 4.2;
+    const pts = []; for (let T = -10; T <= 50; T += 2.5) pts.push(`${ex(T).toFixed(1)},${ey(at(T)).toFixed(1)}`);
+    const svg = `<svg viewBox="0 0 300 270" width="300" height="270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="${X0}" y1="${Y0}" x2="${ex(50)}" y2="${Y0}" stroke="currentColor" stroke-width="2"/>
+      <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="20" stroke="currentColor" stroke-width="2"/>
+      <polyline points="${pts.join(' ')}" fill="none" style="stroke:var(--c-f)" stroke-width="3"/>
+      <circle cx="${ex(25)}" cy="${ey(0)}" r="5" style="fill:var(--c-f)"/>
+      <text x="${ex(25)}" y="${Y0 + 22}" text-anchor="middle" font-size="15" style="fill:var(--c-o)">25 °C</text>
+      <text x="${ex(25)}" y="${Y0 - 12}" text-anchor="middle" font-size="14" style="fill:var(--c-f)">0</text>
+      <circle cx="${ex(T1)}" cy="${ey(at(T1))}" r="5" style="fill:var(--c-f)"/>
+      <text x="${ex(T1)}" y="${Y0 + 22}" text-anchor="middle" font-size="15" style="fill:var(--c-o)">${f(T1)} °C</text>
+      <text x="${ex(T1) + 10}" y="${ey(at(T1)) + 5}" font-size="14" style="fill:var(--c-f)">${f(at(T1), 1)}</text>
+      <text x="${X0 + 6}" y="16" font-size="13" style="fill:var(--muted)">atraso, en millonésimas</text>
+      <text x="${ex(50)}" y="${Y0 + 42}" text-anchor="end" font-size="13" style="fill:var(--muted)">temperatura del cristal</text>
+    </svg>`;
+    return {
+      hecho: 'Con frío, un reloj de cuarzo se atrasa',
+      parrafos: [
+        'Un reloj de pulsera de cuarzo cuenta el tiempo con un cristal diminuto que vibra 32 768 veces por segundo. El fabricante lo corta para que acierte a 25 °C, y a cualquier otra temperatura vibra un poco más lento, así que el reloj se atrasa.',
+        ['Las hojas técnicas del cristal dan el atraso, en millonésimas, con un polinomio en la temperatura T:',
+          { linea: ['atraso = 0,034 · (', VXM('T'), ' − 25)²'] },
+          'Para un reloj que pasa la noche afuera en una helada de Juliaca, a −5 °C, la T se cambia por −5 con su signo:',
+          { linea: ['0,034 · (', VXM('−5'), ' − 25)² = 0,034 · (−30)² = ', RES(f(at(T1), 1))] },
+          `Son ${f(at(T1), 1)} millonésimas: a ese ritmo, el reloj perdería unos ${f(dia(at(T1)), 1)} segundos por día.`],
+      ],
+      figura: { svg, alt: 'Una parábola del atraso del cristal según su temperatura: vale 0 a 25 °C y sube hacia los dos lados; a −5 °C marca 30,6 millonésimas.' },
+      pregunta: {
+        texto: 'Dentro de un congelador, el cristal está a −15 °C. ¿Cuántas millonésimas se atrasa según 0,034 · (T − 25)²?',
+        opciones: [
+          { id: 'c', texto: `${f(at(T2), 1)}: se atrasa`, correcta: true },
+          { id: 'signo', texto: `−${f(at(T2), 1)}: se adelanta`, error: 'TAL-NEG-POT',
+            siFuera: 'Bien el −40 de adentro. Pero se eleva con su signo, entre paréntesis: (−40)² = 1600, positivo. El reloj se atrasa.' },
+          { id: 'sin', texto: `${f(at(-T2), 1)}: se atrasa`, error: 'TAL-NEG-SIGNO',
+            siFuera: `Bien elevar al cuadrado. Pero esa cuenta usa 15 en lugar de −15: cada T se cambia por el número con su signo: −15 − 25 = −40, no −10.` },
+        ],
+        porque: `T se cambia por −15 con su signo: (−15 − 25)² = (−40)² = 1600, y 0,034 · 1600 = ${f(at(T2), 1)} millonésimas, unos ${f(dia(at(T2)), 1)} s por día.`,
+      },
+      fuente: 'Hoja técnica de cristales de 32 768 Hz CTS TF32 (−0,034 ppm/°C², 25 °C) y nota de Microchip sobre su deriva.',
+    };
+  })();
+
+  // Idea 3. DHL Express: peso volumétrico = largo × ancho × alto (cm) ÷ 5000, en kg; se cobra el mayor entre el peso real
+  // y el volumétrico (DHL, «How to calculate volumetric weight» y «Chargeable weight»; su ejemplo: 50 × 40 × 30 cm da
+  // 12 kg). El término l · a · h tiene grado 3: con las tres medidas al doble, 2 · 2 · 2 = 8 veces (96 kg). Pregunta: solo
+  // el largo al triple → GR(l) = 1 → 36 kg. Errores: 27 veces (324 kg, todo el grado) y al cuadrado (108 kg).
+  const MUNDO_GRADOS = (() => {
+    const pv = (l, a, h) => l * a * h / 5000;
+    const v1 = pv(50, 40, 30), v2 = pv(100, 80, 60), v3 = pv(150, 40, 30);
+    const caja = (x, y, w, h, d, rot) => `<path d="M${x} ${y} h${w} v${h} h${-w} z" style="fill:var(--c-o);stroke:currentColor" fill-opacity=".18" stroke-width="2"/>
+      <path d="M${x} ${y} l${d} ${-d} h${w} l${-d} ${d} z" style="fill:var(--c-o);stroke:currentColor" fill-opacity=".32" stroke-width="2"/>
+      <path d="M${x + w} ${y} l${d} ${-d} v${h} l${-d} ${d} z" style="fill:var(--c-o);stroke:currentColor" fill-opacity=".1" stroke-width="2"/>
+      <text x="${x + w / 2}" y="${y + h + 24}" text-anchor="middle" font-size="14" fill="currentColor">${rot}</text>`;
+    const svg = `<svg viewBox="0 0 320 250" width="320" height="250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${caja(20, 150, 50, 30, 15, '50 × 40 × 30')}
+      <text x="52" y="226" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--c-f)">${f(v1)} kg</text>
+      ${caja(140, 110, 100, 60, 30, '100 × 80 × 60')}
+      <text x="205" y="226" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--c-f)">${f(v2)} kg</text>
+      <text x="160" y="22" text-anchor="middle" font-size="13" style="fill:var(--muted)">medidas en centímetros; peso volumétrico</text>
+    </svg>`;
+    return {
+      hecho: 'Las empresas de envíos cobran también por el tamaño',
+      parrafos: [
+        'Una empresa de envíos como DHL no cobra solo por lo que pesa la caja: también calcula su peso volumétrico, que multiplica las tres medidas en centímetros y divide entre 5000. Después cobra el mayor de los dos pesos, porque una caja grande y liviana ocupa en el avión el lugar de cajas más pesadas.',
+        ['El largo l, el ancho a y el alto h forman un solo término de grado 3:',
+          { linea: ['peso volumétrico = l · a · h ÷ 5000'] },
+          `Una caja de 50 × 40 × 30 cm da ${f(v1)} kg, y con las tres medidas al doble cada una aporta un factor 2:`,
+          { linea: [`2 · 2 · 2 · ${f(v1)} kg = `, RES(`${f(v2)} kg`)] },
+          'Así, una caja del doble de cada lado se cobra como si pesara ocho veces más.'],
+      ],
+      figura: { svg, alt: `Dos cajas: una de 50 por 40 por 30 cm, de ${f(v1)} kg de peso volumétrico, y otra del doble de cada lado, de ${f(v2)} kg.` },
+      pregunta: {
+        texto: `Si solo el largo de la caja de 50 × 40 × 30 cm se triplica, ¿cuánto pasa a ser su peso volumétrico?`,
+        opciones: [
+          { id: 'c', texto: `${f(v3)} kg`, correcta: true },
+          { id: 'todo', texto: `${f(27 * v1)} kg`, error: 'PO28',
+            siFuera: 'Bien que el término l · a · h tiene grado 3. Pero solo cambió el largo, y el largo tiene exponente 1: su grado relativo es 1.' },
+          { id: 'cuad', texto: `${f(9 * v1)} kg`, error: 'PO11',
+            siFuera: 'Bien que el peso volumétrico crece. Pero el largo aparece una sola vez en l · a · h, con exponente 1: no se eleva al cuadrado.' },
+        ],
+        porque: `En l · a · h, el largo tiene exponente 1: su grado relativo es 1. Si solo el largo se triplica, el peso volumétrico se triplica: 3 · ${f(v1)} kg = ${f(v3)} kg.`,
+      },
+      fuente: 'DHL Express, «How to calculate volumetric weight»: largo × ancho × alto (cm) ÷ 5000.',
+    };
+  })();
+
+  // Idea 4. Las letras en formato TrueType (tabla 'glyf') están hechas de curvas de Bézier cuadráticas, con dos extremos
+  // y un punto de control; las de PostScript Type 1 y CFF, de cúbicas, con dos puntos de control (Microsoft, «Comparison of
+  // 'glyf', 'CFF ' and CFF2 tables»; Apple, TrueType Reference Manual, apéndice E). Una cúbica puede tener un punto de
+  // inflexión y una cuadrática no (FreeType, «Glyph Conventions», VI). Un polinomio completo de grado n tiene n + 1
+  // coeficientes, uno por punto. Pregunta: grado 3 → 4 puntos. Errores: olvidar t⁰ (3) y contar solo los extremos (2).
+  const MUNDO_COMPLETO = (() => ({
+    hecho: 'Las letras de tu celular se dibujan con polinomios',
+    parrafos: [
+      'Cada letra que ves en la pantalla se guarda como un contorno hecho de tramos de curva, y el celular los dibuja del tamaño que le pidas. En las fuentes TrueType cada tramo es una curva de grado 2; en las de PostScript, una de grado 3, que puede doblarse en forma de S.',
+      ['Si t marca cuánto del tramo se ha recorrido, un polinomio completo de grado 2 en t tiene tres términos, y cada uno necesita su número aunque valga 0:',
+        { linea: [P1('a'), 't² + ', P1('b'), 't + ', P1('c'), '   →   ', RES('3 puntos')] },
+        'Por eso cada tramo de TrueType se guarda con tres puntos: los dos extremos y uno que dice hacia dónde se dobla la curva.'],
+    ],
+    pregunta: {
+      texto: 'Un tramo de una fuente PostScript es una curva de grado 3 en t. ¿Con cuántos puntos se guarda?',
+      opciones: [
+        { id: 'c', texto: '4 puntos', correcta: true },
+        { id: 'sin-t0', texto: '3 puntos', error: 'PO9',
+          siFuera: 'Bien contar t³, t² y t. Pero falta t⁰, el término sin t: un polinomio completo de grado 3 tiene 3 + 1 términos.' },
+        { id: 'extremos', texto: '2 puntos', error: 'PO1',
+          siFuera: 'Bien los dos extremos del tramo. Pero un polinomio completo de grado 3 tiene cuatro coeficientes, y cada uno pide su punto.' },
+      ],
+      porque: 'Un polinomio completo de grado 3 tiene 3 + 1 = 4 términos, de t³ a t⁰, así que el tramo se guarda con 4 puntos: los extremos y dos que lo doblan.',
+    },
+    fuente: 'Microsoft, especificación OpenType: TrueType usa curvas de grado 2 y CFF, de grado 3; FreeType, «Glyph Conventions».',
+  }))();
+
+  // Idea 5. Tanaka, Monahan y Seals, «Age-predicted maximal heart rate revisited» (J Am Coll Cardiol 2001;37:153-156):
+  // metaanálisis de 351 estudios y 18 712 personas, frecuencia máxima = 208 − 0,7 · edad; la fórmula de siempre es
+  // 220 − edad. Las dos dan 180 a los 40 años; a los 16, 204 y 196,8. Pregunta: cuál es idéntica a 208 − 0,7e (el mismo
+  // polinomio en otro orden). Errores: coincidir en un valor (220 − e), los mismos números con otros signos (0,7e − 208)
+  // y otro término independiente (207 − 0,7e, que es la de Gellish y otros, 2007).
+  const MUNDO_IGUALDAD = (() => {
+    const fox = e => 220 - e, tan = e => 208 - 0.7 * e;
+    return {
+      hecho: 'Dos fórmulas del pulso máximo solo coinciden a los 40',
+      parrafos: [
+        'Los relojes deportivos y los entrenadores estiman cuántos latidos por minuto puede dar tu corazón como máximo, y con ese número arman las zonas de entrenamiento. La fórmula más conocida es 220 − e, con e, la edad en años, y en 2001 un estudio con datos de 18 712 personas propuso 208 − 0,7e.',
+        ['A los 40 años, las dos fórmulas dan el mismo número:',
+          { linea: [P1('220 − 40'), ` = ${f(fox(40))}   ·   `, P2('208 − 0,7 · 40'), ` = ${f(tan(40))}`] },
+          `Aun así, no son idénticas: el coeficiente de e es −1 en una y −0,7 en la otra, y los términos sin e también son distintos. A los 16 años, la primera da ${f(fox(16))} y la segunda, ${f(tan(16), 1)}, así que el reloj te pone metas distintas.`],
+      ],
+      pregunta: {
+        texto: '¿Cuál de estas fórmulas es idéntica a 208 − 0,7e, la del estudio de 2001?',
+        opciones: [
+          { id: 'c', texto: '−0,7e + 208', correcta: true },
+          { id: 'un-valor', texto: '220 − e, porque a los 40 dan lo mismo', error: 'TAL-UNVALOR',
+            siFuera: 'Bien que a los 40 años las dos dan 180. Pero sus coeficientes en e son distintos, −1 y −0,7: a los 16 ya se separan.' },
+          { id: 'signos', texto: '0,7e − 208, con los mismos números', error: 'TAL-SIGNO',
+            siFuera: 'Bien los mismos números. Pero cambiaron los signos: en 0,7e − 208, la e lleva 0,7 y no −0,7, y el término sin e es −208.' },
+          { id: 'indep', texto: '207 − 0,7e, con el mismo coeficiente en e', error: 'TAL-COEF',
+            siFuera: 'Bien el −0,7 de e. Pero el término sin e es 207 y no 208: esas dos fórmulas se separan en 1 a cualquier edad.' },
+        ],
+        porque: 'Dos polinomios son idénticos si tienen el mismo coeficiente en cada potencia: −0,7e + 208 lleva −0,7 en e y 208 sin e, solo que escrito en otro orden.',
+      },
+      fuente: 'Tanaka, Monahan y Seals, J Am Coll Cardiol (2001): 208 − 0,7 · edad, con 18 712 personas.',
+    };
+  })();
+
+  // Idea 6. Dados de Sicherman: uno con 1, 2, 2, 3, 3, 4 y otro con 1, 3, 4, 5, 6, 8; los publicó Martin Gardner en su
+  // columna de Scientific American (1978). Sus polinomios (x + 2x² + 2x³ + x⁴)(x + x³ + x⁴ + x⁵ + x⁶ + x⁸) dan el mismo
+  // producto que (x + x² + … + x⁶)², así que cada suma sale igual de seguido (aquí se comprueba con el código: 1, 2, 3, 4,
+  // 5, 6, 5, 4, 3, 2, 1 maneras para las sumas del 2 al 12). Pregunta: dos fichas con 1 y 2 → (x + x²)² = x² + 2x³ + x⁴.
+  const MUNDO_PRODUCTO = (() => {
+    const maneras = (A, B) => { const o = {}; for (const a of A) for (const b of B) o[a + b] = (o[a + b] || 0) + 1; return o; };
+    const comun = maneras([1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]), sich = maneras([1, 2, 2, 3, 3, 4], [1, 3, 4, 5, 6, 8]);
+    if (JSON.stringify(comun) !== JSON.stringify(sich)) throw new Error('los dados de Sicherman no suman como los comunes');
+    return {
+      hecho: 'Dos dados con números raros suman igual que los comunes',
+      parrafos: [
+        ['Un dado común se puede escribir como un polinomio en el que cada cara es una potencia de x, con el número de la cara como exponente:',
+          { linea: ['x + x² + x³ + x⁴ + x⁵ + x⁶'] },
+          'Al multiplicar los polinomios de dos dados, cada cara de uno multiplica a cada cara del otro, y al juntar los semejantes cada coeficiente cuenta de cuántas maneras sale esa suma.'],
+        ['En 1978, Martin Gardner publicó los dados de George Sicherman, uno con 1, 2, 2, 3, 3, 4 y otro con 1, 3, 4, 5, 6, 8, cuyos polinomios dan el mismo producto que dos dados comunes:',
+          { linea: ['(', P1('x + 2x² + 2x³ + x⁴'), ')(', P2('x + x³ + x⁴ + x⁵ + x⁶ + x⁸'), ') = ', RES('(x + x² + x³ + x⁴ + x⁵ + x⁶)²')] },
+          `Así, cada suma del 2 al 12 sale tan seguido como con dados comunes: el 7, de ${sich[7]} maneras entre ${Object.values(sich).reduce((s, n) => s + n, 0)}.`],
+      ],
+      pregunta: {
+        texto: 'Dos fichas tienen un 1 en una cara y un 2 en la otra, así que cada una se escribe x + x². ¿Qué polinomio dan las dos juntas?',
+        opciones: [
+          { id: 'c', texto: 'x² + 2x³ + x⁴', correcta: true },
+          { id: 'cruzados', texto: 'x² + x⁴', error: 'TAL-CRUZADOS',
+            siFuera: 'Bien x · x y x² · x². Pero también va x · x² y x² · x: todos con todos, y esos dos dan 2x³.' },
+          { id: 'sin-juntar', texto: 'x² + x³ + x⁴', error: 'TAL-JUNTA',
+            siFuera: 'Bien las tres sumas posibles. Pero x³ sale dos veces, de 1 + 2 y de 2 + 1: al juntar los semejantes queda 2x³.' },
+          { id: 'suma', texto: '2x + 2x²', error: 'TAL-SUMA-PROD',
+            siFuera: 'Bien juntar las dos fichas. Pero lanzarlas juntas es multiplicar sus polinomios: al sumarlos, los exponentes no cambian y no aparecen las sumas.' },
+        ],
+        porque: 'Cada término por cada término: x · x = x², x · x² y x² · x dan 2x³, y x² · x² = x⁴. La suma 3 sale de dos maneras; 2 y 4, de una.',
+      },
+      fuente: 'M. Gardner, «Mathematical Games», Scientific American (1978): los dados de George Sicherman.',
+    };
+  })();
+
   // ---------- Idea 1 (nueva, 19 nov): términos semejantes ----------
   // Propuesta: docs/etapa5/propuesta-algebra.md (§1 a §6, idea 1). Objeto de la primera pantalla: el pedido de piezas del
   // maestro Rubén para un patio de Juliaca: losetas de x por x (cubren x²), tiras de x por 1 (cubren x) y cuadraditos de
@@ -469,6 +698,7 @@
       voz: 'Misma parte literal, mismo montón. Las demás no se mezclan.',
       dibujo: pedido(PED1, [1, 4, 4], { juntos: true, terminos: true, tope: TOPE_J }),
     },
+    mundo: MUNDO_SEMEJANTES,
     // Así se resuelve: varios pedidos iguales y uno más (un número por un polinomio es una suma repetida). «Ahora tú»
     // pide otra cosa: reducir, sumar, restar, dos letras o exponentes por hallar.
     resuelve: {
@@ -856,6 +1086,7 @@
       voz: 'Cada x, el mismo número. Lo que no tiene x, no cambia.',
       dibujo: TAM(PEDV, 1, { areas: true, total: true }),
     },
+    mundo: MUNDO_VALOR,
     // Así se resuelve: un pedido de Rubén con un lado dado (el objeto). «Ahora tú» pide otra cosa: negativos, P(1) y P(0),
     // la forma factorizada, un coeficiente por hallar o el argumento desplazado.
     resuelve: {
@@ -1229,6 +1460,7 @@
       voz: 'Dentro del término se suma; entre términos, se elige el mayor.',
       dibujo: ME(PRED3, { grado: true, mayor: true, resaltar: 1 }),
     },
+    mundo: MUNDO_GRADOS,
     // Así se resuelve: el grado de un solo término con un coeficiente elevado (el exponente del número no cuenta).
     // «Ahora tú» pide el grado de un polinomio, un relativo, un parámetro o cuándo es polinomio.
     resuelve: {
@@ -1589,6 +1821,7 @@
       voz: 'Ninguna casilla vacía: completo. Todos los términos del mismo grado: homogéneo.',
       dibujo: CAS(5, { 5: 1, 2: -3, 0: 1 }, { ceros: true }),
     },
+    mundo: MUNDO_COMPLETO,
     // Así se resuelve: completar y ordenar un pedido escrito en desorden (el objeto). «Ahora tú» pide contar términos,
     // contar ceros, un exponente para ser homogéneo o exponentes con parámetro.
     resuelve: {
@@ -1934,6 +2167,7 @@
       voz: 'Mismo número en cada casilla: mismo polinomio.',
       dibujo: DOS(2, { 2: 2, 1: 5, 0: 3 }, { 2: 2, 1: 5, 0: 3 }),
     },
+    mundo: MUNDO_IGUALDAD,
     // Así se resuelve: comparar dos pedidos escritos en otro orden, casilla por casilla (el objeto). «Ahora tú» pide
     // hallar coeficientes: m y n, tres letras, idénticamente nulo o un sistema.
     resuelve: {
@@ -2316,6 +2550,7 @@
       voz: 'Todos con todos; después, los semejantes juntos.',
       dibujo: TP(PRODP, PRODQ, { resaltar: [[0, 1], [1, 0], [0, 2], [1, 1]] }),
     },
+    mundo: MUNDO_PRODUCTO,
     // Así se resuelve: desarrollar entero (x + a)(x² + bx + c) con la cuadrícula. «Ahora tú» pide un solo coeficiente,
     // grados, la suma de coeficientes, un producto por igualdad o el término independiente.
     resuelve: {
