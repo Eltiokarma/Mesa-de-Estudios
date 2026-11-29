@@ -1669,11 +1669,11 @@
         bien: j.mision.bien, testigo: j.mision.testigo }] };
   };
   // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
-  // Contextos distintos entre sí y de la apertura (dos monedas de un sol que chocan): el granizo del altiplano (1), las
+  // Contextos distintos entre sí y de la apertura (dos monedas de un sol que chocan): el ave contra el avión (1), las
   // cucharas de una turbina Pelton (2), el nado a chorro de la pota (3), el martinete que clava pilotes (4), la prueba de rebote
   // de las pelotas de fútbol (5) y el salto de Fosbury (6). Las cuentas las hace el código; los datos van con su fuente.
-  // Ninguno trae la respuesta de una Predice (6 kg·m/s, −10 N, 1 m/s, 1 m/s, 0,8 y 3 m/s): por eso la rapidez del granizo
-  // se escribe 11,2 m/s y el coeficiente de la pelota se da con dos decimales.
+  // Ninguno trae la respuesta de una Predice (6 kg·m/s, −10 N, 1 m/s, 1 m/s, 0,8 y 3 m/s): por eso el coeficiente de la
+  // pelota se da con dos decimales.
   const MUNDO = (() => {
     const icM = { v: 'c-f', t: 'm' }, icV = { v: 'c-o', t: 'v' }, icP = { v: 'c-i', t: 'p' }, icDP = ['Δ', icP];
     const sb = (a, b) => ({ sub: [a, b] });
@@ -1684,11 +1684,16 @@
         <path d="M${n(x2)} ${n(y2)}L${n(x2 - p * Math.cos(a - s))} ${n(y2 - p * Math.sin(a - s))}L${n(x2 - p * Math.cos(a + s))} ${n(y2 - p * Math.sin(a + s))}Z" style="fill:${estilo}"/>`;
     };
 
-    // 1. Granizo de 2,5 cm (unos 40 km/h, el borde bajo del intervalo de NSSL para 1 pulgada) frente a una gota de 5 mm
-    // (unos 9 m/s, Gunn y Kinzer, 1949). Densidad del hielo del granizo, 900 kg/m³; del agua, 1000 kg/m³.
-    const esfera = (dm, rho) => rho * 4 / 3 * Math.PI * (dm / 2) ** 3;
-    const mG = esfera(0.025, 900), vG = 40 / 3.6, mL = esfera(0.005, 1000), vL = 9;
-    const pG = mG * vG, pL = mL * vL, veces = Math.floor(pG / pL / 10) * 10;
+    // 1. Revisión del Escribidor Escribano (28 nov): el granizo frente a la gota repetía el dato de Gunn y Kinzer de
+    // dinámica (idea 1, la lluvia) y la apertura de MRUV son gotas; se cambió por el choque de un ave con un avión. Norma:
+    // 14 CFR 25.775(b) de la FAA, parabrisas que resiste sin ser atravesado un ave de 4 lb (1,8 kg) a la VC de crucero al
+    // nivel del mar, sin cambios desde que existe la parte 25, en 1965 (aviso de la FAA del 20 jul 2015). Que la mayoría
+    // de los choques con aves ocurren cerca del suelo, al despegar o aterrizar, es de las estadísticas de la FAA (de
+    // memoria, por confirmar la cifra; el texto no da porcentaje). Despegue de un avión de pasajeros: unos 75 m/s (270
+    // km/h), valor típico, no medido. La persona de 60 kg que trota a 2 m/s es una comparación propia.
+    const mAve = 1.8, vAvion = 75, vAve = 10, pAve = mAve * vAvion; // 135 kg·m/s, más que 60 kg a 2 m/s (120)
+    const vRel = vAvion + vAve, pRel = mAve * vRel;
+    const n0 = x => f(x, 0).replace(/^(\d) (\d{3})/, '$1$2');
 
     // 2. Cuchara ideal que devuelve el agua con la misma rapidez: 4 kg a 60 m/s.
     const qm = 4, qv = 60, qI = qm * (-qv - qv);
@@ -1738,28 +1743,29 @@
 
     return {
       'cantidad-movimiento': {
-        hecho: 'El granizo golpea el techo mucho más que la lluvia',
+        // Revisión del Escribidor Escribano (28 nov): hecho nuevo (antes, el granizo contra la gota). La pregunta usa la
+        // condición de la regla: las velocidades se miden desde el mismo observador, aquí la cabina.
+        hecho: 'Los parabrisas de los aviones se prueban contra aves',
         parrafos: [
-          `En el altiplano, una granizada suena sobre los techos de calamina como una lluvia de piedras y puede romper las hojas de la quinua y de la papa. Una gota de lluvia grande, de unos 5 mm, cae a unos ${vL} m/s, y un granizo de 2,5 cm cae a unos 40 km/h, que son ${coma(vG, 1)} m/s.`,
-          [`El granizo cae apenas un poco más rápido, pero su masa, unos ${Math.round(mG * 1000)} g de hielo, es más de cien veces la de la gota; con las masas en kilogramos:`,
-            { linea: [sb(icP, 'gota'), ` ≈ ${coma(mL, 6)} · ${vL} ≈ ${coma(pL, 4)} kg·m/s`] },
-            { linea: [sb(icP, 'granizo'), ` ≈ ${coma(mG, 4)} · ${coma(vG, 1)} ≈ ${coma(pG, 2)} kg·m/s`] },
-            `Por eso cada granizo trae más de ${veces} veces la cantidad de movimiento de una gota, y todo ese movimiento lo tienen que detener el techo o la planta.`],
+          `Al despegar o aterrizar, un avión a veces choca con aves que vuelan cerca del aeropuerto, y un ave de menos de 2 kg puede rajar el parabrisas. Por eso, desde 1965, la norma de aviación de Estados Unidos pide que el parabrisas de la cabina resista, sin dejarse atravesar, el choque de un ave de ${f(mAve, 1)} kg.`,
+          [`Desde el suelo, el ave casi quieta tiene muy poca cantidad de movimiento. Desde la cabina, que recibe el golpe, se acerca a unos ${vAvion} m/s, la rapidez del avión al despegar:`,
+            { linea: [sb(icP, 'ave'), ` = ${f(mAve, 1)} · ${vAvion} = ${n0(pAve)} kg·m/s`] },
+            `Es más de lo que lleva una persona de 60 kg al trotar a 2 m/s, y todo eso lo debe detener el vidrio.`],
         ],
         pregunta: {
-          texto: 'En una granizada, un granizo tiene 8 veces la masa de otro y cae 1,5 veces más rápido. ¿Cuántas veces mayor es su cantidad de movimiento?',
+          texto: `Un ave de ${f(mAve, 1)} kg vuela a ${vAve} m/s hacia un avión que despega de frente a ${vAvion} m/s. Vista desde la cabina, ¿cuánta cantidad de movimiento trae el ave?`,
           opciones: [
-            { id: 'c', texto: '12 veces mayor', correcta: true },
-            { id: 'masa', texto: '8 veces mayor, porque lo que manda es la masa', error: 'CM-MASA',
-              siFuera: 'Bien ver que la masa pesa mucho en la cuenta. Pero la cantidad de movimiento es la masa por la velocidad, y este granizo además cae más rápido: falta multiplicar también por 1,5.' },
-            { id: 'rapidez', texto: '1,5 veces mayor, porque lo que manda es la rapidez', error: 'CM-RAPIDEZ',
-              siFuera: 'Bien usar que cae 1,5 veces más rápido. Pero la masa también entra en la cantidad de movimiento, y aquí es 8 veces mayor: falta multiplicar por 8.' },
-            { id: 'suma', texto: '9,5 veces mayor, sumando los dos aumentos', error: 'CM-SUMA',
-              siFuera: 'Bien tomar en cuenta la masa y la rapidez a la vez. Pero la masa y la velocidad se multiplican en la fórmula, así que sus aumentos también se multiplican: 8 por 1,5, no 8 más 1,5.' },
+            { id: 'c', texto: `${n0(pRel)} kg·m/s`, correcta: true },
+            { id: 'avion', texto: `${n0(pAve)} kg·m/s, con la rapidez del avión`, error: 'CM-SOLO-AVION',
+              siFuera: `Bien usar la rapidez del avión, porque desde la cabina el ave se acerca con ella. Pero el ave también vuela hacia el avión, así que desde la cabina se acerca con las dos rapideces sumadas, ${vRel} m/s.` },
+            { id: 'resta', texto: `${n0(mAve * (vAvion - vAve))} kg·m/s, restando las rapideces`, error: 'CM-RESTA',
+              siFuera: `Bien combinar las dos rapideces. Pero el ave y el avión van uno contra el otro, así que desde la cabina el ave se acerca más rápido que el avión, y las rapideces se suman: ${vRel} m/s.` },
+            { id: 'suelo', texto: `${n0(mAve * vAve)} kg·m/s, con lo que vuela el ave`, error: 'CM-OBSERVADOR',
+              siFuera: `Es cierto que el ave vuela a ${vAve} m/s, pero esa rapidez se mide desde el suelo. La pregunta mide desde la cabina, y desde ahí el ave se acerca a ${vRel} m/s.` },
           ],
-          porque: 'La cantidad de movimiento es la masa por la velocidad, así que los dos aumentos se multiplican: 8 · 1,5 da 12. Por eso un granizo algo más grande y más rápido golpea mucho más.',
+          porque: `Desde la cabina, el ave se acerca con su rapidez más la del avión, ${vRel} m/s. Su cantidad de movimiento es ${f(mAve, 1)} · ${vRel} = ${n0(pRel)} kg·m/s, ${f(pRel / (mAve * vAve), 1)} veces lo que trae vista desde el suelo.`,
         },
-        fuente: 'Rapidez del granizo: NSSL de la NOAA; de las gotas: Gunn y Kinzer (1949). Masas calculadas con la densidad del hielo y del agua.',
+        fuente: 'FAA, 14 CFR 25.775(b): el parabrisas resiste un ave de 4 lb (1,8 kg) a la rapidez de crucero; regla vigente desde 1965.',
       },
 
       impulso: {
@@ -1789,9 +1795,12 @@
       },
 
       conservacion: {
+        // Revisión del Escribidor Escribano (28 nov): las 581 000 t no salieron en ninguna fuente; Produce habló de un récord
+        // de unas 600 000 t en 2023 (Agraria.pe, 4 ene 2024; PromPerú da unas 622 000 t), y en el primer semestre Paita
+        // recibió el 75,5 % del desembarque (Produce, en Forbes Perú, 11 ago 2023). Se dice «unas 600 000» y «sobre todo en Paita».
         hecho: 'La pota nada lanzando agua hacia atrás',
         parrafos: [
-          'La pota, o calamar gigante, es una de las pescas más grandes del Perú: en 2023 se desembarcaron unas 581 000 toneladas en puertos como Paita. Para escapar o atacar rápido, la pota no depende de sus aletas, sino que llena de agua su manto y la expulsa de golpe por un tubo llamado sifón.',
+          'La pota, o calamar gigante, es una de las pescas más grandes del Perú: en 2023 se desembarcaron unas 600 000 toneladas, un récord, sobre todo en el puerto de Paita. Para escapar o atacar rápido, la pota no depende de sus aletas, sino que llena de agua su manto y la expulsa de golpe por un tubo llamado sifón.',
           ['La pota y el agua de su manto parten del reposo, y el empujón entre ellas es una fuerza interna del sistema, así que la suma sigue en cero:',
             { linea: [sb({ v: 'c-i', t: 'P' }, 'total'), ' = ', sb(icM, 'pota'), ' · ', sb(icV, 'pota'), ' + ', sb(icM, 'agua'), ' · ', sb(icV, 'agua'), ' = 0'] },
             'Si el agua sale hacia atrás, la pota sale hacia adelante, más despacio porque tiene más masa. Las motos acuáticas avanzan con la misma regla, empujando agua hacia atrás.'],
@@ -1809,16 +1818,19 @@
           ],
           porque: `La suma sigue en cero: el agua lleva ${f(am, 1)} · ${f(av, 0)} = ${f(am * av, 1)} kg·m/s hacia atrás y la pota, ${f(am * av, 1)} kg·m/s hacia adelante. Entre ${f(pm, 0)} kg, da ${f(pv, 1)} m/s.`,
         },
-        fuente: 'Desembarque de pota en 2023: Produce, citado por El Peruano; nado a chorro de los calamares: Anderson y Grosenbaugh, J. Exp. Biol., 2005.',
+        fuente: 'Récord de pota en 2023 y Paita: Produce, en Agraria.pe y Forbes Perú; nado a chorro: Anderson y Grosenbaugh, J. Exp. Biol., 2005.',
       },
 
       'elastico-inelastico': {
+        // Revisión del Escribidor Escribano (28 nov): «aplastar el pilote» pasa a «deformar su cabeza», y la preferencia por el
+        // martillo pesado se dice «con la misma energía», que es lo que la fracción compara. El factor (W + e²P) ÷ (W + P)
+        // de Hiley y la regla «martillo pesado, caída corta» son de los manuales de pilotaje (de memoria; no se abrió uno).
         hecho: 'Para clavar pilotes conviene un martillo pesado',
         parrafos: [
           'Muchos puentes y muelles que se levantan sobre suelo blando se apoyan en pilotes, columnas largas de acero o de concreto que se clavan en el suelo a golpes. Una de las máquinas que los clavan, el martinete de caída, levanta un martillo de varias toneladas y lo suelta sobre la cabeza del pilote, una y otra vez.',
           ['En cada golpe, el martillo y el pilote bajan juntos, como dos cuerpos que quedan unidos, y solo esta fracción de la energía cinética sigue como movimiento:',
             { linea: [{ frac: [[sb('E', 'C,después')], [sb('E', 'C,antes')]] }, ' = ', { frac: [[sb(icM, 'martillo')], [sb(icM, 'martillo'), ' + ', sb(icM, 'pilote')]] }] },
-            'El resto se va en calor y en aplastar el pilote, y por eso los manuales prefieren un martillo pesado que cae poco a uno liviano que cae desde alto.'],
+            'El resto se pierde en el golpe, que calienta y deforma la cabeza del pilote. Por eso, a igual energía, los manuales prefieren un martillo pesado con una caída corta.'],
         ],
         pregunta: {
           texto: `Un martillo de ${hM} t golpea un pilote de ${hP} t, y los dos bajan juntos. ¿Qué fracción de la energía cinética del martillo sigue como movimiento justo después?`,
