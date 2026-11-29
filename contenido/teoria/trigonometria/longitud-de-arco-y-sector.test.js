@@ -70,6 +70,7 @@ function todo(i) {
   for (const ps of i.mira.pasos) { textos.push(ps.texto, ps.ecuacion); fig({ datos: i.mira.datos, estado: ps.estado }, i.mira.pieza); }
   textos.push(i.regla.texto, i.regla.ecuacion, i.regla.condicion);
   if (i.regla.dibujo) fig(i.regla.dibujo);
+  if (i.mundo) textos.push(i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta.texto, i.mundo.pregunta.opciones.map(o => [o.texto, o.siFuera]), i.mundo.pregunta.porque);
   for (const e of i.ejemplos) { textos.push(e.enunciado, e.datos, e.solucion, e.respuesta, e.alternativas); fig(e.figura); }
   for (let s = 0; s < SEMILLAS; s++) {
     const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
@@ -79,6 +80,16 @@ function todo(i) {
   return { textos, figs };
 }
 const COLOR = { 'θ': 'c-h', r: 'c-o', s: 'c-i', d: 'c-i', A: 'c-f', n: 'c-f' };
+
+test('«En el mundo» (28 nov; docs/teoria.md, 4k): las cinco ideas lo traen, con su fuente, después de la regla', () => {
+  for (const i of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(i), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], i.id);
+    assert.ok(i.mundo && i.mundo.fuente, `${i.id}: mundo con fuente`);
+    // Ninguno escribe la respuesta de la moneda o del eje («2 vueltas»), ni dice que en un eje común giran juntas.
+    const t = plano([i.mundo.hecho, i.mundo.parrafos, i.mundo.pregunta.texto]);
+    assert.ok(!/\b2 vueltas\b|giran juntas/.test(t), `${i.id}: «En el mundo» adelanta una Predice`);
+  }
+});
 
 test('colores de la unidad: cada letra con el color de su magnitud, y nada en verde (textos y figuras, 400 semillas)', () => {
   for (const i of def.ideas) {

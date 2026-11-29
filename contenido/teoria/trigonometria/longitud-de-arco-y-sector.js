@@ -116,6 +116,204 @@
   const fig = datos => ({ pieza: OB, datos, estado: {} });
   const sec = (g, rot, extra = {}) => fig(Object.assign({ objeto: 'figura', g, rot }, extra));
 
+  // «En el mundo» (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que su regla explica. No repiten la
+  // apertura (la salida escalonada de los 200 m planos) ni los objetos de los juegos, las Predice y los ejemplos (columpio,
+  // abanico, limpiaparabrisas, moneda, bicicleta, minutero, péndulo). Tampoco los hechos que ya usó otra unidad (ruedas,
+  // pedales, grado de meridiano, aspersores, gráficos de sectores de Estadística). Las cuentas las hace el código; los datos
+  // medidos llevan su fuente.
+  //   1. El láser a la Luna: la mancha de más de 2 km es un arco de radio 384 400 km (θ = s/r).
+  //   2. Las antenas de celular: un sector de 120°; con un radio la cuarta parte, el área es 16 veces menor.
+  //   3. El pivote de riego: cada tramo del brazo riega un trapecio circular; el de la punta, mucho más que el del centro.
+  //   4. La bolita del lapicero: rueda sin deslizar, así que da n = d/(2πr) vueltas; si resbala, no escribe.
+  //   5. La faja de distribución: la polea de las levas, de doble radio, gira la mitad que la del cigüeñal.
+  // Ninguno escribe la respuesta de una Predice («2 vueltas», «4 vueltas», «1 vuelta», «400π cm²»…).
+  const MUNDO = (() => {
+    const q = n => Math.round(n * 10) / 10;
+    const e4 = x => (Math.abs(x) < 10000 ? fg(x, 0) : f(x, 0));   // 4764 sin espacio; 37 500 con espacio (casa)
+    const svg = (vb, cuerpo) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="inherit">${cuerpo}</svg>`;
+    const txt = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 17}" font-weight="700" style="fill:${o.c ? `var(--c-${o.c})` : 'currentColor'};stroke:var(--card)" stroke-width="4" paint-order="stroke">${t}</text>`;
+    const pt = (cx, cy, rr, a) => [q(cx + rr * Math.cos(a * RAD)), q(cy - rr * Math.sin(a * RAD))];
+    // Una banda del círculo entre los radios ra y rb, de a0° a a1° (ra = 0: un sector).
+    const banda = (cx, cy, ra, rb, a0, a1) => {
+      const [x0, y0] = pt(cx, cy, rb, a0), [x1, y1] = pt(cx, cy, rb, a1);
+      if (!ra) return `M${cx} ${cy}L${x0} ${y0}A${rb} ${rb} 0 0 0 ${x1} ${y1}Z`;
+      const [x2, y2] = pt(cx, cy, ra, a1), [x3, y3] = pt(cx, cy, ra, a0);
+      return `M${x0} ${y0}A${rb} ${rb} 0 0 0 ${x1} ${y1}L${x2} ${y2}A${ra} ${ra} 0 0 1 ${x3} ${y3}Z`;
+    };
+
+    // 1. El láser a la Luna (NASA, 2020): sale con unos metros de ancho y llega con más de 2\u00a0km.
+    const LUNA = 384400, MANCHA = 2, TH_L = MANCHA / LUNA;
+    const PUNT = 0.0015, PARED = 100;                       // el puntero: 1,5 mrad; la pared, a 100 m
+    const laser = svg('0 0 420 250', `
+        <circle cx="34" cy="130" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="372" cy="130" r="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 5"/>
+        <path d="M60 130L340 112L340 148Z" style="fill:var(--c-i)" fill-opacity=".16"/>
+        <line x1="60" y1="130" x2="340" y2="112" style="stroke:var(--c-i)" stroke-width="2"/>
+        <line x1="60" y1="130" x2="340" y2="148" style="stroke:var(--c-i)" stroke-width="2"/>
+        <line x1="60" y1="130" x2="340" y2="130" style="stroke:var(--c-o)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M340 112A280 280 0 0 1 340 148" fill="none" style="stroke:var(--c-i)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M100 127.4A40 40 0 0 1 100 132.6" fill="none" style="stroke:var(--c-h)" stroke-width="3"/>
+        ${txt(34, 186, 'Tierra')}${txt(372, 196, 'Luna')}
+        ${txt(112, 112, 'θ', { c: 'h', fs: 20, a: 'start' })}
+        ${txt(200, 158, `${f(LUNA, 0)} km`, { c: 'o', fs: 16 })}
+        ${txt(340, 96, `más de ${MANCHA} km`, { c: 'i', fs: 16, a: 'end' })}
+        ${txt(210, 234, 'El dibujo no está a escala.', { fs: 14 })}`);
+    const arco = {
+      hecho: 'Un láser llega a la Luna con kilómetros de ancho',
+      parrafos: [
+        `Desde hace más de cincuenta años, algunos observatorios disparan pulsos de láser contra los espejos que dejaron en la Luna los astronautas del Apolo, para medir su distancia con un error de milímetros. El rayo sale del telescopio con unos pocos metros de ancho, pero llega a la Luna convertido en una mancha de más de ${MANCHA}\u00a0km.`,
+        [`Visto desde el telescopio, el ancho de la mancha es casi un arco de circunferencia con centro en el telescopio y radio igual a la distancia a la Luna, porque a esa distancia el arco y la recta casi no se distinguen. Con la regla sale el ángulo `, th, ' que se abre el rayo en su viaje:',
+          { linea: [junto([th, ' = ']), { frac: [[dI(`${MANCHA} km`)], [dO(`${f(LUNA, 0)} km`)]] }, junto([' ≈ ', dH(`${f(TH_L, 7)} rad`)])] }],
+        'Con un ángulo así de pequeño el rayo parece recto, pero casi cuatrocientos mil kilómetros de radio lo vuelven kilómetros de arco. Por eso el espejo del Apolo 11, que mide menos de un metro, recibe una parte diminuta de la luz: según la NASA, solo uno de cada 25 millones de fotones del láser llega a tocarlo.',
+      ],
+      figura: { svg: laser, alt: `Un rayo láser sale de la Tierra hacia la Luna y se abre en un ángulo θ muy pequeño. La distancia, ${f(LUNA, 0)}\u00a0km, es el radio, en naranja; el ancho de la mancha en la Luna, más de ${MANCHA}\u00a0km, es el arco, en turquesa. El dibujo no está a escala.` },
+      pregunta: {
+        texto: `Un puntero láser verde abre su rayo unos 1,5 miliradianes, es decir, ${f(PUNT, 4)} rad. Si apuntas a una pared a ${PARED}\u00a0m, ¿qué ancho tiene la mancha?`,
+        opciones: [
+          { id: 'c', texto: `Unos ${f(PUNT * PARED * 100, 0)} cm`, correcta: true },
+          { id: 'mili', texto: `Unos ${f(1.5 * PARED, 0)} m`, error: 'ARCO-MILI',
+            siFuera: `Multiplicar el ángulo por la distancia es la idea, pero el ángulo no es 1,5 rad: un miliradián es la milésima parte de un radián, así que 1,5 miliradianes son ${f(PUNT, 4)} rad.` },
+          { id: 'grados', texto: `Unos ${f(1.5 * RAD * PARED, 1)} m`, error: 'TR3',
+            siFuera: 'Pasar el ángulo a radianes antes de multiplicar es buena costumbre, pero aquí el ángulo ya viene en radianes: tomarlo como 1,5° lo agranda unas diecisiete veces.' },
+          { id: 'divide', texto: `Unos ${f(PARED / PUNT / 1000, 0)} km`, error: 'ARCO-DIVIDE',
+            siFuera: 'Usar el ángulo y la distancia está bien, pero el arco sale de multiplicarlos, no de dividirlos: al dividir, un rayo más cerrado daría una mancha más ancha.' },
+        ],
+        porque: `La distancia a la pared hace de radio y el ancho de la mancha es el arco: ${f(PUNT, 4)} rad por ${PARED}\u00a0m dan ${f(PUNT * PARED, 2)}\u00a0m. Por eso la mancha del puntero crece mientras más lejos apuntas.`,
+      },
+      fuente: 'Rayo de unos metros que llega con más de 2\u00a0km y 1 fotón en 25 millones (NASA Goddard, 2020); punteros de 1,5 mrad (Optotronics).',
+    };
+
+    // 2. Las antenas de celular: tres sectores de 120° por torre; al acortar el alcance, el área cae con el cuadrado.
+    const TH_C = 2 * PI / 3, RC1 = 3, RC2 = 1;
+    const aSec = rr => TH_C * rr * rr / 2;
+    const RP1 = 2, RP2 = 0.5;                                // la pregunta: de 2\u00a0km a 500 m
+    const sector = {
+      hecho: 'En la ciudad hay antenas de celular cada pocas cuadras',
+      parrafos: [
+        'Una torre de telefonía celular no reparte su señal por igual a todos lados: suele llevar tres antenas planas, y cada una cubre un sector de 120° alrededor de la torre. Los celulares que están dentro de un sector comparten los canales de esa antena, así que importa cuánta área abarca.',
+        [`Si un sector de 120° alcanza ${RC1}\u00a0km, su área `, A, ` sale de la regla del sector, con el radio en kilómetros, y con un alcance de ${RC2}\u00a0km sale mucho menos:`,
+          { linea: [junto([A, ' = ']), { frac: [[dH('2π/3'), ' · ', cuad(dO(`${RC1}`))], ['2']] }, junto([' ≈ ', dF(`${f(aSec(RC1), 2)} km²`)])] },
+          { linea: [junto([A, ' = ']), { frac: [[dH('2π/3'), ' · ', cuad(dO(`${RC2}`))], ['2']] }, junto([' ≈ ', dF(`${f(aSec(RC2), 2)} km²`)])] },
+          `Con la tercera parte del alcance, el sector cubre nueve veces menos área y, con la gente repartida por igual, sirve a nueve veces menos personas.`],
+        'Por eso, cuando un barrio se llena de celulares, la operadora no instala una antena más potente: pone más antenas, más cerca y con menos alcance. A ese cambio, los ingenieros de telecomunicaciones lo llaman dividir la celda.',
+      ],
+      pregunta: {
+        texto: `Una operadora cambia un sector de 120° que alcanzaba ${f(RP1)}\u00a0km por sectores de 120° que alcanzan ${f(RP2 * 1000, 0)}\u00a0m. ¿Cuántos sectores nuevos cubren la misma área?`,
+        opciones: [
+          { id: 'c', texto: `${f((RP1 / RP2) ** 2, 0)} sectores`, correcta: true },
+          { id: 'lineal', texto: `${f(RP1 / RP2, 0)} sectores`, error: 'SEC-LINEAL',
+            siFuera: `Es cierto que el alcance nuevo es ${f(RP1 / RP2, 0)} veces menor. Pero el área crece a lo largo y a lo ancho, así que con un radio ${f(RP1 / RP2, 0)} veces menor el área se achica ${f(RP1 / RP2, 0)} · ${f(RP1 / RP2, 0)} veces.` },
+          { id: 'angulo', texto: '1 sector, porque el ángulo es el mismo', error: 'SEC-ANGULO',
+            siFuera: 'Es cierto que los dos sectores abren 120°. Pero el área del sector depende también del radio, y el radio entra en ella dos veces.' },
+        ],
+        porque: `El área del sector lleva el radio dos veces. Con un radio ${f(RP1 / RP2, 0)} veces menor, cada sector nuevo cubre ${f(RP1 / RP2, 0)} · ${f(RP1 / RP2, 0)} = ${f((RP1 / RP2) ** 2, 0)} veces menos área, y hacen falta ${f((RP1 / RP2) ** 2, 0)} para cubrir lo mismo.`,
+      },
+      fuente: 'Tres antenas de 120° por torre y división de celdas (Rappaport, «Wireless Communications», cap. 3; apuntes de la Universidad de Utah).',
+    };
+
+    // 3. El pivote central de riego: un brazo de unos 400\u00a0m que gira alrededor del pozo.
+    const PIV = 400, TRAMO = 50, AREA_HA = PI * PIV * PIV / 10000;
+    const pivote = (() => {
+      const cx = 40, cy = 236, k = 0.5, R = PIV * k, a0 = 20, a1 = 70;
+      const torres = Array.from({ length: PIV / TRAMO }, (_, i) => { const [x, y] = pt(cx, cy, (i + 1) * TRAMO * k, 45); return `<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>`; }).join('');
+      const [xb, yb] = pt(cx, cy, R, 45), [xl, yl] = pt(cx, cy, R + 14, 58), [xi, yi] = pt(cx, cy, TRAMO * k + 16, 20);
+      return svg('0 0 380 270', `
+        <path d="M${cx} ${cy - R}A${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="${banda(cx, cy, 0, TRAMO * k, a0, a1)}" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".35" stroke-width="2"/>
+        <path d="${banda(cx, cy, (PIV - TRAMO) * k, R, a0, a1)}" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".35" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy}" x2="${pt(cx, cy, R, a0)[0]}" y2="${pt(cx, cy, R, a0)[1]}" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="4 5"/>
+        <line x1="${cx}" y1="${cy}" x2="${pt(cx, cy, R, a1)[0]}" y2="${pt(cx, cy, R, a1)[1]}" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="4 5"/>
+        <line x1="${cx}" y1="${cy}" x2="${xb}" y2="${yb}" style="stroke:var(--c-o)" stroke-width="5" stroke-linecap="round"/>
+        ${torres}
+        <circle cx="${cx}" cy="${cy}" r="7" fill="currentColor"/>
+        <path d="M${pt(cx, cy, 70, a0).join(' ')}A70 70 0 0 0 ${pt(cx, cy, 70, a1).join(' ')}" fill="none" style="stroke:var(--c-h)" stroke-width="3"/>
+        ${txt(pt(cx, cy, 86, 30)[0], pt(cx, cy, 86, 30)[1] + 6, 'θ', { c: 'h', fs: 19, a: 'start' })}
+        ${txt(xl, yl, 'último tramo', { c: 'f', fs: 16, a: 'start' })}
+        ${txt(xi, yi + 18, 'primer tramo', { c: 'f', fs: 16, a: 'start' })}
+        ${txt(cx + 4, cy + 26, 'pozo', { fs: 15, a: 'start' })}
+        ${txt(q((cx + xb) / 2) - 8, q((cy + yb) / 2) - 8, `${PIV} m`, { c: 'o', fs: 16, a: 'end' })}`);
+    })();
+    const trapecio = {
+      hecho: 'Los aspersores de la punta del pivote echan más agua',
+      parrafos: [
+        `En Olmos, Lambayeque, y en muchos desiertos del mundo, se riegan campos con pivote central: un brazo de tubos de unos ${PIV}\u00a0m, montado sobre torres, gira alrededor de un pozo. En una vuelta riega un círculo de unas ${f(AREA_HA, 0)}\u00a0ha, y desde un avión esos campos se ven como círculos verdes.`,
+        ['Cuando el brazo gira un ángulo, cada tramo barre un trapecio circular. Su área ', A, ' es la semisuma de sus arcos ', s1, ' y ', s2, ' por su ancho h, y los tramos de afuera tienen arcos más largos:',
+          { linea: [junto([A, ' = ']), { frac: [[s1, ' + ', s2], ['2']] }, junto([' · h'])] },
+        ],
+        'Por eso los aspersores del brazo no son iguales: sus boquillas se agrandan hacia la punta, y uno a 300\u00a0m del pozo echa el doble de agua que uno a 150\u00a0m, porque a doble distancia su franja tiene el doble de arco.',
+      ],
+      figura: { svg: pivote, alt: `Un pivote de riego visto desde arriba: el brazo naranja de ${PIV}\u00a0m sale del pozo y barre un ángulo θ. El primer tramo, junto al pozo, barre un sector chico; el último tramo, en la punta, barre una banda curva mucho más grande, las dos en violeta.` },
+      pregunta: {
+        texto: `Un pivote de ${PIV}\u00a0m tiene ocho tramos de ${TRAMO}\u00a0m. En una vuelta, ¿cuántas veces más área riega el último tramo, de ${PIV - TRAMO}\u00a0m a ${PIV}\u00a0m, que el primero, de 0 a ${TRAMO} m?`,
+        opciones: [
+          { id: 'c', texto: `${f((PIV ** 2 - (PIV - TRAMO) ** 2) / TRAMO ** 2, 0)} veces`, correcta: true },
+          { id: 'radios', texto: `${f(PIV / TRAMO, 0)} veces, lo que va de ${TRAMO}\u00a0m a ${PIV} m`, error: 'TRAP-RADIOS',
+            siFuera: `Ver que la punta riega más está bien, porque sus arcos son más largos. Pero comparar ${PIV}\u00a0m con ${TRAMO}\u00a0m es comparar radios; el área del último tramo es el sector de ${PIV}\u00a0m menos el de ${PIV - TRAMO}\u00a0m.` },
+          { id: 'grande', texto: `${f(PIV ** 2 / TRAMO ** 2, 0)} veces`, error: 'TRAP-GRANDE',
+            siFuera: `Usar los cuadrados de los radios es la idea. Pero ${PIV}² es el círculo entero del brazo; al último tramo le falta quitarle el círculo de ${PIV - TRAMO}\u00a0m, que riegan los otros siete.` },
+          { id: 'ancho', texto: '1 vez: los dos tramos miden lo mismo', error: 'TRAP-ANCHO',
+            siFuera: `Es cierto que los dos tramos miden ${TRAMO}\u00a0m. Pero el área de un trapecio circular depende también de sus arcos, y los de la punta son mucho más largos que los del centro.` },
+        ],
+        porque: `Con el mismo ángulo, el área va como la resta de los cuadrados de los radios: el último tramo da ${f(PIV ** 2, 0)} − ${f((PIV - TRAMO) ** 2, 0)} = ${f(PIV ** 2 - (PIV - TRAMO) ** 2, 0)} y el primero, ${e4(TRAMO ** 2)}: ${f((PIV ** 2 - (PIV - TRAMO) ** 2) / TRAMO ** 2, 0)} veces más.`,
+      },
+      fuente: 'Pivotes en Olmos (Gestión); boquillas mayores hacia la punta, el doble a doble distancia (U. Estatal de Kansas, L908; King y Kincaid).',
+    };
+
+    // 4. La bolita del lapicero: 1,0\u00a0mm de ancho (radio 0,5\u00a0mm) y más de 2\u00a0km de línea.
+    const BOLA_R = 0.5, LINEA_MM = 2e6, HOJA = 200;
+    const vueltasDe = mm => mm / (2 * PI * BOLA_R);
+    const lapicero = {
+      hecho: 'La bolita del lapicero da cientos de miles de vueltas',
+      parrafos: [
+        'La punta de un lapicero común es una bolita de metal de 1,0\u00a0mm de ancho que gira en su encaje: por arriba se moja de tinta y, al rodar, la deja en el papel. Según sus vendedores, un lapicero Cristal de BIC alcanza para más de 2\u00a0km de línea.',
+        ['Como la bolita rueda sin deslizar, su centro avanza lo mismo que la línea, y en cada vuelta avanza su borde, 2π por su radio de 0,5\u00a0mm. Así sale el número de vueltas ', nv, ' que da la bolita en toda la línea:',
+          { linea: [junto([nv, ' = ']), { frac: [[dI(`${f(LINEA_MM, 0)} mm`)], ['2π · ', dO(`${f(BOLA_R, 1)} mm`)]] }, junto([' ≈ ', dF(f(vueltasDe(LINEA_MM), 0))])] }],
+        'Sobre una mancha de grasa, en cambio, la bolita resbala en vez de rodar, da menos vueltas de las que pide la línea y el trazo se corta. Por eso un lapicero que falla suele volver a escribir si lo frotas en un borrador, que obliga a la bolita a girar.',
+      ],
+      pregunta: {
+        texto: `Con esa bolita de 1,0\u00a0mm de ancho, trazas una raya de ${f(HOJA / 10, 0)} cm de un borde a otro de la hoja. ¿Cuántas vueltas da la bolita, más o menos?`,
+        opciones: [
+          { id: 'c', texto: `Unas ${f(vueltasDe(HOJA), 0)}`, correcta: true },
+          { id: 'diam', texto: `Unas ${f(HOJA / (2 * PI * 1), 0)}`, error: 'ARCO-DIAM',
+            siFuera: 'Dividir la raya entre el borde de la bolita es la idea. Pero 1,0\u00a0mm es el ancho de la bolita, su diámetro; el radio mide la mitad, 0,5\u00a0mm.' },
+          { id: 'radio', texto: `Unas ${f(HOJA / BOLA_R, 0)}`, error: 'VUEL-RADIO',
+            siFuera: 'Usar el radio de 0,5\u00a0mm está bien. Pero en cada vuelta la bolita no avanza su radio: avanza su borde entero, que mide 2π veces el radio.' },
+          { id: 'medio', texto: `Unas ${f(HOJA / (PI * BOLA_R), 0)}`, error: 'VUEL-MEDIO',
+            siFuera: 'Dividir entre el borde, con el radio de 0,5\u00a0mm, es la idea. Pero el borde de un círculo es 2π por el radio, no π por el radio: así cuentas media vuelta como una.' },
+        ],
+        porque: `En cada vuelta, la bolita avanza su borde, 2π · 0,5\u00a0mm, unos ${f(2 * PI * BOLA_R, 2)}\u00a0mm. En los ${HOJA}\u00a0mm de la raya caben unas ${f(vueltasDe(HOJA), 0)} de esas vueltas.`,
+      },
+      fuente: 'Bolita de 1,0\u00a0mm y más de 2\u00a0km de línea del BIC Cristal (Officeworks, Tesco); sobre grasa la bolita resbala y no escribe (Goldspot, iFixit).',
+    };
+
+    // 5. La faja de distribución: la polea de las levas tiene el doble de dientes que la del cigüeñal.
+    const CIG = 3000;
+    const faja = {
+      hecho: 'Las levas del motor giran a la mitad del cigüeñal',
+      parrafos: [
+        'En el motor de cuatro tiempos de un auto o de una mototaxi, el cigüeñal da dos giros completos en cada ciclo del motor, y cada válvula se abre una sola vez por ciclo. Las válvulas las abre el árbol de levas, que por eso tiene que girar justo la mitad que el cigüeñal.',
+        ['Una faja dentada o una cadena, la de distribución, une la polea 1, del cigüeñal, con la polea 2, del árbol de levas. Como la faja no resbala, los dos bordes recorren el mismo arco, el ángulo ', th, ' por el radio ', r, ', y la polea 2 tiene el doble de radio:',
+          { linea: [junto([th1, ' · ', r1, ' = ', th2, ' · ', r2])] },
+          { linea: [junto([r2, ' = 2 · ', r1]), FL, junto([th2, ' = ']), { frac: [[th1], ['2']] }] }],
+        'Si la faja se salta un diente, las válvulas se abren a destiempo, y si se rompe, en muchos motores las válvulas abiertas chocan con los pistones y se doblan.',
+      ],
+      pregunta: {
+        texto: `En una mototaxi, el cigüeñal da ${e4(CIG)} vueltas en un minuto. ¿Cuántas vueltas da en ese minuto su árbol de levas, unido por la cadena de distribución?`,
+        opciones: [
+          { id: 'c', texto: `${e4(CIG / 2)} vueltas`, correcta: true },
+          { id: 'inversa', texto: `${e4(CIG * 2)} vueltas`, error: 'FAJA-INVERSA',
+            siFuera: 'Pensar que la polea grande gira más tiene sentido, porque su borde es más largo. Pero la cadena le da a las dos el mismo arco, y con el doble de radio ese arco es la mitad del ángulo.' },
+          { id: 'igual', texto: `${e4(CIG)} vueltas`, error: 'FAJA-EJE',
+            siFuera: 'Girar lo mismo vale para dos ruedas montadas en un mismo eje. Aquí la cadena une dos ejes distintos, y lo que comparten las dos poleas es el arco, no el ángulo.' },
+        ],
+        porque: `La cadena hace recorrer a los dos bordes el mismo arco, y la polea de las levas tiene el doble de radio, así que gira la mitad: ${e4(CIG)} vueltas del cigüeñal son ${e4(CIG / 2)} del árbol de levas.`,
+      },
+      fuente: 'Árbol de levas a la mitad del cigüeñal, con polea del doble de dientes (Cycle World, 1993); válvulas dobladas al romperse la faja (Haynes).',
+    };
+
+    return { arco, sector, trapecio, lapicero, faja };
+  })();
+
   // ====================================================================================================================
   // Idea 1: longitud de arco
   // ====================================================================================================================
@@ -424,6 +622,7 @@
       voz: 'Radianes por radio: un largo, en la unidad del radio.',
       dibujo: { pieza: OB, datos: { objeto: 'figura', g: 70, rot: { r: 'r', t: 'θ', s: 's = θ · r' } }, estado: {} },
     },
+    mundo: MUNDO.arco,
     // Así se resuelve: el arco con el ángulo en grados (el columpio). «Ahora tú» pide otras cosas: el radio, el ángulo en
     // grados, y el minutero o los centesimales.
     resuelve: {
@@ -766,6 +965,7 @@
       // Figura propia (cierre, 19 nov): la del último paso de Mira, con los dos abanicos, quedaba encimada en la regla.
       dibujo: { pieza: OB, datos: { objeto: 'figura', g: 70, area: true, rot: { r: 'r', t: 'θ', s: 's', A: 'A = s · r/2' } }, estado: {} },
     },
+    mundo: MUNDO.sector,
     // Así se resuelve: el área de un terreno con el ángulo en grados. «Ahora tú» pide el área con el arco, el radio o el
     // ángulo desde el área, y el perímetro.
     resuelve: {
@@ -1095,6 +1295,7 @@
       // Figura propia (cierre, 19 nov): la del último paso de Mira apilaba tres rótulos sobre el arco de afuera.
       dibujo: { pieza: OB, datos: { objeto: 'figura', g: 80, r1: 0.5, area: true, rot: { r: 'r₂', r1: 'r₁', h: 'h', s: 's₂', s1: 's₁', t: 'θ' } }, estado: {} },
     },
+    mundo: MUNDO.trapecio,
     // Así se resuelve: el área de un jardín con el ángulo en grados y los dos radios. «Ahora tú» pide el área con los
     // arcos, el ángulo desde los arcos, y la razón de áreas o el limpiaparabrisas de examen.
     resuelve: {
@@ -1438,6 +1639,7 @@
       condicion: 'no desliza. Por fuera de una rueda fija, el camino del centro tiene radio suma de los radios; por dentro, resta.',
       voz: 'Sigue al centro, no al borde que toca.',
     },
+    mundo: MUNDO.lapicero,
     // Así se resuelve: las vueltas en una recta. «Ahora tú» pide lo que avanza o el radio, la rueda alrededor de otra y
     // dos ruedas de radios distintos.
     resuelve: {
@@ -1746,6 +1948,7 @@
       condicion: 'los bordes no resbalan. Cadena o faja: el mismo sentido; engranajes que se tocan: sentidos contrarios.',
       voz: 'Cadena: mismo arco. Eje: mismo ángulo.',
     },
+    mundo: MUNDO.faja,
     // Así se resuelve: dos poleas con una faja. «Ahora tú» pide engranajes con su sentido, tres ruedas (faja y eje) y el
     // balde del pozo.
     resuelve: {
