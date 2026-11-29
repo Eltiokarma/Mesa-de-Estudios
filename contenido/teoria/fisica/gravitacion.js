@@ -15,6 +15,216 @@
   else root.Teoria.unidad(def);
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
+  // ---- En el mundo (Gerson, 28 nov; docs/teoria.md, 4k): un hecho real por idea, que explica la regla de esa idea ----
+  // Contextos distintos entre sí, de la apertura (los astronautas que flotan en la estación espacial) y de los ejemplos
+  // (planetas y sondas didácticos): la Luna que mueve a la Tierra (1), el campo más débil del mundo en el Huascarán (2),
+  // el meteorito de Carancas en Puno (3), las antenas de televisión satelital (4), el verano corto del sur (5) y la Luna
+  // sin aire (6). No se usan PerúSAT-1 (trabajo y energía) ni la estación espacial (apertura). Las cuentas las hace el
+  // código con las constantes de la NASA; los datos medidos van con su fuente.
+  const MUNDO = (() => {
+    const fmt = (x, d) => Kit.formatear(x, d).replace(/^(\d) (\d{3})(,|$)/, '$1$2$3'); // cuatro cifras sin espacio (casa)
+    const c = (color, t) => ({ v: `c-${color}`, t });
+    const sb = (a, b) => ({ sub: [a, b] });
+    const M = c('f', 'M'), m = c('f', 'm'), r = c('i', 'r'), R = c('i', 'R'), h = c('i', 'h'), F = c('h', 'F');
+    const v = c('o', 'v'), T = c('d', 'T'), EPG = sb('E', 'PG');
+    // Constantes (NASA, hojas de datos NSSDC): GM de la Tierra y de la Luna, radios medios y distancia media Tierra-Luna.
+    const GMT = 3.986004418e14, RT = 6371e3, RTe = 6378e3, GML = 4.9048695e12, RL = 1737.4e3, dTL = 384400e3, kTL = 81.3;
+
+    // 1. El centro común de la Tierra y la Luna: a dTL / (1 + kTL) del centro de la Tierra.
+    const bari = dTL / (1 + kTL) / 1000; // ≈ 4671 km
+    const bariTxt = fmt(Math.round(bari / 10) * 10, 0);
+
+    // 2. Huascarán: campo medido (Hirt y otros, 2013) y lo que baja solo por la altura, con la regla.
+    const hHu = 6768, gHu = 9.7639, gArt = 9.8337;
+    const bajaAltura = 1 - (RTe / (RTe + hHu)) ** 2; // ≈ 0,0021: unas dos milésimas
+
+    // 3. Carancas: energía potencial por kilogramo en el suelo, desde muy lejos, y su equivalente en TNT (4,184 MJ/kg).
+    const ePorKg = GMT / RT / 1e6, tnt = ePorKg / 4.184;
+
+    // 4. Órbita geoestacionaria: radio = radio ecuatorial + 35 786 km.
+    const rGeo = RTe + 35786e3, vGeo = Math.sqrt(GMT / rGeo), TGeo = 2 * Math.PI * rGeo / vGeo / 3600;
+    const hGeo = Math.floor(TGeo), minGeo = Math.round((TGeo - hGeo) * 60);
+
+    // 5. Perihelio y afelio: 147,1 y 152,1 millones de km. Con r · v igual en los extremos, la razón de rapideces.
+    const rPeri = 147.1, rAfe = 152.1, masRapido = (rAfe / rPeri - 1) * 100;
+
+    // 6. Rapidez de escape de la Luna y de la Tierra; Júpiter con 317,8 masas y 11,2 radios terrestres.
+    const vEscL = Math.sqrt(2 * GML / RL) / 1000, vEscT = Math.sqrt(2 * GMT / RT) / 1000;
+    // En el texto van redondeados (318 y 11,2), y la razón y su raíz salen de esos mismos números.
+    const kMJ = 318, kRJ = Math.round(71492 / 6378 * 10) / 10, razonJ = kMJ / kRJ, vecesJ = Math.sqrt(razonJ);
+
+    // Figura de la idea 5: una órbita muy exagerada, con el Sol en un foco. Cerca del Sol, la flecha de la rapidez es
+    // más larga. No está a escala: la órbita real de la Tierra se ve como un círculo.
+    const cx = 210, cy = 112, ax = 165, ay = 108, fo = cx - Math.sqrt(ax * ax - ay * ay);
+    const flecha = (x, y1, y2, estilo) => {
+      const s = y2 > y1 ? 1 : -1;
+      return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - s * 10}" ${estilo} stroke-width="4" stroke-linecap="round"/>
+        <path d="M${x} ${y2}L${x - 7} ${y2 - s * 13}L${x + 7} ${y2 - s * 13}Z" ${estilo.replace('stroke:', 'fill:')}/>`;
+    };
+    const xP = cx - ax, xA = cx + ax;
+    const svgKepler = `<svg viewBox="0 0 420 262" width="420" height="262" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="${cx}" cy="${cy}" rx="${ax}" ry="${ay}" fill="none" style="stroke:var(--muted)" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <line x1="${fo.toFixed(1)}" y1="${cy}" x2="${xP}" y2="${cy}" style="stroke:var(--c-i)" stroke-width="3"/>
+      <line x1="${fo.toFixed(1)}" y1="${cy}" x2="${xA}" y2="${cy}" style="stroke:var(--c-i)" stroke-width="3" stroke-dasharray="3 5"/>
+      <circle cx="${fo.toFixed(1)}" cy="${cy}" r="17" style="fill:var(--line)" stroke="currentColor" stroke-width="2.5"/>
+      <text x="${fo.toFixed(1)}" y="${cy + 40}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Sol</text>
+      ${flecha(xP, cy, cy + 76, 'style="stroke:var(--c-o)"')}
+      ${flecha(xA, cy, cy - 52, 'style="stroke:var(--c-o)"')}
+      <circle cx="${xP}" cy="${cy}" r="9" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="${xA}" cy="${cy}" r="9" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
+      <text x="${xP}" y="${cy + 100}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">enero</text>
+      <text x="${xA}" y="${cy - 62}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">julio</text>
+      <text x="210" y="254" text-anchor="middle" font-size="15" style="fill:var(--muted)">órbita exagerada, sin escala</text>
+    </svg>`;
+
+    return {
+      ley: {
+        hecho: 'La Luna también jala a la Tierra y la mueve',
+        parrafos: [
+          `La Tierra tiene unas ${fmt(kTL, 0)} veces la masa de la Luna, y por eso solemos pensar que solo la Tierra jala. Pero la Luna también jala a la Tierra, y ese tirón hace que el centro de la Tierra dé cada mes una vuelta pequeña alrededor de un punto que está a unos ${bariTxt} km de él, dentro del planeta.`,
+          ['La ley da una sola cuenta para la pareja, porque en ella entran las dos masas multiplicadas y la misma distancia entre centros:',
+            { linea: [sb(F, 'sobre la Luna'), ' = ', sb(F, 'sobre la Tierra'), ' = G · ', M, ' · ', m, ' / ', r, '²'] },
+            `Con la misma fuerza, la Tierra, que tiene ${fmt(kTL, 0)} veces más masa, se acelera muy poco, y por eso su vuelta es tan pequeña al lado de la que da la Luna, a unos ${fmt(dTL / 1e3, 0)} km.`],
+        ],
+        pregunta: {
+          texto: 'Un satélite de 1000 kg y la Tierra se atraen por la gravedad. ¿Cuál de los dos jala más fuerte al otro?',
+          opciones: [
+            { id: 'c', texto: 'Ninguno: las dos fuerzas tienen el mismo módulo', correcta: true },
+            { id: 'tierra', texto: 'La Tierra, porque tiene mucha más masa', error: 'GR1-MUNDO-MAS-MASA',
+              siFuera: 'Es cierto que la Tierra tiene muchísima más masa, y por eso ella casi no se mueve. Pero en la fuerza entran las dos masas multiplicadas, así que la cuenta es la misma para los dos cuerpos.' },
+            { id: 'satelite', texto: 'El satélite, porque es el que más se mueve', error: 'GR1-MUNDO-SE-MUEVE',
+              siFuera: 'Es cierto que el satélite es el que más se mueve. Pero moverse más no pide más fuerza: con la misma fuerza, el cuerpo de menos masa se acelera mucho más.' },
+            { id: 'nadie', texto: 'Solo jala la Tierra; el satélite no atrae a nadie', error: 'GR1-MUNDO-SOLO-GRANDE',
+              siFuera: 'Es cierto que la atracción del satélite no se nota en la vida diaria. Pero todo cuerpo con masa atrae a los demás, y su fuerza sobre la Tierra tiene el mismo módulo que la de la Tierra sobre él.' },
+          ],
+          porque: 'En la ley entran las dos masas multiplicadas y la misma distancia entre centros, así que sale un solo módulo para las dos fuerzas. Lo que cambia es el efecto: la Tierra, con mucha más masa, casi no se acelera.',
+        },
+        fuente: 'Masas de la Tierra y la Luna y su distancia media: hojas de datos de la NASA (NSSDC); el punto común se calcula con esas cifras.',
+      },
+
+      campo: {
+        hecho: 'En la cima del Huascarán pesas un poco menos',
+        parrafos: [
+          `En 2013, un equipo de la Universidad de Curtin armó el mapa de gravedad más detallado de la Tierra, con unos tres mil millones de puntos, y encontró el campo más débil del planeta en la cima del Huascarán, en Áncash: unos ${fmt(gHu, 3)} N/kg. El más fuerte, de unos ${fmt(gArt, 3)} N/kg, está en la superficie del océano Ártico.`,
+          [`El campo depende de la distancia al centro de la Tierra, y la cima está ${fmt(hHu, 0)} m más arriba que el mar:`,
+            { linea: ['g = G · ', M, ' / (', R, ' + ', h, ')²'] },
+            'Por eso allá el campo es menor que a la orilla del mar, y es el más débil del mundo porque, cerca del ecuador, la Tierra además está abombada y su giro le resta un poco.'],
+        ],
+        pregunta: {
+          texto: 'Llevas una bolsa de 1 kg de quinua desde la orilla del mar hasta la cima del Huascarán. ¿Qué le pasa allá arriba?',
+          opciones: [
+            { id: 'c', texto: 'Su masa sigue igual y su peso baja un poco', correcta: true },
+            { id: 'masa', texto: 'Su masa y su peso bajan un poco', error: 'GR2-MUNDO-MASA-BAJA',
+              siFuera: 'Es cierto que el peso baja, porque la cima está más lejos del centro de la Tierra. Pero la masa es la cantidad de quinua, y la bolsa no pierde ni un grano al subir.' },
+            { id: 'cero', texto: 'Casi no pesa, porque allá arriba se acaba la gravedad', error: 'GR2-MUNDO-SIN-GRAVEDAD',
+              siFuera: `Es cierto que el campo es menor allá arriba. Pero ${fmt(hHu, 0)} m son muy poco al lado de los ${fmt(RTe / 1000, 0)} km del radio de la Tierra, así que por la altura el peso baja unas ${Math.round(bajaAltura * 1000) === 2 ? 'dos' : fmt(bajaAltura * 1000, 0)} milésimas.` },
+            { id: 'igual', texto: 'Pesa lo mismo, porque su masa no cambia', error: 'GR2-MUNDO-PESO-MASA',
+              siFuera: 'Es cierto que la masa no cambia al subir. Pero el peso es la masa por el campo, y el campo de la cima es menor porque está más lejos del centro de la Tierra.' },
+          ],
+          porque: 'La masa es la cantidad de quinua y no cambia con el lugar. El peso es la masa por el campo, y el campo baja un poco en la cima porque está más lejos del centro de la Tierra.',
+        },
+        fuente: 'Hirt y otros (2013), Geophysical Research Letters, mapa GGMplus de la Universidad de Curtin; altura del Huascarán Sur: INEI.',
+      },
+
+      energia: {
+        hecho: 'Una roca del espacio abrió un cráter en Carancas',
+        parrafos: [
+          'El 15 de septiembre de 2007, cerca de Carancas, en Puno y a pocos kilómetros de Desaguadero, cayó una roca del espacio que abrió en la pampa un cráter de unos 13,5 m de ancho. Según el equipo que la estudió, antes de entrar al aire viajaba a unos 12 a 17 km/s, más rápido que cualquier bala.',
+          ['Buena parte de esa energía viene de la gravedad: mientras la roca se acerca desde muy lejos, su energía potencial baja de casi cero hasta este valor en el suelo, y lo que pierde lo gana como energía cinética:',
+            { linea: [EPG, ' = −GM · ', m, ' / ', R, ` ≈ −${fmt(ePorKg, 0)} MJ, con `, m, ' = 1 kg'] },
+            `Es la energía de unos ${fmt(tnt, 0)} kg de explosivo TNT por cada kilogramo de roca.`],
+        ],
+        pregunta: {
+          texto: 'Una roca cae hacia la Tierra desde muy lejos. Cuando pasa a dos radios terrestres del centro, ¿qué parte de la energía potencial que perderá hasta el suelo ya perdió?',
+          opciones: [
+            { id: 'c', texto: 'La mitad', correcta: true },
+            { id: 'cuarta', texto: 'La cuarta parte', error: 'GR3-MUNDO-CUADRADO',
+              siFuera: 'Es cierto que a dos radios la fuerza es la cuarta parte de la del suelo. Pero la energía potencial va con el inverso de la distancia, sin cuadrado, y a dos radios vale la mitad de la del suelo.' },
+            { id: 'nada', texto: 'Casi nada: solo cambia cerca del suelo', error: 'GR3-MUNDO-SOLO-CERCA',
+              siFuera: 'Es cierto que cerca del suelo usabas m · g · h, pero solo vale para alturas pequeñas. Lejos, la energía potencial va con el inverso de la distancia al centro, y a dos radios vale la mitad que en el suelo.' },
+            { id: 'tres', texto: 'Las tres cuartas partes', error: 'GR3-MUNDO-TRES-CUARTOS',
+              siFuera: 'Es cierto que la energía potencial ya bajó una parte grande. Pero tres cuartos sale de usar el cuadrado de la distancia, que es de la fuerza; la energía potencial va con la distancia sin cuadrado.' },
+          ],
+          porque: 'Desde muy lejos, la energía potencial parte de casi cero y en el suelo vale −GM · m / R. A dos radios vale −GM · m / (2R), la mitad de ese valor, así que la roca ya perdió la mitad.',
+        },
+        fuente: 'Tancredi y otros (2009), Meteoritics & Planetary Science: cráter de 13,5 m y 12 a 17 km/s; energía calculada con datos de la NASA.',
+      },
+
+      orbita: {
+        hecho: 'Las antenas de TV satelital miran siempre al mismo punto',
+        parrafos: [
+          'En los techos de Juliaca hay antenas de televisión satelital que se instalan una vez, apuntando a un punto fijo del cielo, y ya no se mueven. Miran a satélites que giran sobre el ecuador, a 35 786 km de altura, en el mismo sentido en que gira la Tierra.',
+          ['A esa distancia del centro, la órbita circular pide una rapidez fija, y con ella sale el tiempo de una vuelta:',
+            { linea: [v, ' = √(GM / ', r, `) ≈ ${fmt(vGeo / 1000, 2)} km/s`] },
+            { linea: [T, ' = 2π · ', r, ' / ', v, ` ≈ ${hGeo} h ${minGeo} min`] },
+            'Es lo que tarda la Tierra en dar una vuelta completa sobre sí misma, así que el satélite acompaña a la antena y, visto desde el techo, parece quieto.'],
+        ],
+        pregunta: {
+          texto: 'Un satélite gira sobre el ecuador, en el mismo sentido que la Tierra, pero más cerca de ella que los de televisión. ¿Puede verse siempre en el mismo punto del cielo?',
+          opciones: [
+            { id: 'c', texto: 'No: va más rápido y da la vuelta en menos de un día', correcta: true },
+            { id: 'despacio', texto: 'Sí, si avanza más despacio que los de televisión', error: 'GR4-MUNDO-ELIGE-RAPIDEZ',
+              siFuera: 'Es cierto que, más despacio, tardaría más en dar la vuelta. Pero a ese radio la órbita circular pide una rapidez fija: si va más lento, la gravedad lo jala más de lo que necesita para girar y cae.' },
+            { id: 'sostiene', texto: 'Sí, porque más cerca la gravedad lo sostiene mejor', error: 'GR4-MUNDO-SOSTIENE',
+              siFuera: 'Es cierto que más cerca la gravedad es mayor. Pero no lo sostiene quieto: lo obliga a girar más rápido, y con un radio menor la vuelta dura menos de un día.' },
+            { id: 'atras', texto: 'No: va más lento y se queda atrás de la Tierra', error: 'GR4-MUNDO-MAS-LENTO',
+              siFuera: 'Es cierto que no puede acompañar a la Tierra. Pero se le adelanta, no se queda atrás: con un radio menor, la órbita circular pide más rapidez, no menos.' },
+          ],
+          porque: 'En la órbita circular, a menor radio corresponde más rapidez, porque el radio está en el denominador de la raíz. Con un camino más corto y una rapidez mayor, el satélite completa la vuelta antes que la Tierra.',
+        },
+        fuente: 'Órbita geoestacionaria a 35 786 km, con vuelta de 23 h 56 min y antenas fijas: ESA, «Types of orbits»; cuentas con GM de la NASA.',
+      },
+
+      kepler: {
+        hecho: 'El verano del Perú dura menos que su invierno',
+        parrafos: [
+          `La Tierra pasa más cerca del Sol a inicios de enero, a unos ${fmt(rPeri, 1)} millones de km, que a inicios de julio, a unos ${fmt(rAfe, 1)} millones, aunque esa diferencia no causa las estaciones. Entre equinoccios, la mitad del año con la primavera y el verano del Perú dura unos 179 días, y la otra mitad, unos 186.`,
+          ['La línea que une la Tierra con el Sol barre áreas iguales en tiempos iguales, y en los extremos la separación por la rapidez da lo mismo:',
+            { linea: [sb(r, 'cerca'), ' · ', sb(v, 'cerca'), ' = ', sb(r, 'lejos'), ' · ', sb(v, 'lejos')] },
+            `Por eso en enero la Tierra va un ${fmt(masRapido, 1)} % más rápido que en julio, y recorre en menos días la mitad de la órbita cercana al Sol.`],
+        ],
+        figura: { svg: svgKepler, alt: 'Una órbita alargada a propósito alrededor del Sol, que está en un foco. En enero la Tierra pasa cerca del Sol y su flecha de rapidez es larga; en julio pasa lejos y su flecha es corta.' },
+        pregunta: {
+          texto: 'Mercurio sigue una órbita mucho más alargada que la de la Tierra. ¿En qué parte de su vuelta avanza más rápido?',
+          opciones: [
+            { id: 'c', texto: 'Cuando pasa más cerca del Sol', correcta: true },
+            { id: 'lejos', texto: 'Cuando pasa más lejos, donde la gravedad lo frena menos', error: 'GR5-MUNDO-LEJOS',
+              siFuera: 'Es cierto que lejos del Sol la gravedad es menor. Pero mientras Mercurio se aleja, la gravedad lo va frenando, y llega al punto más lejano con su menor rapidez.' },
+            { id: 'igual', texto: 'Igual en toda la vuelta, porque su período no cambia', error: 'GR5-MUNDO-RAPIDEZ-FIJA',
+              siFuera: 'Es cierto que cada vuelta dura lo mismo. Pero dentro de la vuelta la rapidez cambia, porque la línea al Sol tiene que barrer áreas iguales en tiempos iguales.' },
+            { id: 'medio', texto: 'En los tramos intermedios, entre el punto cercano y el lejano', error: 'GR5-MUNDO-INTERMEDIO',
+              siFuera: 'Es cierto que en los tramos intermedios la rapidez ya cambió bastante. Pero sigue subiendo mientras Mercurio se acerca al Sol, y llega a su máximo en el punto más cercano.' },
+          ],
+          porque: 'La línea que une a Mercurio con el Sol barre áreas iguales en tiempos iguales. Cerca del Sol esa línea es corta, así que, para barrer la misma área, Mercurio tiene que recorrer más camino en el mismo tiempo.',
+        },
+        fuente: 'Perihelio y afelio: timeanddate.com; duración de las estaciones: Pasachoff, en NPR (2006); rapideces calculadas con la segunda ley.',
+      },
+
+      escape: {
+        hecho: 'La Luna no puede retener una atmósfera como la nuestra',
+        parrafos: [
+          'La Tierra y la Luna están a la misma distancia del Sol y reciben la misma luz, pero la Tierra está envuelta en aire y la Luna casi no tiene: el gas que la rodea es tan ralo que se considera un vacío. Por eso el cielo de la Luna se ve negro aun de día, con el Sol arriba.',
+          ['Las moléculas de un gas se mueven en todas direcciones, y las más rápidas, calentadas por el Sol, pueden superar la rapidez de escape:',
+            { linea: [sb(v, 'esc'), ' = √(2 · GM / ', r, `) ≈ ${fmt(vEscL, 1)} km/s en la Luna y ${fmt(vEscT, 1)} km/s en la Tierra`] },
+            `Las que la superan se van para no volver, así que la Luna pierde el gas que se le junta; la Tierra, con una rapidez de escape casi ${Math.round(vEscT / vEscL) === 5 ? 'cinco' : fmt(vEscT / vEscL, 0)} veces mayor, retiene casi todo el suyo.`],
+        ],
+        pregunta: {
+          texto: `Júpiter tiene unas ${fmt(kMJ, 0)} veces la masa de la Tierra y un radio unas ${fmt(kRJ, 1)} veces mayor. ¿Cómo es su rapidez de escape comparada con la de la Tierra?`,
+          opciones: [
+            { id: 'c', texto: `Mayor, unas ${fmt(vecesJ, 1)} veces la de la Tierra`, correcta: true },
+            { id: 'menor', texto: 'Menor, porque su superficie está muy lejos del centro', error: 'GR6-MUNDO-SOLO-RADIO',
+              siFuera: `Es cierto que un radio mayor baja la rapidez de escape. Pero la masa crece mucho más: ${fmt(kMJ, 0)} entre ${fmt(kRJ, 1)} da unos ${fmt(Math.round(razonJ), 0)}, y la rapidez de escape va con la raíz de esa razón.` },
+            { id: 'sin-raiz', texto: `Unas ${fmt(Math.round(razonJ), 0)} veces la de la Tierra`, error: 'GR6-MUNDO-SIN-RAIZ',
+              siFuera: `Bien hecha la razón entre la masa y el radio, que da unos ${fmt(Math.round(razonJ), 0)}. Pero la rapidez de escape va con la raíz de esa razón, no con la razón misma.` },
+            { id: 'sin-radio', texto: `Unas ${fmt(kMJ, 0)} veces la de la Tierra`, error: 'GR6-MUNDO-SOLO-MASA',
+              siFuera: 'Es cierto que la masa de Júpiter es muchas veces la de la Tierra. Pero la rapidez de escape también depende del radio y va con una raíz, así que no crece al ritmo de la masa.' },
+          ],
+          porque: `La rapidez de escape va con la raíz de la masa dividida entre el radio: ${fmt(kMJ, 0)} entre ${fmt(kRJ, 1)} da unos ${fmt(Math.round(razonJ), 0)}, y su raíz, unas ${fmt(vecesJ, 1)}. Por eso Júpiter, hecho casi todo de hidrógeno, retiene hasta el gas más liviano.`,
+        },
+        fuente: 'Masas, radios y rapidez de escape: hojas de datos de la NASA (NSSDC); la Luna sin aire: NASA Science, «Which planets have an atmosphere?».',
+      },
+    };
+  })();
 function construirGr1(Kit) {
   'use strict';
   const G = 6.67e-11;
@@ -363,6 +573,7 @@ function construirGr1(Kit) {
       voz: 'Con varias fuentes, calcula cada atracción y suma sus componentes sobre el mismo cuerpo.',
       dibujo: figura({ tipo: 'directa', M: 5e24, m: 200, r: 1.5e7, G }),
     },
+    mundo: MUNDO.ley,
     ejemplos,
     resuelve: { pieza: 'fis-gravitacion', generar: s => generar(s, true) },
     ahoraTu: { pieza: 'fis-gravitacion', generar: s => generar(s, false) },
@@ -668,6 +879,7 @@ function caso(c) {
       ecuacion:[g,' = ',{frac:[['G·',q('f','M')],{sup:[r,'2']}]},'; ',F,' = ',m,'·',g,'; ',r,' = ',R,' + ',h],
       condicion:'el punto está fuera de un planeta esférico cuya masa se reparte igual en todas las direcciones, y r se mide desde su centro.',
       voz:'En caída libre, la balanza marca cero aunque la gravedad siga atrayendo al cuerpo.',dibujo:figura({tipo:'campo',mu:7e14,r:1e7})},
+    mundo: MUNDO.campo,
     ejemplos: ejemplos,
     resuelve: { pieza:'fis-gravitacion',generar:s=>generar(s,true) },
     ahoraTu: { pieza:'fis-gravitacion',generar:s=>generar(s,false) }
@@ -1011,6 +1223,7 @@ function construirGr3(Kit) {
       voz: 'El signo negativo depende de la referencia; no significa que la energía desaparezca.',
       dibujo: figura({ tipo: 'cambio', GM: 3e14, m: 240, r1: 1.2e7, r2: 2.4e7 }),
     },
+    mundo: MUNDO.energia,
     ejemplos, resuelve: { pieza: 'fis-gravitacion', generar: s => generar(s, true) }, ahoraTu: { pieza: 'fis-gravitacion', generar: s => generar(s, false) },
   };
   const glosario = [
@@ -1402,6 +1615,7 @@ function construirGr4(Kit) {
       condicion: 'el planeta es esférico y fijo, el satélite tiene masa despreciable frente a él, la órbita es exterior y no hay aire ni propulsión; el cero de energía potencial está en el infinito.',
       voz: 'En la órbita circular, la energía mecánica vale la mitad de la energía potencial.',
       dibujo: figura({ GM: 3e14, r: 12e6, m: 150 }) },
+    mundo: MUNDO.orbita,
     ejemplos, resuelve: { pieza: 'fis-gravitacion', generar: s => generar(s, true) }, ahoraTu: { pieza: 'fis-gravitacion', generar: s => generar(s, false) },
   };
   const glosario = [
@@ -1708,6 +1922,7 @@ function construirGr5(Kit) {
       ecuacion: [...ley3, '; ', rp, ' = ', a, ' · (1 − e); ', ra, ' = ', a, ' · (1 + e)'], condicion: 'hay un solo astro central fijo, con masas que giran despreciables frente a él y solo gravedad; en los extremos, la separación por la rapidez es igual cerca y lejos.',
       voz: 'El semieje pertenece a toda la elipse; la separación al foco cambia durante la vuelta.',
       dibujo: juegoFigura({ inicio: 10, duracion: 2, u: 0.5 }) },
+    mundo: MUNDO.kepler,
     ejemplos, resuelve: { pieza: 'fis-gravitacion', generar: s => generar(s, true) }, ahoraTu: { pieza: 'fis-gravitacion', generar: s => generar(s, false) },
   };
   const glosario = [
@@ -2023,6 +2238,7 @@ function construirGr6(Kit) {
     regla: { texto: 'En una salida en línea recta hacia afuera, la energía mecánica decide si la sonda regresa: si es negativa, regresa; si es cero, está en el umbral; si es positiva, se aleja y le queda rapidez.', ecuacion: leyEscape,
       condicion: 'el planeta está fijo, la sonda tiene masa despreciable, parte desde fuera del planeta y se aleja en línea recta, sin aire ni empuje después; el cero de energía potencial está en el infinito.',
       voz: 'En el umbral, la rapidez tiende a cero al crecer la separación sin límite.', dibujo: figura({ tipo: 'umbral', GM: 3e14, r: 1.2e7 }) },
+    mundo: MUNDO.escape,
     ejemplos, resuelve: { pieza: 'fis-gravitacion', generar: s => generar(s, true) }, ahoraTu: { pieza: 'fis-gravitacion', generar: s => generar(s, false) },
   };
   const glosario = [

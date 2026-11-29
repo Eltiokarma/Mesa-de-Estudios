@@ -18,6 +18,11 @@ test('Gravitación conserva sus cuatro ideas y añade energía antes de órbitas
     assert.equal(entrada.local, true, `${termino}: el tooltip debe explicar el contexto gravitatorio exterior.`);
   }
   assert.deepEqual(Glosario.revisar(def), []);
+  // «En el mundo» (28 nov; docs/teoria.md, 4k): las seis ideas lo traen, con su fuente.
+  for (const idea of def.ideas) {
+    assert.deepEqual(Teoria.momentosDe(idea), ['lee', 'juega', 'predice', 'mira', 'regla', 'mundo', 'resuelve', 'ahora-tu'], idea.id);
+    assert.ok(idea.mundo && idea.mundo.fuente, `${idea.id}: mundo con fuente`);
+  }
 });
 
 test('Gravitación pasa el contrato de calidad 2 en 400 semillas sin marcarse', () => {
