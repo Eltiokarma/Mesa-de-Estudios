@@ -84,10 +84,11 @@
   const COLORES = { envase: 'i', muda: 'o', busca: 'f' };
   const ficha = m => t => ({ v: `c-${COLORES[m]}`, t: String(t), m });
   const bas = ficha('envase'), lleva = ficha('muda'), res = ficha('busca');
-  // «En el mundo» de la idea 5 (el reloj del Patriot): las décimas de segundo de h horas y el error que juntan, con
-  // 0,000000095 s por décima (GAO, IMTEC-92-26). La cuenta la hace el código.
-  const MUNDO_DECIMAS = h => String(h * 3600 * 10).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  const MUNDO_ERROR = h => (0.000000095 * h * 3600 * 10).toFixed(2).replace(".", ",");
+  // «En el mundo» de la idea 5 (el índice de la Bolsa de Vancouver): los recálculos de un día y lo que pierden, con un
+  // corte promedio de 0,0004 puntos por recálculo (deducido de las cifras de la fuente; ver el comentario de la idea).
+  // La cuenta la hace el código. (Revisión del Escribidor Escribano, 28 nov: antes era el reloj del Patriot.)
+  const MUNDO_VECES = n => String(n);
+  const MUNDO_PERDIDA = n => (0.0004 * n).toFixed(1).replace(".", ",");
   // Un numeral que se opera (tinta) y uno del resultado (violeta), con la base de subíndice entre paréntesis, en
   // turquesa: 34₍₅₎. En base 10 no se escribe la base.
   const conBase = (c, base) => (base === 10 || base === undefined ? null : bas(`(${base})`));
@@ -590,6 +591,10 @@
     // En el mundo (docs/teoria.md, 4k): la semana del GPS. Se cuenta en base 2 con 10 cifras, y la última llevada no
     // tiene columna donde anotarse: el 6 de abril de 2019 la cuenta volvió a 0. La llevada en naranja, la base en
     // turquesa. La pregunta pasa al mensaje moderno de 13 cifras, donde la llevada final sí abre una columna.
+    // Revisión del Escribidor Escribano (28 nov): la pregunta de las 13 cifras se respondía con la línea del párrafo 2
+    // (1111111111 + 1 = 10000000000 ya estaba escrito). Ahora pide otra suma en el mismo contador de 10 cifras, donde
+    // la llevada se detiene en un 0: 1011111111 + 1 = 1100000000. Datos verificados (29 nov): reinicio del 6-7 abr 2019,
+    // época anterior el 22 ago 1999 (1024 semanas), semana de 13 cifras en las señales modernas (CNAV).
     mundo: {
       hecho: 'Una llevada sin columna devolvió los GPS a 1999',
       parrafos: [
@@ -600,17 +605,17 @@
         'Esa llevada se pierde y la cuenta de semanas vuelve a 0, como pasó el 6 de abril de 2019: los receptores sin actualizar podían marcar una fecha de agosto de 1999, 1024 semanas antes, o dejar de dar la hora y la posición.',
       ],
       pregunta: {
-        texto: ['Las señales modernas del GPS escriben la semana con 13 cifras en base 2. ¿Qué marcan una semana después de ', sumN('1111111111', 2), '?'],
+        texto: ['Un receptor viejo, que cuenta las semanas con esas 10 cifras en base 2, marca ', sumN('1011111111', 2), '. ¿Qué marca una semana después?'],
         opciones: [
-          { id: 'c', texto: [sumN('10000000000', 2)], correcta: true },
+          { id: 'c', texto: [sumN('1100000000', 2)], correcta: true },
           { id: 'vuelta', texto: [sumN('0000000000', 2)], error: 'AT-LLEVA-FINAL',
-            siFuera: 'Es cierto que las diez columnas se llenan y quedan en 0. Pero con 13 cifras hay sitio para la última llevada: abre la columna once y se anota.' },
-          { id: 'decimal', texto: [sumN('1111111112', 2)], error: 'AT-DECIMAL',
+            siFuera: 'Es cierto que las columnas de la derecha se llenan y quedan en 0. Pero la llevada se detiene en la columna que tiene 0: ahí anota 1, y no se pierde nada.' },
+          { id: 'decimal', texto: [sumN('1011111112', 2)], error: 'AT-DECIMAL',
             siFuera: 'Sumar 1 a las unidades está bien. Pero en base 2 la cifra mayor es 1: al juntar 2, la columna anota 0 y lleva 1.' },
-          { id: 'una', texto: [sumN('1111111110', 2)], error: 'AT-LLEVA-OLVIDA',
-            siFuera: 'Bien: las unidades juntan 2, anotan 0 y llevan 1. Pero esa llevada llena también la columna siguiente, y así hasta la última.' },
+          { id: 'una', texto: [sumN('1011111110', 2)], error: 'AT-LLEVA-OLVIDA',
+            siFuera: 'Bien: las unidades juntan 2, anotan 0 y llevan 1. Pero esa llevada llena también la columna siguiente, y así mientras encuentre un 1.' },
         ],
-        porque: 'En base 2, cada 2 de una columna forman 1 de la siguiente, y la llevada recorre las diez columnas. Con 13 cifras, la última llevada abre la columna once: queda un 1 seguido de diez ceros.',
+        porque: 'Las ocho columnas de la derecha juntan 2, anotan 0 y llevan 1. La última llevada llega a la columna que tenía 0, que anota 1 y ya no lleva nada.',
       },
       fuente: 'GPS.gov, «GPS Week Number Rollover» (2019); OMI, aviso sobre el reinicio de la semana GPS (2019).',
     },
@@ -1135,10 +1140,15 @@
     // En el mundo: la edad para votar. El padrón de las Elecciones Generales del 12 de abril de 2026 incluyó a quienes
     // cumplían 18 hasta ese día (Reniec). La edad es una resta con préstamo en otra base: 12 meses forman un año. El año
     // que presta en naranja, los 12 meses en turquesa y lo que se busca en violeta.
+    // Revisión del Escribidor Escribano (28 nov): «298 269» pasa a «unos 298 000», porque las notas de prensa que citan
+    // al Reniec no cuadran entre sí (dan 143 748 mujeres y 149 500 hombres, que suman 293 248) y no dejan claro si
+    // cuentan a todos los de 18 o solo a los que los cumplían después del cierre del padrón. Verificado en la búsqueda
+    // (29 nov): Andina, Expreso y Reniec en gob.pe dicen que quien cumplió 18 después del 12 de abril no votó en la
+    // segunda vuelta del 7 de junio. «Un día después» ata el párrafo al título.
     mundo: {
       hecho: 'Cumplir 18 años un día tarde deja sin votar',
       parrafos: [
-        'Para las Elecciones Generales del 12 de abril de 2026, el padrón electoral incluyó a quienes cumplían 18 años hasta ese mismo día: según el Reniec, fueron 298 269 jóvenes. Quien los cumplió después no votó ese día ni en la segunda vuelta del 7 de junio, porque el padrón ya estaba cerrado.',
+        'Para las Elecciones Generales del 12 de abril de 2026, el padrón electoral incluyó a los jóvenes que cumplían 18 años hasta ese mismo día, que según el Reniec eran unos 298 000. Quien los cumplió un día después no votó ese día ni en la segunda vuelta del 7 de junio, porque el padrón ya estaba cerrado.',
         ['La edad sale de restar la fecha de nacimiento de la fecha de la elección, columna por columna: días, meses y años, donde 12 meses forman un año. Para alguien nacido el 5 de mayo de 2008, los días dan 12 − 5 = 7, pero los meses no alcanzan y se abre un año:',
           { linea: ['meses: 4 + ', bas('12'), ' − 5 = ', res('11')] },
           { linea: ['años: ', lleva('2025'), ' − 2008 = ', res('17')] }],
@@ -1531,10 +1541,14 @@
     // En el mundo: el procesador resta sumando. Usa el complemento aritmético en base 2 (complemento a dos) y descarta la
     // llevada que no cabe: un solo circuito suma y resta. El complemento en violeta, la llevada descartada en naranja.
     // La pregunta vuelve a la base 10 con otra máquina que solo suma; no usa 4 073 ni 740.
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 1 decía que el atajo de la regla era «cambia cada 0 por 1
+    // y al final le suma 1», que es la receta de informática, no la de la regla (cada cifra se resta de n − 1 y la
+    // última que no es 0, de n). Ahora dice la regla en base 2 con sus mismas palabras y nombra el complemento a dos.
+    // Comprobado: 0011 → 1, 1, 0 y la última no nula 2 − 1 = 1 → 1101.
     mundo: {
       hecho: 'El procesador de tu celular resta sumando',
       parrafos: [
-        'El procesador de un celular hace sus cuentas en base 2 con un circuito que suma, y para restar usa ese mismo circuito. Le suma al primer número el complemento aritmético del segundo, que saca con el atajo de la regla: cambia cada 0 por 1 y cada 1 por 0, y al final le suma 1.',
+        'El procesador de un celular hace sus cuentas en base 2 con un circuito que suma, y usa ese mismo circuito para restar. Le suma al primer número el complemento a dos del segundo, que es su complemento aritmético en base 2: cada cifra se resta de 1, y la última que no es 0, de 2.',
         ['Con 4 cifras, para restar 6 − 3 suma 0110 y el complemento de 0011, que es 1101:',
           { linea: [sumN('0110', 2), ' + ', resN('1101', 2), ' = ', lleva('1'), sumN('0011', 2)] },
           'La llevada de la izquierda no cabe en las 4 columnas y se descarta, así que queda 0011, que es 3: el mismo circuito sirve para sumar y para restar.'],
@@ -1981,6 +1995,10 @@
     // En el mundo: la suma sin llevar del código naval japonés JN-25 (segunda guerra mundial). Sin llevadas, cada
     // columna va sola; con la suma de siempre, la llevada de la anterior decide la cifra, que es la regla. La pregunta
     // pide la columna que no recibe llevada. (No usa la caja que descuadra por cifras volteadas: es de Divisibilidad.)
+    // Revisión del Escribidor Escribano (28 nov): el párrafo 3 daba a entender que sumar sin llevar bastaba para quitar
+    // el número secreto. Lo que se aprovechó fue que muchos mensajes usaban los mismos números secretos («en
+    // profundidad»), y sin llevadas cada columna se deshace sola; ahora lo dice así, y «parte de los mensajes» no
+    // exagera lo que se leyó. Cuentas rehechas: 80469 y 32470 sin llevar dan 12839; llevando, 112939.
     mundo: {
       hecho: 'La marina japonesa cifraba sus mensajes sumando sin llevar',
       parrafos: [
@@ -1988,7 +2006,7 @@
         ['Así, el código 80469 con el número secreto 32470 salía al aire como 12839, aunque la suma de siempre da otra cosa:',
           { linea: ['sin llevar: 80469 y 32470 → ', res('12839')] },
           { linea: ['llevando: 80469 + 32470 = ', res('112939')] }],
-        'Sin llevadas, ninguna columna depende de su vecina, así que los criptógrafos de Estados Unidos podían quitar el número secreto columna por columna; leer esos mensajes los ayudó a anticipar el ataque a Midway, en junio de 1942.',
+        'Sin llevadas, cada columna se deshace sola, y eso ayudó a los criptógrafos de Estados Unidos: con muchos mensajes que usaban los mismos números secretos, fueron descubriendo esas cifras ocultas columna por columna. Así pudieron leer parte de los mensajes, y eso les permitió anticipar el ataque a Midway, en junio de 1942.',
       ],
       pregunta: {
         texto: 'Con la suma de siempre, llevando, ¿qué cifra del resultado depende solo de las dos cifras de su propia columna?',
@@ -2394,31 +2412,41 @@
       dibujo: { pieza: PU, datos: { n: 27, bolsitas: 7, extra: 3, colorCifras: false, escala: ESC_M5, regla: [[['Cada bolsa: 24'], [' + '], ['3', 'f', 700], [' caramelos']]], rotulos: { bolsitas: '7 bolsas: sube 3 × 7' } }, estado: {} },
       voz: 'Cada bolsa recibe lo mismo: se multiplica.',
     },
-    // En el mundo: el reloj del Patriot (Dhahran, 1991). Cada décima de segundo llevaba el mismo error diminuto, así que
-    // el error total es ese error por la cantidad de décimas: el producto que cambia por lo que cambia cada «bolsa».
-    // La cuenta la hace el código. Lo que sube el producto, en violeta.
+    // En el mundo: el índice de la Bolsa de Vancouver (1982-1983). Cada recálculo lo cortaba a tres decimales y perdía
+    // un poquito, así que lo perdido en total es ese poquito por la cantidad de recálculos: el producto que cambia por
+    // lo que cambia cada «bolsa». La cuenta la hace el código. Lo que se pierde, en violeta.
+    // Revisión del Escribidor Escribano (28 nov): reemplaza al reloj del Patriot en Dhahran (1991), el único hecho del
+    // pase con muertos (28 soldados), por otro con la misma idea, un error pequeño repetido muchas veces, sin guerra.
+    // Datos verificados en la búsqueda (29 nov), con Wikipedia («Vancouver Stock Exchange», que cita a K. Quinn en el
+    // Wall Street Journal, nov. de 1983, y al Toronto Star) y un texto de R. W. Floyd (1985): empezó en 1000 en enero de
+    // 1982, se recalculaba unas 3000 veces al día cortando a tres decimales, perdía unos 25 puntos al mes y el viernes
+    // 25 nov 1983 cerró en 524,811; recalculado, valía 1098,892. Las 4 diezmilésimas por recálculo son un promedio
+    // deducido aquí, no un dato de la fuente: (1098,892 − 524,811) entre unas 3000 × 470 jornadas da unas 0,0004, y
+    // 0,0004 × 3000 × 21 jornadas da unos 25 puntos al mes, como dice la fuente. Un corte a tres decimales pierde
+    // siempre menos de una milésima.
     mundo: {
-      hecho: 'Un error diminuto, repetido millones de veces, desvió un misil',
+      hecho: 'Un corte diminuto, repetido millones de veces, borró medio índice',
       parrafos: [
-        'En la guerra del Golfo, en 1991, una batería de misiles Patriot defendía la ciudad de Dhahran, en Arabia Saudita. Su computadora contaba el tiempo en décimas de segundo, pero no podía guardar 0,1 exacto y anotaba cada décima con un error de unos 0,000000095 s.',
-        ['Cada décima contada es como una bolsa a la que le falta el mismo poquito, así que el error total es ese error por la cantidad de décimas. Tras 100 horas encendida, la batería llevaba ' + MUNDO_DECIMAS(100) + ' décimas contadas:',
-          { linea: ['0,000000095 s × ' + MUNDO_DECIMAS(100) + ' ≈ ', res(MUNDO_ERROR(100) + ' s')] }],
-        'En ese tiempo, un misil Scud recorre más de medio kilómetro, así que el 25 de febrero la batería lo buscó en el lugar equivocado y el Scud cayó sobre un cuartel: murieron 28 soldados.',
+        'En enero de 1982, la Bolsa de Valores de Vancouver, en Canadá, estrenó un índice que empezó en 1000 puntos y que su computadora recalculaba unas ' + MUNDO_VECES(3000) + ' veces al día. En cada recálculo, la computadora cortaba el índice a tres decimales en vez de redondearlo, así que perdía cada vez menos de una milésima de punto.',
+        ['Cada recálculo es como una bolsa a la que le falta un poquito, así que lo perdido es ese poquito por la cantidad de recálculos. Con unas 4 diezmilésimas por recálculo, en promedio, se iba más de un punto al día:',
+          { linea: ['0,0004 × ' + MUNDO_VECES(3000) + ' = ', res(MUNDO_PERDIDA(3000) + ' puntos')] },
+          'Eran unos 25 puntos al mes, demasiado poco de un día al otro para que alguien lo notara.'],
+        'En noviembre de 1983, después de 22 meses de cortes, el índice marcaba 524,811 puntos, y recalculado sin cortar valía 1098,892, más del doble.',
       ],
       pregunta: {
-        texto: 'Si la batería hubiera estado encendida 50 horas en lugar de 100, ¿cuánto error de tiempo habría acumulado?',
+        texto: 'Si la computadora hubiera recalculado el índice ' + MUNDO_VECES(1500) + ' veces al día en lugar de ' + MUNDO_VECES(3000) + ', con el mismo corte, ¿cuánto habría perdido por día?',
         opciones: [
-          { id: 'c', texto: 'Unos ' + MUNDO_ERROR(50) + ' s, la mitad', correcta: true },
-          { id: 'igual', texto: 'Los mismos ' + MUNDO_ERROR(100) + ' s, porque el error de cada décima no cambia', error: 'AT-SUBE-SOLO',
-            siFuera: 'Es cierto que el error de cada décima no cambia. Pero el total es ese error por la cantidad de décimas, y en 50 horas se cuenta la mitad.' },
-          { id: 'una', texto: 'Unos 0,000000095 s, el error de una décima', error: 'AT-SUBE-MISMO',
-            siFuera: 'Ese es el error de una sola décima, bien leído. Pero los errores se juntan: en 50 horas hay ' + MUNDO_DECIMAS(50) + ' décimas, y cada una suma el suyo.' },
-          { id: 'doble', texto: 'Unos ' + MUNDO_ERROR(200) + ' s, el doble', error: 'AT-MULTIPLICA',
-            siFuera: 'Es cierto que el error depende de las horas. Pero 50 horas son menos que 100: hay menos décimas, así que el error baja a la mitad.' },
+          { id: 'c', texto: 'Unos ' + MUNDO_PERDIDA(1500) + ' puntos, la mitad', correcta: true },
+          { id: 'igual', texto: 'Los mismos ' + MUNDO_PERDIDA(3000) + ' puntos, porque cada corte pierde lo mismo', error: 'AT-SUBE-SOLO',
+            siFuera: 'Es cierto que cada corte pierde lo mismo en promedio. Pero lo perdido en un día es ese corte por la cantidad de recálculos, y ' + MUNDO_VECES(1500) + ' son la mitad.' },
+          { id: 'una', texto: 'Unas 4 diezmilésimas, lo de un solo corte', error: 'AT-SUBE-MISMO',
+            siFuera: 'Eso es lo que pierde un solo corte, bien leído. Pero los cortes se juntan: en un día hay ' + MUNDO_VECES(1500) + ' recálculos, y cada uno quita lo suyo.' },
+          { id: 'doble', texto: 'Unos ' + MUNDO_PERDIDA(6000) + ' puntos, el doble', error: 'AT-MULTIPLICA',
+            siFuera: 'Es cierto que lo perdido depende de cuántas veces se recalcula. Pero ' + MUNDO_VECES(1500) + ' son menos que ' + MUNDO_VECES(3000) + ': hay menos cortes, así que se pierde la mitad.' },
         ],
-        porque: 'El error total es el error de cada décima por la cantidad de décimas. En 50 horas hay ' + MUNDO_DECIMAS(50) + ' décimas, la mitad, así que el error también es la mitad: unos ' + MUNDO_ERROR(50) + ' s.',
+        porque: 'Lo perdido es el corte de cada recálculo por la cantidad de recálculos. Con ' + MUNDO_VECES(1500) + ' al día, la mitad de ' + MUNDO_VECES(3000) + ', se pierde la mitad: unos ' + MUNDO_PERDIDA(1500) + ' puntos.',
       },
-      fuente: 'GAO, «Patriot Missile Defense: Software Problem Led to System Failure at Dhahran» (IMTEC-92-26, 1992); Skeel, SIAM News (1992).',
+      fuente: 'Bolsa de Vancouver, 1982-1983: K. Quinn, Wall Street Journal (nov. de 1983), citado en Wikipedia, «Vancouver Stock Exchange».',
     },
     // Así se resuelve: multiplicar por una cifra en base n (34₍₅₎ × 3 = 212₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide el factor que falta, cuánto sube, los dos aumentos, la base n con otras trampas o un
@@ -2781,10 +2809,16 @@
     // En el mundo: el cobro por minuto entero de los celulares, que OSIPTEL prohibió en 1996 (Resolución 019-96-CD).
     // Redondear al minuto es dividir por exceso: el cliente pagaba el resto por exceso sin hablar. r en naranja, rₑ en
     // violeta y el minuto (60 s, el divisor) en turquesa.
+    // Revisión del Escribidor Escribano (28 nov): verificado en la búsqueda (29 nov) que la Res. 019-96-CD/OSIPTEL es del
+    // 28 ago 1996 y «precisa el sistema de medición de llamadas» de la telefonía celular; su exposición de motivos dice
+    // que el cobro al minuto superior perjudica al usuario que necesita comunicaciones cortas y atribuye el redondeo a
+    // una mala interpretación de la norma anterior (antes se cobraba por segundos). No se pudo abrir el texto entero
+    // (osiptel.gob.pe fuera de la red de la sesión), así que «prohibió» pasa a «precisó cómo se mide» y «las empresas»
+    // a «algunas empresas».
     mundo: {
       hecho: 'Cobrar por minutos enteros hacía pagar segundos no hablados',
       parrafos: [
-        'En 1996, las empresas de celulares del Perú cobraban cada llamada por minutos enteros, así que una llamada de 2 minutos y 10 segundos se pagaba como si durara 3 minutos. Ese mismo año, OSIPTEL prohibió ese redondeo con su Resolución 019-96-CD, porque cobraba más por el mismo tiempo de conversación.',
+        'En 1996, algunas empresas de celulares del Perú cobraban cada llamada por minutos enteros, así que una llamada de 2 minutos y 10 segundos se pagaba como si durara 3. En agosto de ese año, OSIPTEL precisó con su Resolución 019-96-CD cómo se mide una llamada, y explicó que ese redondeo perjudicaba a quien hacía llamadas cortas.',
         ['Contar minutos enteros es dividir por exceso: la llamada llena 2 minutos, le sobran 10 segundos y se cobra un minuto más, que trae los segundos que faltan para llenarlo:',
           { linea: ['130 s = ', bas('60'), ' × 2 + ', lleva('10'), ' = ', bas('60'), ' × 3 − ', res('50')] },
           { linea: [lleva('10'), ' + ', res('50'), ' = ', bas('60')] },
@@ -3143,8 +3177,10 @@
     },
     // En el mundo: Excel guarda 15 cifras significativas (Microsoft, KB 269370). El producto de dos números de 8 cifras
     // tiene 15 o 16, así que a veces pierde la última. Las cantidades de cifras, en violeta.
+    // Revisión del Escribidor Escribano (28 nov): el título decía «una hoja de cálculo», pero el tope de 15 cifras es de
+    // Excel (KB 269370); ahora lo nombra.
     mundo: {
-      hecho: 'Una hoja de cálculo no guarda más de 15 cifras',
+      hecho: 'Excel no guarda más de 15 cifras de un número',
       parrafos: [
         'Excel, la hoja de cálculo de Microsoft, guarda cada número con 15 cifras significativas como máximo, y cambia por ceros las que siguen a la decimoquinta. Por eso un número de tarjeta de crédito de 16 cifras, escrito como número, pierde su última cifra, y Microsoft recomienda escribirlo como texto.',
         ['Un producto también puede pasar de 15 cifras sin que nadie lo note. Si multiplicas dos números de 8 cifras, el menor caso y el mayor acotan las cifras del producto:',
