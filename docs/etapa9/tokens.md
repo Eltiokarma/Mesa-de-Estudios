@@ -181,3 +181,4 @@ contra los límites semanales de los planes.
 | trigonometria (revisor: las seis unidades) | revisión de «En el mundo» | 319 062 | 27 min | 98 herramientas |
 | razonamiento-verbal.analogias | «En el mundo» (5 ideas) | 280 037 | 16 min | 52 herramientas |
 | razonamiento-matematico.verdades-y-mentiras | «En el mundo» (6 ideas) | 313 191 | 24 min | 67 herramientas |
+| razonamiento-verbal.cohesion-y-coherencia | «En el mundo» (5 ideas) | 296 607 | 19 min | 72 herramientas |
