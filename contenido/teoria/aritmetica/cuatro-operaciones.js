@@ -1548,10 +1548,12 @@
     // y al final le suma 1», que es la receta de informática, no la de la regla (cada cifra se resta de n − 1 y la
     // última que no es 0, de n). Ahora dice la regla en base 2 con sus mismas palabras y nombra el complemento a dos.
     // Comprobado: 0011 → 1, 1, 0 y la última no nula 2 − 1 = 1 → 1101.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): la receta no decía que los
+    // ceros del final se quedan (aplicada a 0010 cambiaba el 0 final). Ahora lo dice; las cuentas no cambian.
     mundo: {
       hecho: 'El procesador de tu celular resta sumando',
       parrafos: [
-        'El procesador de un celular hace sus cuentas en base 2 con un circuito que suma, y usa ese mismo circuito para restar. Le suma al primer número el complemento a dos del segundo, que es su complemento aritmético en base 2: cada cifra se resta de 1, y la última que no es 0, de 2.',
+        'El procesador de un celular hace sus cuentas en base 2 con un circuito que suma, y lo usa también para restar. Le suma al primer número el complemento a dos del segundo, su complemento aritmético en base 2: los ceros finales se quedan, la última que no es 0 se resta de 2 y las anteriores, de 1.',
         ['Con 4 cifras, para restar 6 − 3 suma 0110 y el complemento de 0011, que es 1101:',
           { linea: [sumN('0110', 2), ' + ', resN('1101', 2), ' = ', lleva('1'), sumN('0011', 2)] },
           'La llevada de la izquierda no cabe en las 4 columnas y se descarta, así que queda 0011, que es 3: el mismo circuito sirve para sumar y para restar.'],
@@ -2431,6 +2433,11 @@
     // halló fuente primaria abierta para 524,811 y 1098,892 (ni el registro de la bolsa ni el artículo entero). Las
     // cifras se dicen «según se publicó entonces» y la fuente cita a Quinn en el WSJ como fuente secundaria, sin
     // Wikipedia. El 0,0004 × 3000 sigue siendo una ilustración propia, no la reconstrucción exacta del índice.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/pendientes-1.md, §1): una transcripción
+    // (TUM) da la nota de W. Lilley en el Toronto Star del 29 nov 1983: el índice corregido, 1098,892, «up 574.081
+    // points from Friday's close»; 524,811 sale de restar (1098,892 − 574,081), no es textual. Quinn (WSJ, 8 nov 1983)
+    // explica el corte, sin las dos cifras. El párrafo 3 dice ahora que la bolsa corrigió su índice (no son pérdidas en
+    // dinero) y la fuente nombra a los dos periódicos.
     mundo: {
       hecho: 'Un corte diminuto, repetido millones de veces, borró medio índice',
       parrafos: [
@@ -2438,7 +2445,7 @@
         ['Cada recálculo es como una bolsa a la que le falta un poquito, así que lo perdido es ese poquito por la cantidad de recálculos. Con unas 4 diezmilésimas por recálculo, en promedio, se iba más de un punto al día:',
           { linea: ['0,0004 × ' + MUNDO_VECES(3000) + ' = ', res(MUNDO_PERDIDA(3000) + ' puntos')] },
           'Eran unos 25 puntos al mes, demasiado poco de un día al otro para que alguien lo notara.'],
-        'Según se publicó entonces, en noviembre de 1983, después de 22 meses de cortes, el índice marcaba 524,811 puntos, y recalculado sin cortar valía 1098,892, más del doble.',
+        'En noviembre de 1983, después de 22 meses de cortes, la bolsa revisó el cálculo y corrigió su índice de 524,811 puntos a 1098,892, más del doble.',
       ],
       pregunta: {
         texto: 'Si la computadora hubiera recalculado el índice ' + MUNDO_VECES(1500) + ' veces al día en lugar de ' + MUNDO_VECES(3000) + ', con el mismo corte, ¿cuánto habría perdido por día?',
@@ -2453,7 +2460,7 @@
         ],
         porque: 'Lo perdido es el corte de cada recálculo por la cantidad de recálculos. Con ' + MUNDO_VECES(1500) + ' al día, la mitad de ' + MUNDO_VECES(3000) + ', se pierde la mitad: unos ' + MUNDO_PERDIDA(1500) + ' puntos.',
       },
-      fuente: 'Bolsa de Vancouver, 1982-1983: K. Quinn, Wall Street Journal (8 nov 1983), fuente secundaria; no se halló el registro de la bolsa.',
+      fuente: 'Bolsa de Vancouver: K. Quinn, Wall Street Journal (8 nov 1983); W. Lilley, Toronto Star (29 nov 1983), en transcripción.',
     },
     // Así se resuelve: multiplicar por una cifra en base n (34₍₅₎ × 3 = 212₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide el factor que falta, cuánto sube, los dos aumentos, la base n con otras trampas o un
@@ -3190,6 +3197,9 @@
     // tiene 15 o 16, así que a veces pierde la última. Las cantidades de cifras, en violeta.
     // Revisión del Escribidor Escribano (28 nov): el título decía «una hoja de cálculo», pero el tope de 15 cifras es de
     // Excel (KB 269370); ahora lo nombra.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): no todo producto de 16
+    // cifras sale inexacto (20 000 000 × 50 000 000 = 10¹⁵ es exacto); el límite es de precisión. Ahora dice «puede»
+    // y lo muestra con 99 999 999², que Excel da como 9 999 999 800 000 000.
     mundo: {
       hecho: 'Excel no guarda más de 15 cifras de un número',
       parrafos: [
@@ -3197,7 +3207,7 @@
         ['Un producto también puede pasar de 15 cifras sin que nadie lo note. Si multiplicas dos números de 8 cifras, el menor caso y el mayor acotan las cifras del producto:',
           { linea: ['10 000 000 × 10 000 000 = 10¹⁴   →   ', res('15 cifras')] },
           { linea: ['99 999 999 × 99 999 999 = 9 999 999 800 000 001   →   ', res('16 cifras')] },
-          'Cuando el producto sale de 16 cifras, Excel muestra su última cifra cambiada por un 0, y la cuenta deja de ser exacta.'],
+          'Un producto de 16 cifras puede perder así su última cifra: Excel da el segundo con un 0 al final en vez del 1.'],
       ],
       pregunta: {
         texto: 'En Excel multiplicas un número de 9 cifras por otro de 7 cifras. ¿Cuántas cifras puede tener el producto?',
@@ -3210,7 +3220,7 @@
           { id: 'mas', texto: '16 o 17 cifras', error: 'AT-LLEVA-UNO',
             siFuera: 'Bien: el producto puede tener 16 cifras. Pero no llega a 17, porque el mayor caso es menor que 10⁹ × 10⁷ = 10¹⁶, que ya tiene 17.' },
         ],
-        porque: 'El menor caso, 10⁸ × 10⁶ = 10¹⁴, tiene 15 cifras, y el mayor no llega a 10¹⁶, que tiene 17. Si el producto sale de 16 cifras, Excel cambia la última por un 0.',
+        porque: 'El menor caso, 10⁸ × 10⁶ = 10¹⁴, tiene 15 cifras, y el mayor no llega a 10¹⁶, que tiene 17. Si sale de 16 cifras, Excel puede perder la última.',
       },
       fuente: 'Microsoft, «Last digits are changed to zeros when you type long numbers in cells of Excel» (KB 269370).',
     },
