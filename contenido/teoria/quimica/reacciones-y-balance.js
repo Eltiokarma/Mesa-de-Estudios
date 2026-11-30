@@ -359,7 +359,8 @@
       ],
       porque: 'Derretirse es un cambio de estado: la mantequilla líquida sigue siendo mantequilla y, al enfriarse, se endurece otra vez. El marrón del pan viene de sustancias nuevas que forma el calor: ese es el indicio de reacción.',
     },
-    fuente: 'Pardeamiento de la palta: Live Science y McGill (Office for Science and Society); pan tostado: H. McGee, On Food and Cooking.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente de investigación original.
+    fuente: 'Pardeamiento por polifenoloxidasa: Yepes-Betancur y otros (2025), en PMC; pan tostado: H. McGee, On Food and Cooking.',
   };
 
   const indicios = {
@@ -902,7 +903,9 @@
       ['Para llegar a ese resultado, balancearon la quema de una molécula típica de la grasa del cuerpo humano:',
         { linea: ecCoefs(GRASA, CS_G) },
         `Los ${AT_G.C} carbonos de la grasa salen en ${CS_G[2]} moléculas de CO₂ y sus ${AT_G.H} hidrógenos, de dos en dos, en ${CS_G[3]} de agua, porque ningún átomo se pierde.`],
-      'Al calcular la masa de esos productos, los investigadores hallaron que de cada 10 kg de grasa unos 8,4 kg salen por los pulmones como CO₂ y solo 1,6 kg como agua.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): 8,4 y 1,6 kg reparten los 10 kg de
+      // la grasa entre sus productos; no son la masa de los productos, que con el O₂ del aire pasa de 39 kg.
+      'Al seguir los átomos de la grasa hasta los productos, los investigadores hallaron que, de cada 10 kg de grasa, unos 8,4 kg salen por los pulmones dentro del CO₂ y solo 1,6 kg dentro del agua.',
     ],
     figura: { pieza: 'quim-reaccion', datos: { vista: 'inventario', ecuacion: ecCoefs(GRASA, CS_G),
       filas: [{ et: 'C', izq: String(AT_G.C), der: String(CS_G[2]), igual: true }, { et: 'H', izq: String(AT_G.H), der: `${CS_G[3]} × 2`, igual: true },
@@ -921,7 +924,7 @@
       ],
       porque: `Ningún átomo se pierde: los ${AT_E.C} carbonos salen en ${nCO2} CO₂, uno en cada molécula, y los ${AT_E.H} hidrógenos salen de dos en dos, en ${nH2O} H₂O. El oxígeno que falta lo pone el aire que se respira.`,
     },
-    fuente: 'Meerman y Brown, «When somebody loses weight, where does the fat go?», BMJ, 2014.',
+    fuente: 'Meerman y Brown, «When somebody loses weight, where does the fat go?», BMJ 2014;349:g7257.',
   };
 
   const tanteo = {
@@ -1179,11 +1182,14 @@
   const MUNDO_RED = {
     hecho: 'El papel aluminio le devuelve el brillo a la plata',
     parrafos: [
-      'Los cubiertos y las joyas de plata se ponen negros con el tiempo, porque el azufre del aire y de algunos alimentos, como el huevo, forma con la plata una capa de sulfuro de plata. Para limpiarlos sin frotar, se ponen sobre papel aluminio en agua caliente con bicarbonato, y en pocos minutos vuelven a brillar.',
-      ['En el agua, los dos metales cambian de EO sin que participe el oxígeno:',
+      'Los cubiertos de plata se ponen negros con el tiempo, porque el azufre del aire y de algunos alimentos forma con la plata una capa de sulfuro de plata. Esa capa se quita sin frotar con aluminio en agua caliente con bicarbonato, aunque el agua huele a azufre y el método no sirve para piezas con piedras o pegamento.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el balance es un esquema del cambio de
+      // EO, no lo que queda en el baño: el sulfuro de aluminio reacciona con el agua y puede soltar algo de H₂S (UC Davis;
+      // Queensland Museum). Sin la receta suelta: se advierte el olor y que no sirve para piezas con otros materiales.
+      ['En el agua, los dos metales cambian de EO sin que participe el oxígeno; el esquema muestra solo ese cambio:',
         { linea: ecCoefs(PLATA, CS_P) },
         { linea: ['Al: ', EOc('0'), ' → ', EOc(sg(eoAl)), SEP, 'Ag: ', EOc(sg(eoAg)), ' → ', EOc('0')] },
-        'Cada aluminio sube de EO y se oxida, y cada ion plata baja y vuelve a ser metal. Así la mancha negra se convierte otra vez en plata, y la pieza no pierde la plata que quitaría un frotado: lo que se gasta es el aluminio.'],
+        'Cada aluminio sube de EO y se oxida, y cada ion plata baja y vuelve a ser metal. Así la mancha vuelve a ser plata, en vez de perderse como al frotar, y lo que se gasta es el aluminio.'],
     ],
     figura: rectaEO([saltoEO('Al', 0, eoAl, 1), saltoEO('Ag', eoAg, 0, 2)], { alt: `Recta del EO: el aluminio sube de 0 a ${sg(eoAl)} y se oxida; la plata baja de ${sg(eoAg)} a 0 y se reduce.` }),
     pregunta: {
@@ -1199,7 +1205,7 @@
       ],
       porque: `El zinc sube de 0 a +2: se oxida y, al darle electrones a la plata, la reduce, así que es el reductor. El ${bonita(RX_P.agenteOxidante[0])} trae la plata que baja de ${sg(eoAg)} a 0, así que es el oxidante.`,
     },
-    fuente: 'Limpieza de la plata con aluminio: LibreTexts (UC Davis, «Cleaning Silverware») y Compound Interest.',
+    fuente: 'Limpieza de la plata con aluminio: UC Davis, «Cleaning Silverware» (LibreTexts); Queensland Museum (2023).',
   };
 
   const redox = {
@@ -1441,9 +1447,12 @@
   const eAu = 1 * (1 - 0), eO2 = 2 * (0 - (-2)), nAu = eO2 / eAu;
   const eoO_p = MB.oxidacion('H2O2').porElemento.O, eH2O2 = 2 * (eoO_p - (-2)), nAuP = eH2O2 / eAu;
   const MUNDO_EO = {
-    hecho: 'Sin oxígeno, el cianuro no disuelve el oro',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): Yanacocha tiene pilas de
+    // lixiviación y, aparte, una planta con molienda y tanques; lo que hace falta es un oxidante, que en el proceso común
+    // es el O₂ disuelto (International Cyanide Management Institute, 2021).
+    hecho: 'El oxígeno permite disolver el oro con cianuro',
     parrafos: [
-      'En minas de oro como Yanacocha, en Cajamarca, el mineral molido se apila en grandes pilas y se riega con una solución de cianuro, que va disolviendo el oro durante semanas. Esa disolución solo avanza si el agua lleva oxígeno disuelto, porque el oro no puede soltar sus electrones si nadie los recibe.',
+      'En minas de oro como Yanacocha, en Cajamarca, el mineral triturado se apila en grandes pilas y se riega con una solución de cianuro, que va disolviendo el oro durante semanas. Esa disolución solo avanza con un oxidante, que suele ser el oxígeno disuelto en el agua, porque el oro no puede soltar sus electrones si nadie los recibe.',
       ['En la solución, cada átomo de oro pasa de EO 0 a +1, y cada molécula de O₂ trae dos oxígenos que bajan de 0 a −2. Así se cuentan los electrones que pierde el oro y los que gana el O₂:',
         { linea: ['Au: 1 × 1 = ', ELc(eAu), SEP, 'O₂: 2 × 2 = ', ELc(eO2)] }],
       [`Para que no quede ningún electrón suelto, cada O₂ recibe los electrones de ${nAu} átomos de oro, y por eso la ecuación de la mina lleva un O₂ por cada ${nAu} Au:`,
@@ -1462,7 +1471,7 @@
       porque: `Cada oxígeno del H₂O₂ baja de −1 a −2 y gana un electrón, así que la molécula gana ${eH2O2}. Como cada átomo de oro pierde 1, los electrones se igualan con ${nAuP} átomos de oro por cada H₂O₂.`,
       orden: 'fijo',
     },
-    fuente: 'Ecuación de Elsner: Silverstein y Zhang (2025) y Wikipedia, «Gold cyanidation»; cianuro en Yanacocha: ProActivo y Energiminas.',
+    fuente: 'Ecuación de Elsner: Silverstein y Zhang (2025); pilas de Yanacocha: International Cyanide Management Institute (2021).',
   };
 
   const cambioEO = {
@@ -1728,13 +1737,15 @@
   const MUNDO_IE = {
     hecho: 'La lejía con un limpiador ácido suelta cloro',
     parrafos: [
-      'La etiqueta de la lejía advierte que no se mezcle con otros limpiadores, y el peligro mayor está en los ácidos, como el ácido muriático o algunos limpiadores de inodoro. Con ellos, la lejía suelta cloro, un gas amarillo verdoso que irrita los ojos y la garganta y que, en un baño cerrado, puede dañar los pulmones.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): sin la jerarquía «el peligro mayor»
+      // ni el cierre que dejaba creer que sin ácido no hay peligro: con amoniaco se forman cloraminas (CANUTEC).
+      'La etiqueta de la lejía advierte que no se mezcle con otros limpiadores. Con los ácidos, como el ácido muriático o algunos limpiadores de inodoro, la lejía suelta cloro, un gas amarillo verdoso que irrita los ojos y la garganta y que, en un baño cerrado, puede dañar los pulmones.',
       ['En medio ácido, el hipoclorito de la lejía se reduce a cloro, y el cloruro, que trae la misma lejía o el ácido muriático, se oxida a cloro:',
         { linea: semiF(S_RED) },
         { linea: semiF(S_OX) },
         'Con los electrones ya iguales, las dos mitades se suman, y lo que se repite a los dos lados se cancela:',
         { linea: ecCoefs(GLOB, CS_L) }],
-      ['Los H⁺ del ácido quedan como reactivos, así que sin ellos esta reacción no avanza. Por eso la lejía se fabrica con un poco de soda, que la deja básica y con muy pocos H⁺, y el peligro empieza cuando le echas un ácido.'],
+      ['Los H⁺ del ácido quedan como reactivos, así que sin ellos esta reacción no avanza. Por eso la lejía se fabrica con un poco de soda, que la deja básica y con muy pocos H⁺; con otros limpiadores, como los que llevan amoniaco, se forman otros gases peligrosos.'],
     ],
     pregunta: {
       texto: 'Para fabricar la lejía se hace lo contrario: el cloro se burbujea en soda, que es un medio básico. ¿Cómo queda la semirreacción en que el Cl₂ pasa a ClO⁻?',
@@ -1749,7 +1760,7 @@
       ],
       porque: `El Cl₂ pasa de 0 a +1 en el ClO⁻: se oxida, y sus ${S_FAB.electrones} electrones van a la derecha. En medio básico, los OH⁻ de la soda ponen el oxígeno que falta, y del otro lado queda agua.`,
     },
-    fuente: 'Lejía con ácidos: Departamento de Salud de Washington y CDC (MMWR); lejía y soda: Universidad de Bristol y Wikipedia.',
+    fuente: 'Lejía con ácidos y con amoniaco: Transport Canada, CANUTEC (2026), y CDC (MMWR); lejía y soda: Universidad de Bristol.',
   };
 
   const ionE = {
