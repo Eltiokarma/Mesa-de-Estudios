@@ -695,7 +695,7 @@
         porque: 'Los registros juntos suman todos los viajes, 4000, y otra vez los 3000 nacionales, porque cada uno sale de un aeropuerto del país y llega a otro: 4000 + 3000 = 7000.',
         orden: 'fijo',
       },
-      fuente: 'ACI, pasajeros totales de un aeropuerto (embarcados y desembarcados); OACI, instrucciones de los formularios de estadística.',
+      fuente: 'OACI, ICAO Data+, preguntas frecuentes: los aeropuertos cuentan a los pasajeros que embarcan y a los que desembarcan.', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): fuente primaria.
     },
     ejemplos: null,
     // Así se resuelve: los mismos tres tipos con otras listas (impares o desde más arriba). «Ahora tú» usa otras.
@@ -1047,11 +1047,15 @@
     // En el mundo: en el Scrabble, la ficha del cruce cuenta en las dos palabras, con su premio (reglas de Hasbro), así
     // que la más cara va en el cruce, como los números grandes en las esquinas. Sin marco cuadrado ni 15 (Predice).
     // Figura: LUZ y ZONA cruzadas en la Z, sobre una casilla que dobla la letra; la Z en turquesa (lo compartido).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): la pregunta
+    // no decía que las dos jugadas usan las mismas fichas y solo cambian de lugar la J y la E (sin eso, 2 × 8 − 2 × 1 = 14);
+    // ahora lo dice, y la respuesta 8 − 1 = 7 vale. El párrafo aclara que LU y ONA ya estaban (una ficha por turno en el
+    // cruce). Fuente: reglamento de la FISE, arts. 17 y 18.
     mundo: {
       hecho: 'En el Scrabble, la ficha del cruce cuenta dos veces',
       parrafos: [
         'En el Scrabble, cada ficha vale según lo rara que es su letra: en el juego en español, la A vale 1 punto, la J vale 8 y la Z vale 10. Cuando una jugada forma dos palabras a la vez, una horizontal y otra vertical, el reglamento cuenta la ficha del cruce en las dos palabras.',
-        ['El cruce hace de esquina del marco, así que conviene dejar ahí la ficha más cara. Si el cruce cae en una casilla que dobla la letra, la Z se dobla en cada palabra:',
+        ['El cruce hace de esquina del marco, así que conviene dejar ahí la ficha más cara. Si LU y ONA ya estaban y pones la Z en el cruce, sobre una casilla que dobla la letra, se dobla en cada palabra:',
           { linea: [I('10 × 2'), ' + ', I('10 × 2'), ' = 40 puntos'] },
           'Fuera del cruce daría la mitad, siempre que las dos palabras se puedan armar con tus fichas.'],
       ],
@@ -1070,7 +1074,7 @@
         alt: 'Las palabras LUZ, en horizontal, y ZONA, en vertical, se cruzan en la Z, que está sobre una casilla que dobla la letra y cuenta en las dos palabras.',
       },
       pregunta: {
-        texto: 'Vas a formar dos palabras que se cruzan en una casilla común, y en el cruce puede ir la J (8 puntos) o la E (1 punto). ¿Cuántos puntos más da la jugada con la J en el cruce?',
+        texto: 'Formas dos palabras que se cruzan, sin casillas de premio. Puedes poner la J (8 puntos) en el cruce y la E (1 punto) fuera, o al revés. ¿Cuántos puntos más da la jugada con la J en el cruce?',
         opciones: [
           { id: 'cero', texto: '0 puntos: cada ficha se cuenta una sola vez', error: 'RMP1',
             siFuera: 'Así sería si cada ficha entrara una sola vez, pero la del cruce está en las dos palabras y el reglamento la cuenta en cada una.' },
@@ -1083,7 +1087,7 @@
         porque: 'La ficha del cruce entra en las dos palabras. Con la J ahí, la jugada suma 8 una vez más; con la E, suma 1 una vez más, así que la diferencia es 8 − 1 = 7 puntos.',
         orden: 'fijo',
       },
-      fuente: 'Hasbro, reglas del Scrabble: cada letra y su premio cuentan en cada palabra que forman; valores en español de la FISE, en dCode.',
+      fuente: 'FISE, Reglamento de juego (2009), arts. 17 y 18: la ficha común cuenta en cada palabra, con su premio.',
     },
     ejemplos: null,
     // Así se resuelve: impares o pares, con la cuenta que no basta. «Ahora tú» usa números seguidos desde otro valor.
@@ -2034,16 +2038,19 @@
     },
     // En el mundo: pyrDown de OpenCV achica una foto juntando cinco píxeles por dirección con los pesos 1, 4, 6, 4 y 1
     // (la fila de cinco del muro) y divide entre su suma. Sin el muro 2, 5, 1, 3 ni su cima 23 (Predice).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): no todo
+    // programa usa cinco vecinos, así que se nombra pyrDown. Un píxel suelto de 160 daría 160 × 36 / 256 = 22,5 con el
+    // filtro completo; la pregunta pasa a una raya vertical que cruza la foto, que en vertical no cambia, y 60 vale.
     mundo: {
       hecho: 'Al achicar una foto, el píxel del centro pesa más',
       parrafos: [
-        'Cuando un programa achica una foto a la mitad, cada píxel nuevo no copia uno solo de los viejos, sino que junta a varios vecinos para que la imagen salga suave. La biblioteca libre OpenCV, que se usa para procesar imágenes, junta cinco píxeles seguidos en cada dirección.',
+        'Cuando un programa achica una foto a la mitad, cada píxel nuevo suele juntar a varios vecinos en vez de copiar uno solo, para que la imagen salga suave. La función pyrDown de OpenCV, una biblioteca libre para procesar imágenes, junta cinco píxeles seguidos en cada dirección.',
         ['Sus pesos son los de un muro con cinco adobes abajo, porque cada píxel cuenta tantas veces como caminos suben de él hasta la cima:',
           { linea: [I('1, 4, 6, 4, 1')] },
           'Al final divide entre 16, lo que suman los pesos, para que la foto no se aclare, y el píxel nuevo se parece sobre todo al del centro.'],
       ],
       pregunta: {
-        texto: 'En una fila, una raya brillante de un píxel, de valor 160, está entre píxeles negros, de valor 0. Si queda en el centro de los cinco, ¿cuánto vale el píxel nuevo?',
+        texto: 'Una raya vertical brillante, de un píxel de ancho y valor 160, cruza una foto negra, de valor 0. Si en cada fila queda en el centro de los cinco, ¿cuánto vale el píxel nuevo?',
         opciones: [
           { id: 'copia', texto: '160', error: 'RMP186',
             siFuera: 'Es cierto que el centro es el que más pesa, pero el píxel nuevo junta a los cinco, y los otros cuatro son negros.' },
@@ -2053,10 +2060,10 @@
           { id: 'orilla', texto: '10', error: 'RMP189',
             siFuera: 'Dividir entre 16 va bien, pero el peso 1 es el de las orillas; el centro sube por seis caminos.' },
         ],
-        porque: 'La raya está en el centro, que sube por 6 de los 16 caminos, y los píxeles negros no suman nada: 6 × 160 = 960, y 960 ÷ 16 = 60.',
+        porque: 'En vertical la raya es pareja y no cambia. En la fila está en el centro, que sube por 6 de los 16 caminos, y los negros no suman: 6 × 160 = 960, y 960 ÷ 16 = 60.',
         orden: 'fijo',
       },
-      fuente: 'OpenCV, tutorial «Image Pyramids»: pyrDown suaviza con el núcleo 1/256 hecho con 1, 4, 6, 4 y 1 en cada dirección.',
+      fuente: 'OpenCV 4.x, tutorial «Image Pyramids»: pyrDown suaviza con el núcleo 1/256 hecho con 1, 4, 6, 4 y 1 en cada dirección.',
     },
     ejemplos: null,
     resuelve: {
