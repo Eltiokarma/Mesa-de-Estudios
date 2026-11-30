@@ -1135,6 +1135,11 @@
   // Mesa de Gerson (29 nov): se quitaron las constantes de la pregunta anterior (12 km, 6 km a 120 km/h y 6 km a 60 km/h).
   // Revisión del Escribidor Escribano (28 nov): «los minutos que el auto se ahorró yendo rápido ya quedaron fuera del
   // tiempo total» se leía al revés (como si ese tiempo no contara); ahora dice que el tiempo total ya salió corto.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/03-fuentes-y-reemplazos.md, ficha del radar
+  // de tramo): la guía del MTC (sept. 2022, § 6.2.1, p. 71) describe el sistema en el Perú: los radares de tramo
+  // «sirven para determinar la velocidad media de un vehículo desde un punto A hasta un punto B». Se suma a la fuente;
+  // el caso sigue siendo de España, porque la guía no prueba que haya uno instalado en una carretera peruana. Sale
+  // Diario Motor para que quepa: lo de parar dentro del tramo es la cuenta de la regla.
   const MUNDO_A3 = {
     hecho: 'El radar de tramo no se engaña con un frenazo',
     parrafos: [
@@ -1164,7 +1169,7 @@
       ],
       porque: 'La rapidez media es la distancia entre todo el tiempo, con las paradas: los minutos en el grifo alargan el tiempo sin sumar kilómetros. Por eso el radar de tramo puede no ver que corrió a 150\u00a0km/h.',
     },
-    fuente: 'Radar de tramo: Dirección General de Tráfico de España (dgt.es), «Qué es un radar de tramo»; parar dentro del tramo: Diario Motor.',
+    fuente: 'Radar de tramo: DGT de España, «Qué es un radar de tramo»; en el Perú, MTC, Guía para la gestión integral de velocidades (2022), § 6.2.1.',
   };
 
   const medias = {
