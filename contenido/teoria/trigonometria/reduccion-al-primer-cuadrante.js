@@ -211,13 +211,16 @@
     // fuente: Landsea (NOAA HRD, FAQ A15) pide al menos unos 500 km del ecuador, unos 4,5°, y el Observatorio de Hong
     // Kong habla de más de 5°; el «7°» que se citó en el piloto no apareció en esas fuentes. Coriolis no está en ninguna
     // unidad de física (grep en contenido/): el hecho se queda en la paridad del seno, sin explicar la fuerza.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 26): el «casi»
+    // se queda (NOAA, JetStream: «with only the rarest exceptions, these storms do not form within 5° latitude of the
+    // equator»), y la formación no se le atribuye solo a Coriolis: el texto dice que ni con mar cálido se forman ahí. La fuente pasa a JetStream.
     const ciclones = {
       hecho: 'Los ciclones giran al revés en cada hemisferio',
       parrafos: [
         ['Mientras la Tierra gira, el viento que corre sobre ella se desvía, y por eso el aire que entra a una tormenta grande termina girando a su alrededor. Ese desvío, llamado efecto de Coriolis, es proporcional al seno de la latitud ', th, ', que se cuenta positiva al norte del ecuador y negativa al sur.'],
         [`Una ciudad a ${LAT}° sur y otra a ${LAT}° norte son reflejos en el ecuador, que hace de eje x:`,
           { linea: [`sen(−${LAT}°) = −sen ${LAT}° ≈ ${f(-SL)}`] },
-          'Por eso los huracanes del norte giran en sentido antihorario, vistos desde arriba, y los del sur, en sentido horario; y como en el ecuador el seno vale cero, a menos de unos 5° de él casi no se forman.'],
+          'Por eso los huracanes del norte giran en sentido antihorario, vistos desde arriba, y los del sur, en sentido horario; en el ecuador el seno vale cero, y a menos de 5° casi no se forman, aunque haya mar cálido.'],
       ],
       figura: { svg: figTierra, alt: 'La Tierra vista de lado, con el ecuador punteado como eje x. Un punto a la latitud θ, al norte, y su reflejo a −θ, al sur, quedan igual de lejos del ecuador; la tormenta del norte gira en sentido antihorario y la del sur, en sentido horario.' },
       pregunta: {
@@ -233,7 +236,7 @@
         ],
         porque: `La latitud de Lima es −${LIMA}°, y como sen(−θ) = −sen θ, su seno vale ≈ ${f(-SLIMA)}: el mismo tamaño que a ${LIMA}° norte, con el signo del sur, que hace girar los ciclones en sentido horario.`,
       },
-      fuente: 'Giro de los ciclones y Coriolis nulo en el ecuador (NOAA); casi ninguno se forma a menos de 5° (Observatorio de Hong Kong; Landsea, NOAA).',
+      fuente: 'Giro de los ciclones y Coriolis nulo en el ecuador; casi ninguno se forma a menos de 5° (NOAA, JetStream, «Tropical Cyclone Introduction»).',
     };
 
     // 4. El sensor del volante: 420° y 60° dejan el eje igual (sus razones son las mismas).
