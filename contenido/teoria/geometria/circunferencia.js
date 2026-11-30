@@ -760,6 +760,10 @@
 
   // Idea 5: la faja de dos poleas. Desde P, el ángulo entre los tramos es exterior a la polea chica: la faja toca el arco
   // cercano, que mide menos de media vuelta. Factores de corrección de Machinery's Handbook (31.ª ed.): 1,00 a 180° y 0,82 a 120°.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 22): el 0,82 a
+  // 120° es el factor de una tabla de diseño (G&G Manufacturing, «V-Belt Drive Factors»), no una constante física, y no
+  // se puede garantizar qué polea resbala primero en cualquier montaje. El hecho y el párrafo dicen «suele», en una
+  // transmisión abierta, y la fuente pasa de Machinery's Handbook (edición y página sin abrir) a esa tabla.
   const FAJA = { p: 34 }, FAJA2 = { p: 28 };
   for (const F of [FAJA, FAJA2]) { F.cerca = 180 - F.p; F.lejos = 180 + F.p; }
   const svgFaja = (() => {
@@ -784,7 +788,7 @@
     </svg>`;
   })();
   const MUNDO5 = {
-    hecho: 'La faja resbala primero en la polea chica',
+    hecho: 'La faja suele resbalar primero en la polea chica',
     parrafos: [
       'Un motor puede mover un molino de granos o una bomba de agua con una faja que abraza dos poleas de distinto tamaño. Los dos tramos rectos de la faja son tangentes a las poleas y, si los prolongas, se juntan en un punto P que queda fuera de ellas, del lado de la polea chica.',
       [`Desde P, el ángulo entre los dos tramos es exterior a la polea chica: mide la mitad de la diferencia entre el arco lejano y el cercano, que juntos dan la vuelta entera. Si los tramos forman ${FAJA.p}°, salen estas dos cuentas:`,
@@ -792,7 +796,7 @@
         { linea: [dO('lejano'), ' + ', dI('cercano'), ' = 360°'] },
         { linea: [dO(`lejano = ${FAJA.lejos}°`), '   y   ', dI(`cercano = ${FAJA.cerca}°`)] },
         'La faja abraza la polea chica solo por el arco cercano, que da hacia P.'],
-      'Con menos de media vuelta de contacto, la faja agarra menos y resbala primero en la polea chica. Por eso las tablas de diseño rebajan lo que una faja puede transmitir cuando abraza poco: con un arco de 120°, solo 0,82 veces lo que transmite con media vuelta.',
+      'Con menos de media vuelta de contacto, la faja agarra menos, así que en una transmisión abierta suele resbalar primero en la polea chica. Por eso las tablas de diseño rebajan lo que transmite una faja que abraza poco: una de ellas aplica un factor de 0,82 a un arco de 120°, frente a 1 en media vuelta.',
     ],
     figura: { svg: svgFaja,
       alt: `Una faja que une una polea chica y una grande. Sus dos tramos rectos, prolongados, se juntan en P formando ${FAJA.p}°. La faja toca el arco de la polea chica que da hacia P y no toca el arco del otro lado.` },
@@ -809,7 +813,7 @@
       ],
       porque: `Los arcos cumplen (lejano − cercano) ÷ 2 = ${FAJA2.p}° y suman 360°, así que el lejano mide ${FAJA2.lejos}° y el cercano, el que abraza la faja, ${FAJA2.cerca}°.`,
     },
-    fuente: 'Arco de contacto en la polea chica y su factor de corrección (1,00 a 180° y 0,82 a 120°): Machinery\'s Handbook, 31.ª ed., correas en V.',
+    fuente: 'Factor de arco de contacto de correas en V (1,00 a 180° y 0,82 a 120°): G&G Manufacturing, «V-Belt Drive Factors», tabla.',
   };
 
   // Idea 6: la resección. Si el topógrafo P y los hitos A, B y C están en una circunferencia, ABCP es inscrito y el cálculo
