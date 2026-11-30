@@ -105,8 +105,9 @@
     },
     regla: {
       texto: 'Las escalas termométricas son reglas con distinto cero y distinto tamaño de grado. Para lecturas se usa la fórmula completa; para cambios, solo el tamaño del grado.',
-      ecuacion: [{ sub: [T, 'F'] }, ' = 1,8 ', { sub: [T, 'C'] }, ' + ', { llave: ['32'], nota: 'corre el cero' }, '   ·   ', { sub: [T, 'K'] }, ' = ', { sub: [T, 'C'] }, ' + 273', '   ·   ', 'Δ', { sub: [T, 'F'] }, ' = 1,8 Δ', { sub: [T, 'C'] }],
-      condicion: 'Kelvin empieza en el cero absoluto y su grado es igual al Celsius: un cambio en K es igual que en °C.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F36): la conversión exacta suma 273,15; con 273 se marca ≈. La unidad es el kelvin, sin «grado».
+      ecuacion: [{ sub: [T, 'F'] }, ' = 1,8 ', { sub: [T, 'C'] }, ' + ', { llave: ['32'], nota: 'corre el cero' }, '   ·   ', { sub: [T, 'K'] }, ' ≈ ', { sub: [T, 'C'] }, ' + 273', '   ·   ', 'Δ', { sub: [T, 'F'] }, ' = 1,8 Δ', { sub: [T, 'C'] }],
+      condicion: 'la escala Kelvin empieza en el cero absoluto y un kelvin mide lo mismo que un grado Celsius: un cambio en K es igual que en °C. La suma exacta es 273,15; en los problemas se usa 273.',
     },
     ahoraTu: {
       generar(s) {
@@ -140,7 +141,7 @@
           pregunta: `Un gas está a ${f(k)} K. ¿Cuál es su temperatura en grados Celsius?`,
           opciones: opciones(k - 273, [
             { id: 'suma', valor: k + 273, error: 'ES-273', siFuera: 'Eso suma 273; para pasar de K a °C se resta.' },
-            { id: 'igual', valor: k, error: 'ES-INV', siFuera: 'Los grados son del mismo tamaño, pero los ceros están 273 grados aparte.' },
+            { id: 'igual', valor: k, error: 'ES-INV', siFuera: 'El kelvin y el grado Celsius miden lo mismo, pero los ceros están 273 unidades aparte.' },
             { id: 'f', valor: (k - 273) * 1.8 + 32, error: 'ES-32', siFuera: 'Eso lo lleva a Fahrenheit.' },
           ], n => `${f(n)} °C`),
           solucion: { texto: 'El cero Celsius está 273 grados por encima del cero absoluto.', ecuacion: [{ sub: [T, 'C'] }, ` = ${f(k)} − 273 = ${f(k - 273)} °C`] },
@@ -378,9 +379,10 @@
       ],
     },
     regla: {
-      texto: 'Durante un cambio de fase, el calor que entra cambia el estado y no la temperatura. Cada gramo pide un calor latente L.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F11): la temperatura fija vale para una sustancia pura, a presión fija y con las dos fases juntas; una mezcla cambia de fase en un rango.
+      texto: 'Mientras una sustancia pura cambia de fase a presión fija, el calor que entra cambia el estado y no la temperatura. Cada gramo pide un calor latente L.',
       ecuacion: [Q, ' = m ', { llave: ['L'], nota: 'por gramo' }, '   ·   ', 'agua: ', { sub: ['L', 'f'] }, ' = 80 cal/g, ', { sub: ['L', 'v'] }, ' = 540 cal/g'],
-      condicion: 'la presión no cambia. A nivel del mar el agua hierve a 100 °C; en Juliaca, cerca de 87 °C.',
+      condicion: 'la sustancia es pura, la presión no cambia y las dos fases conviven. A nivel del mar el agua hierve a 100 °C; en Juliaca, cerca de 87 °C. Una mezcla, como el agua salada, cambia de fase en un rango de temperaturas.',
     },
     ahoraTu: {
       generar(s) {
@@ -449,9 +451,10 @@
       ],
     },
     regla: {
-      texto: 'Dilatación: al calentarse, cada largo de un sólido crece en proporción a sí mismo y al cambio de temperatura: también los huecos y los bordes.',
-      ecuacion: [dL, ' = α ', { llave: [{ sub: [L, '0'] }], nota: 'largo inicial', color: 'c-i' }, ' ', dT, '   ·   ', 'área: β = 2α', '   ·   ', 'volumen: γ = 3α'],
-      condicion: 'cambios de temperatura moderados, sin cambio de fase; el coeficiente de dilatación α depende del material.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F12): se acota al sólido que se dilata igual en todas direcciones, libre y con α positivo; β = 2α y γ = 3α son aproximaciones.
+      texto: 'Dilatación: al calentarse, cada largo de un sólido que se dilata igual en todas direcciones crece en proporción a sí mismo y al cambio de temperatura: también los huecos y los bordes.',
+      ecuacion: [dL, ' = α ', { llave: [{ sub: [L, '0'] }], nota: 'largo inicial', color: 'c-i' }, ' ', dT, '   ·   ', 'área: β ≈ 2α', '   ·   ', 'volumen: γ ≈ 3α'],
+      condicion: 'el sólido se dilata igual en todas direcciones, nada lo sujeta, el cambio de temperatura es moderado y no hay cambio de fase. El coeficiente de dilatación α depende del material y casi siempre es positivo; β = 2α y γ = 3α son aproximaciones.',
     },
     ahoraTu: {
       generar(s) {
