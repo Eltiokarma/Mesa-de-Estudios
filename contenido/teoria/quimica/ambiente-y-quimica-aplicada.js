@@ -257,20 +257,23 @@
     mira: {
       datos: { columnas: [
         { titulo: 'Filtrar', color: 'i', nodos: [{ texto: 'arena y flóculos', desde: 1 }, { texto: 'quedan atrapados', desde: 1 }, { texto: 'agua clara', desde: 2 }] },
-        { titulo: 'Desinfectar', color: 'o', nodos: [{ texto: 'bacterias y virus', desde: 3 }, { texto: 'el cloro los inactiva', desde: 3 }, { texto: 'agua segura', desde: 4 }] },
+        { titulo: 'Desinfectar', color: 'o', nodos: [{ texto: 'bacterias y virus', desde: 3 }, { texto: 'el cloro los inactiva', desde: 3 }, { texto: 'menos riesgo de microbios', desde: 4 }] },
       ] },
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q16): filtrar y desinfectar bajan el riesgo de
+      // microbios, pero no garantizan agua potable: falta controlar lo disuelto y comprobarlo con análisis.
       voz: 'Dos barreras, dos funciones.',
       pasos: [
         { estado: { corte: 1 }, texto: 'El filtro retiene partículas: arena, arcilla, flóculos.' },
         { estado: { corte: 2 }, texto: 'El agua sale clara, pero muchos microbios pasan.' },
         { estado: { corte: 3 }, texto: 'El cloro reacciona con los microbios y los inactiva.' },
-        { estado: { corte: 4 }, texto: 'Solo con las dos barreras el agua es segura para beber.' },
+        { estado: { corte: 4 }, texto: 'Las dos barreras bajan mucho el riesgo de microbios, pero el agua es potable solo si un análisis confirma que tampoco trae metales ni sales dañinas disueltas.' },
       ],
     },
     regla: {
       texto: 'Potabilizar combina barreras: coagular, sedimentar y filtrar quitan partículas; desinfectar inactiva microbios. Ninguna reemplaza a la otra.',
       ecuacion: [{ llave: ['filtrar'], nota: 'quita partículas' }, ' ≠ ', { llave: ['desinfectar'], nota: 'inactiva microbios' }],
-      condicion: 'agua clara no es agua segura; las sales o metales disueltos necesitan otros tratamientos.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q16): la condición ya no se lee como garantía.
+      condicion: 'el agua no trae metales ni sales dañinas disueltas, que necesitan otros tratamientos; solo un análisis del agua confirma que es potable.',
       voz: 'Pregunta qué quita cada etapa.',
     },
     // Así se resuelve (fase 2): el mismo tipo de «Ahora tú» (qué etapa quita qué), con CASOS_AGUA y ETAPA_AGUA.
@@ -348,10 +351,12 @@
       pregunta: 'Un lago se pone verde por el exceso de fosfatos de los detergentes. ¿Qué hace morir a sus peces?',
       voz: 'Ordena los eslabones antes de elegir.',
       opciones: [
-        { id: 'c', texto: 'Falta oxígeno: lo gastan bacterias que descomponen algas muertas', correcta: true },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q17): las algas también respiran, incluso de día;
+        // de día su fotosíntesis suele ganarle a ese gasto, y la caída viene de noche y con la descomposición.
+        { id: 'c', texto: 'Falta oxígeno: lo gastan sobre todo al descomponer las algas muertas', correcta: true },
         { id: 'color', texto: 'El color verde, que tapa la luz', error: 'QA15', siFuera: 'El verde es la señal visible. El daño a los peces viene del oxígeno que falta.' },
         { id: 'veneno', texto: 'Los fosfatos, que son venenosos para los peces', error: 'QM-FOSFATO-VENENO', siFuera: 'Los fosfatos alimentan a las algas. El problema llega después, con la falta de oxígeno.' },
-        { id: 'algas', texto: 'Las algas vivas, que respiran el oxígeno del día', error: 'QM-ALGAS-O2', siFuera: 'De día las algas producen oxígeno. Lo agotan las bacterias que descomponen las muertas.' },
+        { id: 'algas', texto: 'Las algas vivas, que respiran el oxígeno del día', error: 'QM-ALGAS-O2', siFuera: 'Las algas vivas también respiran, pero de día su fotosíntesis suele dar más oxígeno del que gastan. El oxígeno cae de noche y, sobre todo, al descomponerse las algas muertas.' },
       ],
       dibujo: cadena([{ titulo: 'Lago eutrofizado', color: 'h', nodos: EUTRO.slice(0, 2).map(t => ({ texto: t })) }]),
       revelar: cadena([{ titulo: 'Lago eutrofizado', color: 'h', nodos: EUTRO.map((t, i) => ({ texto: t, color: i >= 3 ? 'h' : undefined })) }]),
@@ -365,7 +370,7 @@
         { estado: { corte: 1 }, texto: 'Llegan nitratos y fosfatos: alimento para las algas.' },
         { estado: { corte: 2 }, texto: 'Las algas crecen mucho y el agua se pone verde.' },
         { estado: { corte: 3 }, texto: 'Al morir, las algas se hunden.' },
-        { estado: { corte: 4 }, texto: 'Las bacterias que las descomponen respiran y gastan oxígeno.' },
+        { estado: { corte: 4 }, texto: 'Las bacterias que las descomponen respiran y gastan oxígeno; de noche, sin luz, las algas vivas también lo gastan.' },
         { estado: { corte: 5 }, texto: 'Sin oxígeno disuelto, los peces no pueden respirar.' },
       ],
     },
@@ -608,7 +613,9 @@
         { estado: { corte: 2 }, texto: 'No sobra ningún átomo: la cadena pesa lo mismo que los monómeros.' },
         { estado: { corte: 3 }, texto: 'Condensación: un ácido y un alcohol se unen…' },
         { estado: { corte: 4 }, texto: '…y sueltan una molécula de agua por cada unión.', ecuacion: ['R–COOH + HO–R′ → R–COO–R′ + H₂O'] },
-        { estado: { corte: 5 }, texto: 'Así se forman el PET y el nailon; el polietileno, no.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q18): el nailon 6,6 no sale de ácido
+        // y alcohol, sino de un diácido y una diamina, con enlaces amida; el PET sí es un éster.
+        { estado: { corte: 5 }, texto: 'Así se forma el PET, con enlaces éster. El nailon 6,6 también suelta agua, pero une un diácido con una diamina. El polietileno no suelta nada.' },
       ],
     },
     regla: {
@@ -750,7 +757,9 @@
       ],
     },
     regla: {
-      texto: 'Al dividir un material su superficie crece con el mismo volumen: en la nanoescala eso cambia propiedades. La corrosión es una redox en la superficie que necesita agua y oxígeno.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q19): agua y oxígeno valen para la herrumbre del
+      // hierro en aire húmedo; en un ácido, un metal también se corroe y libera H₂.
+      texto: 'Al dividir un material su superficie crece con el mismo volumen: en la nanoescala eso cambia propiedades. La corrosión es una redox en la superficie: el hierro se herrumbra con agua y oxígeno, y en un ácido un metal se corroe liberando H₂.',
       ecuacion: [A, ' = 6', { llave: ['k'], nota: 'partes por arista' }, '\u00a0cm²', '   ·   ', 'V = 1\u00a0cm³'],
       condicion: 'la nanoescala no garantiza seguridad ni mejor rendimiento; la corrosión depende también del medio, como sal o ácido.',
       voz: 'Pregunta cuánta superficie queda expuesta.',
@@ -878,7 +887,8 @@
       { termino: 'polimerización por adición', def: 'Unión de muchos monómeros que abren su doble enlace y se enganchan sin soltar ninguna molécula.',
         ejemplo: 'n CH₂=CH₂ → (–CH₂–CH₂–)ₙ: el polietileno.', ver: ['monómero', 'adición'] },
       { termino: 'nanoescala', def: 'Tamaños de 1 a 100 nanómetros, donde muchos átomos quedan en la superficie y cambian las propiedades.' },
-      { termino: 'corrosión', def: 'Deterioro de un metal por una reacción redox en su superficie, con agua y oxígeno.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q19): la definición ya no limita la corrosión a agua y oxígeno.
+      { termino: 'corrosión', def: 'Deterioro de un metal por una redox en su superficie, con agua y oxígeno del aire o con un ácido.',
         ejemplo: 'El hierro de un clavo mojado forma herrumbre.', ver: ['oxidación'] },
     ],
     laboratorio: [
