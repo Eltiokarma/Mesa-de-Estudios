@@ -627,7 +627,9 @@
       ],
     },
     regla: {
-      texto: 'Amina: N unido a carbonos de cadena (o a H). Amida: N unido al carbono de un C=O. Nitrilo: N con triple enlace al carbono final.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q26): la amina también puede llevar
+      // un anillo aromático (anilina); es NH₃ con uno o más H cambiados por grupos de carbono, y el NH₃ solo no es amina.
+      texto: 'Amina: amoniaco con uno o más H cambiados por grupos de carbono, de cadena o de anillo, sin C=O junto al N. Amida: N unido al carbono de un C=O. Nitrilo: N con triple enlace al carbono final.',
       ecuacion: [{ llave: ['R–NH₂'], nota: 'amina' }, '   ·   ', { llave: ['R–CO–NH₂'], nota: 'amida' }, '   ·   ', { llave: ['R–C≡N'], nota: 'nitrilo' }],
       condicion: 'se mira el carbono vecino del N. Una amida y una amina con NH₂ no se comportan igual.',
       voz: 'NH₂ no basta: mira el carbono de al lado.',
@@ -636,7 +638,7 @@
     resuelve: {
       generar(s) {
         return resolverClase(s, LISTA_N, ['amina', 'amida', 'nitrilo'], mirarN, {
-          texto: 'Busco el N y miro su carbono. Triple enlace: nitrilo. Si ese carbono lleva un C=O: amida. Si solo hay carbonos de cadena: amina.',
+          texto: 'Busco el N y miro su carbono. Triple enlace: nitrilo. Si ese carbono lleva un C=O: amida. Si sus carbonos, de cadena o de anillo, no llevan C=O ni triple enlace: amina.',
           ecuacion: ['R–NH₂   ·   R–CO–NH₂   ·   R–C≡N'],
         });
       },
@@ -645,7 +647,7 @@
       voz: 'Encuentra el N y revisa su carbono vecino.',
       generar(s) {
         return clasificar(s, LISTA_N, ['amina', 'amida', 'nitrilo'], {
-          amina: 'Sería amina si el N estuviera unido solo a carbonos de cadena o a H.',
+          amina: 'Sería amina si el N estuviera unido solo a carbonos sin C=O, de cadena o de anillo, o a H.',
           amida: 'Sería amida si el carbono vecino del N tuviera un C=O.',
           nitrilo: 'Sería nitrilo si el N tuviera triple enlace con el carbono.',
         }, { amina: 'El N está unido a carbonos de cadena, sin C=O al lado.', amida: 'El N está unido al carbono de un C=O.', nitrilo: 'El N tiene triple enlace con el carbono: C≡N.' }, { amina: 'QM-N-AMINA', amida: 'QM-N-AMINA', nitrilo: 'QM-N-AMINA' });
