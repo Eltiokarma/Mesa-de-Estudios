@@ -205,7 +205,8 @@
       ],
     },
     predice: {
-      pregunta: 'Un gas recibe 200 J de calor y, al expandirse, hace 500 J de trabajo sobre el pistón. ¿Cuánto cambia su energía interna?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F13): «se enfría» sale de ΔU solo en un gas ideal con cantidad fija; la primera ley es general, la lectura de T no.
+      pregunta: 'Un gas ideal encerrado recibe 200 J de calor y, al expandirse, hace 500 J de trabajo sobre el pistón. ¿Cuánto cambia su energía interna?',
       opciones: [
         { id: 'c', texto: '−300 J: se enfría', correcta: true },
         { id: 'suma', texto: '+700 J', error: 'T9', siFuera: 'Sumar sería cierto si el pistón empujara al gas. Aquí el gas empuja y gasta energía.' },
@@ -222,13 +223,13 @@
         { estado: { corte: 0 }, texto: 'Entran 200 J como calor: suman.', ecuacion: ['Q = +200 J'] },
         { estado: { corte: 1 }, texto: 'El gas empuja el pistón: 500 J salen como trabajo.', ecuacion: ['W = +500 J  →  −W = −500 J'] },
         { estado: { corte: 2 }, texto: 'La energía interna cambia lo que entró menos lo que salió.', ecuacion: [dU, ' = 200 − 500 = −300 J'] },
-        { estado: { corte: 2 }, texto: 'ΔU negativo: la temperatura baja aunque recibió calor.', ecuacion: [dU, ' < 0  →  ', dT, ' < 0'] },
+        { estado: { corte: 2 }, texto: 'En un gas ideal, la energía interna sigue a la temperatura: si ΔU es negativo, la temperatura baja aunque el gas recibió calor.', ecuacion: [dU, ' < 0  →  ', dT, ' < 0'] },
       ],
     },
     regla: {
       texto: 'La energía interna cambia en el calor que recibe el gas menos el trabajo que el gas hace.',
       ecuacion: [dU, ' = ', { llave: ['Q'], nota: 'entra' }, ' − ', { llave: ['W'], nota: 'sale' }],
-      condicion: 'Q > 0 si el gas recibe calor; W > 0 si el gas se expande y empuja. Otra convención cambia los signos.',
+      condicion: 'Q > 0 si el gas recibe calor y W > 0 si el gas se expande y empuja; otra convención cambia los signos. Leer la temperatura en ΔU pide un gas ideal que no gana ni pierde gas.',
     },
     ahoraTu: {
       pieza: 'fis-cuentas',
@@ -541,9 +542,10 @@
     mira: {
       datos: barrasCal('P', 1, 20, true),
       pasos: [
-        { estado: { corte: 1 }, texto: 'U depende solo de T: sube lo mismo en los dos casos.', ecuacion: [dU, ` = ${f(1.5)} · 8,31 · 20 = ${f(calentar('P', 1, 20).du, 0)} J`] },
-        { estado: { corte: 2 }, texto: 'A presión fija el gas se expande y empuja.', ecuacion: ['W = ', P, dV, ` = nR`, dT, ` = ${f(calentar('P', 1, 20).w, 0)} J`] },
-        { estado: { corte: 3 }, texto: 'El calor cubre las dos cosas.', ecuacion: [`Q = ${f(calentar('P', 1, 20).du, 0)} + ${f(calentar('P', 1, 20).w, 0)} = ${f(calentar('P', 1, 20).q, 0)} J`] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F37): se guardan los decimales (249,3 + 166,2 = 415,5 J) y se redondea al final con ≈.
+        { estado: { corte: 1 }, texto: 'U depende solo de T: sube lo mismo en los dos casos.', ecuacion: [dU, ` = ${f(1.5)} · 8,31 · 20 = ${f(calentar('P', 1, 20).du, 1)} J`] },
+        { estado: { corte: 2 }, texto: 'A presión fija el gas se expande y empuja.', ecuacion: ['W = ', P, dV, ` = nR`, dT, ` = ${f(calentar('P', 1, 20).w, 1)} J`] },
+        { estado: { corte: 3 }, texto: 'El calor cubre las dos cosas.', ecuacion: [`Q = ${f(calentar('P', 1, 20).du, 1)} + ${f(calentar('P', 1, 20).w, 1)} = ${f(calentar('P', 1, 20).q, 1)} J ≈ ${f(calentar('P', 1, 20).q, 0)} J`] },
         { estado: { corte: 3, fantasma: { indice: 0, valor: calentar('V', 1, 20).q, rotulo: 'a volumen fijo' } }, texto: 'Calores molares, por mol y por kelvin: la diferencia es justo R.', ecuacion: [{ sub: ['c', 'p'] }, ' − ', { sub: ['c', 'v'] }, ' = R = 8,31 J/(mol·K)'] },
       ],
     },
@@ -646,7 +648,8 @@
             { id: 'cociente', valor: 100 * tf / tc, error: 'T-SUPERA', siFuera: 'Esa es la fracción que se echa al foco frío.' },
             { id: 'cien', valor: 100, error: 'T15', siFuera: 'Sería sin foco frío, y eso la segunda ley no lo permite.' },
           ], x => `${f(x, 1)} %`),
-          solucion: { texto: `En kelvin: ${f(tc)} K y ${f(tf)} K.`, ecuacion: [`η = 1 − ${f(tf)}/${f(tc)} = ${f(100 * eta, 1)} %`] },
+          // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F38): el recuadro de la regla ya decía η ≤ techo de Carnot; aquí se rotula η máx para que la igualdad sea solo la de Carnot.
+          solucion: { texto: `En kelvin: ${f(tc)} K y ${f(tf)} K.`, ecuacion: [{ sub: ['η', 'máx'] }, ` = 1 − ${f(tf)}/${f(tc)} = ${f(100 * eta, 1)} %`] },
         };
       },
     },
