@@ -27,7 +27,8 @@ const codigos = require('../../razonamiento-verbal/codigos.json');
 const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x == null ? '' : typeof x === 'object' ? plano(x.t !== undefined ? x.t : x.negrita !== undefined ? x.negrita : x.texto !== undefined ? x.texto : '') : String(x)).replace(/⁠/g, '');
 const norm = s => plano(s).toLowerCase().replace(/[.,;:¿?¡!«»"()]/g, ' ').replace(/\s+/g, ' ').trim();
 const SEMILLAS = 60;
-const svg = (pieza, d) => Kit.piezas[pieza].dibujar(d.datos, d.estado || {});
+// Una figura de «En el mundo» puede ser un SVG propio { svg, alt } (idea 1, Mesa de Gerson, 30 nov: el envase de ejemplo).
+const svg = (pieza, d) => (typeof d.svg === 'string' ? d.svg : Kit.piezas[pieza].dibujar(d.datos, d.estado || {}));
 const IDEAS = def.ideas;
 const porIdea = Glosario.porIdea(def);
 const IDS = ['acepcion', 'denota-connota', 'palabra-precisa', 'sentido-figurado', 'inferir-significado'];
@@ -220,7 +221,7 @@ test('las oraciones en trozos dicen lo mismo que su texto entero (el texto alter
 const TODO = () => JSON.stringify(IDEAS.map(i => [i.titulo, i.temas, i.pregunta, i.actividad, i.lee, i.mundo, i.juega.consigna, i.juega.mision.texto, i.juega.leyenda, i.juega.controles,
   i.predice, i.mira.pasos, i.regla, i.ejemplos.map(e => [e.enunciado, e.datos, e.figura.datos, e.solucion, e.respuesta]),
   [...Array(12).keys()].map(s => [i.resuelve.generar(s), i.ahoraTu.generar(s)])]).concat(def.glosario));
-const soportes = () => IDEAS.flatMap(i => figuras(i).map(f => f.d.datos));
+const soportes = () => IDEAS.flatMap(i => figuras(i).filter(f => f.d.datos).map(f => f.d.datos));
 const TRAMPA = /^(Otra acepción|Mismo campo|Parecido de forma|Otro rasgo|Sinónimo por antónimo|Otra valoración|Otro grado|Otra cosa|Choca|Otra acción|Lectura literal|Lectura figurada|Idea propia|Detalle cercano|Contraste al revés|Lo contrario):/;
 
 test('cierre · «inferencia» no sale en nada de lo que lee el alumno (es de la unidad Inferencias), tampoco en los temas', () => {

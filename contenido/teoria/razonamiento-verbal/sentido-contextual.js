@@ -353,35 +353,59 @@
     respuesta: [buena(R.buena), ': ', R.sop.alternativas.find(a => a.id === R.buena).t],
   }, extra);
 
-  // «En el mundo» de la idea 1 (docs/teoria.md, 4k; pase del 29 nov): la etiqueta de los libros de Biología de Cobb
-  // County (Georgia), que un juez mandó quitar en 2005. En el libro de ciencias, la pista (el tema) pide la acepción
-  // científica de «teoría»; la etiqueta usaba la de la calle. La pregunta, con otra teoría de un libro de Ciencias.
-  // La hoja del libro es propia (no copia la etiqueta). Fuentes: Education Week (enero de 2005) y la definición de
-  // teoría de la Academia Nacional de Ciencias de EE. UU. («explicación bien sustentada»).
-  // Revisión del Escribidor Escribano (29 nov): se queda. No nombra religión ni la polémica de fondo, y la confusión que
-  // muestra (teoría = suposición) es la misma que tiene un alumno de Juliaca; la pregunta la lleva a los sismos del Perú.
-  // El fallo se apoyó sobre todo en la separación entre Estado y religión; que la etiqueta engañaba sobre el valor de la
-  // evolución en la ciencia es una de sus razones, y por eso el texto dice ahora «entre otras razones».
-  const LIBRO_TEORIA = papel('cuaderno', 'Libro de ejemplo', 'La evolución', 'el libro de Biología', 'alumnos de secundaria',
-    [oracion('t1', 'La [w:teoría] de la evolución [p:explica cómo cambian los seres vivos y la sostienen los fósiles y el ADN].')]);
+  // «En el mundo» de la idea 1 (docs/teoria.md, 4k). Mesa de Gerson (30 nov): reemplaza a la etiqueta de los libros de
+  // Biología de Cobb County (Georgia) por un caso peruano (docs/investigacion/verificacion-mundo/03-fuentes-y-reemplazos.md,
+  // ficha de sentido contextual, idea 1). Una comisión de Indecopi (Fiscalización de la Competencia Desleal, Res.
+  // 006-2025/CCD-INDECOPI, 11 feb 2025) amonestó a Ajeper porque «bio», junto al fondo verde y las plantas dibujadas del
+  // envase de su bebida de aloe, comunicaba un producto orgánico que no estaba acreditado; el DS 002-2020-MINAGRI, art.
+  // 31, reserva «bio» para lo orgánico. Límites de la ficha: es una amonestación de esa comisión en esa fecha, no una
+  // sentencia firme; no se dice que se prohibió «bio» ni que se retiró la bebida. La pista aquí no es una frase sino lo
+  // que rodea a la palabra en el envase (el contexto de la tarjeta «La pista»). La figura es un envase de ejemplo propio,
+  // sin la marca real: la pista en turquesa y «bio» en negrita y en tinta, como en los soportes de la unidad.
+  // La pregunta, con un caso vecino: la misma palabra en «Editar bio» de una red social, donde la pista pide «biografía».
+  // Errores: RV18 (la acepción que acaba de ver, la del envase), RV20 (por la forma: bio de «biología») y RV19 (del mismo
+  // campo: otra parte del perfil).
+  const ENVASE_BIO = '<svg viewBox="0 0 320 300" width="320" height="300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<text x="170" y="20" text-anchor="middle" font-size="14" style="fill:var(--muted)">envase de ejemplo</text>'
+    + '<rect x="150" y="30" width="40" height="22" rx="4" fill="currentColor" fill-opacity=".55"/>'
+    + '<path d="M155 52 L155 66 Q118 82 118 118 L118 262 Q118 280 136 280 L204 280 Q222 280 222 262 L222 118 Q222 82 185 66 L185 52 Z" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'
+    + '<rect x="122" y="126" width="96" height="124" rx="4" style="fill:var(--c-i)" fill-opacity=".22"/>'
+    + '<rect x="122" y="126" width="96" height="124" rx="4" fill="none" style="stroke:var(--c-i)" stroke-width="2.5"/>'
+    + '<g style="stroke:var(--c-i);fill:var(--c-i)" fill-opacity=".5" stroke-width="1.6">'
+    + '<path d="M136 244 Q128 216 140 200 Q148 222 136 244 Z"/><path d="M138 244 Q150 226 160 226 Q154 240 138 244 Z"/>'
+    + '<path d="M204 244 Q212 216 200 200 Q192 222 204 244 Z"/><path d="M202 244 Q190 226 180 226 Q186 240 202 244 Z"/></g>'
+    + '<text x="170" y="170" text-anchor="middle" font-size="36" font-weight="800" fill="currentColor">bio</text>'
+    + '<text x="170" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">bebida</text>'
+    + '<text x="170" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">de aloe</text>'
+    + '<rect x="8" y="132" width="16" height="16" rx="3" style="fill:var(--c-i)" fill-opacity=".45"/>'
+    + '<text x="6" y="168" font-size="14" style="fill:var(--c-i)" font-weight="700">la pista:</text>'
+    + '<text x="6" y="186" font-size="14" fill="currentColor">el fondo</text>'
+    + '<text x="6" y="204" font-size="14" fill="currentColor">y las</text>'
+    + '<text x="6" y="222" font-size="14" fill="currentColor">plantas</text>'
+    + '<text x="234" y="168" font-size="14" style="fill:var(--c-f)" font-weight="700">se lee:</text>'
+    + '<text x="234" y="186" font-size="14" fill="currentColor">producto</text>'
+    + '<text x="234" y="204" font-size="14" fill="currentColor">orgánico</text>'
+    + '</svg>';
   const MUNDO_1 = {
-    hecho: 'Un juez mandó quitar una etiqueta sobre la palabra teoría',
+    hecho: 'Indecopi leyó «bio» junto al fondo verde de un envase',
     parrafos: [
-      'En 2002, un distrito escolar de Georgia, en Estados Unidos, pegó en sus libros de Biología una etiqueta que decía que la evolución es una teoría y no un hecho. En enero de 2005, un juez federal ordenó quitarla porque, entre otras razones, daba a los alumnos una idea equivocada del valor que la evolución tiene para la ciencia.',
-      ['La etiqueta usaba la acepción de la calle, en la que una teoría es una suposición. En un libro de ciencias la pista es el tema mismo, y en esa acepción una teoría es una explicación que muchas pruebas sostienen:',
-        { linea: [cubre('libro de ciencias'), ' → ', { negrita: 'teoría' }, ' = ', justo('explicación sostenida por pruebas')] },
-        'Por eso «suposición» no reemplaza a «teoría» en un libro de Biología: le cambia lo que dice la oración.'],
+      'En el Perú, un decreto de 2020 sobre la producción orgánica reserva la palabra «bio» para los productos orgánicos. ' +
+        'El 11 de febrero de 2025, una comisión de Indecopi amonestó a la empresa Ajeper por el envase de una bebida de aloe que decía «bio».',
+      ['Sola, «bio» se puede leer de varias maneras, como «vida» o como «natural». La comisión miró lo que la rodeaba en el envase, el fondo verde y las plantas dibujadas, y con esa pista la leyó así:',
+        { linea: [cubre('fondo verde y plantas'), ' → ', { negrita: 'bio' }, ' = ', justo('producto orgánico')] },
+        'Como la empresa no había acreditado que la bebida fuera orgánica, el envase daba a entender algo que no estaba probado.'],
     ],
-    figura: { pieza: 'rv-soporte', datos: LIBRO_TEORIA, estado: { marcas: { t1w: 'f', t1p: 'i' } } },
+    figura: { svg: ENVASE_BIO, alt: 'Un envase de ejemplo de bebida de aloe, sin marca, con la palabra «bio» en grande sobre un fondo verde y plantas dibujadas, marcados como la pista; al lado, lo que se lee: producto orgánico.' },
     pregunta: {
-      texto: 'Un libro de Ciencias dice: «La teoría de la tectónica de placas explica por qué tiembla tanto en el Perú». ¿Qué expresión reemplaza a «teoría» en esa oración?',
-      opciones: opciones('explicación que las pruebas respaldan', [
-        ['suposición que nadie comprobó', 'RV18', 'Es una acepción de «teoría», bien: la de la calle. Pero la oración está en un libro de Ciencias y explica los sismos, y en esa acepción la teoría está sostenida por pruebas.'],
-        ['opinión personal de quien escribió el libro', 'RV19', 'Una opinión también es algo que se piensa, bien. Pero no dice lo mismo: la tectónica de placas no es lo que piensa el autor, sino lo que muestran las mediciones de muchos científicos.'],
+      texto: 'En el perfil de una red social, debajo de tu foto, hay un botón que dice «Editar bio». ¿Qué quiere decir «bio» ahí?',
+      opciones: opciones('el texto corto que cuenta quién eres', [
+        ['algo natural, hecho sin químicos', 'RV18', 'Es lo que «bio» sugería en el envase de la bebida, bien. Pero aquí la pista es otra: está en tu perfil, debajo de tu foto, y ahí nadie habla de cómo se hizo un producto.'],
+        ['la vida, como en la palabra «biología»', 'RV20', '«Bio» sí viene de una palabra griega que significa vida, bien. Pero la pista, tu perfil en la red social, pide otra acepción: ahí «bio» es la forma corta de «biografía».'],
+        ['la foto con la que apareces en tu perfil', 'RV19', 'La foto también es parte de tu perfil, bien: es del mismo campo. Pero el botón está debajo de la foto, así que «bio» nombra otra parte, el texto que te describe.'],
       ]),
-      porque: 'La pista es el libro de Ciencias y lo que la teoría explica, los sismos. En esa acepción, una teoría es una explicación que muchas pruebas sostienen, y su reemplazo tiene que ser de esa acepción.',
+      porque: 'La pista es el lugar: tu perfil de una red social, debajo de tu foto. Ahí «bio» es la forma corta de «biografía», el texto que te presenta; en el envase, el fondo verde y las plantas pedían «orgánico».',
     },
-    fuente: 'Selman contra el distrito escolar de Cobb County, fallo de enero de 2005 (Education Week); Academia Nacional de Ciencias de EE. UU.',
+    fuente: 'Indecopi, Resolución 006-2025/CCD-INDECOPI, 11 de febrero de 2025; DS 002-2020-MINAGRI, art. 31.',
   };
 
   const acepcion = {
