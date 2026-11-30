@@ -364,13 +364,16 @@
   // Revisión del Escribidor Escribano (29 nov): la Ley 31988 dice «como mínimo» 60 senadores y 130 diputados; los números
   // de los afiches se verificaron con lo que pasó: en julio de 2026 juramentaron 60 senadores y 130 diputados para el
   // periodo 2026-2031 (El Peruano, 23 a 28 de julio de 2026). La fuente lo dice ahora.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): la Ley 31988 se publicó
+  // el 20 de marzo de 2024 y fija un mínimo de 60 senadores y 130 diputados. La juramentación de julio de 2026 sale de
+  // El Comercio (Erik Rivera, 25 jul 2026; ceremonia del 24): no se halló la nota de El Peruano, así que no se le atribuye.
   const APUNTES_CIVICA = papel('cuaderno', 'Apuntes de Cívica de ejemplo', 'El Congreso', 'una alumna', 'su repaso', [
     oracion('m1', 'Según [p:un libro de 2020], el Congreso tenía [x:una sola cámara].'),
     oracion('m2', 'Según [q:un libro de 2026], el Congreso tiene [y:dos cámaras].')]);
   const MUNDO_1 = {
     hecho: 'El Congreso del Perú volvió a tener dos cámaras',
     parrafos: [
-      'Durante más de treinta años, el artículo 90 de la Constitución de 1993 dijo que el Congreso «consta de cámara única». En marzo de 2024, la Ley 31988 cambió ese artículo, y el Congreso elegido en abril de 2026 ya tiene dos cámaras: la de Senadores y la de Diputados.',
+      'Durante más de treinta años, el artículo 90 de la Constitución de 1993 dijo que el Congreso «consta de cámara única». El 20 de marzo de 2024 se publicó la Ley 31988, que cambió ese artículo, y el Congreso elegido en abril de 2026 ya tiene dos cámaras: la de Senadores y la de Diputados.',
       ['Por eso, un libro de Cívica impreso en 2020 y otro impreso este año parecen chocar, aunque los dos dicen la verdad sobre el Congreso de su año:',
         { linea: [cubre('libro de 2020'), ': una cámara   ·   ', cubre('libro de 2026'), ': dos cámaras'] },
         'Chocarían si hablaran del mismo año, porque un Congreso no puede tener una cámara y dos cámaras a la vez.'],
@@ -385,7 +388,7 @@
       ]),
       porque: 'Los dos afiches hablan del Congreso y del mismo año, pero no de la misma parte: uno cuenta los diputados y el otro, los senadores. Para chocar, tendrían que dar dos números para la misma cámara.',
     },
-    fuente: 'Constitución, art. 90 (1993) y Ley 31988 (2024); El Peruano, julio de 2026: juraron 60 senadores y 130 diputados. Ejemplos propios.',
+    fuente: 'Constitución, art. 90; Ley 31988 (2024): 60 senadores y 130 diputados como mínimo; El Comercio (25 jul 2026): juraron 60 y 130.',
   };
 
   const noContradiccion = {
@@ -1093,9 +1096,12 @@
   // personas que pueden hacer la acción, sustituir o callar deja dos lecturas y toca repetir. El contrato es propio; la
   // pregunta, una receta de la posta (propia), con dos nombres masculinos que pueden caer pesado.
   // Revisión del Escribidor Escribano (29 nov): la cita se comprobó el 29 nov con un buscador, que la devuelve de la
-  // «Guía para la redacción de proposiciones legislativas» (diputados.congreso.gob.pe, subida en agosto de 2026, en su
+  // «Guía para la redacción de proposiciones legislativas» (diputados.congreso.gob.pe, en su
   // tabla sobre sinónimos); el PDF no se pudo abrir desde esta sesión, así que conviene que Gerson lo abra antes de
   // publicar. «Pide no usar sinónimos» pasó a «pide no cambiar un término por su sinónimo», que es lo que dice la cita.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): la cita está confirmada en
+  // el PDF; el título exacto es «Guía rápida para la redacción de proposiciones legislativas» (Área de Técnica
+  // Legislativa) y no tiene fecha editorial comprobada: se quitan «agosto» y el año.
   const CONTRATO = papel('folleto', 'Contrato de alquiler de ejemplo', 'Cláusula 5', 'el arrendador', 'el arrendatario', [
     oracion('c1', '[p:El arrendador] entrega la casa [q:al arrendatario] el 1 de marzo.'),
     oracion('c2', 'Si [w:no cumple] el contrato, pagará una multa de un mes de renta.')]);
@@ -1117,7 +1123,7 @@
       ]),
       porque: 'Antes hay dos nombres masculinos que pueden caer pesado, el jarabe y el almuerzo. «Este» apunta al almuerzo y callar deja las dos lecturas: solo repetir «el jarabe» deja una.',
     },
-    fuente: 'Cámara de Diputados del Perú, «Guía para la redacción de proposiciones legislativas» (2026). El contrato y la receta son ejemplos propios.',
+    fuente: 'Cámara de Diputados del Perú, «Guía rápida para la redacción de proposiciones legislativas». El contrato y la receta son ejemplos propios.',
   };
 
   const recursos = {
