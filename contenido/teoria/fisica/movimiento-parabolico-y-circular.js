@@ -1713,7 +1713,9 @@
     regla: {
       texto: 'En la cima, la velocidad vertical es cero, y de ahí salen el tiempo de subida y la altura máxima. El alcance es la velocidad de lado por el tiempo de vuelo, el doble de la subida. Es máximo a 45°, y los ángulos complementarios, que suman 90°, dan el mismo: uno gana subiendo lo que el otro gana avanzando.',
       ecuacion: [MH, ' = ', { frac: [cuadrado(Mv0y), ['2', Mg]] }, '   ·   ', MR, ' = ', Mv0x, ' · ', { llave: [Mtv], nota: 'tiempo de vuelo', color: 'c-i' }, '   ·   ', MR, ' = ', { frac: [[cuadrado(Mv0), ' · sen 2θ'], Mg] }],
-      condicion: 'sale del piso y cae al mismo nivel, no hay resistencia del aire y se toma el eje vertical hacia arriba. Si cae más abajo, como desde una azotea, vuela más tiempo y estas fórmulas ya no sirven.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F25): si cae más abajo, solo fallan el vuelo doble de la subida y la fórmula con sen 2θ; la altura máxima y
+      // R = v₀ₓ · tᵥ siguen valiendo con el tiempo de vuelo que corresponda.
+      condicion: 'no hay aire y se toma el eje vertical hacia arriba. Si cae más abajo, H y el alcance, v₀ₓ por el tiempo de vuelo, siguen valiendo, pero el vuelo no dura el doble de la subida y la fórmula con sen 2θ falla.',
     },
     mundo: MUNDO_4,
     // Así se resuelve: la rapidez con el alcance a 37° (y su complementario) y el alcance a otra rapidez.
