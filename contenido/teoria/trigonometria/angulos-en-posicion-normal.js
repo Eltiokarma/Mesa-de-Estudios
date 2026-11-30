@@ -415,7 +415,9 @@
   // apertura (los pedales) ni los objetos de Lee, Predice y ejemplos (la plaza, la rueda de la fortuna, la veleta, el
   // reloj, la rueda de bicicleta), ni el minutero, la pista de 200 m o la barrera de las unidades vecinas. Las cuentas
   // las hace el código; los datos medidos llevan su fuente (verificada en la web el 29 nov).
-  //   1. Doom (1993): adelante 50 y de costado 40 suman un P(50, 40) con r ≈ 64; los juegos de hoy dividen entre r.
+  //   1. Correr en diagonal en un videojuego: adelante 50 y de costado 40 suman un P(50, 40) con r ≈ 64, y por eso los
+  //      juegos de hoy dividen entre r. Mesa de Gerson (29 nov): el texto habla de los juegos en general y nombra a
+  //      Doom (1993) solo como el caso documentado, en una oración.
   //   2. Las fases de la Luna: con el eje x hacia el Sol, el signo de cos θ dice si es gibosa y el de sen θ, si crece.
   //   3. El paso cenital del Sol (día sin sombra): sombra entre poste = cot θ = x/y; en 90°, P(0, a) y la sombra vale 0.
   //   4. La Cruz del Sur: mirando al sur, las estrellas giran en sentido horario, 15° por hora; 3 h son −45°, en el IV.
@@ -429,14 +431,15 @@
     // 1. Doom: avance de 50 hacia adelante y 40 de costado (SR40, Doom Wiki); SR50 en la pregunta.
     const DA = 50, DC = 40, DR = Math.hypot(DA, DC), DT = Math.atan2(DC, DA) / rad(1), D5 = Math.hypot(50, 50);
     const doom = {
-      hecho: 'En Doom, correr en diagonal te hacía más rápido',
+      // Mesa de Gerson (29 nov): el título y el primer párrafo hablan de los juegos en general; Doom va en una oración.
+      hecho: 'En los videojuegos, correr en diagonal puede ser más rápido',
       parrafos: [
-        `En Doom, un videojuego de 1993, el programa le da al avance hacia adelante un valor de ${DA} y al avance de costado, uno de ${DC}. Si el jugador apretaba las dos teclas a la vez, el juego sumaba los dos avances sin corregirlos, y el personaje corría en diagonal más rápido que de frente.`,
-        ['Pon el origen en el personaje, el eje x hacia adelante y el eje y hacia su izquierda. Con las dos teclas, el avance es el punto P(50, 40), y su radio vector mide más que 50:',
+        `En un videojuego, una tecla lleva al personaje hacia adelante y otra lo corre de costado. Si aprietas las dos a la vez y el programa solo suma los avances, el personaje corre en diagonal más rápido que de frente. Así pasaba en Doom, un juego de 1993, donde el avance de frente valía ${DA} y el de costado, ${DC}.`,
+        ['Pon el origen en el personaje, el eje x hacia adelante y el eje y hacia su izquierda. Con esos valores y las dos teclas, el avance es el punto P(50, 40), y su radio vector mide más que 50:',
           lin('r = ', { raiz: [{ sup: [dI(`${DA}`), '2'] }, ' + ', { sup: [dO(`${DC}`), '2'] }] }, ` ≈ ${f(DR, 0)}`),
-          `Por eso el jugador avanzaba un ${f((DR / DA - 1) * 100, 0)} % más rápido, en una dirección que forma unos ${f(DT, 1)}° con el frente:`,
+          `Por eso el personaje avanzaba un ${f((DR / DA - 1) * 100, 0)} % más rápido, en una dirección que forma unos ${f(DT, 1)}° con el frente:`,
           { linea: [junto(['cos ', th, ' = ']), frac(dI(`${DA}`), f(DR, 0)), junto([` ≈ ${f(DA / DR, 2)}`]), SEP, junto(['sen ', th, ' = ']), frac(dO(`${DC}`), f(DR, 0)), junto([` ≈ ${f(DC / DR, 2)}`])] }],
-        ['Los juegos de hoy quitan esa ventaja con las mismas razones: dividen x e y entre r, y con cos ', th, ' y sen ', th, ' reparten la misma rapidez en cualquier dirección.'],
+        ['Los juegos de hoy evitan esa ventaja: dividen x e y entre r antes de mover al personaje, y así obtienen cos ', th, ' y sen ', th, ', con los que reparten la misma rapidez en cualquier dirección.'],
       ],
       figura: { pieza: PZ, datos: {
         ventana: { x: [-12, 72], y: [-10, 54] }, numeros: 0,
@@ -444,10 +447,10 @@
         arcos: [{ de: 0, a: DT, r: 15, color: 'h', rotulo: 'θ' }],
         puntos: [{ x: DA, y: DC, rotulo: 'P(50, 40)', lado: 'n' }],
         rotulos: [{ x: 17, y: 22, texto: `r ≈ ${f(DR, 0)}` }, { x: 4, y: -6, texto: 'adelante', ancla: 'start' }],
-        alt: `El avance del personaje de Doom en un plano: ${DA} hacia adelante sobre el eje x, ${DC} de costado sobre el eje y, y el radio vector de unos ${f(DR, 0)} hasta P(50, 40), a unos ${f(DT, 1)} grados del frente.`,
+        alt: `El avance del personaje en Doom, en un plano: ${DA} hacia adelante sobre el eje x, ${DC} de costado sobre el eje y, y el radio vector de unos ${f(DR, 0)} hasta P(50, 40), a unos ${f(DT, 1)} grados del frente.`,
       }, estado: {} },
       pregunta: {
-        texto: 'En Doom también se podía avanzar 50 hacia adelante y 50 de costado, hasta P(50, 50). ¿Cuánto vale sen θ en esa dirección?',
+        texto: 'En ese mismo juego también se podía avanzar 50 hacia adelante y 50 de costado, hasta P(50, 50). ¿Cuánto vale sen θ en esa dirección?',
         opciones: [
           { id: 'c', texto: `≈ ${f(50 / D5, 2)}`, correcta: true },
           { id: 'tan', texto: '1, porque los dos avances valen 50', error: 'TR11',
@@ -457,7 +460,7 @@
           { id: 'y', texto: '50, el avance de costado', error: 'TR7',
             siFuera: `El 50 de costado es la ordenada y, bien leída. El seno la divide entre r, la distancia en línea recta hasta P, que mide unos ${f(D5, 1)}.` },
         ],
-        porque: `El radio vector mide r = √(50² + 50²) ≈ ${f(D5, 1)}, y el seno divide la ordenada entre él: 50/${f(D5, 1)} ≈ ${f(50 / D5, 2)}. Un juego de hoy usa ese ${f(50 / D5, 2)} para que en diagonal el personaje no corra más rápido.`,
+        porque: `El radio vector mide r = √(50² + 50²) ≈ ${f(D5, 1)}, y el seno divide la ordenada entre él: 50/${f(D5, 1)} ≈ ${f(50 / D5, 2)}. Un juego que divide entre r usa ese ${f(50 / D5, 2)} para que en diagonal el personaje no corra más rápido.`,
       },
       fuente: 'Straferunning en Doom: avance de 50 adelante y 40 de costado, unos 64 en diagonal, 128 %, a 38,7° (Doom Wiki).',
     };
