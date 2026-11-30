@@ -767,7 +767,10 @@
         ],
         porque: 'Para ganar en la primera vuelta hay que pasar de la mitad. Con la mitad justa, ningún candidato pasa de la mitad, así que se cumple la condición de la segunda vuelta.',
       },
-      fuente: 'Constitución Política del Perú (1993), artículo 111; Ley Orgánica de Elecciones 26859, artículo 18.',
+      // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): confirmado. Se suma el
+      // art. 17 de la Ley 26859 («más de la mitad de los votos válidos, sin computar los votos viciados y en blanco»); el 18
+      // regula la segunda elección.
+      fuente: 'Constitución Política del Perú (1993), artículo 111; Ley Orgánica de Elecciones 26859, artículos 17 y 18.',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_NEG)
     // Así se resuelve y «Ahora tú»: un mentiroso dice una frase con «todos», «ninguno», «más de» o «menos de»; se escribe
@@ -1275,10 +1278,14 @@
     // Revisión del Escribidor Escribano (29 nov): verificado en la web. Infobae (15 ago 2025) da para 2026-I 20 puntos por
     // acierto y −1,125 por error, según el reglamento de San Marcos; Andina repite la misma escala para 2025-II y 2026-II.
     // No se abrió el reglamento oficial; el dato se deja.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 28): el
+    // reglamento 2026-I (art. 28 y anexo 5) trae 100 preguntas, 10 de ellas actitudinales, que valen hasta 20 puntos y
+    // no tienen puntaje negativo. La clave única y el −1,125 valen solo para las 90 de conocimientos y habilidades, y el
+    // texto se limita a ellas. La fuente pasa de Infobae al reglamento.
     mundo: {
       hecho: 'En el examen de admisión, solo una alternativa es correcta',
       parrafos: [
-        'En el proceso 2026-I, el examen de admisión de San Marcos tuvo 100 preguntas de opción múltiple con una sola respuesta correcta, y cada respuesta equivocada restaba 1,125 puntos. Cada alternativa dice algo sobre la respuesta, así que en cada pregunta una sola alternativa es cierta y las demás son falsas.',
+        'En el proceso 2026-I, el examen de admisión de San Marcos tuvo 100 preguntas: 10 actitudinales, que no restaban puntos, y 90 de conocimientos y habilidades. En estas 90, cada pregunta tenía una sola alternativa correcta y cada error restaba 1,125 puntos, así que una es cierta y las demás son falsas.',
         'Por eso, si dos alternativas se contradicen, la correcta está entre esas dos, y lo contrario de cada una de las otras es cierto. La revisión de Haladyna, Downing y Rodriguez (2002), una guía para quienes redactan exámenes, pide evitar los pares de alternativas que delatan dónde está la respuesta.',
       ],
       pregunta: {
@@ -1294,7 +1301,7 @@
         ],
         porque: 'A y C se contradicen, así que la correcta está entre ellas. B y D quedan falsas, y sus contrarias son ciertas: el número es 10 o menos, y no es 7.',
       },
-      fuente: 'UNMSM, examen 2026-I (Infobae, 15 ago 2025); Haladyna, Downing y Rodriguez, Applied Measurement in Education 15 (2002).',
+      fuente: 'UNMSM, Reglamento de admisión 2026-I, art. 28 y anexo 5; Haladyna, Downing y Rodriguez, Applied Measurement in Education 15 (2002).',
     },
     ejemplos: null,   // EJEMPLOS_VERAZ, abajo
     resuelve: {
