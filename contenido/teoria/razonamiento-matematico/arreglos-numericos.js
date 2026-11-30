@@ -262,13 +262,17 @@
     // en valor), según los resúmenes de LP Derecho y conceptosjuridicos.com; no se abrió el texto oficial. El cálculo
     // (anticipo sumado a la masa, la cuota menos el anticipo) es la colación por valor. Usa las dos ecuaciones de la regla:
     // S = T ÷ hijos y x = S − lo que ya tiene. Sin pares ni mitades impares (Predice).
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): el regalo cuenta como
+    // anticipo salvo dispensa de colación (arts. 831-832), y se cuenta con su valor al abrirse la sucesión, que se abre
+    // con la muerte (art. 833); la igualdad de los hijos, arts. 818-819. Texto del Código abierto en el PDF del Poder
+    // Judicial por la verificación. El ejemplo supone valores colacionables y sin dispensa.
     mundo: {
       hecho: 'Una herencia se reparte parejo, contando lo ya recibido',
       parrafos: [
-        'Cuando una persona muere sin testamento y sus herederos son solo sus hijos, el Código Civil del Perú reparte la herencia entre ellos en partes iguales. Si en vida esa persona le regaló a uno de sus hijos una casa o un terreno, la ley cuenta ese regalo como un anticipo de la herencia.',
-        ['Por eso el valor del anticipo se suma a lo que dejó, y cada hijo recibe su parte menos lo que ya tiene:',
+        'Cuando una persona muere sin testamento y sus herederos son solo sus hijos, el Código Civil del Perú reparte la herencia entre ellos en partes iguales. Si en vida esa persona le regaló una casa a uno de sus hijos, la ley cuenta ese regalo como anticipo de la herencia, salvo que lo haya liberado de esa cuenta.',
+        ['Por eso el anticipo se suma a lo que dejó, con su valor al morir esa persona, y cada hijo recibe su parte menos lo que ya tiene:',
           { linea: [S, ' = ', T, ' ÷ hijos', SEP, x, ' = ', S, ' − anticipo'] },
-          'Con cuatro hijos, S/\u00a0350 000 en la herencia y un anticipo de S/\u00a050 000 para Ana, el total es S/\u00a0', O('400 000'), ', cada parte es de S/\u00a0', F('100 000'), ' y Ana recibe S/\u00a0', { v: 'c-h', t: '50 000' }, '.'],
+          'Con cuatro hijos, S/\u00a0350 000 dejados y S/\u00a050 000 de anticipo para Ana, el total es S/\u00a0', O('400 000'), ', cada parte, S/\u00a0', F('100 000'), ', y Ana recibe S/\u00a0', { v: 'c-h', t: '50 000' }, '.'],
       ],
       pregunta: {
         texto: 'Un padre deja S/\u00a0120 000 a sus dos hijos, y en vida le dio S/\u00a040 000 a uno de ellos. ¿Cuánto recibe ese hijo de la herencia?',
@@ -283,7 +287,7 @@
         ],
         porque: 'Con el anticipo, el total es 160 000 y cada parte, 80 000. Ese hijo ya tiene 40 000, así que recibe 80 000 − 40 000 = 40 000, y su hermano, los otros 80 000.',
       },
-      fuente: 'Código Civil del Perú, arts. 818 (igualdad de los hijos), 831 (anticipo de herencia) y 833 (colación).',
+      fuente: 'Código Civil del Perú (D. Leg. 295), arts. 818-819 (igualdad de los hijos), 831-832 (anticipo y dispensa) y 833 (colación).',
     },
     ejemplos: null,
     resuelve: {
