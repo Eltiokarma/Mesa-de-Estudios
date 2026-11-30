@@ -157,7 +157,8 @@
     },
     regla: {
       texto: 'Una corriente crea un campo magnético en círculos alrededor del cable. Su sentido lo da la mano derecha y su valor baja con la distancia.',
-      ecuacion: [B, ' = ', { frac: [['μ₀', I], ['2π ', { llave: ['r'], nota: 'distancia al cable' }]] }, '   ·   ', 'μ₀ = 4π × ', { sup: ['10', '−7'] }, ' T·m/A'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F40): desde 2019 μ₀ se mide y ya no es exacta; 4π × 10⁻⁷ va con ≈ y basta para admisión.
+      ecuacion: [B, ' = ', { frac: [['μ₀', I], ['2π ', { llave: ['r'], nota: 'distancia al cable' }]] }, '   ·   ', 'μ₀ ≈ 4π × ', { sup: ['10', '−7'] }, ' T·m/A'],
       condicion: 'cable recto y largo comparado con la distancia r, medida desde el centro del cable.',
     },
     // Así se resuelve (fase 2): los dos casos de «Ahora tú» (B de un hilo y B a otra distancia) con otras semillas y las
@@ -266,7 +267,8 @@
         { titulo: 'Espira y solenoide', texto: 'Una espira es una sola vuelta de alambre. Un solenoide son muchas vueltas seguidas, como un resorte. Sus vueltas por metro, n, dicen qué tan apretado está el enrollado.',
           ecuacion: ['n = ', { frac: ['N', 'L'] }] },
         { titulo: 'Una constante', texto: 'En las fórmulas del campo aparece μ₀, la permeabilidad del vacío: dice cuánto campo crea una corriente en el aire o el vacío.',
-          ecuacion: ['μ₀ = 4π × ', { sup: ['10', '−7'] }, ' T·m/A'] },
+          // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F40): μ₀ con ≈, como en la regla de Oersted.
+          ecuacion: ['μ₀ ≈ 4π × ', { sup: ['10', '−7'] }, ' T·m/A'] },
         { titulo: 'Qué mirar', texto: 'Las rayas rojas son las vueltas del alambre y las flechas de adentro, el campo. Mira las flechas cuando el solenoide se estira o cambian las vueltas.' },
       ],
     },
@@ -865,7 +867,7 @@
       { termino: 'brújula', formas: ['brújula', 'brújulas'], def: 'Aguja imantada que gira libre: su polo norte apunta como el campo magnético del lugar donde está.',
         ejemplo: 'Lejos de cables e imanes, señala el norte por el campo de la Tierra.', ver: ['imán', 'polo magnético'] },
       { termino: 'permeabilidad del vacío', simbolo: 'μ₀', medida: 'T·m/A', def: 'Constante que dice cuánto campo magnético crea una corriente en el vacío o en el aire.',
-        ejemplo: 'μ₀ = 4π × 10⁻⁷ T·m/A; μ₀ / 2π = 2 × 10⁻⁷ T·m/A.', ver: ['campo magnético'] },
+        ejemplo: 'μ₀ ≈ 4π × 10⁻⁷ T·m/A; μ₀ / 2π ≈ 2 × 10⁻⁷ T·m/A.', ver: ['campo magnético'] },
       { termino: 'experimento de Oersted', def: 'Prueba de 1820: una corriente cercana desvía una brújula. Mostró que la electricidad produce efectos magnéticos.',
         formas: ['experimento de Oersted', 'experimento de Ørsted'], ver: ['campo magnético'] },
       { termino: 'mano derecha', def: 'Truco para hallar sentidos: pulgar con la corriente; los dedos doblados dan el giro del campo.',
