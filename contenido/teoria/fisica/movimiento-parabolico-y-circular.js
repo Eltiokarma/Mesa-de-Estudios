@@ -333,12 +333,14 @@
     return {
       hecho: 'La caída de un auto revela a qué rapidez iba',
       parrafos: [
-        'Cuando un auto se sale de una carretera y cae a un desnivel, los peritos de tránsito pueden calcular a qué rapidez iba. ' +
-          'Si el auto dejó un borde plano, les basta medir cuánto bajó y a qué distancia del borde tocó el suelo por primera vez, y en algo tan pesado el aire casi no cambia esa cuenta.',
-        [`Mientras vuela, el auto avanza parejo de lado y cae como si lo soltaran, así que lo que dura en el aire lo pone solo la altura. Si bajó ${h} m y tocó el suelo a ${x} m del borde:`,
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): no se abrió Noon (1994) ni el estudio
+        // de Embry-Riddle: se presenta como el modelo más simple, sin aire, y no como una pericia completa.
+        'Cuando un auto se sale de una carretera y cae a un desnivel, los peritos de tránsito pueden estimar a qué rapidez iba. ' +
+          'En el modelo más simple, si el auto salió de lado por un borde plano, se mide cuánto bajó y a qué distancia del borde tocó el suelo; una pericia real suma otras medidas.',
+        [`Mientras vuela, sin contar el aire, el auto avanza parejo de lado y cae como si lo soltaran, así que lo que dura en el aire lo pone solo la altura. Si bajó ${h} m y tocó el suelo a ${x} m del borde:`,
           { linea: [Mt, ' = √(2 · ', Mh, ' ÷ ', Mg, `) = √(2 · ${h} ÷ 10) = `, pt(`${f(t, 0)} s`)] },
           { linea: [Mv0, ' = ', Mx, ' ÷ ', Mt, ' = ', px(`${x} m`), ' ÷ ', pt(`${f(t, 0)} s`), ' = ', pv(`${f(v, 0)} m/s`)] },
-          `Son unos ${f(v * 3.6, 0)} km/h, la rapidez con que el auto dejó la carretera, aunque nadie la haya medido.`],
+          `Son unos ${f(v * 3.6, 0)} km/h, la rapidez con que el auto dejó la carretera.`],
       ],
       pregunta: {
         texto: `Dos autos salieron de lado por dos bordes distintos, y los dos tocaron el suelo a ${d} m del borde. El primero bajó ${hA} m y el segundo, ${hB} m. ¿Cuál iba más rápido?`,
@@ -353,7 +355,7 @@
         ],
         porque: `Desde ${hA} m, el auto vuela ${f(tA, 0)} s y avanza ${d} m de lado, así que iba a ${f(d / tA, 0)} m/s. Desde ${hB} m vuela ${f(tB, 0)} s, y avanzar los mismos ${d} m le pide solo ${f(d / tB, 0)} m/s.`,
       },
-      fuente: 'Método de caídas: R. Noon, Engineering Analysis of Vehicular Accidents (CRC, 1994); efecto del aire: Embry-Riddle (2008).',
+      fuente: 'Método de caídas en la reconstrucción de choques: R. Noon, Engineering Analysis of Vehicular Accidents (CRC, 1994).',
     };
   })();
 
@@ -1216,7 +1218,9 @@
           ], ['En el salto de verdad vuela algo más, porque cae con el cuerpo más bajo que al despegar. Por eso, en la tabla, el saltador busca ganar velocidad hacia arriba sin perder demasiada de la que trae de lado.'],
       ],
       pregunta: {
-        texto: 'Otro saltador despega con la misma velocidad hacia arriba que Lawson, pero más rápido de lado. ¿Qué cambia en su vuelo?',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): igual tiempo de vuelo pide también
+        // el mismo desnivel entre despegue y caída, y sin aire.
+        texto: 'Otro saltador despega con la misma velocidad hacia arriba que Lawson, pero más rápido de lado, y cae con el cuerpo a la misma altura. Sin contar el aire, ¿qué cambia en su vuelo?',
         opciones: [
           { id: 'c', texto: 'Vuela el mismo tiempo y llega más lejos', correcta: true },
           { id: 'mas', texto: 'Vuela más tiempo, porque va más rápido', error: 'P2',
@@ -1614,11 +1618,13 @@
     return {
       hecho: 'El Ubinas lanzó bloques a 2,5 km de su cráter',
       parrafos: [
-        'El 19 de abril de 2014, una explosión del volcán Ubinas, en Moquegua, lanzó fragmentos incandescentes que cayeron hasta 2500 m del cráter, según el Instituto Geofísico del Perú. ' +
+        'El 19 de abril de 2014, una explosión del volcán Ubinas, en Moquegua, lanzó fragmentos incandescentes que cayeron hasta 2500 m del cráter, según el Observatorio Vulcanológico del INGEMMET. ' +
           'Dos días antes, las autoridades habían evacuado Querapi, el pueblo más cercano, que está a unos 4 km al sur del cráter.',
         ['Cada bloque sale con su propio ángulo, y la componente que sube decide cuánto sube y cuánto vuela; el alcance es la componente de lado por ese tiempo de vuelo:',
           { linea: [MR, ' = ', Mv0x, ' · ', Mtv] },
-          ], ['Por eso los bloques que salen casi verticales suben más que ninguno, pero caen cerca del cráter. Sin aire y sobre un piso parejo, los que llegarían más lejos saldrían a 45°; el aire y las laderas cambian un poco ese ángulo.'],
+          ], [ // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): los 45° y los ángulos complementarios valen
+          // solo en el modelo ideal; en un volcán, el aire y las laderas pueden pesar mucho.
+          'Con la misma rapidez de salida, los bloques que salen casi verticales suben más que ninguno, pero caen cerca del cráter. Sin aire y sobre un piso parejo, los que llegarían más lejos saldrían a 45°; en el volcán de verdad, el aire y las laderas pueden cambiar mucho ese resultado.'],
       ],
       figura: { svg, alt: 'Tres bloques salen del cráter con la misma rapidez y distinto ángulo. El de 75° sube más alto pero cae cerca; el de 20° va bajo y cae a media distancia; el de 45° llega más lejos.' },
       pregunta: {
@@ -1632,7 +1638,7 @@
         ],
         porque: `Los dos ángulos suman 90°: uno queda 10° por encima de 45° y el otro, 10° por debajo. El de ${a2}° vuela más tiempo pero avanza más lento, el de ${a1}° al revés, y los dos alcances salen iguales.`,
       },
-      fuente: 'Instituto Geofísico del Perú, reporte del volcán Ubinas de abril de 2014 (fragmentos hasta 2500 m; evacuación de Querapi).',
+      fuente: 'INGEMMET, «Actividad eruptiva del volcán Ubinas 2013-2014» (2014): bloques hasta 2500 m; evacuación de Querapi: IGP.',
     };
   })();
 
@@ -1987,7 +1993,7 @@
   const PARTICULAS = [[2, 2, 2], [3, 6, 2], [1, 4, 3], [4, 4, 4], [3, 6, 4], [2, 4, 3], [6, 12, 4], [1, 7, 5], [3, 6, 6], [2, 8, 6]];
   const TRAYECTORIAS = [[10, 20], [5, 10], [10, 30], [20, 20], [15, 30], [5, 20]];
 
-  // 5. El ojo de halcón (Hawk-Eye) del tenis: unas 340 fotos por segundo y un error que la ITF limita a 5 mm. Entre dos
+  // 5. El ojo de halcón (Hawk-Eye) del tenis: unas 340 fotos por segundo, según la prensa. Entre dos
   // fotos, un saque a 160 km/h avanza unos 13 cm (cuenta del código). No usa la distancia de Predice.
   // Revisión del Escribidor Escribano (28 nov): verificado en la web: 340 fotos por segundo (CNBC, 2023, y el sitio de
   // Hawk-Eye) y 12 cámaras por cancha en el US Open (ESPN, NPR; no diez); el límite de 5 mm de la ITF (IEEE Spectrum).
@@ -1999,26 +2005,29 @@
     return {
       hecho: 'El ojo de halcón calcula un bote que nadie fotografió',
       parrafos: [
-        `En los grandes torneos de tenis, el sistema Hawk-Eye, llamado ojo de halcón, sigue la pelota con una docena de cámaras que toman unas ${fps} fotos por segundo. ` +
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): las 12 cámaras y las 340 fotos no se
+        // hallaron en una ficha del fabricante (se atribuyen); el error promedio de la ITF no es un máximo por bote, y la
+        // ITF clasifica desde julio de 2025 en niveles oro, plata y bronce; y(t) es la altura del punto más bajo de la pelota.
+        `En los grandes torneos de tenis, el sistema Hawk-Eye, llamado ojo de halcón, sigue la pelota con varias cámaras rápidas, que según la prensa toman unas ${fps} fotos por segundo. ` +
           `Un saque a ${kmh} km/h avanza unos ${f(entre, 0)} cm entre una foto y la siguiente, así que puede no haber ninguna foto justo en el instante del bote.`,
-        ['Con las fotos, la computadora halla la posición de la pelota en cada eje y ajusta una ecuación para cada coordenada, todas con el mismo reloj. Después busca el instante en que la altura vale cero:',
+        ['Con las fotos, la computadora halla la posición de la pelota en cada eje y ajusta una ecuación para cada coordenada, todas con el mismo reloj. Después busca el instante en que la altura del punto más bajo de la pelota vale cero:',
           { linea: [My, '(', Mt, ') = 0'] },
-          ], ['Con ese mismo instante, las ecuaciones de los otros ejes dicen en qué punto tocó el piso. La Federación Internacional de Tenis acepta estos sistemas si su error promedio es menor de 5 mm.'],
+          ], ['Con ese mismo instante, las ecuaciones de los otros ejes dicen en qué punto tocó el piso. Desde 2025, la Federación Internacional de Tenis clasifica estos sistemas en niveles oro, plata y bronce según cuánto se equivocan en promedio.'],
       ],
       pregunta: {
         texto: `Una pelota bota mientras avanza de lado a ${vb} m/s. Si la computadora hallara el instante del bote con una milésima de segundo de error, ¿a qué distancia del bote real quedaría el punto calculado?`,
         opciones: [
-          { id: 'c', texto: `Unos ${f(cm, 0)} cm, más que los 5 mm permitidos`, correcta: true },
-          { id: 'mm', texto: `Unos ${f(cm, 0)} mm, menos que los 5 mm permitidos`, error: 'U-M-MM',
+          { id: 'c', texto: `Unos ${f(cm, 0)} cm`, correcta: true },
+          { id: 'mm', texto: `Unos ${f(cm, 0)} mm`, error: 'U-M-MM',
             siFuera: `Multiplicar la rapidez por el tiempo está bien, pero ${vb} m/s por 0,001 s dan 0,03 m, que son ${f(cm, 0)} cm: diez veces más que ${f(cm, 0)} mm.` },
           { id: 'nada', texto: 'Nada, porque el punto lo da la altura, que vale cero', error: 'TP-SOLO-Y',
             siFuera: 'Es cierto que la altura dice cuándo botó la pelota. Pero el punto sale de poner ese instante en la ecuación de x, y si el instante está mal, x también lo está.' },
-          { id: 'diez', texto: `Unos ${f(cm * 10, 0)} cm, como si fuera un centésimo`, error: 'U-MILESIMA',
+          { id: 'diez', texto: `Unos ${f(cm * 10, 0)} cm`, error: 'U-MILESIMA',
             siFuera: `Es cierto que el punto calculado se aleja lo que la pelota avanza en ese error. Pero una milésima de segundo es 0,001 s, no 0,01 s, y en ella la pelota avanza ${f(cm, 0)} cm.` },
         ],
         porque: `En la ecuación de x, el error del instante pasa al punto: ${vb} m/s por 0,001 s son 0,03 m, ${f(cm, 0)} cm. Por eso el instante del bote tiene que salir mucho más preciso.`,
       },
-      fuente: 'Hawk-Eye: unas 340 fotos por segundo y 12 cámaras por cancha (CNBC, 2023; ESPN); límite de 5 mm de la ITF (IEEE Spectrum).',
+      fuente: 'Hawk-Eye Innovations, «Officiating»; niveles de la ITF (23 jul 2025); unas 340 fotos por segundo: CNBC (2023).',
     };
   })();
 
