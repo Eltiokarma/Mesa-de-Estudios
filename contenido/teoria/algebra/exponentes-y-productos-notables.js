@@ -421,6 +421,9 @@
   // direcciones da IPv6 (128 bits, RFC 8200): 2¹²⁸ ÷ 2³² = 2⁹⁶ (dividir resta). Sin el 2⁻³ ni el 1/8 de la Predice ni
   // los 32 capas de la misión (el 32 de aquí es de bits, en el exponente). Colores: el 8 de cada número, primer
   // exponente (naranja); los 4 números, segundo exponente (turquesa); el 32, resultado (violeta).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): LACNIC agotó su reserva
+  // libre el 19 ago 2020 (sigue repartiendo las direcciones que recupera); compartir una dirección entre varias casas ya
+  // existía antes de 2020, así que «Desde entonces» pasa a «Para afrontar la escasez».
   const MUNDO_LEYES = (() => {
     const bits = 8, grupos = 4, total = bits * grupos, v6 = 128;
     const millones = Math.round(2 ** total / 1e6);
@@ -440,14 +443,14 @@
       <text x="${ancho / 2}" y="108" text-anchor="middle" font-size="14" font-weight="800"><tspan style="fill:var(--c-i)">${grupos} números</tspan><tspan fill="currentColor"> de </tspan><tspan style="fill:var(--c-o)">${bits} bits</tspan><tspan fill="currentColor">: </tspan><tspan style="fill:var(--c-f)">${total} bits</tspan></text>
     </svg>`;
     return {
-      hecho: `América Latina se quedó sin direcciones de ${total} bits`,
+      hecho: `América Latina agotó su reserva de direcciones de ${total} bits`,
       parrafos: [
         ['Cada aparato que se conecta a internet necesita una dirección, y en el sistema más usado, IPv4, esa dirección son cuatro números del 0 al 255 separados por puntos, como la del dibujo, que abre la página de un router. ',
           `Cada número se guarda en ${bits} bits, casillas que valen 0 o 1, y cada casilla duplica los valores posibles:`,
           { linea: [pw('2', e1(bits)), ` = ${2 ** bits} valores por número`] }],
         ['Con cuatro números de 256 valores cada uno, las direcciones posibles son una potencia de potencia:',
           { linea: [{ sup: [{ par: [pw('2', e1(bits))] }, e2(grupos)] }, ' = ', pw('2', [e1(bits), ' · ', e2(grupos)]), ' = ', pw('2', res(total)), ` ≈ ${millones} millones`] },
-          'Son menos direcciones que personas en el mundo, y en agosto de 2020 LACNIC, el registro de América Latina, entregó su último bloque libre. Desde entonces, muchos operadores hacen que varias casas compartan una sola dirección mientras pasan a IPv6, que usa más bits.'],
+          'Son menos direcciones que personas en el mundo, y en agosto de 2020 LACNIC, el registro de América Latina, agotó su reserva libre. Para afrontar la escasez, muchos operadores hacen que varias casas compartan una dirección mientras pasan a IPv6, que usa más bits.'],
       ],
       figura: { svg, alt: `La dirección de un router, con los números 192, 168, 1 y 1 separados por puntos, dibujada como cuatro grupos de ${bits} casillas, una por bit, con las casillas que valen 1 llenas: ${grupos} números de ${bits} bits suman ${total} bits.` },
       pregunta: {
@@ -463,7 +466,7 @@
         ],
         porque: `Hay ${pot(2, v6)} direcciones IPv6 y ${pot(2, total)} IPv4; al dividir potencias de la misma base se restan los exponentes, y ${pot(2, v6)} ÷ ${pot(2, total)} = ${pot(2, v6 - total)}, un número de ${String(2n ** BigInt(v6 - total)).length} cifras.`,
       },
-      fuente: 'LACNIC, anuncio del agotamiento de IPv4 (19 ago 2020); IPv4 de 32 bits (RFC 791) e IPv6 de 128 bits (RFC 8200).',
+      fuente: 'LACNIC, «Agotamiento de IPv4: LACNIC asignó el último bloque» (19 ago 2020); RFC 791 (IPv4) y RFC 8200 (IPv6).',
     };
   })();
 
