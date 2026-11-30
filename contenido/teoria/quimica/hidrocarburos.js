@@ -530,13 +530,16 @@
         { estado: { corte: 1 }, texto: 'Fórmula de Kekulé: dobles y simples alternados.', ecuacion: ['C₆H₆'] },
         { estado: { corte: 2 }, texto: 'La otra fórmula: mismos átomos, dobles en el otro lugar.', ecuacion: ['A ↔ B (resonancia)'] },
         { estado: { corte: 3 }, texto: 'La molécula real no es A ni B: los seis enlaces son iguales.', ecuacion: ['154 pm > 140 pm > 134 pm'] },
-        { estado: { corte: 3 }, texto: 'Ese reparto en todo el anillo es lo que se llama aromático.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q23): aromático también cuenta los electrones π.
+        { estado: { corte: 3 }, texto: 'Los 6 electrones π, los de la segunda unión de cada doble, se reparten por el anillo plano: eso se llama aromático.' },
       ],
     },
     regla: {
       texto: 'En el benceno, los electrones de los tres dobles se reparten por todo el anillo: las dos fórmulas describen una sola molécula, con seis enlaces iguales.',
       ecuacion: [{ llave: ['154'], nota: 'simple' }, ' > ', { llave: ['140'], nota: 'benceno', color: 'c-h' }, ' > ', { llave: ['134'], nota: 'doble' }, '\u00a0pm'],
-      condicion: 'aromático exige un anillo plano con dobles alternados en todo el ciclo. No significa «con olor» ni vale para cualquier anillo.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q23): alternar dobles no basta; el anillo plano
+      // necesita 4n + 2 electrones π (2, 6, 10…). Un anillo plano con 4 u 8 no es aromático.
+      condicion: 'el anillo es plano, alterna dobles en toda la vuelta y reúne 6 electrones π, dos por cada doble, como los anillos de aquí; uno plano con 4 u 8 no es aromático, y aromático no significa «con olor».',
       voz: 'Un anillo no basta: mira si los dobles alternan en toda la vuelta.',
     },
     // Así se resuelve (fase 2): el mismo caso de «Ahora tú» (¿es aromático?), recorriendo el anillo con vueltaAnillo.
@@ -552,10 +555,10 @@
           pasos: [
             { tipo: 'pide', texto: `Piden decidir si el ${a.nombre} es aromático.` },
             { tipo: 'datos', texto: `Es un anillo de seis carbonos ${dobles === 0 ? 'sin enlaces dobles' : 'con '}${dobles === 0 ? '' : dobles === 1 ? 'un enlace doble' : `${dobles} enlaces dobles`}${k === 'tolueno' ? ' y un CH₃ unido afuera' : ''}.` },
-            { tipo: 'regla', texto: 'Tener anillo no basta. Es aromático si, al dar la vuelta completa, cada doble queda entre dos simples, como en el benceno.' },
+            { tipo: 'regla', texto: 'Tener anillo no basta. Es aromático si el anillo es plano, cada doble queda entre dos simples en toda la vuelta y suma 6 electrones π, dos por doble, como el benceno.' },
             { tipo: 'aplica', texto: alterna ? 'Doy la vuelta enlace por enlace: los seis alternan, doble y simple, sin cortarse.' : `Doy la vuelta enlace por enlace: hay ${seguidos} ${seguidos === 1 ? 'simple que sigue' : 'simples que siguen'} a otro simple. La alternancia se corta.`,
               ecuacion: [vuelta.map(p => (p.doble ? '=' : '–')).join(' ')], dibujo: vistaAnillo(k, { resaltos: [{ atomos: anilloIds, color: 'f' }] }) },
-            { tipo: 'sentido', texto: alterna ? `Cuadra: tiene tres dobles en seis enlaces, como el benceno${k === 'tolueno' ? '; el CH₃ va afuera y no corta la vuelta' : ''}.` : `Cuadra: un anillo aromático de seis carbonos lleva tres dobles, y este ${dobles === 0 ? 'no tiene ninguno' : 'tiene solo uno'}.` },
+            { tipo: 'sentido', texto: alterna ? `Cuadra: tiene tres dobles en seis enlaces, que dan 6 electrones π, como el benceno${k === 'tolueno' ? '; el CH₃ va afuera y no corta la vuelta' : ''}.` : `Cuadra: un anillo aromático de seis carbonos lleva tres dobles, y este ${dobles === 0 ? 'no tiene ninguno' : 'tiene solo uno'}.` },
           ],
           respuesta: `${alterna ? 'Sí' : 'No'}: el ${a.nombre} ${alterna ? 'es' : 'no es'} aromático`,
         };
@@ -576,7 +579,7 @@
           pregunta: `¿El ${a.nombre} es aromático?`,
           dibujo: vistaAnillo(k),
           opciones: r.mezcla(ops),
-          solucion: { texto: a.arom ? 'Tiene tres dobles alternados en todo el anillo.' : 'Su anillo tiene enlaces simples que cortan la alternancia.', ecuacion: [a.lee.split(':')[0]] },
+          solucion: { texto: a.arom ? 'Tiene tres dobles alternados en todo el anillo plano: 6 electrones π, como el benceno.' : 'Su anillo tiene enlaces simples que cortan la alternancia.', ecuacion: [a.lee.split(':')[0]] },
         };
       },
     },
@@ -852,7 +855,9 @@
       ],
     },
     regla: {
-      texto: 'Hay cis y trans si cada carbono del doble enlace lleva dos grupos distintos. Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q24): dos grupos distintos en cada carbono
+      // dan dos isómeros; los nombres cis y trans piden un grupo comparable en cada extremo (si no, se usa E/Z).
+      texto: 'Un doble enlace da dos isómeros si cada carbono lleva dos grupos distintos; se llaman cis y trans cuando cada extremo tiene un grupo comparable, como un H a cada lado (si no, se usa E/Z). Un carbono con cuatro grupos distintos suele dar dos isómeros ópticos, uno espejo del otro.',
       ecuacion: ['cis: mismo lado', '   ·   ', 'trans: lados opuestos'],
       condicion: '«cuatro grupos distintos» es una guía, no un criterio universal: decide que la molécula y su espejo no se superpongan.',
       voz: 'Revisa los dos grupos de cada carbono antes de decidir.',
@@ -1066,7 +1071,8 @@
     regla: {
       texto: 'Adición: un doble o triple se abre y todo queda en una molécula. Sustitución: un átomo sale y otro toma su lugar. Eliminación: salen átomos vecinos; queda un doble.',
       ecuacion: [{ llave: ['CH₂=CH₂'], nota: 'doble enlace', color: 'c-h' }, ' + H₂ → ', { llave: ['CH₃–CH₃'], nota: 'una molécula' }],
-      condicion: 'la ecuación da el balance global, no el camino; necesita condiciones (calor, luz o catalizador). La combustión es una oxidación completa.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q25): la combustión puede ser incompleta.
+      condicion: 'la ecuación da el balance global, no el camino, y necesita condiciones (calor, luz o catalizador); la combustión es completa, con CO₂ y H₂O, solo si sobra oxígeno.',
       voz: 'Mira qué entra, qué sale y qué enlace cambia.',
     },
     // Así se resuelve (fase 2): una ecuación de «Ahora tú» (CASOS_REAC), con el inventario calculado de la ecuación.
