@@ -911,7 +911,7 @@
     },
     actividad: 'Girar una flecha B sobre la punta de A y mirar cuánto mide la suma.',
     ejemplos: EJEMPLOS_SUMA,
-    aprendizaje: 'R mide A + B si apuntan igual, A − B si se oponen, y un valor intermedio con cualquier otro ángulo.',
+    aprendizaje: 'R mide A + B si apuntan igual, el mayor menos el menor si se oponen, y un valor intermedio con cualquier otro ángulo.', // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F22).
     juega: {
       consigna: [vB, ' gira sola sobre la punta de ', vA, '. Mira cómo ', vR, ' se estira hasta ', A, ' + ', B, ' y se encoge hasta ', A, ' − ', B, '.'],
       mision: {
@@ -968,8 +968,9 @@
         { estado: { paso: 2, final: true }, texto: 'El último término, con cos 60° = 0,5, da 24.', ecuacion: ['2 · 6 · 4 · cos 60° = 2 · 6 · 4 · 0,5 = 24;   ', { sup: [R, '2'] }, ' = 36 + 16 + 24 = 76,   ', R, ` ≈ ${f(Math.sqrt(76), 2)}`] },
       ],
     },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F22): si se oponen, el módulo es el mayor menos el menor, nunca negativo.
     regla: {
-      texto: 'Sumar vectores es ponerlos uno tras otro: R⃗ va de la cola de A⃗ a la punta de B⃗. Por eso su módulo R depende del ángulo: vale A + B si apuntan igual, A − B si se oponen y algo intermedio en otro caso: 3 y 4 a 90° dan 5. El término 2AB cos θ hace ese ajuste.',
+      texto: 'Sumar vectores es ponerlos uno tras otro: R⃗ va de la cola de A⃗ a la punta de B⃗. Por eso su módulo R depende del ángulo: vale A + B si apuntan igual, el mayor menos el menor si se oponen y algo intermedio en otro caso: 3 y 4 a 90° dan 5. El término 2AB cos θ hace ese ajuste.',
       ecuacion: [{ sup: [R, '2'] }, ' = ', { sup: [A, '2'] }, ' + ', { sup: [B, '2'] }, ' + ', { llave: ['2', A, B, ' cos ', th], nota: 'el término del ángulo', color: 'c-h' }],
       // Lector en frío (17 nov): el «+» choca con la ley de cosenos del colegio; se dice por qué.
       condicion: 'θ es el ángulo entre A⃗ y B⃗ puestos cola con cola; si usas el de adentro del triángulo, 180° − θ, como en la ley del colegio, el término cambia de signo.',
@@ -1258,7 +1259,7 @@
         { titulo: 'Una cuerda en diagonal', pieza: 'fis-fuerzas', dibujo: LEE_COMP,
           texto: ['Una cuerda que jala una caja en diagonal, ', vA, ', hace dos cosas a la vez: la arrastra hacia adelante, ', sub(A, 'x'), ', y la levanta un poco, ', sub(A, 'y'), '. Esas dos partes son sus componentes.'] },
         { titulo: 'Los ejes', texto: ['En un plano, el eje x va a la derecha y el eje y hacia arriba. î y ĵ son flechas de largo 1 por los ejes: ', vA, ' = 3î + 2ĵ avanza 3 en x y sube 2 en y.'] },
-        { titulo: 'Con un ángulo', texto: ['A veces te dan cuánto mide ', vA, ', su módulo ', A, ', y el ángulo ', th, ' que forma con el eje x. Entonces lo que avanza es ', A, ' cos ', th, ', y lo que sube, ', A, ' sen ', th, '.'] },
+        { titulo: 'Con un ángulo', texto: ['A veces te dan cuánto mide ', vA, ', su módulo ', A, ', y el ángulo ', th, ' que forma con el eje x. Entonces lo que avanza es ', A, ' cos ', th, ', y lo que sube, ', A, ' sen ', th, '. Los exámenes redondean los ángulos del triángulo 3, 4, 5 a 37° y 53°: sen 37° ≈ 3/5 y cos 37° ≈ 4/5.'] }, // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F42).
         { titulo: 'Qué mirar al jugar', texto: ['Vas a cambiar cuánto avanza y cuánto sube ', vA, '. Mira cuánto mide, su módulo ', A, ', y la flechita violeta que sale con ella: ¿cuánto mide siempre?'] },
       ],
     },
@@ -1321,13 +1322,15 @@
         { estado: { paso: 1 }, texto: 'Sus componentes son lo que avanza en cada eje.', ecuacion: [{ sub: [A, 'x'] }, ' = 3,   ', { sub: [A, 'y'] }, ' = 4'] },
         { estado: { paso: 2 }, texto: 'Su módulo sale de Pitágoras con las componentes.', ecuacion: [A, ' = ', { raiz: [[{ sup: ['3', '2'] }, ' + ', { sup: ['4', '2'] }]] }, ' = 5'] },
         { estado: { paso: 3 }, texto: 'El unitario sale de dividir cada componente entre 5, y mide 1.', ecuacion: [u, ' = ', { frac: [vA, A] }, ' = 0,6î + 0,8ĵ'] },
-        { estado: { paso: 3 }, texto: [vA, ' forma 53° con el eje x; el coseno da lo que avanza y el seno, lo que sube.'], ecuacion: ['5 cos 53° = 5 · 3/5 = 3,   5 sen 53° = 5 · 4/5 = 4'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F42): 53° es un redondeo del ángulo exacto del triángulo 3, 4, 5, que mide 53,13°.
+        { estado: { paso: 3 }, texto: [vA, ' forma con el eje x unos 53°, el ángulo del triángulo 3, 4, 5; su coseno da lo que avanza y su seno, lo que sube.'], ecuacion: ['5 cos ', th, ' = 5 · 3/5 = 3,   5 sen ', th, ' = 5 · 4/5 = 4,   con ', th, ' ≈ 53°'] },
       ],
     },
     regla: {
       texto: 'Las componentes de un vector son lo que avanza en x y lo que sube en y: A⃗ = 3î + 4ĵ avanza 3 y sube 4. Con la flecha forman un triángulo rectángulo, así que el módulo sale de Pitágoras: 5. El unitario û apunta igual y mide 1; sale de dividir cada componente entre el módulo.',
       ecuacion: [vA, ' = ', { sub: [A, 'x'] }, 'î + ', { sub: [A, 'y'] }, 'ĵ', ';   ', A, ' = ', { llave: [{ raiz: [[{ sub: [A, 'x'] }, '²', ' + ', { sub: [A, 'y'] }, '²']] }], nota: 'el módulo', color: 'c-o' }, ';   ', u, ' = ', { llave: [{ frac: [vA, A] }], nota: 'û mide 1', color: 'c-f' }],
-      condicion: 'los ejes son perpendiculares y θ se mide desde el eje x; así, A⃗ avanza A cos θ y sube A sen θ. Si θ se mide desde el eje y, el seno y el coseno se cambian de lugar.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F21): el unitario pide A⃗ distinto de cero, porque el vector cero no tiene dirección.
+      condicion: 'los ejes son perpendiculares y θ se mide desde el eje x; así, A⃗ avanza A cos θ y sube A sen θ. Desde el eje y, el seno y el coseno se cambian. Para el unitario, A⃗ no es cero: el vector cero no apunta a ningún lado.',
     },
     mundo: MUNDO.componentes,
     resuelve: {
@@ -1361,7 +1364,7 @@
               { tipo: 'pide', texto: ['Piden cuánto avanza ', vA, ' en x y cuánto sube en y.'] },
               { tipo: 'datos', texto: [A, ` = ${f(mod, 0)} y el ángulo con el eje x es ${g}°.`] },
               { tipo: 'regla', texto: 'Con el ángulo medido desde el eje x, el coseno da lo que avanza y el seno, lo que sube.', ecuacion: [{ sub: [A, 'x'] }, ' = ', A, ' cos ', th, ',   ', { sub: [A, 'y'] }, ' = ', A, ' sen ', th] },
-              { tipo: 'cuentas', texto: `En el triángulo de 37° y 53°, cos ${g}° = ${g === 37 ? '4/5' : '3/5'} y sen ${g}° = ${g === 37 ? '3/5' : '4/5'}.`, ecuacion: [{ sub: [A, 'x'] }, ` = ${f(mod, 0)} · cos ${g}° = ${f(mod, 0)} · ${g === 37 ? '4/5' : '3/5'} = ${f(ax, 0)},   `, { sub: [A, 'y'] }, ` = ${f(mod, 0)} · sen ${g}° = ${f(mod, 0)} · ${g === 37 ? '3/5' : '4/5'} = ${f(ay, 0)}`] },
+              { tipo: 'cuentas', texto: `En el triángulo 3, 4, 5, de unos 37° y 53°, cos ${g}° ≈ ${g === 37 ? '4/5' : '3/5'} y sen ${g}° ≈ ${g === 37 ? '3/5' : '4/5'}.`, ecuacion: [{ sub: [A, 'x'] }, ` = ${f(mod, 0)} · cos ${g}° = ${f(mod, 0)} · ${g === 37 ? '4/5' : '3/5'} = ${f(ax, 0)},   `, { sub: [A, 'y'] }, ` = ${f(mod, 0)} · sen ${g}° = ${f(mod, 0)} · ${g === 37 ? '3/5' : '4/5'} = ${f(ay, 0)}`] },
               { tipo: 'sentido', texto: `Como ${g}° es ${g === 37 ? 'menos de 45°, el vector avanza más de lo que sube' : 'más de 45°, el vector sube más de lo que avanza'}, y ${f(ax, 0)} y ${f(ay, 0)} cumplen eso.` },
             ],
             respuesta: [vA, ` = ${f(ax, 0)}î + ${f(ay, 0)}ĵ`],
@@ -1437,7 +1440,7 @@
               { id: 'mod', valor: mod, error: 'C-MODULO', siFuera: 'Ese es todo el largo de A⃗. Lo que avanza en x es más corto, porque A⃗ también sube; solo serían iguales si A⃗ estuviera sobre el eje x.' },
               { id: 'mitad', valor: mod / 2, error: 'C-MITAD', siFuera: 'La mitad saldría con 60°; aquí lo que avanza depende del ángulo dado: A cos θ.' },
             ], x => f(x, 1)),
-            solucion: { texto: `En el triángulo de 37° y 53°, cos ${g}° = ${g === 37 ? '4/5' : '3/5'}.`, ecuacion: [{ sub: [A, 'x'] }, ` = ${f(mod, 0)} · cos ${g}° = ${f(mod, 0)} · ${g === 37 ? '4/5' : '3/5'} = ${f(ax, 0)}`] },
+            solucion: { texto: `En el triángulo 3, 4, 5, de unos 37° y 53°, cos ${g}° ≈ ${g === 37 ? '4/5' : '3/5'}.`, ecuacion: [{ sub: [A, 'x'] }, ` = ${f(mod, 0)} · cos ${g}° = ${f(mod, 0)} · ${g === 37 ? '4/5' : '3/5'} = ${f(ax, 0)}`] },
           };
         }
         if (s % 4 === 0) return {
