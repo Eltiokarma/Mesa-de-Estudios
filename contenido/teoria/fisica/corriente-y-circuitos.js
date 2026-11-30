@@ -302,7 +302,10 @@
           const kL = x.de([2, 3, 1 / 2]), kA = x.de([2, 3, 1 / 2]), r0 = x.de([4, 6, 12]), r1 = r0 * kL / kA;
           const dL = kL >= 1 ? `${f(kL)} veces más largo` : 'la mitad de largo', dA = kA >= 1 ? `${f(kA)} veces el área` : 'la mitad del área';
           const uno = rectaVI(r0, `${f(r0)} Ω`);
-          const sentido = r1 > r0 ? 'Creció: pesa más el factor del largo que el del área.' : r1 < r0 ? 'Bajó: pesa más el factor del área que el del largo.' : 'No cambió: los dos factores se cancelan.';
+          // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F35): la comprobación usa los factores del caso; con L/2 y A×2, los dos bajan R a la mitad y ninguno «pesa más».
+          const fac = kL / kA;
+          const sentido = r1 === r0 ? `No cambió: el largo multiplica por ${f(kL, 2)} y el área divide entre lo mismo.`
+            : `${r1 > r0 ? 'Creció' : 'Bajó'}: el largo multiplica por ${f(kL, 2)} y el área divide entre ${f(kA, 2)}, así que R queda multiplicada por ${f(fac, 2)}.`;
           return {
             enunciado: `Un alambre tiene ${f(r0)} Ω. Otro del mismo material es ${dL} y tiene ${dA}. ¿Qué resistencia tiene?`,
             dibujo: { datos: Object.assign(EJE_VI(), { curvas: [uno] }), estado: {} },
@@ -393,7 +396,8 @@
     // Lee (fase 2): contexto y vocabulario. No dice qué marca el voltímetro sin corriente («Predice» lo pregunta).
     lee: {
       tarjetas: [
-        { titulo: 'Pilas y baterías', texto: 'Una pila de linterna dice 1,5 V; la batería de una moto o de un auto, 12 V. Ese número es su fuerza electromotriz, o fem: la energía que da a cada coulomb.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F39): el rótulo es el voltaje nominal; la fem real depende de la química y del estado de carga.
+        { titulo: 'Pilas y baterías', texto: 'Una pila de linterna dice 1,5 V; la batería de una moto o de un auto, 12 V. Ese número es su voltaje nominal, un valor redondo cercano a su fuerza electromotriz, o fem: la energía que da a cada coulomb. La fem real cambia un poco con la química y con la carga que le queda.' },
         { titulo: 'Los bornes', texto: 'Los bornes son los dos extremos de una pila o una batería, donde se conectan los cables: el positivo y el negativo.' },
         { titulo: 'Dos medidores', texto: 'El amperímetro mide corriente y va en serie, en el mismo camino. El voltímetro mide voltaje entre dos puntos y va en paralelo, por fuera.' },
         { titulo: 'Qué mirar', texto: 'El cursor del reóstato corre solo y cambia la resistencia de afuera. Mira lo que marcan el amperímetro y el voltímetro de la pila.' },
@@ -534,7 +538,8 @@
       opciones: [
         { id: 'c', texto: 'Siguen igual', correcta: true },
         { id: 'mas', texto: 'Brillan más: la corriente se reparte entre menos', error: 'C1', siFuera: 'Sería cierto si la pila diera siempre la misma corriente. Da el mismo voltaje.' },
-        { id: 'menos', texto: 'Brillan menos', error: 'C4', siFuera: 'Así pasa en serie, donde comparten el voltaje. En paralelo cada uno tiene los 12 V.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F14): en serie, desenroscar uno apaga a los demás; «brillan menos» no es lo que pasa al quitarlo en serie.
+        { id: 'menos', texto: 'Brillan menos', error: 'C4', siFuera: 'Sería cierto si los otros dos recibieran menos voltaje que antes. En paralelo, cada foco sigue conectado directo a los 12 V de la pila.' },
         { id: 'apaga', texto: 'Se apagan todos', error: 'C5', siFuera: 'Se apagarían en serie, con un solo camino. Aquí cada foco tiene su propio camino.' },
       ],
       dibujo: enParalelo(3, 12, { leer: false }),
