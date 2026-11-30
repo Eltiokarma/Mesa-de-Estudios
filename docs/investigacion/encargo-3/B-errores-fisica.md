@@ -72,7 +72,7 @@ El identificador histórico incluye «circular», pero esta unidad del catálogo
 ### 11 · `fisica.impulso-y-choques`
 
 - **BF15 · Grave · D.** Conservar el momento de cada objeto por separado durante una colisión. **Ejemplo adaptado:** «Cada disco mantiene su propio mv porque el choque es elástico». [P09], discusión de ítems 3 y 11. Sin porcentaje. La conservación corresponde al sistema aislado, no a cada componente.
-- **BF16 · Grave · D.** Igualar impulso cuando coinciden masa y rapidez de llegada, aunque una pelota rebote y otra se adhiera. **Ejemplo adaptado:** «Las dos dan el mismo impulso porque llegan igual». [P09], ítem 23 e entrevistas. Sin porcentaje. La diferencia de velocidades incluye dirección; si se compara fuerza media, también importa el tiempo de contacto.
+- **BF16 · Grave · D.** Igualar impulso cuando coinciden masa y rapidez de llegada, aunque una pelota rebote y otra se adhiera. **Ejemplo adaptado:** «Las dos dan el mismo impulso porque llegan igual». [P09], ítem 23 y entrevistas. Sin porcentaje. La diferencia de velocidades incluye dirección; si se compara fuerza media, también importa el tiempo de contacto.
 
 ### 12 · `fisica.oscilaciones`
 
@@ -124,7 +124,7 @@ El identificador histórico incluye «circular», pero esta unidad del catálogo
 
 ### 23 · `fisica.fisica-moderna`
 
-- **BF31 · Grave · D.** Aumentar la energía de cada fotoelectrón aumentando únicamente la intensidad bajo frecuencia fija. **Ejemplo adaptado:** «Si la frecuencia es inferior al umbral, basta una lámpara más intensa». McKagan et al. (2009) [P21], respuestas de física moderna estadounidense. El artículo identifica la creencia de emisión por intensidad bajo el umbral en **5 % del subgrupo con al menos una respuesta incorrecta**, no del curso completo. Delimitar el régimen fotoeléctrico introductorio de un fotón.
+- **BF31 · Grave · D.** Suponer emisión de fotoelectrones por aumentar la intensidad aunque la frecuencia esté por debajo del umbral. **Ejemplo adaptado:** «Si la frecuencia es inferior al umbral, basta una lámpara más intensa». McKagan et al. (2009) [P21], respuestas de física moderna estadounidense. El artículo identifica la creencia de emisión por intensidad bajo el umbral en **5 % del subgrupo con al menos una respuesta incorrecta**, no del curso completo. Delimitar el régimen fotoeléctrico introductorio de un fotón.
 - **BF32 · Grave · D.** Exigir una diferencia de potencial externa para que se liberen electrones del metal. **Ejemplo adaptado:** «Sin batería no salen electrones aunque la luz supere el umbral». [P21], confusión entre emisión, recolección y aplicación de la ley de Ohm. **42 % del mismo subgrupo con errores** incurrió en razonamientos de esa familia, no necesariamente en esta frase exacta. Distinguir emisión de medición de corriente.
 
 ## Fuentes y poblaciones
