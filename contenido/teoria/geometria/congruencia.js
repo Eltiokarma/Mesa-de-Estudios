@@ -767,6 +767,9 @@
   // por eso se confunden adelante y atrás (Wallach 1940: el giro de la cabeza deshace la duda; la forma de la oreja ayuda
   // algo). La pregunta usa la regla al revés: si ya no llega a la vez, la fuente no equidista y no está en la mediatriz.
   // PA en naranja y PB en turquesa, como en la regla; la mediatriz punteada en tinta.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 21): girar la cabeza
+  // reduce las confusiones pero no las elimina siempre (McAnally y Martin, 2014: «confusions were not entirely
+  // eliminated by head movement»), y la forma de la oreja da pistas propias. Wallach (1940) no se leyó y sale de la fuente.
   const svgOidos = (() => {
     const cx = 160, cy = 138, R = 40, A = [cx - R, cy], B = [cx + R, cy], P = [cx, 30], Q = [cx, 232];
     const oreja = X => `<ellipse cx="${X[0]}" cy="${X[1]}" rx="6" ry="11" fill="currentColor"/>`;
@@ -792,7 +795,7 @@
       ['Mira tu cabeza desde arriba, con los oídos en A y en B. Una fuente P que está justo adelante queda sobre la mediatriz de AB, así que equidista de los dos oídos:',
         { linea: [dO('PA'), ' = ', dI('PB')] },
         'El sonido recorre lo mismo hacia cada oído y llega a la vez, igual que si viniera de justo atrás, que también está sobre la mediatriz.'],
-      'Por eso, con la cabeza quieta, a veces no sabes si un sonido viene de adelante o de atrás, aunque la forma de la oreja ayuda un poco. Los estudios de audición muestran que basta un giro de la cabeza para salir de la duda.',
+      'Por eso, con la cabeza quieta, a veces no sabes si un sonido viene de adelante o de atrás; la forma de la oreja da otras pistas, pero no siempre alcanzan. Los estudios de audición muestran que girar la cabeza reduce esas confusiones, aunque no siempre las elimina.',
     ],
     figura: { svg: svgOidos,
       alt: 'Una cabeza vista desde arriba, con los oídos en A y B y la mediatriz de AB punteada. Una fuente P adelante, sobre la mediatriz, está a la misma distancia de A y de B; otra fuente atrás, también sobre la mediatriz.' },
@@ -809,7 +812,7 @@
       ],
       porque: 'Todo punto de la mediatriz de AB equidista de A y de B, y su sonido llegaría a la vez a los dos oídos. Como ya no llega a la vez, la fuente no equidista: quedó fuera de la mediatriz.',
     },
-    fuente: 'Llegada del sonido a cada oído y confusión de adelante y atrás: H. Wallach, J. Exp. Psychol. 27 (1940); Frontiers in Neurosci. (2014).',
+    fuente: 'Confusión de adelante y atrás y giro de la cabeza: K. McAnally y R. Martin, Frontiers in Neuroscience 8:210 (2014).',
   };
 
   // Idea 4: la antena de Sierpinski (Puente, Romeu, Pous y Cardama, IEEE Trans. Antennas Propag. 46(4), 1998; UPC):
