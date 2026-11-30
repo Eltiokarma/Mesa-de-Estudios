@@ -919,13 +919,19 @@
     // durante la emergencia sanitaria (leído en el resumen de la búsqueda; el PDF de LP Derecho no se pudo abrir desde la
     // sesión). Por eso el 20 × 10 sigue en la pregunta como supuesto («si una mina usara»). La redacción no copia la
     // apertura de Divisibilidad (el 28 de julio que se corre): aquí el ciclo cae justo en semanas.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): hay prueba documental del
+    // régimen 14 × 7, pero no de que sea «común» ni de que los turnos de 12 horas sean una jornada lícita general (14 × 12
+    // entre 3 semanas da 56 horas semanales de promedio). Se quitan «es común» y «con turnos de 12 horas», y queda «se han
+    // utilizado regímenes de 14 días de trabajo y 7 de descanso». La fuente pasa a la Res. 123-2022-SUNAFIL/TFL-Primera
+    // Sala (Empresa Administradora Cerro S.A.C., Pasco), cuyo texto íntegro abrió la verificación; el 20 × 10 es lo que
+    // alegó la empresa en ese expediente, y por eso la pregunta lo sigue planteando como supuesto. La cuenta no cambia.
     mundo: (() => {
       const T = 14, D = 7, ciclo = T + D, S = 7, C2 = 30, m1 = mcm(ciclo, S), m2 = mcm(C2, S);
       return {
         hecho: `El turno ${T} × ${D} cae siempre el mismo día`,
         parrafos: [
-          [`En la minería del Perú es común la jornada atípica de ${T} × ${D}: el trabajador pasa ${T} días en la mina, con turnos de 12 horas, y baja a su casa a descansar ${D} días. `,
-            `Su ciclo dura ${ciclo} días y la semana, ${S}, así que los dos vuelven a empezar juntos por primera vez en su MCM:`,
+          [`En la minería del Perú se han utilizado regímenes de ${T} días de trabajo y ${D} de descanso, que se escriben ${T} × ${D} y alternan semanas en la mina con semanas en casa. `,
+            `El ciclo dura ${ciclo} días y la semana, ${S}, así que los dos vuelven a empezar juntos por primera vez en su MCM:`,
             { linea: [`${ciclo} = ${ciclo / S} × ${S}`, SEP, `MCM(${ciclo}, ${S}) = `, ml(String(m1))] }],
           [`Como ${ciclo} ya es múltiplo de ${S}, cada ciclo dura tres semanas justas, y si el minero sube un lunes, todas sus subidas caen en lunes. `,
             'Su familia puede saber con meses de anticipación qué semanas lo tendrá en casa, porque el calendario de su turno se repite igual cada tres semanas.'],
@@ -943,7 +949,7 @@
           ],
           porque: `${C2} = 2 × 3 × 5 y ${S} es primo, así que el MCM lleva todos esos primos: 2 × 3 × 5 × ${S} = ${m2}. Son ${m2 / C2} ciclos de ${C2} días y ${m2 / S} semanas.`,
         },
-        fuente: 'Turno minero 14 × 7 de 12 horas: Perú Gestiona (2026); jornadas atípicas: TC, Exp. 4635-2004-AA; Sunafil, Res. 123-2022-TFL.',
+        fuente: 'Res. 123-2022-SUNAFIL/TFL-Primera Sala (Empresa Administradora Cerro, Pasco): régimen 14 × 7 y el 20 × 10 que alegó la empresa.',
       };
     })(),
     // Así se resuelve: el cuadrado más pequeño con losetas. «Ahora tú» pide el primer boleto con los dos premios, la hora
