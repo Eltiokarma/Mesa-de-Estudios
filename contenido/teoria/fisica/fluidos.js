@@ -195,7 +195,8 @@
       opciones: [
         { id: 'c', texto: '2 cm', correcta: true },
         { id: 'igual', texto: '0 cm: quedan al mismo nivel', error: 'FL-MISMO-NIVEL', siFuera: 'El mismo nivel vale con un solo líquido. Con dos densidades, la columna liviana es más alta.' },
-        { id: 'diez', texto: '10 cm', error: 'FL-OTRO-LADO', siFuera: 'Eso supone que el agua no se movió. El agua del otro lado sube 8 cm.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F09): 8 cm es la diferencia entre la superficie del agua y el borde de abajo del aceite, no lo que sube el agua.
+        { id: 'diez', texto: '10 cm', error: 'FL-OTRO-LADO', siFuera: 'Sería cierto si el agua no se moviera. El aceite la empuja: en la otra rama, el agua queda 8 cm más arriba que el borde de abajo del aceite.' },
         { id: 'ocho', texto: '8 cm', error: 'FL-RESTA', siFuera: 'Ese es el desnivel del agua entre las dos ramas, no el del aceite.' },
       ],
       dibujo: { datos: Object.assign(figuraU(0.1, 0, { puntos: false, cotas: false }), {}), estado: {} },
@@ -208,7 +209,8 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'A y B están a la misma altura y en el mismo líquido conectado.', ecuacion: [{ sub: [p, 'A'] }, ' = ', { sub: [p, 'B'] }] },
         { estado: { corte: 2 }, texto: 'Sobre A hay 10 cm de aceite.', ecuacion: [{ sub: [p, 'A'] }, ' = 800 · 10 · 0,10 = 800 Pa'] },
-        { estado: { corte: 3 }, texto: 'Sobre B, el agua que subió: la misma presión pide 8 cm.', ecuacion: [h, ' = ', { frac: ['800', '1000 · 10'] }, ' = 0,08 m'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F09): con ramas de igual grosor, el agua sube 4 cm y el borde del aceite baja 4 cm; los 8 cm son la diferencia entre ambos.
+        { estado: { corte: 3 }, texto: 'Sobre B hay agua hasta su superficie, y la misma presión pide 8 cm. Con ramas iguales, esa superficie subió 4 cm y el borde de abajo del aceite bajó 4 cm.', ecuacion: [h, ' = ', { frac: ['800', '1000 · 10'] }, ' = 0,08 m'] },
         { estado: { corte: 3 }, texto: 'El barómetro es lo mismo: el aire de afuera equilibra la columna.', ecuacion: [p0, ' = ', { sub: ['ρ', 'Hg'] }, ' g ', h, '   →   76 cm en Lima'] },
       ],
     },
@@ -559,7 +561,8 @@
       }],
     },
     predice: {
-      pregunta: 'Agua que fluye pasa de un tramo ancho a uno de la mitad del área. En el tramo angosto, ¿la presión del agua es mayor, igual o menor?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F10): la comparación de presiones por rapidez pide igual altura: el tubo es horizontal.
+      pregunta: 'En un tubo horizontal, el agua pasa de un tramo ancho a uno de la mitad del área. En el tramo angosto, ¿la presión del agua es mayor, igual o menor?',
       opciones: [
         { id: 'c', texto: 'Menor', correcta: true },
         { id: 'mayor', texto: 'Mayor: el agua va más apretada', error: 'BE-APRIETA', siFuera: 'Apretada parece, cierto. Pero el agua se acelera, y para acelerar la presión de atrás tiene que ser mayor.' },
@@ -580,9 +583,10 @@
       ],
     },
     regla: {
-      texto: 'Ecuación de continuidad: el caudal se conserva; donde el tubo es angosto, el líquido va más rápido. Principio de Bernoulli: donde va más rápido, la presión es menor.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F10): «menor presión donde va más rápido» vale a igual altura y sin bomba entre los puntos; si baja 1 m, con 1 y 2 m/s, la presión sube 8500 Pa.
+      texto: 'Ecuación de continuidad: el caudal se conserva; donde el tubo es angosto, el líquido va más rápido. Principio de Bernoulli: a la misma altura, donde va más rápido, la presión es menor.',
       ecuacion: [{ llave: [{ sub: ['A', '1'] }, { sub: [v, '1'] }], nota: 'el caudal' }, ' = ', { sub: ['A', '2'] }, { sub: [v, '2'] }, '   ·   ', p, ' + ', { llave: ['½ρ', { sup: [v, '2'] }], nota: 'por ir rápido', color: 'c-o' }, ' + ρg', h, ' = constante'],
-      condicion: 'flujo estacionario, incompresible y sin viscosidad, siguiendo una misma línea de flujo. g = 10 m/s².',
+      condicion: 'el flujo es estacionario, incompresible y sin viscosidad, se sigue una misma línea de flujo y no hay bomba entre los dos puntos. Si cambia la altura, también entra ρgh. g = 10 m/s².',
     },
     ahoraTu: {
       generar(s) {
