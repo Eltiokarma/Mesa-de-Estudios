@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 30
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 41
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 43
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -491,7 +491,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -1388,7 +1388,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 49
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1451,7 +1451,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -1501,7 +1501,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1548,7 +1548,7 @@
        "energia-ionizacion": "Energía de ionización y afinidad electrónica",
        "electronegatividad": "Electronegatividad y carácter metálico"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/propiedades-periodicas.js"
     },
@@ -1604,7 +1604,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 54
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1655,7 +1655,7 @@
        "forma-polaridad": "Polaridad de la molécula",
        "fuerzas-intermoleculares": "Fuerzas entre moléculas"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -2956,7 +2956,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 44
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
@@ -3010,7 +3010,7 @@
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js"
     },
@@ -3125,7 +3125,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 71
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3586,7 +3586,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -3818,7 +3818,7 @@
        "reparto": "Repartir según pesos",
        "compania": "Capital por tiempo"
       },
-      "terminos": 30
+      "terminos": 28
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -4235,7 +4235,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 42
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4351,7 +4351,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 48
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4523,7 +4523,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },
@@ -4781,7 +4781,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4885,7 +4885,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 58
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -4938,7 +4938,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 64
+      "terminos": 63
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
@@ -5042,7 +5042,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 72
+      "terminos": 74
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5742,7 +5742,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 34
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -6742,7 +6742,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 40
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6864,7 +6864,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 27
+      "terminos": 26
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -7037,7 +7037,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7599,7 +7599,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 36
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7638,7 +7638,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 28
+      "terminos": 27
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
