@@ -573,7 +573,9 @@
     ],
     figura: ATOMO({ atomos: [{ Z: 53, N: 74, e: null, titulo: 'yodo-127', rotulo: 'A = 127' }, { Z: 53, N: 78, e: null, titulo: 'yodo-131', rotulo: 'A = 131' }] }),
     pregunta: {
-      texto: 'Ante un accidente así, la OMS recomienda tomar a tiempo pastillas de yoduro de potasio, que llevan yodo-127. ¿Por qué protegen la tiroides?',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la pastilla solo se toma si lo
+      // indican las autoridades de salud ante yodo radiactivo (CDC), para no leerse como consejo de automedicación.
+      texto: 'Ante un escape de yodo radiactivo, y solo si lo indican las autoridades de salud, se toman pastillas de yoduro de potasio, que llevan yodo-127. ¿Por qué protegen la tiroides?',
       opciones: [
         { id: 'c', texto: 'La tiroides se llena de yodo común y guarda menos yodo-131', correcta: true },
         { id: 'anula', texto: 'El yodo común anula la radiación que suelta el yodo-131', error: 'QM-ISOTOPO-ANULA',
@@ -583,7 +585,7 @@
       ],
       porque: 'Los dos son isótopos del yodo, con 53 protones, y reaccionan igual: la tiroides no elige entre ellos. Si ya está llena de yodo-127, le queda poco sitio para el yodo-131.',
     },
-    fuente: 'Yoduro de potasio ante el yodo-131 y cáncer de tiroides tras Chernóbil (más de 6000 casos hasta 2005): OMS.',
+    fuente: 'Yoduro de potasio, solo por indicación sanitaria: CDC (2025). Cáncer de tiroides tras Chernóbil (más de 6000 casos): OMS.',
   };
 
   const nucleo = {
@@ -1401,13 +1403,22 @@
   // idea 1 de «Tabla periódica» («Tres gases tranquilos… ¿Será casualidad?»), y una pregunta que ya decía que el átomo de
   // 10 electrones «tampoco reacciona» le quitaba la sorpresa a esa tarjeta. La pregunta pasa al tercer electrón del litio,
   // que no cabe en el nivel 1 (ni el 32 de Predice ni el electrón 37 de la idea 4).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): se reemplaza entero el Hindenburg.
+  // Era un accidente con 36 muertos (35 a bordo y uno en tierra), fuera de los criterios de la app, y su explicación
+  // («el hidrógeno arde porque cada átomo deja un sitio libre») era falsa: el gas era H₂, cuyos átomos ya comparten su
+  // par. Nuevo hecho: el helio de los cohetes. La NASA usa helio para purgar los sistemas de hidrógeno líquido y
+  // presurizar los tanques de combustible criogénico: sigue siendo gas junto al hidrógeno líquido y no reacciona con él.
+  // La regla lo explica: el helio llena su único nivel con dos electrones y no le queda sitio para compartir; el átomo de
+  // hidrógeno tiene uno y deja un sitio libre, por eso dos hidrógenos se juntan en H₂. Fuentes: NASA, Kennedy Space
+  // Center, Propellants and Life Support Branch (helio inerte para purgar sistemas de hidrógeno y presurizar); NASA Tech
+  // Brief de 1970 (el mayor uso de helio de la NASA es purgar y presurizar propelentes criogénicos).
   const MUNDO_CUANTICOS = {
-    hecho: 'El Hindenburg ardió porque iba inflado con hidrógeno',
+    hecho: 'El helio acompaña al hidrógeno líquido de los cohetes',
     parrafos: [
-      'El 6 de mayo de 1937, el dirigible Hindenburg se incendió al aterrizar en Estados Unidos, y murieron 36 de las 97 personas que llevaba. Iba inflado con hidrógeno, que arde al juntarse con el oxígeno del aire, aunque lo habían diseñado para llevar helio, un gas que no arde.',
-      ['En el nivel 1, ℓ solo puede valer 0, así que ese piso tiene un único orbital, el 1s, y guarda dos electrones:',
+      'Muchos cohetes que queman hidrógeno líquido también necesitan otro gas, el helio. En la NASA, ese gas sirve para limpiar los tanques y las tuberías del hidrógeno antes de llenarlos, y para mantener la presión de los tanques mientras el combustible sale hacia los motores. El helio sigue siendo gas junto al hidrógeno líquido y no reacciona con él.',
+      ['En el nivel 1, ℓ solo vale 0: hay un único orbital, el 1s, con sitio para dos electrones:',
         { linea: ['n = 1:  2 · 1² = ', Ee('2 electrones')] },
-        'El helio tiene dos electrones y llena ese nivel: no le sobra ni le falta ninguno para compartir. El hidrógeno tiene uno solo y deja libre un sitio, que llena al unirse con el oxígeno del aire.'],
+        'El helio tiene dos y llena ese nivel, así que no le queda sitio para compartir. Un átomo de hidrógeno tiene uno solo y deja un sitio libre, por eso dos hidrógenos comparten sus electrones en la molécula H₂.'],
     ],
     figura: HOTEL([{ nombre: '1s', e: 2 }], { rotulo: 'Helio: el piso 1, lleno con dos' }),
     pregunta: {
@@ -1421,7 +1432,7 @@
       ],
       porque: 'En el nivel 1, ℓ solo vale 0: hay un orbital, el 1s, y caben 2 · 1² = 2 electrones. El litio ya los ocupa con dos, y su tercer electrón tiene que ir al nivel 2.',
     },
-    fuente: 'Hindenburg (1937, 36 muertos de 97, inflado con hidrógeno): History.com y World History Encyclopedia.',
+    fuente: 'Helio para purgar y presurizar los tanques de hidrógeno de los cohetes: NASA, Kennedy Space Center.',
   };
 
   const cuanticos = {
@@ -1836,15 +1847,18 @@
     hecho: 'El americio de los detectores se halló moviendo una fila',
     parrafos: [
       'Muchos detectores de humo, los que se ponen en el techo de casas y oficinas, llevan una pizca de americio-241, un elemento que se fabrica en reactores nucleares. El químico Glenn Seaborg y su equipo lo identificaron en 1944, después de fallar mientras lo buscaban con la química de otros metales.',
-      ['Hasta entonces, la tabla ponía al uranio debajo del wolframio, como si en la fila 7 se llenara el 6d. Pero después del 7s el 5f empata con el 6d y gana por su menor n:',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): se separa el hallazgo histórico
+      // (Seaborg propuso la serie por analogía química) de la regla aproximada n + ℓ, que tiene excepciones al comienzo de
+      // las series.
+      ['Hasta entonces, la tabla ponía al uranio debajo del wolframio, como si en la fila 7 se llenara el 6d. En el esquema n + ℓ, el 5f empata con el 6d y va primero por su menor n:',
         { linea: ['7s: 7 + 0 = 7'] },
         { linea: ['5f: 5 + 3 = 8   ·   6d: 6 + 2 = 8'] },
-        'Seaborg propuso que desde ahí se llena el 5f, un subnivel f como el que llenan las tierras raras en la fila 6.'],
-      'Con esa idea buscaron el elemento 95 con la química del europio, la tierra rara que tiene su mismo lugar en la fila de arriba, y así lo separaron: era el americio.',
+        'La suma coincide con lo que propuso Seaborg: desde el actinio se llena el 5f, como las tierras raras llenan el 4f.'],
+      'Seaborg no partió de la suma, sino de la química: esos elementos se parecían a las tierras raras. Por eso buscaron el elemento 95 con la química del europio, que tiene su mismo lugar en la fila de arriba, y así lo separaron: era el americio.',
     ],
     figura: HOTEL([{ nombre: '7s', e: 2 }, { nombre: '5f', e: 7 }, { nombre: '6d', e: 0, vacia: true }], { precios: true, rotulo: 'Americio: [Rn] 7s² 5f⁷' }),
     pregunta: {
-      texto: 'En la fila 6, la del oro, primero se llena el 6s, que cuesta 6 + 0 = 6. ¿Qué subnivel se llena después?',
+      texto: 'En la fila 6, la del oro, primero se llena el 6s, que cuesta 6 + 0 = 6. Según el esquema n + ℓ, ¿qué subnivel se llena después?',
       opciones: [
         { id: 'c', texto: 'El 4f, que empata con el 5d y tiene menor n', correcta: true },
         { id: '6p', texto: 'El 6p, porque está en el mismo piso que el 6s', error: 'QM-PISO-ANTES',
@@ -2217,10 +2231,13 @@
   const MUNDO_IONES = {
     hecho: 'El bloqueador de óxido de zinc se ve blanco',
     parrafos: [
-      'En el altiplano, donde el sol de mediodía quema la piel más rápido que en la costa, muchos bloqueadores llevan óxido de zinc, el polvo que pinta de blanco la crema. Ese polvo absorbe casi toda la luz ultravioleta, que es la que quema, y devuelve la luz visible de todos los colores, por eso se ve blanco.',
-      ['En ese óxido, el zinc está como Zn²⁺: pierde primero los dos electrones del 4s, el nivel más alto, y conserva lleno el 3d:',
+      'En el altiplano, donde el sol de mediodía quema la piel más rápido que en la costa, muchos bloqueadores llevan óxido de zinc, el polvo que suele pintar de blanco la crema. Ese polvo absorbe casi toda la luz ultravioleta, que es la que quema, y sus granitos devuelven toda la luz visible, por eso se ve blanco.',
+      ['En ese óxido, el zinc está como Zn²⁺: pierde los dos electrones del 4s, el nivel más alto, y conserva lleno el 3d:',
         { linea: ['Zn: [Ar] 4s² 3d¹⁰   ·   ', 'Zn²⁺: [Ar] 3d¹⁰'] },
-        'Para absorber luz, un electrón tiene que saltar a un sitio libre, y como el 3d está lleno, el más cercano queda tan arriba que solo la luz ultravioleta paga ese salto.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la absorción del ZnO sólido se
+        // explica con sus bandas (Cole y otros, 2016), no con el orbital vacío más próximo de un Zn²⁺ aislado. Lo que sí sale
+        // de la regla: con el 3d lleno no hay saltos dentro del 3d, que son los que dan color a otros iones.
+        'Con el 3d lleno, ningún electrón salta dentro del 3d, como en los iones de color. En el cristal, los sitios libres más cercanos quedan mucho más arriba, y solo la luz ultravioleta paga ese salto.'],
     ],
     figura: CAJAS([{ nombre: '4s', e: 2, cajas: 1, sale: 2 }, { nombre: '3d', e: 10, cajas: 5 }], { rotulo: 'Zn²⁺: [Ar] 3d¹⁰, lleno' }),
     pregunta: {
@@ -2228,11 +2245,12 @@
       opciones: [
         { id: 'c', texto: 'Un sitio libre en su 3d, que queda con 9 electrones', correcta: true },
         { id: 'ultimo', texto: 'Electrones en el 4s, porque pierde primero los del 3d', error: 'QM-ULTIMO',
-          siFuera: 'Es cierto que en el cobre el 3d se llenó después del 4s. Pero quitar electrones no deshace el llenado: el Cu²⁺ pierde primero el del 4s, el nivel más alto, y uno del 3d, que queda con 9.' },
+          siFuera: 'Es cierto que en el cobre el 3d se llenó después del 4s. Pero quitar electrones no deshace el llenado: el Cu²⁺ pierde primero el del 4s, el más alto, y uno del 3d, que queda con 9.' },
         { id: 'sulfato', texto: 'Nada: el azul lo pone el sulfato, no el cobre', error: 'QM-COLOR-ANION',
           siFuera: 'Es cierto que el sulfato también está en el líquido. Pero el sulfato de zinc, con el mismo sulfato, da un líquido transparente: el azul viene del Cu²⁺, que tiene un sitio libre en su 3d.' },
       ],
-      porque: 'El cobre es [Ar] 4s¹ 3d¹⁰, y el Cu²⁺ pierde el del 4s, el nivel más alto, y uno del 3d. Su 3d queda con 9 y un sitio libre tan cerca que la luz visible alcanza para el salto.',
+      // Auditoría de fuentes (30 nov): el sitio libre permite saltos dentro del 3d, entre niveles que el agua separa un poco.
+      porque: 'El Cu²⁺ pierde el electrón del 4s y uno del 3d. Con un sitio libre en el 3d, un electrón salta dentro del 3d, entre niveles que el agua separa un poco, y le basta la luz visible.',
     },
     fuente: 'Óxido de zinc, filtro que absorbe el ultravioleta: Cole y otros, Photodermatol. Photoimmunol. Photomed. (2016).',
   };
@@ -2621,7 +2639,10 @@
   const MUNDO_HUND = {
     hecho: 'El gadolinio aclara las imágenes de una resonancia magnética',
     parrafos: [
-      'Para ver mejor un tumor o una inflamación en una resonancia magnética, en el hospital inyectan un contraste con gadolinio, una de las tierras raras. En el mundo se hacen decenas de millones de estos estudios cada año, porque el gadolinio hace que los tejidos a los que llega se vean más claros en la imagen.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el aclarado vale en las imágenes
+      // T1 (De León-Rodríguez y otros, 2015); el gadolinio va sujeto a otra molécula, no suelto; sin la cifra anual, que no
+      // se verificó.
+      'Para ver mejor un tumor o una inflamación en una resonancia magnética, en el hospital a veces inyectan un contraste con gadolinio, una de las tierras raras, sujeto a otra molécula que lo lleva. En el tipo de imagen que se llama T1, los tejidos a los que llega el contraste se ven más claros.',
       ['En el contraste, el gadolinio está como ion Gd³⁺, con siete electrones en el 4f:',
         { linea: ['Gd³⁺: [Xe] 4f⁷'] },
         'Como el 4f tiene siete orbitales, por la regla de Hund cada electrón ocupa una caja vacía y los siete quedan solos, el máximo posible. Sus imanes no se anulan, así que el Gd³⁺ es muy paramagnético y cambia cómo responde el agua cercana.'],
@@ -2638,7 +2659,7 @@
       ],
       porque: 'Con 14 electrones, después de poner uno en cada una de las 7 cajas, cada caja recibe un segundo de espín opuesto: no queda ninguno solo y el Lu³⁺ es diamagnético.',
     },
-    fuente: 'Gd³⁺ (4f⁷, siete electrones solos) en los contrastes de resonancia magnética: revisiones en PMC, NIH.',
+    fuente: 'Gd³⁺ (4f⁷, siete solos) y el aclarado en imágenes T1: De León-Rodríguez y otros, J. Magn. Reson. Imaging (2015).',
   };
 
   const desapareados = {
