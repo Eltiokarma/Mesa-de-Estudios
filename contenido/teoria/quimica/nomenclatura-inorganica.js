@@ -259,7 +259,8 @@
       ],
       porque: 'Los cuatro oxígenos aportan −8 y la suma debe dar −2, la carga del ion, así que el cromo tiene +6. Por eso a ese cromo se le llama cromo(VI) o hexavalente.',
     },
-    fuente: 'Sulfato básico de cromo en curtiembres: Rev. Soc. Quím. Perú; cromo(VI) en el grupo 1 de la IARC y cromo(III) en el grupo 3.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): investigación peruana original.
+    fuente: 'Sulfato básico de cromo en curtiembres: Rev. Investig. Altoandinas (2025); cromo(VI), grupo 1, y cromo(III), grupo 3: IARC.',
   };
 
   const oxidacion = {
@@ -811,28 +812,34 @@
   // ya la regla de la idea y el juego lo pide antes de llegar aquí; el texto no da nada que la regla no haya dado, y el
   // hidruro del texto (CaH₂) no está entre los de «Ahora tú» (AlH₃, KH, BaH₂, LiH).
   const OX_CAH2 = M.oxidacion('CaH2').valor, OX_CH4 = M.oxidacion('CH4').valor;
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la regla «dos H con +1 no
+  // forman H₂» era falsa en general (el reformado del metano con vapor saca H₂ de H con +1, si otro átomo se oxida), y la
+  // pregunta deducía la reactividad del signo del EO. Ahora la pregunta pide solo el EO del H en el CH₄. Se quita la
+  // historia de Hydrolith «durante décadas», sin fuente primaria, y el «basta echarle agua», que invitaba a probarlo: el
+  // uso queda en el generador de campaña del ejército de EE. UU. (TM 11-2413, generador ML-303/TM: hidruro de calcio y
+  // agua para inflar globos meteorológicos), con la advertencia del gas inflamable (NOAA, CAMEO Chemicals).
   const MUNDO_HIDRURO = {
-    hecho: 'Un polvo que infla globos al mojarse',
+    hecho: 'Un polvo con el que se inflaban globos meteorológicos',
     parrafos: [
-      'Para inflar globos meteorológicos lejos de una fábrica de gas, durante décadas se usó hidruro de calcio, CaH₂, un polvo que se vendía con el nombre de Hydrolith. Basta echarle agua para que suelte hidrógeno, un gas mucho más liviano que el aire; como reacciona con el agua, el polvo se guarda lejos de la humedad.',
+      'Para inflar globos meteorológicos lejos de una fábrica de gas, el ejército de Estados Unidos usó generadores de campaña cargados con hidruro de calcio, CaH₂. Con el agua, ese polvo suelta hidrógeno, un gas mucho más liviano que el aire y que arde con facilidad; por eso lo maneja solo personal entrenado y se guarda lejos de la humedad.',
       ['El hidrógeno sale de dos lados: del hidruro, donde el calcio le cedió un electrón a cada H, y del agua, donde el H está unido al oxígeno:',
         { linea: [`CaH₂: Ca ${sg(OX_CAH2.Ca)}, H `, Eo(sg(OX_CAH2.H)), SEP, 'H₂O: H ', Eo('+1'), ', O −2'] },
-        'Un H con −1 y otro con +1 se juntan en una molécula de H₂, con EO 0, y así el hidruro suelta hidrógeno al tocar el agua.'],
+        'Un H con −1 le pasa su electrón de más a un H con +1, y los dos quedan con EO 0 en una molécula de H₂.'],
     ],
     figura: fichas([{ t: `Ca ${sg(OX_CAH2.Ca)}`, carga: OX_CAH2.Ca, n: 1, color: 'o' }, { t: `H ${sg(OX_CAH2.H)}`, carga: OX_CAH2.H, n: 2, color: 'f' }],
       { neta: 'suma de los EO', alt: `Fichas del CaH₂: un calcio con ${sg(OX_CAH2.Ca)} y dos hidrógenos con ${sg(OX_CAH2.H)}; la suma de los EO es 0.` }),
     pregunta: {
-      texto: 'El metano, CH₄, también es un compuesto del hidrógeno, pero no suelta H₂ cuando se moja. ¿Por qué?',
+      texto: 'En el metano, CH₄, el hidrógeno está unido al carbono, un no metal. ¿Qué EO tiene ese hidrógeno?',
       opciones: [
-        { id: 'c', texto: `Junto al carbono, un no metal, su H tiene ${sg(OX_CH4.H)}, como en el agua`, correcta: true },
-        { id: 'signo', texto: 'Su H tiene −1, pero el carbono lo retiene más que el calcio', error: 'QM-HIDRURO-SIGNO',
-          siFuera: 'Es cierto que al CH₄ a veces se le llama hidruro, como al CaH₂. Pero el H tiene −1 solo junto a un metal que le cede un electrón, y el carbono es un no metal.' },
-        { id: 'cuenta', texto: 'Tiene cuatro H, el doble que el CaH₂, y eso lo vuelve estable', error: 'QM-CUENTA-H',
-          siFuera: 'Es cierto que el CH₄ tiene el doble de H. Pero no decide cuántos H hay, sino qué EO tiene cada uno, y eso depende de a quién está unido el hidrógeno.' },
+        { id: 'c', texto: `${sg(OX_CH4.H)}, como en el agua`, correcta: true },
+        { id: 'signo', texto: '−1, como en el CaH₂', error: 'QM-HIDRURO-SIGNO',
+          siFuera: 'Es cierto que al CH₄ a veces se le llama hidruro. Pero el H tiene −1 solo junto a un metal que le cede un electrón, y el carbono, un no metal, atrae los electrones más que el H.' },
+        { id: 'cero', texto: '0, porque el metano no tiene carga', error: 'QM-EO-CARGA',
+          siFuera: 'Es cierto que el metano es neutro. Pero 0 es la suma de todos los EO, no el EO del hidrógeno: los cuatro H y el carbono aportan cada uno su parte.' },
       ],
-      porque: 'El H tiene −1 solo junto a un metal, que le cede un electrón. Junto al carbono, un no metal, tiene +1, igual que en el agua, y dos H con +1 no forman H₂.',
+      porque: 'Junto a un metal, como el calcio, el H recibe un electrón y tiene −1. Junto al carbono, un no metal que atrae los electrones más que él, el H tiene +1, igual que en el agua.',
     },
-    fuente: 'Hidruro de calcio (Hydrolith) para inflar globos meteorológicos: «Calcium hydride», Wikipedia; generador de hidrógeno, CSULB.',
+    fuente: 'Generador de hidrógeno con hidruro de calcio para globos meteorológicos: Ejército de EE. UU., TM 11-2413; NOAA, CAMEO.',
   };
 
   const peroxidos = {
@@ -1086,7 +1093,10 @@
   const MUNDO_CAL = {
     hecho: 'La cal que pela el maíz del mote',
     parrafos: [
-      'Para preparar mote pelado, en casas y en plantas de la sierra se cocina el maíz con cal hasta que la cáscara del grano se suelta, y después se lava varias veces para quitarle la cal. La cal viva es óxido de calcio, CaO, y al echarla en el agua de la olla se vuelve cal apagada.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): sin la receta de echar
+      // cal viva en la olla: la hidratación suelta calor y la cal es cáustica (NIOSH); solo cal de grado alimentario. Sin
+      // «de la sierra»: el estudio citado es de Salta (Argentina), y el boletín de PromPerú no se localizó.
+      'Para preparar mote pelado, el maíz se cocina con cal hasta que se suelta la cáscara del grano. La cal viva es óxido de calcio, CaO, y con el agua se vuelve cal apagada y suelta mucho calor; como quema la piel, se maneja con cuidado, y para comer solo sirve la de grado alimentario.',
       ['El calcio es un metal, así que su óxido es básico y con agua forma un hidróxido, con un OH⁻ por cada unidad de EO del calcio:',
         { linea: ['CaO + H₂O → ', Ca_('Ca'), An('(OH)₂')] },
         'Esos OH⁻ vuelven básica el agua de cocción, y es esa base la que ablanda la cáscara del maíz hasta que se desprende al frotarlo.'],
@@ -1104,7 +1114,7 @@
       ],
       porque: 'Al sumar el agua, el óxido gana átomos, pero el calcio no cambia de EO: sigue con +2, y por eso lleva dos OH⁻, uno por cada unidad de su EO.',
     },
-    fuente: 'Pelado del maíz para mote con cal: PromPerú, boletín del maíz mote; Archivos Latinoamericanos de Nutrición (2003).',
+    fuente: 'Maíz tratado con cal para mote: Archivos Latinoamericanos de Nutrición (2003); cal viva y agua: NIOSH, Pocket Guide.',
   };
 
   const funciones = {
@@ -1403,7 +1413,8 @@
       ],
       porque: 'La terminación -⁠ato sale de un ácido -⁠ico, y el ácido sulfúrico, H₂SO₄, tiene oxígeno: al soltar sus dos H⁺ deja el anión SO₄²⁻, el sulfato.',
     },
-    fuente: 'Clorato de sodio para blanquear pulpa: EPA (2023) y Nouryon; su toxicidad: OEHHA (California).',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el informe de la EPA es de 2022.
+    fuente: 'Clorato de sodio para blanquear pulpa: EPA (2022) y Nouryon; su toxicidad: OEHHA (California).',
   };
 
   const sales = {
@@ -1651,7 +1662,10 @@
   const MUNDO_HORNEAR = {
     hecho: 'El polvo de hornear trae su propio ácido',
     parrafos: [
-      'El bicarbonato solo no hace crecer bien un queque, porque necesita un ácido de la receta, como el del yogur, para soltar su gas. El polvo de hornear trae ese ácido en el mismo sobre: además del bicarbonato lleva fosfato monocálcico o pirofosfato ácido de sodio, que actúan al mojarse o al calentarse.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el bicarbonato solo también
+      // suelta CO₂ al calentarse (2 NaHCO₃ → Na₂CO₃ + CO₂ + H₂O; ICSC 1044), pero la mitad del gas y con un resto alcalino;
+      // con un ácido suelta un CO₂ por cada NaHCO₃, el doble. El ácido no es un requisito absoluto para soltar gas.
+      'Con el calor del horno, el bicarbonato suelta algo de gas, pero deja un sabor jabonoso y no hace crecer bien un queque. Con un ácido, como el del yogur, suelta hasta el doble. El polvo de hornear trae ese ácido en el sobre: fosfato monocálcico o pirofosfato ácido de sodio, que actúan al mojarse o al calentarse.',
       ['Esas dos son sales ácidas: su anión todavía tiene H del ácido del que viene, y en la masa húmeda los suelta como H⁺, igual que un ácido; el fosfato monocálcico, por ejemplo, se escribe así:',
         { linea: [Ca_('Ca'), An('(H₂PO₄)₂'), SEP, M.nombrar('Ca(H2PO4)2').tradicional] },
         'Esos H⁺ son los que el bicarbonato necesitaba, y por eso con polvo de hornear basta agregar leche o agua, sin otro ácido.'],
@@ -1671,7 +1685,7 @@
       ],
       porque: 'Una sal ácida conserva H en su anión y los puede soltar como H⁺. En el NaH₂PO₄, el H₂PO₄⁻ guarda dos H del ácido fosfórico; los H del agua de un hidrato o de un OH⁻ no cuentan.',
     },
-    fuente: 'Sales ácidas del polvo de hornear: LibreTexts, Química de la cocina (5.5); ficha técnica del polvo para hornear Fleischmann.',
+    fuente: 'Sales ácidas del polvo de hornear: LibreTexts, Química de la cocina (5.5); bicarbonato al calentarse: OIT/OMS, ICSC 1044.',
   };
 
   const especiales = {
