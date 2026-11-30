@@ -109,7 +109,7 @@
        "areas-volumenes": "Áreas y volúmenes",
        "homogeneidad": "Análisis dimensional"
       },
-      "terminos": 33
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/fisica/magnitudes-y-vectores.js"
     },
@@ -955,7 +955,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 26
+      "terminos": 28
      }
     },
     {
@@ -1114,7 +1114,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -1216,7 +1216,7 @@
        "lente-delgada": "Lentes: todos llegan juntos",
        "fabricante": "Curvatura, índice y dioptrías"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -1269,7 +1269,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 41
+      "terminos": 40
      }
     }
    ]
@@ -1388,7 +1388,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 48
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1451,7 +1451,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -1501,7 +1501,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1604,7 +1604,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1882,7 +1882,7 @@
        "pureza-rendimiento": "Pureza y rendimiento recortan",
        "masa-equivalente": "Equivalente: lo que se intercambia"
       },
-      "terminos": 25
+      "terminos": 24
      }
     },
     {
@@ -1988,7 +1988,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y rocío"
       },
-      "terminos": 31
+      "terminos": 30
      }
     },
     {
@@ -2293,7 +2293,7 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 47
+      "terminos": 46
      }
     },
     {
@@ -2404,7 +2404,7 @@
        "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
        "productos-naturales": "Familias por estructura, no por origen"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -2456,7 +2456,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -2512,7 +2512,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 46
+      "terminos": 47
      }
     }
    ]
