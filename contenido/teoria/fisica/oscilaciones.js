@@ -127,7 +127,8 @@
         { estado: { corte: 1 }, texto: 'En x = 0,1 m el resorte tira con F = −k x = −5 N.', ecuacion: [a, ' = ', { frac: ['−5', '0,5'] }, ' = −10 m/s²'] },
         { estado: { corte: 2 }, texto: 'a es proporcional a x y de signo contrario: una recta.', ecuacion: [a, ' = −', { frac: ['k', 'm'] }, ' ', x, ' = −100 ', x] },
         { estado: { corte: 3 }, texto: 'En el centro a = 0; en los extremos, la mayor.', ecuacion: [{ sub: [a, 'máx'] }, ' = 100 · 0,2 = 20 m/s²'] },
-        { estado: { corte: 3 }, texto: 'Una fuerza recuperadora, que siempre apunta al centro, produce un vaivén: un MAS.', ecuacion: ['ω = √(k/m) = 10 rad/s'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F05): no basta que la fuerza sea recuperadora; para un MAS tiene que ser proporcional a −x.
+        { estado: { corte: 3 }, texto: 'Una fuerza recuperadora que crece en proporción a x produce un MAS. Si apunta al centro pero no es proporcional a x, el vaivén no es un MAS.', ecuacion: ['ω = √(k/m) = 10 rad/s'] },
       ],
     },
     regla: {
@@ -650,14 +651,16 @@
       datos: ejeE({ puntos: [{ x: 0.2, y: 1, rotulo: 'U', desde: 1 }, { x: 0, y: 1, rotulo: 'todo K', desde: 2 }, { x: 0.1414, y: 0.5, rotulo: 'mitad y mitad', guias: true, desde: 3 }] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'En el extremo, v = 0: toda la energía es del resorte.', ecuacion: ['E = ½ k ', { sup: ['A', '2'] }, ' = ½ · 50 · ', { sup: ['0,2', '2'] }, ' = 1 J'] },
-        { estado: { corte: 2 }, texto: 'En el centro el resorte no está estirado: toda es cinética.', ecuacion: ['½ m ', { sub: [v, 'máx'] }, '²', ' = 1 J'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F06): vale para el resorte horizontal; en el vertical, el equilibrio ya tiene el resorte estirado mg/k.
+        { estado: { corte: 2 }, texto: 'En el centro, el resorte horizontal no está estirado ni encogido: toda la energía es cinética.', ecuacion: ['½ m ', { sub: [v, 'máx'] }, '²', ' = 1 J'] },
         { estado: { corte: 3 }, texto: 'U crece con x²: la mitad de la energía está a 0,14 m.', ecuacion: ['½ · 50 · ', { sup: [x, '2'] }, ' = 0,5   →   ', x, ' = ', { frac: ['A', '√2'] }] },
       ],
     },
     regla: {
       texto: 'En el MAS la energía total no cambia: se reparte entre la del resorte, que crece con x², y la cinética del bloque.',
       ecuacion: [{ llave: ['½ k ', { sup: ['A', '2'] }], nota: 'total' }, ' = ', { llave: ['½ k ', { sup: [x, '2'] }], nota: 'del resorte', color: 'c-i' }, ' + ', { llave: ['½ m ', { sup: [v, '2'] }], nota: 'del bloque', color: 'c-o' }],
-      condicion: 'sin rozamiento ni ayuda externa; x desde el equilibrio. Con roce, la amplitud se apaga.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F06): la regla vale tal cual en el resorte horizontal; en el vertical, ½kx² junta la energía elástica y la gravitatoria.
+      condicion: 'no hay rozamiento ni ayuda externa y x se mide desde el equilibrio. Si el resorte cuelga vertical, ½ k x² ya no es solo del resorte: junta su energía con la del peso.',
     },
     // Así se resuelve: rapidez en una posición, calculado igual que «Ahora tú» (v = √(k/m · (A² − x²)), mismos k, m, A y x),
     // contado como reparto de energía: E − U = K.
