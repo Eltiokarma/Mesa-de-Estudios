@@ -1160,26 +1160,29 @@
   // el» es del mismo campo. La etiqueta de la figura es un ejemplo propio.
   const ETIQUETA_FECHA = papel('cartel', 'Etiqueta de ejemplo', 'Atún en aceite', 'la fábrica', 'los compradores',
     [oracion('k1', '[w:Consumir preferentemente antes del] 20 de enero de 2028: [p:después puede perder sabor y color].')]);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el 10 % es de la
+  // cadena de alimentos y no lo causa todo la confusión del comprador; las dos frases valen si la comida se guardó como
+  // pide el envase, y después de la fecha de caducidad no se come aunque se vea bien.
   const MUNDO_3 = {
     hecho: 'Dos frases de las etiquetas deciden qué comida se bota',
     parrafos: [
-      'En 2018, un estudio de la Comisión Europea calculó que hasta 10 de cada 100 toneladas de comida que se botan al año en la Unión Europea tienen que ver con las fechas de los envases. Muchos compradores confunden las dos frases que acompañan esas fechas, y botan comida que todavía se podía comer.',
-      ['Cada frase nombra justo una cosa distinta, y la autoridad europea de seguridad de los alimentos las explica así:',
-        { linea: [justo('consumir preferentemente antes del'), ': después pierde calidad'] },
-        { linea: [justo('fecha de caducidad'), ': después ya no es seguro comerlo'] },
+      'En 2018, un estudio de la Comisión Europea calculó que hasta 10 de cada 100 toneladas de comida que se botan en la cadena de alimentos de la Unión Europea tienen que ver con las fechas de los envases. Una parte sale de confundir las dos frases que acompañan esas fechas y botar comida que todavía se podía comer.',
+      ['Cada frase nombra justo una cosa distinta, y la autoridad europea de seguridad de los alimentos las explica así, si la comida se guardó como pide el envase:',
+        { linea: [justo('consumir preferentemente antes del'), ': después puede perder calidad'] },
+        { linea: [justo('fecha de caducidad'), ': después ya no es seguro comerlo, aunque se vea bien'] },
         'Una fecha sola, sin ninguna frase, sería un comodín: encajaría con las dos lecturas y no diría cuál de ellas vale.'],
     ],
     figura: { pieza: 'rv-soporte', datos: ETIQUETA_FECHA, estado: { marcas: { k1w: 'f', k1p: 'i' } } },
     pregunta: {
       texto: 'Un yogur puede hacer daño si se come después de su fecha. ¿Qué frase de su envase lo dice con más precisión?',
       opciones: opciones('No consumir después del 5 de enero', [
-        ['Consumir preferentemente antes del 5 de enero', 'RV23', 'Es una frase de etiqueta y lleva su fecha, bien. Pero dice que después el yogur solo pierde calidad, y eso choca con lo que pasa de verdad: después puede hacer daño.'],
+        ['Consumir preferentemente antes del 5 de enero', 'RV23', 'Es una frase de etiqueta y lleva su fecha, bien. Pero dice que después el yogur solo puede perder calidad, y eso choca con lo que pasa de verdad: después puede hacer daño.'],
         ['Fecha: 5 de enero', 'RVS4', 'No es falsa, bien: el yogur tiene esa fecha. Pero una fecha sola es un comodín, porque encaja con las dos lecturas y no dice si después hace daño o solo sabe peor.'],
         ['Elaborado el 5 de enero', 'RV19', 'Habla de las fechas del yogur, bien, que es el mismo campo. Pero nombra el día en que se hizo, y no el día desde el que comerlo puede hacer daño.'],
       ]),
       porque: 'Si después de la fecha el yogur puede hacer daño, la frase precisa es la de seguridad, «no consumir después». La de calidad choca con eso, y la fecha sola encaja con todo y dice poco.',
     },
-    fuente: 'Comisión Europea, estudio sobre las fechas de los envases (2018); EFSA, «Food date labelling». La etiqueta es un ejemplo propio.',
+    fuente: 'Comisión Europea, preguntas sobre el desperdicio de alimentos (estudio de 2018); EFSA, «Food date labelling» (2025). La etiqueta es propia.',
   };
 
   const precision = {
@@ -1536,24 +1539,27 @@
   // El folleto del planetario es un ejemplo propio.
   const FOLLETO_M87 = papel('folleto', 'Folleto de ejemplo', 'La primera foto', 'el planetario', 'los visitantes',
     [oracion('a1', 'El [w:agujero] negro de M87 [p:tiene unos 6500 millones de veces la masa del Sol].')]);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): la imagen muestra la
+  // luz de alrededor y la sombra, no el interior ni una boca vacía; el límite se llama horizonte de sucesos. La
+  // mitocondria transforma energía, no la «produce».
   const MUNDO_4 = {
     hecho: 'Un agujero negro no es un hueco en el espacio',
     parrafos: [
-      'En abril de 2019, un equipo internacional de astrónomos mostró la primera imagen de un agujero negro, en la galaxia M87: un anillo de luz alrededor de una mancha oscura. La NASA explica que, a pesar de su nombre, un agujero negro no es un hueco, sino muchísima materia apretada en un espacio muy pequeño.',
-      ['Leído en sentido literal, «agujero» no encaja con lo que dice el texto, porque un hueco no tiene masa y este tiene la de miles de millones de soles. Entonces se busca el parecido:',
+      'En abril de 2019, un equipo internacional de astrónomos mostró la primera imagen de un agujero negro, en la galaxia M87: un anillo de luz que rodea una mancha oscura, su sombra. La NASA explica que, a pesar de su nombre, un agujero negro no es un hueco, sino muchísima materia apretada en un espacio muy pequeño.',
+      ['Leído en sentido literal, «agujero» no encaja con el texto, porque un hueco no tiene masa y este tiene la de miles de millones de soles. Entonces se busca el parecido:',
         { linea: [{ negrita: 'agujero' }, ': lo que cae adentro ', justo('no vuelve a salir, ni la luz')] },
-        'Por eso el centro de la imagen se ve negro, como la boca de un pozo sin fondo.'],
+        'El borde desde el que nada vuelve es el horizonte de sucesos, y por eso el centro se ve oscuro: es una sombra, no una foto del interior.'],
     ],
     figura: { pieza: 'rv-soporte', datos: FOLLETO_M87, estado: { marcas: { a1w: 'f', a1p: 'i' } } },
     pregunta: {
       texto: 'Un libro de Biología dice: «La mitocondria es la central eléctrica de la célula». ¿Cómo se lee «central eléctrica» en esa oración?',
-      opciones: opciones('En sentido figurado: produce la energía que la célula usa', [
+      opciones: opciones('En sentido figurado: transforma energía para que la célula la use', [
         ['En sentido literal: genera corriente eléctrica con cables y enchufes', 'RVS5', 'Es lo que hace una central eléctrica de verdad, bien. Pero una célula no tiene cables ni enchufes: leída tal cual, la expresión no encaja con el libro de Biología.'],
         ['En sentido figurado: es la parte que manda a las demás', 'RV21', 'Viste bien que la expresión va en sentido figurado. Pero el parecido está en otro rasgo: una central eléctrica no da órdenes, sino que entrega energía.'],
       ]),
-      porque: 'Una célula no tiene cables, así que la lectura literal no encaja. El parecido es lo que hace una central eléctrica: entrega energía, como la mitocondria a su célula.',
+      porque: 'Una célula no tiene cables, así que la lectura literal no encaja. El parecido es lo que hace una central eléctrica: transforma energía y la entrega lista para usar, como la mitocondria a su célula.',
     },
-    fuente: 'NASA Ciencia, «Agujeros negros» (ciencia.nasa.gov); Event Horizon Telescope, imagen de M87 presentada el 10 de abril de 2019.',
+    fuente: 'NASA y JPL, «Black Hole Image Makes History» (10 de abril de 2019); NASA Ciencia, «Agujeros negros» (ciencia.nasa.gov).',
   };
 
   const figurado = {
