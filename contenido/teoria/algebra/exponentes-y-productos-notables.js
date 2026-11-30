@@ -1296,6 +1296,11 @@
   // 16 elevado a 3/4 = (⁴√16)³ = 8; la pregunta, 625 elevado a 3/4 = 125. Sin el 27 elevado a 2/3 ni los 9 dm² de la
   // Predice, ni el 64 de la misión. Colores: el 3, exponente de adentro (naranja); el 4, índice (turquesa); el valor,
   // resultado (violeta).
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 18): el 82,6 es
+  // energía metabolizable de mantenimiento por kg de peso vivo metabólico (PV^0,75), medida en 20 alpacas (el estudio
+  // midió también 20 llamas) a 4200 m; no es una constante de cualquier animal ni se le puede atribuir al cuy. El texto
+  // lo dice así, y la comparación del cuy con la alpaca va con la ley de Kleiber en general, como predicción («gastaría»).
+  // Cuenta sin cambio: 64 elevado a 3/4 ≈ 22,6; por kilo, 22,6/64 ≈ 0,35, y 1/0,35 ≈ 2,8, casi el triple.
   const MUNDO_FRAC = (() => {
     const r = 16, M = 625, cuy = 1, alp = 64;
     const k = v => Math.round(v ** 0.25), pot34 = v => Math.round(v ** 0.75);
@@ -1303,10 +1308,10 @@
     return {
       hecho: 'Kilo por kilo, un animal chico gasta más energía',
       parrafos: [
-        'En 1932, Max Kleiber midió el calor que producen en reposo animales desde la rata hasta el novillo, y vio que ese gasto crece como la masa elevada a 3/4. Con esa regla se calculan hoy las raciones: un estudio peruano en alpacas criadas a 4200 m midió 82,6 kcal al día por cada kg elevado a 3/4.',
+        'En 1932, Max Kleiber midió el calor que producen en reposo animales desde la rata hasta el novillo, y vio que ese gasto crece como la masa elevada a 3/4. En alpacas a 4200 m, un estudio peruano estimó con esa forma su energía metabolizable de mantenimiento: 82,6 kcal al día por kg elevado a 3/4.',
         [`Si un animal tiene ${r} veces la masa de otro, el exponente 3/4 pide la raíz cuarta y después el cubo:`,
           { linea: [pw(r, tres4), ' = ', { sup: [{ par: [{ raiz: [String(r)], indice: idx('4') }] }, ead('3')] }, ' = ', pw(k(r), ead('3')), ' = ', res(pot34(r))] },
-          `Gasta ${pot34(r)} veces más energía, así que cada kilo del grande gasta la mitad que uno del chico. Por eso un cuy de ${cuy} kg gasta, kilo por kilo, casi el triple que una alpaca de ${alp} kg.`],
+          `Gasta ${pot34(r)} veces más, así que cada kilo del grande gasta la mitad que uno del chico. Por esa ley general, un cuy de ${cuy} kg gastaría por kilo casi el triple que una alpaca de ${alp} kg.`],
       ],
       pregunta: {
         texto: `Una vaca de ${M} kg tiene ${M} veces la masa de un cuy de 1 kg. Según la ley de Kleiber, ¿cuántas veces más energía gasta en reposo?`,
@@ -1321,7 +1326,7 @@
         ],
         porque: `${M} elevado a 3/4 es (⁴√${M})³; como ${k(M)} · ${k(M)} · ${k(M)} · ${k(M)} = ${M}, la raíz cuarta es ${k(M)} y su cubo, ${pot34(M)}: cada kilo de la vaca gasta la quinta parte que el del cuy.`,
       },
-      fuente: 'M. Kleiber, «Body size and metabolism», Hilgardia 6 (1932); Roque-Huanca y otros, Rev. Inv. Vet. Perú 31(4), 2020.',
+      fuente: 'M. Kleiber, Hilgardia 6 (1932); Roque-Huanca y otros, Rev. Inv. Vet. Perú 31(4), 2020: mantenimiento de alpacas y llamas.',
     };
   })();
 
