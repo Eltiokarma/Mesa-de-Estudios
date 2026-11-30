@@ -1286,7 +1286,7 @@
     actividad: 'Recorrer los metales del escandio al cinc y comparar su configuración con su columna.',
     lee: {
       tarjetas: [
-        { titulo: 'Tres metales de todos los días', texto: 'El hierro de un clavo, el cobre de un cable y la plata de un anillo están en el centro de la tabla, en las columnas 3 a 12. Se llaman metales de transición porque quedan entre los dos lados de la tabla: los grupos 1 y 2, a la izquierda, y los 13 a 18, a la derecha.',
+        { titulo: 'Tres metales de todos los días', texto: 'El hierro de un clavo, el cobre de un cable y la plata de un anillo están en el centro de la tabla, en las columnas 3 a 12. Se llaman metales de transición porque quedan entre los dos lados, aunque la IUPAC deja fuera a la columna 12, la del cinc, que tiene su subnivel d lleno.',
           pieza: 'quim-tira', dibujo: OBJ([{ que: 'clavo', Z: 26, nombre: 'hierro' }, { que: 'cable', Z: 29, nombre: 'cobre' }, { que: 'anillo', Z: 47, nombre: 'plata' }]) },
         { titulo: 'Cuatro bloques', texto: 'La tabla se divide en bloques, según el subnivel donde cae el último electrón: s (columnas 1 y 2), p (13 a 18), d (3 a 12) y f (las dos filas que van aparte, abajo). Cada bloque es tan ancho como los electrones que caben en su subnivel: 2, 6, 10 y 14.' },
         { titulo: 'Los grupos B', texto: 'Las columnas del bloque d llevan romanos con la letra B: IIIB, IVB, VB, VIB, VIIB, VIIIB (que ocupa tres columnas), IB y IIB. En la figura van debajo del número de cada columna.' },
@@ -1344,9 +1344,11 @@
       ],
     },
     regla: {
-      texto: 'El bloque es el subnivel (s, p, d o f) donde cae el último electrón. En el bloque d, el periodo es el nivel más alto, n, aunque el d se llene después, y el grupo suma los electrones del ns y los del (n − 1)d. El hierro, 4s² 3d⁶, va en el periodo 4, grupo 8.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q27): el helio es del bloque s pero va en el grupo 18; el Pd, [Kr] 4d¹⁰, va en el periodo 5
+      // (condición), y la columna 12 es del bloque d, aunque la IUPAC no la cuenta como de transición (lee).
+      texto: 'El bloque es el subnivel donde cae el último electrón; el helio, 1s², es del bloque s, pero va en el grupo 18. En el bloque d, el periodo es el nivel más alto, n, y el grupo suma los electrones del ns y los del (n − 1)d. El hierro, 4s² 3d⁶, va en el periodo 4, grupo 8.',
       ecuacion: ['bloque s: columnas 1 y 2', SEP, 'p: 13 a 18', SEP, 'd: 3 a 12', SEP, 'f: las dos filas de abajo', SEP, Pe('periodo'), ' = mayor n', SEP, Gr('grupo'), ' = ', Ee('e⁻ ns'), ' + ', Ee('e⁻ (n − 1)d'), SEP, Gr('3 a 7'), ': IIIB a VIIB', SEP, Gr('8, 9 y 10'), ': VIIIB', SEP, Gr('11 y 12'), ': IB y IIB'],
-      condicion: 'el elemento termina en d; si termina en s o en p, el grupo se cuenta como en los grupos A. En las excepciones (Cr, Cu, Ag y Au), se suman los electrones de su configuración real.',
+      condicion: 'el elemento termina en d; si termina en s o en p, el grupo se cuenta como en los grupos A. En las excepciones (Cr, Cu, Ag, Au y Pd), se usa su configuración real, y el Pd, [Kr] 4d¹⁰, sigue en el periodo 5.',
       voz: 'El periodo, por el nivel de afuera; el grupo, sumando.',
       dibujo: TRANS({}),
     },
@@ -1683,14 +1685,16 @@
     },
     predice: {
       pieza: 'quim-tira',
-      pregunta: 'El silicio de los chips está pegado a la escalera de la tabla. Si cierras el probador con un trozo de silicio, ¿qué hace el foquito?',
-      datos: ['Con aluminio, el foquito prende fuerte', 'Con azufre, el foquito no prende'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q28): el brillo del foquito depende de la pureza, la temperatura y el circuito; se pregunta
+      // por la corriente comparada, y el foquito queda como dibujo del modelo.
+      pregunta: 'El silicio de los chips está pegado a la escalera de la tabla. Si cierras el probador con un trozo de silicio, ¿cuánta corriente pasa, comparada con el aluminio y el azufre?',
+      datos: ['Con aluminio pasa mucha corriente y el foquito prende fuerte', 'Con azufre casi no pasa corriente y el foquito no prende'],
       voz: 'Piensa entre qué dos zonas está su casilla.',
       opciones: [
-        { id: 'c', texto: 'Prende muy poco: más que con azufre, menos que con aluminio', correcta: true },
-        { id: 'brillo', texto: 'Prende fuerte, como con aluminio: el silicio brilla', error: 'QM-METAL-BRILLO', siFuera: 'El silicio brilla, cierto, pero el brillo solo no lo hace metal. Junto a la escalera hay elementos que brillan como un metal y conducen mucho menos, y el silicio es uno de ellos.' },
-        { id: 'dos', texto: 'No prende, como con azufre: no es un metal', error: 'QM-DOS-CLASES', siFuera: 'No es un metal, cierto, pero tampoco cae del todo en el lado de los no metales: está pegado a la escalera. Ahí hay una tercera clase, los semimetales, que conducen un poco.' },
-        { id: 'chip', texto: 'Prende más que con aluminio: por eso va en los chips', error: 'QM-CHIP', siFuera: 'Se usa en los chips, cierto, pero ahí sirve justo porque conduce poco y esa corriente se puede controlar. Un buen conductor, como el aluminio, la dejaría pasar sin control.' },
+        { id: 'c', texto: 'Poca: más que con azufre, mucho menos que con aluminio', correcta: true },
+        { id: 'brillo', texto: 'Tanta como con aluminio: el silicio brilla', error: 'QM-METAL-BRILLO', siFuera: 'El silicio brilla, cierto, pero el brillo solo no lo hace metal. Junto a la escalera hay elementos que brillan como un metal y conducen mucho menos, y el silicio es uno de ellos.' },
+        { id: 'dos', texto: 'Casi nada, como con azufre: no es un metal', error: 'QM-DOS-CLASES', siFuera: 'No es un metal, cierto, pero está pegado a la escalera, con los semimetales, que conducen un poco. Cuánto depende de su pureza y su temperatura, pero pasa mucho más que con azufre.' },
+        { id: 'chip', texto: 'Más que con aluminio: por eso va en los chips', error: 'QM-CHIP', siFuera: 'Se usa en los chips, cierto, pero ahí sirve justo porque conduce poco y esa corriente se puede controlar. Un buen conductor, como el aluminio, la dejaría pasar sin control.' },
       ],
       dibujo: TABLA0({ periodos: 4, escalera: true, resaltar: [{ Z: 14, color: 'h' }] }),
       revelar: OBJ([{ que: 'probador', prende: 1, Z: 14, nombre: 'silicio' }]),
