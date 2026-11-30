@@ -91,7 +91,7 @@ function esperado(a) {
     const g = t % 3 === 0 && n % 3 === 0 ? 3 : 1; return `${t / g}/${n / g}`;
   }
   if ((m = q.match(/^En el (\S+), el doble enlace puede ir en cualquiera/))) return String({ 'O₃': 2, 'NO₃⁻': 3, 'CH₃COO⁻': 2, 'SO₃': 3, 'SO₂': 2, 'CO₃²⁻': 3, 'NO₂⁻': 2 }[m[1]]);
-  if ((m = q.match(/tiene estructuras de resonancia: (.+)\?$/))) { const si = m[1].split(', ').filter(x => ['O₃', 'NO₃⁻', 'CO₃²⁻', 'NO₂⁻', 'SO₃'].includes(x)); assert.equal(si.length, 1, q); return si[0]; }
+  if ((m = q.match(/tiene estructuras de resonancia(?: equivalentes, de igual peso)?: (.+)\?$/))) { const si = m[1].split(', ').filter(x => ['O₃', 'NO₃⁻', 'CO₃²⁻', 'NO₂⁻', 'SO₃'].includes(x)); assert.equal(si.length, 1, q); return si[0]; }
   if ((m = q.match(/qué carga formal tiene (.+)\?$/))) {
     const [v, l, b] = { 'el carbono central, con cuatro enlaces (un doble y dos simples) y sin pares libres': [4, 0, 4], 'el oxígeno del doble enlace, con dos pares libres': [6, 4, 2],
       'el nitrógeno central, con tres enlaces (un doble y un simple) y un par libre': [5, 2, 3], 'el azufre central, con cuatro enlaces (un doble y dos simples) y sin pares libres': [6, 0, 4],

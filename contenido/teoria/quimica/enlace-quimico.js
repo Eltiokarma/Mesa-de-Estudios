@@ -420,7 +420,7 @@
     pregunta: '¿De qué maneras se unen los átomos?',
     temas: ['Tipos de enlace y propiedades', 'Enlace metálico', 'Polaridad del enlace'],
     pieza: 'quim-enlace',
-    aprendizaje: 'Un metal y un no metal forman iones que se atraen; los no metales comparten pares, y un metal solo suelta electrones a un mar.',
+    aprendizaje: 'Un metal y un no metal suelen formar iones que se atraen; los no metales comparten pares; un metal solo suelta electrones a un mar.',
     actividad: 'Tocar cinco materiales con el probador y ver cuáles prenden el foquito.',
     lee: {
       tarjetas: [
@@ -481,9 +481,10 @@
       ],
     },
     regla: {
-      texto: 'Un metal con un no metal forma enlace iónico: el metal cede electrones y los iones de carga opuesta se atraen. Entre no metales, el enlace es covalente: comparten pares, y es polar si uno jala más. Un metal solo forma enlace metálico: suelta electrones a un mar común. En el recuadro, cuanto mayor es la ΔEN, más iónico.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q30): metal + no metal orienta, no garantiza el enlace iónico; la condición nombra el AlCl₃.
+      texto: 'Un metal con un no metal suele formar enlace iónico: el metal cede electrones y los iones de carga opuesta se atraen. Entre no metales, el enlace es covalente: comparten pares, y es polar si uno jala más. Un metal solo forma enlace metálico: suelta electrones a un mar común. En el recuadro, cuanto mayor es la ΔEN, más iónico.',
       ecuacion: [dENf, ' ≥ 1,7: suele ser iónico', SEP, dENf, ' < 1,7: covalente polar', SEP, dENf, ' = 0: covalente apolar'],
-      condicion: 'primero se miran los elementos y la ΔEN, la diferencia de electronegatividad, se usa solo como guía. Si se usa sola, falla: el HF tiene 1,78 y es covalente polar, porque une dos no metales y ninguno cede su electrón.',
+      condicion: 'primero se miran los elementos, y la ΔEN, la diferencia de electronegatividad, sirve solo de guía. Las dos pistas fallan a veces: el HF, con 1,78, es covalente polar, y el AlCl₃, de metal y no metal, es en buena parte covalente.',
       voz: 'Primero mira los elementos; la ΔEN solo confirma.',
       dibujo: lupa([CAJA_SAL, CAJA_AGUA_SAL, CAJA_COBRE], { separacion: 18, alt: 'Las tres lupas: iones fijos en la sal seca, iones sueltos en el agua con sal y el cobre con su mar de electrones.' }),
     },
@@ -555,7 +556,8 @@
   const D2 = { cero: 'Carga total de un compuesto iónico = 0', octeto: 'Gas noble: 8 electrones en su último nivel (el helio, 2)' };
   const METALES_I = ['Li', 'Na', 'K', 'Mg', 'Ca', 'Al'], NO_METALES_I = ['F', 'Cl', 'Br', 'I', 'O', 'S', 'N'];
   // Pares de «Ahora tú» (sin el Mg con N de la predicción) y los de «Así se resuelve», en listas distintas.
-  const PARES_I = METALES_I.flatMap(m => NO_METALES_I.map(x => [m, x])).filter(([m, x]) => !(m === 'Mg' && x === 'N') && !(m === 'Na' && x === 'N'));
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q44): sin el aluminio con Cl, Br ni I, que son en buena parte covalentes.
+  const PARES_I = METALES_I.flatMap(m => NO_METALES_I.map(x => [m, x])).filter(([m, x]) => !(m === 'Mg' && x === 'N') && !(m === 'Na' && x === 'N') && !(m === 'Al' && ['Cl', 'Br', 'I'].includes(x)));
   const PARES_IR = [['Na', 'S'], ['Ca', 'Cl'], ['Al', 'F'], ['K', 'O'], ['Mg', 'Br'], ['Li', 'N'], ['Al', 'O'], ['Ca', 'S']];
   const PARES_IA = PARES_I.filter(([m, x]) => !PARES_IR.some(([a, b]) => a === m && b === x));
   function casoCarga(r) {
@@ -652,13 +654,15 @@
         { texto: 'Cada sodio entrega un solo electrón, y el oxígeno necesita dos: hacen falta dos Na⁺ para anular las dos cargas negativas de un O²⁻.', ecuacion: ['2 · (+1) + (−2) = 0 → Na₂O'] },
       ],
       respuesta: ['Na₂O'] },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q44): el AlCl₃ anhidro no es típicamente iónico;
+    // el ejemplo pide solo la fórmula por cargas y avisa del enlace real.
     { nivel: 2, titulo: 'El aluminio con el cloro',
-      enunciado: '¿Cuál es la fórmula del compuesto iónico del aluminio con el cloro?',
+      enunciado: 'Si el aluminio y el cloro se cuentan como iones, ¿qué fórmula sale para su compuesto?',
       datos: [lugarTxt('Al'), lugarTxt('Cl'), D2.cero],
       figura: simb(filasCompuesto('Al', 'Cl', false).filas),
       solucion: [
         { texto: 'El aluminio entrega 3 electrones y cada cloro recibe solo 1.', ecuacion: [Cq('Al³⁺'), SEP, Cq('Cl⁻')] },
-        { texto: 'Hacen falta tres cloros para recibir los tres electrones del aluminio.', ecuacion: ['(+3) + 3 · (−1) = 0 → AlCl₃'] },
+        { texto: 'Hacen falta tres cloros para recibir los tres electrones del aluminio. La fórmula sale bien, aunque el AlCl₃ real es en buena parte covalente: contar cargas da la proporción, no el tipo de enlace.', ecuacion: ['(+3) + 3 · (−1) = 0 → AlCl₃'] },
       ],
       respuesta: ['AlCl₃'] },
     { nivel: 2, titulo: 'Los electrones del Al₂O₃',
@@ -849,7 +853,8 @@
     regla: {
       texto: 'El metal entrega sus electrones de valencia y queda como ion positivo; el no metal recibe los que le faltan para 8 y queda negativo. Así los dos quedan con los electrones de un gas noble. Como los electrones que salen son los que llegan, la fórmula da carga total cero: dos Al³⁺ y tres O²⁻, Al₂O₃.',
       ecuacion: ['metal: ', El('pierde sus e⁻ de valencia'), SEP, 'no metal: ', El('gana hasta 8'), SEP, 'carga total = 0', SEP, '2 · (+3) + 3 · (−2) = 0 → Al₂O₃'],
-      condicion: 'se unen metales de los grupos 1, 2 y 13 con no metales de los grupos 15, 16 y 17. Con otros metales, como el hierro o el cobre, la carga del ion no sale del grupo y hay que darla como dato.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q31): del grupo 13 solo el aluminio queda como gas noble (el Ga³⁺ es [Ar]3d¹⁰).
+      condicion: 'se unen metales de los grupos 1 y 2, o el aluminio, con no metales de los grupos 15, 16 y 17. Otros metales, como el hierro o el cobre, no quedan como un gas noble y su carga se da como dato.',
       voz: 'Cuenta lo que entrega y lo que recibe: deben ser iguales.',
       dibujo: simb(filasCompuesto('Al', 'O').filas, { transfiere: filasCompuesto('Al', 'O').transfiere }),
     },
@@ -1718,12 +1723,14 @@
     };
   }
   const CON_RES = ['O₃', 'NO₃⁻', 'CO₃²⁻', 'NO₂⁻', 'SO₃'], SIN_RES = ['CO₂', 'H₂O', 'NH₃', 'CH₄', 'HCN', 'N₂', 'CH₂O'];
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q45): se pregunta por dibujos equivalentes;
+  // el CO₂ y los otros con dobles fijos admiten dibujos con cargas separadas, de poco peso.
   function casoCual(r) {
     const si = r.de(CON_RES), no = r.baraja(SIN_RES).slice(0, 3), conDoble = no.filter(x => ['CO₂', 'HCN', 'N₂', 'CH₂O'].includes(x));
     return {
-      pregunta: `¿Cuál de estas especies tiene estructuras de resonancia: ${r.baraja([si, ...no]).join(', ')}?`,
+      pregunta: `¿Cuál de estas especies tiene estructuras de resonancia equivalentes, de igual peso: ${r.baraja([si, ...no]).join(', ')}?`,
       datos: [D5.res],
-      opciones: ops(si, ...no.map(x => [x, conDoble.includes(x) ? 'QM-RES-CUALQUIERA' : 'QM-RES-SIMPLE', conDoble.includes(x) ? 'Sería así si sus enlaces múltiples pudieran ir en otro lugar igual. Tiene dobles o triples, pero solo caben en un sitio, así que tiene un solo dibujo.' : 'Sería así si tuviera un doble que cambiar de lugar. Solo tiene enlaces simples, así que no hay un par que mover.'])),
+      opciones: ops(si, ...no.map(x => [x, conDoble.includes(x) ? 'QM-RES-CUALQUIERA' : 'QM-RES-SIMPLE', conDoble.includes(x) ? 'Sería así si sus enlaces múltiples pudieran ir en otro lugar igual. Tiene dobles o triples, pero solo caben en un sitio: otros dibujos, con cargas separadas, pesan mucho menos.' : 'Sería así si tuviera un doble que cambiar de lugar. Solo tiene enlaces simples, así que no hay un par que mover.'])),
       solucion: { texto: `En el ${si}, el doble enlace puede ir en más de un lugar igual, así que se dibuja de varias maneras válidas.`, ecuacion: [`${si}: resonancia`] },
     };
   }
@@ -1751,7 +1758,7 @@
     ['En el NO₃⁻, el doble salta de un O a otro.', false, 'los dibujos se alternan en el papel, y el ion real es un solo promedio que no cambia'],
     ['En la resonancia, los átomos no se mueven.', true, 'solo cambia dónde va un par de electrones, y los átomos quedan en el mismo lugar en todos los dibujos'],
     ['El O₃ tiene dos estructuras de resonancia.', true, 'el doble va a un lado o al otro del oxígeno central, y los dos dibujos son igual de válidos'],
-    ['El CO₂ tiene resonancia como el CO₃²⁻.', false, 'sus dos dobles ya ocupan los dos únicos enlaces C–O, así que no pueden ir en otro lugar'],
+    ['El CO₂ tiene resonancia como el CO₃²⁻.', false, 'sus dos dobles ya ocupan los dos únicos enlaces C–O, así que no tiene dibujos equivalentes como los del CO₃²⁻'],
     ['Los tres C–O del CO₃²⁻ miden igual.', true, 'cada uno tiene orden 4/3, el promedio de los tres dibujos'],
     ['El híbrido de resonancia es una estructura más.', false, 'es el promedio de todas, y es lo que describe a la especie real'],
   ];
@@ -1856,13 +1863,15 @@
         { texto: ['La ', letra('D'), ' olvida que un enlace con más pares compartidos es más corto.'] },
       ],
       respuesta: [letra('C'), ', CO₃²⁻ > CO₂ > CO'] },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q45): el CO₂ sí admite dibujos con cargas
+    // separadas; se pregunta por dibujos equivalentes, de igual peso, y la solución lo dice.
     { nivel: 3, titulo: 'Quién tiene resonancia',
-      enunciado: '¿Cuál de estas especies tiene estructuras de resonancia: CO₂, H₂O, CH₄, O₃ o NH₃?',
+      enunciado: '¿Cuál de estas especies tiene dos o más estructuras de resonancia equivalentes, de igual peso: CO₂, H₂O, CH₄, O₃ o NH₃?',
       alternativas: ['CO₂', 'H₂O', 'CH₄', 'O₃', 'NH₃'],
       datos: [D5.res, valTxt(['H', 'C', 'N', 'O']), D3.meta],
       solucion: [
         { texto: 'En el O₃, el doble enlace puede ir de un lado o del otro del oxígeno central.' },
-        { texto: ['La ', letra('A'), ' tiene dobles, pero fijos: sus dos enlaces C–O ya son dobles y no hay otro lugar. La ', letra('B'), ', la ', letra('C'), ' y la ', letra('E'), ' solo tienen enlaces simples, sin un par que mover.'] },
+        { texto: ['La ', letra('A'), ' admite otros dibujos, pero con cargas separadas y de poco peso: el principal es O=C=O, con sus dos dobles fijos. La ', letra('B'), ', la ', letra('C'), ' y la ', letra('E'), ' solo tienen enlaces simples, sin un par que mover.'] },
       ],
       respuesta: [letra('D'), ', el O₃'] },
     { nivel: 3, titulo: 'Las cargas del ozono',
@@ -1973,7 +1982,8 @@
         { id: 'c', texto: 'Los tres iguales, de largo intermedio', correcta: true },
         { id: 'uno', texto: 'Uno corto, el doble, y dos largos, los simples', error: 'QM-RES-UNO', siFuera: 'Sería así si un solo dibujo fuera el real. Los tres dibujos valen igual, porque los tres oxígenos son iguales, y el ion real es su promedio.' },
         { id: 'salta', texto: 'Cambian: el doble salta de un oxígeno a otro', error: 'EN6', siFuera: 'Sería así si el ion cambiara de un dibujo a otro. Los dibujos se alternan en el papel porque ninguno solo alcanza a describirlo; el ion real no oscila.' },
-        { id: 'todos', texto: 'Los tres cortos, como dobles', error: 'QM-RES-TODOS', siFuera: 'Sería así si hubiera tres dobles, pero no alcanzan los electrones: en cada dibujo hay un solo doble, y ese par extra se reparte entre los tres enlaces.' },
+        { id: 'todos', texto: 'Los tres cortos, como dobles', error: 'QM-RES-TODOS', siFuera: 'Sería así si el nitrógeno pudiera tener tres dobles, pero quedaría rodeado de 12 electrones, y un átomo del segundo periodo no pasa de 8. Por eso cada dibujo tiene un solo doble, que se reparte entre los tres enlaces.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q32): tres N=O sí caben en 24 electrones; lo que se rompe es el octeto del N.
       ],
       dibujo: triangular('N', 0),
       revelar: triangular('N', null),
