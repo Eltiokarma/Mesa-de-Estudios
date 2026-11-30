@@ -475,6 +475,10 @@
     // 6/8 y que los cantores alternan compases de 3/4 y 6/8 (un capítulo de tesis, sin abrir la tesis entera); la
     // arequipeña va en 3/4. El párrafo 3 ya no afirma la alternancia para toda la música de la marinera y de la
     // zamacueca: dice que se escribe en 6/8 y que suele cruzar ese acento con el de 3/4.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 16): el pulso
+    // no dura igual (en 6/8 es negra con puntillo; en 3/4, negra). Lo que se conserva, con la corchea del mismo largo,
+    // son las seis corcheas del compás, agrupadas en 2 × 3 o en 3 × 2. Fuente: Yep (UNM, 2024), glosario, p. 17:
+    // «Marinera. Es una danza mestiza de pareja en compás alternado de 6/8 y 3/4», en vez de Wikipedia y Berklee.
     mundo: {
       hecho: 'El compás de la marinera cambia sin cambiar de largo',
       parrafos: [
@@ -482,7 +486,7 @@
           'En un compás de 3/4 caben ', pa('tres'), ' negras, que son ', ps('cuartos'), ' de redonda, y en uno de 6/8 caben ', pa('seis'), ' corcheas, que son ', ps('octavos'), '.'],
         ['Si cada negra se corta en dos corcheas, el compás de 3/4 pasa a tener seis octavos y dura lo mismo:',
           { linea: [{ frac: [[pa(3), ' × 2'], [ps(4), ' × 2']] }, ' = ', fr(6, 8)] },
-          'Por eso la música puede pasar de 6/8 a 3/4 sin atrasar el pulso; solo cambia el acento, que en 6/8 cae cada tres corcheas y en 3/4, cada dos.'],
+          'Por eso la música puede pasar de 6/8 a 3/4 con las mismas seis corcheas en el mismo tiempo; solo cambia cómo se agrupan: 2 × 3 en 6/8 y 3 × 2 en 3/4.'],
         'La marinera limeña, que viene de la zamacueca, se escribe en 6/8, y sus cantores suelen alternar ese compás con el de 3/4: ese vaivén entre dos acentos sobre el mismo largo es parte de su ritmo.',
       ],
       pregunta: {
@@ -498,7 +502,7 @@
         ],
         porque: 'Cada negra se corta en dos corcheas, así que se multiplica por 2 arriba y abajo: 2/4 es igual a 4/8, y los dos compases duran media redonda.',
       },
-      fuente: 'Hemiola de 6/8 y 3/4 en la música hispanoamericana (Wikipedia, «Hemiola»); cueca y zamacueca (Berklee PULSE); El Peruano, «Zamacueca».',
+      fuente: 'V. Yep, Floreos, bordones y contrapuntos (Universidad Nacional de Música, 2024), glosario, p. 17; El Peruano, «Zamacueca».',
     },
     // Así se resuelve: la equivalente con un producto de términos dado. «Ahora tú» pide el término que falta, cuál es
     // equivalente, la irreductible, la suma y la diferencia de términos y cuántas tienen denominador de tres cifras.
@@ -1795,8 +1799,12 @@
     // dice que se usa el galón de Estados Unidos» no se pudo confirmar en el glosario (D. S. 032-2002-EM): un decreto del
     // subsector iguala el galón a 3,785 litros, que es el de EE. UU. por su valor; el texto lo dice así. Queda para
     // Gerson si prefiere cambiar el objeto.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 17): no se
+    // halló una norma peruana que fije los nueve decimales; 3,785411784 L es la definición del galón de EE. UU. (NIST;
+    // también lo cita un informe del MEF, que no es norma). El hecho y el cierre ya no atribuyen esa precisión a una
+    // norma peruana: las normas usan el valor redondeado, 3,785 L.
     mundo: {
-      hecho: 'El galón del grifo mide 3,785411784 litros exactos',
+      hecho: 'El galón de Estados Unidos mide 3,785411784 litros exactos',
       parrafos: [
         ['Las normas peruanas de combustibles igualan el galón a 3,785 litros, que es el valor redondeado del galón de Estados Unidos. ',
           'Ese galón se define como 231 pulgadas cúbicas, y desde 1959 la pulgada mide exactamente 2,54 centímetros, una fracción que solo tiene los primos 2 y 5 abajo:',
@@ -1804,7 +1812,7 @@
           { linea: ['50 = 2 × 5²'] }],
         ['Al multiplicar fracciones así, el denominador sigue teniendo solo los primos 2 y 5, de modo que el galón sale en centímetros cúbicos con un decimal que termina:',
           { linea: ['231 × 2,54 × 2,54 × 2,54 = ', pe('3785,411784'), ' cm³'] },
-          'Por eso la equivalencia se puede escribir completa, 3,785411784 litros, aunque las normas la abrevien en 3,785 litros.'],
+          'Por eso la definición del galón de Estados Unidos se escribe completa, 3,785411784 litros, aunque las normas peruanas usen 3,785 litros.'],
       ],
       pregunta: {
         texto: 'El galón mide 3,785411784 litros, un decimal que termina. Al revés, ¿qué decimal tiene un litro escrito en galones?',
@@ -1817,7 +1825,7 @@
         ],
         porque: 'Un litro es 1 entre 3,785411784 galones. Simplificada esa fracción, abajo quedan los primos 3, 7, 11 y 127, que no son 2 ni 5: el decimal se repite.',
       },
-      fuente: 'Galón de EE. UU., 231 pulgadas cúbicas = 3,785411784 L (NIST, Handbook 44, apéndice C); glosario de combustibles del Perú.',
+      fuente: 'Definición del galón de EE. UU., 231 pulgadas cúbicas = 3,785411784 L (NIST, Handbook 44, apéndice C); 3,785 L en normas peruanas.',
     },
     // Así se resuelve: si una fracción que hay que simplificar da decimal exacto, y cuál es. «Ahora tú» pide cuál de cuatro
     // es exacta, cuántas cifras tiene un exacto, cuántas hay antes del bloque, cuál es irracional, el factorial y el lugar
