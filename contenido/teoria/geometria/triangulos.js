@@ -781,12 +781,16 @@
   // navegación ya está en puntos-notables (idea 5) y en congruencia (idea 5). Los 45° se verificaron en la web (Wikipedia,
   // «Optical square»: dos espejos a 45° entre sí; NIST NBSIR 76-993, prismas de desvío constante de 90°).
   const MUNDO6 = {
-    hecho: 'Dos espejos a 45° muestran siempre un ángulo recto',
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 24): que no
+    // importe por dónde entra la luz es una propiedad ideal, en el plano en que gira la luz; no quita los errores de
+    // ajuste, nivelación u orientación en el espacio. Sale el «siempre» del hecho, el párrafo dice el caso ideal y la
+    // fuente pasa a la norma IS 7009:1973 («The two mirrors… shall be placed at an angle of 45° with each other»).
+    hecho: 'Dos espejos a 45° muestran un ángulo recto',
     parrafos: [
       'Para trazar un lindero o los cimientos de una casa en ángulo recto, los agrimensores usaron mucho tiempo la escuadra de espejos, que lleva dos espejos fijos a 45°. Por su ventana ves de frente una estaca y, encima, el reflejo de otra, y cuando una tapa a la otra, las dos estacas forman 90° desde donde estás.',
       ['Cada espejo deja el rayo que llega y el que sale con ángulos iguales a sus dos lados, como una bisectriz. En el triángulo que dibuja la luz, un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo A, el que gira la luz:',
         { linea: [{ frac: [dH('90°'), '2'] }, ' = 45°'] }],
-      'La regla no pregunta cómo se reparten los otros dos ángulos, así que no importa por dónde entra la luz: aunque la mano tiemble, la escuadra marca 90°.',
+      'La regla no pregunta cómo se reparten los otros dos ángulos, así que no importa por dónde entra la luz en el plano en que gira: en el caso ideal, aunque la mano tiemble, la escuadra marca 90°. Un espejo mal ajustado o una escuadra inclinada sí cambian el ángulo que marca.',
     ],
     figura: { svg: svgEspejos,
       alt: 'La luz llega por la recta AB, rebota en un espejo en B, va hasta otro espejo en C y sale siguiendo la recta AC. Las dos rectas forman 90° en A.' },
@@ -803,7 +807,7 @@
       ],
       porque: `Un espejo es bisectriz interior y el otro exterior, así que se cruzan con la mitad del ángulo que gira la luz. Si esa mitad mide ${ESP.m}°, el ángulo entero mide ${ESP.giro}°.`,
     },
-    fuente: 'Escuadra de dos espejos a 45° que gira la luz 90°: Wikipedia, «Optical square»; NIST, NBSIR 76-993.',
+    fuente: 'Escuadra óptica de dos espejos a 45°: Indian Standards Institution, IS 7009:1973, Specification for Optical Squares, §§ 4.6 y 6.3.',
   };
 
   const suma = {
