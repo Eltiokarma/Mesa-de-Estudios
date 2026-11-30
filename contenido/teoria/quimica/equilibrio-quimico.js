@@ -479,8 +479,11 @@
     expandir: { texto: 'Duplicar V', no2: 0.15, n2o4: 0.45 },
     calentar: { texto: 'Calentar', no2: 0.3, n2o4: 0.9, K: 4 },
   };
-  const hacia = (q, k) => (Math.abs(q - k) < 1e-9 ? 'no se desplaza' : q < k ? 'hacia N₂O₄ (productos)' : 'hacia NO₂ (reactivos)');
-  function rectaQK(q, k, extra = {}) {
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q08): los ejemplos de HI heredaban los
+  // rótulos de NO₂/N₂O₄ en el texto alternativo; ahora cada sistema nombra sus propios productos y reactivos.
+  const LADOS = { no2: ['N₂O₄', 'NO₂'], hi: ['HI', 'H₂ e I₂'] };
+  const hacia = (q, k, r = 'no2') => (Math.abs(q - k) < 1e-9 ? 'no se desplaza' : q < k ? `hacia ${LADOS[r][0]} (productos)` : `hacia ${LADOS[r][1]} (reactivos)`);
+  function rectaQK(q, k, extra = {}, r = 'no2') {
     const lejos = Math.abs(q - k) > 1e-9;
     return Object.assign({
       min: 0, max: 25, paso: 1, cada: 5, decimales: 1, variable: '', filas: 2,
@@ -489,7 +492,7 @@
         { tipo: 'punto', x: q, color: 'o', rotulo: `Q = ${f(q, 1)}`, fila: lejos ? 1 : 2, abierto: !lejos },
         ...(lejos ? [{ tipo: 'salto', a: q, b: k, color: 'o', fila: 1 }] : []),
       ],
-      alt: `Recta numérica con K = ${f(k, 1)} y Q = ${f(q, 1)}: ${hacia(q, k)}.`,
+      alt: `Recta numérica con K = ${f(k, 1)} y Q = ${f(q, 1)}: ${hacia(q, k, r)}.`,
     }, extra);
   }
   // Animación: tras el cambio, la mezcla vuelve sola al equilibrio (5 min en 5 s, cámara rápida) con el mismo avanza de
@@ -546,7 +549,9 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'A la misma mezcla en equilibrio le inyectas argón, que no reacciona, sin cambiar el volumen del recipiente. Sube la presión total. ¿Qué pasa?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q09): el gas inerte entra a volumen y
+      // temperatura fijos; Q y K de esta idea se calculan con concentraciones.
+      pregunta: 'A la misma mezcla en equilibrio le inyectas argón, que no reacciona, sin cambiar el volumen ni la temperatura. Sube la presión total. ¿Qué pasa?',
       voz: 'Revisa si cambia alguna concentración de la expresión de Q.',
       opciones: [
         { id: 'c', texto: 'No se desplaza: Q sigue igual a K', correcta: true },
@@ -576,13 +581,14 @@
         { estado: { corte: 1 }, texto: 'En equilibrio, el cociente de reacción Q vale lo mismo que K.', ecuacion: [Q, ' = ', { frac: [cc('N₂O₄'), { sup: [cc('NO₂'), '2'] }] }, ' = 0,9 / 0,09 = 10'] },
         { estado: { corte: 2 }, texto: 'Añadir NO₂ baja Q: la mezcla avanza hacia N₂O₄.', ecuacion: [Q, ` = 0,9 / 0,36 = ${f(qDe(0.6, 0.9), 1)} < `, K] },
         { estado: { corte: 3 }, texto: 'Un catalizador no cambia Q ni K: solo llega antes al equilibrio.' },
-        { estado: { corte: 4 }, texto: 'Calentar no cambia Q: cambia K. Aquí K baja y la mezcla retrocede.', ecuacion: [Q, ' = 10 > ', K, ' = 4'] },
+        { estado: { corte: 4 }, texto: 'Calentar a volumen fijo no cambia Q en el primer instante, porque las concentraciones siguen iguales: cambia K. Aquí K baja y la mezcla retrocede.', ecuacion: [Q, ' = 10 > ', K, ' = 4'] },
       ],
     },
     regla: {
       texto: 'Tras un cambio, compara Q con K. Si Q < K, avanza hacia productos; si Q > K, hacia reactivos; si Q = K, no se desplaza. Solo la temperatura cambia K.',
       ecuacion: [{ llave: [Q], nota: 'ahora' }, ' < ', { llave: [K], nota: 'equilibrio' }, ' →\u00a0productos', '   ·   ', Q, ' > ', K, ' →\u00a0reactivos'],
-      condicion: 'un gas inerte a volumen fijo no cambia Q; el catalizador acelera la llegada al equilibrio sin cambiar K.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q09): Q con concentraciones, gas inerte a V y T fijos.
+      condicion: 'Q y K se calculan con concentraciones; un gas inerte agregado a volumen y temperatura fijos no cambia Q, y el catalizador acelera la llegada al equilibrio sin cambiar K.',
       voz: 'El sistema no decide nada: lo dice la comparación.',
     },
     // Así se resuelve: los mismos casos de «Ahora tú» (CASOS_LC, con Q calculado de las concentraciones de después),
@@ -601,13 +607,13 @@
           nada: 'Q ya es igual a K: no hay nada que corregir y las concentraciones se quedan como están.' }[dir];
         return {
           enunciado: `${C.sis}. ${C.acc}. ¿Hacia dónde evoluciona la mezcla?`,
-          dibujo: { datos: rectaQK(C.k, C.k, { elementos: [{ tipo: 'punto', x: C.k, color: 'd', rotulo: `K = ${f(C.k, 0)}`, fila: 2 }] }), estado: {} },
+          dibujo: { datos: rectaQK(C.k, C.k, { elementos: [{ tipo: 'punto', x: C.k, color: 'd', rotulo: `K = ${f(C.k, 0)}`, fila: 2 }] }, C.r), estado: {} },
           pasos: [
             { tipo: 'pide', texto: 'Piden hacia dónde se mueve la mezcla después del cambio: hacia productos, hacia reactivos o a ningún lado.' },
             { tipo: 'datos', texto: [K, ` = ${f(C.k, 0)}. ${C.nota || 'Justo después del cambio, las concentraciones son estas.'}`], ecuacion: ahora },
             { tipo: 'regla', texto: 'Calculo Q con las concentraciones de ahora y lo comparo con K. Si Q es menor, faltan productos; si es mayor, sobran; si es igual, nada cambia.' },
             { tipo: 'cuentas', texto: ['Productos arriba, reactivos abajo, con sus exponentes. Después, comparo con ', K, '.'], ecuacion: [...cuenta, `   ${signo}   `, K, ` = ${f(C.k, 0)}`],
-              dibujo: { datos: rectaQK(Math.min(25, C.q), C.k), estado: {} } },
+              dibujo: { datos: rectaQK(Math.min(25, C.q), C.k, {}, C.r), estado: {} } },
             { tipo: 'sentido', texto: vuelve },
           ],
           respuesta: [NOM_LC[dir], ': ', Q, ` ${signo} `, K],
@@ -622,7 +628,7 @@
         return {
           pregunta: `${C.sis}. ${C.acc}. ¿Hacia dónde evoluciona la mezcla?`,
           opciones: Object.keys(NOM_LC).map(k => (k === dir ? { id: 'c', texto: NOM_LC[k], correcta: true } : { id: k, texto: NOM_LC[k], error: k === 'nada' ? 'EQ14' : 'QM-QK', siFuera: SI_LC[k] })),
-          solucion: { texto: `Después del cambio, Q = ${f(C.q, 2)} y K = ${f(C.k, 0)}.`, ecuacion: [Q, ` = ${f(C.q, 2)} ${dir === 'nada' ? '=' : dir === 'prod' ? '<' : '>'} `, K, ` = ${f(C.k, 0)}`], dibujo: { datos: rectaQK(Math.min(25, C.q), C.k), estado: {} } },
+          solucion: { texto: `Después del cambio, Q = ${f(C.q, 2)} y K = ${f(C.k, 0)}.`, ecuacion: [Q, ` = ${f(C.q, 2)} ${dir === 'nada' ? '=' : dir === 'prod' ? '<' : '>'} `, K, ` = ${f(C.k, 0)}`], dibujo: { datos: rectaQK(Math.min(25, C.q), C.k, {}, C.r), estado: {} } },
         };
       },
     },
