@@ -433,7 +433,8 @@
       datos: [DEF_LUPA, DEF_SM, DEF_HH, 'Bronce: cobre (Cu) y estaño (Sn) fundidos juntos'],
       figura: Object.assign({ pieza: 'quim-vasos' }, mesa1([{ tipo: 'trozo', titulo: 'Bronce', material: 'metal', lupa: { foco: 0.5, capas: [{ particulas: BRONCE, orden: 'filas' }] } }], { separacion: 17 })),
       solucion: [
-        { texto: ['En la lupa hay átomos de dos clases, cobre y estaño, sueltos y no unidos: dos sustancias. Es una ', dR('mezcla'), '.'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q48): en el bronce hay enlace metálico; es mezcla porque no hay proporción fija ni compuesto nuevo.
+        { texto: ['En la lupa hay átomos de dos clases, cobre y estaño. Los une el enlace metálico, como en todo metal, pero no forman un compuesto y su proporción puede variar: dos sustancias. Es una ', dR('mezcla'), '.'] },
         { texto: ['Los dos metales se reparten parejo en todo el trozo, en una sola fase. Una mezcla así de metales se llama aleación.'] },
       ],
       respuesta: [dR('Mezcla homogénea'), ' (una aleación)'] },
@@ -442,7 +443,8 @@
       datos: [DEF_LUPA, DEF_SM, DEF_EC],
       figura: Object.assign({ pieza: 'quim-vasos' }, mesa1([{ tipo: 'trozo', titulo: 'Sal de mesa', material: 'cristal', lupa: { foco: 0.5, capas: [{ particulas: [{ e: 'NaCl', n: 12 }], orden: 'filas' }] } }])),
       solucion: [
-        { texto: ['Todos los pares son iguales, un ion sodio (Na⁺) junto a un ion cloruro (Cl⁻), así que hay una sola clase: es una sustancia pura.'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q48): el NaCl es una red iónica; la lupa lo dibuja en pares solo para contar.
+        { texto: ['La lupa dibuja la sal en pares para contar, pero el cristal es una red de iones sodio (Na⁺) y cloruro (Cl⁻), sin parejas sueltas. Es una sola sustancia: una sustancia pura.'] },
         { texto: ['La sal une dos elementos distintos, sodio y cloro, siempre uno por uno: es un ', dR('compuesto'), '.'] },
       ],
       respuesta: [dR('Compuesto')] },
@@ -491,9 +493,10 @@
       solucion: [
         { texto: ['Primero, las clases de partícula: O₂ y O₃ son dos sustancias distintas. Con dos clases, es una mezcla, no una sustancia pura.'] },
         { texto: ['Las dos están repartidas por todo el frasco, sin capas: una sola fase. Es una ', dR('mezcla homogénea'), '.'] },
-        { texto: ['Cada una sí es un elemento, porque solo tiene oxígeno. Error típico: mirar los átomos antes de contar las clases de partícula.'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q47): O₂ y O₃ son dos sustancias simples del mismo elemento, no dos elementos.
+        { texto: ['Cada una es una sustancia simple, hecha solo de oxígeno: son dos formas del mismo elemento, no dos elementos. Error típico: mirar los átomos antes de contar las clases de partícula.'] },
       ],
-      respuesta: [dR('No'), ': es una ', dR('mezcla homogénea'), ' de dos elementos'] },
+      respuesta: [dR('No'), ': es una ', dR('mezcla homogénea'), ' de dos formas del oxígeno'] },
     { nivel: 3, titulo: 'Dos líquidos que se mezclan',
       enunciado: 'Un vaso tiene agua, alcohol, sal disuelta y una capa de aceite encima. El alcohol se mezcla del todo con el agua. ¿Cuántas fases y cuántos componentes tiene?',
       datos: [DEF_FASE, DEF_COMP],
@@ -1153,13 +1156,15 @@
         { estado: { corte: 1 }, texto: 'Juliaca está a unos 3800 m de altura. Con menos aire encima, el agua hierve antes de llegar a 100 °C.', ecuacion: ['en Juliaca: unos ', vD('87 °C'), ';  al nivel del mar: ', vD('100 °C')] },
         { estado: { corte: 2 }, texto: 'La masa sí cambia, porque la olla grande tiene el triple de agua. Una propiedad que depende de cuánto hay se llama extensiva.', ecuacion: [mR, ': 1000 g y 3000 g → extensiva'] },
         { estado: { corte: 3 }, texto: 'En cambio, los gramos que hay en cada cm³ son los mismos en las dos ollas, porque el triple de masa ocupa también el triple de volumen.', ecuacion: [rho, ' = ', { frac: [mR, Vr] }, ' = ', { frac: ['3000 g', '3000 cm³'] }, ' = 1 g/cm³'] },
-        { estado: { corte: 3 }, texto: 'Las propiedades intensivas dicen qué sustancia es: un objeto con 19,3 g en cada cm³ es de oro.', ecuacion: ['oro: unos 19,3 g/cm³;  agua: 1 g/cm³'] },
-        { estado: { corte: 3 }, texto: 'En una mezcla, cada componente conserva sus propiedades intensivas, y por ellas se separa: el alcohol hierve antes que el agua, así que su vapor sale primero y se recoge aparte.', ecuacion: ['agua con alcohol: hierve primero el alcohol → destilación'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q38): una densidad no identifica sola el material (el tungsteno
+        // ronda 19,3 g/cm³), y el vapor de una destilación se enriquece en el más volátil, sin salir puro.
+        { estado: { corte: 3 }, texto: 'Las propiedades intensivas ayudan a reconocer una sustancia: un objeto con 19,3 g en cada cm³ puede ser de oro, aunque el tungsteno tiene casi la misma densidad, así que se miden varias.', ecuacion: ['oro: unos 19,3 g/cm³;  agua: 1 g/cm³'] },
+        { estado: { corte: 3 }, texto: 'En una mezcla, cada componente conserva sus propiedades intensivas, y por ellas se separa: el alcohol hierve a menor temperatura que el agua, así que el vapor sale más rico en alcohol y se recoge.', ecuacion: ['agua con alcohol: el vapor lleva más alcohol → destilación'] },
         { estado: { corte: 3 }, texto: 'La arena sin disolver queda en el papel del filtro, y el aceite, menos denso, flota y se vierte aparte. La sal disuelta pasa el filtro, así que para sacarla se evapora el agua.' },
       ],
     },
     regla: {
-      texto: 'Una propiedad intensiva no cambia con la cantidad de muestra, y una extensiva sí. Si partes una barra de oro, cada mitad tiene la mitad de masa y de volumen, pero sigue con 19,3 g en cada cm³. Por eso las intensivas sirven para reconocer una sustancia y para separar una mezcla.',
+      texto: 'Una propiedad intensiva no cambia con la cantidad de muestra, y una extensiva sí. Si partes una barra de oro, cada mitad tiene la mitad de masa y de volumen, pero sigue con 19,3 g en cada cm³. Por eso las intensivas ayudan a reconocer una sustancia y a separar una mezcla.',
       ecuacion: [{ llave: [rho], nota: 'densidad', color: 'c-f' }, ' = ', { frac: [{ llave: [mR], nota: 'masa', color: 'c-o' }, { llave: [Vr], nota: 'volumen', color: 'c-i' }] }],
       condicion: 'separas con una propiedad en que los componentes difieren: el filtro retiene el sólido sin disolver, la decantación usa la densidad, la destilación usa la ebullición y el imán atrae al hierro. Si los dos la comparten, el método los deja juntos.',
       voz: 'Antes de calcular, pregunta si la propiedad depende de cuánto hay.',
@@ -1339,7 +1344,8 @@
   // Datos (contrato, punto 13): las definiciones entre las que se elige.
   const DEF_FIS = 'Cambio físico: las mismas partículas cambian de estado, de forma o de lugar';
   const DEF_QUI = 'Cambio químico: aparecen sustancias nuevas, hechas con los mismos átomos';
-  const DEF_NUC = 'Cambio nuclear: un átomo pasa a ser de otro elemento';
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q39): cambia el núcleo; casi siempre, también el elemento.
+  const DEF_NUC = 'Cambio nuclear: cambia el núcleo; por lo general, el átomo pasa a ser de otro elemento';
   const DEF_PF = 'Propiedad física: se mide sin transformar la sustancia en otra';
   const DEF_PQ = 'Propiedad química: solo se ve cuando la sustancia se transforma en otra';
   const NOM_T = { 'físico': 'Físico', 'químico': 'Químico', nuclear: 'Nuclear' };
@@ -1350,8 +1356,8 @@
     'físico>nuclear': 'Viste que algo cambió, bien. Sería físico si después siguieran los mismos átomos; aquí aparecen átomos de un elemento que antes no estaba.',
     'químico>físico': 'Algo cambió a la vista, cierto. Sería químico si aparecieran sustancias nuevas; aquí las partículas de después son las mismas de antes, solo en otro estado, forma o lugar.',
     'químico>nuclear': 'Algo cambió, bien visto. Sería químico si los mismos átomos formaran sustancias nuevas; aquí cambió el átomo mismo, que pasó a ser de otro elemento, y una reacción química no hace eso.',
-    'nuclear>físico': 'Algo cambió, bien visto. Sería nuclear si un átomo pasara a ser de otro elemento; aquí los átomos, y hasta las partículas, son los mismos de antes.',
-    'nuclear>químico': 'Algo cambió, bien visto. Sería nuclear si un átomo pasara a ser de otro elemento; aquí los elementos son los mismos antes y después, solo que unidos de otra forma.',
+    'nuclear>físico': 'Algo cambió, bien visto. Sería nuclear si cambiara el núcleo de un átomo, por ejemplo, si pasara a ser de otro elemento; aquí los átomos, y hasta las partículas, son los mismos de antes.',
+    'nuclear>químico': 'Algo cambió, bien visto. Sería nuclear si cambiara el núcleo de un átomo, por ejemplo, si pasara a ser de otro elemento; aquí los elementos son los mismos antes y después, solo que unidos de otra forma.',
   };
   const opcionesTipo = real => Object.keys(NOM_T).map(k => (k === real ? { id: 'c', texto: NOM_T[k], correcta: true }
     : { id: k === 'físico' ? 'fisico' : k === 'químico' ? 'quimico' : k, texto: NOM_T[k], error: ERR_T[k], siFuera: SI_T[`${k}>${real}`] }));
@@ -1456,7 +1462,8 @@
         ].filter(d => d.valor >= 0 && d.valor <= 4), v => String(v)) };
     }
     const cerrado = r() < 0.5, lana = r.de([2.8, 5.6, 11.2]), frasco = r.de([150, 200, 250]), q = Motor.quemarMetal({ metal: 'Fe', oxido: 'Fe2O3', masa: lana, recipiente: frasco - lana, cerrado });
-    return { tipo, cerrado, lana, frasco, q, datos: ['Al arder, el hierro se une al oxígeno y forma óxido de hierro', 'Cada 56 g de hierro toman 24 g de oxígeno'],
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q49): oxidación completa a Fe₂O₃, con oxígeno de sobra.
+    return { tipo, cerrado, lana, frasco, q, datos: ['Toda la lana arde, con oxígeno de sobra, y queda como Fe₂O₃ dentro del frasco', 'Cada 56 g de hierro toman 24 g de oxígeno'],
       pregunta: `Sobre una balanza, un frasco ${cerrado ? 'cerrado' : 'abierto'} con ${f(lana)} g de lana de acero (hierro) marca ${f(frasco)} g. La lana arde${cerrado ? ' con el oxígeno de adentro' : ' con el oxígeno del aire'}. ¿Qué marca al final?`,
       opciones: opciones(q.despues, [
         { id: 'baja', valor: frasco - lana / 2, error: 'QM-MASA-SE-VA', siFuera: 'Cambió la sustancia, bien, pero arder no destruye átomos. El hierro no desaparece: se une al oxígeno, y la masa de los dos sigue sobre la balanza.' },
@@ -1559,8 +1566,9 @@
     // (17 nov, auditoría M7) Abierta y cerrada van juntas: así el ejemplo pide comparar, que es lo de examen. Cuentas:
     // 5,6 · 24 / 56 = 2,4 g de O; abierto 200 + 2,4 = 202,4 g; cerrado 200 g; diferencia 2,4 g.
     { nivel: 3, titulo: 'Dos frascos con lana',
-      enunciado: 'Dos frascos iguales, cada uno con 5,6 g de lana de acero, marcan 200 g. Uno está abierto y el otro cerrado. La lana arde en los dos. Al final, ¿cuál marca más y por cuánto?',
-      datos: ['Al arder, el hierro se une al oxígeno y forma óxido de hierro', 'Cada 56 g de hierro toman 24 g de oxígeno'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q49): oxidación completa a Fe₂O₃, oxígeno de sobra y el óxido queda en el frasco.
+      enunciado: 'Dos frascos iguales con 5,6 g de lana de acero marcan 200 g; uno está abierto y el otro, cerrado con oxígeno de sobra. Toda la lana arde y queda como Fe₂O₃. ¿Cuál marca más al final, y por cuánto?',
+      datos: ['Toda la lana arde, con oxígeno de sobra, y queda como Fe₂O₃ dentro del frasco', 'Cada 56 g de hierro toman 24 g de oxígeno'],
       solucion: [
         { texto: ['En los dos arde la misma lana, así que toma la misma masa de oxígeno: 24 g por cada 56 g de hierro.'], ecuacion: [{ frac: ['5,6 · 24', '56'] }, ' = ', vO('2,4 g'), ' de oxígeno'] },
         { texto: ['En el abierto, ese oxígeno entra del aire y se suma; en el cerrado, ya estaba adentro y ya se pesaba.'], ecuacion: ['abierto: 200 + 2,4 = 202,4 g;  cerrado: 200 g'] },
@@ -1713,7 +1721,8 @@
       ],
     },
     regla: {
-      texto: 'El tipo de cambio se decide comparando las partículas de antes y de después. En un cambio físico siguen las mismas, en otro estado, forma o lugar: el agua que hierve sigue siendo H₂O. En uno químico aparecen sustancias nuevas, hechas con los mismos átomos. En uno nuclear, un átomo pasa a ser de otro elemento.',
+      texto: 'El tipo de cambio se decide comparando las partículas de antes y de después. En un cambio físico siguen las mismas, en otro estado, forma o lugar: el agua que hierve sigue siendo H₂O. En uno químico aparecen sustancias nuevas, hechas con los mismos átomos. En uno nuclear cambia el núcleo, y casi siempre también el elemento.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q39): un cambio nuclear cambia el núcleo; no siempre cambia el elemento (rayos gamma).
       ecuacion: ['en un cambio químico: átomos de cada elemento antes = después'],
       condicion: 'comparas las partículas de antes y de después, porque el aspecto engaña. Del mismo modo, una propiedad es física si se mide sin transformar la sustancia, como la densidad, y química si solo se ve al transformarla, como arder.',
       voz: 'Primero el inventario de partículas; el aspecto puede engañar.',
@@ -2280,7 +2289,8 @@
   // Tipo 0 a 4 (el caso del Así se resuelve sale de otra lista con la misma semilla).
   const MASAS5 = [[2, 'mg'], [5, 'mg'], [20, 'mg'], [50, 'mg'], [0.5, 'g'], [2, 'g']];
   const ENERGIAS5 = [9e10, 4.5e13, 1.8e12, 2.7e14, 9e13];
-  const DEFECTOS5 = [{ texto: 'una reacción nuclear en el Sol', antes: 4.0312, despues: 4.0026, u: 'g' }, { texto: 'una reacción nuclear', antes: 2000, despues: 1998, u: 'g' },
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q41): 4 × 1,00783 = 4,0313, masa de átomos enteros.
+  const DEFECTOS5 = [{ texto: 'una reacción nuclear en el Sol', antes: 4.0313, despues: 4.0026, u: 'g' }, { texto: 'una reacción nuclear', antes: 2000, despues: 1998, u: 'g' },
     { texto: 'el combustible de un reactor nuclear', antes: 1000, despues: 999.1, u: 'g' }, { texto: 'una reacción nuclear', antes: 10, despues: 9.99, u: 'g' }];
   const aKg = (x, u) => (u === 'mg' ? x * 1e-6 : u === 'g' ? x * 1e-3 : x);
   function caso5(s, otro) {
@@ -2350,7 +2360,7 @@
   // Cuentas revisadas aparte (17 nov, script fuera del repo, cuentas-materia.py, que no usa este archivo ni el motor): 10⁻³·9·10¹⁶ =
   // 9·10¹³; 9·10¹⁶; 9·10¹⁰/9·10¹⁶ = 10⁻⁶ kg = 1 mg; (3·10⁸)² = 9·10¹⁶; 5 mg = 5·10⁻⁶ kg; 2·10⁻⁵·9·10¹⁶ = 1,8·10¹²;
   // 2000 − 1998 = 2 g, 2·10⁻³·9·10¹⁶ = 1,8·10¹⁴; 4,5·10¹³/9·10¹⁶ = 5·10⁻⁴ kg = 0,5 g; 9·10¹⁰/4,6·10⁸ ≈ 195,7;
-  // 3·10⁵ km/s = 3·10⁸ m/s, 2·10⁻⁶·9·10¹⁶ = 1,8·10¹¹; 4,0312 − 4,0026 = 0,0286 g, 2,86·10⁻⁵·9·10¹⁶ ≈ 2,6·10¹²;
+  // 3·10⁵ km/s = 3·10⁸ m/s, 2·10⁻⁶·9·10¹⁶ = 1,8·10¹¹; 4,0313 − 4,0026 = 0,0287 g, 2,87·10⁻⁵·9·10¹⁶ ≈ 2,6·10¹²;
   // 4,6·10⁸/9·10¹⁶ ≈ 5,1·10⁻⁹ kg; 0,9 g → 8,1·10¹³ (no 9·10¹⁶); 9·10¹³/4,6·10⁸ ≈ 195 652; 0,0071 kg·9·10¹⁶ ≈ 6,4·10¹⁴.
   // Correcciones del 17 nov (lector en frío), rehechas con otro script fuera del repo (cuentas-corr.py, sin este archivo):
   // todas las respuestas que cambiaron de forma o de color dan lo mismo; ver rutinas/frio/quimica.materia-y-energia.md.
@@ -2424,13 +2434,14 @@
       ],
       respuesta: [dR('1,8 × 10¹¹ J')] },
     { nivel: 3, titulo: 'Lo que pierde el Sol',
-      enunciado: 'En el Sol, núcleos de hidrógeno con 4,0312 g de masa forman núcleos de helio con 4,0026 g. ¿Cuánta energía se libera?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q41): son masas de átomos enteros, con sus electrones, no de núcleos.
+      enunciado: 'En el Sol, 4,0313 g de hidrógeno forman 4,0026 g de helio, contando las masas de los átomos enteros. ¿Cuánta energía se libera?',
       datos: [['E = ', dmO, ' · ', c2i, ', con ', dmO, ': masa antes menos masa después'], DEF_C, '1 kg = 1000 g'],
       figura: fig2([{ tipo: 'balanza2', titulo: 'En el Sol', izq: { nucleos: ['H', 'H', 'H', 'H'] }, der: { nucleos: ['He'] }, inclina: 'izq', rotulos: [{ texto: 'E = ?' }] }]),
       solucion: [
-        { texto: ['Calculo la masa que falta y la paso a kg.'], ecuacion: [dmO, ' = 4,0312 − 4,0026 = 0,0286 g = ', vO('2,86 × 10⁻⁵ kg')] },
-        { texto: ['Multiplico por c², que es (3 × 10⁸)², o sea 9 × 10¹⁶.'], ecuacion: [Ef, ' = ', vO('2,86 × 10⁻⁵'), ' · ', vI('9 × 10¹⁶'), ' ≈ ', dR('2,6 × 10¹² J')] },
-        { texto: ['Error típico: usar los 4,0312 g enteros, cuando solo la masa que falta se vuelve energía.'] },
+        { texto: ['Calculo la masa que falta y la paso a kg.'], ecuacion: [dmO, ' = 4,0313 − 4,0026 = 0,0287 g = ', vO('2,87 × 10⁻⁵ kg')] },
+        { texto: ['Multiplico por c², que es (3 × 10⁸)², o sea 9 × 10¹⁶.'], ecuacion: [Ef, ' = ', vO('2,87 × 10⁻⁵'), ' · ', vI('9 × 10¹⁶'), ' ≈ ', dR('2,6 × 10¹² J')] },
+        { texto: ['Error típico: usar los 4,0313 g enteros, cuando solo la masa que falta se vuelve energía.'] },
       ],
       respuesta: [dR('Unos 2,6 × 10¹² J')] },
     { nivel: 3, titulo: 'El balón que casi no pierde',
@@ -2603,18 +2614,19 @@
       ],
       dibujo: coc([{ tipo: 'balanza2', titulo: 'En el Sol', izq: { nucleos: ['H', 'H', 'H', 'H'] }, der: { nucleos: ['He'] }, inclina: 'duda' }]),
       revelar: coc([{ tipo: 'balanza2', titulo: 'En el Sol', izq: { nucleos: ['H', 'H', 'H', 'H'] }, der: { nucleos: ['He'] }, inclina: 'izq',
-        rotulos: [{ texto: '4,0312 u contra 4,0026 u' }] }]),
+        rotulos: [{ texto: 'átomos: 4,0313 u contra 4,0026 u' }] }]),
       coincide: 'Coincide: el helio pesa cerca de 0,7 % menos. Esa masa salió como luz y calor.',
       noCoincide: 'El helio pesa un poquito menos, cerca de 0,7 %: esa masa salió como luz y calor.',
     },
     mira: {
       pieza: 'quim-cocina',
       datos: coc([{ tipo: 'balanza2', titulo: 'En el Sol', izq: { nucleos: ['H', 'H', 'H', 'H'] }, der: { nucleos: ['He'] }, inclina: 'izq',
-        rotulos: [{ texto: 'unos 4,0312 u contra 4,0026 u', desde: 1 }, { texto: 'Δm = 0,0286 u', color: 'o', desde: 2 }] }]).datos,
+        rotulos: [{ texto: 'átomos: 4,0313 u contra 4,0026 u', desde: 1 }, { texto: 'Δm = 0,0287 u', color: 'o', desde: 2 }] }]).datos,
       voz: 'Sigamos la masa que falta.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Los cuatro núcleos de hidrógeno tienen unos 4,0312 u, y el de helio, unos 4,0026 u.', ecuacion: ['u: unidad de masa para átomos, unos 1,66 × 10⁻²⁷ kg'] },
-        { estado: { corte: 2 }, texto: 'Después falta un poco de masa: 0,0286 u, cerca del 0,7 % de lo que había.', ecuacion: [dmO, ' = 4,0312 − 4,0026 = 0,0286 u'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q41): las masas son de átomos enteros, no de núcleos.
+        { estado: { corte: 1 }, texto: 'Si se pesan los átomos enteros, con sus electrones, cuatro hidrógenos tienen unos 4,0313 u, y un helio, unos 4,0026 u.', ecuacion: ['u: unidad de masa para átomos, unos 1,66 × 10⁻²⁷ kg'] },
+        { estado: { corte: 2 }, texto: 'Después falta un poco de masa: 0,0287 u, cerca del 0,7 % de lo que había.', ecuacion: [dmO, ' = 4,0313 − 4,0026 = 0,0287 u'] },
         { estado: { corte: 2 }, texto: 'Esa masa que falta salió del Sol como luz y calor: la energía es la masa que falta por c².', ecuacion: [Ef, ' = ', dmO, ' · ', c2i] },
         { estado: { corte: 2 }, texto: 'Si se usa 1 kg de hidrógeno, faltan unos 7 g, y salen unos 6,4 × 10¹⁴ J.', ecuacion: [Ef, ' = 0,0071 · 9 × 10¹⁶ ≈ 6,4 × 10¹⁴ J'] },
         { estado: { corte: 2 }, texto: 'Un balón de gas que arde da unos 4,6 × 10⁸ J. Al dividir esa energía entre c², la masa que pierde sale diminuta, porque c² es enorme.', ecuacion: [dmO, ' = ', { frac: [Ef, c2i] }, ' ≈ 5 × 10⁻⁹ kg'] },
@@ -2770,7 +2782,9 @@
   // El tiempo del juego, en años enteros (el control animado pasa por valores intermedios).
   const ano6 = t => Math.round(t);
   const juego6 = v => huesos6([hueso6('Al morir', N_HUESO), hueso6(ano6(v.t) === 0 ? 'Recién muerta' : `${ent6(ano6(v.t))} años después`, quedan6(ano6(v.t)))]);
-  const lectura6 = v => [v6t(`${ent6(ano6(v.t))} años`), ': quedan ', v6m(`${quedan6(ano6(v.t))} de 16`), ' átomos de carbono-14.'];
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q42): la lupa es un modelo; cada bolita es 1/16 del carbono-14 del hueso,
+  // que tiene miles de millones de átomos. Con 16 átomos sueltos, la mitad sería solo lo esperado, no un conteo exacto.
+  const lectura6 = v => [v6t(`${ent6(ano6(v.t))} años`), ': quedan ', v6m(`${quedan6(ano6(v.t))} de 16`), ' bolitas de carbono-14.'];
   // Datos (contrato, punto 13): la definición y las fórmulas generales, nunca la cuenta hecha.
   const DEF_VM6 = 'Vida media: tiempo en que se desintegra la mitad de lo que hay';
   const DEF_M6 = ['Tras ', nS, ' vidas medias queda ', mS, ' = ', { frac: [m0S, pot2(nS)] }, ', con ', m0S, ' lo que había al inicio'];
@@ -2861,7 +2875,8 @@
       const x = otro ? HOSPITAL6[2] : HOSPITAL6[1], n = x.u === 'horas' ? 4 : 3, eq = x.u === 'horas' ? '1 día = 24 h' : '1 semana = 7 días';
       const cuando = x.u === 'horas' ? 'un día después' : 'seis semanas después', q = 2 ** -n;
       return { tipo, mezcla: true, x, n, eq, q, datos: [DEF_N6, DEF_F6, vida6(x.nombre, x.txt), eq],
-        pregunta: [`A un paciente le aplican ${x.nombre}, que ${x.uso}. ¿Qué fracción de la dosis queda `, v6t(cuando), '?'],
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q52): solo el decaimiento físico.
+        pregunta: [`A un paciente le aplican ${x.nombre}, que ${x.uso}. Sin contar lo que el cuerpo elimina, ¿qué fracción de la dosis queda `, v6t(cuando), '?'],
         opciones: opciones(q, [
           { id: 'sin', valor: x.u === 'horas' ? 0.5 : 2 ** -6, error: 'AQ-vm-sin-convertir', siFuera: `Dividiste entre 2, bien. Pero el tiempo y la vida media van en la misma unidad: ${eq}. Sin ese paso, cuentas mal cuántas vidas medias caben.` },
           { id: 'des', valor: 1 - q, error: 'AQ-vm-desintegrada', siFuera: 'Contaste bien las vidas medias. Pero esa fracción es la que se desintegró; piden la que queda, que es 1 dividido entre 2 una vez por cada vida media.' },
@@ -2917,7 +2932,7 @@
       solucion: [{ texto: ['Lo desintegrado es lo que falta: la masa inicial menos la que queda.'], ecuacion: [v6m('16'), ' − ', v6m('4'), ' = ', v6m('12 g')] }],
       respuesta: [v6m('12 g')] },
     { nivel: 1, titulo: 'El hueso del museo',
-      enunciado: 'La lupa muestra los átomos de carbono-14 de un hueso al morir el animal y hoy. ¿Cuántas vidas medias pasaron?',
+      enunciado: 'La lupa muestra en bolitas el carbono-14 de un hueso al morir el animal y hoy. ¿Cuántas vidas medias pasaron?',
       datos: [DEF_VM6],
       figura: Object.assign({ pieza: 'quim-vasos' }, huesos6([hueso6('Al morir', 16), hueso6('Hoy', 4)])),
       solucion: [{ texto: ['Al morir había 16 bolitas grises, y hoy hay 4. Como cada vida media deja la mitad, se cuentan las mitades.'], ecuacion: [v6m('16'), ' → ', v6m('8'), ' → ', v6m('4'), ': ', v6n('2'), ' mitades'] }],
@@ -2983,12 +2998,14 @@
       ],
       respuesta: [v6m('15/16')] },
     { nivel: 3, titulo: 'De un día al otro',
-      enunciado: ['A un paciente le aplican tecnecio-99m a las 8 de la mañana. ¿Qué porcentaje de la dosis queda ', v6t('a las 8 del día siguiente'), '?'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q52): solo el decaimiento físico; lo que el
+      // cuerpo elimina por su cuenta no se cuenta, y el enunciado lo dice.
+      enunciado: ['A un paciente le aplican tecnecio-99m a las 8 de la mañana. Sin contar lo que el cuerpo elimina, ¿qué porcentaje de la dosis queda sin desintegrarse ', v6t('a las 8 del día siguiente'), '?'],
       datos: [DEF_N6, DEF_F6, vida6('tecnecio-99m', 'unas 6 horas'), '1 día = 24 h'],
       solucion: [
         { texto: ['Se pone el tiempo en horas, la misma unidad de la vida media.'], ecuacion: [tS, ' = ', v6t('24 h'), ';  ', nS, ' = ', { frac: [v6t('24'), v6v('6')] }, ' = ', v6n('4')] },
         { texto: ['Con 4 vidas medias, la dosis se divide entre 2⁴.'], ecuacion: ['1/', pot2(v6n('4')), ' = ', v6m('1/16'), ' = ', v6m('6,25 %')] },
-        { texto: ['Error típico: tomar el día como una vida media y responder 50 %.'] },
+        { texto: ['Error típico: tomar el día como una vida media y responder 50 %. En el paciente queda aún menos, porque el cuerpo también elimina parte del tecnecio.'] },
       ],
       respuesta: [v6m('6,25 %')] },
     { nivel: 3, titulo: 'La vida media escondida',
@@ -3066,14 +3083,14 @@
         { titulo: 'El reloj del hueso', texto: 'Los seres vivos tienen un poco de carbono-14 en el cuerpo y lo reponen al comer. Cuando un animal muere, ya no lo repone: sus átomos de carbono-14 pasan, de a pocos, a nitrógeno-14. Es el cambio nuclear de la idea 3.',
           pieza: 'quim-vasos', dibujo: huesos6([hueso6('Hueso de llama', N_HUESO)], 18) },
         { titulo: 'Desintegrarse', texto: 'Que un átomo cambie solo de elemento se llama desintegración, y una sustancia con átomos así es radiactiva. Nadie sabe qué átomo cambiará primero, pero con muchos átomos el ritmo siempre es el mismo.' },
-        { titulo: 'Qué mirar', texto: 'En el juego, la lupa muestra 16 átomos de carbono-14 del hueso: a la izquierda, al morir la llama; a la derecha, años después. Mueve el tiempo y cuenta cuántas bolitas grises quedan.' },
+        { titulo: 'Qué mirar', texto: 'En el juego, cada una de las 16 bolitas de la lupa representa 1/16 del carbono-14 del hueso, que tiene miles de millones de átomos. A la izquierda está el hueso al morir la llama; a la derecha, años después. Mueve el tiempo y cuenta las bolitas grises.' },
       ],
     },
     juega: {
       pieza: 'quim-vasos',
       consigna: 'Un museo guarda el hueso de una llama de una tumba antigua. Al morir el animal, su carbono-14 empezó a pasar a nitrógeno-14.',
       mision: {
-        texto: 'Deja en el hueso la mitad de su carbono-14: 8 de 16 átomos.',
+        texto: 'Deja en el hueso la mitad de su carbono-14: 8 de 16 bolitas.',
         // Lo comprueba el motor (MotorMateria.atomosQueQuedan) con la vida media del carbono-14, unos 5730 años.
         logrado: v => quedan6(ano6(v.t)) === N_HUESO / 2,
         bien: 'Listo: unos 5730 años. Ese tiempo es la vida media del carbono-14.',
@@ -3083,9 +3100,9 @@
         { s: 'C', t: 'carbono-14: bolita gris llena' },
         { s: 'N', t: 'nitrógeno-14: bolita azul llena' },
         { s: v6t('años'), t: 'tiempo desde que murió la llama' },
-        { s: v6m('de 16'), t: 'átomos de carbono-14 que quedan' },
+        { s: v6m('de 16'), t: 'bolitas de carbono-14 que quedan' },
         { s: '→', t: 'del hueso al morir al de después' },
-        { s: 'lupa', t: 'modelo: 16 átomos de carbono-14 del hueso' },
+        { s: 'lupa', t: 'modelo: cada bolita, 1/16 del carbono-14' },
       ],
       controles: [{ id: 't', etiqueta: 'Años desde que murió la llama, t', color: 'c-i', min: 0, max: VM_C14, paso: VM_C14 / 10, inicio: 0, unidad: 'años', decimales: 0, auto: { velocidad: VM_C14 / 10, modo: 'rebota' } }],
       dibujo: v => juego6(v),
@@ -3093,8 +3110,9 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Tras unos 5730 años, al hueso le quedan 8 de sus 16 átomos de carbono-14. Si pasan otros 5730 años, ¿cuántos átomos de carbono-14 le quedarán?',
-      datos: ['Al morir la llama: 16 átomos de carbono-14 en la lupa', 'Vida media del carbono-14: unos 5730 años'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q42): se cuentan bolitas del modelo, no átomos sueltos.
+      pregunta: 'En la lupa, cada bolita es 1/16 del carbono-14 del hueso. Tras unos 5730 años quedan 8 de las 16 bolitas. Si pasan otros 5730 años, ¿cuántas bolitas de carbono-14 quedarán?',
+      datos: ['Al morir la llama: 16 bolitas de carbono-14 en la lupa', 'Vida media del carbono-14: unos 5730 años'],
       voz: 'Mira cuántas bolitas grises tiene la lupa del medio.',
       pieza: 'quim-vasos',
       opciones: [
@@ -3113,18 +3131,19 @@
       datos: huesos6([hueso6('Tras 5730 años', 8, 1), hueso6('Tras 11 460 años', 4, 2), hueso6('Tras 17 190 años', 2, 3)]).datos,
       voz: 'Sigamos el hueso tres vidas medias.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Tras una vida media, unos 5730 años, quedan 8 de los 16 átomos.', ecuacion: [v6m('16'), ' ÷ 2 = ', v6m('8')] },
+        { estado: { corte: 1 }, texto: 'Tras una vida media, unos 5730 años, quedan 8 de las 16 bolitas: la mitad del carbono-14.', ecuacion: [v6m('16'), ' ÷ 2 = ', v6m('8')] },
         { estado: { corte: 2 }, texto: 'Tras otra vida media se va la mitad de los 8: quedan 4.', ecuacion: [v6m('8'), ' ÷ 2 = ', v6m('4'), ', la cuarta parte de 16'] },
         { estado: { corte: 3 }, texto: 'Tras la tercera vida media quedan 2, un octavo de los 16: cada vida media divide entre 2.', ecuacion: [v6m('16'), ' ÷ 2 ÷ 2 ÷ 2 = ', { frac: [v6m('16'), pot2(v6n('3'))] }, ' = ', v6m('2')] },
         { estado: { corte: 3 }, texto: 'La masa de carbono-14 baja del mismo modo: la que había al inicio, m₀, se divide entre 2 en cada vida media.', ecuacion: [mS, ' = ', { frac: [m0S, pot2(nS)] }] },
         { estado: { corte: 3 }, texto: 'La letra n es el número de vidas medias que caben en el tiempo t.', ecuacion: [nS, ' = ', { frac: [tS, thS] }, ' = ', { frac: [v6t('17 190'), v6v('5730')] }, ' = ', v6n('3')] },
-        { estado: { corte: 3 }, texto: 'Lo desintegrado es lo que falta: 14 de los 16 átomos ya son nitrógeno-14.', ecuacion: [v6m('16'), ' − ', v6m('2'), ' = ', v6m('14'), ', o sea ', v6m('7/8')] },
+        { estado: { corte: 3 }, texto: 'Lo desintegrado es lo que falta: 14 de las 16 bolitas ya son nitrógeno-14.', ecuacion: [v6m('16'), ' − ', v6m('2'), ' = ', v6m('14'), ', o sea ', v6m('7/8')] },
       ],
     },
     regla: {
-      texto: 'La vida media es el tiempo en que se desintegra la mitad de lo que hay. En cada vida media se va la mitad de lo que queda, no una cantidad fija: de 16 átomos quedan 8, y después 4. Tras n vidas medias, la cantidad inicial, m₀, queda dividida entre 2ⁿ, así que nunca se acaba de golpe.',
+      texto: 'La vida media es el tiempo en que se desintegra la mitad de lo que hay. En cada vida media se va la mitad de lo que queda, no una cantidad fija: de 16 g quedan 8, y luego 4. Tras n vidas medias, la cantidad inicial, m₀, queda dividida entre 2ⁿ, así que nunca se acaba de golpe.',
       ecuacion: [{ llave: [mS], nota: 'lo que queda', color: 'c-o' }, ' = ', { frac: [m0S, pot2(nS)] }, '   ·   ', { llave: [nS], nota: 'vidas medias', color: 'c-h' }, ' = ', { frac: [tS, thS] }],
-      condicion: 'el tiempo t y la vida media están en la misma unidad; si uno va en días y el otro en semanas, n sale mal. Lo desintegrado es m₀ − m, y la fracción que queda es 1/2ⁿ.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q42): la mitad exacta vale para muchísimos átomos.
+      condicion: 'hay muchísimos átomos y el tiempo t y la vida media están en la misma unidad; si uno va en días y el otro en semanas, n sale mal. Lo desintegrado es m₀ − m, y la fracción que queda es 1/2ⁿ.',
       voz: 'Cada vida media parte en dos lo que queda.',
     },
     mundo: MUNDO_VIDA,
