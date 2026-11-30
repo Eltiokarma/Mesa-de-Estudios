@@ -500,16 +500,19 @@
     },
     // En el mundo (29 nov; docs/teoria.md, 4k): el alto de un video tiene que llenar filas de bloques de 16; 1080 no
     // es múltiplo de 16 y el codificador guarda 1088. Números propios (16, 1080, 720): no los de la rifa de Predice.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): H.264 no comprime cada
+    // macrobloque por separado (predice con bloques vecinos y con otras imágenes); solo organiza la imagen en
+    // macrobloques. El texto queda acotado a H.264 y no dice «el más usado». Cuentas sin cambio: 1088 = 68 × 16, 720 = 45 × 16.
     mundo: {
-      hecho: 'Los videos de 1080 líneas se guardan con 1088',
+      hecho: 'En H.264, un video de 1080 líneas guarda 1088',
       parrafos: [
-        'El video de tu celular no se guarda píxel por píxel, porque el formato H.264, el más usado, corta cada imagen en bloques de 16 por 16 píxeles y comprime cada bloque por separado. Por eso el alto de la imagen, contado en líneas, tiene que llenar filas de bloques completos.',
+        'El video de tu celular no se guarda píxel por píxel: el formato H.264, uno de los más usados, organiza cada imagen en bloques de 16 por 16 píxeles, llamados macrobloques. Por eso el alto de la imagen, contado en líneas, tiene que llenar filas de bloques completos.',
         ['Un video de 1080 líneas de alto no llena filas completas, porque 1080 no es múltiplo de 16:',
           { linea: ['1080 = ', bas(16), ' × 67 + ', sob(8)] },
           'Para no dejar una fila de bloques a medias, el codificador guarda 1088 líneas, 68 filas completas, y anota que el reproductor debe recortar las 8 de abajo. El reproductor que no lee esa nota muestra 8 líneas de más al pie.'],
       ],
       pregunta: {
-        texto: 'Un video de 720 líneas de alto también se guarda en bloques de 16 por 16 píxeles. ¿Cuántas líneas de más tiene que guardar el codificador?',
+        texto: 'Un video de 720 líneas de alto también se guarda en H.264, con bloques de 16 por 16 píxeles. ¿Cuántas líneas de más tiene que guardar el codificador?',
         opciones: [
           { id: 'c', texto: 'Ninguna, porque 720 es múltiplo de 16', correcta: true },
           { id: 'igual', texto: 'Las mismas 8 líneas que el video de 1080', error: 'AT-RELLENO-FIJO',
@@ -1303,13 +1306,16 @@
     // y dejan el mismo resto entre 9, así que su diferencia es múltiplo de 9 (con la resta de restos de la idea 2).
     // Revisión del Escribidor Escribano (28 nov): «lo más probable» pasa a «es probable»; las guías de contabilidad
     // lo dan como una pista, no como la causa más probable. Cuentas rehechas: 1810 − 1180 = 630 = 9 × 70; 1253 − 1235 = 18.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): la fuente no cuantifica la
+    // probabilidad ni dice que sea lo primero que se revisa. Ahora es una pista («quizá»), sin «primero», y el título
+    // dice «sugiere» en vez de «delata». Fuente: AccountingTools (S. Bragg, 2026).
     mundo: {
-      hecho: 'Un descuadre múltiplo de 9 delata dos cifras cambiadas',
+      hecho: 'Un descuadre múltiplo de 9 sugiere dos cifras cambiadas',
       parrafos: [
-        'Al cerrar la caja de una tienda, quien la atiende compara lo que anotó con el dinero que cobró, y a veces le falta o le sobra. Los contadores usan una pista para buscar el error: si la diferencia es múltiplo de 9, es probable que se haya anotado un monto con dos cifras en el orden equivocado.',
+        'Al cerrar la caja de una tienda, quien la atiende compara lo que anotó con el dinero que cobró, y a veces le falta o le sobra. Los contadores usan una pista para buscar el error: si la diferencia es múltiplo de 9, quizá se anotó un monto con dos cifras en el orden equivocado.',
         ['La pista funciona porque un número y el que sale de cambiar el orden de sus cifras tienen la misma suma de cifras, y por eso dejan el mismo resto entre 9. Al restarlos, ese resto se cancela:',
           { linea: ['1810 − 1180 = 630 = ', bas(9), ' × 70'] },
-          'No es una prueba, porque otros errores también dan múltiplos de 9, pero dice qué montos conviene revisar primero.'],
+          'No es una prueba, porque otros errores también dan múltiplos de 9, pero dice qué montos conviene revisar.'],
       ],
       pregunta: {
         texto: 'Una cajera anotó S/\u00a01235 donde debía anotar S/\u00a01253. Sin hacer la resta, ¿qué puedes asegurar del descuadre de su caja?',
@@ -1324,7 +1330,7 @@
         ],
         porque: 'Los dos números tienen las mismas cifras, que suman 11, así que dejan el mismo resto entre 9. Al restarlos, los restos iguales se cancelan y el descuadre queda múltiplo de 9: son S/\u00a018.',
       },
-      fuente: 'Error de transposición y diferencia divisible entre 9: AccountingTools y Patriot Software (ejemplo de 1810 y 1180).',
+      fuente: 'Error de transposición y diferencia divisible entre 9: S. Bragg, AccountingTools (2026); Patriot Software (ejemplo de 1810 y 1180).',
     },
     // Así se resuelve: el resto entre 9 de un pedido de cuatro cifras, con la comprobación por la división. «Ahora tú»
     // pide el resto entre 3 y entre 4, y cifras ocultas.
@@ -2053,10 +2059,12 @@
     // peso, sumar, reducir) pero no de dónde salen los pesos. El párrafo 2 lo dice ahora para que el alumno no busque
     // las potencias de 10 detrás de 10, 9, 8… Cuenta rehecha: 0·10 + 3·9 + 0·8 + 6·7 + 4·6 + 0·5 + 6·4 + 1·3 + 5·2 +
     // 2·1 = 132 = 11 × 12. Pregunta: 100 deja resto 1 entre 11, faltan 10 → X.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado. La fuente pasa a
+    // la norma ISO 2108 (anexo F) y a la Agencia Internacional del ISBN; «cada libro» pasa a los libros con ISBN.
     mundo: {
       hecho: 'El ISBN de diez cifras descubre dos cifras cambiadas',
       parrafos: [
-        'Hasta 2007, cada libro llevaba un ISBN de diez cifras, el código con que bibliotecas y librerías lo identifican. La última es una cifra de control: cada cifra se multiplica por su peso, que baja de 10 en la primera a 1 en la última, y la suma tiene que ser múltiplo de 11.',
+        'Hasta 2007, el ISBN tenía diez cifras: es el código que se le asigna a un libro para que bibliotecas y librerías lo identifiquen. La última es una cifra de control: cada cifra se multiplica por su peso, que baja de 10 en la primera a 1 en la última, y la suma tiene que ser múltiplo de 11.',
         ['Esos pesos se eligieron así, sin salir de las potencias de 10, pero se usan como en la regla: cifra por peso, se suma y se reduce entre 11. Si la cifra que completa el múltiplo es 10, se escribe X, porque no cabe en un lugar. Con el ISBN 0-306-40615-2, la cuenta cuadra:',
           { linea: ['0 × 10 + 3 × 9 + 0 × 8 + … + 5 × 2 + 2 × 1 = 132 = ', bas(11), ' × 12'] }],
         'Como dos lugares vecinos pesan distinto, cambiar de orden dos cifras vecinas mueve la suma en lo que se diferencian, de 1 a 9, y nunca deja otro múltiplo de 11: el error salta a la vista. Una suma de cifras sin pesos, como la del criterio del 9, no lo notaría.',
@@ -2074,7 +2082,7 @@
         ],
         porque: 'La suma 100 deja resto 1 entre 11, así que le faltan 10 para llegar a 110, que es múltiplo de 11. La cifra de control pesa 1 y tendría que valer 10, y por eso se escribe X.',
       },
-      fuente: 'ISBN de 10 cifras: pesos de 10 a 1, módulo 11 y X para el 10, hasta el 1 de enero de 2007 (Wikipedia, «ISBN»; MathWorld).',
+      fuente: 'ISO 2108, anexo F (pesos de 10 a 1, módulo 11, X para el 10); Agencia Internacional del ISBN: diez cifras hasta diciembre de 2006.',
     },
     // Así se resuelve: el resto entre 11 de un número de cinco cifras, con la comprobación. «Ahora tú» pide restos entre
     // 11 (de cuatro cifras) y entre 7, la cifra borrada de un boleto y cifras ocultas con el 7 y el 13.
