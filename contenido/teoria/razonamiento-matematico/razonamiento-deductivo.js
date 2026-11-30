@@ -945,13 +945,19 @@
     // En el mundo (docs/teoria.md, 4k, 29 nov): la historia clínica «anónima» del gobernador Weld (Sweeney, 1997). El
     // registro del hospital une dos listas sin nombre (fecha, sexo y código postal con el diagnóstico); el padrón pasa esos
     // datos a un nombre. Sin músicos ni ciudades (Predice: «Quena»). La pregunta es una encuesta del colegio en Juliaca.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/03-fuentes-y-reemplazos.md, ficha de
+    // razonamiento-deductivo, idea 2): sale «desde entonces, en EE. UU., los datos de salud no traen…», que generalizaba
+    // y sugería una causa directa; la guía del HHS (26 nov 2012, § 1.4) da dos vías, «Expert Determination and Safe
+    // Harbor», y solo la segunda quita fechas y códigos. En su lugar, el principio de la guía peruana de la ANPD (oct
+    // 2025): una persona «puede ser identificable si se combina con otros datos». Su ejemplo de una comunidad chica es
+    // ilustrativo, no un caso real, y no se usa. No se halló un caso peruano de reidentificación.
     mundo: {
       hecho: 'Tres datos delataron el diagnóstico de un gobernador',
       parrafos: [
         'A mediados de los años 90, el estado de Massachusetts entregó a investigadores los registros de sus hospitales, sin nombres. Cada registro traía la fecha de nacimiento, el sexo, el código postal y el diagnóstico del paciente. La investigadora Latanya Sweeney compró por 20 dólares el padrón electoral de Cambridge, con esos tres datos al lado de cada nombre.',
         ['El registro del hospital une dos listas sin nombrar a nadie. En Cambridge, seis personas nacieron el mismo día que el gobernador William Weld, tres eran hombres, y de esos tres, solo Weld vivía en su código postal:',
           { linea: ['Weld ', F('✓'), ' fecha y código   y   fecha y código ', F('✓'), ' diagnóstico,   entonces Weld ', F('✓'), ' diagnóstico'] },
-          'Desde entonces, en Estados Unidos, los datos de salud publicados no traen el día de nacimiento ni el código postal completo.'],
+          'Hoy, la guía peruana de anonimización (2025) advierte que un dato sin nombre puede identificar a alguien combinado con otros.'],
       ],
       pregunta: {
         texto: 'Una encuesta anónima del colegio pide la sección y el distrito. En la lista del aula, Lucía es la única de 5.º B que vive en Cabanillas. ¿Qué se sabe de la encuesta que dice «5.º B, Cabanillas»?',
@@ -964,7 +970,7 @@
         ],
         porque: 'La encuesta une la sección y el distrito sin nombre, y la lista del aula une esos dos datos con cada nombre. Solo Lucía tiene los dos, así que la encuesta pasa a ella.',
       },
-      fuente: 'Sweeney, «k-anonymity: a model for protecting privacy» (2002); Ohm, «Broken Promises of Privacy», UCLA Law Review (2010).',
+      fuente: 'Sweeney, «k-anonymity: a model for protecting privacy» (2002); ANPD-Minjusdh, Guía de disociación y anonimización (2025).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_LISTAS)
     // Así se resuelve: el reparto completo de 3 personas con dos listas, con al menos una pista que no nombra a nadie;
@@ -1877,12 +1883,15 @@
     // cuarto grado» (de ahí «efectos civiles», antes «legales»). La Ley 26771 (1997), modificada por la Ley 31299 (2021),
     // prohíbe nombrar o contratar, o influir en ello, a parientes hasta el cuarto grado de consanguinidad y el segundo de
     // afinidad (informes de SERVIR); la fuente nombra la ley vigente. Textos leídos en resúmenes, no en El Peruano.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): el tope del cuarto grado
+    // del art. 236 es para la línea colateral, no para toda la consanguinidad. La Ley 26771, modificada por la 31299
+    // (El Peruano, 21 jul 2021), dice «nombrar, contratar o inducir a otro a hacerlo»: el texto suma la inducción.
     mundo: {
       hecho: 'La ley peruana cuenta el parentesco por líneas del árbol',
       parrafos: [
         ['El Código Civil del Perú mide el parentesco en grados: desde una persona se sube hasta el antepasado que comparte con la otra y se baja hasta ella. Cada línea del camino es un grado, así que tu hermano está a 2 grados de ti, tu tío a 3 y tu primo hermano a 4:',
           { linea: ['primo hermano:  sube 2 + baja 2 = 4 grados'] }],
-        'El mismo artículo dice que este parentesco tiene efectos civiles solo hasta el cuarto grado, y la Ley 26771 prohíbe que un funcionario con poder de contratar nombre o contrate a sus parientes dentro de ese límite. Por eso un alcalde no puede darle un puesto en su municipalidad a su primo hermano.',
+        'El mismo artículo limita a cuatro grados los efectos civiles del parentesco colateral, el de las ramas distintas del árbol. La Ley 26771 prohíbe que un funcionario con poder de contratar nombre o contrate a sus parientes hasta ese grado, o induzca a otro a hacerlo, así que un alcalde no puede darle un puesto a su primo hermano.',
       ],
       pregunta: {
         texto: 'Un alcalde quiere contratar al hijo de su primo hermano. ¿A cuántos grados está, y lo prohíbe la Ley 26771?',
@@ -1895,7 +1904,7 @@
         ],
         porque: 'Desde el alcalde se suben 2 líneas, hasta el abuelo común, y se bajan 3, hasta el hijo del primo. Son 5 grados, uno más que el límite de la ley.',
       },
-      fuente: 'Código Civil del Perú, art. 236 (grados de parentesco); Ley 26771, modificada por la Ley 31299 (nepotismo).',
+      fuente: 'Código Civil del Perú, art. 236 (grados; tope colateral); Ley 26771, art. 1, modificado por la Ley 31299 (nepotismo).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_FAMILIA)
     // Así se resuelve: una cadena de dos parentescos desde «mi», con el camino dibujado (semilla + 900).
