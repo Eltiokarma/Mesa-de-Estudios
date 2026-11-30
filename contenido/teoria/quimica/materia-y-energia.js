@@ -517,13 +517,15 @@
   const MUNDO_SUSTANCIA = {
     hecho: 'El oxígeno del hospital se separa del aire',
     parrafos: [
-      'En 2020 y 2021, durante la pandemia de COVID-19, muchos pacientes del Perú necesitaron oxígeno medicinal, y sus familias hicieron colas para recargar balones. El aire también tiene oxígeno, pero no le alcanza a un pulmón enfermo, porque de cada 100 moléculas del aire solo unas 21 son de O₂.',
+      'En 2020 y 2021, durante la pandemia de COVID-19, muchos pacientes del Perú necesitaron oxígeno medicinal, y sus familias hicieron colas para recargar balones. El aire también tiene oxígeno, pero no le alcanza a un paciente que necesita oxigenoterapia, porque de cada 100 moléculas del aire solo unas 21 son de O₂.',
       'El aire se ve como un solo gas, pero tiene varias clases de partícula repartidas en una sola fase: N₂, O₂ y un poco de argón, Ar. Como es una mezcla, se puede separar, y las plantas lo enfrían hasta volverlo líquido para apartar un oxígeno con 99 % o más de O₂.',
     ],
     figura: { pieza: 'quim-particulas', estado: {}, datos: { atomos: AT1, especies: ESP1, alto: 130, separacion: 30, cajas: [
       { titulo: 'Aire', particulas: [{ e: 'N2', n: 4 }, { e: 'O2', n: 1 }], rotulo: 'N₂ y O₂' },
-      { titulo: 'Balón de oxígeno', particulas: [{ e: 'O2', n: 5 }], rotulo: 'solo O₂' },
-    ], alt: 'Dos lupas. En la del aire hay cuatro moléculas de nitrógeno, N₂, y una de oxígeno, O₂: dos clases de partícula. En la del balón de oxígeno medicinal hay cinco moléculas de O₂, una sola clase.' } },
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el balón al 99 % aún tiene
+      // trazas: el dibujo es un modelo que las deja fuera, y lo dice, para no contradecir «otra clase de partícula basta».
+      { titulo: 'Balón de oxígeno', particulas: [{ e: 'O2', n: 5 }], rotulo: 'O₂, sin las trazas' },
+    ], alt: 'Dos lupas. En la del aire hay cuatro moléculas de nitrógeno, N₂, y una de oxígeno, O₂: dos clases de partícula. En la del balón de oxígeno medicinal hay cinco moléculas de O₂; el modelo deja fuera las pocas trazas de otros gases.' } },
     pregunta: {
       texto: 'En 2020, el Perú también aprobó el oxígeno medicinal al 93 %, que sale de plantas que no enfrían el aire. El resto de ese gas es argón y algo de nitrógeno. ¿Qué es ese gas?',
       opciones: [
@@ -1038,13 +1040,16 @@
       <text x="${cx}" y="300" text-anchor="middle" font-size="19" style="fill:var(--muted)">${pie}</text>`;
   };
   const MUNDO_PROPIEDADES = {
-    hecho: 'Un vaso de leche delata el agua del porongo',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): agregar agua baja la densidad, pero
+    // no siempre la saca del intervalo ni prueba sola la adulteración: una lectura baja es una alerta que se confirma con
+    // otras pruebas (FAO). El DS 007-2017-MINAGRI se leyó en su copia de El Poronguito (Gloria, 2021).
+    hecho: 'Un vaso de leche puede delatar el agua del porongo',
     parrafos: [
       'En un centro de acopio, donde los ganaderos entregan su leche cada mañana, se mete un lactodensímetro en una muestra. Es un flotador de vidrio con una escala, que se hunde más cuanto menos densa es la leche, y su lectura se toma justo en la superficie.',
-      ['Según el reglamento peruano, la leche cruda a 15 °C tiene entre 1,0296 g y 1,0340 g en cada mL. El agua tiene menos gramos en cada mL, así que la leche aguada queda por debajo:',
+      ['Según el reglamento peruano, la leche cruda a 15 °C tiene entre 1,0296 g y 1,0340 g en cada mL. El agua tiene menos gramos en cada mL, así que al echarle agua la densidad baja:',
         { linea: [rho, ' (leche cruda) ≥ 1,0296 g/mL'] },
         { linea: [rho, ' (agua) ≈ 1,00 g/mL'] },
-        'Por eso una lectura baja delata el agua que se le echó, aunque la leche aguada se vea igual de blanca.'],
+        'Por eso una lectura baja da la alerta de que pudieron echarle agua, y se confirma con otras pruebas.'],
     ],
     figura: {
       svg: `<svg viewBox="0 0 520 312" width="520" height="312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1063,9 +1068,9 @@
         { id: 'pesa', texto: 'Que el porongo es mucho más denso, porque pesa más', error: 'QM-DENSIDAD-MASA',
           siFuera: 'El porongo pesa mucho más que el vaso, bien. Pero también ocupa mucho más: la densidad compara la masa con el volumen, y esa proporción es la misma en el vaso y en el porongo.' },
       ],
-      porque: 'La densidad es una propiedad intensiva: no cambia con la cantidad de muestra. Si la leche está bien revuelta, un vaso tiene la misma densidad que todo el porongo y basta para delatar el agua.',
+      porque: 'La densidad es una propiedad intensiva: no cambia con la cantidad de muestra. Si la leche está bien revuelta, un vaso tiene la misma densidad que todo el porongo y basta para dar la alerta.',
     },
-    fuente: 'Densidad de la leche cruda: Reglamento de la Leche y Productos Lácteos, DS 007-2017-MINAGRI, art. 8; método: NTP 202.008.',
+    fuente: 'Densidad de la leche cruda: DS 007-2017-MINAGRI, art. 8 (copia en El Poronguito, 2021); lectura anormal: FAO.',
   };
   const propiedades = {
     id: 'propiedades',
@@ -1608,7 +1613,7 @@
   const MUNDO_CAMBIOS = {
     hecho: 'El concreto fresco se riega para que endurezca',
     parrafos: [
-      'Después de vaciar el techo de una casa, los albañiles lo mojan con agua o lo cubren con plástico durante al menos siete días. Si el sol y el viento lo secan antes, el concreto se raja y queda más débil de lo que debía.',
+      'Después de vaciar el techo de una casa, los albañiles lo mojan con agua o lo cubren con plástico durante varios días, según el cemento, el clima y lo que pida la obra. Si el sol y el viento lo secan antes, el concreto se raja y queda más débil de lo que debía.',
       'El cemento no endurece porque se seque, sino porque reacciona con el agua: sus partículas y las del agua forman sustancias nuevas que pegan la arena y las piedras. Es un cambio químico, y el agua que se evapora antes de tiempo ya no puede tomar parte en él.',
     ],
     pregunta: {
@@ -1622,7 +1627,8 @@
       ],
       porque: 'Al secarse el adobe, sus moléculas de agua siguen siendo H₂O, solo que en el aire: es un cambio físico. En el cemento, el agua se une a otras partículas y forma sustancias nuevas: es químico.',
     },
-    fuente: 'Curado del concreto (ACI): Dialnet y guía técnica «Curado del concreto» de Sika; al menos siete días húmedo.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): siete días no es un plazo universal.
+    fuente: 'Curado del concreto: Heidelberg Materials, «Curing concrete»; guía técnica «Curado del concreto» de Sika.',
   };
   const cambios = {
     id: 'fisico-quimico-nuclear',
@@ -2049,7 +2055,9 @@
   const MUNDO_CALOR = {
     hecho: 'El vapor quema más que el agua hirviendo',
     parrafos: [
-      'Una nube de vapor que sale de una olla puede causar una quemadura más grave que unas gotas de agua hirviendo, aunque los dos estén a la misma temperatura. La diferencia no se ve en el termómetro, sino en el cambio de estado que ocurre sobre la piel.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la nube blanca ya son gotitas; el vapor
+      // mismo no se ve. La cuenta compara 1 g de vapor a 100 °C y 1 g de agua a 100 °C que llegan a 37 °C: (540 + 63)/63 ≈ 9,6.
+      'El vapor que sale de una olla, que no se ve hasta formar una nube de gotitas, puede causar una quemadura más grave que unas gotas de agua hirviendo, aunque los dos estén a la misma temperatura. La diferencia no se ve en el termómetro, sino en el cambio de estado que ocurre sobre la piel.',
       [`Al tocar la piel, el vapor se vuelve líquido y le entrega su calor latente sin enfriarse; recién después se enfría como agua. Con 1 g de vapor, de 100 °C a los 37 °C de la piel:`,
         { linea: [vO('1 g'), ' · ', vI(`${Q4M.L} cal/g`), ' = ', dR(`${Q4M.L} cal`)] },
         { linea: [vO('1 g'), ' · ', vI('1 cal/(g·°C)'), ' · ', vD(`${Q4M.dT} °C`), ' = ', dR(`${Q4M.agua} cal`)] },
@@ -2517,7 +2525,7 @@
   const MUNDO_MASA = {
     hecho: 'El róver Perseverance funciona con unos kilos de plutonio',
     parrafos: [
-      'El róver Perseverance recorre Marte desde 2021, y su energía no sale de paneles solares, sino de 4,8 kg de dióxido de plutonio. Sus átomos de plutonio-238 cambian solos de elemento y sueltan unos 2000\u00a0W de calor, que dan unos 110\u00a0W de electricidad y abrigan al róver en las noches marcianas.',
+      'El róver Perseverance recorre Marte desde 2021, y su energía no sale de paneles solares, sino de 4,8 kg de dióxido de plutonio. Sus átomos de plutonio-238 cambian solos de elemento, y al empezar la misión soltaban unos 2000\u00a0W de calor, que daban unos 110\u00a0W de electricidad y abrigan al róver en las noches marcianas.',
       [`Como el combustible suelta energía todo el tiempo, su masa baja un poco. En un año, 2000\u00a0W dan unos ${cien5(M5M.E)} J, y la masa que falta es esa energía entre c²:`,
         { linea: [dmO, ' = ', { frac: [Ef, c2i] }] },
         { linea: [dmO, ' = ', { frac: [dR(`${cien5(M5M.E)} J`), vI('9 × 10¹⁶ m²/s²')] }] },
@@ -2527,15 +2535,17 @@
     pregunta: {
       texto: 'La batería de un celular también entrega energía al descargarse, aunque por una reacción química. ¿Qué pasa con su masa mientras se descarga?',
       opciones: [
-        { id: 'c', texto: 'Baja, pero tan poco que ninguna balanza lo nota', correcta: true },
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): las potencias son de comienzo de misión y bajan con
+        // los años; «ninguna balanza» pasa a «una balanza corriente».
+        { id: 'c', texto: 'Baja, pero tan poco que una balanza corriente no lo nota', correcta: true },
         { id: 'nuclear', texto: 'No cambia: solo pierde masa un cambio nuclear', error: 'QM-SOLO-NUCLEAR',
           siFuera: 'Es cierto que la masa que falta se nota en un cambio nuclear, porque sale muchísima energía. Pero la regla vale para todo sistema que suelta energía: en la batería también falta masa, solo que es diminuta.' },
         { id: 'gramos', texto: 'Baja varios gramos, porque se gasta el material de adentro', error: 'QM-MASA-MATERIAL',
           siFuera: 'El material de adentro sí cambia, cierto, porque es una reacción química. Pero sus átomos se quedan en la batería; solo falta la masa que se llevó la energía, que es esa energía entre c², mucho menos que un gramo.' },
       ],
-      porque: 'Toda energía que sale se lleva masa: la masa que falta es la energía entre c². Una batería suelta tan poca energía, comparada con c², que la masa que le falta no se puede pesar.',
+      porque: 'Toda energía que sale se lleva masa: la masa que falta es la energía entre c². Una batería suelta tan poca energía, comparada con c², que la masa que le falta no se nota en una balanza corriente.',
     },
-    fuente: 'Perseverance y su MMRTG: NASA y JPL (4,8 kg de dióxido de plutonio, unos 2000 W de calor, 110 W eléctricos, 14 años).',
+    fuente: 'Perseverance: NASA/JPL, Mars 2020 Press Kit (4,8 kg de dióxido de plutonio; 2000 W de calor y 110 W eléctricos al inicio).',
   };
   const energia = {
     id: 'masa-energia',
@@ -3017,7 +3027,7 @@
   const MUNDO_VIDA = {
     hecho: 'El uranio de las minas trae poco uranio-235',
     parrafos: [
-      'Las centrales nucleares necesitan uranio-235, el tipo de uranio que se parte con facilidad, pero el uranio que sale de las minas solo trae un 0,7 % de ese tipo: casi todo es uranio-238. Por eso, antes de usarlo, se enriquece en plantas especiales hasta tener de 3 a 5 % de uranio-235.',
+      'Las centrales nucleares necesitan uranio-235, el tipo de uranio que se parte con facilidad, pero el uranio que sale de las minas solo trae un 0,7 % de ese tipo: casi todo es uranio-238. Por eso, para los reactores de agua ligera, los más comunes, se enriquece en plantas especiales hasta tener de 3 a 5 % de uranio-235.',
       [`Los dos tipos se desintegran desde que se formó la Tierra, hace unos ${VM6M.t} millones de años, pero a ritmos muy distintos. El uranio-238 tiene una vida media de unos ${VM6M.u8} millones de años, así que en ese tiempo pasó apenas una vida media:`,
         { linea: [nS, ' = ', { frac: [tS, thS] }, ' = ', { frac: [v6t(`${VM6M.t}`), v6v(`${VM6M.u8}`)] }, ' ≈ ', v6n(f(Math.round(VM6M.n8)))] }],
       [`El uranio-235, con una vida media de ${VM6M.u5} millones de años, ya pasó más de seis vidas medias en el mismo tiempo:`,
@@ -3037,7 +3047,8 @@
       ],
       porque: `Las vidas medias que caben son el tiempo entre la vida media: 4540 entre 14 000 da cerca de ${f(Math.round(VM6M.nth * 10) / 10)}. Como no llega a una, todavía no se desintegró ni la mitad del torio.`,
     },
-    fuente: 'Vidas medias: NNDC (torio-232) y Britannica (uranio); uranio natural y enriquecido: OIEA; edad de la Tierra: USGS.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): los reactores CANDU usan uranio natural.
+    fuente: 'Vidas medias: NNDC y Britannica; uranio enriquecido: OIEA; CANDU con uranio natural: Canadian Nuclear Association.',
   };
   const vida = {
     id: 'vida-media',
