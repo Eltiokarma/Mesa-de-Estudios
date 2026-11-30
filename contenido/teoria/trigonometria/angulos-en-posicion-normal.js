@@ -415,8 +415,8 @@
   // apertura (los pedales) ni los objetos de Lee, Predice y ejemplos (la plaza, la rueda de la fortuna, la veleta, el
   // reloj, la rueda de bicicleta), ni el minutero, la pista de 200 m o la barrera de las unidades vecinas. Las cuentas
   // las hace el código; los datos medidos llevan su fuente (verificada en la web el 29 nov).
-  //   1. Correr en diagonal en un videojuego: adelante 50 y de costado 40 suman un P(50, 40) con r ≈ 64, y por eso los
-  //      juegos de hoy dividen entre r. Mesa de Gerson (29 nov): el texto habla de los juegos en general y nombra a
+  //   1. Correr en diagonal en un videojuego: adelante 50 y de costado 40 suman un P(50, 40) con r ≈ 64, y una manera
+  //      de evitarlo es dividir entre r. Mesa de Gerson (29 nov): el texto habla de los juegos en general y nombra a
   //      Doom (1993) solo como el caso documentado, en una oración.
   //   2. Las fases de la Luna: con el eje x hacia el Sol, el signo de cos θ dice si es gibosa y el de sen θ, si crece.
   //   3. El paso cenital del Sol (día sin sombra): sombra entre poste = cot θ = x/y; en 90°, P(0, a) y la sombra vale 0.
@@ -429,17 +429,20 @@
     const lin = (...p) => ({ linea: p.map(junto) });
 
     // 1. Doom: avance de 50 hacia adelante y 40 de costado (SR40, Doom Wiki); SR50 en la pregunta.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): no todos los juegos de hoy
+    // normalizan, así que se dice «una manera de evitarla»; 50 y 40 son los valores de los comandos del código de Doom
+    // (forwardmove 0x32, sidemove 0x28 en g_game.c), no metros: el texto habla de «comando», no de distancia.
     const DA = 50, DC = 40, DR = Math.hypot(DA, DC), DT = Math.atan2(DC, DA) / rad(1), D5 = Math.hypot(50, 50);
     const doom = {
       // Mesa de Gerson (29 nov): el título y el primer párrafo hablan de los juegos en general; Doom va en una oración.
       hecho: 'En los videojuegos, correr en diagonal puede ser más rápido',
       parrafos: [
-        `En un videojuego, una tecla lleva al personaje hacia adelante y otra lo corre de costado. Si aprietas las dos a la vez y el programa solo suma los avances, el personaje corre en diagonal más rápido que de frente. Así pasaba en Doom, un juego de 1993, donde el avance de frente valía ${DA} y el de costado, ${DC}.`,
+        `En un videojuego, una tecla lleva al personaje hacia adelante y otra lo corre de costado. Si aprietas las dos a la vez y el programa solo suma los avances, el personaje corre en diagonal más rápido que de frente. Así pasaba en Doom, un juego de 1993, donde el comando de frente valía ${DA} y el de costado, ${DC}.`,
         ['Pon el origen en el personaje, el eje x hacia adelante y el eje y hacia su izquierda. Con esos valores y las dos teclas, el avance es el punto P(50, 40), y su radio vector mide más que 50:',
           lin('r = ', { raiz: [{ sup: [dI(`${DA}`), '2'] }, ' + ', { sup: [dO(`${DC}`), '2'] }] }, ` ≈ ${f(DR, 0)}`),
           `Por eso el personaje avanzaba un ${f((DR / DA - 1) * 100, 0)} % más rápido, en una dirección que forma unos ${f(DT, 1)}° con el frente:`,
           { linea: [junto(['cos ', th, ' = ']), frac(dI(`${DA}`), f(DR, 0)), junto([` ≈ ${f(DA / DR, 2)}`]), SEP, junto(['sen ', th, ' = ']), frac(dO(`${DC}`), f(DR, 0)), junto([` ≈ ${f(DC / DR, 2)}`])] }],
-        ['Los juegos de hoy evitan esa ventaja: dividen x e y entre r antes de mover al personaje, y así obtienen cos ', th, ' y sen ', th, ', con los que reparten la misma rapidez en cualquier dirección.'],
+        ['Una manera de evitar esa ventaja es dividir x e y entre r antes de mover al personaje: así salen cos ', th, ' y sen ', th, ', con los que el juego reparte la misma rapidez en cualquier dirección.'],
       ],
       figura: { pieza: PZ, datos: {
         ventana: { x: [-12, 72], y: [-10, 54] }, numeros: 0,
@@ -462,7 +465,7 @@
         ],
         porque: `El radio vector mide r = √(50² + 50²) ≈ ${f(D5, 1)}, y el seno divide la ordenada entre él: 50/${f(D5, 1)} ≈ ${f(50 / D5, 2)}. Un juego que divide entre r usa ese ${f(50 / D5, 2)} para que en diagonal el personaje no corra más rápido.`,
       },
-      fuente: 'Straferunning en Doom: avance de 50 adelante y 40 de costado, unos 64 en diagonal, 128 %, a 38,7° (Doom Wiki).',
+      fuente: 'Código de Doom (id Software, publicado en 1997, g_game.c): avance de frente 0x32 = 50 y de costado 0x28 = 40.',
     };
 
     // 2. Las fases de la Luna: el mes lunar dura unos 29,5 días; con el eje x hacia el Sol, θ crece unos 12° por día.
@@ -503,14 +506,19 @@
     // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 27): la fecha
     // de Lima (24 oct 2021) no tiene fuente abierta y sale. Queda Puno, 5 nov 2023 (11:23), dicha como lo que es: una nota
     // de la agencia Andina (2023) que atribuye el dato al IGP, no el calendario original del IGP.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/pendientes-1.md, §2): con el algoritmo del
+    // USNO, en 2026 el Sol pasa más cerca del cenit en Juliaca el 4 de noviembre y en Puno el 5 (el cálculo de 2023 da
+    // las mismas fechas). Se dicen «alrededor del», y el Sol pasa «casi» por el cenit: no se dice que las sombras
+    // desaparecen del todo ni la misma fecha para todos los años. cot 90° = 0 queda como el caso ideal.
     const sol = {
-      hecho: 'El mediodía en que los postes no tienen sombra',
+      hecho: 'El mediodía en que los postes casi no tienen sombra',
       parrafos: [
-        'El Perú está entre el ecuador y el trópico, así que dos veces al año hay un mediodía en que el Sol pasa justo encima de tu cabeza. Según la agencia Andina, con datos del IGP, en Puno pasó el 5 de noviembre de 2023; ese momento se llama paso cenital.',
+        'El Perú está entre el ecuador y el trópico, así que dos veces al año hay un mediodía en que el Sol pasa casi justo encima de tu cabeza; ese momento se llama paso cenital. Juliaca lo tiene alrededor del 4 de noviembre y Puno alrededor del 5, aunque las fechas cambian un poco con el año.',
         ['Pon el origen al pie de un poste, con el eje x en el suelo, el eje y hacia arriba y un punto P en el rayo que va hacia el Sol. El largo de la sombra dividido entre el alto del poste es la cotangente de la altura ', th, ' del Sol:',
           { linea: [junto(['cot ', th, ' = ']), frac(X, Y), junto([' = ']), frac('sombra', 'alto del poste')] }],
-        ['En el paso cenital, ', th, ' = 90° y P queda sobre el eje y, en P(0, a). El 0 está arriba del cociente, así que la sombra mide 0 y el poste no proyecta sombra a ningún lado:',
-          { linea: [junto(['cot 90° = ']), frac(dI('0'), dO('a')), ' = 0'] }],
+        ['En el paso cenital, ', th, ' llega casi a 90°, y con 90° justos P queda sobre el eje y, en P(0, a), con el 0 arriba del cociente:',
+          { linea: [junto(['cot 90° = ']), frac(dI('0'), dO('a')), ' = 0'] },
+          'Por eso, ese mediodía, la sombra del poste se reduce a casi nada.'],
       ],
       figura: { pieza: PZ, datos: {
         ventana: { x: [-2.2, 3.2], y: [-0.8, 4.4] }, numeros: 0,
@@ -534,7 +542,7 @@
         ],
         porque: 'Al amanecer, P está sobre el eje x, en P(a, 0). La cotangente divide x entre y = 0, así que no da ningún número: los rayos van paralelos al suelo y la sombra no termina.',
       },
-      fuente: 'Paso cenital del Sol en Puno, 5 de noviembre de 2023: agencia Andina (2023), nota de prensa con datos que atribuye al IGP.',
+      fuente: 'Paso cenital: Juliaca hacia el 4 nov y Puno hacia el 5 (cálculo con el algoritmo del USNO); Puno, 5 nov 2023 (Andina, datos del IGP).',
     };
 
     // 4. Las estrellas del sur: mirando al sur, giran en sentido horario alrededor del polo sur celeste, unos 15° por hora.
@@ -546,7 +554,9 @@
         `Si miras hacia el sur en una noche despejada del altiplano, las estrellas parecen girar alrededor de un punto del cielo, el polo sur celeste, que queda cerca de la Cruz del Sur. Ese giro es el reflejo del giro de la Tierra: da una vuelta por día, unos ${HH}° por hora, y mirando al sur va en sentido horario.`,
         ['Pon el origen en el polo sur celeste y el eje x hacia tu derecha. Una estrella que al anochecer está sobre el eje x hace un giro negativo, y tres horas después ya bajó al cuadrante IV:',
           { linea: [junto([th, ` = −${HH}° por hora × ${H3} h = −${HH * H3}°`])] }],
-        'Por eso la Cruz del Sur sirve de reloj en las noches del hemisferio sur: si sabes dónde estaba al anochecer, el ángulo que giró después te dice cuántas horas pasaron.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): desde el altiplano la
+        // Cruz no está sobre el horizonte toda la noche ni todo el año; sirve de reloj mientras se ve.
+        'Por eso la Cruz del Sur sirve de reloj en las noches del hemisferio sur, mientras está sobre el horizonte: si sabes dónde estaba al anochecer, el ángulo que giró después te dice cuántas horas pasaron.',
       ],
       figura: { pieza: PZ, datos: {
         ventana: { x: [-1.5, 1.7], y: [-1.3, 1.3] }, numeros: 0,
