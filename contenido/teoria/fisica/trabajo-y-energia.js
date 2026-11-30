@@ -518,24 +518,26 @@
         hecho: 'El Mantaro da energía con una caída de 748 m',
         parrafos: [
           `En Tayacaja, Huancavelica, la central Santiago Antúnez de Mayolo toma agua del río Mantaro y la baja por un túnel y unas tuberías hasta sus turbinas, con una caída útil de unos ${hSAM} m. Con sus siete turbinas puede entregar unos 798 MW, y después la misma agua pasa a la central Restitución, donde aprovecha otros ${hRes} m de caída.`,
-          ['Mientras baja, el peso del agua hace un trabajo que las turbinas recogen, y ese trabajo vale lo que baja su energía potencial. Para cada metro cúbico, que tiene 1000 kg:',
-            { linea: [Wpeso, ' = ', ...MG, ` · h = 1000 · 10 · ${hSAM} = ${J_(eSAM)}`] },
-            'Cuantos más metros cae el agua, más energía da cada metro cúbico, y por eso las centrales de los Andes buscan lugares donde pueda caer cientos de metros.'],
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): 748 m y 257 m son caídas netas: ya
+          // descuentan pérdidas, así que m · g · h da la energía disponible en las turbinas, no toda la potencial que pierde.
+          ['La caída útil ya descuenta lo que el agua pierde rozando en el túnel y las tuberías. Con ella sale la energía que cada metro cúbico, de 1000 kg, puede dar a las turbinas, antes de sus propias pérdidas:',
+            { linea: ['E = ', ...MG, ` · h = 1000 · 10 · ${hSAM} = ${J_(eSAM)}`] },
+            'Cuantos más metros cae, más energía da, y por eso las centrales de los Andes buscan caídas de cientos de metros.'],
         ],
         pregunta: {
-          texto: `En la central Restitución, cada metro cúbico de esa agua cae otros ${hRes} m. ¿Cuánta energía potencial pierde allí?`,
+          texto: `En la central Restitución, la caída útil es de ${hRes} m. ¿Cuánta energía puede dar allí cada metro cúbico de esa agua?`,
           opciones: [
             { id: 'c', texto: J_(eRes), correcta: true },
             { id: 'masa', texto: J_(eSAM), error: 'EP-MASA',
-              siFuera: `Es cierto que es la misma agua, con la misma masa. Pero la energía potencial depende también de la altura que baja, y en Restitución baja ${hRes} m, no ${hSAM} m.` },
+              siFuera: `Es cierto que es la misma agua, con la misma masa. Pero la energía depende también de la altura que baja, y en Restitución la caída útil es de ${hRes} m, no de ${hSAM} m.` },
             { id: 'suma', texto: J_(eSAM + eRes), error: 'EP-TOTAL',
               siFuera: 'Sumar las dos caídas da lo que pierde el agua en todo su camino, desde la toma hasta la salida de Restitución. La pregunta pide solo lo de Restitución, donde el agua baja menos.' },
             { id: 'cuad', texto: J_(eCuad), error: 'EP-CUADRADO',
               siFuera: 'El cuadrado está en la energía cinética, con la rapidez. La energía potencial va con la altura sin elevarla, así que una caída más corta da una parte proporcional de la energía.' },
           ],
-          porque: `La energía potencial que pierde el agua es su peso por la altura que baja: 1000 · 10 · ${hRes} da ${J_(eRes)}, algo más de un tercio de lo que da en la primera central.`,
+          porque: `La energía que da cada metro cúbico es su peso por la caída útil: 1000 · 10 · ${hRes} da ${J_(eRes)}, algo más de un tercio de lo que da en la primera central.`,
         },
-        fuente: 'Caídas netas de 748 m y 257 m y 798 MW: tesis de la UNI sobre el Complejo Mantaro y Global Energy Monitor.',
+        fuente: 'Caídas netas de 748 m y 257 m, siete turbinas y 798 MW: Class & Asociados, informe publicado por Electroperú (2021).',
       },
 
       // Revisión del Escribidor Escribano (28 nov): los 85 km/h los da Red Bull, que no dice si los midió o los calculó;
@@ -543,8 +545,10 @@
       conservacion: {
         hecho: 'Un clavado de 27 m termina a 85 km/h',
         parrafos: [
-          'En la Serie Mundial de Red Bull Cliff Diving, los hombres saltan desde una plataforma de 27 m, más alta que un edificio de ocho pisos, y las mujeres desde una de 21 m. En menos de tres segundos dan vueltas y giros en el aire, y entran al agua de pie a unos 85 km/h.',
-          ['Mientras cae, el clavadista cambia energía potencial por energía cinética, y como el aire casi no lo frena en tan poco tiempo, la suma de las dos no cambia:',
+          'En la Serie Mundial de Red Bull Cliff Diving, los hombres saltan desde una plataforma de 27 m y las mujeres desde una de 21 m. En menos de tres segundos dan vueltas y giros en el aire, y desde los 27 m entran al agua de pie a unos 85 km/h, según la organización.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): los 85 km/h son del salto de 27 m; desde
+          // 21 m la cuenta da unos 74 km/h. El modelo parte del reposo.
+          ['Mientras cae desde el reposo, el clavadista cambia energía potencial por cinética, y como el aire casi no lo frena en tan poco tiempo, la suma no cambia:',
             { linea: [...MG, ' · h = ½ · m · v²'] },
             { linea: ['v = √(2 · ', g, ` · h) = √(2 · 10 · 27) ≈ ${f(v27, 1)} m/s ≈ ${f(v27 * 3.6, 0)} km/h`] },
             'Es casi la cifra que da la organización, y no depende de su masa ni de las vueltas que dé en el aire, sino de la altura de la plataforma.'],
@@ -572,7 +576,9 @@
       rozamiento: {
         hecho: 'Con lluvia, un auto necesita más metros para frenar',
         parrafos: [
-          'La Dirección General de Tráfico de España calcula que, a 90 km/h, un auto que frena sobre asfalto mojado necesita unos 32 m más que sobre asfalto seco para detenerse. En Juliaca o en Puno pasa lo mismo en época de lluvias, porque el agua entre la llanta y la pista hace que rocen menos.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): los 32 m son del ejemplo de la DGT;
+          // en Juliaca y Puno la lluvia también alarga la frenada, sin trasladar esa cifra.
+          'La Dirección General de Tráfico de España da un ejemplo: a 90 km/h, un auto que frena sobre asfalto mojado necesita unos 32 m más que sobre asfalto seco para detenerse. En Juliaca o en Puno, la lluvia también alarga la frenada, porque el agua entre la llanta y la pista hace que rocen menos.',
           ['Al frenar hasta detenerse, el auto se queda sin energía cinética. Si las llantas se traban y patinan, el trabajo del rozamiento con la pista es el que se la quita y la vuelve calor:',
             { linea: ['0 = ', EC, ' + ', Wf, '   ;   ', Wf, ' = −', fk, ' · d'] },
             'Con la pista mojada, ese rozamiento es más débil, y por eso el auto necesita más metros, d, para quedarse quieto.'],
