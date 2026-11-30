@@ -114,8 +114,11 @@
     };
     const figPlanetas = svg('0 0 520 300', `<line x1="260" y1="12" x2="260" y2="290" style="stroke:var(--line)" stroke-width="2"/>
       ${planeta(0, 'La Tierra', INC.tierra, false)}${planeta(260, 'Venus', INC.venus, true)}`);
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): NASA habla de estaciones
+    // no notables, no de su ausencia total: el título dice «casi no tiene». Urano: 42 años de luz y 42 de noche en cada
+    // polo (Agencia Espacial Canadiense), no en todo el hemisferio.
     const referencia = {
-      hecho: 'Venus está casi de cabeza y no tiene estaciones',
+      hecho: 'Venus está casi de cabeza y casi no tiene estaciones',
       parrafos: [
         `Las estaciones existen porque el ecuador de un planeta está inclinado respecto del plano de su órbita, y en la Tierra esa inclinación mide unos ${INC.tierra}°. Venus gira al revés que la Tierra, y como la inclinación se mide en el sentido del giro, los astrónomos le dan unos ${INC.venus}°: el planeta está casi de cabeza.`,
         ['Para el clima cuenta el ángulo agudo entre la línea del ecuador y la de la órbita, que es el ángulo de referencia ', al, ' de esa inclinación:',
@@ -136,7 +139,7 @@
         ],
         porque: `Como ${INC.urano}° termina en el cuadrante II, su ángulo agudo es 180° − ${INC.urano}° = ${aUrano}°. Con un ecuador tan parado, el Sol llega casi sobre los polos, y cada polo pasa unos 42 años de día y 42 de noche.`,
       },
-      fuente: 'NASA: el eje de Venus, a unos 3°, no da estaciones notables; Urano se inclina 98° y cada polo pasa 42 años de luz y 42 de noche.',
+      fuente: 'NASA: Venus, a unos 3°, sin estaciones notables; Urano, a 98°, polos con 42 años de luz y 42 de noche (Agencia Espacial Canadiense).',
     };
 
     // 2. Cancelación de ruido: la otra onda va media vuelta (180°) después que el ruido.
@@ -292,13 +295,16 @@
         ${txt(sx(Q[0]) - 18, sy(Q[1]) - 4, `P′ (${f(Q[0])}, ${Q[1]})`, { a: 'end', fs: 16 })}
         ${txt(cx + 40, cy - 50, '90°', { c: 'h', fs: 16 })}`);
     })();
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): con otros ángulos hay que
+    // remuestrear, y mezclar los cuatro vecinos (interpolación bilineal) es solo una manera; Leptonica también gira por
+    // muestreo, sin mezclar. Un cuarto de vuelta solo cambia de lugar la cuadrícula.
     const foto = {
       hecho: 'Girar una foto 90° no le quita nitidez; 10°, sí',
       parrafos: [
         ['Una foto es una cuadrícula de píxeles, y para girarla el programa calcula dónde cae cada uno. Si un píxel está a una distancia r del centro y forma un ángulo ', fi, ' con el eje x, al girar la foto 90° pasa a formar 90° + ', fi, ', y la cofunción da su x y su y nuevas, x′ e y′:',
           { linea: [X, '′ = r · cos(90° + ', fi, ') = −r · sen ', fi, ' = −', Y] },
           { linea: [Y, '′ = r · sen(90° + ', fi, ') = r · cos ', fi, ' = ', X] }],
-        `Las coordenadas nuevas son las viejas cambiadas de lugar, una con signo menos, así que cada píxel cae justo sobre otro píxel y la foto no pierde nada. Con 10°, en cambio, cos 10° ≈ ${f(C10)} da coordenadas con decimales: el píxel cae entre cuatro, y el programa tiene que mezclar sus colores.`,
+        `Las coordenadas nuevas son las viejas cambiadas de lugar, una con signo menos, así que cada píxel cae justo sobre otro píxel y la foto no pierde nada. Con 10°, en cambio, cos 10° ≈ ${f(C10)} da coordenadas con decimales: el píxel cae entre varios, y el programa tiene que estimar cada color nuevo con los píxeles vecinos.`,
       ],
       figura: { svg: figPixeles, alt: 'Una cuadrícula de píxeles con su centro. El píxel P, en (4, 1), gira 90° y cae justo sobre el píxel P′, en (−1, 4): la x y la y se cambian de lugar.' },
       pregunta: {
@@ -314,7 +320,7 @@
         ],
         porque: `Con 270° + φ, el seno pasa a coseno y el coseno a seno, con los signos del cuadrante IV: la x nueva es la y vieja, ${PX[1]}, y la y nueva es la x vieja con signo menos, ${f(-PX[0])}.`,
       },
-      fuente: 'Los giros de 90°, 180° y 270° no necesitan interpolar (documentación de Leptonica; jpegtran los hace sin pérdida); los demás ángulos, sí.',
+      fuente: 'Giros de 90°, 180° y 270° sin interpolar; los demás, por muestreo o interpolación (Leptonica, rotateorth.c y rotate.c).',
     };
     return { referencia, ruido, ciclones, volante, foto };
   })();
