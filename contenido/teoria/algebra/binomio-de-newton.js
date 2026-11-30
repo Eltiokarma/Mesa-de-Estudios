@@ -388,6 +388,9 @@
   // casilla k de abajo es la de las bolitas que fueron k veces a la derecha, con C(n, k) caminos (Wikipedia, «Galton
   // board»; MathWorld, «Galton Board»). Con el tablero bien nivelado, cada lado sale la mitad de las veces. Las seis
   // filas son un caso propio. Sin el 10 de la Predice ((a + b)⁵, a³b²).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): «casi todo cae al medio»
+  // era falso: la casilla central recibe 20/64 ≈ 31 %. El título dice ahora que el centro recibe más que los extremos,
+  // y el cierre da la proporción esperada (no un reparto exacto en cada tanda). Fuente: Galton, p. 64.
   const MUNDO_TRIGO = (() => {
     const n = 6, filaT = fila(n), total = 2 ** n;
     // El tablero: seis filas de clavos y las siete casillas, con montones de alto 1, 6, 15, 20, 15, 6 y 1.
@@ -407,13 +410,13 @@
       <text x="150" y="${base + 42}" text-anchor="middle" font-size="13" style="fill:var(--muted)">caminos que llegan a cada casilla, de ${total}</text>
     </svg>`;
     return {
-      hecho: 'En la tabla de Galton, casi todo cae al medio',
+      hecho: 'La casilla del medio recibe más bolitas que los extremos',
       parrafos: [
         'La tabla de Galton, que Francis Galton describió en 1889 y que hoy se ve en museos de ciencia, es un tablero con filas de clavos. Cada bolita rebota en un clavo de cada fila, a la izquierda o a la derecha, y abajo cientos de bolitas forman un montón alto en el medio y bajo en las orillas.',
         ['Con seis filas, cada bolita elige seis veces, como seis paréntesis donde se elige ', PA('a'), ', a la izquierda, o ', SB('b'), ', a la derecha. Si fue k veces a la derecha cae en la casilla k, y el coeficiente cuenta sus caminos:',
           { linea: ['(', PA('a'), ' + ', SB('b'), ')⁶ = ', ...filaT.map((c, k) => [k ? ' + ' : '', c === 1 ? '' : BU(c), ...ab(n, k)]).flat()] },
         ],
-        `De los ${total} caminos, ${filaT[3]} llegan a la casilla del medio y uno solo a cada orilla, así que el medio recibe unas ${filaT[3]} veces más bolitas que cada borde.`,
+        `De los ${total} caminos, ${filaT[3]} llegan a la casilla del medio, casi un tercio, y uno solo a cada orilla, así que en promedio el medio recibe unas ${filaT[3]} veces más bolitas que cada borde.`,
       ],
       figura: { svg, alt: `Una tabla de Galton con seis filas de clavos y siete casillas abajo. Los montones de las casillas tienen alto ${filaT.join(', ')}: el más alto está en el medio.` },
       pregunta: {
@@ -426,10 +429,13 @@
         ],
         porque: `Cinco a la derecha y una a la izquierda es el término ${filaT[5]}ab⁵: la vuelta a la izquierda puede ir en cualquiera de las seis filas, y cada fila da un camino distinto.`,
       },
-      fuente: 'F. Galton, Natural Inheritance (1889), pp. 63-70: la tabla de clavos; MathWorld, «Galton Board».',
+      fuente: 'F. Galton, Natural Inheritance (1889), p. 64: la tabla de clavos; MathWorld, «Galton Board».',
     };
   })();
 
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): el espectrómetro separa
+  // iones por masa entre carga, y el espectro entero trae fragmentos y otros picos: los tres picos 9:6:1 son el grupo de un
+  // ion que conserva los dos cloros, no todo lo que se ve de cualquier compuesto con dos cloros.
   const MUNDO_CLORO = (() => {
     const pesos = n => fila(n).map((c, k) => c * 3 ** (n - k));   // (3 + 1)ⁿ: k cloros pesados
     const dos = pesos(2), tres = pesos(3);
@@ -444,19 +450,19 @@
     const svg = `<svg viewBox="0 0 300 280" width="300" height="280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <line x1="50" y1="${BASE}" x2="270" y2="${BASE}" stroke="currentColor" stroke-width="2.5"/>
       ${barras}
-      <text x="150" y="${BASE + 50}" text-anchor="middle" font-size="13" style="fill:var(--muted)">masa de la molécula, con dos átomos de cloro</text>
+      <text x="150" y="${BASE + 50}" text-anchor="middle" font-size="13" style="fill:var(--muted)">masa del ion, con dos átomos de cloro</text>
     </svg>`;
     return {
       hecho: 'El cloro deja una firma de tres picos',
       parrafos: [
-        'El cloro mezcla dos isótopos: de cada 100 átomos, unos 76 son de cloro-35 y unos 24 de cloro-37, más o menos 3 a 1. Por eso el espectrómetro de masas, la máquina que mide la masa de cada molécula, ve tres masas en un compuesto con dos cloros, separadas por 2 unidades.',
+        'El cloro mezcla dos isótopos: de cada 100 átomos, unos 76 son de cloro-35 y unos 24 de cloro-37, más o menos 3 a 1. Por eso el espectrómetro de masas, que separa moléculas con carga, o iones, según su masa, muestra tres picos separados por 2 unidades en cada ion que conserva dos cloros.',
         ['Cada cloro es un paréntesis que elige el liviano, que cuenta ', PA('3'), ', o el pesado, que cuenta ', SB('1'), ', y cada término lleva esos números elevados con su exponente:',
           { linea: ['(', PA('3'), ' + ', SB('1'), ')² = ', PA('3²'), ' + 2 · ', PA('3'), ' · ', SB('1'), ' + ', SB('1²'), ' = ', BU(dos[0]), ' + ', BU(dos[1]), ' + ', BU(dos[2])] },
-          `La altura de cada pico dice cuántas moléculas tienen esa masa, y las tres quedan cerca de ${dos[0]}, ${dos[1]} y ${dos[2]}: con esa firma, un laboratorio sabe cuántos cloros trae una molécula.`],
+          `La altura de cada pico dice cuántos iones tienen esa masa, y las tres quedan cerca de ${dos[0]}, ${dos[1]} y ${dos[2]}: con esa firma, un laboratorio sabe cuántos cloros trae ese ion.`],
       ],
       figura: { svg, alt: `Un espectro de masas con tres barras: en M, con dos cloros livianos, de alto ${dos[0]}; en M + 2, con uno de cada uno, de alto ${dos[1]}; y en M + 4, con dos pesados, de alto ${dos[2]}.` },
       pregunta: {
-        texto: 'Una molécula con tres átomos de cloro, como el cloroformo, deja cuatro picos. ¿Qué alturas tienen, más o menos?',
+        texto: 'Un ion con tres átomos de cloro deja un grupo de cuatro picos. ¿Qué alturas tienen, más o menos?',
         opciones: [
           { id: 'c', texto: `${tres.join(', ').replace(/, (\d+)$/, ' y $1')}`, correcta: true },
           { id: 'blo', texto: '1, 3, 3 y 1', error: 'BLO', siFuera: 'Bien los coeficientes del cubo, 1, 3, 3 y 1. Pero el cloro liviano entra con su 3 cada vez que se elige, así que el primer pico es 3³ y no 1.' },
@@ -464,7 +470,7 @@
         ],
         porque: `Con tres cloros se eleva (3 + 1) al cubo: 1 · 27, 3 · 9, 3 · 3 y 1 · 1 dan ${tres.join(', ').replace(/, (\d+)$/, ' y $1')}, así que los dos primeros picos quedan casi iguales.`,
       },
-      fuente: 'CIAAW: cloro-35 75,76 % y cloro-37 24,24 %; picos 9:6:1 con dos cloros (Chemguide, «The M+2 peak»).',
+      fuente: 'CIAAW: cloro-35 75,76 % y cloro-37 24,24 %; IUPAC, Gold Book: el espectrómetro separa iones por masa entre carga.',
     };
   })();
 
@@ -505,6 +511,8 @@
     };
   })();
 
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): confirmado; la fuente
+  // pasa a la ONCE, que da las 64 combinaciones y el signo de número del braille en español.
   const MUNDO_BRAILLE = (() => {
     const n = 6, celdas = 2 ** n, letras = 27, cifras = 10;
     // Dos celdas: el signo de número (puntos 3, 4, 5 y 6) y la a (punto 1), que juntas se leen 1.
@@ -539,10 +547,13 @@
         ],
         porque: `Cada uno de los ocho puntos elige relieve o plano; con cada letra igual a 1, (1 + 1)⁸ = 2⁸ = ${f(2 ** 8, 0)} suma todas las celdas.`,
       },
-      fuente: 'Braille: celda de 6 puntos con 64 combinaciones, contando la vacía, y braille de 8 puntos con 256 (BANA, «Eight-dot braille»).',
+      fuente: 'ONCE, «El Braille»: seis puntos dan 64 combinaciones y signo de número; BANA, «Eight-dot braille»: 256 celdas.',
     };
   })();
 
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): x = (f/150)² escrito sin
+  // ambigüedad; «en este modelo» en el cierre y en la pregunta (dos tramos rectos, no la catenaria ni las líneas de
+  // Ohio); y el apagón no tuvo una sola causa: también falló una alarma del centro de control.
   const MUNDO_CABLE = (() => {
     const s = 300, m = s / 2, sobra = fl => fl * fl / m, f1 = 6, f2 = 9, f3 = f1 * Math.SQRT2;
     // Dos torres a 300 m y el cable en dos tramos rectos que bajan f en el medio (la flecha, agrandada).
@@ -560,19 +571,20 @@
     return {
       hecho: 'Unos centímetros de cable bajan metros la línea',
       parrafos: [
-        'El 14 de agosto de 2003, tres líneas de alta tensión de Ohio, alargadas por el calor del verano y por la corriente que llevaban, bajaron hasta tocar árboles que no se habían podado y se apagaron. Esas fallas empezaron el apagón que dejó sin luz a unos 50 millones de personas en Estados Unidos y Canadá.',
+        'El 14 de agosto de 2003, tres líneas de alta tensión de Ohio, alargadas por el calor y por la corriente que llevaban, bajaron hasta tocar árboles sin podar y se apagaron. Esas fallas, junto con una alarma que falló, iniciaron el apagón que dejó sin luz a unos 50 millones de personas en Estados Unidos y Canadá.',
         ['Si el cable bajara en dos tramos rectos, cada mitad de un vano de 300 m con una flecha ', BU('f'), ', lo que baja en el medio, mediría por Pitágoras una raíz de exponente 1/2:',
           { linea: [{ raiz: [`${m}² + `, BU('f'), '²'] }, ` = ${m} · `, { sup: ['(1 + x)', '1/2'] }, ` ≈ ${m} · (1 + x/2)`] },
-          `Aquí x es el cuadrado de f entre ${m}, tan chico que los términos siguientes casi no pesan.`],
-        ['Al juntar las dos mitades, el cable sobrante, lo que mide de más sobre los 300 m del vano, crece con el cuadrado de la flecha:',
+          { linea: [`x = (`, BU('f'), `/${m})²`] },
+          'Ese número es tan chico que los términos siguientes del desarrollo casi no pesan.'],
+        ['Al juntar las dos mitades, el cable sobrante, lo que pasa de los 300 m del vano, crece con el cuadrado de la flecha:',
           { linea: [`sobrante ≈ 2 · ${m} · x/2 = `, BU('f'), `²/${m}`] },
           { linea: [BU('f'), ` = ${f1} m   →   ${f1 * f1}/${m} = ${f(sobra(f1), 2)} m`] },
           { linea: [BU('f'), ` = ${f2} m   →   ${f2 * f2}/${m} = ${f(sobra(f2), 2)} m`] },
-          `Bastan ${f((sobra(f2) - sobra(f1)) * 100, 0)} cm más de cable para que la flecha pase de ${f1} m a ${f2} m, y por eso un cable que el calor alarga un poco puede llegar a las ramas.`],
+          `En este modelo, bastan ${f((sobra(f2) - sobra(f1)) * 100, 0)} cm más de cable para que la flecha pase de ${f1} m a ${f2} m, y por eso un cable que el calor alarga un poco puede llegar a las ramas.`],
       ],
       figura: { svg, alt: 'Dos torres a 300 m una de otra y un cable que baja en dos tramos rectos hasta una flecha f en el medio; cada mitad cubre 150 m.' },
       pregunta: {
-        texto: `En ese vano de 300 m, con ${f(sobra(f1) * 100, 0)} cm de cable sobrante, la flecha es de ${f1} m. ¿Cuánto baja si el sobrante se duplica?`,
+        texto: `En este modelo del vano de 300 m, con ${f(sobra(f1) * 100, 0)} cm de cable sobrante, la flecha es de ${f1} m. ¿Cuánto baja si el sobrante se duplica?`,
         opciones: [
           { id: 'c', texto: `Unos ${f(f3, 1)} m`, correcta: true },
           { id: 'doble', texto: `${2 * f1} m, el doble`, error: 'TAL-BN-PROP', siFuera: 'Bien que la flecha crezca con el sobrante. Pero el sobrante es f²/150: crece con el cuadrado de la flecha, así que al doble de sobrante la flecha crece menos que al doble.' },
@@ -585,6 +597,8 @@
     };
   })();
 
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): confirmado; la fuente
+  // suma el análisis original de P. Talwalkar (2011), que Schneier comenta.
   const MUNDO_PIN = (() => {
     const tres = fact(4) / (fact(2) * fact(1) * fact(1)), dosTeclas = 2 * (fact(4) / fact(3)) + fact(4) / (fact(2) * fact(2));
     // El teclado del celular con huellas en el 1 (dos veces), el 2 y el 3.
@@ -617,7 +631,7 @@
         ],
         porque: `Con dos teclas, el PIN es a³b, a²b² o ab³: 4 + 6 + 4 = ${dosTeclas} órdenes, cada uno contado como 4! entre los factoriales de sus exponentes.`,
       },
-      fuente: 'B. Schneier, «Improving the Security of Four-Digit PINs on Cell Phones» (2012): 24 órdenes con cuatro dígitos y 36 con tres.',
+      fuente: 'P. Talwalkar, Mind Your Decisions (2011), y B. Schneier (2012): 24 órdenes con cuatro dígitos distintos y 36 con tres.',
     };
   })();
 
