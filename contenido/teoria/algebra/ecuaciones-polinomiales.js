@@ -472,6 +472,10 @@
   // Revisión del Escribidor Escribano (29 nov): «se comprueban» pasa a «pueden comprobarse» (no todas las consultas
   // usan DNSSEC) y se dice para qué sirve la firma; «El método clásico, el de Adi Shamir» dejaba creer que la IANA nombra a
   // Shamir, y ahora dice que es el método clásico para repartir un secreto así.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): DNSSEC delata respuestas
+  // alteradas, no garantiza que una página sea legítima; los siete custodios son de organizaciones independientes (la
+  // política no pide países distintos); y Shamir trabaja con aritmética modular, donde cuatro pedazos dejan el secreto
+  // en cualquier valor (no «infinitos» polinomios): el texto dice ahora que el secreto «puede ser cualquiera».
   const MUNDO_GRADO = (() => {
     const total = 7, basta = 5, g = basta - 1;
     // Dos parábolas que pasan por los mismos dos puntos: con solo dos pedazos, el secreto (el valor en 0) no queda fijo.
@@ -492,13 +496,13 @@
       <text x="150" y="249" text-anchor="middle" font-size="13" style="fill:var(--muted)">y dos parábolas distintas pasan por ellos</text>
     </svg>`;
     return {
-      hecho: 'Siete personas guardan pedazos de una llave de internet',
+      hecho: 'Siete personas guardan pedazos de una llave de respaldo',
       parrafos: [
-        `Las direcciones de internet pueden comprobarse con firmas digitales, para que nadie te lleve a una página falsa, y esas firmas dependen de una llave maestra, la del sistema DNSSEC. Sus copias de respaldo se cierran con otra llave, repartida en ${total === 7 ? 'siete' : total} pedazos entre ${total === 7 ? 'siete' : total} personas de países distintos, y bastan ${basta === 5 ? 'cinco' : basta} para rearmarla.`,
-        [`El método clásico para repartir así un secreto, el de Adi Shamir, lo esconde en un polinomio de grado ${g}, y cada pedazo es un punto de su gráfica. `,
+        `Las direcciones de internet pueden comprobarse con firmas digitales, que delatan si alguien cambió la respuesta en el camino, y esas firmas dependen de una llave maestra, la del sistema DNSSEC. Sus copias de respaldo se cierran con otra llave, repartida en ${total === 7 ? 'siete' : total} pedazos entre ${total === 7 ? 'siete' : total} personas de organizaciones independientes, y bastan ${basta === 5 ? 'cinco' : basta} para rearmarla.`,
+        [`Un método clásico, el de Adi Shamir, esconde el secreto en un polinomio de grado ${g}, y cada pedazo es un punto de su gráfica. `,
           `Dos polinomios distintos de grado ${g} no pasan por los mismos ${basta === 5 ? 'cinco' : basta} puntos, porque su resta tendría demasiadas raíces:`,
           { linea: [`P(x) − Q(x): grado ${g} o menos, y como mucho `, RA(String(g)), ' raíces'] },
-          `Por eso ${basta === 5 ? 'cinco' : basta} pedazos dejan un solo polinomio, y ${g === 4 ? 'cuatro' : g} dejan infinitos.`],
+          `Por eso ${basta === 5 ? 'cinco' : basta} pedazos fijan el polinomio; con ${g === 4 ? 'cuatro' : g}, el secreto puede ser cualquiera.`],
       ],
       figura: { svg, alt: 'Dos parábolas, una entera y otra punteada, que pasan por los mismos dos puntos marcados y cortan el eje vertical en lugares distintos: dos pedazos no bastan para un polinomio de grado 2.' },
       pregunta: {
@@ -512,13 +516,16 @@
         ],
         porque: 'Dos polinomios distintos de grado 2 coinciden en 2 puntos como mucho, porque su resta tiene como mucho 2 raíces; con 3 pedazos queda uno solo.',
       },
-      fuente: 'IANA, KSK Key Management Policy (llave de respaldo repartida 5 de 7); A. Shamir, «How to share a secret» (1979).',
+      fuente: 'IANA, KSK Key Management Policy v3.9, §5.5 (respaldo repartido 5 de 7); A. Shamir, «How to share a secret» (1979).',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): se dice qué es una firma de Bitcoin; «la recta reemplazada en la curva»
   // y «curva de juguete» no se entendían a la primera, y ahora el párrafo muestra el reemplazo, (x + 1)² = x³ + 1. El título
   // decía que Bitcoin «halla» un punto.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): sumar puntos pide la
+  // pendiente de la recta (en y = λx + m, las tres x suman λ²), sacar también la y y reflejar el tercer corte; Bitcoin
+  // hace las cuentas con restos de dividir entre un primo de 78 cifras (no «números de 78 cifras» todos).
   const MUNDO_VIETE = (() => {
     // La curva de juguete y² = x³ + 1 y la recta y = x + 1: (x + 1)² = x³ + 1 deja x³ − x² − 2x = 0.
     const cub = [1, -1, -2, 0], xs0 = [0, 2], suma = -cub[1] / cub[0], x3 = suma - xs0[0] - xs0[1];
@@ -543,14 +550,14 @@
     return {
       hecho: 'Bitcoin suma puntos de su curva sin resolver una cúbica',
       parrafos: [
-        ['Las firmas digitales que prueban quién manda cada pago de Bitcoin, y las de muchas conexiones seguras de internet, se calculan sobre una curva elíptica, que en Bitcoin tiene esta ecuación:',
+        ['Las firmas digitales que prueban quién manda cada pago de Bitcoin se calculan sobre una curva elíptica, con esta ecuación:',
           { linea: ['y² = x³ + 7'] },
-          'Para «sumar» dos de sus puntos se traza la recta que pasa por ambos, y el resultado sale del tercer punto donde esa recta vuelve a cortar la curva.'],
-        ['Con la curva y² = x³ + 1 y la recta y = x + 1, reemplazar la y deja una cúbica cuyas raíces son las x de los tres cortes:',
+          'Para «sumar» dos de sus puntos se traza la recta que pasa por ambos: el resultado es el reflejo, respecto del eje x, del tercer punto donde la recta vuelve a cortar la curva.'],
+        ['Con la curva y² = x³ + 1 y la recta y = x + 1, reemplazar la y da la cúbica de los cortes:',
           { linea: ['(x + 1)² = x³ + 1   ⇒   x³ − x² − 2x = 0'] },
-          `Las tres raíces suman −b/a = ${f(suma)}, y la tercera sale de restar las dos x conocidas:`,
-          { linea: [RA('x₃'), ` = ${f(suma)} − ${f(xs0[0])} − ${f(xs0[1])} = `, RA(f(x3))] },
-          'La computadora no resuelve la cúbica: le basta esa resta, con números de 78 cifras.'],
+          `Sus raíces suman −b/a = ${f(suma)}, y la tercera sale de restar las dos x conocidas:`,
+          { linea: [RA('x₃'), ` = ${f(suma)} − ${f(xs0[0])} − ${f(xs0[1])} = `, RA(f(x3))] }],
+        'No hace falta resolver la cúbica, porque la suma de las raíces sale de la pendiente de la recta. Bitcoin hace estas cuentas con los restos de dividir entre un primo de 78 cifras.',
       ],
       figura: { svg, alt: 'La curva y² = x³ + 1 y la recta y = x + 1, que la corta en tres puntos violeta: (0; 1), (2; 3) y (−1; 0).' },
       pregunta: {
@@ -566,12 +573,16 @@
         ],
         porque: `Las tres raíces suman −b/a = ${f(qs)}, y las conocidas suman ${f(qr[0] + qr[1])}, así que la tercera es ${f(qs)} − ${f(qr[0] + qr[1])} = ${f(qr[2])}; el producto, −d/a = ${f(-Q[3])}, lo confirma.`,
       },
-      fuente: 'Curva secp256k1 de Bitcoin (SEC 2; Bitcoin Wiki); suma de puntos x₃ = λ² − x₁ − x₂ (Stanford, «Explicit addition formulae»).',
+      fuente: 'Curva secp256k1 de Bitcoin (SEC 2); suma de puntos x₃ = λ² − x₁ − x₂ y reflejo (B. Lynn, Stanford, «Explicit addition formulae»).',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): el giro de una planta real es «unos 137,5°»; el que es raíz exacta de
   // x² − 3x + 1 es el del modelo de Vogel, y el párrafo 2 ahora lo dice.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): que el giro no sea una
+  // fracción impide que una dirección se repita exactamente, pero por sí solo no asegura un reparto parejo de un número
+  // finito de semillas (también importa cómo crece el radio). El texto separa las dos cosas y dice que el modelo
+  // reproduce el patrón de forma aproximada.
   const MUNDO_RACIONALES = (() => {
     const giro = (3 - Math.sqrt(5)) / 2, grados = 360 * giro, P = x => x * x - 3 * x + 1;
     const Q = x => x * x + 3 * x - 1, qr = (Math.sqrt(13) - 3) / 2;   // la pregunta: x² + 3x − 1 = 0, raíz ≈ 0,303
@@ -590,12 +601,12 @@
       hecho: 'El girasol reparte sus semillas con un giro irracional',
       parrafos: [
         `En la cabeza de un girasol, cada semilla nueva nace girada unos ${f(grados, 1)}° respecto de la anterior, que es casi exactamente ${f(giro, 3)} de vuelta. Si ese giro fuera una fracción como 2/5 de vuelta, la sexta semilla caería en la misma dirección que la primera, y las semillas formarían cinco rayos rectos con huecos vacíos entre ellos.`,
-        ['En el modelo de Vogel, esa parte de vuelta es una raíz exacta de un polinomio con coeficientes enteros, y la lista de candidatos racionales que deja la regla es muy corta:',
+        ['En el modelo de Vogel, esa parte de vuelta es una raíz exacta de un polinomio con coeficientes enteros, y la regla deja muy pocos candidatos racionales:',
           { linea: ['x² − 3x + 1 = 0;   candidatos: ', NP('1'), ' y ', NP('−1')] },
           { linea: [`P(1) = ${f(P(1))};   P(−1) = ${f(P(-1))}`] },
-          'Ninguno de los dos da 0, así que el giro no es una fracción: ninguna dirección se repite, y las semillas se reparten parejas, sin rayos ni huecos.'],
+          'Ninguno da 0, así que el giro no es una fracción y ninguna dirección se repite exactamente; con él, el modelo imita de forma aproximada la cabeza del girasol.'],
       ],
-      figura: { svg, alt: 'Dos cabezas de girasol dibujadas con puntos: con un giro de 2/5 de vuelta las semillas forman cinco rayos con huecos; con el giro del girasol, de unos 0,382 de vuelta, se reparten parejas.' },
+      figura: { svg, alt: 'Dos cabezas de girasol dibujadas con puntos: con un giro de 2/5 de vuelta las semillas forman cinco rayos con huecos; con el giro del girasol, de unos 0,382 de vuelta, llenan la cabeza sin rayos.' },
       pregunta: {
         texto: `En un modelo, otra planta gira cada hoja la parte de vuelta que cumple x² + 3x − 1 = 0, unos ${f(qr, 3)}. ¿Llegará alguna hoja a quedar justo encima de la primera?`,
         orden: 'fijo',
@@ -610,21 +621,25 @@
         ],
         porque: `Una fracción reducida que fuera raíz tendría arriba un divisor de −1 y abajo uno de 1: solo 1 o −1. P(1) = ${f(Q(1))} y P(−1) = ${f(Q(-1))}, así que el giro no se repite nunca.`,
       },
-      fuente: 'H. Vogel, «A better way to construct the sunflower head», Mathematical Biosciences 44 (1979): giro de unos 137,5°.',
+      fuente: 'H. Vogel, «A better way to construct the sunflower head», Mathematical Biosciences 44 (1979): modelo aproximado, giro de 137,5°.',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): «una raíz real vale 1» se daba por dicho sin decir de dónde sale. La regla
   // asegura que hay una raíz real (y con ella una recta que el giro deja en su sitio); que esa recta no quede de cabeza sale
   // de otra propiedad de los giros, y ahora el texto separa las dos cosas en vez de colar la segunda.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): una raíz real podría
+  // ser −1 (un giro de 180° tiene raíces 1, −1 y −1), así que «no refleja como un espejo» no bastaba. Ahora se dice que
+  // otra propiedad de los giros asegura que una raíz vale 1 y su recta es el eje. «Siempre hay dos puntos» pasa a «al
+  // menos dos» (si el balón vuelve igual, todos repiten). Fuente: el informe de NASA NTRS en lugar de Wikiversity.
   const MUNDO_PAREJA = {
     hecho: 'En cada saque, dos puntos del balón repiten su lugar',
     parrafos: [
-      'En un partido de fútbol, el balón se coloca en el centro de la cancha para el primer saque y otra vez después de cada gol. Entre un saque y otro rueda, vuela y gira de muchas maneras, pero al volver al centro siempre hay dos puntos de su superficie justo donde estaban en el primer saque.',
+      'En un partido de fútbol, el balón se coloca en el centro de la cancha para el primer saque y otra vez después de cada gol. Entre un saque y otro rueda, vuela y gira de muchas maneras, pero al volver al centro siempre hay al menos dos puntos de su superficie justo donde estaban en el primer saque.',
       ['Llevar el balón de una posición a la otra equivale a un solo giro alrededor de su centro. Para hallar su eje se plantea una ecuación de tercer grado con coeficientes reales, cuyas raíces reales marcan las rectas que el giro deja en su sitio, y sus raíces no reales llegan en pareja:',
         { linea: ['3 = ', RA('1 real'), ' + 2 no reales'] },
         { linea: ['o bien   3 = ', RA('3 reales')] }],
-      ['En los dos casos queda una raíz real, y con ella el eje, una recta que el giro no saca de su sitio. Como un giro no refleja el balón como un espejo, el eje tampoco queda de cabeza, y sus dos puntas siguen en su lugar, como demostró Leonhard Euler en 1775.'],
+      ['En los dos casos queda al menos una raíz real. Otra propiedad de los giros en el espacio asegura que una de esas raíces vale 1, y su recta es el eje: el giro no la mueve, y sus dos puntas siguen en su lugar, como demostró Leonhard Euler en 1775.'],
     ],
     pregunta: {
       texto: 'Para el giro de una hoja sobre la mesa, alrededor de un punto, se plantea una ecuación de segundo grado con coeficientes reales. ¿Tiene siempre una raíz real?',
@@ -640,11 +655,15 @@
       ],
       porque: 'Con coeficientes reales, las raíces no reales llegan en pareja. En grado 3 una raíz se queda sin pareja y es real; en grado 2 la pareja puede ocupar las dos raíces, como en un giro de 90°.',
     },
-    fuente: 'Teorema de rotación de Euler (1775); ejercicio «Fixed point on football», Wikiversity.',
+    fuente: 'Teorema de rotación de Euler (1775): un giro de un cuerpo rígido es un giro alrededor de un eje fijo (NASA NTRS 19900004115).',
   };
 
   // Revisión del Escribidor Escribano (29 nov): «y la lente queda redonda» no se seguía del perfil par; ahora dice que el
   // perfil, girado alrededor del centro, forma la lente entera.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): «todas las lentes del celular usan
+  // solo potencias pares» era falso (el ejemplo de Zeiss tiene una lente de vidrio y una ecuación con A₃r³ … A₁₀r¹⁰).
+  // Ahora: algunas superficies se diseñan con el modelo «Even Asphere», que usa solo potencias pares. Y como una distancia
+  // r no puede ser negativa, el corte usa x, la posición horizontal (r = |x|): x = ±4, ±5 son cuatro puntos del corte.
   const MUNDO_BICUAD = (() => {
     const u1 = 16, u2 = 25, b = -(u1 + u2), c = u1 * u2;   // la pregunta: u² − 41u + 400 = 0
     // Corte de una lente: el perfil es el mismo a los dos lados del centro; una altura marca dos puntos opuestos.
@@ -657,34 +676,34 @@
       <line x1="30" y1="${(Y0 - h * E).toFixed(1)}" x2="290" y2="${(Y0 - h * E).toFixed(1)}" style="stroke:var(--c-i)" stroke-width="2" stroke-dasharray="6 5"/>
       <circle cx="${X0 - r0 * E}" cy="${(Y0 - h * E).toFixed(1)}" r="7" style="fill:var(--c-f)"/>
       <circle cx="${X0 + r0 * E}" cy="${(Y0 - h * E).toFixed(1)}" r="7" style="fill:var(--c-f)"/>
-      <text x="${X0 - r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">−r</text>
-      <text x="${X0 + r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">r</text>
+      <text x="${X0 - r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">−x</text>
+      <text x="${X0 + r0 * E}" y="${(Y0 - h * E - 14).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--c-f)">x</text>
       <text x="${X0}" y="30" text-anchor="middle" font-size="13" style="fill:var(--muted)">centro</text>
-      <text x="160" y="212" text-anchor="middle" font-size="13" style="fill:var(--muted)">corte de una lente: la misma altura en r y en −r</text>
+      <text x="160" y="212" text-anchor="middle" font-size="13" style="fill:var(--muted)">corte de una lente: la misma altura en x y en −x</text>
     </svg>`;
     return {
-      hecho: 'Las lentes del celular solo usan potencias pares',
+      hecho: 'Algunas lentes del celular se diseñan con potencias pares',
       parrafos: [
-        'Las lentes de la cámara de un celular son piezas de plástico moldeado que no son trozos de una esfera. Su perfil, la altura de la superficie a la distancia r del centro, se escribe con potencias pares de r: un término base que depende de r² y otros de ajuste con r⁴, r⁶ y r⁸.',
-        ['Como r y −r tienen el mismo cuadrado, el perfil sale igual a los dos lados del centro, y al girarlo se forma la lente entera. ',
-          'Para buscar una altura se cambia r² por u, y cada u positivo da dos puntos opuestos:',
-          { linea: [VA('u'), ' = r²   ⇒   r = √', VA('u'), '   o   r = −√', VA('u')] },
-          'Son los extremos de un anillo que tiene esa altura en toda su vuelta.'],
+        'Las lentes de la cámara de un celular no son trozos de una esfera, y su superficie se describe con una fórmula. Algunas se diseñan con un modelo que usa solo potencias pares de x, la posición en el corte medida desde el centro: un término base que depende de x² y otros de ajuste con x⁴, x⁶ y x⁸.',
+        ['Como x y −x tienen el mismo cuadrado, el perfil es igual a ambos lados del centro, y al girarlo se forma la lente entera. ',
+          'Para buscar una altura se cambia x² por u, y cada u positivo da dos puntos opuestos:',
+          { linea: [VA('u'), ' = x²   ⇒   x = √', VA('u'), '   o   x = −√', VA('u')] },
+          'Quedan a la distancia √u del centro, en un anillo con esa altura en toda su vuelta.'],
       ],
-      figura: { svg, alt: 'Corte de una lente: su perfil es igual a los dos lados del centro, y una línea de altura fija lo corta en dos puntos violeta, r y −r.' },
+      figura: { svg, alt: 'Corte de una lente: su perfil es igual a los dos lados del centro, y una línea de altura fija lo corta en dos puntos violeta, x y −x.' },
       pregunta: {
-        texto: `Al buscar una altura en el corte de una lente sale u² − ${f(-b)}u + ${f(c)} = 0, con u = r². ¿En cuántos puntos del corte tiene esa altura?`,
+        texto: `Al buscar una altura en el corte de una lente sale u² − ${f(-b)}u + ${f(c)} = 0, con u = x². Si todos caen dentro de la lente, ¿en cuántos puntos del corte tiene esa altura?`,
         orden: 'fijo',
         opciones: [
           { id: 'c', texto: 'En 4 puntos', correcta: true },
           { id: 'volver', texto: `En 2 puntos: ${f(u1)} y ${f(u2)}`, error: 'TAL-BICUAD-VOLVER',
-            siFuera: `Bien resolver en u: ${f(u1)} y ${f(u2)}. Pero u es r², y falta volver a r: cada valor positivo de u da dos puntos.` },
-          { id: 'positiva', texto: `En 2 puntos: r = ${f(Math.sqrt(u1))} y r = ${f(Math.sqrt(u2))}`, error: 'TAL-BICUAD-POSITIVA',
-            siFuera: `Bien volver a r. Pero r = −${f(Math.sqrt(u1))} y r = −${f(Math.sqrt(u2))} también son puntos del corte, al otro lado del centro.` },
+            siFuera: `Bien resolver en u: ${f(u1)} y ${f(u2)}. Pero u es x², y falta volver a x: cada valor positivo de u da dos puntos.` },
+          { id: 'positiva', texto: `En 2 puntos: x = ${f(Math.sqrt(u1))} y x = ${f(Math.sqrt(u2))}`, error: 'TAL-BICUAD-POSITIVA',
+            siFuera: `Bien volver a x. Pero x = −${f(Math.sqrt(u1))} y x = −${f(Math.sqrt(u2))} también son puntos del corte, al otro lado del centro.` },
         ],
-        porque: `u² − ${f(-b)}u + ${f(c)} = (u − ${f(u1)})(u − ${f(u2)}). u = ${f(u1)} da r = ${f(Math.sqrt(u1))} y r = −${f(Math.sqrt(u1))}, y u = ${f(u2)} da r = ${f(Math.sqrt(u2))} y r = −${f(Math.sqrt(u2))}: cuatro puntos, en dos anillos.`,
+        porque: `u² − ${f(-b)}u + ${f(c)} = (u − ${f(u1)})(u − ${f(u2)}). u = ${f(u1)} da x = ${f(Math.sqrt(u1))} y x = −${f(Math.sqrt(u1))}, y u = ${f(u2)} da x = ${f(Math.sqrt(u2))} y x = −${f(Math.sqrt(u2))}: cuatro puntos, en dos anillos.`,
       },
-      fuente: 'T. Steinich y V. Blahnik (Zeiss), Advanced Optical Technologies 1 (2012); superficie «Even Asphere», Ansys OpticStudio.',
+      fuente: 'Ansys OpticStudio, superficie «Even Asphere» (solo potencias pares); T. Steinich y V. Blahnik (Zeiss), Adv. Opt. Technol. 1 (2012).',
     };
   })();
 
@@ -695,19 +714,22 @@
   // Experimental Physiology 104, 2019, sobre la vasoconstricción de la piel por frío; verificado en la web el 29 nov).
   // Sigue siendo física de fluidos con viscosidad, que el curso de Física no enseña (fisica/fluidos.js trabaja sin ella):
   // queda anotado para Gerson.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): la ley vale en el modelo
+  // de Poiseuille, con igual diferencia de presión entre los extremos, igual largo y flujo sin remolinos; no es exacta
+  // para cualquier vaso real. El texto lo dice y la pregunta pide «la misma diferencia de presión».
   const MUNDO_BINOMICA = (() => {
     const mitad = Math.pow(0.5, 1 / 4), baja = Math.round((1 - mitad) * 100), den = 81, q = Math.pow(1 / den, 1 / 4);
     return {
       hecho: 'Angostar un poco un vaso frena mucho la sangre',
       parrafos: [
-        ['Por un vaso sanguíneo, con la misma presión, la sangre que pasa en cada segundo crece con la cuarta potencia del radio: es la ley de Poiseuille. Si el radio de un vaso queda en la mitad, el flujo baja dieciséis veces, porque un medio a la cuarta es esto:',
+        ['En el modelo de Poiseuille, con la misma diferencia de presión entre los extremos de un vaso, el mismo largo y la sangre sin remolinos, lo que pasa en cada segundo crece con la cuarta potencia del radio. Si el radio queda en la mitad, el flujo baja dieciséis veces, porque un medio a la cuarta es esto:',
           { linea: ['(1/2)⁴ = 1/16'] }],
         ['Al revés, si el flujo debe quedar en la mitad, el radio cumple una ecuación de dos términos:',
           { linea: ['x⁴ = 1/2   ⇒   x ≈ ', RA(f(mitad)), '   o   x ≈ ', RA(f(-mitad))] },
-          `De sus cuatro raíces, solo la positiva es un radio: basta angostarlo un ${baja} %. Por eso el cuerpo regula la sangre angostando un poco sus vasos más finos, como pasa en la piel con frío, para perder menos calor.`],
+          `De sus cuatro raíces, solo la positiva es un radio: en el modelo, basta angostarlo un ${baja} %. Así, angostar un poco los vasos finos regula mucho la sangre, como pasa en la piel con frío, que pierde menos calor.`],
       ],
       pregunta: {
-        texto: `Si el flujo de un vaso quedara en 1/${den} del normal, con la misma presión, el radio cumpliría x⁴ = 1/${den}. ¿Qué parte del radio normal le queda?`,
+        texto: `Si el flujo de un vaso quedara en 1/${den} del normal, con la misma diferencia de presión, el radio cumpliría x⁴ = 1/${den}. ¿Qué parte del radio normal le queda?`,
         orden: 'fijo',
         opciones: [
           { id: 'c', texto: fr(1, Math.round(1 / q)), correcta: true },
