@@ -516,7 +516,7 @@
   // código (regla 1) y los datos van con su fuente. Ninguno trae la respuesta de una Predice ni de una misión (8 cm de A;
   // fuera, al otro lado de BC; 3 m; fuera, más allá de B; 4 circunferencias; los tres centros de la recta de Euler).
   // Hechos (lista común del pase): vértice nuevo de la subdivisión √3 (Mesa de Gerson, 30 nov; antes, la vela); punto Nemo; rótulo de mapas (polylabel); puntos de fuga y
-  // fotos recortadas; sextante y error fijo; el problema de Euler de 1765 (antes, el ventilador de tres aspas).
+  // fotos recortadas; sextante y error fijo; el problema de Euler (E325, publicado en 1767) (antes, el ventilador de tres aspas).
   const fx = (n, d = 2) => Kit.formatear(n, d);
   const heron = (a, b, c) => { const s = (a + b + c) / 2; return { s, S: Math.sqrt(s * (s - a) * (s - b) * (s - c)) }; };
 
@@ -585,11 +585,12 @@
   const MUNDO_CIR = {
     hecho: 'El punto Nemo, el mar más lejos de tierra',
     parrafos: [
-      'En el océano Pacífico Sur hay un punto que está más lejos de tierra firme que cualquier otro lugar del mar: el punto Nemo, que calculó en 1992 el ingeniero Hrvoje Lukatela. ' +
-        'Como queda lejos de las rutas de los barcos, las agencias espaciales hacen caer ahí sus naves viejas, y planean hundir ahí la Estación Espacial Internacional.',
+      'En el océano Pacífico Sur hay un punto que está más lejos de tierra firme que cualquier otro lugar del mar: el punto Nemo, que calculó en 1992 Hrvoje Lukatela. ' +
+        'Las agencias espaciales hacen caer sus naves viejas en el océano remoto que lo rodea, lejos de las rutas de barcos, y ahí piensan hundir la Estación Espacial.',
       ['Ese punto está a la misma distancia de las tres tierras más cercanas: los islotes Ducie y Motu Nui, en el Pacífico, y la isla Maher, en la Antártida.',
         { linea: [dI('R'), ` = ${fx(NEMO.R, 0)} km`] },
-        'Tenía que ser así: si estuviera más cerca de una, alejarse de ella daría un punto más aislado. Por eso es el circuncentro del triángulo que forman las tres islas.'],
+        'Tenía que ser así: si estuviera más cerca de una, alejarse de ella daría un punto más aislado.'],
+      'Lukatela lo halló sobre la Tierra curva, midiendo hasta todas las costas, y no con un mapa plano; pero en un mapa chico, ese punto se parece al circuncentro del triángulo de las tres islas.',
     ],
     figura: figO(nt({
       pts: nemoPts,
@@ -614,7 +615,9 @@
       ],
       porque: `O es el centro de la circunferencia que pasa por las tres islas, así que el ángulo BOC es el doble del ángulo A: 2 · ${NEMO.A}° = ${2 * NEMO.A}°.`,
     },
-    fuente: 'NOAA, «What is Point Nemo?»; Guinness World Records (Lukatela, 1992); Discover Magazine, sobre el destino de la Estación Espacial.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el punto Nemo se calcula sobre la Tierra
+    // curva, no con mediatrices en un mapa plano (el circuncentro queda como analogía), y las naves caen en una zona amplia.
+    fuente: 'H. Lukatela, «Point Nemo, revisited» (2022); NASA, plan de retiro de la Estación Espacial Internacional (2024).',
   };
 
   // Idea 3: el nombre de una región en un mapa (polylabel). Región de 10, 17 y 21 km; pregunta: 30 km² y 30 km de perímetro.
@@ -629,12 +632,12 @@
   const MUNDO_INC = {
     hecho: 'Dónde escribe un mapa el nombre de una región',
     parrafos: [
-      'Cuando una app de mapas escribe el nombre de una región, lo pone en el punto que queda más lejos de todos sus bordes, para que el nombre quepa grande sin salirse. ' +
+      'Algunas apps de mapas escriben el nombre de una región en el punto que queda más lejos de todos sus bordes, donde cabe el círculo libre más grande. ' +
         'En 2016, la empresa Mapbox publicó un programa libre que encuentra ese punto, llamado polylabel, y lo usa para rotular sus mapas.',
       'En una región con forma de triángulo, ese punto está a la misma distancia de los tres bordes, así que es el incentro, y el círculo más grande que cabe adentro es el de la inscrita.',
       [`Su radio sale del área S y de la mitad del perímetro, s. Si los bordes miden ${REG.c} km, ${REG.b} km y ${REG.a} km, el área es de ${fx(REG.S)} km² y s mide ${fx(REG.s)} km:`,
         { linea: [dI('r'), ` = ${fx(REG.S)} km² ÷ ${fx(REG.s)} km = `, dI(`${fx(REG.r)} km`)] },
-        'Ningún otro punto de la región deja tanto espacio libre para escribir su nombre.'],
+        'Ningún otro punto de la región tiene a su alrededor un círculo libre tan grande como ese.'],
     ],
     figura: figO(nt({
       pts: regPts,
@@ -646,7 +649,7 @@
       alt: `Una región triangular de lados ${REG.c} km, ${REG.b} km y ${REG.a} km con su inscrita: el incentro I queda a ${fx(REG.r)} km de los tres bordes.`,
     })),
     pregunta: {
-      texto: `Otra región triangular tiene ${REG2.S} km² de área y ${REG2.p} km de perímetro. ¿Cuál es el radio del círculo más grande donde cabe su nombre?`,
+      texto: `Otra región triangular tiene ${REG2.S} km² de área y ${REG2.p} km de perímetro. ¿Cuál es el radio del círculo libre más grande que cabe en ella?`,
       opciones: [
         { id: 'c', texto: `${fx(REG2.r)} km`, correcta: true },
         { id: 'perimetro', texto: `${fx(REG2.S / REG2.p)} km`, error: 'GE-IN-perimetro',
@@ -658,10 +661,12 @@
       ],
       porque: `El punto más lejos de los tres bordes es el incentro, y su distancia a ellos es el radio de la inscrita: ${REG2.S} km² ÷ ${fx(REG2.s)} km = ${fx(REG2.r)} km.`,
     },
-    fuente: 'V. Agafonkin, «A new algorithm for finding a visual center of a polygon», blog de Mapbox (2016); biblioteca polylabel.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): se acota a polylabel y a su criterio
+    // del círculo libre más grande; no todas las apps rotulan así, y un rótulo alargado no es un círculo.
+    fuente: 'V. Agafonkin, polylabel (Mapbox, 2016): el punto interior más lejos del borde del polígono.',
   };
 
-  // Idea 4: los puntos de fuga de una foto; su ortocentro es el centro óptico. Pregunta: 180° − 70°.
+  // Idea 4: los puntos de fuga de una foto; su ortocentro es el punto principal de la imagen. Pregunta: 180° − 70°.
   const FUGA = { A: 70 };
   const fugaPts = (() => {
     const A = [-1.5, 9], B = [-8, -2], C = [9, -2], k = centrosDe(A, B, C), H = k.H, w = 2.7, h = 1.8;
@@ -669,12 +674,12 @@
       '~r1': [H[0] - w, H[1] - h], '~r2': [H[0] + w, H[1] - h], '~r3': [H[0] + w, H[1] + h], '~r4': [H[0] - w, H[1] + h] };
   })();
   const MUNDO_ORT = {
-    hecho: 'El centro de una foto delata si la recortaron',
+    hecho: 'El centro de una foto da pistas de un recorte',
     parrafos: [
-      'En una foto de un edificio tomada desde abajo, las aristas que en realidad son paralelas se juntan en puntos de fuga: uno arriba, para las aristas verticales, y dos a los costados. ' +
-        'Como las tres direcciones del edificio son perpendiculares entre sí, las tres alturas del triángulo de esos puntos se cruzan en el centro óptico de la cámara.',
-      'En una foto entera, ese ortocentro cae en el centro de la imagen. ' +
-        'Un programa de la Universidad de Florencia lo usa para descubrir fotos recortadas: halla los puntos de fuga, traza las alturas y, si su cruce queda lejos del centro, alguien cortó la foto más de un lado que del otro.',
+      'En una foto de un edificio tomada desde abajo, las aristas paralelas en la realidad se juntan en puntos de fuga: uno arriba, para las aristas verticales, y dos a los costados. ' +
+        'Como esas tres direcciones son perpendiculares, las tres alturas del triángulo de esos puntos se cruzan en el punto principal, donde el eje del lente toca la foto.',
+      'En una foto entera, ese ortocentro suele caer muy cerca del centro de la imagen. ' +
+        'Un programa de la Universidad de Florencia lo usa para buscar fotos recortadas: halla los puntos de fuga, traza las alturas y, si su cruce queda lejos del centro, lo toma como pista de que cortaron la foto más de un lado que del otro.',
     ],
     figura: figO(nt({
       pts: fugaPts,
@@ -682,10 +687,10 @@
         ['~r1', '~r2', { grosor: 'variable' }], ['~r2', '~r3', { grosor: 'variable' }], ['~r3', '~r4', { grosor: 'variable' }], ['~r4', '~r1', { grosor: 'variable' }]],
       ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, H: { lado: 45 } },
       fijas: ['A', 'B', 'C', 'H'], alto: 250,
-      alt: 'Los tres puntos de fuga A, B y C de una foto forman un triángulo. Sus tres alturas, en línea discontinua, se cruzan en H, el centro del rectángulo de la foto.',
+      alt: 'Los tres puntos de fuga A, B y C de una foto forman un triángulo. Sus tres alturas, en línea discontinua, se cruzan en H, cerca del centro del rectángulo de la foto.',
     })),
     pregunta: {
-      texto: `En otra foto, el triángulo de los puntos de fuga tiene un ángulo de ${FUGA.A}° en el punto de fuga de arriba. ¿Qué ángulo forman, en el centro de la foto, las alturas que salen de los otros dos?`,
+      texto: `En otra foto, el triángulo de los puntos de fuga tiene un ángulo de ${FUGA.A}° en el punto de fuga de arriba. ¿Qué ángulo forman, en su cruce, las alturas que salen de los otros dos?`,
       opciones: [
         { id: 'c', texto: `${180 - FUGA.A}°`, correcta: true },
         { id: 'igual', texto: `${FUGA.A}°`, error: 'GE-OR-igual',
@@ -695,9 +700,11 @@
         { id: 'incentro', texto: `${90 + FUGA.A / 2}°`, error: 'GE-OR-incentro',
           siFuera: 'Sumar 90° y la mitad del ángulo es la regla del incentro, el cruce de las bisectrices. Aquí se cruzan alturas, y el ángulo es 180° menos el de arriba.' },
       ],
-      porque: `El centro de la foto es el ortocentro H del triángulo de los puntos de fuga, que tiene sus tres ángulos agudos, así que el ángulo en H mide 180° − ${FUGA.A}° = ${180 - FUGA.A}°.`,
+      porque: `El cruce de las alturas es el ortocentro H del triángulo de los puntos de fuga, que tiene sus tres ángulos agudos, así que el ángulo en H mide 180° − ${FUGA.A}° = ${180 - FUGA.A}°.`,
     },
-    fuente: 'Caprile y Torre, IJCV 4 (1990): el centro óptico es el ortocentro; Fanfani, Iuliani y otros (Florencia, 2020): detector de recortes.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el ortocentro es el punto principal (en el plano
+    // de la imagen), no el centro óptico; vale con cámara ideal, y el recorte se da como evidencia, no como certeza.
+    fuente: 'Caprile y Torre, IJCV 4 (1990); Fanfani, Iuliani, Bellavia, Colombo y Piva (Florencia, 2020): punto principal y recortes.',
   };
 
   // Idea 5: tres rectas de posición con un error fijo; el barco queda en el incentro o en un excentro.
@@ -711,7 +718,7 @@
     parrafos: [
       'Con un sextante, un navegante mide el ángulo de tres estrellas sobre el horizonte, y cada medida le da una recta del mapa en la que está el barco. ' +
         'Las tres rectas casi nunca se cruzan en un mismo punto: dejan un triangulito, y el barco está cerca de él, pero no siempre adentro.',
-      'Si el sextante tiene un error fijo, las tres rectas se corren la misma distancia, así que el barco queda a igual distancia de las rectas de los tres lados. ' +
+      'Si el único error es uno fijo del sextante, las tres rectas se corren la misma distancia, así que el barco queda a igual distancia de las rectas de los tres lados. ' +
         'Cuando las estrellas rodean el barco, ese punto es el incentro; cuando las tres quedan en una misma mitad del horizonte, es un excentro, afuera del triangulito.',
       'Por eso los manuales de navegación aconsejan elegir tres estrellas repartidas alrededor de todo el horizonte, separadas unos 120° entre sí.',
     ],
@@ -738,7 +745,9 @@
       ],
       porque: 'El barco está a igual distancia de las rectas de los tres lados y frente a BC, así que está en el excentro de BC: ahí se cortan la bisectriz interior de A y las exteriores de B y C.',
     },
-    fuente: 'Bowditch, American Practical Navigator, cap. 3 (error constante y estrellas repartidas); onboardintelligence.com, Celestial Navigation.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): incentro o excentro valen si el único
+    // error es un sesgo común de las alturas; con errores al azar, el barco no cae justo en ninguno. Fuente: Bowditch, cap. 18.
+    fuente: 'Bowditch, The American Practical Navigator, cap. 18, §1802: un error sistemático mueve igual las tres rectas.',
   };
 
   // Mesa de Gerson (29 nov): fuera el ventilador de tres aspas. La recta de Euler no tiene un uso real documentado
@@ -764,7 +773,7 @@
   const MUNDO_EUL = {
     hecho: 'Euler mostró cómo rehacer un triángulo desde sus centros',
     parrafos: [
-      'En un trabajo de 1765, Leonhard Euler resolvió cómo reconstruir un triángulo borrado si solo quedan marcados los puntos donde estaban su circuncentro O, su baricentro G, su ortocentro H y su incentro I. ' +
+      'En un trabajo publicado en 1767, Leonhard Euler resolvió cómo reconstruir un triángulo borrado si solo quedan marcados los puntos donde estaban su circuncentro O, su baricentro G, su ortocentro H y su incentro I. ' +
         'Era un problema de pura geometría, no de ingeniería, y sus cuentas dejaron una regla que vale para cualquier triángulo.',
       ['Es la regla de esta idea: G está en el segmento que une O con H, a un tercio del camino desde O, porque', { linea: [dO('GH'), ' = 2 · ', dI('OG')] },
         'Por eso el problema que hoy lleva el nombre de Euler pide solo O, H e I: con O y H marcados, el baricentro G ya queda dicho y no aporta un dato nuevo.'],
@@ -790,7 +799,9 @@
       ],
       porque: `G está entre O y H con GH = 2 · OG, así que OH mide tres veces OG: OG = ${fx(EULD.OH, 1)} ÷ 3 = ${fx(EULD.OG, 1)} cm y GH = ${fx(EULD.GH, 0)} cm.`,
     },
-    fuente: 'Euler, Novi Commentarii Acad. Sci. Petropolitanae 11 (1765), E325; J. Stern, Forum Geometricorum 7 (2007): el problema con O, H e I.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): E325 salió en el tomo 11 de Novi
+    // Commentarii, fechado en 1765 pero publicado en 1767 (Euler Archive); el texto dice 1767.
+    fuente: 'Euler, E325, Novi Commentarii 11, pp. 103-123, publicado en 1767; J. Stern, Forum Geometricorum 7 (2007): O, H e I.',
   };
 
   const ideaBaricentro = {
