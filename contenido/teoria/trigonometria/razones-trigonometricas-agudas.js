@@ -277,6 +277,10 @@
     // 221 cm dividiendo entre 0,0045, que da 222: ahora da los mismos 2,2 m de la opción. El eclipse se queda aquí y sale
     // de geometria.proporcionalidad-y-semejanza.
     // 2. Eclipse total: radio entre distancia, para la Luna y para el Sol (fichas de la NASA).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): «solo si la Luna pasa más
+    // cerca que de costumbre» no es la condición exacta; también cambia el tamaño aparente del Sol y cuenta dónde está quien
+    // mira. Ahora: con las distancias medias la Luna se ve un poco menor, y es total cuando, para ese observador, la Luna se
+    // ve más grande que el Sol y pasa justo delante (NASA, «Why Do Eclipses Happen?»).
     const LUNA = { r: 1737, d: 384400 }, SOL = { r: 696000, d: 149.6e6 };
     const tL = LUNA.r / LUNA.d, tS = SOL.r / SOL.d, MON = 1;   // la moneda: 1 cm de radio
     const tanEc = (quien, r, d, t) => [junto(['tan ', thN, ` (${quien}) = `]), { frac: [[dO(r)], [dI(d)]] }, junto([' ≈ ', dF(f(t, 4))])];
@@ -286,8 +290,8 @@
         'El Sol es unas 400 veces más ancho que la Luna y, por casualidad, también está unas 400 veces más lejos de la Tierra. Por eso los dos se ven en el cielo casi del mismo tamaño, como discos de medio grado, y en un eclipse total la Luna tapa al Sol casi justo, sin que sobre ni falte.',
         ['Desde tu ojo, el radio de cada disco y su distancia forman un triángulo rectángulo con un ángulo ', thN, ' muy pequeño. Su tangente divide el radio entre la distancia, y da casi lo mismo para los dos:',
           { linea: tanEc('Luna', '1 737 km', '384 400 km', tL) },
-          { linea: tanEc('Sol', '696 000 km', '149,6 millones de km', tS) },
-          'Como la de la Luna sale un poco menor, el eclipse es total solo si la Luna pasa más cerca que de costumbre.'],
+          { linea: tanEc('Sol', '696 000 km', '149,6 millones de km', tS) }],
+        'Con esas distancias medias, la tangente de la Luna sale un poco menor. Pero las dos distancias cambian durante el año, así que el eclipse es total cuando, desde donde lo miras, la Luna se ve más grande que el Sol y pasa justo delante de él.',
       ],
       pregunta: {
         texto: `Una moneda de ${f(2 * MON)} cm de ancho tiene ${f(MON)} cm de radio. ¿A qué distancia de tu ojo tapa justo a la Luna llena?`,
@@ -302,7 +306,7 @@
         ],
         porque: `Para tapar justo a la Luna, la moneda necesita su mismo ángulo y, por eso, la misma tangente. Su distancia sale de dividir ${f(MON)} cm entre ${f(tL, 4)}: unos ${f(MON / tL / 100, 1)} m.`,
       },
-      fuente: 'El Sol, unas 400 veces más ancho y más lejos que la Luna (NASA Space Place; CfA Harvard); radios y distancias de NASA.',
+      fuente: 'El Sol, unas 400 veces más ancho y más lejos que la Luna (NASA Space Place); tamaños aparentes y eclipses (NASA, «Why Do Eclipses Happen?»).',
     };
 
     // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): la tuerca y la llave de 13 se juzgaron un
@@ -400,6 +404,9 @@
     // Revisión del Escribidor Escribano (28 nov): «la dejaron con 3,97°» pasa a «hoy se inclina 3,97°»: la obra la dejó cerca
     // de 3,99° y la cifra de 3,97° es posterior (por confirmar la fecha exacta). Cuenta rehecha: 56 · sen 3,97° ≈ 3,88 m.
     // 5. Torre de Pisa: 3,97° con la vertical y unos 56 m de largo; el ángulo con el suelo es el complemento.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): 56 m y 3,97° son datos
+    // publicados en 2014, no una lectura de hoy; la extracción de suelo fue de febrero de 1999 a junio de 2001 (1993 eran
+    // medidas previas), y los 3,9 m son el corrimiento respecto de la vertical del pie, no lo que sobresale de la base.
     const TORRE = 56, INC = 3.97, SUELO = 90 - INC, DESP = TORRE * Math.sin(INC * RAD);
     const pisa = (() => {
       const EXA = 6, bx = 130, by = 250, L = 210, a = (90 - INC * EXA) * RAD;   // la inclinación del dibujo, exagerada seis veces
@@ -420,13 +427,13 @@
     const complementarias = {
       hecho: 'La torre de Pisa se inclina casi 4 grados',
       parrafos: [
-        `La torre de Pisa, en Italia, mide unos ${TORRE} m de largo y se inclinó porque el suelo blando se hundió más de un lado. Entre 1993 y 2001, los ingenieros sacaron tierra de debajo del lado más alto, la enderezaron un poco, y hoy se inclina ${f(INC)}° respecto de la vertical.`,
+        `La torre de Pisa, en Italia, mide unos ${TORRE} m de largo y se inclinó porque el suelo blando se hundió más de un lado. Entre 1999 y 2001, los ingenieros sacaron tierra de debajo del lado más alto y la enderezaron un poco; según medidas publicadas en 2014, se inclinaba ${f(INC)}° respecto de la vertical.`,
         [`Desde los ${f(INC)}° de arriba, el desplazamiento queda enfrente; desde los ${f(SUELO)}° que la torre forma con el suelo, lo toca. Los dos ángulos suman 90°, así que la misma división tiene dos nombres:`,
           { linea: [junto([`sen ${f(INC)}° = cos ${f(SUELO)}° = `]), { frac: [[dI('desplazamiento')], [`${TORRE} m`]] }] },
           { linea: [junto([dI('desplazamiento'), ` = ${TORRE} m × sen ${f(INC)}° ≈ ${f(DESP, 1)} m`])] },
-          `Por eso la punta queda unos ${f(DESP, 1)} m afuera de su base, una distancia que los ingenieros vigilan para que no vuelva a crecer.`],
+          `Por eso la punta queda unos ${f(DESP, 1)} m corrida respecto de la vertical del pie, una distancia que los ingenieros vigilan para que no crezca.`],
       ],
-      figura: { svg: pisa, alt: `La torre de Pisa dibujada como un segmento inclinado de ${TORRE} m; forma ${f(SUELO)}° con el suelo y ${f(INC)}° con la vertical, y su punta se sale unos ${f(DESP, 1)} m, marcados en turquesa sobre el suelo. La inclinación del dibujo está exagerada.` },
+      figura: { svg: pisa, alt: `La torre de Pisa dibujada como un segmento inclinado de ${TORRE} m; forma ${f(SUELO)}° con el suelo y ${f(INC)}° con la vertical, y su punta queda corrida unos ${f(DESP, 1)} m respecto de la vertical del pie, marcados en turquesa sobre el suelo. La inclinación del dibujo está exagerada.` },
       pregunta: {
         texto: `Un topógrafo mide ${f(SUELO)}° entre la torre y el suelo. ¿Qué razón de ${f(SUELO)}° divide el desplazamiento entre el largo de la torre?`,
         opciones: [
@@ -440,7 +447,7 @@
         ],
         porque: `Desde ${f(SUELO)}°, el desplazamiento es el cateto adyacente y la torre, la hipotenusa: adyacente entre hipotenusa es el coseno. Es el mismo cociente que sen ${f(INC)}°, porque los dos ángulos suman 90°.`,
       },
-      fuente: 'Torre de Pisa: unos 56 m, 3,97° de inclinación y unos 3,9 m fuera de la vertical tras la obra de 1993 a 2001 (Wikipedia; ICE).',
+      fuente: 'Torre de Pisa: 56 m y 3,97° (J. Geophys. Eng., 2014); extracción de suelo de 1999 a 2001 (Burland y otros, 2009).',
     };
     return { lados, razon, notables, aproximados, complementarias };
   })();
@@ -859,6 +866,9 @@
       ],
       respuesta: [...sen, ' = ', res('24/25 = 0,96')] },
     // La pendiente es la tangente por 100 (apertura, 28 nov; la apertura usa 12 %, 100 %, 50 % y 200 %): 0,4/5 = 0,08 y
+    // (Auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md: el 12 % de la apertura ya no es
+    // la norma A.120; desde la RM 075-2023-VIVIENDA es 10 % hasta 0,30 m y 8 % de 0,31 a 0,72 m. La teoría no cita la
+    // norma, y los 0,4 m con 8 % de este ejemplo caben en ella.)
     // 0,08 · 100 = 8 %, rehecho aparte. Reemplaza «La tangente de la rampa» (0,7/2,4 = 7/24). La figura sube 1,25 m en vez
     // de 0,4 m (a escala salía plana y los rótulos se pisaban): por eso el enunciado dice que no está a escala.
     { nivel: 1, titulo: 'La pendiente de la rampa',
