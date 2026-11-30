@@ -189,3 +189,4 @@ contra los límites semanales de los planes.
 | razonamiento-verbal.tema-e-idea-principal | «En el mundo» (4 ideas) | 256 802 | 18 min | 74 herramientas |
 | razonamiento-matematico (revisor: las cinco unidades) | revisión de «En el mundo» | 357 216 | 28 min | 118 herramientas |
 | razonamiento-verbal (revisor: las cinco unidades) | revisión de «En el mundo» | 253 782 | 20 min | 70 herramientas |
+| mesa de Gerson (Doom, rotondas, sorteo de la Champions) | aplicar decisiones | 237 223 | 19 min | 67 herramientas |
