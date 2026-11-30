@@ -134,7 +134,9 @@
     regla: {
       texto: 'Oxidación en el ánodo, reducción en el cátodo. Los electrones van por el alambre del ánodo al cátodo; en las disoluciones y el puente se mueven iones.',
       ecuacion: [{ sub: [E0, 'celda'] }, ' = ', { llave: [{ sub: [E0, 'cátodo'] }], nota: 'se reduce', color: 'c-d' }, ' − ', { llave: [{ sub: [E0, 'ánodo'] }], nota: 'se oxida', color: 'c-d' }],
-      condicion: 'a 1 M, 1 atm y 25 °C. Si se multiplica una semirreacción por 2, su potencial no cambia.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q13): el estado estándar es actividad
+      // 1 y 1 bar; 1 mol/L es la aproximación escolar y 25 °C es la temperatura de la tabla, no parte de la definición.
+      condicion: 'los iones están a 1 mol/L y los gases a 1 bar, el estado estándar en versión escolar, y se usan valores de tabla a 25 °C; multiplicar una semirreacción por 2 no cambia su potencial.',
       voz: 'Primero el papel de cada electrodo; la fem sale después.',
     },
     // Así se resuelve (fase 2): la misma cuenta de «Ahora tú» (MET y pila), con otras semillas.
