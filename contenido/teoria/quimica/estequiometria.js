@@ -320,9 +320,12 @@
       ],
     },
     regla: {
-      texto: 'La pureza recorta la masa que reacciona; el rendimiento recorta el producto teórico. Se aplican uno sobre el resultado del otro: se multiplican.',
-      ecuacion: [{ sub: [m, 'real'] }, ' = ', { sub: [m, 'teórica'] }, ' · ', { llave: [P, ' · ', eta], nota: 'pureza y rendimiento', color: 'c-h' }, '   ·   ', eta, ' = ', { frac: [{ sub: [m, 'real'] }, { sub: [m, 'teórica'] }] }],
-      condicion: 'la masa teórica sale de la parte pura del reactivo limitante; el rendimiento no cambia la ecuación balanceada.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q05): la ecuación multiplicaba la
+      // masa teórica, que ya sale de la parte pura, otra vez por la pureza. Ahora la pureza recorta la masa «si fuera pura»
+      // y el rendimiento recorta la teórica; cada porcentaje se aplica una sola vez.
+      texto: 'La pureza recorta la masa que saldría si toda la muestra fuera pura y deja la masa teórica; el rendimiento recorta esa masa teórica. Cada porcentaje se aplica una sola vez, uno sobre el resultado del otro.',
+      ecuacion: [{ sub: [m, 'teórica'] }, ' = ', { sub: [m, 'si pura'] }, ' · ', P, '   ·   ', { sub: [m, 'real'] }, ' = ', { sub: [m, 'teórica'] }, ' · ', eta],
+      condicion: 'la masa teórica sale de la parte pura del reactivo limitante y se multiplica solo por el rendimiento, porque la pureza ya se aplicó al calcularla.',
       voz: 'Cada porcentaje tiene su lugar. No los juntes.',
     },
     ahoraTu: {
