@@ -710,6 +710,11 @@
   // empinada, vuelta más cerrada) sin delatar la pregunta, que pide el número. El ejemplo del glosario que nombraba el
   // zigzag de un cerro se cambió, para que el zigzag salga una sola vez en la unidad. La opción «más abierta» se cambió
   // por «la vuelta copia un solo tramo», porque el título y el cierre ya la descartaban.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): los 9 km y los 400 m de la
+  // Hiram Bingham salían de dangerousroads.org, sin ficha técnica primaria: se quitan las cifras. La fuente es el
+  // DG-2018, §302.07 (curvas de vuelta: «con el propósito de obtener o alcanzar una cota mayor, sin sobrepasar las
+  // pendientes máximas»). El manual no dice que toda ladera más empinada dé una curva de radio menor: el cierre habla
+  // ahora del ángulo del esquema, con un «si», y no del radio de la curva.
   const VUELTA = { a: 15, b: 12 }, VUELTA2 = { a: 9, b: 7 };
   VUELTA.x = VUELTA.a + VUELTA.b; VUELTA2.x = VUELTA2.a + VUELTA2.b;
   const svgVuelta = (() => {
@@ -729,10 +734,10 @@
   const MUNDO6 = {
     hecho: 'En una ladera empinada, el zigzag dobla más cerrado',
     parrafos: [
-      'La carretera Hiram Bingham sube en zigzag desde Aguas Calientes hasta Machu Picchu, y en unos 9 km de camino gana unos 400 m de altura. En un mapa, la ladera se dibuja con curvas de nivel, las líneas que unen los puntos de la misma altura, que en una ladera pareja salen casi paralelas.',
+      'La carretera Hiram Bingham sube en zigzag desde Aguas Calientes hasta Machu Picchu, y cada vuelta le sirve para ganar altura sin pasar la pendiente máxima permitida. En un mapa, la ladera se dibuja con curvas de nivel, las líneas que unen los puntos de la misma altura, que en una ladera pareja salen casi paralelas.',
       ['Cada tramo cruza las curvas de nivel con un ángulo chico, para que la subida sea suave, y la vuelta dobla entre dos de esas paralelas, así que mide la suma de los dos ángulos:',
         { linea: ['la vuelta: ', mH(`${VUELTA.a}°`), ' + ', mH(`${VUELTA.b}°`), ` = ${VUELTA.x}°`] },
-        'Por eso, en una ladera más empinada, donde cada tramo debe cruzar las curvas de nivel con menos ángulo, la vuelta sale más cerrada.'],
+        'Por eso, si en una ladera más empinada cada tramo cruza las curvas de nivel con menos ángulo, la vuelta del esquema se cierra más.'],
     ],
     figura: { svg: svgVuelta,
       alt: `Un tramo de zigzag sobre curvas de nivel casi paralelas: el tramo de abajo las cruza con ${VUELTA.a}°, el de arriba con ${VUELTA.b}°, y la vuelta entre los dos mide ${VUELTA.x}°.` },
@@ -749,7 +754,7 @@
       ],
       porque: `Las curvas de nivel hacen de paralelas y la vuelta es el quiebre, así que mide ${VUELTA2.a}° + ${VUELTA2.b}° = ${VUELTA2.x}°. Con ángulos más chicos en los tramos, la vuelta sale más cerrada.`,
     },
-    fuente: 'Carretera Hiram Bingham, 8,9 km desde Aguas Calientes (dangerousroads.org); curvas en laderas: Manual de Carreteras DG-2018, MTC.',
+    fuente: 'MTC, Manual de Carreteras: Diseño Geométrico DG-2018, §302.07 (curvas de vuelta en laderas). El esquema y sus ángulos son propios.',
   };
 
   const suma = {
