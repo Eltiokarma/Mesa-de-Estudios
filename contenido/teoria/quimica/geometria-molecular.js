@@ -495,7 +495,9 @@
       opciones: ops(hTxt(v.hibridacion), m ? [hTxt(porLig), 'QM-FORMA-LIGANDOS', 'Contaste solo los enlaces. Los pares libres del central también son regiones, y el átomo necesita un orbital mezclado para cada una, así que los pares suben la hibridación.'] : ['sp³', 'QM-HIB-SIEMPRE-SP3', `Sería así con cuatro regiones, como el carbono del metano. Este central tiene ${n + m}, y la hibridación sigue a las regiones: no todo átomo central es sp³.`],
         porPares !== n + m && porPares <= 6 ? [hTxt(M.vsepr({ n: porPares, m: 0 }).hibridacion), 'QM-HIB-ENLACES', 'Contaste cada par compartido como una región. Los pares de un doble o un triple unen a los mismos dos átomos y apuntan hacia el mismo lado, así que son una sola región.'] : ['sp²', 'QM-HIB-CUENTA', `Sería sp² con tres regiones. Este central tiene ${n + m}: cuenta cada enlace como una región y súmale los pares libres.`],
         ['sp', 'QM-HIB-CUENTA', `Sería sp con dos regiones, como el carbono del CO₂. Este central tiene ${n + m}.`], ['sp³d', 'QM-HIB-CUENTA', `Sería sp³d con cinco regiones, como el fósforo del PCl₅. Este central tiene ${n + m}.`]),
-      solucion: { texto: `El central tiene ${n} enlaces y ${parTxt(m)}, así que tiene ${n + m} regiones de electrones. Necesita un orbital mezclado por región, y ${n + m} orbitales salen de mezclar ${MEZCLA[v.hibridacion]}.`, ecuacion: [`${n + m} regiones → ${hTxt(v.hibridacion)}`] },
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q33): con 5 y 6 regiones, sp³d y sp³d² son nombres de examen; no prueban que se usen orbitales d.
+      solucion: { texto: n + m <= 4 ? `El central tiene ${n} enlaces y ${parTxt(m)}, así que tiene ${n + m} regiones de electrones. Necesita un orbital mezclado por región, y ${n + m} orbitales salen de mezclar ${MEZCLA[v.hibridacion]}.`
+        : `El central tiene ${n} enlaces y ${parTxt(m)}, así que tiene ${n + m} regiones de electrones. Con ${n + m} regiones, el nombre que piden los exámenes es ${hTxt(v.hibridacion)}, aunque ese nombre no prueba que el átomo use orbitales d.`, ecuacion: [`${n + m} regiones → ${hTxt(v.hibridacion)}`] },
     };
   }
   function casoSigmaPi(r) {
@@ -610,8 +612,9 @@
       enunciado: 'El fósforo del PCl₅ tiene cinco enlaces y ningún par libre. ¿Qué hibridación tiene?',
       datos: [D2.hib],
       solucion: [
-        { texto: 'Para cinco regiones no alcanzan un orbital s y tres p: hace falta además un orbital d.', ecuacion: ['5 regiones → sp³d'] },
-        { texto: 'El fósforo puede usarlo porque es del periodo 3, donde ya hay orbitales d.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q33): sp³d es el nombre para cinco regiones, no una prueba de que el P use un orbital d.
+        { texto: 'El fósforo tiene cinco regiones, y el nombre que usan los exámenes para cinco regiones es sp³d.', ecuacion: ['5 regiones → sp³d'] },
+        { texto: 'Ese nombre no prueba que el fósforo use un orbital d: los cálculos de hoy muestran que casi no lo usa. La forma de la molécula sale de contar regiones.' },
       ],
       respuesta: ['sp³d'] },
     { nivel: 3, titulo: 'Dos carbonos del CH₃–C≡N',
@@ -726,7 +729,8 @@
       tarjetas: [
         { titulo: 'El soplete', texto: 'Un soplete de soldar quema acetileno, un gas de carbono e hidrógeno, con oxígeno: su llama llega a unos 3000 °C. Sus dos carbonos están unidos por un enlace múltiple, y para saber cómo es ese enlace hay que mirar los orbitales de cada carbono.',
           pieza: 'quim-enlace', dibujo: { pieza: 'quim-enlace', datos: { vista: 'objeto', objeto: 'soplete', nombre: 'Un soplete de soldar' }, estado: {} } },
-        { titulo: 'Orbitales que se mezclan', texto: 'Con un orbital s y tres p, los cuatro enlaces del metano saldrían distintos, y se miden iguales. La hibridación lo explica: el carbono mezcla esos orbitales en cuatro iguales, uno por región, dirigidos a las puntas de un tetraedro. El nombre dice qué se mezcla: sp³ junta un s y tres p; sp², un s y dos p.' },
+        { titulo: 'Orbitales que se mezclan', texto: 'Con un orbital s y tres p, los cuatro enlaces del metano saldrían distintos, y se miden iguales. Un modelo, la hibridación, lo explica: el carbono mezcla esos orbitales en cuatro iguales, uno por región, hacia las puntas de un tetraedro. Su nombre dice la mezcla: sp³ junta un s y tres p; sp², un s y dos p.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q33): la hibridación se presenta como un modelo.
         { titulo: 'Sigma y pi', texto: 'El primer par que comparten dos átomos va justo en la línea que los une: es el enlace sigma (σ). Ese lugar ya está ocupado: el segundo par y el tercero, en un doble o un triple, se forman por los costados: son enlaces pi (π). Por eso todo enlace tiene un sigma y solo los múltiples tienen pi.' },
         { titulo: 'Qué mirar', texto: 'En el juego eliges una molécula. Cuenta las regiones de cada carbono y cuántos enlaces sigma y pi tiene en total.' },
       ],
@@ -782,7 +786,8 @@
     },
     regla: {
       texto: 'Un átomo mezcla tantos orbitales como regiones tiene, así que sus regiones dan su hibridación: con 2 es sp; con 3, sp², y con 4, sp³, como el carbono del metano. Todo enlace tiene un sigma, el par que va entre los dos átomos; el doble suma un pi y el triple, dos. Cada pi tiene 2 electrones.',
-      ecuacion: ['2: sp', SEP, '3: sp²', SEP, '4: sp³', SEP, '5: sp³d; 6: sp³d²', SEP, 'doble:\u00a01\u00a0σ\u00a0+\u00a01\u00a0π', SEP, 'triple:\u00a01\u00a0σ\u00a0+\u00a02\u00a0π'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q33): sp³d y sp³d² quedan como nombres de examen para 5 y 6 regiones.
+      ecuacion: ['2: sp', SEP, '3: sp²', SEP, '4: sp³', SEP, '5: sp³d; 6: sp³d² (solo nombres)', SEP, 'doble:\u00a01\u00a0σ\u00a0+\u00a01\u00a0π', SEP, 'triple:\u00a01\u00a0σ\u00a0+\u00a02\u00a0π'],
       condicion: 'los pares libres se cuentan como regiones y cada doble o triple, como una sola. Si olvidas los pares, el O del agua parece sp y es sp³; si cuentas cada par del doble, el C del CO₂ parece sp³ y es sp.',
       voz: 'Regiones para la hibridación; rayas para sigma y pi.',
       dibujo: hcDib('C2H4'),
@@ -1485,7 +1490,9 @@
     regla: {
       texto: 'Entre moléculas hay fuerzas de London, que tienen todas; dipolo-dipolo, si son polares, y puente de hidrógeno, si tienen un H unido a N, O o F. Al hervir, las moléculas se separan enteras, sin romper enlaces, y cuanto más se atraen, más temperatura hace falta para separarlas: el agua, con sus puentes, hierve más alto que el H₂S.',
       ecuacion: ['puente de hidrógeno > dipolo-dipolo > London', SEP, 'a igual atracción: más grande o más alargada, hierve más alto'],
-      condicion: 'las moléculas tienen un tamaño parecido, o si una forma puentes de hidrógeno, que ganan aun frente a una más pesada (NH₃ frente a PH₃). Sin puentes, una molécula mucho más grande puede hervir más alto por sus fuerzas de London, aunque sea apolar.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q34): el orden de fuerzas vale entre moléculas
+      // de tamaño parecido; los puentes de hidrógeno no vencen a cualquier molécula más grande.
+      condicion: 'las moléculas tienen un tamaño parecido, como el NH₃ y el PH₃. Si una es mucho más grande, sus fuerzas de London pueden ganar aun sin puentes de hidrógeno: el I₂, apolar, hierve más alto que el agua.',
       voz: 'Compara la atracción entre moléculas, no los enlaces de adentro.',
     },
     mundo: MUNDO_FZ,
@@ -1566,8 +1573,9 @@
         def: 'Ángulo entre dos enlaces de un mismo átomo, medido en el átomo central.',
         simple: 'Cuánto se abren dos enlaces de un átomo, como las patas de un compás.',
         ejemplos: ['En el BeCl₂: 180°.', 'En el BF₃: 120°.', 'En el CH₄: 109,5°.'], ver: ['forma molecular'] },
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q33): sin «(y d)»; la hibridación es un modelo.
       { termino: 'hibridación', formas: ['hibridación', 'hibridaciones', 'híbridos', 'orbitales híbridos'],
-        def: 'Mezcla de orbitales s, p (y d) de un átomo, uno por cada lugar con electrones: sp, sp², sp³, sp³d.',
+        def: 'Modelo en que un átomo mezcla orbitales s y p, uno por cada lugar con electrones: sp, sp², sp³.',
         simple: 'Orbitales de un átomo que se mezclan en otros iguales, como café con leche.',
         ejemplos: ['El C del CH₄: sp³.', 'El B del BF₃: sp².', 'El C del CO₂: sp.'], ver: ['orbital', 'región de electrones'] },
       { termino: 'enlace sigma', simbolo: 'σ', formas: ['enlace sigma', 'enlaces sigma', 'sigma'],
