@@ -2187,32 +2187,35 @@
       dibujo: { pieza: OR, datos: Object.assign(mesaP({ mira: true }), { sentados: [{ s: 0, t: 'Ana' }, { s: S_ARRIBA, t: 'Dina' }] }), estado: { corte: 2 } },
     },
     // En el mundo. Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): el UNO se cambió por la vuelta
-    // a la Kaaba, porque la unidad y el curso tenían demasiados juegos (Scrabble, UNO, Libertadores, Minecraft, vóley) y
-    // una regla de juego es floja para el criterio 9. Datos verificados en la web el 29 nov: en el hajj y la umrah se dan
-    // siete vueltas a la Kaaba en sentido contrario a las agujas del reloj (Britannica, «Tawaf»), con la Kaaba del lado
-    // del hombro izquierdo (WikiShia, «Circumambulation of the Kaaba»). La regla explica que las dos maneras de decirlo
-    // coinciden. La pregunta cambia de lado el centro; no dice de qué lado del dibujo queda la derecha de quien te mira
-    // (Predice).
+    // a la Kaaba, porque la unidad y el curso tenían demasiados juegos (Scrabble, UNO, Libertadores, Minecraft, vóley).
+    // Mesa de Gerson (29 nov): la Kaaba se cambia por el sentido de las rotondas, porque el hecho no debe ser un juego ni
+    // una práctica religiosa. Datos verificados en la web el 30 nov: donde se maneja por la derecha, como en el Perú, las
+    // rotondas se recorren contra el reloj, con la isla a la izquierda del auto; donde se maneja por la izquierda (Reino
+    // Unido, Japón, Australia), con el reloj (Wikipedia, «Left- and right-hand traffic»; NI Direct, «Roundabouts»). En el
+    // Perú, el art. 181 del Reglamento Nacional de Tránsito da la prioridad al que ya circula en la rotonda. La regla
+    // explica que las dos maneras de decirlo coinciden. La pregunta cambia de lado la isla (Japón); no dice de qué lado del
+    // dibujo queda la derecha de quien te mira (Predice).
     mundo: {
-      hecho: 'Alrededor de la Kaaba se camina contra el reloj',
+      hecho: 'En el Perú, las rotondas se recorren contra el reloj',   // Mesa de Gerson (29 nov): antes, la Kaaba
       parrafos: [
-        'En la peregrinación a La Meca, cada fiel da siete vueltas a pie alrededor de la Kaaba, un edificio en forma de cubo en el centro de la gran mezquita. Las guías del rito lo dicen de dos maneras: que se camina con la Kaaba a la izquierda y que se gira en sentido contrario a las agujas del reloj.',
-        'Las dos frases dicen lo mismo, y la regla de la mesa redonda explica por qué. Si un peregrino se detiene y se voltea a mirar la Kaaba, el camino que llevaba sigue hacia su derecha, y la derecha de quien mira al centro es el lado contra el reloj.',
+        'En el Perú se maneja por el lado derecho de la vía, y en una rotonda cada auto rodea la isla del centro dejándola a su izquierda. Visto desde arriba, el tráfico gira en sentido contrario a las agujas del reloj, como en casi toda América y en la mayor parte de Europa.',
+        'Las dos maneras de decirlo coinciden, y la regla de la mesa redonda explica por qué. Si el conductor pudiera voltearse a mirar la isla, la vía seguiría hacia su derecha, y la derecha de quien mira al centro es el lado contra el reloj.',
       ],
       pregunta: {
-        texto: 'En otro rito, quien da la vuelta lleva el centro siempre a su derecha. Visto desde arriba, ¿en qué sentido gira?',
+        texto: 'En Japón se maneja por la izquierda, y en una rotonda la isla queda a la derecha del auto. Visto desde arriba, ¿en qué sentido gira el tráfico?',
         opciones: [
           { id: 'c', texto: 'Con el reloj', correcta: true },
-          { id: 'igual', texto: 'Contra el reloj, como en La Meca', error: 'RMP140',
-            siFuera: 'Es cierto que los dos ritos rodean un centro, pero aquí el centro va a la derecha, al revés que en La Meca, y cambiar de lado cambia el sentido.' },
+          { id: 'igual', texto: 'Contra el reloj, como en el Perú', error: 'RMP140',
+            siFuera: 'Es cierto que las dos rotondas rodean una isla, pero en Japón la isla va a la derecha del auto, al revés que en el Perú, y cambiar de lado cambia el sentido.' },
           { id: 'derecha', texto: 'Contra el reloj, porque la derecha va contra el reloj', error: 'RMP-CENTRO-LADO',
-            siFuera: 'Es cierto que la derecha de quien mira al centro es contra el reloj, pero aquí el centro está a la derecha: si te volteas a mirarlo, el camino sigue hacia tu izquierda.' },
-          { id: 'lado', texto: 'Depende de dónde empiece la vuelta', error: 'RMP78',
-            siFuera: 'Empezar en otro punto es solo un giro, y un giro no cambia el sentido: con el centro a la derecha, la vuelta va siempre igual.' },
+            siFuera: 'Es cierto que la derecha de quien mira al centro es contra el reloj, pero aquí la isla está a la derecha del auto: si el conductor se volteara a mirarla, la vía seguiría hacia su izquierda.' },
+          { id: 'lado', texto: 'Depende de por qué calle entre el auto', error: 'RMP78',
+            siFuera: 'Entrar por otra calle es solo un giro, y un giro no cambia el sentido: con la isla a la derecha, la vuelta va siempre igual.' },
         ],
-        porque: 'Si el que camina se voltea a mirar el centro, su camino sigue hacia su izquierda, y la izquierda de quien mira al centro es el lado con el reloj.',
+        porque: 'Si el conductor se volteara a mirar la isla, la vía seguiría hacia su izquierda, y la izquierda de quien mira al centro es el lado con el reloj.',
       },
-      fuente: 'Britannica, «Tawaf» (siete vueltas a la Kaaba contra el reloj); WikiShia, «Circumambulation of the Kaaba» (hombro izquierdo).',
+      // Mesa de Gerson (29 nov): fuente nueva, la de la Kaaba (Britannica, WikiShia) ya no va.
+      fuente: 'Wikipedia, «Left- and right-hand traffic» (rotondas contra el reloj o con el reloj); NI Direct, «Roundabouts»; RNT, art. 181.',
     },
     ejemplos: null,   // EJEMPLOS_CIRC, abajo
     // Así se resuelve: la mesa completa, con la referencia abajo; se sienta a cada uno desde quien ya tiene silla,
