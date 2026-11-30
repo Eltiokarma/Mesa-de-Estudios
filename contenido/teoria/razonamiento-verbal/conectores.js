@@ -865,12 +865,15 @@
 
   // «En el mundo» de la idea 2: la advertencia de la Digemid (mayo de 2023). La causa (el virus) y la consecuencia (no
   // la curan) en los dos órdenes; la pregunta pide «por eso» delante de la consecuencia en el aviso de una farmacia (propio).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el uso innecesario
+  // favorece que se extiendan las bacterias resistentes; no es la única causa ni cada toma produce una infección
+  // resistente. Fuente: la nota original de la Digemid (18 de mayo de 2023).
   const AVISO_FARMACIA = papel('cartel', 'Cartel de ejemplo', 'Antibióticos', 'la farmacia', 'sus clientes',
-    [oracion('b1', '[p:Muchas personas toman antibióticos sin receta]; [w:¿…?] aparecen bacterias que ya no responden a ellos.')]);
+    [oracion('b1', '[p:Muchas personas toman antibióticos cuando no los necesitan]; [w:¿…?] se extienden más las bacterias que ya no responden a ellos.')]);
   const MUNDO_2 = {
     hecho: 'Los antibióticos no curan la gripe',
     parrafos: [
-      'En mayo de 2023, la Digemid, la dirección de medicamentos del Ministerio de Salud, advirtió que los antibióticos no curan la influenza, la gripe ni el resfrío. Los antibióticos atacan bacterias, mientras que esas enfermedades las causa un virus, y tomarlos sin receta puede traer infecciones resistentes y alergias.',
+      'En mayo de 2023, la Digemid, la dirección de medicamentos del Ministerio de Salud, advirtió que los antibióticos no curan la influenza, la gripe ni el resfrío. Los antibióticos atacan bacterias, mientras que esas enfermedades las causa un virus, y tomarlos sin necesidad puede aumentar el riesgo de infecciones resistentes y de alergias.',
       ['La advertencia se puede escribir en dos órdenes, y en cada uno el conector va pegado a una idea distinta:',
         { linea: [cubre('la gripe la causa un virus'), '; ', { negrita: 'por eso' }, ', los antibióticos no la curan'] },
         { linea: ['los antibióticos no curan la gripe ', { negrita: 'porque' }, ' ', cubre('la causa un virus')] },
@@ -878,15 +881,15 @@
     ],
     figura: { pieza: 'rv-soporte', datos: AVISO_FARMACIA, estado: { marcas: { b1p: 'i' } } },
     pregunta: {
-      texto: 'Una farmacia pega este aviso: «Muchas personas toman antibióticos sin receta; ¿…? aparecen bacterias que ya no responden a ellos». ¿Qué conector va en el espacio?',
+      texto: 'Una farmacia pega este aviso: «Muchas personas toman antibióticos cuando no los necesitan; ¿…? se extienden más las bacterias que ya no responden a ellos». ¿Qué conector va en el espacio?',
       opciones: opciones('por eso', [
         ['porque', 'RVC1', 'Viste bien que entre las dos ideas hay una razón. Pero «porque» va delante de la causa, y aquí la causa va primero: diría que la gente se automedica a raíz de las bacterias.'],
-        ['pero', 'RVC2', 'Notaste que la segunda idea es una mala noticia. Pero no rompe lo esperado: si los antibióticos se usan mal, se espera que dejen de funcionar.'],
-        ['además', 'RVC5', 'Las dos ideas son problemas del mismo hábito, bien. Pero no son datos aparte: las bacterias que ya no responden salen del uso sin receta.'],
+        ['pero', 'RVC2', 'Notaste que la segunda idea es una mala noticia. Pero no rompe lo esperado: si los antibióticos se usan mal, se espera que funcionen peor.'],
+        ['además', 'RVC5', 'Las dos ideas son problemas del mismo hábito, bien. Pero no son datos aparte: el uso innecesario ayuda a que esas bacterias se extiendan.'],
       ]),
-      porque: 'Tomar antibióticos sin receta es la razón, y las bacterias que ya no responden son lo que resulta. Como la causa va primero, el espacio pide «por eso», que va delante de la consecuencia.',
+      porque: 'Tomarlos sin necesidad es la razón, y que se extiendan las bacterias que ya no responden es lo que resulta. Como la causa va primero, el espacio pide «por eso», que va delante de la consecuencia.',
     },
-    fuente: 'Digemid, Minsa (mayo de 2023), recogido por Canal N; OMS, nota descriptiva sobre la resistencia a los antimicrobianos.',
+    fuente: 'Digemid, Minsa, «Antibióticos no curan la influenza…» (18 de mayo de 2023); OMS, resistencia a los antimicrobianos.',
   };
 
   const causa = {
@@ -1236,26 +1239,29 @@
 
   // «En el mundo» de la idea 3: los criaderos del dengue (Minsa). «Por ejemplo» presenta casos de un grupo mayor; la
   // pregunta pide qué cambia con «es decir» (reformulación). El aviso del folleto es propio.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el folleto dice «en
+  // desuso», porque los recipientes que guardan agua no se botan: se lavan, se escobillan y se tapan; y «es decir» puede
+  // hacer parecer completa la lista, no obliga a leerla así.
   const FOLLETO_DENGUE = papel('folleto', 'Folleto de ejemplo', 'Contra el dengue', 'la posta', 'las familias',
-    [oracion('z1', '[p:Elimina todo objeto que junte agua]; [w:por ejemplo,] [q:llantas, botellas y latas].')]);
+    [oracion('z1', '[p:Elimina todo objeto en desuso que junte agua]; [w:por ejemplo,] [q:llantas, botellas y latas].')]);
   const MUNDO_3 = {
     hecho: 'Cualquier recipiente con agua puede criar zancudos del dengue',
     parrafos: [
-      'El zancudo que transmite el dengue pone sus huevos en los recipientes donde se junta agua. Por eso el Ministerio de Salud pide eliminar los objetos en desuso que puedan juntar agua de lluvia, como botellas, llantas y latas, y revisar la casa diez minutos cada semana.',
+      'El zancudo que transmite el dengue pone sus huevos en los recipientes donde se junta agua. Por eso el Ministerio de Salud pide botar los objetos en desuso que junten agua, como botellas, llantas y latas, y lavar, escobillar y tapar los que la guardan. También pide revisar toda la casa diez minutos cada semana.',
       ['Un folleto con ese pedido, como este que escribimos de ejemplo, usaría un conector de ejemplificación entre sus dos partes:',
-        { linea: [cubre('todo objeto que junte agua'), ' + ', { negrita: 'por ejemplo' }, ' + ', cubre('llantas, botellas y latas')] },
+        { linea: [cubre('todo objeto en desuso que junte agua'), ' + ', { negrita: 'por ejemplo' }, ' + ', cubre('llantas, botellas y latas')] },
         'Con «por ejemplo», la lista trae solo algunos casos de un grupo mayor, y la familia busca en su casa todo lo demás que pertenece a ese grupo.'],
     ],
     figura: { pieza: 'rv-soporte', datos: FOLLETO_DENGUE, estado: { marcas: { z1p: 'i', z1q: 'i', z1w: 'f' } } },
     pregunta: {
-      texto: 'Si el folleto dijera «Elimina todo objeto que junte agua; es decir, llantas, botellas y latas», ¿qué entendería una familia?',
-      opciones: opciones('Que esos tres objetos son todos los que juntan agua', [
+      texto: 'Si el folleto dijera «Elimina todo objeto en desuso que junte agua; es decir, llantas, botellas y latas», ¿qué podría entender una familia?',
+      opciones: opciones('Que esos tres objetos serían todos los que juntan agua', [
         ['Que son algunos casos y en la casa hay más', 'RV35', 'Así se lee el folleto con «por ejemplo», bien. Pero «es decir» es de reformulación: dice lo mismo con otras palabras, y la lista pasa a ser el grupo entero.'],
         ['Que primero se botan las llantas y después lo demás', 'RV35', 'La lista tiene un orden, bien. Pero «es decir» no marca orden en el tiempo, como «después»: dice lo mismo con otras palabras.'],
       ]),
       porque: '«Es decir» es de reformulación: dice lo mismo con otras palabras. La lista quedaría como el grupo entero, y un balde viejo con agua de lluvia parecería no contar, aunque también cría zancudos.',
     },
-    fuente: 'Minsa, campaña «10 minutos contra el dengue» y nota sobre criaderos (gob.pe). El folleto es un ejemplo propio.',
+    fuente: 'Minsa, notas de 2026 sobre los criaderos del zancudo y los 10 minutos por semana (gob.pe). El folleto es un ejemplo propio.',
   };
 
   const clases = {
@@ -1614,12 +1620,15 @@
   // («según la prensa»). «Más del 90 % atraviesa las nubes delgadas» no aparece en las páginas de la OMS que se pudieron ver
   // (dicen que las nubes delgadas tienen poco efecto y hasta pueden aumentar la radiación): ahora se dice así, sin
   // porcentaje. La guía de la OMS es de 2002, no de 2003. Extremo es un índice de 11 o más.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el índice 18 de San
+  // Román del 22 de enero no tiene original; se cambia por el boletín de vigilancia UV del Senamhi de enero de 2026,
+  // con máximos de 6 a 21 en el país.
   const AVISO_SOL = papel('puerta', 'Aviso de ejemplo', 'Cuida tu piel', 'la posta', 'los vecinos',
     [oracion('s1', '[w:Si bien] [p:hay nubes], usa sombrero y bloqueador al mediodía.')]);
   const MUNDO_4 = {
     hecho: 'El sol del altiplano quema aunque haya nubes',
     parrafos: [
-      'La Organización Mundial de la Salud (OMS) explica que la radiación ultravioleta puede ser alta aun con nubes, porque las nubes delgadas casi no la frenan. Según la prensa, el Senamhi pronosticó para el 22 de enero de 2026 un índice UV de 18 en San Román, la provincia de Juliaca, y la OMS llama extremo a uno de 11.',
+      'La Organización Mundial de la Salud (OMS) explica que la radiación ultravioleta puede ser alta aun con nubes, porque las nubes delgadas casi no la frenan. En enero de 2026, el Senamhi midió en el Perú índices UV máximos de hasta 21, y la OMS ya llama extremo a uno de 11 o más.',
       ['Por eso un aviso de la posta, como este que escribimos de ejemplo, nombra las nubes y pide protegerse igual:',
         { linea: [{ negrita: 'si bien' }, ' + ', cubre('hay nubes'), ' + usa bloqueador'] },
         'Las nubes van después de «si bien» porque son el obstáculo que no impide lo dicho: aunque el cielo esté gris, el sol sigue quemando la piel.'],
@@ -1634,7 +1643,7 @@
       ]),
       porque: 'El frío hace esperar que el sol no queme, y no lo impide: es el obstáculo. En la concesión, «si bien» va delante del obstáculo, igual que «aunque».',
     },
-    fuente: 'OMS, «Índice UV solar mundial: guía práctica» (2002); pronóstico del Senamhi para Puno del 22 de enero de 2026, en El Búho.',
+    fuente: 'OMS, «Ultraviolet radiation» (2022) e índice UV mundial (2002); Senamhi, boletín de vigilancia de la radiación UV, enero de 2026.',
   };
 
   const locuciones = {
@@ -1997,12 +2006,15 @@
   // Revisión del Escribidor Escribano (28 nov): el primer párrafo unía los tres minutos y la temperatura con «porque»,
   // y eso le daba al alumno la relación del espacio 2 con un conector de la misma clase que la respuesta. Ahora el dato
   // va con dos puntos, que dicen la explicación sin nombrar la clase.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): hervir sirve contra
+  // los microbios, no contra sustancias químicas; el texto y el mensaje dibujado dicen el motivo del aviso, y que un
+  // aviso por químicos pide otra agua segura.
   const MENSAJE_AGUA = papel('mensaje', 'Grupo de la familia', null, 'la tía Rosa', 'la familia',
-    espacios('a', ['El agua del caño puede verse limpia; {1} hiérvela antes de tomarla.', 'Por debajo de unos 2000 m basta un minuto de hervor; en Juliaca, tres, {2} [q:a esa altura el agua hierve a menos temperatura].']));
+    espacios('a', ['Hay aviso de microbios: el agua del caño puede verse limpia; {1} hiérvela antes de tomarla.', 'Por debajo de unos 2000 m basta un minuto de hervor; en Juliaca, tres, {2} [q:a esa altura el agua hierve a menos temperatura].']));
   const MUNDO_5 = {
     hecho: 'En la altura, el agua se hierve más tiempo',
     parrafos: [
-      'Para que el agua de dudosa calidad sea segura, los CDC de Estados Unidos piden que hierva a borbotones durante un minuto. Por encima de unos 2000 m de altitud piden tres minutos: allí el agua hierve a menos de 100 °C.',
+      'Cuando hay un aviso de microbios en el agua, los CDC de Estados Unidos piden que hierva a borbotones durante un minuto. Por encima de unos 2000 m de altitud piden tres minutos: allí el agua hierve a menos de 100 °C. Si el aviso es por sustancias químicas, hervir no sirve y hace falta otra agua segura.',
       'Un mensaje con ese consejo, como este que escribimos de ejemplo, encadena dos relaciones y necesita un conector para cada una. Si un conector acierta en un espacio y falla en el otro, el mensaje dice algo que nadie quiso decir, y quien lo lee puede entender mal cuánto hervir o por qué.',
     ],
     figura: { pieza: 'rv-soporte', datos: MENSAJE_AGUA, estado: { marcas: { a2q: 'i' } } },
@@ -2015,7 +2027,7 @@
       ]),
       porque: 'Verse limpia hace esperar que no haga falta hervirla, y la orden rompe esa espera: el espacio 1 pide contraste. El espacio 2 va delante de la razón de los tres minutos: pide causa.',
     },
-    fuente: 'CDC, «Drinking Water Advisories: An Overview» (cdc.gov): un minuto de hervor, tres por encima de 6500 pies. El mensaje es propio.',
+    fuente: 'CDC, «Drinking Water Advisories: An Overview» (2024): un minuto de hervor, tres por encima de 6500 pies. El mensaje es propio.',
   };
 
   const espaciosIdea = {
