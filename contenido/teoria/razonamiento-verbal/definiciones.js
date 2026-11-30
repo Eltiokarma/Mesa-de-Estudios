@@ -430,8 +430,15 @@
   // contar cuántas están en 25 %. Por verificar en el texto de CXS 247-2005: si el Codex deja agregar algo de azúcar a
   // ciertos jugos (la Directiva 2012/12/UE dice que en Europa «ya no» se autoriza, así que antes sí), «se obtiene solo de
   // la fruta» es una simplificación que conviene revisar.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 30): el Codex
+  // (CXS 247-2005, §§ 2.1.6 y 3.1.2) sí admite ciertos azúcares en los jugos, y el néctar se hace agregando agua al jugo
+  // o a la pulpa «with or without the addition of sugars». «Solo de la fruta» frente a «agua y azúcar» no separaba bien;
+  // el rasgo que la norma sí usa es el agua: el jugo no lleva más agua que la de la fruta (el que se rehace de un
+  // concentrado solo recupera la suya) y el néctar sí; en pantalla, «sin agua agregada», que cabe en la ficha de la
+  // figura (el matiz del concentrado queda aquí). Fuera la frase de Europa «desde 2013», que no se verificó entera.
+  // El mínimo de fruta del néctar es de jugo o pulpa (25 % en mango y guayaba, 40 % en durazno, 50 % en manzana).
   // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): el jugo y el néctar del Codex Alimentarius. Los dos son
-  // bebidas de fruta (la clase); el rasgo «hecha solo con la fruta» deja fuera al néctar, que lleva agua y azúcar. La
+  // bebidas de fruta (la clase); el rasgo «sin agua agregada» deja fuera al néctar, que lleva agua. La
   // pregunta quita el rasgo y pide ver qué vecino se cuela. Colores de la idea: lo que entra, i; la definición justa, f.
   const FIG_JUGO = { casos: { titulo: 'Bebidas de la tienda', cols: ['Bebida', 'Fruta', 'Agregado'], anchos: [140, 56, 98],
     filas: [{ id: 'b1', celdas: ['jugo de naranja', 'toda', 'nada'] }, { id: 'b2', celdas: ['néctar de durazno', 'parte', 'agua, azúcar'] },
@@ -440,13 +447,13 @@
   const MUNDO_1 = {
     hecho: 'Una caja de néctar no puede decir «jugo»',
     parrafos: [
-      'La norma internacional de los jugos, el Codex Alimentarius, separa dos bebidas que en la tienda parecen iguales. El jugo de fruta se obtiene solo de la fruta, mientras que el néctar es jugo con agua y azúcar agregadas, y en algunas frutas basta que una cuarta parte sea jugo.',
+      'La norma internacional de los jugos, el Codex Alimentarius, separa dos bebidas que en la tienda parecen iguales. El néctar se hace agregando agua al jugo o a la pulpa de la fruta, con azúcar o sin ella, y en algunas frutas basta que una cuarta parte sea fruta.',
       ['Las dos bebidas están hechas con fruta, y esa es su clase común en la definición. Lo que las separa es un rasgo que el néctar no tiene:',
-        { linea: [justo('jugo'), ' = bebida de fruta + ', cubre('hecha solo con la fruta')] },
-        'Por ese rasgo, la caja del néctar tiene que decir «néctar», y en Europa ningún jugo puede llevar azúcar agregada desde 2013.'],
+        { linea: [justo('jugo'), ' = bebida de fruta + ', cubre('sin agua agregada')] },
+        'Por ese rasgo, la caja del néctar tiene que decir «néctar»; el azúcar no las separa, porque la norma admite ciertos azúcares en los jugos y el néctar puede no llevarlo.'],
     ],
     figura: { pieza: 'rv-definicion', datos: FIG_JUGO,
-      estado: { partes: { g: 'bebida de fruta', r: 'hecha solo con la fruta' }, color: 'f', filas: { b1: 'i' }, tenue: ['b2', 'b3'], sello: { t: 'Justa: el néctar queda fuera', c: 'f' } } },
+      estado: { partes: { g: 'bebida de fruta', r: 'sin agua agregada' }, color: 'f', filas: { b1: 'i' }, tenue: ['b2', 'b3'], sello: { t: 'Justa: el néctar queda fuera', c: 'f' } } },
     pregunta: {
       texto: 'Si una norma dijera solo «jugo: bebida hecha con fruta», ¿qué pasaría con las cajas de néctar?',
       opciones: opciones('También podrían decir «jugo»: la definición sería muy amplia', [
@@ -454,9 +461,9 @@
         ['Sería muy estrecha: dejaría fuera al jugo de naranja', 'RVD4', 'Bien que pruebas un caso de jugo. Pero el de naranja se hace con fruta y sigue dentro: quitar un rasgo no deja fuera a nadie, deja entrar de más.'],
         ['Sería la definición del néctar, y no la del jugo', 'RVD7', 'Notaste que el néctar entra. Pero el jugo de naranja también entra: la frase no define al vecino, junta a los dos porque solo trae la clase.'],
       ]),
-      porque: 'Con la clase sola, «bebida hecha con fruta», entran el jugo y el néctar. El rasgo «hecha solo con la fruta» es el que deja fuera al vecino.',
+      porque: 'Con la clase sola, «bebida hecha con fruta», entran el jugo y el néctar. El rasgo «sin agua agregada» es el que deja fuera al vecino.',
     },
-    fuente: 'Codex Alimentarius, norma CXS 247-2005 de zumos (jugos) y néctares; Directiva 2012/12/UE, sin azúcar agregada en los zumos.',
+    fuente: 'Codex Alimentarius, norma CXS 247-2005 de zumos (jugos) y néctares, §§ 2.1 y 3.1.2.',
   };
 
   const claseRasgo = {
@@ -876,17 +883,20 @@
       respuesta: [buena('C'), ': deja fuera a la cuchara de palo'] },
   ];
 
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 30): las cifras
+  // son de 1 143 513 hospitalizaciones del registro NRMI de Estados Unidos, 1994–2006, no de toda la población ni del
+  // Perú. El texto y la figura lo dicen así, y la fuente ya no nombra a los CDC, que no respaldan el dato del infarto.
   // «En el mundo» de la idea 2 (29 nov): el dolor de pecho es frecuente en el infarto, pero no está en todos (Canto y
   // otros, JAMA 2012). Los médicos lo definen por el rasgo que está siempre. La pregunta lleva la regla a la gripe, que
   // no siempre da fiebre (CDC). Las barras van en naranja: lo que una definición por el dolor dejaría fuera.
   const FIG_INFARTO = { soporte: 'folleto', lugar: 'Registro de infartos de Estados Unidos', hojas: [{ id: 'g', titulo: 'Llegaron sin dolor de pecho',
     de: 'Canto y otros, JAMA 2012', para: 'médicos y pacientes',
-    barras: { titulo: 'De cada 100 personas con infarto', max: 100, items: [{ id: 'g1', t: 'Mujeres', v: 42 }, { id: 'g2', t: 'Hombres', v: 31 }],
-      nota: 'Hombres: 30,7 de cada 100, redondeado. Más de un millón de casos, de 1994 a 2006.' } }] };
+    barras: { titulo: 'De cada 100 hospitalizados por infarto', max: 100, items: [{ id: 'g1', t: 'Mujeres', v: 42 }, { id: 'g2', t: 'Hombres', v: 31 }],
+      nota: 'Hombres: 30,7 de cada 100, redondeado. Registro NRMI, más de un millón de casos, de 1994 a 2006.' } }] };
   const MUNDO_2 = {
     hecho: 'Hay infartos que llegan sin dolor de pecho',
     parrafos: [
-      'Un registro de Estados Unidos revisó más de un millón de infartos atendidos entre 1994 y 2006, y la revista JAMA publicó sus resultados en 2012. Llegaron al hospital sin dolor de pecho 42 de cada 100 mujeres con infarto y casi 31 de cada 100 hombres.',
+      'El registro NRMI reunió más de un millón de hospitalizaciones por infarto en Estados Unidos entre 1994 y 2006. Entre esos pacientes, llegaron sin dolor de pecho 42 de cada 100 mujeres y casi 31 de cada 100 hombres. Son cifras de esos hospitales, no de toda la población ni del Perú.',
       ['El dolor de pecho es frecuente en el infarto, pero no está en todos los casos. Por eso los médicos lo definen por lo que sí pasa en todos:',
         { linea: [justo('infarto'), ' = daño del músculo del corazón + ', cubre('porque le faltó sangre')] },
         'Una definición por el dolor quedaría muy estrecha, y quien esperara sentirlo podría tardar en pedir ayuda.'],
@@ -900,7 +910,7 @@
       ]),
       porque: 'La fiebre alta es frecuente en la gripe, pero no está en todos los casos. Un rasgo que falta en uno deja fuera a ese caso, y la definición queda muy estrecha.',
     },
-    fuente: 'Canto y otros, JAMA 307 (2012), registro NRMI de 1 143 513 pacientes; CDC, síntomas de la gripe.',
+    fuente: 'Canto y otros, JAMA 307 (2012): registro NRMI de Estados Unidos, 1 143 513 hospitalizaciones de 1994 a 2006.',
   };
 
   const rasgoNecesario = {
@@ -1257,13 +1267,17 @@
   // definición y cinco palabras, con la más general, el vecino, la de otra clase y la más específica.
   const RECETA = { soporte: 'cuaderno', lugar: 'Receta de ejemplo', hojas: [{ id: 'q', titulo: 'Receta médica', de: 'la médica del centro de salud', para: 'la farmacia',
     oraciones: ora('q', ['Paracetamol 500 mg, en tabletas.']) }] };
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): la DCI obligatoria y
+  // la marca opcional están confirmadas (Digemid, comunicado 007-2024, 1 abr 2024), pero no que con la marca solo te
+  // puedan vender ese producto. Lo que dice la Ley 32033 (20 may 2024, modifica la 29459) es que, al dispensar, «se
+  // informa al paciente o usuario de las alternativas existentes a fin de garantizar su derecho a elegir».
   const MUNDO_3 = {
     hecho: 'En la receta va el nombre del principio activo',
     parrafos: [
       'En el Perú, la receta médica tiene que llevar la denominación común internacional del medicamento, su DCI, que es el nombre de su principio activo, como «paracetamol» o «amoxicilina». La marca puede ir al lado, pero no basta, porque una marca nombra solo uno de los productos que traen ese principio activo.',
       ['Las palabras para un medicamento van de lo general a lo específico, y la receta usa la del medio:',
         { linea: [prop('medicamento para el dolor'), '  →  ', justo('paracetamol 500 mg'), '  →  ', prop('una marca de paracetamol')] },
-        'Con la primera, la farmacia no sabe qué darte; con la última, solo puede venderte ese producto y no el genérico, que suele costar menos.'],
+        'Con la primera, la farmacia no sabe qué darte; la última nombra un solo producto, y aun así la Ley 32033 pide que, al venderte, te informen de las alternativas para que elijas.'],
     ],
     figura: { pieza: 'rv-soporte', datos: RECETA, estado: { marcas: { q1: 'f' } } },
     pregunta: {
@@ -1276,7 +1290,7 @@
       ]),
       porque: 'La definición empieza por «medicamento» y pide un rasgo: venderse con el nombre del principio activo, sin marca. «Medicamento genérico» tiene la clase y el rasgo, y no agrega ninguno.',
     },
-    fuente: 'Digemid, comunicado 007-2024 (la receta con la DCI); Ley 29459, artículo 7; Ley 32033 (2024), de los genéricos en DCI.',
+    fuente: 'Digemid, comunicado 007-2024 (DCI obligatoria, marca opcional); Ley 32033 (2024), que modifica la Ley 29459: informar las alternativas.',
   };
 
   const definicionPalabra = {
@@ -1629,6 +1643,9 @@
   const OCTOGONO = { soporte: 'cartel', lugar: 'Parámetros de ejemplo', hojas: [{ id: 'k', titulo: 'Octógono en una bebida', de: 'Manual de Advertencias Publicitarias', para: 'fabricantes y fiscalizadores',
     tabla: { titulo: 'En 100 ml de bebida', cols: ['Alto en', 'Desde'], filas: [{ id: 'k1', celdas: ['azúcar', '5 g'] }, { id: 'k2', celdas: ['sodio', '100 mg'] },
       { id: 'k3', celdas: ['grasas saturadas', '3 g'] }], nota: 'Segunda fase, desde el 17 de setiembre de 2021.' } }] };
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): confirmado (5 g de
+  // azúcar, 100 mg de sodio y 3 g de grasas saturadas en 100 ml, segunda fase). La fuente nombra ahora el DS 017-2017-SA,
+  // art. 4, y el cuadro 1 del manual; la tabla completa la corroboró Indecopi (18 set 2021), no el Minsa.
   const MUNDO_4 = {
     hecho: 'La ley de los octógonos no define «comida chatarra»',
     parrafos: [
@@ -1647,7 +1664,7 @@
       ]),
       porque: '«Bomba de azúcar» compara la gaseosa con otra cosa, en sentido figurado, y no da clase ni rasgo. El octógono se decide con un rasgo medido: los gramos de azúcar en 100 ml.',
     },
-    fuente: 'Ley 30021; Manual de Advertencias Publicitarias (DS 012-2018-SA), parámetros de la segunda fase según el Minsa (setiembre de 2021).',
+    fuente: 'Ley 30021; DS 017-2017-SA, art. 4; Manual de Advertencias Publicitarias (DS 012-2018-SA), cuadro 1, segunda fase (setiembre de 2021).',
   };
 
   const definicionDefectuosa = {
@@ -2044,12 +2061,15 @@
   // más); los requisitos de Pensión 65 son de otro texto y no la definen. La pregunta pide aplicar la oración que define.
   const LEYES = { soporte: 'mural', lugar: 'Mural de la municipalidad', hojas: [
     { id: 'y', titulo: 'Ley 30490, artículo 2', de: 'el Congreso', para: 'todos', oraciones: ora('y', ['Es persona adulta mayor quien tiene 60 o más años de edad.']) },
-    { id: 'z', titulo: 'Pensión 65', de: 'el Midis', para: 'quienes la piden', chica: true, oraciones: ora('z', ['Pide 65 años o más, no tener pensión y un hogar en pobreza extrema.']) }] };
+    { id: 'z', titulo: 'Pensión 65', de: 'el Midis', para: 'quienes la piden', chica: true, oraciones: ora('z', ['Entre sus requisitos: 65 años o más, no tener pensión y pobreza extrema.']) }] };
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): la edad de la Ley
+  // 30490 está confirmada; los tres requisitos de Pensión 65 son una simplificación (el DS 005-2026-MIDIS, que modifica el
+  // DS 081-2011-PCM, pide además DNI y declaración jurada), así que «pide todo esto» pasó a «entre sus requisitos están».
   const MUNDO_5 = {
     hecho: 'Una ley dice desde qué edad eres adulto mayor',
     parrafos: [
       'La Ley 30490, de la persona adulta mayor, tiene una oración que define el término con todas sus letras: es adulta mayor la persona que tiene 60 o más años. Esa edad importa, porque otra ley, la 27408, da atención preferente a los adultos mayores en los lugares de atención al público.',
-      ['Otros textos hablan de los adultos mayores y piden más cosas, pero no los definen. Pensión 65, el programa del Midis, pide todo esto para dar su pago:',
+      ['Otros textos hablan de los adultos mayores y piden más cosas, pero no los definen. Pensión 65, el programa del Midis, pone requisitos para dar su pago, y entre ellos están estos:',
         { linea: [prop('65 años o más'), ' + ', prop('sin pensión'), ' + ', prop('hogar en pobreza extrema')] },
         'Son requisitos de un programa y no la definición de la ley, así que no le quitan a nadie de 60 su lugar preferente.'],
     ],
@@ -2063,7 +2083,7 @@
       ]),
       porque: 'La oración que define dice «60 o más años», sin otra condición. La respuesta repite esa oración: el trabajo, la pensión o la pobreza son datos de otros textos.',
     },
-    fuente: 'Ley 30490, artículo 2 (2016); Ley 27408, de atención preferente; requisitos de Pensión 65 en gob.pe (Midis).',
+    fuente: 'Ley 30490, artículo 2 (2016); Ley 27408, de atención preferente; Pensión 65: DS 081-2011-PCM, modificado por el DS 005-2026-MIDIS.',
   };
 
   const definicionTexto = {
