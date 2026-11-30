@@ -619,6 +619,9 @@
         ${txt(px - 10, r1((py + ey) / 2 + 20), `≈ ${Math.round(prof(P1))} m`, { c: 'i', fs: 15, a: 'end' })}
         ${txt(r1((px + ex) / 2), ey + 26, `desvío: ${Math.round(desv(P1))} m`, { c: 'o', fs: 16 })}`);
     })();
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): la presión del lodo
+    // quieto depende de la profundidad vertical y de su densidad, no «solo» de la profundidad (al circular suma otros
+    // aportes). Camisea: acceso por río y aire, varios pozos por plataforma (Consorcio Camisea; Pluspetrol, 2024).
     const pozos = {
       hecho: 'Un pozo de gas inclinado baja menos que su largo',
       parrafos: [
@@ -626,7 +629,7 @@
         ['En un tramo recto, el pozo es la hipotenusa, y su inclinación ', dH('θ'), ' se mide desde la vertical. Por eso la profundidad toca a ', dH('θ'), ` y es el cateto adyacente, mientras el desvío hacia el costado queda enfrente. Para un tramo de ${P1.L} m que se inclina ${P1.g}° desde la vertical, los dos catetos miden:`,
           { linea: junto([lado('profundidad', 'i'), ` = ${P1.L} m · cos ${P1.g}° ≈ `, lado(`${Math.round(prof(P1))} m`, 'i')]) },
           { linea: junto([lado('desvío', 'o'), ` = ${P1.L} m · sen ${P1.g}° = `, lado(`${Math.round(desv(P1))} m`, 'o')]) }],
-        'Quien perfora necesita los dos números: el largo del pozo dice cuánta tubería se mete, pero la presión del lodo en el fondo depende solo de la profundidad vertical.',
+        'Quien perfora necesita los dos números: el largo del pozo dice cuánta tubería se mete, y la presión del lodo quieto en el fondo depende de la profundidad vertical y de lo denso que sea ese lodo.',
       ],
       figura: { svg: pozo, alt: `Un pozo recto de ${P1.L} m que baja desde una plataforma inclinado ${P1.g}° respecto de la vertical. La profundidad vertical, unos ${Math.round(prof(P1))} m, va en turquesa junto al ángulo; el desvío hacia el costado, ${Math.round(desv(P1))} m, va en naranja al fondo.` },
       pregunta: {
@@ -642,7 +645,7 @@
         ],
         porque: `Desde la vertical, la profundidad toca los ${P1b.g}° y es el adyacente: el largo por cos ${P1b.g}°, que vale 1/2, da ${Math.round(prof(P1b))} m. Cuanto más se inclina el pozo, menos baja.`,
       },
-      fuente: 'Camisea sin carreteras, con pozos direccionales (BID; IAPG); profundidad medida y vertical (Energy Glossary de SLB).',
+      fuente: 'Camisea: acceso por río y aire, varios pozos por plataforma (Consorcio Camisea; Pluspetrol, 2024); presión hidrostática (SLB).',
     };
 
     // 2. Luces bajas: inclinación inicial de −1 % a −1,5 % para faros a 0,8 m o menos (Reglamento 48 de la CEPE, 6.2.6).
@@ -650,15 +653,18 @@
     const alc = t => HF / t;
     // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): los 65 cm del faro no vienen del reglamento,
     // que solo pide menos de 80 cm; ahora el texto y la pregunta lo dicen como ejemplo.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): el 1 a 1,5 % es el ajuste
+    // inicial del corte del haz en la revisión 6 del R48 (con carga, los límites son otros), y el punto donde el haz toca
+    // la pista no es toda la distancia útil de alumbrado. La revisión técnica (MTC) comprueba alineación e intensidad.
     const faros = {
       hecho: 'Un centímetro por metro decide hasta dónde alumbran los faros',
       parrafos: [
-        ['Las luces bajas de un auto apuntan un poco hacia abajo, para alumbrar la pista sin encandilar a quien viene de frente. El Reglamento 48 de la ONU pide que un faro a menos de 80 cm del suelo baje entre 1 y 1,5 cm por metro, así que el ángulo ', dH('θ'), ' del haz con la pista cumple:',
+        ['Las luces bajas apuntan un poco hacia abajo, para alumbrar la pista sin encandilar a quien viene de frente. El Reglamento 48 de la ONU pide que, en su ajuste inicial, un faro a menos de 80 cm del suelo baje entre 1 y 1,5 cm por metro, así que el ángulo ', dH('θ'), ' del haz con la pista cumple:',
           { linea: junto([`${f(T1, 2)} ≤ tan `, dH('θ'), ` ≤ ${f(T2, 3)}`]) }],
         ['La altura del faro sobre la pista, ', hh, ', queda frente a ', dH('θ'), '; la distancia ', dd, ' hasta el punto donde el haz llega a la pista va junto a ', dH('θ'), ' y es el cateto adyacente. ', `La altura cambia de un auto a otro; si tomas como ejemplo un faro a ${f(HF * 100, 0)} cm del suelo, el alcance sale así:`,
           { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m · ${f(1 / T1, 0)} = `, lado(`${f(alc(T1), 0)} m`, 'i')]) },
           { linea: junto([dd, ` = ${f(HF, 2)} m · cot `, dH('θ'), ` = ${f(HF, 2)} m ÷ ${f(T2, 3)} ≈ `, lado(`${f(alc(T2), 0)} m`, 'i')]) }],
-        [`Bajar medio centímetro más por cada metro acorta el alcance en unos ${f(alc(T1) - alc(T2), 0)} m, y por eso la revisión técnica mide la distancia de alumbrado de las luces bajas.`],
+        [`Bajar medio centímetro más por cada metro acerca unos ${f(alc(T1) - alc(T2), 0)} m el punto donde el haz toca la pista, y por eso la revisión técnica comprueba la alineación de las luces bajas.`],
       ],
       pregunta: {
         texto: `Con la maletera llena, la trompa se levanta y el faro del ejemplo, a ${f(HF * 100, 0)} cm, baja solo ${f(T3 * 100, 1)} cm por metro: tan θ = ${f(T3, 3)}. ¿A qué distancia del faro llega el haz a la pista?`,
@@ -673,22 +679,25 @@
         ],
         porque: `La distancia es la altura del faro por cot θ, que ahora vale ${f(1 / T3, 0)}: ${f(HF, 2)} m · ${f(1 / T3, 0)} = ${f(alc(T3), 0)} m. Por eso muchos autos traen una perilla para bajar los faros cuando van cargados.`,
       },
-      fuente: 'Faros a 0,8 m o menos: de −1 % a −1,5 % (Reglamento 48 de la CEPE, 6.2.6); revisión técnica de luces (MTC).',
+      fuente: 'Faros a menos de 0,8 m: ajuste inicial de −1 % a −1,5 % (Reglamento 48 de la CEPE, rev. 6, 6.2.6.1); alineación de luces (MTC).',
     };
 
     // 3. PAPI: cuatro luces a 2° 30′, 2° 50′, 3° 10′ y 3° 30′ para una senda de 3° (OACI, anexo 14; CASA).
     const PAPI = [2.5, 2 + 50 / 60, 3 + 10 / 60, 3.5], DP = 3000, DQ = 2000, HQ = 150;
     const gm = g => { const G = Math.floor(g + 1e-9), m = Math.round((g - G) * 60); return m ? `${G}°\u00a0${m}′` : `${G}°`; };
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): esos cuatro ángulos son
+    // la configuración estándar para una senda de 3° (FAA, JO 6850.2C); hay otras. Los 150 m de la pregunta son la altura
+    // del ojo del piloto sobre las luces, unos 28 m por encima de la luz más alta.
     const papi = {
       hecho: 'Cuatro luces le dicen al piloto si baja bien',
       parrafos: [
-        `Junto a la pista de muchos aeropuertos hay cuatro luces en fila, llamadas PAPI, que guían al piloto en el aterrizaje. Cada luz se ve blanca desde arriba de su ángulo y roja desde abajo, y sus ángulos de elevación, medidos desde la horizontal de la pista, son ${PAPI.map(gm).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`,
+        `Junto a la pista de muchos aeropuertos hay cuatro luces en fila, llamadas PAPI, que guían al piloto al aterrizar. Cada luz se ve blanca desde arriba de su ángulo y roja desde abajo; para una senda de 3°, sus ángulos de elevación, medidos desde la horizontal de la pista, son ${PAPI.map(gm).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`,
         ['Desde la cabina, el piloto ve las luces con un ángulo de depresión, y la depresión desde arriba mide lo mismo que la elevación desde abajo. Si va por la senda de 3°, ve dos luces blancas y dos rojas; a ', `${f(DP / 1000, 0)} km`, ' de las luces, medidos por el suelo, esa senda pide esta altura:',
           { linea: junto([hh, ` = ${f(DP, 0).replace(' ', '')} m · tan 3° ≈ `, lado(`${f(DP * tg(3), 0)} m`, 'o')]) }],
         'Si baja demasiado, las cuatro luces se ponen rojas, y el piloto sabe que debe subir antes de llegar a la pista.',
       ],
       pregunta: {
-        texto: `Un avión está a ${f(DQ / 1000, 0)} km de las luces, medidos por el suelo, y vuela ${HQ} m sobre ellas. Con tan\u00a03°\u00a030′ ≈ ${f(tg(3.5), 3)}, ¿qué ve el piloto?`,
+        texto: `Un avión está a ${f(DQ / 1000, 0)} km de las luces, medidos por el suelo, y los ojos del piloto van ${HQ} m sobre ellas. Con tan\u00a03°\u00a030′ ≈ ${f(tg(3.5), 3)}, ¿qué ve el piloto?`,
         opciones: [
           { id: 'c', texto: 'Cuatro luces blancas: va más alto que la senda', correcta: true },
           { id: 'senda', texto: 'Dos blancas y dos rojas: va por la senda', error: 'ELEV-APROX',
@@ -696,11 +705,11 @@
           { id: 'rojas', texto: 'Cuatro luces rojas: va demasiado bajo', error: 'ELEV-VERTICAL',
             siFuera: `Pensar que la altura decide el color está bien. Pero a más altura la elevación crece, y desde arriba de su ángulo cada luz se ve blanca.` },
           { id: 'ojos', texto: 'Depende de la altura de los ojos del piloto', error: 'ELEV-OJOS',
-            siFuera: `Es cierto que la regla suma la altura del ojo cuando la visual sale de él. Pero aquí los ${HQ} m ya se cuentan desde las luces, y unos metros más no cambian nada.` },
+            siFuera: `Es cierto que la regla suma la altura del ojo cuando la visual sale de él. Pero aquí los ${HQ} m ya son la altura del ojo: ${f(HQ - DQ * tg(3.5), 0)} m más de lo que pide la luz más alta.` },
         ],
         porque: `La luz más alta pide ${f(DQ, 0).replace(' ', '')} m · ${f(tg(3.5), 3)} ≈ ${f(DQ * tg(3.5), 0)} m. Con ${HQ} m, el avión ve todas las luces desde arriba de sus ángulos, así que las cuatro se ven blancas.`,
       },
-      fuente: 'Ángulos de las luces PAPI para una senda de 3° (OACI, anexo 14; nota de práctica 11 de aeropuertos de Australia).',
+      fuente: 'Ángulos de las luces PAPI para una senda de 3° (FAA, orden JO 6850.2C, 2022; OACI, anexo 14).',
     };
 
     // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): REEMPLAZADA la isla de Liu Hui, que es un
@@ -731,7 +740,7 @@
       hecho: 'Dos miradas probaron que las estrellas fugaces arden muy alto',
       parrafos: [
         `En 1798, dos científicos alemanes, Johann Benzenberg y Heinrich Brandes, se pusieron a mirar el cielo de noche desde dos lugares separados unos ${BASE_M}\u00a0km. Cada uno anotaba hacia dónde y con qué ángulo de elevación veía cada estrella fugaz, y así juntaron 22 que los dos habían visto a la vez.`,
-        ['Nadie alcanza una estrella fugaz para medirla, pero las dos visuales llegan al mismo punto y comparten su altura ', hh, '. Si la estrella pasa sobre la línea que une a los observadores, el caso más simple, sus distancias al pie se suman:',
+        ['Nadie alcanza una estrella fugaz para medirla, pero las dos visuales llegan al mismo punto y comparten su altura ', hh, '. Si la estrella pasa sobre el tramo que une a los observadores, el caso más simple, sus distancias al pie se suman:',
           { linea: junto([`${BASE_M} km = `, hh, ' · (cot ', dH('α'), ' + cot ', dH('β'), ')']) },
           'Con los dos ángulos medidos sale la altura, sin saber dónde queda el pie.'],
         'Así hallaron alturas de varias decenas de kilómetros, y algunas pasaban de 100 km, muy por encima de las nubes que dan lluvia. Esas alturas mostraron que las estrellas fugaces no son un fenómeno del clima, sino algo que arde en lo alto de la atmósfera.',
@@ -770,34 +779,37 @@
         ${txt(x0 - 38, (y0 + ey) / 2 + 6, `${f(TORRE + OJO, 1)} m`, { c: 'o', fs: 15, a: 'end' })}
         ${lin(x0, ey, a, y0, { w: 2.5 })}${lin(x0, ey, b, y0, { w: 2.5 })}
         ${arco(x0, ey, 56, -atg((TORRE + OJO) / N0), -atg((TORRE + OJO) / N1))}
-        ${txt(x0 + 6, ey - 16, `φ ≈ ${f(fTorre, 1)}° desde la torre`, { c: 'h', fs: 15, a: 'start' })}
+        ${txt(x0 + 6, ey - 16, `φ ≈ ${f(fTorre, 1)}° desde el mirador`, { c: 'h', fs: 15, a: 'start' })}
         ${lin(x0 + 20, gy, a, y0, { m: true, d: '6 5', w: 2 })}${lin(x0 + 20, gy, b, y0, { m: true, d: '6 5', w: 2 })}
         ${txt((a + b) / 2, y0 + 24, `figura: de ${N0} m a ${N1} m`, { c: 'i', fs: 15 })}
         ${txt((a + b) / 2, y0 + 48, `desde el suelo (punteado): φ ≈ ${f(fSuelo, 1)}°`, { fs: 14 })}`);
     })();
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): la torre de 13 m es el
+    // mirador antiguo; en 2020 se inauguró frente a él otra de 20 m (Ministerio de Cultura; APJ). Su año (1976) y el
+    // colibrí de 95 m no tienen fuente primaria y salen; los 13 m quedan como dato aproximado del ejemplo.
     const mirador = {
-      hecho: 'Desde la torre de Nazca, las figuras se abren',
+      hecho: 'Desde el mirador de Nazca, las figuras se abren',
       parrafos: [
-        `Las figuras de Nazca están trazadas en el suelo de la pampa y miden decenas de metros, como el colibrí, de unos 95 m de largo. Para verlas sin pisarlas, en 1976 se levantó junto a la Panamericana una torre mirador de ${TORRE} m, desde la que se distinguen el árbol, las manos y el lagarto.`,
-        ['Desde tus ojos, cada borde de una figura se ve con un ángulo de depresión, y la figura ocupa el ángulo ', dH('φ'), ' entre las dos visuales. Para una figura que fuera de ', `${N0} m a ${N1} m`, ' del pie de la torre, con los ojos a ', lado(`${f(OJO, 1)} m`, 'o'), ' en el suelo o a ', lado(`${f(TORRE + OJO, 1)} m`, 'o'), ' en la torre:',
+        `Las figuras de Nazca están trazadas en el suelo de la pampa, y muchas miden decenas de metros. Para verlas sin pisarlas, junto a la Panamericana hay un mirador antiguo, una torre de unos ${TORRE} m, y en 2020 se inauguró frente a él otra de 20 m.`,
+        ['Desde tus ojos, cada borde de una figura se ve con un ángulo de depresión, y la figura ocupa el ángulo ', dH('φ'), ' entre las dos visuales. Para una figura que fuera de ', `${N0} m a ${N1} m`, ' del pie del mirador, con los ojos a ', lado(`${f(OJO, 1)} m`, 'o'), ' en el suelo o a ', lado(`${f(TORRE + OJO, 1)} m`, 'o'), ' en el mirador antiguo:',
           { linea: junto(['suelo: '].concat(fis(OJO))) },
-          { linea: junto(['torre: '].concat(fis(TORRE + OJO))) },
+          { linea: junto(['mirador: '].concat(fis(TORRE + OJO))) },
         ],
-        `Con la misma figura y la misma distancia por el suelo, subir a la torre abre el ángulo casi ${f(fTorre / fSuelo, 0)} veces, y lo que abajo parecía un sendero aplastado toma su forma.`,
+        `Con la misma figura y la misma distancia por el suelo, subir al mirador abre el ángulo casi ${f(fTorre / fSuelo, 0)} veces, y lo que abajo parecía un sendero aplastado toma su forma.`,
       ],
-      figura: { svg: nazca, alt: `Una torre de ${TORRE} m junto a una figura tendida en el suelo, de ${N0} m a ${N1} m de su pie. Desde los ojos, a ${f(TORRE + OJO, 1)} m, dos visuales llegan a los bordes de la figura y abren un ángulo φ de unos ${f(fTorre, 1)}°; desde el suelo, las visuales casi se juntan.` },
+      figura: { svg: nazca, alt: `Un mirador de ${TORRE} m junto a una figura tendida en el suelo, de ${N0} m a ${N1} m de su pie. Desde los ojos, a ${f(TORRE + OJO, 1)} m, dos visuales llegan a los bordes de la figura y abren un ángulo φ de unos ${f(fTorre, 1)}°; desde el suelo, las visuales casi se juntan.` },
       pregunta: {
-        texto: `Si la torre midiera ${BAJA} m, con los ojos a ${f(BAJA + OJO, 1)} m, ¿cómo se vería esa misma figura, que va de ${N0} m a ${N1} m de su pie?`,
+        texto: `Si el mirador midiera ${BAJA} m, con los ojos a ${f(BAJA + OJO, 1)} m, ¿cómo se vería esa misma figura, que va de ${N0} m a ${N1} m de su pie?`,
         opciones: [
-          { id: 'c', texto: `Más chica que desde la torre: φ ≈ ${f(fBaja, 1)}°`, correcta: true },
+          { id: 'c', texto: `Más chica que desde el mirador: φ ≈ ${f(fBaja, 1)}°`, correcta: true },
           { id: 'igual', texto: 'Igual, porque la figura mide lo mismo', error: 'OBS-TAMANO',
             siFuera: 'Es cierto que la figura no cambia. Pero lo que ves es el ángulo entre las dos visuales, y ese ángulo depende de desde qué altura miras.' },
           { id: 'cerca', texto: 'Más grande, porque tus ojos quedan más cerca de ella', error: 'OBS-CERCA',
             siFuera: 'Es cierto que bajando quedas un poco más cerca de la figura. Pero las dos visuales se acercan al suelo y se juntan: las dos depresiones bajan y su diferencia se achica.' },
         ],
-        porque: `Con los ojos a ${f(BAJA + OJO, 1)} m, las depresiones de los bordes son unos ${f(atg((BAJA + OJO) / N0), 1)}° y ${f(atg((BAJA + OJO) / N1), 1)}°: su diferencia, φ ≈ ${f(fBaja, 1)}°, es menor que la de la torre.`,
+        porque: `Con los ojos a ${f(BAJA + OJO, 1)} m, las depresiones de los bordes son unos ${f(atg((BAJA + OJO) / N0), 1)}° y ${f(atg((BAJA + OJO) / N1), 1)}°: su diferencia, φ ≈ ${f(fBaja, 1)}°, es menor que la del mirador.`,
       },
-      fuente: 'Mirador de 13 m, de 1976, junto a la Panamericana (Lonely Planet; Atlas Obscura); colibrí de unos 93 a 96 m.',
+      fuente: 'Mirador antiguo de unos 13 m (Lonely Planet); torre de 20 m de 2020, frente al antiguo (Ministerio de Cultura; APJ).',
     };
 
     return { pozos, faros, papi, fugaces, mirador };
