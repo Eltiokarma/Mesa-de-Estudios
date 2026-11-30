@@ -563,13 +563,15 @@
     // n − 1: con 2 niveles, base 2; con 16 (QLC), base 16. La consecuencia: más niveles guardan más, pero se gastan antes.
     // Fuente: Samsung, white paper del SSD 860 QVO (16 niveles, menor resistencia que TLC). No usa 44, 100 ni la base 5
     // de la Predice. Base en turquesa y cifras en naranja, como en la unidad.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado, pero la fuente
+    // es de un SSD y no prueba que todo celular lleve QLC; el párrafo 2 dice ahora «otras memorias flash, como las QLC».
     mundo: {
       hecho: 'La memoria del celular guarda cifras con niveles de carga',
       parrafos: [
         'Las fotos de tu celular se guardan en una memoria flash, hecha de miles de millones de celdas que retienen carga eléctrica. En las primeras memorias, cada celda distinguía solo dos niveles, vacía o cargada, así que guardaba una cifra de base 2: un 0 o un 1.',
         ['Con dos niveles, ninguna celda puede guardar un 2, porque dos de un orden ya forman 1 del siguiente:',
           { linea: [cif('1'), ' + ', cif('1'), ' = ', num('10', 2)] },
-          'Las memorias QLC de hoy distinguen 16 niveles en cada celda, así que cada una guarda una cifra de base 16, del 0 al 15, tanto como cuatro celdas de dos niveles.'],
+          'Otras memorias flash, como las QLC, distinguen 16 niveles en cada celda, así que cada una guarda una cifra de base 16, del 0 al 15, tanto como cuatro celdas de dos niveles.'],
         'El precio es que los 16 niveles quedan muy juntos, y Samsung explica que por eso esas celdas aguantan menos escrituras antes de gastarse que las de 8 niveles.',
       ],
       pregunta: {
@@ -983,13 +985,17 @@
     // de más; los peritos lo atribuyeron a una cifra binaria de la memoria que pasó sola de 0 a 1 (lo dicen como lo más
     // probable, no como hecho probado). El salto es lo que vale el lugar: 2¹² = 4096. Fuentes por búsqueda: Wikipedia
     // («Electronic voting in Belgium»), Dawn (2003); el informe de los expertos no se pudo abrir desde la sesión.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): se abrió el informe del
+    // Collège d'experts (Senado belga, 2003, §5.3.7: «très probablement»). Los peritos llegaron a esa causa revisando
+    // el programa, no solo porque el salto fuera 2¹². El cierre del párrafo 2 decía que la potencia de 2 «delata» la
+    // cifra; ahora dice que es compatible con ella. La fuente pasa al informe.
     mundo: {
       hecho: 'Una cifra cambiada sumó 4096 votos en Bélgica',
       parrafos: [
         'En las elecciones belgas del 18 de mayo de 2003, una máquina de voto de Schaerbeek, en Bruselas, le contó 4096 votos de más a un candidato. El error saltó a la vista porque ese candidato tenía más votos que toda su lista, algo imposible en ese sistema.',
         ['Los peritos concluyeron que lo más probable era que una cifra binaria de la memoria hubiera pasado sola de 0 a 1. El conteo de votos subió justo lo que vale el lugar de esa cifra:',
           { linea: [pot('2', '12'), ' = 4096'] },
-          'Un salto que es justo una potencia de 2 delata una cifra cambiada, no muchos votos mal contados.'],
+          'Esa diferencia era compatible con el cambio de una cifra binaria, aunque los peritos no se basaron solo en ella: revisaron el programa.'],
       ],
       pregunta: {
         texto: 'En un contador en base 2, la cuarta cifra desde la derecha pasa de 0 a 1, y las demás no cambian. ¿Cuánto sube el número?',
@@ -1004,7 +1010,7 @@
         ],
         porque: 'Desde la derecha, los lugares de base 2 valen 1, 2, 4 y 8. Una cifra que pasa de 0 a 1 en el cuarto lugar suma lo que vale ese lugar.',
       },
-      fuente: 'Elecciones belgas del 18 de mayo de 2003, Schaerbeek (Wikipedia, «Electronic voting in Belgium»; Dawn, 2003).',
+      fuente: 'Collège d’experts, informe al Parlamento belga sobre el voto automatizado del 18 de mayo de 2003 (Senado, 2003), §5.3.7.',
     },
     // Así se resuelve: la misma etiqueta en dos puestos (cuánto más tiene el de bolsitas grandes). «Ahora tú» pide otra
     // cosa: el valor de un pedido, el mayor de cuatro, la descomposición con letras, a̅b̅ + b̅a̅ y el mayor de k cifras.
@@ -1404,6 +1410,8 @@
     // es la respuesta de la Predice de la idea 4). Cantidad en violeta, base en turquesa y restos (cifras) en naranja.
     // Revisión del Escribidor Escribano (28 nov): el párrafo 3 abría con «Por eso», sin antecedente (lo anterior es la
     // conversión de 200, no la razón de las dos cifras). Ahora afirma de entrada y parte la oración en dos.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado; la fuente pasa
+    // de MDN a la norma del W3C (CSS Color 4, §5.2).
     mundo: {
       hecho: 'Los colores de una pantalla se escriben en base 16',
       parrafos: [
@@ -1427,7 +1435,7 @@
         ],
         porque: '90 entre 16 da cociente 5 y resto 10, que es la cifra A; 5 entre 16 da cociente 0 y resto 5. Leídos desde el último, los restos dan 5A.',
       },
-      fuente: 'MDN Web Docs, «<hex-color>»: cada par de cifras de base 16 da una luz de 0 (00) a 255 (FF), según CSS Color 4.',
+      fuente: 'W3C, CSS Color Module Level 4 (2026), §5.2, notación #RRGGBB: cada par de cifras de base 16 va de 00 a FF (0 a 255).',
     },
     // Así se resuelve: un cambio de base entre dos bases que no son 10, pasando por base 10 (la segunda base en verde).
     // «Ahora tú» pide otra cosa: de base 10 a otra, el reempaque de un pedido, la suma de cifras y los paquetes.
