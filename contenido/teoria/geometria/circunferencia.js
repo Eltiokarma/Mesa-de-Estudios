@@ -594,7 +594,8 @@
       ],
       porque: 'En cualquier dirección, cada radio es perpendicular a su brazo y los dos quedan en línea: los contactos son los extremos de un diámetro, y en un tronco redondo todos miden igual. Un tronco aplastado sí cambia de lectura.',
     },
-    fuente: 'Diámetro a 1,30 m con forcípula y dos diámetros cruzados: UNAM, «Medición del diámetro de un árbol»; URural, «Inventarios forestales».',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): fuente primaria, FAO.
+    fuente: 'Diámetro a 1,3 m, y dos diámetros cruzados si el tronco es irregular: FAO, National forest inventory field manual, §6.2.1.',
   };
 
   // Idea 2: la curva de una carretera. Las dos vías son tangentes al arco desde el PI: PI–PC = PI–PT.
@@ -633,7 +634,7 @@
   const MUNDO2 = {
     hecho: 'Una curva de carretera arranca y termina a igual distancia',
     parrafos: [
-      'Cuando se diseña una carretera, primero se trazan sus tramos rectos, y donde dos de ellos se cruzarían se marca un punto llamado PI, el punto de intersección. La curva no pasa por el PI: es un arco de circunferencia que toca cada uno de los dos tramos rectos en un solo punto.',
+      'Cuando se diseña una carretera, primero se trazan sus tramos rectos, y donde dos de ellos se cruzarían se marca un punto llamado PI, el punto de intersección. En una curva circular simple, el camino no pasa por el PI: sigue un arco de circunferencia que toca cada uno de los dos tramos rectos en un solo punto.',
       ['Los dos tramos rectos son tangentes al arco desde un mismo punto, el PI, así que miden lo mismo hasta sus puntos de contacto: el PC, donde empieza la curva, y el PT, donde termina:',
         { linea: [dO('PI a PC'), ' = ', dO('PI a PT')] },
         'Por eso el topógrafo marca el final de la curva midiendo desde el PI, sobre la otra vía, lo mismo que midió hacia el comienzo.'],
@@ -653,7 +654,9 @@
       ],
       porque: `El PC y el PT son los puntos de contacto de las dos tangentes que salen del PI, y dos tangentes trazadas desde un mismo punto miden igual: el PT también queda a ${CURVA2.pc} m del PI.`,
     },
-    fuente: 'Curva horizontal simple, con PC y PT a la misma distancia T del PI: LibreTexts, Fundamentals of Transportation, «Horizontal Curves».',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): se acota a la curva circular
+    // simple (las compuestas y las de transición no cumplen igual) y la fuente pasa al manual del MTC.
+    fuente: 'Curvas circulares simples, tangentes de igual longitud T desde el PI: MTC, Manual de Carreteras DG-2018, §302.04.',
   };
 
   // Idea 3: los aspersores «cabeza a cabeza». Con el mismo alcance r y los centros a d = r, los círculos de agua se cortan.
@@ -700,7 +703,8 @@
       ],
       porque: `Los alcances suman ${ASP2.r1} + ${ASP2.r2} = ${ASP2.suma} m y los aspersores están a ${ASP2.d} m: los círculos de agua quedan exteriores, y en la recta que los une quedan ${ASP2.d} − ${ASP2.suma} = ${ASP2.seca} m sin mojar.`,
     },
-    fuente: 'Espaciado «cabeza a cabeza», en que cada aspersor alcanza al vecino, para evitar zonas secas: Rain Bird, guías de diseño de riego.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): se nombra la guía de Rain Bird.
+    fuente: 'Espaciado «cabeza a cabeza», en que cada aspersor alcanza al vecino: Rain Bird, «Sprinkler Spacing and Design» (2001).',
   };
 
   // Idea 4: el centro de una tapa con la esquina de una escuadra (Tales: el inscrito de 90° abarca media vuelta).
@@ -755,7 +759,8 @@
       ],
       porque: `La esquina apoyada en el borde es un ángulo inscrito y mide la mitad del arco que abarca: con ${ESQ.g}°, el arco mide ${2 * ESQ.g}°, un cuarto de vuelta. Solo la esquina recta abarca media vuelta y marca un diámetro.`,
     },
-    fuente: 'Centro de un círculo con una escuadra, por el teorema de Tales: Wikipedia, «Thales\'s theorem»; Theorem of the Day, «Thales\' Theorem».',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): se quita Wikipedia.
+    fuente: 'Centro de un círculo con una escuadra, por el teorema de Tales: R. Whitty, Theorem of the Day, «Thales\' Theorem».',
   };
 
   // Idea 5: la faja de dos poleas. Desde P, el ángulo entre los tramos es exterior a la polea chica: la faja toca el arco
@@ -845,7 +850,7 @@
       'Un topógrafo puede saber dónde está parado sin usar GPS: desde su punto P mide los ángulos hacia tres hitos, A, B y C, cuya ubicación ya está en el plano. Con esos ángulos, un cálculo llamado resección le devuelve la posición de P, salvo en un caso que los manuales de topografía advierten.',
       ['Si P y los tres hitos están en una misma circunferencia, con B entre A y C del lado opuesto a P, ABCP es un cuadrilátero inscrito, y sus ángulos opuestos en B y en P se completan:',
         { linea: [dH('m∠ABC'), ' + ', dH('m∠APC'), ' = 180°'] }],
-      'Cualquier otro punto P′ de ese mismo arco ve los hitos con los mismos ángulos, así que el cálculo no puede elegir entre P y P′. Por eso, antes de calcular, se revisa esa suma, y si se cumple, el topógrafo mide hacia un cuarto hito.',
+      'Cualquier otro punto P′ de ese mismo arco ve los hitos con los mismos ángulos, así que el cálculo no puede elegir entre P y P′. Por eso, antes de calcular, se revisa esa suma: si se cumple o le falta poco, el topógrafo mide hacia un cuarto hito que quede lejos de esa circunferencia.',
     ],
     figura: { svg: svgReseccion,
       alt: 'Tres hitos A, B y C y el topógrafo P sobre una misma circunferencia punteada, formando el cuadrilátero ABCP. Otro punto P′ del mismo arco ve los hitos A y C con el mismo ángulo que P.' },
@@ -862,7 +867,9 @@
       ],
       porque: `Si P está en la circunferencia de A, B y C, ABCP es un cuadrilátero inscrito y sus ángulos opuestos suman 180°: el caso peligroso llega si el topógrafo mide 180° − ${HITO.b}° = ${HITO.p}°.`,
     },
-    fuente: 'Resección de Snellius y Pothenot, circunferencia peligrosa: Wikipedia, «Position resection and intersection»; FING (Udelar), topografía.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el cuarto hito debe quedar fuera
+    // de esa circunferencia (otro punto de ella no resuelve nada) y cerca de ella el cálculo ya es inestable.
+    fuente: 'Resección con ángulos y su circunferencia peligrosa: Leica Geosystems, TPS800 Resection Quick Guide.',
   };
 
   const tangentes = {
