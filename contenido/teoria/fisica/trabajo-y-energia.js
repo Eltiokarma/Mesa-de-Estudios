@@ -698,7 +698,8 @@
     regla: {
       texto: 'El trabajo de una fuerza es su parte a lo largo del camino por la distancia d que avanza; esa parte la da el coseno del ángulo. Si la fuerza ayuda al avance, el trabajo es positivo; si lo frena, como el rozamiento, es negativo, y si va de lado, como la normal en un piso plano, es cero.',
       ecuacion: [W, ' = ', F, ' · d · cos θ'],
-      condicion: 'la fuerza no cambia de tamaño ni de dirección en el camino y θ se mide entre la fuerza y el avance. Si la fuerza cambia, el trabajo sale del área bajo la gráfica F–x.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F33): F · d · cos θ pide camino recto; la gráfica es de la parte de la fuerza a lo largo del camino, con signo.
+      condicion: 'la fuerza y su ángulo no cambian, el camino es recto y θ va entre la fuerza y el avance. Si la fuerza cambia, el trabajo es el área bajo la gráfica de su parte a lo largo del camino; bajo el eje, resta.',
       voz: 'Una fuerza de lado al camino no trabaja, por grande que sea. Mira primero el ángulo.',
       dibujo: est(figJalon({ ang: 37, tF: 'F = 40 N', tC: '32 N', d: 'd = 5 m', alt: 'La maleta jalada con 40 N a 37°: 32 N van a lo largo del piso, durante 5 m.' })),
     },
@@ -1541,7 +1542,8 @@
     regla: {
       texto: 'La energía potencial gravitatoria es la que guarda un cuerpo por su altura sobre una referencia que tú eliges; debajo de ella es negativa. Cuánto cambia no depende de la referencia: solo de cuánto sube o baja, y el peso trabaja lo que esa energía baja. Un resorte deformado guarda el área del triángulo bajo su F–x.',
       ecuacion: [EPG, ' = ', ...MG, ' · h', '   ;   ', EPE, ' = ½ · k · x²', '   ;   ', Wpeso, ' = −Δ', EPG],
-      condicion: 'h se mide desde la referencia y x desde el largo natural del resorte, en metros; Δ es el final menos el comienzo. Si se usa el largo del resorte como x, la energía sale mal.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F43): m · g · h pide g casi uniforme (cerca del suelo) y ½ · k · x², un resorte que cumple F = k · x.
+      condicion: 'h se mide desde la referencia y x desde el largo natural del resorte, en metros, no su largo total; Δ es el final menos el comienzo. Vale cerca del suelo, donde g casi no cambia, y con un resorte que cumple F = k · x.',
       voz: 'La energía del resorte es el área bajo su F–x: un triángulo, por eso el ½.',
       dibujo: plano(REGLA3),
     },
@@ -2293,7 +2295,10 @@
     pregunta: '¿Adónde va la energía que se lleva el rozamiento?',
     temas: ['Conservación de la energía mecánica'],
     pieza: 'fis-estatica',
-    aprendizaje: 'Con rozamiento, la energía mecánica baja lo que vale el trabajo del rozamiento, que se vuelve calor y sí depende del camino recorrido.',
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F32): la energía mecánica baja para un cuerpo que desliza sobre una superficie quieta; sobre una faja que
+    // avanza, el rozamiento puede hacer trabajo positivo. Lo que se pierde calienta las superficies (energía interna); el
+    // resto de la unidad lo sigue llamando «calor», como los problemas de admisión.
+    aprendizaje: 'Al deslizar sobre un piso quieto, la energía mecánica baja lo que vale el trabajo del rozamiento, que calienta y depende del camino.',
     actividad: 'Soltar una caja por una rampa de tablones, más o menos alta y áspera.',
     lee: {
       tarjetas: [
@@ -2357,9 +2362,9 @@
       ],
     },
     regla: {
-      texto: 'Con rozamiento, la energía mecánica baja: al final queda la del comienzo más el trabajo del rozamiento, que es negativo porque frena. Lo que falta no desaparece: se vuelve calor. Como el rozamiento frena en cada metro, su trabajo depende de cuánto camino desliza el cuerpo, y no solo de la altura.',
+      texto: 'Cuando un cuerpo desliza sobre un piso quieto, su energía mecánica baja: al final queda la del comienzo más el trabajo del rozamiento, que es negativo. Lo que falta no desaparece: calienta las superficies, y los problemas lo llaman calor. Como el rozamiento frena en cada metro, su trabajo depende de cuánto camino desliza, y no solo de la altura.',
       ecuacion: [EM, ' al final = ', EM, ' al inicio + ', Wf, '   ;   ', Wf, ' = −', fk, ' · d'],
-      condicion: 'el rozamiento vale el coeficiente por la normal y d es lo que desliza. Si además empuja una mano o un motor, su trabajo también se suma.',
+      condicion: 'el piso no se mueve, el rozamiento vale el coeficiente por la normal y d es lo que desliza. Sobre una faja que avanza, el rozamiento puede darle energía al cuerpo. Si además empuja una mano o un motor, su trabajo también se suma.',
       voz: 'La energía no desaparece: lo que falta abajo está en el calor.',
       dibujo: est(REVELA5),
     },
