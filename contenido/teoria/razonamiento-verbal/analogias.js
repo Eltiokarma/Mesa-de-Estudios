@@ -325,26 +325,29 @@
   const APUNTE_TREN = papel('cuaderno', 'Apunte de ejemplo', 'El tren y el ave', 'un ingeniero', 'su equipo', [
     'El tren entra muy rápido al túnel y empuja el aire que tiene delante.',
     'El martín pescador entra muy rápido al agua y casi no salpica.']);
-  APUNTE_TREN.frase = { etiqueta: 'Oración puente', t: 'Entra muy rápido a un lugar más apretado sin dar un golpe.' };
+  APUNTE_TREN.frase = { etiqueta: 'Oración puente', t: 'Entra muy rápido a un medio que no se aparta fácil, sin dar un golpe.' };
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el estruendo lo hace
+  // la onda de presión que llega a la otra boca del túnel, no el tren al salir; el ave pasa del aire al agua, un medio
+  // que se aparta peor, no a «un lugar más apretado». Fuente: la entrevista de Nakatsu (Japan for Sustainability, 2005).
   const MUNDO_1 = {
     hecho: 'Un ave le bajó el estruendo al tren bala',
     parrafos: [
-      'En Japón, el tren bala hacía un estruendo cada vez que salía de un túnel, porque al entrar empujaba el aire como un pistón. Eiji Nakatsu, ingeniero de la empresa JR West y observador de aves, no buscó la solución en otros trenes: la buscó en el martín pescador, un ave que se zambulle en el río casi sin salpicar.',
+      'En Japón, el tren bala entraba tan rápido a los túneles que empujaba el aire como un pistón, y esa onda salía por la otra boca con un estruendo. Eiji Nakatsu, ingeniero de JR West y observador de aves, buscó la solución en el martín pescador, un ave que se zambulle en el río casi sin salpicar.',
       ['Nakatsu no copió un tema sino una relación, la que une a cada uno con su lugar:',
         { linea: [cubre('martín pescador : agua'), '  ::  ', cubre('tren : túnel')] },
-        'Los dos pasan muy rápido a un lugar más apretado y empujan de golpe lo que tienen delante. Con una nariz larga y afilada como ese pico, desde 1997 el tren de la serie 500 sale de los túneles con mucho menos estruendo.'],
+        'Los dos entran muy rápido a un medio que no se aparta fácil: el agua o el aire dentro del túnel. Desde 1997, el tren de la serie 500 lleva una nariz larga y afilada como ese pico, y su estruendo bajó mucho.'],
     ],
     figura: { pieza: 'rv-soporte', datos: APUNTE_TREN, estado: { marcas: { frase: 'i' } } },
     pregunta: {
       texto: 'El mismo tren hacía ruido en el pantógrafo, el brazo que toca el cable de arriba, porque cortaba el aire con fuerza. ¿En qué ave convenía buscar la solución?',
       opciones: opciones('la lechuza, que vuela casi sin hacer ruido', [
         ['el halcón peregrino, el ave más rápida, como el tren', 'RV15', 'Es cierto que el halcón y el tren comparten la rapidez. Pero ese es el tema, no el problema: hace falta un ave que corte el aire sin hacer ruido.'],
-        ['el martín pescador otra vez, porque ya le sirvió al tren', 'RV17', 'Bien visto que el martín pescador ya ayudó a ese tren. Pero su pico resolvía otra relación, la de entrar sin golpe a un lugar apretado, y no la del ruido.'],
+        ['el martín pescador otra vez, porque ya le sirvió al tren', 'RV17', 'Bien visto que el martín pescador ya ayudó a ese tren. Pero su pico resolvía otra relación, la de entrar sin golpe a un medio que no se aparta, y no la del ruido.'],
         ['la paloma, que vive cerca de las vías del tren', 'RV15', 'Notaste que la paloma está cerca del tren, en el mismo lugar. Pero estar cerca no es unirse igual: la paloma no corta el aire en silencio.'],
       ]),
       porque: 'El problema nuevo pide otra oración puente: «corta el aire sin hacer ruido». La cumple la lechuza, y Nakatsu copió los bordes dentados de sus plumas en el brazo del pantógrafo.',
     },
-    fuente: 'JR West y Eiji Nakatsu, recogido por Trellis (GreenBiz) y Wikipedia, «500 Series Shinkansen». El apunte es un ejemplo propio.',
+    fuente: 'Eiji Nakatsu, entrevista de Japan for Sustainability, «Shinkansen Technology Learned from an Owl?» (2005). El apunte es un ejemplo propio.',
   };
   const relacionNoTema = {
     id: 'relacion-no-tema',
@@ -736,19 +739,21 @@
       respuesta: [buena('E'), ': olluco : tubérculo'] },
   ];
 
-  // «En el mundo» de la idea 2 (29 nov): la leche sin lactosa no sirve para la alergia a la leche (Clínica Mayo y Mass
-  // General). La lactosa es una pieza de la leche, que también tiene proteínas, grasa y agua; quitarla deja las proteínas
+  // «En el mundo» de la idea 2 (29 nov): la leche sin lactosa no sirve para la alergia a la leche (Clínica Mayo y Johns
+  // Hopkins). La lactosa es una pieza de la leche, que también tiene proteínas, grasa y agua; quitarla deja las proteínas
   // que causan la alergia. La pregunta pide el par de la misma relación con otro todo (el huevo). La etiqueta es propia.
   const ETIQUETA_LECHE = papel('cartel', 'Etiqueta de ejemplo', 'Leche sin lactosa', 'la planta lechera', 'quienes la compran', [
     'Sin lactosa: para quienes no digieren bien el azúcar de la leche.',
     'Contiene proteínas de leche: no es apta para personas alérgicas a la leche.']);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): confirmado; la cita de
+  // Mass General no se pudo comprobar y se cambia por Johns Hopkins Medicine, «Milk Allergy Diet», que dice lo mismo.
   const MUNDO_2 = {
     hecho: 'Sin lactosa no quiere decir sin leche',
     parrafos: [
-      'La leche sin lactosa ayuda a quien no digiere bien la lactosa, el azúcar de la leche. Según la Clínica Mayo, la alergia a la leche la causan sus proteínas, la caseína y el suero, y el Hospital General de Massachusetts advierte que la leche sin lactosa las conserva, así que no sirve para un niño alérgico.',
+      'La leche sin lactosa ayuda a quien no digiere bien la lactosa, el azúcar de la leche. Según la Clínica Mayo, la alergia a la leche la causan sus proteínas, como las caseínas y las del suero, y Johns Hopkins Medicine advierte que la leche sin lactosa las conserva, así que no sirve para un niño alérgico.',
       ['La etiqueta se entiende cuando le pones su oración puente al par lactosa y leche, porque la lactosa no es un tipo de leche sino una de sus piezas:',
         { linea: [cubre('lactosa'), ' es una pieza de la leche   ·   las otras: ', cubre('proteínas, grasa, agua')] },
-        'Quitar una pieza deja todas las demás, así que la leche sin lactosa sigue teniendo la caseína que le hace daño al niño alérgico.'],
+        'Quitar una pieza deja todas las demás, así que la leche sin lactosa sigue teniendo las proteínas que le hacen daño al niño alérgico.'],
     ],
     figura: { pieza: 'rv-soporte', datos: ETIQUETA_LECHE, estado: { marcas: { k2: 'i' } } },
     pregunta: {
@@ -760,7 +765,7 @@
       ]),
       porque: 'La lactosa es una pieza de la leche, que también tiene proteínas, grasa y agua. La clara es una pieza del huevo, que también tiene yema y cáscara: la misma oración puente.',
     },
-    fuente: 'Clínica Mayo, «Milk allergy»; Mass General for Children, «Lactose-free vs. dairy-free». La etiqueta es un ejemplo propio.',
+    fuente: 'Clínica Mayo, «Milk allergy»; Johns Hopkins Medicine, «Milk Allergy Diet». La etiqueta es un ejemplo propio.',
   };
   const parteClase = {
     id: 'parte-o-clase',
@@ -1093,23 +1098,26 @@
   // 2000). Las Pléyades opacas vienen antes que la sequía y la anuncian, pero no la producen: las dos son efectos de El
   // Niño (nubes altas y finas en junio, menos lluvia meses después). La pregunta corrige la frase de un vecino que toma
   // lo que viene antes por la causa. Sin figura: la línea del párrafo 2 ya dice qué produce a qué.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el estudio da una
+  // asociación probable, no una regla fija; las Pléyades opacas y la sequía van ligadas a El Niño, y las nubes finas
+  // no «quitan la lluvia».
   const MUNDO_3 = {
     hecho: 'Las Pléyades opacas avisan la sequía, pero no la causan',
     parrafos: [
       'En los Andes del Perú y de Bolivia, muchos campesinos miran las Pléyades, un grupo de estrellas, en las madrugadas de fines de junio. Si se ven brillantes, esperan buenas lluvias; si se ven opacas, retrasan la siembra de la papa. En el año 2000, un estudio publicado en la revista Nature encontró que ese aviso tiene base.',
-      ['El estudio también mostró que las estrellas no producen la falta de lluvia. En los años de El Niño hay más nubes altas y muy finas, que apagan las Pléyades en junio, y meses después llueve menos:',
+      ['El estudio también mostró que las estrellas no producen la falta de lluvia. En los años de El Niño suele haber más nubes altas y muy finas, que apagan las Pléyades en junio, y meses después suele llover menos:',
         { linea: [cubre('El Niño'), ' → nubes finas → Pléyades opacas'] },
         { linea: [cubre('El Niño'), ' → menos lluvia en la siembra'] },
-        'Las Pléyades opacas vienen antes que la sequía sin ser su causa, porque las dos son efectos de El Niño.'],
+        'Las Pléyades opacas vienen antes que la sequía sin ser su causa: las dos van ligadas a El Niño.'],
     ],
     pregunta: {
       texto: 'En la feria, un vecino dice: «Este año las Pléyades salieron opacas, y ellas son las que traen la sequía». ¿Qué le corriges con la regla?',
       opciones: opciones('Que vengan antes no las vuelve causa de la sequía', [
-        ['Nada: lo que viene antes siempre es la causa', 'RVA1', 'Es cierto que las Pléyades se ven meses antes de la sequía. Pero venir antes no es producir: las nubes de El Niño apagan las estrellas y, por otro lado, quitan la lluvia.'],
+        ['Nada: lo que viene antes siempre es la causa', 'RVA1', 'Es cierto que las Pléyades se ven meses antes de la sequía. Pero venir antes no es producir: El Niño suele traer las nubes que apagan las estrellas y, por otro lado, menos lluvia.'],
         ['Que está al revés: la sequía apaga las Pléyades', 'RV16', 'Bien que buscas quién produce a quién. Pero la sequía llega meses después de junio, así que no puede apagar unas estrellas que ya se vieron opacas.'],
         ['Nada: estrellas y lluvia son del mismo tema, el clima', 'RV15', 'Las dos sirven para decidir la siembra, bien. Pero que dos cosas hablen del mismo tema no dice que una produzca a la otra.'],
       ]),
-      porque: 'Las Pléyades opacas y la sequía son dos efectos de una misma causa, El Niño. Que las estrellas se apaguen antes sirve de aviso, pero venir antes no es ser la causa.',
+      porque: 'Las Pléyades opacas y la sequía van ligadas a una misma causa, El Niño. Que las estrellas se apaguen antes sirve de aviso, pero venir antes no es ser la causa.',
     },
     fuente: 'Orlove, Chiang y Cane, «Forecasting Andean rainfall and crop yield from the influence of El Niño on Pleiades visibility», Nature 403 (2000).',
   };
@@ -1443,10 +1451,12 @@
   const ETIQUETA_BIDON = papel('cartel', 'Etiqueta de ejemplo', 'Alcohol para limpieza', 'el fabricante', 'quienes lo usan', [
     'Peligro: líquido y vapores muy inflamables.',
     'Mantener lejos del calor, de las chispas y de las llamas.']);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): no se encontró el
+  // documento original de la NFPA de los años veinte; se quita esa fecha y esa atribución, y queda el hecho de lengua.
   const MUNDO_4 = {
     hecho: 'El «in-» de «inflamable» no quiere decir «no»',
     parrafos: [
-      'En inglés, «inflammable» y «flammable» son sinónimos, porque las dos dicen que algo arde con facilidad. En los años veinte, la Asociación Nacional de Protección contra el Fuego de Estados Unidos pidió usar «flammable» en lugar de «inflammable», porque mucha gente leía el «in-» como un «no» y creía que «inflammable» decía lo contrario.',
+      'En inglés, «inflammable» y «flammable» son sinónimos, porque las dos dicen que algo arde con facilidad. Las etiquetas de seguridad en inglés prefieren «flammable», porque quien lee el «in-» como un «no» puede creer que «inflammable» dice lo contrario y acercar el producto al fuego.',
       ['El castellano tiene la misma trampa, y el Diccionario panhispánico de dudas la aclara: el «in-» de «inflamable» viene del latín y refuerza, no niega. Sobre el rasgo de arder, las dos palabras dicen lo opuesto:',
         { linea: [cubre('inflamable'), ': arde con facilidad   ·   ', cubre('ininflamable'), ': no arde'] },
         'Por eso el antónimo de «inflamable» es «ininflamable», y la forma «flamable», tomada del inglés, no es adecuada en español.'],
@@ -1460,7 +1470,7 @@
       ]),
       porque: 'Las dos palabras hablan del mismo rasgo, arder, y están del mismo lado. «Extremadamente inflamable» lo dice en mayor grado, así que la relación es de intensidad.',
     },
-    fuente: 'DPD, «inflamable» (rae.es); Merriam-Webster sobre la NFPA en los años veinte; avisos H224 a H226 del SGA (INSST, NTP 880).',
+    fuente: 'RAE y ASALE, Diccionario panhispánico de dudas, «inflamable» (rae.es); avisos H224 a H226 del SGA (INSST, NTP 880, 2010).',
   };
   const sinAnt = {
     id: 'sinonimo-antonimo',
@@ -1813,13 +1823,16 @@
     'Gira alrededor del Sol.',
     'Es casi redondo por su propia gravedad.',
     'Despejó la vecindad de su órbita.']);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): «despejar la órbita»
+  // es dominar su zona, no tener el camino vacío; y la masa de Eris, mayor que la de Plutón, se midió en 2007 (NASA,
+  // ESA y M. Brown), no en el anuncio de 2005.
   const MUNDO_5 = {
     hecho: 'En 2006, Plutón dejó de contar como planeta',
     parrafos: [
-      'En 2005, un equipo de astrónomos de Estados Unidos anunció Eris, un cuerpo helado más allá de Neptuno con más masa que Plutón. Si Plutón era un planeta, Eris también tenía que serlo, y detrás podían venir decenas más, así que la Unión Astronómica Internacional tuvo que decir con exactitud qué es un planeta.',
-      ['La oración «gira alrededor del Sol y es redondo» era muy amplia, porque dejaba pasar a «Tierra : Sol» y a «Plutón : Sol». En 2006, la Unión le agregó a esa oración un tercer rasgo:',
+      'En 2005, un equipo de astrónomos de Estados Unidos anunció Eris, un cuerpo helado más allá de Neptuno que parecía tan grande como Plutón o más. Si Plutón era un planeta, Eris también tenía que serlo, y detrás podían venir decenas más, así que la Unión Astronómica Internacional tuvo que decir con exactitud qué es un planeta.',
+      ['La oración «gira alrededor del Sol y es redondo» era muy amplia, porque dejaba pasar a «Tierra : Sol» y a «Plutón : Sol». En 2006, la Unión le agregó un tercer rasgo:',
         { linea: ['planeta = ', cubre('gira alrededor del Sol'), ' + ', cubre('es redondo'), ' + ', justo('despejó su órbita')] },
-        'Plutón comparte su camino con miles de cuerpos helados y no lo cumple, así que ahora es un planeta enano y los libros cuentan ocho planetas.'],
+        'Despejar la órbita es dominar su zona, y Plutón no la domina: es uno más entre miles de cuerpos helados, así que es un planeta enano.'],
     ],
     figura: { pieza: 'rv-soporte', datos: APUNTE_PLANETA, estado: { marcas: { k3: 'f' } } },
     pregunta: {
@@ -1829,9 +1842,9 @@
         ['Sí, porque tiene más masa que Plutón', 'RV21', 'Bien que la comparas con Plutón. Pero la definición no pide más masa que otro cuerpo: pide un rasgo distinto, haber despejado su órbita.'],
         ['No, porque está más lejos del Sol que Plutón', 'RV21', 'Es verdad que Eris está más lejos. Pero la distancia no es un rasgo de la definición: un cuerpo lejano podría cumplir los tres.'],
       ]),
-      porque: 'Con el rasgo de 2006, la oración deja pasar solo a los cuerpos que despejaron su órbita. Eris comparte su zona con otros cuerpos helados, como Plutón, así que también es un planeta enano.',
+      porque: 'Con el rasgo de 2006, la oración deja pasar solo a los cuerpos que despejaron su órbita. Eris tampoco domina su zona, porque es una más entre muchos cuerpos helados, así que también es un planeta enano.',
     },
-    fuente: 'Unión Astronómica Internacional, resoluciones 5A y 6A del 24 de agosto de 2006 (iau.org); NASA, «Eris».',
+    fuente: 'Unión Astronómica Internacional, resoluciones 5A y 6A (24 de agosto de 2006); NASA, ESA y M. Brown, masa de Eris (2007).',
   };
   const puenteJusta = {
     id: 'puente-justa',
