@@ -309,13 +309,15 @@
   const MUNDO_A1 = {
     hecho: 'Las dunas de La Joya caminan hacia la carretera',
     parrafos: [
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): las fotos dan velocidades medias, no
+      // un avance igual cada año; lo de las construcciones y la carretera lo cita el artículo de 2013, no es de 2026.
       'En la pampa de La Joya, en Arequipa, hay dunas de arena con forma de media luna que el viento empuja siempre hacia el mismo lado. ' +
-        'Algunas ya pasaron por encima de construcciones de bloques de cemento, y otras se acercan a la carretera Interoceánica, al norte del pueblo.',
+        'Según un estudio de 2013, algunas ya habían pasado por encima de construcciones de bloques de cemento, y otras se acercaban a la carretera Interoceánica.',
       [`Al comparar fotos de satélite tomadas con ${f(DUNA.anios, 1)} años de diferencia, las dunas chicas habían avanzado unos ${DUNA.chica} m. ` +
-        'Si una duna avanza casi lo mismo cada año, su velocidad sale de dividir lo que se movió entre los años que tardó:',
+        'Si una duna avanzara lo mismo cada año, su velocidad saldría de dividir lo que se movió entre los años que tardó:',
         { linea: [Mv, ' = ', pdx(`${DUNA.chica} m`), ' ÷ ', pt(`${f(DUNA.anios, 1)} años`), ' ≈ ', pv(`${f(vChica, 0)} m por año`)] },
       ],
-      `La duna más grande avanzó unos ${DUNA.grande} m en esos mismos años, unos ${f(vGrande, 0)} m por año, y con la regla del MRU se puede calcular dónde estará cada duna dentro de unos años y cuándo llegará a una pared o a la carretera.`,
+      `La duna más grande avanzó unos ${DUNA.grande} m en esos mismos años, unos ${f(vGrande, 0)} m por año. Si cada duna mantuviera su ritmo, la regla del MRU permitiría estimar dónde estaría dentro de unos años, aunque el viento no sopla igual todos los años.`,
     ],
     pregunta: {
       texto: ['Una duna chica está a ', px(`${MD1.x0} m`), ' de la carretera y avanza hacia ella unos ', pv(`${-MD1.v} m por año`), '. Con la carretera en ', px('x = 0'), ', ¿dónde estará dentro de ', pt(`${MD1.t} años`), '?'],
@@ -739,12 +741,14 @@
   const QK = { v1: 6, v2: 60, a1: 1963, b1: 1978, a2: 1991, b2: 2005 };
   const QKveces = QK.v2 / QK.v1, QKtramo = QK.v2 * (QK.b2 - QK.a2);
   const MUNDO_A2 = {
-    hecho: 'El glaciar Qori Kalis retrocede cada vez más rápido',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el título se pone en pasado (los
+    // datos llegan a 2005), los tramos son aproximaciones entre extremos y la posición del frente no es la masa de hielo.
+    hecho: 'El glaciar Qori Kalis empezó a retroceder mucho más rápido',
     parrafos: [
       'Qori Kalis es la lengua de hielo más grande que baja del nevado Quelccaya, en Cusco, una de las mayores masas de hielo de los trópicos. ' +
         `Desde ${QK.a1}, equipos de glaciólogos fotografían cada pocos años el lugar donde termina su frente, y con esas fotos se arma la gráfica de su posición contra el año.`,
       [`Entre ${QK.a1} y ${QK.b1}, el frente retrocedió unos ${QK.v1} m por año, y entre ${QK.a2} y ${QK.b2}, unos ${QK.v2} m por año. ` +
-        'En la gráfica, cada periodo es un tramo casi recto cuya pendiente es la velocidad del frente, así que el segundo tramo está más inclinado:',
+        'Si se dibuja cada periodo como un tramo recto entre sus extremos, su pendiente resume la velocidad del frente en ese periodo, así que el segundo tramo está más inclinado:',
         { linea: [pv(`${QK.v2} m por año`), ' ÷ ', pv(`${QK.v1} m por año`), ' = ', String(QKveces)] },
       ],
       'Donde antes había hielo creció un lago, que en 2004 ya tenía unos 60 m de profundidad en su parte más honda y siguió creciendo mientras el frente se retiraba.',
@@ -754,7 +758,7 @@
       opciones: [
         { id: 'c', texto: `−${QK.v2} m por año`, correcta: true },
         { id: 'signo', texto: `+${QK.v2} m por año`, error: 'XT-SIGNO',
-          siFuera: 'Es cierto que el glaciar pierde cada año más hielo, pero la gráfica no muestra el hielo perdido: muestra la posición del frente, que va valle arriba, hacia el lado −, así que la recta baja.' },
+          siFuera: 'Es cierto que el glaciar se achica. Pero la gráfica no muestra cuánto hielo pierde: muestra la posición del frente, que va valle arriba, hacia el lado −, así que la recta baja.' },
         { id: 'sin-dividir', texto: `−${QKtramo} m por año`, error: 'XT-SIN-DIVIDIR',
           siFuera: `Los ${QKtramo} m son lo que baja la recta en los ${QK.b2 - QK.a2} años del tramo; la pendiente es lo que baja en cada año, y para eso se divide entre los años.` },
         { id: 'primero', texto: `−${QK.v1} m por año`, error: 'XT-LEIDO',
@@ -1527,8 +1531,8 @@
   const MUNDO_A4 = {
     hecho: 'El avión avisa por segundos, no por kilómetros',
     parrafos: [
-      'Los aviones de pasajeros llevan un sistema anticolisión que mide a qué distancia está otro avión y qué tan rápido se acercan. ' +
-        `No avisa a cierta distancia, sino cuando faltan pocos segundos para el encuentro: a gran altura, da un aviso unos ${TC.aviso} s antes y, si el peligro sigue, ordena subir o bajar unos ${TC.orden} s antes.`,
+      'Los aviones llevan un sistema anticolisión que mide a qué distancia está otro avión y qué tan rápido se acercan. ' +
+        `No usa una única distancia fija: sobre todo cuenta los segundos que faltan para el máximo acercamiento. A gran altura, da un aviso unos ${TC.aviso} s antes y, si el peligro sigue, ordena subir o bajar unos ${TC.orden} s antes.`,
       [`Si dos aviones volaran de frente a la misma altura, a unos ${TC.v} m/s cada uno, la separación se cerraría con la suma de sus rapideces:`,
         { linea: [pv(`${TC.v} m/s`), ' + ', pv(`${TC.v} m/s`), ' = ', pv(`${tcCierre} m/s`)] },
         { linea: [pv(`${tcCierre} m/s`), ' × ', pt(`${TC.aviso} s`), ' = ', pD(`${f(tcD, 0)} m`)] },
@@ -1544,7 +1548,9 @@
     pregunta: {
       texto: [`Un avión vuela ${TC.dRuta / 1000} km detrás de otro, por la misma ruta y a la misma altura, los dos a `, pv(`${TC.v} m/s`), '. ¿Cuándo le avisa el sistema?'],
       opciones: [
-        { id: 'c', texto: 'Nunca: la separación no se cierra y no hay encuentro', correcta: true },
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): TCAS también usa umbrales de distancia;
+        // el «nunca» se limita a este caso de velocidades iguales y constantes.
+        { id: 'c', texto: 'No avisa: la separación no se cierra y no hay encuentro', correcta: true },
         { id: 'fijo', texto: `A los ${TC.aviso} s, como avisa siempre`, error: 'TCAS-TIEMPO-FIJO',
           siFuera: `Es cierto que a gran altura avisa unos ${TC.aviso} s antes, pero antes del encuentro. Esos segundos son la separación entre la rapidez con que se cierra, y aquí no se cierra: nunca llegan a faltar ${TC.aviso} s.` },
         { id: 'cerca', texto: 'Ya, porque van por la misma ruta y a la misma altura', error: 'TCAS-CERCA',
@@ -1554,7 +1560,7 @@
       ],
       porque: `El sistema cuenta los segundos que faltan para el encuentro. Con ${TC.v} − ${TC.v} = 0 m/s, la separación no se cierra y no hay encuentro. Avisaría igual a menos de unos 2 km, su mínimo de distancia.`,
     },
-    fuente: 'Tiempos y distancias de aviso del TCAS II a gran altura: FAA, «Introduction to TCAS II Version 7.1» (2011) y «TCAS awareness» (2012).',
+    fuente: 'Tiempos y distancias de aviso del TCAS II a gran altura: FAA, AC 90-120 (20 nov 2024), tabla 2-3.',
   };
 
   const encuentro = {
@@ -1935,12 +1941,14 @@
   const MUNDO_A5 = {
     hecho: 'Los cohetes despegan hacia el este para ganar velocidad',
     parrafos: [
-      `La Tierra gira hacia el este, y el suelo cerca del ecuador va con ella a unos ${f(CO.suelo * 1000, 0)} m/s, aunque tú no lo sientas porque todo a tu alrededor va igual. ` +
-        'Por eso el puerto espacial de Kourou, en la Guayana Francesa, está cerca del ecuador, y sus cohetes despegan hacia el este, sobre el mar abierto.',
+      `La Tierra gira hacia el este, y el suelo cerca del ecuador va con ella a unos ${f(CO.suelo * 1000, 0)} m/s, aunque tú no lo sientas. ` +
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): no todos los lanzamientos de Kourou van
+        // al este (hay misiones polares); el ahorro de unos 460 m/s es para órbitas que van con el giro.
+        'El puerto espacial de Kourou, en la Guayana Francesa, está cerca del ecuador, y los cohetes que van a órbitas que siguen ese giro despegan desde allí hacia el este, sobre el mar.',
       [`Para quedarse en una órbita baja, un satélite necesita unos ${f(CO.orbita, 1)} km/s vistos desde fuera de la Tierra. ` +
         'Desde el suelo, con + hacia el este, el cohete se ve con su velocidad menos la del suelo:',
         { linea: [MvCS, ' = ', MvCo, ' − ', MvS, ' = ', pv(f(CO.orbita, 1)), ' − ', pv(f(CO.suelo, 2)), ' = ', pv(`${f(coEste, 2)} km/s`)] },
-        'El giro le regala casi medio kilómetro por segundo, que el cohete ya no tiene que ganar quemando combustible.'],
+        'Hacia el este, el giro le regala casi medio kilómetro por segundo de los que necesita.'],
     ],
     pregunta: {
       texto: ['Si un cohete despegara de Kourou hacia el oeste, contra el giro de la Tierra, ¿cuánta rapidez tendría que ganar respecto al suelo para llegar a los mismos ', pv(`${f(CO.orbita, 1)} km/s`), ' vistos desde fuera?'],
@@ -1955,7 +1963,7 @@
       ],
       porque: `Con + hacia el este, el cohete debe ir a −${f(CO.orbita, 1)} km/s y el suelo va a +${f(CO.suelo, 2)} km/s. Desde el suelo se ve −${f(CO.orbita, 1)} − ${f(CO.suelo, 2)} = ${f(coOeste, 2)} km/s: el giro ahora le juega en contra.`,
     },
-    fuente: 'Impulso de unos 460 m/s del giro de la Tierra en Kourou: ESA, «Europe\'s Spaceport»; órbita baja a unos 7,8 km/s: NASA.',
+    fuente: 'ESA, «About the launch – Sentinel-2»: el giro en Kourou suma 460 m/s hacia el este; órbita baja a unos 7,8 km/s: NASA.',
   };
 
   const relativa = {
