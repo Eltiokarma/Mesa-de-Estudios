@@ -1047,7 +1047,7 @@
       tarjetas: [
         { titulo: 'Cables que cuelgan', texto: 'El letrero de una bodega suele colgar de dos cables que se juntan en un nudo. El nudo no se mueve, así que está en equilibrio: sus fuerzas suman cero. Como es muy pequeño y todas las fuerzas actúan en él, se lo trata como un punto, al que en física se llama partícula.',
           dibujo: est(colgadoIgual(45, 100, { tT: '', tT2: '', tP: '', izq: { ang: 45, sinAngulo: true }, der: { ang: 45, sinAngulo: true }, P: 0, alt: 'El letrero de la bodega colgado de dos cables que se juntan en un nudo.' })) },
-        { titulo: 'La tensión', texto: ['Un cable tirante jala con una fuerza llamada tensión, ', vec(T), ', que apunta siempre a lo largo del cable: un cable solo puede jalar, nunca empujar. Una cuerda liviana que pasa por una polea jala con la misma tensión a los dos lados; la polea solo cambia hacia dónde jala.'] },
+        { titulo: 'La tensión', texto: ['Un cable tirante jala con una fuerza llamada tensión, ', vec(T), ', que apunta siempre a lo largo del cable: un cable solo puede jalar, nunca empujar. Una cuerda liviana que pasa por una polea liviana, que gira sin roce en su eje, jala con la misma tensión a los dos lados; la polea solo cambia hacia dónde jala.'] }, // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F29): con roce en el eje, o con una polea pesada que acelera, las tensiones pueden diferir.
         { titulo: 'Partir una flecha', texto: 'Como en Vectores, una flecha inclinada se parte en dos componentes: una horizontal y una vertical, que juntas hacen lo mismo que la flecha entera. Así se suman por separado lo que va de lado y lo que va hacia arriba. Al jugar, mira cuánto jala cada cable cuando los tiendes más.' },
       ],
     },
@@ -1425,13 +1425,15 @@
     pregunta: 'Si empujas un ropero y no se mueve, ¿cuánto lo frena el piso?',
     temas: ['Rozamiento estático y cinético'],
     pieza: 'fis-estatica',
-    aprendizaje: 'Quieto, el rozamiento frena lo justo, hasta un tope; deslizando, frena siempre lo mismo. Ambos dependen de la normal, que no siempre es el peso.',
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F30): el estático no siempre frena ni pide un cuerpo quieto respecto del suelo; pide que las dos superficies
+    // no resbalen entre sí (una caja sobre una faja que acelera es llevada por el estático).
+    aprendizaje: 'Sin resbalar, el rozamiento se ajusta hasta un tope; deslizando, vale siempre lo mismo. Ambos dependen de la normal, que no siempre es el peso.',
     actividad: 'Empujar el ropero del cuarto hasta que empiece a moverse.',
     lee: {
       tarjetas: [
         { titulo: 'El piso también frena', texto: 'Empujas un ropero pesado y no se mueve, así que algo lo frena: es el piso. Las pequeñas asperezas del piso y del ropero se traban, y el piso lo empuja paralelo al suelo, en contra del deslizamiento. Esa fuerza se llama rozamiento, f.',
           dibujo: est(figRoce({ fz: { P: 500, N: 500, F: 100, tP: 'P⃗', tN: 'N⃗', tF: 'F⃗', tf: 'f⃗ = ?' }, alt: 'Una persona empuja el ropero del cuarto; el piso lo frena con el rozamiento.' })) },
-        { titulo: 'Dos nombres', texto: ['Mientras el cuerpo sigue quieto, actúa el rozamiento estático, ', fs, '. Cuando ya desliza, actúa el rozamiento cinético, ', fk, '. Cada uno tiene su coeficiente, μ_s y μ_k: números sin unidad que dicen qué tan ásperas son las dos superficies juntas. Con un coeficiente mayor, el piso puede frenar más.'] },
+        { titulo: 'Dos nombres', texto: ['Mientras las dos superficies no resbalan una sobre otra, actúa el rozamiento estático, ', fs, '. Cuando ya resbalan, actúa el rozamiento cinético, ', fk, '. Cada uno tiene su coeficiente, μ_s y μ_k: números sin unidad que dicen qué tan ásperas son las dos superficies juntas. Con un coeficiente mayor, el piso puede frenar más.'] },
         { titulo: 'Áspero o liso', texto: 'Una zapatilla sobre cemento seco tiene un coeficiente alto, y por eso no resbala; sobre la escarcha de una mañana fría en el altiplano, uno muy bajo. Al jugar, empuja cada vez más y mira cuándo empieza a moverse.' },
       ],
     },
@@ -1482,7 +1484,7 @@
       ],
     },
     regla: {
-      texto: 'Mientras el cuerpo no desliza, el rozamiento estático frena lo justo para que siga quieto, y puede crecer hasta un tope: su coeficiente por la normal. Cuando desliza, el cinético ya no se ajusta: vale siempre su coeficiente por la normal, y suele ser menor que ese tope.',
+      texto: 'Mientras las superficies no resbalan una sobre otra, el rozamiento estático vale lo justo para que sigan juntas, y puede crecer hasta un tope: su coeficiente por la normal. Cuando resbalan, el cinético ya no se ajusta: vale siempre su coeficiente por la normal, y suele ser menor que ese tope.',
       ecuacion: [fs, ' ≤ ', sub('μ', 's'), ' · ', N, '   ·   ', fk, ' = ', sub('μ', 'k'), ' · ', N],
       condicion: 'el cuerpo se apoya en una superficie con una normal N. Esa normal no siempre es el peso: una fuerza inclinada la sube o la baja, y en una rampa vale menos; si usas el peso, el tope sale mal.',
       dibujo: est(REVELA3),
@@ -2658,7 +2660,9 @@
       ],
     },
     regla: {
-      texto: 'Un cuerpo rígido, uno que no se dobla, está en equilibrio si cumple dos cosas: las fuerzas suman cero, para que no se traslade, y los torques respecto de un mismo punto también suman cero, para que no gire. El peso de un cuerpo parejo actúa en su centro.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F31): las sumas nulas impiden que la traslación y el giro cambien, no que existan; para que siga quieto,
+      // además tiene que haber partido del reposo.
+      texto: 'Un cuerpo rígido, uno que no se dobla, está en equilibrio si cumple dos cosas: las fuerzas suman cero, así que no acelera, y los torques respecto de un mismo punto también suman cero, así que su giro no cambia. Si estaba quieto, sigue quieto. El peso de un cuerpo parejo actúa en su centro.',
       ecuacion: [...SF, ' = 0', '   ·   ', 'Στ = 0'],
       condicion: 'todos los torques se toman respecto de un mismo punto, el que elijas; conviene uno por donde pasa una fuerza desconocida, porque ahí no hace torque. Si mezclas puntos, la suma deja de valer.',
       dibujo: est(Object.assign({}, MIRA6, MIRA6.cortes[2], { cortes: undefined })),
