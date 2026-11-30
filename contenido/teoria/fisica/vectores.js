@@ -453,11 +453,13 @@
         parrafos: [
           'Cuando tiembla, el Instituto Geofísico del Perú (IGP) informa dónde estuvo el epicentro con una distancia y un rumbo desde un pueblo cercano, como «21 km al SO de Ilave», que dio un boletín de Puno en 2025. Con los dos datos, los equipos de emergencia saben hacia qué zona tienen que salir a revisar daños.',
           'Una estación sísmica, en cambio, solo mide a qué distancia ocurrió el sismo, a partir del tiempo que pasa entre la llegada de dos tipos de ondas que viajan con distinta rapidez. Esa distancia es un escalar que no dice hacia dónde, así que en el mapa deja el sismo en cualquier punto de un círculo alrededor de la estación.',
-          'Por eso el IGP junta las distancias que miden tres estaciones o más, y el epicentro queda en el único punto donde se cortan sus círculos.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): los círculos son un modelo plano con
+          // distancias epicentrales ya estimadas; la ubicación real cuenta también la profundidad y la incertidumbre.
+          'Por eso el IGP junta los datos de tres estaciones o más. En un mapa plano, con las distancias ya estimadas, el epicentro queda donde se cortan sus círculos; el cálculo real cuenta también la profundidad y un margen de error.',
         ],
         figura: { svg: svgSismo, alt: 'Tres estaciones sísmicas, cada una con un círculo punteado del radio de su distancia al sismo. Los tres círculos se cortan en un solo punto, el epicentro, y una flecha violeta va de la estación 1 al epicentro.' },
         pregunta: {
-          texto: 'La estación de Juliaca calcula que un sismo ocurrió a 40 km de ella, y ninguna otra estación lo registró. ¿Qué se puede decir del lugar del sismo?',
+          texto: 'La estación de Juliaca estima que el epicentro de un sismo está a 40 km de ella, medidos sobre el mapa, y no hay ningún otro dato. ¿Qué se puede decir del lugar del sismo?',
           opciones: [
             { id: 'c', texto: 'Está a 40 km, pero puede ser en cualquier dirección', correcta: true },
             { id: 'listo', texto: 'Ya está ubicado: a 40 km de la estación de Juliaca', error: 'ESC-SINRUMBO',
@@ -467,16 +469,18 @@
           ],
           porque: 'Los 40 km son un escalar: dicen cuánto, pero no hacia dónde. Todos los puntos del círculo de 40 km alrededor de Juliaca cumplen ese dato, y solo un rumbo, o los círculos de otras estaciones, eligen uno.',
         },
-        fuente: 'IGP: la distancia sale de la demora entre las ondas P y S, y con tres estaciones se ubica el sismo. Boletín sísmico 008-2025, COER Puno.',
+        fuente: 'IGP: distancia por la demora entre las ondas P y S; «21 km al SO de Ilave»: boletín sísmico 008-2025, COER Puno.',
       },
 
       componentes: {
         // Revisión del Escribidor Escribano (28 nov): hecho nuevo (el celular que gira la pantalla) en lugar del viento
         // de costado en la pista de Juliaca, que repetía el aeropuerto de MRUV idea 2.
-        hecho: 'Tu celular gira la pantalla porque mide la gravedad',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el acelerómetro mide aceleraciones;
+        // solo con el celular casi quieto su lectura deja estimar hacia dónde apunta la gravedad.
+        hecho: 'El celular gira su pantalla siguiendo a la gravedad',
         parrafos: [
-          'Cuando pones el celular de costado para ver un video, la pantalla gira sola y se pone horizontal. Lo logra con un acelerómetro, un sensor que lleva adentro y que mide la gravedad a lo largo de los ejes del aparato: uno sigue el lado largo y otro, el lado corto.',
-          ['La gravedad siempre apunta hacia abajo, pero el sensor solo mide sus componentes, como las de cualquier vector, con θ, el ángulo entre la gravedad y el lado largo:',
+          'Cuando pones el celular de costado para ver un video, la pantalla gira y se pone horizontal. Lo logra con un acelerómetro, un sensor que mide aceleraciones a lo largo de los ejes del aparato: uno sigue el lado largo y otro, el lado corto. Con el celular casi quieto, el sistema estima con él hacia dónde apunta la gravedad.',
+          ['La gravedad siempre apunta hacia abajo, pero el sensor solo ve sus componentes, como las de cualquier vector, con θ, el ángulo entre la gravedad y el lado largo:',
             { linea: [sub(Gg, 'largo'), ' = ', Gg, ' cos ', th] },
             { linea: [sub(Gg, 'corto'), ' = ', Gg, ' sen ', th] },
             'Como aquí θ se mide desde el lado largo, el coseno va con ese lado y el seno, con el corto.'],
@@ -484,7 +488,7 @@
         ],
         figura: { svg: svgCelular, alt: 'Un celular inclinado y una flecha naranja de la gravedad que apunta hacia abajo y forma un ángulo θ con el lado largo. La flecha se parte en dos líneas punteadas: una a lo largo del lado largo y otra a lo largo del lado corto.' },
         pregunta: {
-          texto: `Inclinas el celular ${angCel}° desde la posición parada, sin acostarlo sobre la mesa. ¿Qué lado del celular recibe la parte más grande de la gravedad?`,
+          texto: `Inclinas el celular ${angCel}° desde la posición parada y lo sostienes quieto, sin acostarlo. ¿Qué lado del celular recibe la parte más grande de la gravedad?`,
           opciones: [
             { id: 'c', texto: `El lado corto: unos ${f(gCorto, 1)} m/s², contra ${f(gLargo, 1)} m/s²`, correcta: true },
             { id: 'cambia', texto: `El lado largo: unos ${f(gCorto, 1)} m/s², contra ${f(gLargo, 1)} m/s²`, error: 'C-SENO',
@@ -494,7 +498,7 @@
           ],
           porque: `El lado largo recibe ${f(gCel, 1)} · cos ${angCel}°, unos ${f(gLargo, 1)} m/s², y el corto, ${f(gCel, 1)} · sen ${angCel}°, unos ${f(gCorto, 1)} m/s². Por eso, con la rotación automática activada, la pantalla se pone horizontal.`,
         },
-        fuente: 'Ejes del acelerómetro y gravedad medida en cada eje (9,81 m/s² en reposo): documentación de sensores de Android (AOSP).',
+        fuente: 'Ejes del acelerómetro y su lectura con el aparato quieto: Android Open Source Project, «Sensor types».',
       },
 
       resultante: {
@@ -503,7 +507,9 @@
           'Si miras los postes de luz de tu calle, los de una línea recta se sostienen solos, mientras que el poste donde la línea dobla una esquina suele llevar un cable tenso que baja en diagonal al suelo. Ese cable se llama retenida, y las normas de las empresas eléctricas lo piden donde la línea cambia de dirección.',
           ['Cada cable de la línea jala al poste hacia el poste siguiente, y los dos jalones se suman como vectores, con θ, el ángulo entre los dos cables:',
             { linea: [{ sup: [R, '2'] }, ' = ', { sup: [A, '2'] }, ' + ', { sup: [B, '2'] }, ' + 2', A, B, ' cos ', th] }],
-          ['En la línea recta, θ vale 180° y los jalones se anulan. En la esquina no se anulan, y su resultante tumbaría el poste hacia adentro de la curva, así que la retenida se ancla del lado de afuera, en la bisectriz del ángulo, y jala en sentido contrario.'],
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la anulación a 180° y la bisectriz
+          // piden jalones iguales; LA 412 es la retenida poste a poste, no la que va al suelo, y sale de la fuente.
+          ['Si los dos cables jalan igual, en la línea recta θ vale 180° y los jalones se anulan. En la esquina no se anulan: su resultante va por la bisectriz y tumbaría el poste hacia adentro de la curva, así que la retenida se ancla del lado de afuera y jala en sentido contrario.'],
         ],
         figura: { svg: svgPoste, alt: 'Un poste visto desde arriba, con dos cables que salen hacia los postes vecinos formando un ángulo θ. Las flechas de los dos cables suman una resultante R hacia adentro de la curva, y la retenida va al suelo del lado opuesto.' },
         pregunta: {
@@ -517,20 +523,22 @@
           ],
           porque: `Con cables iguales, la resultante crece cuando θ baja. Si cada cable jala con ${T} N, la resultante es de unos ${Math.round(R170)} N a 170° y de unos ${Math.round(R100)} N a 100°, y la retenida tiene que compensarla.`,
         },
-        fuente: 'Retenidas en los postes donde la línea cambia de dirección, en la bisectriz del ángulo: normas de Enel Colombia (LA 412) y de ENSA Panamá.',
+        fuente: 'Retenidas en los postes donde la línea cambia de dirección: normas de construcción de redes de Enel Colombia y ENSA Panamá.',
       },
 
       productos: {
         hecho: 'En junio, el panel solar inclinado capta más sol',
         parrafos: [
-          `Juliaca está a unos ${f(LAT, 1)}° al sur del ecuador, y en junio el sol de mediodía alumbra de frente al hemisferio norte. Por eso, el 21 de junio a mediodía, el sol de Juliaca no queda encima de las cabezas, sino a unos ${ent(elevJun)}° sobre el horizonte, del lado norte.`,
-          ['Un panel solar capta la luz según el producto escalar entre la luz y el panel: la intensidad del sol, I, por el área del panel, S, y por el coseno de θ, el ángulo entre los rayos y la recta perpendicular al panel.',
-            { linea: ['energía por segundo = ', Ii, ' · ', Ss, ' · cos ', th] }],
-          [`Un panel echado en el suelo recibe el sol de junio a unos ${ent(angPlanoJun)}° de su perpendicular y capta solo el ${pct(angPlanoJun)} % de lo que captaría de frente. Inclinado unos ${ent(tiltJun)}° hacia el norte, lo recibe de frente y lo capta entero.`],
+          `Juliaca está a unos ${f(LAT, 1)}° al sur del ecuador, y en junio el sol de mediodía alumbra de frente al hemisferio norte. Por eso, el 21 de junio al mediodía solar, el sol de Juliaca no queda encima de las cabezas, sino a unos ${ent(elevJun)}° sobre el horizonte, del lado norte.`,
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): I · S · cos θ es la luz directa que el
+          // panel intercepta en un instante, no la electricidad ni la energía del día; se habla del mediodía solar.
+          ['La luz directa que intercepta un panel sale de un producto escalar: la intensidad del sol, I, por el área del panel, S, y por el coseno de θ, el ángulo entre los rayos y la recta perpendicular al panel.',
+            { linea: ['luz directa por segundo = ', Ii, ' · ', Ss, ' · cos ', th] }],
+          [`Un panel echado en el suelo recibe el sol de junio a unos ${ent(angPlanoJun)}° de su perpendicular e intercepta solo el ${pct(angPlanoJun)} % de la luz directa que interceptaría de frente. Inclinado unos ${ent(tiltJun)}° hacia el norte, la recibe de frente.`],
         ],
         figura: { svg: svgPanel, alt: 'Corte de sur a norte con dos paneles solares: uno echado en el suelo, que recibe los rayos del sol de junio con un ángulo θ respecto de su perpendicular, y otro inclinado hacia el norte, que los recibe de frente.' },
         pregunta: {
-          texto: `El 21 de diciembre a mediodía, el sol de Juliaca queda a unos ${ent(elevDic)}° sobre el horizonte, un poco hacia el sur. ¿Qué panel capta más sol ese día?`,
+          texto: `El 21 de diciembre al mediodía solar, el sol de Juliaca queda a unos ${ent(elevDic)}° sobre el horizonte, un poco hacia el sur. ¿Qué panel recibe más luz directa en ese momento?`,
           opciones: [
             { id: 'c', texto: 'El panel echado en el suelo', correcta: true },
             { id: 'siempre', texto: 'El inclinado al norte, porque inclinado siempre capta más', error: 'PE-SIEMPRE',
@@ -540,7 +548,7 @@
           ],
           porque: `Cuenta el ángulo entre los rayos y la perpendicular del panel. En diciembre, el panel echado recibe el sol a unos ${ent(angPlanoDic)}°, con coseno ${cos2(angPlanoDic)}, y el inclinado, a unos ${ent(angIncDic)}°, con coseno ${cos2(angIncDic)}.`,
         },
-        fuente: 'Altura del sol a mediodía: 90° − latitud ± 23,44° (PVEducation, «Elevation angle»); Juliaca a 15,5° S; luz captada con el coseno.',
+        fuente: 'Altura del sol al mediodía solar: 90° − latitud ± 23,44° (PVEducation, «Elevation angle»); Juliaca a 15,5° S.',
       },
     };
   })();
