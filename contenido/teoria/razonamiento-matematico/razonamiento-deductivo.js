@@ -308,43 +308,53 @@
       condicion: 'una ✓ por fila y columna. «Ana entrena con quien juega vóley» junta a dos personas distintas: ✗ en Ana y vóley.',
       voz: 'Una ✓ no espera a que se sepa todo.',
     },
-    // En el mundo (docs/teoria.md, 4k, 29 nov): en un amigo secreto de tres, nadie se saca a sí mismo (✗ en la diagonal)
-    // y un solo papel deja un reparto: todas sus casillas son seguras. Los conteos salen de quedanR y marcasDe (regla 1).
-    // No usa el campeonato (Predice: «Ciro juega ajedrez»); la pregunta pasa a cuatro amigos, donde solo la columna de
-    // Beto queda segura.
+    // En el mundo (docs/teoria.md, 4k). Mesa de Gerson (29 nov): el amigo secreto se cambia, porque era un problema con
+    // contexto y no una consecuencia real. Va el sorteo de octavos de la Champions League del 13 dic 2021, anulado y
+    // repetido esa tarde (verificado en la web el 30 nov: ESPN, Sky Sports, NBC Sports, Goal). El programa lleva un cuadro
+    // de doble entrada (segundos en las filas, primeros en las columnas, ✗ si jugaron en el mismo grupo o son del mismo
+    // país); cada cruce sorteado es una ✓ que tacha su fila y su columna. Falló dos veces: dejó salir Villarreal-United
+    // (mismo grupo F) y, para el Atlético, dejó fuera al United, que estaba libre, y metió al Liverpool (mismo grupo B).
+    // La figura es una parte del cuadro: Villarreal, Atlético y Benfica contra United, Liverpool y Bayern (cada pareja de
+    // la diagonal jugó en el mismo grupo; ningún país se repite entre filas y columnas), con la ✓ Atlético-United del
+    // sorteo repetido y lo que esa ✓ tacha. No usa el campeonato (Predice: «Ciro juega ajedrez», una ✓ que sale porque la
+    // columna deja una sola casilla); la pregunta pide qué tacha una ✓ (Inter-Liverpool, del sorteo repetido).
     mundo: (() => {
-      const nadie = k => Array.from({ length: k }, (_, q) => ({ q, c: q }));   // nadie se saca a sí mismo
-      const saca = { q: 0, c: 1, si: true };                                     // Ana sacó a Beto
-      const n3 = quedanR(3, nadie(3)).length, uno = quedanR(3, nadie(3).concat(saca)).length;
-      const n4 = quedanR(4, nadie(4).concat(saca)).length;
+      // Mesa de Gerson (29 nov): constantes del sorteo, antes las del amigo secreto (nadie, saca, n3, uno, n4).
+      const SEG = ['Villarreal', 'Atlético', 'Benfica'], PRI = ['United', 'Liverpool', 'Bayern'];
+      const GRUPO = [[0, 0], [1, 1], [2, 2]];   // mismo grupo: F, B y E
+      const SI = [1, 0];                          // sorteo repetido: Atlético contra United
+      // La ✓ tacha el resto de su fila y de su columna (la regla de la idea, aplicada por código).
+      const marcas = {};
+      for (const [f, c] of GRUPO) marcas[`${f},${c}`] = 'no';
+      for (let k = 0; k < 3; k++) { if (k !== SI[1]) marcas[`${SI[0]},${k}`] = 'no'; if (k !== SI[0]) marcas[`${k},${SI[1]}`] = 'no'; }
+      marcas[`${SI[0]},${SI[1]}`] = 'si';
       return {
-        hecho: 'En un amigo secreto de tres, el secreto dura poco',
+        hecho: 'Un cuadro mal tachado obligó a repetir un sorteo',
         parrafos: [
-          `En un amigo secreto, cada persona saca de una bolsa un papel con el nombre de quien recibirá su regalo, y nadie puede quedarse con su propio nombre. Con tres amigos, Ana, Beto y Ciro, los papeles se pueden repartir de 6 maneras, pero en ${6 - n3} de ellas alguien se saca a sí mismo, así que solo quedan ${n3}.`,
-          [`Los ${n3} repartos no coinciden en ninguna casilla: en uno, Ana le regala a Beto, y en el otro, a Ciro. Si Ana abre su papel y lee «Beto», queda ${uno === 1 ? 'un solo reparto' : `${uno} repartos`}, con todas sus casillas seguras:`,
-            { linea: ['Ana ', F('✓'), ' Beto   ·   Beto ', F('✓'), ' Ciro   ·   Ciro ', F('✓'), ' Ana'] },
-            'Con tres personas, quien abre su papel ya sabe quién le regala a quién.'],
+          'En los octavos de final de la Champions League, cada primero de grupo debía cruzarse con un segundo que no fuera de su grupo ni de su país. Un programa llevaba el cuadro de doble entrada, con los segundos en las filas, los primeros en las columnas y una ✗ en cada cruce prohibido.',
+          'Cada cruce sorteado era una ✓, y esa ✓ tachaba el resto de su fila y de su columna, porque cada equipo juega un solo cruce. El 13 de diciembre de 2021 hubo dos errores en el sorteo, y la UEFA lo anuló entero para repetirlo esa misma tarde.',
+          'Primero salió el Villarreal contra el Manchester United, que habían jugado en el mismo grupo: era una casilla con ✗. Después, entre los rivales posibles del Atlético de Madrid faltó el United, que ya estaba libre, y apareció el Liverpool, que había jugado en el grupo del Atlético.',
         ],
         figura: {
           pieza: OB,
           datos: {
-            filas: P3, columnas: P3.map(x => `a ${x}`), marcas: marcasDe(3, nadie(3).concat(saca)),
-            pistas: [{ t: 'Nadie se saca a sí mismo.' }, { t: 'Ana sacó a Beto.' }], lineas: 2,
+            filas: SEG, columnas: PRI, marcas,
+            pistas: [{ t: 'Mismo grupo: ✗.' }, { t: 'Sorteo repetido: Atlético contra United.' }, { t: 'Solo una parte: eran 8 por lado.' }], lineas: 3,
           },
           estado: {},
         },
         pregunta: {
-          texto: 'Ahora son cuatro amigos: Ana, Beto, Ciro y Dora. Ana abre su papel y lee «Beto». ¿Qué sabe Ana con certeza?',
+          texto: 'En el sorteo repetido también salió el Inter contra el Liverpool. ¿Qué casillas del cuadro tacha esa ✓?',
           opciones: [
-            { id: 'columna', texto: 'Que ni Ciro ni Dora sacaron a Beto', correcta: true },
-            { id: 'vuelta', texto: 'Que Beto la sacó a ella', error: 'RMP77',
-              siFuera: `Es cierto que Beto pudo sacarla, porque eso pasa en uno de los ${n4} repartos que quedan. En los otros dos, Beto le regala a Ciro o a Dora, así que no es seguro.` },
-            { id: 'nada', texto: 'Nada: su papel solo dice «Beto»', error: 'RMP78',
-              siFuera: 'Es cierto que el papel nombra solo a Beto, pero pone una ✓ en la fila de Ana y la columna de Beto. Esa ✓ tacha el resto de la columna: nadie más saca a Beto.' },
+            { id: 'c', texto: 'Las otras de la fila del Inter y de la columna del Liverpool', correcta: true },
+            { id: 'fila', texto: 'Solo las otras de la fila del Inter', error: 'RMP78',
+              siFuera: 'Es cierto que el Inter ya no puede cruzarse con otro primero, pero el Liverpool tampoco con otro segundo: la ✓ tacha también el resto de su columna.' },
+            { id: 'nada', texto: 'Ninguna, porque la ✓ solo marca su propia casilla', error: 'RMP78',
+              siFuera: 'Es cierto que la ✓ va en una sola casilla, pero cada equipo juega un solo cruce, y por eso esa ✓ tacha el resto de su fila y de su columna.' },
           ],
-          porque: `La ✓ de Ana en la columna de Beto tacha el resto de esa columna, y nadie más saca a Beto. Lo demás cambia entre los ${n4} repartos que quedan, y no es seguro.`,
+          porque: 'El Inter juega un solo cruce, así que su fila no admite otra ✓, y lo mismo pasa con la columna del Liverpool. Por eso la ✓ tacha el resto de las dos.',
         },
-        fuente: 'Repartos sin nadie con su nombre (desarreglos): 2 con 3 personas y 9 con 4, OEIS A000166.',
+        fuente: 'Sorteo de octavos de la Champions League del 13 dic 2021, anulado y repetido esa tarde (ESPN; Sky Sports; NBC Sports).',
       };
     })(),
     ejemplos: null,   // se completa abajo (EJEMPLOS_CUADRO)
