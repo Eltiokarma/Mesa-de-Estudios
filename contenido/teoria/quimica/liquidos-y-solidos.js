@@ -298,7 +298,9 @@
         mover: (pt, val) => ({ p: inversa(EJES().geometria(dibPv(val).datos).Y, 0, 210)(pt.y) }) }],
     },
     predice: {
-      pregunta: ['En una olla a presión, el agua soporta ', P, ' = 200 kPa por encima. ¿A qué temperatura hierve?'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q03): «por encima» podía leerse
+      // como 200 kPa más que el aire (presión manométrica); el dato es la presión absoluta sobre la superficie.
+      pregunta: ['En una olla a presión, la superficie del agua soporta una presión absoluta ', P, ' = 200 kPa, contando la del aire. ¿A qué temperatura hierve?'],
       voz: 'Piensa qué presión tiene que alcanzar el vapor.',
       opciones: [
         { id: 'c', texto: `${f(ebulle(200), 0)} °C`, correcta: true },
@@ -482,7 +484,9 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Aire a 30 °C con 50 % de humedad relativa se enfría a 10 °C en la noche, sin ganar ni perder vapor. ¿Qué pasa?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q04): la presión del vapor solo se queda
+      // fija si el aire se enfría a presión total constante; en un recipiente rígido bajaría con T.
+      pregunta: 'Aire a 30 °C con 50 % de humedad relativa se enfría a 10 °C en la noche, a presión constante y sin ganar ni perder vapor. ¿Qué pasa?',
       voz: 'Compara el vapor que hay con el que cabe a 10 °C.',
       opciones: [
         { id: 'c', texto: 'Se forma rocío: el vapor sobra', correcta: true },
@@ -499,7 +503,7 @@
       voz: 'Enfriemos paso a paso sin cambiar el vapor.',
       pasos: [
         { estado: { corte: 1 }, texto: 'A 30 °C, 2 kPa de vapor son el 47 % de lo que cabe.', ecuacion: ['HR = ', { frac: [{ sub: [P, 'vapor'] }, { sub: [P, 'sat'] }] }, ' = ', { frac: ['2', '4,25'] }, ' = 47 %'] },
-        { estado: { corte: 2 }, texto: 'A 20 °C caben 2,34 kPa: la humedad sube al 85 %.', ecuacion: ['HR = ', { frac: ['2', '2,34'] }, ' = 85 %'] },
+        { estado: { corte: 2 }, texto: 'A presión constante, el vapor sigue en 2 kPa; a 20 °C caben 2,34 kPa y la humedad sube al 85 %.', ecuacion: ['HR = ', { frac: ['2', '2,34'] }, ' = 85 %'] },
         { estado: { corte: 3 }, texto: 'A 10 °C caben 1,23 kPa: el vapor que sobra se condensa.', ecuacion: [{ sub: [P, 'vapor'] }, ' = ', { sub: [P, 'sat'] }, ' = 1,23 kPa'] },
         { estado: { corte: 3 }, texto: 'Un gas recogido sobre agua lleva vapor: se resta para el gas seco.', ecuacion: [{ sub: [P, 'seco'] }, ' = ', { sub: [P, 'total'] }, ' − ', { sub: [P, 'vapor'] }] },
       ],
@@ -507,7 +511,7 @@
     regla: {
       texto: 'La humedad relativa compara el vapor que hay con el que cabe a esa temperatura. En un gas húmedo, el gas seco tiene la presión total menos la del vapor.',
       ecuacion: ['HR = 100 · ', { frac: [{ sub: [P, 'vapor'] }, { sub: [P, 'sat'] }] }, ' %', '   ·   ', { sub: [P, 'seco'] }, ' = ', { sub: [P, 'total'] }, ' − ', { llave: [{ sub: [P, 'vapor'] }], nota: 'del agua', color: 'c-o' }],
-      condicion: 'gas ideal; la presión de saturación es la del agua a la misma temperatura del aire.',
+      condicion: 'el gas es ideal y la saturación es la del agua a la temperatura del aire; si el aire se enfría, la presión del vapor se queda fija solo a presión total constante y antes de condensar.',
       voz: 'Primero cuánto cabe; después cuánto hay.',
     },
     ahoraTu: {
