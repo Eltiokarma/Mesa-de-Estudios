@@ -161,16 +161,18 @@
       ],
       // La fem de cada tramo va en rojo (su color), pegada al tramo: es la pendiente, no la altura.
       puntos: rot ? [
-        { x: ts / 2, y: F1 / 2, color: 'h', rotulo: `ε = ${f(e1, 1)} V`, desde: desde.a },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F15): signos según ε = −N ΔΦ/Δt con la normal fija: el flujo que sube da fem negativa y el que baja, positiva.
+        { x: ts / 2, y: F1 / 2, color: 'h', rotulo: `ε = −${f(e1, 1)} V`, desde: desde.a },
         { x: (ts + T3) / 2, y: F1, color: 'h', rotulo: 'ε = 0', desde: desde.b },
-        { x: T3 + 0.3, y: F1 / 4, color: 'h', rotulo: `ε = −${f(e3, 1)} V`, desde: desde.c },
+        { x: T3 + 0.3, y: F1 / 4, color: 'h', rotulo: `ε = +${f(e3, 1)} V`, desde: desde.c },
       ] : [],
     };
   }
   // Animación (15 nov): el reloj recorre la gráfica Φ–t en cámara lenta; el punto dice el flujo y la fem del momento
   // (ε = −N ΔΦ/Δt del tramo donde está: la pendiente, no la altura).
   const PHI_T = (F1, ts, tt) => (tt <= ts ? F1 * tt / ts : tt <= 1.2 ? F1 : tt <= 1.6 ? F1 * (1.6 - tt) / 0.4 : 0);
-  const FEM_T = (F1, ts, tt) => (tt < ts ? femSube(F1, ts) : tt <= 1.2 ? 0 : tt < 1.6 ? -femBaja(F1) : 0);
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F15): mismo signo que la regla: sube el flujo, fem negativa; baja, fem positiva.
+  const FEM_T = (F1, ts, tt) => (tt < ts ? -femSube(F1, ts) : tt <= 1.2 ? 0 : tt < 1.6 ? femBaja(F1) : 0);
   const faradayVivo = (F1, ts, tt) => { const d = faradayDib(F1, ts); d.puntos = d.puntos.concat([{ x: tt, y: PHI_T(F1, ts, tt), color: 'd', guias: true }]); return d; };
   const faraday = {
     id: 'faraday',
@@ -208,9 +210,10 @@
     mira: {
       datos: faradayDib(0.6, 0.2, true, { a: 1, b: 2, c: 3 }),
       pasos: [
-        { estado: { corte: 1 }, texto: 'El flujo sube 0,6 Wb en 0,2 s: pendiente grande.', ecuacion: [eps, ' = 50 · ', { frac: ['0,6', '0,2'] }, ' = 150 V'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F15): la fem lleva su signo: −150 V al subir el flujo y +75 V al bajar; antes las dos salían positivas.
+        { estado: { corte: 1 }, texto: 'El flujo sube 0,6 Wb en 0,2 s: pendiente grande. Como el flujo crece, el signo menos deja la fem negativa.', ecuacion: [eps, ' = −50 · ', { frac: ['0,6', '0,2'] }, ' = −150 V'] },
         { estado: { corte: 2 }, texto: 'El flujo se queda en 0,6 Wb: pendiente cero.', ecuacion: [dPhi, ' = 0  →  ', eps, ' = 0'] },
-        { estado: { corte: 3 }, texto: 'Baja 0,6 Wb en 0,4 s: fem menor y de signo contrario.', ecuacion: [eps, ' = 50 · ', { frac: ['0,6', '0,4'] }, ' = 75 V'] },
+        { estado: { corte: 3 }, texto: 'Baja 0,6 Wb en 0,4 s: fem menor y de signo contrario.', ecuacion: [eps, ' = −50 · ', { frac: ['−0,6', '0,4'] }, ' = +75 V'] },
       ],
     },
     regla: {
@@ -274,11 +277,12 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'El polo N de un imán se aleja de la espira. ¿Qué hace la espira con el imán?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F16): el cambio de flujo induce fem; para que circule corriente, la espira tiene que ser conductora y cerrada.
+      pregunta: 'El polo N de un imán se aleja de una espira de cobre cerrada. ¿Qué hace la espira con el imán?',
       opciones: [
         { id: 'c', texto: 'Lo atrae: le muestra un polo S', correcta: true },
         { id: 'repele', texto: 'Lo repele: le muestra un polo N', error: 'MG9', siFuera: 'Repeler es lo que pasa al acercarlo. Al alejarlo, el flujo baja y la espira lo retiene.' },
-        { id: 'nada', texto: 'Nada: el imán no la toca', error: 'LZ-NADA', siFuera: 'No hay contacto, es cierto. Pero el flujo cambia, y eso basta para inducir corriente.' },
+        { id: 'nada', texto: 'Nada: el imán no la toca', error: 'LZ-NADA', siFuera: 'No hay contacto, es cierto. Pero el flujo cambia, y en una espira de cobre cerrada eso basta para inducir corriente.' },
         { id: 'quieto', texto: 'Solo actúa si el imán se acerca', error: 'MG8', siFuera: 'Acercar induce corriente. Alejar también cambia el flujo, en sentido contrario.' },
       ],
       dibujo: lenzDib('N', 'aleja', false),
@@ -297,7 +301,7 @@
     regla: {
       texto: 'Ley de Lenz: la corriente inducida circula de modo que su propio campo se opone al cambio del flujo que la produce.',
       ecuacion: ['si ', Phi, ' sube, B ind. va contra B', '   ·   ', 'si ', Phi, ' baja, B ind. va con B'],
-      condicion: 'se compara con el cambio del flujo, no con el campo: al alejar el imán, el campo inducido acompaña a B.',
+      condicion: 'la espira es conductora y está cerrada, y se compara con el cambio del flujo, no con el campo: al alejar el imán, el campo inducido acompaña a B.',
     },
     ahoraTu: {
       pieza: 'fis-espira',
@@ -469,7 +473,8 @@
       opciones: [
         { id: 'c', texto: `${f(311 / Math.SQRT2, 0)} V`, correcta: true },
         { id: 'promedio', texto: '0 V: lo que sube, baja', error: 'AC-PROMEDIO', siFuera: 'El promedio con signo es 0, es cierto. Pero calienta igual en los dos sentidos.' },
-        { id: 'mitad', texto: `${f(311 / 2, 1)} V`, error: 'AC-MITAD', siFuera: 'La mitad del pico sería cierto para una forma triangular de media altura; aquí es senoidal.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F17): Vm/2 es el promedio del módulo de una triangular; su eficaz es Vm/√3 (311/√3 ≈ 180 V), así que la explicación anterior era falsa.
+        { id: 'mitad', texto: `${f(311 / 2, 1)} V`, error: 'AC-MITAD', siFuera: 'La mitad del pico es el promedio sin signo de una forma en zigzag, no un valor eficaz. El eficaz pesa más los valores altos: en una senoidal es el pico entre √2.' },
         { id: 'pico', texto: '311 V', error: 'AC-PICO', siFuera: 'El pico dura un instante. El eficaz es el valor continuo que calienta igual.' },
       ],
       dibujo: { datos: sen(311, 2, false), estado: {} },
@@ -539,7 +544,8 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Conectas el primario de 100 vueltas a una batería de 12 V. El secundario tiene 400 vueltas. ¿Cuánto marca a la salida, ya conectado?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F03): se plantea como simulación, con advertencia, y se pregunta por el estado estable, después del pulso al conectar.
+      pregunta: 'En la simulación, el primario de 100 vueltas se conecta a una batería de 12 V y el secundario tiene 400 vueltas. Pasado el primer instante, ¿cuánto marca la salida? Una bobina real así se recalienta.',
       opciones: [
         { id: 'c', texto: '0 V', correcta: true },
         { id: 'sube', texto: '48 V', error: 'TR-CONTINUA', siFuera: '48 V sería cierto con 12 V alternos. Con continua, el flujo no cambia.' },
@@ -548,7 +554,7 @@
       ],
       dibujo: trafoDib(100, 400, false, false),
       revelar: trafoDib(100, 400, false, true),
-      coincide: 'Coincide: con corriente continua el flujo queda fijo y no hay inducción.',
+      coincide: 'Coincide: al conectar hay un pulso breve, pero cuando la corriente continua deja de cambiar, el flujo queda fijo y no hay inducción.',
     },
     mira: {
       datos: trafoDib(200, 600).datos,
