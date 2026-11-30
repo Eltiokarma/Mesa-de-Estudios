@@ -286,7 +286,9 @@
         { id: 'c', texto: `El CH₃COOH 0,1 M: pH ${fp(pHde(hAcido(0.1, KA.acetico)))}`, correcta: true },
         { id: 'fuerte', texto: 'El HCl, porque es un ácido fuerte', error: 'AB2', siFuera: 'El HCl se ioniza todo, cierto. Pero hay 100 veces menos ácido: el débil compensa con cantidad.' },
         { id: 'igual', texto: 'Tienen el mismo pH', error: 'QM-PH-IGUAL', siFuera: 'Serían iguales si el acético diera exactamente 0,001 M de H₃O⁺. Da un poco más.' },
-        { id: 'debil', texto: 'El HCl: el débil casi no se ioniza', error: 'AB2', siFuera: 'Se ioniza poco, sí: cerca del 1 %. Pero el 1 % de 0,1 M ya supera a 0,001 M.' },
+        { id: 'debil', texto: 'El HCl: el débil casi no se ioniza', error: 'AB2', siFuera: 'Se ioniza poco, sí, pero no tan poco: cerca del 1,3 %. El 1,3 % de 0,1 M da unos 0,0013 M de H₃O⁺, más que los 0,001 M del HCl.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q01): el 1 % de 0,1 M es justo
+        // 0,001 M, no más; lo que supera al HCl es el 1,3 % real (Ka = 1,8 × 10⁻⁵, [H₃O⁺] ≈ 0,00133 M).
       ],
       dibujo: { datos: { min: 0, max: 7, paso: 1, cada: 1, variable: 'pH', color: 'h', decimales: 2, filas: 2, elementos: [] }, estado: {} },
       revelar: { datos: { min: 0, max: 7, paso: 1, cada: 1, variable: 'pH', color: 'h', decimales: 2, filas: 2, elementos: [
@@ -535,7 +537,7 @@
         { titulo: 'Neutralizar', texto: 'Cuando arde el estómago, la leche de magnesia reacciona con el ácido del jugo gástrico. Eso es una neutralización: un ácido y una base reaccionan y forman agua y una sal.',
           ecuacion: ['HCl + NaOH → NaCl + H₂O'] },
         { titulo: 'Titular', texto: 'En el laboratorio se agrega una base de concentración conocida, poco a poco, hasta gastar todo el ácido. Midiendo cuánta base se usó, se sabe cuánto ácido había. Eso es una titulación.' },
-        { titulo: 'El punto de equivalencia', texto: 'Es el momento en que los moles de base agregados igualan a los moles de ácido que había. Los moles de una disolución salen de multiplicar su concentración por su volumen.',
+        { titulo: 'El punto de equivalencia', texto: 'Es el momento en que la base agregada gasta justo todo el ácido. Si reaccionan uno a uno, como HCl con NaOH, los moles de base igualan a los de ácido. Los moles de una disolución salen de multiplicar su concentración por su volumen.',
           ecuacion: ['moles = ', C, ' · ', V] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego, la curva roja sube despacio y de pronto da un salto. Busca con qué volumen de NaOH ocurre el salto y qué pH marca ahí el punto naranja.' },
       ],
@@ -588,9 +590,11 @@
       ],
     },
     regla: {
-      texto: 'Primero la estequiometría: en la equivalencia, los moles de base igualan a los de ácido. Después el equilibrio: el pH ahí es 7 solo con ácido y base fuertes.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q02): la igualdad de moles vale solo si reaccionan
+      // uno a uno; con Ca(OH)₂ cada mol de base gasta dos de ácido.
+      texto: 'Primero la estequiometría: si reaccionan uno a uno, en la equivalencia los moles de base igualan a los de ácido. Después el equilibrio: el pH ahí es 7 solo con ácido y base fuertes.',
       ecuacion: [{ llave: [{ sub: [C, 'a'] }, { sub: [V, 'a'] }], nota: 'moles de ácido' }, ' = ', { llave: [{ sub: [C, 'b'] }, { sub: [V, 'b'] }], nota: 'moles de base' }],
-      condicion: 'ácido monoprótico con base fuerte a 25 °C; el indicador marca el punto final, que debe caer cerca de la equivalencia.',
+      condicion: 'un ácido de un solo H⁺ reacciona con una base fuerte de un solo OH⁻, como NaOH o KOH, a 25 °C; con Ca(OH)₂, cada mol de base gasta dos de ácido.',
       voz: 'Cuenta moles primero; el pH viene después.',
     },
     // Así se resuelve (fase 2): el mismo tipo de «Ahora tú» (volumen de base en la equivalencia), con las mismas cuentas.
