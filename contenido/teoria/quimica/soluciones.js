@@ -744,11 +744,14 @@
   const PARES = [
     { acido: 'HCl', base: 'NaOH', a: 1, b: 1, ec: 'HCl + NaOH → NaCl + H₂O' },
     { acido: 'H₂SO₄', base: 'NaOH', a: 1, b: 2, ec: 'H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O' },
-    { acido: 'HCl', base: 'Ca(OH)₂', a: 2, b: 1, ec: '2 HCl + Ca(OH)₂ → CaCl₂ + 2 H₂O' },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q14): el Ca(OH)₂ se disuelve poco (unos 0,02 mol/L
+    // a 25 °C), así que su disolución va a 0,005 o 0,01 mol/L y el HCl, diluido, a 0,01–0,05 mol/L.
+    { acido: 'HCl', base: 'Ca(OH)₂', a: 2, b: 1, ec: '2 HCl + Ca(OH)₂ → CaCl₂ + 2 H₂O', diluida: true },
     { acido: 'HNO₃', base: 'KOH', a: 1, b: 1, ec: 'HNO₃ + KOH → KNO₃ + H₂O' },
   ];
   const casoNeutra = (r, k) => {
-    const P = PARES[k % PARES.length], ca = fijo(r.ent(1, 5) * 0.1, 1), va = 5 * r.ent(2, 8), cb = fijo(r.ent(1, 5) * 0.1, 1);
+    const P = PARES[k % PARES.length], ca = P.diluida ? fijo(r.ent(1, 5) * 0.01, 2) : fijo(r.ent(1, 5) * 0.1, 1), va = 5 * r.ent(2, 8);
+    const cb = P.diluida ? [0.005, 0.01][r.ent(0, 1)] : fijo(r.ent(1, 5) * 0.1, 1);
     const na = ca * va, nb = na * P.b / P.a;
     return { P, ca, va, cb, na, nb, vb: nb / cb };
   };
@@ -812,15 +815,15 @@
         const { P, ca, va, cb, na, nb, vb } = casoNeutra(azar(s + 900), s);
         const coef = P.a === P.b ? 'van 1 a 1' : P.b > P.a ? `cada ${P.acido} pide ${P.b} ${P.base}` : `cada ${P.base} gasta ${P.a} ${P.acido}`;
         return {
-          enunciado: `¿Qué volumen de ${P.base} ${f(cb, 1)} mol/L neutraliza ${f(va, 0)} mL de ${P.acido} ${f(ca, 1)} mol/L? (${P.ec})`,
+          enunciado: `¿Qué volumen de ${P.base} ${f(cb, 3)} mol/L neutraliza ${f(va, 0)} mL de ${P.acido} ${f(ca, 3)} mol/L? (${P.ec})`,
           pasos: [
             { tipo: 'pide', texto: ['Piden ', V, ` de ${P.base}: el volumen que gasta todo el ácido sin que sobre base.`] },
-            { tipo: 'datos', texto: `${f(va, 0)} mL de ${P.acido} a ${f(ca, 1)} mol/L, y la base a ${f(cb, 1)} mol/L. En la ecuación, ${coef}.`, ecuacion: [P.ec] },
+            { tipo: 'datos', texto: `${f(va, 0)} mL de ${P.acido} a ${f(ca, 3)} mol/L, y la base a ${f(cb, 3)} mol/L. En la ecuación, ${coef}.`, ecuacion: [P.ec] },
             { tipo: 'regla', texto: 'Paso cada volumen a moles con n = c · V. La ecuación balanceada dice cuántos moles de base van por cada mol de ácido.',
               ecuacion: [n, ' = ', c, ' · ', V, '   ·   ', { frac: [{ sub: [n, 'ácido'] }, String(P.a)] }, ' = ', { frac: [{ sub: [n, 'base'] }, String(P.b)] }] },
             { tipo: 'cuentas', texto: 'Moles de ácido, después moles de base con los coeficientes, y al final el volumen de base.',
-              ecuacion: [{ sub: [n, 'ácido'] }, ` = ${f(ca, 1)} · ${f(va, 0)} = ${f(na, 2)} mmol   →   `, { sub: [n, 'base'] }, ` = ${f(na, 2)} · ${P.b}/${P.a} = ${f(nb, 2)} mmol   →   `, V, ` = ${f(nb, 2)} / ${f(cb, 1)} = ${f(vb, 1)} mL`] },
-            { tipo: 'sentido', texto: `Milimoles entre mol/L da mililitros. De vuelta: ${f(cb, 1)} · ${f(vb, 1)} ≈ ${f(cb * vb, 2)} mmol de base, lo que pide la ecuación.` },
+              ecuacion: [{ sub: [n, 'ácido'] }, ` = ${f(ca, 3)} · ${f(va, 0)} = ${f(na, 3)} mmol   →   `, { sub: [n, 'base'] }, ` = ${f(na, 3)} · ${P.b}/${P.a} = ${f(nb, 3)} mmol   →   `, V, ` = ${f(nb, 3)} / ${f(cb, 3)} = ${f(vb, 1)} mL`] },
+            { tipo: 'sentido', texto: `Milimoles entre mol/L da mililitros. De vuelta: ${f(cb, 3)} · ${f(vb, 1)} ≈ ${f(cb * vb, 2)} mmol de base, lo que pide la ecuación.` },
           ],
           respuesta: [V, ` = ${f(vb, 1)} mL de ${P.base}`],
         };
@@ -831,13 +834,15 @@
       generar(s) {
         const { P, ca, va, cb, na, nb, vb } = casoNeutra(azar(s), s);
         return {
-          pregunta: [`¿Qué volumen de ${P.base} ${f(cb, 1)} mol/L neutraliza ${f(va, 0)} mL de ${P.acido} ${f(ca, 1)} mol/L? (${P.ec})`],
+          pregunta: [`¿Qué volumen de ${P.base} ${f(cb, 3)} mol/L neutraliza ${f(va, 0)} mL de ${P.acido} ${f(ca, 3)} mol/L? (${P.ec})`],
           opciones: opciones(vb, [
             { id: 'sin-coef', valor: na / cb, error: 'QM-COEF', siFuera: 'Eso supone relación 1 a 1. Revisa los coeficientes.' },
             { id: 'inv-coef', valor: na * P.a / P.b / cb, error: 'QM-COEF', siFuera: 'Eso usa los coeficientes al revés.' },
-            { id: 'c1v1', valor: ca * va * cb, error: 'QM-C1V1', siFuera: 'Eso multiplica las concentraciones; se dividen los moles entre c.' },
+            // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q14): con el Ca(OH)₂ diluido, el producto de las concentraciones daría «0 mL»; ahí el distractor es la dilución al revés.
+            P.diluida ? { id: 'c1v1', valor: cb * va / ca, error: 'QM-C1V1', siFuera: 'Eso usa la fórmula de la dilución al revés. Aquí hay reacción: se igualan moles con los coeficientes.' }
+              : { id: 'c1v1', valor: ca * va * cb, error: 'QM-C1V1', siFuera: 'Eso multiplica las concentraciones; se dividen los moles entre c.' },
           ], x => `${f(x, 1)} mL`),
-          solucion: { texto: `${f(na, 2)} mmol de ácido piden ${f(nb, 2)} mmol de base.`, ecuacion: [V, ` = ${f(nb, 2)} / ${f(cb, 1)} = ${f(vb, 1)} mL`] },
+          solucion: { texto: `${f(na, 3)} mmol de ácido piden ${f(nb, 3)} mmol de base.`, ecuacion: [V, ` = ${f(nb, 3)} / ${f(cb, 3)} = ${f(vb, 1)} mL`] },
         };
       },
     },
