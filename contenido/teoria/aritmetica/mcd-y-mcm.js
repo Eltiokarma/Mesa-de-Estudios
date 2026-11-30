@@ -487,6 +487,8 @@
     // llena la pantalla sin sobrante es el MCD del ancho y del alto (turquesa, como el trozo de cinta); con el mismo
     // cuadrado, un video 16:9 deja libres 4 columnas, las bandas negras. Datos: ficha del Samsung Galaxy A03 (720 × 1600,
     // 20:9) y los formatos 720p y 1440p (16:9). No repite rollos, bolsas, cartones, terrenos ni tablas de los ejemplos.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado con la ficha de
+    // Samsung Perú (720 × 1600); no se vio la caja, así que «la caja anuncia» pasa a «su ficha técnica indica».
     mundo: (() => {
       const W = 1600, H = 720, g = mcd(W, H), V = 1280, gv = mcd(V, H), M2 = [2560, 1440], g2 = mcd(...M2);
       const cols = W / g, filas = H / g, colsV = V / gv, libres = cols - colsV;
@@ -507,7 +509,7 @@
       return {
         hecho: `El ${cols}:${filas} de tu celular sale del MCD`,
         parrafos: [
-          [`La caja del Samsung Galaxy A03, un celular de gama baja, anuncia una pantalla de ${W} × ${H} píxeles con forma ${cols}:${filas}. `,
+          [`La ficha técnica del Samsung Galaxy A03, un celular de gama baja, indica una pantalla de ${W} × ${H} píxeles, con forma ${cols}:${filas}. `,
             'Ese par sale del cuadrado más grande que llena la pantalla sin sobrante, el MCD del ancho y del alto:',
             { linea: [`MCD(${W}, ${H}) = `, dv(String(g))] },
             { linea: [`${W} = ${cols} × `, dv(String(g)), SEP, `${H} = ${filas} × `, dv(String(g))] },
@@ -527,7 +529,7 @@
           ],
           porque: `El mayor número que divide exacto a ${M2[0]} y a ${M2[1]} es ${g2}: caben ${M2[0] / g2} cuadrados a lo largo y ${M2[1] / g2} a lo ancho. Por eso un video ${colsV}:${filas} llena ese monitor sin bandas negras.`,
         },
-        fuente: 'Samsung Galaxy A03: 720 × 1600 píxeles, 20:9 (GSMArena); formatos 720p y 1440p, 16:9 (Wikipedia, «720p» y «1440p»).',
+        fuente: 'Samsung Perú, ficha del Galaxy A03: 720 × 1600 píxeles; formatos 720p y 1440p, 16:9 (Wikipedia, «720p» y «1440p»).',
       };
     })(),
     // Así se resuelve (auditoría, M3): la mayor cantidad de bolsas iguales con dos sabores, que es el MCD, y qué lleva cada
@@ -1337,11 +1339,13 @@
     // y corona B, A = MCD × p y B = MCD × q: cada diente del piñón toca q dientes distintos de la corona, y el mismo par
     // vuelve a tocarse cuando pasan MCM = MCD × p × q dientes. Con 41 y 11 (relación 3,73), el MCD es 1 y cada diente
     // toca los 41; con 44 y 11 tocaría siempre los mismos 4. MCD en turquesa y MCM en violeta, como en la regla.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado. El título decía
+    // «se gasta pareja», que suena a garantía; ahora «reparte el desgaste», que es lo que la propiedad favorece.
     mundo: (() => {
       const P = 11, C = 41, g = mcd(P, C), M = mcm(P, C), C2 = 44, g2 = mcd(P, C2);
       const a = 8, b = 30, ga = mcd(a, b), pa = a / ga, qa = b / ga;
       return {
-        hecho: `La corona de ${C} dientes se gasta pareja`,
+        hecho: `La corona de ${C} dientes reparte el desgaste`,
         parrafos: [
           [`En el diferencial de un auto, un engranaje chico, el piñón, hace girar a uno grande, la corona; en la relación de 3,73, la corona tiene ${C} dientes y el piñón, ${P}. `,
             `Como son PESI, su MCD es 1, y el mismo par de dientes vuelve a tocarse cuando pasan tantos dientes como su MCM:`,
@@ -1730,13 +1734,17 @@
     // calle Capón. El tronco sale del resto entre 10 y el animal, del resto entre 12; la rata de madera, que abre el ciclo,
     // deja resto 4 con los dos, así que N − 4 es múltiplo del MCM, 60. Consecuencia: el kanreki japonés, el cumpleaños 60.
     // Lo que sobra en naranja y el MCM en violeta, como en la regla. No repite caramelos ni bolsitas de doña Juana.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): el año chino no empieza el
+    // 1 de enero, así que la pregunta dice ahora «el año chino que empezó en 1966». La nota de Andina anunciaba los actos
+    // en Capón para el 17 de febrero; no certifica que se hicieron, y el párrafo 1 dice que se preparó la fiesta. La
+    // fuente del ciclo pasa al Observatorio de Hong Kong. Cuentas sin cambio: 1984 − 4 = 1980 = 60 × 33; 1966 + 60 = 2026.
     mundo: (() => {
       const N = 1984, r = N % 10, M = mcm(10, 12), F = 1966, F2 = F + M;
       return {
         hecho: `El calendario chino vuelve a empezar cada ${M} años`,
         parrafos: [
-          ['En febrero de 2026, la calle Capón, del Barrio Chino de Lima, recibió el año del caballo de fuego. ',
-            'El calendario chino nombra cada año con dos listas que avanzan juntas: el tronco, que lleva un elemento como la madera o el fuego, sale del resto de dividir el año entre 10, y el animal, del resto entre 12.'],
+          ['En febrero de 2026, la calle Capón, del Barrio Chino de Lima, se preparó para el año del caballo de fuego. ',
+            'El calendario chino nombra cada año con dos listas que avanzan juntas: el tronco, que lleva un elemento como el fuego, sale del resto de dividir el año entre 10, y el animal, del resto entre 12.'],
           [`El ciclo empieza con la rata de madera, que cae en los años que dejan resto ${r} con los dos divisores, como ${N}:`,
             { linea: [`${N} = 10 × ${(N - r) / 10} + `, sb(String(r)), SEP, `${N} = 12 × ${(N - r) / 12} + `, sb(String(r))] },
             `Si se quita ese ${r}, queda un múltiplo de 10 y de 12, y por lo tanto de su MCM, así que cada año N de la rata de madera tiene esta forma:`,
@@ -1744,7 +1752,7 @@
           [`Por eso una persona cumple ${M} años en un año con el mismo nombre que el año en que nació, y en Japón ese cumpleaños tiene nombre propio, kanreki, que quiere decir «regreso del calendario».`],
         ],
         pregunta: {
-          texto: `Quien nació en ${F}, otro año del caballo de fuego, ¿en qué año volvió a vivir un año del caballo de fuego?`,
+          texto: `Quien nació en el año chino que empezó en ${F}, otro año del caballo de fuego, ¿en qué año volvió a vivir uno igual?`,
           opciones: [
             { id: 'c', texto: `En ${F2}`, correcta: true },
             { id: 'animal', texto: `En ${F + 12}`, error: 'AT-RESTO-SOLO-12',
@@ -1756,7 +1764,7 @@
           ],
           porque: `Un año del caballo de fuego deja con 10 y con 12 los mismos restos que ${F}, así que la diferencia es múltiplo de 10 y de 12. La menor es el MCM, ${M}, y ${F} + ${M} = ${F2}.`,
         },
-        fuente: 'Ciclo de 60 años y kanreki: Wikipedia, «Sexagenary cycle» y «Sixtieth birthday in the Sinosphere»; Año Nuevo chino 2026 en Capón: Andina.',
+        fuente: 'Ciclo de 60 años: Observatorio de Hong Kong, «Heavenly Stems and Earthly Branches»; kanreki: Wikipedia; Capón 2026: Andina.',
       };
     })(),
     // Así se resuelve (auditoría, M3): cuántos números de dos cifras dejan el mismo resto. «Ahora tú» pide el menor con el
@@ -2129,18 +2137,22 @@
     // Revisión del Escribidor Escribano (28 nov): el párrafo 2 decía que la NASA arma el HLS «por eso», por las nubes
     // del altiplano; ahora las nubes del altiplano son el ejemplo y el HLS, lo que hace la NASA. Cuentas rehechas:
     // MCM(16, 5) = 80, 5 + 16 − 1 = 20; con Landsat 8 y 9, MCM(8, 5) = 40, 10 + 16 − 2 = 24.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): 16 y 5 días son períodos
+    // nominales; las fechas reales sobre una chacra dependen de la latitud, el solapamiento y las nubes, y la NASA no
+    // publica esa secuencia exacta para HLS. Ahora el texto dice que la cuenta toma los períodos como calendarios
+    // exactos, y el título dice «dos misiones» (Sentinel-2 es una pareja). Cuentas sin cambio.
     mundo: (() => {
       const A = 16, B = 5, L = mcm(A, B), nA = L / A, nB = L / B, nAB = L / L, tot = nA + nB - nAB;
       const A2 = 8, M2 = mcm(A2, B), nA2 = L / A2, nAB2 = L / M2, tot2 = nA2 + nB - nAB2;
       return {
-        hecho: 'Dos satélites juntos fotografían tu chacra más seguido',
+        hecho: 'Dos misiones juntas fotografían tu chacra más seguido',
         parrafos: [
           [`Para seguir desde el espacio cómo crece un cultivo se usan fotos gratuitas: el satélite Landsat 8 pasa sobre un mismo lugar cada ${A} días, y la pareja de satélites Sentinel-2, cada ${B}. `,
-            `Los dos pasan el mismo día cada ${L} días, que es su MCM, y en ese tramo los días con foto se cuentan así:`,
+            `Si esos períodos fueran exactos, las misiones coincidirían cada ${L} días, su MCM, y en ese tramo los días con foto se contarían así:`,
             { linea: [`días con foto = ${L} ÷ ${A} + ${L} ÷ ${B} − ${L} ÷ `, ml(String(L))] },
             { linea: [`días con foto = ${nA} + ${nB} − ${nAB} = ${tot}`] }],
-          [`El día en que pasan los dos da una sola fecha con foto, y por eso se resta una vez; juntas, las dos misiones dan una foto cada ${L / tot} días en promedio. `,
-            'Las nubes tapan muchas fotos, como en las lluvias del altiplano, y por eso conviene juntar las dos misiones, como hace la NASA con su producto HLS.'],
+          [`El día en que pasan las dos da una sola fecha con foto, y por eso se resta una vez; juntas dan una foto cada ${L / tot} días en promedio. `,
+            'Las fechas reales cambian con la latitud y las nubes tapan muchas fotos, como en las lluvias del altiplano; por eso la NASA junta las dos misiones en su producto HLS.'],
         ],
         pregunta: {
           texto: `El Landsat 9 se sumó al Landsat 8, y entre los dos pasan cada ${A2} días. Con Sentinel-2, que pasa cada ${B}, ¿cuántos días de cada ${L} tienen al menos una foto?`,
@@ -2155,7 +2167,7 @@
           ],
           porque: `Landsat pasa ${nA2} veces y Sentinel-2, ${nB}. Pasan juntos en los múltiplos del MCM de ${A2} y ${B}, que caben ${nAB2} veces en ${L} días, y ${nA2} + ${nB} − ${nAB2} = ${tot2}.`,
         },
-        fuente: 'Revisitas de Landsat 8 y 9 (16 y 8 días) y de Sentinel-2 (5 días): Li y Roy (2017), Remote Sensing; NASA Earthdata, proyecto HLS.',
+        fuente: 'Revisitas nominales de Landsat 8 y 9 (16 y 8 días) y de Sentinel-2 (5 días): Li y Roy (2017), Remote Sensing; NASA, proyecto HLS.',
       };
     })(),
     // Así se resuelve (auditoría, M3): cuántos son múltiplos de A pero no de B, sin premios de por medio. «Ahora tú» pide
@@ -2530,6 +2542,9 @@
     // equinoccio observado (Heydari-Malayeri, 2004): el porque lo dice con cautela. Las cuentas de Euclides, rehechas:
     // 86 400 = 4 × 20 925 + 2700; 20 925 = 7 × 2700 + 2025; 2700 = 2025 + 675; 2025 = 3 × 675; [4; 7, 1, 3] = 128/31;
     // [4; 7, 1] = 33/8; [4; 7] = 29/7.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): 365 d 5 h 48 min 45 s es una
+    // aproximación del año trópico medio, y el ciclo de 33 años no es una regla exacta del calendario iraní, que sigue
+    // el equinoccio. El párrafo 1 dice «en promedio, unos» y el porque, que el ciclo aproxima ese calendario.
     mundo: (() => {
       const DIA = 86400, EXTRA = 5 * 3600 + 48 * 60 + 45, qs = [], filas = [];
       let x = DIA, y = EXTRA;
@@ -2540,12 +2555,12 @@
       return {
         hecho: `El juliano ponía un bisiesto de más cada ${num} años`,
         parrafos: [
-          [`El año de las estaciones dura 365 días, 5 horas, 48 minutos y 45 segundos, y ese pedazo de día que sobra es el que obliga a poner años bisiestos. `,
+          [`El año de las estaciones dura en promedio unos 365 días, 5 horas, 48 minutos y 45 segundos, y ese pedazo de día que sobra es el que obliga a poner años bisiestos. `,
             'Si mides el día con ese pedazo, y después el pedazo con lo que sobró, como en el algoritmo de Euclides, salen estas divisiones, todo en segundos:',
             ...filas.map(linea)],
           [`Los cocientes ${qs.slice(0, -1).join(', ')} y ${qs[qs.length - 1]} arman la fracción continua de un día entre el pedazo:`,
             { linea: [{ frac: [fn(DIA), fn(EXTRA)] }, ' = ', ...escalera(qs), ' = ', { frac: [String(num), String(den)] }] },
-            `Eso quiere decir que cada ${num} años se juntan ${den} días enteros, y el calendario juliano, que se quedó con el primer cociente, ponía un bisiesto cada ${qs[0]} años: ${num / qs[0]} en ${num} años, uno de más.`],
+            `Con esa medida, cada ${num} años se juntan ${den} días enteros, y el calendario juliano, que se quedó con el primer cociente, ponía un bisiesto cada ${qs[0]} años: ${num / qs[0]} en ${num} años, uno de más.`],
           ['Ese día de más se fue sumando, y hacia 1582 el equinoccio de marzo ya caía el 11, diez días antes que en el año 325. Para devolverlo a su fecha se quitaron 10 días del calendario: al jueves 4 de octubre le siguió el viernes 15.'],
         ],
         pregunta: {
@@ -2559,9 +2574,9 @@
             { id: 'primero', texto: `1 bisiesto cada ${qs[0]} años`, error: 'AT-EUC-PRIMERO',
               siFuera: `Es cierto que el primer cociente, ${qs[0]}, da la regla del juliano. Pero los cocientes que siguen la corrigen, y por eso la escalera con tres cocientes da otro número.` },
           ],
-          porque: `Con ${qs.slice(0, 3).join(', ')}, la escalera es ${qs[0]} + 1/(${qs[1]} + 1/${qs[2]}), que vale ${n3}/${d3}: ${d3} bisiestos cada ${n3} años. Es el ciclo de ${n3} años con que se suele calcular el calendario iraní.`,
+          porque: `Con ${qs.slice(0, 3).join(', ')}, la escalera es ${qs[0]} + 1/(${qs[1]} + 1/${qs[2]}), que vale ${n3}/${d3}: ${d3} bisiestos cada ${n3} años. Es un ciclo de ${n3} años que aproxima el calendario iraní, fijado por el equinoccio.`,
         },
-        fuente: 'Año trópico de 365,24219 días (5 h 48 min 45 s) y reforma de 1582: Britannica, «Calendar»; ciclo iraní de 33 años: Heydari-Malayeri (2004).',
+        fuente: 'Año trópico medio de unos 365,24219 días y reforma de 1582: Britannica, «Calendar»; calendario iraní: Heydari-Malayeri (2004).',
       };
     })(),
     // Así se resuelve: el MCD de dos números grandes por divisiones sucesivas, con la fracción continua al final. «Ahora
