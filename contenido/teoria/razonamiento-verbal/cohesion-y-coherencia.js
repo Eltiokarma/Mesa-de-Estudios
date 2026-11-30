@@ -739,17 +739,20 @@
   // el nombre más cercano, y repetir no hace falta porque el sentido elige: el caso contrario al de la idea 3).
   const PREGUNTA_WINOGRAD = papel('cartel', 'Oración de ejemplo del desafío de Winograd, en español', 'Pregunta de ejemplo', 'los organizadores', 'los programas', [
     oracion('g1', '[p:Los concejales] les negaron el permiso [q:a los manifestantes] porque [w:ellos] temían la violencia.')]);
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el 58 % fue en la
+  // primera ronda, de 60 preguntas de pronombres (PDP), no de esquemas de Winograd; el 91 % es de 21 personas en otro
+  // conjunto de preguntas. «Turistas» es la lectura con más sentido, no una necesidad lógica: la pregunta lo dice así.
   const MUNDO_2 = {
     hecho: 'Los pronombres que las computadoras no sabían leer',
     parrafos: [
-      'En 2016, en Nueva York, se hizo la primera competencia del desafío de Winograd, que mide si un programa entiende lo que lee. Cada pregunta trae un pronombre que concuerda con dos nombres, y solo el sentido decide su referente. El mejor programa acertó el 58 %; un grupo de personas, en una prueba aparte, acertó el 91 %.',
+      'En 2016, en Nueva York, se hizo la primera competencia del desafío de Winograd, que mide si un programa entiende lo que lee. En su primera ronda, cada pregunta traía un pronombre con varios referentes posibles, y el sentido decidía cuál era. El mejor programa acertó el 58 %; en otra prueba parecida, 21 personas acertaron el 91 %.',
       ['La oración de ejemplo del desafío dice, en español, «Los concejales les negaron el permiso a los manifestantes porque ellos temían la violencia». El pronombre «ellos» concuerda con los dos grupos, y el sentido elige a uno:',
         { linea: [{ negrita: 'ellos' }, ' → ', cubre('los concejales'), ': temían la violencia'] },
         'Si «temían» se cambia por «promovían», el referente pasa a ser los manifestantes, y ninguna otra palabra de la oración cambia.'],
     ],
     figura: { pieza: 'rv-soporte', datos: PREGUNTA_WINOGRAD, estado: { marcas: { g1p: 'i', g1q: 'o', g1w: 'f' } } },
     pregunta: {
-      texto: 'Una vecina cuenta: «Los turistas les compraron agua a los ambulantes porque ellos tenían sed». ¿A quién se refiere «ellos»?',
+      texto: 'Una vecina cuenta: «Los turistas les compraron agua a los ambulantes porque ellos tenían sed». ¿A quién se refiere «ellos», con más sentido?',
       opciones: opciones('A los turistas, que compraron el agua', [
         ['A los ambulantes, el nombre más cercano', 'RV27', 'Los ambulantes están justo antes de «ellos» y concuerdan, es cierto. Pero puestos en su lugar no dan sentido: quien tiene sed es quien compra el agua, no quien la ofrece.'],
         ['A los dos grupos, porque concuerda con ambos', 'RVK6', 'Viste bien que «ellos» concuerda con los turistas y con los ambulantes. Pero la concordancia solo descarta; entre los dos que quedan decide el sentido, y la sed explica la compra de los turistas.'],
@@ -757,7 +760,7 @@
       ]),
       porque: 'Los dos grupos concuerdan con «ellos», así que decide el sentido: puestos en lugar del pronombre, solo los turistas explican la compra, porque quien tiene sed compra agua.',
     },
-    fuente: 'Davis, Morgenstern y Ortiz, «The First Winograd Schema Challenge at IJCAI-16», AI Magazine (2017). La pregunta es un ejemplo propio.',
+    fuente: 'E. Davis, «The Winograd Schema Challenge» (NYU, 2016); Davis, Morgenstern y Ortiz, pruebas con 21 personas (2016). La pregunta es propia.',
   };
 
   const referencia = {
@@ -1487,6 +1490,8 @@
   const VERSIONES = { soporte: 'mural', lugar: 'El experimento, adaptado al español', hojas: [
     { id: 'a', titulo: 'Versión 1', de: 'los psicólogos', para: 'el lector', oraciones: ors('a', ['Sacamos [p:la gaseosa] del auto.', '[q:La gaseosa] estaba tibia.']) },
     { id: 'b', titulo: 'Versión 2', de: 'los psicólogos', para: 'el lector', oraciones: ors('b', ['Revisamos las cosas del paseo.', '[q:La gaseosa] estaba tibia.']) }] };
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): el experimento mide
+  // una demora media (835 frente a 1016 ms, 181 ms en el experimento I), no un costo fijo que se suma en todo texto.
   const MUNDO_4 = {
     hecho: 'Lo que nadie presentó se entiende más lento',
     parrafos: [
@@ -1494,7 +1499,7 @@
       ['En la segunda versión, la oración parte de «la gaseosa» como si el lector ya la conociera, y el lector tiene que armar un puente por su cuenta:',
         { linea: ['ya dicha: ', cubre('la gaseosa'), ' → se entiende enseguida'] },
         { linea: ['sin presentar: ', prop('la gaseosa'), ' → hay que suponer de dónde sale'] },
-        'Cada puente cuesta una fracción de segundo, y en un texto largo esas demoras se van sumando.'],
+        'En esas pruebas, armar el puente hizo que la oración se entendiera, en promedio, casi dos décimas de segundo más tarde.'],
     ],
     figura: { pieza: 'rv-soporte', datos: VERSIONES, estado: { marcas: { a1p: 'i', a2q: 'i', b2q: 'o' } } },
     pregunta: {
@@ -1505,7 +1510,7 @@
       ]),
       porque: 'La oración de la helada parte de la chompa, que la primera ya presentó, y le agrega algo nuevo: que abriga. Las otras parten de algo que nadie nombró, y el lector tiene que suponer de dónde sale.',
     },
-    fuente: 'Haviland y Clark, «What\'s new? Acquiring new information as a process in comprehension» (1974), experimento con lectores.',
+    fuente: 'Haviland y Clark, «What\'s new? Acquiring new information as a process in comprehension» (1974), experimento I.',
   };
 
   const progresion = {
