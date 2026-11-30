@@ -343,12 +343,13 @@
       pregunta: ['El ', x1, ' y el ', x2, ` son átomos neutros del ${nom}. ¿Cómo son sus reacciones químicas, comparadas?`],
       datos: [`Z del ${nom} = ${z}`, 'Una reacción química depende de los electrones', DF1.neutro],
       opciones: [
-        { id: 'c', texto: 'Iguales: tienen los mismos electrones', correcta: true },
-        { id: 'n', texto: 'Distintas: tienen distintos neutrones', error: 'QM-ISOTOPO-REACCIONA', siFuera: `Es cierto que sus neutrones son distintos. Pero los neutrones están en el núcleo, y en una reacción solo participan los electrones, que en los dos son ${z}.` },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q40): los isótopos reaccionan casi igual, no exactamente igual (efecto isotópico).
+        { id: 'c', texto: 'Casi iguales: tienen los mismos electrones', correcta: true },
+        { id: 'n', texto: 'Distintas: tienen distintos neutrones', error: 'QM-ISOTOPO-REACCIONA', siFuera: `Es cierto que sus neutrones son distintos. Pero los neutrones están en el núcleo, y en una reacción participan los electrones, que en los dos son ${z}; la masa extra solo cambia un poco la rapidez.` },
         { id: 'uno', texto: 'Solo reacciona el más liviano', error: 'QM-ISOTOPO-UNO', siFuera: `Es cierto que uno tiene más masa. Pero esa masa extra está en el núcleo, y una reacción solo mueve electrones; como los dos tienen ${z}, los dos reaccionan.` },
         { id: 'nada', texto: 'Distintas: son elementos distintos', error: 'QM-ISOTOPO-ELEMENTO', siFuera: `Sería así si cambiara Z, porque Z decide el elemento. Los dos tienen Z = ${z}, así que los dos son ${nom} y reaccionan como ${nom}.` },
       ],
-      solucion: { texto: `Tienen el mismo Z y, como son neutros, ${z === 1 ? 'el mismo electrón' : `los mismos ${z} electrones`}: por eso reaccionan igual.`, ecuacion: [e, ` = ${z} en los dos`] },
+      solucion: { texto: `Tienen el mismo Z y, como son neutros, ${z === 1 ? 'el mismo electrón' : `los mismos ${z} electrones`}: por eso reaccionan casi igual. La masa distinta del núcleo solo cambia un poco la rapidez de algunas reacciones.`, ecuacion: [e, ` = ${z} en los dos`] },
     };
   }
   // Pares de núclidos neutros y qué son: isótopos (mismo Z), isóbaros (mismo A) o isótonos (mismo N).
@@ -676,7 +677,8 @@
     },
     regla: {
       // Ronda 2 del lector en frío: cada familia con su ejemplo (los del glosario y de «Mira»).
-      texto: 'Z, que cuenta los protones, decide el elemento: un átomo que gana o pierde electrones sigue siendo ese elemento, pero queda con carga: es un ion. Los isótopos tienen el mismo Z y reaccionan igual (¹²C y ¹⁴C); los isóbaros, el mismo A (¹⁴C y ¹⁴N); los isótonos, el mismo N (¹³C y ¹⁴N), y los isoelectrónicos, los mismos electrones.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q40): «reaccionan casi igual», no «igual».
+      texto: 'Z, que cuenta los protones, decide el elemento: un átomo que gana o pierde electrones sigue siendo ese elemento, pero queda con carga: es un ion. Los isótopos, de igual Z, reaccionan casi igual (¹²C y ¹⁴C); los isóbaros, el mismo A (¹⁴C y ¹⁴N); los isótonos, el mismo N (¹³C y ¹⁴N), y los isoelectrónicos, los mismos electrones.',
       ecuacion: [A, ' = ', { llave: [Z], nota: 'protones', color: 'c-o' }, ' + ', { llave: [N], nota: 'neutrones', color: 'c-i' }, '   ·   ',
         { llave: ['carga'], nota: 'con signo', color: 'c-h' }, ' = ', Z, ' − ', { llave: [e], nota: 'electrones', color: 'c-f' }],
       condicion: 'el cambio es una reacción química, en la que el átomo solo gana o pierde electrones; el núcleo cambia únicamente en procesos nucleares, y entonces sí cambia el elemento, como el ¹⁴C que pasa a ¹⁴N.',
@@ -827,7 +829,9 @@
   }
   // Bohr solo como idea: subir de nivel cuesta energía; bajar la suelta como luz de un color fijo.
   function casoBohr(r) {
-    const [a, b] = r.de([[3, 2], [2, 1], [4, 2], [1, 3], [2, 4], [4, 1], [1, 2], [5, 2]]), baja = a > b;
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q46): las bajadas terminan en el nivel 2, que dan luz visible;
+    // las que terminan en el 1 son ultravioletas y no tienen color.
+    const [a, b] = r.de([[3, 2], [6, 2], [4, 2], [1, 3], [2, 4], [5, 2], [1, 2], [2, 3]]), baja = a > b;
     const ops = baja ? [
       { id: 'c', texto: 'Suelta energía: luz de un color fijo', correcta: true },
       { id: 'sube', texto: 'Absorbe energía', error: 'QM-BOHR-SUBE', siFuera: 'Es cierto que la energía cambia. Pero al bajar a un nivel de menos energía, al electrón le sobra energía y la suelta como luz; absorber energía es lo que pasa al subir.' },
@@ -893,9 +897,11 @@
       solucion: [{ texto: 'Si el átomo solo tuviera electrones, sería negativo. Para ser neutro necesita una carga positiva igual: Thomson la repartió en una esfera.' }],
       respuesta: 'Para compensar la carga de los electrones: el átomo es neutro' },
     { nivel: 1, titulo: 'Un salto hacia abajo',
-      enunciado: 'Según Bohr, un electrón del hidrógeno baja del nivel 2 al nivel 1. ¿Suelta energía o la absorbe?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q46): el salto 2 → 1 suelta ultravioleta (unos 122 nm), que no se ve;
+      // el ejemplo usa el 3 → 2, que sí da luz visible, roja.
+      enunciado: 'Según Bohr, un electrón del hidrógeno baja del nivel 3 al nivel 2. ¿Suelta energía o la absorbe?',
       datos: ['Para Bohr, un nivel más alto tiene más energía', 'La luz lleva energía'],
-      solucion: [{ texto: 'Baja a un nivel de menos energía: le sobra la diferencia y la suelta como luz de un color fijo.' }],
+      solucion: [{ texto: 'Baja a un nivel de menos energía: le sobra la diferencia y la suelta como luz de un color fijo, roja.' }],
       respuesta: 'Suelta energía, como luz de un color fijo' },
     { nivel: 1, titulo: 'Órbita u orbital',
       enunciado: 'En el modelo actual, ¿el electrón sigue un camino fijo alrededor del núcleo?',
@@ -930,12 +936,13 @@
       respuesta: 'Casi ninguna pasaría: no coincide con lo que se vio' },
     { nivel: 2, titulo: 'Dos saltos de Bohr',
       enunciado: 'Según Bohr, un electrón baja del nivel 4 al 2 y después del 2 al 1. ¿Cuántas veces suelta luz?',
-      datos: ['Para Bohr, un nivel más alto tiene más energía', 'Cada salto hacia abajo suelta luz de un color fijo'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q46): el 4 → 2 da luz visible y el 2 → 1, ultravioleta.
+      datos: ['Para Bohr, un nivel más alto tiene más energía', 'Cada salto hacia abajo suelta luz de una energía fija, visible o no'],
       solucion: [
-        { texto: 'Del 4 al 2 baja: suelta luz de un color. Del 2 al 1 vuelve a bajar: suelta luz de otro color.' },
-        { texto: 'Son dos saltos distintos, con energías distintas: dos colores fijos.' },
+        { texto: 'Del 4 al 2 baja: suelta luz visible, de un color fijo. Del 2 al 1 vuelve a bajar: suelta luz ultravioleta, que no se ve.' },
+        { texto: 'Son dos saltos distintos, con energías distintas: dos luces, cada una con su energía fija.' },
       ],
-      respuesta: 'Dos veces, cada una de un color fijo' },
+      respuesta: 'Dos veces, cada una con su energía fija' },
     // Apertura (28 nov, docs/etapa9/aperturas-para-la-teoria.md): cada elemento tiene sus propios niveles y por eso su propia
     // luz (prueba de llama: sodio amarillo, estroncio rojo). Reemplaza al de «Los modelos en orden»: el orden por años
     // sigue en Mira y en los de nivel 3.

@@ -211,7 +211,7 @@ function esperada(q) {
   if ((m = /El ion ([⁰-⁹¹²³]+)([A-Z][a-z]?)([¹²³]?[⁺⁻]) tiene Z = (\d+)\. ¿Cuántos neutrones/u.exec(q))) return String(desup(m[1]) - +m[4]);
   if ((m = /El ion ([⁰-⁹¹²³]+)([A-Z][a-z]?)([¹²³]?[⁺⁻]) tiene Z = (\d+)\. ¿Cuántos electrones/u.exec(q))) return String(+m[4] - cargaDe(m[3]));
   if (/son isótopos del .*¿Qué tienen igual/.test(q)) return 'Protones y electrones';
-  if (/¿Cómo son sus reacciones/.test(q)) return 'Iguales: tienen los mismos electrones';
+  if (/¿Cómo son sus reacciones/.test(q)) return 'Casi iguales: tienen los mismos electrones'; // Auditoría conceptual (30 nov, A-quimica.md, Q40)
   if ((m = /el ([⁰-⁹¹²³]+)([A-Z][a-z]?) y el ([⁰-⁹¹²³]+)([A-Z][a-z]?)\?/u.exec(q))) {
     const z1 = Z_DE[m[2]], a1 = desup(m[1]), z2 = Z_DE[m[4]], a2 = desup(m[3]);
     return z1 === z2 ? 'Isótopos' : a1 === a2 ? 'Isóbaros' : a1 - z1 === a2 - z2 ? 'Isótonos' : '?';
