@@ -550,7 +550,7 @@
     figura: { svg: svgLosetas,
       alt: 'Un piso cubierto con copias de una misma loseta de cuatro lados distintos, sin huecos. En el punto del medio se juntan cuatro losetas, y cada una pone ahí una esquina distinta: A, B, C y D.' },
     pregunta: {
-      texto: '¿Cuántas copias de un mismo triángulo, de cualquier forma, se juntan alrededor de un punto del piso sin dejar huecos?',
+      texto: 'Copias de un mismo triángulo, de cualquier forma, cubren un piso giradas media vuelta, como las losetas. ¿Cuántas se juntan en cada punto donde se tocan sus esquinas?',
       opciones: [
         { id: 'c', texto: 'Seis, con cada esquina del triángulo dos veces', correcta: true },
         { id: 'tres', texto: 'Tres, una por cada esquina del triángulo', error: 'GE-POL-media-vuelta',
@@ -560,9 +560,12 @@
         { id: 'equi', texto: 'Ninguna, salvo que el triángulo sea equilátero', error: 'GE-POL-solo-regular',
           siFuera: 'Con el equilátero sale fácil, porque sus esquinas miden 60°. Pero cualquier triángulo encaja: sus tres ángulos suman 180°, y dos veces cada uno llenan la vuelta.' },
       ],
-      porque: 'Los ángulos de un triángulo suman (3 − 2) · 180° = 180°, media vuelta. Para llenar los 360° alrededor del punto hacen falta dos esquinas de cada tipo: seis triángulos.',
+      porque: 'Los ángulos de un triángulo suman (3 − 2) · 180° = 180°, media vuelta. En ese piso, los 360° alrededor del punto se llenan con dos esquinas de cada tipo: seis triángulos.',
     },
-    fuente: 'Todo cuadrilátero cubre el plano: cut-the-knot, «Simple quadrilaterals tessellate the plane». Pentágonos: Rao (2017), en Quanta Magazine.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): seis vale en el piso armado con
+    // medias vueltas, no en todo piso de triángulos (cuatro rectángulos pueden juntar sus ángulos rectos); la pregunta lo dice.
+    // La fuente pasa al trabajo original de Rao.
+    fuente: 'Todo triángulo y todo cuadrilátero cubren el plano; los pentágonos convexos, solo 15 familias: M. Rao, «Exhaustive search…» (2017).',
   };
 
   // Idea 2: el inglete de un marco. Fine Woodworking (2011): medio grado de error en los ocho cortes de un marco
@@ -592,15 +595,15 @@
   const MUNDO2 = {
     hecho: 'Medio grado de error en cada inglete abre el marco',
     parrafos: [
-      'Para armar un marco de cuadro, el carpintero corta las puntas de las cuatro varillas a 45°, con una sierra de ingletes. Si la sierra está desviada medio grado, cada corte sale apenas torcido, pero el error no queda repartido entre las esquinas: aparece entero en la última unión que se pega.',
+      'Para armar un marco de cuadro, el carpintero corta las puntas de las cuatro varillas a 45°, con una sierra de ingletes. Si la sierra está desviada medio grado, cada corte sale apenas torcido. Si las uniones que ya se pegaron quedan bien cerradas, el error no se reparte entre las esquinas: aparece entero en la última.',
       ['Al recorrer el borde del marco, en cada esquina se gira un ángulo exterior, y los giros tienen que sumar una vuelta exacta. Si los ocho cortes se desvían medio grado hacia el mismo lado, sus errores se suman en vez de compensarse:',
         { linea: junto([`${ING.cortes} · ${f(ING.error)}° = `, dI(gr(ING.cuna)), '   de diferencia con 360°']) },
-        'Esa diferencia es la rendija en forma de cuña que queda en la última esquina.'],
+        'Esa diferencia es el ángulo de la cuña que queda abierta en la última esquina.'],
     ],
     figura: { svg: svgMarco,
       alt: `Un marco de cuadro hecho con cuatro varillas cortadas a 45° en las puntas. Las uniones cierran bien, salvo la última, que deja una cuña abierta de ${gr(ING.cuna)}, dibujada más grande.` },
     pregunta: {
-      texto: `Un marco de ${ING2.lados} lados lleva ${ING2.cortes} cortes, y todos salen desviados ${gr(ING2.error)} hacia el mismo lado. ¿Qué cuña queda en la última unión?`,
+      texto: `Un marco de ${ING2.lados} lados lleva ${ING2.cortes} cortes, y todos salen desviados ${gr(ING2.error)} hacia el mismo lado. Si las otras uniones quedan bien cerradas, ¿qué cuña queda en la última?`,
       opciones: [
         { id: 'c', texto: `Una cuña de ${gr(ING2.cuna)}`, correcta: true },
         { id: 'esquinas', texto: `Una cuña de ${gr(ING2.lados * ING2.error)}, medio grado por esquina`, error: 'GE-POL-un-corte-por-esquina',
@@ -612,7 +615,9 @@
       ],
       porque: `Los ${ING2.lados} giros del marco tienen que sumar 360°. Cada esquina junta dos cortes desviados, así que su giro se aleja ${gr(2 * ING2.error)}, y en total la diferencia es ${ING2.cortes} · ${f(ING2.error)}° = ${gr(ING2.cuna)}.`,
     },
-    fuente: 'Medio grado en los ocho cortes de un marco deja una cuña de 4°: Fine Woodworking (2011) y Popular Woodworking, sobre ingletes.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el error se junta en la última
+    // unión solo si las anteriores se pegan cerradas; 4° y 6° son el ángulo de la cuña, no su ancho.
+    fuente: 'Error de los cortes de inglete que se junta en la última esquina: Fine Woodworking (2011); Popular Woodworking (2022).',
   };
 
   // Revisión del Escribidor Escribano (29 nov, pase a todas las unidades): se juzgó si es un problema con contexto. Se
@@ -657,7 +662,8 @@
       ],
       porque: `Cada central necesita un cable hasta cada central que no es su vecina, ${RED2} − 3 = ${RED2 - 3}. Como cada cable tiene dos puntas, el total es ${RED2} · ${RED2 - 3} ÷ 2 = ${nDiag(RED2)}.`,
     },
-    fuente: 'Red en anillo y red de malla completa, que une n nodos con n(n − 1)/2 enlaces: Wikipedia, «Network topology» y «Ring network».',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): fuente primaria del anillo protegido.
+    fuente: 'Anillo con ruta de respaldo ante el corte de un enlace: Cisco, «G.8032 Ethernet Ring Protection».',
   };
 
   // Idea 4: el clivaje de los anfíboles (56° y 124°) y de los piroxenos (87° y 93°): Britannica, «amphibole»;
@@ -689,11 +695,11 @@
   const MUNDO4 = {
     hecho: 'Un solo ángulo distingue dos minerales negros de las rocas',
     parrafos: [
-      'En las rocas volcánicas de los Andes, como la andesita, aparecen dos minerales negros que se parecen mucho: la hornblenda, que es un anfíbol, y la augita, que es un piroxeno. Los dos se parten siguiendo planos paralelos en dos direcciones, y en un corte esas grietas dibujan paralelogramos.',
-      ['Las esquinas de esos paralelogramos son la prueba que usan los geólogos para distinguirlos con una lupa. Como los lados de enfrente son paralelos, dos esquinas vecinas suman 180°, así que basta medir una:',
+      'En las rocas volcánicas de los Andes, como la andesita, aparecen dos minerales negros que se parecen mucho: la hornblenda, que es un anfíbol, y la augita, que es un piroxeno. Los dos se parten siguiendo planos paralelos en dos direcciones, y en un corte de través a sus cristales alargados esas grietas dibujan paralelogramos.',
+      ['Las esquinas de esos paralelogramos son una de las pruebas que usan los geólogos para distinguirlos con una lupa. Como los lados de enfrente son paralelos, dos esquinas vecinas suman 180°, así que basta medir una:',
         { linea: junto(['hornblenda:   ', dH(`${CLIV.hor}°`), ' + ', dH(`${180 - CLIV.hor}°`), ' = 180°']) },
         { linea: junto(['augita:   ', dH(`${CLIV.aug}°`), ' + ', dH(`${180 - CLIV.aug}°`), ' = 180°']) },
-        `Una esquina de ${CLIV.hor}° o de ${180 - CLIV.hor}° delata a la hornblenda, y una casi recta delata a la augita.`],
+        `En un corte así, una esquina de ${CLIV.hor}° o de ${180 - CLIV.hor}° apunta a la hornblenda, y una casi recta, a la augita.`],
     ],
     figura: { svg: svgClivaje,
       alt: `Dos paralelogramos de clivaje. El de la hornblenda tiene esquinas de ${CLIV.hor}° y ${180 - CLIV.hor}°; el de la augita, casi un cuadrado, tiene esquinas de ${CLIV.aug}° y ${180 - CLIV.aug}°.` },
@@ -710,6 +716,8 @@
       ],
       porque: `Los lados de enfrente son paralelos, así que cada vecina mide 180° − ${180 - CLIV.hor}° = ${CLIV.hor}° y la de enfrente mide igual que la dada: dando la vuelta, ${CLIV.hor}°, ${180 - CLIV.hor}° y ${CLIV.hor}°.`,
     },
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): los ángulos valen en el corte
+    // de través a los prismas (un corte oblicuo los cambia) y son una pista entre otras, no la identificación entera.
     fuente: 'Clivaje a 56° y 124° en los anfíboles y a 87° y 93° en los piroxenos: Britannica, «amphibole»; Universidad de Minnesota, «Pyroxene».',
   };
 
