@@ -191,3 +191,4 @@ contra los límites semanales de los planes.
 | razonamiento-verbal (revisor: las cinco unidades) | revisión de «En el mundo» | 253 782 | 20 min | 70 herramientas |
 | mesa de Gerson (Doom, rotondas, sorteo de la Champions) | aplicar decisiones | 237 223 | 19 min | 67 herramientas |
 | verificación de fuentes (leyes del Perú, 10 fichas) | aplicar el informe de ChatGPT | 199 624 | 12 min | 51 herramientas |
+| verificación de fuentes (datos y ciencia, 23 fichas) | aplicar el informe de ChatGPT | 270 103 | 27 min | 101 herramientas |
