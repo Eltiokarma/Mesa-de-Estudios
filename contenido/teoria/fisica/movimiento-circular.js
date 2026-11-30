@@ -666,7 +666,8 @@
       texto: 'El ángulo girado θ, medido en radianes, dice cuántos radios mide el arco que recorre un punto. Por eso el camino de un punto a r del eje es s = θ · r: en la rueda de 8 m, girar 2 rad son 16 m. Una vuelta entera mide 2π radios, así que son 2π rad, lo mismo que 360°.',
       // Una igualdad por renglón (lectores en frío, 19 nov): la de la vuelta va en la condición.
       ecuacion: [Ms, ' = ', { llave: [Mth, ' · r'], nota: 'θ en radianes', color: 'c-f' }],
-      condicion: 'θ está en radianes: con grados, θ · r sale unas 57 veces más grande. Si una rueda rueda sin resbalar, avanza lo que mide el arco de su borde; si patina, avanza menos.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F27): con deslizamiento s = θ · r deja de valer en los dos sentidos; una rueda frenada avanza sin girar.
+      condicion: 'θ está en radianes: con grados, θ · r sale unas 57 veces más grande. Si una rueda rueda sin resbalar, avanza lo que mide el arco de su borde; si resbala, ya no: si patina avanza menos, y si va frenada, avanza sin girar.',
     },
     mundo: MUNDO.arco,
     // Así se resuelve: dos preguntas que «Ahora tú» no hace (el radio con el arco, y de radianes a grados).
@@ -1787,7 +1788,9 @@
         { estado: { corte: 1 }, texto: 'Un cuarto de vuelta después sigue a 10 m/s, pero ahora va hacia el norte: la flecha tiene el mismo largo y otra dirección.', ecuacion: [sub(vVec, '2'), ': ', pv('10 m/s'), ' hacia el norte'] },
         { estado: { corte: 2 }, texto: 'Para compararlas, se llevan las dos flechas a un mismo punto, sin girarlas ni cambiarles el largo.' },
         { estado: { corte: 3 }, texto: 'La flecha que va de una punta a la otra es el cambio de velocidad. No es cero, aunque la rapidez sea la misma.', ecuacion: [{ vec: ['Δ', Mv] }, ' = ', sub(vVec, '2'), ' − ', sub(vVec, '1')] },
-        { estado: { corte: 4 }, texto: 'Entre los dos instantes, ese cambio apunta al centro del óvalo. Es la aceleración centrípeta, que quiere decir «que va hacia el centro».', ecuacion: [Mac, ' = ', { frac: [cuad(Mv), 'r'] }, ' = ', { frac: [cuad(pv('10')), '20'] }, ' = ', pa('5 m/s²')] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F28): entre dos instantes separados, Δv⃗/Δt es la aceleración media y apunta al centro desde la mitad del
+        // arco; la centrípeta, v²/r = 5 m/s², es la del límite con instantes cada vez más juntos (la media aquí da 4,5 m/s²).
+        { estado: { corte: 4 }, texto: 'Ese cambio apunta al centro desde la mitad del arco, donde se ve la moto. Si los instantes se juntan, en cada punto apunta al centro: es la aceleración centrípeta, «que va hacia el centro».', ecuacion: [Mac, ' = ', { frac: [cuad(Mv), 'r'] }, ' = ', { frac: [cuad(pv('10')), '20'] }, ' = ', pa('5 m/s²')] },
       ],
     },
     regla: {
@@ -1827,7 +1830,8 @@
             { tipo: 'datos', texto: ['El carrusel da una vuelta cada ', pt(`${T} s`), `, y el caballo va a ${f(ra)} m del eje.`] },
             { tipo: 'regla', texto: 'Dan el período y no la rapidez, así que conviene la forma con ω: con el período sale ω, y con ω y el radio, la aceleración.', ecuacion: [Mw, ' = ', { frac: ['2π', MT] }, ';   ', Mac, ' = ', cuad(Mw), ' · r'] },
             { tipo: 'cuentas', texto: 'Primero ω, una vuelta en un período; después ω² por el radio.', ecuacion: [Mw, ' = ', { frac: ['2π', pt(`${T}`)] }, ' = ', pv(`${enPi(2 / T)} rad/s`), '   →   ', Mac, ' = ', cuad({ par: [pv(enPi(2 / T))] }), ` · ${f(ra)} ≈ `, pa(`${f(acc)} m/s²`)] },
-            { tipo: 'sentido', texto: 'Tiene sentido: un carrusel gira despacio, y una aceleración de menos de 2 m/s² es pequeña, menor que la de un auto que arranca.' },
+            // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F34): la comprobación sale del caso, no de una cota fija (con T = 6 s y r = 3 m da 3,29 m/s²).
+            { tipo: 'sentido', texto: `Compruebo por otro camino: el caballo recorre 2π · ${f(ra)} m cada ${T} s, unos ${f(2 * PI * ra / T)} m/s, y esa rapidez al cuadrado entre el radio vuelve a dar unos ${f(acc)} m/s².` },
           ],
           respuesta: [Mac, ' ≈ ', pa(`${f(acc)} m/s²`)],
         };
