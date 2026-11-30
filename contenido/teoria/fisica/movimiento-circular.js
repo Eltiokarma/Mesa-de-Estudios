@@ -418,7 +418,7 @@
 
     // 6. El guepardo que afloja antes de girar (Wilson y otros, Biology Letters, 2013: baja la rapidez de 5 a 8 s antes
     // del final para poder girar, y el total de lo que piden sus patas, entre cambiar de rapidez y doblar, casi no cambia;
-    // Nature, 2013: collares en guepardos de Botsuana). La cuenta es un caso supuesto: doblar con 12 m/s² y frenar con
+    // seis guepardos del parque de Kgalagadi). La cuenta es un caso supuesto: doblar con 12 m/s² y frenar con
     // 5 m/s² (la prensa cita giros de más de 1,3 g, unos 13 m/s²); la pregunta, 8 y 6.
     // Revisión del Escribidor Escribano (28 nov): antes era el círculo de Kamm de las llantas de un auto. Se cambió porque
     // la física ya tenía muchos autos (la caída en parabólico, la frenada con lluvia, las luces de freno, la clotoide y los
@@ -430,10 +430,12 @@
       arco: {
         hecho: 'Una milla náutica es el arco de un minuto',
         parrafos: [
-          'En 1947, el Perú declaró como suyo el mar que llega hasta 200 millas de su costa, y esas son millas náuticas, las que usan los barcos y los aviones. Cada milla náutica mide 1852 m, así que las 200 millas del mar peruano son unos 370 km.',
-          ['La milla náutica nació del tamaño de la Tierra: es el arco de meridiano, s, que corresponde a un ángulo θ de un minuto de latitud, la sexagésima parte de un grado. Si se pasa ese ángulo a radianes y se multiplica por el radio de la Tierra, R, de unos 6371 km, sale la milla:',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la milla vale 1852 m exactos por
+          // definición; el arco de un minuto en una esfera de 6371 km da unos 1853 m. Se dice «dominio marítimo».
+          'En 1947, el Perú proclamó su soberanía sobre el mar hasta 200 millas de su costa, y hoy la Constitución lo llama su dominio marítimo. Son millas náuticas, las que usan los barcos y los aviones: cada una mide 1852 m, así que las 200 millas son unos 370 km.',
+          ['La milla náutica nació del tamaño de la Tierra: es el arco de meridiano, s, que corresponde a un ángulo θ de un minuto de latitud, la sexagésima parte de un grado. Si se pasa ese ángulo a radianes y se multiplica por el radio de la Tierra, R, de unos 6371 km, sale casi una milla:',
             { linea: [Ms, ' = ', Mth, ' · R = ', ps(`${f(minuto, 6)} rad`), ` · ${RT} km ≈ `, ps(`${f(sMilla, 2)} km`)] }],
-          'Por eso un piloto o un pescador que lee en su carta cuántos minutos cambió su latitud sabe, sin otra cuenta, cuántas millas avanzó hacia el norte o hacia el sur.',
+          'Como la Tierra no es una esfera perfecta, hoy la milla se fija en 1852 m exactos. Aun así, un piloto o un pescador que lee en su carta cuántos minutos cambió su latitud sabe cuántas millas avanzó hacia el norte o hacia el sur.',
         ],
         figura: { svg: tierra, alt: 'La Tierra de perfil, con su centro. Dos radios R salen del centro y forman un ángulo θ, agrandado en el dibujo; entre ellos, sobre la superficie, el arco s, que mide una milla náutica cuando θ es un minuto.' },
         pregunta: {
@@ -449,19 +451,21 @@
           ],
           porque: `Un grado es π/180 rad, unos ${f(grado, 4)} rad. Por el radio de la Tierra da un arco de unos ${f(sGrado, 0)} km, que son las 60 millas de un grado.`,
         },
-        fuente: 'Milla náutica de 1852 m: Conferencia Hidrográfica Internacional (Mónaco, 1929); 200 millas: Decreto Supremo 781 (1947).',
+        fuente: 'Milla náutica de 1852 m exactos: NIST, Handbook 133, apéndice E (2025); 200 millas: Decreto Supremo 781 (1947).',
       },
 
       periodo: {
         hecho: 'Una estrella que gira como el foco de un faro',
         parrafos: [
-          `En noviembre de 1967, Jocelyn Bell, estudiante de doctorado en la Universidad de Cambridge, encontró en los registros de un radiotelescopio unos pulsos que llegaban del espacio cada ${f(Tbell, 2)} s, sin adelantarse ni atrasarse. Eran tan parejos que su equipo llegó a considerar que podían ser señales de otra civilización.`,
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): no se pudo abrir el artículo de 1968:
+          // se separa la señal rara de 1967 de los pulsos medidos a fines de ese año, y el período del Cangrejo va con «unos».
+          `En 1967, Jocelyn Bell, estudiante de doctorado en la Universidad de Cambridge, notó una señal rara en los registros de un radiotelescopio, y a fines de ese año comprobó que eran pulsos que llegaban cada ${f(Tbell, 2)} s, sin adelantarse ni atrasarse. Eran tan parejos que su equipo llegó a considerar que podían ser señales de otra civilización.`,
           ['Eran una estrella de neutrones, del tamaño de una ciudad, que gira y lanza un haz de ondas de radio como el foco de un faro. En cada vuelta, el haz barre la Tierra una vez y llega un pulso, así que el tiempo entre dos pulsos es el período T del giro, y su frecuencia f es:',
             { linea: ['f = ', { frac: ['1', MT] }, ' = ', { frac: ['1', pt(`${f(Tbell, 2)} s`)] }, ` ≈ ${f(fBell, 2)} Hz`] }],
           'Por eso los astrónomos pueden medir con un reloj cuánto gira una estrella que nadie alcanza a ver girar.',
         ],
         pregunta: {
-          texto: `El púlsar del Cangrejo, que quedó de una estrella que estalló en el año 1054, manda un pulso cada ${f(Tcang, 3)} s. ¿Cuántas vueltas da en cada segundo?`,
+          texto: `El púlsar del Cangrejo, que quedó de una estrella que estalló en el año 1054, manda un pulso cada unos ${f(Tcang, 3)} s. ¿Cuántas vueltas da en cada segundo?`,
           opciones: [
             { id: 'c', texto: `Unas ${f(fCang, 0)} vueltas`, correcta: true },
             { id: 'tf', texto: `${f(Tcang, 3)} vueltas`, error: 'MC-T-F',
@@ -473,19 +477,21 @@
           ],
           porque: `Si cada vuelta tarda ${f(Tcang, 3)} s, en un segundo caben 1 entre ${f(Tcang, 3)} vueltas, unas ${f(fCang, 0)}. Es la frecuencia, el inverso del período: su faro barre la Tierra ${f(fCang, 0)} veces por segundo.`,
         },
-        fuente: 'Descubrimiento del primer púlsar: Hewish, Bell y otros (Nature, 1968); período del Cangrejo, unos 33 ms (Arecibo, 1968).',
+        fuente: 'Primer púlsar: Hewish, Bell y otros, Nature 217 (1968); período del Cangrejo, unos 33 ms medidos en 1968 (Arecibo).',
       },
 
       tangencial: {
         hecho: 'La punta de una pala pasa los 280 km/h',
         parrafos: [
-          `En Marcona, Ica, giran los aerogeneradores de Wayra, el parque eólico más grande del Perú, y los más nuevos tienen palas de unos 76 m. Para estudiar máquinas así, los ingenieros usan un aerogenerador de referencia con palas de ${rTur} m que gira despacio, a 12,1 vueltas por minuto, más o menos una vuelta cada ${f(60 / 12.1, 0)} s.`,
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): en la turbina del NREL, 63 m es el radio
+          // del rotor y la pala mide 61,5 m; las palas de Wayra Extensión miden 77 m (Orygen, memoria 2024); sin superlativo.
+          `En Marcona, Ica, giran los aerogeneradores de Wayra, y los de su ampliación tienen palas de 77 m. Para estudiar máquinas así, los ingenieros usan un aerogenerador de referencia cuyo rotor mide ${rTur} m de radio y gira despacio, a 12,1 vueltas por minuto, más o menos una vuelta cada ${f(60 / 12.1, 0)} s.`,
           ['Todos los puntos de la pala giran con la misma velocidad angular, pero la punta, que está más lejos del eje, recorre el círculo más grande en el mismo tiempo:',
             { linea: [Mv, ' = ', Mw, ' · r = ', pv(`${f(wTur, 2)} rad/s`), ` · ${rTur} m ≈ `, pv(`${f(vTur, 0)} m/s`)] }],
           'A esa rapidez, las gotas de lluvia golpean el borde de la punta y lo gastan antes que el resto de la pala. Los ingenieros proponen girar más lento durante los aguaceros fuertes, y calculan que así el borde pasaría de durar pocos años a durar toda la vida de la máquina.',
         ],
         pregunta: {
-          texto: `En esa misma pala, ¿a qué rapidez golpea la lluvia un punto que está a ${rMed} m del eje, a un tercio del largo?`,
+          texto: `En esa misma pala, ¿a qué rapidez se mueve un punto que está a ${rMed} m del eje, a un tercio del radio?`,
           opciones: [
             { id: 'c', texto: `Unos ${f(vMed, 0)} m/s`, correcta: true },
             { id: 'igual', texto: `Unos ${f(vTur, 0)} m/s, como la punta`, error: 'MC-V-IGUAL',
@@ -497,13 +503,15 @@
           ],
           porque: `Toda la pala gira con ${f(wTur, 2)} rad/s, y la rapidez de cada punto es esa velocidad angular por su distancia al eje: ${f(wTur, 2)} · ${rMed} da unos ${f(vMed, 0)} m/s, un tercio de la punta.`,
         },
-        fuente: 'Turbina de referencia del NREL (Jonkman y otros, 2009); erosión de la punta: Bech y otros (Wind Energy Science, 2018); Wayra: Enel.',
+        fuente: 'Turbina de referencia del NREL (Jonkman y otros, 2009); erosión: Bech y otros (2018); palas de Wayra: Orygen, memoria 2024.',
       },
 
       centripeta: {
         hecho: 'Las curvas de la carretera se cierran de a poco',
         parrafos: [
-          'En las carreteras del Perú, una recta casi nunca pasa de golpe a una curva circular. El Manual de Carreteras del MTC, el DG-2018, pone entre las dos una curva de transición, la clotoide, cuyo radio empieza enorme y se va achicando hasta llegar al de la curva.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el manual prescribe la transición, con
+          // excepciones para radios grandes; no da una frecuencia observada («casi nunca»).
+          'En las carreteras del Perú, el Manual de Carreteras del MTC, el DG-2018, usa curvas de transición para que una recta no pase de golpe a una curva circular, salvo en algunas curvas muy abiertas. Esa transición es la clotoide, cuyo radio empieza enorme y se va achicando hasta llegar al de la curva.',
           ['En la recta, un bus que va parejo no tiene aceleración centrípeta, y en la curva sí, porque su velocidad cambia de dirección. Para un bus que va a 15 m/s por una curva de 90 m de radio:',
             { linea: [Mac, ' = ', { frac: [{ sup: [Mv, '2'] }, 'r'] }, ' = ', { frac: [{ sup: [pv(String(vBus)), '2'] }, String(rCurva)] }, ' = ', pa(`${f(acCurva, 1)} m/s²`)] }],
           `Sin la clotoide, esa aceleración saltaría de cero a ${f(acCurva, 1)} m/s² en un instante, y el chofer tendría que girar el timón de golpe. Con ella, el radio baja de a poco y la aceleración crece también de a poco.`,
@@ -532,7 +540,9 @@
           [`Si el freno lo detiene parejo, como en un MCUV, el disco pierde lo mismo de velocidad angular en cada segundo, y con 8500 rpm, que son unos ${w0r} rad/s, sale:`,
             { linea: [Mal, ' = ', { frac: [['0 − ', pv(String(w0r))], pt(String(tAm))] }, ' = ', pa(`${f(alAm, 0)} rad/s²`)] },
             { linea: [Mth, ' = ', pv(String(w0r)), ' · ', pt(String(tAm)), ' + ½ · (', pa(f(alAm, 0)), ') · ', { sup: [pt(String(tAm)), '2'] }, ' = ', ps(`${f(thAm, 0)} rad`), ' ≈ ', ps(`${f(vueltasAm, 0)} vueltas`)] }],
-          'Aun con freno, el disco da más de cien vueltas después de soltarlo. Por eso los manuales piden no dejar la amoladora hasta que el disco pare: si toca el suelo girando, puede arrancarse de las manos.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): «2 s o menos» no garantiza más de cien
+          // vueltas; las 142 son del supuesto de un frenado parejo de justo 2 s.
+          `Con un frenado parejo de justo ${tAm} s, el disco todavía daría unas ${f(vueltasAm, 0)} vueltas. Por eso los manuales piden no dejar la amoladora hasta que el disco pare: si toca el suelo girando, puede arrancarse de las manos.`,
         ],
         pregunta: {
           texto: `Si el freno tardara 4 s en vez de 2 s, siempre parejo y desde las mismas 8500 rpm, ¿cuántas vueltas daría el disco hasta pararse?`,
@@ -553,7 +563,9 @@
       total: {
         hecho: 'El guepardo afloja la carrera antes de girar',
         parrafos: [
-          'En Botsuana, unos investigadores pusieron collares con GPS y sensores de aceleración a guepardos salvajes y registraron sus carreras de caza. Encontraron que el guepardo acelera primero para acercarse a su presa, pero que entre 5 y 8 s antes del final baja su rapidez, para poder seguir los giros bruscos con que la presa trata de escaparse.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el estudio de la frenada es de John W.
+          // Wilson y otros (Biology Letters, 2013), con seis guepardos del parque de Kgalagadi, no el de Botsuana (Nature).
+          'En el parque de Kgalagadi, en el sur de África, unos investigadores pusieron collares con GPS y sensores a seis guepardos salvajes. Vieron que el guepardo acelera primero para acercarse a su presa, pero que entre 5 y 8 s antes del final baja su rapidez, para poder seguir los giros bruscos de la presa.',
           [`Al doblar, el guepardo tiene aceleración centrípeta, y si a la vez frena, le suma una tangencial que forma ángulo recto con ella. Si doblara con ${acG} m/s² y frenara con ${atG} m/s², la aceleración total que les pediría a sus patas sería:`,
             { linea: [Ma, ' = ', { raiz: [{ sup: [MaT, '2'] }, ' + ', { sup: [Mac, '2'] }] }, ' = ', { raiz: [{ sup: [pa(String(atG)), '2'] }, ' + ', { sup: [pa(String(acG)), '2'] }] }, ' = ', pa(`${f(aEj, 0)} m/s²`)] }],
           'Es más que cada una por separado, y el estudio encontró que ese total casi no cambia durante la carrera, como si sus patas tuvieran un tope de agarre. Por eso el guepardo frena antes de los giros: así puede gastar todo ese tope en doblar.',
@@ -571,7 +583,7 @@
           ],
           porque: 'La tangencial de la frenada y la centrípeta del giro forman ángulo recto, así que la total es la diagonal: la raíz de 6² + 8² da 10 m/s², más que cada una sola.',
         },
-        fuente: 'Guepardos salvajes con collares en Botsuana: A. M. Wilson y otros, Nature 498 (2013) y Biology Letters 9 (2013).',
+        fuente: 'Seis guepardos con collares en el parque de Kgalagadi: J. W. Wilson y otros, Biology Letters 9 (2013), 20130620.',
       },
     };
   })();
