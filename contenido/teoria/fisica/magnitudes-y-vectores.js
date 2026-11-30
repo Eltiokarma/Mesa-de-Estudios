@@ -1209,7 +1209,7 @@
     pieza: 'fis-balanza-dim',
     lee: {
       tarjetas: [
-        { titulo: 'Las letras de base', texto: 'Las magnitudes fundamentales, como la masa (M), la longitud (L) y el tiempo (T), son las letras con que se arman todas las demás.' },
+        { titulo: 'Las letras de base', texto: 'Las magnitudes fundamentales, como la masa (M), la longitud (L) y el tiempo (T), son las letras con que se arman las demás. El SI tiene siete, pero en mecánica bastan esas tres.' }, // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F20): no todo se reduce a M, L y T.
         { titulo: 'De qué está hecha una magnitud', texto: 'La rapidez es una magnitud derivada, porque se arma con una longitud entre un tiempo; su dimensión es L T⁻¹, tanto en m/s como en km/h.' },
         { titulo: 'Letras que se operan', texto: 'Las dimensiones se multiplican y se dividen como letras: L entre T es L T⁻¹, y T por T es T². En cambio, un número como ½ no tiene dimensión.' },
         { titulo: 'Qué mirar al jugar', texto: 'Vas a hacer análisis dimensional: poner fórmulas de una distancia en una balanza y mirar cuándo queda derecha.' },
@@ -1267,10 +1267,12 @@
         { estado: { vista: 2 }, texto: 'Si hay una suma, cada término debe cuadrar por separado.', ecuacion: ['d = v t + ½ a t²:   [v t] = L,   [½ a t²] = L'] },
       ],
     },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F20): M, L y T bastan en mecánica;
+    // el SI tiene siete magnitudes de base, y con corriente o temperatura entran otras letras, como I y Θ.
     regla: {
-      texto: 'La dimensión dice de qué está hecha una magnitud: longitud L, masa M o tiempo T. Los dos lados de una fórmula tienen la misma dimensión, porque no se igualan metros con segundos, y en una suma, cada término también. En el recuadro, [d] se lee «la dimensión de d»: d, v · t y ½ a · t² son longitudes.',
+      texto: 'La dimensión dice de qué está hecha una magnitud; en mecánica bastan longitud L, masa M y tiempo T. Los dos lados de una fórmula tienen la misma dimensión, porque no se igualan metros con segundos, y en una suma, cada término también. En el recuadro, [d] se lee «la dimensión de d»: d, v · t y ½ a · t² son longitudes.',
       ecuacion: ['[d] = [v · t] = [½ a · t²] = L'],
-      condicion: 'cada término se escribe con M, L y T, sin contar los números sueltos como ½, que no tienen dimensión. Por eso una fórmula que cuadra todavía puede estar mal: si le falta el ½, sigue cuadrando.',
+      condicion: 'cada término se escribe con sus dimensiones de base, que en mecánica son M, L y T; con corriente o temperatura entran otras, como I y Θ. Los números sueltos como ½ no tienen dimensión, así que una fórmula sin su ½ también cuadra.',
     },
     mundo: MUNDO.homogeneidad,
     // Mismo tipo que «Ahora tú» con la misma semilla, pero otro caso (docs/teoria.md 4e; auditoría, 17 nov: había
