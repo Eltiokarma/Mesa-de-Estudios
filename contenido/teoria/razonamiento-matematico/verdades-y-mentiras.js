@@ -1794,16 +1794,20 @@
     // the Shadows for Geolocation», 2020, y «Unsure When a Video or Photo was Taken?», 2021). Que la misma altura se repita
     // en la mañana y en la tarde es la simetría del camino del Sol. La pregunta pide la cadena al revés (tarde → este) y no
     // la trae el texto. No usa el podio (Predice).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): hace falta
+    // lugar, fecha y un poste vertical en suelo plano; «mañana» y «tarde» son antes y después del mediodía solar, no de
+    // las 12:00, y el Sol no repite su altura máxima. La pregunta pasa a Lima (77° O, hora UTC−5): su mediodía solar cae
+    // entre las 11:52 y las 12:22 en todo el año, así que a las 4 de la tarde el Sol ya está hacia el oeste.
     mundo: {
       hecho: 'La sombra delata si una foto es de la mañana',
       parrafos: [
-        'Para comprobar cuándo se tomó una foto que circula por internet, los periodistas que verifican noticias miden la sombra de un poste o de una persona. El largo de la sombra dice qué tan alto estaba el Sol, pero el Sol pasa por esa misma altura dos veces al día, una vez en la mañana y otra en la tarde.',
+        'Para comprobar cuándo se tomó una foto que circula por internet, los periodistas que verifican noticias miden la sombra de un poste vertical sobre suelo plano, sabiendo el lugar y la fecha. El largo de la sombra dice qué tan alto estaba el Sol, que pasa por casi cada altura dos veces al día, antes y después del mediodía solar.',
         ['Son dos frases, «es de la mañana» y «es de la tarde», y una sola es cierta:',
           { linea: [O('supón que es de la mañana'), ': ', I('es falso que sea de la tarde')] },
-          'En la mañana el Sol está hacia el este y las sombras apuntan al oeste. Si la sombra de la foto apunta al este, esa suposición choca con lo que se ve, y la foto es de la tarde.'],
+          'Antes del mediodía solar, el Sol está hacia el este y las sombras apuntan al oeste. Si la sombra de la foto apunta al este, esa suposición choca con lo que se ve, y la foto es de la tarde.'],
       ],
       pregunta: {
-        texto: 'En un video, la sombra de un poste apunta al oeste. Quien lo comparte dice: «Lo grabé a las 4 de la tarde». ¿Qué puedes asegurar?',
+        texto: 'En un video grabado en Lima, la sombra de un poste vertical apunta al oeste. Quien lo comparte dice: «Lo grabé a las 4 de la tarde». ¿Qué puedes asegurar?',
         opciones: [
           { id: 'c', texto: 'Que esa hora es falsa: el video es de la mañana', correcta: true },
           { id: 'largo', texto: 'Nada: el Sol pasa dos veces por la misma altura', error: 'RMP78',
@@ -1811,9 +1815,9 @@
           { id: 'cree', texto: 'Que es de la tarde, porque lo dice quien lo grabó', error: 'RMP150',
             siFuera: 'Es verdad que quien lo grabó sabe la hora, pero su frase se comprueba como cualquier otra: si fuera de la tarde, la sombra apuntaría al este, y apunta al oeste.' },
         ],
-        porque: 'Supón que es de la tarde: el Sol estaría hacia el oeste y la sombra apuntaría al este. Eso choca con la sombra del video, así que la cierta es la otra frase, la de la mañana.',
+        porque: 'Supón que es de la tarde: en Lima, a las 4 ya pasó el mediodía solar, y la sombra apuntaría al este. Eso choca con el video, así que la cierta es la otra frase, la de la mañana.',
       },
-      fuente: 'Bellingcat, «Using the Sun and the Shadows for Geolocation» (2020): las sombras apuntan al oeste en la mañana y al este en la tarde.',
+      fuente: 'Bellingcat, «Using the Sun and the Shadows for Geolocation» (3 de diciembre de 2020).',
     },
     ejemplos: null,   // EJEMPLOS_VYM, abajo
     resuelve: {
@@ -2143,10 +2147,13 @@
     },
     // En el mundo: WhatsApp marca «Reenviado muchas veces» (abr 2020, un chat a la vez, 70 % menos). Quienes reenvían la
     // misma frase tienen la misma tarjeta: contar cuántos son no la vuelve cierta. No usa la ronda de tres (Predice).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): el 70 % lo
+    // informó la empresa (Facebook, mayo de 2020) y no quedó corroborado el plazo de tres semanas, que sale; la etiqueta
+    // informa que el mensaje circuló, no quién lo escribió.
     mundo: {
       hecho: 'WhatsApp marca con dos flechas lo reenviado muchas veces',
       parrafos: [
-        'En WhatsApp, un mensaje que ya pasó por una cadena de cinco reenvíos o más llega con dos flechas y la etiqueta «Reenviado muchas veces», que avisa que no lo escribió quien te lo manda. Desde abril de 2020 se reenvía a un solo chat a la vez, y en tres semanas esos mensajes bajaron 70 %.',
+        'En WhatsApp, un mensaje que ya pasó por una cadena de cinco reenvíos o más llega con dos flechas y la etiqueta «Reenviado muchas veces», que avisa que circuló mucho, sin decir quién lo escribió. Desde abril de 2020 se reenvía a un solo chat a la vez, y la empresa informó que esos reenvíos bajaron 70 %.',
         'Que muchos manden un mensaje no lo vuelve más cierto. Todos los que lo reenvían repiten la misma frase, así que tienen la misma tarjeta: si la frase es falsa, fallan juntos, sean cinco o quinientos, y si es cierta, aciertan juntos.',
       ],
       pregunta: {
@@ -2162,7 +2169,7 @@
         ],
         porque: 'Los cinco repiten la misma frase, así que tienen la misma tarjeta. El sexto dice justo lo contrario: si los cinco aciertan, él falla, y si fallan, él acierta. Contar cuántos son no decide nada.',
       },
-      fuente: 'WhatsApp, «Keeping WhatsApp Personal and Private» (7 abr 2020); TechCrunch, 27 abr 2020 (baja de 70 %).',
+      fuente: 'WhatsApp, ayuda «About forwarding limits»; Facebook, respuesta pública de mayo de 2020 (baja de 70 %).',
     },
     ejemplos: null,   // EJEMPLOS_CUANTOS, abajo
     resuelve: {
