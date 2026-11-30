@@ -458,9 +458,11 @@
       </svg>`;
     })();
 
-    // 5. SQ321 (informe preliminar del TSIB de Singapur, 2024): de +1,35 g a −1,5 g en 0,6 s. El registro, en veces g,
-    // es N / (m · g) = 1 + a / g; con −1,5, a = −2,5 · g.
-    const regMin = -1.5, aTurb = (regMin - 1) * G;
+    // 5. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el caso SQ321 (turbulencia
+    // de 2024, con un pasajero muerto) se cambia por los vuelos parabólicos del Airbus A310 Zero-G de la ESA, que vuela
+    // desde Burdeos: unos 20 s a 1,8 g al subir, unos 20 s sin peso y otros 20 s a 1,8 g (ESA, «Airbus A310 Zero-G»).
+    // En la parábola, a = −g y N = m · (g + a) = 0. La pregunta se conserva: con a = −12 m/s², la normal saldría negativa.
+    const gSube = 1.8, sParabola = 20;
     const aPreg = -12, mPreg = 60, nPreg = mPreg * (G + aPreg);
 
     // 6. Velódromo de la Videna (Lima 2019): 250 m por vuelta y curvas con 42° de inclinación.
@@ -538,7 +540,8 @@
           ],
           porque: `La masa es lo que cuesta acelerar un cuerpo, y la segunda ley la da: ${f(F2)} entre ${f(a2)} da ${f(m2)} kg, la misma masa que tendría en la Tierra.`,
         },
-        fuente: 'Space Linear Acceleration Mass Measurement Device (SLAMMD) de la NASA, en la Estación Espacial Internacional desde 2005.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): fuente primaria de la NASA.
+        fuente: 'NASA, ISS Daily Summary Report (8 abr 2013): el SLAMMD empuja con dos resortes de fuerza conocida.',
       },
 
       roce: {
@@ -569,9 +572,11 @@
         hecho: 'Los trenes largos llevan locomotoras también en medio',
         parrafos: [
           'Los trenes de carga más largos, de más de cien vagones, no siempre llevan todas sus locomotoras adelante: muchos llevan otras en medio o al final, manejadas por radio desde la cabina delantera. Un informe de 2024 de las Academias Nacionales de Estados Unidos explica que repartirlas así ayuda a controlar las fuerzas dentro del tren.',
-          ['Los vagones aceleran juntos, como bloques unidos por una cuerda, y cada enganche jala solo a los de detrás. Sin el roce de las ruedas, su fuerza es la masa que arrastra por la aceleración:',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la locomotora de en medio no
+          // parte el tren en tramos independientes; aporta su propia fuerza y alivia a los enganches de adelante.
+          ['Con una sola locomotora adelante y sin contar el roce, los vagones aceleran juntos como bloques unidos por una cuerda. Cada enganche jala a los que tiene detrás:',
             { linea: [T, ' = ', sub('m', 'detrás'), ' · a'] },
-            'Con una sola locomotora adelante, el primer enganche jala el tren entero; con otra en medio, cada enganche arrastra solo un tramo.'],
+            'Así, el primer enganche jala el tren entero. Una locomotora en medio empuja a los vagones de atrás, y los enganches de adelante ya no los jalan solos.'],
         ],
         figura: { svg: svgTren, alt: 'Una locomotora a la derecha jala cuatro vagones. Sobre cada enganche, una flecha y un número: el de la locomotora jala a 4 vagones, el siguiente a 3, luego a 2 y el último a 1, y las flechas se acortan hacia la cola.' },
         pregunta: {
@@ -591,15 +596,15 @@
       },
 
       ascensor: {
-        hecho: 'El cinturón te sujeta cuando el asiento ya no puede',
+        hecho: 'En los vuelos parabólicos, los pasajeros flotan dentro del avión',
         parrafos: [
-          `El 21 de mayo de 2024, el vuelo SQ321 de Singapore Airlines, de Londres a Singapur, entró en una turbulencia muy fuerte. Según el informe preliminar de Singapur, en 0,6 s el registro de aceleración vertical del avión pasó de +1,35 g a ${f(regMin)} g, y los pasajeros sin cinturón se despegaron de sus asientos y muchos golpearon el techo.`,
-          ['Ese registro dice con cuántas veces tu peso te empuja el asiento, y sale de la regla de la balanza en el ascensor:',
+          `Para entrenar astronautas y probar experimentos, la Agencia Espacial Europea usa un Airbus A310 que despega de Burdeos, en Francia. Primero el avión sube con fuerza, y el piso empuja a cada persona con ${f(gSube)} veces su peso. Luego el piloto lo deja caer siguiendo una parábola, y durante unos ${sParabola} segundos todos flotan dentro de la cabina.`,
+          ['Lo que siente cada pasajero es la normal del piso, y sale de la regla de la balanza en el ascensor:',
             { linea: [N, ' = m · (', g, ' + a)'] },
-            `Un registro de ${f(regMin)} g dice que el avión bajaba acelerando unos ${f(-aTurb, 0)} m/s², más que g. Para seguir sentado, el pasajero necesitaría que el asiento lo jale hacia abajo, y solo el cinturón puede hacerlo.`],
+            'En la parábola, el avión y la gente caen juntos con la aceleración g hacia abajo. Como su aceleración vale −g, el paréntesis da cero: el piso no empuja a nadie, aunque el peso de cada uno siga ahí.'],
         ],
         pregunta: {
-          texto: `En una bajada brusca, el avión acelera ${f(-aPreg)} m/s² hacia abajo. ¿Con qué fuerza empuja el asiento a un pasajero de ${mPreg} kg sin cinturón?`,
+          texto: `En una bajada más brusca que la parábola, el avión acelera ${f(-aPreg)} m/s² hacia abajo. ¿Con qué fuerza empuja el asiento a un pasajero de ${mPreg} kg sin cinturón?`,
           opciones: [
             { id: 'c', texto: 'Con ninguna: el pasajero se despega del asiento', correcta: true },
             { id: 'abs', texto: `Con ${N_(Math.abs(nPreg))} hacia arriba`, error: 'AS-NEGATIVA',
@@ -610,18 +615,21 @@
             { id: 'peso', texto: `Con ${N_(mPreg * G)}, su peso`, error: 'N-MG',
               siFuera: 'El asiento empuja con el peso cuando el avión va a velocidad constante. Aquí el avión acelera hacia abajo, y la normal se aleja del peso tanto como manda la aceleración.' },
           ],
-          porque: `Con hacia arriba positivo, la regla da ${mPreg} · (10 − ${f(-aPreg)}) = ${f(nPreg)} N. Una normal negativa pediría que el asiento jale hacia abajo; como no puede, el pasajero sube y solo el cinturón lo sujeta.`,
+          porque: `Con hacia arriba positivo, la regla da ${mPreg} · (10 − ${f(-aPreg)}) = ${f(nPreg)} N. Una normal negativa pediría que el asiento jale hacia abajo; como no puede, el pasajero sube respecto de la cabina y solo el cinturón lo sujeta.`,
         },
-        fuente: 'Transport Safety Investigation Bureau de Singapur (29 may 2024), hallazgos preliminares del incidente del vuelo SQ321.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): hecho nuevo, fuente nueva.
+        fuente: 'ESA, «Airbus A310 Zero-G»: parábolas de unos 20 s sin peso entre tramos a 1,8 g, desde Burdeos.',
       },
 
       circular: {
         hecho: 'Las curvas del velódromo de Lima están inclinadas 42°',
         parrafos: [
-          `El velódromo de la Videna, en San Luis, se construyó para los Juegos Panamericanos Lima 2019: su pista de madera mide 250 m por vuelta, y en las curvas se levanta hasta ${peralte}° de inclinación. Los ciclistas toman esas curvas a toda velocidad, pegados a la madera, con llantas tan delgadas como un dedo.`,
-          ['En una curva, la suma de las fuerzas apunta al centro. En la pista inclinada, la normal ya no apunta derecho hacia arriba: se inclina hacia el centro, y si el rozamiento no ayuda:',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el velódromo se remodeló, no se
+          // construyó, para Lima 2019; el peralte quita la necesidad del rozamiento solo a la rapidez que piden radio y ángulo.
+          `El velódromo de la Videna, en San Luis, se remodeló para los Juegos Panamericanos Lima 2019: su pista de madera mide 250 m por vuelta, y en las curvas se levanta hasta ${peralte}° de inclinación. Los ciclistas toman esas curvas a toda velocidad, pegados a la madera inclinada.`,
+          ['En una curva, la suma de las fuerzas apunta al centro. En la pista inclinada, la normal se inclina hacia el centro, y si el rozamiento no ayuda:',
             { linea: [...SF, ' = ', N, ` · sen ${peralte}° = m · `, frac('v²', 'r')] },
-            'En una pista plana, toda esa fuerza tendría que ponerla el rozamiento de unas llantas delgadas; la madera inclinada la pone sin ayuda de ellas.'],
+            'En una pista plana, esa fuerza la pondría el rozamiento; en esta curva, a la rapidez justa para su radio y su ángulo, la pone la normal sola.'],
         ],
         figura: { svg: svgCurva, alt: `El corte de una curva del velódromo, inclinada ${peralte}°. Sobre el ciclista, el peso apunta hacia abajo y la normal, perpendicular a la madera, se inclina hacia el centro de la curva.` },
         pregunta: {
@@ -637,7 +645,7 @@
           ],
           porque: 'La normal es perpendicular a la madera, y como la madera está inclinada, la normal también se inclina. Su parte de lado apunta al centro y es la suma de las fuerzas que pide la curva.',
         },
-        fuente: 'Velódromo de la Videna, Lima 2019 (Andina y Proyecto Legado): pista de 250 m con curvas de 42° de inclinación.',
+        fuente: 'Proyecto Lima 2019, en Andina (10 jun 2019): velódromo remodelado de la Videna, pista de 250 m y curvas de 42°.',
       },
     };
   })();
