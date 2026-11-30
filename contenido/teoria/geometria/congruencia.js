@@ -694,11 +694,11 @@
   const MUNDO1 = {
     hecho: 'Con una base y muchos ángulos se midió la Tierra',
     parrafos: [
-      `Entre 1736 y 1739, científicos franceses y españoles midieron cerca de Quito, entonces parte del Virreinato del Perú, unos ${GEOD.grados} grados de meridiano: más de ${Math.floor(GEOD.arco / 100) * 100} km. Con cadenas sobre el suelo midieron solo dos bases: la de la llanura de Yaruquí, de ${GEOD.toesas} toesas o unos ${f(GEOD.base)} km, y otra al final, para comprobar.`,
-      ['Lo demás lo obtuvieron midiendo ángulos con un instrumento, sin tender las cadenas. Desde las puntas A y B de la base apuntaban a una cumbre C y medían los dos ángulos:',
+      `Entre 1736 y 1739, científicos franceses y españoles midieron cerca de Quito, entonces parte del Virreinato del Perú, unos ${GEOD.grados} grados de meridiano: más de ${Math.floor(GEOD.arco / 100) * 100} km. Con varas de madera sobre el suelo midieron solo dos bases: la de la llanura de Yaruquí, de ${GEOD.toesas} toesas o unos ${f(GEOD.base)} km, y otra al final, para comprobar.`,
+      ['Lo demás lo obtuvieron midiendo ángulos con un instrumento, sin tender las varas. Desde las puntas A y B de la base apuntaban a una cumbre C y medían los dos ángulos:',
         { linea: [dO('AB'), ', ', dH('m∠A'), ' y ', dH('m∠B'), '   ⇒   △ABC queda fijo   (ALA)'] },
         'Un lado y los ángulos de sus puntas fijan el triángulo: AC y BC tenían un solo valor posible, y cada lado servía de base al triángulo siguiente.'],
-      'Con esa cadena de triángulos supieron que un grado de meridiano mide en el ecuador menos que en Francia y que en Laponia, y esa diferencia mostró que la Tierra está achatada en los polos.',
+      'Con esa cadena de triángulos y la latitud de sus extremos, medida en las estrellas, supieron que un grado de meridiano mide en el ecuador menos que en Francia y que en Laponia, y esa diferencia mostró que la Tierra está achatada en los polos.',
     ],
     figura: { svg: svgGeod,
       alt: `La base AB, de ${f(GEOD.base)} km, en naranja, con los ángulos medidos en A y en B hacia la cumbre C. Desde AC y BC sigue, punteada, una cadena de triángulos que se calculó solo con ángulos.` },
@@ -715,7 +715,9 @@
       ],
       porque: 'Con los tres ángulos la forma queda fija, pero no el tamaño: AAA no basta. Por eso hacía falta un lado medido, la base, para que ALA fijara el primer triángulo y, con él, todos los demás.',
     },
-    fuente: 'Base de Yaruquí de 6273 toesas (12 226 m), arco de 3° y segunda base: J. R. Smith, FIG 2002; Britannica. Grado más corto: MacTutor.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): la base se midió con varas de
+    // madera de 20 pies rematadas en cobre, no con cadenas; la comparación de grados pidió además latitudes astronómicas.
+    fuente: 'Base de Yaruquí de 6273 toesas, medida con varas de madera, y arco de 3°: J. R. Smith, FIG 2002. Grado más corto: MacTutor.',
   };
 
   // Idea 2: las dos mangas de una blusa son congruentes, una volteada. En una sola capa de tela, el molde se voltea
@@ -757,7 +759,8 @@
       ],
       porque: 'Las dos mangas son congruentes: en la volteada, cada borde corresponde al de la primera que lleva las mismas marcas. El de dos piquetes cambia de lado, pero sigue yendo a la espalda.',
     },
-    fuente: 'Piquetes: uno al delantero y dos a la espalda (Univ. de Arkansas, «Pattern symbols»). Voltear el molde en una capa: foros de Oliver + S.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): fuente de los piquetes, The Sewing Workshop.
+    fuente: 'Piquetes: uno al delantero y dos a la espalda (The Sewing Workshop, «Setting in a Sleeve»). Voltear el molde: foros de Oliver + S.',
   };
 
   // Idea 3: los dos oídos. Revisión del Escribidor Escribano (29 nov): se cambió la escuadra de centrar (repetía objeto y
@@ -951,28 +954,30 @@
   const MUNDO6 = {
     hecho: 'La escalera eléctrica recorre el doble de lo que sube',
     parrafos: [
-      'Las escaleras eléctricas de un centro comercial suelen estar inclinadas 30°, el ángulo que la norma europea EN 115 fija como máximo para casi todas ellas. Solo las que suben 6 m o menos, y además avanzan más despacio, pueden llegar a inclinarse 35°.',
-      [`Con 30°, la escalera, el piso y la altura forman un notable de 30° y 60°, con la altura frente a 30°. Si la escalera sube ${ESC.h} m, esa altura es el k del notable:`,
-        { linea: ['recorrido = 2 × ', dO(`${ESC.h} m`), ` = ${ESC.recorrido} m`] },
+      'Las escaleras eléctricas de un centro comercial suelen estar inclinadas 30°, el ángulo que la norma europea EN 115 fija como máximo para casi todas ellas. Solo las que suben 6 m o menos y además avanzan a 0,5 m/s o menos pueden llegar a inclinarse 35°.',
+      [`Con 30°, la escalera, el piso y la altura forman un notable de 30° y 60°. Si la escalera sube ${ESC.h} m, esa altura, frente a 30°, es el k del notable:`,
+        { linea: ['tramo inclinado = 2 × ', dO(`${ESC.h} m`), ` = ${ESC.recorrido} m`] },
         { linea: [dI('largo en el piso'), ` = ${ESC.h}√3 m ≈ ${f(ESC.piso)} m`] },
-        'Por eso la escalera ocupa en el piso más de una vez y media lo que sube, y el edificio debe dejarle ese espacio.'],
+        'Por eso el tramo inclinado pide en el piso más de una vez y media lo que sube, sin contar las partes planas de entrada y salida.'],
     ],
     figura: { svg: svgEsc,
-      alt: `Una escalera eléctrica vista de costado, inclinada 30°: sube ${ESC.h} m, en naranja, ocupa ${f(ESC.piso)} m en el piso, en turquesa, y su recorrido inclinado mide ${ESC.recorrido} m.` },
+      alt: `Una escalera eléctrica vista de costado, inclinada 30°: sube ${ESC.h} m, en naranja, ocupa ${f(ESC.piso)} m en el piso, en turquesa, y su tramo inclinado mide ${ESC.recorrido} m.` },
     pregunta: {
-      texto: `En un aeropuerto, una escalera eléctrica de 30° sube ${ESC2.h} m de un piso a otro. ¿Cuánto mide su recorrido inclinado, de abajo hasta arriba?`,
+      texto: `En un aeropuerto, una escalera eléctrica de 30° sube ${ESC2.h} m de un piso a otro. ¿Cuánto mide su tramo inclinado, sin contar las partes planas?`,
       opciones: [
         { id: 'c', texto: `${ESC2.recorrido} m`, correcta: true },
         { id: 'piso', texto: `${ESC2.h}√3 m, unos ${f(ESC2.piso)} m`, error: 'GE-CON24',
-          siFuera: `Es cierto que ${ESC2.h}√3 m es una medida de esta escalera: el largo en el piso, frente a 60°. El recorrido es la hipotenusa, el doble del cateto frente a 30°.` },
+          siFuera: `Es cierto que ${ESC2.h}√3 m es una medida de esta escalera: el largo en el piso, frente a 60°. El tramo inclinado es la hipotenusa, el doble del cateto frente a 30°.` },
         { id: 'r2', texto: `${ESC2.h}√2 m, unos ${f(ESC2.r2)} m`, error: 'GE-CON15',
           siFuera: `Es cierto que en un notable la hipotenusa lleva a veces √2. Pero eso pasa en el de 45°; esta escalera va a 30°, y su hipotenusa mide el doble del cateto frente a 30°.` },
         { id: 'mitad', texto: `${f(ESC2.h / 2)} m, la mitad de lo que sube`, error: 'GE-CON14',
-          siFuera: 'Es cierto que en este notable hay algo que mide la mitad. Pero lo que mide la mitad es el cateto frente a 30°, la altura; el recorrido es el doble de ella, no la mitad.' },
+          siFuera: 'Es cierto que en este notable hay algo que mide la mitad. Pero lo que mide la mitad es el cateto frente a 30°, la altura; el tramo inclinado es el doble de ella, no la mitad.' },
       ],
-      porque: `La altura de ${ESC2.h} m queda frente a 30°, así que es el k del notable; el recorrido es la hipotenusa, 2k, y mide ${ESC2.recorrido} m.`,
+      porque: `La altura de ${ESC2.h} m queda frente a 30°, así que es el k del notable; el tramo inclinado es la hipotenusa, 2k, y mide ${ESC2.recorrido} m.`,
     },
-    fuente: 'Norma EN 115-1: hasta 30°, o 35° si sube hasta 6 m y va a 0,5 m/s o menos; guía de planificación de escaleras de KONE.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): 8 m y 14 m son el tramo inclinado
+    // del modelo recto; la escalera real suma tramos planos y curvas. La excepción de 35° pide 0,5 m/s o menos, no «más despacio».
+    fuente: 'Norma EN 115-1: hasta 30°, o 35° si sube hasta 6 m y va a 0,5 m/s o menos: KONE, Planning Guide for Escalators.',
   };
 
   const criterios = {
