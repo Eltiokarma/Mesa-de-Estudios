@@ -337,14 +337,17 @@
     // En el mundo (docs/teoria.md, 4k): la regla de las capas en Pachacamac (Uhle, 1896). «Debajo de» ordena sin pegar,
     // como «a la izquierda de» en la banca: entre Tiwanaku y lo inca, Uhle ubicó otros estilos. No repite la apertura
     // (piedra, papel o tijera) ni la Predice (la banca con dos «junto a»); la pregunta es otro corte, con estilos A y B.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): el orden vale
+    // si las capas no se removieron (se dice en el texto y en la pregunta); «Tiahuanaco» es el nombre de Uhle, y el museo
+    // habla hoy de presencia wari (600 a 1100 d. C.) después de la ocupación Lima; ya no se dice «desde Tiwanaku».
     mundo: {
       hecho: 'Las capas de Pachacamac ordenaron culturas antes de tener fechas',
       parrafos: [
-        'En 1896, el arqueólogo Max Uhle excavó en Pachacamac, al sur de Lima, un santuario ocupado desde la época del estilo Tiwanaku hasta la de los incas. Todavía no había manera de medir la edad de una vasija, pero en un corte del suelo lo que está más abajo se enterró antes que lo de encima.',
-        'En un corte, «debajo de» trabaja como «a la izquierda de» en la banca: ordena, pero no pega. Las capas dicen qué estilo es anterior, pero no que uno siga justo al otro, y por eso, entre el estilo Tiwanaku y el inca, Uhle pudo ubicar otros estilos de la costa.',
+        'En 1896, el arqueólogo Max Uhle excavó en Pachacamac, al sur de Lima, un santuario que se usó durante muchos siglos, hasta la época de los incas. Todavía no había manera de medir la edad de una vasija, pero en un corte del suelo que nadie removió, lo que está más abajo se enterró antes que lo de encima.',
+        'En un corte, «debajo de» trabaja como «a la izquierda de» en la banca: ordena, pero no pega. Las capas dicen qué estilo es anterior, pero no que uno siga justo al otro, y por eso, entre la cerámica que Uhle llamó Tiahuanaco, hoy atribuida a los wari, y la inca, pudo ubicar otros estilos.',
       ],
       pregunta: {
-        texto: 'En otro corte, una capa con cerámica de estilo A está debajo de una capa con cerámica de estilo B. ¿Qué se puede asegurar?',
+        texto: 'En otro corte sin remover, una capa con cerámica de estilo A está debajo de una capa con cerámica de estilo B. ¿Qué se puede asegurar?',
         opciones: [
           { id: 'c', texto: 'El estilo A es anterior al estilo B', correcta: true },
           { id: 'justo', texto: 'El estilo B llegó justo después del estilo A', error: 'RMP88',
@@ -356,7 +359,7 @@
         ],
         porque: 'La capa de A quedó debajo, así que se enterró antes y su estilo es anterior. «Debajo de» solo ordena: no dice cuánto tiempo pasó ni si hubo otros estilos en medio.',
       },
-      fuente: 'J. H. Rowe, «Max Uhle y la idea del tiempo en la arqueología americana» (1998); M. Uhle, Pachacamac (1903).',
+      fuente: 'M. Uhle, Pachacamac (1903); J. H. Rowe (1998); Museo de Sitio Pachacamac, «Historia del santuario».',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_FILA)
     // Así se resuelve: el orden completo, probando los puestos de una persona y diciendo qué pista rompe cada puesto
@@ -879,7 +882,7 @@
         ],
         porque: 'De un do al de arriba se suben siete escalones. Las notas en medio son la distancia menos uno: re, mi, fa, sol, la y si, que son seis.',
       },
-      fuente: 'Encyclopaedia Britannica, «Interval (music)»; T. Rush, Music Theory for Musicians and Normal People, «Intervalos diatónicos».',
+      fuente: 'S. Acevedo y T. Rush, Music Theory for the 21st-Century Classroom, «Intervals»; Britannica, «Interval (music)».', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): fuente del informe.
     },
     ejemplos: null,   // EJEMPLOS_POS, abajo
     // Así se resuelve: el arreglo completo de un edificio, probando cada lugar del bloque y diciendo qué pista rompe cada
@@ -1371,14 +1374,17 @@
     // En el mundo: la refracción con el optómetra se hace con comparaciones («¿mejor la 1 o la 2?»), sin medidas, y el
     // empate («se ven igual») es la señal de que el eje del cilindro está bien (StatPearls; AAO EyeWiki). No usa tallas
     // ni el «no es más alta» de la Predice; la pregunta es una cadena con tres lunas.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): la agudeza
+    // visual sí se mide con números, así que se quita «nadie puede ponerle un número»; encadenar es un supuesto (respuestas
+    // coherentes), no una certeza clínica, y el empate ajusta el eje, no termina el examen.
     mundo: {
       hecho: 'El optómetra encuentra tu medida sin que digas números',
       parrafos: [
-        'Para recetarte lentes, el optómetra te pone delante dos lunas y te pregunta con cuál ves mejor las letras, con la uno o con la dos. No te pide que digas cuánto mejor, porque nadie puede ponerle un número a lo nítido que ve, pero cualquiera puede comparar dos imágenes.',
-        'Cada respuesta es una flecha de la luna peor a la mejor, y las flechas se encadenan, así que no hace falta probar todas las lunas contra todas. Decir que se ven igual también sirve: en la prueba del cilindro cruzado, ese empate indica que el eje del lente ya está bien puesto.',
+        'Para recetarte lentes, el optómetra te pone delante dos lunas y te pregunta con cuál ves mejor las letras, con la uno o con la dos. No te pide que digas cuánto mejor, porque comparar dos imágenes es más fácil que ponerle un número a lo nítido que ves.',
+        'Si tus respuestas son coherentes, cada una es una flecha de la luna peor a la mejor, y las flechas se encadenan, así que no hace falta probar todas contra todas. Decir que se ven igual también sirve: en la prueba del cilindro cruzado, ese empate indica que el eje quedó bien.',
       ],
       pregunta: {
-        texto: 'Con la luna 2 ves mejor que con la 1, y con la 1 ves mejor que con la 3. ¿Hace falta comparar la 2 con la 3?',
+        texto: 'Tus respuestas son coherentes: con la luna 2 ves mejor que con la 1, y con la 1 ves mejor que con la 3. ¿Hace falta comparar la 2 con la 3?',
         opciones: [
           { id: 'c', texto: 'No: con la 2 ves mejor que con la 3', correcta: true },
           { id: 'nunca', texto: 'Sí: esas dos lunas nunca se compararon', error: 'RMP78',
@@ -1390,7 +1396,7 @@
         ],
         porque: 'Las flechas van de la 3 a la 1 y de la 1 a la 2, y comparten la 1. Unidas forman una cadena de la 3 a la 2, así que con la 2 ves mejor sin otra prueba.',
       },
-      fuente: 'StatPearls, «Subjective Refraction» (NCBI Bookshelf); AAO EyeWiki, «Cross-Cylinder Technique for Subjective Refraction».',
+      fuente: 'AAO EyeWiki, «Cross-Cylinder Technique for Subjective Refraction»; StatPearls, «Subjective Refraction» (NCBI).',
     },
     ejemplos: null,   // EJEMPLOS_COMP, abajo
     // Así se resuelve: el orden completo, uniendo una a una las pistas que comparten a alguien (la cadena crece por un
@@ -1805,7 +1811,7 @@
         ],
         porque: 'El global empatado iguala las dos sumas de goles. Como A le sacó dos goles a B en la ida, B le tuvo que sacar los mismos dos a A en la vuelta.',
       },
-      fuente: 'Conmebol, anuncio del 25 de noviembre de 2021: sin gol de visitante desde 2022 (T13 y El Heraldo, 25 nov 2021).',
+      fuente: 'Conmebol, comunicado del 25 de noviembre de 2021 (reproducido por la AFA); Manual de Clubes Libertadores 2026, § 2.4.3.', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): fuentes primarias.
     },
     ejemplos: null,   // EJEMPLOS_NUM, abajo
     // Así se resuelve: el reparto completo de cuatro sobres; primero qué par da la suma, después las comparaciones.
