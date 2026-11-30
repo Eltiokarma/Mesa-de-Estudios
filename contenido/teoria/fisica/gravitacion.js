@@ -34,7 +34,9 @@
     const bari = dTL / (1 + kTL) / 1000; // ≈ 4671 km
     const bariTxt = fmt(Math.round(bari / 10) * 10, 0);
 
-    // 2. Huascarán: campo medido (Hirt y otros, 2013) y lo que baja solo por la altura, con la regla.
+    // 2. Huascarán: campo estimado por el modelo GGMplus (Hirt y otros, 2013) y lo que baja solo por la altura.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): los extremos son candidatos
+    // estimados por un modelo, no dos mediciones locales.
     const hHu = 6768, gHu = 9.7639, gArt = 9.8337;
     const bajaAltura = 1 - (RTe / (RTe + hHu)) ** 2; // ≈ 0,0021: unas dos milésimas
 
@@ -99,16 +101,17 @@
           ],
           porque: 'En la ley entran las dos masas multiplicadas y la misma distancia entre centros, así que sale un solo módulo para las dos fuerzas. Lo que cambia es el efecto: la Tierra, con mucha más masa, casi no se acelera.',
         },
-        fuente: 'Masas de la Tierra y la Luna y su distancia media: hojas de datos de la NASA (NSSDC); el punto común se calcula con esas cifras.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): fuente primaria del centro común.
+        fuente: 'Masas y distancia media: NASA (NSSDC); el centro común, dentro de la Tierra: JPL, Lunar Constants and Models (2005).',
       },
 
       campo: {
         hecho: 'En la cima del Huascarán pesas un poco menos',
         parrafos: [
-          `En 2013, un equipo de la Universidad de Curtin armó el mapa de gravedad más detallado de la Tierra, con unos tres mil millones de puntos, y encontró el campo más débil del planeta en la cima del Huascarán, en Áncash: unos ${fmt(gHu, 3)} N/kg. El más fuerte, de unos ${fmt(gArt, 3)} N/kg, está en la superficie del océano Ártico.`,
+          `En 2013, un equipo de la Universidad de Curtin armó el mapa de gravedad más detallado de la Tierra, con unos tres mil millones de puntos, y estimó que la cima del Huascarán, en Áncash, tendría el campo más débil del planeta: unos ${fmt(gHu, 3)} N/kg. El más fuerte, de ${fmt(gArt, 3)} N/kg, estaría en el océano Ártico.`,
           [`El campo depende de la distancia al centro de la Tierra, y la cima está ${fmt(hHu, 0)} m más arriba que el mar:`,
             { linea: ['g = G · ', M, ' / (', R, ' + ', h, ')²'] },
-            'Por eso allá el campo es menor que a la orilla del mar, y es el más débil del mundo porque, cerca del ecuador, la Tierra además está abombada y su giro le resta un poco.'],
+            'Por eso allá el campo es menor que a la orilla del mar. Según el modelo, es de los más débiles porque, además, cerca del ecuador la Tierra está abombada y su giro le resta un poco.'],
         ],
         pregunta: {
           texto: 'Llevas una bolsa de 1 kg de quinua desde la orilla del mar hasta la cima del Huascarán. ¿Qué le pasa allá arriba?',
@@ -123,7 +126,7 @@
           ],
           porque: 'La masa es la cantidad de quinua y no cambia con el lugar. El peso es la masa por el campo, y el campo baja un poco en la cima porque está más lejos del centro de la Tierra.',
         },
-        fuente: 'Hirt y otros (2013), Geophysical Research Letters, mapa GGMplus de la Universidad de Curtin; altura del Huascarán Sur: INEI.',
+        fuente: 'Hirt y otros (2013), Geophysical Research Letters: modelo GGMplus de la Universidad de Curtin; altura del Huascarán Sur: INEI.',
       },
 
       energia: {
@@ -132,10 +135,12 @@
         // rapidez) y pasa a «buena parte de esa rapidez se la dio la gravedad».
         hecho: 'Una roca del espacio abrió un cráter en Carancas',
         parrafos: [
-          'El 15 de septiembre de 2007, cerca del pueblo de Carancas, en Puno, junto a la frontera con Bolivia, cayó una roca del espacio que abrió un cráter de unos 13,5 m de ancho. Según el equipo que la estudió, antes de entrar al aire viajaba a unos 12 a 17 km/s, más rápido que cualquier bala.',
-          ['Buena parte de esa rapidez se la dio la gravedad: mientras la roca se acerca desde muy lejos, su energía potencial baja de casi cero hasta este valor en el suelo, y lo que pierde lo gana como energía cinética:',
+          'El 15 de septiembre de 2007, cerca del pueblo de Carancas, en Puno, junto a la frontera con Bolivia, cayó una roca del espacio que abrió un cráter de unos 13,5 m de ancho. Según el equipo que la estudió, antes de entrar al aire viajaba a menos de 17 km/s, más rápido que cualquier bala.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la igualdad entre energía
+          // potencial perdida y cinética ganada vale solo sin aire; Brown y otros (2008) estiman el choque a 1,5-4 km/s.
+          ['Buena parte de esa rapidez se la dio la gravedad: desde muy lejos hasta el suelo, su energía potencial baja de casi cero a este valor, y sin aire lo perdido se volvería energía cinética:',
             { linea: [EPG, ' = −GM · ', m, ' / ', R, ` ≈ −${fmt(ePorKg, 0)} MJ, con `, m, ' = 1 kg'] },
-            `Es la energía de unos ${fmt(tnt, 0)} kg de explosivo TNT por cada kilogramo de roca.`],
+            `Sin aire serían unos ${fmt(tnt, 0)} kg de TNT por cada kilogramo, pero el aire la frenó, y chocó a unos 1,5 a 4 km/s.`],
         ],
         pregunta: {
           texto: 'Una roca cae hacia la Tierra desde muy lejos. Cuando pasa a dos radios terrestres del centro, ¿qué parte de la energía potencial que perderá hasta el suelo ya perdió?',
@@ -150,7 +155,7 @@
           ],
           porque: 'Desde muy lejos, la energía potencial parte de casi cero y en el suelo vale −GM · m / R. A dos radios vale −GM · m / (2R), la mitad de ese valor, así que la roca ya perdió la mitad.',
         },
-        fuente: 'Tancredi y otros (2009), Meteoritics & Planetary Science: cráter de 13,5 m y 12 a 17 km/s; energía calculada con datos de la NASA.',
+        fuente: 'Brown y otros (2008), Journal of Geophysical Research 113, E09007: cráter de 13,5 m, entrada y choque; energía con datos NASA.',
       },
 
       orbita: {
@@ -167,7 +172,7 @@
           opciones: [
             { id: 'c', texto: 'No: va más rápido y da la vuelta en menos de un día', correcta: true },
             { id: 'despacio', texto: 'Sí, si avanza más despacio que los de televisión', error: 'GR4-MUNDO-ELIGE-RAPIDEZ',
-              siFuera: 'Es cierto que, más despacio, tardaría más en dar la vuelta. Pero a ese radio la órbita circular pide una rapidez fija: si va más lento, la gravedad lo jala más de lo que necesita para girar y cae.' },
+              siFuera: 'Es cierto que, más despacio, tardaría más en dar la vuelta. Pero a ese radio la órbita circular pide una rapidez fija: más lento, la gravedad lo curva más, y su órbita deja de ser circular.' },
             { id: 'sostiene', texto: 'Sí, porque más cerca la gravedad lo sostiene mejor', error: 'GR4-MUNDO-SOSTIENE',
               siFuera: 'Es cierto que más cerca la gravedad es mayor. Pero no lo sostiene quieto: lo obliga a girar más rápido, y con un radio menor la vuelta dura menos de un día.' },
             { id: 'atras', texto: 'No: va más lento y se queda atrás de la Tierra', error: 'GR4-MUNDO-MAS-LENTO',
@@ -175,7 +180,8 @@
           ],
           porque: 'En la órbita circular, a menor radio corresponde más rapidez, porque el radio está en el denominador de la raíz. Con un camino más corto y una rapidez mayor, el satélite completa la vuelta antes que la Tierra.',
         },
-        fuente: 'Órbita geoestacionaria a 35 786 km, con vuelta de 23 h 56 min y antenas fijas: ESA, «Types of orbits»; cuentas con GM de la NASA.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): ficha de la ESA sobre la órbita.
+        fuente: 'ESA, «Geostationary orbit» (2020): 35 786 km y vuelta de 23 h 56 min; cuentas con GM de la NASA.',
       },
 
       kepler: {
@@ -203,7 +209,8 @@
           ],
           porque: 'La línea que une a Mercurio con el Sol barre áreas iguales en tiempos iguales. Cerca del Sol esa línea es corta, así que, para barrer la misma área, Mercurio tiene que recorrer más camino en el mismo tiempo.',
         },
-        fuente: 'Perihelio y afelio: timeanddate.com; duración de las estaciones: Pasachoff, en NPR (2006); rapideces calculadas con la segunda ley.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): equinoccios de la tabla del USNO.
+        fuente: 'Perihelio y afelio: timeanddate.com; equinoccios de 2026 y 2027: U.S. Naval Observatory; rapideces con la segunda ley.',
       },
 
       escape: {
