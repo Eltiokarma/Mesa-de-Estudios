@@ -1270,7 +1270,7 @@
     // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F20): M, L y T bastan en mecánica;
     // el SI tiene siete magnitudes de base, y con corriente o temperatura entran otras letras, como I y Θ.
     regla: {
-      texto: 'La dimensión dice de qué está hecha una magnitud; en mecánica bastan longitud L, masa M y tiempo T. Los dos lados de una fórmula tienen la misma dimensión, porque no se igualan metros con segundos, y en una suma, cada término también. En el recuadro, [d] se lee «la dimensión de d»: d, v · t y ½ a · t² son longitudes.',
+      texto: 'La dimensión dice de qué está hecha una magnitud; en mecánica bastan longitud L, masa M y tiempo T. Los dos lados de una fórmula tienen la misma dimensión, y en una suma, cada término también. En el recuadro, [d] se lee «la dimensión de d»: d, v · t y ½ a · t² son longitudes.',
       ecuacion: ['[d] = [v · t] = [½ a · t²] = L'],
       condicion: 'cada término se escribe con sus dimensiones de base, que en mecánica son M, L y T; con corriente o temperatura entran otras, como I y Θ. Los números sueltos como ½ no tienen dimensión, así que una fórmula sin su ½ también cuadra.',
     },
