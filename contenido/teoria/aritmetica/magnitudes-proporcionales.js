@@ -321,13 +321,17 @@
     // voluntarias); ahora «no puede contar con alargarla». Cuentas rehechas: 10 · 8 · 24 = 1920 = 15 · 8 · 16.
     // En el mundo: la jornada de 8 horas (Constitución, art. 25). Con las horas fijas por ley, para acortar los días solo
     // quedan los obreros. Obreros en naranja y horas diarias en turquesa, como en el juego.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): la ley fija un máximo, no
+    // que todo día dure 8 horas (hay jornadas compensatorias y sobretiempo voluntario), ni que contratar sea la única
+    // salida. El párrafo 2 lo dice ahora como modelo: si las jornadas siguen en 8 horas y cada obrero rinde igual.
+    // Cuenta sin cambio: 10 · 8 · 24 = 1920 = 15 · 8 · 16.
     mundo: {
-      hecho: 'La jornada de 8 horas decide cuántos obreros contratar',
+      hecho: 'Con jornadas de 8 horas, acabar antes pide más obreros',
       parrafos: [
         'La Constitución del Perú, en su artículo 25, dice que la jornada ordinaria de trabajo dura como máximo 8 horas diarias o 48 semanales. Las horas extras existen, pero la ley dice que son voluntarias, así que, salvo una emergencia, nadie puede obligar a un obrero a quedarse más tiempo.',
-        ['Por eso, si una constructora necesita entregar antes, no puede contar con alargar la jornada: la misma obra tiene que caber en menos días de 8 horas.',
+        ['Por eso, una constructora que necesita entregar antes no puede contar con las horas extras: la misma obra tiene que caber en menos días de 8 horas.',
           { linea: [{ v: 'c-o', t: 'obreros' }, ' · ', { v: 'c-i', t: '8 h' }, ' · días = obra'] },
-          'Con las horas de cada día fijas por ley, el único factor que puede crecer es el número de obreros: si los días bajan a la mitad, los obreros tienen que duplicarse.'],
+          'Si las jornadas siguen en 8 horas y cada obrero rinde igual, lo que crece es el número de obreros: la mitad de días pide el doble de obreros.'],
       ],
       pregunta: {
         texto: '10 obreros, en jornadas de 8 horas, tarrajean las paredes de un colegio en 24 días. Sin pasar de 8 horas diarias, ¿cuántos obreros hacen falta para terminar en 16 días?',
@@ -472,6 +476,8 @@
     // que es el mismo reparto contado en milésimas (18/24 = 750/1000). Cuentas rehechas: 12 · 14/24 = 7; 12 · 10/24 = 5.
     // En el mundo: el quilate. Una joya reparte su masa en 24 partes, según 18 de oro y 6 de otros metales: un reparto
     // directo de verdad. El oro en naranja, los otros metales en turquesa y el total en verde, como las partes y T.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado; la fuente pasa
+    // al World Gold Council («18 carat gold contains 75 per cent gold»).
     mundo: {
       hecho: 'Una joya de 18 quilates no es oro puro',
       parrafos: [
@@ -504,7 +510,7 @@
         ],
         porque: 'Los 12 g se reparten en 24 partes de 0,5 g cada una, y el oro se lleva 14 de esas partes, que juntas suman 7 g.',
       },
-      fuente: 'Quilate: partes de oro puro de cada 24; 18 quilates, 750 milésimas (StoneX Bullion, «Aleaciones de oro»; EcuRed, «Quilate»).',
+      fuente: 'Quilate: partes de oro puro de cada 24; 18 quilates, 75 % de oro y marca 750 (World Gold Council, «Gold Jewellery»).',
     },
     resuelve: {
       generar(s) {
@@ -634,10 +640,13 @@
     },
     // En el mundo: la participación en las utilidades (D. Leg. 892). La mitad que va según lo cobrado en el año pesa
     // sueldo por meses, como capital por tiempo. Una persona en naranja y la otra en turquesa, como A y B.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): la pregunta no decía que los
+    // S/ 3300 son lo que les toca a Carmen y Luis juntos (la ley divide entre lo cobrado por todos los trabajadores de la
+    // empresa); ahora lo dice. El párrafo 1 nombra que hay excepciones. Cuenta sin cambio: 3300 · 18 000 / 33 000 = 1800.
     mundo: {
       hecho: 'Las utilidades se reparten por sueldo y por meses',
       parrafos: [
-        'En el Perú, las empresas con más de 20 trabajadores reparten entre ellos una parte de lo que ganaron en el año, del 5 % al 10 % según su actividad. Esa participación en las utilidades se parte en dos mitades: una se reparte según los días que trabajó cada uno y la otra, según lo que cobró en el año.',
+        'En el Perú, salvo algunas excepciones, las empresas con más de 20 trabajadores reparten entre su personal del 5 % al 10 % de su ganancia del año, según su actividad. Esa participación en las utilidades se parte en dos mitades: una va según los días trabajados y la otra, según lo que cobró cada uno en el año.',
         ['Si nadie cambió de sueldo, lo que cobró cada trabajador crece con su sueldo y también con los meses que trabajó, como el capital y el tiempo de un socio. ',
           { v: 'c-o', t: 'Rosa' }, ' ganó S/ 1200 al mes durante 12 meses y ', { v: 'c-i', t: 'Pedro' }, ', S/ 2400 al mes durante 6 meses:',
           { linea: [{ v: 'c-o', t: 'Rosa' }, ': 1200 · 12 = 14 400'] },
@@ -656,7 +665,7 @@
         estado: {},
       },
       pregunta: {
-        texto: 'En otra empresa, la mitad que va según lo cobrado suma S/ 3300. Carmen ganó S/ 1500 al mes durante 12 meses y Luis, S/ 2500 al mes durante 6 meses. ¿Cuánto le toca a Carmen?',
+        texto: 'Carmen ganó S/ 1500 al mes durante 12 meses y Luis, S/ 2500 durante 6. De la mitad que va según lo cobrado, a los dos juntos les tocan S/ 3300. ¿Cuánto le toca a Carmen?',
         opciones: [
           { id: 'c', texto: 'S/ 1800', correcta: true },
           { id: 'sueldo', texto: 'S/ 1237,50', error: 'AT-SOLO-CAPITAL',
