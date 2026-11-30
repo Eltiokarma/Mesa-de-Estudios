@@ -327,10 +327,13 @@
   const MUNDO_RADIO = {
     hecho: 'El litio burbujea en el agua; el potasio arde',
     parrafos: [
-      'Cuando se echa un trocito de litio al agua, el metal flota y suelta burbujas de hidrógeno sin apuro. El sodio, una fila más abajo en el grupo 1, se derrite en una bolita que corre sobre el agua. El potasio, una fila más abajo todavía, reacciona tan rápido que el hidrógeno se enciende con una llama lila.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el lila lo da el potasio excitado,
+      // no el hidrógeno que arde; es una demostración de profesor, porque saltan fragmentos (Universidad de Washington); y
+      // «se suelta antes» pasa a «se suelta con más facilidad»: el tamaño ayuda a explicar la tendencia, no mide la rapidez.
+      'En una demostración que hace el profesor, un trocito de litio echado al agua flota y suelta burbujas de hidrógeno sin apuro. El sodio, una fila más abajo en el grupo 1, se derrite en una bolita que corre sobre el agua. El potasio reacciona tan rápido que el hidrógeno se enciende, y el potasio tiñe la llama de lila.',
       ['Los tres reaccionan de la misma forma: cada átomo le entrega al agua el único electrón de su último nivel. Cada fila hacia abajo suma un nivel, así que el átomo crece:',
         { linea: [Rr('r'), ' (Li) < ', Rr('r'), ' (Na) < ', Rr('r'), ' (K)'] },
-        'En el potasio, ese electrón queda más lejos del núcleo que en el litio y está menos sujeto: se suelta antes y el calor sale de golpe.'],
+        'En el potasio, ese electrón queda más lejos del núcleo y está menos sujeto: se suelta con más facilidad y el calor sale de golpe.'],
     ],
     figura: ESF([3, 11, 19].map(z => atomoE(z)), { rotulo: 'Li, Na y K: cada fila, un nivel más' }),
     pregunta: {
@@ -342,9 +345,9 @@
         { id: 'protones', texto: 'Más lento: sus 37 protones retienen mejor el electrón', error: 'QM-EI-PROTONES',
           siFuera: 'Es cierto que el rubidio tiene más protones que el potasio. Pero su electrón de afuera está un nivel más lejos, y los niveles de adentro tapan buena parte de esa carga: el núcleo lo sujeta con menos fuerza.' },
       ],
-      porque: 'El rubidio tiene un nivel más que el potasio, así que es más grande y su electrón de afuera queda más lejos del núcleo: se suelta antes y la reacción es más violenta.',
+      porque: 'El rubidio tiene un nivel más que el potasio, así que es más grande y su electrón de afuera queda más lejos del núcleo: se suelta con más facilidad y la reacción es más violenta.',
     },
-    fuente: 'Alcalinos en agua: Royal Society of Chemistry y LibreTexts; radios calculados de Clementi, Raimondi y Reinhardt (1967).',
+    fuente: 'Alcalinos en agua: Universidad de Washington, Departamento de Química; radios de Clementi, Raimondi y Reinhardt (1967).',
   };
   const radio = {
     id: 'radio-atomico-ionico',
@@ -671,8 +674,10 @@
   const MUNDO_IONES = {
     hecho: 'En una roca, casi todo el espacio es oxígeno',
     parrafos: [
-      'Las piedras de un cerro y la arcilla de un adobe están hechas sobre todo de oxígeno y silicio, con algo de aluminio y de otros metales. El oxígeno aporta cerca del 47 % de la masa de la corteza terrestre, pero si se mide el espacio que ocupa cada elemento, llena más del 90 % de su volumen.',
-      ['En las rocas, el silicio y el aluminio no están como átomos sino como cationes, y el oxígeno está como anión. Cada silicio perdió los cuatro electrones de su nivel 3, y cada oxígeno ganó dos que se repelen con los suyos:',
+      'Las piedras de un cerro y la arcilla de un adobe están hechas sobre todo de oxígeno y silicio, con algo de aluminio y de otros metales. El oxígeno aporta cerca del 47 % de la masa de la corteza terrestre, pero si se dibuja la roca con los radios de sus iones, llena cerca del 90 % de su volumen.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el enlace Si–O es mitad covalente y
+      // mitad iónico (Young, 2018): los iones son un modelo útil, no cuatro electrones entregados enteros; el 90 % es «cerca».
+      ['Si la roca se cuenta como iónica, aunque el enlace Si–O es en parte covalente, el silicio queda como Si⁴⁺, sin los cuatro electrones de su nivel 3, y el oxígeno como O²⁻, con dos electrones más que se repelen con los suyos:',
         { linea: [Rr('r'), ' (Si⁴⁺) < ', Rr('r'), ' (Si)', SEP, Rr('r'), ' (O²⁻) > ', Rr('r'), ' (O)'] }],
       [`Como uno se achica y el otro crece, el radio del ion de oxígeno llega a más de ${Math.floor(ION['O²⁻'][2] / SI4.r)} veces el del ion de silicio, y una roca es, por dentro, un apilado de oxígenos con los cationes metidos en los huecos.`],
     ],
@@ -690,7 +695,7 @@
       ],
       porque: 'El aluminio pierde sus tres electrones del nivel 3, así que el Al³⁺ se queda con dos niveles y sus 13 protones jalan más cerca a los 10 electrones que le quedan.',
     },
-    fuente: 'Oxígeno en la corteza: Mason y Moore, Principles of Geochemistry (1982); radios iónicos de Shannon (1976).',
+    fuente: 'Oxígeno en la corteza y enlace Si–O: E. D. Young, Encyclopedia of Geochemistry (2018); radios iónicos de Shannon (1976).',
   };
   const radioIonico = {
     id: 'radio-ionico',
@@ -1392,7 +1397,7 @@
   const MUNDO_EN = {
     hecho: 'De arriba abajo, el grupo 14 se vuelve metal',
     parrafos: [
-      'El grupo 14 empieza en el carbono, que como diamante no conduce la electricidad. Le siguen el silicio y el germanio, que conducen a medias, y por eso los chips del celular son de silicio. Abajo están el estaño de la mina San Rafael, en Antauta (Puno), y el plomo de las baterías de auto, dos metales que sí conducen.',
+      'El grupo 14 empieza en el carbono, que como diamante no conduce la electricidad. Le siguen el silicio y el germanio, semiconductores cuya conducción se controla con átomos agregados, y por eso los chips son de silicio. Abajo están el estaño de la mina San Rafael, en Antauta (Puno), y el plomo de las baterías, metales que sí conducen.',
       ['En un metal, cada átomo suelta con facilidad sus electrones de afuera, y esos electrones sueltos son los que llevan la corriente. Hacia abajo en el grupo, cada átomo tiene un nivel más y sus electrones de afuera quedan más lejos del núcleo, así que el carácter metálico crece:',
         { linea: ['carácter metálico: C < Si < Ge < Sn < Pb'] }],
       ['Por eso la misma columna que empieza con un aislante termina con dos metales que se usan en la soldadura de los circuitos y en las baterías.'],
@@ -1409,7 +1414,8 @@
       ],
       porque: 'El carácter metálico crece hacia abajo en un grupo: el bismuto tiene cuatro niveles más que el nitrógeno, sus electrones de afuera se sueltan con facilidad y por eso es un metal.',
     },
-    fuente: 'Propiedades del grupo 14: LibreTexts; mina de estaño San Rafael (Antauta, Puno): Minsur, en Gestión y Energiminas.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): un semiconductor no conduce «a medias».
+    fuente: 'Semiconductores: U.S. Department of Energy, «PV Cells 101» (2019); mina San Rafael (Antauta, Puno): Minsur (2023).',
   };
   const electroneg = {
     id: 'electronegatividad',
