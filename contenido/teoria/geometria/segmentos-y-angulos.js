@@ -657,7 +657,8 @@
       ],
       porque: `La avenida es una recta, así que los dos ángulos que forma con la calle son adyacentes y suman 180°. Del otro lado queda el suplemento: 180° − ${CRUCE2.ang}° = ${CRUCE2.sup}°.`,
     },
-    fuente: 'FHWA, Handbook for Designing Roadways for the Aging Population, cap. 2 (cruces sesgados), con la guía de AASHTO.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el ángulo de cruce está en el cap. 7 del manual.
+    fuente: 'FHWA, Handbook for Designing Roadways for the Aging Population (2014), cap. 7, «Intersecting Angle», con la guía de AASHTO.',
   };
 
   // Revisión del Escribidor Escribano (29 nov): «como… porque» decía dos veces la misma causa; ahora la oración dice
@@ -684,7 +685,7 @@
     hecho: 'Con la carta de Mercator, el rumbo no cambia',
     parrafos: [
       'Los barcos navegan con la carta de Mercator, publicada en 1569, en la que los meridianos, que van de norte a sur, se dibujan como rectas paralelas. Una ruta recta trazada en esa carta es una secante que corta a todos los meridianos, uno tras otro.',
-      [`Como los meridianos son paralelos, los ángulos que la ruta forma con el norte de cada uno son correspondientes, y por eso son iguales. Si con el primero forma ${MERC.ang}°, forma ${MERC.ang}° con todos, y ese ángulo es el rumbo: el timonel lo sigue con la brújula desde la salida y no lo cambia en todo el viaje.`],
+      [`Como los meridianos son paralelos, los ángulos que la ruta forma con el norte de cada uno son correspondientes, y por eso son iguales. Si con el primero forma ${MERC.ang}°, forma ${MERC.ang}° con todos: en el modelo, la ruta guarda el mismo rumbo, medido desde el norte verdadero, de la salida a la llegada.`],
     ],
     figura: { svg: svgMercator,
       alt: `Una carta de Mercator con cuatro meridianos paralelos y una ruta recta que los cruza. En cada cruce, la ruta forma ${MERC.ang}° con el norte del meridiano.` },
@@ -701,6 +702,8 @@
       ],
       porque: `Con el norte del meridiano siguiente, la ruta forma el ángulo correspondiente: ${MERC2.ang}°. El del sur, del mismo lado, es su vecino en la recta del meridiano: 180° − ${MERC2.ang}° = ${MERC2.sur}°.`,
     },
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): la recta de Mercator guarda un rumbo
+    // verdadero constante; la lectura de la brújula no es constante sin corregir declinación, desvío, corriente y abatimiento.
     fuente: 'Carta de Mercator (1569) y loxodromas: Esri ArcGIS Blog, «Mercator\'s 500th birthday» (A. Buckley, 2012).',
   };
 
