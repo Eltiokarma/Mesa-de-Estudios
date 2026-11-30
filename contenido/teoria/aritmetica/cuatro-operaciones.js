@@ -1145,10 +1145,13 @@
     // cuentan a todos los de 18 o solo a los que los cumplían después del cierre del padrón. Verificado en la búsqueda
     // (29 nov): Andina, Expreso y Reniec en gob.pe dicen que quien cumplió 18 después del 12 de abril no votó en la
     // segunda vuelta del 7 de junio. «Un día después» ata el párrafo al título.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 13): Reniec (21
+    // nov 2025) da 298 310 jóvenes, que son los que cumplían 18 entre el cierre del padrón (14 oct 2025) y la elección
+    // del 12 de abril, no todos los votantes jóvenes. El texto lo precisa; «unos 298 000» se queda.
     mundo: {
       hecho: 'Cumplir 18 años un día tarde deja sin votar',
       parrafos: [
-        'Para las Elecciones Generales del 12 de abril de 2026, el padrón electoral incluyó a los jóvenes que cumplían 18 años hasta ese mismo día, que según el Reniec eran unos 298 000. Quien los cumplió un día después no votó ese día ni en la segunda vuelta del 7 de junio, porque el padrón ya estaba cerrado.',
+        'Para las Elecciones Generales del 12 de abril de 2026, el padrón, cerrado en octubre de 2025, sumó a quienes cumplían 18 años entre ese cierre y la elección: unos 298 000, según el Reniec. Quien los cumplió un día después no votó ese día ni en la segunda vuelta del 7 de junio, porque quedó fuera del padrón.',
         ['La edad sale de restar la fecha de nacimiento de la fecha de la elección, columna por columna: días, meses y años, donde 12 meses forman un año. Para alguien nacido el 5 de mayo de 2008, los días dan 12 − 5 = 7, pero los meses no alcanzan y se abre un año:',
           { linea: ['meses: 4 + ', bas('12'), ' − 5 = ', res('11')] },
           { linea: ['años: ', lleva('2025'), ' − 2008 = ', res('17')] }],
@@ -1167,7 +1170,7 @@
         ],
         porque: 'Los días dan 12 − 2 = 10. En los meses, 4 no alcanza para quitar 11: se abre un año, que da 16 − 11 = 5 meses, y quedan 2025 − 2007 = 18 años. Luis podía votar.',
       },
-      fuente: 'Reniec, notas sobre el padrón de las Elecciones Generales 2026 y la segunda vuelta (gob.pe, marzo a mayo de 2026).',
+      fuente: 'Reniec, nota del 21 nov 2025 (298 310 jóvenes) y notas sobre el padrón y la segunda vuelta (gob.pe, marzo a mayo de 2026).',
     },
     // Así se resuelve: una resta en base n que cruza un 0 (302₍₅₎ − 143₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide otra cosa: restas en base 10 con varios ceros, en base n de 4 cifras, cuántos envases se
@@ -2424,6 +2427,10 @@
     // deducido aquí, no un dato de la fuente: (1098,892 − 524,811) entre unas 3000 × 470 jornadas da unas 0,0004, y
     // 0,0004 × 3000 × 21 jornadas da unos 25 puntos al mes, como dice la fuente. Un corte a tres decimales pierde
     // siempre menos de una milésima.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 14): no se
+    // halló fuente primaria abierta para 524,811 y 1098,892 (ni el registro de la bolsa ni el artículo entero). Las
+    // cifras se dicen «según se publicó entonces» y la fuente cita a Quinn en el WSJ como fuente secundaria, sin
+    // Wikipedia. El 0,0004 × 3000 sigue siendo una ilustración propia, no la reconstrucción exacta del índice.
     mundo: {
       hecho: 'Un corte diminuto, repetido millones de veces, borró medio índice',
       parrafos: [
@@ -2431,7 +2438,7 @@
         ['Cada recálculo es como una bolsa a la que le falta un poquito, así que lo perdido es ese poquito por la cantidad de recálculos. Con unas 4 diezmilésimas por recálculo, en promedio, se iba más de un punto al día:',
           { linea: ['0,0004 × ' + MUNDO_VECES(3000) + ' = ', res(MUNDO_PERDIDA(3000) + ' puntos')] },
           'Eran unos 25 puntos al mes, demasiado poco de un día al otro para que alguien lo notara.'],
-        'En noviembre de 1983, después de 22 meses de cortes, el índice marcaba 524,811 puntos, y recalculado sin cortar valía 1098,892, más del doble.',
+        'Según se publicó entonces, en noviembre de 1983, después de 22 meses de cortes, el índice marcaba 524,811 puntos, y recalculado sin cortar valía 1098,892, más del doble.',
       ],
       pregunta: {
         texto: 'Si la computadora hubiera recalculado el índice ' + MUNDO_VECES(1500) + ' veces al día en lugar de ' + MUNDO_VECES(3000) + ', con el mismo corte, ¿cuánto habría perdido por día?',
@@ -2446,7 +2453,7 @@
         ],
         porque: 'Lo perdido es el corte de cada recálculo por la cantidad de recálculos. Con ' + MUNDO_VECES(1500) + ' al día, la mitad de ' + MUNDO_VECES(3000) + ', se pierde la mitad: unos ' + MUNDO_PERDIDA(1500) + ' puntos.',
       },
-      fuente: 'Bolsa de Vancouver, 1982-1983: K. Quinn, Wall Street Journal (nov. de 1983), citado en Wikipedia, «Vancouver Stock Exchange».',
+      fuente: 'Bolsa de Vancouver, 1982-1983: K. Quinn, Wall Street Journal (8 nov 1983), fuente secundaria; no se halló el registro de la bolsa.',
     },
     // Así se resuelve: multiplicar por una cifra en base n (34₍₅₎ × 3 = 212₍₅₎ es el caso de la escena), columna por
     // columna. «Ahora tú» pide el factor que falta, cuánto sube, los dos aumentos, la base n con otras trampas o un
@@ -2815,10 +2822,14 @@
     // una mala interpretación de la norma anterior (antes se cobraba por segundos). No se pudo abrir el texto entero
     // (osiptel.gob.pe fuera de la red de la sesión), así que «prohibió» pasa a «precisó cómo se mide» y «las empresas»
     // a «algunas empresas».
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): se abrió la resolución.
+    // Sus arts. 1 y 2 fijan el segundo como unidad («La unidad de medición del tiempo de las llamadas para la tasación
+    // del servicio de telefonía móvil será el segundo») y prohíben el redondeo al minuto superior: «precisó» pasa a eso.
+    // Es la norma de 1996, no toda la regulación actual de planes y paquetes.
     mundo: {
       hecho: 'Cobrar por minutos enteros hacía pagar segundos no hablados',
       parrafos: [
-        'En 1996, algunas empresas de celulares del Perú cobraban cada llamada por minutos enteros, así que una llamada de 2 minutos y 10 segundos se pagaba como si durara 3. En agosto de ese año, OSIPTEL precisó con su Resolución 019-96-CD cómo se mide una llamada, y explicó que ese redondeo perjudicaba a quien hacía llamadas cortas.',
+        'En 1996, algunas empresas de celulares del Perú cobraban cada llamada por minutos enteros, así que una llamada de 2 minutos y 10 segundos se pagaba como si durara 3. En agosto de ese año, OSIPTEL fijó con su Resolución 019-96-CD el segundo como unidad para medir las llamadas y prohibió redondearlas al minuto superior.',
         ['Contar minutos enteros es dividir por exceso: la llamada llena 2 minutos, le sobran 10 segundos y se cobra un minuto más, que trae los segundos que faltan para llenarlo:',
           { linea: ['130 s = ', bas('60'), ' × 2 + ', lleva('10'), ' = ', bas('60'), ' × 3 − ', res('50')] },
           { linea: [lleva('10'), ' + ', res('50'), ' = ', bas('60')] },
@@ -2837,7 +2848,7 @@
         ],
         porque: 'La llamada llena 4 minutos y le sobran 25 segundos, que son el resto por defecto. Los dos restos suman un minuto, así que el resto por exceso es 60 − 25 = 35 segundos.',
       },
-      fuente: 'OSIPTEL, Resolución 019-96-CD/OSIPTEL (agosto de 1996) y su exposición de motivos, sobre el redondeo al minuto.',
+      fuente: 'OSIPTEL, Resolución 019-96-CD/OSIPTEL (28 de agosto de 1996), arts. 1 y 2 (el segundo como unidad), y su exposición de motivos.',
     },
     // Así se resuelve: el dividendo desde el cociente por defecto y el resto por exceso (23 × 15 + 14 = 359 es el caso de
     // la escena). «Ahora tú» pide el resto por exceso, el dividendo con otras trampas, restos relacionados y los repartos.
