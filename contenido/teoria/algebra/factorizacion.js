@@ -199,6 +199,9 @@
   })();
 
   // Idea 2: la madera de un año es una corona, π(R + r)(R − r): con la misma madera, el anillo adelgaza al crecer el radio.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): la fuente habla de un
+  // incremento constante de área basal (la madera en el corte del tronco), no del volumen ni de la masa de todo el
+  // árbol, que también crece en altura. «La misma madera» pasa a «la misma área de madera en el corte».
   const MUNDO_IDENT = (() => {
     const madera = (r, w) => (2 * r + w) * w;                                   // (R + r)(R − r), sin el π
     const ancho = (r, A) => (-2 * r + Math.sqrt(4 * r * r + 4 * A)) / 2;          // el w con (2r + w)w = A
@@ -213,33 +216,36 @@
       <circle cx="${C}" cy="${C}" r="3" fill="currentColor"/>
       <text x="${C}" y="270" text-anchor="middle" font-size="14" fill="currentColor">un anillo de adentro, ancho,</text>
       <text x="${C}" y="290" text-anchor="middle" font-size="14" fill="currentColor">y uno de afuera, delgado:</text>
-      <text x="${C}" y="310" text-anchor="middle" font-size="14" style="fill:var(--muted)">casi la misma madera</text>
+      <text x="${C}" y="310" text-anchor="middle" font-size="14" style="fill:var(--muted)">casi la misma área</text>
     </svg>`;
     return {
-      hecho: 'Los anillos de un árbol adelgazan aunque crezca igual',
+      hecho: 'Los anillos adelgazan aunque el tronco sume la misma área',
       parrafos: [
-        'En el tronco cortado de un pino que crece donde hay una estación fría o seca se ve un anillo por cada año. Los anillos de adentro suelen ser anchos y los de afuera, cada vez más delgados, aunque el árbol siga sumando más o menos la misma madera cada año.',
+        'En el tronco cortado de un pino que crece donde hay una estación fría o seca se ve un anillo por cada año. Los anillos de adentro suelen ser anchos y los de afuera, cada vez más delgados, aunque cada año el corte sume más o menos la misma área de madera.',
         ['La madera de un año es la corona entre el círculo de radio R y el del año anterior, de radio r:',
           { linea: ['πR² − πr² = π(', FS('R + r'), ')(', FO('R − r'), ')'] },
-          `R − r es el ancho del anillo y R + r, casi el doble del radio: con la misma madera, un anillo de 4 mm a 10 cm del centro equivale a uno de ${f(w20 * 10, 1)} mm a 20 cm.`],
+          `R − r es el ancho del anillo y R + r, casi el doble del radio: con la misma área, un anillo de 4 mm a 10 cm del centro equivale a uno de ${f(w20 * 10, 1)} mm a 20 cm.`],
       ],
-      figura: { svg, alt: 'El corte de un tronco con anillos que se hacen más delgados hacia afuera. Hay dos anillos marcados: uno ancho cerca del centro y uno delgado en el borde, con casi la misma madera.' },
+      figura: { svg, alt: 'El corte de un tronco con anillos que se hacen más delgados hacia afuera. Hay dos anillos marcados: uno ancho cerca del centro y uno delgado en el borde, con casi la misma área.' },
       pregunta: {
-        texto: 'Ese mismo pino, ya con 30 cm de radio, sigue sumando cada año la misma madera. ¿Qué ancho tendrá, más o menos, su anillo?',
+        texto: 'Ese mismo pino, ya con 30 cm de radio, sigue sumando cada año la misma área en el corte. ¿Qué ancho tendrá, más o menos, su anillo?',
         opciones: [
           { id: 'c', texto: `Unos ${f(w30 * 10, 1)} mm`, correcta: true },
           { id: 'igual', texto: 'Unos 4 mm, como siempre', error: 'TAL-DIFCUAD-ANCHO',
-            siFuera: 'Bien que la madera de cada año sea la misma. Pero esa madera es (R + r)(R − r): si R + r se triplica, el ancho R − r tiene que achicarse.' },
+            siFuera: 'Bien que el área de cada año sea la misma. Pero esa área es π(R + r)(R − r): si R + r se triplica, el ancho R − r tiene que achicarse.' },
           { id: 'cuadrado', texto: `Unos ${f(4 / 9, 1)} mm`, error: 'TAL-DIFCUAD-AREA',
-            siFuera: 'Bien que el anillo se adelgace. Pero no va con el cuadrado del radio: la madera es (R + r)(R − r), y R + r solo se triplica.' },
+            siFuera: 'Bien que el anillo se adelgace. Pero no va con el cuadrado del radio: el área es π(R + r)(R − r), y R + r solo se triplica.' },
         ],
         porque: `R + r pasa de unos 20 cm a unos 60 cm, el triple; para que (R + r)(R − r) no cambie, el ancho baja a poco más de la tercera parte, unos ${f(w30 * 10, 1)} mm.`,
       },
-      fuente: 'Biondi y Qeadan (2008), Tree-Ring Research 64(2): el anillo adelgaza porque la madera nueva cubre un tronco más ancho.',
+      fuente: 'Biondi y Qeadan (2008), Tree-Ring Research 64(2): el mismo incremento de área basal se reparte en un tronco más ancho.',
     };
   })();
 
   // Idea 3: el término del medio del aspa es la suma en cruz; Karatsuba la saca con un solo producto.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): Karatsuba escribió que la
+  // halló «within a week» (en una semana, no «menos de»), y el umbral de unas 630 cifras es el de CPython (70 dígitos
+  // internos de 30 bits); otras versiones de Python pueden usar otro.
   const MUNDO_ASPA = (() => {
     const cifras = Math.round(70 * 30 * Math.log10(2) / 10) * 10;                // unas 630 cifras decimales
     const [a, b, c, d] = [4, 3, 5, 2], medio = (a + b) * (c + d) - a * c - b * d;
@@ -247,11 +253,11 @@
     return {
       hecho: 'Una suma en cruz acelera las multiplicaciones de las computadoras',
       parrafos: [
-        'Al multiplicar a mano dos números de 100 cifras, cada cifra de uno se multiplica por cada cifra del otro, y son 10 000 productos. En 1960, el matemático Andréi Kolmogórov creía que no había un camino más corto, y en menos de una semana un alumno de 23 años, Anatoli Karatsuba, encontró uno.',
+        'Al multiplicar a mano dos números de 100 cifras, cada cifra de uno se multiplica por cada cifra del otro, y son 10 000 productos. En 1960, el matemático Andréi Kolmogórov creía que no había un camino más corto, y en una semana un alumno de 23 años, Anatoli Karatsuba, encontró uno.',
         [`Con x igual a 10, ${10 * a + b} es `, FS(`${a}x + ${b}`), ` y ${10 * c + d} es `, FO(`${c}x + ${d}`), '; en su producto, el término del medio es la suma en cruz del aspa, y Karatsuba la sacó con un solo producto:',
           { linea: [`(${a} + ${b})(${c} + ${d}) = ${(a + b) * (c + d)}`] },
           { linea: [`${a} × ${d} + ${b} × ${c} = ${(a + b) * (c + d)} − ${a * c} − ${b * d} = ${medio}`] },
-          `Bastan tres productos en lugar de cuatro, y Python repite la idea por partes cuando los dos números pasan de unas ${cifras} cifras.`],
+          `Bastan tres productos, no cuatro, y el Python más usado, CPython, aplica ese método por partes con números de más de unas ${cifras} cifras.`],
       ],
       pregunta: {
         texto: `Para ${10 * p + q} × ${10 * r + s}, Karatsuba calcula (${p} + ${q})(${r} + ${s}) = ${todo}, ${p} × ${r} = ${p * r} y ${q} × ${s} = ${q * s}. ¿Cuánto vale el término del medio?`,
@@ -266,7 +272,7 @@
         ],
         porque: `${todo} − ${p * r} − ${q * s} = ${m2}, que es la suma en cruz ${p} × ${s} + ${q} × ${r}. Por eso ${10 * p + q} × ${10 * r + s} es ${p * r * 100} + ${m2 * 10} + ${q * s} = ${(10 * p + q) * (10 * r + s)}.`,
       },
-      fuente: 'Karatsuba y Ofman (1962); seminario de Kolmogórov de 1960 (Scientific American). CPython, KARATSUBA_CUTOFF en longobject.c.',
+      fuente: 'A. A. Karatsuba, «The Complexity of Computations» (1995): la halló en una semana. CPython, KARATSUBA_CUTOFF en longobject.c.',
     };
   })();
 
@@ -279,6 +285,9 @@
   // (s² + 1,8478s + 1), con 0,7654 = 2 cos 67,5° y 1,8478 = 2 cos 22,5°; el producto de los dos es √2 (tablas de
   // Butterworth). Que un ecualizador está hecho de filtros es conocido; el de cada celular no se verificó. La pregunta
   // (s⁴ + 2s³ + 3s² + 2s + 1 = (s² + s + 1)²) es un caso de juguete. Sin el 9x² − 3x² = 6x² de la Predice.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): el polinomio es el
+  // denominador de un prototipo analógico normalizado; cada factor sirve para diseñar una sección, que se pasa al dominio
+  // digital (con numerador y denominador) antes de programarla. No es un filtro digital listo.
   const MUNDO_DOBLE = (() => {
     const c1 = 2 * Math.cos(3 * Math.PI / 8), c2 = 2 * Math.cos(Math.PI / 8);
     const k3 = c1 + c2, k2 = 2 + c1 * c2;
@@ -292,7 +301,7 @@
           { linea: [`${d(k2)}s² − 2s² = `, FO(`${d(c1 * c2)}s²`)] },
           { linea: [FO(`${d(c1 * c2)}s²`), ` ≈ ${d(c1)}s · ${d(c2)}s`] },
           { linea: [`= (s² + ${d(c1)}s + 1)(s² + ${d(c2)}s + 1)`] },
-          'Cada factor es un bloque, y el programa los aplica uno tras otro.'],
+          'Cada factor sirve para diseñar un bloque, que luego se pasa a una versión digital para programarlo.'],
       ],
       pregunta: {
         texto: 'Un filtro de juguete tiene el polinomio s⁴ + 2s³ + 3s² + 2s + 1, con los extremos partidos en s² · s² y 1 · 1. ¿Qué término en s² pone la columna del medio?',
@@ -304,11 +313,14 @@
         ],
         porque: 'Los extremos ponen 2s²; falta 3s² − 2s² = s², que se parte en s · s, y sale (s² + s + 1)(s² + s + 1): las aspas dan 2s³ y 2s.',
       },
-      fuente: 'Filtro de Butterworth de grado 4 en dos secciones de grado 2 (tablas de Butterworth; J. O. Smith III, CCRMA, «Biquad sections»).',
+      fuente: 'Butterworth de grado 4 en dos factores de grado 2 (tablas de Butterworth); SciPy, «sosfilt»: filtros en secciones de grado 2.',
     };
   })();
 
   // Idea 5: el lector de un código QR no divide: evalúa. Si los números fijos anulan el mensaje, los binomios son factores.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): los porcentajes de los
+  // niveles L, M, Q y H son del total de palabras de código (bloques de 8 bits), no de la superficie tapada, y los
+  // cuadrados de las esquinas tienen que verse. La fuente de las tasas pasa a Denso Wave, el fabricante.
   const MUNDO_FACTOR = (() => {
     const svg = (() => {
       // Un código QR de juguete (no se lee): sus tres esquinas de ubicación y módulos fijos, con un pedazo tapado.
@@ -328,7 +340,7 @@
     return {
       hecho: 'Un código QR se lee aunque le falte un pedazo',
       parrafos: [
-        'Los códigos QR con que pagas en una bodega o entras a una página web se leen aunque estén manchados o rotos: según el nivel que eligió quien los hizo, recuperan hasta el 7 %, el 15 %, el 25 % o el 30 % de lo que guardan. Antes de corregir nada, el celular necesita saber si leyó bien.',
+        'Los códigos QR con que pagas en una bodega se leen aunque estén manchados: según el nivel que eligió quien los hizo, se recupera hasta cerca del 7 %, el 15 %, el 25 % o el 30 % de sus bloques de 8 bits, si se ven las esquinas. Antes de corregir nada, el celular necesita saber si leyó bien.',
         ['El mensaje se guarda como un polinomio c(x) con varios factores x − a, cada a un número fijo:',
           { linea: ['c(x) = ', FS('(x − a₁)(x − a₂)(x − a₃) …'), ' · ', FO('q(x)')] },
           'El lector reemplaza x por cada ', NA('a'), ', y si todo da 0, el teorema del factor asegura esos factores; si un valor no da 0, algo se dañó. Esas cuentas usan otra aritmética, de 256 números, con la misma regla.'],
@@ -345,11 +357,14 @@
         ],
         porque: `Si x − 3 fuera factor, P(3) daría 0, porque ese factor vale 0 cuando x es 3. Da ${P3}, así que x − 3 no divide a P y el mensaje llegó con un error.`,
       },
-      fuente: 'Reed-Solomon de los QR: múltiplo de (x − α⁰)(x − α¹)…, y el lector evalúa en esos números (Wikipedia, «BCH code»; Thonky).',
+      fuente: 'Denso Wave, «QR Code: Error Correction Feature» (7 a 30 % de las palabras de código); Reed-Solomon en vista BCH.',
     };
   })();
 
   // Idea 6: lo que aguanta un tablón va con b · h²; de canto contra echado, el MCD b · h deja h contra b.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): b · h² compara la
+  // resistencia a doblarse con el mismo material, largo y apoyos, si no manda otra falla (torcerse de costado, cortante,
+  // nudos). No es una tabla para dimensionar un techo. Fuente: Wood Handbook del USDA, S = bh²/6.
   const MUNDO_MCD = (() => {
     const [b, h] = [5, 20], [b2, h2] = [4, 10];
     // Figura: el mismo tablón, de canto y echado, con la carga encima; el MCD b · h es el mismo rectángulo.
@@ -368,13 +383,13 @@
     return {
       hecho: 'Un tablón parado aguanta más que uno echado',
       parrafos: [
-        ['En los techos de madera, las vigas y los tablones van parados, de canto. La carga que aguanta un tablón de un largo dado antes de romperse es proporcional a esta expresión, donde b es el ancho y h el alto de su corte:',
+        ['En los techos, las vigas y tablones de madera van de canto. A igual madera, largo y apoyos, la carga que un tablón aguanta sin romperse al doblarse es proporcional a esta expresión, donde b es el ancho y h el alto de su corte:',
           { linea: ['b · h²'] },
           'En esa expresión, el alto se multiplica dos veces y el ancho, solo una.'],
-        ['El mismo tablón echado cambia los papeles, porque su alto pasa a ser b y su ancho, h. El MCD de las dos expresiones lleva cada letra con su menor exponente, y al sacarlo queda la comparación:',
+        ['Echado, el tablón cambia los papeles, porque su alto pasa a ser b y su ancho, h. El MCD de las dos expresiones lleva cada letra con su menor exponente, y al sacarlo queda esto:',
           { linea: ['De canto:   b · h² = ', MM('b · h'), ' · h'] },
           { linea: ['Echado:   h · b² = ', MM('b · h'), ' · b'] },
-          `De canto aguanta h entre b veces más, y un tablón de ${b} cm por ${h} cm aguanta ${f(h / b, 0)} veces más parado.`],
+          `De canto aguanta h entre b veces más: un tablón de ${b} cm por ${h} cm, ${f(h / b, 0)} veces más, si no se tuerce de costado.`],
       ],
       figura: { svg, alt: `El corte de un mismo tablón de ${b} por ${h} cm dos veces: de canto, alto y angosto, y echado, ancho y bajo, con una flecha de la carga encima de cada uno.` },
       pregunta: {
@@ -388,7 +403,7 @@
         ],
         porque: `Al sacar el MCD b · h, de canto queda h, que vale ${h2}, y echado queda b, que vale ${b2}; de canto aguanta ${h2} entre ${b2}, ${f(h2 / b2, 1)} veces más.`,
       },
-      fuente: 'Módulo resistente de un corte rectangular, b · h²/6 (Cyclopedia of Carpentry and Building: el 2 × 10 de canto aguanta 5 veces más).',
+      fuente: 'USDA Forest Service, Wood Handbook (2021), cap. 9: módulo resistente de un corte rectangular, S = bh²/6.',
     };
   })();
 
