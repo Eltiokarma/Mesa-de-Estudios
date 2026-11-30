@@ -207,9 +207,10 @@
           ['Cambian los neutrones: ', v('N', `N = ${a[1] - z} y ${b[1] - z}`), '.']],
         _datos: { tipo: 'nuclidos', nivel: 1, sub: 'isotopos', pide: 'igual', a, b } });
     }
-    const c = { clave: 'iso:reacciona:igual', texto: 'Iguales: tienen los mismos electrones' };
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q40): reaccionan casi igual, no igual.
+    const c = { clave: 'iso:reacciona:igual', texto: 'Casi iguales: tienen los mismos electrones' };
     const errores = [
-      t('iso:reacciona:n', 'Distintas: tienen distintos neutrones', 'QM-ISOTOPO-REACCIONA', 'Es cierto que sus neutrones son distintos. Pero los neutrones están en el núcleo, y en una reacción solo participan los electrones, que son los mismos.'),
+      t('iso:reacciona:n', 'Distintas: tienen distintos neutrones', 'QM-ISOTOPO-REACCIONA', 'Es cierto que sus neutrones son distintos. Pero los neutrones están en el núcleo, y en una reacción participan los electrones, que son los mismos; la masa extra solo cambia un poco la rapidez.'),
       t('iso:reacciona:uno', 'Solo reacciona el más liviano', 'QM-ISOTOPO-UNO', 'Es cierto que uno tiene más masa. Pero esa masa extra está en el núcleo, y una reacción solo mueve electrones; como tienen los mismos, los dos reaccionan igual.'),
       t('iso:reacciona:elem', 'Distintas: son elementos distintos', 'QM-ISOTOPO-ELEMENTO', `No son el mismo núclido, pero sí el mismo elemento: los dos tienen Z = ${z}, así que los dos son ${nom}.`),
       t('iso:reacciona:masa', 'Distintas: el más pesado reacciona más rápido', 'QM-ISOTOPO-REACCIONA', 'Es cierto que sus masas son distintas. Pero la masa del núcleo no decide la reacción: la deciden los electrones, que en los dos son los mismos.'),
@@ -217,7 +218,7 @@
     return cerrar({ variables: usa('Z', 'e'), enunciado: ['El ', x1, ' y el ', x2, ` son átomos neutros del ${nom}.`],
       pregunta: ['¿Cómo son sus reacciones químicas, comparadas?'], datos: [`Z del ${nom} = ${z}`, D.reaccion, D.neutro],
       alternativas: P.armarTexto({ correcta: c, errores: [errores[0], errores[1], errores[2]], rng }), valor: c.clave,
-      solucion: [[v('Z', `Z = ${z}`), ' en los dos y, como son neutros, los mismos ', v('e', `${z} ${z === 1 ? 'electrón' : 'electrones'}`), '.'], ['Como la reacción depende de los electrones, reaccionan igual.']],
+      solucion: [[v('Z', `Z = ${z}`), ' en los dos y, como son neutros, los mismos ', v('e', `${z} ${z === 1 ? 'electrón' : 'electrones'}`), '.'], ['Como la reacción depende de los electrones, reaccionan casi igual; la masa del núcleo solo cambia un poco la rapidez.']],
       _datos: { tipo: 'nuclidos', nivel: 1, sub: 'isotopos', pide: 'reacciona', a, b } });
   }
 
