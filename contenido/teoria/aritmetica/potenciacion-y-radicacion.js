@@ -95,8 +95,13 @@
   const letra = L => ({ negrita: [L] });
   // Entre dos relaciones de una misma ecuación.
   const SEP = '   ·   ';
-  // En el mundo de la idea 4: el volumen de todo el oro extraído (219 891 t entre 19,3 t/m³), redondeado a centenas.
-  const ORO_M3 = Math.round(219891 / 19.3 / 100) * 100;
+  // En el mundo de la idea 4: el volumen de todo el oro extraído (unas 220 000 t entre 19,3 t/m³), redondeado a centenas.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): no se halló una versión
+  // fechada de las 219 891 t a fines de 2025; la página del WGC, puesta al día cada trimestre, da hoy entre 222 600 y
+  // 224 200 t. Se usa la estimación redondeada de 220 000 t; con cualquiera de esas cifras el volumen queda entre
+  // 22³ = 10 648 y 23³ = 12 167 m³ (220 000 ÷ 19,3 ≈ 11 399; 224 200 ÷ 19,3 ≈ 11 617).
+  const ORO_T = 220000;
+  const ORO_M3 = Math.round(ORO_T / 19.3 / 100) * 100;
   // Una potencia con el exponente en turquesa (ideas 1 y 2): { sup: ['2', ⁴] }. Con exponente 1, el primo solo.
   const px = (p, e) => (e === 1 ? String(p) : [String(p), ex(sup(e))]);
   // La factorización como ecuación: 2³ × 3 × 5², con los exponentes en turquesa.
@@ -491,6 +496,9 @@
     // En el mundo: las cajas del sudoku. El lado del tablero tiene que ser un cuadrado perfecto para que las cajas sean
     // cuadradas: 9 = 3² y 16 = 2⁴ dan cajas de 3 × 3 y 4 × 4; 12 = 2² × 3 obliga a cajas de 3 × 4 (Dodeka de The Times).
     // No escribe el 6 de la Predice como respuesta: el sudoku pequeño se nombra por sus cajas de 2 × 3.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): no se halló una página ni un
+    // ejemplar de The Times con el Dodeka; se quita el nombre del diario y el de 12 por lado queda como variante
+    // genérica de cajas rectangulares. La matemática no cambia.
     mundo: {
       hecho: 'El sudoku de 12 por lado usa cajas rectangulares',
       parrafos: [
@@ -498,7 +506,7 @@
           'La caja puede ser cuadrada porque el lado del tablero es un cuadrado perfecto, y lo mismo pasa en el sudoku de 16 por lado, que usa cajas de 4 × 4:',
           { linea: [nu(9), ' = ', px(3, 2)] },
           { linea: [nu(16), ' = ', px(2, 4)] }],
-        ['El sudoku de 12 por lado que publica The Times reparte su tablero en 12 cajas de 3 × 4, porque ninguna caja cuadrada sirve:',
+        ['Un sudoku de 12 por lado reparte su tablero en 12 cajas de 3 × 4, porque ninguna caja cuadrada sirve:',
           { linea: [nu(12), ' = ', px(2, 2), ' × 3'] },
           'El 3 tiene exponente 1, que es impar, así que 12 no es un cuadrado perfecto y la caja tiene que ser un rectángulo, como en los sudokus para niños de cajas de 2 × 3.'],
       ],
@@ -515,7 +523,7 @@
         ],
         porque: 'En 36 = 2² × 3² los dos exponentes son pares, así que 36 es el cuadrado de 2 × 3 y el tablero admite cajas cuadradas de 6 × 6.',
       },
-      fuente: 'Variantes del sudoku: 6 × 6 con cajas de 2 × 3, Dodeka Sudoku de The Times (12 × 12, cajas de 3 × 4) y 16 × 16 (Wikipedia, «Sudoku»).',
+      fuente: 'Variantes del sudoku: 6 × 6 con cajas de 2 × 3, 12 × 12 con cajas de 3 × 4 y 16 × 16 (Wikipedia, «Sudoku»).',
     },
     // Así se resuelve: el menor multiplicador para un cubo (con el 5). «Ahora tú» pide cuál es cuadrado, el multiplicador
     // para cuadrado y para cubo (con el 7), el menor divisor para cubo y cuántos divisores son cuadrados.
@@ -1223,16 +1231,19 @@
     // 50 sobra una del cuadrado de 7 × 7 y no alcanzan para el de 8 × 8. La pregunta pide lo que falta, rₑ = 64 − 50 =
     // 14 (la Predice pide el mayor sobrante, 2k). Errores: AT-BORDE (el borde entero, sin restar la que sobra) y
     // AT-SIGUIENTE (creer que el número que sigue ya es cuadrado), hipótesis de diseño del 29 nov.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado con la Biblioteca
+    // Eisenhower («seven staggered rows of seven stars»). Las filas iban escalonadas y el cuadrado es una posibilidad
+    // matemática, no la causa única del diseño de 50: el texto dice «escalonadas» y «usó otra forma».
     mundo: (() => {
       const k = 7, N = 50, sig = (k + 1) ** 2, falta = sig - N, borde = 2 * k + 1;
       return {
         hecho: `Las ${k * k} estrellas cabían en un cuadrado; las ${N}, no`,
         parrafos: [
-          [`En julio de 1959, cuando Alaska ya era el estado ${k * k} de Estados Unidos, la bandera de ese país pasó a tener ${k * k} estrellas, ordenadas en siete filas de siete. `,
+          [`En julio de 1959, cuando Alaska ya era el estado ${k * k} de Estados Unidos, la bandera de ese país pasó a tener ${k * k} estrellas, ordenadas en siete filas escalonadas de siete. `,
             `Solo un año después la reemplazó la bandera de ${N} estrellas, porque había entrado Hawái, y esas estrellas van en nueve filas que alternan seis y cinco.`],
           [`El ${k * k} es un cuadrado perfecto, pero el ${N} queda entre dos cuadrados seguidos:`,
             { linea: [alK(k), ' ≤ ', nu(N), ' < ', alK(k + 1), SEP, re('r'), ' = ', nu(N), ` − ${k * k} = `, re(N - k * k)] },
-            `Con ${N} estrellas, una sobra del cuadrado de ${k} × ${k} y las demás no alcanzan para llenar el de ${k + 1} × ${k + 1}, así que la bandera necesitaba otra forma, una que no dejara lugares vacíos.`],
+            `Con ${N} estrellas, una sobra del cuadrado de ${k} × ${k} y las demás no alcanzan para llenar el de ${k + 1} × ${k + 1}, así que la bandera de ${N} usó otra forma, una que no dejara lugares vacíos.`],
         ],
         pregunta: {
           texto: `Si Estados Unidos sumara más estados, ¿cuántos más necesitaría, como mínimo, para volver a poner sus estrellas en un cuadrado?`,
@@ -1245,7 +1256,7 @@
           ],
           porque: `Como ${k}² ≤ ${N} < ${k + 1}², el cuadrado siguiente es ${sig} y faltan ${sig} − ${N} = ${falta}. Lo que sobra y lo que falta llenan el borde: 1 + ${falta} = ${borde}.`,
         },
-        fuente: 'Orden de Eisenhower del 3 de enero de 1959 (siete filas de siete) y bandera de 50 estrellas: Smithsonian; Flags of the World.',
+        fuente: 'Biblioteca Presidencial Eisenhower, «Design of the 49- and 50-Star Flags», y Orden Ejecutiva 10798 (3 de enero de 1959).',
       };
     })(),
     // Así se resuelve: raíz y los dos residuos de un N, comprobando por los dos caminos. «Ahora tú» pide raíz y residuo, lo
@@ -1592,12 +1603,14 @@
     },
     // En el mundo: todo el oro extraído en la historia (Consejo Mundial del Oro, fines de 2025: 219 891 t). Con unas
     // 19,3 t por m³ ocupa unos 11 400 m³: llena un cubo de 22 m y no alcanza para uno de 23 m. Las cuentas, en código.
+    // Auditoría de fuentes (30 nov): la cifra exacta pasa a «unas 220 000 toneladas», según la estimación del Consejo
+    // (ver ORO_T arriba). La pregunta (13 000 m³) no cambia.
     mundo: {
       hecho: 'Todo el oro de la historia cabe en un cubo',
       parrafos: [
-        ['Según el Consejo Mundial del Oro, a fines de 2025 la humanidad había extraído en toda su historia unas 219 891 toneladas de oro. ',
+        ['El Consejo Mundial del Oro calcula que la humanidad ha extraído en toda su historia unas ' + f(ORO_T, 0) + ' toneladas de oro. ',
           'Cada metro cúbico de oro pesa unas 19,3 toneladas, así que todo ese oro ocupa unos ' + f(ORO_M3, 0) + ' metros cúbicos:',
-          { linea: ['219 891 ÷ 19,3 ≈ ', nu(ORO_M3)] }],
+          { linea: [f(ORO_T, 0) + ' ÷ 19,3 ≈ ', nu(ORO_M3)] }],
         ['Fundido en un solo bloque, ese oro llenaría un cubo de 22 m de arista, como un edificio de unos siete pisos, y todavía sobraría algo:',
           { linea: [[ra(22), '³'], ' = ', nu(22 ** 3), ' ≤ ', nu(ORO_M3), ' < ', nu(23 ** 3), ' = ', [ra(23), '³']] },
           'Como el volumen crece con el cubo de la arista, una cantidad que parece enorme se junta en un bloque de lado corto.'],
@@ -1613,7 +1626,7 @@
         ],
         porque: '23³ = 12 167 ≤ 13 000 < 13 824 = 24³, así que la raíz cúbica entera es 23 y sobran 13 000 − 12 167 = 833 m³ de oro.',
       },
-      fuente: 'Consejo Mundial del Oro (gold.org), existencias sobre la superficie a fines de 2025: 219 891 t; densidad del oro, 19,3 g/cm³.',
+      fuente: 'Consejo Mundial del Oro, «How much gold has been mined?» (gold.org, estimación redondeada); densidad del oro, 19,3 g/cm³.',
     },
     // Así se resuelve: raíz cúbica entera y residuo de cuatro cifras. «Ahora tú» pide raíz y residuo, los cubitos para el
     // siguiente, el número desde k y r, el mayor con raíz k y la raíz de un cubo por su cifra final (examen).
@@ -1949,6 +1962,9 @@
     // 65³ = 274 625). La Predice cuenta cuadrados de tres cifras (22); aquí son cubos, con el extremo de abajo que ya
     // estaba. Errores: AT-SIN-MAS-UNO (de la idea), AT-EXTREMO-DE-MAS (contar el nivel que ya tenía) y
     // AT-MISMA-EXPERIENCIA (mismos puntos, mismos niveles), hipótesis de diseño del 29 nov.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): «el más común» no tiene
+    // recuento con versión y especies; se quita. El texto se acota a un juego concreto (Esmeralda, cuyo código
+    // reconstruido define EXP_MEDIUM_FAST(n) como CUBE(n)): no todos los juegos usan el mismo sistema. Cuentas sin cambio.
     mundo: (() => {
       const k0 = 90, k1 = 100, nuevos = k1 - (k0 + 1) + 1, puntos = k1 ** 3 - k0 ** 3;
       let alInicio = 0; while ((alInicio + 1) ** 3 <= puntos) alInicio++;
@@ -1956,7 +1972,7 @@
         hecho: 'En Pokémon, los últimos niveles cuestan cada vez más',
         parrafos: [
           ['En los juegos de Pokémon, cada Pokémon junta puntos de experiencia al ganar combates y sube de nivel al llegar a ciertas cantidades. ',
-            'En el grupo de crecimiento más común, llamado «medio rápido», el nivel n se alcanza con n³ puntos, así que el nivel 100, el último, pide un millón:',
+            'En Pokémon Esmeralda, en el grupo de crecimiento llamado «medio rápido», el nivel n se alcanza con n³ puntos, así que el nivel 100, el último, pide un millón:',
             { linea: ['nivel ', ra('n'), ': ', [ra('n'), '³'], ' puntos', SEP, [ra(k1), '³'], ' = ', nu(f(k1 ** 3, 0))] }],
           ['Como los cubos se separan cada vez más, con la misma experiencia se suben muchos niveles al principio y muy pocos al final. ',
             'Para saber cuántos niveles hay en un tramo de puntos, no hace falta revisarlos uno por uno: se cuentan las bases de los cubos que caen en ese tramo.'],
@@ -1974,7 +1990,7 @@
           ],
           porque: `El nivel ${k0} ya lo tenía y ${k1}³ = ${f(k1 ** 3, 0)}, así que los niveles nuevos tienen bases del ${k0 + 1} al ${k1}: son ${k1} − ${k0 + 1} + 1 = ${nuevos}. Al principio, esos mismos puntos llevaban hasta el nivel ${alInicio}.`,
         },
-        fuente: 'Bulbapedia, «Experience»: en el grupo Medium Fast, el más común, el nivel n pide n³ puntos y el nivel 100, 1 000 000.',
+        fuente: 'Código reconstruido de Pokémon Esmeralda (pret/pokeemerald): Medium Fast, n³ puntos; Serebii y Bulbapedia, «Experience».',
       };
     })(),
     // Así se resuelve: cuadrados de a hasta b con cuatro cifras. «Ahora tú» pide cuadrados entre dos números de tres y
@@ -2316,6 +2332,8 @@
     },
     // En el mundo: la escala de números f de las cámaras. Cada paso deja pasar la mitad de luz, así que los cuadrados de
     // la serie se duplican y cada número es una raíz aproximada: 5,6 es √32 por defecto; f/11 es √128.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado; la fuente suma
+    // a Nikon («half as much, or twice as much, light») en vez de Wikipedia.
     mundo: {
       hecho: 'Los números del lente de una cámara son raíces',
       parrafos: [
@@ -2338,7 +2356,7 @@
         ],
         porque: '11,3² = 127,69 ≤ 128 < 129,96 = 11,4², así que √128 está entre 11,3 y 11,4; el lente lo redondea a 11.',
       },
-      fuente: 'Escala de números f en potencias de √2 y la luz que baja con su cuadrado (Wikipedia, «F-number»; HyperPhysics, «f-stop»).',
+      fuente: 'Nikon, «A Basic Look at the Basics of Exposure»: cada paso, la mitad o el doble de luz; escala en potencias de √2 (HyperPhysics).',
     },
     // Así se resuelve: encerrar por décimas una raíz de dos cifras. «Ahora tú» pide décimas, centésimas (un terreno, de
     // examen), la aproximación por defecto o por exceso y la raíz de una suma.
