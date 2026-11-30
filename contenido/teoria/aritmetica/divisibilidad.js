@@ -2427,13 +2427,16 @@
     // cliente» y lo colgaba de un «Por eso». El art. 44 de la Ley 29571 prohíbe redondear en perjuicio del consumidor,
     // salvo que este lo acepte expresamente al pagar (verificado en la búsqueda, 29 nov: cita del artículo e Indecopi,
     // que pone el ejemplo de S/ 5,69 → S/ 5,60 en efectivo). Ahora lo dice así.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): confirmado, con un matiz:
+    // la aceptación tiene que ser expresa. Art. 44 de la Ley 29571, reproducido en la Circular 0033-2018-BCRP: «salvo que
+    // este manifieste expresamente su aceptación». El texto cita ahora esas palabras.
     mundo: {
       hecho: 'Sin céntimos sueltos, el pago en efectivo se redondea',
       parrafos: [
         'El Banco Central de Reserva del Perú retiró de circulación la moneda de 1 céntimo en 2011 y la de 5 céntimos en 2019, porque ya casi no se usaban para pagar. Desde entonces, la moneda más chica que circula es la de 10 céntimos, y todas las demás son múltiplos de ella.',
         ['Con monedas que son todas múltiplos de 10 céntimos, cualquier pago en efectivo suma un múltiplo de 10 céntimos, así que un total de S/\u00a09,94 no se puede pagar justo:',
           { linea: ['994 céntimos = ', bas('10 céntimos'), ' × 99 + ', sob('4 céntimos')] }],
-        'El Código de Protección y Defensa del Consumidor prohíbe redondear ese total en contra del cliente, salvo que él lo acepte, así que en efectivo paga S/\u00a09,90. Con tarjeta o con una billetera digital se cobra el monto exacto.',
+        'El Código de Protección y Defensa del Consumidor prohíbe redondear ese total en contra del cliente, «salvo que este manifieste expresamente su aceptación», así que en efectivo paga S/\u00a09,90. Con tarjeta o con una billetera digital se cobra el monto exacto.',
       ],
       pregunta: {
         texto: 'Si solo tienes monedas de 20 y de 50 céntimos, ¿cuál de estos totales no puedes pagar justo: S/\u00a00,30, S/\u00a00,90 o S/\u00a01,10?',
