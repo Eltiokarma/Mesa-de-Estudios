@@ -751,6 +751,10 @@
   // 150 estudiantes y otra película, los vidrios rotos (16 y 7 de 50). El texto decía que eran los mismos estudiantes;
   // ahora dice «en otro experimento» y «en promedio». Ojo: en el I, «collided» (39,3) quedó cerca de «smashed»; el
   // texto no lo cita, y el `porque` ya no dice que «chocaron» sea neutro por el experimento, sino por su denotación.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 29): los números
+  // se confirman (tablas 1 y 2: 34,0 y 40,8 mph; 16 y 7 de 50). Se matiza la lectura: los verbos del experimento eran
+  // ingleses («hit», «smashed») y los de aquí son traducción aproximada; el estudio muestra el efecto de la formulación
+  // en esa pregunta, no que los dos verbos tengan la misma denotación en todos sus usos.
   const KMH = mph => Math.round(mph * 1.609344);
   const HOJA_LOFTUS = papel('cuaderno', 'Hoja de ejemplo', 'Dos preguntas, una película', 'quienes hicieron el experimento', 'cada grupo de estudiantes',
     [oracion('v1', '¿A qué velocidad iban los autos cuando [w:se golpearon]?'), oracion('v2', '¿A qué velocidad iban los autos cuando [q:se destrozaron]?')]);
@@ -758,7 +762,7 @@
     hecho: 'Un verbo cambió la velocidad que calcularon unos testigos',
     parrafos: [
       'En 1974, los psicólogos Elizabeth Loftus y John Palmer mostraron a unos estudiantes películas de choques entre autos y les preguntaron a qué velocidad iban. A unos les preguntaron por los autos que «se golpearon» y a otros, por los autos que «se destrozaron», y en promedio cada grupo calculó una velocidad distinta.',
-      ['Los dos verbos tienen la misma denotación, el choque, pero el segundo suma una connotación de violencia que subió el promedio:',
+      ['Los verbos ingleses eran «hit» y «smashed»: en esa pregunta los dos denotan el choque, pero el segundo suma una connotación de violencia que subió el promedio:',
         { linea: [cubre('se golpearon'), ` → unos ${KMH(34.0)} km/h   ·   `, prop('se destrozaron'), ` → unos ${KMH(40.8)} km/h`] },
         'En otro experimento, una semana después, 16 de 50 estudiantes que oyeron «se destrozaron» dijeron haber visto vidrios rotos, contra 7 de 50 con «se golpearon», y en esa película no había ninguno.'],
     ],
@@ -1882,6 +1886,9 @@
   // Revisión del Escribidor Escribano (29 nov): el 15 % es un promedio del metaanálisis, así que el texto dice «en
   // promedio» y «calcularon»; la cuenta de las mil palabras va en condicional («si esa proporción se mantuviera»), porque
   // es un supuesto y no un dato del estudio; «se aprenden con las pistas» pasa a «el lector usa las pistas».
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 29): el 15 %
+  // se confirma, pero son 20 experimentos sacados de 15 estudios, y el intervalo de confianza va de 11 % a 22 %. El texto
+  // lo dice; «sin que nadie se las explique» sale del párrafo para no pasar el tope (el título ya lo dice).
   const N_NUEVAS = 1000, P_APRENDE = 0.15;
   const coma = x => String(x).replace('.', ',');
   const HOJA_YARETA = papel('cuaderno', 'Lectura de ejemplo', 'Plantas de la puna', 'el libro de Comunicación', 'alumnos de 5.º',
@@ -1889,7 +1896,7 @@
   const MUNDO_5 = {
     hecho: 'Leyendo se aprenden palabras que nadie te explicó',
     parrafos: [
-      'En 1999, los investigadores Swanborn y de Glopper juntaron los resultados de 20 experimentos y calcularon que, al leer un texto, los alumnos aprenden en promedio cerca del 15 % de las palabras desconocidas que encuentran, sin que nadie se las explique. La proporción cambia con el grado y con lo bien que lee cada alumno.',
+      'En 1999, los investigadores Swanborn y de Glopper juntaron 20 experimentos de 15 estudios y calcularon que, al leer un texto, los alumnos aprenden en promedio cerca del 15 % de las palabras desconocidas que encuentran, con un margen de 11 % a 22 %. La proporción cambia con el grado y con lo bien que lee cada alumno.',
       ['Para aprenderlas, el lector usa las pistas que trae el texto, como una explicación, un ejemplo, un contraste o una consecuencia. Si esa proporción se mantuviera y en un año leyeras textos con mil palabras nuevas, la cuenta daría:',
         { linea: [`${N_NUEVAS} × ${coma(P_APRENDE)} = `, justo(`${Math.round(N_NUEVAS * P_APRENDE)} palabras`)] },
         'Por eso leer mucho agranda el vocabulario, aunque cada texto enseñe pocas palabras.'],
