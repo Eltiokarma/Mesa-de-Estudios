@@ -178,7 +178,9 @@
     { nivel: 1, titulo: 'La ecuación en palabras', enunciado: 'Escribe en palabras la ecuación C(s) + O₂(g) → CO₂(g), con el estado de cada sustancia.', datos: [D_EST, 'La flecha se lee «forman» o «producen»'],
       solucion: [{ texto: 'A la izquierda hay carbono sólido y oxígeno gaseoso, y a la derecha, dióxido de carbono gaseoso; la flecha que los une se lee «forman».' }],
       respuesta: ['Carbono sólido y oxígeno gaseoso forman dióxido de carbono gaseoso'] },
-    { nivel: 2, titulo: 'Soplar en agua de cal', enunciado: 'Soplas con un sorbete en agua de cal: Ca(OH)₂(ac) + CO₂(g) → CaCO₃(s) + H₂O(l). ¿Qué indicio ves?', datos: [D_EST, D_IND],
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q53): el agua de cal es alcalina; la
+    // escena pasa a una demostración de la profesora en el laboratorio, con lentes, y ya no invita al alumno a soplar.
+    { nivel: 2, titulo: 'Aliento en agua de cal', enunciado: 'En el laboratorio, la profesora, con lentes de protección, sopla con un sorbete en agua de cal: Ca(OH)₂(ac) + CO₂(g) → CaCO₃(s) + H₂O(l). ¿Qué indicio se ve?', datos: [D_EST, D_IND],
       solucion: [{ texto: 'El CaCO₃ lleva (s) y se forma dentro de una solución, así que aparece un sólido.' }, { texto: 'Ese sólido blanco enturbia el agua: es el precipitado.' }],
       respuesta: ['El agua se enturbia: aparece CaCO₃ sólido'] },
     { nivel: 2, titulo: 'Agua oxigenada en una herida', enunciado: 'El agua oxigenada hace espuma en una herida: 2 H₂O₂(ac) → 2 H₂O(l) + O₂(g). ¿Qué indicio es y de qué gas?', datos: [D_EST, D_IND],
