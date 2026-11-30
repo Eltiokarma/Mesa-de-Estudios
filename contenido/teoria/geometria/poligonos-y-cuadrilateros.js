@@ -772,6 +772,10 @@
   // Idea 6: las cuerdas de una guitarra clásica. Entre las de los extremos, 43,1 mm en la cejuela (Graph Tech NuBone;
   // se escribe «unos 43 mm») y unos 58 mm en el puente (guías de luthería: 57 a 58 mm). El traste 12 está a la mitad del
   // largo de la cuerda (Wikipedia, «Fret»): va por la mediana, (58 + 43) ÷ 2 = 50,5 mm. Pregunta: 36 y 50 → 43 mm.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 23): 43 y 58 mm son
+  // separaciones entre las cuerdas de los extremos (E–E) de una guitarra documentada por el constructor E. Deutsch, no
+  // el ancho de la cejuela, que en ese modelo mide 52 mm. El texto lo dice así, de ese modelo y sin «unos»; la fuente
+  // pasa a esa ficha. La mediana sigue en (58 + 43) ÷ 2 = 50,5 mm.
   const GUI = { ceja: 43, puente: 58 }, GUI2 = { ceja: 36, puente: 50 };
   GUI.medio = (GUI.ceja + GUI.puente) / 2; GUI2.medio = (GUI2.ceja + GUI2.puente) / 2;
   const svgGuitarra = (() => {
@@ -795,7 +799,7 @@
   const MUNDO6 = {
     hecho: 'Las cuerdas de la guitarra se abren hacia el puente',
     parrafos: [
-      `En una guitarra clásica, las seis cuerdas van rectas desde la cejuela, junto a la cabeza, hasta el puente, y se separan poco a poco. Entre las dos cuerdas de los extremos hay unos ${mm(GUI.ceja)} en la cejuela y unos ${mm(GUI.puente)} en el puente, dos piezas que van paralelas entre sí.`,
+      `En una guitarra clásica, las seis cuerdas van rectas desde la cejuela hasta el puente y se separan poco a poco. En un modelo de un constructor, las cuerdas de los extremos están a ${mm(GUI.ceja)} en la cejuela, que mide 52 mm, y a ${mm(GUI.puente)} en el puente, dos piezas paralelas entre sí.`,
       ['Las dos cuerdas de los extremos forman un trapecio con la cejuela y el puente, que son sus bases. El traste 12 está a la mitad del largo de las cuerdas, así que va por la mediana del trapecio:',
         { linea: junto(['(', dO(mm(GUI.puente)), ' + ', dI(mm(GUI.ceja)), `) ÷ 2 = ${mm(GUI.medio)}`]) },
         `Ahí, las cuerdas de los extremos ya están ${mm(GUI.medio - GUI.ceja)} más separadas que junto a la cejuela.`],
@@ -815,7 +819,7 @@
       ],
       porque: `El traste 12 va por la mediana del trapecio de las dos cuerdas de los extremos, así que su separación es la semisuma de las bases: (${mm(GUI2.puente)} + ${mm(GUI2.ceja)}) ÷ 2 = ${mm(GUI2.medio)}.`,
     },
-    fuente: 'Cuerdas a unos 43 mm en la cejuela (Graph Tech NuBone) y a 57 o 58 mm en el puente (lutería); el traste 12, a la mitad (Wikipedia, «Fret»).',
+    fuente: 'Separación de las cuerdas de los extremos: 43 mm en la cejuela y 58 mm en el puente (E. Deutsch, luthier, edluthier.com).',
   };
 
   const sumaIdea = {
