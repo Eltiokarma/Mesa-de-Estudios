@@ -248,13 +248,17 @@
     };
 
     // 4. El giroscopio del celular (Android, SensorEvent): rad/s, con el giro antihorario positivo.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): el sensor entrega la
+    // rapidez del giro (rad/s), no el ángulo; el ángulo sale de ir sumando esas lecturas. Los 60° en un segundo se
+    // dicen «a ritmo parejo», y el positivo antihorario se mira desde la punta del eje, como lo define Android.
     const G60 = 60, R60 = G60 * Math.PI / 180, R90 = Math.PI / 2;
     const giroscopio = {
-      hecho: 'El giroscopio del celular mide tus giros en radianes',
+      hecho: 'El giroscopio del celular mide giros en radianes por segundo',
       parrafos: [
-        ['El celular tiene un giroscopio, un sensor que mide qué tan rápido gira el aparato: con él, un video de ', dH('360°'), ' cambia la vista cuando mueves el celular. En Android, ese sensor entrega el giro en radianes por segundo, la unidad del Sistema Internacional para los ángulos, y cuenta positivo el giro antihorario, como en esta unidad.'],
-        ['La app que te muestra grados tiene que convertir ese número, y para eso usa que media vuelta mide π radianes. Si giras el celular ', dH(`${G60}°`), ' en un segundo, el sensor no marca 60, sino un número cercano a 1:',
-          { linea: [dH(`${G60}°`), ' = ', dF('π/3 rad'), ' ≈ ', dF(`${f(R60, 2)} rad`)] }],
+        ['El celular tiene un giroscopio, un sensor que mide qué tan rápido gira el aparato: con él, un video de ', dH('360°'), ' cambia la vista cuando mueves el celular. En Android, ese sensor entrega la rapidez del giro en radianes por segundo y cuenta positivo el giro antihorario visto desde la punta del eje, como en esta unidad.'],
+        ['La app que te muestra grados tiene que convertir ese número, y para eso usa que media vuelta mide π radianes. Si giras el celular ', dH(`${G60}°`), ' en un segundo a ritmo parejo, el sensor marca un número cercano a 1:',
+          { linea: [dH(`${G60}°`), ' = ', dF('π/3 rad'), ' ≈ ', dF(`${f(R60, 2)} rad`)] },
+          'Para saber cuánto giró en total, la app va sumando lo que marca el sensor en cada instante.'],
       ],
       pregunta: {
         texto: 'Giras el celular un cuarto de vuelta en un segundo, siempre a la misma rapidez. ¿Qué número marca el giroscopio, en radianes por segundo?',
@@ -269,10 +273,13 @@
         ],
         porque: ['Un cuarto de vuelta es ', dH('90°'), ', la mitad de ', dH('180°'), ', así que mide ', dF('π/2 rad'), ', cerca de ', dF(f(R90, 2)), '. El sensor marca ese número mientras dura el giro.'],
       },
-      fuente: 'Android Developers, SensorEvent: el giroscopio mide en rad/s y el giro antihorario es positivo.',
+      fuente: 'Android Developers, SensorEvent (TYPE_GYROSCOPE): rapidez de giro en rad/s, positiva en sentido antihorario.',
     };
 
     // 5. El mediodía de Juliaca (70° 08′ O): la hora oficial es UTC−5, la del meridiano 75° O.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): la hora oficial es la hora
+    // solar media del meridiano 75° O, no la del sol de cada día (la ecuación del tiempo la corre según la fecha). Con
+    // 70° 07′ 54″ O, el adelanto medio es de unos 19,5 min: mediodía medio hacia las 11:40, «en promedio».
     const HORA = 180 / 12, LON = 70, DIF = 75 - LON, MIN = DIF / HORA * 60;   // 15° por hora; 5° → 20 minutos
     const mediodia = {
       hecho: 'El mediodía solar de Juliaca llega antes de las 12',
@@ -280,7 +287,7 @@
         ['La Tierra da una vuelta en 24 horas, así que las horas son otra medida de su giro. Si ', S, ', ', Cc, ' y ', R, ' son los números del giro en cada sistema, la proporción de esta idea alcanza también a las horas, porque media vuelta dura 12:',
           { linea: [{ frac: [S, '180'] }, ' = ', { frac: [Cc, '200'] }, ' = ', { frac: [R, 'π'] }, ' = ', { frac: ['horas', '12'] }] },
           `En una hora, por ejemplo, la Tierra gira ${HORA}°, la doceava parte de 180°.`],
-        [`La hora oficial del Perú va cinco horas detrás de la de Greenwich: es la hora del sol en el meridiano ${5 * HORA}° oeste. Juliaca, a ${LON}° oeste, está casi ${DIF}° más al este, y la Tierra gira ${DIF}° en un tercio de hora. Por eso, en promedio, el sol de Juliaca llega a lo más alto hacia las 11:40.`],
+        [`La hora oficial del Perú va cinco horas detrás de Greenwich: es, en promedio, la hora del sol en el meridiano ${5 * HORA}° oeste. Juliaca, a ${LON}° oeste, está casi ${DIF}° más al este, y la Tierra gira ${DIF}° en un tercio de hora. Por eso, en promedio, el sol de Juliaca llega a lo más alto hacia las 11:40.`],
       ],
       pregunta: {
         texto: ['En una hora la Tierra gira ', dH(`${HORA}°`), '. ¿Cuánto mide ese giro en grados centesimales y en radianes?'],
@@ -295,7 +302,7 @@
         ],
         porque: ['Cada cociente vale 1/12: ', Cc, ` es 200 entre 12, unos ${f(200 / 12, 1)}, y `, R, ' es π entre 12. Los tres números miden el mismo giro de la Tierra en una hora.'],
       },
-      fuente: 'Hora oficial del Perú, UTC−5; Juliaca a 70° 08′ O; mediodía solar de Juliaca hacia las 11:40 (tablas de salida y puesta del sol).',
+      fuente: 'Hora oficial del Perú, UTC−5 (IGP); Juliaca a 70° 07′ 54″ O (PDU Juliaca 2016-2025); mediodía solar (NOAA).',
     };
 
     return { giro, metro, coordenadas, giroscopio, mediodia };
