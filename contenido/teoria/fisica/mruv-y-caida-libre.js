@@ -1450,7 +1450,8 @@
         { titulo: 'Una gráfica de la velocidad', texto: ['La gráfica v–t, debajo de la pista, dice qué tan rápido va el atleta en cada instante: el tiempo ', Mt, ' abajo y la velocidad ', Mv, ' hacia arriba. No es el camino: la pista es recta.'],
           dibujo: mruv({ vista: 'pista', largo: META, x: 9 * 3 / 2 + 9 * 4, marcas: [],
             grafica: { x: ejT(8, 1), y: ejV(0, 10, 2), alto: 110, curvas: [{ puntos: [[0, 0], [3, 9], [7, 9]], color: 'o' }] } }) },
-        { titulo: 'La pendiente', texto: ['Si la línea sube, el atleta acelera. Cuánto sube ', Mv, ' en cada segundo es la pendiente de la línea: el escalón carmín. Si la línea es horizontal, va parejo.'],
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F23): que la línea suba dice que la velocidad crece; el atleta va hacia adelante, así que va más rápido.
+        { titulo: 'La pendiente', texto: ['Si la línea sube, la velocidad crece, y como el atleta va hacia adelante, va más rápido. Cuánto sube ', Mv, ' en cada segundo es la pendiente de la línea: el escalón carmín. Si la línea es horizontal, va parejo.'],
           dibujo: graf({ x: ejT(8, 1), y: ejV(0, 10, 2), alto: 120, curvas: [{ puntos: [[0, 0], [3, 9], [7, 9]], color: 'o' }],
             escalones: [{ t: 1, dt: 1, v: 3, a: 3, rotulo: 'sube 3 m/s en 1 s' }] }) },
         { titulo: 'El área bajo la gráfica', texto: 'El área bajo la gráfica es la zona entre la línea y el eje del tiempo. Se calcula como la de cualquier figura: base por altura en un rectángulo, y la mitad de eso en un triángulo.' },
@@ -1517,7 +1518,8 @@
     regla: {
       texto: 'En la gráfica v–t, la pendiente es la aceleración, porque mide cuánto sube v en cada segundo, y el área bajo la línea es el desplazamiento, porque velocidad por tiempo da metros. El área sobre el eje suma y la de bajo el eje, que es ir hacia atrás, resta. La distancia recorrida, d, suma las dos sin signo.',
       ecuacion: [Ma, ' = ', { frac: [Mdv, Mdt] }, ' = ', { llave: ['pendiente'], nota: 'de v–t', color: 'c-h' }, '   ·   ', Mdx, ' = ', { llave: ['área'], nota: 'con signo', color: 'c-f' }, '   ·   ', 'd = área sobre el eje + área bajo el eje, sin signo'],
-      condicion: 'la gráfica es de velocidad contra tiempo, y no el dibujo del camino: una línea que sube no quiere decir que el móvil suba una cuesta, sino que va cada vez más rápido. Sus áreas salen en m/s por s, es decir, en metros.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F23): una línea que sube es a > 0, no siempre más rapidez; bajo el eje, la rapidez baja (de −8 a −2 m/s).
+      condicion: 'la gráfica es de velocidad contra tiempo: una línea que sube no es una cuesta, sino una velocidad que crece; bajo el eje, eso es ir más lento hacia atrás. Las áreas salen en m/s por s, es decir, en metros.',
       dibujo: graf({ x: ejT(6, 1), y: ejV(-4, 8, 2), alto: 150, curvas: [{ puntos: [[0, 6], [6, -3]], color: 'o' }],
         areas: [{ puntos: [[0, 6], [4, 0]], color: 'f', rotulo: 'área +' }, { puntos: [[4, 0], [6, -3]], color: 'f', rotulo: 'área −' }],
         escalones: [{ t: 0.5, dt: 1, v: 5.25, a: -1.5, rotulo: 'pendiente: a' }] }),
@@ -2115,7 +2117,7 @@
     { nivel: 1, titulo: '¿Cuánto tarda?',
       // El borrador en el alféizar de la ventana, no una pelota flotando al lado del pabellón (lector, ronda 2).
       figura: mruv(Object.assign({}, PAB_B5, { pelotas: [{ y: VENTANA, x: 166, forma: 'borrador' }] })),
-      enunciado: ['Sueltas un borrador desde la ventana del segundo piso, a ', ph('3,2 m'), ' del patio. ¿Cuánto tarda en llegar?'],
+      enunciado: ['Se suelta un borrador desde la ventana del segundo piso, a ', ph('3,2 m'), ' del patio. ¿Cuánto tarda en llegar?'],
       datos: DB5,
       solucion: [{ texto: 'Se despeja t de la fórmula de lo que cae:', ecuacion: [ph('3,2'), ' = ½ · ', pa('10'), ' · ', Mt2, '   →   ', Mt2, ' = 0,64   →   ', Mt, ' = ', pt('0,8 s')] }],
       respuesta: ['Tarda ', pt('0,8 s')] },
@@ -2127,7 +2129,7 @@
       respuesta: [ph('5 cm')] },
     { nivel: 1, titulo: 'La canica y la plastilina',
       figura: mruv(Object.assign({}, PAB_B5, { alto: 3, paso: 0.5, numero: 1, edificio: { techo: 3, pisos: 1, ventana: 1.8 }, pelotas: [{ y: 1.8, chica: true, rotulo: 'canica' }, { y: 1.8, grande: true, rotulo: 'plastilina' }] })),
-      enunciado: ['Desde una ventana a ', ph('1,8 m'), ' del suelo sueltas a la vez una canica y una bola de plastilina cinco veces más pesada. ¿Cuánto tarda cada una?'],
+      enunciado: ['Desde una ventana a ', ph('1,8 m'), ' del suelo se sueltan a la vez una canica y una bola de plastilina cinco veces más pesada. ¿Cuánto tarda cada una?'],
       datos: DB5,
       solucion: [
         { texto: 'Sin aire, las dos caen con la misma g: la masa no entra en la cuenta.', ecuacion: [ph('1,8'), ' = ½ · ', pa('10'), ' · ', Mt2, '   →   ', Mt, ' = ', pt('0,6 s')] },
@@ -2277,7 +2279,8 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Desde la ventana del segundo piso sueltas a la vez una canica y una piedra diez veces más pesada. ¿Cuál llega primero al patio?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F26): es una simulación; no se invita a soltar cosas desde una ventana hacia donde puede pasar alguien.
+      pregunta: 'En la simulación, desde una ventana del segundo piso se sueltan a la vez una canica y una piedra diez veces más pesada. ¿Cuál llega primero al patio?',
       datos: ['Sin resistencia del aire.', 'La ventana está a 3,2 m del patio.'],
       opciones: [
         { id: 'c', texto: 'Llegan a la vez', correcta: true },
@@ -2331,16 +2334,17 @@
         }
         // Lo que cae antes de cerrar los dedos: de 0,1 a 0,24 s, siempre menos que los 30 cm de la regla (auditoría M2; los
         // 20 cm son la misión, y quedan fuera).
-        const cm = r.de([5, 11.25, 24.2, 28.8]), tr = Math.sqrt(2 * cm / 100 / G);
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F44): los metros van con todas sus cifras (24,2 cm = 0,242 m, no 0,24 m) y se redondea solo al final.
+        const cm = r.de([5, 11.25, 24.2, 28.8]), tr = Math.sqrt(2 * cm / 100 / G), mts = f(cm / 100, 4);
         return {
           enunciado: ['Atrapas una regla que suelta tu compañero cuando ya cayó ', ph(`${fm(cm)} cm`), '. ¿Cuál es tu tiempo de reacción?'],
           datos: [...DB5, '1 m = 100 cm'],
           dibujo: mruv({ vista: 'regla', cae: cm, soltada: true, cerrada: true }),
           pasos: [
             { tipo: 'pide', texto: ['Piden el tiempo ', Mt, ' que tardas en cerrar los dedos.'] },
-            { tipo: 'datos', texto: ['La regla sale del reposo y cae ', ph(`${fm(cm)} cm`), ' = ', ph(`${fm(cm / 100)} m`), '.'] },
+            { tipo: 'datos', texto: ['La regla sale del reposo y cae ', ph(`${fm(cm)} cm`), ' = ', ph(`${mts} m`), '.'] },
             { tipo: 'regla', texto: ['Como sale del reposo, ', Mh, ' = ½ · ', Mg, ' · ', Mt2, ', y de ahí se despeja ', Mt, '.'] },
-            { tipo: 'cuentas', texto: 'Se reemplaza lo que cayó, en metros:', ecuacion: [ph(fm(cm / 100)), ' = 5', Mt2, '   →   ', Mt, ' = ', pt(`${fm(tr)} s`)] },
+            { tipo: 'cuentas', texto: 'Se reemplaza lo que cayó, en metros:', ecuacion: [ph(mts), ' = 5', Mt2, '   →   ', Mt, ' = ', pt(`${fm(tr)} s`)] },
             { tipo: 'sentido', texto: 'Un tiempo de reacción de unas décimas de segundo es lo normal.' },
           ],
           respuesta: ['Unos ', pt(`${fm(tr)} s`)],
@@ -2608,7 +2612,7 @@
     pregunta: 'En el punto más alto, ¿la pelota tiene aceleración?',
     temas: ['Caída libre'],
     pieza: 'fis-mruv',
-    aprendizaje: 'Al lanzar hacia arriba, g apunta hacia abajo todo el tiempo, también en la cima, donde v = 0; sube y baja en tiempos iguales.',
+    aprendizaje: 'Al lanzar hacia arriba, g apunta abajo todo el tiempo, también en la cima; sube y baja en tiempos iguales hasta su altura de salida.', // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F24).
     actividad: 'Patear una pelota hacia arriba junto al pabellón del colegio.',
     lee: {
       tarjetas: [
@@ -2674,7 +2678,9 @@
       ],
     },
     regla: {
-      texto: 'Sin aire, la gravedad tira siempre hacia abajo, también en la cima: por eso la velocidad baja 10 m/s cada segundo al subir y crece igual al bajar. Como pierde y gana al mismo ritmo, tarda lo mismo en subir que en bajar. La academia escribe h = v₀t ± ½gt²: la misma regla, con − si sube y + si baja.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F24): subir y bajar duran lo mismo solo hasta volver a la altura de salida; el ± de la academia depende de
+      // hacia dónde se lanza, no de si el cuerpo sube o baja (con el eje hacia arriba, a = −g todo el tiempo).
+      texto: 'Sin aire, la gravedad tira siempre hacia abajo, también en la cima: por eso la velocidad baja 10 m/s cada segundo al subir y crece igual al bajar. Como pierde y gana al mismo ritmo, sube y baja en tiempos iguales hasta su altura inicial. La academia escribe h = v₀t ± ½gt²: la misma, con − si se lanza hacia arriba.',
       ecuacion: [Mv, ' = ', Mv0, ' − ', { llave: [Mg, Mt], nota: 'lo que pierde', color: 'c-h' }, '   ·   ', My, ' = ', Mv0, Mt, ' − ½', Mg, Mt2, '   ·   ', { sup: [Mv, '2'] }, ' = ', { sup: [Mv0, '2'] }, ' − 2', Mg, My],
       condicion: 'no hay aire, el movimiento ocurre cerca del suelo e y se mide hacia arriba desde donde sale; con ese eje, a = −g. Si se pone el 0 en otro lugar, como el patio, hay que sumar la altura de salida, y₀.',
       dibujo: pelotaB6(20, 2, { g: { texto: 'g' } }),
