@@ -78,7 +78,8 @@
     pieza: 'fis-interfaz',
     juega: {
       consigna: 'Un rayo pasa del aire a otro medio. Su ángulo, medido desde la normal punteada, cambia solo: mira el que entra. Cambia el medio.',
-      voz: 'Compara los dos ángulos cuando el medio es más denso.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F41): lo que decide la desviación es el índice de refracción, no la densidad de masa.
+      voz: 'Compara los dos ángulos cuando el segundo medio tiene mayor índice de refracción.',
       controles: [
         { id: 'a', etiqueta: 'θ₁', color: 'c-o', min: 0, max: 80, paso: 10, inicio: 40, unidad: '°', decimales: 0, auto: { velocidad: 20, modo: 'rebota' } },
         { id: 'm', etiqueta: 'Medio', opciones: Object.keys(MEDIOS).map(k => ({ valor: k, texto: k })) },
@@ -107,7 +108,8 @@
         { estado: { paso: 1 }, texto: 'El rayo llega a 53° de la normal desde el aire.', ecuacion: [n1, ' sen ', t1, ' = 1 · sen 53° = 1 · 0,8 = 0,8'] },
         { estado: { paso: 2 }, texto: 'Una parte rebota con el mismo ángulo.', ecuacion: ['θ reflejado = ', t1, ' = 53°'] },
         { estado: { paso: 3 }, texto: 'La que entra al agua conserva n · sen θ.', ecuacion: ['sen ', t2, ' = ', { frac: ['0,8', '4/3'] }, ' = 0,6'] },
-        { estado: { paso: 3 }, texto: 'En el medio más denso, el rayo se acerca a la normal.', ecuacion: [t2, ' = 37° < ', t1] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F41): «más denso» por «de mayor índice de refracción».
+        { estado: { paso: 3 }, texto: 'En el medio de mayor índice de refracción, el rayo se acerca a la normal.', ecuacion: [t2, ' = 37° < ', t1] },
       ],
     },
     regla: {
@@ -148,7 +150,8 @@
     temas: ['Reflexión total'],
     pieza: 'fis-interfaz',
     juega: {
-      consigna: 'Ahora la luz va de un material denso al aire. El ángulo sube y baja solo: mira qué le pasa al rayo que sale.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F41): «denso» por «de índice alto».
+      consigna: 'Ahora la luz va de un material de índice alto al aire. El ángulo sube y baja solo: mira el rayo que sale.',
       voz: 'Fíjate en la línea roja punteada: es el ángulo crítico.',
       controles: [
         { id: 'a', etiqueta: 'θ₁', color: 'c-o', min: 0, max: 40, paso: 5, inicio: 20, unidad: '°', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } },
@@ -163,7 +166,8 @@
       pregunta: 'En el fondo de una piscina, una linterna apunta hacia arriba con 60° desde la normal de la superficie. El ángulo crítico del agua es 48,8°. ¿Sale la luz al aire?',
       opciones: [
         { id: 'c', texto: 'No: se refleja toda hacia el agua', correcta: true },
-        { id: 'acerca', texto: 'Sí, y se acerca a la normal', error: 'R3', siFuera: 'Acercarse a la normal pasa al entrar a un medio más denso. Al aire, se aleja.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F41): «más denso» por «de mayor índice de refracción».
+        { id: 'acerca', texto: 'Sí, y se acerca a la normal', error: 'R3', siFuera: 'Acercarse a la normal pasa al entrar a un medio de mayor índice de refracción. Al aire, se aleja.' },
         { id: 'siempre', texto: 'Sí: algo de luz siempre sale', error: 'RT-SIEMPRE', siFuera: 'Por debajo del ángulo crítico, sí sale algo. Pasado θc, no sale nada.' },
         { id: 'rasante', texto: 'Sale rasante, pegada a la superficie', error: 'RT-RASANTE', siFuera: 'Eso pasa justo en el ángulo crítico. A 60°, ya no hay rayo que salga.' },
       ],
@@ -209,7 +213,8 @@
           opciones: [
             { id: 'c', texto: sale ? 'Sale, alejándose de la normal' : 'No sale: se refleja toda', correcta: true },
             { id: 'otro', texto: sale ? 'No sale: se refleja toda' : 'Sale, alejándose de la normal', error: sale ? 'RT-RASANTE' : 'RT-SIEMPRE', siFuera: sale ? 'Eso pasa por encima de θc; aquí el ángulo es menor.' : 'Eso pasa por debajo de θc; aquí lo supera.' },
-            { id: 'acerca', texto: 'Sale, acercándose a la normal', error: 'R3', siFuera: 'Al pasar a un medio menos denso, el rayo se aleja de la normal.' },
+            // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F41): «menos denso» por «de menor índice de refracción».
+            { id: 'acerca', texto: 'Sale, acercándose a la normal', error: 'R3', siFuera: 'Al pasar a un medio de menor índice de refracción, el rayo se aleja de la normal.' },
           ],
           solucion: { texto: sale ? 'Su ángulo es menor que el crítico.' : 'Su ángulo supera el crítico.', ecuacion: [`${f(a, 0)}° ${sale ? '<' : '>'} `, tc, ` = ${f(c, 1)}°`], dibujo: total(nom, n, a) },
         };
