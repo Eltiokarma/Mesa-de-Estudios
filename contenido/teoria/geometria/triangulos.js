@@ -653,10 +653,10 @@
   const MUNDO3 = {
     hecho: 'Seis hilos iguales caben justo alrededor de uno',
     parrafos: [
-      'Los cables de cobre o de aluminio que llevan la electricidad se arman con hilos iguales retorcidos juntos, y los más comunes tienen 7 hilos: uno al centro y seis alrededor. Los cables más gruesos suman capas y tienen 19, 37 o 61 hilos, con seis hilos más en cada capa nueva.',
+      'Los cables de cobre o de aluminio que llevan la electricidad se arman con hilos iguales retorcidos juntos, y la construcción concéntrica más sencilla tiene 7 hilos: uno al centro y seis alrededor. Los cables más gruesos suman capas y tienen 19, 37 o 61 hilos, con seis hilos más en cada capa nueva.',
       ['Dos hilos vecinos de afuera y el hilo del centro se tocan, así que sus centros forman un triángulo con tres lados de dos radios. Es equilátero, con 60° en el centro, y seis de esos ángulos completan la vuelta:',
         { linea: junto([`${HIL.n} · `, dH(`${HIL.ang}°`), ` = ${HIL.vuelta}°`]) },
-        'Por eso caben justo seis hilos en la primera capa, sin dejar un hueco y sin montarse uno sobre otro.'],
+        'Por eso caben justo seis hilos en la primera capa: cada uno toca a sus vecinos sin montarse sobre ellos.'],
     ],
     figura: { svg: svgHilos,
       alt: 'El corte de un cable de 7 hilos: uno al centro y seis alrededor. Los centros del hilo del centro y de dos vecinos forman un triángulo de lados iguales, con 60° en el centro.' },
@@ -673,7 +673,9 @@
       ],
       porque: 'El triángulo de los tres centros queda isósceles, y su lado de afuera, de dos radios chicos, es el menor. Frente al lado menor va el ángulo menor, que baja de 60°, y seis no llenan la vuelta.',
     },
-    fuente: 'Cables de 7, 19, 37, 61 y 91 hilos, con seis más en cada capa: Prysmian, conductor AAC TransPowr; Fisk Alloy, «Stranded conductors».',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): no hay respaldo para «los más comunes»
+    // tienen 7 hilos; la corona de seis cierra sin separación angular, pero los círculos dejan rendijas entre ellos.
+    fuente: 'Cables concéntricos de 7, 19, 37 y 61 hilos, seis más por capa: Fisk Alloy, «Conductor Facts: Strand Configurations».',
   };
 
   // Idea 4: la distancia de la Tierra a Venus (NASA, Venus Fact Sheet: de 38,2 a 261 millones de km; diámetro aparente
@@ -740,7 +742,7 @@
     hecho: 'Un nivel en A traza zanjas que guardan la lluvia',
     parrafos: [
       'En las laderas de la sierra, las zanjas de infiltración siguen una curva a nivel, para que la lluvia se quede y entre en la tierra en vez de correr cuesta abajo. Para trazar esa curva se usa un nivel en A, con dos patas iguales, un travesaño marcado al centro y una plomada que cuelga del vértice.',
-      'Las patas iguales hacen del nivel un triángulo isósceles, y en él la mediana que baja del vértice al centro del travesaño es también su altura. La plomada siempre cuelga vertical, así que, cuando pasa por la marca del centro, el travesaño queda horizontal y las dos patas pisan a la misma altura.',
+      'Las patas iguales, unidas por el travesaño a la misma altura, hacen del nivel un triángulo isósceles, y en él la mediana del vértice al centro del travesaño es también su altura. La plomada siempre cuelga vertical, así que, cuando pasa por la marca del centro, el travesaño queda horizontal y las dos patas pisan a la misma altura.',
     ],
     figura: { svg: svgNivel,
       alt: 'Un nivel en A sobre el suelo, con dos patas iguales y un travesaño. La plomada cuelga del vértice y pasa justo por la marca del centro del travesaño.' },
@@ -749,13 +751,15 @@
       opciones: [
         { id: 'c', texto: 'No: con patas distintas, la altura no cae en el centro', correcta: true },
         { id: 'medio', texto: 'Sí: la plomada siempre cae en el centro del travesaño', error: 'GE8',
-          siFuera: 'Es cierto que la plomada sale del vértice, como la mediana. Pero la plomada marca la altura, y la altura y la mediana coinciden solo cuando las dos patas son iguales.' },
+          siFuera: 'Es cierto que la plomada sale del vértice, como la mediana. Pero, a nivel, la plomada es la altura, y la altura y la mediana coinciden solo cuando las dos patas son iguales.' },
         { id: 'bisectriz', texto: 'Sí: la plomada parte en dos el ángulo de arriba', error: 'GE-LN1',
-          siFuera: 'Ver la plomada como una línea notable que sale del vértice está bien. Pero, como cuelga vertical, es una altura, y la bisectriz coincide con ella solo en el isósceles.' },
+          siFuera: 'Ver la plomada como una línea notable que sale del vértice está bien. Pero, a nivel, la plomada es una altura, y la bisectriz coincide con ella solo en el isósceles.' },
       ],
-      porque: 'La plomada cuelga vertical y marca la altura del triángulo. Con patas distintas, la altura y la mediana son líneas distintas, y a nivel la plomada no pasa por el centro: por eso el nivel se calibra antes de usarlo.',
+      porque: 'La plomada siempre cuelga vertical. Con patas distintas, la mediana ya no es perpendicular al travesaño, y a nivel la plomada no pasa por el centro: por eso se calibra con el punto medio de dos lecturas.',
     },
-    fuente: 'Nivel en A y su calibración: cartillas de SCIAF y de JIRCAS; zanjas en curvas a nivel: Forest Trends, CUBHIC 2.0 (2022).',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): la vertical es altura del triángulo
+    // solo con los apoyos a la misma altura; el travesaño va paralelo a la base; se calibra invirtiendo los apoyos.
+    fuente: 'Calibrar el nivel en A: SCIAF; WRC, TT 493/11 (2011). Nivel A en zanjas de infiltración: SERFOR (2018).',
   };
 
   // Idea 6: la escuadra de dos espejos a 45° (Wikipedia, «Optical square»; doble reflexión y sextante: Wikipedia,
