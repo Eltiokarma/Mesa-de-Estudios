@@ -358,7 +358,8 @@
       pregunta: 'En un láser de helio-neón, un fotón de 633 nm pasa junto a un átomo excitado y provoca que emita. ¿Cómo es el fotón nuevo?',
       opciones: [
         { id: 'c', texto: 'Idéntico: igual λ, dirección y fase', correcta: true },
-        { id: 'azar', texto: 'De cualquier color y dirección', error: 'LS-AZAR', siFuera: 'Así es la emisión espontánea, la de un foco. La estimulada copia al fotón que llega.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F18): en la emisión espontánea el fotón también lleva E₂ − E₁; lo que queda al azar es la dirección y la fase, no el color.
+        { id: 'azar', texto: 'De cualquier color y dirección', error: 'LS-AZAR', siFuera: 'En la emisión espontánea, la de un foco, la dirección sale al azar, pero el color no: el salto sigue dando E₂ − E₁. La estimulada copia además la dirección y la fase.' },
         { id: 'doble', texto: 'Con el doble de energía', error: 'LS-DOBLE', siFuera: 'Se duplica la luz, no la energía de cada fotón: los dos llevan E₂ − E₁.' },
         { id: 'absorbe', texto: 'Ninguno: el átomo lo absorbe', error: 'LS-ABSORBE', siFuera: 'Lo absorbería un átomo en E₁. Este ya está arriba, en E₂.' },
       ],
@@ -466,7 +467,8 @@
     regla: {
       texto: 'Un intervalo que no se mide en reposo con el reloj se alarga en el factor γ; una longitud en la dirección del viaje se acorta en γ.',
       ecuacion: [dt, ' = γ ', { llave: [dt0], nota: 'tiempo propio', color: 'c-i' }, '   ·   ', 'L = ', { frac: [{ sub: ['L', '0'] }, 'γ'] }, '   ·   ', 'γ = 1 / ', { raiz: ['1 − ', { sup: [vv, '2'] }, '/', { sup: ['c', '2'] }] }],
-      condicion: 'marcos inerciales. Δt₀ y L₀ los mide quien viaja junto al reloj o a la regla.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F19): el tiempo propio pide sucesos en el mismo lugar del marco del reloj; la longitud L pide marcar los dos extremos a la vez.
+      condicion: 'los marcos son inerciales. Δt₀ separa dos sucesos que pasan en el mismo sitio para el reloj, y L₀ es el largo medido donde la regla está quieta; L sale de marcar sus dos extremos a la vez.',
     },
     ahoraTu: {
       generar(s) {
