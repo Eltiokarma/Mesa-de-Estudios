@@ -482,10 +482,12 @@
   // «En el mundo» de la idea 1 (docs/teoria.md, 4k; 29 nov): la clasificación Dewey de las bibliotecas. El número de un
   // libro es su tema: si queda estrecho deja fuera una parte, si queda amplio el libro se aleja de los de su asunto. La
   // pregunta suma un lugar que abre el libro y no es su tema. Números verificados: 500, 590, 598 (OCLC).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): Dewey ordena por
+  // disciplina y asunto; no junta todos los libros de un tema, porque un tema puede estudiarse desde varias disciplinas.
   const MUNDO_1 = {
     hecho: 'Un libro mal clasificado se pierde en la biblioteca',
     parrafos: [
-      'Bibliotecas de más de 135 países ordenan sus libros con la clasificación decimal Dewey, que le da un número a cada asunto. El número va pegado en el lomo y decide el estante, así que quien busca un asunto encuentra juntos todos los libros que tratan de él.',
+      'Bibliotecas de más de 135 países ordenan sus libros con la clasificación decimal Dewey, que le da un número a cada asunto. El número va pegado en el lomo y decide el estante, así que quien busca un asunto encuentra juntos los libros que lo estudian desde una misma disciplina.',
       ['Para darle su número, el bibliotecario busca el tema de todo el libro, y los números de Dewey van de lo amplio a lo estrecho:',
         { linea: ['500 ciencias naturales   ·   590 animales   ·   598 aves'] },
         'Un libro sobre cóndores y picaflores va en el 598, porque los dos son aves; con el 590 quedaría entre libros de peces e insectos, lejos de quien busca aves.'],
@@ -1465,17 +1467,20 @@
     'Los alumnos entrarán gratis si muestran su carné escolar en la puerta.',
     'El polideportivo se inauguró hace diez años con un campeonato de vóley.',
     'La municipalidad tomó la medida porque en el distrito hay pocas canchas públicas.']) }] };
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-verbal.md): se quita «sin releer
+  // la nota» y «el lector no extraña», porque un corte puede llevarse un matiz o una atribución; la pregunta avisa que la
+  // nota de ejemplo trae una oración que se desvía, para que no choque con la pirámide recién presentada.
   const MUNDO_3 = {
     hecho: 'Las noticias se pueden recortar desde el último párrafo',
     parrafos: [
-      'Muchas noticias se escriben en «pirámide invertida»: lo más importante va arriba y lo demás baja en orden de importancia. Cuando a un diario impreso le falta espacio porque entró más publicidad, quien arma la página puede cortar los últimos párrafos sin releer la nota, porque se supone que ahí no queda nada esencial.',
+      'Muchas noticias se escriben en «pirámide invertida»: lo más importante va arriba y lo demás baja en orden de importancia. Cuando a un diario impreso le falta espacio porque entró más publicidad, quien arma la página puede cortar los últimos párrafos, porque ahí debería quedar lo menos importante.',
       ['El corte funciona por cómo se apoyan las oraciones: arriba va la principal, y las de abajo le dan un porqué, un cómo o un ejemplo.',
         { linea: [justo('principal'), ' ← ', cubre('secundarias'), ': ¿por qué? ¿cómo? ¿por ejemplo?'] },
-        'Sin la última secundaria, la principal sigue en pie y la nota se entiende igual, aunque pierda un detalle que el lector no extraña.'],
+        'Sin la última secundaria, la principal sigue en pie, aunque la nota pierde un detalle. Después del corte conviene releerla, por si se fue algo que hacía falta.'],
     ],
     figura: { pieza: 'rv-soporte', datos: NOTA_CANCHAS, estado: {} },
     pregunta: {
-      texto: 'Por falta de espacio, el diario tiene que quitar una oración de esta nota de ejemplo. ¿Cuál conviene cortar?',
+      texto: 'Esta nota de ejemplo no sigue del todo la pirámide: una oración se desvía del asunto. Por falta de espacio, el diario tiene que quitar una. ¿Cuál conviene cortar?',
       opciones: opciones('La oración 3, la de la inauguración', [
         ['La oración 4, porque es la última', 'RV30', 'Es cierto que en la pirámide se corta por abajo. Pero la 4 da el porqué de la principal, y la 3 no le responde nada: cuenta otra cosa del polideportivo.'],
         ['La oración 2, la del carné escolar', 'RV30', 'Viste bien que el carné es un detalle práctico. Pero le responde «¿cómo entran?» a la principal: sin esa oración, nadie sabría que la entrada es gratis.'],
@@ -1483,7 +1488,7 @@
       ]),
       porque: 'La 3 no le responde nada a la principal: no dice cómo ni por qué se abren las canchas. Las oraciones 2 y 4 la sostienen, aunque la 4 vaya al final.',
     },
-    fuente: 'Guía «La estructura de la noticia» (UC3M, OCW); material de periodismo de la Xunta de Galicia. La nota es propia.',
+    fuente: 'Purdue OWL, «The Inverted Pyramid Structure»; guía «La estructura de la noticia» (UC3M, OCW). La nota es propia.',
   };
 
   const jerarquia = {
