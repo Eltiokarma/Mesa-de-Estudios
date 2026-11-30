@@ -201,8 +201,9 @@
       respuesta: [Eo('−3'), ' en el NH₄⁺ y ', Eo('+5'), ' en el NO₃⁻'] },
     { nivel: 3, titulo: 'Cuál tiene el azufre a +4', enunciado: '¿En cuál de estas sustancias el azufre tiene EO +4?',
       alternativas: ['H₂SO₄', 'SO₂', 'H₂S', 'S₈', 'K₂S₂O₃'], datos: [FIJO_TXT.H, FIJO_TXT.O, FIJO_TXT.K, FORMULA_EO, 'En un elemento sin combinar, el EO es 0'],
-      solucion: [{ texto: 'Haz la cuenta en cada una: el S tiene +6 en el H₂SO₄, +4 en el SO₂, −2 en el H₂S, 0 en el S₈ y +2 en el K₂S₂O₃.' },
-        { texto: ['En la ', letra('A'), ' el S tiene su EO más alto, +6, y en la ', letra('C'), ' tiene −2, junto al H. La ', letra('D'), ' es azufre solo, con 0, y en la ', letra('E'), ' cada azufre tiene +2.'] }],
+      solucion: [{ texto: 'Haz la cuenta en cada una: el S tiene +6 en el H₂SO₄, +4 en el SO₂, −2 en el H₂S, 0 en el S₈ y +2 de promedio en el K₂S₂O₃.' },
+        { texto: ['En la ', letra('A'), ' el S tiene su EO más alto, +6, y en la ', letra('C'), ' tiene −2, junto al H. La ', letra('D'), ' es azufre solo, con 0, y en la ', letra('E'), ' los dos azufres tienen +2 de promedio.'] }],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q50): en el K₂S₂O₃, +2 es el promedio de los dos azufres, que no son iguales.
       respuesta: [letra('B'), ', SO₂'] },
     { nivel: 3, titulo: 'Sumar dos estados', enunciado: 'Halla la suma del EO del manganeso en el MnO₂ y el del cromo en el K₂CrO₄.',
       alternativas: ['+8', '+12', '+10', '+6', '+4'], datos: [FIJO_TXT.O, FIJO_TXT.K, FORMULA_EO],
@@ -210,9 +211,11 @@
         { texto: 'Los dos estados suman 4 + 6 = 10.' },
         { texto: ['La ', letra('A'), ' sale de darle +2 al Mn, y la ', letra('B'), ', de ponerle al Mn el +6 del cromo. La ', letra('D'), ' es solo el EO del cromo, y la ', letra('E'), ', solo el del Mn.'] }],
       respuesta: [letra('C'), ', ', Eo('+10')] },
-    { nivel: 3, titulo: 'El fijador de fotos', enunciado: 'El K₂S₂O₃ se usaba para fijar fotos. ¿Qué EO tiene cada azufre?',
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q50): se pide el EO promedio; los dos S no son equivalentes (con la regla de la IUPAC, +5 y −1).
+    { nivel: 3, titulo: 'El fijador de fotos', enunciado: 'El K₂S₂O₃ se usaba para fijar fotos. ¿Qué EO tiene el azufre, en promedio?',
       alternativas: ['+4', '+2', '+6', '−2', '−1'], datos: datosEO('K2S2O3', 'S'),
-      solucion: [{ texto: 'Dos K suman +2 y tres O, −6: los dos S deben aportar +4.', ecuacion: cuentaEO('K2S2O3', 'S', false) },
+      solucion: [{ texto: 'Dos K suman +2 y tres O, −6: los dos S deben aportar +4, así que el promedio es +2.', ecuacion: cuentaEO('K2S2O3', 'S', false) },
+        { texto: 'Es un promedio, porque los dos azufres no son iguales: uno está en el centro, unido a los O, y el otro solo al primero. La IUPAC le da +5 al del centro y −1 al otro.' },
         { texto: ['La ', letra('A'), ' es lo que aportan los dos S juntos, y la ', letra('C'), ' copia el EO del S del sulfato. La ', letra('D'), ' cambia el signo, y la ', letra('E'), ' olvida los tres oxígenos.'] }],
       respuesta: [letra('B'), ', ', Eo('+2')] },
     { nivel: 3, titulo: 'El combustible de los cohetes', enunciado: 'La hidracina, N₂H₄, es un combustible de cohetes. ¿Qué EO tiene cada nitrógeno?',
@@ -387,7 +390,8 @@
     return NOMS(Object.assign({ titulo: esMetal(e) ? 'Óxido básico' : 'Óxido ácido', formula: piezasFormula(f),
       filas: [{ sistema: 'Sistemática', nombre: n.sistematica }, { sistema: 'Stock', nombre: conRomano(n.stock) }, { sistema: 'Tradicional', nombre: n.tradicional }] }, o));
   };
-  const OX2 = [['Na', 1], ['Ca', 2], ['Al', 3], ['Fe', 2], ['Fe', 3], ['Cu', 1], ['Cu', 2], ['C', 4], ['S', 4], ['S', 6]];
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): sin el aluminio, cuyo óxido no es básico sino anfótero.
+  const OX2 = [['Na', 1], ['Ca', 2], ['Mg', 2], ['Fe', 2], ['Fe', 3], ['Cu', 1], ['Cu', 2], ['C', 4], ['S', 4], ['S', 6]];
   const kOx = ([e, v]) => `${e}${v}`;
   const OX2K = Object.fromEntries(OX2.map(x => [kOx(x), x]));
   function lectura2(k) {
@@ -400,7 +404,8 @@
     romanos: 'Romanos: I 1, II 2, III 3, IV 4, V 5, VI 6, VII 7',
     stock: 'Stock: «óxido de» + elemento + su EO en romanos entre paréntesis; sin romano si el elemento tiene un solo EO',
     trad: 'Tradicional, elemento con dos EO: -⁠oso para el menor e -⁠ico para el mayor',
-    clase: 'Metal con oxígeno: óxido básico. No metal con oxígeno: óxido ácido',
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): con excepciones.
+    clase: 'Casi siempre, metal con oxígeno: óxido básico; no metal con oxígeno: óxido ácido. Excepciones: Al₂O₃, ZnO, CO',
     o: 'EO del O: −2',
     cero: 'La fórmula junta los átomos hasta carga 0, con los números más chicos',
   };
@@ -456,10 +461,11 @@
     const f = oxidoDe(e, v), m = esMetal(e), bien = m ? 'Óxido básico' : 'Óxido ácido';
     return { pregunta: `¿Qué clase de compuesto es el ${bonita(f)}?`, datos: [D2.clase],
       opciones: opsTexto(bien, [
-        [m ? 'Óxido ácido' : 'Óxido básico', 'QM-CLASE-OXIDO', `Sería así si el ${NOMBRE_EL[e]} fuera ${m ? 'un no metal' : 'un metal'}. Es ${m ? 'un metal, y el óxido de un metal es básico porque con agua forma una base' : 'un no metal, y el óxido de un no metal es ácido porque con agua forma un ácido'}.`],
+        [m ? 'Óxido ácido' : 'Óxido básico', 'QM-CLASE-OXIDO', `Sería así si el ${NOMBRE_EL[e]} fuera ${m ? 'un no metal' : 'un metal'}. Es ${m ? 'un metal, y su óxido es básico: reacciona con los ácidos' : 'un no metal, y su óxido es ácido: con agua forma un ácido'}.`],
         ['No es un óxido: le falta hidrógeno', 'QM-OXIDO-H', 'Sería así si un óxido necesitara hidrógeno, pero un óxido es solo un elemento unido al oxígeno. El hidrógeno entra cuando el óxido reacciona con agua.'],
       ]),
-      solucion: { texto: `El ${NOMBRE_EL[e]} es ${m ? 'un metal' : 'un no metal'} y está unido al oxígeno, así que forma un óxido ${m ? 'básico: con agua daría una base' : 'ácido: con agua daría un ácido'}.`, ecuacion: [`${bonita(f)}: ${bien.toLowerCase()}`] } };
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): el óxido de estos metales (Co, Ni, Hg) no se disuelve en agua; se dice que reacciona con los ácidos.
+      solucion: { texto: `El ${NOMBRE_EL[e]} es ${m ? 'un metal' : 'un no metal'} y está unido al oxígeno, así que forma un óxido ${m ? 'básico: reacciona con los ácidos' : 'ácido: con agua da un ácido'}.`, ecuacion: [`${bonita(f)}: ${bien.toLowerCase()}`] } };
   }
 
   // Ejemplos de la idea 2. Nombres del motor, comprobados con OPSIN (nombres.js): SnO₂ óxido de estaño(IV) · Cl₂O₅
@@ -473,7 +479,7 @@
     { nivel: 1, titulo: 'Contar con prefijos', enunciado: '¿Cuál es el nombre sistemático del Cl₂O₅?', datos: [D2.prefijos],
       solucion: [{ texto: 'Cada prefijo cuenta los átomos de un elemento, tal como están en la fórmula: cinco O dan «pentóxido» y dos Cl dan «dicloro».', ecuacion: ['Cl₂O₅ → pent-óxido de di-cloro'] }], respuesta: [nombre('Cl2O5', 'sistematica')] },
     { nivel: 1, titulo: 'Un polvo blanco', enunciado: 'El MgO es un polvo blanco que se forma al quemar una cinta de magnesio. ¿Es un óxido básico o ácido?',
-      datos: [D2.clase, 'El magnesio es un metal del grupo 2'], solucion: [{ texto: 'El magnesio es un metal del grupo 2, y el óxido de un metal es básico porque con agua forma una base.' }], respuesta: ['Óxido básico'] },
+      datos: [D2.clase, 'El magnesio es un metal del grupo 2'], solucion: [{ texto: 'El magnesio es un metal del grupo 2, y su óxido es básico: con agua forma una base, el Mg(OH)₂.' }], respuesta: ['Óxido básico'] },
     { nivel: 1, titulo: 'El óxido del plomo menor', enunciado: 'El plomo tiene EO +2 y +4. ¿Cuál es el nombre tradicional del PbO?',
       datos: [D2.o, D2.trad, `Raíces: ${RAIZ_TRAD.Pb}`], solucion: [{ texto: 'Un O aporta −2, así que el plomo tiene +2, el menor de sus dos EO, y lleva -⁠oso.' }],
       respuesta: [nombre('PbO', 'tradicional')] },
@@ -514,11 +520,12 @@
       solucion: [{ texto: 'En el Cr₂O₃, tres O aportan −6 y cada Cr, +3: es óxido de cromo(III). El (II) contaría los dos cromos.' },
         { texto: ['La ', letra('A'), ', la ', letra('B'), ', la ', letra('C'), ' y la ', letra('E'), ' están bien escritas.'] }],
       respuesta: [letra('D'), ', Cr₂O₃: óxido de cromo(II)'] },
-    { nivel: 3, titulo: 'Verdadero o falso', enunciado: 'Indica verdadero (V) o falso (F). I. El SO₃ es un óxido básico. II. En el Cr₂O₃, el cromo tiene EO +3. III. El MgO se llama óxido de magnesio(II).',
+    { nivel: 3, titulo: 'Verdadero o falso', enunciado: 'Indica verdadero (V) o falso (F). I. El SO₃ es un óxido básico. II. En el Cr₂O₃, el cromo tiene EO +3. III. Según la convención del examen, el MgO se nombra óxido de magnesio(II).',
       alternativas: ['FVF', 'VVF', 'FVV', 'FFF', 'VFV'], datos: [D2.clase, D2.o, D2.stock, 'EO del Mg: +2 (grupo 2)'],
       solucion: [{ texto: 'La I es falsa: el azufre es un no metal, así que el SO₃ es un óxido ácido. La II es verdadera: los tres O aportan −6 y cada Cr tiene +3.' },
-        { texto: 'La III es falsa: el magnesio tiene un solo EO, así que su nombre va sin romano.', ecuacion: ['FVF'] },
-        { texto: ['La ', letra('B'), ' y la ', letra('E'), ' llaman básico al SO₃; la ', letra('C'), ' pone romano con un solo EO; la ', letra('D'), ' niega el +3 del cromo.'] }],
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q51): magnesio(II) no es falso, solo redundante; la III pregunta por la convención del examen.
+        { texto: 'La III es falsa para el examen: el magnesio tiene un solo EO, y la convención omite el romano. «Magnesio(II)» no es un error químico, solo sobra.', ecuacion: ['FVF'] },
+        { texto: ['La ', letra('B'), ' y la ', letra('E'), ' llaman básico al SO₃; la ', letra('C'), ' pone el romano que la convención omite; la ', letra('D'), ' niega el +3 del cromo.'] }],
       respuesta: [letra('A'), ', FVF'] },
     { nivel: 3, titulo: 'Los oxígenos del óxido estánnico', enunciado: 'El estaño tiene EO +2 y +4. ¿Cuántos oxígenos hay por cada estaño en el óxido estánnico?',
       alternativas: ['1', '4', '3', '2'], datos: [D2.o, D2.trad, D2.cero],
@@ -568,7 +575,7 @@
     pregunta: '¿Cómo se nombra un óxido?',
     temas: ['Tipos de nomenclatura', 'Óxidos e hidruros'],
     pieza: 'quim-nomenclatura',
-    aprendizaje: 'Metal con oxígeno da óxido básico; no metal, óxido ácido. Se nombran contando átomos, con el EO en romanos o con -⁠oso e -⁠ico.',
+    aprendizaje: 'Metal con oxígeno suele dar óxido básico; no metal, óxido ácido. Se nombran contando átomos, con el EO en romanos o con -⁠oso e -⁠ico.',
     actividad: 'Elegir un elemento con su EO y leer su óxido y sus tres nombres.',
     lee: {
       tarjetas: [
@@ -624,7 +631,8 @@
       ],
     },
     regla: {
-      texto: 'Un metal con oxígeno forma un óxido básico, porque con agua da una base, y un no metal forma un óxido ácido, porque con agua da un ácido. La sistemática cuenta los átomos con prefijos. La Stock escribe el EO en romanos, y la tradicional usa -⁠oso para el EO menor e -⁠ico para el mayor.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): la clase del óxido es una regla general con excepciones (Al₂O₃, CO), y no todo óxido reacciona con agua.
+      texto: 'En los casos comunes, el óxido de un metal es básico y el de un no metal, ácido; hay excepciones, como el Al₂O₃, que actúa de las dos formas. La sistemática cuenta los átomos con prefijos. La Stock escribe el EO en romanos, y la tradicional usa -⁠oso para el EO menor e -⁠ico para el mayor.',
       ecuacion: ['Fe₂O₃', SEP, 'trióxido de dihierro', SEP, 'óxido de hierro', { llave: [Eo('(III)')], nota: 'EO +3', color: 'c-f' }, SEP, 'óxido férrico'],
       condicion: 'el compuesto es un solo elemento unido al oxígeno y, para el romano o la terminación, el elemento tiene más de un EO. Con uno solo no hay dos óxidos que distinguir, y el nombre no lleva ninguno: óxido de sodio.',
       voz: 'Antes de nombrar, mira qué sistema te piden.',
@@ -906,7 +914,8 @@
     regla: {
       texto: 'Un peróxido lleva el ion O₂²⁻, dos O unidos que comparten electrones: cada uno gana solo uno y tiene −1. El ion va entero: Na₂O₂, no NaO. En un hidruro, el metal le cede un electrón al H, que queda con −1. Un hidrácido se nombra con «ácido», la raíz y -⁠hídrico, de hidrógeno: HCl(ac), ácido clorhídrico.',
       ecuacion: ['Na₂O₂: 2 · (+1) + 2 · ', Eo('(−1)'), ' = ', Cq('0'), SEP, 'NaH: (+1) + ', Eo('(−1)'), ' = ', Cq('0')],
-      condicion: 'la suma no da la carga con O −2 y H +1. Entonces mira a los vecinos: junto a un metal de EO fijo, el O está en un peróxido, y el H junto a un metal está en un hidruro.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q36): un metal de EO fijo no basta para decir peróxido; el KO₂ es un superóxido, con O a −½.
+      condicion: 'la suma no da la carga con O −2 y H +1. Junto a un metal de EO fijo, si cada O queda con −1, es un peróxido (con −½, superóxido, como el KO₂), y el H junto a un metal está en un hidruro.',
       voz: 'La suma de los EO manda sobre los valores de siempre.',
     },
     mundo: MUNDO_HIDRURO,
@@ -950,26 +959,33 @@
   // QM-SIMPLIFICA (no simplificar), QM-OXACIDO-H (todo oxácido con 2 H), QM-ORTO (el P o el B con una sola agua).
   const oxacido = (e, v) => M.formar('oxacido', e, v);
   const hidroxido = (e, v) => M.formar('hidroxido', e, v).formula;
-  const J4 = [['Na', 1], ['Ca', 2], ['Al', 3], ['Fe', 3], ['C', 4], ['S', 4], ['S', 6], ['N', 3], ['N', 5]];
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): sin el aluminio, de óxido anfótero.
+  const J4 = [['Na', 1], ['Ca', 2], ['Cu', 2], ['Fe', 3], ['C', 4], ['S', 4], ['S', 6], ['N', 3], ['N', 5]];
   const J4K = Object.fromEntries(J4.map(x => [kOx(x), x]));
   const sinSimpl = (e, v) => { const o = oxacido(e, v); return o.errores.sinSimplificar || o.formula; };
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): la suma de átomos del óxido y el agua es una cuenta, no una
+  // sustancia. La ecuación se escribe balanceada, con las moléculas de ácido que salen (N₂O₅ + H₂O → 2 HNO₃).
+  const nAcido = (e, v) => { const o = oxacido(e, v); return M.atomos(o.oxido)[e] / M.atomos(o.formula)[e]; };
+  const ecAcido = (e, v) => { const o = oxacido(e, v), n = nAcido(e, v);
+    return `${bonita(o.oxido)} + ${o.agua > 1 ? `${o.agua} ` : ''}H₂O → ${n > 1 ? `${n} ` : ''}${bonita(o.formula)}`; };
+  const cuentaAtomos = (e, v) => { const a = M.atomos(sinSimpl(e, v)); return `${a.H} H, ${a[e]} ${e} y ${a.O} O`; };
   function arbol4(e, v, desde = [0, 0, 0]) {
     const met = esMetal(e), ox = oxidoDe(e, v), prod = met ? hidroxido(e, v) : oxacido(e, v).formula, nprod = met ? nombre(prod, 'stock') : nombre(prod, 'tradicional');
     const nodos = [{ texto: `${NOMBRE_EL[e]} (${sg(v)}) + oxígeno`, color: 'o', desde: desde[0] },
       { texto: `${bonita(ox)}: óxido ${met ? 'básico' : 'ácido'}`, desde: desde[1] },
       { texto: `${bonita(prod)}: ${nprod}`, color: met ? 'o' : 'i', desde: desde[2] }];
-    return { pieza: 'quim-cadena', datos: { columnas: [{ titulo: met ? 'Un metal' : 'Un no metal', nodos, flechas: [{ de: 0, a: 1, desde: desde[1] }, { de: 1, a: 2, texto: met ? 'con agua' : '+ H₂O', desde: desde[2] }] }],
-      alt: `${NOMBRE_EL[e]} con EO ${sg(v)} y oxígeno dan ${bonita(ox)}; con agua, ${bonita(prod)} (${nprod}).` }, estado: {} };
+    return { pieza: 'quim-cadena', datos: { columnas: [{ titulo: met ? 'Un metal' : 'Un no metal', nodos, flechas: [{ de: 0, a: 1, desde: desde[1] }, { de: 1, a: 2, texto: met ? 'por cargas' : '+ H₂O', desde: desde[2] }] }],
+      alt: `${NOMBRE_EL[e]} con EO ${sg(v)} y oxígeno dan ${bonita(ox)}; ${met ? 'su hidróxido, armado por cargas, es' : 'con agua, da'} ${bonita(prod)} (${nprod}).` }, estado: {} };
   }
   function lectura4(k) {
     const [e, v] = J4K[k], met = esMetal(e), ox = bonita(oxidoDe(e, v));
-    if (met) return [`Con agua, el ${ox} da ${bonita(hidroxido(e, v))}, que lleva ${['', 'un', 'dos', 'tres'][v]} OH⁻.`];
-    const o = oxacido(e, v), s = bonita(sinSimpl(e, v));
-    return [`Con agua, el ${ox} da ${s === bonita(o.formula) ? '' : `${s}, que se simplifica a `}${bonita(o.formula)}.`];
+    if (met) return [`El ${bonita(hidroxido(e, v))} lleva ${['', 'un', 'dos', 'tres'][v]} OH⁻, uno por unidad de EO.`];
+    const o = oxacido(e, v), n = nAcido(e, v);
+    return [`Con agua, el ${ox} da ${n > 1 ? `${n} ` : ''}${bonita(o.formula)}.`];
   }
   const D4 = {
     oh: 'Hidróxido: un OH⁻ (carga −1) por cada unidad de EO del metal, entre paréntesis si se repite',
-    suma: 'Oxácido: óxido ácido + H₂O; se suman todos los átomos y se simplifica si se puede',
+    suma: 'Oxácido: se cuentan juntos los átomos del óxido ácido y del agua, y se simplifica si se puede',
     orto: 'El P y el B suman tres moléculas de agua a su óxido',
     nombres4: 'Con cuatro EO (+1, +3, +5, +7): hipo-⁠…-⁠oso, -⁠oso, -⁠ico, per-…-⁠ico',
     nombres2: 'Con dos EO: -⁠oso para el menor e -⁠ico para el mayor',
@@ -988,7 +1004,7 @@
       opciones: opsTexto(f, [
         [v > 1 ? sinP : null, 'NO1', `Sería así si el ${v} tocara a todo el OH, pero sin paréntesis toca solo al H: serían un O y ${v} H. El paréntesis hace que el ${v} multiplique al grupo entero.`],
         [v > 1 ? bonita(`${e}OH`) : bonita(`${e}(OH)2`), 'NO2', v > 1 ? `Un solo OH⁻ no compensa ${sg(v)}: la carga queda en ${sg(v - 1)}. Cada OH⁻ aporta −1, así que hacen falta tantos como el EO.` : `Dos OH⁻ con ${sg(v)} dejan carga −1 y no 0: con EO +1 basta un OH⁻.`],
-        [bonita(oxidoDe(e, v)), 'QM-FUNCION', 'Sería así si pidieran el óxido, el paso anterior. El hidróxido es lo que sale cuando ese óxido se junta con agua, y lleva grupos OH⁻.'],
+        [bonita(oxidoDe(e, v)), 'QM-FUNCION', 'Sería así si pidieran el óxido del metal. El hidróxido lleva grupos OH⁻, uno por cada unidad de EO del metal.'],
         [bonita(`${e}H${v > 1 ? v : ''}`), 'QM-FUNCION', 'Sería así si pidieran el hidruro, el metal solo con H. El hidróxido lleva también oxígeno: grupos OH⁻.'],
       ]),
       solucion: { texto: `${v === 1 ? 'Hace falta un OH⁻' : `Hacen falta ${v} OH⁻`} para compensar ${sg(v)}, porque cada OH⁻ aporta −1.`, ecuacion: [`(${sg(v)}) + ${v} · (−1) = `, Cq('0'), `   →   ${f}`] } };
@@ -997,14 +1013,14 @@
     const o = oxacido(e, v), er = o.errores, bien = bonita(o.formula), nom = nombre(o.formula, 'tradicional');
     return { pregunta: `¿Cuál es la fórmula del ${nom}?`, datos: [D4.suma, ...(o.agua === 3 ? [D4.orto] : []), `El ${nom.replace('ácido ', '')}: el ${NOMBRE_EL[e]} con EO ${sg(v)}`, D2.o, D2.cero],
       opciones: opsTexto(bien, [
-        [er.sinSimplificar && o.agua === 1 ? bonita(er.sinSimplificar) : null, 'QM-SIMPLIFICA', `Sería así sin simplificar. La suma de los átomos del óxido y el agua está bien, pero todos los números son pares, y falta dividirlos entre 2.`],
+        [er.sinSimplificar && o.agua === 1 ? bonita(er.sinSimplificar) : null, 'QM-SIMPLIFICA', `Esa es la cuenta de los átomos del óxido y el agua juntos, no una molécula. Todos los números son pares: alcanzan para dos moléculas de ácido, y cada una lleva la mitad.`],
         [er.dosH ? bonita(er.dosH) : null, 'QM-OXACIDO-H', `Sería así si todo oxácido llevara 2 H, pero con esa fórmula la suma de los EO da ${sg(2 + v - 2 * M.atomos(o.formula).O)} y no 0. El número de H sale de sumar el agua.`],
         [er.unSoloH ? bonita(er.unSoloH) : null, 'QM-OXACIDO-H', `Sería así si todo oxácido llevara un solo H. Con esa fórmula, la suma de los EO da ${sg(1 + v - 2 * M.atomos(o.formula).O)} y no 0: el número de H sale de sumar el agua.`],
         // Sin el ácido del P con +1 (hipofosforoso): la unidad usa solo +3 y +5 para el P (propuesta §12, 5).
         [er.otroEstado && !(e === 'P' && /hipo/.test(nombre(er.otroEstado, 'tradicional'))) ? bonita(er.otroEstado) : null, 'QM-OSO-ICO', `Ese es el oxácido de otro EO del ${NOMBRE_EL[e]}, el ${nombre(er.otroEstado || o.formula, 'tradicional')}. El nombre dice el EO, y cada EO da otra fórmula.`],
         [bonita(o.oxido), 'QM-FUNCION', 'Sería así si el ácido fuera el óxido solo. El oxácido sale de sumarle agua al óxido, así que lleva también hidrógeno.'],
       ]),
-      solucion: { texto: `Al ${bonita(o.oxido)} se le ${o.agua === 3 ? 'suman tres moléculas' : 'suma una molécula'} de agua, y el resultado se simplifica si se puede. El ${NOMBRE_EL[e]} conserva su EO, ${sg(v)}, en todo el camino.`, ecuacion: [`${bonita(o.oxido)} + ${o.agua === 3 ? '3 ' : ''}H₂O → ${bonita(sinSimpl(e, v))}${bonita(sinSimpl(e, v)) === bien ? '' : `   →   ${bien}`}`] } };
+      solucion: { texto: `Al ${bonita(o.oxido)} se le ${o.agua === 3 ? 'suman tres moléculas' : 'suma una molécula'} de agua, y esos átomos alcanzan para ${nAcido(e, v) === 1 ? 'una molécula' : `${nAcido(e, v)} moléculas`} de ácido. El ${NOMBRE_EL[e]} conserva su EO, ${sg(v)}, en todo el camino.`, ecuacion: [ecAcido(e, v)] } };
   }
   // El nombre de un oxácido: los nombres de los otros EO del mismo elemento son los distractores, con su EO.
   function casoNombreAcido(e, v) {
@@ -1047,10 +1063,12 @@
       solucion: [{ texto: 'Dos OH⁻ aportan −2: el hierro tiene +2, el menor de sus dos EO.' }, { texto: 'Por eso el nombre Stock lleva (II) y el tradicional lleva -⁠oso.' }],
       respuesta: [...conRomano(nombre('Fe(OH)2', 'stock')), ' y ', nombre('Fe(OH)2', 'tradicional')] },
     { nivel: 2, titulo: 'Sumar y simplificar', enunciado: 'El N₂O₅ se junta con agua. ¿Qué oxácido forma?', datos: [D4.suma],
-      solucion: [{ texto: 'Se suman los átomos: 2 H, 2 N y 6 O.', ecuacion: ['N₂O₅ + H₂O → H₂N₂O₆'] }, { texto: 'Todos los números se dividen entre 2.', ecuacion: ['H₂N₂O₆ → HNO₃'] }],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): la suma de átomos es una cuenta; la ecuación sale balanceada.
+      solucion: [{ texto: 'Se cuentan juntos los átomos del óxido y del agua: 2 H, 2 N y 6 O. Esa cuenta no es una molécula, sino lo que hay para repartir.' }, { texto: 'Todos los números son pares, así que alcanzan para dos moléculas de ácido, cada una con la mitad.', ecuacion: ['N₂O₅ + H₂O → 2 HNO₃'] }],
       respuesta: ['HNO₃, ', nombre('HNO3', 'tradicional')] },
     { nivel: 2, titulo: 'El ácido del fósforo', enunciado: 'El fósforo con EO +5 forma el óxido P₂O₅. ¿Cuál es la fórmula de su oxácido?', datos: [D4.suma, D4.orto],
-      solucion: [{ texto: 'El P suma tres moléculas de agua: quedan 6 H, 2 P y 8 O.', ecuacion: ['P₂O₅ + 3 H₂O → H₆P₂O₈'] }, { texto: 'Todos los números se dividen entre 2.', ecuacion: ['H₆P₂O₈ → H₃PO₄'] }],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): sin la especie H₆P₂O₈; la ecuación sale balanceada.
+      solucion: [{ texto: 'Al óxido del P se le suman tres moléculas de agua, y la cuenta de átomos da 6 H, 2 P y 8 O.' }, { texto: 'Todos los números son pares, así que alcanzan para dos moléculas de ácido, cada una con la mitad.', ecuacion: ['P₂O₅ + 3 H₂O → 2 H₃PO₄'] }],
       respuesta: ['H₃PO₄, ', nombre('H3PO4', 'tradicional')] },
     { nivel: 2, titulo: 'El ácido de la lejía', enunciado: 'En la lejía se forma HClO. ¿Qué EO tiene el cloro y cómo se llama el ácido?', datos: datosNombreAcido('Cl').concat([FIJO_TXT.H, D2.o]),
       solucion: [{ texto: 'Con el H en +1 y el O en −2, el cloro tiene +1.', ecuacion: cuentaEO('HClO', 'Cl', false) }, { texto: 'El +1 es el menor de los cuatro EO, así que el nombre lleva hipo-⁠…-⁠oso.' }],
@@ -1065,12 +1083,14 @@
       respuesta: [letra('C'), ', hidróxido de plomo(II)'] },
     { nivel: 3, titulo: 'El ácido bromoso', enunciado: 'El bromo forma oxácidos con EO +1, +3, +5 y +7. ¿Cuál es la fórmula del ácido bromoso?',
       alternativas: ['HBrO', 'HBrO₃', 'HBrO₄', 'H₂BrO₂', 'HBrO₂'], datos: [D4.nombres4, D4.suma, FIJO_TXT.H, D2.o],
-      solucion: [{ texto: 'La terminación -⁠oso sin prefijo es el segundo EO, +3. El Br₂O₃ con agua da H₂Br₂O₄, que se simplifica.', ecuacion: ['H₂Br₂O₄ → HBrO₂'] },
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): sin la especie H₂Br₂O₄.
+      solucion: [{ texto: 'La terminación -⁠oso sin prefijo es el segundo EO, +3. Los átomos del Br₂O₃ y del agua, 2 H, 2 Br y 4 O, alcanzan para dos moléculas de ácido.', ecuacion: ['Br₂O₃ + H₂O → 2 HBrO₂'] },
         { texto: ['La ', letra('A'), ' es el hipobromoso (+1); la ', letra('B'), ', el brómico (+5); la ', letra('C'), ', el perbrómico (+7); la ', letra('D'), ' pone 2 H y la suma da −1.'] }],
       respuesta: [letra('E'), ', HBrO₂'] },
     { nivel: 3, titulo: 'El yodo con +5', enunciado: 'El yodo con EO +5 forma un oxácido. ¿Cuál es su fórmula y su nombre?',
       alternativas: ['HIO₃, ácido yodoso', 'HIO₃, ácido yódico', 'H₂IO₃, ácido yódico', 'HIO₄, ácido peryódico', 'HI₂O₆, ácido yódico'], datos: [D4.nombres4, D4.suma, 'Raíz: yod-'],
-      solucion: [{ texto: 'El I₂O₅ con agua da H₂I₂O₆, que se simplifica a HIO₃. El +5 es el tercero de los cuatro EO, así que lleva -⁠ico.' },
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): sin la especie H₂I₂O₆.
+      solucion: [{ texto: 'Los átomos del I₂O₅ y del agua, 2 H, 2 I y 6 O, alcanzan para dos HIO₃. El +5 es el tercero de los cuatro EO, así que lleva -⁠ico.', ecuacion: ['I₂O₅ + H₂O → 2 HIO₃'] },
         { texto: ['La ', letra('A'), ' le da -⁠oso; la ', letra('C'), ' pone 2 H; la ', letra('D'), ' es el de +7; la ', letra('E'), ' no simplifica.'] }],
       respuesta: [letra('B'), ', HIO₃, ácido yódico'] },
     { nivel: 3, titulo: 'Verdadero o falso', enunciado: 'Indica verdadero (V) o falso (F). I. El Ca(OH)₂ es un hidróxido. II. El HNO₂ es el ácido nítrico. III. En el ácido hipocloroso, el cloro tiene EO +1.',
@@ -1123,22 +1143,23 @@
     pregunta: '¿Qué sale cuando un óxido se junta con agua?',
     temas: ['Hidróxidos', 'Ácidos oxácidos e hidrácidos'],
     pieza: 'quim-cadena',
-    aprendizaje: 'Óxido básico con agua: hidróxido, un OH⁻ por unidad de EO. Óxido ácido con agua: oxácido, nombrado con hipo-, -⁠oso, -⁠ico o per-.',
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): el hidróxido se arma por cargas; no todo óxido básico reacciona con agua.
+    aprendizaje: 'Hidróxido: un OH⁻ por unidad de EO del metal. Oxácido: óxido ácido con agua, nombrado con hipo-, -⁠oso, -⁠ico o per-.',
     actividad: 'Elegir un elemento con su EO y seguir su óxido hasta el producto con agua.',
     lee: {
       tarjetas: [
         { titulo: 'La leche de magnesia', texto: 'La leche de magnesia, para la acidez del estómago, es Mg(OH)₂ en agua. El grupo OH⁻, un O y un H con carga −1, va entero, y si se repite se escribe entre paréntesis.',
           pieza: 'quim-nomenclatura', dibujo: OBJ('magnesia', { etiqueta: 'Mg(OH)₂', nombre: 'Leche de magnesia' }) },
-        { titulo: 'Óxido más agua', texto: 'Si a un óxido se le suma agua, sus átomos se juntan en un solo compuesto: CaO + H₂O da Ca(OH)₂. El EO del elemento no cambia, porque el H del agua sigue con +1 y su O, con −2.' },
+        { titulo: 'Óxido más agua', texto: 'Algunos óxidos reaccionan con agua: CaO + H₂O da Ca(OH)₂, y SO₃ + H₂O da H₂SO₄. El EO del elemento no cambia, porque el H del agua sigue con +1 y su O, con −2.' },
         { titulo: 'Ácidos con oxígeno', texto: 'Un no metal da un ácido con oxígeno, un oxácido: la batería del auto lleva ácido sulfúrico, H₂SO₄. En el agua, un ácido suelta iones H⁺.' },
-        { titulo: 'Qué mirar', texto: 'En el juego, mira cuántos H y cuántos O quedan en el producto después de simplificar, y qué terminación lleva su nombre.' },
+        { titulo: 'Qué mirar', texto: 'En el juego, mira cuántos H y cuántos O lleva el producto, y qué terminación lleva su nombre.' },
       ],
     },
     ejemplos: EJEMPLOS_ACIDOS,
     juega: {
-      consigna: 'Cada óxido, con agua, forma otro compuesto. Elige el elemento con su EO y sigue el camino.',
+      consigna: 'Cada elemento con su EO da un óxido y, de ahí, un hidróxido o un oxácido. Elige uno y sigue el camino.',
       mision: { texto: 'Arma un oxácido que tenga un solo hidrógeno.', logrado: v => { const [e, x] = J4K[v.k]; return !esMetal(e) && M.atomos(oxacido(e, x).formula).H === 1; },
-        bien: 'El N₂O₅ con agua da H₂N₂O₆: al simplificar queda un solo H.' },
+        bien: 'El N₂O₅ con agua da dos moléculas de HNO₃, cada una con un solo H.' },
       voz: 'El EO del elemento no cambia en todo el camino.',
       leyenda: [
         { s: Ca_('metal'), t: 'da un hidróxido' },
@@ -1171,22 +1192,25 @@
     },
     mira: {
       pieza: 'quim-cadena',
-      datos: { columnas: [{ titulo: 'Cloro (+7)', nodos: [{ texto: 'Cl₂O₇: óxido ácido', desde: 1 }, { texto: 'H₂Cl₂O₈', desde: 2 }, { texto: 'HClO₄: ácido perclórico', color: 'i', desde: 3 }],
-        flechas: [{ de: 0, a: 1, texto: '+ H₂O', desde: 2 }, { de: 1, a: 2, texto: 'entre 2', desde: 3 }] },
-        { titulo: 'Hierro (+3)', nodos: [{ texto: 'Fe₂O₃: óxido básico', desde: 5 }, { texto: 'Fe(OH)₃: hidróxido de hierro(III)', color: 'o', desde: 5 }], flechas: [{ de: 0, a: 1, texto: 'con agua', desde: 5 }] }],
-        alt: 'El Cl₂O₇ con agua da H₂Cl₂O₈, que se simplifica a HClO₄; el hierro con +3, con agua, da Fe(OH)₃.' },
-      voz: 'Sumemos átomos enteros y simplifiquemos.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): el paso del medio es una cuenta de átomos, no una sustancia, y el
+      // hidróxido de hierro se arma por cargas: el Fe₂O₃ no reacciona con agua.
+      datos: { columnas: [{ titulo: 'Cloro (+7)', nodos: [{ texto: 'Cl₂O₇: óxido ácido', desde: 1 }, { texto: 'cuenta: 2 H, 2 Cl y 8 O', desde: 2 }, { texto: '2 HClO₄: ácido perclórico', color: 'i', desde: 3 }],
+        flechas: [{ de: 0, a: 1, texto: '+ H₂O', desde: 2 }, { de: 1, a: 2, texto: 'alcanza para 2', desde: 3 }] },
+        { titulo: 'Hierro (+3)', nodos: [{ texto: 'Fe³⁺ y OH⁻', desde: 5 }, { texto: 'Fe(OH)₃: hidróxido de hierro(III)', color: 'o', desde: 5 }], flechas: [{ de: 0, a: 1, texto: 'por cargas', desde: 5 }] }],
+        alt: 'Los átomos del Cl₂O₇ y del agua, 2 H, 2 Cl y 8 O, alcanzan para dos HClO₄; el hierro con +3 y tres OH⁻ dan Fe(OH)₃.' },
+      voz: 'Contemos los átomos y repartámoslos en moléculas.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Primero se arma el óxido: el cloro con +7 y el oxígeno con −2 dan Cl₂O₇, porque dos Cl aportan +14 y siete O, −14.', ecuacion: ['2 · (+7) + 7 · (−2) = ', Cq('0')] },
-        { estado: { corte: 2 }, texto: 'Con agua no aparece nada nuevo: se suman los átomos del óxido y de una molécula de H₂O, y quedan 2 H, 2 Cl y 8 O.', ecuacion: ['Cl₂O₇ + H₂O → H₂Cl₂O₈'] },
-        { estado: { corte: 3 }, texto: 'Todos los números son pares, así que se dividen entre 2 y queda HClO₄. El cloro sigue con +7, y su nombre es ácido perclórico.', ecuacion: ['H₂Cl₂O₈ → HClO₄'] },
+        { estado: { corte: 2 }, texto: 'Se cuentan juntos los átomos del óxido y de una molécula de agua: 2 H, 2 Cl y 8 O. Esa cuenta no es una molécula, sino lo que hay para repartir.', ecuacion: ['Cl₂O₇ + H₂O: 2 H, 2 Cl y 8 O'] },
+        { estado: { corte: 3 }, texto: 'Todos los números son pares, así que alcanzan para dos moléculas de HClO₄. El cloro sigue con +7, y su nombre es ácido perclórico.', ecuacion: ['Cl₂O₇ + H₂O → 2 HClO₄'] },
         { estado: { corte: 4 }, texto: 'El cloro tiene cuatro oxácidos. Del EO menor al mayor van hipo- («por debajo») con -⁠oso, -⁠oso, -⁠ico y per- («al máximo») con -⁠ico.', ecuacion: ['+1 hipocloroso', SEP, '+3 cloroso', SEP, '+5 clórico', SEP, '+7 perclórico'] },
-        { estado: { corte: 5 }, texto: 'Con un metal, en cambio, sale un hidróxido. Cada OH⁻ aporta −1, así que el hierro con +3 necesita tres OH⁻ para llegar a 0.', ecuacion: ['(+3) + 3 · (−1) = ', Cq('0'), '   →   Fe(OH)₃'] },
+        { estado: { corte: 5 }, texto: 'Con un metal, el hidróxido se arma por cargas: cada OH⁻ aporta −1, y el hierro con +3 necesita tres. El Fe₂O₃ no reacciona con agua: el Fe(OH)₃ se obtiene por otros caminos.', ecuacion: ['(+3) + 3 · (−1) = ', Cq('0'), '   →   Fe(OH)₃'] },
       ],
     },
     regla: {
-      texto: 'Un óxido básico con agua forma un hidróxido, con un OH⁻ (carga −1) por unidad de EO. Un óxido ácido con agua forma un oxácido: se suman los átomos y se simplifica, sin cambiar el EO. Del EO menor al mayor, los oxácidos llevan hipo-⁠…-⁠oso, -⁠oso, -⁠ico y per-…-⁠ico: hipo es «por debajo» y per, «al máximo».',
-      ecuacion: ['Cl₂O₇ + H₂O → H₂Cl₂O₈', SEP, 'H₂Cl₂O₈ → HClO₄', SEP, 'Fe³⁺ + 3 OH⁻ → Fe(OH)₃'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): el hidróxido se arma por cargas y la ecuación del oxácido va balanceada.
+      texto: 'Un hidróxido se arma por cargas, con un OH⁻ (carga −1) por unidad de EO. Un oxácido sale de contar juntos los átomos del óxido ácido y del agua, y se simplifica, sin cambiar el EO. Del EO menor al mayor, los oxácidos llevan hipo-⁠…-⁠oso, -⁠oso, -⁠ico y per-…-⁠ico: hipo es «por debajo» y per, «al máximo».',
+      ecuacion: ['Cl₂O₇ + H₂O → 2 HClO₄', SEP, 'Fe³⁺ + 3 OH⁻ → Fe(OH)₃'],
       condicion: 'el no metal no es el P ni el B, que suman tres moléculas de agua a su óxido: H₃PO₄. Con una sola agua saldría HPO₃, que no es el ácido fosfórico del examen.',
       voz: 'El EO no cambia: solo se suman átomos.',
     },
@@ -1210,8 +1234,9 @@
           pasos: [
             { tipo: 'pide', texto: 'Se piden la fórmula del oxácido y su nombre tradicional.' },
             { tipo: 'datos', texto: `Su óxido es el ${bonita(o.oxido)}, y se le suma una molécula de agua.` },
-            { tipo: 'regla', texto: 'Se suman los átomos del óxido y del agua, y se simplifica si se puede. El EO del no metal no cambia, porque el H del agua sigue con +1 y el O, con −2.' },
-            { tipo: 'cuentas', texto: bonita(sinSimpl(e, v)) === bonita(o.formula) ? 'El óxido con una molécula de agua da:' : 'El óxido con una molécula de agua da un compuesto con todos los números pares, así que se divide entre 2:', ecuacion: [`${bonita(o.oxido)} + H₂O → ${bonita(sinSimpl(e, v))}${bonita(sinSimpl(e, v)) === bonita(o.formula) ? '' : `   →   ${bonita(o.formula)}`}`] },
+            { tipo: 'regla', texto: 'Se cuentan juntos los átomos del óxido y del agua, y se simplifica si se puede. El EO del no metal no cambia, porque el H del agua sigue con +1 y el O, con −2.' },
+            // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): la cuenta de átomos no es una especie; la ecuación va balanceada.
+            { tipo: 'cuentas', texto: nAcido(e, v) === 1 ? `El óxido y el agua juntos tienen ${cuentaAtomos(e, v)}, justo una molécula de ácido:` : `El óxido y el agua juntos tienen ${cuentaAtomos(e, v)}. Todos los números son pares, así que alcanzan para dos moléculas de ácido:`, ecuacion: [ecAcido(e, v)] },
             { tipo: 'aplica', texto: `El ${sg(v)} es el ${estadosNM(e).length === 2 ? ['menor', 'mayor'][estadosNM(e).indexOf(v)] : ['primero', 'segundo', 'tercero', 'cuarto'][estadosNM(e).indexOf(v)]} de los EO ${listaY(estadosNM(e).map(sg))}, y a ese le toca ${(estadosNM(e).length === 2 ? ['-⁠oso', '-⁠ico'] : ['hipo-⁠…-⁠oso', '-⁠oso', '-⁠ico', 'per-…-⁠ico'])[estadosNM(e).indexOf(v)]}: ${nom}.` },
             { tipo: 'sentido', texto: `Para comprobar, la suma de los EO del ácido da 0, con el ${NOMBRE_EL[e]} en ${sg(v)}:`, ecuacion: compruebaEO(o.formula) },
           ], respuesta: `${bonita(o.formula)}, ${nom}` };
@@ -1836,11 +1861,12 @@
         ejemplos: ['En el H₂O, el 2 dice que hay dos H.', 'H₂O es agua; H₂O₂ es agua oxigenada.', 'En el Ca(OH)₂, el 2 de afuera repite todo el paréntesis.'], ver: ['coeficiente'] },
       { termino: 'óxido básico', formas: ['óxido básico', 'óxidos básicos'],
         simple: 'Un metal unido al oxígeno, como la herrumbre de un clavo.',
-        def: 'Compuesto de un metal con oxígeno. Con agua forma un hidróxido.',
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q35): no todo óxido de metal es básico ni reacciona con agua.
+        def: 'Óxido, casi siempre de un metal, que actúa como base: reacciona con un ácido y forma una sal y agua.',
         ejemplos: ['CaO, la cal viva de las obras.', 'Na₂O, óxido de sodio.', 'CuO, el polvo negro de un cable de cobre quemado.'], ver: ['óxido ácido', 'hidróxido'] },
       { termino: 'óxido ácido', formas: ['óxido ácido', 'óxidos ácidos'],
         simple: 'Un no metal unido al oxígeno, como el CO₂ que exhalas.',
-        def: 'Compuesto de un no metal con oxígeno; en la tradicional se llama anhídrido. Con agua forma un oxácido.',
+        def: 'Óxido, casi siempre de un no metal, que actúa como ácido; en la tradicional se llama anhídrido.',
         ejemplos: ['CO₂, dióxido de carbono.', 'SO₂, dióxido de azufre: sale al quemar azufre.', 'N₂O₅, pentóxido de dinitrógeno.'], ver: ['óxido básico', 'oxácido'] },
       { termino: 'nomenclatura sistemática', formas: ['nomenclatura sistemática', 'sistemática'],
         def: 'Nombra con prefijos que cuentan cada átomo: mono, di, tri, tetra, penta, hexa, hepta.',

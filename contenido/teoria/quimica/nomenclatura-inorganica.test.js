@@ -129,7 +129,7 @@ test('M: «Así se resuelve» de la idea 6 no nombra sales básicas y da de qué
 test('M: las igualdades químicas cuadran o no se escriben (lector B): metal + agua sin «+ H₂O», y la regla de sales es el caso de su dibujo', () => {
   const i4 = idea('arbol-funciones');
   for (const v of casos(i4)) { const t = plano(i4.juega.lectura(v)); assert.ok(!/O[₀-₉]* \+ H₂O da [A-Z][a-z]?(\(OH\)|OH)/.test(t), t);
-    const fl = i4.juega.dibujo(v).datos.columnas[0].flechas[1].texto; if (/hidróxido/.test(JSON.stringify(i4.juega.dibujo(v).datos))) assert.equal(fl, 'con agua'); }
+    const fl = i4.juega.dibujo(v).datos.columnas[0].flechas[1].texto; if (/hidróxido/.test(JSON.stringify(i4.juega.dibujo(v).datos))) assert.equal(fl, 'por cargas'); } // Auditoría conceptual (30 nov, A-quimica.md, Q37): el hidróxido se arma por cargas.
   assert.ok(!JSON.stringify(i4.mira.datos.columnas[1]).includes('+ H₂O'));
   const s5 = idea('sales'); assert.ok(plano(s5.regla.ecuacion).includes('Fe₂(SO₄)₃'), 'La regla con el Fe³⁺ y el SO₄²⁻ del dibujo de Mira');
 });
