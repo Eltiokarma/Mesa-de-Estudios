@@ -515,48 +515,65 @@
   // (cartulina y lápiz, casas y tanque, parque y pileta, pueblos y trochas, avenidas y glorieta). Las cuentas las hace el
   // código (regla 1) y los datos van con su fuente. Ninguno trae la respuesta de una Predice ni de una misión (8 cm de A;
   // fuera, al otro lado de BC; 3 m; fuera, más allá de B; 4 circunferencias; los tres centros de la recta de Euler).
-  // Hechos (lista común del pase): vela y centro de esfuerzo; punto Nemo; rótulo de mapas (polylabel); puntos de fuga y
+  // Hechos (lista común del pase): vértice nuevo de la subdivisión √3 (Mesa de Gerson, 30 nov; antes, la vela); punto Nemo; rótulo de mapas (polylabel); puntos de fuga y
   // fotos recortadas; sextante y error fijo; el problema de Euler de 1765 (antes, el ventilador de tres aspas).
   const fx = (n, d = 2) => Kit.formatear(n, d);
   const heron = (a, b, c) => { const s = (a + b + c) / 2; return { s, S: Math.sqrt(s * (s - a) * (s - b) * (s - c)) }; };
 
-  // Idea 1: la vela. Vela de 7,2 m de alto: G a un tercio de la altura sobre la botavara.
-  const VELA = { alto: 7.2, base: 3.6 };
-  VELA.g = VELA.alto / 3;
-  // Mesa de Gerson (29 nov): se quitó el párrafo 3 (el balance del velero que gira hacia el viento), porque roza
-  // física. La pregunta y el porqué no dependían de él; la fuente ya no nombra el balance.
+  // Idea 1: el vértice nuevo de la subdivisión √3 en una malla 3D. Mesa de Gerson (30 nov): reemplaza a la vela y su
+  // centro de esfuerzo (docs/investigacion/verificacion-mundo/03-fuentes-y-reemplazos.md, ficha de puntos notables, idea
+  // 1, candidato A). Fuente: Shiue, Alliez, Ursu y Kettner, «A Tutorial on CGAL Polyhedron for Subdivision Algorithms»,
+  // §4.1: el paso de la subdivisión √3 «splits each facet at its centroid into three triangles». La regla de la idea dice
+  // dónde va el punto: en el cruce de las medianas, con AG = 2 · GM. Límite de la ficha: es el primer paso, no todo el
+  // suavizado (después el método mueve los vértices viejos y voltea las aristas viejas), y el texto lo dice.
+  // Las tres caras nuevas tienen igual área porque cada una junta dos de los seis triángulos iguales de la regla.
+  // Figura: una cara ABC con dos vecinas (líneas finas, de ayuda) y sus aristas nuevas GA, GB y GC; AG en naranja y GM en
+  // turquesa, como en la regla. Otro triángulo que el de la pregunta, para no darle la respuesta.
+  // Pregunta: una cara con A(4; 15), B(0; 0) y C(8; 0); el código calcula M, G y los errores de la Predice (mitad, al revés,
+  // 3 : 1), con otros números que los de la Predice (12 cm, 8 cm) y que las respuestas de las Predice siguientes (4, 3 m).
+  const CARA = { A: [4, 15], B: [0, 0], C: [8, 0] };
+  CARA.M = [(CARA.B[0] + CARA.C[0]) / 2, (CARA.B[1] + CARA.C[1]) / 2];
+  CARA.AM = Math.hypot(CARA.A[0] - CARA.M[0], CARA.A[1] - CARA.M[1]);
+  const enMediana = t => [CARA.A[0] + t * (CARA.M[0] - CARA.A[0]), CARA.A[1] + t * (CARA.M[1] - CARA.A[1])];   // t: fracción de AM desde A
+  CARA.G = enMediana(2 / 3);
+  const xy = p => `(${fx(p[0])};\u00a0${fx(p[1])})`;   // espacio duro: el par no se parte en dos renglones
+  const MALLA = { A: [2, 6], B: [0, 0], C: [7, 0] };
+  MALLA.M = [(MALLA.B[0] + MALLA.C[0]) / 2, 0];
+  MALLA.G = [(MALLA.A[0] + MALLA.B[0] + MALLA.C[0]) / 3, (MALLA.A[1] + MALLA.B[1] + MALLA.C[1]) / 3];
   const MUNDO_BAR = {
-    hecho: 'El viento empuja la vela en su baricentro',
+    hecho: 'Un vértice nuevo en el baricentro de cada triángulo',
     parrafos: [
-      'Quien diseña un velero trata cada vela triangular como si todo el empuje del viento cayera en un solo punto, llamado centro de esfuerzo. ' +
-        'Para ubicarlo en el plano, traza dos medianas de la vela y marca el punto donde se cruzan: el centro de esfuerzo es el baricentro de la vela.',
-      [`G deja dos partes de la mediana hacia la punta y una hacia la botavara, así que en una vela de ${fx(VELA.alto)} m de alto el centro de esfuerzo queda a esta altura:`,
-        { linea: [`${fx(VELA.alto)} m ÷ 3 = `, dI(`${fx(VELA.g)} m`), '   sobre la botavara'] },
-        'A esa altura actúa todo el empuje, y por eso una vela más alta inclina más el velero con el mismo viento.'],
+      'Los personajes de los videojuegos y del cine animado están hechos de miles de triángulos pegados por sus lados, que forman una malla. ' +
+        'Para que una superficie se vea más lisa, un método llamado subdivisión √3 pone un vértice nuevo en el baricentro de cada cara y la parte en tres triángulos.',
+      ['El programa no elige ese punto a ojo: lo pone en la mediana AM, del vértice A al punto medio M del lado opuesto:',
+        { linea: [dO('AG'), ' = 2 · ', dI('GM')] },
+        'Las tres caras nuevas tienen la misma área, porque cada una junta dos de los seis triángulos de igual área. ' +
+        'Es solo el primer paso: después, el método mueve los vértices viejos y cambia algunas aristas.'],
     ],
     figura: figO(nt({
-      pts: { A: [0, VELA.alto], B: [0, 0], C: [VELA.base, 0], M: [VELA.base / 2, 0], N: [0, VELA.alto / 2], G: [VELA.base / 3, VELA.g], '~h': [0, VELA.g] },
-      segs: [['A', 'B', { grosor: 'variable' }], ['B', 'C'], ['C', 'A'], ['A', 'G', { color: 'o', grosor: 'variable' }], ['G', 'M', { color: 'i', grosor: 'variable' }],
-        ['C', 'N', { discontinua: true }], ['G', '~h', { grosor: 'fino', discontinua: true }]],
-      lados: [{ de: 'B', a: '~h', texto: `${fx(VELA.g)} m`, color: 'i', ref: 'C', dist: 6 }],
-      ver: { A: { lado: 90 }, B: { lado: 225 }, C: { lado: 315 }, M: { lado: 270 }, N: { lado: 180 }, G: { lado: 0 } },
-      fijas: ['A', 'B', 'C', 'M', 'N', 'G'], alto: 250,
-      alt: `Una vela triangular ABC con el mástil AB y la botavara BC. Las medianas AM y CN se cruzan en G, el centro de esfuerzo, a ${fx(VELA.g)} m sobre la botavara.`,
+      pts: { A: MALLA.A, B: MALLA.B, C: MALLA.C, M: MALLA.M, G: MALLA.G, '~p': [-2.6, 4.4], '~q': [7.6, 5.4], '~r': [4.2, -2.6] },
+      segs: [['~p', 'A', { grosor: 'fino' }], ['~p', 'B', { grosor: 'fino' }], ['~q', 'A', { grosor: 'fino' }], ['~q', 'C', { grosor: 'fino' }],
+        ['~r', 'B', { grosor: 'fino' }], ['~r', 'C', { grosor: 'fino' }],
+        ['A', 'B'], ['B', 'C'], ['C', 'A'], ['A', 'G', { color: 'o', grosor: 'variable' }], ['G', 'M', { color: 'i', grosor: 'variable' }],
+        ['G', 'B', { discontinua: true }], ['G', 'C', { discontinua: true }]],
+      ver: { A: { lado: 90 }, B: { lado: 200 }, C: { lado: 340 }, M: { lado: 270 }, G: { lado: 20 } },
+      fijas: ['A', 'B', 'C', 'M', 'G'], alto: 250, vista: { x: [-3.2, 8.2], y: [-3.2, 7.2] },
+      alt: 'Una cara triangular ABC de una malla, entre otras dos caras. El vértice nuevo G está en la mediana AM, con AG el doble de GM, y las aristas nuevas GA, GB y GC la parten en tres triángulos.',
     })),
     pregunta: {
-      texto: 'Para otro velero se cambia la vela por una igual de alta, pero con la botavara más larga. ¿Qué pasa con la altura de su centro de esfuerzo?',
+      texto: `Una cara de la malla tiene sus vértices en A${xy(CARA.A)}, B${xy(CARA.B)} y C${xy(CARA.C)}, y M${xy(CARA.M)} es el punto medio de BC. ¿Dónde pone el programa el vértice nuevo?`,
       opciones: [
-        { id: 'c', texto: 'Sigue a un tercio de la altura, como antes', correcta: true },
-        { id: 'sube', texto: 'Sube, porque la vela nueva tiene más tela', error: 'GE-PN-area',
-          siFuera: 'Es cierto que la vela nueva tiene más tela y empuja más. Pero el baricentro queda a un tercio de la altura en cualquier triángulo, y la altura no cambió.' },
-        { id: 'mitad', texto: 'Queda a la mitad de la altura', error: 'GE-PN2',
-          siFuera: 'Es cierto que la mediana llega a la mitad de la botavara. Pero G no está en la mitad de la mediana: deja dos partes hacia la punta y una hacia la botavara.' },
-        { id: 'baja', texto: 'Baja, porque la base más ancha lo jala hacia abajo', error: 'GE-PN-base',
-          siFuera: 'Es cierto que G se corre hacia donde crece la tela. Pero al alargar la botavara la tela crece hacia atrás, así que G se corre hacia atrás y no baja.' },
+        { id: 'c', texto: `En ${xy(CARA.G)}`, correcta: true },
+        { id: 'mitad', texto: `En ${xy(enMediana(1 / 2))}`, error: 'GE-PN2',
+          siFuera: `Es cierto que el vértice nuevo va en la mediana AM, que baja de ${xy(CARA.A)} a ${xy(CARA.M)}. Pero no va en su mitad: G deja dos partes hacia A y una hacia M.` },
+        { id: 'invertido', texto: `En ${xy(enMediana(1 / 3))}`, error: 'GE-PN3',
+          siFuera: `Partir AM, que mide ${fx(CARA.AM)}, en tres partes de ${fx(CARA.AM / 3)} está bien. Pero las dos partes van hacia A: G queda a ${fx(CARA.AM / 3)} de M, no a ${fx(CARA.AM / 3)} de A.` },
+        { id: 'tres', texto: `En ${xy(enMediana(3 / 4))}`, error: 'GE-PN4',
+          siFuera: `Es cierto que G queda más cerca de M que de A. Pero el tramo de A es el doble del otro, no el triple: ${fx(CARA.AM * 2 / 3)} y ${fx(CARA.AM / 3)}, no ${fx(CARA.AM * 3 / 4)} y ${fx(CARA.AM / 4)}.` },
       ],
-      porque: 'G parte la mediana que baja de la punta en 2 : 1, así que siempre queda a un tercio de la altura sobre la botavara. Con la botavara más larga, G se corre hacia atrás, pero no sube ni baja.',
+      porque: `AM baja de A${xy(CARA.A)} a M${xy(CARA.M)} y mide ${fx(CARA.AM)}. G la parte en 2 : 1 desde A, así que AG = ${fx(CARA.AM * 2 / 3)} y GM = ${fx(CARA.AM / 3)}: el vértice nuevo va en ${xy(CARA.G)}.`,
     },
-    fuente: 'Centro de esfuerzo de la vela por el cruce de sus medianas: Duckworks Magazine, «Balance»; diy-wood-boat.com, «Sail balance».',
+    fuente: 'Shiue, Alliez, Ursu y Kettner, «A Tutorial on CGAL Polyhedron for Subdivision Algorithms», §4.1 (subdivisión √3).',
   };
 
   // Idea 2: el punto Nemo, a 2688 km de tres tierras (NOAA). Pregunta: m∠BOC = 2 · 50°.
