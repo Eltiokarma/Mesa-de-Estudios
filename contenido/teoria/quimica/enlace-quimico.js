@@ -410,7 +410,8 @@
       ],
       porque: 'El cobre es un metal solo: sus iones están en un mar de electrones, y al estirarlo sus capas se deslizan sin soltarse. Ni la sal ni el azufre tienen ese mar.',
     },
-    fuente: 'Filigrana de plata de Catacaos: Municipalidad de Catacaos (gob.pe); metales e iónicos al deformarse: LibreTexts.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente primaria del patrimonio.
+    fuente: 'Filigrana de Catacaos, patrimonio: RDN 576/INC (2010), El Peruano; metales e iónicos al deformarse: LibreTexts.',
   };
 
   const tres = {
@@ -769,7 +770,8 @@
       ],
       porque: 'El estroncio, del grupo 2, entrega dos electrones y el oxígeno recibe dos: sus iones tienen carga doble, como en el MgO, y por eso el SrO se funde a más de 2400 °C.',
     },
-    fuente: 'Hornos con MgO (2852 °C): Engineers Ireland; NaF (unos 990 °C): Honeywell; SrO (2430 a 2531 °C): American Elements.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fichas técnicas de los fabricantes.
+    fuente: 'MgO (2852 °C) y SrO (2531 °C): American Elements; NaF (993 °C): Thermo Fisher, ficha de seguridad.',
   };
 
   const ionico = {
@@ -1151,15 +1153,18 @@
   const MUNDO_LEWIS = {
     hecho: 'Los paneles solares llevan fósforo metido en el silicio',
     parrafos: [
-      'En las islas de los Uros, en el lago Titicaca, cientos de familias tienen luz eléctrica gracias a paneles solares, y la mayoría de los paneles se hacen de silicio. Pero el silicio puro casi no conduce la corriente, así que en una de sus capas se cambian unos pocos átomos de silicio por átomos de fósforo.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el quinto electrón del fósforo no
+      // queda «suelto» por el octeto: queda poco ligado y el calor del ambiente lo pasa a conducir (Pearson y Bardeen, 1949).
+      // Sin «cientos de familias» en los Uros: la cifra salía de una meta del MINEM, no de lo instalado.
+      'En las islas de los Uros, en el lago Titicaca, muchas familias tienen luz eléctrica gracias a paneles solares, y la mayoría de los paneles se hacen de silicio. Pero el silicio puro casi no conduce la corriente, así que en una de sus capas se cambian unos pocos átomos de silicio por átomos de fósforo.',
       ['En el cristal, cada silicio comparte un par de electrones con cada uno de sus cuatro vecinos. El fósforo, en cambio, trae un electrón de valencia más que el silicio:',
         { linea: ['Si: ', El('4 e⁻'), ' de valencia', SEP, 'P: ', El('5 e⁻'), ' de valencia'] },
         { linea: ['P con cuatro pares compartidos: ', El('8 e⁻'), ' alrededor'] },
-        'Con esos cuatro pares, el fósforo ya tiene sus 8, y el quinto electrón no cabe en ningún enlace: queda suelto y es el que lleva la corriente.'],
+        'Con esos cuatro pares, el fósforo ya tiene sus 8, y su quinto electrón queda poco ligado: el calor del ambiente lo suelta, y es el que lleva la corriente.'],
     ],
     figura: { svg: SVG_SILICIO, alt: 'Un trozo plano del cristal de silicio: nueve átomos en cuadrícula, unidos por rayas con dos puntos, cada una un par compartido. El del centro es un fósforo; además de sus cuatro pares, tiene un electrón suelto que no está en ningún enlace.' },
     pregunta: {
-      texto: 'Si en vez de fósforo pusieras germanio, que tiene 4 electrones de valencia como el silicio, ¿quedaría algún electrón suelto?',
+      texto: 'Si en vez de fósforo pusieras germanio, que tiene 4 electrones de valencia como el silicio, ¿aportaría un electrón de más?',
       opciones: [
         { id: 'c', texto: 'No: sus cuatro electrones caben en los cuatro pares', correcta: true },
         { id: 'sobra', texto: 'Sí, uno, porque todo átomo nuevo trae uno de más', error: 'QM-IMPUREZA-SOBRA',
@@ -1167,9 +1172,9 @@
         { id: 'cuatro', texto: 'Sí, cuatro, porque el germanio no comparte sus electrones', error: 'QM-SIN-ENLACE',
           siFuera: 'Sería así si el germanio no se uniera a sus vecinos. Como el silicio, le faltan 4 para tener 8, y los consigue compartiendo un par con cada uno de sus cuatro vecinos.' },
       ],
-      porque: 'El germanio pone uno de sus 4 electrones en cada par con sus cuatro vecinos y queda con 8 alrededor, igual que el silicio, así que no sobra ninguno.',
+      porque: 'El germanio pone uno de sus 4 electrones en cada par con sus cuatro vecinos y queda con 8 alrededor, igual que el silicio, así que no aporta ninguno de más.',
     },
-    fuente: 'Silicio con fósforo: HyperPhysics y TU Delft (energía solar); paneles solares en los Uros: Andina.',
+    fuente: 'Silicio con fósforo: Pearson y Bardeen, Physical Review (1949), y TU Delft; paneles solares en los Uros: Andina.',
   };
 
   const lewisIdea = {
@@ -1519,7 +1524,9 @@
       'Un brasero que arde en un cuarto cerrado suelta CO, un gas que no se ve ni huele, y por eso es peligroso dormir con el brasero encendido. El CO es peligroso porque se pega al hierro de la hemoglobina, la proteína de la sangre que lleva el oxígeno, de 200 a 250 veces más fuerte que el oxígeno.',
       ['El carbono del CO tiene un par libre, y el hierro de la hemoglobina tiene un lugar vacío donde recibirlo, así que el carbono pone los dos electrones del enlace:',
         { linea: ['C → Fe: el carbono pone los ', El('2 e⁻'), ' del par'] },
-        'Es un enlace dativo, y mientras el CO ocupa ese lugar del hierro, el oxígeno no puede unirse ahí y la sangre deja de llevarlo al cuerpo.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el CO baja el oxígeno que lleva la
+        // sangre y dificulta que lo entregue; no es que toda la sangre deje de llevarlo (OSHA, ID-209).
+        'Es un enlace dativo, y mientras el CO ocupa ese lugar del hierro, el oxígeno no puede unirse ahí: la sangre lleva menos oxígeno y lo entrega peor al cuerpo.'],
     ],
     pregunta: {
       texto: 'El ion CN⁻, un veneno de acción rápida, se une al hierro de una proteína de las células con el par libre de su carbono. ¿Qué enlace forma?',
@@ -1534,7 +1541,7 @@
       ],
       porque: 'El carbono del CN⁻ pone su par libre entero y el hierro lo recibe: un solo átomo pone los dos electrones del enlace, y eso es un enlace dativo, como el del CO.',
     },
-    fuente: 'Afinidad del CO por la hemoglobina (200 a 250 veces la del O₂) y el CN⁻ en el hierro de las células: StatPearls (NCBI).',
+    fuente: 'Afinidad del CO por la hemoglobina: OSHA, método ID-209; el CN⁻ en el hierro de las células: StatPearls (NCBI).',
   };
 
   const excepciones = {
@@ -1899,8 +1906,10 @@
     hecho: 'El limón suelta su H⁺; el alcohol, casi nada',
     parrafos: [
       'El jugo de limón es agrio porque las moléculas de su ácido sueltan iones H⁺ en el agua desde sus grupos COOH. El alcohol de farmacia también tiene un grupo O–H en cada molécula, pero casi no lo suelta: por eso no pone rojo un papel indicador, como sí lo hace el limón.',
-      ['Al soltar su H⁺, el grupo COOH queda como COO⁻, que tiene dos dibujos, con la carga negativa en uno u otro oxígeno. El ion real es su híbrido, y sus dos enlaces C–O miden lo mismo:',
-        { linea: ['los dos C–O del COO⁻: 127 pm cada uno'] },
+      ['Al soltar su H⁺, el COOH queda como COO⁻, con dos dibujos: la carga en uno u otro oxígeno. El ion real es su híbrido, y sus dos enlaces C–O miden lo mismo, como en el formiato:',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): 127 pm es el dato del formiato de sodio,
+        // no una medida de todos los carboxilatos (McMurry, OpenStax, §20.2).
+        { linea: ['en el formiato: 127 pm cada C–O del COO⁻'] },
         'Con la carga repartida entre dos oxígenos, ninguno la tiene entera, y el ion jala con menos fuerza al H⁺ que soltó.'],
     ],
     figura: COO_DIB,
@@ -1915,7 +1924,7 @@
       ],
       porque: 'Al soltar su H⁺, el alcohol dejaría la carga en un solo oxígeno, sin otro dibujo posible. En el COO⁻ esa carga se reparte entre dos oxígenos, y un ion así jala con menos fuerza al H⁺.',
     },
-    fuente: 'Enlaces C–O de 127 pm en el ion COO⁻ y su carga repartida frente a la del alcohol: LibreTexts (Carboxylic Acids).',
+    fuente: 'Enlaces C–O de 127 pm en el formiato de sodio y la carga repartida del COO⁻: McMurry, Organic Chemistry, OpenStax, §20.2.',
   };
 
   const resonancia = {
