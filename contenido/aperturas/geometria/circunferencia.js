@@ -54,7 +54,7 @@
     // Lo que se ve del bote: lo que queda por encima de la recta de la vista.
     const ybx = lineaEn(xb + 40), yax = lineaEn(x0);
     const arco = `M${x0 + 6} ${r1(sup(x0 + 6))}A${R} ${R} 0 0 1 ${x0 + 254} ${r1(sup(x0 + 254))}`;
-    return `<text x="${x0 + 130}" y="32" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se mide</text>
+    return `<text x="${x0 + 130}" y="32" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se calcula</text>
       <clipPath id="ap-circ-ve"><path d="M${x0} 0H${x0 + 260}V${r1(ybx)}L${x0} ${r1(yax)}Z"/></clipPath>
       <path d="${arco}L${x0 + 254} 302H${x0 + 6}Z" style="fill:var(--muted)" fill-opacity=".22"/>
       ${bote(xb, yb, 'fill="none" style="stroke:var(--c-h)" stroke-width="2" stroke-dasharray="4 3"')}
@@ -76,9 +76,11 @@
   return {
     unidad: 'geometria.circunferencia',
     titulo: '¿Por qué desde la playa no se ve entero un bote que está a 10 km?',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): 5 km y 2 m son redondeos de
+      // un cálculo (4,52 km y 2,36 m sin aire; algo menos escondido con la refracción), que cambian con el aire y las olas.
     parrafos: [
-      ['En la orilla del mar, con los ojos a 1,6 m sobre el agua, el horizonte parece muy lejano, pero está a unos 5 km de ti. ',
-        'Un bote pesquero que navega a 10 km, el doble de lejos, no se ve entero: asoman la cabina y el mástil, y unos 2 m de su parte baja quedan escondidos detrás del agua.'],
+      ['En la orilla del mar, con los ojos a 1,6 m sobre el agua, el horizonte parece muy lejano, pero la cuenta dice que está a unos 5 km de ti. ',
+        'Un bote pesquero que navega a 10 km, el doble de lejos, no se ve entero: asoman la cabina y el mástil, y unos 2 m de su parte baja, más o menos según el aire y las olas, quedan escondidos detrás del agua.'],
       ['La explicación más rápida es que el bote se ve chiquito porque está lejos, pero lo chiquito se arregla con unos binoculares, y el casco sigue sin aparecer. ',
         'La segunda, que la Tierra es redonda, es la buena, aunque parece quedarse corta: con 6371 km de radio, la Tierra es tan grande que su curva no debería notarse en solo 10 km de mar.'],
       ['Sí se nota, porque la ', vista('línea que va de tus ojos al horizonte'), ' no atraviesa el mar: lo toca en un solo punto, y todo lo que queda detrás de ese punto, por debajo de esa línea, se esconde. ',
@@ -87,7 +89,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos de una persona en la orilla que mira un bote a 10 km. Lo que predice: con el mar plano, el bote se ve entero. Lo que se mide: el mar es parte de una circunferencia (la curva está exagerada), la línea de la vista toca el mar en el horizonte, a unos 5 km, y la parte baja del bote, unos 2 m, queda escondida.',
+      alt: 'Dos dibujos de una persona en la orilla que mira un bote a 10 km. Lo que predice: con el mar plano, el bote se ve entero. Lo que se calcula: el mar es parte de una circunferencia (la curva está exagerada), la línea de la vista toca el mar en el horizonte, a unos 5 km, y la parte baja del bote, unos 2 m, queda escondida.',
     },
     pregunta: 'Si subes a lo alto de un acantilado de 30 m y miras el mismo bote, ¿crees que verás más o menos de su casco que desde la orilla?',
     ficha: {
@@ -98,7 +100,7 @@
       porVerificar: [
         'Horizonte a unos 5 km con los ojos a 1,6 m: la geometría sola da 4,5 km (raíz de 2 × 6371 km × 1,6 m) y la refracción del aire lo alarga a unos 4,8 km. Cálculo propio, no una medición.',
         'Unos 2 m escondidos de un bote a 10 km: 2,4 m con la geometría sola y unos 1,8 m con la refracción normal; cambia con la temperatura del aire sobre el mar. Cálculo propio.',
-        'Radio medio de la Tierra: 6371 km (de memoria).',
+        'Radio medio de la Tierra: 6371 km (de memoria). Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): horizonte geométrico 4,52 km y 2,36 m ocultos a 10 km; los 5 km y 2 m son redondeos con refracción, no mediciones universales. El texto dice «la cuenta dice» y «según el aire y las olas», y el panel derecho pasó a «Lo que se calcula».',
         'Desde un acantilado de 30 m, el horizonte se va a unos 20 km y el bote se vería entero: es la respuesta de la pregunta, no se escribe en la apertura.',
       ],
       notas: [

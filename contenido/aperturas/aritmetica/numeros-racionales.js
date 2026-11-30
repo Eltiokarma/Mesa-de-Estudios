@@ -42,7 +42,9 @@
 
   return {
     unidad: 'aritmetica.numeros-racionales',
-    titulo: '¿Por qué un gasto de S/\u00a010 repartido entre tres amigos nunca sale justo en céntimos?', // espacio duro: «S/» no queda solo al final del renglón
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): lo imposible es que las tres
+    // cuotas sean iguales en céntimos; juntar S/ 10 exactos sí se puede con 3,33 + 3,33 + 3,34.
+    titulo: '¿Por qué tres amigos no pueden pagar partes iguales en céntimos de un gasto de S/\u00a010?', // espacio duro: «S/» no queda solo al final del renglón
     parrafos: [
       ['Tres amigos comparten un gasto de S/\u00a010 y cada uno le va a pasar su parte por el celular a quien pagó. ',
         'La calculadora reparte los S/\u00a010 entre tres y muestra treses hasta que se acaba la pantalla:',
@@ -57,7 +59,7 @@
         'Podrías culpar a la calculadora por cortar los treses cuando se le acaba el espacio, pero una calculadora con mil cifras seguiría mostrando treses hasta el final de la pantalla.'],
       ['Un tercio de S/\u00a010 es una cantidad exacta, aunque su decimal no termine nunca, y se escribe como fracción:',
         { linea: [{ frac: ['10', partes('3')] }] },
-        'Por eso ningún número entero de céntimos da justo esa cantidad. ',
+        'Por eso ningún número entero de céntimos da justo esa cantidad, y aunque los tres pueden juntar S/\u00a010 exactos si uno pone un céntimo más, no pueden pagar exactamente lo mismo. ',
         'Las fracciones y sus decimales, los que terminan y los que se repiten sin fin, son el tema de los números racionales.'],
     ],
     figura: {
@@ -67,7 +69,7 @@
     },
     pregunta: 'Si el gasto de S/\u00a010 se repartiera entre ocho amigos, ¿crees que el reparto saldría justo en céntimos, o sobraría o faltaría algo, como entre tres?',
     ficha: {
-      seLleva: 'Hay repartos exactos como fracción, como 10/3, cuyo decimal nunca termina; por eso, al dividir S/ 10 entre tres, siempre sobra o falta un céntimo.',
+      seLleva: 'Hay repartos exactos como fracción, como 10/3, cuyo decimal nunca termina; por eso tres amigos no pueden pagar exactamente lo mismo en céntimos por un gasto de S/ 10.',
       alcance: 'Sí, deducción propia (cantidad: fracciones, decimales y redondeo con dinero).',
       choque: 'La coma decimal hace esperar que S/ 10 entre tres salga justo, como entre cuatro o entre cinco, y en céntimos siempre falta o sobra uno.',
       atajo: 'Redondear (dos pagan S/ 3,33 y uno S/ 3,34), que arregla el pago pero no explica por qué entre cuatro no hace falta. La explicación trampa es culpar a la pantalla de la calculadora; se descarta porque con más cifras saldrían más treses.',

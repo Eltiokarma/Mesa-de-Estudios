@@ -70,7 +70,9 @@
         ' en el otro, el alto de una mayólica.'],
       ['Lo que ves te dice que las rayas no son paralelas, como si las hileras se hubieran puesto chuecas. ',
         'Pero la regla marca la misma distancia en toda la pared, y si tapas las mayólicas de arriba y de abajo con dos hojas de papel, la raya que queda a la vista se ve derecha.'],
-      ['La pared está derecha y es el ojo el que la ve torcida: la explicación más aceptada es que ve cada raya junto con las mayólicas de al lado, y el contraste entre negras y blancas la desvía. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): Gregory y Heard (1979) no
+      // prueban un consenso; se dice «una explicación estudiada».
+      ['La pared está derecha y es el ojo el que la ve torcida: una explicación estudiada es que ve cada raya junto con las mayólicas de al lado, y el contraste entre negras y blancas la desvía. ',
         'Por eso, en geometría, que dos rectas se vean paralelas o que un ángulo se vea grande no prueba nada, y los problemas de examen avisan que el dibujo no está a escala. ',
         'Medir tramos de recta y ángulos, y razonar con esas medidas, es el tema de esta primera unidad: segmentos y ángulos.'],
     ],
@@ -86,7 +88,7 @@
       choque: 'Las rayas de cemento se ven inclinadas, como cuñas, y la regla marca 20 cm entre dos rayas vecinas en los dos extremos de la pared.',
       atajo: 'Que las hileras se pusieron chuecas, que la regla descarta porque la distancia es la misma en toda la pared; tapar las mayólicas vecinas deja ver la raya derecha. No hay un atajo de cálculo: el choque es entre la vista y la medida.',
       porVerificar: [
-        'Es la ilusión de la «pared del café». Verificado en la web (27 nov): Richard L. Gregory y Priscilla Heard, «Border locking and the Café Wall illusion», Perception 8 (1979), pp. 365-380; la vio Steve Simpson, de su laboratorio, en un café al pie de St Michael\'s Hill, en Bristol. Una versión anterior la describió Hugo Münsterberg en 1894. La explicación de Gregory y Heard (el «border locking») no está cerrada: por eso el párrafo 3 dice «la explicación más aceptada». La ilusión solo aparece si el cemento tiene un gris entre el de las dos mayólicas, como en la figura.',
+        'Es la ilusión de la «pared del café». Verificado en la web (27 nov): Richard L. Gregory y Priscilla Heard, «Border locking and the Café Wall illusion», Perception 8 (1979), pp. 365-380; la vio Steve Simpson, de su laboratorio, en un café al pie de St Michael\'s Hill, en Bristol. Una versión anterior la describió Hugo Münsterberg en 1894. La explicación de Gregory y Heard (el «border locking») no está cerrada: por eso el párrafo 3 dice «una explicación estudiada» (antes, «la más aceptada», que afirmaba un consenso; auditoría de fuentes, 30 nov). La ilusión solo aparece si el cemento tiene un gris entre el de las dos mayólicas, como en la figura.',
         'Que tapar las hileras vecinas haga ver derecha la raya: la ilusión depende del contraste de las mayólicas a los dos lados de la raya y del gris del cemento; por comprobar con la figura en papel.',
         'Mayólicas de 20 cm por 20 cm: medida común en las tiendas del Perú (de memoria). La pared es imaginada («Imagina una pared…»), no una foto de una pared real.',
       ],

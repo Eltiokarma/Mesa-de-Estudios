@@ -48,12 +48,15 @@
     unidad: 'quimica.estructura-atomica',
     titulo: '¿Cómo sabe el pirotécnico de qué color saldrán las chispas del castillo?',
     parrafos: [
-      ['En la fiesta patronal, el castillo suelta chispas rojas, verdes y amarillas, y cada color lo elige el pirotécnico antes de armarlo, porque sale de un elemento distinto mezclado con la pólvora. ',
+      ['En la fiesta patronal, el castillo suelta chispas rojas, verdes y amarillas, y cada color lo elige el pirotécnico antes de armarlo, porque sale sobre todo de un elemento distinto mezclado con la pólvora. ',
         'En tu cocina se ve lo mismo en pequeño: cuando la sopa salada hierve y se derrama sobre la hornilla, la llama azul se pinta de un amarillo anaranjado, el color que da el sodio de la sal.'],
-      ['Lo que sugieren el castillo y la hornilla es cierto: cada elemento da sus propios colores de luz, siempre los mismos, así que su luz funciona como una firma. ',
-        'Con esa firma, un laboratorio reconoce qué elementos lleva una muestra acercándola a una llama, y los astrónomos encontraron el helio en la luz del Sol casi treinta años antes de hallarlo en la Tierra. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la firma es un juego de
+      // colores (un espectro de líneas) en ciertas condiciones, no un color infalible por elemento; helio: Sol 1868,
+      // Tierra 1895 (NASA, cronología de la ciencia solar).
+      ['Lo que sugieren el castillo y la hornilla es cierto: en una llama, los átomos de cada elemento dan su propio juego de colores de luz, así que esa luz funciona como una firma. ',
+        'Con esa firma, un laboratorio reconoce algunos elementos de una muestra acercándola a una llama, y los astrónomos encontraron el helio en la luz del Sol casi treinta años antes de hallarlo en la Tierra. ',
         'El color no es el del polvo que se echa al fuego, porque la sal es blanca y la llama sale amarilla.'],
-      ['Si un elemento da siempre los mismos colores y otro elemento da otros, algo fijo y distinto tiene que haber dentro de cada átomo. ',
+      ['Si los átomos de un elemento dan su propio juego de colores y los de otro elemento dan otros, algo fijo y distinto tiene que haber dentro de cada átomo. ',
         'Esta unidad trata de eso que no se ve con ningún microscopio del colegio: cómo está armado el átomo por dentro, su estructura atómica. ',
         'Verás qué distingue a los átomos de un elemento de los de otro y cómo se acomodan sus electrones, que es de donde sale esa luz, aunque el cálculo de cada color queda para el curso de física.'],
     ],
@@ -64,14 +67,14 @@
     },
     pregunta: 'La misma llama calienta por igual al sodio de la sal y al elemento que da el verde del castillo. ¿Qué crees que tienen distinto por dentro esos átomos para dar colores distintos?',
     ficha: {
-      seLleva: 'Cada elemento da sus propios colores de luz, siempre los mismos, como una firma que sirve para reconocerlo, y esa firma sale de cómo está armado su átomo por dentro.',
+      seLleva: 'Cada elemento da en una llama su propio juego de colores de luz, como una firma que sirve para reconocerlo, y esa firma sale de cómo está armado su átomo por dentro.',
       alcance: 'Parcial (núcleo: una evidencia que se ve, el color de la llama, sirve para reconocer elementos y obliga a pensar en la estructura de algo que no se ve; los modelos atómicos y los números cuánticos no entran en PISA).',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición «cada elemento da su color» es correcta y se muestra aplicada (castillo, prueba de llama, helio en el Sol); la pregunta abierta es qué hay dentro del átomo que fija esa firma.',
       atajo: 'El atajo «es el color del polvo» se descarta con la sal, que es blanca y pinta la llama de amarillo. La versión anterior usaba «el color marca la temperatura, como en el fierro del herrero», que nadie aplica a una llama de cocina: era un muñeco de paja y se quitó.',
       porVerificar: [
         'Que cada color de los fuegos artificiales salga de un elemento distinto (de memoria: rojo del estroncio, verde del bario, amarillo del sodio, azul del cobre). El texto no nombra los elementos del castillo.',
         'Que la sopa salada que se derrama sobre la hornilla pinte la llama de amarillo anaranjado (es el sodio de la sal; lo esperado y fácil de ver).',
-        'Que el helio se descubriera en la luz del Sol en 1868 (eclipse; Janssen y Lockyer) y en la Tierra en 1895 (Ramsay): 27 años, «casi treinta» (de memoria).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el helio se detectó en el espectro del Sol en 1868 y en la Tierra en 1895, 27 años, «casi treinta» (NASA, «Spots, Waves and Wind: A Solar Science Timeline», 2020). En pirotecnia también cuentan el compuesto, la temperatura y las mezclas: el texto ya no dice «siempre los mismos».',
         'Que la prueba de llama sirva en el laboratorio para reconocer elementos (es una prueba escolar clásica).',
       ],
       notas: [

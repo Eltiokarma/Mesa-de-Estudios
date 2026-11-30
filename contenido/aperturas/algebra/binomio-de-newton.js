@@ -35,16 +35,18 @@
   const svg = `<svg viewBox="0 0 520 346" width="520" height="346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="336" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [2, 2, 2, 2], ['Cuatro resultados:', 'todos parejos'])}
-    ${panel(260, 'Lo que se mide', [1, 3, 3, 1], ['Los del medio:', 'tres veces más'])}
+    ${panel(260, 'Lo que se calcula', [1, 3, 3, 1], ['Los del medio:', 'tres veces más'])}
   </svg>`;
 
   return {
     unidad: 'algebra.binomio-de-newton',
     titulo: '¿Por qué con tres monedas sale una sola cara tres veces más seguido que tres caras?',
     parrafos: [
-      ['Si lanzas tres monedas a la vez, anotas cuántas caras salen y repites el lanzamiento muchas veces, las tres caras salen más o menos en ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): 1, 3, 3 y 1 de cada 8 son
+      // probabilidades de monedas parejas e independientes, no frecuencias observadas: el texto y la figura lo dicen.
+      ['Si lanzas tres monedas parejas a la vez, anotas cuántas caras salen y repites el lanzamiento muchas veces, la cuenta dice que las tres caras saldrán más o menos en ',
         veces('1 de cada 8'), ' lanzamientos, y ninguna cara, igual de poco. ',
-        'En cambio, una cara sola sale más o menos en ', veces('3 de cada 8'), ' lanzamientos, y dos caras, también en 3 de cada 8: tres veces más seguido.'],
+        'En cambio, una cara sola saldrá más o menos en ', veces('3 de cada 8'), ' lanzamientos, y dos caras, también en 3 de cada 8: tres veces más seguido.'],
       ['Como cada moneda cae en cara o en sello con la misma probabilidad, parece justo que los cuatro resultados posibles, de cero a tres caras, salgan igual de seguido, en ',
         veces('1 de cada 4'), ' lanzamientos. ',
         'Con tres monedas se pueden anotar a mano todas las maneras de caer y contarlas, pero con ocho monedas ya son 256 maneras, y nadie las escribe una por una.'],
@@ -54,7 +56,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos gráficos de barras con la misma escala: qué parte de los lanzamientos de tres monedas da cero, una, dos o tres caras. Lo que predice la idea de resultados parejos: 25 % cada uno. Lo que se mide: 12,5 % para cero caras, 37,5 % para una, 37,5 % para dos y 12,5 % para tres.',
+      alt: 'Dos gráficos de barras con la misma escala: qué parte de los lanzamientos de tres monedas da cero, una, dos o tres caras. Lo que predice la idea de resultados parejos: 25 % cada uno. Lo que se calcula con monedas parejas: 12,5 % para cero caras, 37,5 % para una, 37,5 % para dos y 12,5 % para tres.',
     },
     pregunta: 'Con tres monedas, ¿de cuántas maneras distintas pueden caer para que salga exactamente una cara?',
     ficha: {
@@ -63,7 +65,7 @@
       choque: 'La idea de resultados parejos predice 1 de cada 4 para cada número de caras, y las tres caras salen en 1 de cada 8, mientras que una cara sale en 3 de cada 8.',
       atajo: 'Anotar las 8 maneras de caer de tres monedas resuelve el caso a mano; el párrafo 2 lo admite y muestra que con ocho monedas ya son 256. Lo que no alcanza es la idea de que cada resultado posible es igual de probable.',
       porVerificar: [
-        'Las frecuencias (1, 3, 3 y 1 de cada 8) son las probabilidades teóricas de monedas parejas; con lanzamientos reales salen cerca, no exactas. Falta un registro propio (por ejemplo, 200 lanzamientos de un salón) si se quiere decir «se mide» con datos.',
+        'Las frecuencias (1, 3, 3 y 1 de cada 8) son las probabilidades teóricas de monedas parejas e independientes; con lanzamientos reales salen cerca, no exactas. Auditoría de fuentes (30 nov): el panel derecho pasó a «Lo que se calcula» y el texto dice «la cuenta dice»; para volver a «se mide» haría falta un registro propio con su número de lanzamientos.',
       ],
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido.',

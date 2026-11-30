@@ -74,6 +74,7 @@
       choque: 'Los sólidos suelen ser más apretados que su líquido y se hunden en él, como la parafina; el hielo ocupa 9 % más que el agua y flota.',
       atajo: 'La explicación trampa del aire atrapado: un hielo transparente, sin burbujas, también flota. Decir que el hielo «es más liviano» solo repite el hecho (ocupa más con la misma masa) y no dice por qué.',
       porVerificar: [
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md), CONFIRMADO: USGS, Water Science School, «Water Density»: «Ice is less dense than water». No se propone congelar una botella rígida llena y cerrada.',
         'Densidad del hielo a 0 °C, unos 0,917 g/cm³, y del agua líquida, unos 1,000 g/cm³: de ahí salen los 1,09 L de hielo por litro de agua y el 8 % que asoma en agua dulce.',
         'Que la parafina sólida sea más densa que la derretida y un trozo de vela se hunda en ella (de memoria; es lo esperado, pero conviene probarlo con una vela).',
         'Que el hielo transparente, hecho sin burbujas, también flote (se deduce de la densidad del hielo puro).',

@@ -27,7 +27,7 @@
       <text x="${x0 + X0 - 8}" y="${ARRIBA + 7}" text-anchor="end" font-size="19" font-weight="800" style="fill:var(--c-h)">grave</text>
       <text x="${x0 + X0 - 8}" y="${ABAJO - 2}" text-anchor="end" font-size="19" font-weight="700" fill="currentColor">bien</text>
       <line x1="${x0 + X0}" y1="${ARRIBA}" x2="${x0 + X1}" y2="${ARRIBA}" style="stroke:var(--c-h)" stroke-width="1.5" stroke-dasharray="5 6"/>
-      <text x="${x0 + (X0 + X1) / 2}" y="${ABAJO + 26}" text-anchor="middle" font-size="18" style="fill:var(--muted)">horas del día</text>
+      <text x="${x0 + (X0 + X1) / 2}" y="${ABAJO + 26}" text-anchor="middle" font-size="18" style="fill:var(--muted)">un día (esquema)</text>
       <path d="${d}" fill="none" style="stroke:var(--c-i)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       ${pie.map((l, i) => `<text x="${x0 + 130}" y="${346 + i * 26}" text-anchor="middle" font-size="22" style="fill:var(--muted)">${l}</text>`).join('')}`;
   };
@@ -42,7 +42,10 @@
     titulo: '¿Cómo puede un paciente estar grave y estable al mismo tiempo?',
     parrafos: [
       ['Cuando una persona famosa está internada, el parte médico que leen los noticieros suele decir que se encuentra en estado ', grave('grave'), ', pero ', estable('estable'), '. ',
-        'En el lenguaje de los médicos, un paciente estable es uno cuyo pulso, presión y respiración no han cambiado de manera importante en las últimas horas, ni para mejor ni para peor.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): «estable» no tiene una
+        // definición clínica universal con esas tres medidas; el parte es inventado y define él mismo la palabra. La figura
+        // es un esquema del sentido, no una escala médica.
+        'Supón que el parte de un hospital lo aclara al final: «estable» quiere decir que el paciente no ha cambiado de manera importante desde el informe anterior, ni para mejor ni para peor.'],
       ['Fuera del hospital, «estable» es una palabra que tranquiliza: un trabajo estable no se pierde y una mesa estable no se cae. ',
         'Con ese sentido, el parte parece decir que el peligro ya pasó, y la gente que lo lee en la noticia se queda tranquila sin motivo. ',
         'Buscar la palabra en el diccionario tampoco resuelve la duda, porque trae varios sentidos de «estable» y no dice cuál es el del parte médico.'],
@@ -53,17 +56,17 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos gráficas iguales del estado de un paciente durante un día, de grave arriba a bien abajo. Lo que se entiende: la línea baja de grave a bien, porque estable se lee como ya está bien. Lo que dice el parte: la línea se queda en grave todo el día, porque estable quiere decir que no cambia.',
+      alt: 'Dos esquemas iguales, no medidas, del estado de un paciente durante un día, de grave arriba a bien abajo. Lo que se entiende: la línea baja de grave a bien, porque estable se lee como ya está bien. Lo que dice el parte: la línea se queda en grave todo el día, porque estable quiere decir que no cambia.',
     },
     pregunta: 'Un parte médico dice «estado leve y estable» y otro, «estado grave y estable». ¿Qué palabra de cada parte te dice cuánto peligro corre cada paciente?',
     ficha: {
-      seLleva: 'Una palabra cambia de sentido según dónde se usa: en un parte médico, «estable» quiere decir que el paciente no cambia, no que ya esté bien.',
+      seLleva: 'Una palabra cambia de sentido según dónde se usa: en un parte médico, «estable» dice que el paciente no ha cambiado de manera importante, no que ya esté bien.',
       alcance: 'Sí (marco de lectura de PISA 2025, deducción propia: comprender el sentido literal y localizar en el texto la información que fija el sentido de una palabra).',
       choque: 'Con el sentido de la calle, «grave, pero estable» se lee como «ya está bien»; en el parte quiere decir que sigue grave y no cambia.',
       atajo: 'Buscar «estable» en el diccionario, que trae varios sentidos y no dice cuál es el del parte. Y pensar que el parte se contradice (grave y estable no pueden ir juntos), que se descarta en el párrafo 3: el parte afirma las dos cosas.',
       porVerificar: [
         'Que la fórmula «estado grave, pero estable» sea común en los partes médicos que difunden los hospitales y los noticieros del Perú (de memoria, por uso frecuente en la prensa).',
-        'El sentido clínico de «estable»: signos vitales (pulso, presión, respiración) que se mantienen sin cambios importantes en un periodo; no implica mejoría ni que el paciente esté fuera de peligro.',
+        'El sentido clínico de «estable»: no hay una definición universal; Johns Hopkins Medicine, «Patient Condition Updates», separa la gravedad de que los signos vitales estén estables («Vital signs are stable»), y las categorías cambian de un hospital a otro. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el texto ya no enseña una regla médica general; usa un parte inventado que define «estable» como «sin cambios importantes desde el informe anterior», y la figura se rotula como esquema.',
         'Que el Diccionario de la lengua española traiga varias acepciones de «estable» (la primera: que se mantiene sin peligro de cambiar, caer o desaparecer).',
       ],
       notas: [

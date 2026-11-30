@@ -63,8 +63,10 @@
       ['En las salineras de Maras, en el Cusco, un manantial deja correr un agua tan transparente como la del caño hacia miles de pozas en la ladera. ',
         'Durante semanas, el sol evapora el agua de cada poza y en el fondo queda una capa blanca de sal, que los salineros raspan y embolsan.'],
       ['Lo que te dice la intuición es cierto: el agua del manantial lleva sal disuelta que no se ve, y cuando el agua se va en vapor, la sal se queda. ',
-        'Lo mismo pasa en tu cocina, donde el agua del caño deja con los meses una costra blanca en el fondo de la tetera, el sarro, mientras que el agua destilada que se compra para la plancha no deja nada. ',
-        'El sarro no es óxido de la tubería, porque también se forma en una tetera de vidrio: son sales que el agua traía disueltas.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el sarro no es solo lo que
+        // queda al evaporarse el agua; al calentar agua dura, el carbonato de calcio puede formarse aunque haya agua (USGS).
+        'Algo parecido pasa en tu cocina, porque el agua del caño también lleva minerales disueltos, y al calentarla una y otra vez pueden formar con los meses una costra blanca en el fondo de la tetera, el sarro, mientras que el agua destilada que se compra para la plancha no la forma. ',
+        'El sarro no es óxido de la tubería, porque también se forma en una tetera de vidrio: son sobre todo minerales de calcio que el agua traía disueltos.'],
       ['Por eso mirar un material no basta para saber de qué está hecho: dos aguas que se ven iguales pueden llevar cosas distintas, y dejarlas evaporar es una manera de averiguarlo. ',
         'Esta unidad, materia y energía, trata de cómo se distingue una sustancia pura de una mezcla y de cuánta energía cuesta cambiar un material, como la que pone el sol para evaporar el agua de Maras.'],
     ],
@@ -82,6 +84,7 @@
       porVerificar: [
         'Salineras de Maras (Urubamba, Cusco): un manantial salado alimenta unas 3000 a 5000 pozas en la ladera, el agua se evapora al sol en unas semanas y los salineros de la zona raspan la sal (de memoria; el texto dice «miles de pozas» y «durante semanas»).',
         'Que el sarro se forme igual en teteras de vidrio (es lo esperado: son sales de calcio y magnesio del agua, no óxido del metal).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): Maras saca la sal por evaporación en «pozas de evaporación al aire libre» (Mincetur, Inventario Nacional de Recursos Turísticos, ficha 1813); al calentar agua dura «solid deposits of calcium carbonate can form» (USGS, Hardness of Water). Por eso el texto ya no dice que el sarro sea lo mismo que la sal que queda al evaporarse. La pregunta de los platitos vale con volúmenes iguales.',
         'Que el agua del caño de buena parte del Perú deje sarro (de memoria: aguas duras en buena parte de la costa y en muchas ciudades de la sierra; en ciudades de agua blanda se nota menos).',
         'Que el agua destilada que se vende para la plancha no deje residuo visible al hervirse (lo esperado, porque casi no tiene sales).',
       ],

@@ -40,24 +40,27 @@
   const svg = `<svg viewBox="0 0 520 384" width="520" height="384" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="374" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', false, ['Se ven iguales:', 'se derriten igual'])}
-    ${panel(260, 'Lo que se mide', true, ['Azúcar: unos 186 °C', 'Sal: 801 °C'])}
+    ${panel(260, 'Lo que se mide', true, ['Azúcar: bajo 200 °C', 'Sal: 801 °C'])}
   </svg>`;
 
   return {
     unidad: 'quimica.enlace-quimico',
     titulo: '¿Por qué el azúcar se derrite en la sartén y la sal, que se ve casi igual, sigue en granos?',
     parrafos: [
-      ['Si calientas azúcar en una sartén, se derrite antes de los 200 °C y se vuelve el caramelo dorado que se usa para la crema volteada. ',
-        'La sal de cocina, en la misma sartén y con el fuego al máximo, sigue en granos, porque se derrite recién a 801 °C, una temperatura que una sartén de casa no alcanza.'],
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el azúcar se funde y a la vez
+      // se descompone (Magon y otros, Thermochim. Acta 2014, datos en NIST ThermoML), así que el caramelo no es una
+      // fusión limpia; se quitó «el fuego al máximo», el 186 °C exacto y el origen de una soldadura concreta.
+      ['Si calientas azúcar en una sartén, se derrite antes de los 200 °C y a la vez empieza a transformarse en el caramelo dorado que se usa para la crema volteada. ',
+        'La sal de cocina, en la misma sartén, sigue en granos, porque se derrite recién a 801 °C, una temperatura que una sartén de casa no alcanza.'],
       ['Los dos son granos blancos y brillantes que se disuelven en agua, tan parecidos que más de una vez alguien ha echado sal al café, así que lo esperable sería que se comportaran parecido al calentarlos. ',
-        'Tampoco sirve decir que el azúcar se derrite porque viene de una planta y la sal no porque viene del mar o de una mina, ya que el estaño de soldar sale de minas como la de San Rafael, en Puno, y se derrite con la punta caliente de un cautín.'],
+        'Tampoco sirve decir que el azúcar se derrite porque viene de una planta y la sal no porque viene del mar o de una mina, ya que el estaño, que se saca de minas como la de San Rafael, en Puno, se derrite en la soldadura con la punta caliente de un cautín.'],
       ['La diferencia no se ve en el grano, sino en cómo se unen los átomos por dentro, y en el azúcar y en la sal se unen de maneras muy distintas. ',
-        'Esas uniones entre átomos se llaman enlaces químicos, y esta unidad trata de sus clases y de lo que cada una le hace a una sustancia.'],
+        'Las uniones entre átomos se llaman enlaces químicos, y esta unidad trata de sus clases, de las atracciones que juntan una molécula con otra y de lo que cada una le hace a una sustancia.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'La misma sartén sobre la misma llama, con un montón de azúcar y otro de sal. Lo que predice la idea de que lo que se ve igual se comporta igual: los dos se derriten. Lo que se mide: el azúcar se vuelve caramelo, hacia los 186 °C, y la sal sigue en granos, porque se funde a 801 °C.',
+      alt: 'La misma sartén sobre la misma llama, con un montón de azúcar y otro de sal. Lo que predice la idea de que lo que se ve igual se comporta igual: los dos se derriten. Lo que se mide: el azúcar se derrite y se vuelve caramelo antes de los 200 °C, y la sal sigue en granos, porque se funde a 801 °C.',
     },
     pregunta: 'El azúcar está hecho de tres no metales (carbono, hidrógeno y oxígeno), y la sal, de un metal y un no metal. ¿Crees que eso tenga que ver con la forma en que se unen sus átomos?',
     ficha: {
@@ -67,7 +70,7 @@
       atajo: 'La explicación trampa «el azúcar viene de una planta y la sal de una mina» se descarta con el estaño de soldar, que sale de una mina y se derrite con un cautín. Decir que «el azúcar se quema» no alcanza: antes de oscurecerse, se derrite.',
       porVerificar: [
         'Punto de fusión del cloruro de sodio: 801 °C (dato de tabla, de memoria).',
-        'Que la sacarosa se derrita hacia los 186 °C y empiece a caramelizarse cerca de esa temperatura (de memoria: se descompone al fundirse; la caramelización puede empezar algo antes, hacia los 160 °C). El texto dice «antes de los 200 °C».',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la sacarosa se descompone al fundirse y su punto de fusión depende de la velocidad de calentamiento (A. Magon y otros, Thermochim. Acta 589, 183-196, 2014; NIST ThermoML: «thermal decomposition occurred during melting»). El texto y la figura dicen «antes de los 200 °C», sin el 186 °C exacto, y separan fundirse de transformarse en caramelo. En el azúcar, fundirse separa moléculas; no rompe sus enlaces covalentes.',
         'Que una sartén en una cocina doméstica no llegue a 801 °C (lo esperado: una sartén vacía al máximo pasa poco de los 300 °C a 400 °C).',
         'Que el estaño se saque en la mina San Rafael (Antauta, Melgar, Puno), una de las mayores minas de estaño del mundo (de memoria). Punto de fusión del estaño puro, 232 °C, y de la soldadura de estaño y plomo, unos 183 °C a 190 °C (de memoria): el texto no da la cifra, solo que se derrite con un cautín.',
       ],

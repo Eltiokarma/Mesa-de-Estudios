@@ -48,10 +48,13 @@
     unidad: 'trigonometria.razones-trigonometricas-agudas',
     titulo: '¿Por qué una rampa con 100 % de pendiente no es una pared?',
     parrafos: [
-      ['En la entrada de un colegio o de una municipalidad suele haber una rampa para sillas de ruedas, y el Reglamento Nacional de Edificaciones fija su pendiente máxima: si salva un desnivel de hasta 25 cm, puede llegar a ',
-        pend('12 %'), ', es decir, subir ', sube('12 cm'), ' por cada metro que ', avanza('avanza'), ':',
-        { linea: [pend('12 %'), ' = ', { frac: [[sube('12 cm')], [avanza('100 cm')]] }] },
-        'Si pusieras un transportador junto a esa rampa, marcaría unos ', ang('7°'), ' sobre el piso. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el 12 % hasta 25 cm era de la
+      // versión anterior de la norma A.120. Desde la RM 075-2023-VIVIENDA (art. 6.b), un desnivel de hasta 0,30 m admite
+      // 10 % como máximo (y de 0,31 a 0,72 m, 8 %); arctan 0,10 ≈ 5,7°, «unos 6°».
+      ['En la entrada de un colegio o de una municipalidad suele haber una rampa para sillas de ruedas, y el Reglamento Nacional de Edificaciones fija su pendiente máxima: desde 2023, si salva un desnivel de hasta 30 cm, puede llegar a ',
+        pend('10 %'), ', es decir, subir ', sube('10 cm'), ' por cada metro que ', avanza('avanza'), ' sobre el piso:',
+        { linea: [pend('10 %'), ' = ', { frac: [[sube('10 cm')], [avanza('100 cm')]] }] },
+        'Si pusieras un transportador junto a esa rampa, marcaría unos ', ang('6°'), ' sobre el piso. ',
         'Una rampa de ', pend('100 %'), ', en cambio, sube ', sube('1 m'), ' por cada ', avanza('metro'), ' que avanza:',
         { linea: [pend('100 %'), ' = ', { frac: [[sube('1 m')], [avanza('1 m')]] }] },
         'Junto a esa otra rampa, el mismo transportador marcaría ', ang('45°'), '.'],
@@ -72,8 +75,8 @@
       choque: 'El porcentaje hace esperar que el 100 % sea una pared y el 50 %, medio camino; la rampa de 100 % se levanta 45° y la de 50 %, unos 27°.',
       atajo: 'El mejor alumno, si sabe que la pendiente es lo que sube entre lo que avanza, lo resuelve: con 1 m y 1 m el triángulo es isósceles y el ángulo es 45°. Ese atajo ya es una razón trigonométrica (la tangente), así que se usa como puente: el párrafo 3 lo dice y nombra el tema; la pregunta lleva a un caso (200 %) que ya no sale con el triángulo isósceles.',
       porVerificar: [
-        'Norma A.120 del Reglamento Nacional de Edificaciones (accesibilidad): pendiente máxima de 12 % para diferencias de nivel de hasta 0,25 m (de memoria; los demás tramos bajan hasta 2 %). Confirmar el artículo y su versión vigente.',
-        'Ángulos por cálculo, no medidos: arctan 0,12 ≈ 6,8° («unos 7°»), arctan 0,5 ≈ 26,6° («unos 27°») y arctan 1 = 45°.',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): norma A.120 del RNE modificada por la RM 075-2023-VIVIENDA (El Peruano, 17-02-2023), art. 6.b: pendiente máxima de 10 % para desniveles de hasta 0,30 m y de 8 % de 0,31 a 0,72 m. El 12 % hasta 0,25 m que decía antes el texto era de la versión anterior. La pendiente se mide sobre el avance horizontal; es la norma de edificios, no la de veredas.',
+        'Ángulos por cálculo, no medidos: arctan 0,10 ≈ 5,7° («unos 6°»), arctan 0,5 ≈ 26,6° («unos 27°») y arctan 1 = 45°.',
       ],
       notas: [
         'La pregunta se puede intentar con lo leído: si 100 % ya es medio camino, 200 % (sube 2 m por cada metro) queda más empinada pero no llega a la pared; da unos 63°, y ninguna pendiente es una pared.',

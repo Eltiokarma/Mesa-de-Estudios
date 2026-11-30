@@ -44,7 +44,7 @@
   const svg = `<svg viewBox="0 0 520 370" width="520" height="370" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="360" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Un chupetín más:', 'casi lo mismo'])}
-    ${panel(260, 'Lo que se mide', false, ['Un chupetín más:', 'siempre sobra alguno'])}
+    ${panel(260, 'Lo que se calcula', false, ['En varias bolsitas,', 'siempre sobra alguno'])}
   </svg>`;
 
   return {
@@ -63,11 +63,13 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales: arriba, los cuatro tamaños de bolsita que funcionan con 18 chupetines (2, 3, 6 y 9). Lo que predice la intuición: con 19 chupetines habría casi las mismas maneras. Lo que se mide: con 19 no hay ninguna; si se arman bolsitas de 3, queda un chupetín suelto.',
+      alt: 'Dos dibujos iguales: arriba, los cuatro tamaños de bolsita que funcionan con 18 chupetines (2, 3, 6 y 9). Lo que predice la intuición: con 19 chupetines habría casi las mismas maneras. Lo que se calcula: con 19 no hay ninguna manera de armar varias bolsitas de más de un chupetín; si se arman bolsitas de 3, queda un chupetín suelto.',
     },
-    pregunta: 'Si compraras 20 chupetines, ¿de cuántos chupetines podrías armar cada bolsita para que todas lleven lo mismo y no sobre ninguno?',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la condición (varias bolsitas,
+    // más de un chupetín en cada una) se repite en la figura, la pregunta y la ficha; con 20: 2, 4, 5 y 10.
+    pregunta: 'Si compraras 20 chupetines y quisieras armar varias bolsitas con más de uno, ¿de cuántos chupetines podrías armar cada bolsita para que todas lleven lo mismo y no sobre ninguno?',
     ficha: {
-      seLleva: 'Para repartir algo en partes iguales importa qué números dividen a la cantidad, no qué tan grande es: 18 chupetines se reparten en bolsitas iguales de cuatro maneras y 19, de ninguna.',
+      seLleva: 'Para repartir algo en partes iguales importa qué números dividen a la cantidad, no qué tan grande es: 18 chupetines se reparten en varias bolsitas iguales de más de uno de cuatro maneras y 19, de ninguna.',
       alcance: 'Sí, deducción propia (cantidad: estructura multiplicativa de los números, repartos en partes iguales).',
       choque: 'Un chupetín más parece no cambiar nada, y pasar de 18 a 19 deja sin ninguna manera de armar bolsitas iguales.',
       atajo: 'La explicación trampa: «19 es impar». Se descarta con 21, impar, que se reparte en bolsitas de 3 o de 7. La pregunta (20 = 2 × 2 × 5) obliga a buscar todos los divisores, no solo el 2.',

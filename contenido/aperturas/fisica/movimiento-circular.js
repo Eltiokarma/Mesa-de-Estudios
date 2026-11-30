@@ -45,13 +45,16 @@
     titulo: '¿Por qué en los videos las ruedas de un auto en marcha a veces parecen quietas?',
     parrafos: [
       ['En un video grabado con el celular, a veces las ruedas de un auto que avanza rápido por la pista parecen quietas. ',
-        'El celular graba unas 30 fotos en cada segundo, y el video es esa fila de fotos pasadas una tras otra. ',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): 30 fotos por segundo es un
+        // modo elegido, no el de todo celular; «unos 40 km/h» es redondeo (6 vueltas/s con 0,62 m de diámetro son 42 km/h),
+        // y la rueda parece quieta solo si el giro entre fotos es justo 1/5 de vuelta.
+        'En el modo de 30 fotos por segundo, el celular graba esas fotos una tras otra, y el video es esa fila de fotos pasadas en orden. ',
         'La rueda de un auto que va a unos 40\u00a0km/h da unas 6 vueltas por segundo, así que entre una foto y la siguiente gira solo un pedazo de vuelta:',
         { linea: [{ v: 'c-f', t: '6' }, ' ÷ 30 = ', { v: 'c-f', t: '1/5 de vuelta' }] },
-        'Un aro de cinco rayos gira, entonces, justo la quinta parte de una vuelta entre foto y foto.'],
+        'Si la rueda da justo 6 vueltas por segundo, un aro de cinco rayos gira exactamente la quinta parte de una vuelta entre foto y foto.'],
       'Si la rueda da 6 vueltas en cada segundo, el video tendría que mostrarla girando muy rápido hacia adelante. ' +
         'Y no se trata de un engaño del ojo, como cuando algo se mueve tan rápido que se ve borroso, porque si detienes el video y pasas las fotos una por una, los rayos salen en el mismo sitio en todas.',
-      'Entre una foto y la siguiente, cada rayo avanza justo hasta donde estaba su vecino, y como los cinco rayos son iguales, las fotos salen idénticas. ' +
+      'Entre una foto y la siguiente, cada rayo avanza justo hasta donde estaba su vecino, y como los cinco rayos son iguales, la rueda sale igual en todas las fotos, aunque el auto haya avanzado. ' +
         'Lo que muestra el video depende de cuánto gira la rueda en cada intervalo, y de eso trata esta unidad: del ángulo que gira algo que da vueltas, de cuánto tarda en dar una vuelta y de qué tan rápido gira.',
     ],
     figura: {
@@ -66,7 +69,7 @@
       choque: 'Una rueda que da 6 vueltas por segundo tendría que verse girando rápido; en el video, a 30 fotos por segundo, sale quieta.',
       atajo: 'La explicación trampa del engaño del ojo (la rueda borrosa) la descarta que el efecto queda en las fotos del video, que se pueden pasar una por una. El mejor alumno podría decir que «la cámara no alcanza»; es cierto, pero no dice por qué la rueda sale quieta y no borrosa, que es la cuenta de cuánto gira en cada intervalo.',
       porVerificar: [
-        'Que los celulares graben video a 30 fotos por segundo por omisión (de memoria; muchos también graban a 60, y el efecto aparece a otras rapideces).',
+        'Que los celulares graben video a 30 fotos por segundo por omisión (de memoria; muchos también graban a 60, y el efecto aparece a otras rapideces). Auditoría de fuentes (30 nov): el texto dice «en el modo de 30 fotos por segundo» y separa el redondeo (unos 40 km/h) de la condición exacta (justo 6 vueltas por segundo).',
         'La rapidez de 40 km/h sale de la cuenta con una rueda de unos 62 cm de diámetro (unos 1,95 m por vuelta): 6 vueltas por segundo son unos 11,7 m/s, 42 km/h. Depende del tamaño de la llanta.',
         'Que el efecto se vea en videos de autos con aros de cinco rayos (es el efecto estroboscópico; falta grabarlo o citar un video).',
       ],

@@ -75,6 +75,7 @@
       porVerificar: [
         'La estación orbita entre unos 400 y 420 km de altura y da una vuelta cada 92 a 93 minutos, unas 15,5 vueltas al día (de memoria; datos de la NASA). El texto dice «unas 16».',
         'Que la estación se vea desde el Perú a simple vista, sin parpadear, y cruce el cielo en unos minutos (de memoria: su órbita tiene 51,6° de inclinación, así que pasa sobre todo el Perú; la NASA publica los pasos en «Spot the Station»).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md), CONFIRMADO: NASA, «Why Do Research On The International Space Station?» (2022, act. 2023): «Only 400 kilometers»; la razón 0,885 se recalcula con la ley de gravitación, no se toma de la frase divulgativa de esa página sobre gravedad casi nula.',
         'La gravedad a 400 km sale de la cuenta del cuadrado inverso: (6371 ÷ 6771)² ≈ 0,885, casi nueve décimas. No es una medición.',
       ],
       notas: [

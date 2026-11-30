@@ -79,6 +79,7 @@
       atajo: 'La explicación trampa del tono, que no existe en un mensaje escrito sin emojis. Leer el «pero» como una «y» ya no se le atribuye al alumno en el texto: aparece solo en la pregunta, como el mensaje de un tercero.',
       porVerificar: [
         'Que «pero» oriente la conclusión hacia el segundo miembro (lo que va después pesa más): es la orientación argumentativa de Anscombre y Ducrot y la recogen las gramáticas del español; falta la cita con página (por ejemplo, la Nueva gramática de la RAE, capítulo de la coordinación adversativa).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md), CONFIRMADO: Portolés, Sainz y Murillo, «Partículas» (copia en iris.unive.it): la orientación de «pero» y la «suficiencia argumentativa».',
         'Que casi cualquiera sienta que el primer mensaje desanima y el segundo anima: es lo esperado por lo anterior, no una encuesta propia; el texto lo dice como «seguro que ya sentiste», que el alumno comprueba al leer.',
       ],
       notas: [

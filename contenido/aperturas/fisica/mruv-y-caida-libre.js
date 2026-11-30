@@ -33,7 +33,7 @@
   const svg = `<svg viewBox="0 0 520 ${PISO + 90}" width="520" height="${PISO + 90}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="${PISO + 80}" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [0, 62, 123], ['Gotas igual', 'de separadas'])}
-    ${panel(260, 'Lo que se mide', [0, 31, 123], ['Cada vez', 'más separadas'])}
+    ${panel(260, 'Lo que se calcula', [0, 31, 123], ['Cada vez', 'más separadas'])}
   </svg>`;
 
   return {
@@ -42,16 +42,18 @@
     parrafos: [
       'Una ducha mal cerrada suelta sus gotas a ritmo parejo, y puedes contarlas con un reloj: por ejemplo, cuatro gotas en cada segundo. ' +
         'Si filmas las gotas con la cámara lenta del celular, verás que cerca de la ducha van más juntas y que, mientras bajan, se separan cada vez más. ' +
-        'Cada gota sale casi quieta y llegaría al piso, 2 m más abajo, a más de 20 km/h, más o menos la rapidez de una bicicleta en la ciclovía.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): 22,5 km/h es caída sin
+        // aire desde 2 m; en una gota real el aire frena según su tamaño, así que se dice como cálculo, no como medida.
+        'Cada gota sale casi quieta y, si el aire no la frenara, la cuenta dice que llegaría al piso, 2 m más abajo, a unos 22 km/h, más o menos la rapidez de una bicicleta en la ciclovía.',
       'Si cada gota cayera siempre igual de rápido, como los carros de una fila que avanzan a la misma rapidez, todas irían igual de separadas, porque salen una tras otra con el mismo intervalo. ' +
-        'Tampoco sirve decir que la gota de abajo es más pesada y por eso se escapa, porque todas salen de la misma ducha y son iguales.',
+        'Tampoco sirve decir que la gota de abajo es más pesada y por eso se escapa, porque todas salen de la misma ducha y son casi iguales.',
       'Cada gota baja cada vez más rápido, así que la que va más abajo, que lleva más tiempo cayendo, va más rápido que la que viene detrás y se le aleja. ' +
         'Cuando la rapidez de algo cambia mientras pasa el tiempo, su movimiento tiene aceleración, y esta unidad trata de ella: del movimiento que gana o pierde rapidez de manera pareja y de la caída libre.',
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos duchas iguales con tres gotas en el aire, la primera junto a la ducha y la última cerca del piso. Lo que predice la idea de que las gotas caen a rapidez fija: las tres igual de separadas. Lo que se mide: la gota del medio va cerca de la primera y lejos de la última, porque las gotas se separan cada vez más al caer.',
+      alt: 'Dos duchas iguales con tres gotas en el aire, la primera junto a la ducha y la última cerca del piso. Lo que predice la idea de que las gotas caen a rapidez fija: las tres igual de separadas. Lo que se calcula sin contar el aire: la gota del medio va cerca de la primera y lejos de la última, porque las gotas se separan cada vez más al caer.',
     },
     pregunta: 'Si la ducha goteara más rápido, ocho gotas por segundo en vez de cuatro, ¿crees que cerca del piso las gotas irían más juntas, igual de separadas o más separadas que antes?',
     ficha: {
@@ -60,7 +62,7 @@
       choque: 'Gotas que salen a ritmo parejo y cayeran a rapidez fija irían igual de separadas; se ven cada vez más separadas mientras bajan.',
       atajo: 'Pensar la caída como un movimiento a rapidez fija, que es lo que el alumno trae de la unidad anterior (los carros en fila). La explicación trampa, que la gota de abajo es más pesada, la descarta que todas las gotas son iguales; el texto no dice nada sobre si el peso cambia la caída, para no tocar la Predice de la idea 5.',
       porVerificar: [
-        'Los 20 km/h salen de la cuenta de caída libre desde 2 m (unos 6,3 m/s, 22 km/h, sin aire); el aire apenas frena a una gota en 2 m, pero no está medido. Que una bicicleta en la ciclovía vaya a unos 15 a 20 km/h es de memoria.',
+        'Los 22 km/h salen de la cuenta de caída libre desde 2 m (√(2 · 9,8 · 2) ≈ 6,26 m/s, 22,5 km/h, sin aire); auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el aire frena distinto según el tamaño de la gota, así que el texto lo dice en condicional y el panel derecho pasó a «Lo que se calcula». No está medido. Que una bicicleta en la ciclovía vaya a unos 15 a 20 km/h es de memoria.',
         'Las posiciones de la figura (0 cm, 31 cm y 123 cm debajo de la ducha con cuatro gotas por segundo) salen de 5 t², no de una medición: falta filmarlo con cámara lenta o citar una práctica publicada.',
         'Que la ducha quede a unos 2 m del piso (de memoria; es la altura usual).',
       ],

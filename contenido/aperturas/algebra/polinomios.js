@@ -45,7 +45,7 @@
   const svg = `<svg viewBox="0 0 520 346" width="520" height="346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="336" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 28, ['Doble de velocidad:', 'doble de distancia'])}
-    ${panel(260, 'Lo que se mide', 55, ['Doble de velocidad:', 'casi el triple'])}
+    ${panel(260, 'Lo que se calcula', 55, ['Doble de velocidad:', 'casi el triple'])}
   </svg>`;
 
   return {
@@ -53,24 +53,26 @@
     titulo: '¿Por qué un auto al doble de velocidad necesita casi el triple de distancia para detenerse?',
     parrafos: [
       ['Desde que el conductor ve el peligro hasta que pisa el freno pasa cerca de un segundo, y en ese tiempo el auto avanza sin frenar; después recorre otro tramo mientras frena. ',
-        'En pista seca, un auto a 50 km/h avanza unos ', reaccion('14 m'), ' antes de frenar y otros ', frenado('14 m'), ' frenando, así que la distancia hasta detenerse es la suma de los dos tramos:',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): las distancias son de un
+        // modelo (1 s de reacción y 7 m/s² de frenado), no medidas; el texto lo dice.
+        'Si el conductor tarda un segundo en reaccionar y el auto frena parejo en pista seca, la cuenta dice que a 50 km/h avanza unos ', reaccion('14 m'), ' antes de frenar y otros ', frenado('14 m'), ' frenando, así que la distancia hasta detenerse es la suma de los dos tramos:',
         { linea: [reaccion('14 m'), ' + ', frenado('14 m'), ' = ', total('28 m')] },
         'A 100 km/h, el doble de velocidad, necesita unos ', total('83 m'), ', casi el triple.'],
       ['Con la regla de tres, al doble de velocidad le tocaría el doble de distancia:',
         { linea: ['2 × ', total('28 m'), ' = ', total('56 m')] },
-        'Con esa cuenta, el auto se detendría antes de un cruce que está a 60 m, cuando en realidad lo pasa de largo. ',
+        'Con esa cuenta, el auto se detendría antes de un cruce que está a 60 m, cuando con el mismo modelo lo pasa de largo. ',
         'Quien recuerda que la distancia de frenado crece con el cuadrado de la velocidad diría que hay que multiplicar por cuatro:',
         { linea: ['4 × 28 m = 112 m'] },
         'Esa cuenta también se equivocaría, casi por lo mismo, pero hacia arriba.'],
       ['Ninguna de las dos cuentas acierta porque la distancia junta dos tramos que no crecen igual. ',
-        'Al doble de velocidad, el tramo antes de frenar pasa de 14 m a ', reaccion('28 m'), ', y el tramo frenando, de 14 m a unos ', frenado('55 m'), ', y juntos dan la distancia que se mide:',
+        'Al doble de velocidad, el tramo antes de frenar pasa de 14 m a ', reaccion('28 m'), ', y el tramo frenando, de 14 m a unos ', frenado('55 m'), ', y juntos dan la distancia que calcula el modelo:',
         { linea: [reaccion('28 m'), ' + ', frenado('55 m'), ' = ', total('83 m')] },
         'Una cantidad hecha de partes que crecen de maneras distintas se escribe como un polinomio, y esta unidad enseña a escribirlos, a juntar sus partes y a calcular cuánto valen.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala de lo que avanza un auto hasta detenerse, partido en el tramo antes de frenar y el tramo frenando. A 50 km/h, 14 m más 14 m, 28 m en los dos. Lo que predice la regla de tres a 100 km/h: 28 m más 28 m, 56 m, antes de una línea a 60 m. Lo que se mide: 28 m más 55 m, unos 83 m, que pasan la línea.',
+      alt: 'Dos dibujos con la misma escala de lo que avanza un auto hasta detenerse, partido en el tramo antes de frenar y el tramo frenando. A 50 km/h, 14 m más 14 m, 28 m en los dos. Lo que predice la regla de tres a 100 km/h: 28 m más 28 m, 56 m, antes de una línea a 60 m. Lo que se calcula: 28 m más 55 m, unos 83 m, que pasan la línea.',
     },
     pregunta: 'Si el auto va a 150 km/h, ¿cuál de los dos tramos crees que será más largo, el que recorre antes de frenar o el que recorre frenando?',
     ficha: {
@@ -81,6 +83,7 @@
       porVerificar: [
         'Los 14 m, 28 m, 55 m y 83 m salen de un modelo, no de una medición: 1 s de reacción y una desaceleración de 7 m/s² (adherencia de unos 0,7 en asfalto seco). Las tablas de seguridad vial dan cifras del mismo orden (la británica, por ejemplo, unos 23 m a 48 km/h y 73 m a 97 km/h, con 0,67 s de reacción); falta citar una tabla peruana (MTC o manual de manejo).',
         'Que el tiempo de reacción típico sea de 0,7 a 1,5 s (de memoria).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el modelo d(v) = v · 1 s + v²/(2 · 7 m/s²) da 27,67 m, 82,89 m y, a 150 km/h, 165,68 m (124,01 frenando); el cociente 2,996 vale en este modelo, no es una regla para toda pista seca. Panel derecho y texto pasaron a «calcula». No son distancias de seguridad.',
       ],
       notas: [
         'Tercera pasada (27 nov): cada cuenta va en su línea, con los colores que ya tenía cada tramo: 14 m + 14 m = 28 m (párrafo 1), 2 × 28 m = 56 m y 4 × 28 m = 112 m (párrafo 2, las dos predicciones), y 28 m + 55 m = 83 m (párrafo 3, la suma que antes quedaba implícita). Las oraciones de alrededor terminan en dos puntos o arrancan con «Con esa cuenta» y «Esa cuenta». Sin palabras de doble sentido.',

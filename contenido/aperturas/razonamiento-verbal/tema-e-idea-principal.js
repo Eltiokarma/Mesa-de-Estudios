@@ -65,7 +65,7 @@
         'En toda la fábula no aparece ninguna persona: solo hay una zorra, una parra y unas uvas que nadie llega a probar.'],
       ['Si te preguntan de qué trata, lo primero que sale es «de una zorra que quería unas uvas», porque la zorra está en cada oración y es la que hace todo. ',
         'Esa respuesta cuenta bien lo que pasa, pero no dice por qué alguien se tomaría el trabajo de contarlo durante tantos siglos. ',
-        'En los libros del colegio, la fábula suele terminar con una moraleja que lo explica, y esta versión no la trae, como tampoco la traen los textos de un examen.'],
+        'En los libros del colegio, la fábula suele terminar con una moraleja que lo explica, y esta versión no la trae, como ocurre en algunos textos de examen.'],
       ['La fábula habla de una zorra, pero lo que dice es sobre las personas: cuenta lo que hace alguien que no consigue algo y prefiere decir que nunca lo quiso. ',
         'Por eso la zorra puede aparecer en cada oración sin que la fábula trate de los zorros. ',
         'Esta unidad trata del tema y de la idea principal de un texto, y de cómo encontrarlos aunque ninguna oración los diga.'],
@@ -84,6 +84,7 @@
       porVerificar: [
         'Que la fábula de la zorra y las uvas se atribuya a Esopo (siglos VII y VI a. C.) y que su argumento sea el que cuenta el párrafo 1; el texto es un resumen propio, no una traducción.',
         'Que la fábula sea conocida por los alumnos peruanos (suele estar en los libros de primaria, de memoria).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): «como tampoco la traen los textos de un examen» generalizaba; ahora dice «como ocurre en algunos textos de examen». La lectura sobre las personas se justifica con lo que hace la zorra, no por ser animales.',
       ],
       notas: [
         'La idea principal de la fábula se dice en el párrafo 3: es el choque y no la respuesta de una Predice. La prueba de no delatar pasa con las Predice de las ideas 1 a 4.',

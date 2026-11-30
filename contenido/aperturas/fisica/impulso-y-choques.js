@@ -38,7 +38,7 @@
   const svg = `<svg viewBox="0 0 520 336" width="520" height="336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="326" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [92, 18, 160, 36], ['La que golpea', 'sigue detrás'])}
-    ${panel(260, 'Lo que se mide', [114, 0, 160, 56], ['La que golpea', 'se queda quieta'])}
+    ${panel(260, 'Lo que se mide', [114, 0, 160, 56], ['La que golpea', 'queda casi quieta'])}
   </svg>`;
 
   return {
@@ -47,16 +47,19 @@
     parrafos: [
       'Pon una moneda de un sol quieta sobre una mesa lisa y lanza otra igual, deslizándola, para que la golpee de frente, centro contra centro. ' +
         'La que lanzaste se detiene casi en el punto del golpe, y la que estaba quieta sale disparada con casi toda la rapidez que traía la primera. ' +
-        'Las dos tienen la misma masa, 7,32 g, porque todas las monedas de un sol se acuñan iguales.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): pararse exige además un
+        // choque casi elástico (con restitución e, la lanzada queda con (1 − e)u/2); 7,32 g es la masa que da el BCRP,
+        // no una igualdad exacta de todas las monedas.
+        'Las dos tienen casi la misma masa, porque las monedas de un sol se acuñan con 7,32 g cada una.',
       'Lo que esperarías es que la moneda que golpea siga avanzando detrás de la otra, más despacio, como quien empuja a alguien y sigue caminando. ' +
         'Si pensaras que el golpe frenó a la tuya y su movimiento se perdió, no se entendería que la otra salga casi con la misma rapidez, como si en el golpe no se hubiera perdido nada.',
-      'En el golpe, lo que trae la moneda en movimiento pasa a la otra casi entero, y como las dos tienen la misma masa, la otra sale con la rapidez de la primera y a esta no le queda nada. ' +
+      'Las monedas de metal rebotan entre sí casi sin perder rapidez, y en un golpe así lo que trae la moneda en movimiento pasa a la otra casi entero: como las dos tienen la misma masa, la otra sale casi con la rapidez de la primera y a esta casi no le queda nada. ' +
         'Lo que pasa de una moneda a la otra se llama cantidad de movimiento y depende de la masa y de la velocidad de cada una; de ella y de los choques trata esta unidad.',
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos monedas de un sol iguales, antes y después del golpe de frente. Lo que predice la idea de que la que golpea sigue empujando: después, las dos avanzan, la lanzada más despacio detrás de la otra. Lo que se mide: la lanzada se queda quieta en el punto del golpe y la otra sale con la rapidez que traía la primera.',
+      alt: 'Dos monedas de un sol iguales, antes y después del golpe de frente. Lo que predice la idea de que la que golpea sigue empujando: después, las dos avanzan, la lanzada más despacio detrás de la otra. Lo que se mide: la lanzada queda casi quieta en el punto del golpe y la otra sale con la rapidez que traía la primera.',
     },
     pregunta: 'Si la moneda que lanzas tuviera el doble de masa que la que está quieta, ¿crees que después del golpe se quedaría quieta, seguiría avanzando o rebotaría hacia atrás?',
     ficha: {
@@ -65,7 +68,7 @@
       choque: 'La moneda que golpea tendría que seguir avanzando detrás de la otra; se queda casi quieta y la otra sale con casi toda su rapidez.',
       atajo: 'La explicación trampa de que el golpe frena a la moneda lanzada y su movimiento se pierde la descarta que la otra sale casi con la misma rapidez. El mejor alumno diría que «le pasó su fuerza»: la palabra es otra, pero la idea es la del tema; lo que no puede decir sin la unidad es por qué pasa entera solo cuando las masas son iguales.',
       porVerificar: [
-        'Masa de la moneda de S/ 1: 7,32 g (de memoria; datos del BCRP, que también da 25,5 mm de diámetro).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): masa de la moneda de S/ 1, 7,32 g (BCRP, nota informativa del 19-09-2023). Que la lanzada se pare exige un choque casi elástico entre masas iguales: con restitución e, la lanzada sale con (1 − e)u/2 y la otra con (1 + e)u/2; con doble masa, (2 − e)u/3 > 0, sigue adelante. El texto lo dice con «casi».',
         'Que en una mesa lisa la moneda lanzada quede casi quieta (de memoria; es una práctica clásica de laboratorio casero con monedas iguales). El roce con la mesa y el giro de las monedas la apartan un poco del caso ideal: por eso el texto dice «casi».',
         'Que el golpe tenga que ser de frente, centro contra centro: si es de costado, las dos salen en ángulo.',
       ],

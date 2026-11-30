@@ -62,7 +62,7 @@
   const svg = `<svg viewBox="0 0 520 452" width="520" height="452" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="442" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['La foto entera,', 'más grande'])}
-    ${panel(260, 'Lo que se mide', false, ['Se cortan 5 cm,', 'y con ellos los zapatos'])}
+    ${panel(260, 'Lo que se mide', false, ['Se cortan 5 cm,', 'quizá los zapatos'])}
   </svg>`;
 
   return {
@@ -77,13 +77,16 @@
         { linea: [chica('15 cm'), ' + 10 cm = ', grande('25 cm')] },
         'Con esa suma, la foto debería caber entera en el papel, solo que más grande. ',
         'La otra salida, estirarla hasta que llene el papel sin cortar nada, tampoco sirve, porque las caras salen más anchas y el sol redondo se vuelve ovalado.'],
-      ['Sumarle lo mismo al ancho y al alto no conserva la forma de la foto, y al estudio solo le queda elegir entre deformar la imagen o cortarle un pedazo. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): hay una tercera salida, la foto
+      // entera con márgenes (factor 25/15: 16,67 por 25 cm); el dilema solo existe si hay que llenar todo el papel, y los
+      // zapatos se pierden o no según el encuadre.
+      ['Sumarle lo mismo al ancho y al alto no conserva la forma de la foto, así que, si hay que llenar todo el papel, al estudio solo le queda elegir entre deformar la imagen o cortarle un pedazo; si no, deja la foto entera con bordes blancos a los lados. ',
         'Cuándo dos figuras tienen la misma forma aunque sean de distinto tamaño, y cómo se reparten sus medidas, es el tema de esta unidad: proporcionalidad y semejanza.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma foto de 10 cm por 15 cm, de una persona de cuerpo entero, y su ampliación en papel de 20 cm por 25 cm. Lo que predice: la ampliación trae la foto entera. Lo que se mide: la foto ampliada mide 20 cm por 30 cm, y al llenar el papel se cortan 5 cm, con los zapatos.',
+      alt: 'Dos dibujos con la misma foto de 10 cm por 15 cm, de una persona de cuerpo entero, y su ampliación en papel de 20 cm por 25 cm. Lo que predice: la ampliación trae la foto entera. Lo que se mide: la foto ampliada mide 20 cm por 30 cm, y al llenar el papel se cortan 5 cm, y según el encuadre pueden irse los zapatos.',
     },
     pregunta: 'La misma foto de 10 por 15 sí cabe entera, sin recortes, en un papel de 20 por 30. ¿Qué tienen 10 por 15 y 20 por 30 que no tienen 10 por 15 y 20 por 25?',
     ficha: {
@@ -92,7 +95,7 @@
       choque: 'Sumando 10 cm al ancho y al alto, la foto de 10 por 15 debería caber entera en 20 por 25, y el estudio tiene que cortarle 5 cm.',
       atajo: 'Sumar lo mismo a los dos lados (pensamiento aditivo), que es el error de fondo; y estirar la foto hasta llenar el papel, que la deforma. La regla (multiplicar por lo mismo) no se da: la pregunta compara pares de medidas para que el alumno la busque.',
       porVerificar: [
-        'Que los estudios de fotografía del Perú amplíen a 20 cm por 25 cm y recorten las fotos de 10 por 15 al hacerlo (de memoria: 20 por 25 es el tamaño de 8 por 10 pulgadas). Pueden ofrecer también dejar bandas blancas a los lados en lugar de cortar.',
+        'Que los estudios de fotografía del Perú amplíen a 20 cm por 25 cm y recorten las fotos de 10 por 15 al hacerlo (de memoria: 20 por 25 es el tamaño de 8 por 10 pulgadas). Pueden ofrecer también dejar bandas blancas a los lados en lugar de cortar. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el párrafo 3 ya nombra esa tercera salida (16,67 cm por 25 cm, 3,33 cm de margen en total) y la figura dice «quizá los zapatos».',
         'Los 5 cm salen del cálculo: a 20 cm de ancho, la foto mide 30 cm de alto, y el papel tiene 25. Se reparten como el estudio decida (aquí, 2,5 cm arriba y 2,5 abajo).',
       ],
       notas: [

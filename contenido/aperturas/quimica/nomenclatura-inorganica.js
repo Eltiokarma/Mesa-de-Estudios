@@ -47,7 +47,10 @@
     titulo: '¿Por qué el imán levanta solo uno de los dos «óxidos de hierro» de la ferretería?',
     parrafos: [
       ['En la ferretería se vende óxido de hierro para dar color al cemento de un piso o de una pared, y con ese mismo nombre viene en bolsas de color rojo o negro. ',
-        'Si acercas un imán, el polvo negro se le pega y el rojo se queda en su sitio, igual que en la playa, donde los granitos oscuros de la arena suben al imán y los demás no.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el nombre comercial y el
+        // color no garantizan la composición; el ejemplo vale con magnetita (negro) y hematita (rojo) identificadas, como
+        // los pigmentos Bayferrox 318 y 130 de LANXESS.
+        'Cuando el polvo negro es magnetita y el rojo es hematita, como en los pigmentos que se fabrican para el cemento, un imán atrae al negro y deja al rojo en su sitio, igual que en muchas playas, donde los granitos oscuros de la arena suben al imán y los demás no.'],
       ['Lo que sabes de los imanes predice otra cosa: un imán atrae al hierro, y los dos polvos son óxido de hierro, así que tendrían que subir los dos. ',
         'Tampoco es que el negro tenga mucho más hierro, porque si se calcula lo que hay en cada uno, el negro tiene unos 72 g de hierro por cada 100 g y el rojo, unos 70 g, casi lo mismo.'],
       ['El rojo y el negro tienen los mismos dos elementos combinados en otra proporción, y por eso son dos sustancias distintas, con propiedades distintas, que la ferretería llama con un solo nombre. ',
@@ -66,7 +69,7 @@
       atajo: 'El atajo «el negro tiene más hierro» se descarta con la proporción: unos 72 g de hierro por 100 g en el negro y unos 70 g en el rojo. Decir «son de distinto color» describe la diferencia y no dice que sean sustancias distintas.',
       porVerificar: [
         'Que en las ferreterías del Perú se venda colorante para cemento como «óxido de hierro» rojo y negro (de memoria; los rótulos varían: también «ocre» u «óxido rojo»).',
-        'Que el pigmento negro sea magnetita (Fe₃O₄), que se pega a un imán, y el rojo, hematita (Fe₂O₃), que un imán común no levanta (de memoria; la hematita es apenas magnética).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): LANXESS vende pigmentos negros de óxido de hierro(II,III), Fe₃O₄ (Bayferrox 318), y rojos de óxido de hierro(III) (Bayferrox 130). El texto ya no dice que cualquier bolsa con ese nombre responda igual al imán, ni invita a manipular el polvo suelto. La hematita es apenas magnética: un imán común no la levanta.',
         'Proporción de hierro calculada con las fórmulas y masas atómicas (Fe 55,85; O 16,00): Fe₃O₄, 72,4 %; Fe₂O₃, 69,9 %. Es un cálculo, no una medición; el texto lo dice en condicional.',
         'Que la arena de muchas playas del Perú tenga granitos negros de magnetita que suben a un imán (lo esperado: es común en arenas de playa y de río; conviene confirmar una playa concreta si se quiere nombrarla).',
       ],

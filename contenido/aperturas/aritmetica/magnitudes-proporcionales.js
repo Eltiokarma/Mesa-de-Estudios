@@ -37,7 +37,7 @@
   const svg = `<svg viewBox="0 0 520 400" width="520" height="400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="390" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 2, ['Doble de ancho:', 'dos personales'])}
-    ${panel(260, 'Lo que se mide', 4, ['Doble de ancho:', 'cuatro personales'])}
+    ${panel(260, 'Lo que se calcula', 4, ['Mismo grosor:', 'cuatro personales'])}
   </svg>`;
 
   return {
@@ -45,7 +45,9 @@
     titulo: '¿Por qué una pizza el doble de ancha pesa más del doble?',
     parrafos: [
       ['En una pizzería, la pizza personal mide unos ', ancho('20 cm'), ' de ancho y la familiar, unos ', ancho('40 cm'), '. ',
-        'Si la masa de las dos tiene el mismo grosor y pones cada una en una balanza, la familiar pesaría lo mismo que ',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): no hubo pesada; es un
+        // cálculo que vale con el mismo grosor y los mismos ingredientes por centímetro cuadrado.
+        'Si la masa de las dos tiene el mismo grosor y lleva lo mismo encima en cada pedazo del mismo tamaño, la cuenta dice que la familiar pesaría lo mismo que ',
         pizza('cuatro personales'), ' juntas.'],
       ['Con la regla de tres, la cuenta sale en un renglón: si el ancho se duplica, la pizza también, y la familiar pesaría lo de ',
         pizza('dos personales'), '. ',
@@ -53,22 +55,22 @@
       ['Las dos reglas de tres suponen que, cuando una cantidad se duplica, la otra se duplica o se queda en la mitad. ',
         'Con la pizza no pasa ninguna de las dos cosas, porque al agrandarla la masa crece a lo ancho y también a lo largo, y por eso al doble de ancho le toca lo de ',
         pizza('cuatro personales'), '. ',
-        'Así que antes de usar una regla de tres hay que averiguar qué le pasa a una cantidad cuando la otra se duplica, y de esa pregunta trata el tema de las magnitudes proporcionales.'],
+        'Así que antes de usar una regla de tres hay que averiguar cómo cambia una cantidad cada vez que cambia la otra, y de esa pregunta trata el tema de las magnitudes proporcionales.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala. En los dos, una pizza familiar de 40 cm de ancho. Lo que predice la regla de tres: la familiar pesa lo de dos pizzas personales de 20 cm. Lo que se mide: pesaría lo de cuatro personales.',
+      alt: 'Dos dibujos con la misma escala. En los dos, una pizza familiar de 40 cm de ancho. Lo que predice la regla de tres: la familiar pesa lo de dos pizzas personales de 20 cm. Lo que se calcula con el mismo grosor: pesaría lo de cuatro personales.',
     },
     pregunta: 'Un pan de molde el doble de largo, con tajadas del mismo tamaño y grosor, sí da el doble de tajadas. Al agrandarse, ¿en qué se diferencia ese pan de la pizza?',
     ficha: {
-      seLleva: 'La regla de tres solo sirve si, al duplicar una cantidad, la otra se duplica o se queda en la mitad; una pizza el doble de ancha trae lo de cuatro, no lo de dos.',
+      seLleva: 'La regla de tres solo sirve si las dos cantidades cambian siempre en la misma proporción, directa o inversa; una pizza el doble de ancha trae lo de cuatro, no lo de dos.',
       alcance: 'Sí (cantidad; cambio y relaciones).',
       choque: 'La regla de tres predice que la pizza de 40 cm trae lo de dos de 20 cm, y en la balanza pesaría lo de cuatro.',
       atajo: 'La regla de tres inversa da media personal, que se descarta a la vista. La fórmula del área del círculo resolvería la cuenta, pero esa es justamente la pregunta del tema: averiguar cómo cambia una cantidad con la otra antes de calcular (aquí, la pizza crece con el cuadrado del ancho).',
       porVerificar: [
         'Anchos típicos en las pizzerías del Perú: personal de unos 20 cm y familiar de unos 40 cm (varían según la cadena; la familiar suele estar entre 36 y 40 cm).',
-        'Que la familiar pese lo de cuatro personales es cálculo (el área crece con el cuadrado del ancho), no una pesada propia; vale si el grosor de la masa y los ingredientes por centímetro cuadrado son los mismos.',
+        'Que la familiar pese lo de cuatro personales es cálculo (el área crece con el cuadrado del ancho), no una pesada propia; vale si el grosor de la masa y los ingredientes por centímetro cuadrado son los mismos, y sin contar el borde. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el panel pasó a «Lo que se calcula»; duplicar y comprobar no basta para probar proporcionalidad, hace falta que y/x (o xy) se mantenga.',
       ],
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido.',

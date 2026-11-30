@@ -56,9 +56,12 @@
       ['Antes de una excursión, el colegio pega un aviso en la agenda: «Cada alumno debe venir el sábado con su ', apo('apoderado'), ' y con su ', dni('DNI'),
         ', y si no lo trae, no podrá subir al bus». ',
         'Antes de «lo» hay dos palabras que pueden ir con él, «apoderado» y «DNI», porque las dos son masculinas y están en singular.'],
-      ['A la primera, casi todos leen el aviso como si «lo» fuera el DNI, porque es el documento que el colegio pide siempre que hay una salida. ',
-        'Un alumno que llega con su papá y se olvidó el DNI, en cambio, puede leer que «lo» es el apoderado y creer que igual subirá al bus, porque ya lo trajo. ',
-        'Las dos lecturas respetan la gramática del aviso, y nada en sus palabras dice cuál de las dos quiso el colegio.'],
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la primera parte del aviso ya
+      // exige traer a los dos, así que la ambigüedad de «lo» no da permiso de subir sin DNI; se quitó «casi todos», que
+      // no tenía una prueba con lectores, y la lectura que prometía subir al bus.
+      ['A la primera, es fácil leer el aviso como si «lo» fuera el DNI, porque es el documento que el colegio pide siempre que hay una salida. ',
+        'Pero también se puede leer que «lo» es el apoderado, y entonces la advertencia de no subir al bus sería para quien llega sin su papá o su mamá, no para quien olvidó el DNI. ',
+        'Las dos lecturas respetan la gramática del aviso, y nada en sus palabras dice a cuál de los dos apunta la advertencia, aunque la primera parte ya pide traer a los dos.'],
       ['El aviso no tiene una sola falta, y aun así falla porque el «lo» del final no queda amarrado a una sola de las dos palabras que lo preceden. ',
         'Los pronombres como «lo», los conectores y los nombres que se repiten son los amarres que unen una parte del texto con otra. Esos amarres forman la cohesión, que es, junto con la coherencia, el tema de esta unidad.'],
     ],
@@ -74,7 +77,7 @@
       choque: 'El aviso se lee como «si no trae el DNI»; el texto también deja leer «si no trae al apoderado», porque «lo» concuerda con las dos palabras.',
       atajo: 'Que el aviso no tenga faltas no lo salva: es justamente el choque. El atajo de elegir la palabra más cercana a «lo» ya no se descarta en el texto, para no quitarle fuerza al distractor de la Predice de la idea 2 («la directora, que se nombra justo antes»).',
       porVerificar: [
-        'Ninguno de memoria: el aviso es propio y el dato es la concordancia de «lo» con «apoderado» y con «DNI» (masculino singular), que se ve en el texto.',
+        'Ninguno de memoria: el aviso es propio y el dato es la concordancia de «lo» con «apoderado» y con «DNI» (masculino singular), que se ve en el texto. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el párrafo 2 ya no dice «casi todos leen» ni que un alumno sin DNI «igual subirá al bus»; la ambigüedad es de a quién apunta la advertencia.',
         'Que «a su apoderado» lleve la preposición «a» si se escribe el nombre y que el pronombre «lo» la borre (por eso el aviso admite las dos lecturas): gramática general, por cotejar con la Nueva gramática si se cita en clase.',
       ],
       notas: [

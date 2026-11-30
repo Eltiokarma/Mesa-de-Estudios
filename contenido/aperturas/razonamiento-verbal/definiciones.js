@@ -64,12 +64,15 @@
     parrafos: [
       ['Cuando aparece una araña en el rincón del baño, es común llamarla insecto, igual que a la hormiga de la cocina o a la mosca. ',
         'El diccionario de la Real Academia define al insecto como un animal con un par de antenas y ', seis('seis patas'), ', y deja fuera a la araña. ',
-        'Para comprobarlo no hace falta un laboratorio: si cuentas las patas de una araña, encuentras ', ocho('ocho'), ', dos más que las de una hormiga.'],
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la definición junta varios
+        // rasgos (RAE, Diccionario del estudiante: antenas y «tres pares de patas»), no un test de una sola cuenta; un
+        // insecto que perdió una pata sigue siendo insecto. Se cuentan patas de adultos enteros, en fotos.
+        'Para comprobarlo no hace falta un laboratorio: si cuentas en una foto las patas de una araña adulta, encuentras ', ocho('ocho'), ', dos más que las de una hormiga.'],
       ['La idea que se usa en la casa es que un insecto es un bicho pequeño, de los que caminan por el suelo o vuelan cerca de la comida. ',
         'Con esa idea, la araña entra sin problema, porque es pequeña como la hormiga y también se mete por las rendijas. ',
         'Tampoco sirve pensar que los insectos son los bichos con alas, porque la hormiga obrera no tiene alas y es un insecto de todos modos.'],
       ['La araña y la hormiga se parecen en el tamaño, pero la definición de «insecto» no mira el tamaño del bicho ni el lugar donde vive. ',
-        'Mira sus patas, que se pueden contar, y por eso la araña queda fuera aunque viva en la misma casa que la hormiga. ',
+        'Mira un conjunto de rasgos, como las antenas y las patas, que en un animal adulto se pueden contar, y por eso la araña queda fuera aunque viva en la misma casa que la hormiga. ',
         'Esta unidad trata de las definiciones y de cómo se arma una que deje entrar justo lo que nombra la palabra, y nada más.'],
     ],
     figura: {
@@ -79,12 +82,12 @@
     },
     pregunta: 'El ciempiés también es un bicho pequeño que se esconde en las casas. ¿Qué tendrías que mirar en él para saber si la definición del diccionario lo deja entrar entre los insectos?',
     ficha: {
-      seLleva: 'Una definición junta a las cosas por un rasgo que todas tienen y las demás no, no por cómo se ven: por eso la araña, con ocho patas, no es un insecto.',
+      seLleva: 'Una definición junta a las cosas por un conjunto de rasgos que las distinguen de las demás, no por cómo se ven: por eso la araña, con ocho patas y sin antenas, no es un insecto.',
       alcance: 'Parcial (deducción propia con el marco de lectura de PISA 2025: interpretar el sentido de una palabra con la información del texto; la definición por clase y rasgo es del examen de admisión, no de PISA).',
       choque: 'Por el tamaño, la araña es un insecto; la definición de «insecto» (seis patas) la deja fuera, porque tiene ocho.',
       atajo: 'Definir por el tamaño o por el lugar donde vive el bicho, que es lo que hace el alumno; y el arreglo «los insectos son los que tienen alas», que la hormiga obrera desmiente. Este segundo atajo es un rasgo frecuente y no necesario (idea 2), dicho sin tocar su Predice (las aves y la rana).',
       porVerificar: [
-        'Definición de «insecto» en el Diccionario de la lengua española (RAE): artrópodo con cabeza diferenciada, un par de antenas y tres pares de patas, que en su mayoría tiene alas. El texto la resume en sus antenas y sus seis patas, sin copiarla.',
+        'Definición de «insecto» en el Diccionario de la lengua española (RAE): artrópodo con cabeza diferenciada, un par de antenas y tres pares de patas, que en su mayoría tiene alas. El texto la resume en sus antenas y sus seis patas, sin copiarla. Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): RAE/ASALE, Diccionario del estudiante, «insecto»: «tres pares de patas». Seis patas no es una condición suficiente universal (hay larvas distintas y un insecto que pierde una pata sigue siéndolo): el texto habla de un conjunto de rasgos y de adultos enteros.',
         'Que las hormigas obreras no tengan alas (las alas las tienen las reinas y los machos en el vuelo de apareamiento).',
         'Que el ciempiés, pese al nombre, no tenga cien patas, y que no sea un insecto (es un miriápodo, con muchas más de seis patas).',
       ],

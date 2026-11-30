@@ -49,17 +49,19 @@
   const svg = `<svg viewBox="0 0 520 370" width="520" height="370" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="360" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', null, null, ['Con la pastilla de 9 h:', 'juntas más tarde'])}
-    ${panel(260, 'Lo que se mide', 9, 18, ['Con la pastilla de 9 h:', 'juntas antes'])}
+    ${panel(260, 'Lo que se calcula', 9, 18, ['Con la pastilla de 9 h:', 'juntas antes'])}
   </svg>`;
 
   return {
     unidad: 'aritmetica.mcd-y-mcm',
     titulo: '¿Por qué una pastilla que se toma menos seguido coincide antes con el jarabe?',
     parrafos: [
-      ['El médico receta un jarabe cada 6 horas y una pastilla cada 8, y en la casa ponen dos alarmas en el celular que suenan juntas a las 7 de la mañana. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la pauta de 9 h no está
+      // documentada; los horarios se presentan como supuestos y el texto dice que las tomas solo las decide el médico.
+      ['Supón que el médico receta un jarabe cada 6 horas y una pastilla cada 8, y en la casa ponen dos alarmas en el celular que suenan juntas a las 7 de la mañana. ',
         'El jarabe vuelve a sonar a la 1 de la tarde, a las 7 de la noche y a la 1 de la madrugada, y la pastilla, a las 3 de la tarde y a las 11 de la noche. ',
         'Las dos vuelven a sonar juntas ', junta('a las 7 de la mañana del día siguiente'), '.'],
-      ['Supón ahora que el médico cambia la pastilla por otra que se toma cada 9 horas, más espaciada que la primera. ',
+      ['Supón ahora que la pastilla fuera otra, que se toma cada 9 horas, más espaciada que la primera; son horarios inventados para la cuenta, porque las tomas de un remedio solo las decide el médico. ',
         'Con las tomas más separadas, lo esperable es que las dos alarmas tarden más en encontrarse y no vuelvan a sonar juntas hasta pasadas las 7 de la mañana del día siguiente.'],
       ['La lista de alarmas dice otra cosa: la nueva pastilla suena a las 4 de la tarde y a la 1 de la madrugada, y a esa hora coincide con el jarabe, ',
         junta('seis horas antes'), ' que la pastilla de 8. ',
@@ -69,7 +71,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala, de las 7 de la mañana al día siguiente. Arriba, en los dos, las alarmas del jarabe cada 6 horas (círculos) y de la pastilla cada 8 horas (cuadrados), que vuelven a sonar juntas a las 7 de la mañana del otro día. Abajo, la pastilla cada 9 horas. Lo que predice la intuición: con la pastilla más espaciada, las alarmas coinciden más tarde. Lo que se mide: coinciden antes, a la 1 de la madrugada.',
+      alt: 'Dos dibujos con la misma escala, de las 7 de la mañana al día siguiente. Arriba, en los dos, las alarmas del jarabe cada 6 horas (círculos) y de la pastilla cada 8 horas (cuadrados), que vuelven a sonar juntas a las 7 de la mañana del otro día. Abajo, la pastilla cada 9 horas. Lo que predice la intuición: con la pastilla más espaciada, las alarmas coinciden más tarde. Lo que se calcula con la lista de alarmas: coinciden antes, a la 1 de la madrugada.',
     },
     pregunta: 'Y si la pastilla fuera cada 7 horas, ¿crees que las dos alarmas volverían a sonar juntas antes o después que con la pastilla de 8?',
     ficha: {
@@ -78,7 +80,7 @@
       choque: 'Con el jarabe cada 6 horas, una pastilla cada 9 horas, más espaciada que la de 8, hace esperar que las alarmas tarden más en coincidir, y coinciden a la 1 de la madrugada (a las 18 horas), seis horas antes que con la de 8 (a las 24).',
       atajo: 'Escribir la lista de alarmas resuelve cada caso, pero no explica por qué un tiempo más largo junta antes: eso depende de lo que comparten 6 y 9 (el 3) frente a 6 y 8 (el 2), que es el tema. Multiplicar o sumar los tiempos no aparece en el texto, para no desarmar los distractores de la Predice de la idea 2.',
       porVerificar: [
-        'Que «cada 6 horas», «cada 8 horas» y «cada 9 horas» sean pautas de receta: las dos primeras son comunes (muchos analgésicos y antibióticos; de memoria); cada 9 horas es rara y aquí es un supuesto («Supón ahora»).',
+        'Que «cada 6 horas», «cada 8 horas» y «cada 9 horas» sean pautas de receta: las dos primeras son comunes (muchos analgésicos y antibióticos; de memoria); cada 9 horas es rara y aquí es un supuesto («Supón ahora»). Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): los dos párrafos abren con «Supón», el texto dice que los horarios son inventados y que las tomas las decide el médico, y el panel pasó a «Lo que se calcula». Coincidencias: mcm(6, 8) = 24 h, mcm(6, 9) = 18 h, mcm(6, 7) = 42 h, con inicio común.',
       ],
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido.',

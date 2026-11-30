@@ -67,15 +67,18 @@
   const svg = `<svg viewBox="0 0 520 372" width="520" height="372" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="362" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Una cifra mal leída:', 'registra otro producto'])}
-    ${panel(260, 'Lo que se mide', false, ['Una cifra mal leída:', 'no pita ni registra'])}
+    ${panel(260, 'Lo que se mide', false, ['Una cifra mal leída:', 'la descarta'])}
   </svg>`;
 
   return {
     unidad: 'razonamiento-matematico.arreglos-numericos',
     titulo: '¿Cómo sabe el lector de la caja que leyó mal un código de barras?',
     parrafos: [
-      ['En la caja del supermercado, el lector pasa su luz sobre las barras de cada producto y pita cuando reconoce en ellas las 13 cifras que van impresas debajo, que en muchos productos peruanos empiezan con 775. ',
-        'Si una mancha o una arruga hace que confunda una sola de esas cifras, el lector no pita, y la cajera tiene que pasar el producto otra vez o teclear el código.'],
+      ['En la caja del supermercado, el lector pasa su luz sobre las barras de cada producto y pita cuando reconoce en ellas las 13 cifras que van impresas debajo, que en muchos productos registrados en el Perú empiezan con 775. ',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el lector rechaza la lectura
+        // por cifra de control inválida; que pite o no depende del equipo. 775 es el prefijo de GS1 Perú, no prueba de
+        // fabricación peruana.
+        'Si una mancha o una arruga hace que confunda una sola de esas cifras, el lector descarta esa lectura en vez de registrarla, y la cajera tiene que pasar el producto otra vez o teclear el código.'],
       ['Lo primero que se piensa es que el lector busca el código en la lista de productos de la tienda y que avisa cuando no lo encuentra. ',
         'Esa lista no basta, porque una cifra mal leída puede dar justo el código de otro producto de la tienda, y con 13 cifras cualesquiera el lector registraría ese otro producto sin enterarse de que se equivocó.'],
       ['Lo que el lector usa es que las 13 cifras no son libres, porque ', ultima('la última'), ' se calcula con una cuenta a partir de las otras 12, y si una cifra cambia, la cuenta deja de cuadrar. ',
@@ -84,16 +87,16 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo código de barras de 13 cifras, con una mancha que tapa una cifra y la última cifra marcada. Lo que predice la idea de que el lector solo ve barras: pita y registra otro producto. Lo que se mide: el lector no pita ni registra nada, porque la cuenta de las cifras no cuadra.',
+      alt: 'Dos dibujos del mismo código de barras de 13 cifras, con una mancha que tapa una cifra y la última cifra marcada. Lo que predice la idea de que el lector solo ve barras: pita y registra otro producto. Lo que se mide: el lector descarta la lectura y no registra nada, porque la cuenta de las cifras no cuadra.',
     },
-    pregunta: 'En una boleta, el total es la suma de los precios. Si una mancha tapa uno de los precios y ves los demás y el total, ¿puedes saber cuánto era el precio tapado?',
+    pregunta: 'En una boleta, el total es la suma de los precios. Si una mancha tapa uno de los precios, ves los demás y el total, y no hay descuentos, ¿puedes saber cuánto era el precio tapado?',
     ficha: {
       seLleva: 'Cuando unos números tienen que cumplir una cuenta, no son todos libres: la última cifra de un código de barras la deciden las otras 12, y por eso el lector de la caja descubre una cifra mal leída.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: cantidad y razonamiento con números en un contexto real; los cuadrados mágicos como técnica de examen no son contenido PISA).',
       choque: 'Se cree que el lector, que solo ve barras, registraría otro producto con una cifra mal leída; en la caja, no pita, porque la cuenta de las 13 cifras no cuadra.',
       atajo: 'La explicación de que el lector compara con la lista de productos de la tienda, que es lo primero que diría un alumno: una cifra cambiada puede dar el código de otro producto que sí está en la lista, y entonces la lista no avisa. Ahora se descarta en el párrafo 2.',
       porVerificar: [
-        'Que los códigos de los productos hechos en el Perú empiecen con 775 (prefijo GS1 del Perú, de memoria).',
+        'Que los códigos asignados por GS1 Perú empiecen con 775 (de memoria); el prefijo dice qué organización asignó el código, no dónde se fabricó el producto. Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): GS1 explica que la cifra de control asegura «the integrity of the number»; el texto dice que el lector descarta la lectura, no que «no pita».',
         'La cifra de control del EAN-13: se suman las cifras de los lugares impares, más tres veces las de los lugares pares (de las 12 primeras), y la última es lo que falta para llegar al siguiente múltiplo de diez. Con 775123456789 la suma da 128 y la cifra es 2. Cambiar una sola cifra cambia siempre la suma en algo que no es múltiplo de diez (1 y 3 no tienen factores comunes con 10), así que el error se detecta siempre. Cálculo propio; confirmar con la norma GS1.',
         'Que el lector «no pita» con una cifra mal leída: los lectores comprueban la cifra de control en cada lectura y descartan la que no cuadra (de memoria); también puede no pitar por otras razones (código muy dañado). El texto dice «no pita», sin afirmar que sea la única causa.',
         'El código del dibujo (7751234567892) es un ejemplo con su cifra de control bien calculada; no es el de un producto real. Las barras siguen la codificación EAN-13 (grupos L y G según la primera cifra, R a la derecha).',

@@ -65,13 +65,16 @@
     unidad: 'trigonometria.longitud-de-arco-y-sector',
     titulo: '¿Por qué en los 200 m planos el corredor de la calle de afuera sale adelante?',
     parrafos: [
-      ['En una carrera de 200 m planos, cada atleta corre por su propia calle, de ', radio('1,22 m'), ' de ancho, y en la curva todos giran ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): con la salida escalonada, los
+      // corredores ya no giran la misma media vuelta (el de afuera empieza más adelante y gira menos); el texto lo dice
+      // como caso hipotético: si partieran alineados. Diferencia de calles 8 y 1: π(45,24 − 36,80) = 26,516 m (CITS).
+      ['En una carrera de 200 m planos, cada atleta corre por su propia calle, de ', radio('1,22 m'), ' de ancho, y la carrera empieza en la curva, que en la calle 1 da ',
         giro('media vuelta'), ' antes de la recta final. ',
         'Sin embargo, no salen de la misma línea: el de la calle 8, la de más afuera, arranca unos ', arco('26 m'), ' más adelante que el de la calle 1, la de más adentro.'],
-      ['Si todos giran la misma media vuelta, lo esperable es que recorran lo mismo y salgan parejos, como en los 100 m planos. ',
+      ['Si todos partieran alineados al inicio de la curva, todos girarían la misma media vuelta, y lo esperable sería que recorrieran lo mismo y salieran parejos, como en los 100 m planos. ',
         'Alguien dirá que se escalonan para no estorbarse al arrancar, pero en los 100 m planos corren por las mismas calles y salen todos de la misma línea.'],
-      ['Los dos corredores giran lo mismo, pero el de la calle 8 corre unos ', radio('8,5 m'), ' más lejos del centro de la curva, y con el mismo giro el camino más alejado del centro es más largo. ',
-        'Esos 8,5 m más afuera se vuelven unos ', arco('26 m'), ' más de camino, y la salida escalonada los descuenta para que todos lleguen a la meta habiendo corrido lo mismo. ',
+      ['Con la misma media vuelta, el de la calle 8 correría unos ', radio('8,5 m'), ' más lejos del centro de la curva, y con el mismo giro el camino más alejado del centro es más largo. ',
+        'Esos 8,5 m más afuera se vuelven unos ', arco('26 m'), ' más de camino, y la salida escalonada los descuenta: el de afuera empieza más adelante, gira un poco menos y todos llegan a la meta habiendo corrido lo mismo. ',
         'Medir un camino curvo a partir de su giro y de su distancia al centro es el tema de esta unidad, la longitud de arco.'],
     ],
     figura: {
@@ -86,7 +89,7 @@
       choque: 'Con la misma media vuelta, todos deberían salir de la misma línea, y el de la calle 8 sale unos 26 m adelante del de la calle 1.',
       atajo: 'La explicación trampa de que se escalonan para no estorbarse: en los 100 m planos usan las mismas calles y salen parejos. El mejor alumno diría que la curva de afuera es más grande y usaría el perímetro de la circunferencia (media vuelta = π · r): ese atajo ya es la longitud de arco para un giro de media vuelta, así que se usa como puente; la pregunta lleva a un giro que no es media vuelta.',
       porVerificar: [
-        'Reglamento de World Athletics para la pista de 400 m: calles de 1,22 m; la carrera se mide a 0,30 m del borde interior en la calle 1 y a 0,20 m de la línea interior en las demás, sobre curvas de unos 36,5 m de radio. De ahí: calle 1 a 36,8 m del centro y calle 8 a unos 45,24 m, 8,44 m más afuera, y π · 8,44 ≈ 26,5 m de escalonamiento en los 200 m (cálculo propio, no la tabla oficial; conviene compararlo con la tabla de marcas de salida).',
+        'Reglamento de World Athletics para la pista de 400 m: calles de 1,22 m; la carrera se mide a 0,30 m del borde interior en la calle 1 y a 0,20 m de la línea interior en las demás, sobre curvas de unos 36,5 m de radio. De ahí: calle 1 a 36,8 m del centro y calle 8 a unos 45,24 m, 8,44 m más afuera, y π · 8,44 ≈ 26,5 m de escalonamiento en los 200 m (cálculo propio, no la tabla oficial; conviene compararlo con la tabla de marcas de salida). Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): la tabla de dimensiones del Gobierno de Australia Occidental (CITS, «Athletics track events», con referencia al manual de World Athletics) da 26,516 m. El texto ya no dice que con la salida escalonada todos giren la misma media vuelta; la pregunta del cuarto de vuelta queda como modelo de arcos concéntricos (unos 13,26 m).',
         'Que la salida de los 100 m planos sea en línea recta y pareja para todas las calles (es así en el reglamento; de memoria).',
       ],
       notas: [

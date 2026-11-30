@@ -37,15 +37,17 @@
   const svg = `<svg viewBox="0 0 520 380" width="520" height="380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="370" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 128, '128 capas', ['Duplicar 7 veces:', '128 × 0,1 mm'])}
-    ${panel(260, 'Lo que se mide', 128, 'casi 13 mm', ['Con una regla:', 'un cuaderno delgado'])}
+    ${panel(260, 'Lo que se calcula', 128, 'casi 13 mm', ['Con 0,1 mm por hoja:', 'un cuaderno delgado'])}
   </svg>`;
 
   return {
     unidad: 'aritmetica.potenciacion-y-radicacion',
-    titulo: '¿Por qué una hoja de papel no se deja doblar más de siete u ocho veces?',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): no hay un máximo universal de
+    // siete u ocho dobleces ni evidencia de que sea igual para un niño y un adulto; el grosor es cálculo, no medida.
+    titulo: '¿Por qué una hoja de papel se vuelve tan difícil de doblar después de unos pocos dobleces?',
     parrafos: [
-      ['Toma una hoja bond A4 y dóblala por la mitad una y otra vez, sin desdoblarla: al sexto o séptimo doblez el papel ya casi no cede, por más fuerza que hagas. ',
-        'La falta de fuerza no lo explica, porque el límite es casi el mismo para cualquier persona, sea un niño o un adulto fuerte.'],
+      ['Toma una hoja bond A4 y dóblala por la mitad una y otra vez, sin desdoblarla y sin forzarla: hacia el sexto o séptimo doblez, una hoja corriente se vuelve muy difícil de doblar a mano. ',
+        'El papel es el mismo del primer doblez, así que algo más tiene que haber cambiado entre un doblez y otro.'],
       ['Lo que pasa lo puedes predecir sin doblar nada, porque cada doblez pone una mitad de la hoja sobre la otra y duplica las capas que había, así que después de ', dobleces('siete dobleces'), ' hay ', capas('128 capas'), ':',
         { linea: ['2 × 2 × 2 × 2 × 2 × 2 × 2 = ', capas('128')] },
         'Una resma de 500 hojas mide unos 50\u00a0mm de alto, así que cada hoja tiene una décima de milímetro:',
@@ -59,17 +61,17 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala de una hoja doblada siete veces, vista de costado. Lo que predice la cuenta de duplicar en cada doblez: 128 capas de 0,1 mm. Lo que se mide con una regla: un bloque de casi 13 mm, el grosor de un cuaderno delgado.',
+      alt: 'Dos dibujos con la misma escala de una hoja doblada siete veces, vista de costado. Lo que predice la cuenta de duplicar en cada doblez: 128 capas de 0,1 mm. Lo que se calcula con 0,1 mm por hoja: un bloque de casi 13 mm, el grosor de un cuaderno delgado.',
     },
     pregunta: 'Si en vez de doblar la hoja en dos la doblaras en tres partes iguales cada vez, como una carta, ¿cuántas capas tendrías después de tres dobleces?',
     ficha: {
-      seLleva: 'Con una multiplicación repetida se predice sin doblar nada que siete dobleces juntan 128 capas, casi 13 mm de papel en un taco pequeño, y por eso una hoja no se deja doblar muchas veces.',
+      seLleva: 'Con una multiplicación repetida se predice sin doblar nada que siete dobleces juntan 128 capas, casi 13 mm de papel en un taco pequeño, y por eso una hoja corriente se vuelve muy difícil de doblar a mano.',
       alcance: 'Parcial, deducción propia (cantidad y cambio: crecimiento multiplicativo; la tabla de la entrada PISA pone «cambio multiplicativo» en exponenciales).',
       choque: 'Sin choque fabricado: la intuición del alumno (cada doblez duplica las capas) es correcta, y la apertura muestra lo que permite: predecir 128 capas y casi 13 mm sin doblar, y entender por qué la hoja deja de ceder.',
       atajo: 'La versión anterior oponía la suma de una o dos capas por doblez (unas 14 capas), que nadie haría con la hoja en la mano, porque al segundo doblez ya se ven 4. La explicación trampa es la falta de fuerza; se descarta porque el límite es casi el mismo para cualquiera. También influye que el papel se acorta a la mitad en cada doblez, y eso es otra vez una potencia de 2, y ahora el texto lo usa para decir por qué el taco ya no cede.',
       porVerificar: [
         'Tamaño del taco después de siete dobleces alternados de una A4 (210 × 297 mm): unos 26 × 19 mm, cálculo propio; con aire entre las capas, el grosor real pasa de 13 mm.',
-        'Que una hoja bond A4 común no se deje doblar a mano más de siete u ocho veces (dato muy difundido; Britney Gallivan llegó a 12 con un papel muy largo en 2002; de memoria).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): se quitó «no más de siete u ocho veces» y «el límite es el mismo para cualquier persona»; el tamaño, el grosor, el material y el procedimiento limitan los dobleces, no hay un máximo universal (Britney Gallivan llegó a 12 con un papel muy largo en 2002; de memoria). El panel derecho pasó a «Lo que se calcula».',
         'Grosor de la hoja bond de 75 g/m²: unos 0,1 mm; una resma de 500 hojas mide unos 5 cm (de memoria; varía entre 4,5 y 5,5 cm según la marca).',
         'Que 128 capas de 0,1 mm (12,8 mm) sean «el grosor de un cuaderno delgado» (comparación propia, por verificar con un cuaderno de 50 hojas).',
       ],

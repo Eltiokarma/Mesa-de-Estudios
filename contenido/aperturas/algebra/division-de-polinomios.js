@@ -42,7 +42,7 @@
   const svg = `<svg viewBox="0 0 520 336" width="520" height="336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="296" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Cada uno trae a 3:', 'cobran los 40'])}
-    ${panel(260, 'Lo que se mide', false, ['Se detiene:', '27 de 40 no cobran'])}
+    ${panel(260, 'Lo que se calcula', false, ['Se detiene:', '27 de 40 no cobran'])}
     ${persona(150, 320, 8, true)}<text x="164" y="327" font-size="20" fill="currentColor">cobra</text>
     ${persona(290, 320, 8, false)}<text x="304" y="327" font-size="20" fill="currentColor">no cobra</text>
   </svg>`;
@@ -57,7 +57,7 @@
         { linea: ['1 + 3 + 9 + 27 = ', cociente('40')] }],
       ['La promesa suena pareja, porque si cada persona trae a tres, a cada una le llega su turno de cobrar. ',
         'Y si algún día la estafa se detiene, parece que perderían solo los últimos en entrar, y uno se imagina que serían unos pocos. ',
-        'Pero la estafa tiene que detenerse, porque la gente no alcanza: en la ronda 16 harían falta más de 43 millones de personas nuevas, y en todo el Perú viven unos 34 millones.'],
+        'Pero la estafa tiene que detenerse, porque la gente no alcanza: en la ronda 16 harían falta más de 43 millones de personas nuevas, y en todo el Perú vivían unos 34 millones en 2025.'],
       ['Si se detiene después de la tercera ronda, las 27 personas que entraron al final pagaron y todavía no trajeron a nadie, así que no cobran: son más de dos tercios de las ',
         cociente('40'), '. ',
         'Sumar ronda por ronda muestra lo que pasa en esta estafa, pero no dice qué pasa con 10 o con 16 rondas sin hacer cada vez una suma más larga.'],
@@ -77,7 +77,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales de una estafa piramidal de tres rondas: una persona arriba, 3 debajo, 9 debajo de ellas y 27 al final, 40 en total. Lo que predice la promesa de que cada uno trae a tres: las 40 cobran. Lo que se mide cuando la estafa se detiene: las 27 del final no trajeron a nadie y no cobran, 27 de 40.',
+      alt: 'Dos dibujos iguales de una estafa piramidal de tres rondas: una persona arriba, 3 debajo, 9 debajo de ellas y 27 al final, 40 en total. Lo que predice la promesa de que cada uno trae a tres: las 40 cobran. Lo que se calcula cuando la estafa se detiene: las 27 del final no trajeron a nadie y no cobran, 27 de 40.',
     },
     pregunta: 'Si la misma estafa avanza una ronda más y se detiene ahí, ¿la fracción de los que no cobran será mayor, menor o casi igual que 27 de 40?',
     ficha: {
@@ -87,7 +87,7 @@
       atajo: 'Sumar ronda por ronda (1 + 3 + 9 + 27 = 40) resuelve esta estafa y está bien; no dice, sin otra suma cada vez, qué pasa con 10 o 16 rondas, ni por qué la parte de los que no cobran queda siempre por encima de dos tercios. El total para cualquier número de rondas lo da el cociente notable de la idea 6, (xⁿ⁺¹ − 1) ÷ (x − 1) = xⁿ + xⁿ⁻¹ + … + x + 1, que la apertura muestra con números y con letras solo para tres rondas; lo de los dos tercios no lo trata la unidad y se deja como cuenta del alumno.',
       porVerificar: [
         'Las cuentas son cálculo: 1 + 3 + 9 + 27 = 40 = (81 − 1) ÷ 2; 27 ÷ 40 = 0,675, más de 2/3; con una ronda más, 81 de 121, unos 0,669; en general, 3ⁿ de (3ⁿ⁺¹ − 1) ÷ 2, que siempre pasa de 2/3. 3¹⁶ = 43 046 721.',
-        'Población del Perú, unos 34 millones (estimación del INEI para 2025, de memoria).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el INEI estima 34 157 732 habitantes en el Perú para 2025 (comunicado en gob.pe); el texto lo fecha. El esquema es el conteo de un modelo, no una pirámide real: no dice cuánto recupera cada participante de una estafa concreta.',
         'La regla «cobras cuando traes a tres» es un modelo simplificado: las pirámides reales cambian el número de personas, la cuota y el pago. Que la SBS y el Indecopi alerten sobre esquemas piramidales en el Perú, y que la competencia financiera de PISA trate fraudes, sale de memoria.',
       ],
       notas: [

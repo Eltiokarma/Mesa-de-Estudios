@@ -3,7 +3,7 @@
  * El caso está en cualquier puerta: se abre con un dedo desde la manija y cuesta mucho cerca de la bisagra, aunque la
  * puerta es la misma. Doble revisión (27 nov): eso es intuitivo, así que la apertura no finge que el alumno espera lo
  * contrario (punto 7): «Lo que predice» es la intuición correcta (cuesta más, sin saber cuánto) y lo medido le pone el
- * número (siete veces más) y la aplica (la manija, la llave de ruedas con un tubo). Lo que el alumno se lleva va en ficha.seLleva. No adelanta la Predice de la idea 1 (500 N en la
+ * número (siete veces más) y la aplica (la manija, la llave de ruedas de mango largo). Lo que el alumno se lleva va en ficha.seLleva. No adelanta la Predice de la idea 1 (500 N en la
  * balanza), la de la idea 2 (el cable más parado jala más), la de la idea 3 (el piso frena con 120 N), la de la idea 4
  * (21 cm), la de la idea 5 (la parte del cepillo de la escoba pesa más) ni la de la idea 6 (100 N), ni la misión de la
  * idea 5 (el sube y baja). No usa la bolsa colgada de dos balanzas, que es la apertura de «Vectores». Colores de la
@@ -55,7 +55,7 @@
         'Con un dinamómetro, que es un resorte que marca en newtons cuánto empujas, se podría medir la diferencia: si en la manija, a 70 cm de la bisagra, bastara un empujón de 5 N, a 10 cm de la bisagra harían falta unos 35 N, siete veces más.',
       'Que cueste más cerca de la bisagra no te sorprende, porque lo has sentido en cualquier puerta, y tu intuición acierta: mientras más cerca de la bisagra empujas, más fuerza hace falta. ' +
         'Lo que la intuición no dice es cuánta fuerza más, y la culpa no es de una bisagra dura, porque es la misma bisagra que deja abrir la puerta con un dedo desde la manija.',
-      'Ese efecto se usa todos los días: las manijas van en el borde opuesto a la bisagra, y el mecánico que no puede aflojar la tuerca de una llanta alarga su llave con un tubo para empujar más lejos de la tuerca. ' +
+      'Ese efecto se usa todos los días: las manijas van en el borde opuesto a la bisagra, y para aflojar la tuerca de una llanta el mecánico usa una llave de ruedas de mango largo, hecha para ese esfuerzo, que le deja empujar más lejos de la tuerca. ' +
         'Una puerta cerrada, un letrero colgado o una escalera apoyada en la pared se quedan quietos porque las fuerzas que reciben se compensan, tanto para moverlos como para hacerlos girar, y de ese equilibrio trata esta unidad: la estática.',
     ],
     figura: {
@@ -65,7 +65,7 @@
     },
     pregunta: 'Si empujas la manija hacia la bisagra, a lo largo de la puerta y no de frente, ¿crees que la puerta se abrirá?',
     ficha: {
-      seLleva: 'Para hacer girar algo no basta la fuerza: importa lo lejos del eje que empujas, y por eso la manija de una puerta está lejos de la bisagra y el mecánico alarga su llave con un tubo.',
+      seLleva: 'Para hacer girar algo no basta la fuerza: importa lo lejos del eje que empujas, y por eso la manija de una puerta está lejos de la bisagra y la llave de ruedas tiene el mango largo.',
       alcance: 'Parcial (núcleo: una fuerza produce efectos distintos según dónde y hacia dónde se aplica; el equilibrio como compensación). El torque formal y el diagrama de cuerpo libre no entran en PISA.',
       choque: 'Sin choque forzado (punto 7): la intuición, cerca de la bisagra cuesta más, es correcta; lo medido le pone número (5 N en la manija y unos 35 N a 10 cm, siete veces más) y la aplica a la manija y a la llave de ruedas.',
       atajo: 'La explicación trampa de la bisagra dura la descarta que la misma bisagra deja abrir con un dedo desde la manija. El atajo de que la puerta «pesa más» cerca de la bisagra lo descarta que la puerta es la misma y se empuja de lado. El mejor alumno diría «es como una palanca»: es el nombre del fenómeno, no la cuenta, y la cuenta es parte de la unidad (idea 5).',
@@ -73,7 +73,7 @@
         'Los 5 N y 35 N no están medidos: los 35 N salen de la cuenta de torques (5 N × 70 cm ÷ 10 cm), sin el roce de la bisagra. Falta medirlo con un dinamómetro en una puerta real; el roce de la bisagra y un cierrapuertas cambian los números.',
         'Que 5 N basten para empezar a abrir una puerta común desde la manija (de memoria; es el orden de magnitud).',
         'Que la manija de una puerta común quede a unos 70 cm de la bisagra en una puerta de 80 cm (de memoria; hay puertas de 70 a 90 cm).',
-        'Que los mecánicos alarguen la llave de ruedas con un tubo para aflojar tuercas duras (práctica conocida, de memoria).',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): se cambió la llave alargada con un tubo, una prolongación improvisada que puede sobrecargar la herramienta o el perno, por una llave de ruedas de mango largo diseñada para ese esfuerzo. La cuenta de la puerta (5 × 0,70 = 35 × 0,10 = 3,5 N·m) vale para fuerza perpendicular.',
       ],
       notas: [
         'La pregunta se puede intentar con el párrafo 3 y la figura: empujar a lo largo de la puerta, hacia la bisagra, no la hace girar aunque se empuje fuerte. Abre la idea de que importa también la dirección del empujón (idea 5, torque).',

@@ -85,7 +85,10 @@
     unidad: 'geometria.puntos-notables',
     titulo: '¿Dónde queda el centro de un triángulo de papel?',
     parrafos: [
-      'Recorta un triángulo de papel con los tres lados distintos y dobla cada esquina por la mitad, de modo que uno de sus lados quede justo encima del otro. ' +
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): en un triángulo obtusángulo
+      // las mediatrices se cruzan fuera del papel; se pide uno de esquinas agudas, como el de la figura, para que la
+      // actividad se pueda hacer.
+      'Recorta un triángulo de papel con los tres lados distintos y las tres esquinas agudas, como el de la figura, y dobla cada esquina por la mitad, de modo que uno de sus lados quede justo encima del otro. ' +
         'Al desdoblar quedan tres rayas de doblez, una por esquina, y las tres se cruzan en un mismo punto, que parece el centro del triángulo.',
       'Lo natural es pensar que un triángulo tiene un solo centro, como un círculo, y que otra manera pareja de doblarlo llevaría al mismo sitio. ' +
         'Pruébalo con una copia del mismo triángulo: dobla de modo que una esquina quede encima de otra, y repite con cada par de esquinas. ' +
@@ -107,7 +110,7 @@
       atajo: '«Todos los dobleces pasan por el centro del triángulo»: se descarta porque los dobleces de esquina sobre esquina se cruzan en otro punto. Por qué cada clase de doblez se cruza en un solo punto no se dice: es el tema.',
       porVerificar: [
         'Que con dobleces hechos con cuidado las tres rayas se crucen a simple vista en un punto (dentro de un milímetro, más o menos): es lo que dice la geometría (las bisectrices se cortan en el incentro), no una medición propia con papel.',
-        'Que los dobleces de esquina sobre esquina (las mediatrices) se crucen en un punto: en un triángulo con una esquina abierta (obtusa), ese punto queda fuera del papel y hay que prolongar las rayas. El texto dice «en otro sitio», sin «del papel», porque el alumno recorta un triángulo cualquiera; no dice dentro ni fuera, para no adelantar la Predice de la idea 2, que pregunta justo eso. El triángulo de la figura tiene las tres esquinas agudas.',
+        'Que los dobleces de esquina sobre esquina (las mediatrices) se crucen en un punto: en un triángulo con una esquina abierta (obtusa), ese punto queda fuera del papel y hay que prolongar las rayas. Auditoría de fuentes (30 nov): el párrafo 1 ahora pide un triángulo de esquinas agudas, para que el cruce caiga en el papel y la actividad se pueda hacer. El texto dice «en otro sitio», sin «del papel»; no dice dentro ni fuera, para no adelantar la Predice de la idea 2, que pregunta justo eso. El triángulo de la figura tiene las tres esquinas agudas.',
       ],
       notas: [
         'Coherencia con la unidad (28 nov): la unidad responde el choque (idea 3, incentro, cruce de las bisectrices; idea 2, circuncentro, cruce de las mediatrices) y la pregunta (idea 6: «en el equilátero, los cuatro centros coinciden», y el ejemplo «El triángulo equilátero»). Pero ninguna idea habla de doblar papel, así que el alumno no tenía cómo saber que el doblez de lado sobre lado es una bisectriz y el de esquina sobre esquina, una mediatriz. Se agregó al párrafo 3 una oración que describe cada raya con las palabras de la unidad (dos ángulos iguales; la mitad del lado, en ángulo recto) sin nombrar los centros ni enunciar la regla.',

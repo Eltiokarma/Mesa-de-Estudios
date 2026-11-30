@@ -50,7 +50,7 @@
   const mide = x0 => {
     const cx = x0 + 130, cy = 186, R = 100, sx = cx + 24, sy = 200, sr = 44;
     const enSub = (x, y) => (x - sx) ** 2 + (y - sy) ** 2 <= (sr - 6) ** 2;
-    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se mide</text>
+    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se deduce</text>
       ${aro(cx, cy, R, '--c-o', 0.08)}
       <circle cx="${sx}" cy="${sy}" r="${sr}" style="fill:var(--c-i)" fill-opacity=".12"/>
       ${gente(cx, cy, R, '--c-o', enSub)}
@@ -80,7 +80,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos de grupos de personas. Lo que predice la historia de Rosa: el grupo de quienes trabajan en un banco y dictan robótica es más grande que el de quienes trabajan en un banco. Lo que se mide: ese grupo está dentro del grupo del banco y es más chico.',
+      alt: 'Dos dibujos de grupos de personas. Lo que predice la historia de Rosa: el grupo de quienes trabajan en un banco y dictan robótica es más grande que el de quienes trabajan en un banco. Lo que se deduce: ese grupo está contenido en el grupo del banco y nunca es más grande.',
     },
     pregunta: 'Tu amiga apuesta a que Rosa trabaja en un banco y dicta robótica, y tú, a que trabaja en un banco. ¿Hay algún caso en que ella gane la apuesta y tú la pierdas?',
     ficha: {
@@ -89,7 +89,7 @@
       choque: 'La historia de Rosa hace elegir «banco y robótica» como más probable, y ese grupo cabe dentro de «banco»: no puede ser mayor.',
       atajo: 'La idea de que más detalles que coinciden dan más pruebas, que es la que hace caer; y la de que las dos opciones valen lo mismo porque «las dos pueden pasar», que no ve que una cabe dentro de la otra. Sin probabilidad formal: el dibujo de los grupos (Venn) basta, y es lo que la idea 3 trabaja después.',
       porVerificar: [
-        'El experimento: Tversky y Kahneman, «Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment», Psychological Review 90 (1983). De memoria: la versión de dos opciones del problema de Linda se hizo con 142 estudiantes de la Universidad de Columbia Británica (Canadá), y el 85 % eligió la conjunción. Confirmar el número de estudiantes, el porcentaje y la universidad en el artículo. Revisión (27 nov): el 85 % se confirmó en una fuente secundaria (Charness, Karni y Levin, que citan la p. 297 del artículo); los 142 estudiantes no, así que el texto ya no da ese número y dice «unos 85 de cada 100».',
+        'El experimento: Tversky y Kahneman, «Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment», Psychological Review 90 (1983). De memoria: la versión de dos opciones del problema de Linda se hizo con 142 estudiantes de la Universidad de Columbia Británica (Canadá), y el 85 % eligió la conjunción. Confirmar el número de estudiantes, el porcentaje y la universidad en el artículo. Revisión (27 nov): el 85 % se confirmó en una fuente secundaria (Charness, Karni y Levin, que citan la p. 297 del artículo); los 142 estudiantes no, así que el texto ya no da ese número y dice «unos 85 de cada 100». Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el artículo original da «85% of respondents» entre 142 universitarios de la Universidad de Columbia Británica, en la versión de dos opciones (p. 299). La regla es P(A y B) ≤ P(A): los dos grupos podrían coincidir, por eso la figura y el texto alternativo dicen «nunca más grande» y el panel derecho, «Lo que se deduce».',
         'El caso de Rosa es propio (la persona, la UNI y los oficios), hecho para que el alumno lo reconozca; no es el del experimento, que usaba a «Linda», cajera de banco y feminista. El texto lo dice: «con otra persona y otras opciones».',
       ],
       notas: [

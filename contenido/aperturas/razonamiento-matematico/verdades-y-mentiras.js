@@ -35,7 +35,7 @@
     const cx = x0 + 130, m = x0 + px(50);
     return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${titulo}</text>
       <line x1="${m}" y1="84" x2="${m}" y2="226" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="${x0 + X0}" y="80" font-size="17" font-weight="700" fill="currentColor">Mirando la cara</text>
+      <text x="${x0 + X0}" y="80" font-size="17" font-weight="700" fill="currentColor">Mirando y oyendo</text>
       ${rostro(x0 + 34, 105)}${barra(x0, 90, vCara, 'fill:var(--c-o)', rCara)}
       <text x="${x0 + X0}" y="170" font-size="17" font-weight="700" fill="currentColor">Tirando una moneda</text>
       ${moneda(x0 + 34, 195)}${barra(x0, 180, 50, 'fill:var(--muted)', '50')}
@@ -48,34 +48,36 @@
   const svg = `<svg viewBox="0 0 520 380" width="520" height="380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="370" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 80, 'la mayoría', ['Mirando la cara,', 'la mentira se nota'])}
-    ${panel(260, 'Lo que se mide', 54, '54', ['Mirando la cara:', 'casi como una moneda'])}
+    ${panel(260, 'Lo que se mide', 54, '54', ['En esas pruebas:', 'casi como una moneda'])}
   </svg>`;
 
   return {
     unidad: 'razonamiento-matematico.verdades-y-mentiras',
-    titulo: '¿Cómo se descubre quién miente, si mirando la cara casi nadie acierta?',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): Bond y DePaulo (2006) dan 54 %
+    // de juicios correctos, con videos y audios de desconocidos; no es un porcentaje de personas ni solo mirar la cara.
+    titulo: '¿Cómo se descubre quién miente, si mirando a la persona se acierta poco más que al azar?',
     parrafos: [
       ['Cuando en tu casa se acaba la gaseosa de la refrigeradora y cada hermano jura que no fue él, lo primero que haces es mirarles la cara. ',
-        'En cientos de experimentos, miles de personas vieron videos de gente que mentía o decía la verdad y tuvieron que decir cuál era cuál: ',
+        'En cientos de experimentos, miles de personas vieron u oyeron a gente desconocida que mentía o decía la verdad y tuvieron que decir cuál era cuál: ',
         cara('acertaron 54 de cada 100 veces'), ', y tirando una moneda habrían acertado 50.'],
       ['Casi todo el mundo cree que la mentira se nota, que quien miente se pone nervioso, se toca la cara o esquiva la mirada, y que fijándose bien se le descubre la mayoría de las veces. ',
         'En una encuesta hecha en 58 países, la señal más nombrada fue la de esquivar la mirada, pero en los experimentos esa señal no sirve, porque los mentirosos miran a los ojos tanto como los demás.'],
-      ['La cara casi no delata a nadie, y en la vida real tampoco hay una manera segura de saber quién miente, porque se puede mentir con una historia que no choca con nada. ',
-        'En los acertijos de verdades y mentiras de esta unidad, en cambio, cada persona dice siempre la verdad o miente siempre. Con esa regla se descubre quién miente sin ver ninguna cara, solo con lo que dice cada uno.'],
+      ['En esas pruebas, la cara y la voz delataron poco, y en la vida real tampoco hay una manera segura de saber quién miente, porque se puede mentir con una historia que no choca con nada. ',
+        'En los acertijos de verdades y mentiras de esta unidad, en cambio, cada persona dice siempre la verdad o miente siempre. Con esa regla, si el acertijo está bien armado, se descubre quién miente sin ver ninguna cara, solo con lo que dice cada uno.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos de barras con la misma escala, de 0 a 100 aciertos. Lo que predice la creencia común: mirando la cara se acierta la mayoría de las veces, mucho más que tirando una moneda, que acierta 50. Lo que se mide: mirando la cara se acierta 54 de cada 100 veces, casi lo mismo que la moneda.',
+      alt: 'Dos dibujos de barras con la misma escala, de 0 a 100 aciertos. Lo que predice la creencia común: mirando la cara se acierta la mayoría de las veces, mucho más que tirando una moneda, que acierta 50. Lo que se mide: en esas pruebas, mirando y oyendo a la persona, se acertó en 54 de cada 100 juicios, casi lo mismo que la moneda.',
     },
     pregunta: 'En un juego por mensajes, cada jugador dice siempre la verdad o miente siempre, y nadie ve la cara de los demás. ¿Qué revisarías en lo que escribe cada uno para descubrir quién miente?',
     ficha: {
-      seLleva: 'Mirando la cara, casi nadie descubre una mentira: se acierta poco más que tirando una moneda. En un acertijo, donde cada uno dice siempre la verdad o miente siempre, lo que dicen basta para saber quién miente.',
+      seLleva: 'En las pruebas con desconocidos, mirando y oyendo a la persona se acierta poco más que tirando una moneda. En un acertijo, donde cada uno dice siempre la verdad o miente siempre, lo que dicen basta para saber quién miente.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: razonamiento matemático; la lógica de veraces y mentirosos no es contenido PISA, pero el dato medido es de incertidumbre y datos).',
       choque: 'Se cree que la mentira se nota en la cara; mirando la cara se acierta 54 de cada 100 veces, casi lo mismo que con una moneda (50).',
       atajo: 'La explicación trampa: «quien miente esquiva la mirada». Es la señal que más gente cree, y en los estudios no distingue a quien miente. Otro atajo que se descarta es fijarse mejor: el promedio de 54 junta a miles de personas, también a las que se creían buenas para eso.',
       porVerificar: [
-        '54 de cada 100: Bond y DePaulo, «Accuracy of deception judgments», Personality and Social Psychology Review 10 (2006), metaanálisis de 206 documentos con 24 483 jueces; acierto promedio de 54 % (de memoria: 47 % de las mentiras y 61 % de las verdades). Confirmar cifras.',
+        '54 de cada 100: Bond y DePaulo, «Accuracy of deception judgments», Personality and Social Psychology Review 10 (2006), metaanálisis de 206 documentos con 24 483 jueces; acierto promedio de 54 % (de memoria: 47 % de las mentiras y 61 % de las verdades). Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): «54% correct lie–truth judgments», con pruebas visuales y auditivas; es un promedio de juicios, no un porcentaje de personas. El título, el texto, la figura y la ficha ya no dicen «mirando la cara casi nadie acierta».',
         'La encuesta de 58 países: Global Deception Research Team, «A world of lies», Journal of Cross-Cultural Psychology 37 (2006); de memoria, esquivar la mirada fue la creencia más nombrada (cerca de dos de cada tres respuestas). Confirmar el número de países y la cifra.',
         'Que esquivar la mirada no se relaciona con mentir: DePaulo y otros, «Cues to deception», Psychological Bulletin 129 (2003), de memoria (efecto cercano a cero).',
         'Los experimentos casi siempre son de adultos que juzgan videos o grabaciones de desconocidos, no de hermanos que se conocen; el texto dice «gente que mentía», sin afirmar que con conocidos pase igual.',

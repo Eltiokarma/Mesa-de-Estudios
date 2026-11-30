@@ -56,7 +56,7 @@
   const svg = `<svg viewBox="0 0 520 368" width="520" height="368" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="358" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', false, ['Sube y baja', 'en el mismo sitio'])}
-    ${panel(260, 'Lo que se mide', true, ['Desde la vereda:', 'una curva de 3,2 m'])}
+    ${panel(260, 'Lo que se calcula', true, ['Desde la vereda:', 'curva que avanza 3,2 m'])}
   </svg>`;
 
   return {
@@ -74,7 +74,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Un tramo del mismo bus que avanza a 18 km/h, con un pasajero sentado que lanza una moneda hacia arriba. Lo que predice la idea de que desde la vereda se ve lo mismo que desde el asiento: la moneda sube y baja en el mismo sitio. Lo que se mide desde la vereda: el pasajero y su mano avanzan 3,2 m mientras la moneda vuela, y la moneda dibuja una curva de 3,2 m de largo.',
+      alt: 'Un tramo del mismo bus que avanza a 18 km/h, con un pasajero sentado que lanza una moneda hacia arriba. Lo que predice la idea de que desde la vereda se ve lo mismo que desde el asiento: la moneda sube y baja en el mismo sitio. Lo que se calcula desde la vereda: el pasajero y su mano avanzan 3,2 m mientras la moneda vuela, y la moneda dibuja una curva que avanza 3,2 m de lado.',
     },
     pregunta: 'Si el bus frena de golpe mientras la moneda está en el aire, ¿dónde crees que caerá la moneda: en tu mano, delante de ella o detrás?',
     ficha: {
@@ -83,7 +83,7 @@
       choque: 'Desde la vereda se tendría que ver lo mismo que desde el asiento, una moneda que sube y baja en el mismo sitio; desde la vereda, la moneda avanza unos 3,2 m mientras vuela y su camino es una curva.',
       atajo: 'El mejor alumno diría que la moneda «lleva la velocidad del bus», y con eso deduce que avanza 3,2 m: el texto lo hace con él en el párrafo 2. Lo que no sabe sin la unidad es qué forma tiene esa curva ni cómo se calcula, y que el avance de lado no estorba a la subida y la caída (idea 1, que no se dice). Se descartó el choque anterior, que la moneda caería en la puerta de atrás, porque casi nadie que haya viajado en un vehículo lo predice.',
       porVerificar: [
-        'Los tiempos salen de la cuenta: una moneda que sube medio metro sale a unos 3,1 m/s y vuelve en unos 0,64 s; a 18 km/h (5 m/s) el bus avanza unos 3,2 m. No es una medición propia.',
+        'Los tiempos salen de la cuenta: una moneda que sube medio metro sale a unos 3,1 m/s y vuelve en unos 0,64 s; a 18 km/h (5 m/s) el bus avanza unos 3,2 m. No es una medición propia. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): 3,2 m es el avance horizontal, no el largo de la curva, que es mayor; la figura y el texto alternativo lo dicen así, y el panel derecho pasó a «Lo que se calcula».',
         'Que lanzar una moneda medio metro hacia arriba quepa dentro de un bus sentado (la mano a unos 0,7 m del piso y el techo a unos 2 m; de memoria).',
         'La condición de rapidez pareja y avenida recta es necesaria: si el bus frena o acelera, la moneda no cae en la mano (eso es la pregunta).',
       ],

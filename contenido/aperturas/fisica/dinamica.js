@@ -40,16 +40,19 @@
   const svg = `<svg viewBox="0 0 520 362" width="520" height="362" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="352" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [5, 5, 5], ['Siempre igual', 'de rápido'])}
-    ${panel(260, 'Lo que se mide', [3, 5, 11], ['Cada vez', 'más rápido'])}
+    ${panel(260, 'Lo que se calcula', [3, 5, 11], ['Cada vez', 'más rápido'])}
   </svg>`;
 
   return {
     unidad: 'fisica.dinamica',
     titulo: '¿Por qué terminas corriendo detrás de la combi que empujas, si la empujas siempre igual?',
     parrafos: [
-      'Cuando una combi se queda sin batería, a veces hay que empujarla entre varios hasta que tome rapidez y el motor arranque. ' +
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): los números son un modelo
+      // con 600 N de empuje y unos 300 N de resistencia (300 N netos sobre 2000 kg: 0,15 m/s²), no una medición; y no
+      // toda combi arranca empujándola.
+      'Cuando una combi de caja mecánica se queda sin batería, a veces la empujan entre varios hasta que tome rapidez y el motor arranque. ' +
         'Quienes empujan con la misma fuerza todo el rato empiezan caminando, a los pocos segundos tienen que trotar y al final la combi se les escapa. ' +
-        'Si tres personas empujaran parejo una combi de unas 2 t por una pista plana, a los 10 s iría a unos 5 km/h, el paso de quien camina rápido, y a los 20 s, a unos 11 km/h, la rapidez de alguien que trota.',
+        'Si tres personas empujaran parejo una combi de unas 2 t por una pista plana, con unos 600 N entre las tres contra unos 300 N de resistencia de las llantas, la cuenta dice que a los 10 s iría a unos 5 km/h, el paso de quien camina rápido, y a los 20 s, a unos 11 km/h, la rapidez de alguien que trota.',
       'Lo que esperarías es que una fuerza que no cambia dé una rapidez que no cambia, igual que cuando caminas a paso parejo y avanzas siempre igual de rápido. ' +
         'Y no es que la pista esté en bajada y la combi se vaya sola, porque en una pista plana pasa lo mismo, y si dejan de empujar, la combi se va frenando.',
       'Mientras el empujón le gane a la resistencia de las llantas, la combi no se queda con una rapidez fija, sino que gana rapidez en cada segundo hasta que se les escapa a quienes la empujan. ' +
@@ -58,7 +61,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'La misma combi empujada con la misma fuerza, a los 5 s, a los 10 s y a los 20 s. Lo que predice la idea de que una fuerza fija da una rapidez fija: va siempre a 5 km/h. Lo que se mide: va a 3 km/h, a 5 km/h y a 11 km/h, cada vez más rápido.',
+      alt: 'La misma combi empujada con la misma fuerza, a los 5 s, a los 10 s y a los 20 s. Lo que predice la idea de que una fuerza fija da una rapidez fija: va siempre a 5 km/h. Lo que se calcula: va a 3 km/h, a 5 km/h y a 11 km/h, cada vez más rápido.',
     },
     pregunta: 'Si en vez de tres personas empujaran seis, cada una con la misma fuerza, ¿crees que a los 10 s la combi iría más rápido, igual o más lento que con tres?',
     ficha: {
@@ -71,6 +74,7 @@
         'Que una persona empuje de manera sostenida con unos 200 N y que la resistencia de rodadura de una combi sea de 1 % a 2 % de su peso (de memoria).',
         'Que una combi (Toyota Hiace) tenga unas 2 t sin pasajeros (de memoria) y que se pueda arrancar empujándola (sirve con caja mecánica).',
         'Que quienes empujan sigan empujando igual al trotar es una idealización: en la práctica el empujón baja cuando corren.',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el texto ahora da el empuje y la resistencia del modelo y el panel derecho dice «Lo que se calcula». Con seis personas (1200 N) y la misma resistencia quedan 900 N netos: más rápido, el triple de aceleración, no el doble.',
       ],
       notas: [
         'La pregunta se puede intentar con el párrafo 3: con el doble de empujón (y el mismo freno de llantas, que ya no cambia) la combi gana rapidez más rápido, más del doble en la cuenta. La clase recoge la relación entre fuerza neta y aceleración.',

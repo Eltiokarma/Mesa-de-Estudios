@@ -50,7 +50,7 @@
   const svg = `<svg viewBox="0 0 520 368" width="520" height="368" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="358" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 'mucho menos', ['Medio litro:', 'un solo corte'])}
-    ${panel(260, 'Lo que se mide', '500 cm³', ['Medio litro:', 'dos cortes'])}
+    ${panel(260, 'Lo que se calcula', '≈ 500 cm³', ['Medio litro:', 'dos cortes'])}
   </svg>`;
 
   return {
@@ -58,9 +58,11 @@
     titulo: '¿Por qué una caja honda y una caja plana, hechas con la misma cartulina, guardan lo mismo?',
     parrafos: [
       ['Para armar una caja sin tapa con un cuadrado de cartulina de 20 cm de lado, se corta un cuadradito igual en cada esquina y se doblan los cuatro bordes hacia arriba. ',
-        'Con cortes de ', corte('5 cm'), ' sale una caja honda de 10 cm de ancho y 5 cm de alto, que se llena con medio litro de arroz, una cantidad que en centímetros cúbicos se escribe así:',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): no hubo prueba con arroz;
+        // los dos volúmenes son cálculo, V(x) = x(20 − 2x)², y el segundo corte es (15 − 5√5)/2 ≈ 1,91 cm.
+        'Con cortes de ', corte('5 cm'), ' sale una caja honda de 10 cm de ancho y 5 cm de alto, que guarda medio litro, una cantidad que en centímetros cúbicos se escribe así:',
         { linea: ['0,5 L = 500 cm³'] },
-        'Con cortes de unos ', corte('1,9 cm'), ' sale una caja plana de unos 16,2 cm de ancho, y en ella también cabe el medio litro de arroz.'],
+        'Con cortes de unos ', corte('1,9 cm'), ' sale una caja plana de unos 16,2 cm de ancho, y la cuenta de su volumen dice que también guarda medio litro.'],
       ['Lo esperable es que un corte más grande dé una caja más honda y, por eso, de más capacidad, de modo que para medio litro habría un solo corte posible. ',
         'Con esa idea en la cabeza, quien busca la caja de medio litro probando cortes con la calculadora se detiene al encontrar el de 5 cm, convencido de que no hay otro.'],
       ['Al agrandar el corte, la caja gana altura pero pierde fondo, y por eso un corte chico y uno grande pueden terminar guardando lo mismo. ',
@@ -69,7 +71,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala de dos cajas sin tapa hechas con la misma cartulina: una honda, con cortes de 5 cm, que guarda 500 cm³, y una plana, con cortes de 1,9 cm. Lo que predice la idea de que un corte más grande da más capacidad: la plana guarda mucho menos. Lo que se mide: la plana también guarda 500 cm³.',
+      alt: 'Dos dibujos con la misma escala de dos cajas sin tapa hechas con la misma cartulina: una honda, con cortes de 5 cm, que guarda 500 cm³, y una plana, con cortes de 1,9 cm. Lo que predice la idea de que un corte más grande da más capacidad: la plana guarda mucho menos. Lo que se calcula: la plana también guarda unos 500 cm³.',
     },
     pregunta: 'Con la misma cartulina de 20 cm de lado, ¿crees que algún corte dará una caja de un litro, es decir, de 1000 cm³?',
     ficha: {
@@ -78,8 +80,8 @@
       choque: 'La idea de «corte más grande, más capacidad» predice un solo corte para medio litro y hay dos: 5 cm y unos 1,9 cm.',
       atajo: 'Probar cortes con la calculadora encuentra el de 5 cm y se detiene; el párrafo 2 lo dice. La regla «más corte, más capacidad» es la idea previa que falla. La fórmula de la cuadrática no alcanza sin antes saber que hay una raíz (5) y bajar el grado, que es tema de la unidad.',
       porVerificar: [
-        'Las dos capacidades son cálculo: 5 · 10² = 500 cm³ y 1,91 · 16,18² ≈ 500 cm³ (con 1,9 cm exactos da unos 499 cm³). Falta armar las dos cajas y llenarlas con medio litro de arroz para decir que «cabe» por medición; el arroz no rellena los rincones como el agua.',
-        'La capacidad máxima, con cortes de unos 3,3 cm, es de unos 593 cm³ (cálculo): por eso la pregunta tiene respuesta «no».',
+        'Las dos capacidades son cálculo: 5 · 10² = 500 cm³ y, con el corte (15 − 5√5)/2 ≈ 1,90983 cm, 500 cm³ (con 1,9 cm exactos da 498,6 cm³). Auditoría de fuentes (30 nov): se quitó la prueba con arroz, que no se hizo, y el panel derecho pasó a «Lo que se calcula» con «≈ 500 cm³».',
+        'La capacidad máxima, con cortes de unos 3,3 cm, es 16000/27 ≈ 592,6 cm³ (cálculo): por eso la pregunta tiene respuesta «no».',
         'Que la cartulina se pueda doblar en bordes de 1,9 cm sin romperse es de memoria.',
       ],
       notas: [

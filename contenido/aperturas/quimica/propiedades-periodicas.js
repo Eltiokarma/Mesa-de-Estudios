@@ -45,7 +45,7 @@
   };
   const svg = `<svg viewBox="0 0 520 384" width="520" height="384" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="374" style="stroke:var(--line)" stroke-width="2"/>
-    ${panel(0, 'Lo que predice', false, ['El oro no se oxida;', 'el hierro, sí'])}
+    ${panel(0, 'Lo que predice', false, ['El oro resiste;', 'el hierro se oxida'])}
     ${panel(260, 'Lo que se mide', true, ['El oro brilla;', 'el hierro se oxida'])}
   </svg>`;
 
@@ -55,25 +55,29 @@
     parrafos: [
       ['En 1987, en Lambayeque, los arqueólogos abrieron la tumba del Señor de Sipán, enterrado hace unos 1700 años, y entre sus joyas encontraron piezas de oro que seguían doradas. ',
         'En cambio, en una ciudad húmeda como Lima, un clavo de hierro que se deja al aire se llena de herrumbre en pocas semanas.'],
-      ['Ya sabes que el oro no se oxida, y esa propiedad se aprovecha: por eso una joya de oro pasa de abuela a nieta sin perder el brillo, y los contactos dorados de una tarjeta SIM llevan una capa delgadísima de oro. ',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el oro resiste mucho la
+      // corrosión en el aire y la humedad de todos los días, pero sí se disuelve en otras condiciones; la energía de
+      // ionización sola no explica la corrosión de un metal (cuentan el medio y la reacción entera).
+      ['Ya sabes que el oro resiste mucho la corrosión en el aire y la humedad de todos los días, y esa propiedad se aprovecha: por eso una joya de oro pasa de abuela a nieta sin perder el brillo, y los contactos dorados de una tarjeta SIM llevan una capa delgadísima de oro. ',
         'Lo que ese dato no dice es por qué, ya que el hierro es mucho más duro que el oro, que en lámina delgada se dobla con los dedos, y aun así es el hierro el que se deshace en herrumbre. ',
-        'Llamar al oro «metal noble» tampoco lo explica, porque solo le pone otro nombre al hecho de que no se oxida.'],
-      ['Para un metal, oxidarse es soltar electrones a otro elemento, como el oxígeno del aire, y los átomos de oro retienen sus electrones con más fuerza que los de hierro. ',
+        'Llamar al oro «metal noble» tampoco lo explica, porque solo le pone otro nombre al hecho de que casi no se corroe.'],
+      ['Para un metal, oxidarse es soltar electrones a otro elemento, como el oxígeno del aire, y cuánto le cuesta hacerlo depende del agua y del aire que lo rodean, pero también de cómo es el átomo de cada metal. ',
         'Lo que le cuesta a un átomo soltar un electrón cambia de un elemento a otro, igual que su tamaño, y de esas propiedades periódicas trata esta unidad.'],
     ],
     figura: {
       antes: 2,
       svg,
-      alt: 'La misma orejera de oro y el mismo clavo de hierro en los dos paneles. Lo que predice la idea de que el oro no se oxida: el oro dorado y el clavo con herrumbre. Lo que se mide: el oro sigue dorado después de unos 1700 años y el clavo se llena de herrumbre en semanas.',
+      alt: 'La misma orejera de oro y el mismo clavo de hierro en los dos paneles. Lo que predice la idea de que el oro resiste la corrosión: el oro dorado y el clavo con herrumbre. Lo que se mide: el oro sigue dorado después de unos 1700 años y el clavo se llena de herrumbre en semanas.',
     },
     pregunta: 'Un átomo de oro tiene 79 protones y uno de hierro, 26. ¿Crees que eso tiene que ver con que el oro retenga sus electrones con más fuerza, o habrá algo más?',
     ficha: {
-      seLleva: 'Que un metal se oxide no depende de lo duro que sea, sino de qué tan fácil sueltan electrones sus átomos, y eso cambia de un elemento a otro.',
+      seLleva: 'Que un metal se oxide no depende de lo duro que sea: depende de su reacción con lo que lo rodea, y en ella cuenta qué tan fácil sueltan electrones sus átomos, que cambia de un elemento a otro.',
       alcance: 'Parcial (núcleo: explicar con una propiedad de las partículas por qué dos materiales envejecen distinto; las tendencias periódicas formales no entran en PISA). Deducción propia.',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición «el oro no se oxida» es correcta y se muestra aplicada (Sipán, joyas, contactos de la tarjeta SIM); lo que queda abierto es por qué, si el hierro es mucho más duro.',
       atajo: 'El atajo «es un metal noble» solo nombra el hecho. Decir que el oro «es más resistente» confunde la dureza con la resistencia a oxidarse. La versión anterior predecía que «lo más duro dura más», así que el hierro duraría más que el oro, algo que nadie cree: era un muñeco de paja y se quitó, igual que «la tumba lo protegió», que dependía de un dato sin confirmar.',
       porVerificar: [
-        'El hallazgo de la tumba del Señor de Sipán en 1987 (Walter Alva) y su antigüedad, de unos 1700 años (de memoria: hacia el siglo III d. C.).',
+        'El hallazgo de la tumba del Señor de Sipán en 1987 (Walter Alva) y su antigüedad, de unos 1700 años (de memoria: hacia el siglo III d. C.). Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el Ministerio de Cultura fecha el hallazgo el 20 de julio de 1987 (gob.pe, 2025). La edad de una pieza no es un ensayo controlado de corrosión.',
+        'Auditoría de fuentes (30 nov): el texto ya no dice «el oro no se oxida» sino que resiste mucho la corrosión en condiciones ordinarias (el oro sí se disuelve en otras: «Gold dissolution: towards understanding of noble metal corrosion», RSC Advances, 2013), y el párrafo 3 ya no iguala retener electrones con no corroerse.',
         'Que en la tumba las piezas de cobre o de cobre dorado salieran con corrosión verde y las de oro, sin corroer (de memoria; conviene confirmarlo con el Museo Tumbas Reales de Sipán o con Alva y otros, «Das Fürstengrab von Sipán», RGZM, Maguncia, 1989, donde se restauraron las piezas). Mientras no se confirme, el texto ya no lo afirma de esa tumba: dice que el oro «seguía dorado», que se sigue de que el oro no se oxida. La doble revisión (27 nov) quitó también la oración del cobre enterrado: no hacía falta y el cobre ya aparece en «Mol y composición».',
         'Que los contactos de las tarjetas SIM lleven un baño delgado de oro (de memoria: es lo común en contactos electrónicos; algunas marcas usan otras aleaciones).',
         'Que un clavo de hierro sin protección se oxide en pocas semanas en el aire húmedo de Lima (lo esperado; el tiempo depende de la humedad y de la sal del aire).',

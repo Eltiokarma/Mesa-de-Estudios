@@ -46,8 +46,10 @@
     unidad: 'quimica.mol-y-composicion',
     titulo: '¿Por qué la tabla le da al cobre una masa de 63,55 u, si ningún átomo de cobre la tiene?',
     parrafos: [
-      ['El Perú es uno de los mayores productores de cobre del mundo, y parte de ese cobre termina en los cables de luz de tu casa. ',
-        'Cuando los químicos miden la masa de los átomos de cobre uno por uno, con un aparato llamado espectrómetro de masas, encuentran solo dos clases: unos de casi 63 unidades de masa atómica (u) y otros de casi 65 u.'],
+      ['El Perú es uno de los mayores productores de cobre del mundo, y parte de ese cobre puede terminar en cables de luz como los de tu casa. ',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): son las dos clases estables
+        // del cobre natural (⁶³Cu y ⁶⁵Cu); hay otras radiactivas. CIAAW: 63,546(3), con variaciones naturales.
+        'Cuando los químicos miden la masa de los átomos de cobre natural uno por uno, con un aparato llamado espectrómetro de masas, encuentran dos clases estables: unos de casi 63 unidades de masa atómica (u) y otros de casi 65 u.'],
       ['En el colegio aprendiste que la masa de un átomo está casi toda en sus protones y neutrones, que se cuentan con números enteros, así que la tabla periódica tendría que darle al cobre 63 o 65. ',
         'Pero la tabla de la pared del salón dice 63,55, y no hay un solo átomo de cobre que tenga esa masa. ',
         'Tampoco es un redondeo ni un error de medición, porque las dos clases de átomo se miden con mucha precisión, en 62,93\u00a0u y 64,93\u00a0u, y ninguna de las dos se redondea a 63,55.'],
@@ -57,7 +59,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'La casilla del cobre de la tabla periódica y, debajo, diez átomos de cobre: siete de 63 u y tres de 65 u. Lo que predice la idea de que la masa es un número entero: la casilla diría 63 o 65. Lo que se mide: la casilla dice 63,55, una masa que no tiene ningún átomo.',
+      alt: 'La casilla del cobre de la tabla periódica y, debajo, diez átomos de cobre en una proporción aproximada: siete de 63 u y tres de 65 u. Lo que predice la idea de que la masa es un número entero: la casilla diría 63 o 65. Lo que se mide: la casilla dice 63,55, una masa que no tiene ningún átomo.',
     },
     pregunta: '¿Crees que el cobre de una mina de Arequipa y el de una mina de Apurímac tendrían el mismo 63,55 de la tabla, si cada uno trae sus dos clases de átomo revueltas?',
     ficha: {
@@ -66,10 +68,10 @@
       choque: 'Si la masa de un átomo es casi un entero (protones más neutrones), la tabla debería decir 63 o 65; dice 63,55, que no es la masa de ningún átomo de cobre.',
       atajo: 'El atajo «es un redondeo o un error de medición» se descarta porque las dos masas se miden con mucha precisión (62,9296 u y 64,9278 u; el texto da 62,93 u y 64,93 u) y ninguna se redondea a 63,55.',
       porVerificar: [
-        'Masas de los isótopos del cobre: cobre-63, 62,9296 u, y cobre-65, 64,9278 u; abundancias de unos 69,2 % y 30,8 % (de memoria; masa atómica 63,546 u).',
+        'Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): CIAAW/IUPAC da para el cobre 62,929597 Da y 64,927790 Da, abundancias de referencia 0,6915 y 0,3085 y peso atómico estándar 63,546(3), con «natural variations» entre muestras. Los siete y tres átomos de la figura son una aproximación visual.',
         'Que el Perú sea uno de los mayores productores de cobre del mundo (de memoria: segundo o tercero en los últimos años; el texto no da el puesto).',
         'Que el cobre de los cables de una casa peruana venga en parte de minas peruanas (lo razonable; el texto dice «parte de ese cobre»).',
-        'Que la abundancia de los isótopos del cobre sea casi la misma en cualquier mina, de Arequipa, de Apurímac o de otro país, que es la respuesta de la pregunta (lo esperado: las variaciones naturales son de milésimas; antes de publicar, confirmarlo con la IUPAC; por eso la tabla puede dar un solo número).',
+        'Que la abundancia de los isótopos del cobre sea casi la misma en cualquier mina, de Arequipa, de Apurímac o de otro país, que es la respuesta de la pregunta (lo esperado: las variaciones naturales son de milésimas; la CIAAW las reconoce, así que la respuesta es «casi el mismo», no exactamente igual).',
       ],
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración (63, 65, 63,55, 62,93 u y 64,93 u son datos). En el párrafo 3, «los químicos cuentan los átomos» y «esa cuenta» mezclaban contar y calcular: «esa cuenta» pasa a «ese cálculo». «Masa» se usa siempre como magnitud y «tabla» siempre es la tabla periódica.',

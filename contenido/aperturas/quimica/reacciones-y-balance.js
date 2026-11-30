@@ -52,11 +52,14 @@
     unidad: 'quimica.reacciones-y-balance',
     titulo: '¿Por qué una bola de virulana pesa más después de quemarse que antes?',
     parrafos: [
-      ['La virulana, la lana de acero con que se lavan las ollas, arde con chispas anaranjadas si le acercas una llama, y queda convertida en un ovillo oscuro que se desmorona entre los dedos. ',
-        'Si la pesas en una balanza de cocina antes y después, la bola quemada marca más que la bola entera, y si todo su hierro llegara a quemarse, la balanza mostraría más o menos este cambio:',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): es una demostración de
+      // laboratorio con lentes y base resistente al calor (RSC/Nuffield, «The combustion of iron wool»); se quitó la
+      // invitación a quemarla en casa, a tocar el residuo y a quemarla dentro de un frasco de vidrio cerrado.
+      ['La virulana, la lana de acero con que se lavan las ollas, arde con chispas anaranjadas cuando se le acerca una llama, y queda convertida en un ovillo oscuro y quebradizo. ',
+        'En una demostración de laboratorio, con lentes de protección y sobre una base que aguanta el calor, la bola se pesa antes y después, y la quemada marca más que la entera; si todo su hierro llegara a quemarse, la balanza mostraría más o menos este cambio:',
         { linea: ['10 g antes → 14 g después'] }],
       ['Todo lo que has visto quemarse predice lo contrario: la leña queda en un puñado de ceniza, la vela se acaba y el papel casi desaparece, así que lo quemado tendría que pesar menos. ',
-        'Tampoco es que el fuego le deje algo suyo encima, porque si la virulana se quema dentro de un frasco bien cerrado, el frasco entero marca en la balanza lo mismo antes y después.'],
+        'Tampoco es que el fuego le deje algo suyo encima, porque cuando la demostración se hace dentro de un recipiente cerrado, el recipiente entero marca en la balanza lo mismo antes y después.'],
       ['Al arder, la virulana no crea materia ni la recibe del fuego, y aun así la balanza marca unos gramos que la bola entera no tenía. ',
         'Escribir cada reacción química de modo que las cuentas de antes y de después cuadren es el trabajo de esta unidad, reacciones químicas y balance.'],
     ],
@@ -65,7 +68,7 @@
       svg,
       alt: 'La misma balanza de cocina con la misma bola de virulana quemada, que antes de quemarse pesaba 10 g. Lo que predice la idea de que lo quemado pesa menos: la balanza marca menos de 10 g. Lo que se mide: la virulana quemada marca más de 10 g.',
     },
-    pregunta: 'Si en el frasco cerrado la balanza marca lo mismo antes y después, ¿de dónde crees que sacó la virulana los gramos que ganó al quemarse?',
+    pregunta: 'Si en el recipiente cerrado la balanza marca lo mismo antes y después, ¿de dónde crees que sacó la virulana los gramos que ganó al quemarse?',
     ficha: {
       seLleva: 'En una reacción química la materia no aparece ni desaparece: se reacomoda en sustancias nuevas, y por eso lo que pesa más o menos después es porque algo entró o salió.',
       alcance: 'Parcial (núcleo del informe PISA para estequiometría: conservación y límites del sistema; el balance de ecuaciones y las redox no entran en PISA).',
@@ -74,7 +77,7 @@
       porVerificar: [
         'Que la virulana quemada marque más en una balanza de cocina (demostración clásica; la ganancia depende de cuánto hierro llega a reaccionar, y con una balanza de 1 g puede hacer falta una bola de varios gramos para que se note).',
         'Que 10 g de hierro pasen a unos 14 g si todo se convierte en óxido (cálculo, no medición: 10 g de Fe dan 14,3 g de Fe₂O₃ o 13,8 g de Fe₃O₄; el texto lo dice en condicional).',
-        'Que en un frasco bien cerrado la masa total no cambie (ley de conservación de la masa; con una balanza de cocina la diferencia no se ve).',
+        'Que en un recipiente cerrado la masa total no cambie (ley de conservación de la masa); allí el oxígeno encerrado limita cuánto hierro se oxida, así que no se traslada a él el aumento de 4 g. Verificado (auditoría de fuentes, 30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): RSC/Nuffield presenta la combustión de lana de hierro como demostración docente, «Wear eye protection throughout».',
         'Que «virulana» se entienda en todo el Perú como lana de acero para lavar ollas (de memoria: es una marca que se volvió nombre común; el texto la presenta como «la lana de acero»).',
       ],
       notas: [

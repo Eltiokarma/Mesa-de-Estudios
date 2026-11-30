@@ -42,6 +42,8 @@ Un archivo por unidad, aparte de la teoría (para no chocar con quien edita la t
 
 - Título en pregunta (termina en «?»), 3 o 4 párrafos, oraciones de al menos 10 palabras, coma decimal, sin raya.
 - La figura tiene dos paneles con sus rótulos «Lo que predice» y «Lo que se mide» y pasa por la pieza o el SVG sin NaN.
+  Si no hubo medición (una cuenta, un modelo, una deducción), el panel derecho dice «Lo que se calcula» o «Lo que se
+  deduce» (auditoría de fuentes, 30 nov, `docs/investigacion/verificacion-mundo-2/aperturas.md`).
 - No delata: la apertura no contiene la respuesta de ninguna Predice ni misión de la unidad (misma comprobación que el
   glosario y Lee).
 - La ficha está completa (`seLleva` incluido); `porVerificar` lista los datos de memoria.

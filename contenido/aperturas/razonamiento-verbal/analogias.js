@@ -66,6 +66,7 @@
       atajo: 'Pensar que es un problema de geografía que se arregla con un mapa: el mapa dice dónde está cada cosa, pero no cuál de las dos relaciones pide el par. La trampa del tema (los dos pares hablan de capitales y países) se descarta en el párrafo 3 sin usar la oración de la misión de la idea 1.',
       porVerificar: [
         'Constitución Política del Estado Plurinacional de Bolivia (2009), artículo 6: «Sucre es la Capital de Bolivia». Que el Gobierno y la Asamblea Legislativa Plurinacional funcionen en La Paz no lo dice la Constitución: es la práctica desde fines del siglo XIX (sede de gobierno de hecho; de memoria). El Tribunal Supremo de Justicia sí está en Sucre. Por eso el texto atribuye a la Constitución solo la capital.',
+        'Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md), CONFIRMADO: Embajada de Bolivia en Canadá, «Datos generales»: «La Sede de Gobierno es la ciudad de La Paz». Si se agrega la ciudad más poblada, dar ciudad o área urbana, fuente y fecha.',
         'Que en Lima funcionen el Gobierno, el Congreso y la Corte Suprema del Perú.',
         '«A varias horas de viaje»: Sucre y La Paz están a unos 400 km en línea recta y a más de 10 horas por carretera (de memoria).',
         'Que Santa Cruz de la Sierra sea la ciudad más poblada de Bolivia (respuesta de la pregunta guía; de memoria).',

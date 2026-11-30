@@ -81,8 +81,11 @@ for (const [curso, archivo] of archivos) {
     assert.ok(f && typeof f.svg === 'string' && /^\s*<svg\b[\s\S]*<\/svg>\s*$/.test(f.svg), 'figura: { svg } con un <svg> entero');
     const tf = textoSVG(f.svg);
     // En razonamiento verbal el choque es entre dos lecturas de un texto: sus paneles pueden ser «Lo que se entiende» y «Lo que dice».
-    const [rIzq, rDer] = curso === 'razonamiento-verbal' && tf.includes('Lo que se entiende') ? ['Lo que se entiende', 'Lo que dice'] : ['Lo que predice', 'Lo que se mide'];
-    assert.ok(tf.includes(rIzq) && tf.includes(rDer), `figura: dos paneles rotulados «${rIzq}» y «${rDer}»`);
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): cuando no hubo medición (una
+    // cuenta, un modelo, una deducción), el panel derecho dice «Lo que se calcula» o «Lo que se deduce», no «Lo que se mide».
+    const DER = ['Lo que se mide', 'Lo que se calcula', 'Lo que se deduce'];
+    const [rIzq, rDer] = curso === 'razonamiento-verbal' && tf.includes('Lo que se entiende') ? ['Lo que se entiende', 'Lo que dice'] : ['Lo que predice', DER.find(r => tf.includes(r)) || DER[0]];
+    assert.ok(tf.includes(rIzq) && tf.includes(rDer), `figura: dos paneles rotulados «${rIzq}» y «${DER.join('», «')}»`);
     assert.ok(!/NaN|undefined|Infinity/.test(f.svg), 'figura: el SVG trae NaN o undefined');
     assert.ok(Number.isInteger(f.antes) && f.antes >= 1 && f.antes < def.parrafos.length, 'figura.antes: el párrafo después del que va (no el último)');
     assert.ok(f.alt && f.alt.length > 40, 'figura.alt: el texto alternativo cuenta el choque');
