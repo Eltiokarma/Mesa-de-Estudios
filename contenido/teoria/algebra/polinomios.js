@@ -109,15 +109,19 @@
   // años). Paquetes-año = paquetes al día × años de fumar. Ejemplo propio: 1 · 12 + 2 · 5 = 22; pregunta: 0,5 · 30 + 1 · 3
   // = 18, que no llega a 20 (con 4 años saldría 19, pero «1 · 4 = 4» trae la Predice de la idea 3). Errores: sumar
   // paquetes con años (34,5), mezclar las etapas ((0,5 + 1)(30 + 3) = 49,5) y contar solo los años (33).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): un paquete son 20
+  // cigarrillos; el examen es una tomografía de baja dosis, tras conversarlo con el médico; «paquetes-año» es una unidad,
+  // no una parte literal: se suman porque miden lo mismo en la misma unidad, como dos términos semejantes. El ajuste
+  // editorial del tabaco queda para Gerson.
   const MUNDO_SEMEJANTES = (() => {
     const e1 = 1 * 12, e2 = 2 * 5, q1 = 0.5 * 30, q2 = 1 * 3;
     return {
       hecho: 'Los médicos suman paquetes-año para decidir quién se examina',
       parrafos: [
-        'Para saber cuánto humo de tabaco recibieron los pulmones de una persona, los médicos multiplican los paquetes que fumaba al día por los años que lo hizo. Ese producto se mide en paquetes-año, y dos paquetes diarios durante 10 años dan lo mismo que un paquete diario durante 20.',
-        ['Si alguien fumó 1 paquete al día durante 12 años y después 2 paquetes durante 5 años, cada etapa da un término con la misma parte literal, y por eso se suman:',
+        'Para saber cuánto humo de tabaco recibieron los pulmones de una persona, los médicos multiplican los paquetes de 20 cigarrillos que fumaba al día por los años que lo hizo. Ese producto se mide en paquetes-año, y dos paquetes diarios durante 10 años dan lo mismo que un paquete diario durante 20.',
+        ['Si alguien fumó 1 paquete al día durante 12 años y después 2 paquetes durante 5 años, cada etapa da un término en la misma unidad, como dos términos semejantes, y por eso se suman:',
           { linea: [P1(`${e1} paquetes-año`), ' + ', P2(`${e2} paquetes-año`), ' = ', RES(`${e1 + e2} paquetes-año`)] }],
-        ['En Estados Unidos, desde 2021 se recomienda una tomografía de pulmón cada año a quien tiene de 50 a 80 años y suma 20 paquetes-año o más, si todavía fuma o lo dejó hace menos de 15 años.'],
+        ['En Estados Unidos, desde 2021 se recomienda, tras conversarlo con el médico, una tomografía de pulmón de baja dosis cada año a quien tiene de 50 a 80 años y suma 20 paquetes-año o más, si todavía fuma o lo dejó hace menos de 15 años.'],
       ],
       pregunta: {
         texto: 'Otra persona fumó medio paquete al día durante 30 años y después 1 paquete al día durante 3 años. ¿Cuántos paquetes-año suma?',
@@ -132,7 +136,7 @@
         ],
         porque: `Cada etapa da paquetes-año: 0,5 · 30 = ${f(q1)} y 1 · 3 = ${f(q2)}. Son términos semejantes, así que se suman: ${f(q1)} + ${f(q2)} = ${f(q1 + q2)}, menos de 20.`,
       },
-      fuente: 'USPSTF, «Lung Cancer: Screening» (JAMA, 2021): 50 a 80 años y 20 paquetes-año o más.',
+      fuente: 'USPSTF, «Lung Cancer: Screening» (9 mar 2021): tomografía de baja dosis a los 50 a 80 años con 20 paquetes-año o más.',
     };
   })();
 
@@ -141,6 +145,10 @@
   // Oscillator Temperature Drift»). El atraso, en millonésimas (ppm), es 0,034 (T − 25)²; 1 ppm son 0,0864 s por día.
   // A −5 °C: 900 · 0,034 = 30,6 ppm, unos 2,6 s por día. Pregunta: −15 °C → (−40)² = 1600 → 54,4 ppm (unos 4,7 s por
   // día). Errores: elevar sin paréntesis y cambiar el signo (−54,4) y perder el signo de −15 ((15 − 25)² = 100 → 3,4).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): el modelo es el de un
+  // cristal ideal sin compensación, calibrado a 25 °C (los reales tienen tolerancia y su punto de vuelta va de 20 a
+  // 30 °C). La pregunta ya no pone el cristal en un congelador, para no invitar a meter un reloj ahí. SENAMHI respalda
+  // las heladas de Puno; −5 °C y −15 °C son situaciones supuestas.
   const MUNDO_VALOR = (() => {
     const at = T => 0.034 * (T - 25) ** 2, dia = ppm => ppm * 0.0864;
     const T1 = -5, T2 = -15;
@@ -163,7 +171,7 @@
     return {
       hecho: 'Con frío, un reloj de cuarzo se atrasa',
       parrafos: [
-        'Un reloj de pulsera de cuarzo cuenta el tiempo con un cristal diminuto que vibra 32 768 veces por segundo. El fabricante lo corta para que acierte a 25 °C, y a cualquier otra temperatura vibra un poco más lento, así que el reloj se atrasa.',
+        'Un reloj de pulsera de cuarzo cuenta el tiempo con un cristal diminuto que vibra 32 768 veces por segundo. En un modelo ideal, el cristal acierta a 25 °C, y a cualquier otra temperatura vibra un poco más lento, así que el reloj se atrasa.',
         ['Las hojas técnicas del cristal dan el atraso, en millonésimas, con un polinomio en la temperatura T:',
           { linea: ['atraso = 0,034 · (', VXM('T'), ' − 25)²'] },
           'Para un reloj que pasa la noche afuera en una helada de Juliaca, a −5 °C, la T se cambia por −5 con su signo:',
@@ -172,7 +180,7 @@
       ],
       figura: { svg, alt: 'Una parábola del atraso del cristal según su temperatura: vale 0 a 25 °C y sube hacia los dos lados; a −5 °C marca 30,6 millonésimas.' },
       pregunta: {
-        texto: 'Dentro de un congelador, el cristal está a −15 °C. ¿Cuántas millonésimas se atrasa según 0,034 · (T − 25)²?',
+        texto: 'En una helada más fuerte, el cristal llega a −15 °C. ¿Cuántas millonésimas se atrasa según 0,034 · (T − 25)²?',
         opciones: [
           { id: 'c', texto: `${f(at(T2), 1)}: se atrasa`, correcta: true },
           { id: 'signo', texto: `−${f(at(T2), 1)}: se adelanta`, error: 'TAL-NEG-POT',
@@ -182,7 +190,7 @@
         ],
         porque: `T se cambia por −15 con su signo: (−15 − 25)² = (−40)² = 1600, y 0,034 · 1600 = ${f(at(T2), 1)} millonésimas, unos ${f(dia(at(T2)), 1)} s por día.`,
       },
-      fuente: 'Hoja técnica de cristales de 32 768 Hz CTS TF32 (−0,034 ppm/°C², 25 °C) y nota de Microchip sobre su deriva.',
+      fuente: 'CTS, hoja técnica TF32 de cristales de 32 768 Hz (−0,034 ppm/°C², vuelta a 25 °C); SENAMHI, guía climática de Puno.',
     };
   })();
 
@@ -190,6 +198,8 @@
   // y el volumétrico (DHL, «How to calculate volumetric weight» y «Chargeable weight»; su ejemplo: 50 × 40 × 30 cm da
   // 12 kg). El término l · a · h tiene grado 3: con las tres medidas al doble, 2 · 2 · 2 = 8 veces (96 kg). Pregunta: solo
   // el largo al triple → GR(l) = 1 → 36 kg. Errores: 27 veces (324 kg, todo el grado) y al cuadrado (108 kg).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): lo que se multiplica por
+  // ocho es el peso volumétrico; el peso que se cobra es el mayor de los dos, y la tarifa no es por fuerza proporcional.
   const MUNDO_GRADOS = (() => {
     const pv = (l, a, h) => l * a * h / 5000;
     const v1 = pv(50, 40, 30), v2 = pv(100, 80, 60), v3 = pv(150, 40, 30);
@@ -212,7 +222,7 @@
           { linea: ['peso volumétrico = l · a · h ÷ 5000'] },
           `Una caja de 50 × 40 × 30 cm da ${f(v1)} kg, y con las tres medidas al doble cada una aporta un factor 2:`,
           { linea: [`2 · 2 · 2 · ${f(v1)} kg = `, RES(`${f(v2)} kg`)] },
-          'Así, una caja del doble de cada lado se cobra como si pesara ocho veces más.'],
+          'Así, una caja del doble de cada lado tiene un peso volumétrico ocho veces mayor.'],
       ],
       figura: { svg, alt: `Dos cajas: una de 50 por 40 por 30 cm, de ${f(v1)} kg de peso volumétrico, y otra del doble de cada lado, de ${f(v2)} kg.` },
       pregunta: {
@@ -226,7 +236,7 @@
         ],
         porque: `En l · a · h, el largo tiene exponente 1: su grado relativo es 1. Si solo el largo se triplica, el peso volumétrico se triplica: 3 · ${f(v1)} kg = ${f(v3)} kg.`,
       },
-      fuente: 'DHL Express, «How to calculate volumetric weight»: largo × ancho × alto (cm) ÷ 5000.',
+      fuente: 'DHL: peso volumétrico = largo × ancho × alto (cm) ÷ 5000; DHL Express Perú: se cobra el mayor de los dos pesos.',
     };
   })();
 
@@ -235,26 +245,29 @@
   // 'glyf', 'CFF ' and CFF2 tables»; Apple, TrueType Reference Manual, apéndice E). Una cúbica puede tener un punto de
   // inflexión y una cuadrática no (FreeType, «Glyph Conventions», VI). Un polinomio completo de grado n tiene n + 1
   // coeficientes, uno por punto. Pregunta: grado 3 → 4 puntos. Errores: olvidar t⁰ (3) y contar solo los extremos (2).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): un tramo curvo se define
+  // con tres o cuatro puntos, pero no se «guarda» así literalmente (hay tramos rectos, extremos compartidos y puntos que
+  // TrueType deduce en el medio). «Se guarda» pasa a «se define», y se habla de tramos curvos.
   const MUNDO_COMPLETO = (() => ({
     hecho: 'Las letras de tu celular se dibujan con polinomios',
     parrafos: [
-      'Cada letra que ves en la pantalla se guarda como un contorno hecho de tramos de curva, y el celular los dibuja del tamaño que le pidas. En las fuentes TrueType cada tramo es una curva de grado 2; en las de PostScript, una de grado 3, que puede doblarse en forma de S.',
+      'Cada letra que ves en la pantalla se guarda como un contorno hecho de tramos de curva, y el celular los dibuja del tamaño que le pidas. En las fuentes TrueType cada tramo curvo es de grado 2; en las de PostScript, de grado 3, y puede doblarse en forma de S.',
       ['Si t marca cuánto del tramo se ha recorrido, un polinomio completo de grado 2 en t tiene tres términos, y cada uno necesita su número aunque valga 0:',
         { linea: [P1('a'), 't² + ', P1('b'), 't + ', P1('c'), '   →   ', RES('3 puntos')] },
-        'Por eso cada tramo de TrueType se guarda con tres puntos: los dos extremos y uno que dice hacia dónde se dobla la curva.'],
+        'Por eso un tramo curvo de TrueType se define con tres puntos: los dos extremos y uno que dice hacia dónde se dobla la curva.'],
     ],
     pregunta: {
-      texto: 'Un tramo de una fuente PostScript es una curva de grado 3 en t. ¿Con cuántos puntos se guarda?',
+      texto: 'Un tramo de una fuente PostScript es una curva de grado 3 en t. ¿Con cuántos puntos se define?',
       opciones: [
         { id: 'c', texto: '4 puntos', correcta: true },
         { id: 'sin-t0', texto: '3 puntos', error: 'PO9',
           siFuera: 'Bien contar t³, t² y t. Pero falta t⁰, el término sin t: un polinomio completo de grado 3 tiene 3 + 1 términos.' },
         { id: 'extremos', texto: '2 puntos', error: 'PO1',
-          siFuera: 'Bien los dos extremos del tramo. Pero un polinomio completo de grado 3 tiene cuatro coeficientes, y cada uno pide su punto.' },
+          siFuera: 'Bien los dos extremos del tramo. Pero un polinomio completo de grado 3 tiene cuatro coeficientes, y hacen falta tantos puntos como coeficientes.' },
       ],
-      porque: 'Un polinomio completo de grado 3 tiene 3 + 1 = 4 términos, de t³ a t⁰, así que el tramo se guarda con 4 puntos: los extremos y dos que lo doblan.',
+      porque: 'Un polinomio completo de grado 3 tiene 3 + 1 = 4 términos, de t³ a t⁰, así que el tramo se define con 4 puntos: los extremos y dos que lo doblan.',
     },
-    fuente: 'Microsoft, especificación OpenType: TrueType usa curvas de grado 2 y CFF, de grado 3; FreeType, «Glyph Conventions».',
+    fuente: 'FreeType, «Glyph Conventions», VI: tramos de grado 2 en TrueType y de grado 3 en PostScript; especificación OpenType.',
   }))();
 
   // Idea 5. Tanaka, Monahan y Seals, «Age-predicted maximal heart rate revisited» (J Am Coll Cardiol 2001;37:153-156):
@@ -262,22 +275,25 @@
   // 220 − edad. Las dos dan 180 a los 40 años; a los 16, 204 y 196,8. Pregunta: cuál es idéntica a 208 − 0,7e (el mismo
   // polinomio en otro orden). Errores: coincidir en un valor (220 − e), los mismos números con otros signos (0,7e − 208)
   // y otro término independiente (207 − 0,7e, que es la de Gellish y otros, 2007).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): el estudio de Tanaka es
+  // de adultos sanos: el ejemplo pasa de 16 a 60 años (220 − 60 = 160; 208 − 0,7 · 60 = 166), y se dice que son
+  // estimaciones para adultos, no límites personales.
   const MUNDO_IGUALDAD = (() => {
     const fox = e => 220 - e, tan = e => 208 - 0.7 * e;
     return {
       hecho: 'Dos fórmulas del pulso máximo solo coinciden a los 40',
       parrafos: [
-        'Los relojes deportivos y los entrenadores estiman cuántos latidos por minuto puede dar tu corazón como máximo, y con ese número arman las zonas de entrenamiento. La fórmula más conocida es 220 − e, con e, la edad en años, y en 2001 un estudio con datos de 18 712 personas propuso 208 − 0,7e.',
+        'Los relojes deportivos y los entrenadores estiman cuántos latidos por minuto puede dar tu corazón como máximo, y con ese número arman las zonas de entrenamiento. La fórmula más conocida es 220 − e, con e, la edad en años, y en 2001 un estudio con datos de 18 712 adultos sanos propuso 208 − 0,7e.',
         ['A los 40 años, las dos fórmulas dan el mismo número:',
           { linea: [P1('220 − 40'), ` = ${f(fox(40))}   ·   `, P2('208 − 0,7 · 40'), ` = ${f(tan(40))}`] },
-          `Aun así, no son idénticas: el coeficiente de e es −1 en una y −0,7 en la otra, y los términos sin e también son distintos. A los 16 años, la primera da ${f(fox(16))} y la segunda, ${f(tan(16), 1)}, así que el reloj te pone metas distintas.`],
+          `Aun así, no son idénticas: el coeficiente de e es −1 en una y −0,7 en la otra, y los términos sin e también son distintos. A los 60 años, la primera da ${f(fox(60))} y la segunda, ${f(tan(60), 1)}: son estimaciones para adultos, no el límite de una persona.`],
       ],
       pregunta: {
         texto: '¿Cuál de estas fórmulas es idéntica a 208 − 0,7e, la del estudio de 2001?',
         opciones: [
           { id: 'c', texto: '−0,7e + 208', correcta: true },
           { id: 'un-valor', texto: '220 − e, porque a los 40 dan lo mismo', error: 'TAL-UNVALOR',
-            siFuera: 'Bien que a los 40 años las dos dan 180. Pero sus coeficientes en e son distintos, −1 y −0,7: a los 16 ya se separan.' },
+            siFuera: 'Bien que a los 40 años las dos dan 180. Pero sus coeficientes en e son distintos, −1 y −0,7: a los 60 ya se separan.' },
           { id: 'signos', texto: '0,7e − 208, con los mismos números', error: 'TAL-SIGNO',
             siFuera: 'Bien los mismos números. Pero cambiaron los signos: en 0,7e − 208, la e lleva 0,7 y no −0,7, y el término sin e es −208.' },
           { id: 'indep', texto: '207 − 0,7e, con el mismo coeficiente en e', error: 'TAL-COEF',
@@ -285,7 +301,7 @@
         ],
         porque: 'Dos polinomios son idénticos si tienen el mismo coeficiente en cada potencia: −0,7e + 208 lleva −0,7 en e y 208 sin e, solo que escrito en otro orden.',
       },
-      fuente: 'Tanaka, Monahan y Seals, J Am Coll Cardiol (2001): 208 − 0,7 · edad, con 18 712 personas.',
+      fuente: 'Tanaka, Monahan y Seals, J Am Coll Cardiol 37 (2001): 208 − 0,7 · edad, con 18 712 adultos sanos.',
     };
   })();
 
@@ -293,6 +309,8 @@
   // columna de Scientific American (1978). Sus polinomios (x + 2x² + 2x³ + x⁴)(x + x³ + x⁴ + x⁵ + x⁶ + x⁸) dan el mismo
   // producto que (x + x² + … + x⁶)², así que cada suma sale igual de seguido (aquí se comprueba con el código: 1, 2, 3, 4,
   // 5, 6, 5, 4, 3, 2, 1 maneras para las sumas del 2 al 12). Pregunta: dos fichas con 1 y 2 → (x + x²)² = x² + 2x³ + x⁴.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): confirmado; la fuente
+  // suma la página del propio George Sicherman, con la historia de su carta de 1977.
   const MUNDO_PRODUCTO = (() => {
     const maneras = (A, B) => { const o = {}; for (const a of A) for (const b of B) o[a + b] = (o[a + b] || 0) + 1; return o; };
     const comun = maneras([1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]), sich = maneras([1, 2, 2, 3, 3, 4], [1, 3, 4, 5, 6, 8]);
@@ -320,7 +338,7 @@
         ],
         porque: 'Cada término por cada término: x · x = x², x · x² y x² · x dan 2x³, y x² · x² = x⁴. La suma 3 sale de dos maneras; 2 y 4, de una.',
       },
-      fuente: 'M. Gardner, «Mathematical Games», Scientific American (1978): los dados de George Sicherman.',
+      fuente: 'M. Gardner, «Mathematical Games», Scientific American (febrero de 1978); G. Sicherman, «Sicherman Dice».',
     };
   })();
 
