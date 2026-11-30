@@ -403,10 +403,13 @@
   const MUNDO_LEY = {
     hecho: 'El arsénico del agua se cuela donde va el fósforo',
     parrafos: [
-      'En varios pozos de Juliaca, el agua trae arsénico disuelto, aunque se vea limpia. Los análisis de esos pozos han medido más arsénico que el límite de 10 µg/L que fija la Organización Mundial de la Salud, y en algunos, varias veces ese límite.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): se identifica el estudio (Huillca y Apaza, UPeU,
+      // 2019: 0,108 y 0,106 mg/L en dos de diez pozos de Nueva Jerusalén) sin mezclarlo con otros, y se distingue arsenito
+      // de arseniato: el parecido con el fosfato es del arseniato y es uno de sus modos de dañar, no toda la toxicidad.
+      'En la Asociación Nueva Jerusalén, en Juliaca, una tesis de la Universidad Peruana Unión (2019) halló arsénico en el agua de pozo. En dos de los diez pozos midió 106 y 108 µg/L, más de diez veces el límite de 10 µg/L que fija la Organización Mundial de la Salud, aunque el agua se vea limpia.',
       ['Tus células guardan la energía de los alimentos con ayuda del fosfato, que lleva fósforo. El arsénico está en la columna del fósforo, justo debajo de él:',
         { linea: [Z, ' (P) = ', Pz(15), SEP, Z, ' (As) = ', Pz(33), SEP, Gr('grupo 15'), ': los dos'] },
-        'En el agua forma arseniato, tan parecido al fosfato que las células lo usan en su lugar; pero el arseniato no guarda la energía, y beber esa agua por años enferma.'],
+        'En el agua, el arsénico forma arsenito o arseniato, y el arseniato se parece tanto al fosfato que las células lo toman en su lugar: así guardan mal la energía.'],
     ],
     figura: TABLA({ marcas: {}, periodos: 4, columna: { grupo: 15, color: 'h' }, resaltar: [{ Z: 15 }, { Z: 33 }], rotulo: 'P (15) y, debajo, As (33)' }),
     pregunta: {
@@ -420,7 +423,7 @@
       ],
       porque: 'El estroncio está en la columna del calcio, el grupo 2, y los elementos de una misma columna se portan parecido. Por eso el cuerpo lo lleva a los huesos como si fuera calcio.',
     },
-    fuente: 'Arsénico en pozos de Juliaca: OPS/CEPIS y tesis de la UPeU (2019); límite: OMS; arseniato: Finnegan y Chen (2012); estroncio: ATSDR.',
+    fuente: 'Arsénico en Nueva Jerusalén, Juliaca: Huillca y Apaza, UPeU (2019); límite: OMS; arseniato: Finnegan y Chen (2012); estroncio: ATSDR.',
   };
   const TIRA8 = { vista: 'tira', desde: 3, hasta: 20, porFila: 8, cabeza: true };
   const ley = {
@@ -846,12 +849,15 @@
   // grupo IVA» no respondía a «¿por qué podría hacer el mismo trabajo?»: ahora es el error de creer que un nivel más da
   // más electrones de valencia, con el mismo código.
   const MUNDO_UBICACION = {
-    hecho: 'El sodio de la sal reemplaza al litio en baterías',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la batería del celular es de ion-litio, no de litio
+    // metálico: el litio viaja como Li⁺ entre los electrodos y por el circuito pasa un electrón por cada ion (Argonne).
+    // Las baterías de sodio de CATL no ponen sal en la misma celda: son otra batería, de ion-sodio.
+    hecho: 'El sodio de la sal también sirve para baterías',
     parrafos: [
-      'La batería de tu celular es de litio: cuando la usas, sus átomos de litio sueltan electrones que recorren el circuito, y cuando la cargas los recuperan. En 2025, la empresa china CATL presentó baterías de sodio para autos eléctricos, porque el sodio, el mismo de la sal común, abunda mucho más que el litio.',
+      'En la batería de ion-litio del celular, el litio viaja como ion Li⁺ de un lado al otro, y por el circuito pasa un electrón por cada ion. En 2025, la empresa china CATL presentó baterías de ion-sodio para autos eléctricos, porque el sodio, el mismo de la sal común, abunda mucho más que el litio.',
       ['El sodio puede hacer el trabajo del litio porque su configuración termina igual, con un electrón en el nivel más alto:',
         { linea: ['Li: 1s² ', Ee('2s¹'), SEP, 'Na: [Ne] ', Ee('3s¹')] },
-        'Los dos tienen un electrón de valencia y un solo punto de Lewis, así que van en el grupo IA y sueltan ese electrón del mismo modo. El sodio está un periodo más abajo porque tiene un nivel más.'],
+        'Los dos tienen un electrón de valencia y un solo punto de Lewis, así que van en el grupo IA y los dos forman un ion +1. El sodio está un periodo más abajo porque tiene un nivel más.'],
     ],
     figura: { svg: SVG_LITIO_SODIO, alt: 'Las casillas del litio (1s² 2s¹, periodo 2) y del sodio ([Ne] 3s¹, periodo 3), cada una con un solo punto de Lewis arriba; abajo dice que los dos van en el grupo IA.' },
     pregunta: {
@@ -863,9 +869,9 @@
         { id: 'nivel', texto: 'Tiene un nivel más que el sodio, así que suelta más electrones', error: 'QM-NIVEL-GRUPO',
           siFuera: 'Es cierto que el potasio tiene un nivel más que el sodio, y por eso va un periodo más abajo. Pero en su nivel más alto tiene un solo electrón, el 4s¹, el único que suelta, como el litio.' },
       ],
-      porque: 'En la batería, el litio suelta su único electrón de valencia. El potasio, [Ar] 4s¹, también tiene uno solo en su nivel más alto, y por eso va en el grupo IA, con el litio y el sodio.',
+      porque: 'En la batería, el litio viaja como Li⁺, sin su único electrón de valencia. El potasio, [Ar] 4s¹, también tiene uno solo en su nivel más alto: forma K⁺ y va en el grupo IA.',
     },
-    fuente: 'Baterías de sodio Naxtra: CATL (abril de 2025), en SCMP y S&P Global Mobility; abundancia del sodio y del litio: USGS.',
+    fuente: 'Baterías de ion-litio: Argonne National Laboratory; baterías de sodio Naxtra: CATL (21 de abril de 2025); abundancias: USGS.',
   };
   const yodo = 53;
   const ubicacion = {
@@ -1247,11 +1253,14 @@
   const MUNDO_BLOQUES = {
     hecho: 'El neodimio de los imanes cuesta separarlo de su vecino',
     parrafos: [
-      'Los imanes más fuertes que se fabrican son de neodimio, hierro y boro, y van en los celulares, en los motores de los autos eléctricos y en los aerogeneradores. Los imanes de un aerogenerador gigante pueden llevar hasta unos 300 kg de neodimio.',
-      'El neodimio sale de la roca mezclado con el praseodimio, su vecino de número, y para separarlos hay que repetir decenas de veces un mismo proceso.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): «imanes permanentes» (hay electroimanes más fuertes);
+      // sin las «decenas» de etapas, que no se verificaron; y la separación Pr/Nd se explica con sus iones 3+ de tamaño casi
+      // igual, no solo con los dos electrones 6s del átomo neutro.
+      'Los imanes permanentes más fuertes que se fabrican son de neodimio, hierro y boro, y van en los celulares, en los motores de los autos eléctricos y en los aerogeneradores. Los imanes de un aerogenerador gigante pueden llevar hasta unos 300 kg de neodimio.',
+      'El neodimio sale de la roca mezclado con el praseodimio, su vecino de número, y separar uno del otro es uno de los pasos más trabajosos de su refinación.',
       ['Los dos están en el bloque f, porque su último electrón cae en el 4f, y su nivel más alto es el 6:',
         { linea: ['Pr: [Xe] ', Ee('6s²'), ' 4f³', SEP, 'Nd: [Xe] ', Ee('6s²'), ' 4f⁴'] },
-        'El electrón en que se diferencian queda dos niveles por dentro, en el nivel 4. Afuera, donde el átomo se une con otros, los dos tienen los mismos dos electrones, y por eso se portan casi igual.'],
+        'El electrón en que se diferencian queda dos niveles por dentro, en el nivel 4. Al reaccionar, los dos forman iones 3+ de tamaño casi igual, y por eso se portan casi igual.'],
     ],
     figura: { svg: SVG_PR_ND, alt: 'Las casillas del praseodimio (59) y del neodimio (60): las dos llevan afuera 6s² en violeta, y por dentro una tiene 4f³ y la otra 4f⁴.' },
     pregunta: {
@@ -1265,7 +1274,7 @@
       ],
       porque: 'El periodo es el nivel más alto con electrones, el 6, y el bloque es el subnivel donde cae el último electrón, el 4f. Por eso el europio va con el neodimio en el bloque f.',
     },
-    fuente: 'Imanes de neodimio (hasta 320 kg en un aerogenerador gigante): USGS; separación Pr/Nd: Mining (2023); configuraciones: NIST.',
+    fuente: 'Imanes de neodimio (hasta 320 kg en un aerogenerador gigante): USGS; configuraciones: NIST.',
   };
   const bloquesT = {
     id: 'bloques-transicion',
@@ -1633,7 +1642,8 @@
       ],
       porque: 'El aluminio está a la izquierda de la escalera, con los metales, y los metales pierden electrones. En la pila se los da al oxígeno del aire, que es un no metal y los gana, como con el zinc.',
     },
-    fuente: 'Pilas de zinc y aire de los audífonos: Energizer, manual de aplicación; preguntas frecuentes de Costco y Beltone.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente del fabricante (Panasonic: esperar unos 60 s).
+    fuente: 'Pilas de zinc y aire de los audífonos: Panasonic Energy, «Zinc Air Technologies»; Energizer, manual de aplicación.',
   };
   const metales = {
     id: 'metales-no-metales',
