@@ -473,16 +473,23 @@
   // Mesa de Gerson (29 nov): fuera el accidente del 737 MAX de Lion Air y todo lo que gire en torno a accidentes con
   // muertos. Queda solo el principio: el voto de tres sensores y el reparto de los ocho casos con (a + b)³. El A330 queda
   // como ejemplo de avión con tres sensores; el informe del QF72 se cita solo por la lógica del valor del medio.
+  // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 20): el informe
+  // del ATSB describe comparaciones con la mediana para comprobar la coherencia (con umbral y duración), no que la orden
+  // de vuelo use siempre la mediana («The FCPC software did not use the median as the AOA value for computing flight
+  // control orders») ni que un fallo quede siempre neutralizado. El hecho dice ahora lo comprobado (tres sensores que se
+  // comparan; la lectura que se aleja queda marcada) y la cuenta con (a + b)³ se presenta como modelo ideal del voto de
+  // dos contra uno («si el avión votara…»). Cuentas sin cambio: 3ab² + b³ con b = 0,001 ≈ 3,0 · 10⁻⁶; con b = 0,01,
+  // 2,98 · 10⁻⁴.
   const MUNDO_CUBO = (() => {
     const b = 0.001, a = 1 - b, voto = 3 * a * b * b + b ** 3;
     const b2 = 0.01, a2 = 1 - b2, voto2 = 3 * a2 * b2 * b2 + b2 ** 3;
     return {
-      hecho: 'Por qué un avión lleva tres sensores que votan',
+      hecho: 'Por qué un avión lleva tres sensores que se comparan',
       parrafos: [
-        'Aviones como el Airbus A330 llevan tres sensores del ángulo con que el ala corta el aire, y sus computadoras comparan cada lectura con el valor del medio de las tres. Si una lectura se aleja de ese valor, la descartan, de modo que un solo sensor dañado no alcanza para engañar al avión.',
+        'Aviones como el Airbus A330 llevan tres sensores del ángulo con que el ala corta el aire, y sus computadoras comparan cada lectura con el valor del medio de las tres. Si una lectura se aleja de las otras dos más de lo permitido durante cierto tiempo, queda marcada como sospechosa.',
         ['Si cada sensor funciona con probabilidad ', T1('a'), ' y falla con ', T2('b'), ', los tres reparten los casos en las ocho piezas del cubo:',
           { linea: ['(', T1('a'), ' + ', T2('b'), ')³ = ', T1('a'), '³ + ', PM('3a²b'), ' + 3', T1('a'), T2('b'), '² + ', T2('b'), '³ = 1'] },
-          `Si falla uno, ganan el voto los otros dos, y el avión solo se engaña en 3ab² y b³. Si los sensores fallan por separado, 1 vez en 1000 cada uno, pasa unas ${f(voto * 1e6, 0)} veces en un millón.`],
+          `Si el avión votara dos contra uno, en un modelo ideal con fallas independientes, solo se engañaría en 3ab² y b³. Con 1 falla en 1000 por sensor, pasaría unas ${f(voto * 1e6, 0)} veces en un millón.`],
       ],
       pregunta: {
         texto: 'Si cada sensor fallara 1 vez de cada 100, con b igual a 0,01, ¿qué parte de las veces se equivocaría el voto de los tres?',
@@ -495,9 +502,9 @@
           { id: 'uno', texto: '1 de cada 100, como un sensor solo', error: 'TAL-CUBO-IGUAL',
             siFuera: 'Bien que cada sensor falle 1 vez de cada 100. Pero el voto necesita que fallen dos a la vez, y eso es mucho más raro.' },
         ],
-        porque: `El voto se equivoca en 3ab² + b³ = 3 · ${f(a2, 2)} · ${f(b2 * b2, 4)} + ${f(b2 ** 3, 6)} ≈ ${f(voto2, 6)}, casi 3 de cada 10 000.`,
+        porque: `En ese modelo, el voto se equivoca en 3ab² + b³ = 3 · ${f(a2, 2)} · ${f(b2 * b2, 4)} + ${f(b2 ** 3, 6)} ≈ ${f(voto2, 6)}, casi 3 de cada 10 000.`,
       },
-      fuente: 'ATSB, informe AO-2008-070 sobre el Airbus A330: tres sensores del ángulo del ala y su valor del medio.',
+      fuente: 'ATSB, informe AO-2008-070 (2011), Airbus A330: tres sensores del ángulo del ala comparados con la mediana. El voto es un modelo.',
     };
   })();
 
