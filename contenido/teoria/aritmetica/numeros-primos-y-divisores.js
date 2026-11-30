@@ -1984,15 +1984,19 @@
     // satén verdadero de seis: visto en un extracto de búsqueda, sin abrir el PDF); Grünbaum y Shephard, «Satins and
     // twills», 1980 (de memoria, por confirmar). Que con 4 tampoco salga es cuenta propia (φ(4) = 2: el 1 y el 3). En la figura, los amarres de cada hilo en turquesa y los hilos que quedan sin amarrar
     // con salto 2 en seis hilos, en naranja (lo que sobra). La pregunta: 8 hilos, φ(8) = 4, sirven 3 y 5.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 15): «parejo»
+    // pasa a «regular», de salto constante. El razonamiento modular está confirmado (Grünbaum y Shephard, 1980, p. 150:
+    // «unless s is prime to n the resultant satin does not "hang together"»), pero solo vale para el satén regular: no
+    // prueba que no exista ningún ligamento irregular de seis hilos llamado satén.
     mundo: {
-      hecho: 'Con seis hilos no sale un satén parejo',
+      hecho: 'Con seis hilos no sale un satén regular',
       parrafos: [
         'El satén brilla porque sus hilos largos pasan por encima de varios hilos cruzados y se amarran pocas veces. En un satén de cinco hilos, cada pasada amarra uno de cada cinco, y la siguiente amarra el que está dos lugares más allá, de modo que en cinco pasadas cada hilo queda amarrado una vez.',
         ['Un salto sirve si no comparte ningún primo con la cantidad de hilos, porque así pasa por todos antes de repetirse, y la función de Euler cuenta esos saltos:',
           { linea: [res('φ(5)'), ' = 5 × (1 − 1/', bas(5), ') = ', res(4)] },
           { linea: [res('φ(6)'), ' = 6 × (1 − 1/', bas(2), ') × (1 − 1/', bas(3), ') = ', res(2)] },
           'Con seis hilos solo sirven los saltos de 1 y de 5; el de 2, por ejemplo, amarra tres hilos y deja otros tres sueltos.'],
-        'Tampoco sirven el salto de 1 ni el de un hilo menos que el total, porque ponen los amarres pegados en diagonal, como en la tela del jean. Con cinco hilos quedan los saltos de 2 y de 3, y con seis no queda ninguno: por eso no existe un satén parejo de seis hilos.',
+        'Tampoco sirven el salto de 1 ni el de un hilo menos que el total, porque ponen los amarres pegados en diagonal, como en la tela del jean. Con cinco hilos quedan los saltos de 2 y de 3, y con seis no queda ninguno: por eso no existe un satén regular, de salto fijo, de seis hilos.',
       ],
       figura: {
         svg: (() => {
@@ -2019,7 +2023,7 @@
         alt: 'Dos cuadrículas de tela. A la izquierda, cinco hilos y cinco pasadas: con salto de dos, cada hilo queda amarrado una vez. A la derecha, seis hilos: con salto de dos solo se amarran tres hilos y los otros tres quedan sueltos.',
       },
       pregunta: {
-        texto: 'Con 8 hilos, ¿qué saltos sirven para tejer un satén parejo?',
+        texto: 'Con 8 hilos, ¿qué saltos sirven para tejer un satén regular?',
         opciones: [
           { id: 'c', texto: 'Los saltos de 3 y de 5', correcta: true },
           { id: 'primos', texto: 'Los de 2, 3, 5 y 7, que son primos', error: 'AT-EULER-PRIMOS',
@@ -2031,7 +2035,7 @@
         ],
         porque: 'El único primo de 8 es el 2, así que sirven los saltos impares: φ(8) = 4, que son 1, 3, 5 y 7. Sin el 1 y el 7, que dan la diagonal, quedan 3 y 5.',
       },
-      fuente: 'Satén de 5 hilos o más (Britannica, «Basic weaves»); saltos PESI con n, sin 1 ni n − 1 (U. de Arizona, archivo de tejidos).',
+      fuente: 'Satén regular: Grünbaum y Shephard, «Satins and Twills», Mathematics Magazine 53 (1980), p. 150; Britannica, «Basic weaves».',
     },
     // Así se resuelve: φ de un número con dos primos, que hay que factorizar. «Ahora tú» pide otra cosa: φ con la forma
     // canónica dada, con tres primos o una potencia, las fracciones irreductibles y las mayores que 1/2.
