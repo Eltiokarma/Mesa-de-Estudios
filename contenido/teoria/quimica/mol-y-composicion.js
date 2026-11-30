@@ -429,7 +429,10 @@
   // 18 g de azúcar) · Debe verse: que los mismos moles de dos sustancias pesan distinto.
   // Errores: ES3 (el mol es una masa), ES4 (a igual masa, igual número), ES6 (moléculas por átomos), ES7 (n = m/M al revés),
   // ES18 (la masa molar sin los subíndices), QM-NA (dividir entre Nₐ en vez de multiplicar), QU (mg tomados como g).
-  const D_NA = 'Nₐ = 6,02 × 10²³ entidades por mol (número de Avogadro)';
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q54): Nₐ va redondeado a tres cifras, así que el
+  // resultado que sale de multiplicarlo se da con tres cifras (tres(x)): 2 · 6,02 × 10²³ ≈ 1,20 × 10²⁴, no 1,204 × 10²⁴.
+  const D_NA = 'Nₐ = 6,02 × 10²³ entidades por mol (número de Avogadro, redondeado a tres cifras)';
+  const tres = x => { let e = Math.floor(Math.log10(x)), man = x / 10 ** e; if (+man.toFixed(2) >= 10) { e += 1; man /= 10; } return `${man.toFixed(2).replace('.', ',')} × 10${sup(e)}`; };
   const D_NM = 'n = m / M (M: la masa molar, en g/mol)';
   const D_NN = 'N = n · Nₐ (N: número de entidades)';
   const D_M = 'M: suma de las masas atómicas de la fórmula, cada una por su subíndice';
@@ -452,7 +455,7 @@
   const ecMc = fo => [M_, `(${bonita(fo)}) = `, Mm(`${f(Mde(fo), 1)} g/mol`)];
 
   // Ejemplos de la idea 2. Cuentas rehechas aparte (verif/cuentas.js): 54 g de agua 3 mol · M(CO₂) 44 · 2 mol de O₂
-  // 1,204 × 10²⁴ · 0,5 mol de NaCl 29,25 g · 6,02 × 10²³ átomos de Fe 56 g · 88 g de CO₂ 1,204 × 10²⁴ · M(Ca(OH)₂) 74 ·
+  // 1,20 × 10²⁴ · 0,5 mol de NaCl 29,25 g · 6,02 × 10²³ átomos de Fe 56 g · 88 g de CO₂ 1,20 × 10²⁴ · M(Ca(OH)₂) 74 ·
   // 3,01 × 10²³ de H₂O 9 g · una molécula de agua 2,99 × 10⁻²³ g · 10 g de H₂ 5 mol y de O₂ 0,3125 mol · paracetamol
   // 3,31 mmol · agua del cuerpo 1,00 × 10²⁷ · M = 44 (CO₂) · cafeína 2,95 × 10²⁰ · FVF.
   const EJEMPLOS_MOL = [
@@ -462,14 +465,14 @@
     { nivel: 1, titulo: 'La masa molar del CO₂', enunciado: '¿Cuál es la masa molar del dióxido de carbono, CO₂?', datos: [masasDe('CO2'), D_M],
       solucion: [{ texto: 'La fórmula tiene un átomo de carbono y dos de oxígeno, así que la masa del oxígeno se cuenta dos veces.', ecuacion: ecM('CO2') }], respuesta: [Mm('44 g/mol')] },
     { nivel: 1, titulo: 'Moléculas en dos moles', enunciado: '¿Cuántas moléculas hay en 2 mol de oxígeno, O₂?', datos: [D_NA, D_NN],
-      solucion: [{ texto: 'Cada mol trae Nₐ moléculas, así que 2 mol traen el doble.', ecuacion: [N_, ' = 2 · 6,02 × 10²³ = ', Nn(nTxt(2 * NAV))] }], respuesta: [Nn(nTxt(2 * NAV))] },
+      solucion: [{ texto: 'Cada mol trae Nₐ moléculas, así que 2 mol traen el doble; como Nₐ tiene tres cifras, el resultado también.', ecuacion: [N_, ' = 2 · 6,02 × 10²³ ≈ ', Nn(`${tres(2 * NAV)} moléculas`)] }], respuesta: [Nn(`${tres(2 * NAV)} moléculas`)] },
     { nivel: 1, titulo: 'Media mol de sal', enunciado: '¿Cuántos gramos pesan 0,5 mol de sal, NaCl?', datos: [masasDe('NaCl'), 'm = n · M'],
       solucion: [{ texto: 'La masa molar es M(NaCl) = 23 + 35,5 = 58,5 g/mol, y se multiplica por los moles.', ecuacion: [m_, ' = 0,5 · 58,5 = ', Ms('29,25 g')] }], respuesta: [Ms('29,25 g')] },
     { nivel: 1, titulo: 'Un mol de átomos de hierro', enunciado: '¿Cuántos gramos pesan 6,02 × 10²³ átomos de hierro, Fe?', datos: [masasDe('Fe'), D_NA],
       solucion: [{ texto: 'Son Nₐ átomos, es decir, un mol, y un mol de átomos de Fe pesa su masa atómica en gramos.', ecuacion: [m_, ' = 1 · 56 = ', Ms('56 g')] }], respuesta: [Ms('56 g')] },
     { nivel: 2, titulo: 'De gramos a moléculas', enunciado: '¿Cuántas moléculas hay en 88 g de CO₂?', datos: [masasDe('CO2'), D_NM, D_NN, D_NA],
       solucion: [{ texto: 'Con M(CO₂) = 12 + 2 · 16 = 44 g/mol, los moles son:', ecuacion: [n_, ' = ', { frac: ['88', '44'] }, ' = ', Mo('2 mol')] },
-        { texto: 'Cada mol trae Nₐ moléculas, así que 2 mol traen el doble:', ecuacion: [N_, ' = 2 · 6,02 × 10²³ = ', Nn(nTxt(2 * NAV))] }], respuesta: [Nn(nTxt(2 * NAV))] },
+        { texto: 'Cada mol trae Nₐ moléculas, así que 2 mol traen el doble, con las tres cifras de Nₐ:', ecuacion: [N_, ' = 2 · 6,02 × 10²³ ≈ ', Nn(`${tres(2 * NAV)} moléculas`)] }], respuesta: [Nn(`${tres(2 * NAV)} moléculas`)] },
     { nivel: 2, titulo: 'Masa molar con paréntesis', enunciado: 'La cal apagada es Ca(OH)₂. ¿Cuál es su masa molar?', datos: [masasDe('Ca(OH)2'), D_M, 'El subíndice de afuera del paréntesis multiplica todo lo de adentro'],
       solucion: [{ texto: 'Hay un Ca, dos O y dos H, porque el 2 de afuera repite el grupo OH.', ecuacion: [M_, ' = 40 + 2 · (16 + 1) = ', Mm('74 g/mol')] }], respuesta: [Mm('74 g/mol')] },
     { nivel: 2, titulo: 'De moléculas a gramos', enunciado: 'El agua de una cuchara tiene 3,01 × 10²³ moléculas de H₂O. ¿Cuántos gramos pesa?', datos: [masasDe('H2O'), D_NA, D_NN, 'm = n · M'],
@@ -688,10 +691,10 @@
             { tipo: 'datos', texto: `Se conoce la masa, ${m} g, y las masas atómicas de los elementos de la fórmula.` },
             { tipo: 'regla', texto: 'Las moléculas no se pueden contar una por una, así que se pasa por los moles: la masa entre la masa molar da los moles, y cada mol trae Nₐ moléculas.', ecuacion: [n_, ' = ', { frac: [m_, M_] }, SEP, N_, ' = ', n_, ' · ', NA] },
             { tipo: 'cuentas', texto: `La masa molar es ${cuentaM(fo)} = ${f(M, 1)} g/mol, y con ella salen los moles:`, ecuacion: [n_, ' = ', { frac: [String(m), f(M, 1)] }, ' = ', Mo(molTxt(n))] },
-            { tipo: 'cuentas', texto: 'Cada mol trae Nₐ moléculas, así que los moles se multiplican por Nₐ:', ecuacion: [N_, ` = ${f(n, 3)} · 6,02 × 10²³ = `, Nn(cien(n * NAV, 3))] },
+            { tipo: 'cuentas', texto: 'Cada mol trae Nₐ moléculas, así que los moles se multiplican por Nₐ y el resultado se da con sus tres cifras:', ecuacion: [N_, ` = ${f(n, 3)} · 6,02 × 10²³ ≈ `, Nn(tres(n * NAV))] },
             { tipo: 'sentido', texto: n < 1 ? 'Hay menos de un mol, así que el resultado tiene que ser menor que 6,02 × 10²³ moléculas, que es lo que trae un mol entero.' : 'Hay más de un mol, así que el resultado tiene que pasar de 6,02 × 10²³ moléculas, que es lo que trae un solo mol.' },
           ],
-          respuesta: [Nn(`${cien(n * NAV, 3)} moléculas`)] };
+          respuesta: [Nn(`${tres(n * NAV)} moléculas`)] };
       },
     },
     ahoraTu: {
@@ -1846,7 +1849,7 @@
         ejemplos: ['El 75,76 % del cloro es cloro-35.', 'Del carbono, casi el 99 % es carbono-12.', 'Las abundancias de un elemento suman 100 %.'], ver: ['masa atómica'] },
       { termino: 'mol', formas: ['mol', 'moles'], simple: 'Un paquete de 6,02 × 10²³ cosas, como una docena enorme.',
         def: 'Unidad de la cantidad de sustancia: un paquete de 6,02 × 10²³ entidades. Sirve para contar partículas pesando.',
-        ejemplos: ['1 mol de átomos de carbono-12 pesa 12 g.', '2 mol de CO₂ son 1,204 × 10²⁴ moléculas.', '0,5 mol de NaCl pesan 29,25 g.'], ver: ['número de Avogadro', 'masa molar'] },
+        ejemplos: ['1 mol de átomos de carbono-12 pesa 12 g.', '2 mol de CO₂ son unas 1,20 × 10²⁴ moléculas.', '0,5 mol de NaCl pesan 29,25 g.'], ver: ['número de Avogadro', 'masa molar'] },
       { termino: 'número de Avogadro', simbolo: 'Nₐ', medida: 'mol⁻¹', formas: ['número de Avogadro', 'Avogadro'], simple: 'Cuántas cosas trae un mol: 6,02 × 10²³.',
         def: 'Cuántas entidades hay en un mol: 6,02214076 × 10²³, un valor fijado en 2019.',
         ejemplos: ['1 mol de hierro tiene 6,02 × 10²³ átomos.', '3 mol de O₂ tienen 3 · 6,02 × 10²³ = 1,806 × 10²⁴ moléculas.', 'Una docena son 12; un mol, 6,02 × 10²³.'], ver: ['mol'] },
