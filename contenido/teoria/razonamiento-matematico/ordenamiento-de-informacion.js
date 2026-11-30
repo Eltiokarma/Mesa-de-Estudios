@@ -2195,10 +2195,14 @@
     // Perú, el art. 181 del Reglamento Nacional de Tránsito da la prioridad al que ya circula en la rotonda. La regla
     // explica que las dos maneras de decirlo coinciden. La pregunta cambia de lado la isla (Japón); no dice de qué lado del
     // dibujo queda la derecha de quien te mira (Predice).
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): el art. 181 del
+    // RNT (DS 016-2009-MTC) trata la prioridad («el vehículo que circula alrededor de la isla central tiene prioridad de
+    // paso sobre aquellos que intentan ingresar»), no el sentido de giro. El texto no le atribuye el sentido a la norma, y
+    // la fuente separa ahora las dos cosas: el sentido sale del tránsito por la derecha; la prioridad, del art. 181.
     mundo: {
       hecho: 'En el Perú, las rotondas se recorren contra el reloj',   // Mesa de Gerson (29 nov): antes, la Kaaba
       parrafos: [
-        'En el Perú se maneja por el lado derecho de la vía, y en una rotonda cada auto rodea la isla del centro dejándola a su izquierda. Visto desde arriba, el tráfico gira en sentido contrario a las agujas del reloj, como en casi toda América y en la mayor parte de Europa.',
+        'En el Perú se maneja por el lado derecho de la vía, así que en una rotonda cada auto rodea la isla del centro dejándola a su izquierda. Visto desde arriba, el tráfico gira en sentido contrario a las agujas del reloj, como en casi toda América y en la mayor parte de Europa.',
         'Las dos maneras de decirlo coinciden, y la regla de la mesa redonda explica por qué. Si el conductor pudiera voltearse a mirar la isla, la vía seguiría hacia su derecha, y la derecha de quien mira al centro es el lado contra el reloj.',
       ],
       pregunta: {
@@ -2215,7 +2219,7 @@
         porque: 'Si el conductor se volteara a mirar la isla, la vía seguiría hacia su izquierda, y la izquierda de quien mira al centro es el lado con el reloj.',
       },
       // Mesa de Gerson (29 nov): fuente nueva, la de la Kaaba (Britannica, WikiShia) ya no va.
-      fuente: 'Wikipedia, «Left- and right-hand traffic» (rotondas contra el reloj o con el reloj); NI Direct, «Roundabouts»; RNT, art. 181.',
+      fuente: 'Sentido de giro: Wikipedia, «Left- and right-hand traffic», y NI Direct, «Roundabouts». Prioridad del que ya gira: RNT, art. 181.',
     },
     ejemplos: null,   // EJEMPLOS_CIRC, abajo
     // Así se resuelve: la mesa completa, con la referencia abajo; se sienta a cada uno desde quien ya tiene silla,
@@ -2594,6 +2598,9 @@
     // Revisión del Escribidor Escribano (29 nov): el nombre de la pista se verificó en la web. Con la segunda pista
     // (2025) las dos paralelas son 16L-34R y 16R-34L (CORPAC, AIP SUP 17/25); algunas notas de prensa todavía llaman 15/33
     // a la nueva o 16/34 a la antigua, con nombres de antes. La fuente pasa a CORPAC.
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/01-leyes-peru.md): el PDF del SUP 17/25
+    // no se recuperó; la fuente pasa a la RD 0024-2025-MTC/12 (MTC-DGAC, 8 ene 2025), que nombra las pistas 16L-34R y
+    // 16R-34L. El número es el rumbo magnético aproximado (entre 10 y redondeado), no 160° y 340° exactos.
     mundo: {
       hecho: 'Las dos puntas de una pista difieren en 18',
       parrafos: [
@@ -2615,7 +2622,7 @@
         ],
         porque: 'Las dos puntas de la pista están a media vuelta. Con 36 rumbos, media vuelta son 18 más allá, y 12 + 18 da 30.',
       },
-      fuente: 'FAA, Aeronautical Information Manual, 2-3-3 (números de pista); CORPAC, AIP Perú, SUP 17/25 (pistas 16L-34R y 16R-34L).',
+      fuente: 'MTC-DGAC, RD 0024-2025-MTC/12 (pistas 16L-34R y 16R-34L); FAA, Aeronautical Information Manual, 2-3-3 (números de pista).',
     },
     ejemplos: null,   // EJEMPLOS_FRENTE, abajo
     // Así se resuelve: la mesa cuadrada numerada, con cuatro personas; se sienta a cada uno desde el anterior (frente a,
