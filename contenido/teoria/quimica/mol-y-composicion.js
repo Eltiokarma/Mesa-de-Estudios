@@ -299,7 +299,7 @@
   const MUNDO_PROM = {
     hecho: 'El plomo no tiene una sola masa atómica',
     parrafos: [
-      'El plomo de la naturaleza es una mezcla de cuatro isótopos, y tres de ellos se forman cuando se desintegran el uranio y el torio que hay en las rocas. Por eso la mezcla cambia de un yacimiento a otro, y desde 2021 la IUPAC no le da al plomo un solo número, sino un intervalo.',
+      'El plomo de la naturaleza es una mezcla de cuatro isótopos, y tres de ellos se forman cuando se desintegran el uranio y el torio que hay en las rocas. Por eso la mezcla cambia de un yacimiento a otro, y desde 2021 la IUPAC no le da al plomo un solo número, sino un intervalo para el plomo terrestre.',
       ['Cada roca da su propio promedio pesado, según su mezcla, y todos caen dentro de este tramo:',
         { linea: [Mm('masa atómica'), ' del plomo: entre ', Mm('206,14 u'), ' y ', Mm('207,94 u')] },
         'La mezcla de isótopos queda como una huella de la roca, y en el Perú un estudio de 2003 la usó para buscar de dónde venía el plomo que tenían en la sangre unos niños.'],
@@ -323,6 +323,8 @@
       ],
       porque: 'El promedio pesado se corre hacia el isótopo que más abunda. Si casi todos los átomos son plomo-206, la masa atómica queda cerca de 206 u: en un mineral así se midieron 206,14 u.',
     },
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el intervalo vale para materiales
+    // terrestres normales, no para muestras excepcionales como la de la pregunta (CIAAW).
     fuente: 'Intervalo del plomo: IUPAC/CIAAW (2021); abundancias: NIST; huella del plomo en niños del Perú: Naeher y otros (2003).',
   };
   const masaProm = {
@@ -597,7 +599,8 @@
       ],
       porque: `Los moles salen de dividir la masa entre la masa molar. Con la misma masa, el sodio, de ${f(MASAS.Na, 0)} g/mol, da casi ocho veces más moles que la glucosa, de ${f(GLU, 0)} g/mol, porque ${f(GLU, 0)} entre ${f(MASAS.Na, 0)} es ${f(GLU / MASAS.Na, 1)}.`,
     },
-    fuente: 'Sales de rehidratación oral de osmolaridad reducida: composición de la OMS y UNICEF (2002).',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente primaria vigente de la OMS.
+    fuente: 'Sales de rehidratación oral: OMS, Pocket book of primary health care for children and adolescents (2022), anexo 6.',
   };
   const mol = {
     id: 'mol-masa-molar',
@@ -859,7 +862,9 @@
   const MUNDO_REL = {
     hecho: 'Sin magnesio, las hojas de una planta se ponen amarillas',
     parrafos: [
-      'La clorofila, que les da el color verde a las hojas y les permite atrapar la luz del sol, es una molécula grande, C₅₅H₇₂MgN₄O₅. En su centro hay un solo átomo de magnesio, rodeado por cuatro átomos de nitrógeno.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la fórmula es la de la clorofila a
+      // (ChEBI); las otras clorofilas tienen fórmulas distintas.
+      'La clorofila a, la principal de las que les dan el color verde a las hojas y les permiten atrapar la luz del sol, es una molécula grande, C₅₅H₇₂MgN₄O₅. En su centro hay un solo átomo de magnesio, rodeado por cuatro átomos de nitrógeno.',
       ['Como cada molécula trae su único átomo de magnesio, la planta necesita tantos moles de magnesio como moles de clorofila quiere armar:',
         { linea: [n_, '(Mg) = ', n_, '(clorofila) × 1'] },
         'Por eso, en un suelo pobre en magnesio, la planta arma menos clorofila y sus hojas viejas se ponen amarillas entre las nervaduras, porque el poco magnesio que tiene se va a las hojas nuevas.'],
@@ -1135,7 +1140,8 @@
       ],
       porque: `El flúor pone ${f(MASAS.F, 0)} g de cada ${f(Mde('NaF'), 0)} g de NaF, cerca del ${f(pFNa, 0)} % de su masa. Por eso 0,32 g de la sal traen unos ${f(0.32 * pFNa / 100, 2)} g de flúor, unas 1450 partes por millón.`,
     },
-    fuente: 'Flúor mínimo contra la caries: revista Vertientes, UNAM; contenido de las pastas: etiquetas en DailyMed y Open Food Facts.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente primaria peruana.
+    fuente: 'Flúor mínimo de 1000 ppm contra la caries: MINSA, guía de práctica clínica (2017); contenido de las pastas: DailyMed.',
   };
   const composicion = {
     id: 'composicion-formula-empirica',
@@ -1398,12 +1404,14 @@
   const MQ = MM.molecular(EQ.formula, Mde(QUI));
   const pQ = e => `${f(pctDe(QUI, e), 1)} %`;
   const MUNDO_EMP = {
-    hecho: 'Buscando quinina, Perkin halló el primer colorante sintético',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): el hito documentado es el primer
+    // colorante sintético producido comercialmente en gran cantidad (Science History Institute).
+    hecho: 'Buscando quinina, Perkin halló el primer tinte sintético industrial',
     parrafos: [
       `La corteza del árbol de la quina, el del escudo del Perú, fue durante siglos el remedio contra la malaria, y de ella se saca la quinina. Su análisis da ${pQ('C')} de carbono, ${pQ('H')} de hidrógeno, ${pQ('N')} de nitrógeno y ${pQ('O')} de oxígeno, y de ahí sale su fórmula empírica, ${EQF}.`,
       [`Esa fórmula empírica dice solo la razón más simple entre los átomos de la quinina. Para saber cuántos tiene la molécula hace falta su masa molar, que se mide aparte y vale ${f(Mde(QUI), 0)} g/mol, mientras que la empírica pesa:`,
         { linea: [M_, `(${EQF}) = ${Object.entries(EQ.subindices).map(([e, k]) => (k > 1 ? `${k} · ${f(MASAS[e], 0)}` : f(MASAS[e], 0))).join(' + ')} = `, Mm(`${f(EQ.M, 0)} g/mol`)] }],
-      'En 1856, William Perkin, un estudiante inglés de 18 años, quiso fabricar quinina en su casa guiándose solo por las fórmulas. No lo logró, porque contar átomos no dice cómo se unen, pero obtuvo un tinte morado, la malva, el primer colorante sintético de la historia.',
+      'En 1856, William Perkin, un estudiante inglés de 18 años, quiso fabricar quinina en su casa guiándose solo por las fórmulas. No lo logró, porque contar átomos no dice cómo se unen, pero obtuvo un tinte morado, la malva, el primer colorante sintético que se fabricó en gran cantidad.',
     ],
     pregunta: {
       texto: `Con su masa molar de ${f(Mde(QUI), 0)} g/mol, ¿cuál es la fórmula molecular de la quinina?`,
@@ -1416,7 +1424,7 @@
       ],
       porque: `La masa molar, ${f(Mde(QUI), 0)} g/mol, es el doble de la masa de la empírica, ${f(EQ.M, 0)} g/mol, así que la molécula repite dos veces la empírica y cada subíndice se duplica.`,
     },
-    fuente: 'Fórmula de la quinina y el intento de Perkin en 1856: Imperial College London, «Molecule of the Month» (mauveína).',
+    fuente: 'Quinina y el intento de Perkin en 1856: H. Rzepa, Imperial College London; malva industrial: Science History Institute.',
   };
   const empirica = {
     id: 'formula-empirica-molecular',
