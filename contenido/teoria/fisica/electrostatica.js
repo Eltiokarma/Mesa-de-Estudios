@@ -216,7 +216,8 @@
       pregunta: 'Ahora las cargas son distintas: 1 μC y 4 μC, a 3 cm. ¿Sobre cuál actúa una fuerza eléctrica mayor?',
       opciones: [
         { id: 'c', texto: 'Las dos sienten la misma fuerza', correcta: true },
-        { id: 'chica', texto: 'Sobre la de 1 μC', error: 'EL2', siFuera: 'La de 1 μC sí se movería más si pesaran igual. La fuerza, en cambio, es la misma.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F01): con masas iguales, las dos se aceleran igual; la carga chica no se mueve más por ser chica.
+        { id: 'chica', texto: 'Sobre la de 1 μC', error: 'EL2', siFuera: 'Sería cierto si la carga chica recibiera más empuje, pero las dos cargas entran juntas en la fórmula: la fuerza es la misma y, si pesaran igual, también se acelerarían igual.' },
         { id: 'grande', texto: 'Sobre la de 4 μC', error: 'EL1', siFuera: 'La de 4 μC aporta más a la fuerza, pero esa fuerza actúa igual sobre las dos.' },
       ],
       dibujo: { datos: lienzo2({ discos: par(1, 4, 3).discos, textos: par(1, 4, 3).textos, segmentos: par(1, 4, 3).segmentos }), estado: {} },
@@ -463,22 +464,25 @@
       ],
       dibujo: { datos: placas(200, 4, 'e', { e: 9, f: 9 }), estado: {} },
       revelar: { datos: placas(200, 4, 'e'), estado: {} },
-      coincide: 'Coincide: gana su carga por la diferencia de potencial, 200 eV, que son 3,2 × 10⁻¹⁷ J.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F02): la carga entra sin signo porque el electrón va a favor del empuje, hacia el mayor potencial.
+      coincide: 'Coincide: gana su carga, sin signo, por la diferencia de potencial: 200 eV, que son 3,2 × 10⁻¹⁷ J.',
     },
     mira: {
       datos: placas(200, 4, 'e', { e: 1, f: 2, eq: 3 }),
       pasos: [
         { estado: { paso: 1 }, texto: 'Entre placas el campo es el mismo en todo punto.', ecuacion: [E, ' = ', { frac: ['ΔV', d] }, ' = ', { frac: ['200', '0,04'] }, ' = 5000 V/m'] },
-        { estado: { paso: 2 }, texto: 'La fuerza sobre el electrón es constante y va contra E.', ecuacion: [F, ' = ', q, E, ' = 1,6 × ', diez('−19'), ` · 5000 = ${cien(QE * 5000, 1)} N`] },
-        { estado: { paso: 2 }, texto: 'El trabajo es fuerza por distancia: la d se cancela.', ecuacion: ['W = ', F, d, ' = ', q, E, d, ' = ', q, 'ΔV = 200 eV'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F02): la cuenta usa módulos, |q| y el voltaje entre placas; con q = −e y ΔV = +200 V, q·ΔV saldría negativo.
+        { estado: { paso: 2 }, texto: 'La fuerza sobre el electrón es constante y va contra E. Su módulo es la carga sin signo por el campo.', ecuacion: [F, ' = ', { abs: [q] }, E, ' = 1,6 × ', diez('−19'), ` · 5000 = ${cien(QE * 5000, 1)} N`] },
+        { estado: { paso: 2 }, texto: 'La fuerza empuja al electrón en el sentido en que avanza, así que su trabajo es fuerza por distancia y la d se cancela.', ecuacion: ['W = ', F, d, ' = ', { abs: [q] }, E, d, ' = ', { abs: [q] }, 'ΔV = 200 eV'] },
         { estado: { paso: 3 }, texto: 'Las líneas a trazos son equipotenciales: moverse sobre una no cuesta trabajo.', ecuacion: ['ΔV = 0  →  W = 0'] },
         { estado: { paso: 3 }, texto: 'Cada placa es conductora: dentro del metal E = 0 y V es único.', ecuacion: ['conductor: ', E, ' = 0 adentro'] },
       ],
     },
     regla: {
-      texto: 'Entre placas paralelas el campo es uniforme. Una carga pierde energía potencial eléctrica y gana igual energía cinética: su carga por la diferencia de potencial recorrida.',
-      ecuacion: [E, ' = ', { frac: ['ΔV', d] }, '   ·   ', F, ' = ', q, E, '   ·   ', 'ΔK = ', { llave: [{ abs: [q] }, ' ΔV'], nota: 'no importa d' }],
-      condicion: 'placas grandes y cercanas; solo actúa la fuerza eléctrica. 1 eV = 1,6 × 10⁻¹⁹ J.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F02): fórmulas en módulo (|q| y el voltaje entre placas) y la condición dice hacia dónde va la carga para que gane energía.
+      texto: 'Entre placas paralelas el campo es uniforme. Una carga que el campo empuja pierde energía potencial eléctrica y gana igual energía cinética: su carga, sin signo, por la diferencia de potencial recorrida.',
+      ecuacion: [E, ' = ', { frac: ['ΔV', d] }, '   ·   ', F, ' = ', { abs: [q] }, E, '   ·   ', 'ΔK = ', { llave: [{ abs: [q] }, ' ΔV'], nota: 'no importa d' }],
+      condicion: 'las placas son grandes y cercanas, solo actúa la fuerza eléctrica y la carga va a favor del empuje: la positiva hacia menor potencial y la negativa hacia mayor. 1 eV = 1,6 × 10⁻¹⁹ J.',
     },
     ahoraTu: {
       generar(s) {
