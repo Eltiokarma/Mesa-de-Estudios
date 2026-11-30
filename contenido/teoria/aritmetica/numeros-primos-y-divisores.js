@@ -454,26 +454,29 @@
     // el momento va después de Juega, el 23 es parte del hecho (no se puede cambiar) y no adelanta nada que el alumno no
     // haya hecho ya. El cierre del párrafo 2 decía «solo se acomodan en 23 columnas de 73 filas o al revés», que olvidaba
     // la fila; ahora dice «fuera de la fila».
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado con el SETI
+    // Institute («1679 bits, arranged into 73 lines of 23»). Los bits no fueron pulsos sueltos sino cambios de
+    // frecuencia; «pulsos» pasa a «señales». La fuente pasa al SETI Institute.
     mundo: {
       hecho: 'El mensaje de Arecibo cabe en un solo rectángulo',
       parrafos: [
-        'En 1974, el radiotelescopio de Arecibo, en Puerto Rico, envió hacia un grupo lejano de estrellas un mensaje de 1679 pulsos de radio. Quien lo reciba tiene que acomodar los pulsos en filas iguales para ver el dibujo, que muestra los números del 1 al 10, la doble hélice del ADN, una figura humana y el sistema solar.',
+        'En 1974, el radiotelescopio de Arecibo, en Puerto Rico, envió hacia un grupo lejano de estrellas un mensaje de 1679 señales de radio. Quien lo reciba tiene que acomodar las señales en filas iguales para ver el dibujo, que muestra los números del 1 al 10, la doble hélice del ADN, una figura humana y el sistema solar.',
         ['Sus autores eligieron 1679 porque es el producto de dos primos, así que tiene una sola forma además de la fila de 1679:',
           { linea: ['1679 = ', bas(23), ' × ', bas(73)] },
           'Cada forma da dos divisores, de modo que 1679 tiene cuatro, y fuera de la fila solo quedan los rectángulos de 23 por 73 y de 73 por 23: uno de los dos muestra el dibujo.'],
       ],
       pregunta: {
-        texto: '¿Por qué un mensaje de 1693 pulsos no habría servido para mandar un dibujo?',
+        texto: '¿Por qué un mensaje de 1693 señales no habría servido para mandar un dibujo?',
         opciones: [
-          { id: 'c', texto: '1693 es primo: sus pulsos solo caben en una fila', correcta: true },
+          { id: 'c', texto: '1693 es primo: sus señales solo caben en una fila', correcta: true },
           { id: 'impar', texto: 'Porque 1693 es impar y no forma filas iguales', error: 'AT-PRIMO-IMPAR',
             siFuera: 'Es cierto que 1693 es impar, pero eso no impide armar filas: 1679 también lo es y se acomoda en 23 columnas de 73 filas. A 1693 le falla otra cosa: solo lo dividen 1 y él mismo.' },
           { id: 'muchas', texto: 'Porque admite tantos rectángulos que no se sabría cuál usar', error: 'AT-MUCHAS-FORMAS',
             siFuera: 'Ese problema sí lo tendría un número como 1680, que tiene muchos divisores. Pero 1693 está en el otro extremo: ningún número entre 2 y 1692 lo divide, así que no forma ningún rectángulo de varias filas.' },
         ],
-        porque: 'Un primo tiene solo dos divisores, 1 y él mismo, y eso le deja una sola forma: la fila. Con 1693 pulsos no hay un rectángulo de varias filas, así que no hay dibujo que armar.',
+        porque: 'Un primo tiene solo dos divisores, 1 y él mismo, y eso le deja una sola forma: la fila. Con 1693 señales no hay un rectángulo de varias filas, así que no hay dibujo que armar.',
       },
-      fuente: 'Mensaje de Arecibo (16 nov 1974): 1679 bits en 73 filas de 23, diseñado por Frank Drake; Observatorio de Arecibo.',
+      fuente: 'SETI Institute, «The Arecibo Message»: 1679 bits en 73 filas de 23, enviados en 1974 hacia el cúmulo M13.',
     },
     // Así se resuelve: cuántas formas tiene un número que no es cuadrado. «Ahora tú» pide otra cosa: cuál es primo,
     // cuántos primos hay en una lista, cuántos divisores, las formas de un cuadrado, dos primos que suman un impar y un
@@ -1211,6 +1214,8 @@
     // Revisión del Escribidor Escribano (28 nov): el párrafo 2 cerraba con «ninguna potencia de 3 iguala a una de 2», que
     // es la opción correcta de la pregunta dicha antes de preguntarla; ahora solo afirma el caso de 3¹² y 2¹⁹, y la
     // generalización queda para el alumno. «Al juntar los doses» y «en los dos últimos» se dicen con su referente.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado (531 441/524 288
+    // ≈ 1,0136, unos 23,46 cents). La tabla de CCRMA no quedó identificada; la fuente pasa a J. Wolfe (UNSW).
     mundo: {
       hecho: 'Doce quintas perfectas no cierran con siete octavas',
       parrafos: [
@@ -1233,7 +1238,7 @@
         ],
         porque: 'Caer exacto pediría que una potencia de 3 sea igual a una potencia de 2. Eso daría dos factorizaciones distintas del mismo número, y la factorización en primos es una sola.',
       },
-      fuente: 'Coma pitagórica, 531 441/524 288 o unos 23,5 cents (tablas de CCRMA, Stanford); el temperamento igual acorta cada quinta unos 2 cents.',
+      fuente: 'Coma pitagórica, 531 441/524 288 o unos 23,5 cents, y temperamento igual de 12 semitonos (J. Wolfe, UNSW, «Note names»).',
     },
     // Así se resuelve: la forma canónica por divisiones sucesivas. «Ahora tú» pide otra cosa: elegir la forma canónica
     // entre cuatro, cuántas veces entra el 2, cuál par es PESI y el exponente en un producto de potencias.
@@ -1611,14 +1616,17 @@
     // tiene 60 divisores; Platón cuenta 59 sin el propio 5040. La cuenta va con los «+ 1» a la vista, sin escribir la de
     // la Predice (720). La pregunta: el doble, 10 080, con 72 divisores (ni el 48 ni el 10 de la misión).
     // Revisión del Escribidor Escribano (28 nov): «todas las de 1 a 10 grupos seguidas» pasa a «…, sin saltarse ninguna».
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado. Platón no dice
+    // que deje fuera al 5040; esa es la explicación matemática de sus 59. El texto lo dice ahora así, y el párrafo 1
+    // ya no nombra la guerra (criterio editorial): contribuciones, repartos y otros servicios.
     mundo: {
       hecho: 'Platón eligió 5040 familias por sus muchos divisores',
       parrafos: [
-        'En Las leyes, escrito hacia el año 350 antes de Cristo, Platón diseña una ciudad con 5040 familias, cada una con su parcela de tierra. Explica que eligió ese número porque la ciudad tendría que repartirse en grupos iguales para la guerra, los impuestos y los repartos, y 5040 se deja partir de muchísimas maneras.',
+        'En Las leyes, escrito hacia el año 350 antes de Cristo, Platón diseña una ciudad con 5040 familias, cada una con su parcela de tierra. Explica que eligió ese número porque la ciudad tendría que repartirse en grupos iguales para las contribuciones, los repartos y otros servicios, y 5040 se deja partir de muchísimas maneras.',
         ['Con la regla de esta idea se ve de dónde salen esas maneras, porque cada divisor elige cuántas veces entra cada primo:',
           { linea: ['5040 = ', { sup: [bas(2), '4'] }, ' × ', { sup: [bas(3), '2'] }, ' × ', bas(5), ' × ', bas(7)] },
           { linea: ['(4 + 1) × (2 + 1) × (1 + 1) × (1 + 1) = ', res('60 divisores')] },
-          'Platón cuenta 59 divisiones porque deja fuera al propio 5040, y entre ellas están todas las de 1 a 10 grupos, sin saltarse ninguna.'],
+          'Platón cuenta 59 divisiones, que son las 60 sin el propio 5040, y entre ellas están todas las de 1 a 10 grupos, sin saltarse ninguna.'],
       ],
       pregunta: {
         texto: 'Si la ciudad tuviera el doble de familias, 10 080 = 2⁵ × 3² × 5 × 7, ¿cuántos divisores tendría ese número?',
@@ -2400,16 +2408,19 @@
     // «Su raíz cuadrada todavía tiene unas 150» pasa a «más de 150» (un primo de 309 cifras tiene raíz de 155). El RSA
     // comparte tema con las claves de impresoras de álgebra (productos notables), pero el hecho es otro: allí se rompe
     // una clave, aquí se fabrican sus primos. Se deja sin nombrar RSA en el texto.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): un número de 300 cifras
+    // tiene una raíz de 150 cifras, no de más; ahora dice «unas 150». Miller y Rabin no es solo repetir Fermat con
+    // varias bases: agrega condiciones. El cierre del párrafo 3 lo dice. Congruencias sin cambio (2³⁴⁰ ≡ 1, 3³⁴⁰ ≡ 56).
     mundo: {
       hecho: 'Así se reconoce un primo de 300 cifras',
       parrafos: [
-        'Para crear ciertas claves de seguridad, una computadora necesita números primos de unas 300 cifras, y con ellos la criba no sirve, porque su raíz cuadrada todavía tiene más de 150. En lugar de buscar divisores, el programa elige un número impar al azar y le aplica una prueba que sale del teorema de Fermat.',
+        'Para crear ciertas claves de seguridad, una computadora necesita números primos de unas 300 cifras, y con ellos la criba no sirve, porque su raíz cuadrada todavía tiene unas 150. En lugar de buscar divisores, el programa elige un número impar al azar y le aplica una prueba que sale del teorema de Fermat.',
         ['La prueba calcula el resto de una potencia, algo que una computadora hace en un instante aunque el exponente sea enorme. Si N fuera un primo impar, no dividiría a 2, y Fermat obliga a que quede 1:',
           { linea: ['N primo impar:   ', { sup: ['2', 'N − 1'] }, ' deja resto ', sob(1), ' entre N'] },
           'Si el resto sale 1, el número pasa la prueba y queda como candidato a primo.'],
         ['La prueba tiene una trampa, porque algunos compuestos también dejan resto 1, como 341, que es 11 por 31:',
           { linea: [{ sup: ['2', '340'] }, ' deja resto ', sob(1), ' entre 341   ·   ', { sup: ['3', '340'] }, ' deja resto ', sob(56)] },
-          'Por eso los programas repiten la prueba con varias bases, en una versión reforzada que se llama prueba de Miller y Rabin.'],
+          'Por eso los programas usan una versión reforzada, la prueba de Miller y Rabin, que agrega condiciones y se repite con varias bases.'],
       ],
       pregunta: {
         texto: 'Una computadora prueba un número impar N y obtiene que 2 elevado a N − 1 deja resto 5 entre N. ¿Qué puede concluir?',
