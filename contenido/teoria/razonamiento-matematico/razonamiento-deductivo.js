@@ -320,6 +320,9 @@
     // columna deja una sola casilla); la pregunta pide qué tacha una ✓ (Inter-Liverpool, del sorteo repetido).
     mundo: (() => {
       // Mesa de Gerson (29 nov): constantes del sorteo, antes las del amigo secreto (nadie, saca, n3, uno, n4).
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): no se
+      // documentó que el programa usara un cuadro; el cuadro queda como representación y la causa es la que dio la UEFA:
+      // un problema técnico del programa del proveedor externo que indicaba los rivales posibles.
       const SEG = ['Villarreal', 'Atlético', 'Benfica'], PRI = ['United', 'Liverpool', 'Bayern'];
       const GRUPO = [[0, 0], [1, 1], [2, 2]];   // mismo grupo: F, B y E
       const SI = [1, 0];                          // sorteo repetido: Atlético contra United
@@ -329,10 +332,10 @@
       for (let k = 0; k < 3; k++) { if (k !== SI[1]) marcas[`${SI[0]},${k}`] = 'no'; if (k !== SI[0]) marcas[`${k},${SI[1]}`] = 'no'; }
       marcas[`${SI[0]},${SI[1]}`] = 'si';
       return {
-        hecho: 'Un cuadro mal tachado obligó a repetir un sorteo',
+        hecho: 'Un fallo en los rivales posibles anuló un sorteo',
         parrafos: [
-          'En los octavos de final de la Champions League, cada primero de grupo debía cruzarse con un segundo que no fuera de su grupo ni de su país. Un programa llevaba el cuadro de doble entrada, con los segundos en las filas, los primeros en las columnas y una ✗ en cada cruce prohibido.',
-          'Cada cruce sorteado era una ✓, y esa ✓ tachaba el resto de su fila y de su columna, porque cada equipo juega un solo cruce. El 13 de diciembre de 2021 hubo dos errores en el sorteo, y la UEFA lo anuló entero para repetirlo esa misma tarde.',
+          'En los octavos de final de la Champions League, cada primero de grupo debía cruzarse con un segundo que no fuera de su grupo ni de su país. El sorteo se puede representar con un cuadro de doble entrada, con los segundos en las filas, los primeros en las columnas y una ✗ en cada cruce prohibido.',
+          'Cada cruce sorteado es una ✓, y esa ✓ tacha el resto de su fila y de su columna, porque cada equipo juega un solo cruce. El 13 de diciembre de 2021 falló el programa de un proveedor que indicaba los rivales posibles, y la UEFA anuló el sorteo para repetirlo esa tarde.',
           'Primero salió el Villarreal contra el Manchester United, que habían jugado en el mismo grupo: era una casilla con ✗. Después, entre los rivales posibles del Atlético de Madrid faltó el United, que ya estaba libre, y apareció el Liverpool, que había jugado en el grupo del Atlético.',
         ],
         figura: {
@@ -354,7 +357,7 @@
           ],
           porque: 'El Inter juega un solo cruce, así que su fila no admite otra ✓, y lo mismo pasa con la columna del Liverpool. Por eso la ✓ tacha el resto de las dos.',
         },
-        fuente: 'Sorteo de octavos de la Champions League del 13 dic 2021, anulado y repetido esa tarde (ESPN; Sky Sports; NBC Sports).',
+        fuente: 'UEFA, comunicado y resultados del sorteo de octavos de la Champions League, 13 de diciembre de 2021.',
       };
     })(),
     ejemplos: null,   // se completa abajo (EJEMPLOS_CUADRO)
@@ -951,6 +954,8 @@
     // Harbor», y solo la segunda quita fechas y códigos. En su lugar, el principio de la guía peruana de la ANPD (oct
     // 2025): una persona «puede ser identificable si se combina con otros datos». Su ejemplo de una comunidad chica es
     // ilustrativo, no un caso real, y no se usa. No se halló un caso peruano de reidentificación.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): la deducción
+    // sobre Lucía vale si la encuesta es de ese colegio y se respondió con la verdad; la pregunta ahora lo dice.
     mundo: {
       hecho: 'Tres datos delataron el diagnóstico de un gobernador',
       parrafos: [
@@ -960,7 +965,7 @@
           'Hoy, la guía peruana de anonimización (2025) advierte que un dato sin nombre puede identificar a alguien combinado con otros.'],
       ],
       pregunta: {
-        texto: 'Una encuesta anónima del colegio pide la sección y el distrito. En la lista del aula, Lucía es la única de 5.º B que vive en Cabanillas. ¿Qué se sabe de la encuesta que dice «5.º B, Cabanillas»?',
+        texto: 'Una encuesta anónima del colegio, respondida con la verdad, pide la sección y el distrito. Lucía es la única de 5.º B que vive en Cabanillas. ¿Qué se sabe de la encuesta que dice «5.º B, Cabanillas»?',
         opciones: [
           { id: 'lucia', texto: 'Que la llenó Lucía', correcta: true },
           { id: 'nada', texto: 'Nada: la encuesta no trae nombres', error: 'RMP78',
@@ -1339,13 +1344,17 @@
     // (ningún glóbulo O tiene antígeno A; todo glóbulo atacado por anti-A lo tiene) y una conclusión que vale en todo
     // dibujo. Naranja para el primer grupo (glóbulos O) y turquesa para el segundo (atacados), como en la idea. La
     // pregunta usa otra forma (todos los AB tienen antígeno A): no repite la de Predice.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): se quita
+    // «para cualquiera»: son glóbulos rojos, a los O negativo les falta el antígeno D (no todo el Rh) y hay otros
+    // antígenos, así que las pruebas de compatibilidad siguen. Fuente: Canadian Blood Services.
     mundo: {
-      hecho: 'La sangre O negativo sirve en una emergencia para cualquiera',
+      hecho: 'Los glóbulos O negativo se usan sin saber el grupo',
       parrafos: [
         'Los glóbulos rojos llevan unas marcas, los antígenos, que dan el grupo sanguíneo. Los del grupo A llevan el antígeno A, los del grupo B, el antígeno B, y los del grupo O, ninguno de los dos. La sangre trae defensas, los anticuerpos, y el anti-A ataca a todo glóbulo con antígeno A, y solo a esos.',
-        ['Las premisas dejan el aro de los glóbulos O fuera del antígeno A, y el de los atacados, adentro. En todo dibujo que las respete, esos dos aros quedan separados:',
+        ['Las premisas dejan el aro de los glóbulos O fuera del antígeno A, y el de los atacados, adentro. En todo dibujo que las respete, los aros quedan separados:',
           { linea: ['ningún ', O('glóbulo O'), ' tiene antígeno A   y   todo ', I('atacado por anti-A'), ' lo tiene:   ningún ', O('glóbulo O'), ' es ', I('atacado')] },
-          'Con el antígeno B pasa lo mismo, y por eso, en una emergencia sin tiempo de saber el grupo, se transfunden glóbulos O negativo, que tampoco tienen antígeno Rh.'],
+          'Con el antígeno B pasa lo mismo, y por eso, en una emergencia, antes de saber el grupo, se transfunden glóbulos O negativo, que tampoco tienen el antígeno D del Rh.'],
+        'Los glóbulos rojos llevan además otros antígenos, así que el O negativo no es seguro para todos, y el banco de sangre hace las pruebas de compatibilidad apenas puede.',
       ],
       figura: {
         svg: `<svg viewBox="0 0 440 250" width="440" height="250" xmlns="http://www.w3.org/2000/svg">
@@ -1375,7 +1384,7 @@
         ],
         porque: 'El aro de los glóbulos AB queda dentro del aro del antígeno A, y ese aro queda dentro del de los atacados. En todo dibujo que respete las premisas, los AB caen adentro.',
       },
-      fuente: 'Cruz Roja Americana, «O Blood Type»; Mayo Clinic, «Universal blood donor type: Is there such a thing?».',
+      fuente: 'Canadian Blood Services, Clinical Guide to Transfusion, «Pre-transfusion testing».',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_VENN)
     // Así se resuelve: un silogismo (formas 0 a 5), la primera premisa dibujada en el enunciado y los dibujos que cumplen
@@ -1616,13 +1625,16 @@
     // trece mil pies» (unos 3700 a 4000 m) y lo explicó por el levantamiento del terreno (Darwin, Journal of Researches;
     // Aguirre-Urreta y Vennari, Revista de la Asociación Geológica Argentina 64, 2009, sobre los fósiles de ese paso).
     // La pregunta es «no p», que no concluye nada; la Predice es la forma indirecta con la pista seca, y no se usa.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): el condicional
+    // vale para un estrato que conserva conchas y barro de un depósito marino, no para cualquier concha suelta; Darwin
+    // escribió «12 000 pies» (unos 3658 m) en su carta de 1835 desde Santiago.
     mundo: {
       hecho: 'Conchas de mar en lo alto de los Andes',
       parrafos: [
-        ['Las conchas fósiles de animales marinos se forman cuando quedan enterradas en el barro del fondo del mar, así que los geólogos leen las rocas con un condicional:',
-          { linea: ['si ', O('una roca guarda conchas marinas'), ', entonces ', I('se formó bajo el mar')] },
-          'En 1835, al cruzar la cordillera entre Chile y Argentina, Charles Darwin encontró conchas marinas fósiles en rocas que están a más de 3500 m de altura.'],
-        'Como en esas rocas pasaba la primera parte, Darwin concluyó la segunda: se formaron bajo el mar, y después el terreno subió miles de metros. La regla, en cambio, no dice nada de las rocas sin conchas, porque una roca formada bajo el mar puede no guardar ninguna.',
+        ['Las conchas fósiles de animales marinos se forman cuando quedan enterradas en el barro del fondo del mar, así que los geólogos leen las capas de roca con un condicional:',
+          { linea: ['si ', O('una capa guarda conchas marinas en su barro'), ', entonces ', I('se formó bajo el mar')] },
+          'En 1835, al cruzar la cordillera entre Chile y Argentina, Charles Darwin encontró conchas marinas fósiles en capas de roca que están a más de 3500 m de altura.'],
+        'Como en esas capas pasaba la primera parte, Darwin concluyó la segunda: se formaron bajo el mar, y después el terreno subió miles de metros. La regla, en cambio, no dice nada de las rocas sin conchas, porque una roca formada bajo el mar puede no guardar ninguna.',
       ],
       pregunta: {
         texto: 'En otro cerro de los Andes, una roca no tiene conchas marinas. ¿Qué se puede asegurar sobre dónde se formó?',
@@ -1635,7 +1647,7 @@
         ],
         porque: 'El condicional solo prohíbe una roca con conchas marinas que no se formó bajo el mar. Aquí no hay conchas, y saber que no pasa la primera parte no basta para concluir la segunda.',
       },
-      fuente: 'C. Darwin, Journal of Researches (1839), cruce del paso del Portillo; Aguirre-Urreta y Vennari, Rev. Asoc. Geol. Argentina 64 (2009).',
+      fuente: 'C. Darwin, carta desde Santiago (1835) y Journal of Researches (1839); Aguirre-Urreta y Vennari (2009).',
     },
     ejemplos: null,   // se completa abajo (EJEMPLOS_SI)
     // Así se resuelve: una regla de todos los días y un dato, con la tabla de cuatro casos (semilla + 900).
