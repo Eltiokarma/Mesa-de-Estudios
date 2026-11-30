@@ -192,3 +192,13 @@ contra los límites semanales de los planes.
 | mesa de Gerson (Doom, rotondas, sorteo de la Champions) | aplicar decisiones | 237 223 | 19 min | 67 herramientas |
 | verificación de fuentes (leyes del Perú, 10 fichas) | aplicar el informe de ChatGPT | 199 624 | 12 min | 51 herramientas |
 | verificación de fuentes (datos y ciencia, 23 fichas) | aplicar el informe de ChatGPT | 270 103 | 27 min | 101 herramientas |
+| auditoría de fuentes 2 (química) | aplicar el informe de ChatGPT | 293 637 | 38 min | 76 herramientas |
+| auditoría de fuentes 2 (física) | aplicar el informe de ChatGPT | 379 956 | 39 min | 120 herramientas |
+| auditoría de fuentes 2 (aritmética) | aplicar el informe de ChatGPT | 272 425 | 25 min | 64 herramientas |
+| auditoría de fuentes 2 (álgebra) | aplicar el informe de ChatGPT | 290 109 | 30 min | 56 herramientas |
+| auditoría de fuentes 2 (aperturas) | aplicar el informe de ChatGPT | 356 339 | 29 min | 110 herramientas |
+| auditoría de fuentes 2 (geometría) | aplicar el informe de ChatGPT | 215 937 | 18 min | 34 herramientas |
+| auditoría de fuentes 2 (razonamiento verbal) | aplicar el informe de ChatGPT | 218 042 | 22 min | 52 herramientas |
+| auditoría de fuentes 2 (trigonometría) | aplicar el informe de ChatGPT | 255 746 | 18 min | 59 herramientas |
+| auditoría de fuentes 2 (razonamiento matemático) | aplicar el informe de ChatGPT | ver informe | — | — |
+| mesa de Gerson («bio» y malla 3D) | aplicar decisiones | 230 725 | 14 min | 65 herramientas |
