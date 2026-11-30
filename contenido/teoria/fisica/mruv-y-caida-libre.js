@@ -374,7 +374,7 @@
             'El auto todavía avanza, pero su velocidad baja, y por eso su aceleración lleva el signo contrario al de su velocidad.'],
         ],
         pregunta: {
-          texto: ['Un auto que va a ', pv(`${v1} m/s`), ' frena de golpe, y ', pt(`${dt1} s`), ' después va a ', pv(`${v2} m/s`), ', todavía hacia adelante. ¿Parpadean sus luces de freno?'],
+          texto: ['Un auto que va a ', pv(`${v1} m/s`), ' frena de golpe, y ', pt(`${dt1} s`), ' después va a ', pv(`${v2} m/s`), ', todavía hacia adelante. Si frena parejo, ¿se activa el parpadeo durante esa frenada?'],
           opciones: [
             { id: 'c', texto: `Sí: pierde ${f(-a1, 0)} m/s cada segundo, más que 7`, correcta: true },
             { id: 'final', texto: `No: ${v2} m/s entre ${dt1} s da ${f(v2 / dt1, 1)} m/s², menos que 7`, error: 'K4',
@@ -384,18 +384,22 @@
             { id: 'cuadrado', texto: `No: ${v1 - v2} entre ${dt1}² da ${f((v1 - v2) / (dt1 * dt1), 1)} m/s², menos que 7`, error: 'K-CUADRADO',
               siFuera: 'Restar las dos velocidades está bien, pero la aceleración divide ese cambio entre el tiempo, sin elevarlo al cuadrado: m/s entre s ya da m/s².' },
           ],
-          porque: `La velocidad bajó ${v1 - v2} m/s en ${dt1} s, así que la aceleración es ${fm(a1)} m/s²: el signo menos dice que va contra el avance. Pasa de 7 m/s², y el auto iba a ${v1 * 3.6} km/h.`,
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la señal también se apaga bajo 40 km/h;
+          // la pregunta pide si se activa durante la frenada (empieza a 90 km/h y termina a unos 25 km/h).
+          porque: `La velocidad bajó ${v1 - v2} m/s en ${dt1} s, y la aceleración es ${fm(a1)} m/s², contra el avance. Pasa de 7 m/s² y empezó a ${v1 * 3.6} km/h: se activa, y bajo 40 km/h se apaga.`,
         },
-        fuente: 'Señal de parada de emergencia: manuales de Kia (55 km/h y 7 m/s²); propuesta GRE/GRRF de 2006 para el Reglamento 48 (ONU).',
+        fuente: 'Kia, manual del propietario (2025), señal de parada de emergencia: 55 km/h, 7 m/s² y apagado bajo 40 km/h.',
       },
 
       ecuaciones: {
         hecho: 'La pista del aeropuerto de Juliaca mide 4200 m',
         parrafos: [
           `El aeropuerto Inca Manco Cápac, en Juliaca, está a ${hJ}\u00a0m de altura y tiene una pista de 4200\u00a0m, más de cuatro kilómetros de asfalto. Allá arriba el aire es menos denso: cada metro cúbico tiene unos dos tercios del aire que hay a la orilla del mar, y las alas de un avión se apoyan en menos aire.`,
-          [`En ese aire, un avión del mismo peso necesita correr cerca de un ${masRapido} % más rápido que en Lima para despegar. Si acelera parejo desde el reposo, la pista que usa sale de esta ecuación:`,
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el 21 % es un cálculo de atmósfera
+          // estándar, con el mismo peso y la misma configuración, y es rapidez respecto del aire.
+          [`Según la atmósfera estándar, el mismo avión, con el mismo peso, necesita ir respecto del aire cerca de un ${masRapido} % más rápido que en Lima para despegar. Si acelera parejo desde el reposo, la pista que usa sale de esta ecuación:`,
             { linea: [cuad(Mv), ' = 2 · ', Ma, ' · ', Mdx] },
-            'Más rapidez pide bastante más pista, y como en ese aire los motores también empujan menos, la pista de Juliaca tiene que ser larga.'],
+            'Más rapidez pide mucha más pista, y como allá los motores también empujan menos, la pista es larga.'],
         ],
         // Mesa de Gerson (29 nov): la pregunta pedía la misma cuenta que la Predice (la pista crece con el cuadrado de la
         // rapidez, como el freno al doble de rápido). Ahora va al tiempo en la pista, con la otra ecuación de la regla:
@@ -413,7 +417,7 @@
           ],
           porque: `Con la misma aceleración, la rapidez crece lo mismo cada segundo: un ${masRapido}\u00a0% más de rapidez pide un ${masRapido}\u00a0% más de tiempo. La pista crece más, unos ${masPista}\u00a0%, porque en esos segundos extra el avión va más rápido.`,
         },
-        fuente: 'Pista de 4200 m a 3825 m: documento de la OACI (2013); densidad del aire de la atmósfera estándar internacional (cálculo propio).',
+        fuente: 'Pista de 4200 m: Aeropuertos Andinos del Perú; densidad del aire a 3825 m con la atmósfera estándar (cálculo propio).',
       },
 
       vt: {
@@ -422,7 +426,9 @@
           'Con una ecografía del corazón, el médico mide la velocidad de la sangre que sale hacia la aorta, la arteria más grande del cuerpo, y la pantalla la dibuja como una gráfica de velocidad contra tiempo. En cada latido, la línea sube rápido, llega a su punto más alto y vuelve a bajar hasta cero.',
           ['El área bajo esa curva es cuánto avanzó la sangre en un latido, y en un adulto sano suele medir de 18 cm a 22 cm:',
             { linea: [Mdx, ' = área bajo la gráfica v–t'] },
-            'Si el área sale mucho más chica, el corazón está empujando poca sangre en cada latido, y el médico se entera sin tocar el corazón.'],
+            // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la integral da una distancia, no un
+            // volumen; el volumen pide además el área del tracto de salida.
+            'Si el área sale mucho más chica, puede indicar que el corazón expulsa menos sangre, y el médico lo evalúa junto con otras mediciones.'],
         ],
         figura: { svg: svgEco, alt: 'La gráfica velocidad–tiempo de la sangre en un latido: la línea sube rápido desde cero, llega a un punto alto y baja hasta cero. El área sombreada bajo la línea es lo que avanzó la sangre.' },
         pregunta: {
@@ -438,16 +444,18 @@
           ],
           porque: `Lo que avanza la sangre es el área bajo la gráfica, y la de un triángulo es la mitad de base por altura: ½ · ${f(tEyec, 1)} · ${f(vPico, 1)} da ${f(avance, 2)} m, es decir, ${f(avance * 100, 0)} cm.`,
         },
-        fuente: 'Integral velocidad–tiempo del tracto de salida del ventrículo izquierdo, de 18 a 22 cm: revisión en The Ultrasound Journal, 2020.',
+        fuente: 'VTI del tracto de salida, de 18 a 22 cm: Guevarra y Greenstein, Current Cardiology Reports 22 (2020), 145.',
       },
 
       graficas: {
         hecho: 'El registrador del auto guarda cuánto cambió su velocidad',
         parrafos: [
-          'Muchos autos con bolsas de aire llevan un registrador de datos, una especie de caja negra que se activa en un choque. En Estados Unidos, la norma pide que guarde, cada centésima de segundo y durante un cuarto de segundo, cuánto ha cambiado ya la velocidad del auto desde que empezó el golpe.',
-          ['El registrador no mide la velocidad: mide la aceleración con un sensor y va sumando el área bajo su gráfica a–t, que es lo que cambió la velocidad:',
+          'Muchos autos con bolsas de aire llevan un registrador de datos, una especie de caja negra que se activa en un choque. En Estados Unidos, la norma pide que guarde, cada centésima de segundo y hasta por un cuarto de segundo, cuánto ha cambiado ya la velocidad del auto desde que empezó el golpe.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el registro dura de 0 a 250 ms o hasta
+          // el fin del evento; el Δv del auto indica la severidad del choque, no la fuerza sobre cada persona.
+          ['Para ese dato no usa el velocímetro: mide la aceleración con un sensor y va sumando el área bajo su gráfica a–t, que es lo que cambió la velocidad:',
             { linea: [Mdv, ' = área bajo la gráfica a–t'] },
-            'Con ese dato, quienes investigan un choque saben qué tan fuerte fue el golpe que recibieron las personas que iban adentro.'],
+            'Con ese dato, quienes investigan estiman qué tan severo fue el choque; lo que sintió cada persona depende además del cinturón y de cuánto duró el golpe.'],
         ],
         figura: { svg: svgAt, alt: `La gráfica aceleración–tiempo de un choque: una línea horizontal en ${fm(aCh)} m/s² que dura ${f(tCh, 1)} s, debajo del eje, con el área sombreada que es lo que cambió la velocidad.` },
         pregunta: {
@@ -463,7 +471,7 @@
           ],
           porque: `El cambio de velocidad es el área bajo la a–t, aquí un rectángulo: ${fm(aCh)} · ${f(tCh, 1)} da ${fm(dvCh)} m/s, unos ${f(-dvCh * 3.6, 0)} km/h que el auto perdió en una décima de segundo.`,
         },
-        fuente: 'Registrador de datos de eventos y su cambio de velocidad longitudinal, de 0 a 250 ms: norma 49 CFR 563 de Estados Unidos (NHTSA).',
+        fuente: 'NHTSA, 49 CFR 563 (actualización de 2026): cambio de velocidad cada 10 ms, de 0 a 250 ms o hasta el fin del evento.',
       },
 
       caidaReposo: {
@@ -511,7 +519,9 @@
           ],
           porque: `Sin aire, el agua pierde 9,8 m/s en cada segundo de subida, y para perder sus ${f(v0F, 0)} m/s necesita ${f(v0F, 0)} ÷ 9,8, unos ${f(tF, 0)} s. Después tarda otro tanto en bajar.`,
         },
-        fuente: 'Chorro de unos 80 m de la Fuente Mágica, Circuito Mágico del Agua (récord Guinness de 2007): agencia Andina y El Espectador.',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): fuente primaria; el récord Guinness es
+        // del parque, no de la altura del chorro.
+        fuente: 'Circuito Mágico del Agua, página de la Fuente Mágica: géiser de más de 80 m de altura.',
       },
     };
   })();
