@@ -689,12 +689,14 @@
     // sanas y «Hair Transplantation», 100 000 a 150 000 folículos; se dice como estimación y con el techo más alto.
     // Lima: el INEI dio 10,1 millones en mayo de 2026 y 9,6 millones en los resultados por provincia (julio); con
     // cualquiera de las dos pasa de 9 000 001, así que el texto dice «cerca de 10 millones».
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): el millón
+    // de casilleros es una cota que se supone, no un límite demostrado; Lima pasa a la provincia con 9,6 millones (INEI, julio).
     mundo: (() => {
       const C = 1000000, K = 10, peorL = (K - 1) * C + 1, CIUDAD = 3 * C + 1;
       return {
         hecho: `Al menos ${K === 10 ? 'diez' : f0(K)} limeños tienen el mismo número de pelos`,
         parrafos: [
-          `Los manuales de medicina calculan que una cabeza sana tiene entre ${f0(80000)} y ${f0(150000)} pelos, según la persona, así que nadie se acerca a un millón. Lima Metropolitana tiene cerca de 10 millones de habitantes según los Censos Nacionales 2025, muchas más personas que números de pelos posibles.`,
+          `Los manuales de medicina calculan que una cabeza sana suele tener entre ${f0(80000)} y ${f0(150000)} pelos, así que es prudente suponer que nadie llega a un millón. La provincia de Lima tiene unos 9,6 millones de habitantes según los Censos Nacionales 2025, muchas más personas que números de pelos posibles.`,
           [`Cada número de pelos, del 0 al ${f0(C - 1)}, es un casillero, y cada persona cae en el de su cabeza. La peor suerte pone ${f0(K - 1)} personas en cada casillero, y una más ya obliga a que diez compartan uno:`,
             { linea: [O(`${f0(K - 1)} × ${f0(C)}`), ` + 1 = ${f0(peorL)}`] },
             'Lima tiene más gente que esa cantidad, así que diez personas, por lo menos, tienen el mismo número de pelos.'],
@@ -712,7 +714,7 @@
           ],
           porque: `La peor suerte pone 3 personas en cada uno de los ${f0(C)} casilleros y así acomoda a ${f0(3 * C)}. La persona que sobra cae en un casillero que ya tiene 3, y lo deja con 4.`,
         },
-        fuente: 'Pelos: StatPearls (NCBI), «Anatomy, Hair» y «Hair Transplantation»; población: INEI, Censos Nacionales 2025.',
+        fuente: 'Pelos: StatPearls (NCBI), «Anatomy, Hair» y «Hair Transplantation»; población: INEI, Censos Nacionales 2025 (julio de 2026).',
       };
     })(),
     ejemplos: null,
@@ -1346,34 +1348,38 @@
       condicion: 'cada número está una sola vez. Las que no cumplen son el total menos las que cumplen.',
       voz: 'Lo que no sirve se cuenta, no se adivina.',
     },
-    // En el mundo: La Tinka (6 bolillas del 1 al 48, sin devolver). Lo seguro sale de contar las que no cumplen.
+    // En el mundo: La Tinka (6 bolillas del 1 al 53, sin devolver). Lo seguro sale de contar las que no cumplen.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): el reglamento
+    // de Intralot (art. 3) dice 1 a 53, no 1 a 48, así que «siempre sale uno menor que 44» era falso (44 a 49 puede
+    // salir). Todo el bloque pasa a 53: menor que 49 (no cumplen 49 a 53, cinco); terminan en 0 el 10 al 50, cinco, así
+    // que lo asegura la sexta; impares 27; de dos cifras 44 (10 a 53). Fuente: el reglamento, no la prensa.
     // Revisión del Escribidor Escribano (28 nov): el primer párrafo decía que una jugada puede salir sin ningún par, y
     // eso descartaba de antemano la alternativa «Al menos un número par». Ahora el ejemplo de lo que no es seguro es
     // otro (los 40 números del 1 al 40 alcanzan para llenar la jugada), que no responde ninguna alternativa y hace
     // contraste con lo seguro: 40 que no cumplen no se agotan, 5 sí.
     // «Los 6 números de la jugada»: la Boliyapa, que se sortea aparte, no entra en la cuenta.
     mundo: {
-      hecho: 'En La Tinka siempre sale un número menor que 44',
+      hecho: 'En La Tinka siempre sale un número menor que 49',
       parrafos: [
-        'En cada sorteo de La Tinka, los 6 números de la jugada salen de un bolillero con las bolillas del 1 al 48, y la que sale no vuelve. Con tan pocas bolillas casi nada es seguro: ni siquiera sale con certeza un número mayor que 40, porque los seis pueden salir del 1 al 40.',
-        ['Contando las que no cumplen, la regla encuentra algo que sí es seguro. Si la meta es un número menor que 44, no sirven los del 44 al 48, y la peor suerte saca primero esas cinco:',
+        'En cada sorteo de La Tinka, los 6 números de la jugada salen de un bolillero con las bolillas del 1 al 53, y la que sale no vuelve. Con tan pocas bolillas casi nada es seguro: ni siquiera sale con certeza un número mayor que 40, porque los seis pueden salir del 1 al 40.',
+        ['Contando las que no cumplen, la regla encuentra algo que sí es seguro. Si la meta es un número menor que 49, no sirven los del 49 al 53, y la peor suerte saca primero esas cinco:',
           { linea: [O('5'), ' + ', I('1'), ' = 6'] },
-          'La sexta bolilla tiene que ser menor que 44, así que en todo sorteo sale por lo menos una.'],
+          'La sexta bolilla tiene que ser menor que 49, así que en todo sorteo sale por lo menos una.'],
       ],
       pregunta: {
-        texto: 'En el mismo sorteo de 6 bolillas del 1 al 48, ¿qué sale con certeza en toda jugada?',
+        texto: 'En el mismo sorteo de 6 bolillas del 1 al 53, ¿qué sale con certeza en toda jugada?',
         opciones: [
           { id: 'c', texto: 'Al menos un número que no termina en 0', correcta: true },
           { id: 'par', texto: 'Al menos un número par', error: 'RMP77',
-            siFuera: 'Es probable que salga un número par, porque la mitad de los números lo son. Pero los impares son 24, más que las 6 bolillas, y pueden salir solo impares.' },
+            siFuera: 'Es probable que salga un número par, porque casi la mitad de los números lo son. Pero los impares son 27, más que las 6 bolillas, y pueden salir solo impares.' },
           { id: 'cifra', texto: 'Al menos un número de una cifra', error: 'RMP32',
-            siFuera: 'Hay 9 números de una cifra, y pueden salir. Pero los que no cumplen son los de dos cifras, que son 39, y la peor suerte saca 6 de ellos.' },
-          { id: 'nada', texto: 'Nada, porque 6 bolillas de 48 son muy pocas', error: 'RMP78',
-            siFuera: 'Es cierto que casi nada es seguro con 6 bolillas. Pero cuando las que no cumplen son menos de 6, la peor suerte se queda sin ellas antes de terminar.' },
+            siFuera: 'Hay 9 números de una cifra, y pueden salir. Pero los que no cumplen son los de dos cifras, que son 44, y la peor suerte saca 6 de ellos.' },
+          { id: 'nada', texto: 'Nada, porque 6 bolillas de 53 son muy pocas', error: 'RMP78',
+            siFuera: 'Es cierto que casi nada es seguro con 6 bolillas. Pero cuando las que no cumplen son 5 o menos, la peor suerte se queda sin ellas antes de terminar.' },
         ],
-        porque: 'Terminan en 0 el 10, el 20, el 30 y el 40, que son 4. La peor suerte los saca primero, y la quinta bolilla ya no puede terminar en 0.',
+        porque: 'Terminan en 0 el 10, el 20, el 30, el 40 y el 50, que son 5. La peor suerte los saca primero, y la sexta bolilla ya no puede terminar en 0.',
       },
-      fuente: 'La Tinka: 6 números del 1 al 48, según Infobae (mayo de 2026) y la guía de juego de Líbero.',
+      fuente: 'Reglamento del juego La Tinka, art. 3 (Intralot Perú): 6 bolillas del 1 al 53, sin reposición.',
     },
     ejemplos: null,
     resuelve: {
@@ -1710,10 +1716,12 @@
     // de Egipto y Mesopotamia solían ponerse 1-2, 3-4 y 5-6, y en Europa la suma 7 se impuso hacia 1450 (Eerkens y de
     // Voogt, Acta Archaeologica, 2017; nota de UC Davis, 2018). La línea «3 + 1 = 4» se leía como suma de los números
     // de las caras; ahora termina en «4 caras». El cierre ya no dice «mal numerado», sino que no sigue la numeración de hoy.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): 1450 sale de
+    // dados hallados en los Países Bajos, no de toda Europa; se habla del dado común y de caras distintas, girándolo.
     mundo: {
       hecho: 'Ninguna esquina del dado junta dos caras que sumen 7',
       parrafos: [
-        'En un dado, las caras opuestas suman 7: el 1 está frente al 6, el 2 frente al 5 y el 3 frente al 4. Así se numeran los dados de hoy, una costumbre que en Europa se impuso hacia 1450. Como dos caras opuestas nunca se tocan, cada esquina junta tres caras, una de cada pareja.',
+        'En un dado común, las caras opuestas suman 7: el 1 está frente al 6, el 2 frente al 5 y el 3 frente al 4. En los dados antiguos hallados en los Países Bajos, esa numeración se vuelve la costumbre hacia 1450. Como dos caras opuestas nunca se tocan, cada esquina junta tres caras, una de cada pareja.',
         ['Esa esquina es el peor caso de la regla, una cara de cada pareja, porque en el dado no hay caras sin pareja. Una cuarta cara es opuesta a una de las tres y completa una suma de 7:',
           { linea: [O('3'), ' + ', I('1'), ' = 4 caras'] },
           'Por eso basta mirar una esquina: si junta dos caras que suman 7, el dado no sigue la numeración de hoy.'],
@@ -1734,7 +1742,7 @@
         alt: 'Un dado visto desde una esquina, con el 1 arriba y el 2 y el 3 a los lados, bordeados en naranja. Detrás quedan el 6, el 5 y el 4, opuestos a ellos, así que ninguna de las tres caras que se ven suma 7 con otra.',
       },
       pregunta: {
-        texto: 'En un dado de 8 caras, las caras opuestas suman 9. ¿Cuántas caras tienes que mirar, como mínimo, para ver con certeza dos que sumen 9?',
+        texto: 'En un dado de 8 caras, las caras opuestas suman 9. Girándolo, ¿cuántas caras distintas tienes que mirar, como mínimo, para ver con certeza dos que sumen 9?',
         opciones: [
           { id: 'c', texto: '5 caras', correcta: true },
           { id: 'cuatro', texto: '4 caras', error: 'RMP34',
@@ -1746,7 +1754,7 @@
         ],
         porque: 'Suman 9 el 1 y el 8, el 2 y el 7, el 3 y el 6, el 4 y el 5. La peor suerte muestra una cara de cada pareja, que son cuatro, y la quinta completa una.',
       },
-      fuente: 'Numeración de los dados: Eerkens y de Voogt, Acta Archaeologica (2017); dado de 8 caras, Wolfram Demonstrations.',
+      fuente: 'Dados de los Países Bajos: Eerkens y de Voogt, Acta Archaeologica (2017); dado de 8 caras, Wolfram Demonstrations.',
     },
     ejemplos: null,
     resuelve: {
@@ -2022,22 +2030,25 @@
     },
     // En el mundo: la clave PIN de 4 cifras y el bloqueo del BCP (más de 3 claves equivocadas en una compra). Un solo
     // candado con muchas claves: la condición de la regla («la primera falla en todos menos uno»). Cuentas en código.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): los seis años
+    // son el peor caso de probarlas todas, no lo que la clave resiste (se puede acertar antes); el PIN es el de la tarjeta
+    // de crédito; en el candado, 999 fallos dan la clave, aunque abrirlo pida girar la última.
     mundo: (() => {
       const N = 10000, PEOR = N - 1, POR_DIA = 4, ANOS = Math.floor(PEOR / POR_DIA / 365), M = 1000;
       return {
-        hecho: 'Una clave de cuatro cifras aguanta años de intentos',
+        hecho: 'El bloqueo limita los intentos de probar una clave',
         parrafos: [
-          `La clave PIN de una tarjeta del BCP tiene 4 cifras, y con cifras del 0 al 9 hay ${f0(N)} claves posibles, del 0000 al 9999. Si en una compra alguien escribe una clave equivocada más de 3 veces, el banco bloquea la tarjeta hasta las 00:00 del día siguiente.`,
+          `La clave PIN de una tarjeta de crédito del BCP tiene 4 cifras, y con cifras del 0 al 9 hay ${f0(N)} claves posibles, del 0000 al 9999. Si en una compra alguien escribe una clave equivocada más de 3 veces, el banco bloquea la tarjeta hasta las 00:00 del día siguiente.`,
           ['Quien no sabe la clave prueba una por una, y cada intento acierta o falla, como una llave en un candado. En el peor caso falla en todas menos una, la que se deduce sin probarla:',
             { linea: [O(`${f0(N)} − 1`), ` = ${PEOR} pruebas`] },
-            `Con ${f0(POR_DIA)} intentos por día como mucho, ese peor caso le tomaría más de ${ANOS === 6 ? 'seis' : f0(ANOS)} años, así que el bloqueo protege tu tarjeta.`],
+            `Con ${f0(POR_DIA)} intentos por día como mucho, ese peor caso le tomaría más de ${ANOS === 6 ? 'seis' : f0(ANOS)} años, aunque con suerte podría acertar mucho antes.`],
         ],
         pregunta: {
           texto: 'Un candado de maleta tiene 3 ruedas, cada una con las cifras del 0 al 9. ¿Cuántas pruebas hacen falta, como mínimo, para saber con certeza su clave?',
           opciones: [
             { id: 'c', texto: `${M - 1} pruebas`, correcta: true },
             { id: 'todas', texto: `${M} pruebas`, error: 'RMP34',
-              siFuera: `Es cierto que hay ${M} claves, del 000 al 999. Pero si ${M - 1} fallan, la que queda es la clave: se deduce sin probarla.` },
+              siFuera: `Es cierto que hay ${M} claves, del 000 al 999, y para abrir el candado quizá debas girar la última. Pero si ${M - 1} fallan, la que queda es la clave: se sabe sin probarla.` },
             { id: 'ruedas', texto: '30 pruebas', error: 'RMP32',
               siFuera: 'Sería así si cada rueda se pudiera probar sola. El candado abre solo con las tres cifras juntas, y cada prueba es una clave entera.' },
             { id: 'suma', texto: `${f0((M - 1) * M / 2)} pruebas`, error: 'RMP154',
