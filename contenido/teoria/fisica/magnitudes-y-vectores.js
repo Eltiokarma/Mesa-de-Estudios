@@ -299,9 +299,11 @@
       areas: {
         hecho: 'El bloqueador protege si cubre cada centímetro cuadrado',
         parrafos: [
-          ['El número FPS del envase de un bloqueador se mide con una capa de 2 mg en cada centímetro cuadrado de piel. La piel de un adulto mide unos 1,7 m², y al pasarla a centímetros cuadrados el factor de largo entra dos veces:',
-            { linea: [mO(`${f(piel, 1)} m²`), ' × ', mF('(100 cm)²'), ' = ', mR(`${f(cm2, 0)} cm²`)] },
-            `Así, todo el cuerpo pide unos ${f(gCuerpo, 0)} g de crema, algo más de dos cucharadas grandes.`],
+          ['El número FPS del envase de un bloqueador se mide con una capa de 2 mg en cada centímetro cuadrado de piel. La piel de un adulto mediano mide unos 1,7 m², y al pasarla a centímetros cuadrados el factor de largo entra dos veces:',
+            // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el factor se escribe entero, (100 cm / 1 m)²,
+            // para que el m² se tache; y 34 g no se pasan a cucharadas sin la densidad de la crema.
+            { linea: [mO(`${f(piel, 1)} m²`), ' × ', mF('(100 cm / 1 m)²'), ' = ', mR(`${f(cm2, 0)} cm²`)] },
+            `Así, un cuerpo de ese tamaño pide unos ${f(gCuerpo, 0)} g de crema en cada aplicación.`],
           `Si haces la cuenta como con un largo, multiplicas una sola vez por 100 y te salen ${f(cm2Mal, 0)} cm², que piden apenas ${f(mgMal, 0)} mg, menos de medio gramo. Ponerse menos crema de la que pide el área baja la protección: en un estudio, con 0,5 mg en cada centímetro cuadrado, un bloqueador FPS 70 protegió como uno FPS 19.`,
         ],
         pregunta: {
