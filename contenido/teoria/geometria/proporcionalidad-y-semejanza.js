@@ -546,7 +546,8 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       ],
       porque: `Cada tramo va con la distancia al poste que toca, así que el arco se parte en razón ${ARQ2.cerca} : ${ARQ2.lejos} = ${razon(ARQ2.cerca, ARQ2.lejos)}. El tramo cercano toma ${ARQ2.pc} de las ${ARQ2.pc + ARQ2.pl} partes iguales de los ${fm(ARCO)} m: unos ${fm(ARQ2.tc)} m.`,
     },
-    fuente: 'Arco de 7,32 m: IFAB, Reglas de Juego, regla 1. El arquero sobre la bisectriz del ángulo de tiro: guías de entrenamiento de arqueros.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): fuente primaria de la bisectriz.
+    fuente: 'Arco de 7,32 m: IFAB, Reglas de Juego, regla 1. El arquero sobre la bisectriz del ángulo de tiro: A. M. Barańska y K. Eckes (2020).',
   };
 
   // Revisión del Escribidor Escribano (28 nov): el eclipse total estaba también en trigonometria.razones-trigonometricas-
@@ -673,7 +674,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     ],
     figura: { svg: svgHojas, alt: 'Una hoja A4 de 21 por 29,7 cm y una hoja A3 de 29,7 por 42 cm, con la misma forma. En la A3 caben dos A4, una al lado de la otra.' },
     pregunta: {
-      texto: 'Para reducir un afiche de A3 a A4, ¿qué porcentaje tiene que marcar la fotocopiadora?',
+      texto: 'Para reducir un afiche de A3 a A4, ¿qué porcentaje, más o menos, tiene que marcar la fotocopiadora?',
       opciones: [
         { id: 'c', texto: `${fd(100 / kA, 0)} %`, correcta: true },
         { id: 'mitad', texto: '50 %, porque la A4 es la mitad de la A3', error: 'GE1',
@@ -681,9 +682,11 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
         { id: 'resta', texto: `${100 - 41} %, porque se le quita el 41 % que se sumó`, error: 'GE-ARE-resta',
           siFuera: `Es cierto que reducir deshace lo que hizo el 141 %. Pero deshacer una multiplicación es dividir: 100 % ÷ ${fd(kA, 2)} da unos ${fd(100 / kA, 0)} %, no se resta el 41 %.` },
       ],
-      porque: `El área tiene que quedar en la mitad, así que k² = 1/2: cada lado se multiplica por unos ${fd(1 / kA, 2)}, que es 1 ÷ ${fd(kA, 2)}, y la máquina lo marca como ${fd(100 / kA, 0)} %.`,
+      porque: `El área tiene que quedar en la mitad, así que k² = 1/2: cada lado se multiplica por 1 ÷ ${fd(kA, 2)}, unos ${fd(1 / kA, 2)}: en la máquina, unos ${fd(100 / kA, 0)} %.`,
     },
-    fuente: 'Tamaños A4 y A3: norma ISO 216. Zoom de 141 % de A4 a A3 y de 71 % de A3 a A4: manuales de fotocopiadoras Canon.',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/geometria.md): el Canon consultado muestra 141 % y 70 %;
+    // el 71 % de A3 a A4 lo muestra la Xerox Document Centre. La pregunta pide el valor aproximado.
+    fuente: 'Tamaños A4 y A3: norma ISO 216. Zoom de 141 % (A4 a A3): manual Canon; de 71 % (A3 a A4): Xerox Document Centre.',
   };
 
   // Mesa de Gerson (29 nov): Ceva y Menelao sin En el mundo. Se quitó MUNDO6 (el centro de una carretera dibujada en
