@@ -193,6 +193,9 @@
     const TH_C = 2 * PI / 3, RC1 = 3, RC2 = 1;
     const aSec = rr => TH_C * rr * rr / 2;
     const RP1 = 2, RP2 = 0.5;                                // la pregunta: de 2\u00a0km a 500 m
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): igualar áreas no prueba
+    // que 16 sectores cubran la región sin huecos, así que la pregunta habla de sectores ideales que «suman» la misma
+    // área. Dividir la celda es una opción real, junto con sumar espectro o sectores (FCC 19-103): no la única.
     const sector = {
       hecho: 'En la ciudad hay antenas de celular cada pocas cuadras',
       parrafos: [
@@ -201,10 +204,10 @@
           { linea: [junto([A, ' = ']), { frac: [[dH('2π/3'), ' · ', cuad(dO(`${RC1}`))], ['2']] }, junto([' ≈ ', dF(`${f(aSec(RC1), 2)} km²`)])] },
           { linea: [junto([A, ' = ']), { frac: [[dH('2π/3'), ' · ', cuad(dO(`${RC2}`))], ['2']] }, junto([' ≈ ', dF(`${f(aSec(RC2), 2)} km²`)])] },
           `Con la tercera parte del alcance, el sector cubre nueve veces menos área y, con la gente repartida por igual, sirve a nueve veces menos personas.`],
-        'Por eso, cuando un barrio se llena de celulares, la operadora no instala una antena más potente: pone más antenas, más cerca y con menos alcance. A ese cambio, los ingenieros de telecomunicaciones lo llaman dividir la celda.',
+        'Por eso, cuando un barrio se llena de celulares, una salida de la operadora es poner más antenas, más cerca y con menos alcance; los ingenieros de telecomunicaciones llaman a ese cambio dividir la celda. También puede sumar frecuencias o sectores a las torres que ya tiene.',
       ],
       pregunta: {
-        texto: `Una operadora cambia un sector de 120° que alcanzaba ${f(RP1)}\u00a0km por sectores de 120° que alcanzan ${f(RP2 * 1000, 0)}\u00a0m. ¿Cuántos sectores nuevos cubren la misma área?`,
+        texto: `Una operadora cambia un sector de 120° que alcanzaba ${f(RP1)}\u00a0km por sectores de 120° que alcanzan ${f(RP2 * 1000, 0)}\u00a0m. ¿Cuántos sectores ideales nuevos suman la misma área?`,
         opciones: [
           { id: 'c', texto: `${f((RP1 / RP2) ** 2, 0)} sectores`, correcta: true },
           { id: 'lineal', texto: `${f(RP1 / RP2, 0)} sectores`, error: 'SEC-LINEAL',
@@ -212,12 +215,15 @@
           { id: 'angulo', texto: '1 sector, porque el ángulo es el mismo', error: 'SEC-ANGULO',
             siFuera: 'Es cierto que los dos sectores abren 120°. Pero el área del sector depende también del radio, y el radio entra en ella dos veces.' },
         ],
-        porque: `El área del sector lleva el radio dos veces. Con un radio ${f(RP1 / RP2, 0)} veces menor, cada sector nuevo cubre ${f(RP1 / RP2, 0)} · ${f(RP1 / RP2, 0)} = ${f((RP1 / RP2) ** 2, 0)} veces menos área, y hacen falta ${f((RP1 / RP2) ** 2, 0)} para cubrir lo mismo.`,
+        porque: `El área del sector lleva el radio dos veces. Con un radio ${f(RP1 / RP2, 0)} veces menor, cada sector nuevo cubre ${f(RP1 / RP2, 0)} · ${f(RP1 / RP2, 0)} = ${f((RP1 / RP2) ** 2, 0)} veces menos área, y hacen falta ${f((RP1 / RP2) ** 2, 0)} para sumar la misma área.`,
       },
-      fuente: 'Tres antenas de 120° por torre y división de celdas (Rappaport, «Wireless Communications», cap. 3; apuntes de la Universidad de Utah).',
+      fuente: 'Tres sectores de 120° por torre (Rappaport, «Wireless Communications», cap. 3); más celdas, espectro o sectores (FCC 19-103).',
     };
 
     // 3. El pivote central de riego: un brazo de unos 400\u00a0m que gira alrededor del pozo.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): el pivote gira alrededor de
+    // un punto fijo que le da el agua (no hace falta un pozo debajo); los 400 m son un ejemplo, no el radio verificado de
+    // Olmos, y el doble de agua a doble distancia vale con aspersores igual de espaciados y la misma lámina en todo el campo.
     const PIV = 400, TRAMO = 50, AREA_HA = PI * PIV * PIV / 10000;
     const pivote = (() => {
       const cx = 40, cy = 236, k = 0.5, R = PIV * k, a0 = 20, a1 = 70;
@@ -236,19 +242,19 @@
         ${txt(pt(cx, cy, 86, 30)[0], pt(cx, cy, 86, 30)[1] + 6, 'θ', { c: 'h', fs: 19, a: 'start' })}
         ${txt(xl, yl, 'último tramo', { c: 'f', fs: 16, a: 'start' })}
         ${txt(xi, yi + 18, 'primer tramo', { c: 'f', fs: 16, a: 'start' })}
-        ${txt(cx + 4, cy + 26, 'pozo', { fs: 15, a: 'start' })}
+        ${txt(cx + 4, cy + 26, 'centro', { fs: 15, a: 'start' })}
         ${txt(q((cx + xb) / 2) - 8, q((cy + yb) / 2) - 8, `${PIV} m`, { c: 'o', fs: 16, a: 'end' })}`);
     })();
     const trapecio = {
       hecho: 'Los aspersores de la punta del pivote echan más agua',
       parrafos: [
-        `En Olmos, Lambayeque, y en muchos desiertos del mundo, se riegan campos con pivote central: un brazo de tubos de unos ${PIV}\u00a0m, montado sobre torres, gira alrededor de un pozo. En una vuelta riega un círculo de unas ${f(AREA_HA, 0)}\u00a0ha, y desde un avión esos campos se ven como círculos verdes.`,
+        `En Olmos, Lambayeque, y en muchos desiertos del mundo, se riegan campos con pivote central: un brazo de tubos montado sobre torres gira alrededor de un punto fijo que le da el agua. Un brazo de ${PIV}\u00a0m riega en una vuelta un círculo de unas ${f(AREA_HA, 0)}\u00a0ha, y desde un avión esos campos se ven como círculos verdes.`,
         ['Cuando el brazo gira un ángulo, cada tramo barre un trapecio circular. Su área ', A, ' es la semisuma de sus arcos ', s1, ' y ', s2, ' por su ancho h, y los tramos de afuera tienen arcos más largos:',
           { linea: [junto([A, ' = ']), { frac: [[s1, ' + ', s2], ['2']] }, junto([' · h'])] },
         ],
-        'Por eso los aspersores del brazo no son iguales: sus boquillas se agrandan hacia la punta, y uno a 300\u00a0m del pozo echa el doble de agua que uno a 150\u00a0m, porque a doble distancia su franja tiene el doble de arco.',
+        'Por eso los aspersores del brazo no son iguales: sus boquillas se agrandan hacia la punta. Si están igual de espaciados y todo el campo recibe la misma lámina de agua, uno a 300\u00a0m del centro echa el doble que uno a 150\u00a0m, porque su franja tiene el doble de arco.',
       ],
-      figura: { svg: pivote, alt: `Un pivote de riego visto desde arriba: el brazo naranja de ${PIV}\u00a0m sale del pozo y barre un ángulo θ. El primer tramo, junto al pozo, barre un sector chico; el último tramo, en la punta, barre una banda curva mucho más grande, las dos en violeta.` },
+      figura: { svg: pivote, alt: `Un pivote de riego visto desde arriba: el brazo naranja de ${PIV}\u00a0m sale del centro y barre un ángulo θ. El primer tramo, junto al centro, barre un sector chico; el último tramo, en la punta, barre una banda curva mucho más grande, las dos en violeta.` },
       pregunta: {
         texto: `Un pivote de ${PIV}\u00a0m tiene ocho tramos de ${TRAMO}\u00a0m. En una vuelta, ¿cuántas veces más área riega el último tramo, de ${PIV - TRAMO}\u00a0m a ${PIV}\u00a0m, que el primero, de 0 a ${TRAMO} m?`,
         opciones: [
@@ -262,19 +268,22 @@
         ],
         porque: `Con el mismo ángulo, el área va como la resta de los cuadrados de los radios: el último tramo da ${f(PIV ** 2, 0)} − ${f((PIV - TRAMO) ** 2, 0)} = ${f(PIV ** 2 - (PIV - TRAMO) ** 2, 0)} y el primero, ${e4(TRAMO ** 2)}: ${f((PIV ** 2 - (PIV - TRAMO) ** 2) / TRAMO ** 2, 0)} veces más.`,
       },
-      fuente: 'Pivotes en Olmos (Gestión); boquillas mayores hacia la punta, el doble a doble distancia (U. Estatal de Kansas, L908; King y Kincaid).',
+      fuente: 'Pivotes centrales en Agrolmos, Olmos (Coazúcar); boquillas mayores hacia la punta, lámina pareja (U. Estatal de Kansas, L908).',
     };
 
     // 4. La bolita del lapicero: 1,0\u00a0mm de ancho (radio 0,5\u00a0mm) y más de 2\u00a0km de línea.
     const BOLA_R = 0.5, LINEA_MM = 2e6, HOJA = 200;
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/trigonometria.md): las vueltas son una
+    // estimación del modelo («si rueda sin deslizar»), no una medida de BIC. Sale el remedio del borrador, que no tiene
+    // fuente primaria; la grasa queda como lo que puede pasar («puede resbalar»).
     const vueltasDe = mm => mm / (2 * PI * BOLA_R);
     const lapicero = {
       hecho: 'La bolita del lapicero da cientos de miles de vueltas',
       parrafos: [
         'La punta de un lapicero común es una bolita de metal de 1,0\u00a0mm de ancho que gira en su encaje: por arriba se moja de tinta y, al rodar, la deja en el papel. Según sus vendedores, un lapicero Cristal de BIC alcanza para más de 2\u00a0km de línea.',
-        ['Como la bolita rueda sin deslizar, su centro avanza lo mismo que la línea, y en cada vuelta avanza su borde, 2π por su radio de 0,5\u00a0mm. Así sale el número de vueltas ', nv, ' que da la bolita en toda la línea:',
+        ['Si la bolita rueda sin deslizar, su centro avanza lo mismo que la línea, y en cada vuelta avanza su borde, 2π por su radio de 0,5\u00a0mm. Así se estima el número de vueltas ', nv, ' que da la bolita en toda la línea:',
           { linea: [junto([nv, ' = ']), { frac: [[dI(`${f(LINEA_MM, 0)} mm`)], ['2π · ', dO(`${f(BOLA_R, 1)} mm`)]] }, junto([' ≈ ', dF(f(vueltasDe(LINEA_MM), 0))])] }],
-        'Sobre una mancha de grasa, en cambio, la bolita resbala en vez de rodar, da menos vueltas de las que pide la línea y el trazo se corta. Por eso un lapicero que falla suele volver a escribir si lo frotas en un borrador, que obliga a la bolita a girar.',
+        'Sobre una mancha de grasa, en cambio, la bolita puede resbalar en vez de rodar: da menos vueltas de las que pide la línea, saca menos tinta y el trazo se corta.',
       ],
       pregunta: {
         texto: `Con esa bolita de 1,0\u00a0mm de ancho, trazas una raya de ${f(HOJA / 10, 0)} cm de un borde a otro de la hoja. ¿Cuántas vueltas da la bolita, más o menos?`,
@@ -289,7 +298,7 @@
         ],
         porque: `En cada vuelta, la bolita avanza su borde, 2π · 0,5\u00a0mm, unos ${f(2 * PI * BOLA_R, 2)}\u00a0mm. En los ${HOJA}\u00a0mm de la raya caben unas ${f(vueltasDe(HOJA), 0)} de esas vueltas.`,
       },
-      fuente: 'Bolita de 1,0\u00a0mm y más de 2\u00a0km de línea del BIC Cristal (Officeworks, Tesco); sobre grasa la bolita resbala y no escribe (Goldspot, iFixit).',
+      fuente: 'Bolita de 1\u00a0mm del BIC Cristal (BIC, kit de prensa, 2025); más de 2\u00a0km de línea (Officeworks, Tesco).',
     };
 
     // 5. La faja de distribución: la polea de las levas tiene el doble de dientes que la del cigüeñal.
