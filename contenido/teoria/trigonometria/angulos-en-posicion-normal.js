@@ -500,10 +500,13 @@
     };
 
     // 3. El paso cenital del Sol (IGP): en 90°, P(0, a) y la sombra entre el poste vale 0; al amanecer, P(a, 0).
+    // Verificación de fuentes (30 nov, docs/investigacion/verificacion-mundo/02-datos-numericos.md, ficha 27): la fecha
+    // de Lima (24 oct 2021) no tiene fuente abierta y sale. Queda Puno, 5 nov 2023 (11:23), dicha como lo que es: una nota
+    // de la agencia Andina (2023) que atribuye el dato al IGP, no el calendario original del IGP.
     const sol = {
       hecho: 'El mediodía en que los postes no tienen sombra',
       parrafos: [
-        'El Perú está entre el ecuador y el trópico, así que dos veces al año hay un mediodía en que el Sol pasa justo encima de tu cabeza. Según el IGP, en Lima pasó el 24 de octubre de 2021, y en Puno, el 5 de noviembre de 2023; ese momento se llama paso cenital.',
+        'El Perú está entre el ecuador y el trópico, así que dos veces al año hay un mediodía en que el Sol pasa justo encima de tu cabeza. Según la agencia Andina, con datos del IGP, en Puno pasó el 5 de noviembre de 2023; ese momento se llama paso cenital.',
         ['Pon el origen al pie de un poste, con el eje x en el suelo, el eje y hacia arriba y un punto P en el rayo que va hacia el Sol. El largo de la sombra dividido entre el alto del poste es la cotangente de la altura ', th, ' del Sol:',
           { linea: [junto(['cot ', th, ' = ']), frac(X, Y), junto([' = ']), frac('sombra', 'alto del poste')] }],
         ['En el paso cenital, ', th, ' = 90° y P queda sobre el eje y, en P(0, a). El 0 está arriba del cociente, así que la sombra mide 0 y el poste no proyecta sombra a ningún lado:',
@@ -531,7 +534,7 @@
         ],
         porque: 'Al amanecer, P está sobre el eje x, en P(a, 0). La cotangente divide x entre y = 0, así que no da ningún número: los rayos van paralelos al suelo y la sombra no termina.',
       },
-      fuente: 'Paso cenital del Sol en Lima (24 de octubre de 2021) y en Puno (5 de noviembre de 2023), con datos del IGP (Exitosa; El Popular).',
+      fuente: 'Paso cenital del Sol en Puno, 5 de noviembre de 2023: agencia Andina (2023), nota de prensa con datos que atribuye al IGP.',
     };
 
     // 4. Las estrellas del sur: mirando al sur, giran en sentido horario alrededor del polo sur celeste, unos 15° por hora.
