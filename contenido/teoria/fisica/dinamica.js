@@ -2661,7 +2661,7 @@
     pregunta: '¿La pista empuja más a un auto en una hondonada o en una loma?',
     temas: ['Dinámica circular'],
     pieza: 'fis-estatica',
-    aprendizaje: 'En una curva, la suma de las fuerzas apunta al centro y vale m·v²/r. No es otra fuerza: la ponen las demás.',
+    aprendizaje: 'En una curva, las fuerzas hacia el centro suman m·v²/r. No es otra fuerza: la ponen las demás.', // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F04): la suma radial, no la resultante entera.
     actividad: 'Pasar con un auto por la cima de una loma, cada vez más rápido.',
     lee: {
       tarjetas: [
@@ -2723,8 +2723,10 @@
       ],
     },
     regla: {
-      texto: 'En una curva, la suma de las fuerzas apunta al centro y vale m · v²/r: suman las que apuntan al centro y restan las que se alejan. Esa suma se llama fuerza centrípeta, pero no es una fuerza más que se dibuje: la ponen el peso, la normal, una cuerda o el rozamiento.',
-      ecuacion: [...SF, ' = m · ', frac('v²', 'r')],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F04): m · v²/r es la suma de las
+      // fuerzas hacia el centro, no la resultante entera; si la rapidez cambia, hay además una parte a lo largo de la curva.
+      texto: 'En una curva, las fuerzas hacia el centro, menos las que se alejan, suman m · v²/r. Esa suma se llama fuerza centrípeta, pero no es otra fuerza que se dibuje: la ponen el peso, la normal, una cuerda o el rozamiento. Si la rapidez cambia, otra parte de la fuerza va a lo largo de la curva.',
+      ecuacion: ['Σ', sub('F', 'centro'), ' = m · ', frac('v²', 'r')],
       condicion: 'se mira desde el suelo, que no gira, y se usa la rapidez en ese punto; desde el auto parece que algo te empuja hacia afuera, pero esa fuerza no existe.',
       dibujo: est(REVELA6),
     },
