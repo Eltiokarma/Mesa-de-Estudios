@@ -916,6 +916,8 @@
     // En el mundo: la agudeza visual. La cartilla anota la vista como fracción (en metros, 6/…; en pies, 20/…) y la OMS
     // llama deficiencia visual a una vista peor que 6/12: para saber si 20/30 o 20/70 pasan ese límite se compara en cruz.
     // La recta muestra el ejemplo del texto (20/50 y 6/12), no las opciones de la pregunta.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado; la fuente pasa
+    // al «World report on vision» de la OMS (2019), tabla de categorías por agudeza en el mejor ojo.
     mundo: {
       hecho: 'La cartilla del oculista mide la vista con fracciones',
       parrafos: [
@@ -943,7 +945,7 @@
         ],
         porque: 'En cruz, 20 × 12 = 240 es más que 6 × 30 = 180, así que 20/30 es mejor que 6/12. Con 20/70, 240 es menos que 420.',
       },
-      fuente: 'Categorías de deficiencia visual por agudeza en el mejor ojo (OMS, nota «Ceguera y discapacidad visual»; CIE-11).',
+      fuente: 'OMS, «World report on vision» (2019), pp. 10-11: categorías de deficiencia visual por agudeza en el mejor ojo (CIE-11).',
     },
     // Así se resuelve: una fracción entre dos dadas (con un denominador común y, si hace falta, el doble). «Ahora tú»
     // pide cuál es mayor, ordenar tres, la clase, el número mixto, cuántas irreductibles hay entre dos y la bolsa más
@@ -2203,6 +2205,10 @@
     // En el mundo: el video de 29,97 cuadros por segundo de la norma NTSC (la de la televisión analógica del Perú) es
     // 29,970029970029… = 30000/1001 (FFmpeg la guarda así); una hora tiene casi 108 cuadros menos que a 30, y el código de
     // tiempo con salto se salta 108 números por hora. La pregunta pide 23,976023976… = 24000/1001. No toca 3/11.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): la dirección del desfase
+    // estaba al revés. A 30000/1001 cuadros por segundo, un contador que toma 30 cuadros como un segundo se atrasa
+    // respecto del reloj; el salto (00 y 01 cada minuto, salvo los múltiplos de 10: 54 × 2 = 108) borra números, no
+    // imágenes. Fuentes: FFmpeg, SMPTE ST 12-1:2014 y la norma NTSC-M en el Perú (MTC, 2009).
     mundo: {
       hecho: 'El video de 29,97 cuadros por segundo es una fracción',
       parrafos: [
@@ -2213,7 +2219,7 @@
           { linea: ['29 + ', fr('970 029', '999 999'), ' = 29 + ', fr(971, '1001')] },
           { linea: ['29 + ', fr(971, '1001'), ' = ', frP('30 000', '1001')] },
           'Por eso FFmpeg, un programa libre para editar video, guarda esa velocidad como 30 000/1001 y no como 29,97, que es un poco menor.'],
-        'Con esa fracción, una hora de video tiene casi 108 cuadros menos de los que tendría a 30 por segundo, y el código de tiempo de la televisión se salta 108 números cada hora para no adelantarse a la hora real.',
+        'Con esa fracción, una hora de video tiene casi 108 cuadros menos de los que tendría a 30 por segundo, y el código de tiempo de la televisión se salta 108 números cada hora, sin borrar imágenes, para no atrasarse respecto de la hora real.',
       ],
       pregunta: {
         texto: 'El cine pasado a ese video va a 23,976023976023… cuadros por segundo, con el bloque 976023 desde la coma. ¿Qué fracción es?',
@@ -2228,7 +2234,7 @@
         ],
         porque: 'El bloque de seis cifras va sobre seis nueves: 23 + 976 023/999 999 = 23 + 977/1001 = 24 000/1001.',
       },
-      fuente: 'FFmpeg, sintaxis: ntsc = 30000/1001; código de tiempo con salto de 108 números por hora (SMPTE timecode); NTSC en el Perú (El Peruano).',
+      fuente: 'FFmpeg: ntsc = 30000/1001; salto de 108 números por hora: SMPTE ST 12-1:2014; NTSC-M en el Perú: MTC (2009).',
     },
     // Así se resuelve: la generatriz de un decimal con parte entera y una cifra antes del bloque. «Ahora tú» pide la de un
     // decimal que se repite desde la coma, la de uno con una cifra antes, un exacto, la suma de dos, un porcentaje y un
@@ -2582,6 +2588,8 @@
     // Revisión del Escribidor Escribano (28 nov): los siFuera decían «basta que su único primo divida a 60», que con solo
     // minutos y segundos (dos cifras de base 60) no siempre basta (1/32 de hora son 112,5 s). Ahora dicen lo que pasa con
     // 8 y con 9, sin la regla general.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aritmetica.md): confirmado; la hora decimal
+    // pasa a citar a M. Dudzik (Acta Polytechnica, 2024) en vez de MacTutor.
     mundo: {
       hecho: 'Un tercio de hora son 20 minutos justos',
       parrafos: [
@@ -2605,7 +2613,7 @@
         ],
         porque: 'El 7 no divide a 60, así que el resto vuelve sin fin: 1/7 de hora son 8 min 34,285714285714… s. Los primos de 8 y 9 sí dividen a 60.',
       },
-      fuente: 'Hora decimal de la Revolución francesa, 1793 a 1795 (MacTutor, «Decimal time»); recíprocos en base 60 (MacTutor, «Babylonian numerals»).',
+      fuente: 'Hora decimal francesa, 1793 a 1795: M. Dudzik, Acta Polytechnica 64 (2024); recíprocos en base 60: MacTutor, «Babylonian numerals».',
     },
     // Así se resuelve: escribir una fracción exacta en otra base (3/8 en base 4 y casos así). «Ahora tú» pide en cuál de
     // cuatro bases es exacta, un decimal de base B a fracción, la menor base, un bloque que se repite en base B y en
