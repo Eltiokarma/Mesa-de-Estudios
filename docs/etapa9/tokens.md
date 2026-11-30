@@ -202,3 +202,7 @@ contra los límites semanales de los planes.
 | auditoría de fuentes 2 (trigonometría) | aplicar el informe de ChatGPT | 255 746 | 18 min | 59 herramientas |
 | auditoría de fuentes 2 (razonamiento matemático) | aplicar el informe de ChatGPT | ver informe | — | — |
 | mesa de Gerson («bio» y malla 3D) | aplicar decisiones | 230 725 | 14 min | 65 herramientas |
+| auditoría conceptual (química A, 7 unidades) | aplicar el informe A de ChatGPT | 371 758 | 24 min | 127 herramientas |
+| auditoría conceptual (química B, 14 unidades) | aplicar el informe A de ChatGPT | 301 451 | 23 min | 112 herramientas |
+| auditoría conceptual (física, mecánica) | aplicar el informe A de ChatGPT | 240 123 | 11 min | 87 herramientas |
+| auditoría conceptual (física, resto) | aplicar el informe A de ChatGPT | 223 856 | 18 min | 69 herramientas |
