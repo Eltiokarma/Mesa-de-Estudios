@@ -970,7 +970,7 @@
     },
     // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F22): si se oponen, el módulo es el mayor menos el menor, nunca negativo.
     regla: {
-      texto: 'Sumar vectores es ponerlos uno tras otro: R⃗ va de la cola de A⃗ a la punta de B⃗. Por eso su módulo R depende del ángulo: vale A + B si apuntan igual, el mayor menos el menor si se oponen y algo intermedio si no: 3 y 4 a 90° dan 5. El término 2AB cos θ hace ese ajuste.',
+      texto: 'Sumar vectores es ponerlos uno tras otro: R⃗ va de la cola de A⃗ a la punta de B⃗. Su módulo R depende del ángulo: vale A + B si apuntan igual, el mayor menos el menor si se oponen y algo intermedio si no: 3 y 4 a 90° dan 5. El término 2AB cos θ hace ese ajuste.',
       ecuacion: [{ sup: [R, '2'] }, ' = ', { sup: [A, '2'] }, ' + ', { sup: [B, '2'] }, ' + ', { llave: ['2', A, B, ' cos ', th], nota: 'el término del ángulo', color: 'c-h' }],
       // Lector en frío (17 nov): el «+» choca con la ley de cosenos del colegio; se dice por qué.
       condicion: 'θ es el ángulo entre A⃗ y B⃗ puestos cola con cola; si usas el de adentro del triángulo, 180° − θ, como en la ley del colegio, el término cambia de signo.',
