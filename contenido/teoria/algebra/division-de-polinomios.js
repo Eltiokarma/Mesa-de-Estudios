@@ -139,6 +139,10 @@
   // No se dice «factor» ni «raíz» (no se adelanta Factorización; lo vigila la prueba propia).
   // Revisión del Escribidor Escribano (29 nov): la fuente decía «de 5 bits» en los avisos, y se lee antes de la
   // pregunta, que pide justo eso; ahora nombra solo el divisor.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): la división se hace con
+  // bits, módulo 2 (1 + 1 da 0), y el CRC real suma un arranque y un complemento que fija la norma: el control «sale» del
+  // resto, no es el resto de la división escolar. Solo los envíos con reintento, como los de archivos, piden el paquete
+  // otra vez (los isócronos no).
   const MUNDO_ALGORITMO = (() => {
     const bits = 16, corto = 5;
     // Un paquete: los datos en tinta y, al final, el control (el resto) en naranja.
@@ -155,8 +159,8 @@
     return {
       hecho: 'El resto que vigila los datos del cable USB',
       parrafos: [
-        `Cuando pasas fotos del celular a la computadora por un cable USB, cada paquete de datos lleva al final ${bits} bits de control. Los ceros y unos del paquete son los coeficientes de un polinomio larguísimo, que se divide entre uno fijo de grado ${bits}, y el control es el resto.`,
-        'La computadora rehace la división con lo que recibe, y si su resto no coincide con el control, sabe que algún bit cambió por el camino y pide el paquete otra vez.',
+        `Cuando pasas fotos del celular a la computadora por un cable USB, cada paquete de datos lleva al final ${bits} bits de control. Los ceros y unos del paquete son los coeficientes de un polinomio larguísimo, que se divide entre uno fijo de grado ${bits} con cuentas de bits, donde 1 + 1 da 0, y el control sale del resto.`,
+        'La computadora rehace la división con lo que recibe, y si su resto no coincide con el control, sabe que algún bit cambió por el camino; en un envío de archivos, pide el paquete otra vez.',
         [`El control mide ${bits} bits por la regla, porque el resto tiene grado menor que el divisor y su término más alto es, como mucho, x¹⁵:`,
           { linea: [DV('x¹⁶ + x¹⁵ + x² + 1'), '   →   ', RS('r'), ' llega como mucho a x¹⁵'] },
           `Del x¹⁵ al término sin x hay ${bits} coeficientes, y cada uno es un bit, un 0 o un 1.`],
@@ -179,6 +183,10 @@
   // Revisión del Escribidor Escribano (29 nov): el párrafo 3 decía que cada cifra mal elegida dejaba mal las
   // siguientes, que es la respuesta de la pregunta; ahora solo dice que el chip elegía mal una cifra, y el alumno deduce el
   // arrastre con la regla.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): el cargo de 475 millones
+  // fue antes de impuestos y se registró en el cuarto trimestre de 1994 (informe anual de Intel), no en enero de 1995. Y un
+  // término mal elegido altera lo que queda, pero no garantiza que todos los siguientes salgan mal: la respuesta dice
+  // ahora «pueden salir mal».
   const MUNDO_HORNER = {
     hecho: 'Una casilla mal llenada le costó millones a Intel',
     parrafos: [
@@ -186,24 +194,28 @@
       ['El Pentium divide como en el cuaderno: cada cifra del cociente sale de mirar solo el comienzo de lo que queda y el comienzo del divisor, en una tabla guardada en el chip. ',
         'Después le resta el divisor por esa cifra y sigue con lo que queda, igual que en la regla:',
         { linea: ['lo que queda = lo anterior − ', DV('d'), ' · (', QC('término de q'), ')'] }],
-      'Cinco casillas de esa tabla tenían 0 en vez de 2, así que en algunas divisiones el chip elegía mal una cifra del cociente. Intel apartó 475 millones de dólares para cambiar los chips.',
+      'Cinco casillas de esa tabla tenían 0 en vez de 2, así que en algunas divisiones el chip elegía mal una cifra del cociente. A fines de 1994, Intel registró un gasto de 475 millones de dólares para cambiar los chips.',
     ],
     pregunta: {
       texto: 'En una división de polinomios, el primer término del cociente sale mal. ¿Qué pasa con los términos que siguen?',
       opciones: [
-        { id: 'c', texto: 'También salen mal, porque salen de lo que queda', correcta: true },
+        { id: 'c', texto: 'Pueden salir mal: el error altera lo que queda', correcta: true },
         { id: 'aparte', texto: 'Salen bien, porque cada uno sale de D', error: 'TAL-PASO-DESDE-D', siFuera: 'Bien que todo empieza en D. Pero solo el primer término sale de D; los demás salen de lo que queda al restar d por el anterior.' },
-        { id: 'resto', texto: 'Salen bien; solo cambia el resto', error: 'TAL-OLVIDA-RESTO', siFuera: 'Es cierto que el resto también cambia. Pero lo que queda ya está mal desde el primer paso, y de ahí salen todos los términos siguientes.' },
+        { id: 'resto', texto: 'Salen bien; solo cambia el resto', error: 'TAL-OLVIDA-RESTO', siFuera: 'Es cierto que el resto también cambia. Pero lo que queda ya está mal desde el primer paso, y de ahí salen los términos siguientes.' },
       ],
-      porque: 'Cada término de q es el primero de lo que queda entre el primero de d, y lo que queda se calcula restando d por el término anterior: un error se arrastra.',
+      porque: 'Cada término de q es el primero de lo que queda entre el primero de d, y lo que queda se calcula restando d por el término anterior: un error lo altera, y los siguientes pueden salir mal.',
       orden: 'fijo',
     },
-    fuente: 'Error de división del Pentium: C. Moler, «Pentium Division Bug Revisited» (MathWorks); cargo de 475 millones, Intel, enero de 1995.',
+    fuente: 'C. Moler, «Pentium Division Bug Revisited» (MathWorks, 2013); Intel, informe anual de 1994: cargo de 475 millones.',
   };
 
   // Revisión del Escribidor Escribano (29 nov): «por eso un tratamiento tarda en hacer efecto» no es cierto en general
   // (la primera toma ya actúa y hay dosis de carga); ahora dice que tarda en llegar a su nivel estable. Incisos de la
   // primera oración del párrafo 2 se dejan (el tope de 60 palabras no da para más).
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): es un modelo de tomas
+  // iguales que entran de golpe y salen a ritmo de vida media; «nivel estable» no es una cantidad fija de dos dosis: justo
+  // después de cada toma se acerca a 2 y antes de la siguiente, a 1. Se rotula como ejemplo que no sirve para decidir
+  // tomas reales.
   const MUNDO_RUFFINI = (() => {
     const a = 0.5, tomas = [1, 1, 1, 1], abajo = ruffini(tomas, a);
     const aq = 0.25, dq = 100, preg = ruffini([dq, dq, dq], aq);
@@ -219,14 +231,14 @@
       hecho: 'Por qué un medicamento se acumula en el cuerpo',
       parrafos: [
         'Cuando tomas un medicamento varias veces, cada toma se suma a lo que todavía queda de las anteriores, porque el cuerpo lo elimina de a pocos. El tiempo en que el cuerpo elimina la mitad de lo que tiene se llama vida media, y cada medicamento tiene la suya.',
-        ['Si la vida media es igual al tiempo entre tomas, antes de cada toma queda la mitad, y la cuenta, en dosis, es la fila de abajo de Ruffini con ', NA('a'), ' = 0,5:',
+        ['En un modelo simple, con la vida media igual al tiempo entre tomas, antes de cada toma queda la mitad, y lo que hay justo después de cada toma, en dosis, es la fila de abajo de Ruffini con ', NA('a'), ' = 0,5:',
           { linea: ['en el cuerpo = toma + ', NA('0,5'), ' · anterior'] },
-          { linea: [abajo.map(v => f(v, 4)).join('   ')] },
-          'Tras cuatro o cinco vidas medias hay casi dos dosis y la cantidad casi no sube: es el nivel estable, que no llega con la primera toma.'],
+          { linea: [abajo.map(v => f(v, 4)).join('   ')] }],
+        'Tras cuatro o cinco vidas medias, la cantidad sube a casi dos dosis con cada toma y baja a casi una antes de la siguiente: es un vaivén estable, que no llega con la primera toma.',
       ],
       figura: fig,
       pregunta: {
-        texto: `Con otro medicamento, de una toma a la siguiente queda la cuarta parte, y cada toma es de ${dq} mg. ¿Cuánto hay en el cuerpo después de la tercera toma?`,
+        texto: `En otro ejemplo, de una toma a la siguiente queda la cuarta parte, y cada toma es de ${dq} mg. ¿Cuánto hay en el cuerpo justo después de la tercera toma?`,
         opciones: [
           { id: 'c', texto: `${f(preg[2])} mg`, correcta: true },
           { id: 'suma', texto: `${f(3 * dq)} mg`, error: 'TAL-RUF-SIN-A', siFuera: `Bien sumar cada toma a lo anterior. Pero de lo anterior solo queda la cuarta parte: cada casilla es ${dq} + 0,25 · anterior.` },
@@ -235,12 +247,14 @@
         ],
         porque: `Cada casilla nueva es la de arriba más 0,25 por la anterior: ${dq}, luego ${dq} + 0,25 · ${dq} = ${f(preg[1])} y después ${dq} + 0,25 · ${f(preg[1])} = ${f(preg[2])}.`,
       },
-      fuente: 'StatPearls, «Elimination Half-Life of Drugs» (NCBI, NBK554498): con tomas regulares, el estado estable llega en 4 o 5 vidas medias.',
+      fuente: 'StatPearls, «Elimination Half-Life of Drugs» (NCBI, NBK554498): eliminación de primer orden y estado estable en 4 o 5 vidas medias.',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): «Esa ley» no tenía antecedente (el párrafo 1 no nombra ninguna ley);
   // «kilos» pasa a kilogramos (kg), como pide la casa en ciencias.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): confirmado; la fuente
+  // pone primero el artículo original de Bleasdale y Nelder en Nature.
   const MUNDO_K = (() => {
     const w = 10, c = 2, techo = w / c, w2 = 12, c2 = 3;
     // La cosecha 10x ÷ (2x + 1) sube y se acerca al techo 5 (línea discontinua violeta) sin pasarlo.
@@ -277,19 +291,22 @@
         ],
         porque: `La tabla con x = −1/3 da el cociente falso ${w2}, y el cociente es ${w2} entre ${c2}, que da ${f(w2 / c2)}. El resto entre ${c2}x + 1 se achica, así que la cosecha se acerca a ${f(w2 / c2)} kg.`,
       },
-      fuente: 'Ley del rendimiento recíproco 1/w = ad + b (Holliday, 1960; Bleasdale y Nelder, 1960): la cosecha por área tiene un techo.',
+      fuente: 'Bleasdale y Nelder, «Plant Population and Crop Yield», Nature 188 (1960); Holliday (1960): la cosecha por área tiene un techo.',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): «13 en total» parecía la cuenta de fdlibm, que usa solo potencias
   // impares y hace menos; ahora la comparación es la de un polinomio cualquiera de grado 13.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): la rutina consultada es
+  // k_sin.c de Android (bionic, tomada de fdlibm): el polinomio de grado 13 vale solo para ángulos reducidos antes a
+  // |x| ≤ π/4. El 13 contra 91 es la comparación para un polinomio cualquiera, no el conteo de esa rutina.
   const MUNDO_RESTO = (() => {
     const P = [2, 1, 0, -3, 4], a = -1, fila = ruffini(P, a), grado = 13;
     const separadas = grado * (grado + 1) / 2;
     return {
       hecho: 'El celular calcula el seno con una tabla de Ruffini',
       parrafos: [
-        `Los celulares y las computadoras no guardan el seno de cada ángulo: lo calculan cada vez con un polinomio que da casi el mismo valor. La biblioteca fdlibm, que trae Android, usa un polinomio de grado ${grado} y lo calcula anidado, como en la tabla de Ruffini, sin hallar cada potencia aparte.`,
+        `Los celulares y las computadoras no guardan el seno de cada ángulo: lo calculan cada vez con un polinomio que da casi el mismo valor. Android primero lleva el ángulo a uno pequeño, entre −π/4 y π/4, y ahí usa un polinomio de grado ${grado}, calculado anidado como en la tabla de Ruffini.`,
         ['Por la regla, el valor de un polinomio en un número es el resto de dividirlo entre x menos ese número, que la tabla de Ruffini halla:',
           { linea: ['D(', NA('a'), ') = ', RS('resto'), ' de D(x) ÷ (', DV('x − a'), ')'] },
           `Para un polinomio cualquiera de grado ${grado}, la tabla pide ${grado} multiplicaciones, y hallar cada potencia por separado pide ${separadas}. Con menos cuentas, el celular responde más rápido y redondea menos veces.`],
@@ -304,19 +321,21 @@
         ],
         porque: `P(−1) es el resto de dividir P entre x − (−1), que es x + 1. La tabla con −1 y el 0 de x² da abajo ${fila.map(v => f(v)).join(', ')}: el resto es ${f(fila[4])}.`,
       },
-      fuente: 'fdlibm (netlib), k_sin.c: seno con un polinomio de grado 13 calculado anidado; Java (StrictMath) y Android usan fdlibm.',
+      fuente: 'Android bionic, libm/src/k_sin.c (de fdlibm): seno con un polinomio de grado 13 para |x| ≤ π/4, calculado anidado.',
     };
   })();
 
   // Revisión del Escribidor Escribano (29 nov): 2¹⁵ − 1 también se divide entre 31 (2⁵ − 1), así que «¿Cuál es?» tenía
   // dos respuestas; ahora pregunta cuál de las opciones lo divide.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): confirmado al 30 nov
+  // 2026 en mersenne.org; se fecha el superlativo («en noviembre de 2026»), porque puede cambiar.
   const MUNDO_NOTABLES = (() => {
     const n = 9, k = 3, x = 2 ** k, N = 2 ** n - 1, q = N / (x - 1);
     const N2 = 2 ** 15 - 1;
     return {
       hecho: 'Por qué los primos gigantes se buscan con exponente primo',
       parrafos: [
-        'El número primo más grande que se conoce es 2 elevado a 136 279 841, menos 1, que tiene 41 024 320 cifras. Lo halló en octubre de 2024 Luke Durant, en un proyecto que revisa solo números de la forma 2ⁿ − 1, y solo los que tienen el exponente n primo.',
+        'En noviembre de 2026, el número primo más grande que se conoce es 2 elevado a 136 279 841, menos 1, que tiene 41 024 320 cifras. Lo halló en octubre de 2024 Luke Durant, en un proyecto que revisa solo números de la forma 2ⁿ − 1, y solo los que tienen el exponente n primo.',
         [`Si el exponente no es primo, el número se divide exacto sin hacer ninguna prueba. Con 2⁹ − 1 = ${N}, el 9 es 3 · 3, así que el número es 8³ − 1, y el cociente notable sale exacto:`,
           { linea: ['(8³ − 1) ÷ (', DV('8 − 1'), ') = ', QC('8² + 8 + 1'), ' = ', QC(String(q))] },
           { linea: [`${N} = `, DV('7'), ' · ', QC(String(q))] },
