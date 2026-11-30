@@ -241,13 +241,15 @@
     const dosH = at.H === 1 ? bonita(`H2${e}O${at.O}`) : null, unH = at.H === 2 ? bonita(`H${e}O${at.O}`) : null;
     return { correcta: bonita(f), _datos: { f, w, e },
       enunciado: [`Piensa en el ${nom}, que tiene el ${e} con EO ${sg(w)}.`], pregunta: ['¿Cuál es su fórmula?'],
-      datos: ['Oxácido: óxido ácido + H₂O; se suman los átomos y se simplifica si se puede', `Su óxido: ${bonita(ox)}`, 'EO del O: −2; del H: +1'],
-      errores: [sin ? err('QM-SIMPLIFICA', bonita(sin), 'Sería así sin simplificar. La suma del óxido y el agua está bien, pero todos los números son pares, y falta dividirlos entre 2.') : null,
+      datos: ['Oxácido: se cuentan juntos los átomos del óxido ácido y del agua, y se simplifica si se puede', `Su óxido: ${bonita(ox)}`, 'EO del O: −2; del H: +1'],
+      errores: [sin ? err('QM-SIMPLIFICA', bonita(sin), 'Esa es la cuenta de los átomos del óxido y el agua juntos, no una molécula. Todos los números son pares: alcanzan para dos moléculas de ácido, y cada una lleva la mitad.') : null,
         dosH ? err('QM-OXACIDO-H', dosH, `Sería así si todo oxácido llevara 2 H, pero con esa fórmula la suma de los EO daría ${sg(sumaEO(2, w, at.O))} y no 0. El número de H sale de sumar el agua.`) : null,
         unH ? err('QM-OXACIDO-H', unH, `Sería así si todo oxácido llevara un solo H. Con esa fórmula, la suma de los EO daría ${sg(sumaEO(1, w, at.O))} y no 0: el número de H sale de sumar el agua.`) : null,
         err('QM-FUNCION', bonita(ox), 'Sería así si el ácido fuera el óxido solo. El oxácido sale de sumarle agua al óxido, así que lleva también hidrógeno.'),
         err('QM-OXACIDO-O', bonita(`H${at.H > 1 ? at.H : ''}${e}O${at.O + 1}`), `Sería así si el no metal tuviera un EO mayor. Con un O de más, la suma de los EO daría ${sg(sumaEO(at.H, w, at.O + 1))} y no 0.`)],
-      solucion: [[`El ${bonita(ox)} con agua da ${bonita(sin || f)}${sin ? `, que se simplifica a ${bonita(f)}` : ''}.`]] };
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): la suma de átomos es una cuenta,
+      // no una sustancia; la ecuación va balanceada (Br₂O₅ + H₂O → 2 HBrO₃).
+      solucion: [[`El ${bonita(ox)} con agua da ${sin ? `dos moléculas de ${bonita(f)}` : bonita(f)}: ${bonita(ox)} + H₂O → ${sin ? '2 ' : ''}${bonita(f)}.`]] };
   }
   const ESTADOS_NM = { Br: [1, 3, 5, 7], I: [1, 3, 5, 7], Cl: [1, 3, 5, 7], Se: [4, 6], S: [4, 6], N: [3, 5] };
   const nombreDe = (e, w) => (OXAC.find(x => x[0] === e && x[1] === w) || [])[3] || ({ 'Cl3': 'ácido cloroso', 'Cl5': 'ácido clórico', 'Cl7': 'ácido perclórico', 'I3': 'ácido yodoso', 'S6': 'ácido sulfúrico', 'N5': 'ácido nítrico' })[`${e}${w}`];
