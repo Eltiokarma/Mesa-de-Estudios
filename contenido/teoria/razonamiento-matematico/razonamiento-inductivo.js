@@ -275,7 +275,7 @@
           ],
           porque: 'La primera celda trae 6 paredes y cada una de las otras 14 trae 5, porque comparte una con su vecina: 6 + 5 × 14 = 76.',
         },
-        fuente: 'Cera y miel: Bees for Development Journal 120 (2016) y Te Ara, enciclopedia de Nueva Zelanda («Domestic hives»).',
+        fuente: 'Cera y miel: Canada Agriculture and Food Museum (Ingenium), «Wax: building material»; Bees for Development Journal 120 (2016).', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): fuente primaria del informe.
       };
     })(),
     ejemplos: null,
@@ -536,10 +536,13 @@
     // Ceres (1801), y Neptuno (1846, 30,1 UA frente a 38,8) la descartó; nadie explicaba por qué valdría. Datos: U. de
     // Oregon (ASTR 121, tabla de 38,8 y 30,11) y JRASC 95 (2001), p. 135. Bode la publicó en 1772 (Titius, 1766). Urano
     // a 19,2 UA frente a 19,6; Ceres a 2,77 frente a 2,8. No usa velitas, primos ni listas de la idea (Predice, ejemplos).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): los aciertos
+    // eran aproximados, no ocho igualdades; y explicar por qué no vuelve teorema una ley empírica: un caso más suma
+    // evidencia y hay que seguir contrastando predicciones.
     mundo: {
-      hecho: 'Una regla acertó con ocho astros y falló con Neptuno',
+      hecho: 'Una regla casi acertó con ocho astros; Neptuno la descartó',
       parrafos: [
-        'En 1772, Johann Bode difundió una lista con la distancia de cada planeta al Sol, en unidades astronómicas (1 UA es la distancia de la Tierra al Sol). Acertaba con los seis planetas conocidos y dejaba un hueco a 2,8 UA; después, Urano apareció en 1781 a 19,2 UA, cerca de los 19,6 pedidos, y Ceres llenó el hueco.',
+        'En 1772, Johann Bode difundió una lista con la distancia de cada planeta al Sol, en unidades astronómicas (1 UA es la distancia de la Tierra al Sol). Se acercaba a los seis planetas conocidos y dejaba un hueco a 2,8 UA; después, Urano apareció en 1781 a 19,2 UA, cerca de los 19,6 pedidos, y Ceres llenó el hueco.',
         ['Muchos la tomaron por una ley de la naturaleza, aunque nadie sabía explicar por qué las órbitas tendrían que seguirla. En 1846 se descubrió Neptuno, y su distancia no cuadró:',
           { linea: ['la lista pedía 38,8 UA   ·   se midió ', I('30,1 UA')] },
           'Ese solo planeta bastó para descartarla, y la mayoría de los astrónomos la toma hoy por una coincidencia de números, no por una ley.'],
@@ -553,11 +556,11 @@
           { id: 'anuncio', texto: 'Sí: ya había anunciado a Urano y a Ceres', error: 'RMP162',
             siFuera: 'Es verdad que acertar antes de mirar impresiona más que acertar después. Pero Urano y Ceres siguen siendo casos que cumplen: dan confianza en la hipótesis, no la prueban.' },
           { id: 'falsa', texto: 'No: ya había fallado con Urano', error: 'RMP165',
-            siFuera: 'Urano quedó a 19,2 UA y la lista pedía 19,6, tan cerca como los demás planetas, así que cumplía. Lo que faltaba para probar la regla era explicar por qué vale.' },
+            siFuera: 'Urano quedó a 19,2 UA y la lista pedía 19,6, tan cerca como los demás planetas, así que cumplía. Pero cumplir no prueba: cada acierto solo suma evidencia.' },
         ],
-        porque: 'Un caso que cumple solo suma confianza en la hipótesis. Para probar la regla había que explicar por qué las órbitas tendrían que seguirla, y eso nadie lo logró.',
+        porque: 'Un caso que cumple solo suma evidencia a favor de la hipótesis. La regla seguiría expuesta a nuevas predicciones, y el planeta siguiente todavía podría fallar.',
       },
-      fuente: 'Distancias de la regla y medidas: Universidad de Oregon (ASTR 121) y J. R. Astron. Soc. Canada 95 (2001), p. 135.',
+      fuente: 'J. Imamura, Universidad de Oregon (ASTR 121), «Titius-Bode relation»; J. R. Astron. Soc. Canada 95 (2001), p. 135.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 el primer n que falla en 2 × n + 1 o en 2 × n × n + 11 · 1 dos reglas para 2, 5, 11.
@@ -852,13 +855,16 @@
     // 400 millones (estimaciones citadas allí y en otras fuentes; se dice «menos de quinientos millones»). Es la regla de
     // la idea: el paso cambia (se duplica) y cada caso se escribe con su lugar. Las velitas de la idea 2 (1, 2, 4, 8, 16,
     // y luego 31) no se nombran. Sin chapitas ni la figura 10 (Predice: 110).
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): se distinguen
+    // lugares del árbol y personas desde el título; la comparación con la población de hace 800 años es una ilustración
+    // aproximada (las ramas no tienen generaciones del mismo largo), y el respaldo pasa a Rohde, Olson y Chang (2004).
     mundo: {
-      hecho: 'Tus antepasados tienen que repetirse',
+      hecho: 'En tu árbol, un mismo antepasado ocupa varios lugares',
       parrafos: [
-        ['Cada persona tiene 2 padres, 4 abuelos y 8 bisabuelos, y en cada generación hacia atrás el número se duplica, así que el paso no es siempre el mismo. Para contar una generación lejana sin dibujar el árbol, conviene escribir cada caso con su número de lugar:',
+        ['Cada persona tiene 2 padres, 4 abuelos y 8 bisabuelos, y en cada generación hacia atrás los lugares del árbol se duplican, así que el paso no es siempre el mismo. Para contar una generación lejana sin dibujar el árbol, conviene escribir cada caso con su número de lugar:',
           { linea: ['1.ª: 2   ·   2.ª: 2 × 2 = 4   ·   3.ª: 2 × 2 × 2 = 8'] },
           { linea: ['generación ', N, ': 2 multiplicado ', N, ' veces'] }],
-        'Treinta generaciones atrás, hace unos ochocientos años, la cuenta da más de mil millones de lugares en tu árbol, y en ese tiempo vivían en el mundo menos de quinientos millones de personas. Por eso muchos lugares del árbol los ocupa la misma persona, que llega hasta ti por varios caminos.',
+        'Treinta generaciones atrás, la cuenta da más de mil millones de lugares en tu árbol, más que toda la gente que se calcula para el mundo de hace unos ochocientos años. Los modelos de población confirman que muchos lugares los ocupa la misma persona, que llega hasta ti por varios caminos.',
       ],
       pregunta: {
         texto: 'Contando hacia atrás, ¿cuántos lugares tiene tu árbol en la quinta generación, la de los padres de tus tatarabuelos?',
@@ -873,7 +879,7 @@
         ],
         porque: 'Cada generación duplica la anterior: 2, 4, 8, 16 y 32. Escrita con su lugar, la quinta es 2 × 2 × 2 × 2 × 2 = 32.',
       },
-      fuente: 'Wikipedia, «Pedigree collapse» (implexo): 30 generaciones dan más de mil millones de lugares, más que la población de entonces.',
+      fuente: 'Rohde, Olson y Chang, Nature 431 (2004): las genealogías de todos los seres humanos se cruzan.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 la figura k de (n + 1) × (n + 1) o (n + 1) × (n + 2) · 1 qué figura tiene T con
@@ -1172,7 +1178,7 @@
         ],
         porque: 'Las filas de los teléfonos 2 al 30 traen de 1 a 29 cables. Son 29 filas que promedian 15, y 29 × 15 = 435.',
       },
-      fuente: 'Connecticut History y NPS: primera central comercial, New Haven, 28 de enero de 1878, 21 abonados; Wikipedia, «Telephone exchange».',
+      fuente: 'National Park Service, «Site of the First Telephone Exchange»: New Haven, 28 de enero de 1878, 21 abonados.', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): NPS en vez de Wikipedia.
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 el último número de la fila k del arreglo de 1, 2, 3… · 1 la suma de una fila lejana
@@ -1448,16 +1454,19 @@
     // 99,9 % → 8,76 h, 99,999 % → 5,26 min al año; AWS Well-Architected, pilar de fiabilidad). Casos 1, 2 y 3 nueves y el
     // porqué: cada nueve corre el 1 de lo que falta un lugar. 365 días = 525 600 minutos. Sin multiplicar nueves (Predice:
     // 225, la suma de cifras); la pregunta es otro caso, seis nueves: 0,5256 min ≈ 32 s.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): se dice
+    // «objetivo de disponibilidad» (un contrato puede medir por mes o con exclusiones) y el año de 365 días; fuente:
+    // la tabla anual de Google SRE.
     mundo: {
       hecho: 'Cada nueve de más divide entre 10 el tiempo caído',
       parrafos: [
-        'Las empresas que guardan datos en la nube, como las que sostienen las aplicaciones de tu celular, prometen que su servicio funcionará cierto porcentaje del año. Ese porcentaje se dice en nueves: 99,9 % son «tres nueves» y 99,999 %, «cinco nueves», y aunque la diferencia parece mínima, cambia mucho el tiempo que el servicio puede estar caído.',
-        ['Con 1, 2 y 3 nueves queda sin servicio el 10 %, el 1 % y el 0,1 % del año: cada nueve corre la cifra 1 un lugar a la derecha y divide entre 10 el tiempo caído:',
+        'Las empresas que guardan datos en la nube, como las que sostienen las aplicaciones de tu celular, se fijan un objetivo de disponibilidad: el porcentaje del año en que su servicio funciona. Se dice en nueves: 99,9 % son «tres nueves» y 99,999 %, «cinco nueves», y la diferencia, aunque parece mínima, cambia mucho el tiempo caído.',
+        ['Con 1, 2 y 3 nueves queda sin servicio el 10 %, el 1 % y el 0,1 % del año: cada nueve corre el 1 un lugar a la derecha y divide entre 10 el tiempo caído:',
           { linea: [O('90 %'), ' → 36,5 días   ·   ', O('99 %'), ' → 3,65 días   ·   ', O('99,9 %'), ' → 8,76 horas'] },
-          'Un año tiene 525 600 minutos, así que cinco nueves dejan solo 5,26 minutos sin servicio, la meta clásica de la telefonía.'],
+          'Un año de 365 días tiene 525 600 minutos, así que cinco nueves dejan 5,26 minutos sin servicio, la meta clásica de la telefonía.'],
       ],
       pregunta: {
-        texto: 'Un servicio promete seis nueves, 99,9999 %. ¿Cuánto tiempo puede estar caído en un año?',
+        texto: 'Un servicio tiene como objetivo seis nueves, 99,9999 %. ¿Cuánto tiempo puede estar caído en un año de 365 días?',
         opciones: [
           { id: 'c', texto: 'Unos 32 segundos', correcta: true },
           { id: 'cinco', texto: 'Unos 5 minutos', error: 'RMP169',
@@ -1469,7 +1478,7 @@
         ],
         porque: 'Seis nueves dejan sin servicio el 0,0001 % del año, la décima parte de lo que dejan cinco. Si cinco permiten 5,26 minutos, seis permiten 0,526 minutos, unos 32 segundos.',
       },
-      fuente: 'Wikipedia, «High availability» (tabla de los nueves); Amazon Web Services, Well-Architected, pilar de fiabilidad.',
+      fuente: 'Google, Site Reliability Engineering (2016), apéndice A: tabla de disponibilidad por año, trimestre y mes.',
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 la suma de cifras de 99…9 × 99…9 con 30 a 80 nueves · 1 la cifra del medio de
@@ -1788,7 +1797,7 @@
         ],
         porque: 'Como 73 = 7 × 10 + 3, después de diez ciclos completos toca el tercer astro: Saturno, Júpiter y Marte. Por eso el martes es el día de Marte.',
       },
-      fuente: 'Dion Casio, Historia romana 37.18-19 (las horas de los astros y el orden de los días); Wikipedia, «Planetary hours».',
+      fuente: 'Dion Casio, Historia romana 37.18-19, traducción Loeb (LacusCurtius): las horas de los astros y el orden de los días.', // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/razonamiento-matematico.md): sin Wikipedia.
     },
     ejemplos: null,
     // Así se resuelve (semilla % 2): 0 una pulsera de 6 colores · 1 un número que empieza con una cifra y sigue con un
