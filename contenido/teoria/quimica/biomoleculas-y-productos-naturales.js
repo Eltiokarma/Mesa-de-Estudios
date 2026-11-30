@@ -307,7 +307,9 @@
     regla: {
       texto: 'Una grasa o un aceite es un triéster: glicerol unido a tres ácidos grasos, con tres uniones y tres aguas que salen. Los dobles cis suelen volverla líquida.',
       ecuacion: [MV, ' = ', { llave: ['92'], nota: 'glicerol' }, ' + ', { llave: ['3 · ', { sub: [MV, 'ácido'] }], nota: 'tres ácidos', color: 'c-o' }, ' − ', { llave: ['3 · 18'], nota: 'tres aguas', color: 'c-h' }],
-      condicion: 'los lípidos son diversos: ceras, fosfolípidos y colesterol no son triglicéridos. Una grasa no es un polímero.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q20): 3 · M vale con tres ácidos iguales;
+      // si son distintos, M = 92 + M₁ + M₂ + M₃ − 54.
+      condicion: 'los tres ácidos son iguales; si son distintos, se suman sus tres masas en lugar de 3 · M. Ceras, fosfolípidos y colesterol son lípidos, pero no triglicéridos, y una grasa no es un polímero.',
       voz: 'Glicerol, tres ácidos, tres aguas.',
     },
     // Así se resuelve (fase 2): la misma cuenta de «Ahora tú» (masaGrasa), con otras semillas. El sentido la rehace con
@@ -499,7 +501,7 @@
     datos: {
       columnas: [
         { titulo: 'En grasa', color: 'o', nodos: [{ texto: 'A, D, E y K', tenue: marca && VIT[marca][1] !== 'lipo' }, { texto: 'cadena larga de C e H, poco polar', desde: conTodo ? 0 : 1 }, { texto: 'se guardan en el tejido graso', desde: conTodo ? 0 : 2 }] },
-        { titulo: 'En agua', color: 'i', nodos: [{ texto: 'C y grupo B', tenue: marca && VIT[marca][1] !== 'hidro' }, { texto: 'varios OH o N, polares', desde: conTodo ? 0 : 1 }, { texto: 'el exceso sale con la orina', desde: conTodo ? 0 : 2 }] },
+        { titulo: 'En agua', color: 'i', nodos: [{ texto: 'C y grupo B', tenue: marca && VIT[marca][1] !== 'hidro' }, { texto: 'varios OH o N, polares', desde: conTodo ? 0 : 1 }, { texto: 'casi todo el exceso sale con la orina', desde: conTodo ? 0 : 2 }] }, // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q21): la B₁₂ sí se guarda.
       ],
     },
     estado: {},
@@ -580,7 +582,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'Dos grupos: A, D, E y K; y la C con el grupo B.' },
         { estado: { corte: 1 }, texto: 'A, D, E y K: poco polares. C y B: muchos grupos polares.' },
-        { estado: { corte: 2 }, texto: 'Lo liposoluble se acumula en grasa; lo hidrosoluble sale con la orina.' },
+        { estado: { corte: 2 }, texto: 'Lo liposoluble se acumula en grasa. El exceso de casi todas las hidrosolubles sale con la orina, aunque la B₁₂ se guarda en el hígado por años.' },
       ],
     },
     regla: {
@@ -592,17 +594,19 @@
     // Así se resuelve (fase 2): la misma clasificación de «Ahora tú» (VIT), con otras semillas. Sin cuentas: «Lo aplico».
     resuelve: {
       generar(s) {
-        const r = azar(s + 900), k = r.de(Object.keys(VIT)), [nom, tipo] = VIT[k], lipo = tipo === 'lipo';
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q21): ser hidrosoluble no quita toda reserva
+        // (la B₁₂ se guarda en el hígado por años), y la C no es del grupo B.
+        const r = azar(s + 900), k = r.de(Object.keys(VIT)), [nom, tipo] = VIT[k], lipo = tipo === 'lipo', b12 = k === 'B12';
         return {
           enunciado: `¿La vitamina ${nom} es liposoluble o hidrosoluble? ¿Dónde se guarda su exceso?`,
           pasos: [
             { tipo: 'pide', texto: `Piden si la vitamina ${nom} se disuelve en grasa o en agua, y qué pasa con lo que sobra.` },
             { tipo: 'datos', texto: lipo ? `La vitamina ${nom} es casi toda cadenas de carbono e hidrógeno: poco polar.` : `La vitamina ${nom} tiene varios grupos OH o N: es polar.` },
             { tipo: 'regla', texto: 'Lo parecido disuelve a lo parecido: lo poco polar, en grasa; lo polar, en agua. Así, A, D, E y K son liposolubles; C y el grupo B, hidrosolubles.' },
-            { tipo: 'aplica', texto: lipo ? `La ${nom} es una de las A, D, E y K: es liposoluble.` : k === 'C' ? 'La C es polar: es hidrosoluble, como todo el grupo B.' : `La ${nom} es del grupo B, como la C: es hidrosoluble.`, dibujo: columnas(k) },
-            { tipo: 'sentido', texto: lipo ? 'Cuadra con el cuerpo: lo que se disuelve en grasa se guarda en el tejido graso, y su exceso se acumula.' : 'Cuadra con el cuerpo: lo que se disuelve en agua no se guarda mucho, y el exceso sale con la orina.' },
+            { tipo: 'aplica', texto: lipo ? `La ${nom} es una de las A, D, E y K: es liposoluble.` : k === 'C' ? 'La C es polar: es hidrosoluble, como todo el grupo B.' : `La ${nom} es del grupo B, que, igual que la C, es hidrosoluble.`, dibujo: columnas(k) },
+            { tipo: 'sentido', texto: lipo ? 'Cuadra con el cuerpo: lo que se disuelve en grasa se guarda en el tejido graso, y su exceso se acumula.' : b12 ? 'Cuadra en parte: el exceso sale con la orina, pero la B₁₂ es la excepción y el hígado guarda una reserva que dura años.' : 'Cuadra con el cuerpo: lo que se disuelve en agua no se guarda mucho, y el exceso sale con la orina.' },
           ],
-          respuesta: lipo ? 'Liposoluble: el exceso se guarda en la grasa' : 'Hidrosoluble: el exceso sale con la orina',
+          respuesta: lipo ? 'Liposoluble: el exceso se guarda en la grasa' : b12 ? 'Hidrosoluble, pero el hígado guarda una reserva' : 'Hidrosoluble: el exceso sale con la orina',
         };
       },
     },
@@ -741,7 +745,9 @@
       ],
     },
     regla: {
-      texto: 'Alcaloide: producto natural con N, casi siempre en un anillo. Polifenol: varios OH sobre anillos aromáticos. Un colorante absorbe luz visible gracias a muchos dobles alternados.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q22): tener N y ser natural no basta
+      // (aminoácidos y proteínas); la conjugación explica los colorantes orgánicos de aquí, no todo pigmento.
+      texto: 'Alcaloide: compuesto natural básico con N, casi siempre en un anillo; los aminoácidos y las proteínas tienen N y no lo son. Polifenol: varios OH sobre anillos aromáticos. Los colorantes orgánicos de aquí absorben luz visible gracias a muchos dobles alternados.',
       ecuacion: ['más dobles alternados → mayor ', { llave: [{ v: 'c-d', t: 'λ' }], nota: 'longitud de onda', color: 'c-d' }],
       condicion: 'son familias por estructura, no por origen. Natural no significa inocuo: la nicotina es un alcaloide tóxico.',
       voz: 'Primero el rasgo de estructura; el origen no clasifica.',
@@ -762,7 +768,7 @@
           pasos: [
             { tipo: 'pide', texto: `Piden la familia ${cual}: alcaloide, polifenol o carotenoide.` },
             { tipo: 'datos', texto: `El rasgo que da el enunciado: ${rasgo}.` },
-            { tipo: 'regla', texto: 'La familia la decide un rasgo de estructura: N en un anillo es alcaloide; varios OH en anillos aromáticos, polifenol; muchos dobles alternados, carotenoide.' },
+            { tipo: 'regla', texto: 'La familia la decide un rasgo de estructura. Entre estas tres familias, N en un anillo es alcaloide; varios OH en anillos aromáticos, polifenol; muchos dobles alternados, carotenoide.' },
             { tipo: 'aplica', texto: `${varias ? 'Tienen' : 'Tiene'} ${rasgo}: ${varias ? 'son' : 'es'} ${NOM_FAM[fam].toLowerCase()}.` },
             { tipo: 'sentido', texto: cuadra },
           ],
