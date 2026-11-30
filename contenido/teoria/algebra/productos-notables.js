@@ -374,6 +374,9 @@
   // Revisión del Escribidor Escribano (28 nov): «enfermedad de los pulmones» pasa a «que daña sobre todo los pulmones»
   // (también daña el páncreas y el intestino), y «la esquina» se presenta como q² antes de usarla. Cuentas rehechas:
   // q = 0,02, 2pq = 0,0392 ≈ 1/25, 2pq/q² = 98; con q = 0,01, 2pq = 0,0198 ≈ 198 q².
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): 1/2500 y 1/25 son
+  // estimaciones históricas para ascendencia europea (declaración de los NIH de 1990, fuente primaria en lugar del CDC), y
+  // la cuenta (p + q)² supone que las copias se combinan al azar (Hardy y Weinberg); el texto lo dice en palabras simples.
   const MUNDO_CUADRADO = (() => {
     const q = 0.02, p = 1 - q, por = 2 * p * q;
     // El cuadro de Punnett de toda la población: lado p + q = 1, con q agrandada (0,25 del lado) para que se vea.
@@ -396,8 +399,8 @@
     return {
       hecho: 'Por qué hay tantos portadores sanos de la fibrosis quística',
       parrafos: [
-        'La fibrosis quística es una enfermedad que daña sobre todo los pulmones y solo aparece en quien recibe dos copias del gen alterado, una de su madre y otra de su padre. Entre las personas de origen europeo nace con ella 1 de cada 2500 bebés, mientras que 1 de cada 25 personas lleva una sola copia y está sana.',
-        ['Las copias se juntan como en el cuadro de Punnett, con cada lado partido en copias sanas, ', T1('p'), ', y alteradas, ', T2('q'), '. Si ', T2('q'), '², la esquina de los enfermos, vale 1 entre 2500, ', T2('q'), ` vale ${f(q)} y `, T1('p'), ` vale ${f(p)}:`,
+        'La fibrosis quística daña sobre todo los pulmones y solo aparece en quien recibe dos copias del gen alterado, una de su madre y otra de su padre. Entre las personas de origen europeo, según estimaciones de 1990, nace con ella 1 de cada 2500 bebés, y 1 de cada 25 personas lleva una sola copia y está sana.',
+        ['Si las copias se combinan al azar, forman un cuadro de Punnett, con cada lado partido en copias sanas, ', T1('p'), ', y alteradas, ', T2('q'), '. Si ', T2('q'), '², la esquina de los enfermos, vale 1 entre 2500, ', T2('q'), ` vale ${f(q)} y `, T1('p'), ` vale ${f(p)}:`,
           { linea: ['(', T1('p'), ' + ', T2('q'), ')² = ', T1('p'), '² + ', DP('2pq'), ' + ', T2('q'), '² = 1'] },
           { linea: [DP('2pq'), ` = 2 · ${f(p)} · ${f(q)} ≈ ${f(por, 3)}`] },
           `Las dos franjas de portadores suman ${f(por / (q * q), 0)} veces la esquina: casi todas las copias alteradas están en personas sanas.`],
@@ -412,7 +415,7 @@
         ],
         porque: `Los portadores son el doble producto: 2 · 0,99 · 0,01 = ${f(2 * 0.99 * 0.01, 4)}, casi el 2 %, unas 200 veces más que quienes tienen la condición.`,
       },
-      fuente: 'CDC, tamizaje de fibrosis quística (origen europeo): 1 de cada 2500 nacidos la tiene y 1 de cada 25 es portador.',
+      fuente: 'NIH, declaración sobre el tamizaje de la fibrosis quística (1990): en ascendencia europea, 1 de cada 25 es portador.',
     };
   })();
 
@@ -552,6 +555,9 @@
   // 16 cifras significativas: Math.sqrt(1e16 + 1) − 1e8 da 0 en Node, y 1/(Math.sqrt(1e16 + 1) + 1e8) da 5e-9. La
   // pregunta usa 10¹⁰ + 1 y 10⁵, sin los √5 y √3 de la Predice; el Excel de 15 cifras de aritmetica.cuatro-operaciones
   // trata del producto, no de la resta. Las cuentas las hace el código.
+  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): en doble precisión,
+  // 10¹⁶ + 1 ya se redondea a 10¹⁶: la resta de arriba se hace antes, a mano (queda 1), y solo después calcula la
+  // computadora. El resultado es una aproximación mucho más precisa, no «todas sus cifras correctas».
   const MUNDO_RAC = (() => {
     const N = 1e16, R = 1e8, malo = Math.sqrt(N + 1) - R, bueno = 1 / (Math.sqrt(N + 1) + R);
     const N2 = 1e10, R2 = 1e5, bueno2 = 1 / (Math.sqrt(N2 + 1) + R2);
@@ -560,10 +566,10 @@
     return {
       hecho: 'Una computadora pierde cifras al restar raíces casi iguales',
       parrafos: [
-        `Una computadora guarda unas 16 cifras de cada número, así que al restar dos números casi iguales se anulan las primeras cifras y las que quedan pueden salir mal. Si se le pide ${A} − 10⁸, responde ${f(malo, 0)}, aunque la resta vale casi ${dec(bueno)}.`,
-        ['Por eso los textos de cálculo con computadora multiplican arriba y abajo por el conjugado, el mismo 1 de la regla, y la resta de raíces baja convertida en una suma, que no pierde cifras:',
+        `En doble precisión, el formato usual, una computadora guarda unas 16 cifras de cada número, así que al restar dos números casi iguales se anulan las primeras cifras y las que quedan pueden salir mal. Si se le pide ${A} − 10⁸, responde ${f(malo, 0)}, aunque la resta vale casi ${dec(bueno)}.`,
+        ['Por eso los textos de cálculo numérico multiplican arriba y abajo por el conjugado, el mismo 1 de la regla, y la resta de raíces baja como una suma, que no pierde cifras:',
           { linea: ['√', aa, ' − √', bb, ' = ', { frac: [[aa, ' − ', bb], [F1('√a + √b')]] }] },
-          'Con ', aa, ' = 10¹⁶ + 1 y ', bb, ` = 10¹⁶, arriba queda 1, y la misma computadora responde ${dec(bueno)}, con todas sus cifras correctas.`],
+          'Con ', aa, ' = 10¹⁶ + 1 y ', bb, ` = 10¹⁶, la resta de arriba se hace primero y da 1, y la computadora responde ${dec(bueno)}, un valor mucho más preciso.`],
       ],
       pregunta: {
         texto: ['Con el conjugado, ¿a qué fracción es igual ', `${A2} − 10⁵`, '?'],
