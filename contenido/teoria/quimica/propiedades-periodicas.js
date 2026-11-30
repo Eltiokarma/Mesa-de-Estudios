@@ -175,7 +175,7 @@
       datos: conZ ? [D.gases, D.grupos] : lista.map(lugarTxt),
       opciones: ops(o.bien, [o.inversa, 'QM-RADIO-INVERSO', 'Ese orden sería cierto si el radio creciera hacia arriba y hacia la derecha. Crece hacia abajo y hacia la izquierda, así que el orden va al revés.'],
         [o.grupo, 'QM-RADIO-GRUPO', 'Sería así si en una columna el de arriba fuera el mayor. El de abajo tiene un nivel más de electrones, más lejos del núcleo, así que es el mayor de los tres.'],
-        [o.periodo, 'TP4', 'Sería así si más protones agrandaran el átomo. En una fila, los electrones nuevos van al mismo nivel y el de la derecha los jala más, así que es el menor.']),
+        [o.periodo, 'TP4', 'Sería así si más protones agrandaran el átomo. En una fila, el nivel de afuera es el mismo y el de la derecha tiene más protones que lo jalan, así que es el menor.']), // Auditoría conceptual (30 nov, A-quimica.md, Q43)
       solucion: { texto: conZ ? `Son ${trio.map(z => `${s(z)} = ${SIMB[z]}`).join(', ')}. En la columna, el de abajo es mayor porque tiene un nivel más; en la fila, el de la derecha es menor porque tiene más protones.` : 'En una columna, el de abajo es el mayor porque tiene un nivel más; en una fila, el de la derecha es el menor porque tiene más protones para el mismo nivel.',
         ecuacion: [Rr(o.bien.replace(/ > /g, ' > '))] },
     };
@@ -312,8 +312,9 @@
         'El potasio es menor que el sodio, que está arriba.', 'El potasio es el mayor, y el radio baja hacia el bromo.'],
       datos: ['K: grupo 1; Ca: grupo 2; Br: grupo 17 (los tres, del periodo 4)', lugarTxt(11)],
       solucion: [
-        { texto: 'En el periodo 4, de izquierda a derecha la carga nuclear crece y el nivel es el mismo: el radio baja.', ecuacion: ['K ', Rr('243'), ' > Ca ', Rr('194'), ' > Br ', Rr('94 pm')] },
-        { texto: ['La ', letra('A'), ' cree que más electrones agrandan el átomo, pero todos van al mismo nivel 4. La ', letra('B'), ' invierte el periodo: el calcio tiene un protón más que el potasio y es menor.'] },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q43): entre el K y el Br también se llena el 3d; lo que no cambia es el nivel de afuera, el 4.
+        { texto: 'En el periodo 4, de izquierda a derecha la carga nuclear crece y el nivel de afuera sigue siendo el 4: el radio baja. Del Sc al Zn, los electrones nuevos van al 3d, por dentro.', ecuacion: ['K ', Rr('243'), ' > Ca ', Rr('194'), ' > Br ', Rr('94 pm')] },
+        { texto: ['La ', letra('A'), ' cree que más electrones agrandan el átomo, pero ninguno abre un nivel nuevo: el de afuera sigue siendo el 4. La ', letra('B'), ' invierte el periodo: el calcio tiene un protón más que el potasio y es menor.'] },
         { texto: ['La ', letra('C'), ' olvida que la carga nuclear crece a lo largo del periodo. La ', letra('D'), ' invierte el grupo: el K, debajo del Na, tiene un nivel más y es mayor.'] },
       ],
       respuesta: [letra('E'), ', el ', Rr('potasio'), ' es el mayor'] },
@@ -1449,7 +1450,7 @@
         { s: 'ΔEN', t: 'diferencia: el mayor menos el menor' },
         { s: 'barra', t: 'más alta: jala más el par' },
         { s: 'par', t: 'los dos electrones que comparten los átomos' },
-        { s: 'sin barra', t: 'gas noble: no tiene valor en la escala' },
+        { s: 'sin barra', t: 'gas noble: esta tabla no le da valor' },
       ],
       controles: [
         { id: 'a', etiqueta: 'Primer átomo', opciones: JUEGO_A.map(z => ({ valor: String(z), texto: SIMB[z] })), inicio: '1' },
@@ -1498,7 +1499,8 @@
     regla: {
       texto: 'La electronegatividad, EN, dice cuánto jala un átomo el par de un enlace: crece hacia arriba y a la derecha, hasta el flúor. El par se corre hacia el de mayor EN, y más cuanto mayor es la diferencia, ΔEN. El carácter metálico, qué tan fácil pierde electrones un elemento, crece al revés: el potasio supera al cloro.',
       ecuacion: ['ΔEN = ', ENf, ' (mayor) − ', ENf, ' (menor)', SEP, 'el par va al de mayor ', ENf, SEP, 'carácter metálico: crece hacia abajo y a la izquierda'],
-      condicion: 'se usa una sola escala, la de Pauling, que no tiene unidades, y se habla de átomos unidos: un átomo solo no tiene par que jalar, y los gases nobles, que casi no se unen, no tienen valor.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q29): los gases nobles se omiten en esta tabla escolar; el Kr y el Xe sí tienen valor de Pauling.
+      condicion: 'se usa una sola escala, la de Pauling, que no tiene unidades, y se habla de átomos unidos: un átomo solo no tiene par que jalar. Esta tabla omite los gases nobles, que casi no se unen.',
       voz: 'Electronegativo no es negativo: es quien jala más.',
       dibujo: barrasEN(TODOS),
     },
