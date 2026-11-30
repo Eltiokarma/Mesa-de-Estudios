@@ -61,7 +61,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "En el Sol, núcleos de hidrógeno con 4,0312 g forman núcleos de helio con 4,0026 g. ¿Qué masa se usa en E = Δm · c² para calcular la energía que sale? Datos: E = Δm · c², con Δm en kg y E en joules (J). Δm: la masa antes menos la masa después. Alternativas: A) Ninguna: la masa no cambia   B) La que falta: 0,0286 g   C) Toda la de antes: 4,0312 g   D) La que queda: 4,0026 g",
+      "enunciado": "En el Sol, 4,0312 g de hidrógeno forman 4,0026 g de helio, contando las masas de los átomos enteros. ¿Qué masa se usa en E = Δm · c² para calcular la energía que sale? Datos: E = Δm · c², con Δm en kg y E en joules (J). Δm: la masa antes menos la masa después. Alternativas: A) Ninguna: la masa no cambia   B) La que falta: 0,0286 g   C) Toda la de antes: 4,0312 g   D) La que queda: 4,0026 g",
       "respuesta": "B) La que falta: 0,0286 g",
       "pasos": [
         "Δm es la masa que desaparece: la de antes menos la de después.",

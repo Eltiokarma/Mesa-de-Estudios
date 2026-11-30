@@ -133,7 +133,8 @@
   // ---- que-masa: la que falta, no toda ----
   const CASOS = {
     uranio: { texto: (a, d) => `En un reactor nuclear, el combustible pasa de ${f(a)} g a ${f(d)} g.`, de: 'el combustible', pares: [[1000, 999.1], [2000, 1998.2], [500, 499.55]] },
-    sol: { texto: (a, d) => `En el Sol, núcleos de hidrógeno con ${f(a, 4)} g forman núcleos de helio con ${f(d, 4)} g.`, de: 'el hidrógeno', pares: [[4.0312, 4.0026], [8.0624, 8.0052]] },
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q41): son masas de átomos enteros, no de núcleos.
+    sol: { texto: (a, d) => `En el Sol, ${f(a, 4)} g de hidrógeno forman ${f(d, 4)} g de helio, contando las masas de los átomos enteros.`, de: 'el hidrógeno', pares: [[4.0312, 4.0026], [8.0624, 8.0052]] },
   };
   function tQueMasa(rng) {
     const caso = rng.elegir(Object.keys(CASOS)), k = CASOS[caso], [antes, despues] = rng.elegir(k.pares), falta = limpio(antes - despues);
