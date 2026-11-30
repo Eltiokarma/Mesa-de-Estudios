@@ -185,7 +185,7 @@
   };
 
   // ---------- Idea 2: el octanaje es una comparación ----------
-  // Cambia: el octanaje · Permanece: 20 moléculas en la caja, isooctano y heptano · Progresa: más isooctano en la
+  // Cambia: el octanaje · Permanece: 20 porciones de volumen en la caja, isooctano y heptano · Progresa: más isooctano en la
   // mezcla de referencia · Se reserva: la energía por litro, que el octanaje no mide · Debe verse: que es una mezcla patrón.
   const ATO = { I: { color: 'o', estilo: 'lleno', r: 3.8 }, H: { color: 'i', estilo: 'hueco', r: 3.8 }, O: { color: 'h', estilo: 'lleno', r: 6 }, C: { estilo: 'lleno', r: 5 }, Hh: { color: 'i', estilo: 'hueco', r: 4 } };
   const ESP = {
@@ -207,31 +207,35 @@
         { titulo: 'En el grifo', texto: 'En los grifos del Perú ves números como 90, 95 o 97 junto a cada gasolina. Ese número es el octanaje, y el manual de cada auto dice cuál le conviene.' },
         { titulo: 'Cuando el motor golpea', texto: 'Si la mezcla de gasolina y aire se enciende sola antes de tiempo, golpea el pistón y suena como un cascabeleo. Eso se llama detonación y gasta el motor.' },
         { titulo: 'Dos moléculas patrón', texto: 'Para medir el octanaje se usan dos hidrocarburos: el isooctano, de ocho carbonos y ramificado, y el heptano, de siete carbonos en cadena. Uno vale 100 y el otro, 0.' },
-        { titulo: 'Qué mirar al jugar', texto: 'La caja tiene 20 moléculas: isooctano en naranja y heptano en turquesa. Mientras el octanaje cambia solo, cuenta cuántas son naranjas.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q11): la mezcla patrón se arma por volumen;
+        // cada figura de la caja es una porción igual de volumen (5 %), no una molécula.
+        { titulo: 'Qué mirar al jugar', texto: 'La caja tiene 20 figuras, y cada una es el 5 % del volumen de la mezcla, no una molécula: isooctano en naranja y heptano en turquesa. Mientras el octanaje cambia solo, cuenta cuántas son naranjas.' },
       ],
     },
     juega: {
       // Animación: el octanaje sube y baja solo (80 a 100); cada 5 octanos, una molécula de heptano cambia por isooctano.
       // Las moléculas tiemblan (agitación térmica, solo para dar vida: el temblor no es un dato).
       consigna: 'El octanaje sube y baja solo. La caja muestra la mezcla patrón que detona igual: isooctano (naranja) y heptano (turquesa).',
-      voz: 'Cuenta cuántas de las 20 moléculas son isooctano.',
+      voz: 'Cuenta cuántas de las 20 porciones son isooctano.',
       controles: [{ id: 'o', etiqueta: 'Octanaje', min: 80, max: 100, paso: 5, inicio: 85, decimales: 0, auto: { velocidad: 4, modo: 'rebota' } }],
       dibujo: val => lupa([mezcla(val.o, `Detona como ${f(val.o, 0)} octanos`)], { agita: val.o / 4, agitaAmp: 1.5 }),
-      lectura: val => [`Mezcla patrón: ${f(val.o, 0)} % isooctano, ${f(100 - val.o, 0)} % heptano.`],
+      lectura: val => [`Mezcla patrón en volumen: ${f(val.o, 0)} % isooctano, ${f(100 - val.o, 0)} % heptano.`],
       minimo: 3,
     },
     predice: {
       pregunta: 'Una gasolina de 95 octanos y otra de 90 octanos, en el mismo auto. ¿Cuál entrega más energía por litro al quemarse?',
       voz: 'Separa dos preguntas: cuándo detona y cuánta energía trae.',
       opciones: [
-        { id: 'c', texto: 'Casi la misma: el octanaje mide la resistencia a detonar', correcta: true },
-        { id: 'energia', texto: 'La de 95: más octanos, más energía', error: 'QM-OCTANO-ENERGIA', siFuera: 'Más octanos sí resisten más la detonación. La energía por litro casi no cambia.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q10): el octanaje no permite decidir la
+        // energía por litro; dependen de la composición y la densidad de cada gasolina.
+        { id: 'c', texto: 'No se puede saber: el octanaje mide la resistencia a detonar', correcta: true },
+        { id: 'energia', texto: 'La de 95: más octanos, más energía', error: 'QM-OCTANO-ENERGIA', siFuera: 'Más octanos sí resisten más la detonación, pero eso no dice cuánta energía trae cada litro: depende de qué tiene la gasolina y de su densidad.' },
         { id: 'porcentaje', texto: 'La de 95, porque tiene 95 % de octano', error: 'QM-OCTANO-PORCENTAJE', siFuera: 'El 95 compara con una mezcla patrón; no es el porcentaje de octano de la gasolina.' },
       ],
       dibujo: lupa([mezcla(90, '90 octanos'), mezcla(95, '95 octanos')], { separacion: 26, alto: 170 }),
       revelar: lupa([Object.assign(mezcla(90, '90 octanos'), { rotulo: 'detona antes' }), Object.assign(mezcla(95, '95 octanos'), { rotulo: 'resiste más' })], { separacion: 26, alto: 170 }),
-      coincide: 'Coincide: el octanaje dice cuándo detona, no cuánta energía trae.',
-      noCoincide: 'El octanaje compara la detonación; la energía por litro es casi igual.',
+      coincide: 'Coincide: el octanaje dice cuándo detona; la energía por litro depende de la composición y la densidad de cada gasolina.',
+      noCoincide: 'El octanaje compara la detonación y no alcanza para comparar la energía por litro, que depende de la composición y la densidad.',
     },
     mira: {
       datos: lupa([
@@ -243,14 +247,15 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'El isooctano, ramificado, resiste mucho la detonación: vale 100.' },
         { estado: { corte: 2 }, texto: 'El heptano, en cadena, detona fácil: vale 0.' },
-        { estado: { corte: 3 }, texto: 'Una gasolina de 90 detona igual que 9 de isooctano por 1 de heptano.' },
+        { estado: { corte: 3 }, texto: 'Una gasolina de 90 detona igual que una mezcla con 9 partes de volumen de isooctano por 1 de heptano.' },
         { estado: { corte: 3 }, texto: 'La gasolina no contiene esa mezcla: solo se compara con ella.' },
       ],
     },
     regla: {
-      texto: 'El octanaje compara la resistencia a detonar de una gasolina con mezclas de isooctano (100) y heptano (0). Un octanaje de 90 detona como 90 % de isooctano.',
-      ecuacion: ['octanaje = % de isooctano en la ', { llave: ['mezcla patrón'], nota: 'isooctano + heptano' }, ' que detona igual'],
-      condicion: 'se mide con un método normalizado de motor; no es el porcentaje de octano de la gasolina ni su energía por litro.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q11): porcentaje en volumen y escala de 0 a 100.
+      texto: 'El octanaje compara la resistencia a detonar de una gasolina con mezclas de isooctano (100) y heptano (0). Un octanaje de 90 detona como una mezcla con 90 % de isooctano en volumen.',
+      ecuacion: ['octanaje = % en volumen de isooctano en la ', { llave: ['mezcla patrón'], nota: 'isooctano + heptano' }, ' que detona igual'],
+      condicion: 'se mide con un método normalizado de motor, en la escala de 0 a 100; no es el porcentaje de octano de la gasolina ni dice su energía por litro.',
       voz: 'Es una comparación, no una receta.',
     },
     // Así se resuelve (fase 2): el caso de «Ahora tú» (octanaje → mezcla patrón), con otras semillas.
@@ -262,11 +267,11 @@
           pasos: [
             { tipo: 'pide', texto: 'Piden la mezcla patrón: qué porcentaje de isooctano y qué porcentaje de heptano detonan igual que esa gasolina.' },
             { tipo: 'datos', texto: `El octanaje es ${f(o, 0)}. El isooctano vale 100 y el heptano vale 0.` },
-            { tipo: 'regla', texto: 'El octanaje es el porcentaje de isooctano que tiene la mezcla patrón que detona igual. Lo que falta para el 100 % es heptano.' },
+            { tipo: 'regla', texto: 'El octanaje es el porcentaje en volumen de isooctano que tiene la mezcla patrón que detona igual. Lo que falta para el 100 % es heptano.' },
             { tipo: 'cuentas', texto: 'El número da el isooctano; el heptano completa el 100 %.', ecuacion: [`isooctano = ${f(o, 0)} %   ·   heptano = 100 − ${f(o, 0)} = ${f(hep, 0)} %`] },
             { tipo: 'sentido', texto: `Compruebo: ${f(o, 0)} % + ${f(hep, 0)} % = 100 %. Y como ${f(o, 0)} está cerca de 100, la mezcla es casi toda isooctano.` },
           ],
-          respuesta: `${f(o, 0)} % isooctano y ${f(hep, 0)} % heptano`,
+          respuesta: `${f(o, 0)} % isooctano y ${f(hep, 0)} % heptano, en volumen`,
         };
       },
     },
@@ -281,7 +286,7 @@
             { id: 'al-reves', texto: `${f(100 - o, 0)} % isooctano y ${f(o, 0)} % heptano`, error: 'QM-OCTANO-REFERENCIA', siFuera: 'Eso invierte los papeles. El isooctano es el que vale 100.' },
             { id: 'contiene', texto: `La gasolina tiene ${f(o, 0)} % de octano`, error: 'QM-OCTANO-PORCENTAJE', siFuera: 'El número compara con la mezcla patrón; no cuenta lo que contiene la gasolina.' },
           ],
-          solucion: { texto: 'El octanaje es el porcentaje de isooctano de la mezcla patrón que detona igual.' },
+          solucion: { texto: 'El octanaje es el porcentaje en volumen de isooctano de la mezcla patrón que detona igual.' },
         };
       },
     },
@@ -295,6 +300,8 @@
     carbon: { texto: 'Carbono (carbón)', fuel: 'Cs', H: 0, C: 1 },
   };
   // n moléculas de combustible con o O₂ cada una: lo que sale. Primero el H va a agua; el resto del O a CO₂ o CO.
+  // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q12): ese orden es solo una forma de llenar el balance
+  // global idealizado, no un mecanismo; el texto ya no dice que el hidrógeno «toma su oxígeno primero».
   function quemar(k, n, oPorUno) {
     const c = COMB[k], O = 2 * n * oPorUno, nC = n * c.C, nH2O = n * c.H / 2;
     let quedaO = O - nH2O, co2 = 0, co = 0, hollin = 0, sobraO2 = 0;
@@ -352,24 +359,25 @@
     },
     predice: {
       pregunta: 'Una cocina de gas natural arde en un cuarto cerrado y el oxígeno empieza a faltar: 3 O₂ por cada 2 CH₄. ¿Qué gas nuevo aparece?',
-      voz: 'Reparte el oxígeno que hay: primero al hidrógeno.',
+      voz: 'Cuenta los oxígenos que hay y los que pide cada producto.',
       opciones: [
         { id: 'c', texto: 'Monóxido de carbono, CO', correcta: true },
         { id: 'co2', texto: 'Solo más CO₂, como siempre', error: 'QM-INCOMPLETA', siFuera: 'Con oxígeno de sobra, sí. Con poco, al carbono no le alcanza para dos oxígenos.' },
         { id: 'nada', texto: 'Ninguno: si falta oxígeno, no arde', error: 'QM-SIN-O2', siFuera: 'Sin nada de oxígeno no arde. Con poco, sigue ardiendo, pero mal.' },
-        { id: 'h2', texto: 'Hidrógeno, H₂', error: 'QM-COMB-H2', siFuera: 'El hidrógeno del metano se lleva oxígeno antes que el carbono: forma agua.' },
+        { id: 'h2', texto: 'Hidrógeno, H₂', error: 'QM-COMB-H2', siFuera: 'En el balance global que se usa aquí, todo el hidrógeno sale como agua; la falta de oxígeno se nota en el carbono, que no alcanza a formar CO₂ y queda como CO.' },
       ],
       dibujo: lupa([{ titulo: 'Antes', forma: 'caja', particulas: [{ e: 'CH4', n: 2 }, { e: 'O2', n: 3 }] }, { titulo: 'Después', forma: 'caja', particulas: [] }], { flechas: true, separacion: 26 }),
       revelar: combustion('metano', 1.5),
-      coincide: 'Coincide: con 3 O₂ el agua se forma igual y al carbono solo le toca un oxígeno.',
-      noCoincide: 'El hidrógeno toma su oxígeno primero; al carbono le queda uno: CO.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q12): el balance es global, sin orden de reparto.
+      coincide: 'Coincide: en el balance, los 8 H forman 4 H₂O y a cada carbono le alcanza un solo oxígeno.',
+      noCoincide: 'Haz el balance: los 8 H forman 4 H₂O y los 2 oxígenos que quedan van con los 2 C, así que sale CO.',
     },
     mira: {
       datos: Object.assign(combustion('metano', 1.5, 1).datos, { cajas: combustion('metano', 1.5, 1).datos.cajas.map((c, i) => Object.assign({}, c, { cuenta: [{ e: 'Cs', texto: '2', desde: 3 }, { e: 'O', texto: '6', desde: 3 }, { e: 'Hh', texto: '8', desde: 3 }] })) }),
       voz: 'Llevemos la cuenta de los átomos.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Antes: 2 CH₄ y solo 3 O₂.' },
-        { estado: { corte: 2 }, texto: 'El hidrógeno forma 4 H₂O; al carbono le quedan 2 oxígenos.', ecuacion: ['2 CH₄ + 3 O₂ → 2 CO + 4 H₂O'] },
+        { estado: { corte: 2 }, texto: 'En el balance global, los 8 H forman 4 H₂O y los 2 C se reparten los 2 oxígenos que quedan: salen 2 CO.', ecuacion: ['2 CH₄ + 3 O₂ → 2 CO + 4 H₂O'] },
         { estado: { corte: 3 }, texto: 'Los átomos se conservan: 2 C, 6 O y 8 H a cada lado.' },
         { estado: { corte: 3 }, texto: 'Con oxígeno de sobra todo el carbono habría salido como CO₂.', ecuacion: ['CH₄ + 2 O₂ → CO₂ + 2 H₂O'] },
       ],
@@ -377,7 +385,8 @@
     regla: {
       texto: 'En la combustión completa, el carbono termina en CO₂ y el hidrógeno en H₂O. Con poco oxígeno es incompleta: aparecen CO y hollín.',
       ecuacion: ['CH₄ + 2 O₂ → CO₂ + 2 H₂O', '   ·   ', 'C + O₂ → CO₂'],
-      condicion: 'el gas natural es sobre todo metano y el carbón, sobre todo carbono; ambos tienen impurezas que dan otros productos.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q12): la ecuación con poco oxígeno es un balance global; una llama real da una mezcla.
+      condicion: 'el gas natural se toma como metano y el carbón como carbono, y las ecuaciones se leen como balances globales: una llama real con poco oxígeno da a la vez CO₂, CO, hollín y agua.',
       voz: 'Reparte el oxígeno átomo por átomo.',
     },
     // Así se resuelve (fase 2): el caso de «Ahora tú» (O₂ para quemar 1 mol de un alcano), con las mismas cuentas.
@@ -583,7 +592,7 @@
       { termino: 'craqueo', def: 'Ruptura de moléculas grandes del petróleo en otras más chicas, con calor o catalizador, para obtener más gasolina.',
         ejemplo: 'C₁₆H₃₄ → C₈H₁₈ + C₈H₁₆: 34 H a cada lado.', ver: ['refinación'] },
       { termino: 'octanaje', def: 'Número que mide cuánto resiste una gasolina a la detonación, comparada con isooctano (100) y heptano (0).',
-        ejemplo: 'Gasolina de 90: detona como 90 % de isooctano y 10 % de heptano.', ver: ['isooctano', 'detonación'] },
+        ejemplo: 'Gasolina de 90: detona como una mezcla con 90 % de isooctano y 10 % de heptano, en volumen.', ver: ['isooctano', 'detonación'] },
       { termino: 'isooctano', def: '2,2,4-trimetilpentano, C₈H₁₈: hidrocarburo ramificado que resiste la detonación; vale 100 en la escala de octanaje.',
         ver: ['octanaje', 'isómero'] },
       { termino: 'detonación', def: 'Encendido espontáneo de la mezcla en el motor antes de que llegue la llama; golpea el pistón.',
