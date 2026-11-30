@@ -321,17 +321,20 @@
   const MUNDO_FORMA = {
     hecho: 'El mismo carbono: el diamante corta y el grafito escribe',
     parrafos: [
-      'El disco que corta porcelanato en una obra lleva granos de diamante, y la mina de tu lápiz es de grafito. Los dos son solo átomos de carbono, pero el diamante raya a cualquier otro mineral, mientras que el grafito es tan blando que se desarma sobre el papel.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la mina lleva grafito
+      // (y arcilla); entre las hojas no hay enlaces covalentes, aunque sí atracciones débiles; el cuarzo tiene tetraedros
+      // algo deformados, así que el ángulo es de unos 109,5°.
+      'El disco que corta porcelanato en una obra lleva granos de diamante, y la mina de tu lápiz lleva grafito. Los dos son solo átomos de carbono, pero el diamante raya a cualquier otro mineral, mientras que el grafito es tan blando que se desarma sobre el papel.',
       ['La diferencia está en cuántas regiones de electrones rodean a cada carbono, y en la forma que esas regiones le dan:',
         { linea: ['diamante: 4 regiones, ', An('109,5°'), SEP, 'grafito: 3 regiones, ', An('120°')] },
         'En el diamante, cada carbono se une a otros cuatro, que se alejan hacia las puntas de un tetraedro, así que la red queda amarrada en todas las direcciones.'],
-      'En el grafito, cada carbono se une a solo tres vecinos, y tres regiones se reparten en un plano. Todos los enlaces de una hoja quedan en ese plano y ninguno la une con la hoja de arriba, así que al escribir las hojas se separan y se quedan en el papel.',
+      'En el grafito, cada carbono se une a solo tres vecinos, y tres regiones se reparten en un plano. Todos los enlaces covalentes de una hoja quedan en ese plano y ninguno la une con la hoja de arriba, así que al escribir las hojas se separan y se quedan en el papel.',
     ],
     figura: { svg: SVG_CARBONO, alt: 'A la izquierda, un carbono del diamante unido a cuatro carbonos que apuntan a las puntas de un tetraedro, a 109,5°. A la derecha, tres hojas planas de grafito, cada una un panal de hexágonos, sin enlaces entre una hoja y la siguiente.' },
     pregunta: {
       texto: 'En el cuarzo de la arena, cada silicio se une a cuatro oxígenos y no tiene pares libres. ¿Cómo quedan esos cuatro enlaces?',
       opciones: [
-        { id: 'c', texto: 'En un tetraedro, a 109,5°, hacia las tres dimensiones', correcta: true },
+        { id: 'c', texto: 'En un tetraedro, a unos 109,5°, hacia las tres dimensiones', correcta: true },
         { id: 'cruz', texto: 'En cruz sobre un plano, a 90°, como en el papel', error: 'EN8',
           siFuera: 'Es cierto que en el papel cuatro enlaces solo caben en cruz. Pero en el espacio las cuatro regiones pueden alejarse más, hacia las puntas de un tetraedro, y quedan a 109,5°.' },
         { id: 'plano', texto: 'En un plano, a 120°, como las hojas del grafito', error: 'QM-FORMA-REGIONES',
@@ -341,7 +344,7 @@
       ],
       porque: 'El silicio tiene cuatro regiones, todas enlaces, y cuatro regiones se alejan hacia las puntas de un tetraedro. Por eso el cuarzo, como el diamante, es una red amarrada en tres dimensiones y raya el vidrio.',
     },
-    fuente: 'Diamante y grafito: Miles Mineral Museum (ENMU) y C. Schaller (CSB/SJU); cuarzo: Universidad de Minnesota y Britannica.',
+    fuente: 'Diamante y grafito: M. Rossi, Scientific American (2007), y C. Schaller (CSB/SJU); cuarzo: Universidad de Minnesota.',
   };
 
   const formaIdea = {
@@ -681,10 +684,13 @@
     hecho: 'El aceite se pone rancio por sus enlaces dobles',
     parrafos: [
       'Una botella de aceite abierta se pone rancia con los meses, porque el oxígeno del aire ataca sus cadenas de carbono y les cambia el olor y el sabor. El ataque empieza junto a los enlaces dobles C=C de cada cadena, así que importa cuántos dobles tiene.',
-      'En pruebas de laboratorio, una cadena con dos dobles se oxidó más de diez veces más rápido que una con uno solo, y una con tres, más rápido todavía. El aceite de oliva tiene sobre todo cadenas con un doble, y el de linaza, sobre todo cadenas con tres; por eso la linaza se enrancia mucho antes.',
+      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): sin el «más de diez veces», que
+      // el resumen de Holman y Elmer no permite certificar; y un pi no es por sí solo un punto débil: el oxígeno ataca los
+      // carbonos vecinos a los dobles, sobre todo el que queda entre dos.
+      'En pruebas de laboratorio, una cadena con dos dobles se oxidó mucho más rápido que una con uno solo, y una con tres, más rápido todavía. El aceite de oliva tiene sobre todo cadenas con un doble, y el de linaza, sobre todo cadenas con tres; por eso la linaza se enrancia mucho antes.',
       ['Según la regla, cada enlace doble tiene un sigma y además un pi:',
         { linea: ['C=C: 1 σ + 1 π'] },
-        'El sigma va en la línea que une a los dos carbonos, y el pi queda por encima y por debajo de ella. El oxígeno empieza su ataque en los carbonos vecinos a cada doble, así que cada pi marca un punto débil de la cadena.'],
+        'El sigma va en la línea que une a los dos carbonos, y el pi queda por encima y por debajo de ella. El oxígeno ataca sobre todo los carbonos vecinos a los dobles, y más aún el que queda entre dos dobles.'],
     ],
     figura: { pieza: 'quim-molecula', datos: {
       atomos: [Ah('a', 'CH₂', -1.95, 0.35), Ah('b', 'CH', -0.65, -0.35), Ah('c', 'CH', 0.65, -0.35), Ah('d', 'CH₂', 1.95, 0.35)],
@@ -703,9 +709,9 @@
         { id: 'sigma', texto: 'Ninguno: un doble está hecho de dos sigma', error: 'QM-DOBLE-DOS-SIGMA',
           siFuera: 'Es cierto que el doble une dos veces a los carbonos. Pero la línea entre ellos ya la ocupa el primer par, el sigma, y el segundo se forma por los costados: es un pi.' },
       ],
-      porque: 'Todo enlace tiene un sigma, y cada doble suma un pi, así que tres dobles dan tres pi. Son tres puntos débiles por cadena, frente al único del aceite de oliva, y por eso la linaza se enrancia antes.',
+      porque: 'Todo enlace tiene un sigma, y cada doble suma un pi, así que tres dobles dan tres pi. Con más dobles, la cadena tiene más carbonos que el oxígeno ataca fácilmente, y por eso la linaza se enrancia antes.',
     },
-    fuente: 'Cadenas con 1, 2 y 3 dobles: Holman y Elmer (1947), citado por Fisheries and Oceans Canada; aceites de oliva y linaza: PMC.',
+    fuente: 'Cadenas con 1, 2 y 3 dobles: Holman y Elmer, J. Am. Oil Chem. Soc. (1947); aceites de oliva y linaza: PMC.',
   };
 
   const hibridacion = {
@@ -1401,7 +1407,8 @@
       ],
       porque: 'Con el mismo tipo de atracción, la molécula más grande se atrae más por London, y la butanona hierve a unos 80 °C, más alto que la acetona. Sin puentes, todavía queda por debajo del alcohol.',
     },
-    fuente: 'Ebullición a 1 atm: acetona, CRC Handbook; alcohol isopropílico, ACS (Molecule of the Week); butanona, ATSDR (Weast, 1988).',
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): fuente primaria común.
+    fuente: 'Ebullición normal de la acetona, el alcohol isopropílico y la butanona: NIST Chemistry WebBook.',
   };
 
   const fuerzas = {
