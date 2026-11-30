@@ -115,7 +115,8 @@
     },
     regla: {
       texto: 'Una onda transporta energía y forma, no materia: cada punto del medio oscila en su lugar. Si oscila perpendicular al avance es transversal; si a lo largo, longitudinal.',
-      ecuacion: ['transversal: cuerda, ola', '   ·   ', 'longitudinal: sonido, resorte comprimido'],
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F07): la ola del mar no es puramente transversal (el agua gira en círculos); se cambia por la soga.
+      ecuacion: ['transversal: cuerda, soga', '   ·   ', 'longitudinal: sonido, resorte comprimido'],
       condicion: 'onda mecánica en un medio elástico: necesita materia que oscile.',
     },
     ahoraTu: {
@@ -461,12 +462,14 @@
       ],
     },
     predice: {
-      pregunta: 'Donde estás, un parlante da 60 dB. Se enciende a su lado otro parlante igual. ¿Qué nivel oyes ahora?',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F08): los +3 dB valen para fuentes con sonidos distintos (no la misma señal) e igual intensidad donde estás.
+      pregunta: 'Donde estás, un parlante da 60 dB de ruido. A su lado se enciende otro parlante igual, con su propio ruido, que también te llega con 60 dB. ¿Qué nivel oyes ahora?',
       opciones: [
         { id: 'c', texto: 'Unos 63 dB', correcta: true },
         { id: 'suma', texto: '120 dB', error: 'SO-SUMA', siFuera: 'Lo que se duplica es la intensidad, la energía por segundo. Los dB miden su logaritmo.' },
         { id: 'igual', texto: '60 dB', error: 'SO-IGUAL', siFuera: 'Algo más fuerte sí suena: llega el doble de energía por segundo.' },
-        { id: 'seis', texto: '66 dB', error: 'SO-DOBLE', siFuera: '+6 dB pasa al reducir la distancia a la mitad: eso cuadruplica la intensidad.' },
+        // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-fisica.md, ficha F08): con la misma señal en fase la intensidad se cuadruplica (+6 dB); con ruidos distintos, se duplica.
+        { id: 'seis', texto: '66 dB', error: 'SO-DOBLE', siFuera: '66 dB saldría si te acercaras a la mitad de la distancia, o si los dos dieran la misma señal y al mismo compás. Con ruidos distintos, la intensidad solo se duplica.' },
       ],
       dibujo: { datos: ejeB(), estado: {} },
       revelar: { datos: ejeB({ x: { min: 0, max: 10, paso: 2, nombre: 'r', unidad: 'm', decimales: 0 }, puntos: [{ x: 10, y: 60, guias: true }, { x: 10, y: 60 + 10 * Math.log10(2), rotulo: `60 → ${f(60 + 10 * Math.log10(2), 1)} dB` }] }), estado: {} },
