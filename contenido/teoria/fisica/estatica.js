@@ -392,8 +392,10 @@
     // (IGP; columna de H. Tavera en El Peruano, 2026); otras notas del IGP dan 7 a 8 cm.
     const cmAnio = [6, 7], mSiglo = cmAnio.map(c => c * 100 / 100);
 
-    // 5. Grúa torre Liebherr 340 EC-B 12 (ficha técnica): 12 t hasta 24,4 m y 2,4 t a 78 m.
-    const cCerca = 12, dCerca = 24.4, cPunta = 2.4, dPunta = 78;
+    // 5. Grúa torre Liebherr 340 EC-B 12 Litronic con pluma de 78 m.
+    // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): una sola tabla: la ficha de Morrow
+    // (MEC-MKT-1765, 17 abr 2019) da 12 000 kg hasta 18,5 m y 2000 kg en la punta; antes se mezclaban configuraciones.
+    const cCerca = 12, dCerca = 18.5, cPunta = 2, dPunta = 78;
     const vecesTorque = dPunta / dCerca;
     const balde = { d1: 20, d2: 60 };
     const svgGrua = (() => {
@@ -407,16 +409,16 @@
         <line x1="0" y1="280" x2="420" y2="280" stroke="currentColor" stroke-width="3"/>
         <line x1="${r1(xc)}" y1="${yj}" x2="${r1(xc)}" y2="${yj + 70}" stroke="currentColor" stroke-width="2"/>
         <rect x="${r1(xc - 22)}" y="${yj + 70}" width="44" height="40" rx="3" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
-        <text x="${r1(xc)}" y="${yj + 96}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">12 t</text>
+        <text x="${r1(xc)}" y="${yj + 96}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${f(cCerca, 0)} t</text>
         <line x1="${r1(xp)}" y1="${yj}" x2="${r1(xp)}" y2="${yj + 40}" stroke="currentColor" stroke-width="2"/>
         <rect x="${r1(xp - 13)}" y="${yj + 40}" width="26" height="22" rx="3" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>
-        <text x="${r1(xp - 20)}" y="${yj + 57}" text-anchor="end" font-size="18" font-weight="800" fill="currentColor">2,4 t</text>
+        <text x="${r1(xp - 20)}" y="${yj + 57}" text-anchor="end" font-size="18" font-weight="800" fill="currentColor">${f(cPunta, 1)} t</text>
         ${flecha(xc, yj + 112, xc, yj + 172, '--c-h')}
         ${flecha(xp, yj + 64, xp, yj + 92, '--c-h', 3)}
         <line x1="${xm}" y1="${yj - 22}" x2="${r1(xc)}" y2="${yj - 22}" stroke="currentColor" stroke-width="1.5"/>
-        <text x="${r1((xm + xc) / 2)}" y="${yj - 30}" text-anchor="middle" font-size="16" fill="currentColor">24,4 m</text>
+        <text x="${r1((xm + xc) / 2)}" y="${yj - 30}" text-anchor="middle" font-size="16" fill="currentColor">${f(dCerca, 1)} m</text>
         <line x1="${xm}" y1="${yj - 48}" x2="${r1(xp)}" y2="${yj - 48}" stroke="currentColor" stroke-width="1.5"/>
-        <text x="${r1((xm + xp) / 2)}" y="${yj - 56}" text-anchor="middle" font-size="16" fill="currentColor">78 m</text>
+        <text x="${r1((xm + xp) / 2)}" y="${yj - 56}" text-anchor="middle" font-size="16" fill="currentColor">${dPunta} m</text>
         <text x="${xm + 20}" y="270" font-size="16" style="fill:var(--muted)">mástil</text>
       </svg>`;
     })();
@@ -443,13 +445,16 @@
           ],
           porque: `Quieto, el dron necesita que el aire lo empuje hacia arriba con ${N_(pDron)}, lo que pesa. Ese empujón es la pareja del que las hélices le dan al aire, así que también mide ${N_(pDron)}.`,
         },
-        fuente: 'Vuelo quieto del colibrí gigante a dos alturas de los Andes del Perú: R. Fernández, tesis, Universidad de California en Berkeley (2010).',
+        // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): la tesis es de María José Fernández.
+        fuente: 'Vuelo quieto del colibrí gigante a dos alturas de los Andes: M. J. Fernández, tesis, Universidad de California en Berkeley (2010).',
       },
 
       cables: {
         hecho: 'Una hamaca muy tensa puede arrancar sus ganchos',
         parrafos: [
-          'En las lanchas que van de Yurimaguas a Iquitos por los ríos Huallaga y Marañón, los pasajeros viajan unos tres días y duermen en hamacas que amarran a las vigas del techo. Las hamacas se cuelgan con las correas inclinadas, dejando que bajen en el medio, y no tensas como una cuerda de tender ropa.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): no se halló fuente de los tres días
+          // de viaje, y la ruta pasa también por el Amazonas: se quitan los dos detalles.
+          'En las lanchas que van por los ríos de la Amazonía, de Yurimaguas a Iquitos, los pasajeros duermen en hamacas que amarran a las vigas del techo. Las hamacas se cuelgan con las correas inclinadas, dejando que bajen en el medio, y no tensas como una cuerda de tender ropa.',
           ['La hamaca con la persona es una partícula en equilibrio: las partes de lado de las dos correas se cancelan, y sus partes hacia arriba suman el peso:',
             { linea: ['2 · ', T, ' · sen θ = ', P] },
             `Con las correas a 10° de la horizontal, cada una jalaría unas ${f(vecesTenso, 1)} veces tu peso, y una viga o un gancho débil podría ceder.`],
@@ -468,17 +473,19 @@
           ],
           porque: `Las partes hacia arriba de las dos correas suman ${N_(pPersona)}, así que cada una sube ${N_(pPersona / 2)}. Como a 45° sube solo 0,71 de su jalón, cada correa jala unos ${N_(tRedondo)}, más de la mitad del peso.`,
         },
-        fuente: 'Viaje de tres días en lancha de Yurimaguas a Iquitos durmiendo en hamaca: guías de viajeros (South America Backpacker, How to Peru).',
+        fuente: 'Pasajeros en hamaca en las lanchas de Yurimaguas a Iquitos: guías de viajeros (South America Backpacker, How to Peru).',
       },
 
       roce: {
         hecho: 'Las placas trabadas guardan su empujón hasta el sismo',
         parrafos: [
-          `Frente a la costa del Perú, la placa de Nazca se mete por debajo de la placa Sudamericana a unos ${cmAnio[0]} a ${cmAnio[1]} cm por año. Según el Instituto Geofísico del Perú, frente a Lima, Nasca y Moquegua-Tacna las dos placas están trabadas: la de Nazca sigue empujando, pero el contacto entre ellas no se desliza.`,
+          `Frente a la costa del Perú, la placa de Nazca se mete por debajo de la placa Sudamericana a unos ${cmAnio[0]} a ${cmAnio[1]} cm por año. Según el Instituto Geofísico del Perú, frente a Lima, Ica-Arequipa y Moquegua-Tacna las dos placas están trabadas: la de Nazca sigue empujando, pero el contacto entre ellas no se desliza.`,
           ['Mientras no se desliza, el contacto se porta como el ropero: el rozamiento estático entre las rocas crece año tras año lo mismo que el empujón, hasta su tope.',
             { linea: [fs, ' ≤ ', sub('μ', 's'), ' · ', N] },
-            'Cuando el empujón lo supera, las rocas resbalan, y el rozamiento cinético, que es menor, no alcanza a frenarlas a tiempo: ese resbalón de golpe es el terremoto.'],
-          `Al detenerse, el contacto vuelve a trabarse y el empujón empieza a juntarse otra vez: en un siglo trabado, la placa de Nazca avanza unos ${mSiglo[0]} a ${mSiglo[1]} m que el contacto no deja pasar, y el siguiente sismo los suelta.`,
+            'Cuando el empujón lo supera, las rocas resbalan de golpe, como el ropero cuando por fin arranca, y ese resbalón brusco es un terremoto.'],
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): el déficit de un siglo no se suelta
+          // entero en el sismo siguiente: el acoplamiento puede ser parcial y parte de la deformación se reparte.
+          `Al detenerse, el contacto vuelve a trabarse y el empujón empieza a juntarse otra vez. En un siglo, la placa de Nazca avanza unos ${mSiglo[0]} a ${mSiglo[1]} m, y en las zonas trabadas parte de ese avance queda guardado en las rocas deformadas, que pueden soltarlo de golpe en un terremoto.`,
         ],
         pregunta: {
           texto: 'En otro tramo trabado, las rocas de las dos placas se aprietan con más fuerza entre sí, y son igual de ásperas. ¿Qué cambia antes de que el contacto resbale?',
@@ -493,7 +500,7 @@
           ],
           porque: 'El tope del rozamiento estático es el coeficiente por la normal. Con la misma aspereza y más normal, el tope sube, y la placa tiene que empujar más antes de que el contacto resbale.',
         },
-        fuente: 'Convergencia de 6 a 7 cm por año y zonas trabadas frente a Lima, Nasca y Moquegua-Tacna: IGP; sismos por rozamiento: Brace y Byerlee (1966).',
+        fuente: 'IGP: convergencia de 6 a 7 cm por año y zonas de máximo acoplamiento frente a Lima, Ica-Arequipa y Moquegua-Tacna.',
       },
 
       resorte: {
@@ -511,24 +518,26 @@
             { id: 'marca', texto: 'Marca 300 kg, porque el metal se dobla en proporción', error: 'RS-LIMITE',
               siFuera: 'Es cierto que el metal se deforma en proporción a la fuerza, pero solo hasta su límite. Pasado ese límite la deformación deja de ser proporcional, y lo que marque ya no es el peso del motor.' },
             { id: 'vuelve', texto: 'Nada: el metal siempre vuelve a su forma', error: 'RS-SIEMPRE',
-              siFuera: 'Es cierto que el metal vuelve a su forma después de cada persona que se pesa. Pero eso pasa solo si no se pasa de su límite; con 300 kg puede quedar doblado para siempre.' },
+              siFuera: 'Es cierto que el metal vuelve a su forma después de cada persona que se pesa. Pero eso pasa solo si no supera su límite elástico; con 300 kg puede quedar doblado para siempre.' },
             { id: 'encima', texto: 'Mide mal solo mientras el motor esté encima', error: 'RS-MIENTRAS',
-              siFuera: 'Mientras el metal no pase de su límite, eso es lo que pasa. Pero 300 kg lo pueden llevar más allá, y entonces queda deformado aunque quites el motor, y marca mal después.' },
+              siFuera: 'Mientras el metal no supere su límite elástico, eso es lo que pasa. Pero 300 kg lo pueden llevar más allá, y entonces queda deformado aunque quites el motor, y marca mal después.' },
           ],
-          porque: 'La ley de Hooke vale mientras el metal no pase de su límite. Más allá, el metal queda deformado, y la báscula marca algo aunque no tenga nada encima.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): se separa el límite de proporcionalidad
+          // (deja de valer Hooke) del límite elástico (queda deformación permanente).
+          porque: 'Una sobrecarga puede superar el límite elástico del metal: la celda queda deformada, su cero cambia, y la báscula marca algo aunque no tenga nada encima.',
         },
-        fuente: 'Celdas de carga con galgas extensiométricas en las básculas digitales: SparkFun, «Getting Started with Load Cells».',
+        fuente: 'Celdas de carga: SparkFun, «Getting Started with Load Cells»; límite elástico: OpenStax, University Physics 1, §12.4.',
       },
 
       torque: {
         hecho: 'La grúa torre levanta menos carga en la punta',
         parrafos: [
-          `En las obras de edificios altos se usan grúas torre, con una pluma horizontal por donde corre la carga. Una de ellas puede levantar ${f(cCerca, 0)} t hasta ${f(dCerca, 1)} m del mástil, pero en la punta de su pluma, a ${dPunta} m, solo levanta ${f(cPunta, 1)} t, la quinta parte.`,
+          `En las obras de edificios altos se usan grúas torre, con una pluma horizontal por donde corre la carga. La Liebherr 340 EC-B 12, con su pluma de ${dPunta} m, levanta ${f(cCerca, 0)} t hasta ${f(dCerca, 1)} m del mástil, pero en la punta solo levanta ${f(cPunta, 1)} t, la sexta parte.`,
           ['El mástil tiene que aguantar el torque que la carga hace a su alrededor, y ese torque crece con el brazo:',
             { linea: ['τ = ', P, ' · d'] },
-            `A ${dPunta} m, cada tonelada hace ${f(vecesTorque, 1)} veces el torque que haría a ${f(dCerca, 1)} m. Por eso la carga permitida baja tanto, y al otro lado del mástil la grúa lleva un contrapeso de bloques de concreto.`],
+            `A ${dPunta} m, cada tonelada hace ${f(vecesTorque, 1)} veces el torque que haría a ${f(dCerca, 1)} m. Por eso la carga permitida baja tanto, y al otro lado del mástil la grúa lleva un contrapeso de concreto.`],
         ],
-        figura: { svg: svgGrua, alt: 'Una grúa torre con su pluma horizontal y el contrapeso al otro lado del mástil. Cerca del mástil, a 24,4 m, cuelgan 12 t; en la punta, a 78 m, solo 2,4 t.' },
+        figura: { svg: svgGrua, alt: `Una grúa torre con su pluma horizontal y el contrapeso al otro lado del mástil. Cerca del mástil, a ${f(dCerca, 1)} m, cuelgan ${f(cCerca, 0)} t; en la punta, a ${dPunta} m, solo ${f(cPunta, 1)} t.` },
         pregunta: {
           texto: `La grúa lleva un balde de concreto de 2 t a ${balde.d1} m del mástil y lo corre hasta ${balde.d2} m. ¿Cómo cambia el torque que el balde hace sobre el mástil?`,
           opciones: [
@@ -542,16 +551,18 @@
           ],
           porque: `El balde pesa lo mismo en los dos lugares, y su brazo pasa de ${balde.d1} m a ${balde.d2} m, el triple. Como el torque es la fuerza por el brazo, también se triplica.`,
         },
-        fuente: 'Grúa torre Liebherr 340 EC-B 12: 12 t hasta 24,4 m y 2,4 t a 78 m de alcance (ficha técnica, LECTURA Specs).',
+        fuente: 'Liebherr 340 EC-B 12 Litronic, pluma de 78 m: 12 t hasta 18,5 m y 2 t en la punta (ficha de Morrow, 2019).',
       },
 
       rigido: {
         hecho: 'Los camiones se pesan eje por eje',
         parrafos: [
           'En las estaciones de pesaje de las carreteras, la Sutran no solo mira cuánto pesa un camión: lo pesa eje por eje, porque el Reglamento Nacional de Vehículos pone un máximo para cada eje además del total. Un camión puede estar dentro de su peso total y aun así ser multado por llevar un eje sobrecargado.',
-          ['El camión quieto es un cuerpo rígido sobre dos apoyos, sus ejes: las fuerzas de los ejes suman el peso, y sus torques respecto de cualquier punto suman cero.',
+          // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/fisica.md): camión de dos ejes, quieto en piso
+          // plano; el daño con la cuarta potencia es una aproximación empírica, no un intervalo fijo de 8 a 16.
+          ['Un camión de dos ejes, quieto en piso plano, es un cuerpo rígido sobre dos apoyos: las fuerzas de los ejes suman el peso, y sus torques suman cero.',
             { linea: [sub(N, 'del'), ' + ', sub(N, 'tras'), ' = ', P] },
-            'Por eso la carga corrida hacia atrás sobrecarga el eje trasero, y un eje con el doble de carga gasta el pavimento entre 8 y 16 veces más.'],
+            'La carga corrida atrás sobrecarga así el eje trasero, y según una aproximación de los ingenieros, el doble de carga en un eje puede gastar el pavimento unas 16 veces más.'],
         ],
         pregunta: {
           texto: 'Un camión lleva su carga corrida hacia atrás, sobre el eje trasero. Si la acomodan más adelante, sin cambiar el peso total, ¿qué pasa con las fuerzas de los dos ejes?',
@@ -566,7 +577,7 @@
           ],
           porque: 'Los torques respecto del eje trasero piden que el delantero empuje más cuando la carga se le acerca. Como las dos fuerzas siguen sumando el peso total, el trasero baja lo mismo que sube el delantero.',
         },
-        fuente: 'Pesos por eje: Reglamento Nacional de Vehículos (D. S. 058-2003-MTC, anexo IV); daño por eje: ensayo AASHO (1956-1960) y FHWA.',
+        fuente: 'Pesos por eje: Reglamento Nacional de Vehículos y D. S. 025-2016-MTC; daño por eje: ensayo AASHO (1956-1960) y FHWA.',
       },
     };
   })();
