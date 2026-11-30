@@ -369,7 +369,9 @@
     ['Calientas la mezcla de reacción', 'rapida', 'Más moléculas superan Eₐ.', 'fraccion', 'Por eso la olla a presión, más caliente, cocina más rápido.'],
     ['Usas magnesio en polvo en vez de una cinta', 'rapida', 'Más superficie: más choques por segundo.', 'choques', 'Es la misma masa de magnesio, pero mucho más de ella queda al alcance del ácido.'],
     ['Agregas un gas que no reacciona, con el recipiente cerrado y del mismo volumen', 'igual', 'Las concentraciones de los reactivos no cambian.', 'ninguno', 'Sube la presión total, pero cada reactivo sigue con la misma cantidad en el mismo volumen.'],
-    ['Aumentas la concentración de un reactivo en solución', 'rapida', 'Más choques por segundo.', 'choques', 'Con más partículas en el mismo volumen, se encuentran más a menudo.'],
+    // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q15): más concentración acelera solo si la
+    // rapidez depende de ese reactivo (orden mayor que cero); el caso lo dice.
+    ['Aumentas la concentración de un reactivo en solución del que depende la rapidez', 'rapida', 'Más choques por segundo.', 'choques', 'Con más partículas en el mismo volumen, se encuentran más a menudo.'],
   ];
   const NOM_F = { rapida: 'Va más rápido', lenta: 'Va más lento', igual: 'No cambia la rapidez' };
   const factores = {
@@ -413,7 +415,9 @@
       ],
       dibujo: zinc(false),
       revelar: zinc(true),
-      coincide: 'Coincide: en polvo, todos los átomos quedan al alcance del ácido.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q06): moler no expone todos los átomos,
+      // sube la fracción que queda en la superficie.
+      coincide: 'Coincide: en polvo, una parte mucho mayor de los átomos queda en la superficie, al alcance del ácido.',
       noCoincide: 'En polvo, más átomos quedan expuestos: hay más choques por segundo.',
     },
     mira: {
@@ -438,7 +442,8 @@
     regla: {
       texto: 'Una reacción va más rápido si hay más choques por segundo (concentración, superficie, mezcla) o si más choques superan Eₐ (temperatura, catalizador).',
       ecuacion: [r, ' ∝ ', { llave: ['Z'], nota: 'choques por segundo' }, ' · ', { llave: ['f'], nota: 'superan la barrera', color: 'c-d' }],
-      condicion: 'moler o agitar ayuda cuando la reacción ocurre en una superficie o la frena la mezcla; el catalizador no cambia ΔH.',
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q15): en orden cero, más concentración no acelera.
+      condicion: 'la rapidez depende de la concentración que aumentas (en orden cero no depende); moler o agitar ayuda si la reacción ocurre en una superficie o la frena la mezcla, y el catalizador no cambia ΔH.',
       voz: 'Pregunta siempre cuál de las dos cosas cambió.',
     },
     resuelve: {
@@ -540,7 +545,10 @@
       noCoincide: 'Si 2ᵐ = 2, entonces m = 1. El coeficiente no lo decide.',
     },
     mira: {
+      // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q07): el texto alternativo heredaba
+      // k = 0,5 de ejesOrden; la curva y los puntos usan k = 0,2.
       datos: ejesOrden(2, {
+        alt: 'Rapidez contra concentración para orden 2: r = 0,2·[A]². Puntos: 0,1 mol/L da 0,002; 0,2 mol/L da 0,008; 0,6 mol/L da 0,072.',
         curvas: [{ puntos: muestra(x => 0.2 * x * x, 0, 1), color: 'h', desde: 3 }],
         y: { min: 0, max: 0.2, paso: 0.05, nombre: 'r', unidad: 'mol/(L·s)', decimales: 2, color: 'h' },
         puntos: [{ x: 0.1, y: 0.002, color: 'h', desde: 1 }, { x: 0.2, y: 0.008, color: 'h', rotulo: '0,008', desde: 1 }, { x: 0.6, y: 0.072, color: 'h', rotulo: '0,072', desde: 4 }],
