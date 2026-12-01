@@ -168,7 +168,10 @@
           pregunta: [`Si ${dadoSen ? 'sen' : 'cos'} `, th, ` = ${dado} y `, th, ` está en el cuadrante ${ROM[q]}, ¿cuánto vale ${pide} `, th, '?'],
           opciones: opciones(bien, [
             { id: 'signo', valor: fr(-sgPide * Math.abs(dadoSen ? x : y), c), error: 'TR12', siFuera: `El tamaño sale bien de la pitagórica. En el cuadrante ${ROM[q]}, ${pide} θ es ${sgPide > 0 ? 'positivo' : 'negativo'}.` },
-            { id: 'lineal', valor: fr(sgPide * (c - otro), c), error: 'TRID-LINEAL', siFuera: 'Restar de 1 está bien encaminado, pero la identidad es con cuadrados.' },
+            // Errores reales (1 dic, mesa er-rehacer): TRID-PIT-RESTA · BT09. Con el seno dado, quien usa cos²θ − sen²θ = 1
+            // (Castro y Cárcamo, 2023, E19) saca cos²θ = 1 + sen²θ; reemplaza a «restar de 1 sin cuadrados» (TRID-LINEAL).
+            dadoSen ? { id: 'resta', valor: `${sgPide < 0 ? '−' : ''}√${c * c + otro * otro}/${c}`, error: 'TRID-PIT-RESTA', siFuera: 'Usar una identidad con cuadrados está bien. Pero la pitagórica suma, sen²θ + cos²θ = 1, así que cos²θ = 1 − sen²θ; con la resta, cos θ pasaría de 1 en valor absoluto.' }
+              : { id: 'lineal', valor: fr(sgPide * (c - otro), c), error: 'TRID-LINEAL', siFuera: 'Restar de 1 está bien encaminado, pero la identidad es con cuadrados.' },
             { id: 'cruza', valor: fr(sgPide * otro, c), error: 'TR11', siFuera: `Ese es el tamaño del dato. ${pide} θ mide el otro cateto.` },
           ], v => v),
           solucion: {
