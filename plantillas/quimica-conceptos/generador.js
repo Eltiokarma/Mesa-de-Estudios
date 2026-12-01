@@ -893,6 +893,10 @@
     eqs12: 'documentado', // EQ3: «en equilibrio la reacción terminó», 6 % y 13 % (Riddle y Lo-Fan-Hin 2023)
     alc8: 'documentado',  // AB3: «H₂SO₄ y ácido acético son ácidos fuertes», 27,6 % de 304 (Damanhuri y otros 2016)
     mod11: 'documentado', // AT6: orbitales dibujados como órbitas, 17,2 % de 192 (Zarkadis y otros 2024)
+    // Encargo 3 (1 dic 2026): «reducirse es perder electrones» (aceptar electrones sería oxidarse), Caramel y Pacca
+    // (2011), Brasil, 125 estudiantes, texto abierto; sin porcentaje.
+    pil10: 'documentado', // EC9
+    fen11: 'documentado', // EC9
   };
 
   const BANCO = [];
