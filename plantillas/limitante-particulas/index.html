@@ -586,11 +586,12 @@ const P2 = { id:'limitante-paso3', ok:'c', opts:[
   ['a','2 NH₃ y nada más, como dice la ecuación','ES8-coeficientes-como-cantidades','documentado'],
   ['b','8 NH₃ y nada más','ES22-se-acaban-los-dos','documentado'],
   ['c','6 NH₃ y 1 N₂'],
-  ['d','6 NH₃, 1 N₂ y 3 H₂','no-descuenta-lo-que-reacciona','hipotesis']],
+  // Errores reales (1 dic, mesa er-rehacer): ES25 · BQ16. Antes: «6 NH₃, 1 N₂ y 3 H₂» (no-descuenta-lo-que-reacciona, hipótesis).
+  ['d','6 NH₃, 1 N₂ y 6 H₂','ES25-consume-uno-a-uno','parcial']],
   fb:{ c:'¡Bien! Tres vueltas dan 6 NH₃, y sobra el N₂ que no se usó. Ahora arma tú las moléculas.',
     a:'La ecuación es la receta de una vuelta, no lo que hay en la caja. En la caja caben varias vueltas.',
     b:'Para 8 NH₃ harían falta 12 H₂, y solo hay 9: faltan átomos de H.',
-    d:'Los H₂ que reaccionaron ya no están: sus átomos ahora son parte del NH₃. Cuenta los H: 6·3 + 3·2 = 24, y al inicio había 18.' } };
+    d:'Los 6 NH₃ y el N₂ que sobra están bien. Pero cada vuelta gasta 3 H₂ por cada N₂, no uno: cuenta los H, 6·3 + 6·2 = 30, y al inicio había 18.' } };
 const P3 = { id:'limitante-paso6', ok:'b', opts:[
   ['a','4 N₂ + 9 H₂ → 6 NH₃ + N₂','ES9-sobrante-en-la-ecuacion','documentado'],
   ['b','N₂ + 3 H₂ → 2 NH₃'],
