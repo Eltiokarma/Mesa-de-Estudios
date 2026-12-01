@@ -514,7 +514,9 @@
   // lo que se pide.
   const EJEMPLOS_COMUN = [
     { nivel: 1, titulo: 'El ancho más grande',
-      enunciado: ['Rubén tiene (6x² + 9x) dm² de piezas: 6 losetas y 9 tiras. ¿Cuál es el ancho más grande de un pasadizo que use todo el pedido sin que sobre nada?'],
+      // Mesa (1 dic, delegado), duda D4 (docs/investigacion/encargo-4/A-algebra.md): el enunciado dice qué anchos se
+      // admiten; sin ese límite, el ancho (2x + 3) dm también arma el pasadizo.
+      enunciado: ['Rubén tiene (6x² + 9x) dm² de piezas: 6 losetas y 9 tiras. Si el ancho lleva un número entero y una sola letra, como 2x, ¿cuál es el ancho más grande de un pasadizo que usa todo el pedido?'],
       datos: [DD.piezas, DD.area, DD.comun],
       figura: LO({ objeto: 'pedido', filas: [{ nombre: 'Pedido', cuenta: [6, 9, 0] }] }),
       solucion: [
@@ -669,7 +671,8 @@
       pieza: 'alg-reparto',
       consigna: 'Rubén tiene (2x² + 4x) dm² de piezas: 2 losetas y 4 tiras. Quiere ponerlas todas en un solo pasadizo.',
       mision: {
-        texto: 'Elige el ancho más grande que usa todo el pedido sin que sobre nada.',
+        // Mesa (1 dic, delegado), duda D4: los anchos que se admiten son los del control, un número entero de veces x.
+        texto: 'Entre 1x, 2x y 3x, elige el ancho más grande sin que sobre ni falte nada.',
         logrado: v => v.c === 2,
         bien: 'Listo: con 2x dm de ancho entra todo. Con 3x ya no cuadra.',
       },

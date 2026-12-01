@@ -910,7 +910,9 @@
             pasos: [
               { tipo: 'pide', texto: `Piden el parentesco que tiene contigo ${frase}.` },
               { tipo: 'datos', texto: `La frase se lee de atrás hacia adelante: empiezo en ti y aplico ${cad.length} relaciones en orden.`, ecuacion: [cad.join(' → ')] },
-              { tipo: 'regla', texto: 'Cuento generaciones desde mí: padre sube una, hijo baja una y hermano sube una y baja una. Subir después de bajar deshace la bajada.' },
+              // Mesa (1 dic, delegado), duda D2 (docs/investigacion/encargo-4/A-algebra.md): la cuenta da el grado de parentesco,
+              // no la persona; «el padre de mi hijo» puede ser yo mismo. Sin la palabra «grado»: en el glosario es el de un polinomio.
+              { tipo: 'regla', texto: 'Cuento generaciones desde mí: padre sube una, hijo baja una y hermano sube una y baja una. Subir después de bajar deshace la bajada. La cuenta dice el parentesco, no la persona: «el padre de mi hijo» puede ser yo mismo.' },
               { tipo: 'cuentas', texto: 'Anoto, relación por relación, cuántas generaciones subí y cuántas bajé en total.', ecuacion: [`sube ${u}, baja ${d}   →   ${bien}`], dibujo: tabla(true) },
               { tipo: 'sentido', texto: `Comprueba: tu ${bien} sube ${gen(u)} y baja ${gen(d)} desde ti, porque es ${ES[bien]}.` },
             ],
