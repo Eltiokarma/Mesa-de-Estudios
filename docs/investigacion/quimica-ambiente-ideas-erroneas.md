@@ -207,3 +207,24 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles
 
 - **BQ35 (D, transferencia contextual).** La energía del petróleo es calor del interior de la Tierra, sin conectar su origen con materia orgánica antigua. Yeh, Huang y Yu (2017), Taiwán, entrevista a un alumno de secundaria (caso JHS_G_07), sin porcentaje; no importar la confusión lingüística china entre fósil y petroquímico. Encajaría en `quimica.recursos-naturales`, idea `destilar-separa` (origen del petróleo, antes de destilar) o `combustion` (de dónde sale la energía). QA10 es otro error («el combustible se convierte en energía»).
 - **BQ36 (D).** El efecto invernadero se debe sobre todo al calor directo del escape de los autos. Darçın (2010), 298 futuros profesores turcos; porcentajes con denominador condicional. Encajaría en `quimica.ambiente-y-quimica-aplicada`, idea `cadenas-del-aire` («Cada problema, su cadena»). Ningún QA lo cubre (QA3 es lluvia ácida y ozono; QA2, el «sol que entra por el agujero»).
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: ambiente y recursos)
+
+Decisión de la mesa del 1 dic (`er-rehacer`): rehacer distractores con los errores de las fichas BQ. Solo se tocaron opciones incorrectas.
+
+**Código nuevo.**
+
+| # | Idea errónea | Lo correcto | Qué tan frecuente | Fuente |
+| --- | --- | --- | --- | --- |
+| QA18 | **El calentamiento global se debe sobre todo al calor directo que sale del escape de los autos.** | Los autos aportan al calentamiento por el CO₂ que emiten, que atrapa el infrarrojo que la Tierra emite. El calor que suelta el escape es muy poco frente a ese efecto. | Sin porcentaje utilizable: Darçın da resultados con denominador condicional (solo entre quienes reconocen la contribución de los vehículos), así que no se puede decir «de todos». Población: 298 futuros profesores de ciencias de Turquía, no postulantes peruanos. | Darçın (2010), APFSLT 11(2), art. 14 (ficha BQ36 del informe B, nivel D) |
+
+Respaldo del código: **parcial** (un estudio extranjero, texto primario abierto, sin tasa).
+
+**Uso.**
+
+- `quimica.ambiente-y-quimica-aplicada`, idea `cadenas-del-aire`, Predice («¿El agujero de la capa de ozono es la causa principal del calentamiento global?»): se **agregó** la opción «No: lo causa sobre todo el calor que sale de los escapes» (QA18). No se quitó ninguna: las tres que había tienen código con respaldo (QA1, QA2). La correcta deja de ser la más larga.
+
+**No encajaron (no se forzaron).**
+
+- **QA3 (BQ37), el CO como causa de la lluvia ácida.** En la teoría no hay pregunta que pida el gas de la lluvia ácida: «Ahora tú» de `cadenas-del-aire` da la sustancia y pide la cadena, y el CO no tiene cadena entre las cuatro, así que no habría respuesta correcta. La escena `quimica-ambiente` ya la usa (opción `QA3-co-lluvia-acida`).
+- **BQ35 (sin código), la energía del petróleo como calor del interior de la Tierra.** En `quimica.recursos-naturales` ninguna pregunta pide de dónde sale la energía del petróleo: Predice de `destilar-separa` pregunta si la torre cambia las moléculas, y la de `combustion`, qué gas aparece con poco oxígeno. Agregar esa pregunta sería cambiar un enunciado, que la mesa no permite. Queda sin código hasta que haya dónde usarlo.

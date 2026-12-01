@@ -297,3 +297,10 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles
 | SO7 | Moles y molaridad usados como lo mismo | Raviolo y Farré (2018) (BQ11, BQ21) | A | 76 universitarios argentinos y 16 entrevistas; sin porcentaje asignado en B | `soluciones-meq-ppm`: sigue parcial (allí marca otro cálculo, el promedio sin volúmenes) |
 | SO9, SO11 | Perder la relación inversa con el volumen; al agregar agua «aumentan los moles» | Raviolo y Farré (2018) (BQ21) | A | 76 universitarios | Sin generador. En la teoría lo cubre AB6 (`soluciones`, `acidos-y-bases`) |
 | SO13 | Concentrado = saturado | Çetingül y Geban (2011), apéndice B (BQ22) | D | 50 escolares turcos, entrevistas; sin porcentaje | Catálogo: documentado (ya, por Karaer). Usado una vez en la teoría de `soluciones` |
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: gases)
+
+Decisión de la mesa del 1 dic (`er-rehacer`). En `quimica.gases` **no se cambió nada**:
+
+- **GQ4 (BQ17) y GQ2 (BQ18).** Las cinco Predice y los «Ahora tú» de la teoría piden cuentas (Boyle, Charles, volumen molar, Dalton, Graham) o, en Dalton, qué pasa con una presión parcial. Ninguna pregunta por el tamaño o el lugar de las partículas al calentar o enfriar, y un número no puede representar «las partículas crecen». La escena `gases` ya los usa: «Repartidas, pero más pequeñas» (`GQ4-se-encogen`), «Juntas en el fondo» y «Agrupadas en el centro» (`GQ2-fondo`, `GQ2-centro`) y «Las partículas crecen y empujan las paredes» (`GQ4-GQ5-crecen`). La tabla de arriba decía «sin uso» porque miraba solo la teoría y los generadores.
+- **GQ16 (BQ02, BQ19).** La unidad de gases no trata cambios de estado; el lugar natural es `quimica.liquidos-y-solidos`, que no estaba en este encargo.

@@ -358,3 +358,7 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles
 **Contradicción corregida.** `nomenclatura-practica` marcaba NO1 como documentado para el paréntesis del OH y para la proporción de iones de una sal. Casado y Raviolo midieron coeficiente contra subíndice en dibujos de partículas (3X + 8Y → X₃Y₈), y el informe B dice expresamente que ese dato fundamenta la lectura de fórmulas, no los fallos de -oso/-ico, Stock o cruce de valencias. Queda parcial.
 
 **Sin evidencia primaria (B, límite de la ficha 07).** Los errores concretos de -oso/-ico, Stock y cruce de valencias (NO2 y los QM- de `nomenclatura-practica`) siguen como candidatos de pilotaje. NO2 se queda en parcial por su estudio indonesio (solo resumen), pero no debe subir sin un texto primario.
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: hidrocarburos)
+
+Decisión de la mesa del 1 dic (`er-rehacer`). En `quimica.hidrocarburos` **no se cambió nada**: **HC2 (EN16; BQ20, BQ31)** no tiene dónde ir en la teoría, porque ninguna pregunta compara puntos de ebullición. El butano y el isobutano solo aparecen como dato en la tarjeta «Misma fórmula, otra sustancia» de `isomeros-estructurales`, y su Predice pregunta si el pentano doblado es otra molécula. La escena `hidrocarburos` ya usa HC2 (`HC2-numero-de-carbonos`, documentado, en la pregunta del pentano contra el 2,2-dimetilpropano).

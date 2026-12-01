@@ -432,3 +432,10 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Nivel: 
 | QM-PUENTE-POLAR | Hay puente de hidrógeno si el H está unido a un átomo electronegativo cualquiera (Cl, S) | Schmidt (1996), tabla 1: la variante «F y N son electronegativos» (22 % y 29 %) | D, transferencia | Alemania; la cifra es de NH₃ y CH₃F, no de HCl | `geometria-fuerzas`: de hipótesis a **parcial** |
 
 Sin cambio: `EN15-H-y-electronegativo` y `ramificada-mas-unida` (escena `liquidos-y-solidos`) siguen como hipótesis, porque Schmidt no midió esas dos variantes («los tres forman puentes», «la ramificada se une más»).
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: propiedades periódicas)
+
+Decisión de la mesa del 1 dic (`er-rehacer`). En `quimica.propiedades-periodicas` **no se cambió nada**:
+
+- **TP1 (BQ06, 64 %).** Ninguna pregunta de la teoría ni del generador `propiedades-tabla` compara la energía del Na gaseoso con la del Na⁺ y su electrón: se pregunta a cuál le cuesta más perder un electrón, qué ecuación es la primera EI, cuál libera más al ganar uno o el grupo por las EI sucesivas. Meter el octeto en una de esas opciones sería forzarlo. La escena `atomo-y-tabla` ya lo usa (`TP1-ion-mas-estable`, parcial, junto a TP2).
+- **TP5 (BQ05, 13 %).** «La subcapa llena es estable» da el orden correcto en todos los pares de la unidad (Mg con Al, Be con B, Zn con Ga, Na con Mg). Como opción incorrecta castigaría una respuesta correcta con una razón incompleta, que es lo que la advertencia de este catálogo (TP5 y TP6) pide no hacer. Se queda sin uso.

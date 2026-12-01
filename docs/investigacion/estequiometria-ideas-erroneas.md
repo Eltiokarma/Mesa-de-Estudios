@@ -269,3 +269,24 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles
 **Sin código todavía.**
 
 - **BQ16 (H).** Resolver bien el algoritmo del limitante en gramos y, en el dibujo de partículas, consumir los reactivos 1:1 (Raviolo y Lerzo 2016, 42 universitarios argentinos; contraste entre problema numérico y representación, no diagnóstico individual). Encajaría en `quimica.estequiometria`, idea `reactivo-limitante` («El que se acaba primero»), como Predice o Ahora tú que pida el dibujo final del recipiente, y en la escena `limitante-particulas`. La opción debe preguntar por el dibujo, no inferir incomprensión de la nota.
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: estequiometría)
+
+Decisión de la mesa del 1 dic (`er-rehacer`). Solo se tocaron opciones incorrectas.
+
+**Código nuevo.**
+
+| # | Idea errónea | Lo correcto | Qué tan frecuente | Fuente |
+| --- | --- | --- | --- | --- |
+| ES25 | **En el dibujo de partículas, los reactivos se gastan uno a uno**, aunque la receta pida otra proporción; el producto puede salir bien calculado. Con 4 N₂ y 9 H₂: «6 NH₃, 1 N₂ y 6 H₂». | Cada vuelta de la receta gasta los reactivos en la proporción de sus coeficientes: 1 N₂ y 3 H₂. Con 4 N₂ y 9 H₂ quedan 6 NH₃ y 1 N₂. | Sin porcentaje. Raviolo y Lerzo registran un contraste entre el problema numérico (64 % halla el limitante) y las preguntas con partículas, no un diagnóstico de cada alumno. Población: 42 universitarios argentinos de primer año. | Raviolo y Lerzo (2016) (ficha BQ16 del informe B, nivel H: resultados heredados, sin reabrir la tabla) |
+
+Respaldo del código: **parcial** (nivel H; la opción pregunta por el dibujo, como pide la ficha).
+
+**Uso.**
+
+- Escena `limitante-particulas`, paso 3 («¿qué habrá en la caja?», 4 N₂ y 9 H₂): «6 NH₃, 1 N₂ y 3 H₂» (`no-descuenta-lo-que-reacciona`, hipótesis) → «6 NH₃, 1 N₂ y 6 H₂» (`ES25-consume-uno-a-uno`, parcial), con su retroalimentación.
+
+**No encajaron en la teoría (no se forzaron).**
+
+- **ES9 (BQ14), el sobrante en la ecuación, y ES25 (BQ16).** `quimica.estequiometria` no tiene pregunta que pida la ecuación ni el dibujo final: Predice de `reactivo-limitante` pide cuál limita, y «Ahora tú», un número de moles. La escena `limitante-particulas` ya pedía las dos cosas (ES9 va en el paso 6; ES25, ahora, en el paso 3).
+- **ES22, segunda aparición.** Sigue una sola vez en la teoría (Predice de `reactivo-limitante`). «Ahora tú» pide moles de producto; la opción «suma» (nA + nB) se queda como ES14, que la describe mejor en moles. ES22 ya está en el generador `estequiometria-limitante` (`suma-masas`) y en la escena `limitante-particulas` (pasos 2, «Si no alcanza» y «El de más gramos»).

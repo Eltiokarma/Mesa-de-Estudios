@@ -288,3 +288,14 @@ Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles
 | AB6 | Al diluir cambian los moles de soluto | Raviolo y Farré (2018) (BQ21) | A | 76 universitarios argentinos | Sin cambio (ya tenía Damanhuri y otros) |
 | EC2 | Los electrones cruzan la disolución | Caramel y Pacca (2011) (BQ29) | D | Brasil, 125 estudiantes (73 de secundaria y 52 universitarios); cualitativo | `quimica-conceptos`: parcial en el código y documentado en pil15 (ya). **Sin uso** en la teoría de `electroquimica` |
 | EC9 | «Reducirse es perder electrones» (definiciones al revés) | Caramel y Pacca (2011), pp. 17–18 (BQ30) | D | Brasil, 125; sin porcentaje | `quimica-conceptos`: proposiciones pil10 y fen11 de parcial a **documentado** (el código sigue parcial en las demás). `clasificar-reacciones`, `EC9-definiciones-al-reves` cuando se pregunta qué reactivo se oxida o se reduce: de parcial a **documentado**; para la forma oxidada o reducida de los productos sigue parcial. `EC9-oxidar-es-ganar-oxigeno` sigue parcial (lo sostiene Şen y otros, no esta ficha) |
+
+## Actualización 1 dic 2026, mesa er-rehacer (química: equilibrio y electroquímica)
+
+Decisión de la mesa del 1 dic (`er-rehacer`). Solo se tocaron opciones incorrectas; no hubo códigos nuevos.
+
+- **EC2 (BQ29) en `quimica.electroquimica`, idea `pila-galvanica`, Predice** («¿Qué lleva la carga dentro del puente?»): «Nada: el puente solo separa los vasos» (QM-PUENTE-PARED, hipótesis) → «Iones negativos que llevan los electrones hasta el cobre» (EC2). Es la variante de Şen y otros (2016), tabla 2: 13,56 % de 59 escolares turcos de 11.° grado cree que los aniones llevan electrones al cátodo. Caramel y Pacca (2011) describen el patrón de fondo, electrones que cruzan la disolución, en 125 estudiantes de São Paulo, sin porcentaje. Se eligió la variante de los aniones porque la de «electrones sueltos» repetía la opción de EC1 que ya está («Los mismos electrones que salen del zinc»).
+- **EQ12 (BQ26) en `quimica.equilibrio-quimico`, idea `le-chatelier`, «Ahora tú»:** en el caso del catalizador (2 NO₂ ⇌ N₂O₄ con K = 10, la mezcla ya en equilibrio), la opción «Avanza hacia productos» pasa de QM-QK a EQ12, con su `siFuera`. El sistema, K y el equilibrio están fijados en el enunciado, como pide la ficha. Cautela: las cifras de Bilgin y otros (2003) siguen sin reabrir (nivel H).
+
+**No encajó (no se forzó).**
+
+- **EC9 (BQ30), definiciones al revés.** Ninguna pregunta de la teoría de electroquímica pide qué especie se oxida o se reduce: Predice y «Ahora tú» piden qué lleva la carga, la fem, si la reacción es espontánea, la masa de Faraday o un potencial de Pourbaix. EC9 ya está en el generador `quimica-conceptos` (pil10, fen11 y otras) y en `clasificar-reacciones`.
