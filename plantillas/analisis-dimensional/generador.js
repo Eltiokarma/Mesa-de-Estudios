@@ -31,8 +31,10 @@
  * Errores: AD-todos-uno, AD-constante-igual-al-miembro, AD-multiplica, AD-sin-exponente y
  * AD-argumento-con-dimension, los mismos códigos que la balanza de plantillas/vectores/index.html;
  * PR2-raiz (docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md); AD-no-detecta, la trampa de la
- * fila 2019-II #103 del lote, y los demás AD- nuevos. Todos son hipótesis: no hay informe de ideas
- * erróneas en análisis dimensional.
+ * fila 2019-II #103 del lote, y los demás AD- nuevos. Son hipótesis, salvo AD-argumento-con-dimension, que va como
+ * parcial desde el encargo 3 (1 dic 2026): Amos, Harris y Hutchinson (2020) documentan en universitarios de EE. UU. que
+ * las unidades del argumento de una función trigonométrica «salen» de la función (ficha BF01 de
+ * docs/investigacion/encargo-3/B-errores-fisica.md; su 36 % es de acierto, no la frecuencia del error).
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -45,6 +47,8 @@
   const ID = 'analisis-dimensional';
   const TRANS = 'docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md';
   const BAL = 'plantillas/vectores/index.html';
+  // Respaldo por código (encargo 3, 1 dic 2026): Amos, Harris y Hutchinson (2020), PERC, anotado en el informe transversal.
+  const RESPALDO = { 'AD-argumento-con-dimension': ['parcial', TRANS] };
   const v = P.v;
 
   // ---- Dimensiones: { M, L, T, Θ } con exponentes enteros o fraccionarios ----
@@ -238,7 +242,7 @@
     const mk = rng.elegir(MIEMBROS), dm = D(mk);
     // El miembro izquierdo va en tinta: sin verde en esta unidad (protanopía).
     const variables = { A: { nombre: 'constante A', color: 'o' }, B: { nombre: 'constante B', color: 'i' }, x: { nombre: 'lo que se pide', color: 'f' } };
-    const hh = (id, d, explicacion, fuente = null) => (d ? { id, ...opcion(d), explicacion, respaldo: 'hipotesis', fuente } : null);
+    const hh = (id, d, explicacion, fuente = null) => (d ? { id, ...opcion(d), explicacion, respaldo: RESPALDO[id] ? RESPALDO[id][0] : 'hipotesis', fuente: RESPALDO[id] ? RESPALDO[id][1] : fuente } : null);
     let enunciado, pregunta, correcta, errores, solucion, datos, ls;
     if (sub === 'suma' || sub === 'combinada') {
       const t1 = termino(rng, 'A', 'A', [mk]), t2 = termino(rng, 'B', 'B', [mk, ...t1.fs]);
