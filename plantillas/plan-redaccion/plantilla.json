@@ -1,0 +1,20 @@
+{
+  "id": "plan-redaccion",
+  "titulo": "Plan de redacción: qué abre y qué retoma, el tiempo y la causa, analizar y comparar, el cierre y descartar órdenes",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.plan-de-redaccion"
+  ],
+  "temas": [
+    "Tema y subtemas",
+    "Secuencia cronológica",
+    "Secuencia causa-efecto",
+    "Secuencias de análisis y comparación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

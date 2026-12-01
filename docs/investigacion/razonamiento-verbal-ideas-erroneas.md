@@ -270,6 +270,21 @@ Agregados en la etapa 9 (26 nov 2026) para la unidad «Cohesión y coherencia te
 | RVK17 | **Se sustituye por una expresión que no le corresponde.** | «La quinua… Esta fruta…». | Sin estudio encontrado. | Hipótesis | — |
 | RVK18 | **Se inventa un cambio de tiempo, de persona o de parte que el texto no dice, para no ver un choque o para explicar por qué no lo hay.** | «Ningún socio faltó en enero. Tres socios no fueron en enero»; distractor «No: son de dos momentos». | Vecino de RV9 (la incompatibilidad no se ve). | Hipótesis (ligada a RV9) | — |
 
+### Plan de redacción (códigos RVP, etapa 10)
+
+Agregados en la etapa 10 (1 dic 2026) para la unidad «Plan de redacción» (`contenido/teoria/razonamiento-verbal/plan-de-redaccion.js`, propuesta en `docs/etapa10/propuesta-verbal.md`) y su práctica (`plantillas/plan-redaccion/`). Llevan prefijo propio (RVP) para no correr la numeración RV; se usan junto con RV28, RV29, RV37, RV38 y RVK1. Ninguno tiene estudio con postulantes: salen de los errores O-GEN, O-MAR y O-LOC de la investigación breve de la etapa 10 (`docs/investigacion/etapa10/breve/razonamiento-verbal.plan-de-redaccion.md`, diseño propio de ChatGPT) y de las predicciones de la unidad. La ficha BV06 del encargo 3 (Allison, 1989) respalda RV28, no estos.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVP1 | **Se pone un efecto antes de su causa, o un paso antes del que lo prepara.** | Corte de luz, refrigeradora, helados derretidos y venta; distractor «3 – 1 – 4 – 2» (los helados se derriten antes de que la refrigeradora deje de enfriar). | Sin estudio encontrado; vecino de RVC1 (la causa y la consecuencia al revés). | Hipótesis | — |
+| RVP2 | **Se deja el orden en que vienen escritas las oraciones**, sin reordenar. | Distractor «1 – 2 – 3 – 4». | Sin estudio encontrado. | Hipótesis | — |
+| RVP3 | **Se da por bueno un orden porque empieza bien o tiene un par bien puesto**, sin revisar el resto. | Dos órdenes empiezan «3 – 5 – 1»; se elige el primero, que rompe el final. | La investigación de la etapa 10 lo propone como O-LOC (diseño propio). | Hipótesis | — |
+| RVP4 | **Las partes no siguen el orden en que se anunciaron.** | «La bicicleta tiene tres sistemas: el que la sostiene, el que la mueve y el que la frena»; distractor: los frenos van primero. | Sin estudio encontrado. | Hipótesis | — |
+| RVP5 | **Se cree que todo «por eso» cierra el texto.** | La papa seca: se pone «Por eso, se puede guardar muchos meses» al final, lejos de su causa. | Sin estudio encontrado; vecino de RV37. | Hipótesis (ligada a RV37) | — |
+| RVP6 | **Se cierra con un detalle o un dato nuevo**, y no con la oración que recoge lo dicho. | Distractor que termina en «Desde arriba vieron todo el lago» y deja antes «Por todo ello…». | Sin estudio encontrado. | Hipótesis | — |
+| RVP7 | **Se ordena por una sola palabra de orden** («primero», «al final», «fin») sin leer qué retoma cada oración. | Se abre con «Primero, ese maíz se hierve…» aunque «ese maíz» retoma la oración que presenta la chicha morada. | La investigación de la etapa 10 lo propone como O-MAR (diseño propio). | Hipótesis | — |
+| RVP8 | **Se supone que siempre abre lo más general, aunque retome algo.** | «Esta paja es muy útil para la gente del campo» como primera oración de un texto sobre el ichu. | La investigación de la etapa 10 lo propone como O-GEN (diseño propio); el encargo 3 (BV06) dice que la generalidad causó pocos errores en Allison (1989). | Hipótesis | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:

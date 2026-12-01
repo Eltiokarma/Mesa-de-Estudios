@@ -1,0 +1,95 @@
+{
+  "titulo": "Plan de redacción: qué abre y qué retoma, el tiempo y la causa, analizar y comparar, el cierre y descartar órdenes: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Plan de redacción. 1. Desde esa orilla, los visitantes las miran con binoculares. 2. En sus aguas viven patos y parihuanas. 3. Cerca de Sillustani está el lago Umayo. 4. Esas aves anidan entre la totora de la orilla. ¿Cuál es el orden correcto? Datos: Retomar: volver a nombrar algo ya dicho con «su», «este», otro nombre, callándolo o con un conector. Lo que una oración retoma tiene que aparecer antes en el texto. Puede abrir el texto la oración que no retoma nada de las otras. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 1 – 4 – 2 – 3   B) 2 – 4 – 1 – 3   C) 1 – 2 – 3 – 4   D) 3 – 2 – 4 – 1",
+      "respuesta": "D) 3 – 2 – 4 – 1",
+      "pasos": [
+        "La 3 abre, porque no retoma nada de las otras.",
+        "«En sus aguas» retoma «el lago Umayo»; «Esas aves» retoma «patos y parihuanas»; «esa orilla» retoma «la orilla».",
+        "El orden 3 – 2 – 4 – 1 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Plan de redacción. 1. Su llanta se desinfló en pocos minutos. 2. Por eso, Juan llegó tarde al colegio. 3. Un clavo quedó tirado en la calle. 4. La bicicleta de Juan pasó por encima de ese clavo. ¿Cuál es el orden correcto? Datos: Marcadores de tiempo: primero, luego, después, más tarde, al final. En una serie de pasos o de hechos, lo que pasa primero va antes. Una causa pasa antes que su efecto. Lo que una oración retoma tiene que aparecer antes en el texto. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 1 – 2 – 3 – 4   B) 4 – 1 – 2 – 3   C) 2 – 1 – 4 – 3   D) 3 – 4 – 1 – 2",
+      "respuesta": "D) 3 – 4 – 1 – 2",
+      "pasos": [
+        "La 3 abre, porque no retoma nada de las otras.",
+        "«ese clavo» viene de «Un clavo»; «se desinfló» viene de «pasó por encima»; «Por eso» viene de «se desinfló».",
+        "El orden 3 – 4 – 1 – 2 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Plan de redacción. 1. La de habas, la segunda, está en la ladera. 2. La chacra de don Pedro tiene dos partes: la de papa y la de habas. 3. La del río y la de la ladera se riegan con el mismo canal. 4. La de papa está junto al río. ¿Cuál es el orden correcto? Datos: Analizar: presentar un todo y después cada una de sus partes. Si el todo anuncia sus partes en un orden, se desarrollan en ese orden. Comparar: decir en qué se parecen o se diferencian dos cosas. «En cambio» marca una diferencia; «ambas» y «las dos», una semejanza. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 2 – 4 – 1 – 3   B) 1 – 2 – 4 – 3   C) 3 – 1 – 4 – 2   D) 1 – 2 – 3 – 4",
+      "respuesta": "A) 2 – 4 – 1 – 3",
+      "pasos": [
+        "La 2 abre, porque no retoma nada de las otras.",
+        "«La de papa» sigue a «la de papa»; «La de habas» sigue a «La de papa»; «la de la ladera» compara con «en la ladera».",
+        "El orden 2 – 4 – 1 – 3 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Plan de redacción. 1. Por eso, el perro cuida el parque de noche. 2. En resumen, el perro y los vecinos se ayudan. 3. Los vecinos le dan comida y agua. 4. Un perro sin dueño vive en el parque del barrio. ¿Cuál es el orden correcto? Datos: Cierre: la última oración; recoge lo dicho, lo resume o da una recomendación final. «En suma», «en resumen» y «por todo ello» anuncian que se recoge lo anterior. Un conector como «por eso» enlaza con la oración que tiene justo antes. Lo que una oración retoma tiene que aparecer antes en el texto. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 2 – 4 – 3 – 1   B) 4 – 3 – 1 – 2   C) 3 – 1 – 2 – 4   D) 1 – 2 – 3 – 4",
+      "respuesta": "B) 4 – 3 – 1 – 2",
+      "pasos": [
+        "La 4 abre, porque no retoma nada de las otras.",
+        "«le dan» retoma «Un perro sin dueño»; «Por eso» viene de «le dan comida»; «En resumen» recoge «cuida el parque».",
+        "El orden 4 – 3 – 1 – 2 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Plan de redacción. 1. Así, las vacas dieron más leche. 2. En diciembre empezaron las lluvias en Juli. 3. Ese pasto alimentó a las vacas. 4. Con ellas, el pasto volvió a crecer. ¿Cuál es el orden correcto? Datos: Paso 1: busca la oración que no retoma nada; descarta los órdenes que empiezan con otra. Paso 2: busca un par seguro, una oración que retoma a otra, y descarta los que lo rompen. Paso 3: lee de corrido el orden que queda, de la primera a la última oración. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 2 – 4 – 3 – 1   B) 2 – 4 – 1 – 3   C) 1 – 2 – 4 – 3   D) 1 – 2 – 3 – 4",
+      "respuesta": "A) 2 – 4 – 3 – 1",
+      "pasos": [
+        "La 2 abre, porque no retoma nada de las otras.",
+        "«Con ellas» viene de «las lluvias»; «Ese pasto» retoma «el pasto»; «Así» viene de «alimentó a las vacas».",
+        "El orden 2 – 4 – 3 – 1 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Plan de redacción. 1. Al final, los hornea media hora. 2. Primero, mezcla la harina con agua, sal y levadura. 3. Cuando la masa crece, forma los panes. 4. La abuela Rosa hace pan para la familia cada sábado. 5. Luego, deja reposar esa masa una hora. ¿Cuál es el orden correcto? Datos: Marcadores de tiempo: primero, luego, después, más tarde, al final. En una serie de pasos o de hechos, lo que pasa primero va antes. Una causa pasa antes que su efecto. Lo que una oración retoma tiene que aparecer antes en el texto. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 4 – 2 – 5 – 3 – 1   B) 4 – 2 – 3 – 5 – 1   C) 1 – 4 – 2 – 5 – 3   D) 1 – 2 – 3 – 4 – 5   E) 3 – 4 – 2 – 5 – 1",
+      "respuesta": "A) 4 – 2 – 5 – 3 – 1",
+      "pasos": [
+        "La 4 abre, porque no retoma nada de las otras.",
+        "«Primero» sigue a «hace pan»; «esa masa» sigue a «mezcla la harina»; «la masa crece» sigue a «deja reposar»; «los hornea» sigue a «forma los panes».",
+        "El orden 4 – 2 – 5 – 3 – 1 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Plan de redacción. 1. Así aprendió a resolverlos más rápido. 2. Por todo ello, ganó el segundo puesto de la región. 3. Ana se preparó tres meses para el concurso de matemática. 4. Por eso, el día del concurso le sobró tiempo. 5. Cada tarde resolvía cinco problemas. ¿Cuál es el orden correcto? Datos: Cierre: la última oración; recoge lo dicho, lo resume o da una recomendación final. «En suma», «en resumen» y «por todo ello» anuncian que se recoge lo anterior. Un conector como «por eso» enlaza con la oración que tiene justo antes. Lo que una oración retoma tiene que aparecer antes en el texto. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 2 – 3 – 5 – 1 – 4   B) 3 – 2 – 4 – 1 – 5   C) 1 – 3 – 5 – 4 – 2   D) 1 – 2 – 3 – 4 – 5   E) 3 – 5 – 1 – 4 – 2",
+      "respuesta": "E) 3 – 5 – 1 – 4 – 2",
+      "pasos": [
+        "La 3 abre, porque no retoma nada de las otras.",
+        "«resolvía» retoma «Ana se preparó»; «Así» viene de «resolvía cinco problemas»; «Por eso» viene de «más rápido»; «Por todo ello» recoge «le sobró tiempo».",
+        "El orden 3 – 5 – 1 – 4 – 2 cumple todos los enlaces."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Plan de redacción. 1. Ese barniz protege el mural de la lluvia. 2. Primero, dibujaron el lago con tiza. 3. Cuando la pintura secó, le pusieron barniz. 4. Los alumnos de 5.º pintaron un mural en la pared del patio. 5. Luego, pintaron ese dibujo con colores fuertes. ¿Cuál es el orden correcto? Datos: Paso 1: busca la oración que no retoma nada; descarta los órdenes que empiezan con otra. Paso 2: busca un par seguro, una oración que retoma a otra, y descarta los que lo rompen. Paso 3: lee de corrido el orden que queda, de la primera a la última oración. Un orden se escribe con los números de las oraciones: 3 – 1 – 2. Alternativas: A) 4 – 2 – 5 – 3 – 1   B) 4 – 2 – 3 – 5 – 1   C) 2 – 5 – 3 – 1 – 4   D) 1 – 2 – 3 – 4 – 5   E) 1 – 4 – 2 – 5 – 3",
+      "respuesta": "A) 4 – 2 – 5 – 3 – 1",
+      "pasos": [
+        "La 4 abre, porque no retoma nada de las otras.",
+        "«Primero» sigue a «pintaron un mural»; «ese dibujo» sigue a «dibujaron el lago»; «la pintura secó» sigue a «pintaron ese dibujo»; «Ese barniz» retoma «barniz».",
+        "El orden 4 – 2 – 5 – 3 – 1 cumple todos los enlaces."
+      ]
+    }
+  ]
+}

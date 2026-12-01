@@ -1,0 +1,416 @@
+{
+ "descripcion": "Casos de plantillas/plan-redaccion (etapa 10, 1 dic). La entrada (tipo e ítem) la da el generador con esa semilla; el orden esperado sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js, revisada a mano en scratchpad e10/rv/rev), y se comprobó que coincide.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "abre-y-retoma",
+   "entrada": {
+    "tipo": "abre",
+    "item": "umayo"
+   },
+   "esperado": {
+    "texto": "3 – 2 – 4 – 1",
+    "errores": [
+     [
+      "3 – 1 – 2 – 4",
+      "RV28"
+     ],
+     [
+      "3 – 2 – 1 – 4",
+      "RVP3"
+     ],
+     [
+      "1 – 4 – 2 – 3",
+      "RV37"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "tiempo-y-causa",
+   "entrada": {
+    "tipo": "tiempo-examen",
+    "item": "precio"
+   },
+   "esperado": {
+    "texto": "2 – 5 – 4 – 1 – 3",
+    "errores": [
+     [
+      "3 – 1 – 4 – 5 – 2",
+      "RV37"
+     ],
+     [
+      "2 – 3 – 1 – 4 – 5",
+      "RVP1"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ],
+     [
+      "2 – 5 – 1 – 4 – 3",
+      "RVP3"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "analizar-comparar",
+   "entrada": {
+    "tipo": "analizar-examen",
+    "item": "yuca"
+   },
+   "esperado": {
+    "texto": "4 – 2 – 5 – 1 – 3",
+    "errores": [
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ],
+     [
+      "4 – 5 – 2 – 1 – 3",
+      "RV28"
+     ],
+     [
+      "3 – 4 – 2 – 5 – 1",
+      "RV37"
+     ],
+     [
+      "4 – 2 – 1 – 5 – 3",
+      "RVP3"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "cierre",
+   "entrada": {
+    "tipo": "cierre-examen",
+    "item": "azotea"
+   },
+   "esperado": {
+    "texto": "4 – 2 – 5 – 1 – 3",
+    "errores": [
+     [
+      "4 – 2 – 1 – 5 – 3",
+      "RVP3"
+     ],
+     [
+      "3 – 4 – 2 – 5 – 1",
+      "RV37"
+     ],
+     [
+      "4 – 3 – 1 – 5 – 2",
+      "RVP6"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "descartar-ordenes",
+   "entrada": {
+    "tipo": "descartar",
+    "item": "pasto"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 3 – 1",
+    "errores": [
+     [
+      "2 – 4 – 1 – 3",
+      "RVP3"
+     ],
+     [
+      "2 – 1 – 4 – 3",
+      "RVP1"
+     ],
+     [
+      "1 – 2 – 4 – 3",
+      "RV37"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "abre-y-retoma",
+   "entrada": {
+    "tipo": "abre",
+    "item": "llama"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 1 – 3",
+    "errores": [
+     [
+      "4 – 1 – 3 – 2",
+      "RV28"
+     ],
+     [
+      "2 – 1 – 4 – 3",
+      "RVP1"
+     ],
+     [
+      "1 – 2 – 3 – 4",
+      "RVP2"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "tiempo-y-causa",
+   "entrada": {
+    "tipo": "tiempo-examen",
+    "item": "pan"
+   },
+   "esperado": {
+    "texto": "4 – 2 – 5 – 3 – 1",
+    "errores": [
+     [
+      "4 – 2 – 3 – 5 – 1",
+      "RVP3"
+     ],
+     [
+      "2 – 5 – 3 – 1 – 4",
+      "RVP7"
+     ],
+     [
+      "1 – 4 – 2 – 5 – 3",
+      "RV37"
+     ],
+     [
+      "4 – 1 – 3 – 5 – 2",
+      "RVP1"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "analizar-comparar",
+   "entrada": {
+    "tipo": "analizar",
+    "item": "tren"
+   },
+   "esperado": {
+    "texto": "4 – 2 – 3 – 1",
+    "errores": [
+     [
+      "1 – 2 – 3 – 4",
+      "RVP2"
+     ],
+     [
+      "1 – 3 – 2 – 4",
+      "RV37"
+     ],
+     [
+      "2 – 4 – 3 – 1",
+      "RVP4"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "cierre",
+   "entrada": {
+    "tipo": "cierre",
+    "item": "botellas"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 3 – 1",
+    "errores": [
+     [
+      "2 – 3 – 4 – 1",
+      "RV28"
+     ],
+     [
+      "2 – 1 – 3 – 4",
+      "RVP6"
+     ],
+     [
+      "1 – 2 – 3 – 4",
+      "RVP2"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "descartar-ordenes",
+   "entrada": {
+    "tipo": "descartar-examen",
+    "item": "robotica"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 5 – 1 – 3",
+    "errores": [
+     [
+      "2 – 4 – 1 – 5 – 3",
+      "RVP3"
+     ],
+     [
+      "3 – 1 – 5 – 4 – 2",
+      "RV37"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ],
+     [
+      "2 – 3 – 4 – 5 – 1",
+      "RV28"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "abre-y-retoma",
+   "entrada": {
+    "tipo": "abre-examen",
+    "item": "rodante"
+   },
+   "esperado": {
+    "texto": "3 – 5 – 1 – 4 – 2",
+    "errores": [
+     [
+      "3 – 5 – 4 – 1 – 2",
+      "RVP3"
+     ],
+     [
+      "5 – 3 – 1 – 4 – 2",
+      "RV28"
+     ],
+     [
+      "3 – 2 – 4 – 1 – 5",
+      "RVP1"
+     ],
+     [
+      "2 – 3 – 5 – 1 – 4",
+      "RV37"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "tiempo-y-causa",
+   "entrada": {
+    "tipo": "tiempo-examen",
+    "item": "precio"
+   },
+   "esperado": {
+    "texto": "2 – 5 – 4 – 1 – 3",
+    "errores": [
+     [
+      "3 – 1 – 4 – 5 – 2",
+      "RV37"
+     ],
+     [
+      "2 – 5 – 1 – 4 – 3",
+      "RVP3"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ],
+     [
+      "5 – 4 – 1 – 3 – 2",
+      "RVP1"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "analizar-comparar",
+   "entrada": {
+    "tipo": "analizar",
+    "item": "chacra"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 1 – 3",
+    "errores": [
+     [
+      "2 – 3 – 4 – 1",
+      "RV28"
+     ],
+     [
+      "2 – 1 – 4 – 3",
+      "RVP4"
+     ],
+     [
+      "3 – 1 – 4 – 2",
+      "RV37"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "cierre",
+   "entrada": {
+    "tipo": "cierre-examen",
+    "item": "azotea"
+   },
+   "esperado": {
+    "texto": "4 – 2 – 5 – 1 – 3",
+    "errores": [
+     [
+      "4 – 2 – 1 – 5 – 3",
+      "RVP3"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ],
+     [
+      "4 – 3 – 1 – 5 – 2",
+      "RVP6"
+     ],
+     [
+      "4 – 5 – 2 – 1 – 3",
+      "RV28"
+     ]
+    ]
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "descartar-ordenes",
+   "entrada": {
+    "tipo": "descartar-examen",
+    "item": "robotica"
+   },
+   "esperado": {
+    "texto": "2 – 4 – 5 – 1 – 3",
+    "errores": [
+     [
+      "3 – 1 – 5 – 4 – 2",
+      "RV37"
+     ],
+     [
+      "2 – 4 – 5 – 3 – 1",
+      "RVP3"
+     ],
+     [
+      "2 – 3 – 1 – 5 – 4",
+      "RV28"
+     ],
+     [
+      "1 – 2 – 3 – 4 – 5",
+      "RVP2"
+     ]
+    ]
+   }
+  }
+ ]
+}

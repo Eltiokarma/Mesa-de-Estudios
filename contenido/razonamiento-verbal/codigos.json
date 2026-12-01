@@ -613,5 +613,45 @@
   "nombre": "Se inventa un cambio de tiempo, de persona o de parte que el texto no dice, para no ver un choque o para explicar por qué no lo hay",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVP1": {
+  "nombre": "Se pone un efecto antes de su causa, o un paso antes del que lo prepara",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP2": {
+  "nombre": "Se deja el orden en que vienen escritas las oraciones",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP3": {
+  "nombre": "Se da por bueno un orden porque empieza bien o tiene un par bien puesto",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP4": {
+  "nombre": "Las partes no siguen el orden en que se anunciaron",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP5": {
+  "nombre": "Se cree que todo «por eso» cierra el texto",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP6": {
+  "nombre": "Se cierra con un detalle o un dato nuevo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP7": {
+  "nombre": "Se ordena por una sola palabra de orden",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVP8": {
+  "nombre": "Se supone que siempre abre lo más general, aunque retome algo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }

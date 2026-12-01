@@ -85,7 +85,7 @@
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": ["razonamiento-verbal.cohesion-y-coherencia"],
-      "plantillas": ["lectura-verbal"],
+      "plantillas": ["plan-redaccion", "lectura-verbal"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {
