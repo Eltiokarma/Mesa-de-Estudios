@@ -410,3 +410,25 @@ isoelectrónicos, que llegó de Estructura atómica).
 - Harrison y Treagust (1996), *Secondary students' mental models of atoms and molecules*, Science Education 80(5), 509–534. Leído a través de Zarkadis y otros (2024).
 - Mulford y Robinson (2002), *An inventory for alternate conceptions among first-semester general chemistry students*, Journal of Chemical Education 79(6), 739. Ítems leídos a través de Salame y Casino (2021).
 - Nicoll (2001), *A report of undergraduates' bonding misconceptions*, International Journal of Science Education 23(7), 707–730; Ünal, Çalık, Ayas y Coll (2006), *A review of chemical bonding studies*, Research in Science & Technological Education 24(2), 141–172. Solo la referencia.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Nivel: D, texto primario abierto y pasaje comprobado; A, solo el resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| AT2 | Escala del átomo: 6,02 × 10²³ como respuesta automática | Salame y Casino (2021), tabla 4 (BQ03) | D | 358 universitarios de EE. UU.: 65,1 % antes y 65,5 % después | Catálogo: documentado (ya lo estaba). Solo en la teoría (`estructura-atomica`); ningún generador lo usa. El dato mide dificultad de escala, no que nieguen el átomo |
+| AT3 | El agua del vaso frío «se forma» con gases del aire | Salame y Casino (2021), tabla 1 (BQ01) | D | 358: 32,8 % antes y 34,9 % después | Catálogo: documentado. En los generadores va como MA1 (ver el catálogo de materia) |
+| GQ16 (familia de AT1) | Las moléculas se agrandan al fundir o al cambiar de estado | Salame y Casino (2021), tabla 3 (BQ02, BQ19) | D | 358: 15,4 % antes y 11,6 % después, solo para el hielo | GQ16 ya estaba documentado por Köksal (catálogo de gases y soluciones); esta ficha suma un segundo estudio. Sin uso en teoría ni generadores. No extender la cifra a todos los cambios de estado |
+| AT6, AT7 | Orbital = órbita o trayectoria; nube como «cosa» | Zarkadis, Papageorgiou y Markos (2024) (BQ04) | H | 192 escolares griegos de 12.°; el informe B no reabrió la tabla | `quimica-conceptos`: parcial (código) y documentado solo en la proposición mod11. **Cautela:** el 17,2 % y el 15,6 % de este catálogo no se pudieron reabrir; verificar las categorías del instrumento antes de citarlos en la app |
+| TP5, TP7 | Explicar la ionización solo por «subcapa llena» o por un factor | Tan y otros (2005) (BQ05) | D, transferencia acotada | 979 alumnos A-level de Singapur; 13 % (TP5, ítem 5) | TP5: sin uso en teoría ni generadores. TP7 sigue parcial en `propiedades-tabla` |
+| TP1 | El octeto hace favorable quitar el electrón | Tan y otros (2005), ítem 3, tabla 5.6 (BQ06) | D | 979: 64 % | Catálogo: documentado. **Sin uso** en la teoría ni en los generadores |
+| QM-CENTRAL-SIN-LIBRES | Contar los enlaces del átomo central y olvidar sus pares libres | Karonen y otros (2021) (BQ07): bolitas y varillas sin contar electrones | D, transferencia acotada | Finlandia, 200 pretest y 79 postest; sin porcentaje para este ítem | `enlace-lewis`: de hipótesis a **parcial** |
+| EN11 | Enlaces polares = molécula polar | Karonen y otros (2021) (BQ08) | D | Sin porcentaje asignado a esta frase | `geometria-fuerzas`: documentado (ya lo estaba). Escena `enlace`, opción `EN11-solo-el-enlace`: de hipótesis a **parcial** |
+| EN10 | Polaridad leída del dibujo plano (CH₂Cl₂) | Karonen y otros (2021), tabla 3 (BQ09) | D | 56 % de error en el pretest (200) y 71 % en el postest (79): grupos distintos, no decir que el curso empeoró | `geometria-fuerzas`: documentado (ya lo estaba) |
+| QM-ANGULO-PLANO | Los enlaces forman una cruz de 90°, como en el papel | Karonen y otros (2021) (BQ09), medido con el ítem de polaridad | D, otro ítem | Sin porcentaje para el ángulo | `geometria-fuerzas`: de hipótesis a **parcial** |
+| EN16 | La ebullición la decide el número de carbonos, sin mirar ramificación | Schmidt (1996) (BQ20, BQ31) | D | Alemania, grados 12–13; submuestras de unos 200 por ítem; sin frecuencia nueva | `geometria-fuerzas`: documentado (ya lo estaba). Escena `liquidos-y-solidos`, `EN16-por-carbonos`: sigue parcial (otra pregunta) |
+| EN15 | Puente de hidrógeno = tener oxígeno | Schmidt (1996), tabla 1 (BQ33) | D | Sin porcentaje agregado nuevo (el catálogo trae 34 % y 31 %) | `geometria-fuerzas`: documentado (ya lo estaba) |
+| QM-PUENTE-POLAR | Hay puente de hidrógeno si el H está unido a un átomo electronegativo cualquiera (Cl, S) | Schmidt (1996), tabla 1: la variante «F y N son electronegativos» (22 % y 29 %) | D, transferencia | Alemania; la cifra es de NH₃ y CH₃F, no de HCl | `geometria-fuerzas`: de hipótesis a **parcial** |
+
+Sin cambio: `EN15-H-y-electronegativo` y `ramificada-mas-unida` (escena `liquidos-y-solidos`) siguen como hipótesis, porque Schmidt no midió esas dos variantes («los tres forman puentes», «la ramificada se une más»).

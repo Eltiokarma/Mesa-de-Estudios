@@ -274,3 +274,17 @@ Verificados con `fractions.Fraction` en Python. Para los logaritmos se usa log 2
 - Kind (2004), *Beyond appearances: Students' misconceptions about basic chemical ideas*, 2.ª ed., Royal Society of Chemistry. No lo pude abrir (verificación humana).
 - Quílez y Solaz (1995), *Students' and teachers' misapplication of Le Chatelier's principle: Implications for the teaching of chemical equilibrium*, Journal of Research in Science Teaching, 939–957 (referencia según Quílez, 2017, y Riddle y Lo-Fan-Hin, 2023); y Quílez y Sanjosé (1995), *Errores conceptuales en el estudio del equilibrio químico*, Enseñanza de las Ciencias. No los pude abrir.
 - Özkaya (2002), *Conceptual difficulties experienced by prospective teachers in electrochemistry*, Journal of Chemical Education 79(6), 735–738; y Schmidt, Marohn y Harrison (2007), *Factors that prevent learning in electrochemistry*, Journal of Research in Science Teaching 44, 258–283. Solo la referencia.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| EQ1 | Equilibrio = igualdad de concentraciones | Bilgin, Uzuntiryaki y Geban (2003) (BQ25) | H (resumen comprobado) | 216 alumnos turcos de 11.° y 20 entrevistas. **Cautela:** el 35,5 % de este catálogo no se reabrió | Sin generador; usado en la teoría de `equilibrio-quimico` |
+| EQ12 | El catalizador cambia la composición de equilibrio | Bilgin y otros (2003) (BQ26) | H | 216; no reusar las cifras sin reabrir la tabla | Sin uso en teoría ni generadores. Al escribir la opción, fijar temperatura, sistema y tiempo suficiente |
+| AB2 | Ácido fuerte = ácido concentrado | Çetingül y Geban (2011), p. 118 (BQ27) | D | Grupo control turco de 24, postest: 45 % | Catálogo: documentado (ya). Usado en la teoría de `acidos-y-bases`; sin generador |
+| AB5 | Más concentrado, mayor pH | Çetingül y Geban (2011) (BQ28) | D | Mismo grupo de 24: 29 % | Catálogo: documentado (ya). Una vez en la teoría |
+| AB6 | Al diluir cambian los moles de soluto | Raviolo y Farré (2018) (BQ21) | A | 76 universitarios argentinos | Sin cambio (ya tenía Damanhuri y otros) |
+| EC2 | Los electrones cruzan la disolución | Caramel y Pacca (2011) (BQ29) | D | Brasil, 125 estudiantes (73 de secundaria y 52 universitarios); cualitativo | `quimica-conceptos`: parcial en el código y documentado en pil15 (ya). **Sin uso** en la teoría de `electroquimica` |
+| EC9 | «Reducirse es perder electrones» (definiciones al revés) | Caramel y Pacca (2011), pp. 17–18 (BQ30) | D | Brasil, 125; sin porcentaje | `quimica-conceptos`: proposiciones pil10 y fen11 de parcial a **documentado** (el código sigue parcial en las demás). `clasificar-reacciones`, `EC9-definiciones-al-reves` cuando se pregunta qué reactivo se oxida o se reduce: de parcial a **documentado**; para la forma oxidada o reducida de los productos sigue parcial. `EC9-oxidar-es-ganar-oxigeno` sigue parcial (lo sostiene Şen y otros, no esta ficha) |

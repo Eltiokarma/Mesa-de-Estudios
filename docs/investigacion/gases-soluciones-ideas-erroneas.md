@@ -284,3 +284,16 @@ Solo como referencia (no pude abrirlos; lo que digo de ellos viene de las fuente
 - Raviolo, Schroh y Farré (2022), *La comprensión de estudiantes de primer año de universidad del concepto de concentración expresada en gramos por litro*, Enseñanza de las Ciencias 40(1), 143–159.
 - Raviolo, Farré y Traiman Schroh (2021), sobre la comprensión de la molaridad en 303 universitarios argentinos, Chemistry Education Research and Practice 22, 486–497.
 - Furió y Hernández (1983), sobre las ideas de los alumnos acerca de los gases, Enseñanza de las Ciencias 1(2), 83–91.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| GQ4 | Al calentar, cada partícula crece | Köksal (2018), tabla 17 (BQ17) | D | Turquía, formación de maestros: 52 de 104 respuestas, 50 % (denominador del ítem) | Catálogo: documentado (ya). **Sin uso** en la teoría de `gases` ni en generadores |
+| GQ2 | Al enfriar, el gas se junta en el fondo | Köksal (2018), tabla 7, ítems 7–9 (BQ18) | D | Sin porcentaje en la ficha (las categorías dependen de dibujos) | Catálogo: documentado (ya). **Sin uso** en teoría ni generadores |
+| GQ16 | En un cambio de estado las partículas cambian de tamaño | Salame y Casino (2021), tabla 3 (BQ02, BQ19) | D | 358 universitarios de EE. UU.: 15,4 % y 11,6 %, solo para el hielo | Segundo estudio para el código. **Sin uso** en teoría ni generadores |
+| SO7 | Moles y molaridad usados como lo mismo | Raviolo y Farré (2018) (BQ11, BQ21) | A | 76 universitarios argentinos y 16 entrevistas; sin porcentaje asignado en B | `soluciones-meq-ppm`: sigue parcial (allí marca otro cálculo, el promedio sin volúmenes) |
+| SO9, SO11 | Perder la relación inversa con el volumen; al agregar agua «aumentan los moles» | Raviolo y Farré (2018) (BQ21) | A | 76 universitarios | Sin generador. En la teoría lo cubre AB6 (`soluciones`, `acidos-y-bases`) |
+| SO13 | Concentrado = saturado | Çetingül y Geban (2011), apéndice B (BQ22) | D | 50 escolares turcos, entrevistas; sin porcentaje | Catálogo: documentado (ya, por Karaer). Usado una vez en la teoría de `soluciones` |

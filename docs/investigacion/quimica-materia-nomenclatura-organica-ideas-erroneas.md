@@ -341,3 +341,20 @@ Los números se verificaron con Python y fracciones exactas (`python3 -I`). Los 
 - [Riggs (2023), *Energy and mass misconceptions*, Physics Education](https://researchportalplus.anu.edu.au/en/publications/energy-and-mass-misconceptions/). Solo el resumen.
 
 **No las pude abrir ni leer su resumen:** Nakhleh (1992), *Why some students don't learn chemistry: chemical misconceptions*, Journal of Chemical Education 69(3), 191; Kind (2004), *Beyond appearances: students' misconceptions about basic chemical ideas*, 2.ª ed., Royal Society of Chemistry; Stains y Talanquer (2008), sobre clasificación de reacciones químicas; Pozo y Gómez Crespo (1998), *Aprender y enseñar ciencia*, Morata.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| MA1 | La condensación en el vaso frío es una reacción | Salame y Casino (2021), tabla 1 (BQ01) | D | 358 universitarios de EE. UU.: 32,8 % y 34,9 % | `reacciones-practica`: documentado (ya). `cambios-materia`: sigue parcial, porque su regla pide el mismo ítem y ahí se pregunta por evaporar o congelar |
+| NO1 | Coeficiente y subíndice son lo mismo | Casado y Raviolo (2005) (BQ10) | H; transferencia de lenguaje químico | 79 escolares argentinos de 15–17 años; **no reusar el 40 %** sin reabrir la tabla | `nomenclatura-practica`: **de documentado a parcial** (ver contradicciones) |
+| QM-SUBINDICE | Contar átomos como si fueran moléculas, sin dividir entre los de cada fórmula | Casado y Raviolo (2005) (BQ10); Salame y Casino (2021), tabla 2 (BQ13) | H / D, transferencia | Sin porcentaje | `cambios-materia`: de hipótesis a **parcial** |
+| HC2 | La ebullición la decide el número de carbonos | Schmidt (1996) (BQ20, BQ31) | D | Alemania, secundaria superior; sin porcentaje nuevo | Igual que EN16 (documentado en `geometria-fuerzas`). Sin uso en la teoría de `hidrocarburos` |
+| HC3 | Pasar del nombre IUPAC a la estructura: cadena, localizadores | Sarkodie y Adu-Gyamfi (2015) (BQ32) | D/A | Ghana, 60 alumnos de secundaria superior; sin frecuencia de este error | `nombre-polifuncional`, `HC3-numeracion-al-reves`: de hipótesis a **parcial**. `HC3-orden-por-localizador` (orden alfabético) sigue hipótesis: el estudio no lo mide |
+| FO2 | Cualquier molécula con O forma puentes de hidrógeno | Schmidt (1996) (BQ33) | D | Submuestras por ítem; sin porcentaje agregado | Igual que EN15 |
+
+**Contradicción corregida.** `nomenclatura-practica` marcaba NO1 como documentado para el paréntesis del OH y para la proporción de iones de una sal. Casado y Raviolo midieron coeficiente contra subíndice en dibujos de partículas (3X + 8Y → X₃Y₈), y el informe B dice expresamente que ese dato fundamenta la lectura de fórmulas, no los fallos de -oso/-ico, Stock o cruce de valencias. Queda parcial.
+
+**Sin evidencia primaria (B, límite de la ficha 07).** Los errores concretos de -oso/-ico, Stock y cruce de valencias (NO2 y los QM- de `nomenclatura-practica`) siguen como candidatos de pilotaje. NO2 se queda en parcial por su estudio indonesio (solo resumen), pero no debe subir sin un texto primario.

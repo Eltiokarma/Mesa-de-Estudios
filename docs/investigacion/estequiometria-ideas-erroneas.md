@@ -254,3 +254,18 @@ Verificados con fracciones exactas (`fractions.Fraction` en Python); van al `cas
 - BouJaoude y Barakat (2000), *Secondary school students' difficulties with stoichiometry*, School Science Review 81(296), 91–98. Solo la referencia.
 - Dahsah y Coll (2008), *Thai grade 10 and 11 students' understanding of stoichiometry and related concepts*, International Journal of Science and Mathematics Education 6(3), 573–600. Solo la referencia; parece la versión ampliada del estudio de Dahsah y otros (2006).
 - Arasasingham, Taagepera, Potter y Lonjers (2004), *Using knowledge space theory to assess student understanding of stoichiometry*, Journal of Chemical Education 81, 1517–1523. Leído a través de Raviolo y Lerzo (2016).
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| ES11 | Coeficiente y subíndice confundidos; cambiar la composición al leer la ecuación | Casado y Raviolo (2005) (BQ10, H); Salame y Casino (2021), tabla 2 (BQ13, D) | H / D | 79 escolares argentinos; 358 universitarios de EE. UU.; sin porcentaje nuevo. **No reusar el 40 %** sin reabrir la tabla | `reacciones-practica`: documentado (ya; la tabla 2 de Salame y Casino lo sostiene con dibujos). En `cambios-materia`, QM-SUBINDICE sube a parcial |
+| ES8 | Los coeficientes son el número absoluto de partículas de la muestra | Raviolo y Lerzo (2016) (BQ12) | H | 42 universitarios argentinos; frecuencia por confirmar | Sin generador. **Cautela:** el 60 % de este catálogo no se reabrió en el encargo 3 |
+| ES9 | El reactivo sobrante va en la ecuación como producto | Raviolo y Lerzo (2016) (BQ14) | H | 42 universitarios; **cautela** con el 79 % de este catálogo hasta reabrir la tabla | Sin uso en teoría ni generadores |
+| ES22 | Se agotan todos los reactivos aunque no estén en proporción | Salame y Casino (2021), tabla 2 (BQ15) | D | 358; sin tasa para esta redacción | Sube el respaldo del código, que antes solo tenía el resumen de Gauchon y Méheut. `estequiometria-limitante`, `suma-masas` (sumar las masas de los dos reactivos, como si nada sobrara): de hipótesis a **parcial** |
+
+**Sin código todavía.**
+
+- **BQ16 (H).** Resolver bien el algoritmo del limitante en gramos y, en el dibujo de partículas, consumir los reactivos 1:1 (Raviolo y Lerzo 2016, 42 universitarios argentinos; contraste entre problema numérico y representación, no diagnóstico individual). Encajaría en `quimica.estequiometria`, idea `reactivo-limitante` («El que se acaba primero»), como Predice o Ahora tú que pida el dibujo final del recipiente, y en la escena `limitante-particulas`. La opción debe preguntar por el dibujo, no inferir incomprensión de la nota.

@@ -213,3 +213,11 @@ assert trio == 884 and 3 * M('I2') * 100 / trio == F(19050, 221)
 - Estudio sobre ideas erróneas de nutrición (carbohidratos, proteínas y grasas) en universitarios de biología, revista de IISTE. https://www.iiste.org/Journals/index.php/FSQM/article/download/63998/66163 — Descripción de buscador; no vi autores ni datos.
 - Materiales docentes que llaman «error frecuente» a BMH1 a BMH4, sin datos de alumnos: OpenStax, *Biology for AP Courses*, 3.3 «Lipids» (los lípidos no son malos); guías de repaso AP e IB sobre desnaturalización (albert.io, Save My Exams); documento de la UTM (México) sobre «grasa» como sinónimo de lípido. Vistos solo en el buscador.
 - Tesis de la UNAM con cuestionarios de ideas previas sobre lípidos y carbohidratos (Química II), https://ru.dgb.unam.mx/jspui/bitstream/20.500.14330/TES01000737616/3/0737616.pdf — No resolvió; solo el índice, a través del buscador.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| BM1 | Las vitaminas dan energía | dos Santos y Barros Filho (2002), resumen original (BQ34) | A | 894 ingresantes de una universidad privada de São Paulo: 72,5 %, cifra explícita del resumen | Sigue **parcial** en `quimica-conceptos` y en la escena `biomoleculas` (la nota «por verificar» pasa a «cifra del resumen original»). No sube a documentado: la ficha es A y mide creencias de salud, no un ítem de química. No extender la cifra a proteínas ni carbohidratos |

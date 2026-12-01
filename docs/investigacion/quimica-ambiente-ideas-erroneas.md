@@ -194,3 +194,16 @@ Ninguna se leyó completa en esta sesión. «Resumen» quiere decir que vi el re
 - Jescovitch y otros (2020), ponencia en Aquaculture America 2020 sobre cómo razonan los universitarios ante la eutrofización. Resumen: 225 universitarios; 20 % y 5 %.
 - *Chemistry Teacher International* (2022), doi 10.1515/cti-2022-0034, sobre las ideas de los alumnos acerca de la destilación. Solo la frase del buscador sobre la falta de investigación.
 - Material docente, sin muestra ni cifras, usado solo para describir los errores: Carbon TIME (Universidad Estatal de Michigan), sonda «Filler up» y hoja 5.4 de la combustión del octano; RSC, «Chemical energetics: words matter», «How to teach polymers at post-16» y la práctica «What causes iron to rust?»; Oak National Academy, lecciones «Fractional distillation of crude oil» y «Potable water»; Departamento de Educación de Victoria, *Science continuum*, «Matter and mass». No usé las páginas de flipeducation.ai porque son planes de clase generados por IA.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| QA3 (y AM2) | El CO es la causa principal de la lluvia ácida; se cruzan contaminantes y mecanismos | Darçın (2010) (BQ37) | D | 298 futuros profesores de ciencias turcos; B no reproduce porcentaje | Sin generador ni teoría. **Cautela:** el informe B advierte que varios porcentajes de Darçın tienen denominador condicional (solo quienes reconocen la contribución de los vehículos); el 76 % y el 79 % de este catálogo deben revisarse antes de mostrarlos como «de todos» |
+
+**Sin código todavía.**
+
+- **BQ35 (D, transferencia contextual).** La energía del petróleo es calor del interior de la Tierra, sin conectar su origen con materia orgánica antigua. Yeh, Huang y Yu (2017), Taiwán, entrevista a un alumno de secundaria (caso JHS_G_07), sin porcentaje; no importar la confusión lingüística china entre fósil y petroquímico. Encajaría en `quimica.recursos-naturales`, idea `destilar-separa` (origen del petróleo, antes de destilar) o `combustion` (de dónde sale la energía). QA10 es otro error («el combustible se convierte en energía»).
+- **BQ36 (D).** El efecto invernadero se debe sobre todo al calor directo del escape de los autos. Darçın (2010), 298 futuros profesores turcos; porcentajes con denominador condicional. Encajaría en `quimica.ambiente-y-quimica-aplicada`, idea `cadenas-del-aire` («Cada problema, su cadena»). Ningún QA lo cubre (QA3 es lluvia ácida y ozono; QA2, el «sol que entra por el agujero»).

@@ -160,3 +160,12 @@ Al revelar: el histograma no cambia (misma temperatura) y la línea de Eₐ se c
 - Gegios, Salta y Koinis (2017), *Investigating high-school chemical kinetics: the Greek chemistry textbook and students' difficulties*, Chemistry Education Research and Practice 18(1), 151–168. Solo el resumen de ERIC vía buscador ("una gran proporción" con baja comprensión; sin cifra).
 - Çam, Topçu y Sülün (2015), *Preservice science teachers' attitudes towards chemistry and misconceptions about chemical kinetics*, Asia-Pacific Forum on Science Learning and Teaching 16(2). Abierto; **no lo pude abrir**. Solo el resumen.
 - Estudio indonesio sobre el catalizador como concepto umbral (Jurnal Pendidikan MIPA, UPI): 21 escolares y universitarios, entrevistas; solo el resumen, sin cifras.
+
+## Actualización 1 dic 2026 (encargo 3, química)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-quimica.md` (fichas BQ). Niveles: D, texto primario abierto; A, resumen; R, revisión; H, heredado sin reabrir. Ninguna población es peruana: los porcentajes son del estudio, no de postulantes.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| CI5 | Energía de activación confundida con la energía que libera la reacción (Eₐ con ΔH) | Bain y Towns (2016), revisión que lo atribuye a Çakmakcı (2010) (BQ23) | R | Turquía, 191 escolares y futuros docentes; **sin porcentaje verificado** | Sin generador; usado en la teoría de `cinetica-quimica`. Si alguna vez entra a un generador, va como parcial |
+| CI3 | Una reacción exotérmica no se acelera al calentarla | Bain y Towns (2016); Çakmakcı (2010) (BQ24) | R | Mismos límites; sin porcentaje | Sin uso en teoría ni generadores. No mezclar rapidez con rendimiento de equilibrio |
