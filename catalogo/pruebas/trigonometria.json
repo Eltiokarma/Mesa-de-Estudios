@@ -228,8 +228,9 @@
       "describe": "Multiplica lo avanzado por la resta de cotangentes en vez de dividir"
     },
     "TR15-olvida-el-menos-de-menos-theta": {
-      "respaldo": "parcial",
-      "describe": "Quita bien las vueltas, pero olvida que sen(−θ) = −sen θ"
+      "respaldo": "hipotesis",
+      "describe": "Quita bien las vueltas, pero olvida que sen(−θ) = −sen θ",
+      "mesa": "Mesa (1 dic, delegado): recodificado el respaldo de parcial a hipótesis: TR15 está entre «Lo que no tiene respaldo» (docs/investigacion/trigonometria-ideas-erroneas.md)."
     },
     "TR14-cambia-a-coseno": {
       "respaldo": "parcial",

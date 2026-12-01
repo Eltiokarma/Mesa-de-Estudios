@@ -70,8 +70,9 @@
       "describe": "Usa solo la última pareja de engranajes"
     },
     "RM2-objeto-entero": {
-      "respaldo": "hipotesis",
-      "describe": "Objeto entero: la figura 2n es el doble de la figura n (RM2)"
+      "respaldo": "parcial",
+      "describe": "Objeto entero: la figura 2n es el doble de la figura n (RM2)",
+      "mesa": "Mesa (1 dic, delegado): recodificado el respaldo de hipótesis a parcial: RM2 es parcial en el catálogo (Stacey, 1989; docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md)."
     },
     "diferencia-como-termino": {
       "respaldo": "hipotesis",
@@ -89,9 +90,10 @@
       "respaldo": "hipotesis",
       "describe": "Responde las vueltas del engranaje del medio"
     },
-    "AR7-horario-quieto": {
-      "respaldo": "hipotesis",
-      "describe": "Deja el horario quieto en la hora exacta, como si no avanzara con los minutos"
+    "RMT-REL-1": {
+      "respaldo": "parcial",
+      "describe": "Deja el horario quieto en la hora exacta, como si no avanzara con los minutos",
+      "mesa": "Mesa (1 dic, delegado): recodificado AR7-horario-quieto → RMT-REL-1: el horario quieto no es ilusión de linealidad (AR7) sino otra estrategia (ficha BM09); RMT-REL-1 es parcial (docs/investigacion/codigos-rm-procesos.md)."
     },
     "formula-signo-cambiado": {
       "respaldo": "hipotesis",
@@ -250,8 +252,9 @@
       "describe": "Con «solo uno dice la verdad», le cree a quien está fuera del par que se contradice"
     },
     "RM6-favorable": {
-      "respaldo": "hipotesis",
-      "describe": "En certezas, cuenta el caso con buena suerte y no el peor (RM6)"
+      "respaldo": "parcial",
+      "describe": "En certezas, cuenta el caso con buena suerte y no el peor (RM6)",
+      "mesa": "Mesa (1 dic, delegado): recodificado el respaldo de hipótesis a parcial: RM6 sube a parcial con la ficha BM10 (docs/investigacion/codigos-rm-procesos.md)."
     },
     "RMP31-solo-el-mayor": {
       "respaldo": "hipotesis",
@@ -870,7 +873,7 @@
           {
             "texto": "120°",
             "valor": 120,
-            "error": "AR7-horario-quieto"
+            "error": "RMT-REL-1"
           },
           {
             "texto": "230°",
@@ -899,7 +902,7 @@
           {
             "texto": "150°",
             "valor": 150,
-            "error": "AR7-horario-quieto"
+            "error": "RMT-REL-1"
           },
           {
             "texto": "205°",

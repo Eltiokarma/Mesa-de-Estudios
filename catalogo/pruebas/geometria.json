@@ -248,7 +248,7 @@
     "GE-ANG2": {"respaldo": "hipotesis", "describe": "Cree que el ángulo entre dos tangentes mide lo mismo que el arco cercano (en realidad suman 180°)"},
     "GE15": {"respaldo": "hipotesis", "describe": "Toma la mitad de un solo arco, como si el ángulo fuera inscrito"},
     "GE16": {"respaldo": "hipotesis", "describe": "Resta los arcos de un ángulo exterior pero no divide entre 2"},
-    "GE22": {"respaldo": "parcial", "describe": "Empareja tramos o lados por su posición en el dibujo, o la parte con el todo, en vez de tramo con tramo en el mismo orden"},
+    "GE22": {"respaldo": "hipotesis", "describe": "Empareja tramos o lados por su posición en el dibujo, o la parte con el todo, en vez de tramo con tramo en el mismo orden", "mesa": "Mesa (1 dic, delegado): recodificado el respaldo de parcial a hipótesis: GE22 vuelve a hipótesis el 1 dic (docs/investigacion/geometria-ideas-erroneas.md, «Contradicciones corregidas»)."},
     "GE8": {"respaldo": "parcial", "describe": "Cree que la bisectriz llega al punto medio del lado opuesto, como la mediana"},
     "GE-THA4": {"respaldo": "hipotesis", "describe": "En Thales reparte el total por la mitad en vez de en la razón de los tramos"},
     "GE-THA5": {"respaldo": "hipotesis", "describe": "Hace bien el reparto, pero da el otro tramo"},
