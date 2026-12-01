@@ -652,12 +652,16 @@
         if (sem % 2 === 0) {
           const x1 = rr.ent(-5, 3), y1 = rr.ent(-5, 3), ax = rr.ent(1, 5) * rr.sg(), ay = rr.ent(1, 6) * rr.sg();
           const x2 = x1 + ax, y2 = y1 + ay;
+          // Errores reales (1 dic, mesa er-rehacer): PEND-ORIGEN-CERO · BT05. Si la recta pasa por el origen, el «0» de
+          // quien cree que pasar por (0; 0) da pendiente cero (Birgin, 2012) reemplaza a la suma de coordenadas (DIST-SIGNO).
+          const porOrigen = x1 * ay === y1 * ax;
           return {
             pregunta: [`¿Cuál es la pendiente de la recta que pasa por ${P(x1, y1)} y ${P(x2, y2)}?`],
             opciones: opciones(fr(ay, ax), [
               { id: 'inversa', valor: fr(ax, ay), error: 'PEND-INVERSA', siFuera: 'Los dos números están bien, pero invertidos: arriba va lo que sube.' },
               { id: 'signo', valor: fr(-ay, ax), error: 'PEND-SIGNO', siFuera: 'El tamaño está bien; el signo no: se restó en distinto orden arriba y abajo.' },
-              { id: 'suma', valor: fr(y2 + y1, x2 + x1 || 1), error: 'DIST-SIGNO', siFuera: 'Eso suma coordenadas. La pendiente divide diferencias.' },
+              porOrigen ? { id: 'origen', valor: '0', error: 'PEND-ORIGEN-CERO', siFuera: `Es cierto que la recta pasa por el origen. Pero eso no la vuelve horizontal: pendiente 0 tiene la recta que no sube, y esta ${ay * ax > 0 ? 'sube' : 'baja'} de izquierda a derecha.` }
+                : { id: 'suma', valor: fr(y2 + y1, x2 + x1 || 1), error: 'DIST-SIGNO', siFuera: 'Eso suma coordenadas. La pendiente divide diferencias.' },
             ], x => x),
             solucion: { texto: 'Δy entre Δx, restando en el mismo orden.', ecuacion: [m, ' = ', { frac: [`${f(y2)} − ${par(y1)}`, `${f(x2)} − ${par(x1)}`] }, ` = ${fr(ay, ax)}`] },
           };
