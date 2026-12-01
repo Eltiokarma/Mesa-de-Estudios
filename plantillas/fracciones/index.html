@@ -1132,7 +1132,7 @@ const EXPS = [
       <p class="fuente">No encontramos estudios con cifras sobre estos errores con «de»; las opciones incorrectas son hipótesis nuestras (la C repite con otra operación el error de sumar numeradores y denominadores, que sí está medido en sumas).</p>` },
   { id:'ponderado', corto:'El promedio de dos aulas', unidad:U_EST,
     q:`En un examen, los 30 alumnos del aula ${a_('A')} sacaron ${a_('14')} de promedio y los 20 alumnos del aula ${b_('B')} sacaron ${b_('16')}. ¿Cuál es el ${s_('promedio')} de los 50 alumnos juntos?`,
-    opts:[['a', fmt(PON.errores.simple), 'AR15-promedio-de-promedios', 'parcial'], ['b', fmt(PON.errores.pesosCruzados), 'pesos-cruzados', 'hipotesis'],
+    opts:[['a', fmt(PON.errores.simple), 'AR15-promedio-de-promedios', 'documentado'], ['b', fmt(PON.errores.pesosCruzados), 'pesos-cruzados', 'hipotesis'],
           ['c', fmt(PON.errores.grupoMayor), 'grupo-mayor', 'hipotesis'], ['d', fmt(PON.media)]],
     ok:'d',
     fb:{ a:'15 es el promedio de 14 y 16, como si las dos aulas tuvieran la misma cantidad de alumnos. El aula A tiene más, y su nota pesa más.',
