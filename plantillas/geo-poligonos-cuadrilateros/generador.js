@@ -19,8 +19,8 @@
  * Datos (punto 13; molde §4): una línea por dato, las mismas reglas de la teoría, nunca el paso hecho. Notación de la
  * unidad: m∠A; x sin «°»; «diagonales» sin letra; las bases del trapecio por su nombre. Colores: lo pedido y su resultado
  * en violeta (x), solo en la solución.
- * Errores (todos hipótesis de aula, salvo GE10 y GE23 del informe; docs/investigacion/geometria-ideas-erroneas.md,
- * «Polígonos y cuadriláteros»). Ninguna explicación nombra una alternativa por su letra; cada una empieza por lo que el
+ * Errores (todos hipótesis de aula, salvo GE10, documentado; GE23 es hipótesis del informe;
+ * docs/investigacion/geometria-ideas-erroneas.md, «Polígonos y cuadriláteros»). Ninguna explicación nombra una alternativa por su letra; cada una empieza por lo que el
  * alumno hizo bien.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
@@ -37,7 +37,10 @@
   const gr = x => `${f(x)}°`;
   const cm = x => `${f(x)} cm`;
   const n_ = x => f(x);
-  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: id === 'GE10' || id === 'GE23' ? 'parcial' : 'hipotesis', fuente: null });
+  // Encargo 3 (1 dic 2026): GE10 sube a documentado (Fujita y Jones, 2007: solo 20 de 158 futuros maestros incluyeron
+  // el cuadrado entre los rectángulos). GE23 estaba como parcial, pero el informe lo da sin respaldo: vuelve a hipótesis.
+  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: id === 'GE10' ? 'documentado' : 'hipotesis',
+    fuente: id === 'GE10' ? 'docs/investigacion/geometria-ideas-erroneas.md' : null });
   const exL = (p, q) => `${p === 1 ? '' : p}x${q ? ` ${q < 0 ? '−' : '+'} ${Math.abs(q)}` : ''}`;
 
   const D = {
