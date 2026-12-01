@@ -27,7 +27,7 @@
  * θ, α, β, P, x, y, r, a, n. Datos (docs/plan-calidad.md §3, punto 13): las definiciones con x, y, r, los signos de las
  * coordenadas en cada cuadrante, los puntos de los ejes y la condición de coterminales; nunca el paso hecho ni la respuesta.
  * Errores: TR7, TR10, TR11, TR12 y TR15 son de docs/investigacion/trigonometria-ideas-erroneas.md (parciales); los TRPN-,
- * TRNEG- y RN- son hipótesis de aula, con los códigos de la teoría. Cada explicación empieza por lo que el alumno hizo bien
+ * TRNEG- y RN- son hipótesis de aula, con los códigos de la teoría, salvo RN-RAIZ (parcial desde el 1 dic 2026). Cada explicación empieza por lo que el alumno hizo bien
  * y dice el valor que da su error.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
@@ -90,7 +90,10 @@
     y: { nombre: 'la ordenada de P', color: 'o' },
     pide: { nombre: 'la razón que se pide', color: 'f' },
   };
-  const resp = id => (/^TR(7|10|11|12|15)$/.test(id) ? { respaldo: 'parcial', fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
+  // RN-RAIZ sube a parcial (encargo 3, 1 dic 2026): Setiawan y Sunardi (2023) documentan los signos puestos por la
+  // fracción, sin mirar el cuadrante; sin porcentaje fiable.
+  const resp = id => (/^TR(7|10|11|12|15)$/.test(id) ? { respaldo: 'parcial', fuente: TRF }
+    : id === 'RN-RAIZ' ? { respaldo: 'parcial', fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
   const err = (id, c, texto, explicacion) => Object.assign({ id, clave: c, texto, explicacion }, resp(id));
 
   // ---- Datos (una línea cada uno; herramientas, no el paso hecho) ----
