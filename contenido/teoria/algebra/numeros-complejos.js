@@ -536,7 +536,9 @@
     regla: {
       texto: 'Forma polar: z = r(cos θ + i sen θ) = r·eⁱᶿ. Al multiplicar, los módulos se multiplican y los argumentos se suman: zⁿ tiene módulo rⁿ y ángulo nθ.',
       ecuacion: [{ sup: [z, 'n'] }, ' = ', { llave: [{ sup: ['r', 'n'] }], nota: 'largo', color: 'c-o' }, { llave: ['(cos nθ + i sen nθ)'], nota: 'gira nθ', color: 'c-d' }],
-      condicion: 'r = |z| > 0; el argumento vale salvo vueltas de 360°, y z = 0 no tiene argumento.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-012): en r·eⁱᶿ el ángulo va en radianes (i = e^(iπ/2), no e^(i90)), y De Moivre se enuncia
+      // con n entero; las potencias fraccionarias son las raíces de la idea siguiente.
+      condicion: 'r = |z| > 0 y n es entero. El argumento vale salvo vueltas de 360°, y z = 0 no tiene argumento. En r·eⁱᶿ, θ va en radianes: 90° son π/2.',
     },
     // Así se resuelve (fase 2): la potencia de «Ahora tú» (De Moivre), con los mismos sorteos y otras semillas. La flecha
     // zⁿ se dibuja aparte, a su escala: junto a z no cabría a 360 px (3⁴ = 81).
@@ -653,9 +655,11 @@
       };
     })(),
     regla: {
-      texto: 'Un complejo w distinto de 0 tiene exactamente n raíces n-ésimas. Todas tienen el mismo módulo y se separan 360°/n: son los vértices de un polígono regular.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-024): con n = 2 las raíces son dos puntos opuestos, y con n = 1 hay una sola: el polígono
+      // regular pide n ≥ 3.
+      texto: 'Un complejo w distinto de 0 tiene exactamente n raíces n-ésimas. Todas tienen el mismo módulo y se separan 360°/n; desde n = 3, son los vértices de un polígono regular.',
       ecuacion: [{ sub: [z, 'k'] }, ' = ', { llave: [{ raiz: ['r'], indice: 'n' }], nota: 'mismo largo', color: 'c-d' }, '·(cos ', { frac: ['φ + 360°k', 'n'] }, ' + i sen ', { frac: ['φ + 360°k', 'n'] }, ')'],
-      condicion: 'w = r(cos φ + i sen φ) y k = 0, 1, …, n − 1; con k = n se repite la primera raíz.',
+      condicion: 'n es un entero positivo, w = r(cos φ + i sen φ) y k = 0, 1, …, n − 1; con k = n se repite la primera raíz.',
     },
     // Así se resuelve (fase 2): los argumentos de las raíces de «Ahora tú», con los mismos sorteos y otras semillas.
     // Las flechas salen de raicesDe, la misma cuenta del juego.
