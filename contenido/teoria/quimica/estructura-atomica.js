@@ -2418,7 +2418,10 @@
     if (b > 1) out.push({ id: 'sinhund', q: sh, error: 'QM-SIN-HUND', siFuera: 'Llenaste cada caja con dos antes de pasar a la otra. Por la regla de Hund, primero va una ↑ en cada caja, y recién después se aparean.' });
     out.push({ id: 'l1', q: Object.assign({}, q, { l: q.l + 1 }), error: 'QM-L-DESDE-UNO', siFuera: `La caja está bien, pero ℓ no. En un ${LETRA[x.l]}, ℓ vale ${x.l}, porque la cuenta empieza en s = 0: p es 1 y d es 2.` });
     out.push({ id: 'n', q: Object.assign({}, q, { n: q.n - 1 }), error: 'QM-N-MENOS', siFuera: `ℓ, mₗ y mₛ están bien, pero n no. El último electrón está en el ${x.nom}, y el número delante de la letra es el nivel: n = ${x.n}.` });
-    out.push({ id: 'reves', q: Object.assign({}, q, { ml: -q.ml }), error: 'QM-ML-AL-REVES', siFuera: `Numeraste las cajas de +${x.l} a −${x.l}. Algunos libros lo hacen así, pero en el examen van de −${x.l}, a la izquierda, a +${x.l}, a la derecha.` });
+    // Convenciones (1 dic, docs/investigacion/encargo-5/A-convenciones.md, A-CONV-002): «Algunos libros lo hacen así» no
+    // tenía respaldo (D3); se dice que es otra elección posible. Con mₗ = 0 esta opción coincide con la correcta y el filtro
+    // de abajo la quita: invertir las cajas no cambia ese caso.
+    out.push({ id: 'reves', q: Object.assign({}, q, { ml: -q.ml }), error: 'QM-ML-AL-REVES', siFuera: `Numeraste las cajas de +${x.l} a −${x.l}. Ese orden también se puede elegir, pero en el examen van de −${x.l}, a la izquierda, a +${x.l}, a la derecha.` });
     return out.filter(m => qnTxt(m.q) !== qnTxt(q)).map(m => ({ id: m.id, texto: qnTxt(m.q), error: m.error, siFuera: m.siFuera }))
       .filter((m, i, l) => l.findIndex(y => y.texto === m.texto) === i);
   }
@@ -2690,7 +2693,10 @@
         { titulo: 'La combi', texto: 'La combi, vista desde arriba, va hacia la derecha; el círculo es el timón. Cada fila, de ventana a ventana, tiene dos asientos. Cada pasajero se sienta solo en una fila vacía y, cuando ya no quedan, junto a otro. Los electrones de un subnivel llenan sus orbitales de la misma forma.',
           pieza: 'quim-objeto', dibujo: COMBI([{ nombre: '2p', e: 2, cajas: 3 }]) },
         { titulo: 'Imanes diminutos', texto: 'Cada electrón se porta como un imán muy pequeño. Dos electrones en un mismo orbital tienen espín opuesto, y sus imanes se anulan. Un electrón solo no tiene con quién anularse, así que hace que un imán fuerte atraiga un poco a la sustancia.' },
-        { titulo: 'Convención del examen', texto: 'Las cajas de un subnivel se numeran de mₗ = −ℓ, a la izquierda, a +ℓ, a la derecha. Primero va una flecha ↑ en cada caja, de izquierda a derecha, con mₛ = +½; después las ↓, con mₛ = −½. Otros libros usan los signos al revés.' },
+        // Convenciones (1 dic, docs/investigacion/encargo-5/A-convenciones.md, A-CONV-002): «Otros libros usan los signos
+        // al revés» no tenía respaldo (D3). Ahora la convención se atribuye a la guía de preparación del Minedu y se separa
+        // de la ley física: Hund pide cajas vacías y espines paralelos; el orden y el primer espín se eligen.
+        { titulo: 'Convención del examen', texto: 'La guía del Minedu numera las cajas de un subnivel de mₗ = −ℓ, a la izquierda, a +ℓ, a la derecha. Primero pone una ↑ en cada caja, de izquierda a derecha, con mₛ = +½, y después las ↓, con mₛ = −½. Hund solo pide ocupar las cajas vacías con espines paralelos; el orden y la primera flecha se eligen.' },
         { titulo: 'Qué mirar', texto: 'En el juego repartes los cuatro electrones 2p del oxígeno en sus tres cajas. Cuenta cuántos quedan solos en cada reparto.' },
       ],
     },
@@ -2762,7 +2768,9 @@
     },
     regla: {
       texto: 'Por la regla de Hund, cada electrón ocupa una caja vacía del subnivel antes de aparearse, como los pasajeros de la combi. Si quedan electrones solos, sus imanes no se anulan y la especie es paramagnética (un imán la atrae); si todos tienen pareja, es diamagnética. El último electrón se describe con (n; ℓ; mₗ; mₛ).',
-      condicion: 'se usa la convención del examen: las cajas van de mₗ = −ℓ a +ℓ, y primero se ponen las ↑ (+½) y después las ↓ (−½); con la contraria, cambian los signos del último electrón.',
+      // Convenciones (1 dic, docs/investigacion/encargo-5/A-convenciones.md, A-CONV-002): «con la contraria, cambian los
+      // signos» mezclaba las dos elecciones y daba a entender que mₗ = 0 también cambia. Se dice qué cambia con cada una.
+      condicion: 'se usa la convención del examen, con las cajas de mₗ = −ℓ a +ℓ, primero las ↑ (+½) y después las ↓ (−½); con las cajas al revés, mₗ cambia de signo salvo si vale 0, y si se empieza por ↓, cambia mₛ.',
       voz: 'Cajas con una flecha sola: ahí está el paramagnetismo.',
       dibujo: { pieza: 'quim-cajas', datos: { paleta: 'zne', ml: true, desapareados: true, filas: [{ nombre: '3d', e: 6, cajas: 5 }], ultimos: [{ fila: 0, caja: 0, j: 1 }], rotulo: 'Fe²⁺: (3; 2; −2; −½)' } },
     },

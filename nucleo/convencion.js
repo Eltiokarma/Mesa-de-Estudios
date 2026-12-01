@@ -50,8 +50,12 @@
       fuente: null,
       pendiente: 'Confirmar con un libro de fuentes/ o con un solucionario oficial (San Marcos o UNI) que el examen usa mₗ de −ℓ a +ℓ y primero mₛ = +½. Lo decide Gerson.',
       titulo: 'Los signos del último electrón',
-      examen: 'Las cajas de un subnivel van de mₗ = −ℓ, a la izquierda, a mₗ = +ℓ, a la derecha. Primero se pone una flecha ↑ en cada caja, de izquierda a derecha, con mₛ = +½; después, las flechas ↓, con mₛ = −½. Así, el último electrón del oxígeno (2p⁴) es (2; 1; −1; −½).',
-      universidad: 'los signos de mₗ y mₛ son una convención: otros libros llenan de +ℓ a −ℓ o empiezan por −½, y el mismo electrón sale con otros signos. Lo que no depende de la convención es cuántos electrones quedan solos en el subnivel.',
+      examen: 'Como en la guía de preparación del Minedu, las cajas de un subnivel van de mₗ = −ℓ, a la izquierda, a mₗ = +ℓ, a la derecha. Primero se pone una flecha ↑ en cada caja, de izquierda a derecha, con mₛ = +½; después, las flechas ↓, con mₛ = −½. Así, el último electrón del oxígeno (2p⁴) es (2; 1; −1; −½).',
+      // Convenciones (1 dic, docs/investigacion/encargo-5/A-convenciones.md, A-CONV-002): la guía del Minedu (La Pre,
+      // semana 10, pp. 3-4 y 10) respalda este orden, pero no es un solucionario de admisión: `fuente` sigue en null. El
+      // lado universitario ya no dice «el mismo electrón sale con otros signos» (confundía la etiqueta con el electrón)
+      // y separa las dos elecciones: invertir las cajas cambia mₗ salvo si vale 0; empezar por ↓ cambia mₛ.
+      universidad: 'la regla de Hund pide llenar cada caja vacía con espines paralelos antes de aparear, pero no dice por qué caja empezar ni si la primera flecha es ↑ o ↓. Si las cajas se recorren de +ℓ a −ℓ, el mₗ del último electrón cambia de signo, salvo cuando vale 0; si se empieza por ↓, cambia su mₛ. El número de electrones que quedan solos no cambia con ninguna de las dos elecciones.',
     },
     // Nomenclatura inorgánica (19 nov 2026, etapa 7): lo que cambia entre el examen y la IUPAC de 2005. En la teoría va como
     // tarjeta de «Lee» (ideas 2 y 6); en la práctica, en los tipos de nombres de nomenclatura-practica.
