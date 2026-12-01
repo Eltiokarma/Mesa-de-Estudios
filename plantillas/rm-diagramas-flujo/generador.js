@@ -67,7 +67,12 @@
   'use strict';
   const ID = 'rm-diagramas-flujo';
   const RM = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
+  // Una vuelta de más y el borde de la condición: parcial desde el encargo 3 (1 dic 2026, ficha BM19), con un estudio de
+  // lectura de código (no de diagramas de flujo) en que se ejecutaba la vuelta que la condición excluye.
+  // Lister y otros (2004), ITiCSE-WGR (universitarios de siete países; código, no diagramas); la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const LISTER = 'docs/investigacion/codigos-rm-procesos.md';
+  const vueltaDeMas = id => id === 'RMP20-una-vuelta-mas' || id === 'RMP21-borde';
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: vueltaDeMas(id) ? 'parcial' : 'hipotesis', fuente: vueltaDeMas(id) ? LISTER : null });
   const f = x => P.formatear(x, 2);
   const v = P.v;
   const xml = P.xml;
