@@ -78,6 +78,7 @@ test('cada explicación empieza por lo que el alumno hizo bien, es corta, lleva 
       assert.match(x.error.explicacion, /^Bien\b/, `semilla ${s}: ${x.error.explicacion}`);
       assert.ok(palabras(x.error.explicacion) <= 24, `semilla ${s}: ${x.error.explicacion}`);
       if (/^TR[23]$/.test(x.error.id)) assert.ok(x.error.respaldo === 'documentado' && x.error.fuente, `semilla ${s}: ${x.error.id}`);
+      else if (x.error.id === 'TR4') assert.ok(x.error.respaldo === 'parcial' && x.error.fuente, `semilla ${s}: ${x.error.id}`);
       else assert.equal(x.error.respaldo, 'hipotesis', `semilla ${s}: ${x.error.id}`);
       const t = x.texto.replace(/ (vueltas?|rad|cm²|m²|cm|m)$/, '');
       if (!['VUEL-TRASLADA', 'POL-IGUAL', 'TRAP-SIN-CUADRADO', 'SEC-SIN-RAIZ', 'POL-PROPORCIONAL', 'POL-SOGA-RUEDA'].includes(x.error.id)) assert.ok(x.error.explicacion.includes(t), `semilla ${s}: la explicación de ${x.error.id} no dice ${x.texto}: ${x.error.explicacion}`);

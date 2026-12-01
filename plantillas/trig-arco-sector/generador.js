@@ -28,7 +28,7 @@
  * los radios en naranja (rad, o), los arcos y lo que avanza una rueda en turquesa (arco, i), el área y las vueltas en
  * violeta (area y vuel, f). Sin verde. Letras: θ, r, s, A, h, n, d (y r₁, r₂, s₁, s₂, n₁, n₂); nunca R ni L.
  * Datos (docs/plan-calidad.md §3, punto 13): la fórmula de cada tipo y las equivalencias; nunca el paso hecho ni la
- * respuesta. Errores: TR2 y TR3 (documentados) y TR4 (hipótesis: el informe lo deriva de TR2 y TR3, sin datos propios) de
+ * respuesta. Errores: TR2 y TR3 (documentados) y TR4 (parcial desde el 1 dic 2026: Tuna, 2013, lo documenta sin cifra) de
  * docs/investigacion/trigonometria-ideas-erroneas.md; los demás son hipótesis de aula, con los códigos de la teoría. Cada
  * explicación empieza por lo que el alumno hizo bien y dice lo que da su error.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
@@ -70,8 +70,10 @@
   const piG = g => piC(g / 180);                                 // grados → radianes, en múltiplos de π
 
   // ---- Errores: el respaldo sale del código ----
-  const RESP = { TR2: 'documentado', TR3: 'documentado' };
-  const resp = id => (RESP[id] ? { respaldo: RESP[id], fuente: TRF } : id === 'TR4' ? { respaldo: 'hipotesis', fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
+  // TR4 sube a parcial (encargo 3, 1 dic 2026): Tuna (2013) documenta la confusión de grados y radianes en el arco
+  // («una vuelta mide 360 radianes»), sin porcentaje fiable; ver la actualización del informe.
+  const RESP = { TR2: 'documentado', TR3: 'documentado', TR4: 'parcial' };
+  const resp = id => (RESP[id] ? { respaldo: RESP[id], fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
   const en = (id, valor, fmt, explicar) => Object.assign({ id, valor, explicacion: explicar(fmt(valor)) }, resp(id));
 
   // ---- Datos (una línea cada uno; herramientas, no el paso hecho) ----
