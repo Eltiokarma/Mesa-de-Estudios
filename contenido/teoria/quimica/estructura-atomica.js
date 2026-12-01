@@ -558,35 +558,39 @@
       respuesta: [letra('A'), ', 76 partículas'] },
   ];
 
-  // «En el mundo» de la idea 1 (29 nov; docs/teoria.md, 4k): el yodo-131 y la tiroides. Los isótopos tienen el mismo Z y
-  // reaccionan igual, así que la tiroides guarda el yodo-131 como si fuera yodo común; el núcleo del yodo-131 sí cambia
-  // (proceso nuclear: pasa a xenón-131) y su radiación daña la glándula. Fuentes: OMS, preguntas sobre el yoduro de
-  // potasio en emergencias nucleares (2025: bloquea la captación del yodo radiactivo) y sobre Chernóbil (más de 6000
-  // casos de cáncer de tiroides hasta 2005 entre quienes tomaron leche con yodo radiactivo siendo niños). Números propios
-  // (Z = 53; N = 74 y 78), ninguno del juego, de Predice ni de «Ahora tú». No toca el Na⁺ de la Predice.
+  // «En el mundo» de la idea 1. Mesa (1 dic, delegado): sale Chernóbil y la pastilla de yoduro (un accidente, tema que
+  // la app evita); entra la prueba del aliento con urea marcada con carbono-13 para buscar Helicobacter pylori. Los
+  // isótopos tienen el mismo Z y reaccionan casi igual, así que la bacteria descompone esa urea como cualquier otra y
+  // suelta su carbono como CO₂ en el aliento; el aparato distingue el carbono-13 por su masa (un neutrón más). La
+  // pregunta lleva la misma regla a la otra versión de la prueba, con carbono-14 (radiactivo, se mide por su radiación).
+  // Fuentes: StatPearls (NIH), «Urea Breath Test» (carbono-13 estable, sin radiación; la ureasa de la bacteria rompe la
+  // urea y el CO₂ marcado sale en el aliento; existe la versión con carbono-14). Frecuencia en el Perú: 63,6 % de adultos
+  // en Lima (Horizonte Médico, 2017) y 67,3 % en Ayacucho (Rev. Méd. Herediana, 2020): «más de la mitad de los adultos
+  // estudiados». Números propios (Z = 6; N = 6 y 7); el carbono-14 de la pregunta es el del hueso de Mira, pero aquí
+  // es otra situación. No toca el Na⁺ de la Predice. Hecho nuevo en la app (grep de pylori, aliento y carbono-13).
   const MUNDO_NUCLEO = {
-    hecho: 'La tiroides no distingue el yodo radiactivo del común',
+    hecho: 'El carbono-13 del aliento delata una bacteria del estómago',
     parrafos: [
-      'La tiroides usa el yodo de la sal yodada para fabricar sus hormonas. En 1986, el accidente de la central nuclear de Chernóbil soltó yodo-131, que es radiactivo, y ese yodo cayó sobre los pastos y pasó a la leche; entre quienes tomaron esa leche siendo niños hubo después miles de casos de cáncer de tiroides.',
-      ['El yodo-131 y el yodo común, el yodo-127, tienen los mismos 53 protones y solo difieren en sus neutrones:',
-        { linea: ['127 = ', Pz('53'), ' + ', Nn('74'), '   ·   131 = ', Pz('53'), ' + ', Nn('78')] },
-        'Son isótopos, así que reaccionan igual y la tiroides guarda los dos sin distinguirlos. Su diferencia está en el núcleo: el del yodo-131 se transforma en xenón y suelta la radiación que daña la glándula.'],
+      'La bacteria Helicobacter pylori vive en el estómago y puede causar gastritis y úlceras; en estudios hechos en Lima y en Ayacucho, más de la mitad de los adultos estudiados la tenía. Para buscarla sin una endoscopía, el médico le da al paciente una bebida con urea en la que el carbono común se cambió por carbono-13.',
+      ['El carbono-13 y el carbono común, el carbono-12, tienen los mismos 6 protones y solo difieren en sus neutrones:',
+        { linea: ['12 = ', Pz('6'), ' + ', Nn('6'), '   ·   13 = ', Pz('6'), ' + ', Nn('7')] },
+        'Son isótopos, así que la bacteria descompone esa urea como cualquier otra y suelta su carbono como CO₂, que sale con el aliento.'],
+      'El aparato que analiza el aliento sí distingue los dos isótopos, porque el carbono-13 tiene un neutrón más y, con él, más masa. Se compara el aliento de antes y el de después de la bebida, y si el carbono-13 subió, la bacteria está ahí.',
     ],
-    figura: ATOMO({ atomos: [{ Z: 53, N: 74, e: null, titulo: 'yodo-127', rotulo: 'A = 127' }, { Z: 53, N: 78, e: null, titulo: 'yodo-131', rotulo: 'A = 131' }] }),
+    figura: ATOMO({ atomos: [{ Z: 6, N: 6, e: null, titulo: 'carbono-12', rotulo: 'A = 12' }, { Z: 6, N: 7, e: null, titulo: 'carbono-13', rotulo: 'A = 13' }] }),
     pregunta: {
-      // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/quimica.md): la pastilla solo se toma si lo
-      // indican las autoridades de salud ante yodo radiactivo (CDC), para no leerse como consejo de automedicación.
-      texto: 'Ante un escape de yodo radiactivo, y solo si lo indican las autoridades de salud, se toman pastillas de yoduro de potasio, que llevan yodo-127. ¿Por qué protegen la tiroides?',
+      // Mesa (1 dic, delegado): la otra versión de la prueba usa urea con carbono-14, de 6 protones y 8 neutrones.
+      texto: 'Otra versión de la prueba usa urea con carbono-14, que tiene 6 protones y 8 neutrones. ¿La bacteria descompone esa urea?',
       opciones: [
-        { id: 'c', texto: 'La tiroides se llena de yodo común y guarda menos yodo-131', correcta: true },
-        { id: 'anula', texto: 'El yodo común anula la radiación que suelta el yodo-131', error: 'QM-ISOTOPO-ANULA',
-          siFuera: 'Es cierto que la pastilla protege del yodo-131. Pero el yodo común no cambia el núcleo del otro, y el yodo-131 que entra sigue soltando radiación: la pastilla sirve porque la tiroides, ya llena, guarda menos yodo-131.' },
-        { id: 'otro', texto: 'Con otros neutrones, el yodo-131 es otro elemento y se rechaza', error: 'QM-ISOTOPO-ELEMENTO',
-          siFuera: 'Es cierto que el yodo-131 tiene más neutrones que el común. Pero el elemento lo deciden los protones, y los dos tienen 53: el yodo-131 es yodo, y si la tiroides tiene sitio, lo guarda igual.' },
+        { id: 'c', texto: 'Sí, porque es carbono y reacciona casi igual que el común', correcta: true },
+        { id: 'otro', texto: 'No, porque con 8 neutrones ya es nitrógeno-14', error: 'QM-ISOTOPO-ELEMENTO',
+          siFuera: 'Es cierto que el carbono-14 y el nitrógeno-14 tienen el mismo número de masa. Pero el elemento lo deciden los protones: el carbono-14 tiene 6, como el carbono común, y la bacteria lo trata como carbono.' },
+        { id: 'solo12', texto: 'No, porque la bacteria solo descompone la urea con carbono-12', error: 'QM-ISOTOPO-REACCION',
+          siFuera: 'Es cierto que el núcleo del carbono-14 es distinto, y por eso es radiactivo. Pero tiene los mismos 6 protones y los mismos electrones que el carbono común, así que reacciona casi igual.' },
       ],
-      porque: 'Los dos son isótopos del yodo, con 53 protones, y reaccionan igual: la tiroides no elige entre ellos. Si ya está llena de yodo-127, le queda poco sitio para el yodo-131.',
+      porque: 'El carbono-14 tiene 6 protones, como el carbono-12 y el carbono-13: son isótopos y reaccionan casi igual. La bacteria descompone esa urea, y el aparato reconoce el carbono-14 por su radiación.',
     },
-    fuente: 'Yoduro de potasio, solo por indicación sanitaria: CDC (2025). Cáncer de tiroides tras Chernóbil (más de 6000 casos): OMS.',
+    fuente: 'Prueba del aliento con carbono-13: StatPearls (NIH). H. pylori en Lima y Ayacucho: Horizonte Médico (2017), Rev. Méd. Herediana (2020).',
   };
 
   const nucleo = {
