@@ -129,7 +129,28 @@
     ahoraTu: {
       voz: 'Identifica el eje y aplica su regla a las coordenadas.',
       generar(s) {
-        const r = azar(s), P = [r.ent(-6, 6) || 2, r.ent(-6, 6) || 3], t = s % 4;
+        const r = azar(s), P = [r.ent(-6, 6) || 2, r.ent(-6, 6) || 3], t = s % 10 === 8 ? 4 : s % 4;
+        // Errores reales (1 dic, mesa er-nuevas): GE-SIM-segmento-un-eje · BG11. Un segmento tiene dos ejes: su
+        // mediatriz y la recta que lo contiene (sus puntos están en el eje, a distancia cero, y quedan en su lugar).
+        // Moravcová y otros (2021), República Checa, unos 1500 participantes de varios niveles: reconocen solo la
+        // mediatriz; sin porcentaje único (cifra extranjera). Las semillas que terminan en 8 toman este tipo (antes, ejes
+        // x e y = x). Cuenta rehecha aparte: con A(a; c) y B(b; c), los ejes son x = (a + b) / 2 e y = c.
+        if (t === 4) {
+          const c = r.ent(-4, 4), a = r.ent(-6, 2), b = a + 2 * r.ent(2, 4), m = (a + b) / 2, vert = r() < 0.5;
+          const A = vert ? [c, a] : [a, c], B = vert ? [c, b] : [b, c], M = vert ? [c, m] : [m, c];
+          const med = vert ? `y = ${f(m)}` : `x = ${f(m)}`, cont = vert ? `x = ${f(c)}` : `y = ${f(c)}`;
+          return {
+            pregunta: [`¿Cuántos ejes de simetría tiene el segmento de extremos A${par(A)} y B${par(B)}, y cuáles son?`],
+            opciones: [
+              { id: 'c', texto: `Dos: la recta ${med} y la recta ${cont}`, correcta: true },
+              { id: 'mediatriz', texto: `Uno: la recta ${med}, su mediatriz`, error: 'GE-SIM-segmento-un-eje',
+                siFuera: `Ver la mediatriz como eje está bien: lleva A sobre B. Pero la recta ${cont} también sirve: cada punto del segmento está sobre ella, a distancia cero, y queda en su lugar.` },
+              { id: 'centro', texto: `Infinitos: toda recta que pase por M${par(M)}`, error: 'GE-SIM2',
+                siFuera: `Que M sea el centro del segmento está bien: media vuelta alrededor de M lo deja igual. Pero una recta inclinada por M lleva a A fuera de la recta del segmento.` },
+            ],
+            solucion: { texto: `La mediatriz ${med} lleva A sobre B. La recta ${cont} contiene al segmento, y cada punto queda en su lugar. Otra recta saca a A de la recta AB.`, ecuacion: [med, SEP, cont] },
+          };
+        }
         const ejes = [['el eje x', p => [p[0], -p[1]]], ['el eje y', p => [-p[0], p[1]]], ['la recta y = x', p => [p[1], p[0]]], [`la recta x = ${(s % 5) - 2}`, p => [2 * ((s % 5) - 2) - p[0], p[1]]]];
         const [nom, fun] = ejes[t], bien = fun(P);
         const malos = [{ id: 'm0', p: [P[0], -P[1]], e: 'el eje x' }, { id: 'm1', p: [-P[0], P[1]], e: 'el eje y' }, { id: 'm2', p: [P[1], P[0]], e: 'la recta y = x' }, { id: 'm3', p: [-P[0], -P[1]], e: 'el origen' }];
