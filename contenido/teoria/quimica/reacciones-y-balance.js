@@ -612,40 +612,42 @@
       solucion: { texto: `Solo esta es de ${k}, porque ${POR_QUE[k]}, y además es ${c}.`, ecuacion: [ecCal(base)] } };
   }
 
-  // «En el mundo» de la idea 2 (29 nov; docs/teoria.md, 4k): el mosto del pisco se calienta solo al fermentar. Una
-  // sustancia da dos (descomposición) y el calor sale con los productos (exotérmica): una reacción, dos etiquetas, y una
-  // descomposición que no absorbe calor. AWRI («Fermentation temperature»): la fermentación libera calor y sobre 35 °C las
-  // levaduras sufren y la fermentación se puede detener; Winemaker: sin pérdidas, un mosto subiría unos 25 °C. Ica es el
-  // mayor productor de uva para pisco y su mosto fermenta en tanques con la temperatura vigilada (estudios en Redalyc).
-  // Ojo: la chicha de materia-y-energia usa la misma ecuación para contar moléculas, no su calor. La pregunta va al
-  // aluminio de los fuegos artificiales (chispas blancas: Scientific American, «Pyrotechnics»): adición y exotérmica.
-  // Sin el horno de cal (Predice), el metano (Mira), la termita ni la fotosíntesis (ejemplos).
-  // Revisión del Escribidor Escribano (28 nov): «se mide su temperatura todos los días» no estaba en las fuentes; pasa a
-  // «se vigila su temperatura», que es lo que dicen.
-  const FERM = MB.balancear('C6H12O6 -> C2H5OH + CO2').coefs, ALOX = MB.balancear('Al + O2 -> Al2O3').coefs;
+  // «En el mundo» de la idea 2. Mesa (1 dic, delegado): sale el mosto del pisco (alcohol, tema que la app evita); entra
+  // el calentador de manos. El hierro en polvo se junta con el oxígeno del aire en un solo producto, el óxido de hierro
+  // (adición), y el calor sale con ese producto (exotérmica); como el oxígeno es un reactivo, la bolsita no se calienta
+  // mientras su empaque está cerrado. Fuentes: HowStuffWorks, «How Disposable Hand Warmers Work» (hierro en polvo, agua,
+  // sal, carbón activado y vermiculita; el aire inicia la reacción al abrir el empaque); The Weather Network, «How hand
+  // warmers work» (sin oxígeno la reacción se detiene). La ecuación va en palabras, sin coeficientes: el balance del
+  // hierro que se oxida es el Mira de la idea 3. La pregunta va a la leche de magnesia contra el ácido del estómago
+  // (neutralización: doble desplazamiento y exotérmica), con coeficientes del motor. Sin el horno de cal (Predice), el
+  // metano (Mira), la termita, el HCl con NaOH ni la fotosíntesis (ejemplos), ni el agua oxigenada (Predice de la idea 3).
+  // Hecho nuevo en la app (grep de calentador y manos).
+  const MAG = MB.balancear('Mg(OH)2 + HCl -> MgCl2 + H2O').coefs;
+  const coefT = k => (k === 1 ? '' : `${k} `);
   const MUNDO_CLA = {
-    hecho: 'El mosto del pisco se calienta solo al fermentar',
+    hecho: 'Los calentadores de manos se calientan solos al abrirlos',
     parrafos: [
-      'En las bodegas de Ica, el jugo de uva recién exprimido, que se llama mosto, fermenta en tanques durante varios días antes de destilarse para hacer pisco. Mientras fermenta, el mosto burbujea y se calienta solo, aunque nadie lo ponga al fuego.',
-      ['Las levaduras convierten el azúcar de la uva en alcohol y en dióxido de carbono, que es el gas de las burbujas:',
-        { linea: [`C₆H₁₂O₆ → ${FERM[1]} C₂H₅OH + ${FERM[2]} CO₂ + calor`] },   // sin violeta: el coeficiente se estrena en la idea 3
-        'Una sola sustancia forma dos, así que es una descomposición, y el calor sale con los productos, así que además es exotérmica.'],
-      'Si ese calor no se va, el mosto puede pasar de 35 °C, y a esa temperatura las levaduras sufren y la fermentación se puede detener. Por eso, mientras el mosto fermenta, en la bodega se vigila su temperatura y se enfría si hace falta.',
+      'Los calentadores de manos son bolsitas que se venden en un empaque sellado y que, al abrirlo, se calientan solas durante varias horas. Por dentro llevan hierro en polvo con un poco de agua, sal y carbón, y el hierro empieza a reaccionar con el oxígeno del aire.',
+      ['El hierro y el oxígeno se juntan en un solo producto, el óxido de hierro, y el calor sale junto con ese producto:',
+        { linea: ['hierro + oxígeno → óxido de hierro + calor'] },
+        'Dos sustancias forman una, así que es una adición, y como el calor está escrito con los productos, además es exotérmica.'],
+      'El oxígeno es uno de los reactivos, por eso el empaque no deja pasar el aire: mientras está cerrado, la reacción no empieza y la bolsita se queda fría. Si se encierra otra vez en una bolsa que no deja pasar el aire, la reacción se detiene.',
     ],
     pregunta: {
-      texto: `En los fuegos artificiales, el polvo de aluminio arde con chispas blancas: ${ALOX[0]} Al + ${ALOX[1]} O₂ → ${ALOX[2]} Al₂O₃ + calor. ¿Cómo se clasifica esta reacción?`,
+      // Mesa (1 dic, delegado): otra situación, con otra forma: un ácido y una base intercambian parejas.
+      texto: `La leche de magnesia calma la acidez del estómago: ${coefT(MAG[0])}Mg(OH)₂ + ${coefT(MAG[1])}HCl → ${coefT(MAG[2])}MgCl₂ + ${coefT(MAG[3])}H₂O + calor. ¿Cómo se clasifica esta reacción?`,
       opciones: [
-        { id: 'c', texto: 'Adición y exotérmica', correcta: true },
-        { id: 'endo', texto: 'Adición y endotérmica, porque hay que encenderla', error: 'QM-CALOR-INICIO',
-          siFuera: 'La forma está bien, porque dos sustancias forman una. Pero que haga falta una chispa para empezar no la vuelve endotérmica: lo que decide es dónde está escrito el calor, y aquí sale con los productos.' },
-        { id: 'descomp', texto: 'Descomposición, porque el metal se deshace en polvo blanco', error: 'QM-CLASIF-REVES',
-          siFuera: 'Es cierto que el metal brillante desaparece y queda un polvo blanco, pero la flecha va de dos sustancias a una sola. Sería una descomposición si una sustancia formara varias, y aquí pasa lo contrario.' },
-        { id: 'simple', texto: 'Desplazamiento simple, porque entra un elemento suelto', error: 'QM-CLASIF',
-          siFuera: 'Es cierto que el aluminio entra suelto, pero no toma el lugar de nadie: en un desplazamiento simple el elemento suelto saca a otro de un compuesto, y aquí los dos reactivos son elementos.' },
+        { id: 'c', texto: 'Doble desplazamiento y exotérmica', correcta: true },
+        { id: 'adicion', texto: 'Adición y exotérmica, porque el remedio y el ácido se juntan', error: 'QM-CLASIF',
+          siFuera: 'Es cierto que entran dos sustancias y que el calor sale. Pero no forman una sola: salen dos, el MgCl₂ y el agua, porque los dos compuestos intercambiaron sus parejas.' },
+        { id: 'simple', texto: 'Desplazamiento simple y exotérmica, porque el magnesio cambia de pareja', error: 'QM-CLASIF',
+          siFuera: 'Es cierto que el magnesio pasa a unirse con el cloro. Pero no entra suelto, sino dentro de un compuesto, y el otro compuesto también cambia de pareja: el desplazamiento es doble.' },
+        { id: 'alivio', texto: 'Doble desplazamiento y endotérmica, porque alivia el ardor', error: 'QM-CALOR-SENSACION',
+          siFuera: 'La forma está bien, porque los dos compuestos intercambian parejas. Pero que el remedio alivie el ardor no dice nada del calor de la reacción: está escrito con los productos, así que sale.' },
       ],
-      porque: 'Dos sustancias, el aluminio y el oxígeno, forman una sola, el Al₂O₃, así que es una adición. El calor está escrito con los productos porque sale de la reacción, y por eso es exotérmica aunque haya que encenderla.',
+      porque: 'Dos compuestos intercambian sus parejas: el magnesio pasa al cloro y el hidrógeno del ácido, al OH, así que es un doble desplazamiento. El calor está con los productos, y por eso es exotérmica.',
     },
-    fuente: 'Calor de la fermentación: Australian Wine Research Institute (AWRI); chispas de aluminio: Scientific American, «Pyrotechnics».',
+    fuente: 'Calentadores de manos: HowStuffWorks, «How Disposable Hand Warmers Work»; The Weather Network, «How hand warmers work».',
   };
 
   const clasif = {
