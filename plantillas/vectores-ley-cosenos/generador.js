@@ -13,7 +13,8 @@
  * Convención de academia: cos 37° = 4/5 y cos 53° = 3/5 (triángulo 3-4-5, aproximado).
  * Todos los números se eligen para que R² sea entero: R sale como entero o como a√b.
  * No hay informe de ideas erróneas sobre vectores: los errores son hipótesis nuestras salvo
- * sumar o restar módulos como números (parcial: E8 y M2 de docs/investigacion/).
+ * sumar o restar módulos como números (parcial: E8 y M2 de docs/investigacion/) y VE-diferencia-con-mas (parcial desde
+ * el encargo 3, 1 dic 2026: la resta hecha como suma de Barniol y Zavala 2014, ficha BF02, llevada a la fórmula).
  * Notación (docs/plan-calidad.md, contrato, punto 5): el vector lleva flecha (A⃗, |A⃗ + B⃗|) y su módulo no
  * (A = 5 N, R² = A² + B² + 2AB·cos θ); en el reemplazo numérico el coseno se ve: 2·5·3·cos 37° = 2·5·3·(0,8).
  */
@@ -27,7 +28,9 @@
   'use strict';
   const E8 = 'docs/investigacion/estatica-energia-ideas-erroneas.md';
   const M2 = 'docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
+  // Barniol y Zavala (2014), PRSTPER 10, 010121; anotado en el informe transversal (encargo 3, 1 dic 2026).
+  const RESPALDO = { 'VE-diferencia-con-mas': ['parcial', 'docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md'] };
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESPALDO[id] ? RESPALDO[id][0] : 'hipotesis', fuente: RESPALDO[id] ? RESPALDO[id][1] : null });
   const p = (id, valor, explicacion, fuente) => ({ id, valor, explicacion, respaldo: 'parcial', fuente });
 
   // Coseno de academia como fracción [num, den]: así R² sale exacto.
