@@ -36,7 +36,8 @@
  * Datos (docs/plan-calidad.md §3, punto 13): la definición de múltiplo, el conteo hasta N, los principios con d̊, los
  * criterios, el ciclo, los pesos y la ecuación de pago; nunca el paso hecho ni la respuesta.
  * Errores: los códigos AT-* de la teoría de la unidad (hipótesis de aula, sin medir; tabla «Divisibilidad (19 nov)» de
- * docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md). La trampa 18 de
+ * docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md). Desde el encargo 3, la suma de cifras llevada a otro
+ * divisor (AT-CRITERIO-SUMA-7 y AT-CRITERIO-SUMA fuera del 9) es parcial: Zazkis y Campbell (1996a). La trampa 18 de
  * docs/clasificacion/trampas-admision-unmsm/aritmetica-algebra.md respalda los del resto por exceso.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
@@ -77,6 +78,11 @@
   const h = (id, valor, explicacion, fmt = f0, fuente = null) =>
     (valor === undefined || valor === null || (typeof valor === 'number' && (!Number.isFinite(valor) || valor < 0)) ? null
       : { id, clave: String(fmt(valor)), texto: String(fmt(valor)), explicacion, respaldo: 'hipotesis', fuente });
+  // Llevar la suma de cifras a un divisor donde no sirve (7, 11, 13, 4…): Zazkis y Campbell (1996a) lo
+  // documentan en entrevistas a futuros profesores de primaria de Canadá, sin cifra. Respaldo parcial
+  // (encargo 3, 1 dic 2026); el uso de AT-CRITERIO-SUMA con el 9 (tomar la última cifra) sigue siendo hipótesis.
+  const ZC = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';   // ficha BR16
+  const hz = (id, valor, explicacion) => { const e = h(id, valor, explicacion); return e && { ...e, respaldo: 'parcial', fuente: ZC }; };
 
   // ---- Datos que se repiten (herramientas, no el paso hecho) ----
   const D = {
@@ -384,7 +390,7 @@
       correcta: ok,
       errores: [
         d !== 5 && h('AT-CRITERIO-ULTIMA', (N % 10) % d, `Bien mirar las últimas cifras. Pero entre ${d} no basta la última: ${d === 8 ? 'cuentan tres' : 'cuentan dos'}.`),
-        h('AT-CRITERIO-SUMA', sumaCifras(N) % d, `Bien no dividir todo. Pero sumar las cifras sirve entre 3 y 9, no entre ${d}.`),
+        hz('AT-CRITERIO-SUMA', sumaCifras(N) % d, `Bien no dividir todo. Pero sumar las cifras sirve entre 3 y 9, no entre ${d}.`),
         h('AT-CRITERIO-MEZCLA', dos % d, `Bien mirar las dos últimas cifras. Pero se leen como el número ${N % 100}, no ${Math.floor(N / 10) % 10} + ${N % 10}.`),
         d === 8 && h('AT-CRITERIO-DECENA', (N % 100) % 8, 'Bien mirar las últimas cifras. Pero entre 8 cuentan las tres últimas, no dos.'),
         d === 5 && h('AT-CRITERIO-NUEVE', N % 9, 'Bien no dividir todo. Pero eso es el resto entre 9; entre 5 basta la última cifra.'),
@@ -545,7 +551,7 @@
       datos: [D.pesos, D.p11, D.negativo],
       correcta: ok,
       errores: [
-        h('AT-CRITERIO-SUMA-7', sumaCifras(N) % 11, 'Bien mirar las cifras. Pero sumarlas todas sirve entre 9; entre 11 se suman y se restan alternando.'),
+        hz('AT-CRITERIO-SUMA-7', sumaCifras(N) % 11, 'Bien mirar las cifras. Pero sumarlas todas sirve entre 9; entre 11 se suman y se restan alternando.'),
         h('AT-PESO-SIGNO', mod(-w, 11), 'Bien alternar. Pero desde las unidades: las unidades se suman y las decenas se restan.'),
         h('AT-CRITERIO-ULTIMA', N % 10 % 11, 'Bien empezar por las unidades. Pero entre 11 cuentan todas las cifras.'),
       ],
@@ -565,7 +571,7 @@
       datos: [D.pesos, D.p7, D.negativo],
       correcta: ok,
       errores: [
-        h('AT-CRITERIO-SUMA-7', sumaCifras(N) % 7, 'Bien no dividir todo. Pero sumar las cifras sirve entre 9; entre 7 cada lugar pesa distinto.'),
+        hz('AT-CRITERIO-SUMA-7', sumaCifras(N) % 7, 'Bien no dividir todo. Pero sumar las cifras sirve entre 9; entre 7 cada lugar pesa distinto.'),
         h('AT-PESO-ORDEN', mod(orden, 7), 'Bien los pesos 1, 3 y 2. Pero se cuentan desde las unidades, no desde la izquierda.'),
         h('AT-PESO-SIN-REDUCIR', w, `Bien los pesos: ${w}. Pero un resto entre 7 es menor que 7: falta reducir.`),
         h('AT-CRITERIO-ALTERNA', mod(alt, 7), 'Bien no dividir todo. Pero alternar signos es del 11; entre 7 los pesos son 1, 3, 2…'),
@@ -591,7 +597,7 @@
       datos: [D.pesos, D.p11, `${raya(lleno)}: la cifra borrada ☐ va de 0 a 9`],
       correcta: ok,
       errores: [
-        suma !== null && h('AT-CRITERIO-SUMA-7', suma, 'Bien que todo sume un múltiplo de 11. Pero entre 11 las cifras se suman y se restan alternando.'),
+        suma !== null && hz('AT-CRITERIO-SUMA-7', suma, 'Bien que todo sume un múltiplo de 11. Pero entre 11 las cifras se suman y se restan alternando.'),
         h('AT-CRITERIO-RESTO', resto, `Bien la cuenta sin la cifra borrada: deja ${resto}. Pero la cifra tiene que compensarlo.`),
         h('AT-CONTEO', (ok + 1) % 10, 'Bien la regla del 11. Pero con esa cifra la cuenta no da 0 ni un múltiplo de 11.'),
         signo !== null && h('AT-PESO-SIGNO', signo, `Bien alternar. Pero la cifra borrada lleva peso ${pesoA > 0 ? '+1' : '−1'}: con el signo cambiado sale ${signo}.`),
@@ -617,7 +623,7 @@
       datos: [D.pesos, d === 7 ? D.p7 : D.p13, `${raya(patron)}: numeral de cifras ${[...patron].join(', ').replace(/, ([^,]+)$/, ' y $1')}`],
       correcta: ok,
       errores: [
-        h('AT-CRITERIO-SUMA-7', unica(a => sumaCifras(con(a)) % d === 0), `Bien buscar un múltiplo de ${d}. Pero sumar las cifras sirve entre 9.`),
+        hz('AT-CRITERIO-SUMA-7', unica(a => sumaCifras(con(a)) % d === 0), `Bien buscar un múltiplo de ${d}. Pero sumar las cifras sirve entre 9.`),
         h('AT-CRITERIO-ALTERNA', unica(a => mod(pesar(con(a), 11), d) === 0), `Bien usar pesos. Pero alternar signos es del 11; entre ${d} los pesos son otros.`),
         h('AT-PESO-ORDEN', unica(izq), 'Bien los pesos. Pero se cuentan desde las unidades, no desde la izquierda.'),
         h('AT-PESO-OTRO', unica(a => mod(pesar(con(a), otro), d) === 0), `Bien pesar cada lugar. Pero esos son los pesos del ${otro}, no los del ${d}.`),

@@ -81,7 +81,7 @@ test('niveles: cada idea llega a nivel de examen, y las preguntas de San Marcos 
 });
 
 // Los códigos son los de la teoría de la unidad (hipótesis) y están en la tabla «Divisibilidad» del informe.
-test('cada error usa un código de la teoría, es hipótesis, empieza por lo que hizo bien y está en la tabla del informe', () => {
+test('cada error usa un código de la teoría, es hipótesis (salvo la suma de cifras fuera del 9: parcial), empieza por lo que hizo bien y está en la tabla del informe', () => {
   const teoria = fs.readFileSync(require.resolve('../../contenido/teoria/aritmetica/divisibilidad.js'), 'utf8');
   const informe = fs.readFileSync(require.resolve('../../docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md'), 'utf8');
   const tabla = informe.slice(informe.indexOf('## Divisibilidad (19 nov)'));
@@ -90,7 +90,9 @@ test('cada error usa un código de la teoría, es hipótesis, empieza por lo que
   const vistos = new Set();
   for (let s = 0; s < 1500; s++) for (const a of gen.generar(s).alternativas.filter(x => x.error)) {
     assert.ok(deLaTeoria.has(a.error.id), `semilla ${s}: ${a.error.id} no es de la teoría`);
-    assert.equal(a.error.respaldo, 'hipotesis');
+    const sumaFuera = a.error.id === 'AT-CRITERIO-SUMA-7' || (a.error.id === 'AT-CRITERIO-SUMA' && /sumar las cifras sirve entre 3 y 9/.test(a.error.explicacion));
+    assert.equal(a.error.respaldo, sumaFuera ? 'parcial' : 'hipotesis', `semilla ${s}: ${a.error.id}`);
+    if (sumaFuera) assert.match(a.error.fuente, /aritmetica-razonamiento-ideas-erroneas/);
     assert.match(a.error.explicacion, /^Bien/, `semilla ${s}: ${a.error.explicacion}`);
     assert.ok(a.error.explicacion.split(/\s+/).length <= 30, a.error.explicacion);
     vistos.add(a.error.id);
