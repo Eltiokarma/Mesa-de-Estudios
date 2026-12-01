@@ -46,7 +46,9 @@
   'use strict';
   const ID = 'cambios-materia';
   const FMA = 'docs/investigacion/quimica-materia-nomenclatura-organica-ideas-erroneas.md';
-  const err = (id, explicacion) => (/^MA\d/.test(id)
+  // QM-SUBINDICE: parcial por el encargo 3 (1 dic 2026), es NO1/ES11 visto en partículas (Casado y Raviolo 2005;
+  // Salame y Casino 2021, tabla 2); docs/investigacion/quimica-materia-nomenclatura-organica-ideas-erroneas.md.
+  const err = (id, explicacion) => (/^MA\d/.test(id) || id === 'QM-SUBINDICE'
     ? { id, explicacion, respaldo: 'parcial', fuente: FMA } : { id, explicacion, respaldo: 'hipotesis', fuente: null });
   const e = (valor, id, explicacion) => ({ valor, ...err(id, explicacion) });
   const v = P.v;
