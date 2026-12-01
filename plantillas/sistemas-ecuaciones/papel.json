@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "básico",
       "enunciado": "Un terreno rectangular tiene 60 m² de área y 34 m de perímetro. Escribe una ecuación de segundo grado cuyas raíces sean el largo y el ancho del terreno, y halla esas medidas.",
       "respuesta": "x² − 17x + 60 = 0; el largo mide 12 m y el ancho, 5 m.",
@@ -16,6 +17,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "básico",
       "enunciado": "Una vereda de 1,5 m de ancho rodea un jardín rectangular, pegada a sus cuatro lados, y ocupa 75 m². Halla el perímetro del jardín.",
       "respuesta": "44 m.",
@@ -28,6 +30,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["algebra.sistemas-de-ecuaciones"],
       "nivel": "intermedio",
       "enunciado": "Ana y Luis son albañiles y se ayudaron a construir sus casas. Ana trabajó 18 jornadas en total, entre su casa y la de Luis. En la casa de Ana se trabajaron 16 jornadas, sumando las de los dos. Por cada jornada en la casa del otro, Ana cobra S/ 90 y Luis, S/ 120. Al final, lo que cada uno le debía al otro era lo mismo. ¿Cuántas jornadas trabajó Ana en su propia casa y cuánto le debía Ana a Luis?",
       "respuesta": "10 jornadas; S/ 720.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["algebra.sistemas-de-ecuaciones"],
       "nivel": "intermedio",
       "enunciado": "En el mercado se compraron 20 frutas entre mangos de S/ 6, paltas de S/ 4 y plátanos de S/ 1, y se pagó S/ 70. Se compró por lo menos una fruta de cada tipo. ¿De cuántas maneras se pudo hacer la compra? ¿Cuál es la mayor cantidad posible de mangos?",
       "respuesta": "De 3 maneras; a lo más 7 mangos.",
@@ -54,6 +58,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["algebra.sistemas-de-ecuaciones"],
       "nivel": "intermedio",
       "enunciado": "Halla todos los valores de m para los que el sistema x + y = 6, x·y = m + 1 no tiene ninguna solución con x e y reales.",
       "respuesta": "m ∈ ⟨8; +∞⟩.",
@@ -66,6 +71,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "intermedio",
       "enunciado": "Si x₁ y x₂ son las raíces de x² − 3x − 2 = 0, halla una ecuación de segundo grado cuyas raíces sean x₁² y x₂².",
       "respuesta": "x² − 13x + 4 = 0.",
@@ -78,6 +84,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["algebra.sistemas-de-ecuaciones"],
       "nivel": "intermedio",
       "enunciado": "Los números reales x e y cumplen 4ˣ · 8ʸ = 2¹⁸ y x = 3y. Halla x + y.",
       "respuesta": "8.",
@@ -90,6 +97,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["algebra.matrices-y-determinantes"],
       "nivel": "avanzado",
       "enunciado": "Resuelve por la regla de Cramer y halla z: x + y + z = 1; 2x + 3y + 4z = 5; 4x + 9y + 16z = 25.",
       "respuesta": "z = 3.",
@@ -102,6 +110,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["algebra.matrices-y-determinantes"],
       "nivel": "avanzado",
       "enunciado": "Sea A la matriz de filas (1; 4) y (0; 2). Halla la traza de A + A² + A³ + A⁴.",
       "respuesta": "34.",
@@ -114,6 +123,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["algebra.valor-absoluto-y-radicales"],
       "nivel": "intermedio",
       "enunciado": "La producción semanal de un taller es P(t) = 300 − a·|t − 8| chompas, donde t es la semana y a es un número positivo. En la semana 2 produjo 252 chompas. ¿Cuántas producirá en la semana 13?",
       "respuesta": "260 chompas.",

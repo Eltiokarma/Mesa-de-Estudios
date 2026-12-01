@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "básico",
       "enunciado": "En una granja hay 3 gallinas por cada conejo. Llama g al número de gallinas y c al número de conejos. a) Escribe la ecuación que relaciona g y c. b) Si hay 14 conejos, ¿cuántas gallinas hay?",
       "respuesta": "a) g = 3c. b) 42 gallinas.",
@@ -21,6 +22,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "básico",
       "enunciado": "Escribe en símbolos y calcula el valor para el número 8: a) el triple de un número, disminuido en 4; b) el triple, de un número disminuido en 4.",
       "respuesta": "a) 3x − 4, que vale 20. b) 3(x − 4), que vale 12.",
@@ -38,6 +40,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "básico",
       "enunciado": "Resuelve 5x − 4 = 2x + 11 y comprueba tu respuesta.",
       "respuesta": "x = 5.",
@@ -53,6 +56,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "intermedio",
       "enunciado": "Halla todas las soluciones de 3x² = 12x.",
       "respuesta": "x = 0 y x = 4.",
@@ -70,6 +74,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "intermedio",
       "enunciado": "Resuelve (x − 2)(x − 6) = 5.",
       "respuesta": "x = 1 y x = 7.",
@@ -87,6 +92,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "intermedio",
       "enunciado": "Hoy Carmen tiene 40 años. Dentro de 8 años, su edad será el doble de la edad de su sobrina Lía. ¿Cuántos años tiene Lía hoy?",
       "respuesta": "16 años.",
@@ -102,6 +108,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["algebra.ecuaciones-lineales-y-cuadraticas"],
       "nivel": "intermedio",
       "enunciado": "La edad de un padre excede en 26 años a la de su hijo. Dentro de 4 años, la edad del padre será el triple de la del hijo. ¿Qué edad tiene cada uno hoy?",
       "respuesta": "El padre, 35 años; el hijo, 9.",
@@ -119,6 +126,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.planteo-de-ecuaciones"],
       "nivel": "intermedio",
       "enunciado": "Dos ciclistas salen a la vez de dos pueblos separados por 90 km, uno hacia el otro, a 20 km/h y a 25 km/h. ¿Después de cuánto tiempo se encuentran y a qué distancia del pueblo del primero?",
       "respuesta": "A las 2 horas, a 40 km del pueblo del primero.",
@@ -134,6 +142,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.planteo-de-ecuaciones"],
       "nivel": "avanzado",
       "enunciado": "Un bus sale de un terminal a 60 km/h. Dos horas después, por la misma carretera y en el mismo sentido, sale un auto a 90 km/h. ¿Cuánto tarda el auto en alcanzar al bus y a qué distancia del terminal?",
       "respuesta": "4 horas después de salir el auto, a 360 km del terminal.",
@@ -150,6 +159,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.planteo-de-ecuaciones"],
       "nivel": "avanzado",
       "enunciado": "Un comerciante mezcla arroz de S/ 4 el kilo con arroz de S/ 6 el kilo para obtener 50 kilos que vende a S/ 4,80 el kilo, sin ganar ni perder. ¿Cuántos kilos usa de cada uno?",
       "respuesta": "30 kilos del de S/ 4 y 20 kilos del de S/ 6.",

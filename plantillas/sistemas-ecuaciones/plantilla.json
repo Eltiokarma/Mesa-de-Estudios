@@ -8,6 +8,7 @@
     "algebra.matrices-y-determinantes",
     "algebra.valor-absoluto-y-radicales"
   ],
+  "rehacer": ["algebra.ecuaciones-lineales-y-cuadraticas"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

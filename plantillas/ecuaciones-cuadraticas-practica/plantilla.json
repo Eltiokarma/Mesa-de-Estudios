@@ -1,0 +1,21 @@
+{
+  "id": "ecuaciones-cuadraticas-practica",
+  "titulo": "Ecuaciones de primer y segundo grado",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.ecuaciones-lineales-y-cuadraticas"
+  ],
+  "temas": [
+    "Ecuación de primer grado",
+    "Planteo de ecuaciones",
+    "Ecuación cuadrática y discriminante",
+    "Propiedades de las raíces",
+    "Interpretación geométrica"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

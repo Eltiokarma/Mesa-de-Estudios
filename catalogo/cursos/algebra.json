@@ -90,7 +90,7 @@
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": ["algebra.productos-notables"],
-      "plantillas": ["traductor-enunciados", "sistemas-ecuaciones"],
+      "plantillas": ["ecuaciones-cuadraticas-practica", "traductor-enunciados", "sistemas-ecuaciones"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {

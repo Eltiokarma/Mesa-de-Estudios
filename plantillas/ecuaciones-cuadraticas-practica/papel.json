@@ -1,0 +1,87 @@
+{
+  "titulo": "Ecuaciones de primer y segundo grado: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La ecuación es 6x + 12 = 3x + 30. ¿Cuánto vale x? Datos: Sumar o restar lo mismo en los dos lados no cambia las soluciones. Multiplicar o dividir los dos lados entre un mismo número distinto de 0 no cambia las soluciones. Alternativas: A) 2   B) 14   C) −6   D) 18   E) 6",
+      "respuesta": "E) 6",
+      "pasos": [
+        "Se quita 3x y 12 de los dos lados: 3x = 18.",
+        "Se divide entre 3: x = 6."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La ecuación es x² = −4x. ¿Qué conjunto tiene todas sus soluciones reales? Datos: Sumar o restar lo mismo en los dos lados no cambia las soluciones. Un producto vale 0 si alguno de sus factores vale 0. Alternativas: A) {0}   B) {−4; 0}   C) {−4}   D) {−4; 4}   E) {0; 4}",
+      "respuesta": "B) {−4; 0}",
+      "pasos": [
+        "x² + 4x = 0 da x(x + 4) = 0.",
+        "Cada factor vale 0: {−4; 0}."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La ecuación es (x + 3)² = 25. ¿Qué conjunto tiene todas sus soluciones? Datos: Si u² = d con d > 0, entonces u = √d o u = −√d. Sumar o restar lo mismo en los dos lados no cambia las soluciones. Alternativas: A) {−2; 8}   B) {2}   C) {−8; 2}   D) {22}   E) {−28; 22}",
+      "respuesta": "C) {−8; 2}",
+      "pasos": [
+        "x + 3 vale 5 o −5.",
+        "Se despeja: {−8; 2}."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La ecuación es 3x² + 9x − 12 = 0. ¿Cuántas raíces reales tiene? Datos: Δ = b² − 4ac: Δ > 0, dos raíces reales; Δ = 0, una doble; Δ < 0, ninguna real. Alternativas: A) Infinitas raíces   B) Una raíz doble   C) Dos raíces reales   D) Ninguna raíz real",
+      "respuesta": "C) Dos raíces reales",
+      "pasos": [
+        "Δ = 9² − 4 · 3 · (−12) = 225.",
+        "Dos raíces reales."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La ecuación es 2x² + 6x − 36 = 0. ¿Cuánto vale el producto de sus dos raíces? Datos: En ax² + bx + c = 0: x₁ + x₂ = −b/a. En ax² + bx + c = 0: x₁ · x₂ = c/a. Alternativas: A) −3   B) 18   C) 3   D) −36   E) −18",
+      "respuesta": "E) −18",
+      "pasos": [
+        "El producto es c/a, con c = −36 y a = 2.",
+        "−36/2 = −18."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un taller vende chompas a S/ 60 cada una. Hacer cada una le cuesta S/ 35, y paga S/ 600 fijos al mes. ¿Cuántas debe vender en un mes para ganar S/ 1400? Datos: Ganancia = ingreso − costo; el costo es el fijo más lo que cuesta cada unidad. Sumar o restar lo mismo en los dos lados no cambia las soluciones. Multiplicar o dividir los dos lados entre un mismo número distinto de 0 no cambia las soluciones. Alternativas: A) 56   B) 32   C) 80   D) 2 000",
+      "respuesta": "C) 80",
+      "pasos": [
+        "Cada una deja S/ 25: 25n − 600 = 1400.",
+        "25n = 2000, así que n = 80."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un cuadro de 30 cm por 40 cm lleva un marco del mismo ancho x en todo su borde, y todo junto ocupa 1824 cm². ¿Cuánto mide x? Datos: Área de un rectángulo: largo · ancho. El marco suma x a cada lado: dos veces x en cada medida. Fórmula general, con a ≠ 0: x = (−b ± √(b² − 4ac))/(2a). Alternativas: A) 8 cm   B) 4 cm   C) 48 cm   D) 38 cm   E) −39 cm",
+      "respuesta": "B) 4 cm",
+      "pasos": [
+        "(30 + 2x)(40 + 2x) = 1824: 4x² + 140x − 624 = 0.",
+        "x = 4 o x = −39; un ancho es positivo: 4 cm."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un terreno rectangular tiene 46 m de perímetro y 130 m² de área. ¿Cuánto mide su largo, el lado mayor? Datos: Con suma s y producto p, las raíces cumplen x² − sx + p = 0. Perímetro de un rectángulo: 2(largo + ancho). Área de un rectángulo: largo · ancho. (x + m)(x + n) = x² + (m + n)x + mn. Alternativas: A) 10 m   B) 23 m   C) 13 m   D) 33 m",
+      "respuesta": "C) 13 m",
+      "pasos": [
+        "Largo + ancho = 46/2 = 23; largo · ancho = 130: x² − 23x + 130 = 0.",
+        "Las raíces son 10 y 13: el largo mide 13 m."
+      ]
+    }
+  ]
+}

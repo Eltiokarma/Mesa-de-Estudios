@@ -95,7 +95,9 @@
     }
     return out;
   }
-  const anchoPesa = (d, v) => T.ancho(conUnidad(d, v), TAM, 700) + 10;
+  // datos.pesaAncha (1 dic 2026, Ecuaciones de primer y segundo grado): la pesa un poco más ancha, para que su número
+  // quepa dentro del trapecio (con + 10 el rótulo sobresale de la cara de arriba). Opcional: las demás unidades no cambian.
+  const anchoPesa = (d, v) => T.ancho(conUnidad(d, v), TAM, 700) + (d && d.pesaAncha ? 18 : 10);
   // Reparte los objetos en filas de a lo más el ancho del platillo (la de abajo, primero).
   function filas(objs) {
     const r = [[]]; let w = 0;

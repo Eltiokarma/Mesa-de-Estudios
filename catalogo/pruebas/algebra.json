@@ -343,6 +343,30 @@
     "TAL-BN-SINC-olvida-el-numero-de-b": {
       "respaldo": "hipotesis",
       "describe": "Da solo el número combinatorio C(n, k) y olvida el número que trae b, elevado a k"
+    },
+    "TAL-COSTO-FIJO-olvida-el-fijo": {
+      "respaldo": "hipotesis",
+      "describe": "Olvida el costo fijo al plantear la ganancia"
+    },
+    "TAL-COSTO-FIJO-resta-el-fijo": {
+      "respaldo": "hipotesis",
+      "describe": "Resta el costo fijo a la ganancia en vez de sumarlo al despejar"
+    },
+    "TAL-PIDE-divide-entre-el-precio": {
+      "respaldo": "hipotesis",
+      "describe": "Divide entre el precio de venta, no entre lo que deja cada unidad"
+    },
+    "TAL-PERIMETRO-usa-el-perimetro": {
+      "respaldo": "hipotesis",
+      "describe": "Usa el perímetro entero como suma del largo y el ancho"
+    },
+    "TAL-SIGNO-SUMA-signo-de-la-suma": {
+      "respaldo": "hipotesis",
+      "describe": "Pone la suma de las raíces con signo + en x² − sx + p"
+    },
+    "TAL-PRODUCTO-cruza-suma-y-producto": {
+      "respaldo": "hipotesis",
+      "describe": "Cruza la suma y el producto al armar la ecuación"
     }
   },
   "pares": [
@@ -2324,6 +2348,138 @@
             "texto": "18",
             "valor": 18,
             "error": "BLO-no-eleva-el-numero"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lc-01",
+      "plantilla": "ecuaciones-cuadraticas-practica",
+      "unidad": "algebra.ecuaciones-lineales-y-cuadraticas",
+      "mide": "Planteo con costo fijo: la ganancia es lo que deja cada unidad por la cantidad, menos el costo fijo (San Marcos 2021 y 2023-I, otros números)",
+      "A": {
+        "enunciado": "Una lavandería cobra S/ 10 por cada lavado; cada lavado le cuesta S/ 5 en agua y detergente, y el alquiler del local es S/ 1500 al mes. ¿Cuántos lavados necesita en un mes para ganar S/ 1000?",
+        "datos": {
+          "modelo": {
+            "pv": 10,
+            "cu": 5,
+            "F": 1500,
+            "G": 1000
+          }
+        },
+        "opciones": [
+          {
+            "texto": "200",
+            "valor": 200,
+            "error": "TAL-COSTO-FIJO-olvida-el-fijo"
+          },
+          {
+            "texto": "500",
+            "valor": 500,
+            "correcta": true
+          },
+          {
+            "texto": "−100",
+            "valor": -100,
+            "error": "TAL-COSTO-FIJO-resta-el-fijo"
+          },
+          {
+            "texto": "250",
+            "valor": 250,
+            "error": "TAL-PIDE-divide-entre-el-precio"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una imprenta cobra S/ 8 por cada afiche; cada afiche le cuesta S/ 3 en papel y tinta, y el alquiler de la máquina es S/ 900 al mes. ¿Cuántos afiches necesita en un mes para ganar S/ 1100?",
+        "datos": {
+          "modelo": {
+            "pv": 8,
+            "cu": 3,
+            "F": 900,
+            "G": 1100
+          }
+        },
+        "opciones": [
+          {
+            "texto": "40",
+            "valor": 40,
+            "error": "TAL-COSTO-FIJO-resta-el-fijo"
+          },
+          {
+            "texto": "250",
+            "valor": 250,
+            "error": "TAL-PIDE-divide-entre-el-precio"
+          },
+          {
+            "texto": "400",
+            "valor": 400,
+            "correcta": true
+          },
+          {
+            "texto": "220",
+            "valor": 220,
+            "error": "TAL-COSTO-FIJO-olvida-el-fijo"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lc-02",
+      "plantilla": "ecuaciones-cuadraticas-practica",
+      "unidad": "algebra.ecuaciones-lineales-y-cuadraticas",
+      "mide": "Ecuación con la suma y el producto de sus raíces: el largo y el ancho suman la mitad del perímetro (San Marcos 2022, otros números)",
+      "A": {
+        "enunciado": "Una huerta rectangular está cercada con 30 m de malla y ocupa 54 m². ¿Qué ecuación tiene por raíces el largo y el ancho de la huerta?",
+        "datos": {
+          "modelo": {
+            "P": 30,
+            "A": 54
+          }
+        },
+        "opciones": [
+          {
+            "texto": "x² − 30x + 54 = 0",
+            "error": "TAL-PERIMETRO-usa-el-perimetro"
+          },
+          {
+            "texto": "x² + 15x + 54 = 0",
+            "error": "TAL-SIGNO-SUMA-signo-de-la-suma"
+          },
+          {
+            "texto": "x² − 15x + 54 = 0",
+            "correcta": true
+          },
+          {
+            "texto": "x² − 54x + 15 = 0",
+            "error": "TAL-PRODUCTO-cruza-suma-y-producto"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una huerta rectangular está cercada con 26 m de malla y ocupa 40 m². ¿Qué ecuación tiene por raíces el largo y el ancho de la huerta?",
+        "datos": {
+          "modelo": {
+            "P": 26,
+            "A": 40
+          }
+        },
+        "opciones": [
+          {
+            "texto": "x² − 13x + 40 = 0",
+            "correcta": true
+          },
+          {
+            "texto": "x² − 40x + 13 = 0",
+            "error": "TAL-PRODUCTO-cruza-suma-y-producto"
+          },
+          {
+            "texto": "x² − 26x + 40 = 0",
+            "error": "TAL-PERIMETRO-usa-el-perimetro"
+          },
+          {
+            "texto": "x² + 13x + 40 = 0",
+            "error": "TAL-SIGNO-SUMA-signo-de-la-suma"
           }
         ]
       }

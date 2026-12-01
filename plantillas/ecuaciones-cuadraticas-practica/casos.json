@@ -1,0 +1,247 @@
+{
+  "plantilla": "ecuaciones-cuadraticas-practica",
+  "nota": "Un caso por tipo (24 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa correcta.",
+  "verificacion": "Script aparte (1 dic 2026, python3 con sympy, fuera del repo: scratchpad de la sesión, e10/algebra/cuentas-practica.py con los casos volcados), que no usa el generador ni el núcleo: lee el enunciado que ve el alumno, arma la ecuación con sympy y la resuelve (solve, expand, coeficientes): la alternativa marcada es la única que cumple en los 24 casos.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "balanza",
+        "tipo": "fracciones"
+      },
+      "esperado": {
+        "texto": "24"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "balanza",
+        "tipo": "parametro"
+      },
+      "esperado": {
+        "texto": "k = 8"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "balanza",
+        "tipo": "parentesis"
+      },
+      "esperado": {
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "balanza",
+        "tipo": "despejar"
+      },
+      "esperado": {
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "planteo",
+        "tipo": "edades"
+      },
+      "esperado": {
+        "texto": "5 años"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "planteo",
+        "tipo": "utilidad"
+      },
+      "esperado": {
+        "texto": "70"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "planteo",
+        "tipo": "consecutivos"
+      },
+      "esperado": {
+        "texto": "32"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "planteo",
+        "tipo": "por-cada"
+      },
+      "esperado": {
+        "texto": "P = 7J"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "dividir-entre-x",
+        "tipo": "repetido"
+      },
+      "esperado": {
+        "texto": "{4; 7}"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "dividir-entre-x",
+        "tipo": "producto-numero"
+      },
+      "esperado": {
+        "texto": "{3; 8}"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "dividir-entre-x",
+        "tipo": "trinomio"
+      },
+      "esperado": {
+        "texto": "{4; 7}"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "dividir-entre-x",
+        "tipo": "kx"
+      },
+      "esperado": {
+        "texto": "{0; 4}"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "completar-cuadrado",
+        "tipo": "general"
+      },
+      "esperado": {
+        "texto": "{1; 3/2}"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "completar-cuadrado",
+        "tipo": "marco"
+      },
+      "esperado": {
+        "texto": "5 cm"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "completar-cuadrado",
+        "tipo": "completar"
+      },
+      "esperado": {
+        "texto": "{−3; 5}"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "completar-cuadrado",
+        "tipo": "cuad-igual"
+      },
+      "esperado": {
+        "texto": "{−9; 5}"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "discriminante",
+        "tipo": "signos"
+      },
+      "esperado": {
+        "texto": "Dos, para cualquier k"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "discriminante",
+        "tipo": "k-mas-menos"
+      },
+      "esperado": {
+        "texto": "k = −30 o k = 30"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "discriminante",
+        "tipo": "k-doble"
+      },
+      "esperado": {
+        "texto": "1"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "discriminante",
+        "tipo": "cuantas"
+      },
+      "esperado": {
+        "texto": "Una raíz doble"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "suma-producto",
+        "tipo": "rectangulo"
+      },
+      "esperado": {
+        "texto": "16 m"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "suma-producto",
+        "tipo": "cuadrados"
+      },
+      "esperado": {
+        "texto": "x² − 13x + 36 = 0"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "suma-producto",
+        "tipo": "producto"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 21,
+      "entrada": {
+        "idea": "suma-producto",
+        "tipo": "suma"
+      },
+      "esperado": {
+        "texto": "9"
+      }
+    }
+  ]
+}
