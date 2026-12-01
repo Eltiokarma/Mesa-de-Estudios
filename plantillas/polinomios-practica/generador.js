@@ -18,8 +18,10 @@
  *   grados               ga (1) · gr (1) · es-polinomio (2; cuántos n dan exponentes enteros no negativos) · parametro
  *                        (3; el GA dado con exponentes en función de n, San Marcos 2026-I) · relativos (3; GR(x) y GR(y)
  *                        dados, piden el GA)
- *   completo-ordenado    total (1) · ceros (2) · homogeneo (2) · parametros (3; completo y ordenado con exponentes por
- *                        hallar)
+ *   completo-ordenado    total (1; casillas al escribirlo con ceros) · ceros (2; casillas con 0) · homogeneo (2) ·
+ *                        parametros (3; completo y ordenado con exponentes por hallar). Mesa (1 dic, d1-completo):
+ *                        completo pide coeficientes distintos de 0 (convención de la app, A-CONV-001); poner 0 en las
+ *                        potencias que faltan se llama «escribir con ceros» y no lo vuelve completo.
  *   igualdad             mn (1) · nulo (2) · tres (2; letras repartidas a los dos lados) · sistema (3; a(x + p) +
  *                        b(x − q) idéntico a un binomio)
  *   operaciones          grado (1; grado de Pᵏ · Q) · coef (2; un coeficiente de un producto) · suma-coef (2; la suma de
@@ -115,10 +117,11 @@
     ga: 'Grado absoluto (GA): el mayor de los grados de los términos',
     gr: 'Grado relativo a una letra, GR(x) o GR(y): el mayor exponente de esa letra',
     expo: 'En un polinomio, cada exponente de una letra es un entero mayor o igual que 0',
-    completo: 'Completo: aparece cada potencia de x, desde la del grado hasta x⁰',
+    // Mesa (1 dic, d1-completo): las mismas dos líneas que la teoría (algebra.polinomios, DC.completo y DC.cero).
+    completo: 'Completo: cada potencia de x, desde la del grado hasta x⁰, con coeficiente distinto de 0',
     ordenado: 'Ordenado: los exponentes de x solo bajan o solo suben',
     homog: 'Homogéneo: todos sus términos tienen el mismo grado',
-    cero: 'Una potencia que falta se escribe con coeficiente 0',
+    cero: 'Escribir con ceros: la potencia que falta va con coeficiente 0',
     ident: 'Idénticos (≡): el mismo coeficiente en cada potencia de x',
     nulo: 'Idénticamente nulo (≡ 0): todos sus coeficientes valen 0',
     dist: 'k(x + p) = kx + kp, con k y p números',
@@ -526,16 +529,17 @@
     const n = rng.entero(3, 11), m = rng.entero(2, Math.min(5, n));
     if (n === 5 && m === 3) return null;   // x⁵ − 3x² + 1, la predicción
     return {
-      enunciado: [`Un polinomio en x de grado ${n} tiene ${m} términos escritos.`], pregunta: ['Si se completa, ¿cuántos términos tendrá?'], datos: [D.completo, D.cero],
+      // Mesa (1 dic, d1-completo): antes «Si se completa, ¿cuántos términos tendrá?»; m ≤ n, así que nunca es completo.
+      enunciado: [`Un polinomio en x de grado ${n} tiene ${m} términos.`], pregunta: ['Si se escribe con ceros, ¿cuántas casillas ocupa?'], datos: [D.cero],
       correcta: n + 1,
       errores: [
         en('PO9', n, t => `Bien contar de x${sup(n)} hacia abajo. Pero falta la casilla de x⁰; sin ella quedan ${t}.`),
-        en('PO1', m, t => `Bien los ${t} escritos. Pero completar agrega los de coeficiente 0.`),
+        en('PO1', m, t => `Bien los ${t} términos. Pero escrito con ceros también lleva una casilla con 0 por cada potencia que falta.`),
         en('TAL-FALTAN', n + 1 - m, t => `Bien contadas las casillas vacías, ${t}. Pero piden el total.`),
-        en('TAL-COMPLETO', m + 1, t => `Bien agregar algo. Pero completar no es agregar un término: ${t} no alcanza.`),
+        en('TAL-COMPLETO', m + 1, t => `Bien agregar algo. Pero escribir con ceros no es agregar un término: ${t} no alcanza.`),
         en('TAL-X0-DOBLE', n + 2, t => `Bien la casilla de x⁰. Pero se cuenta una vez: de x${sup(n)} a x⁰ no hay ${t}.`),
       ],
-      solucion: [[`Una casilla por potencia, de x${sup(n)} a x⁰.`], [`${n} + 1 = `, Tr(f(n + 1)), ' términos.']],
+      solucion: [[`Una casilla por potencia, de x${sup(n)} a x⁰.`], [`${n} + 1 = `, Tr(f(n + 1)), ' casillas.']],
       _datos: { n, m },
     };
   }
@@ -545,12 +549,13 @@
     exps.sort((a, b) => b - a);
     const ts = exps.map(x => [noCero(rng, -6, 7), x, 0]), bien = n + 1 - m;
     return {
-      enunciado: [`Se tiene el polinomio ${polXY(ts)}.`], pregunta: ['¿Cuántos términos de coeficiente 0 hay que agregarle para que quede completo?'], datos: [D.completo, D.cero],
+      // Mesa (1 dic, d1-completo): antes «¿Cuántos términos de coeficiente 0 hay que agregarle para que quede completo?».
+      enunciado: [`Se tiene el polinomio ${polXY(ts)}.`], pregunta: ['Si se escribe con ceros, ¿cuántas casillas llevan 0?'], datos: [D.cero],
       correcta: bien,
       errores: [
-        en('TAL-PIDE', n + 1, t => `Bien: completo tendría ${t} términos. Pero piden cuántos ceros se agregan.`),
+        en('TAL-PIDE', n + 1, t => `Bien: escrito con ceros ocupa ${t} casillas. Pero piden cuántas llevan 0.`),
         en('TAL-X0', exps.includes(0) ? bien + 1 : bien - 1, t => (exps.includes(0) ? `Bien contar las potencias que faltan. Pero x⁰ ya está escrito; contarlo otra vez da ${t}.` : `Bien las potencias con x que faltan. Pero también falta la de x⁰; sin ella quedan ${t}.`)),
-        en('PO1', m, t => `Bien los ${t} términos escritos. Pero piden los que faltan.`),
+        en('PO1', m, t => `Bien los ${t} términos escritos. Pero piden las casillas que llevan 0.`),
         en('TAL-COMPLETO', 1, () => 'Bien agregar un cero. Pero va un 0 por cada potencia que falta, no uno solo.'),
       ],
       solucion: [[`De x${sup(n)} a x⁰ hay ${n + 1} casillas; ${m} tienen número.`], [`${n + 1} − ${m} = `, Tr(f(bien)), '.']],
@@ -574,6 +579,8 @@
       _datos: { g, b1 },
     };
   }
+  // Mesa (1 dic, d1-completo): los coeficientes 2, −1, 5 y 7 no son 0 y el término independiente es 7: completo también
+  // con la convención de la app.
   function parametros(rng) {
     const p = rng.entero(0, 2), s = rng.entero(1, 4), crec = rng.entero(0, 1) === 1;
     const a = 3 - p, c = 1 + s, bien = a * c;

@@ -36,7 +36,7 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Se tiene el polinomio −4x⁶ + 3x⁴. ¿Cuántos términos de coeficiente 0 hay que agregarle para que quede completo? Datos: Completo: aparece cada potencia de x, desde la del grado hasta x⁰. Una potencia que falta se escribe con coeficiente 0. Alternativas: A) 5   B) 4   C) 1   D) 2   E) 7",
+      "enunciado": "Se tiene el polinomio −4x⁶ + 3x⁴. Si se escribe con ceros, ¿cuántas casillas llevan 0? Datos: Escribir con ceros: la potencia que falta va con coeficiente 0. Alternativas: A) 5   B) 4   C) 1   D) 2   E) 7",
       "respuesta": "A) 5",
       "pasos": [
         "De x⁶ a x⁰ hay 7 casillas; 2 tienen número.",

@@ -293,7 +293,7 @@
       "enunciado": "¿Cuántos términos tiene un polinomio completo y ordenado de grado 9? Y si un polinomio completo tiene 21 términos, ¿de qué grado es?",
       "respuesta": "Tiene 10 términos. El de 21 términos es de grado 20.",
       "pasos": [
-        "Completo quiere decir que están todos los exponentes, del 9 al 0: x⁹, x⁸, …, x, y el término independiente (x⁰).",
+        "Completo quiere decir que están todos los exponentes, del 9 al 0, cada uno con coeficiente distinto de 0: x⁹, x⁸, …, x, y el término independiente (x⁰).",
         "Del 9 al 0 hay 10 números: 10 términos.",
         "Al revés, con 21 términos los exponentes van del 20 al 0: grado 20."
       ],
@@ -596,7 +596,7 @@
       "enunciado": "Divide x⁴ − 2x³ + 4x − 3 entre x² − x + 2 con la división clásica (o con Horner).",
       "respuesta": "Cociente x² − x − 3 y resto 3x + 3.",
       "pasos": [
-        "Dividendo completo: x⁴ − 2x³ + 0x² + 4x − 3. Primer término del cociente: x⁴ ÷ x² = x². Se resta x²(x² − x + 2) = x⁴ − x³ + 2x² y queda −x³ − 2x² + 4x − 3.",
+        "Dividendo escrito con ceros: x⁴ − 2x³ + 0x² + 4x − 3. Primer término del cociente: x⁴ ÷ x² = x². Se resta x²(x² − x + 2) = x⁴ − x³ + 2x² y queda −x³ − 2x² + 4x − 3.",
         "Siguiente: −x³ ÷ x² = −x. Se resta −x(x² − x + 2) = −x³ + x² − 2x y queda −3x² + 6x − 3.",
         "Siguiente: −3x² ÷ x² = −3. Se resta −3(x² − x + 2) = −3x² + 3x − 6 y queda 3x + 3, de grado menor que el divisor: es el resto.",
         "Control: (x² − x + 2)(x² − x − 3) + 3x + 3 = x⁴ − 2x³ + 4x − 3."
