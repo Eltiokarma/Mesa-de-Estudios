@@ -319,8 +319,8 @@
   // «Así se resuelve»: otras ciudades y productos, con las mismas cuentas de «Ahora tú» (una resta de dos barras).
   const CTX_MIXTO = [
     { c: ['Ayaviri', 'Lampa'], prod: 'queso' }, { c: ['Yunguyo', 'Pomata'], prod: 'papa' },
-    { c: ['Ilave', 'Acora'], prod: 'lana' }, { c: ['Putina', 'Moho'], prod: 'quinua' },
-  ];
+    { c: ['Chucuito', 'Acora'], prod: 'lana' }, { c: ['Putina', 'Moho'], prod: 'quinua' },
+  ];  // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»)
   const AFIRMA = {
     juliaca: { texto: 'Juliaca vendió más en 2025', estado: { marcas: { j25: 'i', p25: 'd' } }, dice: 'Lo respalda el gráfico: 88 > 82', ok: true },
     ambas: { texto: 'Las dos ferias crecieron', estado: { texto: 'i', marcas: { p24: 'd', p25: 'i', j24: 'd', j25: 'i' } }, dice: 'Lo respaldan el texto y el gráfico', ok: true },
@@ -329,7 +329,8 @@
   // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14 (Minedu, 2019, ECE 2018 de 2.º de secundaria: el 16,8 % explicó
   // un mapa por su parecido con una cabeza). Tipo 4 de «Ahora tú»: qué información trae el gráfico que el texto no da.
   function queAporta(s) {
-    const r = azar(s + 700), ciudades = [['Ilave', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][Math.floor(s / 4) % 3];
+    // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»).
+    const r = azar(s + 700), ciudades = [['Chucuito', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][Math.floor(s / 4) % 3];
     const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
     const datos = { titulo: `Venta de lana: ${ciudades[0]} y ${ciudades[1]}`, texto: 'En 2025 hubo más ferias en la región. Las dos ciudades vendieron más lana que en 2024.', barras: [{ id: 'a1', nombre: `${ciudades[0]} 24`, valor: a1 }, { id: 'a2', nombre: `${ciudades[0]} 25`, valor: a2 }, { id: 'b1', nombre: `${ciudades[1]} 24`, valor: b1 }, { id: 'b2', nombre: `${ciudades[1]} 25`, valor: b2 }], min: 0, max: 90, unidad: ' t', fuente: 'Datos inventados' };
     return {
@@ -422,7 +423,8 @@
     ahoraTu: {
       generar(s) {
         if (s % 4 === 3) return queAporta(s);   // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14
-        const r = azar(s), ciudades = [['Ilave', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][s % 3];
+        // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»).
+        const r = azar(s), ciudades = [['Chucuito', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][s % 3];
         const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
         const cual = s % 2, [x1, x2, nom] = cual ? [b1, b2, ciudades[1]] : [a1, a2, ciudades[0]];
         const otro = cual ? a2 : b2;
