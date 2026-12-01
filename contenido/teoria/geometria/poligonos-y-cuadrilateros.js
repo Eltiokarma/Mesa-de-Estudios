@@ -93,7 +93,10 @@
   // Entre dos igualdades, «y» o una flecha (un «·» se leía como otra igualdad).
   const Y = '   y   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros.
-  const junto = x => (typeof x === 'string' ? x.replace(/ /g, ' ') : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
+  // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
+  // después de «=». Los separadores (Y) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === Y ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   const fig = (datos, estado = {}) => ({ pieza: GO, datos, estado });
   const RAD = Math.PI / 180;
   const NO_ESC = ' El dibujo no está a escala.';
@@ -302,7 +305,7 @@
   EJ1.push({ nivel: 1, titulo: 'Un polígono de veinte lados',
     enunciado: 'Un polígono convexo tiene 20 lados. ¿Cuánto suman sus ángulos interiores?',
     datos: [D_S],
-    solucion: [{ texto: ['Se reemplaza n = ', nO(20), ':'], ecuacion: junto(['S = (', nO(20), ' − 2) · 180° = 18 · 180° = ', dF('3 240°')]) }],
+    solucion: [{ texto: ['Se reemplaza n = ', nO(20), ':'], ecuacion: [junto('S ='), ' ', ...junto(['(', nO(20), ' − 2) · 180° = 18 · 180° = ', dF('3 240°')])] }],
     respuesta: [dF('3 240°')] });
   EJ1.push({ nivel: 1, titulo: 'De los triángulos a los lados',
     enunciado: 'Desde un vértice de un polígono convexo, las diagonales lo parten en 7 triángulos. ¿Cuántos lados tiene el polígono?',
@@ -334,13 +337,13 @@
     enunciado: 'Un terreno convexo de 7 lados tiene cinco esquinas de 130° cada una. Las otras dos miden igual. ¿Cuánto mide cada una de esas dos?',
     datos: [D_S],
     solucion: [{ texto: ['Las siete esquinas suman (', nO(7), ' − 2) · 180° = 900°; las cinco iguales, 5 · 130° = 650°.'] },
-      { texto: 'Lo que queda se reparte entre las dos:', ecuacion: junto(['(900° − 650°) ÷ 2 = 250° ÷ 2 = ', dF('125°')]) }],
+      { texto: 'Lo que queda se reparte entre las dos:', ecuacion: [junto('(900° − 650°) ÷ 2 ='), ' ', ...junto(['250° ÷ 2 = ', dF('125°')])] }],
     respuesta: [dF('125°'), ' cada una'] });
   EJ1.push({ nivel: 2, titulo: 'Un cuadrilátero con x',
     figura: fig(figAngulos(4, { A: '80°', B: '100°', C: '2x + 10°', D: 'x + 20°' }, { P: [[0, 0], [5.4, 0], [4.9, 3.4], [0.8, 3.0]], sinEscala: true, alt: 'Un cuadrilátero ABCD con 80° en A, 100° en B, 2x + 10° en C y x + 20° en D.' })),
     enunciado: `En el cuadrilátero convexo ABCD, m∠A = 80°, m∠B = 100°, m∠C = 2x + 10° y m∠D = x + 20°. ¿Cuánto mide m∠C?${NO_ESC}`,
     datos: [D_CUAD],
-    solucion: [{ texto: 'Los cuatro suman 360°:', ecuacion: junto(['80° + 100° + (2x + 10°) + (x + 20°) = 360°', '   →   ', '3x + 210° = 360°', '   →   ', 'x = 50']) },
+    solucion: [{ texto: 'Los cuatro suman 360°:', ecuacion: [junto('80° + 100° + (2x + 10°) + (x + 20°)'), ' ', junto('= 360°'), '   →   ', junto('3x + 210° = 360°'), '   →   ', junto('x = 50')] },
       { texto: 'Se reemplaza x en m∠C:', ecuacion: junto(['m∠C = 2 · 50° + 10° = ', dF('110°')]) }],
     respuesta: [junto('m∠C = '), dF('110°')] });
 
@@ -359,7 +362,7 @@
     enunciado: 'Un polígono convexo tiene 3 lados más que otro. Entre los dos, sus ángulos interiores suman 1 980°. ¿Cuántos lados tiene el polígono menor?',
     alternativas: ['9', '5', '4', '6', '11'],
     datos: [D_S],
-    solucion: [{ texto: ['Si el menor tiene n lados, el otro tiene n + 3:'], ecuacion: junto(['(n − 2) · 180° + (n + 1) · 180° = 1 980°']) },
+    solucion: [{ texto: ['Si el menor tiene n lados, el otro tiene n + 3:'], ecuacion: [junto('(n − 2) · 180° + (n + 1) · 180°'), ' ', junto('= 1 980°')] },
       { texto: 'Se divide entre 180°:', ecuacion: junto(['2n − 1 = 11', '   →   ', 'n = ', dF('6')]) },
       { texto: '9 es el mayor (6 + 3). 4 sale de usar n · 180° en cada uno; 5, de usar (n − 1) · 180°; 11 es 1 980° ÷ 180°.' }],
     respuesta: [dF('6 lados')] });
@@ -369,7 +372,7 @@
     alternativas: ['80°', '160°', '100°', '40°', '200°'],
     datos: [D_CUAD, D_TRI, D_BIS],
     fuente: 'Modelo de San Marcos 2025-I (pregunta 35).',
-    solucion: [{ texto: 'C y D suman lo que falta para 360°:', ecuacion: junto('m∠C + m∠D = 360° − 70° − 90° = 200°') },
+    solucion: [{ texto: 'C y D suman lo que falta para 360°:', ecuacion: [junto('m∠C + m∠D ='), ' ', junto('360° − 70° − 90° = 200°')] },
       { texto: 'En el triángulo CED están las mitades de C y de D:', ecuacion: junto(['m∠CED = 180° − 200° ÷ 2 = 180° − 100° = ', dF('80°')]) },
       { texto: '100° es la suma de las dos mitades; 200°, la de C y D enteros; 160°, la de A y B sin partir; 40°, la mitad de 80°.' }],
     respuesta: [junto('m∠CED = '), dF('80°')] });
@@ -387,7 +390,7 @@
     alternativas: ['2 520°', '4 680°', '2 160°', '2 880°', '2 340°'],
     datos: [D_TRIS, D_S],
     solucion: [{ texto: 'Con 2n lados salen 2n − 2 triángulos; la diferencia es n:', ecuacion: junto(['(2n − 2) − (n − 2) = n = 14']) },
-      { texto: 'Se reemplaza n = 14 en la suma:', ecuacion: junto(['S = (14 − 2) · 180° = 12 · 180° = ', dF('2 160°')]) },
+      { texto: 'Se reemplaza n = 14 en la suma:', ecuacion: [junto('S ='), ' ', ...junto(['(14 − 2) · 180° = 12 · 180° = ', dF('2 160°')])] },
       { texto: '2 520° es 14 · 180° (sin restar 2); 2 880° es la suma con 18 lados; 4 680°, la del doble (28 lados); 2 340°, la de 15.' }],
     respuesta: [dF('2 160°')] });
 
@@ -2200,7 +2203,7 @@
     datos: [D_ROMBO, D_VEC, D_EQL, D_ISO],
     solucion: [{ texto: 'BA = BE: en △ABE, m∠ABE = 96° − 60° = 36° y los otros dos miden (180° − 36°) ÷ 2 = 72°.' },
       { texto: 'm∠BCD = 84°: en △DCE, m∠ECD = 24° y los otros dos miden 78°.' },
-      { texto: 'Alrededor de E, los cuatro ángulos dan una vuelta:', ecuacion: junto(['m∠AED = 360° − 72° − 60° − 78° = ', dF('150°')]) },
+      { texto: 'Alrededor de E, los cuatro ángulos dan una vuelta:', ecuacion: [junto('m∠AED ='), ' ', ...junto(['360° − 72° − 60° − 78° = ', dF('150°')])] },
       { texto: '72° es m∠AEB; 78°, m∠CED; 60°, el del equilátero; 96° copia el ángulo B.' }],
     respuesta: [junto('m∠AED = '), dF('150°')] });
   EJ5.push({ nivel: 3, titulo: 'Dos cuadrados encajados',

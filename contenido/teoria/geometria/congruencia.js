@@ -104,7 +104,10 @@
   // Entre dos igualdades, «y» o una flecha (un «·» se leía como otra igualdad; auditoría de Triángulos, B2).
   const Y = '   y   ', FL = '   →   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros.
-  const junto = x => (typeof x === 'string' ? x.replace(/ /g, ' ') : Array.isArray(x) ? x.map(junto) : x);
+  // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
+  // después de «=». Los separadores (Y, FL) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === Y || x === FL ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   const fig = (datos, estado = {}) => ({ pieza: GO, datos, estado });
   const RAD = Math.PI / 180;
   const D_CRIT = 'Criterios de congruencia: LAL (el ángulo entre los dos lados), ALA (el lado entre los dos ángulos) y LLL.';
@@ -409,9 +412,9 @@
     figura: fig(unT(porALA(8, 50, 70), { A: aH('A', '50°'), C: aH('C', '60°') }, { AB: { texto: '8 cm', color: 'o' } }, { alt: 'Triángulo ABC con AB de 8 cm, un ángulo de 50° en A y otro de 60° en C. El triángulo DEF tiene esas mismas tres medidas.' })),
     enunciado: 'En △ABC y △DEF: m∠A = m∠D = 50°, m∠C = m∠F = 60° y AB = DE = 8 cm. ¿Son congruentes? ¿Por qué criterio?',
     datos: [D_CRIT, D_SUMA],
-    solucion: [{ texto: 'AB no queda entre los ángulos A y C. Saco el tercer ángulo, que es el mismo en los dos:', ecuacion: junto('m∠B = m∠E = 180° − 50° − 60° = 70°') },
+    solucion: [{ texto: 'AB no queda entre los ángulos A y C. Saco el tercer ángulo, que es el mismo en los dos:', ecuacion: [junto('m∠B = m∠E ='), ' ', junto('180° − 50° − 60° = 70°')] },
       { texto: 'Ahora AB queda entre los ángulos A y B, y DE entre D y E: ángulo, lado, ángulo.' }],
-    respuesta: ['Sí, por ', dF('ALA'), ', con m∠B = m∠E = 70°'] });
+    respuesta: ['Sí, por ', dF('ALA'), ', con ', junto('m∠B = m∠E = 70°')] });
   EJ1.push({ nivel: 2, titulo: '¿Qué ángulo falta?',
     figura: fig(unT(porLAL(8, 6, 55), { A: { marcas: 1 }, B: { marcas: 2 }, C: { marcas: 3 } }, { AB: { llave: 1, color: 'o' }, AC: { llave: 2, color: 'i' } },
       { alt: 'Triángulo ABC con los lados AB y AC marcados como dato y sus tres ángulos sin medida: un arco en A, dos en B y tres en C.', abajo: 1.2 })),
@@ -3525,10 +3528,10 @@
               { tipo: 'pide', texto: 'Piden el perímetro: la suma de los tres lados.' },
               { tipo: 'datos', texto: `Se sabe la hipotenusa, ${h} cm, y los ángulos: 30°, 60° y 90°.` },
               { tipo: 'regla', texto: 'En el notable de 30° y 60°, los lados son k (frente a 30°), k√3 (frente a 60°) y 2k (la hipotenusa).' },
-              { tipo: 'cuentas', texto: `2k = ${h} cm: k = ${k}. Los catetos miden ${k} cm y ${k}√3 cm.`, ecuacion: junto(['perímetro = ', `${k} + ${k}√3 + ${h} = `, dF(`${3 * k} + ${k}√3 cm`)]) },
+              { tipo: 'cuentas', texto: `2k = ${h} cm: k = ${k}. Los catetos miden ${k} cm y ${k}√3 cm.`, ecuacion: [junto('perímetro ='), ' ', ...junto([`${k} + ${k}√3 + ${h} = `, dF(`${3 * k} + ${k}√3 cm`)])] },
               { tipo: 'sentido', texto: `Unos ${f(3 * k + k * S3)} cm: un poco más que el doble de la hipotenusa.` },
             ],
-            respuesta: ['Perímetro = ', dF(`${3 * k} + ${k}√3 cm`)],
+            respuesta: junto(['Perímetro = ', dF(`${3 * k} + ${k}√3 cm`)]),
           };
         }
         const k = r.ent(2, 9), dado = r.de([0, 1]), L = [3 * k, 4 * k][dado];

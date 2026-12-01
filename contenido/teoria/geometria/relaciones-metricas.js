@@ -52,8 +52,9 @@
   const RL = '   ·   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros.
   // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
-  // después de «=». Los separadores Y, FL y RL quedan con espacios normales: por ahí sí se parte la línea.
-  const junto = x => (typeof x === 'string' ? (x === Y || x === FL || x === RL ? x : x.replace(/ /g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
+  // después de «=». Los separadores (Y, FL, RL) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === Y || x === FL || x === RL ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   const GO = 'geo-objeto';
   const figO = (datos, estado = {}) => ({ pieza: GO, datos, estado });
   const NO_ESC = ' El dibujo no está a escala.';

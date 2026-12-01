@@ -121,7 +121,10 @@
   // Entre dos igualdades fuera de la regla, «y» (un «·» se leía como otra igualdad; auditoría, B2).
   const Y = '   y   ', COMA = ',   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros.
-  const junto = x => (typeof x === 'string' ? x.replace(/ /g, ' ') : Array.isArray(x) ? x.map(junto) : x);
+  // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
+  // después de «=». Los separadores (SEP, Y, COMA) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === SEP || x === Y || x === COMA ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   const fig = datos => ({ pieza: GO, datos, estado: {} });
   const RAD = Math.PI / 180;
   // Línea guía (cabos de la Etapa 4, 19 nov; pendiente de la auditoría y del lector en frío: «rótulos que solo van en el
@@ -2330,7 +2333,7 @@
     enunciado: 'En el triángulo ABC, m∠B = 3x + 5° y m∠C = x + 5°. El ángulo entre la altura AH y la bisectriz AF mide 25°. ¿Cuánto mide el ángulo BAC?',
     datos: [D_SUMA, D_ALT, D_BIS],
     solucion: [
-      { texto: 'En el triángulo ABH, con 90° en H:', ecuacion: junto('m∠BAH = 180° − 90° − (3x + 5°) = 85° − 3x') },
+      { texto: 'En el triángulo ABH, con 90° en H:', ecuacion: [junto('m∠BAH ='), ' ', junto('180° − 90° − (3x + 5°) = 85° − 3x')] },
       { texto: 'Lo que dejan B y C para A, y su mitad con la bisectriz:', ecuacion: [junto('m∠A = 170° − 4x'), '   →   ', junto('m∠BAF = 85° − 2x')] },
       { texto: 'El ángulo HAF va de la altura a la bisectriz:', ecuacion: [junto('(85° − 2x) − (85° − 3x) = 25°'), '   →   ', junto('x = 25')] },
       { texto: 'm∠B = 80° y m∠C = 30°:', ecuacion: junto(['m∠BAC = 180° − 80° − 30° = ', dF('70°')]) },

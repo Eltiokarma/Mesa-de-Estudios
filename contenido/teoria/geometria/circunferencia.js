@@ -88,7 +88,10 @@
   // Entre dos igualdades, «y» o una flecha (un «·» se leía como otra igualdad).
   const Y = '   y   ', FL = '   →   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros.
-  const junto = x => (typeof x === 'string' ? x.replace(/ /g, ' ') : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
+  // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
+  // después de «=». Los separadores (Y, FL) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === Y || x === FL ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   const fig = (datos, estado = {}) => ({ pieza: GO, datos, estado });
   const RAD = Math.PI / 180;
   const NO_ESC = ' El dibujo no está a escala.';
@@ -410,7 +413,7 @@
     datos: [D_TAN, D_PIT, 'Se toma la Tierra como una esfera de radio R = 6371 km, y la vista, como una recta.', '1 km = 1000 m.'],
     fuente: 'Radio medio de la Tierra: 6371 km (Unión Geodésica y Geofísica Internacional).',
     solucion: [{ texto: 'OT ⟂ PT: el triángulo OTP es rectángulo en T. Su hipotenusa, OP, es el radio más la altura de tus ojos, pasada a kilómetros:', ecuacion: junto(['OP = ', dI('R'), ' + 0,02 km = 6371 km + 0,02 km = 6371,02 km']) },
-      { texto: 'Pitágoras resta los cuadrados. Los dos números son casi iguales, así que casi se cancelan: queda 2 · 6371 · 0,02 + 0,02².', ecuacion: junto(['PT² = 6371,02² − ', dI('6371'), '² = 254,8404']) },
+      { texto: 'Pitágoras resta los cuadrados. Los dos números son casi iguales, así que casi se cancelan: queda 2 · 6371 · 0,02 + 0,02².', ecuacion: [junto('PT² ='), ' ', ...junto(['6371,02² − ', dI('6371'), '² = 254,8404'])] },
       { texto: ['La raíz da la distancia: es poquísimo al lado del radio, pero mucho más que los 20 m de altura.'], ecuacion: junto(['PT = √254,8404 ≈ ', dF('16 km')]) },
       { texto: '505 km mezcla metros con kilómetros; 11 km olvida el 2; 20 m es la altura del faro; 9010 km suma los cuadrados.' }],
     respuesta: ['Unos ', dF('16 km')] });
@@ -2387,7 +2390,7 @@
     },
     regla: {
       texto: 'Con el vértice dentro, el ángulo mide la semisuma de sus dos arcos. Con el vértice fuera, entre secantes o tangentes, mide la semidiferencia: lejano menos cercano, sobre 2.',
-      ecuacion: junto(['dentro: (', dO('arco AB'), ' + ', dI('arco CD'), ') ÷ 2', Y, 'fuera: (', dO('arco AB'), ' − ', dI('arco CD'), ') ÷ 2']),
+      ecuacion: ['dentro: (', dO('arco AB'), ' + ', dI('arco CD'), ') ÷ 2', Y, 'fuera: (', dO('arco AB'), ' − ', dI('arco CD'), ') ÷ 2'],
       condicion: 'adentro, AB es el arco del ángulo y CD el de su opuesto; afuera, AB es el lejano y CD el cercano.',
       dibujo: fig(figExterior(110, 30, { textoQ: '40°', alt: 'Afuera: las veredas se juntan en Q; el arco lejano AB mide 110°, el cercano CD 30° y el ángulo en Q, 40°.' })),
       voz: 'Adentro se suman; afuera, se restan. Siempre la mitad.',

@@ -110,7 +110,10 @@
   const letraF = L => dF(`${L}⁠`);
   const SEP = '   ·   ';
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros (como en razones trigonométricas).
-  const junto = x => (typeof x === 'string' ? x.replace(/ /g, ' ') : Array.isArray(x) ? x.map(junto) : x);
+  // Auditoría del 1 dic: antes cambiaba un espacio por otro espacio igual (no hacía nada) y las cadenas se partían
+  // después de «=». Los separadores (SEP) y todo tramo de varios espacios dentro de una cadena quedan con espacios
+  // normales: por ahí sí se parte la línea. Lo prueba contenido/teoria/geometria/junto.test.js.
+  const junto = x => (typeof x === 'string' ? (x === SEP ? x : x.replace(/(?<! ) (?! )/g, '\u00a0')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
   // El tramo con el color que le da la figura (la pieza lo decide por su papel), o en tinta si la figura no lo pinta.
   const pinta = (datos, nom) => { const c = PO.colorDe(datos, nom); return c ? { v: `c-${c}`, t: nom } : nom; };
   const fig = datos => ({ pieza: GO, datos, estado: {} });
@@ -242,7 +245,7 @@
       // (Ronda 2 del lector, 18 nov: con «AD = AB + BC + CD» en Datos el planteamiento venía hecho; queda la regla general.)
       datos: ['Con puntos en orden, cada medida es la suma de sus tramos.'],
       solucion: [
-        { texto: ['AD está hecho de tres tramos: ', AB, ', BC y ', CD, '.'], ecuacion: junto(['AD = ', AB, ' + BC + ', CD, ' → 3 + BC + 4 = 12']) },
+        { texto: ['AD está hecho de tres tramos: ', AB, ', BC y ', CD, '.'], ecuacion: [...junto(['AD = ', AB, ' + BC + ', CD]), ' → ', junto('3 + BC + 4 = 12')] },
         { texto: 'A los 12 km les quito los dos tramos que conozco:', ecuacion: junto(['BC = 12 − 3 − 4 = ', dF('5 km')]) },
       ],
       respuesta: ['BC = ', dF('5 km')] });
@@ -2375,7 +2378,7 @@
         { estado: { corte: 0 }, texto: 'En P, la calle forma 60° con el riel de abajo.', ecuacion: junto(['θ = ', dH('60°')]) },
         { estado: { corte: 1 }, texto: 'Correspondientes: en Q, la calle cruza con la misma inclinación.', ecuacion: junto(['correspondientes: ', dH('60°'), ' = ', dH('60°')]) },
         { estado: { corte: 2 }, texto: 'Su opuesto en Q mide 60°: es alterno interno con el de P.', ecuacion: junto(['alternos internos: ', dH('60°'), ' = ', dH('60°')]) },
-        { estado: { corte: 3 }, texto: 'Los vecinos de un cruce suman 180°: así salen los conjugados.', ecuacion: junto(['conjugados internos: ', dH('60°'), ' + ', dI('120°'), ' = 180°']) },
+        { estado: { corte: 3 }, texto: 'Los vecinos de un cruce suman 180°: así salen los conjugados.', ecuacion: ['conjugados internos: ', ...junto([dH('60°'), ' + ', dI('120°'), ' = 180°'])] },
         { estado: { corte: 4 }, texto: 'Afuera pasa lo mismo: los ocho tienen solo dos medidas.', ecuacion: junto([dH('60°'), ' y ', dI('120°')]) },
       ],
     },
