@@ -232,7 +232,9 @@
             opciones: opciones(bien, [
               { id: 'doble', valor: Q(2 * C, r), error: 'DOBLE-SEN', siFuera: 'Eso dobla el coseno. El ángulo se dobla, el valor no.' },
               { id: 'cruce', valor: Q(S * S - C * C, D), error: 'DOBLE-CRUCE', siFuera: 'La forma es la buena con el orden cambiado: va cos² θ menos sen² θ.' },
-              { id: 'signo', valor: Q(C * C + S * S, D), error: 'DOBLE-SIGNO', siFuera: 'cos² θ + sen² θ = 1 vale siempre. En el coseno doble los cuadrados se restan.' },
+              // Errores reales (1 dic, mesa er-rehacer): DOBLE-COS-MAS · BT12. Antes, cos² θ + sen² θ (DOBLE-SIGNO,
+              // hipótesis, que siempre daba 1). Es el signo cambiado de Castro y Cárcamo (2023), E54: 2cos² θ + 1.
+              { id: 'mas', valor: Q(2 * C * C + D, D), error: 'DOBLE-COS-MAS', siFuera: 'Usar el coseno doble con cos² θ está bien. Pero esa forma lleva menos, cos 2θ = 2cos² θ − 1; con más, el resultado pasa de 1.' },
             ], qt),
             solucion: { texto: 'Se usa 1 − 2 sen² θ: no hace falta el signo del coseno.', ecuacion: ['cos ', dos, ` = 1 − 2 · ${qp(Q(S, r))}² = ${qt(bien)}`] },
           };
@@ -358,13 +360,14 @@
         const esSen = sem % 2 === 0, R = Q(r[0], r[1]);
         const bien = esSen ? Q(R[1] - R[0], 2 * R[1]) : Q(R[1] + R[0], 2 * R[1]);
         const otro = esSen ? Q(R[1] + R[0], 2 * R[1]) : Q(R[1] - R[0], 2 * R[1]);
-        const sinMitad = esSen ? Q(R[1] - R[0], R[1]) : Q(R[1] + R[0], R[1]);
         const fn = esSen ? 'sen' : 'cos';
         return {
           pregunta: ['Si cos ', dosx, ` = ${qt(R)}, ¿cuánto vale `, { sup: [fn, '2'] }, ' ', x_, '?'],
           opciones: opciones(bien, [
             { id: 'signo', valor: otro, error: 'DEG-SIGNO', siFuera: `Ese es el valor de ${esSen ? 'cos²' : 'sen²'} x. Para ${fn}² x el coseno doble va con ${esSen ? 'menos' : 'más'}.` },
-            { id: 'mitad', valor: sinMitad, error: 'DEG-MITAD', siFuera: 'El numerador está bien; falta dividir entre 2.' },
+            // Errores reales (1 dic, mesa er-rehacer): DOBLE-COS-MAS · BT12. Antes, olvidar dividir entre 2 (DEG-MITAD,
+            // hipótesis). Con el coseno doble escrito con el signo cambiado (Castro y Cárcamo, 2023, E54), el cuadrado sale (R − 1)/2.
+            { id: 'mas', valor: Q(R[0] - R[1], 2 * R[1]), error: 'DOBLE-COS-MAS', siFuera: `Despejar ${fn}² x del coseno doble está bien. Pero la fórmula es cos 2x = ${esSen ? '1 − 2sen² x' : '2cos² x − 1'}; con el signo cambiado, un cuadrado sale negativo.` },
             { id: 'doble', valor: R, error: 'DEG-DOBLE', siFuera: `Eso iguala ${fn}² x con cos 2x. Sería cierto si la onda bajara hasta −1.` },
           ], qt),
           solucion: { texto: `Se baja la potencia con el coseno doble ${esSen ? 'restado' : 'sumado'}.`, ecuacion: [{ sup: [fn, '2'] }, ' ', x_, ' = ', { frac: [`1 ${esSen ? '−' : '+'} ${qp(R)}`, '2'] }, ` = ${qt(bien)}`] },
