@@ -1262,7 +1262,7 @@ const EXPS = [
   { id:'omega', corto:'Lo que va dentro del seno',
     q:`Una boya sube y baja según h = C · sen(ω · t), con h en metros y t en segundos. ¿Qué dimensión tiene ω?`,
     opts:[['a', `[ω] = ${W5.errores.multiplica}`, 'AD-multiplica', 'hipotesis'],
-          ['b', `[ω] = ${W5a.texto}`, 'AD-argumento-con-dimension', 'hipotesis'],
+          ['b', `[ω] = ${W5a.texto}`, 'AD-argumento-con-dimension', 'parcial'],
           ['c', '[ω] = 1', 'AD-omega-es-angulo', 'hipotesis'],
           ['d', `[ω] = ${W5.texto}`]],
     ok:'d',
@@ -1271,7 +1271,7 @@ const EXPS = [
     despues:() => { E.dim.revelado = true; E.crecer('dim', 1000, () => E.avisar()); },
     exp:() => `<div class="eqs"><div class="eq">[ω] · ${T_('T')} = 1 → [ω] = ${dimHTML(W5.dimension)}</div><div class="eq">[C] · 1 = ${L_('L')} → [C] = ${L_('L')}<span class="note">sen(…) es un número</span></div></div>
       <p>El hueco de ω anula el ${T_('T')} de t: el platillo queda vacío, como el número de la izquierda. Los ángulos, los senos, los logaritmos y los números sueltos (2, π, ½) no pesan nada.</p>
-      <p class="fuente">Las opciones incorrectas son hipótesis nuestras.</p>` },
+      <p class="fuente">Darle a ω la dimensión de h se parece a lo que encontraron Amos, Harris y Hutchinson (2020) con 53 universitarios de Estados Unidos: creer que las unidades de lo que va dentro del seno salen de él. Las otras opciones incorrectas son hipótesis nuestras.</p>` },
   { id:'angulo-escondido', corto:'El ángulo escondido',
     q:`${av_()} y ${bv_()} miden 5 cada uno y salen del mismo punto. ¿Qué ángulo ${th_('θ')} tienen que formar para que ${R_('a\u20D7 + b\u20D7')} mida el doble que ${D_('a\u20D7 − b\u20D7')}?`,
     datos:['|a\u20D7 + b\u20D7|² = a² + b² + 2ab·cos θ y |a\u20D7 − b\u20D7|² = a² + b² − 2ab·cos θ.', 'Valores de academia: cos 37° = 4/5, cos 53° = 3/5 y cos 60° = 1/2.'],
