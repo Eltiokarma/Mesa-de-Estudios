@@ -291,3 +291,36 @@ Códigos nuevos:
 SUMA-INCOMPLETA sigue como hipótesis de la unidad. Con este cambio, TR9 ya no recibe esas respuestas en la medición.
 
 En el banco de la prueba (`catalogo/pruebas/trigonometria.json`), `TR15-olvida-el-menos-de-menos-theta` baja de parcial a hipótesis: TR15 está entre «Lo que no tiene respaldo» (Mesa, 1 dic, delegado).
+
+## Mesa er-rehacer (1 dic 2026): distractores con errores reales, trigonometría
+
+Tarjeta `er-rehacer` del delegado de Gerson (`docs/etapa9/delegado-mesa.md`): se cambiaron solo distractores (texto,
+código y `siFuera`); ninguna respuesta correcta ni enunciado. Fichas del informe `encargo-3/B-errores-trigonometria.md`.
+Ninguna ficha trae un porcentaje fiable y ninguna muestra es de postulantes peruanos.
+
+### Códigos nuevos
+
+| Código | Error | Corrección | Fuente y nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- |
+| TRID-PIT-RESTA | Cambia la pitagórica por cos²x − sen²x = 1; con el seno dado, saca cos²θ = 1 + sen²θ | La pitagórica suma: sen²θ + cos²θ = 1 | Castro y Cárcamo (2023), *Bolema*, E19 (BT09). D | Chile, 60 alumnos de primer año de Ingeniería; sin porcentaje | **Parcial.** DOBLE-SIGNO, la confusión al revés, ya no se usa en la idea 1 de Arcos múltiples |
+| DOBLE-COS-MAS | Escribe el coseno doble con el signo cambiado: cos 2θ = 2cos²θ + 1 (o 1 + 2sen²θ) | cos 2θ = 2cos²θ − 1 = 1 − 2sen²θ | Castro y Cárcamo (2023), E54 (BT12: cos²(2x) = 2cos²x + 1). D | Chile, 60; sin porcentaje | **Parcial.** La ficha cambia a la vez argumento, potencia y signo; las opciones toman la parte del signo, con el mismo argumento. DEG-DOBLE sigue como hipótesis |
+| PEND-ORIGEN-CERO | Cree que una recta que pasa por el origen tiene pendiente cero | La pendiente es la subida entre el avance; pasar por (0; 0) solo fija la ordenada al origen | Birgin (2012), *Bolema* 26(42A), Q6, entrevistas S5 y S2 (BT05). D | Turquía, 115 alumnos de 8.º; sin porcentaje | **Parcial** |
+
+TR13 (no estima un valor sin un triángulo con medidas; Weber, 2005, BT14; parcial) ya existía y ahora lo usa una opción.
+
+### Dónde quedaron
+
+| Unidad | Lugar | Antes | Después |
+| --- | --- | --- | --- |
+| `identidades-fundamentales`, idea 1 | «Ahora tú», con el seno dado | «Restar de 1 sin cuadrados» (TRID-LINEAL, hipótesis) | ±√(c² + a²)/c, de cos²θ = 1 + sen²θ (**TRID-PIT-RESTA**, BT09). Con el coseno dado sigue TRID-LINEAL: la resta daría un cuadrado negativo y no hay opción natural |
+| `arcos-multiples`, idea 1 | «Ahora tú», cos 2θ con el seno dado | cos²θ + sen²θ (DOBLE-SIGNO, hipótesis, que siempre daba 1) | 2cos²θ + 1 (**DOBLE-COS-MAS**, BT12) |
+| `arcos-multiples`, idea 2 | «Ahora tú», cos² x o sen² x a partir de cos 2x | Olvidar dividir entre 2 (DEG-MITAD, hipótesis) | (cos 2x − 1)/2, del coseno doble con el signo cambiado (**DOBLE-COS-MAS**, BT12) |
+| `recta-en-el-plano`, idea 4 | «Ahora tú», pendiente por dos puntos, cuando la recta pasa por el origen (unas 4 de cada 100 semillas) | La suma de coordenadas (DIST-SIGNO) | «0» (**PEND-ORIGEN-CERO**, BT05). En las demás semillas sigue DIST-SIGNO |
+| `circunferencia-trigonometrica`, idea 2 | «Predice»: ¿cuál es mayor, cos 100° o cos 170°? | «Son iguales: los dos están en el II» (TRCT-COPIA, hipótesis) | «No se sabe sin una tabla o calculadora» (**TR13**, BT14) |
+
+### Lo que no encajó
+
+- **BT12 completo** (cambiar a la vez argumento y potencia) no tiene una pregunta donde salga con los números de la
+  unidad; se usó la parte del signo.
+- **BT05 en la teoría de `geometria-analitica`, idea 2**, no se tocó: es de geometría y la tarjeta pedía la de
+  trigonometría.

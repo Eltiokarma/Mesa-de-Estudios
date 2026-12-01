@@ -491,3 +491,41 @@ La mesa decidió recodificar las opciones de «GE13 usado por GE14» (arriba). S
 GE13 (contar caras o cubitos visibles) ya no aparece en la teoría de estas dos unidades.
 
 También en el banco de la prueba (`catalogo/pruebas/geometria.json`), GE22 baja de parcial a hipótesis (Mesa, 1 dic, delegado).
+
+## Mesa er-rehacer (1 dic 2026): distractores con errores reales, geometría
+
+Tarjeta `er-rehacer` del delegado de Gerson (`docs/etapa9/delegado-mesa.md`): se cambiaron solo distractores (texto,
+código y `siFuera`); ninguna respuesta correcta ni enunciado. Fichas del informe `encargo-3/B-errores-geometria.md`.
+Ninguna población es de postulantes peruanos; las cifras son de esa tarea y esa muestra.
+
+### Códigos nuevos
+
+| Código | Error | Corrección | Fuente y nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- |
+| GE-PC-solo-lados | Define el cuadrado solo por sus lados iguales: acepta como cuadrado un rombo que no tiene ángulos rectos | El cuadrado pide cuatro lados iguales **y** cuatro ángulos rectos | Fujita y Jones (2007), *Research in Mathematics Education* 9, Q2 (BG09). D-espejo | Escocia, futuros maestros: 80 de las 98 definiciones incorrectas omitieron los ángulos | **Parcial.** La cifra mide definiciones escritas, no la tarea de nombrar un rombo; por eso no sube a documentado. GE-PC-solo-rectos es la omisión contraria y sigue como hipótesis |
+| GE-SIM-axial-por-central | Se pide la simetría respecto de un punto O y refleja en una recta que pasa por O (cambia una sola coordenada) | Respecto de O cambian las dos: P′ = 2O − P, y O es el punto medio de PP′ | Moravcová y otros (2021), *ERIES* 14(1), tabla 6 (BG10). D | República Checa, unos 1500 participantes de varios niveles; sin porcentaje conjunto | **Parcial.** GE-SIM2 (la confusión al revés) sigue como hipótesis |
+| GE-AN-sin-ordenada | Escribe la recta como y = mx (con la pendiente bien) aunque no pase por el origen | Reemplazar el punto dado para hallar el término independiente | Birgin (2012), *Bolema* 26(42A), Q7, figura 1c (BG19). D | Turquía, 115 alumnos de 8.º; sin porcentaje | **Parcial** |
+
+### Dónde quedaron
+
+| Unidad | Lugar | Antes | Después |
+| --- | --- | --- | --- |
+| `poligonos-y-cuadrilateros`, idea 5 | «En el mundo» (la hoja doblada) | «Sus diagonales se cortan en su punto medio» (GE-PC-medio, hipótesis) | «Al cortar la tira dejó de ser rectángulo y pasó a ser cuadrado» (**GE10**, BG04) |
+| `poligonos-y-cuadrilateros`, idea 5 | «Ahora tú», el nombre más preciso: cuatro lados de 6 cm y un ángulo de 50° | «cuadrado» con GE-PC18 | «cuadrado» con **GE-PC-solo-lados** (BG09) y su `siFuera` |
+| `poligonos-y-cuadrilateros`, idea 5 | «Ahora tú», el nombre más preciso, cuando la respuesta es «cuadrado» | «rectángulo» y «rombo» con GE10 | Con **GE-PC17** (nombre menos preciso). Corrección de código: quien cree que el cuadrado no es rectángulo no responde «rectángulo» ante un cuadrado, así que GE10 inflaba esas opciones |
+| `circunferencia`, idea 6 | «Ahora tú», ¿se puede inscribir?, cuando sale m∠A = m∠C = 90° | «No: A y C no son iguales» (GE-CIC4), que era falso al leerlo | «No: parece un rectángulo, y un paralelogramo no cabe» (**GE10**, BG05: 76 de 105). Solo en ese caso; en los demás sigue GE-CIC4 |
+| `simetria`, idea 2 | «Ahora tú», simétrico de P respecto de O | «O − P» (GE-SIM4, hipótesis) | El reflejo en la recta vertical (u horizontal) que pasa por O (**GE-SIM-axial-por-central**, BG10) |
+| `geometria-analitica` | Generador `geo-analitica`, recta paralela o perpendicular por V₁ | CO18 (paralela) o GA-perpendicular-por-paralela (perpendicular) entraban como cuarto distractor | **GE-AN-sin-ordenada** (BG19), con `respaldo: 'parcial'`; los otros quedan de reserva |
+
+### Lo que no encajó (no se forzó)
+
+- **BG09 en `poligonos-regulares`, idea 1.** Sus preguntas son de cuentas (ángulo central, apotema, área); ninguna pide
+  decidir si una figura es regular. El tema está en la tarjeta de «Lee» (el rombo no es regular). Haría falta una pregunta
+  nueva.
+- **BG03 en `congruencia`, idea 2.** El error documentado necesita dos figuras congruentes con figuras interiores puestas
+  de otro modo (los cuadrados inscritos de Krajcevski y Sears, 12 de 16). Ninguna pregunta de la idea, ni del generador
+  `geo-congruencia`, trae figuras interiores; las opciones vecinas (GE-CON17, posición en el dibujo) no son ese error.
+- **BG11 en `simetria`, idea 1.** La idea pregunta por el simétrico de un punto; ninguna pregunta cuenta los ejes de un
+  segmento. Haría falta una pregunta nueva.
+- **BG19 en la teoría de `geometria-analitica`, idea 2.** La idea solo pide pendientes, no la ecuación; por eso fue al
+  generador de la unidad.
