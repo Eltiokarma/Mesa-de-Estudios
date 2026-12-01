@@ -132,6 +132,8 @@
         { id: 'c', texto: 'No: son cadenas distintas, con sustancias y radiación distintas', correcta: true },
         { id: 'entra', texto: 'Sí: por el agujero entra más calor del Sol', error: 'QA2', siFuera: 'Por el agujero entra más ultravioleta, no más calor. El calentamiento viene del infrarrojo atrapado.' },
         { id: 'mismo', texto: 'Sí: son el mismo problema de contaminación', error: 'QA1', siFuera: 'Algunos gases, como los CFC, participan en ambos. Pero el mecanismo de cada uno es otro.' },
+        // Errores reales (1 dic, mesa er-rehacer): QA18 · BQ36. Opción agregada: las dos incorrectas de antes tienen respaldo (QA1, QA2).
+        { id: 'escape', texto: 'No: lo causa sobre todo el calor que sale de los escapes', error: 'QA18', siFuera: 'Es cierto que el agujero no es la causa y que los autos aportan. Pero aportan por su CO₂, que atrapa el infrarrojo de la Tierra; el calor del escape pesa muy poco frente a eso.' },
       ],
       dibujo: cadena([col('ozono'), { titulo: 'Efecto invernadero', color: 'o', nodos: [] }]),
       revelar: cadena([col('ozono'), col('invernadero')]),
