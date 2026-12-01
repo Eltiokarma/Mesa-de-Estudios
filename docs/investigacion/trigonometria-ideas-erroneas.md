@@ -267,3 +267,27 @@ fichas de «patrón adaptado» (BT16, BT17) quedan en parcial.
 
 Vacíos que el informe confirma: área del sector, suma a producto, leyes de senos y cosenos y operaciones con complejos
 siguen sin estudio específico; sus códigos quedan como hipótesis.
+
+### Mesa (1 dic, delegado): recodificado TR9 donde no era elegir mal la razón
+
+La mesa decidió quitar TR9 (elige mal la razón o confunde opuesto y adyacente; parcial) de las opciones que no son ese
+error, en la teoría `razones-trigonometricas-agudas.js` y en el generador `razones-trig-agudas`. Las demás opciones con
+TR9 (tangente por seno, coseno por tangente, catetos cambiados) sí son el error y lo conservan.
+
+| Opción | Antes | Ahora | Por qué |
+| --- | --- | --- | --- |
+| Lado con k: da el tercer lado, bien calculado, cuando se pedía otro | TR9 | **LAD-OTRO-PEDIDO** | No elige una razón: halla bien un lado, pero no el que se pregunta |
+| Trapecio, se pide AB: da HB | TR9 | **SUMA-INCOMPLETA** (código de la unidad, ya existía) | AB = AH + HB: falta sumar un tramo |
+| Trapecio, se pide BC: da HB | TR9 | **LAD-OTRO-PEDIDO** | Da un cateto bien hallado en vez de la hipotenusa pedida |
+| Cartulina cortada por la diagonal: da el perímetro del rectángulo | TR9 | **PER-FIGURA-ENTERA** | Suma los lados de la figura entera y no los de la pieza que se pregunta |
+
+Códigos nuevos:
+
+| Código | Error | Corrección | Respaldo |
+| --- | --- | --- | --- |
+| LAD-OTRO-PEDIDO | Halla bien un lado del triángulo, pero da otro distinto del que se pregunta (el tercer lado, o un cateto donde se pide la hipotenusa) | Antes de calcular, marcar en la figura el lado pedido y comprobar al final que la respuesta es ese | **Hipótesis.** Sin estudio; se confirma con la medición del piloto |
+| PER-FIGURA-ENTERA | Da el perímetro de la figura entera (la cartulina) en vez del de la pieza que resulta del corte | El perímetro de cada triángulo suma sus tres lados, la diagonal incluida | **Hipótesis.** Sin estudio; se confirma con la medición del piloto |
+
+SUMA-INCOMPLETA sigue como hipótesis de la unidad. Con este cambio, TR9 ya no recibe esas respuestas en la medición.
+
+En el banco de la prueba (`catalogo/pruebas/trigonometria.json`), `TR15-olvida-el-menos-de-menos-theta` baja de parcial a hipótesis: TR15 está entre «Lo que no tiene respaldo» (Mesa, 1 dic, delegado).

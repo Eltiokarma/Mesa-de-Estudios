@@ -386,3 +386,10 @@ respaldo en el código: el que les toca queda anotado aquí.
 Siguen sin evidencia específica (la ficha lo dice): parentescos, trazos eulerianos, orden circular, traslado de fichas,
 dominó, dados, adelantos y atrasos, bisiestos, campanadas, mínimo de extracciones o pesadas, cortes, rodamiento, conteo de
 rutas y suficiencia de datos.
+
+### Mesa (1 dic, delegado): recodificado el horario quieto en la prueba del curso
+
+En `catalogo/pruebas/razonamiento-matematico.json` (y en su verificador, `catalogo/pruebas/verificar.js`, ítem rm-09),
+`AR7-horario-quieto` pasa a **`RMT-REL-1`**, el código de la teoría, con respaldo **parcial** (ficha BM09). El horario
+quieto no es ilusión de linealidad. `RM6-favorable` sube de hipótesis a **parcial** (ficha BM10) y `RM2-objeto-entero` a
+**parcial**. El banco que lee la app (`app/datos/`) se rehace con `npm run catalogo`.

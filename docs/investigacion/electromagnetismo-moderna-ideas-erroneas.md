@@ -308,3 +308,40 @@ Fichas BF22 a BF27, BF31 y BF32 de `docs/investigacion/encargo-3/B-errores-fisic
 Esas opciones necesitan códigos propios de cálculo (hipótesis); las que sí son el error (C1 en «brillan más: la corriente se reparte entre menos», EL1 en «sobre la de 4 μC») se quedan como están.
 
 **Sin código todavía:** ninguno. **Hueco de uso:** FM1 (la familia de error más común en McKagan y otros) no tiene opción en la idea 1 de `fisica.fisica-moderna` («El color arranca, el brillo cuenta»); encajaría como «sin batería no salen electrones».
+
+### Mesa (1 dic, delegado): recodificadas las cuentas mal hechas de circuitos y electrostática
+
+La mesa resolvió las contradicciones de arriba. Las opciones que son el error conservan su código (C1 en «brillan más»
+y en «11 V» con el interruptor abierto, C2 en «cada resistencia se queda con parte de la corriente», EL1 en «sobre la de
+4 μC», C14 en «usa los 12 V enteros» en serie). Las cuentas mal hechas pasan a códigos de cálculo de
+`fisica-calculo-transversal-ideas-erroneas.md` (PR3, PR4; hipótesis) o a códigos nuevos (hipótesis). Con el mismo
+criterio se revisó el resto de las dos unidades y aparecieron cinco más (C2 en la deriva, C7 en dos potencias, C14 en
+tres cuentas de potencia y energía).
+
+| Unidad y opción | Antes | Ahora |
+| --- | --- | --- |
+| Circuitos, I = Q/t: «multiplica» (Q·t) y «invierte el cociente» (t/Q) | C2 | PR4 |
+| Circuitos, I = Q/t: da la carga total | C2 | CI-CARGA-TOTAL |
+| Circuitos, rapidez de deriva: la cuenta con 1 A | C2 | CI-SIN-I |
+| Circuitos, pila real: «olvida la resistencia de adentro» (ε/R) y «la fem con corriente» (ε) | C1 | CI-SIN-INTERNA |
+| Circuitos, pila real: «esa cuenta multiplica» | C7 | PR4 |
+| Circuitos, pila real: «suma la pérdida» (ε + I·r) | C1 | CI-SUMA-PERDIDA |
+| Circuitos, potencia: da la corriente V/R o el voltaje I·R donde se pide la potencia | C7 | CI-OTRA-MAGNITUD |
+| Circuitos, potencia: multiplica por R (V·R) y divide la energía entre el tiempo | C14 | PR4 |
+| Circuitos, potencia: divide entre 2 sin razón | C14 | PR3 |
+| Circuitos, potencia en serie: da la potencia de la otra resistencia | C14 | CI-OTRA-RESISTENCIA |
+| Electrostática, Coulomb: suma las cargas | EL1 | EL-SUMA-Q |
+| Electrostática, Coulomb: «sería cierto si la distancia no cambiara» (F igual) | EL1 | EL-NO-DIST |
+
+Códigos nuevos (todos **hipótesis**, sin estudio; se confirman con la medición del piloto):
+
+| Código | Error | Corrección |
+| --- | --- | --- |
+| CI-CARGA-TOTAL | Da la carga que pasó como si fuera la corriente: no divide entre el tiempo | I = Q/t: la carga que pasa cada segundo |
+| CI-SIN-I | Hace la cuenta como si la corriente fuera 1 A: deja fuera el dato de la corriente | La corriente del enunciado entra en la fórmula |
+| CI-SIN-INTERNA | Con corriente, ignora la resistencia interna de la pila (la trata como ideal): da ε/R como corriente o ε como voltaje en bornes | I = ε/(R + r) y V = ε − I·r |
+| CI-SUMA-PERDIDA | Suma la caída interna a la fem en vez de restarla | V = ε − I·r |
+| CI-OTRA-MAGNITUD | Da otra magnitud del mismo elemento (la corriente o el voltaje) donde se pide la potencia | P = V·I = I²R = V²/R |
+| CI-OTRA-RESISTENCIA | Calcula bien la potencia, pero de la otra resistencia de la serie | Usar la R del elemento que se pregunta |
+| EL-SUMA-Q | En Coulomb suma las cargas en vez de multiplicarlas | F = k·q₁·q₂/r² |
+| EL-NO-DIST | Deja la fuerza igual aunque la distancia cambie | F va con 1/r²: al cambiar r, cambia la fuerza |

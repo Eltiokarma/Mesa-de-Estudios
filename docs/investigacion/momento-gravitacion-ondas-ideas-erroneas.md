@@ -280,3 +280,14 @@ Fichas BF13 y BF15 a BF18 de `docs/investigacion/encargo-3/B-errores-fisica.md`.
 **Contradicción encontrada.** O2 es, arriba, un acierto con compensación («va más rápido, pero recorre más»), no un error. La teoría de `fisica.oscilaciones` (predicción de la amplitud) lo usa como código de dos opciones incorrectas: «Unos 1,4 s» (la raíz que va con la masa) y «0,5 s: el resorte tira más». Esas dos opciones necesitan códigos propios (hipótesis); con O2 la medición juntaría un error con un acierto. No se cambió: queda para que Gerson decida.
 
 **Sin código todavía:** ninguno. **Huecos de uso:** ON2 (46 % en México, la cifra latinoamericana más alta de esta tanda) no tiene ninguna opción en la teoría de `fisica.ondas-mecanicas`; encajaría en la idea 2 («v = λf: el medio manda»), con una predicción «el sonido agudo llega antes». M1 tampoco se usa; encajaría en la idea 3 de `fisica.impulso-y-choques` («La cantidad de movimiento del sistema»).
+
+### Mesa (1 dic, delegado): recodificado O2 → OS-RAIZ-AMPLITUD y OS-TIRA-MAS
+
+La mesa resolvió la contradicción de O2. O2 sigue en esta tabla como lo que es: un acierto con un razonamiento de
+compensación, que no marca ninguna opción incorrecta. Las dos opciones de la predicción de la amplitud de
+`contenido/teoria/fisica/oscilaciones.js` llevan ahora códigos propios:
+
+| Código | Error | Corrección | Respaldo |
+| --- | --- | --- | --- |
+| OS-RAIZ-AMPLITUD | Con el doble de amplitud, el período crece como la raíz («unos 1,4 s»): pasa a la amplitud la raíz que va con la masa | En el MAS, T = 2π√(m/k): la amplitud no entra | **Hipótesis.** Sin estudio; es vecino de O1 (más amplitud, más período) pero con otra forma. Se confirma con la medición del piloto |
+| OS-TIRA-MAS | Con más amplitud el resorte tira más fuerte, así que la oscilación dura menos («0,5 s») | Tira más, pero también recorre más: las dos cosas se compensan y T no cambia | **Hipótesis.** Sin estudio; Ambrose (2006) registra la compensación como razonamiento de quienes aciertan, no esta conclusión. Se confirma con la medición del piloto |

@@ -662,3 +662,13 @@ Del informe `docs/investigacion/encargo-3/B-errores-aritmetica.md` (fichas BR01 
 - **RM3** pasó de hipótesis a parcial (fila corregida arriba).
 - La nota «Numeración, cuatro operaciones y potenciación: no encontramos estudios» ya no es del todo cierta: hay estudios cualitativos para decimales (BR14), el efecto de multiplicar (BR15) y la base por el exponente (BR21), sin cifras para nuestros ejemplos.
 - `catalogo/pruebas/aritmetica.json` (prueba del tema) guarda su propio respaldo por código y no se tocó (cambiarlo pide `npm run catalogo`, que escribe en `app/`). Allí `suma-descuentos` y `se-compensan` figuran como **documentado**, más alto que lo que sostiene la ficha BR07 y BR05: conviene bajarlos a parcial al integrar.
+
+### Mesa (1 dic, delegado): alineado el banco de la prueba
+
+En `catalogo/pruebas/aritmetica.json`, `suma-descuentos` y `se-compensan` bajan de documentado a **parcial** (lo que
+sostienen las fichas BR07 y BR05, como en el generador `porcentajes-sucesivos`), y `AR13-producto` sube de hipótesis a
+**parcial** (el producto, 216, es ejemplo de AR13 arriba y `rm-relojes` ya lo da así). En
+`catalogo/pruebas/razonamiento-matematico.json` y `algebra.json`, `RM2-objeto-entero` sube a **parcial** y
+`RM6-favorable` a **parcial**. El horario quieto deja el código AR7: ver `codigos-rm-procesos.md`.
+`AR3-porcentaje-sobre-el-mayor` se dejó en hipótesis porque su autor lo marcó «sin cifra propia», aunque cuelga de AR3.
+Lo copia a `app/` el integrador con `npm run catalogo`.

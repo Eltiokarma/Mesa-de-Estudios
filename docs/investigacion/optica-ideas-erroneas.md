@@ -104,3 +104,15 @@ Fichas BF29 y BF30 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Muestr
 **Contradicción encontrada (no se cambió la teoría).** En la predicción de la idea 5 de `fisica.optica-geometrica` («Lentes: todos llegan juntos»), la opción «Desaparece la mitad de la imagen» es exactamente E1, el error mejor documentado de óptica, pero lleva el código OP-MITAD. OP-MITAD además marca «No cambia nada» en esa misma predicción y dos cuentas sin relación (dₒ/2 y R/2 en lentes). La medición mezclaría E1 con tres errores distintos. No se puede poner `E1` tal cual: en física, E1 ya es el código de estática («si se equilibra, hay lo mismo a cada lado»). Propuesta para Gerson: un código propio para media lente (por ejemplo, `OPT-E1`) con el respaldo de E1, y otro para «No cambia nada».
 
 **Sin código todavía:** ninguno. **Hueco de uso:** E2 no tiene una predicción propia con lente y pantalla en la idea 5; hoy solo aparece de lado, en el espejo cóncavo.
+
+### Mesa (1 dic, delegado): recodificado OP-MITAD → OPT-E1
+
+La mesa resolvió la contradicción de arriba. En la predicción de la idea 5 de `contenido/teoria/fisica/optica-geometrica.js`
+(«Lentes: todos llegan juntos»), la opción «Desaparece la mitad de la imagen» pasa de OP-MITAD a un código propio:
+
+| Código | Error | Corrección | Respaldo |
+| --- | --- | --- | --- |
+| OPT-E1 | Es E1 de esta tabla: si se tapa la mitad de la lente, desaparece la mitad de la imagen | La imagen queda entera y más tenue: cada punto de la lente aporta luz a cada punto de la imagen | **Documentado.** John, Molepo y Chirwa (2017), *EURASIA J. Math. Sci. Tech. Ed.* 13(6), pregunta 4 (ficha BF29): de 70 alumnos de grado 11 de una escuela de Mthatha (Sudáfrica), 46 dijeron que desaparece la mitad de arriba y otros 10 la de abajo. No es una cifra de postulantes peruanos |
+
+No se usa `E1` a secas porque en física ese código ya es de estática. OP-MITAD (hipótesis) queda para los otros tres
+casos: «No cambia nada» en la misma predicción, dₒ/2 por f y R/2 en lentes. La medición ya no mezcla E1 con ellos.

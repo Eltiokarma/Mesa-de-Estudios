@@ -472,3 +472,22 @@ peruanos: las cifras son de esa tarea y esa muestra, no una prevalencia.
 
 Vacíos que el informe confirma: Poncelet y Pitot, Menelao y Ceva, recta de Euler, Stewart, Ptolomeo, sección áurea,
 troncos, Pappus-Guldin, cónicas y series de figuras siguen sin estudio; sus códigos quedan como hipótesis.
+
+### Mesa (1 dic, delegado): recodificado GE13 → GE14 y código nuevo GE-REV6
+
+La mesa decidió recodificar las opciones de «GE13 usado por GE14» (arriba). Se revisó cada una:
+
+- **9 opciones pasan de GE13 a GE14** porque el error es de verdad área contra volumen (da un área donde se pide un
+  volumen, o al revés): `prisma-y-piramide.js` (3: cubo o prisma, paralelepípedo, pirámide) y `solidos-de-revolucion.js`
+  (6: cilindro, cono, área y volumen de la esfera, casquete, toro). Quedan con el respaldo de GE14 (parcial).
+- **2 opciones pasan de GE13 a GE-REV6** (hipótesis nueva), porque no son área contra volumen ni conteo de caras: en
+  Pappus-Guldin, el alumno da el área de la región que gira como si fuera el volumen y no la multiplica por el recorrido
+  del centro (`solidos-de-revolucion.js`, predicción del cuadrado que da 4π y la práctica del rectángulo).
+
+| Código | Error | Corrección | Respaldo |
+| --- | --- | --- | --- |
+| GE-REV6 | Pappus-Guldin a medias: da el área de la región que gira como volumen del sólido, sin multiplicarla por el recorrido 2πd de su centro | El volumen es área por recorrido del centroide: V = A · 2πd | **Hipótesis.** Sin estudio (Pappus-Guldin está entre los vacíos de arriba); se confirma con la medición del piloto |
+
+GE13 (contar caras o cubitos visibles) ya no aparece en la teoría de estas dos unidades.
+
+También en el banco de la prueba (`catalogo/pruebas/geometria.json`), GE22 baja de parcial a hipótesis (Mesa, 1 dic, delegado).

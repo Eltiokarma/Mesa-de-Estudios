@@ -386,3 +386,16 @@ Del informe `docs/investigacion/encargo-3/B-errores-algebra.md` (fichas BA01 a B
 - **AL8** decía «sin porcentaje legible» y **AL9**, **AL10** eran parciales aunque ya citaban a Aguerrea y otros (2022): las tablas del estudio dan 18, 19 y 18 de 42. Corregidos a documentado. Los textos de las escenas que dicen «SIMCE de Chile, sin porcentaje» (por ejemplo, `cuadrado-crece`) no se cambiaron.
 - Sin ficha que lo sostenga, los generadores dan **parcial** a `AL16` (`polinomios-practica`, `division-practica`) y a `AL11` (`factorizacion-practica`), mientras este catálogo los tiene como hipótesis. No se tocó; lo decide Gerson.
 - `catalogo/pruebas/algebra.json` guarda su propio respaldo por código (`AL8-cuadrado-sin-doble-producto`, `AL9-raiz-de-suma-como-suma-de-raices` en parcial; `PO2-numero-con-el-signo-cambiado` en hipótesis) y no se tocó (cambiarlo pide `npm run catalogo`, que escribe en `app/`).
+
+### Mesa (1 dic, delegado): recodificado AL16 y AL11 en los generadores, y alineado el banco de la prueba
+
+- **AL16 y AL11: tiene razón este catálogo.** AL16 cita a Kieran (1992), una revisión que describe la transposición como
+  regla sin significado y no trae dato; AL11 se apoya en Matz (1982), que estudia la extrapolación lineal con el patrón
+  de AL8, no el exponente repartido sobre la suma. Ninguna ficha del encargo 3 los sostiene. Quedan en **hipótesis**, y los
+  generadores se alinearon: `polinomios-practica` y `division-practica` (AL16) y `factorizacion-practica` (AL11) pasan
+  de parcial a hipótesis, con la misma fuente.
+- **Banco de la prueba** (`catalogo/pruebas/algebra.json`): `AL8-cuadrado-sin-doble-producto` y
+  `AL9-raiz-de-suma-como-suma-de-raices`, de parcial a **documentado**; `PO2-numero-con-el-signo-cambiado`, de hipótesis a
+  **parcial**; `RM2-objeto-entero`, de hipótesis a **parcial** (RM2 es parcial en el catálogo de aritmética).
+  `AL9-modulo-suma-partes` sigue parcial y `AL16-…` sigue en hipótesis, como aquí. Lo copia a `app/` el integrador con
+  `npm run catalogo`.
