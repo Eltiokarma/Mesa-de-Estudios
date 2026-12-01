@@ -558,7 +558,9 @@
         { sup: [{ par: [pw('a', mm)] }, nn] }, ' = ', { llave: [pw('a', [mm, ' · ', nn])], nota: 'se multiplican', color: 'c-f' }, SEP,
         pw('a', '0'), ' = 1', SEP, pw('a', ['−', nn]), ' = ', { llave: [{ frac: ['1', pw('a', nn)] }], nota: 'indica dividir', color: 'c-f' }],
       // (−2)⁴ = 16 al lado de −2⁴ = −16 (ronda 2 del lector: «me gustaría ver los dos para comparar»).
-      condicion: 'a ≠ 0 con exponente 0 o negativo, con la misma base. El exponente toca solo su base: −2⁴ = −16; (−2)⁴ = 16.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-018): estas leyes son de exponentes enteros. Con exponente fraccionario y base negativa
+      // fallan: ((−1)²)^(1/2) = 1, pero (−1)^(2 · 1/2) = −1.
+      condicion: 'los exponentes son enteros y la base es la misma, con a ≠ 0 si hay exponente 0 o negativo. Si un exponente es una fracción, la base es positiva. El exponente toca solo su base: −2⁴ = −16; (−2)⁴ = 16.',
       voz: 'Misma base primero; después, sumar, restar o multiplicar exponentes.',
     },
     mundo: MUNDO_LEYES,
@@ -907,7 +909,7 @@
     pregunta: '¿Qué número da la raíz cuadrada, y cuándo se puede repartir?',
     temas: ['Propiedades de radicales'],
     pieza: HO,
-    aprendizaje: '√a es el lado de un cuadrado de área a, nunca negativo: √(x²) = |x|. La raíz se reparte en un producto, no en una suma.',
+    aprendizaje: '√a es el lado de un cuadrado de área a, nunca negativo: √(x²) = |x|. Se reparte en un producto; en una suma, no siempre.',
     actividad: 'Juntar dos biohuertos cuadrados en uno solo y comparar sus lados.',
     // Lee: el biohuerto, la raíz y el radicando. No dice que la raíz no es negativa ni habla de negativos al cuadrado
     // (es la predicción); el valor absoluto llega en «Mira».
@@ -992,12 +994,14 @@
       ],
     },
     regla: {
-      texto: '√a es el número no negativo que, al cuadrado, da a. Por eso √(x²) = |x|, su distancia al cero. La raíz se reparte en un producto, nunca en una suma.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-002): «nunca en una suma» es falso si un sumando es 0 (√(9 + 0) = √9 + √0). El ≠ de la
+      // ecuación queda, pero su condición pide a, b > 0.
+      texto: '√a es el número no negativo que, al cuadrado, da a. Por eso √(x²) = |x|, su distancia al cero. La raíz se reparte en un producto; en una suma de dos números positivos, no: √(9 + 16) = 5 y √9 + √16 = 7.',
       ecuacion: [{ raiz: ['x²'] }, ' = ', { llave: [{ abs: ['x'] }], nota: 'nunca negativo', color: 'c-f' }, SEP,
         { raiz: [[r1('a'), ' · ', r2('b')]] }, ' = ', { llave: [[{ raiz: [r1('a')] }, ' · ', { raiz: [r2('b')] }]], nota: 'se reparte', color: 'c-f' }, SEP,
         { raiz: [[r1('a'), ' + ', r2('b')]] }, ' ≠ ', { raiz: [r1('a')] }, ' + ', { raiz: [r2('b')] }],
       // √(x²) = |x| vale para todo x; a, b ≥ 0 es de las otras dos (ronda 2 del lector).
-      condicion: 'a, b ≥ 0 en √(a · b) y √(a + b); √(x²) = |x| vale para todo x. La cúbica admite negativos: ∛(−8) = −2.',
+      condicion: 'a, b ≥ 0 en √(a · b), y a, b > 0 en √(a + b) ≠ √a + √b; √(x²) = |x| vale para todo x. La cúbica admite negativos: ∛(−8) = −2.',
       voz: 'Primero lo de adentro; la raíz al final.',
     },
     mundo: MUNDO_RADICALES,
@@ -1422,7 +1426,8 @@
       ecuacion: [pw('a', ['1/', nI]), ' = ', { llave: [{ raiz: ['a'], indice: nI }], nota: 'raíz de índice n', color: 'c-f' }, SEP,
         pw('a', [mI, '/', nI]), ' = ', { raiz: [pw('a', mI)], indice: nI }, ' = ', { sup: [{ par: [{ raiz: ['a'], indice: nI }] }, mI] }, SEP,
         pw('8', [ead('2'), '/', idx('6')]), ' = ', { llave: [pw('8', [ead('1'), '/', idx('3')])], nota: 'm/n se simplifica', color: 'c-f' }, ' = ∛8 = 2'],
-      condicion: 'a ≥ 0 con n par; con n impar, a puede ser negativo: ∛(−8) = −2. Con a ≥ 0, m/n se simplifica.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-019): con a = 0 y m ≤ 0 sale 0⁰ o una división entre 0; con a negativo no se simplifica m/n.
+      condicion: 'n es un entero positivo y m, un entero. Con a > 0, todo vale y m/n se simplifica; con a = 0, m es positivo; con a negativo, n es impar: ∛(−8) = −2.',
       voz: 'El numerador va de exponente; el denominador, de índice.',
     },
     mundo: MUNDO_FRAC,
