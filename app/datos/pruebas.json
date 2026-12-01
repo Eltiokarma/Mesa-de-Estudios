@@ -22,7 +22,7 @@
      "describe": "Con divisor cx + b, se queda con el cociente de Ruffini sin dividirlo entre c"
     },
     "PO2-numero-con-el-signo-cambiado": {
-     "respaldo": "hipotesis",
+     "respaldo": "parcial",
      "describe": "Usa en Ruffini el número del divisor con el signo cambiado"
     },
     "TAL-RESTO-EN-Q-suma-el-resto": {
@@ -74,7 +74,7 @@
      "describe": "Suma en vez de restar"
     },
     "AL8-cuadrado-sin-doble-producto": {
-     "respaldo": "parcial",
+     "respaldo": "documentado",
      "describe": "Eleva cada término y olvida el doble producto (AL8)"
     },
     "cuadrado-un-solo-rectangulo": {
@@ -86,7 +86,7 @@
      "describe": "Olvida el cuadradito b²"
     },
     "AL9-raiz-de-suma-como-suma-de-raices": {
-     "respaldo": "parcial",
+     "respaldo": "documentado",
      "describe": "Reparte la raíz en la suma (AL9)"
     },
     "raiz-olvidada": {
@@ -110,7 +110,7 @@
      "describe": "Trata la progresión geométrica como aritmética, con la primera diferencia"
     },
     "RM2-objeto-entero": {
-     "respaldo": "hipotesis",
+     "respaldo": "parcial",
      "describe": "Objeto entero: el término 2k sería el doble del término k (RM2)"
     },
     "suma-geometrica-ultimo-termino": {
@@ -761,7 +761,7 @@
    "minutos": 16,
    "errores": {
     "suma-descuentos": {
-     "respaldo": "documentado",
+     "respaldo": "parcial",
      "describe": "Suma los porcentajes sucesivos (AR1)"
     },
     "monto-descuento": {
@@ -773,7 +773,7 @@
      "describe": "Aplica uno solo de los descuentos"
     },
     "se-compensan": {
-     "respaldo": "documentado",
+     "respaldo": "parcial",
      "describe": "Cree que subir y bajar se compensan, como si se restaran (AR1, AR2)"
     },
     "solo-aumento": {
@@ -869,7 +869,7 @@
      "describe": "Usa el MCD donde va el MCM (AR13)"
     },
     "AR13-producto": {
-     "respaldo": "hipotesis",
+     "respaldo": "parcial",
      "describe": "Multiplica los números en vez de buscar el MCM"
     },
     "suma": {
@@ -2787,7 +2787,7 @@
      "describe": "Resta los arcos de un ángulo exterior pero no divide entre 2"
     },
     "GE22": {
-     "respaldo": "parcial",
+     "respaldo": "hipotesis",
      "describe": "Empareja tramos o lados por su posición en el dibujo, o la parte con el todo, en vez de tramo con tramo en el mismo orden"
     },
     "GE8": {
@@ -4007,7 +4007,7 @@
      "describe": "Usa solo la última pareja de engranajes"
     },
     "RM2-objeto-entero": {
-     "respaldo": "hipotesis",
+     "respaldo": "parcial",
      "describe": "Objeto entero: la figura 2n es el doble de la figura n (RM2)"
     },
     "diferencia-como-termino": {
@@ -4026,8 +4026,8 @@
      "respaldo": "hipotesis",
      "describe": "Responde las vueltas del engranaje del medio"
     },
-    "AR7-horario-quieto": {
-     "respaldo": "hipotesis",
+    "RMT-REL-1": {
+     "respaldo": "parcial",
      "describe": "Deja el horario quieto en la hora exacta, como si no avanzara con los minutos"
     },
     "formula-signo-cambiado": {
@@ -4187,7 +4187,7 @@
      "describe": "Con «solo uno dice la verdad», le cree a quien está fuera del par que se contradice"
     },
     "RM6-favorable": {
-     "respaldo": "hipotesis",
+     "respaldo": "parcial",
      "describe": "En certezas, cuenta el caso con buena suerte y no el peor (RM6)"
     },
     "RMP31-solo-el-mayor": {
@@ -4603,7 +4603,7 @@
         "texto": "10°"
        }
       ],
-      "k": "c0f6b893d9537ce12ced916a774cd13ff1e8db9cd307ea8f02ca49feca3e55fea2bd5c5d2fb75082f0662c5690766c1bae6b183ed1dfa6445b604ac8563edae899bebef87c332f3594bebb6ee34249e9"
+      "k": "c0f6b893d94063822cd7bb543b0f9a7cfef7c1d8c21ce8cc038d4bbc8a2f54fcb1bd585f65af5983bd382315d2337f18b324417092def74b537c4890593e9af999b8b4f8730d13"
      },
      "B": {
       "enunciado": "Un reloj de agujas marca las 7:10. ¿Qué ángulo forman el horario y el minutero? (Se pide el menor de los dos ángulos.)",
@@ -4621,7 +4621,7 @@
         "texto": "95°"
        }
       ],
-      "k": "8e51e4fd82de4596c4e47454ac6518db217f09129c1cbafa881c4e7137fa9b848ef3a291d1b5b37a966c88e3a5667f1f03203b076964a7f3cad749d14e145acd591ce33211cd276c9a5b4b153432dd97"
+      "k": "8e51e4fd82cd5af5c4de5e6ae02653982e6013568d07b8b9895b4c3377eb9a869df3a6939badba7bdb3287a0e7236c1c1e6f62492a65f6fcc2cb4b8941141adc591ae9321ef31b"
      }
     },
     {
@@ -4894,7 +4894,7 @@
      "describe": "Multiplica lo avanzado por la resta de cotangentes en vez de dividir"
     },
     "TR15-olvida-el-menos-de-menos-theta": {
-     "respaldo": "parcial",
+     "respaldo": "hipotesis",
      "describe": "Quita bien las vueltas, pero olvida que sen(−θ) = −sen θ"
     },
     "TR14-cambia-a-coseno": {

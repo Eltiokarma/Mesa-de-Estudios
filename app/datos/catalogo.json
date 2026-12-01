@@ -1827,7 +1827,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -4235,7 +4235,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 41
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
