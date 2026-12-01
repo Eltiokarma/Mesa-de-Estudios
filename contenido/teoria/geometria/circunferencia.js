@@ -2600,8 +2600,12 @@
   function casoInscriptible(r) {
     const a = 5 * r.ent(14, 26), si = r.ent(0, 1) === 1, c = si ? 180 - a : 180 - a + 5 * r.de([-3, -2, -1, 1, 2, 3]);
     const correcta = si ? 'Sí: A y C suman 180°' : `No: A y C suman ${a + c}°`;
+    // Errores reales (1 dic, mesa er-rehacer): GE10 · BG05. Con A = C = 90°, «A y C no son iguales» era falso al leerlo;
+    // ahí va el error documentado de creer que ningún paralelogramo cabe en una circunferencia (Fujita y Jones, 2007).
+    const rect = si && a === 90;
     const ops = [{ id: 'c', texto: correcta, correcta: true },
-      { id: 'otro', texto: si ? 'No: A y C no son iguales' : 'Sí: todo cuadrilátero se puede', error: si ? 'GE-CIC4' : 'GE-CIC7', siFuera: si ? 'Iguales servirían en un paralelogramo; para inscribir, los opuestos suman 180°.' : 'Todo triángulo se puede inscribir; un cuadrilátero, solo si sus opuestos suman 180°.' },
+      rect ? { id: 'otro', texto: 'No: parece un rectángulo, y un paralelogramo no cabe', error: 'GE10', siFuera: 'Ver la forma de rectángulo está bien. Pero el rectángulo sí cabe: sus opuestos suman 90° + 90° = 180°, y el centro está donde se cruzan sus diagonales.' }
+        : { id: 'otro', texto: si ? 'No: A y C no son iguales' : 'Sí: todo cuadrilátero se puede', error: si ? 'GE-CIC4' : 'GE-CIC7', siFuera: si ? 'Iguales servirían en un paralelogramo; para inscribir, los opuestos suman 180°.' : 'Todo triángulo se puede inscribir; un cuadrilátero, solo si sus opuestos suman 180°.' },
       { id: 'iguales', texto: si ? 'Solo si además es un rectángulo' : 'Sí, si se agranda la circunferencia', error: si ? 'GE-CIC8' : 'GE-CIC7', siFuera: si ? 'El rectángulo es un caso; basta que los opuestos sumen 180°.' : 'El tamaño no cambia los ángulos: si no suman 180°, no cabe en ninguna.' },
       { id: 'faltan', texto: 'Faltan los ángulos B y D', error: 'GE-CIC9', siFuera: 'Un par de opuestos alcanza: si A y C suman 180°, B y D también.' }];
     return { pregunta: `En el cuadrilátero convexo ABCD, m∠A = ${a}° y m∠C = ${c}°. ¿Se puede inscribir en una circunferencia?`,
