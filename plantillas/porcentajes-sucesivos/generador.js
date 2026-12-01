@@ -3,9 +3,10 @@
  * Formato "predicciones" (docs/arquitectura.md). Funciona en el navegador
  * (window.Generadores['porcentajes-sucesivos']) y en Node (require).
  *
- * Aritmética todavía no tiene informe de errores típicos: todas las alternativas incorrectas
- * son hipótesis (errores frecuentes en problemas de academia), y los datos del colegio dirán
- * cuáles se eligen de verdad.
+ * Sumar los porcentajes (suma-descuentos) y creer que subir y bajar lo mismo se compensa
+ * (se-compensan) son AR1 y AR2 del informe de aritmética: respaldo parcial (encargo 3, 1 dic 2026).
+ * Las demás alternativas incorrectas son hipótesis (errores frecuentes en problemas de academia),
+ * y los datos del colegio dirán cuáles se eligen de verdad.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -18,7 +19,11 @@
   const PCT = [10, 15, 20, 25, 30, 40, 50];
   const PRECIOS = [80, 120, 200, 250, 300, 400, 500, 600, 800, 1000, 1200];
   const PRODUCTOS = ['una casaca', 'unas zapatillas', 'un celular', 'una mochila', 'una bicicleta', 'un televisor', 'una licuadora'];
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
+  // Respaldo (encargo 3, 1 dic 2026): no actualizar la base al encadenar porcentajes está documentado en
+  // universitarios de EE. UU. (Jacobs Danan y Gelman, 2018); en descuentos de tienda es transferencia: parcial.
+  const RESPALDO = { 'suma-descuentos': 'parcial', 'se-compensan': 'parcial' };
+  const FUENTE = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';   // fichas BR05 y BR07: Jacobs Danan y Gelman (2018)
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESPALDO[id] || 'hipotesis', fuente: RESPALDO[id] ? FUENTE : null });
   const f = x => P.formatear(x, 2);
 
   function generar(semilla) {
