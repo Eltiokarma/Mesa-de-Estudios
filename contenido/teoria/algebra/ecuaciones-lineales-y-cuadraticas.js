@@ -545,7 +545,11 @@
         const rs = raices(a, bb, cc);
         return {
           pregunta: ['¿Cuántas raíces reales tiene ', ...poli([a, bb, cc]), ' = 0?'],
-          opciones: [{ id: bien, texto: OP[bien], correcta: true }, ...Object.keys(OP).filter(id => id !== bien).map(id => ({ id, texto: OP[id], error: Math.sign(mal) === (id === 'dos' ? 1 : id === 'una' ? 0 : -1) ? 'TAL-DELTA-SIGNO' : 'TAL-DELTA', siFuera: sf(id) }))],
+          // Errores reales (1 dic, mesa er-rehacer): AL15 · BA14. Si c = 0 (una raíz es 0), «Una raíz doble» es lo que
+          // responde quien divide entre x y se queda con una sola raíz; antes llevaba TAL-DELTA (hipótesis).
+          opciones: [{ id: bien, texto: OP[bien], correcta: true }, ...Object.keys(OP).filter(id => id !== bien).map(id => (cc === 0 && id === 'una'
+            ? { id, texto: OP[id], error: 'AL15', siFuera: `Es cierto que al dividir entre x queda una sola raíz. Pero dividir pierde x = 0, que también cumple: ${cuenta}, y hay dos raíces.` }
+            : { id, texto: OP[id], error: Math.sign(mal) === (id === 'dos' ? 1 : id === 'una' ? 0 : -1) ? 'TAL-DELTA-SIGNO' : 'TAL-DELTA', siFuera: sf(id) }))],
           solucion: { texto: `Δ = b² − 4ac: ${cuenta.replace('Δ = ', '')}.`, ecuacion: [D, ` = ${f(d)}`, ...(rs.length ? ['  ⇒  ', x, ` = ${rs.map(z => f(z)).join(' o ')}`] : [])], dibujo: { datos: parabola(a, bb, cc), estado: {} } },
         };
       },
