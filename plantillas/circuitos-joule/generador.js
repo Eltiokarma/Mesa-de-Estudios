@@ -32,9 +32,11 @@
  * llegan a 1000 veces (decisión de Gerson, 12 nov 2026; P.enEscala), y
  * todas las alternativas de un problema van en la misma notación.
  * Errores: U2, U5, U6, PR1, PR3, PR4 y PR6 de docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md
- * (hipótesis, con sufijo: U2-mA, U6-min, PR6-diametro…); JO-*, RES-*, CAB-*, PI-no-suma-fem y PI-voltaje-como-corriente,
+ * (hipótesis, con sufijo: U2-mA, U6-min, PR6-diametro…); JO-*, RES-*, CAB-* y PI-no-suma-fem,
  * hipótesis nuestras (docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md, sección
- * «Lo que no tiene respaldo»: energía contra potencia, minutos en vez de segundos).
+ * «Lo que no tiene respaldo»: energía contra potencia, minutos en vez de segundos). PI-voltaje-como-corriente va como
+ * parcial desde el encargo 3 (1 dic 2026): es la cara numérica de tratar voltaje y corriente como lo mismo
+ * (Engelhardt y Beichner 2004, C7 y ficha BF24 de docs/investigacion/encargo-3/B-errores-fisica.md).
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -47,7 +49,8 @@
   const EM = 'docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md';
   const TR = 'docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md';
   const tr = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: TR });
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: EM });
+  const RESPALDO = { 'PI-voltaje-como-corriente': ['parcial', EM] }; // Engelhardt y Beichner (2004), C7 (encargo 3)
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESPALDO[id] ? RESPALDO[id][0] : 'hipotesis', fuente: RESPALDO[id] ? RESPALDO[id][1] : EM });
   const f = x => P.formatear(x, 2);
   const v = P.v;
   const limpio = (x, dec = 2) => Number.isFinite(x) && x > 0 && Math.abs(x * 10 ** dec - Math.round(x * 10 ** dec)) < 1e-7 * Math.max(1, x);
