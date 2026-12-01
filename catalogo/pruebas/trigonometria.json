@@ -275,6 +275,30 @@
     "TR11-cambia-x-por-y": {
       "respaldo": "parcial",
       "describe": "Cambia x por y: con el punto bien armado, da la otra razón que usa r"
+    },
+    "TR12-area-con-signo": {
+      "respaldo": "parcial",
+      "describe": "Usa la línea con su signo como altura: el área sale negativa"
+    },
+    "TR11-altura-con-la-otra-linea": {
+      "respaldo": "parcial",
+      "describe": "Mide la altura con el seno donde va el coseno (o al revés)"
+    },
+    "TRCT-AREA-MITAD-sin-dividir": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica base por altura y no divide entre 2"
+    },
+    "TRCT-INVIERTE-no-invierte": {
+      "respaldo": "hipotesis",
+      "describe": "Al multiplicar por un negativo no invierte el orden de los extremos"
+    },
+    "TRCT-RANGO-toda-la-vuelta": {
+      "respaldo": "hipotesis",
+      "describe": "Usa la línea entre −1 y 1, como en toda la vuelta, y no el tramo del cuadrante"
+    },
+    "TRCT-BORDE-intervalo-cerrado": {
+      "respaldo": "hipotesis",
+      "describe": "Incluye los extremos, que dentro del cuadrante no se alcanzan"
     }
   },
   "pares": [
@@ -1734,6 +1758,144 @@
             "texto": "−1/3",
             "valor": -0.3333333333333333,
             "error": "TR14-conserva-la-tangente"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-20",
+      "plantilla": "trig-circunferencia",
+      "unidad": "trigonometria.circunferencia-trigonometrica",
+      "mide": "Área de un triángulo en la C.T.: la altura es el largo de la línea (sin su signo), y con base en OB se mide con el coseno",
+      "A": {
+        "enunciado": "P es el extremo del arco 210° en la circunferencia trigonométrica. ¿Qué área tiene el triángulo con vértices en el origen O, en B(0, 1) y en P? (Área = base · altura ÷ 2; una distancia es el valor de la línea sin su signo; cos 210° = −√3/2 y sen 210° = −1/2.)",
+        "datos": {
+          "modelo": {
+            "g": 210
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−√3/4",
+            "valor": -0.4330127018922193,
+            "error": "TR12-area-con-signo"
+          },
+          {
+            "texto": "√3/4",
+            "valor": 0.4330127018922193,
+            "correcta": true
+          },
+          {
+            "texto": "1/4",
+            "valor": 0.25,
+            "error": "TR11-altura-con-la-otra-linea"
+          },
+          {
+            "texto": "√3/2",
+            "valor": 0.8660254037844386,
+            "error": "TRCT-AREA-MITAD-sin-dividir"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "P es el extremo del arco 300° en la circunferencia trigonométrica. ¿Qué área tiene el triángulo con vértices en el origen O, en B(0, 1) y en P? (Área = base · altura ÷ 2; una distancia es el valor de la línea sin su signo; cos 300° = 1/2 y sen 300° = −√3/2.)",
+        "datos": {
+          "modelo": {
+            "g": 300
+          }
+        },
+        "opciones": [
+          {
+            "texto": "√3/4",
+            "valor": 0.4330127018922193,
+            "error": "TR11-altura-con-la-otra-linea"
+          },
+          {
+            "texto": "1/2",
+            "valor": 0.5,
+            "error": "TRCT-AREA-MITAD-sin-dividir"
+          },
+          {
+            "texto": "−1/4",
+            "valor": -0.25,
+            "error": "TR12-area-con-signo"
+          },
+          {
+            "texto": "1/4",
+            "valor": 0.25,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-21",
+      "plantilla": "trig-circunferencia",
+      "unidad": "trigonometria.circunferencia-trigonometrica",
+      "mide": "Intervalo de a · f(θ) + b con θ en un cuadrante: al multiplicar por un negativo, el orden de los extremos se invierte; los extremos no entran",
+      "A": {
+        "enunciado": "θ está en el cuadrante II. ¿Entre qué valores está E = 2 − 3 cos θ? (En el II, el coseno va de 0 a −1 sin tocarlos; ⟨a; b⟩ son los números entre a y b, sin a ni b.)",
+        "datos": {
+          "modelo": {
+            "fn": "cos",
+            "q": 2,
+            "a": -3,
+            "b": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "⟨−1; 2⟩",
+            "clave": "⟨−1; 2⟩",
+            "error": "TRCT-INVIERTE-no-invierte"
+          },
+          {
+            "texto": "⟨2; 5⟩",
+            "clave": "⟨2; 5⟩",
+            "correcta": true
+          },
+          {
+            "texto": "⟨−1; 5⟩",
+            "clave": "⟨−1; 5⟩",
+            "error": "TRCT-RANGO-toda-la-vuelta"
+          },
+          {
+            "texto": "[2; 5]",
+            "clave": "[2; 5]",
+            "error": "TRCT-BORDE-intervalo-cerrado"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "θ está en el cuadrante III. ¿Entre qué valores está E = 1 − 2 sen θ? (En el III, el seno va de 0 a −1 sin tocarlos; ⟨a; b⟩ son los números entre a y b, sin a ni b.)",
+        "datos": {
+          "modelo": {
+            "fn": "sen",
+            "q": 3,
+            "a": -2,
+            "b": 1
+          }
+        },
+        "opciones": [
+          {
+            "texto": "[1; 3]",
+            "clave": "[1; 3]",
+            "error": "TRCT-BORDE-intervalo-cerrado"
+          },
+          {
+            "texto": "⟨−1; 3⟩",
+            "clave": "⟨−1; 3⟩",
+            "error": "TRCT-RANGO-toda-la-vuelta"
+          },
+          {
+            "texto": "⟨1; 3⟩",
+            "clave": "⟨1; 3⟩",
+            "correcta": true
+          },
+          {
+            "texto": "⟨−1; 1⟩",
+            "clave": "⟨−1; 1⟩",
+            "error": "TRCT-INVIERTE-no-invierte"
           }
         ]
       }

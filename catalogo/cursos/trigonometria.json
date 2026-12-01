@@ -136,13 +136,14 @@
         "Líneas seno y coseno",
         "Líneas tangente y cotangente",
         "Líneas secante y cosecante",
-        "Variación de las líneas por cuadrante"
+        "Variación de las líneas por cuadrante",
+        "Áreas en la circunferencia trigonométrica"
       ],
       "universidades": {"uni": {"semanas": [5, 6]}, "unmsm": {"temas": [13, 14]}},
       "potencial_visual": "alto",
       "grado": 4,
       "requiere": ["trigonometria.reduccion-al-primer-cuadrante"],
-      "plantillas": ["circunferencia-trig", "trig-extremos"],
+      "plantillas": ["trig-circunferencia", "circunferencia-trig"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {

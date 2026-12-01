@@ -1,0 +1,23 @@
+{
+  "id": "trig-circunferencia",
+  "titulo": "Circunferencia trigonométrica",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.circunferencia-trigonometrica"
+  ],
+  "temas": [
+    "Elementos y arcos dirigidos",
+    "Ubicación de números reales",
+    "Líneas seno y coseno",
+    "Líneas tangente y cotangente",
+    "Líneas secante y cosecante",
+    "Variación de las líneas por cuadrante",
+    "Áreas en la circunferencia trigonométrica"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

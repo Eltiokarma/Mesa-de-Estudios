@@ -1,0 +1,629 @@
+{
+ "plantilla": "trig-circunferencia",
+ "nota": "Entrada = _datos del generador; esperado.texto es la alternativa correcta como la ve el alumno.",
+ "verificacion": "node casos-verif.js (scratchpad e10/trigonometria/casos, 1 dic 2026): no usa el generador para calcular; el cuadrante sale de atan2, los valores exactos de una tabla propia, las áreas de base por altura, los intervalos de un barrido de 0,1° y la condición de k de la recíproca.",
+ "casos": [
+  {
+   "semilla": "caso-cuadrante-1",
+   "opciones": {
+    "tipo": "cuadrante"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "cuadrante",
+    "nivel": 1,
+    "t": -3.5,
+    "q": 2,
+    "expr": "cuad(-3.5)"
+   },
+   "esperado": {
+    "texto": "Cuadrante II"
+   }
+  },
+  {
+   "semilla": "caso-cuadrante-2",
+   "opciones": {
+    "tipo": "cuadrante"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "cuadrante",
+    "nivel": 1,
+    "t": 8.5,
+    "q": 2,
+    "expr": "cuad(8.5)"
+   },
+   "esperado": {
+    "texto": "Cuadrante II"
+   }
+  },
+  {
+   "semilla": "caso-coterminal-1",
+   "opciones": {
+    "tipo": "coterminal"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "coterminal",
+    "nivel": 2,
+    "t": 4,
+    "expr": "cot(4)"
+   },
+   "esperado": {
+    "texto": "−2,28"
+   }
+  },
+  {
+   "semilla": "caso-coterminal-2",
+   "opciones": {
+    "tipo": "coterminal"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "coterminal",
+    "nivel": 2,
+    "t": 1.5,
+    "expr": "cot(1.5)"
+   },
+   "esperado": {
+    "texto": "−4,78"
+   }
+  },
+  {
+   "semilla": "caso-sentidos-1",
+   "opciones": {
+    "tipo": "sentidos"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "sentidos",
+    "nivel": 3,
+    "k": 7,
+    "d": 6,
+    "expr": "sent(7,6)"
+   },
+   "esperado": {
+    "texto": "−5π/6"
+   }
+  },
+  {
+   "semilla": "caso-sentidos-2",
+   "opciones": {
+    "tipo": "sentidos"
+   },
+   "entrada": {
+    "idea": "arcos-reales",
+    "tipo": "sentidos",
+    "nivel": 3,
+    "k": 7,
+    "d": 4,
+    "expr": "sent(7,4)"
+   },
+   "esperado": {
+    "texto": "−π/4"
+   }
+  },
+  {
+   "semilla": "caso-coordenadas-1",
+   "opciones": {
+    "tipo": "coordenadas"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "coordenadas",
+    "nivel": 1,
+    "g": 150,
+    "expr": "coord(150)"
+   },
+   "esperado": {
+    "texto": "(−√3/2, 1/2)"
+   }
+  },
+  {
+   "semilla": "caso-coordenadas-2",
+   "opciones": {
+    "tipo": "coordenadas"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "coordenadas",
+    "nivel": 1,
+    "g": 315,
+    "expr": "coord(315)"
+   },
+   "esperado": {
+    "texto": "(√2/2, −√2/2)"
+   }
+  },
+  {
+   "semilla": "caso-comparar-1",
+   "opciones": {
+    "tipo": "comparar"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "comparar",
+    "nivel": 2,
+    "fn": "cos",
+    "a": 20,
+    "b": 110,
+    "expr": "cmp(cos,20,110)"
+   },
+   "esperado": {
+    "texto": "cos 20°"
+   }
+  },
+  {
+   "semilla": "caso-comparar-2",
+   "opciones": {
+    "tipo": "comparar"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "comparar",
+    "nivel": 2,
+    "fn": "sen",
+    "a": 190,
+    "b": 250,
+    "expr": "cmp(sen,190,250)"
+   },
+   "esperado": {
+    "texto": "sen 190°"
+   }
+  },
+  {
+   "semilla": "caso-radianes-1",
+   "opciones": {
+    "tipo": "radianes"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "radianes",
+    "nivel": 3,
+    "fn": "sen",
+    "a": 2,
+    "b": 5,
+    "expr": "rad(sen,2,5)"
+   },
+   "esperado": {
+    "texto": "sen 2"
+   }
+  },
+  {
+   "semilla": "caso-radianes-2",
+   "opciones": {
+    "tipo": "radianes"
+   },
+   "entrada": {
+    "idea": "lineas-seno-coseno",
+    "tipo": "radianes",
+    "nivel": 3,
+    "fn": "sen",
+    "a": 2,
+    "b": 3,
+    "expr": "rad(sen,2,3)"
+   },
+   "esperado": {
+    "texto": "sen 2"
+   }
+  },
+  {
+   "semilla": "caso-corte-1",
+   "opciones": {
+    "tipo": "corte"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "corte",
+    "nivel": 1,
+    "g": 210,
+    "esT": true,
+    "expr": "corte(210,true)"
+   },
+   "esperado": {
+    "texto": "(1, √3/3)"
+   }
+  },
+  {
+   "semilla": "caso-corte-2",
+   "opciones": {
+    "tipo": "corte"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "corte",
+    "nivel": 1,
+    "g": 150,
+    "esT": false,
+    "expr": "corte(150,false)"
+   },
+   "esperado": {
+    "texto": "(−√3, 1)"
+   }
+  },
+  {
+   "semilla": "caso-lado-1",
+   "opciones": {
+    "tipo": "lado"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "lado",
+    "nivel": 2,
+    "q": 3,
+    "esT": true,
+    "expr": "lado(3,true)"
+   },
+   "esperado": {
+    "texto": "Arriba de A"
+   }
+  },
+  {
+   "semilla": "caso-lado-2",
+   "opciones": {
+    "tipo": "lado"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "lado",
+    "nivel": 2,
+    "q": 4,
+    "esT": false,
+    "expr": "lado(4,false)"
+   },
+   "esperado": {
+    "texto": "A la izquierda de B"
+   }
+  },
+  {
+   "semilla": "caso-de-tangente-1",
+   "opciones": {
+    "tipo": "de-tangente"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "de-tangente",
+    "nivel": 3,
+    "n": 2,
+    "d": 1,
+    "q": 4,
+    "expr": "detan(2,1,4)"
+   },
+   "esperado": {
+    "texto": "(−1/2, 1)"
+   }
+  },
+  {
+   "semilla": "caso-de-tangente-2",
+   "opciones": {
+    "tipo": "de-tangente"
+   },
+   "entrada": {
+    "idea": "lineas-tangente-cotangente",
+    "tipo": "de-tangente",
+    "nivel": 3,
+    "n": 1,
+    "d": 2,
+    "q": 3,
+    "expr": "detan(1,2,3)"
+   },
+   "esperado": {
+    "texto": "(2, 1)"
+   }
+  },
+  {
+   "semilla": "caso-reciproca-1",
+   "opciones": {
+    "tipo": "reciproca"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "reciproca",
+    "nivel": 1,
+    "fn": "sec",
+    "g": 30,
+    "expr": "rec(sec,30)"
+   },
+   "esperado": {
+    "texto": "2√3/3"
+   }
+  },
+  {
+   "semilla": "caso-reciproca-2",
+   "opciones": {
+    "tipo": "reciproca"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "reciproca",
+    "nivel": 1,
+    "fn": "csc",
+    "g": 60,
+    "expr": "rec(csc,60)"
+   },
+   "esperado": {
+    "texto": "2√3/3"
+   }
+  },
+  {
+   "semilla": "caso-puede-1",
+   "opciones": {
+    "tipo": "puede"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "puede",
+    "nivel": 2,
+    "fn": "sec",
+    "bien": -1.8,
+    "expr": "puede(sec,-1.8)"
+   },
+   "esperado": {
+    "texto": "−1,8"
+   }
+  },
+  {
+   "semilla": "caso-puede-2",
+   "opciones": {
+    "tipo": "puede"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "puede",
+    "nivel": 2,
+    "fn": "csc",
+    "bien": -1.8,
+    "expr": "puede(csc,-1.8)"
+   },
+   "esperado": {
+    "texto": "−1,8"
+   }
+  },
+  {
+   "semilla": "caso-valores-k-1",
+   "opciones": {
+    "tipo": "valores-k"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "valores-k",
+    "nivel": 3,
+    "fn": "csc",
+    "a": 2,
+    "b": 1,
+    "c": 3,
+    "expr": "k(2,1,3)"
+   },
+   "esperado": {
+    "texto": "k ≤ −2 o k ≥ 1"
+   }
+  },
+  {
+   "semilla": "caso-valores-k-2",
+   "opciones": {
+    "tipo": "valores-k"
+   },
+   "entrada": {
+    "idea": "lineas-secante-cosecante",
+    "tipo": "valores-k",
+    "nivel": 3,
+    "fn": "csc",
+    "a": 1,
+    "b": -1,
+    "c": 5,
+    "expr": "k(1,-1,5)"
+   },
+   "esperado": {
+    "texto": "k ≤ −4 o k ≥ 6"
+   }
+  },
+  {
+   "semilla": "caso-varia-1",
+   "opciones": {
+    "tipo": "varia"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "varia",
+    "nivel": 1,
+    "fn": "tan",
+    "q": 4,
+    "expr": "var(tan,4)"
+   },
+   "esperado": {
+    "texto": "Crece, de −∞ a 0"
+   }
+  },
+  {
+   "semilla": "caso-varia-2",
+   "opciones": {
+    "tipo": "varia"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "varia",
+    "nivel": 1,
+    "fn": "cos",
+    "q": 3,
+    "expr": "var(cos,3)"
+   },
+   "esperado": {
+    "texto": "Crece, de −1 a 0"
+   }
+  },
+  {
+   "semilla": "caso-entre-1",
+   "opciones": {
+    "tipo": "entre"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "entre",
+    "nivel": 2,
+    "fn": "cos",
+    "q": 3,
+    "expr": "entre(cos,3)"
+   },
+   "esperado": {
+    "texto": "⟨−1; 0⟩"
+   }
+  },
+  {
+   "semilla": "caso-entre-2",
+   "opciones": {
+    "tipo": "entre"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "entre",
+    "nivel": 2,
+    "fn": "cos",
+    "q": 2,
+    "expr": "entre(cos,2)"
+   },
+   "esperado": {
+    "texto": "⟨−1; 0⟩"
+   }
+  },
+  {
+   "semilla": "caso-expresion-1",
+   "opciones": {
+    "tipo": "expresion"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "expresion",
+    "nivel": 3,
+    "fn": "cos",
+    "q": 2,
+    "a": -3,
+    "b": -2,
+    "expr": "expr(cos,2,-3,-2)"
+   },
+   "esperado": {
+    "texto": "⟨−2; 1⟩"
+   }
+  },
+  {
+   "semilla": "caso-expresion-2",
+   "opciones": {
+    "tipo": "expresion"
+   },
+   "entrada": {
+    "idea": "variacion-cuadrantes",
+    "tipo": "expresion",
+    "nivel": 3,
+    "fn": "cos",
+    "q": 1,
+    "a": -2,
+    "b": -1,
+    "expr": "expr(cos,1,-2,-1)"
+   },
+   "esperado": {
+    "texto": "⟨−3; −1⟩"
+   }
+  },
+  {
+   "semilla": "caso-area-1",
+   "opciones": {
+    "tipo": "area"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "area",
+    "nivel": 1,
+    "tri": "AA′P",
+    "g": 300,
+    "expr": "area(AA′P,300)"
+   },
+   "esperado": {
+    "texto": "√3/2"
+   }
+  },
+  {
+   "semilla": "caso-area-2",
+   "opciones": {
+    "tipo": "area"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "area",
+    "nivel": 1,
+    "tri": "AA′P",
+    "g": 240,
+    "expr": "area(AA′P,240)"
+   },
+   "esperado": {
+    "texto": "√3/2"
+   }
+  },
+  {
+   "semilla": "caso-area-expr-1",
+   "opciones": {
+    "tipo": "area-expr"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "area-expr",
+    "nivel": 2,
+    "tri": "OBP",
+    "q": 1,
+    "expr": "aexpr(OBP,1)"
+   },
+   "esperado": {
+    "texto": "cos θ/2"
+   }
+  },
+  {
+   "semilla": "caso-area-expr-2",
+   "opciones": {
+    "tipo": "area-expr"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "area-expr",
+    "nivel": 2,
+    "tri": "BB′P",
+    "q": 2,
+    "expr": "aexpr(BB′P,2)"
+   },
+   "esperado": {
+    "texto": "−cos θ"
+   }
+  },
+  {
+   "semilla": "caso-cuadrilatero-1",
+   "opciones": {
+    "tipo": "cuadrilatero"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "cuadrilatero",
+    "nivel": 3,
+    "nom": "BAB′P",
+    "q": 2,
+    "expr": "cuad(BAB′P,2)"
+   },
+   "esperado": {
+    "texto": "1 − cos θ"
+   }
+  },
+  {
+   "semilla": "caso-cuadrilatero-2",
+   "opciones": {
+    "tipo": "cuadrilatero"
+   },
+   "entrada": {
+    "idea": "areas-ct",
+    "tipo": "cuadrilatero",
+    "nivel": 3,
+    "nom": "BA′B′P",
+    "q": 1,
+    "expr": "cuad(BA′B′P,1)"
+   },
+   "esperado": {
+    "texto": "1 + cos θ"
+   }
+  }
+ ]
+}
