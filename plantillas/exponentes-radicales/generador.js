@@ -38,7 +38,7 @@
  * (R, f), solo en la solución. La base, el total y lo que se pide van en tinta. Ni carmín ni verde.
  * Datos (docs/plan-calidad.md §3, punto 13): las leyes como fórmula general (aᵐ · aⁿ = aᵐ⁺ⁿ…), la definición de raíz,
  * de |x| y de aᵐᐟⁿ, equivalencias de la base (16 = 2⁴) y los cuadrados; nunca el paso hecho ni la respuesta.
- * Errores: los códigos de la teoría (AL9 parcial; AL11 y AL32 hipótesis, de docs/investigacion/algebra-funciones-
+ * Errores: los códigos de la teoría (AL9 documentado desde el encargo 3; AL11 y AL32 hipótesis, de docs/investigacion/algebra-funciones-
  * ideas-erroneas.md; TAL-EXP-*, TAL-RAIZ-*, TAL-FRAC-* y TAL-SIGNO, hipótesis de diseño de la teoría). Nuevos aquí
  * (hipótesis): TAL-EXP-DOBLECES da los dobleces y no las capas · TAL-EXP-ORDEN resta los exponentes al revés al dividir
  * · TAL-EXP-FACTOR toma 9ˣ como 3 · 3ˣ · TAL-EXP-SOLO-EXP opera los exponentes y no las potencias · TAL-EXP-INVIERTE
@@ -90,7 +90,10 @@
   const M = x => v('m', x), N = x => v('n', x), A = x => v('a', x), B = x => v('b', x), R = x => v('R', x);
 
   // ---- Errores: el respaldo sale del código ----
-  const RESPALDO = { AL9: ['parcial', INV], AL11: ['hipotesis', INV], AL32: ['hipotesis', INV] };
+  // Encargo 3 (1 dic 2026): fichas de docs/investigacion/encargo-3/B-errores-algebra.md, resumidas en el catálogo.
+  // AL9: 19 de 42 ingresantes a pedagogía en Chile linealizaron la raíz (Aguerrea y otros, 2022; ficha BA03).
+  const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
+  const RESPALDO = { AL9: ['documentado', BA], AL11: ['hipotesis', INV], AL32: ['hipotesis', INV] };
   // e(id, clave, texto, explicación(texto)) → error de armarTexto; num (opcional) para la escala de 1/20 a 20 veces.
   function e(id, clave, texto, explicar, num) {
     const [respaldo, fuente] = RESPALDO[id] || ['hipotesis', TEO];

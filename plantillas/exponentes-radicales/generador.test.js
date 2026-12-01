@@ -112,7 +112,7 @@ test('salen todas las variantes y los errores de la teoría', () => {
 });
 
 // Los códigos son los de la teoría de la unidad, salvo los nuevos (hipótesis, en la cabecera del generador). AL9 es
-// parcial (Aguerrea y otros 2022; Matz 1982), como en el informe; los demás, hipótesis.
+// documentado desde el encargo 3 (Aguerrea y otros 2022: 19 de 42), como en el informe; los demás, hipótesis.
 // TAL-EXP-SOLO-EXP y TAL-RAIZ-LADOS ya son de la teoría (correcciones del 18 nov, auditoría B5).
 const NUEVOS = ['TAL-EXP-DOBLECES', 'TAL-EXP-ORDEN', 'TAL-EXP-FACTOR', 'TAL-EXP-INVIERTE', 'TAL-RAIZ-CUARTO',
   'TAL-RAIZ-INCOMPLETA', 'TAL-RAIZ-UNA', 'TAL-FRAC-INDICE', 'TAL-FRAC-NEG', 'TAL-EXP-PARTE'];
@@ -125,7 +125,7 @@ test('cada error usa un código de la teoría (o uno de los nuevos) con su respa
     const id = a.error.id;
     vistos.add(id);
     assert.ok(deLaTeoria.has(id) || NUEVOS.includes(id), `semilla ${s}: ${id} no es de la teoría`);
-    assert.equal(a.error.respaldo, id === 'AL9' ? 'parcial' : 'hipotesis', `semilla ${s}: ${id} con respaldo ${a.error.respaldo}`);
+    assert.equal(a.error.respaldo, id === 'AL9' ? 'documentado' : 'hipotesis', `semilla ${s}: ${id} con respaldo ${a.error.respaldo}`);
     if (/^AL\d/.test(id)) assert.equal(a.error.fuente, 'docs/investigacion/algebra-funciones-ideas-erroneas.md');
   }
   for (const n of NUEVOS) assert.ok(vistos.has(n), `no sale ${n}`);
