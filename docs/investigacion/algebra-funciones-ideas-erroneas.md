@@ -423,3 +423,13 @@ Tarjeta `er-rehacer` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`): erro
 - **AL10** (`algebra.exponenciales-y-logaritmos`): log(a + b) = log a + log b ya está en tres momentos (Predice e «Ahora tú» de la idea 2, Predice de la idea 5), y su fila ya dice documentado. El generador `funciones-dominio-rango` no tiene ninguna pregunta con el logaritmo de una suma (sus tipos son `log-entero`, `logistico` y `dominio-log`): no se forzó.
 - **BA11** (Ruffini sin ordenar los grados): en `algebra.division-de-polinomios` y en `plantillas/division-practica` todo dividendo viene escrito ya ordenado, así que el error no puede aparecer. Pide una pregunta nueva con el dividendo desordenado; sigue sin código.
 - **BA18** y **BA19**: ver la sección de la mesa en `matematica-avanzada-ideas-erroneas.md`.
+
+## Actualización 1 dic 2026 (mesa er-nuevas, álgebra)
+
+Tarjeta `er-nuevas` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`): un «Ahora tú» nuevo en la idea que enseña el concepto, como un tipo más del generador, sin Predice nueva. Comentario en el código: «Errores reales (1 dic, mesa er-nuevas)». Filtro: BA11 no estaba en ninguna escena ni generador de `plantillas/` (la escena `polinomios` tiene PO1, el 0 que falta, y PO2, el signo; no el orden).
+
+| Código | Error | Ejemplo (en la app) | Fuente | Nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- | --- |
+| `TAL-RUF-SIN-ORDENAR` | En Ruffini, pone arriba los coeficientes en el orden en que está escrito el dividendo, sin ordenar los grados | 6 + 4x² + 2x + 3x³ entre x + 2: con 6, 4, 2, 3 arriba sale −33 (el resto es −6) | Agsalon y otros (2023), *Infinity* 12, producción del estudiante J, p. 199 (ficha BA11) | D, una producción | Filipinas, una clase de 39; sin porcentaje | **parcial** |
+
+**Dónde entró.** `algebra.division-de-polinomios`, idea 3 (`ruffini`), «Ahora tú» tipo 4: «Con la tabla de Ruffini, ¿cuál es el resto de dividir D entre x − a?», con D completo (sin potencias que falten, para no mezclar el error con PO1) y escrito sin ordenar. Los otros errores: `PO2` (a con el signo cambiado) y `PO27` (el término independiente de D). El dato nuevo dice que arriba van los coeficientes de la mayor potencia a la menor; la regla lo dice con «0 en las potencias que faltan», y la idea 2 (Horner) ya enseña las columnas de la mayor potencia a x⁰. Una prueba propia rehace el distractor con la tabla en el orden escrito.

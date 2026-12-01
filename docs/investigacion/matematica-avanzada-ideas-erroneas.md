@@ -717,3 +717,7 @@ Tarjeta `er-rehacer` de la mesa del 1 dic. Misma regla que la sección del encar
 **Dónde entró.** `algebra.numeros-complejos`, idea 6 (regiones), «Ahora tú» de «¿el punto está en la región?». La opción contraria a la correcta no cambia; cuando medir desde el origen da justo esa respuesta (y el centro no es 0), su código pasa de `TAL-DISTANCIA` o `TAL-CENTRO-SIGNO` (hipótesis) a `CX36`, con un `siFuera` que nombra las dos distancias. En las demás semillas queda como estaba.
 
 **No encajó.** BA19 (tomar el determinante por la matriz): en `algebra.matrices-y-determinantes` todas las opciones del determinante son números, y una matriz como alternativa sería una opción que nadie elige al verla; el error es de concepto (tratar det A como una matriz al aplicar propiedades) y no tiene una respuesta numérica propia. Sigue sin código.
+
+## Actualización 1 dic 2026 (mesa er-nuevas, álgebra: matrices)
+
+**BA19 no entró** (tomar el determinante por la matriz). La tarjeta `er-nuevas` lo pedía solo si la pregunta podía tener una opción que un alumno de verdad elegiría. En `algebra.matrices-y-determinantes`, idea 3, la pregunta natural es «¿cuánto vale det A?», y una matriz entre opciones numéricas no la elige nadie al verla. La consecuencia del error al aplicar propiedades (tratar det A como una matriz y escribir det(kA) = k · det A) ya está en el «Ahora tú» tipo 1 de esa idea con el código `MT33`. Sigue sin código propio.

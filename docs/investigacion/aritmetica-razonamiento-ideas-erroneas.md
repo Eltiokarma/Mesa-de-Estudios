@@ -701,3 +701,27 @@ Tarjeta `er-rehacer` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`): erro
 - **BR15** (multiplicar siempre agranda): en `aritmetica.numeros-racionales` ninguna pregunta pide anticipar si un producto o un cociente crece o se achica, ni en la teoría ni en `plantillas/racionales`. El ejemplo «Un producto» (0,8333… × 1,2) tiene alternativas que no salen de ese error. Sigue sin código; podría entrar en `aritmetica.cuatro-operaciones` con una pregunta de dirección del efecto.
 - **AR11** (más largo es mayor, en decimales): la unidad de racionales compara fracciones, no decimales; ninguna pregunta ni generador de la unidad ordena decimales.
 - **BR18** (un factor primo que no está en la descomposición): ninguna pregunta de `aritmetica.numeros-primos-y-divisores` pregunta si un número ya factorizado es divisible entre otro primo. Pide una pregunta nueva.
+
+## Actualización 1 dic 2026 (mesa er-nuevas, aritmética)
+
+Tarjeta `er-nuevas` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`, opción «solo los que no están ya en una escena de práctica»): un «Ahora tú» nuevo en la idea que enseña el concepto, como un tipo más del generador de la idea, sin Predice nueva y sin tocar una Predice aprobada. Cada cambio lleva en el código el comentario «Errores reales (1 dic, mesa er-nuevas)». Las cifras son de la población de cada estudio; la única peruana es la de BR20.
+
+**Filtro.** `AR11` (más largo es mayor, en decimales) ya está en una escena de práctica: `plantillas/fracciones` (`AR11-mas-largo-es-mayor`, parcial). No se escribió nada para él. BR20, BR15 y BR18 no estaban en ninguna escena ni generador de `plantillas/` (búsqueda por código y por palabra clave).
+
+**Códigos nuevos.**
+
+| Código | Error | Ejemplo (en la app) | Fuente | Nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AT-PARTES-DESIGUALES` | Cuenta los pedazos de una figura como partes iguales aunque sus tamaños sean distintos | Un queque en 3 porciones; 2 se cortan en 2 pedazos (5 pedazos); se vende una porción entera: «1/5» (es 1/3) | Minedu–UMC (2019), informe para docentes de la ECE 2018, 2.º de secundaria, p. 14 (ficha BR20) | I: interpretación oficial del distractor, no causa demostrada en cada alumno | Perú, 2.º de secundaria: **17,9 %** eligió 1/3 para la región que ocupa la mitad de una figura de tres regiones desiguales | **parcial** |
+| `AT-DIVIDIR-ACHICA` | Cree que multiplicar siempre agranda y dividir siempre achica; para sacar una parte más chica, elige dividir | Queda 3/5 de un queque y se vende 2/3 de eso: «3/5 ÷ 2/3» (da 9/10, más que 3/5) | Siegler y Lortie-Forgues (2015), tareas de dirección del efecto (ficha BR15) | D, por transferencia: el estudio pide juzgar si el producto crece; aquí se elige la operación | Futuros profesores de Quebec y escolares de EE. UU.; sin porcentaje del ejemplo | **parcial** |
+| `AT-OTRO-PRIMO` | Admite que un primo que no está en la descomposición canónica todavía puede dividir al número | 2133 = 3³ × 79: «no se sabe cuántos primos lo dividen sin probar otros» | Zazkis y Campbell (1996b), caso Bob («97 × 167 todavía podría ser divisible entre 13») (ficha BR18) | D, un caso de entrevista | Canadá, futuros profesores de primaria; sin porcentaje | **parcial** |
+
+**Dónde entraron.** Las cuentas de cada tipo se rehacen aparte en la prueba de la unidad (oráculo de «Ahora tú»), en 400 semillas.
+
+| Unidad | Momento | Pregunta | Respuesta | Código |
+| --- | --- | --- | --- | --- |
+| `aritmetica.numeros-racionales` | Idea 1 (`equivalentes`), «Ahora tú» tipo 6, con figura (el queque con porciones enteras y porciones cortadas, pieza `arit-queque`) | «La promoción cortó un queque en P pedazos, como en la figura, y vendió el pedazo pintado. ¿Qué fracción del queque se vendió?» | a/b: cada porción entera también se corta en k y queda (a × k)/(b × k). Los otros errores: `AT-SOLO-ABAJO` (a/(b × k)) y `AT-RESPONDE-OTRA` (lo no vendido) | `AT-PARTES-DESIGUALES` |
+| `aritmetica.numeros-racionales` | Idea 3 (`del-resto`), «Ahora tú» tipo 6 | «Al mediodía queda q/b de un queque, y en la tarde se vende c/d de lo que quedó. ¿Cuál de estas expresiones da la parte del queque que se vende en la tarde?» | c/d × q/b. Los otros: `AT-RESTO-TOTAL` (c/d) y `AT-RESPONDE-OTRA` ((1 − c/d) × q/b) | `AT-DIVIDIR-ACHICA` |
+| `aritmetica.numeros-primos-y-divisores` | Idea 3 (`factorizacion`), «Ahora tú» tipo 4 | «La descomposición canónica de N es pᵅ × qᵝ. ¿Cuántos primos distintos dividen a N?» | Los primos de la descomposición. Los otros: `AT-FACT-TODOS` (la suma de los exponentes) y `AT-PRIMO-UNO` (cuenta el 1; código de la idea 1 de la misma unidad, porque ningún código de la idea 3 dice ese error) | `AT-OTRO-PRIMO` |
+
+**Notas.** BR15 no entró en `aritmetica.cuatro-operaciones`: esa unidad trabaja con enteros, y con enteros multiplicar sí agranda (salvo por 0 y 1), así que su regla no responde la pregunta. En racionales, la regla de la idea 3 sí la responde («1/3 de la mitad es 1/6»). La pregunta de juicio puro («¿cuál es mayor: 3/5 o 2/3 × 3/5?») se descartó porque sus otras opciones («son iguales», «no se puede saber») no tienen código en la idea.
