@@ -93,7 +93,9 @@
   // el signo o el factor alcanza solo al primer sumando (ficha BA10). Análisis del SIMCE chileno sin cifra
   // (Agencia de Calidad de la Educación, 2017): parcial.
   const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
-  const RESPALDO = { AL16: ['parcial', INV], 'TAL-NO-SEMEJ': ['parcial', BA], 'TAL-SUMA-POT': ['parcial', BA], 'TAL-RESTA-PRIMERO': ['parcial', BA] };
+  // Mesa (1 dic, delegado): recodificado el respaldo de AL16 de parcial a hipótesis, como el catálogo (Kieran, 1992, lo describe sin dato): sin ficha que
+  // lo sostenga ni dato propio.
+  const RESPALDO = { AL16: ['hipotesis', INV], 'TAL-NO-SEMEJ': ['parcial', BA], 'TAL-SUMA-POT': ['parcial', BA], 'TAL-RESTA-PRIMERO': ['parcial', BA] };
   const de = id => RESPALDO[id] || (/^PO\d/.test(id) ? ['hipotesis', ESC] : ['hipotesis', TEO]);
   function e(id, texto, explicar) { const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }

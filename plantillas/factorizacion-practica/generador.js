@@ -84,7 +84,9 @@
   // buscar factores del término independiente sin comprobar el término del medio, descrito en el análisis del
   // SIMCE chileno sin cifra (Agencia de Calidad de la Educación, 2017; ficha BA13): parcial.
   const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
-  const RESPALDO = { AL8: ['documentado', BA], AL11: ['parcial', INV], 'TAL-ASPA-MEDIO': ['parcial', BA], 'TAL-ASPA-CRUCE': ['parcial', BA] };
+  // Mesa (1 dic, delegado): recodificado el respaldo de AL11 de parcial a hipótesis, como el catálogo («con base en Matz, 1982», que estudia el patrón de AL8): sin ficha que
+  // lo sostenga ni dato propio.
+  const RESPALDO = { AL8: ['documentado', BA], AL11: ['hipotesis', INV], 'TAL-ASPA-MEDIO': ['parcial', BA], 'TAL-ASPA-CRUCE': ['parcial', BA] };
   const de = id => RESPALDO[id] || ['hipotesis', TEO];
   function e(id, texto, explicar) { if (texto === null || texto === undefined) return null; const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { if (!Number.isFinite(valor)) return null; const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }

@@ -86,7 +86,9 @@
   // ---- Errores: el respaldo sale del código ----
   // Encargo 3 (1 dic 2026). PO2: en Ruffini, usar el número del divisor con su mismo signo (x + 2 → 2).
   // Producción de un alumno en Filipinas (Agsalon y otros, 2023; ficha BA12 de B-errores-algebra.md), sin cifra: parcial.
-  const RESPALDO = { AL16: ['parcial', INV], PO2: ['parcial', ESC] };
+  // Mesa (1 dic, delegado): recodificado el respaldo de AL16 de parcial a hipótesis, como el catálogo (Kieran, 1992, lo describe sin dato): sin ficha que
+  // lo sostenga ni dato propio.
+  const RESPALDO = { AL16: ['hipotesis', INV], PO2: ['parcial', ESC] };
   const de = id => RESPALDO[id] || (/^PO\d/.test(id) ? ['hipotesis', ESC] : ['hipotesis', TEO]);
   function e(id, texto, explicar) { if (texto === null) return null; const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { if (!Number.isFinite(valor)) return null; const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }
