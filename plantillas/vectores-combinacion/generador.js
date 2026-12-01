@@ -7,7 +7,8 @@
  *   en-funcion        C = mA + nB con A, B enteros no paralelos: se pide C en función de A y B
  *   suma-diferencia   se dan A + B y A − B: se pide A (o B)
  *   paralelo          A = (a; t) y B = (b; c) paralelos: se pide t (puede ser negativo o fracción)
- * Todo con fracciones exactas. Errores: hipótesis nuestras (no hay informe de vectores).
+ * Todo con fracciones exactas. Errores: hipótesis nuestras (no hay informe de vectores), salvo VE-suma-por-diferencia
+ * (parcial desde el encargo 3, 1 dic 2026: confundir la resta con la suma, Barniol y Zavala 2014, ficha BF02).
  * Notación (docs/plan-calidad.md, contrato, punto 5): el vector lleva flecha (A⃗, «2A⃗ − B⃗»); la clave de cada
  * expresión se arma sin flechas, así que los valores no cambian. Los pares (3; 4) quedan como están.
  */
@@ -19,7 +20,9 @@
   else (root.Generadores = root.Generadores || {})[api.id] = api;
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
-  const h = (id, r, explicacion) => (r ? { id, clave: r.clave, texto: r.texto, explicacion, respaldo: 'hipotesis', fuente: null } : null);
+  // Barniol y Zavala (2014), PRSTPER 10, 010121; anotado en el informe transversal (encargo 3, 1 dic 2026).
+  const RESPALDO = { 'VE-suma-por-diferencia': ['parcial', 'docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md'] };
+  const h = (id, r, explicacion) => (r ? { id, clave: r.clave, texto: r.texto, explicacion, respaldo: RESPALDO[id] ? RESPALDO[id][0] : 'hipotesis', fuente: RESPALDO[id] ? RESPALDO[id][1] : null } : null);
   const TIPOS = ['en-funcion', 'suma-diferencia', 'paralelo'];
   const numero = q => { const f = P.frac(q); return { clave: `num:${f.n}/${f.d}`, texto: P.textoFraccion(f) }; };
   const AB = ['A', 'B'];
