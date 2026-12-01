@@ -98,45 +98,45 @@
   // ---------- «En el mundo» de las seis ideas (docs/teoria.md, 4k; pase del 29 nov) ----------
   // Un hecho real por idea que explica la regla de esa idea, distinto de la apertura (la distancia para detenerse de un
   // auto) y de los ejemplos (el pedido de losetas de Rubén). Antes de elegir cada hecho se buscó en contenido/ que no
-  // estuviera en otra unidad (paquetes-año, cuarzo, peso volumétrico, TrueType, fórmula de Tanaka y dados de Sicherman:
+  // estuviera en otra unidad (CO₂ equivalente, que reemplazó a los paquetes-año el 1 dic; cuarzo, peso volumétrico, TrueType, fórmula de Tanaka y dados de Sicherman:
   // ninguno). Datos verificados en la web el 29 nov, cada uno con su fuente; las cuentas las hace el código.
   // Colores: los de la unidad (cabecera), con sus fichas P1, P2 y RES: el primer polinomio o término naranja, el segundo
   // turquesa, el resultado violeta; el número que entra en lugar de la letra, naranja (VXM). Nada en carmín ni en verde.
   const VXM = ficha('valor de x');
 
-  // Idea 1. USPSTF, «Lung Cancer: Screening» (JAMA 2021;325(10):962-970): tomografía de baja dosis cada año entre los 50 y
-  // los 80 años con 20 paquetes-año o más, si la persona fuma o lo dejó hace menos de 15 años (en 2013 pedía 30 y 55
-  // años). Paquetes-año = paquetes al día × años de fumar. Ejemplo propio: 1 · 12 + 2 · 5 = 22; pregunta: 0,5 · 30 + 1 · 3
-  // = 18, que no llega a 20 (con 4 años saldría 19, pero «1 · 4 = 4» trae la Predice de la idea 3). Errores: sumar
-  // paquetes con años (34,5), mezclar las etapas ((0,5 + 1)(30 + 3) = 49,5) y contar solo los años (33).
-  // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): un paquete son 20
-  // cigarrillos; el examen es una tomografía de baja dosis, tras conversarlo con el médico; «paquetes-año» es una unidad,
-  // no una parte literal: se suman porque miden lo mismo en la misma unidad, como dos términos semejantes. El ajuste
-  // editorial del tabaco queda para Gerson.
+  // Idea 1. Mesa (1 dic, delegado): salen los paquetes-año del fumador (tabaco, tema que la app evita); entra el CO₂
+  // equivalente. Una tonelada de metano y una de CO₂ no calientan lo mismo, así que sus toneladas no se suman tal cual
+  // (distinta parte literal); cada gas se pasa a CO₂ equivalente y ahí son términos semejantes. IPCC, AR5 (2013), WG1,
+  // cap. 8, tabla 8.7: potencial de calentamiento a 100 años del metano = 28. MINAM, «Inventario Nacional de Gases de
+  // Efecto Invernadero 2019» (presentación de 2023): 210 404 Gg de CO₂ eq en emisiones netas, con los valores del AR5.
+  // Ejemplo propio: 10 · 28 + 60 = 340; pregunta: 4 · 28 + 30 = 142. Errores: sumar toneladas de los dos gases (34),
+  // multiplicar todo por 28 (952) y multiplicar el gas equivocado (4 + 30 · 28 = 844). Sin el 2, el 3 ni el 5 de la
+  // Predice (2xy + 3yx = 5xy). Hecho nuevo en la app (grep de «CO₂ equivalente» y «potencial de calentamiento»).
   const MUNDO_SEMEJANTES = (() => {
-    const e1 = 1 * 12, e2 = 2 * 5, q1 = 0.5 * 30, q2 = 1 * 3;
+    const GWP = 28, e1 = 10 * GWP, e2 = 60, qM = 4, qC = 30, q1 = qM * GWP;
     return {
-      hecho: 'Los médicos suman paquetes-año para decidir quién se examina',
+      hecho: 'El metano y el CO₂ se suman en CO₂ equivalente',
       parrafos: [
-        'Para saber cuánto humo de tabaco recibieron los pulmones de una persona, los médicos multiplican los paquetes de 20 cigarrillos que fumaba al día por los años que lo hizo. Ese producto se mide en paquetes-año, y dos paquetes diarios durante 10 años dan lo mismo que un paquete diario durante 20.',
-        ['Si alguien fumó 1 paquete al día durante 12 años y después 2 paquetes durante 5 años, cada etapa da un término en la misma unidad, como dos términos semejantes, y por eso se suman:',
-          { linea: [P1(`${e1} paquetes-año`), ' + ', P2(`${e2} paquetes-año`), ' = ', RES(`${e1 + e2} paquetes-año`)] }],
-        ['En Estados Unidos, desde 2021 se recomienda, tras conversarlo con el médico, una tomografía de pulmón de baja dosis cada año a quien tiene de 50 a 80 años y suma 20 paquetes-año o más, si todavía fuma o lo dejó hace menos de 15 años.'],
+        'Una tonelada de metano, el gas que sale de los eructos de las vacas y de la basura enterrada, calienta la Tierra mucho más que una tonelada de dióxido de carbono, el CO₂. Por eso, sumar las toneladas de los dos gases da un número que no dice cuánto calientan: son como términos con distinta parte literal.',
+        [`Para juntarlos, cada gas se pasa a una misma unidad, el CO₂ equivalente: según el IPCC, en cien años una tonelada de metano calienta como ${GWP} toneladas de CO₂. Así, 10 t de metano y ${e2} t de CO₂ se vuelven dos términos semejantes, que ya se suman:`,
+          { linea: [P1(`${e1} t de CO₂ eq`), ' + ', P2(`${e2} t de CO₂ eq`), ' = ', RES(`${e1 + e2} t de CO₂ eq`)] }],
+        'Así suma sus gases el Perú: según el Ministerio del Ambiente, el inventario del país de 2019 dio unos 210 millones de toneladas de CO₂ equivalente, calculadas con los valores del IPCC.',
       ],
       pregunta: {
-        texto: 'Otra persona fumó medio paquete al día durante 30 años y después 1 paquete al día durante 3 años. ¿Cuántos paquetes-año suma?',
+        // Mesa (1 dic, delegado): un relleno sanitario, con números propios; la cuenta la hace el código.
+        texto: `Un relleno sanitario suelta en un año ${qM} t de metano y ${qC} t de CO₂. Si 1 t de metano equivale a ${GWP} t de CO₂, ¿cuánto suma en CO₂ equivalente?`,
         opciones: [
-          { id: 'c', texto: `${f(q1 + q2)}: todavía no llega a 20`, correcta: true },
-          { id: 'todo', texto: `${f(0.5 + 30 + 1 + 3)}: paquetes y años juntos`, error: 'TAL-NO-SEMEJ',
-            siFuera: 'Bien juntar las dos etapas. Pero los paquetes y los años no son términos semejantes: dentro de cada etapa se multiplican, 0,5 · 30 y 1 · 3.' },
-          { id: 'mezcla', texto: `${f((0.5 + 1) * (30 + 3))}: 1,5 paquetes durante 33 años`, error: 'TAL-SUMA-MULT',
-            siFuera: 'Bien multiplicar paquetes por años. Pero el medio paquete no duró 33 años: cada etapa da su propio término, y después se suman.' },
-          { id: 'anos', texto: `${f(30 + 3)}: los años que fumó`, error: 'TAL-PIDE',
-            siFuera: 'Bien los 33 años de fumar. Pero los paquetes-año miden también cuánto fumaba: cada etapa es paquetes por años.' },
+          { id: 'c', texto: `${f(q1 + qC)} t de CO₂ equivalente`, correcta: true },
+          { id: 'toneladas', texto: `${f(qM + qC)} t, sumando las toneladas de los dos gases`, error: 'TAL-NO-SEMEJ',
+            siFuera: `Bien juntar los dos gases en un solo total. Pero una tonelada de metano y una de CO₂ no calientan lo mismo: primero el metano se pasa a CO₂ equivalente, ${qM} · ${GWP} = ${f(q1)}.` },
+          { id: 'todo', texto: `${f((qM + qC) * GWP)} t, multiplicando todo por ${GWP}`, error: 'TAL-FACTOR-TODO',
+            siFuera: `Bien pasar el metano a CO₂ equivalente con el ${GWP}. Pero el CO₂ ya está en esa unidad: sus ${qC} t valen ${qC} t de CO₂ equivalente, sin multiplicar.` },
+          { id: 'otro', texto: `${f(qM + qC * GWP)} t, multiplicando el CO₂ por ${GWP}`, error: 'TAL-FACTOR-OTRO',
+            siFuera: `Bien usar el ${GWP} una sola vez. Pero el ${GWP} dice cuánto calienta una tonelada de metano: va con las ${qM} t de metano, no con el CO₂.` },
         ],
-        porque: `Cada etapa da paquetes-año: 0,5 · 30 = ${f(q1)} y 1 · 3 = ${f(q2)}. Son términos semejantes, así que se suman: ${f(q1)} + ${f(q2)} = ${f(q1 + q2)}, menos de 20.`,
+        porque: `El metano se pasa a CO₂ equivalente: ${qM} · ${GWP} = ${f(q1)} t. El CO₂ ya está en esa unidad, así que son términos semejantes y se suman: ${f(q1)} + ${qC} = ${f(q1 + qC)} t.`,
       },
-      fuente: 'USPSTF, «Lung Cancer: Screening» (9 mar 2021): tomografía de baja dosis a los 50 a 80 años con 20 paquetes-año o más.',
+      fuente: 'IPCC (2013), quinto informe, cap. 8: el metano vale 28 de CO₂ a 100 años. MINAM, Inventario Nacional de GEI 2019 (2023).',
     };
   })();
 
@@ -2768,6 +2768,8 @@
     },
     laboratorio: [mesaCubica, mesaDos, mesaProducto],
     // Glosario por tema (docs/teoria.md §4d): las palabras que esta unidad estrena en álgebra.
+    // Mesa (1 dic, delegado): «CO₂ equivalente» (En el mundo, idea 1) no es la equivalencia lógica del curso.
+    glosarioSin: ['equivalencia'],
     glosario: [
       // Los cuatro que estrena la idea 1 (19 nov), con su aproximación (simple) y tres ejemplos. Ninguno dice nada del
       // orden de las letras (es la predicción). «coeficiente» y «término independiente» siguen definidos en Ecuaciones
