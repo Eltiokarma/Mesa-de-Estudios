@@ -701,7 +701,7 @@ const P4 = { id:'polinomios-paso4', ok:'c', opts:[
     b:`4 es el grado de la suma F + G, no del producto: al multiplicar, los factores x se juntan.` } };
 const P5 = { id:'polinomios-paso5', ok:'d', unidad:U_DIV, opts:[
   ['a', R5.errores.sinCero.texto, 'PO1-ruffini-sin-el-cero', 'hipotesis'],
-  ['b', R5.errores.signo.texto, 'PO2-ruffini-signo-del-divisor', 'hipotesis'],
+  ['b', R5.errores.signo.texto, 'PO2-ruffini-signo-del-divisor', 'parcial'],
   ['c', R5.errores.todaLaFila.texto, 'PO18-cociente-con-el-resto', 'hipotesis'],
   ['d', R5.texto]],
   fb:{ d:`¡Bien! Con el 0 en la casilla del x², la fila de abajo da 2, 4, 1 y el resto 6: el cociente es de grado 2.`,
@@ -719,7 +719,7 @@ const P6b = { id:'polinomios-paso6', ok:'b', unidad:U_DIV, opts:[
     d:`Esa cuenta usa (−2)² = −4 y da ${TR.errores.parNegativo.texto}. Pero (−2)² = (−2)(−2) = 4: una potencia par de un negativo es positiva.` } };
 const P7 = { id:'polinomios-paso7', ok:'c', unidad:U_DIV, opts:[
   ['a', br(R7.errores.sinDividir.par), 'PO3-no-divide-el-cociente-entre-a', 'hipotesis'],
-  ['b', br(R7.errores.signo.par), 'PO2-ruffini-signo-del-divisor', 'hipotesis'],
+  ['b', br(R7.errores.signo.par), 'PO2-ruffini-signo-del-divisor', 'parcial'],
   ['c', br(R7.par)],
   ['d', br(R7.errores.restoDividido.par), 'PO4-divide-tambien-el-resto', 'hipotesis']],
   fb:{ c:`¡Bien! Con 1/2 la fila da 4, 0, 6 y el resto 4. Como 2x − 1 = 2(x − 1/2), el cociente se divide entre 2; el resto no.`,
