@@ -17,7 +17,9 @@
  *   F30  30°, 150°, 210°, 330° con módulos pares, más 90° y 270°: x = s√3, y entero
  *   F60  60°, 120°, 240°, 300° con módulos pares, más 0° y 180°: x entero, y = s√3
  * Las componentes se guardan como enteros (x = px·√qx, y = py·√qy) y R² sale entero.
- * Errores: hipótesis nuestras salvo sumar módulos (parcial: E8 de docs/investigacion/).
+ * Errores: hipótesis nuestras salvo sumar módulos (parcial: E8 de docs/investigacion/) y VE-resta-como-suma
+ * (documentado desde el encargo 3, 1 dic 2026: Barniol y Zavala 2014, ficha BF02; ver
+ * docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md).
  * Notación (docs/plan-calidad.md, contrato, punto 5): el vector lleva flecha (A⃗, |2A⃗ − B⃗|, R⃗ = 8î − 6ĵ) y su
  * módulo no (A = 10 u, R); los unitarios de los ejes, sombrerito (î, ĵ).
  */
@@ -30,7 +32,9 @@
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
   const E8 = 'docs/investigacion/estatica-energia-ideas-erroneas.md';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
+  // Barniol y Zavala (2014), PRSTPER 10, 010121; anotado en el informe transversal (encargo 3, 1 dic 2026).
+  const RESPALDO = { 'VE-resta-como-suma': ['documentado', 'docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md'] };
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESPALDO[id] ? RESPALDO[id][0] : 'hipotesis', fuente: RESPALDO[id] ? RESPALDO[id][1] : null });
   const pa = (id, valor, explicacion, fuente) => ({ id, valor, explicacion, respaldo: 'parcial', fuente });
   const f = x => P.formatear(x, 2);
   const esEntero = x => Math.abs(x - Math.round(x)) < 1e-9;
