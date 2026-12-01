@@ -27,7 +27,8 @@
  * Datos (contrato, punto 13): las identidades, el aspa, el teorema del factor y las reglas del MCD y el MCM, nunca el
  * paso hecho ni la respuesta.
  * Errores: los códigos de la teoría (AL8 y AL11, de docs/investigacion/algebra-funciones-ideas-erroneas.md; TAL-*,
- * hipótesis de diseño de la teoría). De todos los errores de un problema van 3 o 4, elegidos para que la correcta no sea
+ * hipótesis de diseño de la teoría, salvo TAL-ASPA-MEDIO y TAL-ASPA-CRUCE, parciales desde el encargo 3). De todos
+ * los errores de un problema van 3 o 4, elegidos para que la correcta no sea
  * la central ni, si es un número, un extremo. Cada explicación empieza por lo que el alumno hizo bien y muestra lo que
  * da su error.
  * La práctica no repite ninguna Predice de la unidad (6x³ + 3x²; x⁴ − 16; 2x² + 7x + 3; x⁴ + 5x³ + 9x² + 7x + 2;
@@ -78,7 +79,12 @@
   const Ts = t => v('s', t), Ta = t => v('a', t), To = t => v('o', t), Tm = t => v('m', t);
 
   // ---- Errores: el respaldo sale del código ----
-  const RESPALDO = { AL8: ['parcial', INV], AL11: ['parcial', INV] };
+  // Encargo 3 (1 dic 2026): fichas de docs/investigacion/encargo-3/B-errores-algebra.md, resumidas en el catálogo.
+  // AL8: 18 de 42 ingresantes chilenos (Aguerrea y otros, 2022; ficha BA04). TAL-ASPA-MEDIO y TAL-ASPA-CRUCE:
+  // buscar factores del término independiente sin comprobar el término del medio, descrito en el análisis del
+  // SIMCE chileno sin cifra (Agencia de Calidad de la Educación, 2017; ficha BA13): parcial.
+  const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
+  const RESPALDO = { AL8: ['documentado', BA], AL11: ['parcial', INV], 'TAL-ASPA-MEDIO': ['parcial', BA], 'TAL-ASPA-CRUCE': ['parcial', BA] };
   const de = id => RESPALDO[id] || ['hipotesis', TEO];
   function e(id, texto, explicar) { if (texto === null || texto === undefined) return null; const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { if (!Number.isFinite(valor)) return null; const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }
