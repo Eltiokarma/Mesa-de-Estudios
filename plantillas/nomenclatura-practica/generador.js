@@ -73,7 +73,10 @@
   const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
   const NIVEL = { 'eo-neutro': 1, 'eo-ion': 2, 'eo-dos': 2, 'cual-eo': 3, 'stock-oxido': 1, 'trad-oxido': 2, 'formula-oxido': 2, 'formula-peroxido': 1, hidracido: 1, 'eo-raro': 2,
     'formula-hidroxido': 1, 'formula-oxacido': 2, 'nombre-oxacido': 3, anion: 1, 'formula-sal': 2, 'nombre-sal': 3, 'clase-sal': 1, 'oxigenos-hidrato': 3 };
-  const DOCUMENTADOS = { NO1: 'documentado', NO2: 'parcial', NO3: 'parcial', NO4: 'parcial' };
+  // NO1 baja de documentado a parcial (encargo 3, 1 dic 2026): Casado y Raviolo (2005) midieron coeficiente contra
+  // subíndice en dibujos de partículas (3X + 8Y → X₃Y₈); aquí NO1 marca el paréntesis del OH y la proporción de iones
+  // de una sal, que ese estudio no evaluó. El informe B advierte no extenderlo a cruce de valencias ni a nomenclatura.
+  const DOCUMENTADOS = { NO1: 'parcial', NO2: 'parcial', NO3: 'parcial', NO4: 'parcial' };
   const err = (id, texto, explicacion) => ({ id, clave: texto, texto, explicacion, respaldo: DOCUMENTADOS[id] || 'hipotesis', fuente: FUENTE });
   const CONV = ['stock-oxido', 'trad-oxido', 'formula-oxido', 'nombre-oxacido', 'nombre-sal'];
   // Elige 3 o 4 errores con los que la correcta no queda como la alternativa «central» (se adivinaría sin resolver): la
