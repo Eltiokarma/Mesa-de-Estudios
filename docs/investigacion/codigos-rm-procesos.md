@@ -440,3 +440,11 @@ cómo medir un ángulo en un sólido, así que tampoco habría encajado ahí.
 - **BM08** (no mover el signo con las cerillas), `juegos-recreativos`, idea 3 «Cerillas y cuadrados de todo tamaño»: la
   regla cuenta cerillas y cuadrados de una cuadrícula de n × n. Una igualdad con cerillas, donde se movería el signo,
   no se responde con esa regla; haría falta una idea nueva (igualdades con cerillas), que pide visto bueno.
+
+**Mesa (1 dic, er-nuevas-revisar): dos errores separados en el tipo 3 de RMP196.** En el «Ahora tú» de
+`tablas-graficos-y-suficiencia`, idea 1, las opciones «cajas» y «final» llevaban las dos `RMT-TAB-1`. Ese código no
+estaba en este catálogo; en la unidad (predicción de la idea 1, «La A: aumentó 50 cajas») nombra **comparar el aumento
+absoluto en vez del porcentual** (respaldo: hipótesis). Se queda en «cajas» (el aumento en cajas tomado como
+porcentaje). «Final» (dividir el aumento entre junio y no entre mayo) pasa a **AR3**, base equivocada, que en
+`aritmetica-razonamiento-ideas-erroneas.md` ya incluye «variación porcentual con el valor final como base» (parcial).
+El resto de la unidad no usaba `RMT-TAB-1` para la base final.

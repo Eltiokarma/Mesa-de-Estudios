@@ -5,7 +5,7 @@
  * Precisión: los datos bastan si hay al menos un caso compatible y todos dan el mismo valor pedido.
  * Colores (regla 4): el valor de antes turquesa (c-i), el de después naranja (c-o), lo que cambia verde (c-d), el eje
  * que engaña rojo (c-h).
- * Compañero: Faro (zorro). Códigos: RMT-TAB-* nuevos (hipótesis); RMP196 (barra leída sin la escala del eje, ficha BM18,
+ * Compañero: Faro (zorro). Códigos: RMT-TAB-* nuevos (hipótesis); AR3 (base final) en «final» del tipo 3; RMP196 (barra leída sin la escala del eje, ficha BM18,
  * parcial), en el tipo 3 de «Ahora tú» de la idea 1 desde el 1 dic 2026 (mesa er-nuevas).
  *
  * Ficha de tarea (diseno-y-animacion):
@@ -88,7 +88,9 @@
         { id: 'c', texto: opc[0], correcta: true },
         { id: 'raya', texto: opc[1], error: 'RMP196', siFuera: `Leíste bien mayo, pero entre dos números del eje hay dos espacios, así que cada espacio vale 5 cajas, no 1. Junio llega a ${B}, no a ${mal}.` },
         { id: 'cajas', texto: opc[2], error: 'RMT-TAB-1', siFuera: `Leíste bien las dos barras, pero el aumento de ${B - A} cajas no es un porcentaje: hay que compararlo con las ${A} cajas de mayo.` },
-        { id: 'final', texto: opc[3], error: 'RMT-TAB-1', siFuera: `El aumento de ${B - A} cajas está bien leído, pero lo comparaste con junio. El crecimiento se mide sobre el inicio: las ${A} cajas de mayo.` },
+        // Mesa (1 dic, er-nuevas-revisar): «final» (dividir entre junio) es otro error que «cajas» (RMT-TAB-1, el aumento
+        // tomado como porcentaje); pasa a AR3, base equivocada: «variación porcentual con el valor final como base».
+        { id: 'final', texto: opc[3], error: 'AR3', siFuera: `El aumento de ${B - A} cajas está bien leído, pero lo comparaste con junio. El crecimiento se mide sobre el inicio: las ${A} cajas de mayo.` },
       ],
       solucion: {
         texto: `Entre dos números del eje hay dos espacios: cada uno vale 5 cajas. Mayo llega a ${A} y junio, a ${B}.`,
