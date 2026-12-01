@@ -996,7 +996,7 @@ const EXPS = [
 
   { id:'disjuntos', corto:'Aros que no se tocan',
     q:`En una academia, ${A_('14 alumnos estudian en el turno mañana')} y ${B_('11 en el turno tarde')}; nadie estudia en los dos turnos. Si A es el conjunto de los del turno mañana y B el de los del turno tarde, ¿qué es A ∩ B?`,
-    opts:[['a', 'A ∩ B = {0}: tiene un elemento, el 0', 'el-vacio-como-el-cero', 'hipotesis'], ['b', 'A ∩ B = {∅}: tiene un elemento, el vacío', 'el-vacio-entre-llaves', 'hipotesis'],
+    opts:[['a', 'A ∩ B = {0}: tiene un elemento, el 0', 'el-vacio-como-el-cero', 'parcial'], ['b', 'A ∩ B = {∅}: tiene un elemento, el vacío', 'el-vacio-entre-llaves', 'hipotesis'],
           ['c', 'A ∩ B no existe: los aros no se cruzan', 'la-interseccion-no-existe', 'hipotesis'], ['d', 'A ∩ B = ∅: no tiene elementos']],
     ok:'d',
     fb:{ a:'{0} es un conjunto con un elemento: el número 0. En A ∩ B no hay ningún alumno, ni siquiera uno llamado «0»: A ∩ B = ∅, y n(A ∩ B) = 0.',
