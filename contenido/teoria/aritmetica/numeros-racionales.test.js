@@ -230,8 +230,18 @@ test('Predice: un código distinto por opción, una sola correcta, y cada distra
 const n_ = s => Number(String(s).replace(/[    ]/g, ''));
 const entreHasta = (lo, hi, ok) => { let c = 0; for (let x = lo; x <= hi; x++) if (ok(x)) c++; return c; };
 const RECALCULO = {
-  equivalentes(p) {
+  equivalentes(p, textos, caso) {
     let m;
+    // Tipo 6 (1 dic, mesa er-nuevas, BR20): el queque de la figura, con porciones enteras y porciones cortadas en pedazos.
+    // Se rehace desde la figura: cada pedazo mide 1/partes (entero) o 1/(partes × filas) (cortado); se suman los pintados.
+    if ((m = p.match(/cortó un queque en (\d+) pedazos, como en la figura, y vendió/))) {
+      const bj = caso.dibujo.datos.bandejas[0], [j] = bj.cortaFilas, b = bj.partes, k = bj.filas, mk = bj.marcas[0];
+      const piezas = []; for (let i = 0; i < b; i++) { if (i < j) piezas.push([1, b]); else for (let f = 0; f < k; f++) piezas.push([1, b * k]); }
+      assert.equal(piezas.length, +m[1], `${p}: la figura no tiene ${m[1]} pedazos`);
+      let v = [0, 1]; for (let i = mk.c0; i < mk.c1; i++) { assert.ok(i < j, `${p}: se pintó una porción cortada`); v = suma(v, [1, b]); }
+      const n = mk.c1 - mk.c0;
+      return { c: fq(v), pedazos: `${n}/${piezas.length}`, abajo: `${n}/${b * k}`, otra: fq(resta([1, 1], v)) };
+    }
     if ((m = p.match(/recuadro\? (\d+)\/(\d+) = □\/(\d+)$/))) { const [a, b, D] = m.slice(1).map(Number), k = D / b; return { c: String(a * k), suma: String(a + D - b), abajo: String(a), factor: String(k) }; }
     if ((m = p.match(/recuadro\? (\d+)\/(\d+) = (\d+)\/□$/))) { const [a, b, N] = m.slice(1).map(Number), k = N / a; return { c: String(b * k), suma: String(b + N - a), arriba: String(b), factor: String(k) }; }
     if ((m = p.match(/es la misma parte que (\d+)\/(\d+)\?$/))) return { equivalente: [+m[1], +m[2]] };
@@ -258,9 +268,19 @@ const RECALCULO = {
     if ((m = p.match(/de (\d+) kg cuesta S\/ (\d+) y otra de (\d+) kg cuesta S\/ (\d+)\./))) { const [k1, P1, k2, P2] = m.slice(1).map(Number); return { c: P1 * k2 < P2 * k1 ? `La de ${k1} kg` : `La de ${k2} kg`, total: P1 * k2 < P2 * k1 ? `La de ${k2} kg` : `La de ${k1} kg`, igual: 'Las dos igual' }; }
     throw new Error(`sin recálculo: ${p} ${textos}`);
   },
-  'del-resto'(p) {
+  'del-resto'(p, textos) {
     let m;
     const uno = [1, 1];
+    // Tipo 6 (1 dic, mesa er-nuevas, BR15): qué expresión da lo vendido en la tarde. Se evalúa cada expresión aparte.
+    if ((m = p.match(/queda (\d+)\/(\d+) de un queque, y en la tarde se vende (\d+)\/(\d+) de lo que quedó\. ¿Cuál de estas expresiones/))) {
+      const [q, b, c, d] = m.slice(1).map(Number), tarde = por([c, d], [q, b]);
+      const val = t => { let x; if ((x = t.match(/^(\d+)\/(\d+) × (\d+)\/(\d+)$/))) return por([+x[1], +x[2]], [+x[3], +x[4]]); if ((x = t.match(/^(\d+)\/(\d+) ÷ (\d+)\/(\d+)$/))) return entre([+x[1], +x[2]], [+x[3], +x[4]]);
+        if ((x = t.match(/^\(1 − (\d+)\/(\d+)\) × (\d+)\/(\d+)$/))) return por(resta(uno, [+x[1], +x[2]]), [+x[3], +x[4]]); if ((x = t.match(/^(\d+)\/(\d+)$/))) return Q(+x[1], +x[2]); throw new Error(`expresión: ${t}`); };
+      const buenas = textos.filter(t => fq(val(t)) === fq(tarde));
+      assert.equal(buenas.length, 1, `${p}: ${textos.join(' | ')}`);
+      assert.ok(tarde[0] * b < q * tarde[1], `${p}: lo de la tarde no es menos que lo que quedó`);
+      return { c: buenas[0], divide: `${q}/${b} ÷ ${c}/${d}`, total: `${c}/${d}`, queda: `(1 − ${c}/${d}) × ${q}/${b}` };
+    }
     // Tipo 0 (cierre, 20 nov): qué queda tras la mañana y la tarde (antes, una suma sola).
     if ((m = p.match(/mañana se vende (\d+)\/(\d+) de un queque y en la tarde, (\d+)\/(\d+) de lo que quedó\. ¿Qué parte del queque queda al final\?/))) {
       const M = [+m[1], +m[2]], T = [+m[3], +m[4]], t = resta(resta(uno, M), T);
@@ -340,7 +360,7 @@ test('«Ahora tú»: 400 semillas por idea con cuatro opciones distintas, datos;
       assert.equal(new Set(textos).size, 4, `${I.id} ${s}: opciones repetidas`);
       assert.equal(ops.filter(o => o.correcta).length, 1);
       assert.ok(Array.isArray(a.datos) && a.datos.length, `${I.id} ${s}: sin datos`);
-      const r = RECALCULO[I.id](p, textos), c = ops.find(o => o.correcta).texto;
+      const r = RECALCULO[I.id](p, textos, a), c = ops.find(o => o.correcta).texto;
       if (r.equivalente) {
         const [a0, b0] = r.equivalente;
         for (const o of ops) { const [x, y] = o.texto.split('/').map(Number); assert.equal(x * b0 === y * a0, !!o.correcta, `${p}: ${o.texto}`); }
@@ -596,7 +616,8 @@ test('cierre A1: la regla de «del-resto» dice de dónde sale el 1/6 y no da 1/
 
 test('cierre M6: «Ahora tú» de «del-resto» practica siempre una parte de lo que queda (no una suma sola)', () => {
   const I = idea('del-resto');
-  for (let s = 0; s < 6 * SEMILLAS; s += 6) assert.match(planoN(I.ahoraTu.generar(s).pregunta), /de lo que quedó|de lo que le quedaba|de los que le quedaban/);
+  // El tipo 0 cae en las semillas múltiplos de 7 desde que la idea tiene siete tipos (1 dic, mesa er-nuevas).
+  for (let s = 0; s < 7 * SEMILLAS; s += 7) assert.match(planoN(I.ahoraTu.generar(s).pregunta), /de lo que quedó|de lo que le quedaba|de los que le quedaban/);
 });
 
 test('cierre M7: el dibujo de Predice de «orden-recta» y las figuras que comparan dos queques no pintan lo vendido', () => {

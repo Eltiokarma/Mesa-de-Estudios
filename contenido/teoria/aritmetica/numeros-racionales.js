@@ -136,6 +136,7 @@
     cifras3: 'Los números de tres cifras van del 100 al 999',
     cifras2: 'Los números de dos cifras van del 10 al 99',
     cuantos: 'Del primero, p, al último, u, hay u − p + 1 números',
+    iguales: 'El denominador dice en cuántas partes iguales se cortó el entero',
   };
   const FR1 = ['1/2', '1/3', '2/3', '1/4', '3/4', '2/5', '4/5', '5/6'];   // sin 3/5: es la predicción (nota de la sesión, 19 nov)
   const deTxt = s => s.split('/').map(Number);
@@ -251,6 +252,31 @@
         { id: 'numerador', valor: hiA - loA + 1, error: 'AT-RESPONDE-OTRA', siFuera: `Contar está bien, pero así cuentas los de numerador de tres cifras.` },
       ]),
       solucion: { texto: `El denominador es ${b} × k: k va de ${lo} a ${hi}.`, ecuacion: [`${b} × ${lo} = ${b * lo}`, SEP, `${b} × ${hi} = ${b * hi}`, SEP, `${hi} − ${lo} + 1 = ${C}`] },
+    };
+  }
+  // Errores reales (1 dic, mesa er-nuevas): AT-PARTES-DESIGUALES · BR20 (Minedu–UMC, informe para docentes de la ECE
+  // 2018, 2.º de secundaria, p. 14: el 17,9 % eligió 1/3 para la región que ocupa la mitad de una figura de tres
+  // regiones desiguales; interpretación oficial del distractor, no diagnóstico de cada alumno).
+  // Ahora tú · tipo 6: el queque cortado en pedazos que no son iguales. Se corta en b porciones; las j primeras quedan
+  // enteras y las demás se cortan en k pedazos (cortaFilas de la pieza). Se venden las a primeras porciones enteras.
+  // Contar pedazos da a/P; medir con partes iguales (cada porción entera también en k) da (a × k)/(b × k) = a/b.
+  function casoDesiguales(r) {
+    const b = r.ent(3, 5), j = r.ent(1, b - 1), k = r.ent(2, 3), a = r.ent(1, j), P = j + (b - j) * k;
+    if (2 * a === b) return null;   // lo no vendido sería igual a lo vendido
+    const pintado = a === 1 ? 'el pedazo pintado' : `los ${a} pedazos pintados`;
+    const corte = (o = {}) => ({ pieza: QU, datos: { bandejas: [{ partes: b, filas: k, ...(o.parejo ? {} : { cortaFilas: [j, b] }), marcas: [{ c0: 0, c1: a, color: 'o' }],
+      rotulo: o.parejo ? rotFr('Vendido: ', a * k, b * k) : 'Vendido: lo pintado' }] }, estado: {} });
+    return {
+      pregunta: `La promoción cortó un queque en ${P} pedazos, como en la figura, y vendió ${pintado}. ¿Qué fracción del queque se vendió?`,
+      dibujo: corte(),
+      datos: [D1.iguales, D1.eq],
+      opciones: opciones(txt(...red(a, b)), [
+        { id: 'pedazos', valor: txt(a, P), error: 'AT-PARTES-DESIGUALES', siFuera: `Contar los ${P} pedazos está bien, pero no son del mismo tamaño. El denominador cuenta partes iguales: cortado parejo, el queque tiene ${b * k}.` },
+        { id: 'abajo', valor: txt(a, b * k), error: 'AT-SOLO-ABAJO', siFuera: `Cortar todo en ${b * k} pedazos iguales está bien. Pero entonces lo vendido ocupa ${a * k} de ellos, no ${a}: arriba también se multiplica.` },
+        { id: 'otra', valor: txt(...red(b - a, b)), error: 'AT-RESPONDE-OTRA', siFuera: `Medir con porciones iguales está bien. Pero ${txt(...red(b - a, b))} es lo que no se vendió, y se pide lo vendido.` },
+      ]),
+      solucion: { texto: `Si cada porción entera también se corta en ${k}, quedan ${b * k} pedazos iguales y se vendieron ${a * k}.`,
+        ecuacion: [fr(a * k, b * k), ' = ', frP(...red(a, b))], dibujo: corte({ parejo: true }) },
     };
   }
 
@@ -530,8 +556,9 @@
     ahoraTu: {
       voz: '¿Por cuánto se multiplicó arriba y abajo?',
       generar(sem) {
-        const r = azar(sem + 17), tipo = sem % 6;
-        return conCuatro([casoFalta, casoCual, casoIrr, casoSumaT, casoDifT, casoTresC][tipo], r);
+        // Tipo 6 (1 dic, mesa er-nuevas): pedazos desiguales (BR20).
+        const r = azar(sem + 17), tipo = sem % 7;
+        return conCuatro([casoFalta, casoCual, casoIrr, casoSumaT, casoDifT, casoTresC, casoDesiguales][tipo], r);
       },
     },
   };
@@ -1046,6 +1073,27 @@
       solucion: { texto: `Queda ${b - a}/${b} y, después, ${d - c}/${d} de eso.`, ecuacion: [fr(d - c, d), ' × ', fr(b - a, b), ' = ', frP(...Q)] },
     };
   }
+  // Errores reales (1 dic, mesa er-nuevas): AT-DIVIDIR-ACHICA · BR15 (Siegler y Lortie-Forgues, 2015, tareas de
+  // dirección del efecto: «3/4 × 1/2 es mayor que 3/4»; futuros profesores de Quebec y escolares de EE. UU., sin
+  // porcentaje del ejemplo). Aquí, por transferencia: quien cree que multiplicar agranda y dividir achica elige la
+  // división para sacar una parte más chica de lo que quedó. AL5 es el mismo error en álgebra.
+  // Ahora tú · tipo 6: qué expresión da lo vendido en la tarde (una parte de lo que quedó). Sin c/d = 1/2: con la
+  // mitad, lo que queda al final valdría lo mismo que lo vendido.
+  function casoQueExpresion(r) {
+    const [q, b] = r.de(FR3), [c, d] = r.de(FR3);
+    if (2 * c === d || (q === c && b === d) || USADOS3.has(`${q}/${b}-${c}/${d}`)) return null;
+    const ex = (x, y) => `${x}/${y}`;
+    return {
+      pregunta: `Al mediodía queda ${q}/${b} de un queque, y en la tarde se vende ${c}/${d} de lo que quedó. ¿Cuál de estas expresiones da la parte del queque que se vende en la tarde?`,
+      datos: [D3.resto],
+      opciones: opciones(`${ex(c, d)} × ${ex(q, b)}`, [
+        { id: 'divide', valor: `${ex(q, b)} ÷ ${ex(c, d)}`, error: 'AT-DIVIDIR-ACHICA', siFuera: `Buscar una cuenta que dé menos de ${q}/${b} está bien. Pero dividir entre ${c}/${d} da más: ${fxr(red(q * d, b * c))}. Tomar ${c}/${d} de algo es multiplicar por ${c}/${d}, y eso achica.` },
+        { id: 'total', valor: ex(c, d), error: 'AT-RESTO-TOTAL', siFuera: `Tomar ${c}/${d} está bien, pero de lo que quedó, no del queque entero.` },
+        { id: 'queda', valor: `(1 − ${ex(c, d)}) × ${ex(q, b)}`, error: 'AT-RESPONDE-OTRA', siFuera: `Multiplicar por lo que quedaba está bien. Pero 1 − ${c}/${d} es lo que no se vende en la tarde; se pide lo vendido.` },
+      ]),
+      solucion: { texto: `Se vende ${c}/${d} de ${q}/${b}: se multiplica, y sale menos que ${q}/${b}.`, ecuacion: [fr(c, d), ' × ', fr(q, b), ' = ', frP(...red(c * q, d * b))] },
+    };
+  }
   // Ahora tú · tipo 1: lo vendido en total, con la tarde sobre lo que quedó.
   function casoTotal3(r) {
     const [a, b] = r.de(FR3), [c, d] = r.de(FR3);
@@ -1410,8 +1458,9 @@
     ahoraTu: {
       voz: '¿Esa parte es del total o de lo que quedó?',
       generar(sem) {
-        const r = azar(sem + 29), tipo = sem % 6;
-        return conCuatro([casoQueda, casoTotal3, casoKilos, casoAtras, casoGrifos, casoPerdidas][tipo], r);
+        // Tipo 6 (1 dic, mesa er-nuevas): qué expresión da una parte de lo que quedó (BR15).
+        const r = azar(sem + 29), tipo = sem % 7;
+        return conCuatro([casoQueda, casoTotal3, casoKilos, casoAtras, casoGrifos, casoPerdidas, casoQueExpresion][tipo], r);
       },
     },
   };
