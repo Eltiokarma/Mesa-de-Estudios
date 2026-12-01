@@ -228,3 +228,12 @@ del encargo 3 de `codigos-rm-procesos.md`.
 
 Sin código todavía: leer en el sólido un ángulo medido en su desarrollo (Kondo y otros, 2013, BM17; rutas y visualización
 espacial). El informe B no usa este catálogo como fuente empírica: sus hipótesis siguen siéndolo.
+
+## Mesa er-rehacer, razonamiento matemático (1 dic 2026)
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `RME180` | Creer que la faja abierta también invierte el sentido | Hegarty y Sims (1994), experimento 1 (BM12): errores al propagar el giro por una cadena de poleas | D-espejo | EE. UU., 33 universitarios; sin porcentaje | hipótesis → **parcial** (generador `poleas-giros` y teoría de ruedas, idea 2, «Ahora tú» con faja abierta) |
+
+`RME26` sigue en hipótesis: la ficha no se extiende a fajas cruzadas. BM17 (ángulo leído en el desarrollo) no encajó en
+ninguna pregunta de rutas y visualización espacial (detalle en `codigos-rm-procesos.md`, sección de la misma fecha).

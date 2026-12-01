@@ -393,3 +393,27 @@ En `catalogo/pruebas/razonamiento-matematico.json` (y en su verificador, `catalo
 `AR7-horario-quieto` pasa a **`RMT-REL-1`**, el código de la teoría, con respaldo **parcial** (ficha BM09). El horario
 quieto no es ilusión de linealidad. `RM6-favorable` sube de hipótesis a **parcial** (ficha BM10) y `RM2-objeto-entero` a
 **parcial**. El banco que lee la app (`app/datos/`) se rehace con `npm run catalogo`.
+
+## Mesa er-rehacer, razonamiento matemático (1 dic 2026): distractores con errores reales
+
+Tarjeta `er-rehacer` del delegado de la mesa (`docs/etapa9/delegado-mesa.md`). Solo se cambiaron distractores; las
+respuestas correctas y los enunciados quedan igual. Los porcentajes son de poblaciones extranjeras y no se presentan como
+de postulantes peruanos.
+
+| Código | Error | Fuente (ficha) | Nivel | Población y porcentaje | Respaldo | Dónde va |
+| --- | --- | --- | --- | --- | --- | --- |
+| RMP195 | Declarar que ningún orden cumple las pistas porque falló el primero que se armó, sin probar los demás | Jahn, Knauff y Johnson-Laird (2007), *Memory & Cognition* 35, experimento 1 (BM03) | D | Alemania, 24 universitarios de Tübingen; el 64 % de los **errores** en problemas de reordenar fueron «no» falsos (porcentaje de errores, no de alumnos) | **parcial** (una fuente, otra población y otra tarea: relaciones espaciales verbales, no filas de examen) | teoría de ordenamiento de información, idea 1, «Ahora tú» tipo 1 («¿Quién va en el puesto k?»): opción «Nadie: las pistas no caben juntas», en lugar de «Faltan datos» (`RMP78`, que sigue en los tipos 0 y 2 y en la predicción). No es `RMP78`: aquel cree que falta información; este cree que sobra una contradicción |
+| `RME180` (código existente) | Creer que la faja abierta también invierte el sentido | Hegarty y Sims (1994), *Memory & Cognition* 22, experimento 1 (BM12) | D-espejo | EE. UU., 33 universitarios; sin porcentaje | hipótesis → **parcial** | teoría de ruedas, poleas y engranajes, idea 2, «Ahora tú» con faja abierta (antes llevaba `RME26`, que es el error contrario); generador `poleas-giros`, respaldo `parcial`. Detalle en `razonamiento-espacial-ideas-erroneas.md` |
+
+**No encajaron** (no se forzó ninguna opción; quedan para Gerson):
+
+- **BM18** (barra sin respetar la escala), `tablas-graficos-y-suficiencia`, idea 1: la predicción y el «Ahora tú» preguntan
+  qué creció más en porcentaje o en cantidad, con los números escritos; nadie ubica ni lee una barra entre dos marcas del
+  eje, así que no hay opción donde el error aparezca. Haría falta un ítem nuevo (leer o dibujar una barra en un eje que
+  sube de diez en diez), que cambia el enunciado y pide visto bueno. La escena `tablas-graficos` tampoco lo pregunta.
+- **BM08** (no mover el signo con las cerillas), `juegos-recreativos`, idea 3: la idea cuenta cerillas y cuadrados de una
+  cuadrícula; no hay igualdades con cerillas en la teoría ni en los generadores de la unidad.
+- **BM05** (el norte arriba en cualquier mapa), `traslados-y-puntos-cardinales`, idea 1: se pide una distancia, que no
+  cambia con la orientación del mapa, y todas las figuras tienen el norte arriba. Haría falta un mapa girado.
+- **BM17** (ángulo del sólido leído en el desarrollo), `rutas-y-visualizacion-espacial`: la unidad cuenta rutas y
+  cubitos; ninguna pregunta mide un ángulo en un sólido o en su desarrollo.

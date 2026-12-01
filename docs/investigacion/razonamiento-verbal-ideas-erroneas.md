@@ -462,3 +462,17 @@ script no los lea como filas del catálogo.
 
 De razonamiento matemático (ficha BM18, TIMSS 2015 en Chile: ubicar una barra sin respetar la escala) hay un vecino de
 `RVG1` (largo de barra con eje truncado, de la teoría de textos discontinuos); es otra tarea y no sube.
+
+## Mesa er-rehacer, razonamiento verbal (1 dic 2026): distractores con errores reales
+
+Tarjeta `er-rehacer` del delegado de la mesa (`docs/etapa9/delegado-mesa.md`). Solo se cambiaron distractores. La fila
+de abajo va sin comillas invertidas a propósito, para que `herramientas/codigos-verbal.js` la lleve a `codigos.json`.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RV67 | **Se da por comprendido un procedimiento al que le falta un dato indispensable**: el método se lee como completo y se supone medido lo que el texto nunca obtiene. | Un informe mide la temperatura del lago cada mes y propone que el calor explica que haya menos peces; el alumno elige «Se midieron la temperatura del lago y sus peces», aunque el informe no dice cómo se contaron. | Encargo 3 (ficha BV17): texto instructivo de ciencias al que se omite cómo obtener una magnitud necesaria para el cálculo, y el estudio registra este error. Sin porcentaje para este ejemplo. Evidencia de lectura científica, no de textos filosóficos. Va en la teoría de textos filosóficos y científicos, idea 1, «Ahora tú» (en lugar de «Se contaron los peces cada mes», RV7). | Parcial (D; una fuente, otra población, sin cifra) | Maturano, Mazzitelli y Macías (2006), *REEC* 5(2), 235–246: Argentina, 8.º EGB (13–14 años), 2.º polimodal (15–16) y futuros profesores |
+
+**No encajó:** BV14 (explicar un gráfico por su parecido superficial; Minedu 2019, 16,8 % en un ítem de 2.º de
+secundaria) en `textos-discontinuos`, idea 3. La predicción y el «Ahora tú» piden una resta de dos barras (cuántas
+toneladas más); ninguna pregunta pide para qué sirve el gráfico o qué información agrega, así que no hay opción donde
+el error aparezca. Haría falta una pregunta nueva («¿qué aporta el gráfico al texto?»), que pide visto bueno.
