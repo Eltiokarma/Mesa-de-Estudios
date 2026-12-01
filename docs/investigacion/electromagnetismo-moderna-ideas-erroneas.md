@@ -345,3 +345,7 @@ Códigos nuevos (todos **hipótesis**, sin estudio; se confirman con la medició
 | CI-OTRA-RESISTENCIA | Calcula bien la potencia, pero de la otra resistencia de la serie | Usar la R del elemento que se pregunta |
 | EL-SUMA-Q | En Coulomb suma las cargas en vez de multiplicarlas | F = k·q₁·q₂/r² |
 | EL-NO-DIST | Deja la fuerza igual aunque la distancia cambie | F va con 1/r²: al cambiar r, cambia la fuerza |
+
+### Física, mesa er-rehacer (1 dic): FM1 no encajó en la teoría
+
+La idea 1 de `fisica.fisica-moderna` («El color arranca, el brillo cuenta») no tiene pila ni voltaje: la Predice pregunta qué pasa con una lámpara roja diez veces más brillante bajo el umbral, y el «Ahora tú» pide K máx. Una opción «sin batería no salen electrones» metería una pila que no está en la escena. No se forzó. FM1 ya tiene su predicción en la práctica: `plantillas/fisica-moderna/index.html` (pasos 1 y 2, con la curva corriente–voltaje; documentado).

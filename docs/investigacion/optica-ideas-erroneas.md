@@ -116,3 +116,7 @@ La mesa resolvió la contradicción de arriba. En la predicción de la idea 5 de
 
 No se usa `E1` a secas porque en física ese código ya es de estática. OP-MITAD (hipótesis) queda para los otros tres
 casos: «No cambia nada» en la misma predicción, dₒ/2 por f y R/2 en lentes. La medición ya no mezcla E1 con ellos.
+
+### Física, mesa er-rehacer (1 dic): E2 no encajó en la teoría
+
+En la teoría, la única pregunta con lente y pantalla es la Predice de la idea 5 de `fisica.optica-geometrica` («tapas media lente: ¿qué pasa con la imagen en la pantalla?»), y la pantalla se queda en su sitio; el «Ahora tú» es de cuentas (dᵢ y aumento). Ninguna opción puede salir de «sin pantalla no hay imagen», así que no se forzó y no hizo falta crear `OPT-E2` (en física, E2 es de estática, igual que E1). E2 ya tiene su predicción en la práctica: `plantillas/optica-lente-delgada/index.html` («quitar la pantalla», E2-sin-pantalla, documentado). Para la teoría hace falta una predicción nueva («retiras la pantalla»), que es contenido: queda para Gerson. Si se hace, el código propuesto es `OPT-E2`, con el respaldo de E2.

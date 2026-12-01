@@ -504,3 +504,7 @@ Fichas BF04 a BF08 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Todas 
 | P4 (`plantillas/fis-parabolico/`) | Lo soltado desde algo que avanza cae recto, visto desde el suelo (BF08) | Prescott y Mitchelmore (2005) | D | Igual: 49 % en el caso del caminante; otras cifras en otros contextos | Documentado (sin cambio). Revisado: el enunciado de la avioneta mide desde una marca en el suelo, así que el observador está fijado |
 
 **Sin código todavía:** ninguno. **Uso:** G1 está en la práctica de MRUV, pero no en la teoría de `fisica.movimiento-rectilineo`, que es donde se enseñan las gráficas x-t; es un error documentado y central que sus predicciones no usan.
+
+### Física, mesa er-rehacer (1 dic): G1 no encajó en una opción con código
+
+En la teoría de `fisica.movimiento-rectilineo`, las preguntas con código de la idea 2 («La gráfica posición–tiempo») piden un número o un par de números (la velocidad desde dos puntos, la pendiente del glaciar Qori Kalis): ninguna opción puede ser «la gráfica es el dibujo del camino». G1 sí está, sin código, en el ejemplo «Elegir la gráfica» (alternativa «Una cuesta: sube y baja sin parar», que su solución explica), y con código en la práctica de MRUV (`plantillas/fis-mruv/generador.js`). No se forzó.

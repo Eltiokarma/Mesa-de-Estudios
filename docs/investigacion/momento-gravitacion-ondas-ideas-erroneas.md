@@ -291,3 +291,14 @@ compensación, que no marca ninguna opción incorrecta. Las dos opciones de la p
 | --- | --- | --- | --- |
 | OS-RAIZ-AMPLITUD | Con el doble de amplitud, el período crece como la raíz («unos 1,4 s»): pasa a la amplitud la raíz que va con la masa | En el MAS, T = 2π√(m/k): la amplitud no entra | **Hipótesis.** Sin estudio; es vecino de O1 (más amplitud, más período) pero con otra forma. Se confirma con la medición del piloto |
 | OS-TIRA-MAS | Con más amplitud el resorte tira más fuerte, así que la oscilación dura menos («0,5 s») | Tira más, pero también recorre más: las dos cosas se compensan y T no cambia | **Hipótesis.** Sin estudio; Ambrose (2006) registra la compensación como razonamiento de quienes aciertan, no esta conclusión. Se confirma con la medición del piloto |
+
+### Física, mesa er-rehacer (1 dic): M1 y ON2 ya tienen opción
+
+Decisión de la mesa (1 dic, delegado de Gerson, tarjeta `er-rehacer`). Solo cambiaron distractores; las cifras siguen siendo de universitarios de Estados Unidos y México, no de postulantes peruanos.
+
+| Dónde | Antes | Ahora | Respaldo |
+| --- | --- | --- | --- |
+| `contenido/teoria/fisica/impulso-y-choques.js`, idea 3 («La cantidad de movimiento del sistema»), Predice de los carritos de 1 kg y 3 kg que separa un resorte | «9 m/s» (IC-PRED-PROPORCIONAL, hipótesis: multiplica 3 por 3) | «0 m/s» (M1): B estaba quieto y «conserva su propia» cantidad de movimiento | Documentado: Singh y Rosengrant (2003), ítems 3 y 11 (ficha BF15), sin porcentaje en la ficha. La ficha habla de un choque; aquí es una separación por resorte, que es el mismo error (conservar p por cuerpo y no por sistema) |
+| `plantillas/ondas-llegadas/generador.js`, proposiciones V/F, R3 («Si la mano mueve la cuerda más rápido de arriba abajo, la onda avanza más rápido») | ON-rapidez-particula (hipótesis) | ON2 | Documentado: Barniol y Zavala (2017), ítem 2 (ficha BF18), 46 % de 541 universitarios de México. R1 y R2 siguen con ON-rapidez-particula, que sí es su error |
+
+**ON2 no encajó en la teoría.** La idea 2 de `fisica.ondas-mecanicas` («v = λf: el medio manda») pregunta la rapidez desde la ecuación y = 3 sen(2πx − 4πt), y su «Ahora tú» da v y f y pide λ: en ninguna de las tres preguntas hay una opción que salga de «más frecuencia, más rapidez». Para que ON2 entre en la teoría hace falta una predicción nueva («agitas la misma cuerda el doble de rápido: ¿la onda llega antes?»), que es contenido y no distractor: queda para Gerson.

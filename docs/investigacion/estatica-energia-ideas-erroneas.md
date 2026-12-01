@@ -385,3 +385,7 @@ Fichas BF10 y BF14 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Poblac
 | W11 | A velocidad constante, o sin rozamiento, la energía mecánica se conserva aunque una fuerza externa haga trabajo (BF14) | Singh y Rosengrant (2003), AJP 71, discusión de condiciones de conservación | D | EE. UU., universitarios de física introductoria; la ficha no da porcentaje (el 36 % de acierto de arriba es del ítem 9) | Documentado (sin cambio). **No lo usa ninguna opción**: CE-ROCE es el error vecino (conservar con rozamiento), no este |
 
 **Sin código todavía:** ninguno. **Hueco de uso:** W11 tiene estudio y no tiene opción. Encajaría en la idea 4 de `fisica.trabajo-y-energia` («Conservación de la energía mecánica»): un carrito sin rozamiento del que alguien tira, con la opción «su energía mecánica no cambia porque no hay rozamiento».
+
+### Física, mesa er-rehacer (1 dic): W11 no encajó en la teoría
+
+La idea 4 de `fisica.trabajo-y-energia` («Conservación de la energía mecánica») no tiene ninguna fuerza externa que trabaje: su Predice son dos toboganes sin rozamiento, su «Ahora tú» y su generador (`plantillas/fis-energia/`, tipos rampa, desnivel y vertical) son caídas, rampas y resortes, y la pregunta «En el mundo» es el clavado. Ninguna opción puede salir de «sin rozamiento, la energía mecánica se conserva aunque alguien tire». No se forzó. Hace falta la predicción que propone la actualización de arriba (el carrito sin rozamiento del que alguien tira), que es contenido: queda para Gerson.

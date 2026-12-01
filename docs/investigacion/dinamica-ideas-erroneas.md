@@ -202,3 +202,10 @@ Fichas BF09 a BF12 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Todas 
 | D10 | En la interacción, el de más masa ejerce más fuerza (BF12) | Hestenes y otros (1992), dominancia de masa | D | Sin porcentaje | Documentado (sin cambio). **No lo usa ninguna opción** de la teoría ni de la práctica de dinámica |
 
 **Sin código todavía:** ninguno. **Huecos de uso:** D10 (tercera ley con masas distintas, de 60 % a 90 % en Bao, Hogg y Zollman 2002) y la mitad de D9 que mide BF09 (la salida tangente) son errores documentados y frecuentes sin una sola opción en la unidad `fisica.dinamica` ni en `fisica.movimiento-circular`.
+
+### Física, mesa er-rehacer (1 dic): D10 y la salida tangente (BF09) no encajaron en la teoría
+
+- **D10.** La teoría de `fisica.dinamica` no pregunta en ninguna parte por las dos fuerzas de un par con masas distintas: sus Predice, «Ahora tú» y preguntas «En el mundo» son de cuentas (aceleración, tensión, normal) o de la fuerza neta. El ejemplo «Empujar dos bloques» pide el valor del empujón entre los bloques, no compararlo con el de vuelta, y sus alternativas no llevan código. No se forzó. D10 ya tiene predicción en la práctica: `plantillas/dinamica/index.html`, «Las dos cajas» (D10-mas-masa-mas-fuerza, parcial).
+- **BF09 (D9, salida tangente).** La teoría de `fisica.movimiento-circular` no tiene ninguna pregunta sobre lo que pasa al soltarse un objeto de una guía curva: sus opciones son de cuentas, y la única con D9 es «Sí, hacia afuera del óvalo» en la Predice de la aceleración de la moto. No se forzó. La práctica ya la pregunta: `plantillas/movimiento-circular/index.html`, «La bolita que se suelta» (D9-sigue-curvando, parcial; D9-hacia-afuera, hipótesis).
+
+Para las dos, la teoría necesita una predicción nueva, que es contenido: queda para Gerson.
