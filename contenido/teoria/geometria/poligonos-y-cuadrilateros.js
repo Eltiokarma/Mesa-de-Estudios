@@ -763,8 +763,9 @@
         { id: 'c', texto: 'Es un rectángulo con diagonales perpendiculares, y eso la hace rombo', correcta: true },
         { id: 'iguales', texto: 'Sus dos diagonales miden lo mismo', error: 'GE-PC-diagonales-iguales',
           siFuera: 'Es cierto que sus diagonales miden lo mismo. Pero eso solo dice que es un rectángulo, y la hoja entera también lo era sin ser cuadrada.' },
-        { id: 'medio', texto: 'Sus diagonales se cortan en su punto medio', error: 'GE-PC-medio',
-          siFuera: 'Es cierto que sus diagonales se cortan en su punto medio. Pero eso lo cumple todo paralelogramo, también la hoja entera, y no la vuelve cuadrada.' },
+        // Errores reales (1 dic, mesa er-rehacer): GE10 · BG04. Antes, «se cortan en su punto medio» (GE-PC-medio, hipótesis).
+        { id: 'dejo', texto: 'Al cortar la tira dejó de ser rectángulo y pasó a ser cuadrado', error: 'GE10',
+          siFuera: 'Es cierto que la pieza es un cuadrado. Pero no dejó de ser rectángulo: conserva sus cuatro esquinas rectas, y el cuadrado es un rectángulo que además tiene sus lados iguales.' },
         { id: 'rectos', texto: 'Sus cuatro esquinas son rectas', error: 'GE-PC-solo-rectos',
           siFuera: 'Es cierto que sus cuatro esquinas son rectas. Pero eso la hace rectángulo y nada más: la hoja entera también tenía cuatro esquinas rectas y no era cuadrada.' },
       ],
@@ -2230,16 +2231,21 @@
     { que: 'Un paralelogramo tiene sus diagonales perpendiculares, y de distinto largo.', bien: 'rombo' },
     { que: 'Un paralelogramo tiene un ángulo de 70° y lados de 5 cm y 8 cm.', bien: 'paralelogramo' },
     { que: 'Un paralelogramo tiene sus cuatro lados de 6 cm y un ángulo de 90°.', bien: 'cuadrado' },
-    { que: 'Un paralelogramo tiene sus cuatro lados de 6 cm y un ángulo de 50°.', bien: 'rombo' },
+    { que: 'Un paralelogramo tiene sus cuatro lados de 6 cm y un ángulo de 50°.', bien: 'rombo', soloLados: true },
     { que: 'Un paralelogramo tiene un ángulo de 90° y lados de 4 cm y 7 cm.', bien: 'rectángulo' },
   ];
   const MOTIVO = { cuadrado: 'diagonales iguales y perpendiculares a la vez', rectángulo: 'diagonales iguales (ángulos rectos)', rombo: 'diagonales perpendiculares (lados iguales)', paralelogramo: 'solo lados opuestos paralelos, sin más' };
   function casoNombre(r) {
     const c = r.de(CASOS_N);
     return { pregunta: `${c.que} ¿Cuál es el nombre más preciso de la figura?`, datos: [D_RECT, D_ROMBO, D_CUADR, D_RECIP],
+      // Errores reales (1 dic, mesa er-rehacer): GE-PC-solo-lados · BG09. Con cuatro lados iguales y un ángulo que no es
+      // recto, «cuadrado» es el rombo aceptado como cuadrado (Fujita y Jones, 2007). Y con la respuesta «cuadrado»,
+      // «rectángulo» o «rombo» es quedarse en un nombre menos preciso (GE-PC17), no GE10: quien cree que el cuadrado no
+      // es rectángulo no responde «rectángulo» ante un cuadrado.
       opciones: [{ id: 'c', texto: c.bien, correcta: true }].concat(NOMBRES.filter(x => x !== c.bien).map(x => ({ id: x.normalize('NFD').replace(/\p{M}/gu, ''), texto: x,
-        error: x === 'paralelogramo' ? 'GE-PC17' : c.bien === 'cuadrado' ? 'GE10' : 'GE-PC18',
-        siFuera: x === 'paralelogramo' ? `Lo es, pero se pide el más preciso: ${c.bien}.` : c.bien === 'cuadrado' ? `Es ${x}, sí; pero también cumple lo del otro: es cuadrado.` : `Sería ${x} con ${MOTIVO[x]}.` }))),
+        error: x === 'paralelogramo' || c.bien === 'cuadrado' ? 'GE-PC17' : c.soloLados && x === 'cuadrado' ? 'GE-PC-solo-lados' : 'GE-PC18',
+        siFuera: x === 'paralelogramo' ? `Lo es, pero se pide el más preciso: ${c.bien}.` : c.bien === 'cuadrado' ? `Es ${x}, sí; pero también cumple lo del otro: es cuadrado.`
+          : c.soloLados && x === 'cuadrado' ? 'Ver sus cuatro lados iguales está bien. Pero el cuadrado pide además cuatro ángulos rectos, y este tiene uno de 50°.' : `Sería ${x} con ${MOTIVO[x]}.` }))),
       solucion: { texto: `Tiene ${MOTIVO[c.bien]}.`, ecuacion: [dF(c.bien)] } };
   }
   function casoRectX(r) {
