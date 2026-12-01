@@ -213,7 +213,9 @@
         { id: 'c', texto: 'cos 100°', correcta: true },
         { id: 'largo', texto: 'cos 170°: su línea es más larga', error: 'TR12', siFuera: 'Su línea sí es más larga. Pero apunta a la izquierda: −0,98 es menor que −0,17.' },
         { id: 'angulo', texto: 'cos 170°: el ángulo es mayor', error: 'TR10', siFuera: 'Sería cierto si el coseno creciera con el ángulo. En el II el coseno baja.' },
-        { id: 'iguales', texto: 'Son iguales: los dos están en el II', error: 'TRCT-COPIA', siFuera: 'Comparten cuadrante, así que comparten signo. Pero sus abscisas son distintas.' },
+        // Errores reales (1 dic, mesa er-rehacer): TR13 · BT14. Antes, «son iguales» (TRCT-COPIA, hipótesis). Weber (2005):
+        // sin un triángulo con medidas, el alumno no estima ni compara un valor del coseno.
+        { id: 'tabla', texto: 'No se sabe sin una tabla o calculadora', error: 'TR13', siFuera: 'Es cierto que esos cosenos no se saben de memoria. Pero la circunferencia basta: las dos flechas apuntan a la izquierda, y la de 100° es más corta, así que su número es mayor.' },
       ],
       dibujo: { datos: { circulos: [{ r: 1 }], rayos: [{ ang: 100, color: 'o', grosor: 'contorno', punta: false }, { ang: 170, color: 'o', grosor: 'contorno', punta: false }], rotulos: [{ x: -0.3, y: 1.15, texto: '100°', color: 'o' }, { x: -1.15, y: 0.32, texto: '170°', color: 'o' }], alt: 'Radios de 100 y 170 grados en la circunferencia trigonométrica' }, estado: {} },
       revelar: { datos: { circulos: [{ r: 1 }], rayos: [{ ang: 100, color: 'o', grosor: 'contorno', punta: false }, { ang: 170, color: 'o', grosor: 'contorno', punta: false }], segmentos: [{ de: [0, 0.985], a: [-0.174, 0.985], color: 'i', punta: true }, { de: [0, 0.174], a: [-0.985, 0.174], color: 'i', punta: true }], rotulos: [{ x: 0.42, y: 0.95, texto: `cos 100° ≈ ${f(Math.cos(rad(100)))}`, color: 'i' }, { x: -0.5, y: -0.12, texto: `cos 170° ≈ ${f(Math.cos(rad(170)))}`, color: 'i' }], alt: 'Las líneas coseno de 100 y 170 grados apuntan a la izquierda: menos 0,17 y menos 0,98' }, estado: {} },
