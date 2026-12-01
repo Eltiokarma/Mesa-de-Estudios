@@ -166,7 +166,7 @@ test('cada explicación empieza por lo que el alumno hizo bien, es corta y lleva
     for (const a of p.alternativas.filter(x => x.error)) {
       assert.match(a.error.explicacion, /^Bien\b/, `semilla ${s}: ${a.error.explicacion}`);
       assert.ok(palabras(a.error.explicacion) <= 20, `semilla ${s}: ${a.error.explicacion}`);
-      if (TR.test(a.error.id)) assert.ok(['parcial', 'documentado'].includes(a.error.respaldo) && a.error.fuente, `semilla ${s}: ${a.error.id}`);
+      if (TR.test(a.error.id) || ['REC-INVERSA', 'TAN-H', 'COMP-MISMO-ANG'].includes(a.error.id)) assert.ok(['parcial', 'documentado'].includes(a.error.respaldo) && a.error.fuente, `semilla ${s}: ${a.error.id}`);
       else assert.equal(a.error.respaldo, 'hipotesis', `semilla ${s}: ${a.error.id}`);
     }
   }

@@ -39,7 +39,8 @@
  *
  * Errores (respaldo en docs/investigacion/trigonometria-ideas-erroneas.md): TR7 el seno es una longitud (documentado,
  * con reserva; en su variante «el opuesto es el lado vertical», parcial), TR8 la razón depende del tamaño, TR9 elige
- * mal la razón o confunde opuesto y adyacente, TR10 la razón crece como el ángulo (parciales). Los demás son hipótesis
+ * mal la razón o confunde opuesto y adyacente, TR10 la razón crece como el ángulo (parciales); REC-INVERSA, TAN-H y
+ * COMP-MISMO-ANG, parciales desde el 1 dic 2026 (encargo 3). Los demás son hipótesis
  * de aula, los mismos códigos de la teoría donde coinciden: LAD-HIPOTENUSA, LAD-TOCA-H, LAD-NO-CAMBIA, PIT-LINEAL,
  * REC-INVERSA, TAN-H, RAZ-CHICO, FRAC-SUMA, SUMA-INCOMPLETA, ANG-OTRO, MEDIO-ENTERO, NOT-MISMO, NOT-CAMBIA,
  * NOT-ADIVINA, K-SIN-DIVIDIR, COMP-IGUALA, COMP-180, COMP-MISMO-ANG, REC-COMPLEMENTO, REC-NO-INVIERTE; y nuevos:
@@ -63,7 +64,12 @@
   const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
   // Un error: el texto es su clave (todos los textos se arman en forma canónica: fracción reducida, raíz racionalizada).
-  const er = (id, texto, explicacion, respaldo = 'hipotesis') => ({ id, clave: texto, texto, explicacion, respaldo, fuente: respaldo === 'hipotesis' ? null : TRF });
+  // Encargo 3 (1 dic 2026): tres códigos de aula suben a parcial con un estudio leído, sin porcentaje: el cociente con
+  // los lados cambiados (Gür, 2009) y la cofunción olvidada, sen(90° − θ) = sen θ (Castro y Cárcamo, 2023).
+  // La fuente de cada error es la ruta del informe, que nombra el estudio en su actualización del 1 dic 2026.
+  const PARCIAL = new Set(['REC-INVERSA', 'TAN-H', 'COMP-MISMO-ANG']);
+  const er = (id, texto, explicacion, respaldo = PARCIAL.has(id) ? 'parcial' : 'hipotesis') =>
+    ({ id, clave: texto, texto, explicacion, respaldo, fuente: respaldo === 'hipotesis' ? null : TRF });
   const TH = v('t', 'θ'), AL = v('al', 'α');
   const ANG = { t: { nombre: 'el ángulo θ', color: 'h' }, al: { nombre: 'el ángulo α', color: 'h' } };
 
