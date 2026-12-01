@@ -9,6 +9,10 @@
  * Nuevos (hipótesis, sin dato propio): CI-LUZ (los electrones van casi a la velocidad de la luz), CI-RAPIDO
  * (confunde la rapidez de los electrones con la de la señal), CI-RHO (R crece con el área), CI-REQ (suma resistencias
  * en paralelo), CI-INV (reparte la corriente en proporción a R), CI-UNID (mm² sin pasar a m²).
+ * Mesa (1 dic, delegado): las cuentas mal hechas que llevaban C1, C2, C7 o C14 pasan a PR3 y PR4
+ * (docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md) o a hipótesis nuevas: CI-CARGA-TOTAL (da Q como I),
+ * CI-SIN-I (deja fuera la corriente), CI-SIN-INTERNA (ignora r con corriente), CI-SUMA-PERDIDA (suma I·r a la fem),
+ * CI-OTRA-MAGNITUD (da I o V donde se pide P) y CI-OTRA-RESISTENCIA (da la potencia de la otra resistencia).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: seis relaciones de un circuito de una pila, cada una jugada antes de preguntarla.
@@ -185,9 +189,9 @@
           return {
             pregunta: `Por un cable pasan ${f(qq)} C de carga en ${f(t)} s. ¿Cuál es la intensidad de corriente?`,
             opciones: opciones(qq / t, [
-              { id: 'por', valor: qq * t, error: 'C2', siFuera: 'Esa cuenta multiplica; la corriente es carga por segundo.' },
-              { id: 'inv', valor: t / qq, error: 'C2', siFuera: 'Esa cuenta invierte el cociente.' },
-              { id: 'q', valor: qq, error: 'C2', siFuera: 'Esa es la carga total, no la que pasa cada segundo.' },
+              { id: 'por', valor: qq * t, error: 'PR4', siFuera: 'Esa cuenta multiplica; la corriente es carga por segundo.' }, // Mesa (1 dic, delegado): recodificado C2 → PR4 (cuenta mal hecha; no es «la corriente se gasta»).
+              { id: 'inv', valor: t / qq, error: 'PR4', siFuera: 'Esa cuenta invierte el cociente.' }, // Mesa (1 dic, delegado): recodificado C2 → PR4 (cuenta mal hecha; no es «la corriente se gasta»).
+              { id: 'q', valor: qq, error: 'CI-CARGA-TOTAL', siFuera: 'Esa es la carga total, no la que pasa cada segundo.' }, // Mesa (1 dic, delegado): recodificado C2 → CI-CARGA-TOTAL (hipótesis, cuenta mal hecha).
             ], n => `${f(n, 2)} A`),
             solucion: { texto: 'Carga entre tiempo.', ecuacion: [I, ` = ${f(qq)} / ${f(t)} = ${f(qq / t, 2)} A`] },
           };
@@ -210,7 +214,7 @@
           pregunta: [`Un cable de cobre de ${f(amm)} mm² lleva ${f(i)} A. Con n = 8,5 × `, diez('28'), ' electrones/m³ y e = 1,6 × ', diez('−19'), ' C, ¿qué rapidez media tienen los electrones?'],
           opciones: opciones(vd, [
             { id: 'unid', valor: vd / 1e6, error: 'CI-UNID', siFuera: 'Esa cuenta deja el área en mm². Hay que pasarla a m².' },
-            { id: 'sin-i', valor: vd / i, error: 'C2', siFuera: 'Esa sería con 1 A; aquí la corriente es otra.' },
+            { id: 'sin-i', valor: vd / i, error: 'CI-SIN-I', siFuera: 'Esa sería con 1 A; aquí la corriente es otra.' }, // Mesa (1 dic, delegado): recodificado C2 → CI-SIN-I (hipótesis, cuenta mal hecha).
             { id: 'luz', valor: vd * 1000, error: 'CI-RAPIDO', siFuera: 'Esa cuenta da metros en lugar de milímetros por segundo.' },
           ], n => `${f(n, 3)} mm/s`),
           solucion: { texto: 'Se despeja v de I = n e A v, con el área en m².', ecuacion: [{ sub: ['v', 'd'] }, ` = ${f(i)} / (8,5×`, diez('28'), ' · 1,6×', diez('−19'), ` · ${f(amm)}×`, diez('−6'), `) = ${f(vd, 3)} mm/s`] },
@@ -479,13 +483,13 @@
           pregunta: [`Una pila de `, EPS, ` = ${f(e)} V con r = ${f(r, 1)} Ω alimenta una resistencia de ${f(rx)} Ω. ¿Qué marca ${pideI ? 'el amperímetro en serie' : 'el voltímetro en sus bornes'}?`],
           dibujo: { datos: { fuente: { rotulo: `ε = ${f(e)} V`, r: `r = ${f(r, 1)} Ω`, voltimetro: pideI ? null : '?', color: 'o' }, serie: [A(pideI ? '?' : ''), resist(`R = ${f(rx)} Ω`)] }, estado: {} },
           opciones: pideI ? opciones(i, [
-            { id: 'sin-r', valor: e / rx, error: 'C1', siFuera: 'Esa cuenta olvida la resistencia de adentro de la pila.' },
+            { id: 'sin-r', valor: e / rx, error: 'CI-SIN-INTERNA', siFuera: 'Esa cuenta olvida la resistencia de adentro de la pila.' }, // Mesa (1 dic, delegado): recodificado C1 → CI-SIN-INTERNA (hipótesis; no es «la pila da corriente constante»).
             { id: 'solo-r', valor: e / r, error: 'C12', siFuera: 'Esa sería la corriente en cortocircuito, sin R.' },
-            { id: 'por', valor: e * (rx + r) / 10, error: 'C7', siFuera: 'Esa cuenta multiplica; la corriente divide la fem entre la resistencia.' },
+            { id: 'por', valor: e * (rx + r) / 10, error: 'PR4', siFuera: 'Esa cuenta multiplica; la corriente divide la fem entre la resistencia.' }, // Mesa (1 dic, delegado): recodificado C7 → PR4 (cuenta mal hecha; no es «el voltaje sale de la corriente»).
           ], n => `${f(n, 2)} A`) : opciones(vt, [
-            { id: 'fem', valor: e, error: 'C1', siFuera: 'Sería cierto sin corriente. Con corriente, adentro se pierde I·r.' },
+            { id: 'fem', valor: e, error: 'CI-SIN-INTERNA', siFuera: 'Sería cierto sin corriente. Con corriente, adentro se pierde I·r.' }, // Mesa (1 dic, delegado): recodificado C1 → CI-SIN-INTERNA (hipótesis; no es «la pila da corriente constante»).
             { id: 'caida', valor: i * r, error: 'C8', siFuera: 'Esa es la caída dentro de la pila, no lo que queda en bornes.' },
-            { id: 'suma', valor: e + i * r, error: 'C1', siFuera: 'Esa cuenta suma la pérdida; se resta.' },
+            { id: 'suma', valor: e + i * r, error: 'CI-SUMA-PERDIDA', siFuera: 'Esa cuenta suma la pérdida; se resta.' }, // Mesa (1 dic, delegado): recodificado C1 → CI-SUMA-PERDIDA (hipótesis, cuenta mal hecha).
           ], n => `${f(n, 2)} V`),
           solucion: { texto: pideI ? 'La fem empuja contra toda la resistencia, adentro y afuera.' : 'A la fem se le resta lo que se pierde adentro.', ecuacion: pideI ? [I, ` = ${f(e)} / (${f(rx)} + ${f(r, 1)}) = ${f(i, 2)} A`] : [V, ` = ${f(e)} − ${f(i, 2)} · ${f(r, 1)} = ${f(vt, 2)} V`] },
         };
@@ -856,9 +860,9 @@
           return {
             pregunta: ['¿Qué potencia disipa una resistencia de ', R, ` = ${f(rr)} Ω conectada a `, V, ` = ${f(v)} V?`],
             opciones: opciones(p, [
-              { id: 'vr', valor: v / rr, error: 'C7', siFuera: 'Esa es la corriente, en amperios.' },
-              { id: 'vxr', valor: v * rr, error: 'C14', siFuera: 'Esa cuenta multiplica por R; con V fijo, R divide.' },
-              { id: 'sin2', valor: v * v / rr / 2, error: 'C14', siFuera: 'Esa cuenta divide entre 2 sin razón.' },
+              { id: 'vr', valor: v / rr, error: 'CI-OTRA-MAGNITUD', siFuera: 'Esa es la corriente, en amperios.' }, // Mesa (1 dic, delegado): recodificado C7 → CI-OTRA-MAGNITUD (hipótesis: da la corriente donde se pide la potencia).
+              { id: 'vxr', valor: v * rr, error: 'PR4', siFuera: 'Esa cuenta multiplica por R; con V fijo, R divide.' }, // Mesa (1 dic, delegado): recodificado C14 → PR4 (cuenta mal hecha; C14 es la potencia que no cambia en serie).
+              { id: 'sin2', valor: v * v / rr / 2, error: 'PR3', siFuera: 'Esa cuenta divide entre 2 sin razón.' }, // Mesa (1 dic, delegado): recodificado C14 → PR3 (cuenta mal hecha; C14 es la potencia que no cambia en serie).
             ], n => `${f(n, 1)} W`),
             solucion: { texto: 'Con el voltaje fijo, P = V²/R.', ecuacion: [P, ' = ', { sup: [f(v), '2'] }, ` / ${f(rr)} = ${f(p, 1)} W`] },
           };
@@ -869,7 +873,7 @@
             pregunta: `Un aparato de ${f(p)} W funciona ${f(h)} horas. ¿Cuánta energía consume, en kilovatios hora?`,
             opciones: opciones(kwh, [
               { id: 'wh', valor: p * h, error: 'CI-UNID', siFuera: 'Ese número está en vatios hora, no en kilovatios hora.' },
-              { id: 'div', valor: p / h / 1000, error: 'C14', siFuera: 'Esa cuenta divide entre el tiempo; la energía es P por t.' },
+              { id: 'div', valor: p / h / 1000, error: 'PR4', siFuera: 'Esa cuenta divide entre el tiempo; la energía es P por t.' }, // Mesa (1 dic, delegado): recodificado C14 → PR4 (cuenta mal hecha; C14 es la potencia que no cambia en serie).
               { id: 's', valor: p * h * 3600 / 1e6, error: 'CI-UNID', siFuera: 'Ese número son megajoules, no kilovatios hora.' },
             ], n => `${f(n, 2)} kWh`),
             solucion: { texto: 'Energía es potencia por tiempo.', ecuacion: [`E = ${f(p / 1000, 2)} kW · ${f(h)} h = ${f(kwh, 2)} kWh`] },
@@ -881,8 +885,8 @@
           dibujo: { datos: { fuente: pila(e), serie: [resist(`${f(ra)} Ω`), resist(`${f(rb)} Ω`)] }, estado: {} },
           opciones: opciones(pb, [
             { id: 'v2r', valor: e * e / rb, error: 'C14', siFuera: 'Esa usa los 12 V enteros; en serie el voltaje se reparte.' },
-            { id: 'ir', valor: i * rb, error: 'C7', siFuera: 'Ese es su voltaje, I·R, no su potencia.' },
-            { id: 'otra', valor: i * i * ra, error: 'C14', siFuera: 'Esa es la potencia de la otra resistencia.' },
+            { id: 'ir', valor: i * rb, error: 'CI-OTRA-MAGNITUD', siFuera: 'Ese es su voltaje, I·R, no su potencia.' }, // Mesa (1 dic, delegado): recodificado C7 → CI-OTRA-MAGNITUD (hipótesis: da el voltaje donde se pide la potencia).
+            { id: 'otra', valor: i * i * ra, error: 'CI-OTRA-RESISTENCIA', siFuera: 'Esa es la potencia de la otra resistencia.' }, // Mesa (1 dic, delegado): recodificado C14 → CI-OTRA-RESISTENCIA (hipótesis, cuenta mal hecha).
           ], n => `${f(n, 2)} W`),
           solucion: { texto: 'Primero la corriente común; luego I²R.', ecuacion: [I, ` = ${f(e)}/${f(ra + rb)} = ${f(i, 2)} A`, '   ·   ', P, ' = ', { sup: [f(i, 2), '2'] }, ` · ${f(rb)} = ${f(pb, 2)} W`] },
         };

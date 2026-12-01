@@ -9,7 +9,8 @@
  * (hipótesis, sin dato propio): EL-E0V (E = 0 implica V = 0), EL-VSIGNO (suma potenciales como flechas o sin signo),
  * EL-DIST (la energía ganada depende de la distancia entre placas), EL-CV (más capacidad, más voltaje en serie),
  * EL-REPARTO (reparte el voltaje por igual), EL-CON (aplica el caso conectado a un condensador aislado), EL-R2 (1/r en
- * vez de 1/r²), EL-UNID (cm sin pasar a m).
+ * vez de 1/r²), EL-UNID (cm sin pasar a m). Mesa (1 dic, delegado): EL-SUMA-Q (suma las cargas) y EL-NO-DIST (deja
+ * la fuerza igual aunque cambie la distancia), hipótesis, recodificados desde EL1.
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: seis relaciones entre cargas, campos y condensadores, cada una jugada antes de preguntarla.
@@ -252,7 +253,7 @@
             opciones: opciones(Fv, [
               { id: 'r1', valor: Fv * rc / 100, error: 'EL-R2', siFuera: 'Esa cuenta divide entre r y no entre r².' },
               { id: 'cm', valor: Fv / 1e4, error: 'EL-UNID', siFuera: 'Esa cuenta deja r en centímetros. k pide metros.' },
-              { id: 'suma', valor: K * (q1 + q2) * 1e-6 * 1e-6 / (rc / 100) ** 2, error: 'EL1', siFuera: 'Esa cuenta suma las cargas. En Coulomb se multiplican.' },
+              { id: 'suma', valor: K * (q1 + q2) * 1e-6 * 1e-6 / (rc / 100) ** 2, error: 'EL-SUMA-Q', siFuera: 'Esa cuenta suma las cargas. En Coulomb se multiplican.' }, // Mesa (1 dic, delegado): recodificado EL1 → EL-SUMA-Q (hipótesis, cuenta mal hecha; no es «la carga mayor empuja más»).
             ], n => `${n >= 0.1 && n < 1e4 ? f(n, 1) : cien(n, 1)} N`),
             solucion: { texto: 'Cargas en coulombs, distancia en metros.', ecuacion: [F, ' = 9 × ', diez('9'), ` · ${f(q1)} × `, diez('−6'), ` · ${f(q2)} × `, diez('−6'), ' / ', { sup: [f(rc / 100), '2'] }, ` = ${Fv >= 0.1 && Fv < 1e4 ? f(Fv, 1) : cien(Fv, 1)} N`] },
           };
@@ -264,7 +265,7 @@
           opciones: opciones(F1, [
             { id: 'lineal', valor: F0 / k, error: 'EL-R2', siFuera: 'Esa cuenta divide entre la distancia, no entre su cuadrado.' },
             { id: 'directa', valor: F0 * k * k, error: 'EL-R2', siFuera: 'Esa cuenta crece con la distancia; Coulomb va al revés.' },
-            { id: 'igual', valor: F0, error: 'EL1', siFuera: 'Sería cierto si la distancia no cambiara.' },
+            { id: 'igual', valor: F0, error: 'EL-NO-DIST', siFuera: 'Sería cierto si la distancia no cambiara.' }, // Mesa (1 dic, delegado): recodificado EL1 → EL-NO-DIST (hipótesis; no es «la carga mayor empuja más»).
           ], n => `${f(n, 2)} N`),
           solucion: { texto: `La fuerza se divide entre el cuadrado del factor: ${f(k * k, 2)}.`, ecuacion: [F, ` = ${f(F0)} / `, { sup: [f(k, 2), '2'] }, ` = ${f(F1, 2)} N`] },
         };

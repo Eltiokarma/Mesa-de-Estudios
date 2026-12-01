@@ -7,7 +7,8 @@
  * t y T tiempo y período rojo (c-h). m, k, ω, L, g, K, U y E van en tinta.
  * Estado: completa (14 nov 2026): cinco ideas que cubren los cinco temas del catálogo.
  * Códigos nuevos (hipótesis, sin fuente empírica): OS-EXTREMO, OS-AFUERA, OS-CONSTANTE, OS-SIGNO, OS-LINEAL,
- * OS-MEDIO, OS-CENTRO-QUIETO, OS-OMEGA, OS-SIN-RAIZ, OS-INV, OS-VERTICAL, OS-MITAD, OS-CENTRO, OS-TODO.
+ * OS-MEDIO, OS-CENTRO-QUIETO, OS-OMEGA, OS-SIN-RAIZ, OS-INV, OS-VERTICAL, OS-MITAD, OS-CENTRO, OS-TODO,
+ * OS-RAIZ-AMPLITUD y OS-TIRA-MAS (Mesa, 1 dic, delegado: recodificados desde O2, que es un acierto, no un error).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: ver que en el MAS la aceleración apunta al centro y crece con la distancia, y qué decide el período.
@@ -357,8 +358,8 @@
       opciones: [
         { id: 'c', texto: '1 s, igual', correcta: true },
         { id: 'doble', texto: '2 s: recorre el doble', error: 'O1', siFuera: 'Recorre el doble, cierto. Pero también va más rápido: tarda lo mismo.' },
-        { id: 'raiz', texto: 'Unos 1,4 s', error: 'O2', siFuera: 'La raíz aparece con la masa, no con la amplitud.' },
-        { id: 'mitad', texto: '0,5 s: el resorte tira más', error: 'O2', siFuera: 'Tira más fuerte, cierto, pero también tiene más camino: se compensa justo.' },
+        { id: 'raiz', texto: 'Unos 1,4 s', error: 'OS-RAIZ-AMPLITUD', siFuera: 'La raíz aparece con la masa, no con la amplitud.' }, // Mesa (1 dic, delegado): recodificado O2 → OS-RAIZ-AMPLITUD (hipótesis; O2 es un acierto por compensación).
+        { id: 'mitad', texto: '0,5 s: el resorte tira más', error: 'OS-TIRA-MAS', siFuera: 'Tira más fuerte, cierto, pero también tiene más camino: se compensa justo.' }, // Mesa (1 dic, delegado): recodificado O2 → OS-TIRA-MAS (hipótesis; O2 es un acierto por compensación).
       ],
       dibujo: { datos: ejeXt(0.05, 1, { y: { min: -0.1, max: 0.1, paso: 0.05, nombre: 'x', unidad: 'm', decimales: 2, color: 'i' }, x: { min: 0, max: 2, paso: 0.5, nombre: 't', unidad: 's', decimales: 1, color: 'h' }, curvas: [{ puntos: muestras(tt => 0.05 * Math.cos(2 * PI * tt), 0, 2, 81), color: 'i', rotulo: '5 cm', en: [0.05, 0.05] }] }), estado: {} },
       revelar: { datos: ejeXt(0.05, 1, { y: { min: -0.1, max: 0.1, paso: 0.05, nombre: 'x', unidad: 'm', decimales: 2, color: 'i' }, x: { min: 0, max: 2, paso: 0.5, nombre: 't', unidad: 's', decimales: 1, color: 'h' },

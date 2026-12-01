@@ -10,6 +10,8 @@
  * Códigos de error nuevos (hipótesis, sin dato propio): SN-SUPERFICIE, SN-REFRACTA, SN-DOBLE, RT-SIEMPRE, RT-RASANTE,
  * EP-MITAD, EP-FIJA, EP-TOTAL, EP-ENTERO, OP-VIRTUAL, OP-SIEMPRE-REAL, OP-PLANO, OP-SIGNO, OP-RESTA, OP-MITAD,
  * FAB-AIRE, FAB-INVERSA, FAB-DIVERGE, P-CM, P-INVERSA.
+ * OPT-E1 (media lente, media imagen) es E1 de docs/investigacion/optica-ideas-erroneas.md, documentado (Mesa, 1 dic,
+ * delegado: recodificado desde OP-MITAD; E1 a secas ya es de estática).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: seis relaciones de la luz que se desvía y se refleja, jugadas antes de preguntarlas.
@@ -411,7 +413,7 @@
       pregunta: 'Con el objeto a 25 cm, tapas con un cartón la mitad de arriba de la lente. ¿Qué pasa con la imagen en la pantalla?',
       opciones: [
         { id: 'c', texto: 'Se ve entera, pero más tenue', correcta: true },
-        { id: 'mitad', texto: 'Desaparece la mitad de la imagen', error: 'OP-MITAD', siFuera: 'Así sería si cada rayo llevara un pedazo. Cada punto manda luz por toda la lente.' },
+        { id: 'mitad', texto: 'Desaparece la mitad de la imagen', error: 'OPT-E1', siFuera: 'Así sería si cada rayo llevara un pedazo. Cada punto manda luz por toda la lente.' }, // Mesa (1 dic, delegado): recodificado OP-MITAD → OPT-E1 (E1 del catálogo de óptica, documentado).
         { id: 'nada', texto: 'Desaparece toda la imagen', error: 'OP-VIRTUAL', siFuera: 'Sin lente no habría imagen. Media lente todavía junta los rayos.' },
         { id: 'igual', texto: 'No cambia nada', error: 'OP-MITAD', siFuera: 'La forma no cambia, es cierto. Pero llega la mitad de la luz.' },
       ],
