@@ -6668,7 +6668,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 27
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6712,7 +6712,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 22
+      "terminos": 26
      }
     },
     {
@@ -6757,7 +6757,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 39
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6799,7 +6799,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 28
+      "terminos": 27
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -6839,7 +6839,7 @@
        "torre-que-se-muda": "La torre que se muda",
        "pasar-un-numero": "Pasar un número, mover el doble"
       },
-      "terminos": 19
+      "terminos": 23
      }
     },
     {
@@ -6879,7 +6879,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 26
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -6923,7 +6923,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 38
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -6966,7 +6966,7 @@
        "dados": "Una cara fija solo su opuesta",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 16
+      "terminos": 17
      }
     },
     {
@@ -7010,7 +7010,7 @@
        "bisiestos": "Cuándo un año es bisiesto",
        "dia-de-la-semana": "Las semanas completas no cuentan"
       },
-      "terminos": 19
+      "terminos": 22
      }
     },
     {
@@ -7052,7 +7052,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 32
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7090,7 +7090,7 @@
        "turnos-mcm": "Turnos que vuelven a coincidir",
        "campanadas-del-dia": "Sumar las campanadas del día"
       },
-      "terminos": 15
+      "terminos": 16
      }
     },
     {
@@ -7169,7 +7169,7 @@
        "regiones-con-rectas": "Cada recta nueva, más regiones",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 16
+      "terminos": 17
      }
     },
     {
@@ -7213,7 +7213,7 @@
        "pesas-en-dos-platillos": "Pesas en los dos platillos",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 17
+      "terminos": 18
      }
     },
     {
@@ -7221,9 +7221,11 @@
      "nombre": "Planteo de ecuaciones",
      "temas": [
       "Del enunciado a la ecuación",
-      "Ecuaciones lineales",
-      "Ecuaciones cuadráticas",
-      "Sistemas de ecuaciones"
+      "Repartos con sobrantes",
+      "Edades",
+      "Trabajo y llaves",
+      "Móviles",
+      "Compras y ecuación cuadrática"
      ],
      "universidades": {
       "unmsm": {
@@ -7236,6 +7238,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-planteo-ideas",
       "traductor-enunciados",
       "rm-planteo",
       "rm-diofanticas"
@@ -7243,17 +7246,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/planteo-de-ecuaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-fichas.js"
+       "/nucleo/kit/piezas/rm-enunciado.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "traducir": "Quién es más grande",
-       "edades": "Pasan años para los dos",
-       "cuadratica": "Dos raíces, una respuesta",
-       "cabezas-y-patas": "Cabezas y patas"
+       "traducir": "La fracción de lo que queda",
+       "dos-repartos": "Dos repartos del mismo grupo",
+       "edades": "Tuve, tengo, tendré",
+       "trabajo": "Lo que se hace por hora",
+       "moviles": "El camino no cambia",
+       "cuadratica": "Si costara menos, compraría más"
       },
-      "terminos": 17
+      "terminos": 30
      }
     },
     {
@@ -7301,7 +7305,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 30
+      "terminos": 29
      }
     },
     {
@@ -7422,7 +7426,7 @@
        "contador-y-acumulador": "Contar no es sumar",
        "operadores": "El operador manda su regla"
       },
-      "terminos": 15
+      "terminos": 16
      }
     }
    ]
@@ -12250,6 +12254,9 @@
    "archivos": [
     "/plantillas/rm-diofanticas/generador.js",
     "/plantillas/rm-diofanticas/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.planteo-de-ecuaciones"
    ]
   },
   "rm-fichas": {
@@ -12384,6 +12391,33 @@
    "archivos": [
     "/plantillas/rm-planteo/generador.js",
     "/plantillas/rm-planteo/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.planteo-de-ecuaciones"
+   ]
+  },
+  "rm-planteo-ideas": {
+   "id": "rm-planteo-ideas",
+   "titulo": "Planteo de ecuaciones: fracciones, repartos, edades, trabajo, móviles y compras",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.planteo-de-ecuaciones"
+   ],
+   "url": "#/practica/rm-planteo-ideas",
+   "ideas": [
+    "traducir",
+    "dos-repartos",
+    "edades",
+    "trabajo",
+    "moviles",
+    "cuadratica"
+   ],
+   "papel": "/plantillas/rm-planteo-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-planteo-ideas/generador.js",
+    "/plantillas/rm-planteo-ideas/papel.json"
    ]
   },
   "rm-relojes": {
@@ -13015,7 +13049,8 @@
     "/plantillas/traductor-enunciados/papel.json"
    ],
    "rehacer": [
-    "algebra.ecuaciones-lineales-y-cuadraticas"
+    "algebra.ecuaciones-lineales-y-cuadraticas",
+    "razonamiento-matematico.planteo-de-ecuaciones"
    ]
   },
   "transformaciones-trig": {

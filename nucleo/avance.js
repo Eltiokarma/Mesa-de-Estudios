@@ -132,6 +132,12 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 10 (1 dic): Planteo de ecuaciones conservó traducir, edades y cuadratica con otra Predice, quitó
+    // cabezas-y-patas (la falsa suposición es de aritmetica.razonamiento-numerico) y sumó dos-repartos, trabajo y moviles
+    // (docs/etapa10/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva
+    // «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.planteo-de-ecuaciones', p: 'prediccionPE', e: 'estudiadaPE',
+      cambian: ['traducir', 'edades', 'cuadratica'], antes: ['traducir', 'edades', 'cuadratica', 'cabezas-y-patas'] },
     // Etapa 10 (1 dic): Ecuaciones de primer y segundo grado conservó sus cinco ids con la misma Predice (pregunta, correcta
     // e ids de opción) y sumó `completar-cuadrado` (docs/etapa10/propuesta-algebra.md, decisión 3). Ninguna predicción se
     // borra; quien terminó las cinco de antes conserva «Ya la estudié».

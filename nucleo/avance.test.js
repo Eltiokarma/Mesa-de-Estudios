@@ -913,3 +913,21 @@ test('Etapa 10, Relaciones métricas rehecha: las seis predicciones viejas sin h
   assert.equal(est.teoria[U].ideas.heron.prediccion, 'c', 'con huella: la revisa la app');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 1 dic (etapa 10): Planteo de ecuaciones, rehecha: traducir, edades y cuadratica con otra Predice; se fue cabezas-y-patas.
+test('Etapa 10, Planteo de ecuaciones rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'razonamiento-matematico.planteo-de-ecuaciones';
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: {
+    traducir: { hecha: true, prediccion: 'c' }, edades: { hecha: true, prediccion: 'resta' }, cuadratica: { hecha: true, prediccion: 'c' }, 'cabezas-y-patas': { hecha: true, prediccion: 'c' } } } } };
+  A.migrar(est);
+  assert.equal(est.prediccionPE, 1); assert.equal(est.estudiadaPE, 1);
+  for (const id of ['traducir', 'edades', 'cuadratica']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { traducir: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});

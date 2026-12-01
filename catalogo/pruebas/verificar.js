@@ -667,6 +667,21 @@ const V = {
     if (!c) throw new Error('rm-29: el producto no es un número por sí mismo tres veces');
     return { correcta: c, errores: { 'RMP188-entre-cuatro': d.P / 4, 'RMP194-dos-veces': c * c, 'RMP65-suma': 3 * c } };
   },
+  // rm-30 y rm-31 (reserva, 1 dic, etapa 10: «Planteo de ecuaciones»; las formas ya tienen 10 pares). Se resuelven
+  // buscando el valor entero o de medio en medio que cumple el enunciado; los errores salen de las mismas cuentas mal
+  // hechas: las dos fracciones del total, deshacer un solo día, sumar o promediar los tiempos, el más rápido solo.
+  'rm-30': d => {
+    const queda = x => x * (d.f1[1] - d.f1[0]) / d.f1[1] * (d.f2[1] - d.f2[0]) / d.f2[1];
+    let x = 0; for (let k = 1; k <= 5000; k++) if (Math.abs(queda(k) - d.R) < 1e-9) x = k;
+    if (!x) throw new Error('rm-30: ningún entero deja eso al final');
+    const fT = 1 - d.f1[0] / d.f1[1] - d.f2[0] / d.f2[1];
+    return { correcta: x, errores: { 'RMP200-del-total': d.R / fT, 'RMP201-solo-martes': d.R / (1 - d.f2[0] / d.f2[1]), 'RMP201-solo-lunes': d.R / (1 - d.f1[0] / d.f1[1]) } };
+  },
+  'rm-31': d => {
+    let x = 0; for (let k = 1; k <= 400; k++) if (Math.abs(1 / d.a + 1 / d.b - 2 / k) < 1e-12) x = k / 2;
+    if (!x) throw new Error('rm-31: el tiempo juntas no es entero ni de medio en medio');
+    return { correcta: x, errores: { 'RMP207-suma-horas': d.a + d.b, 'RMP208-promedio': (d.a + d.b) / 2, 'RMP209-la-rapida': Math.min(d.a, d.b) } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };

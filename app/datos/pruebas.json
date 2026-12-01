@@ -4333,6 +4333,30 @@
     "RMP65-suma": {
      "respaldo": "hipotesis",
      "describe": "Suma el centro tres veces en vez de multiplicarlo (como en el de sumas)"
+    },
+    "RMP200-del-total": {
+     "respaldo": "hipotesis",
+     "describe": "Toma del total la fracción que el enunciado da «de lo que queda»"
+    },
+    "RMP201-solo-martes": {
+     "respaldo": "hipotesis",
+     "describe": "Deshace solo el último paso y no el primero"
+    },
+    "RMP201-solo-lunes": {
+     "respaldo": "hipotesis",
+     "describe": "Deshace solo el primer paso y no el último"
+    },
+    "RMP207-suma-horas": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los tiempos de los dos en vez de sumar lo que hace cada uno en una unidad de tiempo"
+    },
+    "RMP208-promedio": {
+     "respaldo": "hipotesis",
+     "describe": "Promedia los tiempos de los dos"
+    },
+    "RMP209-la-rapida": {
+     "respaldo": "hipotesis",
+     "describe": "Da el tiempo del más rápido solo, como si la ayuda no acortara"
     }
    },
    "pares": [
