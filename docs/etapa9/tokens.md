@@ -212,3 +212,6 @@ contra los límites semanales de los planes.
 | errores reales (razonamiento) | respaldo con el informe B | 264 152 | 12 min | 74 herramientas |
 | errores reales (aritmética y álgebra) | respaldo con el informe B | ver informe | — | — |
 | auditoría conceptual (álgebra, encargo 4) | aplicar el informe A de ChatGPT | ver informe | — | — |
+| mesa 1 dic (hechos sensibles, D2 y D4) | aplicar decisiones del delegado | ver informe | — | — |
+| mesa 1 dic (rótulo de aperturas) | aplicar decisiones del delegado | 170 885 | 5 min | 40 herramientas |
+| mesa 1 dic (recodificar errores y banco) | aplicar decisiones del delegado | 253 592 | 11 min | 83 herramientas |
