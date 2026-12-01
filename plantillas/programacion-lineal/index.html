@@ -1010,7 +1010,7 @@ const EXPS = [
       <p class="fuente">Dar el mejor vértice como máximo, o creer que no hay ni mínimo, son hipótesis nuestras; no encontramos estudios con datos.</p>` },
   { id:'vacia', corto:'Un pedido de 12 prendas',
     q:`Al taller le llega un pedido: debe entregar ${NU_('al menos 12 prendas')}, ${NU_('x + y ≥ 12')}. El ${R1_('tejido')}, la ${R2_('feria')} y los ${R3_('flecos')} siguen igual, y la ganancia es ${Z_('z = 40x + 20y')}. ¿Dónde está ahora la ganancia máxima?`,
-    opts:[['a', `En ${Q0.optimoTexto}, como antes`, 'PL23-ignorar-la-restriccion-nueva', 'hipotesis'], ['b', 'En ningún punto: ningún plan cumple todas las condiciones'],
+    opts:[['a', `En ${Q0.optimoTexto}, como antes`, 'PL23-ignorar-la-restriccion-nueva', 'parcial'], ['b', 'En ningún punto: ningún plan cumple todas las condiciones'],
       ['c', `En ${C1.texto}, donde se cruzan el tejido y el pedido`, 'PL17-cruce-sin-comprobar', 'hipotesis'], ['d', `En ${C2.texto}, donde se cruzan los flecos y el pedido`, 'PL17-cruce-sin-comprobar', 'hipotesis']],
     ok:'b',
     fb:{ a:`${Q0.optimoTexto} son 11 prendas: no cumple el pedido de al menos 12.`,
