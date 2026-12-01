@@ -470,7 +470,10 @@
             if (esp && esp[k] === y) return { id: `g${i}`, texto: y, error: 'RMP140', siFuera: `Sería ${y} con izquierda y derecha cambiadas. Todos miran hacia donde miras tú.` };
             return Object.assign({ id: `g${i}`, texto: y }, porQueNo(c, o => o[k] === y, `${y} no puede ir en el puesto ${k + 1}`));
           });
-          ops.push({ id: 'nose', texto: 'Faltan datos', error: 'RMP78', siFuera: 'Parece que faltan, pero al probar cada lugar queda un solo orden.' });
+          // Errores reales (1 dic, mesa er-rehacer): RMP195 · BM03 (Jahn, Knauff y Johnson-Laird, 2007). Reemplaza a «Faltan
+          // datos» (RMP78, hipótesis), que sigue en los tipos 0 y 2.
+          ops.push({ id: 'choque', texto: 'Nadie: las pistas no caben juntas', error: 'RMP195',
+            siFuera: `Es cierto que un orden armado a ojo puede romper una pista, pero eso no descarta los demás: el orden ${c.sol.join(', ')} las cumple todas.` });
           return { pregunta: `${intro(c.gente, c.k)} ¿Quién va en el puesto ${k + 1}?`, datos: datosDe(c), dibujo: figFila(c), opciones: ops,
             solucion: { texto: `Queda un solo orden: ${c.sol.join(', ')}. En el puesto ${k + 1} va ${x}.`, dibujo: figSol(c) } };
         }

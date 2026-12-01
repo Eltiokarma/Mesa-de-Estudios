@@ -243,7 +243,7 @@ const AFIRMA = [
 ];
 const afirma = t => { for (const [re, f] of AFIRMA) { const m = t.match(re); if (m) return f(...m.slice(1)); } return null; };
 test('«Ahora tú» (400 semillas): la correcta es la única segura y cada explicación dice una cuenta verdadera', () => {
-  const vistos = { RMP72: 0, RMP63: 0, RMP77: 0, RMP78: 0, RMP88: 0, RMP140: 0 }, tipos = [0, 0, 0, 0];
+  const vistos = { RMP72: 0, RMP63: 0, RMP77: 0, RMP78: 0, RMP88: 0, RMP140: 0, RMP195: 0 }, tipos = [0, 0, 0, 0];
   for (let s = 0; s < 400; s++) {
     const c = idea.ahoraTu.generar(s), d = `semilla ${s}`, preg = plano(c.pregunta), gente = genteDe(preg), frases = pistasDe(c.datos);
     assert.ok(frases.length >= 2 && frases.length <= 4, `${d}: ${frases.length} pistas`);
@@ -263,6 +263,11 @@ test('«Ahora tú» (400 semillas): la correcta es la única segura y cada expli
     for (const x of mal) {
       const f = dice(plano(x.texto)), sf = plano(x.siFuera);
       vistos[x.error] = (vistos[x.error] || 0) + 1;
+      if (!f && x.error === 'RMP195') {
+        // BM03: declarar imposible un orden que sí existe; la explicación nombra el orden que cumple todas.
+        const m = sf.match(/: el orden (.+) las cumple todas\.$/);
+        assert.ok(m && q.length === 1 && m[1] === q[0].join(', '), `${d}: «${sf}»`); continue;
+      }
       if (!f) { assert.equal(x.error, 'RMP78', `${d}: «${x.texto}»`); continue; }
       const n = q.filter(f).length;
       assert.ok(n < q.length, `${d}: «${x.texto}» también es segura`);
@@ -305,7 +310,7 @@ test('«Ahora tú» (400 semillas): la correcta es la única segura y cada expli
     assert.deepEqual(c.solucion.dibujo.datos.ordenes.map(o => o.a.join()).sort(), q.map(o => o.join()).sort(), d);
   }
   assert.deepEqual(tipos, [100, 100, 100, 100]);
-  for (const k of ['RMP72', 'RMP77', 'RMP78', 'RMP140']) assert.ok(vistos[k] > 20, `${k} sale ${vistos[k]} veces`);
+  for (const k of ['RMP72', 'RMP77', 'RMP78', 'RMP140', 'RMP195']) assert.ok(vistos[k] > 20, `${k} sale ${vistos[k]} veces`);
 });
 
 // ---------- 6. «Así se resuelve» ----------
