@@ -62,8 +62,11 @@ test('400 semillas por familia: Datos breves, símbolos, unidades, colores y res
       if (a.correcta) continue;
       codigos.add(a.error.id);
       assert.ok(P.enEscala(a.valor, p.respuesta.valor, a.error.id), `${ctx}: fuera de escala`);
-      assert.equal(a.error.respaldo, 'hipotesis', ctx);
-      assert.equal(a.error.fuente, fuente, ctx);
+      // Encargo 3 (1 dic 2026): los dos del rebote tienen estudio (M2 y M3); los demás son hipótesis de esta ficha.
+      const resp = { 'IC-REBOTE-1': 'documentado', 'IC-REBOTE-2': 'parcial' }[a.error.id];
+      assert.equal(a.error.respaldo, resp || 'hipotesis', ctx);
+      if (resp) assert.equal(a.error.fuente, 'docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md', ctx);
+      else assert.equal(a.error.fuente, fuente, ctx);
       assert.match(a.error.explicacion, /^Bien /, ctx);
       assert.ok(a.error.explicacion.includes(a.texto), `${ctx}: no muestra la consecuencia del error`);
       assert.ok(!/\b(alternativa|opción|letra) [A-E]\b/.test(a.error.explicacion), ctx);

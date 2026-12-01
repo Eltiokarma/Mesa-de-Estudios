@@ -22,6 +22,13 @@
 })(typeof self !== 'undefined' ? self : this, function (Azar, P, M) {
   'use strict';
   const ID = 'fis-impulso-choques', FUENTE = 'docs/etapa9/errores-fisica.md';
+  // Respaldo por código. Todos son hipótesis de diseño (docs/etapa9/errores-fisica.md) salvo los dos del rebote que
+  // cubren M2 y M3 de docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md (encargo 3, 1 dic 2026, ficha BF16).
+  const MOM = 'docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md';
+  const RESPALDO = {
+    'IC-REBOTE-1': ['documentado', MOM],   // M2: Saifullah, Sutopo y Wisodo (2017); Singh y Rosengrant (2003)
+    'IC-REBOTE-2': ['parcial', MOM],       // M3: Singh y Rosengrant (2003), ítem 23
+  };
   const f = x => P.formatear(Math.abs(x) < 1e-10 ? 0 : x, 3);
   const exacto = x => Number.isFinite(x) && Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6;
   const v = P.v;
@@ -242,7 +249,7 @@
       const fmt = n => `${f(n)}${p.unidad ? ' ' + p.unidad : ''}`, vistos = new Set([fmt(p.correcta)]), errores = [];
       for (const e of r.barajar(p.errores)) {
         if (!exacto(e.valor) || !P.enEscala(e.valor, p.correcta, e.id) || vistos.has(fmt(e.valor))) continue;
-        vistos.add(fmt(e.valor)); errores.push({ id: e.id, valor: e.valor, explicacion: e.explicar(fmt(e.valor)), respaldo: 'hipotesis', fuente: FUENTE });
+        vistos.add(fmt(e.valor)); errores.push({ id: e.id, valor: e.valor, explicacion: e.explicar(fmt(e.valor)), respaldo: RESPALDO[e.id] ? RESPALDO[e.id][0] : 'hipotesis', fuente: RESPALDO[e.id] ? RESPALDO[e.id][1] : FUENTE });
       }
       if (errores.length < 3) continue;
       const alternativas = P.armar({ correcta: p.correcta, errores, rng: r, texto: fmt, negativos: true, total: 5 });
