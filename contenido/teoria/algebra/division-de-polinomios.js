@@ -655,10 +655,12 @@
       ],
     },
     regla: {
-      texto: 'Dividir D entre d es hallar el cociente q y el resto r que reconstruyen D. El resto tiene grado menor que d: como mucho, un grado menos.',
-      ecuacion: ['D = ', { llave: [d_, ' · ', q_], nota: 'divisor por cociente' }, ' + ', { llave: [r_], nota: 'grado menor que d', color: 'c-o' }, SEP,
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-021): el resto puede ser 0, que no tiene grado, y la resta de grados del cociente pide que D
+      // tenga grado mayor o igual que d. (x + 1) ÷ (x² + 1) da q = 0 y r = x + 1, no un cociente de grado −1.
+      texto: 'Dividir D entre d es hallar el cociente q y el resto r que reconstruyen D. El resto es 0 o tiene grado menor que d: como mucho, un grado menos.',
+      ecuacion: ['D = ', { llave: [d_, ' · ', q_], nota: 'divisor por cociente' }, ' + ', { llave: [r_], nota: '0 o de grado menor que d', color: 'c-o' }, SEP,
         'grado de ', q_, ' = grado de D − grado de ', d_],
-      condicion: 'el divisor d no es el polinomio 0.',
+      condicion: 'el divisor d no es el polinomio 0. La resta de grados del cociente pide además que el grado de D sea mayor o igual que el de d; si es menor, q = 0 y r = D.',
       voz: 'Se divide mientras lo que queda alcance para otra vez el divisor.',
       dibujo: pasadizo(3),
     },
@@ -2142,7 +2144,7 @@
   // verse: el cociente tiene n términos; x baja de uno en uno y a sube.
   // Errores: TAL-TK-EXP da a el exponente k · TAL-TK-X da x un exponente de más · TAL-CONTEO toma el término de al lado ·
   // TAL-TK-SIGNO no alterna los signos con x + a · TAL-NT-EXP da el exponente como número de términos · TAL-CONTEO-MAS
-  // cuenta uno de más · TAL-CENTRAL-MAL toma el término de al lado del central · TAL-GRADO-D da el grado del dividendo ·
+  // cuenta uno de más · TAL-CENTRAL-MAL toma el término de al lado del central · TAL-GRADO-D suma los exponentes de los dos términos del dividendo ·
   // TAL-EXP-DIRECTO suma los exponentes del término sin despejar · TAL-EXACTA confunde cuándo la división es exacta.
   const sNum = n => (Math.abs(n) >= 10000 ? f(n) : String(n));
   const calc = (n, a, extra) => ({ pieza: 'arit-calculadora', datos: Object.assign({ casillas: 8, calcs: [{ cuenta: `${sNum(10 ** n - a ** n)} ÷ ${10 - a}`, pantalla: String((10 ** n - a ** n) / (10 - a)) }] }, extra), estado: {} });
@@ -2207,7 +2209,9 @@
         { id: 'c', texto: f(g(k)), correcta: true },
         { id: 'antes', texto: f(g(k - 1)), error: 'TAL-CENTRAL-MAL', siFuera: `Bien la forma del término. Pero el central de ${N} términos es el de lugar ${k}, no ${k - 1}.` },
         { id: 'despues', texto: f(g(k + 1)), error: 'TAL-CENTRAL-MAL', siFuera: `Bien la forma del término. Pero el central de ${N} términos es el de lugar ${k}, no ${k + 1}.` },
-        { id: 'D', texto: f(p * N + s * N), error: 'TAL-GRADO-D', siFuera: 'Ese es el grado del dividendo. El término central es un solo término del cociente.' },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-004): ese número suma los exponentes de dos términos distintos del dividendo; el grado del
+        // dividendo es el mayor de ellos, no la suma.
+        { id: 'D', texto: f(p * N + s * N), error: 'TAL-GRADO-D', siFuera: `Eso suma ${p * N} + ${s * N}, los exponentes de dos términos distintos del dividendo. Se pide un solo término del cociente.` },
         { id: 'exp', texto: f(p * (N - k) + s * k), error: 'TAL-TK-EXP', siFuera: `Bien el lugar ${k}. Pero la segunda base empieza con exponente 0: en el lugar ${k} lleva ${k - 1}.` },
       ]),
       solucion: { texto: `${N} términos: el central es el de lugar ${k}.`, ecuacion: [`(x${sup(p)})${sup(N - k)}(${pot('y', s)})${sup(k - 1)} = x${sup(p * (N - k))}${pot('y', s * (k - 1))}   →   grado `, QC(f(g(k)))] },
@@ -2311,7 +2315,8 @@
       solucion: [
         { texto: '35 ÷ 5 = 21 ÷ 3 = 7 términos: el central es el cuarto.', ecuacion: [{ sub: ['t', '4'] }, ' = (x⁵)³(y³)³ = x¹⁵y⁹'] },
         { texto: 'Su grado es 15 + 9.', ecuacion: ['grado ', QC('24')] },
-        { texto: ['La ', letra('A'), ' da el grado del dividendo. La ', letra('B'), ' toma el tercer término y la ', letra('C'), ', el quinto.'] },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-004): 56 no es el grado de x³⁵ − y²¹, que es 35.
+        { texto: ['La ', letra('A'), ' suma 35 + 21, pero el grado de un polinomio es el mayor de sus términos, no la suma. La ', letra('B'), ' toma el tercer término y la ', letra('C'), ', el quinto.'] },
         { texto: ['La ', letra('D'), ' le pone a y³ el exponente 4 y no 3.'] },
       ],
       respuesta: [letra('E'), ', ', QC('24')] },
