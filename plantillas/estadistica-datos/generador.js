@@ -28,8 +28,8 @@
  *                 sub multiplos  promedio de los múltiplos de k (o de los impares) entre A y B
  *                 sub grupos     pares del 2 al 2N en tres grupos consecutivos: promedio del medio
  *
- * Errores: AR15 (promedio de promedios sin ponderar, parcial) del informe de aritmética; el resto
- * son hipótesis (trampas 24 y 27 de docs/clasificacion/trampas-admision-unmsm/aritmetica-algebra.md).
+ * Errores: AR15 (promedio de promedios sin ponderar, documentado desde el encargo 3) del informe de
+ * aritmética; moda-es-la-frecuencia, parcial (revisión de Batanero, 2000); el resto son hipótesis (trampas 24 y 27 de docs/clasificacion/trampas-admision-unmsm/aritmetica-algebra.md).
  * La varianza es la poblacional (se divide entre n), como en la academia.
  */
 (function (root, fabrica) {
@@ -41,9 +41,14 @@
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
   const ID = 'estadistica-datos';
-  const INF = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
   const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
-  const ar15 = (valor, explicacion) => ({ id: 'AR15-promedio-de-promedios', valor, explicacion, respaldo: 'parcial', fuente: INF });
+  // AR15: 13 de 15 universitarios dieron en algún momento la media sin ponderar (Pollatsek, Lima y Well, 1981);
+  // encargo 3, 1 dic 2026. Es un estudio de EE. UU.: no es prevalencia en postulantes peruanos.
+  const ar15 = (valor, explicacion) => ({ id: 'AR15-promedio-de-promedios', valor, explicacion, respaldo: 'documentado',
+    fuente: 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md' });   // ficha BR09
+  // Respaldo de códigos propios que tienen una fuente (encargo 3): solo revisión, sin cifra.
+  // Ficha BR10: Batanero (2000), revisión que recoge a Carvalho (1998).
+  const RESPALDO = { 'moda-es-la-frecuencia': ['parcial', 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md'] };
   const v = P.v;
   const f = (x, d = 2) => P.formatear(x, d);
   const corto = x => Number.isFinite(x) && Math.abs(x * 100 - Math.round(x * 100)) < 1e-7 && Math.abs(x) < 1e6;
@@ -291,7 +296,7 @@
     if (Math.abs(media - Me) < 1e-9 || Math.abs(media - mo) < 1e-9 || Me === mo) return null;
     const correcta = textoOrden({ media, mediana: Me, moda: mo });
     const pregunta = ['Si ', v('x', 'x̄'), ' es la media, ', v('me', 'Me'), ' la mediana y ', v('mo', 'Mo'), ' la moda de estos datos, ¿qué relación es correcta?'];
-    const conError = (id, t, explicacion) => { const o = textoOrden(t); return { id, clave: o.clave, texto: o.texto, explicacion, respaldo: 'hipotesis', fuente: null }; };
+    const conError = (id, t, explicacion) => { const o = textoOrden(t); const r = RESPALDO[id]; return { id, clave: o.clave, texto: o.texto, explicacion, respaldo: r ? r[0] : 'hipotesis', fuente: r ? r[1] : null }; };
     const errores = [
       conError('mediana-sin-ordenar', { media, mediana: sinOrd, moda: mo }, `Tomaste como mediana ${f(sinOrd)}, el centro de la lista sin ordenar. Primero se ordena: la mediana es ${f(Me)}.`),
       ...(par ? [conError('mediana-un-central', { media, mediana: c1, moda: mo }, `Tomaste como mediana solo uno de los dos centrales (${c1}). Con ${n} datos es la semisuma de ${c1} y ${c2}: ${f(Me)}.`),
