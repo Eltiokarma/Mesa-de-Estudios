@@ -15,7 +15,8 @@
  * Colores (regla 4): el dato que respalda i (turquesa), la afirmación o el valor que se prueba o (naranja), el total o
  * la escala d (verde), lo que engaña h (rojo).
  * Códigos: RV34, RV45 (fila o barra vecina), RV46 (absoluto contra relativo), RV47 (junto no es causa), RV48 (título
- * en vez de datos); RVG1 (largo de barra con escala truncada) es hipótesis nueva.
+ * en vez de datos); RVG1 (largo de barra con escala truncada) es hipótesis nueva. RV68 (explicar el gráfico por su
+ * aspecto, ficha BV14, parcial) va en el tipo 4 de «Ahora tú» de la idea 3 desde el 1 dic 2026 (mesa er-nuevas).
  */
 (function (root, fabrica) {
   const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
@@ -325,6 +326,27 @@
     ambas: { texto: 'Las dos ferias crecieron', estado: { texto: 'i', marcas: { p24: 'd', p25: 'i', j24: 'd', j25: 'i' } }, dice: 'Lo respaldan el texto y el gráfico', ok: true },
     precio: { texto: 'El precio hizo subir las ventas', estado: { texto: 'h', titulo: 'h' }, dice: 'No: solo aparecen juntos, no dice la causa', ok: false },
   };
+  // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14 (Minedu, 2019, ECE 2018 de 2.º de secundaria: el 16,8 % explicó
+  // un mapa por su parecido con una cabeza). Tipo 4 de «Ahora tú»: qué información trae el gráfico que el texto no da.
+  function queAporta(s) {
+    const r = azar(s + 700), ciudades = [['Ilave', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][Math.floor(s / 4) % 3];
+    const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
+    const datos = { titulo: `Venta de lana: ${ciudades[0]} y ${ciudades[1]}`, texto: 'En 2025 hubo más ferias en la región. Las dos ciudades vendieron más lana que en 2024.', barras: [{ id: 'a1', nombre: `${ciudades[0]} 24`, valor: a1 }, { id: 'a2', nombre: `${ciudades[0]} 25`, valor: a2 }, { id: 'b1', nombre: `${ciudades[1]} 24`, valor: b1 }, { id: 'b2', nombre: `${ciudades[1]} 25`, valor: b2 }], min: 0, max: 90, unidad: ' t', fuente: 'Datos inventados' };
+    return {
+      pregunta: 'En esta infografía, ¿qué información trae el gráfico que el texto no da?',
+      dibujo: { datos, estado: {} },
+      opciones: opciones('Las toneladas de lana de cada ciudad en cada año', [
+        ['Un dibujo que adorna la infografía y la hace vistosa', 'RV68', 'Es cierto que el gráfico hace más vistosa la infografía, pero se lee por los datos que trae: aquí, las toneladas de cada ciudad y cada año, que el texto no da.'],
+        ['Lo mismo que el título: qué se vendió y cuándo', 'RV48', 'Es cierto que el título dice qué se vendió y cuándo, pero no dice cuánto. Las toneladas de cada ciudad y cada año solo están en las barras.'],
+        ['La prueba de que las ferias hicieron vender más lana', 'RV47', 'Es cierto que hubo más ferias y más ventas, pero que aparezcan juntas no prueba que una cause la otra. El gráfico solo da las toneladas.'],
+      ]),
+      solucion: {
+        texto: 'El texto dice que las dos ciudades vendieron más, pero sin cifras. El gráfico completa ese dato con las toneladas de cada ciudad en cada año.',
+        ecuacion: [dato('texto'), ' = hechos', '   ·   ', dato('gráfico'), ' = cifras'],
+        dibujo: { datos, estado: { texto: 'd', marcas: { a1: 'i', a2: 'i', b1: 'i', b2: 'i' } } },
+      },
+    };
+  }
   const mixtos = {
     id: 'texto-y-grafico',
     titulo: 'Texto y gráfico se leen juntos',
@@ -399,6 +421,7 @@
     },
     ahoraTu: {
       generar(s) {
+        if (s % 4 === 3) return queAporta(s);   // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14
         const r = azar(s), ciudades = [['Ilave', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][s % 3];
         const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
         const cual = s % 2, [x1, x2, nom] = cual ? [b1, b2, ciudades[1]] : [a1, a2, ciudades[0]];

@@ -334,6 +334,11 @@
   "respaldo": "parcial",
   "por_verificar": false
  },
+ "RV68": {
+  "nombre": "Se explica un gráfico o una imagen por su aspecto y no por la información que agrega al texto",
+  "respaldo": "parcial",
+  "por_verificar": false
+ },
  "RVD1": {
   "nombre": "Se toma un rasgo frecuente por necesario",
   "respaldo": "hipotesis",
