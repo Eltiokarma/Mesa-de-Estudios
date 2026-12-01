@@ -221,11 +221,16 @@
         const r = azar(s), P = [r.ent(-6, 6), r.ent(-6, 6)], O = [r.ent(-3, 3), r.ent(-3, 3)];
         if (s % 2 === 0) {
           const bien = [2 * O[0] - P[0], 2 * O[1] - P[1]];
+          // Errores reales (1 dic, mesa er-rehacer): GE-SIM-axial-por-central · BG10. Antes, «O − P» (GE-SIM4, hipótesis).
+          // Refleja en la recta vertical que pasa por O (en la horizontal si la vertical repite otra opción), como en
+          // Moravcová y otros (2021), que piden la simetría respecto de un punto.
+          const usadas = [bien, [(P[0] + O[0]) / 2, (P[1] + O[1]) / 2], [-P[0], -P[1]]].map(par);
+          const eje = [[2 * O[0] - P[0], P[1]], [P[0], 2 * O[1] - P[1]]].find(q => !usadas.includes(par(q))) || [2 * O[0] - P[0], P[1]];
           return {
             pregunta: [`¿Cuál es el simétrico de P${par(P)} respecto del punto O${par(O)}?`],
             opciones: opcionesTexto(par(bien), [
               { id: 'medio', texto: par([(P[0] + O[0]) / 2, (P[1] + O[1]) / 2]), error: 'GE-SIM4', siFuera: 'Ese es el punto medio de P y O; O debe ser el punto medio de P y P′.' },
-              { id: 'resta', texto: par([O[0] - P[0], O[1] - P[1]]), error: 'GE-SIM4', siFuera: 'O − P da el vector de P a O; falta sumarlo a O.' },
+              { id: 'eje', texto: par(eje), error: 'GE-SIM-axial-por-central', siFuera: 'Llevar P al otro lado de O está bien. Pero ese punto es su reflejo en una recta que pasa por O; respecto del punto O cambian las dos coordenadas.' },
               { id: 'origen', texto: par([-P[0], -P[1]]), error: 'GE-SIM2', siFuera: 'Ese es el simétrico respecto del origen, no de O.' },
             ]),
             solucion: { texto: 'O es el punto medio de PP′.', ecuacion: [`P' = 2O − P = ${par(bien)}`] },
