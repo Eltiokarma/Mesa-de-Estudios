@@ -28,8 +28,8 @@
  * la hipotenusa y lo demás en tinta. Sin violeta ni verde. Letras: θ, α, β, φ, H, h, d, v, t.
  * Datos (docs/plan-calidad.md §3, punto 13): la fórmula de cada tipo y los valores de los notables, «(convención del
  * examen)» en 37°, 53°, 16° y 74°; nunca el paso hecho ni la respuesta. Errores: TR9 (parcial) de
- * docs/investigacion/trigonometria-ideas-erroneas.md; los demás son hipótesis de aula, con los códigos de la teoría. Cada
- * explicación empieza por lo que el alumno hizo bien y dice lo que da su error.
+ * docs/investigacion/trigonometria-ideas-erroneas.md y REC-INVERSA (parcial desde el 1 dic 2026); los demás son hipótesis
+ * de aula, con los códigos de la teoría. Cada explicación empieza por lo que el alumno hizo bien y dice lo que da su error.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
 (function (root, fabrica) {
@@ -112,7 +112,9 @@
   };
 
   // ---- Errores: el respaldo sale del código ----
-  const resp = id => (id === 'TR9' ? { respaldo: 'parcial', fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
+  // REC-INVERSA (el cociente al revés) sube a parcial (encargo 3, 1 dic 2026): Gür (2009), sin porcentaje.
+  const resp = id => (id === 'TR9' ? { respaldo: 'parcial', fuente: TRF }
+    : id === 'REC-INVERSA' ? { respaldo: 'parcial', fuente: TRF } : { respaldo: 'hipotesis', fuente: null });
   // Las alternativas con sus textos exactos: el valor numérico de cada una lleva su texto.
   function alternativas(correcta, errs, u, conTexto) {
     const mapa = new Map(), clave = x => x.toFixed(8);
