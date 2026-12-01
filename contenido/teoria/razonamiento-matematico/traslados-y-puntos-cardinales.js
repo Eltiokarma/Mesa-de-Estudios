@@ -3,7 +3,9 @@
  * Fuente: docs/teoria/matriz/razonamiento-matematico.json (unidad 5); historia: navegación por estima (Whipple Museum).
  * Colores (regla 4): el camino recorrido naranja (c-o), el desplazamiento turquesa (c-i), los discos chicos verde (c-d),
  * el disco grande rojo (c-h).
- * Compañero: Faro (zorro). Códigos: RMT-TRS-* nuevos (hipótesis); RMP1 (puntos contra intervalos) donde aplica.
+ * Compañero: Faro (zorro). Códigos: RMT-TRS-* nuevos (hipótesis); RMP1 (puntos contra intervalos) donde aplica; RMP197
+ * (el norte tomado por la parte de arriba de la hoja, ficha BM05, parcial), en el tipo 3 de «Ahora tú» de la idea 1
+ * desde el 1 dic 2026 (mesa er-nuevas).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: separar lo que se camina de dónde se termina, y contar movimientos de fichas con una regla.
@@ -54,15 +56,56 @@
     let p = S0.slice();
     const lineas = tramos.map(([dir, n], k) => {
       const q = [p[0] + DIR[dir][0] * n, p[1] + DIR[dir][1] * n];
-      const l = { de: p, a: q, color: 'o', flecha: true, rotulo: `${n} ${dir}`, en: [(p[0] + q[0]) / 2 + (dir === 'N' || dir === 'S' ? 0.55 : 0), (p[1] + q[1]) / 2 + (dir === 'E' || dir === 'O' ? 0.55 : 0)], desde: extra.pasoTramo ? k + 1 : 0 };
+      const l = { de: p, a: q, color: 'o', flecha: true, rotulo: extra.sinRumbo ? String(n) : `${n} ${dir}`, en: [(p[0] + q[0]) / 2 + (dir === 'N' || dir === 'S' ? 0.55 : 0), (p[1] + q[1]) / 2 + (dir === 'E' || dir === 'O' ? 0.55 : 0)], desde: extra.pasoTramo ? k + 1 : 0 };
       p = q; return l;
     });
     if (extra.recta !== false && (p[0] !== S0[0] || p[1] !== S0[1])) lineas.push({ de: S0, a: p, color: 'i', flecha: true, desde: extra.desdeRecta || 0 });
     return {
-      ancho: 9, alto: 6, cuadricula: 1, norte: true,
+      ancho: 9, alto: 6, cuadricula: 1, norte: !extra.rosa,
       nodos: [{ id: 'sal', x: S0[0], y: S0[1], r: 8, relleno: 1, color: 'i' }],
-      lineas: lineas.filter(l => l.de[0] !== l.a[0] || l.de[1] !== l.a[1]),
+      lineas: lineas.filter(l => l.de[0] !== l.a[0] || l.de[1] !== l.a[1]).concat(extra.rosa ? [extra.rosa.linea] : []),
+      textos: extra.rosa ? [extra.rosa.texto] : undefined,
       pie: extra.pie,
+    };
+  }
+  // Errores reales (1 dic, mesa er-nuevas): RMP197 · BM05 (Schoon, 1989). Un plano girado: la flecha N apunta a la
+  // derecha, abajo o a la izquierda de la hoja, y cada rumbo real se dibuja donde esa flecha lo manda.
+  const GIROS = {
+    der: { hacia: 'a la derecha', hoja: { N: 'E', E: 'S', S: 'O', O: 'N' }, linea: { de: [7.3, 0.8], a: [8.5, 0.8] }, texto: { x: 7.9, y: 0.25, t: 'N' } },
+    abajo: { hacia: 'hacia abajo', hoja: { N: 'S', E: 'O', S: 'N', O: 'E' }, linea: { de: [8.3, 0.3], a: [8.3, 1.5] }, texto: { x: 7.8, y: 1.0, t: 'N' } },
+    izq: { hacia: 'a la izquierda', hoja: { N: 'O', E: 'N', S: 'E', O: 'S' }, linea: { de: [8.5, 0.8], a: [7.3, 0.8] }, texto: { x: 7.9, y: 0.25, t: 'N' } },
+  };
+  const rosaDe = g => ({ linea: Object.assign({ flecha: true, grosor: 'contorno' }, GIROS[g].linea), texto: Object.assign({ peso: 700 }, GIROS[g].texto) });
+  const NOMBRE = { E: 'este', O: 'oeste', N: 'norte', S: 'sur' };
+  // Dónde termina, en palabras: primero lo de norte-sur y luego lo de este-oeste (los dos netos nunca son 0 aquí).
+  const final = (x, y) => `${plural(Math.abs(y), 'cuadra', 'cuadras')} al ${y > 0 ? 'norte' : 'sur'} y ${f(Math.abs(x))} al ${x > 0 ? 'este' : 'oeste'}`;
+  const netos = tramos => { let x = 0, y = 0; for (const [dir, n] of tramos) { x += DIR[dir][0] * n; y -= DIR[dir][1] * n; } return [x, y]; };
+  // Tipo 3 de «Ahora tú»: el camino se lee en un plano girado, con la flecha N.
+  function planoGirado(s) {
+    const r = azar(s + 500), g = ['der', 'abajo', 'izq'][Math.floor(s / 3) % 3];
+    const a = r.ent(3, 5), b = r.ent(2, 4), c = r.ent(1, a - 1);
+    const reales = r.ent(0, 1) ? [['N', a], ['E', b], ['S', c]] : [['N', a], ['O', b], ['S', c]];
+    const hoja = reales.map(([dir, n]) => [GIROS[g].hoja[dir], n]);
+    // La salida se corre para que el camino entero quepa en la hoja, lejos de la flecha N (arriba a la derecha).
+    let px = 0, py = 0, xs = [0], ys = [0];
+    for (const [dir, n] of hoja) { px += DIR[dir][0] * n; py += DIR[dir][1] * n; xs.push(px); ys.push(py); }
+    const sal = [1.5 - Math.min(...xs), 5.5 - Math.max(...ys)];
+    const [x, y] = netos(reales), [hx, hy] = netos(hoja), [x2, y2] = netos(reales.slice(0, 2));
+    const bien = final(x, y), datos = extra => ruta(hoja, Object.assign({ sal, sinRumbo: true, rosa: rosaDe(g) }, extra));
+    const otro = NOMBRE[reales[1][0]];
+    return {
+      pregunta: `Ana sale del punto turquesa y sigue el camino naranja. Este plano está girado: la flecha N apunta ${GIROS[g].hacia}. ¿Dónde termina Ana respecto de la salida?`,
+      dibujo: { datos: datos({ recta: false }), estado: {} },
+      opciones: opcionesTexto(bien, [
+        { id: 'arriba', texto: final(hx, hy), error: 'RMP197', siFuera: `Separaste bien los tramos, pero el norte no es la parte de arriba de la hoja: es hacia donde apunta la flecha N, ${GIROS[g].hacia}.` },
+        { id: 'camino', texto: final(x, a + c), error: 'RMT-TRS-1', siFuera: `Ubicaste bien los rumbos, pero el último tramo va al sur, contra el primero: se resta. Quedan ${a} − ${c} = ${a - c} al norte.` },
+        { id: 'dos', texto: final(x2, y2), error: 'RMT-TRS-2', siFuera: `Ubicaste bien los dos primeros tramos, pero falta el tercero, que la regresa ${plural(c, 'cuadra', 'cuadras')} al sur. Quedan ${a - c} al norte y ${b} al ${otro}.` },
+      ]),
+      solucion: {
+        texto: `La flecha N apunta ${GIROS[g].hacia}: el primer tramo va al norte, el segundo al ${otro} y el tercero al sur.`,
+        ecuacion: [`norte neto = ${a} − ${c} = ${a - c}`, '   ·   ', `${otro} = ${b}`],
+        dibujo: { datos: datos({ pie: `Termina a ${bien}` }), estado: {} },
+      },
     };
   }
   const desplaza = {
@@ -153,6 +196,7 @@
       pieza: 'rm-plano',
       voz: 'Separa los tramos este-oeste de los norte-sur.',
       generar(s) {
+        if (s % 3 === 2) return planoGirado(s);   // Errores reales (1 dic, mesa er-nuevas): RMP197 · BM05
         const r = azar(s);
         const a = r.ent(2, 6), b = r.ent(2, 5), tipo = s % 2;
         const tramos = tipo ? [['E', a], ['N', b], ['O', r.ent(1, a - 1)]] : [['N', b], ['E', a], ['S', r.ent(1, b - 1)]];
