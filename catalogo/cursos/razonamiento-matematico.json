@@ -194,15 +194,17 @@
       "nombre": "Planteo de ecuaciones",
       "temas": [
         "Del enunciado a la ecuación",
-        "Ecuaciones lineales",
-        "Ecuaciones cuadráticas",
-        "Sistemas de ecuaciones"
+        "Repartos con sobrantes",
+        "Edades",
+        "Trabajo y llaves",
+        "Móviles",
+        "Compras y ecuación cuadrática"
       ],
       "universidades": {"unmsm": {"temas": [12]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["traductor-enunciados", "rm-planteo", "rm-diofanticas"],
+      "plantillas": ["rm-planteo-ideas", "traductor-enunciados", "rm-planteo", "rm-diofanticas"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

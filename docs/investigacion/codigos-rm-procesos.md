@@ -458,3 +458,40 @@ uno de la teoría:
 | --- | --- | --- | --- |
 | `RMT-TAB-1` (teoría) | Comparar cantidad cuando se pide porcentaje: tomar el aumento absoluto por el porcentual | hipótesis | idea 1: predicción («La A: aumentó 50 cajas»), «cajas» del tipo 3 y el «Ahora tú» común cuando pide porcentaje |
 | `RMT-TAB-11` (teoría, nuevo) | Comparar porcentajes cuando se pide cantidad: elegir el que creció más en porcentaje cuando la pregunta es cuántos sumó | hipótesis (espejo de `RMT-TAB-1`, sin dato de alumnos) | idea 1, «Ahora tú» común cuando pide número de alumnos |
+
+## Planteo de ecuaciones (teoría de la unidad y `rm-planteo-ideas` por idea, etapa 10, 1 dic 2026)
+
+Todos en hipótesis (sin dato publicado de cuántos alumnos cometen cada error). Que una trampa salga en un examen de San
+Marcos dice que el examen la pone, no cuántos caen en ella: por eso esas filas también son hipótesis. La unidad usa además
+RM3 (parcial) y RM4 (hipótesis), de `aritmetica-razonamiento-ideas-erroneas.md`; RM1 (documentado) no se usa, porque la
+inversión al plantear es de la idea `planteo` de álgebra. Auditoría (1 dic): se agregó la columna «Respaldo» y los cuatro
+códigos de «En el mundo». Reemplazan a los `RMT-PLA-1` a `RMT-PLA-10` de la teoría vieja de la unidad.
+Propuesta: `docs/etapa10/propuesta-razonamiento-matematico.md`.
+
+| Código | Error | Trampa de la que sale | Respaldo | Dónde va |
+| --- | --- | --- | --- | --- |
+| RMP200 | Tomar del total la fracción que el enunciado da «de lo que queda» (o «del resto») | UNMSM 2019-I p. 39 y 2027-I p. 25 | hipótesis (la trampa está en el examen; sin dato de cuántos caen) | idea 1 (Predice, «Ahora tú», «En el mundo») |
+| RMP201 | Deshacer un solo paso de dos (solo el último o solo el primero) | huecos de fracciones sucesivas | hipótesis | idea 1 |
+| RMP202 | En dos repartos, olvidar las bancas (mesas, botes) que sobran vacías, o sumar las x al pasarlas | UNMSM 2023-II p. 19 | hipótesis (la trampa está en el examen; sin dato de cuántos caen) | idea 2 |
+| RMP203 | Contar una banca vacía como una persona | — | hipótesis | idea 2 |
+| RMP204 | Dar otra cantidad del problema: las personas en vez de las bancas, el tiempo en vez de la distancia, la otra edad | — | hipótesis | ideas 2, 3, 5 y 6 |
+| RMP205 | En edades, dar la diferencia (los años que pasan) en vez de la edad | UNMSM 2024-I p. 16 | hipótesis (la trampa está en el examen; sin dato de cuántos caen) | idea 3 |
+| RMP206 | En edades, tomar el punto medio o la mitad de una edad | — | hipótesis | idea 3 |
+| RMP207 | En trabajo, sumar o restar los tiempos en vez de lo que se hace por hora | — | hipótesis | idea 4 |
+| RMP208 | En trabajo, promediar los tiempos | — | hipótesis | idea 4 |
+| RMP209 | En trabajo, creer que juntos tardan lo mismo que el más rápido | — | hipótesis | idea 4 |
+| RMP210 | Con el mismo camino, multiplicar la diferencia de tiempos por la diferencia de rapideces | (RM4, mismo origen) | hipótesis (como RM4) | idea 5 |
+| RMP211 | Usar la rapidez media o la suma de rapideces en un solo camino | — | hipótesis | idea 5 |
+| RMP212 | Dar la cantidad (o el precio) de la compra imaginada, o la otra raíz sin su signo | UNMSM 2023-I p. 26 | hipótesis (la trampa está en el examen; sin dato de cuántos caen) | idea 6 |
+| RMP213 | Dar lo que se agregaría o el cambio de precio | — | hipótesis | idea 6 |
+| RMP214 | Dar el precio por la cantidad (o al revés) | — | hipótesis | ideas 6 y «En el mundo» |
+| RMP215 | Usar un dato en otro papel (los litros como fracción, el de adelante como si estuviera quieto) | — | hipótesis | ideas 1 y 5 |
+| RMP216 | Mezclar los tiempos de una frase de edades (la edad futura como si fuera la de hoy) | UNMSM 2024-I p. 16 | hipótesis (la trampa está en el examen; sin dato de cuántos caen) | idea 3 |
+| RMP217 | Tomar «de lo que queda» una fracción que era del total (el espejo de RMP200) | — | hipótesis | idea 1 |
+| `RMP-LUNA-12` (teoría, «En el mundo» de la idea 2) | Contar doce lunas por año, como los meses del calendario | — | hipótesis | idea 2, «En el mundo» |
+| `RMP-LUNA-13` (teoría, «En el mundo» de la idea 2) | Contar trece lunas por año | — | hipótesis | idea 2, «En el mundo» |
+| `RMP-BROOKS` (teoría, «En el mundo» de la idea 4) | Sumar lo que hace cada uno en una tarea que no se reparte (hornear, esperar) | — | hipótesis | idea 4, «En el mundo» |
+| `RMP-PROM` (teoría, «En el mundo» de la idea 6) | Promediar los precios cuando se gasta lo mismo y se compran cantidades distintas | — | hipótesis | idea 6, «En el mundo» |
+
+En la prueba del curso, rm-30 (fracción del resto) y rm-31 (dos que trabajan juntos) usan RMP200, RMP201, RMP207, RMP208
+y RMP209.

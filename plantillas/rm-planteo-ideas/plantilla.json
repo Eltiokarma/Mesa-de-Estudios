@@ -1,0 +1,22 @@
+{
+  "id": "rm-planteo-ideas",
+  "titulo": "Planteo de ecuaciones: fracciones, repartos, edades, trabajo, móviles y compras",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.planteo-de-ecuaciones"
+  ],
+  "temas": [
+    "Del enunciado a la ecuación",
+    "Repartos con sobrantes",
+    "Edades",
+    "Trabajo y llaves",
+    "Móviles",
+    "Compras y ecuación cuadrática"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

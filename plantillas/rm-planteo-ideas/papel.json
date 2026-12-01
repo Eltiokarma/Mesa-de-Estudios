@@ -1,0 +1,95 @@
+{
+  "titulo": "Planteo de ecuaciones: fracciones, repartos, edades, trabajo, móviles y compras: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Con S/ 84 se compraron cuadernos. Si cada cuaderno costara S/ 3 más, se habrían comprado 9 menos. ¿Cuántos cuadernos se compraron? Datos: gasto = precio de uno × cantidad; G: el gasto, p: el precio, n: la cantidad. En la compra real y en la imaginada, el gasto es el mismo. Si (x − r)(x + s) = 0, entonces x = r o x = −s. Alternativas: A) 12 cuadernos   B) 9 cuadernos   C) 21 cuadernos   D) 4 cuadernos",
+      "respuesta": "C) 21 cuadernos",
+      "pasos": [
+        "Con x cuadernos: (x − 9)(84/x + 3) = 84.",
+        "Sale una cuadrática con raíces 21 y −12; la negativa se descarta: x = 21.",
+        "Respuesta: 21 cuadernos."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Con S/ 315 se compraron libros. Si cada libro costara S/ 10 más, se habrían comprado 2 menos. ¿Cuántos libros se compraron? Datos: gasto = precio de uno × cantidad; G: el gasto, p: el precio, n: la cantidad. En la compra real y en la imaginada, el gasto es el mismo. Si (x − r)(x + s) = 0, entonces x = r o x = −s. Alternativas: A) 9 libros   B) 35 libros   C) 7 libros   D) 2 libros",
+      "respuesta": "A) 9 libros",
+      "pasos": [
+        "Con x libros: (x − 2)(315/x + 10) = 315.",
+        "Sale una cuadrática con raíces 9 y −7; la negativa se descarta: x = 9.",
+        "Respuesta: 9 libros."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Con S/ 756 se compraron polos. Si cada polo costara S/ 7 más, se habrían comprado 9 menos. ¿Cuántos polos se compraron? Datos: gasto = precio de uno × cantidad; G: el gasto, p: el precio, n: la cantidad. En la compra real y en la imaginada, el gasto es el mismo. Si (x − r)(x + s) = 0, entonces x = r o x = −s. Alternativas: A) 36 polos   B) 9 polos   C) 27 polos   D) 21 polos",
+      "respuesta": "A) 36 polos",
+      "pasos": [
+        "Con x polos: (x − 9)(756/x + 7) = 756.",
+        "Sale una cuadrática con raíces 36 y −27; la negativa se descarta: x = 36.",
+        "Respuesta: 36 polos."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Con S/ 396 se compraron cuadernos. Si cada cuaderno costara S/ 2 menos, se habrían comprado 8 más. ¿Cuánto costó cada cuaderno? Datos: gasto = precio de uno × cantidad; G: el gasto, p: el precio, n: la cantidad. En la compra real y en la imaginada, el gasto es el mismo. Si (x − r)(x + s) = 0, entonces x = r o x = −s. Alternativas: A) 36 soles   B) 2 soles   C) 9 soles   D) 11 soles",
+      "respuesta": "D) 11 soles",
+      "pasos": [
+        "Con x cuadernos: (x + 8)(396/x − 2) = 396.",
+        "Sale una cuadrática con raíces 36 y −44; la negativa se descarta: x = 36, y cada uno costó 396 ÷ 36 = S/ 11.",
+        "Respuesta: 11 soles."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Hoy Beto tiene 27 años y le dice a Gina: «Cuando tú tengas la edad que yo tengo, yo tendré 40 años». ¿Cuántos años tiene hoy Gina? Datos: En un cuadro de edades va una fila por persona y una columna por momento. Entre dos momentos pasan los mismos años para todos. d: la diferencia de edades (cuántos años le lleva el mayor al menor). Alternativas: A) 33,5 años   B) 13 años   C) 20 años   D) 40 años   E) 14 años",
+      "respuesta": "E) 14 años",
+      "pasos": [
+        "De 27 a 40 pasan 13 años, los mismos que Beto le lleva a Gina.",
+        "Hoy Gina tiene 27 − 13 = 14 años.",
+        "Respuesta: 14 años."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Hoy Carla tiene 20 años y le dice a Inés: «Cuando tú tengas la edad que yo tengo, yo tendré 37 años». ¿Cuántos años tiene hoy Inés? Datos: En un cuadro de edades va una fila por persona y una columna por momento. Entre dos momentos pasan los mismos años para todos. d: la diferencia de edades (cuántos años le lleva el mayor al menor). Alternativas: A) 37 años   B) 3 años   C) 18,5 años   D) 28,5 años   E) 17 años",
+      "respuesta": "B) 3 años",
+      "pasos": [
+        "De 20 a 37 pasan 17 años, los mismos que Carla le lleva a Inés.",
+        "Hoy Inés tiene 20 − 17 = 3 años.",
+        "Respuesta: 3 años."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una llave llena un tanque en 9 horas. Con otra llave abierta a la vez, lo llenan en 6 horas. ¿En cuántas horas lo llenaría la otra llave sola? Datos: Si alguien tarda a horas solo, en 1 hora hace 1/a de la tarea. a y b: las horas que tarda cada uno solo; x: las horas juntos. Alternativas: A) 3,6 h   B) 3 h   C) 18 h   D) 12 h",
+      "respuesta": "C) 18 h",
+      "pasos": [
+        "Lo de la segunda en una hora es 1/6 − 1/9.",
+        "Sola tarda 1 entre esa resta: 18 h.",
+        "Respuesta: 18 h."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una llave llena un tanque en 18 horas y otra, en 36 horas. Abiertas las dos a la vez, ¿en cuántas horas lo llenan? Datos: Si alguien tarda a horas solo, en 1 hora hace 1/a de la tarea. a y b: las horas que tarda cada uno solo; x: las horas juntos. Alternativas: A) 18 h   B) 12 h   C) 54 h   D) 27 h",
+      "respuesta": "B) 12 h",
+      "pasos": [
+        "En una hora llenan 1/18 + 1/36 del tanque.",
+        "El tiempo juntas es 1 entre esa suma: x = 12 h.",
+        "Respuesta: 12 h."
+      ]
+    }
+  ]
+}

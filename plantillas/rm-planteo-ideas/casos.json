@@ -1,0 +1,314 @@
+{
+  "plantilla": "rm-planteo-ideas",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve. La respuesta es un número (horas con medio, km, años, litros, cantidades o soles).",
+  "verificacion": "Etapa 10 (1 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e10/rm/casos.py, Python con fracciones exactas): cada respuesta se buscó valor por valor (entero o de medio en medio) y es la única que cumple el enunciado. 18/18 coinciden. Auditoría (1 dic): con las rapideces y los precios creíbles cambiaron las entradas de cinco casos (tres de móviles y dos de compras); sus respuestas se recalcularon aparte (scratchpad e10/rm-cierre, fórmula directa y búsqueda valor por valor) y coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "traducir"
+      },
+      "entrada": {
+        "idea": "traducir",
+        "tipo": "resto",
+        "f1": [
+          2,
+          3
+        ],
+        "f2": [
+          1,
+          6
+        ],
+        "R": 40
+      },
+      "esperado": {
+        "respuesta": 144
+      }
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "idea": "traducir"
+      },
+      "entrada": {
+        "idea": "traducir",
+        "tipo": "total",
+        "f1": [
+          3,
+          8
+        ],
+        "f2": [
+          1,
+          2
+        ],
+        "R": 36
+      },
+      "esperado": {
+        "respuesta": 288
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "traducir"
+      },
+      "entrada": {
+        "idea": "traducir",
+        "tipo": "mas-litros",
+        "f1": [
+          1,
+          6
+        ],
+        "fq": [
+          1,
+          4
+        ],
+        "k": 280
+      },
+      "esperado": {
+        "respuesta": 480
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "dos-repartos"
+      },
+      "entrada": {
+        "idea": "dos-repartos",
+        "tipo": "bancas",
+        "a": 3,
+        "s": 3,
+        "b": 6,
+        "v": 3,
+        "c": 0
+      },
+      "esperado": {
+        "respuesta": 7
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "dos-repartos"
+      },
+      "entrada": {
+        "idea": "dos-repartos",
+        "tipo": "personas",
+        "a": 3,
+        "s": 2,
+        "b": 5,
+        "v": 2,
+        "c": 0
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "dos-repartos"
+      },
+      "entrada": {
+        "idea": "dos-repartos",
+        "tipo": "ultima",
+        "a": 7,
+        "s": 12,
+        "b": 9,
+        "v": 2,
+        "c": 1
+      },
+      "esperado": {
+        "respuesta": 19
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "idea": "edades"
+      },
+      "entrada": {
+        "idea": "edades",
+        "tipo": "tendras",
+        "m": 39,
+        "f": 57
+      },
+      "esperado": {
+        "respuesta": 21
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "edades"
+      },
+      "entrada": {
+        "idea": "edades",
+        "tipo": "tenia",
+        "m": 47,
+        "p": 21
+      },
+      "esperado": {
+        "respuesta": 34
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "edades"
+      },
+      "entrada": {
+        "idea": "edades",
+        "tipo": "cruzada",
+        "S": 21,
+        "pide": "tu"
+      },
+      "esperado": {
+        "respuesta": 9
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "idea": "trabajo"
+      },
+      "entrada": {
+        "idea": "trabajo",
+        "tipo": "juntos",
+        "a": 6,
+        "b": 12
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "trabajo"
+      },
+      "entrada": {
+        "idea": "trabajo",
+        "tipo": "desague",
+        "a": 2,
+        "b": 6
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "idea": "trabajo"
+      },
+      "entrada": {
+        "idea": "trabajo",
+        "tipo": "uno-solo",
+        "a": 12,
+        "x": 3
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "moviles"
+      },
+      "entrada": {
+        "idea": "moviles",
+        "tipo": "mismo-camino",
+        "v1": 60,
+        "v2": 80,
+        "dif": 1
+      },
+      "esperado": {
+        "respuesta": 240
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "idea": "moviles"
+      },
+      "entrada": {
+        "idea": "moviles",
+        "tipo": "encuentro",
+        "D": 405,
+        "v1": 75,
+        "v2": 60
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "moviles"
+      },
+      "entrada": {
+        "idea": "moviles",
+        "tipo": "alcance",
+        "d0": 90,
+        "v1": 60,
+        "v2": 30
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "cuadratica"
+      },
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "cantidad",
+        "G": 1050,
+        "r": 8,
+        "m": 4
+      },
+      "esperado": {
+        "respuesta": 21
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "cuadratica"
+      },
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "precio",
+        "G": 1100,
+        "r": 6,
+        "m": 3
+      },
+      "esperado": {
+        "respuesta": 50
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "cuadratica"
+      },
+      "entrada": {
+        "idea": "cuadratica",
+        "tipo": "costara-mas",
+        "G": 80,
+        "r": 6,
+        "m": 3
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@
     "razonamiento-matematico.maximos-y-minimos",
     "razonamiento-matematico.tablas-graficos-y-suficiencia"
   ],
+  "rehacer": ["razonamiento-matematico.planteo-de-ecuaciones"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",
