@@ -67,7 +67,10 @@
   const ID = 'rm-relojes';
   const RM = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
   const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
-  const par = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'parcial', fuente: RM });
+  // AR13-mcd (el MCD en vez del MCM en ciclos que coinciden) sigue parcial; fuente directa desde el encargo 3 (1 dic 2026, ficha BM11).
+  // Lestari y Nahdataeni (2022), Eduma (Indonesia, 7.º grado; un caso entrevistado); la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const AR13F = 'docs/investigacion/codigos-rm-procesos.md';
+  const par = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'parcial', fuente: id === 'AR13-mcd' ? AR13F : RM });
   const ht = (id, r, explicacion, respaldo = 'hipotesis') => (r ? { id, clave: r.clave, texto: r.texto, explicacion, respaldo, fuente: respaldo === 'parcial' ? RM : null } : null);
   const v = P.v;
   const mcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
