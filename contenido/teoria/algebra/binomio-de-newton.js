@@ -1068,7 +1068,9 @@
     regla: {
       texto: 'El término general es la fórmula del término de lugar k + 1: lleva b k veces y a, n − k veces. Cada uno se eleva entero, con su número y su signo.',
       ecuacion: [{ sub: [{ v: 'c-f', t: 't', m: 'lo que se busca' }, 'k + 1'] }, ' = ', { llave: [CN('n', 'k')], nota: 'k: veces de b' }, { sup: [PA('a'), 'n − k'] }, { sup: [SB('b'), 'k'] }],
-      condicion: 'los términos se ordenan desde aⁿ, en el lugar 1, hasta bⁿ, en el último. Con b negativo, el término es negativo cuando k es impar.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-023): el signo sale de aⁿ⁻ᵏ · bᵏ. En (−1 − 2)², con k = 1, el central es 2(−1)(−2) = +4: la regla de
+      // «k impar» pide que a sea positiva. Con a = x, se habla del signo del coeficiente.
+      condicion: 'los términos se ordenan desde aⁿ, en el lugar 1, hasta bⁿ, en el último. Si a tiene coeficiente positivo y b es negativo, el coeficiente del término es negativo cuando k es impar.',
       dibujo: TB({ columnas: ['lugar', 'k', 'término de (x − 2)⁶'], colorCol: [null, 'i', 'f'],
         filas: [0, 1, 2, 3, 4, 5, 6].map(k => [String(k + 1), String(k), { t: monoM(termino({ c: 1, e: 1 }, { c: -2, e: 0 }, 6, k)), color: 'f', fuerte: k === 3 }]),
         alt: 'Los siete términos de (x − 2)⁶ con su lugar y su k: x⁶, −12x⁵, 60x⁴, −160x³, 240x², −192x y 64' }),
@@ -1803,7 +1805,9 @@
   const DA = {
     coef: ex('Coeficiente de xᵏ en (1 + x) elevado a α: α(α − 1)…(α − k + 1)/k!'),
     natural: 'Si α es natural, el desarrollo termina: tiene α + 1 términos',
-    vale: 'Con α no natural, la suma sirve si x está entre −1 y 1',
+    // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, duda D3): «entre −1 y 1» no decía si entran los extremos. La suma está garantizada con −1 < x < 1 y no
+    // sirve con |x| > 1; en x = ±1 depende de α (con α = 1/2 y x = 1 sí llega a √2), así que no se afirma nada de ellos.
+    vale: 'Con α no natural, la suma sirve si −1 < x < 1, y no sirve si |x| > 1',
     raiz: '√(1 + x) = (1 + x) elevado a 1/2',
   };
   const ALFAS5 = { 2: [2, 1], 3: [3, 1], '-1': [-1, 1], '-2': [-2, 1] };
@@ -1964,7 +1968,7 @@
     { nivel: 2, titulo: '¿Sirve con x = 3?',
       enunciado: ['¿Sirve la suma de (1 + x) elevado a 1/2 para calcular √4, con x = 3?'],
       datos: [DA.vale],
-      solucion: [{ texto: 'La suma sirve solo si x está entre −1 y 1, y x = 3 está afuera: los términos crecen en vez de achicarse.' }],
+      solucion: [{ texto: 'La suma no sirve si |x| > 1, y aquí x = 3: los términos crecen en vez de achicarse.' }],
       respuesta: [BU('No sirve')] },
     { nivel: 3, titulo: 'Coeficiente con α = 1/3',
       enunciado: ['¿Cuál es el coeficiente de x² en el desarrollo de (1 + x) elevado a 1/3?'],
@@ -2084,7 +2088,7 @@
     regla: {
       texto: 'Con α no natural, (1 + x) elevado a α es un desarrollo infinito, porque ningún factor se anula. El coeficiente de xᵏ se arma como un combinatorio: k factores que bajan desde α, entre k!.',
       ecuacion: [{ llave: [{ frac: ['α(α − 1)…(α − k + 1)', 'k!'] }], nota: 'coeficiente de xᵏ' }],
-      condicion: 'x está entre −1 y 1, para que la suma se acerque al valor exacto. Con α natural, en k = α + 1 el factor (α − k + 1)/k vale 0 y corta el desarrollo.',
+      condicion: '−1 < x < 1, para que la suma se acerque al valor exacto. Con α natural, en k = α + 1 el factor (α − k + 1)/k vale 0 y corta el desarrollo.',
       voz: 'La misma cuenta del combinatorio, con α arriba.',
     },
     // En el mundo (29 nov): el hecho real que esta regla explica (datos y fuentes encima de MUNDO_TRIGO, la tabla de Galton).
