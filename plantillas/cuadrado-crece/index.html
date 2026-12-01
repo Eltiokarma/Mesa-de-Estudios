@@ -981,7 +981,7 @@ const S6 = MC.sumaProducto({ suma:7, producto:12 });
 const n0 = v => fmt(v, 0);
 
 const P1 = { id:'cuadrado-crece-paso2', ok:'c', opts:[
-  ['a', n0(B1.errores.sinDoble.valor), 'AL8-cuadrado-sin-doble-producto', 'parcial'],
+  ['a', n0(B1.errores.sinDoble.valor), 'AL8-cuadrado-sin-doble-producto', 'documentado'],
   ['b', n0(B1.errores.porDos.valor), 'cuadrado-por-dos', 'hipotesis'],
   ['c', n0(B1.valor)],
   ['d', n0(B1.errores.unSoloAB.valor), 'cuadrado-un-solo-rectangulo', 'hipotesis']],
@@ -990,7 +990,7 @@ const P1 = { id:'cuadrado-crece-paso2', ok:'c', opts:[
     b:`2 · (3 + 2) = ${n0(B1.errores.porDos.valor)} es el doble del lado, no el lado por sí mismo. El área es lado por lado: 5 · 5.`,
     d:`9 + 6 + 4 = ${n0(B1.errores.unSoloAB.valor)} cuenta un solo rectángulo de 3 por 2, pero el cuadrado tiene dos.` } };
 const P2 = { id:'cuadrado-crece-paso4', ok:'b', opts:[
-  ['a', X2.errores.sinDoble.texto, 'AL8-resta-sin-doble-producto', 'parcial'],
+  ['a', X2.errores.sinDoble.texto, 'AL8-resta-sin-doble-producto', 'documentado'],
   ['b', X2.texto],
   ['c', X2.errores.signoB2.texto, 'resta-quita-tambien-la-esquina', 'hipotesis'],
   ['d', X2.errores.unSoloAB.texto, 'resta-un-solo-rectangulo', 'hipotesis']],
@@ -1018,7 +1018,7 @@ const P4 = { id:'cuadrado-crece-paso6', ok:'c', opts:[
     d:`${F4.errores.factorComunFalso.expresion} es ${F4.errores.factorComunFalso.texto}. El 9 no tiene x, así que x no es factor común.` } };
 const P5 = { id:'cuadrado-crece-paso7', ok:'a', opts:[
   ['a', n0(R5.valor)],
-  ['b', n0(R5.errores.sumaDeRaices.valor), 'AL9-raiz-de-suma-como-suma-de-raices', 'parcial'],
+  ['b', n0(R5.errores.sumaDeRaices.valor), 'AL9-raiz-de-suma-como-suma-de-raices', 'documentado'],
   ['c', n0(R5.errores.sinRaiz.valor), 'raiz-olvidada', 'hipotesis'],
   ['d', n0(R5.errores.productoDeRaices.valor), 'raiz-mezcla-con-producto', 'hipotesis']],
   fb:{ a:'¡Bien! Primero se suma: 9 + 16 = 25; después se saca la raíz: √25 = 5. Es la hipotenusa del triángulo 3-4-5.',
@@ -1026,7 +1026,7 @@ const P5 = { id:'cuadrado-crece-paso7', ok:'a', opts:[
     c:`9 + 16 = ${n0(R5.errores.sinRaiz.valor)} es el área del cuadrado de la hipotenusa. Falta sacar la raíz para tener su lado.`,
     d:`√9 · √16 = ${n0(R5.errores.productoDeRaices.valor)} sería √(9 · 16), la raíz de un producto. Aquí hay una suma dentro de la raíz.` } };
 const P6 = { id:'cuadrado-crece-paso8', ok:'b', opts:[
-  ['a', n0(S6.errores.sinDoble.valor), 'AL8-suma-de-cuadrados-como-cuadrado-de-suma', 'parcial'],
+  ['a', n0(S6.errores.sinDoble.valor), 'AL8-suma-de-cuadrados-como-cuadrado-de-suma', 'documentado'],
   ['b', n0(S6.valor)],
   ['c', n0(S6.errores.sumaDoble.valor), 'suma-2ab-en-vez-de-restar', 'hipotesis'],
   ['d', n0(S6.errores.unSoloAB.valor), 'resta-un-solo-ab', 'hipotesis']],
@@ -1281,7 +1281,7 @@ const Q5 = MC.raizDelCuadrado({ x:-3 });
 const EXPS = [
   { id:'resta-a-menor', corto:'(a − b)² con a < b',
     q:`Ahora ${a_('a = 2')} y ${b_('b = 5')}: ${a_('a')} es menor que ${b_('b')}. ¿Cuánto vale (${a_('a')} − ${b_('b')})²?`,
-    opts:[['a', n0(R1.errores.sinDoble.valor), 'AL8-resta-sin-doble-producto', 'parcial'],
+    opts:[['a', n0(R1.errores.sinDoble.valor), 'AL8-resta-sin-doble-producto', 'documentado'],
           ['b', n0(R1.errores.negativo.valor), 'cuadrado-de-negativo-es-negativo', 'hipotesis'],
           ['c', n0(R1.valor)],
           ['d', n0(R1.errores.sumaCuadrados.valor), 'resta-quita-el-doble-producto', 'hipotesis']],
@@ -1297,7 +1297,7 @@ const EXPS = [
       <p class="fuente">Elevar cada término por separado es el error típico del binomio en las pruebas SIMCE de Chile (Agencia de Calidad de la Educación), sin porcentaje. Las opciones −9 y 29 son hipótesis nuestras.</p>` },
   { id:'ciento-uno', corto:'101² de memoria',
     q:`Sin calculadora: 101² = (${a_('100')} + ${b_('1')})². ¿Cuánto vale?`,
-    opts:[['a', n0(B2.errores.sinDoble.valor), 'AL8-cuadrado-sin-doble-producto', 'parcial'],
+    opts:[['a', n0(B2.errores.sinDoble.valor), 'AL8-cuadrado-sin-doble-producto', 'documentado'],
           ['b', n0(B2.errores.unSoloAB.valor), 'cuadrado-un-solo-rectangulo', 'hipotesis'],
           ['c', n0(B2.errores.sinB2.valor), 'cuadrado-olvida-la-esquina', 'hipotesis'],
           ['d', n0(B2.valor)]],
@@ -1316,7 +1316,7 @@ const EXPS = [
     opts:[['a', n0(P3.valor)],
           ['b', n0(P3.errores.reparte.valor), 'AL11-potencia-reparte-el-exponente', 'hipotesis'],
           ['c', n0(P3.errores.multiplicaExp.valor), 'potencia-multiplica-exponentes', 'hipotesis'],
-          ['d', n0(P3.errores.porSuma.valor), 'potencia-base-por-exponente', 'hipotesis']],
+          ['d', n0(P3.errores.porSuma.valor), 'potencia-base-por-exponente', 'parcial']],
     ok:'a',
     fb:{ b:`2³ + 2² = 8 + 4 = ${n0(P3.errores.reparte.valor)} reparte el exponente sobre la suma. Sumar exponentes es multiplicar potencias: 2³ · 2².`,
          c:`(2³)² = 2⁶ = ${n0(P3.errores.multiplicaExp.valor)} es una potencia de potencia: ahí los exponentes se multiplican. Aquí se suman.`,
@@ -1330,7 +1330,7 @@ const EXPS = [
   { id:'logaritmos', corto:'log 100 + log 10',
     q:`¿Cuánto vale log ${a_('100')} + log ${b_('10')}? (Los logaritmos son de base 10.)`,
     opts:[['a', n0(L4.errores.productoDeLogs.valor), 'AL10-log-producto-de-logs', 'parcial'],
-          ['b', fmt(L4.errores.logDeSuma.valor, 2), 'AL10-log-de-la-suma', 'parcial'],
+          ['b', fmt(L4.errores.logDeSuma.valor, 2), 'AL10-log-de-la-suma', 'documentado'],
           ['c', n0(L4.errores.numero.valor), 'log-da-el-numero', 'hipotesis'],
           ['d', n0(L4.valor)]],
     ok:'d',
