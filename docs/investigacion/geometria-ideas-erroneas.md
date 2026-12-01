@@ -529,3 +529,24 @@ Ninguna población es de postulantes peruanos; las cifras son de esa tarea y esa
   segmento. Haría falta una pregunta nueva.
 - **BG19 en la teoría de `geometria-analitica`, idea 2.** La idea solo pide pendientes, no la ecuación; por eso fue al
   generador de la unidad.
+
+## Mesa er-nuevas (1 dic 2026): «Ahora tú» nuevos con errores reales, geometría
+
+Tarjeta `er-nuevas` del delegado de Gerson (`docs/etapa9/delegado-mesa.md`): un «Ahora tú» nuevo en la idea que enseña el concepto, como un tipo más de su generador; sin Predice nueva. Ninguno de los tres estaba en una escena o generador de práctica (`grep` en `plantillas/`). Ninguna población es de postulantes peruanos.
+
+### Códigos nuevos
+
+| Código | Error | Corrección | Fuente y nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- |
+| GE-CON74 | Pasa la congruencia de dos triángulos a lo que se traza adentro sin revisar las parejas: «cualquier segmento interior mide igual, porque los triángulos son congruentes» | Solo miden igual las partes correspondientes: el segmento de un vértice va con el de su pareja | Krajcevski y Sears (2019), *IJMTL* 20(1), problema 2 (BG03). D | EE. UU., 16 futuros profesores: 12 de 16 dieron por iguales las áreas de cuadrados inscritos puestos de otro modo, con justificaciones distintas | **Parcial.** Transferencia: el estudio usa cuadrados inscritos; aquí, el segmento de un vértice al punto medio del lado de enfrente |
+| GE-SIM-segmento-un-eje | Reconoce un solo eje de simetría en un segmento (su mediatriz) y olvida la recta que lo contiene | Un segmento tiene dos ejes: su mediatriz y la recta que lo contiene, cuyos puntos quedan en su lugar | Moravcová y otros (2021), *ERIES* 14(1) (BG11). D | República Checa, unos 1500 participantes de varios niveles; sin porcentaje único | **Parcial** |
+
+### Dónde quedaron
+
+| Unidad e idea | Pregunta | Correcta | Opción del error | Otras |
+| --- | --- | --- | --- | --- |
+| `poligonos-regulares`, idea 1, tipo nuevo (semillas con resto 3 entre 4), con figura | Los cuatro lados de ABCD miden L cm y m∠A = α (rombo apoyado en una punta). ¿Es un polígono regular? | «No: sus lados son iguales, pero sus ángulos no» | «Sí: sus cuatro lados son iguales» (**GE-PC-solo-lados**, BG09: 80 de 98) | «Sí, si se lo gira…» (GE9) |
+| `congruencia`, idea 2, tipo 6 (semillas con resto 5 entre 6) | △ABC ≅ △(otro orden). El segmento de V al punto medio de L mide n cm. ¿Qué segmento de la copia mide n cm con seguridad? | El de la pareja de V al punto medio de la pareja de L | «Cualquiera de los tres, porque los triángulos son congruentes» (**GE-CON74**, BG03) | El de la letra en el mismo lugar del alfabeto (GE-CON3); «Ninguno se sabe sin medir» (GE-CON18) |
+| `simetria`, idea 1, tipo nuevo (semillas que terminan en 8) | ¿Cuántos ejes de simetría tiene el segmento de extremos A y B (horizontal o vertical), y cuáles son? | «Dos: su mediatriz y la recta que lo contiene» | «Uno: su mediatriz» (**GE-SIM-segmento-un-eje**, BG11) | «Infinitos: toda recta por M» (GE-SIM2) |
+
+Notas: en `poligonos-regulares` las otras incorrectas no tienen código de la idea (las de la idea son de cuentas: GE-REG1 a 4), por eso va GE9; la frase de Neri en «Ahora tú» pasó a «Primero mira si es regular; después, arma el triángulo central.» En `simetria`, las semillas que terminan en 8 dejaron sus tipos de antes (eje x e y = x). Oráculo del caso de congruencia en `congruencia.test.js`.

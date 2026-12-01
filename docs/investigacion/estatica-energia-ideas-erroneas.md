@@ -389,3 +389,13 @@ Fichas BF10 y BF14 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Poblac
 ### Física, mesa er-rehacer (1 dic): W11 no encajó en la teoría
 
 La idea 4 de `fisica.trabajo-y-energia` («Conservación de la energía mecánica») no tiene ninguna fuerza externa que trabaje: su Predice son dos toboganes sin rozamiento, su «Ahora tú» y su generador (`plantillas/fis-energia/`, tipos rampa, desnivel y vertical) son caídas, rampas y resortes, y la pregunta «En el mundo» es el clavado. Ninguna opción puede salir de «sin rozamiento, la energía mecánica se conserva aunque alguien tire». No se forzó. Hace falta la predicción que propone la actualización de arriba (el carrito sin rozamiento del que alguien tira), que es contenido: queda para Gerson.
+
+### Física, mesa er-nuevas (1 dic): W11 ya tiene «Ahora tú»
+
+Tarjeta `er-nuevas` del delegado de Gerson (`docs/etapa9/delegado-mesa.md`): un «Ahora tú» nuevo, sin Predice nueva. W11 no estaba en ninguna escena ni generador de práctica (`grep` en `plantillas/`).
+
+| Unidad e idea | Pregunta | Correcta | Opción del error | Otras |
+| --- | --- | --- | --- | --- |
+| `fisica.trabajo-y-energia`, idea 4 (conservación), tipo nuevo del generador (semillas con resto 3 al dividir entre 5) | Un carrito avanza a v₀ por una pista horizontal sin rozamiento y lo jalas con F a lo largo de d. ¿Cuánta energía cinética tiene al final? | ½ · m · v₀² + F · d | ½ · m · v₀², «sin rozamiento se conserva» (**W11**, documentado: Singh y Rosengrant 2003, EE. UU., universitarios; sin porcentaje para esta forma) | F · d (CE-SIN-V0); m · v₀² + F · d (TE-SIN-MEDIO) |
+
+Se responde con la condición de la regla de la idea («solo trabajan el peso y los resortes») y el trabajo de la idea 1. Los Datos no traen «sin rozamiento, E_M se conserva», que empujaría al error. Oráculo en `trabajo-y-energia.test.js`. Otros errores de física de la lista ya tienen predicción en la práctica y no se tocaron: Q1 (`calorimetria`), E2 (`optica-lente-delgada`), D10 (`dinamica`), FM1 (`fisica-moderna`), BF09/D9 (`movimiento-circular`, `tiro-parabolico`) y G1 (`plantillas/fis-mruv/generador.js`).
