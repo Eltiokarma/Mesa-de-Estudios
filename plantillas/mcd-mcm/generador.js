@@ -66,7 +66,8 @@
 
   const h = (id, valor, explicacion, fmt = f0) =>
     (valor === undefined || valor === null || (typeof valor === 'number' && (!Number.isFinite(valor) || valor < 0)) ? null
-      : { id, clave: String(fmt(valor)), texto: String(fmt(valor)), explicacion, respaldo: id === 'AR13' ? 'parcial' : 'hipotesis', fuente: null });
+      : { id, clave: String(fmt(valor)), texto: String(fmt(valor)), explicacion, respaldo: id === 'AR13' ? 'parcial' : 'hipotesis',
+        fuente: id === 'AR13' ? 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md' : null });   // ficha BR19: Lestari y Nahdataeni (2022)
 
   const D = {
     mcd: 'MCD(A, B): el mayor número que divide exacto a A y a B',
