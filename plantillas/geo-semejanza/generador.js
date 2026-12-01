@@ -20,8 +20,8 @@
  *
  * Datos (punto 13; molde §4): una línea por dato, las mismas de la teoría, nunca el paso hecho. Sin incentro, baricentro
  * ni relaciones métricas de la circunferencia (llegan después). Colores: lo pedido y su resultado en violeta, solo en la
- * solución. Errores (hipótesis de aula, salvo GE1, GE2, GE8 y GE22 del informe; docs/investigacion/geometria-ideas-
- * erroneas.md, «Proporcionalidad y semejanza (19 nov)»). Ninguna explicación nombra una alternativa por su letra; cada
+ * solución. Errores (hipótesis de aula, salvo GE1, GE2 y GE8, parciales; GE22 es hipótesis del informe;
+ * docs/investigacion/geometria-ideas-erroneas.md, «Proporcionalidad y semejanza (19 nov)»). Ninguna explicación nombra una alternativa por su letra; cada
  * una empieza por lo que el alumno hizo bien o dice qué es el valor que dio. Cuentas comprobadas con un script aparte
  * (casos.json, «verificacion») y en generador.test.js.
  */
@@ -36,8 +36,10 @@
   const v = P.v;
   const f = x => P.formatear(x, 2);
   const cm = x => `${f(x)} cm`, m = x => `${f(x)} m`, cm2 = x => `${f(x)} cm²`, m2 = x => `${f(x)} m²`;
-  const RESP = new Set(['GE1', 'GE2', 'GE8', 'GE22']);
-  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESP.has(id) ? 'parcial' : 'hipotesis', fuente: null });
+  // GE22 estaba como parcial, pero el informe lo lista en «Lo que no tiene respaldo»: vuelve a hipótesis (encargo 3,
+  // 1 dic 2026). GE1, GE2 y GE8 siguen parcial (GE1 es documentado en su forma del área; aquí se usa también en otras).
+  const RESP = new Set(['GE1', 'GE2', 'GE8']);
+  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESP.has(id) ? 'parcial' : 'hipotesis', fuente: RESP.has(id) ? 'docs/investigacion/geometria-ideas-erroneas.md' : null });
   const mcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
   const existe = (a, b, c) => a < b + c && b < a + c && c < a + b;
   const razon = (a, b) => { const g = mcd(a, b); return `${a / g} : ${b / g}`; };
