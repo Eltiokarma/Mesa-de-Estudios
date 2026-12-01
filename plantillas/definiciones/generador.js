@@ -37,7 +37,10 @@
   'use strict';
   const ID = 'definiciones';
   const FUENTE = 'docs/investigacion/razonamiento-verbal-ideas-erroneas.md';
-  const err = (id, explicacion) => ({ id, explicacion, respaldo: 'hipotesis', fuente: FUENTE });
+  // RVD11 (otra palabra del mismo tema) y RV11 (términos absolutos) suben a parcial en el encargo 3 (1 dic 2026, fichas BV01
+  // y BV16 del informe B de verbal); el respaldo de cada código está en el informe y en contenido/razonamiento-verbal/codigos.json.
+  const RESPALDO = { RVD11: 'parcial', RV11: 'parcial' };
+  const err = (id, explicacion) => ({ id, explicacion, respaldo: RESPALDO[id] || 'hipotesis', fuente: FUENTE });
   const lista = xs => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
   const may = t => t.charAt(0).toUpperCase() + t.slice(1);
   // Las incorrectas que se muestran: k al azar, de modo que la correcta no sea la más larga ni la más corta (auditoría,
