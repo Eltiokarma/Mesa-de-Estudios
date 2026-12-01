@@ -223,3 +223,6 @@ contra los límites semanales de los planes.
 | mesa er-nuevas (ciencias y geometría) | «Ahora tú» nuevos con errores reales | 305 763 | 14 min | 81 herramientas |
 | mesa er-nuevas (aritmética y álgebra) | «Ahora tú» nuevos con errores reales | 344 675 | 15 min | 96 herramientas |
 | mesa er-nuevas (razonamiento) | «Ahora tú» nuevos con errores reales | ver informe | — | — |
+| encargo 5 A-CONV-002 (orbitales y espín) | aplicar informe de ChatGPT | 154 077 | 9 min | 25 herramientas |
+| mesa d1-completo (polinomio completo) | aplicar decisión del delegado | ver informe | — | — |
+| mesa er-nuevas-revisar (Ilave y RMT-TAB-1) | aplicar decisión del delegado | 96 655 | 4 min | 12 herramientas |
