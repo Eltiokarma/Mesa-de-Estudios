@@ -2,6 +2,7 @@
  * Teoría de «Estadística descriptiva» (aritmetica.estadistica). Molde: docs/teoria.md.
  * Fuente del contenido: docs/teoria/matriz/aritmetica.json (unidad 8) y docs/teoria/fuentes/historia-ecuaciones.pdf.
  * Errores: AR14 y AR15 de docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md; los AT-* son hipótesis nuevas.
+ * AR15 sale en la ponderada y, desde el 1 dic (mesa er-rehacer), en la media de la idea 3 (valores sin repetir).
  * Convención de cuartiles (la app la declara): posición k(n + 1)/4 en los datos ordenados, interpolando si cae entre dos.
  *
  * Ficha de tarea (diseno-y-animacion):
@@ -452,6 +453,10 @@
           dibujo: { datos: rectaCentrales(xs, { sinMedia: true, sinMediana: true }), estado: {} },
           opciones: opciones(valor, [
             { id: 'otra1', valor: pide === 'media' ? me : m, error: 'AT-MEDIANA-MEDIA', siFuera: pide === 'media' ? 'Esa es la mediana.' : 'Esa es la media.' },
+            // Errores reales (1 dic, mesa er-rehacer): AR15 · BR09 (Pollatsek y otros, 1981), por transferencia: la media de
+            // los valores distintos no pesa cuántas veces sale cada uno. Solo cuando se pide la media; deja fuera a
+            // «sin-orden», que con la media no tenía sentido.
+            { id: 'sin-repetir', valor: pide === 'media' ? media([...new Set(xs)]) : NaN, error: 'AR15', siFuera: `Sumar y dividir está bien, pero cada dato cuenta tantas veces como aparece: son ${n} datos, no ${new Set(xs).size} valores distintos.` },
             { id: 'otra2', valor: pide === 'moda' ? me : mo, error: 'AT-MODA', siFuera: pide === 'moda' ? 'Esa es la mediana.' : 'Esa es la moda.' },
             { id: 'sin-orden', valor: sinOrden, error: 'AT-MEDIANA-ORDEN', siFuera: 'Ese es el del medio sin ordenar.' },
             { id: 'suma', valor: suma(xs), error: 'AT-SUMA', siFuera: 'Esa es la suma; falta dividir entre n.' },
