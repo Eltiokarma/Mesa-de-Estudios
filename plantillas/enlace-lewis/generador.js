@@ -67,7 +67,10 @@
   const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
   const NIVEL = { 'tipo-elementos': 1, 'delta-signo': 1, 'tipo-den': 2, 'tipo-propiedades': 2, 'carga-ion': 1, 'formula-ionica': 2, 'electrones-transferidos': 3,
     'electrones-repartir': 1, 'libres-central': 2, 'orden-enlace': 2, 'quien-pone': 1, 'electrones-central': 2, radical: 3, 'cuantas-estructuras': 1, 'orden-promedio': 2, 'carga-formal': 3 };
-  const DOCUMENTADOS = { EN1: 'documentado', EN3: 'documentado', EN4: 'documentado', EN5: 'documentado', EN6: 'documentado', EN7: 'documentado' };
+  // Encargo 3 (1 dic 2026): QM-CENTRAL-SIN-LIBRES (contar los enlaces y olvidar los pares libres) es el atajo de
+  // «bolitas y varillas sin contar electrones» de Karonen y otros (2021), Finlandia; sin porcentaje para este ítem.
+  const DOCUMENTADOS = { EN1: 'documentado', EN3: 'documentado', EN4: 'documentado', EN5: 'documentado', EN6: 'documentado', EN7: 'documentado',
+    'QM-CENTRAL-SIN-LIBRES': 'parcial' };
   const err = (id, texto, explicacion) => ({ id, clave: texto, texto, explicacion, respaldo: DOCUMENTADOS[id] || 'hipotesis', fuente: FUENTE });
   // Elige 3 o 4 errores con los que la correcta no queda como la alternativa «central» (se adivinaría sin resolver).
   const trozos = t => String(t).replace(/[()]/g, ' ').split(/[\s;,:]+|(?=[+−\-·/>])|(?<=[+−\-·/>])/).filter(Boolean);
