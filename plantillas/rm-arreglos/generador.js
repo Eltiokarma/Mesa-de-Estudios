@@ -64,7 +64,10 @@
   else (root.Generadores = root.Generadores || {})[api.id] = api;
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
+  // RMP63-sin-diagonal (cumplir filas y columnas y olvidar las diagonales): parcial desde el encargo 3 (1 dic 2026, ficha BM06).
+  // Semanišinová y Trenkler (2006), Discovering the Magic of Magic Squares (Eslovaquia, 16-18 años; relato de aula); la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const DIAG = 'docs/investigacion/codigos-rm-procesos.md';
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: id === 'RMP63-sin-diagonal' ? 'parcial' : 'hipotesis', fuente: id === 'RMP63-sin-diagonal' ? DIAG : null });
   const v = P.v;
   const f = x => P.formatear(x, 2);
   const ent = x => Number.isInteger(x);
