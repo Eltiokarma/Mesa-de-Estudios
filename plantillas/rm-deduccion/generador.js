@@ -102,7 +102,11 @@
   const TIPOS = ['silogismo', 'siempre-cierto', 'asignacion'];
   const v = P.v;
   const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-  const err = (id, op, explicacion) => (op ? { id, clave: op.clave, texto: op.texto, explicacion, respaldo: 'hipotesis', fuente: null } : null);
+  // RMP87 (agregarle a la regla una explicación creíble que no dice): parcial desde el encargo 3 (1 dic 2026, ficha BM01),
+  // por el sesgo de creencia en silogismos; la regla condicional es transferencia.
+  // Evans, Barston y Pollard (1983), Memory & Cognition 11 (Reino Unido, universitarios; silogismos); la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const BELIEF = 'docs/investigacion/codigos-rm-procesos.md';
+  const err = (id, op, explicacion) => (op ? { id, clave: op.clave, texto: op.texto, explicacion, respaldo: id.startsWith('RMP87') ? 'parcial' : 'hipotesis', fuente: id.startsWith('RMP87') ? BELIEF : null } : null);
   const lista = xs => xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1];
   const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
   const minus = t => t.charAt(0).toLowerCase() + t.slice(1);

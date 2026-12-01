@@ -428,11 +428,12 @@ test('paleta de deducción: solo naranja, turquesa y violeta, cada papel con su 
   });
 });
 
-test('cada explicación empieza por lo que el alumno hizo bien y es hipótesis (las tres unidades)', () => {
+test('cada explicación empieza por lo que el alumno hizo bien y es hipótesis, salvo RMP87, parcial (las tres unidades)', () => {
   for (const u of [DED, CERT, ORD]) muestra(u).forEach((p, s) => {
     for (const a of p.alternativas.filter(x => x.error)) {
       assert.match(a.error.explicacion, /^Bien\b/, `e-${s}: ${a.error.explicacion}`);
-      assert.equal(a.error.respaldo, 'hipotesis');
+      // RMP87 sube a parcial en el encargo 3 (1 dic 2026, ficha BM01: sesgo de creencia).
+      assert.equal(a.error.respaldo, a.error.id.startsWith('RMP87') ? 'parcial' : 'hipotesis');
       assert.match(a.error.id, /^RMP\d+/);
     }
   });
