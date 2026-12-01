@@ -61,7 +61,7 @@ Para qué sirve: cubre las unidades del curso de geometría en `catalogo/cursos/
 | GE7 | **La altura siempre cae dentro del triángulo** y es "la línea vertical". En el obtusángulo se dibuja hasta el lado opuesto inclinada, o se toma un lado como altura. | La altura es perpendicular a la recta que contiene el lado; en el obtusángulo, dos alturas caen fuera. En el rectángulo, dos alturas son los catetos. | Área de un triángulo obtusángulo con base y "altura" dadas: el alumno usa el lado inclinado como altura. | 8.° grado, ya enseñado el tema: menos del 30 % dominaba el concepto (Hershkowitz, 1989). Más dificultad en rectángulos y obtusángulos que en acutángulos (Hershkowitz, 1987). En otro estudio con maestros (no pude fijar autor ni año), los errores se juntaron en los triángulos rectángulos (214) y obtusángulos (145). | **Documentado** (de segunda mano). Hershkowitz (1987, 1989); Vinner y Hershkowitz (1983); Gutiérrez y Jaime (1999) |
 | GE8 | **La altura, la mediana y la bisectriz son la misma línea**: la altura cae en el punto medio y la bisectriz parte el lado opuesto por la mitad. | Solo coinciden en el triángulo isósceles (desde el vértice entre los lados iguales). La bisectriz divide el lado opuesto en la razón de los lados adyacentes. | Triángulo 6-8-10: "¿en qué segmentos divide la bisectriz del ángulo recto a la hipotenusa?" Responde 5 y 5 (son 30/7 y 40/7). | La imagen de la altura del alumno "coincide con la del triángulo isósceles" (descripción del efecto prototipo); sin porcentaje. | **Parcial.** Hershkowitz (1989), citado por terceros |
 | GE9 | **Figura prototípica: un cuadrado girado 45° "es un rombo, no un cuadrado"**; un triángulo con un vértice abajo "está al revés". | La figura no cambia con la posición; la definen sus propiedades. | Figuras de examen rotadas a propósito: el alumno no reconoce el cuadrado o el triángulo rectángulo y no aplica la propiedad. | Documentado en niños de 3 a 6 años (Clements y otros, 1999); en secundaria, descrito sin cifra. | **Parcial.** Clements y otros (1999); Vinner y Hershkowitz (1980) |
-| GE10 | **Un cuadrado no es un rectángulo** (no hay inclusión de clases), y las propiedades se leen del dibujo, no de la definición. | El cuadrado cumple la definición del rectángulo y la del rombo. | "¿Cuáles de estas figuras son paralelogramos?" El alumno excluye el cuadrado y el rombo. | Nivel 0 de Van Hiele dominante hasta 8.° grado en la muestra de entrevistas. En Chile, ningún alumno de liceos vulnerables llegó al nivel 4. | **Parcial.** Burger y Shaughnessy (1986); Aravena, Gutiérrez y Jaime (2016); Fischbein (1993) para el marco |
+| GE10 | **Un cuadrado no es un rectángulo** (no hay inclusión de clases), y las propiedades se leen del dibujo, no de la definición. | El cuadrado cumple la definición del rectángulo y la del rombo. | "¿Cuáles de estas figuras son paralelogramos?" El alumno excluye el cuadrado y el rombo. | Nivel 0 de Van Hiele dominante hasta 8.° grado en la muestra de entrevistas. En Chile, ningún alumno de liceos vulnerables llegó al nivel 4. | **Documentado** desde el 1 dic 2026 (Fujita y Jones, 2007: solo 20 de 158 futuros maestros acertaron; ver la actualización). Antes: parcial. Burger y Shaughnessy (1986); Aravena, Gutiérrez y Jaime (2016); Fischbein (1993) para el marco |
 | GE11 | **Pitágoras mal aplicado**: se suma cuando la incógnita es un cateto, se aplica a triángulos que no son rectángulos, o se toma la hipotenusa como cateto. | c² = a² + b² solo en el triángulo rectángulo, con c opuesto al ángulo recto. | Hipotenusa 13 y cateto 5: responde √194 en vez de 12. | Un estudio en Bolema clasifica los errores de 10.° grado en conceptuales, de estrategia, de cálculo y de descuido. Entre ellos está "decir que un cateto mide lo mismo que la hipotenusa". No vi el porcentaje de cada error. | **Parcial.** "Examining the errors made by high school students while applying the Pythagorean Theorem", *Bolema* (SciELO Brasil) |
 
 ### Circunferencia
@@ -420,3 +420,55 @@ la práctica de academia; se confirman con la medición del piloto.
 | GE-OR1 a GE-OR10 | Copia A como BHC; usa la relación de otro centro; da el complemento o el suplemento equivocado; toma BH por bisectriz; pone H dentro o en el vértice obtuso; suma cuadrados en Pitágoras; pasa mal de BHC a BIC | Idea 4 (ortocentro), con D-EXT en la predicción |
 | GE-EX1 a GE-EX9 | Usa s − a (inscrita) por s; da el perímetro; da BT por AT; usa 90° + A/2 o A/2; resta A entero; no pasa de BIC a BEC; cuenta 2, 6 o infinitas circunferencias | Idea 5 (excentro) |
 | GE-EU1 a GE-EU9 | Pone G en la mitad de OH; invierte el 1 : 2; da OH por un tramo; parte en cuartos; da R como radio de nueve puntos; usa tercios; elige el centro por el nombre; toma la hipotenusa por OH; cambia H u O por I en la recta de Euler | Idea 6 (Euler), con D-COIN en la predicción |
+
+## Actualización 1 dic 2026 (encargo 3, geometría)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-geometria.md` (fichas BG01 a BG19, y BT19 del informe de trigonometría).
+Niveles: **D** texto primario leído (D-espejo: copia del artículo), **I** interpretación oficial de respuestas, **T**
+transferencia propuesta por el informe, sin estudio directo. Criterio para el respaldo: **documentado** solo si la ficha
+es D, el error es el mismo y trae una frecuencia; **parcial** si es D sin frecuencia o la transferencia es acotada; las
+fichas T de este informe conservan su etiqueta (lo pide el propio informe). Ninguna población es de postulantes
+peruanos: las cifras son de esa tarea y esa muestra, no una prevalencia.
+
+### Códigos con fuente nueva
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| GE10 | El cuadrado no es rectángulo; no hay inclusión de clases | Fujita y Jones (2007), *Research in Mathematics Education* 9 (BG04; también BG05) | D-espejo | Escocia, futuros maestros. Q1b: solo 20 de 158 acertaron (el resto no da una causa única). Q3: 76 de 105 dijeron que un paralelogramo no se puede inscribir en una circunferencia | **Parcial → documentado** (generador `geo-poligonos-cuadrilateros`; ese generador hoy no lo usa) |
+| GE-SEG-diferencia | Toma la diferencia de dos tramos como si fuera uno de ellos (escribe 2 donde va x − 2) | Taamneh, Díez-Palomar y Mallart-Solaz (2025), *Bolema* 39 (BG01) | D | Emiratos Árabes Unidos, 67 alumnos de 10.º; sin porcentaje | **Hipótesis → parcial** (solo teoría: Segmentos y ángulos, la fuga entre dos sensores) |
+| GE7, GE7-a, D-EXT | La altura solo puede caer dentro; se cambia la base para trazarla dentro | Gutiérrez y Jaime (1999), *JMTE* 2, figura 8 (BG02), ahora leído; Krajcevski y Sears (2019), *IJMTL* 20(1) (BT19): solo se reconoce como altura el segmento vertical | D | España, 190 futuros maestros (159 respuestas analizadas); EE. UU., 16 futuros profesores; sin porcentaje | Documentado, sin cambio. GE7-b (un lado hace de altura) no lo cubren estas fichas: sigue con el respaldo heredado de GE7 |
+| GE8 | La altura cae en el punto medio (altura y mediana confundidas) | Gutiérrez y Jaime (1999), códigos 3, figura 6 (BG07) | D | España, futuros maestros; sin porcentaje | Parcial, sin cambio: el código cubre también la bisectriz que parte el lado a la mitad, que la ficha no documenta. No prueba que se llame «baricentro» al ortocentro |
+| GE11 | Pitágoras en un triángulo que no es rectángulo (como condición para que existan tres lados) | Taamneh, Díez-Palomar y Mallart-Solaz (2025), *Bolema* 39, figura 2 (BG08); es el mismo artículo que ya se citaba sin autores | D | Emiratos Árabes Unidos, 67 de 10.º; sin porcentaje | Parcial, sin cambio (la ficha cubre una sola de sus formas). Cuidado: la explicación de la figura 5 del artículo invierte la desigualdad del obtusángulo |
+| GE1 | Área por k en vez de k² | De Bock y otros (2002), *ESM* 50, 311–334 (BG06), ahora leído | D | Bélgica, 20 alumnos de 12–13 años y 20 de 15–16: 38 de 40 dieron al principio la respuesta lineal en la tarea de ampliación | Documentado, sin cambio |
+| GE4 | Da el perímetro donde se pide el área | Minedu (2017), ECE 2016, pp. 26–27 (BG12) | I | Perú, 2.º de secundaria; sin porcentaje de esa causa | Documentado, sin cambio (la cifra sigue siendo la de TIMSS; la ECE solo interpreta el distractor) |
+| GE13 | Cuenta caras visibles como cubitos; omite los cubitos de adentro | Battista y Clements (1995), PME-NA 17, cajas A y B (BG16, BG17) | D | EE. UU., una pareja de 5.º; seguimiento cualitativo | Documentado, sin cambio (la cifra de Ben-Chaim sigue de segunda mano) |
+| GE6 | Decide el área por cómo se ve el dibujo | Krajcevski y Sears (2019) (BT19): «no se pueden comparar porque no aparecen las alturas» | D | EE. UU., 16 futuros profesores; sin porcentaje | Parcial, sin cambio |
+| GE1 en círculos, GE2, GE-POLI3 | Área del círculo que crece como el radio (BG13); volumen por k (BG18); arista común contada dos veces (BG15) | Solo transferencias de BG06 y BG16 | T | — | Sin cambio (GE1 y GE2, por su propia fuente; GE-POLI3, hipótesis). No presentar estas opciones como respuestas observadas en círculos, cilindros o poliedros |
+
+### Contradicciones corregidas
+
+- **GE15 y GE16** (ángulo inscrito igualado al central; ángulos de secantes) figuraban como parcial, sin fuente, en
+  `plantillas/geo-circunferencia/generador.js`, pero este informe los pone en «Lo que no tiene respaldo». Vuelven a
+  hipótesis. GE11 y GE12 siguen parcial y ahora llevan este informe como fuente.
+- **GE22** (Thales con lados mal emparejados) era parcial en `plantillas/geo-semejanza/generador.js` y **GE23** (180° · n)
+  era parcial en `plantillas/geo-poligonos-cuadrilateros/generador.js`; los dos están en la lista sin respaldo. Vuelven a
+  hipótesis.
+- **GE13 usado por GE14.** En la teoría, 13 opciones de `prisma-y-piramide.js` (3) y `solidos-de-revolucion.js` (10) llevan
+  GE13 (documentado: contar caras visibles) para confundir área lateral o total con volumen, que es GE14 (parcial). Eso
+  infla el respaldo de esas opciones. No lo cambié (regla del encargo: en la teoría solo fuentes y comentarios); **Gerson
+  decide** si se recodifican como GE14.
+
+### Errores documentados sin código todavía
+
+| Ficha | Error | Fuente y frecuencia | Dónde encajaría |
+| --- | --- | --- | --- |
+| BG03 | Pasa la congruencia de dos triángulos a figuras inscritas en ellos sin revisar las correspondencias | Krajcevski y Sears (2019): 12 de 16 eligieron áreas iguales, con justificaciones distintas | Congruencia, idea 2 (partes correspondientes), en la predicción o en un ejemplo |
+| BG05 | Cree que ningún paralelogramo se puede inscribir en una circunferencia (olvida el rectángulo) | Fujita y Jones (2007): 76 de 105 | Circunferencia, idea 6 (cuadrilátero inscrito); su causa es GE10, así que la opción podría llevar ese código |
+| BG09 | Define el cuadrado solo por sus lados iguales y acepta un rombo como cuadrado | Fujita y Jones (2007): 80 de las 98 definiciones incorrectas omitieron los ángulos | Polígonos y cuadriláteros, idea 5 (rectángulo, rombo y cuadrado), o Polígonos regulares, idea 1 (equilátero no basta). GE-PC-solo-rectos es la omisión contraria y sigue como hipótesis |
+| BG10 | Refleja en una recta cuando se pide la simetría respecto de un punto | Moravcová y otros (2021), *ERIES* 14(1), tabla 6; República Checa, unos 1500 participantes de varios niveles; sin porcentaje conjunto | Simetría, idea 2 (simetría central). GE-SIM2 hace la confusión al revés y sigue como hipótesis |
+| BG11 | Reconoce un solo eje de simetría en un segmento (la mediatriz) y no la recta que lo contiene | Moravcová y otros (2021); sin porcentaje único | Simetría, idea 1 (el eje es la mediatriz) |
+| BG14 | Toma el ángulo que se ve en el desarrollo plano como el del cubo armado (90° donde vale 60°) | Kondo y otros (2013), PME 37; 28 alumnos de 7.º; sin porcentaje | Geometría del espacio, idea 6 (triedro), o Poliedros, idea 1 |
+| BG19 | Escribe y = mx para una recta que no pasa por el origen | Birgin (2012), *Bolema* 26(42A); Turquía, 115 alumnos de 8.º; sin porcentaje | Geometría analítica, idea 2 (pendiente y recta) |
+
+Vacíos que el informe confirma: Poncelet y Pitot, Menelao y Ceva, recta de Euler, Stewart, Ptolomeo, sección áurea,
+troncos, Pappus-Guldin, cónicas y series de figuras siguen sin estudio; sus códigos quedan como hipótesis.

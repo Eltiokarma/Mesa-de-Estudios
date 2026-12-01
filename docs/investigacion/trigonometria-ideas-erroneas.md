@@ -45,8 +45,8 @@ Respaldo: **documentado** (dato cuantitativo en estudio publicado), **parcial** 
 | # | Idea errónea | Ejemplo tipo examen | Dato | Fuente | Respaldo |
 | --- | --- | --- | --- | --- | --- |
 | TR1 | **"π es 180".** π se lee como un símbolo de ángulo y no como el número 3,14…; un radián sería "una parte de π" o "π radianes = 1 radián". | "Un ángulo mide 2 rad. ¿Cuántos grados son?" Responde 360° (lee 2 como 2π) o no sabe qué hacer porque no hay π. | Dos imágenes de π separadas (cualitativo, 42 futuros profesores). "π rad = 1 rad": 28,3 % de 60 estudiantes. | Akkoç (2008); Topçu y otros (2006); Williams (s. f.) | Parcial |
-| TR2 | **El radián no es una razón entre arco y radio.** Se sabe convertir, pero no qué mide. | "En una circunferencia de radio 5 cm, un arco de 5 cm, ¿qué ángulo central abarca?" No ve que es 1 rad sin calcular. | Radián mal definido: ≈90 % de 93; grado mal definido: ≈60 %. Ninguno lo define como razón (Fi). | Tuna (2013); Fi (2003), citado por Akkoç y Moore | Documentado |
-| TR3 | **La entrada de sen, cos y tan es siempre en grados.** sen 2 se lee sen 2°; se resiste a sen x con x real. | "¿Cuánto vale sen(π/6)?" bien, pero "sen 3 es positivo o negativo" lo trata como sen 3°. | 70,7 % de 769 cree que grados y radianes valen igual al derivar (26,3 % acierta). | Ben-Zion y otros (2025); Akkoç (2008) | Documentado (en contexto de cálculo) |
+| TR2 | **El radián no es una razón entre arco y radio.** Se sabe convertir, pero no qué mide. | "En una circunferencia de radio 5 cm, un arco de 5 cm, ¿qué ángulo central abarca?" No ve que es 1 rad sin calcular. | Radián mal definido: ≈90 % de 93; grado mal definido: ≈60 %. Ninguno lo define como razón (Fi). **No usar el ≈90 % ni el ≈60 %:** al leer el texto se vio que la tabla y la prosa de Tuna no coinciden (actualización del 1 dic 2026). | Tuna (2013); Fi (2003), citado por Akkoç y Moore | Documentado |
+| TR3 | **La entrada de sen, cos y tan es siempre en grados.** sen 2 se lee sen 2°; se resiste a sen x con x real. | "¿Cuánto vale sen(π/6)?" bien, pero "sen 3 es positivo o negativo" lo trata como sen 3°. | 70,7 % de 769 cree que grados y radianes valen igual al derivar (26,3 % acierta). | Ben-Zion y otros (2025); Akkoç (2008); Tuna (2013), leído el 1 dic 2026 | Documentado (en cálculo; en el arco, con Tuna, sin cifra) |
 | TR5 | **La circunferencia entera mide 1 radián** (o el radián es "la vuelta"). | "¿Cuántos radianes tiene una vuelta?" Responde 1. | 6,7 % de 60. | Williams (s. f.) | Parcial |
 | TR6 | **El ángulo depende del largo de sus lados.** Un ángulo dibujado con lados más largos "es más grande". | Dos ángulos iguales dibujados con lados de distinto largo: elige el de lados largos como mayor. | Sin porcentaje. | De Kee, Mura y Dionne (1996), citado en una presentación del CIEAEM | Parcial |
 
@@ -77,13 +77,13 @@ Son errores que cualquier profesor de academia reconoce y que tienen apoyo en la
 
 | # | Hipótesis | Ejemplo | Relación con lo documentado |
 | --- | --- | --- | --- |
-| TR4 | Usa grados en s = θr o en A = θr²/2. | Radio 6, 60°: s = 360 (debería ser 2π ≈ 6,28). | Sale de TR2 y TR3. |
-| TR14 | En la reducción al primer cuadrante cambia de función cuando no corresponde (o al revés). | sen(180° − x) = cos x; cos(270° + x) = cos x. | Memorizar la regla sin la circunferencia (TR13). |
+| TR4 | Usa grados en s = θr o en A = θr²/2. | Radio 6, 60°: s = 360 (debería ser 2π ≈ 6,28). | Sale de TR2 y TR3. **Parcial desde el 1 dic 2026** (Tuna, 2013; ver la actualización). |
+| TR14 | En la reducción al primer cuadrante cambia de función cuando no corresponde (o al revés). | sen(180° − x) = cos x; cos(270° + x) = cos x. | Memorizar la regla sin la circunferencia (TR13). **Parcial desde el 1 dic 2026** (Castro y Cárcamo, 2023; los generadores ya lo daban como parcial sin estudio). |
 | TR15 | Coterminales y negativos: resta mal las vueltas o trata −x como 360° + x sin cambiar el signo de la razón. | sen 1110°: usa 1110 − 1080 = 30, bien, pero sen(−30°) = +1/2. | TR12. |
 | TR17 | Notación: lee sen²x como sen(x²) o sen x² como (sen x)². | sen²30° = sen 900°. | Gür (2009) registra errores de "orden de operaciones" sin detallar. |
 | TR18 | Periodo de sen(bx): pone 2πb o b en vez de 2π/b. | y = 3 sen 2x: periodo 4π. | Guías docentes lo llaman "muy común"; sin estudio. |
 | TR19 | Amplitud con desplazamiento vertical: toma el máximo como amplitud. | y = 2 cos(x/3) + 1: amplitud 3. | Sin estudio. |
-| TR22 | Ecuación con una sola solución: la que da la calculadora o la tabla. | sen x = 1/2 en [0, 2π): solo π/6 (falta 5π/6). | Igual que TR23: arco seno da un solo ángulo. |
+| TR22 | Ecuación con una sola solución: la que da la calculadora o la tabla. | sen x = 1/2 en [0, 2π): solo π/6 (falta 5π/6). | Igual que TR23: arco seno da un solo ángulo. **Parcial desde el 1 dic 2026** (Castro y Cárcamo, 2023). |
 | TR23 | Caso ambiguo de la ley de senos: no ve el segundo triángulo con el ángulo suplementario. | A = 30°, a = 5, b = 8: solo B = 53°, falta B = 127°. | Solo hay relatos de profesores (página docente de la Universidad de Georgia). |
 | TR24 | Ley de cosenos con el signo cambiado, o sin el término 2bc cos A. | b = 5, c = 8, A = 60°: a² = 129 o a² = 89. | Sin estudio. |
 
@@ -190,7 +190,7 @@ Ninguna leída completa: en esta sesión solo funcionó el buscador. Lo que digo
 - Weber, K. (2005). *Students' understanding of trigonometric functions*. Mathematics Education Research Journal 17(3), 91–112. <https://files.eric.ed.gov/fulltext/EJ747914.pdf>.
 - Kendal, M. y Stacey, K. (1996). *Trigonometry: comparing ratio and unit circle methods*. Actas de MERGA 19. Y (1997) *Teaching trigonometry*, Vinculum 34(1), 4–8.
 - Gür, H. (2009). *Trigonometry learning*. New Horizons in Education 57(1), 67–80. <https://files.eric.ed.gov/fulltext/EJ860819.pdf>.
-- Castro y Cárcamo. *Errores en la resolución de ecuaciones trigonométricas: un estudio exploratorio con estudiantes de primer año de ingeniería*. Bolema (SciELO Brasil). Año por confirmar en el texto completo.
+- Castro, T. y Cárcamo, A. (2023). *Errores en la resolución de ecuaciones trigonométricas: un estudio exploratorio con estudiantes de primer año de ingeniería*. Bolema (SciELO Brasil). Universidad Austral de Chile; 60 estudiantes (año confirmado en el encargo 3, 1 dic 2026).
 - Torres-Corrales, D. C. y Montiel-Espinosa, G. (2021). *Resignificación de la razón trigonométrica en estudiantes de primer año de Ingeniería*. Educación Matemática 33(3). DOI 10.24844/EM3303.08.
 - Montiel, G. (2005). *Estudio socioepistemológico de la función trigonométrica*. Tesis doctoral, CICATA-IPN, México.
 - Moore, K. C. (2013). *Making sense by measuring arcs: a teaching experiment in angle measure*. Educational Studies in Mathematics 83(2), 225–245. Y (2014) *Quantitative reasoning and the sine function: the case of Zac*, Journal for Research in Mathematics Education 45(1).
@@ -212,3 +212,58 @@ Este informe no cubre las cónicas. Los errores CO1 a CO35 y CO37 de `plantillas
 ## Coordenadas polares (CP1 a CP27, 7 nov 2026)
 
 Los errores CP1 a CP27 de `plantillas/coordenadas-polares/` (el radar) son **hipótesis nuestras**; la lista está en la cabecera de su `motor.js`. TR11, TR12 y AL9 se usan allí como parcial, con la fuente de su propio informe. Se confirman con los datos del colegio piloto. Búsqueda de respaldo (7 nov 2026): [`matematica-avanzada-ideas-erroneas.md`](matematica-avanzada-ideas-erroneas.md). Propone CP3 como parcial (Habre, 2017).
+
+## Actualización 1 dic 2026 (encargo 3, trigonometría)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-trigonometria.md` (fichas BT01 a BT21). Niveles: **D** texto primario
+leído (D-espejo: copia del artículo), **R** antecedente citado por otro estudio, **T** transferencia. Criterio:
+**documentado** solo si la ficha es D, el error es el mismo y trae una frecuencia; **parcial** si es D sin frecuencia
+(todas las de este informe), si es R o si la transferencia es acotada (misma forma en otro dato). Ninguna ficha trae un
+porcentaje fiable y ninguna muestra es de postulantes peruanos, así que **ningún código sube a documentado**. Las
+fichas de «patrón adaptado» (BT16, BT17) quedan en parcial.
+
+### Códigos que suben de respaldo
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| TR4 | Usa el número de grados como si fueran radianes en s = θr o en el sector | Tuna (2013), *World Journal of Education* 3(4), tabla 3 (BT01: «una vuelta mide 360 radianes»; BT02, en el arco) | D | Turquía, 93 futuros profesores; sin porcentaje (tabla y prosa no coinciden) | **Hipótesis → parcial** (`trig-arco-sector`; teoría de arco y sector) |
+| RAD-GRADOS | Da los grados como radianes («un cuarto de vuelta marca 90 rad/s») | Tuna (2013) (BT01) | D | Igual | **Hipótesis → parcial** (solo teoría: Ángulo trigonométrico, el giroscopio) |
+| TAN-H, REC-INVERSA | Arma la razón con los lados cambiados (tangente entre la hipotenusa; cociente al revés) | Gür (2009), *New Horizons in Education* 57(1), pregunta 3 (BT03) | D | Turquía, 140 alumnos de 10.º; sin porcentaje | **Hipótesis → parcial** (`razones-trig-agudas`, `trig-resolucion`; teoría de razones, idea 2) |
+| LAD-SOLO-PISO | Asocia el cateto adyacente con el que está en el piso | Gür (2009), pregunta 5 (BT04): no identifica opuesto y adyacente | D | Igual; es una dificultad declarada, no una regla falsa universal | **Hipótesis → parcial** (solo teoría: Razones, idea 1) |
+| RN-RAIZ | Pone los signos de otro cuadrante a partir de la fracción dada | Setiawan y Sunardi (2023), *JRAMathEdu*, caso S4 (BT06) | D-espejo | Indonesia, primer semestre de formación docente; sin porcentaje (el artículo da 46 y 34 alumnos con errores) | **Hipótesis → parcial** (`trig-posicion-normal`; teoría de posición normal, idea 2) |
+| TR14 | No cambia a la cofunción con 90° o 270° (o cambia cuando no toca) | Castro y Cárcamo (2023), *Bolema*, E3 (BT07: sen(π/2 − α) = sen α) | D | Chile, 60 alumnos de primer año de Ingeniería; sin porcentaje | **Hipótesis → parcial**. Corrige una contradicción: los generadores (`trig-reduccion`) ya lo daban como parcial sin estudio |
+| COMP-MISMO-ANG | Da la razón del mismo ángulo en vez de la del complemento | Castro y Cárcamo (2023), E3 (BT07) | D | Igual | **Hipótesis → parcial** (`razones-trig-agudas`; teoría de razones, idea 5) |
+| TRID-MUESTREO | Da por demostrada una identidad porque se cumple en unos valores | Gür (2009), pregunta 1 (BT10) | D | Turquía, 140 de 10.º; sin porcentaje | **Hipótesis → parcial** (solo teoría: Identidades, idea 4) |
+| COMP-DISTRIB, TANS-DISTRIB | Reparte el seno o la tangente sobre la suma | Castro y Cárcamo (2023), E9 (BT11: sen(a − b) = sen a − sen b) | D | Chile, 60; sin porcentaje | **Hipótesis → parcial** (solo teoría: Arcos compuestos, ideas 1 y 2) |
+| IN5 | Lee sen⁻¹ k como 1/sen k | Mesa y TMCC (2014), *Journal of Mathematics Education at Teachers College*, p. 102 (BT15) | D | EE. UU., community college; sin frecuencia | **Hipótesis → parcial** (teoría: Funciones inversas, idea 4; escena `funciones-trig-inversas`, que no guarda respaldo) |
+| TR22 y sus formas exactas | Se queda con la solución de un cuadrante o de una familia | Castro y Cárcamo (2023), E45, patrón adaptado (BT16) | D | Chile, 60; sin porcentaje | **Hipótesis → parcial** en TR22, TR22-una-familia, TR22-una-sola, TR22-una-por-raiz y TR22-solo-principal (`trig-ecuaciones`). Siguen como hipótesis TR22-primera, TR22-otra-vez y TR22-segunda-vez: eligen mal entre soluciones bien listadas |
+| MITAD-DOBLE | Deja ± aunque el intervalo fija el signo | Setiawan y Sunardi (2023), caso S5, patrón adaptado (BT17) | D-espejo | Indonesia; sin porcentaje | **Hipótesis → parcial** (solo teoría: Arcos múltiples, idea 3) |
+
+### Códigos con fuente nueva, sin cambio de respaldo
+
+| Código | Fuente nueva (ficha) | Nivel | Respaldo |
+| --- | --- | --- | --- |
+| TR3 | Tuna (2013) (BT02: lee 3 rad como 3°, en el arco) | D | Documentado, ahora también en el arco (sin cifra) |
+| TR2 | Tuna (2013): **no usar el ≈90 % ni el ≈60 %**, porque su tabla y su prosa no coinciden. El error sigue documentado por el texto leído y por Fi (2003) | D | Documentado, con la cifra retirada |
+| TR9 | Gür (2009), preguntas 3 y 5 (BT03, BT04) | D | Parcial (sin cifra). Ojo: algunos usos de TR9 en `razones-trig-agudas` («se pedía otro lado», «AB también incluye AH», «el perímetro de la cartulina») no son este error; conviene darles otro código |
+| TR12 | Castro y Cárcamo (2023), E12 (BT08: cos π = 1); Setiawan y Sunardi (2023) | D | Parcial |
+| TR13 | Weber (2005), *MERJ* 17(3), entrevista de Steve (BT14), ahora leído | D | Parcial. No lo usa ninguna opción de la teoría ni ningún generador |
+| TR16 | Castro y Cárcamo (2023), E9 (BT11) | D | Parcial |
+| TR25 | Torres-Corrales y Montiel-Espinosa (2021), p. 204, que lo atribuyen a De Kee, Mura y Dionne (1996) (BT18) | R | Parcial. **No es un resultado de su muestra mexicana:** la población y la frecuencia de De Kee y otros siguen sin verificar |
+| CP3 | Habre (2017) leído en copia (BT21), pero la ficha documenta otra cosa (r medido como altura), no el r negativo | D-espejo | Parcial, sin cambio |
+
+### Errores documentados sin código todavía
+
+| Ficha | Error | Fuente | Dónde encajaría |
+| --- | --- | --- | --- |
+| BT05 | Cree que una recta que pasa por el origen tiene pendiente cero | Birgin (2012), Q6; Turquía, 115 de 8.º | Recta en el plano, idea 4 (pendiente); también Geometría analítica, idea 2 |
+| BT09 | Cambia la pitagórica por cos²x − sen²x = 1 | Castro y Cárcamo (2023), E19 | Identidades fundamentales, idea 1 (pitagóricas). DOBLE-SIGNO (Arcos múltiples) hace la confusión al revés y sigue como hipótesis |
+| BT12 | Cambia a la vez argumento, potencia y signo: cos²(2x) = 2cos²x + 1 | Castro y Cárcamo (2023), E54 | Arcos múltiples, ideas 1 y 2. DEG-DOBLE (cos² x igualado a cos 2x) es vecino y sigue como hipótesis |
+| BT13 | sen a + sen b = sen(a + b) (transferencia de BT11) | Sin estudio directo | Transformaciones, idea 1. SP-DISTRIB ya es esta opción y sigue como hipótesis, como pide el informe |
+| BT14 | No estima un seno sin un triángulo con medidas | Weber (2005) | Funciones trigonométricas, idea 1, o Circunferencia trigonométrica; TR13 existe en el informe pero ninguna opción lo usa |
+| BT19 | Solo reconoce como altura el segmento vertical | Krajcevski y Sears (2019); EE. UU., 16 futuros profesores | Áreas y líneas notables, idea 1 (el área sigue al seno); el código sería GE7 (documentado). AREA-OBTUSO es vecino y sigue como hipótesis |
+| BT20 | Escribe y = 4ax para una parábola (sin la potencia) | Sudihartinih y Purniati (2020); Indonesia, 91 universitarios | Cónicas, idea 1 (la parábola como lugar) |
+| BT21 | Mide la coordenada r en vertical, como una altura cartesiana | Habre (2017); Líbano, entrevista | Coordenadas polares y complejos, idea 1 |
+
+Vacíos que el informe confirma: área del sector, suma a producto, leyes de senos y cosenos y operaciones con complejos
+siguen sin estudio específico; sus códigos quedan como hipótesis.
