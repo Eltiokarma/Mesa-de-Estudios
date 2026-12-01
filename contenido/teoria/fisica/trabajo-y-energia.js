@@ -1994,7 +1994,7 @@
     ahoraTu: {
       pieza: 'fis-estatica',
       generar(sm) {
-        const r = azar(sm), k = sm % 4;
+        const r = azar(sm), k = sm % 5;
         if (k === 0) {
           const ob = r.de(['un niño, por un tobogán', 'un bloque de hielo, por una rampa', 'un trineo, por una duna']);
           const c = elegir(() => { const hh = r.de([0.45, 1.25, 2.45, 4.05, 7.2, 11.25]), v = Math.sqrt(2 * G * hh); return distintos(v, 2 * G * hh, Math.sqrt(G * hh), G * hh) && { hh, v }; });
@@ -2034,6 +2034,25 @@
               { id: 'sin-dos', valor: Math.sqrt(c.v0 * c.v0 + G * c.dh), error: 'TE-SIN-DOS', siFuera: 'Sumar la energía que traía está bien, pero la bajada aporta 2 · g · h a v², no solo g · h. Ese 2 viene del ½ de la energía cinética.' },
             ], MS),
             solucion: { texto: 'La energía mecánica no cambia; por cada kilo, a la cinética de antes se le suma lo que ganó al bajar:', ecuacion: [`v² = ${c.v0}² + 2 · 10 · ${f(c.dh)} = ${f(c.v * c.v)};   v = `, neg(MS(c.v))] },
+          };
+        }
+        // Errores reales (1 dic, mesa er-nuevas): W11 · BF14. Sin rozamiento, pero una cuerda trabaja: la energía mecánica
+        // crece en F · d (condición de la regla: solo trabajan el peso y los resortes). Singh y Rosengrant (2003), EE. UU.,
+        // universitarios de física introductoria, sin porcentaje para esta forma. Cuentas rehechas aparte en el oráculo de
+        // la prueba (½ · m · v₀² + F · d).
+        if (k === 3) {
+          const c = elegir(() => { const m = r.de([2, 4, 6, 10]), v0 = r.de([2, 3, 4, 5]), F = r.de([5, 8, 10, 12, 15, 20]), d = r.de([2, 3, 4, 5, 6]);
+            const ec0 = m * v0 * v0 / 2, W = F * d, tot = ec0 + W;
+            return distintos(tot, ec0, W, 2 * ec0 + W) && { m, v0, F, d, ec0, W, tot }; });
+          return {
+            pregunta: [`Un carrito de ${c.m} kg avanza a ${c.v0} m/s por una pista horizontal sin rozamiento. Lo jalas con `, pj(N_(c.F)), ` mediante una cuerda horizontal, hacia donde avanza, a lo largo de ${c.d} m. ¿Cuánta energía cinética tiene al final?`],
+            datos: [D4.em, D.trabajo, D.cosNot, D4.ec],
+            opciones: opciones(c.tot, [
+              { id: 'conserva', valor: c.ec0, error: 'W11', siFuera: 'Es cierto que no hay rozamiento, pero la energía mecánica solo se conserva si trabajan nada más el peso y los resortes. La cuerda jala en el sentido del avance y le suma su trabajo, F · d.' },
+              { id: 'sin-v0', valor: c.W, error: 'CE-SIN-V0', siFuera: 'El trabajo de la cuerda está bien, pero el carrito ya traía energía cinética. Al final tiene la que traía más la que le dio la cuerda.' },
+              { id: 'sin-medio', valor: 2 * c.ec0 + c.W, error: 'TE-SIN-MEDIO', siFuera: 'Sumar el trabajo de la cuerda está bien, pero la energía cinética es ½ · m · v², y ese ½ faltó en la que traía el carrito.' },
+            ], J_),
+            solucion: { texto: 'La cuerda trabaja, así que la energía mecánica no se conserva: crece en lo que vale ese trabajo. En el piso horizontal la altura no cambia, y todo lo que gana es energía cinética:', ecuacion: [`½ · ${c.m} · ${c.v0}² + ${c.F} · ${c.d} = ${f(c.ec0)} + ${f(c.W)} = `, neg(J_(c.tot))] },
           };
         }
         // Nivel examen: un resorte que frena un bloque, o el resorte vertical que se estira al soltar (San Marcos 2025-II).

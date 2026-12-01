@@ -142,6 +142,7 @@ const CALC = [
     if (/se estira/.test(t)) return M.trabajoResorte(n[0] / (n[1] / 100), 0, n[1] / 100);
     const [k, L0, L1, L2] = n; return M.trabajoResorte(k, (L1 - L0) / 100, (L2 - L0) / 100); },
   (t, c) => { const n = nums(t);
+    if (/Lo jalas/.test(t)) { const [m, v0, F, d] = n; return m * v0 * v0 / 2 + F * d; } // er-nuevas, W11: la cuerda suma F · d
     if (/más abajo/.test(t)) return M.rapidez(n[1], 0, n[0], G);
     if (/Lanzas/.test(t)) return n[0] * n[0] / (2 * G);
     if (/llega a un resorte/.test(t)) return n[1] * Math.sqrt(n[0] / n[2]);
