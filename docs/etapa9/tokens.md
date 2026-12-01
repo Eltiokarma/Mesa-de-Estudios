@@ -215,3 +215,8 @@ contra los límites semanales de los planes.
 | mesa 1 dic (hechos sensibles, D2 y D4) | aplicar decisiones del delegado | ver informe | — | — |
 | mesa 1 dic (rótulo de aperturas) | aplicar decisiones del delegado | 170 885 | 5 min | 40 herramientas |
 | mesa 1 dic (recodificar errores y banco) | aplicar decisiones del delegado | 253 592 | 11 min | 83 herramientas |
+| mesa er-rehacer (química) | distractores con errores reales | 300 320 | 11 min | 61 herramientas |
+| mesa er-rehacer (física) | distractores con errores reales | 267 672 | 10 min | 83 herramientas |
+| mesa er-rehacer (aritmética y álgebra) | distractores con errores reales | 361 632 | 12 min | 88 herramientas |
+| mesa er-rehacer (geometría y trigonometría) | distractores con errores reales | ver informe | — | — |
+| mesa er-rehacer (razonamiento) | distractores con errores reales | 239 296 | 10 min | 63 herramientas |
