@@ -797,7 +797,9 @@
     cubos: 'a³ + b³ = (a + b)(a² − ab + b²) y a³ − b³ = (a − b)(a² + ab + b²)',
     primo: 'Factor primo: de grado 1 o más, ya no se escribe como producto con coeficientes enteros',
     cuenta: 'Factores primos, con coeficientes enteros: se cuentan los distintos; un número solo, como el 2 de 2x, no cuenta',
-    sumaCuad: 'Con coeficientes enteros, a² + b² no se escribe como producto',
+    // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-003): no toda suma de cuadrados es primo. x⁴ + 4 = (x²)² + 2² se abre en
+    // (x² − 2x + 2)(x² + 2x + 2). Lo que vale es la de segundo grado, como x² + 4 o 4x² + 1, que no tiene raíces reales.
+    sumaCuad: 'Con coeficientes enteros, una suma de cuadrados de segundo grado, como x² + 4, no se escribe como producto',
   };
   // Ahora tú 1: una diferencia de cuadrados con coeficientes (y a veces con dos letras).
   function casoDifCuad(r) {
@@ -1093,7 +1095,8 @@
     regla: {
       texto: 'Se lee al revés el producto notable: un cuadrado menos otro, dos cuadrados con su doble producto, o dos cubos. Se sigue hasta que cada factor sea primo.',
       ecuacion: ['a² − b² = (a + b)(a − b)'],
-      condicion: 'ya se sacó el factor común; con coeficientes enteros, a² + b² no se abre.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-003): la suma de cuadrados que no se abre es la de segundo grado (ver DI.sumaCuad).
+      condicion: 'ya se sacó el factor común. Una suma de cuadrados de segundo grado, como x² + 4 o 4x² + 1, no se abre con coeficientes enteros.',
       voz: 'Cuando termines, revisa cada factor: ¿se abre otra vez?',
       dibujo: TB({ columnas: ['forma', 'se escribe'], filas: [['a² − b²', { t: '(a + b)(a − b)', fuerte: true }], ['a² ± 2ab + b²', { t: '(a ± b)²', fuerte: true }], ['a³ + b³', { t: '(a + b)(a² − ab + b²)', fuerte: true }], ['a³ − b³', { t: '(a − b)(a² + ab + b²)', fuerte: true }]], alt: 'Cuatro formas y su factorización: diferencia de cuadrados, cuadrado perfecto, suma de cubos y diferencia de cubos' }),
     },
