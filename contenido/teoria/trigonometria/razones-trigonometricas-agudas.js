@@ -1726,8 +1726,8 @@
   // (lector en frío, 17 nov). En los ejemplos con un ángulo con número, desde ese ángulo. Convención (decisiones, 17 nov):
   // «≈» en la teoría; en `datos`, «sen 37° = 3/5 (convención del examen)»; la condición de la regla explica por qué.
   // Errores (hipótesis salvo TR8 y TR9): APROX-EXACTO toma la convención por exacta, APROX-ENTERO cree que el ángulo es
-  // entero, TR8 cree que el ángulo cambia con el tamaño, ANG-OTRO usa las partes del otro ángulo (3 ↔ 4), TR9 da otro
-  // lado, K-SIN-DIVIDIR toma el dato como k sin dividirlo entre sus partes, REC-INVERSA invierte el cociente.
+  // entero, TR8 cree que el ángulo cambia con el tamaño, ANG-OTRO usa las partes del otro ángulo (3 ↔ 4), LAD-OTRO-PEDIDO da otro
+  // lado (Mesa, 1 dic, delegado: antes TR9), PER-FIGURA-ENTERA da el perímetro de la cartulina entera, K-SIN-DIVIDIR toma el dato como k sin dividirlo entre sus partes, REC-INVERSA invierte el cociente.
   const EX37 = Math.atan(3 / 4) * GRA, EX16 = Math.atan(7 / 24) * GRA;
   const BASE4 = 4, cuerdaDe = co => Math.hypot(co, BASE4);
   const cuerdaJ = v => ({ objeto: 'cuerda', marco: [4, 6], medidas: { base: BASE4, estaca: v.co },
@@ -1932,7 +1932,7 @@
       dibujo: figO(o, val.ra, val.rb, { [dado]: { texto: largo(val[dado]), color: COLOR_PAPEL[dado] }, [pide]: { texto: '?' } }, { a: { texto: `${g}°` } }),
       opciones: opciones(largo(val[pide]), [
         { id: 'otro', valor: largo(kMal * T[otroG[PAPEL[pide]]]), error: 'ANG-OTRO', siFuera: `Usar k está bien; pero esas partes son las del otro ángulo agudo. Frente a ${g}° van ${T.op}.` },
-        { id: 'tercero', valor: largo(val[tercero]), error: 'TR9', siFuera: `Ese es ${o[tercero]}, bien calculado; se pedía ${o[pide]}.` },
+        { id: 'tercero', valor: largo(val[tercero]), error: 'LAD-OTRO-PEDIDO', siFuera: `Ese es ${o[tercero]}, bien calculado; se pedía ${o[pide]}.` }, // Mesa (1 dic, delegado): recodificado TR9 → LAD-OTRO-PEDIDO (da otro lado, no elige mal la razón).
         { id: 'sink', valor: largo(val[dado] * T[PAPEL[pide]]), error: 'K-SIN-DIVIDIR', siFuera: 'Multiplicar por las partes es el último paso; antes, k sale de dividir el dato entre sus partes.' },
         // Con la hipotenusa dada, ANG-OTRO coincide con el tercer lado: un cuarto error (17 nov). Las partes al revés.
         { id: 'inversa', valor: largo(val[dado] * T[PAPEL[dado]] / T[PAPEL[pide]]), error: 'REC-INVERSA', siFuera: `Comparar partes está bien; pero al revés: ${o[pide]} tiene ${T[PAPEL[pide]]} partes y ${o[dado]}, ${T[PAPEL[dado]]}.` },
@@ -1975,7 +1975,7 @@
         dibujo: fig({ objeto: 'figura', forma: 'trapecio', menor: men, medidas: { ra: HB, rb: CH }, lados: { CD: { texto: `${men} m` }, DA: { texto: `${CH} m` }, CH: { color: 'o' } }, angulos: { B: { texto: `${g}°` } } }),
         opciones: opciones(`${f(bien)} m`, [
           { id: 'otro', valor: `${f(mal)} m`, error: 'ANG-OTRO', siFuera: `Ver el triángulo HBC está bien; pero frente a ${g}° van ${T.op} partes, no ${T.ad}.` },
-          { id: 'hb', valor: `${f(pide === 'AB' ? HB : pide === 'BC' ? HB : AB + BC + men)} m`, error: pide === 'per' ? 'SUMA-INCOMPLETA' : 'TR9', siFuera: pide === 'per' ? 'Los lados están bien hallados; falta sumar AD, la altura.' : pide === 'AB' ? 'HB está bien hallado; AB también incluye AH, que mide lo mismo que DC.' : 'Ese es HB, bien hallado; BC es la hipotenusa del triángulo HBC.' },
+          { id: 'hb', valor: `${f(pide === 'AB' ? HB : pide === 'BC' ? HB : AB + BC + men)} m`, error: pide === 'BC' ? 'LAD-OTRO-PEDIDO' : 'SUMA-INCOMPLETA', siFuera: pide === 'per' ? 'Los lados están bien hallados; falta sumar AD, la altura.' : pide === 'AB' ? 'HB está bien hallado; AB también incluye AH, que mide lo mismo que DC.' : 'Ese es HB, bien hallado; BC es la hipotenusa del triángulo HBC.' }, // Mesa (1 dic, delegado): recodificado TR9 → SUMA-INCOMPLETA (AB) y LAD-OTRO-PEDIDO (BC).
           { id: 'sink', valor: `${f({ AB: men + CH * T.ad, BC: CH * T.h, per: men + CH * T.ad + CH * T.h + men + CH }[pide])} m`, error: 'K-SIN-DIVIDIR', siFuera: 'Multiplicar por las partes es el último paso; antes, k = altura ÷ sus partes.' },
         ], x => x),
         solucion: { texto: `En HBC, CH = ${CH} m son ${T.op} partes: k = ${k}. HB = ${HB} m, BC = ${BC} m y AB = ${men} + ${HB}.`, ecuacion: [{ AB: 'AB', BC: 'BC', per: 'Perímetro' }[pide], ' = ', res(`${f(bien)} m`)] },
@@ -1988,7 +1988,7 @@
       dibujo: fig({ objeto: 'figura', forma: 'diagonal', medidas: { ra: AB, rb: BC }, lados: { AB: { texto: `${AB} cm`, color: 'i' } }, angulos: { A: { texto: '37°' } } }),
       opciones: opciones(`${12 * k} cm`, [
         { id: 'otro', valor: `${f(AB / 3 * 12)} cm`, error: 'ANG-OTRO', siFuera: 'Usar el 3-4-5 está bien; pero AB toca a 37°: tiene 4 partes, no 3.' },
-        { id: 'rect', valor: `${2 * (AB + BC)} cm`, error: 'TR9', siFuera: 'Ese es el perímetro de la cartulina entera; cada triángulo tiene la diagonal como lado.' },
+        { id: 'rect', valor: `${2 * (AB + BC)} cm`, error: 'PER-FIGURA-ENTERA', siFuera: 'Ese es el perímetro de la cartulina entera; cada triángulo tiene la diagonal como lado.' }, // Mesa (1 dic, delegado): recodificado TR9 → PER-FIGURA-ENTERA.
         { id: 'sink', valor: `${12 * AB} cm`, error: 'K-SIN-DIVIDIR', siFuera: `Sumar 3k + 4k + 5k está bien; pero k = ${AB} ÷ 4, no el largo entero.` },
       ], x => x),
       solucion: { texto: `AB toca a 37°: 4 partes, k = ${k}. BC = 3k = ${BC} cm y AC = 5k = ${AC} cm.`, ecuacion: [`${AB} + ${BC} + ${AC} = `, res(`${12 * k} cm`)] },

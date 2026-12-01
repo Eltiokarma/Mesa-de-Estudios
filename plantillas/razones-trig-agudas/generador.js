@@ -46,7 +46,9 @@
  * NOT-ADIVINA, K-SIN-DIVIDIR, COMP-IGUALA, COMP-180, COMP-MISMO-ANG, REC-COMPLEMENTO, REC-NO-INVIERTE; y nuevos:
  * LAD-SIN-RECTO (toma como catetos los dos lados que tocan el ángulo), COMP-SIN-FIJOS (suma a 90° sin los grados
  * fijos), REC-SIN-FIJOS (iguala los ángulos sin los grados fijos), REC-PAREJA (sec como 1/sen y csc como 1/cos),
- * COMP-DATO (da la razón del dato) y APROX-UNA-SOLA (da uno de los dos lados en vez de su diferencia).
+ * COMP-DATO (da la razón del dato) y APROX-UNA-SOLA (da uno de los dos lados en vez de su diferencia). Mesa (1 dic,
+ * delegado): recodificado TR9 → LAD-OTRO-PEDIDO (da otro lado que el pedido), SUMA-INCOMPLETA y PER-FIGURA-ENTERA
+ * (da el perímetro de la figura entera), hipótesis, donde TR9 no era elegir mal la razón.
  * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
 (function (root, fabrica) {
@@ -655,7 +657,7 @@
       correcta = val[pide];
       errores = [
         er('ANG-OTRO', Lu(kMal * T[PARTE_OTRO[PAPEL_LADO[pide]]]), `Bien usar k; pero esas partes son del otro ángulo agudo. Frente a ${g}° van ${T.op}.`),
-        er('TR9', Lu(val[tercero]), `Bien calculado ${o[tercero]}; pero se pedía ${o[pide]}.`, 'parcial'),
+        er('LAD-OTRO-PEDIDO', Lu(val[tercero]), `Bien calculado ${o[tercero]}; pero se pedía ${o[pide]}.`), // Mesa (1 dic, delegado): recodificado TR9 → LAD-OTRO-PEDIDO (hipótesis).
         er('K-SIN-DIVIDIR', Lu(val[dado] * T[PAPEL_LADO[pide]]), 'Bien multiplicar por las partes; pero antes k sale de dividir el dato entre sus partes.'),
       ];
       ultimo = [`${cap(o[pide])}: ${T[PAPEL_LADO[pide]]} · ${f(k)} = `, v('x', Lu(val[pide])), '.'];
@@ -698,8 +700,8 @@
       const errores = [
         er('ANG-OTRO', `${f(mal)} m`, `Bien el triángulo HBC; pero frente a ${g}° van ${T.op} partes, no ${T.ad}.`),
         pide === 'per' ? er('SUMA-INCOMPLETA', `${f(AB + BC + men)} m`, 'Bien los lados hallados; falta sumar AD, la altura.')
-          : pide === 'AB' ? er('TR9', `${f(HB)} m`, 'Bien hallado HB; pero AB también incluye AH, que mide lo mismo que DC.', 'parcial')
-            : er('TR9', `${f(HB)} m`, 'Bien hallado HB; pero BC es la hipotenusa del triángulo HBC.', 'parcial'),
+          : pide === 'AB' ? er('SUMA-INCOMPLETA', `${f(HB)} m`, 'Bien hallado HB; pero AB también incluye AH, que mide lo mismo que DC.') // Mesa (1 dic, delegado): recodificado TR9 → SUMA-INCOMPLETA.
+            : er('LAD-OTRO-PEDIDO', `${f(HB)} m`, 'Bien hallado HB; pero BC es la hipotenusa del triángulo HBC.'), // Mesa (1 dic, delegado): recodificado TR9 → LAD-OTRO-PEDIDO.
         er('K-SIN-DIVIDIR', `${f(sk)} m`, 'Bien multiplicar por las partes; pero antes k = altura ÷ sus partes.'),
       ];
       return {
@@ -722,7 +724,7 @@
       const k = rng.elegir([3, 4, 5, 6]), AB = 4 * k, BC = 3 * k, AC = 5 * k;
       const errores = [
         er('ANG-OTRO', `${f(AB / 3 * 12)} cm`, 'Bien el 3-4-5; pero AB toca a 37°: tiene 4 partes, no 3.'),
-        er('TR9', `${2 * (AB + BC)} cm`, 'Bien sumar lados; pero ese es el perímetro de la cartulina entera, sin la diagonal.', 'parcial'),
+        er('PER-FIGURA-ENTERA', `${2 * (AB + BC)} cm`, 'Bien sumar lados; pero ese es el perímetro de la cartulina entera, sin la diagonal.'), // Mesa (1 dic, delegado): recodificado TR9 → PER-FIGURA-ENTERA (hipótesis).
         er('K-SIN-DIVIDIR', `${12 * AB} cm`, `Bien sumar 3k + 4k + 5k; pero k = ${AB} ÷ 4, no el largo entero.`),
       ];
       return {
