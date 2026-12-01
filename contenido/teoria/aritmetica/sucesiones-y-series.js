@@ -1,7 +1,8 @@
 /*
  * Teoría de «Sucesiones y series» (aritmetica.sucesiones-y-series). Molde: docs/teoria.md; forma de porcentajes.js.
  * Fuente del contenido: docs/teoria/matriz/aritmetica.json (unidad 18) y docs/teoria/fuentes/historia-ecuaciones.pdf.
- * Errores: RM2 de docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md; los AT-* son hipótesis nuevas.
+ * Errores: RM2 de docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md; los AT-* son hipótesis nuevas. AL34
+ * (BR22 = BA22, aₙ₊₁ leído como aₙ + 1; documentado) viene de docs/investigacion/algebra-funciones-ideas-erroneas.md.
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: ver una progresión como una escalera de fichas y su suma como medio rectángulo.
@@ -178,7 +179,10 @@
           opciones: opciones(u, [
             { id: 'n', valor: p + k * q, error: 'AT-NMENOS1', siFuera: `Eso da ${k} saltos; hasta el lugar ${k} hay ${k - 1}.` },
             { id: 'rm2', valor: k * p, error: 'RM2', siFuera: 'Multiplicar el primero por el lugar supone una proporción que no hay.' },
-            { id: 'sin-a1', valor: k * q, error: 'AT-NMENOS1', siFuera: 'Eso olvida el primer término.' },
+            // Errores reales (1 dic, mesa er-rehacer): AL34 · BR22 (= BA22). Pasa delante de k · d («olvida el primer
+            // término», con un código ajeno), que queda de reserva.
+            { id: 'indice', valor: p + k - 1, error: 'AL34', siFuera: `Bien: del lugar 1 al ${k} hay ${k - 1} saltos. Pero cada salto suma ${q}, no 1: subir un lugar no es sumarle 1 al término.` },
+            { id: 'sin-a1', valor: k * q, error: 'AT-NMENOS1', siFuera: 'Eso olvida el primer término.' },   // de reserva
           ], z => f(z, 0)),
           solucion: { texto: `Del lugar 1 al ${k} hay ${k - 1} saltos de ${q}.`, ecuacion: [an, ` = ${p} + (${k} − 1) · ${q} = ${u}`] },
         };
