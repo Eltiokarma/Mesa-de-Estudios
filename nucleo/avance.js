@@ -253,6 +253,10 @@
     { u: 'razonamiento-verbal.cohesion-y-coherencia', p: 'prediccionCH', e: 'estudiadaCH',
       cambian: ['no-contradiccion', 'referente', 'repetir-sustituir-callar', 'conocido-y-nuevo'],
       antes: ['referente', 'repetir-sustituir-callar', 'conocido-y-nuevo', 'no-contradiccion'] },
+    // Etapa 10 (1 dic): Plan de redacción conservó sus tres ids, los tres con otra Predice, y sumó cierre y
+    // descartar-ordenes (docs/etapa10/propuesta-verbal.md, decisión 9).
+    { u: 'razonamiento-verbal.plan-de-redaccion', p: 'prediccionPL', e: 'estudiadaPL',
+      cambian: ['abre-y-retoma', 'tiempo-y-causa', 'analizar-comparar'], antes: ['abre-y-retoma', 'tiempo-y-causa', 'analizar-comparar'] },
     // Etapa 9 (26 nov): Reducción al primer cuadrante conservó tres ids con otra Predice (angulo-referencia,
     // mayores-negativos, cofuncion), perdió suplementarios-vuelta (pasó a las ideas 1 y 2) y sumó misma-razon y opuestos
     // (docs/etapa9/propuesta-trigonometria.md, §8).

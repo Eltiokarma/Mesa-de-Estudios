@@ -796,6 +796,25 @@ test('Etapa 9, Cohesión y coherencia rehecha: predicciones viejas sin huella bo
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 1 dic (etapa 10): Plan de redacción, rehecha con sus tres ids y otra Predice en cada uno; sumó cierre y descartar-ordenes.
+test('Etapa 10, Plan de redacción rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.plan-de-redaccion';
+  const IDS = ['abre-y-retoma', 'tiempo-y-causa', 'analizar-comparar'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-14' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['tiempo-y-causa'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionPL, 1);
+  assert.equal(est.estudiadaPL, 1);
+  assert.equal(est.teoria[U].ideas['abre-y-retoma'].prediccion, undefined);
+  assert.equal(est.teoria[U].ideas['analizar-comparar'].prediccion, undefined);
+  assert.equal(est.teoria[U].ideas['tiempo-y-causa'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-14', 'terminó las tres de antes');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'abre-y-retoma': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 26 nov (etapa 9): Arreglos numéricos, rehecha: vertices-dos-veces con otra Predice; reparto-parejo y suma-magica la conservan.
 test('Etapa 9, Arreglos numéricos rehecha: la predicción vieja de vertices-dos-veces se borra una vez; «Ya la estudié» a quien terminó las tres', () => {
   const U = 'razonamiento-matematico.arreglos-numericos';

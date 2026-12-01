@@ -7514,7 +7514,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 32
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7562,7 +7562,7 @@
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
       },
-      "terminos": 28
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/analogias.js"
     },
@@ -7614,7 +7614,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 35
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7653,7 +7653,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 27
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
@@ -7691,7 +7691,7 @@
        "impertinencia": "Lo que habla de otro asunto",
        "incompatibilidad": "Contradecir no es contrastar"
       },
-      "terminos": 17
+      "terminos": 19
      }
     },
     {
@@ -7716,20 +7716,23 @@
       "razonamiento-verbal.cohesion-y-coherencia"
      ],
      "plantillas": [
+      "plan-redaccion",
       "lectura-verbal"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/plan-de-redaccion.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
        "abre-y-retoma": "Qué abre y qué retoma",
        "tiempo-y-causa": "El tiempo y la causa ordenan",
-       "analizar-comparar": "Presentar antes de comparar"
+       "analizar-comparar": "Analizar y comparar",
+       "cierre": "Lo que cierra el texto",
+       "descartar-ordenes": "Descartar órdenes en el examen"
       },
-      "terminos": 21
+      "terminos": 30
      }
     },
     {
@@ -7778,7 +7781,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 32
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7823,7 +7826,7 @@
        "normas-textualidad": "Qué hace que algo sea texto",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 33
+      "terminos": 34
      }
     },
     {
@@ -7870,7 +7873,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 34
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -7914,7 +7917,7 @@
        "parafrasis": "Parafrasear no es inferir",
        "sintesis": "Sintetizar sin borrar diferencias"
       },
-      "terminos": 26
+      "terminos": 28
      }
     },
     {
@@ -7958,7 +7961,7 @@
        "escala": "La escala cambia la imagen",
        "texto-y-grafico": "Texto y gráfico se leen juntos"
       },
-      "terminos": 16
+      "terminos": 18
      }
     },
     {
@@ -8002,7 +8005,7 @@
        "implicito": "Lo que se dice sin decir",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 19
+      "terminos": 22
      }
     },
     {
@@ -8043,7 +8046,7 @@
        "cuatro-casillas": "Dice, deduce, contradice o no sabe",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 19
+      "terminos": 20
      }
     },
     {
@@ -8132,7 +8135,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -8172,7 +8175,7 @@
        "emisor-destinatario": "Quién habla y a quién",
        "misma-frase": "La misma frase, otra acción"
       },
-      "terminos": 17
+      "terminos": 19
      }
     },
     {
@@ -8247,7 +8250,7 @@
        "main-idea": "Main idea y summary",
        "stated-or-not": "Dicho, contradicho o no dicho"
       },
-      "terminos": 22
+      "terminos": 24
      }
     }
    ]
@@ -11495,6 +11498,29 @@
    "archivos": [
     "/plantillas/particulas-nucleo/generador.js",
     "/plantillas/particulas-nucleo/papel.json"
+   ]
+  },
+  "plan-redaccion": {
+   "id": "plan-redaccion",
+   "titulo": "Plan de redacción: qué abre y qué retoma, el tiempo y la causa, analizar y comparar, el cierre y descartar órdenes",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.plan-de-redaccion"
+   ],
+   "url": "#/practica/plan-redaccion",
+   "ideas": [
+    "abre-y-retoma",
+    "tiempo-y-causa",
+    "analizar-comparar",
+    "cierre",
+    "descartar-ordenes"
+   ],
+   "papel": "/plantillas/plan-redaccion/papel.json",
+   "archivos": [
+    "/plantillas/plan-redaccion/generador.js",
+    "/plantillas/plan-redaccion/papel.json"
    ]
   },
   "poleas-giros": {
