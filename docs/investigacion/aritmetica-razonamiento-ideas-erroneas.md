@@ -672,3 +672,32 @@ sostienen las fichas BR07 y BR05, como en el generador `porcentajes-sucesivos`),
 `RM6-favorable` a **parcial**. El horario quieto deja el código AR7: ver `codigos-rm-procesos.md`.
 `AR3-porcentaje-sobre-el-mayor` se dejó en hipótesis porque su autor lo marcó «sin cifra propia», aunque cuelga de AR3.
 Lo copia a `app/` el integrador con `npm run catalogo`.
+
+## Actualización 1 dic 2026 (mesa er-rehacer, aritmética)
+
+Tarjeta `er-rehacer` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`): errores documentados del encargo 3 que pasan a ser alternativas incorrectas en la teoría de aritmética. Solo se cambiaron distractores; la respuesta correcta y las Predice aprobadas quedan igual. Cada cambio lleva en el código el comentario «Errores reales (1 dic, mesa er-rehacer)». Las cifras son de la población de cada estudio, no de postulantes peruanos, salvo donde se dice.
+
+**Códigos nuevos.**
+
+| Código | Error | Ejemplo (en la app) | Fuente | Nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AT-SOLO-FAVORABLES` | Pone como denominador solo los casos favorables (sale 1 entre los favorables) | Dos dados, la suma es par: 18 de 36 → «1/18» | Minedu–UMC (2017), informe para docentes ECE 2016, 2.º de secundaria, pp. 31–32 (ficha BR13) | I: interpretación oficial del distractor, no diagnóstico individual | Perú, 2.º de secundaria; sin porcentaje del error | **parcial** |
+| `AT-PRIMO-SUMA-CIFRAS` | Decide que un número es primo porque la suma de sus cifras es prima | 391 = 17 × 23 «es primo porque 3 + 9 + 1 = 13» | Zazkis y Campbell (1996a), *JRME* 27, caso Karen (ficha BR17) | D, un caso de entrevista | Canadá, 21 futuros profesores de primaria; sin porcentaje | **parcial** |
+
+`AL34` (aₙ₊₁ leído como aₙ + 1, fichas BR22 = BA22) se registra en `algebra-funciones-ideas-erroneas.md` y se usa también en aritmética: es el mismo error con la misma fuente.
+
+**Dónde entraron.**
+
+| Unidad | Momento | Antes → después | Código |
+| --- | --- | --- | --- |
+| `aritmetica.sucesiones-y-series` | Idea 1, «Ahora tú», término de lugar k | k · d («olvida el primer término», con `AT-NMENOS1`, que no le correspondía) → a₁ + (k − 1): cada lugar suma 1 al término. k · d queda de reserva | `AL34` (documentado) |
+| `aritmetica.probabilidades` | Idea 1, «Ahora tú», dos dados | k/18 (`AT-PAR-ORDEN`, hipótesis) → 1/k. k/18 queda de reserva | `AT-SOLO-FAVORABLES` |
+| `aritmetica.estadistica` | Idea 3, «Ahora tú», cuando se pide la media | «el del medio sin ordenar» (`AT-MEDIANA-ORDEN`, sin sentido al pedir la media) → la media de los valores distintos, sin contar las repeticiones | `AR15`, por transferencia: **parcial** en este uso (Pollatsek y otros, 1981, miden medias de grupos, no datos repetidos). AR15 sale ahora en dos momentos de la unidad |
+| `aritmetica.numeros-primos-y-divisores` | Idea 1, «Ahora tú» tipo 0, ¿qué boleto es primo? | múltiplo impar de 3 (`AT-PRIMO-IMPAR`, hipótesis; sigue en el tipo 1) → compuesto sin los factores 2, 3 ni 5 y con suma de cifras prima (203, 209, 221, 247, 289, 319, 391) | `AT-PRIMO-SUMA-CIFRAS` |
+
+**Errores que no encajaron (no se forzaron).**
+
+- **BR20** (regiones desiguales contadas como partes iguales, 17,9 % en la ECE 2018): en `aritmetica.numeros-racionales` ninguna pregunta muestra una figura con partes desiguales; la Predice de la idea 1 da como dato «Todas las porciones de un queque son iguales». Pide una pregunta nueva con su figura, no un distractor.
+- **BR15** (multiplicar siempre agranda): en `aritmetica.numeros-racionales` ninguna pregunta pide anticipar si un producto o un cociente crece o se achica, ni en la teoría ni en `plantillas/racionales`. El ejemplo «Un producto» (0,8333… × 1,2) tiene alternativas que no salen de ese error. Sigue sin código; podría entrar en `aritmetica.cuatro-operaciones` con una pregunta de dirección del efecto.
+- **AR11** (más largo es mayor, en decimales): la unidad de racionales compara fracciones, no decimales; ninguna pregunta ni generador de la unidad ordena decimales.
+- **BR18** (un factor primo que no está en la descomposición): ninguna pregunta de `aritmetica.numeros-primos-y-divisores` pregunta si un número ya factorizado es divisible entre otro primo. Pide una pregunta nueva.

@@ -705,3 +705,15 @@ Fichas de `docs/investigacion/encargo-3/B-errores-algebra.md` que tocan complejo
 | --- | --- | --- | --- |
 | BA18 | Medir el módulo desde el origen cuando la circunferencia tiene otro centro («todos los z con \|z − 2\| = 1 tienen módulo 1») | D; Argentina, 49 producciones de un ejercicio de 135 estudiantes de ingeniería (Distéfano, Aznar y Pochulu, 2012); sin porcentaje único | `algebra.numeros-complejos`, idea del módulo como distancia (`TAL-CENTRO-SIGNO`, el centro con el signo cambiado, es otro error) |
 | BA19 | Tomar el determinante por la matriz misma (responder una matriz cuando se pide det A) | D-espejo; Zimbabue, 116 profesores que cursaban álgebra lineal (Kazunga y Bansilal, 2018); sin porcentaje | `algebra.matrices-y-determinantes`, idea del determinante como número |
+
+## Actualización 1 dic 2026 (mesa er-rehacer, álgebra: complejos y matrices)
+
+Tarjeta `er-rehacer` de la mesa del 1 dic. Misma regla que la sección del encargo 3 de arriba.
+
+| Código | Error | Ejemplo (en la app) | Fuente | Nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CX36` | Mide el módulo desde el origen cuando la región tiene otro centro: usa \|z\| donde va \|z − z₀\| | ¿El punto −1 − 3i está en \|z + 2 + i\| ≤ 3? «No, porque \|−1 − 3i\| = √10 > 3» (desde el centro, √5) | Distéfano, Aznar y Pochulu (2012), categorías II a V del segundo ejercicio (ficha BA18) | D | Argentina, 49 producciones de un ejercicio, de 135 estudiantes de ingeniería; sin porcentaje único | **parcial** |
+
+**Dónde entró.** `algebra.numeros-complejos`, idea 6 (regiones), «Ahora tú» de «¿el punto está en la región?». La opción contraria a la correcta no cambia; cuando medir desde el origen da justo esa respuesta (y el centro no es 0), su código pasa de `TAL-DISTANCIA` o `TAL-CENTRO-SIGNO` (hipótesis) a `CX36`, con un `siFuera` que nombra las dos distancias. En las demás semillas queda como estaba.
+
+**No encajó.** BA19 (tomar el determinante por la matriz): en `algebra.matrices-y-determinantes` todas las opciones del determinante son números, y una matriz como alternativa sería una opción que nadie elige al verla; el error es de concepto (tratar det A como una matriz al aplicar propiedades) y no tiene una respuesta numérica propia. Sigue sin código.

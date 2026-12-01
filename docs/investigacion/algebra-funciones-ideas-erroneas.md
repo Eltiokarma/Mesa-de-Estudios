@@ -399,3 +399,27 @@ Del informe `docs/investigacion/encargo-3/B-errores-algebra.md` (fichas BA01 a B
   **parcial**; `RM2-objeto-entero`, de hipótesis a **parcial** (RM2 es parcial en el catálogo de aritmética).
   `AL9-modulo-suma-partes` sigue parcial y `AL16-…` sigue en hipótesis, como aquí. Lo copia a `app/` el integrador con
   `npm run catalogo`.
+
+## Actualización 1 dic 2026 (mesa er-rehacer, álgebra)
+
+Tarjeta `er-rehacer` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`): errores documentados del encargo 3 que pasan a ser alternativas incorrectas en la teoría de álgebra. Solo se cambiaron distractores (texto, `error` y `siFuera`); la respuesta correcta y las Predice aprobadas quedan igual. Cada cambio lleva el comentario «Errores reales (1 dic, mesa er-rehacer)». Las cifras son de futuros profesores de Chile, no de postulantes peruanos.
+
+**Código nuevo.**
+
+| Código | Error | Ejemplo (en la app) | Fuente | Nivel | Población y porcentaje | Respaldo |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AL34` | Confunde subir el índice con sumar uno al término: aₙ₊₁ = aₙ + 1 | a₁ = 5 y d = 3: «a₂₀ = 5 + 19 = 24» | Aguerrea, Solís y Huincahue (2022), *Uniciencia* 36, tabla 1, categoría «sucesor» (fichas BA22 y BR22) | D | Chile, 42 ingresantes a pedagogía en matemática: **20 de 42** al ingreso | **documentado** (futuros profesores de Chile; no es prevalencia escolar) |
+
+**Dónde entraron.**
+
+| Unidad | Momento | Antes → después | Código |
+| --- | --- | --- | --- |
+| `algebra.sucesiones-y-series` | Idea 1, «Ahora tú», progresión aritmética | a₁ + (m − 2)d (`TAL-N` repetido, hipótesis) → a₁ + (m − 1). El anterior queda de reserva | `AL34` |
+| `aritmetica.sucesiones-y-series` | Idea 1, «Ahora tú», término de lugar k | ver la sección de la mesa en `aritmetica-razonamiento-ideas-erroneas.md` | `AL34` |
+| `algebra.ecuaciones-lineales-y-cuadraticas` | Idea 3 (discriminante), «Ahora tú», cuando c = 0 | «Una raíz doble» con `TAL-DELTA` → la misma opción con `AL15`: quien divide entre x se queda con una raíz | `AL15` (documentado en cuadráticas, 29 de 42). AL15 sale ahora en dos ideas de la unidad |
+
+**Revisados sin cambio.**
+
+- **AL10** (`algebra.exponenciales-y-logaritmos`): log(a + b) = log a + log b ya está en tres momentos (Predice e «Ahora tú» de la idea 2, Predice de la idea 5), y su fila ya dice documentado. El generador `funciones-dominio-rango` no tiene ninguna pregunta con el logaritmo de una suma (sus tipos son `log-entero`, `logistico` y `dominio-log`): no se forzó.
+- **BA11** (Ruffini sin ordenar los grados): en `algebra.division-de-polinomios` y en `plantillas/division-practica` todo dividendo viene escrito ya ordenado, así que el error no puede aparecer. Pide una pregunta nueva con el dividendo desordenado; sigue sin código.
+- **BA18** y **BA19**: ver la sección de la mesa en `matematica-avanzada-ideas-erroneas.md`.
