@@ -206,3 +206,8 @@ contra los límites semanales de los planes.
 | auditoría conceptual (química B, 14 unidades) | aplicar el informe A de ChatGPT | 301 451 | 23 min | 112 herramientas |
 | auditoría conceptual (física, mecánica) | aplicar el informe A de ChatGPT | 240 123 | 11 min | 87 herramientas |
 | auditoría conceptual (física, resto) | aplicar el informe A de ChatGPT | 223 856 | 18 min | 69 herramientas |
+| errores reales (química) | respaldo con el informe B | 222 019 | 7 min | 53 herramientas |
+| errores reales (física) | respaldo con el informe B | 286 391 | 10 min | 96 herramientas |
+| errores reales (geometría y trigonometría) | respaldo con el informe B | 319 043 | 12 min | 82 herramientas |
+| errores reales (razonamiento) | respaldo con el informe B | 264 152 | 12 min | 74 herramientas |
+| errores reales (aritmética y álgebra) | respaldo con el informe B | ver informe | — | — |
