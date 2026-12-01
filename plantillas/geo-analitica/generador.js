@@ -32,7 +32,8 @@
  *
  * Errores: CO1, CO7, CO8 y CO18 de docs/investigacion/matematica-avanzada-ideas-erroneas.md (todos
  * hipótesis, según el informe); TR12 llevado al signo del ángulo entre rectas (hipótesis); GE19 radio
- * por diámetro (hipótesis); el resto, códigos nuevos con prefijo GA, hipótesis.
+ * por diámetro (hipótesis); GE-AN-sin-ordenada (y = mx sin el término independiente; parcial, Birgin, 2012, ficha
+ * BG19 del encargo 3; mesa er-rehacer, 1 dic 2026); el resto, códigos nuevos con prefijo GA, hipótesis.
  * calc: funciones puras de cálculo (las usa papel.json).
  */
 (function (root, fabrica) {
@@ -316,6 +317,10 @@
       rel === 'perpendicular'
         ? err('GA-perpendicular-sin-signo', sinSigno, 'Invertiste la pendiente pero olvidaste cambiarle el signo. Dos rectas son perpendiculares si m₁·m₂ = −1: m⊥ = −1/m.')
         : err('GA-paralela-por-perpendicular', linea(ok, contraria), 'Usaste la pendiente perpendicular (−1/m). Las rectas paralelas tienen la misma pendiente.'),
+      // Errores reales (1 dic, mesa er-rehacer): GE-AN-sin-ordenada · BG19 (Birgin, 2012, Bolema 26(42A), Q7: escribe
+      // y = mx para una recta que no pasa por el origen). Va antes de los GA y de CO18, que quedan de reserva.
+      { ...err('GE-AN-sin-ordenada', linea({ ...ok, V1: [0, 0] }, rel), 'La pendiente está bien, pero escribiste la recta como si pasara por el origen (y = mx). Debe pasar por V₁: reemplaza sus coordenadas para hallar el término que falta.'),
+        respaldo: 'parcial', fuente: 'docs/investigacion/geometria-ideas-erroneas.md' },
       rel === 'perpendicular' ? err('GA-perpendicular-por-paralela', linea(ok, contraria), 'Usaste la misma pendiente del segmento: así sale la paralela. La perpendicular tiene pendiente −1/m.') : null,
       err('CO18-foco-en-vertice', linea(elem(hh, k, eje, a), rel), 'Pusiste el foco en el vértice (c = a). El foco está a la distancia c del centro, con c² = a² − b².'),
       err('GA-otro-vertice', rectaPendiente(ok.V2[0], ok.V2[1], ...(rel === 'paralela' ? [dy, dx] : [-dx, dy])), `Pasaste la recta por el otro vértice, ${pto(...ok.V2)}. Se pide el vértice de mayor ${eje === 'x' ? 'abscisa' : 'ordenada'}.`),
