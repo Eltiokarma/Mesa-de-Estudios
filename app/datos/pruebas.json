@@ -336,6 +336,30 @@
     "TAL-BN-SINC-olvida-el-numero-de-b": {
      "respaldo": "hipotesis",
      "describe": "Da solo el número combinatorio C(n, k) y olvida el número que trae b, elevado a k"
+    },
+    "TAL-COSTO-FIJO-olvida-el-fijo": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el costo fijo al plantear la ganancia"
+    },
+    "TAL-COSTO-FIJO-resta-el-fijo": {
+     "respaldo": "hipotesis",
+     "describe": "Resta el costo fijo a la ganancia en vez de sumarlo al despejar"
+    },
+    "TAL-PIDE-divide-entre-el-precio": {
+     "respaldo": "hipotesis",
+     "describe": "Divide entre el precio de venta, no entre lo que deja cada unidad"
+    },
+    "TAL-PERIMETRO-usa-el-perimetro": {
+     "respaldo": "hipotesis",
+     "describe": "Usa el perímetro entero como suma del largo y el ancho"
+    },
+    "TAL-SIGNO-SUMA-signo-de-la-suma": {
+     "respaldo": "hipotesis",
+     "describe": "Pone la suma de las raíces con signo + en x² − sx + p"
+    },
+    "TAL-PRODUCTO-cruza-suma-y-producto": {
+     "respaldo": "hipotesis",
+     "describe": "Cruza la suma y el producto al armar la ecuación"
     }
    },
    "pares": [
@@ -1183,6 +1207,30 @@
     "residuo-sobre-el-siguiente": {
      "respaldo": "hipotesis",
      "describe": "Suma lo que sobra al cuadrado siguiente, no al de k (AT-EXCESO)"
+    },
+    "pg-sin-dividir": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula rⁿ − 1 y no divide entre r − 1 (AT-SIN-DIVIDIR)"
+    },
+    "pg-solo-ultimo": {
+     "respaldo": "hipotesis",
+     "describe": "Responde el último término cuando se pide la suma (AT-ULTIMO)"
+    },
+    "pg-un-termino-mas": {
+     "respaldo": "hipotesis",
+     "describe": "Suma un término de más: cuenta mal hasta dónde llega la lista (AT-NMENOS1)"
+    },
+    "segundo-orden-como-pa": {
+     "respaldo": "hipotesis",
+     "describe": "Trata la sucesión como progresión aritmética con el primer aumento (AT-PRIMER-AUMENTO)"
+    },
+    "segundo-orden-lineal": {
+     "respaldo": "hipotesis",
+     "describe": "Repite el último aumento: supone crecimiento lineal (AT-LINEAL; trampa de San Marcos 2025-I y 2026-I)"
+    },
+    "segundo-orden-n-en-vez-de-n-menos-1": {
+     "respaldo": "hipotesis",
+     "describe": "Usa n y n − 1 en vez de n − 1 y n − 2 en la fórmula (AT-NMENOS1)"
     }
    },
    "pares": [
@@ -3263,6 +3311,18 @@
    "version": "1.2.0",
    "minutos": 16,
    "errores": {
+    "QM-SOBRA-REACCIONA": {
+     "respaldo": "hipotesis",
+     "describe": "Da como sobrante la masa del reactivo en exceso que reacciona, no la que queda"
+    },
+    "ES19-resta-masas": {
+     "respaldo": "parcial",
+     "describe": "Resta las masas de los dos reactivos, como si reaccionaran gramo a gramo"
+    },
+    "ES22-todo-el-exceso": {
+     "respaldo": "parcial",
+     "describe": "Da todo el reactivo en exceso como sobrante, como si no reaccionara nada de él"
+    },
     "IE-POR-ATOMO": {
      "respaldo": "hipotesis",
      "describe": "Cuenta los electrones de un cromo y no los del dicromato entero, que tiene dos"
@@ -4940,6 +5000,30 @@
     "TR11-cambia-x-por-y": {
      "respaldo": "parcial",
      "describe": "Cambia x por y: con el punto bien armado, da la otra razón que usa r"
+    },
+    "TR12-area-con-signo": {
+     "respaldo": "parcial",
+     "describe": "Usa la línea con su signo como altura: el área sale negativa"
+    },
+    "TR11-altura-con-la-otra-linea": {
+     "respaldo": "parcial",
+     "describe": "Mide la altura con el seno donde va el coseno (o al revés)"
+    },
+    "TRCT-AREA-MITAD-sin-dividir": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica base por altura y no divide entre 2"
+    },
+    "TRCT-INVIERTE-no-invierte": {
+     "respaldo": "hipotesis",
+     "describe": "Al multiplicar por un negativo no invierte el orden de los extremos"
+    },
+    "TRCT-RANGO-toda-la-vuelta": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la línea entre −1 y 1, como en toda la vuelta, y no el tramo del cuadrante"
+    },
+    "TRCT-BORDE-intervalo-cerrado": {
+     "respaldo": "hipotesis",
+     "describe": "Incluye los extremos, que dentro del cuadrante no se alcanzan"
     }
    },
    "pares": [

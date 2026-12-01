@@ -1861,28 +1861,36 @@
       "aritmetica.magnitudes-proporcionales"
      ],
      "plantillas": [
+      "estequiometria-practica",
+      "soluciones-meq-ppm",
+      "estequiometria-admision",
       "estequiometria-limitante",
       "limitante-particulas",
-      "rendimiento-pureza",
-      "soluciones-meq-ppm",
-      "estequiometria-admision"
+      "rendimiento-pureza"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/quimica/estequiometria.js",
       "requiere": [
+       "/plantillas/balance-reacciones/motor.js",
+       "/plantillas/mol-composicion/motor.js",
+       "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/barra-porcentaje.js",
-       "/nucleo/kit/piezas/quim-fichas.js"
+       "/nucleo/kit/piezas/quim-fichas.js",
+       "/nucleo/kit/piezas/quim-reaccion.js",
+       "/nucleo/kit/piezas/quim-estequio.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
+       "razon-molar": "La ecuación cuenta moles",
        "via-de-los-moles": "De gramos a gramos, por moles",
-       "reactivo-limitante": "El que se acaba primero",
-       "pureza-rendimiento": "Pureza y rendimiento recortan",
-       "masa-equivalente": "Equivalente: lo que se intercambia"
+       "reactivo-limitante": "El reactivo que se acaba primero",
+       "exceso": "Lo que se forma y sobra",
+       "pureza-rendimiento": "Pureza y rendimiento",
+       "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 24
+      "terminos": 46
      }
     },
     {
@@ -2512,7 +2520,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 47
+      "terminos": 46
      }
     }
    ]
@@ -2704,7 +2712,7 @@
        "radicales": "La raíz cuadrada es un lado",
        "exponente-fraccionario": "La raíz es un exponente fraccionario"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/algebra/exponentes-y-productos-notables.js"
     },
@@ -2788,6 +2796,7 @@
       "algebra.productos-notables"
      ],
      "plantillas": [
+      "ecuaciones-cuadraticas-practica",
       "traductor-enunciados",
       "sistemas-ecuaciones"
      ],
@@ -2797,17 +2806,19 @@
        "/nucleo/kit/piezas/balanza.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-tabla.js"
+       "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/alg-taller.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "balanza": "Lo mismo en los dos platillos",
-       "dividir-entre-x": "Antes de dividir, revisa x = 0",
-       "discriminante": "El discriminante cuenta los cortes",
-       "suma-producto": "Suma y producto sin resolver",
-       "planteo": "La letra es un número"
+       "balanza": "Ecuación de primer grado",
+       "planteo": "Plantear una ecuación",
+       "dividir-entre-x": "Producto igual a cero",
+       "completar-cuadrado": "Completar el cuadrado",
+       "discriminante": "El discriminante",
+       "suma-producto": "Suma y producto de raíces"
       },
-      "terminos": 31
+      "terminos": 42
      }
     },
     {
@@ -3066,7 +3077,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3125,7 +3136,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 72
+      "terminos": 76
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -4555,29 +4566,28 @@
       "aritmetica.cuatro-operaciones"
      ],
      "plantillas": [
-      "sucesiones",
-      "estadistica-datos",
-      "numeros-sucesiones"
+      "sucesiones-series",
+      "numeros-sucesiones",
+      "sucesiones"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/sucesiones-y-series.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-fichas.js",
-       "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/arit-tiras.js",
+       "/nucleo/kit/piezas/arit-sucesion.js",
        "/nucleo/kit/piezas/arit-tabla.js",
-       "/plantillas/sucesiones/motor.js",
+       "/nucleo/kit/piezas/arit-fichas.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "progresion-aritmetica": "Cada fila agrega lo mismo",
-       "suma-rectangulo": "La suma es medio rectángulo",
-       "progresion-geometrica": "Cada término multiplica por r",
+       "progresion-aritmetica": "El término de lugar n",
+       "suma-rectangulo": "Sumar una progresión aritmética",
+       "sumas-notables": "Sumas notables y el signo Σ",
        "diferencias": "Diferencias que se vuelven constantes",
+       "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
-      "terminos": 21
+      "terminos": 37
      }
     },
     {
@@ -5996,7 +6006,8 @@
       "Líneas seno y coseno",
       "Líneas tangente y cotangente",
       "Líneas secante y cosecante",
-      "Variación de las líneas por cuadrante"
+      "Variación de las líneas por cuadrante",
+      "Áreas en la circunferencia trigonométrica"
      ],
      "universidades": {
       "uni": {
@@ -6018,23 +6029,26 @@
       "trigonometria.reduccion-al-primer-cuadrante"
      ],
      "plantillas": [
-      "circunferencia-trig",
-      "trig-extremos"
+      "trig-circunferencia",
+      "circunferencia-trig"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/circunferencia-trigonometrica.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "arcos-reales": "Cada número es un arco",
+       "arcos-reales": "Cada número real es un arco",
        "lineas-seno-coseno": "Seno y coseno con signo",
        "lineas-tangente-cotangente": "Tangente y cotangente: dos rectas",
        "lineas-secante-cosecante": "Secante y cosecante: los cortes",
-       "variacion-cuadrantes": "Crecer es subir con signo"
+       "variacion-cuadrantes": "Cómo varía cada línea",
+       "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 38
+      "terminos": 63
      }
     },
     {
@@ -8937,7 +8951,8 @@
    ],
    "rehacer": [
     "trigonometria.angulos-en-posicion-normal",
-    "trigonometria.reduccion-al-primer-cuadrante"
+    "trigonometria.reduccion-al-primer-cuadrante",
+    "trigonometria.circunferencia-trigonometrica"
    ]
   },
   "clasificar-reacciones": {
@@ -9450,6 +9465,30 @@
     "aritmetica.numeros-primos-y-divisores"
    ]
   },
+  "ecuaciones-cuadraticas-practica": {
+   "id": "ecuaciones-cuadraticas-practica",
+   "titulo": "Ecuaciones de primer y segundo grado",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.ecuaciones-lineales-y-cuadraticas"
+   ],
+   "url": "#/practica/ecuaciones-cuadraticas-practica",
+   "ideas": [
+    "balanza",
+    "planteo",
+    "dividir-entre-x",
+    "completar-cuadrado",
+    "discriminante",
+    "suma-producto"
+   ],
+   "papel": "/plantillas/ecuaciones-cuadraticas-practica/papel.json",
+   "archivos": [
+    "/plantillas/ecuaciones-cuadraticas-practica/generador.js",
+    "/plantillas/ecuaciones-cuadraticas-practica/papel.json"
+   ]
+  },
   "ecuaciones-polinomiales": {
    "id": "ecuaciones-polinomiales",
    "titulo": "Raíces y coeficientes de una ecuación",
@@ -9615,8 +9654,7 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "aritmetica.estadistica",
-    "aritmetica.sucesiones-y-series"
+    "aritmetica.estadistica"
    ],
    "url": "#/practica/estadistica-datos",
    "papel": "/plantillas/estadistica-datos/papel.json",
@@ -9660,6 +9698,9 @@
    "archivos": [
     "/plantillas/estequiometria-admision/generador.js",
     "/plantillas/estequiometria-admision/papel.json"
+   ],
+   "rehacer": [
+    "quimica.estequiometria"
    ]
   },
   "estequiometria-limitante": {
@@ -9676,6 +9717,31 @@
    "archivos": [
     "/plantillas/estequiometria-limitante/generador.js",
     "/plantillas/estequiometria-limitante/papel.json"
+   ],
+   "rehacer": true
+  },
+  "estequiometria-practica": {
+   "id": "estequiometria-practica",
+   "titulo": "Estequiometría",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.estequiometria"
+   ],
+   "url": "#/practica/estequiometria-practica",
+   "ideas": [
+    "razon-molar",
+    "via-de-los-moles",
+    "reactivo-limitante",
+    "exceso",
+    "pureza-rendimiento",
+    "masa-equivalente"
+   ],
+   "papel": "/plantillas/estequiometria-practica/papel.json",
+   "archivos": [
+    "/plantillas/estequiometria-practica/generador.js",
+    "/plantillas/estequiometria-practica/papel.json"
    ]
   },
   "exponenciales-logaritmos": {
@@ -10784,7 +10850,8 @@
     "/plantillas/limitante-particulas/index.html",
     "/plantillas/limitante-particulas/motor.js",
     "/plantillas/limitante-particulas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "liquidos-y-solidos": {
    "id": "liquidos-y-solidos",
@@ -11937,7 +12004,8 @@
     "/plantillas/rendimiento-pureza/index.html",
     "/plantillas/rendimiento-pureza/motor.js",
     "/plantillas/rendimiento-pureza/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "resumen-sintesis": {
    "id": "resumen-sintesis",
@@ -12480,6 +12548,9 @@
    "archivos": [
     "/plantillas/sistemas-ecuaciones/generador.js",
     "/plantillas/sistemas-ecuaciones/papel.json"
+   ],
+   "rehacer": [
+    "algebra.ecuaciones-lineales-y-cuadraticas"
    ]
   },
   "solidos": {
@@ -12533,6 +12604,9 @@
    "archivos": [
     "/plantillas/soluciones-meq-ppm/generador.js",
     "/plantillas/soluciones-meq-ppm/papel.json"
+   ],
+   "rehacer": [
+    "quimica.estequiometria"
    ]
   },
   "sucesiones": {
@@ -12554,7 +12628,32 @@
     "/plantillas/sucesiones/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.razonamiento-inductivo"
+    "razonamiento-matematico.razonamiento-inductivo",
+    "aritmetica.sucesiones-y-series"
+   ]
+  },
+  "sucesiones-series": {
+   "id": "sucesiones-series",
+   "titulo": "La gradería y la cadena",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.sucesiones-y-series"
+   ],
+   "url": "#/practica/sucesiones-series",
+   "ideas": [
+    "progresion-aritmetica",
+    "suma-rectangulo",
+    "sumas-notables",
+    "diferencias",
+    "progresion-geometrica",
+    "suma-infinita"
+   ],
+   "papel": "/plantillas/sucesiones-series/papel.json",
+   "archivos": [
+    "/plantillas/sucesiones-series/generador.js",
+    "/plantillas/sucesiones-series/papel.json"
    ]
   },
   "sustancias-mezclas": {
@@ -12878,6 +12977,9 @@
     "/plantillas/traductor-enunciados/index.html",
     "/plantillas/traductor-enunciados/motor.js",
     "/plantillas/traductor-enunciados/papel.json"
+   ],
+   "rehacer": [
+    "algebra.ecuaciones-lineales-y-cuadraticas"
    ]
   },
   "transformaciones-trig": {
@@ -12993,6 +13095,30 @@
     "/plantillas/trig-arco-sector/papel.json"
    ]
   },
+  "trig-circunferencia": {
+   "id": "trig-circunferencia",
+   "titulo": "Circunferencia trigonométrica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.circunferencia-trigonometrica"
+   ],
+   "url": "#/practica/trig-circunferencia",
+   "ideas": [
+    "arcos-reales",
+    "lineas-seno-coseno",
+    "lineas-tangente-cotangente",
+    "lineas-secante-cosecante",
+    "variacion-cuadrantes",
+    "areas-ct"
+   ],
+   "papel": "/plantillas/trig-circunferencia/papel.json",
+   "archivos": [
+    "/plantillas/trig-circunferencia/generador.js",
+    "/plantillas/trig-circunferencia/papel.json"
+   ]
+  },
   "trig-ecuaciones": {
    "id": "trig-ecuaciones",
    "titulo": "Ecuaciones trigonométricas en un intervalo",
@@ -13017,7 +13143,6 @@
    "version": "0.1.0",
    "unidades": [
     "trigonometria.funciones-trigonometricas",
-    "trigonometria.circunferencia-trigonometrica",
     "trigonometria.identidades-fundamentales"
    ],
    "url": "#/practica/trig-extremos",

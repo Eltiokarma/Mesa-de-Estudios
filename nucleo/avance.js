@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 10 (1 dic): Ecuaciones de primer y segundo grado conservó sus cinco ids con la misma Predice (pregunta, correcta
+    // e ids de opción) y sumó `completar-cuadrado` (docs/etapa10/propuesta-algebra.md, decisión 3). Ninguna predicción se
+    // borra; quien terminó las cinco de antes conserva «Ya la estudié».
+    { u: 'algebra.ecuaciones-lineales-y-cuadraticas', p: 'prediccionLC', e: 'estudiadaLC',
+      cambian: [], antes: ['balanza', 'dividir-entre-x', 'discriminante', 'suma-producto', 'planteo'] },
     // Etapa 9 (26 nov): Arreglos numéricos conservó reparto-parejo y suma-magica con la misma pregunta y los mismos ids
     // de opción; vertices-dos-veces cambió su Predice (la de antes pasó a mayor-suma) y sumó mayor-suma, producto-magico y
     // piramide-de-sumas (docs/etapa9/propuesta-razonamiento-matematico.md, decisión 3).
@@ -199,6 +204,12 @@
     { u: 'quimica.reacciones-y-balance', p: 'prediccionRQ', e: 'estudiadaRQ',
       cambian: ['indicios', 'clasificar', 'ion-electron'],
       antes: ['indicios', 'clasificar', 'tanteo', 'oxida-reduce', 'ion-electron'] },
+    // Etapa 10 (1 dic): Estequiometría conservó sus cuatro ids; reactivo-limitante cambió su Predice (via-de-los-moles,
+    // pureza-rendimiento y masa-equivalente conservan pregunta e ids de opción) y sumó razon-molar y exceso
+    // (docs/etapa10/propuesta-quimica.md, decisión 4).
+    { u: 'quimica.estequiometria', p: 'prediccionEQ', e: 'estudiadaEQ',
+      cambian: ['reactivo-limitante'],
+      antes: ['via-de-los-moles', 'reactivo-limitante', 'pureza-rendimiento', 'masa-equivalente'] },
     // Etapa 8 (19 nov): Números racionales conservó sus cinco ids y sumó del-resto. Cuatro cambiaron su Predice;
     // exacto-periodico conserva la pregunta y la correcta, pero cambió dos distractores (docs/etapa8/propuesta-aritmetica.md,
     // decisión 10): también se vuelve a preguntar.
@@ -232,6 +243,11 @@
     // decisión 9).
     { u: 'aritmetica.potenciacion-y-radicacion', p: 'prediccionPR', e: 'estudiadaPR',
       cambian: ['perfectos', 'exclusion', 'raiz-entera'], antes: ['perfectos', 'exclusion', 'raiz-entera', 'aproximadas'] },
+    // Etapa 10 (1 dic): Sucesiones y series conservó sus cinco ids, los cinco con otra Predice, y sumó sumas-notables
+    // (docs/etapa10/propuesta-aritmetica.md, decisión 8).
+    { u: 'aritmetica.sucesiones-y-series', p: 'prediccionSS', e: 'estudiadaSS',
+      cambian: ['progresion-aritmetica', 'suma-rectangulo', 'progresion-geometrica', 'diferencias', 'suma-infinita'],
+      antes: ['progresion-aritmetica', 'suma-rectangulo', 'progresion-geometrica', 'diferencias', 'suma-infinita'] },
     // Etapa 9 (26 nov): Cohesión y coherencia conservó sus cuatro ids, los cuatro con otra Predice, y sumó incluir
     // (docs/etapa9/propuesta-verbal.md, decisión 8).
     { u: 'razonamiento-verbal.cohesion-y-coherencia', p: 'prediccionCH', e: 'estudiadaCH',
@@ -252,6 +268,11 @@
     // circuncentro, incentro, ortocentro y excentro, nuevas) (docs/etapa9/propuesta-geometria.md, decisión 3).
     { u: 'geometria.puntos-notables', p: 'prediccionPNT', e: 'estudiadaPNT',
       cambian: ['baricentro', 'euler'], antes: ['baricentro', 'centros', 'euler'] },
+    // Etapa 10 (1 dic): Circunferencia trigonométrica conservó sus cinco ids con otro objeto y otras opciones en Predice
+    // (la de la idea 1 sin las marcas que la delataban) y sumó areas-ct (docs/etapa10/propuesta-trigonometria.md, §9).
+    { u: 'trigonometria.circunferencia-trigonometrica', p: 'prediccionCT', e: 'estudiadaCT',
+      cambian: ['arcos-reales', 'lineas-seno-coseno', 'lineas-tangente-cotangente', 'lineas-secante-cosecante', 'variacion-cuadrantes'],
+      antes: ['arcos-reales', 'lineas-seno-coseno', 'lineas-tangente-cotangente', 'lineas-secante-cosecante', 'variacion-cuadrantes'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

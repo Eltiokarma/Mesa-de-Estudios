@@ -46,7 +46,8 @@
     // 19 nov (etapa 7, docs/etapa7/propuesta-algebra.md, decisión 9): el generador sale de Factorización (daba Cardano-Vieta
     // y bicuadradas en su examen); su tipo divisores (una raíz racional no entera) es de Ecuaciones polinomiales.
     'ecuaciones-polinomiales': todo(AL + 'ecuaciones-polinomiales', ['parametro', 'vieta', 'caja', 'conjugada', 'multiple', 'bicuadrada', 'igualar', 'divisores']),
-    'estadistica-datos': todo(AR + 'estadistica', ['varianza', 'central', 'medias', 'reconstruir', 'extremo']),
+    // 1 dic (etapa 10, docs/etapa10/propuesta-aritmetica.md): estadistica-datos deja de servir a Sucesiones y series (la
+    // unidad tiene su práctica sucesiones-series, por idea). Queda solo para Estadística: ya no es mixto y sale de la tabla.
     // El tipo de problema es estequiometría aunque el contexto sea una grasa o una mena.
     'estequiometria-admision': todo(Q + 'estequiometria', ['grasa', 'termo', 'hidroxido', 'mineral', 'redox', 'flotacion', 'atomos']),
     // 19 nov (etapa 7, docs/etapa7/propuesta-aritmetica.md): fracciones-problemas deja de servir a MCD y MCM (la unidad
@@ -110,7 +111,9 @@
     'soluciones-meq-ppm': todo(Q + 'soluciones', ['meq', 'igualar', 'ppmGas', 'ppmMasa', 'mezcla', 'jarabe', 'preparar', 'precipitacion', 'masa', 'carbonato', 'volumen', 'volumen-pct']),
     // 19 nov (etapa 7): trig-angulos-verticales dejó «Resolución de triángulos rectángulos» (trae la tangente de una
     // diferencia y medios ángulos) y sirve solo a Arcos compuestos: ya no es mixto y su fila sale.
-    'trig-extremos': { ...todo(T + 'funciones-trigonometricas', ['cuadratica', 'racional', 'puerta', 'senoide']), 'area-ct': T + 'circunferencia-trigonometrica' },
+    // 1 dic (etapa 10, docs/etapa10/propuesta-trigonometria.md, decisión 10): trig-extremos sale de Circunferencia
+    // trigonométrica (la unidad tiene su práctica trig-circunferencia, con áreas por idea); su variante area-ct queda sin unidad.
+    'trig-extremos': todo(T + 'funciones-trigonometricas', ['cuadratica', 'racional', 'puerta', 'senoide']),
     'trig-identidades': { ...todo(T + 'arcos-multiples', ['triple-producto', 'reduccion-doble', 'triangulo-doble', 'maximo', 'acotar', 'cadena']),
       ...todo(T + 'arcos-compuestos', ['condicional', 'terreno']), ...todo(T + 'identidades-fundamentales', ['suma-k', 'cofuncion']) },
     'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },

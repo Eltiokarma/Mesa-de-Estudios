@@ -761,6 +761,20 @@ const V = {
     const k = raiz(N);
     return { correcta: N, errores: { 'suma-los-residuos': d.r + d.re, 'da-la-raiz': k, 'residuo-sobre-el-siguiente': (k + 1) * (k + 1) + d.r } };
   },
+  // ari-41 y ari-42 (1 dic, etapa 10: «Sucesiones y series»; reserva: las formas ya tienen 10 pares). Ítems de la práctica
+  // sucesiones-series (sin motor), verificados aquí recorriendo la sucesión término a término.
+  'ari-41': d => {
+    const r = d.a2 / d.a1, xs = []; for (let x = d.a1; x <= d.ultimo; x *= r) xs.push(x);
+    const S = xs.reduce((u, x) => u + x, 0);
+    return { correcta: S, errores: { 'pg-sin-dividir': S * (r - 1), 'pg-solo-ultimo': d.ultimo, 'pg-un-termino-mas': S + d.ultimo * r } };
+  },
+  'ari-42': d => {
+    const t = d.terminos.slice(), dd = (t[2] - t[1]) - (t[1] - t[0]); let dif = t[t.length - 1] - t[t.length - 2];
+    while (t.length < d.n + 1) { dif += dd; t.push(t[t.length - 1] + dif); }
+    const d1 = t[1] - t[0], ult = t[3] - t[2];
+    return { correcta: t[d.n - 1], errores: { 'segundo-orden-como-pa': t[0] + (d.n - 1) * d1, 'segundo-orden-lineal': t[3] + (d.n - 4) * ult,
+      'segundo-orden-n-en-vez-de-n-menos-1': t[0] + d.n * d1 + dd * d.n * (d.n - 1) / 2 } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;
@@ -869,6 +883,17 @@ const V = {
     const k = ks[0];
     return { correcta: comb(d.n, k) * d.c ** k, errores: { 'TAL-BN-SINC-olvida-el-numero-de-b': comb(d.n, k), 'BLO-no-eleva-el-numero': comb(d.n, k) * d.c, 'IDX-usa-k-menos-uno': comb(d.n, k - 1) * d.c ** (k - 1) } }; },
 
+  // lc-01 y lc-02 (reserva, 1 dic, etapa 10 de álgebra: «Ecuaciones de primer y segundo grado»; las formas ya tienen 10
+  // pares). La plantilla ecuaciones-cuadraticas-practica no tiene motor: se rehace aquí. lc-01: cada unidad deja pv − cu y
+  // se paga el fijo F: (pv − cu)n − F = G. lc-02: el largo y el ancho suman P/2 y multiplican A; se buscan por fuerza
+  // bruta (enteros) y se arma x² − (suma)x + producto = 0.
+  'lc-01': d => { const mg = d.pv - d.cu;
+    return { correcta: (d.G + d.F) / mg, errores: { 'TAL-COSTO-FIJO-olvida-el-fijo': d.G / mg, 'TAL-COSTO-FIJO-resta-el-fijo': (d.G - d.F) / mg, 'TAL-PIDE-divide-entre-el-precio': (d.G + d.F) / d.pv } }; },
+  'lc-02': d => { const lados = []; for (let w = 1; w <= d.P; w++) for (let l = w; l <= d.P; l++) if (2 * (l + w) === d.P && l * w === d.A) lados.push([l, w]);
+    if (lados.length !== 1) throw new Error('lc-02: el terreno debe ser uno solo');
+    const [l, w] = lados[0], ec = (s, p, signo = '−') => `x² ${signo} ${s}x + ${p} = 0`;
+    return { correcta: ec(l + w, l * w), errores: { 'TAL-PERIMETRO-usa-el-perimetro': ec(d.P, d.A), 'TAL-SIGNO-SUMA-signo-de-la-suma': ec(l + w, l * w, '+'), 'TAL-PRODUCTO-cruza-suma-y-producto': ec(l * w, l + w) } }; },
+
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
   // geo-05, de Relaciones métricas, volvió a las formas el 18 nov en el lugar que dejó geo-13).
@@ -971,6 +996,16 @@ const V = {
     return { correcta: v, errores: { 'TR15-olvida-el-menos-de-menos-theta': -v, 'TR14-cambia-a-coseno': cof, 'TR14-TR15-coseno-sin-el-menos': -cof } }; },
   'tri-19': d => { const f = Math.atan(d.t), v = Math.tan(Math.PI / 2 + f);
     return { correcta: v, errores: { 'TR14-conserva-la-tangente': -Math.tan(f), 'TR12-sin-signo': -v, 'TR14-TR12-conserva-y-sin-signo': Math.tan(f) } }; },
+  // tri-20 y tri-21 (reserva, 1 dic, etapa 10: «Circunferencia trigonométrica»). Cuentas aparte, con Math: tri-20, el
+  // área de O, B(0, 1) y P con la fórmula del cordón; tri-21, el intervalo de a · f(θ) + b por un barrido de 0,1° del cuadrante.
+  'tri-20': d => { const R = d.g * Math.PI / 180, x = Math.cos(R), y = Math.sin(R), area = Math.abs(0 * 1 - 0 * 0 + 0 * y - x * 1 + x * 0 - 0 * y) / 2;
+    return { correcta: area, errores: { 'TR12-area-con-signo': -area, 'TR11-altura-con-la-otra-linea': Math.abs(y) / 2, 'TRCT-AREA-MITAD-sin-dividir': 2 * area } }; },
+  'tri-21': d => { const F = d.fn === 'sen' ? Math.sin : Math.cos, vs = [];
+    for (let i = 1; i < 900; i++) vs.push(d.a * F((90 * (d.q - 1) + i / 10) * Math.PI / 180) + d.b);
+    const lo = Math.round(Math.min(...vs)), hi = Math.round(Math.max(...vs)), A = Math.abs(d.a), m = s => String(s).replace('-', '−');
+    const ls = []; for (let i = 1; i < 900; i++) ls.push(F((90 * (d.q - 1) + i / 10) * Math.PI / 180));
+    const l0 = Math.round(Math.min(...ls)), l1 = Math.round(Math.max(...ls));
+    return { correcta: `⟨${m(lo)}; ${m(hi)}⟩`, errores: { 'TRCT-INVIERTE-no-invierte': `⟨${m(A * l0 + d.b)}; ${m(A * l1 + d.b)}⟩`, 'TRCT-RANGO-toda-la-vuelta': `⟨${m(d.b - A)}; ${m(d.b + A)}⟩`, 'TRCT-BORDE-intervalo-cerrado': `[${m(lo)}; ${m(hi)}]` } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1013,6 +1048,13 @@ const V = {
   'qui-24': d => { const x = motor('balance-reacciones').ionElectron(d.ox, d.red, 'acido');
     const coef = (t, f) => { for (const l of t.split(' -> ')) for (const y of l.split(' + ')) { const m = y.match(/^([\d.]*)(.*)$/); if (m[2] === f) return m[1] ? +m[1] : 1; } return 0; };
     return { correcta: x.coef(d.ox[0]), errores: { 'IE-POR-ATOMO': coef(x.errores.porAtomo.texto, d.ox[0]), 'IE-SIN-IGUALAR': coef(x.errores.sinIgualar.texto, d.ox[0]), 'IE-COEF-H': x.coef('H^+') } }; },
+
+  // qui-25 (reserva, 1 dic, etapa 10: «Estequiometría»): las masas molares salen del motor de mol-composicion; el limitante
+  // es el de menor n/ν; sobra lo que había del otro menos lo que reacciona. Los errores: dar lo que reacciona, restar las
+  // masas de los reactivos y dar todo el reactivo en exceso.
+  'qui-25': d => { const MM = motor('mol-composicion'), [[ca, A], [cb, B]] = d.r, [mA, mB] = d.m, va = mA / MM.masaMolar(A).valor / ca, vb = mB / MM.masaMolar(B).valor / cb;
+    const v = Math.min(va, vb), [cE, E, mE] = va < vb ? [cb, B, mB] : [ca, A, mA], reac = cE * v * MM.masaMolar(E).valor;
+    return { correcta: mE - reac, errores: { 'QM-SOBRA-REACCIONA': reac, 'ES19-resta-masas': Math.abs(mA - mB), 'ES22-todo-el-exceso': mE } }; },
 
   // fis-23 y fis-24 (reserva, 19 nov, etapa 5 de física: «Movimiento parabólico»). El tiempo de caída lo da el motor de
   // tiro-parabolico (proyectil); la distancia al origen con x = x₀ + a·t e y = t² se recalcula aquí, con Pitágoras.
