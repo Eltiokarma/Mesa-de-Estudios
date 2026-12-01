@@ -54,6 +54,8 @@
   'use strict';
   const ID = 'ecuaciones-polinomiales';
   const FA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';
+  // AL15 (dividir entre x y perder x = 0): documentado en cuadráticas, 29 de 42 ingresantes chilenos (Aguerrea y otros,
+  // 2022; ficha BA14 del encargo 3, resumida en el catálogo FA). En grado 3 o más es transferencia: parcial.
   const FM = 'docs/investigacion/matematica-avanzada-ideas-erroneas.md';
   const v = P.v;
   const COMBOS = [
@@ -465,7 +467,7 @@
     const disc = b * b + 4 * k, rd = Math.round(Math.sqrt(Math.max(disc, 0)));
     const kMal = disc >= 0 && rd * rd === disc && (b + rd) % 2 === 0 && -k !== k ? conjunto([0, (-b - rd) / 2, (-b + rd) / 2]) : null;
     const errores = [
-      err('AL15', conjunto([p, q]), `Dividiste entre x y perdiste la solución x = 0. En x(${poli([1, b, k])}) = 0 cada factor da soluciones: x = 0 también cumple P(0) = ${n2(d)}.`, 'hipotesis', FA),
+      err('AL15', conjunto([p, q]), `Dividiste entre x y perdiste la solución x = 0. En x(${poli([1, b, k])}) = 0 cada factor da soluciones: x = 0 también cumple P(0) = ${n2(d)}.`, 'parcial', FA),
       err('raices-signo-cambiado', conjunto([0, -p, -q]), 'Cambiaste el signo de las raíces al leerlas de los factores: (x − a) = 0 da x = a, no x = −a.'),
       err('agrega-raiz-de-P', conjunto([0, p, q, r]), `Agregaste x = ${n2(r)}, que es raíz de P(x) = 0. Ahí P vale 0, no ${n2(d)}.`),
       kMal ? err('parametro-signo', kMal, 'Despejaste k con el signo cambiado. Revisa: al reemplazar la raíz dada, P debe dar 0.') : null,
