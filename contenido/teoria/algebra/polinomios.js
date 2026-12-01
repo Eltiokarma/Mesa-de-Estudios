@@ -796,6 +796,8 @@
   const cuentaV = (cs, k) => { const n = cs.length - 1; return cs.map((c, i) => c * k ** (n - i)).filter((v, i) => cs[i] !== 0); };
   const sumaTxt = vs => vs.map((v, i) => (i ? (v < 0 ? ` − ${f(-v)}` : ` + ${f(v)}`) : f(v))).join('');
 
+  // El término de x al reemplazar: «−(−2) = 2», «3 · (−2) = −6».
+  const lineal = (c, k) => `${c === 1 ? '' : c === -1 ? '−' : f(c) + ' · '}(${f(k)}) = ${f(c * k)}`;
   // Ahora tú 1: evaluar con un número negativo.
   function casoNegativo(r, grado = 3) {
     const cs = [grado === 3 ? r.noCero(-3, 3) : 0, grado === 3 ? r.ent(-4, 4) : r.noCero(-3, 3), r.noCero(-4, 4), r.ent(-6, 6)], k = r.uno([-1, -2, -3]);
@@ -808,7 +810,11 @@
       opciones: ops([
         { id: 'c', texto: f(bien), correcta: true },
         { id: 'par', texto: f(parMal), error: 'PO15', siFuera: `Bien el reemplazo. Pero una potencia par de un negativo es positiva: (${f(k)})² = ${k * k}.` },
-        { id: 'impar', texto: f(imparMal), error: 'TAL-IMPAR-POS', siFuera: `Bien la potencia par. Pero una potencia impar de un negativo es negativa: (${f(k)})³ = ${f(k ** 3)}.` },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-022): el siFuera sigue los términos impares que de verdad tiene P. Con grado 2 no hay cubo:
+        // en x² − x + 6, P(−2) = 4 + 2 + 6 = 12, y el 8 sale de cambiarle el signo al término de x.
+        { id: 'impar', texto: f(imparMal), error: 'TAL-IMPAR-POS', siFuera: grado === 3
+          ? `Bien la potencia par. Pero una potencia impar de un negativo es negativa: (${f(k)})³ = ${f(k ** 3)}, y en el término de x, ${lineal(cs[2], k)}.`
+          : `Bien el cuadrado. Pero en el término de x, el ${f(k)} entra con su signo: ${lineal(cs[2], k)}.` },
         { id: 'opuesto', texto: f(evaluar(cs, -k)), error: 'TAL-SIGNO-X', siFuera: `Ese es P(${f(-k)}). El número entra con su signo: x vale ${f(k)}.` },
         { id: 'p1', texto: f(evaluar(cs, 1)), error: 'PO7', siFuera: 'Esa es la suma de los coeficientes, P(1). Aquí x vale otro número.' },
       ]),
@@ -1474,7 +1480,9 @@
     regla: {
       texto: 'El grado de un término suma los exponentes de sus letras. El grado absoluto (GA) es el mayor de esos grados; GR(x), el mayor exponente de x.',
       ecuacion: ['GA = máx(', { llave: [{ sub: ['g', '1'] }, '; ', { sub: ['g', '2'] }, '; …'], nota: 'grado de cada término', color: 'c-f' }, ')', SEP, 'GR(x) = ', { llave: ['mayor exponente de x'], nota: 'una sola letra', color: 'c-f' }],
-      condicion: 'los exponentes de las letras son enteros mayores o iguales que 0; el coeficiente no cuenta.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-020): 0x⁵ + x y x³ − x³ + x tienen grado 1. Primero se reducen los semejantes y solo cuentan
+      // los términos con coeficiente distinto de 0; el tamaño o el signo del coeficiente no cambian el grado.
+      condicion: 'ya se redujeron los términos semejantes y cada coeficiente es distinto de 0. Los exponentes de las letras son enteros mayores o iguales que 0, y el valor del coeficiente no cuenta.',
       voz: 'Dentro del término se suma; entre términos, se elige el mayor.',
       dibujo: ME(PRED3, { grado: true, mayor: true, resaltar: 1 }),
     },
