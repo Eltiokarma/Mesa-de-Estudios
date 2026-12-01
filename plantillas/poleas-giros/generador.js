@@ -29,7 +29,8 @@
  *   - Una polea que gira en sentido horario sube la cuerda que cuelga de su lado izquierdo y baja la
  *     del lado derecho.
  * Errores: RME26, RME27, RME28 y RME180–RME185 (docs/investigacion/razonamiento-espacial-ideas-erroneas.md),
- * RM5 (docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md). Todos «hipotesis».
+ * RM5 (docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md). Todos «hipotesis», salvo RME180, «parcial» desde
+ * el 1 dic 2026 (ficha BM12 del encargo 3).
  * Funciones: generar(semilla) → problema; recalcular a mano con p._datos (campos de cada tipo arriba).
  */
 (function (root, fabrica) {
@@ -42,8 +43,12 @@
   'use strict';
   const RME = 'docs/investigacion/razonamiento-espacial-ideas-erroneas.md';
   const RM = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
-  const h = (id, valor, explicacion, fuente = RME) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente });
-  const ht = (id, r, explicacion) => ({ id, clave: r.clave, texto: r.texto, explicacion, respaldo: 'hipotesis', fuente: RME });
+  // Errores reales (1 dic, mesa er-rehacer): RME180 · BM12. Hegarty y Sims (1994), Memory & Cognition 22, experimento 1
+  // (EE. UU., 33 universitarios, sin porcentaje): errores al propagar el giro por una cadena de poleas. Sube a «parcial»;
+  // los demás siguen en «hipotesis».
+  const RESPALDO = { RME180: 'parcial' };
+  const h = (id, valor, explicacion, fuente = RME) => ({ id, valor, explicacion, respaldo: RESPALDO[id] || 'hipotesis', fuente });
+  const ht = (id, r, explicacion) => ({ id, clave: r.clave, texto: r.texto, explicacion, respaldo: RESPALDO[id] || 'hipotesis', fuente: RME });
   const f = x => P.formatear(x, 2);
   const v = P.v;
   const LETRAS = 'ABCDEFGH'.split('');

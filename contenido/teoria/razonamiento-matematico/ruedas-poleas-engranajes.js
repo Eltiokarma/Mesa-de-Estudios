@@ -3,7 +3,8 @@
  * Fuente: docs/teoria/matriz/razonamiento-matematico.json (unidad 12); historia: mecanismo de Anticitera (Freeth y otros, 2006).
  * Precisión: en contacto o con faja coinciden las rapideces del borde; en un mismo eje coinciden las vueltas.
  * Colores (regla 4): rueda A naranja (c-o), rueda B turquesa (c-i), rueda C verde (c-d), la faja rojo (c-h).
- * Compañero: Faro (zorro). Códigos: RM5, RME26, RME27, RME28 (existentes); RMT-RUE-* nuevos (hipótesis).
+ * Compañero: Faro (zorro). Códigos: RM5, RME26, RME27, RME28, RME180 (existentes); RMT-RUE-* nuevos (hipótesis);
+ * RME180, faja abierta leída como invertida, sube a parcial el 1 dic 2026 (ficha BM12).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: saber qué comparten dos ruedas según cómo se unen: dientes que pasan, borde de la faja o el eje.
@@ -202,7 +203,10 @@
           pregunta: `Dos ruedas unidas por una faja ${cruz ? 'cruzada' : 'abierta'}: A tiene ${ra} cm de radio y da ${na} vueltas; B tiene ${rb} cm. ¿Cuántas vueltas da B y hacia dónde?`,
           dibujo: { datos: faja(ra, rb, cruz), estado: {} },
           opciones: opcionesTexto(bien, [
-            { id: 'sent', texto: `${v(nb)}, ${cruz ? 'en el mismo sentido' : 'en sentido contrario'}`, error: 'RME26', siFuera: cruz ? 'La faja cruzada invierte el giro.' : 'La faja abierta conserva el giro.' },
+            // Errores reales (1 dic, mesa er-rehacer): RME180 · BM12 (Hegarty y Sims, 1994), solo con la faja abierta; con la
+            // cruzada sigue RME26 (hipótesis), porque la ficha no se extiende a fajas cruzadas.
+            { id: 'sent', texto: `${v(nb)}, ${cruz ? 'en el mismo sentido' : 'en sentido contrario'}`, error: cruz ? 'RME26' : 'RME180',
+              siFuera: cruz ? 'La faja cruzada invierte el giro.' : 'Las vueltas están bien, pero la faja abierta lleva hacia el mismo lado el borde de arriba de las dos ruedas: giran en el mismo sentido.' },
             { id: 'inv', texto: `${v(rb * na / ra)}, ${cruz ? 'en sentido contrario' : 'en el mismo sentido'}`, error: 'RM5', siFuera: 'La rueda chica gira más; la proporción es inversa.' },
             { id: 'igual', texto: `${v(na)}, ${cruz ? 'en sentido contrario' : 'en el mismo sentido'}`, error: 'RME28', siFuera: 'La faja iguala el largo de borde, no las vueltas.' },
           ]),
