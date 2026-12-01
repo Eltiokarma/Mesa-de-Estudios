@@ -112,7 +112,7 @@ const VARIANTES = ['desarrolla/suma', 'desarrolla/resta', 'terreno/total', 'terr
   'sin-dos/sin2', 'sin-dos/coef', 'suma-dobles', 'coef-resta', 'cometa', 'una-raiz', 'conjugado/raices', 'conjugado/entero', 'cubica',
   'dos-fracciones', 'inverso-rac/suma', 'inverso-rac/resta'];
 // Los códigos son los de la teoría de la unidad, salvo los nuevos (hipótesis, en la cabecera del generador). AL8 y AL9
-// son parciales, como en el informe; AL11 y los demás, hipótesis.
+// son documentados desde el encargo 3 (Aguerrea y otros 2022), como en el informe; AL11 y los demás, hipótesis.
 const NUEVOS = ['TAL-ESQUINA-DOBLE', 'TAL-ESQUINA-LADO', 'TAL-PN-COPIA', 'TAL-PN-CUATRO', 'TAL-DIFCUAD-DOBLE', 'TAL-SXD-CUAD',
   'TAL-XPQ-DOBLE', 'TAL-CV-SINY', 'TAL-CV-SUMA', 'TAL-LEG-SUMA', 'TAL-SEXTA-SUMA', 'TAL-SEXTA-MITAD', 'TAL-SEXTA-OTRO',
   'TAL-CUBO-SEIS', 'TAL-CUBO-SINCUAD', 'TAL-CUBO-MEDIO', 'TAL-CUBO-DOS', 'TAL-CUBO-CRUZA', 'TAL-RD-AREA', 'TAL-RD-LADO',
@@ -140,7 +140,7 @@ test('cada error usa un código de la teoría (o uno de los nuevos) con su respa
   for (let s = 0; s < 1500; s++) for (const a of gen.generar(s).alternativas.filter(x => x.error)) {
     const id = a.error.id;
     assert.ok(deLaTeoria.has(id) || NUEVOS.includes(id), `semilla ${s}: ${id} no es de la teoría`);
-    assert.equal(a.error.respaldo, ['AL8', 'AL9'].includes(id) ? 'parcial' : 'hipotesis', `semilla ${s}: ${id} con respaldo ${a.error.respaldo}`);
+    assert.equal(a.error.respaldo, ['AL8', 'AL9'].includes(id) ? 'documentado' : 'hipotesis', `semilla ${s}: ${id} con respaldo ${a.error.respaldo}`);
     assert.equal(a.error.fuente, /^AL\d/.test(id) ? 'docs/investigacion/algebra-funciones-ideas-erroneas.md' : 'contenido/teoria/algebra/productos-notables.js');
   }
 });

@@ -46,7 +46,7 @@
  * cúbica lleva su ficha de color (n, turquesa, como en exponentes-radicales; nunca junto a b). Ni carmín ni verde.
  * Datos (docs/plan-calidad.md §3, punto 13): las identidades como fórmula general, las áreas y volúmenes, la diagonal del
  * cuadrado; nunca el paso hecho ni la respuesta.
- * Errores: los códigos de la teoría (AL8 y AL9 parciales; AL11 hipótesis, de docs/investigacion/algebra-funciones-
+ * Errores: los códigos de la teoría (AL8 y AL9 documentados desde el encargo 3; AL11 hipótesis, de docs/investigacion/algebra-funciones-
  * ideas-erroneas.md; los TAL-*, hipótesis de diseño de la teoría). Nuevos aquí (hipótesis): TAL-ESQUINA-DOBLE cuenta la
  * esquina en las dos franjas · TAL-ESQUINA-LADO pone el lado de la esquina y no su área · TAL-PN-COPIA repite el
  * coeficiente del medio · TAL-PN-CUATRO quita o suma 4ab en vez de 2ab · TAL-DIFCUAD-DOBLE quita dos esquinas ·
@@ -121,7 +121,10 @@
   const Ta = t => v('a', t), Tb = t => v('b', t), Tm = t => v('M', t), Tu = t => v('U', t), Tn = t => v('n', t), Tr = t => v('R', t);
 
   // ---- Errores: el respaldo sale del código ----
-  const RESPALDO = { AL8: ['parcial', INV], AL9: ['parcial', INV], AL11: ['hipotesis', INV] };
+  // Encargo 3 (1 dic 2026): fichas de docs/investigacion/encargo-3/B-errores-algebra.md, resumidas en el catálogo.
+  // AL8: 18 de 42 (ficha BA04) y AL9: 19 de 42 (ficha BA03) ingresantes a pedagogía en Chile (Aguerrea y otros, 2022).
+  const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
+  const RESPALDO = { AL8: ['documentado', BA], AL9: ['documentado', BA], AL11: ['hipotesis', INV] };
   const de = id => RESPALDO[id] || ['hipotesis', TEO];
   // Error de texto (la clave es el texto, ya canónico): explicar(texto) → explicación.
   function e(id, texto, explicar) {
