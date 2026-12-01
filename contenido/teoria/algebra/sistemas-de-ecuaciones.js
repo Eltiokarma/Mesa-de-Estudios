@@ -168,9 +168,11 @@
       ],
     },
     regla: {
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-013): 0x + 0y = c no es una recta, y los cocientes no sirven si un denominador es 0
+      // (x = 0 y 2x = 1 son paralelas, pero b₁/b₂ es 0/0).
       texto: 'Cada ecuación lineal es una recta. Si se cortan, hay una solución; si son paralelas distintas, ninguna; si son la misma recta, infinitas.',
       ecuacion: [{ llave: [{ frac: [{ sub: ['a', '1'] }, { sub: ['a', '2'] }] }, ' = ', { frac: [{ sub: ['b', '1'] }, { sub: ['b', '2'] }] }], nota: 'misma inclinación' }, ' ≠ ', { llave: [{ frac: [{ sub: ['c', '1'] }, { sub: ['c', '2'] }] }], nota: 'otro corte' }, '  ⇒  paralelas'],
-      condicion: 'una solución es un par (x; y) que cumple las dos ecuaciones a la vez, no solo una de ellas.',
+      condicion: 'en cada ecuación, a y b no son los dos 0, y en los cocientes a₂, b₂ y c₂ no son 0. Una solución es un par (x; y) que cumple las dos ecuaciones a la vez.',
     },
     // Así se resuelve (fase 2): el mismo sistema 2 × 2 de «Ahora tú» (una, ninguna o infinitas), con otras semillas.
     resuelve: {
@@ -669,7 +671,9 @@
     // Lee (fase 2): qué hace no lineal a un sistema y que cada solución es un punto común; no dice cuántos hay en Predice.
     lee: {
       tarjetas: [
-        { titulo: 'Curvas, no solo rectas', texto: ['Un sistema es no lineal si alguna ecuación tiene ', x, '², ', x, y, ' u otra potencia. Su gráfica ya no es una recta: puede ser una parábola, como y = x², o una circunferencia.'] },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-005): ver x² no garantiza una curva: y = x² − x² + x es la recta y = x. Primero se simplifica,
+        // y la tarjeta habla de las curvas de esta idea, no de toda ecuación con potencias.
+        { titulo: 'Curvas, no solo rectas', texto: ['Un sistema es no lineal si alguna ecuación, ya simplificada, tiene ', x, '², ', x, y, ' u otra potencia. En esta idea, esas ecuaciones dibujan curvas: una parábola, como y = x², o una circunferencia.'] },
         { titulo: 'Curvas de todos los días', texto: 'El chorro de agua de una pileta o una pelota lanzada al aire siguen una parábola. Un sistema no lineal pregunta dónde se encuentra una curva así con otra línea.' },
         { titulo: 'Puntos comunes', texto: 'Igual que con dos rectas, cada solución es un punto que está en las dos gráficas a la vez. Para estar seguro, cada par se prueba en las dos ecuaciones.' },
         { titulo: 'Qué mirar al jugar', texto: 'La parábola verde queda fija y la recta roja se mueve. Cuenta los puntos naranjas y busca el momento en que la recta apenas toca la curva.' },
