@@ -32,7 +32,9 @@
   'use strict';
   const ID = 'sentido-contextual';
   const FUENTE = 'docs/investigacion/razonamiento-verbal-ideas-erroneas.md';
-  const RESPALDO = { RV18: 'parcial', RV19: 'parcial', RV20: 'parcial' };
+  // RVS5 (lo figurado leído literal) y RVS7 (una idea cercana por significado) suben a parcial en el encargo 3 (1 dic 2026,
+  // ficha BV03: Minedu, ECE 2016, 2.º de secundaria).
+  const RESPALDO = { RV18: 'parcial', RV19: 'parcial', RV20: 'parcial', RVS5: 'parcial', RVS7: 'parcial' };
   const err = (id, explicacion) => ({ id, explicacion, respaldo: RESPALDO[id] || 'hipotesis', fuente: FUENTE });
   // Las incorrectas que se muestran: k al azar, de modo que la correcta no sea la más larga ni la más corta (lección de
   // la auditoría de Definiciones). Si ninguna mezcla sirve, el banco no cuadra y se lanza un error.
