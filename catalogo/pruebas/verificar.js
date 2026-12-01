@@ -952,6 +952,13 @@ const V = {
     const s = d.AB + d.AC + d.BC, I = [(d.BC * A[0] + d.AC * B[0] + d.AB * C[0]) / s, (d.BC * A[1] + d.AC * B[1] + d.AB * C[1]) / s];
     const af = Math.round(I[0] * 1e6) / 1e6;
     return { correcta: af, errores: { 'GE-IN1': d.AB / 2, 'GE-IN2': s / 2 - d.AC, 'GE-IN3': s / 2 } }; },
+  // rme-01 y rme-02 (1 dic, etapa 10, Relaciones métricas; reserva). geo-relaciones-metricas es un generador sin motor:
+  // aquí se rehacen aparte. rme-01: B en la semicircunferencia de diámetro AC (Tales), con coordenadas. rme-02: una
+  // circunferencia con la secante por su centro y la tangente por Pitágoras con el radio.
+  'rme-01': d => { const m = d.AH, n = d.HC !== undefined ? d.HC : d.AC - d.AH, R = (m + n) / 2, B = [m, Math.sqrt(R * R - (m - R) ** 2)], r6 = x => Math.round(x * 1e6) / 1e6;
+    return { correcta: r6(Math.hypot(B[0], B[1])), errores: { 'GE-RM1': r6(Math.hypot(m + n - B[0], B[1])), GE18: r6(B[1]), GE11: r6(Math.sqrt((m + n) ** 2 - m * m)) } }; },
+  'rme-02': d => { const r = d.AB / 2, OP = d.PA + r, r6 = x => Math.round(x * 1e6) / 1e6;
+    return { correcta: r6(Math.sqrt(OP * OP - r * r)), errores: { 'GE-POT2': r6(Math.sqrt(d.PA * d.AB)), 'GE-POT1': (2 * d.PA + d.AB) / 2, 'GE-SEG-diferencia': d.AB } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;

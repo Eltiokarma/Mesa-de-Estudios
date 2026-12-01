@@ -2881,6 +2881,30 @@
     "GE-IN3": {
      "respaldo": "hipotesis",
      "describe": "Da el semiperímetro entero como tangente"
+    },
+    "GE11": {
+     "respaldo": "parcial",
+     "describe": "Usa Pitágoras sin ángulo recto o con una proyección como si fuera un cateto"
+    },
+    "GE18": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde la altura a la hipotenusa con un cateto, o la toma como promedio de las proyecciones"
+    },
+    "GE-RM1": {
+     "respaldo": "hipotesis",
+     "describe": "Empareja el cateto con la proyección que no lo toca"
+    },
+    "GE-POT1": {
+     "respaldo": "hipotesis",
+     "describe": "Toma la tangente como el promedio de los tramos de la secante"
+    },
+    "GE-POT2": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica el tramo exterior por la cuerda AB en vez de por la secante entera"
+    },
+    "GE-SEG-diferencia": {
+     "respaldo": "parcial",
+     "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"
     }
    },
    "pares": [

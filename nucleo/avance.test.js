@@ -878,3 +878,19 @@ test('Etapa 10, Circunferencia trigonométrica rehecha: predicciones viejas sin 
   A.migrar(nuevo);
   assert.ok(!(nuevo.marcadas || {})[U], 'sin terminar las de antes no gana «Ya la estudié»');
 });
+
+// 1 dic (etapa 10): Relaciones métricas, rehecha con sus seis ids y otra Predice en cada uno; no sumó ideas.
+test('Etapa 10, Relaciones métricas rehecha: las seis predicciones viejas sin huella se borran una vez; las ideas siguen hechas', () => {
+  const U = 'geometria.relaciones-metricas';
+  const ideas = ['triangulo-rectangulo', 'euclides', 'stewart', 'heron', 'potencia', 'ptolomeo'];
+  const est = { avanceV: 1, teoria: { [U]: { ideas: Object.fromEntries(ideas.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.heron.prediccionDe = 'huella';
+  A.migrar(est);
+  assert.equal(est.prediccionRMT, 1);
+  for (const i of ideas.filter(x => x !== 'heron')) {
+    assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[i].hecha, true, `${i}: sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas.heron.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});

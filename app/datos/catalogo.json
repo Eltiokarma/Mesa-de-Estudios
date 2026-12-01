@@ -4738,7 +4738,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
@@ -4791,7 +4791,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 60
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4843,7 +4843,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 62
+      "terminos": 63
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -4895,7 +4895,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -4948,7 +4948,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 63
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
@@ -5000,7 +5000,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },
@@ -5084,30 +5084,31 @@
      "potencial_visual": "alto",
      "grado": 4,
      "requiere": [
-      "geometria.proporcionalidad-y-semejanza"
+      "geometria.puntos-notables"
      ],
      "plantillas": [
-      "triangulo-estira",
-      "geo-circunferencia-metrica",
       "geo-relaciones-metricas",
+      "geo-circunferencia-metrica",
+      "triangulo-estira",
       "geo-triangulos-notables",
       "geo-proporcionalidad"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/geometria/relaciones-metricas.js",
       "requiere": [
-       "/nucleo/kit/piezas/geo-figura.js"
+       "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/kit/piezas/geo-objeto.js"
       ],
       "ideas": 6,
       "titulos": {
        "triangulo-rectangulo": "La altura y sus proyecciones",
-       "euclides": "Pitágoras corregido: la proyección",
-       "stewart": "Una ceviana: Stewart",
+       "euclides": "Pitágoras sin ángulo recto",
+       "stewart": "El largo de una ceviana",
        "heron": "Área con los tres lados",
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 49
+      "terminos": 81
      }
     },
     {
@@ -5155,7 +5156,7 @@
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -5246,7 +5247,7 @@
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -5296,7 +5297,7 @@
        "segmento-y-corona": "Corona y segmento: restar regiones",
        "trapecio-circular-y-lunulas": "Sumar y restar regiones curvas"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -5350,7 +5351,7 @@
        "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
        "triedro": "Tres caras que cierran"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -10358,14 +10359,22 @@
   },
   "geo-relaciones-metricas": {
    "id": "geo-relaciones-metricas",
-   "titulo": "Relaciones métricas en triángulos y cuadriláteros",
+   "titulo": "Relaciones métricas",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "geometria.relaciones-metricas"
    ],
    "url": "#/practica/geo-relaciones-metricas",
+   "ideas": [
+    "triangulo-rectangulo",
+    "euclides",
+    "stewart",
+    "heron",
+    "potencia",
+    "ptolomeo"
+   ],
    "papel": "/plantillas/geo-relaciones-metricas/papel.json",
    "archivos": [
     "/plantillas/geo-relaciones-metricas/generador.js",
@@ -10469,7 +10478,8 @@
     "/plantillas/geo-triangulos-notables/papel.json"
    ],
    "rehacer": [
-    "geometria.puntos-notables"
+    "geometria.puntos-notables",
+    "geometria.relaciones-metricas"
    ]
   },
   "geo-troncos-prismas": {

@@ -268,6 +268,10 @@
     // circuncentro, incentro, ortocentro y excentro, nuevas) (docs/etapa9/propuesta-geometria.md, decisión 3).
     { u: 'geometria.puntos-notables', p: 'prediccionPNT', e: 'estudiadaPNT',
       cambian: ['baricentro', 'euler'], antes: ['baricentro', 'centros', 'euler'] },
+    // Etapa 10 (1 dic): Relaciones métricas conservó sus seis ids, los seis con otra Predice, sin sumar ideas
+    // (docs/etapa10/propuesta-geometria.md, decisión 3): «Ya la estudié» no se toca.
+    { u: 'geometria.relaciones-metricas', p: 'prediccionRMT',
+      cambian: ['triangulo-rectangulo', 'euclides', 'stewart', 'heron', 'potencia', 'ptolomeo'] },
     // Etapa 10 (1 dic): Circunferencia trigonométrica conservó sus cinco ids con otro objeto y otras opciones en Predice
     // (la de la idea 1 sin las marcas que la delataban) y sumó areas-ct (docs/etapa10/propuesta-trigonometria.md, §9).
     { u: 'trigonometria.circunferencia-trigonometrica', p: 'prediccionCT', e: 'estudiadaCT',
