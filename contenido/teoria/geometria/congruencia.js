@@ -1236,6 +1236,27 @@
     }
     throw new Error('casoOrden sin caso');
   }
+  // Tipo 5: un segmento interior (de un vértice al punto medio del lado de enfrente) y su pareja en la copia.
+  // Errores reales (1 dic, mesa er-nuevas): GE-CON74 · BG03. Pasar la congruencia de los triángulos a lo que se traza
+  // adentro sin revisar las parejas. Krajcevski y Sears (2019), EE. UU., 16 futuros profesores: 12 de 16 dieron por
+  // iguales las áreas de dos cuadrados inscritos en triángulos congruentes, puestos de otro modo (cifra extranjera, con
+  // justificaciones distintas). Aquí es una transferencia: el segmento al punto medio en vez del cuadrado inscrito.
+  // Cuenta rehecha aparte en congruencia.test.js (la pareja de cada letra por su lugar en la congruencia escrita).
+  function casoInterior(r) {
+    for (let i = 0; i < 400; i++) {
+      const perm = r.de(PERM6.slice(1)), k = r.ent(0, 2), len = r.ent(5, 16);
+      const V = 'ABC'[k], L = ['BC', 'AC', 'AB'][k], V2 = perm[k], L2 = ordenar(parDe(perm, L)), Va = 'DEF'[k], La = ['EF', 'DF', 'DE'][k];
+      if (V2 === Va) continue;
+      return { pregunta: `△ABC ≅ △${perm}. El segmento que une ${V} con el punto medio de ${L} mide ${len} cm. ¿Qué segmento de △${perm} mide ${len} cm con seguridad?`,
+        datos: [D_ORDEN2],
+        opciones: [{ id: 'c', texto: `El que une ${V2} con el punto medio de ${L2}`, correcta: true },
+          { id: 'alfa', texto: `El que une ${Va} con el punto medio de ${La}`, error: 'GE-CON3', siFuera: `Buscar la pareja de ${V} está bien, pero ${Va} lo sería si la congruencia fuera △ABC ≅ △DEF. Aquí el orden pone a ${V2} en el lugar de ${V}.` },
+          { id: 'todos', texto: 'Cualquiera de los tres, porque los triángulos son congruentes', error: 'GE-CON74', siFuera: `Ver que los triángulos son congruentes está bien, pero eso iguala solo las partes que se corresponden. El segmento de ${V} va con el de su pareja, ${V2}; los otros dos pueden medir distinto.` },
+          { id: 'nose', texto: 'Ninguno se sabe sin medir el triángulo', error: 'GE-CON18', siFuera: 'Haría falta medir si no fueran congruentes; el orden de las letras ya dice qué segmento va con cuál.' }],
+        solucion: { texto: `Por el orden de las letras, ${V} va con ${V2} y ${L} va con ${L2}. Al poner un triángulo sobre el otro, los dos segmentos coinciden.`, ecuacion: junto(`${V2} → punto medio de ${L2}: ${len} cm`) } };
+    }
+    throw new Error('casoInterior sin caso');
+  }
   // Tipo 1: dos triángulos congruentes en distinta posición, con sus arcos; el lado de la copia frente a un ángulo.
   function casoFrente(r) {
     for (let i = 0; i < 400; i++) {
@@ -1613,7 +1634,7 @@
     ahoraTu: {
       pieza: GO,
       voz: 'Busca la pareja de cada parte por sus marcas o por el orden de las letras.',
-      generar(s) { return conCuatro([casoOrden, casoFrente, casoAngulo, casoCruce, casoIso][s % 5], azar(s + 7), firmasDe(EJ2)); },
+      generar(s) { return conCuatro([casoOrden, casoFrente, casoAngulo, casoCruce, casoIso, casoInterior][s % 6], azar(s + 7), firmasDe(EJ2)); },
     },
   };
 

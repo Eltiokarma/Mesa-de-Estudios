@@ -423,6 +423,11 @@ function rehacer3(i, c) {
       const [, per, ab, bc, ac, pide] = m, med = { AB: ab, BC: bc, AC: ac }, pos = pide.split('').map(x => per.indexOf(x)).sort().join('');
       return `${med[{ '01': 'AB', '12': 'BC', '02': 'AC' }[pos]]} cm`;
     }
+    // er-nuevas (1 dic), BG03: el segmento de V al punto medio de L y su pareja por el orden de las letras.
+    if ((m = /△ABC ≅ △(\w{3})\. El segmento que une ([ABC]) con el punto medio de (\w\w) mide \d+ cm/.exec(q))) {
+      const [, per, V, L] = m, par = x => per['ABC'.indexOf(x)];
+      return `El que une ${par(V)} con el punto medio de ${L.split('').map(par).sort().join('')}`;
+    }
     if ((m = /AD y BC se cortan en O, con OA = OD y OB = OC\. Si AB = (\d+)x − (\d+) y CD = x \+ (\d+)/.exec(q))) return `${+m[1] * ((+m[3] + +m[2]) / (+m[1] - 1)) - +m[2]} cm`;
     if ((m = /AB = AC\. D y E están en BC, con BD = EC\. Si m∠DAE = (\d+)°/.exec(q))) return `${(180 - +m[1]) / 2}°`;
     // De la figura: el lado o el ángulo con «?» de la copia, su pareja por marcas (arcos o rayitas) y lo de enfrente.
@@ -507,9 +512,9 @@ test('ideas 2 a 6, «Ahora tú»: cuatro opciones distintas, una correcta, tres 
       const re = new RegExp(`(^|[^\\d,])${plano(bien[0].texto).replace(/[.*+?^${}()|[\]\\√]/g, '\\$&')}`);
       // (Si se elige un notable, los datos traen los tres entre los que se elige: molde §4.)
       if (/\d/.test(plano(bien[0].texto)) && !/^\d+° y \d+°$/.test(plano(bien[0].texto))) assert.ok(!c.datos.some(x => re.test(plano(x))), `${d}: los datos traen la respuesta`);
-      tipos.add(s % (i.id === 'base-media' ? 6 : 5));
+      tipos.add(s % (['base-media', 'partes-correspondientes'].includes(i.id) ? 6 : 5));
     }
-    assert.equal(tipos.size, i.id === 'base-media' ? 6 : 5, i.id);
+    assert.equal(tipos.size, ['base-media', 'partes-correspondientes'].includes(i.id) ? 6 : 5, i.id);
   }
 });
 
@@ -604,7 +609,7 @@ function ejercicios(N = 200) {
   const pon = (donde, F, texto, resp) => { const D = datosDe(F); if (D && D.figura) out.push({ donde, D, texto, resp }); };
   def.ideas.forEach((i, n) => {
     i.ejemplos.forEach((e, k) => pon(`${i.id} ejemplo ${k + 1}`, e.figura, plano(e.enunciado), plano(e.respuesta)));
-    const nT = [5, 5, 5, 6, 5, 5][n];
+    const nT = [5, 6, 5, 6, 5, 5][n];
     for (let s = 0; s < N * nT; s++) { const c = i.ahoraTu.generar(s); pon(`${i.id} ahora tú ${s}`, c.dibujo, plano(c.pregunta), plano(c.opciones.find(o => o.correcta).texto)); }
     for (let s = 0; s < N; s++) { const c = i.resuelve.generar(s); pon(`${i.id} resuelve ${s}`, c.dibujo, plano(c.enunciado), plano(c.respuesta)); }
   });
@@ -631,7 +636,7 @@ test('auditoría M2: en una figura a escala, el ángulo pedido no mide la respue
 test('auditoría M3: «Ahora tú» y «Así se resuelve» no repiten un ejemplo de su idea (mismos números y misma pregunta)', () => {
   const firma = t => `${(t.match(/\d+(?:,\d+)?/g) || []).join(' ')}|${((t.match(/¿[^?]*\?/g) || []).pop() || '').replace(/\d+(?:,\d+)?/g, '#')}`;
   def.ideas.forEach((i, n) => {
-    const ejs = new Set(i.ejemplos.map(e => firma(plano(e.enunciado)))), nT = [5, 5, 5, 6, 5, 5][n];
+    const ejs = new Set(i.ejemplos.map(e => firma(plano(e.enunciado)))), nT = [5, 6, 5, 6, 5, 5][n];
     for (let s = 0; s < 200 * nT; s++) assert.ok(!ejs.has(firma(plano(i.ahoraTu.generar(s).pregunta))), `${i.id} ahora tú ${s}: es un ejemplo`);
     for (let s = 0; s < 200; s++) assert.ok(!ejs.has(firma(plano(i.resuelve.generar(s).enunciado))), `${i.id} resuelve ${s}: es un ejemplo`);
   });
@@ -702,7 +707,7 @@ test('auditoría M13 y M15: la mesa de la esquina no dibuja la circunferencia; P
 
 test('auditoría M14: ningún distractor sale de un dato que el ejercicio no da, ni dice «revisa el despeje» o «baricentro»', () => {
   def.ideas.forEach((i, n) => {
-    const nT = [5, 5, 5, 6, 5, 5][n];
+    const nT = [5, 6, 5, 6, 5, 5][n];
     for (let s = 0; s < 200 * nT; s++) {
       const c = i.ahoraTu.generar(s), q = plano(c.pregunta);
       for (const o of c.opciones) assert.doesNotMatch(plano(o.siFuera || ''), /revisa el despeje|baricentro|de otro tema/, `${i.id} ${s}`);
