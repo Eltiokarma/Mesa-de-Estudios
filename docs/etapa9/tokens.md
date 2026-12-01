@@ -220,3 +220,6 @@ contra los límites semanales de los planes.
 | mesa er-rehacer (aritmética y álgebra) | distractores con errores reales | 361 632 | 12 min | 88 herramientas |
 | mesa er-rehacer (geometría y trigonometría) | distractores con errores reales | ver informe | — | — |
 | mesa er-rehacer (razonamiento) | distractores con errores reales | 239 296 | 10 min | 63 herramientas |
+| mesa er-nuevas (ciencias y geometría) | «Ahora tú» nuevos con errores reales | 305 763 | 14 min | 81 herramientas |
+| mesa er-nuevas (aritmética y álgebra) | «Ahora tú» nuevos con errores reales | 344 675 | 15 min | 96 herramientas |
+| mesa er-nuevas (razonamiento) | «Ahora tú» nuevos con errores reales | ver informe | — | — |
