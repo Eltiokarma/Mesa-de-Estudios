@@ -5,7 +5,8 @@
  * Precisión: los datos bastan si hay al menos un caso compatible y todos dan el mismo valor pedido.
  * Colores (regla 4): el valor de antes turquesa (c-i), el de después naranja (c-o), lo que cambia verde (c-d), el eje
  * que engaña rojo (c-h).
- * Compañero: Faro (zorro). Códigos: RMT-TAB-* nuevos (hipótesis).
+ * Compañero: Faro (zorro). Códigos: RMT-TAB-* nuevos (hipótesis); RMP196 (barra leída sin la escala del eje, ficha BM18,
+ * parcial), en el tipo 3 de «Ahora tú» de la idea 1 desde el 1 dic 2026 (mesa er-nuevas).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: leer un gráfico con su escala, contar puntos de un campeonato y decidir si unos datos bastan.
@@ -57,6 +58,45 @@
     return { ancho: 10, alto: 6, lineas: [{ de: [1.6, y0 + 0.05], a: [1.6, 0.4], flecha: true, grosor: 'contorno', color: base ? 'h' : undefined }, { de: [1.5, y0], a: [9.6, y0], grosor: 'contorno' }], poligonos, textos, pie: extra.pie };
   }
   const datosLeer = val => grafico([{ v: 90, color: 'i', rotulo: 'Marzo' }, { v: 100, color: 'o', rotulo: 'Abril' }], val.b, 100);
+  // Errores reales (1 dic, mesa er-nuevas): RMP196 · BM18. Gráfico sin las cifras sobre las barras: el eje empieza en 0,
+  // lleva números de 10 en 10 y una raya cada 5, así que la barra de junio termina entre dos números.
+  function graficoRayas(barras, tope, extra = {}) {
+    const y0 = 7.6, alto = 7, Y = v => y0 - alto * v / tope, lineas = [], textos = [];   // más alto que grafico(): los espacios de 5 se ven
+    for (let v = 5; v <= tope; v += 5) lineas.push({ de: [1.6, Y(v)], a: [7.6, Y(v)], grosor: 'cuadricula' });
+    for (let v = 0; v <= tope; v += 10) textos.push({ x: 1.3, y: Y(v), t: String(v), ancla: 'end' });
+    const poligonos = barras.map((b, i) => { const x0 = 2.4 + i * 2.6; return { puntos: [[x0, y0], [x0 + 1.6, y0], [x0 + 1.6, Y(b.v)], [x0, Y(b.v)]], color: b.color, relleno: 0.35 }; });
+    barras.forEach((b, i) => {
+      textos.push({ x: 3.2 + i * 2.6, y: y0 + 0.45, t: b.rotulo, color: b.color });
+      if (extra.cifras) textos.push({ x: 3.2 + i * 2.6, y: Y(b.v) - 0.35, t: String(b.v), color: b.color });
+    });
+    return { ancho: 10, alto: 8.2, lineas: lineas.concat([{ de: [1.6, y0 + 0.05], a: [1.6, 0.4], flecha: true, grosor: 'contorno' }, { de: [1.5, y0], a: [7.8, y0], grosor: 'contorno' }]), poligonos, textos, pie: extra.pie };
+  }
+  // Tipo 3 de «Ahora tú»: leer las dos barras con la escala del eje y sacar el crecimiento en porcentaje.
+  function leerRayas(s) {
+    const r = azar(s + 300);
+    let A, B, mal, p, pm, opc;
+    do {
+      A = 10 * r.ent(2, 4); B = 10 * r.ent(A / 10, 5) + 5; mal = B - 4;   // mal: cada espacio leído como 1 caja
+      p = (B - A) / A * 100; pm = (mal - A) / A * 100;
+      opc = [`${f(p, 1)} %`, `${f(pm, 1)} %`, `${f(B - A, 1)} %`, `${f((B - A) / B * 100, 1)} %`];
+    } while (new Set(opc).size < 4);
+    const ve = p === Math.round(p * 10) / 10 ? ' = ' : ' ≈ ';
+    return {
+      pregunta: 'El gráfico muestra cuántas cajas vendió una tienda en mayo y en junio. ¿En qué porcentaje crecieron sus ventas de mayo a junio?',
+      dibujo: { datos: graficoRayas([{ v: A, color: 'i', rotulo: 'Mayo' }, { v: B, color: 'o', rotulo: 'Junio' }], 60, { pie: 'Cajas vendidas' }), estado: {} },
+      opciones: [
+        { id: 'c', texto: opc[0], correcta: true },
+        { id: 'raya', texto: opc[1], error: 'RMP196', siFuera: `Leíste bien mayo, pero entre dos números del eje hay dos espacios, así que cada espacio vale 5 cajas, no 1. Junio llega a ${B}, no a ${mal}.` },
+        { id: 'cajas', texto: opc[2], error: 'RMT-TAB-1', siFuera: `Leíste bien las dos barras, pero el aumento de ${B - A} cajas no es un porcentaje: hay que compararlo con las ${A} cajas de mayo.` },
+        { id: 'final', texto: opc[3], error: 'RMT-TAB-1', siFuera: `El aumento de ${B - A} cajas está bien leído, pero lo comparaste con junio. El crecimiento se mide sobre el inicio: las ${A} cajas de mayo.` },
+      ],
+      solucion: {
+        texto: `Entre dos números del eje hay dos espacios: cada uno vale 5 cajas. Mayo llega a ${A} y junio, a ${B}.`,
+        ecuacion: ['crecimiento = ', { frac: [`${B} − ${A}`, String(A)] }, ` · 100${ve}${f(p, 1)} %`],
+        dibujo: { datos: graficoRayas([{ v: A, color: 'i', rotulo: 'Mayo' }, { v: B, color: 'o', rotulo: 'Junio' }], 60, { cifras: true, pie: `Aumento: ${B - A} cajas sobre ${A}` }), estado: {} },
+      },
+    };
+  }
   const leer = {
     id: 'leer-con-escala',
     titulo: 'La altura depende del eje',
@@ -101,6 +141,7 @@
     ahoraTu: {
       voz: 'Calcula cada aumento sobre su propio inicio.',
       generar(s) {
+        if (s % 3 === 2) return leerRayas(s);   // Errores reales (1 dic, mesa er-nuevas): RMP196 · BM18
         const r = azar(s);
         let a0, a1, b0, b1;
         do { a0 = 10 * r.ent(10, 30); a1 = a0 + 10 * r.ent(2, 8); b0 = 10 * r.ent(2, 8); b1 = b0 + 10 * r.ent(1, 5); } while ((a1 - a0) / a0 === (b1 - b0) / b0 || a1 - a0 === b1 - b0);
