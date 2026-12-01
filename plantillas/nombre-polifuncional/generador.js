@@ -109,7 +109,10 @@
   const VARIABLES = { cooh: { nombre: 'carboxilo', color: 'h' }, oh: { nombre: 'hidroxilo', color: 'i' },
     co: { nombre: 'carbonilo', color: 'o' }, nh2: { nombre: 'amino', color: 'd' } };
   const H = (id, explicacion) => ({ id, explicacion, respaldo: 'hipotesis', fuente: F_QA });
-  const INF = (id, explicacion, respaldo = 'hipotesis') => ({ id, explicacion, respaldo, fuente: F_INF });
+  // HC3-numeracion-al-reves: parcial por el encargo 3 (1 dic 2026); Sarkodie y Adu-Gyamfi (2015), Ghana, documentan la
+  // dificultad de pasar del nombre IUPAC a las posiciones de los sustituyentes (sin porcentaje de este error).
+  const PARCIAL = new Set(['HC3-numeracion-al-reves']);
+  const INF = (id, explicacion, respaldo = PARCIAL.has(id) ? 'parcial' : 'hipotesis') => ({ id, explicacion, respaldo, fuente: F_INF });
 
   // ---------- Orden alfabético español (sin multiplicadores, paréntesis ni números) ----------
   const claveAlfa = s => s.replace(/[^\p{L}]/gu, '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
