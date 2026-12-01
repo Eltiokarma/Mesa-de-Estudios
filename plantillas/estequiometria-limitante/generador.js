@@ -75,7 +75,8 @@
         explicacion: `Tomaste como limitante al ${r[menorCoef].f} porque su coeficiente es el menor. El coeficiente solo dice la proporción; hay que compararla con lo que de verdad hay.` }] : []),
       { id: 'exceso', respaldo: 'hipotesis', fuente: FUENTE, valor: kExc * r.P.c * r.P.M,
         explicacion: `Calculaste con el ${r[exc].f}, que es el reactivo en exceso. Con ese cálculo saldría más producto del que permite el ${r[lim].f}: la reacción se detiene cuando se acaba el limitante.` },
-      { id: 'suma-masas', respaldo: 'hipotesis', fuente: FUENTE, valor: mA + mB,
+      { id: 'suma-masas', respaldo: 'parcial', fuente: FUENTE, // ES22 en masas: Salame y Casino (2021), tabla 2 (encargo 3)
+        valor: mA + mB,
         explicacion: `Sumaste las masas de los dos reactivos. La masa se conserva, pero una parte del ${r[exc].f} sobra y no se convierte en ${r.P.f}${r.otros.length ? ' (además se forma ' + r.otros.map(o => o.f).join(' y ') + ')' : ''}.` },
       { id: 'gramos-como-moles', respaldo: 'hipotesis', fuente: FUENTE, valor: (lim === 'A' ? mA : mB) * r.P.c / r[lim].c,
         explicacion: `Aplicaste los coeficientes directamente a los gramos (${r[lim].c} g de ${r[lim].f} dan ${r.P.c} g de ${r.P.f}). Los coeficientes cuentan moles, no gramos: primero hay que pasar a moles con la masa molar.` },
