@@ -72,6 +72,21 @@
     };
   };
 
+  // Rombo ABCD apoyado en la punta A, de lado L y ángulo al en A (er-nuevas, BG09): diagonal AC vertical, los cuatro
+  // lados verdes con la misma rayita de igualdad y el ángulo de A con su medida.
+  const rombo = (L, al) => {
+    const h = L * Math.cos(Math.PI * al / 360), w = L * Math.sin(Math.PI * al / 360);
+    const P = { A: [0, -h], B: [w, 0], C: [0, h], D: [-w, 0] };
+    return {
+      alt: `Un rombo ABCD apoyado en la punta A, con sus cuatro lados de ${L} cm marcados iguales; el ángulo en A mide ${al}°.`,
+      vista: { x: [-w - 1.2, w + 1.2], y: [-h - 1.2, h + 1.2] },
+      puntos: [pt('A', P.A, { rotulo: 'A', lado: 270 }), pt('B', P.B, { rotulo: 'B', lado: 0 }), pt('C', P.C, { rotulo: 'C', lado: 90 }), pt('D', P.D, { rotulo: 'D', lado: 180 })],
+      segmentos: [{ de: 'A', a: 'B', color: 'd', marcas: 1, texto: `${L} cm`, lado: 1 }, { de: 'B', a: 'C', color: 'd', marcas: 1 }, { de: 'C', a: 'D', color: 'd', marcas: 1 }, { de: 'D', a: 'A', color: 'd', marcas: 1 }],
+      regiones: [{ puntos: ['A', 'B', 'C', 'D'], color: 'd', opacidad: 0.06 }],
+      angulos: [{ en: 'A', de: 'B', a: 'D', texto: `${al}°`, radio: 18 }],
+    };
+  };
+
   // ---------- Idea 1: ángulo central y apotema ----------
   // Cambia: el número de lados n · Permanece: el radio R = 3 · Progresa: los n triángulos centrales ·
   // Se reserva: el hexágono (radio = lado) · Debe verse: la apotema es la altura de cada triángulo, no el radio.
@@ -188,9 +203,28 @@
       },
     },
     ahoraTu: {
-      voz: 'Arma el triángulo central: radio, apotema y medio lado.',
+      voz: 'Primero mira si es regular; después, arma el triángulo central.',
       generar(s) {
-        const r = azar(s), t = s % 3, k = r.ent(2, 10);
+        const r = azar(s), t = s % 4, k = r.ent(2, 10);
+        // Errores reales (1 dic, mesa er-nuevas): GE-PC-solo-lados · BG09. Un rombo con los cuatro lados iguales no es
+        // regular: la condición de la regla pide también ángulos iguales. Fujita y Jones (2007), Escocia, futuros
+        // maestros: 80 de las 98 definiciones incorrectas del cuadrado omitieron los ángulos (cifra extranjera, de
+        // definiciones escritas). Cuenta rehecha aparte: si fuera regular, cada ángulo mediría 360° ÷ 4 = 90°.
+        if (t === 3) {
+          const L = r.ent(3, 9), al = r.de([50, 60, 70, 80, 100, 110, 120]);
+          return {
+            pregunta: [`Los cuatro lados de ABCD miden ${L} cm y m∠A = ${al}°, como en el dibujo. ¿ABCD es un polígono regular?`],
+            dibujo: { datos: rombo(L, al), estado: {} },
+            opciones: [
+              { id: 'c', texto: 'No: sus lados son iguales, pero sus ángulos no', correcta: true },
+              { id: 'solo-lados', texto: 'Sí: sus cuatro lados son iguales', error: 'GE-PC-solo-lados',
+                siFuera: `Ver los cuatro lados iguales está bien, pero regular pide también ángulos iguales. Si lo fuera, cada ángulo mediría 90°, y m∠A mide ${al}°: es un rombo, no un cuadrado.` },
+              { id: 'girar', texto: 'Sí, si se lo gira hasta apoyarlo sobre un lado', error: 'GE9',
+                siFuera: `Mirar la figura desde otra posición está bien, pero girarla no cambia sus lados ni sus ángulos. Apoyada como sea, m∠A sigue midiendo ${al}°.` },
+            ],
+            solucion: { texto: `Si fuera regular, sus cuatro ángulos serían iguales y cada uno mediría 360° ÷ 4 = 90°. Como m∠A = ${al}°, no lo es.`, ecuacion: [`360° ÷ 4 = 90° ≠ ${al}°`] },
+          };
+        }
         if (t === 0) {
           const n = r.de([5, 8, 9, 10, 12, 15, 18, 20, 24, 36]);
           return {
