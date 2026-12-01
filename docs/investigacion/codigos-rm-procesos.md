@@ -448,3 +448,13 @@ absoluto en vez del porcentual** (respaldo: hipótesis). Se queda en «cajas» (
 porcentaje). «Final» (dividir el aumento entre junio y no entre mayo) pasa a **AR3**, base equivocada, que en
 `aritmetica-razonamiento-ideas-erroneas.md` ya incluye «variación porcentual con el valor final como base» (parcial).
 El resto de la unidad no usaba `RMT-TAB-1` para la base final.
+
+**Mesa (1 dic, ilave): el error al revés tiene código propio.** En el «Ahora tú» común de la idea 1 de
+`tablas-graficos-y-suficiencia` (colegios A y B, pide porcentaje o número de alumnos), la opción incorrecta llevaba
+siempre `RMT-TAB-1`, también cuando se pedía cantidad. Ningún código de este catálogo nombra ese error, así que se creó
+uno de la teoría:
+
+| Código | Error | Respaldo | Dónde va |
+| --- | --- | --- | --- |
+| `RMT-TAB-1` (teoría) | Comparar cantidad cuando se pide porcentaje: tomar el aumento absoluto por el porcentual | hipótesis | idea 1: predicción («La A: aumentó 50 cajas»), «cajas» del tipo 3 y el «Ahora tú» común cuando pide porcentaje |
+| `RMT-TAB-11` (teoría, nuevo) | Comparar porcentajes cuando se pide cantidad: elegir el que creció más en porcentaje cuando la pregunta es cuántos sumó | hipótesis (espejo de `RMT-TAB-1`, sin dato de alumnos) | idea 1, «Ahora tú» común cuando pide número de alumnos |

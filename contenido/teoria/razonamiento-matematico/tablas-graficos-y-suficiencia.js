@@ -149,11 +149,14 @@
         do { a0 = 10 * r.ent(10, 30); a1 = a0 + 10 * r.ent(2, 8); b0 = 10 * r.ent(2, 8); b1 = b0 + 10 * r.ent(1, 5); } while ((a1 - a0) / a0 === (b1 - b0) / b0 || a1 - a0 === b1 - b0);
         const pa = (a1 - a0) / a0 * 100, pb = (b1 - b0) / b0 * 100, pide = s % 2 ? 'porcentaje' : 'cantidad';
         const ganaA = pide === 'porcentaje' ? pa > pb : a1 - a0 > b1 - b0;
+        // Mesa (1 dic, ilave): el error al revés tiene código propio. RMT-TAB-1 = comparar cantidad cuando se pide
+        // porcentaje; RMT-TAB-11 = comparar porcentajes cuando se pide cantidad (hipótesis, en codigos-rm-procesos.md).
+        const errPide = pide === 'porcentaje' ? 'RMT-TAB-1' : 'RMT-TAB-11';
         return {
           pregunta: `Un colegio A pasó de ${a0} a ${a1} alumnos; otro, B, de ${b0} a ${b1}. ¿Cuál creció más en ${pide === 'porcentaje' ? 'porcentaje' : 'número de alumnos'}?`,
           opciones: [
-            { id: 'a', texto: `El A (${pide === 'porcentaje' ? `${f(pa, 1)} %` : `+${a1 - a0}`})`, error: 'RMT-TAB-1', siFuera: pide === 'porcentaje' ? 'Compara cada aumento con su inicio.' : 'Compara cuántos alumnos sumó cada uno.' },
-            { id: 'b', texto: `El B (${pide === 'porcentaje' ? `${f(pb, 1)} %` : `+${b1 - b0}`})`, error: 'RMT-TAB-1', siFuera: pide === 'porcentaje' ? 'Compara cada aumento con su inicio.' : 'Compara cuántos alumnos sumó cada uno.' },
+            { id: 'a', texto: `El A (${pide === 'porcentaje' ? `${f(pa, 1)} %` : `+${a1 - a0}`})`, error: errPide, siFuera: pide === 'porcentaje' ? 'Compara cada aumento con su inicio.' : 'Compara cuántos alumnos sumó cada uno.' },
+            { id: 'b', texto: `El B (${pide === 'porcentaje' ? `${f(pb, 1)} %` : `+${b1 - b0}`})`, error: errPide, siFuera: pide === 'porcentaje' ? 'Compara cada aumento con su inicio.' : 'Compara cuántos alumnos sumó cada uno.' },
             { id: 'igual', texto: 'Crecieron igual', error: 'RMT-TAB-2', siFuera: 'Los dos aumentos son distintos.' },
           ].map(o => ((o.id === 'a' && ganaA) || (o.id === 'b' && !ganaA) ? { id: o.id, texto: o.texto, correcta: true } : o)),
           solucion: { texto: `A: +${a1 - a0} (${f(pa, 1)} %). B: +${b1 - b0} (${f(pb, 1)} %).` },
