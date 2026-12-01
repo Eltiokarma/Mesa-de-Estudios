@@ -569,12 +569,14 @@
           const bien = cual === '−f(x)' ? [P[0], -P[1]] : [-P[0], P[1]];
           const otro = cual === '−f(x)' ? [-P[0], P[1]] : [P[0], -P[1]];
           return {
-            pregunta: [`El punto ${par(...P)} está en la gráfica de y = f(x). ¿Qué punto está en la de y = ${cual}?`],
+            // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-009): se pregunta adónde va el punto, no qué punto está en la nueva gráfica. Con f
+            // constante, (1; 3) también estaría en y = f(−x), aunque no sea el reflejo.
+            pregunta: [`El punto ${par(...P)} está en la gráfica de y = f(x). ¿En qué punto queda al pasar a la gráfica de y = ${cual}?`],
             opciones: distintas([
               { id: 'c', texto: par(...bien), correcta: true },
               { id: 'otro', texto: par(...otro), error: cual === '−f(x)' ? 'TAL-REFLEJO-Y' : 'TAL-REFLEJO-X', siFuera: `Ese sería de ${cual === '−f(x)' ? 'f(−x)' : '−f(x)'}: refleja en el otro eje.` },
               { id: 'ambos', texto: par(-P[0], -P[1]), error: 'TAL-REFLEJO-AMBOS', siFuera: 'Eso refleja en los dos ejes; aquí cambia solo un signo.' },
-              { id: 'igual', texto: par(...P), error: 'TAL-REFLEJO-NADA', siFuera: 'Ese es el punto original; el reflejo lo cambia de lado.' },
+              { id: 'igual', texto: par(...P), error: 'TAL-REFLEJO-NADA', siFuera: `Ese es el punto de partida. Al pasar a y = ${cual}, ese punto se refleja y cambia de lugar.` },
             ]),
             solucion: { texto: cual === '−f(x)' ? 'Cambia el signo de y: espejo en el eje x.' : 'Cambia el signo de x: espejo en el eje y.', ecuacion: [`${par(...P)}  →  ${par(...bien)}`] },
           };
