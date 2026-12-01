@@ -1997,36 +1997,39 @@
       condicion: 'Con a mayor que c. La diferencia es 099, 198, 297… hasta 891: 9 en medio y extremos que suman 9.',
       voz: 'Columna por columna: cada una le deja algo a la siguiente.',
     },
-    // En el mundo: la suma sin llevar del código naval japonés JN-25 (segunda guerra mundial). Sin llevadas, cada
-    // columna va sola; con la suma de siempre, la llevada de la anterior decide la cifra, que es la regla. La pregunta
-    // pide la columna que no recibe llevada. (No usa la caja que descuadra por cifras volteadas: es de Divisibilidad.)
-    // Revisión del Escribidor Escribano (28 nov): el párrafo 3 daba a entender que sumar sin llevar bastaba para quitar
-    // el número secreto. Lo que se aprovechó fue que muchos mensajes usaban los mismos números secretos («en
-    // profundidad»), y sin llevadas cada columna se deshace sola; ahora lo dice así, y «parte de los mensajes» no
-    // exagera lo que se leyó. Cuentas rehechas: 80469 y 32470 sin llevar dan 12839; llevando, 112939.
+    // En el mundo. Mesa (1 dic, delegado): sale el código naval japonés JN-25 (guerra, tema que la app evita); entra la
+    // llevada de la máquina analítica de Babbage. La cifra de cada columna depende de la llevada de la anterior (la
+    // regla), así que una llevada puede tener que cruzar las columnas una por una; Babbage escribió que la manera de
+    // llevar las decenas era lo más importante de su máquina y que lo difícil era el tiempo, e inventó la «llevada
+    // anticipada», con la que sumar tardaba lo mismo con cinco cifras que con cinco mil. Fuente: Babbage, «Passages from
+    // the Life of a Philosopher» (1864), cap. VIII (máquina de 50 cifras; «the most important part of the Analytical
+    // Engine was undoubtedly the mechanical method of carrying the tens»; «equally rapid whether n were equal to five or
+    // five thousand digits»); el diseño empezó en 1834. Números propios: 49 999 + 1 (párrafo) y 6 999 + 1 (pregunta),
+    // ninguno del juego, de Predice ni de «Ahora tú». La pregunta cuenta las llevadas en cadena hasta los millares.
+    // Hecho nuevo en la app (grep de Babbage; el cuentakilómetros de la apertura es otro objeto).
     mundo: {
-      hecho: 'La marina japonesa cifraba sus mensajes sumando sin llevar',
+      hecho: 'Para Babbage, la llevada era lo principal de su máquina',
       parrafos: [
-        'En la Segunda Guerra Mundial, la marina japonesa escribía cada palabra de un mensaje como un grupo de cinco cifras, sacado de un libro de códigos llamado JN-25. Antes de transmitirlo, le sumaba otro número secreto de cinco cifras, pero sin llevar: cada columna se sumaba sola y se anotaba solo su última cifra.',
-        ['Así, el código 80469 con el número secreto 32470 salía al aire como 12839, aunque la suma de siempre da otra cosa:',
-          { linea: ['sin llevar: 80469 y 32470 → ', res('12839')] },
-          { linea: ['llevando: 80469 + 32470 = ', res('112939')] }],
-        'Sin llevadas, cada columna se deshace sola, y eso ayudó a los criptógrafos de Estados Unidos: con muchos mensajes que usaban los mismos números secretos, fueron descubriendo esas cifras ocultas columna por columna. Así pudieron leer parte de los mensajes, y eso les permitió anticipar el ataque a Midway, en junio de 1942.',
+        'Hacia 1834, el inglés Charles Babbage empezó a diseñar su máquina analítica, una calculadora de engranajes que trabajaría con números de 50 cifras. Años después escribió que lo más importante de esa máquina era la manera mecánica de llevar las decenas, y que lo difícil no era armar el mecanismo, sino lograr que la llevada no tardara.',
+        ['Cada rueda de la máquina hace de columna, y su cifra depende de la llevada que le llega de la rueda de su derecha. En una suma como esta, la llevada cruza las columnas una por una:',
+          { linea: ['49 999 + 1 = ', res('50 000')] },
+          'Si cada rueda esperara a su vecina, un número de 50 cifras podría obligar a esperar casi 50 llevadas seguidas.'],
+        'Babbage inventó entonces lo que llamó llevada anticipada: la máquina revisa de una vez qué ruedas marcan 9 y resuelve todas las llevadas al mismo tiempo. Según escribió, así una suma tardaba lo mismo con cinco cifras que con cinco mil.',
       ],
       pregunta: {
-        texto: 'Con la suma de siempre, llevando, ¿qué cifra del resultado depende solo de las dos cifras de su propia columna?',
+        texto: 'Una máquina que espera cada llevada suma 6 999 + 1. ¿Cuántas llevadas seguidas necesita antes de anotar la cifra de los millares?',
         opciones: [
-          { id: 'c', texto: 'La de las unidades', correcta: true },
-          { id: 'todas', texto: 'Todas, como en la suma sin llevar', error: 'AT-LLEVA-OLVIDA',
-            siFuera: 'Es cierto que sin llevar cada columna va sola. Pero llevando, a cada columna le puede llegar 1 de la anterior, así que su cifra depende también de la columna de su derecha.' },
-          { id: 'izq', texto: 'La de la izquierda, la más alta', error: 'AT-COLUMNA-ALTA',
-            siFuera: 'Es cierto que la cifra de la izquierda es la última que se anota. Pero por eso recibe lo que llevan las anteriores: es la que más depende de las otras.' },
-          { id: 'ninguna', texto: 'Ninguna, porque todas pueden recibir una llevada', error: 'AT-LLEVA-TODAS',
-            siFuera: 'Bien visto que la llevada cambia las columnas. Pero a las unidades no les llega nada, porque no hay columna a su derecha: su cifra la deciden solo sus dos cifras.' },
+          { id: 'c', texto: '3: la de las unidades, la de las decenas y la de las centenas', correcta: true },
+          { id: 'vecina', texto: '1: solo la que le llega de las centenas', error: 'AT-LLEVA-VECINA',
+            siFuera: 'Es cierto que a los millares solo les llega la llevada de las centenas. Pero las centenas no saben si llevan hasta recibir la de las decenas, y las decenas esperan la de las unidades.' },
+          { id: 'ninguna', texto: '0: en los millares solo hay un 6 y nada más', error: 'AT-LLEVA-OLVIDA',
+            siFuera: 'Es cierto que el 1 se suma en las unidades y no en los millares. Pero 9 + 1 llena la columna, y esa llevada cruza las decenas y las centenas hasta llegar a los millares.' },
+          { id: 'todas', texto: '4: una por cada cifra del 6 999', error: 'AT-LLEVA-TODAS',
+            siFuera: 'Bien contar una llevada por cada columna que se llena. Pero los millares reciben y no entregan: las llevadas salen de las unidades, las decenas y las centenas.' },
         ],
-        porque: 'Desde las unidades, cada columna recibe lo que lleva la anterior, y eso decide su cifra. Las unidades son la primera columna: no les llega llevada, así que su cifra sale solo de sus dos cifras.',
+        porque: 'En las unidades, 9 + 1 llena la columna y lleva 1; con esa llevada, las decenas y las centenas también se llenan y llevan. Son 3 llevadas seguidas, y solo después los millares quedan en 6 + 1 = 7.',
       },
-      fuente: 'NSA, «JN-25» (historia criptológica), con la suma sin llevar del código; NSA, «The Battle of Midway» (2021).',
+      fuente: 'Charles Babbage, «Passages from the Life of a Philosopher» (1864), cap. VIII: la llevada de las decenas y la llevada anticipada.',
     },
     // Así se resuelve: una suma con dos manchas (una en cada sumando), columna por columna. «Ahora tú» pide restas
     // manchadas, una mancha de una suma, un número menos su reverso o el mayor a̅b̅c̅ con su reverso.
