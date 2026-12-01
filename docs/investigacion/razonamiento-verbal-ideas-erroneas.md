@@ -476,3 +476,17 @@ de abajo va sin comillas invertidas a propósito, para que `herramientas/codigos
 secundaria) en `textos-discontinuos`, idea 3. La predicción y el «Ahora tú» piden una resta de dos barras (cuántas
 toneladas más); ninguna pregunta pide para qué sirve el gráfico o qué información agrega, así que no hay opción donde
 el error aparezca. Haría falta una pregunta nueva («¿qué aporta el gráfico al texto?»), que pide visto bueno.
+
+## Mesa er-nuevas, razonamiento verbal (1 dic 2026): «Ahora tú» nuevo con un error real
+
+Tarjeta `er-nuevas` del delegado de la mesa (`docs/etapa9/delegado-mesa.md`), opción «solo los que no están ya en una
+escena de práctica». BV14 no estaba en ninguna escena ni generador de `plantillas/`. Se agregó un tipo más al «Ahora tú»
+de la idea 3 de `textos-discontinuos` («Texto y gráfico se leen juntos»), sin tocar la predicción: con la infografía de
+la venta de lana, «¿qué información trae el gráfico que el texto no da?». Respuesta: las toneladas de cada ciudad en cada
+año. Las otras opciones llevan RV48 (lo mismo que el título) y RV47 (la prueba de que las ferias hicieron vender más). La
+regla de la idea la responde: texto, título y gráfico se completan. La fila va sin comillas invertidas para que
+`herramientas/codigos-verbal.js` la lleve a `codigos.json`.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RV68 | **Se explica un gráfico o una imagen por su aspecto y no por la información que agrega al texto**: su color o su parecido con algo, sin ver qué comparación permite. | En una infografía de venta de lana, el alumno elige que el gráfico aporta «un dibujo que adorna la infografía y la hace vistosa», cuando trae las toneladas de cada ciudad en cada año. | Encargo 3 (ficha BV14): en un ítem de la ECE 2018 de 2.º de secundaria, el 16,8 % atribuyó la función de un mapa a su parecido con una cabeza. Es el porcentaje de una alternativa en un solo ítem, no de alumnos con esa idea, y no se traslada a postulantes ni a la lectura de ejes. Va en la teoría de textos discontinuos, idea 3, «Ahora tú» tipo 4. | Parcial (I, interpretación oficial; una fuente peruana, otra edad, sin segunda cifra) | Minedu (2019), informe para docentes de Lectura, ECE 2018, 2.º de secundaria, p. 14: Perú |

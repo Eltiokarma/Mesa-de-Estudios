@@ -417,3 +417,26 @@ de postulantes peruanos.
   cambia con la orientación del mapa, y todas las figuras tienen el norte arriba. Haría falta un mapa girado.
 - **BM17** (ángulo del sólido leído en el desarrollo), `rutas-y-visualizacion-espacial`: la unidad cuenta rutas y
   cubitos; ninguna pregunta mide un ángulo en un sólido o en su desarrollo.
+
+## Mesa er-nuevas, razonamiento matemático (1 dic 2026): «Ahora tú» nuevos con errores reales
+
+Tarjeta `er-nuevas` del delegado de la mesa (`docs/etapa9/delegado-mesa.md`), opción «solo los que no están ya en una
+escena de práctica». BM18, BM05 y BM08 no estaban en ninguna escena ni generador de `plantillas/` (búsqueda por código
+y por palabra clave). BM17 ya estaba cubierto (abajo). Se agregó un tipo más al «Ahora tú» generado de la idea que
+enseña el concepto, sin predicción nueva y sin tocar la aprobada. Los porcentajes son de poblaciones extranjeras y no se presentan como de postulantes peruanos.
+
+| Código | Error | Fuente (ficha) | Nivel | Población y porcentaje | Respaldo | Dónde va |
+| --- | --- | --- | --- | --- | --- | --- |
+| RMP196 | Leer o ubicar una barra sin respetar la escala del eje: contar cada espacio entre rayas como una unidad cuando los números del eje suben de 10 en 10 | Agencia de Calidad de la Educación, *Estudio preguntas abiertas Matemática TIMSS 2015*, ejemplo 13, pp. 86–90 (BM18) | I (análisis oficial de respuestas); la tarea original es dibujar la barra, aquí se lee (transferencia corta) | Chile, 8.º básico; el 53 % de las **respuestas incorrectas analizadas** fueron barras mal medidas entre dos marcas (no es el 53 % de los alumnos) | **parcial** (una fuente, otra población y la tarea inversa) | teoría de tablas, gráficos y suficiencia, idea 1 «La altura depende del eje», «Ahora tú» tipo 3 (semillas con s % 3 = 2): un gráfico de mayo y junio sin cifras, con números cada 10 y una raya cada 5; se pide el crecimiento en porcentaje. La opción del error lee junio en la raya como 10k + 1 en vez de 10k + 5. Las otras incorrectas llevan RMT-TAB-1 (el aumento en cajas tomado por porcentaje; el aumento dividido entre junio) |
+| RMP197 | Tomar el norte por la parte de arriba de la hoja en un plano girado, aunque la flecha N apunte a otro lado | Schoon (1989), *Misconceptions in the Earth Sciences: A Cross-Age Study*, NARST, p. 14 impresa (BM05) | D; la ficha lo ve en un mapa centrado en la Antártida, aquí en un plano de cuadras girado | EE. UU., escolares de 5.º, 8.º y 11.º y adultos; sin porcentaje | **parcial** (una fuente, otra población, sin cifra) | teoría de traslados y puntos cardinales, idea 1 «Lo caminado y dónde terminas», «Ahora tú» tipo 3 (s % 3 = 2): el camino se dibuja en un plano cuya flecha N apunta a la derecha, abajo o a la izquierda, y se pregunta dónde termina. La opción del error lee arriba como norte y la derecha como este. Las otras llevan RMT-TRS-1 (no restar el tramo contrario) y RMT-TRS-2 (quedarse en el segundo tramo) |
+
+**Ya cubierto:** **BM17** (ángulo del sólido leído en el desarrollo) está en la escena `plantillas/geometria-espacio`
+(el ángulo entre dos diagonales de caras del cubo: la opción de 90° cita a Kondo y otros, 2013 y 2014, con respaldo
+parcial). No se escribió nada. Además, las reglas de `rutas-y-visualizacion-espacial` cuentan rutas y cubitos y no dicen
+cómo medir un ángulo en un sólido, así que tampoco habría encajado ahí.
+
+**No encajó** (no se forzó ninguna opción):
+
+- **BM08** (no mover el signo con las cerillas), `juegos-recreativos`, idea 3 «Cerillas y cuadrados de todo tamaño»: la
+  regla cuenta cerillas y cuadrados de una cuadrícula de n × n. Una igualdad con cerillas, donde se movería el signo,
+  no se responde con esa regla; haría falta una idea nueva (igualdades con cerillas), que pide visto bueno.

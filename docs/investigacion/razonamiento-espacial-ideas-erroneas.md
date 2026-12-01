@@ -237,3 +237,10 @@ espacial). El informe B no usa este catálogo como fuente empírica: sus hipóte
 
 `RME26` sigue en hipótesis: la ficha no se extiende a fajas cruzadas. BM17 (ángulo leído en el desarrollo) no encajó en
 ninguna pregunta de rutas y visualización espacial (detalle en `codigos-rm-procesos.md`, sección de la misma fecha).
+
+### Mesa er-nuevas (1 dic 2026)
+
+BM17 (ángulo leído en el desarrollo) no se escribió como «Ahora tú» nuevo: ya está en la escena
+`plantillas/geometria-espacio` (el ángulo entre diagonales de caras del cubo, opción de 90° con Kondo y otros), y ninguna
+regla de rutas y visualización espacial dice cómo medir un ángulo en un sólido (detalle en `codigos-rm-procesos.md`,
+sección «Mesa er-nuevas»).
