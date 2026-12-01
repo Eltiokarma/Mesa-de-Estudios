@@ -16,8 +16,8 @@
  * Fidelidad 3D: las siluetas del cono y del tronco de cono son las tangentes exactas a la elipse de la base en la
  * proyección; lo que queda detrás va discontinuo.
  * Colores: radio naranja (c-o), altura o eje turquesa (c-i), generatriz o superficie verde (c-d), lo pedido rojo (c-h).
- * Códigos: GE13, GE19, GE20, GE21 (docs/investigacion/geometria-ideas-erroneas.md); GE-REV1 a GE-REV5 son hipótesis
- * nuevas (rutinas/teoria-geometria.md).
+ * Códigos: GE14, GE19, GE20, GE21 (docs/investigacion/geometria-ideas-erroneas.md); GE-REV1 a GE-REV6 son hipótesis
+ * nuevas (rutinas/teoria-geometria.md). Mesa (1 dic, delegado): GE13 recodificado a GE14 y GE-REV6.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -158,7 +158,7 @@
         return {
           pregunta: [`Un cilindro recto tiene radio ${rr} y altura ${h}. ¿Cuánto mide su ${{ AL: 'área lateral', AT: 'área total', V: 'volumen' }[pide]}?`],
           opciones: opciones(val, [
-            { id: 'v', valor: pide === 'V' ? 2 * rr * h : rr * rr * h, error: 'GE13', siFuera: pide === 'V' ? 'Esa es el área lateral.' : 'Ese es el volumen.' },
+            { id: 'v', valor: pide === 'V' ? 2 * rr * h : rr * rr * h, error: 'GE14', siFuera: pide === 'V' ? 'Esa es el área lateral.' : 'Ese es el volumen.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'sin2', valor: pide === 'V' ? 2 * rr * rr * h : rr * h + (pide === 'AT' ? 2 * rr * rr : 0), error: 'GE19', siFuera: pide === 'V' ? 'Eso usa el diámetro donde va el radio.' : 'El borde de la base mide 2πr, no πr.' },
             { id: 'una', valor: pide === 'AT' ? 2 * rr * h + rr * rr : pide === 'AL' ? 2 * rr * h + 2 * rr * rr : rr * rr * h / 3, error: pide === 'V' ? 'GE20' : 'GE-REV2', siFuera: pide === 'AT' ? 'Hay dos bases.' : pide === 'AL' ? 'Esa suma las bases: es el área total.' : 'El tercio es del cono.' },
           ]),
@@ -251,7 +251,7 @@
           opciones: opciones(val, pide === 'V' ? [
             { id: 'sin3', valor: rr * rr * h, error: 'GE20', siFuera: 'Falta el tercio: es un cono, no un cilindro.' },
             { id: 'g', valor: rr * rr * g / 3, error: 'GE21', siFuera: 'El volumen usa la altura, no la generatriz.' },
-            { id: 'al', valor: rr * g, error: 'GE13', siFuera: 'Esa es el área lateral.' },
+            { id: 'al', valor: rr * g, error: 'GE14', siFuera: 'Esa es el área lateral.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
           ] : [
             { id: 'h', valor: rr * h + (pide === 'AT' ? rr * rr : 0), error: 'GE21', siFuera: 'La superficie lateral usa la generatriz, no la altura.' },
             { id: 'otra', valor: pide === 'AT' ? rr * g : rr * g + rr * rr, error: 'GE-REV2', siFuera: pide === 'AT' ? 'Falta sumar la base.' : 'Esa suma la base: es el total.' },
@@ -425,7 +425,7 @@
           pregunta: [`¿Cuál es el área de una esfera de radio ${R}?`],
           opciones: opciones(4 * R * R, [
             { id: 'circ', valor: R * R, error: 'GE-REV5', siFuera: 'Ese es un círculo máximo; la esfera tiene cuatro.' },
-            { id: 'vol', valor: 4 * R ** 3 / 3, error: 'GE13', siFuera: 'Ese es el volumen.' },
+            { id: 'vol', valor: 4 * R ** 3 / 3, error: 'GE14', siFuera: 'Ese es el volumen.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'dos', valor: 2 * R * R, error: 'GE-REV5', siFuera: 'Esa es media esfera.' },
           ]),
           solucion: { texto: 'Cuatro círculos máximos.', ecuacion: [`4π · ${R}² = ${pi(4 * R * R)}`] },
@@ -434,7 +434,7 @@
           pregunta: [`¿Cuál es el volumen de una esfera de radio ${R}?`],
           opciones: opciones(4 * R ** 3 / 3, [
             { id: 'sin3', valor: 4 * R ** 3, error: 'GE20', siFuera: 'Falta dividir entre 3.' },
-            { id: 'area', valor: 4 * R * R, error: 'GE13', siFuera: 'Esa es el área.' },
+            { id: 'area', valor: 4 * R * R, error: 'GE14', siFuera: 'Esa es el área.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'cil', valor: 2 * R ** 3, error: 'GE-REV5', siFuera: 'Ese es el cilindro que la envuelve.' },
           ]),
           solucion: { texto: 'Cuatro tercios de π R³.', ecuacion: [`4/3 · π · ${R}³ = ${pi(4 * R ** 3 / 3)}`] },
@@ -526,7 +526,7 @@
         return {
           pregunta: [`De una esfera de radio ${R} se corta un casquete sólido de altura ${h}. ¿Cuál es su volumen?`],
           opciones: opciones(V, [
-            { id: 'area', valor: 2 * R * h, error: 'GE13', siFuera: 'Esa es el área del casquete.' },
+            { id: 'area', valor: 2 * R * h, error: 'GE14', siFuera: 'Esa es el área del casquete.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'sin3', valor: h * h * (3 * R - h), error: 'GE20', siFuera: 'Falta dividir entre 3.' },
             { id: 'R', valor: h * h * (R - h), error: 'GE-REV5', siFuera: 'Es 3R − h, no R − h.' },
           ]),
@@ -576,7 +576,7 @@
         { id: 'c', texto: '24π', correcta: true },
         { id: 'sin2', texto: '12π', error: 'GE-REV3', siFuera: '12π usa π · 3; el centro recorre una vuelta completa, 2π · 3.' },
         { id: 'borde', texto: '16π', error: 'GE-REV3', siFuera: '16π usa el lado cercano (a 2); el que cuenta es el centro.' },
-        { id: 'area', texto: '4π', error: 'GE13', siFuera: '4π no multiplica el área por el recorrido.' },
+        { id: 'area', texto: '4π', error: 'GE-REV6', siFuera: '4π no multiplica el área por el recorrido.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE-REV6 (hipótesis: se queda en el área de la región, no es área contra volumen).
       ],
       dibujo: { datos: pappFig(3, { a: 2, d: '3', A: 'lado 2' }), estado: {} },
       revelar: { datos: pappFig(3, { a: 2, d: '3', A: 'lado 2', pasos: { g: 0 } }), estado: {} },
@@ -609,7 +609,7 @@
             opciones: opciones(a * b * 2 * d, [
               { id: 'sin2', valor: a * b * d, error: 'GE-REV3', siFuera: 'El centro recorre 2πd, una vuelta completa.' },
               { id: 'borde', valor: a * b * 2 * (d - a / 2), error: 'GE-REV3', siFuera: 'Esa distancia es del lado cercano; usa la del centro.' },
-              { id: 'area', valor: a * b, error: 'GE13', siFuera: 'Falta multiplicar por el recorrido del centro.' },
+              { id: 'area', valor: a * b, error: 'GE-REV6', siFuera: 'Falta multiplicar por el recorrido del centro.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE-REV6 (hipótesis: se queda en el área de la región, no es área contra volumen).
             ]),
             solucion: { texto: `Área ${a * b}; el centro recorre 2π · ${d}.`, ecuacion: [`${a * b} · 2π · ${d} = ${pi(2 * a * b * d)}`] },
           };
@@ -619,7 +619,7 @@
           pregunta: [`Un círculo de radio ${rr} gira alrededor de un eje de su plano a ${d} de su centro y forma un toro. ¿Cuál es ${sup ? 'el área de su superficie' : 'su volumen'}?`],
           opciones: opciones(sup ? 4 * rr * d : 2 * rr * rr * d, [
             { id: 'sin2', valor: sup ? 2 * rr * d : rr * rr * d, error: 'GE-REV3', siFuera: 'El centro recorre 2πd.' },
-            { id: 'otro', valor: sup ? 2 * rr * rr * d : 4 * rr * d, error: 'GE13', siFuera: sup ? 'Ese es el volumen.' : 'Esa es el área de la superficie.' },
+            { id: 'otro', valor: sup ? 2 * rr * rr * d : 4 * rr * d, error: 'GE14', siFuera: sup ? 'Ese es el volumen.' : 'Esa es el área de la superficie.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'diam', valor: sup ? 8 * rr * d : 8 * rr * rr * d, error: 'GE19', siFuera: 'Eso usa el diámetro como radio.' },
           ], pi2),
           solucion: { texto: sup ? 'Longitud 2πr por recorrido 2πd.' : 'Área πr² por recorrido 2πd.', ecuacion: [sup ? `2π · ${rr} · 2π · ${d} = ${pi2(4 * rr * d)}` : `π · ${rr}² · 2π · ${d} = ${pi2(2 * rr * rr * d)}`] },

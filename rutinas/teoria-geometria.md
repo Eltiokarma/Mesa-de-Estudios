@@ -115,6 +115,7 @@ práctica de academia; no tienen datos de alumnos y se confirman con la medició
 | GE-POLI1–4 | poliedros | contar solo lo visible, Euler sin el 2, no dividir entre 2, «hexaedro» por hexágonos |
 | GE-PP1–4 | prisma-y-piramide | sombra de la arista como altura, una cara por todas, diagonal de cara o suma, tronco como promedio |
 | GE-REV1–5 | solidos-de-revolucion | tronco de cilindro con la generatriz mayor, área lateral por total, tronco de cono sin Rr y Pappus con πd, desarrollo con g/r, esfera y zonas |
+| GE-REV6 | solidos-de-revolucion | Pappus a medias: da el área de la región como volumen (Mesa, 1 dic, delegado: recodificado desde GE13; hipótesis) |
 | GE-AN1–5 | geometria-analitica | pesos sin cruzar, pendiente de la vertical, distancia sin valor absoluto, centro con el signo del paréntesis, foco a 4p o c² = a² + b² |
 
 ## No verificado

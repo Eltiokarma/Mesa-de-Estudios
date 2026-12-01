@@ -14,8 +14,8 @@
  *
  * Colores por idea: lo dado en naranja (c-o), lo auxiliar en turquesa (c-i), la base o el área en verde (c-d) y lo
  * pedido en rojo (c-h). Los segmentos que pasan por dentro del sólido van discontinuos.
- * Códigos: GE2, GE13, GE14, GE20, GE21 (docs/investigacion/geometria-ideas-erroneas.md); GE-PP1 a GE-PP4 son
- * hipótesis nuevas (rutinas/teoria-geometria.md).
+ * Códigos: GE2, GE14, GE20, GE21 (docs/investigacion/geometria-ideas-erroneas.md); GE-PP1 a GE-PP4 son
+ * hipótesis nuevas (rutinas/teoria-geometria.md). Mesa (1 dic, delegado): GE13 recodificado a GE14.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -196,7 +196,7 @@
           pregunta: [`Un prisma regular cuadrangular tiene arista básica de ${a} cm y altura de ${h} cm. ¿Cuánto mide ${txt}?`],
           opciones: opciones(val, [
             { id: 'al', valor: pide === 'AL' ? a * h : 4 * a * h, error: pide === 'AL' ? 'GE-PP2' : 'GE-PP2', siFuera: pide === 'AL' ? 'Esa es una sola cara lateral; hay cuatro.' : 'Esa es solo el área lateral.' },
-            { id: 'v', valor: pide === 'V' ? 4 * a * h : a * a * h, error: 'GE13', siFuera: pide === 'V' ? 'Eso es el área lateral, no el volumen.' : 'Ese es el volumen: se pedía un área.' },
+            { id: 'v', valor: pide === 'V' ? 4 * a * h : a * a * h, error: 'GE14', siFuera: pide === 'V' ? 'Eso es el área lateral, no el volumen.' : 'Ese es el volumen: se pedía un área.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'una', valor: pide === 'AT' ? 4 * a * h + a * a : a * a * h / 3, error: pide === 'AT' ? 'GE-PP2' : 'GE20', siFuera: pide === 'AT' ? 'El prisma tiene dos bases.' : 'El tercio es de la pirámide.' },
           ], x => `${f(x)} ${u}`),
           solucion: { texto: 'Perímetro de la base 4a; base a².', ecuacion: [pide === 'AL' ? `4 · ${a} · ${h} = ${val}` : pide === 'AT' ? `4 · ${a} · ${h} + 2 · ${a}² = ${val}` : `${a}² · ${h} = ${val}`] },
@@ -307,7 +307,7 @@
           pregunta: [`Un paralelepípedo rectangular mide ${a} cm, ${b} cm y ${c} cm. ¿Cuál es su área total?`],
           opciones: opciones(2 * (a * b + b * c + a * c), [
             { id: 'mitad', valor: a * b + b * c + a * c, error: 'GE-PP2', siFuera: 'Cada cara tiene su gemela opuesta: multiplica por 2.' },
-            { id: 'vol', valor: a * b * c, error: 'GE13', siFuera: 'Ese es el volumen.' },
+            { id: 'vol', valor: a * b * c, error: 'GE14', siFuera: 'Ese es el volumen.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
             { id: 'una', valor: 2 * (a * b + b * c), error: 'GE-PP2', siFuera: 'Falta un par de caras.' },
           ], x => `${f(x)} cm²`),
           solucion: { texto: 'Tres pares de caras iguales.', ecuacion: [`2(${a}·${b} + ${b}·${c} + ${a}·${c}) = ${2 * (a * b + b * c + a * c)} cm²`] },
@@ -388,7 +388,7 @@
           opciones: opciones(val, pide === 'V' ? [
             { id: 'sin3', valor: L * L * h, error: 'GE20', siFuera: 'Falta el tercio: la pirámide es un tercio del prisma.' },
             { id: 'ap', valor: L * L * ap / 3, error: 'GE21', siFuera: 'El volumen usa la altura, no la apotema.' },
-            { id: 'al', valor: AL, error: 'GE13', siFuera: 'Esa es el área lateral.' },
+            { id: 'al', valor: AL, error: 'GE14', siFuera: 'Esa es el área lateral.' }, // Mesa (1 dic, delegado): recodificado GE13 → GE14 (área contra volumen).
           ] : [
             { id: 'altura', valor: 2 * L * h + (pide === 'AT' ? L * L : 0), error: 'GE21', siFuera: 'Cada cara sube por la apotema, no por la altura.' },
             { id: 'sin2', valor: 4 * L * ap + (pide === 'AT' ? L * L : 0), error: 'GE-PP2', siFuera: 'Cada cara es un triángulo: falta dividir entre 2.' },
