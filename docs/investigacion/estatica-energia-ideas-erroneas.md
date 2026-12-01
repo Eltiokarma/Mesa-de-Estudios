@@ -373,3 +373,15 @@ datos del piloto. Propuesta: `docs/etapa8/propuesta-fisica.md`.
 | PO-INVERSA, PO-VMEDIA | Fuerza entre rapidez; usa la rapidez media en P = F · v |
 | PO-SIN-ROCE, PO-SIN-PESO | En la cuesta: olvida el rozamiento o el peso a lo largo |
 | U-KMH | La rapidez en km/h en P = F · v (trampa de unidades) |
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF10 y BF14 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Poblaciones de Estados Unidos; ninguna cifra describe a postulantes peruanos.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| ES-QUIETO-CERO (teoría de estática, «En el mundo» del dron) | «0 N, porque no se mueve»: confunde reposo con ausencia de fuerzas (BF10, cara estática de D6) | Hestenes, Wells y Swackhamer (1992), FCI, obstáculos pasivos | D | EE. UU.; sin porcentaje | Parcial (antes hipótesis, y no estaba en la tabla de la unidad). No sube a documentado: la ficha habla del apoyo que «no empuja»; aquí es la fuerza de las hélices sobre el aire |
+| ES-SIN-PAREJA (teoría de estática) | Un cuerpo quieto no tiene pareja de tercera ley | — | — | — | Sigue hipótesis: comparte la raíz «quieto, sin fuerza», pero ninguna ficha mide la pareja |
+| W11 | A velocidad constante, o sin rozamiento, la energía mecánica se conserva aunque una fuerza externa haga trabajo (BF14) | Singh y Rosengrant (2003), AJP 71, discusión de condiciones de conservación | D | EE. UU., universitarios de física introductoria; la ficha no da porcentaje (el 36 % de acierto de arriba es del ítem 9) | Documentado (sin cambio). **No lo usa ninguna opción**: CE-ROCE es el error vecino (conservar con rozamiento), no este |
+
+**Sin código todavía:** ninguno. **Hueco de uso:** W11 tiene estudio y no tiene opción. Encajaría en la idea 4 de `fisica.trabajo-y-energia` («Conservación de la energía mecánica»): un carrito sin rozamiento del que alguien tira, con la opción «su energía mecánica no cambia porque no hay rozamiento».

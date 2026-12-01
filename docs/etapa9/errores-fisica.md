@@ -4,6 +4,8 @@ Este registro corresponde a `plantillas/fis-impulso-choques/generador.js`, funci
 
 **Respaldo de todas las filas: hipótesis de diseño propio, sin soporte empírico específico.** La fuente es el diseño determinístico de esta plantilla y este documento. El generador marca cada alternativa con `respaldo: 'hipotesis'` y `fuente: 'docs/etapa9/errores-fisica.md'`. Ninguna fila afirma que el error sea frecuente ni que seleccionar su alternativa demuestre una concepción del alumno. Una misma respuesta puede tener causas distintas; la hipótesis sirve para ofrecer una reparación concreta y deberá contrastarse con observación posterior.
 
+**Actualización 1 dic 2026 (encargo 3).** Dos filas dejan de ser solo hipótesis: `IC-REBOTE-1` (restar rapideces en el rebote, sin sentido) es la cara numérica de M2 y pasa a `documentado`; `IC-REBOTE-2` (contar solo la detención, como si la pelota se pegara) es la de M3 y pasa a `parcial`. Fuentes y razones en `docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md`, sección «Física: actualización 1 dic 2026 (encargo 3)». El generador marca esas dos con su fuente; las demás siguen como arriba.
+
 Los códigos `U4-IC` y `U1-IC` se relacionan, por su prefijo, con las familias generales de errores de unidades `U4` y `U1`. Aquí siguen siendo **hipótesis propias**, sin trasladar automáticamente evidencia de otra unidad ni convertir esa relación de nombres en respaldo empírico.
 
 ## Cómo reproducir los valores

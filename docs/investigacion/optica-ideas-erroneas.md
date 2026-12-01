@@ -90,3 +90,17 @@ Las cuatro salen del mismo cambio en el motor: trazar un abanico de rayos desde 
 - Galili y Hazan (2000), *Learners' knowledge in optics: interpretation, structure and analysis*, International Journal of Science Education 22(1), 57–88. Leído a través de citas en las dos fuentes anteriores.
 - [Kaltakci-Gurel, Eryilmaz y McDermott (2017), *Development and application of a four-tier test to assess pre-service physics teachers' misconceptions about geometrical optics*](https://www.physport.org/assessments/assessment.cfm?A=FTGOT), Research in Science & Technological Education 35(2). Solo el resumen.
 - Flerackers, Janssen y Poulis (1984), sobre cálculo de combinaciones de lentes delgadas sin convenciones de signos, Physics Education. Solo la referencia.
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF29 y BF30 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Muestra de una escuela pública de Mthatha (Sudáfrica), no nacional; ninguna cifra describe a postulantes peruanos.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| E1 | Tapar media lente borra media imagen (BF29) | John, Molepo y Chirwa (2017), EURASIA 13(6), pregunta 4 | D | 70 alumnos de grado 11: 46/70 predijo que desaparece la mitad de arriba y otros 10/70 la de abajo. Son dos grupos: no se suman en un solo porcentaje | Documentado (sin cambio) |
+| E2 | Sin pantalla no hay imagen real (BF30) | John y otros (2017), pregunta 1 | D | Igual; la ficha no da porcentaje (el 80 % de arriba sale del mismo artículo, sin reabrir aquí) | Documentado (sin cambio) |
+| OP-VIRTUAL (teoría de óptica geométrica) | «No hay imagen: no se forma en una pantalla» (espejo cóncavo, objeto dentro del foco) | E2 como vecino | D | — | Sigue hipótesis: el código también marca «desaparece toda la imagen» al tapar media lente, que no es E2 |
+
+**Contradicción encontrada (no se cambió la teoría).** En la predicción de la idea 5 de `fisica.optica-geometrica` («Lentes: todos llegan juntos»), la opción «Desaparece la mitad de la imagen» es exactamente E1, el error mejor documentado de óptica, pero lleva el código OP-MITAD. OP-MITAD además marca «No cambia nada» en esa misma predicción y dos cuentas sin relación (dₒ/2 y R/2 en lentes). La medición mezclaría E1 con tres errores distintos. No se puede poner `E1` tal cual: en física, E1 ya es el código de estática («si se equilibra, hay lo mismo a cada lado»). Propuesta para Gerson: un código propio para media lente (por ejemplo, `OPT-E1`) con el respaldo de E1, y otro para «No cambia nada».
+
+**Sin código todavía:** ninguno. **Hueco de uso:** E2 no tiene una predicción propia con lente y pantalla en la idea 5; hoy solo aparece de lado, en el espejo cóncavo.

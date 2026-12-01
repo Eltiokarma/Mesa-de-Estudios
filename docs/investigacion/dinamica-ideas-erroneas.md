@@ -189,3 +189,16 @@ documentado o la trampa que nombra el solucionario de una pregunta de San Marcos
 | DC-SOLO, DC-SIN-CUADRADO | Da solo m · v²/r, o usa v en vez de v² | hipótesis |
 | DC-INV, DC-W, DC-SIN-G | En la plataforma: despeja r al revés, usa ω sin cuadrado, olvida g | San Marcos 2019-II (81): «invertir la relación entre radio y fuerza centrípeta» |
 | DC-DOS, DC-SIN-RAIZ | La rapidez mínima del rizo con un 2 de más, o sin la raíz | hipótesis |
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF09 a BF12 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Todas vienen de la taxonomía del FCI (Hestenes, Wells y Swackhamer 1992), que ya respalda D1, D6, D9 y D10: **ningún respaldo cambia**. El FCI da categorías, no un porcentaje por concepción, y sus muestras son de Estados Unidos. Castillo, Moscoso, Phan y Quiroz (2013), con 4535 alumnos de la PUCP, dan pertinencia local a diagnosticar la segunda ley (nivel A, solo resumen), pero no un porcentaje para ninguno de estos códigos.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| D9 (teoría de movimiento circular, predicción del óvalo) | Al salir de una guía curva, el objeto sigue curvándose: ímpetu circular, categoría I5 (BF09) | Hestenes, Wells y Swackhamer (1992), tabla II | D | EE. UU., secundaria y universidad; sin porcentaje | Documentado (sin cambio). La única opción con D9 es la de la fuerza «hacia afuera»; la salida tangente de una bolita que deja un tubo curvo, que es lo que mide BF09, no tiene predicción todavía |
+| D6 | La mesa no empuja: solo «está en el camino» (BF10) | Hestenes y otros (1992), obstáculos pasivos | D | Sin porcentaje | Documentado (sin cambio). Su cara en estática, ES-QUIETO-CERO, se anota en `estatica-energia-ideas-erroneas.md` |
+| D1 (`plantillas/fis-dinamica/`, teoría de dinámica) | Para mantener la velocidad hace falta fuerza neta (BF11) | Hestenes y otros (1992), movimiento-requiere-fuerza | D | Sin porcentaje en la ficha (el 65 % y el 44 % de arriba son de Halloun y Hestenes 1985) | Documentado (sin cambio) |
+| D10 | En la interacción, el de más masa ejerce más fuerza (BF12) | Hestenes y otros (1992), dominancia de masa | D | Sin porcentaje | Documentado (sin cambio). **No lo usa ninguna opción** de la teoría ni de la práctica de dinámica |
+
+**Sin código todavía:** ninguno. **Huecos de uso:** D10 (tercera ley con masas distintas, de 60 % a 90 % en Bao, Hogg y Zollman 2002) y la mitad de D9 que mide BF09 (la salida tangente) son errores documentados y frecuentes sin una sola opción en la unidad `fisica.dinamica` ni en `fisica.movimiento-circular`.

@@ -36,3 +36,21 @@ Los generadores y escenas de física usan estos códigos tal cual, o con un sufi
 - Cada opción incorrecta de un generador o escena de física que salga de estos errores lleva `respaldo: "hipotesis"` y `fuente: "docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md"`.
 - La explicación dice qué conversión o qué potencia faltó y muestra la cuenta bien hecha.
 - Si un error de cálculo no calza en esta lista, el módulo usa un código propio con prefijo del tema (por ejemplo `KIR-` en circuitos de dos fuentes) y lo deja como hipótesis en su cabecera.
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF01 a BF03 de `docs/investigacion/encargo-3/B-errores-fisica.md` (unidades `fisica.magnitudes-y-vectores` y `fisica.vectores`). Estas dos unidades no tienen catálogo propio de ideas erróneas, así que sus códigos se anotan aquí. Los porcentajes son de universitarios extranjeros: no describen a postulantes peruanos, y una tasa de acierto no dice cuántos comparten un error.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| AD-argumento-con-dimension (`plantillas/analisis-dimensional/`, balanza de `plantillas/vectores/index.html`) | Le da al argumento de un seno, coseno, exponencial o logaritmo la dimensión del miembro izquierdo, como si las unidades de lo de adentro salieran de la función (BF01) | Amos, Harris y Hutchinson (2020), PERC | D | EE. UU., 53 universitarios de física introductoria con cálculo; 19/53 (36 %) **acertó** la cuestión de argumentos adimensionales (no es la frecuencia del error) | Parcial (antes hipótesis). No sube a documentado: la ficha mide la salida de la función; nuestra pregunta pide la dimensión de la constante |
+| VE-resta-como-suma (`plantillas/vectores-componentes/`) | Halla \|A⃗ − B⃗\| sumando, sin cambiar el signo de las componentes de B⃗ (BF02) | Barniol y Zavala (2014), PRSTPER 10, 010121 | D | México, Tecnológico de Monterrey; análisis del ítem de resta del TUV. Sin porcentaje único (son errores distintos) | Documentado (antes hipótesis) |
+| VE-diferencia-con-mas (`plantillas/vectores-ley-cosenos/`) | Usa +2AB·cos θ para el módulo de la diferencia (BF02 llevado a la fórmula) | Barniol y Zavala (2014) | D | Igual que arriba | Parcial (antes hipótesis) |
+| VE-suma-por-diferencia (`plantillas/vectores-combinacion/`) | Toma la suma por la diferencia, o al revés (BF02) | Barniol y Zavala (2014) | D | Igual que arriba | Parcial (antes hipótesis) |
+| PE-VECTOR (teoría de `fisica.vectores`) | Da un vector (con k̂) como resultado de un producto escalar, o cruza componentes como en el vectorial (BF03) | Barniol y Zavala (2014), ítem del producto escalar | D | México, 423 universitarios en la aplicación final, después de electromagnetismo: 27 % eligió la alternativa vectorial | Parcial (antes sin respaldo anotado). La opción «20 k̂» de la predicción del producto escalar es el error exacto; los otros usos del código son cuentas cruzadas, por eso no sube entero a documentado |
+| VE-escalar-por-vectorial (`plantillas/vectores-productos/`, balanza de vectores) | Usa el seno donde va el coseno o el producto escalar donde va el vectorial | Barniol y Zavala (2014) solo como vecino | D | — | Sigue hipótesis: confunde los dos productos en la cuenta, no da un vector por un escalar |
+| VE-sentido-opuesto (cinco generadores de vectores) | Da el vector al revés | Barniol y Zavala (2014) solo para el sentido de la diferencia | D | — | Sigue hipótesis: el código se usa sobre todo para unitarios y antiparalelos, fuera de la resta |
+
+**Errores documentados sin código todavía:** ninguno en estas dos unidades. Falta, eso sí, una predicción de resta gráfica de vectores (A⃗ + (−B⃗)) en la teoría de `fisica.vectores`: hoy la resta solo aparece por componentes y con la ley de cosenos. Encajaría en la idea de la resultante con el código VE-resta-como-suma.
+
+**Aviso para la balanza de vectores.** `plantillas/vectores/index.html` (línea con `fuenteSuma`) dice que el test de Barniol y Zavala (2014) «aún no» se revisaba. Ya se revisó para la resta y el producto escalar; no da cifras para sumar módulos. Queda para que Gerson decida si se reescribe esa frase.

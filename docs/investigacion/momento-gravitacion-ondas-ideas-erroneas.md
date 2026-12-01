@@ -255,3 +255,28 @@ Verificados con fracciones exactas en Python (`fractions.Fraction`). Van al `cas
 - Maurines (1992), *Spontaneous reasoning on the propagation of visible mechanical signals*, International Journal of Science Education 14(3). Solo la referencia y citas secundarias.
 - Linder (1993), *University physics students' conceptualizations of factors affecting the speed of sound propagation*, International Journal of Science Education 15(6). Solo la referencia y citas secundarias.
 - Bravo, Pesa y Caballero (2009), Enseñanza de las Ciencias 27(3), 405–420, sobre la propagación de ondas. No se pudo abrir.
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF13 y BF15 a BF18 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Poblaciones de Estados Unidos y México; ninguna cifra describe a postulantes peruanos. En Singh y Rosengrant (2003) el pretest (352) y el postest (336) **no están emparejados**: las cifras «antes» y «después» de M1 y M3 no siguen a los mismos alumnos.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| G1, G2 | La ingravidez en órbita es falta de gravedad; la gravedad se acaba con la atmósfera (BF13) | Williamson, Willoughby y Prather (2013), NGCI | D | EE. UU., astronomía introductoria universitaria. La ficha no da porcentaje: las cifras de G1 y G2 de arriba vienen de versiones distintas del instrumento y de un estudio previo, y no se suman | Documentado (sin cambio) |
+| G1-no-hay-gravedad (`plantillas/dinamica-fuerzas/`) | «El astronauta flota porque allí no hay gravedad» | Igual | D | Igual | Documentado (sin cambio) |
+| GR2-MUNDO-SIN-GRAVEDAD (teoría de gravitación, la quinua en el Huascarán) | «Allá arriba se acaba la gravedad» | Igual | D | Igual | Parcial (antes hipótesis, en `docs/etapa10/errores-fisica.md`). No sube a documentado: es la cima de un nevado, no una órbita |
+| M1 | La cantidad de movimiento se conserva para cada cuerpo, no para el sistema (BF15) | Singh y Rosengrant (2003), ítems 3 y 11 | D | EE. UU.; la ficha no da porcentaje | Documentado (sin cambio). **No lo usa ninguna opción** de la teoría ni de la práctica |
+| M2 | La cantidad de movimiento como escalar: en el rebote se restan las rapideces (BF16) | Singh y Rosengrant (2003), ítem 23 y entrevistas | D | EE. UU.; sin porcentaje en la ficha (el 26 % de arriba es de Saifullah y otros 2017, Indonesia) | Documentado (sin cambio) |
+| IC-REBOTE-1 (`plantillas/fis-impulso-choques/`) | Resta las rapideces de salida y de llegada, sin sus sentidos | M2 | D | Igual | Documentado (antes hipótesis) |
+| IC-RAPIDEZ (teoría de impulso, la cuchara de la turbina) | «0 N·s», porque la rapidez del agua no cambia | M2 | D | Igual | Documentado (antes sin respaldo anotado) |
+| M3 | La pelota que rebota y la que se pega reciben el mismo impulso porque llegan igual (BF16) | Singh y Rosengrant (2003), ítem 23 | D | EE. UU. | Documentado (sin cambio) |
+| IC-REBOTE-2 (`plantillas/fis-impulso-choques/`) | Cuenta solo la detención y olvida la salida en sentido contrario | M3 | D | Igual | Parcial (antes hipótesis): la ficha compara dos impulsos; aquí se calcula una fuerza media |
+| IC-PLACA (teoría de impulso, la cuchara) | Da el impulso de la placa, que solo frena el agua, para la cuchara que la devuelve | M3 | D | Igual | Parcial (antes sin respaldo anotado) |
+| O1 (teoría de oscilaciones) | Más amplitud, más período, «porque recorre más» (BF17) | Ambrose (2006), PERC | D | EE. UU., 46 de mecánica intermedia: cerca del 25 % dio ese razonamiento | Documentado (sin cambio) |
+| ON2 | Más frecuencia, más rapidez del sonido en el mismo medio (BF18) | Barniol y Zavala (2017), EURASIA 13(3), ítem 2 | D | México, 541 universitarios: 46 % | Documentado (sin cambio) |
+| ON2-lambda-fija (`plantillas/ondas-llegadas/`) | Deja λ fija al cambiar de medio | ON2 | D | Igual | Parcial (sin cambio): la ficha es en un mismo medio |
+| ON2-cambian-las-dos (`plantillas/refraccion-snell/`) | Baja f y λ a la vez al entrar a un medio | ON2 solo como vecino | — | — | Sigue hipótesis: no es «f cambia la rapidez» |
+
+**Contradicción encontrada.** O2 es, arriba, un acierto con compensación («va más rápido, pero recorre más»), no un error. La teoría de `fisica.oscilaciones` (predicción de la amplitud) lo usa como código de dos opciones incorrectas: «Unos 1,4 s» (la raíz que va con la masa) y «0,5 s: el resorte tira más». Esas dos opciones necesitan códigos propios (hipótesis); con O2 la medición juntaría un error con un acierto. No se cambió: queda para que Gerson decida.
+
+**Sin código todavía:** ninguno. **Huecos de uso:** ON2 (46 % en México, la cifra latinoamericana más alta de esta tanda) no tiene ninguna opción en la teoría de `fisica.ondas-mecanicas`; encajaría en la idea 2 («v = λf: el medio manda»), con una predicción «el sonido agudo llega antes». M1 tampoco se usa; encajaría en la idea 3 de `fisica.impulso-y-choques` («La cantidad de movimiento del sistema»).

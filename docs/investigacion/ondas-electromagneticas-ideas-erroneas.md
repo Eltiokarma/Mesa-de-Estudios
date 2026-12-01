@@ -104,3 +104,13 @@ Ninguna se pudo abrir en esta sesión; se indica qué se leyó.
 - Preprint [arXiv 2311.16525](https://arxiv.org/abs/2311.16525), *On the effectiveness of the early introduction of modern physics in school curriculum*. Leído un fragmento (el 30 % de OE5).
 - Bardar, Prather, Brecher y Slater (2007), *Development and validation of the Light and Spectroscopy Concept Inventory*, Astronomy Education Review 5(2); [ficha en PhysPort](https://www.physport.org/assessments/assessment.cfm?A=LSCI). Solo la descripción del test.
 - Schleigh (2014), *Common misconceptions about light*, NSTA. [PDF](https://static.nsta.org/connections/elementaryschool/201404Schleigh.pdf). Solo el punto citado en el buscador.
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Ficha BF28 de `docs/investigacion/encargo-3/B-errores-fisica.md`.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| OE1 (teoría de ondas electromagnéticas) | La onda de radio es sonido y necesita aire (BF28) | Tabor-Morris, Briles y Schiele (2017), IJLTER | A (solo resumen) | EE. UU., 225 alumnos de secundaria de cuatro escuelas de Nueva Jersey; la confusión persistía mayoritariamente después de la enseñanza, sin porcentaje exacto | Parcial (sin cambio): el encargo tampoco abrió el texto completo |
+
+**Sin código todavía:** ninguno.

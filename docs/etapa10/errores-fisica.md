@@ -6,6 +6,8 @@ Unidad: `fisica.gravitacion`. Elaboración propia, 22 de noviembre de 2026.
 
 Los códigos `GR1-` a `GR6-` de la teoría y `GRP-` de la práctica representan **hipótesis de operaciones**. Cada alternativa se obtiene ejecutando una operación errónea concreta sobre los datos del problema; su explicación describe esa misma operación. No son diagnósticos validados ni frecuencias observadas en postulantes peruanos.
 
+**Actualización 1 dic 2026 (encargo 3).** `GR2-MUNDO-SIN-GRAVEDAD` («allá arriba se acaba la gravedad») pasa a respaldo parcial por G1 y G2 de `docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md` (Williamson y otros 2013, ficha BF13). Los demás siguen como hipótesis.
+
 El [Newtonian Gravity Concept Inventory de Williamson, Willoughby y Prather (2013)](https://istardb.org/wp-content/uploads/tainacan-items/1018/17957/Williamson-et-al_2013_Development-of-the-Newtonian-Gravity-Concept-Inventory-1.pdf) documenta dificultades generales con la distancia, las masas y la presencia de gravedad fuera de la atmósfera. Sirve para elegir qué conceptos contrastar. No demuestra que nuestros números ni cada uno de nuestros distractores correspondan a una respuesta observada en su muestra.
 
 El tratamiento físico se contrastó con [OpenStax, capítulo 13](https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation). Las preguntas, soluciones, dibujos y bancos de semillas son propios. Las referencias completas y los límites de los modelos están en [la propuesta](propuesta-fisica.md).

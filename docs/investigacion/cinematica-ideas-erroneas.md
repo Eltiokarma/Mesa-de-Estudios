@@ -490,3 +490,17 @@ U1-inversa, U1-kmh, U1-ms, U2-cm, U2-km, U6-min).
 - [Trowbridge y McDermott (1981), *Investigation of student understanding of the concept of acceleration in one dimension*, American Journal of Physics 49(3)](https://www.compadre.org/portal/items/detail.cfm?ID=2965). Solo la ficha y reseñas.
 - [McDermott, Rosenquist y van Zee (1987), *Student difficulties in connecting graphs and physics: Examples from kinematics*, American Journal of Physics 55(6)](https://www.compadre.org/portal/items/detail.cfm?ID=2739). Solo la ficha y reseñas.
 - Jimoyiannis y Komis (2001), *Computer simulations in physics teaching and learning: a case study on students' understanding of trajectory motion*, Computers & Education 36(2), 183–204. Leído a través de Prescott y Mitchelmore.
+
+## Física: actualización 1 dic 2026 (encargo 3)
+
+Fichas BF04 a BF08 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Todas reabren fuentes que este catálogo ya usaba, así que **ningún respaldo cambia**: el encargo confirma los códigos y precisa cómo leer las cifras. Los porcentajes son de alumnos de Estados Unidos y Australia, no de postulantes peruanos.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| G1 (`plantillas/fis-mruv/`) | La gráfica x-t como foto del camino (BF04) | Beichner (1994), AJP 62, categorías del TUG-K | D | EE. UU., 895 de secundaria y universidad; sin porcentaje específico | Documentado (sin cambio) |
+| G2-pendiente-es-altura, G2-altura-entre-tiempo (teoría de MRU, `plantillas/fis-mru/`) | Compara velocidades por la altura del punto en la gráfica x-t, no por la pendiente (BF05) | Beichner (1994) | D | Igual; la ficha no traslada porcentaje (las cifras de G2 de arriba son del TUG-K por pregunta) | Documentado (sin cambio) |
+| C1 (teoría de MRUV, `plantillas/fis-mruv/`) | En la cima, v = 0 y por eso a = 0 (BF06) | Thornton y Sokoloff (1998), AJP 66, FMCE | D | EE. UU., cursos de Oregon y Tufts, varias cohortes. El 5 % de C1 es de **respuestas newtonianas**: no se lee el 95 % restante como prevalencia de C1 | Documentado (sin cambio) |
+| P1 (teoría de movimiento parabólico) | La pelota soltada llega antes que la lanzada de lado, «porque recorre menos camino» (BF07) | Prescott y Mitchelmore (2005), MERGA | D | Australia, 47 alumnas de Year 12 de Sídney: 40 % dio ese razonamiento con las pelotas | Documentado (sin cambio) |
+| P4 (`plantillas/fis-parabolico/`) | Lo soltado desde algo que avanza cae recto, visto desde el suelo (BF08) | Prescott y Mitchelmore (2005) | D | Igual: 49 % en el caso del caminante; otras cifras en otros contextos | Documentado (sin cambio). Revisado: el enunciado de la avioneta mide desde una marca en el suelo, así que el observador está fijado |
+
+**Sin código todavía:** ninguno. **Uso:** G1 está en la práctica de MRUV, pero no en la teoría de `fisica.movimiento-rectilineo`, que es donde se enseñan las gráficas x-t; es un error documentado y central que sus predicciones no usan.
