@@ -35,7 +35,8 @@
  * Respuestas: números (armar) en trabajo, enteros, franja, exponencial, matriz y valor-absoluto; texto
  * (armarTexto, clave canónica) en parametro (intervalos ⟨a; b] o fracciones), vieta (ecuación con
  * coeficientes enteros primitivos y principal positivo) y vandermonde (fracciones).
- * Errores: AL8, AL19, AL22 y AL28 (parciales) de docs/investigacion/algebra-funciones-ideas-erroneas.md;
+ * Errores: AL8, AL19, AL22 y AL28 (parciales; AL8-suma-de-cuadrados, documentado desde el encargo 3) de
+ * docs/investigacion/algebra-funciones-ideas-erroneas.md;
  * MT1, MT6, MT27, MT29, MT30, MT31 de docs/investigacion/matematica-avanzada-ideas-erroneas.md (hipótesis);
  * los demás, hipótesis nuestras sacadas de docs/clasificacion/trampas-admision-unmsm/aritmetica-algebra.md
  * (trampas 33, 37, 38, 40, 41 y 53).
@@ -50,6 +51,9 @@
   'use strict';
   const ID = 'sistemas-ecuaciones';
   const AL = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';
+  // Encargo 3 (1 dic 2026), ficha BA04: (a + b)² = a² + b² en 18 de 42 ingresantes chilenos (Aguerrea y otros, 2022).
+  // El producto de dos binomios distintos sin el término cruzado es transferencia: parcial.
+  const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
   const MTF = 'docs/investigacion/matematica-avanzada-ideas-erroneas.md';
   const v = P.v;
   const MENOS = '−';
@@ -420,7 +424,7 @@
           ['Producto nuevo: x₁²·x₂² = (x₁x₂)² = ', `${par(c)}² = ${tf(p)}.`],
           ['La ecuación: x² − (suma)x + (producto) = 0 → ', v('x', correcta.texto), '.']];
         errores = [
-          ht('AL8-suma-de-cuadrados', sp(Q(b * b), p), 'Tomaste x₁² + x₂² como (x₁ + x₂)². Falta restar el doble producto: (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂².', 'parcial', AL),
+          ht('AL8-suma-de-cuadrados', sp(Q(b * b), p), 'Tomaste x₁² + x₂² como (x₁ + x₂)². Falta restar el doble producto: (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂².', 'documentado', BA),
           ht('identidad-signo-del-doble-producto', sp(Q(b * b + 2 * c), p), 'Sumaste el doble producto en vez de restarlo: x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.'),
           ht('vieta-signo-suma', sp(neg(s), p), 'La suma nueva va con signo menos en el término en x: x² − (suma)x + (producto) = 0.'),
           ht('producto-sin-elevar', sp(s, Q(c)), 'Dejaste el producto como x₁·x₂. El producto de las nuevas raíces es x₁²·x₂² = (x₁x₂)².'),
@@ -450,7 +454,7 @@
           ['La ecuación: ', v('x', correcta.texto), '.']];
         errores = [
           ht('desplaza-una-vez', sp(Q(-b + k), p), `Sumaste ${k} una sola vez. Cada raíz aumenta en ${k}: la suma aumenta en ${2 * k}.`),
-          ht('AL8-producto-sin-termino-cruzado', sp(s, Q(c + k * k)), `Multiplicaste (x₁ + ${k})(x₂ + ${k}) como x₁x₂ + ${k * k}: faltó el término ${k}(x₁ + x₂).`),
+          ht('AL8-producto-sin-termino-cruzado', sp(s, Q(c + k * k)), `Multiplicaste (x₁ + ${k})(x₂ + ${k}) como x₁x₂ + ${k * k}: faltó el término ${k}(x₁ + x₂).`, 'parcial', BA),
           ht('vieta-signo-suma', sp(neg(s), p), 'La suma nueva va con signo menos en el término en x: x² − (suma)x + (producto) = 0.'),
           ht('AL28-desplazamiento-contrario', sp(Q(-b - 2 * k), Q(c + b * k + k * k)), `Esa ecuación tiene raíces x₁ − ${k} y x₂ − ${k}: corriste las raíces hacia el otro lado.`, 'parcial', AL),
         ];
