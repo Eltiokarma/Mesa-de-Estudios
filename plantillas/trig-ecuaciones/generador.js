@@ -40,7 +40,9 @@
  *
  * Errores con código del informe docs/investigacion/trigonometria-ideas-erroneas.md:
  * TR21 (pierde soluciones o deja una que sobra: parcial), TR12 (signo: parcial), TR11 (cruza seno
- * y coseno: parcial), TR16 (linealidad, falta el 2: parcial), TR22 y TR14 (hipótesis del informe).
+ * y coseno: parcial), TR16 (linealidad, falta el 2: parcial), TR22 (parcial en sus formas exactas desde el 1 dic 2026;
+ * hipótesis cuando se elige mal entre soluciones bien listadas) y TR14-reduccion-con-signo (hipótesis: la forma de
+ * signo de TR14, que ningún estudio describe).
  * Los TE-* son hipótesis nuestras.
  */
 (function (root, fabrica) {
@@ -56,6 +58,9 @@
   const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
   const hi = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: INF });
   const pa = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'parcial', fuente: INF });
+  // TR22 (quedarse con las soluciones de un solo cuadrante o de una sola familia) sube a parcial en sus formas exactas
+  // (encargo 3, 1 dic 2026): Castro y Cárcamo (2023) lo documentan sin porcentaje; ver el informe. Elegir mal entre
+  // soluciones bien listadas (TR22-primera, TR22-otra-vez) sigue como hipótesis.
   const v = P.v;
   const f = x => P.formatear(x, 2);
   const menos = t => String(t).replace(/^-/, '−');
@@ -231,7 +236,7 @@
     const uDe = xs => xs.map(x => a * x + b);
     const despeje = (b ? `${b > 0 ? 'restar' : 'sumar'} ${angTxt(Math.abs(b), modo)} y ` : '') + `dividir entre ${a}`;
     if (pide === 'suma') {
-      errores.push(hi('TR22-una-familia', sumar(fam[0]), `Sumaste solo las soluciones de una familia (las que salen del ángulo ${angTxt(NOT[fn][k], modo)}). ${fn === 'sen' ? 'El seno' : 'El coseno'} toma el mismo valor en dos ángulos por vuelta: faltan las de la otra familia.`));
+      errores.push(pa('TR22-una-familia', sumar(fam[0]), `Sumaste solo las soluciones de una familia (las que salen del ángulo ${angTxt(NOT[fn][k], modo)}). ${fn === 'sen' ? 'El seno' : 'El coseno'} toma el mismo valor en dos ángulos por vuelta: faltan las de la otra familia.`));
       errores.push(h('TE-suma-del-argumento', sumar(uDe(sols)), `Sumaste los valores del argumento ${u}, no los de x. A cada ángulo hallado le falta ${despeje}.`));
       errores.push(h('TE-una-vuelta-del-argumento', sumar(unaVuelta), `Buscaste el argumento solo en una vuelta (de 0 a ${angTxt(360, modo)}). Como x llega hasta ${angTxt(360, modo)}, el argumento ${u} da ${a} vueltas: hay más soluciones.`));
       errores.push(pa('TR11-cruza-seno-coseno', sumar(swap), `Resolviste ${otra}(${u}) = ${menos(k)}: cambiaste ${fn === 'sen' ? 'seno por coseno' : 'coseno por seno'}. Los ángulos de una y otra razón no son los mismos.`));
@@ -290,7 +295,7 @@
       h('TE-sin-restar-angulo', pedido(limpiar(xs.map(x => x + par.phi).filter(y => y >= 0 && y < 360)).map(x => x / 15), pide), `Pasaste a horas el ángulo completo πt/12 ${par.phi > 0 ? '+' : '−'} ${Math.abs(par.phi)}°. Primero hay que ${par.phi > 0 ? 'restar' : 'sumar'} ${Math.abs(par.phi)}° y recién dividir entre 15° por hora.`),
     ];
     if (pide === 'suma') {
-      errores.push(hi('TR22-una-sola', ts[0], 'Diste solo el primer instante. La temperatura pasa por ese valor más de una vez en el día: se suman todos.'));
+      errores.push(pa('TR22-una-sola', ts[0], 'Diste solo el primer instante. La temperatura pasa por ese valor más de una vez en el día: se suman todos.'));
       errores.push(h('TE-solo-medio-dia', sumar(ts.filter(t => t < 12)), 'Sumaste solo los instantes antes del mediodía. El modelo vale para todo el día, 0 ≤ t < 24.'));
     } else if (pide === 'primera') errores.push(hi('TR22-otra-vez', ts[1], 'Esa es la segunda vez que la temperatura toma ese valor; piden la primera.'));
     else errores.push(hi('TR22-primera', ts[0], 'Esa es la primera vez; piden la segunda.'));
@@ -441,7 +446,7 @@
     const errores = [];
     if (!posible(r2)) errores.push(pa('TR21-cuenta-imposible', correcta + 2 * vueltas, `Contaste cos(${arco}) = ${menos(r2)} como si tuviera soluciones. El coseno nunca pasa de 1 ni baja de −1: esa raíz se descarta.`));
     errores.push(h('TE-cuenta-raices', 2, 'Contaste las raíces de la ecuación de segundo grado, no los instantes. Cada valor posible del coseno se alcanza en varios instantes.'));
-    errores.push(hi('TR22-una-por-raiz', raices.reduce((n, r) => n + familias('cos', r, 1, 0, 0, H)[0].length, 0), 'Tomaste un solo ángulo por cada valor del coseno y por vuelta. Salvo en 1 y −1, el coseno toma cada valor dos veces por vuelta.'));
+    errores.push(pa('TR22-una-por-raiz', raices.reduce((n, r) => n + familias('cos', r, 1, 0, 0, H)[0].length, 0), 'Tomaste un solo ángulo por cada valor del coseno y por vuelta. Salvo en 1 y −1, el coseno toma cada valor dos veces por vuelta.'));
     if (vueltas !== 1) errores.push(h('TE-una-vuelta', contar(360), `Contaste solo una vuelta (0 ≤ t < ${2 * q}). En 0 ≤ t < ${f(T)}, el ángulo ${arco} da ${f(vueltas)} vueltas.`));
     if (!Number.isInteger(vueltas)) errores.push(h('TE-vueltas-completas', contar(360 * Math.ceil(vueltas)), `Contaste ${Math.ceil(vueltas)} vueltas completas. En 0 ≤ t < ${f(T)}, el ángulo ${arco} da ${f(vueltas)} vueltas: la última queda por la mitad.`));
     if (q !== 6) errores.push(h('TE-periodo-12', contar(30 * T), `Tomaste el periodo como 12 s, como si el ángulo fuera πt/6. Con ${arco}, una vuelta dura ${2 * q} s.`));
@@ -602,7 +607,7 @@
     const fuera = xs => xs.filter(x => !(prohibido(x, T.p) || prohibido(x, T.q)));
     const errores = [];
     if (malas.length) errores.push(pa('TR21-fuera-del-dominio', tomar(todas), `Dejaste ${lista(malas, modo)}: ahí ${prohibido(malas[0], T.p) ? `tan ${xk(T.p)}` : `tan ${xk(T.q)}`} no existe, así que la expresión de la izquierda no está definida. Se descarta.`));
-    errores.push(hi('TR22-solo-principal', tomar(fuera(soluciones('tan', k, M, 0, 0, 360 / M + 1e-6).filter(x => x < 180 / M + 1e-9))), `Tomaste solo el primer ángulo. La tangente se repite cada ${angTxt(180, modo)} del argumento: ${xk(M)} = ${angTxt(NOT.tan[k], modo)} + ${angTxt(180, modo)}·n, y recién se divide entre ${M}.`));
+    errores.push(pa('TR22-solo-principal', tomar(fuera(soluciones('tan', k, M, 0, 0, 360 / M + 1e-6).filter(x => x < 180 / M + 1e-9))), `Tomaste solo el primer ángulo. La tangente se repite cada ${angTxt(180, modo)} del argumento: ${xk(M)} = ${angTxt(NOT.tan[k], modo)} + ${angTxt(180, modo)}·n, y recién se divide entre ${M}.`));
     errores.push(h('TE-periodo-360', tomar(fuera(todas.filter(x => Math.abs(((M * x - NOT.tan[k]) / 360) - Math.round((M * x - NOT.tan[k]) / 360)) < 1e-9))), 'Repetiste el ángulo cada 360° del argumento, como el seno. La tangente se repite cada 180°: faltan la mitad de las soluciones.'));
     if (k.startsWith('-')) errores.push(pa('TR12-sin-signo', tomar(fuera(soluciones('tan', opuesto(k), M, 0, 0, 360))), `Resolviste con ${menos(opuesto(k))}, sin el signo. La tangente negativa está en el II y IV cuadrante.`));
     if (T.signo > 0 && T.p !== T.q) errores.push(h('TE-producto-por-suma', tomar(fuera(soluciones('tan', k, T.p * T.q, 0, 0, 360))), `Juntaste los ángulos multiplicándolos (${xk(T.p * T.q)}). La fórmula de la tangente de una suma da tan(${xk(T.p)} + ${xk(T.q)}) = tan ${xk(M)}.`));
