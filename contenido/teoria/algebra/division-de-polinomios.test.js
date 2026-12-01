@@ -400,3 +400,25 @@ test('notación: «1m» ni «+ 0» en la ecuación de divisibilidad (400 semilla
   for (let s = 3; s < SEMILLAS; s += 5) { const e = plano(i.ahoraTu.generar(s).solucion.ecuacion); assert.ok(!/(^|[^\d])1m|\+ 0 =/.test(e), `${s}: ${e}`); }
   assert.ok(/\(5 \+ 3\)/.test(plano(i.juega.lectura({ x: 5 }))), 'el largo del juego 5 con su cuenta');
 });
+
+// Errores reales (1 dic, mesa er-nuevas): BA11, Ruffini con los coeficientes en el orden escrito. El dividendo de la
+// pregunta no está ordenado, y el distractor vale lo que da la tabla con los coeficientes tal como se leen.
+test('BA11: en «Ahora tú» de Ruffini, el dividendo sin ordenar y la trampa de la tabla en el orden escrito', () => {
+  const i = idea('ruffini');
+  let n = 0;
+  for (let s = 4; s < SEMILLAS; s += 5) {
+    const a = i.ahoraTu.generar(s), o = a.opciones.find(x => x.error === 'TAL-RUF-SIN-ORDENAR');
+    const m = plano(a.pregunta).match(/dividir (.+?) entre x ([−+]) (\d+)\?/);
+    assert.ok(o && m, `${s}: ${plano(a.pregunta)}`);
+    const ts = m[1].replace(/\s/g, '').replace(/−/g, '-').match(/[+-]?[^+-]+/g), D = leerPoli(m[1]);
+    const exp = ts.map(t => (/x/.test(t) ? (/x([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/.test(t) ? SUP[t.match(/x(.)/)[1]] : 1) : 0));
+    assert.notDeepEqual(exp, [3, 2, 1, 0], `${s}: el dividendo ya viene ordenado`);
+    assert.ok(D.every(c => c !== 0), `${s}: falta una potencia`);
+    const escrito = ts.map(t => leerPoli(t).reduce((u, w) => u || w, 0)), x = (m[2] === '−' ? 1 : -1) * +m[3];
+    const rf = cs => cs.reduce((acc, c) => acc * x + c, 0);
+    assert.equal(plano(o.texto), String(rf(escrito)).replace('-', '−'), `${s}: ${plano(a.pregunta)}`);
+    assert.notEqual(rf(escrito), rf(D));
+    n++;
+  }
+  assert.ok(n >= 80, `casos: ${n}`);
+});

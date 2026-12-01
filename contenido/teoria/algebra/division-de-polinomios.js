@@ -1155,6 +1155,28 @@
       solucion: { texto: 'La última casilla de abajo es el resto.', ecuacion: [`Abajo: ${b.map(f).join('   ')}   →   `, r_, ' = ', RS(f(b[b.length - 1]))] },
     };
   }
+  // Errores reales (1 dic, mesa er-nuevas): TAL-RUF-SIN-ORDENAR · BA11 (Agsalon y otros, 2023, Infinity 12, producción
+  // del estudiante J, p. 199: pone en la tabla 2, 1, 3 para 2x + x² + 3; Filipinas, una clase de 39, sin porcentaje).
+  // Ahora tú 5: el resto, con D escrito sin ordenar. D es completo (sin potencias que falten), para que el error sea
+  // solo el orden y no se mezcle con PO1.
+  const terminoTxt = ([c, e], i) => { const abs = Math.abs(c), lit = pot('x', e), num = abs === 1 && lit ? '' : f(abs); return (c < 0 ? (i ? ' − ' : '−') : (i ? ' + ' : '')) + num + lit; };
+  function casoSinOrdenar(r) {
+    const cs = [r.noCero(-3, 3), r.noCero(-4, 4), r.noCero(-5, 5), r.noCero(-6, 6)];
+    const orden = r.uno([[3, 2, 0, 1], [2, 3, 0, 1], [3, 1, 2, 0], [2, 0, 3, 1], [1, 3, 0, 2], [3, 0, 1, 2], [2, 1, 3, 0]]);
+    const ts = orden.map(k => [cs[k], 3 - k]), escrito = ts.map(t => t[0]);
+    const x = r.noCero(-3, 3), b = ruffini(cs, x), mal = ruffini(escrito, x);
+    return {
+      pregunta: ['Con la tabla de Ruffini, ¿cuál es el resto de dividir ', ts.map(terminoTxt).join(''), ' entre ', DV(divisorTxt(x)), '?'],
+      datos: ['Arriba van los coeficientes de D de la mayor potencia a la menor, con 0 en las que faltan', 'Cada casilla nueva de abajo: el de arriba más a por la anterior, con a el número que anula al divisor', `${divisorTxt(x)} = x − ${par(x)}`],
+      opciones: ops([
+        { id: 'c', texto: f(b[3]), correcta: true },
+        { id: 'orden', texto: f(mal[3]), error: 'TAL-RUF-SIN-ORDENAR', siFuera: `Bien las cuentas de la tabla. Pero arriba van los coeficientes de x³ a x⁰, no en el orden en que están escritos: la fila empieza con ${f(cs[0])}.` },
+        { id: 'signo', texto: f(ruffini(cs, -x)[3]), error: 'PO2', siFuera: `Bien la tabla ordenada. Pero ${divisorTxt(x)} se anula en ${f(x)}: a vale ${f(x)}.` },
+        { id: 'indep', texto: f(cs[3]), error: 'PO27', siFuera: 'Bien que el resto va al final. Pero es la última casilla de abajo, no el término independiente de D.' },
+      ]),
+      solucion: { texto: `Ordenado, D es ${poli(cs)}. La última casilla de abajo es el resto.`, ecuacion: [`Abajo: ${b.map(f).join('   ')}   →   `, r_, ' = ', RS(f(b[3]))] },
+    };
+  }
   // Ahora tú 3: el cociente completo.
   function casoCocienteRuf(r) {
     const cs = [r.noCero(-2, 3), r.ent(-4, 4), r.ent(-5, 5), r.noCero(-6, 6)];
@@ -1428,11 +1450,13 @@
       pieza: 'alg-reparto',
       voz: 'Primero el número de la izquierda; después, todas las columnas de arriba.',
       generar(sem) {
-        const r = azar(sem + 59), tipo = sem % 4;
+        // Tipo 4 (1 dic, mesa er-nuevas): el dividendo escrito sin ordenar (BA11).
+        const r = azar(sem + 59), tipo = sem % 5;
         if (tipo === 0) return conCuatro(casoCasilla, r);
         if (tipo === 1) return conCuatro(casoRestoRuf, r);
         if (tipo === 2) return conCuatro(casoCocienteRuf, r);
-        return conCuatro(casoSumaQRuf, r);
+        if (tipo === 3) return conCuatro(casoSumaQRuf, r);
+        return conCuatro(casoSinOrdenar, r);
       },
     },
   };
