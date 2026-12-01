@@ -15,7 +15,7 @@
  * Colores (regla 4): el dato o la razón i (turquesa, continuo), la conclusión o la tesis o (naranja, discontinuo), la
  * pregunta, el término o el límite d (verde, punteado), lo que excede o la objeción h (rojo).
  * Códigos: RV47 (junto no es causa), RV52 (hipótesis como hecho), RV53 (objeción como tesis), RV56 (ejemplo por
- * definición). Sin códigos nuevos.
+ * definición) y RV67 (procedimiento al que le falta un dato, 1 dic 2026, ficha BV17).
  */
 (function (root, fabrica) {
   const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
@@ -115,7 +115,9 @@
       generar(s) {
         const B = [
           { o: ['En los meses con más helados vendidos hubo más ahogados en la playa.'], ok: 'Ambos suben en verano: no se prueba que uno cause el otro', m: [['Comer helado causa ahogamientos', 'RV47', 'Aparecen juntos; el calor puede explicar los dos.'], ['Está comprobado que el helado es peligroso', 'RV52', 'El texto no prueba nada sobre el helado.'], ['No hay ninguna relación', 'RV34', 'Sí aparecen juntos: eso es lo que se observó.']] },
-          { o: ['Se midió la temperatura del lago cada mes durante un año.', 'Quizá el calentamiento explique que haya menos peces.'], ok: 'Que el calentamiento reduzca los peces es una hipótesis', m: [['Está probado que el calor mató a los peces', 'RV52', '«Quizá» marca una hipótesis.'], ['Se contaron los peces cada mes', 'RV7', 'El texto dice que se midió la temperatura.'], ['El lago se enfrió', 'RV7', 'El texto no lo dice.']] },
+          // Errores reales (1 dic, mesa er-rehacer): RV67 · BV17 (Maturano, Mazzitelli y Macías, 2006). Reemplaza a «Se
+          // contaron los peces cada mes» (RV7, hipótesis): el método da por medido un dato que el informe no obtiene.
+          { o: ['Se midió la temperatura del lago cada mes durante un año.', 'Quizá el calentamiento explique que haya menos peces.'], ok: 'Que el calentamiento reduzca los peces es una hipótesis', m: [['Está probado que el calor mató a los peces', 'RV52', '«Quizá» marca una hipótesis.'], ['Se midieron la temperatura del lago y sus peces', 'RV67', 'Es cierto que se midió la temperatura cada mes, pero el informe no dice cómo se contaron los peces: falta ese dato para saber que hay menos.'], ['El lago se enfrió', 'RV7', 'El texto no lo dice.']] },
           { o: ['En el estudio participaron cuarenta alumnos de Juliaca.', 'Los que durmieron ocho horas rindieron mejor en la prueba.'], ok: 'El resultado vale para esos cuarenta alumnos', m: [['Vale para todos los estudiantes del mundo', 'RV7', 'El estudio declara su grupo: cuarenta alumnos de Juliaca.'], ['Dormir ocho horas garantiza aprobar', 'RV52', 'Rindieron mejor; no se dice que todos aprobaran.'], ['Dormir no influye en el rendimiento', 'RV34', 'El estudio encontró lo contrario.']] },
           { o: ['Las plantas regadas con agua de lluvia crecieron más que las regadas con agua de pozo.', 'Todas estaban en la misma huerta.'], ok: 'Con ese método, el agua de lluvia dio más crecimiento', m: [['El agua de pozo es venenosa', 'RV7', 'El texto no dice nada de veneno.'], ['Está comprobado para todas las plantas', 'RV7', 'Solo se probó en esa huerta.'], ['No hubo diferencia', 'RV34', 'Sí la hubo.']] },
           { o: ['Los pueblos con más antenas de celular tienen más casos de gripe.', 'Los pueblos con más antenas también tienen más habitantes.'], ok: 'Puede que la población explique ambos datos', m: [['Las antenas causan gripe', 'RV47', 'El texto mismo da otra explicación: hay más gente.'], ['Está probado que las antenas enferman', 'RV52', 'Nada se probó sobre las antenas.'], ['La gripe no tiene relación con nada', 'RV34', 'Los datos sí muestran una relación.']] },

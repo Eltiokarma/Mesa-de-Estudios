@@ -329,6 +329,11 @@
   "respaldo": "hipotesis",
   "por_verificar": false
  },
+ "RV67": {
+  "nombre": "Se da por comprendido un procedimiento al que le falta un dato indispensable",
+  "respaldo": "parcial",
+  "por_verificar": false
+ },
  "RVD1": {
   "nombre": "Se toma un rasgo frecuente por necesario",
   "respaldo": "hipotesis",
