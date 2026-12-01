@@ -243,16 +243,18 @@
   // Idea 4. Las letras en formato TrueType (tabla 'glyf') están hechas de curvas de Bézier cuadráticas, con dos extremos
   // y un punto de control; las de PostScript Type 1 y CFF, de cúbicas, con dos puntos de control (Microsoft, «Comparison of
   // 'glyf', 'CFF ' and CFF2 tables»; Apple, TrueType Reference Manual, apéndice E). Una cúbica puede tener un punto de
-  // inflexión y una cuadrática no (FreeType, «Glyph Conventions», VI). Un polinomio completo de grado n tiene n + 1
-  // coeficientes, uno por punto. Pregunta: grado 3 → 4 puntos. Errores: olvidar t⁰ (3) y contar solo los extremos (2).
+  // inflexión y una cuadrática no (FreeType, «Glyph Conventions», VI). Un polinomio de grado n tiene n + 1
+  // coeficientes, de tⁿ a t⁰, uno por punto (Mesa, 1 dic, d1-completo: antes decía «completo»). Pregunta: grado 3 → 4 puntos. Errores: olvidar t⁰ (3) y contar solo los extremos (2).
   // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/algebra.md): un tramo curvo se define
   // con tres o cuatro puntos, pero no se «guarda» así literalmente (hay tramos rectos, extremos compartidos y puntos que
   // TrueType deduce en el medio). «Se guarda» pasa a «se define», y se habla de tramos curvos.
+  // Mesa (1 dic, d1-completo): aquí «completo» pide coeficientes distintos de 0, y un tramo puede tener alguno en 0.
+  // Por eso se cuentan casillas de la escritura con ceros (una por potencia, de t² o t³ a t⁰), no términos de un completo.
   const MUNDO_COMPLETO = (() => ({
     hecho: 'Las letras de tu celular se dibujan con polinomios',
     parrafos: [
       'Cada letra que ves en la pantalla se guarda como un contorno hecho de tramos de curva, y el celular los dibuja del tamaño que le pidas. En las fuentes TrueType cada tramo curvo es de grado 2; en las de PostScript, de grado 3, y puede doblarse en forma de S.',
-      ['Si t marca cuánto del tramo se ha recorrido, un polinomio completo de grado 2 en t tiene tres términos, y cada uno necesita su número aunque valga 0:',
+      ['Si t marca cuánto del tramo se ha recorrido, un polinomio de grado 2 en t, escrito con ceros, tiene tres casillas, y cada una necesita su número aunque valga 0:',
         { linea: [P1('a'), 't² + ', P1('b'), 't + ', P1('c'), '   →   ', RES('3 puntos')] },
         'Por eso un tramo curvo de TrueType se define con tres puntos: los dos extremos y uno que dice hacia dónde se dobla la curva.'],
     ],
@@ -261,11 +263,11 @@
       opciones: [
         { id: 'c', texto: '4 puntos', correcta: true },
         { id: 'sin-t0', texto: '3 puntos', error: 'PO9',
-          siFuera: 'Bien contar t³, t² y t. Pero falta t⁰, el término sin t: un polinomio completo de grado 3 tiene 3 + 1 términos.' },
+          siFuera: 'Bien contar t³, t² y t. Pero falta t⁰, el término sin t: escrito con ceros, un polinomio de grado 3 tiene 3 + 1 casillas.' },
         { id: 'extremos', texto: '2 puntos', error: 'PO1',
-          siFuera: 'Bien los dos extremos del tramo. Pero un polinomio completo de grado 3 tiene cuatro coeficientes, y hacen falta tantos puntos como coeficientes.' },
+          siFuera: 'Bien los dos extremos del tramo. Pero un polinomio de grado 3 tiene cuatro coeficientes, de t³ a t⁰, y hacen falta tantos puntos como coeficientes.' },
       ],
-      porque: 'Un polinomio completo de grado 3 tiene 3 + 1 = 4 términos, de t³ a t⁰, así que el tramo se define con 4 puntos: los extremos y dos que lo doblan.',
+      porque: 'Un polinomio de grado 3 tiene 3 + 1 = 4 coeficientes, de t³ a t⁰, aunque alguno valga 0, así que el tramo se define con 4 puntos: los extremos y dos que lo doblan.',
     },
     fuente: 'FreeType, «Glyph Conventions», VI: tramos de grado 2 en TrueType y de grado 3 en PostScript; especificación OpenType.',
   }))();
@@ -1528,6 +1530,10 @@
   // Cambia: el pedido y el orden de las casillas · Permanece: una casilla por potencia · Progresa: las casillas vacías y
   // el orden · Se reserva: cuántas casillas tiene un pedido de grado 5 (la predicción; el juego llega a grado 3) · Debe
   // verse: completo es ninguna casilla vacía; una casilla vacía lleva 0 y también cuenta.
+  // Mesa (1 dic, d1-completo): convención de la app, no ley del examen (docs/investigacion/encargo-5/A-convenciones.md,
+  // A-CONV-001 y A1): completo = todos los coeficientes distintos de 0, de xⁿ a x⁰, así que tiene n + 1 términos. Poner 0
+  // en las casillas vacías se llama «escribir con ceros»: ordena la cuenta, cuenta casillas y no vuelve completo al
+  // polinomio. Ningún ejercicio llama completo a un polinomio con término independiente 0 (caso que las fuentes no zanjan).
   // Colores: el exponente de x (la casilla), naranja; los 0 de las casillas vacías y lo que se halla, violeta.
   // Errores: PO1 cuenta solo los términos escritos · PO9 olvida la casilla de x⁰ · TAL-COMPLETO agrega un solo término ·
   // TAL-FALTAN da los que faltan por el total · TAL-X0 olvida x⁰ al contar los que faltan · TAL-HOMOG da el grado común ·
@@ -1545,46 +1551,49 @@
   const MISION4 = '4x + x³ − 2 + 3x²';
   const escribir = ts => ts.map(([c, e], i) => mono(c, [['x', e]], i === 0)).join('');
   const DC = {
-    completo: 'Completo: aparece cada potencia de x, desde la del grado hasta x⁰',
+    // Mesa (1 dic, d1-completo): completo pide coeficientes distintos de 0; el 0 escrito es «escribir con ceros».
+    completo: 'Completo: cada potencia de x, desde la del grado hasta x⁰, con coeficiente distinto de 0',
     ordenado: 'Ordenado: los exponentes de x solo bajan o solo suben',
     homog: 'Homogéneo: todos sus términos tienen el mismo grado',
     term: 'Grado de un término: la suma de los exponentes de sus letras',
-    cero: 'Una potencia que falta se escribe con coeficiente 0',
+    cero: 'Escribir con ceros: la potencia que falta va con coeficiente 0',
     x0: 'x⁰ = 1: el término independiente es el de x⁰',
   };
 
-  // Ahora tú 1: cuántos términos tiene al completarlo.
+  // Ahora tú 1: cuántas casillas ocupa escrito con ceros (Mesa, 1 dic, d1-completo: antes «cuántos términos tiene al
+  // completarlo»; m ≤ n, así que nunca llena todas y nunca es completo).
   function casoTotal(r) {
     const n = r.ent(3, 9), m = r.ent(2, Math.min(4, n));
     return {
-      pregunta: `Un polinomio de grado ${n} tiene ${m} términos escritos. Si se completa, ¿cuántos términos tendrá?`,
-      datos: [DC.completo, DC.cero],
+      pregunta: `Un polinomio de grado ${n} tiene ${m} términos. Si se escribe con ceros, ¿cuántas casillas ocupa?`,
+      datos: [DC.cero],
       opciones: ops([
         { id: 'c', texto: f(n + 1), correcta: true },
         { id: 'n', texto: f(n), error: 'PO9', siFuera: `Bien contar de x${sup(n)} hacia abajo. Pero falta la casilla de x⁰: son ${n} + 1.` },
-        { id: 'm', texto: f(m), error: 'PO1', siFuera: 'Esos son los términos escritos. Completar agrega los de coeficiente 0.' },
+        { id: 'm', texto: f(m), error: 'PO1', siFuera: 'Esos son los términos del polinomio. Escrito con ceros, también lleva una casilla con 0 por cada potencia que falta.' },
         { id: 'falta', texto: f(n + 1 - m), error: 'TAL-FALTAN', siFuera: 'Bien contar las casillas vacías. Pero piden el total: las vacías más las escritas.' },
-        { id: 'uno', texto: f(m + 1), error: 'TAL-COMPLETO', siFuera: 'Completar no es agregar un término: va una casilla por cada potencia.' },
+        { id: 'uno', texto: f(m + 1), error: 'TAL-COMPLETO', siFuera: 'Escribir con ceros no es agregar un término: va una casilla por cada potencia.' },
       ]),
       solucion: { texto: `Hay una casilla por cada potencia, de x${sup(n)} a x⁰.`, ecuacion: [`${n} + 1 = `, RES(f(n + 1))] },
     };
   }
-  // Ahora tú 2: cuántos ceros hay que agregar a un polinomio escrito.
+  // Ahora tú 2: cuántas casillas llevan 0 al escribirlo con ceros (Mesa, 1 dic, d1-completo: antes «cuántos términos de
+  // coeficiente 0 hay que agregarle para que quede completo»; los ceros no lo vuelven completo).
   function casoCeros(r) {
     const n = r.ent(4, 7), m = r.ent(2, Math.min(4, n - 1));
     const exps = [n]; while (exps.length < m) { const e = r.ent(0, n - 1); if (!exps.includes(e)) exps.push(e); }
     exps.sort((a, b) => b - a);
     const ts = exps.map(e => [r.noCero(-6, 7), e]), conX0 = exps.includes(0);
     return {
-      pregunta: `¿Cuántos términos de coeficiente 0 hay que agregarle a ${escribir(ts)} para que quede completo?`,
-      datos: [DC.completo, DC.cero, DC.x0],
+      pregunta: `Si ${escribir(ts)} se escribe con ceros, ¿cuántas casillas llevan 0?`,
+      datos: [DC.cero, DC.x0],
       opciones: ops([
         { id: 'c', texto: f(n + 1 - m), correcta: true },
-        { id: 'total', texto: f(n + 1), error: 'TAL-PIDE', siFuera: `Ese es el total de términos del polinomio completo. Piden cuántos ceros se agregan.` },
+        { id: 'total', texto: f(n + 1), error: 'TAL-PIDE', siFuera: `Ese es el total de casillas, de x${sup(n)} a x⁰. Piden cuántas de ellas llevan 0.` },
         conX0 ? { id: 'x0', texto: f(n - m), error: 'TAL-X0', siFuera: `Bien contar las potencias que faltan. Pero las casillas van de x${sup(n)} a x⁰: son ${n + 1} en total.` }
           : { id: 'x0', texto: f(n - m), error: 'TAL-X0', siFuera: 'Bien contar las potencias con x que faltan. Pero también falta la de x⁰, el término independiente.' },
-        { id: 'escritos', texto: f(m), error: 'PO1', siFuera: 'Esos son los términos escritos, no los que faltan.' },
-        { id: 'uno', texto: '1', error: 'TAL-COMPLETO', siFuera: 'Completar no es agregar un término: va un 0 por cada potencia que falta.' },
+        { id: 'escritos', texto: f(m), error: 'PO1', siFuera: 'Esos son los términos escritos, no las casillas que llevan 0.' },
+        { id: 'uno', texto: '1', error: 'TAL-COMPLETO', siFuera: 'Escribir con ceros no es agregar un solo 0: va un 0 por cada potencia que falta.' },
       ]),
       solucion: { texto: `De x${sup(n)} a x⁰ hay ${n + 1} casillas; ${m} tienen número.`, ecuacion: [`${n + 1} − ${m} = `, RES(f(n + 1 - m))], dibujo: CAS(n, coefDe(ts), { ceros: true }) },
     };
@@ -1607,7 +1616,8 @@
         dibujo: ME([[2, a1, b1], [2, a2, b2], [3, a3, b3]], { grado: true }) },
     };
   }
-  // Ahora tú 4 (examen): completo y ordenado con exponentes por hallar.
+  // Ahora tú 4 (examen): completo y ordenado con exponentes por hallar. Mesa (1 dic, d1-completo): sus coeficientes
+  // (2, −1, 5 y 7) no son 0 y el término independiente es 7, así que es completo también con la convención de la app.
   function casoParametros(r) {
     const p = r.ent(0, 2), q = r.ent(0, 2), s = r.ent(1, 4), crec = r.ent(0, 1) === 1;
     // P(x) = 2x^(a+p) − x^(b+q) + 5x^(c−s) + 7, completo y ordenado de grado 3: a + p = 3, b + q = 2, c − s = 1.
@@ -1636,6 +1646,12 @@
   // 2x³ creciente y completo; a = 3, b = 2, c = 1 → 6; a = 4, c = 4: a · c = 16 (errores 5, −4, 3 y 8); a = 5, b = 3: 15
   // (errores 12, 8, 64 y 40); 2n + 1 = n + 8 → n = 7, grado 14 (errores 7, 15, 16 y 18); 3 escritos + 4 ceros = 7
   // términos → grado 6 (errores 7, 1, 12 y 8).
+  // Mesa (1 dic, d1-completo): los tres ejemplos que completaban con ceros pasan a «escribir con ceros» y cuentan casillas,
+  // no términos. Cuentas rehechas: x⁴ − 2x + 3 tiene 3 términos y, con ceros, 4 + 1 = 5 casillas, 2 con 0 (no es completo);
+  // grado 4 con 2 términos: 5 − 2 = 3 casillas con 0; 3 casillas con número + 4 con 0 = 7 casillas, de x^g a x⁰, así que
+  // g + 1 = 7 y g = 6 (errores: 7 las casillas, 1 = 4 − 3, 12 = 3 · 4, 8 = 7 + 1). Las demás respuestas no cambian: los
+  // polinomios que se llaman completos (x³ + 2x² − x + 4, 4 + x − 3x² + 2x³, los de exponentes por hallar y
+  // x³ − 2x²y + xy² + 4y³ respecto a x) tienen todos sus coeficientes distintos de 0 y término independiente no nulo.
   const EJEMPLOS_COMPLETO = [
     { nivel: 1, titulo: '¿Está completo?',
       enunciado: '¿Es completo x³ + 2x² − x + 4? ¿Y x³ − x + 4?',
@@ -1651,28 +1667,33 @@
     { nivel: 1, titulo: 'Contar las casillas',
       enunciado: '¿Cuántos términos tiene un polinomio completo de grado 7?',
       datos: [DC.completo],
-      solucion: [{ texto: 'Hay una casilla por cada potencia, de x⁷ a x¹ y, además, la de x⁰.', ecuacion: ['7 + 1 = ', RES('8')] }],
+      solucion: [{ texto: 'Completo, cada potencia lleva un coeficiente distinto de 0: de x⁷ a x¹ y, además, la de x⁰.', ecuacion: ['7 + 1 = ', RES('8')] }],
       respuesta: [RES('8'), ' términos'] },
-    { nivel: 1, titulo: 'Los ceros que faltan',
-      enunciado: 'Escribe x⁴ − 2x + 3 completo y ordenado.',
-      datos: [DC.completo, DC.cero],
+    // Mesa (1 dic, d1-completo): antes «Escribe x⁴ − 2x + 3 completo y ordenado»; ahora se escribe con ceros y no es completo.
+    { nivel: 1, titulo: 'Escribir con ceros',
+      enunciado: 'Escribe x⁴ − 2x + 3 con ceros, de x⁴ a x⁰. ¿Queda completo?',
+      datos: [DC.cero, DC.completo],
       figura: CAS(4, { 4: 1, 1: -2, 0: 3 }),
-      solucion: [{ texto: 'Faltan x³ y x²: van con coeficiente 0.', ecuacion: ['x⁴ + ', OLV('0'), 'x³ + ', OLV('0'), 'x² − 2x + 3'] }],
-      respuesta: [RES('x⁴ + 0x³ + 0x² − 2x + 3')] },
+      solucion: [
+        { texto: 'Faltan x³ y x²: sus casillas van con coeficiente 0.', ecuacion: ['x⁴ + ', OLV('0'), 'x³ + ', OLV('0'), 'x² − 2x + 3'] },
+        { texto: 'Los ceros solo ordenan la escritura: el polinomio sigue con tres términos y no es completo.', ecuacion: ['5 casillas,  3 términos'] },
+      ],
+      respuesta: [RES('x⁴ + 0x³ + 0x² − 2x + 3'), '; no es completo'] },
     { nivel: 1, titulo: 'El mismo grado',
       enunciado: '¿Es homogéneo x³ + 2x²y − y³?',
       datos: [DC.homog, DC.term],
       figura: ME([[1, 3, 0], [2, 2, 1], [-1, 0, 3]], { grado: '?' }),
       solucion: [{ texto: 'Los grados de los términos son 3, 2 + 1 = 3 y 3: todos iguales.', ecuacion: [RES('Sí'), ': es homogéneo de grado 3'] }],
       respuesta: [RES('Sí'), ', de grado 3'] },
-    { nivel: 2, titulo: 'Cuántos faltan',
-      enunciado: 'Un polinomio de grado 4 tiene solo 2 términos escritos. ¿Cuántos términos de coeficiente 0 le faltan para estar completo?',
-      datos: [DC.completo, DC.cero],
+    // Mesa (1 dic, d1-completo): antes pedía los «términos de coeficiente 0 que le faltan para estar completo».
+    { nivel: 2, titulo: 'Cuántas casillas con 0',
+      enunciado: 'Un polinomio de grado 4 tiene solo 2 términos. Si se escribe con ceros, ¿cuántas casillas llevan 0?',
+      datos: [DC.cero],
       solucion: [
-        { texto: 'Completo, tendría una casilla por cada potencia, de x⁴ a x⁰.', ecuacion: ['4 + 1 = 5 casillas'] },
+        { texto: 'Escrito con ceros, tiene una casilla por cada potencia, de x⁴ a x⁰.', ecuacion: ['4 + 1 = 5 casillas'] },
         { texto: 'Dos ya tienen número; las demás llevan 0.', ecuacion: ['5 − 2 = ', RES('3')] },
       ],
-      respuesta: [RES('3'), ' términos'] },
+      respuesta: [RES('3'), ' casillas'] },
     { nivel: 2, titulo: 'El grado de un homogéneo',
       enunciado: '¿Es homogéneo x²y³ − 4xy⁴ + y⁵? Si lo es, ¿de qué grado?',
       datos: [DC.homog, DC.term],
@@ -1750,14 +1771,16 @@
         { texto: ['La ', letra('D'), ' no es homogénea: y² tiene grado 2. La ', letra('E'), ' tampoco: x tiene grado 1 y los demás, 2.'] },
       ],
       respuesta: [letra('C'), ', ', RES('x³ − 2x²y + xy² + 4y³')] },
+    // Mesa (1 dic, d1-completo): antes «para completar un polinomio hubo que agregarle 4 términos de coeficiente 0». Ahora
+    // cuenta casillas, y el enunciado dice que van desde el grado de P: con ceros por encima del grado, no se sabría.
     { nivel: 3, titulo: 'Los ceros dicen el grado',
-      enunciado: 'Para completar un polinomio P(x) hubo que agregarle 4 términos de coeficiente 0. Antes tenía 3 términos escritos. ¿Cuál es su grado?',
+      enunciado: 'P(x) tiene 3 términos. Escrito con ceros, desde su grado hasta x⁰, lleva además 4 casillas con 0. ¿Cuál es su grado?',
       alternativas: ['6', '7', '1', '12', '8'],
-      datos: [DC.completo, 'Completo de grado g: tiene g + 1 términos'],
+      datos: [DC.cero, 'Escrito con ceros, uno de grado g ocupa g + 1 casillas, de xᵍ a x⁰'],
       solucion: [
-        { texto: 'Completo tiene los escritos más los ceros agregados.', ecuacion: ['3 + 4 = 7 términos'] },
-        { texto: 'Con g + 1 = 7 términos, el grado es 6.', ecuacion: ['g = 7 − 1 = ', RES('6')] },
-        { texto: ['La ', letra('B'), ' da el número de términos, no el grado. La ', letra('C'), ' resta 4 − 3.'] },
+        { texto: 'Hay una casilla por cada término y una por cada 0.', ecuacion: ['3 + 4 = 7 casillas'] },
+        { texto: 'Las casillas van de xᵍ a x⁰: con g + 1 = 7 casillas, el grado es 6.', ecuacion: ['g = 7 − 1 = ', RES('6')] },
+        { texto: ['La ', letra('B'), ' da el número de casillas, no el grado. La ', letra('C'), ' resta 4 − 3.'] },
         { texto: ['La ', letra('D'), ' multiplica 3 · 4. La ', letra('E'), ' suma el 1 en vez de restarlo: 7 + 1.'] },
       ],
       respuesta: [letra('A'), ', grado ', RES('6')] },
@@ -1769,7 +1792,8 @@
     pregunta: '¿Cuántos términos tiene un polinomio completo?',
     temas: ['Polinomios especiales'],
     pieza: 'alg-losetas',
-    aprendizaje: 'Un polinomio completo de grado n tiene n + 1 términos, contando los de coeficiente 0; es homogéneo si todos sus términos tienen el mismo grado.',
+    // Mesa (1 dic, d1-completo): antes «tiene n + 1 términos, contando los de coeficiente 0». Convención de la app (A-CONV-001).
+    aprendizaje: 'Aquí, un completo de grado n tiene n + 1 términos, de xⁿ a x⁰, sin coeficientes 0; un homogéneo, todos del mismo grado.',
     actividad: 'Acomodar un pedido en un casillero con una casilla por potencia.',
     // Lee: el casillero, ordenar y el término de x⁰. No dice cuántas casillas tiene un polinomio de grado n.
     lee: {
@@ -1813,14 +1837,16 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Si x⁵ − 3x² + 1 se escribe completo y ordenado, ¿cuántos términos tiene?',
+      // Mesa (1 dic, d1-completo): antes «se escribe completo y ordenado, ¿cuántos términos tiene?». Los ceros no lo
+      // vuelven completo: la predicción cuenta las casillas de la escritura con ceros. La respuesta sigue siendo 6.
+      pregunta: 'Si x⁵ − 3x² + 1 se escribe con ceros y ordenado, con una casilla por potencia, ¿cuántas casillas ocupa?',
       datos: [DC.cero, DC.x0],
       voz: 'Imagina el casillero entero, de la potencia mayor a x⁰.',
       opciones: [
         { id: 'c', texto: '6', correcta: true },
-        { id: 'sin-ceros', texto: '3', error: 'PO1', siFuera: 'Bien los tres términos escritos. Pero completo pide también los de coeficiente 0.' },
+        { id: 'sin-ceros', texto: '3', error: 'PO1', siFuera: 'Bien los tres términos escritos. Pero escrito con ceros también lleva las casillas de coeficiente 0.' },
         { id: 'sin-x0', texto: '5', error: 'PO9', siFuera: 'Bien contar de x⁵ a x¹. Pero falta la casilla de x⁰, la del término independiente.' },
-        { id: 'cuatro', texto: '4', error: 'TAL-COMPLETO', siFuera: 'Bien agregar algo. Pero completar no es agregar un término: va una casilla por cada potencia.' },
+        { id: 'cuatro', texto: '4', error: 'TAL-COMPLETO', siFuera: 'Bien agregar algo. Pero escribir con ceros no es agregar un término: va una casilla por cada potencia.' },
       ],
       dibujo: CAS(5, { 5: 1, 2: -3, 0: 1 }, { solo: [5, 2, 0] }),
       revelar: CAS(5, { 5: 1, 2: -3, 0: 1 }, { ceros: true }),
@@ -1835,21 +1861,25 @@
       pasos: [
         { estado: { paso: 0 }, texto: 'Los tres términos escritos, cada uno en la casilla de su potencia.', ecuacion: ['x⁵ − 3x² + 1'] },
         { estado: { paso: 1 }, texto: 'El casillero va de x⁵ a x⁰: entre ellas faltan x⁴, x³ y x.', ecuacion: ['x⁵ + □x⁴ + □x³ − 3x² + □x + 1'] },
-        { estado: { paso: 2 }, texto: 'Las casillas vacías llevan 0. Así queda completo y ordenado.', ecuacion: ['x⁵ + ', OLV('0'), 'x⁴ + ', OLV('0'), 'x³ − 3x² + ', OLV('0'), 'x + 1'] },
-        { estado: { paso: 3 }, texto: 'De x⁵ a x⁰ hay 5 + 1 casillas: grado n, n + 1 términos.', ecuacion: ['5 + 1 = ', RES('6'), ' términos'] },
+        // Mesa (1 dic, d1-completo): antes «Así queda completo y ordenado» y «grado n, n + 1 términos» contando ceros.
+        { estado: { paso: 2 }, texto: 'Las casillas vacías llevan 0: así se escribe con ceros, y queda ordenado. Pero sigue con tres términos, así que no es completo.', ecuacion: ['x⁵ + ', OLV('0'), 'x⁴ + ', OLV('0'), 'x³ − 3x² + ', OLV('0'), 'x + 1'] },
+        { estado: { paso: 3 }, texto: 'De x⁵ a x⁰ hay 5 + 1 casillas. Un polinomio completo de grado n las llena todas con coeficientes distintos de 0: tiene n + 1 términos.', ecuacion: ['5 + 1 = ', RES('6'), ' casillas'] },
         { estado: { paso: 4 }, texto: 'Homogéneo mira el grado de cada término: en x²y + 3xy² − y³, todos tienen 3.', ecuacion: ['2 + 1 = 1 + 2 = 0 + 3 = ', RES('3')] },
       ],
     },
     regla: {
-      texto: 'Completo: tiene cada potencia de x, de su grado n a x⁰: n + 1 términos. Ordenado: sus exponentes solo bajan o solo suben. Homogéneo: sus términos tienen igual grado.',
-      ecuacion: ['completo de grado n: ', { llave: ['n + 1 términos'], nota: 'con los de coeficiente 0', color: 'c-f' }],
-      condicion: 'los términos que faltan se cuentan con coeficiente 0; para ser homogéneo se mira el grado de cada término, no sus exponentes.',
+      // Mesa (1 dic, d1-completo): convención declarada como de la app; antes la llave decía «con los de coeficiente 0» y
+      // la condición, «los términos que faltan se cuentan con coeficiente 0». El dibujo pasa a un polinomio completo.
+      texto: 'Aquí llamamos completo al polinomio que tiene cada potencia de x, de su grado n a x⁰, con coeficiente distinto de 0: tiene n + 1 términos. Escribir 0 en las potencias que faltan ordena la cuenta, pero no lo vuelve completo. Ordenado: sus exponentes solo bajan o solo suben. Homogéneo: sus términos tienen igual grado.',
+      ecuacion: ['completo de grado n: ', { llave: ['n + 1 términos'], nota: 'ninguno con coeficiente 0', color: 'c-f' }],
+      condicion: 'el polinomio ya está reducido y se cuenta respecto de una sola letra; para ser homogéneo se compara el grado de cada término, no sus exponentes.',
       voz: 'Ninguna casilla vacía: completo. Todos los términos del mismo grado: homogéneo.',
-      dibujo: CAS(5, { 5: 1, 2: -3, 0: 1 }, { ceros: true }),
+      dibujo: CAS(3, { 3: 2, 2: 1, 1: -1, 0: 4 }),
     },
     mundo: MUNDO_COMPLETO,
-    // Así se resuelve: completar y ordenar un pedido escrito en desorden (el objeto). «Ahora tú» pide contar términos,
-    // contar ceros, un exponente para ser homogéneo o exponentes con parámetro.
+    // Así se resuelve: escribir con ceros y ordenar un pedido escrito en desorden (el objeto). «Ahora tú» pide contar
+    // casillas, contar ceros, un exponente para ser homogéneo o exponentes con parámetro. Mesa (1 dic, d1-completo):
+    // antes decía «completo y ordenado»; m ≤ n, así que siempre queda alguna casilla con 0 y nunca es completo.
     resuelve: {
       pieza: 'alg-losetas',
       generar(s) {
@@ -1861,15 +1891,15 @@
         const conCeros = cs.map((c, k) => { const e = n - k, lit = e === 0 ? '' : e === 1 ? 'x' : `x${sup(e)}`; if (c === 0) return `${k ? ' + ' : ''}0${lit}`; return mono(c, [['x', e]], k === 0); }).join('');
         const faltan = n + 1 - m;
         return {
-          enunciado: `Rubén apuntó el pedido ${escribir(desorden)}. ¿Cómo se escribe completo y ordenado de mayor a menor?`,
-          datos: [DC.completo, DC.ordenado, DC.cero],
+          enunciado: `Rubén apuntó el pedido ${escribir(desorden)}. ¿Cómo se escribe con ceros y ordenado de mayor a menor?`,
+          datos: [DC.ordenado, DC.cero],
           dibujo: CAS(n, coefDe(ts), { iconos: n <= 3 }),
           pasos: [
             { tipo: 'pide', texto: 'Piden el mismo pedido con una casilla por potencia, de la mayor a x⁰.' },
             { tipo: 'regla', texto: `El grado es ${n}: el casillero va de x${sup(n)} a x⁰. Cada número va a la casilla de su potencia, y las vacías llevan 0.` },
             { tipo: 'cuentas', texto: `Acomodo los términos de mayor a menor exponente y pongo 0 en ${faltan === 1 ? 'la casilla que falta' : `las ${faltan} casillas que faltan`}.`,
               ecuacion: [RES(conCeros)], dibujo: CAS(n, coefDe(ts), { ceros: true, iconos: n <= 3 }) },
-            { tipo: 'sentido', texto: `Comprueba: quedan ${n + 1} términos, ${m} con número y ${faltan} con 0, y los exponentes bajan de ${n} a 0. El valor no cambia: sumar 0 no agrega nada.` },
+            { tipo: 'sentido', texto: `Comprueba: quedan ${n + 1} casillas, ${m} con número y ${faltan} con 0, y los exponentes bajan de ${n} a 0. El valor no cambia, porque sumar 0 no agrega nada: sigue con ${m} términos y no es completo.` },
           ],
           respuesta: [RES(conCeros)],
         };
@@ -2806,9 +2836,11 @@
         simple: 'El mayor exponente de una sola letra.',
         ejemplos: ['En x³y + x²y⁴, respecto a x es 3.', 'En x³y + x²y⁴, respecto a y es 4.', 'En 2x⁵ + 3, respecto a x es 5.'] },
       // Idea 4: completo, ordenado y homogéneo. Ninguno cuenta las casillas de un polinomio de grado 5 (la predicción).
-      { termino: 'completo', formas: ['completo', 'completos'], def: 'Así es un polinomio que tiene todas las potencias de la letra, desde su grado hasta x⁰.',
-        simple: 'Sin casillas vacías: está cada potencia, hasta la de x⁰.',
-        ejemplos: ['x³ + x − 1 no lo es: falta x².', 'x² + 4x − 3 sí lo es.', 'x³ − 2 no lo es: le faltan x² y x.'] },
+      // Mesa (1 dic, d1-completo): la definición pide coeficientes distintos de 0 (convención de la app, A-CONV-001), y un
+      // ejemplo dice que escribir un 0 no llena la casilla. Sin «n + 1» ni «+ 0x»: son la clave de la predicción.
+      { termino: 'completo', formas: ['completo', 'completos'], def: 'Así llamamos aquí al polinomio con cada potencia de la letra, de su grado a x⁰, sin coeficientes 0.',
+        simple: 'Sin casillas vacías: cada potencia, hasta x⁰, tiene un número distinto de 0.',
+        ejemplos: ['x³ + x − 1 no lo es: falta x².', 'x² + 4x − 3 sí lo es.', 'Escribir un 0 en la casilla de x² no vuelve completo a x³ + x − 1.'] },
       { termino: 'ordenado', formas: ['ordenado', 'ordenados', 'ordenada'], def: 'Así es un polinomio cuyos exponentes solo bajan, o solo suben, de un término al siguiente.',
         simple: 'Con los exponentes en fila, de mayor a menor o de menor a mayor.',
         ejemplos: ['2x³ + x² − x + 4 lo está: los exponentes bajan.', '5 − x + x³ también: suben.', 'x + x³ − 2 no lo está.'] },
