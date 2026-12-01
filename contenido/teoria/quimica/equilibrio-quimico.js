@@ -513,7 +513,7 @@
   const CASOS_LC = [
     Object.assign({ acc: 'Añades NO₂ hasta 0,5 mol/L', tras: { no2: 0.5, n2o4: 0.9 } }, NO2),
     Object.assign({ acc: 'Añades N₂O₄ hasta 1,5 mol/L', tras: { no2: 0.3, n2o4: 1.5 } }, NO2),
-    Object.assign({ acc: 'Agregas un catalizador', tras: { no2: 0.3, n2o4: 0.9 }, nota: 'El catalizador no cambia ninguna concentración.' }, NO2),
+    Object.assign({ acc: 'Agregas un catalizador', tras: { no2: 0.3, n2o4: 0.9 }, nota: 'El catalizador no cambia ninguna concentración.', cat: true }, NO2),
     Object.assign({ acc: 'Reduces el volumen a la mitad', tras: { h2: 1, i2: 1, hi: 2 }, nota: 'Con la mitad del volumen, cada concentración se duplica.' }, HI),
     Object.assign({ acc: 'Retiras HI hasta 0,5 mol/L', tras: { h2: 0.5, i2: 0.5, hi: 0.5 } }, HI),
     Object.assign({ acc: 'Añades HI hasta 2 mol/L', tras: { h2: 0.5, i2: 0.5, hi: 2 } }, HI),
@@ -627,7 +627,11 @@
         const C = CASOS_LC[s % CASOS_LC.length], dir = dirLC(C);
         return {
           pregunta: `${C.sis}. ${C.acc}. ¿Hacia dónde evoluciona la mezcla?`,
-          opciones: Object.keys(NOM_LC).map(k => (k === dir ? { id: 'c', texto: NOM_LC[k], correcta: true } : { id: k, texto: NOM_LC[k], error: k === 'nada' ? 'EQ14' : 'QM-QK', siFuera: SI_LC[k] })),
+          // Errores reales (1 dic, mesa er-rehacer): EQ12 · BQ26. Con el catalizador, «Avanza hacia productos» es la idea
+          // de que el catalizador da más producto al final; antes llevaba QM-QK, el código genérico de comparar Q con K.
+          opciones: Object.keys(NOM_LC).map(k => (k === dir ? { id: 'c', texto: NOM_LC[k], correcta: true }
+            : C.cat && k === 'prod' ? { id: k, texto: NOM_LC[k], error: 'EQ12', siFuera: 'Es cierto que el catalizador acelera la reacción hacia productos, pero acelera igual la inversa. Q sigue igual a K: la mezcla ya está en equilibrio y se queda como está.' }
+              : { id: k, texto: NOM_LC[k], error: k === 'nada' ? 'EQ14' : 'QM-QK', siFuera: SI_LC[k] })),
           solucion: { texto: `Después del cambio, Q = ${f(C.q, 2)} y K = ${f(C.k, 0)}.`, ecuacion: [Q, ` = ${f(C.q, 2)} ${dir === 'nada' ? '=' : dir === 'prod' ? '<' : '>'} `, K, ` = ${f(C.k, 0)}`], dibujo: { datos: rectaQK(Math.min(25, C.q), C.k, {}, C.r), estado: {} } },
         };
       },
