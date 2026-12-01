@@ -8,6 +8,7 @@
     "quimica.biomoleculas-y-productos-naturales",
     "quimica.electroquimica"
   ],
+  "rehacer": ["quimica.estequiometria"],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "básico",
       "enunciado": "Una concentradora procesa 600 t de mena de cobre. La flotación entrega 45 t de concentrado con 26 % de Cu, y en el relave quedan 1,8 t de Cu. ¿Cuál era la ley de cobre de la mena?",
       "respuesta": "2,25 % de Cu.",
@@ -16,6 +17,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Se procesan 300 t de mena con 4 % de Zn y se obtienen 40 t de concentrado con 27 % de Zn. ¿Cuántos kilomoles de zinc se quedan en el relave? ¿Qué porcentaje del zinc se recuperó?",
       "respuesta": "Unos 18,46 kmol de Zn; se recupera el 90 %.",
@@ -28,6 +30,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["quimica.estequiometria", "quimica.recursos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Una mena de 40 t contiene 15 % de galena (PbS). Si el proceso recupera el 80 % del plomo, ¿cuántos kilogramos de plomo se obtienen?",
       "respuesta": "Unos 4157,3 kg de Pb.",
@@ -40,6 +43,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["quimica.estequiometria"],
       "nivel": "básico",
       "enunciado": "Se tuestan 300 g de un mineral que tiene 80 % de pirita (FeS₂). Todo el azufre sale como SO₂. ¿Qué volumen de SO₂ se forma en condiciones normales? No necesitas la ecuación.",
       "respuesta": "89,6 L de SO₂.",
@@ -52,6 +56,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["quimica.estequiometria"],
       "nivel": "avanzado",
       "enunciado": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O, con ΔH = −2220 kJ. Se mezclan 22 g de propano con 64 g de oxígeno y la reacción es completa. ¿Qué reactivo se acaba primero y cuánta energía se intercambia? ¿Se libera o se absorbe?",
       "respuesta": "Se acaba el O₂; se liberan 888 kJ.",
@@ -64,6 +69,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["quimica.estequiometria"],
       "nivel": "avanzado",
       "enunciado": "Una muestra de etanol se oxida con dicromato de potasio en exceso: 2 K₂Cr₂O₇ + 3 C₂H₅OH + 8 H₂SO₄ → 2 Cr₂(SO₄)₃ + 3 CH₃COOH + 2 K₂SO₄ + 11 H₂O. Al final, 250 mL de solución tienen [Cr³⁺] = 0,16 mol/L. ¿Qué masa de etanol había?",
       "respuesta": "1,38 g de etanol.",
@@ -76,6 +82,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["quimica.estequiometria"],
       "nivel": "intermedio",
       "enunciado": "Se echan 18,8 g de K₂O en agua y todo se convierte en KOH, que se disocia por completo. ¿Cuántos moles de KOH se forman, qué masa de agua reacciona y cuántos moles de iones quedan disueltos?",
       "respuesta": "0,4 mol de KOH; 3,6 g de agua; 0,8 mol de iones.",
@@ -88,6 +95,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["quimica.biomoleculas-y-productos-naturales"],
       "nivel": "intermedio",
       "enunciado": "Al hidrolizar trioleína (C₅₇H₁₀₄O₆, 884 g/mol) se obtienen glicerol (C₃H₈O₃) y ácido oleico. ¿Qué masa de trioleína hace falta para obtener 92 mL de glicerol, cuya densidad es 1,26 g/mL?",
       "respuesta": "1113,84 g de trioleína.",

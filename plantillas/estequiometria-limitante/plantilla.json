@@ -5,6 +5,7 @@
   "unidades": [
     "quimica.estequiometria"
   ],
+  "rehacer": true,
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

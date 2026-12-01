@@ -1,0 +1,87 @@
+{
+  "titulo": "Estequiometría: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En 4 Fe + 3 O₂ → 2 Fe₂O₃: ¿cuántos moles de O₂ reaccionan con 10 mol de Fe? Datos: La ecuación está balanceada. n_B = n_A · coef_B / coef_A (A: dato; B: lo buscado; coef: su coeficiente). Alternativas: A) 13,33 mol   B) 10 mol   C) 30 mol   D) 7,5 mol   E) 3 mol",
+      "respuesta": "D) 7,5 mol",
+      "pasos": [
+        "Por cada 4 de Fe van 3 de O₂:",
+        "10 · 3/4 = 7,5 mol"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una muestra de 350 g tiene 75 % de CuO. ¿Qué masa de CuO puro contiene? Datos: masa pura = masa de la muestra × pureza / 100. Alternativas: A) 87,5 g   B) 2625 g   C) 350 g   D) 466,67 g   E) 262,5 g",
+      "respuesta": "E) 262,5 g",
+      "pasos": [
+        "La pureza se aplica a la muestra:",
+        "350 · 0,75 = 262,5 g"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El Ca(OH)₂, que entrega sus dos OH⁻. ¿Cuál es su masa equivalente? Datos: M_eq = M / θ (θ: H⁺, OH⁻, cargas o e⁻ que intercambia una unidad). Masas molares (g/mol): Ca(OH)₂ 74. Alternativas: A) 148 g   B) 74 g   C) 37 g   D) 24,67 g",
+      "respuesta": "C) 37 g",
+      "pasos": [
+        "θ = 2:",
+        "74 / 2 = 37 g"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂: ¿qué masa de Fe se forma con 80 g de Fe₂O₃? Datos: La ecuación está balanceada. n = m / M (moles = masa entre masa molar). n_B = n_A · coef_B / coef_A (A: dato; B: lo buscado; coef: su coeficiente). Masas molares (g/mol): Fe₂O₃ 160; Fe 56. Alternativas: A) 56 g   B) 160 g   C) 80 g   D) 28 g",
+      "respuesta": "A) 56 g",
+      "pasos": [
+        "80 g de Fe₂O₃ son 0,5 mol; dan 1 mol de Fe:",
+        "1 · 56 = 56 g"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En CH₄ + 2 O₂ → CO₂ + 2 H₂O hay 3 mol de CH₄ y 2 mol de O₂. ¿Cuántos moles de CO₂ se forman como máximo? Datos: La ecuación está balanceada. Veces que alcanza un reactivo para la ecuación = n / coeficiente. Alternativas: A) 3 mol   B) 2 mol   C) 1 mol   D) 5 mol",
+      "respuesta": "C) 1 mol",
+      "pasos": [
+        "Limita el O₂: la ecuación ocurre 1 veces.",
+        "1 · 1 = 1 mol"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Reaccionan 324 g de Al con 336 g de O₂: 4 Al + 3 O₂ → 2 Al₂O₃. ¿Qué masa del reactivo en exceso sobra? Datos: La ecuación está balanceada. n = m / M (moles = masa entre masa molar). Veces que alcanza un reactivo para la ecuación = n / coeficiente. Lo que sobra = lo que había − lo que reaccionó. Masas molares (g/mol): Al 27; O₂ 32. Alternativas: A) 12 g   B) 288 g   C) 240 g   D) 336 g   E) 48 g",
+      "respuesta": "E) 48 g",
+      "pasos": [
+        "En moles, limita el Al; del O₂ reaccionan 288 g.",
+        "336 − 288 = 48 g"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Reaccionan 3 g de H₂ con 213 g de Cl₂: H₂ + Cl₂ → 2 HCl. Al final se pesa todo el recipiente cerrado, sin el envase. ¿Cuánto marca la balanza? Datos: La ecuación está balanceada. n = m / M (moles = masa entre masa molar). Veces que alcanza un reactivo para la ecuación = n / coeficiente. En un sistema cerrado, la masa total se conserva. Masas molares (g/mol): H₂ 2; Cl₂ 71; HCl 36,5. Alternativas: A) 3 g   B) 109,5 g   C) 216 g   D) 106,5 g   E) 219 g",
+      "respuesta": "C) 216 g",
+      "pasos": [
+        "Quedan 109,5 g de HCl y 106,5 g de Cl₂:",
+        "109,5 + 106,5 = 216 g"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Se quieren obtener 36 g de MgO: MgCO₃ → MgO + CO₂. La muestra tiene 80 % de MgCO₃ y el rendimiento es 90 %. ¿Qué masa de muestra hace falta? Datos: La ecuación está balanceada. n = m / M (moles = masa entre masa molar). n_B = n_A · coef_B / coef_A (A: dato; B: lo buscado; coef: su coeficiente). masa pura = masa de la muestra × pureza / 100. masa real = masa teórica × rendimiento / 100. Masas molares (g/mol): MgCO₃ 84; MgO 40. Alternativas: A) 84 g   B) 75,6 g   C) 94,5 g   D) 105 g   E) 60,48 g",
+      "respuesta": "D) 105 g",
+      "pasos": [
+        "Teórica: 40 g; eso pide 84 g de MgCO₃ puro.",
+        "84 / 0,8 ≈ 105 g"
+      ]
+    }
+  ]
+}

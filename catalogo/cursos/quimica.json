@@ -308,11 +308,12 @@
       "grado": 4,
       "requiere": ["quimica.mol-y-composicion", "quimica.reacciones-y-balance", "aritmetica.magnitudes-proporcionales"],
       "plantillas": [
+        "estequiometria-practica",
+        "soluciones-meq-ppm",
+        "estequiometria-admision",
         "estequiometria-limitante",
         "limitante-particulas",
-        "rendimiento-pureza",
-        "soluciones-meq-ppm",
-        "estequiometria-admision"
+        "rendimiento-pureza"
       ],
       "investigacion": "docs/investigacion/estequiometria-ideas-erroneas.md"
     },

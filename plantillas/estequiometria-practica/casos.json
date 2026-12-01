@@ -1,0 +1,197 @@
+{
+ "plantilla": "estequiometria-practica",
+ "nota": "Una semilla por tipo; generar(semilla, { idea }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (1 dic 2026, scratchpad e10/quimica/verif/casos-gen.js): de cada caso se toman solo las entradas (_datos) y la respuesta se calcula con fracciones exactas y una tabla propia de masas atómicas, sin el generador ni los motores.",
+ "casos": [
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "razon-molar",
+    "tipo": "mol-mol"
+   },
+   "esperado": {
+    "respuesta": "3,75 mol"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "razon-molar",
+    "tipo": "vol-vol"
+   },
+   "esperado": {
+    "respuesta": "70 L"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "razon-molar",
+    "tipo": "moles-final"
+   },
+   "esperado": {
+    "respuesta": "4 mol"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "via-de-los-moles",
+    "tipo": "masa-mol"
+   },
+   "esperado": {
+    "respuesta": "2 mol"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "via-de-los-moles",
+    "tipo": "masa-masa"
+   },
+   "esperado": {
+    "respuesta": "306 g"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "via-de-los-moles",
+    "tipo": "reactivo-necesario"
+   },
+   "esperado": {
+    "respuesta": "54 g"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "reactivo-limitante",
+    "tipo": "cual-limita"
+   },
+   "esperado": {
+    "respuesta": "El O₂"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "reactivo-limitante",
+    "tipo": "moles-producto"
+   },
+   "esperado": {
+    "respuesta": "4 mol"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "reactivo-limitante",
+    "tipo": "moles-sobran"
+   },
+   "esperado": {
+    "respuesta": "4 mol"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "exceso",
+    "tipo": "masa-producto"
+   },
+   "esperado": {
+    "respuesta": "120 g"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "exceso",
+    "tipo": "masa-sobra"
+   },
+   "esperado": {
+    "respuesta": "80 g"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "exceso",
+    "tipo": "balanza"
+   },
+   "esperado": {
+    "respuesta": "129 g"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "pureza-rendimiento",
+    "tipo": "masa-pura"
+   },
+   "esperado": {
+    "respuesta": "105 g"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "pureza-rendimiento",
+    "tipo": "masa-real"
+   },
+   "esperado": {
+    "respuesta": "105,84 g"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "pureza-rendimiento",
+    "tipo": "rendimiento-pct"
+   },
+   "esperado": {
+    "respuesta": "80 %"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "pureza-rendimiento",
+    "tipo": "muestra"
+   },
+   "esperado": {
+    "respuesta": "320 g"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "masa-equivalente",
+    "tipo": "masa-eq"
+   },
+   "esperado": {
+    "respuesta": "49 g"
+   }
+  },
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "masa-equivalente",
+    "tipo": "num-eq"
+   },
+   "esperado": {
+    "respuesta": "0,5 eq"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "masa-equivalente",
+    "tipo": "ley-eq"
+   },
+   "esperado": {
+    "respuesta": "42,75 g"
+   }
+  }
+ ]
+}

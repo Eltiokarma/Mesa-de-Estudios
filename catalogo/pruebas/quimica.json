@@ -13,6 +13,9 @@
     "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
   ],
   "errores": {
+    "QM-SOBRA-REACCIONA": {"respaldo": "hipotesis", "describe": "Da como sobrante la masa del reactivo en exceso que reacciona, no la que queda"},
+    "ES19-resta-masas": {"respaldo": "parcial", "describe": "Resta las masas de los dos reactivos, como si reaccionaran gramo a gramo"},
+    "ES22-todo-el-exceso": {"respaldo": "parcial", "describe": "Da todo el reactivo en exceso como sobrante, como si no reaccionara nada de él"},
     "IE-POR-ATOMO": {"respaldo": "hipotesis", "describe": "Cuenta los electrones de un cromo y no los del dicromato entero, que tiene dos"},
     "IE-SIN-IGUALAR": {"respaldo": "hipotesis", "describe": "Suma las semirreacciones sin multiplicarlas: los electrones no se igualan"},
     "IE-COEF-H": {"respaldo": "hipotesis", "describe": "Da el coeficiente del H⁺ en vez del de la especie que se pide"},
@@ -1692,6 +1695,95 @@
             "texto": "3",
             "valor": 3,
             "error": "IE-POR-ATOMO"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-25",
+      "plantilla": "estequiometria-practica",
+      "unidad": "quimica.estequiometria",
+      "nombreUnidad": "Estequiometría",
+      "mide": "Masa sobrante con reactivo limitante: lo que queda del reactivo en exceso, no lo que reacciona (trampa de San Marcos)",
+      "A": {
+        "enunciado": "Se queman 60 g de magnesio en un frasco con 48 g de oxígeno: 2 Mg + O₂ → 2 MgO. ¿Qué masa del reactivo en exceso sobra? (Masas molares en g/mol: Mg = 24; O₂ = 32)",
+        "datos": {
+          "r": [
+            [
+              2,
+              "Mg"
+            ],
+            [
+              1,
+              "O2"
+            ]
+          ],
+          "m": [
+            60,
+            48
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "40 g",
+            "valor": 40,
+            "error": "QM-SOBRA-REACCIONA"
+          },
+          {
+            "texto": "8 g",
+            "valor": 8,
+            "correcta": true
+          },
+          {
+            "texto": "12 g",
+            "valor": 12,
+            "error": "ES19-resta-masas"
+          },
+          {
+            "texto": "48 g",
+            "valor": 48,
+            "error": "ES22-todo-el-exceso"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se calientan 70 g de hierro con 56 g de azufre: Fe + S → FeS. ¿Qué masa del reactivo en exceso sobra? (Masas molares en g/mol: Fe = 56; S = 32)",
+        "datos": {
+          "r": [
+            [
+              1,
+              "Fe"
+            ],
+            [
+              1,
+              "S"
+            ]
+          ],
+          "m": [
+            70,
+            56
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "14 g",
+            "valor": 14,
+            "error": "ES19-resta-masas"
+          },
+          {
+            "texto": "56 g",
+            "valor": 56,
+            "error": "ES22-todo-el-exceso"
+          },
+          {
+            "texto": "16 g",
+            "valor": 16,
+            "correcta": true
+          },
+          {
+            "texto": "40 g",
+            "valor": 40,
+            "error": "QM-SOBRA-REACCIONA"
           }
         ]
       }

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["quimica.soluciones"],
       "nivel": "básico",
       "enunciado": "Una solución de MgCl₂ tiene 0,04 mol/L. ¿Cuántos miliequivalentes de Mg²⁺ y cuántos de Cl⁻ hay en 250 mL?",
       "respuesta": "20 mEq de Mg²⁺ y 20 mEq de Cl⁻.",
@@ -39,6 +40,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["quimica.soluciones"],
       "nivel": "básico",
       "enunciado": "Una solución de K₂SO₄ tiene 0,25 mol/L. ¿Qué volumen de ella contiene 30 mEq de K⁺?",
       "respuesta": "60 mL.",
@@ -64,6 +66,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "Se mezclan 300 mL de KCl 0,2 mol/L con 200 mL de CaCl₂ 0,15 mol/L. Toma los volúmenes como aditivos. ¿Cuántos mEq/L de Cl⁻ tiene la mezcla?",
       "respuesta": "240 mEq/L.",
@@ -94,6 +97,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "Con dos soluciones madre, NaCl 1 mol/L y MgCl₂ 0,5 mol/L, y agua, se quiere preparar 500 mL de una solución con 6 mEq/L de Mg²⁺ y 106 mEq/L de Cl⁻. ¿Cuántos mL de cada madre y cuántos de agua se usan?",
       "respuesta": "3 mL de MgCl₂, 50 mL de NaCl y 447 mL de agua.",
@@ -125,6 +129,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "Un suero de CaCl₂ al 2,22 % m/v se usa para reponer calcio. ¿Qué volumen de ese suero tiene los mismos mEq de Ca²⁺ que 2 L de un fluido con 5 mEq/L de Ca²⁺?",
       "respuesta": "25 mL.",
@@ -150,6 +155,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "Se valoran 50 mL del agua de un pozo con AgNO₃ 0,02 mol/L y se gastan 12,5 mL. Escribe la ecuación iónica y halla la masa de precipitado y los mg/L de cloruro del agua.",
       "respuesta": "Ag⁺ + Cl⁻ → AgCl; 35,875 mg de AgCl; 177,5 mg/L de Cl⁻.",
@@ -178,6 +184,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "El aire de una avenida a 27 °C y 0,82 atm tiene 30 ppm (en volumen) de CO. ¿Cuántos moles de CO hay por metro cúbico de aire? Usa R = 0,082 atm·L/(mol·K).",
       "respuesta": "0,001 mol/m³ de CO (1 mmol/m³).",
@@ -203,6 +210,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["quimica.soluciones"],
       "nivel": "básico",
       "enunciado": "Un reservorio de 800 m³ tiene 0,05 ppm de plomo. ¿Cuántos gramos de plomo hay disueltos?",
       "respuesta": "40 g de plomo.",
@@ -226,6 +234,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "Un jarabe tiene 25,65 % m/v de sacarosa (C₁₂H₂₂O₁₁). ¿Cuál es su molaridad?",
       "respuesta": "0,75 mol/L.",
@@ -249,6 +258,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["quimica.soluciones"],
       "nivel": "intermedio",
       "enunciado": "¿Cuántos mL de HCl al 7,3 % m/v disuelven por completo 7,5 g de CaCO₃?",
       "respuesta": "75 mL de HCl.",

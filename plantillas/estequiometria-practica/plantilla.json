@@ -1,0 +1,21 @@
+{
+  "id": "estequiometria-practica",
+  "titulo": "Estequiometría",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.estequiometria"
+  ],
+  "temas": [
+    "Relaciones masa-masa, mol-mol y volumen-volumen",
+    "Reactivo limitante y en exceso",
+    "Rendimiento de una reacción",
+    "Reactivos impuros",
+    "Equivalente químico y masa equivalente"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

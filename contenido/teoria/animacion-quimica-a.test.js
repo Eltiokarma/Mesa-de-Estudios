@@ -43,7 +43,11 @@ const SIN_ANIMAR = new Set(['estructura-atomica/nucleo-identidad', 'estructura-a
   // moléculas de H₂SO₄, el SO₂, el CH₃, 36 g de agua); con un control que se mueve solo, la misión se cumpliría sin el alumno.
   // Su primera mesa (isótopos) sí se anima.
   'mol-y-composicion/masa-atomica-promedio', 'mol-y-composicion/mol-masa-molar', 'mol-y-composicion/relaciones-en-formula',
-  'mol-y-composicion/composicion-formula-empirica', 'mol-y-composicion/formula-empirica-molecular', 'mol-y-composicion/leyes-ponderales']);
+  'mol-y-composicion/composicion-formula-empirica', 'mol-y-composicion/formula-empirica-molecular', 'mol-y-composicion/leyes-ponderales',
+  // Estequiometría (1 dic, etapa 10): las misiones de las ideas 1, 2, 4 y 5 piden un valor justo (3 mol de O₂, 100 g de
+  // MgO, 8 g de azufre que sobran, 28 g de CaO); con un control que se mueve solo, se cumplirían sin el alumno. Las ideas 3
+  // y 6 (la reacción paquete por paquete y las fichas que se van) y la primera mesa sí se animan.
+  'estequiometria/razon-molar', 'estequiometria/via-de-los-moles', 'estequiometria/exceso', 'estequiometria/pureza-rendimiento']);
 // Unidades cuya primera mesa es de elegir entre opciones (sin un valor que recorrer). Enlace químico (etapa 6): sus dos
 // mesas eligen átomos o la posición del doble enlace; la mesa que gira se fue con Geometría molecular.
 // Nomenclatura inorgánica (etapa 7): sus dos mesas arman sales y eligen especies.
