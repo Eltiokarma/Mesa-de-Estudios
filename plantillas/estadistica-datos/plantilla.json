@@ -3,8 +3,7 @@
   "titulo": "Promedios y estadística",
   "formato": "predicciones",
   "unidades": [
-    "aritmetica.estadistica",
-    "aritmetica.sucesiones-y-series"
+    "aritmetica.estadistica"
   ],
   "estado": "borrador",
   "version": "0.1.0",

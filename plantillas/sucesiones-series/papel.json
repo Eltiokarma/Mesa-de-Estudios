@@ -1,0 +1,79 @@
+{
+  "titulo": "La gradería y la cadena: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En el coliseo del colegio, la fila 1 de la gradería tiene 22 asientos y cada fila tiene 7 más que la de adelante. ¿Cuántos asientos tiene la fila 58? Datos: Progresión aritmética: aₙ = a₁ + (n − 1)d. Alternativas: A) 79   B) 428   C) 1 276   D) 421",
+      "respuesta": "D) 421",
+      "pasos": [
+        "De la fila 1 a la 58 hay 57 aumentos de 7: 22 + 57 × 7 = 421."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Doña Juana arma cuadrados de caramelos agregando bordes en forma de L: 1, 3, 5, 7… caramelos. ¿Cuánto es 1 + 3 + 5 + … + 43? Datos: 1 + 3 + 5 + … + (2n − 1) = n². Cantidad de términos: n = (aₙ − a₁) ÷ d + 1. Alternativas: A) 484   B) 946   C) 1 849   D) 441",
+      "respuesta": "A) 484",
+      "pasos": [
+        "De 1 a 43 hay 22 impares: 22² = 484."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Rosa parte una tira de chocolate: un trozo de 36 cm, luego uno de 12 cm, luego uno de 4 cm, y así sin fin, cada trozo 1/3 del anterior. ¿A qué largo se acerca lo que come? Datos: Suma geométrica sin fin: S = a₁ ÷ (1 − r), solo si r está entre −1 y 1. Alternativas: A) 54 cm   B) 52 cm   C) 27 cm   D) 108 cm",
+      "respuesta": "A) 54 cm",
+      "pasos": [
+        "r = 1/3, entre −1 y 1: 36 ÷ (1 − 1/3) = 54 cm."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un vendedor numera sus boletos de rifa uno por uno. ¿Cuánto suman todos los números desde 69 hasta 122? Datos: Suma de una progresión aritmética: Sₙ = (a₁ + aₙ)n ÷ 2. De m hasta t, de 1 en 1, hay t − m + 1 números. Alternativas: A) 5 062   B) 7 503   C) 10 314   D) 5 157",
+      "respuesta": "D) 5 157",
+      "pasos": [
+        "Son 122 − 69 + 1 = 54 números: (69 + 122) × 54 ÷ 2 = 5 157."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Las segundas diferencias de 12, 15, 20, 27, … son siempre iguales. ¿Cuál es el término de lugar 19? Datos: Segundas diferencias iguales a δ: aₙ = a₁ + (n − 1)d + δ(n − 1)(n − 2) ÷ 2, con d = a₂ − a₁. Alternativas: A) 678   B) 411   C) 66   D) 372",
+      "respuesta": "D) 372",
+      "pasos": [
+        "d = 3, δ = 2: 12 + 18 × 3 + 2 × 153 = 372."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una cadena de avisos empieza con 2 personas, cada una avisa a 3 y tiene 7 niveles. ¿Cuántas personas hay en toda la cadena? Datos: Suma de una progresión geométrica: Sₙ = a₁(rⁿ − 1) ÷ (r − 1). Alternativas: A) 2 186   B) 2 187   C) 1 458   D) 4 372",
+      "respuesta": "A) 2 186",
+      "pasos": [
+        "2 × (3⁷ − 1) ÷ 2 = 2 186."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se reparten S/ 360 entre varios hermanos: el primero recibe S/ 20 y cada uno S/ 5 más que el anterior, hasta agotar todo. ¿Cuántos hermanos reciben? Datos: Suma de una progresión aritmética: Sₙ = (a₁ + aₙ)n ÷ 2. Progresión aritmética: aₙ = a₁ + (n − 1)d. Alternativas: A) 8   B) 9   C) 18   D) 10",
+      "respuesta": "B) 9",
+      "pasos": [
+        "Con 9 hermanos el último recibe 20 + 8 × 5 = 60, y (20 + 60) × 9 ÷ 2 = 360: son 9."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Rosa pone en su alcancía 11, 17, 24, 32, … monedas en días seguidos, y las segundas diferencias son siempre iguales. ¿Cuántas monedas junta en total en 14 días? Datos: Segundas diferencias iguales a δ: aₙ = a₁ + (n − 1)d + δ(n − 1)(n − 2) ÷ 2, con d = a₂ − a₁. Su suma: Sₙ = na₁ + dn(n − 1) ÷ 2 + δn(n − 1)(n − 2) ÷ 6. Alternativas: A) 1 792   B) 2 338   C) 1 246   D) 1 064",
+      "respuesta": "D) 1 064",
+      "pasos": [
+        "14 × 11 + 6 × 91 + 1 × 364 = 1 064."
+      ]
+    }
+  ]
+}

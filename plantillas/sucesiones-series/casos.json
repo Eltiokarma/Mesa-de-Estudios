@@ -1,0 +1,279 @@
+{
+ "plantilla": "sucesiones-series",
+ "nota": "entrada es _datos del generador; un caso por tipo (18), con la semilla y la idea con que se generó. respuesta: la clave de la correcta, como texto.",
+ "verificacion": "Script aparte (1 dic 2026, python3, fuera del repo: scratchpad de la sesión, e10/aritmetica/casos.py), que no usa el generador ni el núcleo: lee solo los parámetros de cada caso y recalcula con enteros y Fraction de Python recorriendo cada sucesión término a término. Los 18 casos cuadran con el generador.",
+ "casos": [
+  {
+   "semilla": "c0",
+   "idea": "progresion-aritmetica",
+   "entrada": {
+    "idea": "progresion-aritmetica",
+    "tipo": "termino",
+    "nivel": 1,
+    "a": 19,
+    "d": 2,
+    "k": 44
+   },
+   "esperado": {
+    "respuesta": "105"
+   }
+  },
+  {
+   "semilla": "c2",
+   "idea": "progresion-aritmetica",
+   "entrada": {
+    "idea": "progresion-aritmetica",
+    "tipo": "cuantos",
+    "nivel": 2,
+    "a": 13,
+    "d": 9,
+    "u": 337
+   },
+   "esperado": {
+    "respuesta": "37"
+   }
+  },
+  {
+   "semilla": "c5",
+   "idea": "progresion-aritmetica",
+   "entrada": {
+    "idea": "progresion-aritmetica",
+    "tipo": "dos-terminos",
+    "nivel": 3,
+    "m": 3,
+    "am": 46,
+    "n": 8,
+    "an": 61,
+    "t": 36
+   },
+   "esperado": {
+    "respuesta": "145"
+   }
+  },
+  {
+   "semilla": "c1",
+   "idea": "suma-rectangulo",
+   "entrada": {
+    "idea": "suma-rectangulo",
+    "tipo": "suma-lista",
+    "nivel": 1,
+    "a": 4,
+    "d": 3,
+    "u": 70
+   },
+   "esperado": {
+    "respuesta": "851"
+   }
+  },
+  {
+   "semilla": "c3",
+   "idea": "suma-rectangulo",
+   "entrada": {
+    "idea": "suma-rectangulo",
+    "tipo": "tramo",
+    "nivel": 2,
+    "m": 39,
+    "t": 94
+   },
+   "esperado": {
+    "respuesta": "3 724"
+   }
+  },
+  {
+   "semilla": "c7",
+   "idea": "suma-rectangulo",
+   "entrada": {
+    "idea": "suma-rectangulo",
+    "tipo": "reparto",
+    "nivel": 3,
+    "T": 805,
+    "a": 25,
+    "d": 5
+   },
+   "esperado": {
+    "respuesta": "14"
+   }
+  },
+  {
+   "semilla": "c4",
+   "idea": "sumas-notables",
+   "entrada": {
+    "idea": "sumas-notables",
+    "tipo": "impares",
+    "nivel": 1,
+    "U": 103
+   },
+   "esperado": {
+    "respuesta": "2 704"
+   }
+  },
+  {
+   "semilla": "c9",
+   "idea": "sumas-notables",
+   "entrada": {
+    "idea": "sumas-notables",
+    "tipo": "cuadrados",
+    "nivel": 2,
+    "n": 18
+   },
+   "esperado": {
+    "respuesta": "2 109"
+   }
+  },
+  {
+   "semilla": "c11",
+   "idea": "sumas-notables",
+   "entrada": {
+    "idea": "sumas-notables",
+    "tipo": "sigma",
+    "nivel": 3,
+    "a": 2,
+    "b": 6,
+    "n": 11
+   },
+   "esperado": {
+    "respuesta": "1 408"
+   }
+  },
+  {
+   "semilla": "c6",
+   "idea": "diferencias",
+   "entrada": {
+    "idea": "diferencias",
+    "tipo": "siguiente",
+    "nivel": 1,
+    "t": [
+     15,
+     20,
+     28,
+     39,
+     53
+    ]
+   },
+   "esperado": {
+    "respuesta": "70"
+   }
+  },
+  {
+   "semilla": "c10",
+   "idea": "diferencias",
+   "entrada": {
+    "idea": "diferencias",
+    "tipo": "lugar",
+    "nivel": 2,
+    "p": 5,
+    "q": 5,
+    "e": 2,
+    "k": 30
+   },
+   "esperado": {
+    "respuesta": "962"
+   }
+  },
+  {
+   "semilla": "c14",
+   "idea": "diferencias",
+   "entrada": {
+    "idea": "diferencias",
+    "tipo": "suma-2o",
+    "nivel": 3,
+    "p": 7,
+    "q": 3,
+    "e": 2,
+    "k": 11
+   },
+   "esperado": {
+    "respuesta": "572"
+   }
+  },
+  {
+   "semilla": "c8",
+   "idea": "progresion-geometrica",
+   "entrada": {
+    "idea": "progresion-geometrica",
+    "tipo": "termino-pg",
+    "nivel": 1,
+    "a": 2,
+    "r": 2,
+    "k": 6
+   },
+   "esperado": {
+    "respuesta": "64"
+   }
+  },
+  {
+   "semilla": "c12",
+   "idea": "progresion-geometrica",
+   "entrada": {
+    "idea": "progresion-geometrica",
+    "tipo": "suma-pg",
+    "nivel": 2,
+    "a": 1,
+    "r": 4,
+    "k": 5
+   },
+   "esperado": {
+    "respuesta": "341"
+   }
+  },
+  {
+   "semilla": "c26",
+   "idea": "progresion-geometrica",
+   "entrada": {
+    "idea": "progresion-geometrica",
+    "tipo": "periodos",
+    "nivel": 3,
+    "H": 8,
+    "m": 7,
+    "P0": 1000
+   },
+   "esperado": {
+    "respuesta": "128 000"
+   }
+  },
+  {
+   "semilla": "c13",
+   "idea": "suma-infinita",
+   "entrada": {
+    "idea": "suma-infinita",
+    "tipo": "suma-inf",
+    "nivel": 1,
+    "p": 36,
+    "qn": 2,
+    "qd": 3
+   },
+   "esperado": {
+    "respuesta": "108 cm"
+   }
+  },
+  {
+   "semilla": "c17",
+   "idea": "suma-infinita",
+   "entrada": {
+    "idea": "suma-infinita",
+    "tipo": "decimal",
+    "nivel": 2,
+    "d": 92,
+    "dos": true
+   },
+   "esperado": {
+    "respuesta": "92/99"
+   }
+  },
+  {
+   "semilla": "c33",
+   "idea": "suma-infinita",
+   "entrada": {
+    "idea": "suma-infinita",
+    "tipo": "pelota",
+    "nivel": 3,
+    "H": 12,
+    "qn": 1,
+    "qd": 2
+   },
+   "esperado": {
+    "respuesta": "36 m"
+   }
+  }
+ ]
+}

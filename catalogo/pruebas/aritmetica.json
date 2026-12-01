@@ -434,6 +434,30 @@
     "residuo-sobre-el-siguiente": {
       "respaldo": "hipotesis",
       "describe": "Suma lo que sobra al cuadrado siguiente, no al de k (AT-EXCESO)"
+    },
+    "pg-sin-dividir": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula rⁿ − 1 y no divide entre r − 1 (AT-SIN-DIVIDIR)"
+    },
+    "pg-solo-ultimo": {
+      "respaldo": "hipotesis",
+      "describe": "Responde el último término cuando se pide la suma (AT-ULTIMO)"
+    },
+    "pg-un-termino-mas": {
+      "respaldo": "hipotesis",
+      "describe": "Suma un término de más: cuenta mal hasta dónde llega la lista (AT-NMENOS1)"
+    },
+    "segundo-orden-como-pa": {
+      "respaldo": "hipotesis",
+      "describe": "Trata la sucesión como progresión aritmética con el primer aumento (AT-PRIMER-AUMENTO)"
+    },
+    "segundo-orden-lineal": {
+      "respaldo": "hipotesis",
+      "describe": "Repite el último aumento: supone crecimiento lineal (AT-LINEAL; trampa de San Marcos 2025-I y 2026-I)"
+    },
+    "segundo-orden-n-en-vez-de-n-menos-1": {
+      "respaldo": "hipotesis",
+      "describe": "Usa n y n − 1 en vez de n − 1 y n − 2 en la fórmula (AT-NMENOS1)"
     }
   },
   "pares": [
@@ -2820,6 +2844,148 @@
             "texto": "31",
             "valor": 31,
             "error": "suma-los-residuos"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-41",
+      "plantilla": "sucesiones-series",
+      "unidad": "aritmetica.sucesiones-y-series",
+      "nombreUnidad": "Sucesiones y series numéricas",
+      "mide": "Suma de una progresión geométrica: Sₙ = a₁(rⁿ − 1) ÷ (r − 1); se divide entre r − 1 y se cuentan bien los términos",
+      "A": {
+        "enunciado": "¿Cuánto es 1 + 3 + 9 + 27 + … + 729?",
+        "datos": {
+          "a1": 1,
+          "a2": 3,
+          "ultimo": 729
+        },
+        "opciones": [
+          {
+            "texto": "2 186",
+            "valor": 2186,
+            "error": "pg-sin-dividir"
+          },
+          {
+            "texto": "1 093",
+            "valor": 1093,
+            "correcta": true
+          },
+          {
+            "texto": "729",
+            "valor": 729,
+            "error": "pg-solo-ultimo"
+          },
+          {
+            "texto": "3 280",
+            "valor": 3280,
+            "error": "pg-un-termino-mas"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuánto es 2 + 6 + 18 + 54 + … + 486?",
+        "datos": {
+          "a1": 2,
+          "a2": 6,
+          "ultimo": 486
+        },
+        "opciones": [
+          {
+            "texto": "486",
+            "valor": 486,
+            "error": "pg-solo-ultimo"
+          },
+          {
+            "texto": "1 456",
+            "valor": 1456,
+            "error": "pg-sin-dividir"
+          },
+          {
+            "texto": "2 186",
+            "valor": 2186,
+            "error": "pg-un-termino-mas"
+          },
+          {
+            "texto": "728",
+            "valor": 728,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-42",
+      "plantilla": "sucesiones-series",
+      "unidad": "aritmetica.sucesiones-y-series",
+      "nombreUnidad": "Sucesiones y series numéricas",
+      "mide": "Término de una sucesión de segundo orden: aₙ = a₁ + (n − 1)d + δ(n − 1)(n − 2) ÷ 2, sin tratarla como progresión aritmética",
+      "A": {
+        "enunciado": "Las segundas diferencias de 3, 6, 11, 18, … son siempre iguales. ¿Cuál es el término de lugar 20?",
+        "datos": {
+          "terminos": [
+            3,
+            6,
+            11,
+            18
+          ],
+          "n": 20
+        },
+        "opciones": [
+          {
+            "texto": "60",
+            "valor": 60,
+            "error": "segundo-orden-como-pa"
+          },
+          {
+            "texto": "130",
+            "valor": 130,
+            "error": "segundo-orden-lineal"
+          },
+          {
+            "texto": "402",
+            "valor": 402,
+            "correcta": true
+          },
+          {
+            "texto": "443",
+            "valor": 443,
+            "error": "segundo-orden-n-en-vez-de-n-menos-1"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Las segundas diferencias de 2, 4, 8, 14, … son siempre iguales. ¿Cuál es el término de lugar 25?",
+        "datos": {
+          "terminos": [
+            2,
+            4,
+            8,
+            14
+          ],
+          "n": 25
+        },
+        "opciones": [
+          {
+            "texto": "602",
+            "valor": 602,
+            "correcta": true
+          },
+          {
+            "texto": "50",
+            "valor": 50,
+            "error": "segundo-orden-como-pa"
+          },
+          {
+            "texto": "652",
+            "valor": 652,
+            "error": "segundo-orden-n-en-vez-de-n-menos-1"
+          },
+          {
+            "texto": "140",
+            "valor": 140,
+            "error": "segundo-orden-lineal"
           }
         ]
       }

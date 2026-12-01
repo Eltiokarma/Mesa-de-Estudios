@@ -14,5 +14,5 @@
   "casos": "casos.json",
   "pruebas": "motor.test.js",
   "papel": "papel.json",
-  "rehacer": ["razonamiento-matematico.razonamiento-inductivo"]
+  "rehacer": ["razonamiento-matematico.razonamiento-inductivo", "aritmetica.sucesiones-y-series"]
 }

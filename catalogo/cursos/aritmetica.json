@@ -538,8 +538,8 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["aritmetica.cuatro-operaciones"],
-      "plantillas": ["sucesiones", "estadistica-datos", "numeros-sucesiones"],
-      "investigacion": null
+      "plantillas": ["sucesiones-series", "numeros-sucesiones", "sucesiones"],
+      "investigacion": "docs/investigacion/etapa10/aritmetica.sucesiones-y-series.md"
     },
     {
       "id": "aritmetica.razonamiento-numerico",

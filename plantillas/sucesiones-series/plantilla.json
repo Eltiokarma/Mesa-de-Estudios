@@ -1,0 +1,21 @@
+{
+  "id": "sucesiones-series",
+  "titulo": "La gradería y la cadena",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.sucesiones-y-series"
+  ],
+  "temas": [
+    "Progresión aritmética y cantidad de términos",
+    "Progresión geométrica",
+    "Sumas notables",
+    "Sucesiones de orden superior",
+    "Sumas infinitas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
