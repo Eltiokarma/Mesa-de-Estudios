@@ -689,3 +689,19 @@ Sirven para opciones nuevas en la pestaña de pilas; los dos tienen el mismo res
 - **Leer los textos completos de prioridad A** (sección 5 de `fuentes/por-conseguir.md`). Lo que más podría mover respaldos: Sudihartinih y Purniati (2020) en cónicas, Borji y otros (2020) y Habre (2017) en polares, Kazunga y Bansilal (2017, 2018) en matrices, Batanero y otros (1997) en binomio, Turanlı y otros (2007) en complejos, y Kondo y otros (2013, 2014) y Battista y Clements (1996) en espacio y figuras.
 - **Medir en el colegio.** Como en los demás informes, las hipótesis se confirman o descartan con los datos del lanzamiento: la predicción registra el código de cada opción elegida.
 - **GE13.** El informe de geometría lo da como documentado. Con la regla de este informe (texto completo leído), sería parcial. La escena de figuras ya lo usa como parcial.
+
+## Actualización 1 dic 2026 (encargo 3, álgebra)
+
+Fichas de `docs/investigacion/encargo-3/B-errores-algebra.md` que tocan complejos, matrices y el binomio. Misma regla que la sección del encargo 3 en `algebra-funciones-ideas-erroneas.md`: documentado solo con ficha D, el mismo error y un recuento.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `BN4` (escena `binomio-newton`, `BN4-no-eleva-el-coeficiente`) | Elevar la letra y no su coeficiente ((2x)³ = 2x³) | OCR (2022), informe de examinadores de AS Level H230/01, pregunta 1 (BA23) | D, respuestas de examen | Reino Unido, candidatos de verano de 2022; sin N ni frecuencia | hipótesis → **parcial** |
+| `BLO` (`binomio-practica`) | El mismo error en el generador | OCR (2022) (BA23) | D | Igual | sigue **parcial**. La etapa 9 lo daba por documentado con un alumno ficticio de un material didáctico; OCR es la primera evidencia de respuestas reales, pero sin cifra |
+
+**Sin código todavía.**
+
+| Ficha | Error | Nivel y dato | Dónde encajaría |
+| --- | --- | --- | --- |
+| BA18 | Medir el módulo desde el origen cuando la circunferencia tiene otro centro («todos los z con \|z − 2\| = 1 tienen módulo 1») | D; Argentina, 49 producciones de un ejercicio de 135 estudiantes de ingeniería (Distéfano, Aznar y Pochulu, 2012); sin porcentaje único | `algebra.numeros-complejos`, idea del módulo como distancia (`TAL-CENTRO-SIGNO`, el centro con el signo cambiado, es otro error) |
+| BA19 | Tomar el determinante por la matriz misma (responder una matriz cuando se pide det A) | D-espejo; Zimbabue, 116 profesores que cursaban álgebra lineal (Kazunga y Bansilal, 2018); sin porcentaje | `algebra.matrices-y-determinantes`, idea del determinante como número |

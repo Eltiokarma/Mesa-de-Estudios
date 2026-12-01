@@ -76,7 +76,7 @@ Respaldo: **documentado** (hay una cifra en un estudio publicado, vista en dos f
 | # | Idea errónea | Ejemplo tipo examen | Dato | Respaldo | Fuente |
 | --- | --- | --- | --- | --- | --- |
 | AR14 | **Velocidad media como promedio simple** de las velocidades, en tramos de igual distancia. | Ida a 60 km/h y vuelta a 40 km/h: "50 km/h" (correcto: 48 km/h). | Hay un estudio con adultos y alumnos de 16 años que atribuye el error a la palabra "promedio"; no vi su cifra. | Parcial | *Why is calculating the average speed difficult?* (ResearchGate) |
-| AR15 | **Promedio de promedios sin ponderar.** | 30 alumnos promedian 14 y 20 alumnos promedian 16: "15" (correcto: 14,8). | Pollatsek, Lima y Well (1981) mostraron que universitarios que saben la fórmula de la media no ponderan al combinar grupos. No vi cifras. | Parcial | Pollatsek, Lima y Well (1981) |
+| AR15 | **Promedio de promedios sin ponderar.** | 30 alumnos promedian 14 y 20 alumnos promedian 16: "15" (correcto: 14,8). | Pollatsek, Lima y Well (1981) mostraron que universitarios que saben la fórmula de la media no ponderan al combinar grupos: 13 de 15 dieron en algún momento la media sin ponderar (encargo 3, ficha BR09). | Documentado (universitarios de EE. UU.) | Pollatsek, Lima y Well (1981) |
 | AR16 | **El interés compuesto se calcula como simple** (o no se entiende que el interés gana interés). | S/ 1000 al 10 % anual durante 3 años: "S/ 1300" (compuesto: S/ 1331). | Adultos de 39 países: el 42 % respondió bien la pregunta de interés compuesto (OECD/INFE, 2023). No encontré la cifra peruana. | Parcial (en adultos; la cifra es de aciertos, no del error) | OECD/INFE (2023); Lusardi y Mitchell (pregunta original) |
 
 ### Combinatoria y probabilidad
@@ -96,10 +96,10 @@ Respaldo: **documentado** (hay una cifra en un estudio publicado, vista en dos f
 | --- | --- | --- | --- | --- | --- |
 | RM1 | **Error de inversión al plantear la ecuación**: se traduce palabra por palabra. | "Hay seis veces más alumnos que profesores": 6A = P (correcto: A = 6P). | 37 % de 150 ingresantes a ingeniería no escribió la ecuación correcta; la respuesta equivocada típica fue 6S = P (68 % de los errores, según una revisión, por confirmar). En España, Cerdán (2010) catalogó las igualdades incorrectas de 258 alumnos de bachillerato e incluye este error. En el Perú, una tesis de la PUCP con alumnas de 1.º de secundaria encontró la conversión del registro verbal al algebraico como la mayor dificultad (sin cifra). | Documentado | Clement, Lochhead y Monk (1981); Clement (1982); Cerdán (2010) |
 | RM2 | **"Objeto entero" en sucesiones**: si f(10) = 32, entonces f(20) = 64. | Con 3n + 2 palitos para n cuadrados en fila: "con 20 cuadrados, el doble que con 10" (64; correcto: 62). | Stacey (1989) describe el método del objeto entero como frecuente y usado incluso después de haber usado bien otro método. No vi porcentajes. | Parcial (ligada a AR7) | Stacey (1989) |
-| RM3 | **En edades, se cree que la razón entre edades se mantiene** o que la diferencia cambia con el tiempo. | Padre 40, hijo 10. "Siempre tendrá el cuádruple", o "en 10 años la diferencia será 20". | Sin dato. | Hipótesis (ligada a AR6 y AR7) | — |
+| RM3 | **En edades, se cree que la razón entre edades se mantiene** o que la diferencia cambia con el tiempo. | Padre 40, hijo 10. "Siempre tendrá el cuádruple", o "en 10 años la diferencia será 20". | Sin dato propio. Respuestas proporcionales a problemas aditivos en primaria belga (encargo 3, ficha BR04). | Parcial (transferencia a edades) | Van Dooren, De Bock y Verschaffel (2010) |
 | RM4 | **En móviles, se suman velocidades en el alcance o se restan en el encuentro.** | Dos autos a 60 km de distancia, 70 y 50 km/h en el mismo sentido: "60 / 120 = 0,5 h" (correcto: 3 h). | Sin dato. | Hipótesis | — |
 | RM5 | **En engranajes, más dientes significa más vueltas** (proporción directa donde es inversa). | Rueda A de 20 dientes y B de 50: si A da 10 vueltas, "B da 25" (correcto: 4). | Sin dato. | Hipótesis (ligada a AR8) | — |
-| RM6 | **En certezas, se calcula el caso favorable y no el peor caso.** | Caja con 5 rojas, 4 azules y 3 verdes. ¿Cuántas sacar para tener 2 del mismo color con seguridad? "2" (correcto: 4). | Sin dato. | Hipótesis | — |
+| RM6 | **En certezas, se calcula el caso favorable y no el peor caso.** | Caja con 5 rojas, 4 azules y 3 verdes. ¿Cuántas sacar para tener 2 del mismo color con seguridad? "2" (correcto: 4). | Sin dato del peor caso. Un estudio de aleatoriedad con escolares chilenos de 13–14 años muestra que lo que pasó varias veces se toma por seguro (encargo 3, ficha BM10; transferencia). | Parcial | Méndez Olave y Guzmán Retamal (2016) |
 
 ## Lo que no tiene respaldo (todavía)
 
@@ -602,3 +602,63 @@ Leídas solo a través del buscador (resúmenes, fichas y fragmentos). Ninguna s
 - Pollatsek, A., Lima, S. y Well, A. (1981). *Concept or computation: students' understanding of the mean*. Educational Studies in Mathematics 12, 191–204.
 - OECD (2023). *OECD/INFE 2023 international survey of adult financial literacy*.
 - MCD y MCM: estudios de primaria con el procedimiento de Newman en Indonesia ([Jurnal Untan 37121](https://jurnal.untan.ac.id/index.php/jpdpb/article/view/37121), [52075](https://jurnal.untan.ac.id/index.php/jpdpb/article/view/52075)); solo cualitativos para la confusión MCD-MCM.
+
+## Actualización 1 dic 2026 (encargo 3, razonamiento matemático)
+
+Del informe `docs/investigacion/encargo-3/B-errores-razonamiento-matematico.md`. El detalle de todo el curso está en la
+sección del encargo 3 de `codigos-rm-procesos.md`; aquí solo van los códigos RM y AR de este informe que usan los
+generadores `rm-*`.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `RM6` | Caso favorable en vez del peor caso | Méndez Olave y Guzmán Retamal (2016), *Bolema* 30 (BM10) | D-espejo; transferencia al peor caso | Chile, 8.º básico; sin porcentaje | hipótesis → **parcial** (fila corregida arriba; `rm-certezas`) |
+| `RM1` | Inversión al plantear la ecuación | Soneira, Bansilal y Govender (2021), *Pythagoras* 42 (BM15) | D | Sudáfrica y España, futuros maestros | sigue **documentado** |
+| `AR13` | MCD en vez de MCM | Lestari y Nahdataeni (2022) (BM11 = BR19) | D | Indonesia, 7.º grado; un caso entrevistado; sin porcentaje | sigue **parcial**; en `rm-relojes`, `AR13-mcd` cita esta fuente |
+
+## Actualización 1 dic 2026 (encargo 3, aritmética)
+
+Del informe `docs/investigacion/encargo-3/B-errores-aritmetica.md` (fichas BR01 a BR22). Se respetan sus advertencias: los porcentajes son de la población de cada estudio (casi nunca peruana ni de postulantes), una alternativa elegida no prueba una concepción estable y un estudio vecino no cubre un subtema que no midió.
+
+**Regla usada para el respaldo.** Sube a **documentado** solo si la ficha es D (texto primario, también copia del artículo), el error es el mismo y la ficha trae un recuento o porcentaje (es la definición de este catálogo). Si la ficha es A, R, I o una transferencia, o es D pero cualitativa, de un solo caso o sin cifra, queda **parcial**. En los generadores, `fuente` apunta a este catálogo (la prueba de los generadores exige una ruta del repositorio); la ficha y el autor van en el comentario del código.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `AR15`; `AR15-promedio-de-promedios` (`estadistica-datos`, escena `fracciones`) | Promedio de las medias de grupos desiguales sin ponderar | Pollatsek, Lima y Well (1981), *Educational Studies in Mathematics* 12 (BR09) | D-espejo | EE. UU., 17 universitarios entrevistados: **13 de 15** dieron en algún momento la media sin ponderar; no es prevalencia escolar | parcial → **documentado** (fila AR15 corregida arriba) |
+| `AR15` en mezclas, interés y porcentajes (`AR15-promedio-simple` de `mezclas`, `AR15-promedio-de-porcentajes` de `porcentajes-planteo`, teoría de mezclas, interés y probabilidades) | Promediar concentraciones, tasas o porcentajes sin pesar las cantidades | Misma fuente, por transferencia (BR08) | Transferencia | El estudio no mide mezclas ni aleaciones | sigue **parcial** |
+| `suma-descuentos` (`porcentajes-sucesivos`); `AR1` | Sumar porcentajes sucesivos | Jacobs Danan y Gelman (2018), *Phil. Trans. R. Soc. B* 373 (BR07, transferencia de BR05) | D-espejo, transferencia | EE. UU., universitarios; sin porcentaje para descuentos de tienda | generador: hipótesis → **parcial**; `AR1` del catálogo sigue documentado (ver contradicciones) |
+| `se-compensan` (`porcentajes-sucesivos`); `AR2` | Subir y bajar el mismo porcentaje se anula | Jacobs Danan y Gelman (2018) (BR05) | D-espejo | EE. UU., universitarios; la ficha no confirma porcentaje para esta formulación | generador: hipótesis → **parcial**; `AR2` del catálogo, documentado con reserva |
+| `AT-PARTE` (teoría de porcentajes) | Leer el porcentaje como cantidad absoluta («el 20 % de S/ 80 son S/ 20») | Minedu–UMC (2019), informe para docentes ECE 2018, 2.º de secundaria, p. 33 (BR06) | D-espejo, informe peruano | Perú, 2.º de secundaria; producciones al formular problemas; sin porcentaje | hipótesis → **parcial** |
+| `moda-es-la-frecuencia` (`estadistica-datos`) | Dar como moda el número de veces que se repite el dato más frecuente | Batanero (2000), revisión que recoge a Carvalho (1998) (BR10) | R | Población original no comprobada; sin porcentaje | hipótesis → **parcial** |
+| `RM3` (teoría de razonamiento numérico: «siempre tendrá el cuádruple») | En edades, conservar la razón en vez de la diferencia | Van Dooren, De Bock y Verschaffel (2010), *Cognition and Instruction* 28 (BR04) | D-espejo; transferencia a edades | Bélgica, 325 alumnos de 3.º a 6.º de primaria, respuestas proporcionales a problemas aditivos; sin porcentaje | hipótesis → **parcial** (fila RM3 corregida arriba). Los `RM3-*` de la escena `traductor-enunciados` (sumar el tiempo una vez, la suma no cambia) son otro error y siguen hipótesis |
+| `AR6` (teoría de razones y de magnitudes; `AR6-aditiva` de `regla-de-tres`) | Conservar la diferencia en vez de la razón | Van Dooren, De Bock y Verschaffel (2010) (BR03) | D-espejo | Bélgica, 325 alumnos de primaria; sin porcentaje para el ejemplo | sin cambio: AR6 ya era documentado por el CSMS; se suma la fuente. `AR6-repite-la-diferencia` (`porcentajes-planteo`, pago fijo más tarifa) es vecino y sigue parcial |
+| `AR7` | Proporcionalidad en una relación aditiva | Van Dooren y otros (2010) (BR04) | D-espejo | Igual que arriba | sin cambio (documentado) |
+| `AR17` (teoría de análisis combinatorio; escenas `probabilidad-dados`; `probabilidad-conteo`) | Error de orden: contar con orden lo que no lo tiene, o al revés | Batanero, Navarro-Pelayo y Godino (1997) (BR11) | D | España, 720 alumnos de 14 y 15 años; las frecuencias de su tabla cuentan errores en varios ítems, no alumnos | sin cambio: sigue documentado en el catálogo y en `AR17-variacion-en-vez-de-combinacion`; los demás `AR17` siguen parciales. En `probabilidad-conteo`, `AR17` es la mesa circular contada como fila: transferencia, sigue parcial |
+| `AR18` | Enumerar sin sistema y omitir casos | Batanero y otros (1997) (BR12) | D | Igual que arriba; sin porcentaje | sin cambio en el catálogo. Ninguna opción de aritmética usa `AR18` (solo la cabecera de la teoría de combinatoria; en razonamiento, `rutas-tramos` lo usa como parcial) |
+| `AR11` (escena `fracciones`) | «Más largo es mayor» en decimales | Steinle y Stacey (1998) (BR14) | D | Australia, 2517 alumnos de 5.º a 10.º grado; sin porcentaje para el ejemplo | sigue **parcial**; la teoría de racionales no lo usa |
+| `AT-CRITERIO-SUMA-7`; `AT-CRITERIO-SUMA` cuando se suma para un divisor distinto de 3 y 9 (`divisibilidad-restos`, teoría de divisibilidad) | Llevar la suma de cifras a cualquier divisor (7, 11, 13, 4) | Zazkis y Campbell (1996a), *JRME* 27 (BR16) | D, entrevistas | Canadá, 21 futuros profesores de primaria; casos, sin porcentaje | hipótesis → **parcial**. El otro uso de `AT-CRITERIO-SUMA` en el generador (con el 9, tomar la última cifra de la suma) sigue hipótesis |
+| `AR13` (`mcd-mcm`, `numeros-sucesiones`, teoría de MCD y MCM) | MCD donde va el MCM en ciclos que coinciden | Lestari y Nahdataeni (2022), *Eduma* (BR19) | D, un caso entrevistado | Indonesia, 59 alumnos de 7.º grado; sin porcentaje (tabla y prosa discrepan) | sigue **parcial**; `mcd-mcm` ya cita la fuente |
+| `E-MUL` (teoría y `potencias-raices`); `potencia-base-por-exponente` (escena `cuadrado-crece`) | Multiplicar la base por el exponente (7² = 14) | Setiawan y Sunardi (2023), *JRAMathEdu* (BR21) | D-espejo, una producción | Indonesia, formación docente; sin porcentaje | `E-MUL` sigue documentado (etapa 9); `potencia-base-por-exponente`: hipótesis → **parcial** |
+| `el-vacio-como-el-cero` (escena `conjuntos`) | Confundir ∅ con {0} | Moru y Qhobela (2013) (BR02 = BA01) | A, evidencia indirecta | Lesoto, cinco docentes que reconocen el error; no es muestra de alumnos | hipótesis → **parcial** |
+
+**Sin código todavía.** Errores documentados que ninguna opción representa. No se inventaron opciones: decide Gerson.
+
+| Ficha | Error | Nivel y dato | Dónde encajaría |
+| --- | --- | --- | --- |
+| BR20 | Contar regiones de tamaño distinto como partes iguales (la región que ocupa la mitad, «1/3») | I; Perú, ECE 2018, 2.º de secundaria: **17,9 %** eligió 1/3 en ese ítem | `aritmetica.numeros-racionales`, idea de la fracción como parte de un todo |
+| BR13 | Usar solo los casos favorables como denominador (3 verdes de 10 fichas: «1/3») | I; Perú, ECE 2016, 2.º de secundaria, pp. 31–32; sin porcentaje del error | `aritmetica.probabilidades`, idea de la regla de Laplace (`AT-UNIVERSO` es otro denominador equivocado) |
+| BR22 | Leer a(n + 1) como a(n) + 1 | D; Chile, 42 futuros profesores (Aguerrea y otros, 2022): 20 de 42 en la ficha de álgebra BA22 | `aritmetica.sucesiones-y-series`, idea del término general |
+| BR15 | Multiplicar siempre agranda y dividir siempre achica (3/4 × 1/2 > 3/4) | D; Siegler y Lortie-Forgues (2015), futuros profesores de Quebec y escolares de EE. UU. | `aritmetica.numeros-racionales` (multiplicación y división de fracciones) o `aritmetica.cuatro-operaciones`. `AL5` de álgebra es el mismo error con letras, pero ninguna opción lo usa |
+| BR17 | Decidir si un número es primo por la suma de sus cifras (391) | D; caso de Zazkis y Campbell (1996a) | `aritmetica.numeros-primos-y-divisores`, idea de primo y criba |
+| BR18 | Admitir un factor primo que no está en la descomposición (97 × 167 divisible entre 13) | D; caso de Zazkis y Campbell (1996b) | `aritmetica.numeros-primos-y-divisores`, idea de la descomposición canónica |
+| BR01 | Comprobar una implicación solo con los casos que coinciden y no buscar el contraejemplo (tarea de Wason) | D; España, 384 alumnos de COU de 17 a 19 años (Valiña y otros, 1995); sin porcentaje único | `aritmetica.logica-proposicional`, idea del condicional (cuándo es falso) |
+| BR12 | Enumerar sin sistema | D; ya es `AR18` | `aritmetica.analisis-combinatorio`, idea del principio de multiplicación: `AR18` existe pero ninguna opción de aritmética lo usa |
+| BR07 (en su unidad) | Sumar descuentos sucesivos | Transferencia | `aritmetica.interes-y-descuento` no tiene opción de descuentos sucesivos; el error vive en porcentajes (`AR1`) |
+
+**Contradicciones y correcciones.**
+- **AR15** decía «parcial, no vi cifras». La ficha BR09 da 13 de 15 en el texto del estudio: se corrigió a documentado, con su población (universitarios de EE. UU.).
+- **AR2** cita «25 % de 1629 universitarios» para +50 % y −50 %. La ficha BR05 leyó el artículo y no da porcentaje para esa formulación; el informe B advierte que se repitieron cifras vistas solo en buscadores. Queda documentado con reserva hasta revisar la tabla del artículo; los generadores lo usan como **parcial**, no como documentado.
+- **AR1**: el «Mapa con la plantilla `porcentajes-sucesivos`» proponía documentado para `suma-descuentos` y `se-compensan`. Con la ficha BR07 (descuentos de tienda como transferencia), quedaron en **parcial**.
+- **AR17 y AR18**: el 37,8 % y el 66,6 % (tesis de Roa, por confirmar) no son porcentajes de alumnos: la tabla V del estudio cuenta errores en varios problemas.
+- **RM3** pasó de hipótesis a parcial (fila corregida arriba).
+- La nota «Numeración, cuatro operaciones y potenciación: no encontramos estudios» ya no es del todo cierta: hay estudios cualitativos para decimales (BR14), el efecto de multiplicar (BR15) y la base por el exponente (BR21), sin cifras para nuestros ejemplos.
+- `catalogo/pruebas/aritmetica.json` (prueba del tema) guarda su propio respaldo por código y no se tocó (cambiarlo pide `npm run catalogo`, que escribe en `app/`). Allí `suma-descuentos` y `se-compensan` figuran como **documentado**, más alto que lo que sostiene la ficha BR07 y BR05: conviene bajarlos a parcial al integrar.
