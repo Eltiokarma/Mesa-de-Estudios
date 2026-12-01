@@ -3,6 +3,7 @@
  * logica-y-conjuntos.js. Fuente: docs/teoria/matriz/algebra.json (unidad 18), expediente teoria-152-unidades
  * (Álgebra: «una lista finita admite muchas reglas; se declara o justifica el modelo») y historia-ecuaciones
  * (pp. 57–68). Errores: TAL-* nuevos (hipótesis, rutinas/teoria-algebra.md); el de la ficha es TAL-TERMINO-CERO.
+ * AL34 (BA22, aₙ₊₁ leído como aₙ + 1; documentado) entra el 1 dic con la mesa er-rehacer.
  * Colores (regla 4): término aₙ naranja (c-o); índice n turquesa (c-i); suma Sₙ verde (c-d); límite L o el valor
  * al que se acerca rojo (c-h).
  * Ronda 2 (14 nov 2026): gesto directo en dos ideas (la última fila de la telescópica, el punto S₂ = 1 + r de la serie
@@ -198,8 +199,12 @@
               { id: 'c', texto: f(bien), correcta: true },
               { id: 'n', texto: f(a1 + m * d), error: 'TAL-N', siFuera: `Eso suma d ${m} veces; desde a₁ hasta a${sub(m)} hay ${m - 1} saltos.` },
               { id: 'sin-a1', texto: f(m * d), error: 'TAL-SIN-A1', siFuera: 'Eso olvida el primer término.' },
+              // Errores reales (1 dic, mesa er-rehacer): AL34 · BA22. Pasa delante de «m − 2 saltos» (TAL-N repetido,
+              // hipótesis), que queda de reserva. Si d = 1 coincide con la correcta y distintas() lo quita.
+              { id: 'indice', texto: f(a1 + (m - 1)), error: 'AL34', siFuera: `Bien: hasta a${sub(m)} hay ${m - 1} saltos. Pero cada salto suma d = ${f(d)}, no 1: pasar de aₙ a aₙ₊₁ sube el lugar en uno, no el valor.` },
+              // De reserva, si otra opción coincidió con la correcta.
               { id: 'geo', texto: f(a1 * d ** 2 === bien ? NaN : a1 + d * (m - 2)), error: 'TAL-N', siFuera: `Eso cuenta ${m - 2} saltos; son ${m - 1}.` },
-            ]),
+            ]).slice(0, 4),
             solucion: { texto: `Hay ${m - 1} saltos de ${f(d)} desde el primer término.`, ecuacion: [an(String(m)), ` = ${f(a1)} + ${m - 1} · ${d < 0 ? `(${f(d)})` : f(d)} = ${f(bien)}`] },
           };
         }
