@@ -119,7 +119,9 @@
           { id: 'c', texto: 'Depende de la regla: 16 o 14 son posibles', correcta: true },
           { id: 'g', texto: '16, sin duda', error: 'TAL-PATRON', siFuera: '16 sigue si se multiplica por 2. Si las diferencias crecen de 2 en 2, sigue 14.' },
           { id: 'd', texto: '14, sin duda', error: 'TAL-PATRON', siFuera: '14 sigue si las diferencias 2, 4 crecen de 2 en 2. Multiplicando por 2, sigue 16.' },
-          { id: 'pa', texto: '10', error: 'TAL-PA', siFuera: '10 sumaría 2, pero de 4 a 8 se sumó 4: no es aritmética.' },
+          // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-016): 10 no queda descartado; sumando 2 y 4 por turnos sale 2, 4, 8, 10. Lo que falla es
+          // asegurarlo sin conocer la regla.
+          { id: 'pa', texto: '10', error: 'TAL-PA', siFuera: '10 sale con alguna regla, como sumar 2 y 4 por turnos: 2, 4, 8, 10. Es posible, pero sin conocer la regla no se puede asegurar.' },
         ],
         dibujo: { datos: datos(false), estado: {} },
         revelar: { datos: datos(true), estado: {} },
@@ -826,7 +828,8 @@
     regla: {
       texto: 'Una serie converge si sus sumas parciales se acercan a un número. La geométrica con |r| < 1 suma a₁/(1 − r). Que los términos tiendan a 0 no basta.',
       ecuacion: [{ sub: ['S', '∞'] }, ' = ', { frac: [an('1'), '1 − r'] }, '   ·   ', { llave: ['|r| < 1'], nota: 'si no, no converge' }],
-      condicion: '|r| < 1. Con |r| ≥ 1 la geométrica no converge; la armónica tiene términos que tienden a 0 y no converge.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-017): con a₁ = 0 todos los términos son 0 y la suma es 0 para cualquier r.
+      condicion: 'a₁ no es 0 y |r| < 1. Con a₁ distinto de 0 y |r| ≥ 1, la geométrica no converge; la armónica tiene términos que tienden a 0 y no converge.',
     },
     // Así se resuelve (fase 2): la suma infinita de una geométrica, con el mismo sorteo de «Ahora tú» (converja o no) y las
     // sumas parciales de parciales().
