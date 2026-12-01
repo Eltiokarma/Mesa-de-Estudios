@@ -112,7 +112,9 @@
       opciones: [
         { id: 'c', texto: 'Iones: cationes hacia el cátodo y aniones hacia el ánodo', correcta: true },
         { id: 'electrones', texto: 'Los mismos electrones que salen del zinc', error: 'EC1', siFuera: 'Los electrones sí recorren el alambre. En un líquido no viajan sueltos: ahí se mueven iones.' },
-        { id: 'nada', texto: 'Nada: el puente solo separa los vasos', error: 'QM-PUENTE-PARED', siFuera: 'Separa las disoluciones, cierto. Pero sin el paso de iones el circuito queda abierto.' },
+        // Errores reales (1 dic, mesa er-rehacer): EC2 · BQ29 (y Şen y otros 2016, la variante de los aniones). Antes:
+        // «Nada: el puente solo separa los vasos» (QM-PUENTE-PARED, hipótesis).
+        { id: 'aniones-e', texto: 'Iones negativos que llevan los electrones hasta el cobre', error: 'EC2', siFuera: 'Es cierto que en el puente se mueven iones. Pero ningún ion carga electrones de un vaso al otro: los negativos van hacia el zinc, y los electrones solo viajan por el alambre.' },
         { id: 'negativos', texto: 'Solo los iones negativos', error: 'EC5', siFuera: 'Los aniones sí se mueven. Los cationes también, en sentido contrario.' },
       ],
       dibujo: { datos: Object.assign({}, pila('Zn', 'Cu').datos, { iones: false }), estado: {} },
