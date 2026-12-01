@@ -84,7 +84,8 @@
     // Lee (fase 2): base, exponente y la cuenta que se repite, sin comparar 2ˣ con x² (eso lo descubre en Predice).
     lee: {
       tarjetas: [
-        { titulo: 'Base y exponente', texto: ['En ', y, ' = ', { sup: [bb, x] }, ', la base ', bb, ' es el número que se repite y el exponente ', x, ' dice cuántas veces se multiplica. Con base 2 y exponente 3 sale 8.'],
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-010): contar factores vale solo con exponente entero positivo; 2⁻¹ o 4^(1/2) no cuentan factores.
+        { titulo: 'Base y exponente', texto: ['En ', y, ' = ', { sup: [bb, x] }, ', la base ', bb, ' es el número que se repite. Si el exponente ', x, ' es un entero positivo, dice cuántas veces se multiplica: con base 2 y exponente 3 sale 8. Con exponentes como −1 o 1/2 ya no se cuentan factores, pero la función también tiene valor: 2⁻¹ = 1/2.'],
           ecuacion: [{ sup: ['2', '3'] }, ' = 2 · 2 · 2 = 8'] },
         { titulo: 'Una cuenta que se repite', texto: 'En un laboratorio de Puno, un cultivo de bacterias puede duplicarse cada hora. Contar hora por hora es multiplicar otra vez por la misma base: eso describe una función exponencial.' },
         { titulo: 'Qué mirar al jugar', texto: ['Sube ', x, ' de uno en uno y anota cuánto cambia ', y, '. Compara el salto de cada paso con el anterior, y prueba también la base 1/2.'] },
@@ -384,8 +385,10 @@
     lee: {
       tarjetas: [
         { titulo: 'Interés sobre interés', texto: 'Si guardas S/ 100 en una caja de ahorros de Juliaca al 10 % anual, al año tienes S/ 110. Capitalizar es sumar ese interés al dinero, para que el año siguiente también gane interés.' },
-        { titulo: 'El año en partes', texto: 'El banco puede capitalizar una vez al año o en partes: cada semestre, cada mes o cada día. Con n partes, cada parte suma 1/n del interés anual sobre lo que ya hay.',
-          ecuacion: ['cada parte: × (1 + ', { frac: ['1', 'n'] }, ')'] },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-011): el factor de cada parte es 1 + r/n, con la tasa anual r. Con 10 % en semestres,
+        // S/ 100 llega a 100 · 1,05² = S/ 110,25; el × (1 + 1/n) de antes daba S/ 225. El 100 % (r = 1) llega en la tarjeta siguiente.
+        { titulo: 'El año en partes', texto: 'El banco puede capitalizar una vez al año o en partes: cada semestre, cada mes o cada día. Si la tasa anual r se reparte en n partes, cada parte multiplica lo que hay por 1 + r/n. Con 10 % en dos semestres, son dos veces × 1,05.',
+          ecuacion: ['cada parte: × (1 + ', { frac: ['r', 'n'] }, ')'] },
         { titulo: 'Qué mirar al jugar', texto: 'En el juego, S/ 1 gana 100 % al año. Elige cada vez más partes y fíjate cuánto gana el total en cada salto, no solo si sube.' },
       ],
     },
@@ -427,7 +430,8 @@
       ],
     },
     regla: {
-      texto: 'Con 100 % de interés en n partes, el capital se multiplica por (1 + 1/n)ⁿ. Al crecer n, ese factor se acerca a e ≈ 2,71828: no crece sin fin.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-011): «100 % anual repartido en n partes» dice de dónde sale el 1/n.
+      texto: 'Con 100 % de interés anual repartido en n partes, el capital se multiplica por (1 + 1/n)ⁿ. Al crecer n, ese factor se acerca a e ≈ 2,71828: no crece sin fin.',
       ecuacion: ['e = lím ', { llave: ['(1 + ', { frac: ['1', 'n'] }, ')', { sup: ['', 'n'] }], nota: 'factor del año', color: 'c-i' }, '   ·   ', 'e ≈ 2,71828'],
       condicion: 'n crece sin fin. ln es el logaritmo de base e y cumple las mismas propiedades que los demás logaritmos.',
     },
