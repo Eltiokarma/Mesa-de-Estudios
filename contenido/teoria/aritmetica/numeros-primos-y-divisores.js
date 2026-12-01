@@ -130,16 +130,19 @@
 
   // Ahora tú · tipo 0: ¿cuál de cuatro boletos lleva un número primo?
   const SIETES = [49, 77, 91, 119, 133];
-  const TRESES = [39, 51, 57, 69, 87, 93, 111];
+  // Errores reales (1 dic, mesa er-rehacer): AT-PRIMO-SUMA-CIFRAS · BR17 (Zazkis y Campbell, 1996a: «391 es primo porque
+  // 3 + 9 + 1 = 13 es primo»). Compuestos sin los factores 2, 3 ni 5 cuya suma de cifras es un primo. Reemplaza al
+  // múltiplo de 3 (AT-PRIMO-IMPAR, hipótesis, que sigue en el tipo 1).
+  const SUMA_PRIMA = [203, 209, 221, 247, 289, 319, 391];
   function casoCual(r) {
-    const p = r.de(primosHasta(97).filter(x => x > 40)), t = r.de(TRESES), s = r.de(SIETES);
-    const [a, b] = factores(t)[0][0] === 3 ? [3, t / 3] : [t, 1], [c] = [factores(s)[0][0]];
+    const p = r.de(primosHasta(97).filter(x => x > 40)), t = r.de(SUMA_PRIMA), s = r.de(SIETES);
+    const [a] = factores(t)[0], sc = [...String(t)].reduce((u, w) => u + Number(w), 0), [c] = [factores(s)[0][0]];
     return {
       pregunta: '¿Cuál de estos boletos de la rifa lleva un número primo?',
       datos: [D1.primo, D1.comp],
       opciones: opciones(p, [
         { id: 'uno', valor: 1, error: 'AT-PRIMO-UNO', siFuera: 'Buscar pocos divisores está bien. Pero el 1 tiene uno solo, y un primo necesita dos.' },
-        { id: 'tres', valor: t, error: 'AT-PRIMO-IMPAR', siFuera: `Que sea impar está bien, pero no basta: ${t} = ${a} × ${b}, también va en ${a} filas.` },
+        { id: 'suma', valor: t, error: 'AT-PRIMO-SUMA-CIFRAS', siFuera: `Sumar las cifras sirve para probar el 3 y el 9. Pero no dice si un número es primo: ${t} = ${a} × ${t / a}, aunque ${[...String(t)].join(' + ')} = ${sc} sea primo.` },
         { id: 'siete', valor: s, error: 'AT-PRIMO-SIETE', siFuera: `No es múltiplo de 2, 3 ni 5, es cierto. Pero ${s} = ${c} × ${s / c}.` },
       ]),
       solucion: { texto: `${p} solo cabe en una fila: sus divisores son 1 y ${p}.`, ecuacion: [String(p), ' = ', bas(1), ' × ', bas(p)] },
