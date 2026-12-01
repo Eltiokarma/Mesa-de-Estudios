@@ -51,7 +51,7 @@
  },
  "RV11": {
   "nombre": "Términos absolutos",
-  "respaldo": "hipotesis",
+  "respaldo": "parcial",
   "por_verificar": false
  },
  "RV12": {
@@ -146,7 +146,7 @@
  },
  "RV30": {
   "nombre": "Se elimina una oración con un dato nuevo pero pertinente",
-  "respaldo": "hipotesis",
+  "respaldo": "parcial",
   "por_verificar": false
  },
  "RV31": {
@@ -211,7 +211,7 @@
  },
  "RV43": {
   "nombre": "El resumen como lista",
-  "respaldo": "hipotesis",
+  "respaldo": "parcial",
   "por_verificar": false
  },
  "RV44": {
@@ -241,7 +241,7 @@
  },
  "RV49": {
   "nombre": "Se lee el mensaje al pie de la letra, sin la situación",
-  "respaldo": "hipotesis",
+  "respaldo": "parcial",
   "por_verificar": false
  },
  "RV50": {
@@ -381,7 +381,7 @@
  },
  "RVD11": {
   "nombre": "Se cambia la clase por otra del mismo tema",
-  "respaldo": "hipotesis",
+  "respaldo": "parcial",
   "por_verificar": false
  },
  "RVD12": {
@@ -466,8 +466,8 @@
  },
  "RVS5": {
   "nombre": "Se lee en sentido literal una expresión figurada",
-  "respaldo": "hipotesis",
-  "por_verificar": false
+  "respaldo": "parcial",
+  "por_verificar": true
  },
  "RVS6": {
   "nombre": "Se busca un sentido figurado donde el literal ya encaja",
@@ -476,8 +476,8 @@
  },
  "RVS7": {
   "nombre": "Se toma por significado una idea propia o un detalle cercano",
-  "respaldo": "hipotesis",
-  "por_verificar": false
+  "respaldo": "parcial",
+  "por_verificar": true
  },
  "RVS8": {
   "nombre": "Se lee la pista de contraste como si confirmara",

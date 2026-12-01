@@ -333,3 +333,56 @@ y RMP65. En la práctica van con un sufijo (RMP1-una-vez, RMP184-la-cota…).
 | RMP192 | Repartir el total entre las tarjetas y no entre las filas | nueva |
 | RMP193 | Olvidar el «÷ 2» de la suma de números seguidos | nueva |
 | RMP194 | En el multiplicativo, el centro por sí mismo dos veces en vez de tres | investigación (MUL) |
+
+## Actualización 1 dic 2026 (encargo 3, razonamiento matemático)
+
+Fuente: `docs/investigacion/encargo-3/B-errores-razonamiento-matematico.md` (fichas BM01 a BM19). Regla usada: un código
+sube a **parcial** cuando la ficha documenta el mismo razonamiento, aunque sea en otra población o con una transferencia
+corta (la definición de `nucleo/predicciones.js`: estudio indirecto o una sola fuente). Ninguno llega a **documentado**:
+ninguna ficha trae un porcentaje de ese error en esa tarea. Los porcentajes son de poblaciones extranjeras (salvo BM02) y
+no se presentan como de postulantes peruanos; una respuesta elegida no se toma por concepción estable.
+
+En los generadores, `fuente` apunta a este archivo (la prueba común de generadores exige que la fuente sea un archivo del
+repositorio); el autor queda en un comentario junto a la constante. Los códigos `RMT-…` y `RME…` de la teoría no llevan
+respaldo en el código: el que les toca queda anotado aquí.
+
+| Código | Error | Fuente nueva (ficha) | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `RM6` (ids `RM6-favorable`, `-a`, `-b`) | Contar con el caso de buena suerte y no con el peor caso | Méndez Olave y Guzmán Retamal (2016), *Bolema* 30 (BM10) | D-espejo; el paso al peor caso es transferencia | Chile, 8.º básico (13–14 años). Sin porcentaje | hipótesis → **parcial** en `rm-certezas` (también en `aritmetica-razonamiento-ideas-erroneas.md`). `RM6-no-se-sabe` no es ese error y sigue en hipótesis |
+| `RMP162` | Tomar un patrón visto en unos casos como regla probada | Wason (1960), *QJEP* 12 (BM07) | D; tarea 2-4-6, no sucesiones de examen | Reino Unido, 29 universitarios; 6 de 29 dieron con la regla sin anunciar antes una equivocada (no es tasa de este error) | hipótesis → **parcial** (`rm-induccion` y teoría de razonamiento inductivo) |
+| `RMP63` (solo el id `RMP63-sin-diagonal`) | Cumplir filas y columnas y olvidar las diagonales | Semanišinová y Trenkler (2006), *Discovering the Magic of Magic Squares* (BM06) | D-espejo; relato de aula con consigna abierta, conocimiento parcial | Eslovaquia, secundaria de 16–18 años; sin n ni porcentaje | id → **parcial** en `rm-arreglos`; el resto de `RMP63` sigue en hipótesis |
+| `RMP20` (id `-una-vuelta-mas`) y `RMP21` (id `-borde`); en la teoría, `RMT-FLU-3` | Dar la vuelta que la condición del bucle ya excluye | Lister y otros (2004), ITiCSE-WGR (BM19) | D; código, no diagramas de flujo (transferencia de representación) | Universitarios de siete países, 556 con los doce ítems; sin porcentaje para el diagrama | hipótesis → **parcial** (`rm-diagramas-flujo`; `RMT-FLU-3` en la teoría). `RMP20-una-vuelta-menos` sigue en hipótesis |
+| `RMP87` | Agregarle a la regla una explicación creíble que no dice | Evans, Barston y Pollard (1983), *Memory & Cognition* 11 (BM01) | D-espejo; sesgo de creencia en silogismos, aplicado a reglas condicionales | Reino Unido, universitarios; sin porcentaje trasladable | hipótesis → **parcial** (`rm-deduccion` y teoría de razonamiento deductivo) |
+| `AR13` (id `AR13-mcd`); en la teoría, `RMT-FRE-5` | Usar el MCD para la primera coincidencia de ciclos | Lestari y Nahdataeni (2022) (BM11; es la BR19 de aritmética) | D | Indonesia, 59 alumnos de 7.º; el patrón sale de un caso entrevistado; sin porcentaje | `AR13-mcd` sigue **parcial** (cambia su fuente en `rm-relojes`); `RMT-FRE-5`, que es el mismo error, queda **parcial** |
+| `RM1` | Invertir la comparación multiplicativa al simbolizar («4S = E») | Soneira, Bansilal y Govender (2021), *Pythagoras* 42 (BM15) | D | Sudáfrica (79) y España (211), futuros maestros | sigue **documentado** (aritmética); la ficha lo confirma. Lo usa la teoría de planteo de ecuaciones |
+| `RMT-REL-1` (teoría) | Dejar el horario quieto sobre la hora | Earnest, Gonzales y Plant (2018), *Journal of Numerical Cognition* 4 (BM09) | D; la ficha estudia ubicar agujas, el ángulo es transferencia | EE. UU., 48 alumnos de 2.º y 4.º; sin porcentaje del error | hipótesis → **parcial** (solo teoría) |
+| `RMT-MAX-1` (teoría) | Quedarse con un candidato que no cumple una condición | Wakhata y otros (2023) (BM13) | transferencia desde región factible en programación lineal | Uganda, 285 alumnos de grado 11 | hipótesis → **parcial** (solo teoría) |
+| `RMT-TRA-14` (teoría) | Dar el área cuando se pide el borde | Minedu (2017), informe ECE 2016, 2.º de secundaria (BM02) | I (interpretación oficial), prerrequisito; el informe ve la dirección contraria (suma de lados por área) | Perú, 2.º de secundaria; sin porcentaje | hipótesis → **parcial** (solo teoría). Geometría lleva la misma ficha como BG12 (`GE4`) |
+| `RME24` (teoría) | Tomar la simetría central por una reflexión en un eje | Moravcová y otros (2021) (BM16) | D | República Checa, escolares y universitarios; sin porcentaje conjunto | hipótesis → **parcial** (también en `razonamiento-espacial-ideas-erroneas.md`) |
+| `RMP72` | Quedarse con una suposición sin buscar la frase que la contradice | Valiña y otros (1995) (BM04) | transferencia lejana: tarjetas de Wason, no acertijos de verdades y mentiras | España, 384 alumnos de COU | **sigue en hipótesis**: la tarea es otra |
+
+**Contradicciones y avisos.**
+
+- `RM6-no-se-sabe` («no se puede saber con una sola extracción», en las cajas con rótulos errados) cuelga de RM6, pero su
+  razonamiento es el de `RMP78` (creer que no se deduce nada). No se cambió el id; queda en hipótesis.
+- La prueba del curso (`catalogo/pruebas/razonamiento-matematico.json`) llama `AR7-horario-quieto` al horario quieto,
+  como si fuera ilusión de linealidad. La ficha BM09 lo describe como otra estrategia (poner la aguja en el número). Lo
+  natural es el código de la teoría (`RMT-REL-1`), con respaldo parcial. También `RM6-favorable` sigue en hipótesis en esa
+  prueba. No se tocó el banco de la prueba (al cambiarlo hay que correr `npm run catalogo`, que escribe en `app/`): queda
+  para quien integre.
+
+**Errores documentados sin código todavía** (para que Gerson decida; no se agregaron opciones):
+
+| Ficha | Error | Fuente y población | Dónde encajaría |
+| --- | --- | --- | --- |
+| BM03 | Declarar imposible un orden porque falla el primero que se imaginó | Jahn, Knauff y Johnson-Laird (2007): Alemania, 24 universitarios; el 64 % de los errores en problemas de reordenar fueron «no» falsos (porcentaje de errores, no de alumnos) | ordenamiento-de-informacion, idea 1 «Ordenar en una fila» (opción «las pistas se contradicen»); vecino de `RMP78`, que es otro error |
+| BM05 | Tomar el norte por la parte de arriba de cualquier mapa | Schoon (1989): EE. UU., escolares de 5.º, 8.º y 11.º y adultos; sin porcentaje | traslados-y-puntos-cardinales, idea 1 «Lo caminado y dónde terminas» (un mapa girado) |
+| BM08 | Imponerse una restricción que la consigna no pone (no mover el signo con las cerillas) | Knoblich y otros (1999): Alemania, 20 universitarios; sin porcentaje | juegos-recreativos, idea 3 «Cerillas y cuadrados de todo tamaño» (igualdades con cerillas) |
+| BM12 | Propagar mal el giro de una polea por el avance de la cuerda | Hegarty y Sims (1994): EE. UU., 33 universitarios; sin porcentaje | ruedas-poleas-engranajes, idea 2 «La faja lleva el mismo borde»; vecino de `RME26`, que no sube porque la ficha excluye fajas cruzadas |
+| BM14 | Juzgar el equilibrio solo por el peso, sin la distancia al apoyo | Siegler (1976): EE. UU., 120 escolares de 5 a 17 años; sin porcentaje agregado | cortes-y-pesadas, idea 3 «Pesas en los dos platillos», solo si se agrega una balanza de brazos distintos (las de la unidad son de brazos iguales) |
+| BM17 | Leer en el sólido un ángulo medido en su desarrollo | Kondo y otros (2013): 28 alumnos de 7.º; sin porcentaje | rutas-y-visualizacion-espacial, idea 2 «Rutas por las aristas» o idea 3 «Dos vistas, varias pilas» |
+| BM18 | Ubicar una barra sin respetar la escala del eje | Agencia de Calidad de la Educación, TIMSS 2015: Chile, 8.º básico; el 53 % de las respuestas incorrectas analizadas | tablas-graficos-y-suficiencia, idea 1 «La altura depende del eje» (hoy sus distractores son de aumento absoluto y porcentual); vecino de `eje-truncado-sobrante-dibujado` de la prueba y de `RVG1` de verbal |
+
+Siguen sin evidencia específica (la ficha lo dice): parentescos, trazos eulerianos, orden circular, traslado de fichas,
+dominó, dados, adelantos y atrasos, bisiestos, campanadas, mínimo de extracciones o pesadas, cortes, rodamiento, conteo de
+rutas y suficiencia de datos.

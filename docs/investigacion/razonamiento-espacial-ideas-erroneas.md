@@ -215,3 +215,16 @@ La escena usa además RME170 (quitar una sola capa), RME172 (volumen en vez de b
 | RME138 | Usar el ángulo interior del pivote como ángulo de giro. |
 | RME139 | Tomar la región que barre un lado como un sector lleno. |
 | RME202 | Tomar 2π por vuelta sin multiplicar por el radio. |
+
+## Actualización 1 dic 2026 (encargo 3, razonamiento matemático)
+
+Del informe `docs/investigacion/encargo-3/B-errores-razonamiento-matematico.md`; el detalle del curso está en la sección
+del encargo 3 de `codigos-rm-procesos.md`.
+
+| Código | Error | Fuente nueva | Nivel | Población y porcentaje | Respaldo que quedó |
+| --- | --- | --- | --- | --- | --- |
+| `RME24` | Simetría central tomada por reflexión en un eje | Moravcová y otros (2021), tabla 6 (BM16) | D | República Checa, escolares y universitarios; sin porcentaje conjunto | hipótesis → **parcial** (solo lo usa la teoría de transformaciones de figuras) |
+| `RME26` | Olvidar que la faja cruzada y el contacto invierten el giro | Hegarty y Sims (1994) (BM12) | D-espejo | EE. UU., 33 universitarios | **sigue en hipótesis**: la ficha documenta errores al seguir una cadena de poleas con cuerda y advierte que no se extiende a fajas cruzadas |
+
+Sin código todavía: leer en el sólido un ángulo medido en su desarrollo (Kondo y otros, 2013, BM17; rutas y visualización
+espacial). El informe B no usa este catálogo como fuente empírica: sus hipótesis siguen siéndolo.
