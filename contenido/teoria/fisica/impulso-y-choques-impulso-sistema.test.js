@@ -312,7 +312,7 @@ test('impulso/sistema: predicciones, Mira y condiciones físicas estáticas', { 
   const vb = q(0).sub(q(1).mul(-3)).div(3);
   const mapas = [
     [imp, { c: fb, 'mismo-tiempo': fa, 'doble-fuerza': fa.mul(2), signo: fb.neg() }, 'N'],
-    [sis, { c: vb, 'misma-rapidez': q(-3).abs(), signo: vb.neg(), proporcional: q(3).mul(3) }, 'm/s'],
+    [sis, { c: vb, 'misma-rapidez': q(-3).abs(), signo: vb.neg(), 'cada-uno': q(0) }, 'm/s'],
   ];
   for (const [idea, mapa, unidad] of mapas) {
     const opciones = idea.predice.opciones; assert.equal(opciones.filter(o => o.correcta).length, 1);

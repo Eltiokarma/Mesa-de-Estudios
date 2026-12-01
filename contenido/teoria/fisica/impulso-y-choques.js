@@ -1441,7 +1441,8 @@
           { id: 'c', texto: `${icFmt(icSisPredVB)} m/s`, correcta: true },
           { id: 'misma-rapidez', texto: '3 m/s', error: 'IC-PRED-IGUALES', siFuera: 'Bien usar sentidos opuestos, pero copiaste la rapidez de A sin tener en cuenta que B tiene el triple de masa.' },
           { id: 'signo', texto: `${icFmt(-icSisPredVB)} m/s`, error: 'IC-PRED-SENTIDO', siFuera: 'Bien el módulo, pero pusiste a los dos carritos hacia la izquierda, y así el total ya no sería cero.' },
-          { id: 'proporcional', texto: '9 m/s', error: 'IC-PRED-PROPORCIONAL', siFuera: 'Bien comparar las masas, pero multiplicaste 3 por 3 en vez de dividir. Así sale 9 m/s.' },
+          // Errores reales (1 dic, mesa er-rehacer): M1 · BF15. Reemplaza «9 m/s» (IC-PRED-PROPORCIONAL, hipótesis).
+          { id: 'cada-uno', texto: '0 m/s', error: 'M1', siFuera: 'Bien pensar que la cantidad de movimiento se conserva, pero se conserva la del sistema, no la de cada carrito. A ganó −3 kg·m/s, así que B gana +3 kg·m/s y el total sigue en cero.' },
         ],
         coincide: 'B sale hacia la derecha y más despacio que A: con sus 3 kg, compensa el movimiento de A, que tiene menos masa.',
       },
