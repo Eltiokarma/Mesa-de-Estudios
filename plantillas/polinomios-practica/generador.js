@@ -34,7 +34,8 @@
  * Datos (contrato, punto 13): las definiciones y propiedades que se usan (semejantes, P(k), grado, completo, idénticos,
  * xᵐ · xⁿ = xᵐ⁺ⁿ, P(1) y P(0)); nunca el paso hecho ni la respuesta.
  * Errores: los códigos de la teoría (PO de plantillas/polinomios/, hipótesis del proyecto; AL16, de
- * docs/investigacion/algebra-funciones-ideas-erroneas.md; los TAL-*, hipótesis de diseño de la teoría). De todos los
+ * docs/investigacion/algebra-funciones-ideas-erroneas.md; los TAL-*, hipótesis de diseño de la teoría,
+ * salvo TAL-NO-SEMEJ, TAL-SUMA-POT y TAL-RESTA-PRIMERO, parciales desde el encargo 3). De todos los
  * errores de un problema van 3 o 4, elegidos para que la correcta no sea la central ni, si es un número, un extremo. Cada
  * explicación empieza por lo que el alumno hizo bien y muestra lo que da su error; ninguna nombra una letra.
  * La práctica no repite ninguna Predice de la unidad: ni 2xy + 3yx, ni 2x² + 3x + 4 con losetas de 1 dm, ni
@@ -87,7 +88,12 @@
   const Tp = t => v('P', t), Tq = t => v('Q', t), Tx = t => v('X', t), Tr = t => v('R', t);
 
   // ---- Errores: el respaldo sale del código ----
-  const RESPALDO = { AL16: ['parcial', INV] };
+  // Encargo 3 (1 dic 2026): fichas de docs/investigacion/encargo-3/B-errores-algebra.md, resumidas en el catálogo.
+  // TAL-NO-SEMEJ y TAL-SUMA-POT: juntar términos sumando coeficientes y exponentes (ficha BA09); TAL-RESTA-PRIMERO:
+  // el signo o el factor alcanza solo al primer sumando (ficha BA10). Análisis del SIMCE chileno sin cifra
+  // (Agencia de Calidad de la Educación, 2017): parcial.
+  const BA = 'docs/investigacion/algebra-funciones-ideas-erroneas.md';   // sección «Actualización 1 dic 2026 (encargo 3)»
+  const RESPALDO = { AL16: ['parcial', INV], 'TAL-NO-SEMEJ': ['parcial', BA], 'TAL-SUMA-POT': ['parcial', BA], 'TAL-RESTA-PRIMERO': ['parcial', BA] };
   const de = id => RESPALDO[id] || (/^PO\d/.test(id) ? ['hipotesis', ESC] : ['hipotesis', TEO]);
   function e(id, texto, explicar) { const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }
