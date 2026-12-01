@@ -211,3 +211,4 @@ contra los límites semanales de los planes.
 | errores reales (geometría y trigonometría) | respaldo con el informe B | 319 043 | 12 min | 82 herramientas |
 | errores reales (razonamiento) | respaldo con el informe B | 264 152 | 12 min | 74 herramientas |
 | errores reales (aritmética y álgebra) | respaldo con el informe B | ver informe | — | — |
+| auditoría conceptual (álgebra, encargo 4) | aplicar el informe A de ChatGPT | ver informe | — | — |
