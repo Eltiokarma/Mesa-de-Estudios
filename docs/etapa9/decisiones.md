@@ -78,3 +78,23 @@ Nomenclatura, Mol) en verificación.
 - `herramientas/capturas-teoria.js`: subir la espera de las tarjetas de Ejemplos (20 s no alcanza con la máquina
   cargada).
 - Pasada del redactor por las unas 40 unidades cerradas que quedan.
+
+## Decisiones de la mesa (delegado, desde el 1 dic)
+
+### d1-completo · Qué es un polinomio «completo» (1 dic 2026)
+
+- **Decisión.** Un polinomio de grado n es completo si tiene todos sus términos con coeficiente distinto de 0, desde
+  xⁿ hasta el término independiente; por eso tiene n + 1 términos. La app lo presenta como convención propia
+  («Aquí llamamos completo…»), no como ley del examen ni como uso de todas las universidades.
+- **Fuente.** `docs/investigacion/encargo-5/A-convenciones.md`, ficha A-CONV-001 y sección A1. Los materiales
+  atribuidos a CEPREUNA y CEPREUNMSM apoyan esta lectura, pero son copias de terceros; el manual de Carena, alojado
+  por CEPRE-UNI, llama completo a la escritura con ceros. No hay una clave oficial que zanje el caso del coeficiente 0.
+- **El otro procedimiento** (poner 0 en las potencias que faltan, como en Ruffini y Horner) se llama «escribir con
+  ceros»: cuenta casillas, ordena la cuenta y no vuelve completo al polinomio.
+- **Ningún ejercicio** depende del caso dudoso: un polinomio con término independiente 0 al que se llame completo.
+- **Dónde se aplicó:** `algebra.polinomios`, idea `completo-ordenado` (aprendizaje, predicción, Mira, regla, «Así se
+  resuelve», «Ahora tú», tres ejemplos, glosario y «En el mundo»); `plantillas/polinomios-practica` (generador y
+  papel); `plantillas/polinomios/papel.json` (p4 y p10). `algebra.division-de-polinomios` y `algebra.factorizacion` no
+  decían «completar el polinomio» en el otro sentido.
+- **Queda abierta:** se vuelve a decidir si aparece una fuente oficial descargada del sitio de la institución (un
+  temario, un material de CEPRE o una clave de examen) que defina «completo» de otra manera.
