@@ -18,8 +18,8 @@
  *
  * Datos (punto 13; molde §4): una línea por dato, las mismas de la teoría, nunca el paso hecho. Notación de la unidad:
  * m∠A; x sin «°»; «arco AB» en palabras; r₁ ≥ r₂. Colores: lo pedido y su resultado en violeta, solo en la solución.
- * Errores (hipótesis de aula, salvo GE11, GE12, GE15 y GE16 del informe; docs/investigacion/geometria-ideas-erroneas.md,
- * «Circunferencia (19 nov)»). Ninguna explicación nombra una alternativa por su letra; cada una empieza por lo que el
+ * Errores (hipótesis de aula, salvo GE11 y GE12, parciales; GE15 y GE16 son hipótesis del informe;
+ * docs/investigacion/geometria-ideas-erroneas.md, «Circunferencia (19 nov)»). Ninguna explicación nombra una alternativa por su letra; cada una empieza por lo que el
  * alumno hizo bien. Cuentas comprobadas con un script aparte (casos.json, «verificacion») y en generador.test.js.
  */
 (function (root, fabrica) {
@@ -34,8 +34,10 @@
   const f = x => P.formatear(x, 2);
   const gr = x => `${f(x)}°`;
   const cm = x => `${f(x)} cm`;
-  const RESP = new Set(['GE11', 'GE12', 'GE15', 'GE16']);
-  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESP.has(id) ? 'parcial' : 'hipotesis', fuente: null });
+  // GE15 y GE16 estaban como parcial, pero el informe los lista en «Lo que no tiene respaldo»: vuelven a hipótesis
+  // (encargo 3, 1 dic 2026). GE11 y GE12 siguen parcial, ahora con su fuente.
+  const RESP = new Set(['GE11', 'GE12']);
+  const er = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: RESP.has(id) ? 'parcial' : 'hipotesis', fuente: RESP.has(id) ? 'docs/investigacion/geometria-ideas-erroneas.md' : null });
   const TERNOS = [[5, 3, 4], [10, 6, 8], [13, 5, 12], [15, 9, 12], [17, 8, 15], [20, 12, 16], [25, 7, 24], [25, 15, 20], [26, 10, 24], [29, 20, 21], [30, 18, 24], [34, 16, 30], [39, 15, 36], [41, 9, 40], [50, 14, 48], [50, 30, 40]];
 
   const D = {
