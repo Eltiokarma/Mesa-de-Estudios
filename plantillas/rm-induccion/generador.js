@@ -20,7 +20,7 @@
  *   filaImpares(k), filaPascal(k), cuadrado(cifras), sumaCifras(s), toca(ciclo, k, pre), unidades(a, b, N), primo(x),
  *   primerFallo(f, desde), resolver(_datos).
  *
- * Errores (docs/investigacion/codigos-rm-procesos.md, «Razonamiento inductivo»; todos hipótesis salvo RM2, parcial):
+ * Errores (docs/investigacion/codigos-rm-procesos.md, «Razonamiento inductivo»; todos hipótesis salvo RM2 y RMP162, parciales):
  *   RM2 objeto entero (el doble del caso mitad) · RMP1 contar dos veces lo compartido · RMP26 no descontar lo de antes del
  *   ciclo · RMP27 el residuo leído uno de más o de menos · RMP86 crecimiento lineal supuesto · RMP160 sin lo de la figura 1
  *   · RMP161 el lugar corrido · RMP162 el patrón visto como regla · RMP163 sumar lo último que creció · RMP164 la otra
@@ -40,7 +40,10 @@
   const UNIDAD = 'razonamiento-matematico.razonamiento-inductivo';
   const RM2F = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
   const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: id.startsWith('RM2') ? 'parcial' : 'hipotesis', fuente: id.startsWith('RM2') ? RM2F : null });
-  const ht = (id, clave, texto, explicacion) => ({ id, clave, texto, explicacion, respaldo: 'hipotesis', fuente: null });
+  // RMP162 (el patrón visto en unos casos tomado como regla): parcial desde el encargo 3 (1 dic 2026, ficha BM07).
+  // Wason (1960), QJEP 12 (Reino Unido, universitarios; tarea 2-4-6); la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const RMP162F = 'docs/investigacion/codigos-rm-procesos.md';
+  const ht = (id, clave, texto, explicacion) => ({ id, clave, texto, explicacion, respaldo: id.startsWith('RMP162') ? 'parcial' : 'hipotesis', fuente: id.startsWith('RMP162') ? RMP162F : null });
   const f = x => P.formatear(x, 0);
   const v = P.v;
   const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
