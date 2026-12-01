@@ -38,7 +38,7 @@
   const svg = `<svg viewBox="0 0 520 402" width="520" height="402" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="392" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', false, '10 L', ['Diez veces más largo:', 'diez veces más agua'])}
-    ${panel(260, 'Lo que se mide', true, '1000 L', ['Diez veces más largo:', 'mil veces más agua'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', true, '1000 L', ['Diez veces más largo:', 'mil veces más agua'])}
   </svg>`;
 
   return {
@@ -60,10 +60,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos cajas iguales de 1 m de lado. Lo que predice la cuenta de multiplicar por diez: adentro caben 10 litros, una fila de diez cubitos de un litro. Lo que se mide: la caja llena guarda 1000 litros, mil veces el litro.',
+      alt: 'Dos cajas iguales de 1 m de lado. Lo que predice la cuenta de multiplicar por diez: adentro caben 10 litros, una fila de diez cubitos de un litro. Lo que se calcula: la caja llena guarda 1000 litros, mil veces el litro.',
     },
     pregunta: 'Si en una caja de 1 m de lado caben 1000 litros, ¿cuántos litros crees que cabrían en una caja de 2 m de lado?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Un volumen no crece como un largo: una caja diez veces más larga, ancha y alta guarda mil veces más agua, y por eso un metro cúbico son 1000 litros y no 10.',
       alcance: 'Parcial (núcleo: una cantidad se puede expresar en unidades distintas sin cambiar de tamaño; cómo cambia un volumen al cambiar de escala). El análisis dimensional formal no entra en PISA.',
       choque: 'Un metro son diez veces 10 cm, así que la cuenta lineal da 10 litros en un metro cúbico; se miden 1000 litros.',

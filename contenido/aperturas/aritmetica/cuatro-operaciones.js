@@ -65,6 +65,8 @@
     },
     pregunta: 'Con las lecturas 9870 y 0125, ¿cuántos kWh contó el medidor hasta volver a 0000, y cuántos después?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Antes de restar dos lecturas hay que saber qué cuentan: si un contador da la vuelta y vuelve a ceros, la resta de siempre da un consumo imposible.',
       alcance: 'Sí, deducción propia (cantidad: operar con sentido y juzgar si un resultado es razonable en su contexto).',
       choque: 'La resta de las lecturas predice un consumo negativo o de 9745 kWh, y el recibo cobra 255 kWh.',

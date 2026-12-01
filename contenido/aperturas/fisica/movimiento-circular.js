@@ -37,7 +37,7 @@
   const svg = `<svg viewBox="0 0 520 342" width="520" height="342" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="332" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [0, 15, 30], ['La rueda gira', 'hacia adelante'])}
-    ${panel(260, 'Lo que se mide', [0, 0, 0], ['La rueda sale', 'igual en cada foto'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', [0, 0, 0], ['La rueda sale', 'igual en cada foto'])}
   </svg>`;
 
   return {
@@ -60,10 +60,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Tres fotos seguidas de la misma rueda de cinco rayos, tomadas cada 1/30 de segundo. Lo que predice la idea de que el video muestra el giro: los rayos aparecen cada vez más girados hacia adelante. Lo que se mide: los rayos salen en la misma posición en las tres fotos, y la rueda parece quieta.',
+      alt: 'Tres fotos seguidas de la misma rueda de cinco rayos, tomadas cada 1/30 de segundo. Lo que predice la idea de que el video muestra el giro: los rayos aparecen cada vez más girados hacia adelante. Lo que se calcula: los rayos salen en la misma posición en las tres fotos, y la rueda parece quieta.',
     },
     pregunta: 'Si el auto va un poco más lento, y entre foto y foto cada rayo no alcanza a llegar al lugar de su vecino, ¿hacia dónde crees que parecerá girar la rueda en el video?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Un video no muestra el giro entero sino fotos sueltas: si entre foto y foto la rueda gira justo lo que separa dos rayos, en el video parece quieta.',
       alcance: 'Parcial (núcleo: qué cambia y en qué intervalo; un fenómeno periódico observado a intervalos fijos). El radián y la aceleración centrípeta no entran en PISA.',
       choque: 'Una rueda que da 6 vueltas por segundo tendría que verse girando rápido; en el video, a 30 fotos por segundo, sale quieta.',

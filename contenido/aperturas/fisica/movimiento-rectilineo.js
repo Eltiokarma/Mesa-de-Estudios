@@ -61,6 +61,8 @@
     },
     pregunta: 'Si en un trueno cuentas 12 s y, unos minutos después, en el siguiente cuentas 6 s, ¿crees que el segundo rayo cayó más cerca o más lejos de ti que el primero, y cuántos kilómetros?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Como el sonido avanza lo mismo en cada segundo, unos 340 m, contar los segundos entre el destello y el trueno dice a qué distancia cayó el rayo: unos 3 s por cada kilómetro.',
       alcance: 'Parcial (núcleo: qué cambia, respecto de qué y en qué intervalo; una rapidez constante convierte un tiempo en una distancia).',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición, más lejos más espera, es correcta; lo medido la vuelve útil, porque la espera crece pareja, 3 s a 1 km y 9 s a 3 km, y contar segundos da la distancia.',

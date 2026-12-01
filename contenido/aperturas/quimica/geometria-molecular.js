@@ -69,6 +69,8 @@
     },
     pregunta: 'Si la forma de la molécula de agua es lo que deja huecos en el hielo, ¿crees que su oxígeno y sus dos hidrógenos van en línea recta o forman un ángulo?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'La forma de una molécula decide cómo se comporta una sustancia: por la forma de la molécula de agua, el hielo queda con huecos y flota.',
       alcance: 'Parcial (núcleo: la estructura de las partículas explica una propiedad que se ve; la teoría de repulsión de regiones y la hibridación no entran en PISA).',
       choque: 'Los sólidos suelen ser más apretados que su líquido y se hunden en él, como la parafina; el hielo ocupa 9 % más que el agua y flota.',

@@ -70,6 +70,8 @@
     },
     pregunta: 'Si en el recipiente cerrado la balanza marca lo mismo antes y después, ¿de dónde crees que sacó la virulana los gramos que ganó al quemarse?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'En una reacción química la materia no aparece ni desaparece: se reacomoda en sustancias nuevas, y por eso lo que pesa más o menos después es porque algo entró o salió.',
       alcance: 'Parcial (núcleo del informe PISA para estequiometría: conservación y límites del sistema; el balance de ecuaciones y las redox no entran en PISA).',
       choque: 'Lo quemado pesa menos (leña, vela, papel); la virulana quemada pesa más, y en un frasco cerrado el total no cambia.',

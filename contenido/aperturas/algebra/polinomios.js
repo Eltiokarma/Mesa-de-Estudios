@@ -76,6 +76,8 @@
     },
     pregunta: 'Si el auto va a 150 km/h, ¿cuál de los dos tramos crees que será más largo, el que recorre antes de frenar o el que recorre frenando?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Una cantidad hecha de partes que crecen distinto no se duplica ni se cuadruplica entera: al doble de velocidad, un auto necesita casi el triple de distancia para detenerse, porque el tramo frenando crece mucho más rápido que el tramo antes de frenar.',
       alcance: 'Parcial (núcleo: cambio y relaciones, elegir entre un modelo lineal y uno que no lo es; el lenguaje de polinomios, términos y grados es formalismo). Deducción propia con el marco de Matemática 2022.',
       choque: 'La regla de tres predice 56 m a 100 km/h, el «crece con el cuadrado» predice 112 m, y el auto necesita unos 83 m.',

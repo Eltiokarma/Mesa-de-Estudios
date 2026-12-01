@@ -39,7 +39,7 @@
   const svg = `<svg viewBox="0 0 520 404" width="520" height="404" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="394" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 2, '2 m', ['Mitad del giro:', 'mitad de altura'])}
-    ${panel(260, 'Lo que se mide', 4 * Math.SQRT1_2, '2,8 m', ['Mitad del giro:', '2,8 m de los 4 m'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 4 * Math.SQRT1_2, '2,8 m', ['Mitad del giro:', '2,8 m de los 4 m'])}
   </svg>`;
 
   return {
@@ -62,10 +62,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales de una barrera de 4 m vista de lado, a mitad de su giro entre echada y parada. Lo que predice el reparto: la punta subió la mitad, 2 m, y la marca queda por debajo de la punta. Lo que se mide: la punta está a 2,8 m sobre el eje.',
+      alt: 'Dos dibujos iguales de una barrera de 4 m vista de lado, a mitad de su giro entre echada y parada. Lo que predice el reparto: la punta subió la mitad, 2 m, y la marca queda por debajo de la punta. Lo que se calcula: la punta está a 2,8 m sobre el eje.',
     },
     pregunta: 'Cuando la barrera ya está casi parada, ¿crees que su punta sube mucho o casi nada con cada pequeño giro que le falta?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'La punta de un brazo que gira no sube a la par del ángulo: con la mitad del giro ya pasó de la mitad de la altura, y en la segunda mitad sube mucho menos.',
       alcance: 'Parcial (deducción propia con el marco de Matemática 2022: espacio y forma, relaciones en un triángulo rectángulo en un contexto real; las razones como herramienta de cálculo no son el núcleo de PISA).',
       choque: 'El reparto predice que a mitad del giro la punta subió 2 m, y está a unos 2,8 m de los 4 m.',

@@ -41,7 +41,7 @@
   const svg = `<svg viewBox="0 0 520 384" width="520" height="384" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="374" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', '200 m²', ['Mismos linderos:', 'misma área'])}
-    ${panel(260, 'Lo que se mide', '140 m²', ['Mismos linderos:', 'otra área'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', '140 m²', ['Mismos linderos:', 'otra área'])}
   </svg>`;
 
   return {
@@ -60,10 +60,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con las mismas dos chacras de linderos de 20 m, 10 m, 20 m y 10 m: una con esquinas rectas y otra inclinada. Lo que predice: las dos tienen 200 m². Lo que se mide: la de esquinas rectas tiene 200 m² y la inclinada, 140 m².',
+      alt: 'Dos dibujos con las mismas dos chacras de linderos de 20 m, 10 m, 20 m y 10 m: una con esquinas rectas y otra inclinada. Lo que predice: las dos tienen 200 m². Lo que se calcula: la de esquinas rectas tiene 200 m² y la inclinada, 140 m².',
     },
     pregunta: 'Al partir la chacra en dos triángulos con la diagonal, ¿por qué crees que la chacra ya no puede inclinarse sin estirar algún lindero o la diagonal?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Los cuatro linderos de una chacra no deciden su forma ni su área, y por eso se mide también una diagonal, que la parte en dos triángulos que ya no pueden cambiar de forma.',
       alcance: 'Parcial, por deducción propia (espacio y forma; medida: qué datos determinan una figura).',
       choque: 'Con los mismos linderos de 20 m, 10 m, 20 m y 10 m, una chacra tiene 200 m² y la otra, 140 m².',

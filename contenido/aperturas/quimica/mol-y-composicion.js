@@ -63,6 +63,8 @@
     },
     pregunta: '¿Crees que el cobre de una mina de Arequipa y el de una mina de Apurímac tendrían el mismo 63,55 de la tabla, si cada uno trae sus dos clases de átomo revueltas?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'El número de la tabla periódica no es la masa de un átomo, sino la de la mezcla de átomos que trae un elemento en la naturaleza, y con esas masas se cuentan átomos pesando.',
       alcance: 'Parcial (núcleo del informe PISA para estequiometría: proporción y cantidad; el mol como unidad no entra en PISA). Deducción propia.',
       choque: 'Si la masa de un átomo es casi un entero (protones más neutrones), la tabla debería decir 63 o 65; dice 63,55, que no es la masa de ningún átomo de cobre.',

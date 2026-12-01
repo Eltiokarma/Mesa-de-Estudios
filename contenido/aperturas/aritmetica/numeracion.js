@@ -79,6 +79,8 @@
     },
     pregunta: 'En la calculadora, 975 es un número como cualquier otro. ¿Por qué crees que en un reloj nunca vas a ver las 9:75?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Una cifra no vale lo mismo en todas partes: en el reloj, 60 minutos forman una hora, y por eso las horas no se restan como los números de siempre.',
       alcance: 'Parcial, deducción propia (cantidad: el valor de posición y los sistemas que agrupan distinto, como el reloj).',
       choque: 'La resta 1010 − 950 predice 60 minutos de recreo y el reloj mide 20.',

@@ -75,6 +75,8 @@
     },
     pregunta: 'Con la misma cartulina de 20 cm de lado, ¿crees que algún corte dará una caja de un litro, es decir, de 1000 cm³?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Una misma pregunta, como qué corte da una caja de medio litro, puede tener más de una respuesta correcta, y quien se detiene en la primera se pierde las otras.',
       alcance: 'Parcial (núcleo: modelar una situación y ver cuántas soluciones tiene; las relaciones de Vieta, las raíces racionales y las conjugadas son formalismo). Deducción propia con el marco de Matemática 2022.',
       choque: 'La idea de «corte más grande, más capacidad» predice un solo corte para medio litro y hay dos: 5 cm y unos 1,9 cm.',

@@ -46,7 +46,7 @@
       ${rotulo(cx + 40, 98, ['banco y robótica'], '--c-i')}
       ${pie(cx, ['Banco y robótica:', 'más probable'])}`;
   };
-  // Lo que se mide: quien dicta robótica y trabaja en un banco está dentro del grupo del banco.
+  // Lo que se deduce: quien dicta robótica y trabaja en un banco está dentro del grupo del banco.
   const mide = x0 => {
     const cx = x0 + 130, cy = 186, R = 100, sx = cx + 24, sy = 200, sr = 44;
     const enSub = (x, y) => (x - sx) ** 2 + (y - sy) ** 2 <= (sr - 6) ** 2;
@@ -84,6 +84,8 @@
     },
     pregunta: 'Tu amiga apuesta a que Rosa trabaja en un banco y dicta robótica, y tú, a que trabaja en un banco. ¿Hay algún caso en que ella gane la apuesta y tú la pierdas?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Lo que encaja con una historia no es lo más seguro: un grupo que cumple dos condiciones siempre cabe dentro del que cumple una sola, así que nunca puede ser más probable.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: razonamiento matemático e incertidumbre; la lógica formal de la unidad, los cuadros de doble entrada y el parentesco no son contenido PISA).',
       choque: 'La historia de Rosa hace elegir «banco y robótica» como más probable, y ese grupo cabe dentro de «banco»: no puede ser mayor.',
@@ -93,7 +95,7 @@
         'El caso de Rosa es propio (la persona, la UNI y los oficios), hecho para que el alumno lo reconozca; no es el del experimento, que usaba a «Linda», cajera de banco y feminista. El texto lo dice: «con otra persona y otras opciones».',
       ],
       notas: [
-        'La figura dibuja cada opción como un grupo de personas: en «Lo que predice», el tamaño del grupo es lo probable que se siente; en «Lo que se mide», es el grupo real. Así el choque se ve sin números de probabilidad.',
+        'La figura dibuja cada opción como un grupo de personas: en «Lo que predice», el tamaño del grupo es lo probable que se siente; en «Lo que se deduce», es el grupo real. Así el choque se ve sin números de probabilidad.',
         'La pregunta se puede responder con la figura: no hay ningún caso, porque si gana ella (banco y robótica), Rosa trabaja en un banco y también gana el alumno. Abre la idea de la unidad sin decirla: una conclusión es segura cuando vale en todos los casos.',
         'Para Gerson: el párrafo 3 dice por qué la segunda opción no puede ser mayor (el grupo cabe dentro del otro). Es la salida del choque y lo que sostiene seLleva; no adelanta la regla de los aros (idea 3) ni ningún «Ningún… es…».',
         'El parentesco, que también es de la unidad, no aparece en la apertura: forzarlo en el mismo choque lo volvía otro tema.',

@@ -64,6 +64,8 @@
     },
     pregunta: 'El azúcar está hecho de tres no metales (carbono, hidrógeno y oxígeno), y la sal, de un metal y un no metal. ¿Crees que eso tenga que ver con la forma en que se unen sus átomos?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Dos sustancias que se ven iguales pueden tener sus átomos unidos de maneras muy distintas, y esa manera de unirse decide cosas como la temperatura a la que se derriten.',
       alcance: 'Parcial (núcleo: explicar una propiedad que se ve con la manera en que se unen las partículas; los tipos de enlace y las estructuras de Lewis no entran en PISA). Deducción propia.',
       choque: 'El azúcar y la sal se ven casi iguales y se disuelven igual; en la sartén el azúcar se derrite hacia los 186 °C y la sal sigue sólida hasta 801 °C.',

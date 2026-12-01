@@ -58,7 +58,7 @@
   const svg = `<svg viewBox="0 0 520 386" width="520" height="386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="376" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', false, ['Misma media vuelta:', 'salen parejos'])}
-    ${panel(260, 'Lo que se mide', true, ['La calle 8 sale', '26 m adelante'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', true, ['La calle 8 sale', '26 m adelante'])}
   </svg>`;
 
   return {
@@ -80,10 +80,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales de la curva de una pista atlética vista desde arriba, con la calle 1 por dentro y la calle 8 por fuera, y la meta al final de la recta. Lo que predice la media vuelta igual para todos: los dos corredores salen de la misma línea. Lo que se mide: el de la calle 8 sale unos 26 m más adelante sobre su curva.',
+      alt: 'Dos dibujos iguales de la curva de una pista atlética vista desde arriba, con la calle 1 por dentro y la calle 8 por fuera, y la meta al final de la recta. Lo que predice la media vuelta igual para todos: los dos corredores salen de la misma línea. Lo que se calcula: el de la calle 8 sale unos 26 m más adelante sobre su curva.',
     },
     pregunta: 'Si la curva diera solo un cuarto de vuelta en vez de media, ¿cuántos metros de ventaja crees que necesitaría el corredor de la calle 8?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'En una curva, el camino de afuera es más largo aunque gire lo mismo, y crece con la distancia al centro: por eso en la pista el corredor de la calle de afuera sale adelante.',
       alcance: 'Parcial (deducción propia con el marco de Matemática 2022: espacio y forma, medir un camino curvo; las fórmulas del arco y del sector en radianes no entran en PISA).',
       choque: 'Con la misma media vuelta, todos deberían salir de la misma línea, y el de la calle 8 sale unos 26 m adelante del de la calle 1.',

@@ -67,6 +67,8 @@
     },
     pregunta: 'La misma llama calienta por igual al sodio de la sal y al elemento que da el verde del castillo. ¿Qué crees que tienen distinto por dentro esos átomos para dar colores distintos?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Cada elemento da en una llama su propio juego de colores de luz, como una firma que sirve para reconocerlo, y esa firma sale de cómo está armado su átomo por dentro.',
       alcance: 'Parcial (núcleo: una evidencia que se ve, el color de la llama, sirve para reconocer elementos y obliga a pensar en la estructura de algo que no se ve; los modelos atómicos y los números cuánticos no entran en PISA).',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición «cada elemento da su color» es correcta y se muestra aplicada (castillo, prueba de llama, helio en el Sol); la pregunta abierta es qué hay dentro del átomo que fija esa firma.',

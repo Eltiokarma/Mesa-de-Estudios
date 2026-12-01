@@ -37,7 +37,7 @@
   const svg = `<svg viewBox="0 0 520 344" width="520" height="344" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="334" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [7, 7, 7], ['El mismo metro:', 'la misma mayólica'])}
-    ${panel(260, 'Lo que se mide', [7, 9, 11], ['El mismo metro:', 'cada vez más'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', [7, 9, 11], ['El mismo metro:', 'cada vez más'])}
   </svg>`;
 
   return {
@@ -61,6 +61,8 @@
     },
     pregunta: 'Si un cuarto que ya mide 8 m de lado se agranda a 9 m, ¿cuánta mayólica extra crees que pedirá el maestro?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Al agrandar un cuadrado, lo que se agrega depende de lo grande que ya era: el mismo metro de lado pide 7 m² en un cuarto de 3 m, 9 m² en uno de 4 m y más todavía en uno más grande.',
       alcance: 'Parcial (núcleo: relaciones entre medidas y el cambio de un área; la identidad algebraica es formalismo). Deducción propia con el marco de Matemática 2022.',
       choque: 'La idea de que el mismo metro pide la misma mayólica predice 7 m² extra cada vez, y el maestro pide 7 m², 9 m² y 11 m² en los metros siguientes.',

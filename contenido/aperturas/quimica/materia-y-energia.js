@@ -77,6 +77,8 @@
     },
     pregunta: 'El agua de mar y el agua del caño se ven igual de transparentes en un vaso. Si dejas secar al sol un platito de cada una, ¿cuál crees que dejará más polvo blanco, y por qué?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Mirar un material no basta para saber si es una sola sustancia: el agua de Maras y la del caño se ven puras y llevan sales disueltas, que quedan a la vista cuando el agua se evapora.',
       alcance: 'Sí en el núcleo (Ciencias PISA: explicar un fenómeno con la idea de que un material puede tener varias sustancias que no se ven); la clasificación formal de mezclas y las energías de cambio son del temario de admisión.',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición «lo disuelto se queda cuando el agua se evapora» es correcta y se muestra aplicada (la sal de Maras, el sarro de la tetera); lo que se lleva es que el aspecto no basta para saber si algo es una sola sustancia.',

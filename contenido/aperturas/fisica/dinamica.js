@@ -65,6 +65,8 @@
     },
     pregunta: 'Si en vez de tres personas empujaran seis, cada una con la misma fuerza, ¿crees que a los 10 s la combi iría más rápido, igual o más lento que con tres?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Una fuerza que no cesa y le gana al roce no mantiene la rapidez fija sino que la va aumentando, y por eso quienes empujan una combi terminan corriendo detrás de ella.',
       alcance: 'Parcial (núcleo: qué cambia y en qué intervalo; una causa constante produce un cambio que crece con el tiempo). La segunda ley con vectores y diagramas no entra en PISA.',
       choque: 'Un empujón fijo daría una rapidez fija; la combi empujada siempre igual va cada vez más rápido, de unos 3 km/h a los 5 s a unos 11 km/h a los 20 s.',

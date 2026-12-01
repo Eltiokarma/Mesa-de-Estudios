@@ -63,6 +63,8 @@
     },
     pregunta: 'El rojo y el negro tienen hierro y oxígeno, pero en distinta proporción. ¿Qué tendría que decir el nombre de cada uno para que nadie los confunda en la ferretería?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Un nombre que sirve para dos sustancias no alcanza: el óxido de hierro rojo y el negro tienen los mismos elementos en otra proporción, y por eso la química usa nombres que dicen cuál es cada una.',
       alcance: 'Parcial (núcleo del informe PISA para nomenclatura: un nombre identifica una sustancia, y compartir elementos no la hace igual).',
       choque: 'Un imán atrae al hierro y los dos polvos son óxido de hierro con casi la misma proporción de hierro; el negro se pega al imán y el rojo no.',

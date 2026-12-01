@@ -41,7 +41,7 @@
   const svg = `<svg viewBox="0 0 520 386" width="520" height="386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="376" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 45, 90, false, ['100 %: una pared;', '50 %: a medio camino'])}
-    ${panel(260, 'Lo que se mide', Math.atan(0.5) * 180 / Math.PI, 45, true, ['100 %: a medio camino;', '50 %: unos 27°'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', Math.atan(0.5) * 180 / Math.PI, 45, true, ['100 %: a medio camino;', '50 %: unos 27°'])}
   </svg>`;
 
   return {
@@ -66,10 +66,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con dos rampas del mismo largo que salen del mismo punto del piso, una de 50 % y otra de 100 % de pendiente. Lo que predice el porcentaje: la de 100 % es una pared vertical y la de 50 % queda a medio camino. Lo que se mide: la de 100 %, que sube 1 m por cada metro que avanza, se levanta 45°, a medio camino, y la de 50 %, unos 27°.',
+      alt: 'Dos dibujos con dos rampas del mismo largo que salen del mismo punto del piso, una de 50 % y otra de 100 % de pendiente. Lo que predice el porcentaje: la de 100 % es una pared vertical y la de 50 % queda a medio camino. Lo que se calcula: la de 100 %, que sube 1 m por cada metro que avanza, se levanta 45°, a medio camino, y la de 50 %, unos 27°.',
     },
     pregunta: 'Si una rampa de 100 % se levanta 45°, ¿crees que una de 200 % se levantaría el doble, hasta quedar como una pared?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'La pendiente de una rampa compara lo que sube con lo que avanza y no reparte grados; por eso una rampa de 100 % se levanta 45°, a medio camino entre el piso y una pared.',
       alcance: 'Sí en el núcleo (deducción propia con el marco de Matemática 2022: la pendiente como razón entre dos cantidades, espacio y forma); el nombre y las seis razones no entran en PISA.',
       choque: 'El porcentaje hace esperar que el 100 % sea una pared y el 50 %, medio camino; la rampa de 100 % se levanta 45° y la de 50 %, unos 27°.',

@@ -82,6 +82,8 @@
     },
     pregunta: 'El ciempiés también es un bicho pequeño que se esconde en las casas. ¿Qué tendrías que mirar en él para saber si la definición del diccionario lo deja entrar entre los insectos?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Una definición junta a las cosas por un conjunto de rasgos que las distinguen de las demás, no por cómo se ven: por eso la araña, con ocho patas y sin antenas, no es un insecto.',
       alcance: 'Parcial (deducción propia con el marco de lectura de PISA 2025: interpretar el sentido de una palabra con la información del texto; la definición por clase y rasgo es del examen de admisión, no de PISA).',
       choque: 'Por el tamaño, la araña es un insecto; la definición de «insecto» (seis patas) la deja fuera, porque tiene ocho.',

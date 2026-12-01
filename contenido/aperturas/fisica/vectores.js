@@ -47,7 +47,7 @@
   const svg = `<svg viewBox="0 0 520 386" width="520" height="386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="376" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 5, ['Cada balanza:', 'media bolsa'])}
-    ${panel(260, 'Lo que se mide', 10, ['Cada balanza:', 'la bolsa entera'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 10, ['Cada balanza:', 'la bolsa entera'])}
   </svg>`;
 
   return {
@@ -69,10 +69,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales: una bolsa de 10 kg colgada de dos balanzas con las cuerdas abiertas, con 120° entre ellas. Lo que predice el reparto: cada balanza marca 5 kg, media bolsa. Lo que se mide: cada balanza marca 10 kg, la bolsa entera.',
+      alt: 'Dos dibujos iguales: una bolsa de 10 kg colgada de dos balanzas con las cuerdas abiertas, con 120° entre ellas. Lo que predice el reparto: cada balanza marca 5 kg, media bolsa. Lo que se calcula: cada balanza marca 10 kg, la bolsa entera.',
     },
     pregunta: 'Si las dos balanzas se separan todavía más, hasta que las cuerdas queden casi horizontales, ¿qué crees que pasará con lo que marca cada una?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Dos jalones no se suman como números: si van en direcciones distintas, parte de cada uno se gasta hacia el costado, y por eso cargar entre dos cuesta más cuando se separan.',
       alcance: 'Parcial (núcleo: qué cambia, respecto de qué y en qué intervalo).',
       choque: 'Con las cuerdas a 120°, el reparto predice 5 kg por balanza y cada una marca 10 kg, la bolsa entera.',

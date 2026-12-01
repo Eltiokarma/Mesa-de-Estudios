@@ -31,19 +31,33 @@ Un archivo por unidad, aparte de la teoría (para no chocar con quien edita la t
   titulo: '¿Por qué dos personas que jalan con 100 N no le dan 200 N a la caja?',
   parrafos: [ ... ],          // 3 o 4; cada uno, texto o lista de piezas con nodos de ecuación y colores de la unidad
   figura: { antes: 2, pieza: '<pieza del kit>', datos: {...} } // o { svg: '<svg …>' } de dos paneles
-                              // «Lo que predice» y «Lo que se mide»; `antes` = después de qué párrafo va
+                              // «Lo que predice» y el rótulo de ficha.panelDerecho; `antes` = después de qué párrafo va
   ecuacion: [...],            // opcional, nodos de nucleo/ecuacion.js con los colores de la unidad
   pregunta: '…',              // «Antes de seguir»: no se responde aquí
-  ficha: { seLleva, alcance, choque, atajo, porVerificar } // para Gerson; la app no la muestra
+  ficha: { panelDerecho, seLleva, alcance, choque, atajo, porVerificar } // para Gerson; la app no la muestra
+                              // panelDerecho: 'medido' | 'calculado' | 'deducido' (Mesa, 1 dic, delegado: rótulo honesto)
 }
 ```
 
 ## Reglas que se comprueban (prueba común `contenido/aperturas/aperturas.test.js`)
 
 - Título en pregunta (termina en «?»), 3 o 4 párrafos, oraciones de al menos 10 palabras, coma decimal, sin raya.
-- La figura tiene dos paneles con sus rótulos «Lo que predice» y «Lo que se mide» y pasa por la pieza o el SVG sin NaN.
-  Si no hubo medición (una cuenta, un modelo, una deducción), el panel derecho dice «Lo que se calcula» o «Lo que se
-  deduce» (auditoría de fuentes, 30 nov, `docs/investigacion/verificacion-mundo-2/aperturas.md`).
+- La figura tiene dos paneles y pasa por la pieza o el SVG sin NaN. El izquierdo dice «Lo que predice». **El rótulo del
+  panel derecho dice cómo se obtiene el dato** (Mesa, 1 dic, delegado: rótulo honesto; antes solo lo cumplían las
+  aperturas que corrigió la auditoría de fuentes del 30 nov, `docs/investigacion/verificacion-mundo-2/aperturas.md`).
+  Cada apertura lo declara en `ficha.panelDerecho`:
+  - `'medido'`, «Lo que se mide»: lo dice un instrumento, una medición publicada o una observación (el reloj, el recibo,
+    una tabla de puntos de fusión, un metaanálisis, lo que se ve en la llama);
+  - `'calculado'`, «Lo que se calcula»: sale de una cuenta con datos, aunque el texto diga «si midieras» o se pueda
+    comprobar en casa (un modelo de frenado, el seno de un ángulo, un conteo);
+  - `'deducido'`, «Lo que se deduce»: sale de un razonamiento sin cuenta (un palomar, una propiedad del paralelogramo,
+    las reglas de un juego, lo que dice un texto).
+
+  Si el panel muestra a la vez algo medido y algo calculado, el rótulo sigue a lo que el alumno compara con su
+  predicción. En razonamiento verbal, cuando el choque es entre dos lecturas de un texto, los paneles son «Lo que se
+  entiende» y «Lo que dice», y `panelDerecho` es `'deducido'`. La prueba exige que el campo exista, que la figura traiga
+  su rótulo y que ni la figura ni el texto alternativo digan ninguno de los otros dos. Volver a «se mide» pide una
+  medición con fuente en `porVerificar`.
 - No delata: la apertura no contiene la respuesta de ninguna Predice ni misión de la unidad (misma comprobación que el
   glosario y Lee).
 - La ficha está completa (`seLleva` incluido); `porVerificar` lista los datos de memoria.

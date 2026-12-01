@@ -60,6 +60,8 @@
     },
     pregunta: 'Lima también es la ciudad con más habitantes de todo el Perú. Si la analogía usara esa relación, ¿qué tendrías que averiguar de Bolivia para completarla?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Antes de completar una analogía hay que decir qué relación une a las dos palabras, porque un mismo par puede tener varias: en Bolivia, la capital y la sede del Gobierno son dos ciudades distintas.',
       alcance: 'Parcial (deducción propia con el marco de lectura de PISA 2025: reflexionar sobre la relación entre dos informaciones; la analogía como formato de pregunta es del examen de admisión, no de PISA).',
       choque: 'El par «Lima : Perú» parece llevar solo a La Paz; con la relación «es la capital de» lleva a Sucre, y con «es la sede del Gobierno de», a La Paz.',

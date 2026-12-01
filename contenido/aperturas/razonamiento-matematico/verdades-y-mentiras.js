@@ -72,6 +72,8 @@
     },
     pregunta: 'En un juego por mensajes, cada jugador dice siempre la verdad o miente siempre, y nadie ve la cara de los demás. ¿Qué revisarías en lo que escribe cada uno para descubrir quién miente?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'En las pruebas con desconocidos, mirando y oyendo a la persona se acierta poco más que tirando una moneda. En un acertijo, donde cada uno dice siempre la verdad o miente siempre, lo que dicen basta para saber quién miente.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: razonamiento matemático; la lógica de veraces y mentirosos no es contenido PISA, pero el dato medido es de incertidumbre y datos).',
       choque: 'Se cree que la mentira se nota en la cara; mirando la cara se acierta 54 de cada 100 veces, casi lo mismo que con una moneda (50).',

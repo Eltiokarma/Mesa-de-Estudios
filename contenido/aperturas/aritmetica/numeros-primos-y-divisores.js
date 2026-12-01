@@ -69,6 +69,8 @@
     // más de un chupetín en cada una) se repite en la figura, la pregunta y la ficha; con 20: 2, 4, 5 y 10.
     pregunta: 'Si compraras 20 chupetines y quisieras armar varias bolsitas con más de uno, ¿de cuántos chupetines podrías armar cada bolsita para que todas lleven lo mismo y no sobre ninguno?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Para repartir algo en partes iguales importa qué números dividen a la cantidad, no qué tan grande es: 18 chupetines se reparten en varias bolsitas iguales de más de uno de cuatro maneras y 19, de ninguna.',
       alcance: 'Sí, deducción propia (cantidad: estructura multiplicativa de los números, repartos en partes iguales).',
       choque: 'Un chupetín más parece no cambiar nada, y pasar de 18 a 19 deja sin ninguna manera de armar bolsitas iguales.',

@@ -61,6 +61,8 @@
     },
     pregunta: 'Entre el cloro, que tiene 17 protones, y el yodo, que tiene 53, ¿crees que hay otro elemento que se parezca a los dos, y cuántos protones tendría?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Los elementos que se parecen no son vecinos de número: el parecido reaparece más adelante, y la tabla periódica está armada para juntar a esos parientes.',
       alcance: 'Parcial (núcleo: buscar regularidades en datos y usarlas para predecir; la configuración electrónica que explica la periodicidad no entra en PISA). Deducción propia.',
       choque: 'Si el parecido fuera por cercanía de número, el pariente del cloro (17) sería el argón (18) o el azufre (16); el que se le parece es el yodo (53).',

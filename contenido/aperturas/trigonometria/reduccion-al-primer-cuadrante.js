@@ -44,7 +44,7 @@
   const svg = `<svg viewBox="0 0 520 386" width="520" height="386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="376" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 20 * K * Math.sin(50 * Math.PI / 180), 'igual', ['A 130°, el reflejo', 'de la tapa a 50°'], true)}
-    ${panel(260, 'Lo que se mide', 20 * K * Math.sin(50 * Math.PI / 180), '15,3 cm', ['A 50° y a 130°:', 'la misma altura'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 20 * K * Math.sin(50 * Math.PI / 180), '15,3 cm', ['A 50° y a 130°:', 'la misma altura'])}
   </svg>`;
 
   return {
@@ -61,10 +61,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales de una laptop vista de lado, con la tapa de 20 cm abierta a 50° hacia el teclado y a 130° hacia atrás. Lo que predice el espejo: la tapa a 130° es el reflejo de la tapa a 50°, con el borde a la misma altura. Lo que se mide: en las dos aberturas el borde queda a 15,3 cm sobre la bisagra.',
+      alt: 'Dos dibujos iguales de una laptop vista de lado, con la tapa de 20 cm abierta a 50° hacia el teclado y a 130° hacia atrás. Lo que predice el espejo: la tapa a 130° es el reflejo de la tapa a 50°, con el borde a la misma altura. Lo que se calcula: en las dos aberturas el borde queda a 15,3 cm sobre la bisagra.',
     },
     pregunta: 'Si abres la tapa solo 35°, ¿a qué otra abertura, ya inclinada hacia atrás, crees que su borde volvería a quedar a la misma altura?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Una tapa que se inclina hacia atrás deja su borde a la misma altura que si se inclinara lo mismo hacia adelante: abierta a 130° es el reflejo de abierta a 50°.',
       alcance: 'Parcial (deducción propia con el marco de Matemática 2022: espacio y forma, simetría de una posición; la reducción como técnica de cálculo no entra en PISA). En la tabla del skill, «funciones trigonométricas» es parcial por los ciclos.',
       choque: 'Sin choque fabricado (apertura-pisa.md, punto 7): la intuición del espejo (130° es el reflejo de 50°, el borde queda igual de alto) es la correcta; la apertura la muestra y dice qué permite, calcular con un ángulo que no cabe en un triángulo rectángulo.',

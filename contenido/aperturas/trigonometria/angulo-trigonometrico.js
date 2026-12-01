@@ -55,7 +55,7 @@
   const svg = `<svg viewBox="0 0 520 386" width="520" height="386" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="376" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 90, 88, 88, '¼ de vuelta', -68, 84, ['Del 12 al 3:', 'un cuarto de vuelta'])}
-    ${panel(260, 'Lo que se mide', 450, 84, 104, '450°', -84, 84, ['De 7:00 a 8:15:', 'una vuelta y un cuarto'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 450, 84, 104, '450°', -84, 84, ['De 7:00 a 8:15:', 'una vuelta y un cuarto'])}
   </svg>`;
 
   return {
@@ -74,10 +74,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos relojes iguales que marcan las 8:15. Lo que predice la abertura entre el 12 y el 3: el minutero giró un cuarto de vuelta. Lo que se mide de 7:00 a 8:15: el minutero dio una vuelta entera y un cuarto más, 450°.',
+      alt: 'Dos relojes iguales que marcan las 8:15. Lo que predice la abertura entre el 12 y el 3: el minutero giró un cuarto de vuelta. Lo que se calcula de 7:00 a 8:15: el minutero dio una vuelta entera y un cuarto más, 450°.',
     },
     pregunta: 'Si atrasas el reloj una hora y cuarto moviendo el minutero con la mano, ¿crees que su giro mide lo mismo que cuando el reloj avanza esa hora y cuarto por su cuenta?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Un ángulo puede medir un giro y no solo una abertura: el minutero que avanza una hora y cuarto gira una vuelta y un cuarto, aunque termine a un cuarto de vuelta de donde empezó.',
       alcance: 'Parcial (deducción propia con el marco de Matemática 2022: cantidad y cambio, medir un giro; el formalismo del signo y los sistemas de medida no entra en PISA).',
       choque: 'La abertura entre el 12 y el 3 predice un cuarto de vuelta, y el minutero giró 450° entre las 7:00 y las 8:15.',

@@ -16,7 +16,7 @@
 
   // Cada cuadrito son 10 000 claves, con la misma escala en los dos paneles. «Lo que predice» es la intuición correcta
   // (doble revisión, 27 nov): cada cifra nueva multiplica por diez, así que 4 cifras dan un cuadrito y 5 cifras, una
-  // fila de diez; la sexta vuelve a multiplicar por diez. «Lo que se mide» es el conteo de 000000 a 999999: cien
+  // fila de diez; la sexta vuelve a multiplicar por diez. «Lo que se calcula» es el conteo de 000000 a 999999: cien
   // cuadritos, una rejilla de 10 por 10.
   const S = 17, P = 19;
   const cuadrito = (x, y) => `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="2" style="fill:var(--c-f);stroke:var(--c-f)" fill-opacity=".28" stroke-width="1.5"/>`;
@@ -68,6 +68,8 @@
     },
     pregunta: 'Si cada cifra que le quitas a una clave divide entre diez las claves posibles, ¿cuántas claves posibles tendría una clave que no tiene ninguna cifra?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Cada cifra que se agrega a una clave multiplica por diez las claves posibles, así que una de 6 cifras tiene cien veces más claves que una de 4, y probarlas todas toma cien veces más.',
       alcance: 'Parcial (núcleo: cambio multiplicativo y conteo; las leyes de exponentes y los radicales son formalismo que PISA no evalúa como tal). Deducción propia con el marco de Matemática 2022.',
       choque: 'No hay choque fabricado (doble revisión, 27 nov): la intuición correcta, cada cifra multiplica por diez, predice 1 000 000 de claves para 6 cifras, y el conteo de 000000 a 999999 lo confirma. La apertura muestra dónde sirve: el tiempo de probarlas todas y el bloqueo de la tarjeta.',

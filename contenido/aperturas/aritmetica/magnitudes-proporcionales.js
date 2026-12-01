@@ -64,6 +64,8 @@
     },
     pregunta: 'Un pan de molde el doble de largo, con tajadas del mismo tamaño y grosor, sí da el doble de tajadas. Al agrandarse, ¿en qué se diferencia ese pan de la pizza?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'La regla de tres solo sirve si las dos cantidades cambian siempre en la misma proporción, directa o inversa; una pizza el doble de ancha trae lo de cuatro, no lo de dos.',
       alcance: 'Sí (cantidad; cambio y relaciones).',
       choque: 'La regla de tres predice que la pizza de 40 cm trae lo de dos de 20 cm, y en la balanza pesaría lo de cuatro.',
@@ -78,7 +80,7 @@
         'Segunda versión (27 nov): Gerson rechazó la primera, que era el ejemplo del skill (la talla del niño). Esta busca un hecho propio, que un alumno de 5.º entiende sin saber el tema, y deja una oración para llevarse (seLleva).',
         'La pregunta compara pares (largo del pan y tajadas, ancho de la pizza y pizza) y se puede responder con el párrafo 3: el pan crece solo a lo largo. La clase recoge esa respuesta para presentar la proporcionalidad directa.',
         'Revisión del Escribidor Escribano (27 nov): el título y la figura decían «trae», que no dice de qué; ahora todo habla de lo que pesa, como la balanza del párrafo 1. Se quitó «Quien usa la regla de tres…» (molde) y la pregunta, que decía «¿Qué tiene ese pan que no tiene la pizza?», ahora pide la diferencia al agrandarse y aclara que las tajadas son del mismo tamaño (si no, el pan también podría crecer a lo ancho).',
-        'Contenido, para Gerson: el panel «Lo que se mide» y el párrafo 1 presentan como pesada un resultado de cálculo (ver porVerificar). Gerson eligió «pesaría» (27 nov). Además, el párrafo 3 dice por qué crece (a lo ancho y a lo largo): es una pista de la causa, no la regla, pero roza el «la entrada no explica» del skill.',
+        'Contenido, para Gerson: el panel (hoy «Lo que se calcula», antes «Lo que se mide») y el párrafo 1 presentan como pesada un resultado de cálculo (ver porVerificar). Gerson eligió «pesaría» (27 nov). Además, el párrafo 3 dice por qué crece (a lo ancho y a lo largo): es una pista de la causa, no la regla, pero roza el «la entrada no explica» del skill.',
       ],
     },
   };

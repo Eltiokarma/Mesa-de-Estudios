@@ -32,7 +32,7 @@
   const svg = `<svg viewBox="0 0 520 360" width="520" height="360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="350" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [1, 1, 1], ['52 semanas justas:', 'siempre martes'])}
-    ${panel(260, 'Lo que se mide', [1, 2, 4], ['Martes, miércoles', 'y viernes'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', [1, 2, 4], ['Martes, miércoles', 'y viernes'])}
   </svg>`;
 
   return {
@@ -53,10 +53,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos calendarios iguales, con una fila de la semana para 2026, 2027 y 2028 y el 28 de julio marcado. Lo que predice la cuenta de 52 semanas justas: martes los tres años. Lo que se mide: martes en 2026, miércoles en 2027 y viernes en 2028.',
+      alt: 'Dos calendarios iguales, con una fila de la semana para 2026, 2027 y 2028 y el 28 de julio marcado. Lo que predice la cuenta de 52 semanas justas: martes los tres años. Lo que se calcula: martes en 2026, miércoles en 2027 y viernes en 2028.',
     },
     pregunta: 'Si hoy es martes, ¿qué día de la semana será dentro de 100 días, y cómo lo averiguarías sin contarlos uno por uno?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Un año no cabe justo en semanas completas, porque 52 semanas son 364 días y el año tiene 365, y por eso el calendario no se repite igual de un año al otro.',
       alcance: 'Sí, deducción propia (cantidad y regularidades: restos, ciclos y calendarios).',
       choque: 'Las 52 semanas predicen que el 28 de julio cae martes todos los años, y cae martes, miércoles y viernes.',

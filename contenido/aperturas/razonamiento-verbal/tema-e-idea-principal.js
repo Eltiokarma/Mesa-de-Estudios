@@ -77,6 +77,8 @@
     },
     pregunta: 'Si al final la zorra hubiera ido a buscar un palo para bajar las uvas, ¿la fábula seguiría diciendo lo mismo de las personas?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Para saber de qué trata un texto no basta con ver quién aparece en cada oración: la fábula de la zorra y las uvas habla de una zorra y dice algo de las personas.',
       alcance: 'Sí (marco de lectura de PISA 2025, deducción propia: identificar la idea principal de un texto cuando no está dicha en una oración).',
       choque: 'Por quién aparece en cada oración, la fábula trata de una zorra; lo que dice es sobre las personas que desprecian lo que no consiguen.',

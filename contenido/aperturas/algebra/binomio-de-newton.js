@@ -60,6 +60,8 @@
     },
     pregunta: 'Con tres monedas, ¿de cuántas maneras distintas pueden caer para que salga exactamente una cara?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Al lanzar varias monedas, los resultados del medio salen más seguido porque se pueden formar de más maneras: tres caras sale de una sola manera, y una cara, de tres.',
       alcance: 'Sí en el núcleo (probabilidad y conteo de casos: incertidumbre y datos); el desarrollo del binomio y el término general son formalismo. Deducción propia con el marco de Matemática 2022.',
       choque: 'La idea de resultados parejos predice 1 de cada 4 para cada número de caras, y las tres caras salen en 1 de cada 8, mientras que una cara sale en 3 de cada 8.',
@@ -73,7 +75,7 @@
         'Revisión del Escribidor Escribano (27 nov): el título decía «casi nunca salen las tres en cara», exagerado para 1 de cada 8; ahora nombra el choque con el dato (una cara sale tres veces más seguido que tres caras).',
         'Tres monedas y no cuatro: con cuatro, el seis de «dos caras» sería la respuesta de la misión de la idea 1. Por eso tampoco aparece (a + b)³ con sus coeficientes ni la suma de coeficientes de la idea 4.',
         'La pregunta se responde con el párrafo 3 (según cuál moneda cae en cara): de tres maneras. Es el «elegir en cada paréntesis» de la idea 1 con monedas, sin ser una Predice.',
-        'Contenido, para Gerson: el panel «Lo que se mide» muestra probabilidades teóricas, no un conteo propio (ver porVerificar). El tipo de hecho (el azar) es distinto del de la unidad vecina (la caja de cartulina).',
+        'Contenido, para Gerson: el panel «Lo que se calcula» (antes «Lo que se mide») muestra probabilidades teóricas, no un conteo propio (ver porVerificar). El tipo de hecho (el azar) es distinto del de la unidad vecina (la caja de cartulina).',
       ],
     },
   };

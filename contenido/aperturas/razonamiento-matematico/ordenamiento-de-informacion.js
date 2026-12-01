@@ -55,10 +55,11 @@
       ${nombre(x - 58, yP + 6, 'piedra')}${nombre(x - 58, yT + 6, 'tijera')}${nombre(x - 58, yA + 6, 'papel')}
       ${pie(cx, ['En fila: la piedra', 'le gana al papel'])}`;
   };
-  // Lo que se mide: el papel envuelve a la piedra, y las tres quedan en ronda.
+  // Lo que se deduce: el papel envuelve a la piedra, y las tres quedan en ronda.
   const mide = x0 => {
     const cx = x0 + 130, P = [cx, 134], T = [cx + 74, 266], A = [cx - 74, 266];
-    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se mide</text>
+    // Mesa (1 dic, delegado): rótulo honesto.
+    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se deduce</text>
       ${leyenda(cx)}
       ${piedra(P[0], P[1])}${tijera(T[0], T[1])}${papel(A[0], A[1])}
       ${flecha(P[0] + 30, P[1] + 22, P[0] + 70, P[1] + 50, T[0] + 6, T[1] - 40)}
@@ -89,10 +90,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la piedra, la tijera y el papel unidos por flechas que van de quien gana a quien pierde. Lo que predice la cadena: los tres en fila, con una flecha de la piedra al papel. Lo que se mide: los tres en ronda, y la flecha va del papel a la piedra.',
+      alt: 'Dos dibujos con la piedra, la tijera y el papel unidos por flechas que van de quien gana a quien pierde. Lo que predice la cadena: los tres en fila, con una flecha de la piedra al papel. Lo que se deduce: los tres en ronda, y la flecha va del papel a la piedra.',
     },
     pregunta: 'En una carrera, si Rocío llega antes que Sara y Sara antes que Tania, Rocío llega antes que Tania. ¿Qué tiene «llegar antes que» que no tiene «le gana a» en piedra, papel o tijera?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Solo se puede poner en fila lo que se compara con una relación que pasa de uno a otro, como «más alto que» o «llegó antes que»; en piedra, papel o tijera, «le gana a» no pasa y por eso las tres manos forman una ronda.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: razonamiento matemático, relaciones y representaciones; el ordenamiento con pistas no es contenido PISA).',
       choque: 'La cadena predice que la piedra le gana al papel y las tres quedan en fila; en el juego, el papel le gana a la piedra y quedan en ronda.',
@@ -102,7 +105,7 @@
         'Las reglas del juego (la piedra rompe la tijera, la tijera corta el papel, el papel envuelve la piedra) son las de siempre; no hacen falta fuentes, pero conviene que Gerson confirme que el nombre que usa el alumno es «piedra, papel o tijera».',
       ],
       notas: [
-        'En RM el «dato medido» es un hecho que cualquiera comprueba jugando. «Lo que se mide» es lo que pasa en el juego.',
+        'En RM el hecho es una regla del juego que cualquiera comprueba jugando; de esas reglas se deduce que las tres quedan en ronda. Mesa (1 dic, delegado): rótulo honesto, el panel pasó de «Lo que se mide» a «Lo que se deduce».',
         'Las personas del párrafo 2 (Rocío, Sara y Tania) no son las de la unidad (Ana, Beto, Ciro, Dina, Eva, Fito) para no rozar las Predice ni las misiones, que usan esos nombres.',
         'La pregunta compara dos relaciones (llegar antes y ganar en el juego), como pide el skill, y se puede responder con el párrafo 3: llegar antes pasa de una a otra y ganar en el juego no. Abre la unidad, que usa relaciones que sí pasan.',
         'Para Gerson: la ronda del juego roza el ordenamiento circular (ideas 5 y 6), pero no dice nada de derechas ni de sillas frente a frente.',

@@ -83,6 +83,8 @@
     },
     pregunta: 'Si no tuvieras una regla, ¿qué podrías comprobar en la pared con un hilo tenso o con una escuadra para saber que dos rayas de cemento son paralelas?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'A simple vista, dos rectas paralelas pueden parecer inclinadas, así que para saber si lo son, o cuánto se abre un ángulo, hay que medir y no confiar en el ojo.',
       alcance: 'Parcial, por deducción propia (espacio y forma: interpretar una figura y comprobar con medidas).',
       choque: 'Las rayas de cemento se ven inclinadas, como cuñas, y la regla marca 20 cm entre dos rayas vecinas en los dos extremos de la pared.',

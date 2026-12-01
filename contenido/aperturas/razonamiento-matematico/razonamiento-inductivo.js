@@ -39,7 +39,7 @@
   const svg = `<svg viewBox="0 0 520 336" width="520" height="336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="326" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', [[2, 5, 1, '--c-o']], ['Solo las casillas:', '64 cuadrados'])}
-    ${panel(260, 'Lo que se mide', [[2, 5, 1, '--c-o'], [1, 1, 2, '--c-i'], [4, 2, 3, '--c-i'], [0, 0, 8, '--c-i']], ['De todos los tamaños:', '204 cuadrados'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', [[2, 5, 1, '--c-o'], [1, 1, 2, '--c-i'], [4, 2, 3, '--c-i'], [0, 0, 8, '--c-i']], ['De todos los tamaños:', '204 cuadrados'])}
   </svg>`;
 
   return {
@@ -60,10 +60,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo tablero de ajedrez de 8 por 8. Lo que predice la primera respuesta: solo cuentan las casillas, 64 cuadrados. Lo que se mide: también son cuadrados los bloques de 2 por 2, de 3 por 3 y el tablero entero, y en total hay 204.',
+      alt: 'Dos dibujos del mismo tablero de ajedrez de 8 por 8. Lo que predice la primera respuesta: solo cuentan las casillas, 64 cuadrados. Lo que se calcula: también son cuadrados los bloques de 2 por 2, de 3 por 3 y el tablero entero, y en total hay 204.',
     },
     pregunta: 'Un tablero de 2 × 2 tiene 5 cuadrados: los 4 chicos y el grande que los junta. ¿Cuántos cuadrados distintos encuentras tú en un tablero de 3 × 3 casillas?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Lo que se ve primero no siempre es todo lo que hay: un tablero de ajedrez esconde 204 cuadrados, y para contarlos sin perderse se empieza por tableros chicos y se busca cómo crece la cuenta.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: cambio y relaciones, generalizar un patrón; la inducción de examen, con sucesiones de figuras, no es contenido PISA).',
       choque: 'La primera respuesta es 64 cuadrados (las casillas); contando los de todos los tamaños, el tablero tiene 204.',

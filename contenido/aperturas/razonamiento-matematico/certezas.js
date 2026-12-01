@@ -45,10 +45,10 @@
       <text x="${r1(xs[2] + 20)}" y="310" text-anchor="middle" font-size="19" font-weight="800" style="fill:var(--c-i)">N o B</text>
       ${pie(cx, ['La tercera media', 'repite un color'])}`;
   };
-  // Lo que se mide: tres medias sacadas a oscuras ya traen dos del mismo color.
+  // Lo que se deduce: tres medias sacadas a oscuras ya traen dos del mismo color.
   const mide = x0 => {
     const cx = x0 + 130, xs = [cx - 72, cx - 16, cx + 40];
-    return `${titulo(cx, 'Lo que se mide')}${cajon(x0)}
+    return `${titulo(cx, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se deduce')}${cajon(x0)}
       <text x="${cx}" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">Sacas 3 a oscuras</text>
       ${['B', 'N', 'N'].map((l, i) => media(xs[i], 216, 1.25, l)).join('')}
       <path d="M${xs[1] - 4} 276v10h${xs[2] - xs[1] + 48}v-10" fill="none" style="stroke:var(--c-i)" stroke-width="3.5" stroke-linejoin="round"/>
@@ -74,10 +74,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo cajón con 8 medias negras y 8 blancas, cada una con su letra. Lo que predice la cuenta: si las dos primeras medias son una negra y una blanca, la tercera repite uno de los dos colores. Lo que se mide: con 3 medias sacadas a oscuras ya hay dos del mismo color, un par, haya 16 medias o 100.',
+      alt: 'Dos dibujos del mismo cajón con 8 medias negras y 8 blancas, cada una con su letra. Lo que predice la cuenta: si las dos primeras medias son una negra y una blanca, la tercera repite uno de los dos colores. Lo que se deduce: con 3 medias sacadas a oscuras ya hay dos del mismo color, un par, haya 16 medias o 100.',
     },
     pregunta: 'Si en el cajón también hubiera medias azules, además de las negras y las blancas, ¿cuántas tendrías que sacar a oscuras para estar seguro de tener un par?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Para estar seguro sin mirar no hace falta sacar casi todo: con medias de dos colores, si las dos primeras no coinciden, la tercera repite color, así que tres medias siempre traen un par, sea el cajón chico o enorme.',
       alcance: 'Sí en el núcleo (deducción propia con el marco de Matemática PISA 2022: incertidumbre y datos, la diferencia entre lo probable y lo seguro); el principio del palomar y el peor caso, como técnica, no son contenido PISA.',
       choque: 'Sin choque fabricado (apertura-pisa.md, punto 7): la intuición correcta (si dos salen distintas, la tercera repite color) se comprueba en el cajón, y sirve para no sacar más de 3 medias, haya 16 o 100.',
@@ -88,7 +90,7 @@
       ],
       notas: [
         'Medias y no guantes: las medias no tienen izquierda ni derecha, así que cualquier par del mismo color sirve. Los guantes son la Predice de la idea 3 y no se nombran.',
-        'La figura muestra en «Lo que predice» la cuenta de la intuición (N, B y una tercera que solo puede ser N o B) y en «Lo que se mide» un resultado de tres medias (B, N, N). Las letras N y B siguen la regla de la unidad: el color real no se pinta.',
+        'La figura muestra en «Lo que predice» la cuenta de la intuición (N, B y una tercera que solo puede ser N o B) y en «Lo que se deduce» un resultado de tres medias (B, N, N). Las letras N y B siguen la regla de la unidad: el color real no se pinta.',
         'La pregunta se puede intentar con lo leído (con tres colores, la respuesta es 4) y no es ninguna Predice de la unidad; prepara la idea 2, de casilleros.',
         'Para Gerson: el párrafo 3 no da la regla (el número de colores más uno). Dice solo que el tamaño del cajón no importa, que es lo que el alumno puede comprobar.',
         'Revisión del Escribidor Escribano (27 nov, otro agente): «unas 51» pasó a «51», porque es una cuenta exacta, y el párrafo 3 dice «para tener un par», porque el tamaño sí importa para otras metas (una de cada color, idea 3).',

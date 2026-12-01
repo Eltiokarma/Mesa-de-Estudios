@@ -36,7 +36,7 @@
   const svg = `<svg viewBox="0 0 520 380" width="520" height="380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="370" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', false, ['Por el caminito', 'se camina menos'])}
-    ${panel(260, 'Lo que se mide', true, ['100 m por las veredas,', 'unos 71 m por el caminito'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', true, ['100 m por las veredas,', 'unos 71 m por el caminito'])}
   </svg>`;
 
   return {
@@ -53,10 +53,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos de la misma plaza cuadrada visto desde arriba, con el camino por dos veredas y el caminito en diagonal entre dos esquinas. Lo que predice: por el caminito se camina menos. Lo que se mide: 100 m por las veredas y unos 71 m por el caminito.',
+      alt: 'Dos dibujos de la misma plaza cuadrada visto desde arriba, con el camino por dos veredas y el caminito en diagonal entre dos esquinas. Lo que predice: por el caminito se camina menos. Lo que se calcula: 100 m por las veredas y unos 71 m por el caminito.',
     },
     pregunta: 'Con lo que sabes del caminito, ¿qué tiene que pasar con los largos de tres palitos para que se puedan juntar, punta con punta, y formar un triángulo?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Ir derecho de un punto a otro es más corto que dar la vuelta por dos lados, y esa idea de todos los días es una regla de los lados de cualquier triángulo.',
       alcance: 'Sí, por deducción propia (espacio y forma; cantidad: comparar caminos y medidas).',
       choque: 'No hay choque forzado (regla 7 de la segunda revisión): la intuición acierta, el caminito en diagonal (unos 71 m) ahorra camino frente a las dos veredas (100 m). La apertura la muestra aplicada y la pregunta invita a usarla con tres palitos.',
@@ -68,7 +70,7 @@
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido; los 100 m y 71 m son resultados dados como datos, sin cuenta escrita, y la cuenta del caminito (el teorema de Pitágoras) no se adelanta.',
         'Doble revisión (27 nov): la versión anterior partía un tallarín crudo en dos puntos al azar y decía que «casi todos esperan que el triángulo salga siempre». Gerson preguntó si alguien de verdad espera eso, y no hay fuente que lo sostenga: era un muñeco de paja, y la sorpresa de «una de cada cuatro» dependía de esa expectativa. La idea de fondo (si un lado es muy largo, los otros dos no alcanzan) es intuitiva y útil, así que la apertura se reescribió para mostrarla aplicada, con «Lo que predice» como la intuición correcta, según la regla 7. Se cambiaron el título, los tres párrafos, la figura, la pregunta y la ficha. El problema del palo roto (1/4, verificado en la web en la primera revisión) queda como idea para el laboratorio o una lectura, no para la apertura.',
-        'La figura es el mismo parque en los dos paneles; en «Lo que se mide» las veredas llevan sus 50 m y el caminito, unos 71 m. Los 71 m salen de Pitágoras, que el alumno no necesita: el texto los da como medida.',
+        'La figura es el mismo parque en los dos paneles; en «Lo que se calcula» las veredas llevan sus 50 m y el caminito, unos 71 m. Los 71 m salen de Pitágoras, que el alumno no necesita: el panel dice «Lo que se calcula» porque nadie midió una plaza real.',
         'No aparece ninguna medida de la lámpara de la idea 4 (40 cm y 25 cm) ni los topes 15 cm y 65 cm.',
       ],
     },

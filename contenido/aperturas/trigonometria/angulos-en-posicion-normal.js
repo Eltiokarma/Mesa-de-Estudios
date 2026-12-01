@@ -32,7 +32,7 @@
       <text x="${r1(cx + sx * (DX + 4))}" y="${r1(CY + (sy > 0 ? 26 : -14))}" text-anchor="${sx > 0 ? 'start' : 'end'}" font-size="18" font-weight="800" style="fill:var(--c-i)">${rx}</text>`;
   };
   // Los dos paneles dibujan las dos bielas en su lugar. «Lo que predice» las rotula con los números con signo que el
-  // alumno ya usa en la recta numérica; «Lo que se mide», con las distancias y los nombres de cada pedal.
+  // alumno ya usa en la recta numérica; «Lo que se calcula», con las distancias y los nombres de cada pedal.
   const panel = (x0, titulo, conSigno, pie) => {
     const cx = x0 + 130;
     const dientes = Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12; return `<line x1="${r1(cx + 30 * Math.cos(a))}" y1="${r1(CY + 30 * Math.sin(a))}" x2="${r1(cx + 36 * Math.cos(a))}" y2="${r1(CY + 36 * Math.sin(a))}" style="stroke:var(--muted)" stroke-width="4"/>`; }).join('');
@@ -49,7 +49,7 @@
   const svg = `<svg viewBox="0 0 520 412" width="520" height="412" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="402" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Más: arriba, adelante;', 'menos: abajo, atrás'])}
-    ${panel(260, 'Lo que se mide', false, ['Mismo triángulo,', 'lugares opuestos'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', false, ['Mismo triángulo,', 'lugares opuestos'])}
   </svg>`;
 
   return {
@@ -68,10 +68,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del eje de los pedales de una bicicleta vista de lado, con las dos bielas de 17 cm en sentidos contrarios. Lo que predice la recta numérica: el pedal derecho lleva más 8,5 y más 14,7, y el izquierdo, menos 8,5 y menos 14,7. Lo que se mide: los dos triángulos son iguales, de 14,7 cm y 8,5 cm, y los pedales están en lugares opuestos, uno arriba y adelante y el otro abajo y atrás.',
+      alt: 'Dos dibujos del eje de los pedales de una bicicleta vista de lado, con las dos bielas de 17 cm en sentidos contrarios. Lo que predice la recta numérica: el pedal derecho lleva más 8,5 y más 14,7, y el izquierdo, menos 8,5 y menos 14,7. Lo que se calcula: los dos triángulos son iguales, de 14,7 cm y 8,5 cm, y los pedales están en lugares opuestos, uno arriba y adelante y el otro abajo y atrás.',
     },
     pregunta: 'Si el pedal derecho avanza un cuarto de vuelta más al pedalear, ¿cuál de sus dos números cambia de signo y cuál conserva el suyo?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Los lados de un triángulo dicen cuánto se aleja un pedal del eje, y el signo dice hacia dónde; con los dos, un par de números ubica el pedal en cualquier punto de su vuelta.',
       alcance: 'Parcial (deducción propia con el marco de Matemática 2022: espacio y forma, ubicar con coordenadas y números con signo; las razones de ángulos en posición normal no entran en PISA).',
       choque: 'Sin choque fabricado (apertura-pisa.md, punto 7): el triángulo dice cuánto se aleja cada pedal y no hacia dónde, y la intuición del alumno, los números con signo de la recta numérica, es la correcta; la apertura la muestra aplicada a ubicar un pedal en cualquier punto de su vuelta.',

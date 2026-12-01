@@ -75,6 +75,8 @@
     },
     pregunta: 'Y si la pastilla fuera cada 7 horas, ¿crees que las dos alarmas volverían a sonar juntas antes o después que con la pastilla de 8?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Cuándo vuelven a coincidir dos cosas que se repiten no depende solo de qué tan seguido se repite cada una: una pastilla más espaciada puede coincidir antes con el jarabe.',
       alcance: 'Sí, deducción propia (cantidad y regularidades: ciclos que se repiten y su primera coincidencia).',
       choque: 'Con el jarabe cada 6 horas, una pastilla cada 9 horas, más espaciada que la de 8, hace esperar que las alarmas tarden más en coincidir, y coinciden a la 1 de la madrugada (a las 18 horas), seis horas antes que con la de 8 (a las 24).',

@@ -81,6 +81,8 @@
     },
     pregunta: 'Si el mismo camión bajara vacío, con menos de la mitad de su masa, ¿crees que en la bajada habría que quitarle más, igual o menos energía que cuando baja cargado?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'La energía no desaparece, cambia de forma: la que tiene un camión por estar en la altura hay que irla quitando mientras baja, y es tanta que no se le deja solo a los frenos.',
       alcance: 'Parcial (núcleo: conservación y transformación de la energía en un sistema, con un cálculo de orden de magnitud). El teorema del trabajo y la energía cinética en su forma algebraica no entra en PISA.',
       choque: 'El roce entibia, como las manos que se frotan, así que unos frenos bastarían para la bajada y llegarían tibios; la cuenta dice que un camión cargado trae desde Ticlio energía para calentar hasta 100 °C unos 4100 L de agua, y por eso se baja con freno de motor y los frenos a ratos.',

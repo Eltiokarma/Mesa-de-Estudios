@@ -41,7 +41,7 @@
     return [(a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d, (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d];
   })();
   // Doblez de esquina sobre esquina para el lado j (de V[j] a V[j+1]): pasa por el punto medio del lado y por `hacia`.
-  // En «Lo que se mide», `hacia` es O y el doblez es perpendicular al lado; en «Lo que predice» se dibuja yendo al
+  // En «Lo que se deduce», `hacia` es O y el doblez es perpendicular al lado; en «Lo que predice» se dibuja yendo al
   // mismo punto que los otros dobleces, que es lo que se espera. Se dibuja larga y se recorta con el papel.
   const doblez2 = (j, hacia) => {
     const p = V[j], q = V[(j + 1) % 3], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
@@ -78,7 +78,7 @@
   const svg = `<svg viewBox="0 0 520 384" width="520" height="384" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="374" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Dos clases de doblez:', 'un solo centro'])}
-    ${panel(260, 'Lo que se mide', false, ['Dos clases de doblez:', 'dos puntos distintos'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se deduce', false, ['Dos clases de doblez:', 'dos puntos distintos'])}
   </svg>`;
 
   return {
@@ -100,10 +100,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo triángulo de papel, con los dobleces de lado sobre lado en raya y los de esquina sobre esquina en puntos. Lo que predice: las dos clases de doblez llegan al mismo centro. Lo que se mide: los dobleces de lado sobre lado se cruzan en un punto y los de esquina sobre esquina, en otro.',
+      alt: 'Dos dibujos del mismo triángulo de papel, con los dobleces de lado sobre lado en raya y los de esquina sobre esquina en puntos. Lo que predice: las dos clases de doblez llegan al mismo centro. Lo que se deduce: los dobleces de lado sobre lado se cruzan en un punto y los de esquina sobre esquina, en otro.',
     },
     pregunta: 'Si el triángulo de papel tuviera sus tres lados iguales, ¿crees que el cruce de los dobleces de lado sobre lado y el de los dobleces de esquina sobre esquina quedarían separados o en el mismo sitio?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Un triángulo no tiene un solo centro: dos maneras parejas de doblarlo dan dos puntos de cruce distintos, y cada uno tiene su nombre.',
       alcance: 'Parcial, por deducción propia (espacio y forma: comprobar una regularidad con un experimento y buscar su razón).',
       choque: 'Se espera que un triángulo tenga un solo centro, como un círculo, y dos clases de doblez dan dos puntos distintos en el mismo papel.',
@@ -115,7 +117,7 @@
       notas: [
         'Coherencia con la unidad (28 nov): la unidad responde el choque (idea 3, incentro, cruce de las bisectrices; idea 2, circuncentro, cruce de las mediatrices) y la pregunta (idea 6: «en el equilátero, los cuatro centros coinciden», y el ejemplo «El triángulo equilátero»). Pero ninguna idea habla de doblar papel, así que el alumno no tenía cómo saber que el doblez de lado sobre lado es una bisectriz y el de esquina sobre esquina, una mediatriz. Se agregó al párrafo 3 una oración que describe cada raya con las palabras de la unidad (dos ángulos iguales; la mitad del lado, en ángulo recto) sin nombrar los centros ni enunciar la regla.',
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido.',
-        'La figura es el mismo triángulo en los dos paneles, con las esquinas partidas por la mitad (dos arcos iguales en carmín) y los dobleces de lado sobre lado en raya. Los de esquina sobre esquina van en puntos grises: en «Lo que predice» se dibujan yendo al mismo punto (lo que se espera, no lo que pasa); en «Lo que se mide» son las mediatrices de verdad y se cruzan en el circuncentro, un punto hueco aparte del incentro.',
+        'La figura es el mismo triángulo en los dos paneles, con las esquinas partidas por la mitad (dos arcos iguales en carmín) y los dobleces de lado sobre lado en raya. Los de esquina sobre esquina van en puntos grises: en «Lo que predice» se dibujan yendo al mismo punto (lo que se espera, no lo que pasa); en «Lo que se deduce» son las mediatrices de verdad y se cruzan en el circuncentro, un punto hueco aparte del incentro.',
         'Doble revisión (27 nov): la versión anterior ponía como predicción que tres dobleces a mano dejarían un triangulito, como tres rectas cualesquiera. Nadie que dobla un triángulo espera eso: lo que espera es que se crucen en el centro, y eso pasa. El choque honesto es el otro, que ya estaba en el párrafo 3: hay más de un centro. Ahora el título, la figura, el párrafo 2 y la ficha cuentan ese choque, con el mismo triángulo y solo la clase de doblez cambiada. Se quitó «aunque los dobleces se hagan a mano», que prometía un cruce exacto que un doblez a mano no da.',
         'Respuesta de la pregunta: en el triángulo de lados iguales, los dos puntos coinciden. La idea 6 (la recta de Euler) y su misión trabajan el caso de dos lados iguales, en que los centros quedan en una recta sin juntarse; la pregunta no lo toca.',
         'Revisión del Escribidor Escribano (27 nov): «estas rayas coinciden» decía que las rayas son la misma raya; lo que coincide es el cruce. El párrafo 3 enunciaba la regla de la unidad («cada centro es el punto donde se cruzan tres rectas de una misma clase»); ahora deja el choque del caso, dos cruces en un mismo papel. La pregunta tenía un inciso apretado («el de cada clase de doblez»); ahora nombra las dos clases.',

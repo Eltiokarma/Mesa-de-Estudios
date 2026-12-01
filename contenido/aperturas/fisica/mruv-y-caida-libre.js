@@ -57,6 +57,8 @@
     },
     pregunta: 'Si la ducha goteara más rápido, ocho gotas por segundo en vez de cuatro, ¿crees que cerca del piso las gotas irían más juntas, igual de separadas o más separadas que antes?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Lo que cae no baja a rapidez fija sino cada vez más rápido; por eso las gotas que salen parejas de una ducha se van separando mientras caen.',
       alcance: 'Parcial (núcleo: qué cambia, respecto de qué y en qué intervalo; una rapidez que cambia con el tiempo).',
       choque: 'Gotas que salen a ritmo parejo y cayeran a rapidez fija irían igual de separadas; se ven cada vez más separadas mientras bajan.',

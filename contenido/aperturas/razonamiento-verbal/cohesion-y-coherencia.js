@@ -72,6 +72,8 @@
     },
     pregunta: '¿Cómo escribirías de nuevo el final del aviso, desde «si no lo trae», para que solo se pueda entender de una manera?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Un texto sin una sola falta puede entenderse de dos maneras si una palabra como «lo» puede referirse a dos cosas que se nombraron antes.',
       alcance: 'Sí (marco de lectura de PISA 2025, deducción propia: integrar la información de varias oraciones y detectar una ambigüedad o un conflicto en el texto).',
       choque: 'El aviso se lee como «si no trae el DNI»; el texto también deja leer «si no trae al apoderado», porque «lo» concuerda con las dos palabras.',

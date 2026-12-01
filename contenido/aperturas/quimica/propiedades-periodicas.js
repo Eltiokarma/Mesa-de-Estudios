@@ -71,6 +71,8 @@
     },
     pregunta: 'Un átomo de oro tiene 79 protones y uno de hierro, 26. ¿Crees que eso tiene que ver con que el oro retenga sus electrones con más fuerza, o habrá algo más?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'Que un metal se oxide no depende de lo duro que sea: depende de su reacción con lo que lo rodea, y en ella cuenta qué tan fácil sueltan electrones sus átomos, que cambia de un elemento a otro.',
       alcance: 'Parcial (núcleo: explicar con una propiedad de las partículas por qué dos materiales envejecen distinto; las tendencias periódicas formales no entran en PISA). Deducción propia.',
       choque: 'Sin choque forzado (punto 7 de la segunda revisión): la intuición «el oro no se oxida» es correcta y se muestra aplicada (Sipán, joyas, contactos de la tarjeta SIM); lo que queda abierto es por qué, si el hierro es mucho más duro.',

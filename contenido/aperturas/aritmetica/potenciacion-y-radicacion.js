@@ -65,6 +65,8 @@
     },
     pregunta: 'Si en vez de doblar la hoja en dos la doblaras en tres partes iguales cada vez, como una carta, ¿cuántas capas tendrías después de tres dobleces?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Con una multiplicación repetida se predice sin doblar nada que siete dobleces juntan 128 capas, casi 13 mm de papel en un taco pequeño, y por eso una hoja corriente se vuelve muy difícil de doblar a mano.',
       alcance: 'Parcial, deducción propia (cantidad y cambio: crecimiento multiplicativo; la tabla de la entrada PISA pone «cambio multiplicativo» en exponenciales).',
       choque: 'Sin choque fabricado: la intuición del alumno (cada doblez duplica las capas) es correcta, y la apertura muestra lo que permite: predecir 128 capas y casi 13 mm sin doblar, y entender por qué la hoja deja de ceder.',

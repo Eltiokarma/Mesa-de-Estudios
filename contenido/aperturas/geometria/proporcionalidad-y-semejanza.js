@@ -62,7 +62,7 @@
   const svg = `<svg viewBox="0 0 520 452" width="520" height="452" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="442" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['La foto entera,', 'más grande'])}
-    ${panel(260, 'Lo que se mide', false, ['Se cortan 5 cm,', 'quizá los zapatos'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', false, ['Se cortan 5 cm,', 'quizá los zapatos'])}
   </svg>`;
 
   return {
@@ -86,10 +86,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma foto de 10 cm por 15 cm, de una persona de cuerpo entero, y su ampliación en papel de 20 cm por 25 cm. Lo que predice: la ampliación trae la foto entera. Lo que se mide: la foto ampliada mide 20 cm por 30 cm, y al llenar el papel se cortan 5 cm, y según el encuadre pueden irse los zapatos.',
+      alt: 'Dos dibujos con la misma foto de 10 cm por 15 cm, de una persona de cuerpo entero, y su ampliación en papel de 20 cm por 25 cm. Lo que predice: la ampliación trae la foto entera. Lo que se calcula: la foto ampliada mide 20 cm por 30 cm, y al llenar el papel se cortan 5 cm, y según el encuadre pueden irse los zapatos.',
     },
     pregunta: 'La misma foto de 10 por 15 sí cabe entera, sin recortes, en un papel de 20 por 30. ¿Qué tienen 10 por 15 y 20 por 30 que no tienen 10 por 15 y 20 por 25?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Para agrandar una foto sin deformarla ni recortarla, su ancho y su alto tienen que multiplicarse por lo mismo; sumarles lo mismo a los dos cambia su forma.',
       alcance: 'Sí, por deducción propia (cantidad y espacio y forma: razón y escala).',
       choque: 'Sumando 10 cm al ancho y al alto, la foto de 10 por 15 debería caber entera en 20 por 25, y el estudio tiene que cortarle 5 cm.',
@@ -101,7 +103,7 @@
       notas: [
         'Colores (Gerson, 28 nov, «el de la unidad»): antes el ancho iba en naranja y el alto en turquesa; ahora, como en la idea 5, la foto chica (10 y 15) va en naranja y la grande (20 y 25) en turquesa, en el texto, las líneas y la figura.',
         'Tercera pasada (27 nov): la suma que estaba en prosa («al ancho le tocan 10 cm más y al alto también») sale a dos líneas, una por lado: 10 cm + 10 cm = 20 cm (ancho, naranja) y 15 cm + 10 cm = 25 cm (alto, turquesa). La oración de antes termina en dos puntos y la conclusión sigue debajo («Con esa suma, la foto debería caber entera…»). Sin palabras de doble sentido.',
-        'La figura dibuja la misma foto chica en los dos paneles y el mismo papel de 20 por 25. En «Lo que predice», la foto entera está dibujada dentro del papel (con un poco de papel libre a los lados, que no se nota porque el fondo es del mismo color): es lo que se espera. En «Lo que se mide», la foto ampliada a 20 por 30 se ve punteada en carmín y tenue fuera del papel.',
+        'La figura dibuja la misma foto chica en los dos paneles y el mismo papel de 20 por 25. En «Lo que predice», la foto entera está dibujada dentro del papel (con un poco de papel libre a los lados, que no se nota porque el fondo es del mismo color): es lo que se espera. En «Lo que se calcula», la foto ampliada a 20 por 30 se ve punteada en carmín y tenue fuera del papel.',
         'No se habla de áreas en ninguna parte, para no tocar la idea 5 (razón de áreas). La pregunta compara pares de medidas, como pide el skill (2.5): 10 y 20, 15 y 30, frente a 10 y 20, 15 y 25.',
         'Revisión del Escribidor Escribano (27 nov): sin cambios en el texto. Recalculado: 10 por 15 ampliada al doble da 20 por 30, y al papel de 25 le sobran 5 cm. 20 por 25 cm es la versión métrica de 8 por 10 pulgadas (20,3 por 25,4 cm).',
       ],

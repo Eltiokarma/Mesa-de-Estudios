@@ -73,6 +73,8 @@
     },
     pregunta: 'Si un tercer compañero escribiera «Es rica y cara», ¿su mensaje te ayudaría a decidir si vas o no a la cevichería?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Un conector como «pero» no solo une dos ideas, también hace pesar más la que viene después: por eso «rica, pero cara» y «cara, pero rica» traen los mismos datos y no recomiendan lo mismo.',
       alcance: 'Sí (marco de lectura de PISA 2025, deducción propia: integrar y relacionar las partes de un texto; el conector como pista de la relación entre ideas).',
       choque: 'Sin choque fabricado (apertura-pisa.md, punto 7): el alumno ya siente que el primer mensaje desanima y el segundo anima; lo que se le muestra es que los datos son los mismos y que la diferencia la hace el «pero», que pone el peso en lo que va después.',

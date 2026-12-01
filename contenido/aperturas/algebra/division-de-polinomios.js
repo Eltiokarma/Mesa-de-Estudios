@@ -81,6 +81,8 @@
     },
     pregunta: 'Si la misma estafa avanza una ronda más y se detiene ahí, ¿la fracción de los que no cobran será mayor, menor o casi igual que 27 de 40?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'En una estafa piramidal en la que cada uno trae a tres, cuando se detiene, los que no cobran son más de dos tercios de todos, no unos pocos al final.',
       alcance: 'Parcial (núcleo: cambio y relaciones, un total que crece de forma multiplicativa y se escribe para cualquier número de rondas; contexto de la competencia financiera; la división de polinomios, Horner y Ruffini son formalismo). Deducción propia con el marco de Matemática 2022.',
       choque: 'La promesa de que a cada uno le llega su turno, con el arreglo de que solo pierden unos pocos al final, predice que casi todos cobran; cuando la estafa de tres rondas se detiene, 27 de 40 no cobran.',

@@ -18,7 +18,7 @@
 
   // La misma caja en los dos paneles: dos brazos iguales (LARGO) con un tornillo en la caja (B1, B2) y otro en la
   // bandeja (T1, T2), girados 50° desde la horizontal; T1T2 queda paralela a B1B2 y la bandeja sigue horizontal en los
-  // dos paneles. «Lo que predice» es la intuición, que acierta: la bandeja sube derecha. «Lo que se mide» la carga de un
+  // dos paneles. «Lo que predice» es la intuición, que acierta: la bandeja sube derecha. «Lo que se deduce» la carga de un
   // solo lado y marca 0°, para descartar que la enderece su peso (doble revisión, 27 nov).
   const G = 50 * Math.PI / 180, LARGO = 100, SEP = 50, Y_B = 268;
   const tornillo = (x, y) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2.5"/>`;
@@ -30,7 +30,7 @@
     // La bandeja, dibujada horizontal y girada alrededor de T1.
     const rotar = `rotate(${r1(-giro * 180 / Math.PI)} ${r1(t1[0])} ${r1(t1[1])})`;
     const boton = (x, y) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="6" style="fill:var(--muted)"/>`;
-    // Botones repartidos en «Lo que predice»; en «Lo que se mide», amontonados en una punta de la bandeja.
+    // Botones repartidos en «Lo que predice»; en «Lo que se deduce», amontonados en una punta de la bandeja.
     const botones = predice
       ? boton(t1[0] + 4, t1[1] - 8) + boton(t1[0] + 20, t1[1] - 8) + boton(t1[0] + 36, t1[1] - 8)
       : boton(t1[0] - 8, t1[1] - 8) + boton(t1[0] + 5, t1[1] - 8) + boton(t1[0] - 2, t1[1] - 19) + boton(t1[0] - 8, t1[1] - 30);
@@ -59,7 +59,7 @@
   const svg = `<svg viewBox="0 0 520 400" width="520" height="400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="390" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['La bandeja sube', 'sin inclinarse'])}
-    ${panel(260, 'Lo que se mide', false, ['Cargada de un lado,', 'sigue a 0°'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se deduce', false, ['Cargada de un lado,', 'sigue a 0°'])}
   </svg>`;
 
   return {
@@ -77,10 +77,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo costurero visto de lado, con la bandeja unida a la caja por dos brazos iguales que giraron 50°. Lo que predice: la bandeja sube sin inclinarse. Lo que se mide: con los botones amontonados en una punta, la bandeja sigue horizontal, inclinada 0°.',
+      alt: 'Dos dibujos del mismo costurero visto de lado, con la bandeja unida a la caja por dos brazos iguales que giraron 50°. Lo que predice: la bandeja sube sin inclinarse. Lo que se deduce: con los botones amontonados en una punta, la bandeja sigue horizontal, inclinada 0°.',
     },
     pregunta: '¿Qué crees que tienen que cumplir los dos brazos y los cuatro tornillos para que la bandeja salga siempre horizontal?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Una figura de cuatro lados puede cambiar de forma y conservar algo, y eso se aprovecha: los brazos del costurero giran y la bandeja sale siempre horizontal, como la escobilla de un limpiaparabrisas de bus sale siempre parada.',
       alcance: 'Parcial, por deducción propia (espacio y forma: qué cambia y qué se conserva cuando una figura se mueve).',
       choque: 'No hay choque forzado (regla 7 de la segunda revisión): la intuición acierta, la bandeja sube derecha. Lo que la apertura muestra es para qué sirve y que no es cosa del peso: cargada de un lado sigue a 0°, mientras los brazos giran 50°.',

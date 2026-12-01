@@ -44,7 +44,7 @@
   const svg = `<svg viewBox="0 0 520 398" width="520" height="398" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="388" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 'más de 5 N', ['Cerca de la bisagra', 'cuesta más'])}
-    ${panel(260, 'Lo que se mide', 35, ['Cerca de la bisagra:', 'siete veces más'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 35, ['Cerca de la bisagra:', 'siete veces más'])}
   </svg>`;
 
   return {
@@ -61,10 +61,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'La misma puerta vista desde arriba, con la bisagra a la izquierda y la manija a 70 cm. Lo que predice la intuición: en la manija bastan 5 N y a 10 cm de la bisagra hace falta más, sin saber cuánto. Lo que se mide: a 10 cm de la bisagra hacen falta unos 35 N, siete veces más que en la manija.',
+      alt: 'La misma puerta vista desde arriba, con la bisagra a la izquierda y la manija a 70 cm. Lo que predice la intuición: en la manija bastan 5 N y a 10 cm de la bisagra hace falta más, sin saber cuánto. Lo que se calcula: a 10 cm de la bisagra hacen falta unos 35 N, siete veces más que en la manija.',
     },
     pregunta: 'Si empujas la manija hacia la bisagra, a lo largo de la puerta y no de frente, ¿crees que la puerta se abrirá?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Para hacer girar algo no basta la fuerza: importa lo lejos del eje que empujas, y por eso la manija de una puerta está lejos de la bisagra y la llave de ruedas tiene el mango largo.',
       alcance: 'Parcial (núcleo: una fuerza produce efectos distintos según dónde y hacia dónde se aplica; el equilibrio como compensación). El torque formal y el diagrama de cuerpo libre no entran en PISA.',
       choque: 'Sin choque forzado (punto 7): la intuición, cerca de la bisagra cuesta más, es correcta; lo medido le pone número (5 N en la manija y unos 35 N a 10 cm, siete veces más) y la aplica a la manija y a la llave de ruedas.',

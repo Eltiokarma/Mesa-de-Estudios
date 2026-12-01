@@ -40,7 +40,7 @@
       ${pies(x0, ['A 10 km, el bote', 'se ve entero'])}`;
   };
 
-  // «Lo que se mide»: el mar como un arco de circunferencia (curva exagerada). La vista sale del ojo y toca el arco en
+  // «Lo que se calcula»: el mar como un arco de circunferencia (curva exagerada). La vista sale del ojo y toca el arco en
   // un solo punto H; lo que queda más allá de H y debajo de esa recta no se ve.
   const curvo = x0 => {
     const R = 200, cx = x0 + 100, cy = 236 + R;              // el mar: circunferencia de centro (cx, cy)
@@ -93,6 +93,8 @@
     },
     pregunta: 'Si subes a lo alto de un acantilado de 30 m y miras el mismo bote, ¿crees que verás más o menos de su casco que desde la orilla?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Desde la orilla del mar, el horizonte está a solo unos 5 km, porque la línea que va de tus ojos al horizonte apenas toca la Tierra, y lo que queda detrás se esconde.',
       alcance: 'Parcial, por deducción propia (espacio y forma: un modelo geométrico, la Tierra como circunferencia, explica lo que se ve).',
       choque: 'La Tierra es tan grande que su curva no debería notarse en 10 km, y desde la orilla se esconden unos 2 m de la parte baja de un bote a esa distancia.',

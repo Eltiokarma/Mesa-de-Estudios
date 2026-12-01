@@ -63,6 +63,8 @@
     },
     pregunta: 'Si la moneda que lanzas tuviera el doble de masa que la que está quieta, ¿crees que después del golpe se quedaría quieta, seguiría avanzando o rebotaría hacia atrás?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'En un choque de frente entre dos monedas iguales, el movimiento pasa casi entero de una a otra: la que golpea se queda quieta y la otra sale con su rapidez.',
       alcance: 'Parcial (núcleo: conservación en un sistema; lo que se transfiere en una interacción). El coeficiente de restitución y el centro de masa no entran en PISA.',
       choque: 'La moneda que golpea tendría que seguir avanzando detrás de la otra; se queda casi quieta y la otra sale con casi toda su rapidez.',

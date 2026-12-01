@@ -41,10 +41,11 @@
       <text x="${cx}" y="${Y0 + 10 * C + 62}" text-anchor="middle" font-size="21" style="fill:var(--muted)">Pieza mordida:</text>
       <text x="${cx}" y="${Y0 + 10 * C + 86}" text-anchor="middle" font-size="21" style="fill:var(--muted)">siempre un escalón</text>`;
   };
-  // «Lo que se mide»: el rectángulo de 13 por 7, hecho con el bloque de 10 por 7 y la tira de 3 por 7 girada.
+  // «Lo que se calcula»: el rectángulo de 13 por 7, hecho con el bloque de 10 por 7 y la tira de 3 por 7 girada.
   const mide = (x0) => {
     const cx = x0 + 130, x = cx - 6.5 * C, y = Y0 + 3 * C;
-    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se mide</text>
+    // Mesa (1 dic, delegado): rótulo honesto.
+    return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">Lo que se calcula</text>
       ${cuadricula(x, y, 13, 7)}
       <rect x="${x}" y="${y}" width="${13 * C}" height="${7 * C}" fill="none" stroke="currentColor" stroke-width="2.5"/>
       <line x1="${x + 10 * C}" y1="${y}" x2="${x + 10 * C}" y2="${y + 7 * C}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
@@ -80,10 +81,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos en papel cuadriculado con la misma escala. Lo que predice la idea de que una pieza mordida sigue mordida: un cuadrado de 10 por 10 cuadraditos al que le falta una esquina de 3 por 3, que deja un escalón. Lo que se mide: con un solo corte, la misma pieza se rearma como un rectángulo exacto de 13 por 7 cuadraditos.',
+      alt: 'Dos dibujos en papel cuadriculado con la misma escala. Lo que predice la idea de que una pieza mordida sigue mordida: un cuadrado de 10 por 10 cuadraditos al que le falta una esquina de 3 por 3, que deja un escalón. Lo que se calcula: con un solo corte, la misma pieza se rearma como un rectángulo exacto de 13 por 7 cuadraditos.',
     },
     pregunta: 'Si el cuadrado fuera de 8 cuadraditos por lado y le recortaras una esquina de 2 por 2, ¿qué medidas crees que tendría el rectángulo?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Una pieza que no parece rectángulo puede rearmarse como uno sin perder nada: un cuadrado de 10 sin una esquina de 3 se vuelve un rectángulo exacto de 13 por 7, y esas medidas salen de la forma de la pieza, no de probar números.',
       alcance: 'Parcial (núcleo: espacio y forma, y cambio y relaciones; un área se puede reacomodar y escribir como producto de dos medidas; la factorización de polinomios y sus métodos, como el aspa, son formalismo). Deducción propia con el marco de Matemática 2022.',
       choque: 'La idea de que una pieza mordida sigue mordida predice que la L de 91 cuadraditos deja siempre un escalón, y con un solo corte se rearma como un rectángulo exacto de 13 por 7.',

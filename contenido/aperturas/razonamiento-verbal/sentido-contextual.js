@@ -60,6 +60,8 @@
     },
     pregunta: 'Un parte médico dice «estado leve y estable» y otro, «estado grave y estable». ¿Qué palabra de cada parte te dice cuánto peligro corre cada paciente?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'deducido',
       seLleva: 'Una palabra cambia de sentido según dónde se usa: en un parte médico, «estable» dice que el paciente no ha cambiado de manera importante, no que ya esté bien.',
       alcance: 'Sí (marco de lectura de PISA 2025, deducción propia: comprender el sentido literal y localizar en el texto la información que fija el sentido de una palabra).',
       choque: 'Con el sentido de la calle, «grave, pero estable» se lee como «ya está bien»; en el parte quiere decir que sigue grave y no cambia.',

@@ -67,7 +67,7 @@
   const svg = `<svg viewBox="0 0 520 372" width="520" height="372" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <line x1="260" y1="12" x2="260" y2="362" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', true, ['Una cifra mal leída:', 'registra otro producto'])}
-    ${panel(260, 'Lo que se mide', false, ['Una cifra mal leída:', 'la descarta'])}
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', false, ['Una cifra mal leída:', 'la descarta'])}
   </svg>`;
 
   return {
@@ -87,10 +87,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos del mismo código de barras de 13 cifras, con una mancha que tapa una cifra y la última cifra marcada. Lo que predice la idea de que el lector solo ve barras: pita y registra otro producto. Lo que se mide: el lector descarta la lectura y no registra nada, porque la cuenta de las cifras no cuadra.',
+      alt: 'Dos dibujos del mismo código de barras de 13 cifras, con una mancha que tapa una cifra y la última cifra marcada. Lo que predice la idea de que el lector solo ve barras: pita y registra otro producto. Lo que se calcula: el lector descarta la lectura y no registra nada, porque la cuenta de las cifras no cuadra.',
     },
     pregunta: 'En una boleta, el total es la suma de los precios. Si una mancha tapa uno de los precios, ves los demás y el total, y no hay descuentos, ¿puedes saber cuánto era el precio tapado?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Cuando unos números tienen que cumplir una cuenta, no son todos libres: la última cifra de un código de barras la deciden las otras 12, y por eso el lector de la caja descubre una cifra mal leída.',
       alcance: 'Parcial (deducción propia con el marco de Matemática PISA 2022: cantidad y razonamiento con números en un contexto real; los cuadrados mágicos como técnica de examen no son contenido PISA).',
       choque: 'Se cree que el lector, que solo ve barras, registraría otro producto con una cifra mal leída; en la caja, no pita, porque la cuenta de las 13 cifras no cuadra.',

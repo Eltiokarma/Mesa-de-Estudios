@@ -34,7 +34,7 @@
     <line x1="260" y1="12" x2="260" y2="370" style="stroke:var(--line)" stroke-width="2"/>
     ${panel(0, 'Lo que predice', 'S/ 3,33…', `<text x="130" y="282" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">juntan S/ 10</text>`,
       ['Con decimales,', 'el reparto sale justo'])}
-    ${panel(260, 'Lo que se mide', 'S/ 3,33', `<text x="368" y="282" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">juntan S/ 9,99</text>
+    ${panel(260, /* Mesa (1 dic, delegado): rótulo honesto */ 'Lo que se calcula', 'S/ 3,33', `<text x="368" y="282" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">juntan S/ 9,99</text>
       <circle cx="476" cy="274" r="15" fill="none" style="stroke:var(--c-h)" stroke-width="3" stroke-dasharray="4 3"/>
       <text x="476" y="306" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--c-h)">1 cént.</text>`,
       ['Falta un céntimo', 'que nadie pone'])}
@@ -65,10 +65,12 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos iguales: un billete de S/ 10 que se reparte entre tres amigos. Lo que predice la coma decimal: cada uno pone S/ 3,33… y juntan S/ 10 justos. Lo que se mide al pagar en céntimos: cada uno pone S/ 3,33, juntan S/ 9,99 y falta un céntimo.',
+      alt: 'Dos dibujos iguales: un billete de S/ 10 que se reparte entre tres amigos. Lo que predice la coma decimal: cada uno pone S/ 3,33… y juntan S/ 10 justos. Lo que se calcula al pagar en céntimos: cada uno pone S/ 3,33, juntan S/ 9,99 y falta un céntimo.',
     },
     pregunta: 'Si el gasto de S/\u00a010 se repartiera entre ocho amigos, ¿crees que el reparto saldría justo en céntimos, o sobraría o faltaría algo, como entre tres?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Hay repartos exactos como fracción, como 10/3, cuyo decimal nunca termina; por eso tres amigos no pueden pagar exactamente lo mismo en céntimos por un gasto de S/ 10.',
       alcance: 'Sí, deducción propia (cantidad: fracciones, decimales y redondeo con dinero).',
       choque: 'La coma decimal hace esperar que S/ 10 entre tres salga justo, como entre cuatro o entre cinco, y en céntimos siempre falta o sobra uno.',

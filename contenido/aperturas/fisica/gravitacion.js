@@ -68,6 +68,8 @@
     },
     pregunta: '¿Qué crees que le pasaría a la estación espacial si de pronto dejara de avanzar de lado y se quedara quieta allá arriba?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'medido',
       seLleva: 'En la estación espacial sí hay gravedad, casi tanta como en el suelo: los astronautas flotan porque caen junto con la estación, que avanza tan rápido de lado que nunca llega a la Tierra.',
       alcance: 'Parcial (núcleo: un modelo explica una observación y descarta una explicación popular; la gravedad como interacción a distancia que disminuye con la distancia). La ley con G y las leyes de Kepler no entran en PISA.',
       choque: 'Si allá arriba no hubiera gravedad, la estación se iría en línea recta; vuelve a pasar cada 92 minutos porque la gravedad la jala hacia la Tierra.',

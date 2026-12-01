@@ -78,6 +78,8 @@
     },
     pregunta: 'Si el bus frena de golpe mientras la moneda está en el aire, ¿dónde crees que caerá la moneda: en tu mano, delante de ella o detrás?',
     ficha: {
+      // Mesa (1 dic, delegado): rótulo honesto: el panel derecho dice cómo se obtiene el dato (docs/metodo/apertura-pisa.md).
+      panelDerecho: 'calculado',
       seLleva: 'Lo que se lanza desde algo en marcha sale con su rapidez de lado: la moneda que en el bus sube y baja derecho, vista desde la vereda, avanza con el bus y dibuja una curva.',
       alcance: 'Parcial (núcleo: qué cambia, respecto de qué y en qué intervalo; un movimiento en dos direcciones a la vez).',
       choque: 'Desde la vereda se tendría que ver lo mismo que desde el asiento, una moneda que sube y baja en el mismo sitio; desde la vereda, la moneda avanza unos 3,2 m mientras vuela y su camino es una curva.',
