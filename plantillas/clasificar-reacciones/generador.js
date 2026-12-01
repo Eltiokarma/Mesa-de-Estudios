@@ -613,7 +613,8 @@
       if (ES_REAC[sub] && (ro === 'oxR' || ro === 'redR')) {
         e = sub.startsWith('agente')
           ? H('AQ-agente-cruzado', `El ${F(f)} ${ro === 'oxR' ? 'se oxida: pierde electrones y se los da al otro, por eso es el agente reductor' : 'se reduce: gana electrones y le quita al otro, por eso es el agente oxidante'}. El agente lleva el nombre de lo que le hace al otro, no de lo que le pasa a él.`)
-          : { id: 'EC9-definiciones-al-reves', respaldo: 'parcial', fuente: FUENTE_EC,
+          // Documentado (encargo 3, 1 dic 2026): «reducirse es perder electrones», Caramel y Pacca (2011), Brasil.
+          : { id: 'EC9-definiciones-al-reves', respaldo: 'documentado', fuente: FUENTE_EC,
             explicacion: `Oxidarse es perder electrones (sube el número de oxidación) y reducirse es ganarlos (baja). El ${F(f)} ${ro === 'oxR' ? 'se oxida' : 'se reduce'}.` };
       } else if (!ES_REAC[sub] && (ro === 'oxP' || ro === 'redP')) {
         e = { id: 'EC9-definiciones-al-reves', respaldo: 'parcial', fuente: FUENTE_EC,
