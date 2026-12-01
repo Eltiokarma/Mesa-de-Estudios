@@ -54,7 +54,13 @@
   'use strict';
   const ID = 'rm-certezas';
   const FUENTE = 'docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: id.startsWith('RM6') ? FUENTE : null });
+  // RM6 (el caso con suerte en vez del peor caso): parcial desde el encargo 3 (1 dic 2026, ficha BM10): un estudio de
+  // aleatoriedad muestra a escolares que toman lo que pasó varias veces por seguro; el paso al peor caso es transferencia.
+  // RM6-no-se-sabe no es ese error y queda en hipótesis.
+  // Méndez Olave y Guzmán Retamal (2016), Bolema 30 (Chile, 8.º básico); transferencia al peor caso; la ficha va en la sección del encargo 3 del catálogo (la fuente debe ser un archivo del repo).
+  const FUENTE_RM6 = 'docs/investigacion/codigos-rm-procesos.md';
+  const favorable = id => /^RM6-favorable/.test(id);
+  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: favorable(id) ? 'parcial' : 'hipotesis', fuente: favorable(id) ? FUENTE_RM6 : id.startsWith('RM6') ? FUENTE : null });
   const v = P.v;
   const f = x => P.formatear(x, 0);
   const rango = (a, b) => { const r = []; for (let x = a; x <= b; x++) r.push(x); return r; };
@@ -854,8 +860,8 @@
       if (R.respuesta !== 'mezcla') throw new Error('cajas: la caja que sirve debía ser la rotulada mezcla');
       correcta = t(R.respuesta, `De la rotulada «${pr.mezcla}»`);
       errores = [
-        { id: 'RM6-favorable-a', clave: 'A', texto: `De la rotulada «${pr.A}»`, explicacion: `Si de «${pr.A}» sale ${pr.uB}, esa caja puede tener solo ${pr.B} o la mezcla: no se sabe. Contaste con la suerte de que la ${pr.cosa} lo diga todo.`, respaldo: 'hipotesis', fuente: FUENTE },
-        { id: 'RM6-favorable-b', clave: 'B', texto: `De la rotulada «${pr.B}»`, explicacion: `Si de «${pr.B}» sale ${pr.uA}, esa caja puede tener solo ${pr.A} o la mezcla: no se sabe. Contaste con la suerte de que la ${pr.cosa} lo diga todo.`, respaldo: 'hipotesis', fuente: FUENTE },
+        { id: 'RM6-favorable-a', clave: 'A', texto: `De la rotulada «${pr.A}»`, explicacion: `Si de «${pr.A}» sale ${pr.uB}, esa caja puede tener solo ${pr.B} o la mezcla: no se sabe. Contaste con la suerte de que la ${pr.cosa} lo diga todo.`, respaldo: 'parcial', fuente: FUENTE_RM6 },
+        { id: 'RM6-favorable-b', clave: 'B', texto: `De la rotulada «${pr.B}»`, explicacion: `Si de «${pr.B}» sale ${pr.uA}, esa caja puede tener solo ${pr.A} o la mezcla: no se sabe. Contaste con la suerte de que la ${pr.cosa} lo diga todo.`, respaldo: 'parcial', fuente: FUENTE_RM6 },
         { id: 'RMP31-cualquiera', clave: 'cualquiera', texto: 'De cualquiera de las tres', explicacion: `No da igual: solo en la caja rotulada «${pr.mezcla}» se sabe que no hay mezcla, así que la ${pr.cosa} que sale dice qué tiene.`, respaldo: 'hipotesis', fuente: null },
         { id: 'RMP34-una-de-mas', clave: 'dos', texto: 'Una sola no basta: hay que sacar de dos cajas', explicacion: 'Basta una: al saber qué tiene la caja rotulada como mezcla, las otras dos quedan obligadas porque sus rótulos también están errados.', respaldo: 'hipotesis', fuente: null },
       ];
