@@ -559,14 +559,16 @@
   };
 
   // ---------- Idea 4: una tabla no se supone, se comprueba ----------
-  // Cambia: la regla y la casilla elegida (se arrastra por la tabla) · Permanece: el conjunto {0, 1, 2, 3} · Progresa: las propiedades que
-  // se comprueban · Se reserva: el 3, que no tiene inverso dentro del conjunto · Debe verse: la fila del neutro repite el encabezado.
+  // Cambia: la regla y la casilla elegida (se arrastra por la tabla) · Permanece: la muestra de 0 a 3 · Progresa: las propiedades que
+  // se comprueban · Se reserva: el inverso de 3, que cae fuera de la muestra · Debe verse: la fila del neutro repite el encabezado.
+  // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-008): las reglas no se quedan en {0, 1, 2, 3} (0 ★ 0 = −1 con a + b − 1), así que la
+  // operación se define en los reales y la tabla de 0 a 3 es una muestra. En los reales, el inverso de 3 es −1.
   const C4 = [0, 1, 2, 3];
   const REGLAS = { 'a − 2b': (p, q) => p - 2 * q, 'a + b − 1': (p, q) => p + q - 1, 'el mayor': (p, q) => Math.max(p, q) };
   const tablaOp = (regla, extra = {}) => Object.assign({
     columnas: ['', ...C4.map(String)], colorCol: [null, 'i', 'i', 'i', 'i'],
     filas: C4.map(p => [{ t: String(p), color: 'o', fuerte: true }, ...C4.map(q => String(f(REGLAS[regla](p, q))))]),
-    alt: `Tabla de a ★ b = ${regla} para a y b en {0, 1, 2, 3}: filas a, columnas b`,
+    alt: `Muestra de la tabla de a ★ b = ${regla}, con a y b reales, de 0 a 3: filas a, columnas b`,
   }, extra);
   const tablaCasilla = val => tablaOp(val.regla, { resaltes: [{ f: val.a, c: val.b + 1, color: 'd' }, { f: val.b, c: val.a + 1, color: 'h' }] });
   const operaciones = {
@@ -623,13 +625,13 @@
         { estado: { corte: 1 }, texto: 'La fila del 1 repite los encabezados: 1 es el neutro.', ecuacion: ['1 ★ ', b, ' = 1 + ', b, ' − 1 = ', b] },
         { estado: { corte: 2 }, texto: '0 ★ 1 y 1 ★ 0 dan lo mismo: la tabla es simétrica.', ecuacion: [a, ' ★ ', b, ' = ', b, ' ★ ', a] },
         { estado: { corte: 3 }, texto: 'El inverso de 2 es 0: 2 ★ 0 da el neutro.', ecuacion: [`2 ★ 0 = ${f(REGLAS['a + b − 1'](2, 0))}`] },
-        { estado: { corte: 4 }, texto: 'Para 3 haría falta −1, que no está en el conjunto: sin inverso.', ecuacion: [`3 ★ (−1) = ${f(REGLAS['a + b − 1'](3, -1))}`] },
+        { estado: { corte: 4 }, texto: 'El inverso de 3 es −1, porque 3 ★ (−1) da el neutro. No aparece en la tabla, que muestra solo de 0 a 3.', ecuacion: [`3 ★ (−1) = ${f(REGLAS['a + b − 1'](3, -1))}`] },
       ],
     },
     regla: {
       texto: 'Las propiedades de una operación binaria se comprueban. Es conmutativa si la tabla es simétrica respecto de la diagonal; e es neutro si deja igual a cada elemento.',
       ecuacion: [a, ' ★ ', { llave: ['e'], nota: 'el neutro', color: 'c-d' }, ' = e ★ ', a, ' = ', a],
-      condicion: 'no se supone nada porque la regla se parezca a la suma. En los reales, el 0 no tiene inverso multiplicativo.',
+      condicion: 'no se supone nada porque la regla se parezca a la suma. Aquí la operación vale para todos los reales, y la tabla de 0 a 3 es solo una muestra. En los reales, el 0 no tiene inverso multiplicativo.',
     },
     // Así se resuelve (fase 2): los tres tipos de «Ahora tú» (evaluar, dos operaciones seguidas, el neutro) con otras
     // semillas y la misma regla p·a + q·b + k. La tabla anota cada operación hecha.
