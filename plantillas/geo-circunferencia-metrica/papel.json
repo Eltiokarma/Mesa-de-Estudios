@@ -32,6 +32,11 @@
       ],
       "unidades": [
         "geometria.relaciones-metricas"
+      ],
+      "datos": [
+        "Tangente PT y secante PAB: PT² = PA · PB (tramo exterior por secante entera).",
+        "La tangente es perpendicular al radio en el punto de tangencia.",
+        "Pitágoras: en un triángulo rectángulo, la suma de los cuadrados de los catetos es el cuadrado de la hipotenusa."
       ]
     },
     {
@@ -66,6 +71,9 @@
       ],
       "unidades": [
         "geometria.relaciones-metricas"
+      ],
+      "datos": [
+        "Cuerdas que se cortan en E: AE · EB = CE · ED."
       ]
     },
     {
@@ -91,6 +99,9 @@
       ],
       "unidades": [
         "geometria.relaciones-metricas"
+      ],
+      "datos": [
+        "Dos secantes desde P: PA · PB = PC · PD (tramo exterior por secante entera)."
       ]
     },
     {
@@ -216,6 +227,11 @@
       ],
       "unidades": [
         "geometria.relaciones-metricas"
+      ],
+      "datos": [
+        "Desde un punto exterior, las dos tangentes a una circunferencia miden lo mismo.",
+        "Pitágoras: en un triángulo rectángulo, la suma de los cuadrados de los catetos es el cuadrado de la hipotenusa.",
+        "Longitud de una semicircunferencia de radio r: π · r."
       ]
     },
     {
@@ -258,6 +274,12 @@
       ],
       "unidades": [
         "geometria.relaciones-metricas"
+      ],
+      "datos": [
+        "Pitágoras: en un triángulo rectángulo, la suma de los cuadrados de los catetos es el cuadrado de la hipotenusa.",
+        "Desde un punto exterior, las dos tangentes a una circunferencia miden lo mismo.",
+        "Valores de academia: sen 37° = 3/5 y cos 37° = 4/5.",
+        "Arcos iguales tienen cuerdas iguales."
       ]
     },
     {

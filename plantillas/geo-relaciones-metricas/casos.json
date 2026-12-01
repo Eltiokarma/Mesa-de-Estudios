@@ -1,354 +1,282 @@
 {
   "plantilla": "geo-relaciones-metricas",
   "tolerancia": 0.000001,
-  "nota": "Ángulos con la convención de academia (cos 37° = 4/5, cos 53° = 3/5). Longitudes en la unidad u del enunciado; áreas en u².",
-  "verificacion": "Verificador independiente (subagente, 12 nov 2026, tras la revisión): los 25 casos resueltos desde el enunciado con coordenadas (pies de perpendiculares, búsqueda por bisección del radio tangente, de la mediana y de la bisectriz, rectángulo de Marlen construido, heptágono regular con coordenadas) y la forma a√b a partir del cuadrado. Coinciden los 25 en respuesta y exacta (el caso 5 usa la convención de academia: 127° para un coseno de −3/5).",
+  "nota": "enunciado = lo que lee el alumno (enunciado y pregunta, con espacios normales); esperado.valor es el número y esperado.texto, la alternativa correcta que ve el alumno.",
+  "verificacion": "Script aparte (1 dic 2026, python3 -I, en el scratchpad de la sesión, fuera del repo: e10/geometria/verificar_casos.py), que no usa el generador: lee cada enunciado y lo resuelve con las fórmulas clásicas escritas allí (altura y catetos del triángulo rectángulo, Marlen, Euclides, mediana, bisectriz, paralelogramo, Herón, inradio, cuerdas, secantes y tangente, Ptolomeo y Viète). Los 25 dieron lo mismo.",
   "casos": [
     {
-      "semilla": 0,
-      "entrada": {
-        "tipo": "altura-hipotenusa",
-        "sub": "cateto",
-        "m": 9,
-        "n": 11
+      "semilla": 100,
+      "opciones": {
+        "tipo": "altura"
       },
+      "enunciado": "En el triángulo ABC, recto en B, la altura BH parte la hipotenusa en AH = 12 cm y HC = 27 cm. ¿Cuánto mide BH?",
       "esperado": {
-        "respuesta": 13.416407864998739,
-        "exacta": "6√5 m"
+        "valor": 18,
+        "texto": "18 cm"
       }
     },
     {
-      "semilla": 1,
-      "entrada": {
-        "tipo": "marlen",
-        "falta": "A",
-        "dist": {
-          "B": 25,
-          "C": 144,
-          "D": 225
-        }
+      "semilla": 101,
+      "opciones": {
+        "tipo": "cateto"
       },
+      "enunciado": "En el triángulo ABC, recto en B, la altura BH deja AH = 3 cm y HC = 9 cm. ¿Cuánto mide el cateto AB?",
       "esperado": {
-        "respuesta": 10.295630140987,
-        "exacta": "√106 cm"
+        "valor": 6,
+        "texto": "6 cm"
       }
     },
     {
-      "semilla": 2,
-      "entrada": {
-        "tipo": "semicircunferencia",
-        "sub": "area",
-        "d": 26,
-        "m": 1
+      "semilla": 102,
+      "opciones": {
+        "tipo": "proyeccion"
       },
+      "enunciado": "En el triángulo ABC, recto en B, la altura BH mide 6 cm y AH = 4 cm. ¿Cuánto mide HC?",
       "esperado": {
-        "respuesta": 65,
-        "exacta": "65 cm²"
+        "valor": 9,
+        "texto": "9 cm"
       }
     },
     {
-      "semilla": 3,
-      "entrada": {
-        "tipo": "mediana",
-        "sub": "lado",
-        "b": 5,
-        "c": 7,
-        "ma2": 12
+      "semilla": 103,
+      "opciones": {
+        "tipo": "semicirculo"
       },
+      "enunciado": "B está en una semicircunferencia de diámetro AC = 9 cm; la perpendicular desde B a AC cae en H, con AH = 1 cm. ¿Cuánto mide la cuerda AB?",
       "esperado": {
-        "respuesta": 10,
-        "exacta": "10 cm"
+        "valor": 3,
+        "texto": "3 cm"
       }
     },
     {
-      "semilla": 4,
-      "entrada": {
-        "tipo": "altura-hipotenusa",
-        "sub": "tangente",
-        "m": 11,
-        "n": 24,
-        "pide": "r"
+      "semilla": 104,
+      "opciones": {
+        "tipo": "marlen"
       },
+      "enunciado": "P está dentro del rectángulo ABCD, con PA = 6 cm, PB = 9 cm y PC = 10 cm. ¿Cuánto mide PD?",
       "esperado": {
-        "respuesta": 16.24807680927192,
-        "exacta": "2√66 cm"
+        "valor": 7.416198,
+        "texto": "≈ 7,42 cm"
       }
     },
     {
-      "semilla": 5,
-      "entrada": {
-        "tipo": "diferencia-cuadrados",
-        "ab2": 900,
-        "ac2": 1600,
-        "bc": 14
+      "semilla": 105,
+      "opciones": {
+        "tipo": "agudo"
       },
+      "enunciado": "En el triángulo ABC, a = BC = 12 cm, c = AB = 5 cm, el ángulo B es agudo y la proyección de AB sobre BC mide 2 cm. ¿Cuánto mide AC?",
       "esperado": {
-        "respuesta": 127,
-        "exacta": "127°"
+        "valor": 11,
+        "texto": "11 cm"
       }
     },
     {
-      "semilla": 6,
-      "entrada": {
-        "tipo": "figuras-compuestas",
-        "sub": "equilatero",
-        "s": 8
+      "semilla": 106,
+      "opciones": {
+        "tipo": "obtuso"
       },
+      "enunciado": "En el triángulo ABC, a = BC = 6 cm, c = AB = 14 cm y el ángulo B es obtuso. La proyección de AB sobre la recta BC mide 2 cm. ¿Cuánto mide AC?",
       "esperado": {
-        "respuesta": 21.166010488516726,
-        "exacta": "8√7 m"
+        "valor": 16,
+        "texto": "16 cm"
       }
     },
     {
-      "semilla": 7,
-      "entrada": {
-        "tipo": "altura-hipotenusa",
-        "sub": "h-catetos",
-        "a": 65,
-        "b": 156,
-        "pide": "AH"
+      "semilla": 107,
+      "opciones": {
+        "tipo": "proyEu"
       },
+      "enunciado": "En el triángulo ABC, a = BC = 15 cm, c = AB = 13 cm y b = AC = 8 cm. ¿Cuánto mide la proyección de AB sobre la recta BC?",
       "esperado": {
-        "respuesta": 25,
-        "exacta": "25 cm"
+        "valor": 11,
+        "texto": "11 cm"
       }
     },
     {
-      "semilla": 8,
-      "entrada": {
-        "tipo": "marlen",
-        "falta": "D",
-        "dist": {
-          "A": 196,
-          "B": 36,
-          "C": 9
-        }
+      "semilla": 108,
+      "opciones": {
+        "tipo": "alturaEu"
       },
+      "enunciado": "Un triángulo tiene a = BC = 14 cm, c = AB = 13 cm y b = AC = 15 cm. ¿Cuánto mide la altura que baja de A a BC?",
       "esperado": {
-        "respuesta": 13,
-        "exacta": "13 m"
+        "valor": 12,
+        "texto": "12 cm"
       }
     },
     {
-      "semilla": 9,
-      "entrada": {
-        "tipo": "altura-hipotenusa",
-        "sub": "h",
-        "m": 11,
-        "n": 13
+      "semilla": 109,
+      "opciones": {
+        "tipo": "mediana"
       },
+      "enunciado": "En el triángulo ABC, BA = 9 cm, BC = 15 cm y AC = 18 cm. ¿Cuánto mide la mediana BM, que va al punto medio de AC?",
       "esperado": {
-        "respuesta": 11.958260743101398,
-        "exacta": "√143 cm"
+        "valor": 8.485281,
+        "texto": "≈ 8,49 cm"
       }
     },
     {
-      "semilla": 11,
-      "entrada": {
-        "tipo": "semicircunferencia",
-        "sub": "cuerda",
-        "d": 26,
-        "m": 7
+      "semilla": 110,
+      "opciones": {
+        "tipo": "ladoMediana"
       },
+      "enunciado": "En el triángulo ABC, BA = 7 cm, AC = 14 cm y la mediana BM, que va al punto medio de AC, mide 6 cm. ¿Cuánto mide BC?",
       "esperado": {
-        "respuesta": 13.490737563232042,
-        "exacta": "√182 cm"
+        "valor": 11,
+        "texto": "11 cm"
       }
     },
     {
-      "semilla": 14,
-      "entrada": {
-        "tipo": "trapecio-perpendiculares",
-        "sub": "altura",
-        "d1": 20,
-        "d2": 15
+      "semilla": 111,
+      "opciones": {
+        "tipo": "bisectriz"
       },
+      "enunciado": "En el triángulo ABC, BA = 3 cm, BC = 12 cm y AC = 10 cm. ¿Cuánto mide la bisectriz BD del ángulo B?",
       "esperado": {
-        "respuesta": 12,
-        "exacta": "12 cm"
+        "valor": 4.472136,
+        "texto": "≈ 4,47 cm"
       }
     },
     {
-      "semilla": 15,
-      "entrada": {
-        "tipo": "heron",
-        "sub": "area",
-        "a": 13,
-        "b": 21,
-        "c": 20
+      "semilla": 112,
+      "opciones": {
+        "tipo": "paralelogramo"
       },
+      "enunciado": "Un paralelogramo tiene lados de 6 cm y 7 cm, y una diagonal de 9 cm. ¿Cuánto mide la otra diagonal?",
       "esperado": {
-        "respuesta": 126,
-        "exacta": "126 cm²"
+        "valor": 9.433981,
+        "texto": "≈ 9,43 cm"
       }
     },
     {
-      "semilla": 17,
-      "entrada": {
-        "tipo": "euclides",
-        "sub": "lado",
-        "b": 5,
-        "c": 11,
-        "m": 4,
-        "obtuso": false
+      "semilla": 113,
+      "opciones": {
+        "tipo": "area"
       },
+      "enunciado": "Un triángulo tiene lados de 13 cm, 13 cm y 24 cm. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 7.615773105863909,
-        "exacta": "√58 m"
+        "valor": 60,
+        "texto": "60 cm²"
       }
     },
     {
-      "semilla": 19,
-      "entrada": {
-        "tipo": "euclides",
-        "sub": "corona",
-        "R": 13,
-        "r": 7,
-        "m": 1
+      "semilla": 114,
+      "opciones": {
+        "tipo": "alturaH"
       },
+      "enunciado": "Un triángulo tiene lados de 12 cm, 17 cm y 25 cm. ¿Cuánto mide la altura que cae sobre el lado de 25 cm?",
       "esperado": {
-        "respuesta": 10,
-        "exacta": "10 cm"
+        "valor": 7.2,
+        "texto": "7,2 cm"
       }
     },
     {
-      "semilla": 21,
-      "entrada": {
-        "tipo": "ptolomeo",
-        "sub": "trapecio",
-        "B": 12,
-        "b": 2,
-        "l": 13
+      "semilla": 115,
+      "opciones": {
+        "tipo": "escala"
       },
+      "enunciado": "Un triángulo de lados 10 cm, 13 cm y 13 cm tiene 60 cm² de área. ¿Cuál es el área de otro con lados de 20 cm, 26 cm y 26 cm?",
       "esperado": {
-        "respuesta": 13.892443989449804,
-        "exacta": "√193 m"
+        "valor": 240,
+        "texto": "240 cm²"
       }
     },
     {
-      "semilla": 24,
-      "entrada": {
-        "tipo": "figuras-compuestas",
-        "sub": "cometa",
-        "a": 6,
-        "bm": 5,
-        "pide": "perimetro"
+      "semilla": 116,
+      "opciones": {
+        "tipo": "inradio"
       },
+      "enunciado": "Un triángulo tiene lados de 9 cm, 10 cm y 17 cm. ¿Cuánto mide el radio de su circunferencia inscrita?",
       "esperado": {
-        "respuesta": 28,
-        "exacta": "28 m"
+        "valor": 2,
+        "texto": "2 cm"
       }
     },
     {
-      "semilla": 26,
-      "entrada": {
-        "tipo": "trapecio-perpendiculares",
-        "sub": "area",
-        "B": 8,
-        "b": 2,
-        "d1": 6
+      "semilla": 117,
+      "opciones": {
+        "tipo": "cuerdas"
       },
+      "enunciado": "Dos cuerdas se cortan en P. Una queda en PA = 7 cm y PB = 8 cm; la otra tiene PC = 2 cm. ¿Cuánto mide PD?",
       "esperado": {
-        "respuesta": 24,
-        "exacta": "24 cm²"
+        "valor": 28,
+        "texto": "28 cm"
       }
     },
     {
-      "semilla": 33,
-      "entrada": {
-        "tipo": "ptolomeo",
-        "sub": "heptagono",
-        "k": 14
+      "semilla": 118,
+      "opciones": {
+        "tipo": "tangente"
       },
+      "enunciado": "Desde P, fuera de una circunferencia, una secante la corta en A y B con PA = 3 cm y AB = 24 cm. ¿Cuánto mide la tangente PT?",
       "esperado": {
-        "respuesta": 98,
-        "exacta": "98 cm"
+        "valor": 9,
+        "texto": "9 cm"
       }
     },
     {
-      "semilla": 49,
-      "entrada": {
-        "tipo": "figuras-compuestas",
-        "sub": "isosceles-bisectriz",
-        "a": 20,
-        "b": 15,
-        "pide": "HD"
+      "semilla": 119,
+      "opciones": {
+        "tipo": "secantes"
       },
+      "enunciado": "Desde P salen dos secantes: una corta en A y B con PA = 5 cm y AB = 9 cm; la otra corta en C y D con PC = 4 cm. ¿Cuánto mide PD?",
       "esperado": {
-        "respuesta": 4,
-        "exacta": "4 m"
+        "valor": 17.5,
+        "texto": "17,5 cm"
       }
     },
     {
-      "semilla": 50,
-      "entrada": {
-        "tipo": "euclides",
-        "sub": "proyeccion",
-        "a": 19,
-        "b": 19,
-        "c": 14
+      "semilla": 120,
+      "opciones": {
+        "tipo": "cuerdaX"
       },
+      "enunciado": "Las cuerdas AB y CD se cortan en P. PA = x cm, PB = (x + 6) cm, PC = 2 cm y PD = 36 cm. ¿Cuánto mide la cuerda AB?",
       "esperado": {
-        "respuesta": 7,
-        "exacta": "7 cm"
+        "valor": 18,
+        "texto": "18 cm"
       }
     },
     {
-      "semilla": 54,
-      "entrada": {
-        "tipo": "heron",
-        "sub": "altura",
-        "a": 12,
-        "b": 17,
-        "c": 25
+      "semilla": 121,
+      "opciones": {
+        "tipo": "arco"
       },
+      "enunciado": "ABC es un triángulo equilátero inscrito y P está en el arco BC que no contiene a A. PA = 17 cm y PB = 12 cm. ¿Cuánto mide PC?",
       "esperado": {
-        "respuesta": 15,
-        "exacta": "15 cm"
+        "valor": 5,
+        "texto": "5 cm"
       }
     },
     {
-      "semilla": 68,
-      "entrada": {
-        "tipo": "mediana",
-        "sub": "mediana",
-        "a": 8,
-        "b": 7,
-        "c": 13
+      "semilla": 122,
+      "opciones": {
+        "tipo": "trapecio"
       },
+      "enunciado": "Un trapecio isósceles inscrito tiene bases de 30 cm y 12 cm, y lados no paralelos de 15 cm. ¿Cuánto mide su diagonal?",
       "esperado": {
-        "respuesta": 9.643650760992955,
-        "exacta": "√93 cm"
+        "valor": 24.186773,
+        "texto": "≈ 24,19 cm"
       }
     },
     {
-      "semilla": "entrada-1",
-      "entrada": {
-        "tipo": "marlen",
-        "falta": "D",
-        "dist": {
-          "A": 196,
-          "B": 121,
-          "C": 169
-        }
+      "semilla": 123,
+      "opciones": {
+        "tipo": "diagonal"
       },
+      "enunciado": "ABCD está inscrito en una circunferencia: AB = 24 cm, BC = 7 cm, CD = 15 cm, DA = 20 cm y la diagonal AC = 25 cm. ¿Cuánto mide BD?",
       "esperado": {
-        "respuesta": 15.620499351813308,
-        "exacta": "2√61 cm"
+        "valor": 20,
+        "texto": "20 cm"
       }
     },
     {
-      "semilla": "salida-1",
-      "entrada": {
-        "tipo": "mediana",
-        "sub": "mediana",
-        "a": 6,
-        "b": 7,
-        "c": 9
+      "semilla": 124,
+      "opciones": {
+        "tipo": "viette"
       },
+      "enunciado": "ABCD está inscrito en una circunferencia, con AB = 24 cm, BC = 7 cm, CD = 15 cm y DA = 20 cm. ¿Cuánto vale AC ÷ BD?",
       "esperado": {
-        "respuesta": 7.483314773547883,
-        "exacta": "2√14 cm"
+        "valor": 1.25,
+        "texto": "1,25"
       }
     }
   ]

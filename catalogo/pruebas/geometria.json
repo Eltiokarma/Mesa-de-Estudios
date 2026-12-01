@@ -259,7 +259,13 @@
     "GE-PN4": {"respaldo": "hipotesis", "describe": "Parte la mediana en 3 : 1, por las tres medianas"},
     "GE-IN1": {"respaldo": "hipotesis", "describe": "Cree que la inscrita toca cada lado en su punto medio"},
     "GE-IN2": {"respaldo": "hipotesis", "describe": "Resta del semiperímetro un lado vecino en vez del opuesto"},
-    "GE-IN3": {"respaldo": "hipotesis", "describe": "Da el semiperímetro entero como tangente"}
+    "GE-IN3": {"respaldo": "hipotesis", "describe": "Da el semiperímetro entero como tangente"},
+    "GE11": {"respaldo": "parcial", "describe": "Usa Pitágoras sin ángulo recto o con una proyección como si fuera un cateto"},
+    "GE18": {"respaldo": "hipotesis", "describe": "Confunde la altura a la hipotenusa con un cateto, o la toma como promedio de las proyecciones"},
+    "GE-RM1": {"respaldo": "hipotesis", "describe": "Empareja el cateto con la proyección que no lo toca"},
+    "GE-POT1": {"respaldo": "hipotesis", "describe": "Toma la tangente como el promedio de los tramos de la secante"},
+    "GE-POT2": {"respaldo": "hipotesis", "describe": "Multiplica el tramo exterior por la cuerda AB en vez de por la secante entera"},
+    "GE-SEG-diferencia": {"respaldo": "parcial", "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"}
   },
   "pares": [
     {
@@ -2174,6 +2180,134 @@
             "texto": "4 m",
             "valor": 4,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "rme-01",
+      "plantilla": "geo-relaciones-metricas",
+      "unidad": "geometria.relaciones-metricas",
+      "mide": "Cada cateto al cuadrado es la hipotenusa por la proyección que lo toca (AB² = AC · AH), no la altura ni Pitágoras con la proyección",
+      "A": {
+        "enunciado": "En el triángulo ABC, recto en B, la altura BH deja AH = 4 cm y HC = 5 cm. ¿Cuánto mide el cateto AB?",
+        "datos": {
+          "AH": 4,
+          "HC": 5
+        },
+        "opciones": [
+          {
+            "texto": "≈ 6,71 cm",
+            "valor": 6.708204,
+            "error": "GE-RM1"
+          },
+          {
+            "texto": "≈ 4,47 cm",
+            "valor": 4.472136,
+            "error": "GE18"
+          },
+          {
+            "texto": "6 cm",
+            "valor": 6,
+            "correcta": true
+          },
+          {
+            "texto": "≈ 8,06 cm",
+            "valor": 8.062258,
+            "error": "GE11"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un techo con sus dos vigas inclinadas en ángulo recto en la cumbrera B tiene un tirante AC de 25 m, y el pendolón cae a 9 m de A. ¿Cuánto mide la viga AB?",
+        "datos": {
+          "AC": 25,
+          "AH": 9
+        },
+        "opciones": [
+          {
+            "texto": "15 m",
+            "valor": 15,
+            "correcta": true
+          },
+          {
+            "texto": "20 m",
+            "valor": 20,
+            "error": "GE-RM1"
+          },
+          {
+            "texto": "12 m",
+            "valor": 12,
+            "error": "GE18"
+          },
+          {
+            "texto": "≈ 23,32 m",
+            "valor": 23.323808,
+            "error": "GE11"
+          }
+        ]
+      }
+    },
+    {
+      "par": "rme-02",
+      "plantilla": "geo-relaciones-metricas",
+      "unidad": "geometria.relaciones-metricas",
+      "mide": "La tangente al cuadrado es el tramo exterior por la secante entera, medida desde P (PT² = PA · PB), no por la cuerda AB",
+      "A": {
+        "enunciado": "Desde un punto P exterior a una circunferencia se traza una secante que pasa por A y llega a B, con PA = 3 cm y AB = 9 cm. ¿Qué longitud tiene la tangente PT?",
+        "datos": {
+          "PA": 3,
+          "AB": 9
+        },
+        "opciones": [
+          {
+            "texto": "≈ 5,2 cm",
+            "valor": 5.196152,
+            "error": "GE-POT2"
+          },
+          {
+            "texto": "7,5 cm",
+            "valor": 7.5,
+            "error": "GE-POT1"
+          },
+          {
+            "texto": "9 cm",
+            "valor": 9,
+            "error": "GE-SEG-diferencia"
+          },
+          {
+            "texto": "6 cm",
+            "valor": 6,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Desde la entrada P, fuera de un jardín redondo, un sendero lo cruza en A y B con PA = 4 m y AB = 21 m. ¿Cuánto mide el sendero PT que apenas toca el borde en T?",
+        "datos": {
+          "PA": 4,
+          "AB": 21
+        },
+        "opciones": [
+          {
+            "texto": "≈ 9,17 m",
+            "valor": 9.165151,
+            "error": "GE-POT2"
+          },
+          {
+            "texto": "10 m",
+            "valor": 10,
+            "correcta": true
+          },
+          {
+            "texto": "14,5 m",
+            "valor": 14.5,
+            "error": "GE-POT1"
+          },
+          {
+            "texto": "21 m",
+            "valor": 21,
+            "error": "GE-SEG-diferencia"
           }
         ]
       }

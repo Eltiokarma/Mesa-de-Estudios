@@ -1,12 +1,21 @@
 {
   "id": "geo-relaciones-metricas",
-  "titulo": "Relaciones métricas en triángulos y cuadriláteros",
+  "titulo": "Relaciones métricas",
   "formato": "predicciones",
   "unidades": [
     "geometria.relaciones-metricas"
   ],
+  "temas": [
+    "Teorema de Pitágoras y relaciones en el triángulo rectángulo",
+    "Teorema de Euclides o de la proyección",
+    "Teoremas de Stewart y de la mediana",
+    "Longitud de la bisectriz",
+    "Teorema de Herón",
+    "Cuerdas, secantes y tangente",
+    "Teoremas de Ptolomeo y Viette"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",

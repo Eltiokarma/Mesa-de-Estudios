@@ -1977,6 +1977,116 @@
   const ESCENAS = { reloj, tranquera, rieles, pasaje, cartulina, tijeral, plaza, compas, lampara, caserio, parque, armazon, parcela, redondo, semejante,
     angulos: d => ({ fig: d.figura || { puntos: [] }, ls: g => (d.ls || []).map(l => g.S(l.p)), encima: g => (d.ls || []).map(l => { const q = g.S(l.p); return rotuloL(q[0], q[1], l.k); }).join('') }) };
   ESCENAS.notable = notable;   // Puntos notables (etapa 9, bloque propio)
+
+  // ---------- Relaciones métricas (1 dic, etapa 10; bloque propio) ----------
+  // Objetos (dibujos de prueba) bajo una figura de geo-figura que arma la teoría: el tijeral de un techo, la lámpara de
+  // escritorio con codo, la chacra con su canal de riego, el terreno con una laguna, el jardín redondo con senderos y la
+  // mesa redonda con sillas. Afirmación: los trazos de la figura son las piezas del objeto (vigas, brazos, cercos,
+  // senderos); el objeto solo se pone debajo, a la escala de geo-figura. Las sillas y las estacas son obstáculo para los
+  // rótulos.
+  //   { objeto: 'metrica', tipo: 'techo' | 'lampara' | 'chacra' | 'terreno' | 'jardin' | 'tronco' | 'mesa' | 'examen', figura,
+  //     vigas: [[id, id], …],    (techo, lampara) una viga o un brazo grueso bajo ese tramo
+  //     pared: [id, id],         (techo) la pared de la casa bajo el tirante, de ese punto a ese otro
+  //     mesa: id,                (lampara) la mesa: una línea con su borde bajo ese punto; la base de la lámpara en él
+  //     foco: [id, id],          (lampara) la pantalla del foco en el primer punto, abierta lejos del segundo
+  //     lamina: [id, …],         (chacra, terreno) el contorno relleno
+  //     canal: [id, id],         (chacra) el canal de riego: una franja bajo ese tramo
+  //     laguna: { centro: [x, y], rx, ry }   (terreno) la laguna, en coordenadas del plano
+  //     estacas: [id, …],        (terreno) una estaca en cada punto
+  //     redondo: { centro: id | [x, y], r }   (jardin, tronco, mesa) el pasto del jardín, el corte del tronco con sus
+  //                               anillos o el tablero de la mesa
+  //     senderos: [[id, id], …], (jardin) un sendero bajo ese tramo
+  //     sillas: [id, …],         (mesa) una silla junto a cada punto, por fuera del borde
+  //     cotas: [{ de, a, texto, color, ref, dist, en, desde, hasta }] }   la medida de un lado entero sobre una llave
+  //   y lo común: llaves, ladosRot, libres (comunes).
+  function metrica(d) {
+    const f0 = d.figura || { puntos: [] }, tipo = d.tipo || 'examen';
+    const ALT = { techo: 'El tijeral del techo de una casa.', lampara: 'Una lámpara de escritorio con su codo.', chacra: 'Una chacra triangular con su canal de riego.',
+      terreno: 'Un terreno triangular con una laguna en medio.', jardin: 'El jardín redondo de una plaza con sus senderos.', mesa: 'Una mesa redonda con sus sillas.', examen: 'Una figura de geometría.' };
+    const fig = Object.assign({}, f0, { alt: f0.alt || d.alt || ALT[tipo] || ALT.examen, puntos: f0.puntos || [] });
+    const P = (g, r) => (typeof r === 'string' ? g.S(r) : g.S(r));
+    const radioPx = (g, c, r) => { const p = typeof c === 'string' ? fig.puntos.find(x => x.id === c) : { x: c[0], y: c[1] }; if (!p) return 0; const a = g.S([p.x, p.y]), b = g.S([p.x + r, p.y]); return a && b ? Math.abs(b[0] - a[0]) : 0; };
+    const centroDe = g => { const c = d.redondo && d.redondo.centro; return c === undefined ? null : P(g, c); };
+    // Una silla: un cuadradito redondeado de 12 px, por fuera del borde de la mesa, en la recta del centro al punto.
+    const silla = (g, id) => { const c = centroDe(g), p = P(g, id); if (!c || !p) return null; const u = [p[0] - c[0], p[1] - c[1]], L = Math.hypot(...u) || 1; return [p[0] + u[0] / L * 36, p[1] + u[1] / L * 36]; };
+    const estaca = (g, id) => P(g, id);
+    const deco = (g, corte) => {
+      let s = '';
+      if (tipo === 'jardin' || tipo === 'chacra' || tipo === 'terreno') s += `<rect x="8" y="8" width="${W - 16}" height="${n(g.alto - 16)}" rx="6" fill="currentColor" fill-opacity="0.035"/>`;
+      if (tipo === 'techo' && d.pared) {
+        const a = P(g, d.pared[0]), b = P(g, d.pared[1]);
+        if (a && b) { const x0 = Math.min(a[0], b[0]) + 4, x1 = Math.max(a[0], b[0]) - 4, y0 = Math.max(a[1], b[1]) + 3, y1 = g.alto - 10;
+          if (y1 > y0 + 6) s += `<g data-objeto="casa" data-prueba="si"><rect x="${n(x0)}" y="${n(y0)}" width="${n(x1 - x0)}" height="${n(y1 - y0)}" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2"/>`
+            + `<line x1="${n(M)}" y1="${n(y1)}" x2="${n(W - M)}" y2="${n(y1)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/></g>`; }
+      }
+      if (tipo === 'lampara' && d.mesa) {
+        const c = P(g, d.mesa);
+        if (c) s += `<g data-objeto="mesa" data-prueba="si"><line x1="${n(M)}" y1="${n(c[1] + 4)}" x2="${n(W - M)}" y2="${n(c[1] + 4)}" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.6"/>`
+          + `<rect x="${n(M)}" y="${n(c[1] + 4)}" width="${n(W - 2 * M)}" height="6" fill="currentColor" fill-opacity="0.08"/>`
+          + `<path d="${rutaPx([[c[0] - 14, c[1] + 4], [c[0] + 14, c[1] + 4], [c[0] + 8, c[1] - 3], [c[0] - 8, c[1] - 3]])}" fill="currentColor" fill-opacity="0.25"/></g>`;
+      }
+      for (const [a, b] of d.vigas || []) { const p = P(g, a), q = P(g, b); if (p && q) s += `<path data-objeto="${tipo === 'lampara' ? 'brazo' : 'viga'}" data-prueba="si" d="${rutaPx([p, q], false)}" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="${tipo === 'lampara' ? 7 : 9}" stroke-linecap="round"/>`; }
+      if (tipo === 'lampara' && d.foco) {
+        const p = P(g, d.foco[0]), q = P(g, d.foco[1]);
+        if (p && q) { const u = [p[0] - q[0], p[1] - q[1]], L = Math.hypot(...u) || 1, e = [u[0] / L, u[1] / L], o = [-e[1], e[0]];
+          const A1 = [p[0] + o[0] * 5, p[1] + o[1] * 5], A2 = [p[0] - o[0] * 5, p[1] - o[1] * 5], B1 = [p[0] + e[0] * 13 + o[0] * 11, p[1] + e[1] * 13 + o[1] * 11], B2 = [p[0] + e[0] * 13 - o[0] * 11, p[1] + e[1] * 13 - o[1] * 11];
+          s += `<path data-objeto="foco" data-prueba="si" d="${rutaPx([A1, B1, B2, A2])}" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-linejoin="round"/>`;
+          // La luz (lector en frío, 1 dic: «el foco no se reconoce»): el foco redondo en la boca y tres rayos cortos.
+          const bo = [p[0] + e[0] * 13, p[1] + e[1] * 13];
+          s += `<g data-objeto="luz" data-prueba="si"><circle cx="${n(p[0] + e[0] * 9)}" cy="${n(p[1] + e[1] * 9)}" r="3.5" fill="currentColor" fill-opacity="0.35"/>`
+            + [-0.5, 0, 0.5].map(k => { const c = Math.cos(k), sn = Math.sin(k), r = [e[0] * c - e[1] * sn, e[0] * sn + e[1] * c];
+              return `<path d="${rutaPx([[bo[0] + r[0] * 4, bo[1] + r[1] * 4], [bo[0] + r[0] * 11, bo[1] + r[1] * 11]], false)}" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round"/>`; }).join('') + '</g>'; }
+      }
+      const lam = (d.lamina || []).map(id => P(g, id));
+      if (lam.length >= 3 && lam.every(Boolean)) s += `<path data-objeto="${tipo === 'chacra' ? 'chacra' : 'terreno'}" data-prueba="si" d="${rutaPx(lam)}" fill="currentColor" fill-opacity="0.08"/>`;
+      if (d.canal) { const p = P(g, d.canal[0]), q = P(g, d.canal[1]); if (p && q) s += `<path data-objeto="canal" data-prueba="si" d="${rutaPx([p, q], false)}" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="8" stroke-linecap="round"/>`; }
+      if (d.laguna) { const c = g.S(d.laguna.centro), rx = radioPx(g, d.laguna.centro, d.laguna.rx), ry = radioPx(g, d.laguna.centro, d.laguna.ry || d.laguna.rx);
+        if (c && rx > 0) s += `<ellipse data-objeto="laguna" data-prueba="si" cx="${n(c[0])}" cy="${n(c[1])}" rx="${n(rx)}" ry="${n(ry)}" fill="currentColor" fill-opacity="0.16"/>`
+          // Dos ondas dentro, para que se lea como agua (lector en frío, 1 dic: «una mancha gris»).
+          + [-0.3, 0.3].map(k => { const y = c[1] + k * ry, w = rx * 0.55, x0 = c[0] - w; return `<path d="M${n(x0)} ${n(y)} q${n(w / 4)} -3 ${n(w / 2)} 0 t${n(w / 2)} 0 t${n(w / 2)} 0 t${n(w / 2)} 0" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1"/>`; }).join(''); }
+      if (d.redondo) { const c = centroDe(g), r = radioPx(g, d.redondo.centro, d.redondo.r);
+        if (c && r > 0 && tipo === 'tronco') s += `<g data-objeto="tronco" data-prueba="si"><circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(r)}" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="3"/>`
+          + [0.66, 0.33].map(k => `<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(r * k)}" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>`).join('') + '</g>';
+        else if (c && r > 0) s += tipo === 'mesa' ? `<circle data-objeto="mesa" data-prueba="si" cx="${n(c[0])}" cy="${n(c[1])}" r="${n(r)}" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.3" stroke-width="4"/>`
+          : `<circle data-objeto="jardin" data-prueba="si" cx="${n(c[0])}" cy="${n(c[1])}" r="${n(r)}" fill="currentColor" fill-opacity="0.1"/>`; }
+      for (const [a, b] of d.senderos || []) { const p = P(g, a), q = P(g, b); if (p && q) s += `<path data-objeto="sendero" data-prueba="si" d="${rutaPx([p, q], false)}" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="10" stroke-linecap="round"/>`; }
+      // Una silla vista desde arriba: el asiento y, del lado de afuera, el respaldo (lector en frío, 1 dic: «parecen corchetes»).
+      for (const id of d.sillas || []) { const c = silla(g, id), o = centroDe(g); if (!c) continue;
+        const ang = o ? Math.atan2(c[1] - o[1], c[0] - o[0]) * 180 / Math.PI : 0;
+        s += `<g data-objeto="silla" data-prueba="si" transform="translate(${n(c[0])} ${n(c[1])}) rotate(${n(ang)})"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="var(--card)" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.3"/>`
+          + '<rect x="7" y="-9.5" width="4.5" height="19" rx="2" fill="currentColor" fill-opacity="0.45"/></g>'; }
+      for (const id of d.estacas || []) { const c = estaca(g, id); if (c) s += `<rect data-objeto="estaca" data-prueba="si" x="${n(c[0] - 2)}" y="${n(c[1] - 7)}" width="4" height="9" fill="currentColor" fill-opacity="0.45"/>`; }
+      void corte;
+      return s;
+    };
+    // cotas: [{ de, a, texto, color, ref, dist, en, desde, hasta }]: la medida de un lado entero sobre una llave que une sus
+    // dos puntas, como en el bloque «semejante» (para un lado con otro punto encima, como AC con el pie H o con D).
+    const cotas = (g, corte) => {
+      let svg = ''; const lineas = [], cajas = [];
+      for (const t of d.cotas || []) {
+        if (!ve(t, corte)) continue;
+        const p = g.S(t.de), q = g.S(t.a); if (!p || !q) continue;
+        const nv = normalFuera(p, q, t.ref === undefined ? centroDe(g, fig) : g.S(t.ref)), u = unidad(p, q), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const conLetra = id => fig.puntos.some(x => x.id === id && x.rotulo && ve(x, corte));
+        const o = t.dist || 14, e0 = conLetra(t.de) ? Math.min(14, L / 4) : 3, e1 = conLetra(t.a) ? Math.min(14, L / 4) : 3, c = T.color(t.color);
+        const Pq = (base, k, sl) => [base[0] + u[0] * k + nv[0] * sl, base[1] + u[1] * k + nv[1] * sl];
+        const a0 = Pq(p, e0, o - 6), a1 = Pq(p, e0, o), b1 = Pq(q, -e1, o), b0 = Pq(q, -e1, o - 6);
+        svg += `<path data-cota="${t.de}${t.a}" d="${rutaPx([a0, a1, b1, b0], false)}" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+        lineas.push([a0, a1], [a1, b1], [b1, b0]);
+        const w = T.ancho(String(t.texto), TAM, 700), dd = o + 4 + soporte(w, ALTO_T, nv), en = t.en === undefined ? 0.5 : t.en, m = [a1[0] + (b1[0] - a1[0]) * en, a1[1] + (b1[1] - a1[1]) * en];
+        const r = rotuloEn(m[0] + nv[0] * (dd - o), m[1] + nv[1] * (dd - o), t.texto, t.color);
+        svg += r.svg; cajas.push(r.caja);
+      }
+      return { svg, lineas, cajas };
+    };
+    const extra = (g, corte) => {
+      const ct = cotas(g, corte), lineas = ct.lineas.slice();
+      for (const id of d.sillas || []) { const c = silla(g, id); if (c) lineas.push(...bordes([[c[0] - 12, c[1] - 12], [c[0] + 12, c[1] - 12], [c[0] + 12, c[1] + 12], [c[0] - 12, c[1] + 12]])); }
+      return { svg: ct.svg, lineas, cajas: ct.cajas };
+    };
+    return { fig, deco, extra, ids: fig.puntos.map(q => q.id) };
+  }
+  ESCENAS.metrica = metrica;   // Relaciones métricas (etapa 10, bloque propio)
   // manija: el id del punto que el juego arrastra; su letra se aleja 8 px más (la manija, de radio 13, la tapaba).
   const escena = d => {
     const e = ESCENAS[d.objeto](d);

@@ -148,8 +148,8 @@
       "universidades": {"uni": {"semanas": [7, 8]}, "unmsm": {"temas": [9]}},
       "potencial_visual": "alto",
       "grado": 4,
-      "requiere": ["geometria.proporcionalidad-y-semejanza"],
-      "plantillas": ["triangulo-estira", "geo-circunferencia-metrica", "geo-relaciones-metricas", "geo-triangulos-notables", "geo-proporcionalidad"],
+      "requiere": ["geometria.puntos-notables"],
+      "plantillas": ["geo-relaciones-metricas", "geo-circunferencia-metrica", "triangulo-estira", "geo-triangulos-notables", "geo-proporcionalidad"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {

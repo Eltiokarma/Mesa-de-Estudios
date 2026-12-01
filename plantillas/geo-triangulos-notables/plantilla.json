@@ -7,7 +7,7 @@
     "geometria.relaciones-metricas"
   ],
   "estado": "borrador",
-  "rehacer": ["geometria.puntos-notables"],
+  "rehacer": ["geometria.puntos-notables", "geometria.relaciones-metricas"],
   "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
