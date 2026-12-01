@@ -584,7 +584,7 @@ const P5 = { id:'binomio-newton-paso5', ok:'c', opts:[
     b:'126a⁵b⁴ tiene 4 letras b: es t₅. Se cuenta desde t₁ = a⁹, que tiene k = 0; por eso t₄ tiene k = 3.',
     d:'84a³b⁶ cambia los exponentes: en t₄ se eligió b solo 3 veces, así que b va al cubo y a, a la sexta.' } };
 const P6 = { id:'binomio-newton-paso6', ok:'b', opts:[
-  ['a', K6.errores.sinElevar.texto, 'BN4-no-eleva-el-coeficiente', 'hipotesis'],
+  ['a', K6.errores.sinElevar.texto, 'BN4-no-eleva-el-coeficiente', 'parcial'],
   ['b', K6.texto],
   ['c', K6.errores.desfase.texto, 'BN2-desfase-del-indice', 'hipotesis'],
   ['d', K6.errores.sinCoef.texto, 'BN3-olvida-el-combinatorio', 'hipotesis']],
@@ -595,7 +595,7 @@ const P6 = { id:'binomio-newton-paso6', ok:'b', opts:[
 const P7 = { id:'binomio-newton-paso7', ok:'b', opts:[
   ['a', T7.errores.sinSigno.texto, 'BN8-olvida-el-signo', 'hipotesis'],
   ['b', T7.texto],
-  ['c', T7.errores.sinElevar.texto, 'BN4-no-eleva-el-coeficiente', 'hipotesis'],
+  ['c', T7.errores.sinElevar.texto, 'BN4-no-eleva-el-coeficiente', 'parcial'],
   ['d', T7.errores.desfase.texto, 'BN2-desfase-del-indice', 'hipotesis']],
   fb:{ b:'¡Bien! t₄ tiene k = 3: tres veces −2. C(5, 3) · x² · (−2)³ = 10 · x² · (−8) = −80x².',
     a:'80x² olvida el signo: (−2)³ = −8 es negativo porque el exponente es impar. En (x − 2)⁵ los signos de los términos se alternan.',
