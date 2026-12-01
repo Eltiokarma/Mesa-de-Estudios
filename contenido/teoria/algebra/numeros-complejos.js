@@ -1,7 +1,8 @@
 /*
  * Teoría de «Números complejos» (algebra.numeros-complejos). Molde: docs/teoria.md.
  * Fuente del contenido: docs/teoria/matriz/algebra.json (unidad 14), expediente teoria-152-unidades (Álgebra) y
- * historia-ecuaciones (pp. 57–68). Errores: los CX de plantillas/numeros-complejos/ (hipótesis) y TAL-* nuevos.
+ * historia-ecuaciones (pp. 57–68). Errores: los CX de plantillas/numeros-complejos/ (hipótesis) y TAL-* nuevos;
+ * CX36 (BA18, módulo medido desde el origen; parcial) entra el 1 dic con la mesa er-rehacer.
  * Colores (regla 4): z naranja (c-o), w turquesa (c-i), el resultado verde (c-d), el conjugado y lo que falla rojo (c-h).
  *
  * Ficha de tarea (diseno-y-animacion):
@@ -849,11 +850,16 @@
         let p; do { p = [r.ent(-4, 4), r.ent(-4, 4)]; } while (((p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 <= R * R) !== quiere);
         const d2 = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2, adentro = d2 <= R * R;
         const ds = raizTxt(d2);
+        const dO = p[0] ** 2 + p[1] ** 2, desdeOrigen = (c[0] !== 0 || c[1] !== 0) && (dO <= R * R) !== adentro;
         return {
           pregunta: ['¿El punto ', fc(...p), ' está en la región ', { abs: [expr] }, ` ≤ ${R}?`],
           opciones: [
             { id: 'c', texto: adentro ? 'Sí, está dentro o en el borde' : 'No, está fuera', correcta: true },
-            { id: 'otra', texto: adentro ? 'No, está fuera' : 'Sí, está dentro o en el borde', error: adentro ? 'TAL-DISTANCIA' : 'TAL-CENTRO-SIGNO', siFuera: adentro ? `Sería cierto si su distancia al centro pasara de ${R}; es ${ds}.` : `Sería cierto si su distancia al centro fuera ${R} o menos; es ${ds}.` },
+            // Errores reales (1 dic, mesa er-rehacer): CX36 · BA18. Si medir desde el origen da la respuesta contraria, esa
+            // es la lectura del error documentado y reemplaza a TAL-DISTANCIA o TAL-CENTRO-SIGNO (hipótesis).
+            desdeOrigen
+              ? { id: 'otra', texto: adentro ? 'No, está fuera' : 'Sí, está dentro o en el borde', error: 'CX36', siFuera: `Bien medir un largo y compararlo con ${R}. Pero |${fc(...p)}| = ${raizTxt(dO)} es la distancia al origen; la región mide desde el centro ${fc(...c)}, y ahí la distancia es ${ds}.` }
+              : { id: 'otra', texto: adentro ? 'No, está fuera' : 'Sí, está dentro o en el borde', error: adentro ? 'TAL-DISTANCIA' : 'TAL-CENTRO-SIGNO', siFuera: adentro ? `Sería cierto si su distancia al centro pasara de ${R}; es ${ds}.` : `Sería cierto si su distancia al centro fuera ${R} o menos; es ${ds}.` },
           ],
           solucion: { texto: `Su distancia al centro ${fc(...c)} es ${ds}, ${adentro ? 'no más' : 'más'} que ${R}.`, ecuacion: [{ abs: [`(${fc(...p)}) − (${fc(...c)})`] }, ` = ${ds}`], dibujo: { datos: Object.assign(EJE(-4), disco(c[0], c[1], R), { puntos: [{ x: c[0], y: c[1], color: 'i' }, { x: p[0], y: p[1], color: 'o', rotulo: fc(...p) }] }), estado: {} } },
         };
