@@ -28,7 +28,8 @@
  * Datos (contrato, punto 13): las propiedades y reglas que se usan (D = d · q + r, la tabla de Ruffini, el teorema del
  * resto, el término de lugar k), nunca el paso hecho ni la respuesta.
  * Errores: los códigos de la teoría (PO de plantillas/polinomios/, hipótesis del proyecto; AL16, de
- * docs/investigacion/algebra-funciones-ideas-erroneas.md; TAL-*, hipótesis de diseño de la teoría). De todos los errores
+ * docs/investigacion/algebra-funciones-ideas-erroneas.md; TAL-*, hipótesis de diseño de la teoría;
+ * PO2, parcial desde el encargo 3). De todos los errores
  * de un problema van 3 o 4, elegidos para que la correcta no sea la central ni, si es un número, un extremo. Cada
  * explicación empieza por lo que el alumno hizo bien y muestra lo que da su error.
  * La práctica no repite ninguna Predice de la unidad (grado 7 entre grado 3; 6x⁴ + x³ + 4x − 1 entre 2x² + x − 1;
@@ -83,7 +84,9 @@
   const Td = t => v('d', t), Ta = t => v('a', t), Tq = t => v('q', t), Tr = t => v('r', t);
 
   // ---- Errores: el respaldo sale del código ----
-  const RESPALDO = { AL16: ['parcial', INV] };
+  // Encargo 3 (1 dic 2026). PO2: en Ruffini, usar el número del divisor con su mismo signo (x + 2 → 2).
+  // Producción de un alumno en Filipinas (Agsalon y otros, 2023; ficha BA12 de B-errores-algebra.md), sin cifra: parcial.
+  const RESPALDO = { AL16: ['parcial', INV], PO2: ['parcial', ESC] };
   const de = id => RESPALDO[id] || (/^PO\d/.test(id) ? ['hipotesis', ESC] : ['hipotesis', TEO]);
   function e(id, texto, explicar) { if (texto === null) return null; const [respaldo, fuente] = de(id); return { id, clave: texto, texto, explicacion: explicar(texto), respaldo, fuente }; }
   function en(id, valor, explicar) { if (!Number.isFinite(valor)) return null; const [respaldo, fuente] = de(id); return { id, valor, texto: f(valor), explicacion: explicar(f(valor)), respaldo, fuente }; }
