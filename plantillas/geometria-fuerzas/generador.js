@@ -58,7 +58,11 @@
   const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
   const NIVEL = { regiones: 1, angulo: 1, forma: 2, 'forma-expandida': 3, 'hib-central': 1, 'sigma-pi': 2, 'electrones-pi': 2, 'hib-carbono': 3, polar: 2, 'cual-polar': 3,
     'que-fuerza': 1, 'cual-hierve': 2, puente: 2 };
-  const DOCUMENTADOS = { EN8: 'documentado', EN9: 'parcial', EN10: 'documentado', EN11: 'documentado', EN12: 'documentado', EN14: 'documentado', EN15: 'documentado', EN16: 'documentado' };
+  // Encargo 3 (1 dic 2026): QM-ANGULO-PLANO es EN10 (leer en plano el dibujo del papel) medido con otro ítem, Karonen
+  // y otros (2021), tabla 3; QM-PUENTE-POLAR es la variante de EN15 que elige el H unido a un átomo electronegativo
+  // cualquiera (Schmidt 1996, tabla 1: 22 % y 29 % eligen NH₃ y CH₃F «porque F y N son electronegativos»).
+  const DOCUMENTADOS = { EN8: 'documentado', EN9: 'parcial', EN10: 'documentado', EN11: 'documentado', EN12: 'documentado', EN14: 'documentado', EN15: 'documentado', EN16: 'documentado',
+    'QM-ANGULO-PLANO': 'parcial', 'QM-PUENTE-POLAR': 'parcial' };
   const err = (id, texto, explicacion) => ({ id, clave: texto, texto, explicacion, respaldo: DOCUMENTADOS[id] || 'hipotesis', fuente: FUENTE });
   // Elige 3 o 4 errores con los que la correcta no queda como la alternativa «central» (se adivinaría sin resolver).
   const trozos = t => String(t).replace(/[()]/g, ' ').split(/[\s;,:]+|(?=[+−\-·/>])|(?<=[+−\-·/>])/).filter(Boolean);
