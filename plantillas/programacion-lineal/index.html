@@ -972,7 +972,8 @@ const EXPS = [
       <p>En la tabla se ve como un empate entre dos vértices vecinos. Si el examen pregunta «cuántas soluciones enteras», hay que contar los puntos enteros de ese lado.</p>
       <p class="fuente">Creer que el óptimo siempre es único es hipótesis nuestra; no encontramos estudios con datos.</p>` },
   { id:'minimizar', corto:'Minimizar un costo',
-    q:`En una chacra de Ilave se siembran ${X_('x')} hectáreas de quinua e ${Y_('y')} de papa. Hay que sembrar ${R1_('al menos 6 ha en total')}, ${R2_('a lo más 5 de quinua')} y ${R3_('a lo más 4 de papa')}. Cada hectárea de quinua cuesta 2 mil soles y cada una de papa, 3 mil: ${Z_('z = 2x + 3y')} (en miles). ¿Dónde el costo es mínimo?`,
+    // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+    q:`En una chacra de Yunguyo se siembran ${X_('x')} hectáreas de quinua e ${Y_('y')} de papa. Hay que sembrar ${R1_('al menos 6 ha en total')}, ${R2_('a lo más 5 de quinua')} y ${R3_('a lo más 4 de papa')}. Cada hectárea de quinua cuesta 2 mil soles y cada una de papa, 3 mil: ${Z_('z = 2x + 3y')} (en miles). ¿Dónde el costo es mínimo?`,
     opts:[['a', QM.errores.masCercano.texto, 'PL4-vertice-mas-cercano', 'hipotesis'], ['b', QM.errores.sentidoContrario.texto, 'PL8-maximo-por-minimo', 'hipotesis'],
       ['c', QM.errores.origen.texto, 'PL20-origen-fuera-de-la-region', 'hipotesis'], ['d', QM.optimoTexto]],
     ok:'d',

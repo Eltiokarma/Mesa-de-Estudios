@@ -239,15 +239,16 @@
       m: [['Doña Celia, la vecina de Acora que cocinaba con leña en su casa', 'RV64', 'Ella abre y cierra el folleto, pero es un caso: la 2 y la 3 tratan de las cocinas.'],
         ['La salud de las familias del campo', 'RV2', 'Es del mismo asunto, pero le serviría a un folleto de vacunas o de agua hervida.'],
         ['La chimenea de la cocina mejorada', 'RV1', 'Sí está en la 3, pero deja fuera el daño del humo de la 2.']] },
-    { sop: { soporte: 'cartel', lugar: 'Cartel en la entrada de la feria de Ilave', hojas: [{ id: 'v', titulo: 'Comunicado', de: 'la municipalidad', para: 'vendedores y compradores', oraciones: ora('v', [
-        'Ilave tiene una de las ferias de los domingos más grandes del sur.',
+    // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+    { sop: { soporte: 'cartel', lugar: 'Cartel en la entrada de la feria de Yunguyo', hojas: [{ id: 'v', titulo: 'Comunicado', de: 'la municipalidad', para: 'vendedores y compradores', oraciones: ora('v', [
+        'Yunguyo tiene una de las ferias de los domingos más grandes del sur.',
         'Desde junio, una parte de la feria será solo para productos sin químicos.',
         'Ahí podrán vender quienes muestren su constancia de la municipalidad.',
         'Así, quien compra sabe que esa papa o esa quinua se cultivó sin fertilizantes químicos.']) }] },
-      pregunta: 'Este cartel empieza hablando de Ilave. ¿Cuál es su tema?',
+      pregunta: 'Este cartel empieza hablando de Yunguyo. ¿Cuál es su tema?',
       datos: [D_TEMA, 'Fertilizante químico: producto de fábrica que se echa a la tierra para que la planta crezca.'],
-      ok: 'La nueva zona sin químicos de la feria de Ilave',
-      m: [['La feria de Ilave, una de las más grandes del sur', 'RV64', 'La 1 presenta la feria y el lugar, pero el cartel trata de la zona nueva.'],
+      ok: 'La nueva zona sin químicos de la feria de Yunguyo',
+      m: [['La feria de Yunguyo, una de las más grandes del sur', 'RV64', 'La 1 presenta la feria y el lugar, pero el cartel trata de la zona nueva.'],
         ['La comida sana', 'RV2', 'Tiene que ver con el cartel, pero le serviría a cualquier texto sobre comer bien.'],
         ['La constancia de la municipalidad', 'RV1', 'Sí está en la 3, pero deja fuera la zona nueva y para qué sirve.']] },
     { mixto: true, sop: { soporte: 'simulacro', numero: 14, hojas: [{ id: 't', oraciones: ora('t', [
@@ -336,16 +337,17 @@
       respuesta: [justo('Dónde crece la totora en el lago')] },
 
     { nivel: 2, titulo: 'La bodega de don Mateo',
-      enunciado: '¿Cuál es el tema: «la prohibición de las bolsas de plástico en Ilave», «don Mateo, el bodeguero de Ilave», «el cuidado del ambiente» o «la multa que pagará la bodega o el mercado que no cumpla»?',
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      enunciado: '¿Cuál es el tema: «la prohibición de las bolsas de plástico en Yunguyo», «don Mateo, el bodeguero de Yunguyo», «el cuidado del ambiente» o «la multa que pagará la bodega o el mercado que no cumpla»?',
       datos: [D_TEMA],
-      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la municipalidad de Ilave', hojas: [{ id: 'h', titulo: 'Municipalidad informa', de: 'la municipalidad', para: 'bodegas y mercados', oraciones: ora('h', [
-        'Don Mateo tiene una bodega en Ilave y siempre dio bolsas de plástico.', 'Desde julio, la municipalidad prohíbe entregar bolsas de plástico en bodegas y mercados.',
+      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la municipalidad de Yunguyo', hojas: [{ id: 'h', titulo: 'Municipalidad informa', de: 'la municipalidad', para: 'bodegas y mercados', oraciones: ora('h', [
+        'Don Mateo tiene una bodega en Yunguyo y siempre dio bolsas de plástico.', 'Desde julio, la municipalidad prohíbe entregar bolsas de plástico en bodegas y mercados.',
         'Quien vende debe ofrecer bolsas de tela o de papel.', 'Quien no cumpla pagará una multa.', 'Don Mateo ya compró sus primeras bolsas de tela.']) }] }),
       solucion: [
         { texto: ['Primero, de qué tratan las oraciones: la 1 y la 5 cuentan el caso de don Mateo; ', cubre('la 2, la 3 y la 4'), ' tratan de la prohibición.'] },
-        { texto: ['«Don Mateo, el bodeguero de Ilave» deja fuera la regla, y «la multa que pagará la bodega o el mercado que no cumpla» cubre solo la 4: ', prop('muy estrechas'), '.'] },
-        { texto: ['«El cuidado del ambiente» le serviría a otro folleto: ', prop('muy amplia'), '. «La prohibición de las bolsas de plástico en Ilave» cubre ', cubre('las cinco'), ': don Mateo es un caso.'] }],
-      respuesta: [justo('La prohibición de las bolsas de plástico en Ilave')] },
+        { texto: ['«Don Mateo, el bodeguero de Yunguyo» deja fuera la regla, y «la multa que pagará la bodega o el mercado que no cumpla» cubre solo la 4: ', prop('muy estrechas'), '.'] },
+        { texto: ['«El cuidado del ambiente» le serviría a otro folleto: ', prop('muy amplia'), '. «La prohibición de las bolsas de plástico en Yunguyo» cubre ', cubre('las cinco'), ': don Mateo es un caso.'] }],
+      respuesta: [justo('La prohibición de las bolsas de plástico en Yunguyo')] },
     { nivel: 2, titulo: 'Un aviso de Juliaca',
       enunciado: '¿Cuál es el tema: «la plaza de Armas de Juliaca», «las bibliotecas públicas de todas las ciudades del Perú», «el préstamo de laptops en la biblioteca municipal» o «el carné de estudiante»?',
       datos: [D_TEMA, 'Laptop: computadora portátil.'],
@@ -1128,7 +1130,8 @@
       'Las casas de adobe del altiplano están hechas para guardar el calor.',
       'El adobe absorbe el sol de día y lo suelta de noche.',
       'Sus ventanas son chicas, y así se escapa menos calor.',
-      'Por ejemplo, en una casa de adobe de Ilave, la noche se siente menos fría que afuera.',
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      'Por ejemplo, en una casa de adobe de Yunguyo, la noche se siente menos fría que afuera.',
       'En la costa, muchas casas antiguas también son de adobe.']) }] };
   // El papel de cada oración del texto de las casas: la principal, las que le responden y la que sobra.
   const PAPEL_C = { principal: 1, apoyan: { 2: 'un cómo', 3: 'un cómo', 4: 'un ejemplo' }, sobra: 5 };
@@ -1346,8 +1349,9 @@
     { nivel: 2, titulo: 'El caso de doña Hilda',
       enunciado: '¿Qué oración es la principal? ¿Qué hacen con ella la 1 y la 2?',
       datos: [D_IDEA, D_SEC, 'Efectivo: billetes y monedas.'],
-      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la feria de Ilave', hojas: [{ id: 'h', titulo: 'Para vender más', de: 'la junta de la feria', para: 'vendedores', oraciones: ora('h', [
-        'Doña Hilda vende tejidos en la feria de Ilave.', 'Desde que acepta pagos con el celular, vende más.',
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la feria de Yunguyo', hojas: [{ id: 'h', titulo: 'Para vender más', de: 'la junta de la feria', para: 'vendedores', oraciones: ora('h', [
+        'Doña Hilda vende tejidos en la feria de Yunguyo.', 'Desde que acepta pagos con el celular, vende más.',
         'Aceptar pagos con el celular puede hacer crecer un negocio pequeño.', 'Muchos compradores ya no llevan efectivo.', 'Y no hay que buscar sencillo para dar vuelto.']) }] }),
       solucion: [
         { texto: ['La 1 y la 2 cuentan lo que le pasó a una vendedora. La 3 dice algo que vale para cualquier negocio: es la candidata.'] },
@@ -1833,14 +1837,15 @@
       respuesta: [justo('Muy estrecha'), ': es una celda de la tabla'] },
 
     { nivel: 2, titulo: 'El título del folleto',
-      enunciado: '¿Qué título le queda mejor al folleto: «Perros», «El domingo», «Vacuna gratis contra la rabia en Ilave» o «Ilave, la ciudad que ya no tendrá perros en la calle»?',
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      enunciado: '¿Qué título le queda mejor al folleto: «Perros», «El domingo», «Vacuna gratis contra la rabia en Yunguyo» o «Yunguyo, la ciudad que ya no tendrá perros en la calle»?',
       datos: [D_FRASE, D_MEDIDA, D_AGREGA, 'Rabia: enfermedad grave que contagia la mordida de un animal.'],
-      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la posta de Ilave', hojas: [{ id: 'h', titulo: 'Posta informa', de: 'la posta de salud', para: 'vecinos', oraciones: ora('h', [
-        'Los perros sin dueño del mercado de Ilave serán vacunados contra la rabia.', 'La campaña será el domingo y es gratis.', 'Quien tenga perro también puede llevarlo.']) }] }),
+      figura: fig({ soporte: 'folleto', lugar: 'Folleto de la posta de Yunguyo', hojas: [{ id: 'h', titulo: 'Posta informa', de: 'la posta de salud', para: 'vecinos', oraciones: ora('h', [
+        'Los perros sin dueño del mercado de Yunguyo serán vacunados contra la rabia.', 'La campaña será el domingo y es gratis.', 'Quien tenga perro también puede llevarlo.']) }] }),
       solucion: [
-        { texto: ['Primero se descarta: «Perros», ', prop('muy amplia'), '; «El domingo», ', prop('muy estrecha'), '; «Ilave, la ciudad que ya no tendrá perros en la calle» ', prop('agrega'), ' algo que el folleto no dice.'] },
-        { texto: ['Después se comprueba: «Vacuna gratis contra la rabia en Ilave» cubre ', cubre('las tres'), ' y no le serviría a otro folleto.'] }],
-      respuesta: [justo('Vacuna gratis contra la rabia en Ilave')] },
+        { texto: ['Primero se descarta: «Perros», ', prop('muy amplia'), '; «El domingo», ', prop('muy estrecha'), '; «Yunguyo, la ciudad que ya no tendrá perros en la calle» ', prop('agrega'), ' algo que el folleto no dice.'] },
+        { texto: ['Después se comprueba: «Vacuna gratis contra la rabia en Yunguyo» cubre ', cubre('las tres'), ' y no le serviría a otro folleto.'] }],
+      respuesta: [justo('Vacuna gratis contra la rabia en Yunguyo')] },
     { nivel: 2, titulo: 'Un título para Diego',
       enunciado: 'Para este texto, ¿le queda el título «La lluvia»? Si no, ¿cuál le quedaría mejor?',
       datos: [D_FRASE, D_MEDIDA, 'Bofedal: pastizal húmedo de las alturas.'],
@@ -1896,9 +1901,10 @@
     { nivel: 3, titulo: 'El desayuno y el gráfico',
       enunciado: 'Pregunta 27 del simulacro: «¿Cuál es la idea principal del texto y el gráfico?». ¿Qué alternativa es la correcta?',
       datos: [D_ORACION, D_MIXTO, D_MEDIDA, D_AGREGA_M],
-      figura: fig(sim(27, ['Un colegio de Ilave empezó a dar desayuno a todos sus alumnos.', 'Antes, muchos llegaban sin comer.',
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      figura: fig(sim(27, ['Un colegio de Yunguyo empezó a dar desayuno a todos sus alumnos.', 'Antes, muchos llegaban sin comer.',
         'El gráfico muestra cuántos alumnos se quedaban dormidos en la primera hora, antes y después.', 'Con el estómago lleno, los alumnos atienden mejor en clase.'],
-        '¿Cuál es la idea principal del texto y el gráfico?', ['El desayuno escolar de un colegio de Ilave.', 'Antes, muchos alumnos llegaban sin comer.',
+        '¿Cuál es la idea principal del texto y el gráfico?', ['El desayuno escolar de un colegio de Yunguyo.', 'Antes, muchos alumnos llegaban sin comer.',
           'Desde que hay desayuno, los alumnos se duermen menos y atienden mejor.', 'Dieciocho alumnos se dormían en la primera hora.', 'El desayuno escolar resuelve todos los problemas de aprendizaje de los alumnos.'],
         { barras: barras('Alumnos que se dormían en la primera hora', [['Antes', 18], ['Después', 4]]) })),
       solucion: [

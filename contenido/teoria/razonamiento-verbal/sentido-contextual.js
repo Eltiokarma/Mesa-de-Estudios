@@ -239,7 +239,8 @@
     { nivel: 1, titulo: 'El aviso de la posta',
       enunciado: '«Grave» puede hablar de un sonido (una voz grave) o de un peligro. ¿Qué acepción usa la posta en su aviso?',
       datos: [D_ACEP, D_PISTA],
-      figura: fig(papel('puerta', 'Puerta de la posta de Ilave', 'Aviso', 'la posta', 'los pacientes', ors('k', ['Si su resfrío no es [w:grave], [p:con reposo y líquidos se pasa en pocos días].']))),
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      figura: fig(papel('puerta', 'Puerta de la posta de Yunguyo', 'Aviso', 'la posta', 'los pacientes', ors('k', ['Si su resfrío no es [w:grave], [p:con reposo y líquidos se pasa en pocos días].']))),
       solucion: [{ texto: ['La pista, ', cubre('«con reposo y líquidos se pasa»'), ', habla de la salud: «grave» es de cuidado.'] }],
       respuesta: [justo('La del peligro'), ': un resfrío de cuidado'] },
     { nivel: 1, titulo: 'El lago calmado',
@@ -658,7 +659,8 @@
     { nivel: 1, titulo: 'El aviso de la posta',
       enunciado: '¿La palabra «revoltoso» conserva la valoración de «inquieto» en el aviso de la posta?',
       datos: [D_DEN, D_CON, D_QUIEN],
-      figura: fig(papel('puerta', 'Puerta de la posta de Ilave', 'Aviso para la guardia', 'la enfermera de turno', 'la enfermera de la noche', ors('k', ['El paciente de la cama 3 está [w:inquieto]: [p:se mueve mucho y no logra dormir].']))),
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      figura: fig(papel('puerta', 'Puerta de la posta de Yunguyo', 'Aviso para la guardia', 'la enfermera de turno', 'la enfermera de la noche', ors('k', ['El paciente de la cama 3 está [w:inquieto]: [p:se mueve mucho y no logra dormir].']))),
       solucion: [
         { texto: ['«Revoltoso» critica a quien hace desorden: ', prop('otra valoración'), '.'] },
         { texto: ['El aviso solo informa: ', cubre('«se mueve mucho»'), ' no juzga al paciente.'] }],
@@ -1059,7 +1061,8 @@
     { nivel: 2, titulo: 'La herida del niño',
       enunciado: '¿Qué palabra completa la oración con más precisión: «limpió», «vio» o «planchó»?',
       datos: [D_PREC, D_COMOD, D_OTRAAC3],
-      figura: fig(papel('puerta', 'Puerta de la posta de Ilave', 'Atenciones del día', 'la enfermera', 'el médico de turno', ors('k', ['La enfermera [w:¿…?] la herida del niño [p:con alcohol y una gasa].']))),
+      // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+      figura: fig(papel('puerta', 'Puerta de la posta de Yunguyo', 'Atenciones del día', 'la enfermera', 'el médico de turno', ors('k', ['La enfermera [w:¿…?] la herida del niño [p:con alcohol y una gasa].']))),
       solucion: [
         { texto: ['«Vio» es un ', prop('comodín'), '. «Planchó» es ', prop('otra acción'), ': no se hace con una herida.'] },
         { texto: ['Con ', cubre('«alcohol y una gasa»'), ', lo que se hace con la herida es limpiarla.'] }],
@@ -1320,7 +1323,8 @@
   // El juego: el mundo chico del periódico mural. lee: 1 literal, 2 figurado.
   const LEC4 = ['¿…?', 'literal', 'figurado'];
   const EXPR4 = [
-    { id: 'e1', pl: 'La helada de junio [w:golpeó] [p:a los productores de papa] de Ilave.', lee: 2, t: 'Golpeó', no: 'una helada no tiene manos; va figurado' },
+    // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+    { id: 'e1', pl: 'La helada de junio [w:golpeó] [p:a los productores de papa] de Yunguyo.', lee: 2, t: 'Golpeó', no: 'una helada no tiene manos; va figurado' },
     { id: 'e2', pl: 'Esa noche, el granizo [w:golpeó] [p:los techos de calamina] del barrio.', lee: 1, t: 'Golpeó', no: 'el granizo sí pega en los techos; va literal' },
     { id: 'e3', pl: 'Después, [p:el precio de la papa] [w:se disparó] en el mercado.', lee: 2, t: 'Se disparó', no: 'un precio no es un arma; va figurado' },
     { id: 'e4', pl: '[p:La municipalidad] [w:tendió una mano] a las familias afectadas.', lee: 2, t: 'Tendió una mano', no: 'una municipalidad no tiene manos; va figurado' },
@@ -1338,7 +1342,8 @@
   };
 
   // La predicción: la frase hecha. Sin letras en la figura.
-  const PL_BALDE = '[p:La subida del pasaje] fue [w:un balde de agua fría] para los estudiantes que viajan desde Ilave.';
+  // Mesa (1 dic, ilave): Ilave pasó a Yunguyo (la I se lee como l: «llave»).
+  const PL_BALDE = '[p:La subida del pasaje] fue [w:un balde de agua fría] para los estudiantes que viajan desde Yunguyo.';
   const mural4Predice = papel('mural', 'Periódico mural de 5.º B', 'Lo que dicen los estudiantes', 'el equipo de prensa', 'todo el colegio', [oracion('b1', PL_BALDE)]);
   const PROB4 = probador('Cuaderno de Lucía', '¿Qué quiere decir la frase en negrita?', 'Lucía', PL_BALDE, ['un baño con agua muy helada', 'una broma de mal gusto', 'una sorpresa muy agradable', 'una noticia que desanima']);
 
