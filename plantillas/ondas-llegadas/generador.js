@@ -25,7 +25,8 @@
  * enunciado). En y(x, t), x en m, t en s, y en m. Las fases con π se escriben «4πx».
  * Errores: ON2 y ON5 (documentados o parciales, docs/investigacion/momento-gravitacion-ondas-ideas-erroneas.md). ON2 está
  * medido en un mismo medio («más frecuencia, más rapidez»); aquí se extiende al cambio de medio (ON2-lambda-fija:
- * dejar λ fija y cambiar f), por eso va como parcial;
+ * dejar λ fija y cambiar f), por eso va como parcial; en las proposiciones V/F, la R3 («la mano más rápido, la onda
+ * más rápido») es ON2 tal cual y va como documentado (1 dic, mesa er-rehacer);
  * PR4, PR7, U2 y U7 (hipótesis, docs/investigacion/fisica-calculo-transversal-ideas-erroneas.md);
  * los LL- (llegadas), ON-k-como-rapidez, ON-cociente-invertido, ON-sentido-por-signo y los demás ON- nuevos
  * son hipótesis (trampas 5 y 15 de docs/clasificacion/trampas-admision-unmsm/fisica.md y la tabla
@@ -337,7 +338,9 @@
       por: 'El aire junto al parlante solo va y viene en su sitio: lo que llega a tu oído es la perturbación, que se pasa de capa en capa.' },
     { id: 'V5', v: false, idea: 'viaja', t: 'Una boya en el lago avanza con las olas hasta la orilla mientras las olas pasan.',
       por: 'La boya sube y baja (y se mece un poco) en su sitio: las olas pasan y ella se queda donde estaba.' },
-    { id: 'R3', v: false, idea: 'rapidez', t: 'Si la mano mueve la cuerda más rápido de arriba abajo, la onda avanza más rápido a lo largo de la cuerda.',
+    // Errores reales (1 dic, mesa er-rehacer): ON2 · BF18. Juzgar R3 verdadera es «más frecuencia, más rapidez» en el
+    // mismo medio (Barniol y Zavala, 2017: 46 % de 541 universitarios de México), no confundir el punto con la onda.
+    { id: 'R3', v: false, idea: 'rapidez', error: 'frecuencia', t: 'Si la mano mueve la cuerda más rápido de arriba abajo, la onda avanza más rápido a lo largo de la cuerda.',
       por: 'La mano cambia qué tan rápido sube y baja cada punto (y la frecuencia), pero la rapidez de la onda la fija la cuerda: tensión y densidad.' },
   ];
   const IDEAS = {
@@ -345,17 +348,19 @@
     tipo: { id: 'ON-confunde-tipos', respaldo: 'hipotesis', que: 'intercambiar longitudinal y transversal' },
     viaja: { id: 'ON5-se-va', respaldo: 'documentado', que: 'creer que las partículas viajan con la onda' },
     rapidez: { id: 'ON-rapidez-particula', respaldo: 'hipotesis', que: 'confundir la rapidez de un punto de la cuerda con la rapidez de la onda' },
+    // Solo para R3 (campo `error` de la proposición): el error documentado ON2.
+    frecuencia: { id: 'ON2', respaldo: 'documentado', que: 'creer que, en la misma cuerda, más frecuencia hace avanzar más rápido la onda' },
   };
   const ROMANOS = ['I', 'II', 'III'];
   const vf = arr => arr.map(b => (b ? 'V' : 'F')).join('');
   function particulas(rng, semilla) {
-    const ideas = rng.barajar(Object.keys(IDEAS)).slice(0, 3);
+    const ideas = rng.barajar(['perp', 'tipo', 'viaja', 'rapidez']).slice(0, 3);
     const elegidas = ideas.map(i => rng.elegir(PROPS.filter(p => p.idea === i)));
     const verdad = elegidas.map(p => p.v);
     const correcta = { clave: 'vf:' + vf(verdad), texto: vf(verdad) };
     const errores = elegidas.map((p, j) => {
       const otra = verdad.slice(); otra[j] = !otra[j];
-      const I = IDEAS[p.idea];
+      const I = IDEAS[p.error || p.idea];
       return { id: I.id, clave: 'vf:' + vf(otra), texto: vf(otra), respaldo: I.respaldo, fuente: ONDAS,
         explicacion: `Juzgaste mal la proposición ${ROMANOS[j]}: es ${p.v ? 'verdadera' : 'falsa'}. El error de fondo es ${I.que}. ${p.por}` };
     });
