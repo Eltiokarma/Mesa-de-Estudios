@@ -41,7 +41,15 @@
     return out;
   }
   const lim = v => { const r = Math.round(v * 1e6) / 1e6; return Object.is(r, -0) ? 0 : r; };
-  const pt = ([x, y]) => `(${f(lim(x))}; ${f(lim(y))})`;
+  // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-025): un vértice como (11/3; 0) se escribe exacto. Con 3,67 el punto se sale de 3x + y ≤ 11;
+  // los decimales de hasta dos cifras se dejan como están (3,5), y los periódicos pasan a fracción.
+  const num = v => {
+    const x = lim(v);
+    if (Math.abs(x * 100 - Math.round(x * 100)) < 1e-6) return f(x);
+    for (let d = 3; d <= 12; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-4) return `${n < 0 ? '−' : ''}${Math.abs(n)}/${d}`; }
+    return f(x);
+  };
+  const pt = ([x, y]) => `(${num(x)}; ${num(y)})`;
 
   // ---------- Geometría: semiplanos ax + by ≤ c recortando un polígono (Sutherland–Hodgman) ----------
   const caja = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
@@ -184,9 +192,10 @@
       };
     })(),
     regla: {
-      texto: 'Una desigualdad lineal ax + by ≤ c es un semiplano. La recta ax + by = c es su borde, y un punto de prueba decide qué lado cumple.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-014): con a = b = 0 no hay recta ni semiplano, y un punto de prueba sobre el borde no decide nada.
+      texto: 'Una desigualdad lineal ax + by ≤ c es un semiplano, y la recta ax + by = c es su borde. Un punto de prueba que no esté sobre el borde decide qué lado cumple; si el origen cae en la recta, se prueba otro punto.',
       ecuacion: [{ llave: ['a', X, ' + b', Y, ' ≤ c'], nota: 'medio plano', color: 'c-d' }, '   ·   ', { llave: ['a', X, ' + b', Y, ' = c'], nota: 'su borde', color: 'c-d' }],
-      condicion: 'con ≤ o ≥ el borde entra (línea continua); con < o > no entra (línea discontinua).',
+      condicion: 'a y b no son los dos 0. Con ≤ o ≥ el borde entra (línea continua); con < o > no entra (línea discontinua).',
     },
     // Así se resuelve (fase 2): el mismo problema de «Ahora tú» (qué punto cumple), con azar(s + 900) y las mismas cuentas.
     resuelve: {
@@ -261,7 +270,12 @@
       curvas: lista.map((r, k) => ({ puntos: tramo(r, Q1), color: 'd', discontinua: true, desde: o.desdes ? o.desdes[k] : 0 })).filter(c => c.puntos),
       // Los cortes con el borde del dibujo no son vértices: la región sigue más allá.
       puntos: o.conVertices && poli.length > 2 ? poli.filter(p => p[0] < Q1[2] - 1e-9 && p[1] < Q1[3] - 1e-9).map(p => ({ x: p[0], y: p[1], color: 'd', rotulo: o.rotulos ? pt(p) : undefined, desde: o.desdeVertices })) : [],
-      alt: poli.length > 2 ? `Región factible con vértices ${poli.map(pt).join(', ')}` : 'Sin región factible',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-006): los cortes con el borde del dibujo no son vértices. Si la región toca el borde
+      // derecho o el de arriba, el texto la llama no acotada y nombra solo sus vértices verdaderos.
+      alt: poli.length < 3 ? 'Sin región factible'
+        : poli.some(p => p[0] >= Q1[2] - 1e-9 || p[1] >= Q1[3] - 1e-9)
+          ? `Región factible no acotada, con vértices ${poli.filter(p => p[0] < Q1[2] - 1e-9 && p[1] < Q1[3] - 1e-9).map(pt).join(', ')}; continúa fuera del dibujo`
+          : `Región factible con vértices ${poli.map(pt).join(', ')}`,
     });
   };
   const factible = {
@@ -286,7 +300,8 @@
         const lista = Object.keys(RESTR).filter(k => val[k] === 'si').map(k => RESTR[k]);
         const poli = region([...BASE, ...lista], caja(...Q1));
         const acotada = lista.length && poli.every(p => p[0] < Q1[2] - 1e-9 && p[1] < Q1[3] - 1e-9);
-        return [acotada ? `Región cerrada con ${poli.length} vértices` : 'Región abierta, sin borde arriba'];
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001): «acotada» y «no acotada», no «cerrada» y «abierta», que significan otra cosa.
+        return [acotada ? `Región acotada, con ${poli.length} vértices` : 'Región no acotada: sigue sin fin hacia arriba'];
       },
       minimo: 3,
       // Sin arrastre: se elige qué restricción está activa, no una cantidad. Los bordes se arrastran en el laboratorio.
@@ -300,10 +315,11 @@
           { id: 'c', texto: vacia ? 'Nada: ningún punto cumple todo' : 'Una región más chica', correcta: true },
           { id: 'franja', texto: 'La franja entre x + y = 6 y x + y = 8', error: 'TAL-UNION', siFuera: 'Esa franja cumple x + y ≥ 6, no x + y ≤ 6: falla una restricción.' },
           { id: 'ignora', texto: 'La misma región de antes', error: 'PL23', siFuera: 'Una restricción nueva también se cumple o no: ningún punto de antes llega a 8.' },
-          { id: 'abierta', texto: 'Una región abierta hacia arriba', error: 'TAL-NO-ACOTADA', siFuera: 'Hacia arriba crece x + y, pero x + y ≤ 6 sigue activa.' },
+          { id: 'abierta', texto: 'Una región que sigue sin fin hacia arriba', error: 'TAL-NO-ACOTADA', siFuera: 'Hacia arriba crece x + y, pero x + y ≤ 6 sigue activa.' },
         ],
         dibujo: { datos: dibRegion(lista), estado: {} },
-        revelar: { datos: Object.assign(dibRegion(lista), { curvas: [...dibRegion(lista).curvas, { puntos: tramo([1, 1, 8], Q1), color: 'h' }], areas: [] }), estado: {} },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-007): la revelación ya no tiene región; su texto alternativo no hereda los vértices de antes.
+        revelar: { datos: Object.assign(dibRegion(lista), { curvas: [...dibRegion(lista).curvas, { puntos: tramo([1, 1, 8], Q1), color: 'h' }], areas: [], alt: 'Región factible vacía: x + y ≤ 6 y x + y ≥ 8 no se cumplen a la vez' }), estado: {} },
         coincide: 'Coincide: x + y no puede ser a la vez menor o igual que 6 y mayor o igual que 8.',
       };
     })(),
@@ -318,7 +334,8 @@
       ],
     },
     regla: {
-      texto: 'La región factible es la intersección de los semiplanos de todas las restricciones. Sus vértices son cruces de dos bordes. Puede ser cerrada, abierta o vacía.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001): acotada o no acotada; «cerrada» dice otra cosa (que incluye su borde).
+      texto: 'La región factible es la intersección de los semiplanos de todas las restricciones, y sus vértices son cruces de dos bordes. Puede ser acotada, si cabe dentro de un círculo; no acotada, si sigue sin fin hacia algún lado, o vacía.',
       // Sin llave: con la nota, la intersección se partía en dos líneas a 360 px; el texto ya nombra cada S como semiplano.
       ecuacion: ['factible = ', { sub: ['S', '1'] }, ' ∩ ', { sub: ['S', '2'] }, ' ∩ … ∩ ', { sub: ['S', 'n'] }],
       condicion: 'se incluyen las restricciones del contexto, como x ≥ 0 e y ≥ 0 cuando no hay cantidades negativas.',
@@ -498,8 +515,9 @@
             dibujo: { datos: Object.assign(ejQ1(), region0, { alt: `Región con vértices ${poli.map(pt).join(', ')}` }), estado: {} },
             pasos: [
               { tipo: 'pide', texto: `Piden el valor ${palabra} de Z entre todos los puntos que cumplen las restricciones.` },
-              { tipo: 'datos', texto: ['La región verde, que es cerrada, y la función objetivo.'], ecuacion: zTxt },
-              { tipo: 'regla', texto: `Las rectas de nivel de Z son paralelas. La ${maxi ? 'última' : 'primera'} que toca una región cerrada pasa por un vértice, así que basta evaluar Z en los vértices.` },
+              // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001): lo que hace falta aquí es que la región sea acotada.
+              { tipo: 'datos', texto: ['La región verde, que es acotada, y la función objetivo.'], ecuacion: zTxt },
+              { tipo: 'regla', texto: `Las rectas de nivel de Z son paralelas. La ${maxi ? 'última' : 'primera'} que toca una región acotada pasa por un vértice, así que basta evaluar Z en los vértices.` },
               { tipo: 'cuentas', texto: `Se hallan los vértices cruzando bordes y se evalúa Z en cada uno. El ${maxi ? 'mayor' : 'menor'} sale en ${pt(vb)}.`,
                 ecuacion: [poli.map(v => `${pt(v)} → ${f(Zf(p, q)(v))}`).join('   ')],
                 dibujo: { datos: Object.assign(ejQ1(), region0, { curvas: [{ puntos: tramo([p, q, best], Q1), color: 'h', rotulo: `Z = ${f(best)}` }].filter(c => c.puntos), alt: `Región con vértices ${poli.map(pt).join(', ')}; óptimo en ${pt(vb)}` }), estado: {} } },
@@ -549,7 +567,7 @@
   const CASOS = {
     paralela: { p: 1, q: 1, poli: P4, nombre: 'Z = x + y' },
     vertice: { p: 2, q: 1, poli: P4, nombre: 'Z = 2x + y' },
-    abierta: { p: 1, q: 1, poli: ABIERTA, nombre: 'Z = x + y, región abierta' },
+    abierta: { p: 1, q: 1, poli: ABIERTA, nombre: 'Z = x + y, región no acotada' },
   };
   const optimo = c => {
     const zs = c.poli.map(Zf(c.p, c.q)), max = Math.max(...zs);
@@ -570,7 +588,7 @@
       areas: [{ puntos: c.poli, color: 'd', cerrada: true }],
       curvas: curvas.filter(x => x.puntos && x.puntos.length > 1),
       puntos: abierta ? [] : top.map(v => ({ x: v[0], y: v[1], color: 'h', rotulo: top.length === 1 ? pt(v) : undefined })),
-      alt: abierta ? 'Región abierta: las rectas de nivel de Z siguen subiendo sin tope' : top.length > 1 ? `El máximo ${max} se alcanza en todo el lado de ${pt(top[0])} a ${pt(top[1])}` : `El máximo ${max} está en ${pt(top[0])}`,
+      alt: abierta ? 'Región no acotada: las rectas de nivel de Z siguen subiendo sin tope' : top.length > 1 ? `El máximo ${max} se alcanza en todo el lado de ${pt(top[0])} a ${pt(top[1])}` : `El máximo ${max} está en ${pt(top[0])}`,
       ...o,
     });
   };
@@ -579,11 +597,12 @@
     titulo: 'Lado entero, sin tope o vacío',
     temas: ['Método gráfico de optimización'],
     pieza: 'ejes',
-    // Lee: empates y regiones cerradas o abiertas. No dice qué pasa con el máximo en una región abierta («Predice»).
+    // Lee: empates y regiones acotadas o no acotadas. No dice qué pasa con el máximo en una región no acotada («Predice»).
     lee: {
       tarjetas: [
         { titulo: 'Dos planes empatan', texto: 'En la feria, si el kilo de papa y el de oca se pagan igual, vender 2 de papa y 1 de oca rinde lo mismo que vender 1 y 2. Dos planes distintos pueden dar el mismo Z.' },
-        { titulo: 'Cerrada o abierta', texto: 'Una región es cerrada si sus bordes la rodean por todos lados, como un terreno con cerco. Es abierta si sigue sin fin hacia algún lado, como un campo sin cerco.' },
+        // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001): «cerrada» significa que incluye su borde; lo que importa aquí es si la región es acotada.
+        { titulo: 'Acotada o no acotada', texto: 'Una región es acotada si cabe dentro de un círculo, como un terreno con cerco. Es no acotada si sigue sin fin hacia algún lado, como un campo sin cerco.' },
         { titulo: 'Qué mirar al jugar', texto: 'Prueba los tres casos. En cada uno, compara la inclinación de la recta roja con la de los lados de la región verde, y fíjate si la región tiene techo.' },
       ],
     },
@@ -601,7 +620,7 @@
       opciones: [
         { id: 'c', texto: 'No tiene: Z crece sin tope', correcta: true },
         { id: 'tres', texto: '3, en el borde x + y = 3', error: 'PL22', siFuera: '3 es el mínimo: ahí empieza la región. Hacia arriba no hay borde.' },
-        { id: 'vertice', texto: 'El mayor valor en un vértice', error: 'PL16', siFuera: 'Mirar vértices basta en una región cerrada; esta no tiene techo.' },
+        { id: 'vertice', texto: 'El mayor valor en un vértice', error: 'PL16', siFuera: 'Mirar vértices basta en una región acotada; esta sigue sin fin hacia arriba.' },
         { id: 'cero', texto: '0, en el origen', error: 'TAL-ORIGEN', siFuera: 'El origen no cumple x + y ≥ 3: está fuera de la región.' },
       ],
       dibujo: { datos: Object.assign(ejQ1(), { areas: [{ puntos: ABIERTA, color: 'd', cerrada: true }], alt: 'Región x + y ≥ 3 en el primer cuadrante, abierta hacia arriba y a la derecha' }), estado: {} },
@@ -620,13 +639,15 @@
         pasos: [
           { estado: { corte: 1 }, texto: 'Z = x + y tiene la misma inclinación que el lado x + y = 4.', ecuacion: [Z, ' = ', X, ' + ', Y] },
           { estado: { corte: 2 }, texto: `Al subir, llega a Z = ${f(max)} y se apoya en todo el lado.`, ecuacion: [Z, ` = ${f(max)}`] },
-          { estado: { corte: 3 }, texto: 'Dos vértices empatan: todo el lado entre ellos es óptimo.', ecuacion: [`Z${pt(top[0])} = ${f(max)}`, '   ·   ', `Z${pt(top[1])} = ${f(max)}`] },
-          { estado: { corte: 3 }, texto: 'Sin techo puede no haber máximo; sin región, no hay solución.', ecuacion: ['abierta · vacía'] },
+          { estado: { corte: 3 }, texto: 'Dos vértices empatan en el máximo: todo el lado entre ellos es óptimo.', ecuacion: [`Z${pt(top[0])} = ${f(max)}`, '   ·   ', `Z${pt(top[1])} = ${f(max)}`] },
+          { estado: { corte: 3 }, texto: 'Sin techo puede no haber máximo; sin región, no hay solución.', ecuacion: ['no acotada · vacía'] },
         ],
       };
     })(),
     regla: {
-      texto: 'Primero se revisa la región: si es vacía no hay solución; si es abierta, puede no haber máximo. Si dos vértices empatan, todo el lado entre ellos es óptimo.',
+      // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001 y A-ALG-015): «no acotada» en vez de «abierta», y el empate cuenta solo si es en el mayor valor
+      // de Z: en un cuadrado, (1; 0) y (0; 1) empatan para x + y, pero el máximo está en (1; 1).
+      texto: 'Primero se revisa la región: si es vacía no hay solución; si es no acotada, puede no haber máximo. Si dos vértices vecinos empatan en el mayor valor de Z, todo el lado entre ellos es óptimo.',
       ecuacion: [{ sub: [Z, 'máx'] }, ' en un vértice, en un lado, o no existe'],
       condicion: 'con variables enteras se revisan los puntos enteros de la región; redondear el óptimo continuo puede salirse.',
     },
@@ -677,7 +698,8 @@
           pasos: [
             { tipo: 'pide', texto: 'Piden dónde está el máximo de Z: en un vértice, en todo un lado, en ninguna parte o si no hay región.' },
             { tipo: 'datos', texto: `Hay ${lista.length + 2} restricciones: x ≥ 0; y ≥ 0; ${lista.map(txtR).join('; ')}. Y la función objetivo:`, ecuacion: zTxt },
-            { tipo: 'regla', texto: 'Primero se mira la región: vacía, abierta o cerrada. Si es cerrada, se evalúa Z en los vértices; si dos empatan arriba, gana todo el lado.' },
+            // Auditoría conceptual (1 dic, docs/investigacion/encargo-4/A-algebra.md, ficha A-ALG-001 y A-ALG-015).
+            { tipo: 'regla', texto: 'Primero se mira la región: vacía, no acotada o acotada. Si es acotada, se evalúa Z en los vértices; si dos vecinos empatan en el mayor valor, gana todo el lado.' },
             Object.assign({ tipo: 'cuentas', dibujo: { datos: dib, estado: {} } }, cuentas),
             { tipo: 'sentido', texto: sentido },
           ],
@@ -701,7 +723,7 @@
         const calc = poli.length < 3 ? 'vacia' : abierta ? 'sinTope' : zs.filter(z => z === max).length > 1 ? 'lado' : 'vertice';
         if (calc !== bien) throw new Error(`caso mal armado: ${calc} ≠ ${bien}`);
         const texto = lista.map(([a, b, c]) => (a < 0 ? textoDesig([-a, -b, -c], '≥') : textoDesig([a, b, c], '≤'))).join(', ');
-        const POR = { vertice: 'Habría un vértice ganador si un solo vértice tuviera el mayor Z.', lado: 'Habría un lado óptimo si Z fuera paralela a un lado de arriba.', sinTope: 'Eso pasa en regiones sin techo; esta está cerrada o vacía.', vacia: 'Eso pasa si las restricciones se contradicen; aquí sí hay puntos.' };
+        const POR = { vertice: 'Habría un vértice ganador si un solo vértice tuviera el mayor Z.', lado: 'Habría un lado óptimo si Z fuera paralela a un lado de arriba.', sinTope: 'Eso pasa en regiones sin techo; esta es acotada o vacía.', vacia: 'Eso pasa si las restricciones se contradicen; aquí sí hay puntos.' };
         return {
           pregunta: [`Con x ≥ 0, y ≥ 0, ${texto}: ¿dónde está el máximo de `, Z, ` = ${p === 1 ? '' : p}`, X, ` + ${q === 1 ? '' : q}`, Y, '?'],
           opciones: Object.keys(RESP).map(k => (k === bien ? { id: 'c', texto: RESP[k], correcta: true } : { id: k, texto: RESP[k], error: { vertice: 'PL9', lado: 'PL21', sinTope: 'PL22', vacia: 'PL20' }[k], siFuera: POR[k] })),
@@ -811,7 +833,7 @@
         bien: 'Las restricciones se contradicen: no hay solución que optimizar.' },
       { texto: 'Consigue que el máximo de 2x + y valga 8.',
         logrado: v => { const P = poliMovil(v); return P.length > 2 && Math.max(...P.map(Zf(2, 1))) === 8; },
-        bien: 'El máximo cayó en un vértice, como siempre en una región cerrada.' },
+        bien: 'El máximo cayó en un vértice, como siempre en una región acotada.' },
       { texto: 'Guarda dos regiones con distinto n y el mismo máximo de 2x + y.',
         logrado: (v, guardados) => {
           const mx = w => { const P = poliMovil(w); return P.length > 2 ? Math.max(...P.map(Zf(2, 1))) : null; };
