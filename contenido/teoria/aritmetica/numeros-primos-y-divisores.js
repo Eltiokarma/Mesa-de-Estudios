@@ -996,6 +996,29 @@
     };
   }
 
+  // Errores reales (1 dic, mesa er-nuevas): AT-OTRO-PRIMO · BR18 (Zazkis y Campbell, 1996b, caso Bob: «si N = 97 × 167
+  // y los dos son primos, todavía podría ser divisible entre 13»; futuros profesores de Canadá, sin porcentaje).
+  // Ahora tú · tipo 4: cuántos primos distintos dividen a N, dada su descomposición canónica. Algún exponente pasa de 1
+  // (AT-FACT-TODOS cuenta cada primo tantas veces como entra) y la suma de exponentes no es m + 1, para que contar el 1
+  // como primo (AT-PRIMO-UNO, de la idea 1) dé otra opción.
+  const PRIMOS4 = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+  function casoOtroPrimo(r) {
+    const m = r.ent(2, 3), ps = []; while (ps.length < m) { const p = r.de(PRIMOS4); if (!ps.includes(p)) ps.push(p); }
+    ps.sort((x, y) => x - y);
+    const es = ps.map(() => r.ent(1, 3)), N = ps.reduce((x, p, i) => x * p ** es[i], 1), todos = es.reduce((x, e) => x + e, 0);
+    if (N < 100 || N > 9999 || todos < m + 2) return null;
+    return {
+      pregunta: `La descomposición canónica de ${N} es ${canonTxt(ps.map((p, i) => [p, es[i]]))}. ¿Cuántos primos distintos dividen a ${N}?`,
+      datos: [D3.tfa, D3.exp],
+      opciones: opciones(m, [
+        { id: 'otro', valor: 'No se sabe sin dividir entre otros primos', error: 'AT-OTRO-PRIMO', siFuera: `Desconfiar y comprobar es buena costumbre, pero aquí no hace falta: ${N} se escribe con primos de una sola manera, así que ningún otro primo lo divide.` },
+        { id: 'todos', valor: todos, error: 'AT-FACT-TODOS', siFuera: `Contar los primos de la factorización está bien. Pero un primo que entra varias veces se cuenta una sola: se piden los distintos.` },
+        { id: 'uno', valor: m + 1, error: 'AT-PRIMO-UNO', siFuera: `El 1 divide a ${N}, es cierto. Pero el 1 no es primo: los primos distintos son ${yLista(ps.map(String))}.` },
+      ]),
+      solucion: { texto: `Hay una sola factorización en primos, y en la de ${N} están ${yLista(ps.map(String))}.`, ecuacion: [`${N} = `, ...canon(N), ': ', res(m), ' primos distintos'] },
+    };
+  }
+
   // Ejemplos resueltos de la idea 3. Cuentas rehechas aparte (cuentas-ideas.py): 84 = 2² × 3 × 7; 90 = 2 × 3² × 5; 36 por
   // 4 × 9 y por 6 × 6 llega a 2² × 3²; 9 = 3² y 16 = 2⁴; 162 = 2 × 3⁴; 1001 = 7 × 11 × 13; 35 = 5 × 7 y 42 = 2 × 3 × 7;
   // 12 × 18 = 2³ × 3³ = 216; 2310 = 2 × 3 × 5 × 7 × 11; 360 = 2³ × 3² × 5; 12³ × 45² = 2⁶ × 3⁷ × 5²; de 5, 9, 14, 25, 35 y 49
@@ -1270,11 +1293,13 @@
     ahoraTu: {
       voz: 'Parte hasta que todo sea primo.',
       generar(sem) {
-        const r = azar(sem + 89), tipo = sem % 4;
+        // Tipo 4 (1 dic, mesa er-nuevas): cuántos primos distintos, dada la factorización (BR18).
+        const r = azar(sem + 89), tipo = sem % 5;
         if (tipo === 0) return conCuatro(casoCanon, r);
         if (tipo === 1) return conCuatro(casoExponente, r);
         if (tipo === 2) return conCuatro(casoPesi, r);
-        return conCuatro(casoPotencias, r);
+        if (tipo === 3) return conCuatro(casoPotencias, r);
+        return conCuatro(casoOtroPrimo, r);
       },
     },
   };

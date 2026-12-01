@@ -194,6 +194,8 @@ const RECALCULO = {
     if (/descomposición canónica de \d+\?/.test(q.p)) return txt(F(N));
     if (/Cuántas veces entra el 2/.test(q.p)) return String((F(N).find(f => f[0] === 2) || [2, 0])[1]);
     if (/pares es PESI/.test(q.p)) { const ok = q.ops.filter(o => /^\d+ y \d+$/.test(o) && GCD(...numeros(o)) === 1); assert.equal(ok.length, 1, q.ops.join(' | ')); return ok[0]; }
+    // Tipo 4 (1 dic, mesa er-nuevas, BR18): la descomposición dada se rehace aparte y debe dar N.
+    if (/primos distintos dividen a/.test(q.p)) { const can = q.p.match(/canónica de \d+ es (.+)\. ¿/)[1]; assert.equal(can, txt(F(N)), q.p); assert.ok(q.ops.includes('No se sabe sin dividir entre otros primos'), q.ops.join(' | ')); return String(F(N).length); }
     if (/exponente de/.test(q.p)) { const [P, A, x, B, y] = numeros(q.p).slice(0, 5); const e = (n, p) => { let k = 0; while (n % p === 0) { n /= p; k++; } return k; }; return String(e(A, P) * x + e(B, P) * y); }
     throw new Error(`sin recálculo: ${q.p}`);
   },
