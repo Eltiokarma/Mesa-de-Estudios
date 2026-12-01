@@ -2,7 +2,8 @@
  * Teoría de «Probabilidades» (aritmetica.probabilidades). Molde: docs/teoria.md.
  * Fuente del contenido: docs/teoria/matriz/aritmetica.json (unidad 10) y docs/teoria/fuentes/historia-ecuaciones.pdf.
  * Errores: AR20 (equiprobabilidad), AR22 (recencia negativa) de docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md;
- * los AT-* son hipótesis nuevas (denominador sin restringir, P(A|B) por P(B|A), esperanza que «debe» salir).
+ * los AT-* son hipótesis nuevas (denominador sin restringir, P(A|B) por P(B|A), esperanza que «debe» salir), salvo
+ * AT-SOLO-FAVORABLES (BR13, ECE 2016; parcial, mesa er-rehacer del 1 dic).
  *
  * Ficha de tarea (diseno-y-animacion):
  *   Promesa: contar casos en un espacio muestral visible y cambiar el denominador solo cuando cambia el universo.
@@ -152,9 +153,12 @@
           dibujo: { datos: dados(), estado: {} },
           opciones: opciones(fr(k, 36), [
             { id: 'once', texto: fr(1, 11), error: 'AR20', siFuera: 'Las 11 sumas no son igual de probables; se cuentan las 36 casillas.' },
-            { id: 'mitad', texto: fr(k, 18), error: 'AT-PAR-ORDEN', siFuera: 'Eso cuenta (a, b) y (b, a) como uno solo.' },
+            // Errores reales (1 dic, mesa er-rehacer): AT-SOLO-FAVORABLES · BR13 (ECE 2016, Perú). Reemplaza k/18
+            // (AT-PAR-ORDEN, hipótesis), que queda como reserva al final.
+            { id: 'favorables', texto: fr(1, k), error: 'AT-SOLO-FAVORABLES', siFuera: `Bien contar las ${k} casillas que cumplen. Pero el denominador son todos los resultados posibles: las 36 casillas, no solo las favorables.` },
             { id: 'seis', texto: fr(Math.min(k, 6), 6), error: 'AT-UNIVERSO', siFuera: 'Con dos dados hay 36 resultados, no 6.' },
             { id: 'comp', texto: fr(36 - k, 36), error: 'AT-COMPLEMENTO', siFuera: 'Esa es la probabilidad de que no ocurra.' },
+            { id: 'mitad', texto: fr(k, 18), error: 'AT-PAR-ORDEN', siFuera: 'Eso cuenta (a, b) y (b, a) como uno solo.' },
           ]),
           solucion: { texto: `${k} casillas de 36 cumplen.`, ecuacion: [{ frac: [String(k), '36'] }, ` = ${fr(k, 36)}`], dibujo: { datos: dados((i, j) => (ev[1](i, j) ? 'd' : null)), estado: {} } },
         };
