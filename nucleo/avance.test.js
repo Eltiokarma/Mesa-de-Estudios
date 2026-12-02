@@ -982,3 +982,21 @@ test('Etapa 11, Movimiento armónico simple rehecho: predicciones viejas borrada
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
 });
+
+// 1 dic (etapa 11): Funciones trigonométricas conservó sus cinco ids con otra Predice y sumó rango-tramo.
+test('Etapa 11, Funciones trigonométricas rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'trigonometria.funciones-trigonometricas';
+  const ids = ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-25' }, marcadas: {}, teoria: { [U]: { ideas: Object.fromEntries(ids.map(id => [id, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['tangente-ramas'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionFT, 1); assert.equal(est.estudiadaFT, 1);
+  assert.equal(est.teoria[U].ideas['periodo-general'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['periodo-general'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['tangente-ramas'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-25', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const nuevo = { avanceV: 1, vistas: {}, marcadas: {}, teoria: { [U]: { ideas: { 'altura-desenrollada': { hecha: true, prediccion: 'c' } } } } };
+  A.migrar(nuevo);
+  assert.ok(!(nuevo.marcadas || {})[U], 'sin terminar las de antes no gana «Ya la estudié»');
+});

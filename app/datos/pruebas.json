@@ -5132,6 +5132,26 @@
     "TRCT-BORDE-intervalo-cerrado": {
      "respaldo": "hipotesis",
      "describe": "Incluye los extremos, que dentro del cuadrante no se alcanzan"
+    },
+    "FUN-BORDES-solo-los-bordes": {
+     "respaldo": "hipotesis",
+     "describe": "Mira solo los valores en los bordes del tramo y no la cresta o el valle que cae dentro"
+    },
+    "FUN-SOLO-BASE-sin-la-cuenta": {
+     "respaldo": "hipotesis",
+     "describe": "Da el tramo de sen x o cos x y no hace la cuenta de la expresión"
+    },
+    "PER-MENOR-el-mas-corto": {
+     "respaldo": "hipotesis",
+     "describe": "Toma como periodo de la suma el periodo más corto de las dos ondas"
+    },
+    "PER-SUMA-suma-de-periodos": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los dos periodos"
+    },
+    "FUN-SUMA-B-suma-los-B": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los dos B y divide 2π entre esa suma"
     }
    },
    "pares": [

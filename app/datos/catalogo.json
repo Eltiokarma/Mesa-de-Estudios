@@ -5711,7 +5711,7 @@
        "radian": "El radián: un radio de arco",
        "formula-general": "S, C y R: fórmula general"
       },
-      "terminos": 37
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },
@@ -5759,7 +5759,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 35
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -5807,7 +5807,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 44
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
     },
@@ -5857,7 +5857,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 42
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -5902,7 +5902,7 @@
        "ecuaciones": "Tres ecuaciones, una recta",
        "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
       },
-      "terminos": 35
+      "terminos": 37
      }
     },
     {
@@ -5951,7 +5951,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
     },
@@ -6000,7 +6000,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 55
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6055,7 +6055,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 63
+      "terminos": 64
      }
     },
     {
@@ -6149,7 +6149,7 @@
        "una-sola-onda": "Dos ondas, una sola cresta",
        "tres-angulos": "Tres ángulos que suman 180°"
       },
-      "terminos": 22
+      "terminos": 23
      }
     },
     {
@@ -6253,7 +6253,8 @@
       "Amplitud, periodo y frecuencia",
       "Funciones tangente y cotangente",
       "Funciones secante y cosecante",
-      "Periodo de funciones generalizadas"
+      "Periodo de funciones generalizadas",
+      "Rango y extremos en un tramo"
      ],
      "universidades": {
       "uni": {
@@ -6277,25 +6278,27 @@
       "algebra.funciones"
      ],
      "plantillas": [
-      "circunferencia-trig",
-      "trig-extremos"
+      "trig-funciones",
+      "circunferencia-trig"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/funciones-trigonometricas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-onda.js",
+       "/nucleo/kit/piezas/trig-fn.js",
        "/plantillas/circunferencia-trig/motor.js",
        "/nucleo/kit/piezas/trig-helice-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "altura-desenrollada": "La altura, desenrollada",
-       "amplitud-periodo": "Alto y ancho de la onda",
-       "tangente-ramas": "Ramas entre asíntotas",
-       "secante-copas": "Copas fuera de la franja",
-       "periodo-general": "El periodo depende de la función"
+       "altura-desenrollada": "La vuelta hecha gráfica",
+       "amplitud-periodo": "Amplitud y línea media",
+       "periodo-general": "El periodo, ancho de la onda",
+       "tangente-ramas": "Tangente y cotangente: ramas",
+       "secante-copas": "Secante y cosecante: copas",
+       "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 37
+      "terminos": 62
      }
     },
     {
@@ -6392,7 +6395,7 @@
        "factorizar": "Factorizar, no dividir",
        "sistemas": "Un sistema pide ambas"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -6442,7 +6445,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 36
+      "terminos": 38
      }
     },
     {
@@ -6490,7 +6493,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -6537,7 +6540,7 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
-      "terminos": 41
+      "terminos": 43
      }
     },
     {
@@ -6579,7 +6582,7 @@
        "de-moivre": "De Moivre: potencias que giran",
        "exponencial": "La forma exponencial"
       },
-      "terminos": 34
+      "terminos": 35
      }
     }
    ]
@@ -8966,7 +8969,8 @@
    "rehacer": [
     "trigonometria.angulos-en-posicion-normal",
     "trigonometria.reduccion-al-primer-cuadrante",
-    "trigonometria.circunferencia-trigonometrica"
+    "trigonometria.circunferencia-trigonometrica",
+    "trigonometria.funciones-trigonometricas"
    ]
   },
   "clasificar-reacciones": {
@@ -13297,7 +13301,6 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "trigonometria.funciones-trigonometricas",
     "trigonometria.identidades-fundamentales"
    ],
    "url": "#/practica/trig-extremos",
@@ -13305,6 +13308,30 @@
    "archivos": [
     "/plantillas/trig-extremos/generador.js",
     "/plantillas/trig-extremos/papel.json"
+   ]
+  },
+  "trig-funciones": {
+   "id": "trig-funciones",
+   "titulo": "Funciones trigonométricas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.funciones-trigonometricas"
+   ],
+   "url": "#/practica/trig-funciones",
+   "ideas": [
+    "altura-desenrollada",
+    "amplitud-periodo",
+    "periodo-general",
+    "tangente-ramas",
+    "secante-copas",
+    "rango-tramo"
+   ],
+   "papel": "/plantillas/trig-funciones/papel.json",
+   "archivos": [
+    "/plantillas/trig-funciones/generador.js",
+    "/plantillas/trig-funciones/papel.json"
    ]
   },
   "trig-identidades": {

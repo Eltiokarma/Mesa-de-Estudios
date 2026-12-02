@@ -304,6 +304,12 @@
     { u: 'trigonometria.circunferencia-trigonometrica', p: 'prediccionCT', e: 'estudiadaCT',
       cambian: ['arcos-reales', 'lineas-seno-coseno', 'lineas-tangente-cotangente', 'lineas-secante-cosecante', 'variacion-cuadrantes'],
       antes: ['arcos-reales', 'lineas-seno-coseno', 'lineas-tangente-cotangente', 'lineas-secante-cosecante', 'variacion-cuadrantes'] },
+    // Etapa 11 (1 dic): Funciones trigonométricas conservó sus cinco ids, los cinco con otra Predice (la del periodo de
+    // 2 sen(x/2) pasó de amplitud-periodo a periodo-general), y sumó rango-tramo (docs/etapa11/propuesta-trigonometria.md,
+    // decisión 2). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.funciones-trigonometricas', p: 'prediccionFT', e: 'estudiadaFT',
+      cambian: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'],
+      antes: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

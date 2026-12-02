@@ -113,7 +113,8 @@
     // diferencia y medios ángulos) y sirve solo a Arcos compuestos: ya no es mixto y su fila sale.
     // 1 dic (etapa 10, docs/etapa10/propuesta-trigonometria.md, decisión 10): trig-extremos sale de Circunferencia
     // trigonométrica (la unidad tiene su práctica trig-circunferencia, con áreas por idea); su variante area-ct queda sin unidad.
-    'trig-extremos': todo(T + 'funciones-trigonometricas', ['cuadratica', 'racional', 'puerta', 'senoide']),
+    // 1 dic (etapa 11, docs/etapa11/propuesta-trigonometria.md, decisión 9): trig-extremos sale también de Funciones
+    // trigonométricas (su práctica es trig-funciones) y queda solo en Identidades: ya no es mixto y su fila sale.
     'trig-identidades': { ...todo(T + 'arcos-multiples', ['triple-producto', 'reduccion-doble', 'triangulo-doble', 'maximo', 'acotar', 'cadena']),
       ...todo(T + 'arcos-compuestos', ['condicional', 'terreno']), ...todo(T + 'identidades-fundamentales', ['suma-k', 'cofuncion']) },
     'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },

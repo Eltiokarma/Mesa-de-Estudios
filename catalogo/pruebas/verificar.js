@@ -1042,6 +1042,18 @@ const V = {
     const ls = []; for (let i = 1; i < 900; i++) ls.push(F((90 * (d.q - 1) + i / 10) * Math.PI / 180));
     const l0 = Math.round(Math.min(...ls)), l1 = Math.round(Math.max(...ls));
     return { correcta: `⟨${m(lo)}; ${m(hi)}⟩`, errores: { 'TRCT-INVIERTE-no-invierte': `⟨${m(A * l0 + d.b)}; ${m(A * l1 + d.b)}⟩`, 'TRCT-RANGO-toda-la-vuelta': `⟨${m(d.b - A)}; ${m(d.b + A)}⟩`, 'TRCT-BORDE-intervalo-cerrado': `[${m(lo)}; ${m(hi)}]` } }; },
+  // tri-22 y tri-23 (reserva, 1 dic, etapa 11: «Funciones trigonométricas»). Cuentas aparte, con Math: tri-22, el rango de
+  // a · f(x) + d por un barrido de 0,05° del tramo (y los bordes, la vuelta entera y el tramo de f sin la cuenta); tri-23, el
+  // menor corrimiento k·π/60 que repite sen mx + f(nx) en 200 puntos.
+  'tri-22': d => { const F = d.fn === 'sen' ? Math.sin : Math.cos, fr = v => { for (let q = 1; q <= 12; q++) { const n = Math.round(v * q); if (Math.abs(v * q - n) < 1e-9) { const m = (a, b) => (b ? m(b, a % b) : Math.abs(a)), k = m(n, q) || 1; return `${n < 0 ? '−' : ''}${Math.abs(n / k)}${q / k === 1 ? '' : '/' + q / k}`; } } return String(v); };
+    const us = []; for (let i = 0; i <= 20 * (d.x1 - d.x0); i++) us.push(F((d.x0 + i / 20) * Math.PI / 180));
+    const u0 = Math.min(...us), u1 = Math.max(...us), b0 = F(d.x0 * Math.PI / 180), b1 = F(d.x1 * Math.PI / 180), A = Math.abs(d.a);
+    const ys = us.map(u => d.a * u + d.d), yb = [d.a * b0 + d.d, d.a * b1 + d.d];
+    return { correcta: `[${fr(Math.min(...ys))}; ${fr(Math.max(...ys))}]`, errores: { 'FUN-BORDES-solo-los-bordes': `[${fr(Math.min(...yb))}; ${fr(Math.max(...yb))}]`,
+      'TRCT-RANGO-toda-la-vuelta': `[${fr(d.d - A)}; ${fr(d.d + A)}]`, 'FUN-SOLO-BASE-sin-la-cuenta': `[${fr(u0)}; ${fr(u1)}]` } }; },
+  'tri-23': d => { const f = x => Math.sin(d.m * x) + Math.cos(d.n * x);
+    const T = (() => { for (let k = 1; k <= 600; k++) { const t = k * Math.PI / 60; let ok = true; for (let i = 0; i < 200 && ok; i++) { const x = 0.11 + 0.07 * i; if (Math.abs(f(x + t) - f(x)) > 1e-9) ok = false; } if (ok) return t; } return NaN; })();
+    return { correcta: T, errores: { 'PER-MENOR-el-mas-corto': 2 * Math.PI / Math.max(d.m, d.n), 'PER-SUMA-suma-de-periodos': 2 * Math.PI / d.m + 2 * Math.PI / d.n, 'FUN-SUMA-B-suma-los-B': 2 * Math.PI / (d.m + d.n) } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
