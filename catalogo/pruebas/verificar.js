@@ -790,6 +790,19 @@ const V = {
     return { correcta: t[d.n - 1], errores: { 'segundo-orden-como-pa': t[0] + (d.n - 1) * d1, 'segundo-orden-lineal': t[3] + (d.n - 4) * ult,
       'segundo-orden-n-en-vez-de-n-menos-1': t[0] + d.n * d1 + dd * d.n * (d.n - 1) / 2 } };
   },
+  // ari-43 y ari-44 (1 dic, etapa 11: «Razonamiento numérico»; reserva: las formas ya tienen 10 pares). Ítems de la
+  // práctica razonamiento-numerico-ideas, verificados aquí probando todo valor posible.
+  'ari-43': d => {
+    const xs = []; for (let x = 0; x <= d.n; x++) if (d.p * (d.n - x) - d.q * x === d.P) xs.push(x);
+    if (xs.length !== 1) return null;
+    const falta = d.p * d.n - d.P;
+    return { correcta: xs[0], errores: { 'puntaje-solo-lo-que-da': falta / d.p, 'puntaje-resta-lo-que-quita': falta / (d.p - d.q), 'da-las-correctas': d.n - xs[0] } };
+  },
+  'ari-44': d => {
+    const s = new Set(); for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) if (11 * (a + b) === d.S) s.add(a + b);
+    if (s.size !== 1) return null;
+    return { correcta: [...s][0], errores: { 'olvida-la-llevada': d.S % 10, 'reparte-en-iguales': d.S / 2, 'suma-las-cifras': String(d.S).split('').reduce((u, c) => u + +c, 0) } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;

@@ -3696,7 +3696,7 @@
        "de-morgan": "Equivalente es misma tabla",
        "cuantificadores": "Para todo y existe"
       },
-      "terminos": 22
+      "terminos": 23
      }
     },
     {
@@ -3742,7 +3742,7 @@
        "potencia": "Cada elemento duplica los subconjuntos",
        "cartesiano": "Pares con orden"
       },
-      "terminos": 25
+      "terminos": 27
      }
     },
     {
@@ -3789,7 +3789,7 @@
        "medias": "Tres medias para dos números",
        "serie": "Razones iguales: la suma también"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -3837,7 +3837,7 @@
        "reparto": "Repartir según pesos",
        "compania": "Capital por tiempo"
       },
-      "terminos": 28
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3886,7 +3886,7 @@
        "costo-venta": "Costo, lista, venta y ganancia",
        "igv": "El impuesto se quita dividiendo"
       },
-      "terminos": 23
+      "terminos": 25
      }
     },
     {
@@ -3935,7 +3935,7 @@
        "descuento": "Descuento comercial y racional",
        "vencimiento-comun": "Varias letras, una fecha"
       },
-      "terminos": 30
+      "terminos": 32
      }
     },
     {
@@ -3981,7 +3981,7 @@
        "alcohol": "Grados: litros de alcohol puro",
        "quilates": "Quilates: oro de cada 24 partes"
       },
-      "terminos": 17
+      "terminos": 18
      }
     },
     {
@@ -4035,7 +4035,7 @@
        "cuartiles": "Cortar los datos en cuartos",
        "dispersion": "Qué tan lejos de la media"
       },
-      "terminos": 34
+      "terminos": 36
      }
     },
     {
@@ -4087,7 +4087,7 @@
        "repeticion": "Letras iguales, palabras iguales",
        "combinaciones": "Elegir no es ordenar"
       },
-      "terminos": 16
+      "terminos": 17
      }
     },
     {
@@ -4141,7 +4141,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 27
+      "terminos": 29
      }
     },
     {
@@ -4194,7 +4194,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 30
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
@@ -4254,7 +4254,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4310,7 +4310,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 45
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4370,7 +4370,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 47
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4428,7 +4428,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 34
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4488,7 +4488,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 55
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4595,7 +4595,7 @@
        "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
@@ -4603,12 +4603,11 @@
      "nombre": "Problemas de razonamiento numérico",
      "temas": [
       "Falsa suposición",
+      "Puntaje con respuestas que restan",
       "Método regresivo",
-      "Móviles",
-      "Edades",
+      "Juegos con el total fijo",
       "Criptoaritmética",
-      "Suficiencia de datos",
-      "Distribuciones numéricas"
+      "Suficiencia de datos"
      ],
      "universidades": {
       "uni": {
@@ -4623,25 +4622,24 @@
       "aritmetica.cuatro-operaciones"
      ],
      "plantillas": [
+      "razonamiento-numerico-ideas",
       "razonamiento-numerico"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/razonamiento-numerico.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-tiras.js",
-       "/nucleo/kit/piezas/arit-tabla.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/arit-razona.js"
       ],
       "ideas": 6,
       "titulos": {
-       "falsa-suposicion": "Suponer todo igual y corregir",
-       "regresivo": "Deshacer de atrás hacia adelante",
-       "edades": "La diferencia de edades no cambia",
-       "moviles": "Encuentro y alcance",
+       "falsa-suposicion": "Suponer todos iguales y corregir",
+       "puntaje": "Cuando el error resta puntos",
+       "regresivo": "Deshacer desde el final",
+       "rondas": "Rondas con el total fijo",
        "criptoaritmetica": "Cada letra es una cifra",
        "suficiencia": "¿Alcanza para una sola respuesta?"
       },
-      "terminos": 27
+      "terminos": 31
      }
     }
    ]
@@ -11977,6 +11975,33 @@
     "/plantillas/razonamiento-numerico/index.html",
     "/plantillas/razonamiento-numerico/motor.js",
     "/plantillas/razonamiento-numerico/papel.json"
+   ],
+   "rehacer": [
+    "aritmetica.razonamiento-numerico"
+   ]
+  },
+  "razonamiento-numerico-ideas": {
+   "id": "razonamiento-numerico-ideas",
+   "titulo": "Razonamiento numérico: suponer, deshacer, cifras con letras y datos que alcanzan",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.razonamiento-numerico"
+   ],
+   "url": "#/practica/razonamiento-numerico-ideas",
+   "ideas": [
+    "falsa-suposicion",
+    "puntaje",
+    "regresivo",
+    "rondas",
+    "criptoaritmetica",
+    "suficiencia"
+   ],
+   "papel": "/plantillas/razonamiento-numerico-ideas/papel.json",
+   "archivos": [
+    "/plantillas/razonamiento-numerico-ideas/generador.js",
+    "/plantillas/razonamiento-numerico-ideas/papel.json"
    ]
   },
   "razones-trig-agudas": {

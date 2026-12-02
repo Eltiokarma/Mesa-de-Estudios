@@ -137,6 +137,12 @@
     { u: 'fisica.oscilaciones', p: 'prediccionOS', e: 'estudiadaOS',
       cambian: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'],
       antes: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'] },
+    // Etapa 11 (1 dic): Razonamiento numérico conservó falsa-suposicion, regresivo, criptoaritmetica y suficiencia con otra
+    // Predice, quitó edades y moviles (son de Planteo de ecuaciones) y sumó puntaje y rondas
+    // (docs/etapa11/propuesta-aritmetica.md, decisión 6). Quien terminó las seis de antes conserva «Ya la estudié».
+    { u: 'aritmetica.razonamiento-numerico', p: 'prediccionRN', e: 'estudiadaRN',
+      cambian: ['falsa-suposicion', 'regresivo', 'criptoaritmetica', 'suficiencia'],
+      antes: ['falsa-suposicion', 'regresivo', 'edades', 'moviles', 'criptoaritmetica', 'suficiencia'] },
     // Etapa 10 (1 dic): Planteo de ecuaciones conservó traducir, edades y cuadratica con otra Predice, quitó
     // cabezas-y-patas (la falsa suposición es de aritmetica.razonamiento-numerico) y sumó dos-repartos, trabajo y moviles
     // (docs/etapa10/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva

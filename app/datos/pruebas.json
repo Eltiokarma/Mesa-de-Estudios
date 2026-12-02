@@ -1231,6 +1231,30 @@
     "segundo-orden-n-en-vez-de-n-menos-1": {
      "respaldo": "hipotesis",
      "describe": "Usa n y n − 1 en vez de n − 1 y n − 2 en la fórmula (AT-NMENOS1)"
+    },
+    "puntaje-solo-lo-que-da": {
+     "respaldo": "hipotesis",
+     "describe": "Divide lo que falta solo entre lo que da una correcta, sin lo que quita la incorrecta (RN-CANJE)"
+    },
+    "puntaje-resta-lo-que-quita": {
+     "respaldo": "hipotesis",
+     "describe": "Resta lo que quita la incorrecta de lo que da la correcta, en vez de sumarlo (RN-RESTA)"
+    },
+    "da-las-correctas": {
+     "respaldo": "hipotesis",
+     "describe": "Resuelve bien y da las correctas cuando se piden las incorrectas (RN-OTRO)"
+    },
+    "olvida-la-llevada": {
+     "respaldo": "hipotesis",
+     "describe": "Toma la cifra de las unidades sin ver que la columna lleva (RN-LLEVADA)"
+    },
+    "reparte-en-iguales": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte el resultado en dos como si AB y BA fueran iguales (RN-IGUALES)"
+    },
+    "suma-las-cifras": {
+     "respaldo": "parcial",
+     "describe": "Suma las cifras del resultado, los números a la vista (RN-TODO; Minedu-UMC, transferencia)"
     }
    },
    "pares": [
