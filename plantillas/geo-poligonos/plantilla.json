@@ -1,12 +1,18 @@
 {
   "id": "geo-poligonos",
-  "titulo": "Polígonos regulares, trapecios y cuadriláteros",
+  "titulo": "Polígonos regulares",
   "formato": "predicciones",
   "unidades": [
     "geometria.poligonos-regulares"
   ],
+  "temas": [
+    "Ángulo central y apotema",
+    "Polígonos regulares inscritos notables",
+    "Polígono de 2n lados",
+    "Sección áurea"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",

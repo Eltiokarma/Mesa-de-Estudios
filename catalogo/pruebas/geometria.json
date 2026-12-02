@@ -265,6 +265,11 @@
     "GE-RM1": {"respaldo": "hipotesis", "describe": "Empareja el cateto con la proyección que no lo toca"},
     "GE-POT1": {"respaldo": "hipotesis", "describe": "Toma la tangente como el promedio de los tramos de la secante"},
     "GE-POT2": {"respaldo": "hipotesis", "describe": "Multiplica el tramo exterior por la cuerda AB en vez de por la secante entera"},
+    "GE-POL20": {"respaldo": "hipotesis", "describe": "Da el ángulo exterior (o central) como si fuera el número de lados"},
+    "GE-REG1": {"respaldo": "hipotesis", "describe": "Confunde el radio con la apotema"},
+    "GE-REG3": {"respaldo": "hipotesis", "describe": "Confunde el ángulo central con otro: reparte 180° en vez de 360°, o da su mitad"},
+    "GE-REG5": {"respaldo": "hipotesis", "describe": "Usa la medida de otro polígono notable inscrito"},
+    "GE-REG5-altura": {"respaldo": "hipotesis", "describe": "Da la altura entera del triángulo (radio más apotema) como apotema"},
     "GE-SEG-diferencia": {"respaldo": "parcial", "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"}
   },
   "pares": [
@@ -2308,6 +2313,120 @@
             "texto": "21 m",
             "valor": 21,
             "error": "GE-SEG-diferencia"
+          }
+        ]
+      }
+    },
+    {
+      "par": "pr-01",
+      "plantilla": "geo-poligonos",
+      "unidad": "geometria.poligonos-regulares",
+      "mide": "El número de lados sale del ángulo central: n = 360° ÷ (180° − α), no del central como si fuera n ni de 180° ÷ θ",
+      "A": {
+        "enunciado": "Cada ángulo interior de un polígono regular mide 150°. ¿Cuántos lados tiene?",
+        "datos": {
+          "interior": 150
+        },
+        "opciones": [
+          {
+            "texto": "30 lados",
+            "valor": 30,
+            "error": "GE-POL20"
+          },
+          {
+            "texto": "12 lados",
+            "valor": 12,
+            "correcta": true
+          },
+          {
+            "texto": "6 lados",
+            "valor": 6,
+            "error": "GE-REG3"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una loseta tiene forma de polígono regular, y cada uno de sus ángulos interiores mide 160°. ¿Cuántos lados tiene?",
+        "datos": {
+          "interior": 160
+        },
+        "opciones": [
+          {
+            "texto": "9 lados",
+            "valor": 9,
+            "error": "GE-REG3"
+          },
+          {
+            "texto": "20 lados",
+            "valor": 20,
+            "error": "GE-POL20"
+          },
+          {
+            "texto": "18 lados",
+            "valor": 18,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "pr-02",
+      "plantilla": "geo-poligonos",
+      "unidad": "geometria.poligonos-regulares",
+      "mide": "La apotema del triángulo equilátero inscrito es la mitad del radio (a₃ = R ÷ 2), no la del hexágono, el radio ni la altura entera",
+      "A": {
+        "enunciado": "Las tres esquinas de un triángulo equilátero tocan el borde de una rueda de 10 cm de radio. ¿A qué distancia del centro queda cada lado?",
+        "datos": {
+          "R": 10
+        },
+        "opciones": [
+          {
+            "texto": "5 cm",
+            "valor": 5,
+            "correcta": true
+          },
+          {
+            "texto": "≈ 8,66 cm",
+            "valor": 8.660254,
+            "error": "GE-REG5"
+          },
+          {
+            "texto": "10 cm",
+            "valor": 10,
+            "error": "GE-REG1"
+          },
+          {
+            "texto": "15 cm",
+            "valor": 15,
+            "error": "GE-REG5-altura"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "De un tablero redondo de 8 dm de radio se saca una mesita con forma de triángulo equilátero, con sus esquinas en el borde. ¿Cuánto mide su apotema?",
+        "datos": {
+          "R": 8
+        },
+        "opciones": [
+          {
+            "texto": "8 dm",
+            "valor": 8,
+            "error": "GE-REG1"
+          },
+          {
+            "texto": "12 dm",
+            "valor": 12,
+            "error": "GE-REG5-altura"
+          },
+          {
+            "texto": "4 dm",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "≈ 6,93 dm",
+            "valor": 6.928203,
+            "error": "GE-REG5"
           }
         ]
       }

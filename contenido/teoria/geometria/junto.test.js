@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const UNIDADES = ['circunferencia', 'congruencia', 'poligonos-y-cuadrilateros', 'proporcionalidad-y-semejanza',
-  'puntos-notables', 'relaciones-metricas', 'segmentos-y-angulos', 'triangulos'];
+  'poligonos-regulares', 'puntos-notables', 'relaciones-metricas', 'segmentos-y-angulos', 'triangulos'];
 
 function sacar(unidad) {
   const src = fs.readFileSync(path.join(__dirname, `${unidad}.js`), 'utf8');

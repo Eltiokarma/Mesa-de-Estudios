@@ -1,335 +1,227 @@
 {
   "plantilla": "geo-poligonos",
-  "tolerancia": 0.000001,
-  "nota": "Ángulos en grados; notable 37°/53° con lados 3-4-5. En el dodecágono con apotema, la respuesta es la clave dod:N:- que significa N(2 − √3).",
-  "verificacion": "Verificado a ciegas el 8 nov 2026 por un subagente verificador independiente (segunda vuelta, tras las correcciones de la revisión). Resolvió cada enunciado con coordenadas en Python (vértices del polígono regular, intersección de diagonales, rotaciones para el equilátero y el cuadrado) y con fracciones exactas en trapecios y cuadrados encajados, comprobando también convexidad, puntos interiores y unicidad. 25 de 25 casos coinciden y no hay defectos de enunciado.",
+  "tolerancia": 0.006,
+  "nota": "enunciado = lo que lee el alumno (enunciado y pregunta, con espacios normales); esperado.valor es el número y esperado.texto, la alternativa correcta que ve el alumno. La tolerancia es la del redondeo a centésimos: los polígonos que no son notables traen sus medidas con dos decimales.",
+  "verificacion": "Script aparte (2 dic 2026, python3 -I, en el scratchpad de la sesión, fuera del repo: e11/geometria/verificar_casos.py), que no usa el generador: lee cada enunciado y lo resuelve con las fórmulas clásicas del polígono regular escritas allí (ángulos, 2R sen(180°/n), R cos(180°/n), Pitágoras y φ). Los 20 dieron lo mismo, dentro del redondeo a centésimos.",
   "casos": [
     {
-      "semilla": "entrada-1",
-      "entrada": {
-        "tipo": "equiangulo",
-        "a": 10,
-        "b": 5,
-        "c": 9,
-        "d": 12,
-        "pedido": "perimetro"
+      "semilla": 100,
+      "opciones": {
+        "tipo": "central"
       },
+      "enunciado": "Un polígono regular tiene 9 lados. ¿Cuánto mide su ángulo central?",
       "esperado": {
-        "respuesta": 50,
-        "exacta": "50 m"
+        "valor": 40,
+        "texto": "40°"
       }
     },
     {
-      "semilla": 1,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "altura",
-        "B": 20,
-        "b": 3,
-        "c": 25,
-        "d": 26
+      "semilla": 101,
+      "opciones": {
+        "tipo": "lados"
       },
+      "enunciado": "Cada ángulo interior de un polígono regular mide 144°. ¿Cuántos lados tiene?",
       "esperado": {
-        "respuesta": 24,
-        "exacta": "24 m"
+        "valor": 10,
+        "texto": "10 lados"
       }
     },
     {
-      "semilla": 2,
-      "entrada": {
-        "tipo": "hexagono",
-        "seg": "BM",
-        "s": 2,
-        "s2": 4
+      "semilla": 102,
+      "opciones": {
+        "tipo": "base"
       },
+      "enunciado": "Un polígono regular de 15 lados tiene centro O. ¿Cuánto mide el ángulo que forman, en un vértice, un radio y un lado?",
       "esperado": {
-        "respuesta": 4,
-        "exacta": "4 cm"
+        "valor": 78,
+        "texto": "78°"
       }
     },
     {
-      "semilla": 4,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "bases",
-        "m": 25,
-        "s": 4
+      "semilla": 103,
+      "opciones": {
+        "tipo": "mas"
       },
+      "enunciado": "Si un polígono regular tuviera 4 lados más, su ángulo central mediría 15° menos. ¿Cuántos lados tiene?",
       "esperado": {
-        "respuesta": 29,
-        "exacta": "29 cm"
+        "valor": 8,
+        "texto": "8 lados"
       }
     },
     {
-      "semilla": 5,
-      "entrada": {
-        "tipo": "area-regular",
-        "sub": "dodecagono-apotema",
-        "ap": 5
+      "semilla": 104,
+      "opciones": {
+        "tipo": "apotema"
       },
+      "enunciado": "Un eneágono regular tiene radio 12 cm y lado de 8,21 cm. ¿Cuánto mide su apotema?",
       "esperado": {
-        "respuesta": "dod:300:-",
-        "exacta": "300(2 − √3) m²"
+        "valor": 11.28,
+        "texto": "11,28 cm"
       }
     },
     {
-      "semilla": 7,
-      "entrada": {
-        "tipo": "rombo",
-        "beta": 110,
-        "pedido": "AED"
+      "semilla": 105,
+      "opciones": {
+        "tipo": "area"
       },
+      "enunciado": "Un decágono regular tiene lado de 9,27 cm y apotema de 14,27 cm. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 150,
-        "exacta": "150°"
+        "valor": 661.4144999999999,
+        "texto": "≈ 661,41 cm²"
       }
     },
     {
-      "semilla": 9,
-      "entrada": {
-        "tipo": "soporte",
-        "n": 5,
-        "pedido": "FCD"
+      "semilla": 106,
+      "opciones": {
+        "tipo": "radio"
       },
+      "enunciado": "Un pentágono regular tiene lado de 4,7 cm y apotema de 3,24 cm. ¿Cuánto mide su radio?",
       "esperado": {
-        "respuesta": 42,
-        "exacta": "42°"
+        "valor": 4,
+        "texto": "4 cm"
       }
     },
     {
-      "semilla": 10,
-      "entrada": {
-        "tipo": "equiangulo",
-        "a": 12,
-        "b": 3,
-        "c": 7,
-        "d": 11,
-        "pedido": "lado"
+      "semilla": 107,
+      "opciones": {
+        "tipo": "areaR"
       },
+      "enunciado": "Un heptágono regular tiene radio 20 cm y lado de 17,36 cm. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 4,
-        "exacta": "4 cm"
+        "valor": 1094.8952,
+        "texto": "≈ 1 094,9 cm²"
       }
     },
     {
-      "semilla": 31,
-      "entrada": {
-        "tipo": "area-regular",
-        "sub": "dodecagono-R",
-        "R": 8
+      "semilla": 108,
+      "opciones": {
+        "tipo": "lado3"
       },
+      "enunciado": "Un triángulo equilátero está inscrito en una circunferencia de 24 cm de radio. ¿Cuánto mide su lado?",
       "esperado": {
-        "respuesta": 192,
-        "exacta": "192 m²"
+        "valor": 41.569219381653056,
+        "texto": "24√3 cm"
       }
     },
     {
-      "semilla": 44,
-      "entrada": {
-        "tipo": "area-regular",
-        "sub": "hexagono-apotema",
-        "k": 8
+      "semilla": 109,
+      "opciones": {
+        "tipo": "apo3"
       },
+      "enunciado": "Un triángulo equilátero está inscrito en una circunferencia de 12 cm de radio. ¿Cuánto mide su apotema?",
       "esperado": {
-        "respuesta": 665.1075101064489,
-        "exacta": "384√3 m²"
+        "valor": 6,
+        "texto": "6 cm"
       }
     },
     {
-      "semilla": 98,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "segmento",
-        "B": 10,
-        "b": 4
+      "semilla": 110,
+      "opciones": {
+        "tipo": "radio3"
       },
+      "enunciado": "Un cuadrado inscrito en una circunferencia tiene lado 13√2 cm. ¿Cuánto mide el radio?",
       "esperado": {
-        "respuesta": 3,
-        "exacta": "3 u"
+        "valor": 13,
+        "texto": "13 cm"
       }
     },
     {
-      "semilla": 15,
-      "entrada": {
-        "tipo": "soporte",
-        "n": 10,
-        "pedido": "BFC"
+      "semilla": 111,
+      "opciones": {
+        "tipo": "dos3"
       },
+      "enunciado": "En una circunferencia se inscriben un hexágono regular de lado 6 cm y un triángulo equilátero. ¿Cuánto mide el lado del triángulo?",
       "esperado": {
-        "respuesta": 48,
-        "exacta": "48°"
+        "valor": 10.392304845413264,
+        "texto": "6√3 cm"
       }
     },
     {
-      "semilla": 32,
-      "entrada": {
-        "tipo": "rombo",
-        "beta": 76,
-        "pedido": "EAD"
+      "semilla": 112,
+      "opciones": {
+        "tipo": "oct"
       },
+      "enunciado": "Un cuadrado está inscrito en una circunferencia de 15 cm de radio. ¿Cuánto mide el lado del octógono regular inscrito en la misma circunferencia?",
       "esperado": {
-        "respuesta": 22,
-        "exacta": "22°"
+        "valor": 11.480502970952692,
+        "texto": "≈ 11,48 cm"
       }
     },
     {
-      "semilla": 57,
-      "entrada": {
-        "tipo": "hexagono",
-        "seg": "AM",
-        "s": 2.9999999999999996,
-        "s2": 9
+      "semilla": 113,
+      "opciones": {
+        "tipo": "doce"
       },
+      "enunciado": "Un hexágono regular está inscrito en una circunferencia de 10 cm de radio. ¿Cuánto mide el lado del dodecágono regular inscrito en la misma circunferencia?",
       "esperado": {
-        "respuesta": 3.4641016151377544,
-        "exacta": "2√3 m"
+        "valor": 5.176380902050417,
+        "texto": "≈ 5,18 cm"
       }
     },
     {
-      "semilla": 63,
-      "entrada": {
-        "tipo": "equiangulo",
-        "a": 7,
-        "b": 8,
-        "c": 2,
-        "d": 10,
-        "pedido": "perimetro"
+      "semilla": 114,
+      "opciones": {
+        "tipo": "gen2n"
       },
+      "enunciado": "Un hexágono regular inscrito en una circunferencia de 10 cm de radio tiene apotema de 8,66 cm. ¿Cuánto mide el lado del polígono regular inscrito de 12 lados?",
       "esperado": {
-        "respuesta": 37,
-        "exacta": "37 cm"
+        "valor": 5.176871642217915,
+        "texto": "≈ 5,18 cm"
       }
     },
     {
-      "semilla": 90,
-      "entrada": {
-        "tipo": "hexagono",
-        "seg": "PD",
-        "s": 6.000000000000001,
-        "s2": 36
+      "semilla": 115,
+      "opciones": {
+        "tipo": "per12"
       },
+      "enunciado": "Un dodecágono regular está inscrito en una circunferencia de 15 cm de radio. ¿Cuál es su perímetro?",
       "esperado": {
-        "respuesta": 5.196152422706632,
-        "exacta": "3√3 cm"
+        "valor": 93.17485623690749,
+        "texto": "≈ 93,17 cm"
       }
     },
     {
-      "semilla": "salida-1",
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "altura",
-        "B": 25,
-        "b": 8,
-        "c": 26,
-        "d": 25
+      "semilla": 116,
+      "opciones": {
+        "tipo": "mayor"
       },
+      "enunciado": "Un segmento AB de 24 cm se parte en sección áurea con un punto P, y AP es la parte mayor. ¿Cuánto mide AP?",
       "esperado": {
-        "respuesta": 24,
-        "exacta": "24 m"
+        "valor": 14.832815729997478,
+        "texto": "≈ 14,83 cm"
       }
     },
     {
-      "semilla": 66,
-      "entrada": {
-        "tipo": "diagonales",
-        "n": 6,
-        "p": 3,
-        "q": 5,
-        "pedido": "BPX"
+      "semilla": 117,
+      "opciones": {
+        "tipo": "diag"
       },
+      "enunciado": "Un pentágono regular tiene lado 20 cm. ¿Cuánto mide una de sus diagonales?",
       "esperado": {
-        "respuesta": 90,
-        "exacta": "90°"
+        "valor": 32.3606797749979,
+        "texto": "≈ 32,36 cm"
       }
     },
     {
-      "semilla": 182,
-      "entrada": {
-        "tipo": "diagonales",
-        "n": 12,
-        "p": 6,
-        "q": 11,
-        "pedido": "APB"
+      "semilla": 118,
+      "opciones": {
+        "tipo": "dec"
       },
+      "enunciado": "Un decágono regular está inscrito en una circunferencia de 30 cm de radio. ¿Cuánto mide su lado?",
       "esperado": {
-        "respuesta": 90,
-        "exacta": "90°"
+        "valor": 18.541019662496847,
+        "texto": "≈ 18,54 cm"
       }
     },
     {
-      "semilla": 14,
-      "entrada": {
-        "tipo": "diagonales",
-        "n": 5,
-        "p": 2,
-        "q": 4,
-        "pedido": "BPX"
+      "semilla": 119,
+      "opciones": {
+        "tipo": "estrella"
       },
+      "enunciado": "En un pentágono regular ABCDE de lado 12 cm, las diagonales AC y BE se cortan en P, y PC mide lo mismo que el lado. ¿Cuánto mide AP?",
       "esperado": {
-        "respuesta": 72,
-        "exacta": "72°"
-      }
-    },
-    {
-      "semilla": 3,
-      "entrada": {
-        "tipo": "encajados",
-        "angulo": 16,
-        "dato": "exterior",
-        "valor": 124
-      },
-      "esperado": {
-        "respuesta": 896,
-        "exacta": "896 cm"
-      }
-    },
-    {
-      "semilla": 0,
-      "entrada": {
-        "tipo": "encajados",
-        "angulo": 53,
-        "dato": "interior",
-        "valor": 25
-      },
-      "esperado": {
-        "respuesta": 240,
-        "exacta": "240 cm"
-      }
-    },
-    {
-      "semilla": 11,
-      "entrada": {
-        "tipo": "cuadrados",
-        "L": 8,
-        "pedido": "BE"
-      },
-      "esperado": {
-        "respuesta": 17.88854381999832,
-        "exacta": "8√5 cm"
-      }
-    },
-    {
-      "semilla": 23,
-      "entrada": {
-        "tipo": "cuadrados",
-        "L": 2,
-        "pedido": "area"
-      },
-      "esperado": {
-        "respuesta": 2,
-        "exacta": "2 cm²"
-      }
-    },
-    {
-      "semilla": 43,
-      "entrada": {
-        "tipo": "rombo",
-        "beta": 84,
-        "pedido": "CED"
-      },
-      "esperado": {
-        "respuesta": 72,
-        "exacta": "72°"
+        "valor": 7.416407864998739,
+        "texto": "≈ 7,42 cm"
       }
     }
   ]

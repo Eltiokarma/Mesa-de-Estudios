@@ -2087,6 +2087,88 @@
     return { fig, deco, extra, ids: fig.puntos.map(q => q.id) };
   }
   ESCENAS.metrica = metrica;   // Relaciones métricas (etapa 10, bloque propio)
+
+  // ---------- Polígonos regulares (1 dic, etapa 11; bloque propio) ----------
+  // Objetos (dibujos de prueba) bajo una figura de geo-figura que arma la teoría: la sombrilla vista desde arriba, la
+  // pileta de una plaza, el reloj de pared, la wincha y la pelota de fútbol; el tablero redondo es el tronco de
+  // «metrica». Afirmación: el polígono de la figura es el borde del objeto (las puntas de la sombrilla, el borde de la
+  // pileta, las marcas del reloj, el parche de la pelota); el objeto solo se pone debajo, a la escala de geo-figura.
+  //   { objeto: 'regular', tipo: 'sombrilla' | 'pileta' | 'reloj' | 'wincha' | 'pelota' | 'tablero' | 'examen', figura,
+  //     borde: [id, …],         (sombrilla, pileta, pelota) los vértices del polígono, en orden
+  //     centro: id,             (sombrilla, pileta) la punta de la sombrilla o el surtidor
+  //     redondo: { centro, r }, (reloj, pelota, tablero) el borde redondo del objeto, en coordenadas del plano
+  //     cinta: [id, id],        (wincha) la cinta, de un punto al otro (horizontal); la caja va antes del primero
+  //     cotas, llaves, ladosRot, libres: como en «metrica» }
+  function regular(d) {
+    const tipo = d.tipo || 'examen';
+    const e = metrica(Object.assign({}, d, { tipo: tipo === 'tablero' ? 'tronco' : 'examen', redondo: tipo === 'tablero' ? d.redondo : undefined }));
+    const pts = e.fig.puntos || [];
+    const xy = c => (typeof c === 'string' ? (q => (q ? [q.x, q.y] : null))(pts.find(q => q.id === c)) : c);
+    const redondo = g => { const c = d.redondo && xy(d.redondo.centro); if (!c) return null; const a = g.S(c), b = g.S([c[0] + d.redondo.r, c[1]]); return a && b ? { c: a, r: Math.abs(b[0] - a[0]) } : null; };
+    const base = e.deco;
+    e.deco = (g, corte) => {
+      let s = base(g, corte);
+      const b = (d.borde || []).map(id => g.S(id)).filter(Boolean), c = d.centro ? g.S(d.centro) : null;
+      if (tipo === 'sombrilla' && b.length >= 3 && c) {
+        // La tela: entre dos puntas el borde se curva un poco hacia el centro; la punta de cada varilla y el remate.
+        let dd = `M${n(b[0][0])} ${n(b[0][1])}`;
+        for (let i = 0; i < b.length; i++) { const p = b[i], q = b[(i + 1) % b.length], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], k = [m[0] + (c[0] - m[0]) * 0.12, m[1] + (c[1] - m[1]) * 0.12]; dd += ` Q${n(k[0])} ${n(k[1])} ${n(q[0])} ${n(q[1])}`; }
+        s += `<g data-objeto="sombrilla" data-prueba="si"><path d="${dd} Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>`
+          + b.map(p => `<circle cx="${n(p[0])}" cy="${n(p[1])}" r="2.6" fill="currentColor" fill-opacity="0.5"/>`).join('')
+          + `<circle cx="${n(c[0])}" cy="${n(c[1])}" r="5" fill="currentColor" fill-opacity="0.4"/></g>`;
+      }
+      if (tipo === 'pileta' && b.length >= 3 && c) {
+        // El pretil grueso, el agua con dos ondas y el surtidor con su chorro.
+        s += `<g data-objeto="pileta" data-prueba="si"><path d="${rutaPx(b)}" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.2" stroke-width="7" stroke-linejoin="round"/>`
+          + [-0.45, 0.45].map(k => { const y = c[1] + k * 30, x0 = c[0] - 36; return `<path d="M${n(x0)} ${n(y)} q6 -3 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.1"/>`; }).join('')
+          + `<circle cx="${n(c[0])}" cy="${n(c[1])}" r="4" fill="currentColor" fill-opacity="0.45"/>`
+          + [-1, 0, 1].map(k => `<path d="M${n(c[0])} ${n(c[1] - 3)} q${n(k * 5)} -12 ${n(k * 11)} -6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>`).join('') + '</g>';
+      }
+      if (tipo === 'reloj') {
+        const rr = redondo(g);
+        if (rr) {
+          // El marco del reloj, las doce marcas (más gruesas las de 12, 3, 6 y 9), cuatro números y el eje de las agujas.
+          s += `<g data-objeto="reloj" data-prueba="si"><circle cx="${n(rr.c[0])}" cy="${n(rr.c[1])}" r="${n(rr.r + 5)}" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.3" stroke-width="5"/>`;
+          for (let i = 0; i < 12; i++) { const t = -Math.PI / 2 + Math.PI * i / 6, a = i % 3 === 0 ? 0.8 : 0.86;
+            s += `<line x1="${n(rr.c[0] + rr.r * a * Math.cos(t))}" y1="${n(rr.c[1] + rr.r * a * Math.sin(t))}" x2="${n(rr.c[0] + rr.r * 0.95 * Math.cos(t))}" y2="${n(rr.c[1] + rr.r * 0.95 * Math.sin(t))}" stroke="currentColor" stroke-opacity="0.45" stroke-width="${i % 3 === 0 ? 2.4 : 1.4}"/>`; }
+          s += ['12', '3', '6', '9'].map((t, i) => { const a = -Math.PI / 2 + Math.PI * i / 2; return `<text x="${n(rr.c[0] + rr.r * 0.64 * Math.cos(a))}" y="${n(rr.c[1] + rr.r * 0.64 * Math.sin(a) + 4)}" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.5">${t}</text>`; }).join('')
+            + `<circle cx="${n(rr.c[0])}" cy="${n(rr.c[1])}" r="3" fill="currentColor" fill-opacity="0.5"/></g>`;
+        }
+      }
+      if (tipo === 'wincha' && d.cinta) {
+        const p = g.S(d.cinta[0]), q = g.S(d.cinta[1]);
+        if (p && q) {
+          // La cinta con sus rayitas (una cada 5 de las 100 partes, más larga cada 10) y la caja redonda a la izquierda.
+          const y0 = p[1] - 8, L = q[0] - p[0];
+          s += `<g data-objeto="wincha" data-prueba="si"><rect x="${n(p[0])}" y="${n(y0)}" width="${n(L)}" height="16" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>`;
+          for (let i = 1; i < 20; i++) { const x = p[0] + L * i / 20; s += `<line x1="${n(x)}" y1="${n(y0)}" x2="${n(x)}" y2="${n(y0 + (i % 2 ? 4 : 7))}" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>`; }
+          s += `<rect x="${n(p[0] - 30)}" y="${n(p[1] - 15)}" width="28" height="30" rx="7" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>`
+            + `<circle cx="${n(p[0] - 16)}" cy="${n(p[1])}" r="6" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/></g>`;
+        }
+      }
+      if (tipo === 'pelota') {
+        const rr = redondo(g);
+        if (rr && b.length === 5) {
+          // La pelota: el parche del centro oscuro, una costura desde cada esquina y, en esa dirección, la punta de otro
+          // parche oscuro cerca del borde (como en la pelota de 32 paños).
+          s += `<g data-objeto="pelota" data-prueba="si"><circle cx="${n(rr.c[0])}" cy="${n(rr.c[1])}" r="${n(rr.r)}" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>`
+            + `<path d="${rutaPx(b)}" fill="currentColor" fill-opacity="0.22"/>`;
+          for (const v of b) {
+            const u = [v[0] - rr.c[0], v[1] - rr.c[1]], L = Math.hypot(...u) || 1, e1 = [u[0] / L, u[1] / L], f = rr.r * 0.7;
+            s += `<line x1="${n(v[0])}" y1="${n(v[1])}" x2="${n(rr.c[0] + e1[0] * f)}" y2="${n(rr.c[1] + e1[1] * f)}" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>`;
+            const m = [rr.c[0] + e1[0] * rr.r * 0.86, rr.c[1] + e1[1] * rr.r * 0.86], t0 = Math.atan2(e1[1], e1[0]);
+            const pz = Array.from({ length: 5 }, (_, i) => [m[0] + rr.r * 0.15 * Math.cos(t0 + Math.PI + 2 * Math.PI * i / 5), m[1] + rr.r * 0.15 * Math.sin(t0 + Math.PI + 2 * Math.PI * i / 5)])
+              .map(q => { const w = [q[0] - rr.c[0], q[1] - rr.c[1]], D = Math.hypot(...w); return D > rr.r * 0.98 ? [rr.c[0] + w[0] / D * rr.r * 0.98, rr.c[1] + w[1] / D * rr.r * 0.98] : q; });
+            s += `<path d="${rutaPx(pz)}" fill="currentColor" fill-opacity="0.22"/>`;
+          }
+          s += '</g>';
+        }
+      }
+      return s;
+    };
+    return e;
+  }
+  ESCENAS.regular = regular;   // Polígonos regulares (etapa 11, bloque propio)
   // manija: el id del punto que el juego arrastra; su letra se aleja 8 px más (la manija, de radio 13, la tapaba).
   const escena = d => {
     const e = ESCENAS[d.objeto](d);

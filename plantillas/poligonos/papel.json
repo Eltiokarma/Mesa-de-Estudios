@@ -92,6 +92,7 @@
       "unidades": ["geometria.poligonos-regulares"],
       "nivel": "intermedio",
       "enunciado": "Un hexágono regular tiene lado 4 cm. Halla su radio, su apotema y su área.",
+      "datos": ["Desde el centro, un polígono regular de n lados se parte en n triángulos isósceles iguales, con ángulo central 360° ÷ n.", "Radio, apotema y medio lado: R² = a² + (ℓ ÷ 2)².", "Área: S = n · ℓ · a ÷ 2."],
       "respuesta": "Radio 4 cm, apotema 2√3 cm (unos 3,46 cm) y área 24√3 cm² (unos 41,57 cm²).",
       "pasos": [
         "Desde el centro, el hexágono se parte en 6 triángulos con ángulo central de 360° / 6 = 60°. Son equiláteros: el radio mide lo mismo que el lado, 4 cm.",

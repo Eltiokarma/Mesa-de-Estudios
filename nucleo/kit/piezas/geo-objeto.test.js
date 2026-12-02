@@ -431,3 +431,27 @@ test('semejante: cotas (llave con la medida de un lado entero)', () => {
   assert.ok(PO.escenaCabe(d));
   assert.ok(!PO.dibujar(Object.assign({}, d, { cotas: [] }), {}).includes('data-cota'));
 });
+// Bloque «regular» (Polígonos regulares, etapa 11, 2 dic): la sombrilla, la pileta, el reloj, la wincha y la pelota se
+// dibujan debajo de la figura, puros, marcados como dibujo de prueba y dentro del lienzo (con 4 de margen).
+test('regular: sombrilla, pileta, reloj, wincha y pelota, puros y dentro del lienzo', () => {
+  const PO = require('./geo-objeto.js');
+  const pol = (n, R) => Array.from({ length: n }, (_, k) => [R * Math.cos(2 * Math.PI * k / n + Math.PI / 2), R * Math.sin(2 * Math.PI * k / n + Math.PI / 2)]);
+  const fig = (n, R) => ({ alto: 240, vista: { x: [-5.6, 5.6], y: [-5.6, 5.6] }, puntos: [{ id: 'O', x: 0, y: 0 }, ...pol(n, R).map((p, k) => ({ id: `V${k}`, x: p[0], y: p[1] }))],
+    segmentos: pol(n, R).map((_, k) => ({ de: `V${k}`, a: `V${(k + 1) % n}` })) });
+  const casos = [
+    { objeto: 'regular', tipo: 'sombrilla', figura: fig(8, 4), borde: pol(8, 4).map((_, k) => `V${k}`), centro: 'O' },
+    { objeto: 'regular', tipo: 'pileta', figura: fig(6, 4), borde: pol(6, 4).map((_, k) => `V${k}`), centro: 'O' },
+    { objeto: 'regular', tipo: 'reloj', figura: fig(6, 4), redondo: { centro: [0, 0], r: 4 } },
+    { objeto: 'regular', tipo: 'pelota', figura: fig(5, 2.5), borde: pol(5, 2.5).map((_, k) => `V${k}`), redondo: { centro: [0, 0], r: 5.2 } },
+    { objeto: 'regular', tipo: 'wincha', figura: { alto: 160, vista: { x: [-3.4, 10.8], y: [-2.6, 2.2] }, puntos: [{ id: 'A', x: 0, y: 0 }, { id: 'B', x: 10, y: 0 }], segmentos: [{ de: 'A', a: 'B' }] }, cinta: ['A', 'B'] },
+  ];
+  for (const d of casos) {
+    const s = PO.dibujar(d, {});
+    assert.equal(s, PO.dibujar(d, {}), `${d.tipo}: puro`);
+    assert.ok(s.includes(`data-objeto="${d.tipo}"`) && s.includes('data-prueba="si"'), `${d.tipo}: marcado como dibujo de prueba`);
+    assert.ok(!/NaN|undefined|Infinity|#[0-9a-f]{6}/i.test(s), `${d.tipo}: sin NaN ni colores fijos`);
+    const W = +/width="(\d+)"/.exec(s)[1], H = +/height="(\d+)"/.exec(s)[1];
+    for (const m of s.matchAll(/(?:cx|x1|x2|x)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= 4 && +m[1] <= W - 4, `${d.tipo}: x = ${m[1]} fuera del lienzo`);
+    for (const m of s.matchAll(/(?:cy|y1|y2)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= 4 && +m[1] <= H - 4, `${d.tipo}: y = ${m[1]} fuera del lienzo`);
+  }
+});
