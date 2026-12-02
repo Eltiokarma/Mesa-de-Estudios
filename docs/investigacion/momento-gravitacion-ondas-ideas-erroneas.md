@@ -302,3 +302,27 @@ Decisión de la mesa (1 dic, delegado de Gerson, tarjeta `er-rehacer`). Solo cam
 | `plantillas/ondas-llegadas/generador.js`, proposiciones V/F, R3 («Si la mano mueve la cuerda más rápido de arriba abajo, la onda avanza más rápido») | ON-rapidez-particula (hipótesis) | ON2 | Documentado: Barniol y Zavala (2017), ítem 2 (ficha BF18), 46 % de 541 universitarios de México. R1 y R2 siguen con ON-rapidez-particula, que sí es su error |
 
 **ON2 no encajó en la teoría.** La idea 2 de `fisica.ondas-mecanicas` («v = λf: el medio manda») pregunta la rapidez desde la ecuación y = 3 sen(2πx − 4πt), y su «Ahora tú» da v y f y pide λ: en ninguna de las tres preguntas hay una opción que salga de «más frecuencia, más rapidez». Para que ON2 entre en la teoría hace falta una predicción nueva («agitas la misma cuerda el doble de rápido: ¿la onda llega antes?»), que es contenido y no distractor: queda para Gerson.
+
+## Oscilaciones, etapa 11 (1 dic 2026): códigos de la unidad rehecha
+
+Bloque propio de `fisica.oscilaciones` (`docs/etapa11/propuesta-fisica.md`) y de su práctica `plantillas/fis-oscilaciones`.
+Con respaldo: **O1** (más amplitud, más período; Ambrose 2006, BF17) y **O3** (la masa del péndulo cambia su período;
+González, Mellado y Ruiz 2005), en las Predice de las ideas 2 y 5 y en «En el mundo» de la idea 5. **O-PER** (período y
+frecuencia confundidos) es de la breve de ChatGPT (Tumanggor y otros, 2020), no verificado aquí: mientras no se
+verifique, cuenta como hipótesis (así lo marca el generador). Todos los demás son
+**hipótesis de diseño** (respaldo `hipotesis`); los de cálculo salen de la columna «trampa» de
+`docs/datos/admision-unmsm.csv` (solucionarios de San Marcos 2019-I a 2027-I), que anota el error pero no lo mide:
+
+| Código | Qué hace |
+| --- | --- |
+| OS-CENTRO-QUIETO, OS-CENTRO-ACEL, OS-CENTRO-VUELTA | En el centro: se detiene, acelera más o da la vuelta |
+| OS-SIGNO, OS-CONSTANTE, OS-CUADRADO, OS-INVERSA | La aceleración hacia afuera, igual en todo punto, con x² o al revés de la distancia |
+| OS-SIN-MASA, OS-POR-MASA, OS-GRAMOS, OS-CM | Da la fuerza como aceleración, multiplica por m, deja gramos o **centímetros sin pasar a metros** (trampa de San Marcos 2020-I; sin estudio) |
+| OS-PICO-A-PICO | Toma la amplitud de extremo a extremo (trampa de San Marcos 2023-II) |
+| OS-RAIZ-AMPLITUD, OS-TIRA-MAS | Raíz o mitad del período con la amplitud (recodificados desde O2, mesa del 1 dic) |
+| OS-INVIERTE, OS-SIN-RAIZ, OS-MEDIO-T, OS-SOLO-MASA, OS-COMPENSA, OS-T-PROP-L, OS-SIN-CUADRADO, OS-2PI, OS-SIN-T | Cuentas del período: k/m al revés, sin raíz, medio vaivén, cambios que «se compensan» (trampa de 2024-I), T ∝ L (2023-II), T sin elevar |
+| OS-F-COMO-OMEGA, OS-SOLO-PI, OS-PERIODO, OS-SIN-MINUTOS, OS-OMEGA-COMO-T | Frecuencia en Hz usada como ω (trampa de 2025-I), π en vez de 2π, rpm sin pasar a Hz (2022) |
+| OS-VERTICAL-MAS, OS-VERTICAL-MENOS, OS-VERTICAL-NO, OS-SIN-G, OS-DOBLE-SOLTAR | El peso cambia el período del resorte colgado; δ sin g o el estiramiento máximo al soltar |
+| OS-LINEAL, OS-RAPIDO-AL-SALIR, OS-QUIETO, OS-HASTA-A, OS-OTRO-TRAMO, OS-FASE-CERO, OS-FASE-LADO | Posición y tiempo como si el avance fuera parejo; fase inicial mal elegida (trampa de 2025-II) |
+| OS-VMAX, OS-OMEGA-X, OS-MITAD, OS-CUARTO, OS-TODO-POT, OS-SIN-MEDIO, OS-UN-MEDIO, OS-LINEAL-A, OS-LINEAL-W, OS-SOLO-A, OS-DOBLE-FACTOR, OS-IGUAL, OS-LINEAL-F | Energía y máximos sin cuadrados, sin ½ o con la rapidez máxima en cualquier punto (trampa de 2023-II: «a mitad de rapidez, a mitad de amplitud») |
+| OS-MASA-RESORTE, OS-ALARGAR, OS-LINEAL-L, OS-LARGO-FINAL, OS-SIN-PESO, OS-INV-MASA, OS-SIN-G | Péndulo con la fórmula del resorte, alargar en vez de acortar, el largo final por el aumento; la masa en la silla de Skylab |

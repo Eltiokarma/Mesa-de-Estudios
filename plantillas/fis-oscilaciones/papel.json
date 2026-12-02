@@ -1,0 +1,87 @@
+{
+  "titulo": "Movimiento armónico simple: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un carrito de 4 kg oscila unido a un resorte de 200 N/m, sin rozamiento. Ahora está en x = −3 cm. ¿Cuánto vale su aceleración en ese punto? Datos: Fuerza del resorte: F = −k · x, con x medida desde el equilibrio. Segunda ley: a = F / m. 1 m = 100 cm. Alternativas: A) 6 m/s²   B) 1,5 m/s²   C) 150 m/s²   D) 24 m/s²",
+      "respuesta": "B) 1,5 m/s²",
+      "pasos": [
+        "El resorte empuja con F = −200 · (−0,03) = 6 N, con x en metros.",
+        "a = 6 / 4 = 1,5 m/s²: 1,5 m/s² hacia la derecha, hacia el centro."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una pesa de 0,25 kg oscila unida a un resorte de 160 N/m sobre una mesa lisa. ¿Cuál es su período? Datos: Período de un resorte: T = 2π · √(m/k). Convención del examen: π² = 10. Alternativas: A) 0,06 s   B) 0,25 s   C) 0,13 s   D) 160 s",
+      "respuesta": "B) 0,25 s",
+      "pasos": [
+        "Al cuadrado y con π² = 10: T² = 4 · 10 · 0,25/160 = 0,0625.",
+        "T = 0,25 s."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Cuelgas una pesa de 500 g de un resorte de 25 N/m y la dejas quieta. ¿Cuánto se estiró el resorte? Datos: Colgado y quieto: k · δ = m · g. g = 10 m/s². 1 kg = 1000 g. Alternativas: A) 40 cm   B) 5 cm   C) 2 cm   D) 20 cm",
+      "respuesta": "D) 20 cm",
+      "pasos": [
+        "Quieta, el resorte sostiene el peso: 0,5 · 10 = 5 N.",
+        "δ = 5 / 25 = 0,2 m = 20 cm."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una pesa oscila según x = 0,02 · sen(0,5π · t + π), en metros y segundos. ¿Cuál es su período? Datos: x = A · sen(ω · t + φ), con el ángulo en radianes. f = 1/T (vaivenes por segundo); ω = 2π/T = 2π · f. Alternativas: A) 4 s   B) 0,25 s   C) 2 s   D) 0,5π s",
+      "respuesta": "A) 4 s",
+      "pasos": [
+        "Lo que multiplica a t es ω = 0,5π rad/s.",
+        "T = 2π / 0,5π = 4 s."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un péndulo mide 0,36 m desde donde cuelga hasta el centro de la bolita, y se abre poco. ¿Cuál es su período? Datos: Péndulo simple: T = 2π · √(L/g), con ángulos pequeños. g = 10 m/s². Convención del examen: π² = 10. Alternativas: A) 1,2 s   B) 0,6 s   C) 1,44 s   D) 33,33 s",
+      "respuesta": "A) 1,2 s",
+      "pasos": [
+        "Al cuadrado y con π² = 10: T² = 4 · 10 · 0,36/10 = 1,44.",
+        "T = 1,2 s."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un bloque unido a un resorte horizontal de 200 N/m oscila sin rozamiento con una energía mecánica de 0,16 J. ¿Cuál es su amplitud? Datos: Energía del resorte: ½ · k · x²; energía cinética: ½ · m · v². Sin rozamiento, la energía cinética más la del resorte no cambia. 1 m = 100 cm. Alternativas: A) 4 cm   B) 0,16 cm   C) 2,83 cm   D) 8 cm",
+      "respuesta": "A) 4 cm",
+      "pasos": [
+        "En un extremo toda la energía es del resorte: ½ · k · A² = E, así que A = √(2E/k).",
+        "A = √(2 · 0,16 / 200) = 0,04 m = 4 cm."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un oscilador de masa y resorte tiene un período de 0,6 s. La masa se multiplica por 8 y la constante del resorte se multiplica por 2. ¿Cuál es el nuevo período? Datos: Período de un resorte: T = 2π · √(m/k). Alternativas: A) 1,7 s   B) 1,2 s   C) 2,4 s   D) 0,3 s   E) 0,6 s",
+      "respuesta": "B) 1,2 s",
+      "pasos": [
+        "El cociente m/k se multiplica por 4, y su raíz es 2.",
+        "T = 0,6 · 2 = 1,2 s."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En un laboratorio, una pesa colgada estira un resorte 36 cm y oscila con un período de 1,2 s. ¿Qué valor de g da esta medición? Datos: Resorte colgado: T = 2π · √(δ/g). Convención del examen: π² = 10. 1 m = 100 cm. Alternativas: A) 14,4 m/s²   B) 1 000 m/s²   C) 10 m/s²   D) 12 m/s²",
+      "respuesta": "C) 10 m/s²",
+      "pasos": [
+        "Al cuadrado: T² = 4π² · δ/g, así que g = 4π² · δ/T².",
+        "g = 4 · 10 · 0,36 / 1,44 = 10 m/s²."
+      ]
+    }
+  ]
+}

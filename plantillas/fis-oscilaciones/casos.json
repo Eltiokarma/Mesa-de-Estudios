@@ -1,0 +1,307 @@
+{
+ "plantilla": "fis-oscilaciones",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta (m/s², s, cm, m, J, m/s; en rad/s y en los máximos, el número que acompaña a π); texto: lo que ve el alumno. Un caso por tipo, más tres al azar.",
+ "verificacion": "Script aparte (1 dic 2026, python3, fuera del repo: scratchpad e11/fisica/casos.py), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano, con π² = 10 donde el problema la da; el texto lleva su propio redondeo y su coma decimal.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "graficas-mas",
+    "tipo": "maximos",
+    "nivel": 2,
+    "cm": 5,
+    "fr": 2,
+    "pide": "v"
+   },
+   "esperado": {
+    "respuesta": 0.2,
+    "texto": "0,2π m/s"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "energia-mas",
+    "tipo": "rapidezX",
+    "nivel": 3,
+    "Ac": 15,
+    "xc": 9,
+    "w": 20
+   },
+   "esperado": {
+    "respuesta": 2.4,
+    "texto": "2,4 m/s"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "periodo-resorte",
+    "tipo": "factores",
+    "nivel": 3,
+    "pm": 2,
+    "pk": 0.5,
+    "T0": 1.2
+   },
+   "esperado": {
+    "respuesta": 2.4,
+    "texto": "2,4 s"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "graficas-mas",
+    "tipo": "leerT",
+    "nivel": 1,
+    "w": 0.5,
+    "A0": 0.02,
+    "ph": "3π/2"
+   },
+   "esperado": {
+    "respuesta": 4.0,
+    "texto": "4 s"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "periodo-resorte",
+    "tipo": "periodo",
+    "nivel": 1,
+    "m": 0.1,
+    "k": 100
+   },
+   "esperado": {
+    "respuesta": 0.2,
+    "texto": "0,2 s"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "graficas-mas",
+    "tipo": "hastaMitad",
+    "nivel": 3,
+    "T": 3,
+    "desde": "extremo"
+   },
+   "esperado": {
+    "respuesta": 0.5,
+    "texto": "0,5 s"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "aceleracion-al-centro",
+    "tipo": "maxima",
+    "nivel": 2,
+    "k": 50,
+    "g": 800,
+    "cm": 8
+   },
+   "esperado": {
+    "respuesta": 5.0,
+    "texto": "5 m/s²"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "aceleracion-al-centro",
+    "tipo": "proporcion",
+    "nivel": 3,
+    "c1": 3,
+    "a1": 4,
+    "c2": 12
+   },
+   "esperado": {
+    "respuesta": 16.0,
+    "texto": "16 m/s² hacia la derecha"
+   }
+  },
+  {
+   "semilla": 12,
+   "entrada": {
+    "idea": "resorte-vertical",
+    "tipo": "periodoDelta",
+    "nivel": 2,
+    "d": 0.36
+   },
+   "esperado": {
+    "respuesta": 1.2,
+    "texto": "1,2 s"
+   }
+  },
+  {
+   "semilla": 13,
+   "entrada": {
+    "idea": "pendulo",
+    "tipo": "alargar",
+    "nivel": 3,
+    "L0": 0.6,
+    "r": 3
+   },
+   "esperado": {
+    "respuesta": 4.8,
+    "texto": "4,8 m"
+   }
+  },
+  {
+   "semilla": 15,
+   "entrada": {
+    "idea": "pendulo",
+    "tipo": "periodoL",
+    "nivel": 1,
+    "L": 2.25
+   },
+   "esperado": {
+    "respuesta": 3.0,
+    "texto": "3 s"
+   }
+  },
+  {
+   "semilla": 16,
+   "entrada": {
+    "idea": "energia-mas",
+    "tipo": "energia",
+    "nivel": 1,
+    "k": 400,
+    "cm": 5
+   },
+   "esperado": {
+    "respuesta": 5.0,
+    "texto": "5 cm"
+   }
+  },
+  {
+   "semilla": 17,
+   "entrada": {
+    "idea": "energia-mas",
+    "tipo": "rapidezMax",
+    "nivel": 2,
+    "m": 0.5,
+    "k": 50,
+    "cm": 5
+   },
+   "esperado": {
+    "respuesta": 0.5,
+    "texto": "0,5 m/s"
+   }
+  },
+  {
+   "semilla": 18,
+   "entrada": {
+    "idea": "resorte-vertical",
+    "tipo": "gLugar",
+    "nivel": 3,
+    "T": 0.5,
+    "d": 0.0625
+   },
+   "esperado": {
+    "respuesta": 10.0,
+    "texto": "10 m/s²"
+   }
+  },
+  {
+   "semilla": 26,
+   "entrada": {
+    "idea": "aceleracion-al-centro",
+    "tipo": "posicion",
+    "nivel": 1,
+    "k": 120,
+    "m": 2,
+    "cm": 8
+   },
+   "esperado": {
+    "respuesta": 4.8,
+    "texto": "4,8 m/s²"
+   }
+  },
+  {
+   "semilla": 35,
+   "entrada": {
+    "idea": "periodo-resorte",
+    "tipo": "vaivenes",
+    "nivel": 2,
+    "n": 300
+   },
+   "esperado": {
+    "respuesta": 10.0,
+    "texto": "10π rad/s"
+   }
+  },
+  {
+   "semilla": 43,
+   "entrada": {
+    "idea": "pendulo",
+    "tipo": "otroAstro",
+    "nivel": 2,
+    "T0": 1,
+    "q": 9
+   },
+   "esperado": {
+    "respuesta": 3.0,
+    "texto": "3 s"
+   }
+  },
+  {
+   "semilla": 44,
+   "entrada": {
+    "idea": "resorte-vertical",
+    "tipo": "estiramiento",
+    "nivel": 1,
+    "g": 300,
+    "k": 40
+   },
+   "esperado": {
+    "respuesta": 7.5,
+    "texto": "7,5 cm"
+   }
+  },
+  {
+   "semilla": 45,
+   "entrada": {
+    "idea": "graficas-mas",
+    "tipo": "maximos",
+    "nivel": 2,
+    "cm": 10,
+    "fr": 5,
+    "pide": "v"
+   },
+   "esperado": {
+    "respuesta": 1.0,
+    "texto": "π m/s"
+   }
+  },
+  {
+   "semilla": 46,
+   "entrada": {
+    "idea": "resorte-vertical",
+    "tipo": "periodoDelta",
+    "nivel": 2,
+    "d": 0.36
+   },
+   "esperado": {
+    "respuesta": 1.2,
+    "texto": "1,2 s"
+   }
+  },
+  {
+   "semilla": 47,
+   "entrada": {
+    "idea": "graficas-mas",
+    "tipo": "maximos",
+    "nivel": 2,
+    "cm": 20,
+    "fr": 2.5,
+    "pide": "a"
+   },
+   "esperado": {
+    "respuesta": 5.0,
+    "texto": "5π² m/s²"
+   }
+  }
+ ]
+}

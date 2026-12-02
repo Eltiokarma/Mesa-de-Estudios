@@ -466,6 +466,30 @@
     "GV-E-UMBRAL": {
       "respaldo": "hipotesis",
       "describe": "Hipótesis: responde con la rapidez mínima de escape en el lanzamiento cuando se pide la rapidez final."
+    },
+    "OS-SIN-RAIZ": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: olvida la raíz cuadrada del período o de ω (trampa anotada en solucionarios de San Marcos)."
+    },
+    "OS-COMPENSA": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: cree que cambiar la masa y la constante en sentidos opuestos deja igual el período (San Marcos 2024-I)."
+    },
+    "OS-SOLO-MASA": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: mira solo el cambio de la masa y olvida el del resorte."
+    },
+    "OS-INVIERTE": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: invierte el cociente dentro de la raíz (k/m en vez de m/k)."
+    },
+    "OS-CM": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: deja la amplitud en centímetros (trampa de San Marcos 2020-I; no está en el catálogo de errores de física)."
+    },
+    "OS-UN-MEDIO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: deja un solo ½ al igualar las energías del resorte y del movimiento."
     }
   },
   "pares": [
@@ -2971,6 +2995,150 @@
             "texto": "2 km/s",
             "valor": 2,
             "error": "GV-E-RESTA"
+          }
+        ]
+      }
+    },
+    {
+      "par": "mas-01",
+      "plantilla": "fis-oscilaciones",
+      "unidad": "fisica.oscilaciones",
+      "nombreUnidad": "Movimiento armónico simple",
+      "mide": "El período de un resorte va con la raíz de m/k: cambiar masa y constante en sentidos opuestos no se compensa",
+      "A": {
+        "enunciado": "En un parque, un caballito de juego montado sobre un resorte grueso sube y baja con un niño encima y tarda 0,6 s en cada vaivén. Suben otro niño y la carga se hace 2 veces mayor; además, se pone un resorte más blando, cuya k es la de antes entre 2. ¿Cuánto tarda ahora cada vaivén? Datos: T = 2π · √(m/k).",
+        "datos": {
+          "T0": 0.6,
+          "pm": 2,
+          "divK": 2
+        },
+        "opciones": [
+          {
+            "texto": "2,4 s",
+            "valor": 2.4,
+            "error": "OS-SIN-RAIZ"
+          },
+          {
+            "texto": "1,2 s",
+            "valor": 1.2,
+            "correcta": true
+          },
+          {
+            "texto": "0,6 s",
+            "valor": 0.6,
+            "error": "OS-COMPENSA"
+          },
+          {
+            "texto": "0,85 s",
+            "valor": 0.848528137423857,
+            "error": "OS-SOLO-MASA"
+          },
+          {
+            "texto": "0,3 s",
+            "valor": 0.3,
+            "error": "OS-INVIERTE"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En un parque, un caballito de juego montado sobre un resorte grueso sube y baja con un niño encima y tarda 0,5 s en cada vaivén. Suben otros niños y la carga se hace 3 veces mayor; además, se pone un resorte más blando, cuya k es la de antes entre 3. ¿Cuánto tarda ahora cada vaivén? Datos: T = 2π · √(m/k).",
+        "datos": {
+          "T0": 0.5,
+          "pm": 3,
+          "divK": 3
+        },
+        "opciones": [
+          {
+            "texto": "0,5 s",
+            "valor": 0.5,
+            "error": "OS-COMPENSA"
+          },
+          {
+            "texto": "0,87 s",
+            "valor": 0.8660254037844386,
+            "error": "OS-SOLO-MASA"
+          },
+          {
+            "texto": "4,5 s",
+            "valor": 4.5,
+            "error": "OS-SIN-RAIZ"
+          },
+          {
+            "texto": "1,5 s",
+            "valor": 1.5,
+            "correcta": true
+          },
+          {
+            "texto": "0,17 s",
+            "valor": 0.16666666666666666,
+            "error": "OS-INVIERTE"
+          }
+        ]
+      }
+    },
+    {
+      "par": "mas-02",
+      "plantilla": "fis-oscilaciones",
+      "unidad": "fisica.oscilaciones",
+      "nombreUnidad": "Movimiento armónico simple",
+      "mide": "La energía del resorte en el extremo se vuelve cinética en el centro: v máx = A · √(k/m), con la amplitud en metros",
+      "A": {
+        "enunciado": "En un riel de aire, un vagón de prueba de 2 kg está atado a un resorte de 288 N/m. Lo apartas 25 cm del punto de equilibrio, lo sueltas, y nada lo frena. ¿Con qué rapidez cruza el punto de equilibrio? Datos: energía del resorte ½ · k · x²; energía cinética ½ · m · v²; 1 m = 100 cm.",
+        "datos": {
+          "m": 2,
+          "k": 288,
+          "Acm": 25
+        },
+        "opciones": [
+          {
+            "texto": "36 m/s",
+            "valor": 36,
+            "error": "OS-SIN-RAIZ"
+          },
+          {
+            "texto": "3 m/s",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "300 m/s",
+            "valor": 300,
+            "error": "OS-CM"
+          },
+          {
+            "texto": "2,12 m/s",
+            "valor": 2.1213203435596424,
+            "error": "OS-UN-MEDIO"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En un riel de aire, un vagón de prueba de 4 kg está atado a un resorte de 100 N/m. Lo apartas 30 cm del punto de equilibrio, lo sueltas, y nada lo frena. ¿Con qué rapidez cruza el punto de equilibrio? Datos: energía del resorte ½ · k · x²; energía cinética ½ · m · v²; 1 m = 100 cm.",
+        "datos": {
+          "m": 4,
+          "k": 100,
+          "Acm": 30
+        },
+        "opciones": [
+          {
+            "texto": "1,06 m/s",
+            "valor": 1.0606601717798212,
+            "error": "OS-UN-MEDIO"
+          },
+          {
+            "texto": "7,5 m/s",
+            "valor": 7.5,
+            "error": "OS-SIN-RAIZ"
+          },
+          {
+            "texto": "1,5 m/s",
+            "valor": 1.5,
+            "correcta": true
+          },
+          {
+            "texto": "150 m/s",
+            "valor": 150,
+            "error": "OS-CM"
           }
         ]
       }
