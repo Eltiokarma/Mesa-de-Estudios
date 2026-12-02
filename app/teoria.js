@@ -1280,7 +1280,7 @@
         `<div><dt>${E.html([x.s])}</dt><dd>${esc(x.t)}</dd></div>`).join('')}</dl>` : '';
       z.innerHTML = `<h3 class="lector" tabindex="-1">Juega</h3>${slotC ? '' : `<p class="te-consigna">${consignaHTML}</p>`}
         ${slotC ? '' : misionHTML}${leyendaHTML}
-        ${arr.length ? '<p class="te-pista"><span class="te-pista-m" aria-hidden="true"></span>Arrastra los círculos de la figura, o usa − y +.</p>' : ''}
+        ${arr.length ? `<p class="te-pista"><span class="te-pista-m" aria-hidden="true"></span>Arrastra los círculos de la figura, o ${ctr.length && ctr.every(c => c.opciones) ? 'toca los botones de abajo' : 'usa − y +'}.</p>` : ''}
         <div class="te-controles">${ctr.map(control).join('')}</div>
         ${ctr.length ? '<button type="button" class="btn borde te-reinicio">Volver al inicio</button>' : ''}
         ${o.minimo ? '<p class="sub te-casos" aria-live="polite"></p>' : ''}`;
