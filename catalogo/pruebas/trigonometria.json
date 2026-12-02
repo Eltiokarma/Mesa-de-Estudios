@@ -299,6 +299,26 @@
     "TRCT-BORDE-intervalo-cerrado": {
       "respaldo": "hipotesis",
       "describe": "Incluye los extremos, que dentro del cuadrante no se alcanzan"
+    },
+    "FUN-BORDES-solo-los-bordes": {
+      "respaldo": "hipotesis",
+      "describe": "Mira solo los valores en los bordes del tramo y no la cresta o el valle que cae dentro"
+    },
+    "FUN-SOLO-BASE-sin-la-cuenta": {
+      "respaldo": "hipotesis",
+      "describe": "Da el tramo de sen x o cos x y no hace la cuenta de la expresión"
+    },
+    "PER-MENOR-el-mas-corto": {
+      "respaldo": "hipotesis",
+      "describe": "Toma como periodo de la suma el periodo más corto de las dos ondas"
+    },
+    "PER-SUMA-suma-de-periodos": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los dos periodos"
+    },
+    "FUN-SUMA-B-suma-los-B": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los dos B y divide 2π entre esa suma"
     }
   },
   "pares": [
@@ -1896,6 +1916,148 @@
             "texto": "⟨−1; 1⟩",
             "clave": "⟨−1; 1⟩",
             "error": "TRCT-INVIERTE-no-invierte"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-22",
+      "plantilla": "trig-funciones",
+      "unidad": "trigonometria.funciones-trigonometricas",
+      "mide": "Rango de a · f(x) + d cuando x recorre un tramo: los extremos están en los bordes o en una cresta o un valle que cae dentro",
+      "A": {
+        "enunciado": "El giro x va de π/6 a π. ¿Entre qué valores está y = 4 sen x − 1? (sen(π/6) = 1/2, sen(π/2) = 1 y sen π = 0; en un tramo, los extremos están en los bordes o en una cresta o un valle que caiga dentro.)",
+        "datos": {
+          "modelo": {
+            "fn": "sen",
+            "a": 4,
+            "d": -1,
+            "x0": 30,
+            "x1": 180
+          }
+        },
+        "opciones": [
+          {
+            "texto": "[−1; 1]",
+            "clave": "[−1; 1]",
+            "error": "FUN-BORDES-solo-los-bordes"
+          },
+          {
+            "texto": "[−1; 3]",
+            "clave": "[−1; 3]",
+            "correcta": true
+          },
+          {
+            "texto": "[−5; 3]",
+            "clave": "[−5; 3]",
+            "error": "TRCT-RANGO-toda-la-vuelta"
+          },
+          {
+            "texto": "[0; 1]",
+            "clave": "[0; 1]",
+            "error": "FUN-SOLO-BASE-sin-la-cuenta"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "El giro x va de π/3 a 3π/2. ¿Entre qué valores está y = 2 cos x + 3? (cos(π/3) = 1/2, cos π = −1 y cos(3π/2) = 0; en un tramo, los extremos están en los bordes o en una cresta o un valle que caiga dentro.)",
+        "datos": {
+          "modelo": {
+            "fn": "cos",
+            "a": 2,
+            "d": 3,
+            "x0": 60,
+            "x1": 270
+          }
+        },
+        "opciones": [
+          {
+            "texto": "[−1; 1/2]",
+            "clave": "[−1; 1/2]",
+            "error": "FUN-SOLO-BASE-sin-la-cuenta"
+          },
+          {
+            "texto": "[1; 5]",
+            "clave": "[1; 5]",
+            "error": "TRCT-RANGO-toda-la-vuelta"
+          },
+          {
+            "texto": "[3; 4]",
+            "clave": "[3; 4]",
+            "error": "FUN-BORDES-solo-los-bordes"
+          },
+          {
+            "texto": "[1; 4]",
+            "clave": "[1; 4]",
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-23",
+      "plantilla": "trig-funciones",
+      "unidad": "trigonometria.funciones-trigonometricas",
+      "mide": "Periodo de una suma de dos ondas: el menor tramo que contiene un número entero de periodos de cada una",
+      "A": {
+        "enunciado": "¿Cuál es el periodo de y = sen 6x + cos 9x? (El periodo de sen Bx o cos Bx es 2π/B; una suma se repite en el menor tramo con un número entero de periodos de cada onda.)",
+        "datos": {
+          "modelo": {
+            "m": 6,
+            "n": 9
+          }
+        },
+        "opciones": [
+          {
+            "texto": "2π/9",
+            "valor": 0.6981317007977318,
+            "error": "PER-MENOR-el-mas-corto"
+          },
+          {
+            "texto": "2π/3",
+            "valor": 2.0943951023931953,
+            "correcta": true
+          },
+          {
+            "texto": "5π/9",
+            "valor": 1.7453292519943295,
+            "error": "PER-SUMA-suma-de-periodos"
+          },
+          {
+            "texto": "2π/15",
+            "valor": 0.41887902047863906,
+            "error": "FUN-SUMA-B-suma-los-B"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuál es el periodo de y = sen 4x + sen 10x? (El periodo de sen Bx o cos Bx es 2π/B; una suma se repite en el menor tramo con un número entero de periodos de cada onda.)",
+        "datos": {
+          "modelo": {
+            "m": 4,
+            "n": 10
+          }
+        },
+        "opciones": [
+          {
+            "texto": "π/7",
+            "valor": 0.4487989505128276,
+            "error": "FUN-SUMA-B-suma-los-B"
+          },
+          {
+            "texto": "7π/10",
+            "valor": 2.199114857512855,
+            "error": "PER-SUMA-suma-de-periodos"
+          },
+          {
+            "texto": "π",
+            "valor": 3.141592653589793,
+            "correcta": true
+          },
+          {
+            "texto": "π/5",
+            "valor": 0.6283185307179586,
+            "error": "PER-MENOR-el-mas-corto"
           }
         ]
       }

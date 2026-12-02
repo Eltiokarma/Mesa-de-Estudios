@@ -1,0 +1,87 @@
+{
+  "titulo": "Funciones trigonométricas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La función y = cos x recorre ⟨0; 2π]. ¿En qué x alcanza su valor mínimo? Datos: sen x es la altura del punto que gira en una circunferencia de radio 1; cos x, su avance a la derecha. ⟨0; 2π] son los x de 0 a 2π, sin el 0. Alternativas: A) 2π   B) π/2   C) π   D) 3π/2",
+      "respuesta": "C) π",
+      "pasos": [
+        "El avance es el menor cuando el punto está a la izquierda del todo.",
+        "cos(π) = −1"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Se tiene la onda y = −4 cos x − 1. ¿Cuál es su amplitud? Datos: En y = A sen x + D (o con cos x), la recta y = D es la línea media. La amplitud es la distancia de la línea media al máximo. sen x y cos x toman todos los valores de −1 a 1. Alternativas: A) 3   B) 4   C) 8   D) −1   E) −4",
+      "respuesta": "B) 4",
+      "pasos": [
+        "A = −4; la amplitud es su valor sin signo.",
+        "|−4| = 4"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Se tiene la onda y = 4 cos(x/4). ¿Cuál es su periodo? Datos: El periodo de y = A sen(Bx + C) + D, o con coseno, es 2π/|B|. Alternativas: A) 4π   B) 2π   C) π/2   D) 8π",
+      "respuesta": "D) 8π",
+      "pasos": [
+        "Solo cuenta B = 1/4.",
+        "T = 2π ÷ 1/4 = 8π"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se tiene la función y = tan x. ¿Cuál de estos valores de x NO está en su dominio? Datos: tan x = sen x/cos x y cot x = cos x/sen x. Una fracción no existe si su denominador vale 0. Alternativas: A) 4π/3   B) 3π/2   C) π   D) 5π/4",
+      "respuesta": "B) 3π/2",
+      "pasos": [
+        "El denominador de tan x es cos x.",
+        "cos(3π/2) = 0"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Se tiene la función y = 4 csc x − 3. ¿Cuál es su rango? Datos: sec x y csc x toman los valores de 1 para arriba y los de −1 para abajo. Alternativas: A) ⟨−∞; −7] ∪ [1; +∞⟩   B) [−7; 1]   C) ℝ   D) ⟨−∞; −1] ∪ [7; +∞⟩   E) ⟨−∞; −4] ∪ [−2; +∞⟩",
+      "respuesta": "A) ⟨−∞; −7] ∪ [1; +∞⟩",
+      "pasos": [
+        "Bordes de la franja vacía, con csc x = −1 y con csc x = 1:",
+        "−3 − 4 = −7; −3 + 4 = 1"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El giro x va de 5π/3 a 7π/3. ¿Entre qué valores está cos x? Datos: cos x vale 1/2 en 5π/3 y 1/2 en 7π/3. El coseno tiene su cresta en 0 y su valle en π, en cada vuelta. Alternativas: A) [1/2; 1]   B) [−1; 1]   C) ⟨1/2; 1⟩   D) [−√3/2; √3/2]   E) [0; 1]",
+      "respuesta": "A) [1/2; 1]",
+      "pasos": [
+        "Se comparan los valores en los bordes con los de las crestas y valles que caen dentro.",
+        "cos x en [1/2; 1]"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se suman dos ondas: y = cos 3x + sen 4x. ¿Cuál es el periodo de la suma? Datos: El periodo de y = A sen(Bx + C) + D, o con coseno, es 2π/|B|. Una suma de dos ondas se repite en el menor tramo con un número entero de periodos de cada una. Alternativas: A) 7π/6   B) 2π/3   C) 2π/7   D) π/2   E) 2π",
+      "respuesta": "E) 2π",
+      "pasos": [
+        "Periodos 2π/3 y π/2.",
+        "3 · 2π/3 = 4 · π/2 = 2π"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Se tiene la función y = cos² x + cos x − 1, con x real. ¿Entre qué valores está y? Datos: u = cos x toma todos los valores de −1 a 1. La parábola y = u² + u − 1 tiene su vértice en u = −1/2. Alternativas: A) [−5/4; +∞⟩   B) [−1; 1]   C) [−5/4; 1]   D) [−1/4; +∞⟩   E) [−1/4; 2]",
+      "respuesta": "C) [−5/4; 1]",
+      "pasos": [
+        "Con u de −1 a 1, el vértice u = −1/2 da el mínimo; el máximo está en el borde más lejano.",
+        "y en [−5/4; 1]"
+      ]
+    }
+  ]
+}

@@ -203,13 +203,14 @@
         "Amplitud, periodo y frecuencia",
         "Funciones tangente y cotangente",
         "Funciones secante y cosecante",
-        "Periodo de funciones generalizadas"
+        "Periodo de funciones generalizadas",
+        "Rango y extremos en un tramo"
       ],
       "universidades": {"uni": {"semanas": [9, 10, 11]}, "unmsm": {"temas": [15, 16]}},
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["trigonometria.circunferencia-trigonometrica", "algebra.funciones"],
-      "plantillas": ["circunferencia-trig", "trig-extremos"],
+      "plantillas": ["trig-funciones", "circunferencia-trig"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {

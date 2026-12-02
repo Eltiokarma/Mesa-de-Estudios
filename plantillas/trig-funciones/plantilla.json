@@ -1,0 +1,22 @@
+{
+  "id": "trig-funciones",
+  "titulo": "Funciones trigonométricas",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.funciones-trigonometricas"
+  ],
+  "temas": [
+    "Funciones seno y coseno",
+    "Amplitud, periodo y frecuencia",
+    "Funciones tangente y cotangente",
+    "Funciones secante y cosecante",
+    "Periodo de funciones generalizadas",
+    "Rango y extremos en un tramo"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

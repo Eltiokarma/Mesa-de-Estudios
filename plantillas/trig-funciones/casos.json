@@ -1,0 +1,615 @@
+{
+ "plantilla": "trig-funciones",
+ "nota": "Entrada = _datos del generador; esperado.texto es la alternativa correcta como la ve el alumno.",
+ "verificacion": "casos-verif.js (scratchpad e11/trigonometria/casos, 1 dic 2026): no usa el generador para calcular; los extremos y rangos salen de barridos de x, los periodos de buscar el menor corrimiento que repite la función en 300 puntos, los cortes de contar cambios de signo y los exactos de una tabla propia.",
+ "casos": [
+  {
+   "semilla": "caso-extremo-0",
+   "opciones": {
+    "tipo": "extremo"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "extremo",
+    "nivel": 1,
+    "fn": "cos",
+    "que": "mínimo",
+    "x": 3.141592653589793
+   },
+   "esperado": {
+    "texto": "π"
+   }
+  },
+  {
+   "semilla": "caso-extremo-1",
+   "opciones": {
+    "tipo": "extremo"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "extremo",
+    "nivel": 1,
+    "fn": "sen",
+    "que": "mínimo",
+    "x": 4.71238898038469
+   },
+   "esperado": {
+    "texto": "3π/2"
+   }
+  },
+  {
+   "semilla": "caso-posible-0",
+   "opciones": {
+    "tipo": "posible"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "posible",
+    "nivel": 2,
+    "fn": "sen",
+    "valor": "−1"
+   },
+   "esperado": {
+    "texto": "−1"
+   }
+  },
+  {
+   "semilla": "caso-posible-1",
+   "opciones": {
+    "tipo": "posible"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "posible",
+    "nivel": 2,
+    "fn": "sen",
+    "valor": "−1"
+   },
+   "esperado": {
+    "texto": "−1"
+   }
+  },
+  {
+   "semilla": "caso-cortes-0",
+   "opciones": {
+    "tipo": "cortes"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "cortes",
+    "nivel": 3,
+    "fn": "cos",
+    "k": -0.7071067811865476,
+    "n": 5
+   },
+   "esperado": {
+    "texto": "5"
+   }
+  },
+  {
+   "semilla": "caso-cortes-1",
+   "opciones": {
+    "tipo": "cortes"
+   },
+   "entrada": {
+    "idea": "altura-desenrollada",
+    "tipo": "cortes",
+    "nivel": 3,
+    "fn": "sen",
+    "k": 0.5,
+    "n": 4
+   },
+   "esperado": {
+    "texto": "4"
+   }
+  },
+  {
+   "semilla": "caso-amplitud-0",
+   "opciones": {
+    "tipo": "amplitud"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "amplitud",
+    "nivel": 1,
+    "A": -2,
+    "D": 4,
+    "fn": "sen"
+   },
+   "esperado": {
+    "texto": "2"
+   }
+  },
+  {
+   "semilla": "caso-amplitud-1",
+   "opciones": {
+    "tipo": "amplitud"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "amplitud",
+    "nivel": 1,
+    "A": -5,
+    "D": 3,
+    "fn": "sen"
+   },
+   "esperado": {
+    "texto": "5"
+   }
+  },
+  {
+   "semilla": "caso-extremo-ad-0",
+   "opciones": {
+    "tipo": "extremo-ad"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "extremo-ad",
+    "nivel": 2,
+    "A": -4,
+    "D": 2,
+    "fn": "sen",
+    "que": "mínimo"
+   },
+   "esperado": {
+    "texto": "−2"
+   }
+  },
+  {
+   "semilla": "caso-extremo-ad-1",
+   "opciones": {
+    "tipo": "extremo-ad"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "extremo-ad",
+    "nivel": 2,
+    "A": -5,
+    "D": 4,
+    "fn": "sen",
+    "que": "máximo"
+   },
+   "esperado": {
+    "texto": "9"
+   }
+  },
+  {
+   "semilla": "caso-modelo-0",
+   "opciones": {
+    "tipo": "modelo"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "modelo",
+    "nivel": 3,
+    "M": 5,
+    "m": 1,
+    "fn": "sen"
+   },
+   "esperado": {
+    "texto": "y = 3 + 2 sen x"
+   }
+  },
+  {
+   "semilla": "caso-modelo-1",
+   "opciones": {
+    "tipo": "modelo"
+   },
+   "entrada": {
+    "idea": "amplitud-periodo",
+    "tipo": "modelo",
+    "nivel": 3,
+    "M": 8,
+    "m": 0,
+    "fn": "cos"
+   },
+   "esperado": {
+    "texto": "y = 4 + 4 cos x"
+   }
+  },
+  {
+   "semilla": "caso-periodo-0",
+   "opciones": {
+    "tipo": "periodo"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "periodo",
+    "nivel": 1,
+    "fn": "sen",
+    "p": 3,
+    "q": 1,
+    "A": 1
+   },
+   "esperado": {
+    "texto": "2π/3"
+   }
+  },
+  {
+   "semilla": "caso-periodo-1",
+   "opciones": {
+    "tipo": "periodo"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "periodo",
+    "nivel": 1,
+    "fn": "sen",
+    "p": 4,
+    "q": 1,
+    "A": -2
+   },
+   "esperado": {
+    "texto": "π/2"
+   }
+  },
+  {
+   "semilla": "caso-periodo-fraccion-0",
+   "opciones": {
+    "tipo": "periodo-fraccion"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "periodo-fraccion",
+    "nivel": 2,
+    "fn": "sen",
+    "p": 5,
+    "q": 3
+   },
+   "esperado": {
+    "texto": "6π/5"
+   }
+  },
+  {
+   "semilla": "caso-periodo-fraccion-1",
+   "opciones": {
+    "tipo": "periodo-fraccion"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "periodo-fraccion",
+    "nivel": 2,
+    "fn": "sen",
+    "p": 3,
+    "q": 4
+   },
+   "esperado": {
+    "texto": "8π/3"
+   }
+  },
+  {
+   "semilla": "caso-suma-0",
+   "opciones": {
+    "tipo": "suma"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "suma",
+    "nivel": 3,
+    "m": 6,
+    "n": 9
+   },
+   "esperado": {
+    "texto": "2π/3"
+   }
+  },
+  {
+   "semilla": "caso-suma-1",
+   "opciones": {
+    "tipo": "suma"
+   },
+   "entrada": {
+    "idea": "periodo-general",
+    "tipo": "suma",
+    "nivel": 3,
+    "m": 2,
+    "n": 5
+   },
+   "esperado": {
+    "texto": "2π"
+   }
+  },
+  {
+   "semilla": "caso-dominio-tan-0",
+   "opciones": {
+    "tipo": "dominio-tan"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "dominio-tan",
+    "nivel": 1,
+    "fn": "tan",
+    "k": -1
+   },
+   "esperado": {
+    "texto": "−π/2"
+   }
+  },
+  {
+   "semilla": "caso-dominio-tan-1",
+   "opciones": {
+    "tipo": "dominio-tan"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "dominio-tan",
+    "nivel": 1,
+    "fn": "tan",
+    "k": 1
+   },
+   "esperado": {
+    "texto": "3π/2"
+   }
+  },
+  {
+   "semilla": "caso-periodo-tan-0",
+   "opciones": {
+    "tipo": "periodo-tan"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "periodo-tan",
+    "nivel": 2,
+    "fn": "tan",
+    "p": 1,
+    "q": 3
+   },
+   "esperado": {
+    "texto": "3π"
+   }
+  },
+  {
+   "semilla": "caso-periodo-tan-1",
+   "opciones": {
+    "tipo": "periodo-tan"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "periodo-tan",
+    "nivel": 2,
+    "fn": "tan",
+    "p": 1,
+    "q": 2
+   },
+   "esperado": {
+    "texto": "2π"
+   }
+  },
+  {
+   "semilla": "caso-asintota-b-0",
+   "opciones": {
+    "tipo": "asintota-b"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "asintota-b",
+    "nivel": 3,
+    "p": 4,
+    "q": 1,
+    "impar": 3
+   },
+   "esperado": {
+    "texto": "3π/8"
+   }
+  },
+  {
+   "semilla": "caso-asintota-b-1",
+   "opciones": {
+    "tipo": "asintota-b"
+   },
+   "entrada": {
+    "idea": "tangente-ramas",
+    "tipo": "asintota-b",
+    "nivel": 3,
+    "p": 2,
+    "q": 3,
+    "impar": 1
+   },
+   "esperado": {
+    "texto": "3π/4"
+   }
+  },
+  {
+   "semilla": "caso-valor-sec-0",
+   "opciones": {
+    "tipo": "valor-sec"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "valor-sec",
+    "nivel": 1,
+    "fn": "csc",
+    "valor": "2"
+   },
+   "esperado": {
+    "texto": "2"
+   }
+  },
+  {
+   "semilla": "caso-valor-sec-1",
+   "opciones": {
+    "tipo": "valor-sec"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "valor-sec",
+    "nivel": 1,
+    "fn": "csc",
+    "valor": "√2"
+   },
+   "esperado": {
+    "texto": "√2"
+   }
+  },
+  {
+   "semilla": "caso-rango-sec-0",
+   "opciones": {
+    "tipo": "rango-sec"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "rango-sec",
+    "nivel": 2,
+    "fn": "csc",
+    "A": -3,
+    "D": 2
+   },
+   "esperado": {
+    "texto": "⟨−∞; −1] ∪ [5; +∞⟩"
+   }
+  },
+  {
+   "semilla": "caso-rango-sec-1",
+   "opciones": {
+    "tipo": "rango-sec"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "rango-sec",
+    "nivel": 2,
+    "fn": "csc",
+    "A": -3,
+    "D": 1
+   },
+   "esperado": {
+    "texto": "⟨−∞; −2] ∪ [4; +∞⟩"
+   }
+  },
+  {
+   "semilla": "caso-dominio-frac-0",
+   "opciones": {
+    "tipo": "dominio-frac"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "dominio-frac",
+    "nivel": 3,
+    "den": "1 − sen x"
+   },
+   "esperado": {
+    "texto": "x = π/2 + 2kπ"
+   }
+  },
+  {
+   "semilla": "caso-dominio-frac-1",
+   "opciones": {
+    "tipo": "dominio-frac"
+   },
+   "entrada": {
+    "idea": "secante-copas",
+    "tipo": "dominio-frac",
+    "nivel": 3,
+    "den": "1 − sen x"
+   },
+   "esperado": {
+    "texto": "x = π/2 + 2kπ"
+   }
+  },
+  {
+   "semilla": "caso-tramo-0",
+   "opciones": {
+    "tipo": "tramo"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "tramo",
+    "nivel": 1,
+    "fn": "cos",
+    "a": 45,
+    "b": 225
+   },
+   "esperado": {
+    "texto": "[−1; √2/2]"
+   }
+  },
+  {
+   "semilla": "caso-tramo-1",
+   "opciones": {
+    "tipo": "tramo"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "tramo",
+    "nivel": 1,
+    "fn": "cos",
+    "a": 135,
+    "b": 315
+   },
+   "esperado": {
+    "texto": "[−1; √2/2]"
+   }
+  },
+  {
+   "semilla": "caso-tramo-ad-0",
+   "opciones": {
+    "tipo": "tramo-ad"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "tramo-ad",
+    "nivel": 2,
+    "fn": "cos",
+    "a": 180,
+    "b": 300,
+    "k": -3,
+    "D": -1
+   },
+   "esperado": {
+    "texto": "[−5/2; 2]"
+   }
+  },
+  {
+   "semilla": "caso-tramo-ad-1",
+   "opciones": {
+    "tipo": "tramo-ad"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "tramo-ad",
+    "nivel": 2,
+    "fn": "cos",
+    "a": 30,
+    "b": 120,
+    "k": 2,
+    "D": 5
+   },
+   "esperado": {
+    "texto": "[4; 5 + √3]"
+   }
+  },
+  {
+   "semilla": "caso-cuadratica-0",
+   "opciones": {
+    "tipo": "cuadratica"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "cuadratica",
+    "nivel": 3,
+    "fn": "sen",
+    "p": 1,
+    "q": 1
+   },
+   "esperado": {
+    "texto": "[3/4; 3]"
+   }
+  },
+  {
+   "semilla": "caso-cuadratica-1",
+   "opciones": {
+    "tipo": "cuadratica"
+   },
+   "entrada": {
+    "idea": "rango-tramo",
+    "tipo": "cuadratica",
+    "nivel": 3,
+    "fn": "sen",
+    "p": 1,
+    "q": 2
+   },
+   "esperado": {
+    "texto": "[7/4; 4]"
+   }
+  }
+ ]
+}
