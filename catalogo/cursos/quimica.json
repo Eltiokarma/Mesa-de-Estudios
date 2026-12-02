@@ -345,8 +345,8 @@
       },
       "potencial_visual": "alto",
       "grado": 4,
-      "requiere": ["quimica.mol-y-composicion"],
-      "plantillas": ["gases"],
+      "requiere": ["quimica.mol-y-composicion", "quimica.estequiometria"],
+      "plantillas": ["gases-practica", "gases"],
       "investigacion": "docs/investigacion/gases-soluciones-ideas-erroneas.md"
     },
     {

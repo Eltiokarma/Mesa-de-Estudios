@@ -13,6 +13,9 @@
     "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
   ],
   "errores": {
+    "GQ10-fraccion-en-masa": {"respaldo": "parcial", "describe": "Saca la fracción de cada gas con sus gramos y no con sus moles"},
+    "QM-DALTON-OTRO": {"respaldo": "hipotesis", "describe": "Da la presión parcial del otro gas de la mezcla"},
+    "QM-DALTON-MITAD": {"respaldo": "hipotesis", "describe": "Reparte la presión total en partes iguales, sin mirar los moles"},
     "QM-SOBRA-REACCIONA": {"respaldo": "hipotesis", "describe": "Da como sobrante la masa del reactivo en exceso que reacciona, no la que queda"},
     "ES19-resta-masas": {"respaldo": "parcial", "describe": "Resta las masas de los dos reactivos, como si reaccionaran gramo a gramo"},
     "ES22-todo-el-exceso": {"respaldo": "parcial", "describe": "Da todo el reactivo en exceso como sobrante, como si no reaccionara nada de él"},
@@ -1784,6 +1787,89 @@
             "texto": "40 g",
             "valor": 40,
             "error": "QM-SOBRA-REACCIONA"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-26",
+      "plantilla": "gases-practica",
+      "unidad": "quimica.gases",
+      "nombreUnidad": "Estado gaseoso",
+      "mide": "Presión parcial desde las masas: la fracción va con moles, no con gramos (trampa de San Marcos 2027-I)",
+      "A": {
+        "enunciado": "Una mezcla tiene 6 g de helio y 16 g de oxígeno, O₂, a 4 atm. ¿Cuál es la presión parcial del helio? (Masas molares en g/mol: He = 4; O₂ = 32)",
+        "datos": {
+          "mezcla": [
+            [
+              "He",
+              6
+            ],
+            [
+              "O2",
+              16
+            ]
+          ],
+          "Pt": 4
+        },
+        "opciones": [
+          {
+            "texto": "1,09 atm",
+            "valor": 1.090909,
+            "error": "GQ10-fraccion-en-masa"
+          },
+          {
+            "texto": "3 atm",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "1 atm",
+            "valor": 1,
+            "error": "QM-DALTON-OTRO"
+          },
+          {
+            "texto": "2 atm",
+            "valor": 2,
+            "error": "QM-DALTON-MITAD"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una mezcla tiene 14 g de nitrógeno, N₂, y 44 g de dióxido de carbono, CO₂, a 3 atm. ¿Cuál es la presión parcial del nitrógeno? (Masas molares en g/mol: N₂ = 28; CO₂ = 44)",
+        "datos": {
+          "mezcla": [
+            [
+              "N2",
+              14
+            ],
+            [
+              "CO2",
+              44
+            ]
+          ],
+          "Pt": 3
+        },
+        "opciones": [
+          {
+            "texto": "1,5 atm",
+            "valor": 1.5,
+            "error": "QM-DALTON-MITAD"
+          },
+          {
+            "texto": "2 atm",
+            "valor": 2,
+            "error": "QM-DALTON-OTRO"
+          },
+          {
+            "texto": "0,72 atm",
+            "valor": 0.724138,
+            "error": "GQ10-fraccion-en-masa"
+          },
+          {
+            "texto": "1 atm",
+            "valor": 1,
+            "correcta": true
           }
         ]
       }

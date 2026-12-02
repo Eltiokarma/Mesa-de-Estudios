@@ -1,0 +1,87 @@
+{
+  "titulo": "Estado gaseoso: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un gas pasa de 17 °C a 307 °C. ¿Por cuánto se multiplica su temperatura absoluta? Datos: T (en K) = temperatura en °C + 273. Alternativas: A) 2 veces   B) 18,06 veces   C) 290 veces   D) 0,5 veces",
+      "respuesta": "A) 2 veces",
+      "pasos": [
+        "En kelvin: 290 K y 580 K.",
+        "580 / 290 ≈ 2 veces"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un gas a temperatura fija pasa de 9 L a 8 L. Estaba a 912 mmHg. ¿Qué presión tiene ahora? Datos: P_1 · V_1 / T_1 = P_2 · V_2 / T_2 (la misma cantidad de gas). 1 atm = 760 mmHg. Alternativas: A) 912 mmHg   B) 810,7 mmHg   C) 1026 mmHg   D) 482,8 mmHg",
+      "respuesta": "C) 1026 mmHg",
+      "pasos": [
+        "Boyle: con T fija, P·V no cambia.",
+        "912 · 9 / 8 = 1026 mmHg"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "A igual P y T, el H₂ (2 g/mol) y el N₂ (28 g/mol) escapan por el mismo agujero. ¿Cuántas veces más rápido escapa el H₂? Datos: v_1 / v_2 = √(M_2 / M_1), a igual P y T (ley de Graham). Alternativas: A) 0,27 veces   B) 3,74 veces   C) 14 veces   D) 7 veces   E) 5,1 veces",
+      "respuesta": "B) 3,74 veces",
+      "pasos": [
+        "La masa del más lento va arriba, dentro de la raíz:",
+        "√(28/2) ≈ 3,74 veces"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una mezcla tiene 56 g de N₂ y 32 g de O₂, a 3 atm. ¿Cuál es la presión parcial del N₂? Datos: n = m / M (moles = masa entre masa molar). X_A = n_A / n_total (fracción molar). P_A = X_A · P_total (presión parcial). Masas molares (g/mol): N₂ 28; O₂ 32. Alternativas: A) 1,91 atm   B) 2 atm   C) 1,5 atm   D) 1 atm   E) 2,4 atm",
+      "respuesta": "B) 2 atm",
+      "pasos": [
+        "Moles: 2 de N₂ y 1 de O₂.",
+        "2/3 · 3 ≈ 2 atm"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un tanque de 12,3 L tiene Cl₂ a 127 °C. En Lima, su manómetro marca 1 atm. ¿Qué masa de gas contiene? Datos: P · V = n · R · T, con R = 0,082 atm·L/(mol·K). T (en K) = temperatura en °C + 273. P = P_man + P_atm (presión absoluta = manómetro + presión de afuera). n = m / M (moles = masa entre masa molar). Masas molares (g/mol): Cl₂ 71. Alternativas: A) 26,62 g   B) 53,25 g   C) 38,99 g   D) 167,72 g",
+      "respuesta": "B) 53,25 g",
+      "pasos": [
+        "Presión absoluta: 1 + 1 = 2 atm; en kelvin, 400 K.",
+        "n = 2 · 12,3 / (0,082 · 400) ≈ 0,75 mol; m ≈ 53,25 g"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En 2 Al + 6 HCl → 2 AlCl₃ + 3 H₂, reaccionan 54 g de Al. ¿Qué volumen de H₂ se forma, medido en Juliaca, a 10 °C y 0,62 atm? Datos: La ecuación está balanceada. n = m / M (moles = masa entre masa molar). n_B = n_A · coef_B / coef_A (A: dato; B: lo buscado; coef: su coeficiente). P · V = n · R · T, con R = 0,082 atm·L/(mol·K). T (en K) = temperatura en °C + 273. Masas molares (g/mol): Al 27. Alternativas: A) 74,86 L   B) 67,2 L   C) 43,16 L   D) 112,29 L   E) 3,97 L",
+      "respuesta": "D) 112,29 L",
+      "pasos": [
+        "54 g son 2 mol de Al, que dan 3 mol de H₂.",
+        "V = 3 · 0,082 · 283 / 0,62 ≈ 112,29 L"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un gas ocupa 2 L a 1,5 atm y 127 °C. ¿Qué volumen ocupa la misma cantidad de gas a 1 atm y −73 °C? Datos: P_1 · V_1 / T_1 = P_2 · V_2 / T_2 (la misma cantidad de gas). T (en K) = temperatura en °C + 273. Alternativas: A) 1 L   B) 1,5 L   C) 3 L   D) 0,67 L",
+      "respuesta": "B) 1,5 L",
+      "pasos": [
+        "En kelvin: 400 K y 200 K. V₂ = V₁ · (P₁/P₂) · (T₂/T₁):",
+        "2 · 1,5/1 · 200/400 ≈ 1,5 L"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En CH₄ + 2 O₂ → CO₂ + 2 H₂O, todo a la misma P y T, se queman 25 L de CH₄ con aire. ¿Cuántos litros de aire hacen falta? Datos: La ecuación está balanceada. A igual P y T, los volúmenes de los gases siguen la razón de sus moles. El aire tiene 21 % de O₂ en volumen. Alternativas: A) 238,1 L   B) 119,05 L   C) 50 L   D) 59,52 L",
+      "respuesta": "A) 238,1 L",
+      "pasos": [
+        "Se gastan 50 L de O₂; cada litro de aire trae 0,21 L.",
+        "50 / 0,21 ≈ 238,1 L"
+      ]
+    }
+  ]
+}

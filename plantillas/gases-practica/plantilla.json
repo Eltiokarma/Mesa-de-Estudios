@@ -1,0 +1,24 @@
+{
+  "id": "gases-practica",
+  "titulo": "Estado gaseoso",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.gases"
+  ],
+  "temas": [
+    "Presión y temperatura",
+    "Leyes de Boyle, Charles y Gay-Lussac",
+    "Ecuación de estado",
+    "Densidad y masa molar de un gas",
+    "Volumen molar y condiciones normales",
+    "Mezclas: Dalton y Amagat",
+    "Difusión y efusión: Graham",
+    "Estequiometría con gases"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

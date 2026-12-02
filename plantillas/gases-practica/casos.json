@@ -1,0 +1,248 @@
+{
+ "plantilla": "gases-practica",
+ "nota": "Una semilla por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (1 dic 2026, scratchpad e11/quimica/verif/casos.py): de cada caso se toman solo las entradas (_datos) y la respuesta se calcula con fracciones exactas (raíces en coma flotante), sin el generador ni el motor de la escena.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presion-temperatura",
+    "tipo": "kelvin"
+   },
+   "esperado": {
+    "respuesta": "1,5 veces"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presion-temperatura",
+    "tipo": "absoluta"
+   },
+   "esperado": {
+    "respuesta": "1,01 atm"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "presion-temperatura",
+    "tipo": "otra-ciudad"
+   },
+   "esperado": {
+    "respuesta": "1,15 atm"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "una-condicion",
+    "tipo": "boyle"
+   },
+   "esperado": {
+    "respuesta": "684 mmHg"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "una-condicion",
+    "tipo": "charles"
+   },
+   "esperado": {
+    "respuesta": "3,85 L"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "una-condicion",
+    "tipo": "gay-lussac"
+   },
+   "nota": "Auditoría (1 dic): el tanque rígido ya no sube de 47 °C; 8 atm de 270 K a 260 K: 8 · 260 / 270 = 208/27 ≈ 7,70 atm.",
+   "esperado": {
+    "respuesta": "7,7 atm"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "una-condicion",
+    "tipo": "general"
+   },
+   "esperado": {
+    "respuesta": "21,6 L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ecuacion-estado",
+    "tipo": "volumen"
+   },
+   "esperado": {
+    "respuesta": "8,2 L"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "ecuacion-estado",
+    "tipo": "masa-tanque"
+   },
+   "esperado": {
+    "respuesta": "23,67 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ecuacion-estado",
+    "tipo": "densidad"
+   },
+   "esperado": {
+    "respuesta": "1,04 g/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ecuacion-estado",
+    "tipo": "masa-molar"
+   },
+   "esperado": {
+    "respuesta": "16,01 g/mol"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "ecuacion-estado",
+    "tipo": "normales-m3"
+   },
+   "esperado": {
+    "respuesta": "355 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presiones-parciales",
+    "tipo": "parcial-moles"
+   },
+   "esperado": {
+    "respuesta": "1,2 atm"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presiones-parciales",
+    "tipo": "parcial-masas"
+   },
+   "esperado": {
+    "respuesta": "1,33 atm"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "presiones-parciales",
+    "tipo": "total-estado"
+   },
+   "esperado": {
+    "respuesta": "4 atm"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presiones-parciales",
+    "tipo": "recipientes"
+   },
+   "esperado": {
+    "respuesta": "1,56 atm"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "graham",
+    "tipo": "razon"
+   },
+   "esperado": {
+    "respuesta": "3,74 veces"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "graham",
+    "tipo": "tiempo"
+   },
+   "esperado": {
+    "respuesta": "18,65 s"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "graham",
+    "tipo": "masa-graham"
+   },
+   "esperado": {
+    "respuesta": "64 g/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "graham",
+    "tipo": "tubo"
+   },
+   "esperado": {
+    "respuesta": "47,35 cm"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "gas-de-reaccion",
+    "tipo": "volumen-normales"
+   },
+   "esperado": {
+    "respuesta": "67,2 L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "gas-de-reaccion",
+    "tipo": "volumen-condiciones"
+   },
+   "esperado": {
+    "respuesta": "49,2 L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "gas-de-reaccion",
+    "tipo": "masa-reactivo"
+   },
+   "esperado": {
+    "respuesta": "27 g"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "gas-de-reaccion",
+    "tipo": "aire"
+   },
+   "esperado": {
+    "respuesta": "166,67 L"
+   }
+  }
+ ]
+}
