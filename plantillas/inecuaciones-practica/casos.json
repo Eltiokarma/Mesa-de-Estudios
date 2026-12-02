@@ -1,0 +1,207 @@
+{
+  "plantilla": "inecuaciones-practica",
+  "nota": "Un caso por tipo (20 tipos, cinco ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Script aparte (1 dic 2026, scratchpad de la sesión, e11/algebra/camino.js): con los números del problema rehace cada desigualdad en una grilla de 12 001 números de −100 a 100 (y los enteros de −60 a 60 para conteos y valores), lee cada alternativa como conjunto o número y se queda con la única que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "lineales",
+        "tipo": "despejar"
+      },
+      "esperado": {
+        "texto": "⟨1; +∞⟩"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "lineales",
+        "tipo": "dos-lados"
+      },
+      "esperado": {
+        "texto": "⟨−∞; 4⟩"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "lineales",
+        "tipo": "fracciones"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −40]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "lineales",
+        "tipo": "doble"
+      },
+      "esperado": {
+        "texto": "⟨3; 5]"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "sistemas",
+        "tipo": "comun"
+      },
+      "esperado": {
+        "texto": "[3; 9]"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "sistemas",
+        "tipo": "contar"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "sistemas",
+        "tipo": "minimo"
+      },
+      "esperado": {
+        "texto": "49"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "sistemas",
+        "tipo": "entero-unico"
+      },
+      "esperado": {
+        "texto": "9"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "cuadraticas",
+        "tipo": "factorizada"
+      },
+      "esperado": {
+        "texto": "[−6; −1]"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "cuadraticas",
+        "tipo": "desarrollada"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −1⟩ ∪ ⟨2; +∞⟩"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "cuadraticas",
+        "tipo": "sin-raices"
+      },
+      "esperado": {
+        "texto": "ℝ"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "cuadraticas",
+        "tipo": "k-positivo"
+      },
+      "esperado": {
+        "texto": "26"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "puntos-criticos",
+        "tipo": "tres"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −3] ∪ [−1; 2]"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "puntos-criticos",
+        "tipo": "par"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −4⟩ ∪ ⟨1; 3⟩ ∪ ⟨3; +∞⟩"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "puntos-criticos",
+        "tipo": "invertido"
+      },
+      "esperado": {
+        "texto": "⟨1; 2⟩ ∪ ⟨3; +∞⟩"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "puntos-criticos",
+        "tipo": "enteros4"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "fraccionarias",
+        "tipo": "una-lineal"
+      },
+      "esperado": {
+        "texto": "⟨−3; −1⟩"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "fraccionarias",
+        "tipo": "dos-arriba"
+      },
+      "esperado": {
+        "texto": "[−4; 1] ∪ ⟨3; +∞⟩"
+      }
+    },
+    {
+      "semilla": 10,
+      "entrada": {
+        "idea": "fraccionarias",
+        "tipo": "restando"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −3⟩"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "fraccionarias",
+        "tipo": "enteros5"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    }
+  ]
+}

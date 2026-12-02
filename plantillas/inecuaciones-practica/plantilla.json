@@ -1,0 +1,21 @@
+{
+  "id": "inecuaciones-practica",
+  "titulo": "Inecuaciones",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.inecuaciones"
+  ],
+  "temas": [
+    "Inecuaciones lineales",
+    "Inecuaciones cuadráticas",
+    "Método de los puntos críticos",
+    "Inecuaciones de grado superior",
+    "Inecuaciones fraccionarias"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

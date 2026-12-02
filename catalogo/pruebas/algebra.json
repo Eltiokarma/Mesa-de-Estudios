@@ -367,6 +367,30 @@
     "TAL-PRODUCTO-cruza-suma-y-producto": {
       "respaldo": "hipotesis",
       "describe": "Cruza la suma y el producto al armar la ecuación"
+    },
+    "TAL-BORDE-cuenta-un-borde-que-no-entra": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta un borde de desigualdad estricta, que no entra"
+    },
+    "TAL-BORDE-deja-fuera-un-borde-que-entra": {
+      "respaldo": "hipotesis",
+      "describe": "Deja fuera un borde con ≤ o ≥, que sí entra"
+    },
+    "TAL-UNA-CONDICION-resuelve-una-sola": {
+      "respaldo": "hipotesis",
+      "describe": "Resuelve una sola de las dos inecuaciones del sistema"
+    },
+    "TAL-BORDE-acepta-delta-cero": {
+      "respaldo": "hipotesis",
+      "describe": "Acepta Δ = 0, donde el trinomio vale 0 en un punto"
+    },
+    "TAL-OLVIDA-4-delta-sin-el-4": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula Δ como b² − c, sin el 4"
+    },
+    "TAL-DOS-A-usa-2ac": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula Δ con 2ac en vez de 4ac"
     }
   },
   "pares": [
@@ -2480,6 +2504,160 @@
           {
             "texto": "x² + 13x + 40 = 0",
             "error": "TAL-SIGNO-SUMA-signo-de-la-suma"
+          }
+        ]
+      }
+    },
+    {
+      "par": "in-01",
+      "plantilla": "inecuaciones-practica",
+      "unidad": "algebra.inecuaciones",
+      "mide": "Sistema de inecuaciones: contar los enteros de la parte común, mirando cada borde (San Marcos 2021 y 2023-II, otros números)",
+      "A": {
+        "enunciado": "¿Cuántos números enteros cumplen a la vez 3x − 2 > 4 y 2x + 1 ≤ 15?",
+        "datos": {
+          "modelo": {
+            "A": [
+              3,
+              -2,
+              4,
+              ">"
+            ],
+            "B": [
+              2,
+              1,
+              15,
+              "≤"
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "TAL-BORDE-cuenta-un-borde-que-no-entra"
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "correcta": true
+          },
+          {
+            "texto": "Infinitos",
+            "clave": "infinitos",
+            "error": "TAL-UNA-CONDICION-resuelve-una-sola"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "error": "TAL-BORDE-deja-fuera-un-borde-que-entra"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuántos números enteros cumplen a la vez 2x − 5 ≥ −1 y 3x + 2 < 26?",
+        "datos": {
+          "modelo": {
+            "A": [
+              2,
+              -5,
+              -1,
+              "≥"
+            ],
+            "B": [
+              3,
+              2,
+              26,
+              "<"
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "TAL-BORDE-deja-fuera-un-borde-que-entra"
+          },
+          {
+            "texto": "Infinitos",
+            "clave": "infinitos",
+            "error": "TAL-UNA-CONDICION-resuelve-una-sola"
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "TAL-BORDE-cuenta-un-borde-que-no-entra"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "in-02",
+      "plantilla": "inecuaciones-practica",
+      "unidad": "algebra.inecuaciones",
+      "mide": "Trinomio positivo para todo x: Δ < 0 con a > 0, y el menor entero (San Marcos 2019-II y 2021, otros números)",
+      "A": {
+        "enunciado": "¿Cuál es el menor valor entero de k para que x² + 10x + k > 0 se cumpla para todo número real x?",
+        "datos": {
+          "modelo": {
+            "b": 10
+          }
+        },
+        "opciones": [
+          {
+            "texto": "25",
+            "valor": 25,
+            "error": "TAL-BORDE-acepta-delta-cero"
+          },
+          {
+            "texto": "51",
+            "valor": 51,
+            "error": "TAL-DOS-A-usa-2ac"
+          },
+          {
+            "texto": "26",
+            "valor": 26,
+            "correcta": true
+          },
+          {
+            "texto": "101",
+            "valor": 101,
+            "error": "TAL-OLVIDA-4-delta-sin-el-4"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuál es el menor valor entero de k para que x² − 6x + k > 0 se cumpla para todo número real x?",
+        "datos": {
+          "modelo": {
+            "b": -6
+          }
+        },
+        "opciones": [
+          {
+            "texto": "10",
+            "valor": 10,
+            "correcta": true
+          },
+          {
+            "texto": "37",
+            "valor": 37,
+            "error": "TAL-OLVIDA-4-delta-sin-el-4"
+          },
+          {
+            "texto": "9",
+            "valor": 9,
+            "error": "TAL-BORDE-acepta-delta-cero"
+          },
+          {
+            "texto": "19",
+            "valor": 19,
+            "error": "TAL-DOS-A-usa-2ac"
           }
         ]
       }

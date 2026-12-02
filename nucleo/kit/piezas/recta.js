@@ -9,7 +9,9 @@
  *   min: −2, max: 8,                  // tramo visible
  *   paso: 1, cada: 1,                 // rayita cada `paso`; número cada `cada` rayitas (se ralea solo si no cabe)
  *   prefijo: '', sufijo: ' s', decimales: 2,   // cómo se escribe un valor de la recta (lecturas de la marca)
- *   variable: 'x', color: 'o',        // nombre y color de la variable de la recta (al extremo derecho)
+ *   variable: 'x', color: 'o',        // nombre y color de la variable de la recta (arriba a la izquierda)
+ *   variableAlFinal: true,            // opcional: el nombre va sobre la punta de la flecha
+ *   enunciado: [['−2', 'o'], ['x', 'f'], [' > 8', null]],   // opcional: una línea arriba, centrada (o un texto)
  *   filas: 2,                         // filas sobre la recta (el alto se reserva aunque estén vacías)
  *   elementos: [                      // en orden; cada uno aparece en el paso `desde` (0: desde el principio)
  *     { tipo: 'punto', x, color, rotulo, abierto, fila, desde },
@@ -46,7 +48,7 @@
   function geometria(d) {
     const usadas = (d.elementos || []).map(e => e.fila || 0);
     const filas = Math.max(d.filas || 0, ...usadas, 0);
-    const eje = ARRIBA + FILA * filas + 8;
+    const eje = ARRIBA + (d.enunciado ? 16 : 0) + FILA * filas + 8;   // con enunciado, todo baja 16 (1 dic)
     const manija = eje + 52, fantasma = manija + 30;
     const span = d.max - d.min || 1;
     const x = v => X0 + (X1 - X0) * (v - d.min) / span;
@@ -90,8 +92,15 @@
       s += T.rotulo(marcas[i], g.eje + 22, Kit.formatear(v, d.decimales === undefined ? 2 : d.decimales), { ancla: 'middle', clase: 'kit-num' });
     });
     // El nombre de la variable va arriba a la izquierda, sobre todas las filas: junto a la flecha chocaba con los
-    // rótulos de los puntos cercanos al extremo.
-    if (d.variable) s += T.rotulo(2, 18, d.variable, { color: d.color, peso: 700 });
+    // rótulos de los puntos cercanos al extremo. Con variableAlFinal (1 dic, Inecuaciones), va sobre la punta de la
+    // flecha, como rótulo del eje.
+    if (d.variable && d.variableAlFinal) s += T.rotulo(X1 + 9, g.eje - 10, d.variable, { color: d.color, peso: 700, ancla: 'middle' });
+    else if (d.variable) s += T.rotulo(2, 18, d.variable, { color: d.color, peso: 700 });
+    // enunciado (1 dic, Inecuaciones): una línea arriba, centrada, con la desigualdad que se pregunta; [[texto, color], …].
+    if (d.enunciado) {
+      const segs = typeof d.enunciado === 'string' ? [[d.enunciado, null]] : d.enunciado;
+      s += `<text class="kit-txt" x="${T.n(W / 2)}" y="20" font-size="${T.TEXTO}" font-weight="700" text-anchor="middle">${segs.map(([t, c]) => `<tspan fill="${T.color(c)}">${T.esc(t)}</tspan>`).join('')}</text>`;
+    }
     return s;
   }
 

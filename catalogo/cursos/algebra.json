@@ -107,7 +107,7 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["algebra.ecuaciones-lineales-y-cuadraticas", "algebra.numeros-reales"],
-      "plantillas": ["grafica-perillas", "inecuaciones-planteo"],
+      "plantillas": ["inecuaciones-practica", "grafica-perillas", "inecuaciones-planteo"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {

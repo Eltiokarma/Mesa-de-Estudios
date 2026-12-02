@@ -1,0 +1,87 @@
+{
+  "titulo": "Inecuaciones: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La inecuación es −4x + 6 ≥ −6. ¿Qué conjunto de números la cumple? Datos: Sumar o restar lo mismo en los dos lados no cambia las soluciones. Multiplicar o dividir los dos lados entre un positivo conserva el sentido. Multiplicar o dividir los dos lados entre un negativo invierte el sentido: < pasa a >, y ≤ pasa a ≥. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra. Alternativas: A) [3; +∞⟩   B) ⟨−∞; 3⟩   C) [−3; +∞⟩   D) ⟨−∞; 0]   E) ⟨−∞; 3]",
+      "respuesta": "E) ⟨−∞; 3]",
+      "pasos": [
+        "Se resta 6: −4x ≥ −12.",
+        "Se divide entre −4, invirtiendo el sentido: ⟨−∞; 3]."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El sistema es 5x + 4 > 4 y −5x + 4 > −16. ¿Qué conjunto de números la cumple? Datos: Un sistema se cumple donde se cumplen todas sus inecuaciones a la vez. Sumar o restar lo mismo en los dos lados no cambia las soluciones. Multiplicar o dividir los dos lados entre un positivo conserva el sentido. Multiplicar o dividir los dos lados entre un negativo invierte el sentido: < pasa a >, y ≤ pasa a ≥. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra. Alternativas: A) ⟨4; +∞⟩   B) ⟨−∞; 4⟩   C) ⟨0; +∞⟩   D) ℝ   E) ⟨0; 4⟩",
+      "respuesta": "E) ⟨0; 4⟩",
+      "pasos": [
+        "Una da x > 0; la otra, x < 4.",
+        "Las dos a la vez: ⟨0; 4⟩."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La inecuación es x(x − 2) < 0. ¿Qué conjunto de números la cumple? Datos: Con a > 0, ax² + bx + c es negativa entre raíces y positiva fuera; con a < 0, al revés. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra. Alternativas: A) {0; 2}   B) ⟨−∞; 0⟩ ∪ ⟨2; +∞⟩   C) ⟨−∞; 2⟩   D) [0; 2]   E) ⟨0; 2⟩",
+      "respuesta": "E) ⟨0; 2⟩",
+      "pasos": [
+        "Raíces 0 y 2; a = 1: entre ellas es negativa.",
+        "Se toma lo que pide: ⟨0; 2⟩."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La inecuación es (x + 5)(x − 1)(x − 5) < 0. ¿Qué conjunto de números la cumple? Datos: Un producto es positivo si tiene una cantidad par de factores negativos, y negativo si es impar. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra. Alternativas: A) ⟨1; 5⟩   B) [−5; 1] ∪ [5; +∞⟩   C) ⟨−∞; −5⟩ ∪ ⟨1; 5⟩   D) ⟨−∞; −5] ∪ [1; 5]",
+      "respuesta": "C) ⟨−∞; −5⟩ ∪ ⟨1; 5⟩",
+      "pasos": [
+        "Puntos críticos −5, 1, 5; a la derecha, +.",
+        "Se toma lo que pide: ⟨−∞; −5⟩ ∪ ⟨1; 5⟩."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La inecuación es x/(x + 2) < 0. ¿Qué conjunto de números la cumple? Datos: Un cociente es positivo si arriba y abajo tienen el mismo signo, y negativo si no. Una fracción no existe donde su denominador vale 0. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra. Alternativas: A) ⟨−∞; 0⟩   B) ⟨−2; 0⟩   C) ⟨−2; 0]   D) ⟨−∞; −2⟩ ∪ [0; +∞⟩",
+      "respuesta": "B) ⟨−2; 0⟩",
+      "pasos": [
+        "Puntos críticos −2, 0; el −2 anula el denominador.",
+        "Se toma lo que pide: ⟨−2; 0⟩."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una vendedora gana S/ 750 al mes más S/ 20 por cada licuadora que vende. ¿Cuántas licuadoras debe vender como mínimo para ganar más de S/ 1470? Datos: Lo que gana = S/ 750 + S/ 20 por cada licuadora vendida. Los enteros son …, −2, −1, 0, 1, 2, …. Alternativas: A) 37   B) 36   C) 74   D) 111   E) 38",
+      "respuesta": "A) 37",
+      "pasos": [
+        "750 + 20x > 1470 da x > 36.",
+        "El menor entero que cumple: 37."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La inecuación x² + 4x + k > 0 debe cumplirse para todo número real x. ¿Cuál es el menor valor entero de k? Datos: Δ = b² − 4ac; si Δ < 0, ax² + bx + c tiene siempre el signo de a. Los enteros son …, −2, −1, 0, 1, 2, …. Alternativas: A) 9   B) −5   C) 4   D) 17   E) 5",
+      "respuesta": "E) 5",
+      "pasos": [
+        "a = 1 > 0: hace falta Δ = 16 − 4k < 0, o sea k > 4.",
+        "El menor entero: 5."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "La inecuación es (x + 1)²/((x − 2)(x − 7)) ≤ 0. ¿Cuántos números enteros la cumplen? Datos: Un cociente es positivo si arriba y abajo tienen el mismo signo, y negativo si no. Un número al cuadrado nunca es negativo; vale 0 solo si el número es 0. Una fracción no existe donde su denominador vale 0. Los enteros son …, −2, −1, 0, 1, 2, …. Alternativas: A) 6   B) 4   C) 7   D) 5",
+      "respuesta": "D) 5",
+      "pasos": [
+        "Negativa entre 2 y 7, sin los bordes: 4 enteros.",
+        "Y vale 0 en −1: 5 enteros."
+      ]
+    }
+  ]
+}
