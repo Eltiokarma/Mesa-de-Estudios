@@ -279,3 +279,25 @@ test('num: una oración sin número y una lista con raya; sin `num`, se numera c
   assert.ok(!/NaN|undefined/.test(P.dibujar(d, { senal: ['c0'] })));
   assert.deepEqual(P.disponer(CASOS.mural).items.filter(i => i.tipo === 'num').map(n => n.texto).slice(0, 2), ['1', '2']);
 });
+
+// Etapa 11 (Eliminación de oraciones): `estado.fondo` marca la oración entera con fondo y una barra a la izquierda, sin
+// subrayado, para que no se confunda con el subrayado de las palabras del glosario.
+test('fondo: la oración marcada va con fondo y barra, sin subrayado; sin fondo, con su subrayado de siempre', () => {
+  const d = { soporte: 'folleto', lugar: 'Folleto', hojas: [{ id: 'k', titulo: 'Prueba', de: 'A', para: 'B', oraciones: [
+    { id: 's1', t: 'La totora crece en el lago.' }, { id: 's2', t: 'Con ella se tejen balsas.' }] }] };
+  const con = P.dibujar(d, { marcas: { s1: 'f', s2: 'i' }, fondo: true });
+  assert.ok(/class="rv-marca rv-fondo"/.test(con) && /class="rv-barra-marca"/.test(con));
+  assert.ok(!/class="rv-sub/.test(con), 'sin subrayado');
+  const sin = P.dibujar(d, { marcas: { s1: 'f' } });
+  assert.ok(/class="rv-sub/.test(sin) && !/rv-fondo/.test(sin));
+  assert.ok(!/NaN|undefined/.test(con));
+});
+
+// Lector en frío de Eliminación de oraciones (2 dic): la raya punteada del doblez al pie del folleto parecía decir que el
+// texto seguía. El folleto se dibuja sin ella.
+test('folleto: sin raya punteada al pie', () => {
+  const d = { soporte: 'folleto', lugar: 'Folleto', hojas: [{ id: 'k', titulo: 'Prueba', de: 'A', para: 'B', oraciones: [{ id: 's1', t: 'La totora crece en el lago.' }] }] };
+  const s = P.dibujar(d, {});
+  assert.ok(!/stroke-dasharray="3 5"/.test(s) && !/data-objeto="doblez"/.test(s));
+  assert.ok(/data-objeto="folleto"/.test(s));
+});

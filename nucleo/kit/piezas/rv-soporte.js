@@ -40,6 +40,7 @@
  *   tapar:  ['frase'],       // banda gris que guarda el lugar del renglón sin mostrarlo (la idea, hasta el último paso)
  *   senal:  ['o3'],          // recuadro de tinta alrededor del número: la oración por la que se pregunta. Va en tinta y
  *                            // no en un color de la paleta, que ya dice algo (naranja = lo que se descarta; auditoría, 17 nov)
+ *   fondo:  true,            // etapa 11: las oraciones marcadas enteras van con fondo y barra, sin subrayado
  * }
  * ancla(datos, id, lado) y cercana(datos, punto, ids) sirven al arrastre de la teoría (docs/teoria.md §4b): la manija va
  * sobre el número de la oración (lado 'fin': al final del renglón); enBandeja(datos, punto) dice si se soltó en la bandeja.
@@ -316,8 +317,9 @@
     }
     if (sop === 'folleto') {
       for (const P of L.papeles) if (P.w) s += `<rect x="${T.n(P.x + 6)}" y="${T.n(P.y + 6)}" width="${T.n(P.w)}" height="${T.n(P.h)}" rx="6" fill="var(--card)" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>`;
-      for (const P of L.papeles) if (P.w) encima += `<line x1="${T.n(P.x + 10)}" y1="${T.n(P.y + P.h - 7)}" x2="${T.n(P.x + P.w - 10)}" y2="${T.n(P.y + P.h - 7)}" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="3 5"/>`;
-      return { s: obj('folleto', s), encima: obj('doblez', encima) };
+      // Sin la raya punteada del doblez al pie (lector en frío de Eliminación de oraciones, 2 dic): parecía que el texto
+      // seguía. La sombra de la hoja ya dice que es un folleto.
+      return { s: obj('folleto', s), encima: '' };
     }
     if (sop === 'mensaje') {
       s += `<rect x="${T.n(m.x + 6)}" y="${T.n(m.y)}" width="${T.n(m.w - 12)}" height="${T.n(m.h)}" rx="22" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5" stroke-width="3"/>`;
@@ -384,7 +386,15 @@
       const cuerpoT = it.trozos ? it.trozos.map(trozo).join('') : it.lema && it.texto.startsWith(it.lema) ? `<tspan font-weight="700">${T.esc(it.lema)}</tspan>${T.esc(it.texto.slice(it.lema.length))}` : T.esc(it.texto);
       return `<text class="kit-txt" x="${T.n(it.x)}" y="${T.n(it.y)}" fill="currentColor" font-size="${it.tam}"${it.peso !== 400 ? ` font-weight="${it.peso}"` : ''}${extra}${largo}>${cuerpoT}</text>`;
     };
+    // Etapa 11 (Eliminación de oraciones): con `estado.fondo`, la oración marcada entera va solo con fondo y una barra a
+    // su izquierda, sin subrayado (el subrayado punteado violeta se confundía con las palabras del glosario; auditoría
+    // de Plan de redacción, B2). Sin `fondo`, todo sigue igual.
     const marca = (it, c) => {
+      if (estado.fondo) {
+        fondo += `<rect class="rv-marca rv-fondo${cl(it.id)}" x="${T.n(it.x - 2)}" y="${T.n(it.y - 15)}" width="${T.n(it.w + 4)}" height="20" rx="4" fill="${T.color(c)}" fill-opacity="0.2"/>`;
+        fondo += `<rect class="rv-barra-marca${cl(it.id)}" x="${T.n(it.x - 6)}" y="${T.n(it.y - 15)}" width="3" height="20" rx="1.5" fill="${T.color(c)}"/>`;
+        return;
+      }
       fondo += `<rect class="rv-marca${cl(it.id)}" x="${T.n(it.x - 2)}" y="${T.n(it.y - 15)}" width="${T.n(it.w + 4)}" height="20" rx="4" fill="${T.color(c)}" fill-opacity="0.14"/>`;
       encima += `<line class="rv-sub${cl(it.id)}" x1="${T.n(it.x)}" y1="${T.n(it.y + 4)}" x2="${T.n(it.x + it.w)}" y2="${T.n(it.y + 4)}" stroke="${T.color(c)}" stroke-width="${T.GROSOR.variable}" stroke-linecap="round"${RAYA[c]}/>`;
     };

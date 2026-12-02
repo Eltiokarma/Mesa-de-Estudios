@@ -1,0 +1,87 @@
+{
+  "titulo": "Eliminación de oraciones: lo que se sale del tema, lo que repite, lo que contradice, lo que no se puede quitar y elegir sin criterio: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El ichu. 1. El ichu es una paja que crece en las punas de los Andes. 2. Con sus tallos se techan casas y se tejen sogas. 3. Las alpacas y las llamas también lo comen en la época seca. 4. En la puna, las noches de julio son las más frías del año. ¿Qué oración se elimina por impertinente? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Impertinente: la oración que habla de otro asunto, o de otro aspecto del tema que desarrollan las demás. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4",
+      "respuesta": "D) Oración 4",
+      "pasos": [
+        "La 4 habla del frío de julio, y el texto trata de el ichu. Sin ella, no se pierde nada.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La campana del colegio. 1. La campana del colegio suena tres veces al día. 2. Esa campana se escucha en tres momentos distintos de cada jornada. 3. Suena al entrar, al empezar el recreo y al salir. 4. La toca el auxiliar, jalando una cuerda. ¿Qué oración se elimina por redundante? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Redundante: la oración que dice lo mismo que otra, aunque con otras palabras; sobra la que dice menos. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4",
+      "respuesta": "B) Oración 2",
+      "pasos": [
+        "La 2 dice lo mismo que la 1 con otras palabras, y la 1 dice más: de qué campana se habla: la del colegio. Sin la 2, no se pierde nada.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El comedor del barrio. 1. El comedor del barrio atiende de lunes a viernes. 2. Todos los días de la semana, incluso el domingo, sirve almuerzos. 3. Cada almuerzo cuesta tres soles. 4. Hasta el año pasado, atendía solo tres días. ¿Qué oración se elimina por incompatible? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Incompatible: la oración que niega lo que el texto afirma, sobre lo mismo y al mismo tiempo. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4",
+      "respuesta": "B) Oración 2",
+      "pasos": [
+        "La 2 dice «incluso el domingo», y la 1 afirma «de lunes a viernes»: no pueden ser ciertas a la vez, y el resto del texto va con la 1.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La papa a la huancaína. 1. Para preparar papa a la huancaína, se sancochan papas amarillas. 2. La salsa se hace licuando ají amarillo, queso y leche. 3. La papa amarilla también se usa para hacer puré. 4. Esa salsa se sirve encima de las papas, con huevo y aceituna. ¿Qué oración se elimina por impertinente? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. No sobra la oración que otra retoma, ni la que trae algo que ninguna otra dice. Impertinente: la oración que habla de otro asunto, o de otro aspecto del tema que desarrollan las demás. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4",
+      "respuesta": "C) Oración 3",
+      "pasos": [
+        "La 3 habla de otro plato, y el texto trata de cómo se prepara la papa a la huancaína. Sin ella, no se pierde nada.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "El botiquín del colegio. 1. El botiquín del colegio está en la dirección y tiene gasas y curitas. 2. Solo la enfermera puede dar pastillas. 3. En cada aula, el delegado sabe dónde está la llave. 4. Las vendas y los parches del colegio se guardan en la oficina del director. ¿Qué oración se debe eliminar? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Impertinente: la oración que habla de otro asunto, o de otro aspecto del tema que desarrollan las demás. Redundante: la oración que dice lo mismo que otra, aunque con otras palabras; sobra la que dice menos. Incompatible: la oración que niega lo que el texto afirma, sobre lo mismo y al mismo tiempo. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4",
+      "respuesta": "D) Oración 4",
+      "pasos": [
+        "La 4 dice lo mismo que la 1 con otras palabras, y la 1 dice más: que están en un botiquín. Sin la 4, no se pierde nada.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Las lanchas del puerto. 1. Del puerto de Puno salen lanchas hacia las islas del lago. 2. La primera sale a las siete de la mañana. 3. El viaje a Taquile dura unas tres horas. 4. Desde ese muelle parten botes con pasajeros. 5. En los días de viento fuerte, las salidas se suspenden. ¿Qué oración se elimina por redundante? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Redundante: la oración que dice lo mismo que otra, aunque con otras palabras; sobra la que dice menos. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4   E) Oración 5",
+      "respuesta": "D) Oración 4",
+      "pasos": [
+        "La 4 dice lo mismo que la 1 con otras palabras, y la 1 dice más: que son lanchas que salen de Puno. Sin la 4, no se pierde nada.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Las tablets de la biblioteca. 1. La biblioteca municipal presta tablets a los escolares. 2. Cada préstamo dura dos horas, dentro de la sala. 3. Los menores de diez años deben venir con un adulto. 4. Para pedir una, se deja el carné escolar en el mostrador. 5. Los equipos pueden llevarse a casa por una semana. ¿Qué oración se elimina por incompatible? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. No sobra la oración que otra retoma, ni la que trae algo que ninguna otra dice. Incompatible: la oración que niega lo que el texto afirma, sobre lo mismo y al mismo tiempo. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4   E) Oración 5",
+      "respuesta": "E) Oración 5",
+      "pasos": [
+        "La 5 dice «llevarse a casa por una semana», y la 2 afirma «dentro de la sala»: no pueden ser ciertas a la vez, y el resto del texto va con la 2.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. El concurso de dibujo. 1. El concurso de dibujo cierra el viernes 20. 2. Hasta ese día, cada alumno puede presentar un solo dibujo. 3. Los trabajos se recibirán hasta el viernes 27. 4. El tema de este año es el agua. 5. Aunque no es obligatorio, se puede usar color. ¿Qué oración se debe eliminar? Datos: Se elimina la oración que sobra: sin ella, el texto no pierde nada. Impertinente: la oración que habla de otro asunto, o de otro aspecto del tema que desarrollan las demás. Redundante: la oración que dice lo mismo que otra, aunque con otras palabras; sobra la que dice menos. Incompatible: la oración que niega lo que el texto afirma, sobre lo mismo y al mismo tiempo. Alternativas: A) Oración 1   B) Oración 2   C) Oración 3   D) Oración 4   E) Oración 5",
+      "respuesta": "C) Oración 3",
+      "pasos": [
+        "La 3 dice «hasta el viernes 27», y la 1 afirma «cierra el viernes 20»: no pueden ser ciertas a la vez, y el resto del texto va con la 1.",
+        "Las demás no sobran: sin cualquiera de ellas, algo se pierde."
+      ]
+    }
+  ]
+}

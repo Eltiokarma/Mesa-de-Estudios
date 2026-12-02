@@ -1,0 +1,225 @@
+{
+ "descripcion": "Casos de plantillas/eliminacion-oraciones (etapa 11, 2 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la oración esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js), no del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "impertinencia",
+   "entrada": {
+    "tipo": "impertinencia-examen",
+    "item": "chompas"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "redundancia",
+   "entrada": {
+    "tipo": "redundancia",
+    "item": "campana"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "incompatibilidad",
+   "entrada": {
+    "tipo": "incompatibilidad-examen",
+    "item": "parque"
+   },
+   "esperado": {
+    "texto": "Oración 4"
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "tapar-y-releer",
+   "entrada": {
+    "tipo": "tapar-examen",
+    "item": "luz"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "sin-criterio",
+   "entrada": {
+    "tipo": "sin-criterio-examen",
+    "item": "dibujo"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "impertinencia",
+   "entrada": {
+    "tipo": "impertinencia-examen",
+    "item": "ajedrez"
+   },
+   "esperado": {
+    "texto": "Oración 5"
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "redundancia",
+   "entrada": {
+    "tipo": "redundancia-examen",
+    "item": "puerto"
+   },
+   "esperado": {
+    "texto": "Oración 4"
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "incompatibilidad",
+   "entrada": {
+    "tipo": "incompatibilidad",
+    "item": "huerto"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "tapar-y-releer",
+   "entrada": {
+    "tipo": "tapar-examen",
+    "item": "luz"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "sin-criterio",
+   "entrada": {
+    "tipo": "sin-criterio-examen",
+    "item": "dibujo"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "impertinencia",
+   "entrada": {
+    "tipo": "impertinencia-examen",
+    "item": "chompas"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "redundancia",
+   "entrada": {
+    "tipo": "redundancia",
+    "item": "panquinua"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "incompatibilidad",
+   "entrada": {
+    "tipo": "incompatibilidad",
+    "item": "huerto"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "tapar-y-releer",
+   "entrada": {
+    "tipo": "tapar",
+    "item": "huancaina"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "sin-criterio",
+   "entrada": {
+    "tipo": "sin-criterio-examen",
+    "item": "oca"
+   },
+   "esperado": {
+    "texto": "Oración 4"
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "impertinencia",
+   "entrada": {
+    "tipo": "impertinencia-examen",
+    "item": "ajedrez"
+   },
+   "esperado": {
+    "texto": "Oración 5"
+   }
+  },
+  {
+   "semilla": "caso-16",
+   "idea": "redundancia",
+   "entrada": {
+    "tipo": "redundancia",
+    "item": "campana"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-17",
+   "idea": "incompatibilidad",
+   "entrada": {
+    "tipo": "incompatibilidad",
+    "item": "huerto"
+   },
+   "esperado": {
+    "texto": "Oración 3"
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "tapar-y-releer",
+   "entrada": {
+    "tipo": "tapar-examen",
+    "item": "luz"
+   },
+   "esperado": {
+    "texto": "Oración 2"
+   }
+  },
+  {
+   "semilla": "caso-19",
+   "idea": "sin-criterio",
+   "entrada": {
+    "tipo": "sin-criterio",
+    "item": "botiquin"
+   },
+   "esperado": {
+    "texto": "Oración 4"
+   }
+  }
+ ]
+}

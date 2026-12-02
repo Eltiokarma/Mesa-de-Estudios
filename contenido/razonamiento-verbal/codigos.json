@@ -653,5 +653,45 @@
   "nombre": "Se supone que siempre abre lo más general, aunque retome algo",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVE1": {
+  "nombre": "Se toma un contraste («sin embargo», «aunque») por contradicción",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE2": {
+  "nombre": "De dos oraciones que dicen lo mismo, se quita la que dice más",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE3": {
+  "nombre": "Se quita una oración porque repite una palabra o la idea general, aunque traiga algo nuevo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE4": {
+  "nombre": "Se quita una oración que otra retoma, sin releer",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE5": {
+  "nombre": "Se toma por ajena una oración del aspecto porque no repite las palabras del título",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE6": {
+  "nombre": "Se toma por contradicción lo que habla de otro momento",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE7": {
+  "nombre": "De dos oraciones que chocan, se quita la que el resto del texto confirma",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVE8": {
+  "nombre": "Se quita una excepción porque parece contradecir la regla general",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }

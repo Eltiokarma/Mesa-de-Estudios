@@ -1,0 +1,19 @@
+{
+  "id": "eliminacion-oraciones",
+  "titulo": "Eliminación de oraciones: lo que se sale del tema, lo que repite, lo que contradice, lo que no se puede quitar y elegir sin criterio",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.eliminacion-de-oraciones"
+  ],
+  "temas": [
+    "Redundancia",
+    "Impertinencia",
+    "Incompatibilidad"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -66,10 +66,16 @@
       "nombre": "Eliminación de oraciones",
       "temas": ["Redundancia", "Impertinencia", "Incompatibilidad"],
       "universidades": {"uni": {"semanas": [6]}},
-      "potencial_visual": "bajo",
+      "potencial_visual": "medio",
       "grado": 3,
-      "requiere": ["razonamiento-verbal.tema-e-idea-principal"],
-      "plantillas": ["lectura-verbal"],
+      "requiere": [
+        "razonamiento-verbal.plan-de-redaccion",
+        "razonamiento-verbal.tema-e-idea-principal"
+      ],
+      "plantillas": [
+        "eliminacion-oraciones",
+        "lectura-verbal"
+      ],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {

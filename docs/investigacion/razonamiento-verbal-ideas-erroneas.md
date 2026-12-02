@@ -285,6 +285,21 @@ Agregados en la etapa 10 (1 dic 2026) para la unidad «Plan de redacción» (`co
 | RVP7 | **Se ordena por una sola palabra de orden** («primero», «al final», «fin») sin leer qué retoma cada oración. | Se abre con «Primero, ese maíz se hierve…» aunque «ese maíz» retoma la oración que presenta la chicha morada. | La investigación de la etapa 10 lo propone como O-MAR (diseño propio). | Hipótesis | — |
 | RVP8 | **Se supone que siempre abre lo más general, aunque retome algo.** | «Esta paja es muy útil para la gente del campo» como primera oración de un texto sobre el ichu. | La investigación de la etapa 10 lo propone como O-GEN (diseño propio); el encargo 3 (BV06) dice que la generalidad causó pocos errores en Allison (1989). | Hipótesis | — |
 
+### Eliminación de oraciones (códigos RVE, etapa 11)
+
+Agregados en la etapa 11 (2 dic 2026) para la unidad «Eliminación de oraciones» (`contenido/teoria/razonamiento-verbal/eliminacion-de-oraciones.js`, propuesta en `docs/etapa11/propuesta-verbal.md`) y su práctica (`plantillas/eliminacion-oraciones/`). Llevan prefijo propio (RVE) para no correr la numeración RV; se usan junto con RV30, RV36 y RV38. Ninguno tiene estudio con postulantes: salen de los errores D-TEM, D-REP y D-LOC de la investigación breve de la etapa 11 (`docs/investigacion/etapa11/breve/razonamiento-verbal.eliminacion-de-oraciones.md`, diseño propio de ChatGPT) y de las predicciones de la unidad. RVE8 es el ejemplo de la ficha BV07 del encargo 3 (la oración que aclara una condición), que respalda RV30, no a este código.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVE1 | **Se toma un contraste («sin embargo», «aunque») por contradicción.** | La biblioteca abrió en marzo; «Sin embargo, los sábados permanece cerrada» se elimina como incompatible. | Sin estudio encontrado; vecino de RV9. | Hipótesis (ligada a RV9) | — |
+| RVE2 | **De dos oraciones que dicen lo mismo, se quita la que dice más.** | «Una cocina mejorada saca el humo por una chimenea» y «Con ella, el humo ya no se queda adentro»: se quita la primera. | Sin estudio encontrado; vecino de RV32. | Hipótesis (ligada a RV32) | — |
+| RVE3 | **Se quita una oración porque repite una palabra o la idea general, aunque traiga algo nuevo** (un ejemplo, un caso). | «Por su suavidad, se usa en chompas para bebés» se elimina porque repite la suavidad. | La investigación de la etapa 11 lo propone como D-REP (diseño propio). | Hipótesis (ligada a RV32) | — |
+| RVE4 | **Se quita una oración que otra retoma, sin releer.** | Se elimina «Los diccionarios no se prestan…» y el «Por eso» de la oración siguiente queda sin su causa. | La investigación de la etapa 11 lo propone como D-LOC (diseño propio). | Hipótesis (ligada a RV30) | — |
+| RVE5 | **Se toma por ajena una oración del aspecto porque no repite las palabras del título.** | En «La esquila de la alpaca», se elimina «Antes de cortar, se amarran las patas del animal». | Es el reverso del eco literal (RV5); la investigación de la etapa 11 lo propone como D-TEM. | Hipótesis (ligada a RV5) | — |
+| RVE6 | **Se toma por contradicción lo que habla de otro momento.** | «El puente se terminó en mayo» y «El año pasado cruzaban el río en bote»: se elimina la segunda. | Sin estudio encontrado; reverso de RVK18. | Hipótesis (ligada a RV9) | — |
+| RVE7 | **De dos oraciones que chocan, se quita la que el resto del texto confirma.** | «Las heladas no dañaron las plantas» contra «El frío quemó casi toda la siembra»: se quita la primera. | Sin estudio encontrado; vecino de RV31. | Hipótesis (ligada a RV31) | — |
+| RVE8 | **Se quita una excepción porque parece contradecir la regla general.** | «Los diccionarios no se prestan: solo se leen en la sala» se elimina en un aviso de préstamos. | El encargo 3 (BV07, Terao e Ishii 2020) trae el mismo ejemplo para resumen: se conserva la lista y se elimina la condición. Transferencia sin dato de eliminación. | Hipótesis (ligada a RV30) | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:
