@@ -4461,6 +4461,30 @@
     "RMP209-la-rapida": {
      "respaldo": "hipotesis",
      "describe": "Da el tiempo del más rápido solo, como si la ayuda no acortara"
+    },
+    "RMP53-parejo": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte el total en partes iguales y redondea, sin mirar que las otras pueden alcanzar a la ganadora"
+    },
+    "RMP219-mitad": {
+     "respaldo": "hipotesis",
+     "describe": "Toma ganar como tener más de la mitad de los votos"
+    },
+    "RMP220-otras": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el total entre las otras listas y olvida a la ganadora"
+    },
+    "RMP218-cota": {
+     "respaldo": "hipotesis",
+     "describe": "Da como máximo la cota de dividir las casillas libres entre 2, que no se alcanza"
+    },
+    "RMP51-sin-tapas": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida las casillas tapadas"
+    },
+    "RMP226-casillas": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta casillas en vez de fichas"
     }
    },
    "pares": [

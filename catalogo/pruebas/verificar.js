@@ -682,6 +682,19 @@ const V = {
     if (!x) throw new Error('rm-31: el tiempo juntas no es entero ni de medio en medio');
     return { correcta: x, errores: { 'RMP207-suma-horas': d.a + d.b, 'RMP208-promedio': (d.a + d.b) / 2, 'RMP209-la-rapida': Math.min(d.a, d.b) } };
   },
+  // rm-32 y rm-33 (etapa 11, 2 dic): Máximos y mínimos, a la reserva. Se resuelven buscando valor por valor y con un
+  // emparejamiento propio de casillas vecinas (no usan el generador rm-extremos).
+  'rm-32': d => {
+    let g = 1; while (d.V - g > (d.k - 1) * (g - 1)) g++;
+    return { correcta: g, errores: { 'RMP53-parejo': Math.ceil(d.V / d.k), 'RMP219-mitad': Math.floor(d.V / 2) + 1, 'RMP220-otras': Math.ceil(d.V / (d.k - 1)) } };
+  },
+  'rm-33': d => {
+    const tap = new Set(['0,0', `${d.f - 1},${d.c - 1}`]), libre = (i, j) => i >= 0 && j >= 0 && i < d.f && j < d.c && !tap.has(`${i},${j}`), par = {};
+    const aum = (i, j, vis) => { for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { const k = `${a},${b}`; if (!libre(a, b) || vis.has(k)) continue; vis.add(k); if (!par[k] || aum(...par[k], vis)) { par[k] = [i, j]; return true; } } return false; };
+    let n = 0, libres = 0;
+    for (let i = 0; i < d.f; i++) for (let j = 0; j < d.c; j++) if (libre(i, j)) { libres++; if ((i + j) % 2 === 0 && aum(i, j, new Set())) n++; }
+    return { correcta: n, errores: { 'RMP218-cota': Math.floor(libres / 2), 'RMP51-sin-tapas': d.f * d.c / 2, 'RMP226-casillas': libres } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };

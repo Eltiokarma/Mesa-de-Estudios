@@ -132,6 +132,12 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 11 (2 dic): Máximos y mínimos conservó precio-que-mas-recauda y reflejo con otra Predice, quitó
+    // minimo-personas y regiones-con-rectas y sumó cota-y-caso, reparto-extremo, suma-fija y encaje
+    // (docs/etapa11/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva
+    // «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.maximos-y-minimos', p: 'prediccionMX', e: 'estudiadaMX',
+      cambian: ['precio-que-mas-recauda', 'reflejo'], antes: ['minimo-personas', 'precio-que-mas-recauda', 'regiones-con-rectas', 'reflejo'] },
     // Etapa 11 (2 dic): Eliminación de oraciones conservó sus tres ids, los tres con otra Predice, y sumó
     // tapar-y-releer y sin-criterio (docs/etapa11/propuesta-verbal.md, decisión 8).
     { u: 'razonamiento-verbal.eliminacion-de-oraciones', p: 'prediccionEO', e: 'estudiadaEO',

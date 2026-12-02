@@ -6682,7 +6682,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 29
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6726,7 +6726,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 26
+      "terminos": 28
      }
     },
     {
@@ -6771,7 +6771,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 43
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6813,7 +6813,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 27
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -6893,7 +6893,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -6937,7 +6937,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -7066,7 +7066,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 35
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7148,9 +7148,11 @@
      "id": "razonamiento-matematico.maximos-y-minimos",
      "nombre": "Máximos y mínimos",
      "temas": [
-      "Cantidad mínima de personas u objetos",
+      "Cantidad mínima de viajes y recipientes",
+      "Mínimo para ganar y máximo de uno",
+      "Área máxima con un perímetro fijo",
       "Precios máximos y mínimos",
-      "Regiones pintadas",
+      "Máximo de piezas que caben",
       "Recorridos mínimos con reflejos y simetrías"
      ],
      "universidades": {
@@ -7164,6 +7166,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-extremos",
       "maximos-minimos",
       "rm-planteo",
       "rm-diofanticas",
@@ -7172,18 +7175,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/maximos-y-minimos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-fichas.js",
-       "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/rm-plano.js"
+       "/nucleo/kit/piezas/rm-optimo.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "minimo-personas": "Menos personas, más papeles",
+       "cota-y-caso": "Una cota y un caso",
+       "reparto-extremo": "Para ganar con pocos votos",
+       "suma-fija": "Suma fija, producto mayor",
        "precio-que-mas-recauda": "El precio que más recauda",
-       "regiones-con-rectas": "Cada recta nueva, más regiones",
+       "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 17
+      "terminos": 41
      }
     },
     {
@@ -7271,7 +7274,7 @@
        "moviles": "El camino no cambia",
        "cuadratica": "Si costara menos, compraría más"
       },
-      "terminos": 30
+      "terminos": 32
      }
     },
     {
@@ -7319,7 +7322,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -7404,7 +7407,7 @@
        "puntos-de-una-liga": "Cuántos puntos reparte una liga",
        "suficiencia": "Bastan si todos coinciden"
       },
-      "terminos": 16
+      "terminos": 17
      }
     },
     {
@@ -11150,6 +11153,9 @@
     "/plantillas/maximos-minimos/index.html",
     "/plantillas/maximos-minimos/motor.js",
     "/plantillas/maximos-minimos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.maximos-y-minimos"
    ]
   },
   "mcd-mcm": {
@@ -12413,7 +12419,32 @@
     "/plantillas/rm-diofanticas/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.planteo-de-ecuaciones"
+    "razonamiento-matematico.planteo-de-ecuaciones",
+    "razonamiento-matematico.maximos-y-minimos"
+   ]
+  },
+  "rm-extremos": {
+   "id": "rm-extremos",
+   "titulo": "Máximos y mínimos: viajes, votos, cercos, precios, fichas y reflejos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.maximos-y-minimos"
+   ],
+   "url": "#/practica/rm-extremos",
+   "ideas": [
+    "cota-y-caso",
+    "reparto-extremo",
+    "suma-fija",
+    "precio-que-mas-recauda",
+    "encaje",
+    "reflejo"
+   ],
+   "papel": "/plantillas/rm-extremos/papel.json",
+   "archivos": [
+    "/plantillas/rm-extremos/generador.js",
+    "/plantillas/rm-extremos/papel.json"
    ]
   },
   "rm-fichas": {
@@ -12432,6 +12463,9 @@
    "archivos": [
     "/plantillas/rm-fichas/generador.js",
     "/plantillas/rm-fichas/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.maximos-y-minimos"
    ]
   },
   "rm-induccion": {
@@ -12550,7 +12584,8 @@
     "/plantillas/rm-planteo/papel.json"
    ],
    "rehacer": [
-    "razonamiento-matematico.planteo-de-ecuaciones"
+    "razonamiento-matematico.planteo-de-ecuaciones",
+    "razonamiento-matematico.maximos-y-minimos"
    ]
   },
   "rm-planteo-ideas": {

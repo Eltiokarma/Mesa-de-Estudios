@@ -1054,3 +1054,22 @@ test('Etapa 11, Funciones trigonométricas rehecha: predicciones viejas sin huel
   A.migrar(nuevo);
   assert.ok(!(nuevo.marcadas || {})[U], 'sin terminar las de antes no gana «Ya la estudié»');
 });
+
+// 2 dic (etapa 11): Máximos y mínimos, rehecha: precio-que-mas-recauda y reflejo con otra Predice; se fueron
+// minimo-personas y regiones-con-rectas.
+test('Etapa 11, Máximos y mínimos rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'razonamiento-matematico.maximos-y-minimos';
+  const antes = ['minimo-personas', 'precio-que-mas-recauda', 'regiones-con-rectas', 'reflejo'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionMX, 1); assert.equal(est.estudiadaMX, 1);
+  for (const id of ['precio-que-mas-recauda', 'reflejo']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { reflejo: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
