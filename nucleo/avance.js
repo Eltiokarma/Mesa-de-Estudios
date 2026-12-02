@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 11 (1 dic): Movimiento armónico simple conservó sus cinco ids con otra Predice y sumó `resorte-vertical`
+    // (docs/etapa11/propuesta-fisica.md). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda.
+    { u: 'fisica.oscilaciones', p: 'prediccionOS', e: 'estudiadaOS',
+      cambian: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'],
+      antes: ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'] },
     // Etapa 10 (1 dic): Planteo de ecuaciones conservó traducir, edades y cuadratica con otra Predice, quitó
     // cabezas-y-patas (la falsa suposición es de aritmetica.razonamiento-numerico) y sumó dos-repartos, trabajo y moviles
     // (docs/etapa10/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva
@@ -216,6 +221,12 @@
     { u: 'quimica.estequiometria', p: 'prediccionEQ', e: 'estudiadaEQ',
       cambian: ['reactivo-limitante'],
       antes: ['via-de-los-moles', 'reactivo-limitante', 'pureza-rendimiento', 'masa-equivalente'] },
+    // Etapa 11 (1 dic): Estado gaseoso conservó sus cinco ids; una-condicion, ecuacion-estado, graham y gas-de-reaccion
+    // cambiaron su Predice (presiones-parciales conserva la pregunta y los ids de sus opciones) y sumó presion-temperatura
+    // (docs/etapa11/propuesta-quimica.md, decisión 4).
+    { u: 'quimica.gases', p: 'prediccionGS', e: 'estudiadaGS',
+      cambian: ['una-condicion', 'ecuacion-estado', 'graham', 'gas-de-reaccion'],
+      antes: ['una-condicion', 'ecuacion-estado', 'presiones-parciales', 'graham', 'gas-de-reaccion'] },
     // Etapa 8 (19 nov): Números racionales conservó sus cinco ids y sumó del-resto. Cuatro cambiaron su Predice;
     // exacto-periodico conserva la pregunta y la correcta, pero cambió dos distractores (docs/etapa8/propuesta-aritmetica.md,
     // decisión 10): también se vuelve a preguntar.

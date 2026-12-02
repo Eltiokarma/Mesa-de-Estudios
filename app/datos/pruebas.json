@@ -2112,6 +2112,30 @@
     "GV-E-UMBRAL": {
      "respaldo": "hipotesis",
      "describe": "Hipótesis: responde con la rapidez mínima de escape en el lanzamiento cuando se pide la rapidez final."
+    },
+    "OS-SIN-RAIZ": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: olvida la raíz cuadrada del período o de ω (trampa anotada en solucionarios de San Marcos)."
+    },
+    "OS-COMPENSA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: cree que cambiar la masa y la constante en sentidos opuestos deja igual el período (San Marcos 2024-I)."
+    },
+    "OS-SOLO-MASA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: mira solo el cambio de la masa y olvida el del resorte."
+    },
+    "OS-INVIERTE": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: invierte el cociente dentro de la raíz (k/m en vez de m/k)."
+    },
+    "OS-CM": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: deja la amplitud en centímetros (trampa de San Marcos 2020-I; no está en el catálogo de errores de física)."
+    },
+    "OS-UN-MEDIO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: deja un solo ½ al igualar las energías del resorte y del movimiento."
     }
    },
    "pares": [
@@ -3335,6 +3359,18 @@
    "version": "1.2.0",
    "minutos": 16,
    "errores": {
+    "GQ10-fraccion-en-masa": {
+     "respaldo": "parcial",
+     "describe": "Saca la fracción de cada gas con sus gramos y no con sus moles"
+    },
+    "QM-DALTON-OTRO": {
+     "respaldo": "hipotesis",
+     "describe": "Da la presión parcial del otro gas de la mezcla"
+    },
+    "QM-DALTON-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte la presión total en partes iguales, sin mirar los moles"
+    },
     "QM-SOBRA-REACCIONA": {
      "respaldo": "hipotesis",
      "describe": "Da como sobrante la masa del reactivo en exceso que reacciona, no la que queda"

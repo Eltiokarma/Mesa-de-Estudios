@@ -645,6 +645,21 @@ test('Etapa 10, Estequiometría rehecha: la predicción vieja del limitante se b
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 1 dic (etapa 11): Estado gaseoso, rehecha con cuatro ideas de otra Predice y una idea nueva (presion-temperatura).
+test('Etapa 11, Estado gaseoso rehecha: las predicciones viejas que cambiaron se borran una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'quimica.gases', ids = ['una-condicion', 'ecuacion-estado', 'presiones-parciales', 'graham', 'gas-de-reaccion'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-21' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  assert.equal(A.migrar(est), true);
+  assert.equal(est.prediccionGS, 1); assert.equal(est.estudiadaGS, 1);
+  for (const i of ['una-condicion', 'ecuacion-estado', 'graham', 'gas-de-reaccion']) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, i);
+  assert.equal(est.teoria[U].ideas['presiones-parciales'].prediccion, 'c', 'la misma pregunta, se queda');
+  assert.equal(est.marcadas[U], '2026-11-21');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { graham: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 19 nov (etapa 8): Números racionales conservó sus cinco ids con otra Predice y sumó del-resto.
 test('Etapa 8, Números racionales rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'aritmetica.numeros-racionales';
@@ -930,4 +945,22 @@ test('Etapa 10, Planteo de ecuaciones rehecha: predicciones viejas borradas una 
   const otro = { avanceV: 1, teoria: { [U]: { ideas: { traducir: { hecha: true } } } } };
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
+
+// 1 dic (etapa 11): Movimiento armónico simple, rehecha: cinco ideas con otra Predice y `resorte-vertical` nueva.
+test('Etapa 11, Movimiento armónico simple rehecho: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'fisica.oscilaciones';
+  const antes = ['aceleracion-al-centro', 'graficas-mas', 'periodo-resorte', 'pendulo', 'energia-mas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionOS, 1); assert.equal(est.estudiadaOS, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { pendulo: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
 });

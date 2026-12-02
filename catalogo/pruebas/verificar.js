@@ -909,6 +909,7 @@ const V = {
     const [l, w] = lados[0], ec = (s, p, signo = '−') => `x² ${signo} ${s}x + ${p} = 0`;
     return { correcta: ec(l + w, l * w), errores: { 'TAL-PERIMETRO-usa-el-perimetro': ec(d.P, d.A), 'TAL-SIGNO-SUMA-signo-de-la-suma': ec(l + w, l * w, '+'), 'TAL-PRODUCTO-cruza-suma-y-producto': ec(l * w, l + w) } }; },
 
+
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
   // geo-05, de Relaciones métricas, volvió a las formas el 18 nov en el lugar que dejó geo-13).
@@ -1077,6 +1078,10 @@ const V = {
   'qui-25': d => { const MM = motor('mol-composicion'), [[ca, A], [cb, B]] = d.r, [mA, mB] = d.m, va = mA / MM.masaMolar(A).valor / ca, vb = mB / MM.masaMolar(B).valor / cb;
     const v = Math.min(va, vb), [cE, E, mE] = va < vb ? [cb, B, mB] : [ca, A, mA], reac = cE * v * MM.masaMolar(E).valor;
     return { correcta: mE - reac, errores: { 'QM-SOBRA-REACCIONA': reac, 'ES19-resta-masas': Math.abs(mA - mB), 'ES22-todo-el-exceso': mE } }; },
+  // qui-26 (reserva, 1 dic, etapa 11: «Estado gaseoso»): el motor de gases reparte la presión total por moles (dalton);
+  // los errores: la fracción con gramos, la parcial del otro gas y la mitad de la total.
+  'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
+    return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 
   // fis-23 y fis-24 (reserva, 19 nov, etapa 5 de física: «Movimiento parabólico»). El tiempo de caída lo da el motor de
   // tiro-parabolico (proyectil); la distancia al origen con x = x₀ + a·t e y = t² se recalcula aquí, con Pitágoras.
@@ -1164,6 +1169,21 @@ const V = {
     if (!(final2 > 0)) throw new Error('grav-02: la sonda debe llegar al infinito con rapidez positiva');
     return { correcta: Math.sqrt(final2) / d.escalaRapidez, errores: {
       'GV-E-RESTA': (v0 - escape) / d.escalaRapidez, 'GV-E-SIN-GRAVEDAD': d.v0, 'GV-E-UMBRAL': escape / d.escalaRapidez } };
+  },
+
+  // mas-01 y mas-02 (reserva, 1 dic, etapa 11: «Movimiento armónico simple»). Sin motor: el período se mide en una
+  // simulación del oscilador (Verlet) y la rapidez máxima sale de sumar la energía del resorte por tramos.
+  'mas-01': d => {
+    const per = w2 => { let x = 1, v = 0, t = 0, c = []; const dt = 1e-4, T0 = 2 * PI / Math.sqrt(w2);
+      while (t < 2.2 * T0) { const a0 = -w2 * x, xa = x; x += v * dt + a0 * dt * dt / 2; v += (a0 - w2 * x) * dt / 2; t += dt; if (xa > 0 && x <= 0) c.push(t); } return c[1] - c[0]; };
+    const pk = 1 / d.divK, fac = per(pk / d.pm) / per(1);
+    return { correcta: d.T0 * fac, errores: { 'OS-SIN-RAIZ': d.T0 * d.pm / pk, 'OS-COMPENSA': d.T0, 'OS-SOLO-MASA': d.T0 * Math.sqrt(d.pm), 'OS-INVIERTE': d.T0 / fac } };
+  },
+  'mas-02': d => {
+    const A = d.Acm / 100, n = 20000; let E = 0;
+    for (let i = 0; i < n; i++) E += d.k * (A * (i + 0.5) / n) * A / n;
+    const v = Math.sqrt(2 * E / d.m);
+    return { correcta: v, errores: { 'OS-SIN-RAIZ': d.k / d.m * A, 'OS-CM': v * 100, 'OS-UN-MEDIO': v / Math.SQRT2 } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

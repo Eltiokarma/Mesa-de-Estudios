@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -597,7 +597,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 59
+      "terminos": 60
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -684,24 +684,26 @@
       "trigonometria.funciones-trigonometricas"
      ],
      "plantillas": [
+      "fis-oscilaciones",
       "mas",
       "mas-horaria"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/oscilaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-resorte.js",
+       "/nucleo/kit/piezas/fis-mas.js",
        "/nucleo/kit/piezas/ejes.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "aceleracion-al-centro": "La aceleración apunta al centro",
-       "graficas-mas": "La posición sigue un coseno",
-       "periodo-resorte": "El período no depende de A",
-       "pendulo": "El péndulo no mira la masa",
-       "energia-mas": "La energía se reparte, no cambia"
+       "aceleracion-al-centro": "Fuerza recuperadora",
+       "periodo-resorte": "Período del resorte",
+       "resorte-vertical": "Resorte vertical",
+       "graficas-mas": "Ecuación del MAS",
+       "pendulo": "Péndulo simple",
+       "energia-mas": "Energía en el MAS"
       },
-      "terminos": 34
+      "terminos": 56
      }
     },
     {
@@ -1501,7 +1503,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1604,7 +1606,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 54
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1712,7 +1714,7 @@
        "sales": "Sales haloideas y oxisales",
        "sales-acidas-basicas-hidratadas": "Sales ácidas, básicas e hidratadas"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -1827,7 +1829,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 50
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -1922,27 +1924,33 @@
      "potencial_visual": "alto",
      "grado": 4,
      "requiere": [
-      "quimica.mol-y-composicion"
+      "quimica.mol-y-composicion",
+      "quimica.estequiometria"
      ],
      "plantillas": [
+      "gases-practica",
       "gases"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/quimica/gases.js",
       "requiere": [
+       "/plantillas/gases/motor.js",
+       "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/quim-cadena.js"
+       "/nucleo/kit/piezas/quim-gases.js",
+       "/nucleo/kit/piezas/quim-cadena.js",
+       "/nucleo/kit/piezas/ejes.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
+       "presion-temperatura": "La presión son choques",
        "una-condicion": "Cambia una condición a la vez",
        "ecuacion-estado": "Cuánto ocupa un mol",
        "presiones-parciales": "Cada gas empuja por su cuenta",
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 27
+      "terminos": 39
      }
     },
     {
@@ -1996,7 +2004,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y rocío"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -2046,7 +2054,7 @@
        "diluir-y-retirar": "Diluir no es retirar",
        "estequiometria-solucion": "Reaccionar en solución: n = c·V"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -9982,6 +9990,30 @@
     "/plantillas/fis-mruv/papel.json"
    ]
   },
+  "fis-oscilaciones": {
+   "id": "fis-oscilaciones",
+   "titulo": "Movimiento armónico simple",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.oscilaciones"
+   ],
+   "url": "#/practica/fis-oscilaciones",
+   "ideas": [
+    "aceleracion-al-centro",
+    "periodo-resorte",
+    "resorte-vertical",
+    "graficas-mas",
+    "pendulo",
+    "energia-mas"
+   ],
+   "papel": "/plantillas/fis-oscilaciones/papel.json",
+   "archivos": [
+    "/plantillas/fis-oscilaciones/generador.js",
+    "/plantillas/fis-oscilaciones/papel.json"
+   ]
+  },
   "fis-parabolico": {
    "id": "fis-parabolico",
    "titulo": "Movimiento parabólico",
@@ -10161,6 +10193,31 @@
     "/plantillas/gases/index.html",
     "/plantillas/gases/motor.js",
     "/plantillas/gases/papel.json"
+   ],
+   "rehacer": true
+  },
+  "gases-practica": {
+   "id": "gases-practica",
+   "titulo": "Estado gaseoso",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.gases"
+   ],
+   "url": "#/practica/gases-practica",
+   "ideas": [
+    "presion-temperatura",
+    "una-condicion",
+    "ecuacion-estado",
+    "presiones-parciales",
+    "graham",
+    "gas-de-reaccion"
+   ],
+   "papel": "/plantillas/gases-practica/papel.json",
+   "archivos": [
+    "/plantillas/gases-practica/generador.js",
+    "/plantillas/gases-practica/papel.json"
    ]
   },
   "geo-analitica": {
@@ -10937,7 +10994,8 @@
     "/plantillas/mas/index.html",
     "/plantillas/mas/motor.js",
     "/plantillas/mas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "mas-horaria": {
    "id": "mas-horaria",
@@ -10953,7 +11011,8 @@
    "archivos": [
     "/plantillas/mas-horaria/generador.js",
     "/plantillas/mas-horaria/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "masa-energia": {
    "id": "masa-energia",
