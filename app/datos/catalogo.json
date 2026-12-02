@@ -4747,7 +4747,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 43
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
@@ -4800,7 +4800,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 61
+      "terminos": 62
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4904,7 +4904,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 60
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -4957,7 +4957,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 64
+      "terminos": 66
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
@@ -5009,7 +5009,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 60
+      "terminos": 62
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },
@@ -5061,7 +5061,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 74
+      "terminos": 75
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5117,7 +5117,7 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 81
+      "terminos": 84
      }
     },
     {
@@ -5156,16 +5156,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/geometria/poligonos-regulares.js",
       "requiere": [
-       "/nucleo/kit/piezas/geo-figura.js"
+       "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/kit/piezas/geo-objeto.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
-       "central-y-apotema": "Radio, apotema y ángulo central",
+       "central-y-apotema": "Ángulo central y ángulo interior",
+       "apotema-y-area": "Radio, apotema y área",
        "inscritos-notables": "Triángulo, cuadrado y hexágono inscritos",
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
-      "terminos": 45
+      "terminos": 60
      }
     },
     {
@@ -5205,7 +5207,7 @@
        "simetria-central": "Simetría central: media vuelta",
        "simetria-plano": "Reflejo en un plano"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -5256,7 +5258,7 @@
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
-      "terminos": 42
+      "terminos": 40
      }
     },
     {
@@ -5306,7 +5308,7 @@
        "segmento-y-corona": "Corona y segmento: restar regiones",
        "trapecio-circular-y-lunulas": "Sumar y restar regiones curvas"
       },
-      "terminos": 37
+      "terminos": 35
      }
     },
     {
@@ -5360,7 +5362,7 @@
        "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
        "triedro": "Tres caras que cierran"
       },
-      "terminos": 42
+      "terminos": 40
      }
     },
     {
@@ -5463,7 +5465,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 47
+      "terminos": 45
      }
     },
     {
@@ -5519,7 +5521,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -5611,7 +5613,7 @@
        "rutas": "Cada esquina suma dos caminos",
        "cubos-ocultos": "Los cubitos que no se ven"
       },
-      "terminos": 24
+      "terminos": 25
      }
     }
    ]
@@ -10340,14 +10342,21 @@
   },
   "geo-poligonos": {
    "id": "geo-poligonos",
-   "titulo": "Polígonos regulares, trapecios y cuadriláteros",
+   "titulo": "Polígonos regulares",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "geometria.poligonos-regulares"
    ],
    "url": "#/practica/geo-poligonos",
+   "ideas": [
+    "central-y-apotema",
+    "apotema-y-area",
+    "inscritos-notables",
+    "dos-n-lados",
+    "seccion-aurea"
+   ],
    "papel": "/plantillas/geo-poligonos/papel.json",
    "archivos": [
     "/plantillas/geo-poligonos/generador.js",
@@ -11654,7 +11663,8 @@
     "/plantillas/poligonos/papel.json"
    ],
    "rehacer": [
-    "geometria.poligonos-y-cuadrilateros"
+    "geometria.poligonos-y-cuadrilateros",
+    "geometria.poligonos-regulares"
    ]
   },
   "polinomios": {

@@ -304,6 +304,11 @@
     // (docs/etapa10/propuesta-geometria.md, decisión 3): «Ya la estudié» no se toca.
     { u: 'geometria.relaciones-metricas', p: 'prediccionRMT',
       cambian: ['triangulo-rectangulo', 'euclides', 'stewart', 'heron', 'potencia', 'ptolomeo'] },
+    // Etapa 11 (2 dic): Polígonos regulares conservó sus cuatro ids, los cuatro con otra Predice, y sumó apotema-y-area
+    // (docs/etapa11/propuesta-geometria.md, decisión 3). Quien terminó las cuatro de antes conserva «Ya la estudié».
+    { u: 'geometria.poligonos-regulares', p: 'prediccionPRG', e: 'estudiadaPRG',
+      cambian: ['central-y-apotema', 'inscritos-notables', 'dos-n-lados', 'seccion-aurea'],
+      antes: ['central-y-apotema', 'inscritos-notables', 'dos-n-lados', 'seccion-aurea'] },
     // Etapa 10 (1 dic): Circunferencia trigonométrica conservó sus cinco ids con otro objeto y otras opciones en Predice
     // (la de la idea 1 sin las marcas que la delataban) y sumó areas-ct (docs/etapa10/propuesta-trigonometria.md, §9).
     { u: 'trigonometria.circunferencia-trigonometrica', p: 'prediccionCT', e: 'estudiadaCT',

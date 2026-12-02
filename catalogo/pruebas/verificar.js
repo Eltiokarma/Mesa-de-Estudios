@@ -1002,6 +1002,17 @@ const V = {
     return { correcta: r6(Math.hypot(B[0], B[1])), errores: { 'GE-RM1': r6(Math.hypot(m + n - B[0], B[1])), GE18: r6(B[1]), GE11: r6(Math.sqrt((m + n) ** 2 - m * m)) } }; },
   'rme-02': d => { const r = d.AB / 2, OP = d.PA + r, r6 = x => Math.round(x * 1e6) / 1e6;
     return { correcta: r6(Math.sqrt(OP * OP - r * r)), errores: { 'GE-POT2': r6(Math.sqrt(d.PA * d.AB)), 'GE-POT1': (2 * d.PA + d.AB) / 2, 'GE-SEG-diferencia': d.AB } }; },
+  // pr-01 y pr-02 (2 dic, etapa 11, Polígonos regulares; reserva). geo-poligonos es un generador sin motor: aquí se
+  // rehacen aparte. pr-01: el polígono armado girando vértices, y el ángulo interior medido hasta dar con n. pr-02: el
+  // triángulo inscrito con coordenadas y la distancia del centro al punto medio de un lado.
+  'pr-01': d => { const ang = n => { const t = 2 * Math.PI / n, V = [[1, 0], [Math.cos(t), Math.sin(t)], [Math.cos(2 * t), Math.sin(2 * t)]], u = [V[0][0] - V[1][0], V[0][1] - V[1][1]], w = [V[2][0] - V[1][0], V[2][1] - V[1][1]];
+      return Math.acos((u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)) * 180 / Math.PI; };
+    let n = 3; while (Math.abs(ang(n) - d.interior) > 1e-9 && n < 400) n++;
+    const th = 180 - d.interior;
+    return { correcta: n, errores: { 'GE-POL20': th, 'GE-REG3': 180 / th } }; },
+  'pr-02': d => { const r6 = x => Math.round(x * 1e6) / 1e6, A = [0, d.R], B = [d.R * Math.cos(-Math.PI / 6), d.R * Math.sin(-Math.PI / 6)], C = [-B[0], B[1]], M = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
+    const a = Math.hypot(...M), hex = Math.hypot(d.R * (1 + Math.cos(Math.PI / 3)) / 2, d.R * Math.sin(Math.PI / 3) / 2);
+    return { correcta: r6(a), errores: { 'GE-REG1': Math.hypot(...A), 'GE-REG5': r6(hex), 'GE-REG5-altura': r6(Math.hypot(A[0] - M[0], A[1] - M[1])) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;

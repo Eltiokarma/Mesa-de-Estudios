@@ -913,6 +913,26 @@ test('Etapa 10, Circunferencia trigonométrica rehecha: predicciones viejas sin 
   assert.ok(!(nuevo.marcadas || {})[U], 'sin terminar las de antes no gana «Ya la estudié»');
 });
 
+// 2 dic (etapa 11): Polígonos regulares, rehecha: cuatro ids con otra Predice y apotema-y-area nueva.
+test('Etapa 11, Polígonos regulares rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'geometria.poligonos-regulares';
+  const antes = ['central-y-apotema', 'inscritos-notables', 'dos-n-lados', 'seccion-aurea'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['dos-n-lados'].prediccionDe = 'huella';
+  A.migrar(est);
+  assert.equal(est.prediccionPRG, 1); assert.equal(est.estudiadaPRG, 1);
+  for (const id of ['central-y-apotema', 'inscritos-notables', 'seccion-aurea']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas['dos-n-lados'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'central-y-apotema': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
+
 // 1 dic (etapa 10): Relaciones métricas, rehecha con sus seis ids y otra Predice en cada uno; no sumó ideas.
 test('Etapa 10, Relaciones métricas rehecha: las seis predicciones viejas sin huella se borran una vez; las ideas siguen hechas', () => {
   const U = 'geometria.relaciones-metricas';

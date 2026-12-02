@@ -2974,6 +2974,26 @@
      "respaldo": "hipotesis",
      "describe": "Multiplica el tramo exterior por la cuerda AB en vez de por la secante entera"
     },
+    "GE-POL20": {
+     "respaldo": "hipotesis",
+     "describe": "Da el ángulo exterior (o central) como si fuera el número de lados"
+    },
+    "GE-REG1": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el radio con la apotema"
+    },
+    "GE-REG3": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde el ángulo central con otro: reparte 180° en vez de 360°, o da su mitad"
+    },
+    "GE-REG5": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la medida de otro polígono notable inscrito"
+    },
+    "GE-REG5-altura": {
+     "respaldo": "hipotesis",
+     "describe": "Da la altura entera del triángulo (radio más apotema) como apotema"
+    },
     "GE-SEG-diferencia": {
      "respaldo": "parcial",
      "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"
