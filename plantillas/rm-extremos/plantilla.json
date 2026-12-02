@@ -1,0 +1,22 @@
+{
+  "id": "rm-extremos",
+  "titulo": "Máximos y mínimos: viajes, votos, cercos, precios, fichas y reflejos",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.maximos-y-minimos"
+  ],
+  "temas": [
+    "Cantidad mínima de viajes y recipientes",
+    "Mínimo para ganar y máximo de uno",
+    "Área máxima con un perímetro fijo",
+    "Precios máximos y mínimos",
+    "Máximo de piezas que caben",
+    "Recorridos mínimos con reflejos y simetrías"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

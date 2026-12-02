@@ -1,0 +1,95 @@
+{
+  "titulo": "Máximos y mínimos: viajes, votos, cercos, precios, fichas y reflejos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "A un tablero de 7 × 8 casillas, oscuras y claras como en un tablero de damas, se le tapan tres de sus cuatro esquinas; queda libre la de abajo a la derecha. ¿Cuántas fichas de dominó caben, como máximo? Datos: Cada ficha de dominó tapa dos casillas que comparten un lado. Dos casillas que comparten un lado son de distinto color. Alternativas: A) 26 fichas   B) 27 fichas   C) 28 fichas   D) 53 fichas",
+      "respuesta": "A) 26 fichas",
+      "pasos": [
+        "Quedan 26 casillas de un color y 27 del otro; cada ficha usa una de cada color.",
+        "Caben como mucho 26, y se arman.",
+        "Respuesta: 26 fichas."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "A un tablero de 6 × 9 casillas, oscuras y claras como en un tablero de damas, se le tapan tres de sus cuatro esquinas; queda libre la de abajo a la derecha. ¿Cuántas fichas de dominó caben, como máximo? Datos: Cada ficha de dominó tapa dos casillas que comparten un lado. Dos casillas que comparten un lado son de distinto color. Alternativas: A) 51 fichas   B) 25 fichas   C) 27 fichas   D) 26 fichas",
+      "respuesta": "B) 25 fichas",
+      "pasos": [
+        "Quedan 25 casillas de un color y 26 del otro; cada ficha usa una de cada color.",
+        "Caben como mucho 25, y se arman.",
+        "Respuesta: 25 fichas."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "A S/ 27 cada polo se venden 33 polos, y por cada S/ 1 que baja el precio se venden 3 más. ¿Qué precio da la mayor recaudación? Datos: Recaudación: R = p × q (precio de uno por cuántos se venden). Punto medio entre dos números: su suma ÷ 2. Alternativas: A) S/ 13,5   B) S/ 8   C) S/ 27   D) S/ 19",
+      "respuesta": "D) S/ 19",
+      "pasos": [
+        "R = (27 − x)(33 + 3x) vale 0 en x = 27 y en x = −11; el punto medio es 8.",
+        "p = 27 − 8 = 19 soles.",
+        "Respuesta: S/ 19."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Con 54 m de malla se cerca un biohuerto rectangular, con lados de metros enteros. ¿Cuál es la mayor área que se puede encerrar? Datos: Área de un rectángulo: S = x × y (ancho por largo). Si dos partes suman un total fijo, su producto es mayor cuanto más se parecen. Alternativas: A) 729 m²   B) 182 m²   C) 182,25 m²   D) 50 m²",
+      "respuesta": "B) 182 m²",
+      "pasos": [
+        "Ancho y largo suman 27; los enteros más parecidos son 13 y 14.",
+        "S = 13 × 14 = 182 m².",
+        "Respuesta: 182 m²."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Se reparten 35 cuadernos entre 3 alumnos: cada uno recibe al menos 2 y no hay dos que reciban lo mismo. ¿Cuántos puede recibir, como máximo, el que más recibe? Datos: Todos distintos: no hay dos que reciban lo mismo. Alternativas: A) 31 cuadernos   B) 12 cuadernos   C) 30 cuadernos   D) 32 cuadernos   E) 33 cuadernos",
+      "respuesta": "C) 30 cuadernos",
+      "pasos": [
+        "Los otros 2 reciben lo menos posible, todos distinto: suman 5.",
+        "35 − 5 = 30.",
+        "Respuesta: 30 cuadernos."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se reparten 27 caramelos entre 4 niños, y cada uno recibe al menos 4. ¿Cuántos puede recibir, como máximo, uno de ellos? Datos: Cada uno recibe lo que dice el enunciado como mínimo. Alternativas: A) 11 caramelos   B) 23 caramelos   C) 7 caramelos   D) 15 caramelos",
+      "respuesta": "D) 15 caramelos",
+      "pasos": [
+        "Los otros 3 reciben lo mínimo, 4 cada uno.",
+        "27 − 3 × 4 = 15.",
+        "Respuesta: 15 caramelos."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un montacargas sube como máximo 180 kg por viaje. Hay que subir 23 sacos de arroz de 50 kg cada una, sin abrirlas. ¿Cuántos viajes hacen falta, como mínimo? Datos: N: lo que hay que llevar; c: lo que cabe entero en un viaje. Lo que cabe entero en un límite: el límite ÷ lo que pesa uno, sin la parte decimal. Redondear hacia arriba: pasar al entero siguiente si sobra algo (3,2 → 4). Alternativas: A) 8 viajes   B) 7,67 viajes   C) 6 viajes   D) 7 viajes",
+      "respuesta": "A) 8 viajes",
+      "pasos": [
+        "3 pesan 150 kg y 4 pesan 200 kg: suben 3 por viaje.",
+        "23 ÷ 3 ≈ 7,67: hacen falta 8 viajes.",
+        "Respuesta: 8 viajes."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "A S/ 37 cada pasaje se venden 345 pasajes, y por cada S/ 1 que sube el precio se venden 5 menos. ¿Qué precio da la mayor recaudación? Datos: Recaudación: R = p × q (precio de uno por cuántos se venden). Punto medio entre dos números: su suma ÷ 2. Alternativas: A) S/ 37   B) S/ 16   C) S/ 106   D) S/ 53",
+      "respuesta": "D) S/ 53",
+      "pasos": [
+        "R = (37 + x)(345 − 5x) vale 0 en x = −37 y en x = 69; el punto medio es 16.",
+        "p = 37 + 16 = 53 soles.",
+        "Respuesta: S/ 53."
+      ]
+    }
+  ]
+}

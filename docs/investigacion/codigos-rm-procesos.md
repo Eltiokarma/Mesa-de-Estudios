@@ -495,3 +495,32 @@ Propuesta: `docs/etapa10/propuesta-razonamiento-matematico.md`.
 
 En la prueba del curso, rm-30 (fracción del resto) y rm-31 (dos que trabajan juntos) usan RMP200, RMP201, RMP207, RMP208
 y RMP209.
+
+## Máximos y mínimos (teoría de la unidad y `rm-extremos` por idea, etapa 11, 2 dic 2026)
+
+Códigos nuevos de `contenido/teoria/razonamiento-matematico/maximos-y-minimos.js` y de la práctica `rm-extremos`
+(propuesta: `docs/etapa11/propuesta-razonamiento-matematico.md`). Todos son **hipótesis**: salen de las trampas que
+anotan los solucionarios de San Marcos de la unidad (25 preguntas en `docs/datos/admision-unmsm.csv`) y de la
+investigación de ChatGPT (`docs/investigacion/etapa11/breve/razonamiento-matematico.maximos-y-minimos.md`, errores X-COT,
+X-ENT, X-LAD y X-PER, también hipótesis). Que una trampa salga en un examen dice que el examen la pone, no cuántos caen.
+Reemplazan a los `RMT-MAX-2` a `RMT-MAX-16` de la teoría vieja. Se usan además `RMT-MAX-1` (parcial, ficha BM13: un
+candidato que cumple solo parte de las restricciones; aquí, contar solo los lugares y olvidar el límite de peso),
+RMP2, RMP50, RMP51, RMP53 y RMP54 con el sentido de su fila. En la práctica van con un sufijo (RMP218-cota…).
+
+| Código | Error | Trampa de origen | Respaldo |
+| --- | --- | --- | --- |
+| RMP218 | Dar por máximo o mínimo la cota de dividir (el peso total entre lo que aguanta, las casillas libres entre 2), aunque lo que se lleva no se parte o las piezas no encajan | UNMSM 2024-I p. 21, 2025-I p. 23, 2025-II p. 26 («dividir sin ver que las piezas no encajan»); X-COT | hipótesis |
+| RMP219 | Tomar ganar como tener más de la mitad de los votos | nueva | hipótesis |
+| RMP220 | Dividir el total entre las otras listas y olvidar a la ganadora | nueva | hipótesis |
+| RMP221 | Elegir el cuadrado aunque las partes que suman lo fijo no sean los dos lados (pared, mallas de adentro, precios distintos) | rm-11 de la prueba del curso; X-PER | hipótesis |
+| RMP222 | Alargar un lado para ganar área, o creer que una parte mayor da un producto mayor | X-LAD | hipótesis |
+| RMP223 | Dar el cambio de precio (la subida o la rebaja) y no el precio | UNMSM 2022 p. 19 | hipótesis |
+| RMP224 | Quedarse con lo que más crece (el precio que más vende, la rapidez de la pista vacía) y no con el producto | UNMSM 2027-I p. 30 | hipótesis |
+| RMP225 | Tomar un solo cero de la recaudación, o el precio al que ya nadie compra | nueva | hipótesis |
+| RMP226 | Contar casillas libres en vez de fichas | nueva | hipótesis |
+| RMP227 | Tocar el río (o el espejo) en el punto medio entre los pies | RMT-MAX-14 | hipótesis |
+| RMP228 | Ir derecho al río frente a un punto | RMT-MAX-15 | hipótesis |
+| RMP229 | Repartir la distancia en la proporción al revés | nueva | hipótesis |
+| RMP230 | Usar el perímetro entero como ancho más largo, o creer que con la suma fija el producto no cambia | X-PER | hipótesis |
+| RMP231 | Medir la recta de A a B, que no toca el río | RMT-MAX-16 | hipótesis |
+| RMP232 | Reflejar una sola vez cuando hay que tocar dos rectas | UNMSM 2025-I p. 25 | hipótesis |

@@ -1,0 +1,289 @@
+{
+  "plantilla": "rm-extremos",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 11 (2 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e11/rm/casos.py, Python): viajes, votos y repartos buscando el menor o el mayor valor que cumple; cercos y precios probando cada entero; fichas con un emparejamiento propio; caminos con una búsqueda en una grilla fina del punto de contacto. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "cota-y-caso"
+      },
+      "entrada": {
+        "idea": "cota-y-caso",
+        "tipo": "viajes",
+        "N": 91,
+        "c": 12
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "cota-y-caso"
+      },
+      "entrada": {
+        "idea": "cota-y-caso",
+        "tipo": "dos-limites",
+        "N": 34,
+        "cajas": 12,
+        "kg": 600,
+        "w": 90
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "idea": "cota-y-caso"
+      },
+      "entrada": {
+        "idea": "cota-y-caso",
+        "tipo": "peso",
+        "N": 25,
+        "kg": 180,
+        "w": 42.5
+      },
+      "esperado": {
+        "respuesta": 7
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "reparto-extremo"
+      },
+      "entrada": {
+        "idea": "reparto-extremo",
+        "tipo": "distintos",
+        "V": 46,
+        "k": 4,
+        "m": 1
+      },
+      "esperado": {
+        "respuesta": 40
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "reparto-extremo"
+      },
+      "entrada": {
+        "idea": "reparto-extremo",
+        "tipo": "minimo",
+        "V": 29,
+        "k": 4,
+        "m": 5
+      },
+      "esperado": {
+        "respuesta": 14
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "idea": "reparto-extremo"
+      },
+      "entrada": {
+        "idea": "reparto-extremo",
+        "tipo": "ganador",
+        "V": 222,
+        "k": 6
+      },
+      "esperado": {
+        "respuesta": 38
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "suma-fija"
+      },
+      "entrada": {
+        "idea": "suma-fija",
+        "tipo": "cuatro",
+        "P": 62
+      },
+      "esperado": {
+        "respuesta": 240
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "suma-fija"
+      },
+      "entrada": {
+        "idea": "suma-fija",
+        "tipo": "parcelas",
+        "P": 120,
+        "k": 3
+      },
+      "esperado": {
+        "respuesta": 450
+      }
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "idea": "suma-fija"
+      },
+      "entrada": {
+        "idea": "suma-fija",
+        "tipo": "pared",
+        "P": 48
+      },
+      "esperado": {
+        "respuesta": 288
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "precio-que-mas-recauda"
+      },
+      "entrada": {
+        "idea": "precio-que-mas-recauda",
+        "tipo": "recaudacion",
+        "p0": 23,
+        "q0": 180,
+        "k": 20
+      },
+      "esperado": {
+        "respuesta": 5120
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "precio-que-mas-recauda"
+      },
+      "entrada": {
+        "idea": "precio-que-mas-recauda",
+        "tipo": "rebaja",
+        "p0": 29,
+        "q0": 60,
+        "k": 4
+      },
+      "esperado": {
+        "respuesta": 22
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "idea": "precio-que-mas-recauda"
+      },
+      "entrada": {
+        "idea": "precio-que-mas-recauda",
+        "tipo": "subida",
+        "p0": 39,
+        "q0": 438,
+        "k": 6
+      },
+      "esperado": {
+        "respuesta": 56
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "encaje"
+      },
+      "entrada": {
+        "idea": "encaje",
+        "tipo": "impar",
+        "f": 5,
+        "c": 5
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "encaje"
+      },
+      "entrada": {
+        "idea": "encaje",
+        "tipo": "tres-esquinas",
+        "f": 6,
+        "c": 7
+      },
+      "esperado": {
+        "respuesta": 19
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "idea": "encaje"
+      },
+      "entrada": {
+        "idea": "encaje",
+        "tipo": "esquinas",
+        "f": 6,
+        "c": 8,
+        "lado": "opuestas"
+      },
+      "esperado": {
+        "respuesta": 22
+      }
+    },
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "idea": "reflejo"
+      },
+      "entrada": {
+        "idea": "reflejo",
+        "tipo": "dos-orillas",
+        "a": 10,
+        "b": 5,
+        "d": 60,
+        "w": 20
+      },
+      "esperado": {
+        "respuesta": 75
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "idea": "reflejo"
+      },
+      "entrada": {
+        "idea": "reflejo",
+        "tipo": "punto",
+        "a": 50,
+        "b": 40,
+        "d": 90
+      },
+      "esperado": {
+        "respuesta": 50
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "idea": "reflejo"
+      },
+      "entrada": {
+        "idea": "reflejo",
+        "tipo": "largo",
+        "a": 116,
+        "b": 34,
+        "d": 80
+      },
+      "esperado": {
+        "respuesta": 170
+      }
+    }
+  ]
+}

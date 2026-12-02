@@ -166,16 +166,18 @@
       "id": "razonamiento-matematico.maximos-y-minimos",
       "nombre": "Máximos y mínimos",
       "temas": [
-        "Cantidad mínima de personas u objetos",
+        "Cantidad mínima de viajes y recipientes",
+        "Mínimo para ganar y máximo de uno",
+        "Área máxima con un perímetro fijo",
         "Precios máximos y mínimos",
-        "Regiones pintadas",
+        "Máximo de piezas que caben",
         "Recorridos mínimos con reflejos y simetrías"
       ],
       "universidades": {"unmsm": {"temas": [11]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["maximos-minimos", "rm-planteo", "rm-diofanticas", "rm-fichas"],
+      "plantillas": ["rm-extremos", "maximos-minimos", "rm-planteo", "rm-diofanticas", "rm-fichas"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

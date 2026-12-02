@@ -6,7 +6,7 @@
     "razonamiento-matematico.maximos-y-minimos",
     "razonamiento-matematico.planteo-de-ecuaciones"
   ],
-  "rehacer": ["razonamiento-matematico.planteo-de-ecuaciones"],
+  "rehacer": ["razonamiento-matematico.planteo-de-ecuaciones", "razonamiento-matematico.maximos-y-minimos"],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",
