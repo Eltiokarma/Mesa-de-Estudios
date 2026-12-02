@@ -6,7 +6,7 @@
   "informes": [
     "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
   ],
-  "nota": "Diez pares. Desde el 18 nov (docs/etapa4/decisiones.md, Las cuatro operaciones), dos son de Las cuatro operaciones: la resta con ceros (ari-17, de la escena, que salió de la reserva) y las cifras ocultas en una resta (ari-30, de la práctica operaciones-cifras, como San Marcos 2022 y 2024-I). El resto por exceso (ari-18) y el complemento (ari-29) quedan en la reserva, con sus verificadores. Para quedar en diez, el segundo par de porcentajes (ari-04) y el de MCD y MCM (fr-02) pasaron a la reserva sin cambios; regla de tres y sucesiones conservan sus dos pares. Los precios están fuera de la lista del generador de porcentajes, para que ningún ítem salga igual en la práctica. Divisibilidad (19 nov) no entra en los diez: sus dos pares, el conteo de múltiplos en un tramo (ari-31) y la cifra oculta con 9 (ari-32), de la práctica divisibilidad-restos, quedan en la reserva con sus verificadores. Números primos y divisores (19 nov) tampoco entra: sus dos pares, la cantidad de divisores (ari-33) y las fracciones irreductibles con la función de Euler (ari-34), de la práctica primos-divisores, quedan en la reserva con sus verificadores. MCD y MCM (19 nov) tampoco entra: sus dos pares, el mismo resto con dos divisores (ari-35) y los múltiplos de uno o de otro (ari-36), de la práctica mcd-mcm, quedan en la reserva con sus verificadores. Números racionales (19 nov, etapa 8) tampoco entra (fr-01, la suma de fracciones, ya está en las formas): sus dos pares, lo que queda tras dos ventas (ari-37) y la generatriz de un periódico mixto (ari-38), de la práctica racionales, quedan en la reserva con sus verificadores. Potenciación y radicación (26 nov, etapa 9) tampoco entra: sus dos pares nuevos, el mayor número con raíz entera k (ari-39) y el número desde sus dos residuos (ari-40), de la práctica potencias-raices, quedan en la reserva con sus verificadores, junto a ari-19 y ari-20.",
+  "nota": "Diez pares. Desde el 18 nov (docs/etapa4/decisiones.md, Las cuatro operaciones), dos son de Las cuatro operaciones: la resta con ceros (ari-17, de la escena, que salió de la reserva) y las cifras ocultas en una resta (ari-30, de la práctica operaciones-cifras, como San Marcos 2022 y 2024-I). El resto por exceso (ari-18) y el complemento (ari-29) quedan en la reserva, con sus verificadores. Para quedar en diez, el segundo par de porcentajes (ari-04) y el de MCD y MCM (fr-02) pasaron a la reserva sin cambios; regla de tres y sucesiones conservan sus dos pares. Los precios están fuera de la lista del generador de porcentajes, para que ningún ítem salga igual en la práctica. Divisibilidad (19 nov) no entra en los diez: sus dos pares, el conteo de múltiplos en un tramo (ari-31) y la cifra oculta con 9 (ari-32), de la práctica divisibilidad-restos, quedan en la reserva con sus verificadores. Números primos y divisores (19 nov) tampoco entra: sus dos pares, la cantidad de divisores (ari-33) y las fracciones irreductibles con la función de Euler (ari-34), de la práctica primos-divisores, quedan en la reserva con sus verificadores. MCD y MCM (19 nov) tampoco entra: sus dos pares, el mismo resto con dos divisores (ari-35) y los múltiplos de uno o de otro (ari-36), de la práctica mcd-mcm, quedan en la reserva con sus verificadores. Números racionales (19 nov, etapa 8) tampoco entra (fr-01, la suma de fracciones, ya está en las formas): sus dos pares, lo que queda tras dos ventas (ari-37) y la generatriz de un periódico mixto (ari-38), de la práctica racionales, quedan en la reserva con sus verificadores. Potenciación y radicación (26 nov, etapa 9) tampoco entra: sus dos pares nuevos, el mayor número con raíz entera k (ari-39) y el número desde sus dos residuos (ari-40), de la práctica potencias-raices, quedan en la reserva con sus verificadores, junto a ari-19 y ari-20. Razonamiento numérico (1 dic, etapa 11) tampoco entra: sus dos pares nuevos, el puntaje con respuestas que restan (ari-43) y AB + BA (ari-44), de la práctica razonamiento-numerico-ideas, quedan en la reserva con sus verificadores, junto a ari-27 y ari-28.",
   "errores": {
     "suma-descuentos": {
       "respaldo": "parcial",
@@ -458,6 +458,30 @@
     "segundo-orden-n-en-vez-de-n-menos-1": {
       "respaldo": "hipotesis",
       "describe": "Usa n y n − 1 en vez de n − 1 y n − 2 en la fórmula (AT-NMENOS1)"
+    },
+    "puntaje-solo-lo-que-da": {
+      "respaldo": "hipotesis",
+      "describe": "Divide lo que falta solo entre lo que da una correcta, sin lo que quita la incorrecta (RN-CANJE)"
+    },
+    "puntaje-resta-lo-que-quita": {
+      "respaldo": "hipotesis",
+      "describe": "Resta lo que quita la incorrecta de lo que da la correcta, en vez de sumarlo (RN-RESTA)"
+    },
+    "da-las-correctas": {
+      "respaldo": "hipotesis",
+      "describe": "Resuelve bien y da las correctas cuando se piden las incorrectas (RN-OTRO)"
+    },
+    "olvida-la-llevada": {
+      "respaldo": "hipotesis",
+      "describe": "Toma la cifra de las unidades sin ver que la columna lleva (RN-LLEVADA)"
+    },
+    "reparte-en-iguales": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte el resultado en dos como si AB y BA fueran iguales (RN-IGUALES)"
+    },
+    "suma-las-cifras": {
+      "respaldo": "parcial",
+      "describe": "Suma las cifras del resultado, los números a la vista (RN-TODO; Minedu-UMC, transferencia)"
     }
   },
   "pares": [
@@ -2986,6 +3010,138 @@
             "texto": "140",
             "valor": 140,
             "error": "segundo-orden-lineal"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-43",
+      "plantilla": "razonamiento-numerico-ideas",
+      "unidad": "aritmetica.razonamiento-numerico",
+      "nombreUnidad": "Problemas de razonamiento numérico",
+      "mide": "Falsa suposición con puntos que se restan: cada correcta que pasa a incorrecta cuesta lo que daba más lo que quita",
+      "A": {
+        "enunciado": "En un concurso escolar de 40 preguntas, cada acierto da 4 puntos y cada error resta 1. María contestó todo y obtuvo 100 puntos. ¿En cuántas se equivocó?",
+        "datos": {
+          "n": 40,
+          "p": 4,
+          "q": 1,
+          "P": 100
+        },
+        "opciones": [
+          {
+            "texto": "15",
+            "valor": 15,
+            "error": "puntaje-solo-lo-que-da"
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "correcta": true
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "puntaje-resta-lo-que-quita"
+          },
+          {
+            "texto": "28",
+            "valor": 28,
+            "error": "da-las-correctas"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una prueba de 40 preguntas, cada acierto da 5 puntos y cada error resta 1. Jorge contestó todo y obtuvo 140 puntos. ¿En cuántas se equivocó?",
+        "datos": {
+          "n": 40,
+          "p": 5,
+          "q": 1,
+          "P": 140
+        },
+        "opciones": [
+          {
+            "texto": "10",
+            "valor": 10,
+            "correcta": true
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "error": "da-las-correctas"
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "error": "puntaje-solo-lo-que-da"
+          },
+          {
+            "texto": "15",
+            "valor": 15,
+            "error": "puntaje-resta-lo-que-quita"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-44",
+      "plantilla": "razonamiento-numerico-ideas",
+      "unidad": "aritmetica.razonamiento-numerico",
+      "nombreUnidad": "Problemas de razonamiento numérico",
+      "mide": "Criptoaritmética: AB + BA = 11 × (A + B), con la llevada de la columna de las unidades",
+      "A": {
+        "enunciado": "En la pizarra dice AB + BA = 154, con A y B cifras. ¿Cuánto vale A + B?",
+        "datos": {
+          "S": 154
+        },
+        "opciones": [
+          {
+            "texto": "4",
+            "valor": 4,
+            "error": "olvida-la-llevada"
+          },
+          {
+            "texto": "77",
+            "valor": 77,
+            "error": "reparte-en-iguales"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "correcta": true
+          },
+          {
+            "texto": "10",
+            "valor": 10,
+            "error": "suma-las-cifras"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En la pizarra dice AB + BA = 176, con A y B cifras. ¿Cuánto vale A + B?",
+        "datos": {
+          "S": 176
+        },
+        "opciones": [
+          {
+            "texto": "88",
+            "valor": 88,
+            "error": "reparte-en-iguales"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "error": "suma-las-cifras"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "olvida-la-llevada"
+          },
+          {
+            "texto": "16",
+            "valor": 16,
+            "correcta": true
           }
         ]
       }

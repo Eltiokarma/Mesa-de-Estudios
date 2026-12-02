@@ -546,12 +546,11 @@
       "nombre": "Problemas de razonamiento numérico",
       "temas": [
         "Falsa suposición",
+        "Puntaje con respuestas que restan",
         "Método regresivo",
-        "Móviles",
-        "Edades",
+        "Juegos con el total fijo",
         "Criptoaritmética",
-        "Suficiencia de datos",
-        "Distribuciones numéricas"
+        "Suficiencia de datos"
       ],
       "universidades": {
         "uni": {
@@ -563,8 +562,8 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["aritmetica.cuatro-operaciones"],
-      "plantillas": ["razonamiento-numerico"],
-      "investigacion": null
+      "plantillas": ["razonamiento-numerico-ideas", "razonamiento-numerico"],
+      "investigacion": "docs/investigacion/etapa11/aritmetica.razonamiento-numerico.md"
     }
   ]
 }

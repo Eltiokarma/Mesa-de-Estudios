@@ -1,0 +1,95 @@
+{
+  "titulo": "Razonamiento numérico: suponer, deshacer, cifras con letras y datos que alcanzan: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un simulacro tiene 31 preguntas; cada correcta suma 3 puntos y cada incorrecta quita 1. Ana respondió todas y sacó 57 puntos. ¿Cuántas respondió mal? Datos: Cada correcta suma 3 puntos y cada incorrecta quita 1. Alternativas: A) 9   B) 18   C) 22   D) 12",
+      "respuesta": "A) 9",
+      "pasos": [
+        "Respondió 31; todas bien darían 93 y faltan 36.",
+        "Cada error cuesta 3 + 1 = 4: x = 36 ÷ 4 = 9.",
+        "Respuesta: 9."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En una alcancía con monedas de S/ 2 y de S/ 5, los soles son 27 más que el doble de las monedas. ¿Cuántas son monedas de S/ 5? Datos: Las monedas valen S/ 2 y S/ 5. Alternativas: A) 54   B) 29   C) 9   D) 27",
+      "respuesta": "C) 9",
+      "pasos": [
+        "El doble es lo que darían todos del primer tipo; el exceso lo suman los canjes.",
+        "x = 27 ÷ (5 − 2) = 9.",
+        "Respuesta: 9."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Rosa tenía algo de dinero: recibió S/ 10, gastó S/ 8 y le dieron otro tanto. Al final le quedaron S/ 20. ¿Cuánto tenía al inicio? Datos: x: lo que había (o el número que se pensó) al inicio. Lo contrario de sumar es restar, y lo contrario de multiplicar es dividir. «Otro tanto» es lo mismo que ya tenía: lo que tenía pasa a ser el doble. Alternativas: A) S/ 9   B) S/ 42   C) S/ 38   D) S/ 10   E) S/ 8",
+      "respuesta": "E) S/ 8",
+      "pasos": [
+        "Del último paso al primero: ÷ 2, + 8, − 10.",
+        "Desde 20 se llega a 8.",
+        "Respuesta: S/ 8."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Rosa tenía algo de dinero: le dieron otro tanto, gastó S/ 11 y le dieron el doble de lo que tenía. Al final le quedaron S/ 99. ¿Cuánto tenía al inicio? Datos: x: lo que había (o el número que se pensó) al inicio. Lo contrario de sumar es restar, y lo contrario de multiplicar es dividir. «Otro tanto» es lo mismo que ya tenía: lo que tenía pasa a ser el doble. Si le dan el doble de lo que tiene, a lo que tenía se suma el doble: queda el triple. Alternativas: A) S/ 33   B) S/ 22   C) S/ 572   D) S/ 616",
+      "respuesta": "B) S/ 22",
+      "pasos": [
+        "Del último paso al primero: ÷ 3, + 11, ÷ 2.",
+        "Desde 99 se llega a 22.",
+        "Respuesta: S/ 22."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Rosa tenía algo de dinero: le dieron otro tanto y gastó S/ 2. Al final le quedaron S/ 16. ¿Cuánto tenía al inicio? Datos: x: lo que había (o el número que se pensó) al inicio. Lo contrario de sumar es restar, y lo contrario de multiplicar es dividir. «Otro tanto» es lo mismo que ya tenía: lo que tenía pasa a ser el doble. Alternativas: A) S/ 36   B) S/ 18   C) S/ 9   D) S/ 28   E) S/ 10",
+      "respuesta": "C) S/ 9",
+      "pasos": [
+        "Del último paso al primero: + 2, ÷ 2.",
+        "Desde 16 se llega a 9.",
+        "Respuesta: S/ 9."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En una cochera hay 33 vehículos, entre motos y mototaxis, y entre todos tienen 96 ruedas. ¿Cuántos son mototaxis? Datos: Una moto tiene 2 ruedas y un mototaxi, 3. Alternativas: A) 3   B) 30   C) 32   D) 10",
+      "respuesta": "B) 30",
+      "pasos": [
+        "Si todos fueran motos, sumarían 66; faltan 30.",
+        "Cada canje suma 3 − 2 = 1: x = 30 ÷ 1 = 30.",
+        "Respuesta: 30."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Ana y Beto juegan 3 partidas de canicas. Pierden, en orden, Beto, Ana y Beto. Al final cada uno tiene 64. ¿Con cuántas empezó Ana? Datos: En cada partida, el que pierde le da al otro tantas canicas como el otro tiene. Ninguna canica entra al juego ni sale de él. Alternativas: A) 40 canicas   B) 88 canicas   C) 32 canicas   D) 64 canicas",
+      "respuesta": "A) 40 canicas",
+      "pasos": [
+        "El total, 128, es el mismo en cada fila.",
+        "De la última partida a la primera, Ana: 64 ← 32 ← 80 ← 40.",
+        "Respuesta: 40 canicas."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En la pizarra dice A + AA + AAA = 738, donde A es una cifra. ¿Cuánto vale A? Datos: Cada letra es una cifra de 0 a 9; letras distintas, cifras distintas; un número no empieza con 0. AB = 10 × A + B: A son las decenas y B, las unidades. AAA = 100 × A + 10 × A + A = 111 × A. Alternativas: A) 246   B) 18   C) 8   D) 6",
+      "respuesta": "D) 6",
+      "pasos": [
+        "A + AA + AAA es 123 veces A.",
+        "738 ÷ 123 = 6.",
+        "Respuesta: 6."
+      ]
+    }
+  ]
+}

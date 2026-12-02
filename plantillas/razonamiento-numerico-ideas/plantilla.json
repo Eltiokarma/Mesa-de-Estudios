@@ -1,0 +1,22 @@
+{
+  "id": "razonamiento-numerico-ideas",
+  "titulo": "Razonamiento numérico: suponer, deshacer, cifras con letras y datos que alcanzan",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.razonamiento-numerico"
+  ],
+  "temas": [
+    "Falsa suposición",
+    "Puntaje con respuestas que restan",
+    "Método regresivo",
+    "Juegos con el total fijo",
+    "Criptoaritmética",
+    "Suficiencia de datos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

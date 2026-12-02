@@ -1,0 +1,340 @@
+{
+  "plantilla": "razonamiento-numerico-ideas",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve. La respuesta es un número entero (cantidades, soles, canicas, cifras, casos).",
+  "verificacion": "Etapa 11 (1 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e11/aritmetica/casos.py, Python con fuerza bruta y fracciones exactas): en cada uno se probó todo valor posible y uno solo cumple el enunciado. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "falsa-suposicion"
+      },
+      "entrada": {
+        "idea": "falsa-suposicion",
+        "tipo": "barato",
+        "ctx": "corral",
+        "n": 35,
+        "t": 104
+      },
+      "esperado": {
+        "respuesta": 18
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "falsa-suposicion"
+      },
+      "entrada": {
+        "idea": "falsa-suposicion",
+        "tipo": "exceso",
+        "ctx": "corral",
+        "e": 12
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "idea": "falsa-suposicion"
+      },
+      "entrada": {
+        "idea": "falsa-suposicion",
+        "tipo": "caro",
+        "ctx": "feria",
+        "n": 24,
+        "t": 112
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "puntaje"
+      },
+      "entrada": {
+        "idea": "puntaje",
+        "tipo": "blancos",
+        "n": 28,
+        "b": 6,
+        "p": 4,
+        "q": 2,
+        "P": 46
+      },
+      "esperado": {
+        "respuesta": 7
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "puntaje"
+      },
+      "entrada": {
+        "idea": "puntaje",
+        "tipo": "incorrectas",
+        "n": 32,
+        "b": 0,
+        "p": 4,
+        "q": 2,
+        "P": 104
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "puntaje"
+      },
+      "entrada": {
+        "idea": "puntaje",
+        "tipo": "correctas",
+        "n": 58,
+        "b": 0,
+        "p": 10,
+        "q": 2,
+        "P": 340
+      },
+      "esperado": {
+        "respuesta": 38
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "regresivo"
+      },
+      "entrada": {
+        "idea": "regresivo",
+        "tipo": "doble",
+        "ops": [
+          [
+            "×",
+            3
+          ],
+          [
+            "−",
+            11
+          ],
+          [
+            "+",
+            15
+          ]
+        ],
+        "F": 58
+      },
+      "esperado": {
+        "respuesta": 18
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "regresivo"
+      },
+      "entrada": {
+        "idea": "regresivo",
+        "tipo": "monedero",
+        "ops": [
+          [
+            "×",
+            2
+          ],
+          [
+            "+",
+            35
+          ]
+        ],
+        "F": 67
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "regresivo"
+      },
+      "entrada": {
+        "idea": "regresivo",
+        "tipo": "piensa",
+        "ops": [
+          [
+            "×",
+            5
+          ],
+          [
+            "+",
+            7
+          ]
+        ],
+        "F": 62
+      },
+      "esperado": {
+        "respuesta": 11
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "rondas"
+      },
+      "entrada": {
+        "idea": "rondas",
+        "tipo": "tres-largo",
+        "perd": [
+          0,
+          2,
+          1
+        ],
+        "fin": [
+          24,
+          32,
+          8
+        ],
+        "pide": 1
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "rondas"
+      },
+      "entrada": {
+        "idea": "rondas",
+        "tipo": "dos",
+        "perd": [
+          0,
+          1,
+          0
+        ],
+        "fin": [
+          64,
+          64
+        ],
+        "pide": 0
+      },
+      "esperado": {
+        "respuesta": 88
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "rondas"
+      },
+      "entrada": {
+        "idea": "rondas",
+        "tipo": "tres",
+        "perd": [
+          0,
+          1
+        ],
+        "fin": [
+          4,
+          4,
+          4
+        ],
+        "pide": 2
+      },
+      "esperado": {
+        "respuesta": 1
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "criptoaritmetica"
+      },
+      "entrada": {
+        "idea": "criptoaritmetica",
+        "tipo": "aaa",
+        "S": 123
+      },
+      "esperado": {
+        "respuesta": 1
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "criptoaritmetica"
+      },
+      "entrada": {
+        "idea": "criptoaritmetica",
+        "tipo": "abba",
+        "S": 176
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": 7,
+      "opciones": {
+        "idea": "criptoaritmetica"
+      },
+      "entrada": {
+        "idea": "criptoaritmetica",
+        "tipo": "aaabbb",
+        "S": 1554
+      },
+      "esperado": {
+        "respuesta": 14
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "suficiencia"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "cuenta",
+        "S": 44
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "suficiencia"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "con-total",
+        "T": 55,
+        "m": 14
+      },
+      "esperado": {
+        "respuesta": 9
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "suficiencia"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "maneras",
+        "T": 45
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    }
+  ]
+}

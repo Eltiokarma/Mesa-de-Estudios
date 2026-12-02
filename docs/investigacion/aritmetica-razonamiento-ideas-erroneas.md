@@ -725,3 +725,41 @@ Tarjeta `er-nuevas` de la mesa del 1 dic (`docs/etapa9/delegado-mesa.md`, opció
 | `aritmetica.numeros-primos-y-divisores` | Idea 3 (`factorizacion`), «Ahora tú» tipo 4 | «La descomposición canónica de N es pᵅ × qᵝ. ¿Cuántos primos distintos dividen a N?» | Los primos de la descomposición. Los otros: `AT-FACT-TODOS` (la suma de los exponentes) y `AT-PRIMO-UNO` (cuenta el 1; código de la idea 1 de la misma unidad, porque ningún código de la idea 3 dice ese error) | `AT-OTRO-PRIMO` |
 
 **Notas.** BR15 no entró en `aritmetica.cuatro-operaciones`: esa unidad trabaja con enteros, y con enteros multiplicar sí agranda (salvo por 0 y 1), así que su regla no responde la pregunta. En racionales, la regla de la idea 3 sí la responde («1/3 de la mitad es 1/6»). La pregunta de juicio puro («¿cuál es mayor: 3/5 o 2/3 × 3/5?») se descartó porque sus otras opciones («son iguales», «no se puede saber») no tienen código en la idea.
+
+## Razonamiento numérico (1 dic, Etapa 11)
+
+Códigos de `aritmetica.razonamiento-numerico` (teoría) y de `plantillas/razonamiento-numerico-ideas` (práctica). Salen de
+la investigación de ChatGPT de la unidad (`docs/investigacion/etapa11/aritmetica.razonamiento-numerico.md`, §3, por
+verificar) y de diseño propio. Solo RN-CLAVE y RN-TODO tienen un texto primario (Minedu-UMC, guía ECE 2008, pp. 37–38:
+sumar por la palabra «más» y combinar todos los números a la vista, en primaria): aquí se usan por transferencia y quedan
+**parciales**. Los demás son **hipótesis** hasta tener datos de uso. Ninguno trae porcentaje.
+
+| Código | Qué hace el alumno | Ejemplo de la unidad | Respaldo |
+| --- | --- | --- | --- |
+| RN-OTRO | Resuelve bien y responde por el otro tipo o el otro jugador | 20 animales, 56 patas: «12 cuyes» (son las gallinas) | hipótesis |
+| RN-CANJE | Divide lo que falta entre el valor de uno, no entre lo que cambia cada canje | «16 ÷ 4 = 4 cuyes» | hipótesis |
+| RN-UNTIPO | Supone que todos son de un solo tipo y divide el total | «56 ÷ 4 = 14 cuyes» | hipótesis |
+| RN-MITAD | Reparte mitad y mitad | «10 cuyes» | hipótesis |
+| RN-RESTA | Resta lo que quita el error de lo que da el acierto (4 − 1) en vez de sumarlo | «60 ÷ 3 = 20 incorrectas» | hipótesis |
+| RN-BLANCO | Cuenta las preguntas en blanco como respondidas | N = 60 con 10 en blanco | hipótesis |
+| RN-ORD | Deshace los pasos en el orden de la historia | «20 ÷ 2 + 6 = 16» | hipótesis (ChatGPT, RN-ORD) |
+| RN-SIGN | Vuelve a hacer el paso en vez de deshacerlo | «(20 − 6) ÷ 2 = 7» | hipótesis (ChatGPT, RN-SIGN) |
+| RN-INVOP | Multiplica otra vez para deshacer una multiplicación | «(20 + 6) × 2 = 52» | hipótesis (ChatGPT, RN-INVOP) |
+| RN-UNPASO | Deshace solo el último paso | antes de la última partida: 10 | hipótesis |
+| RN-DOBLE | Toma «le dieron el doble de lo que tenía» como × 2 (es × 3) | 48 ÷ 2 = 24 | hipótesis |
+| RN-CONS | Cree que, como el total no cambia, nadie cambia | «empezó con 20» | hipótesis (ChatGPT, RN-CONS) |
+| RN-LLEVADA | Toma la columna de las unidades sin su llevada | AB + BA = 132: «A + B = 2» | hipótesis |
+| RN-IGUALES | Reparte el resultado como si los sumandos fueran iguales | 132 ÷ 2 = 66 | hipótesis |
+| RN-TODO | Suma o combina los números a la vista | 1 + 3 + 2 = 6 | **parcial** (Minedu-UMC, transferencia) |
+| RN-CLAVE | Suma porque el enunciado dice «más» | «18 más que el doble»: 18 + 2 | **parcial** (Minedu-UMC, transferencia) |
+| RN-UNICA | Encuentra un caso que cumple y lo cree único | S/ 23: «1 moneda de S/ 5» | hipótesis (ChatGPT, RN-UNICA) |
+| RN-PAR | Cree que con un total impar no se puede pagar con monedas de S/ 2 y S/ 5 | «ninguna: 23 es impar» | hipótesis |
+| RN-CERO | Cuenta (o deja de contar) el caso con 0 de una clase, o una cifra 0 | AB + BA = 99: cuenta 90 | hipótesis |
+| RN-ORDEN | Cuenta AB y BA como el mismo número | la mitad de los casos | hipótesis |
+| RN-DATO | Cree que falta un dato cuando los datos alcanzan | «patas: 18 más que el doble» sin cabezas | hipótesis (ChatGPT, RN-DATO) |
+| RN-GANANCIA, RN-NINGUNO | Solo en «En el mundo» (partida doble; ADN) | — | hipótesis |
+| RN-NOFIJO | No ve que un total que solo cambia de mano se conserva | «el debe y el haber casi nunca coinciden» (solo en «En el mundo», partida doble) | hipótesis |
+
+Descartados de la investigación de ChatGPT: RN-REF, RN-FABS y RN-REST (fracciones del resto: son de Planteo de ecuaciones
+y Números racionales), RN-LIN, RN-FIJO y RN-INV (proporcionalidad), RN-RESTO, RN-FRAC y RN-RESTSUM (división entera:
+Las cuatro operaciones), RN-MEDIA y RN-MAYOR (promedio ponderado: Mezclas y Estadística).
