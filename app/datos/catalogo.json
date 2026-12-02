@@ -2673,7 +2673,7 @@
        "acotados": "Acotado no es tener máximo",
        "tabla-operacion": "Una tabla se comprueba"
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -2859,6 +2859,7 @@
       "algebra.numeros-reales"
      ],
      "plantillas": [
+      "inecuaciones-practica",
       "grafica-perillas",
       "inecuaciones-planteo"
      ],
@@ -2866,16 +2867,18 @@
       "archivo": "/contenido/teoria/algebra/inecuaciones.js",
       "requiere": [
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/alg-limites.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
-       "lineales": "Un negativo voltea el sentido",
-       "cuadraticas": "La parábola decide los signos",
-       "puntos-criticos": "Raíz impar cambia, raíz par no",
-       "fraccionarias": "El denominador nunca entra"
+       "lineales": "Inecuación lineal",
+       "sistemas": "Dos condiciones a la vez",
+       "cuadraticas": "Inecuación cuadrática",
+       "puntos-criticos": "Puntos críticos",
+       "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 27
+      "terminos": 48
      }
     },
     {
@@ -2924,7 +2927,7 @@
        "radical-ecuacion": "Cuadrar trae candidatos de más",
        "radical-inecuacion": "Primero el dominio, después cuadrar"
       },
-      "terminos": 22
+      "terminos": 25
      }
     },
     {
@@ -3029,7 +3032,7 @@
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js"
     },
@@ -3199,7 +3202,7 @@
        "traslaciones": "Restar adentro corre a la derecha",
        "polinomial": "Raíces y extremos de un polinomio"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -3455,7 +3458,7 @@
        "rouche": "Rangos que deciden",
        "no-lineal": "Curvas que se cruzan"
       },
-      "terminos": 31
+      "terminos": 32
      }
     },
     {
@@ -10639,6 +10642,9 @@
     "/plantillas/grafica-perillas/index.html",
     "/plantillas/grafica-perillas/motor.js",
     "/plantillas/grafica-perillas/papel.json"
+   ],
+   "rehacer": [
+    "algebra.inecuaciones"
    ]
   },
   "gravitacion": {
@@ -10762,6 +10768,32 @@
    "archivos": [
     "/plantillas/inecuaciones-planteo/generador.js",
     "/plantillas/inecuaciones-planteo/papel.json"
+   ],
+   "rehacer": [
+    "algebra.inecuaciones"
+   ]
+  },
+  "inecuaciones-practica": {
+   "id": "inecuaciones-practica",
+   "titulo": "Inecuaciones",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.inecuaciones"
+   ],
+   "url": "#/practica/inecuaciones-practica",
+   "ideas": [
+    "lineales",
+    "sistemas",
+    "cuadraticas",
+    "puntos-criticos",
+    "fraccionarias"
+   ],
+   "papel": "/plantillas/inecuaciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/inecuaciones-practica/generador.js",
+    "/plantillas/inecuaciones-practica/papel.json"
    ]
   },
   "interes": {

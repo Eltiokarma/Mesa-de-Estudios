@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 11 (1 dic): Inecuaciones conservó sus cuatro ids y sus Predice; en cuadraticas cambió el distractor `pm`
+    // (repetía otro conjunto), así que esa predicción sin huella se vuelve a preguntar, y sumó `sistemas`
+    // (docs/etapa11/propuesta-algebra.md, decisión 4). Quien terminó las cuatro de antes conserva «Ya la estudié».
+    { u: 'algebra.inecuaciones', p: 'prediccionIN', e: 'estudiadaIN',
+      cambian: ['cuadraticas'], antes: ['lineales', 'cuadraticas', 'puntos-criticos', 'fraccionarias'] },
     // Etapa 11 (1 dic): Movimiento armónico simple conservó sus cinco ids con otra Predice y sumó `resorte-vertical`
     // (docs/etapa11/propuesta-fisica.md). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda.
     { u: 'fisica.oscilaciones', p: 'prediccionOS', e: 'estudiadaOS',

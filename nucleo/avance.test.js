@@ -983,6 +983,21 @@ test('Etapa 11, Movimiento armónico simple rehecho: predicciones viejas borrada
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
 });
 
+// Etapa 11 (1 dic): Inecuaciones conservó sus cuatro ids, cambió el distractor `pm` de cuadraticas y sumó sistemas.
+test('Inecuaciones rehecha (etapa 11): solo la predicción de cuadraticas sin huella se borra; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'algebra.inecuaciones', antes = ['lineales', 'cuadraticas', 'puntos-criticos', 'fraccionarias'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-14' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  assert.equal(A.migrar(est), true);
+  assert.equal(est.estudiadaIN, 1);
+  assert.equal(est.teoria[U].ideas.cuadraticas.prediccion, undefined, 'cuadraticas: se vuelve a preguntar');
+  for (const i of ['lineales', 'puntos-criticos', 'fraccionarias']) assert.equal(est.teoria[U].ideas[i].prediccion, 'c', `${i}: la misma pregunta, se queda`);
+  assert.equal(est.marcadas[U], '2026-11-14');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { lineales: { hecha: true, prediccion: 'c' } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 1 dic (etapa 11): Funciones trigonométricas conservó sus cinco ids con otra Predice y sumó rango-tramo.
 test('Etapa 11, Funciones trigonométricas rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'trigonometria.funciones-trigonometricas';

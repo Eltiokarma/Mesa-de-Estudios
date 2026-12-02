@@ -360,6 +360,30 @@
     "TAL-PRODUCTO-cruza-suma-y-producto": {
      "respaldo": "hipotesis",
      "describe": "Cruza la suma y el producto al armar la ecuación"
+    },
+    "TAL-BORDE-cuenta-un-borde-que-no-entra": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta un borde de desigualdad estricta, que no entra"
+    },
+    "TAL-BORDE-deja-fuera-un-borde-que-entra": {
+     "respaldo": "hipotesis",
+     "describe": "Deja fuera un borde con ≤ o ≥, que sí entra"
+    },
+    "TAL-UNA-CONDICION-resuelve-una-sola": {
+     "respaldo": "hipotesis",
+     "describe": "Resuelve una sola de las dos inecuaciones del sistema"
+    },
+    "TAL-BORDE-acepta-delta-cero": {
+     "respaldo": "hipotesis",
+     "describe": "Acepta Δ = 0, donde el trinomio vale 0 en un punto"
+    },
+    "TAL-OLVIDA-4-delta-sin-el-4": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula Δ como b² − c, sin el 4"
+    },
+    "TAL-DOS-A-usa-2ac": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula Δ con 2ac en vez de 4ac"
     }
    },
    "pares": [

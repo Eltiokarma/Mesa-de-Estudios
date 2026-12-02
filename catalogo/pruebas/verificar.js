@@ -922,6 +922,20 @@ const V = {
     const [l, w] = lados[0], ec = (s, p, signo = '−') => `x² ${signo} ${s}x + ${p} = 0`;
     return { correcta: ec(l + w, l * w), errores: { 'TAL-PERIMETRO-usa-el-perimetro': ec(d.P, d.A), 'TAL-SIGNO-SUMA-signo-de-la-suma': ec(l + w, l * w, '+'), 'TAL-PRODUCTO-cruza-suma-y-producto': ec(l * w, l + w) } }; },
 
+  // in-01 e in-02 (reserva, 1 dic, etapa 11 de álgebra: «Inecuaciones»; las formas ya tienen 10 pares). La plantilla
+  // inecuaciones-practica no tiene motor: se rehace aquí probando enteros uno por uno. in-01: los enteros que cumplen
+  // a·x + b rel c en las dos condiciones; los errores cambian el borde estricto por uno con igual o al revés. in-02: el
+  // menor entero k con x² + bx + k > 0 en todo x (se prueba en una grilla fina y en el vértice −b/2).
+  'in-01': d => { const R = { '<': (u, w) => u < w, '>': (u, w) => u > w, '≤': (u, w) => u <= w, '≥': (u, w) => u >= w };
+    const OTRA = { '<': '≤', '≤': '<', '>': '≥', '≥': '>' }, est = r => r === '<' || r === '>';
+    const cuenta = (A, B) => { let n = 0; for (let x = -200; x <= 200; x++) if (R[A[3]](A[0] * x + A[1], A[2]) && R[B[3]](B[0] * x + B[1], B[2])) n++; return n; };
+    const cambia = (C, quiere) => (est(C[3]) === quiere ? [C[0], C[1], C[2], OTRA[C[3]]] : C);
+    return { correcta: cuenta(d.A, d.B), errores: { 'TAL-BORDE-cuenta-un-borde-que-no-entra': cuenta(cambia(d.A, true), cambia(d.B, true)),
+      'TAL-BORDE-deja-fuera-un-borde-que-entra': cuenta(cambia(d.A, false), cambia(d.B, false)), 'TAL-UNA-CONDICION-resuelve-una-sola': 'infinitos' } }; },
+  'in-02': d => { const positivo = k => { if (!(-d.b / 2 * (-d.b / 2) + d.b * (-d.b / 2) + k > 0)) return false; for (let i = -2000; i <= 2000; i++) { const x = i / 40; if (!(x * x + d.b * x + k > 0)) return false; } return true; };
+    let k = -50; while (!positivo(k)) k++;
+    return { correcta: k, errores: { 'TAL-BORDE-acepta-delta-cero': d.b * d.b / 4 % 1 === 0 ? d.b * d.b / 4 : Math.floor(d.b * d.b / 4),
+      'TAL-OLVIDA-4-delta-sin-el-4': d.b * d.b + 1, 'TAL-DOS-A-usa-2ac': Math.floor(d.b * d.b / 2) + 1 } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
