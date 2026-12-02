@@ -811,6 +811,25 @@ test('Etapa 9, Cohesión y coherencia rehecha: predicciones viejas sin huella bo
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
 
+// 2 dic (etapa 11): Eliminación de oraciones, rehecha con sus tres ids y otra Predice en cada uno; sumó tapar-y-releer y sin-criterio.
+test('Etapa 11, Eliminación de oraciones rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.eliminacion-de-oraciones';
+  const IDS = ['redundancia', 'impertinencia', 'incompatibilidad'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-14' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.impertinencia.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionEO, 1);
+  assert.equal(est.estudiadaEO, 1);
+  assert.equal(est.teoria[U].ideas.redundancia.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas.incompatibilidad.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas.impertinencia.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-14', 'terminó las tres de antes');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { redundancia: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 1 dic (etapa 10): Plan de redacción, rehecha con sus tres ids y otra Predice en cada uno; sumó cierre y descartar-ordenes.
 test('Etapa 10, Plan de redacción rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
   const U = 'razonamiento-verbal.plan-de-redaccion';

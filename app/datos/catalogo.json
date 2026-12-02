@@ -7532,7 +7532,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7580,7 +7580,7 @@
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
       },
-      "terminos": 30
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/analogias.js"
     },
@@ -7671,7 +7671,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 29
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
@@ -7690,26 +7690,30 @@
        ]
       }
      },
-     "potencial_visual": "bajo",
+     "potencial_visual": "medio",
      "grado": 3,
      "requiere": [
+      "razonamiento-verbal.plan-de-redaccion",
       "razonamiento-verbal.tema-e-idea-principal"
      ],
      "plantillas": [
+      "eliminacion-oraciones",
       "lectura-verbal"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/eliminacion-de-oraciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
+       "impertinencia": "Lo que se sale del tema",
        "redundancia": "Lo que repite sin aportar",
-       "impertinencia": "Lo que habla de otro asunto",
-       "incompatibilidad": "Contradecir no es contrastar"
+       "incompatibilidad": "Lo que contradice al texto",
+       "tapar-y-releer": "Lo que no se puede quitar",
+       "sin-criterio": "Elegir sin que digan el criterio"
       },
-      "terminos": 19
+      "terminos": 31
      }
     },
     {
@@ -7891,7 +7895,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 37
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -7935,7 +7939,7 @@
        "parafrasis": "Parafrasear no es inferir",
        "sintesis": "Sintetizar sin borrar diferencias"
       },
-      "terminos": 28
+      "terminos": 30
      }
     },
     {
@@ -8023,7 +8027,7 @@
        "implicito": "Lo que se dice sin decir",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 22
+      "terminos": 23
      }
     },
     {
@@ -9571,6 +9575,29 @@
     "/plantillas/electrostatica/index.html",
     "/plantillas/electrostatica/motor.js",
     "/plantillas/electrostatica/papel.json"
+   ]
+  },
+  "eliminacion-oraciones": {
+   "id": "eliminacion-oraciones",
+   "titulo": "Eliminación de oraciones: lo que se sale del tema, lo que repite, lo que contradice, lo que no se puede quitar y elegir sin criterio",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.eliminacion-de-oraciones"
+   ],
+   "url": "#/practica/eliminacion-oraciones",
+   "ideas": [
+    "impertinencia",
+    "redundancia",
+    "incompatibilidad",
+    "tapar-y-releer",
+    "sin-criterio"
+   ],
+   "papel": "/plantillas/eliminacion-oraciones/papel.json",
+   "archivos": [
+    "/plantillas/eliminacion-oraciones/generador.js",
+    "/plantillas/eliminacion-oraciones/papel.json"
    ]
   },
   "energia": {
