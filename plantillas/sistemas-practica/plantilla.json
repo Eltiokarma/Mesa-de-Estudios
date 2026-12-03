@@ -1,0 +1,22 @@
+{
+  "id": "sistemas-practica",
+  "titulo": "Sistemas de ecuaciones",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.sistemas-de-ecuaciones"
+  ],
+  "temas": [
+    "Sistemas lineales 2x2 e interpretación gráfica",
+    "Sistemas 3x3",
+    "Regla de Cramer",
+    "Método de Gauss",
+    "Compatibilidad: Rouché-Frobenius",
+    "Sistemas no lineales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

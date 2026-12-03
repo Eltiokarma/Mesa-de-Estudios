@@ -7,7 +7,7 @@
     "algebra.sistemas-de-ecuaciones",
     "razonamiento-matematico.planteo-de-ecuaciones"
   ],
-  "rehacer": ["algebra.ecuaciones-lineales-y-cuadraticas", "razonamiento-matematico.planteo-de-ecuaciones"],
+  "rehacer": ["algebra.ecuaciones-lineales-y-cuadraticas", "razonamiento-matematico.planteo-de-ecuaciones", "algebra.sistemas-de-ecuaciones"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

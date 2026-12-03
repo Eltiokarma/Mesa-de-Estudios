@@ -1,0 +1,247 @@
+{
+  "plantilla": "sistemas-practica",
+  "nota": "Un caso por tipo (24 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Script aparte (3 dic 2026, scratchpad de la sesión, e13/algebra/camino.js): con los números del problema resuelve cada sistema por sustitución (no por Cramer), clasifica por proporciones, cuenta los pares enteros que cumplen las dos ecuaciones en una grilla, prueba cada fila en tres puntos y se queda con la única alternativa que cumple; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "dos-rectas",
+        "tipo": "comprobar"
+      },
+      "esperado": {
+        "texto": "(4; −1)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "dos-rectas",
+        "tipo": "en-la-recta"
+      },
+      "esperado": {
+        "texto": "−5"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "dos-rectas",
+        "tipo": "plantear"
+      },
+      "esperado": {
+        "texto": "4x + 2y = 16 ; x = y + 1"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "dos-rectas",
+        "tipo": "hallar-coeficientes"
+      },
+      "esperado": {
+        "texto": "1"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "reduccion",
+        "tipo": "reducir"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "reduccion",
+        "tipo": "sustituir"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "reduccion",
+        "tipo": "multiplicar-ambas"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "reduccion",
+        "tipo": "planteo-2x2"
+      },
+      "esperado": {
+        "texto": "37"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "cramer",
+        "tipo": "delta"
+      },
+      "esperado": {
+        "texto": "18"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "cramer",
+        "tipo": "cramer-x"
+      },
+      "esperado": {
+        "texto": "−3"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "cramer",
+        "tipo": "cramer-y"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "cramer",
+        "tipo": "combinacion"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "rouche",
+        "tipo": "clasificar"
+      },
+      "esperado": {
+        "texto": "Infinitas soluciones"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "rouche",
+        "tipo": "ultima-fila"
+      },
+      "esperado": {
+        "texto": "0 = 0: infinitas soluciones"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "rouche",
+        "tipo": "k-ninguna"
+      },
+      "esperado": {
+        "texto": "−2"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "rouche",
+        "tipo": "k-infinitas"
+      },
+      "esperado": {
+        "texto": "−8"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "gauss",
+        "tipo": "terna"
+      },
+      "esperado": {
+        "texto": "(3; −1; 4)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "gauss",
+        "tipo": "escalonado"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "gauss",
+        "tipo": "eliminar-x"
+      },
+      "esperado": {
+        "texto": "7y − 5z = −28"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "gauss",
+        "tipo": "planteo-3x3"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "no-lineal",
+        "tipo": "suma-producto"
+      },
+      "esperado": {
+        "texto": "(−3; −1) y (−1; −3)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "no-lineal",
+        "tipo": "recta-parabola"
+      },
+      "esperado": {
+        "texto": "(−2; 1) y (−1; −2)"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "no-lineal",
+        "tipo": "cuadrados"
+      },
+      "esperado": {
+        "texto": "14"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "no-lineal",
+        "tipo": "tangente"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    }
+  ]
+}
