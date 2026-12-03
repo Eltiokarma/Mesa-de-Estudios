@@ -1,0 +1,95 @@
+{
+  "titulo": "Elementos recreativos: dominó, dados y cerillas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Con cerillas se arma una cuadrícula de 5 × 8 cuadraditos. ¿Cuántos cuadrados de todo tamaño hay? Datos: Cada cerilla es un lado de un cuadradito; las de adentro son lado de dos. Cuadrados de todo tamaño: los cuadraditos y los que forman juntando varios. Alternativas: A) 40 cuadrados   B) 68 cuadrados   C) 93 cuadrados   D) 100 cuadrados   E) 41 cuadrados",
+      "respuesta": "D) 100 cuadrados",
+      "pasos": [
+        "Por tamaño, de los chicos a los grandes.",
+        "40 + 28 + 18 + 10 + 4 = 100 cuadrados.",
+        "Respuesta: 100 cuadrados."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un dado común empieza con el 4 arriba, el 5 al frente y el 1 a la derecha. Vuelca 25 veces hacia la derecha, en línea recta. ¿Qué número toca la mesa al final? Datos: Dado común: caras opuestas suman 7 (el 1 y el 6, el 2 y el 5, el 3 y el 4). Volcar: el dado pasa a la casilla vecina girando sobre una arista, sin resbalar. Alternativas: A) 3   B) 6   C) 4   D) 1",
+      "respuesta": "D) 1",
+      "pasos": [
+        "Arriba se repiten: 4, 6, 3, 1; 25 = 4 × 6 + 1.",
+        "Arriba el 6; abajo 7 − 6 = 1.",
+        "Respuesta: 1."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un dominó es doble 8. ¿Cuántas fichas suman 9 puntos entre sus dos mitades? Datos: Dominó doble n: una ficha por cada pareja de números del 0 al n, dobles incluidos. Una ficha girada es la misma: 2–5 y 5–2 son una sola ficha. Alternativas: A) 6 fichas   B) 8 fichas   C) 5 fichas   D) 4 fichas",
+      "respuesta": "D) 4 fichas",
+      "pasos": [
+        "Desde la mitad menor: 1–8, 2–7, 3–6, 4–5.",
+        "Son 4 fichas.",
+        "Respuesta: 4 fichas."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un dominó es doble 8. ¿Cuántas fichas suman 12 puntos entre sus dos mitades? Datos: Dominó doble n: una ficha por cada pareja de números del 0 al n, dobles incluidos. Una ficha girada es la misma: 2–5 y 5–2 son una sola ficha. Alternativas: A) 5 fichas   B) 7 fichas   C) 2 fichas   D) 3 fichas",
+      "respuesta": "D) 3 fichas",
+      "pasos": [
+        "Desde la mitad menor: 4–8, 5–7, 6–6.",
+        "Son 3 fichas.",
+        "Respuesta: 3 fichas."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Con cerillas se arma una cuadrícula de 5 × 6 cuadraditos. ¿Cuántos cuadrados de todo tamaño hay? Datos: Cada cerilla es un lado de un cuadradito; las de adentro son lado de dos. Cuadrados de todo tamaño: los cuadraditos y los que forman juntando varios. Alternativas: A) 50 cuadrados   B) 31 cuadrados   C) 71 cuadrados   D) 70 cuadrados   E) 30 cuadrados",
+      "respuesta": "D) 70 cuadrados",
+      "pasos": [
+        "Por tamaño, de los chicos a los grandes.",
+        "30 + 20 + 12 + 6 + 2 = 70 cuadrados.",
+        "Respuesta: 70 cuadrados."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Con cerillas se arma una cuadrícula de 2 × 3 cuadraditos. ¿Cuántas cerillas, como mínimo, hay que quitar para que no quede ningún cuadrado? Datos: Cada cerilla es un lado de un cuadradito; las de adentro son lado de dos. Un cuadrado se rompe si le falta una cerilla de su contorno. Alternativas: A) 8 cerillas   B) 3 cerillas   C) 4 cerillas   D) 6 cerillas   E) 5 cerillas",
+      "respuesta": "C) 4 cerillas",
+      "pasos": [
+        "Cada cerilla rompe a lo más dos de los 6 cuadraditos.",
+        "Con 3 siempre queda un cuadrado entero: hacen falta 4.",
+        "Respuesta: 4 cerillas."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un dominó es doble 8: sus números van del 0 al 8. ¿Cuántas fichas tiene? Datos: Dominó doble n: una ficha por cada pareja de números del 0 al n, dobles incluidos. Una ficha girada es la misma: 2–5 y 5–2 son una sola ficha. Alternativas: A) 81 fichas   B) 45 fichas   C) 36 fichas   D) 54 fichas",
+      "respuesta": "B) 45 fichas",
+      "pasos": [
+        "Por filas: 9 + 8 + … + 1.",
+        "9 × 10 ÷ 2 = 45 fichas.",
+        "Respuesta: 45 fichas."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Se apilan 3 dados comunes sobre la mesa. Se pueden girar. ¿Cuál es la mayor suma de puntos a la vista? Datos: Dado común: caras opuestas suman 7 (el 1 y el 6, el 2 y el 5, el 3 y el 4). Un dado común tiene 1 + 2 + 3 + 4 + 5 + 6 = 21 puntos. Cara tapada: la que toca la mesa, una pared u otro dado. Alternativas: A) 60   B) 43   C) 48   D) 15   E) 42",
+      "respuesta": "C) 48",
+      "pasos": [
+        "Cada dado de abajo tapa un par de opuestas: 7. El de arriba tapa solo su cara de abajo: lo menos, 1.",
+        "21 × 3 − 15 = 48.",
+        "Respuesta: 48."
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un papá y una mamá, de 80 kg cada uno, y sus hijos Juan y Lucía, de 40 kg cada uno, quieren cruzar un río en una canoa que soporta 80 kg como máximo. Todos saben remar y en cada cruce alguien tiene que remar. Cada cruce, de ida o de vuelta, es un viaje. ¿Cuántos viajes, como mínimo, se necesitan para que todos queden en la otra orilla?",
       "respuesta": "9 viajes.",
@@ -55,6 +56,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un campesino y su hija deben cruzar un río con un perro, un gato y un cuy. En la canoa caben 2 a la vez y solo reman el campesino y su hija. Si en una orilla no queda ninguna persona, el perro ataca al gato y el gato ataca al cuy. Cada cruce, de ida o de vuelta, es un viaje. ¿Cuántos viajes, como mínimo, se necesitan?",
       "respuesta": "7 viajes.",
@@ -115,6 +117,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "básico",
       "enunciado": "En un tablero de ajedrez de 8 × 8, un caballo está en la esquina a1. ¿Cuántos saltos, como mínimo, necesita para llegar a b2, la casilla vecina en diagonal?",
       "respuesta": "4 saltos.",
@@ -152,6 +155,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "En un tablero de 5 × 5 (columnas a a e, filas 1 a 5), un caballo está en a1 y debe llegar a e5 pasando antes por el centro, c3. ¿Cuántos saltos, como mínimo, necesita?",
       "respuesta": "8 saltos.",
@@ -195,6 +199,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "intermedio",
       "enunciado": "Una fila tiene 12 casillas numeradas del 1 al 12. Una ficha está en la casilla 1. En cada movimiento avanza exactamente 5 casillas o retrocede exactamente 3, sin salir de la fila. ¿Cuántos movimientos, como mínimo, necesita para llegar a la casilla 12?",
       "respuesta": "7 movimientos.",
@@ -225,6 +230,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un tubo acostado, abierto por sus dos extremos, tiene cuatro bolas en este orden, de izquierda a derecha: 2, 1, 4, 3. Un movimiento es sacar una bola por un extremo y dejarla en la mesa, o meter una bola de la mesa por un extremo. ¿Cuántos movimientos, como mínimo, hacen falta para que queden 1, 2, 3, 4?",
       "respuesta": "6 movimientos.",
@@ -263,6 +269,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un tubo de ensayo, cerrado por abajo, tiene cuatro bolas en este orden, de arriba hacia abajo: 1, 3, 2, 4. Solo se puede sacar la bola de arriba y dejarla en la mesa, o meter una bola de la mesa por arriba; cada cosa es un movimiento. ¿Cuántos movimientos, como mínimo, hacen falta para que queden 1, 2, 3, 4 de arriba hacia abajo?",
       "respuesta": "6 movimientos.",
@@ -301,6 +308,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Una fila de 8 casillas tiene tres fichas blancas, tres negras y dos casillas vacías al final: B B B N N N · ·. En cada movimiento se toman dos fichas que estén juntas y se llevan, sin cambiar su orden, a dos casillas vacías que estén juntas. ¿Cuántos movimientos, como mínimo, hacen falta para que las fichas queden en casillas seguidas, alternadas (da igual con qué color empiecen)?",
       "respuesta": "4 movimientos.",
@@ -331,6 +339,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Un recipiente alto, abierto por arriba (P), guarda 5 bolos numerados. De arriba hacia abajo están así: 2, 3, 5, 1, 4. En el costado hay dos bocas: Q, a la altura del 3.er lugar, y R, a la altura del 5.º (contando desde arriba). Una operación consiste en sacar el bolo que está a la altura de Q o de R e introducirlo enseguida por P, de modo que queda encima de todos; los bolos que estaban más arriba bajan un lugar y los de abajo no se mueven. ¿Cuántas operaciones, como mínimo, hacen falta para que los bolos queden, de arriba hacia abajo, 1, 2, 3, 4, 5?",
       "respuesta": "4 operaciones.",

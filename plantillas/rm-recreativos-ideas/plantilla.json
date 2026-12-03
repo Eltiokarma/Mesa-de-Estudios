@@ -1,0 +1,22 @@
+{
+  "id": "rm-recreativos-ideas",
+  "titulo": "Elementos recreativos: dominó, dados y cerillas",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.juegos-recreativos"
+  ],
+  "temas": [
+    "Dominó: fichas",
+    "Dominó: puntos",
+    "Dados: caras opuestas",
+    "Dados: lo que se ve",
+    "Dados que ruedan",
+    "Cerillas y cuadrados"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

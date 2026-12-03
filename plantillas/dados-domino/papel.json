@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "básico",
       "enunciado": "Tres dados están en fila sobre la mesa y un cuarto dado está encima del de en medio. Se retira el dado de encima y se ve que la cara de arriba del dado de en medio tiene 4 puntos. ¿Cuál es la mayor suma posible de los puntos de las tres caras que tocan la mesa?",
       "respuesta": "15 puntos.",
@@ -54,6 +55,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "intermedio",
       "enunciado": "Tres dados están en fila sobre una mesa, pegados entre sí y contra la pared del fondo. Desde donde miras ves la cara de arriba, la del frente y la de cada extremo libre. Las caras del frente tienen, de izquierda a derecha, 2, 5 y 3 puntos, pero no sabes cuántos puntos tienen las de arriba. ¿Cuál es la mayor suma posible de los puntos que no se ven?",
       "respuesta": "45 puntos.",
@@ -124,6 +126,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "intermedio",
       "enunciado": "Un dado está en una casilla con 4 puntos arriba, 2 puntos en la cara que te mira y 1 punto en la cara de la derecha. Rueda tres casillas a la derecha, después dos casillas hacia el fondo y por último una casilla a la izquierda. ¿Cuánto suman los puntos de la cara de arriba después del tercer vuelco y al final del recorrido?",
       "respuesta": "4 puntos (1 después del tercer vuelco y 3 al final).",
@@ -168,6 +171,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "Un dado con 1 punto arriba, 3 puntos en la cara que te mira y 5 en la de la derecha da vueltas a un circuito de seis casillas que forman un rectángulo de 3 × 2: rueda dos casillas a la derecha, una hacia el fondo, dos a la izquierda y una hacia el frente, y así vuelve a su casilla. ¿Qué cara queda arriba después de 100 vueltas?",
       "respuesta": "La de 1 punto.",
@@ -204,6 +208,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.rutas-y-visualizacion-espacial"],
       "nivel": "intermedio",
       "enunciado": "Un cubo tiene en sus caras 1, 2, 3, 4, 5 y 6 puntos, pero no es un dado normal. Se fotografía en tres posiciones, viendo la cara de arriba, la del frente y la de la derecha: (arriba 1, frente 2, derecha 4), (arriba 2, frente 3, derecha 4) y (arriba 5, frente 1, derecha 6). ¿Qué cara está opuesta a la de 4 puntos? En la tercera foto, ¿cuántos puntos tiene la cara que toca la mesa?",
       "respuesta": "La de 5 puntos; en la tercera foto toca la mesa la de 4.",
@@ -275,6 +280,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "De un juego de dominó del 0 al 6 se eligen tres fichas distintas, ninguna doble, y se ponen de pie. Las mitades de arriba suman el doble de puntos que las de abajo. ¿Cuál es la menor cantidad total de puntos que pueden tener las tres fichas?",
       "respuesta": "6 puntos.",
@@ -306,6 +312,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "Una cadena de dominó tiene cinco fichas en fila; las mitades que se tocan tienen los mismos puntos. Se ven la primera, 3|1, y la última, 6|4; las tres del medio están boca abajo. Las cinco fichas suman 35 puntos. ¿Cuál es la menor cantidad de puntos que puede tener la cuarta ficha?",
       "respuesta": "8 puntos.",
@@ -346,6 +353,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "intermedio",
       "enunciado": "Se lanza un dado tres veces y salen tres puntajes distintos cuya suma es un cubo perfecto. ¿Cuál es el mayor puntaje que pudo salir? Si en cambio se lanza cuatro veces (con o sin repetir) y la suma es un cuadrado perfecto o un cubo perfecto, ¿cuántos valores distintos puede tener la suma?",
       "respuesta": "5; la suma puede tomar 4 valores (4, 8, 9 y 16).",
@@ -396,6 +404,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "intermedio",
       "enunciado": "Rosa lanzó un dado 12 veces y siempre salió un puntaje impar. Si todas hubieran sido 5, habría sumado 60 puntos, pero sumó 42. El 1 salió tantas veces como el 3. ¿Cuántas veces salió el 5?",
       "respuesta": "6 veces.",
@@ -435,6 +444,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "Ana, Beto, Ciro y Dina lanzan un dado cada uno y sacan puntajes distintos; cada uno paga tantos soles como puntos sacó y entre los cuatro pagan 15 soles. El puntaje de Ana es primo y par, el de Beto es impar y el de Dina es mayor que el de Ciro. ¿Cuántos soles paga Dina?",
       "respuesta": "6 soles.",

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["aritmetica.probabilidades"],
       "nivel": "básico",
       "enunciado": "Se lanzan dos dados, uno rojo y uno azul. ¿Cuál es la probabilidad de que la suma sea 8?",
       "respuesta": "5/36.",
@@ -34,6 +35,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["aritmetica.probabilidades"],
       "nivel": "básico",
       "enunciado": "Se lanzan dos dados. ¿Cuál es la probabilidad de obtener al menos un 4?",
       "respuesta": "11/36.",
@@ -60,6 +62,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["aritmetica.probabilidades"],
       "nivel": "básico",
       "enunciado": "Se lanza una moneda tres veces. ¿Cuál es la probabilidad de obtener exactamente dos caras?",
       "respuesta": "3/8.",
@@ -91,6 +94,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "En un aula de 9 alumnos se elige una comisión de 4. a) ¿Cuántas comisiones distintas hay? b) ¿Y si los 4 tienen cargos distintos (presidente, secretario, tesorero y vocal)?",
       "respuesta": "a) 126; b) 3024.",
@@ -124,6 +128,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Un grupo tiene 5 mujeres y 4 hombres. ¿De cuántas maneras se puede formar un comité de 3 personas en el que haya al menos una mujer?",
       "respuesta": "80.",
@@ -164,6 +169,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Una clave tiene 4 dígitos (del 0 al 9). ¿Cuántas claves hay si los dígitos se pueden repetir? ¿Y si no se pueden repetir?",
       "respuesta": "10 000 con repetición y 5040 sin repetición.",
@@ -191,6 +197,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "Seis amigos se sientan alrededor de una mesa redonda. ¿De cuántas maneras pueden hacerlo? ¿Y si dos de ellos quieren sentarse juntos?",
       "respuesta": "120; con los dos juntos, 48.",
@@ -222,6 +229,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["aritmetica.analisis-combinatorio"],
       "nivel": "intermedio",
       "enunciado": "¿Cuántas palabras distintas (con o sin sentido) se pueden formar con todas las letras de MANZANA?",
       "respuesta": "420.",
@@ -245,6 +253,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["aritmetica.probabilidades"],
       "nivel": "avanzado",
       "enunciado": "Se lanzan dos dados y te dicen que la suma salió 8. ¿Cuál es la probabilidad de que uno de los dados sea un 3?",
       "respuesta": "2/5.",
@@ -278,6 +287,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["aritmetica.probabilidades"],
       "nivel": "avanzado",
       "enunciado": "Se lanzan tres dados. ¿Qué es más probable: que la suma sea 9 o que sea 10? Da las dos probabilidades.",
       "respuesta": "Es más probable 10: 27/216 = 1/8, frente a 25/216 para el 9.",

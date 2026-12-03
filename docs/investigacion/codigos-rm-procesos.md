@@ -554,3 +554,45 @@ RMP117 y RMP204 con el sentido de su fila. En la práctica van con un sufijo (RM
 | RMP247 | Sumar en vez de multiplicar por los resultados de cada pesada (o usar tres resultados donde hay dos) | nueva | hipótesis |
 | RMP248 | Revisar de una en una en vez de por grupos | nueva | hipótesis |
 | RMP249 | Redondear el tercio hacia abajo o repartir disparejo en la primera pesada | nueva | hipótesis |
+
+## Elementos recreativos (teoría de la unidad y `rm-recreativos-ideas` por idea, etapa 13, 3 dic 2026)
+
+Códigos nuevos de `contenido/teoria/razonamiento-matematico/juegos-recreativos.js` y de la práctica
+`rm-recreativos-ideas` (propuesta: `docs/etapa13/propuesta-razonamiento-matematico.md`). Todos son **hipótesis**: salen
+de las trampas de dominó, dados y cerillas de los exámenes de San Marcos y de la investigación de la unidad
+(`docs/investigacion/etapa13/razonamiento-matematico.juegos-recreativos.md`, también hipótesis). Se usan además RME10,
+RME11 y RME12 de `docs/investigacion/razonamiento-espacial-ideas-erroneas.md` con el sentido de su fila. En la práctica
+y en la prueba del curso van con un sufijo (RMP255-n-mas-uno…).
+
+| Código | Error | Trampa de origen | Respaldo |
+| --- | --- | --- | --- |
+| RMP250 | Contar las fichas sin los dobles, o sin la fila del número más alto | nueva | hipótesis |
+| RMP251 | Contar los dobles dos veces | nueva | hipótesis |
+| RMP252 | Olvidar el doble del número pedido (o contar las dos mitades como fichas) | nueva | hipótesis |
+| RMP253 | Agregar una ficha de más: el doble contado como dos, o fichas que no cumplen | nueva | hipótesis |
+| RMP254 | Contar fichas con un número que pasa del tope del juego | nueva | hipótesis |
+| RMP255 | Contar cada número n + 1 veces: olvidar que en su doble sale dos veces (o quitar los dobles) | rm-36 de la prueba del curso | hipótesis |
+| RMP256 | Sumar cada número una sola vez | rm-36 de la prueba del curso | hipótesis |
+| RMP257 | Sumar 1 a la resta del total menos lo visto | nueva | hipótesis |
+| RMP258 | Dar el total del juego en vez de la ficha que falta | nueva | hipótesis |
+| RMP259 | Dar la mitad de la ficha | nueva | hipótesis |
+| RMP260 | Contar 7 por cada dado de la pila, también la cara de arriba, que se ve | rm-37 de la prueba del curso | hipótesis |
+| RMP261 | Olvidar la cara tapada del dado de arriba (o dar la vecina de la resta) | rm-37 de la prueba del curso | hipótesis |
+| RMP262 | Sumar la cara de arriba en vez de su opuesta | rm-37 de la prueba del curso | hipótesis |
+| RMP263 | Dar 21 sin restar lo que se ve | nueva | hipótesis |
+| RMP264 | Contar dos veces un par de caras opuestas | nueva | hipótesis |
+| RMP265 | Dar el resto de dividir entre 7 en vez de restar de 7 por dado | nueva | hipótesis |
+| RMP266 | Quitar solo la cara que toca la mesa (olvidar la pared o el contacto entre dados) | nueva | hipótesis |
+| RMP267 | Contar 3 caras tapadas por dado en la fila, o tapar el 6 arriba al buscar el máximo | nueva | hipótesis |
+| RMP268 | Contar 7 tapado por dado, como si cada uno tapara un par de opuestas | nueva | hipótesis |
+| RMP269 | Dar lo tapado en vez de lo que queda a la vista | nueva | hipótesis |
+| RMP270 | Contar a la vista solo la cara de arriba | nueva | hipótesis |
+| RMP271 | Recorrer el ciclo del dado que rueda al revés | nueva | hipótesis |
+| RMP272 | Contar un vuelco de más | nueva | hipótesis |
+| RMP273 | Creer que el dado vuelve a empezar sin que el número de vuelcos sea múltiplo de 4 | nueva | hipótesis |
+| RMP274 | Confundir la cara de arriba con la de abajo | nueva | hipótesis |
+| RMP275 | Hacer solo los vuelcos al fondo, desde la posición inicial | nueva | hipótesis |
+| RMP276 | Hacer solo los vuelcos a la derecha | nueva | hipótesis |
+| RMP277 | Contar 4 cerillas por cuadradito, sin compartir las de adentro (o repetir una columna) | nueva | hipótesis |
+| RMP278 | Contar solo los cuadraditos (u olvidar los grandes), o solo el contorno, o las esquinas | nueva | hipótesis |
+| RMP279 | Quitar cerillas sin romper el cuadrado grande, o dejar un cuadradito entero | nueva | hipótesis |

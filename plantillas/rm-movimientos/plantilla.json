@@ -11,5 +11,6 @@
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",
-  "papel": "papel.json"
+  "papel": "papel.json",
+  "rehacer": ["razonamiento-matematico.juegos-recreativos"]
 }

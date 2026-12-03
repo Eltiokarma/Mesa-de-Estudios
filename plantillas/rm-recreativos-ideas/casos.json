@@ -1,0 +1,298 @@
+{
+  "plantilla": "rm-recreativos-ideas",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 13 (3 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e13/rm/casos.js con indep.js): fichas de dominó listadas una por una, dados con sus 24 posiciones y vuelcos uno por uno, cerillas probando todas las maneras de quitar 1, 2, 3… cerillas. 18/18 coinciden; también 1800 problemas más (300 por idea).",
+  "casos": [
+    {
+      "semilla": "caso-fichas-0",
+      "opciones": {
+        "idea": "domino"
+      },
+      "entrada": {
+        "idea": "domino",
+        "tipo": "fichas",
+        "n": 12
+      },
+      "esperado": {
+        "respuesta": 91
+      }
+    },
+    {
+      "semilla": "caso-con-numero-8",
+      "opciones": {
+        "idea": "domino"
+      },
+      "entrada": {
+        "idea": "domino",
+        "tipo": "con-numero",
+        "n": 12,
+        "q": 7
+      },
+      "esperado": {
+        "respuesta": 13
+      }
+    },
+    {
+      "semilla": "caso-suman-2",
+      "opciones": {
+        "idea": "domino"
+      },
+      "entrada": {
+        "idea": "domino",
+        "tipo": "suman",
+        "n": 10,
+        "S": 16
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-total-1",
+      "opciones": {
+        "idea": "puntos"
+      },
+      "entrada": {
+        "idea": "puntos",
+        "tipo": "total",
+        "n": 14
+      },
+      "esperado": {
+        "respuesta": 1680
+      }
+    },
+    {
+      "semilla": "caso-veces-2",
+      "opciones": {
+        "idea": "puntos"
+      },
+      "entrada": {
+        "idea": "puntos",
+        "tipo": "veces",
+        "n": 14,
+        "k": 8
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": "caso-escondida-0",
+      "opciones": {
+        "idea": "puntos"
+      },
+      "entrada": {
+        "idea": "puntos",
+        "tipo": "escondida",
+        "n": 8,
+        "vistos": 349
+      },
+      "esperado": {
+        "respuesta": 11
+      }
+    },
+    {
+      "semilla": "caso-pila-0",
+      "opciones": {
+        "idea": "dados"
+      },
+      "entrada": {
+        "idea": "dados",
+        "tipo": "pila",
+        "k": 8,
+        "a": 4
+      },
+      "esperado": {
+        "respuesta": 52
+      }
+    },
+    {
+      "semilla": "caso-tres-caras-3",
+      "opciones": {
+        "idea": "dados"
+      },
+      "entrada": {
+        "idea": "dados",
+        "tipo": "tres-caras",
+        "arr": 3,
+        "fre": 1,
+        "der": 5
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": "caso-arriba-de-la-pila-1",
+      "opciones": {
+        "idea": "dados"
+      },
+      "entrada": {
+        "idea": "dados",
+        "tipo": "arriba-de-la-pila",
+        "k": 11,
+        "O": 72
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    },
+    {
+      "semilla": "caso-fila-1",
+      "opciones": {
+        "idea": "a-la-vista"
+      },
+      "entrada": {
+        "idea": "a-la-vista",
+        "tipo": "fila",
+        "k": 6
+      },
+      "esperado": {
+        "respuesta": 88
+      }
+    },
+    {
+      "semilla": "caso-pared-1",
+      "opciones": {
+        "idea": "a-la-vista"
+      },
+      "entrada": {
+        "idea": "a-la-vista",
+        "tipo": "pared",
+        "b": 4,
+        "w": 2
+      },
+      "esperado": {
+        "respuesta": 15
+      }
+    },
+    {
+      "semilla": "caso-pila-vista-0",
+      "opciones": {
+        "idea": "a-la-vista"
+      },
+      "entrada": {
+        "idea": "a-la-vista",
+        "tipo": "pila-vista",
+        "k": 4
+      },
+      "esperado": {
+        "respuesta": 62
+      }
+    },
+    {
+      "semilla": "caso-recto-3",
+      "opciones": {
+        "idea": "dado-que-rueda"
+      },
+      "entrada": {
+        "idea": "dado-que-rueda",
+        "tipo": "recto",
+        "d": [
+          5,
+          2,
+          6,
+          1,
+          4,
+          3
+        ],
+        "m": "fondo",
+        "r": 17
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-giro-2",
+      "opciones": {
+        "idea": "dado-que-rueda"
+      },
+      "entrada": {
+        "idea": "dado-que-rueda",
+        "tipo": "giro",
+        "d": [
+          1,
+          6,
+          3,
+          4,
+          5,
+          2
+        ],
+        "a": 1,
+        "b": 6
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-mesa-0",
+      "opciones": {
+        "idea": "dado-que-rueda"
+      },
+      "entrada": {
+        "idea": "dado-que-rueda",
+        "tipo": "mesa",
+        "d": [
+          5,
+          2,
+          6,
+          1,
+          4,
+          3
+        ],
+        "r": 13
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-cerillas-1",
+      "opciones": {
+        "idea": "cerillas"
+      },
+      "entrada": {
+        "idea": "cerillas",
+        "tipo": "cerillas",
+        "f": 4,
+        "c": 8
+      },
+      "esperado": {
+        "respuesta": 76
+      }
+    },
+    {
+      "semilla": "caso-cuadrados-0",
+      "opciones": {
+        "idea": "cerillas"
+      },
+      "entrada": {
+        "idea": "cerillas",
+        "tipo": "cuadrados",
+        "f": 4,
+        "c": 7
+      },
+      "esperado": {
+        "respuesta": 60
+      }
+    },
+    {
+      "semilla": "caso-quitar-5",
+      "opciones": {
+        "idea": "cerillas"
+      },
+      "entrada": {
+        "idea": "cerillas",
+        "tipo": "quitar",
+        "f": 2,
+        "c": 4
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    }
+  ]
+}

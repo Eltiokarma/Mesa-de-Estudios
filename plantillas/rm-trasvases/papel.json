@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un tanque grande está lleno con 9 L de aceite y hay dos jarras vacías de 5 L y 4 L, todos sin marcas. No hay caño ni desagüe: solo se puede pasar aceite de un recipiente a otro hasta que el primero se vacíe o el segundo se llene. ¿Cuántos trasvases, como mínimo, hacen falta para que en el tanque quede exactamente 1 L?",
       "respuesta": "3 trasvases.",
@@ -21,6 +22,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Hay un caño, un desagüe y dos jarras vacías sin marcas, de 4 L y 9 L. Llenar una jarra con el caño, vaciarla en el desagüe o pasar agua de una a otra (hasta vaciar la primera o llenar la segunda) cuenta, cada una, como una operación. ¿Cuántas operaciones, como mínimo, hacen falta para tener exactamente 6 L en una jarra?",
       "respuesta": "8 operaciones.",
@@ -38,6 +40,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Con un caño, un desagüe y dos jarras vacías sin marcas de 5 L y 7 L, se quiere tener exactamente 1 L en una jarra. Llenar con el caño y vaciar en el desagüe no se cuentan; solo cuenta como trasvase pasar agua de una jarra a la otra. ¿Cuántos trasvases, como mínimo, hacen falta?",
       "respuesta": "4 trasvases.",
@@ -54,6 +57,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un balde lleno tiene 10 L de chicha y hay dos jarras vacías de 7 L y 3 L, sin marcas. Solo se puede trasvasar (hasta vaciar un recipiente o llenar el otro). ¿Cuántos trasvases, como mínimo, hacen falta para que algún recipiente tenga exactamente 5 L?",
       "respuesta": "8 trasvases.",
@@ -71,6 +75,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Un bidón lleno tiene 12 L de agua y hay dos jarras vacías de 7 L y 5 L, todos sin marcas. Solo se puede trasvasar. ¿Cuántos trasvases, como mínimo, hacen falta para repartir el agua en dos partes iguales, 6 L en el bidón y 6 L en la jarra de 7 L?",
       "respuesta": "11 trasvases.",
@@ -88,6 +93,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Un porongo lleno tiene 12 L de leche y hay tres jarras vacías de 7 L, 4 L y 2 L, todos sin marcas. Solo se puede trasvasar. ¿Cuántos trasvases, como mínimo, hacen falta para que en el porongo queden exactamente 11 L?",
       "respuesta": "5 trasvases.",
@@ -103,6 +109,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "básico",
       "enunciado": "Un comerciante tiene siete barriles llenos de 9, 11, 14, 17, 20, 23 y 26 litros. Vende barriles enteros a dos clientes: el segundo se lleva el doble de litros que el primero. Le queda un solo barril. ¿De cuántos litros es?",
       "respuesta": "9 L.",
@@ -118,6 +125,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.juegos-recreativos"],
       "nivel": "avanzado",
       "enunciado": "En una feria hay seis barriles llenos de 12, 15, 18, 21, 26 y 30 litros. Se venden barriles enteros a dos clientes que se llevan la misma cantidad de litros, y queda un solo barril. ¿De cuántos litros es el barril que queda?",
       "respuesta": "26 L.",
