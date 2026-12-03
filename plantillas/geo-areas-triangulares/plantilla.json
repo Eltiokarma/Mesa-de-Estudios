@@ -1,12 +1,19 @@
 {
   "id": "geo-areas-triangulares",
-  "titulo": "Áreas de triángulos y polígonos por partes",
+  "titulo": "Áreas de triángulos y cuadriláteros",
   "formato": "predicciones",
   "unidades": [
     "geometria.areas-poligonales"
   ],
+  "temas": [
+    "Área del triángulo con distintos datos",
+    "Relación entre áreas de triángulos",
+    "Área de paralelogramos y rombos",
+    "Área de trapecios y trapezoides",
+    "Relaciones entre áreas de cuadriláteros"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",

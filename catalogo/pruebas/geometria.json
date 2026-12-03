@@ -270,6 +270,10 @@
     "GE-REG3": {"respaldo": "hipotesis", "describe": "Confunde el ángulo central con otro: reparte 180° en vez de 360°, o da su mitad"},
     "GE-REG5": {"respaldo": "hipotesis", "describe": "Usa la medida de otro polígono notable inscrito"},
     "GE-REG5-altura": {"respaldo": "hipotesis", "describe": "Da la altura entera del triángulo (radio más apotema) como apotema"},
+    "GE-AR1": {"respaldo": "hipotesis", "describe": "Alarga la base hasta el pie de la altura que cae fuera"},
+    "GE-AR2": {"respaldo": "hipotesis", "describe": "Parte en mitades una sola vez cuando hay dos cortes seguidos"},
+    "GE-AR3": {"respaldo": "hipotesis", "describe": "Parte en mitades una vez de más"},
+    "GE6-parecidos-iguales": {"respaldo": "parcial", "describe": "Reparte en partes iguales los pedazos que se ven parecidos"},
     "GE-SEG-diferencia": {"respaldo": "parcial", "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"}
   },
   "pares": [
@@ -2427,6 +2431,134 @@
             "texto": "≈ 6,93 dm",
             "valor": 6.928203,
             "error": "GE-REG5"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ap-01",
+      "plantilla": "geo-areas-triangulares",
+      "unidad": "geometria.areas-poligonales",
+      "mide": "La altura del triángulo cae a escuadra sobre la recta de la base aunque caiga fuera; ni el lado inclinado ni la base alargada hasta el pie",
+      "A": {
+        "enunciado": "Una chacra triangular ABC tiene su lindero BC de 18 m sobre un canal recto. El lindero AB mide 15 m, y la esquina A está a 12 m del canal, más allá de B. ¿Cuál es el área de la chacra?",
+        "datos": {
+          "BC": 18,
+          "AB": 15,
+          "h": 12
+        },
+        "opciones": [
+          {
+            "texto": "135 m²",
+            "valor": 135,
+            "error": "GE7-lado-como-altura"
+          },
+          {
+            "texto": "108 m²",
+            "valor": 108,
+            "correcta": true
+          },
+          {
+            "texto": "162 m²",
+            "valor": 162,
+            "error": "GE-AR1"
+          },
+          {
+            "texto": "216 m²",
+            "valor": 216,
+            "error": "area-sin-dividir-entre-2"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un banderín triangular tiene un lado de 12 cm. Otro lado, de 13 cm, forma con él un ángulo obtuso, y la punta de enfrente queda a 12 cm de la recta del primer lado. ¿Cuánta tela tiene el banderín?",
+        "datos": {
+          "BC": 12,
+          "AB": 13,
+          "h": 12
+        },
+        "opciones": [
+          {
+            "texto": "78 cm²",
+            "valor": 78,
+            "error": "GE7-lado-como-altura"
+          },
+          {
+            "texto": "102 cm²",
+            "valor": 102,
+            "error": "GE-AR1"
+          },
+          {
+            "texto": "144 cm²",
+            "valor": 144,
+            "error": "area-sin-dividir-entre-2"
+          },
+          {
+            "texto": "72 cm²",
+            "valor": 72,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ap-02",
+      "plantilla": "geo-areas-triangulares",
+      "unidad": "geometria.areas-poligonales",
+      "mide": "Cada mediana parte su triángulo en dos de igual área: dos cortes seguidos dejan un cuarto, no la mitad, un octavo ni un tercio",
+      "A": {
+        "enunciado": "En un triángulo ABC de 960 m², M es el punto medio de BC y N es el punto medio de AM. ¿Cuánto mide el triángulo BNM?",
+        "datos": {
+          "S": 960
+        },
+        "opciones": [
+          {
+            "texto": "240 m²",
+            "valor": 240,
+            "correcta": true
+          },
+          {
+            "texto": "480 m²",
+            "valor": 480,
+            "error": "GE-AR2"
+          },
+          {
+            "texto": "120 m²",
+            "valor": 120,
+            "error": "GE-AR3"
+          },
+          {
+            "texto": "320 m²",
+            "valor": 320,
+            "error": "GE6-parecidos-iguales"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una hoja triangular ABC de 720 cm² se corta de A al punto medio M de BC. Después, la pieza ABM se corta de B al punto medio N de AM. ¿Cuánto mide la pieza BNM?",
+        "datos": {
+          "S": 720
+        },
+        "opciones": [
+          {
+            "texto": "360 cm²",
+            "valor": 360,
+            "error": "GE-AR2"
+          },
+          {
+            "texto": "240 cm²",
+            "valor": 240,
+            "error": "GE6-parecidos-iguales"
+          },
+          {
+            "texto": "180 cm²",
+            "valor": 180,
+            "correcta": true
+          },
+          {
+            "texto": "90 cm²",
+            "valor": 90,
+            "error": "GE-AR3"
           }
         ]
       }

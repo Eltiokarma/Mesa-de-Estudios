@@ -1,173 +1,112 @@
-// Pruebas del generador de áreas poligonales: casos.json (verificados aparte, a ciegas), papel.json
-// contra calc, y un recálculo independiente en cada uno de 600 problemas: se arma la figura con
-// coordenadas (intersecciones de rectas, bisección para las condiciones de la mediatriz y del arco)
-// y el área sale de la fórmula del cordón (shoelace).
+// Pruebas de «Áreas de triángulos y cuadriláteros» (práctica de geometria.areas-poligonales, etapa 12): casos.json
+// (calculados aparte, con un script que no usa el generador), un recálculo independiente en 400 problemas por tipo
+// (figuras armadas con coordenadas y áreas por la fórmula del cordón, leyendo el enunciado), fugas, tipos por idea, el
+// recuadro «Datos» en 400 semillas, igualdades escritas y una sola alternativa que vale.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const gen = require('./generador.js');
 const casos = require('./casos.json');
-const papel = require('./papel.json');
-const { probarGenerador } = require('../../nucleo/probar-generador.js');
+const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.js');
 
-const R3 = Math.sqrt(3);
-function deClave(k) {
-  const [q, p] = k.split('|').map(f => { const [n, d] = f.split('/').map(Number); return n / d; });
-  return q + p * R3;
-}
-// Fórmula del cordón.
-const area = (...pts) => Math.abs(pts.reduce((s, [x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; return s + x * y2 - x2 * y; }, 0)) / 2;
-// Cruce de las rectas P1P2 y P3P4.
-function cruce([x1, y1], [x2, y2], [x3, y3], [x4, y4]) {
-  const d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-  const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d;
-  return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
-}
-const dist = ([a, b], [c, d]) => Math.hypot(a - c, b - d);
-function biseccion(f, lo, hi) {
-  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (Math.sign(f(m)) === Math.sign(f(lo))) lo = m; else hi = m; }
-  return (lo + hi) / 2;
-}
-const rad = g => g * Math.PI / 180;
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const sinDuros = t => String(t).replace(/[   ]/g, ' ');
+const palabras = x => sinDuros(plano(x)).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+const casi = (a, b, e = 1e-6) => Math.abs(a - b) < e;
+const num = s => +String(s).replace(/ /g, '').replace(',', '.');
+const area = V => Math.abs(V.reduce((s, p, k) => { const q = V[(k + 1) % V.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+const distRecta = (P, A, B) => Math.abs((B[0] - A[0]) * (A[1] - P[1]) - (A[0] - P[0]) * (B[1] - A[1])) / Math.hypot(B[0] - A[0], B[1] - A[1]);
+const enT = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
+const cruce = (A, B, C, D) => { const den = (A[0] - B[0]) * (C[1] - D[1]) - (A[1] - B[1]) * (C[0] - D[0]), t = ((A[0] - C[0]) * (C[1] - D[1]) - (A[1] - C[1]) * (C[0] - D[0])) / den; return [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]; };
+const biseccion = (g, lo, hi) => { let a = lo, b = hi, ga = g(a); for (let i = 0; i < 200; i++) { const m = (a + b) / 2, gm = g(m); if ((gm > 0) === (ga > 0)) { a = m; ga = gm; } else b = m; } return (a + b) / 2; };
+const pie = (L, h) => biseccion(x => Math.hypot(x, h) - L, 0, L);
+const tri = S => ({ A: [0.37, 2 * S], B: [0, 0], C: [1, 0] });
 
+// ---- Camino independiente: desde el enunciado ----
 function recalcular(p) {
-  const d = p._datos;
-  if (d.tipo === 'misma-altura') {
-    if (d.sub === 'rectangulo-razon') {
-      // AB = 1; ABE = T da BE = 2T; BC = BE·(m + n)/m.
-      const BE = 2 * d.T, BC = BE * (d.m + d.n) / d.m;
-      const A = [0, 0], B = [1, 0], C = [1, BC], D = [0, BC], E = [1, BE];
-      assert.ok(Math.abs(area(A, B, E) - d.T) < 1e-9);
-      return area(A, E, C, D);
-    }
-    if (d.sub === 'bisectriz') {
-      // Ángulo en A tal que el área sea S; D = cruce de la bisectriz con BC.
-      const fi = Math.asin(2 * d.S / (d.b * d.c));
-      const A = [0, 0], B = [d.c, 0], C = [d.b * Math.cos(fi), d.b * Math.sin(fi)];
-      const D = cruce(A, [Math.cos(fi / 2), Math.sin(fi / 2)], B, C);
-      return area(A, B, D);
-    }
-    if (d.sub === 'bisectriz-rectangulo') {
-      const A = [0, 0], B = [d.a, 0], Dv = [0, d.b];
-      return area(A, B, cruce(A, [1, 1], B, Dv));
-    }
-    const Bv = [0, 0], C = [d.m + d.n, 0], A = [1.7, 2 * d.S / (d.m + d.n)], D = [d.m, 0];
-    const E = [(A[0] + D[0]) / 2, (A[1] + D[1]) / 2];
-    return area(Bv, E, D);
+  const t = sinDuros(plano(p.enunciado) + ' ' + plano(p.pregunta)), k = p._datos.tipo, N = (t.match(/\d+(?: \d{3})*(?:,\d+)?/g) || []).map(num);
+  switch (k) {
+    case 'base': { const [b, L, h] = N; return area([[pie(L, h), h], [0, 0], [b, 0]]); }
+    case 'fuera': { const [b, L, p2, h] = N; assert.ok(casi(Math.hypot(p2, h), L)); return area([[-p2, h], [0, 0], [b, 0]]); }
+    case 'otra': { const [b, L, h] = N; return distRecta([b, 0], [0, 0], [pie(L, h), h]); }
+    case 'treinta': { const L = N[0]; return area([[0, 0], [L, 0], [L * Math.cos(Math.PI / 6), L * Math.sin(Math.PI / 6)]]); }
+    case 'cev': { const [S, p2, q] = N, T = tri(S); return area([T.A, T.B, enT(T.B, T.C, p2 / (p2 + q))]); }
+    case 'total': { const [p2, q, X] = N, T = tri(1); return X / area([T.A, T.B, enT(T.B, T.C, p2 / (p2 + q))]); }
+    case 'cadena': { const T = tri(N[0]), M = enT(T.B, T.C, 0.5), Nn = enT(T.A, T.B, 0.5); return area([T.B, M, Nn]); }
+    case 'punto': { const [S, p2, q, a, b] = N, T = tri(S), D = enT(T.B, T.C, p2 / (p2 + q)), E = enT(T.A, D, a / (a + b)); return area([E, D, T.C]); }
+    case 'par': { const [b, L, h] = N, x = pie(L, h); return area([[0, 0], [b, 0], [b + x, h], [x, h]]); }
+    case 'rombo': { const [p2, q] = N; return area([[-p2 / 2, 0], [0, -q / 2], [p2 / 2, 0], [0, q / 2]]); }
+    case 'romboL': { const [L, d] = N, q = biseccion(y => Math.hypot(d / 2, y) - L, 0, L); return area([[-d / 2, 0], [0, -q], [d / 2, 0], [0, q]]); }
+    case 'par30': { const [a, b] = N, D = [b * Math.cos(Math.PI / 6), b * Math.sin(Math.PI / 6)]; return area([[0, 0], [a, 0], [a + D[0], D[1]], D]); }
+    case 'trap': { const [B, b, h] = N; return area([[0, 0], [B, 0], [1 + b, h], [1, h]]); }
+    case 'trapH': { const [S, B, b] = N; return biseccion(h => area([[0, 0], [B, 0], [1 + b, h], [1, h]]) - S, 0, 1e4); }
+    case 'diag': { const [p2, q] = N; return area([[0, 0], [p2 * 0.3, -q * 0.35], [p2, 0], [p2 * 0.3, q * 0.65]]); }
+    case 'trapIso': { const [B, b, L] = N, e = (B - b) / 2, h = biseccion(y => Math.hypot(e, y) - L, 0, L); return area([[0, 0], [B, 0], [e + b, h], [e, h]]); }
+    case 'pdentro': { const [S, a] = N, Q = [[0, 0], [10, 0], [13, S / 10], [3, S / 10]], P = [6, 2 * a / 10]; return area([P, Q[2], Q[3]]); }
+    case 'varignon': { const Q = [[0, 0], [7, 1], [6, 5], [1, 4]], M = Q.map((p2, j) => enT(p2, Q[(j + 1) % 4], 0.5)); return N[0] * area(M) / area(Q); }
+    case 'cuatro': { const [a, b, c] = N, H = 2 * (a + c), P = [1 - 2 * b / H, 2 * a]; return area([P, [0, H], [0, 0]]); }
+    case 'trapLat': { const [T, u] = N, c = T / u - 1, H = 2 * T, A = [0, H], D = [1, H], B = [-(c - 1) / 2, 0], C = [1 + (c - 1) / 2, 0], O = cruce(A, C, B, D); return area([D, O, C]); }
+    default: throw new Error(`tipo sin recálculo: ${k}`);
   }
-  if (d.tipo === 'paralelas') {
-    const A = [0, 0], D = [d.B, 0], B = [1.3, d.h], C = [1.3 + d.b, d.h];
-    if (d.sub === 'trapecio-punto') {
-      const Pp = [1.3 + 0.37 * d.b, d.h]; // un P cualquiera
-      return d.pide === 'laterales' ? area(A, B, Pp) + area(Pp, C, D) : area(A, Pp, D);
-    }
-    const O = cruce(A, C, B, D);
-    assert.ok(Math.abs(area(A, B, D) - d.S1) < 1e-9 && Math.abs(area(A, O, D) - d.S2) < 1e-9);
-    return area(C, O, D);
-  }
-  if (d.tipo === 'trapecio') {
-    // Bases BC = a (arriba) y AD = b (abajo), en una escala que se ajusta con la altura H.
-    let a, b, H;
-    if (d.sub === 'desde-total') { a = d.a; b = d.b; H = 2 * d.T / (a + b); }
-    else { a = Math.sqrt(d.S1); b = Math.sqrt(d.S2); H = 1; }
-    const A = [0, 0], D = [b, 0], B = [0.6, H], C = [0.6 + a, H], O = cruce(A, C, B, D);
-    if (d.sub === 'desde-total') return area(B, O, C);
-    // Se ajusta H para que BOC = S1 (las áreas escalan con H).
-    const k = d.S1 / area(B, O, C);
-    assert.ok(Math.abs(area(A, O, D) * k - d.S2) < 1e-6);
-    return d.sub === 'total' ? area(A, B, C, D) * k : area(A, O, B) * k;
-  }
-  if (d.tipo === 'punto-medio') {
-    const l = d.l, A = [0, 0], B = [l, 0], C = [l, l], D = [0, l], M = [l, l / 2];
-    const Pp = cruce(A, C, D, M);
-    return { DPC: area(D, Pp, C), PMC: area(Pp, M, C), APD: area(A, Pp, D), ABMP: area(A, B, M, Pp) }[d.pieza];
-  }
-  if (d.tipo === 'notables') {
-    // Se busca por bisección el lado s de EFGH con EB = s·cos 37°, BF = s·sen 37° (cos 37° = 4/5) y AE + EB = L.
-    const L = d.L, s = biseccion(x => x * 0.6 + x * 0.8 - L, 0, 2 * L);
-    const E = [L - 0.8 * s, 0], F = [L, 0.6 * s], G = [0.8 * s, L], H = [0, L - 0.6 * s], A = [0, 0], B = [L, 0];
-    assert.ok(Math.abs(dist(E, F) - dist(F, G)) < 1e-9 && Math.abs(dist(G, H) - s) < 1e-9);
-    return { interior: area(E, F, G, H), esquina: area(E, B, F), AFG: area(A, F, G) }[d.pide];
-  }
-  if (d.tipo === 'equilateros') {
-    if (d.sub === 'estrella') {
-      const l = d.R ? d.R * Math.SQRT2 : d.l; // el lado del cuadrado inscrito es la cuerda de 90°
-      const sq = [[0, 0], [l, 0], [l, l], [0, l]], pts = [];
-      for (let i = 0; i < 4; i++) {
-        const [x1, y1] = sq[i], [x2, y2] = sq[(i + 1) % 4], mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        const nx = (y2 - y1) / l, ny = -(x2 - x1) / l; // normal hacia afuera
-        pts.push(sq[i], [mx + nx * l * R3 / 2, my + ny * l * R3 / 2]);
-      }
-      return area(...pts);
-    }
-    if (d.sub === 'hexagono' || d.sub === 'pentagono') {
-      // Se recorre el contorno con giros de 60° (ángulos interiores de 120°) y lados dados.
-      const { L, x, y, z } = d;
-      const lados = [x, L - x - y, y, L - y - z, z, L - z - x];
-      let pt = [0, 0], dir = 0; const pts = [pt];
-      for (const s of lados) { pt = [pt[0] + s * Math.cos(rad(dir)), pt[1] + s * Math.sin(rad(dir))]; pts.push(pt); dir += 60; }
-      assert.ok(dist(pts[6], pts[0]) < 1e-9, 'el hexágono no cierra');
-      const [A, B, C, D, E, F] = pts.slice(0, 6);
-      if (d.sub === 'hexagono') return area(A, B, C, D, E, F);
-      const Q = cruce(F, A, C, B);
-      return area(Q, C, D, E, F);
-    }
-    if (d.sub === 'isosceles-lados') return area([0, 0], [d.l, 0], [d.l * Math.cos(rad(30)), d.l * Math.sin(rad(30))]);
-    // Base dada: se busca el lado l con BC = b por bisección.
-    const l = biseccion(t => dist([t, 0], [t * Math.cos(rad(30)), t * Math.sin(rad(30))]) - d.b, 0.001, 100 * d.b);
-    return area([0, 0], [l, 0], [l * Math.cos(rad(30)), l * Math.sin(rad(30))]);
-  }
-  // pitagoras
-  if (d.sub === 'mediatriz') {
-    // B(0, 0), C sobre el eje x, P(m, 0); A(0, y) con PA = PC (P en la mediatriz de AC).
-    const Bv = [0, 0], C = [d.m + d.n, 0], Pp = [d.m, 0];
-    const y = biseccion(t => dist(Pp, [0, t]) - dist(Pp, C), 0, 10 * d.n);
-    const ar = area(Bv, C, [0, y]);
-    return d.tasa ? ar * d.tasa : ar;
-  }
-  const A = [-d.d / 2, 0], B = [d.d / 2, 0];
-  const th = biseccion(t => dist(A, [d.d / 2 * Math.cos(t), d.d / 2 * Math.sin(t)]) - d.a, 0, Math.PI);
-  return area(A, B, [d.d / 2 * Math.cos(th), d.d / 2 * Math.sin(th)]);
-}
-const igual = (es, valor) => Math.abs(es - deClave(valor)) < 1e-6 * Math.max(1, Math.abs(es));
-probarGenerador(gen, { semillas: 600, recalcular, igual });
-const { probarFugas } = require('../../nucleo/probar-generador.js');
-probarFugas(gen, { valorNumerico: a => deClave(a.valor) });
-
-for (const c of casos.casos) {
-  test(`casos.json: semilla ${c.semilla}`, () => {
-    const p = gen.generar(c.semilla);
-    assert.deepEqual(p._datos, c.entrada, 'el generador cambió: recalcula casos.json');
-    assert.ok(Math.abs(deClave(p.respuesta.valor) - c.esperado.respuesta) <= casos.tolerancia, `da ${deClave(p.respuesta.valor)}`);
-    assert.equal(p.alternativas.find(a => a.correcta).texto, c.esperado.exacta);
-  });
 }
 
-test('papel.json: cada verificación cuadra con calc', () => {
-  assert.ok(papel.problemas.length >= 6 && papel.problemas.length <= 8);
-  for (const pr of papel.problemas) {
-    assert.ok(pr.verificar.length, `${pr.id} sin verificación`);
-    for (const ver of pr.verificar) {
-      const x = gen.calc.valor(gen.calc[ver.fn](...ver.args));
-      assert.ok(Math.abs(x - ver.espera) < 1e-6 * Math.max(1, Math.abs(ver.espera)), `${pr.id}: ${ver.fn} da ${x}, se esperaba ${ver.espera}`);
+probarGenerador(gen, { recalcular, igual: (a, b) => casi(a, b, 0.006) });
+probarFugas(gen);
+
+test('tipos por idea: las cinco ideas de la teoría, todos los tipos generan y caen en su idea; niveles 1 a 3', () => {
+  const teoria = require('../../contenido/teoria/geometria/areas-poligonales.js');
+  assert.deepEqual(Object.keys(gen.TIPOS_POR_IDEA), teoria.ideas.map(i => i.id), 'las mismas ideas que la teoría');
+  for (const [idea, tipos] of Object.entries(gen.TIPOS_POR_IDEA)) {
+    const vistos = new Set();
+    for (let s = 0; s < 300; s++) { const p = gen.generar(s, { idea }); assert.equal(p._datos.idea, idea); vistos.add(p._datos.tipo); }
+    assert.deepEqual([...vistos].sort(), [...tipos].sort(), idea);
+  }
+  const niveles = new Set(); for (let s = 0; s < 400; s++) niveles.add(gen.generar(s)._datos.nivel);
+  assert.deepEqual([...niveles].sort(), [1, 2, 3]);
+});
+
+test('casos.json: cada caso da el enunciado, el valor y el texto esperados (calculados aparte)', () => {
+  assert.equal(casos.casos.length, gen.TIPOS.length);
+  for (const c of casos.casos) {
+    const p = gen.generar(c.semilla, c.opciones);
+    assert.equal(sinDuros(plano(p.enunciado) + ' ' + plano(p.pregunta)), c.enunciado);
+    assert.ok(casi(p.respuesta.valor, c.esperado.valor, casos.tolerancia), `${c.opciones.tipo}: ${p.respuesta.valor}`);
+    assert.equal(sinDuros(p.alternativas.find(a => a.correcta).texto), c.esperado.texto);
+  }
+});
+
+test('una sola correcta, ninguna a menos del 2 %, y la respuesta rehecha desde el texto: 400 semillas por tipo', () => {
+  for (const tipo of gen.TIPOS) for (let s = 0; s < 400; s++) {
+    const p = gen.generar(`t${s}`, { tipo }), r = recalcular(p), tol = Math.max(0.006, 0.003 * r);
+    assert.ok(casi(r, p.respuesta.valor, tol), `${tipo} ${s}: ${r} contra ${p.respuesta.valor}`);
+    assert.equal(p.alternativas.filter(a => casi(a.valor, r, tol)).length, 1, `${tipo} ${s}: más de una alternativa vale ${r}`);
+    for (const a of p.alternativas) if (!a.correcta) assert.ok(Math.abs(a.valor - r) >= 0.019 * r, `${tipo} ${s}: ${a.texto} a menos del 2 %`);
+    assert.equal(new Set(p.alternativas.map(a => a.texto)).size, p.alternativas.length, `${tipo} ${s}: alternativas repetidas`);
+  }
+});
+
+test('el recuadro «Datos»: lista de líneas cortas, sin la respuesta, sin consejos (400 semillas)', () => {
+  for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s);
+    assert.ok(Array.isArray(p.datos) && p.datos.length, `semilla ${s}: sin datos`);
+    for (const d of p.datos) {
+      assert.ok(palabras(d) <= 22, `semilla ${s}: dato largo «${d}»`);
+      assert.ok(!/^(Recuerda|Ojo|Cuidado|No olvides|Ten en cuenta|Fíjate|Conviene|Primero)/.test(d), `semilla ${s}: consejo «${d}»`);
+      assert.ok(!/[\^]/.test(d), `semilla ${s}: «^» en «${d}»`);
+      const c = p.alternativas.find(a => a.correcta).texto;
+      assert.ok(!sinDuros(d).includes(`= ${c}`), `semilla ${s}: el dato trae la respuesta «${c}»`);
     }
   }
 });
 
-test('salen todos los tipos y subtipos, y todas las alternativas tienen la misma forma', () => {
-  const vistos = new Set();
-  const forma = t => (/√3/.test(t) ? 'r' : '') + (/^\(/.test(t) || !/√3/.test(t) ? 'q' : '');
-  for (let s = 0; s < 1500; s++) {
-    const p = gen.generar(s), d = p._datos;
-    vistos.add(d.tipo + '/' + (d.sub || d.pieza || d.pide));
-    const fs = new Set(p.alternativas.map(a => forma(a.texto)));
-    assert.equal(fs.size, 1, `semilla ${s}: formas mezcladas ${[...fs]}`);
-    for (const a of p.alternativas) assert.ok(!/,\d|\/\d/.test(a.texto), `semilla ${s}: decimal o fracción en ${a.texto}`);
-  }
-  for (const t of ['misma-altura/rectangulo-razon', 'misma-altura/bisectriz', 'misma-altura/bisectriz-rectangulo', 'misma-altura/razon-segmentos',
-    'paralelas/trapecio-punto', 'paralelas/diagonales', 'trapecio/total', 'trapecio/lateral', 'trapecio/desde-total',
-    'punto-medio/DPC', 'punto-medio/APD', 'punto-medio/PMC', 'punto-medio/ABMP', 'notables/interior', 'notables/esquina', 'notables/AFG',
-    'equilateros/estrella', 'equilateros/hexagono', 'equilateros/pentagono', 'equilateros/isosceles-lados', 'equilateros/isosceles-base',
-    'pitagoras/mediatriz', 'pitagoras/semicircunferencia']) {
-    assert.ok(vistos.has(t), `no salió ${t}`);
+test('igualdades escritas: toda cuenta «a op b = c» de la solución es cierta (400 semillas)', () => {
+  const re = /(\d+(?: \d{3})*(?:,\d+)?)\s*([+−·÷])\s*(\d+(?: \d{3})*(?:,\d+)?)\s*=\s*(\d+(?: \d{3})*(?:,\d+)?)/g;
+  for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s), t = sinDuros(p.solucion.map(plano).join(' '));
+    for (const m of t.matchAll(re)) {
+      const antes = t.slice(Math.max(0, m.index - 3), m.index), despues = t.slice(m.index + m[0].length, m.index + m[0].length + 2);
+      if (/[a-zA-Z(+−÷·²√]\s*$/.test(antes) || /^\s*[·+−÷(a-zA-Z²√]/.test(despues)) continue;
+      const a = num(m[1]), b = num(m[3]), c = num(m[4]), r = { '+': a + b, '−': a - b, '·': a * b, '÷': a / b }[m[2]];
+      assert.ok(Math.abs(r - c) < 0.006, `semilla ${s}: «${m[0]}» es falsa`);
+    }
   }
 });

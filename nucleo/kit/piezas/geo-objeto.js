@@ -2169,6 +2169,68 @@
     return e;
   }
   ESCENAS.regular = regular;   // Polígonos regulares (etapa 11, bloque propio)
+  // ---------- Áreas de regiones triangulares y cuadrangulares (3 dic, etapa 12; bloque propio) ----------
+  // Dibujos de prueba bajo una figura de geo-figura que arma la teoría (contenido/teoria/geometria/areas-poligonales.js).
+  // Afirmación: cada objeto es la región cuya área se mide: la chacra junto al canal, el terreno partido por una cerca, el
+  // lote entre dos avenidas, el marco de madera, la cometa de papel y la plaza con su pileta. Fidelidad: la figura va a
+  // escala de geo-figura; el objeto solo se pone debajo (las avenidas y el camino, como bandas del mapa, no a escala).
+  //   { objeto: 'area', tipo: 'chacra' | 'terreno' | 'lote' | 'marco' | 'cometa' | 'plaza' | 'examen', figura,
+  //     lamina: [id, …], canal: [id, id], estacas: [id, …]   (como en «metrica»)
+  //     caminos: [[id, id], …]   un camino o una avenida: banda clara con su raya discontinua al medio
+  //     marco: [id, …]           (marco) el marco de madera, grueso, sobre el contorno
+  //     papel: [id, …], cola: id (cometa) el papel de la cometa y la cola que cuelga de ese punto
+  //     pileta: id               (plaza) la pileta redonda con dos ondas
+  //     cotas, ladosRot, libres: como en «metrica» }
+  function area(d) {
+    const tipo = d.tipo || 'examen';
+    const e = metrica(Object.assign({}, d, { tipo: tipo === 'chacra' || tipo === 'terreno' ? tipo : 'examen' }));
+    const ALT = { chacra: 'Una chacra triangular junto a un canal recto.', terreno: 'Un terreno triangular partido por una cerca.',
+      lote: 'Un lote entre dos avenidas paralelas.', marco: 'Un marco de madera.', cometa: 'Una cometa de papel con sus dos varillas.',
+      plaza: 'Una plaza con una pileta y caminos a sus esquinas.' };
+    if (!(d.figura && d.figura.alt) && !d.alt && ALT[tipo]) e.fig.alt = ALT[tipo];
+    const base = e.deco;
+    e.deco = (g, corte) => {
+      let s = base(g, corte);
+      if (tipo === 'lote' || tipo === 'plaza') s += `<rect x="8" y="8" width="${W - 16}" height="${n(g.alto - 16)}" rx="6" fill="currentColor" fill-opacity="0.035"/>`;
+      for (const [a, b] of d.caminos || []) {
+        const p = g.S(a), q = g.S(b); if (!p || !q) continue;
+        s += `<g data-objeto="camino" data-prueba="si"><path d="${rutaPx([p, q], false)}" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="16" stroke-linecap="butt"/>`
+          + `<path d="${rutaPx([p, q], false)}" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="6 6"/></g>`;
+      }
+      const mk = (d.marco || []).map(id => g.S(id));
+      if (mk.length >= 3 && mk.every(Boolean)) s += `<g data-objeto="marco" data-prueba="si"><path d="${rutaPx(mk)}" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="11" stroke-linejoin="miter"/>`
+        + `<path d="${rutaPx(mk)}" fill="currentColor" fill-opacity="0.03"/></g>`;
+      const pp = (d.papel || []).map(id => g.S(id));
+      if (pp.length >= 3 && pp.every(Boolean)) {
+        s += `<path data-objeto="cometa" data-prueba="si" d="${rutaPx(pp)}" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/>`;
+        const c = d.cola && g.S(d.cola);
+        if (c) {
+          let dd = `M${n(c[0])} ${n(c[1])}`; const k = 5, L = Math.min(60, g.alto - 8 - c[1]);
+          for (let i = 1; i <= k; i++) dd += ` Q${n(c[0] + (i % 2 ? 9 : -9))} ${n(c[1] + L * (i - 0.5) / k)} ${n(c[0])} ${n(c[1] + L * i / k)}`;
+          if (L > 10) s += `<path data-objeto="cola" data-prueba="si" d="${dd}" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/>`;
+        }
+      }
+      // El agua del canal: olas a lo largo de la franja, para que se reconozca sin leer (lector del cierre, 3 dic).
+      if ((tipo === 'chacra') && d.canal) {
+        const p = g.S(d.canal[0]), q = g.S(d.canal[1]);
+        if (p && q) {
+          const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], k = Math.max(2, Math.floor((L - 16) / 14));
+          let w = '';
+          for (let i = 0; i < k; i++) { const x0 = 8 + i * 14, a0 = [p[0] + u[0] * x0, p[1] + u[1] * x0]; w += `M${n(a0[0])} ${n(a0[1] + 1)}q3.5 -3 7 0t7 0`; }
+          s += `<path data-objeto="agua" data-prueba="si" d="${w}" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round"/>`;
+        }
+      }
+      const pl = d.pileta && g.S(d.pileta);
+      if (pl) s += `<g data-objeto="pileta" data-prueba="si"><circle cx="${n(pl[0])}" cy="${n(pl[1])}" r="11" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"/>`
+        + `<path d="M${n(pl[0] - 6)} ${n(pl[1] - 2)} q3 -2 6 0 t6 0" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>`
+        + `<path d="M${n(pl[0] - 6)} ${n(pl[1] + 3)} q3 -2 6 0 t6 0" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>`
+        // El chorro del centro, con sus gotas a los lados: una pileta y no un círculo cualquiera (lector del cierre).
+        + `<path d="M${n(pl[0])} ${n(pl[1] - 1)}v-9M${n(pl[0])} ${n(pl[1] - 10)}q-4 1 -6 6M${n(pl[0])} ${n(pl[1] - 10)}q4 1 6 6" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/></g>`;
+      return s;
+    };
+    return e;
+  }
+  ESCENAS.area = area;   // Áreas de regiones triangulares y cuadrangulares (etapa 12, bloque propio)
   // manija: el id del punto que el juego arrastra; su letra se aleja 8 px más (la manija, de radio 13, la tapaba).
   const escena = d => {
     const e = ESCENAS[d.objeto](d);

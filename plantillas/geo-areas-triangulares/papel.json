@@ -1,184 +1,84 @@
 {
-  "titulo": "Áreas de triángulos y polígonos por partes",
-  "indicacion": "Resuelve en tu cuaderno. Dibuja la figura, marca las alturas y busca qué triángulos comparten base o altura.",
+  "titulo": "Áreas de triángulos y cuadriláteros: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
   "problemas": [
     {
-      "id": "pt1",
+      "id": "p1",
       "nivel": "básico",
-      "enunciado": "En una huerta rectangular PQRS, el punto E está en el lado QR con QE : ER = 2 : 3. Ya se sembró la parte triangular PQE, que mide 10 m². ¿Cuántos m² de la huerta faltan sembrar?",
-      "respuesta": "40 m²",
+      "enunciado": "En el triángulo ABC, el ángulo B es obtuso. BC mide 12 m y AB mide 17 m; la altura desde A cae fuera de BC, a 15 m de B, y mide 8 m. ¿Cuál es el área? Datos: Área de un triángulo: S = b · h ÷ 2. Altura h: va del vértice opuesto a la recta de la base, a escuadra, aunque caiga fuera del lado. Alternativas: A) 96 m²   B) 48 m²   C) 24 m²   D) 102 m²   E) 108 m²",
+      "respuesta": "B) 48 m²",
       "pasos": [
-        "PQE = PQ·QE/2 y QE es 2/5 de QR, así PQE es 2/10 = 1/5 del rectángulo.",
-        "Rectángulo = 10·5 = 50 m².",
-        "Falta: 50 − 10 = 40 m²."
-      ],
-      "verificar": [
-        {
-          "fn": "rectanguloResto",
-          "args": [
-            10,
-            2,
-            3
-          ],
-          "espera": 40
-        }
+        "La altura cae fuera, pero la base sigue siendo BC.",
+        "S = 12 · 8 ÷ 2 = 48 m²."
       ]
     },
     {
-      "id": "pt2",
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En el triángulo ABC de 54 m², D está en BC, con BD y DC en la razón de 5 a 4. ¿Cuánto mide el triángulo ABD? Datos: Dos triángulos con el mismo vértice y sus bases en una misma recta tienen la misma altura. Misma altura: S₁ ÷ S₂ = m ÷ n, con m y n las bases. Alternativas: A) 30 m²   B) 67,5 m²   C) 24 m²   D) 27 m²",
+      "respuesta": "A) 30 m²",
+      "pasos": [
+        "54 · 5 ÷ 9 = 30 m²."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un paralelogramo tiene base de 21 cm y lados inclinados de 13 cm. La distancia a escuadra entre la base y el lado de enfrente es 12 cm. ¿Cuál es su área? Datos: Área de un paralelogramo: S = b · h, con h la distancia a escuadra entre la base y el lado opuesto. Alternativas: A) 68 cm²   B) 126 cm²   C) 273 cm²   D) 252 cm²",
+      "respuesta": "D) 252 cm²",
+      "pasos": [
+        "S = 21 · 12 = 252 cm²."
+      ]
+    },
+    {
+      "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Un triángulo KLM tiene KL = 12 cm, KM = 18 cm y un área de 60 cm². La bisectriz del ángulo K corta a LM en N. ¿Cuál es el área del triángulo KLN?",
-      "respuesta": "24 cm²",
+      "enunciado": "Un trapecio tiene bases de 23 m y 11 m, y su altura mide 13 m. ¿Cuál es su área? Datos: Área de un trapecio: S = (B + b) ÷ 2 · h, con B y b las bases. Altura h del trapecio: la distancia a escuadra entre sus bases paralelas. Alternativas: A) 78 m²   B) 442 m²   C) 221 m²   D) 299 m²",
+      "respuesta": "C) 221 m²",
       "pasos": [
-        "Teorema de la bisectriz: LN : NM = KL : KM = 12 : 18 = 2 : 3.",
-        "KLN y KNM tienen la misma altura desde K.",
-        "KLN = 60·2/5 = 24 cm²."
-      ],
-      "verificar": [
-        {
-          "fn": "bisectriz",
-          "args": [
-            60,
-            12,
-            18
-          ],
-          "espera": 24
-        }
+        "(23 + 11) ÷ 2 = 17.",
+        "S = 17 · 13 = 221 m²."
       ]
     },
     {
-      "id": "pt3",
+      "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Las diagonales de un trapecio se cortan y forman cuatro triángulos. El que está sobre la base menor mide 4 m² y el que está sobre la base mayor mide 49 m². ¿Cuánto mide cada triángulo lateral y cuál es el área del trapecio?",
-      "respuesta": "14 m² cada lateral; 81 m² el trapecio",
+      "enunciado": "P está dentro del paralelogramo ABCD de 44 m². El triángulo PAB mide 7 m². ¿Cuánto mide el triángulo PCD? Datos: P dentro de un paralelogramo de área S: S₁ + S₂ = S ÷ 2, con dos lados opuestos. Alternativas: A) 11 m²   B) 15 m²   C) 7 m²   D) 37 m²",
+      "respuesta": "B) 15 m²",
       "pasos": [
-        "Cada lateral es √(4·49) = 14 m².",
-        "Trapecio = 4 + 49 + 2·14 = 81 m².",
-        "Comprueba: (√4 + √49)² = 9² = 81."
-      ],
-      "verificar": [
-        {
-          "fn": "trapecioLateral",
-          "args": [
-            4,
-            49
-          ],
-          "espera": 14
-        },
-        {
-          "fn": "trapecioTotal",
-          "args": [
-            4,
-            49
-          ],
-          "espera": 81
-        }
+        "44 ÷ 2 = 22.",
+        "22 − 7 = 15 m²."
       ]
     },
     {
-      "id": "pt4",
+      "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "En un terreno cuadrado ABCD de 30 m de lado, M es el punto medio de BC. El camino DM cruza a la diagonal AC en P. ¿Cuál es el área del triángulo DPC?",
-      "respuesta": "150 m²",
+      "enunciado": "Un terreno tiene forma de triángulo isósceles, con dos lados iguales de 32 m y un ángulo de 30° entre ellos. ¿Cuál es su área? Datos: Área de un triángulo: S = b · h ÷ 2. Altura h: va del vértice opuesto a la recta de la base, a escuadra, aunque caiga fuera del lado. En un triángulo rectángulo con 30°, el cateto opuesto a 30° mide la mitad de la hipotenusa. Alternativas: A) 256 m²   B) 128 m²   C) ≈ 443,41 m²   D) 512 m²",
+      "respuesta": "A) 256 m²",
       "pasos": [
-        "PMC y PAD son semejantes con razón MC : AD = 1 : 2, así CP = AC/3.",
-        "La distancia de P al lado DC es 30/3 = 10 m.",
-        "DPC = 30·10/2 = 150 m²."
-      ],
-      "verificar": [
-        {
-          "fn": "puntoMedio",
-          "args": [
-            30,
-            "DPC"
-          ],
-          "espera": 150
-        }
+        "h = 32 ÷ 2 = 16.",
+        "S = 32 · 16 ÷ 2 = 256 m²."
       ]
     },
     {
-      "id": "pt5",
-      "nivel": "intermedio",
-      "enunciado": "Dentro de un patio cuadrado de 35 m de lado se marca otro cuadrado con un vértice en cada lado del patio; cada lado del cuadrado marcado forma 37° con uno de los dos lados del patio que toca. ¿Cuál es el área del cuadrado marcado?",
-      "respuesta": "625 m²",
-      "pasos": [
-        "Si el lado marcado mide 5k, las esquinas son triángulos de catetos 3k y 4k.",
-        "El lado del patio es 3k + 4k = 7k = 35, así k = 5.",
-        "Área = (5·5)² = 625 m²."
-      ],
-      "verificar": [
-        {
-          "fn": "notables",
-          "args": [
-            35,
-            "interior"
-          ],
-          "espera": 625
-        }
-      ]
-    },
-    {
-      "id": "pt6",
+      "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Un hexágono ABCDEF tiene todos sus ángulos de 120° y lados AB = 4, BC = 6, CD = 6, DE = 8, EF = 2 y FA = 10, en cm. ¿Cuál es su área?",
-      "respuesta": "50√3 cm²",
+      "enunciado": "Un rombo tiene lados de 25 cm y una diagonal de 14 cm. ¿Cuál es su área? Datos: Área de un rombo: S = d₁ · d₂ ÷ 2, con sus diagonales. Las diagonales de un rombo se cortan a escuadra y se parten por la mitad. Pitágoras: la hipotenusa al cuadrado es la suma de los cuadrados de los catetos. Alternativas: A) 672 cm²   B) 175 cm²   C) 168 cm²   D) 336 cm²",
+      "respuesta": "D) 336 cm²",
       "pasos": [
-        "Al prolongar los lados de 6, 8 y 10 cm (BC, DE, FA) se forma un triángulo equilátero de lado AB + BC + CD = 4 + 6 + 6 = 16 cm.",
-        "Las esquinas que sobran son equiláteros de lados AB = 4, CD = 6 y EF = 2 cm.",
-        "Área = (√3/4)(256 − 16 − 36 − 4) = 50√3 cm²."
-      ],
-      "verificar": [
-        {
-          "fn": "hexagono",
-          "args": [
-            16,
-            4,
-            6,
-            2
-          ],
-          "espera": 86.60254037844386
-        }
+        "(d ÷ 2)² = 25² − 7² = 576, así que d = 48.",
+        "S = 14 · 48 ÷ 2 = 336 cm²."
       ]
     },
     {
-      "id": "pt7",
+      "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Un toldo tiene forma de triángulo isósceles con 30° entre los lados iguales y una base de 8 m. Usa tan 75° = 2 + √3. ¿Cuál es el área del toldo?",
-      "respuesta": "(32 + 16√3) m²",
+      "enunciado": "Un terreno triangular ABC mide 1 600 m². Una cerca va de A al punto medio M de BC, y otra de M al punto medio N de AB. ¿Cuánto mide el lote BMN? Datos: Una mediana va de un vértice al punto medio del lado de enfrente. Dos triángulos con el mismo vértice y sus bases en una misma recta tienen la misma altura. Misma altura: S₁ ÷ S₂ = m ÷ n, con m y n las bases. Alternativas: A) 800 m²   B) ≈ 533,33 m²   C) 400 m²   D) 200 m²",
+      "respuesta": "C) 400 m²",
       "pasos": [
-        "La altura cae en el punto medio de la base: la mitad mide 4 m y el ángulo de la base es 75°.",
-        "Altura = 4·(2 + √3).",
-        "Área = 8·4(2 + √3)/2 = (32 + 16√3) m²."
-      ],
-      "verificar": [
-        {
-          "fn": "isoscelesBase",
-          "args": [
-            8
-          ],
-          "espera": 59.712812921102035
-        }
-      ]
-    },
-    {
-      "id": "pt8",
-      "nivel": "avanzado",
-      "enunciado": "En un triángulo rectángulo XYZ, recto en Y, la mediatriz de XZ corta a YZ en T, con YT = 7 m y TZ = 25 m. ¿Cuál es el área del triángulo XYZ?",
-      "respuesta": "384 m²",
-      "pasos": [
-        "T está en la mediatriz de XZ: TX = TZ = 25.",
-        "En el triángulo XYT: XY = √(25² − 7²) = 24.",
-        "Área = (7 + 25)·24/2 = 384 m²."
-      ],
-      "verificar": [
-        {
-          "fn": "mediatriz",
-          "args": [
-            7,
-            25
-          ],
-          "espera": 384
-        }
+        "1 600 ÷ 2 = 800.",
+        "800 ÷ 2 = 400 m²."
       ]
     }
   ]

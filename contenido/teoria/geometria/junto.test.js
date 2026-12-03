@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const UNIDADES = ['circunferencia', 'congruencia', 'poligonos-y-cuadrilateros', 'proporcionalidad-y-semejanza',
+const UNIDADES = ['areas-poligonales', 'circunferencia', 'congruencia', 'poligonos-y-cuadrilateros', 'proporcionalidad-y-semejanza',
   'poligonos-regulares', 'puntos-notables', 'relaciones-metricas', 'segmentos-y-angulos', 'triangulos'];
 
 function sacar(unidad) {

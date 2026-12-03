@@ -1,333 +1,227 @@
 {
   "plantilla": "geo-areas-triangulares",
-  "tolerancia": 0.000001,
-  "nota": "Respuestas exactas q + p·√3; «respuesta» es su valor numérico. Ver la cabecera de generador.js para el significado de cada campo de «entrada».",
-  "verificacion": "Verificado a ciegas por un subagente verificador independiente (8 nov 2026, segunda vuelta tras la revisión): los 23 casos se resolvieron desde el enunciado con coordenadas y la fórmula del zapatero en aritmética exacta q + p√3, y se contrastaron con una fórmula de academia distinta (k², razones de bases, recorrido del hexágono con giros de 60°, ley de cosenos). Los 23 coinciden en respuesta y forma exacta; sin defectos de enunciado.",
+  "tolerancia": 0.006,
+  "nota": "enunciado = lo que lee el alumno (enunciado y pregunta, con espacios normales); esperado.valor es el número y esperado.texto, la alternativa correcta que ve el alumno.",
+  "verificacion": "Script aparte (3 dic 2026, python3 -I, en el scratchpad de la sesión, fuera del repo: e12/geometria/verificar_casos.py), que no usa el generador: lee cada enunciado y lo resuelve con las fórmulas clásicas de áreas escritas allí (b · h ÷ 2, Pitágoras, semisuma de bases, d1 · d2 ÷ 2, razón de bases, Varignon). Los 20 dieron lo mismo que el generador.",
   "casos": [
     {
-      "semilla": "entrada-1",
-      "entrada": {
-        "tipo": "notables",
-        "u": "dm",
-        "L": 49,
-        "pide": "interior"
+      "semilla": 100,
+      "opciones": {
+        "tipo": "base"
       },
+      "enunciado": "En el triángulo ABC, BC mide 26 m y AB mide 15 m. La altura desde A cae dentro de BC y mide 9 m. ¿Cuál es el área?",
       "esperado": {
-        "respuesta": 1225,
-        "exacta": "1 225 dm²"
+        "valor": 117.0,
+        "texto": "117 m²"
       }
     },
     {
-      "semilla": "salida-1",
-      "entrada": {
-        "tipo": "misma-altura",
-        "sub": "bisectriz-rectangulo",
-        "u": "m",
-        "a": 30,
-        "b": 20
+      "semilla": 101,
+      "opciones": {
+        "tipo": "fuera"
       },
+      "enunciado": "En el triángulo ABC, el ángulo B es obtuso. BC mide 22 m y AB mide 17 m; la altura desde A cae fuera de BC, a 8 m de B, y mide 15 m. ¿Cuál es el área?",
       "esperado": {
-        "respuesta": 180,
-        "exacta": "180 m²"
+        "valor": 165.0,
+        "texto": "165 m²"
       }
     },
     {
-      "semilla": 0,
-      "entrada": {
-        "tipo": "notables",
-        "u": "cm",
-        "L": 28,
-        "pide": "AFG"
+      "semilla": 102,
+      "opciones": {
+        "tipo": "otra"
       },
+      "enunciado": "En el triángulo ABC, BC mide 31 m, AB mide 25 m y la altura desde A sobre BC mide 15 m. ¿Cuánto mide la altura desde C sobre la recta AB?",
       "esperado": {
-        "respuesta": 296,
-        "exacta": "296 cm²"
+        "valor": 18.6,
+        "texto": "18,6 m"
       }
     },
     {
-      "semilla": 1,
-      "entrada": {
-        "tipo": "punto-medio",
-        "u": "dm",
-        "l": 60,
-        "pieza": "ABMP"
+      "semilla": 103,
+      "opciones": {
+        "tipo": "treinta"
       },
+      "enunciado": "Un terreno tiene forma de triángulo isósceles, con dos lados iguales de 16 m y un ángulo de 30° entre ellos. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 1500,
-        "exacta": "1 500 dm²"
+        "valor": 64.0,
+        "texto": "64 m²"
       }
     },
     {
-      "semilla": 2,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "lateral",
-        "u": "m",
-        "S1": 9,
-        "S2": 25
+      "semilla": 104,
+      "opciones": {
+        "tipo": "cev"
       },
+      "enunciado": "En el triángulo ABC de 18 m², D está en BC, con BD y DC en la razón de 2 a 1. ¿Cuánto mide el triángulo ABD?",
       "esperado": {
-        "respuesta": 15,
-        "exacta": "15 m²"
+        "valor": 12.0,
+        "texto": "12 m²"
       }
     },
     {
-      "semilla": 3,
-      "entrada": {
-        "tipo": "misma-altura",
-        "sub": "bisectriz",
-        "u": "cm",
-        "c": 6,
-        "b": 10,
-        "S": 8
+      "semilla": 105,
+      "opciones": {
+        "tipo": "total"
       },
+      "enunciado": "D está en el lado BC del triángulo ABC, con BD y DC en la razón de 5 a 4. El triángulo ABD mide 50 cm². ¿Cuánto mide ABC?",
       "esperado": {
-        "respuesta": 3,
-        "exacta": "3 cm²"
+        "valor": 90.0,
+        "texto": "90 cm²"
       }
     },
     {
-      "semilla": 5,
-      "entrada": {
-        "tipo": "pitagoras",
-        "sub": "mediatriz",
-        "u": "m",
-        "m": 12,
-        "n": 20,
-        "tasa": 0
+      "semilla": 106,
+      "opciones": {
+        "tipo": "cadena"
       },
+      "enunciado": "Un terreno triangular ABC mide 320 m². Una cerca va de A al punto medio M de BC, y otra de M al punto medio N de AB. ¿Cuánto mide el lote BMN?",
       "esperado": {
-        "respuesta": 256,
-        "exacta": "256 m²"
+        "valor": 80.0,
+        "texto": "80 m²"
       }
     },
     {
-      "semilla": 8,
-      "entrada": {
-        "tipo": "punto-medio",
-        "u": "cm",
-        "l": 48,
-        "pieza": "PMC"
+      "semilla": 107,
+      "opciones": {
+        "tipo": "punto"
       },
+      "enunciado": "En el triángulo ABC de 30 m², D está en BC con BD y DC como 1 a 2, y E está en AD con AE y ED como 3 a 2. ¿Cuánto mide el triángulo EDC?",
       "esperado": {
-        "respuesta": 192,
-        "exacta": "192 cm²"
+        "valor": 8.0,
+        "texto": "8 m²"
       }
     },
     {
-      "semilla": 9,
-      "entrada": {
-        "tipo": "equilateros",
-        "sub": "estrella",
-        "u": "m",
-        "R": 8
+      "semilla": 108,
+      "opciones": {
+        "tipo": "par"
       },
+      "enunciado": "Un paralelogramo tiene base de 18 cm y lados inclinados de 25 cm. La distancia a escuadra entre la base y el lado de enfrente es 15 cm. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 349.7025033688163,
-        "exacta": "(128 + 128√3) m²"
+        "valor": 270.0,
+        "texto": "270 cm²"
       }
     },
     {
-      "semilla": 11,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "total",
-        "u": "m",
-        "S1": 9,
-        "S2": 25
+      "semilla": 109,
+      "opciones": {
+        "tipo": "rombo"
       },
+      "enunciado": "Las diagonales de un rombo miden 28 m y 96 m. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 64,
-        "exacta": "64 m²"
+        "valor": 1344.0,
+        "texto": "1 344 m²"
       }
     },
     {
-      "semilla": 13,
-      "entrada": {
-        "tipo": "paralelas",
-        "sub": "diagonales",
-        "u": "dm",
-        "S1": 28,
-        "S2": 16,
-        "B": 8,
-        "b": 6,
-        "h": 7
+      "semilla": 110,
+      "opciones": {
+        "tipo": "romboL"
       },
+      "enunciado": "Un rombo tiene lados de 13 cm y una diagonal de 10 cm. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 12,
-        "exacta": "12 dm²"
+        "valor": 120.0,
+        "texto": "120 cm²"
       }
     },
     {
-      "semilla": 15,
-      "entrada": {
-        "tipo": "equilateros",
-        "sub": "isosceles-lados",
-        "u": "m",
-        "l": 24
+      "semilla": 111,
+      "opciones": {
+        "tipo": "par30"
       },
+      "enunciado": "Un paralelogramo tiene lados de 13 m y 4 m, con un ángulo de 30° entre ellos. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 144,
-        "exacta": "144 m²"
+        "valor": 26.0,
+        "texto": "26 m²"
       }
     },
     {
-      "semilla": 19,
-      "entrada": {
-        "tipo": "punto-medio",
-        "u": "cm",
-        "l": 42,
-        "pieza": "APD"
+      "semilla": 112,
+      "opciones": {
+        "tipo": "trap"
       },
+      "enunciado": "Un trapecio tiene bases de 21 m y 15 m, y su altura mide 13 m. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 588,
-        "exacta": "588 cm²"
+        "valor": 234.0,
+        "texto": "234 m²"
       }
     },
     {
-      "semilla": 21,
-      "entrada": {
-        "tipo": "paralelas",
-        "sub": "trapecio-punto",
-        "u": "m",
-        "B": 7,
-        "b": 5,
-        "h": 2,
-        "pide": "central"
+      "semilla": 113,
+      "opciones": {
+        "tipo": "trapH"
       },
+      "enunciado": "Un trapecio mide 32 cm² y sus bases, 19 cm y 13 cm. ¿Cuánto mide su altura?",
       "esperado": {
-        "respuesta": 7,
-        "exacta": "7 m²"
+        "valor": 2.0,
+        "texto": "2 cm"
       }
     },
     {
-      "semilla": 22,
-      "entrada": {
-        "tipo": "misma-altura",
-        "sub": "rectangulo-razon",
-        "u": "m",
-        "m": 3,
-        "n": 1,
-        "T": 12
+      "semilla": 114,
+      "opciones": {
+        "tipo": "diag"
       },
+      "enunciado": "Un cuadrilátero que no es rombo tiene diagonales de 29 cm y 14 cm, que se cortan a escuadra. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 20,
-        "exacta": "20 m²"
+        "valor": 203.0,
+        "texto": "203 cm²"
       }
     },
     {
-      "semilla": 26,
-      "entrada": {
-        "tipo": "misma-altura",
-        "sub": "razon-segmentos",
-        "u": "m",
-        "S": 50,
-        "m": 2,
-        "n": 3
+      "semilla": 115,
+      "opciones": {
+        "tipo": "trapIso"
       },
+      "enunciado": "Un trapecio isósceles tiene bases de 22 m y 8 m, y sus costados miden 25 m. ¿Cuál es su área?",
       "esperado": {
-        "respuesta": 10,
-        "exacta": "10 m²"
+        "valor": 360.0,
+        "texto": "360 m²"
       }
     },
     {
-      "semilla": 32,
-      "entrada": {
-        "tipo": "equilateros",
-        "sub": "hexagono",
-        "u": "m",
-        "L": 14,
-        "x": 8,
-        "y": 2,
-        "z": 4
+      "semilla": 116,
+      "opciones": {
+        "tipo": "pdentro"
       },
+      "enunciado": "P está dentro del paralelogramo ABCD de 224 m². El triángulo PAB mide 60 m². ¿Cuánto mide el triángulo PCD?",
       "esperado": {
-        "respuesta": 48.49742261192856,
-        "exacta": "28√3 m²"
+        "valor": 52.0,
+        "texto": "52 m²"
       }
     },
     {
-      "semilla": 40,
-      "entrada": {
-        "tipo": "pitagoras",
-        "sub": "semicircunferencia",
-        "u": "m",
-        "d": 34,
-        "a": 16
+      "semilla": 117,
+      "opciones": {
+        "tipo": "varignon"
       },
+      "enunciado": "Un cuadrilátero mide 334 cm². ¿Cuál es el área del paralelogramo que forman los puntos medios de sus lados?",
       "esperado": {
-        "respuesta": 240,
-        "exacta": "240 m²"
+        "valor": 167.0,
+        "texto": "167 cm²"
       }
     },
     {
-      "semilla": 46,
-      "entrada": {
-        "tipo": "equilateros",
-        "sub": "isosceles-base",
-        "u": "m",
-        "b": 16
+      "semilla": 118,
+      "opciones": {
+        "tipo": "cuatro"
       },
+      "enunciado": "P está dentro del paralelogramo ABCD. Los triángulos PAB, PBC y PCD miden 14 m², 16 m² y 7 m². ¿Cuánto mide PDA?",
       "esperado": {
-        "respuesta": 238.85125168440814,
-        "exacta": "(128 + 64√3) m²"
+        "valor": 5.0,
+        "texto": "5 m²"
       }
     },
     {
-      "semilla": 49,
-      "entrada": {
-        "tipo": "equilateros",
-        "sub": "pentagono",
-        "u": "cm",
-        "L": 20,
-        "x": 2,
-        "y": 4,
-        "z": 4
+      "semilla": 119,
+      "opciones": {
+        "tipo": "trapLat"
       },
+      "enunciado": "En el trapecio ABCD, AD es paralelo a BC y las diagonales se cortan en O. El triángulo ABD mide 50 cm² y AOD mide 10 cm². ¿Cuánto mide DOC?",
       "esperado": {
-        "respuesta": 159.3486742963367,
-        "exacta": "92√3 cm²"
-      }
-    },
-    {
-      "semilla": 55,
-      "entrada": {
-        "tipo": "notables",
-        "u": "dm",
-        "L": 42,
-        "pide": "esquina"
-      },
-      "esperado": {
-        "respuesta": 216,
-        "exacta": "216 dm²"
-      }
-    },
-    {
-      "semilla": 56,
-      "entrada": {
-        "tipo": "trapecio",
-        "sub": "desde-total",
-        "u": "cm",
-        "T": 98,
-        "a": 3,
-        "b": 4
-      },
-      "esperado": {
-        "respuesta": 18,
-        "exacta": "18 cm²"
-      }
-    },
-    {
-      "semilla": 163,
-      "entrada": {
-        "tipo": "punto-medio",
-        "u": "cm",
-        "l": 18,
-        "pieza": "DPC"
-      },
-      "esperado": {
-        "respuesta": 54,
-        "exacta": "54 cm²"
+        "valor": 40.0,
+        "texto": "40 cm²"
       }
     }
   ]
