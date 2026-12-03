@@ -7,6 +7,9 @@
     "trigonometria.arcos-compuestos",
     "trigonometria.arcos-multiples"
   ],
+  "rehacer": [
+    "trigonometria.identidades-fundamentales"
+  ],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

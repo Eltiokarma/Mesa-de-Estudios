@@ -116,8 +116,10 @@
     // trigonométrica (la unidad tiene su práctica trig-circunferencia, con áreas por idea); su variante area-ct queda sin unidad.
     // 1 dic (etapa 11, docs/etapa11/propuesta-trigonometria.md, decisión 9): trig-extremos sale también de Funciones
     // trigonométricas (su práctica es trig-funciones) y queda solo en Identidades: ya no es mixto y su fila sale.
+    // 3 dic (etapa 14, docs/etapa14/propuesta-trigonometria.md): trig-identidades sale de Identidades fundamentales (su
+    // práctica es trig-fundamentales); sus tipos suma-k y cofuncion quedan sin unidad, fuera del repaso.
     'trig-identidades': { ...todo(T + 'arcos-multiples', ['triple-producto', 'reduccion-doble', 'triangulo-doble', 'maximo', 'acotar', 'cadena']),
-      ...todo(T + 'arcos-compuestos', ['condicional', 'terreno']), ...todo(T + 'identidades-fundamentales', ['suma-k', 'cofuncion']) },
+      ...todo(T + 'arcos-compuestos', ['condicional', 'terreno']) },
     'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },
     'velocidad-relativa': { ...todo(F + 'movimiento-rectilineo', ['cruce', 'marco', 'idavuelta']), botes: F + 'impulso-y-choques', bote: F + 'vectores' },
   };

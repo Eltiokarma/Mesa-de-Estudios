@@ -5,6 +5,7 @@
   "unidades": [
     "trigonometria.identidades-fundamentales"
   ],
+  "rehacer": true,
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

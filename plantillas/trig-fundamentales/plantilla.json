@@ -1,0 +1,22 @@
+{
+  "id": "trig-fundamentales",
+  "titulo": "Identidades fundamentales: pitagóricas, recíprocas, por cociente y auxiliares",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.identidades-fundamentales"
+  ],
+  "temas": [
+    "Identidades pitagóricas",
+    "Identidades recíprocas",
+    "Identidades por cociente",
+    "Simplificación y demostración",
+    "Identidades auxiliares",
+    "Problemas condicionales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

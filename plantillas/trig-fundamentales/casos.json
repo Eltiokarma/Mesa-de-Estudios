@@ -1,0 +1,457 @@
+{
+ "plantilla": "trig-fundamentales",
+ "nota": "Entrada = _datos del generador (con la pregunta tal como la ve el alumno); esperado.texto es la alternativa que el juez propio (juez.js) da por correcta.",
+ "verificacion": "juez.js (3 dic 2026): no usa el generador; cada condición se resuelve por barrido de 0,05° y bisección, cada expresión se evalúa en 720 ángulos y cada igualdad se prueba en todo su dominio. La alternativa esperada es la única que el juez acepta.",
+ "casos": [
+  {
+   "semilla": "caso-cuadrado-0",
+   "opciones": {
+    "tipo": "cuadrado"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "cuadrado",
+    "nivel": 1,
+    "pregunta": "Si sen²x = 3/5, ¿cuánto vale cos²x?"
+   },
+   "esperado": {
+    "texto": "2/5"
+   }
+  },
+  {
+   "semilla": "caso-cuadrado-1",
+   "opciones": {
+    "tipo": "cuadrado"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "cuadrado",
+    "nivel": 1,
+    "pregunta": "Si sen²x = 1/5, ¿cuánto vale cos²x?"
+   },
+   "esperado": {
+    "texto": "4/5"
+   }
+  },
+  {
+   "semilla": "caso-valor-0",
+   "opciones": {
+    "tipo": "valor"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "valor",
+    "nivel": 2,
+    "pregunta": "Si sen x = −3/5 y x está en el cuadrante III, ¿cuánto vale cos x?"
+   },
+   "esperado": {
+    "texto": "−4/5"
+   }
+  },
+  {
+   "semilla": "caso-valor-1",
+   "opciones": {
+    "tipo": "valor"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "valor",
+    "nivel": 2,
+    "pregunta": "Si sen x = −35/37 y x está en el cuadrante IV, ¿cuánto vale cos x?"
+   },
+   "esperado": {
+    "texto": "12/37"
+   }
+  },
+  {
+   "semilla": "caso-combo-0",
+   "opciones": {
+    "tipo": "combo"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "combo",
+    "nivel": 3,
+    "pregunta": "Si sen x = 15/17 y x está en el cuadrante II, ¿cuánto vale E = 34 sen x + 17 cos x?"
+   },
+   "esperado": {
+    "texto": "22"
+   }
+  },
+  {
+   "semilla": "caso-combo-1",
+   "opciones": {
+    "tipo": "combo"
+   },
+   "entrada": {
+    "idea": "pitagoricas",
+    "tipo": "combo",
+    "nivel": 3,
+    "pregunta": "Si sen x = 15/17 y x está en el cuadrante II, ¿cuánto vale E = 17 sen x + 17 cos x?"
+   },
+   "esperado": {
+    "texto": "7"
+   }
+  },
+  {
+   "semilla": "caso-razon-0",
+   "opciones": {
+    "tipo": "razon"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "razon",
+    "nivel": 1,
+    "pregunta": "Si sen x = 4/5 y cos x = −3/5, ¿cuánto vale cot x?"
+   },
+   "esperado": {
+    "texto": "−3/4"
+   }
+  },
+  {
+   "semilla": "caso-razon-1",
+   "opciones": {
+    "tipo": "razon"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "razon",
+    "nivel": 1,
+    "pregunta": "Si sen x = 20/29 y cos x = 21/29, ¿cuánto vale tan x?"
+   },
+   "esperado": {
+    "texto": "20/21"
+   }
+  },
+  {
+   "semilla": "caso-dominio-0",
+   "opciones": {
+    "tipo": "dominio"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "dominio",
+    "nivel": 2,
+    "pregunta": "¿En qué ángulos de [0°; 360°⟩ falla la igualdad csc x · tan x = sec x?"
+   },
+   "esperado": {
+    "texto": "0°, 90°, 180° y 270°"
+   }
+  },
+  {
+   "semilla": "caso-dominio-1",
+   "opciones": {
+    "tipo": "dominio"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "dominio",
+    "nivel": 2,
+    "pregunta": "¿En qué ángulos de [0°; 360°⟩ falla la igualdad tan x · cot x = 1?"
+   },
+   "esperado": {
+    "texto": "0°, 90°, 180° y 270°"
+   }
+  },
+  {
+   "semilla": "caso-cociente-0",
+   "opciones": {
+    "tipo": "cociente"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "cociente",
+    "nivel": 3,
+    "pregunta": "Si tan x = −3, ¿cuánto vale E = (sen x + 2 cos x) ÷ (sen x + cos x)?"
+   },
+   "esperado": {
+    "texto": "1/2"
+   }
+  },
+  {
+   "semilla": "caso-cociente-1",
+   "opciones": {
+    "tipo": "cociente"
+   },
+   "entrada": {
+    "idea": "reciprocas-division",
+    "tipo": "cociente",
+    "nivel": 3,
+    "pregunta": "Si tan x = 3, ¿cuánto vale E = (2 sen x + cos x) ÷ (sen x − cos x)?"
+   },
+   "esperado": {
+    "texto": "7/2"
+   }
+  },
+  {
+   "semilla": "caso-sec2-0",
+   "opciones": {
+    "tipo": "sec2"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "sec2",
+    "nivel": 1,
+    "pregunta": "Si cot x = 7/24, ¿cuánto vale csc²x?"
+   },
+   "esperado": {
+    "texto": "625/576"
+   }
+  },
+  {
+   "semilla": "caso-sec2-1",
+   "opciones": {
+    "tipo": "sec2"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "sec2",
+    "nivel": 1,
+    "pregunta": "Si cot x = 12/35, ¿cuánto vale csc²x?"
+   },
+   "esperado": {
+    "texto": "1369/1225"
+   }
+  },
+  {
+   "semilla": "caso-sec-0",
+   "opciones": {
+    "tipo": "sec"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "sec",
+    "nivel": 2,
+    "pregunta": "Si tan x = −4/3 y x está en el cuadrante II, ¿cuánto vale sec x?"
+   },
+   "esperado": {
+    "texto": "−5/3"
+   }
+  },
+  {
+   "semilla": "caso-sec-1",
+   "opciones": {
+    "tipo": "sec"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "sec",
+    "nivel": 2,
+    "pregunta": "Si cot x = 21/20 y x está en el cuadrante III, ¿cuánto vale csc x?"
+   },
+   "esperado": {
+    "texto": "−29/20"
+   }
+  },
+  {
+   "semilla": "caso-pareja-0",
+   "opciones": {
+    "tipo": "pareja"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "pareja",
+    "nivel": 3,
+    "pregunta": "Si csc x + cot x = 3, ¿cuánto vale csc x − cot x?"
+   },
+   "esperado": {
+    "texto": "1/3"
+   }
+  },
+  {
+   "semilla": "caso-pareja-1",
+   "opciones": {
+    "tipo": "pareja"
+   },
+   "entrada": {
+    "idea": "otras-pitagoricas",
+    "tipo": "pareja",
+    "nivel": 3,
+    "pregunta": "Si sec x + tan x = 3/2, ¿cuánto vale sec x − tan x?"
+   },
+   "esperado": {
+    "texto": "2/3"
+   }
+  },
+  {
+   "semilla": "caso-reduce-0",
+   "opciones": {
+    "tipo": "reduce"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "reduce",
+    "nivel": 1,
+    "pregunta": "Simplifica E = cot x · sen x + cos x."
+   },
+   "esperado": {
+    "texto": "2 cos x"
+   }
+  },
+  {
+   "semilla": "caso-reduce-1",
+   "opciones": {
+    "tipo": "reduce"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "reduce",
+    "nivel": 1,
+    "pregunta": "Simplifica E = csc x − cos x · cot x."
+   },
+   "esperado": {
+    "texto": "sen x"
+   }
+  },
+  {
+   "semilla": "caso-contra-0",
+   "opciones": {
+    "tipo": "contra"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "contra",
+    "nivel": 2,
+    "pregunta": "¿Cuál de estos giros es un contraejemplo de sen x + cos x = 1?"
+   },
+   "esperado": {
+    "texto": "180°"
+   }
+  },
+  {
+   "semilla": "caso-contra-1",
+   "opciones": {
+    "tipo": "contra"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "contra",
+    "nivel": 2,
+    "pregunta": "¿Cuál de estos giros es un contraejemplo de cos x = 1 − sen x?"
+   },
+   "esperado": {
+    "texto": "30°"
+   }
+  },
+  {
+   "semilla": "caso-no-identidad-0",
+   "opciones": {
+    "tipo": "no-identidad"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "no-identidad",
+    "nivel": 3,
+    "pregunta": "¿Cuál de estas igualdades no es una identidad?"
+   },
+   "esperado": {
+    "texto": "sec x + csc x = 1"
+   }
+  },
+  {
+   "semilla": "caso-no-identidad-1",
+   "opciones": {
+    "tipo": "no-identidad"
+   },
+   "entrada": {
+    "idea": "simplificar-demostrar",
+    "tipo": "no-identidad",
+    "nivel": 3,
+    "pregunta": "¿Cuál de estas igualdades no es una identidad?"
+   },
+   "esperado": {
+    "texto": "(sen x + cos x)² = 1"
+   }
+  },
+  {
+   "semilla": "caso-aux-0",
+   "opciones": {
+    "tipo": "aux"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "aux",
+    "nivel": 1,
+    "pregunta": "Si sen x cos x = 2/5, ¿cuánto vale (sen x + cos x)²?"
+   },
+   "esperado": {
+    "texto": "9/5"
+   }
+  },
+  {
+   "semilla": "caso-aux-1",
+   "opciones": {
+    "tipo": "aux"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "aux",
+    "nivel": 1,
+    "pregunta": "Si sen x cos x = 1/6, ¿cuánto vale (sen x + cos x)²?"
+   },
+   "esperado": {
+    "texto": "4/3"
+   }
+  },
+  {
+   "semilla": "caso-cond-0",
+   "opciones": {
+    "tipo": "cond"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "cond",
+    "nivel": 2,
+    "pregunta": "Si sen x + cos x = 5/6, ¿cuánto vale sen x cos x?"
+   },
+   "esperado": {
+    "texto": "−11/72"
+   }
+  },
+  {
+   "semilla": "caso-cond-1",
+   "opciones": {
+    "tipo": "cond"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "cond",
+    "nivel": 2,
+    "pregunta": "Si sen x − cos x = 3/4, ¿cuánto vale sen x cos x?"
+   },
+   "esperado": {
+    "texto": "7/32"
+   }
+  },
+  {
+   "semilla": "caso-examen-0",
+   "opciones": {
+    "tipo": "examen"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "examen",
+    "nivel": 3,
+    "pregunta": "Si sen x cos x = 1/6, ¿cuánto vale sen⁴x + cos⁴x?"
+   },
+   "esperado": {
+    "texto": "17/18"
+   }
+  },
+  {
+   "semilla": "caso-examen-1",
+   "opciones": {
+    "tipo": "examen"
+   },
+   "entrada": {
+    "idea": "auxiliares",
+    "tipo": "examen",
+    "nivel": 3,
+    "pregunta": "Si sen x cos x = −1/5, ¿cuánto vale sen⁴x + cos⁴x?"
+   },
+   "esperado": {
+    "texto": "23/25"
+   }
+  }
+ ]
+}

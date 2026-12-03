@@ -367,6 +367,30 @@
     "PROD-los-dos-a-la-vez": {
       "respaldo": "hipotesis",
       "describe": "Exige que los dos factores valgan cero a la vez"
+    },
+    "TRID-OTRA-da-la-otra-razon": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula la otra razón con sen²x + cos²x = 1 y la da como respuesta, sin dividir"
+    },
+    "TRID-INVIERTE-da-la-cotangente": {
+      "respaldo": "hipotesis",
+      "describe": "Divide al revés: da la cotangente en vez de la tangente"
+    },
+    "TRID-SIGNO-otra-razon-con-el-signo-al-reves": {
+      "respaldo": "hipotesis",
+      "describe": "Saca la otra razón con la raíz pero le pone el signo que no es de su cuadrante"
+    },
+    "TRID-SIGNO-DOBLE-signo-del-termino-doble": {
+      "respaldo": "hipotesis",
+      "describe": "Al elevar al cuadrado pone el término doble con el signo contrario"
+    },
+    "TRID-MITAD-no-divide-entre-2": {
+      "respaldo": "hipotesis",
+      "describe": "Despeja 2 sen x cos x y no divide entre 2"
+    },
+    "TRID-SIN-UNO-olvida-el-uno": {
+      "respaldo": "hipotesis",
+      "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
     }
   },
   "pares": [
@@ -2380,6 +2404,144 @@
             "texto": "5π/3",
             "clave": "5π/3",
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-28",
+      "plantilla": "trig-fundamentales",
+      "unidad": "trigonometria.identidades-fundamentales",
+      "mide": "Tangente desde una razón y el cuadrante: la otra razón sale de sen²x + cos²x = 1 con el signo de su cuadrante",
+      "A": {
+        "enunciado": "Si sen x = −5/13 y x está en el cuadrante III, ¿cuánto vale tan x?",
+        "datos": {
+          "modelo": {
+            "f": "sen",
+            "v": -0.38461538461538464,
+            "q": 3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−12/13",
+            "valor": -0.9230769230769231,
+            "error": "TRID-OTRA-da-la-otra-razon"
+          },
+          {
+            "texto": "5/12",
+            "valor": 0.4166666666666667,
+            "correcta": true
+          },
+          {
+            "texto": "12/5",
+            "valor": 2.4,
+            "error": "TRID-INVIERTE-da-la-cotangente"
+          },
+          {
+            "texto": "−5/12",
+            "valor": -0.4166666666666667,
+            "error": "TRID-SIGNO-otra-razon-con-el-signo-al-reves"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si cos x = −3/5 y x está en el cuadrante II, ¿cuánto vale tan x?",
+        "datos": {
+          "modelo": {
+            "f": "cos",
+            "v": -0.6,
+            "q": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "4/3",
+            "valor": 1.3333333333333333,
+            "error": "TRID-SIGNO-otra-razon-con-el-signo-al-reves"
+          },
+          {
+            "texto": "−3/4",
+            "valor": -0.75,
+            "error": "TRID-INVIERTE-da-la-cotangente"
+          },
+          {
+            "texto": "4/5",
+            "valor": 0.8,
+            "error": "TRID-OTRA-da-la-otra-razon"
+          },
+          {
+            "texto": "−4/3",
+            "valor": -1.3333333333333333,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-29",
+      "plantilla": "trig-fundamentales",
+      "unidad": "trigonometria.identidades-fundamentales",
+      "mide": "Problema condicional: al elevar al cuadrado aparece 1 + 2 sen x cos x (o 1 − 2 sen x cos x) y hay que despejar el producto",
+      "A": {
+        "enunciado": "Si sen x + cos x = 3/5, ¿cuánto vale sen x cos x?",
+        "datos": {
+          "modelo": {
+            "op": "+",
+            "s": 0.6
+          }
+        },
+        "opciones": [
+          {
+            "texto": "8/25",
+            "valor": 0.32,
+            "error": "TRID-SIGNO-DOBLE-signo-del-termino-doble"
+          },
+          {
+            "texto": "−16/25",
+            "valor": -0.64,
+            "error": "TRID-MITAD-no-divide-entre-2"
+          },
+          {
+            "texto": "9/50",
+            "valor": 0.18,
+            "error": "TRID-SIN-UNO-olvida-el-uno"
+          },
+          {
+            "texto": "−8/25",
+            "valor": -0.32,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si sen x − cos x = 5/7, ¿cuánto vale sen x cos x?",
+        "datos": {
+          "modelo": {
+            "op": "−",
+            "s": 0.7142857142857143
+          }
+        },
+        "opciones": [
+          {
+            "texto": "12/49",
+            "valor": 0.24489795918367346,
+            "correcta": true
+          },
+          {
+            "texto": "−25/98",
+            "valor": -0.25510204081632654,
+            "error": "TRID-SIN-UNO-olvida-el-uno"
+          },
+          {
+            "texto": "−12/49",
+            "valor": -0.24489795918367346,
+            "error": "TRID-SIGNO-DOBLE-signo-del-termino-doble"
+          },
+          {
+            "texto": "24/49",
+            "valor": 0.4897959183673469,
+            "error": "TRID-MITAD-no-divide-entre-2"
           }
         ]
       }

@@ -4,8 +4,7 @@
   "formato": "predicciones",
   "unidades": [
     "trigonometria.arcos-multiples",
-    "trigonometria.arcos-compuestos",
-    "trigonometria.identidades-fundamentales"
+    "trigonometria.arcos-compuestos"
   ],
   "estado": "borrador",
   "version": "0.1.0",

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["trigonometria.identidades-fundamentales"],
       "nivel": "básico",
       "enunciado": "Si cos x = 5/13 y x es agudo, calcula sen x, tan x y csc x.",
       "respuesta": "sen x = 12/13, tan x = 12/5 y csc x = 13/12.",
@@ -17,19 +18,22 @@
     },
     {
       "id": "p2",
+      "unidades": ["trigonometria.identidades-fundamentales"],
       "nivel": "básico",
       "enunciado": "Simplifica E = (sec x − cos x) / tan x.",
-      "respuesta": "E = sen x.",
+      "respuesta": "E = sen x, con sen x ≠ 0 y cos x ≠ 0.",
       "pasos": [
         "Todo en senos y cosenos: sec x − cos x = 1/cos x − cos x = (1 − cos²x)/cos x.",
         "Con la pitagórica, 1 − cos²x = sen²x: el numerador queda sen²x / cos x.",
         "Dividir entre tan x = sen x / cos x es multiplicar por cos x / sen x: (sen²x / cos x) · (cos x / sen x) = sen x.",
-        "Control con x = 30°: (2/√3 − √3/2)/(1/√3) = (1/(2√3))·√3 = 1/2 = sen 30°."
+        "Control con x = 30°: (2/√3 − √3/2)/(1/√3) = (1/(2√3))·√3 = 1/2 = sen 30°.",
+        "E divide entre cos x (en sec x y tan x) y entre tan x, que vale 0 donde sen x = 0: esos giros quedan fuera, aunque sen x exista ahí."
       ],
       "verificar": [ { "fn": "identidad", "args": [{ "izq": "(sec(x) - cos(x))/tan(x)", "der": "sen(x)" }], "espera": { "es": true } } ]
     },
     {
       "id": "p3",
+      "unidades": ["trigonometria.identidades-fundamentales"],
       "nivel": "básico",
       "enunciado": "Demuestra que tan x + cot x = sec x · csc x.",
       "respuesta": "Se cumple para todo x con sen x ≠ 0 y cos x ≠ 0.",
@@ -44,6 +48,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["trigonometria.arcos-compuestos"],
       "nivel": "intermedio",
       "enunciado": "Calcula cos 75° usando 75° = 45° + 30°.",
       "respuesta": "cos 75° = (√6 − √2)/4 ≈ 0,26.",
@@ -56,6 +61,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["trigonometria.arcos-compuestos"],
       "nivel": "intermedio",
       "enunciado": "Con la convención de academia (sen 37° = 3/5), calcula sen 8° usando 8° = 45° − 37°.",
       "respuesta": "sen 8° = √2/10.",
@@ -68,6 +74,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["trigonometria.arcos-compuestos"],
       "nivel": "intermedio",
       "enunciado": "Si tan a = 2 y tan b = 3, con a y b agudos, calcula tan(a + b) y el ángulo a + b.",
       "respuesta": "tan(a + b) = −1 y a + b = 135°.",
@@ -80,6 +87,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["trigonometria.arcos-multiples"],
       "nivel": "intermedio",
       "enunciado": "Si sen x = 5/13 y x está en el segundo cuadrante, calcula sen 2x y cos 2x.",
       "respuesta": "sen 2x = −120/169 y cos 2x = 119/169.",
@@ -92,6 +100,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["trigonometria.arcos-multiples"],
       "nivel": "intermedio",
       "enunciado": "Si cos x = 1/9 y x es agudo, calcula sen(x/2) y cos(x/2).",
       "respuesta": "sen(x/2) = 2/3 y cos(x/2) = √5/3.",
@@ -105,6 +114,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["trigonometria.arcos-multiples"],
       "nivel": "avanzado",
       "enunciado": "Si cos x = −119/169 y 180° < x < 270°, calcula sen(x/2) y cos(x/2).",
       "respuesta": "sen(x/2) = 12/13 y cos(x/2) = −5/13.",
@@ -118,6 +128,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["trigonometria.arcos-multiples"],
       "nivel": "avanzado",
       "enunciado": "Si sen x = 1/4, calcula sen 3x.",
       "respuesta": "sen 3x = 11/16.",

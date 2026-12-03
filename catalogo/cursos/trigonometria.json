@@ -153,13 +153,14 @@
         "Identidades recíprocas y por división",
         "Identidades pitagóricas",
         "Identidades auxiliares",
-        "Simplificación y demostración"
+        "Simplificación y demostración",
+        "Problemas condicionales"
       ],
       "universidades": {"uni": {"semanas": [6]}, "unmsm": {"temas": [7]}},
       "potencial_visual": "medio",
       "grado": 4,
-      "requiere": ["trigonometria.angulos-en-posicion-normal"],
-      "plantillas": ["identidades-trig", "trig-extremos", "trig-identidades"],
+      "requiere": ["trigonometria.circunferencia-trigonometrica"],
+      "plantillas": ["trig-fundamentales", "identidades-trig", "trig-extremos"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {
