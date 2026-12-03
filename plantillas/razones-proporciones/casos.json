@@ -1,0 +1,322 @@
+{
+  "plantilla": "razones-proporciones",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 12 (3 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e12/aritmetica/casos.py, Python con fuerza bruta y fracciones exactas): en cada uno se probó todo valor posible y uno solo cumple el enunciado. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "restar-dividir"
+      },
+      "entrada": {
+        "idea": "restar-dividir",
+        "tipo": "unidades",
+        "G": 3,
+        "ug": "h",
+        "C": 20,
+        "uc": "min"
+      },
+      "esperado": {
+        "respuesta": 9
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "restar-dividir"
+      },
+      "entrada": {
+        "idea": "restar-dividir",
+        "tipo": "dos-razones",
+        "r": 30,
+        "k": 6
+      },
+      "esperado": {
+        "respuesta": 36
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "restar-dividir"
+      },
+      "entrada": {
+        "idea": "restar-dividir",
+        "tipo": "razon-dada",
+        "p": 7,
+        "q": 2,
+        "a": 98
+      },
+      "esperado": {
+        "respuesta": 28
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "proporcion"
+      },
+      "entrada": {
+        "idea": "proporcion",
+        "tipo": "cuarta",
+        "t": [
+          16,
+          72,
+          18,
+          81
+        ],
+        "pos": 0
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "proporcion"
+      },
+      "entrada": {
+        "idea": "proporcion",
+        "tipo": "receta",
+        "P": 6,
+        "Q": 3,
+        "B": 8
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "proporcion"
+      },
+      "entrada": {
+        "idea": "proporcion",
+        "tipo": "aritmetica",
+        "A": 12,
+        "B": 42,
+        "C": 52
+      },
+      "esperado": {
+        "respuesta": 82
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "partes"
+      },
+      "entrada": {
+        "idea": "partes",
+        "tipo": "total",
+        "p": 3,
+        "q": 2,
+        "T": 30,
+        "pide": 0
+      },
+      "esperado": {
+        "respuesta": 18
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "partes"
+      },
+      "entrada": {
+        "idea": "partes",
+        "tipo": "diferencia",
+        "p": 5,
+        "q": 3,
+        "D": 18,
+        "pide": 1
+      },
+      "esperado": {
+        "respuesta": 27
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "partes"
+      },
+      "entrada": {
+        "idea": "partes",
+        "tipo": "producto",
+        "p": 2,
+        "q": 5,
+        "M": 90
+      },
+      "esperado": {
+        "respuesta": 21
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "serie"
+      },
+      "entrada": {
+        "idea": "serie",
+        "tipo": "suma",
+        "ps": [
+          3,
+          2,
+          7
+        ],
+        "S": 48,
+        "j": 1
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "serie"
+      },
+      "entrada": {
+        "idea": "serie",
+        "tipo": "producto-serie",
+        "ps": [
+          2,
+          4,
+          7
+        ],
+        "M": 1512,
+        "j": 2
+      },
+      "esperado": {
+        "respuesta": 21
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "serie"
+      },
+      "entrada": {
+        "idea": "serie",
+        "tipo": "cadena",
+        "p": 3,
+        "q": 4,
+        "s": 5,
+        "t": 1,
+        "N": 195,
+        "j": 1
+      },
+      "esperado": {
+        "respuesta": 100
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "medias"
+      },
+      "entrada": {
+        "idea": "medias",
+        "tipo": "elegir",
+        "med": "G",
+        "x": 8,
+        "y": 18
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "medias"
+      },
+      "entrada": {
+        "idea": "medias",
+        "tipo": "continua",
+        "A": 64,
+        "C": 100,
+        "pide": 0
+      },
+      "esperado": {
+        "respuesta": 80
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "medias"
+      },
+      "entrada": {
+        "idea": "medias",
+        "tipo": "ma-mh",
+        "MA": 75,
+        "MH": 27
+      },
+      "esperado": {
+        "respuesta": 45
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "cambios"
+      },
+      "entrada": {
+        "idea": "cambios",
+        "tipo": "llegan",
+        "p": 6,
+        "q": 1,
+        "h": 6,
+        "rr": 3,
+        "ss": 1,
+        "j": 0,
+        "pareja": true
+      },
+      "esperado": {
+        "respuesta": 24
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "cambios"
+      },
+      "entrada": {
+        "idea": "cambios",
+        "tipo": "un-grupo",
+        "p": 3,
+        "q": 5,
+        "h": -3,
+        "rr": 3,
+        "ss": 4
+      },
+      "esperado": {
+        "respuesta": 9
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "cambios"
+      },
+      "entrada": {
+        "idea": "cambios",
+        "tipo": "se-van",
+        "p": 4,
+        "q": 3,
+        "h": 4,
+        "rr": 3,
+        "ss": 2,
+        "j": 0,
+        "pareja": false
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    }
+  ]
+}

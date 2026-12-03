@@ -1,0 +1,95 @@
+{
+  "titulo": "Razones y proporciones: comparar, proporciones, partes, series, medias y cambios: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En una reunión había 5 varones por cada mujer. Luego llegan 10 parejas, y quedan 5 varones por cada 2 mujeres. ¿Cuántos varones había al inicio? Datos: Si a : b = p : q, entonces a = p × k y b = q × k. Cada pareja que llega o se va es de un varón y una mujer. Alternativas: A) 50   B) 40   C) 30   D) 6",
+      "respuesta": "C) 30",
+      "pasos": [
+        "Antes: 5k y 1k. Después: 5k + 10 y 1k + 10, en razón 5 a 2.",
+        "En cruz sale k = 6: 5 × 6 = 30.",
+        "Respuesta: 30."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "De dos números, la media aritmética es 100 y la armónica es 64. ¿Cuál es su media geométrica? Datos: Para dos números, media aritmética × media armónica = (media geométrica)². Alternativas: A) 80   B) 82   C) 36   D) 6400",
+      "respuesta": "A) 80",
+      "pasos": [
+        "(media geométrica)² = 100 × 64 = 6400.",
+        "Media geométrica: 80.",
+        "Respuesta: 80."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Dos tanques tienen 16 L y 48 L de agua. Se pasa agua del más lleno al otro, sin perder nada, hasta que tengan lo mismo. ¿Cuántos litros quedan en cada uno? Datos: Media aritmética de a y b: (a + b) ÷ 2. Media geométrica de a y b: √(a × b). Media armónica de a y b: 2 × a × b ÷ (a + b). Alternativas: A) 32 L   B) unos 27,71 L   C) 24 L   D) 64 L",
+      "respuesta": "A) 32 L",
+      "pasos": [
+        "Se conserva la suma: media aritmética.",
+        "Resultado: 32 L.",
+        "Respuesta: 32 L."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La razón geométrica de a a b es 6/7 y a = 84. ¿Cuánto vale b? Datos: Razón geométrica de a a b: a ÷ b. Alternativas: A) 85   B) 14   C) 72   D) 98",
+      "respuesta": "D) 98",
+      "pasos": [
+        "a es 6 veces 14, porque 84 ÷ 6 = 14.",
+        "b es 7 veces 14: b = 98.",
+        "Respuesta: 98."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "De dos números, la media aritmética es 75 y la armónica es 27. ¿Cuál es su media geométrica? Datos: Para dos números, media aritmética × media armónica = (media geométrica)². Alternativas: A) 51   B) 2025   C) 45   D) 48",
+      "respuesta": "C) 45",
+      "pasos": [
+        "(media geométrica)² = 75 × 27 = 2025.",
+        "Media geométrica: 45.",
+        "Respuesta: 45."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La razón geométrica de a a b es 4/3 y a = 60. ¿Cuánto vale b? Datos: Razón geométrica de a a b: a ÷ b. Alternativas: A) 15   B) 59   C) 45   D) 80",
+      "respuesta": "C) 45",
+      "pasos": [
+        "a es 4 veces 15, porque 60 ÷ 4 = 15.",
+        "b es 3 veces 15: b = 45.",
+        "Respuesta: 45."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "En una proporción continua, los dos primeros términos son 4 y 10. ¿Cuál es la tercera proporcional? Datos: Proporción continua: a/x = x/c; x es la media proporcional y c, la tercera proporcional. En una proporción, el producto de los extremos es igual al de los medios. Alternativas: A) 25   B) 16   C) 14   D) 100",
+      "respuesta": "A) 25",
+      "pasos": [
+        "4/10 = 10/x, así que 4 × x = 10 × 10.",
+        "x = 100 ÷ 4 = 25.",
+        "Respuesta: 25."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En una reunión había 5 varones por cada 3 mujeres. Luego llegan 6 parejas, y quedan 3 varones por cada 2 mujeres. ¿Cuántas mujeres había al inicio? Datos: Si a : b = p : q, entonces a = p × k y b = q × k. Cada pareja que llega o se va es de un varón y una mujer. Alternativas: A) 30   B) 18   C) 6   D) 54   E) 24",
+      "respuesta": "B) 18",
+      "pasos": [
+        "Antes: 5k y 3k. Después: 5k + 6 y 3k + 6, en razón 3 a 2.",
+        "En cruz sale k = 6: 3 × 6 = 18.",
+        "Respuesta: 18."
+      ]
+    }
+  ]
+}

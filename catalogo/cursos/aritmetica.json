@@ -66,8 +66,10 @@
       "temas": [
         "Razón aritmética y geométrica",
         "Proporciones discretas y continuas",
+        "Razón, partes y total",
+        "Serie de razones geométricas equivalentes",
         "Medias aritmética, geométrica y armónica",
-        "Serie de razones geométricas equivalentes"
+        "Cambios que alteran una razón"
       ],
       "universidades": {
         "uni": {
@@ -85,7 +87,7 @@
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": ["aritmetica.numeros-racionales"],
-      "plantillas": ["regla-de-tres", "porcentajes-planteo"],
+      "plantillas": ["razones-proporciones", "regla-de-tres"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

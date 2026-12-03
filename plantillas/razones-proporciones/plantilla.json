@@ -1,0 +1,22 @@
+{
+  "id": "razones-proporciones",
+  "titulo": "Razones y proporciones: comparar, proporciones, partes, series, medias y cambios",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.razones-y-proporciones"
+  ],
+  "temas": [
+    "Razón aritmética y geométrica",
+    "Proporciones discretas y continuas",
+    "Razón, partes y total",
+    "Serie de razones geométricas equivalentes",
+    "Medias aritmética, geométrica y armónica",
+    "Cambios que alteran una razón"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

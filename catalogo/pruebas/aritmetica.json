@@ -482,6 +482,18 @@
     "suma-las-cifras": {
       "respaldo": "parcial",
       "describe": "Suma las cifras del resultado, los números a la vista (RN-TODO; Minedu-UMC, transferencia)"
+    },
+    "junta-sin-igualar": {
+      "respaldo": "hipotesis",
+      "describe": "Junta dos razones con un término común sin igualarlo (RP-CAD)"
+    },
+    "da-k": {
+      "respaldo": "hipotesis",
+      "describe": "Da k, lo que vale cada parte, en vez de la cantidad (AT-CONSTANTE)"
+    },
+    "da-otro-numero": {
+      "respaldo": "hipotesis",
+      "describe": "Da otra de las cantidades de la razón, no la que se pide (AT-CUAL)"
     }
   },
   "pares": [
@@ -3141,6 +3153,77 @@
           {
             "texto": "16",
             "valor": 16,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-45",
+      "plantilla": "razones-proporciones",
+      "unidad": "aritmetica.razones-y-proporciones",
+      "nombreUnidad": "Razones y proporciones",
+      "mide": "Razones encadenadas: igualar el término común antes de juntar las dos razones (San Marcos 2023-II)",
+      "A": {
+        "enunciado": "Tres números cumplen que a es a b como 1 es a 2, y b es a c como 3 es a 4. Si c − a = 30, ¿cuánto vale b?",
+        "datos": {
+          "p": 1,
+          "q": 2,
+          "s": 3,
+          "t": 4,
+          "D": 30
+        },
+        "opciones": [
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "junta-sin-igualar"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "da-k"
+          },
+          {
+            "texto": "36",
+            "valor": 36,
+            "correcta": true
+          },
+          {
+            "texto": "48",
+            "valor": 48,
+            "error": "da-otro-numero"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Tres números cumplen que a es a b como 2 es a 5, y b es a c como 3 es a 4. Si c − a = 84, ¿cuánto vale b?",
+        "datos": {
+          "p": 2,
+          "q": 5,
+          "s": 3,
+          "t": 4,
+          "D": 84
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "da-k"
+          },
+          {
+            "texto": "210",
+            "valor": 210,
+            "error": "junta-sin-igualar"
+          },
+          {
+            "texto": "120",
+            "valor": 120,
+            "error": "da-otro-numero"
+          },
+          {
+            "texto": "90",
+            "valor": 90,
             "correcta": true
           }
         ]

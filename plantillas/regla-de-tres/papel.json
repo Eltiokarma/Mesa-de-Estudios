@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["aritmetica.razones-y-proporciones"],
       "nivel": "básico",
       "enunciado": "Dos números están en la razón de 5 a 3 y se diferencian en 18. ¿Cuál es el mayor?",
       "respuesta": "45 (los números son 45 y 27).",
@@ -55,6 +56,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["aritmetica.razones-y-proporciones"],
       "nivel": "básico",
       "enunciado": "Se cumple que a/3 = b/4 = c/5 y que a + b + c = 72. Halla a, b y c.",
       "respuesta": "a = 18, b = 24 y c = 30.",
@@ -125,6 +127,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["aritmetica.razones-y-proporciones"],
       "nivel": "básico",
       "enunciado": "Halla la media proporcional de 8 y 18, y la tercera proporcional de 8 y 12.",
       "respuesta": "La media proporcional es 12; la tercera proporcional es 18.",
@@ -196,6 +199,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "básico",
       "enunciado": "Con 3 kg de harina una panadería hace 40 panes. ¿Cuántos panes iguales hace con 7,5 kg?",
       "respuesta": "100 panes.",
@@ -238,6 +242,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "básico",
       "enunciado": "Nueve pintores terminan de pintar un colegio en 16 días. ¿En cuántos días lo terminarían 12 pintores del mismo ritmo?",
       "respuesta": "12 días.",
@@ -289,6 +294,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "intermedio",
       "enunciado": "Veinte obreros pueden hacer una obra en 30 días. Después de trabajar 10 días se retiran 4 obreros. ¿En cuántos días, en total, se termina la obra?",
       "respuesta": "En 35 días.",
@@ -341,6 +347,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "intermedio",
       "enunciado": "Quince obreros, trabajando 8 horas diarias, cavan 300 m de zanja en 24 días. ¿Cuántos días necesitan 20 obreros, trabajando 6 horas diarias, para cavar 450 m de la misma zanja?",
       "respuesta": "36 días.",
@@ -397,6 +404,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "intermedio",
       "enunciado": "Reparte 2700 soles en forma inversamente proporcional a 4, 6 y 3. ¿Cuánto recibe cada uno?",
       "respuesta": "900, 600 y 1200 soles.",
@@ -513,6 +521,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["aritmetica.magnitudes-proporcionales"],
       "nivel": "avanzado",
       "enunciado": "Se reparten 1500 soles entre dos socios en forma directamente proporcional a los meses que trabajaron (3 y 5) e inversamente proporcional a sus faltas (2 y 5). ¿Cuánto recibe cada uno?",
       "respuesta": "900 y 600 soles.",
@@ -601,6 +610,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.ruedas-poleas-engranajes"],
       "nivel": "intermedio",
       "enunciado": "Un engranaje de 36 dientes engrana con otro de 24 dientes. Si el grande da 40 vueltas por minuto, ¿cuántas vueltas por minuto da el chico, y en qué sentido gira?",
       "respuesta": "60 vueltas por minuto, en sentido contrario al grande.",

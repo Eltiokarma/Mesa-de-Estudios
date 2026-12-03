@@ -763,3 +763,30 @@ sumar por la palabra «más» y combinar todos los números a la vista, en prima
 Descartados de la investigación de ChatGPT: RN-REF, RN-FABS y RN-REST (fracciones del resto: son de Planteo de ecuaciones
 y Números racionales), RN-LIN, RN-FIJO y RN-INV (proporcionalidad), RN-RESTO, RN-FRAC y RN-RESTSUM (división entera:
 Las cuatro operaciones), RN-MEDIA y RN-MAYOR (promedio ponderado: Mezclas y Estadística).
+
+## Razones y proporciones (3 dic, Etapa 12)
+
+Códigos de `contenido/teoria/aritmetica/razones-y-proporciones.js` y de la práctica `plantillas/razones-proporciones/`
+(propuesta: `docs/etapa12/propuesta-aritmetica.md`). Los RP-* vienen de la investigación de ChatGPT
+(`docs/investigacion/etapa12/aritmetica.razones-y-proporciones.md`, §3), revisados aquí.
+
+| Código | Qué hace el alumno | Respaldo | Fuente o nota |
+| --- | --- | --- | --- |
+| `AR6` (= RP-ADI) | Conserva la resta en vez de la razón (receta de 4 por 6 → 7 por 9) | documentado | CSMS (Hart 1981); Van Dooren, De Bock y Verschaffel 2010 (BR03) |
+| `AR14` | Rapidez media de ida y vuelta como promedio simple (60 y 40 → 50) | parcial | Ver la fila AR14 de arriba |
+| `RP-TOT` | Usa el consecuente como si fuera el total (2 por cada 5, 35 en total → 14) | parcial | I, Martinez y Dougherty 2018/2020 (documentado en su manuscrito con escolares de EE. UU.; aquí por transferencia) |
+| `RP-ENTER` | Cree que una razón no se puede ampliar por un factor no entero | parcial | Fernández Verdú y Llinares Ciscar 2012 (el factor no entero cambia la estrategia; transferencia) |
+| `RP-FIJO` | Toma los términos de la razón como cantidades fijas | parcial | I, Martinez y Dougherty 2018/2020 (no se usa como distractor aún) |
+| `RP-UNI` | Compara cantidades en unidades distintas (1 L con 250 mL → 1/250) | hipótesis | Criterio matemático |
+| `RP-ORD` | Invierte el orden de la razón o la clase que se pide | hipótesis | — |
+| `RP-UNO` | Multiplica un solo término de una razón al igualarla | hipótesis | — |
+| `RP-CAD` | Junta dos razones con un término común sin igualarlo (2 : 3 y 6 : 5 → 2 : 3 : 5) | hipótesis | Trampa deducida de San Marcos 2023-II (p. 32) |
+| `RP-SER` | Suma las razones en vez de sumar antecedentes y consecuentes | hipótesis | Trampa deducida de San Marcos 2024-II (p. 31) |
+| `RP-MED` | Usa la media aritmética para cualquier «media» | hipótesis | — |
+| `RP-RAIZ` | Olvida sacar la raíz (k² o k³ como k; el área como lado) | hipótesis | — |
+| `RP-EST` | Mezcla cantidades de antes y de después de un cambio | hipótesis | — |
+| `RP-UNGRUPO` | Aplica a un solo grupo un cambio que es de los dos (o al revés) | hipótesis | Trampa deducida de San Marcos 2026-II (p. 31): «restar las parejas solo de un grupo» |
+| `AT-CUAL`, `AT-CONSTANTE`, `AT-INVIERTE`, `AT-PRODUCTO`, `AT-REPARTE-IGUAL`, `AT-SUMA`, `AT-JUNTA`, `AT-MEDIA`, `AT-GEOMETRICA`, `AT-SIGNO`, `AT-PARTES`, `AT-MAYOR` | Dar otra cantidad, dar k, cruzar al revés, no dividir, repartir igual, sumar los datos, juntar dos datos sin sentido, elegir otra media, usar la geométrica donde va la aritmética, cambiar un signo, olvidar dividir entre las partes, elegir por el número mayor | hipótesis | Heredados de la teoría de antes (AT-*) |
+
+Prueba del curso: ari-45 (razones encadenadas con diferencia) a la reserva, con los errores `junta-sin-igualar`, `da-k` y
+`da-otro-numero` (hipótesis).
