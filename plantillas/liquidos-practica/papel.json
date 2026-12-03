@@ -1,0 +1,85 @@
+{
+  "titulo": "Líquidos, sólidos y cambios de estado: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La cera derretida que cae de una vela se endurece sobre la mesa. ¿Qué cambio de estado es? Datos: Fusión: sólido a líquido; vaporización: líquido a gas; sublimación: sólido a gas. Solidificación, condensación y sublimación inversa: los mismos cambios al revés. Alternativas: A) solidificación   B) sublimación   C) vaporización   D) condensación   E) fusión",
+      "respuesta": "A) solidificación",
+      "pasos": [
+        "Pasa de líquido a sólido:",
+        "solidificación"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una celda cúbica tiene un átomo en cada una de sus 8 esquinas y uno en el centro de las 2 caras de arriba y de abajo. ¿Cuántos átomos le tocan a la celda? Datos: A la celda le toca lo que queda dentro: esquina 1/8, arista 1/4, cara 1/2, centro 1. Alternativas: A) 2 átomos   B) 3 átomos   C) 10 átomos   D) 1,25 átomos",
+      "respuesta": "A) 2 átomos",
+      "pasos": [
+        "8 · 1/8 + 2 · 1/2 = 2 átomos"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un líquido sube 14 mm en un tubo de vidrio de 2 mm de radio. ¿Cuánto sube el mismo líquido en un tubo de 0,5 mm de radio? Datos: Para un mismo líquido y un mismo vidrio, la subida por el radio no cambia: h · r es constante. h: lo que sube el líquido; r: el radio del tubo. Alternativas: A) 3,5 mm   B) 224 mm   C) 29 mm   D) 56 mm   E) 14 mm",
+      "respuesta": "D) 56 mm",
+      "pasos": [
+        "h · r = 14 · 2; con 0,5 mm:",
+        "h = 28 / 0,5 ≈ 56 mm"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En un pueblo alto, la superficie del agua soporta 525 mmHg. ¿A qué temperatura hierve el agua? Datos: Un líquido hierve cuando su presión de vapor iguala la presión de afuera. Presión de vapor del agua (mmHg): 60 °C, 149; 70 °C, 233; 80 °C, 355; 90 °C, 525. Más arriba: 100 °C, 760; 110 °C, 1075; 120 °C, 1485. Alternativas: A) 69 °C   B) 90 °C   C) 100 °C   D) 110 °C",
+      "respuesta": "B) 90 °C",
+      "pasos": [
+        "En la tabla, la presión de vapor llega a 525 mmHg a:",
+        "90 °C"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Se recoge oxígeno en una probeta sobre agua a 25 °C. Con el agua de adentro al nivel de la de afuera, el gas está a 769 mmHg. ¿Cuál es la presión del oxígeno seco? Datos: P_seco = P_total − P_vapor (el vapor suma su presión al gas). Presión de vapor del agua a 25 °C: 23,7 mmHg. Alternativas: A) 792,7 mmHg   B) 745,3 mmHg   C) 769 mmHg   D) 384,5 mmHg",
+      "respuesta": "B) 745,3 mmHg",
+      "pasos": [
+        "P_seco = 769 − 23,7 = 745,3 mmHg"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se calienta CO₂ sólido desde −100 °C hasta 0 °C, a presión fija de 1 atm. ¿Qué cambios de estado ocurren? Datos: A 1 atm, el CO₂ sólido sublima a −78,5 °C. Punto triple del CO₂: −56,6 °C y 5,1 atm. Alternativas: A) Ninguno   B) Fusión y después vaporización   C) Fusión   D) Sublimación   E) Fusión, vaporización y sublimación",
+      "respuesta": "D) Sublimación",
+      "pasos": [
+        "La recta de 1 atm va de −100 °C a 0 °C y cruza:",
+        "Sublimación"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una celda cúbica tiene átomos A en las 8 esquinas y en el centro de las 2 bases, y un átomo B en el centro. ¿Cuál es la fórmula del sólido? Datos: A la celda le toca lo que queda dentro: esquina 1/8, arista 1/4, cara 1/2, centro 1. La fórmula da la razón entre los átomos de cada clase, en números enteros pequeños. Alternativas: A) AB₂   B) A₁₀B   C) A₂B   D) A₃B   E) AB",
+      "respuesta": "C) A₂B",
+      "pasos": [
+        "A: 2; B: 1 por celda.",
+        "Razón en enteros: A₂B"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Aire a 20 °C con 90 % de humedad relativa (vapor a 15,8 mmHg) se enfría a 15 °C sin ganar ni perder vapor y a presión fija. ¿Qué humedad relativa tiene a 15 °C? Datos: HR = 100 · P_vapor / P_sat (humedad relativa). Presión de vapor del agua (P_sat): 20 °C, 17,5 mmHg; 15 °C, 12,7 mmHg. Alternativas: A) Se forma rocío: queda en 100 %   B) 120 %   C) 65 %   D) 90 %   E) 124 %",
+      "respuesta": "A) Se forma rocío: queda en 100 %",
+      "pasos": [
+        "A 15 °C caben 12,7 mmHg; hay 15,8 mmHg.",
+        "Se forma rocío: queda en 100 %"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,11 @@
       ],
       "unidades": [
         "quimica.liquidos-y-solidos"
+      ],
+      "datos": [
+        "Un líquido hierve cuando su presión de vapor iguala la presión de afuera",
+        "Viscosidad: cuánto le cuesta a un líquido fluir",
+        "Tensión superficial: el jalón hacia adentro de la superficie de un líquido, que se porta como una piel"
       ]
     },
     {

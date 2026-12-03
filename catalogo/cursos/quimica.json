@@ -376,7 +376,7 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["quimica.geometria-molecular", "quimica.gases"],
-      "plantillas": ["liquidos-y-solidos", "quimica-conceptos", "conversiones-quimica"],
+      "plantillas": ["liquidos-practica", "liquidos-y-solidos", "quimica-conceptos", "conversiones-quimica"],
       "investigacion": "docs/investigacion/gases-soluciones-ideas-erroneas.md"
     },
     {

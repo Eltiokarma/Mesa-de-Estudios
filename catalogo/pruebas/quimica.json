@@ -13,6 +13,9 @@
     "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
   ],
   "errores": {
+    "GQ19-siempre-100": {"respaldo": "documentado", "describe": "Cree que el agua hierve siempre a 100 °C, a cualquier presión"},
+    "QM-EBULLICION-PROPORCIONAL": {"respaldo": "hipotesis", "describe": "Cree que la temperatura de ebullición es proporcional a la presión de afuera"},
+    "QM-EBULLICION-INVERSA": {"respaldo": "hipotesis", "describe": "Cree que con menos presión afuera el agua hierve más caliente"},
     "GQ10-fraccion-en-masa": {"respaldo": "parcial", "describe": "Saca la fracción de cada gas con sus gramos y no con sus moles"},
     "QM-DALTON-OTRO": {"respaldo": "hipotesis", "describe": "Da la presión parcial del otro gas de la mezcla"},
     "QM-DALTON-MITAD": {"respaldo": "hipotesis", "describe": "Reparte la presión total en partes iguales, sin mirar los moles"},
@@ -60,7 +63,7 @@
     },
     "rigido-presion-fija": {
       "respaldo": "parcial",
-      "describe": "Cree que en un recipiente rígido la presión no cambia al calentar"
+      "describe": "Cree que en un recipiente rígido la presión no cambia con la temperatura"
     },
     "usa-celsius": {
       "respaldo": "hipotesis",
@@ -456,61 +459,61 @@
       "unidad": "quimica.gases",
       "mide": "Ecuación de los gases con presión absoluta y temperatura en kelvin",
       "A": {
-        "enunciado": "Un tanque rígido tiene gas a 27 °C y su manómetro marca 3 atm. Se calienta hasta 177 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
+        "enunciado": "Un tanque rígido de aire comprimido quedó al sol y llegó a 47 °C; su manómetro marca 7 atm. En la noche se enfría hasta 7 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
         "datos": {
-          "Pman1": 3,
-          "T1C": 27,
-          "T2C": 177
+          "Pman1": 7,
+          "T1C": 47,
+          "T2C": 7
         },
         "opciones": [
           {
-            "texto": "4,5 atm",
-            "valor": 4.5,
+            "texto": "6,1 atm",
+            "valor": 6.125,
             "error": "usa-presion-manometrica"
           },
           {
-            "texto": "3 atm",
-            "valor": 3,
+            "texto": "7 atm",
+            "valor": 7,
             "error": "rigido-presion-fija"
           },
           {
-            "texto": "25,2 atm",
-            "valor": 25.222,
+            "texto": "0,19 atm",
+            "valor": 0.19149,
             "error": "usa-celsius"
           },
           {
-            "texto": "5 atm",
-            "valor": 5,
+            "texto": "6 atm",
+            "valor": 6,
             "correcta": true
           }
         ]
       },
       "B": {
-        "enunciado": "Un balón de acero (rígido) tiene gas a 7 °C y su manómetro marca 2 atm. Se calienta hasta 147 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
+        "enunciado": "Un cilindro de acero (rígido) con nitrógeno quedó al sol y llegó a 47 °C; su manómetro marca 3 atm. A la sombra se enfría hasta 15 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
         "datos": {
-          "Pman1": 2,
-          "T1C": 7,
-          "T2C": 147
+          "Pman1": 3,
+          "T1C": 47,
+          "T2C": 15
         },
         "opciones": [
           {
-            "texto": "3 atm",
-            "valor": 3,
+            "texto": "2,7 atm",
+            "valor": 2.7,
             "error": "usa-presion-manometrica"
           },
           {
-            "texto": "2 atm",
-            "valor": 2,
+            "texto": "3 atm",
+            "valor": 3,
             "error": "rigido-presion-fija"
           },
           {
-            "texto": "62 atm",
-            "valor": 62,
+            "texto": "0,28 atm",
+            "valor": 0.276596,
             "error": "usa-celsius"
           },
           {
-            "texto": "3,5 atm",
-            "valor": 3.5,
+            "texto": "2,6 atm",
+            "valor": 2.6,
             "correcta": true
           }
         ]
@@ -1870,6 +1873,77 @@
             "texto": "1 atm",
             "valor": 1,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-27",
+      "plantilla": "liquidos-practica",
+      "unidad": "quimica.liquidos-y-solidos",
+      "nombreUnidad": "Líquidos, sólidos y cambios de estado",
+      "mide": "Ebullición en la altura: el agua hierve cuando su presión de vapor iguala la de afuera, no siempre a 100 °C",
+      "A": {
+        "enunciado": "En Cusco, la presión del aire es de unos 502 mmHg. ¿A qué temperatura hierve allí el agua, más o menos? (Presión de vapor del agua: a 88 °C, 487 mmHg; a 90 °C, 525 mmHg)",
+        "datos": {
+          "P": 502,
+          "tabla": [
+            88,
+            90
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "100 °C",
+            "valor": 100,
+            "error": "GQ19-siempre-100"
+          },
+          {
+            "texto": "66 °C",
+            "valor": 66.05263157894737,
+            "error": "QM-EBULLICION-PROPORCIONAL"
+          },
+          {
+            "texto": "89 °C",
+            "valor": 88.81508580158442,
+            "correcta": true
+          },
+          {
+            "texto": "111 °C",
+            "valor": 111.18491419841558,
+            "error": "QM-EBULLICION-INVERSA"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En Arequipa, la presión del aire es de unos 570 mmHg. ¿A qué temperatura hierve allí el agua, más o menos? (Presión de vapor del agua: a 91 °C, 546 mmHg; a 93 °C, 588 mmHg)",
+        "datos": {
+          "P": 570,
+          "tabla": [
+            91,
+            93
+          ]
+        },
+        "opciones": [
+          {
+            "texto": "100 °C",
+            "valor": 100,
+            "error": "GQ19-siempre-100"
+          },
+          {
+            "texto": "75 °C",
+            "valor": 75,
+            "error": "QM-EBULLICION-PROPORCIONAL"
+          },
+          {
+            "texto": "92 °C",
+            "valor": 92.15976165619901,
+            "correcta": true
+          },
+          {
+            "texto": "108 °C",
+            "valor": 107.84023834380099,
+            "error": "QM-EBULLICION-INVERSA"
           }
         ]
       }

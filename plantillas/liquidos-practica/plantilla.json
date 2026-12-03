@@ -1,0 +1,22 @@
+{
+  "id": "liquidos-practica",
+  "titulo": "Líquidos, sólidos y cambios de estado",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.liquidos-y-solidos"
+  ],
+  "temas": [
+    "Propiedades de los estados de agregación",
+    "Sólidos cristalinos y amorfos",
+    "Tensión superficial, viscosidad y capilaridad",
+    "Presión de vapor y punto de ebullición",
+    "Diagrama de fases",
+    "Gases húmedos y humedad relativa"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

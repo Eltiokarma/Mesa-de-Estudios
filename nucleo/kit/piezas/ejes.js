@@ -9,7 +9,8 @@
  *
  * datos = {
  *   x: { min, max, paso, cada, nombre: 't', unidad: 's', decimales, color },   // eje horizontal
- *   y: { min, max, paso, cada, nombre: 'F', unidad: 'N', decimales, color },   // eje vertical
+ *   y: { min, max, paso, cada, nombre: 'F', unidad: 'N', decimales, color, borde },   // eje vertical; borde: true lo
+ *                                                                               // deja a la izquierda aunque se vea x = 0
  *   curvas: [{ puntos: [[x, y], …, null, …], color, rotulo, en: [x, y], discontinua, desde }],
  *            // null corta la línea (saltos); `en`: dónde va el rótulo (por defecto, junto al último punto)
  *   areas:  [{ puntos: [[x, y], …], color, rotulo, desde, cerrada }],  // región entre la poligonal y el eje y = 0;
@@ -97,6 +98,7 @@
     return { vals, paso, cada };
   }
 
+  const ejeVertical = (d, g) => (!(d.y && d.y.borde) && d.x.min <= 0 && d.x.max >= 0 ? g.X(0) : PX0);
   // El plano: cuadrícula tenue, ejes (el horizontal pasa por y = 0), números y nombres de los ejes.
   function plano(d, g) {
     let s = '';
@@ -105,8 +107,9 @@
     for (const v of rx.vals) grid += T.linea(g.X(v), PY0, g.X(v), g.PY1, { grosor: T.GROSOR.cuadricula, opacidad: 0.18 });
     for (const v of ry.vals) grid += T.linea(PX0, g.Y(v), PX1, g.Y(v), { grosor: T.GROSOR.cuadricula, opacidad: 0.18 });
     s += `<g class="kit-cuadricula">${grid}</g>`;
-    // Eje vertical en x = 0 si se ve; si no, en el borde izquierdo.
-    const ejeX = d.x.min <= 0 && d.x.max >= 0 ? g.X(0) : PX0;
+    // Eje vertical en x = 0 si se ve; si no, o con y.borde (3 dic: en un diagrama de fases, un eje en 0 °C parece otra
+    // frontera), en el borde izquierdo.
+    const ejeX = ejeVertical(d, g);
     s += `<g class="kit-eje">${T.flecha(ejeX, g.PY1 + 4, ejeX, PY0 - 14, { grosor: T.GROSOR.contorno })}${T.flecha(PX0 - 4, g.ceroY, PX1 + 14, g.ceroY, { grosor: T.GROSOR.contorno })}</g>`;
     // Números del eje x debajo del plano (no chocan con lo que está bajo el eje); del eje y, a la izquierda.
     rx.vals.forEach(v => { if (Math.round(v / rx.paso) % rx.cada === 0) s += T.rotulo(g.X(v), g.PY1 + 22, Kit.formatear(v, dec(d.x)), { ancla: 'middle', clase: 'kit-num' }); });
@@ -170,7 +173,7 @@
     const x = g.X(p.x), y = g.Y(p.y), c = disc ? 'currentColor' : T.color(p.color);
     let s = '';
     if (p.guias) {
-      const ejeX = d.x.min <= 0 && d.x.max >= 0 ? g.X(0) : PX0;
+      const ejeX = ejeVertical(d, g);
       s += T.linea(x, y, x, g.ceroY, { grosor: T.GROSOR.cuadricula, discontinua: true, opacidad: 0.7 });
       s += T.linea(x, y, ejeX, y, { grosor: T.GROSOR.cuadricula, discontinua: true, opacidad: 0.7 });
     }

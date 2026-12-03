@@ -50,14 +50,21 @@ const SIN_ANIMAR = new Set(['estructura-atomica/nucleo-identidad', 'estructura-a
   'estequiometria/razon-molar', 'estequiometria/via-de-los-moles', 'estequiometria/exceso', 'estequiometria/pureza-rendimiento',
   // Estado gaseoso (2 dic, etapa 11): sus misiones piden un valor justo (2 atm de manómetro, el doble de presión, 22,4 L
   // por mol, 0,2 atm de O₂, el doble de rapidez, 2,24 L de CO₂); con un control que se mueve solo, se cumplirían sin el alumno.
-  'gases/gas-de-reaccion', 'gases/graham', 'gases/presiones-parciales', 'gases/ecuacion-estado', 'gases/una-condicion', 'gases/presion-temperatura']);
+  'gases/gas-de-reaccion', 'gases/graham', 'gases/presiones-parciales', 'gases/ecuacion-estado', 'gases/una-condicion', 'gases/presion-temperatura',
+  // Líquidos y sólidos (3 dic, etapa 12): las misiones de las ideas 3 a 6 piden un valor justo (el radio que duplica la
+  // subida, la presión que hace hervir a 90 °C, el CO₂ líquido a 20 °C, el 60 % de humedad); con un control que se moviera
+  // solo, se cumplirían sin el alumno. Las ideas 1 y 2 sí se animan (las moléculas en cámara lenta y la celda que gira).
+  'liquidos-y-solidos/capilaridad', 'liquidos-y-solidos/presion-vapor', 'liquidos-y-solidos/diagrama-fases', 'liquidos-y-solidos/gas-humedo']);
 // Unidades cuya primera mesa es de elegir entre opciones (sin un valor que recorrer). Enlace químico (etapa 6): sus dos
 // mesas eligen átomos o la posición del doble enlace; la mesa que gira se fue con Geometría molecular.
 // Nomenclatura inorgánica (etapa 7): sus dos mesas arman sales y eligen especies.
 const LAB_SIN_ANIMAR = new Set(['enlace-quimico', 'nomenclatura-inorganica']);
 // Lectura fija a propósito (26 nov, etapa 9): en Reacciones y balance, ideas 1 y 2, la lectura es la ecuación del caso
 // elegido; cambia al elegir otro caso, no con el tiempo de la cámara lenta (el dibujo sí se anima).
-const LECTURA_FIJA = new Set(['reacciones-y-balance/indicios', 'reacciones-y-balance/clasificar']);
+const LECTURA_FIJA = new Set(['reacciones-y-balance/indicios', 'reacciones-y-balance/clasificar',
+  // Líquidos y sólidos (3 dic, etapa 12): la lectura dice el estado del agua a esa temperatura o la cuenta de la celda; cambia
+  // al cambiar la temperatura o la red, no con el reloj de la cámara lenta ni con el giro (el dibujo sí se anima).
+  'liquidos-y-solidos/orden-y-libertad', 'liquidos-y-solidos/cristales']);
 
 function revisar(nombre, j, piezaPorDefecto) {
   const ctr = j.controles || [];

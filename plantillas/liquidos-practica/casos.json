@@ -1,0 +1,187 @@
+{
+ "plantilla": "liquidos-practica",
+ "nota": "Una semilla por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (3 dic 2026, scratchpad e12/quimica/verif/casos.py): de cada caso se toman solo las entradas (_datos) y la respuesta se calcula con fracciones exactas y tablas propias (Antoine; CO₂ del NIST), sin el generador ni el motor de la escena.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "orden-y-libertad",
+    "tipo": "nombre-cambio"
+   },
+   "esperado": {
+    "respuesta": "solidificación"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "orden-y-libertad",
+    "tipo": "estado-particulas"
+   },
+   "esperado": {
+    "respuesta": "Juntas y fijas en su lugar"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "orden-y-libertad",
+    "tipo": "dos-cambios"
+   },
+   "esperado": {
+    "respuesta": "Condensación y sublimación inversa"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cristales",
+    "tipo": "tipo-solido"
+   },
+   "esperado": {
+    "respuesta": "Fijas, en un orden que se repite"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cristales",
+    "tipo": "atomos-celda"
+   },
+   "esperado": {
+    "respuesta": "5 átomos"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "cristales",
+    "tipo": "celda-mixta"
+   },
+   "esperado": {
+    "respuesta": "AB₃"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "capilaridad",
+    "tipo": "subida-radio"
+   },
+   "esperado": {
+    "respuesta": "28 mm"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "capilaridad",
+    "tipo": "comparar-liquidos"
+   },
+   "esperado": {
+    "respuesta": "Hexano"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "capilaridad",
+    "tipo": "menisco"
+   },
+   "esperado": {
+    "respuesta": "Se hunde"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presion-vapor",
+    "tipo": "ebullicion-tabla"
+   },
+   "esperado": {
+    "respuesta": "90 °C"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presion-vapor",
+    "tipo": "frascos"
+   },
+   "esperado": {
+    "respuesta": "31,7 mmHg"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "presion-vapor",
+    "tipo": "volatil"
+   },
+   "esperado": {
+    "respuesta": "Más volátil: acetona; hierve más alto: agua"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "diagrama-fases",
+    "tipo": "region"
+   },
+   "esperado": {
+    "respuesta": "Líquido"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "diagrama-fases",
+    "tipo": "recta"
+   },
+   "esperado": {
+    "respuesta": "Fusión y después vaporización"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "diagrama-fases",
+    "tipo": "agua-presion"
+   },
+   "esperado": {
+    "respuesta": "En el punto triple conviven hielo, agua líquida y vapor"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "gas-humedo",
+    "tipo": "humedad"
+   },
+   "esperado": {
+    "respuesta": "38 %"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "gas-humedo",
+    "tipo": "gas-seco"
+   },
+   "esperado": {
+    "respuesta": "726,3 mmHg"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "gas-humedo",
+    "tipo": "rocio"
+   },
+   "esperado": {
+    "respuesta": "94 %"
+   }
+  }
+ ]
+}
