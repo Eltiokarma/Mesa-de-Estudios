@@ -1,171 +1,119 @@
-// Pruebas del generador «trig-inversas»: casos.json, papel.json contra calc, y un recálculo independiente
-// en cada uno de 600 problemas. El recálculo no usa las propiedades de las inversas: resuelve cada
-// ecuación por búsqueda numérica de raíces, barre el dominio, mide límites y busca puntos del lugar.
+// Pruebas de «Funciones trigonométricas inversas» (práctica, Etapa 12): casos.json (calculados aparte, con un script que
+// no usa el generador), un recálculo independiente en 600 problemas (cada inversa con Math, los dominios despejados con
+// un barrido de x, los rangos con un barrido de la función), fugas, tipos por idea, el recuadro «Datos» en 400 semillas
+// y los colores de la unidad.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const gen = require('./generador.js');
 const casos = require('./casos.json');
-const papel = require('./papel.json');
-const { probarGenerador } = require('../../nucleo/probar-generador.js');
+const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.js');
 
-const PI = Math.PI;
-const q = ([n, d]) => n / d;
-const ARC = {
-  arcsen: Math.asin, arccos: Math.acos, arctan: Math.atan,
-  arccot: u => PI / 2 - Math.atan(u),
-  arcsec: u => (Math.abs(u) >= 1 ? Math.acos(1 / u) : NaN),
-  arccsc: u => (Math.abs(u) >= 1 ? Math.asin(1 / u) : NaN),
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const palabras = x => (plano(x).match(/[\p{L}\p{N}]+(?:[.,]\p{N}+)*/gu) || []).length;
+const P = Math.PI;
+const g2 = (a, b) => (b ? g2(b, a % b) : Math.abs(a));
+// Un ángulo en radianes escrito en π (k·π/12, k·π/10, …), con otra tabla que la del generador.
+function enPi(x) { const k = x / P; for (const d of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 24]) { const n = Math.round(k * d); if (Math.abs(k * d - n) < 1e-7) { const h = g2(n, d) || 1, nn = n / h, dd = d / h; return nn === 0 ? '0' : `${nn < 0 ? '−' : ''}${Math.abs(nn) === 1 ? '' : Math.abs(nn)}π${dd === 1 ? '' : '/' + dd}`; } } return 'X' + x; }
+const RAIZ = [[1 / 2, '1/2'], [Math.sqrt(2) / 2, '√2/2'], [Math.sqrt(3) / 2, '√3/2'], [1, '1'], [0, '0']];
+const exacto = x => { const e = RAIZ.find(([v]) => Math.abs(Math.abs(x) - v) < 1e-4); return e ? (x < -1e-4 ? '−' : '') + e[1] : 'X' + x; };
+function frac(x) { for (let d = 1; d <= 700; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-7) { const h = g2(n, d) || 1; return d / h === 1 ? `${n < 0 ? '−' : ''}${Math.abs(n / h)}` : `${n < 0 ? '−' : ''}${Math.abs(n / h)}/${d / h}`; } } return 'X' + x; }
+// Las seis inversas por otro camino: arccot con atan2, arcsec y arccsc buscando el ángulo con un barrido.
+const INV = {
+  sen: Math.asin, cos: Math.acos, tan: Math.atan, cot: u => Math.atan2(1, u),
+  sec: u => { let best = null; for (let i = 0; i <= 36000; i++) { const t = P * i / 36000; if (Math.abs(Math.cos(t)) < 1e-9) continue; const e = Math.abs(1 / Math.cos(t) - u); if (best === null || e < best[1]) best = [t, e]; } return best[0]; },
+  csc: u => { let best = null; for (let i = -18000; i <= 18000; i++) { const t = P / 2 * i / 18000; if (Math.abs(Math.sin(t)) < 1e-9) continue; const e = Math.abs(1 / Math.sin(t) - u); if (best === null || e < best[1]) best = [t, e]; } return best[0]; },
 };
-
-function raices(f, a, b, N = 20000) {
-  const xs = [], h = (b - a) / N;
-  let x0 = a, f0 = f(a);
-  for (let i = 1; i <= N; i++) {
-    const x1 = a + i * h, f1 = f(x1);
-    if (Number.isFinite(f0) && Number.isFinite(f1)) {
-      if (f0 === 0) xs.push(x0);
-      else if (f0 * f1 < 0 && Math.abs(f0 - f1) < 1) {
-        let lo = x0, hi = x1;
-        for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (f(lo) * f(m) <= 0) hi = m; else lo = m; }
-        xs.push((lo + hi) / 2);
-      }
-    }
-    x0 = x1; f0 = f1;
-  }
-  for (const e of [a, b]) if (Math.abs(f(e)) < 1e-12) xs.push(e); // raíz justo en el borde del dominio
-  const out = [];
-  for (const x of xs.sort((u, w) => u - w)) if (!out.length || Math.abs(x - out[out.length - 1]) > 1e-7) out.push(x);
-  return out;
-}
-// Circunradio de tres puntos.
-function circunradio([ax, ay], [bx, by], [cx, cy]) {
-  const a = Math.hypot(bx - cx, by - cy), b = Math.hypot(ax - cx, ay - cy), c = Math.hypot(ax - bx, ay - by);
-  const area = Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2;
-  return a * b * c / (4 * area);
-}
-
-function recalcular(p) {
-  const d = p._datos;
+const redondeaPi = x => Math.round(x / P * 7200) / 7200 * P;
+function barre(f, a, b, N = 4000) { let lo = Infinity, hi = -Infinity; for (let i = 0; i <= N; i++) { const y = f(a + (b - a) * i / N); if (Number.isFinite(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } } return [lo, hi]; }
+function resolver(d, p) {
+  const F = { sen: Math.sin, cos: Math.cos, tan: Math.tan };
   switch (d.tipo) {
-    case 'complementaria': {
-      const [f, g] = { 'sen-cos': ['arcsen', 'arccos'], 'tan-cot': ['arctan', 'arccot'], 'sec-csc': ['arcsec', 'arccsc'] }[d.par];
-      const ecu = d.forma === 'diferencia' ? x => ARC[f](x) - ARC[g](x) - q(d.d) * PI
-        : d.forma === 'multiplo' ? x => d.m * ARC[f](x) - d.n * ARC[g](x)
-        : d.forma === 'triple' ? x => 2 * ARC[f](x) - ARC[g](x) - q(d.c) * PI
-        : x => ARC[f](x) + 2 * ARC[g](x) - q(d.c) * PI;
-      const tramos = d.par === 'sen-cos' ? [[-1, 1]] : d.par === 'tan-cot' ? [[-40, 40]] : [[-40, -1], [1, 40]];
-      const sol = tramos.flatMap(([a, b]) => raices(ecu, a, b)).filter(x => Math.abs(ecu(x)) < 1e-9);
-      assert.equal(sol.length, 1, `complementaria: soluciones ${sol}`);
-      return sol[0];
+    case 'valor-sen': case 'valor-cos': case 'valor-tan': case 'valor-otras': return enPi(redondeaPi(INV[d.fn](d.u)));
+    case 'puede-sen': { const ok = p.alternativas.filter(a => { const t = parse(a.texto); return t >= -P / 2 - 1e-9 && t <= P / 2 + 1e-9; }); assert.equal(ok.length, 1); return ok[0].texto; }
+    case 'puede-tan': { const ok = p.alternativas.filter(a => { const t = parse(a.texto); return t > -P / 2 + 1e-9 && t < P / 2 - 1e-9; }); assert.equal(ok.length, 1); return ok[0].texto; }
+    case 'suma-sen': return enPi(d.m * Math.asin(d.u1) + d.n * Math.asin(d.u2));
+    case 'propiedad': return d.forma === 'comp' ? enPi(P / 2 - d.p * P / d.q) : enPi(Math.acos(-Math.cos(d.p * P / d.q)));
+    case 'ecuacion': { // barrido de x en [−1; 1]: donde la ecuación se cumple
+      const L = { A: x => d.k * Math.asin(x) - Math.acos(x), B: x => Math.asin(x) - d.k * Math.acos(x), C: x => Math.asin(x) - Math.acos(x) - d.k * P / 180,
+        D: x => Math.asin(x) + 2 * Math.acos(x) - d.k * P / 180, E: x => Math.acos(x) - Math.asin(x) - d.k * P / 180 }[d.forma];
+      let best = null; for (let i = 0; i <= 200000; i++) { const x = -1 + i / 100000, e = Math.abs(L(x)); if (best === null || e < best[1]) best = [x, e]; }
+      return exacto(best[0]);
     }
-    case 'lugar': {
-      if (d.forma === 'recta') {
-        // Para dos abscisas con |b·x + c| ≥ 2, busca y con la ecuación original; la recta pasa por esos puntos.
-        const pts = [];
-        for (const x0 of [5, 9]) {
-          const w = d.b * x0 + d.c;
-          const ys = raices(y => ARC.arcsec(y - d.a * x0) + ARC.arccsc(w) - PI / 2, -200, 200, 40000);
-          assert.equal(ys.length, 1); pts.push([x0, ys[0]]);
-        }
-        const m = (pts[1][1] - pts[0][1]) / (pts[1][0] - pts[0][0]), n = pts[0][1] - m * pts[0][0];
-        return `recta:${Math.round(m)},${Math.round(n)}`;
-      }
-      const pts = [];
-      const U = (x, y) => x * x + y * y + d.c, W = (x, y) => 2 * d.a * x + 2 * d.b * y;
-      for (let x = -12; x <= 12 && pts.length < 40; x += 0.37) {
-        for (const y of raices(y => U(x, y) - W(x, y), -15, 15, 3000)) {
-          if (Math.abs(W(x, y)) >= 1 && Math.abs(ARC.arcsec(U(x, y)) + ARC.arccsc(W(x, y)) - PI / 2) < 1e-9) pts.push([x, y]);
-        }
-      }
-      assert.ok(pts.length >= 3, 'circunferencia: pocos puntos');
-      return circunradio(pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]);
-    }
-    case 'interseccion': {
-      const m = d.m[0] / d.m[1] * Math.sqrt(d.m[2]);
-      const ecu = d.par === 'cot-sen' ? x => ARC.arccot(m * x) - Math.asin(x) : x => Math.atan(m * x) - Math.acos(x);
-      const xs = raices(ecu, -1, 1);
-      assert.equal(xs.length, 1);
-      return d.pide === 'x2' ? xs[0] ** 2 : d.pide === 'x' ? xs[0] : (d.par === 'cot-sen' ? Math.asin(xs[0]) : Math.acos(xs[0]));
-    }
-    case 'transformacion': {
-      const f = x => d.a * PI / 4 + d.B * Math.atan(d.C * x + d.D);
-      const l1 = f(-1e12), l2 = f(1e12), lo = Math.min(l1, l2), hi = Math.max(l1, l2);
-      const crece = f(1) > f(0);
-      return `${Math.round(lo / (PI / 4))}|${Math.round(hi / (PI / 4))}|${crece ? 'creciente' : 'decreciente'}|abierto`;
-    }
-    case 'dominio-puntos': {
-      const f = x => { const u = (x - d.h) / d.k; return d.p * ARC[d.F](u) + d.q * ARC[d.G](u); };
-      const vals = [];
-      for (let i = -10000; i <= 10000; i++) {
-        const y = f(i / 1000);
-        if (Number.isFinite(y) && !vals.some(w => Math.abs(w - y) < 1e-9)) vals.push(y);
-      }
-      return vals.reduce((s, x) => s + x, 0);
-    }
-    case 'sector': {
-      const th = d.terminos.reduce((s, t) => s + t.s * ARC[t.f](t.k), 0);
-      return d.pide === 'area' ? th * d.R * d.R / 2 : th * d.R;
-    }
+    case 'tres': return enPi(Math.atan(d.u1) + d.s2 * Math.acos(d.u2) + d.s3 * Math.asin(d.u3));
+    case 'entra': return d.valor;
+    case 'par': return frac((d.s - d.q) / (d.p - d.r));
+    case 'dominio': { const f = x => d.b * x + d.c; let lo = null, hi = null; for (let i = 0; i <= 160000; i++) { const x = -8 + i / 10000; if (Math.abs(f(x)) <= 1 + 1e-9) { if (lo === null) lo = x; hi = x; } } return `[${frac(Math.round(lo * 1200) / 1200)}; ${frac(Math.round(hi * 1200) / 1200)}]`; }
+    case 'rango': { const fx = x => d.a * ({ sen: Math.asin, cos: Math.acos, tan: Math.atan })[d.fn](x) + d.d * P / 180;
+      if (d.fn === 'tan') { const [lo, hi] = barre(fx, -1e7, 1e7, 200000); return `⟨${enPi(redondeaPi(lo))}; ${enPi(redondeaPi(hi))}⟩`; }
+      const [lo, hi] = barre(fx, -1, 1); return `[${enPi(redondeaPi(lo))}; ${enPi(redondeaPi(hi))}]`; }
+    case 'rango-pq': { const [lo, hi] = barre(x => d.p * Math.asin(x) + d.q * Math.acos(x), -1, 1); return `[${enPi(redondeaPi(lo))}; ${enPi(redondeaPi(hi))}]`; }
+    case 'vuelta': { const t = d.g * P / 180, y = F[d.fn](t); return enPi(redondeaPi(INV[d.fn](y))); }
+    case 'cruce': { const u = (d.i === 'tan' ? d.a / d.b : d.a / d.c) * (d.neg ? -1 : 1), t = INV[d.i](u); return frac(F[d.e](t)); }
+    case 'suma-vuelta': return enPi(redondeaPi(Math.asin(Math.sin(d.a * P / 180)) + Math.acos(Math.cos(d.b * P / 180))));
   }
-  return NaN;
+  throw new Error(d.tipo);
 }
+function parse(t) { const m = t.match(/^(−?)(\d*)π(?:\/(\d+))?$/); if (!m) return t === '0' ? 0 : NaN; return (m[1] ? -1 : 1) * (m[2] ? +m[2] : 1) * P / (m[3] ? +m[3] : 1); }
 
-probarGenerador(gen, {
-  semillas: 600,
-  recalcular,
-  igual: (a, b) => (typeof a === 'string' || typeof b === 'string' ? a === b : Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(b))),
-});
-// Fugas: la correcta no se adivina por ser la central ni por estar en un extremo. Las respuestas de
-// transformación (rango y sentido, en texto) no se comparan por tamaño.
-const { probarFugas } = require('../../nucleo/probar-generador.js');
-probarFugas(gen, { valorNumerico: a => (typeof a.valor === 'number' ? a.valor : NaN) });
-
-for (const c of casos.casos) {
-  test(`casos.json: semilla ${c.semilla}`, () => {
-    const p = gen.generar(c.semilla);
-    assert.deepEqual(p._datos, c.entrada, 'el generador cambió: recalcula casos.json');
-    if (typeof c.esperado.respuesta === 'string') assert.equal(p.respuesta.valor, c.esperado.respuesta);
-    else assert.ok(Math.abs(p.respuesta.valor - c.esperado.respuesta) <= casos.tolerancia, `da ${p.respuesta.valor}`);
-    assert.equal(p.alternativas.find(a => a.correcta).texto, c.esperado.exacta);
-  });
-}
-
-test('casos.json cubre todos los tipos', () => {
-  assert.deepEqual([...new Set(casos.casos.map(c => c.entrada.tipo))].sort(), [...gen.tipos].sort());
-});
-
-test('salen todos los tipos; sin decimales; colores válidos y a lo más 4', () => {
-  const tipos = new Set();
+test('recálculo independiente en 600 problemas: la alternativa marcada es la que da la cuenta aparte', () => {
   for (let s = 0; s < 600; s++) {
-    const p = gen.generar(s); tipos.add(p._datos.tipo);
-    for (const a of p.alternativas) assert.ok(!/\d,\d/.test(a.texto) && !/\d\.\d/.test(a.texto) && !/NaN|undefined/.test(a.texto), `semilla ${s}: ${a.texto}`);
-    const colores = Object.values(p.variables).map(x => x.color);
-    assert.ok(colores.length <= 4 && new Set(colores).size === colores.length, `semilla ${s}: colores ${colores}`);
-    assert.ok(colores.every(c => ['o', 'i', 'h', 'd'].includes(c)));
-    const usados = [...p.enunciado, ...p.pregunta, ...p.solucion.flat()].filter(x => typeof x === 'object').map(x => x.v);
-    for (const u of usados) assert.ok(p.variables[u], `semilla ${s}: el color ${u} no está en variables`);
-    const todo = [...p.enunciado, ...p.pregunta, ...p.solucion.flat()].map(x => (typeof x === 'string' ? x : x.t)).join(' ');
-    assert.ok(!/NaN|undefined|null/.test(todo), `semilla ${s}: texto roto`);
+    const p = gen.generar(s), ok = p.alternativas.filter(a => a.correcta);
+    assert.equal(ok.length, 1);
+    assert.equal(ok[0].texto, resolver(p._datos, p), `semilla ${s} (${p._datos.tipo}): ${plano(p.enunciado)} ${plano(p.pregunta)}`);
+    assert.equal(new Set(p.alternativas.map(a => a.texto)).size, p.alternativas.length, `semilla ${s}: alternativas repetidas`);
   }
-  assert.deepEqual([...tipos].sort(), [...gen.tipos].sort());
 });
 
-test('papel.json: entre 5 y 10 problemas, texto plano y verificación contra calc', () => {
-  assert.ok(papel.titulo && papel.indicacion);
-  assert.ok(papel.problemas.length >= 5 && papel.problemas.length <= 10);
-  const ids = new Set();
-  for (const pr of papel.problemas) {
-    assert.ok(pr.id && !ids.has(pr.id)); ids.add(pr.id);
-    assert.ok(['básico', 'intermedio', 'avanzado'].includes(pr.nivel));
-    assert.ok(pr.enunciado && pr.respuesta && pr.pasos.length && pr.verificar.length, pr.id);
-    assert.ok(!/\d\.\d/.test(pr.enunciado + ' ' + pr.respuesta + ' ' + pr.pasos.join(' ')), `${pr.id}: coma decimal`);
-    for (const v of pr.verificar) {
-      assert.equal(typeof gen.calc[v.fn], 'function', `${pr.id}: calc.${v.fn} no existe`);
-      const r = gen.calc[v.fn](...v.args);
-      for (const [k, e] of Object.entries(v.espera)) {
-        const x = k === 'valor' ? r : r[k];
-        assert.ok(Math.abs(x - e) < 1e-9 * Math.max(1, Math.abs(e)), `${pr.id}: calc.${v.fn} da ${k} = ${x}, se esperaba ${e}`);
-      }
+test('casos.json: cada caso da la alternativa correcta calculada aparte', () => {
+  assert.ok(casos.casos.length >= 18);
+  for (const c of casos.casos) {
+    const p = gen.generar(c.semilla, c.opciones);
+    assert.equal(p.alternativas.find(a => a.correcta).texto, c.esperado.texto, `${c.semilla}: ${plano(p.pregunta)}`);
+  }
+});
+
+test('tipos por idea: cada idea da solo sus tipos, con los tres niveles', () => {
+  for (const [idea, tipos] of Object.entries(gen.TIPOS_POR_IDEA)) {
+    const vistos = new Set();
+    for (let s = 0; s < 120; s++) { const p = gen.generar(s, { idea }); assert.ok(tipos.includes(p._datos.tipo), `${idea}: ${p._datos.tipo}`); vistos.add(p._datos.nivel); }
+    assert.deepEqual([...vistos].sort(), [1, 2, 3], idea);
+  }
+});
+
+test('una sola respuesta: en «puede» y «entra», solo una alternativa cumple', () => {
+  for (let s = 0; s < 300; s++) for (const tipo of ['entra']) {
+    const p = gen.generar(s, { tipo });
+    const v = t => (t === '0,9' ? 0.9 : t === '0' ? 0 : Function(`return ${t.replace('−', '-').replace(/√(\d)/g, 'Math.sqrt($1)').replace(/(\d)Math/, '$1*Math')}`)());
+    assert.equal(p.alternativas.filter(a => Math.abs(v(a.texto)) < 1).length, 1, `semilla ${s}`);
+  }
+});
+
+probarGenerador(gen, { semillas: 600 });
+probarFugas(gen, { grupo: p => p._datos.tipo, valorNumerico: a => (/^−?\d+$/.test(a.texto) ? +a.texto.replace('−', '-') : NaN) });
+
+test('cada explicación: 25 palabras o menos y sin «Incorrecto», «Elegiste» ni «La correcta»', () => {
+  for (let s = 0; s < 400; s++) for (const a of gen.generar(s).alternativas.filter(x => !x.correcta)) {
+    const ex = a.error.explicacion;
+    assert.ok(palabras(ex) <= 25, `semilla ${s}: explicación larga «${ex}»`);
+    assert.ok(!/^(Incorrecto|Elegiste|La correcta)/.test(ex), `semilla ${s}: «${ex}»`);
+  }
+});
+
+test('Datos en 400 semillas: de 1 a 6 líneas, ≤ 22 palabras, sin la respuesta y sin consejos', () => {
+  for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s), ok = p.alternativas.find(a => a.correcta).texto;
+    assert.ok(p.datos.length >= 1 && p.datos.length <= 6, `semilla ${s}: ${p.datos.length} líneas`);
+    for (const d of p.datos) {
+      assert.ok(palabras(d) <= 22, `semilla ${s}: dato largo «${d}»`);
+      assert.ok(!/^(Recuerda|Ojo|Cuidado|No olvides|Ten en cuenta|Fíjate|Conviene|Primero)/.test(d), `semilla ${s}: consejo «${d}»`);
+      if (ok.length > 2 && (d.match(/;/g) || []).length < 2 && !['puede-sen', 'puede-tan', 'entra'].includes(p._datos.tipo)) assert.ok(!d.includes(`= ${ok}.`) && !d.includes(`= ${ok};`), `semilla ${s}: los datos traen la respuesta «${d}»`);
     }
+  }
+});
+
+test('colores de la unidad: ángulo carmín; sen, tan y csc naranja; cos, cot y sec turquesa; rango violeta; sin verde', () => {
+  for (let s = 0; s < 300; s++) {
+    const p = gen.generar(s);
+    for (const [k, w] of Object.entries(p.variables)) assert.equal({ th: 'h', fs: 'o', fc: 'i', rg: 'f' }[k], w.color, `semilla ${s}: ${k} en ${w.color}`);
   }
 });

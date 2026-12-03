@@ -319,6 +319,30 @@
     "FUN-SUMA-B-suma-los-B": {
       "respaldo": "hipotesis",
       "describe": "Suma los dos B y divide 2π entre esa suma"
+    },
+    "IN14-copia-el-dominio": {
+      "respaldo": "hipotesis",
+      "describe": "Copia el dominio [−1; 1] de la inversa sin despejar x"
+    },
+    "IN15-signo-al-despejar": {
+      "respaldo": "hipotesis",
+      "describe": "Al despejar x cambia mal el signo del número suelto"
+    },
+    "IN16-no-divide": {
+      "respaldo": "hipotesis",
+      "describe": "Al despejar x no divide entre el número que lo multiplica"
+    },
+    "INV-ANGULO-POR-X-da-el-angulo": {
+      "respaldo": "hipotesis",
+      "describe": "Da el ángulo despejado (el arco seno) en vez del número x"
+    },
+    "IN7-seno-por-coseno": {
+      "respaldo": "hipotesis",
+      "describe": "Toma el coseno del ángulo en vez de su seno"
+    },
+    "IN29-signo": {
+      "respaldo": "hipotesis",
+      "describe": "Le pone a la respuesta el signo contrario"
     }
   },
   "pares": [
@@ -2058,6 +2082,144 @@
             "texto": "π/5",
             "valor": 0.6283185307179586,
             "error": "PER-MENOR-el-mas-corto"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-24",
+      "plantilla": "trig-inversas",
+      "unidad": "trigonometria.funciones-trigonometricas-inversas",
+      "mide": "Dominio de una inversa con algo más que x adentro: se despeja de −1 ≤ bx + c ≤ 1, no se copia [−1; 1]",
+      "A": {
+        "enunciado": "¿Para qué valores de x existe y = arcsen(3x − 2)? (arcsen u existe solo si −1 ≤ u ≤ 1.)",
+        "datos": {
+          "modelo": {
+            "fn": "sen",
+            "b": 3,
+            "c": -2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "[−1; 1]",
+            "clave": "[−1; 1]",
+            "error": "IN14-copia-el-dominio"
+          },
+          {
+            "texto": "[1/3; 1]",
+            "clave": "[1/3; 1]",
+            "correcta": true
+          },
+          {
+            "texto": "[−1; −1/3]",
+            "clave": "[−1; −1/3]",
+            "error": "IN15-signo-al-despejar"
+          },
+          {
+            "texto": "[1; 3]",
+            "clave": "[1; 3]",
+            "error": "IN16-no-divide"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Para qué valores de x existe y = arccos(2x + 3)? (arccos u existe solo si −1 ≤ u ≤ 1.)",
+        "datos": {
+          "modelo": {
+            "fn": "cos",
+            "b": 2,
+            "c": 3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "[1; 2]",
+            "clave": "[1; 2]",
+            "error": "IN15-signo-al-despejar"
+          },
+          {
+            "texto": "[−1; 1]",
+            "clave": "[−1; 1]",
+            "error": "IN14-copia-el-dominio"
+          },
+          {
+            "texto": "[−4; −2]",
+            "clave": "[−4; −2]",
+            "error": "IN16-no-divide"
+          },
+          {
+            "texto": "[−2; −1]",
+            "clave": "[−2; −1]",
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-25",
+      "plantilla": "trig-inversas",
+      "unidad": "trigonometria.funciones-trigonometricas-inversas",
+      "mide": "Ecuación con arcsen x y arccos x: se usa arcsen x + arccos x = π/2 y x es el seno del ángulo despejado",
+      "A": {
+        "enunciado": "Halla x si arccos x − arcsen x = π/6. (arcsen x + arccos x = π/2; sen(π/6) = 1/2, sen(π/3) = √3/2.)",
+        "datos": {
+          "modelo": {
+            "forma": "E",
+            "r": 30
+          }
+        },
+        "opciones": [
+          {
+            "texto": "π/3",
+            "clave": "π/3",
+            "error": "INV-ANGULO-POR-X-da-el-angulo"
+          },
+          {
+            "texto": "1/2",
+            "clave": "1/2",
+            "correcta": true
+          },
+          {
+            "texto": "√3/2",
+            "clave": "√3/2",
+            "error": "IN7-seno-por-coseno"
+          },
+          {
+            "texto": "−1/2",
+            "clave": "−1/2",
+            "error": "IN29-signo"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Halla x si arcsen x − arccos x = π/6. (arcsen x + arccos x = π/2; sen(π/6) = 1/2, sen(π/3) = √3/2.)",
+        "datos": {
+          "modelo": {
+            "forma": "C",
+            "r": 30
+          }
+        },
+        "opciones": [
+          {
+            "texto": "√3/2",
+            "clave": "√3/2",
+            "correcta": true
+          },
+          {
+            "texto": "π/3",
+            "clave": "π/3",
+            "error": "INV-ANGULO-POR-X-da-el-angulo"
+          },
+          {
+            "texto": "1/2",
+            "clave": "1/2",
+            "error": "IN7-seno-por-coseno"
+          },
+          {
+            "texto": "−√3/2",
+            "clave": "−√3/2",
+            "error": "IN29-signo"
           }
         ]
       }

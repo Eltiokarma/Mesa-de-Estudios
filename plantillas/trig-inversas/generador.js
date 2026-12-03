@@ -1,30 +1,29 @@
 /*
- * Generador «trig-inversas»: funciones trigonométricas inversas en problemas de examen. Formato "predicciones"
- * (docs/arquitectura.md). Funciona en el navegador (window.Generadores['trig-inversas']) y en Node (require).
+ * Generador «trig-inversas»: la práctica de las seis ideas de trigonometria.funciones-trigonometricas-inversas
+ * (contenido/teoria/trigonometria/funciones-trigonometricas-inversas.js). Formato "predicciones" (docs/arquitectura.md).
+ * Funciona en el navegador (window.Generadores['trig-inversas']) y en Node (require). No usa ningún motor: los valores
+ * salen de Math y de la tabla de notables. Rehecho en la Etapa 12 (3 dic 2026; propuesta
+ * docs/etapa12/propuesta-trigonometria.md, decisión 7): los tipos viejos (lugar geométrico, intersección de gráficas,
+ * sector) salen; la ecuación con la pareja arcsec + arccsc vuelve como nivel de examen de la idea 4.
  *
- * Rangos principales: arcsen [−π/2; π/2], arccos [0; π], arctan ⟨−π/2; π/2⟩, arccot ⟨0; π⟩,
- * arcsec [0; π] − {π/2} (arcsec u = arccos(1/u)), arccsc [−π/2; π/2] − {0} (arccsc u = arcsen(1/u)).
+ * Convención de ramas: arcsen [−π/2; π/2], arccos [0; π], arctan ⟨−π/2; π/2⟩, arccot ⟨0; π⟩, arcsec u = arccos(1/u),
+ * arccsc u = arcsen(1/u).
  *
- * Tipos y campos de _datos:
- *   complementaria  par 'sen-cos' (arcsen x y arccos x), 'tan-cot' (arctan x y arccot x) o 'sec-csc' (arcsec x y
- *                   arccsc x); f es la primera y g la segunda. forma 'diferencia': f(x) − g(x) = d·π (d = [n, den]);
- *                   'multiplo': m·f(x) = n·g(x); 'suma': f(x) + 2·g(x) = c·π (c = [n, den]);
- *                   'triple': 2·f(x) − g(x) = c·π. Se pide x.
- *   lugar           forma 'recta': arcsec(y − a·x) + arccsc(b·x + c) = π/2; se pide la ecuación de la recta
- *                   (respuesta de texto, clave 'recta:m,n' para y = m·x + n).
- *                   forma 'circunferencia': arcsec(x² + y² + c) + arccsc(2a·x + 2b·y) = π/2; se pide el radio.
- *   interseccion    par 'tan-cos': las gráficas de y = arctan(m·x) e y = arccos x se cortan en P; par 'cot-sen':
- *                   las de y = arccot(m·x) e y = arcsen x. m = [n, den, r]: m = (n/den)·√r
- *                   (r = 1 si no hay raíz). pide 'x2' (cuadrado de la abscisa), 'x' (abscisa) u 'ordenada' (en rad).
- *   transformacion  f(x) = A + B·arctan(C·x + D) con A = a·π/4. Se pide el rango y si f es creciente o decreciente
- *                   (respuesta de texto, clave 'lo|hi|sentido|abierto' con lo y hi en cuartos de π).
- *   dominio-puntos  f(x) = p·F(u) + q·G(u) con u = (x − h)/k, F 'arcsen' o 'arccos', G 'arcsec' o 'arccsc'.
- *                   Se pide la suma de los elementos del rango de f.
- *   sector          un sector circular de radio R (m) cuyo ángulo central es θ = Σ s·arcfn(k) (terminos: lista de
- *                   { f: 'arccos'|'arctan'|'arccot', k, s: +1 o −1 }). pide 'area' (m²) o 'arco' (m).
+ * Tipos por idea (TIPOS_POR_IDEA; nivel 1 un paso, 2 dos pasos, 3 de examen). generar(semilla, { idea }) da solo los de
+ * esa idea; generar(semilla, { tipo }) uno solo; sin nada, las seis ideas con el mismo peso.
+ *   rama-arcoseno     valor-sen (1) arcsen de un notable · puede-sen (2) qué ángulo puede devolver · suma-sen (3) m·arcsen + n·arcsen
+ *   tres-ramas        valor-cos (1) · propiedad (2) arccos u desde arcsen u, o arccos(−u) · ecuacion (3) arcsen x y arccos x
+ *   arcotangente      valor-tan (1) · puede-tan (2) · tres (3) arctan ± arccos ± arcsen
+ *   otras-tres        valor-otras (1) arcsec, arccsc o arccot · entra (2) qué número no entra · par (3) arcsec + arccsc = π/2
+ *   grafica-reflejo   dominio (1) de arcsen o arccos(bx + c) · rango (2) de a·arcfn x + d · rango-pq (3) p·arcsen x + q·arccos x
+ *   componer          vuelta (1) arcfn(fn θ) fuera de la rama · cruce (2) sen(arccos u) y parecidas · suma-vuelta (3)
  *
- * Errores: IN1 a IN29 son los de plantillas/funciones-trig-inversas/motor.js (hipótesis); TR21 de
- * docs/investigacion/trigonometria-ideas-erroneas.md (parcial); los INV-… son hipótesis nuestras.
+ * Colores (cabecera de la teoría): el ángulo carmín (th, h); sen, tan y csc naranja (fs, o); cos, cot y sec turquesa
+ * (fc, i); el rango violeta (rg, f). Datos (punto 13): la definición de cada inversa, los notables y la propiedad que se
+ * usa; nunca el valor pedido.
+ * Errores: IN1 a IN29 de docs/investigacion/trigonometria-ideas-erroneas.md (anexo de inversas, hipótesis; IN5 parcial
+ * por BT15); INV-* son hipótesis de la propuesta (decisión 8). Cada explicación empieza por lo que el alumno hizo bien.
+ * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -35,523 +34,439 @@
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
   const ID = 'trig-inversas';
-  const TR = 'docs/investigacion/trigonometria-ideas-erroneas.md';
-  const h = (id, valor, explicacion, texto) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null, texto });
-  const pa = (id, valor, explicacion, texto) => ({ id, valor, explicacion, respaldo: 'parcial', fuente: TR, texto });
-  const v = P.v;
-  const PI = Math.PI, S2 = Math.sqrt(2), S3 = Math.sqrt(3), S5 = Math.sqrt(5);
-
-  // ---------- números exactos ----------
-  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
-  const fr = (n, d = 1) => { const g = gcd(n, d), s = d < 0 ? -1 : 1; n = s * n / g; d = s * d / g; return (n < 0 ? '−' : '') + Math.abs(n) + (d === 1 ? '' : '/' + d); };
-  const RAICES = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41];
-  function ex(x) {
-    if (!Number.isFinite(x) || Math.abs(x) > 1e5) return null;
-    if (Math.abs(x) < 1e-9) return '0';
-    for (let d = 1; d <= 2000; d++) { const n = x * d, r = Math.round(n); if (Math.abs(n - r) < 1e-9 * Math.max(1, Math.abs(n))) return fr(r, d); }
-    for (const r of RAICES) {
-      const s = Math.sqrt(r);
-      for (let d = 1; d <= 24; d++) for (let q = 1; q <= 64; q++) for (const sg of [1, -1]) {
-        const pn = x * d - sg * q * s, pr = Math.round(pn);
-        if (Math.abs(pn - pr) < 1e-10 * Math.max(1, Math.abs(x * d)) && Math.abs(pr) <= 2000) return textoRaiz(pr, sg * q, r, d);
-      }
-    }
-    return null;
-  }
-  function textoRaiz(p, q, r, d) {
-    const tq = (Math.abs(q) === 1 ? '' : Math.abs(q)) + '√' + r;
-    if (p === 0) return (q < 0 ? '−' : '') + tq + (d > 1 ? '/' + d : '');
-    let dentro, menos = false;
-    if (p > 0) dentro = `${p} ${q > 0 ? '+' : '−'} ${tq}`;
-    else if (q > 0) dentro = `${tq} − ${-p}`;
-    else { menos = true; dentro = `${-p} + ${tq}`; }
-    if (d === 1) return menos ? `−${-p} − ${tq}` : dentro;
-    return (menos ? '−' : '') + `(${dentro})/${d}`;
-  }
-  const pi = (x, u = '') => P.pi(x, u, 24);
-  const ent = n => (n < 0 ? '−' + -n : String(n));
-
-  // ---------- inversas de verdad (rango principal) ----------
+  const TRI = 'docs/investigacion/trigonometria-ideas-erroneas.md';
+  const v = P.v, f = (x, d = 2) => P.formatear(x, d);
+  const PI = Math.PI, rad = g => g * PI / 180, deg = r => r * 180 / PI;
+  const mcd = (a, b) => (b ? mcd(b, a % b) : Math.abs(a));
+  function piQ(k, d = 1) { if (d < 0) { k = -k; d = -d; } const g = mcd(k, d) || 1; k /= g; d /= g; if (!k) return '0'; return `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}π${d === 1 ? '' : '/' + d}`; }
+  const piG = g => piQ(Math.round(g), 180);
+  const qt = (p, q = 1) => { if (q < 0) { p = -p; q = -q; } const g = mcd(p, q) || 1; return `${p < 0 ? '−' : ''}${Math.abs(p / g)}${q / g === 1 ? '' : '/' + q / g}`; };
+  const ent = n => (n < 0 ? `−${-n}` : `${n}`);
+  const numTxt = x => { for (let d = 1; d <= 300; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-9) return qt(n, d); } return f(x); };
+  const EXA = [[0, '0'], [0.5, '1/2'], [Math.SQRT2 / 2, '√2/2'], [Math.sqrt(3) / 2, '√3/2'], [1, '1'], [Math.sqrt(3) / 3, '√3/3'], [Math.sqrt(3), '√3'], [2, '2'], [2 * Math.sqrt(3) / 3, '2√3/3'], [Math.SQRT2, '√2']];
+  const ex = x => { const e = EXA.find(([n]) => Math.abs(Math.abs(x) - n) < 1e-9); return e ? (x < -1e-9 ? '−' : '') + e[1] : null; };
+  const U = { '0': 0, '1/2': 0.5, '−1/2': -0.5, '√2/2': Math.SQRT2 / 2, '−√2/2': -Math.SQRT2 / 2, '√3/2': Math.sqrt(3) / 2, '−√3/2': -Math.sqrt(3) / 2,
+    '1': 1, '−1': -1, '√3': Math.sqrt(3), '−√3': -Math.sqrt(3), '√3/3': Math.sqrt(3) / 3, '−√3/3': -Math.sqrt(3) / 3, '2': 2, '−2': -2,
+    '√2': Math.SQRT2, '−√2': -Math.SQRT2, '2√3/3': 2 * Math.sqrt(3) / 3, '−2√3/3': -2 * Math.sqrt(3) / 3 };
   const ARC = {
-    arcsen: u => (Math.abs(u) <= 1 + 1e-12 ? Math.asin(Math.max(-1, Math.min(1, u))) : NaN),
-    arccos: u => (Math.abs(u) <= 1 + 1e-12 ? Math.acos(Math.max(-1, Math.min(1, u))) : NaN),
-    arctan: u => Math.atan(u),
-    arccot: u => (u === 0 ? PI / 2 : (u > 0 ? Math.atan(1 / u) : PI + Math.atan(1 / u))),
-    arcsec: u => (Math.abs(u) >= 1 - 1e-12 ? Math.acos(Math.max(-1, Math.min(1, 1 / u))) : NaN),
-    arccsc: u => (Math.abs(u) >= 1 - 1e-12 ? Math.asin(Math.max(-1, Math.min(1, 1 / u))) : NaN),
+    sen: x => (Math.abs(x) <= 1 + 1e-12 ? deg(Math.asin(Math.max(-1, Math.min(1, x)))) : NaN),
+    cos: x => (Math.abs(x) <= 1 + 1e-12 ? deg(Math.acos(Math.max(-1, Math.min(1, x)))) : NaN),
+    tan: x => deg(Math.atan(x)),
+    cot: x => 90 - deg(Math.atan(x)),
+    sec: x => (Math.abs(x) >= 1 - 1e-12 ? deg(Math.acos(Math.max(-1, Math.min(1, 1 / x)))) : NaN),
+    csc: x => (Math.abs(x) >= 1 - 1e-12 ? deg(Math.asin(Math.max(-1, Math.min(1, 1 / x)))) : NaN),
   };
-  // Razón directa que deshace a cada inversa.
-  const DIR = { arcsen: Math.sin, arccos: Math.cos, arctan: Math.tan, arccot: t => 1 / Math.tan(t), arcsec: t => 1 / Math.cos(t), arccsc: t => 1 / Math.sin(t) };
-  const PARES = { 'sen-cos': ['arcsen', 'arccos'], 'tan-cot': ['arctan', 'arccot'], 'sec-csc': ['arcsec', 'arccsc'] };
+  const red = a => Math.round(a * 1e6) / 1e6;
+  const NOMBRE = { sen: 'arcsen', cos: 'arccos', tan: 'arctan', cot: 'arccot', sec: 'arcsec', csc: 'arccsc' };
+  const FAMV = { sen: 'fs', tan: 'fs', csc: 'fs', cos: 'fc', cot: 'fc', sec: 'fc' };
+  const VARS = { th: { nombre: 'el ángulo', color: 'h' }, fs: { nombre: 'un valor de seno, tangente o cosecante', color: 'o' },
+    fc: { nombre: 'un valor de coseno, cotangente o secante', color: 'i' }, rg: { nombre: 'el rango', color: 'f' } };
+  const vu = (fn, t) => v(FAMV[fn], t);
+  const TH = t => v('th', t);
+  const HIP = { respaldo: 'hipotesis', fuente: TRI };
+  const err = (id, texto, explicacion, resp) => (texto === null || texto === undefined ? null
+    : Object.assign({ id, clave: texto, texto, explicacion }, resp || (id === 'IN5' ? { respaldo: 'parcial', fuente: TRI } : /^IN\d/.test(id) ? HIP : { respaldo: 'hipotesis', fuente: null })));
 
-  // ---------- cálculo (lo usa papel.json) ----------
-  const calc = {
-    // f(x) + g(x) = π/2 para los tres pares. Devuelve x y el ángulo f(x).
-    complementaria: ({ par, forma, d, m, n, c }) => {
-      const [f] = PARES[par];
-      let ang;
-      if (forma === 'diferencia') ang = (PI / 2 + d * PI) / 2;
-      else if (forma === 'multiplo') ang = n / (m + n) * PI / 2;
-      else if (forma === 'triple') ang = (c * PI + PI / 2) / 3; // 2f − g = cπ y g = π/2 − f → 3f = cπ + π/2
-      else ang = PI - c * PI; // f + 2g = cπ y f + g = π/2 → g = cπ − π/2 → f = π − cπ
-      return { x: DIR[f](ang), angulo: ang };
-    },
-    // arcsec U + arccsc W = π/2 ⇔ U = W (|U| ≥ 1).
-    recta: ({ a, b, c }) => ({ pendiente: a + b, ordenada: c }),
-    circunferencia: ({ a, b, c }) => ({ radio: Math.sqrt(a * a + b * b - c), cx: a, cy: b }),
-    // arctan(m x) = arccos x = θ: cos θ = x y tan θ = m x → m x² = sen θ → m²x⁴ + x² − 1 = 0.
-    // Con par 'cot-sen': arccot(m x) = arcsen x = θ, sen θ = x y cot θ = m x → m x² = cos θ: la misma cuadrática.
-    interseccion: ({ m, par = 'tan-cos' }) => { const x2 = (-1 + Math.sqrt(1 + 4 * m * m)) / (2 * m * m), x = Math.sqrt(x2); return { x2, x, ordenada: par === 'cot-sen' ? Math.asin(x) : Math.acos(x) }; },
-    // A + B·arctan(Cx + D): rango ⟨A − |B|π/2; A + |B|π/2⟩, creciente si B·C > 0.
-    transformacion: ({ A, B, C }) => ({ lo: A - Math.abs(B) * PI / 2, hi: A + Math.abs(B) * PI / 2, creciente: B * C > 0 ? 1 : 0 }),
-    // El dominio de F(u) con G(u) es u = ±1; el rango, los valores distintos de f ahí.
-    dominioPuntos: ({ p, F, q, G }) => {
-      const val = u => p * ARC[F](u) + q * ARC[G](u);
-      const vals = [val(1), val(-1)];
-      const distintos = Math.abs(vals[0] - vals[1]) < 1e-12 ? [vals[0]] : vals;
-      return { suma: distintos.reduce((s, x) => s + x, 0), elementos: distintos.length, enUno: vals[0], enMenosUno: vals[1] };
-    },
-    // θ = Σ s·arcfn(k); área θR²/2 y arco θR.
-    sector: ({ terminos, R }) => { const th = terminos.reduce((s, t) => s + t.s * ARC[t.f](t.k), 0); return { angulo: th, area: th * R * R / 2, arco: th * R }; },
+  // ---- Datos (una línea cada uno; herramientas, no el paso hecho) ----
+  const D = {
+    sen: 'arcsen u es el ángulo entre −π/2 y π/2 cuyo seno es u.',
+    cos: 'arccos u es el ángulo entre 0 y π cuyo coseno es u.',
+    tan: 'arctan u es el ángulo mayor que −π/2 y menor que π/2 cuya tangente es u.',
+    sec: 'arcsec u es el ángulo de [0; π] sin π/2 cuya secante es u; vale arccos(1/u).',
+    csc: 'arccsc u es el ángulo de [−π/2; π/2] sin 0 cuya cosecante es u; vale arcsen(1/u).',
+    cot: 'arccot u es el ángulo de ⟨0; π⟩ cuya cotangente es u; vale π/2 − arctan u.',
+    nSen: 'sen(π/6) = 1/2; sen(π/4) = √2/2; sen(π/3) = √3/2; sen(π/2) = 1.',
+    nCos: 'cos 0 = 1; cos(π/6) = √3/2; cos(π/4) = √2/2; cos(π/3) = 1/2; cos(π/2) = 0.',
+    nTan: 'tan(π/6) = √3/3; tan(π/4) = 1; tan(π/3) = √3.',
+    signo: 'sen(−θ) = −sen θ; tan(−θ) = −tan θ; cos(π − θ) = −cos θ.',
+    radian: 'π rad = 180°.',
+    comp: 'arcsen u + arccos u = π/2, para u entre −1 y 1.',
+    pares: 'arcsec u + arccsc u = π/2; arctan u + arccot u = π/2.',
+    dom: 'arcsen y arccos aceptan números de −1 a 1; arctan acepta cualquier número.',
+    rango: 'Rangos: arcsen, [−π/2; π/2]; arccos, [0; π]; arctan, ⟨−π/2; π/2⟩.',
+    neg: 'Al multiplicar una desigualdad por un número negativo, el orden se invierte.',
+    vS: 'arcsen(sen θ) es el ángulo de [−π/2; π/2] con el mismo seno que θ.',
+    vC: 'arccos(cos θ) es el ángulo de [0; π] con el mismo coseno que θ.',
+    vT: 'arctan(tan θ) es el ángulo de ⟨−π/2; π/2⟩ con la misma tangente que θ.',
+    reduc: 'sen(π − θ) = sen θ; cos(−θ) = cos θ; tan(θ − π) = tan θ.',
+    pita: 'En un triángulo rectángulo, cateto² + cateto² = hipotenusa².',
+    razones: 'sen = opuesto/hipotenusa; cos = adyacente/hipotenusa; tan = opuesto/adyacente.',
   };
+  const R = (texto, extra = {}) => Object.assign({ correcta: { clave: texto, texto } }, extra);
 
-  // ---------- armado ----------
-  // Valores con texto exacto (ex), o con el texto que trae el error (un ángulo con π, una raíz anidada).
-  function armarNum(rng, correcta, textoCorrecta, errores, { texto = ex, unidad = '' } = {}) {
-    const tx = x => { const t = texto(x); return t === null ? null : (unidad ? `${t} ${unidad}` : t); };
-    const especiales = new Map();
-    const clave = x => x.toFixed(9);
-    if (textoCorrecta) especiales.set(clave(correcta), textoCorrecta);
-    for (const e of errores) if (e && e.texto && Number.isFinite(e.valor)) especiales.set(clave(e.valor), e.texto);
-    const t = x => especiales.get(clave(x)) || tx(x);
-    if (t(correcta) === null) return null;
-    const lista = errores.filter(e => e && Number.isFinite(e.valor) && Math.abs(e.valor - correcta) > 1e-9 && t(e.valor) !== null)
-      .map(({ texto: _t, ...resto }) => resto);
-    const rasgos = z => [z.startsWith('−'), z.includes('√'), z.includes('/'), z.includes('π')];
-    const rc = rasgos(t(correcta)), parecido = e => rasgos(t(e.valor)).filter((r, i) => r === rc[i]).length;
-    lista.sort((e1, e2) => parecido(e2) - parecido(e1));
-    return P.armar({ correcta, errores: lista, rng, negativos: true, texto: t });
+  // ===================== Idea 1: arco seno =====================
+  const SEN_U = ['1/2', '−1/2', '√2/2', '−√2/2', '√3/2', '−√3/2', '1', '−1'];
+  function valorSen(rng) {
+    const ut = rng.elegir(SEN_U), t = ARC.sen(U[ut]), ok = piG(t);
+    return R(ok, {
+      enunciado: ['Se pide un arco seno.'], pregunta: ['¿Cuánto vale arcsen(', vu('sen', ut), '), en radianes?'],
+      datos: [D.sen, D.nSen, D.signo],
+      errores: [err('IN1', piG(180 - t), `Ese ángulo también tiene seno ${ut}, pero está fuera de la rama de −π/2 a π/2.`),
+        err('IN4', t < 0 ? piG(t + 360) : null, `Es el mismo giro con una vuelta más: tiene seno ${ut}, pero pasa de π/2.`),
+        err('IN29', piG(-t), `El tamaño está bien, pero con u ${U[ut] < 0 ? 'negativo' : 'positivo'} el ángulo lleva ese mismo signo.`),
+        err('IN7', piG(90 - t), `Ese es el ángulo cuyo coseno vale ${ut}: el complemento. Aquí se pide el seno.`)],
+      solucion: [['Se busca el ángulo entre −π/2 y π/2 cuyo seno es ese número.'], ['arcsen(', vu('sen', ut), ') = ', TH(ok)]],
+      _datos: { fn: 'sen', u: U[ut] },
+    });
+  }
+  const DENTRO_SEN = ['π/3', '−π/4', 'π/6', '−π/2', '−π/3', 'π/4', '−π/6', 'π/2'];
+  const FUERA_SEN = [['2π/3', 'IN1'], ['5π/6', 'IN1'], ['3π/4', 'IN1'], ['7π/6', 'IN1'], ['11π/6', 'IN4'], ['5π/3', 'IN4'], ['π', 'INV-RANGO'], ['−2π/3', 'IN1']];
+  function puedeSen(rng) {
+    const ok = rng.elegir(DENTRO_SEN);
+    return R(ok, {
+      enunciado: ['El arco seno devuelve un solo ángulo para cada número u.'], pregunta: ['¿Cuál de estos ángulos puede ser el valor de arcsen ', vu('sen', 'u'), '?'],
+      datos: [D.sen, D.radian],
+      errores: FUERA_SEN.map(([t, e]) => err(e, t, `${t} sí tiene un seno, pero está fuera de la rama de −π/2 a π/2: el arco seno no lo devuelve.`)),
+      solucion: [[`El arco seno solo devuelve ángulos de −π/2 a π/2, y ${ok} está ahí.`], ['−π/2 ≤ ', TH(ok), ' ≤ π/2']],
+      _datos: { angulo: ok },
+    });
+  }
+  const coefTxt = m => (m === 1 ? '' : m === -1 ? '−' : `${m} · `);
+  function sumaSen(rng) {
+    let m, n, u1, u2;
+    do { m = rng.elegir([1, 2, 3, -1]); n = rng.elegir([1, -1, 2]); u1 = rng.elegir(SEN_U); u2 = rng.elegir(SEN_U); } while (u1 === u2 || (U[u1] >= 0 && U[u2] >= 0));
+    const t1 = ARC.sen(U[u1]), t2 = ARC.sen(U[u2]), E = m * t1 + n * t2;
+    const otro = (t, u) => (U[u] < 0 ? t + 360 : 180 - t);
+    return R(piG(E), {
+      enunciado: ['E = ', coefTxt(m), 'arcsen(', vu('sen', u1), ') ', n < 0 ? '− ' : '+ ', Math.abs(n) === 1 ? '' : `${Math.abs(n)} · `, 'arcsen(', vu('sen', u2), ').'],
+      pregunta: ['¿Cuánto vale E?'], datos: [D.sen, D.nSen, D.signo],
+      errores: [err('IN29', piG(m * Math.abs(t1) + n * Math.abs(t2)), 'Los tamaños están bien, pero arcsen de un número negativo es negativo.'),
+        err(U[u1] < 0 ? 'IN4' : 'IN1', piG(m * otro(t1, u1) + n * t2), 'Ese ángulo tiene el seno pedido, pero no está en la rama de −π/2 a π/2.'),
+        err('INV-COEF', piG(t1 + Math.sign(n) * t2), 'Los arcos seno están bien, pero falta multiplicarlos por sus números.'),
+        err('INV-COEF', piG(m * t1 - n * t2), 'Los arcos seno están bien, pero el segundo término va con el signo del enunciado.')],
+      solucion: [['Cada arco seno sale de la rama, con su signo; después se multiplica y se suma.'], [`E = ${ent(m)} · (${piG(t1)}) + ${ent(n)} · (${piG(t2)}) = `, TH(piG(E))]],
+      _datos: { m, n, u1: U[u1], u2: U[u2] },
+    });
   }
 
-  // ---------- tipos ----------
-  function complementaria(rng) {
-    const par = rng.elegir(Object.keys(PARES)), [f, g] = PARES[par];
-    const forma = rng.elegir(['diferencia', 'multiplo', 'suma', 'triple']);
-    const fn = f.slice(3), gn = g.slice(3);
-    const co = { sen: 'cos', cos: 'sen', tan: 'cot', cot: 'tan', sec: 'csc', csc: 'sec' };
-    const variables = { f: { nombre: `${f} x`, color: 'o' }, g: { nombre: `${g} x`, color: 'i' }, t: { nombre: 'ángulo', color: 'h' }, R: { nombre: 'x', color: 'd' } };
-    let enun, dat, ang, pasos, ang11;
-    if (forma === 'diferencia') {
-      const d = rng.elegir([[1, 6], [-1, 6], [0, 1], [1, 2], [-1, 2]]), dv = d[0] / d[1];
-      ang = (PI / 2 + dv * PI) / 2;
-      enun = [v('f', `${f} x`), ' − ', v('g', `${g} x`), ` = ${pi(dv * PI)}`];
-      pasos = [[v('f', `${f} x`), ' + ', v('g', `${g} x`), ' = π/2 (siempre, para x en el dominio).'], [`Sumando con la condición: 2·${f} x = π/2 ${dv > 0 ? '+' : '−'} ${pi(Math.abs(dv) * PI)} = ${pi(2 * ang)} → ${f} x = `, v('t', pi(ang)), '.']];
-      dat = { forma, d }; ang11 = (PI + dv * PI) / 2;
-    } else if (forma === 'multiplo') {
-      const [m, n] = rng.elegir([[1, 2], [2, 1], [1, 1]]);
-      ang = n / (m + n) * PI / 2;
-      enun = [m === 1 ? '' : `${m}·`, v('f', `${f} x`), ' = ', n === 1 ? '' : `${n}·`, v('g', `${g} x`)];
-      pasos = [[v('f', `${f} x`), ' + ', v('g', `${g} x`), ' = π/2, así que ', v('g', `${g} x`), ` = π/2 − ${f} x.`],
-        [`${m === 1 ? '' : m + '·'}${f} x = ${n === 1 ? '' : n + '·'}(π/2 − ${f} x) → ${m + n}·${f} x = ${pi(n * PI / 2)} → ${f} x = `, v('t', pi(ang)), '.']];
-      dat = { forma, m, n }; ang11 = n / (m + n) * PI;
-    } else if (forma === 'suma') {
-      const c = rng.elegir([[2, 3], [5, 6], [3, 4], [1, 1], [1, 2]]), cv = c[0] / c[1];
-      ang = PI - cv * PI;
-      enun = [v('f', `${f} x`), ' + 2·', v('g', `${g} x`), ` = ${pi(cv * PI)}`];
-      pasos = [['Como ', v('f', `${f} x`), ' + ', v('g', `${g} x`), ' = π/2, la condición queda π/2 + ', v('g', `${g} x`), ` = ${pi(cv * PI)}, así que ${g} x = ${pi(cv * PI - PI / 2)}.`],
-        [`${f} x = π/2 − ${pi(cv * PI - PI / 2)} = `, v('t', pi(ang)), '.']];
-      dat = { forma, c }; ang11 = PI - (cv * PI - PI); // con f + g = π: g = cπ − π y f = π − g
-    } else {
-      const c = rng.elegir([[1, 2], [0, 1], [1, 4], [-1, 2], [1, 1]]), cv = c[0] / c[1];
-      ang = (cv * PI + PI / 2) / 3;
-      enun = ['2·', v('f', `${f} x`), ' − ', v('g', `${g} x`), ` = ${pi(cv * PI)}`];
-      pasos = [[v('f', `${f} x`), ' + ', v('g', `${g} x`), ' = π/2, así que ', v('g', `${g} x`), ` = π/2 − ${f} x.`],
-        [`2·${f} x − (π/2 − ${f} x) = ${pi(cv * PI)} → 3·${f} x = ${pi(cv * PI + PI / 2)} → ${f} x = `, v('t', pi(ang)), '.']];
-      dat = { forma, c }; ang11 = (cv * PI + PI) / 3; // con f + g = π
+  // ===================== Idea 2: arco coseno =====================
+  const COS_U = ['1/2', '−1/2', '√2/2', '−√2/2', '√3/2', '−√3/2', '0', '−1'];
+  function valorCos(rng) {
+    const ut = rng.elegir(COS_U), t = ARC.cos(U[ut]), ok = piG(t);
+    return R(ok, {
+      enunciado: ['Se pide un arco coseno.'], pregunta: ['¿Cuánto vale arccos(', vu('cos', ut), '), en radianes?'],
+      datos: [D.cos, D.nCos, D.signo],
+      errores: [err('IN2', U[ut] < 0 ? piG(-ARC.cos(-U[ut])) : null, 'El tamaño de referencia está bien, pero el arco coseno nunca da negativos.'),
+        err('IN1', t > 1e-9 && t < 180 - 1e-9 ? piG(360 - t) : null, `Ese ángulo también tiene coseno ${ut}, pero está en la mitad de abajo.`),
+        err('IN7', piG(90 - t), `Ese es el ángulo cuyo seno vale ${ut}. Aquí se pide el coseno.`),
+        err('IN29', U[ut] < 0 ? piG(180 - t) : null, `Ese es el arco coseno del número sin signo; con avance negativo el giro pasa de π/2.`),
+        err('IN1', piG(t + 180), 'Ese ángulo tiene el coseno opuesto y está fuera de la mitad de arriba.')],
+      solucion: [['Se busca el ángulo entre 0 y π con ese coseno.'], ['arccos(', vu('cos', ut), ') = ', TH(ok)]],
+      _datos: { fn: 'cos', u: U[ut] },
+    });
+  }
+  function propiedad(rng) {
+    const q = rng.elegir([5, 7, 8, 9, 10, 12]); let p; do { p = rng.entero(1, q - 1); } while (mcd(p, q) !== 1 || 2 * p >= q);
+    if (rng.entero(0, 1) === 0) {
+      const ok = piQ(q - 2 * p, 2 * q);
+      return R(ok, {
+        enunciado: [`Para cierto número u, arcsen `, vu('sen', 'u'), ` = ${piQ(p, q)}.`], pregunta: ['¿Cuánto vale arccos ', vu('cos', 'u'), '?'],
+        datos: [D.comp],
+        errores: [err('IN13', piQ(p, q), 'Los dos son ángulos del mismo número, pero no son iguales: se reparten π/2.'),
+          err('IN11', piQ(q - p, q), 'Restar está bien, pero suman π/2, no π.'),
+          err('IN12', piQ(-p, q), 'No son opuestos: suman π/2, y el arco coseno nunca es negativo.'),
+          err('INV-SUMA', piQ(q + 2 * p, 2 * q), `Usar π/2 está bien, pero hay que restarle ${piQ(p, q)}, no sumárselo.`)],
+        solucion: [['El arco seno y el arco coseno del mismo número suman π/2.'], [`π/2 − ${piQ(p, q)} = `, TH(ok)]],
+        _datos: { forma: 'comp', p, q },
+      });
     }
-    const x = DIR[f](ang);
-    pasos.push([`x = ${fn}(${pi(ang)}) = `, v('R', ex(x)), '.']);
-    if (par === 'sec-csc') pasos.push([`Control: |x| ≥ 1, así que x está en el dominio de arcsec y de arccsc.`]);
-    const errores = [
-      h('INV-da-el-angulo', ang, `Ese es el valor de ${f} x, el ángulo. Pedían x: hay que aplicarle ${fn} a ese ángulo.`, pi(ang)),
-      h('IN7', DIR[g](ang), `Aplicaste ${gn} en vez de ${fn}: x = ${fn}(${f} x), no ${gn}(${f} x).`),
-      h('IN11', DIR[f](ang11), `Usaste ${f} x + ${g} x = π. Las dos se complementan: suman π/2.`),
-      h('INV-reciproco', 1 / x, `Invertiste el resultado: x = ${fn}(${pi(ang)}), no 1/${fn}(${pi(ang)}).`),
-      h('IN29', -x, `Le cambiaste el signo. ${f} x = ${pi(ang)} es ${ang > 0 ? 'positivo' : 'negativo'}, y ${fn} de ese ángulo es ${x > 0 ? 'positivo' : 'negativo'}.`),
-    ];
-    return {
-      variables,
-      enunciado: ['Resuelve la ecuación ', ...enun, '.'],
-      pregunta: ['¿Cuánto vale x?'],
-      correcta: x, errores, solucion: pasos,
-      datos: { tipo: 'complementaria', par, ...dat },
-    };
+    const ok = piQ(q - p, q);
+    return R(ok, {
+      enunciado: [`Para cierto número u, arccos `, vu('cos', 'u'), ` = ${piQ(p, q)}.`], pregunta: ['¿Cuánto vale arccos(−', vu('cos', 'u'), ')?'],
+      datos: [D.cos, 'arccos(−u) = π − arccos u.'],
+      errores: [err('IN2', piQ(-p, q), 'Copiar el signo sirve en el arco seno, pero el arco coseno nunca es negativo.'),
+        err('IN29', piQ(p, q), 'El tamaño de partida está bien, pero con −u el ángulo cambia.'),
+        err('IN7', piQ(q - 2 * p, 2 * q), 'Restar está bien, pero de π, no de π/2.'),
+        err('IN1', piQ(q + p, q), 'Ese ángulo pasa de π: está fuera de la rama del arco coseno.')],
+      solucion: [['Con −u, el ángulo es lo que le falta al de u para llegar a π.'], [`π − ${piQ(p, q)} = `, TH(ok)]],
+      _datos: { forma: 'neg', p, q },
+    });
+  }
+  const FORMAS2 = {
+    A: m => ({ txt: `${m === 1 ? '' : m + ' · '}arcsen x = arccos x`, S: 90 / (m + 1), S11: 180 / (m + 1) }),
+    B: m => ({ txt: `arcsen x = ${m === 1 ? '' : m + ' · '}arccos x`, S: 90 * m / (m + 1), S11: 180 * m / (m + 1) }),
+    C: r => ({ txt: `arcsen x − arccos x = ${piG(r)}`, S: (r + 90) / 2, S11: (r + 180) / 2 }),
+    D: c => ({ txt: `arcsen x + 2 · arccos x = ${piG(c)}`, S: 180 - c, S11: 360 - c }),
+    E: r => ({ txt: `arccos x − arcsen x = ${piG(r)}`, S: (90 - r) / 2, S11: (180 - r) / 2 }),
+  };
+  // Sin C30 ni E30: son tri-25 de la prueba del curso (auditoría, 3 dic).
+  const CASOS2 = [['A', 1], ['A', 2], ['B', 1], ['B', 2], ['C', -30], ['C', 90], ['C', 0], ['D', 150], ['D', 120], ['D', 135], ['E', -30], ['E', 90], ['E', 150], ['E', 210]];
+  function ecuacion(rng) {
+    const [forma, k] = rng.elegir(CASOS2), F = FORMAS2[forma](k), x = Math.sin(rad(F.S)), xt = ex(x);
+    return R(xt, {
+      enunciado: ['Se cumple ', F.txt, '.'], pregunta: ['¿Cuánto vale x?'],
+      datos: [D.comp, D.nSen],
+      errores: [err('INV-ANGULO-POR-X', piG(F.S), `Despejar el arco seno está bien: vale ${piG(F.S)}. Pero x es su seno.`),
+        err('IN7', ex(Math.cos(rad(F.S))), `El ángulo ${piG(F.S)} está bien, pero x es su seno, no su coseno.`),
+        err('IN11', Math.abs(F.S11) <= 90 + 1e-9 ? ex(Math.sin(rad(F.S11))) : null, 'Cambiar una inversa por la otra está bien, pero suman π/2, no π.'),
+        err('IN29', xt !== '0' ? ex(-x) : null, 'El tamaño está bien, pero el signo de x es el del arco seno que se despejó.')],
+      solucion: [['Se cambia arccos x por π/2 − arcsen x, se despeja el arco seno y x es su seno.'], [`arcsen x = ${piG(F.S)}; x = `, xt]],
+      _datos: { forma, k },
+    });
   }
 
-  const textoRecta = (m, n) => {
-    const tm = m === 0 ? '' : (m === 1 ? 'x' : m === -1 ? '−x' : `${m < 0 ? '−' : ''}${Math.abs(m)}x`);
-    const tn = n === 0 ? '' : (tm ? (n > 0 ? ` + ${n}` : ` − ${-n}`) : (n < 0 ? `−${-n}` : `${n}`));
-    return `y = ${tm}${tn || (tm ? '' : '0')}`;
-  };
-  const lineal = (coefs) => { // [[coef, 'x'], [coef, 'y'], [coef, '']] → '2x − 3y + 4'
-    let t = '';
-    for (const [k, s] of coefs) {
-      if (k === 0) continue;
-      const a = Math.abs(k), cuerpo = s ? (a === 1 ? s : `${a}${s}`) : `${a}`;
-      t += t === '' ? (k < 0 ? '−' : '') + cuerpo : (k < 0 ? ' − ' : ' + ') + cuerpo;
-    }
-    return t || '0';
-  };
+  // ===================== Idea 3: arco tangente =====================
+  const TAN_U = ['1', '−1', '√3', '−√3', '√3/3', '−√3/3'];
+  function valorTan(rng) {
+    const ut = rng.elegir(TAN_U), t = ARC.tan(U[ut]), ok = piG(t);
+    return R(ok, {
+      enunciado: ['Se pide un arco tangente.'], pregunta: ['¿Cuánto vale arctan(', vu('tan', ut), '), en radianes?'],
+      datos: [D.tan, D.nTan, D.signo],
+      errores: [err('IN1', piG(t + 180), `Ese ángulo también tiene tangente ${ut}, pero pasa de π/2.`),
+        err('IN4', t < 0 ? piG(t + 360) : null, 'Es el mismo giro con una vuelta más, fuera de la rama.'),
+        err('IN29', piG(-t), 'El tamaño está bien, pero el signo de u pasa al ángulo.'),
+        err('IN26', piG(90 - t), `Ese es el ángulo cuya cotangente vale ${ut}. Aquí se pide la tangente.`)],
+      solucion: [['Se busca el ángulo entre −π/2 y π/2, sin los bordes, con esa tangente.'], ['arctan(', vu('tan', ut), ') = ', TH(ok)]],
+      _datos: { fn: 'tan', u: U[ut] },
+    });
+  }
+  const DENTRO_TAN = ['−2π/5', 'π/3', '−π/12', '5π/12', '−π/4', '3π/8'];
+  const FUERA_TAN = [['π/2', 'IN18'], ['−π/2', 'IN18'], ['3π/4', 'IN26'], ['5π/6', 'IN26'], ['5π/4', 'IN1'], ['2π/3', 'IN1']];
+  function puedeTan(rng) {
+    const ok = rng.elegir(DENTRO_TAN);
+    return R(ok, {
+      enunciado: ['El arco tangente devuelve un solo ángulo para cada número u.'], pregunta: ['¿Cuál de estos ángulos puede ser el valor de arctan ', vu('tan', 'u'), '?'],
+      datos: [D.tan],
+      errores: FUERA_TAN.map(([t, e]) => err(e, t, e === 'IN18' ? `${t} es un borde de la rama: ahí la tangente no existe.` : `${t} está fuera de la rama del arco tangente, entre −π/2 y π/2.`)),
+      solucion: [[`El arco tangente devuelve ángulos entre −π/2 y π/2, sin los bordes, y ${ok} está adentro.`], ['−π/2 < ', TH(ok), ' < π/2']],
+      _datos: { angulo: ok },
+    });
+  }
+  const sg = s => (s > 0 ? ' + ' : ' − ');
+  function tres(rng) {
+    let u1, u2, u3, s2, s3;
+    do { u1 = rng.elegir(TAN_U); u2 = rng.elegir(COS_U); u3 = rng.elegir(SEN_U); s2 = rng.elegir([1, -1]); s3 = rng.elegir([1, -1]); } while (U[u1] > 0 && U[u2] >= 0 && U[u3] >= 0);
+    const a = ARC.tan(U[u1]), b = ARC.cos(U[u2]), c = ARC.sen(U[u3]), E = a + s2 * b + s3 * c;
+    return R(piG(E), {
+      enunciado: ['E = arctan(', vu('tan', u1), ')', sg(s2), 'arccos(', vu('cos', u2), ')', sg(s3), 'arcsen(', vu('sen', u3), ').'],
+      pregunta: ['¿Cuánto vale E?'], datos: [D.tan, D.cos, D.sen, 'Valores notables de seno, coseno y tangente en π/6, π/4 y π/3.'],
+      errores: [err('IN2', U[u2] < 0 ? piG(a - s2 * ARC.cos(-U[u2]) + s3 * c) : null, 'El arco coseno de un número negativo no es negativo: es π menos el de su opuesto.'),
+        err(U[u1] < 0 ? 'IN1' : 'IN29', U[u1] < 0 ? piG(a + 180 + s2 * b + s3 * c) : piG(-a + s2 * b + s3 * c), 'Los otros dos están bien, pero el arco tangente sale de su rama, con el signo de u.'),
+        err('INV-COEF', piG(a + s2 * b - s3 * c), 'Cada inversa está bien, pero el último término va con el signo del enunciado.'),
+        err('IN7', piG(a + s2 * (90 - b) + s3 * c), 'Esa cuenta usa el arco seno donde va el arco coseno.')],
+      solucion: [['Cada inversa sale de su rama, con su signo; después se suma.'], [`E = ${piG(a)}${sg(s2)}${piG(b)}${sg(s3)}(${piG(c)}) = `, TH(piG(E))]],
+      _datos: { u1: U[u1], u2: U[u2], u3: U[u3], s2, s3 },
+    });
+  }
 
-  function lugar(rng) {
-    if (rng.moneda()) {
-      let a, b, c;
-      do { a = rng.elegir([-3, -2, -1, 1, 2, 3]); b = rng.entero(1, 4); c = rng.elegir([-4, -3, -2, -1, 1, 2, 3, 4]); } while (a + b === 0 || a === b);
-      const U = lineal([[1, 'y'], [-a, 'x']]), W = lineal([[b, 'x'], [c, '']]);
-      const variables = { U: { nombre: 'argumento del arcsec', color: 'o' }, W: { nombre: 'argumento del arccsc', color: 'i' }, R: { nombre: 'recta', color: 'd' } };
-      const op = (m, n) => ({ clave: `recta:${m},${n}`, texto: textoRecta(m, n) });
-      const simples = [
-        { id: 'IN11', ...op(a - b, -c), explicacion: 'Tomaste arcsec u + arccsc w = π/2 como si pidiera w = −u. Con el mismo argumento, arcsec u + arccsc u = π/2: los argumentos son iguales.', respaldo: 'hipotesis' },
-        { id: 'INV-signo-al-despejar', ...op(b - a, c), explicacion: `Al pasar ${a > 0 ? '−' : '+'}${Math.abs(a) === 1 ? '' : Math.abs(a)}x al otro lado no le cambiaste el signo.`, respaldo: 'hipotesis' },
-        { id: 'INV-olvida-termino', ...op(b, c), explicacion: `Olvidaste el término ${-a > 0 ? '+' : '−'} ${Math.abs(a) === 1 ? '' : Math.abs(a)}x del argumento del arcsec al despejar y.`, respaldo: 'hipotesis' },
-        { id: 'INV-signo-de-la-constante', ...op(a + b, -c), explicacion: 'Cambiaste el signo del término independiente al despejar.', respaldo: 'hipotesis' },
-      ];
-      // Con errores dobles, ni la pendiente ni la constante de la correcta son las que más se repiten.
-      const dobles = [simples[1],
-        { id: 'INV-signo-al-despejar+INV-signo-de-la-constante', ...op(b - a, -c), explicacion: `Dos errores: al pasar ${a > 0 ? '−' : '+'}${Math.abs(a) === 1 ? '' : Math.abs(a)}x al otro lado no le cambiaste el signo, y además cambiaste el signo del término independiente.`, respaldo: 'hipotesis' },
-        simples[0],
-        { id: 'INV-olvida-termino+INV-signo-de-la-constante', ...op(b, -c), explicacion: `Dos errores: olvidaste el término ${-a > 0 ? '+' : '−'} ${Math.abs(a) === 1 ? '' : Math.abs(a)}x del arcsec y cambiaste el signo del término independiente.`, respaldo: 'hipotesis' },
-      ];
-      const errores = rng.moneda() ? simples : dobles;
-      return {
-        variables, texto: true,
-        enunciado: ['Los puntos (x; y) que cumplen arcsec(', v('U', U), ') + arccsc(', v('W', W), ') = π/2 están sobre una recta.'],
-        pregunta: ['¿Cuál es la ecuación de esa recta?'],
-        correcta: op(a + b, c), errores,
-        solucion: [
-          ['Para |u| ≥ 1, arcsec u + arccsc u = π/2. Como arccsc es inyectiva, arcsec U + arccsc W = π/2 obliga a que W = U.'],
-          [v('U', U), ' = ', v('W', W), ` → y = ${lineal([[a, 'x']])} + ${lineal([[b, 'x'], [c, '']])}.`],
-          [v('R', textoRecta(a + b, c)), ' (solo valen los puntos con |', v('W', W), '| ≥ 1, donde existen las dos funciones).'],
-        ],
-        datos: { tipo: 'lugar', forma: 'recta', a, b, c },
-      };
-    }
-    let a, b, c, r2;
+  // ===================== Idea 4: arco cotangente, secante y cosecante =====================
+  const OTRAS_U = { sec: ['2', '−2', '√2', '−√2', '2√3/3', '−2√3/3', '−1'], csc: ['2', '−2', '√2', '−√2', '2√3/3', '−2√3/3', '1'], cot: ['1', '−1', '√3', '−√3', '√3/3', '−√3/3'] };
+  function valorOtras(rng) {
+    const fn = rng.elegir(['sec', 'csc', 'cot']), ut = rng.elegir(OTRAS_U[fn]), t = ARC[fn](U[ut]), ok = piG(t);
+    const errores = fn === 'cot'
+      ? [err('IN19', U[ut] < 0 ? piG(deg(Math.atan(1 / U[ut]))) : null, 'arctan(1/u) sirve si u es positivo; con u negativo cae fuera de ⟨0; π⟩.'),
+        err('IN26', piG(ARC.tan(U[ut])), `Ese es el arco tangente de ${ut}; el arco cotangente es π/2 menos ese ángulo.`),
+        err('IN29', piG(ARC.cot(-U[ut])), 'La cuenta está bien, pero falta el signo de u.')]
+      : [err('IN7', piG(90 - t), `Ese ángulo es el de la otra de la pareja, que suma π/2 con este.`),
+        err('IN29', U[ut] < 0 ? piG(ARC[fn](-U[ut])) : null, 'El recíproco está bien, pero falta el signo de u.'),
+        err('IN5', Math.abs(U[ut]) > 1 ? 'No existe' : null, `${NOMBRE[fn]} no es «1 entre ${NOMBRE[fn === 'sec' ? 'cos' : 'sen']}»: se usa el recíproco del número, 1/u.`),
+        err(fn === 'sec' ? 'IN2' : 'IN1', U[ut] < 0 ? (fn === 'sec' ? piG(-ARC.cos(-1 / U[ut])) : piG(180 - t)) : null, fn === 'sec' ? 'El arco secante usa la rama del arco coseno: nunca da negativos.' : 'Ese ángulo tiene la cosecante pedida, pero está fuera de la rama del arco seno.')];
+    return R(ok, {
+      enunciado: [`Se pide un ${{ sec: 'arco secante', csc: 'arco cosecante', cot: 'arco cotangente' }[fn]}.`], pregunta: [`¿Cuánto vale ${NOMBRE[fn]}(`, vu(fn, ut), '), en radianes?'],
+      datos: fn === 'cot' ? [D.cot, D.nTan, D.signo] : fn === 'sec' ? [D.sec, D.nCos, D.signo] : [D.csc, D.nSen, D.signo],
+      errores, solucion: [[fn === 'cot' ? 'π/2 menos el arco tangente: queda en ⟨0; π⟩.' : 'Se pasa al recíproco y se usa la rama que ya se conoce.'], [`${NOMBRE[fn]}(`, vu(fn, ut), ') = ', TH(ok)]],
+      _datos: { fn, u: U[ut] },
+    });
+  }
+  const ENTRAN = { '2': 2, '−1': -1, '−3': -3, '√2': Math.SQRT2, '5/2': 2.5, '−√3': -Math.sqrt(3), '1': 1, '−4/3': -4 / 3 };
+  const NO_ENTRAN = [['1/2', 0.5], ['−2/3', -2 / 3], ['0', 0], ['√2/2', Math.SQRT2 / 2], ['−1/3', -1 / 3], ['0,9', 0.9]];
+  const recTxt = x => ex(1 / x) || numTxt(1 / x);
+  function entra(rng) {
+    const fn = rng.elegir(['sec', 'csc']), [no, nv] = rng.elegir(NO_ENTRAN), razon = fn === 'sec' ? 'coseno' : 'seno';
+    return R(no, {
+      enunciado: [`Se quiere calcular ${NOMBRE[fn]} `, vu(fn, 'u'), '.'], pregunta: ['¿Cuál de estos números no puede ser u?'],
+      datos: [fn === 'sec' ? D.sec : D.csc],
+      errores: Object.entries(ENTRAN).map(([b, bv]) => err('INV-RANGO', b, `Pensar en el recíproco está bien: el de ${b} es ${recTxt(bv)}, un ${razon} posible.`)),
+      solucion: [[`${no} está entre −1 y 1: ${nv === 0 ? 'no tiene recíproco' : `su recíproco, ${recTxt(nv)}, no es un ${razon}`}.`], [vu(fn, 'u'), ' ≤ −1 o ', vu(fn, 'u'), ' ≥ 1']],
+      _datos: { fn, valor: no },
+    });
+  }
+  const lin = (p, q) => `${p === 1 ? '' : p === -1 ? '−' : ent(p)}x${q ? (q > 0 ? ` + ${q}` : ` − ${-q}`) : ''}`;
+  function par(rng) {
     for (;;) {
-      a = rng.entero(-3, 3); b = rng.entero(-3, 3); c = rng.entero(-8, 8);
-      if (a === 0 && b === 0) continue;
-      r2 = a * a + b * b - c;
-      if (r2 <= 0 || c === 0) continue;
-      if (ex(Math.sqrt(r2)) === null) continue;
-      break;
+      const tipo = rng.elegir(['sc', 'sc', 'tc']), p = rng.elegir([2, 3, 4, -1]), r = rng.elegir([1, -2, 5]), q = rng.entero(-6, 6), s = rng.entero(-6, 6);
+      if (p === r) continue;
+      const x = (s - q) / (p - r), u = p * x + q;
+      if ((tipo === 'sc' && Math.abs(u) < 1) || Math.abs(x * 2 - Math.round(x * 2)) > 1e-9 || Math.abs(x) > 9) continue;
+      const fa = tipo === 'sc' ? ['arcsec', 'arccsc'] : ['arctan', 'arccot'];
+      return R(numTxt(x), {
+        enunciado: ['Se cumple ', `${fa[0]}(${lin(p, q)}) + ${fa[1]}(${lin(r, s)}) = π/2.`], pregunta: ['¿Cuánto vale x?'],
+        datos: [D.pares, tipo === 'sc' ? D.sec : D.tan, tipo === 'sc' ? D.csc : D.cot],
+        errores: [err('IN12', p + r !== 0 ? numTxt((-s - q) / (p + r)) : null, 'Igualar las entradas es la idea, pero no con signo cambiado.'),
+          err('IN15', numTxt((s + q) / (p - r)), 'Igualar está bien, pero al pasar los números de lado cambia el signo.'),
+          err('IN16', numTxt(x / 2), 'Igualar está bien, pero se dividió entre el doble.'),
+          err('INV-DESPEJE', numTxt(-q / (p - r)), 'Igualar está bien, pero al despejar se perdió el número suelto del segundo lado.')],
+        solucion: [[`La pareja suma π/2 cuando entra el mismo número: ${lin(p, q)} = ${lin(r, s)}.`], ['x = ', numTxt(x)]],
+        _datos: { forma: tipo, p, q, r, s },
+      });
     }
-    const U = lineal([[1, 'x²'], [1, 'y²'], [c, '']]), W = lineal([[2 * a, 'x'], [2 * b, 'y']]);
-    const variables = { U: { nombre: 'argumento del arcsec', color: 'o' }, W: { nombre: 'argumento del arccsc', color: 'i' }, R: { nombre: 'radio', color: 'd' } };
-    const r = Math.sqrt(r2);
-    const errores = [
-      h('INV-sin-raiz', r2, `Ese es r². El radio es su raíz cuadrada.`),
-      h('INV-signo-de-la-constante', Math.sqrt(a * a + b * b + c), `Pasaste ${ent(c)} al otro lado sin cambiarle el signo.`),
-      h('INV-completa-sin-mitad', Math.sqrt(4 * a * a + 4 * b * b - c), 'Al completar cuadrados usaste el coeficiente entero de x y de y. Se toma la mitad: x² − 2ax = (x − a)² − a².'),
-      h('INV-olvida-completar', Math.sqrt(Math.abs(c)), 'Tomaste el término independiente como r². Antes hay que completar los cuadrados con los términos en x y en y.'),
-      h('INV-diametro', 2 * r, 'Ese es el diámetro.'),
-    ];
-    const px = a === 0 ? 'x²' : `(x ${a > 0 ? '−' : '+'} ${Math.abs(a)})²`, py = b === 0 ? 'y²' : `(y ${b > 0 ? '−' : '+'} ${Math.abs(b)})²`;
-    return {
-      variables,
-      enunciado: ['Los puntos (x; y) que cumplen arcsec(', v('U', U), ') + arccsc(', v('W', W), ') = π/2 están sobre una circunferencia (solo valen los puntos donde existen las dos funciones).'],
-      pregunta: ['¿Cuánto mide su radio?'],
-      correcta: r, errores,
-      solucion: [
-        ['Para |u| ≥ 1, arcsec u + arccsc u = π/2; como arccsc es inyectiva, la condición obliga a que los dos argumentos sean iguales.'],
-        [v('U', U), ' = ', v('W', W), ` → ${lineal([[1, 'x²'], [-2 * a, 'x'], [1, 'y²'], [-2 * b, 'y'], [c, '']])} = 0.`],
-        [`Completando cuadrados: ${px} + ${py} = ${a * a + b * b} ${c > 0 ? '−' : '+'} ${Math.abs(c)} = ${r2}.`],
-        ['r = √' + r2 + ' = ', v('R', ex(r)), '. Solo valen los puntos de la circunferencia con |', v('W', W), '| ≥ 1, donde existen las dos funciones.'],
-      ],
-      datos: { tipo: 'lugar', forma: 'circunferencia', a, b, c },
-    };
   }
 
-  const textoM = ([n, d, r]) => {
-    const num = (n === 1 && r !== 1 ? '' : String(n)) + (r > 1 ? '√' + r : '');
-    const k = num === '1' ? '' : num;
-    if (d === 1) return k ? `${k}${r > 1 ? '·' : ''}x` : 'x';
-    return k ? `${k}x/${d}` : `x/${d}`;
+  // ===================== Idea 5: dominio, rango y gráfica =====================
+  const intervalo = (lo, hi) => `[${numTxt(lo)}; ${numTxt(hi)}]`;
+  function dominio(rng) {
+    let fn, b, c;
+    // Fuera el de la predicción de la teoría y los de tri-24 de la prueba del curso (auditoría, 3 dic).
+    do { fn = rng.elegir(['sen', 'cos']); b = rng.elegir([2, 3, 4, -2, -3]); c = rng.entero(-4, 4); } while ((fn === 'sen' && b === 2 && c === -1) || (fn === 'sen' && b === 3 && c === -2) || (fn === 'cos' && b === 2 && c === 3));
+    const p1 = (-1 - c) / b, p2 = (1 - c) / b, ok = intervalo(Math.min(p1, p2), Math.max(p1, p2)), q1 = (-1 + c) / b, q2 = (1 + c) / b;
+    return R(ok, {
+      enunciado: [`Se tiene y = ${NOMBRE[fn]}(${lin(b, c)}).`], pregunta: ['¿Cuál es su dominio?'],
+      datos: [D.dom, D.neg],
+      errores: [err('IN14', '[−1; 1]', 'Lo de adentro va de −1 a 1, pero lo de adentro no es x: falta despejar.'),
+        err('IN15', intervalo(Math.min(q1, q2), Math.max(q1, q2)), 'Despejar está bien, pero al pasar el número suelto se cambia su signo.'),
+        err('IN16', intervalo(Math.min(-1 - c, 1 - c), Math.max(-1 - c, 1 - c)), 'Pasar el número suelto está bien, pero falta dividir.'),
+        err('INV-DESPEJE', b > 0 ? intervalo(-1 / b - c, 1 / b - c) : null, 'Hay que restar primero y dividir después.')],
+      solucion: [['Lo de adentro va de −1 a 1; se despeja x.'], [`−1 ≤ ${lin(b, c)} ≤ 1`]],
+      _datos: { fn, b, c },
+    });
+  }
+  const RAMA_G = { sen: [-90, 90], cos: [0, 180], tan: [-90, 90] };
+  function rangoTxt(fn, a, d) {
+    const [r0, r1] = RAMA_G[fn], lo = Math.min(a * r0, a * r1) + d, hi = Math.max(a * r0, a * r1) + d;
+    return fn === 'tan' ? `⟨${piG(lo)}; ${piG(hi)}⟩` : `[${piG(lo)}; ${piG(hi)}]`;
+  }
+  const txtFun = (a, d, fn) => `y = ${a === 1 ? '' : a === -1 ? '−' : ent(a) + ' · '}${NOMBRE[fn]} x${d ? (d > 0 ? ' + ' : ' − ') + piG(Math.abs(d)) : ''}`;
+  function rango(rng) {
+    const fn = rng.elegir(['sen', 'cos', 'tan']), a = rng.elegir([2, 3, -1, -2]), d = rng.elegir([-180, -90, -45, 45, 90, 180]);
+    const ok = rangoTxt(fn, a, d), otra = fn === 'cos' ? 'sen' : 'cos';
+    return R(ok, {
+      enunciado: ['Se tiene ', txtFun(a, d, fn), '.'], pregunta: ['¿Cuál es su rango?'],
+      datos: [D.rango, D.neg],
+      errores: [err('INV-RANGO-D', rangoTxt(fn, a, 0), `Estirar la rama está bien, pero falta sumarle ${piG(d)}.`),
+        err('INV-RANGO-A', rangoTxt(fn, 1, d), `Sumar ${piG(d)} está bien, pero antes hay que multiplicar por ${a}.`),
+        err(fn === 'tan' ? 'IN18' : 'IN7', fn === 'tan' ? ok.replace('⟨', '[').replace('⟩', ']') : rangoTxt(otra, a, d), fn === 'tan' ? 'Los bordes están bien, pero no se alcanzan: el rango es abierto.' : 'La cuenta está bien, pero esa es la rama de la otra inversa.'),
+        err('IN29', rangoTxt(fn, -a, d), `Sumar ${piG(d)} está bien, pero el número que multiplica es ${a}, con su signo.`)],
+      solucion: [[`Los bordes de la rama, por ${a}${a < 0 ? ' (el orden se invierte)' : ''}, más ${piG(d)}.`], ['Rango: ', v('rg', ok)]],
+      _datos: { fn, a, d },
+    });
+  }
+  const txtPQ = (p, q) => `y = ${p === 1 ? '' : p + ' · '}arcsen x ${q < 0 ? '−' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q) + ' · '}arccos x`;
+  function rangoPQ(rng) {
+    let p, q; do { p = rng.elegir([1, 2, 3, 4]); q = rng.elegir([1, 2, 3, -1]); } while (p === q);
+    const k = p - q, lo = Math.min(-90 * k, 90 * k) + 90 * q, hi = Math.max(-90 * k, 90 * k) + 90 * q, ok = `[${piG(lo)}; ${piG(hi)}]`;
+    const sLo = -90 * p + Math.min(0, 180 * q), sHi = 90 * p + Math.max(0, 180 * q);
+    const l11 = Math.min(-90 * k, 90 * k) + 180 * q, h11 = Math.max(-90 * k, 90 * k) + 180 * q, kk = p + q;
+    return R(ok, {
+      enunciado: ['Se tiene ', txtPQ(p, q), '.'], pregunta: ['¿Cuál es su rango?'],
+      datos: [D.comp, D.rango, D.neg],
+      errores: [err('INV-SUMA-RANGOS', `[${piG(sLo)}; ${piG(sHi)}]`, 'Cada rango está bien, pero los dos términos dependen del mismo x.'),
+        err('IN11', `[${piG(l11)}; ${piG(h11)}]`, 'Reemplazar el arco coseno está bien, pero suman π/2, no π.'),
+        err('INV-SUMA-RANGOS', `[${piG(-90 * p)}; ${piG(90 * p)}]`, 'El primer término está bien, pero el arco coseno también cambia el rango.'),
+        err('INV-SIGNO', kk === 0 ? null : `[${piG(Math.min(-90 * kk, 90 * kk) + 90 * q)}; ${piG(Math.max(-90 * kk, 90 * kk) + 90 * q)}]`, 'Usar π/2 − arcsen x está bien, pero ese menos multiplica.')],
+      solucion: [[`Con arccos x = π/2 − arcsen x queda ${ent(k)} · arcsen x + ${piG(90 * q)}.`], ['Rango: ', v('rg', ok)]],
+      _datos: { p, q },
+    });
+  }
+
+  // ===================== Idea 6: componer =====================
+  const FUERA6 = { sen: [120, 135, 150, 210, 240, -120, -150, 300, 330], cos: [-30, -60, -120, 210, 240, 300, 330, -45, 225], tan: [120, 135, 150, -120, 210, 240, -135, 300] };
+  const vuelta = (fn, g) => red(fn === 'sen' ? ARC.sen(Math.sin(rad(g))) : fn === 'cos' ? ARC.cos(Math.cos(rad(g))) : ARC.tan(Math.tan(rad(g))));
+  function vueltaT(rng) {
+    const fn = rng.elegir(['sen', 'cos', 'tan']), g = rng.elegir(FUERA6[fn]), q = vuelta(fn, g), ok = piG(q);
+    const otra = fn === 'sen' ? red(180 - q) : fn === 'cos' ? red(-q) : red(q + 180);
+    return R(ok, {
+      enunciado: [`Se compone ${fn} con ${NOMBRE[fn]}.`], pregunta: [`¿Cuánto vale ${NOMBRE[fn]}(${fn}(${piG(g)}))?`],
+      datos: [fn === 'sen' ? D.vS : fn === 'cos' ? D.vC : D.vT, D.reduc],
+      errores: [err('IN3', piG(g), `Deshacer está bien pensado, pero ${piG(g)} no está en la rama.`),
+        err('IN1', piG(otra), 'Ese ángulo tiene el mismo valor, pero tampoco es de la rama.'),
+        err('IN24', q !== 0 ? piG(-q) : null, 'El tamaño está bien, pero al reducir se puso un signo que no va.'),
+        err('IN4', piG(red(g - 360 * Math.round(g / 360))), 'Quitar vueltas no basta: el ángulo tiene que quedar en la rama.')],
+      solucion: [[`${piG(g)} no está en la rama; se busca el de la rama con el mismo valor.`], [`${NOMBRE[fn]}(${fn}(${piG(g)})) = `, TH(ok)]],
+      _datos: { fn, g },
+    });
+  }
+  const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
+  const CRUCES = [['cos', 'sen'], ['sen', 'cos'], ['tan', 'cos'], ['tan', 'sen'], ['sen', 'tan'], ['cos', 'tan']];
+  const fracDe = (x, dens) => { for (const d of dens) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-9) return qt(n, d); } return f(x); };
+  function cruce(rng) {
+    const [e, i] = rng.elegir(CRUCES), [a, b, c] = rng.elegir(TRIPLES), neg = rng.entero(0, 4) < 2;
+    const u = (i === 'tan' ? a / b : a / c) * (neg ? -1 : 1), uTxt = (neg ? '−' : '') + (i === 'tan' ? qt(a, b) : qt(a, c));
+    const th = rad(ARC[i](u)), val = e === 'sen' ? Math.sin(th) : e === 'cos' ? Math.cos(th) : Math.tan(th), dens = [a, b, c], ok = fracDe(val, dens);
+    return R(ok, {
+      enunciado: [`Se compone ${e} con ${NOMBRE[i]}.`], pregunta: [`¿Cuánto vale ${e}(${NOMBRE[i]}(`, vu(i, uTxt), '))?'],
+      datos: [D.pita, D.razones, `${NOMBRE[i]} de un número ${neg ? 'negativo' : 'positivo'} está en ${i === 'cos' ? (neg ? '⟨π/2; π]' : '[0; π/2⟩') : neg ? '⟨−π/2; 0⟩' : '⟨0; π/2⟩'}.`],
+      errores: [err('IN8', fracDe(u, dens), 'Cancelar sirve con la función y su propia inversa; aquí son distintas.'),
+        err('IN9', e !== 'tan' && i !== 'tan' ? fracDe(Math.sign(val) * val * val, [c * c]) : null, 'Pitágoras está bien, pero el lado que falta es la raíz de la resta.'),
+        err('IN10', Math.abs(val) > 1e-9 ? fracDe(1 / val, dens) : null, 'El triángulo está bien, pero la razón va al revés.'),
+        err('INV-SIGNO-RAIZ', fracDe(-val, dens), 'El triángulo está bien, pero el signo sale del cuadrante del ángulo.')],
+      solucion: [['Se arma el triángulo del ángulo de adentro, se halla el lado que falta y se pone el signo de su cuadrante.'], [`${e}(${NOMBRE[i]}(${uTxt})) = `, vu(e, ok)]],
+      _datos: { e, i, a, b, c, neg },
+    });
+  }
+  const FUERA_S = [120, 135, 150, 210, 240, -120, -135, -150];
+  const FUERA_C = [-60, -45, -120, 210, 240, 300, 315, 225];
+  function sumaVuelta(rng) {
+    const a = rng.elegir(FUERA_S), b = rng.elegir(FUERA_C), qa = vuelta('sen', a), qb = vuelta('cos', b), E = qa + qb;
+    return R(piG(E), {
+      enunciado: [`E = arcsen(sen(${piG(a)})) + arccos(cos(${piG(b)})).`], pregunta: ['¿Cuánto vale E?'],
+      datos: [D.vS, D.vC, D.reduc],
+      errores: [err('IN3', piG(a + b), 'Cancelar está bien pensado, pero los dos ángulos están fuera de sus ramas.'),
+        err('IN3', piG(a + qb), 'El arco coseno está bien, pero el primer ángulo no está en la rama del arco seno.'),
+        err('IN3', piG(qa + b), 'El arco seno está bien, pero el segundo ángulo no está en la rama del arco coseno.'),
+        err('IN24', piG(qa - qb), 'Los ángulos de las ramas están bien, pero se suman, no se restan.')],
+      solucion: [['Cada ángulo se cambia por el de su rama con el mismo valor; después se suma.'], [`E = ${piG(qa)} + ${piG(qb)} = `, TH(piG(E))]],
+      _datos: { a, b },
+    });
+  }
+
+  const CONSTRUIR = { 'valor-sen': valorSen, 'puede-sen': puedeSen, 'suma-sen': sumaSen, 'valor-cos': valorCos, propiedad, ecuacion,
+    'valor-tan': valorTan, 'puede-tan': puedeTan, tres, 'valor-otras': valorOtras, entra, par,
+    dominio, rango, 'rango-pq': rangoPQ, vuelta: vueltaT, cruce, 'suma-vuelta': sumaVuelta };
+  const TIPOS_POR_IDEA = {
+    'rama-arcoseno': ['valor-sen', 'puede-sen', 'suma-sen'],
+    'tres-ramas': ['valor-cos', 'propiedad', 'ecuacion'],
+    arcotangente: ['valor-tan', 'puede-tan', 'tres'],
+    'otras-tres': ['valor-otras', 'entra', 'par'],
+    'grafica-reflejo': ['dominio', 'rango', 'rango-pq'],
+    componer: ['vuelta', 'cruce', 'suma-vuelta'],
   };
-  function interseccion(rng) {
-    const par = rng.elegir(['tan-cos', 'cot-sen']);
-    const [fa0, fb, dentro, fuera] = par === 'tan-cos' ? ['arctan', 'arccos', 'tan', 'cos'] : ['arccot', 'arcsen', 'cot', 'sen'];
-    const otra = par === 'tan-cos' ? 'sen' : 'cos';
-    const pide = rng.elegir(['x2', 'x', 'ordenada']);
-    const NOT = { 30: [2, 3, 1], 45: [1, 1, 2], 60: [2, 1, 3], 37: [15, 16, 1], 53: [20, 9, 1] };
-    const DIRM = par === 'tan-cos' ? NOT : { 30: NOT[60], 45: NOT[45], 60: NOT[30], 37: NOT[53], 53: NOT[37] };
-    let mm;
-    if (pide === 'x2') mm = rng.elegir([[1, 1, 1], [2, 1, 1], [1, 2, 1], [3, 1, 1], [1, 1, 3], [2, 3, 1], [1, 3, 1]]);
-    else mm = DIRM[rng.elegir(pide === 'ordenada' ? [30, 45, 60] : [30, 45, 60, 37, 53])];
-    const m = mm[0] / mm[1] * Math.sqrt(mm[2]);
-    const { x2, x, ordenada } = calc.interseccion({ m, par });
-    const mt = textoM(mm), fa = `${fa0}(${mt})`.replace('(x)', ' x');
-    const variables = { m: { nombre: fa0, color: 'o' }, c: { nombre: fb, color: 'i' }, t: { nombre: 'ángulo θ', color: 'h' }, R: { nombre: 'lo que se pide', color: 'd' } };
-    const enunciado = ['Las gráficas de y = ', v('m', fa), ' e y = ', v('c', `${fb} x`), ' se cortan en un punto P.'];
-    const tm = ex(m);
-    const cuerpo = [
-      ['En P las dos dan el mismo ángulo θ: ', v('m', fa), ' = ', v('c', `${fb} x`), ' = ', v('t', 'θ'), `. Entonces ${fuera} θ = x y ${dentro} θ = ${mt}.`],
-      [`${otra} θ = ${dentro} θ · ${fuera} θ = ${tm === '1' ? '' : '(' + tm + ')·'}x². Con sen²θ + cos²θ = 1: ${tm === '1' ? '' : '(' + tm + ')²·'}x⁴ + x² = 1.`],
-      [`Con z = x²: ${ex(m * m) === '1' ? '' : '(' + ex(m * m) + ')'}z² + z − 1 = 0 → z = (−1 ± √(${ex(1 + 4 * m * m)}))/(${ex(2 * m * m)}). Como z = x² ≥ 0, se queda la raíz positiva: x² = ${ex(x2)}.`],
-    ];
-    const raizTexto = ex(x) || `√(${ex(x2)})`;
-    if (pide === 'x2') {
-      const neg = (-1 - Math.sqrt(1 + 4 * m * m)) / (2 * m * m);
-      cuerpo.push(['x² = ', v('R', ex(x2)), ' (no su raíz: esa es la abscisa).']);
-      const errores = [
-        h('INV-valor-por-raiz', x, 'Esa es la abscisa x, la raíz del valor pedido. Pedían x².', raizTexto),
-        pa('TR21', neg, 'Esa es la otra raíz de la cuadrática en z = x². Es negativa y x² no puede serlo: se descarta.'),
-        h('INV-olvida-la-mitad', x2 / 2, 'En la fórmula de la cuadrática dividiste entre el doble de lo que va (2a).'),
-        h(otra === 'sen' ? 'INV-da-el-seno-cuadrado' : 'INV-da-el-coseno-cuadrado', 1 - x2, `Ese es 1 − x² = ${otra}²θ. Pedían x² = ${fuera}²θ.`),
-        m !== 1 ? h('INV-sin-coeficiente', (S5 - 1) / 2, `Resolviste como si el coeficiente de x dentro del ${fa0} fuera 1; aquí es ${tm}.`) : null,
-      ].filter(Boolean);
-      // Revisados: los de arriba se escriben casi como la correcta y la dejaban en el centro. Estos cambian el
-      // signo de −b, el denominador 2a o los dos a la vez; los de arriba quedan de reserva.
-      const q = Math.sqrt(1 + 4 * m * m), a2 = ex(2 * m * m);
-      const distractores = [
-        h('INV-sin-el-2', 2 * x2, `En la fórmula de la cuadrática dividiste entre a = ${ex(m * m)} y no entre 2a = ${a2}.`),
-        h('INV-signo-de-b', (1 + q) / (2 * m * m), `Pusiste +1 en vez de −b = −1 en la fórmula y te salió (1 + √(${ex(1 + 4 * m * m)}))/${a2}. La raíz es z = (−1 + √(${ex(1 + 4 * m * m)}))/${a2}.`),
-        h('INV-olvida-la-mitad', x2 / 2, 'En la fórmula de la cuadrática dividiste entre el doble de lo que va (2a).'),
-        h('INV-signo-de-b+INV-olvida-la-mitad', (1 + q) / (4 * m * m), `Dos errores: pusiste +1 en vez de −b = −1 y además dividiste entre 4a en vez de 2a = ${a2}.`),
-        ...errores,
-      ];
-      return {
-        variables, enunciado, pregunta: ['¿Cuánto vale el cuadrado de la abscisa de P?'],
-        correcta: x2, errores, distractores, solucion: cuerpo,
-        datos: { tipo: 'interseccion', par, m: mm, pide },
-      };
+  const IDEAS = Object.keys(TIPOS_POR_IDEA);
+  const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
+  const NIVEL = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map((t, k) => [t, k + 1])));
+  // Papel (regla 6; herramientas/papel-generador.js usa «papel-1» a «papel-8»): de menos a más, las seis ideas.
+  const PAPEL = { 'papel-1': 'valor-sen', 'papel-2': 'valor-cos', 'papel-3': 'valor-tan', 'papel-4': 'valor-otras', 'papel-5': 'dominio',
+    'papel-6': 'cruce', 'papel-7': 'ecuacion', 'papel-8': 'par' };
+
+  const trozos = t => String(t).replace(/[()[\]⟨⟩]/g, ' ').split(/[\s;,]+|(?=[+−\-·/])|(?<=[+−\-·/])/).filter(Boolean);
+  const distancia = (a, b) => { const A = trozos(a), B = trozos(b); let d = 0; for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) d++; return d; };
+  function central(textos) { const sc = textos.map(a => textos.reduce((t, b) => t + distancia(a, b), 0)), m = Math.min(...sc); return sc.filter(x => x === m).length === 1 && sc[0] === m; }
+  function elegir(ok, errores, rng) {
+    const unicos = []; for (const e of errores) if (!unicos.some(u => u.clave === e.clave || u.texto === e.texto)) unicos.push(e);
+    if (unicos.length <= 3) return unicos;
+    for (const k of [Math.min(4, unicos.length), 3]) {
+      const combos = [], rec = (i, act) => { if (act.length === k) { combos.push(act); return; } for (let j = i; j < unicos.length; j++) rec(j + 1, act.concat([unicos[j]])); };
+      rec(0, []);
+      const buenos = combos.filter(c => !central([ok, ...c.map(e => e.texto)]));
+      if (buenos.length) return buenos[rng.entero(0, buenos.length - 1)];
     }
-    if (pide === 'x') {
-      cuerpo.push(['La abscisa es x = ', v('R', ex(x)), '.']);
-      return {
-        variables, enunciado, pregunta: ['¿Cuál es la abscisa de P?'],
-        correcta: x, errores: [
-          h('INV-valor-por-raiz', x2, 'Ese es x², un paso intermedio. La abscisa es su raíz.'),
-          h(otra === 'sen' ? 'INV-da-el-seno' : 'INV-da-el-coseno', Math.sqrt(1 - x2), `Ese es ${otra} θ. La abscisa es x = ${fuera} θ, porque y = ${fb} x.`),
-          h(dentro === 'tan' ? 'INV-da-la-tangente' : 'INV-da-la-cotangente', m * x, `Ese es ${dentro} θ = ${mt}, el valor de dentro del ${fa0}, no la abscisa.`),
-          h('INV-reciproco', 1 / x, `Ese es 1/x. La abscisa es ${fuera} θ.`),
-          h('IN29', -x, 'Le cambiaste el signo: las dos gráficas se cortan con x > 0.'),
-        ],
-        solucion: cuerpo,
-        datos: { tipo: 'interseccion', par, m: mm, pide },
-      };
-    }
-    cuerpo.push(['x = ', ex(x), `, y la ordenada es y = ${fb} x = θ = `, v('R', pi(ordenada)), '.']);
-    return {
-      variables, enunciado, pregunta: ['¿Cuál es la ordenada de P?'],
-      correcta: ordenada, opciones: { texto: z => pi(z) }, errores: [
-        h('IN7', PI / 2 - ordenada, `Ese es ${par === 'tan-cos' ? 'arcsen' : 'arccos'} x, el complemento de θ. La ordenada es ${fb} x.`),
-        h('IN1', PI - ordenada, `Ese ángulo está fuera de donde se cortan las dos gráficas: ${fa0} con m > 0 da un ángulo agudo para x > 0.`),
-        h('INV-da-la-abscisa', x, 'Esa es la abscisa x, no la ordenada.', ex(x)),
-        h('INV-doble', 2 * ordenada, 'Duplicaste el ángulo: la ordenada es θ.'),
-        h('INV-mitad', ordenada / 2, 'Dividiste el ángulo entre 2: la ordenada es θ.'),
-      ],
-      // Revisados: con un error doble (complemento y suplemento) en vez del suplemento solo, la correcta deja de
-      // ser la que más se parece a las demás.
-      distractores: [
-        h('INV-da-la-abscisa', x, 'Esa es la abscisa x, no la ordenada.', ex(x)),
-        h('IN7', PI / 2 - ordenada, `Ese es ${par === 'tan-cos' ? 'arcsen' : 'arccos'} x, el complemento de θ. La ordenada es ${fb} x.`),
-        h('IN7+IN1', PI / 2 + ordenada, `Dos errores: tomaste ${par === 'tan-cos' ? 'arcsen' : 'arccos'} x (el complemento de θ, π/2 − θ) y además lo pasaste al otro lado con π − (π/2 − θ). La ordenada es θ = ${fb} x, un ángulo agudo.`),
-        h('INV-doble', 2 * ordenada, 'Duplicaste el ángulo: la ordenada es θ.'),
-        h('INV-mitad', ordenada / 2, 'Dividiste el ángulo entre 2: la ordenada es θ.'),
-        h('IN1', PI - ordenada, `Ese ángulo está fuera de donde se cortan las dos gráficas: ${fa0} con m > 0 da un ángulo agudo para x > 0.`),
-      ],
-      solucion: cuerpo,
-      datos: { tipo: 'interseccion', par, m: mm, pide },
-    };
+    return unicos.slice(0, 4);
   }
 
-  function transformacion(rng) {
-    const a = rng.elegir([-2, 0, 1, 2, 4]), B = rng.elegir([-3, -2, -1, 1, 2, 3]), C = rng.elegir([-2, -1, 1, 2, 3]), D = rng.entero(-3, 3);
-    const A = a * PI / 4, cuarto = x => Math.round(x / (PI / 4)), aB = Math.abs(B);
-    const crece = B * C > 0, lo = A - aB * PI / 2, hi = A + aB * PI / 2;
-    const dentro = lineal([[C, 'x'], [D, '']]);
-    const tB = B === 1 ? '' : B === -1 ? '−' : `${B < 0 ? '−' : ''}${aB}`;
-    const expr = A === 0 ? `${tB}arctan(${dentro})` : `${pi(A)} ${B > 0 ? '+' : '−'} ${aB === 1 ? '' : aB + '·'}arctan(${dentro})`;
-    const variables = { A: { nombre: 'desplazamiento vertical', color: 'o' }, B: { nombre: 'factor del arctan', color: 'i' }, R: { nombre: 'rango y sentido', color: 'd' } };
-    // Una opción = (rango, sentido, abierto); cada error cambia una de esas tres cosas.
-    const RANGOS = [
-      aB !== 1 ? { id: 'INV-asintotas-sin-factor', lo: A - PI / 2, hi: A + PI / 2, exp: `olvidaste multiplicar por |B| = ${aB} (${aB}·arctan va de ${pi(-aB * PI / 2)} a ${pi(aB * PI / 2)})` } : null,
-      { id: 'INV-asintotas-con-pi', lo: A - aB * PI, hi: A + aB * PI, exp: 'tomaste el rango de arctan como ⟨−π; π⟩ (es ⟨−π/2; π/2⟩)' },
-      A !== 0 ? { id: 'INV-sin-desplazar', lo: -aB * PI / 2, hi: aB * PI / 2, exp: `olvidaste subir (o bajar) todo en ${pi(A)}` } : null,
-    ].filter(Boolean);
-    const SENT = { id: 'INV-sentido-sin-reflejo', exp: `el sentido sale del signo de B·C = (${ent(B)})·(${ent(C)}), que es ${crece ? 'positivo: la gráfica sube' : 'negativo: la gráfica baja'}` + (B < 0 && C < 0 ? ' (los dos signos menos se compensan)' : B < 0 || C < 0 ? ' (un signo menos la refleja)' : '') };
-    const CERR = { id: 'IN18', exp: `pusiste el rango cerrado, pero arctan nunca llega a ±π/2: y = ${pi(lo)} e y = ${pi(hi)} son asíntotas, no valores de f` };
-    const op = (rg, s, cerrado) => {
-      const l = rg ? rg.lo : lo, hh = rg ? rg.hi : hi, c = s ? !crece : crece, ab = !cerrado;
-      const ids = [rg, s ? SENT : null, cerrado ? CERR : null].filter(Boolean);
-      return {
-        clave: `${cuarto(l)}|${cuarto(hh)}|${c ? 'creciente' : 'decreciente'}|${ab ? 'abierto' : 'cerrado'}`,
-        texto: `rango ${ab ? '⟨' : '['}${pi(l)}; ${pi(hh)}${ab ? '⟩' : ']'}, ${c ? 'creciente' : 'decreciente'}`,
-        id: ids.map(e => e.id).join('+'), respaldo: 'hipotesis',
-        explicacion: (ids.length > 1 ? (ids.length === 2 ? 'Dos errores: ' : 'Tres errores: ') : '') + ids.map(e => e.exp).join('; y ') + '.',
-      };
-    };
-    const correcta = op(null, false, false);
-    const rg = rng.elegir(RANGOS);
-    // Dos repartos: errores sueltos, o combinados de modo que ni el rango ni el sentido ni el cierre de la correcta
-    // sean los que más se repiten entre las opciones.
-    const sueltos = rng.moneda();
-    const errores = sueltos
-      ? [op(null, true, false), ...RANGOS.map(r => op(r, false, false)), op(null, false, true)]
-      : [op(null, true, true), op(rg, false, true), op(rg, true, false), op(rg, true, true)];
-    // Revisado: con los errores sueltos, la correcta era la mayoría en rango, sentido y cierre (la central).
-    // En su lugar va otro reparto combinado, con dos rangos equivocados si los hay.
-    const rg2 = RANGOS.find(r => r !== rg) || rg;
-    const distractores = sueltos ? [op(rg, true, false), op(rg2, false, true), op(null, true, true), op(rg2, true, true)] : null;
-    [...errores, ...(distractores || [])].forEach(e => { e.explicacion = e.explicacion.charAt(0).toUpperCase() + e.explicacion.slice(1); });
-    const enB = B < 0 ? `−${aB}` : String(aB);
-    return {
-      variables, texto: true,
-      enunciado: ['Sea f(x) = ', ...(A === 0 ? (aB === 1 ? [`${B < 0 ? '−' : ''}arctan(${dentro})`] : [v('B', enB), `·arctan(${dentro})`])
-        : [v('A', pi(A)), ' + ', v('B', `(${enB})`), `·arctan(${dentro})`]), ', con x real.'],
-      pregunta: ['¿Cuál es el rango de f y es creciente o decreciente?'],
-      correcta, errores, distractores,
-      solucion: [
-        [`−π/2 < arctan(${dentro}) < π/2 para todo x (las rectas ±π/2 son asíntotas y nunca se alcanzan).`],
-        ['Multiplicado por ', aB === 1 && A === 0 ? enB : v('B', enB), `: queda entre ${pi(-aB * PI / 2)} y ${pi(aB * PI / 2)}${B < 0 ? ' (el signo menos lo da vuelta)' : ''}` + (A === 0 ? '.' : '; luego se suma '), ...(A === 0 ? [] : [v('A', pi(A)), '.'])],
-        [`Asíntotas horizontales y = ${pi(lo)} e y = ${pi(hi)}. B·C = (${ent(B)})·(${ent(C)}) = ${ent(B * C)} es ${crece ? 'positivo: la gráfica sube' : 'negativo: la gráfica baja'}${B < 0 && C < 0 ? ' (los dos signos menos se compensan)' : ''}.`],
-        [v('R', correcta.texto), '.'],
-      ],
-      datos: { tipo: 'transformacion', a, B, C, D, expresion: expr },
-    };
-  }
-
-  function dominioPuntos(rng) {
-    const F = rng.elegir(['arcsen', 'arccos']), G = rng.elegir(['arcsec', 'arccsc']);
-    const p = rng.elegir([1, 2, 3]), q = rng.elegir([1, 2, -1]), hh = rng.entero(-2, 3), k = rng.elegir([1, 2, 3]);
-    const u = hh === 0 ? (k === 1 ? 'x' : `x/${k}`) : (k === 1 ? `x ${hh > 0 ? '−' : '+'} ${Math.abs(hh)}` : `(x ${hh > 0 ? '−' : '+'} ${Math.abs(hh)})/${k}`);
-    const r = calc.dominioPuntos({ p, F, q, G });
-    const val = (u1, tabla) => p * tabla[F](u1) + q * tabla[G](u1);
-    const sumaDe = (a1, a2) => (Math.abs(a1 - a2) < 1e-12 ? a1 : a1 + a2);
-    const impar = { arcsen: ARC.arcsen, arccsc: ARC.arccsc, arccos: x => (x < 0 ? -ARC.arccos(-x) : ARC.arccos(x)), arcsec: x => (x < 0 ? -ARC.arcsec(-x) : ARC.arcsec(x)) };
-    const fuera = { arccos: ARC.arccos, arcsec: ARC.arcsec, arcsen: x => (x < 0 ? 3 * PI / 2 : ARC.arcsen(x)), arccsc: x => (x < 0 ? 3 * PI / 2 : ARC.arccsc(x)) };
-    const variables = { u: { nombre: 'argumento', color: 'o' }, D: { nombre: 'dominio', color: 'i' }, R: { nombre: 'suma del rango', color: 'd' } };
-    const coef = (c, primero) => (c === 1 ? (primero ? '' : ' + ') : c === -1 ? (primero ? '−' : ' − ') : (primero ? `${c} ` : (c < 0 ? ` − ${-c} ` : ` + ${c} `)));
-    const x1 = hh + k, x2 = hh - k;
-    const errores = [
-      r.elementos === 1 ? h('INV-cuenta-repetido', 2 * r.enUno, `Los dos puntos del dominio dan el mismo valor, ${pi(r.enUno)}: el rango tiene un solo elemento y se cuenta una vez.`) : null,
-      r.elementos === 2 ? h('INV-solo-positivo', r.enUno, `Solo usaste u = 1. El dominio tiene dos puntos: u = 1 y u = −1.`) : null,
-      h('IN2', sumaDe(val(1, impar), val(-1, impar)), `Tomaste ${[F, G].filter(z => z === 'arccos' || z === 'arcsec').map(z => z + '(−1) = −' + z + ' 1 = 0').join(' y ')}, como si fuera impar. arccos y arcsec no son impares: arccos(−1) = π y arcsec(−1) = π.`),
-      h('IN1', sumaDe(val(1, fuera), val(-1, fuera)), `Usaste 3π/2 para ${F === 'arcsen' ? 'arcsen(−1)' : 'arccsc(−1)'}: está fuera del rango principal [−π/2; π/2]. El valor es −π/2.`),
-      h('INV-sin-coeficientes', sumaDe(ARC[F](1) + ARC[G](1), ARC[F](-1) + ARC[G](-1)), 'Olvidaste los coeficientes que multiplican a cada función.'),
-      h('INV-signo-del-segundo', sumaDe(p * ARC[F](1) - q * ARC[G](1), p * ARC[F](-1) - q * ARC[G](-1)), `Cambiaste el signo del término con ${G}.`),
-      h('INV-solo-negativo', r.enMenosUno, 'Solo usaste u = −1. El dominio tiene dos puntos: u = 1 y u = −1.'),
-    ].filter(Boolean);
-    return {
-      variables,
-      enunciado: ['Sea f(x) = ', `${coef(p, true)}${F}(`, v('u', u), `)${coef(q, false)}${G}(`, v('u', u), ').'],
-      pregunta: ['¿Cuánto suman los elementos del rango de f?'],
-      correcta: r.suma, opciones: { texto: x => pi(x) }, errores,
-      solucion: [
-        [`${F} pide |u| ≤ 1 y ${G} pide |u| ≥ 1: a la vez, solo |u| = 1, es decir, u = 1 o u = −1.`],
-        ['Con u = ', v('u', u), ': el dominio es ', v('D', `{${ent(Math.min(x1, x2))}; ${ent(Math.max(x1, x2))}}`), '.'],
-        [`f con u = 1: ${p}·${pi(ARC[F](1))} ${q < 0 ? '−' : '+'} ${Math.abs(q)}·${pi(ARC[G](1))} = ${pi(r.enUno)}. Con u = −1: ${p}·(${pi(ARC[F](-1))}) ${q < 0 ? '−' : '+'} ${Math.abs(q)}·(${pi(ARC[G](-1))}) = ${pi(r.enMenosUno)}.`],
-        [r.elementos === 1 ? `Los dos valores coinciden: el rango es {${pi(r.enUno)}} y la suma es ` : `El rango es {${pi(r.enUno)}; ${pi(r.enMenosUno)}} y la suma es `, v('R', pi(r.suma)), '.'],
-      ],
-      datos: { tipo: 'dominio-puntos', p, F, q, G, h: hh, k },
-    };
-  }
-
-  const COS = [[-1, '−1'], [-S3 / 2, '−√3/2'], [-S2 / 2, '−√2/2'], [-0.5, '−1/2'], [0, '0'], [0.5, '1/2'], [S2 / 2, '√2/2'], [S3 / 2, '√3/2']];
-  const TANES = [
-    { t: [['arctan', 1 / 2, '1/2', 1], ['arctan', 1 / 3, '1/3', 1]], explica: 'tan θ = (1/2 + 1/3)/(1 − 1/6) = 1, y θ está entre 0 y π/2 (los dos arcos son agudos y su producto es menor que 1): θ = π/4.' },
-    { t: [['arctan', 2, '2', 1], ['arctan', 3, '3', 1]], sinPi: true, explica: 'tan θ = (2 + 3)/(1 − 6) = −1. Como 2·3 > 1, la suma de los dos arcos pasa de π/2: θ = π − π/4 = 3π/4.' },
-    { t: [['arctan', 3, '3', 1], ['arctan', 1 / 2, '1/2', -1]], explica: 'tan θ = (3 − 1/2)/(1 + 3·1/2) = (5/2)/(5/2) = 1, y θ está entre 0 y π/2: θ = π/4.' },
-    { t: [['arctan', 2, '2', 1], ['arctan', 1 / 3, '1/3', -1]], explica: 'tan θ = (2 − 1/3)/(1 + 2·1/3) = (5/3)/(5/3) = 1, y θ está entre 0 y π/2: θ = π/4.' },
-    { t: [['arctan', 1, '1', 1], ['arctan', 2, '2', 1], ['arctan', 3, '3', 1]], explica: 'arctan 2 + arctan 3: la tangente da (2 + 3)/(1 − 6) = −1 y, como 2·3 > 1, la suma pasa de π/2: vale 3π/4. Con arctan 1 = π/4, θ = π.' },
-    { t: [['arctan', 1 / 5, '1/5', 1], ['arctan', 2 / 3, '2/3', 1]], explica: 'tan θ = (1/5 + 2/3)/(1 − 2/15) = (13/15)/(13/15) = 1, y θ está entre 0 y π/2: θ = π/4.' },
-    { t: [['arctan', 1 / 7, '1/7', 1], ['arctan', 3 / 4, '3/4', 1]], explica: 'tan θ = (1/7 + 3/4)/(1 − 3/28) = (25/28)/(25/28) = 1, y θ está entre 0 y π/2: θ = π/4.' },
-    { t: [['arctan', S3, '√3', 1], ['arctan', S3 / 3, '√3/3', 1]] },
-    { t: [['arccot', -1, '−1', 1], ['arctan', 1, '1', -1]] },
-  ];
-  function sector(rng) {
-    let terminos, textos, explica = null;
-    const conCos = rng.moneda();
-    if (conCos) {
-      let i, j;
-      do { i = rng.entero(0, COS.length - 1); j = rng.entero(0, COS.length - 1); } while (i >= j);
-      terminos = [{ f: 'arccos', k: COS[i][0], s: 1 }, { f: 'arccos', k: COS[j][0], s: -1 }];
-      textos = [COS[i][1], COS[j][1]];
-    } else {
-      const e = rng.elegir(TANES);
-      terminos = e.t.map(([f, k, , s]) => ({ f, k, s }));
-      textos = e.t.map(x => x[2]);
-      explica = e.explica;
-    }
-    const pide = rng.elegir(['area', 'arco']);
-    const R = pide === 'area' ? rng.elegir([2, 4, 6, 8, 10, 12]) : rng.elegir([3, 4, 6, 8, 12]);
-    const { angulo: th } = calc.sector({ terminos, R });
-    const correcta = pide === 'area' ? th * R * R / 2 : th * R;
-    const unidad = pide === 'area' ? 'm²' : 'm';
-    const conv = x => (pide === 'area' ? x * R * R / 2 : x * R);
-    let expr = '';
-    terminos.forEach((t, n) => { expr += (n === 0 ? (t.s < 0 ? '−' : '') : (t.s < 0 ? ' − ' : ' + ')) + `${t.f}(${textos[n]})`; });
-    const variables = { t: { nombre: 'ángulo central', color: 'o' }, R: { nombre: 'radio', color: 'i' }, S: { nombre: pide === 'area' ? 'área' : 'longitud del arco', color: 'd' } };
-    const sumaTodo = terminos.reduce((s, t) => s + ARC[t.f](t.k), 0);
-    const errores = [
-      h('INV-suma-por-diferencia', conv(sumaTodo), 'Sumaste los arcos donde va la resta (o restaste donde va la suma). Mira el signo de cada término.'),
-      pide === 'area' ? h('INV-sin-mitad', th * R * R, 'El área del sector es θR²/2: faltó dividir entre 2.') : h('INV-da-el-area', th * R * R / 2, 'Esa es el área del sector (θR²/2). La longitud del arco es θ·R.'),
-      pide === 'area' ? h('INV-da-el-arco', th * R, 'Esa es la longitud del arco (θ·R). El área es θR²/2.') : h('INV-arco-con-diametro', th * 2 * R, 'Usaste el diámetro: la longitud del arco es θ·R.'),
-      h('INV-solo-un-termino', conv(ARC[terminos[0].f](terminos[0].k)), 'Usaste solo el primer arco como ángulo central.'),
-    ];
-    if (conCos && terminos[0].k < 0) {
-      const thImpar = -ARC.arccos(-terminos[0].k) - ARC.arccos(terminos[1].k);
-      errores.push(h('IN2', conv(Math.abs(thImpar)), `Tomaste arccos(${textos[0]}) = −arccos(${textos[0].replace('−', '')}), como si fuera impar. arccos(−u) = π − arccos u.`));
-    }
-    if (!conCos && TANES.find(e => e.t.map(x => x[2]).join() === textos.join() && e.sinPi)) errores.unshift(h('IN27', conv(PI / 4), 'Usaste arctan a + arctan b = arctan((a + b)/(1 − ab)) sin sumar π. Como a·b > 1, la suma pasa de π/2: es π + arctan(−1) = 3π/4.'));
-    const lista = terminos.map((t, n) => `${t.f}(${textos[n]}) = ${pi(ARC[t.f](t.k))}`).join('; ');
-    return {
-      variables,
-      enunciado: ['Un aspersor riega un sector circular de radio ', v('R', `${R} m`), '. Su ángulo central, en radianes, es θ = ', v('t', expr), '.'],
-      pregunta: [pide === 'area' ? '¿Cuál es el área del sector regado?' : '¿Cuánto mide el arco del borde del sector?'],
-      correcta, opciones: { texto: x => pi(x), unidad }, errores,
-      solucion: [
-        [explica || `En el rango principal: ${lista}.`],
-        ['θ = ', v('t', pi(th)), '.'],
-        [pide === 'area' ? 'Área = θ·R²/2 = ' : 'Arco = θ·R = ', `${pi(th)}·${pide === 'area' ? R + '²/2' : R} = `, v('S', pi(correcta, unidad)), '.'],
-      ],
-      datos: { tipo: 'sector', terminos: terminos.map((t, n) => ({ ...t, texto: textos[n] })), R, pide },
-    };
-  }
-
-  const TIPOS = { complementaria, lugar, interseccion, transformacion, 'dominio-puntos': dominioPuntos, sector };
-  const NOMBRES = Object.keys(TIPOS);
-
-  function generar(semilla) {
+  function generar(semilla, opciones) {
+    const o = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
     const rng = Azar.crear(ID + '|' + semilla);
-    for (let i = 0; i < 200; i++) {
-      const pr = TIPOS[rng.elegir(NOMBRES)](rng);
-      let alternativas, valor, unidad = '';
-      if (pr.texto) {
-        alternativas = P.armarTexto({ correcta: pr.correcta, errores: pr.errores, rng });
-        valor = pr.correcta.clave;
-      } else {
-        const o = pr.opciones || {};
-        alternativas = armarNum(rng, pr.correcta, pr.textoCorrecta, pr.errores, o);
-        valor = pr.correcta; unidad = o.unidad || '';
-      }
-      if (!alternativas || alternativas.length < 4) continue;
-      // Distractores revisados (para que la correcta no sea la que más se parece a las demás): se arman con un
-      // azar aparte, después de la comprobación de arriba, para no mover la secuencia de rng ni los problemas.
-      let finales = alternativas;
-      if (pr.distractores) {
-        const r2 = Azar.crear(ID + '|distractores|' + semilla);
-        const alt2 = pr.texto ? P.armarTexto({ correcta: pr.correcta, errores: pr.distractores, rng: r2 })
-          : armarNum(r2, pr.correcta, pr.textoCorrecta, pr.distractores, pr.opciones || {});
-        if (alt2 && alt2.length >= 4) finales = alt2;
-      }
+    const forzado = !o.idea && !o.tipo && PAPEL[String(semilla)];
+    const tipo = o.tipo && CONSTRUIR[o.tipo] ? o.tipo : forzado || rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
+    for (let intento = 0; intento < 500; intento++) {
+      const pr = CONSTRUIR[tipo](rng);
+      if (!pr || !pr.correcta.texto) continue;
+      const errores = pr.errores.filter(e => e && e.clave !== pr.correcta.clave && e.texto !== pr.correcta.texto);
+      for (let i = errores.length - 1; i > 0; i--) { const j = rng.entero(0, i); [errores[i], errores[j]] = [errores[j], errores[i]]; }
+      const elegidos = elegir(pr.correcta.texto, errores, rng);
+      let alternativas;
+      try { alternativas = P.armarTexto({ correcta: pr.correcta, errores: elegidos, rng, total: Math.min(5, elegidos.length + 1) }); } catch (e) { continue; }
+      if (alternativas.length < 4) continue;
+      const usadas = new Set();
+      for (const linea of [pr.enunciado, pr.pregunta, ...pr.solucion]) for (const x of linea) if (x && typeof x === 'object' && x.v) usadas.add(x.v);
       return {
-        id: `${ID}#${semilla}`, variables: pr.variables, enunciado: pr.enunciado, pregunta: pr.pregunta, datos: '',
-        alternativas: finales, solucion: pr.solucion, respuesta: { valor, unidad }, _datos: pr.datos,
+        id: `${ID}#${semilla}`, variables: Object.fromEntries([...usadas].map(k => [k, Object.assign({}, VARS[k])])),
+        enunciado: pr.enunciado, pregunta: pr.pregunta, datos: pr.datos, alternativas, solucion: pr.solucion,
+        respuesta: { valor: pr.correcta.clave, unidad: '' },
+        _datos: Object.assign({ idea: IDEA_DE[tipo], tipo, nivel: NIVEL[tipo] }, pr._datos),
       };
     }
-    throw new Error('No se pudo generar un problema con 4 alternativas distintas');
+    throw new Error(`${ID}: no se pudo generar un problema de ${tipo} con alternativas distintas`);
   }
 
-  return { id: ID, titulo: 'Funciones trigonométricas inversas: rangos, sumas y gráficas', generar, calc, tipos: NOMBRES, ex };
+  return { id: ID, titulo: 'Funciones trigonométricas inversas', generar, TIPOS_POR_IDEA, NIVEL, TIPOS: Object.keys(CONSTRUIR) };
 });

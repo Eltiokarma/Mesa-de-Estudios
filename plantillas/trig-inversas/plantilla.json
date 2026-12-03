@@ -5,8 +5,14 @@
   "unidades": [
     "trigonometria.funciones-trigonometricas-inversas"
   ],
+  "temas": [
+    "Arco seno, arco coseno y arco tangente",
+    "Arco cotangente, arco secante y arco cosecante",
+    "Dominio, rango y gráfica",
+    "Propiedades"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",
