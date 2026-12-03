@@ -1,0 +1,87 @@
+{
+  "titulo": "Razonamiento con figuras: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Se pegan 8 baldosas cuadradas de 15 cm de lado en una sola fila. ¿Cuánto mide el borde de la figura? Datos: Perímetro de una figura de baldosas: P = (4 · N − 2 · E) · ℓ. Una unión es un lado que comparten dos baldosas. Alternativas: A) 240 cm   B) 480 cm   C) 135 cm   D) 270 cm   E) 375 cm",
+      "respuesta": "D) 270 cm",
+      "pasos": [
+        "En la fila hay 7 uniones.",
+        "(4 · 8 − 2 · 7) · 15 = 270 cm."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una tarjeta tiene 7, 6 y 6 en las puntas y 48 al centro; otra, 5, 1 y 2 en las puntas y 11 al centro; otra, 3, 3 y 4 en las puntas y 15 al centro. Las cuatro siguen una misma regla para el centro. La última tiene 7, 4 y 7 en las puntas. ¿Qué número va a su centro? Datos: a, b y c: los números de la punta izquierda, la derecha y la de arriba. La regla es una de estas: a + b + c; a + b · c; (a + b) · c o a · c + b. Se multiplica antes de sumar o restar, salvo lo que va entre paréntesis. Alternativas: A) 77   B) 35   C) 18   D) 53   E) 15",
+      "respuesta": "D) 53",
+      "pasos": [
+        "La regla a · c + b es la única candidata que cumple en las tres completas.",
+        "7 · 7 + 4 = 53."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un cubo de 9 cubitos por arista se pinta por fuera y se separa. ¿Cuántos cubitos tienen exactamente una cara pintada? Datos: Un cubo de n cubitos por arista tiene n · n · n cubitos. Pintado por fuera: sin pintura (n − 2)³; 1 cara 6 · (n − 2)²; 2 caras 12 · (n − 2); 3 caras 8. Alternativas: A) 384   B) 42   C) 84   D) 294   E) 486",
+      "respuesta": "D) 294",
+      "pasos": [
+        "En cada cara queda un cuadrado de n − 2 por lado.",
+        "6 · (9 − 2)² = 294."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En una cenefa, la flecha de cada mayólica gira un cuarto de vuelta (ciclo de 4) y las rayas van 1, 2, 3, 4, 5, 6, 1, 2… (ciclo de 6). ¿En qué lugar está la primera mayólica igual a la 1.ª, sin contar la 1.ª? Datos: Dos rasgos con ciclos de k₁ y k₂ figuras vuelven a coincidir cada mcm(k₁, k₂) figuras. Ciclo de k: la figura n es como la del resto de n ÷ k; con resto 0, como la k-ésima. Alternativas: A) 25   B) 12   C) 11   D) 7   E) 13",
+      "respuesta": "E) 13",
+      "pasos": [
+        "Los dos rasgos coinciden cada mcm(4, 6) = 12 mayólicas.",
+        "12 + 1 = 13."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "De un mismo vértice salen 3 rayos, y 3 rectas paralelas los cortan a todos sin pasar por el vértice. ¿Cuántos triángulos hay en la figura? Datos: Triángulos de un abanico: t · r · (r − 1) ÷ 2. Alternativas: A) 9   B) 6   C) 3   D) 18",
+      "respuesta": "A) 9",
+      "pasos": [
+        "Cada paralela forma un triángulo con cada pareja de rayos.",
+        "3 · 3 · 2 ÷ 2 = 9."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Con 35 baldosas cuadradas de 5 cm de lado se forma un rectángulo de 5 filas y 7 columnas. ¿Cuánto mide su borde? Datos: Perímetro de una figura de baldosas: P = (4 · N − 2 · E) · ℓ. Una unión es un lado que comparten dos baldosas. Alternativas: A) 360 cm   B) 410 cm   C) 120 cm   D) 60 cm   E) 700 cm",
+      "respuesta": "C) 120 cm",
+      "pasos": [
+        "Hay 5 · 6 + 7 · 4 = 58 uniones.",
+        "(4 · 35 − 2 · 58) · 5 = 120 cm."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un piso rectangular de 3 filas y 7 columnas de baldosas cuadradas de 25 cm pierde una baldosa de su borde de arriba que no está en una esquina. ¿Cuánto mide ahora el borde del piso? Datos: Perímetro de una figura de baldosas: P = (4 · N − 2 · E) · ℓ. Una unión es un lado que comparten dos baldosas. Alternativas: A) 575 cm   B) 550 cm   C) 475 cm   D) 500 cm   E) 1 275 cm",
+      "respuesta": "B) 550 cm",
+      "pasos": [
+        "Quedan 20 baldosas y 29 uniones.",
+        "(4 · 20 − 2 · 29) · 25 = 550 cm."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una ventana tiene 2 filas y 5 columnas de vidrios. El vidrio de la fila 2 (contando desde arriba) y la columna 4 (desde la izquierda) tiene una estrella. ¿Cuántos rectángulos contienen la estrella? Datos: Una ventana tiene, con el marco, un listón horizontal más que filas de vidrios y uno vertical más que columnas. Alternativas: A) 16   B) 6   C) 8   D) 9   E) 45",
+      "respuesta": "A) 16",
+      "pasos": [
+        "Un listón a cada lado de la estrella: se cuentan los listones de cada lado y se multiplican.",
+        "4 · 2 · 2 · 1 = 16."
+      ]
+    }
+  ]
+}

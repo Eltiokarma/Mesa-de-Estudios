@@ -6,6 +6,7 @@
     "geometria.razonamiento-con-figuras"
   ],
   "estado": "borrador",
+  "rehacer": ["geometria.razonamiento-con-figuras"],
   "version": "0.1.0",
   "escena": "index.html",
   "motor": "motor.js",

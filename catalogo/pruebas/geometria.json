@@ -279,7 +279,13 @@
     "GE-LAC3-suma": {"respaldo": "hipotesis", "describe": "Suma el círculo chico en vez de restarlo"},
     "GE-LAC7": {"respaldo": "hipotesis", "describe": "Da el círculo grande entero sin restar el chico"},
     "GE-LAC4": {"respaldo": "hipotesis", "describe": "Da el contorno de un sector sin sus dos radios"},
-    "GE-LAC4-un-radio": {"respaldo": "hipotesis", "describe": "Suma un solo radio al arco en el contorno de un sector"}
+    "GE-LAC4-un-radio": {"respaldo": "hipotesis", "describe": "Suma un solo radio al arco en el contorno de un sector"},
+    "GE-RCF9": {"respaldo": "hipotesis", "describe": "Cuenta solo las figuras chicas (las casillas) y no las que juntan varias"},
+    "GE-RCF10": {"respaldo": "hipotesis", "describe": "Cuenta cada pareja dos veces, una en cada orden"},
+    "GE-RCF11": {"respaldo": "hipotesis", "describe": "Multiplica las líneas en vez de las parejas de líneas"},
+    "GE-RCF12": {"respaldo": "hipotesis", "describe": "En el cubo pintado quita una sola capa: usa n − 1 en vez de n − 2"},
+    "GE-RCF12-los-de-adentro": {"respaldo": "hipotesis", "describe": "Da los cubitos de adentro, sin pintura, en vez de los que tienen alguna cara pintada"},
+    "GE13-cuenta-caras": {"respaldo": "hipotesis", "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"}
   },
   "pares": [
     {
@@ -2694,6 +2700,132 @@
             "texto": "18,84 cm",
             "valor": 18.84,
             "error": "GE-LAC4"
+          }
+        ]
+      }
+    },
+    {
+      "par": "rcf-01",
+      "plantilla": "geo-razona-figuras",
+      "unidad": "geometria.razonamiento-con-figuras",
+      "mide": "Los rectángulos de una cuadrícula se cuentan por dos parejas de líneas que se multiplican; ni solo las casillas, ni las líneas, ni cada pareja dos veces",
+      "A": {
+        "enunciado": "Un zapatero de madera tiene 2 filas y 6 columnas de casilleros iguales, separados por tablas. ¿Cuántos rectángulos se ven en su frente, formados por uno o varios casilleros?",
+        "datos": {
+          "filas": 2,
+          "columnas": 6
+        },
+        "opciones": [
+          {
+            "texto": "21",
+            "valor": 21,
+            "error": "GE-RCF11"
+          },
+          {
+            "texto": "63",
+            "valor": 63,
+            "correcta": true
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "error": "GE-RCF9"
+          },
+          {
+            "texto": "126",
+            "valor": 126,
+            "error": "GE-RCF10"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un vitral cuadrado tiene 4 filas y 4 columnas de vidrios iguales, separados por varillas. ¿Cuántos rectángulos se pueden formar con uno o varios de sus vidrios?",
+        "datos": {
+          "filas": 4,
+          "columnas": 4
+        },
+        "opciones": [
+          {
+            "texto": "200",
+            "valor": 200,
+            "error": "GE-RCF10"
+          },
+          {
+            "texto": "16",
+            "valor": 16,
+            "error": "GE-RCF9"
+          },
+          {
+            "texto": "100",
+            "valor": 100,
+            "correcta": true
+          },
+          {
+            "texto": "25",
+            "valor": 25,
+            "error": "GE-RCF11"
+          }
+        ]
+      }
+    },
+    {
+      "par": "rcf-02",
+      "plantilla": "geo-razona-figuras",
+      "unidad": "geometria.razonamiento-con-figuras",
+      "mide": "En un cubo pintado, los cubitos con alguna cara pintada son todos menos el cubo de adentro, de n − 2 por arista: n³ − (n − 2)³; ni las caras pintadas, ni un interior de n − 1, ni solo los de adentro",
+      "A": {
+        "enunciado": "Un bloque cúbico de madera de 5 cm de lado se barniza por todas sus caras y luego se corta en dados de 1 cm de lado. ¿Cuántos dados tienen barniz en por lo menos una de sus caras?",
+        "datos": {
+          "n": 5
+        },
+        "opciones": [
+          {
+            "texto": "27",
+            "valor": 27,
+            "error": "GE-RCF12-los-de-adentro"
+          },
+          {
+            "texto": "98",
+            "valor": 98,
+            "correcta": true
+          },
+          {
+            "texto": "150",
+            "valor": 150,
+            "error": "GE13-cuenta-caras"
+          },
+          {
+            "texto": "61",
+            "valor": 61,
+            "error": "GE-RCF12"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un bloque cúbico de tecnopor de 7 cm de lado se pinta por todas sus caras y luego se corta en dados de 1 cm de lado. ¿Cuántos dados tienen pintura en por lo menos una de sus caras?",
+        "datos": {
+          "n": 7
+        },
+        "opciones": [
+          {
+            "texto": "294",
+            "valor": 294,
+            "error": "GE13-cuenta-caras"
+          },
+          {
+            "texto": "127",
+            "valor": 127,
+            "error": "GE-RCF12"
+          },
+          {
+            "texto": "125",
+            "valor": 125,
+            "error": "GE-RCF12-los-de-adentro"
+          },
+          {
+            "texto": "218",
+            "valor": 218,
+            "correcta": true
           }
         ]
       }

@@ -1,0 +1,206 @@
+{
+  "plantilla": "geo-razona-figuras",
+  "tolerancia": 0,
+  "nota": "Un caso por tipo. Valores exactos (enteros).",
+  "verificacion": "Calculados con un script de Python aparte (no usa el generador): lee cada enunciado y cuenta por enumeración (lados al aire de cada baldosa, la cenefa recorrida, las reglas candidatas probadas en cada tarjeta, parejas, parejas de listones y cubitos uno por uno).",
+  "casos": [
+    {
+      "semilla": "caso-fila",
+      "opciones": {
+        "tipo": "fila"
+      },
+      "enunciado": "Se pegan 7 baldosas cuadradas de 30 cm de lado en una sola fila. ¿Cuánto mide el borde de la figura?",
+      "esperado": {
+        "valor": 480,
+        "texto": "480 cm"
+      }
+    },
+    {
+      "semilla": "caso-rect",
+      "opciones": {
+        "tipo": "rect"
+      },
+      "enunciado": "Con 12 baldosas cuadradas de 20 cm de lado se forma un rectángulo de 2 filas y 6 columnas. ¿Cuánto mide su borde?",
+      "esperado": {
+        "valor": 320,
+        "texto": "320 cm"
+      }
+    },
+    {
+      "semilla": "caso-hueco",
+      "opciones": {
+        "tipo": "hueco"
+      },
+      "enunciado": "Un piso rectangular de 4 filas y 3 columnas de baldosas cuadradas de 25 cm pierde una baldosa de su borde de arriba que no está en una esquina. ¿Cuánto mide ahora el borde del piso?",
+      "esperado": {
+        "valor": 400,
+        "texto": "400 cm"
+      }
+    },
+    {
+      "semilla": "caso-lugar",
+      "opciones": {
+        "tipo": "lugar"
+      },
+      "enunciado": "En una cenefa de mayólicas, las rayas van 1, 2, 3, 4, 5, 1, 2…: el ciclo es de 5. ¿En qué lugar está la mayólica número 25 que tiene 1 raya?",
+      "esperado": {
+        "valor": 121,
+        "texto": "121"
+      }
+    },
+    {
+      "semilla": "caso-vuelve",
+      "opciones": {
+        "tipo": "vuelve"
+      },
+      "enunciado": "En una cenefa, la flecha de cada mayólica gira un cuarto de vuelta (ciclo de 4) y las rayas van 1, 2, 3, 4, 5, 6, 7, 8, 1, 2… (ciclo de 8). ¿En qué lugar está la primera mayólica igual a la 1.ª, sin contar la 1.ª?",
+      "esperado": {
+        "valor": 9,
+        "texto": "9"
+      }
+    },
+    {
+      "semilla": "caso-cuantas",
+      "opciones": {
+        "tipo": "cuantas"
+      },
+      "enunciado": "En una cenefa de 31 mayólicas, las rayas van 1, 2, 3, 4, 1, 2…: el ciclo es de 4. ¿Cuántas de las 31 mayólicas tienen 2 rayas?",
+      "esperado": {
+        "valor": 8,
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": "caso-centro",
+      "opciones": {
+        "tipo": "centro"
+      },
+      "enunciado": "Una tarjeta tiene 1, 1 y 6 en las puntas y 7 al centro; otra, 3, 1 y 3 en las puntas y 6 al centro; otra, 2, 2 y 7 en las puntas y 16 al centro. Las cuatro siguen una misma regla para el centro. La última tiene 6, 3 y 3 en las puntas. ¿Qué número va a su centro?",
+      "esperado": {
+        "valor": 15,
+        "texto": "15"
+      }
+    },
+    {
+      "semilla": "caso-punta",
+      "opciones": {
+        "tipo": "punta"
+      },
+      "enunciado": "Una tarjeta tiene 3, 5 y 1 en las puntas y 14 al centro; otra, 3, 3 y 4 en las puntas y 5 al centro. En la última, con la misma regla, a = 6, c = 3 y el centro es 33. ¿Cuánto vale b?",
+      "esperado": {
+        "valor": 6,
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": "caso-cuadro",
+      "opciones": {
+        "tipo": "cuadro"
+      },
+      "enunciado": "Una tarjeta tiene 1, 2, 6 y 1 en las esquinas y 8 al centro; otra, 3, 2, 5 y 4 en las esquinas y 23 al centro; otra, 7, 7, 5 y 7 en las esquinas y 84 al centro. Las cuatro siguen una misma regla para el centro. La última tiene 7, 8, 8 y 8 en las esquinas. ¿Qué número va a su centro?",
+      "esperado": {
+        "valor": 120,
+        "texto": "120"
+      }
+    },
+    {
+      "semilla": "caso-seg",
+      "opciones": {
+        "tipo": "seg"
+      },
+      "enunciado": "En una recta se marcan 12 puntos. ¿Cuántos segmentos tienen sus extremos en dos de esos puntos?",
+      "esperado": {
+        "valor": 66,
+        "texto": "66"
+      }
+    },
+    {
+      "semilla": "caso-aban",
+      "opciones": {
+        "tipo": "aban"
+      },
+      "enunciado": "De un mismo vértice salen 3 rayos, y 4 rectas paralelas los cortan a todos sin pasar por el vértice. ¿Cuántos triángulos hay en la figura?",
+      "esperado": {
+        "valor": 12,
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": "caso-inv",
+      "opciones": {
+        "tipo": "inv"
+      },
+      "enunciado": "Entre los puntos marcados en una recta se pueden trazar 15 segmentos distintos. ¿Cuántos puntos hay?",
+      "esperado": {
+        "valor": 6,
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": "caso-ven",
+      "opciones": {
+        "tipo": "ven"
+      },
+      "enunciado": "Una ventana tiene 2 filas y 5 columnas de vidrios. ¿Cuántos rectángulos hay, de uno o de varios vidrios?",
+      "esperado": {
+        "valor": 45,
+        "texto": "45"
+      }
+    },
+    {
+      "semilla": "caso-varios",
+      "opciones": {
+        "tipo": "varios"
+      },
+      "enunciado": "Una ventana tiene 4 filas y 5 columnas de vidrios. ¿Cuántos de sus rectángulos tienen más de un vidrio?",
+      "esperado": {
+        "valor": 130,
+        "texto": "130"
+      }
+    },
+    {
+      "semilla": "caso-est",
+      "opciones": {
+        "tipo": "est"
+      },
+      "enunciado": "Una ventana tiene 3 filas y 5 columnas de vidrios. El vidrio de la fila 3 (contando desde arriba) y la columna 5 (desde la izquierda) tiene una estrella. ¿Cuántos rectángulos contienen la estrella?",
+      "esperado": {
+        "valor": 15,
+        "texto": "15"
+      }
+    },
+    {
+      "semilla": "caso-clase",
+      "opciones": {
+        "tipo": "clase"
+      },
+      "enunciado": "Un cubo de 9 cubitos por arista se pinta por fuera y se separa. ¿Cuántos cubitos tienen exactamente dos caras pintadas?",
+      "esperado": {
+        "valor": 84,
+        "texto": "84"
+      }
+    },
+    {
+      "semilla": "caso-pila",
+      "opciones": {
+        "tipo": "pila"
+      },
+      "enunciado": "Contra una esquina hay una pila escalonada de 4 pisos: abajo 4 por 4 cajas, después 3 por 3, y así hasta 1 caja arriba. ¿Cuántas cajas hay?",
+      "esperado": {
+        "valor": 30,
+        "texto": "30"
+      }
+    },
+    {
+      "semilla": "caso-algo",
+      "opciones": {
+        "tipo": "algo"
+      },
+      "enunciado": "Un cubo de 4 cubitos por arista se pinta por fuera y se separa. ¿Cuántos cubitos tienen al menos una cara pintada?",
+      "esperado": {
+        "valor": 56,
+        "texto": "56"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "geo-razona-figuras",
+  "titulo": "Razonamiento con figuras",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.razonamiento-con-figuras"
+  ],
+  "temas": [
+    "Perímetros de figuras",
+    "Series y analogías de figuras",
+    "Distribución de figuras",
+    "Conteo de segmentos y triángulos",
+    "Conteo de rectángulos",
+    "Conteo de cubos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

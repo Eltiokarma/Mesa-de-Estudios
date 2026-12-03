@@ -305,13 +305,15 @@
         "Perímetros de figuras",
         "Series y analogías de figuras",
         "Distribución de figuras",
-        "Conteo de figuras, rutas y cubos"
+        "Conteo de segmentos y triángulos",
+        "Conteo de rectángulos",
+        "Conteo de cubos"
       ],
       "universidades": {"uni": {"semanas": [6, 10, 12, 20]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["razonamiento-figuras"],
+      "plantillas": ["geo-razona-figuras", "razonamiento-figuras"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     }
   ]
