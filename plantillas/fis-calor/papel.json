@@ -1,0 +1,87 @@
+{
+  "titulo": "Temperatura y calor: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un termómetro de laboratorio marca 5 °C. ¿Cuánto marcaría un termómetro en grados Fahrenheit? Datos: Lectura: T_F = 1,8 · T_C + 32. Lectura: T_K = T_C + 273. Alternativas: A) 278 °F   B) −15 °F   C) 41 °F   D) 9 °F   E) 5 °F",
+      "respuesta": "C) 41 °F",
+      "pasos": [
+        "Es una lectura: se multiplica por 1,8 y se suma 32.",
+        "T_F = 1,8 · 5 + 32 = 41 °F."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una tubería de aluminio mide 6 m y su temperatura sube 35 °C. ¿Cuánto se alarga, en milímetros? Datos: Δℓ = α · ℓ₀ · ΔT (lo que crece un largo). Aluminio: α = 24 · 10⁻⁶ por °C. 1 m = 1000 mm. Alternativas: A) 0,00504 mm   B) 5,04 mm   C) 0,84 mm   D) 15,12 mm",
+      "respuesta": "B) 5,04 mm",
+      "pasos": [
+        "El largo en milímetros: 6 000 mm.",
+        "Δℓ = 24 · 10⁻⁶ · 6 000 · 35 = 5,04 mm."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un trozo de aluminio de 300 g pasa de 25 °C a 70 °C. ¿Cuánto calor recibe? Datos: Q = m · c · ΔT. Aluminio: c = 0,22 cal/(g·°C). Alternativas: A) 13 500 cal   B) 4 620 cal   C) unos 61 363,6 cal   D) 9,9 cal   E) 2 970 cal",
+      "respuesta": "E) 2 970 cal",
+      "pasos": [
+        "El cambio es 70 − 25 = 45 °C.",
+        "Q = 300 · 0,22 · 45 = 2 970 cal."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "0,5 kg de hielo ya están a 0 °C. ¿Cuánto calor hace falta para fundirlos por completo? Datos: Q = m · L (mientras cambia de fase). Fusión del hielo a 0 °C: L_f = 80 cal/g. Vaporización del agua a 100 °C: L_v = 540 cal/g. 1 kg = 1000 g. Alternativas: A) 270 000 cal   B) 40 000 cal   C) 310 000 cal   D) 50 000 cal",
+      "respuesta": "B) 40 000 cal",
+      "pasos": [
+        "La masa en gramos: 500 g. No cambia la temperatura: todo es calor latente.",
+        "Q = 500 · 80 = 40 000 cal."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En un termo se juntan 450 g de agua a 75 °C y 300 g de agua a 15 °C. ¿A qué temperatura queda la mezcla? Datos: En un termo aislado: calor que ceden unos = calor que ganan otros. Q = m · c · ΔT. Agua: c = 1 cal/(g·°C). Alternativas: A) 39 °C   B) 45 °C   C) 51 °C   D) 60 °C",
+      "respuesta": "C) 51 °C",
+      "pasos": [
+        "Lo que cede la caliente lo gana la fría; con el mismo c, pesan las masas.",
+        "T_e = (450 · 75 + 300 · 15) / 750 = 51 °C."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una pared de 9 m² y 40 cm de grosor tiene 8 °C de diferencia entre sus caras. Su material tiene k = 0,15 W/(m·°C). ¿Cuánto calor la cruza cada segundo? Datos: Conducción por una pared: P = k · A · ΔT / e. 1 m = 100 cm. Alternativas: A) 4,32 W   B) 3 W   C) 270 W   D) 27 W   E) 0,27 W",
+      "respuesta": "D) 27 W",
+      "pasos": [
+        "El grosor en metros: 0,4 m.",
+        "P = 0,15 · 9 · 8 / 0,4 = 27 W."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Unos rieles de acero de 8 m se colocan a 18 °C con juntas de 3,36 mm. ¿A qué temperatura se cierran las juntas? Datos: Δℓ = α · ℓ₀ · ΔT (lo que crece un largo). Acero: α = 12 · 10⁻⁶ por °C. 1 m = 1000 mm. Alternativas: A) unos 29,7 °C   B) 35 °C   C) 53 °C   D) 88 °C   E) 35,5 °C",
+      "respuesta": "C) 53 °C",
+      "pasos": [
+        "Cada grado alarga el riel 12 · 10⁻⁶ · 8 000 = 0,096 mm: el calentamiento es 3,36 / 0,096 = 35 °C.",
+        "T = 18 + 35 = 53 °C."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "25 g de hielo a −6 °C terminan como agua a 45 °C. ¿Cuánto calor reciben? Datos: Q = m · c · ΔT. Hielo: c = 0,5 cal/(g·°C). Agua: c = 1 cal/(g·°C). Q = m · L (mientras cambia de fase). Fusión del hielo a 0 °C: L_f = 80 cal/g. Alternativas: A) 2 000 cal   B) 3 200 cal   C) 1 200 cal   D) 3 275 cal",
+      "respuesta": "B) 3 200 cal",
+      "pasos": [
+        "Hielo: 25 · 0,5 · 6 = 75 cal. Fusión: 25 · 80 = 2 000 cal. Agua: 25 · 1 · 45 = 1 125 cal.",
+        "Q = 3 200 cal."
+      ]
+    }
+  ]
+}

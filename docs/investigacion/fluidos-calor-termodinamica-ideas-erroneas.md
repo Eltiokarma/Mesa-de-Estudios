@@ -377,3 +377,46 @@ tienen un porcentaje medido.
 | BE-IGUAL, BE-INV, BE-DIAMETRO | Conserva la rapidez, la invierte, o usa la razón de diámetros sin cuadrado (trampa de San Marcos 2025-II). |
 | BE-SIN-CUADRADO, BE-SIN-MEDIO, BE-SOLO-V2 | En Bernoulli, resta rapideces sin elevar, olvida el ½ o no resta el término del tramo ancho. |
 | BE-SIN-2, BE-SIN-RAIZ, BE-ALTURA-TOTAL, BE-SIN-TIEMPO | En el chorro, olvida el 2 o la raíz, usa la altura total (trampa de San Marcos 2026-I) o multiplica por la altura en vez del tiempo. |
+
+## Temperatura y calor, etapa 13 (3 dic 2026): códigos de la unidad rehecha
+
+La unidad `fisica.temperatura-y-calor` (`contenido/teoria/fisica/temperatura-y-calor.js`) y su práctica
+`plantillas/fis-calor/` usan los documentados Q1, Q5, Q6, Q7, Q9 y Q11 de las tablas de arriba (Q1 por fin tiene opción en
+la teoría: la Predice de la idea 6, la baranda de fierro y la banca de madera) y estos códigos de diseño. Todos son
+**hipótesis** (respaldo `hipotesis`): salen de errores de cálculo plausibles, de la investigación de ChatGPT de la etapa 13
+(`docs/investigacion/etapa13/fisica.temperatura-y-calor.md`, códigos ESC, HUE, COE, PROM, FAS, SIG y RAP, también
+hipótesis) o de la columna «trampa» de `docs/datos/admision-unmsm.csv`, y no tienen un porcentaje medido.
+
+| Código | Error |
+| --- | --- |
+| ESC-32 | Suma o resta 32 a un cambio de temperatura, o lo olvida en una lectura (trampa de San Marcos 2026-II: «restar 32 al convertir una variación»). En una escala propia, olvida la lectura del primer punto fijo. |
+| ESC-273 | Suma 273 para pasar a Fahrenheit, o resta cuando hay que sumar (trampa de San Marcos 2019-II). |
+| ESC-IGUAL | Copia el mismo número en otra escala, o no cambia el tamaño del grado. |
+| ESC-INV | Usa la conversión al revés: divide entre 1,8 donde multiplica, o al revés. |
+| DIL-HUECO | Cree que el agujero de una placa no cambia porque no es de material (pariente de Q11). |
+| DIL-TRIPLE | Usa 2α o 3α para un largo, o α para un volumen (trampa de San Marcos 2021 y 2026-I). |
+| DIL-SIN-L0 | Da lo que crece un metro, sin multiplicar por el largo inicial. |
+| DIL-MM | Deja el resultado en metros y lo escribe como milímetros. |
+| DIL-FINAL | Da el cambio de temperatura cuando piden la temperatura (trampa de San Marcos 2024-II). |
+| DIL-DOS, DIL-MITAD | Reparte la junta entre dos rieles, o toma solo la mitad del largo que crece. |
+| DIL-FRASCO | Olvida que el frasco también crece, lo suma en vez de restarlo o da solo lo que crece el frasco (trampa de San Marcos 2026-I). |
+| DIL-HACIA, DIL-PAREJO | Cree que una pieza calentada de un lado se curva hacia ese lado, o que no se curva. |
+| CE-SIN-C, CE-SIN-M | Olvida el calor específico (usa el del agua) o la masa. |
+| CE-INV | Divide entre c donde multiplica, o invierte la fracción al despejar. |
+| CE-FINAL | Usa la temperatura final en vez del cambio, o da el cambio cuando piden la temperatura (trampa de San Marcos 2026-II). |
+| CE-GRAMOS, CE-UNIDADES | Deja los gramos o los kJ sin pasar a las unidades de c (trampas de San Marcos 2025-I y 2026-I). |
+| CE-SIN-DT | Divide el calor entre la masa y olvida el cambio de temperatura. |
+| FA-SIN-L, FA-SOLO-L | Olvida fundir (la versión numérica de Q7) o cuenta solo la fusión. |
+| FA-OTRA-L, FA-SUMA, FA-SENSIBLE | Usa el calor latente del otro cambio, suma los dos, o calcula un cambio de fase con m · c · ΔT. |
+| FA-KG | Multiplica los kilogramos por un calor latente en cal/g. |
+| FA-SIN-SENSIBLE, FA-TODO | No calienta primero el hielo bajo cero, o supone que se funde todo sin revisar si alcanza (trampa de San Marcos 2024-I). |
+| FA-BAJA | Cree que el agua que hierve baja de temperatura porque se evapora más. |
+| MZ-PROMEDIO | Promedia temperaturas sin pesar por m · c (trampa de San Marcos 2024-II). |
+| MZ-PESOS, MZ-DIF | Cruza las masas en el promedio, o da la diferencia de temperaturas como final. |
+| MZ-CALIENTE | Cree que el cuerpo caliente lleva al frío hasta su propia temperatura. |
+| MZ-FINAL | Toma mal el cambio de temperatura de un cuerpo en la mezcla (hasta 0 °C o hasta la temperatura del otro). |
+| MZ-DESHIELO | Funde el hielo pero no calienta el agua que sale de él. |
+| MZ-KG, MZ-INV | Usa la masa en kg con c en cal/(g·°C), o divide masa entre cambio. |
+| TR-COND, TR-CONV, TR-RAD, TR-NADA | Elige el camino del calor equivocado, o cree que ningún camino se abre al entrar aire en un termo. |
+| TR-CM, TR-INV, TR-SIN-A | En la conducción por una pared: deja el grosor en cm (o pasa con 1000), multiplica por el grosor, u olvida el área. |
+| TR-HORAS, TR-KJ | No pasa las horas a segundos (o usa 60) o los kJ a joules. |

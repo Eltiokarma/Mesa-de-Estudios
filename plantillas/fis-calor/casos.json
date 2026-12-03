@@ -1,0 +1,293 @@
+{
+ "plantilla": "fis-calor",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta; texto: lo que ve el alumno.",
+ "verificacion": "Script aparte (3 dic 2026, python3, fuera del repo: scratchpad e13/fisica/casos.py), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano (la mezcla con hielo, por bisección del balance) y su propio formato de número.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "calor-especifico",
+    "tipo": "hervidor",
+    "nivel": 3,
+    "Pw": 2200,
+    "kg": 1.2,
+    "T1": 15,
+    "T2": 95
+   },
+   "esperado": {
+    "respuesta": 182.4,
+    "texto": "182,4 s"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "cambio-de-fase",
+    "tipo": "fundeParte",
+    "nivel": 3,
+    "m": 180,
+    "Ti": -30,
+    "Q": 6200
+   },
+   "esperado": {
+    "respuesta": 43.75,
+    "texto": "43,75 g"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "cambio-de-fase",
+    "tipo": "latente",
+    "nivel": 1,
+    "kg": 0.2,
+    "vap": true
+   },
+   "esperado": {
+    "respuesta": 108000.0,
+    "texto": "108 000 cal"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cambio-de-fase",
+    "tipo": "fundeParte",
+    "nivel": 3,
+    "m": 140,
+    "Ti": -10,
+    "Q": 6200
+   },
+   "esperado": {
+    "respuesta": 68.75,
+    "texto": "68,75 g"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "escalas",
+    "tipo": "lectura",
+    "nivel": 1,
+    "c": 80
+   },
+   "esperado": {
+    "respuesta": 176.0,
+    "texto": "176 °F"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "transferencia",
+    "tipo": "comparaParedes",
+    "nivel": 3,
+    "P0": 480,
+    "ka": 1,
+    "kA": 3,
+    "ke": 2
+   },
+   "esperado": {
+    "respuesta": 720.0,
+    "texto": "720 W"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "equilibrio-mezcla",
+    "tipo": "mezclaAgua",
+    "nivel": 1,
+    "m1": 350,
+    "m2": 150,
+    "T1": 90,
+    "T2": 25
+   },
+   "esperado": {
+    "respuesta": 70.5,
+    "texto": "70,5 °C"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "dilatacion",
+    "tipo": "junta",
+    "nivel": 2,
+    "L": 20,
+    "T0": 5,
+    "dT": 20
+   },
+   "esperado": {
+    "respuesta": 25,
+    "texto": "25 °C"
+   }
+  },
+  {
+   "semilla": 9,
+   "entrada": {
+    "idea": "transferencia",
+    "tipo": "energiaHoras",
+    "nivel": 2,
+    "Pw": 200,
+    "h": 3
+   },
+   "esperado": {
+    "respuesta": 3.0,
+    "texto": "3 h"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "dilatacion",
+    "tipo": "alarga",
+    "nivel": 1,
+    "a": 12,
+    "L": 30,
+    "dT": 20
+   },
+   "esperado": {
+    "respuesta": 7.2,
+    "texto": "7,2 mm"
+   }
+  },
+  {
+   "semilla": 12,
+   "entrada": {
+    "idea": "dilatacion",
+    "tipo": "derrame",
+    "nivel": 3,
+    "g": 180,
+    "V": 750,
+    "dT": 10
+   },
+   "esperado": {
+    "respuesta": 1.1475,
+    "texto": "1,148 cm³"
+   }
+  },
+  {
+   "semilla": 13,
+   "entrada": {
+    "idea": "escalas",
+    "tipo": "escalaX",
+    "nivel": 3,
+    "a": 40,
+    "k": 1.2,
+    "tc": 30
+   },
+   "esperado": {
+    "respuesta": 76.0,
+    "texto": "76 °X"
+   }
+  },
+  {
+   "semilla": 18,
+   "entrada": {
+    "idea": "equilibrio-mezcla",
+    "tipo": "hieloAgua",
+    "nivel": 3,
+    "mh": 30,
+    "ma": 270,
+    "Ta": 65
+   },
+   "esperado": {
+    "respuesta": 50.5,
+    "texto": "50,5 °C"
+   }
+  },
+  {
+   "semilla": 19,
+   "entrada": {
+    "idea": "calor-especifico",
+    "tipo": "especificoJ",
+    "nivel": 2,
+    "kJ": 8,
+    "g": 400,
+    "dT": 10
+   },
+   "esperado": {
+    "respuesta": 2000.0,
+    "texto": "2 000 J/(kg·°C)"
+   }
+  },
+  {
+   "semilla": 25,
+   "entrada": {
+    "idea": "equilibrio-mezcla",
+    "tipo": "metalC",
+    "nivel": 2,
+    "c": 0.15,
+    "mp": 400,
+    "Tp": 150,
+    "ma": 200,
+    "Ta": 20
+   },
+   "esperado": {
+    "respuesta": 0.15,
+    "texto": "0,15 cal/(g·°C)"
+   }
+  },
+  {
+   "semilla": 30,
+   "entrada": {
+    "idea": "transferencia",
+    "tipo": "potenciaPared",
+    "nivel": 1,
+    "k": 0.8,
+    "A": 9,
+    "dT": 16,
+    "cm": 40
+   },
+   "esperado": {
+    "respuesta": 288.0,
+    "texto": "288 W"
+   }
+  },
+  {
+   "semilla": 34,
+   "entrada": {
+    "idea": "cambio-de-fase",
+    "tipo": "tramos",
+    "nivel": 2,
+    "m": 60,
+    "Ti": -12,
+    "Tf": 35
+   },
+   "esperado": {
+    "respuesta": 7260.0,
+    "texto": "7 260 cal"
+   }
+  },
+  {
+   "semilla": 68,
+   "entrada": {
+    "idea": "calor-especifico",
+    "tipo": "calorQ",
+    "nivel": 1,
+    "c": 0.09,
+    "m": 400,
+    "T1": 25,
+    "T2": 70
+   },
+   "esperado": {
+    "respuesta": 1620.0,
+    "texto": "1 620 cal"
+   }
+  },
+  {
+   "semilla": 80,
+   "entrada": {
+    "idea": "escalas",
+    "tipo": "cambio",
+    "nivel": 2,
+    "dc": 4
+   },
+   "esperado": {
+    "respuesta": 4,
+    "texto": "4 °C"
+   }
+  }
+ ]
+}

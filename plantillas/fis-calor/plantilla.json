@@ -1,0 +1,23 @@
+{
+  "id": "fis-calor",
+  "titulo": "Temperatura y calor",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.temperatura-y-calor"
+  ],
+  "temas": [
+    "Temperatura, equilibrio térmico y ley cero",
+    "Escalas termométricas",
+    "Dilatación",
+    "Calor específico y capacidad calorífica",
+    "Calorimetría",
+    "Cambios de fase y calor latente",
+    "Conducción, convección y radiación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
