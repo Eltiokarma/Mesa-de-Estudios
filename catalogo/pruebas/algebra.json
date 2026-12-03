@@ -391,7 +391,13 @@
     "TAL-DOS-A-usa-2ac": {
       "respaldo": "hipotesis",
       "describe": "Calcula Δ con 2ac en vez de 4ac"
-    }
+    },
+    "AL22-un-solo-caso": {"respaldo": "parcial", "describe": "Resuelve solo el caso en que lo de adentro es igual, y olvida el del opuesto"},
+    "TAL-CASO-MAL-cambia-un-termino": {"respaldo": "hipotesis", "describe": "En el caso del opuesto cambia el signo de un solo término"},
+    "TAL-SIGNO-SUMA-cambia-el-signo": {"respaldo": "hipotesis", "describe": "Suma bien las soluciones pero cambia el signo del resultado"},
+    "TAL-BORDE-quita-los-bordes": {"respaldo": "hipotesis", "describe": "Con ≤ deja fuera los bordes, como si fuera <"},
+    "TAL-SIN-DIVIDIR-no-divide": {"respaldo": "hipotesis", "describe": "Cuenta los enteros del tramo de px sin dividir entre p"},
+    "TAL-EXTERIOR-toma-lo-de-afuera": {"respaldo": "hipotesis", "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"}
   },
   "pares": [
     {
@@ -2658,6 +2664,150 @@
             "texto": "19",
             "valor": 19,
             "error": "TAL-DOS-A-usa-2ac"
+          }
+        ]
+      }
+    },
+    {
+      "par": "va-01",
+      "plantilla": "valor-absoluto-practica",
+      "unidad": "algebra.valor-absoluto-y-radicales",
+      "mide": "Igualdad de dos valores absolutos: los dos casos y la suma de sus soluciones (San Marcos 2024-I, otros números)",
+      "A": {
+        "enunciado": "¿Cuánto suman las soluciones de |2x − 4| = |x + 1|?",
+        "datos": {
+          "modelo": {
+            "p": 2,
+            "q": -4,
+            "r": 1,
+            "s": 1
+          }
+        },
+        "opciones": [
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "AL22-un-solo-caso"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "correcta": true
+          },
+          {
+            "texto": "−6",
+            "valor": -6,
+            "error": "TAL-SIGNO-SUMA-cambia-el-signo"
+          },
+          {
+            "texto": "20/3",
+            "valor": 6.666666666666667,
+            "error": "TAL-CASO-MAL-cambia-un-termino"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuánto suman las soluciones de |2x − 7| = |x + 4|?",
+        "datos": {
+          "modelo": {
+            "p": 2,
+            "q": -7,
+            "r": 1,
+            "s": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "44/3",
+            "valor": 14.666666666666666,
+            "error": "TAL-CASO-MAL-cambia-un-termino"
+          },
+          {
+            "texto": "−12",
+            "valor": -12,
+            "error": "TAL-SIGNO-SUMA-cambia-el-signo"
+          },
+          {
+            "texto": "12",
+            "valor": 12,
+            "correcta": true
+          },
+          {
+            "texto": "11",
+            "valor": 11,
+            "error": "AL22-un-solo-caso"
+          }
+        ]
+      }
+    },
+    {
+      "par": "va-02",
+      "plantilla": "valor-absoluto-practica",
+      "unidad": "algebra.valor-absoluto-y-radicales",
+      "mide": "Inecuación con valor absoluto: el tramo de adentro, dividir y contar los enteros mirando los bordes (San Marcos 2025-I, otros números)",
+      "A": {
+        "enunciado": "¿Cuántos números enteros cumplen |2x − 3| ≤ 7?",
+        "datos": {
+          "modelo": {
+            "p": 2,
+            "q": 3,
+            "k": 7,
+            "rel": "≤"
+          }
+        },
+        "opciones": [
+          {
+            "texto": "Infinitos",
+            "clave": "infinitos",
+            "error": "TAL-EXTERIOR-toma-lo-de-afuera"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "TAL-BORDE-quita-los-bordes"
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "correcta": true
+          },
+          {
+            "texto": "15",
+            "valor": 15,
+            "error": "TAL-SIN-DIVIDIR-no-divide"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuántos números enteros cumplen |3x − 1| ≤ 8?",
+        "datos": {
+          "modelo": {
+            "p": 3,
+            "q": 1,
+            "k": 8,
+            "rel": "≤"
+          }
+        },
+        "opciones": [
+          {
+            "texto": "17",
+            "valor": 17,
+            "error": "TAL-SIN-DIVIDIR-no-divide"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "correcta": true
+          },
+          {
+            "texto": "Infinitos",
+            "clave": "infinitos",
+            "error": "TAL-EXTERIOR-toma-lo-de-afuera"
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "TAL-BORDE-quita-los-bordes"
           }
         ]
       }

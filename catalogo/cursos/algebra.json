@@ -122,8 +122,8 @@
       "universidades": {"uni": {"semanas": [4]}, "unmsm": {"temas": [4, 11, 12]}},
       "potencial_visual": "medio",
       "grado": 4,
-      "requiere": ["algebra.inecuaciones"],
-      "plantillas": ["grafica-perillas", "sistemas-ecuaciones", "inecuaciones-planteo"],
+      "requiere": ["algebra.inecuaciones", "algebra.exponentes-y-productos-notables"],
+      "plantillas": ["valor-absoluto-practica", "grafica-perillas", "sistemas-ecuaciones", "inecuaciones-planteo"],
       "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
     },
     {

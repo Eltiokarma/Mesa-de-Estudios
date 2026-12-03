@@ -1,0 +1,208 @@
+{
+  "plantilla": "valor-absoluto-practica",
+  "nota": "Un caso por tipo (20 tipos, cinco ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Script aparte (3 dic 2026, scratchpad de la sesión, e12/algebra/camino.js): con los números del problema rehace cada ecuación o desigualdad en una grilla de 12 001 números de −100 a 100 con denominador 60 (y los enteros de −100 a 100 para conteos), lee cada alternativa como conjunto, número o expresión en x y se queda con la única que coincide; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "distancia"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "evaluar"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "sin-barras"
+      },
+      "esperado": {
+        "texto": "x + 6"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "distancia",
+        "tipo": "dos-barras"
+      },
+      "esperado": {
+        "texto": "2x + 4"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "casos-absoluto",
+        "tipo": "lineal"
+      },
+      "esperado": {
+        "texto": "{−5; 1}"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "casos-absoluto",
+        "tipo": "dos-modulos"
+      },
+      "esperado": {
+        "texto": "24/5"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "casos-absoluto",
+        "tipo": "con-x"
+      },
+      "esperado": {
+        "texto": "{−2; 0}"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "casos-absoluto",
+        "tipo": "cuadratica-abs"
+      },
+      "esperado": {
+        "texto": "2"
+      },
+      "nota": "x² − 3|x| − 4 = 0 (auditoría, 3 dic: el tipo ahora trae un |x| negativo y otro positivo). Rehecho con sympy, solveset en los reales: {−4; 4}, 2 soluciones."
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "inecuacion-absoluto",
+        "tipo": "adentro"
+      },
+      "esperado": {
+        "texto": "[−10; 0]"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "inecuacion-absoluto",
+        "tipo": "afuera"
+      },
+      "esperado": {
+        "texto": "⟨−∞; −7/2⟩ ∪ ⟨−3/2; +∞⟩"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "inecuacion-absoluto",
+        "tipo": "k-especial"
+      },
+      "esperado": {
+        "texto": "∅"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "inecuacion-absoluto",
+        "tipo": "enteros"
+      },
+      "esperado": {
+        "texto": "6"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "radical-ecuacion",
+        "tipo": "raiz-constante"
+      },
+      "esperado": {
+        "texto": "{2}"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "radical-ecuacion",
+        "tipo": "extrana"
+      },
+      "esperado": {
+        "texto": "{5}"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "radical-ecuacion",
+        "tipo": "aislar"
+      },
+      "esperado": {
+        "texto": "{5}"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "radical-ecuacion",
+        "tipo": "dos-raices"
+      },
+      "esperado": {
+        "texto": "∅"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "radical-inecuacion",
+        "tipo": "menor"
+      },
+      "esperado": {
+        "texto": "[3; 12]"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "radical-inecuacion",
+        "tipo": "mayor"
+      },
+      "esperado": {
+        "texto": "⟨−2; +∞⟩"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "radical-inecuacion",
+        "tipo": "negativo"
+      },
+      "esperado": {
+        "texto": "[−2; +∞⟩"
+      }
+    },
+    {
+      "semilla": 12,
+      "entrada": {
+        "idea": "radical-inecuacion",
+        "tipo": "dos-raices-ineq"
+      },
+      "esperado": {
+        "texto": "⟨1; 6]"
+      }
+    }
+  ]
+}

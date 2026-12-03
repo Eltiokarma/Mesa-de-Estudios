@@ -1,0 +1,20 @@
+{
+  "id": "valor-absoluto-practica",
+  "titulo": "Valor absoluto y radicales",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.valor-absoluto-y-radicales"
+  ],
+  "temas": [
+    "Valor absoluto y distancia",
+    "Ecuaciones e inecuaciones con valor absoluto",
+    "Ecuaciones con radicales",
+    "Inecuaciones con radicales"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

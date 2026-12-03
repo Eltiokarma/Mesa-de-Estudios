@@ -1,0 +1,87 @@
+{
+  "titulo": "Valor absoluto y radicales: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Los números 9 y 1 están en la recta numérica. ¿Qué distancia hay entre ellos? Datos: La distancia entre x y a es |x − a|. Restar un negativo es sumar su opuesto: 3 − (−2) = 3 + 2. Alternativas: A) 10   B) 8   C) 1   D) −8",
+      "respuesta": "B) 8",
+      "pasos": [
+        "|9 − 1| = |8|.",
+        "La distancia es 8."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La ecuación es |2x + 2| = 4. ¿Cuál es su conjunto solución? Datos: Si k > 0, |u| = k da u = k o u = −k. |u| = 0 solo si u = 0. Una distancia nunca es negativa. Alternativas: A) {−4; 4}   B) {1}   C) {−1; 3}   D) ∅   E) {−3; 1}",
+      "respuesta": "E) {−3; 1}",
+      "pasos": [
+        "2x + 2 = 4 o 2x + 2 = −4.",
+        "S = {−3; 1}."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La inecuación es |x − 5| < 5. ¿Qué conjunto de números la cumple? Datos: La distancia entre x y a es |x − a|. Con k > 0, |u| < k da −k < u < k; con ≤, los bordes entran. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra; ∞ siempre va con ⟨ o ⟩. Alternativas: A) [0; 10]   B) ⟨−∞; 0] ∪ [10; +∞⟩   C) ⟨−10; 0⟩   D) ⟨−∞; 10⟩   E) ⟨0; 10⟩",
+      "respuesta": "E) ⟨0; 10⟩",
+      "pasos": [
+        "−5 < x − 5 < 5.",
+        "S = ⟨0; 10⟩."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La ecuación es √(x − 5) = −1. ¿Cuál es su conjunto solución? Datos: √u = v pide u = v² y, además, v ≥ 0. Sumar o restar lo mismo en los dos lados no cambia las soluciones. √u es el número que no es negativo y que, al cuadrado, da u. Alternativas: A) {−4}   B) ∅   C) {4}   D) {5}   E) {6}",
+      "respuesta": "B) ∅",
+      "pasos": [
+        "Una raíz nunca es negativa.",
+        "S = ∅."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La inecuación es √(x − 3) < 3. ¿Qué conjunto de números la cumple? Datos: Lo de adentro de una raíz cuadrada tiene que ser 0 o más. Si los dos lados son 0 o más, elevarlos al cuadrado conserva el sentido. Sumar o restar lo mismo en los dos lados no cambia las soluciones. Un borde con ⟨ o ⟩ queda fuera del intervalo; con [ o ], entra; ∞ siempre va con ⟨ o ⟩. Alternativas: A) [3; +∞⟩   B) [3; 12⟩   C) ⟨−∞; 12⟩   D) [3; 12]   E) [3; 6⟩",
+      "respuesta": "B) [3; 12⟩",
+      "pasos": [
+        "Dominio: x ≥ 3. Elevando: x − 3 < 9.",
+        "S = [3; 12⟩."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La ecuación es |x + 2| = 2x + 3. ¿Cuál es su conjunto solución? Datos: Si k > 0, |u| = k da u = k o u = −k. Una distancia nunca es negativa. Un número es solución si, al reemplazarlo, los dos lados dan lo mismo. Alternativas: A) {−5/3}   B) ∅   C) {−5/3; −1}   D) {−1}",
+      "respuesta": "D) {−1}",
+      "pasos": [
+        "Casos: −1 y −5/3; queda el que deja 2x + 3 en 0 o más.",
+        "S = {−1}."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La inecuación es |2x| < 9. ¿Cuántos números enteros la cumplen? Datos: Con k > 0, |u| < k da −k < u < k; con ≤, los bordes entran. Sumar o restar lo mismo en los dos lados no cambia las soluciones. Dividir los dos lados entre un positivo conserva el sentido; entre un negativo, lo invierte. Los enteros son …, −2, −1, 0, 1, 2, …. Alternativas: A) 9   B) 8   C) 10   D) 17",
+      "respuesta": "A) 9",
+      "pasos": [
+        "−9 < 2x < 9 da −9/2 < x < 9/2.",
+        "Hay 9 enteros."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "La ecuación es √(x + 9) = x + 3. ¿Cuál es su conjunto solución? Datos: √u = v pide u = v² y, además, v ≥ 0. (m + n)² = m² + 2mn + n². (x + m)(x + n) = x² + (m + n)x + mn. Un número es solución si, al reemplazarlo, los dos lados dan lo mismo. Alternativas: A) {−5; 0}   B) {0}   C) {−5}   D) ∅",
+      "respuesta": "B) {0}",
+      "pasos": [
+        "Se eleva: salen −5 y 0.",
+        "Se comprueba cada uno: S = {0}."
+      ]
+    }
+  ]
+}

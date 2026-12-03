@@ -8,7 +8,7 @@
     "algebra.inecuaciones",
     "algebra.valor-absoluto-y-radicales"
   ],
-  "rehacer": ["algebra.inecuaciones"],
+  "rehacer": ["algebra.inecuaciones", "algebra.valor-absoluto-y-radicales"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",
