@@ -28,10 +28,10 @@ D.registrar('aritmetica', {
   'aritmetica.magnitudes-proporcionales': P =>
     P.ejes(22, 102, 14, 150, 10, 108) + P.p(P.curva(x => 102 - 1800 / (x - 4) + 14, 28, 146), 'd')
     + P.ac('M22 102L130 18') + P.c(76, 60, 5, 'b'),
-  // Tanto por ciento: la etiqueta del precio con su descuento.
+  // Tanto por ciento: la etiqueta del precio con su descuento (−30 %: el 20 % es la respuesta de una Predice; regla icono-respuesta).
   'aritmetica.porcentajes': P =>
     P.p('M40 26H132a8 8 0 0 1 8 8V86a8 8 0 0 1-8 8H40L18 60Z', 'a') + P.c(36, 60, 5, 'b')
-    + P.t(92, 70, '−20 %', 24) + P.p('M36 55C26 40 10 34 6 20', 'd'),
+    + P.t(92, 70, '−30 %', 24) + P.p('M36 55C26 40 10 34 6 20', 'd'),
   // Interés compuesto: cada año la torre suma una capa más grande que la anterior.
   'aritmetica.interes-y-descuento': P => {
     const h = [0, 1, 2, 3, 4].map(i => 26 * 1.32 ** i);

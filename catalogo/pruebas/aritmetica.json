@@ -518,6 +518,26 @@
     "reparte-en-partes-iguales": {
       "respaldo": "hipotesis",
       "describe": "Reparte el total en partes iguales, sin los índices (MP-IGUAL)"
+    },
+    "segundo-porcentaje-del-total": {
+      "respaldo": "hipotesis",
+      "describe": "Toma el segundo porcentaje sobre el total y no sobre lo que quedó (PC-BASE)"
+    },
+    "olvida-el-segundo-gasto": {
+      "respaldo": "hipotesis",
+      "describe": "Quita solo el primer porcentaje y olvida el segundo gasto (AT-CUAL)"
+    },
+    "da-lo-gastado": {
+      "respaldo": "hipotesis",
+      "describe": "Da lo que se gastó y no lo que queda (AT-CUAL)"
+    },
+    "suma-los-porcentajes-de-los-grupos": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los porcentajes de los dos grupos, cada uno con su base (PC-SUMG)"
+    },
+    "solo-el-grupo-grande": {
+      "respaldo": "hipotesis",
+      "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
     }
   },
   "pares": [
@@ -3389,6 +3409,142 @@
             "texto": "S/ 1428,57",
             "valor": 1428.5714285714,
             "error": "solo-el-criterio-directo"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-48",
+      "plantilla": "porcentajes",
+      "unidad": "aritmetica.porcentajes",
+      "nombreUnidad": "Tanto por ciento y operaciones comerciales",
+      "mide": "El segundo porcentaje se toma de lo que quedó, no del total",
+      "A": {
+        "enunciado": "Sofía tiene S/ 900. Gasta el 25 % en una casaca y el 20 % de lo que le queda en un libro. ¿Cuánto dinero le queda?",
+        "datos": {
+          "B": 900,
+          "p1": 25,
+          "p2": 20
+        },
+        "opciones": [
+          {
+            "texto": "S/ 495",
+            "valor": 495,
+            "error": "segundo-porcentaje-del-total"
+          },
+          {
+            "texto": "S/ 540",
+            "valor": 540,
+            "correcta": true
+          },
+          {
+            "texto": "S/ 675",
+            "valor": 675,
+            "error": "olvida-el-segundo-gasto"
+          },
+          {
+            "texto": "S/ 360",
+            "valor": 360,
+            "error": "da-lo-gastado"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Sofía tiene S/ 1800. Gasta el 40 % en una bicicleta y el 25 % de lo que le queda en un casco. ¿Cuánto dinero le queda?",
+        "datos": {
+          "B": 1800,
+          "p1": 40,
+          "p2": 25
+        },
+        "opciones": [
+          {
+            "texto": "S/ 1080",
+            "valor": 1080,
+            "error": "olvida-el-segundo-gasto"
+          },
+          {
+            "texto": "S/ 990",
+            "valor": 990,
+            "error": "da-lo-gastado"
+          },
+          {
+            "texto": "S/ 630",
+            "valor": 630,
+            "error": "segundo-porcentaje-del-total"
+          },
+          {
+            "texto": "S/ 810",
+            "valor": 810,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-49",
+      "plantilla": "porcentajes",
+      "unidad": "aritmetica.porcentajes",
+      "nombreUnidad": "Tanto por ciento y operaciones comerciales",
+      "mide": "El porcentaje de dos grupos juntos: partes sumadas entre bases sumadas, no el promedio",
+      "A": {
+        "enunciado": "En una encuesta a 40 vecinos de Ilave y 120 de Juli, recicla en casa el 35 % de los de Ilave y el 15 % de los de Juli. ¿Qué porcentaje de todos los encuestados recicla en casa?",
+        "datos": {
+          "n1": 40,
+          "p1": 35,
+          "n2": 120,
+          "p2": 15
+        },
+        "opciones": [
+          {
+            "texto": "25 %",
+            "valor": 25,
+            "error": "AR15-promedio-simple"
+          },
+          {
+            "texto": "50 %",
+            "valor": 50,
+            "error": "suma-los-porcentajes-de-los-grupos"
+          },
+          {
+            "texto": "20 %",
+            "valor": 20,
+            "correcta": true
+          },
+          {
+            "texto": "15 %",
+            "valor": 15,
+            "error": "solo-el-grupo-grande"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una encuesta a 70 vecinos de Ilave y 30 de Juli, recicla en casa el 30 % de los de Ilave y el 60 % de los de Juli. ¿Qué porcentaje de todos los encuestados recicla en casa?",
+        "datos": {
+          "n1": 70,
+          "p1": 30,
+          "n2": 30,
+          "p2": 60
+        },
+        "opciones": [
+          {
+            "texto": "39 %",
+            "valor": 39,
+            "correcta": true
+          },
+          {
+            "texto": "45 %",
+            "valor": 45,
+            "error": "AR15-promedio-simple"
+          },
+          {
+            "texto": "30 %",
+            "valor": 30,
+            "error": "solo-el-grupo-grande"
+          },
+          {
+            "texto": "90 %",
+            "valor": 90,
+            "error": "suma-los-porcentajes-de-los-grupos"
           }
         ]
       }

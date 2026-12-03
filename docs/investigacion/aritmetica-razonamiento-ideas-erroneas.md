@@ -824,3 +824,35 @@ la prueba de la unidad y la del generador lo rehacen desde el error.
 Prueba del curso: ari-46 (obra con gente que se retira a mitad) y ari-47 (reparto DP a aciertos e IP a errores) a la
 reserva, con los errores `da-los-dias-que-faltan`, `no-resta-lo-hecho`, `obreros-como-directa`,
 `solo-el-criterio-directo`, `solo-el-criterio-inverso` y `reparte-en-partes-iguales` (hipótesis).
+
+## Tanto por ciento y operaciones comerciales (3 dic, Etapa 14)
+
+Códigos de `contenido/teoria/aritmetica/porcentajes.js` y de la práctica `plantillas/porcentajes/` (propuesta:
+`docs/etapa14/propuesta-aritmetica.md`). Se usan los códigos que ya tenía el catálogo cuando son el mismo error (AR1 a
+AR5, AT-CUAL) y PC-* los demás. Cada explicación de un distractor dice el valor que da su error, y la prueba de la unidad
+y la del generador lo rehacen desde el error.
+
+| Código | Qué hace el alumno | Respaldo | Fuente o nota |
+| --- | --- | --- | --- |
+| `AR1` | Suma los porcentajes sucesivos (dos descuentos, una ganancia y una rebaja) | documentado | Jacobs Danan y Gelman (2018) |
+| `AR2` | Cree que subir y bajar el mismo porcentaje se anula, o que el área no cambia | documentado | Jacobs Danan y Gelman (2018) |
+| `AR3` | Toma la base equivocada: el precio de ahora, la venta por el costo, el otro producto | parcial | Ver arriba |
+| `AR4` | Da el factor (lo que queda, lo que se paga) por el cambio, o el cociente de precios por la variación | parcial | Ver arriba |
+| `AR5` | Deshace un cambio con el mismo porcentaje sobre el precio nuevo, o resta donde va sumar | hipótesis | Ver arriba |
+| `PC-POR` | Divide entre p (o entre 10) en vez de tomar p centésimos; o multiplica y no divide entre 100 | hipótesis | — |
+| `PC-SUMA` | Suma a la parte su propio porcentaje, como si fuera la base | hipótesis | — |
+| `PC-CIEN` | Lee p % como p unidades o p soles (18 % de IGV como S/ 18) | hipótesis | — |
+| `PC-BASE` | Toma el porcentaje de la parte, de la fila o del total en vez de la base que pide la pregunta | hipótesis | Tablas de doble entrada: San Marcos 2026-II |
+| `PC-RESTO` | Divide la parte entre el porcentaje que falta (100 − p) | hipótesis | — |
+| `PC-INCR` | Da solo el cruce de dos porcentajes (p × q / 100) como si fuera el cambio | hipótesis | — |
+| `PC-SOLES` | Da la diferencia en soles (o la cuenta de personas) como si fuera el porcentaje | hipótesis | — |
+| `PC-PROM` | Promedia los porcentajes de dos grupos de distinto tamaño | hipótesis | Es AR15 (promedio sin ponderar) llevado a porcentajes |
+| `PC-SUMG` | Suma los porcentajes de dos grupos, cada uno con su base | hipótesis | — |
+| `PC-UNO` | Da el porcentaje del grupo más grande y olvida el otro | hipótesis | — |
+| `PC-IGVT` | Toma el 18 % del total que ya trae el IGV (o divide el valor entre 0,82) | hipótesis | Trampa de las academias en boletas; CEPREUNI menciona IGV en su temario |
+| `PC-TOTAL` | Reparte el costo entre todas las unidades, también las dañadas | hipótesis | Trampa de San Marcos 2026-II |
+| `AT-CUAL` | Da otra cantidad del problema (el primer paso, el resto, el IGV en vez del total) | hipótesis | Heredado |
+
+Prueba del curso: ari-48 (lo que queda tras dos gastos, el segundo sobre lo que quedó) y ari-49 (porcentaje de dos
+grupos juntos) a la reserva, con los errores `segundo-porcentaje-del-total`, `olvida-el-segundo-gasto`, `da-lo-gastado`,
+`suma-los-porcentajes-de-los-grupos` y `solo-el-grupo-grande` (hipótesis) y `AR15-promedio-simple` (parcial).

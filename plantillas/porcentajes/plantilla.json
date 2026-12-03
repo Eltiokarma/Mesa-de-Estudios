@@ -1,0 +1,23 @@
+{
+  "id": "porcentajes",
+  "titulo": "Tanto por ciento: base, variación, cambios sucesivos, comercio, grupos e IGV",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.porcentajes"
+  ],
+  "temas": [
+    "Tanto por cuanto",
+    "Variación porcentual",
+    "Aumentos y descuentos sucesivos",
+    "Precio de costo, de lista y de venta",
+    "Ganancia y pérdida",
+    "Porcentaje de grupos y tablas de doble entrada",
+    "IGV"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

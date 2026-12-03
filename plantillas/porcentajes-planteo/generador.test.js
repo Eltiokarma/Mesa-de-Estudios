@@ -274,10 +274,8 @@ test('papel.json: cada respuesta se recalcula', () => {
   assert.equal(recalcular({ _datos: { tipo: 'doble-entrada', sub: 'carroll', N: 360, a: [5, 12], b: [1, 3], c: [5, 18] } }), 160); assert.equal(r.p6, '160.');
   // p7: extracciones sucesivas.
   assert.ok(cerca(recalcular({ _datos: { tipo: 'extracciones', sub: 'sucesivas', V: 64, f: [1, 4], n: 3 } }), 27)); assert.equal(r.p7, '27 L.');
-  // p8: afín.
-  assert.ok(cerca(recalcular({ _datos: { tipo: 'afin', t1: 2, C1: 70, t2: 5, C2: 145, t3: 8 } }), 220)); assert.equal(r.p8, 'S/ 220.');
-  // p9: parejas.
-  assert.equal(recalcular({ _datos: { tipo: 'llegadas', sub: 'parejas', a: 3, b: 2, k: 8, c: 5, d: 3 } }), 80); assert.equal(r.p9, '80 personas.');
+  // p8 (afín) y p9 (parejas) salieron del papel el 3 dic (etapa 14): no eran de ninguna de sus tres unidades.
+  assert.ok(!r.p8 && !r.p9);
   // p10: (A ∪ C) ∩ B con A ⊂ B y B ∩ C = ∅.
   const m = mundo([['sub', 'A', 'B'], ['disj', 'B', 'C']]);
   assert.ok(igualSet(evaluaTexto('(A ∪ C) ∩ B', m), evaluaTexto('A', m))); assert.equal(r.p10, 'A.');

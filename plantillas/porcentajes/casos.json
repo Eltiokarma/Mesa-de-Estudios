@@ -1,0 +1,297 @@
+{
+  "plantilla": "porcentajes",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve. Auditoría (3 dic): tres casos cambiaron de entrada al dar a cada cosa precios creíbles (variacion, antes y total); se rehicieron aparte con fracciones exactas: 30 %, S/ 50 y S/ 472.",
+  "verificacion": "Etapa 14 (3 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e14/aritmetica/casos.py, Python con fracciones exactas y fuerza bruta donde se puede). 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "base"
+      },
+      "entrada": {
+        "idea": "base",
+        "tipo": "parte",
+        "B": 450,
+        "p": 40
+      },
+      "esperado": {
+        "respuesta": 180
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "base"
+      },
+      "entrada": {
+        "idea": "base",
+        "tipo": "resto",
+        "B": 1200,
+        "p1": 30,
+        "p2": 10
+      },
+      "esperado": {
+        "respuesta": 756
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "base"
+      },
+      "entrada": {
+        "idea": "base",
+        "tipo": "base",
+        "A": 72,
+        "p": 75
+      },
+      "esperado": {
+        "respuesta": 96
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "variacion"
+      },
+      "entrada": {
+        "idea": "variacion",
+        "tipo": "variacion",
+        "P0": 10,
+        "P1": 13
+      },
+      "esperado": {
+        "respuesta": 30
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "variacion"
+      },
+      "entrada": {
+        "idea": "variacion",
+        "tipo": "al-reves",
+        "a": 1440,
+        "b": 1200
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "idea": "variacion"
+      },
+      "entrada": {
+        "idea": "variacion",
+        "tipo": "antes",
+        "P1": 30,
+        "c": -40
+      },
+      "esperado": {
+        "respuesta": 50
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "sucesivos"
+      },
+      "entrada": {
+        "idea": "sucesivos",
+        "tipo": "final",
+        "P0": 3000,
+        "c1": 10,
+        "c2": 30
+      },
+      "esperado": {
+        "respuesta": 4290
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "sucesivos"
+      },
+      "entrada": {
+        "idea": "sucesivos",
+        "tipo": "area",
+        "ca": -30,
+        "cb": 40
+      },
+      "esperado": {
+        "respuesta": 98
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "sucesivos"
+      },
+      "entrada": {
+        "idea": "sucesivos",
+        "tipo": "unico",
+        "d1": 40,
+        "d2": 25
+      },
+      "esperado": {
+        "respuesta": 55
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "costo-venta"
+      },
+      "entrada": {
+        "idea": "costo-venta",
+        "tipo": "ganancia",
+        "Pc": 40,
+        "Pv": 44,
+        "sobre": "costo"
+      },
+      "esperado": {
+        "respuesta": 10
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "costo-venta"
+      },
+      "entrada": {
+        "idea": "costo-venta",
+        "tipo": "unidad",
+        "n": 60,
+        "c": 5,
+        "e": 20,
+        "k": 10,
+        "g": 25
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "costo-venta"
+      },
+      "entrada": {
+        "idea": "costo-venta",
+        "tipo": "lista",
+        "Pc": 100,
+        "g": 50,
+        "d": 20
+      },
+      "esperado": {
+        "respuesta": 187.5
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "grupos"
+      },
+      "entrada": {
+        "idea": "grupos",
+        "tipo": "tabla",
+        "m": [
+          [
+            4,
+            22
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "f": 0,
+        "c": 0
+      },
+      "esperado": {
+        "respuesta": 16
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "grupos"
+      },
+      "entrada": {
+        "idea": "grupos",
+        "tipo": "global",
+        "n1": 100,
+        "p1": 20,
+        "n2": 150,
+        "p2": 50
+      },
+      "esperado": {
+        "respuesta": 38
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "idea": "grupos"
+      },
+      "entrada": {
+        "idea": "grupos",
+        "tipo": "tamano",
+        "n1": 30,
+        "p1": 20,
+        "p2": 80,
+        "pg": 35
+      },
+      "esperado": {
+        "respuesta": 10
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "igv"
+      },
+      "entrada": {
+        "idea": "igv",
+        "tipo": "lista-igv",
+        "PL": 590,
+        "d": 20
+      },
+      "esperado": {
+        "respuesta": 72
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "igv"
+      },
+      "entrada": {
+        "idea": "igv",
+        "tipo": "igv",
+        "T": 708
+      },
+      "esperado": {
+        "respuesta": 108
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "igv"
+      },
+      "entrada": {
+        "idea": "igv",
+        "tipo": "total",
+        "V": 400
+      },
+      "esperado": {
+        "respuesta": 472
+      }
+    }
+  ]
+}

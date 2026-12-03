@@ -1,0 +1,118 @@
+{
+  "titulo": "Tanto por ciento: base, variación, cambios sucesivos, comercio, grupos e IGV: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Armado desde el generador del módulo con una semilla por problema (gen.generar(«papel-<idea>-<n>», { idea })), para que cada idea de la unidad tenga papel (auditoría, 3 dic 2026). herramientas/papel-generador.js no elige por idea, así que no lo regenera.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En un vivero hay 360 plantones de queñua, y el 60 % ya está listo para sembrar. ¿Cuántos plantones están listos? Datos: p % de B = p/100 × B. Alternativas: A) 6 plantones   B) 60 plantones   C) 144 plantones   D) 216 plantones   E) 2160 plantones",
+      "respuesta": "D) 216 plantones",
+      "pasos": [
+        "La base es 360.",
+        "60/100 × 360 = 216.",
+        "Respuesta: 216 plantones."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El pasaje de bus a Cusco costaba S/ 50 y ahora cuesta S/ 60. ¿En qué porcentaje subió su precio? Datos: variación = (ahora − antes) ÷ antes × 100. Alternativas: A) 10 %   B) 120 %   C) 16,7 %   D) 20 %",
+      "respuesta": "D) 20 %",
+      "pasos": [
+        "Cambió S/ 10 sobre S/ 50.",
+        "10 ÷ 50 × 100 = 20.",
+        "Respuesta: 20 %."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "El valor de venta de unos audífonos es S/ 250. ¿Cuánto es el total de la boleta, con el IGV del 18 %? Datos: IGV = 18 % del valor de venta. Alternativas: A) S/ 205   B) S/ 295   C) S/ 304,88   D) S/ 268   E) S/ 45",
+      "respuesta": "B) S/ 295",
+      "pasos": [
+        "Total: 250 × 1,18 = 295.",
+        "Respuesta: S/ 295."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una laptop cuesta S/ 3000. Primero su precio sube 40 % y después sube 10 %. ¿Cuánto cuesta al final? Datos: Subir p %: × (1 + p/100). Bajar p %: × (1 − p/100). Cambios sucesivos: los factores se multiplican. Alternativas: A) S/ 4620   B) S/ 4500   C) S/ 3300   D) S/ 4200",
+      "respuesta": "A) S/ 4620",
+      "pasos": [
+        "Los factores se multiplican: 1,4 × 1,1.",
+        "3000 × 1,4 × 1,1 = 4620.",
+        "Respuesta: S/ 4620."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una tienda compró un par de zapatillas a S/ 150 y lo vendió a S/ 210. ¿Qué porcentaje del precio de costo es la ganancia? Datos: ganancia = precio de venta − precio de costo. Alternativas: A) 140 %   B) 60 %   C) 28,6 %   D) 40 %",
+      "respuesta": "D) 40 %",
+      "pasos": [
+        "Ganancia: 210 − 150 = 60.",
+        "60 ÷ 150 × 100 = 40.",
+        "Respuesta: 40 %."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un colegio tiene 20 alumnos en el turno mañana y 80 en el turno tarde. Participa en el coro el 25 % de la mañana y el 10 % de la tarde. ¿Qué porcentaje de todo el colegio participa en el coro? Datos: Porcentaje de dos grupos juntos = (parte 1 + parte 2) ÷ (base 1 + base 2) × 100. Alternativas: A) 10 %   B) 35 %   C) 13 %   D) 17,5 %",
+      "respuesta": "C) 13 %",
+      "pasos": [
+        "En el coro: 5 + 8 = 13.",
+        "13 ÷ 100 × 100 = 13.",
+        "Respuesta: 13 %."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un comerciante compra 60 mangos a S/ 5 cada uno y paga S/ 80 de transporte. Llegan 10 malogrados. ¿A cuánto debe vender cada mango bueno para ganar el 30 % del costo total? Datos: ganancia = precio de venta − precio de costo. Alternativas: A) S/ 8,23   B) S/ 7,80   C) S/ 10,86   D) S/ 9,88   E) S/ 6,50",
+      "respuesta": "D) S/ 9,88",
+      "pasos": [
+        "Costo total: 60 × 5 + 80 = 380.",
+        "Con ganancia: 380 × 1,3 = 494.",
+        "Entre los 50 buenos: 9,88.",
+        "Respuesta: S/ 9,88."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En un taller de robótica, 21 varones aprobaron y 15 desaprobaron; 30 mujeres aprobaron y 5 desaprobaron. ¿Qué porcentaje de los que desaprobaron son mujeres? Datos: En «qué porcentaje de los que…», la base son los que cumplen eso. Alternativas: A) 14,3 %   B) 28,2 %   C) 25 %   D) 7 %",
+      "respuesta": "C) 25 %",
+      "pasos": [
+        "Los que desaprobaron: 15 + 5 = 20.",
+        "5 ÷ 20 × 100 = 25.",
+        "Respuesta: 25 %."
+      ]
+    },
+    {
+      "id": "p9",
+      "nivel": "avanzado",
+      "enunciado": "La familia de Carla ahorró S/ 1200 para el colegio. Gasta el 10 % en la matrícula y el 50 % de lo que le queda en útiles. ¿Cuánto dinero le queda? Datos: p % de B = p/100 × B. Lo que queda tras quitar el p % es el (100 − p) %. Alternativas: A) S/ 480   B) S/ 660   C) S/ 1080   D) S/ 540",
+      "respuesta": "D) S/ 540",
+      "pasos": [
+        "Tras la matrícula: 1200 × 0,9 = 1080.",
+        "Tras los útiles: 1080 × 0,5 = 540.",
+        "Respuesta: S/ 540."
+      ]
+    },
+    {
+      "id": "p10",
+      "nivel": "avanzado",
+      "enunciado": "Un horno tiene un precio de lista de S/ 944, con el IGV del 18 % incluido, y una rebaja del 25 %. ¿Cuánto IGV se paga? Datos: IGV = 18 % del valor de venta. precio de venta = precio de lista × (1 − rebaja/100). Alternativas: A) S/ 108   B) S/ 144   C) S/ 104,50   D) S/ 127,44   E) S/ 600",
+      "respuesta": "A) S/ 108",
+      "pasos": [
+        "Con la rebaja: 944 × 0,75 = 708.",
+        "Valor: 708 ÷ 1,18 = 600.",
+        "IGV: 708 − 600 = 108.",
+        "Respuesta: S/ 108."
+      ]
+    }
+  ]
+}

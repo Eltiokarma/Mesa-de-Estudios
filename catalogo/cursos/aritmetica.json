@@ -130,6 +130,7 @@
         "Variación porcentual",
         "Precio de costo, de lista y de venta",
         "Ganancia y pérdida",
+        "Porcentaje de grupos y tablas de doble entrada",
         "IGV"
       ],
       "universidades": {
@@ -146,8 +147,9 @@
       },
       "potencial_visual": "medio",
       "grado": 3,
-      "requiere": ["aritmetica.razones-y-proporciones"],
+      "requiere": ["aritmetica.magnitudes-proporcionales"],
       "plantillas": [
+        "porcentajes",
         "porcentajes-sucesivos",
         "porcentajes-planteo"
       ],
