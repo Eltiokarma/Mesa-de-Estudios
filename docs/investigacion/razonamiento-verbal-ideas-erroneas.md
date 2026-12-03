@@ -300,6 +300,24 @@ Agregados en la etapa 11 (2 dic 2026) para la unidad «Eliminación de oraciones
 | RVE7 | **De dos oraciones que chocan, se quita la que el resto del texto confirma.** | «Las heladas no dañaron las plantas» contra «El frío quemó casi toda la siembra»: se quita la primera. | Sin estudio encontrado; vecino de RV31. | Hipótesis (ligada a RV31) | — |
 | RVE8 | **Se quita una excepción porque parece contradecir la regla general.** | «Los diccionarios no se prestan: solo se leen en la sala» se elimina en un aviso de préstamos. | El encargo 3 (BV07, Terao e Ishii 2020) trae el mismo ejemplo para resumen: se conserva la lista y se elimina la condición. Transferencia sin dato de eliminación. | Hipótesis (ligada a RV30) | — |
 
+### El texto y sus tipos (códigos RVT, etapa 12)
+
+Agregados en la etapa 12 (3 dic 2026) para la unidad «El texto y sus tipos» (`contenido/teoria/razonamiento-verbal/tipologia-textual.js`, propuesta en `docs/etapa12/propuesta-verbal.md`) y su práctica (`plantillas/tipos-de-texto/`). Llevan prefijo propio (RVT); se usan junto con RV6, RV7, RV13, RV14, RV33, RV34, RV41, RV42, RV49, RV50, RV57 y RV58. El encargo 3 deja esta unidad como **vacío explícito** (no hay estudio que mida «todo texto con fechas es narrativo»): los once son hipótesis, salidas de la investigación breve de la etapa 12 (T-ETI, T-PUR; diseño propio de ChatGPT) y de las predicciones de la unidad.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVT1 | **Se juzga si un escrito es texto por su largo.** | «OCUPADO» en la puerta de un baño: «no es texto, tiene una sola palabra». | Sin estudio encontrado. | Hipótesis | — |
+| RVT2 | **Se da por texto una serie de oraciones bien escritas que no tratan de lo mismo.** | «El sábado es un día. Las tuberías son de plástico. Los baldes tienen asa.»: «sí es texto, todo está bien escrito». | Sin estudio encontrado; vecino de RV9. | Hipótesis | — |
+| RVT3 | **Se exigen conectores para que haya texto.** | Un aviso de dos oraciones sin conectores: «no es texto, no lleva conectores». | Sin estudio encontrado. | Hipótesis | — |
+| RVT4 | **Se exige que el escrito diga quién, a quién y cuándo, aunque su lugar ya lo diga.** | «Hoy atendemos hasta las cuatro», en la puerta de la posta: «no se sabe quién lo dice». | Sin estudio encontrado; reverso de RV49. | Hipótesis (ligada a RV49) | — |
+| RVT5 | **Se toman por sueltas oraciones que sí tratan de lo mismo.** | Un aviso cuyas oraciones no repiten palabras, pero hablan del mismo corte de agua. | Sin estudio encontrado. | Hipótesis | — |
+| RVT6 | **Se decide el tipo por el tema** (una persona: narrativo; la ciencia: expositivo). | Un texto que describe a una abuela, rasgo por rasgo: «narrativo, habla de una persona». | La investigación de la etapa 12 lo propone como T-ETI (diseño propio). | Hipótesis (ligada a RV41) | — |
+| RVT7 | **Se confunde mostrar cómo es algo concreto (descriptivo) con explicar un tema (expositivo).** | La descripción de una planta nueva para reconocerla: «expositivo, es científico». | Sin estudio encontrado. | Hipótesis | — |
+| RVT8 | **Se decide el tipo por la secuencia que ocupa más oraciones.** | Un relato con dos oraciones que describen el paisaje: «descriptivo». | La investigación de la etapa 12 lo propone como T-PUR (diseño propio). | Hipótesis (ligada a RV57) | — |
+| RVT9 | **Se fija el nivel de una pregunta por lo difícil que parece o porque empieza con «por qué».** | «¿Por qué cambia la hora de entrada?», con la respuesta escrita: «crítica» o «inferencial». | Sin estudio encontrado. | Hipótesis | — |
+| RVT10 | **Se confunde deducir con juzgar** (una pregunta crítica se toma por inferencial, o al revés). | «¿Tienen razón los vecinos que temen?»: «inferencial». | Sin estudio encontrado. | Hipótesis | — |
+| RVT11 | **Se decide el tipo por palabras sueltas** (adjetivos: descriptivo; verbos en pasado: narrativo). | Un texto que propone algo y usa muchos adjetivos: «descriptivo». | Sin estudio encontrado; vecino de RV41. | Hipótesis (ligada a RV41) | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:

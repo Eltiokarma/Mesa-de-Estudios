@@ -1,0 +1,21 @@
+{
+  "id": "tipos-de-texto",
+  "titulo": "El texto y sus tipos: qué es un texto, el propósito, tomar partido, la secuencia que organiza y los niveles de lectura",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.tipologia-textual"
+  ],
+  "temas": [
+    "Texto y normas de textualidad",
+    "Textos expositivos",
+    "Textos narrativos y descriptivos",
+    "Textos argumentativos",
+    "Niveles de comprensión lectora"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -1,0 +1,225 @@
+{
+ "descripcion": "Casos de plantillas/tipos-de-texto (etapa 12, 3 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js), no del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "normas-textualidad",
+   "entrada": {
+    "tipo": "textualidad",
+    "item": "padres"
+   },
+   "esperado": {
+    "texto": "No: sus oraciones no tratan de lo mismo"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "proposito",
+   "entrada": {
+    "tipo": "tipo-examen",
+    "item": "deporte"
+   },
+   "esperado": {
+    "texto": "la defensa de dar más horas de deporte"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "explicar-o-defender",
+   "entrada": {
+    "tipo": "partido",
+    "item": "recreo"
+   },
+   "esperado": {
+    "texto": "En la 1"
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "tipo-dominante",
+   "entrada": {
+    "tipo": "dominante",
+    "item": "lancha"
+   },
+   "esperado": {
+    "texto": "Narrativo"
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "niveles",
+   "entrada": {
+    "tipo": "nivel-examen",
+    "item": "comedor"
+   },
+   "esperado": {
+    "texto": "¿Cuánto paga en una semana un alumno de segundo?"
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "normas-textualidad",
+   "entrada": {
+    "tipo": "textualidad",
+    "item": "venta"
+   },
+   "esperado": {
+    "texto": "Sí: en su lugar se entiende completo"
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "proposito",
+   "entrada": {
+    "tipo": "tipo-examen",
+    "item": "poncho"
+   },
+   "esperado": {
+    "texto": "la descripción del poncho del abuelo"
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "explicar-o-defender",
+   "entrada": {
+    "tipo": "partido",
+    "item": "truchas"
+   },
+   "esperado": {
+    "texto": "Ninguna"
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "tipo-dominante",
+   "entrada": {
+    "tipo": "dominante",
+    "item": "trucha"
+   },
+   "esperado": {
+    "texto": "Expositivo"
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "niveles",
+   "entrada": {
+    "tipo": "nivel-examen",
+    "item": "comedor"
+   },
+   "esperado": {
+    "texto": "¿Cuánto paga en una semana un alumno de segundo?"
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "normas-textualidad",
+   "entrada": {
+    "tipo": "textualidad-examen",
+    "item": "julio"
+   },
+   "esperado": {
+    "texto": "No: falta saber quién, para quién o cuándo"
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "proposito",
+   "entrada": {
+    "tipo": "tipo-examen",
+    "item": "nevados"
+   },
+   "esperado": {
+    "texto": "una explicación de qué es un nevado"
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "explicar-o-defender",
+   "entrada": {
+    "tipo": "partido-examen",
+    "item": "pututo"
+   },
+   "esperado": {
+    "texto": "Ninguna"
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "tipo-dominante",
+   "entrada": {
+    "tipo": "dominante-examen",
+    "item": "cancha"
+   },
+   "esperado": {
+    "texto": "la defensa de poner pasto sintético en la cancha"
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "niveles",
+   "entrada": {
+    "tipo": "nivel",
+    "item": "lentes"
+   },
+   "esperado": {
+    "texto": "¿Es buena idea revisar la vista en la posta del barrio?"
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "normas-textualidad",
+   "entrada": {
+    "tipo": "textualidad",
+    "item": "padres"
+   },
+   "esperado": {
+    "texto": "No: sus oraciones no tratan de lo mismo"
+   }
+  },
+  {
+   "semilla": "caso-16",
+   "idea": "proposito",
+   "entrada": {
+    "tipo": "tipo-examen",
+    "item": "deporte"
+   },
+   "esperado": {
+    "texto": "la defensa de dar más horas de deporte"
+   }
+  },
+  {
+   "semilla": "caso-17",
+   "idea": "explicar-o-defender",
+   "entrada": {
+    "tipo": "partido",
+    "item": "truchas"
+   },
+   "esperado": {
+    "texto": "Ninguna"
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "tipo-dominante",
+   "entrada": {
+    "tipo": "dominante-examen",
+    "item": "apagon"
+   },
+   "esperado": {
+    "texto": "el relato de una noche sin luz en el barrio"
+   }
+  },
+  {
+   "semilla": "caso-19",
+   "idea": "niveles",
+   "entrada": {
+    "tipo": "nivel",
+    "item": "lentes"
+   },
+   "esperado": {
+    "texto": "¿Es buena idea revisar la vista en la posta del barrio?"
+   }
+  }
+ ]
+}

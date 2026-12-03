@@ -5,6 +5,7 @@
   "unidades": [
     "razonamiento-verbal.tipologia-textual"
   ],
+  "rehacer": ["razonamiento-verbal.tipologia-textual"],
   "estado": "borrador",
   "version": "0.1.0",
   "banco": "../../contenido/razonamiento-verbal/indice-tipologia-textual.json",

@@ -1,0 +1,79 @@
+{
+  "titulo": "El texto y sus tipos: qué es un texto, el propósito, tomar partido, la secuencia que organiza y los niveles de lectura: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Aviso a los padres. Puerta de la dirección. De: la dirección. Para: los padres de familia. 1. El cóndor vuela sobre los Andes. 2. La pizarra del aula es verde. 3. Mi abuela teje chompas. ¿Este escrito funciona como texto? ¿Por qué? Datos: Un texto: sus oraciones forman un todo, tiene un propósito y se entiende en su situación. Situación: quién lo escribe, para quién, dónde y cuándo; el lugar donde está puede decirlo. Alternativas: A) Sí: en su lugar se entiende completo   B) Sí: todas sus oraciones están bien escritas   C) No: sus oraciones no tratan de lo mismo   D) No: falta saber quién, para quién o cuándo   E) No: no lleva ningún conector",
+      "respuesta": "C) No: sus oraciones no tratan de lo mismo",
+      "pasos": [
+        "No funciona: el cóndor, la pizarra y la abuela no son un mismo asunto."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La quinua. 1. La quinua es un grano andino con mucha proteína. 2. Crece bien en el frío y con poca agua. 3. Antes de cocinarla, se lava para quitarle su sabor amargo. ¿Qué tipo de texto es, según su propósito? Datos: Narrativo: cuenta sucesos en el orden en que pasan. Descriptivo: muestra cómo es algo concreto, rasgo por rasgo. Expositivo: informa o explica un tema: qué es, cómo funciona o por qué ocurre. Argumentativo: el autor defiende una postura: propone, pide o valora algo. Alternativas: A) Narrativo   B) Descriptivo   C) Expositivo   D) Argumentativo",
+      "respuesta": "C) Expositivo",
+      "pasos": [
+        "El texto explica qué es la quinua y cómo se prepara, sin proponer ni pedir nada: es expositivo."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Las truchas del lago. 1. Las truchas llegaron al lago Titicaca hace muchos años. 2. Se crían en jaulas que flotan cerca de la orilla. 3. Muchos pescadores dicen que son más fáciles de vender que el carachi. ¿En qué oración toma partido el autor? Datos: Toma partido el autor que propone, pide o valora algo con sus propias palabras. Argumentativo: el autor toma partido y lo demás lo apoya. Expositivo: informa o explica, sin tomar partido. Alternativas: A) En la 1   B) En la 2   C) En la 3   D) Ninguna",
+      "respuesta": "D) Ninguna",
+      "pasos": [
+        "Ninguna oración propone, pide ni valora algo: el texto explica, aunque use causas, cifras u opiniones de otros."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La lancha del tío. 1. Al amanecer, Mario subió a la lancha de su tío. 2. El lago estaba quieto y brillaba como un vidrio. 3. Navegaron hasta la isla y volvieron con la red llena. ¿Qué tipo de texto domina? Datos: Narrativo: cuenta sucesos en el orden en que pasan. Descriptivo: muestra cómo es algo concreto, rasgo por rasgo. Expositivo: informa o explica un tema: qué es, cómo funciona o por qué ocurre. Argumentativo: el autor defiende una postura: propone, pide o valora algo. Secuencia: trozo de un texto que cuenta, describe, explica o argumenta. El tipo lo da la que organiza a las demás. Alternativas: A) Narrativo   B) Descriptivo   C) Expositivo   D) Argumentativo",
+      "respuesta": "A) Narrativo",
+      "pasos": [
+        "El texto cuenta, en orden, el viaje de Mario en la lancha de su tío: es narrativo."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La campaña de lentes. 1. El 20 de junio, un grupo de oculistas revisará gratis la vista de los escolares. 2. Atenderán de nueve a una, en el patio de la posta. 3. Quien necesite lentes los recibirá a mitad de precio. ¿Cuál de estas preguntas es de nivel crítico? Datos: Literal: la respuesta está escrita en el texto. Inferencial: la respuesta no está escrita; se deduce uniendo partes del texto. Crítico: la pregunta pide juzgar el texto o lo que dice, con razones. Alternativas: A) ¿Qué día vendrán los oculistas?   B) ¿Cuánto pagará por unos lentes de 80 soles quien los necesite?   C) ¿Es buena idea revisar la vista en la posta del barrio?   D) ¿Dónde atenderán los oculistas?",
+      "respuesta": "C) ¿Es buena idea revisar la vista en la posta del barrio?",
+      "pasos": [
+        "Pide juzgar si conviene revisar así la vista de los escolares, con razones: el texto no lo decide. Es crítica."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Más horas de deporte. 1. Los colegios tendrían que dar tres horas de deporte por semana. 2. Con dos horas, muchos alumnos casi no se mueven. 3. El deporte ayuda a dormir mejor y a concentrarse. El texto es, fundamentalmente, Datos: Narrativo: cuenta sucesos en el orden en que pasan. Descriptivo: muestra cómo es algo concreto, rasgo por rasgo. Expositivo: informa o explica un tema: qué es, cómo funciona o por qué ocurre. Argumentativo: el autor defiende una postura: propone, pide o valora algo. Alternativas: A) una queja contra los profesores de deporte   B) la descripción de la cancha del colegio   C) la defensa de dar más horas de deporte   D) el relato de una semana con solo dos horas de deporte   E) una explicación de cómo se juega vóley",
+      "respuesta": "C) la defensa de dar más horas de deporte",
+      "pasos": [
+        "La 1 propone algo («tendrían que») y lo demás la apoya: defiende que se den más horas de deporte: es argumentativo."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. El agua del bebedero. 1. El bebedero del patio funciona desde hace un mes. 2. Algunos padres dicen que el agua sabe a cloro. 3. La dirección debe revisarla cada semana. 4. Así, todos sabríamos que es segura. ¿En qué oración toma partido el autor? Datos: Toma partido el autor que propone, pide o valora algo con sus propias palabras. Argumentativo: el autor toma partido y lo demás lo apoya. Expositivo: informa o explica, sin tomar partido. Alternativas: A) En la 1   B) En la 2   C) En la 3   D) En la 4   E) Ninguna",
+      "respuesta": "C) En la 3",
+      "pasos": [
+        "La 3 toma partido: «debe» es del autor y propone o pide algo; las demás informan o lo apoyan."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. La carrera de bicicletas. 1. El domingo habrá una carrera de bicicletas alrededor de la plaza. 2. Pueden correr niños y jóvenes de diez a diecisiete años. 3. Cada vuelta mide un kilómetro, y la carrera es de cinco vueltas. 4. Los ganadores recibirán medallas y una bicicleta nueva. ¿Cuál de estas preguntas es de nivel literal? Datos: Literal: la respuesta está escrita en el texto. Inferencial: la respuesta no está escrita; se deduce uniendo partes del texto. Crítico: la pregunta pide juzgar el texto o lo que dice, con razones. Alternativas: A) ¿Es un buen premio una bicicleta nueva?   B) ¿Puede correr un joven de dieciocho años?   C) ¿Cuántos kilómetros recorre cada corredor?   D) ¿Es seguro correr alrededor de la plaza?   E) ¿Qué día se hará la carrera de bicicletas?",
+      "respuesta": "E) ¿Qué día se hará la carrera de bicicletas?",
+      "pasos": [
+        "La respuesta está escrita en la 1: «El domingo». Es literal."
+      ]
+    }
+  ]
+}

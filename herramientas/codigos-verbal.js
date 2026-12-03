@@ -25,7 +25,8 @@ function construir(md = fs.readFileSync(INFORME, 'utf8')) {
   // Desde la etapa 9, RVKn (los de «Cohesión y coherencia», después de los RVC).
   // Desde la etapa 10, RVPn (los de «Plan de redacción», después de los RVK).
   // Desde la etapa 11, RVEn (los de «Eliminación de oraciones», después de los RVP).
-  const filas = [...md.matchAll(/^\| (RV[DASCKPE]?\d+) \|(.*)\|\s*$/gm)];
+  // Desde la etapa 12, RVTn (los de «El texto y sus tipos», después de los RVE).
+  const filas = [...md.matchAll(/^\| (RV[DASCKPET]?\d+) \|(.*)\|\s*$/gm)];
   const out = {};
   for (const [, id, resto] of filas) {
     const celdas = resto.split(' | ').map(x => x.trim());
@@ -36,7 +37,7 @@ function construir(md = fs.readFileSync(INFORME, 'utf8')) {
     const nombre = (negrita ? negrita[1] : idea).replace(/\.$/, '').trim();
     out[id] = { nombre, respaldo: normalizarRespaldo(resp), por_verificar: /por verificar/i.test(resp) };
   }
-  const clave = k => (k.startsWith('RVD') ? 10000 : k.startsWith('RVA') ? 20000 : k.startsWith('RVS') ? 30000 : k.startsWith('RVC') ? 40000 : k.startsWith('RVK') ? 50000 : k.startsWith('RVP') ? 60000 : k.startsWith('RVE') ? 70000 : 0) + Number(k.replace(/^RV[DASCKPE]?/, ''));
+  const clave = k => (k.startsWith('RVD') ? 10000 : k.startsWith('RVA') ? 20000 : k.startsWith('RVS') ? 30000 : k.startsWith('RVC') ? 40000 : k.startsWith('RVK') ? 50000 : k.startsWith('RVP') ? 60000 : k.startsWith('RVE') ? 70000 : k.startsWith('RVT') ? 80000 : 0) + Number(k.replace(/^RV[DASCKPET]?/, ''));
   const orden = Object.keys(out).sort((a, b) => clave(a) - clave(b));
   return Object.fromEntries(orden.map(k => [k, out[k]]));
 }

@@ -693,5 +693,60 @@
   "nombre": "Se quita una excepción porque parece contradecir la regla general",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVT1": {
+  "nombre": "Se juzga si un escrito es texto por su largo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT2": {
+  "nombre": "Se da por texto una serie de oraciones bien escritas que no tratan de lo mismo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT3": {
+  "nombre": "Se exigen conectores para que haya texto",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT4": {
+  "nombre": "Se exige que el escrito diga quién, a quién y cuándo, aunque su lugar ya lo diga",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT5": {
+  "nombre": "Se toman por sueltas oraciones que sí tratan de lo mismo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT6": {
+  "nombre": "Se decide el tipo por el tema",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT7": {
+  "nombre": "Se confunde mostrar cómo es algo concreto (descriptivo) con explicar un tema (expositivo)",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT8": {
+  "nombre": "Se decide el tipo por la secuencia que ocupa más oraciones",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT9": {
+  "nombre": "Se fija el nivel de una pregunta por lo difícil que parece o porque empieza con «por qué»",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT10": {
+  "nombre": "Se confunde deducir con juzgar",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVT11": {
+  "nombre": "Se decide el tipo por palabras sueltas",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }

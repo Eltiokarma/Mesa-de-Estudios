@@ -125,7 +125,7 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["tipologia-textual"],
+      "plantillas": ["tipos-de-texto", "tipologia-textual"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {
