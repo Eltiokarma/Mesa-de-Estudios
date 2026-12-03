@@ -26,9 +26,24 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const api = fabrica(nodo ? require('../../nucleo/azar.js') : root.Azar, nodo ? require('../../nucleo/predicciones.js') : root.Predicciones,
-    nodo ? require('../gases/motor.js') : root.MotorGas);
+    nodo ? require('../gases/motor.js') : (root.MotorGas || cargarMotor(root)));
   if (nodo) module.exports = api;
   else (root.Generadores = root.Generadores || {})[api.id] = api;
+  // En la app, la práctica carga solo este archivo: si el motor de la escena no está (el alumno no pasó antes por la
+  // teoría), se baja aquí mismo, como en fis-dinamica (3 dic).
+  function cargarMotor(r) {
+    const doc = r.document, actual = doc && doc.currentScript;
+    const url = new URL('../gases/motor.js', actual && actual.src ? actual.src : r.location.href).href;
+    const x = new XMLHttpRequest();
+    x.open('GET', url, false);
+    x.send(null);
+    if (x.status !== 200 && x.status !== 0) throw new Error('gases-practica: no se pudo cargar el motor de gases');
+    const s = doc.createElement('script');
+    s.text = `${x.responseText}\n//# sourceURL=${url}`;
+    doc.head.appendChild(s);
+    if (!r.MotorGas) throw new Error('gases-practica: el motor de gases no se registró');
+    return r.MotorGas;
+  }
 })(typeof self !== 'undefined' ? self : this, function (Azar, P, MG) {
   'use strict';
   const ID = 'gases-practica', UNIDAD = 'quimica.gases';
