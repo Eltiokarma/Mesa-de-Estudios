@@ -1,0 +1,23 @@
+{
+  "id": "magnitudes-proporcionales",
+  "titulo": "Magnitudes proporcionales y reparto: directa, inversa, varias, obra y repartos",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.magnitudes-proporcionales"
+  ],
+  "temas": [
+    "Magnitudes directa e inversamente proporcionales",
+    "Gráficas de proporcionalidad",
+    "Magnitud con varias otras y potencias",
+    "Regla de tres simple y compuesta",
+    "Reparto proporcional",
+    "Reparto inverso y compuesto",
+    "Regla de compañía"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

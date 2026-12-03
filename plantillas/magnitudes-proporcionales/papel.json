@@ -1,0 +1,98 @@
+{
+  "titulo": "Magnitudes proporcionales y reparto: directa, inversa, varias, obra y repartos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "6 caños iguales llenan una cisterna de 2000 L en 10 horas. ¿Cuántas horas tardan 5 caños iguales en llenar una de 6000 L? Datos: Las horas son DP a los litros e IP a los caños. Si y es DP a x e IP a z: y × z ÷ x es siempre el mismo número. Alternativas: A) 30 horas   B) 4 horas   C) 12 horas   D) 36 horas   E) 25 horas",
+      "respuesta": "D) 36 horas",
+      "pasos": [
+        "horas × caños ÷ litros no cambia.",
+        "10 × 6000 × 6 ÷ (2000 × 5) = 36.",
+        "Respuesta: 36 horas."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "y es DP a x. Cuando x = 5, y = 10; cuando x = 12, y = m; cuando x = n, y = 16. ¿Cuánto vale m + n? Datos: y es directamente proporcional (DP) a x: y ÷ x es siempre el mismo número, k. Alternativas: A) 56   B) 32   C) 24   D) 28",
+      "respuesta": "B) 32",
+      "pasos": [
+        "k = 10 ÷ 5 = 2.",
+        "m = 2 × 12 = 24; n = 16 ÷ 2 = 8.",
+        "m + n = 32.",
+        "Respuesta: 32."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "7 caños iguales llenan una cisterna en 14 horas. ¿En cuántas horas la llenan 2 caños iguales? Datos: y es inversamente proporcional (IP) a x: x × y es siempre el mismo número, k. Alternativas: A) 49 horas   B) 98 horas   C) 4 horas   D) 19 horas",
+      "respuesta": "A) 49 horas",
+      "pasos": [
+        "Caños × horas no cambia: 7 × 14 = 98.",
+        "98 ÷ 2 = 49.",
+        "Respuesta: 49 horas."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "6 caños iguales llenan una cisterna en 18 horas. ¿En cuántas horas la llenan 4 caños iguales? Datos: y es inversamente proporcional (IP) a x: x × y es siempre el mismo número, k. Alternativas: A) 12 horas   B) 27 horas   C) 108 horas   D) 20 horas",
+      "respuesta": "B) 27 horas",
+      "pasos": [
+        "Caños × horas no cambia: 6 × 18 = 108.",
+        "108 ÷ 4 = 27.",
+        "Respuesta: 27 horas."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "y es IP a x. Cuando x = 2, y = 18; cuando x = 6, y = m; cuando x = n, y = 9. ¿Cuánto vale m + n? Datos: y es inversamente proporcional (IP) a x: x × y es siempre el mismo número, k. Alternativas: A) 4   B) 10   C) 55   D) 36   E) 6",
+      "respuesta": "B) 10",
+      "pasos": [
+        "k = 2 × 18 = 36.",
+        "m = 36 ÷ 6 = 6; n = 36 ÷ 9 = 4.",
+        "m + n = 10.",
+        "Respuesta: 10."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un flete cobra un cargo fijo más un monto por cada km. Cobró S/ 32 por 2 km y S/ 92 por 12 km. Con el mismo cobro, ¿cuánto cobrará por 15 km? Datos: Con un cargo fijo: total = cargo fijo + (lo que cuesta cada unidad) × unidades. Alternativas: A) 122 soles   B) 115 soles   C) 240 soles   D) 110 soles   E) 90 soles",
+      "respuesta": "D) 110 soles",
+      "pasos": [
+        "Cada km: (92 − 32) ÷ (12 − 2) = 6.",
+        "Fijo: 32 − 6 × 2 = 20.",
+        "20 + 6 × 15 = 110.",
+        "Respuesta: 110 soles."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un bus va a 100 km/h y tarda 1 h 20 min en un recorrido. ¿Cuántos minutos tarda en el mismo recorrido a 50 km/h? Datos: y es inversamente proporcional (IP) a x: x × y es siempre el mismo número, k. 1 h = 60 min. Alternativas: A) 160 minutos   B) 80 minutos   C) 40 minutos   D) unos 2,67 minutos   E) 144 minutos",
+      "respuesta": "A) 160 minutos",
+      "pasos": [
+        "1 h 20 min = 80 min.",
+        "100 × 80 ÷ 50 = 160.",
+        "Respuesta: 160 minutos."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "3 caños iguales llenan una cisterna de 3000 L en 6 horas. ¿Cuántas horas tardan 5 caños iguales en llenar una de 4000 L? Datos: Las horas son DP a los litros e IP a los caños. Si y es DP a x e IP a z: y × z ÷ x es siempre el mismo número. Alternativas: A) unos 3,6 horas   B) 8 horas   C) unos 13,33 horas   D) unos 2,7 horas   E) unos 4,8 horas",
+      "respuesta": "E) unos 4,8 horas",
+      "pasos": [
+        "horas × caños ÷ litros no cambia.",
+        "6 × 4000 × 3 ÷ (3000 × 5) = 4,8.",
+        "Respuesta: unos 4,8 horas."
+      ]
+    }
+  ]
+}

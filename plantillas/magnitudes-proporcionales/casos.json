@@ -1,0 +1,333 @@
+{
+  "plantilla": "magnitudes-proporcionales",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 13 (3 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e13/aritmetica/casos.py, Python con fracciones exactas y fuerza bruta donde se puede). 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "directa"
+      },
+      "entrada": {
+        "idea": "directa",
+        "tipo": "afin",
+        "F": 30,
+        "p": 6,
+        "x1": 5,
+        "x2": 9,
+        "x3": 12
+      },
+      "esperado": {
+        "respuesta": 102
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "directa"
+      },
+      "entrada": {
+        "idea": "directa",
+        "tipo": "dp-tabla",
+        "k": 4,
+        "x1": 5,
+        "x2": 11,
+        "y3": 40
+      },
+      "esperado": {
+        "respuesta": 54
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "directa"
+      },
+      "entrada": {
+        "idea": "directa",
+        "tipo": "dp-falta",
+        "k": 3,
+        "x1": 2,
+        "x2": 3
+      },
+      "esperado": {
+        "respuesta": 9
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "inversa"
+      },
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "rapidez",
+        "v1": 45,
+        "h": 1,
+        "mi": 30,
+        "v2": 75
+      },
+      "esperado": {
+        "respuesta": 54
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "inversa"
+      },
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "ip-tabla",
+        "k": 120,
+        "x1": 12,
+        "x2": 8,
+        "y3": 40
+      },
+      "esperado": {
+        "respuesta": 18
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "inversa"
+      },
+      "entrada": {
+        "idea": "inversa",
+        "tipo": "ip-falta",
+        "x1": 6,
+        "y1": 20,
+        "x2": 3
+      },
+      "esperado": {
+        "respuesta": 40
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "varias"
+      },
+      "entrada": {
+        "idea": "varias",
+        "tipo": "abc",
+        "A1": 36,
+        "B1": 4,
+        "C1": 4,
+        "B2": 11,
+        "C2": 1
+      },
+      "esperado": {
+        "respuesta": 1584
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "varias"
+      },
+      "entrada": {
+        "idea": "varias",
+        "tipo": "dos-cambios",
+        "y1": 4,
+        "x1": 4000,
+        "z1": 3,
+        "x2": 3000,
+        "z2": 2
+      },
+      "esperado": {
+        "respuesta": 4.5
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "varias"
+      },
+      "entrada": {
+        "idea": "varias",
+        "tipo": "potencia",
+        "p": 3,
+        "inv": false,
+        "x1": 1,
+        "y1": 16,
+        "x2": 2
+      },
+      "esperado": {
+        "respuesta": 128
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "compuesta"
+      },
+      "entrada": {
+        "idea": "compuesta",
+        "tipo": "mitad",
+        "n": 10,
+        "D": 32,
+        "t": 8,
+        "m": 4,
+        "llegan": false
+      },
+      "esperado": {
+        "respuesta": 48
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "compuesta"
+      },
+      "entrada": {
+        "idea": "compuesta",
+        "tipo": "obra",
+        "n1": 15,
+        "h1": 8,
+        "d1": 10,
+        "L1": 40,
+        "n2": 10,
+        "h2": 6,
+        "L2": 80
+      },
+      "esperado": {
+        "respuesta": 40
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "idea": "compuesta"
+      },
+      "entrada": {
+        "idea": "compuesta",
+        "tipo": "eficiencia",
+        "n1": 13,
+        "d1": 20,
+        "n2": 10,
+        "e": 2,
+        "W": 1
+      },
+      "esperado": {
+        "respuesta": 13
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "reparto"
+      },
+      "entrada": {
+        "idea": "reparto",
+        "tipo": "parte",
+        "ind": [
+          8,
+          3,
+          7
+        ],
+        "T": 720,
+        "j": 0
+      },
+      "esperado": {
+        "respuesta": 320
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "reparto"
+      },
+      "entrada": {
+        "idea": "reparto",
+        "tipo": "iguales",
+        "ind": [
+          7,
+          6,
+          5
+        ],
+        "T": 1800
+      },
+      "esperado": {
+        "respuesta": 100
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "reparto"
+      },
+      "entrada": {
+        "idea": "reparto",
+        "tipo": "diferencia",
+        "ind": [
+          3,
+          2,
+          4
+        ],
+        "D": 50
+      },
+      "esperado": {
+        "respuesta": 225
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "inverso-compuesto"
+      },
+      "entrada": {
+        "idea": "inverso-compuesto",
+        "tipo": "inverso",
+        "ind": [
+          2,
+          1,
+          3
+        ],
+        "T": 330,
+        "j": 1
+      },
+      "esperado": {
+        "respuesta": 180
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "inverso-compuesto"
+      },
+      "entrada": {
+        "idea": "inverso-compuesto",
+        "tipo": "aciertos",
+        "a1": 13,
+        "e1": 4,
+        "a2": 18,
+        "e2": 6,
+        "G": 1800
+      },
+      "esperado": {
+        "respuesta": 936
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "inverso-compuesto"
+      },
+      "entrada": {
+        "idea": "inverso-compuesto",
+        "tipo": "compania",
+        "c1": 8000,
+        "m1": 3,
+        "c2": 6000,
+        "m2": 6,
+        "G": 6000
+      },
+      "esperado": {
+        "respuesta": 2400
+      }
+    }
+  ]
+}

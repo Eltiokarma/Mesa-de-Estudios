@@ -790,3 +790,37 @@ Códigos de `contenido/teoria/aritmetica/razones-y-proporciones.js` y de la prá
 
 Prueba del curso: ari-45 (razones encadenadas con diferencia) a la reserva, con los errores `junta-sin-igualar`, `da-k` y
 `da-otro-numero` (hipótesis).
+
+## Magnitudes proporcionales (3 dic, Etapa 13)
+
+Códigos de `contenido/teoria/aritmetica/magnitudes-proporcionales.js` y de la práctica `plantillas/magnitudes-proporcionales/`
+(propuesta: `docs/etapa13/propuesta-aritmetica.md`). La investigación de ChatGPT
+(`docs/investigacion/etapa13/aritmetica.magnitudes-proporcionales.md`, §3) proponía ADI, PRO, NUM, ORI, UNI, CRE, INV,
+FIJ, TOT, IGR, REC y RED; aquí se usan con los códigos que ya tenía el catálogo cuando son el mismo error (ADI = AR6,
+PRO = AR7, INV = AR8, REC = AR10) y como MP-* los demás. Cada explicación de un distractor dice el valor que da su error, y
+la prueba de la unidad y la del generador lo rehacen desde el error.
+
+| Código | Qué hace el alumno | Respaldo | Fuente o nota |
+| --- | --- | --- | --- |
+| `AR6` | Conserva la resta en vez de la razón o del producto | documentado | CSMS (Hart 1981); Van Dooren, De Bock y Verschaffel 2010 (BR03) |
+| `AR7` | Proporción donde no la hay: dobla lo que crece con el cuadrado o el cubo, o un cobro con cargo fijo | documentado | Van Dooren y otros 2005; De Bock, Verschaffel y Janssens 1998 (áreas y volúmenes) |
+| `AR8` | Trata una relación inversa como directa (o al revés) | hipótesis | Ligada a AR7 |
+| `AR9` | En la compuesta, toma las horas al día como directas a los días, o las olvida | hipótesis | Trampa de San Marcos 2025-I y 2026-II |
+| `AR10` | Hace el reparto inverso como directo, o multiplica por el índice inverso | hipótesis | Trampa de San Marcos 2024-I y 2027-I |
+| `MP-AFIN` | Trata como DP un total con cargo fijo (regla de tres desde un cobro) | hipótesis | Trampa de San Marcos 2025-I (Medicina, p. 32) |
+| `MP-FIJO` | Halla lo que cuesta cada unidad y olvida el cargo fijo, o toma un cobro como el fijo | hipótesis | — |
+| `MP-UNO` | Da el valor por unidad (k, el precio de uno) o el producto fijo en vez de la cantidad pedida | hipótesis | — |
+| `MP-REGLA` | Arma mal la regla de tres: multiplica el dato por el valor nuevo sin dividir entre el de antes | hipótesis | Cierre del auditor (3 dic): da un distractor mayor que la correcta, para que la mayor no sea siempre la buena |
+| `MP-FIJ` | Cambia una magnitud y olvida que otra también cambió (o da el valor de antes) | hipótesis | FIJ de ChatGPT |
+| `MP-POT` | Usa otra potencia (el cuadrado por el cubo) o suma lo que crece cada medida | hipótesis | — |
+| `MP-SOLOUNO` | Usa un solo criterio o un solo cambio cuando hay dos | hipótesis | — |
+| `MP-LOHECHO` | Reparte toda la obra entre los que quedan, sin restar lo ya hecho | hipótesis | Trampa de San Marcos 2022 (p. 33) |
+| `MP-EF` | Olvida la eficiencia o la usa como directa a los días | hipótesis | Trampa de San Marcos 2024-I |
+| `MP-UNI` | Lee 2 h 20 min como 2,20 h, o responde en horas cuando se piden minutos | hipótesis | UNI de ChatGPT |
+| `MP-TOT` | Escala las partes con los índices y no conserva el total | hipótesis | TOT de ChatGPT |
+| `MP-IGUAL` | Reparte en partes iguales aunque el reparto es proporcional | hipótesis | IGR de ChatGPT |
+| `AT-CUAL`, `AT-SUFICIENCIA` | Da otra cantidad del problema; cree que faltan datos | hipótesis | Heredados |
+
+Prueba del curso: ari-46 (obra con gente que se retira a mitad) y ari-47 (reparto DP a aciertos e IP a errores) a la
+reserva, con los errores `da-los-dias-que-faltan`, `no-resta-lo-hecho`, `obreros-como-directa`,
+`solo-el-criterio-directo`, `solo-el-criterio-inverso` y `reparte-en-partes-iguales` (hipótesis).

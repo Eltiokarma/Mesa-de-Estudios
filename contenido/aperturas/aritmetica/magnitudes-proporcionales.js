@@ -1,9 +1,11 @@
 /*
  * Apertura de «Magnitudes proporcionales» (docs/metodo/apertura-pisa.md; criterio en docs/metodo/entrada-pisa.md).
  * Segunda versión (27 nov), escrita desde cero: el choque es propio (la pizza personal y la familiar), no el ejemplo
- * del skill. Lo que el alumno se lleva va en ficha.seLleva. No adelanta la Predice de la idea 1 (12 obreros, 15 días:
- * 9 días) ni la de la idea 2. Colores de la unidad: el ancho va en naranja (c-o, la x de la gráfica de la idea 1) y la
- * pizza que trae, en turquesa (c-i, la y).
+ * del skill. Lo que el alumno se lleva va en ficha.seLleva. No adelanta ninguna Predice de la unidad rehecha (3 dic):
+ * ni la del taxi de la idea 1 (S/ 20: por eso las pizzas miden 18 y 36 cm, no 20 y 40), ni la del tanque de la idea 2 (40 min), ni la del queso de la idea 3 (8 kg: la
+ * pizza crece con el cuadrado porque el grosor no cambia; el queso, con el cubo, y 4 kg es uno de sus distractores).
+ * Colores de la unidad: el ancho va en naranja (c-o, la x de la gráfica de la idea 1) y la pizza que trae, en turquesa
+ * (c-i, la y).
  */
 (function (raiz, def) {
   if (typeof module === 'object' && module.exports) module.exports = def;
@@ -27,9 +29,9 @@
   const R = 56, r = 28;
   const panel = (x0, titulo, n, pie) => {
     const cx = x0 + 130;
-    const chicas = Array.from({ length: n }, (_, i) => unaPizza(cx - 34 + (i % 2) * 68, 232 + Math.floor(i / 2) * 62, r, i === 0 ? '20 cm' : '')).join('');
+    const chicas = Array.from({ length: n }, (_, i) => unaPizza(cx - 34 + (i % 2) * 68, 232 + Math.floor(i / 2) * 62, r, i === 0 ? '18 cm' : '')).join('');
     return `<text x="${cx}" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">${titulo}</text>
-      ${unaPizza(cx, 106, R, '40 cm')}
+      ${unaPizza(cx, 106, R, '36 cm')}
       <text x="${cx}" y="192" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">pesaría lo de</text>
       ${chicas}
       ${pie.map((l, i) => `<text x="${cx}" y="${358 + i * 24}" text-anchor="middle" font-size="21" style="fill:var(--muted)">${l}</text>`).join('')}`;
@@ -44,7 +46,7 @@
     unidad: 'aritmetica.magnitudes-proporcionales',
     titulo: '¿Por qué una pizza el doble de ancha pesa más del doble?',
     parrafos: [
-      ['En una pizzería, la pizza personal mide unos ', ancho('20 cm'), ' de ancho y la familiar, unos ', ancho('40 cm'), '. ',
+      ['En una pizzería, la pizza personal mide unos ', ancho('18 cm'), ' de ancho y la familiar, unos ', ancho('36 cm'), '. ',
         // Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): no hubo pesada; es un
         // cálculo que vale con el mismo grosor y los mismos ingredientes por centímetro cuadrado.
         'Si la masa de las dos tiene el mismo grosor y lleva lo mismo encima en cada pedazo del mismo tamaño, la cuenta dice que la familiar pesaría lo mismo que ',
@@ -60,7 +62,7 @@
     figura: {
       antes: 2,
       svg,
-      alt: 'Dos dibujos con la misma escala. En los dos, una pizza familiar de 40 cm de ancho. Lo que predice la regla de tres: la familiar pesa lo de dos pizzas personales de 20 cm. Lo que se calcula con el mismo grosor: pesaría lo de cuatro personales.',
+      alt: 'Dos dibujos con la misma escala. En los dos, una pizza familiar de 36 cm de ancho. Lo que predice la regla de tres: la familiar pesa lo de dos pizzas personales de 18 cm. Lo que se calcula con el mismo grosor: pesaría lo de cuatro personales.',
     },
     pregunta: 'Un pan de molde el doble de largo, con tajadas del mismo tamaño y grosor, sí da el doble de tajadas. Al agrandarse, ¿en qué se diferencia ese pan de la pizza?',
     ficha: {
@@ -68,15 +70,15 @@
       panelDerecho: 'calculado',
       seLleva: 'La regla de tres solo sirve si las dos cantidades cambian siempre en la misma proporción, directa o inversa; una pizza el doble de ancha trae lo de cuatro, no lo de dos.',
       alcance: 'Sí (cantidad; cambio y relaciones).',
-      choque: 'La regla de tres predice que la pizza de 40 cm trae lo de dos de 20 cm, y en la balanza pesaría lo de cuatro.',
+      choque: 'La regla de tres predice que la pizza de 36 cm trae lo de dos de 18 cm, y en la balanza pesaría lo de cuatro.',
       atajo: 'La regla de tres inversa da media personal, que se descarta a la vista. La fórmula del área del círculo resolvería la cuenta, pero esa es justamente la pregunta del tema: averiguar cómo cambia una cantidad con la otra antes de calcular (aquí, la pizza crece con el cuadrado del ancho).',
       porVerificar: [
-        'Anchos típicos en las pizzerías del Perú: personal de unos 20 cm y familiar de unos 40 cm (varían según la cadena; la familiar suele estar entre 36 y 40 cm).',
+        'Anchos típicos en las pizzerías del Perú: personal de unos 18 a 20 cm y familiar de unos 36 a 40 cm (varían según la cadena); se usan 18 y 36 cm para que el ancho se duplique justo.',
         'Que la familiar pese lo de cuatro personales es cálculo (el área crece con el cuadrado del ancho), no una pesada propia; vale si el grosor de la masa y los ingredientes por centímetro cuadrado son los mismos, y sin contar el borde. Auditoría de fuentes (30 nov, docs/investigacion/verificacion-mundo-2/aperturas.md): el panel pasó a «Lo que se calcula»; duplicar y comprobar no basta para probar proporcionalidad, hace falta que y/x (o xy) se mantenga.',
       ],
       notas: [
         'Tercera pasada (27 nov): sin ecuaciones en la oración ni palabras de doble sentido.',
-        'Doble revisión (27 nov): las cuentas cuadran (al doble de ancho, cuatro veces el área: 40² entre 20² da 4) y la predicción de la regla de tres directa (dos personales) es el error real de linealidad que comete el alumno; la expectativa y lo medido hablan de las mismas dos pizzas. Solo se cambió el arranque de la última oración del párrafo 3, «Por eso», que repetía el «por eso» de la oración anterior; ahora dice «Así que».',
+        'Doble revisión (27 nov): las cuentas cuadran (al doble de ancho, cuatro veces el área: 36² entre 18² da 4) y la predicción de la regla de tres directa (dos personales) es el error real de linealidad que comete el alumno; la expectativa y lo medido hablan de las mismas dos pizzas. Solo se cambió el arranque de la última oración del párrafo 3, «Por eso», que repetía el «por eso» de la oración anterior; ahora dice «Así que».',
         'Segunda versión (27 nov): Gerson rechazó la primera, que era el ejemplo del skill (la talla del niño). Esta busca un hecho propio, que un alumno de 5.º entiende sin saber el tema, y deja una oración para llevarse (seLleva).',
         'La pregunta compara pares (largo del pan y tajadas, ancho de la pizza y pizza) y se puede responder con el párrafo 3: el pan crece solo a lo largo. La clase recoge esa respuesta para presentar la proporcionalidad directa.',
         'Revisión del Escribidor Escribano (27 nov): el título y la figura decían «trae», que no dice de qué; ahora todo habla de lo que pesa, como la balanza del párrafo 1. Se quitó «Quien usa la regla de tres…» (molde) y la pregunta, que decía «¿Qué tiene ese pan que no tiene la pizza?», ahora pide la diferencia al agrandarse y aclara que las tajadas son del mismo tamaño (si no, el pan también podría crecer a lo ancho).',
