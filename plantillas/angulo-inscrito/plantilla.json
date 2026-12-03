@@ -13,5 +13,5 @@
   "casos": "casos.json",
   "pruebas": "motor.test.js",
   "papel": "papel.json",
-  "rehacer": ["geometria.circunferencia"]
+  "rehacer": ["geometria.circunferencia", "geometria.longitud-y-areas-circulares"]
 }

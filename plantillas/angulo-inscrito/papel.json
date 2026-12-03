@@ -110,7 +110,8 @@
       "id": "p9", "unidades": ["geometria.longitud-y-areas-circulares"],
       "nivel": "básico",
       "enunciado": "Una pizza circular tiene 9 cm de radio y se corta una porción en forma de sector de 80°. ¿Cuánto mide el borde curvo de la porción y cuál es su área? Deja π en la respuesta.",
-      "respuesta": "El borde curvo mide 4π cm (unos 12,6 cm) y el área es 18π cm² (unos 56,5 cm²).",
+      "datos": ["Arco de θ grados: ℓ = θ ÷ 360 · 2π · r.", "Sector de θ grados: S = θ ÷ 360 · π · r²."],
+      "respuesta": "El borde curvo mide 4π cm ≈ 12,57 cm, y el área es 18π cm² ≈ 56,55 cm².",
       "pasos": [
         "La porción es 80/360 = 2/9 de la pizza.",
         "Borde curvo (longitud ℓ del arco): 2/9 de la longitud de la circunferencia, 2/9 · 2π · 9 = 4π cm.",
@@ -124,7 +125,8 @@
       "id": "p10", "unidades": ["geometria.longitud-y-areas-circulares"],
       "nivel": "intermedio",
       "enunciado": "Una pista circular tiene 20 m de diámetro. Un corredor recorre por el borde un arco de 72°. ¿Cuántos metros recorre? Deja π en la respuesta.",
-      "respuesta": "4π m (unos 12,6 m).",
+      "datos": ["Arco de θ grados: ℓ = θ ÷ 360 · 2π · r.", "El diámetro es el doble del radio."],
+      "respuesta": "4π m ≈ 12,57 m.",
       "pasos": [
         "El dato es el diámetro: el radio es 20 / 2 = 10 m.",
         "72° es 72/360 = 1/5 de la vuelta. La vuelta completa mide 2π · 10 = 20π m.",

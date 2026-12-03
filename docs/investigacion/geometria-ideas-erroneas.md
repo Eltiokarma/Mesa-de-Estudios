@@ -550,3 +550,43 @@ Tarjeta `er-nuevas` del delegado de Gerson (`docs/etapa9/delegado-mesa.md`): un 
 | `simetria`, idea 1, tipo nuevo (semillas que terminan en 8) | ¿Cuántos ejes de simetría tiene el segmento de extremos A y B (horizontal o vertical), y cuáles son? | «Dos: su mediatriz y la recta que lo contiene» | «Uno: su mediatriz» (**GE-SIM-segmento-un-eje**, BG11) | «Infinitos: toda recta por M» (GE-SIM2) |
 
 Notas: en `poligonos-regulares` las otras incorrectas no tienen código de la idea (las de la idea son de cuentas: GE-REG1 a 4), por eso va GE9; la frase de Neri en «Ahora tú» pasó a «Primero mira si es regular; después, arma el triángulo central.» En `simetria`, las semillas que terminan en 8 dejaron sus tipos de antes (eje x e y = x). Oráculo del caso de congruencia en `congruencia.test.js`.
+
+## Longitud de la circunferencia y áreas circulares (etapa 13, 3 dic 2026)
+
+Códigos de `contenido/teoria/geometria/longitud-y-areas-circulares.js` y de la práctica `geo-areas-circulares`
+(`docs/etapa13/propuesta-geometria.md`). Son **hipótesis** (temario, preguntas de San Marcos clasificadas en la unidad y
+práctica de academia) hasta la medición del piloto. Llevan el prefijo GE-LAC porque GE-CIR ya es de la circunferencia.
+Junto a ellos se usan GE1 y GE4 (documentados) y GE19 (sin estudio).
+
+| Código | Hipótesis (lo que hace el alumno) | Dónde aparece |
+| --- | --- | --- |
+| GE-LAC1 | Toma el radio como diámetro (o al revés) en el borde, o cree que una vuelta avanza el diámetro | Idea 1 |
+| GE-LAC2 | No eleva el radio al cuadrado (o eleva multiplicando por 2), eleva el diámetro, o compara áreas como compara radios | Idea 2, y dentro de otras |
+| GE-LAC3 | Eleva la diferencia de radios, π · (R − r)², o suma el hueco en vez de restarlo (la trampa del ancho como radio) | Ideas 2 y 4 |
+| GE-LAC4 | Da el contorno de un sector sin sus radios, o con un solo radio | Ideas 1 y 3 |
+| GE-LAC5 | En las lúnulas, da los semicírculos chicos o resta al revés; o, sabiendo que valen el triángulo, lo mide mal (sin dividir entre 2, o solo la mitad) | Idea 5 |
+| GE-LAC6 | Da la cuerda por el arco, o el resto de la vuelta por el ángulo | Idea 3 |
+| GE-LAC7 | Da el círculo grande entero sin restar el chico | Idea 4 |
+| GE-LAC8 | Da una pieza en vez de la región: el sector entero, el triángulo, la figura sin restar | Ideas 3, 4 y 5 |
+
+## Razonamiento con figuras (etapa 14, 3 dic 2026)
+
+Códigos de `contenido/teoria/geometria/razonamiento-con-figuras.js` y de la práctica `geo-razona-figuras`
+(`docs/etapa14/propuesta-geometria.md`). Son **hipótesis** (temario, preguntas de San Marcos clasificadas en la unidad,
+práctica de academia y el informe de `docs/investigacion/etapa14/geometria.razonamiento-con-figuras.md`, sin verificar)
+hasta la medición del piloto. Junto a ellos se usan GE4 y GE13 (documentados) y GE5 (parcial).
+
+| Código | Hipótesis (lo que hace el alumno) | Dónde aparece |
+| --- | --- | --- |
+| GE-RCF1 | Cuenta los lados de las uniones como borde, o quita uno solo por unión (cada unión esconde dos) | Idea 1 |
+| GE-RCF2 | Toma el borde de una figura con muesca o hueco como el del rectángulo que la encierra, o da medio borde | Idea 1 |
+| GE-RCF3 | Se corre un lugar en una serie o un conteo: el resto 0, «la 1.ª no cuenta», un ciclo de más | Ideas 2 y 4 |
+| GE-RCF4 | Sigue un solo ciclo cuando la figura tiene dos rasgos con ciclos distintos | Idea 2 |
+| GE-RCF5 | Junta dos ciclos sumándolos o multiplicándolos en vez de buscar su mcm | Idea 2 |
+| GE-RCF6 | En una analogía o una distribución, copia la figura o el número de al lado en vez de aplicar el cambio | Ideas 2 y 3 |
+| GE-RCF7 | Toma una regla que cumple en una sola figura (o ninguna) sin probarla en todas | Idea 3 |
+| GE-RCF8 | Despeja mal el número que falta: cambia el signo, no divide o lee la regla con otro paréntesis | Idea 3 |
+| GE-RCF9 | Cuenta solo las figuras chicas (entre vecinos, una casilla) o los elementos en vez de las figuras | Ideas 4 y 5 |
+| GE-RCF10 | Cuenta cada pareja dos veces (en los dos órdenes) o usa p · p | Ideas 4 y 5 |
+| GE-RCF11 | Multiplica o suma líneas en vez de parejas de líneas | Ideas 4 y 5 |
+| GE-RCF12 | En el cubo pintado quita una sola capa (n − 1), da otra clase de cubitos o cuenta una pila como cubo o como fila | Idea 6 |

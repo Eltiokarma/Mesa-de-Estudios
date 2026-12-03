@@ -1,346 +1,271 @@
 {
   "plantilla": "geo-areas-circulares",
-  "tolerancia": 0.000001,
-  "nota": "Respuestas exactas q + p·π; «respuesta» es su valor numérico. Ver la cabecera de generador.js para el significado de cada campo de «entrada».",
-  "verificacion": "Verificador independiente (subagente, 12 nov 2026, tercera vuelta tras la revisión): los 24 casos resueltos desde el enunciado con q + pπ exactos (fracciones), áreas sombreadas comprobadas por conteo en rejilla, cicloides por integración numérica y cuadrantes y hexágono por fuerza bruta sobre R. Coinciden los 24 en respuesta y en la clave exacta (también las de factor común); ningún enunciado ambiguo.",
+  "tolerancia": 0.006,
+  "nota": "enunciado = lo que lee el alumno (enunciado y pregunta, con espacios normales); esperado.valor es el número y esperado.texto, la alternativa correcta que ve el alumno.",
+  "verificacion": "Script aparte (3 dic 2026, python3 -I, en el scratchpad de la sesión, fuera del repo: e13/geometria/verificar_casos.py), que no usa el generador: lee cada enunciado y lo resuelve con las fórmulas clásicas (L = 2π · r, S = π · r², sector θ ÷ 360, corona π · (R² − r²), Pitágoras y resta de piezas), y escribe el texto con π por su cuenta. Los 24 casos dieron el mismo valor y el mismo texto que el generador.",
   "casos": [
     {
-      "semilla": "entrada-1",
-      "entrada": {
-        "tipo": "sector",
-        "sub": "perimetro",
-        "u": "cm",
-        "r": 3,
-        "t": 120
+      "semilla": "caso-borde",
+      "opciones": {
+        "tipo": "borde"
       },
+      "enunciado": "Una tapa de olla tiene 15 cm de radio. ¿Cuánto mide su borde?",
       "esperado": {
-        "respuesta": 12.283185307179586,
-        "exacta": "(6 + 2π) cm"
+        "valor": 94.247779608,
+        "texto": "30π cm"
       }
     },
     {
-      "semilla": "salida-1",
-      "entrada": {
-        "tipo": "cuadrantes",
-        "u": "m",
-        "Spi": 6,
-        "d": 4,
-        "R": 5,
-        "r": 1
+      "semilla": "caso-avance",
+      "opciones": {
+        "tipo": "avance"
       },
+      "enunciado": "Una rueda de 80 cm de diámetro da 100 vueltas sin resbalar. Usa π ≈ 3,14. ¿Cuántos metros avanza?",
       "esperado": {
-        "respuesta": 5,
-        "exacta": "5 m"
+        "valor": 251.2,
+        "texto": "251,2 m"
       }
     },
     {
-      "semilla": 0,
-      "entrada": {
-        "tipo": "sector",
-        "sub": "trapecio",
-        "u": "dm",
-        "R": 12,
-        "r": 6,
-        "t": 90
+      "semilla": "caso-radioL",
+      "opciones": {
+        "tipo": "radioL"
       },
+      "enunciado": "El borde de una pista circular mide 14π cm. ¿Cuánto mide su radio?",
       "esperado": {
-        "respuesta": 84.82300164692441,
-        "exacta": "27π dm²"
+        "valor": 7,
+        "texto": "7 cm"
       }
     },
     {
-      "semilla": 1,
-      "entrada": {
-        "tipo": "concentricas",
-        "sub": "suma",
-        "u": "cm",
-        "radios": [
-          4,
-          6,
-          9
-        ],
-        "n": 8,
-        "piezas": [
-          3,
-          2,
-          1
-        ]
+      "semilla": "caso-contorno",
+      "opciones": {
+        "tipo": "contorno"
       },
+      "enunciado": "Un jardín tiene forma de cuarto de círculo de 60 m de radio. Se le pone una cerca por todo su contorno: el borde curvo y los dos bordes rectos. ¿Cuánto mide la cerca?",
       "esperado": {
-        "respuesta": 52.22897786593031,
-        "exacta": "133π/8 cm²"
+        "valor": 214.247779608,
+        "texto": "120 + 30π m"
       }
     },
     {
-      "semilla": 3,
-      "entrada": {
-        "tipo": "corona",
-        "sub": "diametros",
-        "u": "m",
-        "D": 20,
-        "d": 14
+      "semilla": "caso-area",
+      "opciones": {
+        "tipo": "area"
       },
+      "enunciado": "Un círculo tiene 27 dm de radio. ¿Cuánto mide su área?",
       "esperado": {
-        "respuesta": 160.22122533307945,
-        "exacta": "51π m²"
+        "valor": 2290.221044467,
+        "texto": "729π dm²"
       }
     },
     {
-      "semilla": 4,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "flor",
-        "u": "cm",
-        "l": 2
+      "semilla": "caso-diam",
+      "opciones": {
+        "tipo": "diam"
       },
+      "enunciado": "Un disco tiene 6 cm de diámetro. ¿Cuánto mide su área?",
       "esperado": {
-        "respuesta": 2.2831853071795862,
-        "exacta": "2(π − 2) cm²"
+        "valor": 28.274333882,
+        "texto": "9π cm²"
       }
     },
     {
-      "semilla": 5,
-      "entrada": {
-        "tipo": "corona",
-        "sub": "cuerda",
-        "u": "m",
-        "c": 24
+      "semilla": "caso-veces",
+      "opciones": {
+        "tipo": "veces"
       },
+      "enunciado": "Dos pizzas redondas del mismo grosor tienen 19 cm y 95 cm de diámetro. ¿Cuántas veces cubre la grande lo que cubre la chica?",
       "esperado": {
-        "respuesta": 452.3893421169302,
-        "exacta": "144π m²"
+        "valor": 25,
+        "texto": "25 veces"
       }
     },
     {
-      "semilla": 6,
-      "entrada": {
-        "tipo": "corona",
-        "sub": "radios",
-        "u": "m",
-        "R": 7,
-        "r": 6
+      "semilla": "caso-desdeL",
+      "opciones": {
+        "tipo": "desdeL"
       },
+      "enunciado": "El borde de un círculo mide 6π cm. ¿Cuánto mide su área?",
       "esperado": {
-        "respuesta": 40.840704496667314,
-        "exacta": "13π m²"
+        "valor": 28.274333882,
+        "texto": "9π cm²"
       }
     },
     {
-      "semilla": 8,
-      "entrada": {
-        "tipo": "sombreada",
-        "sub": "cuadrado-cuatro",
-        "u": "cm",
-        "r": 5
+      "semilla": "caso-mantel",
+      "opciones": {
+        "tipo": "mantel"
       },
+      "enunciado": "Una mesa redonda tiene 120 cm de diámetro, y su mantel redondo cuelga 20 cm por todo el borde. ¿Cuánta tela tiene el mantel?",
       "esperado": {
-        "respuesta": 85.84073464102067,
-        "exacta": "100(4 − π) cm²"
+        "valor": 20106.192982975,
+        "texto": "6 400π cm²"
       }
     },
     {
-      "semilla": 9,
-      "entrada": {
-        "tipo": "corona",
-        "sub": "razon-suma",
-        "u": "m",
-        "a": 1,
-        "b": 3,
-        "S": 16
+      "semilla": "caso-arco",
+      "opciones": {
+        "tipo": "arco"
       },
+      "enunciado": "En una circunferencia de 9 cm de radio, un ángulo central de 150° abarca un arco. ¿Cuánto mide el arco?",
       "esperado": {
-        "respuesta": 402.1238596594935,
-        "exacta": "128π m²"
+        "valor": 23.561944902,
+        "texto": "7,5π cm"
       }
     },
     {
-      "semilla": 11,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "hipocrates",
-        "u": "m",
-        "a": 6,
-        "b": 8,
-        "c": 10
+      "semilla": "caso-sector",
+      "opciones": {
+        "tipo": "sector"
       },
+      "enunciado": "Un sector circular tiene 8 m de radio y un ángulo central de 45°. ¿Cuánto mide su área?",
       "esperado": {
-        "respuesta": 24,
-        "exacta": "24 m²"
+        "valor": 25.132741229,
+        "texto": "8π m²"
       }
     },
     {
-      "semilla": 15,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "cuadrante-dos-semis",
-        "u": "m",
-        "R": 8
+      "semilla": "caso-perim",
+      "opciones": {
+        "tipo": "perim"
       },
+      "enunciado": "Un abanico tiene varillas de 6 cm y se abre 135°. Se le cose una cinta por todo su contorno. ¿Cuánto mide la cinta?",
       "esperado": {
-        "respuesta": 9.132741228718345,
-        "exacta": "8(π − 2) m²"
+        "valor": 26.137166941,
+        "texto": "12 + 4,5π cm"
       }
     },
     {
-      "semilla": 17,
-      "entrada": {
-        "tipo": "rueda",
-        "u": "cm",
-        "r": 5,
-        "Dpi": 10,
-        "conCentro": true
+      "semilla": "caso-angulo",
+      "opciones": {
+        "tipo": "angulo"
       },
+      "enunciado": "Un péndulo de 6 dm oscila, y su punta recorre un arco de 1,5π dm. ¿Cuánto mide el ángulo que barre?",
       "esperado": {
-        "respuesta": 40,
-        "exacta": "40 cm"
+        "valor": 45,
+        "texto": "45°"
       }
     },
     {
-      "semilla": 20,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "hex-segmentos",
-        "u": "cm",
-        "n": 3,
-        "Spi": 18,
-        "Sr3": -27
+      "semilla": "caso-resto",
+      "opciones": {
+        "tipo": "resto"
       },
+      "enunciado": "De una torta redonda de 14 cm de radio se saca una tajada de 90°. ¿Cuánta torta queda, vista desde arriba?",
       "esperado": {
-        "respuesta": 37.69911184307752,
-        "exacta": "12π cm"
+        "valor": 461.814120078,
+        "texto": "147π cm²"
       }
     },
     {
-      "semilla": 23,
-      "entrada": {
-        "tipo": "concentricas",
-        "sub": "razon",
-        "m": 7,
-        "n": 4
+      "semilla": "caso-corona",
+      "opciones": {
+        "tipo": "corona"
       },
+      "enunciado": "Dos circunferencias con el mismo centro tienen 12 cm y 7 cm de radio. ¿Cuánto mide la corona entre ellas?",
       "esperado": {
-        "respuesta": 13,
-        "exacta": "13"
+        "valor": 298.451302091,
+        "texto": "95π cm²"
       }
     },
     {
-      "semilla": 31,
-      "entrada": {
-        "tipo": "rueda",
-        "u": "m",
-        "r": 2,
-        "n": 1,
-        "conCentro": false
+      "semilla": "caso-ancho",
+      "opciones": {
+        "tipo": "ancho"
       },
+      "enunciado": "Una pileta redonda de 11 m de radio tiene alrededor una vereda de 2 m de ancho. ¿Cuánto mide la vereda?",
       "esperado": {
-        "respuesta": 16,
-        "exacta": "16 m"
+        "valor": 150.796447372,
+        "texto": "48π m²"
       }
     },
     {
-      "semilla": 41,
-      "entrada": {
-        "tipo": "sector",
-        "sub": "semicorona",
-        "u": "dm",
-        "D": 16,
-        "d": 4
+      "semilla": "caso-razon",
+      "opciones": {
+        "tipo": "razon"
       },
+      "enunciado": "Los radios de dos circunferencias con el mismo centro están en la razón de 5 a 2 y suman 7 m. ¿Cuánto mide la corona entre ellas?",
       "esperado": {
-        "respuesta": 94.24777960769379,
-        "exacta": "30π dm²"
+        "valor": 65.973445725,
+        "texto": "21π m²"
       }
     },
     {
-      "semilla": 46,
-      "entrada": {
-        "tipo": "sombreada",
-        "sub": "logo-tangente",
-        "u": "dm",
-        "r": 6
+      "semilla": "caso-seg90",
+      "opciones": {
+        "tipo": "seg90"
       },
+      "enunciado": "En una circunferencia de 26 cm de radio, una cuerda une los extremos de dos radios perpendiculares. ¿Cuánto mide el segmento circular más chico?",
       "esperado": {
-        "respuesta": 236.70799341230236,
-        "exacta": "(576 − 108π) dm²"
+        "valor": 192.929158457,
+        "texto": "169π − 338 cm²"
       }
     },
     {
-      "semilla": 51,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "cuadrante-semi",
-        "u": "cm",
-        "R": 8
+      "semilla": "caso-tangente",
+      "opciones": {
+        "tipo": "tangente"
       },
+      "enunciado": "En dos circunferencias con el mismo centro, una cuerda de la mayor mide 14 m y toca a la menor en un solo punto. ¿Cuánto mide la corona?",
       "esperado": {
-        "respuesta": 25.132741228718345,
-        "exacta": "8π cm²"
+        "valor": 153.938040026,
+        "texto": "49π m²"
       }
     },
     {
-      "semilla": 60,
-      "entrada": {
-        "tipo": "sombreada",
-        "sub": "rect-tres",
-        "u": "cm",
-        "r": 1
+      "semilla": "caso-trapecio",
+      "opciones": {
+        "tipo": "trapecio"
       },
+      "enunciado": "Un trapecio circular de 60° está entre dos arcos con el mismo centro, de 18 cm y 9 cm de radio. ¿Cuánto mide su área?",
       "esperado": {
-        "respuesta": 1.7168146928204138,
-        "exacta": "2(4 − π) cm²"
+        "valor": 127.23450247,
+        "texto": "40,5π cm²"
       }
     },
     {
-      "semilla": 71,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "hex-sector",
-        "u": "cm",
-        "n": 2,
-        "Spi": 12
+      "semilla": "caso-cuadCirc",
+      "opciones": {
+        "tipo": "cuadCirc"
       },
+      "enunciado": "Un círculo toca los cuatro lados de un cuadrado de 12 cm de lado. ¿Cuánto mide la parte del cuadrado que queda fuera del círculo?",
       "esperado": {
-        "respuesta": 37.69911184307752,
-        "exacta": "12π cm"
+        "valor": 30.902664471,
+        "texto": "144 − 36π cm²"
       }
     },
     {
-      "semilla": 137,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "dos-cuadrantes",
-        "u": "m",
-        "l": 10
+      "semilla": "caso-esquina",
+      "opciones": {
+        "tipo": "esquina"
       },
+      "enunciado": "En un cuadrado de 4 cm de lado se traza un cuarto de círculo con centro en una esquina y radio igual al lado. ¿Cuánto mide la parte del cuadrado fuera del cuarto de círculo?",
       "esperado": {
-        "respuesta": 57.07963267948966,
-        "exacta": "(50π − 100) m²"
+        "valor": 3.433629386,
+        "texto": "16 − 4π cm²"
       }
     },
     {
-      "semilla": 101,
-      "entrada": {
-        "tipo": "sombreada",
-        "sub": "cuadrado-esquinas",
-        "u": "dm",
-        "l": 20
+      "semilla": "caso-hoja",
+      "opciones": {
+        "tipo": "hoja"
       },
+      "enunciado": "En un cuadrado de 20 cm de lado se trazan dos cuartos de círculo de radio 20 cm, con centro en dos esquinas opuestas. ¿Cuánto mide la hoja donde se cruzan?",
       "esperado": {
-        "respuesta": 85.84073464102067,
-        "exacta": "(400 − 100π) dm²"
+        "valor": 228.318530718,
+        "texto": "200π − 400 cm²"
       }
     },
     {
-      "semilla": 102,
-      "entrada": {
-        "tipo": "lunulas",
-        "sub": "cuadricula",
-        "u": "m",
-        "a": 8
+      "semilla": "caso-lunulas",
+      "opciones": {
+        "tipo": "lunulas"
       },
+      "enunciado": "Un triángulo rectángulo tiene catetos de 10 cm y 24 cm. Sobre cada cateto va una semicircunferencia hacia afuera, y sobre la hipotenusa, otra que pasa por el vértice recto. ¿Cuánto miden las dos lúnulas juntas?",
       "esperado": {
-        "respuesta": 128,
-        "exacta": "128 m²"
+        "valor": 120,
+        "texto": "120 cm²"
       }
     }
   ]

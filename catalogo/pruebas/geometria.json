@@ -274,7 +274,12 @@
     "GE-AR2": {"respaldo": "hipotesis", "describe": "Parte en mitades una sola vez cuando hay dos cortes seguidos"},
     "GE-AR3": {"respaldo": "hipotesis", "describe": "Parte en mitades una vez de más"},
     "GE6-parecidos-iguales": {"respaldo": "parcial", "describe": "Reparte en partes iguales los pedazos que se ven parecidos"},
-    "GE-SEG-diferencia": {"respaldo": "parcial", "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"}
+    "GE-SEG-diferencia": {"respaldo": "parcial", "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"},
+    "GE-LAC3": {"respaldo": "hipotesis", "describe": "Toma el ancho de la franja como radio: π · (R − r)² en vez de π · (R² − r²)"},
+    "GE-LAC3-suma": {"respaldo": "hipotesis", "describe": "Suma el círculo chico en vez de restarlo"},
+    "GE-LAC7": {"respaldo": "hipotesis", "describe": "Da el círculo grande entero sin restar el chico"},
+    "GE-LAC4": {"respaldo": "hipotesis", "describe": "Da el contorno de un sector sin sus dos radios"},
+    "GE-LAC4-un-radio": {"respaldo": "hipotesis", "describe": "Suma un solo radio al arco en el contorno de un sector"}
   },
   "pares": [
     {
@@ -2559,6 +2564,136 @@
             "texto": "90 cm²",
             "valor": 90,
             "error": "GE-AR3"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lac-01",
+      "plantilla": "geo-areas-circulares",
+      "unidad": "geometria.longitud-y-areas-circulares",
+      "mide": "La franja alrededor de un círculo es una corona: π · (R² − r²), con R = r + ancho; ni el ancho como radio, ni el círculo grande entero, ni la suma",
+      "A": {
+        "enunciado": "Una plaza circular de 7 m de radio tiene alrededor una franja de jardín de 6 m de ancho. ¿Qué área tiene la franja de jardín?",
+        "datos": {
+          "r": 7,
+          "ancho": 6
+        },
+        "opciones": [
+          {
+            "texto": "36π m²",
+            "valor": 113.097336,
+            "error": "GE-LAC3"
+          },
+          {
+            "texto": "120π m²",
+            "valor": 376.991118,
+            "correcta": true
+          },
+          {
+            "texto": "169π m²",
+            "valor": 530.929158,
+            "error": "GE-LAC7"
+          },
+          {
+            "texto": "218π m²",
+            "valor": 684.867198,
+            "error": "GE-LAC3-suma"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un espejo redondo de 8 cm de radio lleva alrededor un marco de 7 cm de ancho. ¿Qué área tiene el marco?",
+        "datos": {
+          "r": 8,
+          "ancho": 7
+        },
+        "opciones": [
+          {
+            "texto": "225π cm²",
+            "valor": 706.858347,
+            "error": "GE-LAC7"
+          },
+          {
+            "texto": "49π cm²",
+            "valor": 153.93804,
+            "error": "GE-LAC3"
+          },
+          {
+            "texto": "289π cm²",
+            "valor": 907.920277,
+            "error": "GE-LAC3-suma"
+          },
+          {
+            "texto": "161π cm²",
+            "valor": 505.796417,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "lac-02",
+      "plantilla": "geo-areas-circulares",
+      "unidad": "geometria.longitud-y-areas-circulares",
+      "mide": "El contorno de un sector es su arco más sus dos radios; ni el arco solo, ni con un radio, ni con el diámetro como radio",
+      "A": {
+        "enunciado": "Un jardín tiene forma de sector circular de 25 m de radio y 72°. Se le pone una malla por todo su borde. Usa π ≈ 3,14. ¿Cuántos metros de malla hacen falta?",
+        "datos": {
+          "r": 25,
+          "theta": 72,
+          "pi": 3.14
+        },
+        "opciones": [
+          {
+            "texto": "81,4 m",
+            "valor": 81.4,
+            "correcta": true
+          },
+          {
+            "texto": "31,4 m",
+            "valor": 31.4,
+            "error": "GE-LAC4"
+          },
+          {
+            "texto": "56,4 m",
+            "valor": 56.4,
+            "error": "GE-LAC4-un-radio"
+          },
+          {
+            "texto": "162,8 m",
+            "valor": 162.8,
+            "error": "GE19-diametro-como-radio"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una ventana tiene forma de sector circular de 30 cm de radio y 36°. Se le pone un burlete por todo su borde. Usa π ≈ 3,14. ¿Cuántos centímetros de burlete hacen falta?",
+        "datos": {
+          "r": 30,
+          "theta": 36,
+          "pi": 3.14
+        },
+        "opciones": [
+          {
+            "texto": "48,84 cm",
+            "valor": 48.84,
+            "error": "GE-LAC4-un-radio"
+          },
+          {
+            "texto": "157,68 cm",
+            "valor": 157.68,
+            "error": "GE19-diametro-como-radio"
+          },
+          {
+            "texto": "78,84 cm",
+            "valor": 78.84,
+            "correcta": true
+          },
+          {
+            "texto": "18,84 cm",
+            "valor": 18.84,
+            "error": "GE-LAC4"
           }
         ]
       }

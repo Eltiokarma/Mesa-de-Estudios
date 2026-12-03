@@ -1,12 +1,19 @@
 {
   "id": "geo-areas-circulares",
-  "titulo": "Coronas, sectores y regiones con arcos",
+  "titulo": "Longitud de la circunferencia y áreas circulares",
   "formato": "predicciones",
   "unidades": [
     "geometria.longitud-y-areas-circulares"
   ],
+  "temas": [
+    "Número pi y longitud de la circunferencia",
+    "Longitud de arco",
+    "Área del círculo y sector circular",
+    "Segmento y corona circular",
+    "Trapecio circular, lúnula y otras regiones"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",

@@ -2231,6 +2231,120 @@
     return e;
   }
   ESCENAS.area = area;   // Áreas de regiones triangulares y cuadrangulares (etapa 12, bloque propio)
+  // ---------- Longitud de la circunferencia y áreas circulares (3 dic, etapa 13; bloque propio) ----------
+  // Dibujos de prueba bajo una figura de geo-figura que arma la teoría (contenido/teoria/geometria/
+  // longitud-y-areas-circulares.js). Afirmación: el borde redondo del objeto es la circunferencia de la figura y lo que
+  // cubre por dentro es su región: la rueda de bicicleta con la vuelta desenrollada en el piso, la torta en su plato, el
+  // jardín con su aspersor, la pileta con la vereda que la rodea, la ventana redonda con su marco, los andenes en anillo
+  // y la caja con latas. Fidelidad: la figura va a escala de geo-figura; el objeto solo se pone debajo.
+  //   { objeto: 'circular', tipo: 'rueda' | 'torta' | 'jardin' | 'pileta' | 'ventana' | 'andenes' | 'caja' | 'parabrisas' | 'examen', figura,
+  //     rueda: { centro, r }     (rueda) la llanta gruesa, los rayos y el eje
+  //     piso: y                  (rueda) el piso horizontal a esa altura del plano, rayado por debajo
+  //     plato: { centro, r }     (torta) el plato bajo la torta
+  //     aspersor: id             (jardin) el aspersor en ese punto
+  //     agua: { centro, r }      (pileta) el agua con dos ondas
+  //     marco: { centro, r }     (ventana) el marco grueso de la ventana redonda
+  //     anillos: { centro, radios: [...] }   (andenes) los muros de piedra de cada andén
+  //     caja: [id × 4]           (caja) el borde de la caja de cartón
+  //     vidrio: [id | [x, y], …], eje: id   (parabrisas) el vidrio del auto y el eje del limpiaparabrisas
+  //     brazo: { de, a, goma: [id, id] }      (parabrisas) el brazo de la plumilla y su goma (3 dic)
+  //     carretilla: true         (rueda) la tolva, el mango y la pata de una carretilla sobre la primera rueda (3 dic)
+  //     topes: [id, id]          (jardin) los dos topes del aspersor (3 dic)
+  //     ojos: [{ centro, r }]    (ojo) el contorno de cada ojo alrededor de su iris de radio r (3 dic)
+  //   rueda y plato aceptan también una lista (dos ruedas, dos tortas).
+  //     cotas, ladosRot, libres: como en «metrica» }
+  //   Lo nuevo de este bloque, solo en sus escenas: el contorno de cada circunferencia y arco de la figura, el piso y la
+  //   llanta son obstáculo para los rótulos (como en «redondo»).
+  function circular(d) {
+    const tipo = d.tipo || 'examen';
+    const e = metrica(Object.assign({}, d, { tipo: 'examen', redondo: undefined }));
+    const ALT = { rueda: 'Una rueda de bicicleta sobre el piso.', torta: 'Una torta redonda sobre su plato.', jardin: 'Un jardín con un aspersor que gira.',
+      pileta: 'Una pileta redonda con una vereda alrededor.', ventana: 'Una ventana redonda con su marco.', andenes: 'Andenes en anillo, vistos desde arriba.',
+      caja: 'Latas redondas dentro de una caja.', parabrisas: 'El limpiaparabrisas sobre el vidrio de un auto.', ojo: 'Dos ojos de frente.' };
+    if (!(d.figura && d.figura.alt) && !d.alt && ALT[tipo]) e.fig.alt = ALT[tipo];
+    const fig = e.fig;
+    const xy = c => (typeof c === 'string' ? (q => (q ? [q.x, q.y] : null))((fig.puntos || []).find(q => q.id === c)) : c);
+    const disco = (g, c) => { const k = c && xy(c.centro); if (!k) return null; const a = g.S(k), b = g.S([k[0] + c.r, k[1]]); return a && b ? { c: a, r: Math.abs(b[0] - a[0]) } : null; };
+    const contorno = (g, c) => { const k = g.S(c.centro); if (!k) return []; const de = c.de === undefined ? 0 : c.de, a = c.a === undefined ? 360 : c.a, nn = Math.max(6, Math.ceil(Math.abs(a - de) / 7.5));
+      return Array.from({ length: nn + 1 }, (_, i) => { const t = (de + (a - de) * i / nn) * RAD; return [k[0] + c.r * g.s * Math.cos(t), k[1] - c.r * g.s * Math.sin(t)]; }); };
+    // Las piezas de la carretilla, en píxeles, a la medida de la primera rueda (en radios de la rueda desde su eje).
+    const carretilla = g => {
+      const ru = tipo === 'rueda' && d.carretilla && disco(g, [].concat(d.rueda || [])[0]);
+      if (!ru) return null;
+      const P = (x, y) => [ru.c[0] + x * ru.r, ru.c[1] + y * ru.r];
+      return { tolva: [P(0.35, -1.75), P(2.75, -1.75), P(2.3, -1.1), P(0.75, -1.1)], mango: [P(2.05, -1.2), P(3.6, -0.95)], pata: [P(2.15, -1.1), P(2.15, 1)], soporte: [P(0, 0), P(0.95, -1.1)] };
+    };
+    const fondo = () => `<rect x="8" y="8" width="${W - 16}" height="__H__" rx="6" fill="currentColor" fill-opacity="0.035"/>`;
+    const base = e.deco, baseExtra = e.extra;
+    e.deco = (g, corte) => {
+      let s = base(g, corte);
+      if (tipo === 'jardin' || tipo === 'pileta' || tipo === 'andenes') s += fondo().replace('__H__', n(g.alto - 16));
+      if (tipo === 'ventana') s += `<rect data-objeto="pared" data-prueba="si" x="8" y="8" width="${W - 16}" height="${n(g.alto - 16)}" rx="4" fill="currentColor" fill-opacity="0.05"/>`;
+      if (tipo === 'rueda' && d.piso !== undefined) {
+        const t = g.S([0, d.piso]);
+        if (t) { s += `<g data-objeto="piso" data-prueba="si"><line x1="${n(M)}" y1="${n(t[1])}" x2="${n(W - M)}" y2="${n(t[1])}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4"/>`;
+          for (let x = M + 7; x < W - M - 6; x += 9) s += `<line x1="${n(x)}" y1="${n(t[1] + 2)}" x2="${n(x - 6)}" y2="${n(t[1] + 9)}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>`;
+          s += '</g>'; }
+      }
+      // La carretilla (auditoría del 3 dic): la tolva sobre la rueda, el mango hacia atrás y la pata hasta el piso.
+      const ca = carretilla(g);
+      if (ca) s += `<g data-objeto="carretilla" data-prueba="si"><path d="${rutaPx(ca.tolva)}" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linejoin="round"/>`
+        + [ca.mango, ca.pata, ca.soporte].map(l => `<line x1="${n(l[0][0])}" y1="${n(l[0][1])}" x2="${n(l[1][0])}" y2="${n(l[1][1])}" stroke="currentColor" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>`).join('') + '</g>';
+      for (const ru of tipo === 'rueda' ? [].concat(d.rueda || []).map(c => disco(g, c)).filter(Boolean) : []) {
+        s += `<g data-objeto="rueda" data-prueba="si"><circle cx="${n(ru.c[0])}" cy="${n(ru.c[1])}" r="${n(ru.r)}" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="7"/>`;
+        for (let k = 0; k < 12; k++) { const t = k * 30 * RAD; s += `<line x1="${n(ru.c[0] + 4 * Math.cos(t))}" y1="${n(ru.c[1] + 4 * Math.sin(t))}" x2="${n(ru.c[0] + (ru.r - 4) * Math.cos(t))}" y2="${n(ru.c[1] + (ru.r - 4) * Math.sin(t))}" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.9"/>`; }
+        s += `<circle cx="${n(ru.c[0])}" cy="${n(ru.c[1])}" r="4" fill="currentColor" fill-opacity="0.35"/></g>`;
+      }
+      for (const pl of tipo === 'torta' ? [].concat(d.plato || []).map(c => disco(g, c)).filter(Boolean) : []) s += `<g data-objeto="plato" data-prueba="si"><circle cx="${n(pl.c[0])}" cy="${n(pl.c[1])}" r="${n(pl.r)}" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>`
+        + `<circle cx="${n(pl.c[0])}" cy="${n(pl.c[1])}" r="${n(pl.r * 0.93)}" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/></g>`;
+      const ag = tipo === 'pileta' && disco(g, d.agua);
+      if (ag) s += `<g data-objeto="agua" data-prueba="si"><circle cx="${n(ag.c[0])}" cy="${n(ag.c[1])}" r="${n(ag.r)}" fill="currentColor" fill-opacity="0.05"/>`
+        + [-0.3, 0.25].map(k => { const y = ag.c[1] + k * ag.r, w = ag.r * 0.5, x0 = ag.c[0] - w; return `<path d="M${n(x0)} ${n(y)} q${n(w / 4)} -3 ${n(w / 2)} 0 t${n(w / 2)} 0 t${n(w / 2)} 0 t${n(w / 2)} 0" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1"/>`; }).join('') + '</g>';
+      const mk = tipo === 'ventana' && disco(g, d.marco);
+      if (mk) s += `<g data-objeto="marco" data-prueba="si"><circle cx="${n(mk.c[0])}" cy="${n(mk.c[1])}" r="${n(mk.r)}" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.22" stroke-width="9"/></g>`;
+      if (tipo === 'andenes' && d.anillos) {
+        const k = xy(d.anillos.centro), c = k && g.S(k);
+        if (c) s += `<g data-objeto="andenes" data-prueba="si">` + d.anillos.radios.map((r, i) => `<circle cx="${n(c[0])}" cy="${n(c[1])}" r="${n(r * g.s)}" fill="currentColor" fill-opacity="${i % 2 ? 0.05 : 0.09}" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5"/>`).reverse().join('') + '</g>';
+      }
+      const cj = (d.caja || []).map(id => g.S(id));
+      if (tipo === 'caja' && cj.length >= 3 && cj.every(Boolean)) s += `<path data-objeto="caja" data-prueba="si" d="${rutaPx(cj)}" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.3" stroke-width="5" stroke-linejoin="round"/>`;
+      const vd = (d.vidrio || []).map(c => g.S(c));
+      if (tipo === 'parabrisas' && vd.length >= 3 && vd.every(Boolean)) s += `<path data-objeto="vidrio" data-prueba="si" d="${rutaPx(vd)}" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.3" stroke-width="2" stroke-linejoin="round"/>`;
+      const ej = tipo === 'parabrisas' && d.eje && g.S(d.eje);
+      if (ej) s += `<circle data-objeto="eje" data-prueba="si" cx="${n(ej[0])}" cy="${n(ej[1])}" r="5" fill="currentColor" fill-opacity="0.5"/>`;
+      const as = tipo === 'jardin' && d.aspersor && g.S(d.aspersor);
+      // El ojo (3 dic): el contorno de almendra alrededor de cada iris, con sus pestañas de arriba.
+      for (const oj of tipo === 'ojo' ? (d.ojos || []).map(c => disco(g, c)).filter(Boolean) : []) {
+        const [x, y] = oj.c, w = oj.r * 1.6, h = oj.r * 1.2;
+        s += `<g data-objeto="ojo" data-prueba="si"><path d="M${n(x - w)} ${n(y)}Q${n(x)} ${n(y - 2 * h)} ${n(x + w)} ${n(y)}Q${n(x)} ${n(y + 2 * h)} ${n(x - w)} ${n(y)}Z" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-opacity="0.55" stroke-width="2"/>`
+          + [-0.6, -0.3, 0, 0.3, 0.6].map(k => { const px = x + k * w, py = y - h * (1 - k * k) - 1; return `<line x1="${n(px)}" y1="${n(py)}" x2="${n(px + k * 4)}" y2="${n(py - 6)}" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round"/>`; }).join('') + '</g>';
+      }
+      // El aspersor: la cabeza con sus cuatro boquillas y, si se piden, los dos topes en el borde de lo que moja.
+      if (as) s += `<g data-objeto="aspersor" data-prueba="si">` + [0, 90, 180, 270].map(k => { const t = (k + 45) * RAD; return `<line x1="${n(as[0] + 6 * Math.cos(t))}" y1="${n(as[1] + 6 * Math.sin(t))}" x2="${n(as[0] + 10 * Math.cos(t))}" y2="${n(as[1] + 10 * Math.sin(t))}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`; }).join('')
+        + `<circle cx="${n(as[0])}" cy="${n(as[1])}" r="6.5" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/><circle cx="${n(as[0])}" cy="${n(as[1])}" r="2.4" fill="currentColor"/></g>`;
+      for (const tp of tipo === 'jardin' ? (d.topes || []).map(id => g.S(id)).filter(Boolean) : []) s += `<rect data-objeto="tope" data-prueba="si" x="${n(tp[0] - 3.5)}" y="${n(tp[1] - 3.5)}" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.55"/>`;
+      // La plumilla: el brazo del eje a la punta y la goma, más gruesa, en el borde donde está ahora.
+      const br = tipo === 'parabrisas' && d.brazo && [d.brazo.de, d.brazo.a, ...(d.brazo.goma || [])].map(id => g.S(id));
+      if (br && br.every(Boolean)) s += `<g data-objeto="plumilla" data-prueba="si"><line x1="${n(br[0][0])}" y1="${n(br[0][1])}" x2="${n(br[1][0])}" y2="${n(br[1][1])}" stroke="currentColor" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>`
+        + (br.length >= 4 ? `<line x1="${n(br[2][0])}" y1="${n(br[2][1])}" x2="${n(br[3][0])}" y2="${n(br[3][1])}" stroke="currentColor" stroke-opacity="0.8" stroke-width="6.5" stroke-linecap="round"/>` : '') + '</g>';
+      return s;
+    };
+    e.extra = (g, corte) => {
+      const o = baseExtra ? baseExtra(g, corte) : { svg: '', lineas: [], cajas: [] };
+      const lineas = (o.lineas || []).slice();
+      for (const c of (fig.circulos || []).filter(x => ve(x, corte))) lineas.push(...bordes(contorno(g, c), false));
+      for (const c of (fig.arcos || []).filter(x => ve(x, corte))) lineas.push(...bordes(contorno(g, c), false));
+      // El rayado bajo el piso también es obstáculo: ningún rótulo va debajo del piso.
+      if (tipo === 'rueda' && d.piso !== undefined) { const t = g.S([0, d.piso]); if (t) lineas.push([[M, t[1]], [W - M, t[1]]], ...[9, 18, 27, 36].map(k => [[M, t[1] + k], [W - M, t[1] + k]])); }
+      const as = tipo === 'jardin' && d.aspersor && g.S(d.aspersor);
+      if (as) lineas.push(...bordes([[as[0] - 10, as[1] - 10], [as[0] + 10, as[1] - 10], [as[0] + 10, as[1] + 10], [as[0] - 10, as[1] + 10]]));
+      const ca = carretilla(g);
+      if (ca) lineas.push(...bordes(ca.tolva), ca.mango, ca.pata, ca.soporte);
+      return { svg: o.svg || '', lineas, cajas: o.cajas || [] };
+    };
+    return e;
+  }
+  ESCENAS.circular = circular;   // Longitud de la circunferencia y áreas circulares (etapa 13, bloque propio)
   // manija: el id del punto que el juego arrastra; su letra se aleja 8 px más (la manija, de radio 13, la tapaba).
   const escena = d => {
     const e = ESCENAS[d.objeto](d);
