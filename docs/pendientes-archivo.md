@@ -4,6 +4,24 @@ Estados anteriores y pendientes viejos, sacados de `docs/pendientes.md` el 21 no
 
 
 
+## Estado al 26 nov: Etapa 9 cerrada (siete unidades y la física de Codex con calidad 2)
+
+Mismo método, con un paso nuevo: el **redactor** (skill Escribidor Escribano) entre el escritor y el auditor, y topes
+de texto más holgados para lo que explica. Resumen, decisiones para Gerson y pendientes en `docs/etapa9/decisiones.md`;
+tokens por agente en `docs/etapa9/tokens.md`.
+
+- **Hecho:** Binomio de Newton, Potenciación y radicación, Puntos notables, Reacciones y balance, Arreglos numéricos,
+  Cohesión y coherencia y Reducción al primer cuadrante; Impulso y choques y Gravitación (Codex) con el mismo cierre.
+  Redactor y verificación en las 8 unidades de química ya cerradas (tanda 2 por integrar si no está en la rama).
+  App v315.
+- **En otra sesión:** «Dibujos reconocibles» (`docs/metodo/dibujos-reconocibles.md`, rama `claude/dibujos-reconocibles`):
+  revisar su rama e integrar.
+- **Codex:** Oscilaciones y Fluidos (`docs/etapa9/encargo-codex.md`); cada una pasa por redactor, auditor y lectores.
+- **Siguiente:**
+  1. Pasada del redactor por las demás unidades cerradas, curso por curso (química ya está).
+  2. Etapa 10: la unidad siguiente de cada rama, con la investigación de `docs/investigacion/etapa10/`.
+  3. Los pendientes de `docs/etapa9/decisiones.md`.
+
 ## Estado al 20 nov: Etapa 8 cerrada (ocho unidades con calidad 2)
 
 Mismo método, con las lecciones 18 y 19 nuevas en `etapa-delegada.md`. La sesión revisa la idea 1 de cada unidad en

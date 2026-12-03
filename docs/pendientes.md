@@ -1,26 +1,28 @@
 # Pendientes y traspaso
 
-Actualizado el 26 de noviembre de 2026. La siguiente sesión empieza aquí, después de `CLAUDE.md`: el estado más reciente, cómo arrancar y lo siguiente. Lo anterior está en `docs/pendientes-archivo.md`, con el índice al final de este archivo; no se lee entero, solo la sección que haga falta (búscala por su título).
+Actualizado el 3 de diciembre de 2026. La siguiente sesión empieza aquí, después de `CLAUDE.md`: el estado más reciente, cómo arrancar y lo siguiente. Lo anterior está en `docs/pendientes-archivo.md`, con el índice al final de este archivo; no se lee entero, solo la sección que haga falta (búscala por su título).
 
 Al cerrar una etapa, escribe su «Estado al…» arriba y mueve el anterior al principio de `docs/pendientes-archivo.md`, para que este archivo siga corto.
 
-## Estado al 26 nov: Etapa 9 cerrada (siete unidades y la física de Codex con calidad 2)
+## Estado al 3 dic: Etapa 14 cerrada y pausa para revisar las 14 etapas
 
-Mismo método, con un paso nuevo: el **redactor** (skill Escribidor Escribano) entre el escritor y el auditor, y topes
-de texto más holgados para lo que explica. Resumen, decisiones para Gerson y pendientes en `docs/etapa9/decisiones.md`;
-tokens por agente en `docs/etapa9/tokens.md`.
+Desde la Etapa 10, cada unidad sigue el método delegado (`docs/metodo/unidad/`):
+1. el constructor (`etapa-delegada.md`);
+2. el auditor (`cierre-delegado.md`);
+3. un lector en frío que solo ve capturas (`lector-delegado.md`);
+4. el auditor aplica lo que marcó el lector;
+5. se integra con la suite entera en verde.
 
-- **Hecho:** Binomio de Newton, Potenciación y radicación, Puntos notables, Reacciones y balance, Arreglos numéricos,
-  Cohesión y coherencia y Reducción al primer cuadrante; Impulso y choques y Gravitación (Codex) con el mismo cierre.
-  Redactor y verificación en las 8 unidades de química ya cerradas (tanda 2 por integrar si no está en la rama).
-  App v315.
-- **En otra sesión:** «Dibujos reconocibles» (`docs/metodo/dibujos-reconocibles.md`, rama `claude/dibujos-reconocibles`):
-  revisar su rama e integrar.
-- **Codex:** Oscilaciones y Fluidos (`docs/etapa9/encargo-codex.md`); cada una pasa por redactor, auditor y lectores.
-- **Siguiente:**
-  1. Pasada del redactor por las demás unidades cerradas, curso por curso (química ya está).
-  2. Etapa 10: la unidad siguiente de cada rama, con la investigación de `docs/investigacion/etapa10/`.
-  3. Los pendientes de `docs/etapa9/decisiones.md`.
+Las lecciones que se repetían están en `docs/metodo/unidad/lecciones-e10-e11.md`. Las propuestas de cada etapa están en `docs/etapaN/propuesta-*.md`; los informes de cada unidad, en `rutinas/auditoria/` y `rutinas/frio/`.
+
+- **Hecho:** 98 de 158 unidades con `calidad: 2`. App v322.
+  - **Etapa 13:** temperatura y calor, ecuaciones trigonométricas, magnitudes proporcionales, sistemas de ecuaciones, soluciones, elementos recreativos, longitud y áreas circulares, y resumen y síntesis.
+  - **Etapa 14:** tanto por ciento, cinética química, termodinámica, identidades fundamentales, matrices y determinantes, cronometría y calendarios, razonamiento con figuras, e inferencias.
+- **Pausa (Gerson, 3 dic):** antes de seguir con las etapas que faltan, revisión minuciosa de las animaciones, del contenido y de cómo salieron las 14 etapas, para sacar aprendizaje y avanzar después con menos revisión. El índice para esa revisión es `docs/revision-14-etapas.md`: unidades por etapa con sus informes, decisiones pendientes de Gerson, temas que se repiten y pendientes de la app.
+- **Siguiente, después de la revisión:**
+  1. Aplicar lo que salga de la revisión al método (`docs/metodo/unidad/`) y al validador. Los auditores propusieron reglas nuevas: fugas en palabras, «\*\*» crudo, numeración de tarjetas y otras, listadas en el índice.
+  2. Los pendientes de la app que no son de una unidad (en el índice).
+  3. Etapa 15 con las 60 unidades que faltan.
 
 ## Cómo arrancar una sesión nueva
 
@@ -54,6 +56,7 @@ Si hay que hacer OCR, instala tesseract en español: `apt-get install -y tessera
 
 ## Índice de `docs/pendientes-archivo.md`
 
+- Estado al 26 nov: Etapa 9 cerrada (siete unidades y la física de Codex con calidad 2)
 - Estado al 20 nov: Etapa 8 cerrada (ocho unidades con calidad 2)
 - Estado al 19 nov, cierre: Etapa 7 cerrada (ocho unidades con calidad 2)
 - Estado al 19 nov, noche: Etapa 6 cerrada (nueve unidades con calidad 2)
