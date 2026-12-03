@@ -132,6 +132,15 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 13 (3 dic): Resumen y síntesis conservó alcance, parafrasis y sintesis, los tres con otra Predice, y sumó
+    // suprimir y relaciones (docs/etapa13/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de antes
+    // conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.resumen-y-sintesis', p: 'prediccionRS', e: 'estudiadaRS',
+      cambian: ['alcance', 'parafrasis', 'sintesis'], antes: ['alcance', 'parafrasis', 'sintesis'] },
+    // Etapa 13 (3 dic): Longitud y áreas circulares conservó sus cinco ids, los cinco con otra Predice, sin sumar ideas
+    // (docs/etapa13/propuesta-geometria.md): «Ya la estudié» no se toca.
+    { u: 'geometria.longitud-y-areas-circulares', p: 'prediccionLAC',
+      cambian: ['pi', 'area-del-circulo', 'arco-y-sector', 'segmento-y-corona', 'trapecio-circular-y-lunulas'] },
     // Etapa 13 (3 dic): Elementos recreativos conservó domino, dados y cerillas, las tres con otra Predice, y sumó
     // puntos, a-la-vista y dado-que-rueda (docs/etapa13/propuesta-razonamiento-matematico.md, decisión 1). Quien terminó
     // las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.

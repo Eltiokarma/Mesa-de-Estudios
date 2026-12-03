@@ -1115,6 +1115,16 @@ const V = {
   'ap-02': d => { const cordon = V => Math.abs(V.reduce((s, p, k) => { const q = V[(k + 1) % V.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
     const r6 = x => Math.round(x * 1e6) / 1e6, A = [0.3, 2 * d.S], B = [0, 0], C = [1, 0], M = [(B[0] + C[0]) / 2, 0], N = [(A[0] + M[0]) / 2, (A[1] + M[1]) / 2], bnm = cordon([B, N, M]);
     return { correcta: r6(bnm), errores: { 'GE-AR2': r6(cordon([A, B, M])), 'GE-AR3': r6(bnm / 2), 'GE6-parecidos-iguales': r6(d.S / 3) } }; },
+  // lac-01 y lac-02 (3 dic, etapa 13, Longitud de la circunferencia y áreas circulares; reserva). geo-areas-circulares es un
+  // generador sin motor: aquí se rehacen aparte. lac-01: la franja se mide integrando anillos delgados de r a r + ancho
+  // (2π · ρ · dρ, Simpson). lac-02: el contorno se recorre con una poligonal fina por el arco (llevada a π ≈ 3,14) más los dos radios.
+  'lac-01': d => { const r6 = x => Math.round(x * 1e6) / 1e6, R = d.r + d.ancho, n = 2000, h = d.ancho / n;
+    let s = 0; for (let i = 0; i <= n; i++) s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * 2 * Math.PI * (d.r + i * h);
+    return { correcta: r6(s * h / 3), errores: { 'GE-LAC3': r6(Math.PI * d.ancho ** 2), 'GE-LAC7': r6(Math.PI * R * R), 'GE-LAC3-suma': r6(Math.PI * (R * R + d.r * d.r)) } }; },
+  'lac-02': d => { const r6 = x => Math.round(x * 1e6) / 1e6, n = 200000, t = d.theta * Math.PI / 180;
+    let arco = 0; for (let i = 0; i < n; i++) arco += Math.hypot(Math.cos(t * (i + 1) / n) - Math.cos(t * i / n), Math.sin(t * (i + 1) / n) - Math.sin(t * i / n)) * d.r;
+    arco = r6(arco * d.pi / Math.PI); // con π ≈ 3,14, como pide el enunciado
+    return { correcta: r6(arco + 2 * d.r), errores: { 'GE-LAC4': arco, 'GE-LAC4-un-radio': r6(arco + d.r), 'GE19-diametro-como-radio': r6(2 * arco + 4 * d.r) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;

@@ -3145,6 +3145,26 @@
     "GE-SEG-diferencia": {
      "respaldo": "parcial",
      "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"
+    },
+    "GE-LAC3": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el ancho de la franja como radio: π · (R − r)² en vez de π · (R² − r²)"
+    },
+    "GE-LAC3-suma": {
+     "respaldo": "hipotesis",
+     "describe": "Suma el círculo chico en vez de restarlo"
+    },
+    "GE-LAC7": {
+     "respaldo": "hipotesis",
+     "describe": "Da el círculo grande entero sin restar el chico"
+    },
+    "GE-LAC4": {
+     "respaldo": "hipotesis",
+     "describe": "Da el contorno de un sector sin sus dos radios"
+    },
+    "GE-LAC4-un-radio": {
+     "respaldo": "hipotesis",
+     "describe": "Suma un solo radio al arco en el contorno de un sector"
     }
    },
    "pares": [

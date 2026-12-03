@@ -4773,7 +4773,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 48
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
@@ -4826,7 +4826,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 66
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4878,7 +4878,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 65
+      "terminos": 67
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -4930,7 +4930,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 69
+      "terminos": 70
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -4983,7 +4983,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 67
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
@@ -5087,7 +5087,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 77
+      "terminos": 79
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5143,7 +5143,7 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 86
+      "terminos": 87
      }
     },
     {
@@ -5325,17 +5325,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/geometria/longitud-y-areas-circulares.js",
       "requiere": [
-       "/nucleo/kit/piezas/geo-figura.js"
+       "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/kit/piezas/geo-objeto.js"
       ],
       "ideas": 5,
       "titulos": {
-       "pi": "π: la razón que no cambia",
-       "area-del-circulo": "El círculo hecho rectángulo",
-       "arco-y-sector": "Arco y sector: la misma fracción",
-       "segmento-y-corona": "Corona y segmento: restar regiones",
-       "trapecio-circular-y-lunulas": "Sumar y restar regiones curvas"
+       "pi": "Longitud de la circunferencia",
+       "area-del-circulo": "Área del círculo",
+       "arco-y-sector": "Arco y sector circular",
+       "segmento-y-corona": "Corona y segmento circular",
+       "trapecio-circular-y-lunulas": "Regiones con varias piezas"
       },
-      "terminos": 35
+      "terminos": 56
      }
     },
     {
@@ -5389,7 +5390,7 @@
        "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
        "triedro": "Tres caras que cierran"
       },
-      "terminos": 42
+      "terminos": 43
      }
     },
     {
@@ -5492,7 +5493,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -5548,7 +5549,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -7575,7 +7576,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 34
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7675,7 +7676,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7941,7 +7942,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -7972,20 +7973,23 @@
       "razonamiento-verbal.tema-e-idea-principal"
      ],
      "plantillas": [
+      "resumen-y-sintesis",
       "resumen-sintesis"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/resumen-y-sintesis.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
+       "suprimir": "Quitar sin perder lo esencial",
        "alcance": "Resumir sin cambiar el alcance",
-       "parafrasis": "Parafrasear no es inferir",
-       "sintesis": "Sintetizar sin borrar diferencias"
+       "parafrasis": "Decir lo mismo con otras palabras",
+       "relaciones": "Unir las ideas con su relación",
+       "sintesis": "Sintetizar sin borrar voces"
       },
-      "terminos": 30
+      "terminos": 34
      }
     },
     {
@@ -8029,7 +8033,7 @@
        "escala": "La escala cambia la imagen",
        "texto-y-grafico": "Texto y gráfico se leen juntos"
       },
-      "terminos": 18
+      "terminos": 19
      }
     },
     {
@@ -8203,7 +8207,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 25
+      "terminos": 26
      }
     },
     {
@@ -8365,7 +8369,8 @@
    ],
    "rehacer": [
     "geometria.proporcionalidad-y-semejanza",
-    "geometria.areas-poligonales"
+    "geometria.areas-poligonales",
+    "geometria.longitud-y-areas-circulares"
    ]
   },
   "analisis-dimensional": {
@@ -8425,7 +8430,8 @@
     "/plantillas/angulo-inscrito/papel.json"
    ],
    "rehacer": [
-    "geometria.circunferencia"
+    "geometria.circunferencia",
+    "geometria.longitud-y-areas-circulares"
    ]
   },
   "areas-volumenes": {
@@ -10380,14 +10386,21 @@
   },
   "geo-areas-circulares": {
    "id": "geo-areas-circulares",
-   "titulo": "Coronas, sectores y regiones con arcos",
+   "titulo": "Longitud de la circunferencia y áreas circulares",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "geometria.longitud-y-areas-circulares"
    ],
    "url": "#/practica/geo-areas-circulares",
+   "ideas": [
+    "pi",
+    "area-del-circulo",
+    "arco-y-sector",
+    "segmento-y-corona",
+    "trapecio-circular-y-lunulas"
+   ],
    "papel": "/plantillas/geo-areas-circulares/papel.json",
    "archivos": [
     "/plantillas/geo-areas-circulares/generador.js",
@@ -12429,6 +12442,29 @@
     "/contenido/razonamiento-verbal/textos/t038.json",
     "/contenido/razonamiento-verbal/textos/t056.json",
     "/plantillas/resumen-sintesis/papel.json"
+   ]
+  },
+  "resumen-y-sintesis": {
+   "id": "resumen-y-sintesis",
+   "titulo": "Resumen y síntesis: quitar sin perder lo esencial, no cambiar el alcance, parafrasear, unir con su relación y sintetizar voces",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.resumen-y-sintesis"
+   ],
+   "url": "#/practica/resumen-y-sintesis",
+   "ideas": [
+    "suprimir",
+    "alcance",
+    "parafrasis",
+    "relaciones",
+    "sintesis"
+   ],
+   "papel": "/plantillas/resumen-y-sintesis/papel.json",
+   "archivos": [
+    "/plantillas/resumen-y-sintesis/generador.js",
+    "/plantillas/resumen-y-sintesis/papel.json"
    ]
   },
   "rm-arreglos": {

@@ -1313,3 +1313,39 @@ test('Etapa 13, Elementos recreativos rehecha: predicciones viejas borradas una 
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
 });
+
+// 3 dic (etapa 13): Longitud y áreas circulares, rehecha: cinco ids con otra Predice, sin ideas nuevas.
+test('Etapa 13, Longitud y áreas circulares rehecha: predicciones viejas borradas una vez; «Ya la estudié» no se toca', () => {
+  const U = 'geometria.longitud-y-areas-circulares';
+  const ids = ['pi', 'area-del-circulo', 'arco-y-sector', 'segmento-y-corona', 'trapecio-circular-y-lunulas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, marcadas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['arco-y-sector'].prediccionDe = 'huella';
+  A.migrar(est);
+  assert.equal(est.prediccionLAC, 1);
+  for (const id of ids.filter(x => x !== 'arco-y-sector')) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas['arco-y-sector'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', '«Ya la estudié» no se toca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
+// 3 dic (etapa 13): Resumen y síntesis, rehecha con sus tres ids y otra Predice en cada uno; sumó suprimir y relaciones.
+test('Etapa 13, Resumen y síntesis rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.resumen-y-sintesis';
+  const IDS = ['alcance', 'parafrasis', 'sintesis'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-14' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.sintesis.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionRS, 1);
+  assert.equal(est.estudiadaRS, 1);
+  assert.equal(est.teoria[U].ideas.alcance.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas.parafrasis.prediccion, undefined);
+  assert.equal(est.teoria[U].ideas.sintesis.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-14', 'terminó las tres de antes');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { alcance: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
