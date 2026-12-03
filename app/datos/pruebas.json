@@ -384,6 +384,30 @@
     "TAL-DOS-A-usa-2ac": {
      "respaldo": "hipotesis",
      "describe": "Calcula Δ con 2ac en vez de 4ac"
+    },
+    "AL22-un-solo-caso": {
+     "respaldo": "parcial",
+     "describe": "Resuelve solo el caso en que lo de adentro es igual, y olvida el del opuesto"
+    },
+    "TAL-CASO-MAL-cambia-un-termino": {
+     "respaldo": "hipotesis",
+     "describe": "En el caso del opuesto cambia el signo de un solo término"
+    },
+    "TAL-SIGNO-SUMA-cambia-el-signo": {
+     "respaldo": "hipotesis",
+     "describe": "Suma bien las soluciones pero cambia el signo del resultado"
+    },
+    "TAL-BORDE-quita-los-bordes": {
+     "respaldo": "hipotesis",
+     "describe": "Con ≤ deja fuera los bordes, como si fuera <"
+    },
+    "TAL-SIN-DIVIDIR-no-divide": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta los enteros del tramo de px sin dividir entre p"
+    },
+    "TAL-EXTERIOR-toma-lo-de-afuera": {
+     "respaldo": "hipotesis",
+     "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"
     }
    },
    "pares": [
@@ -2196,6 +2220,30 @@
     "OS-UN-MEDIO": {
      "respaldo": "hipotesis",
      "describe": "Hipótesis: deja un solo ½ al igualar las energías del resorte y del movimiento."
+    },
+    "AR-RAZON-PESOS": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: toma la razón de las dos pesadas como densidad relativa (trampa de San Marcos 2020-I)."
+    },
+    "AR-PESO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: saca la masa del peso dentro del agua en vez del peso en el aire."
+    },
+    "FL-PESO-DENS": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: usa el peso en vez de la masa en la densidad (da el peso específico)."
+    },
+    "BE-APRIETA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: cree que la presión sube donde el tubo se angosta (trampa de San Marcos 2025-II y 2027-I)."
+    },
+    "BE-DIAMETRO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: usa la razón de diámetros sin elevarla al cuadrado (trampa de San Marcos 2025-II)."
+    },
+    "BE-SIN-MEDIO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: olvida el ½ de ½ · ρ · v²."
     }
    },
    "pares": [
@@ -3439,6 +3487,18 @@
    "version": "1.2.0",
    "minutos": 16,
    "errores": {
+    "GQ19-siempre-100": {
+     "respaldo": "documentado",
+     "describe": "Cree que el agua hierve siempre a 100 °C, a cualquier presión"
+    },
+    "QM-EBULLICION-PROPORCIONAL": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la temperatura de ebullición es proporcional a la presión de afuera"
+    },
+    "QM-EBULLICION-INVERSA": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que con menos presión afuera el agua hierve más caliente"
+    },
     "GQ10-fraccion-en-masa": {
      "respaldo": "parcial",
      "describe": "Saca la fracción de cada gas con sus gramos y no con sus moles"
@@ -3549,7 +3609,7 @@
     },
     "rigido-presion-fija": {
      "respaldo": "parcial",
-     "describe": "Cree que en un recipiente rígido la presión no cambia al calentar"
+     "describe": "Cree que en un recipiente rígido la presión no cambia con la temperatura"
     },
     "usa-celsius": {
      "respaldo": "hipotesis",
@@ -3815,37 +3875,37 @@
      "unidad": "quimica.gases",
      "mide": "Ecuación de los gases con presión absoluta y temperatura en kelvin",
      "A": {
-      "enunciado": "Un tanque rígido tiene gas a 27 °C y su manómetro marca 3 atm. Se calienta hasta 177 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
+      "enunciado": "Un tanque rígido de aire comprimido quedó al sol y llegó a 47 °C; su manómetro marca 7 atm. En la noche se enfría hasta 7 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
       "opciones": [
        {
-        "texto": "4,5 atm"
+        "texto": "6,1 atm"
        },
        {
-        "texto": "3 atm"
+        "texto": "7 atm"
        },
        {
-        "texto": "25,2 atm"
+        "texto": "0,19 atm"
        },
        {
-        "texto": "5 atm"
+        "texto": "6 atm"
        }
       ],
       "k": "651c78627f4b10cf894f2aa19bf7bfba78aea94d9b02721c880c4eb81610eba6ba6fb733a052e0f68617ed2f3ec158550efb84dcead078e6a8b7bd1c29f6801d3bdb3b139cdf"
      },
      "B": {
-      "enunciado": "Un balón de acero (rígido) tiene gas a 7 °C y su manómetro marca 2 atm. Se calienta hasta 147 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
+      "enunciado": "Un cilindro de acero (rígido) con nitrógeno quedó al sol y llegó a 47 °C; su manómetro marca 3 atm. A la sombra se enfría hasta 15 °C. ¿Cuánto marca ahora el manómetro? (Presión atmosférica: 1 atm)",
       "opciones": [
+       {
+        "texto": "2,7 atm"
+       },
        {
         "texto": "3 atm"
        },
        {
-        "texto": "2 atm"
+        "texto": "0,28 atm"
        },
        {
-        "texto": "62 atm"
-       },
-       {
-        "texto": "3,5 atm"
+        "texto": "2,6 atm"
        }
       ],
       "k": "e7ab34560e51af055f92cbedf48cfe2f4008190ba56b65dfca6e8201624acf8415347e3d66e24a8aaa71e2ac1ecd87fbce6ffb32bdae2bfe7832afd3cc0a9d71bfed754e0220"
@@ -5232,6 +5292,30 @@
     "FUN-SUMA-B-suma-los-B": {
      "respaldo": "hipotesis",
      "describe": "Suma los dos B y divide 2π entre esa suma"
+    },
+    "IN14-copia-el-dominio": {
+     "respaldo": "hipotesis",
+     "describe": "Copia el dominio [−1; 1] de la inversa sin despejar x"
+    },
+    "IN15-signo-al-despejar": {
+     "respaldo": "hipotesis",
+     "describe": "Al despejar x cambia mal el signo del número suelto"
+    },
+    "IN16-no-divide": {
+     "respaldo": "hipotesis",
+     "describe": "Al despejar x no divide entre el número que lo multiplica"
+    },
+    "INV-ANGULO-POR-X-da-el-angulo": {
+     "respaldo": "hipotesis",
+     "describe": "Da el ángulo despejado (el arco seno) en vez del número x"
+    },
+    "IN7-seno-por-coseno": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el coseno del ángulo en vez de su seno"
+    },
+    "IN29-signo": {
+     "respaldo": "hipotesis",
+     "describe": "Le pone a la respuesta el signo contrario"
     }
    },
    "pares": [

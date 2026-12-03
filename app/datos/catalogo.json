@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -491,7 +491,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 54
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -546,7 +546,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 64
+      "terminos": 65
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -597,7 +597,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 60
+      "terminos": 61
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 54
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -703,7 +703,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 56
+      "terminos": 58
      }
     },
     {
@@ -751,7 +751,7 @@
        "ondas-estacionarias": "Solo caben medias ondas",
        "intensidad-decibeles": "Los decibeles no se suman"
       },
-      "terminos": 31
+      "terminos": 32
      }
     },
     {
@@ -763,7 +763,6 @@
       "Manómetro, barómetro y vasos comunicantes",
       "Principio de Pascal",
       "Principio de Arquímedes",
-      "Tensión superficial",
       "Caudal, continuidad y Bernoulli (solo San Marcos)"
      ],
      "universidades": {
@@ -781,28 +780,28 @@
      "potencial_visual": "alto",
      "grado": 4,
      "requiere": [
-      "fisica.estatica"
+      "fisica.trabajo-y-energia"
      ],
      "plantillas": [
+      "fis-fluidos",
       "fluidos",
       "fluidos-hidrodinamica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/fluidos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-vasos.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/fis-fluidos.js"
       ],
       "ideas": 6,
       "titulos": {
-       "presion-profundidad": "Igual profundidad, igual presión",
-       "vasos-comunicantes": "Misma altura, misma presión",
-       "prensa-hidraulica": "La prensa multiplica la fuerza",
-       "empuje": "El empuje es el líquido desalojado",
-       "tension-superficial": "La superficie tira como una piel",
-       "bernoulli": "Más rápido, menos presión"
+       "presion": "Presión y densidad",
+       "presion-profundidad": "Presión hidrostática",
+       "vasos-comunicantes": "Vasos comunicantes y manómetro",
+       "prensa-hidraulica": "Principio de Pascal",
+       "empuje": "Principio de Arquímedes",
+       "bernoulli": "Caudal y Bernoulli"
       },
-      "terminos": 29
+      "terminos": 47
      }
     },
     {
@@ -852,7 +851,7 @@
        "dilatacion": "Al calentarse, todo largo crece",
        "transferencia": "Tres caminos del calor"
       },
-      "terminos": 30
+      "terminos": 29
      }
     },
     {
@@ -957,7 +956,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 28
+      "terminos": 29
      }
     },
     {
@@ -1390,7 +1389,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 51
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1606,7 +1605,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 55
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1829,7 +1828,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 52
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -1950,7 +1949,7 @@
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 39
+      "terminos": 38
      }
     },
     {
@@ -1984,6 +1983,7 @@
       "quimica.gases"
      ],
      "plantillas": [
+      "liquidos-practica",
       "liquidos-y-solidos",
       "quimica-conceptos",
       "conversiones-quimica"
@@ -1991,20 +1991,24 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/liquidos-y-solidos.js",
       "requiere": [
-       "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/ejes.js",
        "/plantillas/liquidos-y-solidos/motor.js",
+       "/plantillas/liquidos-practica/motor.js",
+       "/nucleo/elementos.js",
+       "/nucleo/kit/piezas/quim-particulas.js",
+       "/nucleo/kit/piezas/quim-liquidos.js",
+       "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-red-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "orden-y-libertad": "Orden y libertad de las partículas",
-       "capilaridad": "La superficie que jala",
+       "orden-y-libertad": "Sólido, líquido y gas",
+       "cristales": "Sólidos cristalinos y amorfos",
+       "capilaridad": "Tensión superficial y viscosidad",
        "presion-vapor": "Hervir es igualar la presión",
        "diagrama-fases": "El mapa de las fases",
-       "gas-humedo": "Aire húmedo y rocío"
+       "gas-humedo": "Aire húmedo y gas sobre agua"
       },
-      "terminos": 31
+      "terminos": 52
      }
     },
     {
@@ -2054,7 +2058,7 @@
        "diluir-y-retirar": "Diluir no es retirar",
        "estequiometria-solucion": "Reaccionar en solución: n = c·V"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -2102,7 +2106,7 @@
        "orden-reaccion": "El orden sale de los datos",
        "vida-media": "La mitad en tiempos iguales"
       },
-      "terminos": 39
+      "terminos": 38
      }
     },
     {
@@ -2309,7 +2313,7 @@
        "cis-trans-optica": "Cis, trans y el espejo",
        "reacciones-organicas": "Qué enlace cambia en la reacción"
       },
-      "terminos": 46
+      "terminos": 45
      }
     },
     {
@@ -2472,7 +2476,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -2625,7 +2629,7 @@
        "cuantificadores": "Un contraejemplo basta",
        "certezas": "Seguro es en todos los casos"
       },
-      "terminos": 26
+      "terminos": 27
      }
     },
     {
@@ -2673,7 +2677,7 @@
        "acotados": "Acotado no es tener máximo",
        "tabla-operacion": "Una tabla se comprueba"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -2720,7 +2724,7 @@
        "radicales": "La raíz cuadrada es un lado",
        "exponente-fraccionario": "La raíz es un exponente fraccionario"
       },
-      "terminos": 31
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/algebra/exponentes-y-productos-notables.js"
     },
@@ -2772,7 +2776,7 @@
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
       },
-      "terminos": 39
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/algebra/productos-notables.js"
     },
@@ -2826,7 +2830,7 @@
        "discriminante": "El discriminante",
        "suma-producto": "Suma y producto de raíces"
       },
-      "terminos": 42
+      "terminos": 45
      }
     },
     {
@@ -2878,7 +2882,7 @@
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 48
+      "terminos": 50
      }
     },
     {
@@ -2907,9 +2911,11 @@
      "potencial_visual": "medio",
      "grado": 4,
      "requiere": [
-      "algebra.inecuaciones"
+      "algebra.inecuaciones",
+      "algebra.exponentes-y-productos-notables"
      ],
      "plantillas": [
+      "valor-absoluto-practica",
       "grafica-perillas",
       "sistemas-ecuaciones",
       "inecuaciones-planteo"
@@ -2918,16 +2924,18 @@
       "archivo": "/contenido/teoria/algebra/valor-absoluto-y-radicales.js",
       "requiere": [
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/alg-absoluto.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
        "distancia": "Valor absoluto es distancia",
-       "casos-absoluto": "Cada candidato se comprueba",
-       "radical-ecuacion": "Cuadrar trae candidatos de más",
-       "radical-inecuacion": "Primero el dominio, después cuadrar"
+       "casos-absoluto": "Ecuación con valor absoluto",
+       "inecuacion-absoluto": "Inecuación con valor absoluto",
+       "radical-ecuacion": "Ecuación con radicales",
+       "radical-inecuacion": "Inecuación con radicales"
       },
-      "terminos": 25
+      "terminos": 45
      }
     },
     {
@@ -3032,7 +3040,7 @@
        "teorema-resto": "Teorema del resto",
        "cocientes-notables": "Cocientes notables"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/algebra/division-de-polinomios.js"
     },
@@ -3088,7 +3096,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3147,7 +3155,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 76
+      "terminos": 78
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3202,7 +3210,7 @@
        "traslaciones": "Restar adentro corre a la derecha",
        "polinomial": "Raíces y extremos de un polinomio"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -3301,7 +3309,7 @@
        "ecuaciones": "Resolver y revisar el argumento",
        "inecuaciones": "Base menor que 1 invierte"
       },
-      "terminos": 34
+      "terminos": 36
      }
     },
     {
@@ -3352,7 +3360,7 @@
        "raices": "n raíces en un polígono",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 34
+      "terminos": 36
      }
     },
     {
@@ -3405,7 +3413,7 @@
        "inversa-adjunta": "La inversa deshace a A",
        "rango": "Rango: filas que aportan"
       },
-      "terminos": 26
+      "terminos": 27
      }
     },
     {
@@ -3458,7 +3466,7 @@
        "rouche": "Rangos que deciden",
        "no-lineal": "Curvas que se cruzan"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -3508,7 +3516,7 @@
        "recta-de-nivel": "La recta de nivel se despide",
        "casos-especiales": "Lado entero, sin tope o vacío"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -3555,7 +3563,7 @@
        "telescopica": "Lo de en medio se cancela",
        "serie-geometrica": "La suma infinita es un límite"
       },
-      "terminos": 22
+      "terminos": 23
      }
     },
     {
@@ -3608,7 +3616,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 46
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -5767,7 +5775,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 39
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -5815,7 +5823,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
     },
@@ -5865,7 +5873,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -5910,7 +5918,7 @@
        "ecuaciones": "Tres ecuaciones, una recta",
        "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -5959,7 +5967,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 57
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
     },
@@ -6008,7 +6016,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 56
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6063,7 +6071,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 64
+      "terminos": 67
      }
     },
     {
@@ -6250,7 +6258,7 @@
        "cadena-flechas": "Una cadena de flechas",
        "doblar-y-doblar": "Doblar y doblar"
       },
-      "terminos": 30
+      "terminos": 32
      }
     },
     {
@@ -6306,7 +6314,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 62
+      "terminos": 65
      }
     },
     {
@@ -6345,17 +6353,20 @@
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/funciones-trigonometricas-inversas.js",
       "requiere": [
-       "/nucleo/kit/piezas/trig-plano.js"
+       "/nucleo/kit/piezas/trig-plano.js",
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "rama-arcoseno": "Una inversa elige una rama",
-       "tres-ramas": "Cada inversa, su rama",
-       "componer": "Componer sin cancelar a ciegas",
-       "grafica-reflejo": "La gráfica se refleja",
-       "otras-tres": "arccot, arcsec y arccsc"
+       "rama-arcoseno": "Arco seno: una sola respuesta",
+       "tres-ramas": "Arco coseno: el avance",
+       "arcotangente": "Arco tangente: luz en la pared",
+       "otras-tres": "Arco cotangente, secante y cosecante",
+       "grafica-reflejo": "Dominio, rango y gráfica",
+       "componer": "Componer sin cancelar a ciegas"
       },
-      "terminos": 39
+      "terminos": 66
      }
     },
     {
@@ -6403,7 +6414,7 @@
        "factorizar": "Factorizar, no dividir",
        "sistemas": "Un sistema pide ambas"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -6453,7 +6464,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -6501,7 +6512,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 35
+      "terminos": 37
      }
     },
     {
@@ -6548,7 +6559,7 @@
        "recta-tangente": "Tocar una sola vez",
        "rotacion-ecuacion-general": "Girar los ejes, no la curva"
       },
-      "terminos": 43
+      "terminos": 45
      }
     },
     {
@@ -6590,7 +6601,7 @@
        "de-moivre": "De Moivre: potencias que giran",
        "exponencial": "La forma exponencial"
       },
-      "terminos": 35
+      "terminos": 36
      }
     }
    ]
@@ -9935,6 +9946,30 @@
     "/plantillas/fis-estatica/papel.json"
    ]
   },
+  "fis-fluidos": {
+   "id": "fis-fluidos",
+   "titulo": "Fluidos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.fluidos"
+   ],
+   "url": "#/practica/fis-fluidos",
+   "ideas": [
+    "presion",
+    "presion-profundidad",
+    "vasos-comunicantes",
+    "prensa-hidraulica",
+    "empuje",
+    "bernoulli"
+   ],
+   "papel": "/plantillas/fis-fluidos/papel.json",
+   "archivos": [
+    "/plantillas/fis-fluidos/generador.js",
+    "/plantillas/fis-fluidos/papel.json"
+   ]
+  },
   "fis-gravitacion": {
    "id": "fis-gravitacion",
    "titulo": "Gravitación, órbitas y escape",
@@ -10109,7 +10144,8 @@
     "/plantillas/fluidos/index.html",
     "/plantillas/fluidos/motor.js",
     "/plantillas/fluidos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "fluidos-hidrodinamica": {
    "id": "fluidos-hidrodinamica",
@@ -10125,7 +10161,8 @@
    "archivos": [
     "/plantillas/fluidos-hidrodinamica/generador.js",
     "/plantillas/fluidos-hidrodinamica/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "fracciones": {
    "id": "fracciones",
@@ -10216,6 +10253,9 @@
     "/plantillas/funciones-trig-inversas/index.html",
     "/plantillas/funciones-trig-inversas/motor.js",
     "/plantillas/funciones-trig-inversas/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.funciones-trigonometricas-inversas"
    ]
   },
   "gases": {
@@ -10686,7 +10726,8 @@
     "/plantillas/grafica-perillas/papel.json"
    ],
    "rehacer": [
-    "algebra.inecuaciones"
+    "algebra.inecuaciones",
+    "algebra.valor-absoluto-y-radicales"
    ]
   },
   "gravitacion": {
@@ -10812,7 +10853,8 @@
     "/plantillas/inecuaciones-planteo/papel.json"
    ],
    "rehacer": [
-    "algebra.inecuaciones"
+    "algebra.inecuaciones",
+    "algebra.valor-absoluto-y-radicales"
    ]
   },
   "inecuaciones-practica": {
@@ -11003,6 +11045,30 @@
    ],
    "rehacer": true
   },
+  "liquidos-practica": {
+   "id": "liquidos-practica",
+   "titulo": "Líquidos, sólidos y cambios de estado",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.liquidos-y-solidos"
+   ],
+   "url": "#/practica/liquidos-practica",
+   "ideas": [
+    "orden-y-libertad",
+    "cristales",
+    "capilaridad",
+    "presion-vapor",
+    "diagrama-fases",
+    "gas-humedo"
+   ],
+   "papel": "/plantillas/liquidos-practica/papel.json",
+   "archivos": [
+    "/plantillas/liquidos-practica/generador.js",
+    "/plantillas/liquidos-practica/papel.json"
+   ]
+  },
   "liquidos-y-solidos": {
    "id": "liquidos-y-solidos",
    "titulo": "El frasco cerrado: presión de vapor, ebullición y fuerzas entre moléculas",
@@ -11018,7 +11084,8 @@
     "/plantillas/liquidos-y-solidos/index.html",
     "/plantillas/liquidos-y-solidos/motor.js",
     "/plantillas/liquidos-y-solidos/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "logica": {
    "id": "logica",
@@ -12841,7 +12908,8 @@
     "/plantillas/sistemas-ecuaciones/papel.json"
    ],
    "rehacer": [
-    "algebra.ecuaciones-lineales-y-cuadraticas"
+    "algebra.ecuaciones-lineales-y-cuadraticas",
+    "algebra.valor-absoluto-y-radicales"
    ]
   },
   "solidos": {
@@ -13490,11 +13558,19 @@
    "titulo": "Funciones trigonométricas inversas: rangos, sumas y gráficas",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "trigonometria.funciones-trigonometricas-inversas"
    ],
    "url": "#/practica/trig-inversas",
+   "ideas": [
+    "rama-arcoseno",
+    "tres-ramas",
+    "arcotangente",
+    "otras-tres",
+    "grafica-reflejo",
+    "componer"
+   ],
    "papel": "/plantillas/trig-inversas/papel.json",
    "archivos": [
     "/plantillas/trig-inversas/generador.js",
@@ -13624,6 +13700,29 @@
    "archivos": [
     "/plantillas/trig-sistemas-angulares/generador.js",
     "/plantillas/trig-sistemas-angulares/papel.json"
+   ]
+  },
+  "valor-absoluto-practica": {
+   "id": "valor-absoluto-practica",
+   "titulo": "Valor absoluto y radicales",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.valor-absoluto-y-radicales"
+   ],
+   "url": "#/practica/valor-absoluto-practica",
+   "ideas": [
+    "distancia",
+    "casos-absoluto",
+    "inecuacion-absoluto",
+    "radical-ecuacion",
+    "radical-inecuacion"
+   ],
+   "papel": "/plantillas/valor-absoluto-practica/papel.json",
+   "archivos": [
+    "/plantillas/valor-absoluto-practica/generador.js",
+    "/plantillas/valor-absoluto-practica/papel.json"
    ]
   },
   "vectores": {

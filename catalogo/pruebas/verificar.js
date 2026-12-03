@@ -210,6 +210,8 @@ const V = {
     } };
   },
   'qui-03': d => {
+    // 3 dic (etapa 12): el tanque se enfría; ningún ítem invita a calentar un recipiente cerrado (seguridad).
+    if (!(d.T2C < d.T1C)) throw new Error('qui-03: el tanque rígido tiene que enfriarse, no calentarse');
     const t = motor('gases').tanque({ Pman1: d.Pman1, T1C: d.T1C, T2C: d.T2C });
     return { correcta: t.Pman2, errores: { 'usa-presion-manometrica': t.conManometrica, 'rigido-presion-fija': d.Pman1, 'usa-celsius': t.conCelsiusAbs - 1 } };
   },
@@ -958,6 +960,19 @@ const V = {
     return { correcta: k, errores: { 'TAL-BORDE-acepta-delta-cero': d.b * d.b / 4 % 1 === 0 ? d.b * d.b / 4 : Math.floor(d.b * d.b / 4),
       'TAL-OLVIDA-4-delta-sin-el-4': d.b * d.b + 1, 'TAL-DOS-A-usa-2ac': Math.floor(d.b * d.b / 2) + 1 } }; },
 
+  // va-01 y va-02 (reserva, 3 dic, etapa 12 de álgebra: «Valor absoluto y radicales»; las formas ya tienen 10 pares). La
+  // plantilla valor-absoluto-practica no tiene motor: se rehace aquí probando números uno por uno. va-01: las soluciones
+  // de |px + q| = |rx + s| en una grilla de denominador 60, y los errores (un solo caso, el opuesto de un solo término, el
+  // signo de la suma). va-02: los enteros con |px − q| rel k; los errores cambian el borde, no dividen o toman lo de afuera.
+  'va-01': d => { const sol = []; for (let i = -6000; i <= 6000; i++) { const x = i / 60; if (Math.abs(Math.abs(d.p * x + d.q) - Math.abs(d.r * x + d.s)) < 1e-9) sol.push(x); }
+    const suma = sol.reduce((a, b) => a + b, 0), uno = (d.s - d.q) / (d.p - d.r);
+    return { correcta: suma, errores: { 'AL22-un-solo-caso': uno, 'TAL-CASO-MAL-cambia-un-termino': uno + (d.s - d.q) / (d.p + d.r), 'TAL-SIGNO-SUMA-cambia-el-signo': -suma } }; },
+  'va-02': d => { const R = { '<': (u, w) => u < w, '≤': (u, w) => u <= w };
+    const cuenta = rel => { let n = 0; for (let t = -200; t <= 200; t++) if (R[rel](Math.abs(d.p * t - d.q), d.k)) n++; return n; };
+    const otra = d.rel === '≤' ? '<' : '≤';
+    return { correcta: cuenta(d.rel), errores: { [d.rel === '≤' ? 'TAL-BORDE-quita-los-bordes' : 'TAL-BORDE-pone-los-bordes']: cuenta(otra),
+      'TAL-SIN-DIVIDIR-no-divide': d.rel === '≤' ? 2 * d.k + 1 : 2 * d.k - 1, 'TAL-EXTERIOR-toma-lo-de-afuera': 'infinitos' } }; },
+
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
   // geo-05, de Relaciones métricas, volvió a las formas el 18 nov en el lugar que dejó geo-13).
@@ -1100,6 +1115,18 @@ const V = {
   'tri-23': d => { const f = x => Math.sin(d.m * x) + Math.cos(d.n * x);
     const T = (() => { for (let k = 1; k <= 600; k++) { const t = k * Math.PI / 60; let ok = true; for (let i = 0; i < 200 && ok; i++) { const x = 0.11 + 0.07 * i; if (Math.abs(f(x + t) - f(x)) > 1e-9) ok = false; } if (ok) return t; } return NaN; })();
     return { correcta: T, errores: { 'PER-MENOR-el-mas-corto': 2 * Math.PI / Math.max(d.m, d.n), 'PER-SUMA-suma-de-periodos': 2 * Math.PI / d.m + 2 * Math.PI / d.n, 'FUN-SUMA-B-suma-los-B': 2 * Math.PI / (d.m + d.n) } }; },
+  // tri-24 y tri-25 (reserva, 3 dic, etapa 12: «Funciones trigonométricas inversas»). Cuentas aparte, con Math: tri-24, los x
+  // de un barrido de 1/1200 donde |bx + c| ≤ 1 (y los tramos de los tres errores); tri-25, el x de [−1; 1] que cumple la
+  // ecuación, buscado con un barrido de 0,00001 (el ángulo que se despeja: arccos x en la forma E, arcsen x en la C).
+  'tri-24': d => { const fr = v => { for (let q = 1; q <= 12; q++) { const n = Math.round(v * q); if (Math.abs(v * q - n) < 1e-6) { const m = (a, b) => (b ? m(b, a % b) : Math.abs(a)), k = m(n, q) || 1; return `${n < 0 ? '−' : ''}${Math.abs(n / k)}${q / k === 1 ? '' : '/' + q / k}`; } } return String(v); };
+    const xs = []; for (let i = 0; i <= 24000; i++) { const x = -10 + i / 1200; if (Math.abs(d.b * x + d.c) <= 1 + 1e-9) xs.push(x); }
+    const iv = (a, b) => `[${fr(Math.min(a, b))}; ${fr(Math.max(a, b))}]`;
+    return { correcta: iv(xs[0], xs[xs.length - 1]), errores: { 'IN14-copia-el-dominio': '[−1; 1]', 'IN15-signo-al-despejar': iv((-1 + d.c) / d.b, (1 + d.c) / d.b), 'IN16-no-divide': iv(-1 - d.c, 1 - d.c) } }; },
+  'tri-25': d => { const L = d.forma === 'E' ? x => Math.acos(x) - Math.asin(x) : x => Math.asin(x) - Math.acos(x), r = d.r * Math.PI / 180;
+    let best = null; for (let i = 0; i <= 200000; i++) { const x = -1 + i / 100000, e = Math.abs(L(x) - r); if (best === null || e < best[1]) best = [x, e]; }
+    const nombre = v => [[0.5, '1/2'], [Math.sqrt(3) / 2, '√3/2'], [Math.SQRT2 / 2, '√2/2']].map(([n, t]) => (Math.abs(Math.abs(v) - n) < 1e-4 ? (v < 0 ? '−' : '') + t : null)).find(Boolean);
+    const x = best[0], ang = d.forma === 'E' ? Math.acos(x) : Math.asin(x), otra = d.forma === 'E' ? Math.sin(ang) : Math.cos(ang);
+    return { correcta: nombre(x), errores: { 'INV-ANGULO-POR-X-da-el-angulo': Math.abs(ang - Math.PI / 3) < 1e-4 ? 'π/3' : Math.abs(ang - Math.PI / 6) < 1e-4 ? 'π/6' : '?', 'IN7-seno-por-coseno': nombre(otra), 'IN29-signo': nombre(-x) } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1151,6 +1178,10 @@ const V = {
     return { correcta: mE - reac, errores: { 'QM-SOBRA-REACCIONA': reac, 'ES19-resta-masas': Math.abs(mA - mB), 'ES22-todo-el-exceso': mE } }; },
   // qui-26 (reserva, 1 dic, etapa 11: «Estado gaseoso»): el motor de gases reparte la presión total por moles (dalton);
   // los errores: la fracción con gramos, la parcial del otro gas y la mitad de la total.
+  // qui-27 (reserva, 3 dic, etapa 12: «Líquidos, sólidos y cambios de estado»): el motor de la escena da la temperatura a
+  // la que la presión de vapor del agua iguala la de afuera (Antoine); los errores, con la misma presión del enunciado.
+  'qui-27': d => { const T = motor('liquidos-y-solidos').ebullicion('agua', d.P).T;
+    return { correcta: T, errores: { 'GQ19-siempre-100': 100, 'QM-EBULLICION-PROPORCIONAL': 100 * d.P / 760, 'QM-EBULLICION-INVERSA': 200 - T } }; },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 
@@ -1255,6 +1286,19 @@ const V = {
     for (let i = 0; i < n; i++) E += d.k * (A * (i + 0.5) / n) * A / n;
     const v = Math.sqrt(2 * E / d.m);
     return { correcta: v, errores: { 'OS-SIN-RAIZ': d.k / d.m * A, 'OS-CM': v * 100, 'OS-UN-MEDIO': v / Math.SQRT2 } };
+  },
+
+  // flu-01 y flu-02 (reserva, 3 dic, etapa 12: «Fluidos»). Sin motor: el volumen sale del empuje buscado por bisección
+  // y la presión del tramo angosto, de las áreas con π y de la energía por volumen de cada tramo.
+  'flu-01': d => {
+    const E = d.Wa - d.Ww; let lo = 0, hi = 1; for (let i = 0; i < 80; i++) { const V = (lo + hi) / 2; if (1000 * 10 * V < E) lo = V; else hi = V; }
+    const V = (lo + hi) / 2, m = d.Wa / 10;
+    return { correcta: m / V, errores: { 'AR-RAZON-PESOS': 1000 * d.Wa / d.Ww, 'AR-PESO': d.Ww / 10 / V, 'FL-PESO-DENS': d.Wa / V } };
+  },
+  'flu-02': d => {
+    const A = D => PI * (D / 200) ** 2, v2 = d.v1 * A(d.D1) / A(d.D2), e = v => 0.5 * 1000 * v * v, dp = (e(v2) - e(d.v1)) / 1000;
+    const vd = d.v1 * d.D1 / d.D2, dpd = (e(vd) - e(d.v1)) / 1000;
+    return { correcta: d.P1 - dp, errores: { 'BE-APRIETA': d.P1 + dp, 'BE-DIAMETRO': d.P1 - dpd, 'BE-SIN-MEDIO': d.P1 - 2 * dp } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

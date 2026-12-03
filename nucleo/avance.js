@@ -132,11 +132,35 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 12 (3 dic): Fluidos conservó cinco ids, los cinco con otra Predice; quitó tension-superficial (el tema pasó a
+    // Química) y sumó presion (docs/etapa12/propuesta-fisica.md, decisiones 1, 2 y 5). Quien terminó las seis de antes
+    // conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'fisica.fluidos', p: 'prediccionFL', e: 'estudiadaFL',
+      cambian: ['presion-profundidad', 'vasos-comunicantes', 'prensa-hidraulica', 'empuje', 'bernoulli'],
+      antes: ['presion-profundidad', 'vasos-comunicantes', 'prensa-hidraulica', 'empuje', 'tension-superficial', 'bernoulli'] },
+    // Etapa 12 (3 dic): Valor absoluto y radicales conservó sus cuatro ids; distancia y casos-absoluto cambiaron su Predice
+    // (las de radicales se conservan) y sumó inecuacion-absoluto (docs/etapa12/propuesta-algebra.md, decisión 3). Quien
+    // terminó las cuatro de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'algebra.valor-absoluto-y-radicales', p: 'prediccionVA', e: 'estudiadaVA',
+      cambian: ['distancia', 'casos-absoluto'], antes: ['distancia', 'casos-absoluto', 'radical-ecuacion', 'radical-inecuacion'] },
+    // Etapa 12 (3 dic): Líquidos y sólidos conservó sus cinco ids con otra Predice en cuatro (orden-y-libertad,
+    // capilaridad, presion-vapor y diagrama-fases); gas-humedo conserva la pregunta y los ids de opción, con otros números,
+    // y también se vuelve a preguntar. Sumó cristales (docs/etapa12/propuesta-quimica.md, decisión 7). Quien terminó las
+    // cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'quimica.liquidos-y-solidos', p: 'prediccionLS', e: 'estudiadaLS',
+      cambian: ['orden-y-libertad', 'capilaridad', 'presion-vapor', 'diagrama-fases', 'gas-humedo'],
+      antes: ['orden-y-libertad', 'capilaridad', 'presion-vapor', 'diagrama-fases', 'gas-humedo'] },
     // Etapa 12 (3 dic): Razones y proporciones conservó restar-dividir, proporcion, medias y serie, las cuatro con otra
     // Predice, y sumó partes y cambios (docs/etapa12/propuesta-aritmetica.md, decisión 5). Quien terminó las cuatro de
     // antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
     { u: 'aritmetica.razones-y-proporciones', p: 'prediccionRZ', e: 'estudiadaRZ',
       cambian: ['restar-dividir', 'proporcion', 'medias', 'serie'], antes: ['restar-dividir', 'proporcion', 'medias', 'serie'] },
+    // Etapa 12 (3 dic): Funciones trigonométricas inversas conservó sus cinco ids, los cinco con otra Predice, y sumó
+    // arcotangente (docs/etapa12/propuesta-trigonometria.md, sección 0). Quien terminó las cinco de antes conserva
+    // «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.funciones-trigonometricas-inversas', p: 'prediccionFI', e: 'estudiadaFI',
+      cambian: ['rama-arcoseno', 'tres-ramas', 'componer', 'grafica-reflejo', 'otras-tres'],
+      antes: ['rama-arcoseno', 'tres-ramas', 'componer', 'grafica-reflejo', 'otras-tres'] },
     // Etapa 11 (2 dic): Máximos y mínimos conservó precio-que-mas-recauda y reflejo con otra Predice, quitó
     // minimo-personas y regiones-con-rectas y sumó cota-y-caso, reparto-extremo, suma-fija y encaje
     // (docs/etapa11/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva
