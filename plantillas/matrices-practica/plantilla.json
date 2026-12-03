@@ -1,0 +1,22 @@
+{
+  "id": "matrices-practica",
+  "titulo": "Matrices y determinantes",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.matrices-y-determinantes"
+  ],
+  "temas": [
+    "Tipos de matrices",
+    "Operaciones con matrices",
+    "Traza y transpuesta",
+    "Determinantes y propiedades",
+    "Matriz inversa y adjunta",
+    "Rango de una matriz"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -1,0 +1,207 @@
+{
+  "plantilla": "matrices-practica",
+  "nota": "Un caso por tipo (20 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Script aparte (3 dic 2026, scratchpad de la sesión, e14/algebra/casos.js): con los números del problema calcula determinantes por permutaciones, el rango por eliminación con fracciones exactas, la inversa por Gauss-Jordan (no por la adjunta), los sistemas 2 × 2 por sustitución y los parámetros k probando una grilla de enteros, y se queda con la única alternativa que cumple; no mira cuál marca el generador.",
+  "casos": [
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "casillas",
+        "tipo": "elemento"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "casillas",
+        "tipo": "por-regla"
+      },
+      "esperado": {
+        "texto": "[2, 1, 0; 5, 4, 3]"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "casillas",
+        "tipo": "suma-escalar"
+      },
+      "esperado": {
+        "texto": "[9, 4; −5, 3]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "casillas",
+        "tipo": "igualdad"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "tipos-traza-transpuesta",
+        "tipo": "traza"
+      },
+      "esperado": {
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "tipos-traza-transpuesta",
+        "tipo": "transpuesta"
+      },
+      "esperado": {
+        "texto": "[−4, 9; 4, 1; 0, 1]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "tipos-traza-transpuesta",
+        "tipo": "simetrica"
+      },
+      "esperado": {
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "fila-por-columna",
+        "tipo": "orden"
+      },
+      "esperado": {
+        "texto": "AB es de 3 × 1"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "fila-por-columna",
+        "tipo": "elemento-producto"
+      },
+      "esperado": {
+        "texto": "11"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "fila-por-columna",
+        "tipo": "cuadrado"
+      },
+      "esperado": {
+        "texto": "[10, 8; 12, 10]"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "fila-por-columna",
+        "tipo": "traza-potencia"
+      },
+      "esperado": {
+        "texto": "−6"
+      }
+    },
+    {
+      "semilla": 4,
+      "entrada": {
+        "idea": "determinante-area",
+        "tipo": "det-2"
+      },
+      "esperado": {
+        "texto": "−17"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "determinante-area",
+        "tipo": "sarrus"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "determinante-area",
+        "tipo": "det-k"
+      },
+      "esperado": {
+        "texto": "24"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "determinante-area",
+        "tipo": "parametro"
+      },
+      "esperado": {
+        "texto": "−3"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "inversa-adjunta",
+        "tipo": "existe"
+      },
+      "esperado": {
+        "texto": "3"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "inversa-adjunta",
+        "tipo": "elemento-inversa"
+      },
+      "esperado": {
+        "texto": "−3/8"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "inversa-adjunta",
+        "tipo": "ecuacion"
+      },
+      "esperado": {
+        "texto": "−2"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "rango",
+        "tipo": "rango"
+      },
+      "esperado": {
+        "texto": "1"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "rango",
+        "tipo": "parametro-rango"
+      },
+      "esperado": {
+        "texto": "−1"
+      }
+    }
+  ]
+}

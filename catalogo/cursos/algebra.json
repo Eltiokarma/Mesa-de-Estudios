@@ -281,7 +281,7 @@
       "potencial_visual": "bajo",
       "grado": 5,
       "requiere": ["algebra.sistemas-de-ecuaciones"],
-      "plantillas": ["matrices", "sistemas-ecuaciones"],
+      "plantillas": ["matrices-practica", "matrices", "sistemas-ecuaciones"],
       "investigacion": null
     },
     {

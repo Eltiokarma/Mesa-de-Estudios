@@ -8,6 +8,30 @@
     "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
   ],
   "errores": {
+    "MT4-lineal": {
+      "respaldo": "parcial",
+      "describe": "Saca el factor k del determinante una sola vez, como si det(kA) fuera k · det A (Aygör y Özdağ, 2012)"
+    },
+    "MT24-por-elemento": {
+      "respaldo": "hipotesis",
+      "describe": "Saca el factor k una vez por cada elemento de la matriz, no una vez por fila"
+    },
+    "TAL-K-CUADRADO-una-fila-de-menos": {
+      "respaldo": "hipotesis",
+      "describe": "En una matriz de 3 × 3 saca el factor k solo dos veces, como si fuera de 2 × 2"
+    },
+    "TAL-ELEMENTO-IJ-fila-y-columna-cambiadas": {
+      "respaldo": "hipotesis",
+      "describe": "Para el elemento (i, j) de AB usa la fila j de A y la columna i de B"
+    },
+    "MT1-lugar-por-lugar": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica las matrices lugar por lugar, no fila por columna"
+    },
+    "MT2-calcula-BA": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula BA en vez de AB, como si el producto de matrices conmutara"
+    },
     "TAL-PIDE-OTRA-da-las-de-precio-mayor": {
       "respaldo": "hipotesis",
       "describe": "Resuelve el sistema y da la cantidad de entradas caras, no la diferencia que se pide"
@@ -2978,6 +3002,184 @@
             "texto": "9/7",
             "valor": 1.2857142857142858,
             "error": "TAL-PROPORCIONAL-iguala-con-los-totales"
+          }
+        ]
+      }
+    },
+    {
+      "par": "md-01",
+      "plantilla": "matrices-practica",
+      "unidad": "algebra.matrices-y-determinantes",
+      "mide": "Determinante de kA en una matriz de 3 × 3: el factor sale una vez por fila (UNI y San Marcos, propiedades del determinante)",
+      "A": {
+        "enunciado": "A es una matriz de 3 × 3 y det A = 5. ¿Cuánto vale det(2A)?",
+        "datos": {
+          "modelo": {
+            "n": 3,
+            "k": 2,
+            "d0": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "10",
+            "valor": 10,
+            "error": "MT4-lineal"
+          },
+          {
+            "texto": "40",
+            "valor": 40,
+            "correcta": true
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "TAL-K-CUADRADO-una-fila-de-menos"
+          },
+          {
+            "texto": "2 560",
+            "valor": 2560,
+            "error": "MT24-por-elemento"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "A es una matriz de 3 × 3 y det A = −2. ¿Cuánto vale det(3A)?",
+        "datos": {
+          "modelo": {
+            "n": 3,
+            "k": 3,
+            "d0": -2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−18",
+            "valor": -18,
+            "error": "TAL-K-CUADRADO-una-fila-de-menos"
+          },
+          {
+            "texto": "−39 366",
+            "valor": -39366,
+            "error": "MT24-por-elemento"
+          },
+          {
+            "texto": "−54",
+            "valor": -54,
+            "correcta": true
+          },
+          {
+            "texto": "−6",
+            "valor": -6,
+            "error": "MT4-lineal"
+          }
+        ]
+      }
+    },
+    {
+      "par": "md-02",
+      "plantilla": "matrices-practica",
+      "unidad": "algebra.matrices-y-determinantes",
+      "mide": "Un elemento del producto de dos matrices: fila de A por columna de B (UNI y San Marcos, operaciones con matrices)",
+      "A": {
+        "enunciado": "Si A = [2, −1; 3, 4] y B = [1, 5; 2, −3], ¿cuánto vale el elemento de AB en la fila 2, columna 1?",
+        "datos": {
+          "modelo": {
+            "A": [
+              [
+                2,
+                -1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "B": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                -3
+              ]
+            ],
+            "i": 2,
+            "j": 1
+          }
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "MT1-lugar-por-lugar"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "TAL-ELEMENTO-IJ-fila-y-columna-cambiadas"
+          },
+          {
+            "texto": "11",
+            "valor": 11,
+            "correcta": true
+          },
+          {
+            "texto": "−5",
+            "valor": -5,
+            "error": "MT2-calcula-BA"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si A = [3, −1; 5, −2] y B = [6, 1; 5, −1], ¿cuánto vale el elemento de AB en la fila 1, columna 2?",
+        "datos": {
+          "modelo": {
+            "A": [
+              [
+                3,
+                -1
+              ],
+              [
+                5,
+                -2
+              ]
+            ],
+            "B": [
+              [
+                6,
+                1
+              ],
+              [
+                5,
+                -1
+              ]
+            ],
+            "i": 1,
+            "j": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−8",
+            "valor": -8,
+            "error": "MT2-calcula-BA"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "−1",
+            "valor": -1,
+            "error": "MT1-lugar-por-lugar"
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "TAL-ELEMENTO-IJ-fila-y-columna-cambiadas"
           }
         ]
       }
