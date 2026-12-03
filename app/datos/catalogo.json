@@ -7601,7 +7601,7 @@
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
       },
-      "terminos": 29
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/analogias.js"
     },
@@ -7653,7 +7653,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 36
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7824,7 +7824,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 35
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7856,20 +7856,23 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "tipos-de-texto",
       "tipologia-textual"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/tipologia-textual.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 5,
       "titulos": {
-       "proposito": "El propósito decide el tipo",
        "normas-textualidad": "Qué hace que algo sea texto",
+       "proposito": "El propósito decide el tipo",
+       "explicar-o-defender": "Explicar o defender una postura",
+       "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 34
+      "terminos": 36
      }
     },
     {
@@ -7916,7 +7919,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -8048,7 +8051,7 @@
        "implicito": "Lo que se dice sin decir",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 23
+      "terminos": 22
      }
     },
     {
@@ -8178,7 +8181,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 24
+      "terminos": 25
      }
     },
     {
@@ -8218,7 +8221,7 @@
        "emisor-destinatario": "Quién habla y a quién",
        "misma-frase": "La misma frase, otra acción"
       },
-      "terminos": 19
+      "terminos": 18
      }
     },
     {
@@ -13337,6 +13340,29 @@
     "/contenido/razonamiento-verbal/textos/t034.json",
     "/contenido/razonamiento-verbal/textos/t055.json",
     "/plantillas/tipologia-textual/papel.json"
+   ]
+  },
+  "tipos-de-texto": {
+   "id": "tipos-de-texto",
+   "titulo": "El texto y sus tipos: qué es un texto, el propósito, tomar partido, la secuencia que organiza y los niveles de lectura",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.tipologia-textual"
+   ],
+   "url": "#/practica/tipos-de-texto",
+   "ideas": [
+    "normas-textualidad",
+    "proposito",
+    "explicar-o-defender",
+    "tipo-dominante",
+    "niveles"
+   ],
+   "papel": "/plantillas/tipos-de-texto/papel.json",
+   "archivos": [
+    "/plantillas/tipos-de-texto/generador.js",
+    "/plantillas/tipos-de-texto/papel.json"
    ]
   },
   "tiro-parabolico": {

@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 12 (3 dic): El texto y sus tipos conservó normas-textualidad, proposito y niveles, los tres con otra
+    // Predice, y sumó explicar-o-defender y tipo-dominante (docs/etapa12/propuesta-verbal.md, decisión 8). Quien terminó
+    // las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.tipologia-textual', p: 'prediccionTT', e: 'estudiadaTT',
+      cambian: ['normas-textualidad', 'proposito', 'niveles'], antes: ['proposito', 'normas-textualidad', 'niveles'] },
     // Etapa 12 (3 dic): Cortes, pesadas y balanzas conservó cortes, sustituir, pesas-en-dos-platillos y
     // minimo-de-pesadas, las cuatro con otra Predice, y sumó apilar y sacar-una-cantidad
     // (docs/etapa12/propuesta-razonamiento-matematico.md, decisión 2). Quien terminó las cuatro de antes conserva
