@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 13 (3 dic): Elementos recreativos conservó domino, dados y cerillas, las tres con otra Predice, y sumó
+    // puntos, a-la-vista y dado-que-rueda (docs/etapa13/propuesta-razonamiento-matematico.md, decisión 1). Quien terminó
+    // las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.juegos-recreativos', p: 'prediccionJR', e: 'estudiadaJR',
+      cambian: ['domino', 'dados', 'cerillas'], antes: ['domino', 'dados', 'cerillas'] },
     // Etapa 13 (3 dic): Sistemas de ecuaciones conservó sus cinco ids, los cinco con otra Predice, y sumó reduccion
     // (docs/etapa13/propuesta-algebra.md, decisión 4). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva
     // le queda por hacer.

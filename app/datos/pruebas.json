@@ -4693,6 +4693,30 @@
     "RMP239-dos-mas": {
      "respaldo": "hipotesis",
      "describe": "Pesa también lo que queda, que ya se conoce"
+    },
+    "RMP255-n-mas-uno": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta cada número del dominó n + 1 veces: olvida que en su doble sale dos veces"
+    },
+    "RMP256-una-vez": {
+     "respaldo": "hipotesis",
+     "describe": "Suma cada número del dominó una sola vez, como si cada ficha tuviera una mitad"
+    },
+    "RMP255-sin-dobles": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los puntos del dominó sin los dobles"
+    },
+    "RMP260-cara-vista": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta 7 por cada dado de la pila, también la cara de arriba, que se ve"
+    },
+    "RMP261-sin-la-de-arriba": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida la cara de abajo del dado de arriba de la pila"
+    },
+    "RMP262-la-cara": {
+     "respaldo": "hipotesis",
+     "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"
     }
    },
    "pares": [

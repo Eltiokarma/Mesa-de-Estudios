@@ -104,13 +104,13 @@
     {
       "id": "razonamiento-matematico.juegos-recreativos",
       "nombre": "Elementos recreativos",
-      "temas": ["Dominó", "Dados", "Fichas y cerillas"],
+      "temas": ["Dominó: fichas", "Dominó: puntos", "Dados: caras opuestas", "Dados: lo que se ve", "Dados que ruedan", "Cerillas y cuadrados"],
       "universidades": {"unmsm": {"temas": [8]}},
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["probabilidad-dados", "dados-caras", "dados-domino", "rm-trasvases", "rm-movimientos"],
-      "investigacion": null
+      "plantillas": ["rm-recreativos-ideas", "dados-caras", "dados-domino", "probabilidad-dados", "rm-trasvases", "rm-movimientos"],
+      "investigacion": "docs/investigacion/razonamiento-espacial-ideas-erroneas.md"
     },
     {
       "id": "razonamiento-matematico.cronometria-y-calendarios",

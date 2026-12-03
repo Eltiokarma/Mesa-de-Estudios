@@ -719,6 +719,17 @@ const V = {
     let k = 0; while (!busca([d.N * E], k)) k++;
     return { correcta: k, errores: { 'RMP235-de-a-pesa': Math.ceil(d.T / d.p), 'RMP245-una-menos': k - 1, 'RMP239-dos-mas': k + 2 } };
   },
+  // rm-36 y rm-37 (etapa 13, 3 dic): Elementos recreativos, a la reserva. Se resuelven recorriendo las fichas una por una
+  // y con un dado común (opuestas 1–6, 2–5, 3–4) tapada por tapada (no usan el generador rm-recreativos-ideas).
+  'rm-36': d => {
+    let t = 0, una = 0; for (let i = 0; i <= d.n; i++) { una += i; for (let j = i; j <= d.n; j++) t += i + j; }
+    return { correcta: t, errores: { 'RMP255-n-mas-uno': (d.n + 1) * una, 'RMP256-una-vez': una, 'RMP255-sin-dobles': d.n * una } };
+  },
+  'rm-37': d => {
+    const op = c => ({ 1: 6, 6: 1, 2: 5, 5: 2, 3: 4, 4: 3 })[c];
+    let t = op(d.a); for (let i = 1; i < d.k; i++) { const c = 1 + (i % 6); t += c + op(c); }
+    return { correcta: t, errores: { 'RMP260-cara-vista': t + d.a, 'RMP261-sin-la-de-arriba': t - op(d.a), 'RMP262-la-cara': t - op(d.a) + d.a } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };

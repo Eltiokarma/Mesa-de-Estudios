@@ -1295,3 +1295,21 @@ test('Etapa 13, Temperatura y calor rehecha: predicciones viejas borradas una ve
   assert.equal(est.marcadas[U], '2026-11-16', '«Ya la estudié» no se toca');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 3 dic (etapa 13): Elementos recreativos conservó domino, dados y cerillas con otra Predice y sumó tres ideas.
+test('Etapa 13, Elementos recreativos rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-matematico.juegos-recreativos';
+  const antes = ['domino', 'dados', 'cerillas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-18' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'b' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionJR, 1); assert.equal(est.estudiadaJR, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-18', 'terminó las tres de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { domino: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+});
