@@ -1279,6 +1279,18 @@
     "suma-las-cifras": {
      "respaldo": "parcial",
      "describe": "Suma las cifras del resultado, los números a la vista (RN-TODO; Minedu-UMC, transferencia)"
+    },
+    "junta-sin-igualar": {
+     "respaldo": "hipotesis",
+     "describe": "Junta dos razones con un término común sin igualarlo (RP-CAD)"
+    },
+    "da-k": {
+     "respaldo": "hipotesis",
+     "describe": "Da k, lo que vale cada parte, en vez de la cantidad (AT-CONSTANTE)"
+    },
+    "da-otro-numero": {
+     "respaldo": "hipotesis",
+     "describe": "Da otra de las cantidades de la razón, no la que se pide (AT-CUAL)"
     }
    },
    "pares": [

@@ -816,6 +816,14 @@ const V = {
     if (s.size !== 1) return null;
     return { correcta: [...s][0], errores: { 'olvida-la-llevada': d.S % 10, 'reparte-en-iguales': d.S / 2, 'suma-las-cifras': String(d.S).split('').reduce((u, c) => u + +c, 0) } };
   },
+  // ari-45 (3 dic, etapa 12: «Razones y proporciones»; reserva: las formas ya tienen 10 pares). Ítem de la práctica razones-proporciones,
+  // verificados aquí probando todo valor posible.
+  'ari-45': d => {
+    const xs = []; for (let b = 1; b < 1000; b++) { const a = b * d.p / d.q, c = b * d.t / d.s; if (Number.isInteger(a) && Number.isInteger(c) && c - a === d.D) xs.push(b); }
+    if (xs.length !== 1) return null;
+    const b = xs[0], kk = b / (d.q * d.s / [1, 2, 3, 4, 5, 6, 7].filter(g => d.q % g === 0 && d.s % g === 0).pop());
+    return { correcta: b, errores: { 'junta-sin-igualar': d.D / (d.t - d.p) * d.q, 'da-k': kk, 'da-otro-numero': b * d.t / d.s } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;

@@ -986,6 +986,24 @@ test('Etapa 10, Planteo de ecuaciones rehecha: predicciones viejas borradas una 
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
 });
 
+// 3 dic (etapa 12): Razones y proporciones, rehecha: cuatro ideas con otra Predice; entran partes y cambios.
+test('Etapa 12, Razones y proporciones rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'aritmetica.razones-y-proporciones';
+  const antes = ['restar-dividir', 'proporcion', 'medias', 'serie'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionRZ, 1); assert.equal(est.estudiadaRZ, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { medias: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
+
 // 1 dic (etapa 11): Razonamiento numérico, rehecha: cuatro ideas con otra Predice; se fueron edades y moviles.
 test('Etapa 11, Razonamiento numérico rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las seis', () => {
   const U = 'aritmetica.razonamiento-numerico';

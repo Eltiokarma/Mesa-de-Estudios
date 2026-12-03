@@ -77,7 +77,8 @@
       // 19 nov (etapa 8): grifos es de Números racionales (TIPOS_POR_UNIDAD del generador), no de Numeración.
       cifras: AR + 'numeracion', grifos: AR + 'numeros-racionales', cubos: AR + 'potenciacion-y-radicacion' },
     'porcentajes-planteo': { ...todo(AR + 'porcentajes', ['dimensiones', 'sistema', 'encadenados', 'sobrante', 'tramos', 'doble-entrada', 'partes']),
-      conjuntos: AR + 'conjuntos', llegadas: AR + 'razones-y-proporciones', extracciones: AR + 'mezclas-y-aleaciones' },
+      // 3 dic (etapa 12): porcentajes-planteo sale de Razones y proporciones (tiene su práctica razones-proporciones); llegadas queda sin unidad.
+      conjuntos: AR + 'conjuntos', extracciones: AR + 'mezclas-y-aleaciones' },
     'probabilidad-conteo': { ...todo(AR + 'probabilidades', ['bloques-prob', 'bayes', 'exactamente', 'traspaso']), ...todo(AR + 'analisis-combinatorio', ['circular', 'fila']) },
     'quimica-conceptos': {
       pourbaix: Q + 'electroquimica', pilas: Q + 'electroquimica', 'celda-metanol': Q + 'electroquimica',

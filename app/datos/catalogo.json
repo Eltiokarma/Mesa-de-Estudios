@@ -3699,7 +3699,7 @@
        "de-morgan": "Equivalente es misma tabla",
        "cuantificadores": "Para todo y existe"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -3754,8 +3754,10 @@
      "temas": [
       "Razón aritmética y geométrica",
       "Proporciones discretas y continuas",
+      "Razón, partes y total",
+      "Serie de razones geométricas equivalentes",
       "Medias aritmética, geométrica y armónica",
-      "Serie de razones geométricas equivalentes"
+      "Cambios que alteran una razón"
      ],
      "universidades": {
       "uni": {
@@ -3776,23 +3778,24 @@
       "aritmetica.numeros-racionales"
      ],
      "plantillas": [
-      "regla-de-tres",
-      "porcentajes-planteo"
+      "razones-proporciones",
+      "regla-de-tres"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/razones-y-proporciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-tiras.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/arit-proporcion.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "restar-dividir": "Restar o dividir: dos comparaciones",
-       "proporcion": "Proporción: los productos cruzados",
-       "medias": "Tres medias para dos números",
-       "serie": "Razones iguales: la suma también"
+       "restar-dividir": "Comparar restando o dividiendo",
+       "proporcion": "Proporción: dos razones iguales",
+       "partes": "La razón en partes iguales",
+       "serie": "Serie de razones iguales",
+       "medias": "Proporción continua y medias",
+       "cambios": "Cuando las cantidades cambian"
       },
-      "terminos": 33
+      "terminos": 37
      }
     },
     {
@@ -3840,7 +3843,7 @@
        "reparto": "Repartir según pesos",
        "compania": "Capital por tiempo"
       },
-      "terminos": 30
+      "terminos": 28
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3889,7 +3892,7 @@
        "costo-venta": "Costo, lista, venta y ganancia",
        "igv": "El impuesto se quita dividiendo"
       },
-      "terminos": 25
+      "terminos": 27
      }
     },
     {
@@ -3984,7 +3987,7 @@
        "alcohol": "Grados: litros de alcohol puro",
        "quilates": "Quilates: oro de cada 24 partes"
       },
-      "terminos": 18
+      "terminos": 21
      }
     },
     {
@@ -4038,7 +4041,7 @@
        "cuartiles": "Cortar los datos en cuartos",
        "dispersion": "Qué tan lejos de la media"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -4090,7 +4093,7 @@
        "repeticion": "Letras iguales, palabras iguales",
        "combinaciones": "Elegir no es ordenar"
       },
-      "terminos": 17
+      "terminos": 20
      }
     },
     {
@@ -4144,7 +4147,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 29
+      "terminos": 31
      }
     },
     {
@@ -4257,7 +4260,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4313,7 +4316,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 47
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4373,7 +4376,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 49
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4431,7 +4434,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4491,7 +4494,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 57
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4598,7 +4601,7 @@
        "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -4642,7 +4645,7 @@
        "criptoaritmetica": "Cada letra es una cifra",
        "suficiencia": "¿Alcanza para una sola respuesta?"
       },
-      "terminos": 31
+      "terminos": 33
      }
     }
    ]
@@ -11756,7 +11759,6 @@
    "version": "0.2.0",
    "unidades": [
     "aritmetica.porcentajes",
-    "aritmetica.razones-y-proporciones",
     "aritmetica.magnitudes-proporcionales",
     "aritmetica.mezclas-y-aleaciones",
     "aritmetica.conjuntos"
@@ -12083,6 +12085,30 @@
     "/plantillas/razonamiento-numerico-ideas/papel.json"
    ]
   },
+  "razones-proporciones": {
+   "id": "razones-proporciones",
+   "titulo": "Razones y proporciones: comparar, proporciones, partes, series, medias y cambios",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.razones-y-proporciones"
+   ],
+   "url": "#/practica/razones-proporciones",
+   "ideas": [
+    "restar-dividir",
+    "proporcion",
+    "partes",
+    "serie",
+    "medias",
+    "cambios"
+   ],
+   "papel": "/plantillas/razones-proporciones/papel.json",
+   "archivos": [
+    "/plantillas/razones-proporciones/generador.js",
+    "/plantillas/razones-proporciones/papel.json"
+   ]
+  },
   "razones-trig-agudas": {
    "id": "razones-trig-agudas",
    "titulo": "Razones trigonométricas de ángulos agudos",
@@ -12157,6 +12183,9 @@
     "/plantillas/regla-de-tres/index.html",
     "/plantillas/regla-de-tres/motor.js",
     "/plantillas/regla-de-tres/papel.json"
+   ],
+   "rehacer": [
+    "aritmetica.razones-y-proporciones"
    ]
   },
   "relatividad": {

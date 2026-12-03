@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 12 (3 dic): Razones y proporciones conservó restar-dividir, proporcion, medias y serie, las cuatro con otra
+    // Predice, y sumó partes y cambios (docs/etapa12/propuesta-aritmetica.md, decisión 5). Quien terminó las cuatro de
+    // antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'aritmetica.razones-y-proporciones', p: 'prediccionRZ', e: 'estudiadaRZ',
+      cambian: ['restar-dividir', 'proporcion', 'medias', 'serie'], antes: ['restar-dividir', 'proporcion', 'medias', 'serie'] },
     // Etapa 11 (2 dic): Máximos y mínimos conservó precio-que-mas-recauda y reflejo con otra Predice, quitó
     // minimo-personas y regiones-con-rectas y sumó cota-y-caso, reparto-extremo, suma-fija y encaje
     // (docs/etapa11/propuesta-razonamiento-matematico.md, decisión 3). Quien terminó las cuatro de antes conserva
