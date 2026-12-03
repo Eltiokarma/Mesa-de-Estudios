@@ -1,0 +1,87 @@
+{
+  "titulo": "Soluciones y coloides: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un frasco tapado con 350 g de agua marca 550 g; el frasco vacío pesa 200 g. Le echas 20 g de sal y agitas, tapado, hasta que no se ve ningún grano. ¿Cuánto marca ahora la balanza? Datos: Masa de la solución, soluto más solvente: m_sol = m_sto + m_ste. La balanza pesa el frasco con todo lo que tiene dentro. Alternativas: A) 530 g   B) 550 g   C) 770 g   D) 570 g   E) 370 g",
+      "respuesta": "D) 570 g",
+      "pasos": [
+        "Lo disuelto sigue en el frasco:",
+        "550 + 20 = 570 g"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Echas 70 g de KNO₃ en 100 g de agua a 30 °C y agitas hasta que nada cambia. ¿Cuánto KNO₃ queda sin disolver? Datos: Solubilidad: la masa máxima que se disuelve en 100 g de agua a esa temperatura. Solubilidad del KNO₃, g en 100 g de agua: 30 °C, 45,8. Alternativas: A) 45,8 g   B) 0 g   C) 70 g   D) 24,2 g",
+      "respuesta": "D) 24,2 g",
+      "pasos": [
+        "A 30 °C caben 45,8 g; sobra el resto:",
+        "70 − 45,8 = 24,2 g"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Disuelves 10 g de sal en 160 g de agua. ¿Cuál es el porcentaje en masa de sal en la solución? Datos: %m/m = m_sto / m_sol · 100. m_sol = m_sto + m_ste. Alternativas: A) 10 %   B) 6,25 %   C) 5,88 %   D) 94,1 %",
+      "respuesta": "C) 5,88 %",
+      "pasos": [
+        "La solución pesa 10 + 160 = 170 g:",
+        "10 / 170 · 100 ≈ 5,88 %"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Disuelves 45 g de glucosa en agua y completas hasta 500 mL de solución. ¿Cuál es su molaridad? Datos: Molaridad, moles de soluto entre litros de solución: C = n_sto / V_sol. Moles, masa entre masa molar: n = m / M. Masa molar del C₆H₁₂O₆: M = 180 g/mol. 1 L = 1000 mL. Alternativas: A) 2 mol/L   B) 0,5 mol/L   C) 0,0005 mol/L   D) 8 mol/L",
+      "respuesta": "B) 0,5 mol/L",
+      "pasos": [
+        "n = 45 / 180 = 0,25 mol en 0,5 L:",
+        "C = 0,5 mol/L"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Tomas 25 mL de una solución de 0,6 mol/L y le agregas agua hasta tener 250 mL. ¿Cuál es la molaridad de la nueva solución? Datos: Al diluir, los moles de soluto no cambian: C₁ · V₁ = C₂ · V₂. Alternativas: A) 0,06 mol/L   B) 60 mol/L   C) 0,0667 mol/L   D) 0,6 mol/L   E) 0,015 mol/L",
+      "respuesta": "A) 0,06 mol/L",
+      "pasos": [
+        "Los moles no cambian:",
+        "0,6 · 25 / 250 = 0,06 mol/L"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El agua de un estanque de riego, 30 m³, tiene 45 ppm de nitratos. ¿Cuántos gramos de nitratos hay en toda esa agua? Datos: 1 ppm = 1 mg de soluto por kg de solución; en agua, 1 ppm = 1 mg/L. 1 m³ = 1000 L; 1 g = 1000 mg; 1 kg = 1000 g. Alternativas: A) 1,35 g   B) 1350 g   C) 1 350 000 g   D) 13 500 g",
+      "respuesta": "B) 1350 g",
+      "pasos": [
+        "30 m³ son 30 000 L; a 45 mg por litro:",
+        "45 · 30 000 = 1 350 000 mg = 1350 g"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "La etiqueta de una solución de HNO₃ dice «63 % en masa», y su densidad es 1,4 g/mL. ¿Cuál es su molaridad? Datos: Molaridad, moles de soluto entre litros de solución: C = n_sto / V_sol. Moles, masa entre masa molar: n = m / M. Masa molar del HNO₃: M = 63 g/mol. Densidad de la solución, en g/mL: ρ = m_sol / V_sol. %m/m = m_sto / m_sol · 100. 1 L = 1000 mL. Alternativas: A) 22,2 mol/L   B) 7,14 mol/L   C) 10 mol/L   D) 14 mol/L   E) 1 mol/L",
+      "respuesta": "D) 14 mol/L",
+      "pasos": [
+        "1 L pesa 1400 g y trae 882 g de HNO₃:",
+        "882 / 63 = 14 mol/L"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un trozo de CaCO₃ reacciona por completo con 150 mL de HCl 0,1 mol/L. ¿Qué masa de CaCO₃ reaccionó? Datos: Con V en mL, los moles salen en mmol: n = C · V. Los coeficientes dicen en qué proporción reaccionan los moles. Moles, masa entre masa molar: n = m / M. Masa molar del CaCO₃: M = 100 g/mol; HCl = 36,5 g/mol. 1 mmol = 0,001 mol. Alternativas: A) 0,75 g   B) 0,274 g   C) 750 g   D) 1,5 g   E) 3 g",
+      "respuesta": "A) 0,75 g",
+      "pasos": [
+        "15 mmol de HCl reaccionan con 7,5 mmol de CaCO₃:",
+        "0,0075 · 100 = 0,75 g"
+      ]
+    }
+  ]
+}

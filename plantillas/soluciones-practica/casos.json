@@ -1,0 +1,367 @@
+{
+ "plantilla": "soluciones-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (3 dic 2026, scratchpad e13/quimica/verif/casos.py): de cada caso se toman solo las entradas (_datos) y la respuesta se calcula con fracciones exactas, masas atómicas de academia y la tabla del CRC, sin el generador ni los motores. Auditoría (3 dic): los dos casos de molaridad cambiaron de datos al rehacer un distractor; recalculados aparte: 28 g de KOH (56 g/mol) en 400 mL, 0,5 / 0,4 = 1,25 mol/L; 20 g de NaOH (40 g/mol) en 250 mL, 0,5 / 0,25 = 2 mol/L. Los dos de % m/v a % m/m, con densidades de tabla: 10 / 107 · 100 = 9,35 % (NaCl, 1,07 g/mL); 20 / 118 · 100 = 16,9 % (NaOH, 1,18 g/mL).",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "clasificar"
+   },
+   "esperado": {
+    "respuesta": "Suspensión"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "clasificar"
+   },
+   "esperado": {
+    "respuesta": "Coloide"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "masa-solucion"
+   },
+   "esperado": {
+    "respuesta": "415 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "masa-solucion"
+   },
+   "esperado": {
+    "respuesta": "380 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "propiedades"
+   },
+   "esperado": {
+    "respuesta": "Suspensión"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "sistemas-dispersos",
+    "tipo": "propiedades"
+   },
+   "esperado": {
+    "respuesta": "Solución"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "sobra"
+   },
+   "esperado": {
+    "respuesta": "24,5 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "sobra"
+   },
+   "esperado": {
+    "respuesta": "14,5 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "otra-agua"
+   },
+   "esperado": {
+    "respuesta": "18,2 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "otra-agua"
+   },
+   "esperado": {
+    "respuesta": "108 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "enfriar"
+   },
+   "esperado": {
+    "respuesta": "80,9 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "curva-solubilidad",
+    "tipo": "enfriar"
+   },
+   "esperado": {
+    "respuesta": "37,1 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "pct-masa"
+   },
+   "esperado": {
+    "respuesta": "47,4 %"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "pct-masa"
+   },
+   "esperado": {
+    "respuesta": "44,4 %"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "pct-mv"
+   },
+   "esperado": {
+    "respuesta": "9,35 %"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "pct-mv"
+   },
+   "esperado": {
+    "respuesta": "16,9 %"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "ppm"
+   },
+   "esperado": {
+    "respuesta": "6 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "porcentajes",
+    "tipo": "ppm"
+   },
+   "esperado": {
+    "respuesta": "6 g"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "molaridad"
+   },
+   "esperado": {
+    "respuesta": "1,25 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "molaridad"
+   },
+   "esperado": {
+    "respuesta": "2 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "molalidad"
+   },
+   "esperado": {
+    "respuesta": "2 mol/kg"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "molalidad"
+   },
+   "esperado": {
+    "respuesta": "1 mol/kg"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "pct-densidad"
+   },
+   "esperado": {
+    "respuesta": "6,03 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "concentracion",
+    "tipo": "pct-densidad"
+   },
+   "esperado": {
+    "respuesta": "2,33 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "diluir"
+   },
+   "esperado": {
+    "respuesta": "1 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "diluir"
+   },
+   "esperado": {
+    "respuesta": "0,24 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "mezclar"
+   },
+   "esperado": {
+    "respuesta": "1,8 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "mezclar"
+   },
+   "esperado": {
+    "respuesta": "0,6 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "agua-para"
+   },
+   "esperado": {
+    "respuesta": "50 mL"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "diluir-y-retirar",
+    "tipo": "agua-para"
+   },
+   "esperado": {
+    "respuesta": "75 mL"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "normalidad"
+   },
+   "esperado": {
+    "respuesta": "0,01 eq/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "normalidad"
+   },
+   "esperado": {
+    "respuesta": "0,01 eq/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "neutralizar"
+   },
+   "esperado": {
+    "respuesta": "20 mL"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "neutralizar"
+   },
+   "esperado": {
+    "respuesta": "4 mL"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "masa-solido"
+   },
+   "esperado": {
+    "respuesta": "0,104 g"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "estequiometria-solucion",
+    "tipo": "masa-solido"
+   },
+   "esperado": {
+    "respuesta": "0,156 g"
+   }
+  }
+ ]
+}

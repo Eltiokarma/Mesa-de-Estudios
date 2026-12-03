@@ -14,7 +14,7 @@ const Ecuacion = require('../../nucleo/ecuacion.js');
 
 const RAIZ = path.join(__dirname, '..', '..');
 // Unidades de esta parte. A medida que se animan, se agregan aquí.
-const UNIDADES = ['materia-y-energia', 'estructura-atomica', 'propiedades-periodicas', 'enlace-quimico', 'nomenclatura-inorganica', 'mol-y-composicion', 'reacciones-y-balance', 'estequiometria', 'gases', 'liquidos-y-solidos'];
+const UNIDADES = ['materia-y-energia', 'estructura-atomica', 'propiedades-periodicas', 'enlace-quimico', 'nomenclatura-inorganica', 'mol-y-composicion', 'reacciones-y-balance', 'estequiometria', 'gases', 'liquidos-y-solidos', 'soluciones'];
 // Ideas que de verdad no se prestan a animación (explicadas en rutinas/teoria5-quimica-a.md).
 // Estructura atómica (18 nov, propuesta §5 aprobada): el juego espera al alumno, sin automático. Idea 1, la misión pide
 // armar el carbono-14 a mano; ideas 3 y 4, la propuesta les quita el automático; ideas 2 y 6, sale el control «t» (el
@@ -54,7 +54,11 @@ const SIN_ANIMAR = new Set(['estructura-atomica/nucleo-identidad', 'estructura-a
   // Líquidos y sólidos (3 dic, etapa 12): las misiones de las ideas 3 a 6 piden un valor justo (el radio que duplica la
   // subida, la presión que hace hervir a 90 °C, el CO₂ líquido a 20 °C, el 60 % de humedad); con un control que se moviera
   // solo, se cumplirían sin el alumno. Las ideas 1 y 2 sí se animan (las moléculas en cámara lenta y la celda que gira).
-  'liquidos-y-solidos/capilaridad', 'liquidos-y-solidos/presion-vapor', 'liquidos-y-solidos/diagrama-fases', 'liquidos-y-solidos/gas-humedo']);
+  'liquidos-y-solidos/capilaridad', 'liquidos-y-solidos/presion-vapor', 'liquidos-y-solidos/diagrama-fases', 'liquidos-y-solidos/gas-humedo',
+  // Soluciones y coloides (3 dic, etapa 13): las misiones de las ideas 2 a 6 piden un valor justo (la temperatura más baja
+  // que disuelve 80 g de KNO₃, el 20 % en masa, la glucosa de 1 mol/L, la cuarta parte de la molaridad, la base justa);
+  // con un control que se moviera solo, se cumplirían sin el alumno. La idea 1 sí se anima (el reposo de una hora).
+  'soluciones/curva-solubilidad', 'soluciones/porcentajes', 'soluciones/concentracion', 'soluciones/diluir-y-retirar', 'soluciones/estequiometria-solucion']);
 // Unidades cuya primera mesa es de elegir entre opciones (sin un valor que recorrer). Enlace químico (etapa 6): sus dos
 // mesas eligen átomos o la posición del doble enlace; la mesa que gira se fue con Geometría molecular.
 // Nomenclatura inorgánica (etapa 7): sus dos mesas arman sales y eligen especies.

@@ -1,0 +1,21 @@
+{
+  "id": "soluciones-practica",
+  "titulo": "Soluciones y coloides",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.soluciones"
+  ],
+  "temas": [
+    "Sistemas dispersos: soluciones, coloides y suspensiones",
+    "Solubilidad y curvas de solubilidad",
+    "Concentración: porcentajes, molaridad, normalidad y molalidad",
+    "Dilución y mezcla de soluciones",
+    "Estequiometría en soluciones"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
