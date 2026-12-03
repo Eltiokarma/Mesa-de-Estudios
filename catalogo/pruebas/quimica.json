@@ -242,6 +242,30 @@
     "QM-EN-MITAD": {
       "respaldo": "hipotesis",
       "describe": "Divide la diferencia entre dos, como si se repartiera entre los átomos"
+    },
+    "CI5": {
+      "respaldo": "parcial",
+      "describe": "Mide la barrera de la reacción inversa desde los reactivos: da la de ida"
+    },
+    "CI12": {
+      "respaldo": "parcial",
+      "describe": "Lee la altura de la cima desde el cero del eje, no desde donde empieza el camino"
+    },
+    "QM-DH": {
+      "respaldo": "hipotesis",
+      "describe": "Da el calor de reacción, la diferencia entre productos y reactivos, donde se pide una barrera"
+    },
+    "C-E03": {
+      "respaldo": "parcial",
+      "describe": "Cree que todas las especies cambian al mismo ritmo, sin mirar los coeficientes"
+    },
+    "QM-COEF-INV": {
+      "respaldo": "hipotesis",
+      "describe": "Usa la razón de los coeficientes al revés"
+    },
+    "QM-VREAC": {
+      "respaldo": "hipotesis",
+      "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
     }
   },
   "pares": [
@@ -2086,6 +2110,140 @@
             "texto": "140 mL",
             "valor": 140.0,
             "error": "QM-SUMA-V"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-30",
+      "plantilla": "cinetica-practica",
+      "unidad": "quimica.cinetica-quimica",
+      "nombreUnidad": "Cinética química",
+      "mide": "Perfil de energía: la barrera inversa se mide desde los productos hasta la misma cima",
+      "A": {
+        "enunciado": "Los reactivos de una reacción tienen 35 kJ/mol; su complejo activado, 155 kJ/mol, y los productos que se forman, 15 kJ/mol. ¿Qué barrera deben superar los productos para volver a ser reactivos?",
+        "datos": {
+          "R": 35,
+          "C": 155,
+          "P": 15
+        },
+        "opciones": [
+          {
+            "texto": "120 kJ/mol",
+            "valor": 120.0,
+            "error": "CI5"
+          },
+          {
+            "texto": "155 kJ/mol",
+            "valor": 155.0,
+            "error": "CI12"
+          },
+          {
+            "texto": "140 kJ/mol",
+            "valor": 140.0,
+            "correcta": true
+          },
+          {
+            "texto": "20 kJ/mol",
+            "valor": 20.0,
+            "error": "QM-DH"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Los reactivos de una reacción tienen 45 kJ/mol; su complejo activado, 165 kJ/mol, y los productos que se forman, 5 kJ/mol. ¿Qué barrera deben superar los productos para volver a ser reactivos?",
+        "datos": {
+          "R": 45,
+          "C": 165,
+          "P": 5
+        },
+        "opciones": [
+          {
+            "texto": "120 kJ/mol",
+            "valor": 120.0,
+            "error": "CI5"
+          },
+          {
+            "texto": "165 kJ/mol",
+            "valor": 165.0,
+            "error": "CI12"
+          },
+          {
+            "texto": "160 kJ/mol",
+            "valor": 160.0,
+            "correcta": true
+          },
+          {
+            "texto": "40 kJ/mol",
+            "valor": 40.0,
+            "error": "QM-DH"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-31",
+      "plantilla": "cinetica-practica",
+      "unidad": "quimica.cinetica-quimica",
+      "nombreUnidad": "Cinética química",
+      "mide": "Velocidades de las especies: van en la proporción de sus coeficientes",
+      "A": {
+        "enunciado": "En 3 H₂ + N₂ → 2 NH₃, el H₂ se gasta a 0,6 mol/(L·s). ¿A qué velocidad se forma el NH₃?",
+        "datos": {
+          "a": 3,
+          "b": 2,
+          "v": 0.6
+        },
+        "opciones": [
+          {
+            "texto": "0,6 mol/(L·s)",
+            "valor": 0.6,
+            "error": "C-E03"
+          },
+          {
+            "texto": "0,4 mol/(L·s)",
+            "valor": 0.4,
+            "correcta": true
+          },
+          {
+            "texto": "0,9 mol/(L·s)",
+            "valor": 0.9,
+            "error": "QM-COEF-INV"
+          },
+          {
+            "texto": "0,2 mol/(L·s)",
+            "valor": 0.2,
+            "error": "QM-VREAC"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O, el O₂ se gasta a 0,7 mol/(L·s). ¿A qué velocidad se forma el CO₂?",
+        "datos": {
+          "a": 7,
+          "b": 4,
+          "v": 0.7
+        },
+        "opciones": [
+          {
+            "texto": "0,7 mol/(L·s)",
+            "valor": 0.7,
+            "error": "C-E03"
+          },
+          {
+            "texto": "0,4 mol/(L·s)",
+            "valor": 0.4,
+            "correcta": true
+          },
+          {
+            "texto": "1,225 mol/(L·s)",
+            "valor": 1.225,
+            "error": "QM-COEF-INV"
+          },
+          {
+            "texto": "0,1 mol/(L·s)",
+            "valor": 0.1,
+            "error": "QM-VREAC"
           }
         ]
       }

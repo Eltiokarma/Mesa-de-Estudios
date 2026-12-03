@@ -1,0 +1,367 @@
+{
+ "plantilla": "cinetica-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (3 dic 2026, scratchpad e14/quimica/verif/casos.py): de cada caso se toman solo las entradas (_datos y el texto del problema) y la respuesta se calcula con fracciones exactas, sin el generador ni los motores: restas de energía, potencias de la regla de los 10 °C, órdenes con logaritmos desde las filas de los experimentos, mitades con t₁/₂ = 0,693/k, y el catalizador o el intermediario leyendo las dos etapas como texto.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "velocidad-media"
+   },
+   "esperado": {
+    "respuesta": "0,05 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "velocidad-media"
+   },
+   "esperado": {
+    "respuesta": "0,05 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "coeficientes"
+   },
+   "esperado": {
+    "respuesta": "0,3 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "coeficientes"
+   },
+   "esperado": {
+    "respuesta": "0,1 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "unidades-coef"
+   },
+   "esperado": {
+    "respuesta": "0,001 mol/(L·s)"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "rapidez-pendiente",
+    "tipo": "unidades-coef"
+   },
+   "esperado": {
+    "respuesta": "0,004 mol/(L·s)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "ea-directa"
+   },
+   "esperado": {
+    "respuesta": "140 kJ/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "ea-directa"
+   },
+   "esperado": {
+    "respuesta": "100 kJ/mol"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "ea-inversa"
+   },
+   "esperado": {
+    "respuesta": "170 kJ/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "ea-inversa"
+   },
+   "esperado": {
+    "respuesta": "120 kJ/mol"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "perfil-completo"
+   },
+   "esperado": {
+    "respuesta": "170 kJ/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "perfil-energia",
+    "tipo": "perfil-completo"
+   },
+   "esperado": {
+    "respuesta": "120 kJ/mol"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "regla-10"
+   },
+   "esperado": {
+    "respuesta": "27 veces"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "regla-10"
+   },
+   "esperado": {
+    "respuesta": "27 veces"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "tiempo-10"
+   },
+   "esperado": {
+    "respuesta": "10 min"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "tiempo-10"
+   },
+   "esperado": {
+    "respuesta": "15 min"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "superficie"
+   },
+   "esperado": {
+    "respuesta": "24 mL/min"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "factores-velocidad",
+    "tipo": "superficie"
+   },
+   "esperado": {
+    "respuesta": "10 mL/min"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "ea-catalizada"
+   },
+   "esperado": {
+    "respuesta": "110 kJ/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "ea-catalizada"
+   },
+   "esperado": {
+    "respuesta": "70 kJ/mol"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "especie-mecanismo"
+   },
+   "esperado": {
+    "respuesta": "N₂O₂"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "especie-mecanismo"
+   },
+   "esperado": {
+    "respuesta": "NO"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "etapa-lenta"
+   },
+   "esperado": {
+    "respuesta": "80 kJ/mol"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "catalizador-mecanismo",
+    "tipo": "etapa-lenta"
+   },
+   "esperado": {
+    "respuesta": "60 kJ/mol"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "factor-orden"
+   },
+   "esperado": {
+    "respuesta": "16 veces"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "factor-orden"
+   },
+   "esperado": {
+    "respuesta": "8 veces"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "orden-tabla"
+   },
+   "esperado": {
+    "respuesta": "Orden 1"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "orden-tabla"
+   },
+   "esperado": {
+    "respuesta": "Orden 3"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "ley-tabla"
+   },
+   "esperado": {
+    "respuesta": "0,024 mol/(L·s)"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "orden-reaccion",
+    "tipo": "ley-tabla"
+   },
+   "esperado": {
+    "respuesta": "0,016 mol/(L·s)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "vidas-medias"
+   },
+   "esperado": {
+    "respuesta": "0,4 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "vidas-medias"
+   },
+   "esperado": {
+    "respuesta": "0,15 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "tiempo-fraccion"
+   },
+   "esperado": {
+    "respuesta": "50 min"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "tiempo-fraccion"
+   },
+   "esperado": {
+    "respuesta": "60 min"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "k-vida-media"
+   },
+   "esperado": {
+    "respuesta": "0,1 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "vida-media",
+    "tipo": "k-vida-media"
+   },
+   "esperado": {
+    "respuesta": "0,04 mol/L"
+   }
+  }
+ ]
+}

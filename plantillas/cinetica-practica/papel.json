@@ -1,0 +1,87 @@
+{
+  "titulo": "Cinética química: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Al descomponerse el H₂O₂, su concentración es 0,4 mol/L en el minuto 6 y 0,28 mol/L en el minuto 10. ¿Cuál es su velocidad media en ese intervalo? Datos: Velocidad media de un reactivo, lo que baja su concentración en cada unidad de tiempo: v = −Δ[A] / Δt. Alternativas: A) 0,012 mol/(L·min)   B) 0,48 mol/(L·min)   C) 0,1 mol/(L·min)   D) 0,07 mol/(L·min)   E) 0,03 mol/(L·min)",
+      "respuesta": "E) 0,03 mol/(L·min)",
+      "pasos": [
+        "Lo que bajó la concentración, entre los minutos que pasaron.",
+        "v = (0,4 − 0,28) / (10 − 6) = 0,12 / 4 = 0,03 mol/(L·min)"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En el perfil de energía de una reacción se lee esto. Reactivos: 50 kJ/mol; cima: 140 kJ/mol; productos: 10 kJ/mol. ¿Cuál es la energía de activación de la reacción inversa, de productos a reactivos? Datos: Energía de activación Eₐ: de la energía de los reactivos hasta la cima, el complejo activado. Eₐ de la reacción inversa: de la energía de los productos hasta la misma cima. Alternativas: A) 140 kJ/mol   B) 130 kJ/mol   C) 40 kJ/mol   D) 90 kJ/mol",
+      "respuesta": "B) 130 kJ/mol",
+      "pasos": [
+        "La inversa parte de los productos:",
+        "Eₐ inversa = 140 − 10 = 130 kJ/mol"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una reacción pasa de 30 °C a 60 °C. ¿Cuántas veces más rápida va? Datos: En esta reacción, la velocidad se multiplica por 3 cada vez que la temperatura sube 10 °C. Alternativas: A) 9 veces   B) 27 veces   C) 3 veces   D) 81 veces",
+      "respuesta": "B) 27 veces",
+      "pasos": [
+        "Son 3 saltos de 10 °C:",
+        "3 · 3 · 3 = 27"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se mide el perfil de una reacción sin catalizador y con él. Reactivos: 80 kJ/mol; productos: 30 kJ/mol; cima sin catalizador: 200 kJ/mol; con catalizador: 180 kJ/mol. ¿Cuál es la energía de activación con catalizador? Datos: Energía de activación Eₐ: de la energía de los reactivos hasta la cima, el complejo activado. Un catalizador baja la cima del perfil; los reactivos y los productos quedan a la misma energía. Alternativas: A) 20 kJ/mol   B) 100 kJ/mol   C) 150 kJ/mol   D) 180 kJ/mol   E) 120 kJ/mol",
+      "respuesta": "B) 100 kJ/mol",
+      "pasos": [
+        "De los reactivos a la cima con catalizador:",
+        "Eₐ = 180 − 80 = 100 kJ/mol"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una reacción es de segundo orden respecto del HI. Su concentración se multiplica por 4. ¿Cuántas veces cambia la velocidad? Datos: Ley de velocidad: v = k · [HI]². Si [HI] se multiplica por f, la velocidad se multiplica por f elevado a x. Alternativas: A) 4 veces   B) 8 veces   C) 64 veces   D) 6 veces   E) 16 veces",
+      "respuesta": "E) 16 veces",
+      "pasos": [
+        "[HI] por 4, elevado a 2:",
+        "4 · 4 = 16"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "El N₂O₅ se descompone con primer orden y t₁/₂ = 5 min. Empieza a 2,4 mol/L. ¿Qué concentración queda a los 20 min? Datos: Vida media t₁/₂: el tiempo en que la concentración baja a la mitad. En una reacción de primer orden, cada t₁/₂ queda la mitad de lo que había. Alternativas: A) 0,3 mol/L   B) 0,15 mol/L   C) 0,075 mol/L   D) 2,25 mol/L   E) 0,6 mol/L",
+      "respuesta": "B) 0,15 mol/L",
+      "pasos": [
+        "20 min son 4 vidas medias:",
+        "2,4 / 16 = 0,15 mol/L"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Para A + B → C se midieron tres experimentos. Después se usa [A] = 0,3 mol/L y [B] = 0,2 mol/L. ¿Cuál es la velocidad nueva? Datos: Experimento 1: [A] = 0,1; [B] = 0,1; v = 0,003. Experimento 2: [A] = 0,2; [B] = 0,1; v = 0,006. Experimento 3: [A] = 0,1; [B] = 0,2; v = 0,012. Concentraciones en mol/L; velocidades en mol/(L·s). Ley de velocidad: v = k · [A]ˣ · [B]ʸ. Alternativas: A) 0,018 mol/(L·s)   B) 0,021 mol/(L·s)   C) 0,036 mol/(L·s)   D) 0,054 mol/(L·s)",
+      "respuesta": "C) 0,036 mol/(L·s)",
+      "pasos": [
+        "Órdenes: 1 en A y 2 en B. Factores: 3 y 2.",
+        "v = 0,003 · 3 · 2² = 0,036 mol/(L·s)"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un perfil de dos etapas tiene estas energías. Reactivos 60 kJ/mol; primera cima 130 kJ/mol; valle 70 kJ/mol; segunda cima 150 kJ/mol; productos 50 kJ/mol. ¿Cuál es la energía de activación de la etapa lenta? Datos: Energía de activación Eₐ: de la energía de los reactivos hasta la cima, el complejo activado. La etapa lenta es la de mayor barrera, medida desde donde empieza esa etapa. Alternativas: A) 80 kJ/mol   B) 70 kJ/mol   C) 150 kJ/mol   D) 90 kJ/mol   E) 10 kJ/mol",
+      "respuesta": "A) 80 kJ/mol",
+      "pasos": [
+        "Cada barrera, desde donde empieza su etapa. La mayor es la de la etapa 2, la lenta.",
+        "etapa 1: 130 − 60 = 70;   etapa 2: 150 − 70 = 80;   la lenta: 80 kJ/mol"
+      ]
+    }
+  ]
+}

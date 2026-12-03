@@ -415,6 +415,7 @@
         "Teoría de colisiones y complejo activado",
         "Perfil de energía de una reacción",
         "Factores que afectan la velocidad",
+        "Catalizadores y mecanismos de reacción",
         "Leyes de velocidad y orden de reacción",
         "Vida media"
       ],
@@ -432,8 +433,8 @@
       },
       "potencial_visual": "alto",
       "grado": 5,
-      "requiere": ["quimica.estequiometria"],
-      "plantillas": ["cinetica"],
+      "requiere": ["quimica.estequiometria", "quimica.soluciones"],
+      "plantillas": ["cinetica-practica", "cinetica"],
       "investigacion": "docs/investigacion/cinetica-ideas-erroneas.md"
     },
     {

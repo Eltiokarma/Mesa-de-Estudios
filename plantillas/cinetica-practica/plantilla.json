@@ -1,0 +1,23 @@
+{
+  "id": "cinetica-practica",
+  "titulo": "Cinética química",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.cinetica-quimica"
+  ],
+  "temas": [
+    "Velocidad de reacción",
+    "Teoría de colisiones y complejo activado",
+    "Perfil de energía de una reacción",
+    "Factores que afectan la velocidad",
+    "Catalizadores y mecanismos de reacción",
+    "Leyes de velocidad y orden de reacción",
+    "Vida media"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

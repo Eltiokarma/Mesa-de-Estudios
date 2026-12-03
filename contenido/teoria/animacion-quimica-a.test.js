@@ -14,7 +14,7 @@ const Ecuacion = require('../../nucleo/ecuacion.js');
 
 const RAIZ = path.join(__dirname, '..', '..');
 // Unidades de esta parte. A medida que se animan, se agregan aquí.
-const UNIDADES = ['materia-y-energia', 'estructura-atomica', 'propiedades-periodicas', 'enlace-quimico', 'nomenclatura-inorganica', 'mol-y-composicion', 'reacciones-y-balance', 'estequiometria', 'gases', 'liquidos-y-solidos', 'soluciones'];
+const UNIDADES = ['materia-y-energia', 'estructura-atomica', 'propiedades-periodicas', 'enlace-quimico', 'nomenclatura-inorganica', 'mol-y-composicion', 'reacciones-y-balance', 'estequiometria', 'gases', 'liquidos-y-solidos', 'soluciones', 'cinetica-quimica'];
 // Ideas que de verdad no se prestan a animación (explicadas en rutinas/teoria5-quimica-a.md).
 // Estructura atómica (18 nov, propuesta §5 aprobada): el juego espera al alumno, sin automático. Idea 1, la misión pide
 // armar el carbono-14 a mano; ideas 3 y 4, la propuesta les quita el automático; ideas 2 y 6, sale el control «t» (el
@@ -58,7 +58,14 @@ const SIN_ANIMAR = new Set(['estructura-atomica/nucleo-identidad', 'estructura-a
   // Soluciones y coloides (3 dic, etapa 13): las misiones de las ideas 2 a 6 piden un valor justo (la temperatura más baja
   // que disuelve 80 g de KNO₃, el 20 % en masa, la glucosa de 1 mol/L, la cuarta parte de la molaridad, la base justa);
   // con un control que se moviera solo, se cumplirían sin el alumno. La idea 1 sí se anima (el reposo de una hora).
-  'soluciones/curva-solubilidad', 'soluciones/porcentajes', 'soluciones/concentracion', 'soluciones/diluir-y-retirar', 'soluciones/estequiometria-solucion']);
+  'soluciones/curva-solubilidad', 'soluciones/porcentajes', 'soluciones/concentracion', 'soluciones/diluir-y-retirar', 'soluciones/estequiometria-solucion',
+  // Cinética química (3 dic, etapa 14): las misiones de las ideas 1, 2, 3, 5 y 6 piden un valor justo (un tramo con menos de
+  // 0,03 mol/(L·min), Eₐ de 80 kJ/mol, 4 veces el gas, 4 veces la velocidad, la cuarta parte); con un control que se moviera
+  // solo, se cumplirían sin el alumno. La idea 4 tampoco (lector en frío, 3 dic; decidido por la sesión, Gerson revisa
+  // después): con las etapas apareciendo solas, la pantalla arrancaba con la etapa 1 y un hueco en blanco; ahora arranca
+  // con las dos a la vista. La primera mesa del laboratorio sí se anima.
+  'cinetica-quimica/rapidez-pendiente', 'cinetica-quimica/perfil-energia', 'cinetica-quimica/factores-velocidad',
+  'cinetica-quimica/catalizador-mecanismo', 'cinetica-quimica/orden-reaccion', 'cinetica-quimica/vida-media']);
 // Unidades cuya primera mesa es de elegir entre opciones (sin un valor que recorrer). Enlace químico (etapa 6): sus dos
 // mesas eligen átomos o la posición del doble enlace; la mesa que gira se fue con Geometría molecular.
 // Nomenclatura inorgánica (etapa 7): sus dos mesas arman sales y eligen especies.
