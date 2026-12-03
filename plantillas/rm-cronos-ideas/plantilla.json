@@ -1,0 +1,22 @@
+{
+  "id": "rm-cronos-ideas",
+  "titulo": "Relojes y calendarios: la hora, las agujas, los adelantos, la semana y los años",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.cronometria-y-calendarios"
+  ],
+  "temas": [
+    "Qué hora es: lo que pasó y lo que falta",
+    "Ángulo entre las agujas del reloj",
+    "Hora que marca un ángulo entre las agujas",
+    "Adelantos y atrasos",
+    "Día de la semana de una fecha",
+    "Años normales y bisiestos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

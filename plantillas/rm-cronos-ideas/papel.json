@@ -1,0 +1,95 @@
+{
+  "titulo": "Relojes y calendarios: la hora, las agujas, los adelantos, la semana y los años: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El reloj de la sala marca las 7:15. ¿Qué ángulo menor forman sus agujas? Datos: H: la hora; M: los minutos; θ: el ángulo menor entre las agujas. Entre dos números vecinos de la esfera hay 30°. En un minuto, el minutero gira 6° y el horario, 0,5°. Alternativas: A) 232,5°   B) 97,5°   C) 120°   D) 127,5°",
+      "respuesta": "D) 127,5°",
+      "pasos": [
+        "Minutero: 6 × 15 = 90°; horario: 30 × 7 + 0,5 × 15 = 217,5°.",
+        "Diferencia: 127,5°.",
+        "Respuesta: 127,5°."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Entre las 4 y las 5, las agujas de un reloj se juntan. ¿A qué hora ocurre? Datos: En un minuto, el minutero gira 6° y el horario, 0,5°. Entre dos números vecinos de la esfera hay 30°. Alternativas: A) 4 h 21 9/11 min   B) 4 h 54 6/11 min   C) 4 h 18 6/13 min   D) 4 h 20 min",
+      "respuesta": "A) 4 h 21 9/11 min",
+      "pasos": [
+        "El minutero gana 5,5° por minuto. A las 4 en punto, el horario le lleva 120°.",
+        "5,5M = 120, M = 120 ÷ 5,5 min.",
+        "Respuesta: 4 h 21 9/11 min."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un reloj se puso en hora a las 6:00 y atrasa 3 minutos por cada hora real. ¿Qué hora marca cuando la hora real es 14:00? Datos: g: minutos que adelanta (o atrasa) por cada hora real; t: horas reales. Alternativas: A) 14:24   B) 13:57   C) 13:36   D) 14:00",
+      "respuesta": "C) 13:36",
+      "pasos": [
+        "Pasaron 8 h reales: 3 × 8 = 24 min de atraso.",
+        "14:00 − 24 min.",
+        "Respuesta: 13:36."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Hoy es sábado. ¿Qué día de la semana fue hace 110 días? Datos: Una semana: 7 días. Alternativas: A) jueves   B) sábado   C) lunes   D) martes",
+      "respuesta": "C) lunes",
+      "pasos": [
+        "110 = 7 × 15 + 5: sobran 5 días.",
+        "sábado − 5.",
+        "Respuesta: lunes."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "El 28 de julio de 2199 cae domingo. ¿Qué día de la semana cae el 28 de julio de 2200? Datos: Bisiesto: divisible entre 4; los terminados en 00, solo si son divisibles entre 400. 365 = 7 × 52 + 1;  366 = 7 × 52 + 2. Alternativas: A) domingo   B) sábado   C) lunes   D) martes",
+      "respuesta": "C) lunes",
+      "pasos": [
+        "Pasan 365 días: 1 año y ningún 29 de febrero en medio.",
+        "365 = 7 × 52 + 1: domingo + 1.",
+        "Respuesta: lunes."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La atención del mercado va de las 6:00 a las 15:00. Desde que empezó, las horas que pasaron son el doble de las que faltan para cerrar. ¿Qué hora es? Datos: P: horas que pasaron desde el inicio; F: horas que faltan hasta el final. Alternativas: A) 11:30   B) 6:00   C) 12:00   D) 16:00   E) 9:00",
+      "respuesta": "C) 12:00",
+      "pasos": [
+        "Dura 15 − 6 = 9 h: son 3 partes de 3 h, y pasaron 2 × 3 = 6 h.",
+        "6:00 + 6 h.",
+        "Respuesta: 12:00."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "El reloj de la sala marca las 2:40. ¿Qué ángulo mayor forman sus agujas? Datos: H: la hora; M: los minutos; θ: el ángulo menor entre las agujas. Entre dos números vecinos de la esfera hay 30°. En un minuto, el minutero gira 6° y el horario, 0,5°. Ángulo menor: el que no pasa de 180°; el mayor es 360° menos el menor. Alternativas: A) 230°   B) 160°   C) 200°   D) 180°",
+      "respuesta": "C) 200°",
+      "pasos": [
+        "Minutero: 6 × 40 = 240°; horario: 30 × 2 + 0,5 × 40 = 80°.",
+        "Diferencia: 160°; el mayor es 360° − 160°.",
+        "Respuesta: 200°."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Entre las 7 y las 8, las agujas de un reloj quedan opuestas, en línea recta. ¿A qué hora ocurre? Datos: En un minuto, el minutero gira 6° y el horario, 0,5°. Entre dos números vecinos de la esfera hay 30°. Alternativas: A) 7 h 5 5/11 min   B) 7 h 4 8/13 min   C) 7 h 5 min   D) 7 h 38 2/11 min",
+      "respuesta": "A) 7 h 5 5/11 min",
+      "pasos": [
+        "El minutero gana 5,5° por minuto. A las 7 en punto, el horario le lleva 210°; para quedar opuestas, la separación debe ser 180°.",
+        "5,5M = 210 − 180 = 30, M = 30 ÷ 5,5 min.",
+        "Respuesta: 7 h 5 5/11 min."
+      ]
+    }
+  ]
+}

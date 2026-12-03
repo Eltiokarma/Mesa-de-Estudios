@@ -1,0 +1,289 @@
+{
+  "plantilla": "rm-cronos-ideas",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 14 (3 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad e14/rm/casos.py, Python): horas probando minuto a minuto, ángulos con las posiciones de las agujas en fracciones exactas, la hora por un ángulo recorriendo los minutos de 1/11 en 1/11, adelantos simulando minuto a minuto, y días de la semana y años bisiestos con datetime. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "veces"
+      },
+      "entrada": {
+        "idea": "que-hora-es",
+        "tipo": "veces",
+        "k": 2
+      },
+      "esperado": {
+        "respuesta": 960
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "jornada"
+      },
+      "entrada": {
+        "idea": "que-hora-es",
+        "tipo": "jornada",
+        "a": 8,
+        "b": 14,
+        "k": 2
+      },
+      "esperado": {
+        "respuesta": 720
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "exceso"
+      },
+      "entrada": {
+        "idea": "que-hora-es",
+        "tipo": "exceso",
+        "d": 12
+      },
+      "esperado": {
+        "respuesta": 1080
+      }
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "menor"
+      },
+      "entrada": {
+        "idea": "angulo-agujas",
+        "tipo": "menor",
+        "h": 12,
+        "m": 45
+      },
+      "esperado": {
+        "respuesta": 112.5
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "mayor"
+      },
+      "entrada": {
+        "idea": "angulo-agujas",
+        "tipo": "mayor",
+        "h": 3,
+        "m": 39
+      },
+      "esperado": {
+        "respuesta": 235.5
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "despues"
+      },
+      "entrada": {
+        "idea": "angulo-agujas",
+        "tipo": "despues",
+        "h": 7,
+        "m": 30,
+        "dh": 0,
+        "dm": 30
+      },
+      "esperado": {
+        "respuesta": 120
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "juntas"
+      },
+      "entrada": {
+        "idea": "hora-por-angulo",
+        "tipo": "juntas",
+        "h": 1
+      },
+      "esperado": {
+        "respuesta": 5.454545454545454
+      }
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "opuestas"
+      },
+      "entrada": {
+        "idea": "hora-por-angulo",
+        "tipo": "opuestas",
+        "h": 7
+      },
+      "esperado": {
+        "respuesta": 5.454545454545454
+      }
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "angulo"
+      },
+      "entrada": {
+        "idea": "hora-por-angulo",
+        "tipo": "angulo",
+        "h": 8,
+        "th": 60,
+        "vez": 1
+      },
+      "esperado": {
+        "respuesta": 32.72727272727273
+      }
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "marca"
+      },
+      "entrada": {
+        "idea": "adelantos",
+        "tipo": "marca",
+        "h0": 5,
+        "t": 9,
+        "g": 3,
+        "signo": 1
+      },
+      "esperado": {
+        "respuesta": 867
+      }
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "real"
+      },
+      "entrada": {
+        "idea": "adelantos",
+        "tipo": "real",
+        "h0": 6,
+        "t": 15,
+        "g": 4
+      },
+      "esperado": {
+        "respuesta": 1260
+      }
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "vuelve"
+      },
+      "entrada": {
+        "idea": "adelantos",
+        "tipo": "vuelve",
+        "g": 15,
+        "porDia": true,
+        "signo": -1
+      },
+      "esperado": {
+        "respuesta": 48
+      }
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "salto"
+      },
+      "entrada": {
+        "idea": "dia-de-la-semana",
+        "tipo": "salto",
+        "ini": 2,
+        "n": 209,
+        "hace": false
+      },
+      "esperado": {
+        "respuesta": 1
+      }
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "fecha"
+      },
+      "entrada": {
+        "idea": "dia-de-la-semana",
+        "tipo": "fecha",
+        "ini": 4,
+        "d1": 3,
+        "m1": 7,
+        "d2": 11,
+        "m2": 10
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "mes31"
+      },
+      "entrada": {
+        "idea": "dia-de-la-semana",
+        "tipo": "mes31",
+        "ini": 6
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "un"
+      },
+      "entrada": {
+        "idea": "bisiestos",
+        "tipo": "un",
+        "y": 2036,
+        "m": 6,
+        "d": 28,
+        "n": 1
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "varios"
+      },
+      "entrada": {
+        "idea": "bisiestos",
+        "tipo": "varios",
+        "y": 2027,
+        "m": 0,
+        "d": 10,
+        "n": 4
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "cuantos"
+      },
+      "entrada": {
+        "idea": "bisiestos",
+        "tipo": "cuantos",
+        "a": 2090,
+        "b": 2113
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    }
+  ]
+}
