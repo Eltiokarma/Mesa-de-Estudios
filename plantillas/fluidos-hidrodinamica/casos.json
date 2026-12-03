@@ -205,11 +205,11 @@
       "entrada": {
         "tipo": "barometro",
         "sub": "columna",
-        "P_Pa": 65280
+        "P_Pa": 63920
       },
       "esperado": {
-        "respuesta": 48,
-        "exacta": "48 cm"
+        "respuesta": 47,
+        "exacta": "47 cm"
       }
     },
     {

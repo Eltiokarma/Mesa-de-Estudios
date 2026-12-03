@@ -1,0 +1,319 @@
+{
+ "plantilla": "fis-fluidos",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta; texto: lo que ve el alumno. Un caso por tipo, más cuatro.",
+ "verificacion": "Script aparte (3 dic 2026, python3, fuera del repo: scratchpad e12/fisica/casos.py), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano y su propio formato de número.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "empuje",
+    "tipo": "dinamometro",
+    "nivel": 1,
+    "m": 3,
+    "L": 1.2,
+    "liq": "aceite"
+   },
+   "esperado": {
+    "respuesta": 20.4,
+    "texto": "20,4 N"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "prensa-hidraulica",
+    "tipo": "bombeos",
+    "nivel": 3,
+    "k": 25,
+    "b": 5,
+    "sube": 8
+   },
+   "esperado": {
+    "respuesta": 40.0,
+    "texto": "40"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "bernoulli",
+    "tipo": "torricelli",
+    "nivel": 3,
+    "h": 0.45,
+    "y": 1.25
+   },
+   "esperado": {
+    "respuesta": 1.5,
+    "texto": "1,5 m"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "prensa-hidraulica",
+    "tipo": "fuerzaChico",
+    "nivel": 1,
+    "a1": 5,
+    "k": 50,
+    "m": 750
+   },
+   "esperado": {
+    "respuesta": 150.0,
+    "texto": "150 N"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "presion",
+    "tipo": "densidad",
+    "nivel": 2,
+    "g": 390,
+    "cm3": 50
+   },
+   "esperado": {
+    "respuesta": 7800.0,
+    "texto": "7 800 kg/m³"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "presion",
+    "tipo": "columna",
+    "nivel": 3,
+    "rho": 2400,
+    "Hc": 60
+   },
+   "esperado": {
+    "respuesta": 14400.0,
+    "texto": "14 400 Pa"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "bernoulli",
+    "tipo": "continuidad",
+    "nivel": 1,
+    "d1": 10,
+    "d2": 5,
+    "v1": 0.5
+   },
+   "esperado": {
+    "respuesta": 2.0,
+    "texto": "2 m/s"
+   }
+  },
+  {
+   "semilla": 16,
+   "entrada": {
+    "idea": "presion-profundidad",
+    "tipo": "profundidadMax",
+    "nivel": 2,
+    "lugar": "Titicaca",
+    "h": 40
+   },
+   "esperado": {
+    "respuesta": 40,
+    "texto": "40 m"
+   }
+  },
+  {
+   "semilla": 17,
+   "entrada": {
+    "idea": "vasos-comunicantes",
+    "tipo": "dosLiquidos",
+    "nivel": 1,
+    "a": 30,
+    "rho": 700
+   },
+   "esperado": {
+    "respuesta": 21.0,
+    "texto": "21 cm"
+   }
+  },
+  {
+   "semilla": 18,
+   "entrada": {
+    "idea": "prensa-hidraulica",
+    "tipo": "diametros",
+    "nivel": 2,
+    "d1": 2,
+    "d2": 6,
+    "F": 25
+   },
+   "esperado": {
+    "respuesta": 225.0,
+    "texto": "225 N"
+   }
+  },
+  {
+   "semilla": 20,
+   "entrada": {
+    "idea": "presion-profundidad",
+    "tipo": "absoluta",
+    "nivel": 1,
+    "lugar": "Lima",
+    "h": 12
+   },
+   "esperado": {
+    "respuesta": 220.0,
+    "texto": "220 kPa"
+   }
+  },
+  {
+   "semilla": 21,
+   "entrada": {
+    "idea": "presion",
+    "tipo": "presionCaja",
+    "nivel": 1,
+    "m": 36,
+    "a": 60,
+    "b": 30
+   },
+   "esperado": {
+    "respuesta": 2000.0,
+    "texto": "2 000 Pa"
+   }
+  },
+  {
+   "semilla": 23,
+   "entrada": {
+    "idea": "vasos-comunicantes",
+    "tipo": "barometro",
+    "nivel": 2,
+    "Pk": 57.8
+   },
+   "esperado": {
+    "respuesta": 42.5,
+    "texto": "42,5 cm"
+   }
+  },
+  {
+   "semilla": 26,
+   "entrada": {
+    "idea": "bernoulli",
+    "tipo": "caidaPresion",
+    "nivel": 2,
+    "v1": 1,
+    "v2": 4
+   },
+   "esperado": {
+    "respuesta": 7500.0,
+    "texto": "7 500 Pa"
+   }
+  },
+  {
+   "semilla": 31,
+   "entrada": {
+    "idea": "empuje",
+    "tipo": "dosPesadas",
+    "nivel": 3,
+    "Wa": 18,
+    "E": 8
+   },
+   "esperado": {
+    "respuesta": 2250.0,
+    "texto": "2 250 kg/m³"
+   }
+  },
+  {
+   "semilla": 32,
+   "entrada": {
+    "idea": "vasos-comunicantes",
+    "tipo": "manometro",
+    "nivel": 3,
+    "dcm": 12
+   },
+   "esperado": {
+    "respuesta": 16.32,
+    "texto": "16,32 kPa"
+   }
+  },
+  {
+   "semilla": 53,
+   "entrada": {
+    "idea": "empuje",
+    "tipo": "sobresale",
+    "nivel": 2,
+    "a": 20,
+    "rc": 550
+   },
+   "esperado": {
+    "respuesta": 9.0,
+    "texto": "9 cm"
+   }
+  },
+  {
+   "semilla": 71,
+   "entrada": {
+    "idea": "presion-profundidad",
+    "tipo": "capas",
+    "nivel": 3,
+    "e1": 50,
+    "e2": 70
+   },
+   "esperado": {
+    "respuesta": 111.0,
+    "texto": "111 kPa"
+   }
+  },
+  {
+   "semilla": 72,
+   "entrada": {
+    "idea": "empuje",
+    "tipo": "sobresale",
+    "nivel": 2,
+    "a": 50,
+    "rc": 300
+   },
+   "esperado": {
+    "respuesta": 35.0,
+    "texto": "35 cm"
+   }
+  },
+  {
+   "semilla": 73,
+   "entrada": {
+    "idea": "vasos-comunicantes",
+    "tipo": "barometro",
+    "nivel": 2,
+    "Pk": 88.4
+   },
+   "esperado": {
+    "respuesta": 65.0,
+    "texto": "65 cm"
+   }
+  },
+  {
+   "semilla": 74,
+   "entrada": {
+    "idea": "prensa-hidraulica",
+    "tipo": "fuerzaChico",
+    "nivel": 1,
+    "a1": 5,
+    "k": 50,
+    "m": 600
+   },
+   "esperado": {
+    "respuesta": 120.0,
+    "texto": "120 N"
+   }
+  },
+  {
+   "semilla": 75,
+   "entrada": {
+    "idea": "presion",
+    "tipo": "columna",
+    "nivel": 3,
+    "rho": 2200,
+    "Hc": 80
+   },
+   "esperado": {
+    "respuesta": 17600.0,
+    "texto": "17 600 Pa"
+   }
+  }
+ ]
+}

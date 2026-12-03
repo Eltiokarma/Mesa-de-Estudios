@@ -1,0 +1,22 @@
+{
+  "id": "fis-fluidos",
+  "titulo": "Fluidos",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.fluidos"
+  ],
+  "temas": [
+    "Densidad y presión",
+    "Presión hidrostática y atmosférica",
+    "Manómetro, barómetro y vasos comunicantes",
+    "Principio de Pascal",
+    "Principio de Arquímedes",
+    "Caudal, continuidad y Bernoulli (solo San Marcos)"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -330,3 +330,50 @@ Fichas BF19 a BF21 de `docs/investigacion/encargo-3/B-errores-fisica.md`. Poblac
 ### Física, mesa er-rehacer (1 dic): Q1 no encajó en la teoría
 
 La idea 2 de `fisica.temperatura-y-calor` («Lo que uno pierde, otro gana») solo pregunta cuentas de mezcla de agua (Predice: 100 g a 80 °C con 300 g a 20 °C; «Ahora tú»: la misma cuenta con otros números). Ninguna opción puede salir de «la temperatura es lo que se siente al tacto»: no hay dos materiales ni un tacto. No se forzó. Q1 ya tiene su predicción en la práctica: `plantillas/calorimetria/index.html` (aluminio, madera y lana en la misma aula; Q1-cada-material-su-T, documentado, y Q1-parcial). Para la teoría hace falta una predicción nueva (placa de metal y de madera que llevan horas en el aula), que es contenido: queda para Gerson.
+
+## Fluidos, etapa 12 (3 dic 2026): códigos de la unidad rehecha
+
+La unidad `fisica.fluidos` (`contenido/teoria/fisica/fluidos.js`) y su práctica `plantillas/fis-fluidos/` usan los
+documentados F1, F2, F3, F4, F7, F10, F12 y F13 de las tablas de arriba, y estos códigos de diseño. Todos son
+**hipótesis** (respaldo `hipotesis`): salen de errores de cálculo plausibles, de la investigación breve de la etapa 12
+(F-PRE, F-EMP, F-FLU, F-CON, también hipótesis) o de la columna «trampa» de `docs/datos/admision-unmsm.csv`, y no
+tienen un porcentaje medido.
+
+| Código | Error |
+| --- | --- |
+| FL-SIN-G | Usa la masa como fuerza, o ρ · h sin g. |
+| FL-CM2 | Deja el área en cm² o la altura en cm, o pasa 1 m² como 100 cm². |
+| FL-UNIDADES | Deja la densidad en g/cm³ cuando piden kg/m³. |
+| FL-DENS-INV | Invierte una razón de densidades o calcula volumen entre masa. |
+| FL-PESO-DENS | Usa el peso en vez de la masa en la densidad (da el peso específico). |
+| FL-VOLUMEN | Divide el peso entre el volumen en vez del área. |
+| FL-LITRO | Divide la masa entre litros y lo escribe como kg/m³. |
+| FL-AREA-DIRECTA | Cree que menos área da menos presión. |
+| FL-CUADRADO | Eleva al cuadrado una razón que va sin cuadrado. |
+| FL-SIN-P0 | Da la manométrica cuando piden la absoluta (no suma la presión del aire). |
+| FL-SIN-RESTAR | Da la absoluta cuando piden la manométrica. |
+| FL-P0-LIMA | Usa la presión del aire de otro lugar (Lima en el Titicaca o al revés). |
+| FL-SUMA-P0 | Suma la presión del aire cuando hay que restarla. |
+| FL-UNA-CAPA | Trata dos líquidos en capas como uno solo. |
+| FL-MISMO-NIVEL | Cree que dos líquidos distintos quedan al mismo nivel. |
+| FL-RESTA | Usa la diferencia de alturas en vez de igualar ρ · h. |
+| FL-OTRO-LIQUIDO | Usa la densidad del agua en un barómetro o manómetro de mercurio. |
+| FL-BARO-IGUAL | Da la columna de Lima (76 cm) en cualquier ciudad. |
+| FL-KPA | Usa la presión en kPa en una fórmula que la pide en Pa. |
+| FL-ANCHA-SUBE, FL-DONDE | En vasos comunicantes, la rama ancha sube más, o el nivel depende de dónde se echó el agua. |
+| FL-MISMA-ALTURA | Cree que otro líquido sostiene la misma altura de columna con la misma presión. |
+| PA-IGUAL | La prensa pasa la fuerza (o el recorrido) igual, no la presión. |
+| PA-INV | Invierte la razón de áreas (el chico hace más fuerza o recorre menos). |
+| PA-CUADRADO, PA-RAIZ | Eleva al cuadrado o saca la raíz de una razón que ya es de áreas. |
+| PA-DIAMETRO | Usa la razón de diámetros sin elevarla al cuadrado. |
+| PA-BOMBEO | Da el recorrido total del émbolo chico en vez del número de bombeos. |
+| AR-PESO | El dinamómetro marca el peso en el aire, o la masa sale del peso dentro del agua. |
+| AR-SOLO-E, AR-SUMA | Da el empuje como lectura del dinamómetro, o lo suma al peso. |
+| AR-SOBRESALE, AR-PORCENTAJE, AR-MITAD | Da lo hundido por lo que sobresale, deja la fracción como porcentaje, o supone mitad y mitad. |
+| AR-RAZON-PESOS | Toma la razón de las dos pesadas como densidad relativa (trampa de San Marcos 2020-I). |
+| AR-OTRO-LIQUIDO, AR-MISMO-VOLUMEN, AR-AGUA-DULCE | Usa la densidad de otro líquido; cree que en agua dulce desaloja el mismo volumen o que se hunde entero. |
+| BE-APRIETA | Cree que la presión sube donde el tubo se angosta (trampa de San Marcos 2025-II y 2027-I). |
+| BE-CUADRADO-DOBLE | Eleva la razón de diámetros al cuadrado dos veces. |
+| BE-IGUAL, BE-INV, BE-DIAMETRO | Conserva la rapidez, la invierte, o usa la razón de diámetros sin cuadrado (trampa de San Marcos 2025-II). |
+| BE-SIN-CUADRADO, BE-SIN-MEDIO, BE-SOLO-V2 | En Bernoulli, resta rapideces sin elevar, olvida el ½ o no resta el término del tramo ancho. |
+| BE-SIN-2, BE-SIN-RAIZ, BE-ALTURA-TOTAL, BE-SIN-TIEMPO | En el chorro, olvida el 2 o la raíz, usa la altura total (trampa de San Marcos 2026-I) o multiplica por la altura en vez del tiempo. |

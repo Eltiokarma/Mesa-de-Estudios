@@ -96,15 +96,15 @@
     {
       "id": "h7",
       "nivel": "avanzado",
-      "enunciado": "En Juliaca, un barómetro de mercurio marca 48 cm. ¿Cuál es la presión atmosférica ahí? El manómetro de la llanta de una mototaxi marca 200 kPa: ¿cuál es la presión absoluta del aire dentro de la llanta?",
-      "respuesta": "La atmosférica es 65 280 Pa (65,28 kPa) y la absoluta en la llanta, 265,28 kPa.",
+      "enunciado": "En Juliaca, un barómetro de mercurio marca 47 cm. ¿Cuál es la presión atmosférica ahí? El manómetro de la llanta de una mototaxi marca 200 kPa: ¿cuál es la presión absoluta del aire dentro de la llanta?",
+      "respuesta": "La atmosférica es 63 920 Pa (63,92 kPa, unos 0,62 atm) y la absoluta en la llanta, 263,92 kPa.",
       "pasos": [
-        "El aire sostiene la columna de mercurio: P = ρ · g · h = 13 600 · 10 · 0,48 = 65 280 Pa.",
+        "El aire sostiene la columna de mercurio: P = ρ · g · h = 13 600 · 10 · 0,47 = 63 920 Pa.",
         "No es la del nivel del mar (unos 100 kPa): en Juliaca hay menos aire encima.",
-        "El manómetro marca lo que hay de más sobre la atmosférica. Absoluta = 200 + 65,28 = 265,28 kPa."
+        "El manómetro marca lo que hay de más sobre la atmosférica. Absoluta = 200 + 63,92 = 263,92 kPa."
       ],
       "verificar": [
-        { "tipo": "barometro", "args": { "rho": 13600, "g": 10, "h": 0.48 }, "espera": { "P": 65280 } }
+        { "tipo": "barometro", "args": { "rho": 13600, "g": 10, "h": 0.47 }, "espera": { "P": 63920 } }
       ]
     }
   ]

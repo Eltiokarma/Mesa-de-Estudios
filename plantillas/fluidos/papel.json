@@ -73,7 +73,7 @@
         "La presión que pone el émbolo chico se transmite a todo el líquido: F₁/A₁ = F₂/A₂.",
         "Las áreas van con el diámetro al cuadrado: A₂/A₁ = (10/2)² = 25. No es 5: ese es el error de usar los diámetros.",
         "F₂ = 80 · 25 = 2000 N.",
-        "El líquido que sale del cilindro chico entra al grande: A₁·d₁ = A₂·d₂, así que d₂ = 25 cm / 25 = 1 cm.",
+        "El líquido que sale del cilindro chico entra al grande: A₁·x₁ = A₂·x₂ (x, el recorrido de cada émbolo), así que x₂ = 25 cm / 25 = 1 cm.",
         "Trabajo: 80 · 0,25 = 20 J en el chico y 2000 · 0,01 = 20 J en el grande. La prensa multiplica la fuerza, no el trabajo."
       ],
       "verificar": [

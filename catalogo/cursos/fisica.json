@@ -239,14 +239,13 @@
         "Manómetro, barómetro y vasos comunicantes",
         "Principio de Pascal",
         "Principio de Arquímedes",
-        "Tensión superficial",
         "Caudal, continuidad y Bernoulli (solo San Marcos)"
       ],
       "universidades": {"uni": {"semanas": [10]}, "unmsm": {"temas": [9]}},
       "potencial_visual": "alto",
       "grado": 4,
-      "requiere": ["fisica.estatica"],
-      "plantillas": ["fluidos", "fluidos-hidrodinamica"],
+      "requiere": ["fisica.trabajo-y-energia"],
+      "plantillas": ["fis-fluidos", "fluidos", "fluidos-hidrodinamica"],
       "investigacion": "docs/investigacion/fluidos-calor-termodinamica-ideas-erroneas.md"
     },
     {

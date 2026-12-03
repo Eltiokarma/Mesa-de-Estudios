@@ -490,6 +490,30 @@
     "OS-UN-MEDIO": {
       "respaldo": "hipotesis",
       "describe": "Hipótesis: deja un solo ½ al igualar las energías del resorte y del movimiento."
+    },
+    "AR-RAZON-PESOS": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: toma la razón de las dos pesadas como densidad relativa (trampa de San Marcos 2020-I)."
+    },
+    "AR-PESO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: saca la masa del peso dentro del agua en vez del peso en el aire."
+    },
+    "FL-PESO-DENS": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: usa el peso en vez de la masa en la densidad (da el peso específico)."
+    },
+    "BE-APRIETA": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: cree que la presión sube donde el tubo se angosta (trampa de San Marcos 2025-II y 2027-I)."
+    },
+    "BE-DIAMETRO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: usa la razón de diámetros sin elevarla al cuadrado (trampa de San Marcos 2025-II)."
+    },
+    "BE-SIN-MEDIO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: olvida el ½ de ½ · ρ · v²."
     }
   },
   "pares": [
@@ -3139,6 +3163,140 @@
             "texto": "150 m/s",
             "valor": 150,
             "error": "OS-CM"
+          }
+        ]
+      }
+    },
+    {
+      "par": "flu-01",
+      "plantilla": "fis-fluidos",
+      "unidad": "fisica.fluidos",
+      "nombreUnidad": "Fluidos",
+      "mide": "La densidad desde dos pesadas: el empuje da el volumen y el peso en el aire da la masa (San Marcos 2020-I)",
+      "A": {
+        "enunciado": "Un dinamómetro marca 36 N con una roca colgada en el aire y 24 N con la roca sumergida por completo en agua. ¿Cuál es la densidad de la roca? Datos: dinamómetro T = m · g − E; empuje E = ρ_L · g · V_s; densidad ρ = m / V; agua 1000 kg/m³; g = 10 m/s².",
+        "datos": {
+          "Wa": 36,
+          "Ww": 24
+        },
+        "opciones": [
+          {
+            "texto": "1 500 kg/m³",
+            "valor": 1500.0,
+            "error": "AR-RAZON-PESOS"
+          },
+          {
+            "texto": "3 000 kg/m³",
+            "valor": 3000.0,
+            "correcta": true
+          },
+          {
+            "texto": "2 000 kg/m³",
+            "valor": 2000.0,
+            "error": "AR-PESO"
+          },
+          {
+            "texto": "30 000 kg/m³",
+            "valor": 30000.0,
+            "error": "FL-PESO-DENS"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un dinamómetro marca 28 N con una roca colgada en el aire y 21 N con la roca sumergida por completo en agua. ¿Cuál es la densidad de la roca? Datos: dinamómetro T = m · g − E; empuje E = ρ_L · g · V_s; densidad ρ = m / V; agua 1000 kg/m³; g = 10 m/s².",
+        "datos": {
+          "Wa": 28,
+          "Ww": 21
+        },
+        "opciones": [
+          {
+            "texto": "3 000 kg/m³",
+            "valor": 3000.0,
+            "error": "AR-PESO"
+          },
+          {
+            "texto": "40 000 kg/m³",
+            "valor": 40000.0,
+            "error": "FL-PESO-DENS"
+          },
+          {
+            "texto": "4 000 kg/m³",
+            "valor": 4000.0,
+            "correcta": true
+          },
+          {
+            "texto": "unos 1 333 kg/m³",
+            "valor": 1333.3333333333333,
+            "error": "AR-RAZON-PESOS"
+          }
+        ]
+      }
+    },
+    {
+      "par": "flu-02",
+      "plantilla": "fis-fluidos",
+      "unidad": "fisica.fluidos",
+      "nombreUnidad": "Fluidos",
+      "mide": "En un tubo horizontal que se angosta, la rapidez sube con el área (diámetro al cuadrado) y la presión baja (San Marcos 2025-II y 2027-I)",
+      "A": {
+        "enunciado": "Una tubería horizontal de riego pasa de 4 cm a 2 cm de diámetro. En el tramo ancho el agua va a 1 m/s con una presión de 150 kPa. ¿Qué presión tiene en el tramo angosto? Datos: A₁ · v₁ = A₂ · v₂; área de un círculo π · r²; P + ½ · ρ · v² igual en los dos tramos, a la misma altura; agua 1000 kg/m³.",
+        "datos": {
+          "D1": 4,
+          "D2": 2,
+          "v1": 1,
+          "P1": 150
+        },
+        "opciones": [
+          {
+            "texto": "157,5 kPa",
+            "valor": 157.5,
+            "error": "BE-APRIETA"
+          },
+          {
+            "texto": "148,5 kPa",
+            "valor": 148.5,
+            "error": "BE-DIAMETRO"
+          },
+          {
+            "texto": "142,5 kPa",
+            "valor": 142.5,
+            "correcta": true
+          },
+          {
+            "texto": "135 kPa",
+            "valor": 135.0,
+            "error": "BE-SIN-MEDIO"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una tubería horizontal de riego pasa de 9 cm a 3 cm de diámetro. En el tramo ancho el agua va a 0,5 m/s con una presión de 130 kPa. ¿Qué presión tiene en el tramo angosto? Datos: A₁ · v₁ = A₂ · v₂; área de un círculo π · r²; P + ½ · ρ · v² igual en los dos tramos, a la misma altura; agua 1000 kg/m³.",
+        "datos": {
+          "D1": 9,
+          "D2": 3,
+          "v1": 0.5,
+          "P1": 130
+        },
+        "opciones": [
+          {
+            "texto": "120 kPa",
+            "valor": 120.0,
+            "correcta": true
+          },
+          {
+            "texto": "110 kPa",
+            "valor": 110.0,
+            "error": "BE-SIN-MEDIO"
+          },
+          {
+            "texto": "140 kPa",
+            "valor": 140.0,
+            "error": "BE-APRIETA"
+          },
+          {
+            "texto": "129 kPa",
+            "valor": 129.0,
+            "error": "BE-DIAMETRO"
           }
         ]
       }

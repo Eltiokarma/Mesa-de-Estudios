@@ -454,7 +454,9 @@
   // Modelo simple de todo el generador: densidad media del aire constante, 1 kg/m³. Cada 136 m de subida, la columna de
   // mercurio baja 1 cm (1 · 10 · 136 = 13 600 · 10 · 0,01). Alturas redondeadas para que la columna salga en cm enteros;
   // los mismos valores por ciudad en columna, comparar, absoluta y manometrica.
-  const CIUDADES = [['Lima', 136, 0.75], ['Arequipa', 2584, 0.57], ['Huancayo', 3264, 0.52], ['Cusco', 3400, 0.51], ['Juliaca', 3808, 0.48], ['Puno', 3808, 0.48], ['Cerro de Pasco', 4352, 0.44]];
+  // Juliaca y Puno con la columna medida, 47 cm (0,62 atm, como en Gases y en la teoría de Fluidos; cierre del 3 dic): el
+  // modelo de aire de 1 kg/m³ daría 48 cm. Sus alturas siguen en 3808 m para el modelo de «comparar».
+  const CIUDADES = [['Lima', 136, 0.75], ['Arequipa', 2584, 0.57], ['Huancayo', 3264, 0.52], ['Cusco', 3400, 0.51], ['Juliaca', 3808, 0.47], ['Puno', 3808, 0.47], ['Cerro de Pasco', 4352, 0.44]];
   function barometro(rng, semilla, sub) {
     const VAR = { P: { nombre: 'presión atmosférica', color: 'o' }, hc: { nombre: 'columna de mercurio', color: 'i' }, z: { nombre: 'altura sobre el mar', color: 'h' }, x: { nombre: 'lo que se pide', color: 'd' } };
     const cm = x => `${f(x)} cm`;
