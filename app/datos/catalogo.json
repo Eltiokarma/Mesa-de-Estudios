@@ -1391,7 +1391,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 53
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1774,7 +1774,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -1893,7 +1893,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -1951,7 +1951,7 @@
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
@@ -2010,7 +2010,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y gas sobre agua"
       },
-      "terminos": 52
+      "terminos": 55
      }
     },
     {
@@ -2039,9 +2039,11 @@
      "grado": 4,
      "requiere": [
       "quimica.mol-y-composicion",
+      "quimica.estequiometria",
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "soluciones-practica",
       "soluciones",
       "soluciones-meq-ppm",
       "quimica-conceptos"
@@ -2049,18 +2051,23 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/soluciones.js",
       "requiere": [
+       "/plantillas/soluciones/motor.js",
+       "/plantillas/soluciones-practica/motor.js",
+       "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
+       "/nucleo/kit/piezas/quim-soluciones.js",
        "/nucleo/kit/piezas/ejes.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
        "sistemas-dispersos": "Solución, coloide o suspensión",
        "curva-solubilidad": "Cuánto cabe en el agua",
-       "concentracion": "Concentración: cantidad entre volumen",
-       "diluir-y-retirar": "Diluir no es retirar",
-       "estequiometria-solucion": "Reaccionar en solución: n = c·V"
+       "porcentajes": "Porcentajes y partes por millón",
+       "concentracion": "Molaridad: moles por litro",
+       "diluir-y-retirar": "Diluir, retirar y mezclar",
+       "estequiometria-solucion": "Reaccionar en solución"
       },
-      "terminos": 38
+      "terminos": 59
      }
     },
     {
@@ -2108,7 +2115,7 @@
        "orden-reaccion": "El orden sale de los datos",
        "vida-media": "La mitad en tiempos iguales"
       },
-      "terminos": 38
+      "terminos": 40
      }
     },
     {
@@ -2156,7 +2163,7 @@
        "grado-reaccion": "El grado de reacción α",
        "le-chatelier": "Le Chatelier: compara Q con K"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -2206,7 +2213,7 @@
        "ph-al-diluir": "El pH al diluir",
        "neutralizacion": "Neutralizar no siempre da 7"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -2426,7 +2433,7 @@
        "vitaminas-solubilidad": "Vitaminas: en grasa o en agua",
        "productos-naturales": "Familias por estructura, no por origen"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -2478,7 +2485,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -2778,7 +2785,7 @@
        "radicales-dobles": "Dos números que suman y multiplican",
        "racionalizar": "Racionalizar es multiplicar por uno"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/algebra/productos-notables.js"
     },
@@ -2832,7 +2839,7 @@
        "discriminante": "El discriminante",
        "suma-producto": "Suma y producto de raíces"
       },
-      "terminos": 45
+      "terminos": 44
      }
     },
     {
@@ -3311,7 +3318,7 @@
        "ecuaciones": "Resolver y revisar el argumento",
        "inecuaciones": "Base menor que 1 invierte"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -3448,6 +3455,7 @@
       "algebra.ecuaciones-lineales-y-cuadraticas"
      ],
      "plantillas": [
+      "sistemas-practica",
       "traductor-enunciados",
       "matrices",
       "sistemas-ecuaciones"
@@ -3457,18 +3465,20 @@
       "requiere": [
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tabla.js",
+       "/nucleo/kit/piezas/alg-sistema.js",
        "/plantillas/matrices/motor.js",
        "/nucleo/kit/piezas/alg-planos-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "dos-rectas": "Dos rectas, tres destinos",
-       "gauss": "Se opera la fila entera",
-       "cramer": "Cramer, solo si Δ ≠ 0",
-       "rouche": "Rangos que deciden",
-       "no-lineal": "Curvas que se cruzan"
+       "dos-rectas": "Solución de un sistema",
+       "reduccion": "Sustitución y reducción",
+       "cramer": "Regla de Cramer",
+       "rouche": "Una, ninguna o infinitas",
+       "gauss": "Tres incógnitas: Gauss",
+       "no-lineal": "Sistemas no lineales"
       },
-      "terminos": 33
+      "terminos": 47
      }
     },
     {
@@ -3518,7 +3528,7 @@
        "recta-de-nivel": "La recta de nivel se despide",
        "casos-especiales": "Lado entero, sin tope o vacío"
       },
-      "terminos": 24
+      "terminos": 23
      }
     },
     {
@@ -3805,7 +3815,7 @@
        "medias": "Proporción continua y medias",
        "cambios": "Cuando las cantidades cambian"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -3814,8 +3824,10 @@
      "temas": [
       "Magnitudes directa e inversamente proporcionales",
       "Gráficas de proporcionalidad",
+      "Magnitud con varias otras y potencias",
       "Regla de tres simple y compuesta",
       "Reparto proporcional",
+      "Reparto inverso y compuesto",
       "Regla de compañía"
      ],
      "universidades": {
@@ -3837,23 +3849,24 @@
       "aritmetica.razones-y-proporciones"
      ],
      "plantillas": [
-      "regla-de-tres",
-      "porcentajes-planteo"
+      "magnitudes-proporcionales",
+      "regla-de-tres"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/magnitudes-proporcionales.js",
       "requiere": [
-       "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/arit-tiras.js"
+       "/nucleo/kit/piezas/arit-magnitudes.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "directa-inversa": "Cociente fijo o producto fijo",
-       "compuesta": "La obra se reparte en días",
-       "reparto": "Repartir según pesos",
-       "compania": "Capital por tiempo"
+       "directa": "Magnitudes directamente proporcionales",
+       "inversa": "Magnitudes inversamente proporcionales",
+       "varias": "Una magnitud que depende de varias",
+       "compuesta": "Obreros, horas y días",
+       "reparto": "Reparto directamente proporcional",
+       "inverso-compuesto": "Reparto inverso y compuesto"
       },
-      "terminos": 28
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3902,7 +3915,7 @@
        "costo-venta": "Costo, lista, venta y ganancia",
        "igv": "El impuesto se quita dividiendo"
       },
-      "terminos": 27
+      "terminos": 26
      }
     },
     {
@@ -3951,7 +3964,7 @@
        "descuento": "Descuento comercial y racional",
        "vencimiento-comun": "Varias letras, una fecha"
       },
-      "terminos": 32
+      "terminos": 31
      }
     },
     {
@@ -3997,7 +4010,7 @@
        "alcohol": "Grados: litros de alcohol puro",
        "quilates": "Quilates: oro de cada 24 partes"
       },
-      "terminos": 21
+      "terminos": 20
      }
     },
     {
@@ -4051,7 +4064,7 @@
        "cuartiles": "Cortar los datos en cuartos",
        "dispersion": "Qué tan lejos de la media"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -4103,7 +4116,7 @@
        "repeticion": "Letras iguales, palabras iguales",
        "combinaciones": "Elegir no es ordenar"
       },
-      "terminos": 20
+      "terminos": 19
      }
     },
     {
@@ -4157,7 +4170,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 31
+      "terminos": 30
      }
     },
     {
@@ -4270,7 +4283,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4326,7 +4339,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 46
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4386,7 +4399,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4444,7 +4457,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 38
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4504,7 +4517,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 54
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4611,7 +4624,7 @@
        "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
-      "terminos": 40
+      "terminos": 39
      }
     },
     {
@@ -5778,7 +5791,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -5826,7 +5839,7 @@
        "aproximados": "Los ángulos de 37° y 53°",
        "complementarias": "Complementarias y recíprocas"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/trigonometria/razones-trigonometricas-agudas.js"
     },
@@ -5876,7 +5889,7 @@
        "dos-angulos": "Dos ángulos hacia la misma punta",
        "angulo-observacion": "Ángulo de observación"
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/trigonometria/triangulos-rectangulos.js"
     },
@@ -5970,7 +5983,7 @@
        "giro-horario": "El giro horario va con menos",
        "coterminales-negativos": "Más vueltas, mismo lado final"
       },
-      "terminos": 58
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js"
     },
@@ -6074,7 +6087,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 67
+      "terminos": 69
      }
     },
     {
@@ -6168,7 +6181,7 @@
        "una-sola-onda": "Dos ondas, una sola cresta",
        "tres-angulos": "Tres ángulos que suman 180°"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -6215,7 +6228,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 33
+      "terminos": 32
      }
     },
     {
@@ -6261,7 +6274,7 @@
        "cadena-flechas": "Una cadena de flechas",
        "doblar-y-doblar": "Doblar y doblar"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -6317,7 +6330,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 65
+      "terminos": 66
      }
     },
     {
@@ -6396,7 +6409,7 @@
      "potencial_visual": "alto",
      "grado": 5,
      "requiere": [
-      "trigonometria.circunferencia-trigonometrica",
+      "trigonometria.funciones-trigonometricas-inversas",
       "trigonometria.identidades-fundamentales"
      ],
      "plantillas": [
@@ -6407,17 +6420,20 @@
       "archivo": "/contenido/teoria/trigonometria/ecuaciones-trigonometricas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/nucleo/kit/piezas/trig-fn.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "cortes-recta": "Cuántas veces corta la recta",
-       "solucion-general": "La calculadora da un valor",
-       "extremos": "Los extremos del intervalo cuentan",
-       "factorizar": "Factorizar, no dividir",
-       "sistemas": "Un sistema pide ambas"
+       "cortes-recta": "Seno: una altura, dos giros",
+       "coseno-tangente": "Coseno y tangente: el otro giro",
+       "solucion-general": "Todas las vueltas: solución general",
+       "extremos": "Las soluciones de un intervalo",
+       "argumento": "El ángulo de adentro: sen 2x",
+       "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 36
+      "terminos": 49
      }
     },
     {
@@ -6467,7 +6483,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -6515,7 +6531,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -9008,7 +9024,8 @@
     "trigonometria.angulos-en-posicion-normal",
     "trigonometria.reduccion-al-primer-cuadrante",
     "trigonometria.circunferencia-trigonometrica",
-    "trigonometria.funciones-trigonometricas"
+    "trigonometria.funciones-trigonometricas",
+    "trigonometria.ecuaciones-trigonometricas"
    ]
   },
   "clasificar-reacciones": {
@@ -11166,6 +11183,30 @@
     "/plantillas/magnetismo/papel.json"
    ]
   },
+  "magnitudes-proporcionales": {
+   "id": "magnitudes-proporcionales",
+   "titulo": "Magnitudes proporcionales y reparto: directa, inversa, varias, obra y repartos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.magnitudes-proporcionales"
+   ],
+   "url": "#/practica/magnitudes-proporcionales",
+   "ideas": [
+    "directa",
+    "inversa",
+    "varias",
+    "compuesta",
+    "reparto",
+    "inverso-compuesto"
+   ],
+   "papel": "/plantillas/magnitudes-proporcionales/papel.json",
+   "archivos": [
+    "/plantillas/magnitudes-proporcionales/generador.js",
+    "/plantillas/magnitudes-proporcionales/papel.json"
+   ]
+  },
   "mas": {
    "id": "mas",
    "titulo": "Movimiento armónico simple: resorte, péndulo y la sombra que gira",
@@ -11250,6 +11291,9 @@
     "/plantillas/matrices/index.html",
     "/plantillas/matrices/motor.js",
     "/plantillas/matrices/papel.json"
+   ],
+   "rehacer": [
+    "algebra.sistemas-de-ecuaciones"
    ]
   },
   "maximos-minimos": {
@@ -11870,7 +11914,6 @@
    "version": "0.2.0",
    "unidades": [
     "aritmetica.porcentajes",
-    "aritmetica.magnitudes-proporcionales",
     "aritmetica.mezclas-y-aleaciones",
     "aritmetica.conjuntos"
    ],
@@ -12296,7 +12339,8 @@
     "/plantillas/regla-de-tres/papel.json"
    ],
    "rehacer": [
-    "aritmetica.razones-y-proporciones"
+    "aritmetica.razones-y-proporciones",
+    "aritmetica.magnitudes-proporcionales"
    ]
   },
   "relatividad": {
@@ -12979,7 +13023,32 @@
    ],
    "rehacer": [
     "algebra.ecuaciones-lineales-y-cuadraticas",
-    "algebra.valor-absoluto-y-radicales"
+    "algebra.valor-absoluto-y-radicales",
+    "algebra.sistemas-de-ecuaciones"
+   ]
+  },
+  "sistemas-practica": {
+   "id": "sistemas-practica",
+   "titulo": "Sistemas de ecuaciones",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.sistemas-de-ecuaciones"
+   ],
+   "url": "#/practica/sistemas-practica",
+   "ideas": [
+    "dos-rectas",
+    "reduccion",
+    "cramer",
+    "rouche",
+    "gauss",
+    "no-lineal"
+   ],
+   "papel": "/plantillas/sistemas-practica/papel.json",
+   "archivos": [
+    "/plantillas/sistemas-practica/generador.js",
+    "/plantillas/sistemas-practica/papel.json"
    ]
   },
   "solidos": {
@@ -13016,7 +13085,8 @@
     "/plantillas/soluciones/index.html",
     "/plantillas/soluciones/motor.js",
     "/plantillas/soluciones/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "soluciones-meq-ppm": {
    "id": "soluciones-meq-ppm",
@@ -13034,8 +13104,30 @@
     "/plantillas/soluciones-meq-ppm/generador.js",
     "/plantillas/soluciones-meq-ppm/papel.json"
    ],
-   "rehacer": [
-    "quimica.estequiometria"
+   "rehacer": true
+  },
+  "soluciones-practica": {
+   "id": "soluciones-practica",
+   "titulo": "Soluciones y coloides",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.soluciones"
+   ],
+   "url": "#/practica/soluciones-practica",
+   "ideas": [
+    "sistemas-dispersos",
+    "curva-solubilidad",
+    "porcentajes",
+    "concentracion",
+    "diluir-y-retirar",
+    "estequiometria-solucion"
+   ],
+   "papel": "/plantillas/soluciones-practica/papel.json",
+   "archivos": [
+    "/plantillas/soluciones-practica/generador.js",
+    "/plantillas/soluciones-practica/papel.json"
    ]
   },
   "sucesiones": {
@@ -13432,7 +13524,8 @@
    ],
    "rehacer": [
     "algebra.ecuaciones-lineales-y-cuadraticas",
-    "razonamiento-matematico.planteo-de-ecuaciones"
+    "razonamiento-matematico.planteo-de-ecuaciones",
+    "algebra.sistemas-de-ecuaciones"
    ]
   },
   "transformaciones-trig": {
@@ -13574,14 +13667,22 @@
   },
   "trig-ecuaciones": {
    "id": "trig-ecuaciones",
-   "titulo": "Ecuaciones trigonométricas en un intervalo",
+   "titulo": "Ecuaciones trigonométricas: una vuelta, todas las vueltas y un intervalo",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "trigonometria.ecuaciones-trigonometricas"
    ],
    "url": "#/practica/trig-ecuaciones",
+   "ideas": [
+    "cortes-recta",
+    "coseno-tangente",
+    "solucion-general",
+    "extremos",
+    "argumento",
+    "factorizar"
+   ],
    "papel": "/plantillas/trig-ecuaciones/papel.json",
    "archivos": [
     "/plantillas/trig-ecuaciones/generador.js",

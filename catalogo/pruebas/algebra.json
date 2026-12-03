@@ -8,6 +8,30 @@
     "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
   ],
   "errores": {
+    "TAL-PIDE-OTRA-da-las-de-precio-mayor": {
+      "respaldo": "hipotesis",
+      "describe": "Resuelve el sistema y da la cantidad de entradas caras, no la diferencia que se pide"
+    },
+    "TAL-PIDE-OTRA-da-las-de-precio-menor": {
+      "respaldo": "hipotesis",
+      "describe": "Resuelve el sistema y da la cantidad de entradas baratas, no la diferencia que se pide"
+    },
+    "TAL-SUMA-DIFERENCIA-da-el-total": {
+      "respaldo": "hipotesis",
+      "describe": "Da el total de entradas (la suma) en vez de la diferencia"
+    },
+    "TAL-SIGNO-cambia-el-signo": {
+      "respaldo": "hipotesis",
+      "describe": "Al despejar k de Δ = 0 se queda con el signo cambiado"
+    },
+    "TAL-ASPA-FILAS-multiplica-por-filas": {
+      "respaldo": "hipotesis",
+      "describe": "Calcula Δ multiplicando por filas y no en aspa"
+    },
+    "TAL-PROPORCIONAL-iguala-con-los-totales": {
+      "respaldo": "hipotesis",
+      "describe": "Iguala la razón de los números de x con la de los totales, la que no debe igualarse"
+    },
     "TAL-TK-EXP-segunda-base-con-k": {
       "respaldo": "hipotesis",
       "describe": "En el término de lugar k le da a la segunda base el exponente k, no k − 1"
@@ -2808,6 +2832,152 @@
             "texto": "5",
             "valor": 5,
             "error": "TAL-BORDE-quita-los-bordes"
+          }
+        ]
+      }
+    },
+    {
+      "par": "se-01",
+      "plantilla": "sistemas-practica",
+      "unidad": "algebra.sistemas-de-ecuaciones",
+      "mide": "Planteo de un sistema 2 × 2 con total de entradas y de dinero, y la diferencia que se pide (San Marcos 2025-I, otros números)",
+      "A": {
+        "enunciado": "En una función se vendieron 150 entradas, unas a S/ 9 y otras a S/ 4, y se juntaron S/ 1050. ¿Cuántas entradas de S/ 9 más que de S/ 4 se vendieron?",
+        "datos": {
+          "modelo": {
+            "N": 150,
+            "P1": 9,
+            "P2": 4,
+            "R": 1050
+          }
+        },
+        "opciones": [
+          {
+            "texto": "90",
+            "valor": 90,
+            "error": "TAL-PIDE-OTRA-da-las-de-precio-mayor"
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "correcta": true
+          },
+          {
+            "texto": "60",
+            "valor": 60,
+            "error": "TAL-PIDE-OTRA-da-las-de-precio-menor"
+          },
+          {
+            "texto": "150",
+            "valor": 150,
+            "error": "TAL-SUMA-DIFERENCIA-da-el-total"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una función se vendieron 140 entradas, unas a S/ 8 y otras a S/ 5, y se juntaron S/ 940. ¿Cuántas entradas de S/ 8 más que de S/ 5 se vendieron?",
+        "datos": {
+          "modelo": {
+            "N": 140,
+            "P1": 8,
+            "P2": 5,
+            "R": 940
+          }
+        },
+        "opciones": [
+          {
+            "texto": "60",
+            "valor": 60,
+            "error": "TAL-PIDE-OTRA-da-las-de-precio-menor"
+          },
+          {
+            "texto": "140",
+            "valor": 140,
+            "error": "TAL-SUMA-DIFERENCIA-da-el-total"
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "correcta": true
+          },
+          {
+            "texto": "80",
+            "valor": 80,
+            "error": "TAL-PIDE-OTRA-da-las-de-precio-mayor"
+          }
+        ]
+      }
+    },
+    {
+      "par": "se-02",
+      "plantilla": "sistemas-practica",
+      "unidad": "algebra.sistemas-de-ecuaciones",
+      "mide": "Sistema con parámetro sin solución: Δ = 0 con totales que no siguen la razón (San Marcos 2024-I, otra variante)",
+      "A": {
+        "enunciado": "¿Para qué valor de k el sistema kx + 6y = 5; 2x + 3y = 7 no tiene solución?",
+        "datos": {
+          "modelo": {
+            "b1": 6,
+            "c1": 5,
+            "a2": 2,
+            "b2": 3,
+            "c2": 7
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−4",
+            "valor": -4,
+            "error": "TAL-SIGNO-cambia-el-signo"
+          },
+          {
+            "texto": "1",
+            "valor": 1,
+            "error": "TAL-ASPA-FILAS-multiplica-por-filas"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "10/7",
+            "valor": 1.4285714285714286,
+            "error": "TAL-PROPORCIONAL-iguala-con-los-totales"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Para qué valor de k el sistema kx + 4y = 3; 3x + 2y = 7 no tiene solución?",
+        "datos": {
+          "modelo": {
+            "b1": 4,
+            "c1": 3,
+            "a2": 3,
+            "b2": 2,
+            "c2": 7
+          }
+        },
+        "opciones": [
+          {
+            "texto": "6",
+            "valor": 6,
+            "correcta": true
+          },
+          {
+            "texto": "3/2",
+            "valor": 1.5,
+            "error": "TAL-ASPA-FILAS-multiplica-por-filas"
+          },
+          {
+            "texto": "−6",
+            "valor": -6,
+            "error": "TAL-SIGNO-cambia-el-signo"
+          },
+          {
+            "texto": "9/7",
+            "valor": 1.2857142857142858,
+            "error": "TAL-PROPORCIONAL-iguala-con-los-totales"
           }
         ]
       }

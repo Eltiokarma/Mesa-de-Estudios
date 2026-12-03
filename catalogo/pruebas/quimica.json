@@ -13,6 +13,12 @@
     "docs/investigacion/quimica-ambiente-ideas-erroneas.md"
   ],
   "errores": {
+    "QM-MEQ-SIN-FACTOR": {"respaldo": "hipotesis", "describe": "Olvida multiplicar por la carga del ion o por cuántos iones trae cada unidad de la sal"},
+    "QU1-EQ-POR-MEQ": {"respaldo": "hipotesis", "describe": "Da equivalentes donde se piden miliequivalentes: el número sale mil veces más chico"},
+    "QM-MEQ-DOBLE": {"respaldo": "hipotesis", "describe": "Multiplica por la carga y además por el subíndice, aunque uno de los dos sea 1"},
+    "QM-AGUA": {"respaldo": "hipotesis", "describe": "Da el volumen final de la solución como si fuera el agua que se agrega"},
+    "QM-INV": {"respaldo": "hipotesis", "describe": "Despeja la dilución al revés: el volumen sale menor que el de antes"},
+    "QM-SUMA-V": {"respaldo": "hipotesis", "describe": "Suma el volumen inicial al volumen final en vez de restarlo"},
     "GQ19-siempre-100": {"respaldo": "documentado", "describe": "Cree que el agua hierve siempre a 100 °C, a cualquier presión"},
     "QM-EBULLICION-PROPORCIONAL": {"respaldo": "hipotesis", "describe": "Cree que la temperatura de ebullición es proporcional a la presión de afuera"},
     "QM-EBULLICION-INVERSA": {"respaldo": "hipotesis", "describe": "Cree que con menos presión afuera el agua hierve más caliente"},
@@ -1944,6 +1950,142 @@
             "texto": "108 °C",
             "valor": 107.84023834380099,
             "error": "QM-EBULLICION-INVERSA"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-28",
+      "plantilla": "soluciones-practica",
+      "unidad": "quimica.soluciones",
+      "nombreUnidad": "Soluciones y coloides",
+      "mide": "Miliequivalentes de un ion: milimoles de la sal, por cuántos iones trae y por su carga",
+      "A": {
+        "enunciado": "Un suero tiene CaCl₂ de 0,025 mol/L. ¿Cuántos miliequivalentes de Ca²⁺ hay en 400 mL de ese suero? (Cada CaCl₂ trae un Ca²⁺; mEq = mmol del ion · su carga)",
+        "datos": {
+          "sal": "CaCl2",
+          "ion": "Ca",
+          "M": 0.025,
+          "V": 400
+        },
+        "opciones": [
+          {
+            "texto": "10 mEq",
+            "valor": 10.0,
+            "error": "QM-MEQ-SIN-FACTOR"
+          },
+          {
+            "texto": "20 mEq",
+            "valor": 20.0,
+            "correcta": true
+          },
+          {
+            "texto": "0,02 mEq",
+            "valor": 0.02,
+            "error": "QU1-EQ-POR-MEQ"
+          },
+          {
+            "texto": "40 mEq",
+            "valor": 40.0,
+            "error": "QM-MEQ-DOBLE"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una solución tiene K₂SO₄ de 0,05 mol/L. ¿Cuántos miliequivalentes de K⁺ hay en 400 mL? (Cada K₂SO₄ trae dos K⁺; mEq = mmol del ion · su carga)",
+        "datos": {
+          "sal": "K2SO4",
+          "ion": "K",
+          "M": 0.05,
+          "V": 400
+        },
+        "opciones": [
+          {
+            "texto": "20 mEq",
+            "valor": 20.0,
+            "error": "QM-MEQ-SIN-FACTOR"
+          },
+          {
+            "texto": "40 mEq",
+            "valor": 40.0,
+            "correcta": true
+          },
+          {
+            "texto": "0,04 mEq",
+            "valor": 0.04,
+            "error": "QU1-EQ-POR-MEQ"
+          },
+          {
+            "texto": "80 mEq",
+            "valor": 80.0,
+            "error": "QM-MEQ-DOBLE"
+          }
+        ]
+      }
+    },
+    {
+      "par": "qui-29",
+      "plantilla": "soluciones-practica",
+      "unidad": "quimica.soluciones",
+      "nombreUnidad": "Soluciones y coloides",
+      "mide": "Dilución: el agua que se agrega es el volumen final menos el inicial, no el volumen final",
+      "A": {
+        "enunciado": "Tienes 60 mL de una solución de 2,5 mol/L y la necesitas de 0,5 mol/L. ¿Cuántos mililitros de agua le agregas? (Al diluir, C₁ · V₁ = C₂ · V₂)",
+        "datos": {
+          "M1": 2.5,
+          "M2": 0.5,
+          "V1": 60
+        },
+        "opciones": [
+          {
+            "texto": "300 mL",
+            "valor": 300.0,
+            "error": "QM-AGUA"
+          },
+          {
+            "texto": "240 mL",
+            "valor": 240.0,
+            "correcta": true
+          },
+          {
+            "texto": "12 mL",
+            "valor": 12.0,
+            "error": "QM-INV"
+          },
+          {
+            "texto": "360 mL",
+            "valor": 360.0,
+            "error": "QM-SUMA-V"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Tienes 40 mL de una solución de 1,5 mol/L y la necesitas de 0,6 mol/L. ¿Cuántos mililitros de agua le agregas? (Al diluir, C₁ · V₁ = C₂ · V₂)",
+        "datos": {
+          "M1": 1.5,
+          "M2": 0.6,
+          "V1": 40
+        },
+        "opciones": [
+          {
+            "texto": "100 mL",
+            "valor": 100.0,
+            "error": "QM-AGUA"
+          },
+          {
+            "texto": "60 mL",
+            "valor": 60.0,
+            "correcta": true
+          },
+          {
+            "texto": "16 mL",
+            "valor": 16.0,
+            "error": "QM-INV"
+          },
+          {
+            "texto": "140 mL",
+            "valor": 140.0,
+            "error": "QM-SUMA-V"
           }
         ]
       }

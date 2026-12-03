@@ -1005,6 +1005,25 @@ test('Etapa 10, Planteo de ecuaciones rehecha: predicciones viejas borradas una 
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
 });
 
+// 3 dic (etapa 13): Magnitudes proporcionales y reparto, rehecha: compuesta y reparto con otra Predice; entran directa,
+// inversa, varias e inverso-compuesto; se van directa-inversa y compania.
+test('Etapa 13, Magnitudes proporcionales rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'aritmetica.magnitudes-proporcionales';
+  const antes = ['directa-inversa', 'compuesta', 'reparto', 'compania'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionMP, 1); assert.equal(est.estudiadaMP, 1);
+  for (const id of ['compuesta', 'reparto']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { reparto: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
+
 // 3 dic (etapa 12): Razones y proporciones, rehecha: cuatro ideas con otra Predice; entran partes y cambios.
 test('Etapa 12, Razones y proporciones rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
   const U = 'aritmetica.razones-y-proporciones';
@@ -1129,6 +1148,20 @@ test('Etapa 12, Funciones trigonométricas inversas rehecha: predicciones viejas
   assert.ok(!(nuevo.marcadas || {})[U], 'sin terminar las de antes no gana «Ya la estudié»');
 });
 
+// 3 dic (etapa 13): Ecuaciones trigonométricas, rehecha: cuatro ideas con otra Predice, sale sistemas, entran dos.
+test('Etapa 13, Ecuaciones trigonométricas rehecha: las predicciones viejas se borran una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'trigonometria.ecuaciones-trigonometricas', ids = ['cortes-recta', 'solucion-general', 'extremos', 'factorizar', 'sistemas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-22' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  assert.equal(A.migrar(est), true);
+  assert.equal(est.prediccionET, 1); assert.equal(est.estudiadaET, 1);
+  for (const i of ids.slice(0, 4)) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, i);
+  assert.equal(est.marcadas[U], '2026-11-22', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { extremos: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 3 dic (etapa 12): Líquidos y sólidos, rehecha con cinco Predice que cambian y una idea nueva (cristales).
 test('Etapa 12, Líquidos y sólidos rehecha: las predicciones viejas se borran una vez; «Ya la estudié» a quien terminó las cinco', () => {
   const U = 'quimica.liquidos-y-solidos', ids = ['orden-y-libertad', 'capilaridad', 'presion-vapor', 'diagrama-fases', 'gas-humedo'];
@@ -1211,6 +1244,39 @@ test('Etapa 12, Cortes, pesadas y balanzas rehecha: predicciones viejas borradas
   const otro = { avanceV: 1, teoria: { [U]: { ideas: { cortes: { hecha: true } } } } };
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
+
+// 3 dic (etapa 13): Soluciones y coloides conservó sus cinco ids con otra Predice y sumó porcentajes.
+test('Etapa 13, Soluciones y coloides rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'quimica.soluciones';
+  const ids = ['sistemas-dispersos', 'curva-solubilidad', 'concentracion', 'diluir-y-retirar', 'estequiometria-solucion'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, marcadas: {}, teoria: { [U]: { ideas: Object.fromEntries(ids.map(id => [id, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.concentracion.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionSL, 1); assert.equal(est.estudiadaSL, 1);
+  assert.equal(est.teoria[U].ideas['sistemas-dispersos'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['sistemas-dispersos'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas.concentracion.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { concentracion: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
+});
+
+// 3 dic (etapa 13): Sistemas de ecuaciones, rehecha: sus cinco ids con otra Predice y una idea nueva (reduccion).
+test('Etapa 13, Sistemas de ecuaciones rehecha: las predicciones viejas se borran una vez; «Ya la estudié» a quien terminó las cinco', () => {
+  const U = 'algebra.sistemas-de-ecuaciones', ids = ['dos-rectas', 'gauss', 'cramer', 'rouche', 'no-lineal'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionSE, 1); assert.equal(est.estudiadaSE, 1);
+  for (const i of ids) assert.equal(est.teoria[U].ideas[i].prediccion, undefined, `${i}: otra Predice`);
+  assert.equal(est.teoria[U].ideas.cramer.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las cinco de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { gauss: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cinco: le quedan por hacer');
 });
 
 // 3 dic (etapa 13): Temperatura y calor, rehecha: sus seis ids en otro orden, los seis con otra Predice, sin ideas nuevas.

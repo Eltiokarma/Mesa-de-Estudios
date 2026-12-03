@@ -96,8 +96,10 @@
       "temas": [
         "Magnitudes directa e inversamente proporcionales",
         "Gráficas de proporcionalidad",
+        "Magnitud con varias otras y potencias",
         "Regla de tres simple y compuesta",
         "Reparto proporcional",
+        "Reparto inverso y compuesto",
         "Regla de compañía"
       ],
       "universidades": {
@@ -116,7 +118,7 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": ["aritmetica.razones-y-proporciones"],
-      "plantillas": ["regla-de-tres", "porcentajes-planteo"],
+      "plantillas": ["magnitudes-proporcionales", "regla-de-tres"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

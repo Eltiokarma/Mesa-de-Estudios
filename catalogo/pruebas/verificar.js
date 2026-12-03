@@ -848,6 +848,21 @@ const V = {
     const b = xs[0], kk = b / (d.q * d.s / [1, 2, 3, 4, 5, 6, 7].filter(g => d.q % g === 0 && d.s % g === 0).pop());
     return { correcta: b, errores: { 'junta-sin-igualar': d.D / (d.t - d.p) * d.q, 'da-k': kk, 'da-otro-numero': b * d.t / d.s } };
   },
+  // ari-46 y ari-47 (3 dic, etapa 13: «Magnitudes proporcionales y reparto»; reserva: las formas ya tienen 10 pares).
+  // Ítems de la práctica magnitudes-proporcionales, verificados aquí: la obra se cuenta en días-obrero día a día, y el
+  // reparto se prueba en céntimos.
+  'ari-46': d => {
+    const obra = d.n * d.D, quedan = d.n - d.m;
+    let hecho = 0, dia = 0;
+    while (hecho < obra - 1e-9) { dia++; hecho += dia <= d.t ? d.n : quedan; }
+    const total = dia - (hecho - obra) / quedan;
+    return { correcta: total, errores: { 'da-los-dias-que-faltan': total - d.t, 'no-resta-lo-hecho': obra / quedan, 'obreros-como-directa': d.t + quedan * (d.D - d.t) / d.n } };
+  },
+  'ari-47': d => {
+    const xs = []; for (let c = 0; c <= d.G * 100; c++) { const A = c / 100, B = d.G - A; if (Math.abs(A * d.e1 / d.a1 - B * d.e2 / d.a2) < 1e-9) xs.push(A); }
+    if (xs.length !== 1) return null;
+    return { correcta: xs[0], errores: { 'solo-el-criterio-directo': d.G * d.a1 / (d.a1 + d.a2), 'solo-el-criterio-inverso': d.G * d.e2 / (d.e1 + d.e2), 'reparte-en-partes-iguales': d.G / 2 } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;
@@ -995,6 +1010,14 @@ const V = {
     return { correcta: cuenta(d.rel), errores: { [d.rel === '≤' ? 'TAL-BORDE-quita-los-bordes' : 'TAL-BORDE-pone-los-bordes']: cuenta(otra),
       'TAL-SIN-DIVIDIR-no-divide': d.rel === '≤' ? 2 * d.k + 1 : 2 * d.k - 1, 'TAL-EXTERIOR-toma-lo-de-afuera': 'infinitos' } }; },
 
+  // se-01 y se-02 (reserva, 3 dic, etapa 13 de álgebra: «Sistemas de ecuaciones»; las formas ya tienen 10 pares). La
+  // plantilla sistemas-practica no tiene motor: se rehace aquí. se-01: x + y = N y P1·x + P2·y = R por sustitución, y la
+  // diferencia; los errores dan x, y o N. se-02: el k sin solución se busca probando k en una grilla fina (Δ = 0 y totales
+  // fuera de razón); los errores cambian el signo, multiplican por filas o igualan con los totales.
+  'se-01': d => { const x = (d.R - d.P2 * d.N) / (d.P1 - d.P2), y = d.N - x;
+    return { correcta: x - y, errores: { 'TAL-PIDE-OTRA-da-las-de-precio-mayor': x, 'TAL-PIDE-OTRA-da-las-de-precio-menor': y, 'TAL-SUMA-DIFERENCIA-da-el-total': d.N } }; },
+  'se-02': d => { let k = null; for (let i = -6000; i <= 6000 && k === null; i++) { const c = i / 60; if (Math.abs(c * d.b2 - d.a2 * d.b1) < 1e-9 && Math.abs(c * d.c2 - d.a2 * d.c1) > 1e-9) k = c; }
+    return { correcta: k, errores: { 'TAL-SIGNO-cambia-el-signo': -k, 'TAL-ASPA-FILAS-multiplica-por-filas': d.a2 * d.b2 / d.b1, 'TAL-PROPORCIONAL-iguala-con-los-totales': d.a2 * d.c1 / d.c2 } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1159,6 +1182,19 @@ const V = {
     const nombre = v => [[0.5, '1/2'], [Math.sqrt(3) / 2, '√3/2'], [Math.SQRT2 / 2, '√2/2']].map(([n, t]) => (Math.abs(Math.abs(v) - n) < 1e-4 ? (v < 0 ? '−' : '') + t : null)).find(Boolean);
     const x = best[0], ang = d.forma === 'E' ? Math.acos(x) : Math.asin(x), otra = d.forma === 'E' ? Math.sin(ang) : Math.cos(ang);
     return { correcta: nombre(x), errores: { 'INV-ANGULO-POR-X-da-el-angulo': Math.abs(ang - Math.PI / 3) < 1e-4 ? 'π/3' : Math.abs(ang - Math.PI / 6) < 1e-4 ? 'π/6' : '?', 'IN7-seno-por-coseno': nombre(otra), 'IN29-signo': nombre(-x) } }; },
+  // tri-26 y tri-27 (reserva, 3 dic, etapa 13: «Ecuaciones trigonométricas»). Cuentas aparte, con Math: tri-26, los x de
+  // [0; 2π⟩ donde cada factor de f1(x) · (f2(x) − w) = 0 se anula, buscados con un barrido de 0,25°; tri-27, los x de [0; 2π⟩ con tan x = u
+  // por el mismo barrido, sumados y escritos en π (los errores: el primero solo, y el primero con su espejo de seno o coseno).
+  'tri-26': d => { const F = { sen: g => Math.sin(g * Math.PI / 180), cos: g => Math.cos(g * Math.PI / 180) }, x1 = [], x2 = [];
+    for (let i = 0; i < 1440; i++) { const g = i / 4; if (Math.abs(F[d.f1](g)) < 1e-9) x1.push(g); if (Math.abs(F[d.f2](g) - d.w) < 1e-9) x2.push(g); }
+    const todas = new Set([...x1, ...x2]);
+    return { correcta: todas.size, errores: { 'TR21-divide-entre-el-factor': x2.length, 'ECU-CERO-UNA-un-giro-por-cero': new Set([x1[0], ...x2]).size,
+      'PROD-los-dos-a-la-vez': x1.filter(g => x2.includes(g)).length } }; },
+  'tri-27': d => { const xs = [];
+    for (let i = 0; i < 1440; i++) { const g = i / 4, c = Math.cos(g * Math.PI / 180); if (Math.abs(c) > 1e-9 && Math.abs(Math.tan(g * Math.PI / 180) - d.u) < 1e-9) xs.push(g); }
+    const pi = g => { const m = (a, b) => (b ? m(b, a % b) : a), k = Math.round(g * 2), h = m(k, 360), n = k / h, q = 360 / h; return `${n === 1 ? '' : n}π${q === 1 ? '' : '/' + q}`; };
+    const a = xs[0];
+    return { correcta: pi(xs[0] + xs[1]), errores: { 'TR22-solo-la-primera': pi(a), 'ECU-PATRON-espejo-del-seno': pi(a + (180 - a)), 'ECU-PATRON-espejo-del-coseno': pi(a + (360 - a)) } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1214,6 +1250,14 @@ const V = {
   // la que la presión de vapor del agua iguala la de afuera (Antoine); los errores, con la misma presión del enunciado.
   'qui-27': d => { const T = motor('liquidos-y-solidos').ebullicion('agua', d.P).T;
     return { correcta: T, errores: { 'GQ19-siempre-100': 100, 'QM-EBULLICION-PROPORCIONAL': 100 * d.P / 760, 'QM-EBULLICION-INVERSA': 200 - T } }; },
+  // qui-28 y qui-29 (reserva, 3 dic, etapa 13: «Soluciones y coloides»). El motor de la escena de soluciones da cuántos
+  // iones trae cada unidad de la sal (atomos) y el volumen final de una dilución (volumenPara); los errores, aparte: sin
+  // el factor del ion (carga o subíndice), Eq por mEq y el factor dos veces; el volumen final como agua, la dilución al
+  // revés y el volumen final más el inicial.
+  'qui-28': d => { const carga = { Ca: 2, K: 1, Na: 1, Mg: 2 }[d.ion], ion = motor('soluciones').atomos(d.sal)[d.ion], mmol = d.M * d.V, c = mmol * ion * carga;
+    return { correcta: c, errores: { 'QM-MEQ-SIN-FACTOR': mmol, 'QU1-EQ-POR-MEQ': c / 1000, 'QM-MEQ-DOBLE': 2 * c } }; },
+  'qui-29': d => { const V2 = motor('soluciones').volumenPara(d.M1 * d.V1 / 1000, d.M2);
+    return { correcta: V2 - d.V1, errores: { 'QM-AGUA': V2, 'QM-INV': d.V1 * d.M2 / d.M1, 'QM-SUMA-V': V2 + d.V1 } }; },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 

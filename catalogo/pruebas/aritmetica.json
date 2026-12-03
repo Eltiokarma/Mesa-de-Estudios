@@ -494,6 +494,30 @@
     "da-otro-numero": {
       "respaldo": "hipotesis",
       "describe": "Da otra de las cantidades de la razón, no la que se pide (AT-CUAL)"
+    },
+    "da-los-dias-que-faltan": {
+      "respaldo": "hipotesis",
+      "describe": "Da los días que tardan los que quedan, sin sumar los del inicio (AT-CUAL)"
+    },
+    "no-resta-lo-hecho": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte toda la obra entre los que quedan, sin restar lo ya hecho (MP-LOHECHO; trampa de San Marcos 2022)"
+    },
+    "obreros-como-directa": {
+      "respaldo": "hipotesis",
+      "describe": "Trata obreros y días como directamente proporcionales (AR8)"
+    },
+    "solo-el-criterio-directo": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte solo según los aciertos y olvida los errores (MP-SOLOUNO)"
+    },
+    "solo-el-criterio-inverso": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte solo en forma inversa a los errores y olvida los aciertos (MP-SOLOUNO)"
+    },
+    "reparte-en-partes-iguales": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte el total en partes iguales, sin los índices (MP-IGUAL)"
     }
   },
   "pares": [
@@ -3225,6 +3249,146 @@
             "texto": "90",
             "valor": 90,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-46",
+      "plantilla": "magnitudes-proporcionales",
+      "unidad": "aritmetica.magnitudes-proporcionales",
+      "nombreUnidad": "Magnitudes proporcionales y reparto",
+      "mide": "Obra con gente que se retira a mitad: restar lo ya hecho antes de repartir lo que falta (San Marcos 2022, 2025-I)",
+      "A": {
+        "enunciado": "Una cuadrilla de 12 obreros iba a terminar un trabajo en 20 días. Al cabo de 8 días se retiran 4 obreros y los demás siguen al mismo ritmo. ¿Cuántos días dura en total el trabajo?",
+        "datos": {
+          "n": 12,
+          "D": 20,
+          "t": 8,
+          "m": 4
+        },
+        "opciones": [
+          {
+            "texto": "16 días",
+            "valor": 16,
+            "error": "obreros-como-directa"
+          },
+          {
+            "texto": "26 días",
+            "valor": 26,
+            "correcta": true
+          },
+          {
+            "texto": "30 días",
+            "valor": 30,
+            "error": "no-resta-lo-hecho"
+          },
+          {
+            "texto": "18 días",
+            "valor": 18,
+            "error": "da-los-dias-que-faltan"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una cuadrilla de 15 obreros iba a terminar un trabajo en 24 días. Al cabo de 6 días se retiran 5 obreros y los demás siguen al mismo ritmo. ¿Cuántos días dura en total el trabajo?",
+        "datos": {
+          "n": 15,
+          "D": 24,
+          "t": 6,
+          "m": 5
+        },
+        "opciones": [
+          {
+            "texto": "27 días",
+            "valor": 27,
+            "error": "da-los-dias-que-faltan"
+          },
+          {
+            "texto": "36 días",
+            "valor": 36,
+            "error": "no-resta-lo-hecho"
+          },
+          {
+            "texto": "33 días",
+            "valor": 33,
+            "correcta": true
+          },
+          {
+            "texto": "18 días",
+            "valor": 18,
+            "error": "obreros-como-directa"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ari-47",
+      "plantilla": "magnitudes-proporcionales",
+      "unidad": "aritmetica.magnitudes-proporcionales",
+      "nombreUnidad": "Magnitudes proporcionales y reparto",
+      "mide": "Reparto DP a los aciertos e IP a los errores: el peso es aciertos ÷ errores (San Marcos 2027-I)",
+      "A": {
+        "enunciado": "Un premio de S/ 1400 se reparte entre Ana y Luis en forma directamente proporcional a sus aciertos e inversamente proporcional a sus errores. Ana tuvo 18 aciertos y 6 errores; Luis, 8 aciertos y 2 errores. ¿Cuánto recibe Ana?",
+        "datos": {
+          "G": 1400,
+          "a1": 18,
+          "e1": 6,
+          "a2": 8,
+          "e2": 2
+        },
+        "opciones": [
+          {
+            "texto": "S/ 969,23",
+            "valor": 969.2307692308,
+            "error": "solo-el-criterio-directo"
+          },
+          {
+            "texto": "S/ 350",
+            "valor": 350,
+            "error": "solo-el-criterio-inverso"
+          },
+          {
+            "texto": "S/ 600",
+            "valor": 600,
+            "correcta": true
+          },
+          {
+            "texto": "S/ 700",
+            "valor": 700,
+            "error": "reparte-en-partes-iguales"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un premio de S/ 2000 se reparte entre Ana y Luis en forma directamente proporcional a sus aciertos e inversamente proporcional a sus errores. Ana tuvo 15 aciertos y 5 errores; Luis, 6 aciertos y 3 errores. ¿Cuánto recibe Ana?",
+        "datos": {
+          "G": 2000,
+          "a1": 15,
+          "e1": 5,
+          "a2": 6,
+          "e2": 3
+        },
+        "opciones": [
+          {
+            "texto": "S/ 1000",
+            "valor": 1000,
+            "error": "reparte-en-partes-iguales"
+          },
+          {
+            "texto": "S/ 1200",
+            "valor": 1200,
+            "correcta": true
+          },
+          {
+            "texto": "S/ 750",
+            "valor": 750,
+            "error": "solo-el-criterio-inverso"
+          },
+          {
+            "texto": "S/ 1428,57",
+            "valor": 1428.5714285714,
+            "error": "solo-el-criterio-directo"
           }
         ]
       }

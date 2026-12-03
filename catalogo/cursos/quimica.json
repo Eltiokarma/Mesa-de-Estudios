@@ -403,8 +403,8 @@
       },
       "potencial_visual": "alto",
       "grado": 4,
-      "requiere": ["quimica.mol-y-composicion", "aritmetica.porcentajes"],
-      "plantillas": ["soluciones", "soluciones-meq-ppm", "quimica-conceptos"],
+      "requiere": ["quimica.mol-y-composicion", "quimica.estequiometria", "aritmetica.porcentajes"],
+      "plantillas": ["soluciones-practica", "soluciones", "soluciones-meq-ppm", "quimica-conceptos"],
       "investigacion": "docs/investigacion/gases-soluciones-ideas-erroneas.md"
     },
     {

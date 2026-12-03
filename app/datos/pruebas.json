@@ -5,6 +5,30 @@
    "version": "1.4.0",
    "minutos": 15,
    "errores": {
+    "TAL-PIDE-OTRA-da-las-de-precio-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "Resuelve el sistema y da la cantidad de entradas caras, no la diferencia que se pide"
+    },
+    "TAL-PIDE-OTRA-da-las-de-precio-menor": {
+     "respaldo": "hipotesis",
+     "describe": "Resuelve el sistema y da la cantidad de entradas baratas, no la diferencia que se pide"
+    },
+    "TAL-SUMA-DIFERENCIA-da-el-total": {
+     "respaldo": "hipotesis",
+     "describe": "Da el total de entradas (la suma) en vez de la diferencia"
+    },
+    "TAL-SIGNO-cambia-el-signo": {
+     "respaldo": "hipotesis",
+     "describe": "Al despejar k de Δ = 0 se queda con el signo cambiado"
+    },
+    "TAL-ASPA-FILAS-multiplica-por-filas": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula Δ multiplicando por filas y no en aspa"
+    },
+    "TAL-PROPORCIONAL-iguala-con-los-totales": {
+     "respaldo": "hipotesis",
+     "describe": "Iguala la razón de los números de x con la de los totales, la que no debe igualarse"
+    },
     "TAL-TK-EXP-segunda-base-con-k": {
      "respaldo": "hipotesis",
      "describe": "En el término de lugar k le da a la segunda base el exponente k, no k − 1"
@@ -1315,6 +1339,30 @@
     "da-otro-numero": {
      "respaldo": "hipotesis",
      "describe": "Da otra de las cantidades de la razón, no la que se pide (AT-CUAL)"
+    },
+    "da-los-dias-que-faltan": {
+     "respaldo": "hipotesis",
+     "describe": "Da los días que tardan los que quedan, sin sumar los del inicio (AT-CUAL)"
+    },
+    "no-resta-lo-hecho": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte toda la obra entre los que quedan, sin restar lo ya hecho (MP-LOHECHO; trampa de San Marcos 2022)"
+    },
+    "obreros-como-directa": {
+     "respaldo": "hipotesis",
+     "describe": "Trata obreros y días como directamente proporcionales (AR8)"
+    },
+    "solo-el-criterio-directo": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte solo según los aciertos y olvida los errores (MP-SOLOUNO)"
+    },
+    "solo-el-criterio-inverso": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte solo en forma inversa a los errores y olvida los aciertos (MP-SOLOUNO)"
+    },
+    "reparte-en-partes-iguales": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte el total en partes iguales, sin los índices (MP-IGUAL)"
     }
    },
    "pares": [
@@ -3527,6 +3575,30 @@
    "version": "1.2.0",
    "minutos": 16,
    "errores": {
+    "QM-MEQ-SIN-FACTOR": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida multiplicar por la carga del ion o por cuántos iones trae cada unidad de la sal"
+    },
+    "QU1-EQ-POR-MEQ": {
+     "respaldo": "hipotesis",
+     "describe": "Da equivalentes donde se piden miliequivalentes: el número sale mil veces más chico"
+    },
+    "QM-MEQ-DOBLE": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica por la carga y además por el subíndice, aunque uno de los dos sea 1"
+    },
+    "QM-AGUA": {
+     "respaldo": "hipotesis",
+     "describe": "Da el volumen final de la solución como si fuera el agua que se agrega"
+    },
+    "QM-INV": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja la dilución al revés: el volumen sale menor que el de antes"
+    },
+    "QM-SUMA-V": {
+     "respaldo": "hipotesis",
+     "describe": "Suma el volumen inicial al volumen final en vez de restarlo"
+    },
     "GQ19-siempre-100": {
      "respaldo": "documentado",
      "describe": "Cree que el agua hierve siempre a 100 °C, a cualquier presión"
@@ -5380,6 +5452,30 @@
     "IN29-signo": {
      "respaldo": "hipotesis",
      "describe": "Le pone a la respuesta el signo contrario"
+    },
+    "TR22-solo-la-primera": {
+     "respaldo": "parcial",
+     "describe": "Se queda con la primera solución de la vuelta y no busca la segunda"
+    },
+    "ECU-PATRON-espejo-del-seno": {
+     "respaldo": "hipotesis",
+     "describe": "Usa para la tangente el segundo giro del seno, π − α"
+    },
+    "ECU-PATRON-espejo-del-coseno": {
+     "respaldo": "hipotesis",
+     "describe": "Usa para la tangente el segundo giro del coseno, 2π − α"
+    },
+    "TR21-divide-entre-el-factor": {
+     "respaldo": "parcial",
+     "describe": "Divide entre sen x o cos x y pierde los giros donde ese factor vale cero"
+    },
+    "ECU-CERO-UNA-un-giro-por-cero": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta un solo giro para sen x = 0 o cos x = 0, cuando en la vuelta hay dos"
+    },
+    "PROD-los-dos-a-la-vez": {
+     "respaldo": "hipotesis",
+     "describe": "Exige que los dos factores valgan cero a la vez"
     }
    },
    "pares": [

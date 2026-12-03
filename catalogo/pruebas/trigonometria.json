@@ -343,6 +343,30 @@
     "IN29-signo": {
       "respaldo": "hipotesis",
       "describe": "Le pone a la respuesta el signo contrario"
+    },
+    "TR22-solo-la-primera": {
+      "respaldo": "parcial",
+      "describe": "Se queda con la primera solución de la vuelta y no busca la segunda"
+    },
+    "ECU-PATRON-espejo-del-seno": {
+      "respaldo": "hipotesis",
+      "describe": "Usa para la tangente el segundo giro del seno, π − α"
+    },
+    "ECU-PATRON-espejo-del-coseno": {
+      "respaldo": "hipotesis",
+      "describe": "Usa para la tangente el segundo giro del coseno, 2π − α"
+    },
+    "TR21-divide-entre-el-factor": {
+      "respaldo": "parcial",
+      "describe": "Divide entre sen x o cos x y pierde los giros donde ese factor vale cero"
+    },
+    "ECU-CERO-UNA-un-giro-por-cero": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta un solo giro para sen x = 0 o cos x = 0, cuando en la vuelta hay dos"
+    },
+    "PROD-los-dos-a-la-vez": {
+      "respaldo": "hipotesis",
+      "describe": "Exige que los dos factores valgan cero a la vez"
     }
   },
   "pares": [
@@ -2220,6 +2244,142 @@
             "texto": "−√3/2",
             "clave": "−√3/2",
             "error": "IN29-signo"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-26",
+      "plantilla": "trig-ecuaciones",
+      "unidad": "trigonometria.ecuaciones-trigonometricas",
+      "mide": "Un producto que vale cero: cada factor da sus giros; dividir entre el factor pierde soluciones",
+      "A": {
+        "enunciado": "¿Cuántas soluciones tiene sen x · (2 cos x + √3) = 0 en [0; 2π⟩? (sen 0 = sen π = 0; cos(π/6) = √3/2; cos(π − x) = −cos x.)",
+        "datos": {
+          "modelo": {
+            "f1": "sen",
+            "f2": "cos",
+            "w": -0.8660254037844386
+          }
+        },
+        "opciones": [
+          {
+            "texto": "2",
+            "valor": 2,
+            "error": "TR21-divide-entre-el-factor"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "PROD-los-dos-a-la-vez"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "ECU-CERO-UNA-un-giro-por-cero"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuántas soluciones tiene cos x · (2 sen x − √2) = 0 en [0; 2π⟩? (cos(π/2) = cos(3π/2) = 0; sen 45° = √2/2; sen(π − x) = sen x.)",
+        "datos": {
+          "modelo": {
+            "f1": "cos",
+            "f2": "sen",
+            "w": 0.7071067811865476
+          }
+        },
+        "opciones": [
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "ECU-CERO-UNA-un-giro-por-cero"
+          },
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "PROD-los-dos-a-la-vez"
+          },
+          {
+            "texto": "2",
+            "valor": 2,
+            "error": "TR21-divide-entre-el-factor"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tri-27",
+      "plantilla": "trig-ecuaciones",
+      "unidad": "trigonometria.ecuaciones-trigonometricas",
+      "mide": "Suma de las soluciones de una vuelta con tangente: el segundo giro está media vuelta después, no en el espejo del seno ni del coseno",
+      "A": {
+        "enunciado": "¿Cuánto suman las soluciones de √3 tan x + 1 = 0 en [0; 2π⟩? (tan(π/6) = √3/3; tan(−x) = −tan x; tan(x + π) = tan x.)",
+        "datos": {
+          "modelo": {
+            "u": -0.5773502691896258
+          }
+        },
+        "opciones": [
+          {
+            "texto": "π",
+            "clave": "π",
+            "error": "ECU-PATRON-espejo-del-seno"
+          },
+          {
+            "texto": "8π/3",
+            "clave": "8π/3",
+            "correcta": true
+          },
+          {
+            "texto": "5π/6",
+            "clave": "5π/6",
+            "error": "TR22-solo-la-primera"
+          },
+          {
+            "texto": "2π",
+            "clave": "2π",
+            "error": "ECU-PATRON-espejo-del-coseno"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuánto suman las soluciones de √3 tan x − 3 = 0 en [0; 2π⟩? (tan(π/3) = √3; tan(x + π) = tan x.)",
+        "datos": {
+          "modelo": {
+            "u": 1.7320508075688772
+          }
+        },
+        "opciones": [
+          {
+            "texto": "π/3",
+            "clave": "π/3",
+            "error": "TR22-solo-la-primera"
+          },
+          {
+            "texto": "2π",
+            "clave": "2π",
+            "error": "ECU-PATRON-espejo-del-coseno"
+          },
+          {
+            "texto": "π",
+            "clave": "π",
+            "error": "ECU-PATRON-espejo-del-seno"
+          },
+          {
+            "texto": "5π/3",
+            "clave": "5π/3",
+            "correcta": true
           }
         ]
       }
