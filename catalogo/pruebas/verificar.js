@@ -1071,6 +1071,15 @@ const V = {
   'pr-02': d => { const r6 = x => Math.round(x * 1e6) / 1e6, A = [0, d.R], B = [d.R * Math.cos(-Math.PI / 6), d.R * Math.sin(-Math.PI / 6)], C = [-B[0], B[1]], M = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
     const a = Math.hypot(...M), hex = Math.hypot(d.R * (1 + Math.cos(Math.PI / 3)) / 2, d.R * Math.sin(Math.PI / 3) / 2);
     return { correcta: r6(a), errores: { 'GE-REG1': Math.hypot(...A), 'GE-REG5': r6(hex), 'GE-REG5-altura': r6(Math.hypot(A[0] - M[0], A[1] - M[1])) } }; },
+  // ap-01 y ap-02 (3 dic, etapa 12, Áreas de regiones triangulares y cuadrangulares; reserva). geo-areas-triangulares es
+  // un generador sin motor: aquí se rehacen aparte, con coordenadas y la fórmula del cordón. ap-01: A más allá de B, a la
+  // altura h y a la distancia AB de B. ap-02: un triángulo de área S, M en el medio de BC y N en el medio de AM.
+  'ap-01': d => { const cordon = V => Math.abs(V.reduce((s, p, k) => { const q = V[(k + 1) % V.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    const r6 = x => Math.round(x * 1e6) / 1e6, pie = Math.sqrt(d.AB * d.AB - d.h * d.h), A = [-pie, d.h], B = [0, 0], C = [d.BC, 0];
+    return { correcta: r6(cordon([A, B, C])), errores: { 'GE7-lado-como-altura': r6(d.BC * Math.hypot(...A) / 2), 'GE-AR1': r6(cordon([A, [-pie, 0], C])), 'area-sin-dividir-entre-2': r6(2 * cordon([A, B, C])) } }; },
+  'ap-02': d => { const cordon = V => Math.abs(V.reduce((s, p, k) => { const q = V[(k + 1) % V.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    const r6 = x => Math.round(x * 1e6) / 1e6, A = [0.3, 2 * d.S], B = [0, 0], C = [1, 0], M = [(B[0] + C[0]) / 2, 0], N = [(A[0] + M[0]) / 2, (A[1] + M[1]) / 2], bnm = cordon([B, N, M]);
+    return { correcta: r6(bnm), errores: { 'GE-AR2': r6(cordon([A, B, M])), 'GE-AR3': r6(bnm / 2), 'GE6-parecidos-iguales': r6(d.S / 3) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;

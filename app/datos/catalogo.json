@@ -4758,7 +4758,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 45
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
@@ -4811,7 +4811,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 62
+      "terminos": 66
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4863,7 +4863,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 63
+      "terminos": 65
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -4915,7 +4915,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 64
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -4968,7 +4968,7 @@
        "interior-exterior": "Ángulos interior y exterior",
        "cuadrilatero-inscrito": "Cuadrilátero inscrito"
       },
-      "terminos": 66
+      "terminos": 67
      },
      "apertura": "/contenido/aperturas/geometria/circunferencia.js"
     },
@@ -5020,7 +5020,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 62
+      "terminos": 66
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },
@@ -5072,7 +5072,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 75
+      "terminos": 77
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5128,7 +5128,7 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 84
+      "terminos": 86
      }
     },
     {
@@ -5178,7 +5178,7 @@
        "dos-n-lados": "De n lados a 2n lados",
        "seccion-aurea": "La razón áurea del pentágono"
       },
-      "terminos": 60
+      "terminos": 62
      }
     },
     {
@@ -5259,17 +5259,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/geometria/areas-poligonales.js",
       "requiere": [
-       "/nucleo/kit/piezas/geo-figura.js"
+       "/nucleo/kit/piezas/geo-figura.js",
+       "/nucleo/kit/piezas/geo-objeto.js"
       ],
       "ideas": 5,
       "titulos": {
-       "area-del-triangulo": "Base por altura, sobre dos",
-       "razon-de-areas": "Misma altura, razón de bases",
+       "area-del-triangulo": "Base y altura del triángulo",
+       "razon-de-areas": "Triángulos con la misma altura",
        "paralelogramos-y-rombos": "Paralelogramo y rombo",
        "trapecios-y-trapezoides": "Trapecio y cuadrilátero cualquiera",
        "relaciones-cuadrilateros": "Mitades escondidas en cuadriláteros"
       },
-      "terminos": 40
+      "terminos": 54
      }
     },
     {
@@ -5373,7 +5374,7 @@
        "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
        "triedro": "Tres caras que cierran"
       },
-      "terminos": 40
+      "terminos": 42
      }
     },
     {
@@ -5419,7 +5420,7 @@
        "euler": "Caras más vértices",
        "regulares": "Solo cinco regulares"
       },
-      "terminos": 28
+      "terminos": 29
      }
     },
     {
@@ -5476,7 +5477,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 45
+      "terminos": 44
      }
     },
     {
@@ -5532,7 +5533,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -8338,7 +8339,8 @@
     "/plantillas/ampliadora/papel.json"
    ],
    "rehacer": [
-    "geometria.proporcionalidad-y-semejanza"
+    "geometria.proporcionalidad-y-semejanza",
+    "geometria.areas-poligonales"
    ]
   },
   "analisis-dimensional": {
@@ -10338,14 +10340,21 @@
   },
   "geo-areas-triangulares": {
    "id": "geo-areas-triangulares",
-   "titulo": "Áreas de triángulos y polígonos por partes",
+   "titulo": "Áreas de triángulos y cuadriláteros",
    "formato": "predicciones",
    "estado": "borrador",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "unidades": [
     "geometria.areas-poligonales"
    ],
    "url": "#/practica/geo-areas-triangulares",
+   "ideas": [
+    "area-del-triangulo",
+    "razon-de-areas",
+    "paralelogramos-y-rombos",
+    "trapecios-y-trapezoides",
+    "relaciones-cuadrilateros"
+   ],
    "papel": "/plantillas/geo-areas-triangulares/papel.json",
    "archivos": [
     "/plantillas/geo-areas-triangulares/generador.js",

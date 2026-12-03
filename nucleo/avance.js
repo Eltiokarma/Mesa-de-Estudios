@@ -349,6 +349,10 @@
     // (docs/etapa10/propuesta-geometria.md, decisión 3): «Ya la estudié» no se toca.
     { u: 'geometria.relaciones-metricas', p: 'prediccionRMT',
       cambian: ['triangulo-rectangulo', 'euclides', 'stewart', 'heron', 'potencia', 'ptolomeo'] },
+    // Etapa 12 (3 dic): Áreas poligonales conservó sus cinco ids, los cinco con otra Predice, sin sumar ideas
+    // (docs/etapa12/propuesta-geometria.md, decisión 3): «Ya la estudié» no se toca.
+    { u: 'geometria.areas-poligonales', p: 'prediccionAPO',
+      cambian: ['area-del-triangulo', 'razon-de-areas', 'paralelogramos-y-rombos', 'trapecios-y-trapezoides', 'relaciones-cuadrilateros'] },
     // Etapa 11 (2 dic): Polígonos regulares conservó sus cuatro ids, los cuatro con otra Predice, y sumó apotema-y-area
     // (docs/etapa11/propuesta-geometria.md, decisión 3). Quien terminó las cuatro de antes conserva «Ya la estudié».
     { u: 'geometria.poligonos-regulares', p: 'prediccionPRG', e: 'estudiadaPRG',

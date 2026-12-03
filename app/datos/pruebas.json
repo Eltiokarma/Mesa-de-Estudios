@@ -3054,6 +3054,22 @@
      "respaldo": "hipotesis",
      "describe": "Da la altura entera del triángulo (radio más apotema) como apotema"
     },
+    "GE-AR1": {
+     "respaldo": "hipotesis",
+     "describe": "Alarga la base hasta el pie de la altura que cae fuera"
+    },
+    "GE-AR2": {
+     "respaldo": "hipotesis",
+     "describe": "Parte en mitades una sola vez cuando hay dos cortes seguidos"
+    },
+    "GE-AR3": {
+     "respaldo": "hipotesis",
+     "describe": "Parte en mitades una vez de más"
+    },
+    "GE6-parecidos-iguales": {
+     "respaldo": "parcial",
+     "describe": "Reparte en partes iguales los pedazos que se ven parecidos"
+    },
     "GE-SEG-diferencia": {
      "respaldo": "parcial",
      "describe": "Toma la diferencia de dos tramos (la cuerda AB) como si fuera el segmento pedido"

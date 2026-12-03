@@ -1141,6 +1141,23 @@ test('Etapa 12, Valor absoluto y radicales rehecha: dos predicciones viejas borr
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
 });
 
+// 3 dic (etapa 12): Áreas poligonales, rehecha: cinco ids con otra Predice, sin ideas nuevas.
+test('Etapa 12, Áreas poligonales rehecha: predicciones viejas borradas una vez; «Ya la estudié» no se toca', () => {
+  const U = 'geometria.areas-poligonales';
+  const ids = ['area-del-triangulo', 'razon-de-areas', 'paralelogramos-y-rombos', 'trapecios-y-trapezoides', 'relaciones-cuadrilateros'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, marcadas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['razon-de-areas'].prediccionDe = 'huella';
+  A.migrar(est);
+  assert.equal(est.prediccionAPO, 1);
+  for (const id of ids.filter(x => x !== 'razon-de-areas')) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas['razon-de-areas'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', '«Ya la estudié» no se toca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
+
 // 3 dic (etapa 12): Fluidos, rehecha: cinco ids con otra Predice, tension-superficial fuera (pasó a Química) y presion nueva.
 test('Etapa 12, Fluidos rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las seis de antes', () => {
   const U = 'fisica.fluidos';
