@@ -271,6 +271,84 @@ test('igualdad-falsa: en el resuelto, «Ahora tú» en sus semillas, el siFuera 
   assert.match(varias[0].que, /y 59 igualdades falsas más en el mismo sitio/);
 });
 
+// texto-crudo (3 dic 2026): lo que los lectores de las etapas 10 a 12 encontraron una y otra vez en los textos generados.
+test('texto-crudo: restos de código, «_» y «^» sin convertir, coeficiente 1, dos signos y plurales con 1', () => {
+  const crudo = t => R.crudosDe(t).map(h => h.trozo);
+  // Lo que falla.
+  assert.deepEqual(crudo(['B, ', { v: 'c-o', t: String({}) }]), ['[object Object]']);
+  assert.deepEqual(crudo(`Quedan ${undefined} m`), ['undefined']);
+  assert.deepEqual(crudo(`v = ${0 / 0} m/s`), ['NaN']);
+  assert.deepEqual(crudo('con tan 53° = 4/3, que es a_c entre a_T'), ['a_c']);
+  assert.deepEqual(crudo('x^2 + 1 = 5'), ['x^2']);
+  assert.deepEqual(crudo('Una vuelta avanza 2π · 0,5 = 1π m.'), ['1π']);
+  assert.deepEqual(crudo('Bien la casilla de x. Pero b(x − 1) da −1b.'), ['−1b']);
+  assert.deepEqual(crudo('x² − 1x − 56 = 0'), ['1x']);
+  assert.deepEqual(crudo('Sale 1·x²'), ['1·x']);
+  assert.deepEqual(crudo('Suman 4 + −4 = 0'), ['+ −']);
+  assert.deepEqual(crudo('d = −3 − −2 = −1'), ['− −']);
+  assert.deepEqual(crudo('Cubo de 2: 1 × 1 × 1 = 1 ladrillos'), ['1 ladrillos']);
+  assert.deepEqual(crudo('Con buena suerte, las 1 primeras serían rojas.'), ['1 primeras']);
+  // Lo que está bien.
+  for (const t of ['El 1s del hidrógeno; orden: 1s 2s 2p', 'El número 1a83 es múltiplo de 9', ['a3', { sub: ['', '(6)'] }, ' + 1a', { sub: ['', '(4)'] }],
+    '1x + 1x = 2x', 'x = 1x: el coeficiente 1 no se escribe', 'Entre 1x, 2x y 3x', '12 = 3·vA + 1·vB', '(−10)² − 4 · 1 · k = 0', 'x − 5 = 1 · x − 5',
+    ['x', { sup: ['', 'm + 1'] }, 'y', { sup: ['', '5'] }], ['E = ', { frac: ['−3', '5'] }, ' + ', { frac: ['−4', '5'] }], 'x − (−3)', '10π m', '0,1π',
+    'tiene n + 1 términos', 'su exponente más 1 opciones', '5, 2 y 1 sueltos', '−1 y +1 alternados', 'con la 1 ves mejor', 'Con ℓ = 1 contarías el siguiente',
+    '1 mes, 1 lunes, el resto 1 es par', '0,1 litros', '1 000 metros', 'Completa: 2 Na + Cl₂ → __ NaCl.', ['v', { sub: ['', 'máx'] }, ' = ω · A']]) {
+    assert.deepEqual(crudo(t), [], JSON.stringify(t));
+  }
+});
+
+test('texto-crudo: mira «Ahora tú» y «Así se resuelve» en sus semillas, la lectura del juego y el glosario', () => {
+  const at = mal => ({ generar: s => ({ pregunta: `Caso ${s}: ¿cuántos quedan?`, opciones: [{ id: 'c', texto: `${s + 2}`, correcta: true },
+    { id: 'a', texto: `${s + 3}`, siFuera: mal && s === 1 ? 'Quedan 1 caramelos.' : 'Contaste uno de más.' }], solucion: { texto: 'Se cuentan.' } }) });
+  const rs = mal => ({ generar: s => ({ enunciado: `Caso ${s + 20}: ¿cuánto vale x?`, datos: ['x + 1 = 3'], pasos: [{ tipo: 'pide', texto: 'Piden x.' },
+    { tipo: 'regla', texto: 'Paso el 1.' }, { tipo: 'cuentas', texto: mal && s === 4 ? 'Quedan 1x = 2.' : 'Queda x = 2.' }], respuesta: 'x = 2' }) });
+  const juega = mal => ({ consigna: 'Mueve el lado.', controles: [{ id: 'a', etiqueta: 'Lado', min: 1, max: 9, paso: 1, inicio: 2 }], lectura: v => [`${v.a} ${mal || v.a !== 1 ? 'fotos' : 'foto'}`] });
+  const con = (mal, glo) => unidad(idea({ ahoraTu: at(mal), resuelve: rs(mal), juega: juega(mal) }), { glosario: [{ termino: 'rapidez máxima', def: glo, simple: 'La mayor.', ejemplos: [] }] });
+  const hs = de('texto-crudo', con(true, 'La mayor rapidez: v_máx = ω · A.'));
+  assert.equal(hs.length, 4, hs.map(h => h.donde).join('\n'));
+  assert.match(hs.find(h => /ahoraTu/.test(h.donde)).que, /plural con 1.*«1 caramelos»/);
+  assert.match(hs.find(h => /resuelve/.test(h.donde)).que, /coeficiente 1.*«1x»/);
+  assert.match(hs.find(h => /lectura/.test(h.donde)).donde, /juega lectura caso \{"a":1\}/);
+  assert.match(hs.find(h => /glosario/.test(h.donde)).que, /«_» crudo.*«v_máx»/);
+  assert.deepEqual(de('texto-crudo', con(false, 'La mayor rapidez del vaivén: vale ω · A.')), []);
+});
+
+// distractor-valor (3 dic 2026): lo que la explicación de un distractor dice que da su error es el valor de esa opción.
+test('distractor-valor: la frase del error termina en el valor de su opción, nunca en el de la correcta', () => {
+  const v = t => R.valoresDelError(t).map(x => x.n);
+  // La frase del error: verbo del alumno o «eso/así da», hasta el fin de la frase o donde empieza otra idea.
+  assert.deepEqual(v('Sumaste 3 + 4 = 7.'), ['7']);
+  assert.deepEqual(v('Usaste el diámetro: da 26 cm. Piden el radio.'), ['26']);
+  assert.deepEqual(v('Las barras no se reparten; así sale −9.'), ['−9']);
+  // No es la frase del error: el paso bueno («Bien X = N»), la corrección tras «pero», un dato («h² = 144»), una condición.
+  for (const t of ['Bien 24 ÷ 3 = 8. Pero ese ya es el número de términos: no se suma 1.', 'Bien la idea. Pero la raíz doble pide su cuadrado: 6² = 36.',
+    'Usaste h² = 144 como si fuera la altura; falta sacar la raíz.', 'Sumaste 3 + 4 como si jalaran hacia el mismo lado, lo que solo pasa con θ = 0°.',
+    'Así sale en base 10, con 10 + 1 = 11. Aquí la base es 4.', 'La fórmula está bien, pero b sale 2 veces y no 5, así que b sale 1 vez.']) {
+    assert.deepEqual(v(t), [], t);
+  }
+  const at = (siFuera, texto = '9') => ({ generar: s => ({ pregunta: `Caso ${s}: un lado mide 4 cm y otro 3 cm. ¿Cuánto suman?`,
+    opciones: [{ id: 'c', texto: '7', correcta: true }, { id: 'a', texto, siFuera }, { id: 'b', texto: 'No se puede', siFuera: 'Sí se puede: se suman.' }],
+    solucion: { texto: 'Se suman.' } }) });
+  const con = (siFuera, texto) => unidad(idea({ ahoraTu: at(siFuera, texto) }));
+  // Otro valor.
+  const otro = de('distractor-valor', con('Multiplicaste: 4 · 3 = 12.'));
+  assert.equal(otro.length, 1);
+  assert.match(otro[0].que, /la opción «9» se explica con otro valor: «Multiplicaste: 4 · 3 = 12» da 12/);
+  assert.match(otro[0].que, /y \d+ casos más en el mismo sitio/, "una línea por sitio, con la cuenta de las semillas");
+  // El valor de la correcta, como si fuera el suyo.
+  const buena = de('distractor-valor', con('Sumaste 4 + 3 = 7.'));
+  assert.match(buena[0].que, /con el valor de la correcta: «Sumaste 4 \+ 3 = 7» da 7, que es la respuesta correcta/);
+  // El signo, si la opción es una sola cantidad.
+  assert.match(de('distractor-valor', con('Restaste al revés: 3 − 12 = −9.'))[0].que, /signo contrario/);
+  // Lo que está bien: el valor de la opción, la corrección tras «pero», un número de la pregunta, una opción sin números.
+  for (const sf of ['Sumaste uno de más: 4 + 3 + 2 = 9.', 'Bien 4 + 3 = 7. Pero no se suma 2.', 'Contaste los dos lados: da 4.']) assert.deepEqual(de('distractor-valor', con(sf)), [], sf);
+  assert.deepEqual(de('distractor-valor', con('Sumaste 4 + 3 = 7.', 'Ninguno')), []);
+  // Predice y la pregunta de «En el mundo» también se miran.
+  const P = { pregunta: '¿Cuánto suman 4 y 3?', opciones: [{ id: 'c', texto: '7', correcta: true }, { id: 'a', texto: '12', siFuera: 'Así da 1.' }] };
+  assert.equal(de('distractor-valor', unidad(idea({ predice: P }))).length, 1);
+});
+
 // El ícono de la unidad (app/dibujos/<curso>.js) se ve en la cabecera y en el mapa antes de predecir (revisiones de la
 // Etapa 7): no escribe la respuesta de una Predice ni de una misión. o.icono reemplaza el ícono de verdad.
 test('icono-respuesta: el ícono de la unidad no escribe la respuesta de Predice ni de la misión', () => {

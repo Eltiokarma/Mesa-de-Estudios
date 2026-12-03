@@ -30,6 +30,8 @@ frío (`rutinas/frio/`) encontraron una y otra vez en las 15 primeras unidades.
 | `leyenda-visible` | Toda letra y todo color que nombra la leyenda del juego se ve en el juego. | La letra («θ», «v₀», «Δx») está escrita en la figura, la lectura, la consigna, la misión o un control, al abrir o en algún caso del juego. Si la leyenda dice «naranja», algo se pinta con `c-o` (turquesa `c-i`, violeta `c-f`, carmín `c-h`, verde `c-d`). Si la letra no está en el juego, su explicación va donde se usa. |
 | `igualdad-falsa` | Toda igualdad entre números que ve el alumno se cumple: «−14 + 11 = 8», «2 · 0,63 = 1,25» o «2π² · 0,25 = π²» no. El resultado (el lado derecho) puede ir redondeado a los decimales que escribe; la cuenta de la izquierda se hace con los números tal como se ven. | Rehaz la cuenta con lo que se muestra. Si un número viene redondeado («1,73» por √3), el resultado va con «≈». Con π escrita, el número que la acompaña va exacto (8π/3, no 2,67π), y el paso de una unidad de ángulo a otra va exacto o con «≈» («5° ≈ 5,56ᵍ»). Una potencia de algo que no es un solo número lleva paréntesis: (2π)². Ver «Las igualdades que se leen», abajo. |
 | `icono-respuesta` | El ícono de la unidad (`app/dibujos/<curso>.js`, el que se ve en la cabecera y en el mapa antes de predecir) no escribe la respuesta de ninguna Predice ni de ninguna misión de la unidad: ni su número ni su texto («Fe₂O₃» junto a «Fe³⁺», o un «12» cuando una Predice da 12). | El ícono dice de qué trata la unidad, no lo que el alumno va a descubrir: dibuja el planteamiento («Fe³⁺ + O²⁻», «?») y no el resultado. Se miran los textos de los `<text>` del ícono contra la opción correcta de cada Predice y el `bien` de cada misión: los números de dos cifras o más y los textos de tres caracteres o más (0, 1, 2 o un símbolo suelto no cuentan). No cuenta lo que ya dicen la pregunta y sus datos (o el texto y la pista de la misión), lo que también dice una opción incorrecta, ni una marca de una escala del ícono (0, 7, 14 del pH). |
+| `texto-crudo` | Ningún texto que ve el alumno muestra restos de código ni cuentas o plurales sin pulir: «[object Object]», «undefined», «NaN», «Infinity», «null»; un «_» o un «^» crudo; un coeficiente 1 escrito («1π», «1x», «−1b», «1·x»); dos signos seguidos («+ −4», «− −2»); un plural con 1 («1 canicas», «1 veces»). Mira los mismos textos que `igualdad-falsa`, con «Así se resuelve» y «Ahora tú» en las semillas del validador, más el glosario. | Ver «El texto crudo», abajo. Casi siempre es un generador que no mira el caso del 1: «${n} ${n === 1 ? 'vez' : 'veces'}», el coeficiente sin el 1, el negativo entre paréntesis («4 + (−4)») o con el signo ya puesto («3x − 6»). |
+| `distractor-valor` | Lo que la explicación de una opción incorrecta (su `siFuera`, en Predice, «Ahora tú» y «En el mundo») dice que da el error es el valor de esa opción, y nunca el de la correcta. | Si el `siFuera` cuenta el error con su cuenta («Sumaste 4 + 3 = 7», «eso da 26 cm», «así sale −9»), esa cuenta termina en el valor de la opción, con su signo. Ver «El valor de un distractor», abajo. |
 | `mundo-predice` | «En el mundo» (`idea.mundo`, 28 nov) no trae la respuesta de la Predice de su idea ni la de las ideas que siguen: ni la frase, ni el valor con los números de la pregunta, ni la cuenta. Se miran el hecho, los párrafos con sus líneas, la figura, la pregunta, sus opciones con su `siFuera` y el porqué. **Corre con o sin `calidad: 2`** (es nuevo y no tiene excepciones). | El hecho usa la regla de su idea con otros átomos, otros números u otra situación; no adelanta lo que la idea siguiente hace descubrir (`docs/teoria.md`, 4k). |
 
 ### Letra o valor de una alternativa
@@ -72,6 +74,48 @@ unidad (abajo, «Lo que sigue a mano»).
   cuántas más hay.
 - **Cómo mirar más semillas:** con 60 no salen las faltas raras (la de Divisibilidad salía en 1 de cada 200 semillas).
   Para una auditoría: `Teoria.problemas(def, { semillas: 200 })`.
+
+### El texto crudo
+
+`texto-crudo` (3 dic 2026) sale de lo que los lectores en frío y los auditores de las etapas 10 a 12 encontraron una y
+otra vez en los textos que arma un generador. La teoría pinta sus textos con `Ecuacion.html` (`nucleo/ecuacion.js`), que
+**no convierte** «_» ni «^» de un texto: eso solo lo hace `conSub` en la práctica y el repaso (`app/practica.js`,
+`app/repaso.js`), que no leen la teoría. El subíndice va como `{ sub }` o con ₀₁₂, la potencia como `{ sup }` o con ²³.
+Por eso «_» y «^» se buscan solo en los textos sueltos, no en lo que arman `sub` y `sup`.
+
+- **No es falta:** los subniveles de química («1s», «2p»), un numeral con cifras desconocidas («1a83», «1a₍₄₎»), una
+  sustitución con espacios («4 · 1 · k», «1 · x²»), el 1 puesto a propósito junto a otros coeficientes de la misma forma
+  («1x + 1x = 2x», «entre 1x, 2x y 3x», «x = 1x», «3·v + 1·v»), «__» suelto (el espacio para completar: «__ NaCl»), una
+  fracción apilada con el signo arriba (`{ frac: ['−4', '5'] }` después de «+»), el 1 de una cuenta o de una lista
+  («n + 1 términos», «su exponente más 1 opciones», «5, 2 y 1 sueltos»), el 1 que es un nombre («con la 1 ves mejor»),
+  los singulares que terminan en «s» («1 mes», «1 lunes») y los verbos («1 contarías»). Con π no hay excepción:
+  «2π · 0,5 = 1π m» es la falta.
+- **No mira:** los textos de las figuras (SVG) ni el `simbolo` del glosario. El símbolo se escribe con «_» porque es la
+  clave de la tabla de letras («a_c», «v_máx»), y la app lo muestra tal cual en la ficha del glosario: si se decide
+  pintarlo con subíndice, el arreglo va en `app/teoria.js`, no en la unidad.
+- **Cómo se arregla:** con el caso del 1 en el generador. Con 60 semillas no salen las faltas raras; para una auditoría,
+  `Teoria.problemas(def, { semillas: 200 })`.
+
+### El valor de un distractor
+
+`distractor-valor` (3 dic 2026) es la parte barata de «la explicación de cada distractor da su valor», que antes iba
+entera a mano (abajo). Los auditores encontraron `siFuera` que contaban el error con un resultado que no era el de su
+opción, a veces el de la correcta. Rehacer el error no se puede sin el motor de la unidad: la regla mira solo lo que la
+explicación **dice que da el error**.
+
+- **Qué frase mira:** la que cuenta lo que hizo el alumno, con un verbo suyo en pasado («Sumaste…», «Usaste…»,
+  «Dividiste…») o con «eso da», «así sale», «esa cuenta da», «tu cuenta da». El tramo va desde ahí hasta el fin de la
+  frase (punto, punto y coma) o hasta donde empieza otra idea («pero», «como si», «porque», «que solo», «aunque»,
+  «cuando», «en vez de», «y no», «, con», «, si»).
+- **Qué pide:** si ese tramo termina en «= N» o «da N» (con su unidad), N es un número de la opción. Si la opción es una
+  sola cantidad («−9», «26 cm»), también su signo. Si N es el de la correcta, el mensaje lo dice.
+- **Qué no mira:** el resto de la explicación. El estilo de la casa es «Bien X = N. Pero …: … = M»: N es un paso bueno
+  y M la cuenta correcta, y ninguno es el valor de la opción. Tampoco un N que ya está en la pregunta o en sus datos, un
+  «= N» sin cuenta a la izquierda («Usaste h² = 144»: es un dato) ni una opción sin números.
+- **Lo que se midió (3 dic):** la versión literal («el último número tras = o da debe ser el de la opción») marcó 2266
+  explicaciones en las unidades con calidad 2, y la de «antes del primer pero», 707: todas bien escritas (el paso bueno
+  o la cuenta correcta). Con la frase del error, la regla mira 5685 explicaciones en 200 semillas y no marca ninguna que
+  esté bien. Lo demás sigue en la prueba propia de cada unidad, que rehace la cuenta del error.
 
 ### La tabla de letras
 
@@ -136,8 +180,8 @@ que estaba bien. Las revisan el lector en frío y el auditor.
 | **La letra de una alternativa va en negrita y en tinta.** | Las unidades no coinciden: cuatro pintan la letra de la respuesta con el color de la magnitud y una prueba suya lo exige. Falta una decisión. |
 | **Un código de error por distractor.** | En 29 de las 76 ideas (9 unidades) dos distractores de un mismo «Ahora tú» comparten código, casi siempre el mismo error con otro número. Marcarlo sería exigir un cambio de criterio, no encontrar una falta. |
 | **Los Datos no dan el método ni el paso hecho** («regala la fórmula»). | Depende de qué practica el ejercicio. Automático solo el caso literal (`datos-respuesta`). |
-| **La explicación de cada distractor da su valor** (rehacer la cuenta del error). | Hace falta el motor de errores de cada unidad. Automático solo que el resuelto nombre cada alternativa, por su letra o su valor (`alternativa-sin-explicar`); la cuenta la rehace la prueba propia de la unidad. |
+| **La explicación de cada distractor da su valor** (rehacer la cuenta del error). | Hace falta el motor de errores de cada unidad. Automático: que el resuelto nombre cada alternativa, por su letra o su valor (`alternativa-sin-explicar`), y que la frase que cuenta el error termine en el valor de su opción (`distractor-valor`); la cuenta la rehace la prueba propia de la unidad. En los ejemplos, el resuelto que explica las alternativas («**B** suma…: 15 − 2 = 13») sigue a mano. |
 | **Datos del mundo con fuente, medidas creíbles, colores por magnitud, rótulos que no se pisan, fidelidad de los ángulos.** | Necesitan tablas o geometría de cada unidad: siguen en la prueba propia de cada unidad y de cada pieza. |
 | **Un resultado redondeado con «=»** («√20 = 4,47 m/s²», «10/3 = 3,33 s»). | `igualdad-falsa` lo deja pasar: en las 25 unidades con calidad 2 hay 76 distintas, casi todas en física, y es como se escribe en el examen. Solo marca los dos redondeos que los auditores pidieron con «≈» (el número que acompaña a π y el paso entre unidades de ángulo). Si se decide que todo redondeo va con «≈», se cambia una línea de la regla. |
-| **Lo que dice el `siFuera` de una alternativa** («da N», «sale N», «queda N»: N es el valor de esa alternativa). | Se probó como regla `siFuera-valor` y no entró: de 205 `siFuera` con «da/sale/queda + número» en las unidades con calidad 2, 127 nombran otro número, y ninguno es una falta. El número es un paso intermedio o lo que debió salir: «busca qué número, al cubo, da 64», «con x = −2 queda −2 − 2», «cada exterior con su interior da 180°». La cuenta del error la rehace la prueba propia de la unidad. |
+| **Lo que dice el `siFuera` de una alternativa** («da N», «sale N», «queda N»: N es el valor de esa alternativa). | Entró solo la frase que cuenta el error (`distractor-valor`, 3 dic). La versión general se probó como regla `siFuera-valor` y no entró: de 205 `siFuera` con «da/sale/queda + número» en las unidades con calidad 2, 127 nombran otro número, y ninguno es una falta. El número es un paso intermedio o lo que debió salir: «busca qué número, al cubo, da 64», «con x = −2 queda −2 − 2», «cada exterior con su interior da 180°». La cuenta del error la rehace la prueba propia de la unidad. |
 | **Una igualdad con letras** («P(0) = 99» cuando P(0) vale 9, «x = −3: P(0) = …»). | Hay que saber qué vale cada letra en ese caso: es la prueba propia de la unidad (`polinomios.test.js` compara cada igualdad con polinomios en varios valores de x). `igualdad-falsa` solo lee números. |

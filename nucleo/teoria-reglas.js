@@ -36,6 +36,8 @@
     'resuelve-repite': '«Así se resuelve» (sus 4 primeros casos) no trae un caso de los 12 primeros de «Ahora tú».',
     'leyenda-visible': 'Toda letra que nombra la leyenda del juego se ve en el juego: en la figura, la lectura, la consigna, la misión o los controles.',
     'igualdad-falsa': 'Toda igualdad entre números que ve el alumno se cumple, con el redondeo que admiten los decimales del resultado; si es aproximada, va con «≈».',
+    'texto-crudo': 'Ningún texto que ve el alumno muestra «undefined», «NaN», «[object Object]», un «_» o «^» crudo, un coeficiente 1 escrito («1π», «−1x»), dos signos seguidos («+ −») ni un plural con 1 («1 canicas»).',
+    'distractor-valor': 'Lo que la explicación de una opción incorrecta dice que da su error («Sumaste …: = N», «eso da N») es el valor de esa opción, y nunca el de la correcta.',
     'mundo-predice': '«En el mundo» (el hecho real de una idea, después de su regla) no trae la frase, el valor ni la cuenta que responde la Predice de su idea ni la de las ideas que siguen.',
     'icono-respuesta': 'El ícono de la unidad (app/dibujos/<curso>.js) no escribe la respuesta de ninguna Predice ni de ninguna misión: ni su número (de dos cifras o más) ni su texto (de tres caracteres o más).',
   };
@@ -646,6 +648,171 @@
     }
   }
 
+  // ---------- Texto crudo a la vista (regla texto-crudo, 3 dic 2026) ----------
+  // Lo que los lectores y auditores de las etapas 10 a 12 encontraron una y otra vez: restos de código («undefined»,
+  // «NaN», «[object Object]»), notación de teclado que la teoría no convierte, y cuentas o plurales armados por el
+  // generador sin pulir («1π», «−1x», «+ −», «1 canicas»). La teoría pinta sus textos con Ecuacion.html, que no convierte
+  // «_» ni «^» de un texto (eso solo lo hace conSub en la práctica y el repaso): el subíndice y la potencia van como
+  // { sub } y { sup }, o con los caracteres ₀₁ y ²³. Por eso «_» y «^» se buscan solo en los textos sueltos (no en lo
+  // que arman sub y sup).
+  // El texto de una parte tal como se ve, con «¦» antes y después de un subíndice o un exponente (para no leer «v¦1¦·t»
+  // ni «x¦m + 1¦y» como un 1 suelto). En `hojas` quedan los textos sueltos, donde se buscan «_» y «^».
+  function visible(p, hojas) {
+    if (p === null || p === undefined || p === false) return '';
+    if (typeof p === 'string' || typeof p === 'number') { hojas.push(String(p)); return String(p); }
+    if (Array.isArray(p)) return p.map(x => visible(x, hojas)).join('');
+    if (typeof p !== 'object') return '';
+    if ('v' in p) { const t = String(p.t === undefined ? '' : p.t); hojas.push(t); return t; }
+    // La fracción va apilada: «+ −4/5» con el −4 arriba se lee bien (no son dos signos seguidos en la línea).
+    if (p.frac) return `¦${visible(p.frac[0], hojas)}/${visible(p.frac[1], hojas)}¦`;
+    if (p.sup) return `${visible(p.sup[0], hojas)}¦${visible(p.sup[1], hojas)}¦`;
+    if (p.sub) return `${visible(p.sub[0], hojas)}¦${visible(p.sub[1], hojas)}¦`;
+    if (p.raiz !== undefined) return `${p.indice !== undefined && p.indice !== null && p.indice !== '' ? `${visible(p.indice, hojas)}¦` : ''}√${visible(p.raiz, hojas)}`;
+    if ('llave' in p) return `${visible(p.llave, hojas)} (${visible(p.nota, hojas)})`;
+    for (const k of ['par', 'abs', 'vec', 'raya', 'tacha', 'negrita', 'mult']) if (p[k] !== undefined) {
+      const t = visible(p[k], hojas);
+      return k === 'par' ? `(${t})` : k === 'abs' ? `|${t}|` : t;
+    }
+    return p.t !== undefined ? String(p.t) : '';
+  }
+  // Palabras que terminan en «s» y van bien después de un 1: singulares (mes, lunes, tesis, país), verbos («ves»; y los
+  // que terminan en «-rías»: «con ℓ = 1 contarías») y palabras que no son el sustantivo contado («el resto 1 es…»,
+  // «1 más 2»).
+  const SINGULAR_S = new Set(('mes gas tos dios país pais compás compas interés interes revés reves autobús autobus virus atlas tórax torax ' +
+    'lunes martes miércoles miercoles jueves viernes análisis analisis tesis crisis síntesis sintesis hipótesis hipotesis paréntesis parentesis ' +
+    'énfasis enfasis éxtasis ves ' +
+    'es más mas menos pues tras antes después despues entonces además ademas mientras apenas jamás jamas quizás quizas ' +
+    'los las les nos sus mis tus unos unas dos tres seis ambos ambas todos todas otros otras cuyos cuyas estos estas esos esas ' +
+    'aquellos aquellas algunos algunas muchos muchas pocos pocas varios varias demás demas cuantos cuantas cuántos cuántas').split(' '));
+  // Cada falta: su nombre (lo que se lee en el mensaje) y cómo se busca en el texto visible (s) o en los sueltos (hojas).
+  const CRUDOS = [
+    ['«[object Object]»', s => /\[object \w+\]/.exec(s)],
+    ['«undefined»', s => /(?<![\p{L}])undefined(?![\p{L}])/u.exec(s)],
+    ['«NaN»', s => /(?<![\p{L}])NaN(?![\p{L}])/u.exec(s)],
+    ['«Infinity»', s => /(?<![\p{L}])-?Infinity(?![\p{L}])/u.exec(s)],
+    ['«null»', s => /(?<![\p{L}])null(?![\p{L}])/u.exec(s)],
+    // «__» (dos o más, suelto) es el espacio para completar («__ NaCl»): no es un subíndice.
+    ['un «_» crudo (la teoría no lo convierte: { sub } o ₀₁₂)', (s, hojas) => { for (const h of hojas) { const m = /\S*(?<![\s_]|^)_(?!_)\S*|(?<![\s]|^)_+|_+(?![\s.,;:)]|$)/u.exec(h.replace(/(?<![^\s(])_{2,}(?=[\s.,;:)]|$)/g, ' ')); if (m) return m; } return null; }],
+    ['un «^» crudo (la teoría no lo convierte: { sup } o ²³)', (s, hojas) => { for (const h of hojas) { const m = /\S*\^\S*/u.exec(h); if (m) return m; } return null; }],
+    // Un coeficiente 1 pegado: «1π», «1x», «−1b», «1·x», «1√2». No: «4 · 1 · k» ni «1 · x²» con espacios (una sustitución
+    // a la vista), los subniveles de química («1s», «1p»), «10π», «0,1π», un numeral con cifras desconocidas («1a83»,
+    // «1a₍₄₎»). Tampoco el 1 puesto a propósito junto a otros coeficientes de la misma forma, para comparar: «1x + 1x =
+    // 2x», «entre 1x, 2x y 3x», «x = 1x», «3·v + 1·v» (con π no hay excepción: «2π · 0,5 = 1π» es la falta).
+    ['un coeficiente 1 escrito («1π», «−1x», «1·x»: el 1 no se escribe)', s => {
+      for (const m of s.matchAll(/(?<![\p{L}\p{N},.¦′'_])[−-]?1(π|√|·(?=[\p{L}π√])|(?=([a-zα-ω])(?![\p{L}\p{N}]|¦\()))(?![spdf](?![\p{L}]))/gu)) {
+        const trozo = [s.slice(m.index, m.index + m[0].length + (m[1] === 'π' ? 0 : 1))];
+        if (m[1] === 'π' || m[1] === '√') return trozo;
+        const forma = m[1] === '·' ? '·' : escRe(m[2]);
+        const otros = new RegExp(`(?<![\\p{L}\\p{N},.¦])(?:[2-9]|\\d{2,})${forma}|(?<![\\p{L}\\p{N}])${forma}(?![\\p{L}\\p{N}¦])\\s?=\\s?1${forma}`, 'u');
+        if (!otros.test(s) && !/coeficiente 1/.test(s)) return trozo;
+      }
+      return null;
+    }],
+    // Dos signos seguidos: «+ −3», «− −3», «x + −y». Con paréntesis («+ (−3)») está bien.
+    ['dos signos seguidos («+ −», «− −»: van con paréntesis o se juntan)', s => /(?<![+−-]\s?)[+−]\s?[+−](?=\s?[\p{N}\p{L}π√(])/u.exec(s)],
+    // Un plural con 1 («1 canicas», «1 soluciones»): el 1 entero y suelto (no 21, 0,1 ni 1/2), y la palabra en «s». No
+    // cuenta el 1 de una cuenta o de una lista («n + 1 términos», «su exponente más 1 opciones», «−1 y +1 alternados»,
+    // «5, 2 y 1 sueltos») ni el 1 que es un nombre («con la 1 ves mejor»).
+    ['un plural con 1 («1 canicas»: con 1 va en singular)', s => {
+      for (const m of s.matchAll(/(?<![\p{L}\p{N},.¦/′'_])(?<![+−×·÷-]\s?)(?<![\p{N}%°]\s?(?:,|y|o|e)\s)(?<!(?<![\p{L}])(?:el|la|del|al|más|mas|menos)\s)1\s+(\p{Ll}+s)(?![\p{L}])/gu)) if (!SINGULAR_S.has(m[1]) && m[1].length > 2 && !/rías$/.test(m[1])) return m;
+      return null;
+    }],
+  ];
+  function crudosDe(x) {
+    const hojas = [], s = limpio(visible(x, hojas)), out = [];
+    for (const [que, f] of CRUDOS) { const m = f(s, hojas); if (m) out.push({ que, trozo: m[0].trim(), texto: s }); }
+    return out;
+  }
+  // Junta las faltas por sitio, como juntaIgualdades: una línea por sitio y por falta, con el primer caso.
+  const MEMO_CR = new Map();
+  function juntaCrudos() {
+    const sitios = new Map();
+    return {
+      leer(donde, x) {
+        if (x === undefined || x === null || x === false) return;
+        const k = typeof x === 'string' ? x : JSON.stringify(x);
+        if (!MEMO_CR.has(k)) { if (MEMO_CR.size > 50000) MEMO_CR.clear(); MEMO_CR.set(k, crudosDe(x)); }
+        const sitio = donde.replace(/ (?:semilla \d+|caso \{.*\})$/, '');
+        for (const h of MEMO_CR.get(k)) {
+          const c = `${sitio}|${h.que}`;
+          if (sitios.has(c)) sitios.get(c).mas++;
+          else sitios.set(c, { donde, h, mas: 0 });
+        }
+      },
+      informar(mal) {
+        for (const { donde, h, mas } of sitios.values()) {
+          const corto = h.texto.length > 140 ? `${h.texto.slice(0, 140)}…` : h.texto;
+          mal(donde, `muestra ${h.que}: «${h.trozo}» en «${corto}»${mas ? ` (y ${mas} ${mas > 1 ? 'veces' : 'vez'} más en el mismo sitio)` : ''}`);
+        }
+      },
+    };
+  }
+
+  // ---------- El valor que la explicación le da a un distractor (regla distractor-valor, 3 dic 2026) ----------
+  // Los auditores de las etapas 10 a 12 encontraron `siFuera` que contaban el error de una opción con un resultado que no
+  // era el de esa opción (a veces, el de la correcta). Rehacer el error no se puede sin el motor de la unidad; sí se puede
+  // mirar lo que la explicación dice que da el error. Solo se mira la frase que cuenta lo que hizo el alumno, no la que
+  // corrige: el estilo de la casa es «Bien X = N. Pero …: … = M», donde N es un paso bueno y M es la cuenta correcta, y
+  // ninguno de los dos es el valor de la opción. La frase del error es:
+  //   - la que tiene un verbo del alumno en pasado («Sumaste 3 + 4 = 7», «Usaste el diámetro: da 26 cm»), o
+  //   - la que dice «eso da N», «así sale N», «esa cuenta da N», «tu cuenta da N».
+  // El tramo va desde el verbo hasta el fin de la frase (punto, punto y coma) o hasta donde empieza otra idea («pero»,
+  // «como si», «porque», «que solo», «aunque», «cuando», «en vez de», «y no», «, con», «, si»). Si ese tramo termina en
+  // «= N» o «da N» (con su unidad), N es lo que la explicación dice que da el error: tiene que ser un número de la opción.
+  // Si es el de la correcta, el mensaje lo dice. Si la opción es una sola cantidad («−9», «26 cm»), va también el signo.
+  // No se mira si la opción no tiene números, si N ya está en la pregunta o
+  // sus datos, ni un «= N» sin cuenta a la izquierda («Usaste h² = 144»: es un dato, no lo que da el error).
+  const NUM_D = '[−-]?\\d+(?:[  ]\\d{3})*(?:,\\d+)?(?:\\s?/\\s?\\d+(?:,\\d+)?)?';
+  const RE_NUM_D = new RegExp(`(?<![\\p{L}\\p{N},.¦_^])${NUM_D}(?![\\p{N}])`, 'gu');
+  // Verbos del alumno en pasado que no son suyos: «existe», «viste» (de ver, en «como viste»), «insiste», «resiste».
+  const NO_ALUMNO = new Set(['existe', 'existen', 'viste', 'insiste', 'resiste', 'consiste', 'asiste', 'desiste', 'subsiste', 'triste', 'chiste', 'quiste', 'despiste', 'pastiste', 'contraste', 'desgaste', 'engaste', 'traste', 'baste', 'gaste']);
+  const RE_ALUMNO = /(?<![\p{L}])(\p{L}+(?:aste|iste))(?![\p{L}])/gu;
+  const RE_ESO = /(?<![\p{L}])(?:[Ee]so|[Aa]sí(?! que)|[Ee]sa cuenta|[Ee]se camino|[Tt]u cuenta|[Tt]u respuesta)\s+(?:te\s+|también\s+|solo\s+)?(?:da|dan|sale|salen|daría|saldría|resulta)(?![\p{L}])/gu;
+  const RE_CORTE_D = /[.;!?](?:\s|$)|,?\s(?:pero|como si|porque|que solo|aunque|cuando|en vez de|y no|sino|mientras)(?![\p{L}])|,\s(?:con|si|para)(?![\p{L}])/u;
+  // Lo que la explicación dice que da el error: [{ n (como se lee), frase }].
+  function valoresDelError(E) {
+    const out = [], vistos = new Set();
+    const tramo = i => { const r = E.slice(i), c = RE_CORTE_D.exec(r); return c ? r.slice(0, c.index) : r; };
+    const mirar = i => {
+      if (vistos.has(i)) return;
+      vistos.add(i);
+      const t = tramo(i), ns = [...t.matchAll(RE_NUM_D)];
+      if (!ns.length) return;
+      const u = ns[ns.length - 1], antes = t.slice(0, u.index), despues = t.slice(u.index + u[0].length);
+      if (!/(?:=|(?<![\p{L}])(?:da|dan|sale|salen|daría|saldría|resulta))\s*$/u.test(antes)) return;
+      // Con «=», el resultado es de una cuenta con números a la vista («3 + 4 = 7»), no un dato con su letra («h² = 144»).
+      if (/=\s*$/.test(antes) && !/\d[^=]*$/.test(antes.replace(/=\s*$/, '').split(/[:,]/).pop())) return;
+      if (!/^\s*(?:[\p{L}°%²³/·]+(?:\s?[\p{L}°%²³/·]+)?)?\s*$/u.test(despues)) return;
+      out.push({ n: u[0], frase: t.trim() });
+    };
+    for (const m of E.matchAll(RE_ALUMNO)) if (!NO_ALUMNO.has(m[1].toLowerCase())) mirar(m.index);
+    for (const m of E.matchAll(RE_ESO)) mirar(m.index);
+    return out;
+  }
+  // El hallazgo de una opción incorrecta, o null. op y buena: { texto, siFuera, porque }; preg: lo que dicen la pregunta y
+  // sus datos (un número que ya está ahí no se le atribuye al error: «busca qué número da 64»).
+  function distractorValor(op, buena, preg, nums) {
+    const tx = limpio(liso(op.texto !== undefined ? op.texto : op.valor === undefined ? '' : op.valor));
+    const nOp = nums(tx);
+    if (!nOp.size) return null;
+    const nB = buena ? nums(limpio(liso(buena.texto !== undefined ? buena.texto : buena.valor === undefined ? '' : buena.valor))) : new Set();
+    const nP = nums(limpio(preg || ''));
+    for (const campo of ['siFuera', 'porque']) {
+      if (!op[campo]) continue;
+      const E = limpio(liso(op[campo]));
+      for (const { n, frase } of valoresDelError(E)) {
+        const v = [...nums(n)][0];
+        // Una opción que es una sola cantidad («−9», «26 cm») se compara también con su signo: «así sale 9» no es «−9».
+        const sola = /^\s*[−-]?\s?\d[\d  ,./]*\s*[\p{L}°%²³/·]*\s*$/u.test(tx), signo = x => (/^\s*[−-]/.test(x) ? '−' : '');
+        if (v !== undefined && nOp.has(v) && sola && signo(tx) !== signo(n) && !nP.has(v)) return `la opción «${tx}» se explica con el signo contrario: «${frase}» da ${n}, y la opción dice «${tx}» (${campo}: «${E}»)`;
+        if (v === undefined || nOp.has(v) || nP.has(v)) continue;
+        const deLaBuena = nB.has(v);
+        return `la opción «${tx}» se explica con ${deLaBuena ? 'el valor de la correcta' : 'otro valor'}: «${frase}» da ${n}${deLaBuena ? `, que es la respuesta correcta («${limpio(liso(buena.texto !== undefined ? buena.texto : buena.valor))}»)` : ''}, y la opción dice «${tx}» (${campo}: «${E}»)`;
+      }
+    }
+    return null;
+  }
+
   // ---------- El ícono de la unidad (regla icono-respuesta) ----------
   // El dibujo de app/dibujos/<curso>.js que se ve en la cabecera de la unidad y en el mapa, antes de predecir. En Node
   // se cargan los archivos de dibujos como los carga app/app.test.js (vm, con self); en el navegador no hay ícono que
@@ -1021,7 +1188,8 @@
       // Lee, el juego (consigna, voz, misión, leyenda y la lectura en toda su grilla), Predice con sus siFuera, Mira, la
       // regla, los ejemplos (enunciado, datos, alternativas, resuelto y respuesta), y «Así se resuelve» y «Ahora tú» en
       // las semillas del validador (opciones, siFuera y solución).
-      const ig = juntaIgualdades(), leer = ig.leer;
+      // texto-crudo (3 dic) lee los mismos textos: lo que ve el alumno no muestra restos de código ni cuentas sin pulir.
+      const ig = juntaIgualdades(), cr = juntaCrudos(), leer = (donde, x) => { ig.leer(donde, x); cr.leer(donde, x); };
       ((idea.lee && idea.lee.tarjetas) || []).forEach((t, i) => { if (t) { leer(`${d} Lee tarjeta ${i + 1}`, t.texto); leer(`${d} Lee tarjeta ${i + 1}`, t.ecuacion); } });
       leer(`${d} juega`, J.consigna); leer(`${d} juega`, J.voz);
       if (J.mision) ['texto', 'bien', 'pista'].forEach(k => leer(`${d} misión`, J.mision[k]));
@@ -1066,10 +1234,30 @@
         if (c.solucion) { leer(de, c.solucion.texto); leer(de, c.solucion.ecuacion); }
       }
       ig.informar((donde, que) => mal('igualdad-falsa', donde, que));
+      cr.informar((donde, que) => mal('texto-crudo', donde, que));
+
+      // --- distractor-valor: lo que la explicación de una opción incorrecta dice que da su error es su valor ---
+      const dv = new Map();
+      const revisaOpciones = (donde, ops, preg) => {
+        if (!Array.isArray(ops)) return;
+        const buena = ops.find(x => x && x.correcta);
+        for (const x of ops) {
+          if (!x || x.correcta) continue;
+          const q = distractorValor(x, buena, preg, nums);
+          if (!q) continue;
+          const sitio = donde.replace(/ semilla \d+$/, '');
+          if (dv.has(sitio)) dv.get(sitio).mas++; else dv.set(sitio, { donde, q, mas: 0 });
+        }
+      };
+      if (P) revisaOpciones(`${d} predice`, P.opciones, `${liso(P.pregunta)} · ${(P.datos || []).map(liso).join(' · ')}`);
+      if (idea.mundo && idea.mundo.pregunta) revisaOpciones(`${d} mundo pregunta`, idea.mundo.pregunta.opciones, `${liso(idea.mundo.pregunta.texto)} · ${(idea.mundo.parrafos || []).map(p => liso(Array.isArray(p) ? p.map(x => (x && typeof x === 'object' && !Array.isArray(x) && 'linea' in x ? x.linea : x)) : p)).join(' · ')}`);
+      for (const [s, c] of casosAT) revisaOpciones(`${d} ahoraTu semilla ${s}`, c.opciones, `${liso(c.pregunta)} · ${(c.datos || []).map(liso).join(' · ')}`);
+      for (const { donde, q, mas } of dv.values()) mal('distractor-valor', donde, `${q}${mas ? ` (y ${mas} ${mas > 1 ? 'casos' : 'caso'} más en el mismo sitio)` : ''}`);
     });
 
     // igualdad-falsa en lo que es de toda la unidad: el glosario y las mesas del laboratorio (sus retos y su lectura).
-    const igU = juntaIgualdades();
+    const igU0 = juntaIgualdades(), crU = juntaCrudos();
+    const igU = { leer: (donde, x) => { igU0.leer(donde, x); crU.leer(donde, x); }, informar: igU0.informar };
     for (const g of def.glosario || []) {
       if (!g) continue;
       const dg = `${def.unidad} glosario «${g.termino}»`;
@@ -1084,6 +1272,7 @@
       lecturasDe(m, igU.leer, `${dm} lectura`, T);
     }
     igU.informar((donde, que) => out.push({ regla: 'igualdad-falsa', idea: '', donde, que }));
+    crU.informar((donde, que) => out.push({ regla: 'texto-crudo', idea: '', donde, que }));
 
     // --- (c) letra-repartida, en toda la unidad ---
     const reparto = (casos, que) => {
@@ -1131,5 +1320,5 @@
     return EXCEPCIONES.filter(x => x.unidad === def.unidad && !todos.some(h => cubre(x, def, h)));
   }
 
-  return { REGLAS, EXCEPCIONES, revisar, aplicar, sobran, mundoDelata, delatores, letrasDeRequiere, liso, preparar, simbolosDe, definido, clavesDe, escala, igualdadesDe, textoCuenta, iconoDe, trae };
+  return { REGLAS, EXCEPCIONES, revisar, aplicar, sobran, mundoDelata, delatores, letrasDeRequiere, liso, preparar, simbolosDe, definido, clavesDe, escala, igualdadesDe, textoCuenta, iconoDe, trae, crudosDe, valoresDelError, distractorValor };
 });
