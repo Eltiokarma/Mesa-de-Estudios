@@ -1,0 +1,181 @@
+{
+ "descripcion": "Casos de plantillas/inferencias (etapa 14, 3 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js): la única alternativa que trae la inferencia defendible, no la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "dicho-o-inferido",
+   "entrada": {
+    "tipo": "inferir",
+    "item": "corbata"
+   },
+   "esperado": {
+    "texto": "Rosa no es una alumna de quinto."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "necesaria-probable",
+   "entrada": {
+    "tipo": "fuerza",
+    "item": "umayo"
+   },
+   "esperado": {
+    "texto": "Probablemente la laguna volverá a crecer en febrero."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "panaderia"
+   },
+   "esperado": {
+    "texto": "Que la panadería del tío estuvo cerrada."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "intencion-global",
+   "entrada": {
+    "tipo": "intencion",
+    "item": "lluvia"
+   },
+   "esperado": {
+    "texto": "Lograr que los vecinos guarden el agua de lluvia."
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "dicho-o-inferido",
+   "entrada": {
+    "tipo": "inferir-examen",
+    "item": "trueque"
+   },
+   "esperado": {
+    "texto": "Este mes, la feria de trueque es el sábado 6."
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "necesaria-probable",
+   "entrada": {
+    "tipo": "fuerza",
+    "item": "coro"
+   },
+   "esperado": {
+    "texto": "No se sabe si Sara canta en el coro."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "leche"
+   },
+   "esperado": {
+    "texto": "Que se espera al camión."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "intencion-global",
+   "entrada": {
+    "tipo": "intencion-examen",
+    "item": "lluvia"
+   },
+   "esperado": {
+    "texto": "Lograr que los vecinos guarden el agua de lluvia."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "dicho-o-inferido",
+   "entrada": {
+    "tipo": "inferir",
+    "item": "cine"
+   },
+   "esperado": {
+    "texto": "La función acabará cerca de las 9 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "necesaria-probable",
+   "entrada": {
+    "tipo": "fuerza",
+    "item": "umayo"
+   },
+   "esperado": {
+    "texto": "Probablemente la laguna volverá a crecer en febrero."
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "leche"
+   },
+   "esperado": {
+    "texto": "Que se espera al camión."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "intencion-global",
+   "entrada": {
+    "tipo": "intencion-examen",
+    "item": "piscina"
+   },
+   "esperado": {
+    "texto": "Informar el horario de verano."
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "dicho-o-inferido",
+   "entrada": {
+    "tipo": "inferir-examen",
+    "item": "corbata"
+   },
+   "esperado": {
+    "texto": "Rosa no es una alumna de quinto."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "necesaria-probable",
+   "entrada": {
+    "tipo": "fuerza-examen",
+    "item": "sangre"
+   },
+   "esperado": {
+    "texto": "A Mario le dieron su desayuno por donar."
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "panaderia"
+   },
+   "esperado": {
+    "texto": "Que la panadería del tío estuvo cerrada."
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "intencion-global",
+   "entrada": {
+    "tipo": "intencion-examen",
+    "item": "lluvia"
+   },
+   "esperado": {
+    "texto": "Lograr que los vecinos guarden el agua de lluvia."
+   }
+  }
+ ]
+}

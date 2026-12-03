@@ -1,0 +1,79 @@
+{
+  "titulo": "Inferencias: lo dicho y lo inferido, conclusión segura o probable, lo implícito y la intención del texto: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Feria de trueque. Cartel de la comunidad de Pomata. De: la directiva. La feria de trueque es el primer sábado de cada mes. Este mes, el primer sábado cae 6. ¿Qué se infiere del texto? Datos: Dicho: está escrito en el texto, con esas u otras palabras. Se infiere: no está escrito, pero las oraciones del texto lo obligan. Posible: el texto no lo dice ni lo impide. Contradice: choca con lo que dice una oración del texto. Alternativas: A) En la feria se cambia papa por pescado del lago.   B) Este mes, la feria de trueque es el sábado 6.   C) Es la feria más antigua de la región.   D) Este mes, la feria será el sábado 13.",
+      "respuesta": "B) Este mes, la feria de trueque es el sábado 6.",
+      "pasos": [
+        "La feria va el primer sábado, y este mes el primer sábado es el 6."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Polo del coro. Mural del aula de música. De: el profesor de música. Todos los alumnos del coro llevan polo amarillo. Sara lleva polo amarillo. ¿Qué se puede concluir del texto? Datos: Conclusión segura: si el texto es verdad, no puede fallar. Conclusión probable: la apoyan casos repetidos, pero podría fallar. Sin respaldo: el texto no la apoya ni como segura ni como probable. Fuerza justa: la que el texto permite (segura, probable o ninguna). Alternativas: A) Sara es una de las alumnas del coro del colegio.   B) Sara no es una de las alumnas del coro del colegio.   C) No se sabe si Sara canta en el coro.   D) No se sabe de qué color es el polo de Sara.",
+      "respuesta": "C) No se sabe si Sara canta en el coro.",
+      "pasos": [
+        "La regla dice qué llevan los del coro, no que solo ellos lleven polo amarillo."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Ensayo de danza. Mural del club de danza. De: la profesora. El club de danza ensaya los martes en el patio. ¿Qué da por supuesto el texto, aunque no lo diga? Datos: Explícito: lo que el texto escribe con sus palabras. Implícito: lo que el texto no escribe, pero da por cierto para tener sentido. Alternativas: A) Nada aparte de cuándo y dónde ensaya.   B) Que el patio del colegio tiene techo.   C) Nada: no dice dónde ensaya.   D) Que ensaya los martes.",
+      "respuesta": "A) Nada aparte de cuándo y dónde ensaya.",
+      "pasos": [
+        "Ninguna palabra de la oración carga algo más: no dice «otra vez», «todavía», «ya no» ni «también»."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Agua de lluvia. Folleto de la agencia agraria de Azángaro. De: la agencia agraria. Algunos creen que el agua de lluvia no sirve para nada. Pero con ella se riegan los huertos en la temporada seca. Junte el agua del techo en un cilindro. Leído completo, ¿qué busca el texto? Datos: Intención: lo que un texto busca lograr en quien lo lee. Sentido global: lo que comunica el texto leído entero, no una oración suelta. Alternativas: A) Lograr que los vecinos guarden el agua de lluvia.   B) Pedir que compren cilindros.   C) Decir que la lluvia no sirve.   D) Explicar que el agua de lluvia riega los huertos.",
+      "respuesta": "A) Lograr que los vecinos guarden el agua de lluvia.",
+      "pasos": [
+        "Cita una creencia, la responde y cierra con un pedido."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Feria de trueque. Cartel de la comunidad de Pomata. De: la directiva. La feria de trueque es el primer sábado de cada mes. Este mes, el primer sábado cae 6. ¿Qué se infiere del texto? Datos: Dicho: está escrito en el texto, con esas u otras palabras. Se infiere: no está escrito, pero las oraciones del texto lo obligan. Posible: el texto no lo dice ni lo impide. Contradice: choca con lo que dice una oración del texto. Alternativas: A) Este mes, la feria de trueque es el sábado 6.   B) La feria es el primer sábado de cada mes.   C) Este mes, la feria será el sábado 13.   D) Es la feria más antigua de la región.   E) En la feria se cambia papa por pescado del lago.",
+      "respuesta": "A) Este mes, la feria de trueque es el sábado 6.",
+      "pasos": [
+        "La feria va el primer sábado, y este mes el primer sábado es el 6."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Polo del coro. Mural del aula de música. De: el profesor de música. Todos los alumnos del coro llevan polo amarillo. Sara lleva polo amarillo. ¿Qué se puede concluir del texto? Datos: Conclusión segura: si el texto es verdad, no puede fallar. Conclusión probable: la apoyan casos repetidos, pero podría fallar. Sin respaldo: el texto no la apoya ni como segura ni como probable. Fuerza justa: la que el texto permite (segura, probable o ninguna). Alternativas: A) Sara no es una de las alumnas del coro del colegio.   B) Sara es una de las alumnas del coro del colegio.   C) No se sabe de qué color es el polo de Sara.   D) No se sabe si Sara canta en el coro.   E) Sara es del coro, porque canta bien.",
+      "respuesta": "D) No se sabe si Sara canta en el coro.",
+      "pasos": [
+        "La regla dice qué llevan los del coro, no que solo ellos lleven polo amarillo."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. La panadería del tío. Grupo de la familia Quispe. De: una sobrina. Mi tío volvió a abrir su panadería. ¿Qué da por supuesto el texto, aunque no lo diga? Datos: Explícito: lo que el texto escribe con sus palabras. Implícito: lo que el texto no escribe, pero da por cierto para tener sentido. Alternativas: A) Que ahora vende más pan.   B) Que la panadería del tío estuvo cerrada.   C) Nada aparte de que el tío abrió su panadería.   D) Que el tío volvió a abrir su panadería del barrio.   E) Que la panadería del tío nunca dejó de atender a los vecinos.",
+      "respuesta": "B) Que la panadería del tío estuvo cerrada.",
+      "pasos": [
+        "«volvió a abrir» supone que estuvo abierta, cerró y ahora abre otra vez."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Horario de verano. Puerta de la piscina municipal. De: la municipalidad. En enero, la piscina municipal abre de 9 a 5. En febrero, abre de 8 a 6. Los lunes sigue cerrada. Leído completo, ¿qué busca el texto? Datos: Intención: lo que un texto busca lograr en quien lo lee. Sentido global: lo que comunica el texto leído entero, no una oración suelta. Alternativas: A) Informar el horario de verano.   B) Contar a qué hora abre la piscina en enero.   C) Pedir a los vecinos que vayan a la piscina en febrero.   D) Anunciar que cerrará en enero.   E) Quejarse de que la piscina municipal siga cerrada los lunes.",
+      "respuesta": "A) Informar el horario de verano.",
+      "pasos": [
+        "Las tres oraciones dan el horario: enero, febrero y el día que cierra."
+      ]
+    }
+  ]
+}

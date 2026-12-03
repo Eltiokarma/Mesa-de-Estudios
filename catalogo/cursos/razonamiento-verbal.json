@@ -179,7 +179,7 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": ["razonamiento-verbal.tema-e-idea-principal"],
-      "plantillas": ["lectura-verbal"],
+      "plantillas": ["inferencias", "lectura-verbal"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {

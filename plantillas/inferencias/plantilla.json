@@ -1,0 +1,20 @@
+{
+  "id": "inferencias",
+  "titulo": "Inferencias: lo dicho y lo inferido, conclusión segura o probable, lo implícito y la intención del texto",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.inferencias"
+  ],
+  "temas": [
+    "Inferencia",
+    "Conclusión segura y probable",
+    "Implícito y supuesto",
+    "Intención y sentido global"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
