@@ -5,6 +5,30 @@
    "version": "1.4.0",
    "minutos": 15,
    "errores": {
+    "MT4-lineal": {
+     "respaldo": "parcial",
+     "describe": "Saca el factor k del determinante una sola vez, como si det(kA) fuera k · det A (Aygör y Özdağ, 2012)"
+    },
+    "MT24-por-elemento": {
+     "respaldo": "hipotesis",
+     "describe": "Saca el factor k una vez por cada elemento de la matriz, no una vez por fila"
+    },
+    "TAL-K-CUADRADO-una-fila-de-menos": {
+     "respaldo": "hipotesis",
+     "describe": "En una matriz de 3 × 3 saca el factor k solo dos veces, como si fuera de 2 × 2"
+    },
+    "TAL-ELEMENTO-IJ-fila-y-columna-cambiadas": {
+     "respaldo": "hipotesis",
+     "describe": "Para el elemento (i, j) de AB usa la fila j de A y la columna i de B"
+    },
+    "MT1-lugar-por-lugar": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica las matrices lugar por lugar, no fila por columna"
+    },
+    "MT2-calcula-BA": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula BA en vez de AB, como si el producto de matrices conmutara"
+    },
     "TAL-PIDE-OTRA-da-las-de-precio-mayor": {
      "respaldo": "hipotesis",
      "describe": "Resuelve el sistema y da la cantidad de entradas caras, no la diferencia que se pide"
@@ -1363,6 +1387,26 @@
     "reparte-en-partes-iguales": {
      "respaldo": "hipotesis",
      "describe": "Reparte el total en partes iguales, sin los índices (MP-IGUAL)"
+    },
+    "segundo-porcentaje-del-total": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el segundo porcentaje sobre el total y no sobre lo que quedó (PC-BASE)"
+    },
+    "olvida-el-segundo-gasto": {
+     "respaldo": "hipotesis",
+     "describe": "Quita solo el primer porcentaje y olvida el segundo gasto (AT-CUAL)"
+    },
+    "da-lo-gastado": {
+     "respaldo": "hipotesis",
+     "describe": "Da lo que se gastó y no lo que queda (AT-CUAL)"
+    },
+    "suma-los-porcentajes-de-los-grupos": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los porcentajes de los dos grupos, cada uno con su base (PC-SUMG)"
+    },
+    "solo-el-grupo-grande": {
+     "respaldo": "hipotesis",
+     "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
     }
    },
    "pares": [
@@ -2316,6 +2360,30 @@
     "ESC-IGUAL": {
      "respaldo": "hipotesis",
      "describe": "Hipótesis: copia el mismo número de grados en otra escala."
+    },
+    "TD-ORDEN": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: cree que el orden de los pasos no cambia el trabajo, y multiplica la presión alta por el cambio de volumen."
+    },
+    "TD-TRIANGULO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: usa el promedio de las presiones, como si el gas fuera en recta, en un camino de dos pasos."
+    },
+    "TD-DIF": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: multiplica la diferencia de presiones por la de volúmenes."
+    },
+    "TD-SIGNO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: resta al revés en la primera ley (W − Q), o cambia el signo de todo el resultado."
+    },
+    "T8": {
+     "respaldo": "documentado",
+     "describe": "Cree que todo el calor se vuelve energía interna y olvida el trabajo (Meltzer 2001)."
+    },
+    "T9": {
+     "respaldo": "documentado",
+     "describe": "Confunde el trabajo hecho por el gas con el hecho sobre el gas: cambia el signo de W (Meltzer 2001)."
     }
    },
    "pares": [
@@ -3165,6 +3233,30 @@
     "GE-LAC4-un-radio": {
      "respaldo": "hipotesis",
      "describe": "Suma un solo radio al arco en el contorno de un sector"
+    },
+    "GE-RCF9": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta solo las figuras chicas (las casillas) y no las que juntan varias"
+    },
+    "GE-RCF10": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta cada pareja dos veces, una en cada orden"
+    },
+    "GE-RCF11": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica las líneas en vez de las parejas de líneas"
+    },
+    "GE-RCF12": {
+     "respaldo": "hipotesis",
+     "describe": "En el cubo pintado quita una sola capa: usa n − 1 en vez de n − 2"
+    },
+    "GE-RCF12-los-de-adentro": {
+     "respaldo": "hipotesis",
+     "describe": "Da los cubitos de adentro, sin pintura, en vez de los que tienen alguna cara pintada"
+    },
+    "GE13-cuenta-caras": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"
     }
    },
    "pares": [
@@ -3914,6 +4006,30 @@
     "QM-EN-MITAD": {
      "respaldo": "hipotesis",
      "describe": "Divide la diferencia entre dos, como si se repartiera entre los átomos"
+    },
+    "CI5": {
+     "respaldo": "parcial",
+     "describe": "Mide la barrera de la reacción inversa desde los reactivos: da la de ida"
+    },
+    "CI12": {
+     "respaldo": "parcial",
+     "describe": "Lee la altura de la cima desde el cero del eje, no desde donde empieza el camino"
+    },
+    "QM-DH": {
+     "respaldo": "hipotesis",
+     "describe": "Da el calor de reacción, la diferencia entre productos y reactivos, donde se pide una barrera"
+    },
+    "C-E03": {
+     "respaldo": "parcial",
+     "describe": "Cree que todas las especies cambian al mismo ritmo, sin mirar los coeficientes"
+    },
+    "QM-COEF-INV": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la razón de los coeficientes al revés"
+    },
+    "QM-VREAC": {
+     "respaldo": "hipotesis",
+     "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
     }
    },
    "pares": [
@@ -5520,6 +5636,30 @@
     "PROD-los-dos-a-la-vez": {
      "respaldo": "hipotesis",
      "describe": "Exige que los dos factores valgan cero a la vez"
+    },
+    "TRID-OTRA-da-la-otra-razon": {
+     "respaldo": "hipotesis",
+     "describe": "Calcula la otra razón con sen²x + cos²x = 1 y la da como respuesta, sin dividir"
+    },
+    "TRID-INVIERTE-da-la-cotangente": {
+     "respaldo": "hipotesis",
+     "describe": "Divide al revés: da la cotangente en vez de la tangente"
+    },
+    "TRID-SIGNO-otra-razon-con-el-signo-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Saca la otra razón con la raíz pero le pone el signo que no es de su cuadrante"
+    },
+    "TRID-SIGNO-DOBLE-signo-del-termino-doble": {
+     "respaldo": "hipotesis",
+     "describe": "Al elevar al cuadrado pone el término doble con el signo contrario"
+    },
+    "TRID-MITAD-no-divide-entre-2": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja 2 sen x cos x y no divide entre 2"
+    },
+    "TRID-SIN-UNO-olvida-el-uno": {
+     "respaldo": "hipotesis",
+     "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
     }
    },
    "pares": [

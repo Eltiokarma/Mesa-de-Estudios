@@ -132,6 +132,53 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
+    // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
+    // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.inferencias', p: 'prediccionINF', e: 'estudiadaINF',
+      cambian: ['necesaria-probable', 'implicito', 'intencion-global'], antes: ['necesaria-probable', 'implicito', 'intencion-global'] },
+    // Etapa 14 (3 dic): Razonamiento con figuras conservó cinco ids con otra Predice, perdió rutas (el tema lo cubre
+    // Razonamiento matemático) y sumó conteo-de-cuadrilateros (docs/etapa14/propuesta-geometria.md, decisión 2). Quien
+    // terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'geometria.razonamiento-con-figuras', p: 'prediccionRCF', e: 'estudiadaRCF',
+      cambian: ['perimetro', 'series-y-analogias', 'distribucion', 'conteo-de-triangulos', 'cubos-ocultos'],
+      antes: ['perimetro', 'series-y-analogias', 'distribucion', 'conteo-de-triangulos', 'rutas', 'cubos-ocultos'] },
+    // Etapa 14 (3 dic): Relojes y calendarios conservó angulo-agujas, adelantos, dia-de-la-semana y bisiestos, los cuatro
+    // con otra Predice; quitó campanadas (vive en Frecuencia de sucesos) y sumó que-hora-es y hora-por-angulo
+    // (docs/etapa14/propuesta-razonamiento-matematico.md, decisión 1). Quien terminó las cinco de antes conserva «Ya la
+    // estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.cronometria-y-calendarios', p: 'prediccionCC', e: 'estudiadaCC',
+      cambian: ['angulo-agujas', 'adelantos', 'dia-de-la-semana', 'bisiestos'],
+      antes: ['angulo-agujas', 'adelantos', 'campanadas', 'bisiestos', 'dia-de-la-semana'] },
+    // Etapa 14 (3 dic): Matrices y determinantes conservó sus cinco ids, los cinco con otra Predice, y sumó casillas
+    // (elementos y orden; docs/etapa14/propuesta-algebra.md). Quien terminó las cinco de antes conserva «Ya la estudié»;
+    // la nueva le queda por hacer.
+    { u: 'algebra.matrices-y-determinantes', p: 'prediccionMD', e: 'estudiadaMD',
+      cambian: ['fila-por-columna', 'tipos-traza-transpuesta', 'determinante-area', 'inversa-adjunta', 'rango'],
+      antes: ['fila-por-columna', 'tipos-traza-transpuesta', 'determinante-area', 'inversa-adjunta', 'rango'] },
+    // Etapa 14 (3 dic): Identidades fundamentales conservó sus cuatro ids, los cuatro con otra Predice, y sumó
+    // otras-pitagoricas (docs/etapa14/propuesta-trigonometria.md). Quien terminó las cuatro de antes conserva
+    // «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.identidades-fundamentales', p: 'prediccionIF', e: 'estudiadaIF',
+      cambian: ['pitagoricas', 'reciprocas-division', 'simplificar-demostrar', 'auxiliares'],
+      antes: ['pitagoricas', 'reciprocas-division', 'auxiliares', 'simplificar-demostrar'] },
+    // Etapa 14 (3 dic): Termodinámica conservó gas-ideal, trabajo-area, primera-ley, cuatro-procesos y maquina-termica;
+    // gas-ideal, trabajo-area y maquina-termica tienen otra Predice (primera-ley y cuatro-procesos conservan la suya);
+    // quitó cp-cv (pasó a cuatro-procesos) y sumó ciclo (docs/etapa14/propuesta-fisica.md). Quien terminó las seis de
+    // antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'fisica.termodinamica', p: 'prediccionTD', e: 'estudiadaTD',
+      cambian: ['gas-ideal', 'trabajo-area', 'maquina-termica'],
+      antes: ['gas-ideal', 'primera-ley', 'trabajo-area', 'cuatro-procesos', 'cp-cv', 'maquina-termica'] },
+    // Etapa 14 (3 dic): Cinética química conservó sus cinco ids, los cinco con otra Predice, y sumó catalizador-mecanismo
+    // (docs/etapa14/propuesta-quimica.md). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'quimica.cinetica-quimica', p: 'prediccionCQ', e: 'estudiadaCQ',
+      cambian: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'],
+      antes: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'] },
+    // Etapa 14 (3 dic): Tanto por ciento conservó sus cinco ids (base, variacion, sucesivos, costo-venta, igv), los cinco
+    // con otra Predice, y sumó grupos (docs/etapa14/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva
+    // «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'aritmetica.porcentajes', p: 'prediccionPJ', e: 'estudiadaPJ',
+      cambian: ['base', 'variacion', 'sucesivos', 'costo-venta', 'igv'], antes: ['base', 'sucesivos', 'variacion', 'costo-venta', 'igv'] },
     // Etapa 13 (3 dic): Resumen y síntesis conservó alcance, parafrasis y sintesis, los tres con otra Predice, y sumó
     // suprimir y relaciones (docs/etapa13/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de antes
     // conserva «Ya la estudié»; las nuevas le quedan por hacer.

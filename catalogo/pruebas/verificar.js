@@ -874,6 +874,17 @@ const V = {
     if (xs.length !== 1) return null;
     return { correcta: xs[0], errores: { 'solo-el-criterio-directo': d.G * d.a1 / (d.a1 + d.a2), 'solo-el-criterio-inverso': d.G * d.e2 / (d.e1 + d.e2), 'reparte-en-partes-iguales': d.G / 2 } };
   },
+  // ari-48 y ari-49 (3 dic, etapa 14: «Tanto por ciento»; reserva: las formas ya tienen 10 pares). Ítems de la práctica
+  // porcentajes, verificados aquí en céntimos (lo que queda, gasto por gasto) y contando personas (los dos grupos).
+  'ari-48': d => {
+    let c = d.B * 100; c -= c * d.p1 / 100; c -= c * d.p2 / 100;
+    const queda = c / 100;
+    return { correcta: queda, errores: { 'segundo-porcentaje-del-total': d.B - d.B * d.p1 / 100 - d.B * d.p2 / 100, 'olvida-el-segundo-gasto': d.B - d.B * d.p1 / 100, 'da-lo-gastado': d.B - queda } };
+  },
+  'ari-49': d => {
+    const si = d.n1 * d.p1 / 100 + d.n2 * d.p2 / 100, todos = d.n1 + d.n2;
+    return { correcta: si / todos * 100, errores: { 'AR15-promedio-simple': (d.p1 + d.p2) / 2, 'suma-los-porcentajes-de-los-grupos': d.p1 + d.p2, 'solo-el-grupo-grande': d.n1 > d.n2 ? d.p1 : d.p2 } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;
@@ -1029,6 +1040,14 @@ const V = {
     return { correcta: x - y, errores: { 'TAL-PIDE-OTRA-da-las-de-precio-mayor': x, 'TAL-PIDE-OTRA-da-las-de-precio-menor': y, 'TAL-SUMA-DIFERENCIA-da-el-total': d.N } }; },
   'se-02': d => { let k = null; for (let i = -6000; i <= 6000 && k === null; i++) { const c = i / 60; if (Math.abs(c * d.b2 - d.a2 * d.b1) < 1e-9 && Math.abs(c * d.c2 - d.a2 * d.c1) > 1e-9) k = c; }
     return { correcta: k, errores: { 'TAL-SIGNO-cambia-el-signo': -k, 'TAL-ASPA-FILAS-multiplica-por-filas': d.a2 * d.b2 / d.b1, 'TAL-PROPORCIONAL-iguala-con-los-totales': d.a2 * d.c1 / d.c2 } }; },
+  // md-01 y md-02 (reserva, 3 dic, etapa 14 de álgebra: «Matrices y determinantes»). La plantilla matrices-practica no
+  // tiene motor: se rehace aquí. md-01: det(kA) en n × n, con la matriz diagonal [k·d0, k, k] (su determinante es el
+  // producto de la diagonal); los errores sacan k una vez, una vez por elemento o una fila de menos. md-02: el elemento
+  // (i, j) de AB, fila por columna; los errores cambian i y j, multiplican lugar por lugar o calculan BA.
+  'md-01': d => { const diag = Array.from({ length: d.n }, (_, i) => (i === 0 ? d.k * d.d0 : d.k));
+    return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
+  'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
+    return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1125,6 +1144,20 @@ const V = {
     let arco = 0; for (let i = 0; i < n; i++) arco += Math.hypot(Math.cos(t * (i + 1) / n) - Math.cos(t * i / n), Math.sin(t * (i + 1) / n) - Math.sin(t * i / n)) * d.r;
     arco = r6(arco * d.pi / Math.PI); // con π ≈ 3,14, como pide el enunciado
     return { correcta: r6(arco + 2 * d.r), errores: { 'GE-LAC4': arco, 'GE-LAC4-un-radio': r6(arco + d.r), 'GE19-diametro-como-radio': r6(2 * arco + 4 * d.r) } }; },
+  // rcf-01 y rcf-02 (3 dic, etapa 14, Razonamiento con figuras; reserva). geo-razona-figuras es un generador sin motor:
+  // aquí se cuenta aparte. rcf-01: cada rectángulo se elige por sus cuatro bordes, uno por uno. rcf-02: se recorren los
+  // n³ cubitos y se cuentan los que tienen alguna cara en el borde del cubo (auditoría, 3 dic: antes pedía los de dos caras,
+  // la misma tarea que el p3 del papel con otra clase).
+  'rcf-01': d => { let n = 0, lineas = 0;
+    for (let a = 0; a <= d.filas; a++) for (let b = a + 1; b <= d.filas; b++) for (let c = 0; c <= d.columnas; c++) for (let e = c + 1; e <= d.columnas; e++) n++;
+    for (let a = 0; a <= d.filas; a++) for (let c = 0; c <= d.columnas; c++) lineas++;
+    return { correcta: n, errores: { 'GE-RCF9': d.filas * d.columnas, 'GE-RCF11': lineas, 'GE-RCF10': 2 * n } }; },
+  'rcf-02': d => { const borde = u => u === 0 || u === d.n - 1; let alguna = 0, adentro = 0, menosUno = 0, caras = 0;
+    for (let x = 0; x < d.n; x++) for (let y = 0; y < d.n; y++) for (let z = 0; z < d.n; z++) {
+      const k = [x, y, z].filter(borde).length; if (k > 0) alguna++; else adentro++; caras += k;
+      if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
+    }
+    return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;
@@ -1216,6 +1249,22 @@ const V = {
     const pi = g => { const m = (a, b) => (b ? m(b, a % b) : a), k = Math.round(g * 2), h = m(k, 360), n = k / h, q = 360 / h; return `${n === 1 ? '' : n}π${q === 1 ? '' : '/' + q}`; };
     const a = xs[0];
     return { correcta: pi(xs[0] + xs[1]), errores: { 'TR22-solo-la-primera': pi(a), 'ECU-PATRON-espejo-del-seno': pi(a + (180 - a)), 'ECU-PATRON-espejo-del-coseno': pi(a + (360 - a)) } }; },
+  // tri-28 y tri-29 (reserva, 3 dic, etapa 14: «Identidades fundamentales»). Cuentas aparte, con Math: tri-28 busca con un barrido
+  // de 0,001° el giro del cuadrante q donde la razón f se acerca más a v y divide seno entre coseno; tri-29 busca los x con sen x ± cos x = s
+  // y multiplica sen x · cos x en ellos (deben dar lo mismo). Los errores rehacen la cuenta con el paso que se salta.
+  'tri-28': d => { const R = g => g * Math.PI / 180;
+    let x = null, e = Infinity; for (let i = 1; i < 90000; i++) { const g = (d.q - 1) * 90 + i / 1000, y = d.f === 'sen' ? Math.sin(R(g)) : Math.cos(R(g)); if (Math.abs(y - d.v) < e) { e = Math.abs(y - d.v); x = g; } }
+    if (e > 1e-4) throw new Error('la razón no cabe en ese cuadrante');
+    const s = Math.sin(R(x)), c = Math.cos(R(x)), otra = d.f === 'sen' ? c : s;
+    return { correcta: s / c, errores: { 'TRID-OTRA-da-la-otra-razon': otra, 'TRID-INVIERTE-da-la-cotangente': c / s,
+      'TRID-SIGNO-otra-razon-con-el-signo-al-reves': d.f === 'sen' ? s / -c : -s / c } }; },
+  'tri-29': d => { const R = g => g * Math.PI / 180, signo = d.op === '+' ? 1 : -1, ps = [];
+    for (let i = 0; i < 36000; i++) { const g = i / 100, a = Math.sin(R(g)) + signo * Math.cos(R(g)) - d.s, b = Math.sin(R(g + 0.01)) + signo * Math.cos(R(g + 0.01)) - d.s;
+      if (a === 0 || a * b < 0) { const t = g + 0.01 * a / (a - b); ps.push(Math.sin(R(t)) * Math.cos(R(t))); } }
+    if (!ps.length || ps.some(p => Math.abs(p - ps[0]) > 1e-6)) throw new Error('la condición no deja un solo producto');
+    const p = ps[0];
+    return { correcta: p, errores: { 'TRID-SIGNO-DOBLE-signo-del-termino-doble': -p, 'TRID-MITAD-no-divide-entre-2': 2 * p,
+      'TRID-SIN-UNO-olvida-el-uno': signo * d.s * d.s / 2 } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1279,6 +1328,12 @@ const V = {
     return { correcta: c, errores: { 'QM-MEQ-SIN-FACTOR': mmol, 'QU1-EQ-POR-MEQ': c / 1000, 'QM-MEQ-DOBLE': 2 * c } }; },
   'qui-29': d => { const V2 = motor('soluciones').volumenPara(d.M1 * d.V1 / 1000, d.M2);
     return { correcta: V2 - d.V1, errores: { 'QM-AGUA': V2, 'QM-INV': d.V1 * d.M2 / d.M1, 'QM-SUMA-V': V2 + d.V1 } }; },
+  // qui-30 y qui-31 (reserva, 3 dic, etapa 14: «Cinética química»). El motor de la escena de cinética da la barrera
+  // inversa de un perfil (perfil: Eₐ − ΔH); los errores, aparte: la de ida, la cima desde cero y |ΔH|. La velocidad de
+  // otra especie va como los coeficientes; los errores: el mismo ritmo, la razón al revés y la velocidad de la reacción.
+  'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
+    return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
+  'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 
@@ -1409,6 +1464,18 @@ const V = {
   'tyc-02': d => {
     const C = F => (F - 32) * 5 / 9, dF = d.F2 - d.F1;
     return { correcta: C(d.F2) - C(d.F1), errores: { 'ESC-32': (dF - 32) / 1.8, 'ESC-INV': 1.8 * dF, 'ESC-IGUAL': dF } };
+  },
+  // td-01 y td-02 (reserva, 3 dic, etapa 14: «Termodinámica»). Sin motor: el trabajo se suma franja por franja bajo el
+  // camino (1000 franjas); la primera ley, con los signos de la unidad (Q < 0 si cede, W < 0 si lo comprimen).
+  'td-01': d => {
+    let w = 0; const n = 1000, h = (d.V2 - d.V1) / n;
+    for (let k = 0; k < n; k++) w += d.P1 * h;   // la expansión va a la presión baja; la subida de presión no barre volumen
+    const dV = d.V2 - d.V1;
+    return { correcta: w, errores: { 'TD-ORDEN': d.P2 * dV, 'TD-TRIANGULO': (d.P1 + d.P2) / 2 * dV, 'TD-DIF': (d.P2 - d.P1) * dV } };
+  },
+  'td-02': d => {
+    const Q = -d.cede, W = -d.comprime;
+    return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------
