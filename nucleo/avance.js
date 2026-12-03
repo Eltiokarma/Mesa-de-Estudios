@@ -132,6 +132,10 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 13 (3 dic): Temperatura y calor conservó sus seis ids, en otro orden y los seis con otra Predice
+    // (docs/etapa13/propuesta-fisica.md, decisión 6). No sumó ni quitó ideas: «Ya la estudié» no se toca.
+    { u: 'fisica.temperatura-y-calor', p: 'prediccionTC',
+      cambian: ['escalas', 'dilatacion', 'calor-especifico', 'cambio-de-fase', 'equilibrio-mezcla', 'transferencia'] },
     // Etapa 12 (3 dic): El texto y sus tipos conservó normas-textualidad, proposito y niveles, los tres con otra
     // Predice, y sumó explicar-o-defender y tipo-dominante (docs/etapa12/propuesta-verbal.md, decisión 8). Quien terminó
     // las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.

@@ -514,6 +514,30 @@
     "BE-SIN-MEDIO": {
       "respaldo": "hipotesis",
       "describe": "Hipótesis: olvida el ½ de ½ · ρ · v²."
+    },
+    "DIL-FINAL": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: da el cambio de temperatura cuando piden la temperatura (trampa de San Marcos 2024-II)."
+    },
+    "DIL-TRIPLE": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: usa 3α para un largo, o α para un volumen."
+    },
+    "DIL-DOS": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: reparte la junta entre dos rieles y usa la mitad del calentamiento."
+    },
+    "ESC-32": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: resta 32 al pasar un cambio de temperatura de °F a °C (trampa de San Marcos 2026-II)."
+    },
+    "ESC-INV": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: multiplica por 1,8 donde hay que dividir."
+    },
+    "ESC-IGUAL": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: copia el mismo número de grados en otra escala."
     }
   },
   "pares": [
@@ -3297,6 +3321,138 @@
             "texto": "129 kPa",
             "valor": 129.0,
             "error": "BE-DIAMETRO"
+          }
+        ]
+      }
+    },
+    {
+      "par": "tyc-01",
+      "plantilla": "fis-calor",
+      "unidad": "fisica.temperatura-y-calor",
+      "nombreUnidad": "Temperatura y calor",
+      "mide": "La temperatura que cierra una junta de dilatación: se suma el calentamiento a la temperatura de colocación (San Marcos 2024-II)",
+      "A": {
+        "enunciado": "Unos rieles de acero de 15 m se colocan a 10 °C con juntas de 5,4 mm. ¿A qué temperatura se cierran las juntas? Datos: Δℓ = α · ℓ₀ · ΔT; acero α = 12 · 10⁻⁶ por °C; 1 m = 1000 mm.",
+        "datos": {
+          "L": 15,
+          "T0": 10,
+          "j": 5.4
+        },
+        "opciones": [
+          {
+            "texto": "30 °C",
+            "valor": 30,
+            "error": "DIL-FINAL"
+          },
+          {
+            "texto": "40 °C",
+            "valor": 40,
+            "correcta": true
+          },
+          {
+            "texto": "20 °C",
+            "valor": 20,
+            "error": "DIL-TRIPLE"
+          },
+          {
+            "texto": "25 °C",
+            "valor": 25,
+            "error": "DIL-DOS"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Unos rieles de acero de 12 m se colocan a 5 °C con juntas de 4,32 mm. ¿A qué temperatura se cierran las juntas? Datos: Δℓ = α · ℓ₀ · ΔT; acero α = 12 · 10⁻⁶ por °C; 1 m = 1000 mm.",
+        "datos": {
+          "L": 12,
+          "T0": 5,
+          "j": 4.32
+        },
+        "opciones": [
+          {
+            "texto": "15 °C",
+            "valor": 15,
+            "error": "DIL-TRIPLE"
+          },
+          {
+            "texto": "20 °C",
+            "valor": 20,
+            "error": "DIL-DOS"
+          },
+          {
+            "texto": "30 °C",
+            "valor": 30,
+            "error": "DIL-FINAL"
+          },
+          {
+            "texto": "35 °C",
+            "valor": 35,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "tyc-02",
+      "plantilla": "fis-calor",
+      "unidad": "fisica.temperatura-y-calor",
+      "nombreUnidad": "Temperatura y calor",
+      "mide": "Un cambio de temperatura en °F se pasa a °C sin restar 32 (San Marcos 2026-II)",
+      "A": {
+        "enunciado": "La temperatura de un paciente sube de 98,6 °F a 104 °F. ¿Cuántos grados Celsius subió? Datos: un cambio en °F es 1,8 veces el mismo cambio en °C; lectura en °F = 1,8 · (lectura en °C) + 32.",
+        "datos": {
+          "F1": 98.6,
+          "F2": 104
+        },
+        "opciones": [
+          {
+            "texto": "3 °C",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "−14,78 °C",
+            "valor": -14.78,
+            "error": "ESC-32"
+          },
+          {
+            "texto": "9,72 °C",
+            "valor": 9.72,
+            "error": "ESC-INV"
+          },
+          {
+            "texto": "5,4 °C",
+            "valor": 5.4,
+            "error": "ESC-IGUAL"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "La temperatura de un paciente sube de 97,7 °F a 101,3 °F. ¿Cuántos grados Celsius subió? Datos: un cambio en °F es 1,8 veces el mismo cambio en °C; lectura en °F = 1,8 · (lectura en °C) + 32.",
+        "datos": {
+          "F1": 97.7,
+          "F2": 101.3
+        },
+        "opciones": [
+          {
+            "texto": "6,48 °C",
+            "valor": 6.48,
+            "error": "ESC-INV"
+          },
+          {
+            "texto": "3,6 °C",
+            "valor": 3.6,
+            "error": "ESC-IGUAL"
+          },
+          {
+            "texto": "2 °C",
+            "valor": 2,
+            "correcta": true
+          },
+          {
+            "texto": "−15,78 °C",
+            "valor": -15.78,
+            "error": "ESC-32"
           }
         ]
       }

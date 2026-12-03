@@ -263,8 +263,8 @@
       "universidades": {"uni": {"semanas": [11]}, "unmsm": {"temas": [10]}},
       "potencial_visual": "alto",
       "grado": 4,
-      "requiere": ["fisica.magnitudes-y-vectores"],
-      "plantillas": ["calorimetria", "calor-escalas"],
+      "requiere": ["fisica.fluidos"],
+      "plantillas": ["fis-calor", "calorimetria", "calor-escalas"],
       "investigacion": "docs/investigacion/fluidos-calor-termodinamica-ideas-erroneas.md"
     },
     {

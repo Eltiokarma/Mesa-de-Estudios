@@ -995,6 +995,7 @@ const V = {
     return { correcta: cuenta(d.rel), errores: { [d.rel === '≤' ? 'TAL-BORDE-quita-los-bordes' : 'TAL-BORDE-pone-los-bordes']: cuenta(otra),
       'TAL-SIN-DIVIDIR-no-divide': d.rel === '≤' ? 2 * d.k + 1 : 2 * d.k - 1, 'TAL-EXTERIOR-toma-lo-de-afuera': 'infinitos' } }; },
 
+
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
   // geo-05, de Relaciones métricas, volvió a las formas el 18 nov en el lugar que dejó geo-13).
@@ -1330,6 +1331,19 @@ const V = {
     const A = D => PI * (D / 200) ** 2, v2 = d.v1 * A(d.D1) / A(d.D2), e = v => 0.5 * 1000 * v * v, dp = (e(v2) - e(d.v1)) / 1000;
     const vd = d.v1 * d.D1 / d.D2, dpd = (e(vd) - e(d.v1)) / 1000;
     return { correcta: d.P1 - dp, errores: { 'BE-APRIETA': d.P1 + dp, 'BE-DIAMETRO': d.P1 - dpd, 'BE-SIN-MEDIO': d.P1 - 2 * dp } };
+  },
+
+  // tyc-01 y tyc-02 (reserva, 3 dic, etapa 13: «Temperatura y calor»). Sin motor: la junta se cierra contando grado a
+  // grado lo que crece el riel; el cambio en Celsius sale de pasar las dos lecturas enteras y restarlas.
+  'tyc-01': d => {
+    let T = d.T0, crece = 0; const paso = 12e-6 * d.L * 1000 / 100;
+    while (crece < d.j - 1e-9) { crece += paso; T += 0.01; }
+    const dT = T - d.T0;
+    return { correcta: T, errores: { 'DIL-FINAL': dT, 'DIL-TRIPLE': d.T0 + dT / 3, 'DIL-DOS': d.T0 + dT / 2 } };
+  },
+  'tyc-02': d => {
+    const C = F => (F - 32) * 5 / 9, dF = d.F2 - d.F1;
+    return { correcta: C(d.F2) - C(d.F1), errores: { 'ESC-32': (dF - 32) / 1.8, 'ESC-INV': 1.8 * dF, 'ESC-IGUAL': dF } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

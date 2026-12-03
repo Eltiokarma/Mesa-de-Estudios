@@ -109,7 +109,7 @@
        "areas-volumenes": "Áreas y volúmenes",
        "homogeneidad": "Análisis dimensional"
       },
-      "terminos": 35
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/fisica/magnitudes-y-vectores.js"
     },
@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 29
+      "terminos": 30
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -385,7 +385,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 35
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 44
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -491,7 +491,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 55
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -546,7 +546,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 65
+      "terminos": 67
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -597,7 +597,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 61
+      "terminos": 64
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 55
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -703,7 +703,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 58
+      "terminos": 60
      }
     },
     {
@@ -801,7 +801,7 @@
        "empuje": "Principio de Arquímedes",
        "bernoulli": "Caudal y Bernoulli"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -831,27 +831,29 @@
      "potencial_visual": "alto",
      "grado": 4,
      "requiere": [
-      "fisica.magnitudes-y-vectores"
+      "fisica.fluidos"
      ],
      "plantillas": [
+      "fis-calor",
       "calorimetria",
       "calor-escalas"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/temperatura-y-calor.js",
       "requiere": [
+       "/nucleo/kit/piezas/fis-calor.js",
        "/nucleo/kit/piezas/ejes.js"
       ],
       "ideas": 6,
       "titulos": {
-       "escalas": "Dos reglas para lo mismo",
-       "equilibrio-mezcla": "Lo que uno pierde, otro gana",
-       "calor-especifico": "Mismo calor, distinto ΔT",
-       "cambio-de-fase": "En la meseta, T no sube",
-       "dilatacion": "Al calentarse, todo largo crece",
-       "transferencia": "Tres caminos del calor"
+       "escalas": "Temperatura y escalas",
+       "dilatacion": "Dilatación térmica",
+       "calor-especifico": "Calor y calor específico",
+       "cambio-de-fase": "Cambios de fase y calor latente",
+       "equilibrio-mezcla": "Calorimetría: el balance",
+       "transferencia": "Conducción, convección y radiación"
       },
-      "terminos": 29
+      "terminos": 42
      }
     },
     {
@@ -956,7 +958,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -1010,7 +1012,7 @@
        "kirchhoff": "Lo que entra al nudo sale",
        "potencia-joule": "Qué foco brilla más"
       },
-      "terminos": 41
+      "terminos": 42
      }
     },
     {
@@ -1061,7 +1063,7 @@
        "fuerza-cable": "Solo empuja lo perpendicular",
        "cables-paralelos": "Mismo sentido, se atraen"
       },
-      "terminos": 29
+      "terminos": 30
      }
     },
     {
@@ -1217,7 +1219,7 @@
        "lente-delgada": "Lentes: todos llegan juntos",
        "fabricante": "Curvatura, índice y dioptrías"
       },
-      "terminos": 24
+      "terminos": 25
      }
     },
     {
@@ -8560,7 +8562,8 @@
    "archivos": [
     "/plantillas/calor-escalas/generador.js",
     "/plantillas/calor-escalas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "calor-sensible-latente": {
    "id": "calor-sensible-latente",
@@ -8593,7 +8596,8 @@
     "/plantillas/calorimetria/index.html",
     "/plantillas/calorimetria/motor.js",
     "/plantillas/calorimetria/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "cambios-materia": {
    "id": "cambios-materia",
@@ -9881,6 +9885,30 @@
    "archivos": [
     "/plantillas/factorizacion-practica/generador.js",
     "/plantillas/factorizacion-practica/papel.json"
+   ]
+  },
+  "fis-calor": {
+   "id": "fis-calor",
+   "titulo": "Temperatura y calor",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.temperatura-y-calor"
+   ],
+   "url": "#/practica/fis-calor",
+   "ideas": [
+    "escalas",
+    "dilatacion",
+    "calor-especifico",
+    "cambio-de-fase",
+    "equilibrio-mezcla",
+    "transferencia"
+   ],
+   "papel": "/plantillas/fis-calor/papel.json",
+   "archivos": [
+    "/plantillas/fis-calor/generador.js",
+    "/plantillas/fis-calor/papel.json"
    ]
   },
   "fis-dinamica": {

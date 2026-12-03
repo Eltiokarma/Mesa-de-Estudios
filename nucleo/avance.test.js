@@ -1212,3 +1212,20 @@ test('Etapa 12, Cortes, pesadas y balanzas rehecha: predicciones viejas borradas
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
 });
+
+// 3 dic (etapa 13): Temperatura y calor, rehecha: sus seis ids en otro orden, los seis con otra Predice, sin ideas nuevas.
+test('Etapa 13, Temperatura y calor rehecha: predicciones viejas borradas una vez; «Ya la estudié» no se toca', () => {
+  const U = 'fisica.temperatura-y-calor';
+  const ids = ['escalas', 'dilatacion', 'calor-especifico', 'cambio-de-fase', 'equilibrio-mezcla', 'transferencia'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, marcadas: { [U]: '2026-11-16' }, teoria: { [U]: { ideas: Object.fromEntries(ids.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.escalas.prediccionDe = 'huella';
+  A.migrar(est);
+  assert.equal(est.prediccionTC, 1);
+  for (const id of ids.filter(x => x !== 'escalas')) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.teoria[U].ideas.escalas.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-16', '«Ya la estudié» no se toca');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});

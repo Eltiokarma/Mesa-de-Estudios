@@ -2244,6 +2244,30 @@
     "BE-SIN-MEDIO": {
      "respaldo": "hipotesis",
      "describe": "Hipótesis: olvida el ½ de ½ · ρ · v²."
+    },
+    "DIL-FINAL": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: da el cambio de temperatura cuando piden la temperatura (trampa de San Marcos 2024-II)."
+    },
+    "DIL-TRIPLE": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: usa 3α para un largo, o α para un volumen."
+    },
+    "DIL-DOS": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: reparte la junta entre dos rieles y usa la mitad del calentamiento."
+    },
+    "ESC-32": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: resta 32 al pasar un cambio de temperatura de °F a °C (trampa de San Marcos 2026-II)."
+    },
+    "ESC-INV": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: multiplica por 1,8 donde hay que dividir."
+    },
+    "ESC-IGUAL": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: copia el mismo número de grados en otra escala."
     }
    },
    "pares": [
