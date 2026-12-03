@@ -132,6 +132,12 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 12 (3 dic): Cortes, pesadas y balanzas conservó cortes, sustituir, pesas-en-dos-platillos y
+    // minimo-de-pesadas, las cuatro con otra Predice, y sumó apilar y sacar-una-cantidad
+    // (docs/etapa12/propuesta-razonamiento-matematico.md, decisión 2). Quien terminó las cuatro de antes conserva
+    // «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.cortes-y-pesadas', p: 'prediccionCP', e: 'estudiadaCP',
+      cambian: ['cortes', 'sustituir', 'pesas-en-dos-platillos', 'minimo-de-pesadas'], antes: ['cortes', 'sustituir', 'pesas-en-dos-platillos', 'minimo-de-pesadas'] },
     // Etapa 12 (3 dic): Fluidos conservó cinco ids, los cinco con otra Predice; quitó tension-superficial (el tema pasó a
     // Química) y sumó presion (docs/etapa12/propuesta-fisica.md, decisiones 1, 2 y 5). Quien terminó las seis de antes
     // conserva «Ya la estudié»; la nueva le queda por hacer.

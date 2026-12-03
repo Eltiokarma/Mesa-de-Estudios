@@ -4557,6 +4557,30 @@
     "RMP226-casillas": {
      "respaldo": "hipotesis",
      "describe": "Cuenta casillas en vez de fichas"
+    },
+    "RMP36-total": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta los cortes con el total de piezas, sin separar filas y columnas"
+    },
+    "RMP35-lineas": {
+     "respaldo": "hipotesis",
+     "describe": "Corta cada línea de la cuadrícula sin apilar"
+    },
+    "RMP35-pieza": {
+     "respaldo": "hipotesis",
+     "describe": "Corta pieza por pieza, sin apilar"
+    },
+    "RMP235-de-a-pesa": {
+     "respaldo": "hipotesis",
+     "describe": "Pesa lo pedido de a pesa, una y otra vez"
+    },
+    "RMP245-una-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que basta una pesada menos: que una pesada da cualquier parte"
+    },
+    "RMP239-dos-mas": {
+     "respaldo": "hipotesis",
+     "describe": "Pesa también lo que queda, que ya se conoce"
     }
    },
    "pares": [

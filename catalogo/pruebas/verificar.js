@@ -697,6 +697,28 @@ const V = {
     for (let i = 0; i < d.f; i++) for (let j = 0; j < d.c; j++) if (libre(i, j)) { libres++; if ((i + j) % 2 === 0 && aum(i, j, new Set())) n++; }
     return { correcta: n, errores: { 'RMP218-cota': Math.floor(libres / 2), 'RMP51-sin-tapas': d.f * d.c / 2, 'RMP226-casillas': libres } };
   },
+  // rm-34 y rm-35 (etapa 12, 3 dic): Cortes, pesadas y balanzas, a la reserva. Se resuelven contando potencias de 2 y con
+  // una búsqueda propia de pesadas en cuartos de kilo (no usan el generador rm-cortes-ideas).
+  'rm-34': d => {
+    const lg = x => { let k = 0; while (2 ** k < x) k++; return k; };
+    return { correcta: lg(d.f) + lg(d.c), errores: { 'RMP36-total': lg(d.f * d.c), 'RMP35-lineas': d.f - 1 + d.c - 1, 'RMP35-pieza': d.f * d.c - 1 } };
+  },
+  'rm-35': d => {
+    const E = 4, t = d.T * E, ps = [d.p * E];
+    const sumas = xs => xs.reduce((s, x) => s.concat(s.map(y => y + x)), [0]);
+    const sig = xs => xs.reduce((s, x) => s.flatMap(y => [y, y + x, y - x]), [0]);
+    const busca = (st, k) => sumas(st).includes(t) || (k > 0 && st.some((M, i) => {
+      const otros = st.filter((_, j) => j !== i);
+      for (const a of sig(ps)) for (const b of sig(otros)) {
+        const D = a + b;
+        if ((M + D) % 2 === 0 && M + D > 0 && M + D < 2 * M && busca(otros.concat([(M + D) / 2, (M - D) / 2]), k - 1)) return true;
+        if (D > 0 && D < M && busca(otros.concat([D, M - D]), k - 1)) return true;
+      }
+      return false;
+    }));
+    let k = 0; while (!busca([d.N * E], k)) k++;
+    return { correcta: k, errores: { 'RMP235-de-a-pesa': Math.ceil(d.T / d.p), 'RMP245-una-menos': k - 1, 'RMP239-dos-mas': k + 2 } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };

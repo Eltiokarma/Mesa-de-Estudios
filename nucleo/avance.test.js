@@ -1158,3 +1158,21 @@ test('Etapa 12, Fluidos rehecha: predicciones viejas borradas una vez; «Ya la e
   A.migrar(otro);
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las seis: le quedan por hacer');
 });
+
+// 3 dic (etapa 12): Cortes, pesadas y balanzas conservó cuatro ids con otra Predice y sumó apilar y sacar-una-cantidad.
+test('Etapa 12, Cortes, pesadas y balanzas rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'razonamiento-matematico.cortes-y-pesadas';
+  const antes = ['cortes', 'sustituir', 'pesas-en-dos-platillos', 'minimo-de-pesadas'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-18' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionCP, 1); assert.equal(est.estudiadaCP, 1);
+  for (const id of antes) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-18', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { cortes: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});

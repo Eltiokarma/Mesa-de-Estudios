@@ -6696,7 +6696,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6740,7 +6740,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 28
+      "terminos": 29
      }
     },
     {
@@ -6785,7 +6785,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 45
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6907,7 +6907,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -6951,7 +6951,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 41
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -6994,7 +6994,7 @@
        "dados": "Una cara fija solo su opuesta",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 17
+      "terminos": 19
      }
     },
     {
@@ -7038,7 +7038,7 @@
        "bisiestos": "Cuándo un año es bisiesto",
        "dia-de-la-semana": "Las semanas completas no cuentan"
       },
-      "terminos": 22
+      "terminos": 23
      }
     },
     {
@@ -7080,7 +7080,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 36
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7155,7 +7155,7 @@
        "faja": "La faja lleva el mismo borde",
        "mismo-eje": "En un mismo eje, mismas vueltas"
       },
-      "terminos": 20
+      "terminos": 21
      }
     },
     {
@@ -7200,16 +7200,18 @@
        "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 41
+      "terminos": 43
      }
     },
     {
      "id": "razonamiento-matematico.cortes-y-pesadas",
      "nombre": "Cortes, pesadas y balanzas",
      "temas": [
-      "Cortes rectos de objetos",
+      "Cortes de una soga y de un aro",
+      "Cortes con piezas apiladas",
       "Equilibrio de objetos",
       "Balanzas y pesas",
+      "Pesadas para sacar una cantidad",
       "Número mínimo de pesadas"
      ],
      "universidades": {
@@ -7226,6 +7228,7 @@
       "razonamiento-matematico.certezas"
      ],
      "plantillas": [
+      "rm-cortes-ideas",
       "cortes-pesadas",
       "rm-cortes",
       "rm-balanzas"
@@ -7233,18 +7236,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/cortes-y-pesadas.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/balanza.js",
-       "/nucleo/kit/piezas/rm-fichas.js"
+       "/nucleo/kit/piezas/rm-pesadas.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
        "cortes": "Cortes y trozos no coinciden",
+       "apilar": "Apilar: cada corte duplica",
        "sustituir": "Cambiar por lo que pesa igual",
        "pesas-en-dos-platillos": "Pesas en los dos platillos",
+       "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 18
+      "terminos": 41
      }
     },
     {
@@ -7288,7 +7291,7 @@
        "moviles": "El camino no cambia",
        "cuadratica": "Si costara menos, compraría más"
       },
-      "terminos": 32
+      "terminos": 34
      }
     },
     {
@@ -7336,7 +7339,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -9217,7 +9220,8 @@
     "/plantillas/cortes-pesadas/index.html",
     "/plantillas/cortes-pesadas/motor.js",
     "/plantillas/cortes-pesadas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "cuadrado-crece": {
    "id": "cuadrado-crece",
@@ -12389,7 +12393,8 @@
    "archivos": [
     "/plantillas/rm-balanzas/generador.js",
     "/plantillas/rm-balanzas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "rm-certezas": {
    "id": "rm-certezas",
@@ -12446,6 +12451,31 @@
    "archivos": [
     "/plantillas/rm-cortes/generador.js",
     "/plantillas/rm-cortes/papel.json"
+   ],
+   "rehacer": true
+  },
+  "rm-cortes-ideas": {
+   "id": "rm-cortes-ideas",
+   "titulo": "Cortes, pesadas y balanzas: sogas, guillotina, frutas, pesas, arroz y canicas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.cortes-y-pesadas"
+   ],
+   "url": "#/practica/rm-cortes-ideas",
+   "ideas": [
+    "cortes",
+    "apilar",
+    "sustituir",
+    "pesas-en-dos-platillos",
+    "sacar-una-cantidad",
+    "minimo-de-pesadas"
+   ],
+   "papel": "/plantillas/rm-cortes-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-cortes-ideas/generador.js",
+    "/plantillas/rm-cortes-ideas/papel.json"
    ]
   },
   "rm-cuadros": {
