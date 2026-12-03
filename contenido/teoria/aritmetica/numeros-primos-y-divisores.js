@@ -1597,7 +1597,7 @@
         { id: 'b', etiqueta: 'Exponente del 3 (β)', min: 0, max: 3, paso: 1, inicio: 2, decimales: 0 },
       ],
       dibujo: v => ({ datos: tablaDiv(v.a, v.b), estado: {} }),
-      lectura: v => [`${2 ** v.a * 3 ** v.b} = 2${sup(v.a)} × 3${sup(v.b)}: ${v.a + 1} columnas por ${v.b + 1} filas, `, res((v.a + 1) * (v.b + 1)), ' divisores'],
+      lectura: v => [`${2 ** v.a * 3 ** v.b} = 2${sup(v.a)} × 3${sup(v.b)}: ${v.a + 1} ${v.a ? 'columnas' : 'columna'} por ${v.b + 1} ${v.b ? 'filas' : 'fila'}, `, res((v.a + 1) * (v.b + 1)), v.a + v.b ? ' divisores' : ' divisor'],
       minimo: 3,
       arrastres: [esquina('esquina', 4, 3)],
     },
@@ -2579,7 +2579,7 @@
       { id: 'res', etiqueta: 'Resalta', opciones: Object.keys(RESALTA).map(k => ({ valor: k, texto: k === 'todos' ? 'Todos' : RESALTA[k][0].toUpperCase() + RESALTA[k].slice(1) })) },
     ],
     dibujo: v => ({ datos: datosCaja(v), estado: {} }),
-    lectura: v => { const r = caja(v); return [`N = ${f(r.n, 0)}: `, res(r.cantidad), ' divisores' + (v.res === 'todos' ? '' : `, ${r.resaltados} resaltados`)]; },
+    lectura: v => { const r = caja(v); return [`N = ${f(r.n, 0)}: `, res(r.cantidad), (r.cantidad === 1 ? ' divisor' : ' divisores') + (v.res === 'todos' ? '' : `, ${r.resaltados} ${r.resaltados === 1 ? 'resaltado' : 'resaltados'}`)]; },
     invitaciones: [
       { texto: 'Usa los tres primos y arma un N con exactamente 12 divisores.',
         logrado: v => v.a > 0 && v.b > 0 && v.c > 0 && caja(v).cantidad === 12,
@@ -2623,7 +2623,7 @@
       { id: 'b', etiqueta: 'β', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0 },
     ],
     dibujo: v => ({ datos: tablaDivQ(v.a, v.b, v.q), estado: {} }),
-    lectura: v => { const nv = nQ(v), x = infoN(nv); return [`N = ${nv}: `, res(x.cant), ` divisores, suman ${f(x.suma, 0)}`]; },
+    lectura: v => { const nv = nQ(v), x = infoN(nv); return [`N = ${nv}: `, res(x.cant), `${x.cant === 1 ? ' divisor, suma' : ' divisores, suman'} ${f(x.suma, 0)}`]; },
     invitaciones: [
       { texto: 'Consigue un N con exactamente 9 divisores.',
         logrado: v => infoN(nQ(v)).cant === 9,

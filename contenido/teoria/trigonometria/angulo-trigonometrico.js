@@ -1360,7 +1360,7 @@
           dibujo: { datos: lupaEn(g, m + sg / 60, '?'), estado: {} },
           pasos: [
             { tipo: 'pide', texto: 'Piden el mismo ángulo escrito con un solo número: grados con decimales.' },
-            { tipo: 'datos', texto: `Tiene ${fg(g)} grados enteros, ${m} minutos y ${sg} segundos sexagesimales.` },
+            { tipo: 'datos', texto: `Tiene ${fg(g)} ${g === 1 ? 'grado entero' : 'grados enteros'}, ${m} ${m === 1 ? 'minuto' : 'minutos'} y ${sg} ${sg === 1 ? 'segundo sexagesimal' : 'segundos sexagesimales'}.` },
             { tipo: 'regla', texto: 'Un grado tiene 60 minutos y un minuto, 60 segundos: un grado tiene 60 · 60 = 3600 segundos.', ecuacion: [junto([dH('1° = 60′')]), SEP, junto([dH('1° = 3600″')])] },
             { tipo: 'cuentas', texto: 'Los minutos se dividen entre 60 y los segundos, entre 3600.', ecuacion: [junto([{ frac: [`${m}`, '60'] }, ` = ${f(m / 60, 3)}`]), SEP, junto([{ frac: [`${sg}`, '3600'] }, ` = ${f(sg / 3600, 3)}`])] },
             { tipo: 'aplica', texto: 'Se juntan con los grados enteros.', ecuacion: junto([`${fg(g)} + ${f(m / 60, 3)} + ${f(sg / 3600, 3)} = `, dH(`${f(dec, 3)}°`)]), dibujo: { datos: lupaEn(g, m + sg / 60, `${f(dec, 3)}°`), estado: {} } },
@@ -1553,7 +1553,7 @@
         datos: [DS.pi, DS.piNum],
         dibujo: figM(ruedaCon(30, t, radTxt(f(t)), { cuenta: false })),
         opciones: opciones(bien, [
-          { id: 'conpi', valor: 180 * t, error: 'TR1', siFuera: `Usar 180° está bien; pero eso lee ${f(t)} como ${f(t)}π: aquí no hay π, hay que dividir entre π.` },
+          { id: 'conpi', valor: 180 * t, error: 'TR1', siFuera: `Usar 180° está bien; pero eso lee ${f(t)} como ${t === 1 ? 'π' : `${f(t)}π`}: aquí no hay π, hay que dividir entre π.` },
           { id: 'grados', valor: t, error: 'TR3', siFuera: 'Sería cierto si radianes y grados fueran la misma unidad; pero un radián mide unos 57°.' },
           { id: 'inversa', valor: t * Math.PI / 180, error: 'CONV-INVERSA', siFuera: 'Usar π y 180 está bien; pero para pasar a grados se multiplica por 180/π, no por π/180.' },
         ], v => `${f(v, v < 1 ? 3 : 1)}°`),

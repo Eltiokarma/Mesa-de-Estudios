@@ -1615,7 +1615,7 @@
       opciones: ops([
         { id: 'c', texto: fac(q.suma, q.prod), correcta: true },
         { id: 'signo', texto: fac(-q.suma, q.prod), error: 'TAL-SIGNO-VIETE', siFuera: `Bien el producto, ${f(q.prod)}. Pero el término en x lleva la suma con el signo cambiado.` },
-        { id: 'producto', texto: fac(q.suma, otroP), error: 'TAL-CONJ-PRODUCTO', siFuera: q.tipo === 'i' ? `Bien la suma. Pero ${q.k}i · (−${q.k}i) = ${q.k * q.k}: con i² = −1, el producto suma.` : `Bien la suma. Pero (${q.k === 1 ? '' : q.k}√${q.n})² se resta: es una diferencia de cuadrados.` },
+        { id: 'producto', texto: fac(q.suma, otroP), error: 'TAL-CONJ-PRODUCTO', siFuera: q.tipo === 'i' ? `Bien la suma. Pero ${q.k === 1 ? '' : q.k}i · (−${q.k === 1 ? '' : q.k}i) = ${q.k * q.k}: con i² = −1, el producto suma.` : `Bien la suma. Pero (${q.k === 1 ? '' : q.k}√${q.n})² se resta: es una diferencia de cuadrados.` },
         q.m !== 0 ? { id: 'suma', texto: fac(q.m, q.prod), error: 'TAL-CONJ-SUMA', siFuera: `Bien el producto. Pero la suma de la pareja es ${par(q.m)} + ${par(q.m)} = ${f(2 * q.m)}.` } : null,
       ]),
       solucion: { texto: `La pareja suma ${f(q.suma)} y multiplica ${f(q.prod)}.`, ecuacion: [`(x − (${q.txt}))(x − (${q.conj})) = `, RA(fac(q.suma, q.prod))] },
@@ -1975,7 +1975,7 @@
         { id: 'c', texto: en(C - 2), correcta: true },
         { id: 'sin', texto: en(C), error: 'TAL-T2-SIN', siFuera: 'Bien el término en t. Pero x² + 1/x² es t² − 2: el −2 se junta con el número.' },
         { id: 'suma', texto: en(C + 2), error: 'TAL-T2-SUMA', siFuera: 'Bien que el número cambia. Pero x² + 1/x² = t² − 2: se resta 2, no se suma.' },
-        { id: 'signo', texto: `${poli([1, -B, C - 2], 't')} = 0`, error: 'TAL-SIGNO', siFuera: `Bien el número. Pero ${f(B)}x³ y ${f(B)}x dan ${f(B)}(x + 1/x), con su signo.` },
+        { id: 'signo', texto: `${poli([1, -B, C - 2], 't')} = 0`, error: 'TAL-SIGNO', siFuera: `Bien el número. Pero ${B === 1 ? 'x³ y x dan x + 1/x' : `${B === -1 ? '−' : f(B)}x³ y ${B === -1 ? '−' : f(B)}x dan ${B === -1 ? '−' : f(B)}(x + 1/x)`}, con su signo.` },
       ]),
       solucion: { texto: `Entre x²: x² + 1/x² + ${par(B)}(x + 1/x) + ${par(C)} = 0, y x² + 1/x² = t² − 2.`, ecuacion: [RA(en(C - 2))] },
     };
@@ -2559,7 +2559,7 @@
             { tipo: 'cuentas', texto: `${binx(sg * k)} = 0 da la raíz real.`, ecuacion: [RA(`x = ${f(sg * k)}`)], dibujo: tabla([[{ t: f(sg * k), color: 'f' }, binx(sg * k)], [{ t: '?', hueco: true }, tri], [{ t: '?', hueco: true }, tri]]) },
             { tipo: 'cuentas', texto: `En el trinomio, Δ = ${k * k} − ${4 * k * k} = ${f(D)}, y √${f(D)} = ${k}√3 i.`, ecuacion: [`x = (${f(-sg * k)} ± ${k}√3 i)/2`] },
             { tipo: 'cuentas', texto: 'Las dos no reales, una con + y otra con −.', ecuacion: [RA(z1), ';   ', RA(z2)], dibujo: tabla([[{ t: f(sg * k), color: 'f' }, binx(sg * k)], [{ t: z1, color: 'f' }, tri], [{ t: z2, color: 'f' }, tri]]) },
-            { tipo: 'sentido', texto: `Tres raíces para grado 3, y las no reales son conjugadas. Suman ${f(sg * k)} + ${f(-sg * k)} = 0, como pide −b/a con b = 0.` },
+            { tipo: 'sentido', texto: `Tres raíces para grado 3, y las no reales son conjugadas. Suman ${f(sg * k)} + (${f(-sg * k)}) = 0, como pide −b/a con b = 0.` },
           ],
           respuesta: [RA(f(sg * k)), ', ', RA(z1), ' y ', RA(z2)],
         };

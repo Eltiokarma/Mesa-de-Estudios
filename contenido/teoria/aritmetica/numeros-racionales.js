@@ -680,7 +680,7 @@
         { id: 'exceso', valor: `${exc[0]} y ${exc[1]}/${b}`, error: 'AT-POR-EXCESO', siFuera: `${exc[0]} × ${b} = ${exc[0] * b} se pasa de ${a}: el entero es ${q}.` },
         { id: 'denom', valor: `${q} y ${rr}/${a}`, error: 'AT-DENOM-MIXTO', siFuera: `Bien el entero y el resto. Pero el resto va sobre ${b}, el tamaño de la porción.` },
       ]),
-      solucion: { texto: `${a} ÷ ${b} da ${q} y sobran ${rr}: ${q} queques y ${rr} porciones.`, ecuacion: [`${a} = ${q} × ${b} + ${rr}`] },
+      solucion: { texto: `${a} ÷ ${b} da ${q} y ${rr === 1 ? 'sobra' : 'sobran'} ${rr}: ${q} ${q === 1 ? 'queque' : 'queques'} y ${rr} ${rr === 1 ? 'porción' : 'porciones'}.`, ecuacion: [`${a} = ${q} × ${b} + ${rr}`] },
     };
   }
   // Ahora tú · tipo 4 (San Marcos 2026-I): cuántas irreductibles de denominador N hay entre dos fracciones.

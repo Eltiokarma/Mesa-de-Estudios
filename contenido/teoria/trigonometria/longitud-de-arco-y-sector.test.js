@@ -435,8 +435,8 @@ test('cierre: una figura que deja medir lo que se pide no lo dibuja con su medid
 
 test('cierre: las lecturas del juego no escriben con «=» un número redondeado (con π, o las vueltas del piñón)', () => {
   for (const v of Teoria.grilla(idea('vueltas-rueda').juega.controles)) {
-    const t = plano(idea('vueltas-rueda').juega.lectura(v)), m = /d = ([\d,]+)π m/.exec(t);
-    assert.ok(m && cerca(num(m[1]), v.n * 2 * v.r, 1e-12), `rueda ${JSON.stringify(v)}: ${t}`);
+    const t = plano(idea('vueltas-rueda').juega.lectura(v)), m = /d = ([\d,]*)π m/.exec(t);
+    assert.ok(m && cerca(m[1] === '' ? 1 : num(m[1]), v.n * 2 * v.r, 1e-12), `rueda ${JSON.stringify(v)}: ${t}`);
   }
   for (const v of Teoria.grilla(idea('faja-y-eje').juega.controles)) {
     const t = plano(idea('faja-y-eje').juega.lectura(v)), m = /= ([\d,]+)$/.exec(t);

@@ -90,7 +90,7 @@ test('las lecturas del juego dicen una relación verdadera en toda la grilla', (
     const l = sinDuros(plano(idea('diagonales').juega.lectura(v))), n = v.n;
     // Contadas a mano: los clavos que no son el marcado ni sus vecinos.
     const k = v.v % n, otros = Array.from({ length: n }, (_, i) => i).filter(i => i !== k && i !== (k + 1) % n && i !== (k + n - 1) % n).length;
-    assert.ok(l.endsWith(`salen ${n} − 3 = ${otros} ligas`), l);
+    assert.ok(l.endsWith(otros === 1 ? `sale ${n} − 3 = 1 liga` : `salen ${n} − 3 = ${otros} ligas`), l);
   }
   for (const v of casosJuego(idea('paralelogramos').juega)) assert.equal(sinDuros(plano(idea('paralelogramos').juega.lectura(v))), `m∠A = ${v.t}°: m∠C = ${v.t}°; m∠B = m∠D = ${180 - v.t}°`);
   for (const v of casosJuego(idea('rectangulo-rombo-cuadrado').juega)) {

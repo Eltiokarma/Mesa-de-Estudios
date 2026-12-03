@@ -425,7 +425,7 @@ test('«Ahora tú» de la idea 6 (400 semillas): una sola cuenta cuadra y cada e
     for (const o of c.opciones) {
       assert.equal(num(o.texto) === k, !!o.correcta, `semilla ${s}: ${o.texto}`);
       if (!o.correcta) {
-        const j = num(o.texto), m = plano(o.siFuera).match(/saldrían (\d+) frases? ciertas?, y harían falta (\d+)/);
+        const j = num(o.texto), m = plano(o.siFuera).match(/saldrían (\d+) frases? ciertas?, y har(?:ía|ían) falta (\d+)/);
         const v = Object.fromEntries(g.map((x, i) => [x, i >= j])), ciertas = fr.filter(x => leerKK(x.t, g)(v, x.de)).length;
         assert.equal(+m[1], ciertas, `semilla ${s}: ${o.siFuera}`);
         assert.equal(+m[2], g.length - j);

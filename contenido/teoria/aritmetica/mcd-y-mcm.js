@@ -2685,7 +2685,7 @@
         { p: [-0.15 * v.L, 0, 0.75 * v.L], texto: `×${r.porArista[2]}` },
       ],
       hueco: 0.12,
-      alt: `Cubo de lado ${v.L} con ladrillos de ${v.a} por ${v.b} por ${v.c}: ` + (r.justo ? `cierra justo con ${f(r.ladrillos, 0)} ladrillos.` : `${r.sobra.map((x, k) => (x ? `${v.L} no es múltiplo de ${r.lados[k]}` : '')).filter(Boolean).join(' y ')}.`),
+      alt: `Cubo de lado ${v.L} con ladrillos de ${v.a} por ${v.b} por ${v.c}: ` + (r.justo ? `cierra justo con ${f(r.ladrillos, 0)} ${r.ladrillos === 1 ? 'ladrillo' : 'ladrillos'}.` : `${r.sobra.map((x, k) => (x ? `${v.L} no es múltiplo de ${r.lados[k]}` : '')).filter(Boolean).join(' y ')}.`),
     };
   }
   const mesaLlena = {
@@ -2728,7 +2728,7 @@
       { id: 'L', etiqueta: 'Lado del cubo', color: 'c-f', min: 2, max: 60, paso: 1, inicio: 10, unidad: 'cm', decimales: 0 },
     ],
     dibujo: v => ({ datos: datosLadrillos(v), estado: {} }),
-    lectura: v => { const r = cierra(v); return r.justo ? [`Cubo de ${v.L}: ${r.porArista.join(' × ')} = ${f(r.ladrillos, 0)} ladrillos` + (r.esMcm ? ' (MCM)' : '')] : [`Lado ${v.L}: no cierra, ${r.sobra.filter(x => x).length === 1 ? 'un lado sobra' : 'sobran lados'}`]; },
+    lectura: v => { const r = cierra(v); return r.justo ? [`Cubo de ${v.L}: ${r.porArista.join(' × ')} = ${f(r.ladrillos, 0)} ${r.ladrillos === 1 ? 'ladrillo' : 'ladrillos'}` + (r.esMcm ? ' (MCM)' : '')] : [`Lado ${v.L}: no cierra, ${r.sobra.filter(x => x).length === 1 ? 'un lado sobra' : 'sobran lados'}`]; },
     invitaciones: [
       { texto: 'Arma el cubo más chico con ladrillos de 2 × 3 × 4.',
         logrado: v => v.a === 2 && v.b === 3 && v.c === 4 && cierra(v).esMcm,

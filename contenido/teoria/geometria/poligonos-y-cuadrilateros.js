@@ -1554,7 +1554,7 @@
       controles: [{ id: 'n', etiqueta: 'n, el número de clavos', min: 4, max: 10, paso: 1, inicio: 6, unidad: 'clavos', decimales: 0, color: 'c-o' },
         { id: 'v', etiqueta: 'Clavo de partida', opciones: [{ valor: 0, texto: 'A' }, { valor: 1, texto: 'B' }, { valor: 2, texto: 'C' }, { valor: 3, texto: 'D' }], inicio: 0 }],
       dibujo: v => ({ datos: figGeoplano(v.n, v.v % v.n), estado: {} }),
-      lectura: v => [dO(junto(`n = ${v.n}`)), junto(`: del clavo ${LETRAS[v.v % v.n]} salen ${v.n} − 3 = ${v.n - 3} ligas`)],
+      lectura: v => [dO(junto(`n = ${v.n}`)), junto(`: del clavo ${LETRAS[v.v % v.n]} ${v.n - 3 === 1 ? 'sale' : 'salen'} ${v.n} − 3 = ${v.n - 3} ${v.n - 3 === 1 ? 'liga' : 'ligas'}`)],
       minimo: 4,
     },
     predice: {

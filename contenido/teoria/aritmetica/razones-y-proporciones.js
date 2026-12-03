@@ -282,8 +282,8 @@
             datos: [D_RA, D_RG],
             pasos: [
               { tipo: 'pide', texto: ['Piden ', a, ', el número que se nombra primero.'] },
-              { tipo: 'datos', texto: [a, ` le lleva ${q.r} a `, b, ` y lo contiene ${q.k} veces.`], ecuacion: [a, ' − ', b, ` = ${q.r}`, SEP, fr(a, b), ` = ${q.k}`] },
-              { tipo: 'regla', texto: ['Si ', a, ` es ${q.k} veces `, b, `, le lleva ${q.k - 1} veces `, b, ', porque a tiene a b dentro una vez. Esa resta es la razón aritmética.'] },
+              { tipo: 'datos', texto: [a, ` le lleva ${q.r} a `, b, ` y lo contiene ${q.k} ${(q.k) === 1 ? 'vez' : 'veces'}.`], ecuacion: [a, ' − ', b, ` = ${q.r}`, SEP, fr(a, b), ` = ${q.k}`] },
+              { tipo: 'regla', texto: ['Si ', a, ` es ${q.k} ${(q.k) === 1 ? 'vez' : 'veces'} `, b, `, le lleva ${q.k - 1} ${(q.k - 1) === 1 ? 'vez' : 'veces'} `, b, ', porque a tiene a b dentro una vez. Esa resta es la razón aritmética.'] },
               { tipo: 'cuentas', texto: ['Primero ', b, ' y después ', a, '.'], ecuacion: [b, ` = ${q.r} ÷ ${q.k - 1} = ${q.b}`, SEP, a, ` = ${q.k} × ${q.b} = `, F(q.a)] },
               { tipo: 'sentido', texto: `Comprueba: ${q.a} − ${q.b} = ${q.r} y ${q.a} ÷ ${q.b} = ${q.k}. Cuadra.` },
             ],
@@ -298,8 +298,8 @@
             pasos: [
               { tipo: 'pide', texto: ['Piden ', b, ', el consecuente: el que va abajo.'] },
               { tipo: 'datos', texto: ['La razón de ', a, ' a ', b, ` es ${q.p}/${q.q}, y `, a, ` = ${q.a}.`], ecuacion: [fr(O(q.a), b), ' = ', fr(String(q.p), String(q.q))] },
-              { tipo: 'regla', texto: [`${q.p}/${q.q} quiere decir que `, a, ` es ${q.p} veces un mismo número y `, b, `, ${q.q} veces ese número.`] },
-              { tipo: 'cuentas', texto: [`${q.a} ÷ ${q.p} = ${q.m} es ese número; `, b, ` lo tiene ${q.q} veces.`], ecuacion: [b, ` = ${q.q} × ${q.m} = `, F(q.b)] },
+              { tipo: 'regla', texto: [`${q.p}/${q.q} quiere decir que `, a, ` es ${q.p} ${(q.p) === 1 ? 'vez' : 'veces'} un mismo número y `, b, `, ${q.q} ${(q.q) === 1 ? 'vez' : 'veces'} ese número.`] },
+              { tipo: 'cuentas', texto: [`${q.a} ÷ ${q.p} = ${q.m} es ese número; `, b, ` lo tiene ${q.q} ${(q.q) === 1 ? 'vez' : 'veces'}.`], ecuacion: [b, ` = ${q.q} × ${q.m} = `, F(q.b)] },
               { tipo: 'sentido', texto: `Comprueba: ${q.a}/${q.b} se simplifica a ${frT(q.a, q.b)}. Cuadra.` },
             ],
             respuesta: [b, ' = ', F(q.b)],
@@ -330,22 +330,22 @@
         const r = azar(s), tipo = s % 3;
         if (tipo === 1) {
           const { c: q, ops } = conOpciones(() => casoRK(r, [10, 20]), q => opciones(q.a, [
-            { id: 'cual', valor: q.b, error: 'AT-CUAL', siFuera: `${q.b} cumple las dos razones, pero es b, el que se nombra segundo. Piden a, que es ${q.k} veces b.` },
+            { id: 'cual', valor: q.b, error: 'AT-CUAL', siFuera: `${q.b} cumple las dos razones, pero es b, el que se nombra segundo. Piden a, que es ${q.k} ${(q.k) === 1 ? 'vez' : 'veces'} b.` },
             { id: 'prod', valor: q.r * q.k, error: 'AT-JUNTA', siFuera: `Usar los dos datos está bien, pero multiplicarlos no tiene sentido: a le lleva ${q.r} a b porque le lleva ${q.k} − 1 veces b.` },
             { id: 'div', valor: q.r / q.k, error: 'AT-JUNTA', siFuera: `a le lleva ${q.r} a b, pero eso no son ${q.k} partes: son ${q.k} − 1 veces b, porque a tiene a b dentro una vez.` },
             { id: 'suma', valor: q.r + q.k, error: 'AT-JUNTA', siFuera: `Sumar ${q.r} y ${q.k} junta una resta con una división. Halla b primero: ${q.r} ÷ ${q.k - 1}.` },
           ], f0, 4, { enteros: true }));
           return { pregunta: enunRK(q), datos: [D_RA, D_RG], opciones: ops,
-            solucion: { texto: [a, ` es ${q.k} veces `, b, `, así que le lleva ${q.k - 1} veces `, b, '.'], ecuacion: [b, ` = ${q.r} ÷ ${q.k - 1} = ${q.b}`, SEP, a, ` = ${q.k} × ${q.b} = `, F(q.a)] } };
+            solucion: { texto: [a, ` es ${q.k} ${(q.k) === 1 ? 'vez' : 'veces'} `, b, `, así que le lleva ${q.k - 1} ${(q.k - 1) === 1 ? 'vez' : 'veces'} `, b, '.'], ecuacion: [b, ` = ${q.r} ÷ ${q.k - 1} = ${q.b}`, SEP, a, ` = ${q.k} × ${q.b} = `, F(q.a)] } };
         }
         if (tipo === 2) {
           const { c: q, ops } = conOpciones(() => casoPQ(r, [2, 12]), q => opciones(q.b, [
-            { id: 'ord', valor: q.a * q.p / q.q, error: 'RP-ORD', siFuera: `Usar ${q.p}/${q.q} está bien, pero al revés: b es el consecuente, el de abajo, y le tocan ${q.q} veces ${q.m}.` },
+            { id: 'ord', valor: q.a * q.p / q.q, error: 'RP-ORD', siFuera: `Usar ${q.p}/${q.q} está bien, pero al revés: b es el consecuente, el de abajo, y le tocan ${q.q} ${(q.q) === 1 ? 'vez' : 'veces'} ${q.m}.` },
             { id: 'adi', valor: q.a + (q.q - q.p), error: 'AR6', siFuera: `Ver que en la razón ${q.q > q.p ? 'b tiene' : 'a tiene'} ${Math.abs(q.q - q.p)} ${plural(Math.abs(q.q - q.p), 'parte', 'partes')} más está bien, pero cada parte vale ${q.m}, no 1: sumar o restar ${Math.abs(q.q - q.p)} conserva la resta, no la razón.` },
-            { id: 'k', valor: q.m, error: 'AT-CONSTANTE', siFuera: `${q.m} = ${q.a} ÷ ${q.p} es el número que se repite, pero b lo tiene ${q.q} veces.` },
+            { id: 'k', valor: q.m, error: 'AT-CONSTANTE', siFuera: `${q.m} = ${q.a} ÷ ${q.p} es el número que se repite, pero b lo tiene ${q.q} ${(q.q) === 1 ? 'vez' : 'veces'}.` },
           ], f0, 4, { enteros: true }));
           return { pregunta: ['La razón geométrica de ', a, ' a ', b, ` es ${q.p}/${q.q} y `, a, ` = ${q.a}. ¿Cuánto vale `, b, '?'], datos: [D_RG], opciones: ops,
-            solucion: { texto: [a, ` es ${q.p} veces ${q.m} y `, b, `, ${q.q} veces ${q.m}.`], ecuacion: [`${q.a} ÷ ${q.p} = ${q.m}`, SEP, b, ` = ${q.q} × ${q.m} = `, F(q.b)] } };
+            solucion: { texto: [a, ` es ${q.p} ${(q.p) === 1 ? 'vez' : 'veces'} ${q.m} y `, b, `, ${q.q} ${(q.q) === 1 ? 'vez' : 'veces'} ${q.m}.`], ecuacion: [`${q.a} ÷ ${q.p} = ${q.m}`, SEP, b, ` = ${q.q} × ${q.m} = `, F(q.b)] } };
         }
         const { c: q, ops } = conOpciones(() => caso1(r, ['bidon', 'camino', 'arroz']), opcionesUni);
         return {
@@ -925,7 +925,7 @@
       ],
       dibujo: v => cajaJuego(v),
       // «2 : 3 es 2 : 3» no decía nada (lector en frío, 3 dic): con 2 y 3 se nombra la razón de la librería.
-      lectura: v => [O(v.x), ' : ', I(v.y), v.y > 0 && 3 * v.x === 2 * v.y ? (v.x === 2 ? ': la razón de la librería' : ': lo mismo que 2 : 3') : ': no es 2 : 3', `; total: ${v.x + v.y} útiles`],
+      lectura: v => [O(v.x), ' : ', I(v.y), v.y > 0 && 3 * v.x === 2 * v.y ? (v.x === 2 ? ': la razón de la librería' : ': lo mismo que 2 : 3') : ': no es 2 : 3', `; total: ${v.x + v.y} ${v.x + v.y === 1 ? 'útil' : 'útiles'}`],
       minimo: 3,
     },
     predice: {
@@ -1012,7 +1012,7 @@
             pasos: [
               { tipo: 'pide', texto: ['Piden ', b, `, que tiene ${k.q} partes.`] },
               { tipo: 'datos', texto: ['La razón es ', `${k.p} a ${k.q}, y `, a, ' por ', a, ' más ', b, ' por ', b, ` da ${S}.`] },
-              { tipo: 'regla', texto: [a, ` es ${k.p} veces k y `, b, `, ${k.q} veces k. Sus cuadrados son ${k.p * k.p} y ${k.q * k.q} veces k por k.`], ecuacion: [`${k.p * k.p} × `, Kk, ' × ', Kk, ` + ${k.q * k.q} × `, Kk, ' × ', Kk, ` = ${Q} × `, Kk, ' × ', Kk] },
+              { tipo: 'regla', texto: [a, ` es ${k.p} ${(k.p) === 1 ? 'vez' : 'veces'} k y `, b, `, ${k.q} ${(k.q) === 1 ? 'vez' : 'veces'} k. Sus cuadrados son ${k.p * k.p} y ${k.q * k.q} ${(k.q * k.q) === 1 ? 'vez' : 'veces'} k por k.`], ecuacion: [`${k.p * k.p} × `, Kk, ' × ', Kk, ` + ${k.q * k.q} × `, Kk, ' × ', Kk, ` = ${Q} × `, Kk, ' × ', Kk] },
               { tipo: 'cuentas', texto: ['k por k vale la suma entre ', String(Q), '; luego se saca k y se halla ', b, '.'], ecuacion: [Kk, ' × ', Kk, ` = ${S} ÷ ${Q} = ${k.k * k.k}`, SEP, Kk, ' = ', K(k.k), SEP, b, ` = ${k.q} × ${k.k} = `, F(k.B)] },
               { tipo: 'sentido', texto: `Comprueba: ${k.A} × ${k.A} + ${k.B} × ${k.B} = ${k.A * k.A} + ${k.B * k.B} = ${S}.` },
             ],
@@ -1054,7 +1054,7 @@
             { id: 'prod', valor: k.A * k.B / (k.p + k.q), error: 'RP-TOT', siFuera: 'El producto no se reparte como un total: viene de multiplicar las partes de los dos, y da k por k.' },
           ], f0, 4, { enteros: true }));
           return { pregunta: ['Dos números ', a, ' y ', b, ` están en razón ${k.p} a ${k.q}, y su producto es ${k.A * k.B}. ¿Cuánto suman?`], datos: [D_PARTES], opciones: ops,
-            solucion: { texto: [a, ' por ', b, ` es ${k.p} × ${k.q} = ${k.p * k.q} veces k por k.`], ecuacion: [Kk, ' × ', Kk, ` = ${k.A * k.B} ÷ ${k.p * k.q} = ${k.k * k.k}`, SEP, Kk, ' = ', K(k.k), SEP, a, ' + ', b, ` = ${k.p + k.q} × ${k.k} = `, F(k.A + k.B)] } };
+            solucion: { texto: [a, ' por ', b, ` es ${k.p} × ${k.q} = ${k.p * k.q} ${(k.p * k.q) === 1 ? 'vez' : 'veces'} k por k.`], ecuacion: [Kk, ' × ', Kk, ` = ${k.A * k.B} ÷ ${k.p * k.q} = ${k.k * k.k}`, SEP, Kk, ' = ', K(k.k), SEP, a, ' + ', b, ` = ${k.p + k.q} × ${k.k} = `, F(k.A + k.B)] } };
         }
         const { c: k, ops } = conOpciones(() => caso3(r, ['salon', 'bolsa', 'utiles'], [2, 9]), opcionesTotal);
         const bien = k.pide ? k.B : k.A, mio = k.pide ? k.q : k.p;
@@ -1403,11 +1403,11 @@
           const { c: q, ops } = conOpciones(() => casoProd(r), q => opciones(q.x, [
             { id: 'sinraiz', valor: q.ps[q.j] * q.k ** 3, error: 'RP-RAIZ', siFuera: `Dividir ${q.M} entre ${q.Pp} está bien, pero eso es k × k × k, no k: falta buscar el número que, tres veces por sí mismo, da ${q.k ** 3}.` },
             { id: 'tot', valor: q.M / (q.ps[0] + q.ps[1] + q.ps[2]), error: 'RP-TOT', siFuera: 'Un producto no se reparte como una suma: el producto de los antecedentes va con el producto de los consecuentes.' },
-            { id: 'k', valor: q.k, error: 'AT-CONSTANTE', siFuera: `${q.k} es k; ${NOM3[q.j]} vale ${q.ps[q.j]} veces k.` },
+            { id: 'k', valor: q.k, error: 'AT-CONSTANTE', siFuera: `${q.k} es k; ${NOM3[q.j]} vale ${q.ps[q.j]} ${(q.ps[q.j]) === 1 ? 'vez' : 'veces'} k.` },
             { id: 'cubo', valor: q.k ** 3, error: 'RP-RAIZ', siFuera: `${q.k ** 3} es k × k × k. Falta sacar k y multiplicarlo por ${q.ps[q.j]}.` },
           ], f0, 4, { enteros: true }));
           return { pregunta: ['Se cumple ', ...ecSerie(q), ` y a × b × c = ${q.M}. ¿Cuánto vale ${NOM3[q.j]}?`], datos: [D_PROD, 'k³ = k × k × k'], opciones: ops,
-            solucion: { texto: `El producto de los antecedentes es ${q.Pp} veces k por k por k.`, ecuacion: [{ sup: [Kk, '3'] }, ` = ${q.M} ÷ ${q.Pp} = ${q.k ** 3}`, SEP, Kk, ' = ', K(q.k), SEP, `${NOM3[q.j]} = `, F(q.x)] } };
+            solucion: { texto: `El producto de los antecedentes es ${q.Pp} ${(q.Pp) === 1 ? 'vez' : 'veces'} k por k por k.`, ecuacion: [{ sup: [Kk, '3'] }, ` = ${q.M} ÷ ${q.Pp} = ${q.k ** 3}`, SEP, Kk, ' = ', K(q.k), SEP, `${NOM3[q.j]} = `, F(q.x)] } };
         }
         if (tipo === 2) {
           const { c: q, ops } = conOpciones(() => casoCadena(r, [4, 9]), opcionesCadena);
@@ -1417,8 +1417,8 @@
         const { c: q, ops } = conOpciones(() => casoSerie(r, [2, 5]), q => opciones(q.x, [
           { id: 'tot', valor: q.S / q.ps[q.j], error: 'RP-TOT', siFuera: `Dividir la suma está bien, pero entre la suma de los consecuentes, ${q.P}, no solo entre ${q.ps[q.j]}.` },
           { id: 'igual', valor: q.S / 3, error: 'AT-REPARTE-IGUAL', siFuera: 'Repartir en tres partes iguales no usa las razones.' },
-          { id: 'k', valor: q.k, error: 'AT-CONSTANTE', siFuera: `${q.k} es k, lo que vale cada razón; ${NOM3[q.j]} vale ${q.ps[q.j]} veces k.` },
-          { id: 'ser', valor: q.S / q.P * 3, error: 'RP-SER', siFuera: `k está bien hallado, pero no se suman las tres razones: ${NOM3[q.j]} es ${q.ps[q.j]} veces k.` },
+          { id: 'k', valor: q.k, error: 'AT-CONSTANTE', siFuera: `${q.k} es k, lo que vale cada razón; ${NOM3[q.j]} vale ${q.ps[q.j]} ${(q.ps[q.j]) === 1 ? 'vez' : 'veces'} k.` },
+          { id: 'ser', valor: q.S / q.P * 3, error: 'RP-SER', siFuera: `k está bien hallado, pero no se suman las tres razones: ${NOM3[q.j]} es ${q.ps[q.j]} ${(q.ps[q.j]) === 1 ? 'vez' : 'veces'} k.` },
         ], f0, 4, { enteros: true }));
         return { pregunta: ['Se cumple ', ...ecSerie(q), ` y a + b + c = ${q.S}. ¿Cuánto vale ${NOM3[q.j]}?`], datos: [D_SERIE, D_SUMA], opciones: ops,
           solucion: { texto: `Los consecuentes suman ${q.P}.`, ecuacion: [Kk, ` = ${q.S} ÷ ${q.P} = `, K(q.k), SEP, `${NOM3[q.j]} = ${q.ps[q.j]} × ${q.k} = `, F(q.x)] } };

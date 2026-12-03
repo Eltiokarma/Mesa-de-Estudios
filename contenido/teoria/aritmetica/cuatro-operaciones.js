@@ -543,7 +543,7 @@
       // La relación: lo que junta la columna de los sueltos, y qué pasa con 10 de ellos.
       lectura: v => {
         const { m, lleno, junto } = manoJ(v), us = uni(v.p1) + uni(v.p2);
-        if (!lleno) return [`${uni(v.p1)} + ${uni(v.p2)} = `, res(us), ' sueltos: no llenan una bolsita'];
+        if (!lleno) return [`${uni(v.p1)} + ${uni(v.p2)} = `, res(us), us === 1 ? ' suelto: no llena una bolsita' : ' sueltos: no llenan una bolsita'];
         if (!junto) return [`${uni(v.p1)} + ${uni(v.p2)} = ${us} sueltos: alcanzan para `, lleva(1), ' bolsita'];
         return [`${us} sueltos = `, lleva(1), ' bolsita + ', res(us - 10), `; ahora hay ${m.cuentas[1]} bolsitas`];
       },
@@ -687,7 +687,7 @@
       const C = sumaLab(v), ll = Object.fromEntries(C.columnas.filter(c => c.llevadaSale).map(c => [c.orden + 1, c.llevadaSale]));
       return { datos: { cuenta: { solo: true, sumandos: [enBase(v.x, v.b), enBase(v.y, v.b)], base: v.b === 10 ? '' : String(v.b), llevadas: ll, resultado: C.texto } }, estado: {} };
     },
-    lectura: v => [`${v.x} + ${v.y} = `, res(v.x + v.y), ` caramelos; ${sumaLab(v).llevadas} llevadas en base `, bas(v.b)],
+    lectura: v => [`${v.x} + ${v.y} = `, res(v.x + v.y), ` caramelos; ${sumaLab(v).llevadas} ${sumaLab(v).llevadas === 1 ? 'llevada' : 'llevadas'} en base `, bas(v.b)],
     invitaciones: [
       { texto: 'Haz que la suma no lleve nada en ninguna columna.',
         logrado: v => sumaLab(v).llevadas === 0,

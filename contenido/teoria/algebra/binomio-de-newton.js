@@ -164,7 +164,7 @@
         { id: 'c', texto: f(c, 0), correcta: true },
         { id: 'orden', texto: f(V(n, k), 0), error: 'ORD', siFuera: `Elegir ${k} paréntesis de ${n} es la idea, pero contadas en orden, cada elección se repite ${f(fact(k), 0)} veces; por eso se divide entre ${k}!.` },
         { id: 'exp', texto: f((n - k) * k, 0), error: 'TAL-BN-EXPONENTES', siFuera: `Los exponentes ${n - k} y ${k} están bien leídos, pero el coeficiente no los multiplica: cuenta de cuántas maneras se eligen los ${k} paréntesis de b.` },
-        { id: 'menos', texto: f(C(n, k - 1), 0), error: 'TAL-BN-LUGAR', siFuera: `Usar C(${n}, k) es lo que toca, pero b sale ${k} veces, así que se eligen ${k} paréntesis: C(${n}, ${k}), no C(${n}, ${k - 1}).` },
+        { id: 'menos', texto: f(C(n, k - 1), 0), error: 'TAL-BN-LUGAR', siFuera: `Usar C(${n}, k) es lo que toca, pero b sale ${k} ${(k) === 1 ? 'vez' : 'veces'}, así que se eligen ${k} paréntesis: C(${n}, ${k}), no C(${n}, ${k - 1}).` },
         { id: 'dis', texto: '0', error: 'DIS', siFuera: `Es cierto que a${sup(n)} y b${sup(n)} salen, pero no son los únicos: al elegir a en unos paréntesis y b en otros salen productos mezclados, como ${abTxt(n, k)}.` },
       ]),
       solucion: { texto: `El coeficiente cuenta de cuántas maneras se eligen, entre los ${n} paréntesis, los ${k} que dan b.`, ecuacion: [`${CN(n, k)} = `, { frac: [`${n}!`, `${k}! · ${n - k}!`] }, ' = ', BU(f(c, 0))] },
@@ -416,7 +416,7 @@
         ['Con seis filas, cada bolita elige seis veces, como seis paréntesis donde se elige ', PA('a'), ', a la izquierda, o ', SB('b'), ', a la derecha. Si fue k veces a la derecha cae en la casilla k, y el coeficiente cuenta sus caminos:',
           { linea: ['(', PA('a'), ' + ', SB('b'), ')⁶ = ', ...filaT.map((c, k) => [k ? ' + ' : '', c === 1 ? '' : BU(c), ...ab(n, k)]).flat()] },
         ],
-        `De los ${total} caminos, ${filaT[3]} llegan a la casilla del medio, casi un tercio, y uno solo a cada orilla, así que en promedio el medio recibe unas ${filaT[3]} veces más bolitas que cada borde.`,
+        `De los ${total} caminos, ${filaT[3]} llegan a la casilla del medio, casi un tercio, y uno solo a cada orilla, así que en promedio el medio recibe unas ${filaT[3]} ${(filaT[3]) === 1 ? 'vez' : 'veces'} más bolitas que cada borde.`,
       ],
       figura: { svg, alt: `Una tabla de Galton con seis filas de clavos y siete casillas abajo. Los montones de las casillas tienen alto ${filaT.join(', ')}: el más alto está en el medio.` },
       pregunta: {
@@ -736,7 +736,7 @@
           datos: ['Cada término de (x + y)ⁿ sale de elegir x o y en cada uno de los n paréntesis', DD.combQue, DD.comb, DD.fact, DD.simetria],
           pasos: [
             { tipo: 'pide', texto: `Piden el número que acompaña a ${pot('x', m)}${pot('y', k)} cuando se multiplican los ${n} paréntesis y se juntan los términos semejantes.` },
-            { tipo: 'datos', texto: `En ${pot('x', m)}${pot('y', k)}, y sale ${k} veces y x sale ${m}: de los ${n} paréntesis, ${k} aportan la y, y los otros ${m}, la x.` },
+            { tipo: 'datos', texto: `En ${pot('x', m)}${pot('y', k)}, y sale ${k} ${(k) === 1 ? 'vez' : 'veces'} y x sale ${m}: de los ${n} paréntesis, ${k} aportan la y, y los otros ${m}, la x.` },
             { tipo: 'regla', texto: `El coeficiente cuenta de cuántas maneras se eligen los ${k} paréntesis de la y: es C(${n}, ${k}). Por la simetría, ese número es igual a C(${n}, ${m}).` },
             { tipo: 'cuentas', texto: `Conviene calcular C(${n}, ${m}), porque tiene menos factores arriba y abajo.`, ecuacion: [`${CN(n, m)} = `, { frac: [Array.from({ length: m }, (_, i) => n - i).join(' · '), Array.from({ length: m }, (_, i) => m - i).join(' · ')] }, ' = ', BU(f(c, 0))] },
             { tipo: 'sentido', texto: `Elegir los ${k} paréntesis de la y deja dichos los ${m} de la x; por eso las dos cuentas dan ${f(c, 0)}.` },
@@ -815,9 +815,9 @@
       datos: [DT.general, DD.combQue, DD.comb, DT.potProd],
       opciones: ops([
         { id: 'c', texto: monoM(t), correcta: true },
-        { id: 'idx', texto: monoM(tIdx), error: 'IDX', siFuera: `La fórmula es la correcta, pero el lugar ${L} lleva k = ${k}: b sale ${k} veces y no ${L}, porque el lugar 1 es el de k = 0.` },
+        { id: 'idx', texto: monoM(tIdx), error: 'IDX', siFuera: `La fórmula es la correcta, pero el lugar ${L} lleva k = ${k}: b sale ${k} ${(k) === 1 ? 'vez' : 'veces'} y no ${L}, porque el lugar 1 es el de k = 0.` },
         { id: 'sig', texto: monoM({ c: -t.c, e: t.e }), error: 'SIG', siFuera: B.c < 0 ? `El valor del número está bien, pero (${f(B.c, 0)})${sup(k)} es ${k % 2 ? 'negativo' : 'positivo'}, porque k = ${k} es ${k % 2 ? 'impar' : 'par'}.` : `El valor del número está bien, pero aquí b es positivo, así que el término no lleva ningún signo menos.` },
-        { id: 'blo', texto: monoM(A.c === 1 ? sinNum : sinA), error: 'BLO', siFuera: A.c === 1 ? `C(${n}, ${k}) está bien, pero b se elige ${k} veces: su número entra elevado, ${bloque(B, k)}${sup(k)}, y no una sola vez.` : `Elevar b está bien, pero (${monoM(A)})${sup(n - k)} eleva también el ${A.c}, que da ${A.c}${sup(n - k)}.` },
+        { id: 'blo', texto: monoM(A.c === 1 ? sinNum : sinA), error: 'BLO', siFuera: A.c === 1 ? `C(${n}, ${k}) está bien, pero b se elige ${k} ${(k) === 1 ? 'vez' : 'veces'}: su número entra elevado, ${bloque(B, k)}${sup(k)}, y no una sola vez.` : `Elevar b está bien, pero (${monoM(A)})${sup(n - k)} eleva también el ${A.c}, que da ${A.c}${sup(n - k)}.` },
       ]),
       solucion: { texto: `El lugar ${L} tiene k = ${k}, y a y b se elevan enteros, con su número y su signo.`, ecuacion: [...cuentaEc(A, B, n, k), ' = ', BU(monoM(t))] },
     };
@@ -837,7 +837,7 @@
         { id: 'solo', texto: f(C(n, k), 0), error: 'BLO', siFuera: `C(${n}, ${k}) está bien, pero el coeficiente también lleva los números de a y de b, elevados y multiplicados.` },
         { id: 'inv', texto: f(C(n, m) * A.c ** k * B.c ** m, 0), error: 'TAL-BN-LUGAR-INV', siFuera: `La fórmula está bien, pero x${sup(m)} pide a elevado a ${m}, así que b sale ${k} ${k === 1 ? 'vez' : 'veces'} y no ${m}.` },
       ]),
-      solucion: { texto: `Para que salga x${sup(m)}, a se elige ${m} veces y b, k = ${k} ${k === 1 ? 'vez' : 'veces'}.`, ecuacion: [...cuentaEc(A, B, n, k), ' = ', BU(monoM(t))] },
+      solucion: { texto: `Para que salga x${sup(m)}, a se elige ${m} ${(m) === 1 ? 'vez' : 'veces'} y b, k = ${k} ${k === 1 ? 'vez' : 'veces'}.`, ecuacion: [...cuentaEc(A, B, n, k), ' = ', BU(monoM(t))] },
     };
   }
   // Ahora tú 3 (tipo 2): en qué lugar está el término con xᵐ.
@@ -849,11 +849,11 @@
       datos: [DT.general, DT.orden],
       opciones: ops([
         { id: 'c', texto: lugar(k + 1), correcta: true },
-        { id: 'idx', texto: lugar(k), error: 'IDX', siFuera: `Es cierto que b sale ${k} veces, pero el lugar es k + 1, porque el primer término es el de k = 0.` },
+        { id: 'idx', texto: lugar(k), error: 'IDX', siFuera: `Es cierto que b sale ${k} ${(k) === 1 ? 'vez' : 'veces'}, pero el lugar es k + 1, porque el primer término es el de k = 0.` },
         { id: 'inv', texto: lugar(m + 1), error: 'TAL-BN-LUGAR-INV', siFuera: `Contar desde un extremo es la idea, pero el lugar 1 es el de x${sup(n)}, así que se cuenta desde ese lado.` },
-        { id: 'exp', texto: lugar(m), error: 'TAL-BN-EXPONENTE-N', siFuera: `Mirar el exponente ${m} sirve, pero el lugar lo da cuántas veces sale b: ${k} veces, y se le suma 1.` },
+        { id: 'exp', texto: lugar(m), error: 'TAL-BN-EXPONENTE-N', siFuera: `Mirar el exponente ${m} sirve, pero el lugar lo da cuántas veces sale b: ${k} ${(k) === 1 ? 'vez' : 'veces'}, y se le suma 1.` },
       ]),
-      solucion: { texto: `x${sup(m)} pide a elevado a ${m}, así que b sale ${n} − ${m} = ${k} veces.`, ecuacion: ['lugar = k + 1 = ', BU(f(k + 1, 0))] },
+      solucion: { texto: `x${sup(m)} pide a elevado a ${m}, así que b sale ${n} − ${m} = ${k} ${(k) === 1 ? 'vez' : 'veces'}.`, ecuacion: ['lugar = k + 1 = ', BU(f(k + 1, 0))] },
     };
   }
   // Ahora tú 4 (tipo 3, examen, como San Marcos 2026-I con otros números): el término de lugar 3 de (x + q)ⁿ da n.
@@ -869,7 +869,7 @@
         { id: 'idx', texto: f(t.e + L, 0), error: 'IDX', siFuera: `Igualar el exponente de x está bien, pero en el lugar ${L} es k = ${k}, no ${L}: la ecuación es n − ${k} = ${t.e}.` },
         { id: 'lug', texto: f(t.e + k - 1, 0), error: 'TAL-BN-LUGAR', siFuera: `Plantear n − k = ${t.e} está bien, pero en el lugar ${L} es k = ${k}, porque b sale ${k} ${k === 1 ? 'vez' : 'veces'}.` },
       ]),
-      solucion: { texto: `El lugar ${L} tiene k = ${k}, así que x sale n − ${k} veces, y eso tiene que dar ${t.e}.`, ecuacion: [`n − ${k} = ${t.e}  ⇒  n = `, BU(f(n, 0))] },
+      solucion: { texto: `El lugar ${L} tiene k = ${k}, así que x sale n − ${k} ${(k) === 1 ? 'vez' : 'veces'}, y eso tiene que dar ${t.e}.`, ecuacion: [`n − ${k} = ${t.e}  ⇒  n = `, BU(f(n, 0))] },
     };
   }
 
@@ -1091,7 +1091,7 @@
           pasos: [
             { tipo: 'pide', texto: `Piden el término completo del lugar ${L}: su número, su signo y su potencia de x.` },
             { tipo: 'datos', texto: `El exponente es n = ${n}; a = 2x y b = ${f(B.c, 0)}, con su signo. El lugar ${L} tiene k = ${k}.` },
-            { tipo: 'regla', texto: `Por el término general, a sale ${n - k} veces y b sale ${k} veces, y cada uno se eleva entero.` },
+            { tipo: 'regla', texto: `Por el término general, a sale ${n - k} ${(n - k) === 1 ? 'vez' : 'veces'} y b sale ${k} ${(k) === 1 ? 'vez' : 'veces'}, y cada uno se eleva entero.` },
             { tipo: 'cuentas', texto: `Se eleva el 2 junto con la x${B.c < 0 ? `, y (${f(B.c, 0)})${sup(k)} con su signo` : ''}.`, ecuacion: [...cuentaEc(A, B, n, k), ' = ', BU(monoM(t))] },
             { tipo: 'sentido', texto: `Como el lugar ${L} tiene k = ${k}, la x queda con exponente ${n} − ${k} = ${t.e}, que es justo el del término.` },
           ],
@@ -1157,8 +1157,8 @@
       opciones: ops([
         { id: 'c', texto: f(v, 0), correcta: true },
         { id: 'sinc', texto: f(C(n, k), 0), error: 'TAL-BN-SINC', siFuera: `k = ${k} y C(${n}, ${k}) están bien, pero b trae el número ${f(c, 0)}, que entra elevado a ${k}.` },
-        { id: 'idx', texto: f(C(n, k - 1) * c ** (k - 1), 0), error: 'IDX', siFuera: `La cuenta del exponente está bien y da k = ${k}, pero entonces b sale ${k} veces; aquí se usó ${k - 1}.` },
-        { id: 'blo', texto: f(C(n, k) * c, 0), error: 'BLO', siFuera: `C(${n}, ${k}) está bien, pero el ${f(c, 0)} de b se elige ${k} veces: entra elevado a ${k}, no una sola vez.` },
+        { id: 'idx', texto: f(C(n, k - 1) * c ** (k - 1), 0), error: 'IDX', siFuera: `La cuenta del exponente está bien y da k = ${k}, pero entonces b sale ${k} ${(k) === 1 ? 'vez' : 'veces'}; aquí se usó ${k - 1}.` },
+        { id: 'blo', texto: f(C(n, k) * c, 0), error: 'BLO', siFuera: `C(${n}, ${k}) está bien, pero el ${f(c, 0)} de b se elige ${k} ${(k) === 1 ? 'vez' : 'veces'}: entra elevado a ${k}, no una sola vez.` },
         { id: 'sig', texto: f(-v, 0), error: 'SIG', siFuera: c < 0 ? `El valor está bien, pero (${f(c, 0)})${sup(k)} tiene exponente ${k % 2 ? 'impar' : 'par'}, y eso decide el signo.` : 'El valor está bien, pero aquí b es positivo, así que el término no lleva signo menos.' },
       ]),
       solucion: { texto: `El exponente de x es ${uno(p)}(${n} − k) − ${uno(q)}k, y al igualarlo a 0 sale k = ${k}.`, ecuacion: [...cuentaEc3(A, B, n, k), ' = ', BU(f(v, 0))] },
@@ -1179,7 +1179,7 @@
         { id: 'sinc', texto: f(C(n, k), 0), error: 'TAL-BN-SINC', siFuera: `k = ${k} está bien, pero el ${f(c, 0)} de b también entra en el coeficiente, elevado a ${k}.` },
         { id: 'idx', texto: f(v2, 0), error: 'IDX', siFuera: `Igualar el exponente está bien, pero ${uno(p)}(${n} − k) − k = ${m} da k = ${k}, no ${k2}.` },
         { id: 'sig', texto: f(-v, 0), error: 'SIG', siFuera: c < 0 ? `El valor está bien, pero (${f(c, 0)})${sup(k)} tiene exponente ${k % 2 ? 'impar' : 'par'}, y eso decide el signo.` : 'El valor está bien, pero aquí b es positivo, así que el coeficiente no lleva signo menos.' },
-        { id: 'blo', texto: f(C(n, k) * c, 0), error: 'BLO', siFuera: `C(${n}, ${k}) está bien, pero el ${f(c, 0)} de b se elige ${k} veces: entra elevado a ${k}.` },
+        { id: 'blo', texto: f(C(n, k) * c, 0), error: 'BLO', siFuera: `C(${n}, ${k}) está bien, pero el ${f(c, 0)} de b se elige ${k} ${(k) === 1 ? 'vez' : 'veces'}: entra elevado a ${k}.` },
       ]),
       solucion: { texto: `El exponente de x es ${uno(p)}(${n} − k) − k; al igualarlo a ${m} sale k = ${k}.`, ecuacion: [...cuentaEc3(A, B, n, k), ' = ', BU(mono(v, m))] },
     };
@@ -1446,7 +1446,7 @@
             { tipo: 'pide', texto: 'Piden el término sin x: el que tiene exponente de x igual a 0.' },
             { tipo: 'datos', texto: `El exponente es ${nb(`n = ${n}`)}; ${nb(`a = ${monoM(A)}`)} y ${nb(`b = 1/${pot('x', q)}`)}, que se escribe x⁻${sup(q)}.` },
             { tipo: 'regla', texto: `En el lugar k + 1, a sale ${n} − k veces y b, k veces: el exponente de x es ${uno(p)}(${n} − k) − ${uno(q)}k.` },
-            { tipo: 'cuentas', texto: `Al igualar ${uno(p)}(${n} − k) − ${uno(q)}k a 0 sale k = ${k}. El ${ca} de a entra elevado a ${n - k}, porque a sale ${n - k} veces.`, ecuacion: [...cuentaEc3(A, B, n, k), ' = ', BU(f(v, 0))] },
+            { tipo: 'cuentas', texto: `Al igualar ${uno(p)}(${n} − k) − ${uno(q)}k a 0 sale k = ${k}. El ${ca} de a entra elevado a ${n - k}, porque a sale ${n - k} ${(n - k) === 1 ? 'vez' : 'veces'}.`, ecuacion: [...cuentaEc3(A, B, n, k), ' = ', BU(f(v, 0))] },
             { tipo: 'sentido', texto: `Con k = ${k} queda x${sup(p * (n - k))} · x${sup(-q * k)} = x⁰, así que el término no tiene x.` },
           ],
           respuesta: [BU(f(v, 0))],
@@ -1512,7 +1512,7 @@
       opciones: ops([
         { id: 'c', texto: monoM(t), correcta: true },
         { id: 'idx', texto: monoM(ti), error: 'IDX', siFuera: `El lugar ${h + 1} está bien, pero ahí k = ${h}, no ${h - 1}, porque el lugar va uno adelante de k.` },
-        { id: 'blo', texto: monoM({ c: C(n, h) * c, e: t.e }), error: 'BLO', siFuera: `C(${n}, ${h}) está bien, pero el ${f(c, 0)} de b se elige ${h} veces: entra elevado a ${h}.` },
+        { id: 'blo', texto: monoM({ c: C(n, h) * c, e: t.e }), error: 'BLO', siFuera: `C(${n}, ${h}) está bien, pero el ${f(c, 0)} de b se elige ${h} ${(h) === 1 ? 'vez' : 'veces'}: entra elevado a ${h}.` },
         { id: 'sig', texto: monoM({ c: -t.c, e: t.e }), error: 'SIG', siFuera: c < 0 ? `El valor está bien, pero (${f(c, 0)})${sup(h)} tiene exponente ${h % 2 ? 'impar' : 'par'}, y eso decide el signo.` : 'El valor está bien, pero aquí b es positivo, así que el término no lleva signo menos.' },
         { id: 'exp', texto: monoM({ c: t.c, e: p + h }), error: 'EXP', siFuera: `El número está bien, pero (x${sup(p)})${sup(h)} = x${sup(p * h)}: en una potencia de potencia, los exponentes se multiplican.` },
       ]),
@@ -2202,7 +2202,7 @@
       opciones: ops([
         { id: 'c', texto: f(c, 0), correcta: true },
         { id: 'blo', texto: f(multi(n, p, q, s), 0), error: 'BLO', siFuera: `n!/(p! q! r!) está bien, pero el ${f(m, 0)} de ${f(m, 0)}y también entra, elevado a ${q}.` },
-        { id: 'una', texto: f(multi(n, p, q, s) * m, 0), error: 'BLO', siFuera: `Es cierto que el ${f(m, 0)} entra, pero y se elige ${q} veces, así que va elevado a ${q} y no una sola vez.` },
+        { id: 'una', texto: f(multi(n, p, q, s) * m, 0), error: 'BLO', siFuera: `Es cierto que el ${f(m, 0)} entra, pero y se elige ${q} ${(q) === 1 ? 'vez' : 'veces'}, así que va elevado a ${q} y no una sola vez.` },
         { id: 'sig', texto: m < 0 ? f(-c, 0) : null, error: 'SIG', siFuera: `El valor está bien, pero (${f(m, 0)})${sup(q)} tiene exponente ${q % 2 ? 'impar' : 'par'}, y eso decide el signo.` },
         { id: 'ord', texto: f(fact(n) * m ** q, 0), error: 'ORD', siFuera: `${f(m, 0)}${sup(q)} está bien, pero ${n}! cuenta en orden, y hay que dividir entre ${p}! ${q}! ${s}!.` },
       ]),
@@ -2558,7 +2558,8 @@
       { id: 'k', etiqueta: 'k', min: 0, max: NL, paso: 1, inicio: 2, decimales: 0, color: 'c-i' },
     ],
     dibujo: v => ({ datos: tablaGeneral(v), estado: {} }),
-    lectura: v => { const e = expTotal(v); return [`${titulo2(v)}, k = ${v.k}: ${f(C(NL, v.k) * v.c ** v.k, 0)}`, e === 0 ? ', sin ninguna x' : pot('x', e)]; },
+    // Con x en el término, el coeficiente 1 no se escribe (texto-crudo: «1x⁻⁶» → «x⁻⁶», «−1x²» → «−x²»).
+    lectura: v => { const e = expTotal(v), co = C(NL, v.k) * v.c ** v.k; return [`${titulo2(v)}, k = ${v.k}: ${e !== 0 && Math.abs(co) === 1 ? (co < 0 ? '−' : '') : f(co, 0)}`, e === 0 ? ', sin ninguna x' : pot('x', e)]; },
     arrastres: [{
       id: 'fila-k', etiqueta: 'fila marcada: súbela o bájala', color: 'c-i',
       donde: v => { const g = TABLA().geometria(tablaGeneral(v)); return { x: g.xs[g.nc] - 4, y: g.cy(v.k) }; },

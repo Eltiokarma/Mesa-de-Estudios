@@ -782,12 +782,12 @@
         { id: 'c', texto: `${P3.P} NH₃ y ${P3.sN} N₂`, correcta: true },
         { id: 'uno', texto: `${P3.P} NH₃, ${P3.sN} N₂ y ${P3.unoH} H₂`, error: 'ES25', siFuera: `Los ${P3.P} NH₃ y el N₂ que sobra están bien contados. Pero cada vez que se gasta un N₂ se gastan 3 H₂, no uno: los ${P3.H} H₂ se acaban.` },
         { id: 'todo', texto: 'Solo NH₃: no sobra nada', error: 'ES22', siFuera: `Es cierto que se forma NH₃, pero para gastar los ${P3.N} N₂ harían falta ${3 * P3.N} H₂, y solo hay ${P3.H}: queda un N₂ sin pareja.` },
-        { id: 'receta', texto: '2 NH₃, 2 N₂ y 3 H₂', error: 'ES8', siFuera: `Leíste bien la ecuación: 1 N₂ con 3 H₂ dan 2 NH₃. Pero la ecuación se repite mientras alcance: con ${P3.H} H₂ ocurre ${P3.v} veces, no una.` },
+        { id: 'receta', texto: '2 NH₃, 2 N₂ y 3 H₂', error: 'ES8', siFuera: `Leíste bien la ecuación: 1 N₂ con 3 H₂ dan 2 NH₃. Pero la ecuación se repite mientras alcance: con ${P3.H} H₂ ocurre ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'}, no una.` },
       ],
       dibujo: lupa([cajaNH3('Antes', P3.N, P3.H, 0), caja('Al final ?', [], [])], { alt: `Lupa (un modelo): ${P3.N} moléculas de N₂ y ${P3.H} de H₂ en una caja; la caja de después, vacía, con «?».` }),
       revelar: lupa([cajaNH3('Antes', P3.N, P3.H, 0), cajaNH3('Al final', P3.sN, 0, P3.P, { aro: true })], { alt: `Lupa: de ${P3.N} N₂ y ${P3.H} H₂ quedan ${P3.P} NH₃ y ${P3.sN} N₂ con aro, que sobra.` }),
-      coincide: `Coincide: los ${P3.H} H₂ alcanzan para ${P3.v} veces la ecuación; se forman ${P3.P} NH₃ y sobra ${P3.sN} N₂.`,
-      noCoincide: `Los ${P3.H} H₂ solo alcanzan para ${P3.v} veces la ecuación: ${P3.P} NH₃, y sobra ${P3.sN} N₂.`,
+      coincide: `Coincide: los ${P3.H} H₂ alcanzan para ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'} la ecuación; se forman ${P3.P} NH₃ y sobra ${P3.sN} N₂.`,
+      noCoincide: `Los ${P3.H} H₂ solo alcanzan para ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'} la ecuación: ${P3.P} NH₃, y sobra ${P3.sN} N₂.`,
     },
     mira: {
       datos: lupa([
@@ -798,7 +798,7 @@
       pasos: [
         { estado: { corte: 1 }, texto: `Hay ${P3.N} moléculas de N₂ y ${P3.H} de H₂.`, ecuacion: [NH3.txt] },
         { estado: { corte: 2 }, texto: 'Cada reactivo entre su coeficiente: ¿para cuántas veces de la ecuación alcanza?', ecuacion: [{ frac: [String(P3.N), '1'] }, ` = ${P3.N}`, SEP, { frac: [String(P3.H), '3'] }, ` = ${P3.H / 3}`] },
-        { estado: { corte: 3 }, texto: `El menor, ${P3.v}, manda: la ecuación ocurre ${P3.v} veces y el H₂ es el limitante.`, ecuacion: [`${P3.v} · 2 = ${P3.P} NH₃`] },
+        { estado: { corte: 3 }, texto: `El menor, ${P3.v}, manda: la ecuación ocurre ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'} y el H₂ es el limitante.`, ecuacion: [`${P3.v} · 2 = ${P3.P} NH₃`] },
         { estado: { corte: 4 }, texto: `Del N₂ se gastan ${P3.v}, uno por vez; sobra ${P3.sN}. Es el reactivo en exceso.`, ecuacion: [`${P3.N} − ${P3.v} · 1 = ${P3.sN} N₂`] },
         { estado: { corte: 4 }, texto: 'La ecuación no cambia. El N₂ que sobra está en la caja, pero no se escribe en la ecuación.', ecuacion: [NH3.txt] },
       ],
@@ -829,7 +829,7 @@
         { id: 'coef', texto: 'El fósforo, porque en la proporción lleva 1', error: 'ES21', siFuera: 'El 1 solo dice la proporción. Hay que dividir lo que hay de cada nutriente entre su número de la proporción y comparar.' },
         { id: 'nada', texto: 'Ninguno: las algas usan todo', error: 'ES22', siFuera: 'Las algas usan los dos nutrientes juntos, es cierto, pero solo se acaban los dos a la vez si están justo en la proporción 16 : 1.' },
       ],
-      porque: `El nitrógeno alcanza para ${RF.N}/16 = ${RF.N / 16} veces la proporción y el fósforo para ${RF.P}/1 = ${RF.P}. El nitrógeno se acaba primero: limita, y sobra fósforo.`,
+      porque: `El nitrógeno alcanza para ${RF.N}/16 = ${RF.N / 16} ${(RF.N / 16) === 1 ? 'vez' : 'veces'} la proporción y el fósforo para ${RF.P}/1 = ${RF.P}. El nitrógeno se acaba primero: limita, y sobra fósforo.`,
     },
     fuente: 'Redfield, «The biological control of chemical factors in the environment», American Scientist 1958;46:205-221.',
   };
@@ -854,7 +854,7 @@
             { tipo: 'pide', texto: `Se piden los moles de ${p.e.b} y lo que sobra del otro reactivo.` },
             { tipo: 'datos', texto: `Hay ${a} mol de ${c.A.b} (coeficiente ${c.A.c}) y ${b} mol de ${c.B.b} (coeficiente ${c.B.c}).` },
             { tipo: 'regla', texto: 'Cada reactivo se divide entre su coeficiente; el menor cociente es el limitante y dice cuántas veces ocurre la ecuación.' },
-            { tipo: 'cuentas', texto: `Limita el ${c.lim.b}: la ecuación ocurre ${f(c.v)} veces.`, ecuacion: veces(c) },
+            { tipo: 'cuentas', texto: `Limita el ${c.lim.b}: la ecuación ocurre ${f(c.v)} ${(c.v) === 1 ? 'vez' : 'veces'}.`, ecuacion: veces(c) },
             { tipo: 'cuentas', texto: `Producto: ${p.e.c} por vez. Del ${c.exc.b} se gastan ${c.exc.c} por vez.`, ecuacion: [`${f(c.v)} · ${p.e.c}`, ig(p.n), mo(p.n), SEP, `${f(c.exc === c.A ? a : b)} − ${f(c.v)} · ${c.exc.c}`, ig(c.sobra), mo(c.sobra)] },
             { tipo: 'sentido', texto: `El ${c.lim.b} se gasta entero y del ${c.exc.b} queda algo: así se reconoce al limitante.` },
           ],
@@ -866,14 +866,14 @@
       generar(s) {
         const tipo = ['cual', 'producto', 'sobra', 'ecuacion'][idx(s, 4)], k = Math.floor(s / 4), ec = AT3[idx(k + s, AT3.length)], r = azar(s), [a, b] = cantidades(ec, r), c = limCaso(ec, a, b);
         const base = `En ${c.r.txt} hay ${a} mol de ${c.A.b} y ${b} mol de ${c.B.b}.`;
-        const solV = { texto: `${c.A.b} alcanza para ${f(c.va)} veces y ${c.B.b} para ${f(c.vb)}: limita el ${c.lim.b}.`, ecuacion: veces(c) };
+        const solV = { texto: `${c.A.b} alcanza para ${f(c.va)} ${(c.va) === 1 ? 'vez' : 'veces'} y ${c.B.b} para ${f(c.vb)}: limita el ${c.lim.b}.`, ecuacion: veces(c) };
         if (tipo === 'cual') {
           const menorN = a < b ? c.A : c.B, menorC = c.A.c < c.B.c ? c.A : c.B.c < c.A.c ? c.B : null;
           const ops = [{ id: 'c', texto: `El ${c.lim.b}`, correcta: true }];
           if (menorN !== c.lim) ops.push({ id: 'menos', texto: `El ${menorN.b}, porque hay menos moles`, error: 'ES20', siFuera: `Es cierto que hay menos moles de ${menorN.b}, pero la ecuación pide ${menorN.c} de él y ${c.exc === menorN ? c.lim.c : c.exc.c} del otro: hay que dividir entre los coeficientes.` });
           if (menorC && menorC !== c.lim && !ops.some(o => o.texto.startsWith(`El ${menorC.b}`))) ops.push({ id: 'coef', texto: `El ${menorC.b}, porque su coeficiente es menor`, error: 'ES21', siFuera: 'El coeficiente solo dice la proporción. Lo que decide es cuánto hay de cada uno dividido entre su coeficiente.' });
           ops.push({ id: 'nada', texto: 'Ninguno: se acaban los dos', error: 'ES22', siFuera: `Se acabarían los dos solo si ${f(c.va)} y ${f(c.vb)} fueran iguales; aquí uno alcanza para menos veces.` });
-          if (ops.length < 3) ops.push({ id: 'exceso', texto: `El ${c.exc.b}`, error: 'ES20', siFuera: `Del ${c.exc.b} hay para ${f(c.exc === c.A ? c.va : c.vb)} veces, más que del ${c.lim.b}: el ${c.exc.b} sobra.` });
+          if (ops.length < 3) ops.push({ id: 'exceso', texto: `El ${c.exc.b}`, error: 'ES20', siFuera: `Del ${c.exc.b} hay para ${f(c.exc === c.A ? c.va : c.vb)} ${(c.exc === c.A ? c.va : c.vb) === 1 ? 'vez' : 'veces'}, más que del ${c.lim.b}: el ${c.exc.b} sobra.` });
           return { pregunta: `${base} ¿Cuál reactivo limita?`, datos: [D_BAL, D_VECES], opciones: ops, solucion: solV };
         }
         if (tipo === 'producto') {
@@ -883,7 +883,7 @@
               { id: 'otro', v: Math.max(c.va, c.vb) * p.e.c, error: 'ES20', siFuera: `Calculaste bien con un reactivo, pero con el ${c.exc.b}, que sobra. El que manda es el ${c.lim.b}, que se acaba primero.` },
               { id: 'menor', v: Math.min(a, b) * p.e.c, error: 'ES21', siFuera: 'Elegiste al de menos moles sin dividir entre los coeficientes; el producto lo fija el menor cociente entre moles y coeficiente.' },
               { id: 'suma', v: a + b, error: 'ES14', siFuera: 'Los moles no pasan de los reactivos a los productos: se conservan los átomos, no los moles.' },
-              { id: 'coef', v: p.e.c, error: 'ES8', siFuera: `El ${p.e.c} es el coeficiente del producto; la ecuación ocurre ${f(c.v)} veces.` },
+              { id: 'coef', v: p.e.c, error: 'ES8', siFuera: `El ${p.e.c} es el coeficiente del producto; la ecuación ocurre ${f(c.v)} ${(c.v) === 1 ? 'vez' : 'veces'}.` },
             ], fMol),
             solucion: { texto: `${solV.texto} Se forman ${p.e.c} por vez.`, ecuacion: [`${f(c.v)} · ${p.e.c}`, ig(p.n), mo(p.n)] } };
         }
@@ -1030,8 +1030,8 @@
       opciones: [
         { id: 'c', texto: `${f(P4.mA)} g`, correcta: true },
         { id: 'suma', texto: `${P4.mH + P4.mO} g`, error: 'ES15', siFuera: `Es cierto que la masa se conserva, pero esa suma incluye ${f(P4.sobraH)} g de H₂ que no reaccionan: no forman agua.` },
-        { id: 'menos', texto: `${f(P4.nH * 18)} g`, error: 'ES20', siFuera: `Elegiste el H₂ porque hay menos gramos, pero se comparan moles entre coeficientes: el H₂ alcanza para ${f(P4.nH / 2)} veces y el O₂ para ${f(P4.nO)}. Limita el O₂.` },
-        { id: 'receta', texto: '36 g', error: 'ES8', siFuera: `Los 2 mol de agua de la ecuación pesan 36 g, bien calculado. Pero la ecuación se repite: con ${f(P4.nO)} mol de O₂ ocurre ${f(P4.v)} veces.` },
+        { id: 'menos', texto: `${f(P4.nH * 18)} g`, error: 'ES20', siFuera: `Elegiste el H₂ porque hay menos gramos, pero se comparan moles entre coeficientes: el H₂ alcanza para ${f(P4.nH / 2)} ${(P4.nH / 2) === 1 ? 'vez' : 'veces'} y el O₂ para ${f(P4.nO)}. Limita el O₂.` },
+        { id: 'receta', texto: '36 g', error: 'ES8', siFuera: `Los 2 mol de agua de la ecuación pesan 36 g, bien calculado. Pero la ecuación se repite: con ${f(P4.nO)} mol de O₂ ocurre ${f(P4.v)} ${(P4.v) === 1 ? 'vez' : 'veces'}.` },
       ],
       dibujo: balanzaP4(0, { alt: `Balanza: antes, ${P4.mH} g de H₂ y ${P4.mO} g de O₂. Lo que hay después se busca.` }),
       revelar: balanzaP4(1, { alt: `Balanza: antes, ${P4.mH} g de H₂ y ${P4.mO} g de O₂; después, ${f(P4.mA)} g de agua y ${f(P4.sobraH)} g de H₂ que sobran.` }),
@@ -1114,7 +1114,7 @@
       generar(s) {
         const tipo = ['producto', 'sobra', 'balanza'][idx(s, 3)], k = Math.floor(s / 3), ec = AT4[idx(k + s, AT4.length)], [mA, mB] = masas(ec, azar(s)), c = masaLim(ec, mA, mB), p = c.prods[0];
         const base = `Reaccionan ${f(mA)} g de ${c.A.b} con ${f(mB)} g de ${c.B.b}: ${c.r.txt}.`, datos = [D_BAL, D_NM, D_VECES, D_SOBRA, dMasas(...c.r.esp.map(e => e.f))];
-        const lim = `limita el ${c.lim.b} (${f(c.va)} contra ${f(c.vb)} veces)`;
+        const lim = `limita el ${c.lim.b} (la ecuación alcanza para ${f(c.va)} con el ${c.A.b} y para ${f(c.vb)} con el ${c.B.b})`;
         if (tipo === 'producto') {
           const conExc = Math.max(c.va, c.vb) * p.e.c * p.e.M;
           return { pregunta: `${base} ¿Qué masa de ${p.e.b} se forma como máximo?`, datos,

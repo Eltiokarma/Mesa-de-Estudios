@@ -2508,7 +2508,7 @@
         { estado: { paso: 2 }, texto: 'La visual al borde de arriba sube β, más empinada.', ecuacion: junto(['tan ', be, ' = ', frac('6', dd)]) },
         { estado: { paso: 3 }, texto: 'φ es lo que una visual le saca a la otra.', ecuacion: junto([fi, ' = ', be, ' − ', al]) },
         { estado: { paso: 3 }, texto: 'A d = 2√3 m, tan β = √3 y tan α = √3/3.', ecuacion: junto([fi, ' = 60° − 30° = 30°']) },
-        { estado: { paso: 3 }, texto: 'Ese es el mayor φ: más cerca o más lejos, abarca menos.', ecuacion: junto([`a 1 m: ${fi} ≈ ${f(phiDe(1, A1, A2), 1)}°`]) },
+        { estado: { paso: 3 }, texto: 'Ese es el mayor φ: más cerca o más lejos, abarca menos.', ecuacion: junto(['a 1 m: ', fi, ` ≈ ${f(phiDe(1, A1, A2), 1)}°`]) },
       ],
     },
     regla: {

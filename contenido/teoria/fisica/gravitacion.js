@@ -259,8 +259,10 @@ function construirGr1(Kit) {
   const leyRazones = [{ frac: [Fn, Fr] }, ' = ', { frac: [sub(M, 'nueva'), sub(M, 'ref')] }, ' · ', { frac: [mn, mr] }, ' · ', { sup: [{ par: [{ frac: [sub(r, 'ref'), sub(r, 'nuevo')] }] }, '2'] }];
   const lit = (color, x) => q(color, numero(x));
   const cuadrado = (color, x) => ({ sup: [{ par: [lit(color, x)] }, '2'] });
-  const valor = (x, unidad, color) => q(color, `${numero(x)}${unidad ? ` ${unidad}` : ''}`);
-  const textoValor = (x, unidad, aprox) => `${aprox || !exacto(x) ? '≈ ' : ''}${numero(x)}${unidad ? ` ${unidad}` : ''}`;
+  // «1 vez», no «1 veces» (texto-crudo, 3 dic).
+  const uni1 = (x, unidad) => (unidad === 'veces' && numero(x) === '1' ? 'vez' : unidad);
+  const valor = (x, unidad, color) => q(color, `${numero(x)}${unidad ? ` ${uni1(x, unidad)}` : ''}`);
+  const textoValor = (x, unidad, aprox) => `${aprox || !exacto(x) ? '≈ ' : ''}${numero(x)}${unidad ? ` ${uni1(x, unidad)}` : ''}`;
   const factor = x => `${numero(x)} ${x === 1 ? 'vez' : 'veces'}`;
   const dm = c => c.gramos == null ? c.m : c.gramos / 1000;
   const dr = c => c.rKm == null ? c.r : c.rKm * 1000;

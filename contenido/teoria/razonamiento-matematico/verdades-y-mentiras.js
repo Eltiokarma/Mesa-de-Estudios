@@ -2205,7 +2205,7 @@
           if (k === c.mienten) return { id: 'c', texto: num(k), correcta: true };
           const { ciertas } = supK(c.gente, c.frases, k), cree = c.frases.some(x => x.f.k === k || x.f.alMenos === k);
           return { id: `k${k}`, texto: num(k), error: cree ? 'RMP151' : 'RMP72',
-            siFuera: `${cree ? 'Alguien lo dice, pero eso no basta. ' : ''}Con ${f0(k)} mintiendo saldrían ${plCiertas(ciertas.length)}, y harían falta ${f0(n - k)} veraces.` };
+            siFuera: `${cree ? 'Alguien lo dice, pero eso no basta. ' : ''}Con ${f0(k)} mintiendo saldrían ${plCiertas(ciertas.length)}, y ${n - k === 1 ? 'haría falta 1 veraz' : `harían falta ${f0(n - k)} veraces`}.` };
         });
         const quitar = ops.filter(o => !o.correcta);
         while (ops.length > 5) ops.splice(ops.indexOf(quitar.pop()), 1);

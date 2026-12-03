@@ -2344,7 +2344,7 @@
       ejemplos: ['La clavija de una rueda y su sombra en la pared.', 'Su radio es la amplitud del vaivén.', 'Una vuelta de la clavija es una oscilación de la sombra.'],
       ver: ['fase inicial'] },
     { termino: 'rapidez máxima', simbolo: 'v_máx', medida: 'm/s', formas: ['rapidez máxima'],
-      def: 'La mayor rapidez del vaivén, al pasar por el centro: v_máx = ω · A.',
+      def: 'La mayor rapidez del vaivén, la que lleva al pasar por el centro: vale ω · A.',
       simple: 'La rapidez más alta del vaivén, justo al pasar por el centro.',
       ejemplos: ['ω = 5 rad/s y A = 0,2 m: 1 m/s.', 'En los extremos la rapidez es cero.', 'Con el mismo ω, el doble de amplitud da el doble.'],
       ver: ['círculo de referencia'] },

@@ -521,7 +521,7 @@
     return { sentados, dePie, usadas, vacias: nb - usadas, ultima: sentados % k };
   }
   const textoReparto = (k, cosa, r) => (r.dePie ? `${k} por ${cosa}: ${f0(r.dePie)} de pie`
-    : r.ultima ? `${k} por ${cosa}: la última con ${r.ultima}` + (r.vacias ? `, ${r.vacias} vacías` : '')
+    : r.ultima ? `${k} por ${cosa}: la última con ${r.ultima}` + (r.vacias ? `, ${r.vacias} ${r.vacias === 1 ? 'vacía' : 'vacías'}` : '')
       : r.vacias ? `${k} por ${cosa}: ${plural(r.vacias, 'vacía', 'vacías')}` : `${k} por ${cosa}: todas llenas`);
   function dibujoJ2(v) {
     const P = 3 * v.x + 4, r2 = sentar(P, 4, v.x);
@@ -684,7 +684,7 @@
           dibujo: figReparto(c),
           pasos: [
             { tipo: 'pide', texto: pide === 'x' ? `Piden cuántas ${c.L.cosas} hay: x.` : `Piden cuántos ${c.L.gente} hay. Primero hallo x, las ${c.L.cosas}.` },
-            { tipo: 'datos', texto: `Primer reparto: ${c.a} por ${c.L.cosa} en las x ${c.L.cosas}, y ${c.s} de pie. Segundo: ${c.b} por ${c.L.cosa}, ${c.c ? `con ${c.v} vacías y la última con ${c.c}` : `con ${c.v} vacías`}.` },
+            { tipo: 'datos', texto: `Primer reparto: ${c.a} por ${c.L.cosa} en las x ${c.L.cosas}, y ${c.s} de pie. Segundo: ${c.b} por ${c.L.cosa}, ${c.c ? `con ${c.v} ${c.v === 1 ? 'vacía' : 'vacías'} y la última con ${c.c}` : `con ${c.v} ${c.v === 1 ? 'vacía' : 'vacías'}`}.` },
             { tipo: 'regla', texto: `Son los mismos ${c.L.gente}: escribo el total con cada reparto y los igualo. En el segundo se llenan x − ${usadas} ${c.L.cosas}${c.c ? ` y la última suma ${c.c}` : ''}.` },
             { tipo: 'cuentas', texto: 'Igualo y despejo x.', ecuacion: ecReparto(c, pide === 'x' ? [X, ' = ', F(f0(c.x))] : [X, ` = ${f0(c.x)}`, SEP, `${c.a} · ${f0(c.x)} + ${c.s} = `, F(f0(c.P))]),
               dibujo: bancasFig([{ rotulo: `${c.a} por ${c.L.cosa}: ${c.s} de pie`, bancas: c.x, por: c.a, sentados: c.a * c.x },
@@ -1943,7 +1943,7 @@
   function cuadTxt(c) {
     // r·n² ± r·m·n − m·G = 0, dividida entre r cuando se puede.
     const b = (c.mas ? -1 : 1) * c.m, k = c.m * c.G / c.rb;
-    return [X, `² ${b < 0 ? '−' : '+'} ${Math.abs(b)}`, X, ` − ${f0(k)} = 0`];
+    return [X, `² ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}`, X, ` − ${f0(k)} = 0`];   // con 1, «x² − x − 56», no «− 1x»
   }
   const otraRaiz = c => -(c.mas ? -c.m : c.m) - c.n;   // suma de raíces = −b
   function opcionesCantidad(c) {

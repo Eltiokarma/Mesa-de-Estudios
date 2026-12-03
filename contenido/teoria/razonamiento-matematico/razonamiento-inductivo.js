@@ -1887,13 +1887,13 @@
         return { pregunta: `Una sucesión empieza ${a}, ${b}. Desde el tercero, cada término es la cifra de las unidades del producto de los dos anteriores: ${s20.slice(0, 8).join(', ')}… ¿Cuál es el término ${f0(N)}?`,
           datos: [D_CICLO, D_RES, 'Cifra de las unidades: la última; la de 48 es 8.'],
           opciones: opcionesNum(bien, null, [
-            { id: 'sinpre', valor: sinPre, error: 'RMP26', siFuera: `Bien el ciclo de ${f0(C.largo)}, pero no descontaste los ${f0(C.pre)} términos de antes, que no se repiten.` },
+            { id: 'sinpre', valor: sinPre, error: 'RMP26', siFuera: `Bien el ciclo de ${f0(C.largo)}, pero no descontaste ${C.pre === 1 ? 'el término de antes, que no se repite' : `los ${f0(C.pre)} términos de antes, que no se repiten`}.` },
             { id: 'mas', valor: mas, error: 'RMP27', siFuera: `Contaste uno de más: ese es el término ${f0(N + 1)}.` },
             { id: 'primero', valor: s20[C.pre], error: 'RMP169', siFuera: 'Ese es el primero del ciclo; el residuo dice cuál toca.' },
             { id: 'menos', valor: s20[N - 2], error: 'RMP27', siFuera: `Contaste uno de menos: ese es el término ${f0(N - 1)}.` },
             { id: 'mas2', valor: s20[N + 1], error: 'RMP27', siFuera: `Contaste dos de más: ese es el término ${f0(N + 2)}.` },
           ]),
-          solucion: { texto: `Antes del ciclo van ${f0(C.pre)} términos; el ciclo tiene ${f0(C.largo)}. Descuento y divido.`, ecuacion: [`${f0(N)} − ${f0(C.pre)} = ${f0(N - C.pre)} = ${f0(C.largo)} × ${f0(Math.floor((N - C.pre) / C.largo))} + ${f0((N - C.pre) % C.largo)}`] } };
+          solucion: { texto: `Antes del ciclo ${C.pre === 1 ? 'va 1 término' : `van ${f0(C.pre)} términos`}; el ciclo tiene ${f0(C.largo)}. Descuento y divido.`, ecuacion: [`${f0(N)} − ${f0(C.pre)} = ${f0(N - C.pre)} = ${f0(C.largo)} × ${f0(Math.floor((N - C.pre) / C.largo))} + ${f0((N - C.pre) % C.largo)}`] } };
       },
     },
   };

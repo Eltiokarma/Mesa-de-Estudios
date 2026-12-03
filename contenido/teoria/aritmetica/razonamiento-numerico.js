@@ -209,7 +209,7 @@
       ],
       controles: [{ id: 'k', etiqueta: 'Cuyes', color: 'c-i', min: 0, max: J1_N, paso: 1, inicio: 0, unidad: '', decimales: 0 }],
       dibujo: v => ({ datos: { escena: 'corral', meta: `${J1_N} animales en el corral`, animales: { n: J1_N, k: v.k } }, estado: {} }),
-      lectura: v => [O(`${J1_N - v.k} gallinas`), ' y ', I(`${v.k} cuyes`), `: ${2 * (J1_N - v.k)} + ${4 * v.k} = ${patas1(v.k)}\u00a0patas`],
+      lectura: v => [O(`${J1_N - v.k} ${J1_N - v.k === 1 ? 'gallina' : 'gallinas'}`), ' y ', I(`${v.k} ${v.k === 1 ? 'cuy' : 'cuyes'}`), `: ${2 * (J1_N - v.k)} + ${4 * v.k} = ${patas1(v.k)}\u00a0patas`],
       minimo: 3,
     },
     predice: {
@@ -516,7 +516,7 @@
       ],
       controles: [{ id: 'k', etiqueta: 'Incorrectas', color: 'c-i', min: 0, max: J2_N, paso: 1, inicio: 0, unidad: '', decimales: 0 }],
       dibujo: v => ({ datos: { escena: 'cartilla', meta: `Simulacro de ${J2_N} preguntas`, marcas: marcas(J2_N, v.k), columnas: 10, nota: notaPQ(J2_P, J2_Q) }, estado: {} }),
-      lectura: v => [O(`${J2_N - v.k} correctas`), ' y ', I(`${v.k} incorrectas`), `: ${J2_P * (J2_N - v.k)} − ${v.k} = ${punt2(v.k)}\u00a0puntos`],
+      lectura: v => [O(`${J2_N - v.k} ${J2_N - v.k === 1 ? 'correcta' : 'correctas'}`), ' y ', I(`${v.k} ${v.k === 1 ? 'incorrecta' : 'incorrectas'}`), `: ${J2_P * (J2_N - v.k)} − ${v.k} = ${punt2(v.k)}\u00a0puntos`],
       minimo: 3,
     },
     predice: {

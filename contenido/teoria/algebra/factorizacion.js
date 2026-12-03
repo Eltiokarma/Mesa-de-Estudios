@@ -1237,7 +1237,7 @@
         { id: 'signo', texto: FO(sumaF(-q, -s)), error: 'TAL-ASPA-SIGNO', siFuera: 'Bien los extremos. Pero con esos signos el del medio cambia de signo.' },
         p !== 1 ? { id: 'cruce', texto: FO(sumaF(s, q)), error: 'TAL-ASPA-CRUCE', siFuera: 'Bien los números. Pero en otras filas el cruce no da el del medio.' } : null,
         { id: 'sinx', texto: FO(suma([[q + s, 0, 1]])), error: 'TAL-PIDE', siFuera: `Bien los términos con y. Pero cada factor también trae su término con x.` },
-        { id: 'prod', texto: FO(suma([[p, 1, 0], [q * s, 0, 1]])), error: 'TAL-PIDE', siFuera: `Bien el ${p}x. Pero se suman los dos factores enteros, no se multiplican sus números.` },
+        { id: 'prod', texto: FO(suma([[p, 1, 0], [q * s, 0, 1]])), error: 'TAL-PIDE', siFuera: `Bien el ${p === 1 ? '' : p}x. Pero se suman los dos factores enteros, no se multiplican sus números.` },
       ]),
       solucion: { texto: `${P} = ${fac2(1, q)}${fac2(p, s)}: en cruz, ${p === 1 ? '' : p}x · ${q < 0 ? `(${yT(q)})` : yT(q)} + x · ${s < 0 ? `(${yT(s)})` : yT(s)} = ${suma([[B, 1, 1]])}, el del medio.`, ecuacion: [`${fac2(1, q)} + ${fac2(p, s)} = `, FO(bien)] },
     };

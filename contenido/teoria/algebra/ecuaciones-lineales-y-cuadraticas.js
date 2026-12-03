@@ -273,7 +273,7 @@
     } else if (v.tipo === 'parentesis') {
       pasos.push({ tipo: 'datos', texto: `Hay un paréntesis a cada lado: ${v.a} multiplica a x + ${v.p}, y ${v.cc === 1 ? `x − ${v.s0} no tiene número delante` : `${v.cc} multiplica a x − ${v.s0}`}.` },
         { tipo: 'regla', texto: 'Quito los paréntesis multiplicando cada término. Después junto las x en un lado y los números en el otro.' },
-        { tipo: 'cuentas', texto: 'Sin paréntesis, y con todo junto:', ecuacion: [`${mon(v.a)} + ${v.a * v.p} = ${mon(v.cc)} + ${f(v.d - v.cc * v.s0)}  ⇒  ${mon(v.a - v.cc)} = ${f((v.a - v.cc) * v.x0)}  ⇒  `, X(`x = ${f(v.x0)}`)] },
+        { tipo: 'cuentas', texto: 'Sin paréntesis, y con todo junto:', ecuacion: [`${mon(v.a)} ${v.a * v.p < 0 ? '−' : '+'} ${f(Math.abs(v.a * v.p))} = ${mon(v.cc)} ${v.d - v.cc * v.s0 < 0 ? '−' : '+'} ${f(Math.abs(v.d - v.cc * v.s0))}  ⇒  ${mon(v.a - v.cc)} = ${f((v.a - v.cc) * v.x0)}  ⇒  `, X(`x = ${f(v.x0)}`)] },
         { tipo: 'sentido', texto: `Con x = ${v.x0}: ${v.a} · ${v.x0 + v.p} = ${v.a * (v.x0 + v.p)} y ${v.cc} · ${f(v.x0 - v.s0)} + ${v.d} = ${v.cc * (v.x0 - v.s0) + v.d}. Cuadra.` });
       respuesta = [X(`x = ${f(v.x0)}`)];
     } else if (v.tipo === 'fracciones') {

@@ -855,7 +855,7 @@
       dibujo: v => ({ datos: puestoS(v, escalaS()), estado: {} }),
       lectura: v => {
         const ra = v.a % 7, rb = v.b % 7, t = ra + rb;
-        return t < 7 ? [sob(ra), ' + ', sob(rb), ' = ', sob(t), ': el total deja ', sob(t), ' sueltos']
+        return t < 7 ? [sob(ra), ' + ', sob(rb), ' = ', sob(t), ': el total deja ', sob(t), t === 1 ? ' suelto' : ' sueltos']
           : [sob(ra), ' + ', sob(rb), ` = ${t} = `, bas(7), ' + ', sob(t - 7), ': deja ', sob(t - 7)];
       },
       minimo: 3,

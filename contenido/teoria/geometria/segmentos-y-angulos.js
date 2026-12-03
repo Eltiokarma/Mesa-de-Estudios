@@ -1565,7 +1565,7 @@
       datos: [D_VUELTA, D_RELOJ],
       dibujo: esc(reloj1(h, { arco: { texto: '?', corto: true }, O: false })),
       opciones: ops,
-      solucion: { texto: `Por el lado corto hay ${esp} espacios de 360° ÷ 12 = 30°.`, ecuacion: junto(`${esp} × 30° = ${bien}°`) },
+      solucion: { texto: `Por el lado corto hay ${esp} ${esp === 1 ? 'espacio' : 'espacios'} de 360° ÷ 12 = 30°.`, ecuacion: junto(`${esp} × 30° = ${bien}°`) },
     };
   }
   // Tipo 2: dos consecutivos con x; se pide uno de los ángulos.

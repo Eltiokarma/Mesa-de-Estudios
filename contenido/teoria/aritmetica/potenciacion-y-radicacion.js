@@ -954,7 +954,7 @@
       datos: [D3.raiz, D3.exceso],
       opciones: opciones(re_, [
         { id: 'sobran', valor: rr, error: 'AT-CAMBIA', siFuera: `${rr} son los que sobran sobre ${k}² = ${ent(k * k)}. Lo que falta es lo que le queda a ${ent(N)} para llegar a ${ent((k + 1) ** 2)}.` },
-        { id: 'borde', valor: 2 * k + 1, error: 'AT-BORDE', siFuera: `${2 * k + 1} es todo el borde de la bandeja siguiente, pero ya hay ${rr} caramelos puestos en él.` },
+        { id: 'borde', valor: 2 * k + 1, error: 'AT-BORDE', siFuera: `${2 * k + 1} es todo el borde de la bandeja siguiente, pero ya ${rr === 1 ? 'hay 1 caramelo puesto' : `hay ${rr} caramelos puestos`} en él.` },
         { id: 'cuadrado', valor: (k + 1) ** 2, error: 'AT-DA-EL-CUADRADO', siFuera: `${ent((k + 1) ** 2)} es lo que lleva toda la bandeja de ${k + 1} × ${k + 1}, no lo que falta para armarla.` },
       ], ent),
       solucion: { texto: `La mayor bandeja es de ${k} × ${k} y la siguiente, de ${k + 1} × ${k + 1}: faltan los que separan a ${ent(N)} de ${k + 1}².`, ecuacion: [`rₑ = ${k + 1}² − ${ent(N)} = ${ent((k + 1) ** 2)} − ${ent(N)} = ${re_}`] },
@@ -1698,7 +1698,7 @@
       opciones: opciones(t, [
         { id: 'sinuno', valor: t - 1, error: 'AT-SIN-MAS-UNO', siFuera: `Las bases van de ${k1} a ${k2}, bien, pero la resta deja fuera una de ellas: se cuentan ${k2} − ${k1} + 1.` },
         { id: 'desde1', valor: k2, error: 'AT-DESDE-UNO', siFuera: `${k2} cuenta también los de menos cifras, desde 1${n === 2 ? '²' : '³'}, y esos no van.` },
-        { id: 'extremo', valor: t + 1, error: 'AT-EXTREMO', siFuera: `${k1 - 1}${n === 2 ? '²' : '³'} = ${ent((k1 - 1) ** n)} tiene ${c - 1} cifras: no entra.` },
+        { id: 'extremo', valor: t + 1, error: 'AT-EXTREMO', siFuera: `${k1 - 1}${n === 2 ? '²' : '³'} = ${ent((k1 - 1) ** n)} tiene ${c - 1} ${c - 1 === 1 ? 'cifra' : 'cifras'}: no entra.` },
       ]),
       solucion: { texto: `El primero es ${k1}${n === 2 ? '²' : '³'} = ${ent(k1 ** n)} y el último, ${k2}${n === 2 ? '²' : '³'} = ${ent(k2 ** n)}: las bases van de ${k1} a ${k2}.`, ecuacion: [`${k2} − ${k1} + 1 = ${t}`] },
     };

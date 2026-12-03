@@ -191,7 +191,7 @@
   function distColor(cs) {
     const sing = nom(cs.c, 1), plu = nom(cs.c, 2);
     return [
-      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, las ${f0(cs.k)} primeras serían ${plu}. La certeza pide que alcance con la peor suerte.` },
+      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, ${(cs.k) === 1 ? 'la primera ya bastaría' : `las ${f0(cs.k)} primeras serían ${plu}`}. La certeza pide que alcance con la peor suerte.` },
       { id: 'sin1', valor: cs.bien - 1, error: 'RMP34', siFuera: `Armaste bien el peor caso: ${f0(cs.bien - 1)} sin cumplir. Falta la siguiente, la ${sing} que obliga.` },
       { id: 'solo', valor: cs.n, error: 'RMP30', siFuera: `${f0(cs.n)} son todas las ${plu}, pero nada las obliga a salir primero: antes caben las ${f0(cs.O)} que no sirven.` },
       { id: 'todo', valor: cs.T, error: 'RMP152', siFuera: `Sacar las ${f0(cs.T)} asegura la meta, pero sobran: basta lo que no sirve y ${f0(cs.k)} ${plu}.` },
@@ -580,7 +580,7 @@
   function distMismo(cs) {
     const nc = cs.urna.length, todos = (cs.k - 1) * nc + 1;
     return [
-      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, las ${f0(cs.k)} primeras serían del mismo color. La certeza pide la peor suerte.` },
+      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, ${(cs.k) === 1 ? 'la primera ya bastaría' : `las ${f0(cs.k)} primeras serían del mismo color`}. La certeza pide la peor suerte.` },
       { id: 'sin1', valor: cs.peorN, error: 'RMP34', siFuera: `Armaste bien el peor caso: ${f0(cs.peorN)} sin ${f0(cs.k)} iguales. Falta la siguiente, la que obliga.` },
       { id: 'escaso', valor: todos, error: 'RMP33', siFuera: `Diste ${f0(cs.k - 1)} a cada color, pero un color con menos bolitas solo aporta las que tiene.` },
       { id: 'cada', valor: cs.k * nc, error: 'RMP153', siFuera: `${f0(cs.k * nc)} es ${f0(cs.k)} de cada color; la meta pide ${f0(cs.k)} de uno solo.` },
@@ -907,7 +907,7 @@
   function distCada(cs) {
     const mx = Math.max(...cs.topes);
     return [
-      { id: 'suerte', valor: cs.urna.length, error: 'RM6', siFuera: `Con buena suerte, las ${f0(cs.urna.length)} primeras serían de colores distintos. La certeza pide la peor suerte.` },
+      { id: 'suerte', valor: cs.urna.length, error: 'RM6', siFuera: `Con buena suerte, ${(cs.urna.length) === 1 ? 'la primera ya bastaría' : `las ${f0(cs.urna.length)} primeras serían de colores distintos`}. La certeza pide la peor suerte.` },
       { id: 'sin1', valor: cs.bien - 1, error: 'RMP34', siFuera: `Armaste bien el peor caso: ${f0(cs.bien - 1)} sin el color que falta. Falta la que obliga.` },
       { id: 'uno', valor: mx + 1, error: 'RMP31', siFuera: `Agotaste un solo color, ${f0(mx)} bolitas; la peor suerte agota también el siguiente más grande.` },
       { id: 'todo', valor: cs.T, error: 'RMP152', siFuera: `Sacar las ${f0(cs.T)} asegura los colores, pero sobran: el color más escaso no hace falta entero.` },
@@ -1104,7 +1104,7 @@
         }
         if (tipo === 3) {
           const cs = casoDosColores(r), A = cs.urna[cs.a][0], B = cs.urna[cs.b][0], meta = `Meta: ${cant(A, cs.k)} y ${cant(B, cs.k)}`;
-          const d = [{ id: 'suerte', valor: 2 * cs.k, error: 'RM6', siFuera: `Con buena suerte, las ${f0(2 * cs.k)} primeras serían justo las pedidas. La certeza pide la peor suerte.` },
+          const d = [{ id: 'suerte', valor: 2 * cs.k, error: 'RM6', siFuera: `Con buena suerte, ${(2 * cs.k) === 1 ? 'la primera ya bastaría' : `las ${f0(2 * cs.k)} primeras serían justo las pedidas`}. La certeza pide la peor suerte.` },
             { id: 'sin1', valor: cs.bien - 1, error: 'RMP34', siFuera: `Armaste bien el peor caso: ${f0(cs.bien - 1)} sin cumplir. Falta la que obliga.` },
             { id: 'chico', valor: cs.otros + cs.mn + cs.k, error: 'RMP31', siFuera: `Agotaste el color pedido que menos hay; la peor suerte agota el que más hay: ${f0(cs.mx)}.` },
             { id: 'todo', valor: cs.T, error: 'RMP152', siFuera: `Sacar las ${f0(cs.T)} asegura la meta, pero sobran.` }];
@@ -1260,7 +1260,7 @@
   }
   function distCond(cs, c) {
     return [
-      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, las ${f0(cs.k)} primeras serían ${c.nombre[1]}. La certeza pide la peor suerte.` },
+      { id: 'suerte', valor: cs.k, error: 'RM6', siFuera: `Con buena suerte, ${(cs.k) === 1 ? 'la primera ya bastaría' : `las ${f0(cs.k)} primeras serían ${c.nombre[1]}`}. La certeza pide la peor suerte.` },
       { id: 'sirven', valor: cs.si.length + cs.k, error: 'RMP32', siFuera: `Contaste las que cumplen, ${f0(cs.si.length)}; pero las que salen primero son las que no cumplen, ${f0(cs.no.length)}.` },
       { id: 'sin1', valor: cs.bien - 1, error: 'RMP34', siFuera: `Armaste bien el peor caso: ${f0(cs.bien - 1)} sin cumplir. Falta la que obliga.` },
       { id: 'todo', valor: cs.nums.length, error: 'RMP152', siFuera: `Sacar las ${f0(cs.nums.length)} asegura la meta, pero sobran.` },
@@ -2347,7 +2347,7 @@
     consigna: 'Cambia cuántas llaves y candados hay. La cuadrícula muestra el peor caso: cada llave falla en todos menos el último.',
     controles: [{ id: 'n', etiqueta: 'Llaves y candados', min: 2, max: 7, paso: 1, inicio: 3, decimales: 0 }],
     dibujo: val => { const L = peorLlaves(val.n); return { datos: { escena: 'llaves', llaves: val.n, filas: L.filas, totales: val.n <= 5 ? L.pruebas.map(t => pl(t, PRU)) : undefined }, estado: {} }; },
-    lectura: val => [`Peor caso: ${sumaBaja(val.n)} = ${f0(suma(peorLlaves(val.n).pruebas))} pruebas`],
+    lectura: val => { const t = suma(peorLlaves(val.n).pruebas); return [`Peor caso: ${sumaBaja(val.n)} = ${f0(t)} ${t === 1 ? 'prueba' : 'pruebas'}`]; },
     invitaciones: [
       { texto: 'Busca cuántas llaves hacen falta para que el peor caso pase de 20 pruebas.', logrado: val => suma(peorLlaves(val.n).pruebas) > 20 && suma(peorLlaves(val.n - 1).pruebas) <= 20,
         bien: 'Con 7 llaves: 6 + 5 + 4 + 3 + 2 + 1 = 21.' },

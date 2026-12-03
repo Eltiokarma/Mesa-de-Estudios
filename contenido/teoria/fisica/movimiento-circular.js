@@ -1013,7 +1013,7 @@
         { id: 't', etiqueta: 'Cronómetro, t', color: 'c-i', min: 0, max: 60, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 6, modo: 'repite' } },
       ],
       dibujo: juegoB2,
-      lectura: val => ['Una vuelta cada ', pt(`${f(val.T, 0)} s`), `: ${f(60 / val.T)} vueltas por minuto`],
+      lectura: val => ['Una vuelta cada ', pt(`${f(val.T, 0)} s`), `: ${f(60 / val.T)} ${60 / val.T === 1 ? 'vuelta' : 'vueltas'} por minuto`],
       resumen: { T: 30, t: 40 },
       minimo: 3,
     },
@@ -1130,7 +1130,7 @@
               { id: 'sin-2pi', texto: `${f(rpm / 60)} rad/s`, error: 'MC-W-SIN-2PI', siFuera: 'Las vueltas por segundo están bien, pero ω cuenta radianes, no vueltas. Cada vuelta son 2π rad, así que falta multiplicar por 2π.' },
               { id: 'sin-2', texto: `${enPi(rpm / 60)} rad/s`, error: 'MC-W-PI', siFuera: 'Las vueltas por segundo están bien, pero cada vuelta son 2π rad. Con π contaste media vuelta por cada vuelta.' },
             ], n => `${enPi(n)} rad/s`),
-            solucion: { texto: `${rpm} vueltas en 60 s son ${f(rpm / 60)} vueltas por segundo. Cada vuelta son 2π rad, así que se multiplica por 2π.`, ecuacion: [Mw, ` = 2π · ${f(rpm / 60)} = `, pv(`${enPi(kk)} rad/s`)] },
+            solucion: { texto: `${rpm} vueltas en 60 s son ${f(rpm / 60)} ${rpm === 60 ? 'vuelta' : 'vueltas'} por segundo. Cada vuelta son 2π rad, así que se multiplica por 2π.`, ecuacion: [Mw, ` = 2π · ${f(rpm / 60)} = `, pv(`${enPi(kk)} rad/s`)] },
           };
         }
         // Nivel examen: las vueltas en minutos, y ω en rad/s (unidades mezcladas).
@@ -2436,7 +2436,7 @@
       alternativas: ['12 m/s²', '9 m/s²', '21 m/s²', '20 m/s²', '15 m/s²'],
       datos: [D6.ac, D6.ang, D6.notables, D6.a],
       solucion: [
-        { texto: 'Con la rapidez y el radio sale la centrípeta; con tan 53° = 4/3, que es a_c entre a_T, sale la tangencial:', ecuacion: [Mac, ' = ', { frac: [cuad(pv('6')), '3'] }, ' = ', pa('12 m/s²'), ';   ', { frac: [pa('12'), MaT] }, ' = ', { frac: ['4', '3'] }, '   →   ', MaT, ' = ', pa('9 m/s²')] },
+        { texto: sx('Con la rapidez y el radio sale la centrípeta; con tan 53° = 4/3, que es a_c entre a_T, sale la tangencial:'), ecuacion: [Mac, ' = ', { frac: [cuad(pv('6')), '3'] }, ' = ', pa('12 m/s²'), ';   ', { frac: [pa('12'), MaT] }, ' = ', { frac: ['4', '3'] }, '   →   ', MaT, ' = ', pa('9 m/s²')] },
         { texto: 'Las dos partes son perpendiculares, así que la total sale con Pitágoras:', ecuacion: [Ma, ' = ', { raiz: [cuad(pa('9')), ' + ', cuad(pa('12'))] }, ' = ', pa('15 m/s²')] },
         { texto: ['La ', neg('A'), ...sx(' da solo a_c y la '), neg('B'), ...sx(', solo a_T: falta juntarlas. La '), neg('C'), ' las suma, pero son perpendiculares. La ', neg('D'), ' usa tan 53° al revés, como 3/4.'] },
       ],
@@ -2630,7 +2630,7 @@
             { id: 'inv', valor: at / ra, error: 'AN-INV', siFuera: 'Usaste el radio y la tangencial, pero al revés: t² es el radio entre la tangencial. Después, además, falta sacar la raíz.' },
             { id: 'dos-r', valor: Math.sqrt(2 * ra / at), error: 'MC-SIN-MEDIO', siFuera: 'Ese tiempo saldría con 2r. La centrípeta es v² entre r, sin el 2; el 2 aparece en otras ecuaciones, no en esta.' },
           ], n => `${f(n)} s`),
-          solucion: { texto: `Desde el reposo, a los t s va a ${at}t m/s. Su centrípeta, (${at}t)² ÷ ${ra}, se iguala a la tangencial, ${at}, y se despeja t.`, ecuacion: [Mt2, ' = ', { frac: [`${ra}`, `${at}`] }, '   →   ', Mt, ' = ', pt(`${f(t)} s`)] },
+          solucion: { texto: `Desde el reposo, a los t s va a ${at === 1 ? '' : at}t m/s. Su centrípeta, ${at === 1 ? 't' : `(${at}t)`}² ÷ ${ra}, se iguala a la tangencial, ${at}, y se despeja t.`, ecuacion: [Mt2, ' = ', { frac: [`${ra}`, `${at}`] }, '   →   ', Mt, ' = ', pt(`${f(t)} s`)] },
         };
       },
     },

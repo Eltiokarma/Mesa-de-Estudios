@@ -1074,7 +1074,7 @@
       ],
       controles: [{ id: 'n', etiqueta: 'Pisos (n)', color: 'c-h', min: 1, max: 7, paso: 1, inicio: 3, unidad: '', decimales: 0 }],
       dibujo: v => pir(v.n),
-      lectura: v => [S_(v.n), ' = ', Array.from({ length: v.n }, (_, i) => (i + 1) ** 2).join(' + '), ' = ', su(S2(v.n)), ' cubitos'],
+      lectura: v => [S_(v.n), ' = ', Array.from({ length: v.n }, (_, i) => (i + 1) ** 2).join(' + '), ' = ', su(S2(v.n)), S2(v.n) === 1 ? ' cubito' : ' cubitos'],
       minimo: 3,
     },
     predice: {
@@ -1232,7 +1232,7 @@
   function casoPeriodos(r) {
     const H = r.de([15, 20, 30, 40]), m = r.ent(3, 8), P = r.de([50, 100, 200, 300, 500]), T = H * m;
     if (H === 20 && m === 6 && P === 100) return null;
-    const horas = T % 60 === 0 ? `${T / 60} horas` : `${T} minutos`;
+    const horas = T % 60 === 0 ? `${T / 60} ${T === 60 ? 'hora' : 'horas'}` : `${T} minutos`;
     return {
       pregunta: [`Una colonia de bacterias se duplica cada ${H} minutos. Si empieza con ${P}, ¿cuántas habrá después de ${horas}?`],
       datos: T % 60 === 0 ? [D5.termino, '1 hora = 60 minutos'] : [D5.termino],
@@ -1586,7 +1586,7 @@
         { id: 'sin2', valor: p + (k - 1) * q + e * (k - 1) * (k - 2), error: 'AT-SIN-MITAD', siFuera: `Falta dividir entre 2 el último tramo: δ(n − 1)(n − 2) ÷ 2.` },
         { id: 'lineal', valor: t[3] + (k - 4) * (t[3] - t[2]), error: 'AT-LINEAL', siFuera: 'Repetir el último aumento supone que ya no crece; aquí crece siempre lo mismo.' },
       ], x => ent(x)),
-      solucion: { texto: `d = ${ent(t[1])} − ${ent(t[0])} = ${q} y los aumentos crecen δ = ${e}.`, ecuacion: [A(k), ` = ${ent(p)} ${conSigno((k - 1) * q)} + ${e} × ${k - 1} × ${k - 2} ÷ 2 = `, te(an)] },
+      solucion: { texto: `d = ${ent(t[1])} − ${t[0] < 0 ? `(${ent(t[0])})` : ent(t[0])} = ${ent(q)} y los aumentos crecen δ = ${e}.`, ecuacion: [A(k), ` = ${ent(p)} ${conSigno((k - 1) * q)} + ${e} × ${k - 1} × ${k - 2} ÷ 2 = `, te(an)] },
     };
   }
   function casoSuma2o(r) {
@@ -2306,7 +2306,7 @@
         { id: 'cubo', etiqueta: 'Cubo n³', opciones: [{ valor: 0, texto: 'Sin cubo' }, { valor: 1, texto: 'Con el cubo' }] },
       ],
       dibujo: v => ({ datos: piramideLab(v), estado: {} }),
-      lectura: v => [S_(v.n), ' = ', su(S2(v.n)), ' cubitos', v.cubo === 1 ? ` de ${v.n ** 3} del cubo` : ''],
+      lectura: v => [S_(v.n), ' = ', su(S2(v.n)), S2(v.n) === 1 ? ' cubito' : ' cubitos', v.cubo === 1 ? ` de ${v.n ** 3} del cubo` : ''],
       invitaciones: [
         { texto: 'Arma una pirámide de 140 cubitos.',
           logrado: v => S2(v.n) === 140,

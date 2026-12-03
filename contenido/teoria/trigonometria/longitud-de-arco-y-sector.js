@@ -50,6 +50,8 @@
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
+  // Un número que acompaña a π, sin escribir el 1 (texto-crudo: «1π m» → «π m»).
+  const fpi = (x, d = 2) => (f(x, d) === '1' ? 'π' : `${f(x, d)}π`);
   const fg = (x, d = 2) => f(x, d).replace(/\s/g, '');
   // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros (como en «Ángulo trigonométrico»).
   const SEP = '   ·   ', FL = '   →   ';
@@ -502,7 +504,7 @@
         { id: 'grados', valor: Math.round(sV / g * 1000) / 1000, error: 'TR4', siFuera: `Dividir el arco entre el ángulo está bien, con θ en radianes: ${g}° son ${piTxt(g)} rad.` },
         { id: 'diam', valor: 2 * rv, error: 'ARCO-DIAM', siFuera: `Pasar ${g}° a ${piTxt(g)} rad está bien; pero eso es el diámetro: dos radios.` },
         { id: 'por', valor: Math.round(sV * g * RAD * 100) / 100, error: 'ARCO-POR', siFuera: `Pasar a ${piTxt(g)} rad está bien; pero el radio es el arco entre el ángulo, no por él.` },
-        { id: 'sinpi', valor: `${f(rv)}π`, error: 'RAD-SIN-PI', siFuera: `Dividir entre ${g}/180 está bien; falta π: ${g}° son ${piTxt(g)} rad.` },
+        { id: 'sinpi', valor: `${fpi(rv)}`, error: 'RAD-SIN-PI', siFuera: `Dividir entre ${g}/180 está bien; falta π: ${g}° son ${piTxt(g)} rad.` },
       ], v => `${typeof v === 'string' ? v : f(v, 3)} cm`),
       solucion: { texto: `${g}° son ${piTxt(g)} rad. El radio es el arco entre el ángulo.`, ecuacion: junto([r, ' = ', { frac: [dI(sT), dH(piTxt(g))] }, ' = ', dO(`${rv} cm`)]) },
     };
@@ -1515,30 +1517,30 @@
   function casoAvance(rr) {
     let rv, n0;
     do { rv = rr.uno([0.2, 0.25, 0.3, 0.35, 0.4, 0.5]); n0 = rr.uno([3, 4, 5, 6, 8, 10, 12, 15, 20]); } while (rv === 0.3 && n0 === 8);   // el ejemplo 5
-    const dT = `${f(2 * rv * n0)}π m`;
+    const dT = `${fpi(2 * rv * n0)} m`;
     if (rr.ent(0, 1)) {
       return {
         pregunta: ['Una rueda de ', dO(`${f(rv)} m`), ' de radio da ', dF(`${n0} vueltas`), ' rodando sin deslizar. ¿Cuánto avanza su centro?'],
         datos: [D4.vueltas],
         opciones: opciones(dT, [
-          { id: 'medio', valor: `${f(rv * n0)}π m`, error: 'VUEL-DIAMETRO', siFuera: `Vueltas por borde es la idea; pero el borde mide 2π · ${f(rv)}, no π · ${f(rv)}.` },
+          { id: 'medio', valor: `${fpi(rv * n0)} m`, error: 'VUEL-DIAMETRO', siFuera: `Vueltas por borde es la idea; pero el borde mide 2π · ${f(rv)}, no π · ${f(rv)}.` },
           { id: 'sinpi', valor: `${f(2 * rv * n0)} m`, error: 'VUEL-SIN-PI', siFuera: 'Vueltas por borde es la idea; pero el borde mide 2π · r: falta π.' },
           { id: 'radio', valor: `${f(rv * n0)} m`, error: 'VUEL-RADIO', siFuera: 'Multiplicar por las vueltas va bien; pero cada vuelta avanza el borde entero, no un radio.' },
-          { id: 'diam', valor: `${f(4 * rv * n0)}π m`, error: 'VUEL-DIAMETRO', siFuera: 'Vueltas por borde es la idea; pero en 2π · r va el radio, no el diámetro.' },
+          { id: 'diam', valor: `${fpi(4 * rv * n0)} m`, error: 'VUEL-DIAMETRO', siFuera: 'Vueltas por borde es la idea; pero en 2π · r va el radio, no el diámetro.' },
         ], v => v),
-        solucion: { texto: `Cada vuelta avanza el borde, 2π · ${f(rv)} = ${f(2 * rv)}π m.`, ecuacion: junto([dd, ` = ${n0} · 2π · `, dO(f(rv)), ' = ', dI(dT)]) },
+        solucion: { texto: `Cada vuelta avanza el borde, 2π · ${f(rv)} = ${fpi(2 * rv)} m.`, ecuacion: junto([dd, ` = ${n0} · 2π · `, dO(f(rv)), ' = ', dI(dT)]) },
       };
     }
     return {
       pregunta: ['Una rueda da ', dF(`${n0} vueltas`), ' sin deslizar, y su centro avanza ', dI(dT), '. ¿Cuánto mide su radio?'],
       datos: [D4.vueltas],
       opciones: opciones(rv, [
-        { id: 'diam', valor: 2 * rv, error: 'VUEL-DIAMETRO', siFuera: `Dividir entre ${n0} vueltas va bien; pero ${f(2 * rv)}π es 2π · r: falta dividir entre 2.` },
+        { id: 'diam', valor: 2 * rv, error: 'VUEL-DIAMETRO', siFuera: `Dividir entre ${n0} vueltas va bien; pero ${fpi(2 * rv)} es 2π · r: falta dividir entre 2.` },
         { id: 'medio', valor: rv / 2, error: 'VUEL-DIAMETRO', siFuera: 'Dividir entre las vueltas va bien; pero cada vuelta es 2π · r, no 4π · r.' },
         { id: 'sinvueltas', valor: rv * n0, error: 'VUEL-UNA-RUEDA', siFuera: `Dividir entre 2π está bien; falta repartir entre las ${n0} vueltas.` },
         { id: 'pi', valor: Math.round(rv * PI * 1000) / 1000, error: 'VUEL-SIN-PI', siFuera: 'Repartir entre las vueltas va bien; pero π se cancela: también se divide entre π.' },
       ], v => `${f(v, 3)} m`),
-      solucion: { texto: `Cada vuelta avanzó ${dT.replace(' m', '')} ÷ ${n0} = ${f(2 * rv)}π m, que es 2π · r.`, ecuacion: junto([r, ' = ', { frac: [dI(`${f(2 * rv)}π`), '2π'] }, ' = ', dO(`${f(rv)} m`)]) },
+      solucion: { texto: `Cada vuelta avanzó ${dT.replace(' m', '')} ÷ ${n0} = ${fpi(2 * rv)} m, que es 2π · r.`, ecuacion: junto([r, ' = ', { frac: [dI(`${fpi(2 * rv)}`), '2π'] }, ' = ', dO(`${f(rv)} m`)]) },
     };
   }
   // Tipo 1: una rueda que rueda alrededor de otra fija, por fuera o por dentro.
@@ -1563,18 +1565,18 @@
     let a, b, D;
     do { [a, b] = rr.uno([[0.3, 0.6], [0.4, 0.6], [0.4, 0.8], [0.5, 1], [0.2, 0.3]]); D = rr.uno([5, 10, 15, 20]); } while (a === 0.4 && b === 0.6 && D === 10);   // el ejemplo del tractor
     const q = a * b / (b - a);
-    const dT = `${f(2 * q * D)}π m`;
+    const dT = `${fpi(2 * q * D)} m`;
     return {
       // Un tractor (cierre, 19 nov): un carro no tiene las ruedas de atrás de 1 m de radio.
       pregunta: ['Las ruedas de adelante de un tractor tienen ', dO(`${f(a)} m`), ' de radio y las de atrás, ', dO(`${f(b)} m`), '. En un tramo, cada rueda de adelante da ', dF(`${D} vueltas`), ' más que cada una de atrás. ¿Cuánto avanzó el tractor?'],
       datos: [D4.vueltas],
       opciones: opciones(dT, [
-        { id: 'resta', valor: `${f(2 * D * (b - a))}π m`, error: 'VUEL-RESTA-RADIOS', siFuera: `Usar las ${D} vueltas de diferencia va bien; pero no se restan los radios: se restan las vueltas.` },
-        { id: 'una', valor: `${f(2 * D * a)}π m`, error: 'VUEL-UNA-RUEDA', siFuera: `La rueda de adelante no da solo ${D} vueltas: da ${D} más que la de atrás.` },
-        { id: 'medio', valor: `${f(q * D)}π m`, error: 'VUEL-DIAMETRO', siFuera: 'El planteo con la diferencia de vueltas va bien; pero cada vuelta es 2π · r, no π · r.' },
-        { id: 'diam', valor: `${f(4 * q * D)}π m`, error: 'VUEL-DIAMETRO', siFuera: 'El planteo va bien; pero en 2π · r va el radio de cada rueda, no su diámetro.' },
+        { id: 'resta', valor: `${fpi(2 * D * (b - a))} m`, error: 'VUEL-RESTA-RADIOS', siFuera: `Usar las ${D} vueltas de diferencia va bien; pero no se restan los radios: se restan las vueltas.` },
+        { id: 'una', valor: `${fpi(2 * D * a)} m`, error: 'VUEL-UNA-RUEDA', siFuera: `La rueda de adelante no da solo ${D} vueltas: da ${D} más que la de atrás.` },
+        { id: 'medio', valor: `${fpi(q * D)} m`, error: 'VUEL-DIAMETRO', siFuera: 'El planteo con la diferencia de vueltas va bien; pero cada vuelta es 2π · r, no π · r.' },
+        { id: 'diam', valor: `${fpi(4 * q * D)} m`, error: 'VUEL-DIAMETRO', siFuera: 'El planteo va bien; pero en 2π · r va el radio de cada rueda, no su diámetro.' },
       ], v => v),
-      solucion: { texto: `Las dos avanzan lo mismo, d; las de adelante dan ${D} vueltas más.`, ecuacion: junto([{ frac: [dd, `${f(2 * a)}π`] }, ' − ', { frac: [dd, `${f(2 * b)}π`] }, ` = ${D}`, FL, dd, ' = ', dI(dT)]) },
+      solucion: { texto: `Las dos avanzan lo mismo, d; las de adelante dan ${D} vueltas más.`, ecuacion: junto([{ frac: [dd, `${fpi(2 * a)}`] }, ' − ', { frac: [dd, `${fpi(2 * b)}`] }, ` = ${D}`, FL, dd, ' = ', dI(dT)]) },
     };
   }
 
@@ -1616,8 +1618,8 @@
         { id: 'n', etiqueta: 'n, vueltas que da la rueda', color: 'c-f', min: 0.25, max: 1.5, paso: 0.25, inicio: 0.5, decimales: 2 },
       ],
       // El número que acompaña a π va exacto (0,175π, no 0,18π: auditoría del cierre, 19 nov).
-      dibujo: val => ({ datos: ruedaD(val.r, val.n, { r: `r = ${f(val.r)} m`, d: `d = ${f(val.n * 2 * val.r, 3)}π m` }), estado: {} }),
-      lectura: val => jN([`${vueltasT(val.n)}, de ${f(2 * val.r)}π m cada una: `, dd, ` = ${f(val.n * 2 * val.r, 3)}π m`]),
+      dibujo: val => ({ datos: ruedaD(val.r, val.n, { r: `r = ${f(val.r)} m`, d: `d = ${fpi(val.n * 2 * val.r, 3)} m` }), estado: {} }),
+      lectura: val => jN([`${vueltasT(val.n)}, de ${fpi(2 * val.r)} m cada una: `, dd, ` = ${fpi(val.n * 2 * val.r, 3)} m`]),
       minimo: 3,
     },
     predice: {
@@ -1660,7 +1662,7 @@
     resuelve: {
       pieza: OB,
       generar(sem) {
-        const rr = azar(sem + 900), rv = rr.uno([0.2, 0.25, 0.3, 0.4, 0.5]), n0 = rr.uno([5, 8, 10, 12, 15, 20, 25]), dT = `${f(2 * rv * n0)}π m`;
+        const rr = azar(sem + 900), rv = rr.uno([0.2, 0.25, 0.3, 0.4, 0.5]), n0 = rr.uno([5, 8, 10, 12, 15, 20, 25]), dT = `${fpi(2 * rv * n0)} m`;
         const cosa = rr.uno(['la rueda de un triciclo', 'la rueda de una carretilla', 'la llanta de una bicicleta']);
         return {
           enunciado: [`${cap(cosa)} tiene `, dO(`${f(rv)} m`), ' de radio y avanza ', dI(dT), ' sin deslizar. ¿Cuántas vueltas da?'],
@@ -1670,8 +1672,8 @@
             { tipo: 'pide', texto: ['Piden el número de vueltas ', nv, '.'] },
             { tipo: 'datos', texto: ['El radio es ', r, ` = ${f(rv)} m y lo que avanza el centro, `, dd, ` = ${dT}.`] },
             { tipo: 'regla', texto: 'Sin deslizar, cada vuelta avanza el largo del borde, 2πr. Las vueltas: cuántos bordes caben en el camino.', ecuacion: junto([nv, ' = ', { frac: [dd, ['2π', r]] }]) },
-            { tipo: 'cuentas', texto: `Una vuelta avanza 2π · ${f(rv)} = ${f(2 * rv)}π m.`, ecuacion: junto([nv, ' = ', { frac: [dI(`${f(2 * rv * n0)}π`), `${f(2 * rv)}π`] }, ' = ', dF(`${n0}`)]) },
-            { tipo: 'sentido', texto: `Comprueba: ${n0} vueltas de ${f(2 * rv)}π m dan ${dT}, lo que avanzó. Las π se cancelan.` },
+            { tipo: 'cuentas', texto: `Una vuelta avanza 2π · ${f(rv)} = ${fpi(2 * rv)} m.`, ecuacion: junto([nv, ' = ', { frac: [dI(`${fpi(2 * rv * n0)}`), `${fpi(2 * rv)}`] }, ' = ', dF(`${n0}`)]) },
+            { tipo: 'sentido', texto: `Comprueba: ${n0} vueltas de ${fpi(2 * rv)} m dan ${dT}, lo que avanzó. Las π se cancelan.` },
           ],
           respuesta: [nv, ' = ', dF(`${n0} vueltas`)],
         };
@@ -1875,13 +1877,13 @@
     return {
       pregunta: `Una manivela gira una rueda de ${a} cm que, con una faja, mueve otra de ${b} cm; en su eje, un tambor de ${c} cm enrolla la soga de un balde. Con ${vueltasT(m)} de la manivela, ¿cuánto sube?`,
       datos: [D5.faja, D5.eje, D4.borde],
-      opciones: opciones(`${f(sv)}π cm`, [
-        { id: 'sinfaja', valor: `${f(2 * m * c)}π cm`, error: 'POL-SIN-FAJA', siFuera: 'Enrollar el borde del tambor está bien; pero entre la manivela y el tambor hay una faja.' },
-        { id: 'rueda', valor: `${f(2 * nb * b)}π cm`, error: 'POL-SOGA-RUEDA', siFuera: `Las vueltas de la segunda rueda están bien; pero la soga se enrolla en el tambor de ${c} cm.` },
-        { id: 'medio', valor: `${f(nb * c)}π cm`, error: 'VUEL-DIAMETRO', siFuera: 'Las vueltas del tambor están bien; pero en cada una enrolla 2π · r, no π · r.' },
-        { id: 'inversa', valor: `${f(2 * m * b / a * c)}π cm`, error: 'POL-INVERSA', siFuera: `Usar la faja es la idea; pero la rueda de ${b} cm es ${b > a ? 'más grande y gira menos' : 'más chica y gira más'}.` },
+      opciones: opciones(`${fpi(sv)} cm`, [
+        { id: 'sinfaja', valor: `${fpi(2 * m * c)} cm`, error: 'POL-SIN-FAJA', siFuera: 'Enrollar el borde del tambor está bien; pero entre la manivela y el tambor hay una faja.' },
+        { id: 'rueda', valor: `${fpi(2 * nb * b)} cm`, error: 'POL-SOGA-RUEDA', siFuera: `Las vueltas de la segunda rueda están bien; pero la soga se enrolla en el tambor de ${c} cm.` },
+        { id: 'medio', valor: `${fpi(nb * c)} cm`, error: 'VUEL-DIAMETRO', siFuera: 'Las vueltas del tambor están bien; pero en cada una enrolla 2π · r, no π · r.' },
+        { id: 'inversa', valor: `${fpi(2 * m * b / a * c)} cm`, error: 'POL-INVERSA', siFuera: `Usar la faja es la idea; pero la rueda de ${b} cm es ${b > a ? 'más grande y gira menos' : 'más chica y gira más'}.` },
       ], v => v),
-      solucion: { texto: `Con la faja, la segunda rueda y su tambor dan ${f(nb)} ${nb === 1 ? 'vuelta' : 'vueltas'}. La soga sube su borde por vuelta.`, ecuacion: junto([s, ` = ${f(nb)} · 2π · `, dO(`${c}`), ' = ', dI(`${f(sv)}π cm`)]) },
+      solucion: { texto: `Con la faja, la segunda rueda y su tambor dan ${f(nb)} ${nb === 1 ? 'vuelta' : 'vueltas'}. La soga sube su borde por vuelta.`, ecuacion: junto([s, ` = ${f(nb)} · 2π · `, dO(`${c}`), ' = ', dI(`${fpi(sv)} cm`)]) },
     };
   }
 
@@ -1926,7 +1928,7 @@
       ],
       // n₂ con tres decimales: 0,625 y 1,875 son exactos (antes «= 0,63»).
       dibujo: val => ({ datos: bici(val.n1, val.r2, { r1: 'r₁ = 10 cm', r2: `r₂ = ${val.r2} cm`, n1: `n₁ = ${f(val.n1)}`, n2: `n₂ = ${f(val.n1 * 10 / val.r2, 3)}` }), estado: {} }),
-      lectura: val => jN(['la cadena corre ', s, ` = ${f(20 * val.n1)}π cm: `, n2, ` = ${f(val.n1 * 10 / val.r2, 3)}`]),
+      lectura: val => jN(['la cadena corre ', s, ` = ${fpi(20 * val.n1)} cm: `, n2, ` = ${f(val.n1 * 10 / val.r2, 3)}`]),
       minimo: 3,
     },
     predice: {

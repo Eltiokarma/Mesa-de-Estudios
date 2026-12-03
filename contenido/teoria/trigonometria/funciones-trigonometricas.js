@@ -323,7 +323,7 @@
         alt: `Gráfica de cos x dibujada en su primera vuelta y la recta y = ${kt} hasta ${piQ(n)}` })),
       pasos: [
         { tipo: 'pide', texto: [`Piden cuántas veces la curva del coseno cruza la recta horizontal y = ${kt} en el tramo de 0 a ${piQ(n)}.`] },
-        { tipo: 'datos', texto: [`En la primera vuelta, el coseno vale ${kt} en ${p} y en ${q}. El tramo mide ${piQ(n)}: ${n % 2 ? `${(n - 1) / 2} vueltas y media` : `${n / 2} vueltas`}.`] },
+        { tipo: 'datos', texto: [`En la primera vuelta, el coseno vale ${kt} en ${p} y en ${q}. El tramo mide ${piQ(n)}: ${n % 2 ? (n === 1 ? 'media vuelta' : `${(n - 1) / 2} ${n === 3 ? 'vuelta' : 'vueltas'} y media`) : `${n / 2} ${n === 2 ? 'vuelta' : 'vueltas'}`}.`] },
         { tipo: 'regla', texto: ['El coseno se repite cada 2π: cada corte de la primera vuelta vuelve a aparecer 2π más adelante, mientras no pase del tramo.'], ecuacion: [dI('cos'), '(x + 2π) = ', dI('cos'), ' x'] },
         { tipo: 'cuentas', texto: ['Sumo 2π a cada corte y me quedo con los que no pasan del borde:'], ecuacion: [lista.join('; ')],
           dibujo: fig(ONDA({ x: { min: 0, max: n * PI, cada: n > 4 ? 1 : 2 }, curvas: [grafica('cos', 0, n * PI)], rectas: [{ y: k, rotulo: `y = ${kt}` }],
@@ -2038,7 +2038,7 @@
         { id: 'n', etiqueta: 'n', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0 },
       ],
       dibujo: val => ({ datos: ondaSuma(val.m, val.n), estado: {} }),
-      lectura: val => [`sen ${val.m}x + sen ${val.n}x: `, TT, ` = ${piQ(2, mcd(val.m, val.n))}`],
+      lectura: val => [`sen ${val.m === 1 ? '' : val.m}x + sen ${val.n === 1 ? '' : val.n}x: `, TT, ` = ${piQ(2, mcd(val.m, val.n))}`],
     },
   ];
   const mismo = (g, v) => Object.keys(v).every(k => g[k] === v[k]);
@@ -2108,7 +2108,7 @@
       { id: 'x', etiqueta: 'x de P', color: 'c-h', min: 0, max: 720, paso: 15, inicio: 120, unidad: '°', decimales: 0 },
     ],
     dibujo: v => ({ datos: { A: v.A, B: v.B, g: v.x }, estado: { piso: true } }),
-    lectura: v => { const r = heliceDe(v); return [`${fx(r.vueltas)} vueltas; `, TT, ` = ${fx(r.T)}°; altura de P: ${fx(r.P.alto)}`]; },
+    lectura: v => { const r = heliceDe(v); return [`${fx(r.vueltas)} ${fx(r.vueltas) === '1' ? 'vuelta' : 'vueltas'}; `, TT, ` = ${fx(r.T)}°; altura de P: ${fx(r.P.alto)}`]; },
     invitaciones: [
       { texto: 'Lleva a P a la cresta: lo más alto de la onda.',
         logrado: v => Math.abs(heliceDe(v).P.sen - 1) < 1e-9,

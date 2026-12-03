@@ -157,7 +157,7 @@ const REHACER = {
     if ((m = p.match(/^En la progresión (.+), …, ¿cuál es el término de lugar (\d+)\?$/))) { const t = nums(m[1]); let x = t[0]; for (let k = 1; k < Number(m[2]); k++) x *= t[1] / t[0]; return x; }
     if ((m = p.match(/a(\d+) = ([\d\s ]+) y a(\d+) = ([\d\s ]+)\. ¿Cuál es la razón\?/))) { const i = Number(m[1]), X = num(m[2]), j = Number(m[3]), Y = num(m[4]); for (let r = 2; r < 20; r++) { let x = X; for (let k = i; k < j; k++) x *= r; if (x === Y) return r; } return null; }
     if ((m = p.match(/suman los (\d+) primeros términos de (.+), …\?/))) { const t = nums(m[2]); let x = t[0], s = 0; for (let k = 0; k < Number(m[1]); k++) { s += x; x *= t[1] / t[0]; } return s; }
-    if (/bacterias/.test(p)) { const [H, P, T] = nums(p); const min = /horas/.test(p) ? T * 60 : T; let x = P; for (let t = H; t <= min; t += H) x *= 2; return x; }
+    if (/bacterias/.test(p)) { const [H, P, T] = nums(p); const min = /horas?\?/.test(p) ? T * 60 : T; let x = P; for (let t = H; t <= min; t += H) x *= 2; return x; }
     if (/niveles hacen falta/.test(p)) { const [, q, T] = nums(p); let s = 0, x = 1, c = 0; while (s <= T) { s += x; x *= q; c++; } return c; }
     throw new Error(`tipo no reconocido: ${p}`);
   },

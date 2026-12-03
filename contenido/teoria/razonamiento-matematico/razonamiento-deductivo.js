@@ -1957,7 +1957,7 @@
             opciones: [
               { id: 'c', texto: String(L), correcta: true },
               { id: 'suma', texto: String(2 * k), error: 'RMP62', siFuera: 'Contaste cada papel como una persona. Una misma persona puede ser hijo de uno y padre de otro.' },
-              { id: 'menos', texto: String(k), error: 'RMP61', siFuera: `Con ${k} personas en línea, la de arriba no es hija de nadie: solo hay ${k - 1} hijos.` },
+              { id: 'menos', texto: String(k), error: 'RMP61', siFuera: `Con ${k} personas en línea, la de arriba no es hija de nadie: solo hay ${k - 1} ${k - 1 === 1 ? 'hijo' : 'hijos'}.` },
               { id: 'nose', texto: 'No se puede saber', error: 'RMP78', siFuera: 'Se busca la familia más chica que cumple todo: una sola línea de padres e hijos.' },
             ],
             solucion: { texto: `Una línea de ${L} personas, cada una hija de la anterior: ${k} padres y ${k} hijos. Con menos, falta uno.` },
@@ -1974,7 +1974,7 @@
           // Si los vecinos no llegan a tres distractores, se completa con «No se puede saber» (auditoría B6).
           opciones: (ops => (ops.length < 4 ? ops.concat([{ id: 'nose', texto: 'No se puede saber', error: 'RMP78', siFuera: 'Sí se puede: cada palabra de la frase es un tramo del camino, y se suman.' }]) : ops))(
             opcionesTexto(mayus(nombre), vecinos.map((t, k) => ({ id: 'v' + k, texto: mayus(t), error: k === 1 ? 'RMP64' : 'RMP61', siFuera: k === 1 ? 'Ese es el parentesco visto desde la otra persona: cambiaste el que sube por el que baja.' : 'Cuenta otra vez cuántas líneas sube y cuántas baja el camino.' })))),
-          solucion: { texto: `El camino sube ${inversa ? c.d : c.u} y baja ${inversa ? c.u : c.d} líneas: ${nombre}.`, dibujo: caminoFig(c, { camino: true, fin: c.nombre }) },
+          solucion: { texto: `El camino sube ${inversa ? c.d : c.u} y baja ${inversa ? c.u : c.d} ${(inversa ? c.u : c.d) === 1 ? 'línea' : 'líneas'}: ${nombre}.`, dibujo: caminoFig(c, { camino: true, fin: c.nombre }) },
         };
       },
     },

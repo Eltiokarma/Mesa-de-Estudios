@@ -73,7 +73,7 @@ function comprobarVisible(texto, esperado, unidad, { aproximacion = false } = {}
     const potencia = ultimo.match(/(?:e|\^\s*\(?)([+-]?\d+)/i), paso = 10 ** (Number(potencia ? potencia[1] : 0) - mantisa.length);
     assert.ok(diferencia <= paso * 0.50000001, 'Aproximación demasiado alejada: ' + s + ' / ' + esperado);
   }
-  if (unidad) assert.ok(s.includes(unidad), 'Falta unidad ' + unidad + ': ' + s);
+  if (unidad) assert.ok(s.includes(unidad) || (unidad === 'veces' && /(^|\s)1 vez(?![\p{L}])/u.test(s)), 'Falta unidad ' + unidad + ': ' + s);
 }
 
 // Analizador aritmético propio, sin eval ni el motor que genera los ejercicios.

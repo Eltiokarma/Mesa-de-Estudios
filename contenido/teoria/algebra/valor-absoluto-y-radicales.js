@@ -1049,15 +1049,15 @@
         { id: 'sin-dividir', texto: f(sinDiv), error: 'TAL-SIN-DIVIDIR', siFuera: `Bien el tramo para ${f(p)}x: de ${f(q - kk)} a ${f(q + kk)}. Pero falta dividir entre ${f(p)}; sin dividir salen ${f(sinDiv)}.` },
         { id: 'infinitos', texto: 'Infinitos', error: 'TAL-EXTERIOR', siFuera: `Bien los bordes. Pero «${rel} ${f(kk)}» pide estar cerca: un tramo con fin, no los de afuera, que tienen infinitos enteros.` },
       ]),
-      solucion: { texto: `${f(-kk)} ${rel} ${lin(p, -q)} ${rel} ${f(kk)} da ${fr(lo)} ${rel} x ${rel} ${fr(hi)}.`, ecuacion: [X(f(n)), ' enteros'] },
+      solucion: { texto: `${f(-kk)} ${rel} ${lin(p, -q)} ${rel} ${f(kk)} da ${fr(lo)} ${rel} x ${rel} ${fr(hi)}.`, ecuacion: [X(f(n)), n === 1 ? ' entero' : ' enteros'] },
       pasos: [
         { tipo: 'pide', texto: 'Piden cuántos enteros cumplen la desigualdad: primero el tramo, después contar.' },
         { tipo: 'datos', texto: ['Dentro de la barra hay ', f(p), 'x; el límite es ', K(f(kk)), '.'] },
         { tipo: 'regla', texto: 'Cerca del 0: lo de adentro queda entre el límite negativo y el positivo. Lo que se suma o se divide, se hace en los tres miembros.' },
         { tipo: 'cuentas', texto: q ? `Sumo ${f(q)} y divido entre ${f(p)}, positivo.` : `Divido entre ${f(p)}, positivo.`, ecuacion: [`${f(q - kk)} ${rel} ${f(p)}`, x, ` ${rel} ${f(q + kk)}`, SEP, `${fr(lo)} ${rel} `, x, ` ${rel} ${fr(hi)}`] },
-        { tipo: 'cuentas', texto: `Cuento los enteros del tramo, ${rel === '≤' ? 'con' : 'sin'} los bordes.`, ecuacion: [X(f(n)), ' enteros'] },
+        { tipo: 'cuentas', texto: `Cuento los enteros del tramo, ${rel === '≤' ? 'con' : 'sin'} los bordes.`, ecuacion: [X(f(n)), n === 1 ? ' entero' : ' enteros'] },
       ],
-      respuesta: [X(f(n)), ' enteros'],
+      respuesta: [X(f(n)), n === 1 ? ' entero' : ' enteros'],
       _v: { tipo: 'enteros3', p, q, k: kk, rel },
     };
   }

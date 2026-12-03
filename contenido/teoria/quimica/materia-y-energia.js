@@ -1776,7 +1776,7 @@
           pasos: [
             { tipo: 'pide', texto: 'Piden contar los cambios en que aparecen sustancias nuevas.' },
             { tipo: 'regla', texto: 'Un cambio es químico solo si después hay sustancias que antes no estaban. Un cambio de estado o una mezcla son físicos.' },
-            { tipo: 'aplica', texto: 'Clasifico cada uno: ' + c.xs.map((x, i) => `${NUM[i]}, ${tipoFen(x)}`).join('; ') + '.', ecuacion: [dR(`${c.n} químicos`)] },
+            { tipo: 'aplica', texto: 'Clasifico cada uno: ' + c.xs.map((x, i) => `${NUM[i]}, ${tipoFen(x)}`).join('; ') + '.', ecuacion: [dR(`${c.n} ${c.n === 1 ? 'químico' : 'químicos'}`)] },
             { tipo: 'sentido', texto: 'Comprobación: en cada cambio químico se puede nombrar la sustancia nueva, y en los físicos no hay ninguna.' },
           ],
           respuesta: [dR(String(c.n))],
@@ -2839,7 +2839,7 @@
           { id: 'pot', valor: 2 ** n * x.vm, error: 'AQ-vm-multiplica-fraccion', siFuera: `Usaste la vida media, bien. Pero ${2 ** n} es 2${SUP[n]}: quedar 1/${2 ** n} es partir ${n} veces en dos, así que son ${n} vidas medias, no ${2 ** n}.` },
           { id: 'menos', valor: (n - 1) * x.vm, error: 'AQ-vm-una-vida-de-menos', siFuera: `Multiplicaste por la vida media, bien. Pero para llegar a 1/${2 ** n} hacen falta ${n} mitades: con ${n - 1} quedaría 1/${2 ** (n - 1)}.` },
           { id: 'div', valor: x.vm / 2 ** n, error: 'AQ-vm-divide-vida-media', siFuera: 'Usaste la fracción, bien, pero dividiste la vida media. Mientras menos queda, más tiempo pasó, así que el tiempo es la vida media multiplicada por las mitades.' },
-        ], v => `${ent6(v)} ${x.u}`) };
+        ], v => `${ent6(v)} ${v === 1 ? x.u.replace(/s$/, '') : x.u}`) };
     }
     if (tipo === 2) {   // porcentaje que se desintegra
       const x = HOSPITAL6[idx(s, HOSPITAL6.length, otro)], n = r.de([2, 3, 4]), t = n * x.vm, d = des6(100, x.vm, t);

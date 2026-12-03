@@ -492,7 +492,7 @@
   function solApilar(k) {
     if (k.tipo === 'max') return { texto: `Cada corte, con la pila, duplica las piezas: ${cuentaPiezas(k.T, k.c, true).join(', ')}.`, ecuacion: [{ sup: ['2', String(k.c)] }, ' = ', F(k.T)] };
     if (k.tipo === 'tira') return { texto: `${2 ** (k.c - 1)} piezas no alcanzan para ${k.T}; con ${k.c} cortes salen hasta ${2 ** k.c}.`, ecuacion: [{ sup: ['2', String(k.c - 1)] }, ` < ${k.T} ≤ `, { sup: ['2', String(k.c)] }, '  →  ', C, ' = ', F(k.c)] };
-    return { texto: `${k.f} filas piden ${log2a(k.f)} cortes y ${k.m} columnas, ${log2a(k.m)}.`, ecuacion: [C, ` = ${log2a(k.f)} + ${log2a(k.m)} = `, F(k.c)] };
+    return { texto: `${k.f} filas piden ${log2a(k.f)} ${log2a(k.f) === 1 ? 'corte' : 'cortes'} y ${k.m} columnas, ${log2a(k.m)}.`, ecuacion: [C, ` = ${log2a(k.f)} + ${log2a(k.m)} = `, F(k.c)] };
   }
   const apilar = {
     id: 'apilar',
@@ -774,7 +774,7 @@
     if (k.tipo === 'cadena') return opcionesNum(k.bien, [
       { id: 'papayas', valor: k.q / k.a * k.b, error: 'RMP38', siFuera: `Bien: ${frut(k.q, 'pina')} pesan como ${frut(k.q / k.a * k.b, 'papaya')}. Pero piden mangos: falta cambiar cada papaya por ${frut(k.m, 'mango')}.` },
       { id: 'segunda', valor: k.q * k.m, error: 'RMP38', siFuera: `Es cierto que 1 papaya equilibra ${frut(k.m, 'mango')}, pero una piña no es una papaya: primero se cambian las piñas por papayas.` },
-      { id: 'reves', valor: k.q * k.a / k.b * k.m, error: 'RMP38', siFuera: `La idea de cambiar en cadena está bien, pero la primera razón quedó al revés: ${k.a} piñas son ${k.b} papayas, no al contrario.` },
+      { id: 'reves', valor: k.q * k.a / k.b * k.m, error: 'RMP38', siFuera: `La idea de cambiar en cadena está bien, pero la primera razón quedó al revés: ${k.a} ${k.a === 1 ? 'piña equivale a' : 'piñas son'} ${k.b} ${k.b === 1 ? 'papaya' : 'papayas'}, no al contrario.` },
     ]);
     if (k.tipo === 'quitar') return opcionesNum(k.bien, [
       { id: 'sinquitar', valor: k.v / k.x, error: 'RMP38', siFuera: `Dividir mangos entre piñas está bien pensado, pero antes hay que quitar lo que se repite en los dos platillos: ${frut(k.u, 'pina')} y ${frut(k.y, 'mango')}.` },

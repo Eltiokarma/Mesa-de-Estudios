@@ -2177,7 +2177,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       ],
       controles: [{ id: 'k', etiqueta: 'k, por cuánto se multiplica cada lado', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 }],
       dibujo: v => ({ datos: figFoto(v.k, { w1: '15 cm', h1: '10 cm', w2: `${15 * v.k} cm`, h2: `${10 * v.k} cm` }), estado: {} }),
-      lectura: v => [`lados × ${v.k}: caben ${v.k * v.k} fotos chicas, área × ${v.k * v.k}`],
+      lectura: v => [v.k === 1 ? 'lados × 1: cabe 1 foto chica, la misma; área × 1' : `lados × ${v.k}: caben ${v.k * v.k} fotos chicas, área × ${v.k * v.k}`],
       minimo: 3,
     },
     predice: {

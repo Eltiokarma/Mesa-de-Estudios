@@ -1129,8 +1129,8 @@
             { tipo: 'regla', texto: `Evaluar es cambiar cada x por el mismo número, aquí ${k}, y operar: primero las potencias, después los productos y al final la suma.` },
             { tipo: 'cuentas', texto: `Las losetas cubren ${cs[0]} · ${k}², las tiras ${cs[1]} · ${k} y los cuadraditos ${cs[2]}.`,
               ecuacion: ['P(', VX(k), `) = ${reemplazo(cs, k)} = ${sumaTxt(vs)} = `, RES(f(tot))], dibujo: TAM(cs, k, { areas: true, total: true, ladoMax: 6 }) },
-            { tipo: 'sentido', texto: k < 6 ? `Comprueba: los ${cs[2]} cuadraditos cubren ${cs[2]} dm² con cualquier loseta; lo demás crece con el lado. Con losetas de ${k + 1} dm cubriría ${f(evaluar(cs, k + 1))} dm², más que ${f(tot)}.`
-              : `Comprueba: los ${cs[2]} cuadraditos cubren ${cs[2]} dm² con cualquier loseta; lo demás crece con el lado. Con losetas de 5 dm cubriría ${f(evaluar(cs, 5))} dm², menos que ${f(tot)}.` },
+            { tipo: 'sentido', texto: k < 6 ? `Comprueba: ${cs[2] === 1 ? 'el cuadradito cubre 1 dm²' : `los ${cs[2]} cuadraditos cubren ${cs[2]} dm²`} con cualquier loseta; lo demás crece con el lado. Con losetas de ${k + 1} dm cubriría ${f(evaluar(cs, k + 1))} dm², más que ${f(tot)}.`
+              : `Comprueba: ${cs[2] === 1 ? 'el cuadradito cubre 1 dm²' : `los ${cs[2]} cuadraditos cubren ${cs[2]} dm²`} con cualquier loseta; lo demás crece con el lado. Con losetas de 5 dm cubriría ${f(evaluar(cs, 5))} dm², menos que ${f(tot)}.` },
           ],
           respuesta: [RES(f(tot)), ' dm²'],
         };
@@ -2001,7 +2001,7 @@
         { id: 'c', texto: f(a * b), correcta: true },
         { id: 'suma', texto: f(S), error: 'TAL-PIDE', siFuera: `Bien: a + b = ${f(S)}. Pero piden a · b: falta resolver el sistema.` },
         { id: 'dato', texto: f(S * T), error: 'TAL-COEF-Q', siFuera: 'Esos son los coeficientes de la derecha, multiplicados. Antes hay que hallar a y b.' },
-        malo !== null && malo !== a * b ? { id: 'signo', texto: f(malo), error: 'TAL-SISTEMA-SIGNO', siFuera: `Bien la casilla de x. Pero en el término sin x, b(x − ${q}) da −${q}b.` } : null,
+        malo !== null && malo !== a * b ? { id: 'signo', texto: f(malo), error: 'TAL-SISTEMA-SIGNO', siFuera: `Bien la casilla de x. Pero en el término sin x, b(x − ${q}) da −${q === 1 ? '' : q}b.` } : null,
         { id: 'uno', texto: f(a), error: 'TAL-DESPEJA-UNO', siFuera: `Bien a = ${f(a)}. Pero piden a · b.` },
       ].filter(Boolean)),
       solucion: { texto: `La casilla de x da a + b = ${f(S)}; la del término sin x, ${p === 1 ? '' : p}a − ${q === 1 ? '' : q}b = ${f(T)}.`, ecuacion: [`a = ${f(a)},  b = ${f(b)},  a · b = `, RES(f(a * b))] },

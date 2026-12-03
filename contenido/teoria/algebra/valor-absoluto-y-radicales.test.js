@@ -92,7 +92,7 @@ function verdad(c) {
 }
 // ¿La opción dice lo mismo que la verdad?
 function cumple(V, texto) {
-  const t = plano(texto).replace(/^S = /, '').replace(/ (enteros|soluciones|solución)$/, '');
+  const t = plano(texto).replace(/^S = /, '').replace(/ (enteros?|soluciones|solución)$/, '');
   if (V.set) { const s = conjunto(t); return GRILLA.every(x => s(x) === V.set(x)); }
   if (V.fn) { const [m, b] = lineal(t); return V.zona.every(x => Math.abs(m * x + b - V.fn(x)) < 1e-9); }
   if (V.numero !== undefined) return Math.abs(num(t) - V.numero) < 1e-9;

@@ -707,7 +707,7 @@
       leyenda: [{ s: 'h', t: 'lo que sube el agua, en mm' }, { s: 'r', t: 'el radio del tubo, en mm' }, { s: 'línea punteada', t: 'el nivel del agua afuera' }],
       controles: [{ id: 'r', etiqueta: 'r', min: 0.25, max: 2, paso: 0.25, inicio: 2, unidad: 'mm', decimales: 2 }],
       dibujo: v => capJuego(v.r),
-      lectura: v => [`r = ${f(v.r, 2)} mm: h = ${f(subida(v.r), 1)} mm, ${f(1 / v.r, 2)} veces la de 1 mm`],
+      lectura: v => [v.r === 1 ? `r = 1 mm: h = ${f(subida(1), 1)} mm, la de referencia` : `r = ${f(v.r, 2)} mm: h = ${f(subida(v.r), 1)} mm, ${f(1 / v.r, 2)} veces la de 1 mm`],
       minimo: 3,
     },
     predice: {
@@ -862,7 +862,7 @@
     }
     {
       const p = pv1(30);
-      const al = alternativas(mmHg(p), [{ v: mmHg(p / 2), por: 'reparte el vapor en el doble de espacio, como un gas solo' }, { v: mmHg(2 * p), por: 'cree que más volumen da más presión' }, { v: mmHg(760, 0), por: 'pone la presión del aire de afuera' }, { v: '0 mmHg', por: 'cree que sin hervir no hay vapor' }], 'B', x => x, conColor('c-o'));
+      const al = alternativas(mmHg(p), [{ v: mmHg(p / 2), por: 'reparte el vapor en el doble de espacio, como un gas solo' }, { v: mmHg(2 * p), por: 'cree que más volumen da más presión' }, { v: mmHg(760, 0), por: 'pone la presión del aire de afuera' }, { v: '0 mmHg', por: 'cree que sin hervir no hay vapor' }], 'B', x => x);
       E.push({ nivel: 3, titulo: 'El émbolo que sube', enunciado: `Un cilindro con émbolo tiene agua y su vapor, sin aire, a 30 °C. Se sube el émbolo hasta duplicar el espacio del vapor, y todavía queda agua líquida. ¿Qué presión tiene el vapor al final?`, datos: [`Presión de vapor del agua a 30 °C: ${f(p, 1)} mmHg`], alternativas: al.alternativas,
         solucion: [{ texto: 'Al subir el émbolo, se evapora más agua hasta que vuelven a escapar y a volver tantas moléculas como antes. Mientras quede líquido, la presión es la de vapor a 30 °C.' }, al.explica], respuesta: al.respuesta });
     }

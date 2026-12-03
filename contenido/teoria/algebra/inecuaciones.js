@@ -291,7 +291,8 @@
         { tipo: 'pide', texto: 'Piden todos los valores de x que cumplen la desigualdad.' },
         { tipo: 'datos', texto: `Hay x en los dos lados: ${mon(a1)} a la izquierda y ${mon(a2)} a la derecha.` },
         { tipo: 'regla', texto: 'Resto lo mismo de los dos lados para juntar las x en uno y los números en el otro. Al dividir, miro el signo del número que multiplica a x.' },
-        { tipo: 'cuentas', texto: [`Quedan `, CO(f(a)), `x a la izquierda. Divido entre ${f(a)}${a < 0 ? ', que es negativo: el sentido se invierte' : ''}.`],
+        { tipo: 'cuentas', texto: a === 1 ? ['Queda ', CO('x'), ' sola a la izquierda: no hace falta dividir.']
+          : [a === -1 ? 'Queda ' : 'Quedan ', CO(a === -1 ? '−' : f(a)), `x a la izquierda. Divido entre ${f(a)}${a < 0 ? ', que es negativo: el sentido se invierte' : ''}.`],
           ecuacion: [`${mon(a)} ${rel} ${f(b2 - b1)}  ⇒  `, x, ` ${rf} ${f(k)}`], dibujo: { datos: rectaSol(k, rf, { sol: true }), estado: {} } },
         { tipo: 'sentido', texto: `Pruebo con x = ${f(t)}: el lado izquierdo da ${f(a1 * t + b1)} y el derecho, ${f(a2 * t + b2)}.`, ecuacion: [`${f(a1 * t + b1)} ${rel} ${f(a2 * t + b2)}`] },
       ],

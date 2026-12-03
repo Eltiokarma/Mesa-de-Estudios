@@ -850,12 +850,12 @@
     if (t === 0) {
       const S1v = S * p / (p + q);
       return {
-        enunciado: `Un terreno triangular de ${m2(S)} se reparte con una cerca desde una esquina. La cerca parte el lindero de enfrente en tramos que están como ${p} a ${q}. ¿Cuánto mide el lote del tramo de ${p} partes?`,
+        enunciado: `Un terreno triangular de ${m2(S)} se reparte con una cerca desde una esquina. La cerca parte el lindero de enfrente en tramos que están como ${p} a ${q}. ¿Cuánto mide el lote del tramo de ${p} ${(p) === 1 ? 'parte' : 'partes'}?`,
         datos: D_RAZ2,
         dibujo: figO(terreno({ t: 60 * p / (p + q), m: `${p}k`, n: `${q}k`, s1: '?', alt: `Un terreno triangular partido por una cerca: los tramos de la base están como ${p} a ${q}; el lote del primer tramo lleva «?».` })),
         pasos: [
-          { tipo: 'pide', texto: `Piden el área del lote que tiene el tramo de ${p} partes.` },
-          { tipo: 'datos', texto: `El terreno entero mide ${m2(S)}, y la base se parte en ${p} y ${q} partes, ${p + q} en total.` },
+          { tipo: 'pide', texto: `Piden el área del lote que tiene el tramo de ${p} ${(p) === 1 ? 'parte' : 'partes'}.` },
+          { tipo: 'datos', texto: `El terreno entero mide ${m2(S)}, y la base se parte en ${p} y ${q} ${(q) === 1 ? 'parte' : 'partes'}, ${p + q} en total.` },
           { tipo: 'regla', texto: 'Los dos lotes salen de la misma esquina: tienen la misma altura, y sus áreas van como sus bases.', ecuacion: junto([frac(S1, S2), ' = ', frac(dO('m'), dI('n'))]) },
           { tipo: 'cuentas', texto: 'Cada parte de la base aporta lo mismo de área:', ecuacion: junto([`${f(S)} ÷ ${p + q} = ${f(u)}`, FL, `${p} · ${f(u)} = `, dF(m2(S1v))]) },
           { tipo: 'sentido', texto: `El otro lote mide ${m2(S - S1v)}; juntos dan ${m2(S)}, y están como ${p} a ${q}.` },
@@ -871,7 +871,7 @@
         dibujo: figO(terreno({ t: 60 * p / (p + q), m: `${p}k`, n: `${q}k`, s1: f(S1v), alt: `El terreno ABC con la cerca AD: BD y DC como ${p} a ${q}, y el lote ABD de ${m2(S1v)}.` })),
         pasos: [
           { tipo: 'pide', texto: 'Piden el área del terreno entero, ABC.' },
-          { tipo: 'datos', texto: `El lote ABD tiene ${p} partes de la base y mide ${m2(S1v)}; el terreno tiene ${p + q} partes.` },
+          { tipo: 'datos', texto: `El lote ABD tiene ${p} ${(p) === 1 ? 'parte' : 'partes'} de la base y mide ${m2(S1v)}; el terreno tiene ${p + q} ${(p + q) === 1 ? 'parte' : 'partes'}.` },
           { tipo: 'regla', texto: 'Con la misma altura desde A, cada parte de la base aporta la misma área.', ecuacion: junto([frac(S1, S2), ' = ', frac(dO('m'), dI('n'))]) },
           { tipo: 'cuentas', texto: 'Primero una parte, después las de todo el terreno:', ecuacion: junto([`${f(S1v)} ÷ ${p} = ${f(u)}`, FL, `${p + q} · ${f(u)} = `, dF(m2(S))]) },
           { tipo: 'sentido', texto: `El terreno sale mayor que el lote, como debe, y el otro lote mide ${m2(S - S1v)}.` },
@@ -905,8 +905,8 @@
       datos: D_RAZ2,
       opciones: ops(S * p / (p + q), [
         { id: 'mitad', valor: S / 2, error: 'GE-AR2', siFuera: 'La mitad sería justa si D fuera el punto medio. Aquí los tramos no son iguales: el área se reparte como ellos.' },
-        { id: 'otro', valor: S * q / (p + q), error: 'GE-AR12', siFuera: `Repartir por la razón está bien, pero esa es la parte de DC, el tramo de ${q} partes. ABD tiene el de ${p}.` },
-        { id: 'razon', valor: S * p / q, error: 'GE-AR12', siFuera: `La razón ${p} a ${q} se reparte sobre el total de ${p + q} partes, no sobre ${q}.` },
+        { id: 'otro', valor: S * q / (p + q), error: 'GE-AR12', siFuera: `Repartir por la razón está bien, pero esa es la parte de DC, el tramo de ${q} ${(q) === 1 ? 'parte' : 'partes'}. ABD tiene el de ${p}.` },
+        { id: 'razon', valor: S * p / q, error: 'GE-AR12', siFuera: `La razón ${p} a ${q} se reparte sobre el total de ${p + q} ${(p + q) === 1 ? 'parte' : 'partes'}, no sobre ${q}.` },
       ], m2),
       solucion: { texto: 'Misma altura desde A: el área se reparte como la base.', ecuacion: junto([`${f(S)} · ${p} ÷ ${p + q} = `, dF(m2(S * p / (p + q)))]) } };
   }
@@ -919,9 +919,9 @@
       opciones: ops(S, [
         { id: 'otro', valor: q * u, error: 'GE-AR12', siFuera: `${cm2(q * u)} es lo que mide ADC, la otra parte. Falta sumarle ABD.` },
         { id: 'doble', valor: 2 * S1v, error: 'GE-AR2', siFuera: 'El doble sería cierto si D fuera el punto medio. Aquí los tramos no son iguales.' },
-        { id: 'reves', valor: S1v * (p + q) / q, error: 'GE-AR12', siFuera: `ABD se lleva ${p} partes, no ${q}: cada parte vale el área de ABD entre ${p}.` },
+        { id: 'reves', valor: S1v * (p + q) / q, error: 'GE-AR12', siFuera: `ABD se lleva ${p} ${(p) === 1 ? 'parte' : 'partes'}, no ${q}: cada parte vale el área de ABD entre ${p}.` },
       ], cm2),
-      solucion: { texto: `Cada parte de la base aporta ${cm2(u)}, y ABC tiene ${p + q} partes.`, ecuacion: junto([`${f(S1v)} ÷ ${p} · ${p + q} = `, dF(cm2(S))]) } };
+      solucion: { texto: `Cada parte de la base aporta ${cm2(u)}, y ABC tiene ${p + q} ${(p + q) === 1 ? 'parte' : 'partes'}.`, ecuacion: junto([`${f(S1v)} ÷ ${p} · ${p + q} = `, dF(cm2(S))]) } };
   }
   function casoMed(r) {
     const S = 2 * r.ent(8, 90);
