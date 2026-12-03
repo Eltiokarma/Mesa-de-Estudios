@@ -183,12 +183,12 @@
     {
       "id": "razonamiento-matematico.cortes-y-pesadas",
       "nombre": "Cortes, pesadas y balanzas",
-      "temas": ["Cortes rectos de objetos", "Equilibrio de objetos", "Balanzas y pesas", "Número mínimo de pesadas"],
+      "temas": ["Cortes de una soga y de un aro", "Cortes con piezas apiladas", "Equilibrio de objetos", "Balanzas y pesas", "Pesadas para sacar una cantidad", "Número mínimo de pesadas"],
       "universidades": {"unmsm": {"temas": [12, 13]}},
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": ["razonamiento-matematico.certezas"],
-      "plantillas": ["cortes-pesadas", "rm-cortes", "rm-balanzas"],
+      "plantillas": ["rm-cortes-ideas", "cortes-pesadas", "rm-cortes", "rm-balanzas"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

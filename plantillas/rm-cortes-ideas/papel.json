@@ -1,0 +1,95 @@
+{
+  "titulo": "Cortes, pesadas y balanzas: sogas, guillotina, frutas, pesas, arroz y canicas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Una calle recta de 350 m lleva un poste de luz cada 25 m, también en las dos puntas. ¿Cuántos postes hacen falta? Datos: Tramo: el espacio entre dos postes vecinos. Tramos = largo ÷ distancia entre postes. Alternativas: A) 16 postes   B) 14 postes   C) 13 postes   D) 15 postes",
+      "respuesta": "D) 15 postes",
+      "pasos": [
+        "350 ÷ 25 = 14 tramos.",
+        "Línea abierta con postes en las puntas: uno más que los tramos.",
+        "Respuesta: 15 postes."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "1 piña equilibra 4 papayas, y 1 papaya equilibra 4 mangos. ¿Cuántos mangos equilibran 3 piñas? Datos: Las frutas de una misma clase pesan igual. Una balanza en equilibrio sigue igual si se cambia algo por lo que pesa lo mismo. Alternativas: A) 11 mangos   B) 12 mangos   C) 48 mangos   D) 3 mangos",
+      "respuesta": "C) 48 mangos",
+      "pasos": [
+        "3 piñas pesan como 12 papayas.",
+        "12 × 4 = 48 mangos.",
+        "Respuesta: 48 mangos."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Hay que equilibrar 594 g de queso en una sola vez, con pesas de 1 g, 10 g, 100 g y 1000 g en los dos platillos. ¿Cuántas pesas hacen falta, como mínimo? Datos: Se pueden usar varias pesas de un mismo valor. Cada pesa va al frente del queso (suma), junto al queso (resta) o afuera. Alternativas: A) 3 pesas   B) 11 pesas   C) 10 pesas   D) 18 pesas   E) 9 pesas",
+      "respuesta": "C) 10 pesas",
+      "pasos": [
+        "Todo al frente pide 18 pesas; con algunas restando junto al queso, menos.",
+        "Lo menos son 10 pesas.",
+        "Respuesta: 10 pesas."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "1 piña equilibra 3 papayas, y 1 papaya equilibra 2 mangos. ¿Cuántos mangos equilibran 3 piñas y 2 papayas? Datos: Las frutas de una misma clase pesan igual. Una balanza en equilibrio sigue igual si se cambia algo por lo que pesa lo mismo. Alternativas: A) 22 mangos   B) 11 mangos   C) 18 mangos   D) 10 mangos",
+      "respuesta": "A) 22 mangos",
+      "pasos": [
+        "Las piñas son 9 papayas; con las otras, 11 papayas.",
+        "11 × 2 = 22 mangos.",
+        "Respuesta: 22 mangos."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una canica pesa más que las demás, todas iguales a la vista. Se hacen 5 pesadas en una balanza de dos platillos. ¿Entre cuántas canicas, como máximo, se asegura encontrarla? Datos: Una pesada tiene tres resultados: baja la izquierda, baja la derecha o queda pareja. Se sabe que la canica distinta pesa más; las demás pesan igual. Alternativas: A) 32 canicas   B) 729 canicas   C) 15 canicas   D) 243 canicas",
+      "respuesta": "D) 243 canicas",
+      "pasos": [
+        "Cada pesada deja un tercio.",
+        "3 a la 5 = 243.",
+        "Respuesta: 243 canicas."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "1 piña equilibra 3 papayas, y 1 papaya equilibra 2 mangos. ¿Cuántos mangos equilibran 3 piñas y 3 papayas? Datos: Las frutas de una misma clase pesan igual. Una balanza en equilibrio sigue igual si se cambia algo por lo que pesa lo mismo. Alternativas: A) 18 mangos   B) 11 mangos   C) 12 mangos   D) 24 mangos",
+      "respuesta": "D) 24 mangos",
+      "pasos": [
+        "Las piñas son 9 papayas; con las otras, 12 papayas.",
+        "12 × 2 = 24 mangos.",
+        "Respuesta: 24 mangos."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una cartulina de 5 × 6 tarjetas se corta con guillotina, apilando las piezas entre corte y corte. ¿Cuántos cortes hacen falta, como mínimo, para separar las 30? Datos: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, 2⁶ = 64. Apilando, c cortes separan a lo más 2 a la c piezas; sin apilar, c + 1. En una cuadrícula, las filas y las columnas se separan con cortes distintos. Alternativas: A) 15 cortes   B) 6 cortes   C) 9 cortes   D) 29 cortes   E) 5 cortes",
+      "respuesta": "B) 6 cortes",
+      "pasos": [
+        "5 filas piden 3 cortes y 6 columnas, 3.",
+        "3 + 3 = 6 cortes.",
+        "Respuesta: 6 cortes."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un saco de 72 kg se equilibra con pesas de 1, 3, 9, 27 y 81 kg, una de cada una, en los dos platillos. ¿Cuánto pesan juntas las pesas que van al frente del saco? Datos: Cada pesa va al frente del saco (suma), junto al saco (resta) o afuera. En equilibrio: saco + pesas junto al saco = pesas al frente. Alternativas: A) 72 kg   B) 9 kg   C) 81 kg   D) 63 kg",
+      "respuesta": "C) 81 kg",
+      "pasos": [
+        "Junto al saco van 9 kg de pesas.",
+        "Al frente: 72 + 9 = 81 kg.",
+        "Respuesta: 81 kg."
+      ]
+    }
+  ]
+}

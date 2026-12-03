@@ -1,0 +1,22 @@
+{
+  "id": "rm-cortes-ideas",
+  "titulo": "Cortes, pesadas y balanzas: sogas, guillotina, frutas, pesas, arroz y canicas",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.cortes-y-pesadas"
+  ],
+  "temas": [
+    "Cortes de una soga y de un aro",
+    "Cortes con piezas apiladas",
+    "Equilibrio de objetos",
+    "Balanzas y pesas",
+    "Pesadas para sacar una cantidad",
+    "Número mínimo de pesadas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

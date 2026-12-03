@@ -524,3 +524,33 @@ RMP2, RMP50, RMP51, RMP53 y RMP54 con el sentido de su fila. En la práctica van
 | RMP230 | Usar el perímetro entero como ancho más largo, o creer que con la suma fija el producto no cambia | X-PER | hipótesis |
 | RMP231 | Medir la recta de A a B, que no toca el río | RMT-MAX-16 | hipótesis |
 | RMP232 | Reflejar una sola vez cuando hay que tocar dos rectas | UNMSM 2025-I p. 25 | hipótesis |
+
+## Cortes, pesadas y balanzas (teoría de la unidad y `rm-cortes-ideas` por idea, etapa 12, 3 dic 2026)
+
+Códigos nuevos de `contenido/teoria/razonamiento-matematico/cortes-y-pesadas.js` y de la práctica `rm-cortes-ideas`
+(propuesta: `docs/etapa12/propuesta-razonamiento-matematico.md`). Todos son **hipótesis**: salen de las trampas que
+anotan los solucionarios de San Marcos de la unidad (47 preguntas del tema en `docs/datos/admision-unmsm.csv`) y de la
+investigación de ChatGPT (`docs/investigacion/etapa12/breve/razonamiento-matematico.cortes-y-pesadas.md`, errores C-SUP,
+C-EQU y C-INF, también hipótesis). Que una trampa salga en un examen dice que el examen la pone, no cuántos caen.
+Reemplazan a los `RMT-COR-1` a `RMT-COR-12` de la teoría vieja. Se usan además RMP1, RMP2, RMP35, RMP36, RMP38, RMP39,
+RMP117 y RMP204 con el sentido de su fila. En la práctica van con un sufijo (RMP235-de-a-pesa…).
+
+| Código | Error | Trampa de origen | Respaldo |
+| --- | --- | --- | --- |
+| RMP233 | Tomar la pesa mayor como lo más que se mide | nueva | hipótesis |
+| RMP234 | Tomar la pesa que seguiría en la serie (27 → 81) como el tope | nueva | hipótesis |
+| RMP235 | Pesar lo pedido de a pesa, una y otra vez, sin repartir ni mirar lo que queda | UNMSM 2025-II, 2026-II, 2027-I («pesar lo pedido directamente») | hipótesis (la trampa está en el examen; sin dato de cuántos caen) |
+| RMP236 | No contar lo que queda en el saco como una cantidad ya conocida (armarla con lo pesado) | ídem | hipótesis |
+| RMP237 | Una pesada de menos: tratar N canicas como la potencia de 3 anterior | UNMSM 2021 p. 22 y 2023-II p. 18 («el mejor caso y no el peor») | hipótesis |
+| RMP238 | Partir en mitades: contar dos resultados por pesada | C-INF | hipótesis |
+| RMP239 | Pesar también lo que queda, que ya se conoce: una pesada de más | nueva | hipótesis |
+| RMP240 | Una pesada (o una potencia de 3) de más | nueva | hipótesis |
+| RMP241 | Contar acomodos de las pesas (3 a la k) en vez de pesos medibles | rm-13 de la prueba del curso | hipótesis |
+| RMP242 | Restar con pesas que solo pueden ir al frente | nueva | hipótesis |
+| RMP243 | Confundir los platillos: dar las pesas junto al saco o restarlas del saco | nueva | hipótesis |
+| RMP244 | Contar una pesa por cifra (98 g: dos pesas) | UNMSM 2024-II p. 19 | hipótesis |
+| RMP245 | Creer que una pesada da cualquier parte: una pesada de menos | nueva | hipótesis |
+| RMP246 | Contar cuántas veces cabe lo pedido en el total como número de pesadas | nueva | hipótesis |
+| RMP247 | Sumar en vez de multiplicar por los resultados de cada pesada (o usar tres resultados donde hay dos) | nueva | hipótesis |
+| RMP248 | Revisar de una en una en vez de por grupos | nueva | hipótesis |
+| RMP249 | Redondear el tercio hacia abajo o repartir disparejo en la primera pesada | nueva | hipótesis |
