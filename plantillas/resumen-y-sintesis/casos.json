@@ -1,0 +1,115 @@
+{
+ "descripcion": "Casos de plantillas/resumen-y-sintesis (etapa 13, 3 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js): la única alternativa que trae lo que solo dice la versión fiel, no la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "suprimir",
+   "entrada": {
+    "tipo": "suprimir",
+    "item": "piscina"
+   },
+   "esperado": {
+    "texto": "Abierta de ocho a cuatro; los lunes, cerrada por limpieza."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "ramis"
+   },
+   "esperado": {
+    "texto": "Con aguaceros, el Ramis puede salir de su cauce; no pasa cada año."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "parafrasis",
+   "entrada": {
+    "tipo": "parafrasis-examen",
+    "item": "vacuna"
+   },
+   "esperado": {
+    "texto": "Los niños se vacunan luego de los mayores de sesenta años."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "relaciones",
+   "entrada": {
+    "tipo": "relacion-examen",
+    "item": "feria"
+   },
+   "esperado": {
+    "texto": "Pese a la poca publicidad, a la feria llegaron más de mil visitantes."
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "sintesis",
+   "entrada": {
+    "tipo": "sintesis",
+    "item": "buzo"
+   },
+   "esperado": {
+    "texto": "Madre: buzo, por el frío; directora: uniforme, por orden."
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "suprimir",
+   "entrada": {
+    "tipo": "suprimir",
+    "item": "dibujo"
+   },
+   "esperado": {
+    "texto": "Quien participa entrega una sola obra, tamaño A4, hasta el 30 de mayo."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "maiz"
+   },
+   "esperado": {
+    "texto": "Muchas familias del valle siembran maíz; algunas, también papa."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "parafrasis",
+   "entrada": {
+    "tipo": "parafrasis",
+    "item": "calculadora"
+   },
+   "esperado": {
+    "texto": "Pedro usó en el examen la calculadora que Rosa le prestó."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "relaciones",
+   "entrada": {
+    "tipo": "relacion-examen",
+    "item": "habas"
+   },
+   "esperado": {
+    "texto": "Hubo fuertes heladas en junio, así que Lampa perdió buena parte de sus habas."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "sintesis",
+   "entrada": {
+    "tipo": "sintesis-examen",
+    "item": "buzo"
+   },
+   "esperado": {
+    "texto": "Madre: buzo, por el frío; directora: uniforme, por orden."
+   }
+  }
+ ]
+}

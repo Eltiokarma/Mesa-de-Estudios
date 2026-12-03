@@ -5,6 +5,7 @@
   "unidades": [
     "razonamiento-verbal.resumen-y-sintesis"
   ],
+  "rehacer": ["razonamiento-verbal.resumen-y-sintesis"],
   "estado": "borrador",
   "version": "0.1.0",
   "banco": "../../contenido/razonamiento-verbal/indice-resumen-sintesis.json",

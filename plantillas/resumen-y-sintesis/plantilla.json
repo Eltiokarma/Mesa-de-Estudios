@@ -1,0 +1,20 @@
+{
+  "id": "resumen-y-sintesis",
+  "titulo": "Resumen y síntesis: quitar sin perder lo esencial, no cambiar el alcance, parafrasear, unir con su relación y sintetizar voces",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.resumen-y-sintesis"
+  ],
+  "temas": [
+    "Resumen literal",
+    "Paráfrasis",
+    "Resumen interpretativo",
+    "Síntesis"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

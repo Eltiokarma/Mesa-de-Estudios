@@ -1,0 +1,79 @@
+{
+  "titulo": "Resumen y síntesis: quitar sin perder lo esencial, no cambiar el alcance, parafrasear, unir con su relación y sintetizar voces: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Horario de la piscina. Cartel en la puerta de la piscina municipal. De: la municipalidad. La piscina abre de martes a domingo, de ocho a cuatro. Los lunes se cierra para limpiarla. El agua viene temperada de unas pozas cercanas. ¿Qué resumen conserva lo esencial? Datos: Resumen: lo esencial de un texto, dicho con menos palabras. Lo esencial: lo que hace falta para saber lo mismo que dice el texto. Alternativas: A) Abierta de ocho a cuatro; los lunes, cerrada por limpieza.   B) La piscina municipal abre de ocho de la mañana a cuatro de la tarde.   C) La piscina cobra un sol de entrada, de ocho a cuatro, salvo los lunes.   D) Los lunes, la piscina municipal se cierra por su limpieza.",
+      "respuesta": "A) Abierta de ocho a cuatro; los lunes, cerrada por limpieza.",
+      "pasos": [
+        "Dice el horario y el día que cierra, sin el adorno del agua."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El río Ramis. Revista escolar de ciencias. De: el club de ciencias. Después de una lluvia fuerte, el río Ramis puede desbordarse. No ocurre todos los años: depende de cuánto llueva en la sierra. ¿Qué resumen es fiel al texto? Datos: Resumen fiel: dice lo mismo que el texto, sin quitar lo esencial ni agregar nada. Alcance: de cuántos habla una frase y con cuánta seguridad lo dice. Alternativas: A) Después de cada lluvia fuerte, el río Ramis se desbordará seguro.   B) El río Ramis nunca se desborda, aunque llueva fuerte en la sierra.   C) El río Ramis siempre se desborda en la temporada de lluvias de cada año.   D) Con aguaceros, el Ramis puede salir de su cauce; no pasa cada año.",
+      "respuesta": "D) Con aguaceros, el Ramis puede salir de su cauce; no pasa cada año.",
+      "pasos": [
+        "Conserva «puede» y que depende de la lluvia: no lo da por seguro."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Vacunación. Aviso del centro de salud. De: el centro de salud. Primero se vacunará a los mayores de sesenta años, y después a los niños. ¿Qué versión dice lo mismo con otras palabras? Datos: Paráfrasis: lo que dice un texto, contado con otras palabras. Original: el texto del que sale la paráfrasis. Alternativas: A) Los niños se vacunarán primero, y luego los mayores de sesenta años.   B) Los niños se vacunan luego de los mayores de sesenta años.   C) El centro de salud vacunará a los mayores de sesenta años de edad.   D) Los niños no tendrán ninguna vacuna en el centro de salud.",
+      "respuesta": "B) Los niños se vacunan luego de los mayores de sesenta años.",
+      "pasos": [
+        "Dice el mismo orden con otras palabras: los niños, después."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Heladas en Lampa. Nota del periódico mural. De: el periódico mural. En junio hubo fuertes heladas en Lampa. Por eso, se perdió buena parte de la cosecha de habas. ¿Qué resumen une bien las ideas? Datos: Resumen interpretativo: junta varias ideas del texto en una oración, con palabras propias. Relación entre ideas: causa («por eso»), contraste («aun así», «aunque») u orden («primero», «después»). Alternativas: A) Hubo fuertes heladas en junio, así que Lampa perdió buena parte de sus habas.   B) En junio hubo fuertes heladas en la provincia de Lampa.   C) Lampa perdió buena parte de sus habas, y por eso hubo heladas este junio.   D) Se habla de junio, de las heladas, de Lampa y de las habas.",
+      "respuesta": "A) Hubo fuertes heladas en junio, así que Lampa perdió buena parte de sus habas.",
+      "pasos": [
+        "Une las dos ideas como causa y efecto, igual que «por eso»."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La cancha nueva. Radio de la comunidad. Dice el alcalde: «La cancha nueva tendrá césped sintético. Durará más años que el pasto natural.» Dice un entrenador: «Me parece bien el césped sintético. Los chicos podrán jugar aunque llueva.» ¿Qué síntesis es fiel a las dos fuentes? Datos: Síntesis: lo que dicen dos fuentes o más, juntado en pocas palabras. Fuente: la persona o el texto de donde sale lo que se dice. Alternativas: A) El alcalde y el entrenador discrepan sobre el césped de la cancha nueva.   B) El alcalde: césped sintético, durará más; el entrenador: podrán jugar aunque llueva.   C) El alcalde: podrán jugar aunque llueva; el entrenador: césped sintético, durará más.   D) Ambos apoyan el césped sintético, pero la cancha se abrirá en julio.",
+      "respuesta": "B) El alcalde: césped sintético, durará más; el entrenador: podrán jugar aunque llueva.",
+      "pasos": [
+        "Junta a los dos, con la razón de cada uno."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Leer en casa. Informe del municipio escolar. De: el municipio escolar. Según la encuesta, siete de cada diez alumnos leen en casa. Pocos van a la biblioteca del colegio en las tardes. ¿Qué resumen es fiel al texto? Datos: Resumen fiel: dice lo mismo que el texto, sin quitar lo esencial ni agregar nada. Alcance: de cuántos habla una frase y con cuánta seguridad lo dice. Alternativas: A) La mayoría lee en casa, pero a la biblioteca, en las tardes, van pocos.   B) Siete de cada diez leen en casa porque la biblioteca cierra a las tres.   C) El municipio escolar hizo una encuesta sobre los alumnos.   D) Todos los alumnos leen en casa, según la encuesta del municipio.   E) Ningún alumno del colegio va a la biblioteca en las tardes.",
+      "respuesta": "A) La mayoría lee en casa, pero a la biblioteca, en las tardes, van pocos.",
+      "pasos": [
+        "Conserva siete de cada diez como mayoría, y «pocos»: no los cambia por todos ni por ninguno."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. La quinua del huerto. Nota del periódico mural. De: el periódico mural. Primero, los alumnos limpiaron el terreno. Después sembraron las semillas de quinua. En mayo cosecharon. ¿Qué resumen une bien las ideas? Datos: Resumen interpretativo: junta varias ideas del texto en una oración, con palabras propias. Relación entre ideas: causa («por eso»), contraste («aun así», «aunque») u orden («primero», «después»). Alternativas: A) Sembraron quinua, limpiaron la chacra y en mayo hubo cosecha.   B) En mayo, los alumnos cosecharon la quinua del huerto del colegio.   C) Limpiaron la chacra, sembraron quinua y en mayo hubo cosecha.   D) Se habla de un terreno, de semillas, de quinua y del mes de mayo.   E) Cosecharon en mayo porque sembraron la quinua en un terreno bien limpio.",
+      "respuesta": "C) Limpiaron la chacra, sembraron quinua y en mayo hubo cosecha.",
+      "pasos": [
+        "Cuenta los tres pasos en el orden en que pasaron."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Taller de radio. Periódico mural del colegio. Dice la directora: «Propongo un taller de radio los viernes. Así los alumnos aprenden a hablar en público.» Dice el delegado: «Queremos un taller de radio. Sería una forma de que el colegio se entere de sus noticias.» ¿Qué síntesis es fiel a las dos fuentes? Datos: Síntesis: lo que dicen dos fuentes o más, juntado en pocas palabras. Fuente: la persona o el texto de donde sale lo que se dice. Alternativas: A) La directora y el delegado discrepan sobre el taller de radio.   B) Ambos quieren radio: ella, por noticias; él, por hablar en público.   C) Un taller de radio ayuda a los alumnos a hablar en público.   D) La directora y el delegado quieren taller de radio, y lo pagará el colegio.   E) Ambos quieren radio: ella, por hablar en público; él, por noticias.",
+      "respuesta": "E) Ambos quieren radio: ella, por hablar en público; él, por noticias.",
+      "pasos": [
+        "Junta a los dos, con lo que quiere cada uno y su razón."
+      ]
+    }
+  ]
+}

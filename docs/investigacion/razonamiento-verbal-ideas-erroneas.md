@@ -318,6 +318,16 @@ Agregados en la etapa 12 (3 dic 2026) para la unidad «El texto y sus tipos» (`
 | RVT10 | **Se confunde deducir con juzgar** (una pregunta crítica se toma por inferencial, o al revés). | «¿Tienen razón los vecinos que temen?»: «inferencial». | Sin estudio encontrado. | Hipótesis | — |
 | RVT11 | **Se decide el tipo por palabras sueltas** (adjetivos: descriptivo; verbos en pasado: narrativo). | Un texto que propone algo y usa muchos adjetivos: «descriptivo». | Sin estudio encontrado; vecino de RV41. | Hipótesis (ligada a RV41) | — |
 
+### Resumen y síntesis (códigos RVR, etapa 13)
+
+Agregados en la etapa 13 (3 dic 2026) para la unidad «Resumen y síntesis» (`contenido/teoria/razonamiento-verbal/resumen-y-sintesis.js`, propuesta en `docs/etapa13/propuesta-razonamiento-verbal.md`) y su práctica (`plantillas/resumen-y-sintesis/`). Llevan prefijo propio (RVR); se usan junto con RV1, RV2, RV3, RV5, RV10, RV11, RV43, RV44, RV58, RV59, RV60 y RV61. San Marcos anota trampas de este tipo en sus claves de resumen (`docs/datos/admision-unmsm.csv`: «resumen que omite… o restringe el alcance»), pero no hay estudio que mida cada error: los tres son hipótesis.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVR1 | **Al resumir se borra una condición, una excepción o un plazo.** | «El almuerzo es a la una; los martes, a las doce» se resume «El almuerzo es a la una». | Vecino de RVE8 (el encargo 3 trae el mismo ejemplo para resumen: se conserva la lista y se borra la condición); sin dato propio. | Hipótesis (ligada a RVE8) | — |
+| RVR2 | **Se cambia una posibilidad por una certeza.** | «En julio puede haber heladas» se resume «En julio habrá heladas». | Sin estudio encontrado; vecino de RV11. | Hipótesis (ligada a RV11) | — |
+| RVR3 | **Se invierte la relación: la causa por el efecto, el orden de dos hechos o quién hace qué.** | «El club le ganó a Juliaca» se parafrasea «Juliaca le ganó al club», con casi las mismas palabras. | Sin estudio encontrado; vecino de RV44. | Hipótesis (ligada a RV44) | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:

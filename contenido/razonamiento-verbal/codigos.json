@@ -748,5 +748,20 @@
   "nombre": "Se decide el tipo por palabras sueltas",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVR1": {
+  "nombre": "Al resumir se borra una condición, una excepción o un plazo",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVR2": {
+  "nombre": "Se cambia una posibilidad por una certeza",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVR3": {
+  "nombre": "Se invierte la relación: la causa por el efecto, el orden de dos hechos o quién hace qué",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }
