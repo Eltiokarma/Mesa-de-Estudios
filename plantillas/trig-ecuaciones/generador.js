@@ -1,49 +1,27 @@
 /*
- * Generador: ecuaciones trigonométricas en un intervalo (cuántas soluciones, su suma, una de ellas).
- * Formato "predicciones" (docs/arquitectura.md). Funciona en el navegador
- * (window.Generadores['trig-ecuaciones']) y en Node (require). No usa ningún motor.
+ * Generador «trig-ecuaciones»: la práctica de las seis ideas de trigonometria.ecuaciones-trigonometricas
+ * (contenido/teoria/trigonometria/ecuaciones-trigonometricas.js). Formato "predicciones" (docs/arquitectura.md).
+ * Funciona en el navegador (window.Generadores['trig-ecuaciones']) y en Node (require). No usa ningún motor: las
+ * soluciones salen de Math y de la regla de cada función. Rehecho en la Etapa 13 (3 dic 2026; propuesta
+ * docs/etapa13/propuesta-trigonometria.md, decisión 7): salen los tipos viejos que pedían identidades que la unidad no
+ * enseña (suma a producto, degradar, tangente de la suma, coseno triple, la temperatura con dos ondas).
  *
- * Convenciones de _datos (para recalcular sin leer el código):
- *   Los ángulos van en GRADOS. El intervalo es siempre semiabierto: desde ≤ x < hasta (en grados),
- *   o 0 ≤ t < T cuando la variable es el tiempo t. Valores notables escritos como texto:
- *   '1/2', '-1/2', '√2/2', '-√3/2', '√3', '-√3/3', '0', '1', '-1', '2', '3/2', etc.
- *   modo: 'grados' (respuesta en grados), 'radianes' (respuesta en radianes, múltiplo de π),
- *   'cuantas' es un número de soluciones; 'horas' y 'segundos', valores de t.
- *   pide: 'cuantas' (número de soluciones), 'suma' (suma de todas las soluciones del intervalo),
- *   'kesima' (la j-ésima solución, de menor a mayor; j en el campo j), 'mayor' (la mayor),
- *   'primera' (la menor), 'segunda', 'menor' (la menor solución estrictamente positiva).
+ * Tipos por idea (TIPOS_POR_IDEA; nivel 1 un paso, 2 dos pasos, 3 de examen). generar(semilla, { idea }) da solo los de
+ * esa idea; generar(semilla, { tipo }) uno solo; sin nada, las seis ideas con el mismo peso.
+ *   cortes-recta      par-sen (1) los giros de sen x = u · cuantas-sen (2) a sen x + b = c · suma-sen (3) la suma de la vuelta
+ *   coseno-tangente   par-cos (1) · par-tan (2) · dos-cond (3) sen x = u₁ y cos x = u₂ a la vez
+ *   solucion-general  familia (1) en grados · es-sol (2) cuál ángulo es solución · general-rad (3) a fn x + b = 0, radianes
+ *   extremos          contar (1) cuántas en un intervalo · suma-tramo (2) la suma en [0; 2π⟩ o [0; 4π⟩ · nesima (3)
+ *   argumento         fam-arg (1) fn(nx) = u · cuantas-arg (2) · suma-arg (3)
+ *   factorizar        producto (1) · cuadratica (2) cuántas · identidad (3) la suma, con sen²x + cos²x = 1
  *
- * Tipos:
- *   lineal         fn(a·x + b) = k, fn ∈ {sen, cos}; b en grados; 0° ≤ x < 360°.
- *                  Campos: fn, a, b, k, modo, pide, j.
- *   horas          temperatura T(t) = c + p·sen(πt/12) + q·cos(πt/12), 0 ≤ t < 24 (horas);
- *                  se pide cuándo T(t) = valor. Campos: c, p, q (números; p o q pueden ser m√3,
- *                  guardados con su valor decimal y su texto pTxt, qTxt), valor, pide.
- *   suma-producto  f1(p·x) ± f2(q·x) = d, con f1, f2 ∈ {sen, cos} y d = 0 o d = g(m·x)
- *                  (m = (p + q)/2). Campos: f1, p, signo (+1 o −1), f2, q, rhs ('0' o
- *                  'sen m' o 'cos m'), m, hasta (360), modo, pide.
- *   degradar       f1²(p·x) ± f2²(q·x) = d, d ∈ {0, 1}. Campos: f1, p, signo, f2, q, d, modo, pide.
- *                  Con modo 'segundos', x = 30·t grados (x = πt/6) y 0 ≤ t < 12.
- *   cuadratica     sub 'coseno': α·sen²(x) + β·cos(x) = γ, con x = 30·t grados (πt/6), 0 ≤ t < T;
- *                  campos alfa, beta, gamma, T, pide ('cuantas'). Sub 'senales': dos señales
- *                  s1(t) = forma escrita y s2(t) = cos(πt/3) que coinciden; x = πt/6 = 30·t grados.
- *                  La forma escrita de s1: 'directa' A·sen(x) + B; 'pi-menos' A·sen(π − x) + B;
- *                  'pi-mas' A'·sen(π + x) + B (A' es el coeficiente escrito, campo Aesc);
- *                  'cos-menos' A·cos(x − π/2) + B. Campos: forma, Aesc, B, T, pide.
- *   cubica         cos(3x)·sec(x) = k en 0 ≤ x < 360°. Campos: k, modo, pide ('cuantas', 'suma' o
- *                  'cisterna'). En 'cisterna', la suma S de las soluciones en radianes, leída en
- *                  metros, es el perímetro de la base circular de una cisterna de altura h (m);
- *                  se pide su volumen en m³.
- *   tangente       (tan(p·x) + s·tan(q·x)) / (1 − s·tan(p·x)·tan(q·x)) = k, s = ±1, en
- *                  0° ≤ x < 360°; las soluciones deben dejar definidas tan(p·x) y tan(q·x).
- *                  Campos: p, q, signo (s), k, modo, pide.
- *
- * Errores con código del informe docs/investigacion/trigonometria-ideas-erroneas.md:
- * TR21 (pierde soluciones o deja una que sobra: parcial), TR12 (signo: parcial), TR11 (cruza seno
- * y coseno: parcial), TR16 (linealidad, falta el 2: parcial), TR22 (parcial en sus formas exactas desde el 1 dic 2026;
- * hipótesis cuando se elige mal entre soluciones bien listadas) y TR14-reduccion-con-signo (hipótesis: la forma de
- * signo de TR14, que ningún estudio describe).
- * Los TE-* son hipótesis nuestras.
+ * Colores (cabecera de la teoría): x carmín (x, h); sen y tan naranja (fv, o); cos turquesa (fh, i). Datos (punto 13): la
+ * regla de cada función, los notables y la identidad que se usa; nunca el valor pedido.
+ * Errores: TR12, TR21 y TR22 (parciales, docs/investigacion/trigonometria-ideas-erroneas.md; TR22 por BT16); los ECU-*,
+ * DESP, BORD y PROD son hipótesis de la propuesta (decisión 8). Cada explicación empieza por lo que el alumno hizo bien.
+ * Los ítems tri-26 y tri-27 de la prueba del curso no salen aquí: sen x · (2 cos x + √3) = 0 y cos x · (2 sen x − √2) = 0
+ * no están en la lista de productos, ni la suma de tan x = −√3/3 o √3 en la de sumas.
+ * Cuentas comprobadas con un script aparte (casos.json, «verificacion») y con el recálculo de generador.test.js.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
@@ -54,606 +32,450 @@
 })(typeof self !== 'undefined' ? self : this, function (Azar, P) {
   'use strict';
   const ID = 'trig-ecuaciones';
-  const INF = 'docs/investigacion/trigonometria-ideas-erroneas.md';
-  const h = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: null });
-  const hi = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'hipotesis', fuente: INF });
-  const pa = (id, valor, explicacion) => ({ id, valor, explicacion, respaldo: 'parcial', fuente: INF });
-  // TR22 (quedarse con las soluciones de un solo cuadrante o de una sola familia) sube a parcial en sus formas exactas
-  // (encargo 3, 1 dic 2026): Castro y Cárcamo (2023) lo documentan sin porcentaje; ver el informe. Elegir mal entre
-  // soluciones bien listadas (TR22-primera, TR22-otra-vez) sigue como hipótesis.
-  const v = P.v;
-  const f = x => P.formatear(x, 2);
-  const menos = t => String(t).replace(/^-/, '−');
-
-  // Ángulo principal de cada valor notable, en grados.
-  const NOT = {
-    sen: { '0': 0, '1/2': 30, '-1/2': -30, '√2/2': 45, '-√2/2': -45, '√3/2': 60, '-√3/2': -60, '1': 90, '-1': -90 },
-    cos: { '1': 0, '√3/2': 30, '√2/2': 45, '1/2': 60, '0': 90, '-1/2': 120, '-√2/2': 135, '-√3/2': 150, '-1': 180 },
-    tan: { '0': 0, '√3/3': 30, '1': 45, '√3': 60, '-√3/3': -30, '-1': -45, '-√3': -60 },
+  const TRI = 'docs/investigacion/trigonometria-ideas-erroneas.md';
+  const v = P.v, f = (x, d = 2) => P.formatear(x, d);
+  const PI = Math.PI, rad = g => g * PI / 180, deg = r => r * 180 / PI;
+  const red = a => Math.round(a * 1e6) / 1e6;
+  const m360 = g => red(((g % 360) + 360) % 360);
+  const mcd = (a, b) => (b ? mcd(b, a % b) : Math.abs(a));
+  const GR = g => `${String(red(g)).replace('-', '−').replace('.', ',')}°`;
+  function piQ(k, d = 1) { if (d < 0) { k = -k; d = -d; } const g = mcd(k, d) || 1; k /= g; d /= g; if (!k) return '0'; return `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}π${d === 1 ? '' : '/' + d}`; }
+  const piG = g => piQ(Math.round(g * 2), 360);
+  const yLista = xs => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
+  const EXA = [[0, '0'], [0.5, '1/2'], [Math.SQRT2 / 2, '√2/2'], [Math.sqrt(3) / 2, '√3/2'], [1, '1'], [Math.sqrt(3) / 3, '√3/3'], [Math.sqrt(3), '√3'], [2, '2']];
+  const ex = x => { const e = EXA.find(([n]) => Math.abs(Math.abs(x) - n) < 1e-9); return e ? (x < -1e-9 ? '−' : '') + e[1] : f(x); };
+  const U = { '0': 0, '1/2': 0.5, '−1/2': -0.5, '√2/2': Math.SQRT2 / 2, '−√2/2': -Math.SQRT2 / 2, '√3/2': Math.sqrt(3) / 2, '−√3/2': -Math.sqrt(3) / 2,
+    '1': 1, '−1': -1, '√3': Math.sqrt(3), '−√3': -Math.sqrt(3), '√3/3': Math.sqrt(3) / 3, '−√3/3': -Math.sqrt(3) / 3 };
+  const FN = { sen: g => Math.sin(rad(g)), cos: g => Math.cos(rad(g)), tan: g => Math.tan(rad(g)) };
+  const NOMF = { sen: 'seno', cos: 'coseno', tan: 'tangente' };
+  const ARC = {
+    sen: x => (Math.abs(x) <= 1 + 1e-12 ? red(deg(Math.asin(Math.max(-1, Math.min(1, x))))) : NaN),
+    cos: x => (Math.abs(x) <= 1 + 1e-12 ? red(deg(Math.acos(Math.max(-1, Math.min(1, x))))) : NaN),
+    tan: x => red(deg(Math.atan(x))),
   };
-  function valorK(t) {
-    const neg = t.startsWith('-'), s = neg ? t.slice(1) : t;
-    const R = { '√2/2': Math.SQRT2 / 2, '√3/2': Math.sqrt(3) / 2, '√3/3': Math.sqrt(3) / 3, '√3': Math.sqrt(3) };
-    let x = R[s];
-    if (x === undefined) { const [n, d] = s.split('/'); x = Number(n) / (d ? Number(d) : 1); }
-    return neg ? -x : x;
+  function vuelta(fn, x) {
+    const a = ARC[fn](x);
+    if (!Number.isFinite(a)) return [];
+    const c = fn === 'sen' ? [a, 180 - a] : fn === 'cos' ? [a, 360 - a] : [a, a + 180];
+    return [...new Set(c.map(m360))].sort((p, q) => p - q);
   }
-  const opuesto = k => (k === '0' ? '0' : k.startsWith('-') ? k.slice(1) : '-' + k);
-  const posible = k => Math.abs(valorK(k)) <= 1 + 1e-12;
+  function enTramo(fn, x, lo, hi, abLo = false, abHi = false) {
+    const out = new Set();
+    for (const s of vuelta(fn, x)) for (let q = -8; q <= 8; q++) {
+      const t = red(s + 360 * q);
+      if ((abLo ? t > lo + 1e-9 : t >= lo - 1e-9) && (abHi ? t < hi - 1e-9 : t <= hi + 1e-9)) out.add(t);
+    }
+    return [...out].sort((p, q) => p - q);
+  }
+  const suma = xs => xs.reduce((p, q) => p + q, 0);
+  const par = xs => yLista(xs.map(GR));
+  const VARS = { x: { nombre: 'el ángulo que se busca', color: 'h' }, fv: { nombre: 'el valor de sen o tan', color: 'o' }, fh: { nombre: 'el valor de cos', color: 'i' } };
+  const X = v('x', 'x');
+  const dF = fn => v(fn === 'cos' ? 'fh' : 'fv', fn);
+  const HIP = { respaldo: 'hipotesis', fuente: null };
+  const PAR = { respaldo: 'parcial', fuente: TRI };
+  const err = (id, texto, explicacion) => (texto === null || texto === undefined ? null
+    : Object.assign({ id, clave: String(texto), texto: String(texto), explicacion }, /^TR\d/.test(id) ? PAR : HIP));
+  const R = (texto, extra = {}) => Object.assign({ correcta: { clave: texto, texto } }, extra);
 
-  const limpiar = xs => {
-    const r = [];
-    for (const x of xs.map(y => Math.round(y * 1e6) / 1e6).sort((a, b) => a - b)) if (!r.length || Math.abs(r[r.length - 1] - x) > 1e-6) r.push(x);
-    return r;
+  // ---- Datos (una línea cada uno; herramientas, no el paso hecho) ----
+  const D = {
+    nS: 'sen 30° = 1/2; sen 45° = √2/2; sen 60° = √3/2; sen 90° = 1.',
+    nC: 'cos 30° = √3/2; cos 45° = √2/2; cos 60° = 1/2; cos 90° = 0.',
+    nT: 'tan 30° = √3/3; tan 45° = 1; tan 60° = √3.',
+    nSr: 'sen(π/6) = 1/2; sen(π/4) = √2/2; sen(π/3) = √3/2.',
+    nCr: 'cos(π/6) = √3/2; cos(π/4) = √2/2; cos(π/3) = 1/2.',
+    nTr: 'tan(π/6) = √3/3; tan(π/4) = 1; tan(π/3) = √3.',
+    arcS: 'arcsen u es el ángulo entre −90° y 90° cuyo seno es u.',
+    arcC: 'arccos u es el ángulo entre 0° y 180° cuyo coseno es u.',
+    arcT: 'arctan u es el ángulo mayor que −90° y menor que 90° cuya tangente es u.',
+    signo: 'sen(−x) = −sen x; tan(−x) = −tan x; cos(180° − x) = −cos x.',
+    espS: 'sen(180° − x) = sen x.', espC: 'cos(360° − x) = cos x.', medT: 'tan(x + 180°) = tan x.',
+    rango: 'sen x y cos x siempre están entre −1 y 1.',
+    senG: 'sen x = u: x = 180°k + (−1)ᵏα, con α = arcsen u.', cosG: 'cos x = u: x = 360°k ± α, con α = arccos u.', tanG: 'tan x = u: x = 180°k + α, con α = arctan u.',
+    senR: 'sen x = u: x = kπ + (−1)ᵏα, con α = arcsen u.', cosR: 'cos x = u: x = 2kπ ± α, con α = arccos u.', tanR: 'tan x = u: x = kπ + α, con α = arctan u.',
+    k: 'k es un entero: …, −2, −1, 0, 1, 2, …',
+    iv: '[a; b] incluye a y b; ⟨a; b⟩ no incluye ninguno; [a; b⟩ incluye a y no b.',
+    prod: 'Si A · B = 0, entonces A = 0 o B = 0.',
+    pit: 'sen²x + cos²x = 1.',
+    t: 'Con t = sen x (o t = cos x), la ecuación queda en t.',
+    tanDef: 'tan x = sen x / cos x, y no existe si cos x = 0.',
   };
-  const sumar = xs => xs.reduce((a, b) => a + b, 0);
+  const gen = fn => ({ sen: D.senG, cos: D.cosG, tan: D.tanG })[fn];
+  const genR = fn => ({ sen: D.senR, cos: D.cosR, tan: D.tanR })[fn];
+  const nota = fn => ({ sen: D.nS, cos: D.nC, tan: D.nT })[fn];
+  const notaR = fn => ({ sen: D.nSr, cos: D.nCr, tan: D.nTr })[fn];
 
-  // Soluciones de fn(a·x + b) = k con desde ≤ x < hasta (grados). familias: una lista por cada
-  // ángulo base (sen: α y 180° − α; cos: β y −β; tan: γ).
-  function familias(fn, k, a = 1, b = 0, desde = 0, hasta = 360, cerrado = false) {
-    const al = (NOT[fn] || {})[k];
-    if (al === undefined) return [];
-    const bases = fn === 'sen' ? [al, 180 - al] : fn === 'cos' ? [al, -al] : [al];
-    const per = fn === 'tan' ? 180 : 360;
-    return bases.map(u0 => {
-      const out = [];
-      for (let n = -80; n <= 80; n++) {
-        const x = (u0 + per * n - b) / a;
-        if (x > desde - 1e-9 && (cerrado ? x < hasta + 1e-9 : x < hasta - 1e-9)) out.push(x);
-      }
-      return limpiar(out);
+  // ===================== Idea 1: seno en una vuelta =====================
+  const SEN_U = ['1/2', '−1/2', '√2/2', '−√2/2', '√3/2', '−√3/2'];
+  function parSen(rng) {
+    const ut = rng.elegir(SEN_U), u = U[ut], s = vuelta('sen', u), a = ARC.sen(u);
+    return R(par(s), {
+      enunciado: ['La válvula de una rueda de radio 1 está a la altura sen x.'], pregunta: ['¿Qué ángulos de [0°; 360°⟩ cumplen ', dF('sen'), ' ', X, ' = ', v('fv', ut), '?'],
+      datos: [D.nS, D.arcS, D.signo],
+      errores: [err('TR12', par(vuelta('sen', -u)), 'Los dos espejos están bien elegidos, pero tienen el signo cambiado.'),
+        err('TR22', `Solo ${GR(s[0])}`, `${GR(s[0])} cumple, pero la rueda vuelve a esa altura en ${GR(s[1])}.`),
+        err('ECU-PATRON', par([a, -a].map(m360).sort((p, q) => p - q)), 'El primer giro está bien, pero 360° − α es la regla del coseno.'),
+        err('ECU-FUERA', a < 0 ? yLista([GR(a), GR(180 - a)]) : null, `${GR(a)} cumple, pero no está en la vuelta: ahí es ${GR(a + 360)}.`)],
+      solucion: [[`α = arcsen(${ut}) = ${GR(a)}; los giros de la vuelta son 180° − α y α${a < 0 ? ' + 360°' : ''}.`], [X, ` = ${yLista(s.map(GR)).replace(' y ', ' o ')}`]],
+      _datos: { fn: 'sen', u, lo: 0, hi: 360, abHi: true },
     });
   }
-  const soluciones = (fn, k, a, b, desde, hasta, cerrado) => limpiar([].concat(...familias(fn, k, a, b, desde, hasta, cerrado)));
-  const resumen = xs => ({ soluciones: xs, cuantas: xs.length, suma: sumar(xs) });
+  const CUANT = [[2, 1, 2], [2, -1, 0], [3, 3, 0], [4, 2, 4], [2, 3, 2], [3, -1, 2], [2, 2, 3], [5, 2, -3], [4, -1, 3], [2, 1, -3], [3, 2, 7], [2, -1, 3], [4, 1, 9], [6, 1, 4]];
+  function cuantasSen(rng) {
+    const [a, b, c] = rng.elegir(CUANT), u = (c - b) / a, n = vuelta('sen', u).length;
+    const nom = ['Ninguna', 'Una', 'Dos'][n];
+    return R(nom, {
+      enunciado: [`Ecuación: ${a} sen x ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${c < 0 ? '−' + -c : c}.`],
+      pregunta: ['¿Cuántas soluciones tiene en [0°; 360°⟩?'],
+      datos: [D.rango, 'sen 90° = 1 y sen 270° = −1.'],
+      errores: [err('ECU-RANGO', n ? 'Ninguna' : null, `Despejar está bien: el seno queda en ${f(u)}, que está entre −1 y 1.`),
+        err('ECU-SIEMPRE-DOS', n !== 2 ? 'Dos' : null, n === 1 ? 'Con un seno de 1 o −1 los dos giros se juntan en uno.' : 'Dos habría si el seno estuviera entre −1 y 1.'),
+        err(n === 2 ? 'TR22' : 'ECU-RANGO', n !== 1 ? 'Una' : null, n === 2 ? 'Una es la de la calculadora; la vuelta tiene dos.' : 'Ese seno se sale de [−1; 1]: no hay ningún giro.'),
+        err('ECU-INFINITAS', 'Infinitas', 'Infinitas serían con todas las vueltas; aquí se pide una sola.')],
+      solucion: [[`Se despeja: sen x = ${f(u)}.`], [n === 0 ? 'Fuera de [−1; 1]: ninguna.' : n === 1 ? 'Es 1 o −1: un solo giro.' : 'Está entre −1 y 1: dos giros.']],
+      _datos: { a, b, c },
+    });
+  }
+  function sumaSen(rng) {
+    const a = rng.elegir([4, 6]), ut = rng.elegir(SEN_U), u = U[ut], s = vuelta('sen', u), al = ARC.sen(u);
+    const k = a / 2, num = ut.replace('−', '').replace('/2', ''), bT = num === '1' ? `${k}` : `${k}${num}`;
+    const sg = vuelta('sen', -u), cosP = [m360(al), m360(-al)];
+    return R(GR(suma(s)), {
+      enunciado: [`${a} `, dF('sen'), ' ', X, u > 0 ? ` − ${bT}` : ` + ${bT}`, ' = 0.'], pregunta: ['¿Cuánto suman sus soluciones en [0°; 360°⟩?'],
+      datos: [D.nS, D.arcS, D.signo],
+      errores: [err('TR12', GR(suma(sg)), 'Despejar y sumar está bien, pero con el signo cambiado.'),
+        err('TR22', GR(s[0]), 'Esa es una solución; falta la otra.'),
+        err('ECU-PATRON', GR(suma(cosP)), 'Despejar está bien, pero α y 360° − α es la regla del coseno.')],
+      solucion: [[`sen x = ${ut}: ${par(s)}.`], [`${GR(s[0])} + ${GR(s[1])} = `, v('x', GR(suma(s)))]],
+      _datos: { fn: 'sen', u, lo: 0, hi: 360, abHi: true, pide: 'suma' },
+    });
+  }
 
-  // ---------- textos ----------
-  const rad = g => P.pi(g * Math.PI / 180, '', 36);
-  const angTxt = (g, modo) => (modo === 'radianes' ? rad(g) : `${f(g)}°`);
-  function arg(a, b, modo, x = 'x') {
-    const c = `${a === 1 ? '' : f(a)}${x}`;
-    if (!b) return c;
-    return `${c} ${b > 0 ? '+' : '−'} ${angTxt(Math.abs(b), modo)}`;
+  // ===================== Idea 2: coseno y tangente =====================
+  const COS_U = ['1/2', '−1/2', '√2/2', '−√2/2', '√3/2', '−√3/2'];
+  const TAN_U = ['√3/3', '−√3/3', '1', '−1', '√3', '−√3'];
+  function parCos(rng) {
+    const ut = rng.elegir(COS_U), u = U[ut], s = vuelta('cos', u), a = ARC.cos(u);
+    return R(par(s), {
+      enunciado: ['El avance de la válvula de una rueda de radio 1 es cos x.'], pregunta: ['¿Qué ángulos de [0°; 360°⟩ cumplen ', dF('cos'), ' ', X, ' = ', v('fh', ut), '?'],
+      datos: [D.nC, D.arcC, D.espC],
+      errores: [err('ECU-PATRON', par([a, 180 - a].map(m360).sort((p, q) => p - q)), `${GR(a)} está bien, pero 180° − α es el espejo del seno.`),
+        err('ECU-PATRON', par([a, a + 180].map(m360).sort((p, q) => p - q)), `${GR(a)} está bien, pero sumar 180° es la regla de la tangente.`),
+        err('TR12', par(vuelta('cos', -u)), 'Los dos espejos están bien elegidos, pero con el signo cambiado.'),
+        err('TR22', `Solo ${GR(a)}`, `${GR(a)} cumple, pero su espejo de abajo, ${GR(360 - a)}, también.`)],
+      solucion: [[`α = arccos(${ut}) = ${GR(a)}; el otro giro es 360° − α.`], [X, ` = ${yLista(s.map(GR)).replace(' y ', ' o ')}`]],
+      _datos: { fn: 'cos', u, lo: 0, hi: 360, abHi: true },
+    });
   }
-  const intervaloTxt = (modo, hasta = 360) => (modo === 'radianes' ? `0 ≤ x < ${rad(hasta)}` : `0° ≤ x < ${hasta}°`);
-  const lista = (xs, modo) => xs.map(g => angTxt(g, modo)).join('; ');
-  const ORD = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta'];
-  const SINGULAR = { soluciones: 'solución', veces: 'vez' };
-  const cuantasTxt = (x, palabra = 'soluciones') => `${f(x)} ${x === 1 ? SINGULAR[palabra] : palabra}`;
-  // Ecuación fn(u) = k con los coeficientes enteros que pone la academia: 2 sen u = √3.
-  function igualdad(fn, u, k) {
-    const s = k.startsWith('-'), b = s ? k.slice(1) : k;
-    if (b.endsWith('/2')) return `2 ${fn}(${u}) = ${s ? '−' : ''}${b.slice(0, -2)}`;
-    if (b === '√3/3') return `3 ${fn}(${u}) = ${s ? '−' : ''}√3`;
-    return `${fn}(${u}) = ${menos(k)}`;
+  function parTan(rng) {
+    const ut = rng.elegir(TAN_U), u = U[ut], s = vuelta('tan', u), a = ARC.tan(u);
+    return R(par(s), {
+      enunciado: ['Una lámpara de dos haces deja su mancha a tan x metros del centro de la pared.'], pregunta: ['¿Qué ángulos de [0°; 360°⟩ cumplen ', dF('tan'), ' ', X, ' = ', v('fv', ut), '?'],
+      datos: [D.nT, D.arcT, 'tan(−x) = −tan x.'],
+      errores: [err('ECU-PATRON', par([a, 180 - a].map(m360).sort((p, q) => p - q)), 'Buscar un segundo giro está bien, pero 180° − α es el espejo del seno.'),
+        err('ECU-PATRON', par([a, -a].map(m360).sort((p, q) => p - q)), 'Buscar un segundo giro está bien, pero 360° − α es el espejo del coseno.'),
+        err('TR22', `Solo ${GR(s[0])}`, 'Ese giro cumple, pero media vuelta después el otro haz deja la mancha en el mismo lugar.'),
+        err('ECU-FUERA', a < 0 ? par([a, a + 180]) : null, `Sumar media vuelta está bien, pero ${GR(a)} no está en la vuelta.`)],
+      solucion: [[`α = arctan(${ut}) = ${GR(a)}; el otro giro está media vuelta después.`], [X, ` = ${yLista(s.map(GR)).replace(' y ', ' o ')}`]],
+      _datos: { fn: 'tan', u, lo: 0, hi: 360, abHi: true },
+    });
   }
-  // Término de un polinomio: «− 3 cos x», «+ cos x», «2 sen² x».
-  function poli(terms) {
-    let t = '';
-    for (const [c, s] of terms) {
-      if (!c) continue;
-      const abs = Math.abs(c), cuerpo = s ? (abs === 1 ? s : `${f(abs)} ${s}`) : f(abs);
-      t += t === '' ? (c < 0 ? '−' : '') + cuerpo : (c < 0 ? ' − ' : ' + ') + cuerpo;
+  const GIROS2 = [30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330];
+  function dosCond(rng) {
+    const g = rng.elegir(GIROS2), st = ex(FN.sen(g)), ct = ex(FN.cos(g));
+    const sS = vuelta('sen', FN.sen(g)), sC = vuelta('cos', FN.cos(g)), oS = sS.find(t => t !== g), oC = sC.find(t => t !== g);
+    return R(GR(g), {
+      enunciado: ['Un ángulo ', X, ' de [0°; 360°⟩ cumple ', dF('sen'), ' ', X, ` = ${st} y también `, dF('cos'), ' ', X, ` = ${ct}.`], pregunta: ['¿Cuánto vale ', X, '?'],
+      datos: [D.nS, D.nC, D.espS, D.espC],
+      errores: [err('ECU-SIS-PRIMERA', GR(oS), `${GR(oS)} cumple la del seno, pero no la del coseno.`),
+        err('ECU-SIS-PRIMERA', GR(oC), `${GR(oC)} cumple la del coseno, pero no la del seno.`),
+        err('ECU-SIS-UNION', par([g, oS].sort((p, q) => p - q)), 'Listar los giros del seno está bien, pero solo sirve el común.'),
+        err('ECU-SIS-VACIO', 'Ninguno', 'Las dos listas sí comparten un giro.')],
+      solucion: [[`sen x da ${par(sS)}; cos x da ${par(sC)}.`], ['El común: ', X, ` = ${GR(g)}`]],
+      _datos: { g },
+    });
+  }
+
+  // ===================== Idea 3: solución general =====================
+  const famG = (fn, a) => (fn === 'sen' ? `180°k + (−1)ᵏ · ${a < 0 ? `(${GR(a)})` : GR(a)}` : fn === 'cos' ? `360°k ± ${GR(Math.abs(a))}` : `180°k ${a < 0 ? '−' : '+'} ${GR(Math.abs(a))}`);
+  const famR = (fn, a) => (fn === 'sen' ? `kπ + (−1)ᵏ${a < 0 ? `(${piG(a)})` : piG(a)}` : fn === 'cos' ? `2kπ ± ${piG(Math.abs(a))}` : `kπ ${a < 0 ? '−' : '+'} ${piG(Math.abs(a))}`);
+  const GEN = [['sen', '1/2'], ['sen', '√3/2'], ['sen', '−√2/2'], ['cos', '√3/2'], ['cos', '−√2/2'], ['cos', '−1/2'], ['tan', '1'], ['tan', '−√3'], ['tan', '√3/3']];
+  const OTRAS = { sen: ['cos', 'tan'], cos: ['sen', 'tan'], tan: ['sen', 'cos'] };
+  function familia(rng) {
+    const [fn, ut] = rng.elegir(GEN), a = ARC[fn](U[ut]);
+    return R(famG(fn, a), {
+      enunciado: ['Se piden todas las soluciones, de todas las vueltas.'], pregunta: ['¿Cuál es la solución general de ', dF(fn), ' ', X, ' = ', v(fn === 'cos' ? 'fh' : 'fv', ut), ', en grados? (k es entero)'],
+      datos: [D.senG, D.cosG, D.tanG, nota(fn)],
+      errores: [...OTRAS[fn].map(o => err('ECU-PATRON', famG(o, a), `El valor principal está bien, pero esa es la forma del ${NOMF[o]}.`)),
+        err('TR22', fn === 'tan' ? `360°k ${a < 0 ? '−' : '+'} ${GR(Math.abs(a))}` : `360°k + ${GR(a)}`, fn === 'tan' ? 'Sumar vueltas está bien, pero la tangente se repite cada media vuelta.' : 'Esa familia está bien, pero falta la del espejo.')],
+      solucion: [[`α = ${GR(a)}; se usa la forma del ${NOMF[fn]}.`], [X, ' = ', v('x', famG(fn, a))]],
+      _datos: { fn, u: U[ut], forma: 'grados' },
+    });
+  }
+  function esSol(rng) {
+    const fn = rng.elegir(['sen', 'cos']), a = rng.elegir([30, 60]), ut = ex(FN[fn](a)), k = rng.elegir([-2, -1, 1, 2]);
+    const buena = (fn === 'sen' ? rng.elegir([a, 180 - a]) : rng.elegir([a, -a])) + 360 * k;
+    const malS = (fn === 'sen' ? -a : 180 - a) + 360 * k, malT = a + 180 + 360 * k, malV = 90 - a + 360 * k;
+    return R(GR(buena), {
+      enunciado: ['Se busca un ángulo de otra vuelta.'], pregunta: ['¿Cuál de estos ángulos es solución de ', dF(fn), ' ', X, ' = ', v(fn === 'cos' ? 'fh' : 'fv', ut), '?'],
+      datos: [fn === 'sen' ? D.senG : D.cosG, nota(fn)],
+      errores: [err('ECU-PATRON', GR(malS), `Sumar vueltas está bien, pero sale del espejo ${fn === 'sen' ? 'del coseno' : 'del seno'}.`),
+        err('ECU-MEDIA-VUELTA', GR(malT), 'Partir del valor principal está bien, pero media vuelta cambia el signo.'),
+        err('VALO', GR(malV), `Sumar vueltas está bien, pero ${GR(90 - a)} es el ángulo con ${fn === 'sen' ? 'coseno' : 'seno'} ${ut}.`)],
+      solucion: [[`Quitando vueltas enteras queda un ángulo de la primera vuelta con ${NOMF[fn]} ${ut}.`], [`${fn} ${GR(buena)} = ${ut}`]],
+      _datos: { fn, u: FN[fn](a), buena },
+    });
+  }
+  const GENR = [['cos', '2', '+ √3', '−√3/2'], ['cos', '2', '− √2', '√2/2'], ['sen', '2', '+ 1', '−1/2'], ['sen', '2', '+ √2', '−√2/2'], ['tan', '3', '− √3', '√3/3'], ['tan', '1', '+ 1', '−1'], ['cos', '2', '+ 1', '−1/2'], ['sen', '2', '− √2', '√2/2']];
+  function generalRad(rng) {
+    const [fn, a, b, ut] = rng.elegir(GENR), al = ARC[fn](U[ut]);
+    return R(famR(fn, al), {
+      enunciado: [a === '1' ? '' : `${a} `, dF(fn), ' ', X, ` ${b} = 0.`], pregunta: ['¿Cuál es su solución general? (k es entero)'],
+      datos: [D.senR, D.cosR, D.tanR, notaR(fn), fn === 'cos' ? 'arccos(−u) = π − arccos u.' : `arc${fn}(−u) = −arc${fn} u.`],
+      errores: [...OTRAS[fn].map(o => err('ECU-PATRON', famR(o, al), `El valor principal, ${piG(al)}, está bien, pero esa es la forma del ${NOMF[o]}.`)),
+        err('TR12', famR(fn, ARC[fn](-U[ut])), 'La forma es la correcta, pero con el signo cambiado.')],
+      solucion: [[`Se despeja: ${fn} x = ${ut}; α = ${piG(al)}.`], [X, ' = ', v('x', famR(fn, al))]],
+      _datos: { fn, u: U[ut], forma: 'radianes' },
+    });
+  }
+
+  // ===================== Idea 4: un intervalo =====================
+  const TRAMOS = [[0, 720, false, true], [-180, 180, false, false], [0, 540, false, false], [-360, 360, true, true], [0, 1080, false, true], [-90, 450, false, false], [180, 900, true, false]];
+  const iv = (a, b, ab, bb) => `${ab ? '⟨' : '['}${GR(a)}; ${GR(b)}${bb ? '⟩' : ']'}`;
+  const CUENTA_U = [['sen', '1/2'], ['sen', '−√3/2'], ['cos', '1/2'], ['cos', '−√2/2'], ['tan', '1'], ['tan', '−√3'], ['sen', '0'], ['cos', '1'], ['sen', '1'], ['cos', '−1']];
+  function contar(rng) {
+    for (let i = 0; i < 60; i++) {
+      const [fn, ut] = rng.elegir(CUENTA_U), [a, b, ab, bb] = rng.elegir(TRAMOS), u = U[ut];
+      const n = enTramo(fn, u, a, b, ab, bb).length, todo = enTramo(fn, u, a, b).length, nada = enTramo(fn, u, a, b, true, true).length;
+      if (n === todo && n === nada) continue;
+      return R(String(n), {
+        enunciado: [dF(fn), ' ', X, ' = ', v(fn === 'cos' ? 'fh' : 'fv', ut), ` en ${iv(a, b, ab, bb)}.`], pregunta: ['¿Cuántas soluciones tiene?'],
+        datos: [gen(fn), nota(fn), D.iv],
+        errores: [err('BORD', String(n === todo ? nada : todo), 'Los valores de k están bien, pero los extremos entran o no según su signo.'),
+          err('ECU-UNA-VUELTA', String(vuelta(fn, u).length), 'Esas son las de una vuelta; el intervalo es más largo.'),
+          err('ECU-SIEMPRE-DOS', String(Math.round(2 * (b - a) / 360)), 'Suponer dos por vuelta no basta: hay que listarlas.')],
+        solucion: [['Se dan valores enteros a k en cada familia y se guardan los del intervalo.'], [X, ` = ${yLista(enTramo(fn, u, a, b, ab, bb).map(GR))}`]],
+        _datos: { fn, u, lo: a, hi: b, abLo: ab, abHi: bb, pide: 'cuantas' },
+      });
     }
-    return t || '0';
+    return null;
+  }
+  // Sin tan x = ±√3/3 ni √3: la suma de esas es el ítem tri-27 de la prueba del curso.
+  const SUMA_U = [['sen', '1/2'], ['sen', '−√2/2'], ['cos', '−1/2'], ['cos', '√3/2'], ['tan', '1'], ['tan', '−√3'], ['cos', '−√3/2'], ['sen', '√2/2']];
+  function sumaTramo(rng) {
+    const [fn, ut] = rng.elegir(SUMA_U), u = U[ut], hasta = rng.elegir([360, 720]);
+    const s = enTramo(fn, u, 0, hasta, false, true), S = suma(s);
+    return R(piG(S), {
+      enunciado: [dF(fn), ' ', X, ' = ', v(fn === 'cos' ? 'fh' : 'fv', ut), ` en [0; ${hasta === 360 ? '2π' : '4π'}⟩.`], pregunta: ['¿Cuánto suman sus soluciones?'],
+      datos: [genR(fn), notaR(fn), D.iv],
+      errores: [err('ECU-UNA-VUELTA', hasta === 720 ? piG(suma(vuelta(fn, u))) : null, 'Esa es la suma de la primera vuelta; faltan las de la segunda.'),
+        err('TR12', piG(suma(enTramo(fn, -u, 0, hasta, false, true))), 'Listar y sumar está bien, pero con el signo cambiado.'),
+        err('TR22', piG(s[0]), 'Esa es solo la primera; se pide la suma de todas.')],
+      solucion: [[`Las soluciones son ${yLista(s.map(piG))}.`], [s.map(piG).join(' + '), ' = ', v('x', piG(S))]],
+      _datos: { fn, u, lo: 0, hi: hasta, abHi: true, pide: 'suma' },
+    });
+  }
+  const NES = [['cos', '1/2'], ['cos', '−√3/2'], ['sen', '√2/2'], ['sen', '−1/2'], ['tan', '−1'], ['cos', '√2/2'], ['sen', '√3/2'], ['tan', '√3']];
+  const ORD = { 2: 'segunda', 3: 'tercera', 4: 'cuarta' };
+  function nesima(rng) {
+    const [fn, ut] = rng.elegir(NES), u = U[ut], n = rng.elegir([2, 3, 4]);
+    const pos = enTramo(fn, u, 0, 1800, true, false), ok = pos[n - 1];
+    return R(GR(ok), {
+      enunciado: ['Se ordenan las soluciones positivas de ', dF(fn), ' ', X, ' = ', v(fn === 'cos' ? 'fh' : 'fv', ut), ', de menor a mayor.'], pregunta: [`¿Cuál es la ${ORD[n]}?`],
+      datos: [gen(fn), nota(fn), fn === 'cos' ? 'cos(180° − x) = −cos x.' : 'sen(−x) = −sen x; tan(−x) = −tan x.'],
+      errores: [err('ECU-CUENTA', GR(pos[n - 2]), 'Ese es la anterior en la lista.'),
+        err('ECU-CUENTA', GR(pos[n]), 'Ese es solución, pero viene después.'),
+        err('TR22', fn === 'tan' ? null : GR(pos[0] + 360 * (n - 1)), 'Sumar vueltas está bien, pero se olvida la otra familia.'),
+        err('ECU-CUENTA', GR(pos[0] + 360 * n), 'Ese cuenta vueltas, no soluciones en orden.')],
+      solucion: [['Se listan las positivas con las dos familias, en orden.'], [`${pos.slice(0, n + 1).map(GR).join(', ')}…`]],
+      _datos: { fn, u, n },
+    });
   }
 
-  // ---------- armado común ----------
-  function cerrar(rng, semilla, o) {
-    const unidad = o.modo;
-    // Si la correcta es entera (grados, horas, segundos, conteos), los distractores también.
-    const entero = x => Math.abs(x - Math.round(x)) < 1e-9;
-    if (o.modo !== 'radianes' && o.modo !== 'cisterna' && entero(o.correcta)) o = { ...o, errores: o.errores.filter(e => entero(e.valor)) };
-    let alternativas;
-    if (o.modo === 'radianes') {
-      const conv = g => g * Math.PI / 180;
-      alternativas = P.armar({ correcta: conv(o.correcta), errores: o.errores.map(e => ({ ...e, valor: conv(e.valor) })), rng, formato: 'pi', qmax: 36 });
-      if (o.distractores && alternativas.length >= 4) {
-        const alt2 = P.armar({ correcta: conv(o.correcta), errores: o.distractores.map(e => ({ ...e, valor: conv(e.valor) })), rng: Azar.crear(`${ID}|distractores|` + semilla), formato: 'pi', qmax: 36 });
-        if (alt2.length >= 4) alternativas = alt2;
-      }
-      return armado(semilla, o, alternativas, conv(o.correcta), 'rad');
-    }
-    const texto = o.texto || (o.modo === 'grados' ? (g => `${f(g)}°`) : o.modo === 'cuantas' ? (x => cuantasTxt(x, o.palabra)) : o.modo === 'horas' ? (x => `${f(x)} h`) : o.modo === 'segundos' ? (x => `${f(x)} s`) : null);
-    alternativas = P.armar({ correcta: o.correcta, errores: o.errores, rng, texto });
-    // Distractores revisados (para que la correcta no quede siempre en un extremo): se arman con un azar
-    // aparte y solo si lo de arriba ya sirve, para no mover la secuencia de rng ni los problemas.
-    if (o.distractores && alternativas.length >= 4) {
-      const ds = o.modo !== 'cisterna' && entero(o.correcta) ? o.distractores.filter(e => entero(e.valor)) : o.distractores;
-      const alt2 = P.armar({ correcta: o.correcta, errores: ds, rng: Azar.crear(`${ID}|distractores|` + semilla), texto });
-      if (alt2.length >= 4) alternativas = alt2;
-    }
-    return armado(semilla, o, alternativas, o.correcta, unidad === 'grados' ? '°' : unidad === 'cuantas' ? '' : unidad === 'horas' ? 'h' : unidad === 'segundos' ? 's' : unidad);
+  // ===================== Idea 5: el ángulo de adentro =====================
+  const fam5 = (fn, a, salto) => (fn === 'sen' ? `${GR(salto / 2)}k + (−1)ᵏ · ${GR(a)}` : fn === 'cos' ? `${GR(salto)}k ± ${GR(Math.abs(a))}` : `${GR(salto)}k ${a < 0 ? '−' : '+'} ${GR(Math.abs(a))}`);
+  const ARGF = [['cos', 2, '1/2'], ['cos', 3, '−1/2'], ['tan', 2, '√3'], ['tan', 3, '1'], ['cos', 2, '√2/2'], ['tan', 2, '−√3/3'], ['sen', 2, '1/2'], ['sen', 3, '1/2'], ['cos', 4, '√3/2'], ['tan', 4, '−1']];
+  function famArg(rng) {
+    const [fn, n, ut] = rng.elegir(ARGF), a = ARC[fn](U[ut]), base = fn === 'tan' ? 180 : 360;
+    const ok = fam5(fn, a / n, base / n);
+    return R(ok, {
+      enunciado: ['El seno, el coseno o la tangente recibe ', `${n}x.`], pregunta: ['¿Cuál es la solución general de ', dF(fn), ` ${n}x = `, v(fn === 'cos' ? 'fh' : 'fv', ut), ', en grados? (k es entero)'],
+      datos: [gen(fn), nota(fn)],
+      errores: [err('DESP', fam5(fn, a / n, base), `Dividir el ángulo entre ${n} está bien, pero el salto también se divide.`),
+        err('ECU-SIN-DIVIDIR', fam5(fn, a, base), `Esa es la solución para ${n}x; falta dividir todo entre ${n}.`),
+        err('DESP', fam5(fn, a, base / n), 'Dividir el salto está bien, pero también se divide el valor principal.'),
+        err('ECU-MULTIPLICA', fam5(fn, a * n, base * n), 'Despejar está bien pensado, pero se divide, no se multiplica.')],
+      solucion: [[`Para ${n}x, la forma de siempre; después se divide todo entre ${n}.`], [X, ' = ', v('x', ok)]],
+      _datos: { fn, n, u: U[ut] },
+    });
   }
-  function armado(semilla, o, alternativas, valor, unidad) {
-    const usadas = new Set([...o.enunciado, ...o.pregunta, ...o.solucion.flat()].filter(x => x && x.v).map(x => x.v));
-    const variables = Object.fromEntries(Object.entries(o.variables).filter(([k]) => usadas.has(k)));
-    return {
-      id: `${ID}#${semilla}`, variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: '',
-      alternativas, solucion: o.solucion, respuesta: { valor, unidad: o.unidad || unidad }, _datos: o.datos,
-    };
+  const conN = (fn, u, n) => enTramo(fn, u, 0, 360 * n, false, true).map(t => red(t / n));
+  const CUANT5 = [['sen', 2, '√3/2'], ['cos', 3, '1/2'], ['sen', 3, '−1/2'], ['cos', 2, '−√2/2'], ['tan', 3, '√3'], ['sen', 4, '1/2'], ['cos', 4, '0'], ['sen', 2, '−1/2']];
+  function cuantasArg(rng) {
+    const [fn, n, ut] = rng.elegir(CUANT5), m = conN(fn, U[ut], n).length, una = vuelta(fn, U[ut]).length;
+    return R(String(m), {
+      enunciado: [dF(fn), ` ${n}x = `, v(fn === 'cos' ? 'fh' : 'fv', ut), '.'], pregunta: ['¿Cuántas soluciones tiene en [0°; 360°⟩?'],
+      datos: [gen(fn), nota(fn)],
+      errores: [err('DESP', String(una), `Esas son las de ${fn} x; con ${n}x el ángulo de adentro da ${n} vueltas.`),
+        err('TR22', String(n), `Contar las ${n} vueltas está bien, pero en cada una hay ${una}.`),
+        err('ECU-MULTIPLICA', String(2 * m), 'Multiplicar por las vueltas está bien; otra vez por 2 cuenta doble.')],
+      solucion: [[`${n}x va de 0° a ${GR(360 * n)}: ${n} vueltas con ${una} soluciones cada una.`], [`${n} · ${una} = ${m}`]],
+      _datos: { fn, n, u: U[ut] },
+    });
   }
-  // Valor pedido de una lista de soluciones (grados o tiempo).
-  function pedido(xs, pide, j) {
-    if (!xs.length) return NaN;
-    if (pide === 'cuantas') return xs.length;
-    if (pide === 'suma') return sumar(xs);
-    if (pide === 'kesima') return xs.length >= j ? xs[j - 1] : NaN;
-    if (pide === 'mayor') return xs[xs.length - 1];
-    if (pide === 'primera') return xs[0];
-    if (pide === 'segunda') return xs.length >= 2 ? xs[1] : NaN;
-    if (pide === 'menor') { const p = xs.filter(x => x > 1e-9); return p.length ? p[0] : NaN; }
-    return NaN;
-  }
-  const preguntaDe = (pide, j, que = 'soluciones', del = 'de la ecuación') => ({
-    cuantas: `¿Cuántas ${que} tiene la ecuación en ese intervalo?`,
-    suma: `¿Cuánto suman todas las ${que} ${del} en ese intervalo?`,
-    kesima: `Ordenadas de menor a mayor, ¿cuál es la ${ORD[j - 1]} solución en ese intervalo?`,
-    mayor: '¿Cuál es la mayor solución en ese intervalo?',
-    menor: '¿Cuál es la menor solución positiva en ese intervalo?',
-  }[pide]);
-
-  const TIPOS = ['lineal', 'horas', 'suma-producto', 'degradar', 'cuadratica-coseno', 'senales', 'cubica', 'tangente'];
-  function generar(semilla) {
-    const rng = Azar.crear(`${ID}|` + semilla);
-    const tipo = rng.elegir(TIPOS);
-    for (let intento = 0; intento < 400; intento++) {
-      const pr = construir(rng, semilla, tipo);
-      if (pr && pr.alternativas.length >= 4) return pr;
-    }
-    throw new Error('No se pudo generar un problema con 4 alternativas distintas');
-  }
-  function construir(rng, semilla, tipo) {
-    if (tipo === 'lineal') return lineal(rng, semilla);
-    if (tipo === 'horas') return horas(rng, semilla);
-    if (tipo === 'suma-producto') return sumaProducto(rng, semilla);
-    if (tipo === 'degradar') return degradar(rng, semilla);
-    if (tipo === 'cuadratica-coseno') return cuadCoseno(rng, semilla);
-    if (tipo === 'senales') return senales(rng, semilla);
-    if (tipo === 'cubica') return cubica(rng, semilla);
-    return tangente(rng, semilla);
-  }
-  const multiplo5 = xs => xs.every(x => Math.abs(x / 5 - Math.round(x / 5)) < 1e-9);
-
-  // ---------- lineal: fn(ax + b) = k ----------
-  function lineal(rng, semilla) {
-    const fn = rng.elegir(['sen', 'cos']);
-    const k = rng.elegir(Object.keys(NOT[fn]).filter(x => !['0', '1', '-1'].includes(x)));
-    const a = rng.elegir([2, 3, 4]), b = rng.elegir([0, 30, -30, 60, -60, 90, 45]);
-    const modo = rng.elegir(['grados', 'radianes']);
-    const fam = familias(fn, k, a, b, 0, 360), sols = limpiar([].concat(...fam));
-    if (!multiplo5(sols) || sols.length < 3) return null;
-    const pide = rng.elegir(['suma', 'suma', 'kesima', 'mayor']);
-    const j = pide === 'kesima' ? rng.entero(2, Math.min(4, sols.length)) : null;
-    const correcta = pedido(sols, pide, j);
-    if (!(correcta > 0)) return null;
-    const u = arg(a, b, modo);
-    const variables = { k: { nombre: 'valor de la razón', color: 'o' }, u: { nombre: 'argumento', color: 'i' }, x: { nombre: 'solución', color: 'd' } };
-    const otra = fn === 'sen' ? 'cos' : 'sen';
-    const unaVuelta = limpiar([].concat(...familias(fn, k, 1, 0, 0, 360)).map(w => (w - b) / a).filter(x => x >= 0));
-    const swap = soluciones(otra, k, a, b, 0, 360);
-    const errores = [];
-    const uDe = xs => xs.map(x => a * x + b);
-    const despeje = (b ? `${b > 0 ? 'restar' : 'sumar'} ${angTxt(Math.abs(b), modo)} y ` : '') + `dividir entre ${a}`;
-    if (pide === 'suma') {
-      errores.push(pa('TR22-una-familia', sumar(fam[0]), `Sumaste solo las soluciones de una familia (las que salen del ángulo ${angTxt(NOT[fn][k], modo)}). ${fn === 'sen' ? 'El seno' : 'El coseno'} toma el mismo valor en dos ángulos por vuelta: faltan las de la otra familia.`));
-      errores.push(h('TE-suma-del-argumento', sumar(uDe(sols)), `Sumaste los valores del argumento ${u}, no los de x. A cada ángulo hallado le falta ${despeje}.`));
-      errores.push(h('TE-una-vuelta-del-argumento', sumar(unaVuelta), `Buscaste el argumento solo en una vuelta (de 0 a ${angTxt(360, modo)}). Como x llega hasta ${angTxt(360, modo)}, el argumento ${u} da ${a} vueltas: hay más soluciones.`));
-      errores.push(pa('TR11-cruza-seno-coseno', sumar(swap), `Resolviste ${otra}(${u}) = ${menos(k)}: cambiaste ${fn === 'sen' ? 'seno por coseno' : 'coseno por seno'}. Los ángulos de una y otra razón no son los mismos.`));
-    } else {
-      const tomar = xs => pedido(xs, pide, j);
-      if (pide === 'kesima') errores.push(hi('TR22-primera', sols[0], 'Te quedaste con la primera solución. Piden otra: hay que listarlas todas en el intervalo y ordenarlas.'));
-      else {
-        const fuera = soluciones(fn, k, a, b, 360, 720)[0];
-        errores.push(hi('TR21-fuera-del-intervalo', fuera, Math.abs(fuera - 360) < 1e-9 ? `x = ${angTxt(360, modo)} no entra: el intervalo es menor estricto (x < ${angTxt(360, modo)}).` : `Esa solución pasa de ${angTxt(360, modo)}: queda fuera del intervalo. La mayor es la última que cae antes de ${angTxt(360, modo)}.`));
-        errores.push(hi('TR22-primera', sols[0], 'Esa es la menor solución, no la mayor: hay que listar todas las del intervalo.'));
-      }
-      errores.push(h('TE-valor-del-argumento', tomar(uDe(sols)), `Ese es el valor del argumento ${u}, no el de x. Falta ${despeje}.`));
-      errores.push(h('TE-una-vuelta-del-argumento', tomar(unaVuelta), `Buscaste el argumento solo en una vuelta (de 0 a ${angTxt(360, modo)}). Como x llega hasta ${angTxt(360, modo)}, el argumento ${u} da ${a} vueltas.`));
-      errores.push(pa('TR11-cruza-seno-coseno', tomar(swap), `Resolviste ${otra}(${u}) = ${menos(k)}: cambiaste ${fn === 'sen' ? 'seno por coseno' : 'coseno por seno'}.`));
-      if (k.startsWith('-')) errores.push(pa('TR12-sin-signo', tomar(soluciones(fn, opuesto(k), a, b, 0, 360)), `Resolviste con ${menos(opuesto(k))}, sin el signo menos. El valor negativo pone los ángulos en otros cuadrantes.`));
-    }
-    const [izq, der] = igualdad(fn, u, k).split(' = ');
-    const enunciado = ['Resuelve ', `${izq} = `, v('k', der), ` en el intervalo ${intervaloTxt(modo)}.`];
-    const base = NOT[fn][k];
-    const bases = fn === 'sen' ? [base, 180 - base] : [base, -base];
-    const solucion = [
-      ['Llama ', v('u', `u = ${u}`), '. La ecuación es ', v('k', `${fn} u = ${menos(k)}`), '.'],
-      [`Si ${intervaloTxt(modo)}, entonces `, v('u', `${angTxt(b, modo)} ≤ u < ${angTxt(360 * a + b, modo)}`), `: el argumento da ${a} vueltas.`],
-      [`Ángulos base: ${lista(limpiar(bases), modo)}; sumando vueltas, `, v('u', `u = ${lista(uDe(sols), modo)}`), '.'],
-      [`Despeja x (${despeje}): `, v('x', `x = ${lista(sols, modo)}`), '.'],
-      [{ suma: 'La suma es ', kesima: `La ${ORD[j - 1]} es `, mayor: 'La mayor es ' }[pide], v('x', angTxt(correcta, modo)), '.'],
-    ];
-    return cerrar(rng, semilla, { modo, correcta, errores, variables, enunciado, pregunta: [preguntaDe(pide, j)], solucion,
-      datos: { tipo: 'lineal', fn, a, b, k, modo, pide, j } });
+  const SUMA5 = [['cos', 2, '1/2'], ['sen', 2, '−√2/2'], ['cos', 2, '−√3/2'], ['tan', 2, '√3'], ['sen', 2, '√3/2'], ['cos', 3, '−1'], ['tan', 3, '−1'], ['sen', 3, '1']];
+  function sumaArg(rng) {
+    const [fn, n, ut] = rng.elegir(SUMA5), u = U[ut], s = conN(fn, u, n), S = suma(s), vu = vuelta(fn, u);
+    return R(piG(S), {
+      enunciado: [dF(fn), ` ${n}x = `, v(fn === 'cos' ? 'fh' : 'fv', ut), ' en [0; 2π⟩.'], pregunta: ['¿Cuánto suman sus soluciones?'],
+      datos: [genR(fn), notaR(fn), 'Si x va de 0 a 2π, nx va de 0 a 2nπ.'],
+      errores: [err('DESP', piG(suma(vu) / n), `Dividir entre ${n} está bien, pero solo se tomó una vuelta de ${n}x.`),
+        err('ECU-SIN-DIVIDIR', piG(suma(vu)), `Esos son los ángulos de ${n}x sin dividir.`),
+        err('TR12', piG(suma(conN(fn, -u, n))), 'Dividir y sumar está bien, pero con el signo cambiado.'),
+        err('TR22', piG(s[0]), 'Esa es solo la primera.')],
+      solucion: [[`Se resuelve para ${n}x en [0; ${2 * n}π⟩ y se divide entre ${n}.`], [s.map(piG).join(' + '), ' = ', v('x', piG(S))]],
+      _datos: { fn, n, u, pide: 'suma' },
+    });
   }
 
-  // ---------- horas: temperatura con seno y coseno ----------
-  const PARES = [
-    { p: '√3', q: '1', pv: Math.sqrt(3), qv: 1, R: 2, phi: 30, raiz2: false },
-    { p: '1', q: '√3', pv: 1, qv: Math.sqrt(3), R: 2, phi: 60, raiz2: false },
-    { p: '√3', q: '-1', pv: Math.sqrt(3), qv: -1, R: 2, phi: -30, raiz2: false },
-    { p: '1', q: '-√3', pv: 1, qv: -Math.sqrt(3), R: 2, phi: -60, raiz2: false },
-    { p: '1', q: '1', pv: 1, qv: 1, R: Math.SQRT2, phi: 45, raiz2: true },
-  ];
-  const escalar = (m, t) => { const neg = t.startsWith('-'), s = neg ? t.slice(1) : t; return (neg ? '-' : '') + (s === '1' ? f(m) : f(m) + s); };
-  function horas(rng, semilla) {
-    const par = rng.elegir(PARES), m = rng.elegir([2, 3, 4, 5]), c = rng.entero(12, 20);
-    const sKey = par.raiz2 ? rng.elegir(['√2/2', '-√2/2', '0']) : rng.elegir(['1/2', '-1/2', '0']);
-    const Rm = par.R * m, valor = c + Rm * valorK(sKey);
-    const Rtxt = par.raiz2 ? `${f(m)}√2` : f(2 * m);
-    const xs = soluciones('sen', sKey, 1, par.phi, 0, 360);
-    const ts = xs.map(x => x / 15);
-    const pide = rng.elegir(['primera', 'segunda', 'suma']);
-    const correcta = pedido(ts, pide);
-    if (!(correcta > 0)) return null;
-    const pT = escalar(m, par.p), qT = escalar(m, par.q);
-    const tomar = xs2 => pedido(xs2.map(x => x / 15), pide);
-    const errores = [
-      h('TE-sin-desfase', tomar(soluciones('sen', sKey, 1, 0, 0, 360)), `Resolviste sen(πt/12) = ${menos(sKey)}, sin el ángulo que aparece al juntar seno y coseno: la suma es ${Rtxt}·sen(u ${par.phi > 0 ? '+' : '−'} ${Math.abs(par.phi)}°), no ${Rtxt}·sen u.`),
-      h('TE-desfase-al-reves', tomar(soluciones('sen', sKey, 1, -par.phi, 0, 360)), `Pusiste el ángulo con el signo cambiado: es sen(u ${par.phi > 0 ? '+' : '−'} ${Math.abs(par.phi)}°), no sen(u ${par.phi > 0 ? '−' : '+'} ${Math.abs(par.phi)}°).`),
-      h('TE-sin-restar-angulo', pedido(limpiar(xs.map(x => x + par.phi).filter(y => y >= 0 && y < 360)).map(x => x / 15), pide), `Pasaste a horas el ángulo completo πt/12 ${par.phi > 0 ? '+' : '−'} ${Math.abs(par.phi)}°. Primero hay que ${par.phi > 0 ? 'restar' : 'sumar'} ${Math.abs(par.phi)}° y recién dividir entre 15° por hora.`),
-    ];
-    if (pide === 'suma') {
-      errores.push(pa('TR22-una-sola', ts[0], 'Diste solo el primer instante. La temperatura pasa por ese valor más de una vez en el día: se suman todos.'));
-      errores.push(h('TE-solo-medio-dia', sumar(ts.filter(t => t < 12)), 'Sumaste solo los instantes antes del mediodía. El modelo vale para todo el día, 0 ≤ t < 24.'));
-    } else if (pide === 'primera') errores.push(hi('TR22-otra-vez', ts[1], 'Esa es la segunda vez que la temperatura toma ese valor; piden la primera.'));
-    else errores.push(hi('TR22-primera', ts[0], 'Esa es la primera vez; piden la segunda.'));
-    if (sKey.startsWith('-')) errores.push(pa('TR12-sin-signo', tomar(soluciones('sen', opuesto(sKey), 1, par.phi, 0, 360)), `Resolviste con sen = ${menos(opuesto(sKey))}: perdiste el signo. Si la temperatura queda bajo la media, el seno es negativo.`));
-    const variables = { T: { nombre: 'temperatura pedida', color: 'o' }, R: { nombre: 'amplitud', color: 'i' }, phi: { nombre: 'ángulo de desfase', color: 'h' }, t: { nombre: 'instante', color: 'd' } };
-    const signoQ = qT.startsWith('-') ? '−' : '+';
-    const formula = `T(t) = ${c} + ${pT === '1' ? '' : pT + ' '}sen(πt/12) ${signoQ} ${qT.replace(/^-/, '') === '1' ? '' : qT.replace(/^-/, '') + ' '}cos(πt/12)`.replace('  ', ' ');
-    const enunciado = ['Durante un día, la temperatura de un invernadero (en °C) sigue el modelo ', formula, ', donde t son las horas transcurridas desde la medianoche, con 0 ≤ t < 24.'];
-    const pregunta = [{ primera: '¿Para qué valor de t la temperatura llega por primera vez a ', segunda: '¿Para qué valor de t la temperatura vale, por segunda vez en el día, ', suma: '¿Cuánto suman todos los valores de t del día en que la temperatura vale ' }[pide], v('T', `${f(valor)} °C`), '?'];
-    const phiTxt = `${par.phi > 0 ? '+' : '−'} ${Math.abs(par.phi)}°`;
-    const solucion = [
-      ['Con u = πt/12 (en grados, 15t°): ', `${pT} sen u ${signoQ} ${qT.replace(/^-/, '')} cos u = `, v('R', Rtxt), ' sen(u ', v('phi', phiTxt), '), pues ', v('R', `√(${f(par.pv ** 2 * m * m)} + ${f(par.qv ** 2 * m * m)}) = ${Rtxt}`), '.'],
-      [v('T', `T = ${f(valor)}`), ` ⇒ ${Rtxt} sen(u ${phiTxt}) = ${f(valor - c)} ⇒ sen(u ${phiTxt}) = ${menos(sKey)}.`],
-      [`Como 0° ≤ u < 360°, el ángulo u ${phiTxt} va de ${f(par.phi)}° a ${f(360 + par.phi)}°: vale ${lista(xs.map(x => x + par.phi), 'grados')}.`],
-      ['Restando el desfase y dividiendo entre 15°: ', v('t', `t = ${ts.map(f).join('; ')}`), '.'],
-      [{ primera: 'La primera vez es ', segunda: 'La segunda vez es ', suma: 'La suma es ' }[pide], v('t', `${f(correcta)} h`), '.'],
-    ];
-    return cerrar(rng, semilla, { modo: 'horas', correcta, errores, variables, enunciado, pregunta, solucion,
-      datos: { tipo: 'horas', c, p: m * par.pv, q: m * par.qv, pTxt: pT, qTxt: qT, valor, pide } });
+  // ===================== Idea 6: factorizar =====================
+  const CEROS = { sen: 'sen 0° = sen 180° = 0.', cos: 'cos 90° = cos 270° = 0.', tan: 'tan 0° = tan 180° = 0.' };
+  const PROD = [['sen', 'cos', '2 cos x − 1', 0.5], ['cos', 'sen', '2 sen x − 1', 0.5], ['sen', 'cos', '2 cos x + √2', -Math.SQRT2 / 2], ['cos', 'sen', '2 sen x − √3', Math.sqrt(3) / 2],
+    ['tan', 'cos', '2 cos x + √3', -Math.sqrt(3) / 2], ['cos', 'sen', 'sen x − 1', 1], ['sen', 'cos', 'cos x − 1', 1], ['tan', 'sen', '2 sen x + 1', -0.5], ['sen', 'cos', '2 cos x + 1', -0.5]];
+  function producto(rng) {
+    const [f1, f2, seg, w] = rng.elegir(PROD);
+    const s1 = vuelta(f1, 0), s2 = vuelta(f2, w).filter(g => f1 !== 'tan' || Math.abs(Math.cos(rad(g))) > 1e-9);
+    const todas = [...new Set([...s1, ...s2])].sort((p, q) => p - q);
+    return R(String(todas.length), {
+      enunciado: [dF(f1), ' ', X, ` · (${seg}) = 0.`], pregunta: ['¿Cuántas soluciones tiene en [0°; 360°⟩?'],
+      datos: [D.prod, CEROS[f1], f2 === 'cos' ? D.nC : D.nS, ...(f1 === 'tan' ? [D.tanDef] : [])],
+      errores: [err('TR21', String(s2.length), `Resolver el segundo factor está bien, pero ${f1} x = 0 también anula el producto.`),
+        err('ECU-REPITE', String(s1.length + s2.length), 'Resolver cada factor está bien, pero un giro repetido se cuenta una vez.'),
+        err('PROD', String(s1.filter(g => s2.includes(g)).length), 'Basta con que un factor valga cero, no los dos.'),
+        err('ECU-CERO-UNA', String(new Set([s1[0], ...s2]).size), `${f1} x = 0 da dos giros en la vuelta, no uno.`),
+        err('BORD', todas.includes(0) ? String(todas.length + 1) : null, 'Juntar los giros está bien, pero 360° no entra: es el mismo punto que 0°.')],
+      solucion: [['Cada factor se iguala a cero y se juntan los giros sin repetir.'], [X, ` = ${yLista(todas.map(GR))}`]],
+      _datos: { f1, f2, w },
+    });
+  }
+  // 2t² + bt + c = 0 con t = sen x o cos x, raíces r1 y r2.
+  const CUAD = [['sen', 0.5, -1], ['cos', 1, -0.5], ['sen', -0.5, -1], ['cos', 0.5, -1], ['cos', -0.5, 2], ['cos', 0.5, 1], ['sen', 1, -2], ['cos', -1, 2], ['cos', 0.5, -2]];
+  const masT = (n, t) => (n === 0 ? '' : `${n < 0 ? ' − ' : ' + '}${Math.abs(n) === 1 ? '' : Math.abs(n) + ' '}${t}`);
+  const cuadTxt = (fn, r1, r2) => { const b = -2 * (r1 + r2), c = 2 * r1 * r2; return `2 ${fn}²x${masT(b, `${fn} x`)}${c === 0 ? '' : c < 0 ? ` − ${-c}` : ` + ${c}`} = 0`; };
+  function cuadratica(rng) {
+    const [fn, r1, r2] = rng.elegir(CUAD), a1 = vuelta(fn, r1), a2 = vuelta(fn, r2), n = new Set([...a1, ...a2]).size;
+    const vivas = [r1, r2].filter(r => Math.abs(r) <= 1).length, imposible = Math.abs(r1) > 1 || Math.abs(r2) > 1;
+    return R(String(n), {
+      enunciado: [cuadTxt(fn, r1, r2), '.'], pregunta: ['¿Cuántas soluciones tiene en [0°; 360°⟩?'],
+      datos: [D.t, D.prod, nota(fn), D.rango],
+      errores: [err('ECU-RANGO', imposible ? String(n + 2) : null, 'Factorizar está bien, pero la raíz que se sale de [−1; 1] se descarta.'),
+        err('ECU-SIEMPRE-DOS', 2 * vivas !== n ? String(2 * vivas) : null, 'Factorizar está bien, pero 1 o −1 da un solo giro.'),
+        err('TR22', String(a1.length), 'Las de una raíz están bien; la otra también se revisa.'),
+        err('TR22', String(vivas), 'Cada valor de t no es una solución: cada uno da sus giros.')],
+      solucion: [[`Con t = ${fn} x: t = ${ex(r1)} o t = ${ex(r2)}.`], [X, ` = ${yLista([...new Set([...a1, ...a2])].sort((p, q) => p - q).map(GR))}`]],
+      _datos: { fn, r1, r2 },
+    });
+  }
+  const IDEN = [['sen', 0.5, 1], ['sen', -0.5, 1], ['sen', 0.5, -1], ['sen', -0.5, -1], ['sen', 0.5, 2], ['cos', 0.5, 1], ['cos', -0.5, 1], ['cos', -0.5, -1], ['cos', 0.5, -2], ['cos', -0.5, 2]];
+  function identidad(rng) {
+    const [fn, r1, r2] = rng.elegir(IDEN), B = 2 * (r1 + r2), C = -2 - 2 * r1 * r2, otra = fn === 'sen' ? 'cos' : 'sen';
+    const s = [...new Set([...vuelta(fn, r1), ...vuelta(fn, r2)])], S = suma(s);
+    return R(piG(S), {
+      enunciado: [`2 ${otra}²x${masT(B, `${fn} x`)}${C < 0 ? ` − ${-C}` : ` + ${C}`} = 0, en [0; 2π⟩.`], pregunta: ['¿Cuánto suman sus soluciones?'],
+      datos: [D.pit, D.t, D.prod, notaR(fn), fn === 'sen' ? 'sen(π + x) = −sen x.' : 'cos(π − x) = −cos x.'],
+      errores: [err('TR22', piG(suma(vuelta(fn, r1))), 'Las de una raíz están bien; la otra también aporta.'),
+        err('TR12', piG(suma([...new Set([...vuelta(fn, -r1), ...vuelta(fn, -r2)])])), 'Factorizar está bien, pero los valores de t tienen el signo cambiado.'),
+        err('ECU-PATRON', piG(suma([...new Set([...vuelta(otra, r1), ...vuelta(otra, r2)])])), `Las raíces están bien, pero son valores de ${NOMF[fn]}, no de ${NOMF[otra]}.`)],
+      solucion: [[`Con ${otra}²x = 1 − ${fn}²x y t = ${fn} x: t = ${ex(r1)} o t = ${ex(r2)}.`], [s.map(piG).join(' + '), ' = ', v('x', piG(S))]],
+      _datos: { fn, r1, r2 },
+    });
   }
 
-  // ---------- suma-producto ----------
-  // Formas: lado izquierdo, forma de producto y factores [fn, k, coeficiente].
-  const FORMAS_SP = [
-    { f1: 'cos', signo: -1, f2: 'cos', rhs: '0', prod: (m, d) => `−2 sen ${m} · sen ${d} = 0`, fac: (m, d) => [['sen', '0', m], ['sen', '0', d]] },
-    { f1: 'sen', signo: 1, f2: 'sen', rhs: '0', prod: (m, d) => `2 sen ${m} · cos ${d} = 0`, fac: (m, d) => [['sen', '0', m], ['cos', '0', d]] },
-    { f1: 'sen', signo: -1, f2: 'sen', rhs: '0', prod: (m, d) => `2 cos ${m} · sen ${d} = 0`, fac: (m, d) => [['cos', '0', m], ['sen', '0', d]] },
-    { f1: 'cos', signo: 1, f2: 'cos', rhs: 'cos m', prod: (m, d) => `2 cos ${m} · cos ${d} = cos ${m} ⇒ cos ${m} · (2 cos ${d} − 1) = 0`, fac: (m, d) => [['cos', '0', m], ['cos', '1/2', d]], comun: true },
-    { f1: 'sen', signo: 1, f2: 'sen', rhs: 'sen m', prod: (m, d) => `2 sen ${m} · cos ${d} = sen ${m} ⇒ sen ${m} · (2 cos ${d} − 1) = 0`, fac: (m, d) => [['sen', '0', m], ['cos', '1/2', d]], comun: true },
-  ];
-  const PARES_PQ = [[3, 1], [5, 1], [5, 3], [4, 2], [6, 2], [7, 3]];
-  const xk = (a, x = 'x') => (a === 1 ? x : `${f(a)}${x}`);
-  const resolverFac = (fac, hasta = 360) => fac.map(([fn, k, a]) => soluciones(fn, k, a, 0, 0, hasta));
-  function sumaProducto(rng, semilla) {
-    const F = rng.elegir(FORMAS_SP), [p, q] = rng.elegir(PARES_PQ), m = (p + q) / 2, d = (p - q) / 2;
-    const modo = rng.elegir(['grados', 'radianes']), pide = rng.elegir(['cuantas', 'suma']);
-    const fac = F.fac(m, d), porFac = resolverFac(fac), sols = limpiar([].concat(...porFac));
-    if (sols.length > 14 || sols.length < 3) return null;
-    const correcta = pedido(sols, pide);
-    if (!(correcta > 0)) return null;
-    const M = xk(m), D = xk(d);
-    const lhs = `${F.f1} ${xk(p)} ${F.signo > 0 ? '+' : '−'} ${F.f2} ${xk(q)}`;
-    const rhs = F.rhs === '0' ? '0' : `${F.rhs.split(' ')[0]} ${M}`;
-    const tomar = xs => (pide === 'cuantas' ? xs.length : sumar(xs));
-    const facTxt = ([fn, k, a]) => `${fn} ${xk(a)} = ${menos(k)}`;
-    const errores = [];
-    if (F.comun) {
-      errores.push(pa('TR21-divide-entre-factor', tomar(porFac[1]), `Dividiste entre ${F.rhs.split(' ')[0]} ${M} y perdiste las soluciones de ${facTxt(fac[0])}. No se divide entre una expresión que puede valer cero: se factoriza.`));
-      const sin2 = limpiar([...porFac[0], ...soluciones('cos', '1', d, 0, 0, 360)]);
-      errores.push(hi('TR16-sin-el-2', tomar(sin2), `Olvidaste el 2 de la transformación: ${F.f1} A + ${F.f2} B = 2·${F.f1 === 'cos' ? 'cos' : 'sen'}((A + B)/2)·cos((A − B)/2). Sin el 2 queda cos ${D} = 1, que no es.`));
-    } else {
-      errores.push(pa('TR21-solo-primer-factor', tomar(porFac[0]), `Te quedaste con ${facTxt(fac[0])} y olvidaste el otro factor: si un producto es cero, cualquiera de los dos factores puede serlo.`));
-      errores.push(pa('TR21-solo-segundo-factor', tomar(porFac[1]), `Te quedaste con ${facTxt(fac[1])} y olvidaste el otro factor: si un producto es cero, cualquiera de los dos puede serlo.`));
-    }
-    const sinMitad = limpiar([].concat(...resolverFac(F.fac(p + q, p - q))));
-    errores.push(h('TE-sin-mitades', tomar(sinMitad), `Usaste A + B y A − B sin dividirlos entre 2. La transformación lleva (A + B)/2 = ${M} y (A − B)/2 = ${D}.`));
-    const repetidas = porFac[0].length + porFac[1].length > sols.length;
-    if (repetidas) errores.push(h('TE-repite-comunes', pide === 'cuantas' ? porFac[0].length + porFac[1].length : sumar(porFac[0]) + sumar(porFac[1]), 'Contaste dos veces los ángulos que anulan a los dos factores a la vez. Cada solución se cuenta una sola vez.'));
-    const en360 = fac.some(([fn, k, a]) => soluciones(fn, k, a, 0, 360, 361).some(x => Math.abs(x - 360) < 1e-9));
-    if (en360) errores.push(hi('TR21-incluye-extremo', pide === 'cuantas' ? sols.length + 1 : sumar(sols) + 360, `Contaste también x = ${angTxt(360, modo)}, que el intervalo deja fuera (es menor estricto).`));
-    const variables = { m: { nombre: 'semisuma', color: 'o' }, d: { nombre: 'semidiferencia', color: 'i' }, x: { nombre: 'soluciones', color: 'd' } };
-    const enunciado = ['Resuelve ', `${lhs} = ${rhs}`, ` en el intervalo ${intervaloTxt(modo)}.`];
-    const solucion = [
-      [`Transforma la ${F.signo > 0 ? 'suma' : 'diferencia'} en producto con `, v('m', `(A + B)/2 = ${M}`), ' y ', v('d', `(A − B)/2 = ${D}`), ':'],
-      [F.prod(M, D), '.'],
-      [`Cada factor por separado: ${facTxt(fac[0])} da ${lista(porFac[0], modo)}; ${facTxt(fac[1])} da ${lista(porFac[1], modo)}.`],
-      ['Juntas, sin repetir: ', v('x', lista(sols, modo)), '.'],
-      [pide === 'cuantas' ? 'Son ' : 'La suma es ', v('x', pide === 'cuantas' ? cuantasTxt(correcta) : angTxt(correcta, modo)), '.'],
-    ];
-    return cerrar(rng, semilla, { modo: pide === 'cuantas' ? 'cuantas' : modo, correcta, errores, variables, enunciado, pregunta: [preguntaDe(pide)], solucion,
-      datos: { tipo: 'suma-producto', f1: F.f1, p, signo: F.signo, f2: F.f2, q, rhs: F.rhs, m, hasta: 360, modo: pide === 'cuantas' ? 'cuantas' : modo, pide } });
-  }
-
-  // ---------- degradar cuadrados ----------
-  const FORMAS_DG = [
-    { f1: 'cos', signo: 1, f2: 'cos', d: 1, fac: 'cos', idea: '(1 + cos 2A)/2 + (1 + cos 2B)/2 = 1 ⇒ cos 2A + cos 2B = 0' },
-    { f1: 'sen', signo: 1, f2: 'sen', d: 1, fac: 'cos', idea: '(1 − cos 2A)/2 + (1 − cos 2B)/2 = 1 ⇒ cos 2A + cos 2B = 0' },
-    { f1: 'cos', signo: -1, f2: 'sen', d: 0, fac: 'cos', idea: '(1 + cos 2A)/2 − (1 − cos 2B)/2 = 0 ⇒ cos 2A + cos 2B = 0' },
-    { f1: 'sen', signo: -1, f2: 'sen', d: 0, fac: 'sen', idea: '(1 − cos 2A)/2 − (1 − cos 2B)/2 = 0 ⇒ cos 2B − cos 2A = 0' },
-    { f1: 'cos', signo: -1, f2: 'cos', d: 0, fac: 'sen', menos: true, idea: '(1 + cos 2A)/2 − (1 + cos 2B)/2 = 0 ⇒ cos 2A − cos 2B = 0' },
-  ];
-  function degradar(rng, semilla) {
-    const F = rng.elegir(FORMAS_DG), [p, q] = rng.elegir([[2, 1], [3, 1], [3, 2], [4, 1], [5, 1]]);
-    const modo = rng.elegir(['grados', 'radianes', 'segundos', 'segundos']);
-    const pide = modo === 'segundos' ? 'suma' : rng.elegir(['cuantas', 'suma']);
-    const S = p + q, Dd = p - q;
-    const fac = [[F.fac, '0', S], [F.fac, '0', Dd]];
-    const porFac = resolverFac(fac), sols = limpiar([].concat(...porFac));
-    if (sols.length > 14 || sols.length < 3) return null;
-    const aT = x => x / 30;
-    const enT = modo === 'segundos';
-    if (enT && !sols.every(x => Math.abs(aT(x) * 2 - Math.round(aT(x) * 2)) < 1e-9)) return null;
-    const conv = xs => (enT ? xs.map(aT) : xs);
-    const tomar = xs => (pide === 'cuantas' ? xs.length : sumar(conv(xs)));
-    const correcta = tomar(sols);
-    if (!(correcta > 0)) return null;
-    const arg = n => { if (!enT) return xk(n); const r = P.frac(n, 6); return `${r.n === 1 ? '' : r.n}πt${r.d === 1 ? '' : '/' + r.d}`; };
-    const argA = arg(p), argB = arg(q);
-    const lhs = `${F.f1}²(${argA}) ${F.signo > 0 ? '+' : '−'} ${F.f2}²(${argB})`;
-    const facTxt = ([fn, k, a]) => `${fn}(${arg(a)}) = 0`;
-    const errores = [
-      h('TE-degrada-sin-doble', tomar(limpiar([].concat(...resolverFac([[F.fac, '0', S / 2], [F.fac, '0', Dd / 2]])))), F.f1 === 'sen' && F.f2 === 'sen' ? 'Degradaste mal: sen² A = (1 − cos 2A)/2, con el ángulo doble. Si escribes cos A en vez de cos 2A, todos los ángulos salen a la mitad.' : F.f1 === 'cos' && F.f2 === 'cos' ? 'Degradaste mal: cos² A = (1 + cos 2A)/2, con el ángulo doble. Si escribes cos A en vez de cos 2A, todos los ángulos salen a la mitad.' : 'Degradaste mal: cos² A = (1 + cos 2A)/2 y sen² B = (1 − cos 2B)/2, con el ángulo doble. Si escribes cos A en vez de cos 2A, todos los ángulos salen a la mitad.'),
-      pa('TR21-solo-primer-factor', tomar(porFac[0]), `Te quedaste con ${facTxt(fac[0])} y olvidaste el otro factor; cualquiera de los dos puede ser cero.`),
-      pa('TR21-solo-segundo-factor', tomar(porFac[1]), `Te quedaste con ${facTxt(fac[1])} y olvidaste el otro factor; cualquiera de los dos puede ser cero.`),
-    ];
-    if (porFac[0].length + porFac[1].length > sols.length) errores.push(h('TE-repite-comunes', pide === 'cuantas' ? porFac[0].length + porFac[1].length : sumar(conv(porFac[0])) + sumar(conv(porFac[1])), 'Contaste dos veces los valores que anulan a los dos factores a la vez.'));
-    if (F.fac === 'sen') errores.push(hi('TR21-incluye-extremo', pide === 'cuantas' ? sols.length + 1 : correcta + (enT ? 12 : 360), `Contaste también el extremo ${enT ? 't = 12' : 'x = ' + angTxt(360, modo)}, que el intervalo deja fuera.`));
-    const variables = { A: { nombre: 'primer ángulo', color: 'o' }, B: { nombre: 'segundo ángulo', color: 'i' }, x: { nombre: enT ? 'instantes' : 'soluciones', color: 'd' } };
-    const intervalo = enT ? '0 ≤ t < 12' : intervaloTxt(modo);
-    const enunciado = enT
-      ? ['En un circuito, el voltaje (en voltios) es V(t) = ', `${lhs}${F.d ? ' − 1' : ''}`, ', con t en segundos y ', intervalo, '.']
-      : ['Resuelve ', `${lhs} = ${F.d}`, ` en el intervalo ${intervalo}.`];
-    const pregunta = [enT ? '¿Cuánto suman los instantes en que el voltaje se anula?' : preguntaDe(pide)];
-    const valoresTxt = xs => (enT ? conv(xs).map(f).join('; ') : lista(xs, modo));
-    const solucion = [
-      ['Degrada cada cuadrado con el ángulo doble, con ', v('A', `A = ${argA}`), ' y ', v('B', `B = ${argB}`), `: ${F.idea}.`],
-      [`Transforma a producto: ${F.fac === 'cos' ? `2 cos(A + B)·cos(A − B) = 0` : `${F.menos ? '−' : ''}2 sen(A + B)·sen(A − B) = 0`}, o sea ${facTxt(fac[0])} o ${facTxt(fac[1])}.`],
-      [`${facTxt(fac[0])} da ${valoresTxt(porFac[0])}; ${facTxt(fac[1])} da ${valoresTxt(porFac[1])}.`],
-      ['Juntas, sin repetir: ', v('x', valoresTxt(sols)), '.'],
-      [pide === 'cuantas' ? 'Son ' : 'La suma es ', v('x', pide === 'cuantas' ? cuantasTxt(correcta) : enT ? `${f(correcta)} s` : angTxt(correcta, modo)), '.'],
-    ];
-    const m = pide === 'cuantas' ? 'cuantas' : modo;
-    return cerrar(rng, semilla, { modo: m, correcta, errores, variables, enunciado, pregunta, solucion,
-      datos: { tipo: 'degradar', f1: F.f1, p, signo: F.signo, f2: F.f2, q, d: F.d, modo: m, pide } });
-  }
-
-  // ---------- cuadrática en coseno o en seno ----------
-  const VALIDAS = ['1/2', '-1/2', '1', '-1', '0'];
-  const IMPOSIBLES = ['2', '-2', '3/2', '-3/2', '3'];
-  const fr = t => { const neg = t.startsWith('-'), [n, d] = (neg ? t.slice(1) : t).split('/'); return [(neg ? -1 : 1) * Number(n), d ? Number(d) : 1]; };
-  // y(t) = α sen²(πt/q) + β cos(πt/q) con 0 ≤ t < T = 2q·vueltas (vueltas = 1, 3/2, 2 o 3).
-  const VALIDAS_C = ['1/2', '-1/2', '0', '1/2', '-1/2', '1', '-1', '0'];
-  const arcoT = q => (q === 1 ? 'πt' : `πt/${q}`);
-  function cuadCoseno(rng, semilla) {
-    const r1 = rng.elegir(VALIDAS_C);
-    const r2 = rng.moneda() ? rng.elegir(IMPOSIBLES) : rng.elegir(VALIDAS.filter(x => x !== r1));
-    const [n1, d1] = fr(r1), [n2, d2] = fr(r2);
-    const A = d1 * d2, B = -(d1 * n2 + d2 * n1), C = n1 * n2; // A c² + B c + C = 0
-    // Con sen² x = 1 − cos² x: A sen² x − B cos x = A + C.
-    const alfa = A, beta = -B, gamma = A + C;
-    if (beta === 0) return null;
-    const q = rng.elegir([3, 4, 6]), vueltas = rng.elegir([1, 1.5, 2, 3]), T = 2 * q * vueltas, H = 360 * vueltas;
-    const arco = arcoT(q), aT = x => x * q / 180;
-    const raices = [r1, r2].filter(posible);
-    const contar = h0 => limpiar([].concat(...raices.map(r => soluciones('cos', r, 1, 0, 0, h0)))).length;
-    const correcta = contar(H);
-    if (!correcta) return null;
-    const errores = [];
-    if (!posible(r2)) errores.push(pa('TR21-cuenta-imposible', correcta + 2 * vueltas, `Contaste cos(${arco}) = ${menos(r2)} como si tuviera soluciones. El coseno nunca pasa de 1 ni baja de −1: esa raíz se descarta.`));
-    errores.push(h('TE-cuenta-raices', 2, 'Contaste las raíces de la ecuación de segundo grado, no los instantes. Cada valor posible del coseno se alcanza en varios instantes.'));
-    errores.push(pa('TR22-una-por-raiz', raices.reduce((n, r) => n + familias('cos', r, 1, 0, 0, H)[0].length, 0), 'Tomaste un solo ángulo por cada valor del coseno y por vuelta. Salvo en 1 y −1, el coseno toma cada valor dos veces por vuelta.'));
-    if (vueltas !== 1) errores.push(h('TE-una-vuelta', contar(360), `Contaste solo una vuelta (0 ≤ t < ${2 * q}). En 0 ≤ t < ${f(T)}, el ángulo ${arco} da ${f(vueltas)} vueltas.`));
-    if (!Number.isInteger(vueltas)) errores.push(h('TE-vueltas-completas', contar(360 * Math.ceil(vueltas)), `Contaste ${Math.ceil(vueltas)} vueltas completas. En 0 ≤ t < ${f(T)}, el ángulo ${arco} da ${f(vueltas)} vueltas: la última queda por la mitad.`));
-    if (q !== 6) errores.push(h('TE-periodo-12', contar(30 * T), `Tomaste el periodo como 12 s, como si el ángulo fuera πt/6. Con ${arco}, una vuelta dura ${2 * q} s.`));
-    if (raices.some(r => r === '1' || r === '-1')) errores.push(h('TE-extremo-doble', correcta + raices.filter(r => r === '1' || r === '-1').reduce((n, r) => n + soluciones('cos', r, 1, 0, 0, H).length, 0), 'Contaste dos ángulos por vuelta para cos = 1 (o −1). Ahí el coseno llega a su tope una sola vez por vuelta.'));
-    if (raices.some(r => soluciones('cos', r, 1, 0, H, H + 1).some(x => Math.abs(x - H) < 1e-9))) errores.push(hi('TR21-incluye-extremo', correcta + 1, `Contaste también t = ${f(T)}, que el intervalo deja fuera.`));
-    const variables = { a: { nombre: 'valor dado', color: 'o' }, c: { nombre: 'coseno', color: 'i' }, x: { nombre: 'instantes', color: 'd' } };
-    const expr = poli([[alfa, `sen²(${arco})`], [beta, `cos(${arco})`]]);
-    const enunciado = ['Un sensor registra la señal y(t) = ', expr, ', con t en segundos. ', `Se observa durante 0 ≤ t < ${f(T)}.`];
-    const pregunta = ['¿Cuántas veces, en ese tiempo, la señal toma el valor ', v('a', f(gamma)), '?'];
-    const sols = limpiar([].concat(...raices.map(r => soluciones('cos', r, 1, 0, 0, H))));
-    const solucion = [
-      [`Cambia sen² por 1 − cos²: ${alfa === 1 ? '' : f(alfa)}(1 − cos²) ${beta < 0 ? '−' : '+'} ${Math.abs(beta) === 1 ? '' : f(Math.abs(beta)) + ' '}cos = `, v('a', f(gamma)), ` ⇒ ${poli([[A, 'c²'], [B, 'c'], [C, '']])} = 0, con c = cos(${arco}).`],
-      ['Factoriza: ', v('c', `c = ${menos(r1)}`), ' o ', v('c', `c = ${menos(r2)}`), '.'],
-      posible(r2) ? ['Las dos raíces están entre −1 y 1: las dos valen.'] : [`c = ${menos(r2)} es imposible (el coseno está entre −1 y 1): se descarta.`],
-      [`En 0 ≤ t < ${f(T)} el ángulo ${arco} va de 0° a ${f(H)}° (${f(vueltas)} ${vueltas === 1 ? 'vuelta' : 'vueltas'}): `, v('x', `t = ${sols.map(x => f(aT(x))).join('; ')}`), '.'],
-      ['Son ', v('x', cuantasTxt(correcta, 'veces')), '.'],
-    ];
-    return cerrar(rng, semilla, { modo: 'cuantas', palabra: 'veces', correcta, errores, variables, enunciado, pregunta, solucion,
-      datos: { tipo: 'cuadratica', sub: 'coseno', alfa, beta, gamma, q, T, pide: 'cuantas' } });
-  }
-
-  // Dos señales que coinciden: s1 = A sen x + B (escrita con reducción) y s2 = cos 2x, x = πt/6.
-  const RAICES_S = ['1/2', '-1/2', '1', '-1', '2', '-2', '3/2', '-3/2'];
-  function senales(rng, semilla) {
-    const r1 = rng.elegir(RAICES_S), r2 = rng.elegir(RAICES_S.filter(r => r !== r1));
-    const v1 = valorK(r1), v2 = valorK(r2);
-    const A = -2 * (v1 + v2), B = 1 + 2 * v1 * v2;
-    if (!Number.isInteger(A) || !Number.isInteger(B) || A === 0) return null;
-    if (![r1, r2].some(posible)) return null;
-    const forma = rng.elegir(['directa', 'pi-menos', 'pi-mas', 'cos-menos']);
-    const Aesc = forma === 'pi-mas' ? -A : A;
-    const T = rng.elegir([12, 18, 24, 36]), vueltas = T / 12;
-    const pide = rng.elegir(['cuantas', 'suma']);
-    const validas = [r1, r2].filter(posible);
-    const porRaiz = validas.map(r => soluciones('sen', r, 1, 0, 0, 360 * vueltas));
-    const sols = limpiar([].concat(...porRaiz));
-    const ts = sols.map(x => x / 30);
-    const tomar = xs => (pide === 'cuantas' ? xs.length : sumar(xs.map(x => x / 30)));
-    const correcta = tomar(sols);
-    if (!(correcta > 0)) return null;
-    const errores = [];
-    if (forma !== 'directa') {
-      const neg = limpiar([].concat(...[r1, r2].map(opuesto).filter(posible).map(r => soluciones('sen', r, 1, 0, 0, 360 * vueltas))));
-      const mal = { 'pi-menos': 'sen(π − x) = sen x (el seno es positivo en el II cuadrante), no −sen x', 'pi-mas': 'sen(π + x) = −sen x (en el III cuadrante el seno es negativo), no sen x', 'cos-menos': 'cos(x − π/2) = sen x, no −sen x' }[forma];
-      errores.push(hi('TR14-reduccion-con-signo', tomar(neg), `Redujiste mal: ${mal}. Con el signo cambiado, las raíces salen con el signo opuesto.`));
-    }
-    errores.push(hi('TR22-una-raiz', tomar(porRaiz[0]), `Usaste solo sen(πt/6) = ${menos(validas[0])}${validas.length > 1 ? ` y olvidaste sen(πt/6) = ${menos(validas[1])}` : ' y no buscaste todos sus instantes'}.`));
-    if (validas.length < 2 && pide === 'cuantas') errores.push(pa('TR21-cuenta-imposible', correcta + 2 * vueltas, `Contaste sen = ${menos([r1, r2].find(r => !posible(r)))} como si tuviera soluciones. El seno está entre −1 y 1: esa raíz se descarta.`));
-    if (vueltas !== 1) errores.push(h('TE-una-vuelta', tomar(sols.filter(x => x < 360)), `Tomaste solo los primeros 12 segundos. En 0 ≤ t < ${T}, el ángulo πt/6 da ${f(vueltas)} vueltas.`));
-    if (!Number.isInteger(vueltas)) errores.push(h('TE-vueltas-completas', tomar(limpiar([].concat(...validas.map(r => soluciones('sen', r, 1, 0, 0, 360 * Math.ceil(vueltas)))))), `Contaste ${Math.ceil(vueltas)} vueltas completas; en ${T} s el ángulo πt/6 da ${f(vueltas)} vueltas.`));
-    errores.push(h('TE-cuenta-raices', pide === 'cuantas' ? 2 : NaN, 'Contaste las raíces de la ecuación de segundo grado, no los instantes.'));
-    const negs = [r1, r2].filter(r => r.startsWith('-') && posible(r));
-    if (negs.length) errores.push(pa('TR12-sin-signo', tomar(limpiar([].concat(...validas.map(r => (r.startsWith('-') ? opuesto(r) : r)).map(r => soluciones('sen', r, 1, 0, 0, 360 * vueltas))))), 'Tomaste los ángulos del valor sin signo. Un seno negativo pone el ángulo en el III o el IV cuadrante.'));
-    const x = 'πt/6';
-    const escrita = { directa: `sen(${x})`, 'pi-menos': `sen(π − ${x})`, 'pi-mas': `sen(π + ${x})`, 'cos-menos': `cos(${x} − π/2)` }[forma];
-    const s1 = poli([[Aesc, escrita], [B, '']]);
-    const variables = { s: { nombre: 'seno', color: 'i' }, r: { nombre: 'raíces', color: 'o' }, t: { nombre: 'instantes', color: 'd' } };
-    const enunciado = ['Dos señales de un equipo varían con el tiempo t (en segundos) según s₁(t) = ', s1, ' y s₂(t) = cos(πt/3). ', `Se observan durante 0 ≤ t < ${T}.`];
-    const pregunta = [pide === 'cuantas' ? '¿Cuántas veces coinciden las dos señales en ese tiempo?' : '¿Cuánto suman los instantes en que las dos señales coinciden?'];
-    const solucion = [
-      [`Reduce: s₁ = ${poli([[A, 'sen(πt/6)'], [B, '']])}. Y cos(πt/3) = 1 − 2 sen²(πt/6).`],
-      ['Con ', v('s', `s = sen(πt/6)`), `: ${poli([[A, 's'], [B, '']])} = 1 − 2s² ⇒ ${poli([[2, 's²'], [A, 's'], [B - 1, '']])} = 0.`],
-      ['Raíces: ', v('r', `s = ${menos(r1)}`), ' y ', v('r', `s = ${menos(r2)}`), `${validas.length < 2 ? `; s = ${menos([r1, r2].find(r => !posible(r)))} no puede ser un seno y se descarta` : ''}.`],
-      [`En 0 ≤ t < ${T} el ángulo πt/6 da ${f(vueltas)} vuelta${vueltas !== 1 ? 's' : ''}: `, v('t', `t = ${ts.map(f).join('; ')}`), '.'],
-      [pide === 'cuantas' ? 'Coinciden ' : 'La suma es ', v('t', pide === 'cuantas' ? cuantasTxt(correcta, 'veces') : `${f(correcta)} s`), '.'],
-    ];
-    return cerrar(rng, semilla, { modo: pide === 'cuantas' ? 'cuantas' : 'segundos', palabra: 'veces', correcta, errores, variables, enunciado, pregunta, solucion,
-      datos: { tipo: 'cuadratica', sub: 'senales', forma, Aesc, B, T, pide } });
-  }
-
-  // ---------- cúbica en coseno (o en seno) con secante (o cosecante) ----------
-  // forma 'cos': cos 3x · sec x = k ⇒ 4cos² x − 3 = k (cos x ≠ 0); forma 'sen': sen 3x · csc x = k ⇒
-  // 3 − 4sen² x = k (sen x ≠ 0).
-  const CUB = { cos: { '-2': '1/2', '-1': '√2/2', '0': '√3/2', '1': '1' }, sen: { '2': '1/2', '1': '√2/2', '0': '√3/2', '-1': '1' } };
-  function cubica(rng, semilla) {
-    const forma = rng.elegir(['cos', 'sen']), fn = forma, rec = forma === 'cos' ? 'sec' : 'csc';
-    const k = Number(rng.elegir(Object.keys(CUB[forma]))), cK = CUB[forma][String(k)];
-    const pide = rng.elegir(['cuantas', 'cuantas', 'suma', 'cisterna']);
-    const H = pide === 'cisterna' ? 360 : rng.elegir([360, 360, 180, 720]);
-    const modo = pide === 'cuantas' ? 'cuantas' : pide === 'cisterna' ? 'cisterna' : rng.elegir(['grados', 'radianes']);
-    const mAng = modo === 'radianes' || modo === 'cisterna' ? 'radianes' : 'grados';
-    const pos = soluciones(fn, cK, 1, 0, 0, H), neg = soluciones(fn, opuesto(cK), 1, 0, 0, H);
-    const sols = limpiar([...pos, ...neg]);
-    if (!sols.length) return null;
-    const prohib = soluciones(fn, '0', 1, 0, 0, H);
-    const conProh = limpiar([...sols, ...prohib]);
-    const kKey = { 1: '1', 0: '0', '-1': '-1' }[String(k)];
-    const sinRec = kKey ? soluciones(fn, kKey, 3, 0, 0, H) : [];
-    const c2 = forma === 'cos' ? P.frac(3 + k, 4) : P.frac(3 - k, 4);
-    const ident = forma === 'cos' ? 'cos 3x = 4 cos³ x − 3 cos x' : 'sen 3x = 3 sen x − 4 sen³ x';
-    const cociente = forma === 'cos' ? '4 cos² x − 3' : '3 − 4 sen² x';
-    const intervalo = mAng === 'radianes' ? `0 ≤ x < ${rad(H)}` : `0° ≤ x < ${H}°`;
-    const variables = { k: { nombre: 'valor dado', color: 'o' }, c: { nombre: forma === 'cos' ? 'coseno' : 'seno', color: 'i' }, x: { nombre: 'soluciones', color: 'd' }, V: { nombre: 'volumen', color: 'h' } };
-    const enunciado = ['Considera la ecuación ', `${fn} 3x · ${rec} x = `, v('k', menos(String(k))), `, con ${intervalo}.`];
-    const pasos = [
-      [`Como ${rec} x = 1/${fn} x, hace falta ${fn} x ≠ 0: fuera ${lista(prohib, mAng)}.`],
-      [`Con ${ident}, la ecuación queda ${cociente} = `, v('k', menos(String(k))), ' ⇒ ', v('c', `${fn}² x = ${P.textoFraccion(c2)}`), ` (el factor ${fn} x se simplifica porque no es cero).`],
-      ['Entonces ', v('c', `${fn} x = ±${cK}`), ': ', v('x', `x = ${lista(sols, mAng)}`), '.'],
-    ];
-    const prohTxt = lista(prohib, mAng);
-    const explProh = `Dejaste ${prohTxt}. Ahí ${fn} x = 0 y la ${rec === 'sec' ? 'secante' : 'cosecante'} no existe: no son soluciones.`;
-    const explPos = `De ${fn}² x = ${P.textoFraccion(c2)} tomaste solo ${fn} x = ${cK}. También vale ${fn} x = −${cK}.`;
-    const explSin = `Resolviste ${fn} 3x = ${menos(String(k))}, como si la ${rec === 'sec' ? 'secante' : 'cosecante'} no estuviera.`;
-    let correcta, errores, pregunta, solucion;
-    if (pide === 'cisterna') {
-      const h0 = rng.elegir([2, 3, 4, 5]);
-      const vol = sumaG => { const S = sumaG * Math.PI / 180, r = S / (2 * Math.PI); return Math.PI * r * r * h0; };
-      const S = sumar(sols);
-      correcta = vol(S);
-      if (!P.pi(correcta, '', 12)) return null;
-      errores = [
-        pa('TR21-incluye-prohibidas', vol(sumar(conProh)), explProh),
-        h('TE-solo-raiz-positiva', vol(sumar(pos)), explPos),
-        h('TE-perimetro-pi-r', Math.PI * (S * Math.PI / 180 / Math.PI) ** 2 * h0, 'Usaste perímetro = π·r. El perímetro de una circunferencia es 2π·r.'),
-        h('TE-volumen-sin-cuadrado', Math.PI * (S * Math.PI / 180 / (2 * Math.PI)) * h0, 'Calculaste π·r·h: el volumen del cilindro es π·r²·h, con el radio al cuadrado.'),
-      ];
-      if (sinRec.length) errores.push(h('TE-olvida-sec', vol(sumar(sinRec)), explSin));
-      const r = S * Math.PI / 180 / (2 * Math.PI);
-      enunciado.push(` La suma S de sus soluciones (en radianes), leída en metros, es el perímetro de la base circular de una cisterna de ${h0} m de altura.`);
-      pregunta = ['¿Cuál es el ', v('V', 'volumen'), ' de la cisterna?'];
-      solucion = [...pasos,
-        ['S = ', `${rad(S)}`, ` m = 2π·r ⇒ r = ${f(r)} m.`],
-        [v('V', 'V'), ` = π·r²·h = π·${f(r * r)}·${h0} = `, v('V', P.pi(correcta, 'm³')), '.']];
-      return cerrar(rng, semilla, { modo: 'cisterna', texto: x => P.pi(x, 'm³'), unidad: 'm³', correcta, errores: errores.filter(e => P.pi(e.valor, '', 12)), variables, enunciado, pregunta, solucion,
-        datos: { tipo: 'cubica', forma, k, hasta: H, modo: 'cisterna', pide, h: h0 } });
-    }
-    const tomar = xs => (pide === 'cuantas' ? xs.length : sumar(xs));
-    correcta = tomar(sols);
-    if (!(correcta > 0)) return null;
-    errores = [pa('TR21-incluye-prohibidas', tomar(conProh), explProh), h('TE-solo-raiz-positiva', tomar(pos), explPos)];
-    if (sinRec.length) errores.push(h('TE-olvida-sec', tomar(sinRec), explSin));
-    if (pide === 'cuantas') errores.push(h('TE-raices-cubica', 3, `Contaste las raíces de la cúbica en ${fn} x, no los ángulos. Además, la raíz ${fn} x = 0 no vale.`));
-    if ([cK, opuesto(cK)].some(r => soluciones(fn, r, 1, 0, H, H + 1).some(x => Math.abs(x - H) < 1e-9))) errores.push(hi('TR21-incluye-extremo', pide === 'cuantas' ? correcta + 1 : correcta + H, `Contaste también x = ${angTxt(H, mAng)}, que el intervalo deja fuera.`));
-    if (H !== 360) errores.push(h('TE-una-vuelta-fija', tomar(limpiar([...soluciones(fn, cK, 1, 0, 0, 360), ...soluciones(fn, opuesto(cK), 1, 0, 0, 360)])), `Resolviste en una vuelta, 0 ≤ x < ${angTxt(360, mAng)}. El intervalo pedido es ${intervalo}.`));
-    errores.push(h('TE-cuenta-una-por-raiz', pide === 'cuantas' ? 2 : NaN, `Contaste un ángulo por cada valor del ${fn === 'cos' ? 'coseno' : 'seno'}. Salvo ±1, cada valor aparece dos veces por vuelta.`));
-    pregunta = [preguntaDe(pide)];
-    solucion = [...pasos, [pide === 'cuantas' ? 'Son ' : 'La suma es ', v('x', pide === 'cuantas' ? cuantasTxt(correcta) : angTxt(correcta, modo)), '.']];
-    return cerrar(rng, semilla, { modo, correcta, errores, variables, enunciado, pregunta, solucion,
-      datos: { tipo: 'cubica', forma, k, hasta: H, modo, pide } });
-  }
-
-  // ---------- tangente de una suma con restricciones ----------
-  const TANG = [
-    { p: 2, q: 1, signo: 1 }, { p: 3, q: 1, signo: 1 }, { p: 1, q: 1, signo: 1 }, { p: 3, q: 1, signo: -1 }, { p: 5, q: 2, signo: -1 },
-  ];
-  const prohibido = (x, a) => Math.abs(((a * x - 90) / 180) - Math.round((a * x - 90) / 180)) < 1e-9;
-  function tangente(rng, semilla) {
-    const T = rng.elegir(TANG), M = T.p + T.signo * T.q, k = rng.elegir(Object.keys(NOT.tan));
-    const modo = rng.elegir(['grados', 'radianes']), pide = rng.elegir(['cuantas', 'suma', 'menor']);
-    const todas = soluciones('tan', k, M, 0, 0, 360);
-    const malas = todas.filter(x => prohibido(x, T.p) || prohibido(x, T.q));
-    const sols = todas.filter(x => !malas.includes(x));
-    if (!malas.length && rng.sig() < 0.75) return null;
-    if (!multiplo5(todas) || sols.length < 2) return null;
-    const correcta = pedido(sols, pide);
-    if (!(correcta > 0)) return null;
-    const tomar = xs => pedido(xs, pide);
-    const fuera = xs => xs.filter(x => !(prohibido(x, T.p) || prohibido(x, T.q)));
-    const errores = [];
-    if (malas.length) errores.push(pa('TR21-fuera-del-dominio', tomar(todas), `Dejaste ${lista(malas, modo)}: ahí ${prohibido(malas[0], T.p) ? `tan ${xk(T.p)}` : `tan ${xk(T.q)}`} no existe, así que la expresión de la izquierda no está definida. Se descarta.`));
-    errores.push(pa('TR22-solo-principal', tomar(fuera(soluciones('tan', k, M, 0, 0, 360 / M + 1e-6).filter(x => x < 180 / M + 1e-9))), `Tomaste solo el primer ángulo. La tangente se repite cada ${angTxt(180, modo)} del argumento: ${xk(M)} = ${angTxt(NOT.tan[k], modo)} + ${angTxt(180, modo)}·n, y recién se divide entre ${M}.`));
-    errores.push(h('TE-periodo-360', tomar(fuera(todas.filter(x => Math.abs(((M * x - NOT.tan[k]) / 360) - Math.round((M * x - NOT.tan[k]) / 360)) < 1e-9))), 'Repetiste el ángulo cada 360° del argumento, como el seno. La tangente se repite cada 180°: faltan la mitad de las soluciones.'));
-    if (k.startsWith('-')) errores.push(pa('TR12-sin-signo', tomar(fuera(soluciones('tan', opuesto(k), M, 0, 0, 360))), `Resolviste con ${menos(opuesto(k))}, sin el signo. La tangente negativa está en el II y IV cuadrante.`));
-    if (T.signo > 0 && T.p !== T.q) errores.push(h('TE-producto-por-suma', tomar(fuera(soluciones('tan', k, T.p * T.q, 0, 0, 360))), `Juntaste los ángulos multiplicándolos (${xk(T.p * T.q)}). La fórmula de la tangente de una suma da tan(${xk(T.p)} + ${xk(T.q)}) = tan ${xk(M)}.`));
-    // Menor positiva: casi todos los errores daban menos que la correcta. Se agrega no dividir entre M
-    // (suele dar más) y su versión doble con el signo olvidado, y se ponen primero.
-    let distractores = null;
-    if (pide === 'menor') {
-      const u = ((NOT.tan[k] % 180) + 180) % 180 || 180, u2 = Math.abs(NOT.tan[k]) || 180;
-      distractores = [
-        h('TE-sin-dividir', u, `Hallaste el primer ángulo positivo de ${xk(M)}, ${angTxt(u, modo)}, y no lo dividiste entre ${M}. Ese ángulo es ${xk(M)}, no x.`),
-        ...errores.slice(0, 1),
-        ...(k.startsWith('-') ? [h('TE-sin-dividir+TR12-sin-signo', u2, `Dos errores: resolviste con ${menos(opuesto(k))}, sin el signo (la tangente negativa está en el II y IV cuadrante), y además no dividiste ${angTxt(u2, modo)} entre ${M}: ese es el ángulo ${xk(M)}, no x.`)] : []),
-        ...errores.slice(1),
-      ];
-    }
-    const tp = `tan ${xk(T.p)}`, tq = `tan ${xk(T.q)}`;
-    const lhs = T.p === T.q ? `(2 tan x)/(1 − tan² x)` : `(${tp} ${T.signo > 0 ? '+' : '−'} ${tq})/(1 ${T.signo > 0 ? '−' : '+'} ${tp} · ${tq})`;
-    const variables = { M: { nombre: 'ángulo juntado', color: 'o' }, k: { nombre: 'valor', color: 'i' }, x: { nombre: 'soluciones', color: 'd' }, mal: { nombre: 'valores prohibidos', color: 'h' } };
-    const enunciado = ['Resuelve ', lhs, ' = ', v('k', menos(k)), ` en el intervalo ${intervaloTxt(modo)}.`];
-    const solucion = [
-      ['Es la tangente de ', T.signo > 0 ? 'una suma' : 'una diferencia', ': ', v('M', `tan ${xk(M)}`), ' = ', v('k', menos(k)), '.'],
-      [`tan ${xk(M)} = ${menos(k)} ⇒ ${xk(M)} = ${angTxt(NOT.tan[k], modo)} + ${angTxt(180, modo)}·n ⇒ x = ${lista(todas, modo)}.`],
-      [`Para que la expresión exista, deben existir tan ${xk(T.p)}${T.p !== T.q ? ` y tan ${xk(T.q)}` : ''}: `, malas.length ? v('mal', `se descarta ${lista(malas, modo)}`) : 'ninguna solución se descarta', '.'],
-      ['Quedan ', v('x', lista(sols, modo)), '.'],
-      [{ cuantas: 'Son ', suma: 'La suma es ', menor: 'La menor positiva es ' }[pide], v('x', pide === 'cuantas' ? cuantasTxt(correcta) : angTxt(correcta, modo)), '.'],
-    ];
-    return cerrar(rng, semilla, { modo: pide === 'cuantas' ? 'cuantas' : modo, correcta, errores, distractores, variables, enunciado, pregunta: [preguntaDe(pide)], solucion,
-      datos: { tipo: 'tangente', p: T.p, q: T.q, signo: T.signo, k, modo: pide === 'cuantas' ? 'cuantas' : modo, pide } });
-  }
-
-  // Funciones de cálculo puras (las usa papel.json).
-  const calc = {
-    soluciones: (fn, k, a = 1, b = 0, desde = 0, hasta = 360) => resumen(soluciones(fn, k, a, b, desde, hasta)),
-    union: (factores, hasta = 360) => resumen(limpiar([].concat(...factores.map(([fn, k, a, b]) => soluciones(fn, k, a, b || 0, 0, hasta))))),
-    cuadraticaCoseno: (r1, r2, hasta = 360) => resumen(limpiar([].concat(...[r1, r2].filter(posible).map(r => soluciones('cos', r, 1, 0, 0, hasta))))),
-    cuadraticaSeno: (r1, r2, hasta = 360) => resumen(limpiar([].concat(...[r1, r2].filter(posible).map(r => soluciones('sen', r, 1, 0, 0, hasta))))),
-    cubicaSecante: k => { const c = CUB.cos[String(k)]; return resumen(limpiar([...soluciones('cos', c, 1, 0, 0, 360), ...soluciones('cos', opuesto(c), 1, 0, 0, 360)])); },
-    tangenteSuma: (p, q, signo, k) => { const M = p + signo * q; return resumen(soluciones('tan', k, M, 0, 0, 360).filter(x => !(prohibido(x, p) || prohibido(x, q)))); },
-    temperatura: (c, p, q, valor) => {
-      // p sen u + q cos u = R sen(u + φ); los instantes t (horas) con 0 ≤ t < 24.
-      const R = Math.hypot(p, q), phi = Math.round(Math.atan2(q, p) * 180 / Math.PI * 1e6) / 1e6;
-      const s = (valor - c) / R, clave = Object.keys(NOT.sen).find(key => Math.abs(valorK(key) - s) < 1e-9);
-      const ts = soluciones('sen', clave, 1, phi, 0, 360).map(x => x / 15);
-      return { R, phi, instantes: ts, cuantas: ts.length, suma: sumar(ts) };
-    },
+  const CONSTRUIR = { 'par-sen': parSen, 'cuantas-sen': cuantasSen, 'suma-sen': sumaSen, 'par-cos': parCos, 'par-tan': parTan, 'dos-cond': dosCond,
+    familia, 'es-sol': esSol, 'general-rad': generalRad, contar, 'suma-tramo': sumaTramo, nesima,
+    'fam-arg': famArg, 'cuantas-arg': cuantasArg, 'suma-arg': sumaArg, producto, cuadratica, identidad };
+  const TIPOS_POR_IDEA = {
+    'cortes-recta': ['par-sen', 'cuantas-sen', 'suma-sen'],
+    'coseno-tangente': ['par-cos', 'par-tan', 'dos-cond'],
+    'solucion-general': ['familia', 'es-sol', 'general-rad'],
+    extremos: ['contar', 'suma-tramo', 'nesima'],
+    argumento: ['fam-arg', 'cuantas-arg', 'suma-arg'],
+    factorizar: ['producto', 'cuadratica', 'identidad'],
   };
+  const IDEAS = Object.keys(TIPOS_POR_IDEA);
+  const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
+  const NIVEL = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map((t, k) => [t, k + 1])));
+  // Papel (regla 6; herramientas/papel-generador.js usa «papel-1» a «papel-8»): de menos a más, las seis ideas.
+  const PAPEL = { 'papel-1': 'par-sen', 'papel-2': 'par-cos', 'papel-3': 'familia', 'papel-4': 'contar', 'papel-5': 'cuantas-arg',
+    'papel-6': 'cuadratica', 'papel-7': 'suma-tramo', 'papel-8': 'identidad' };
 
-  return { id: ID, titulo: 'Ecuaciones trigonométricas en un intervalo', generar, calc };
+  // Elige hasta 4 errores de modo que la correcta no sea la «central» (la más parecida a todas) por la forma del texto.
+  const trozos = t => String(t).replace(/[()[\]⟨⟩]/g, ' ').split(/[\s;,]+|(?=[+−\-·/])|(?<=[+−\-·/])/).filter(Boolean);
+  const distancia = (a, b) => { const A = trozos(a), B = trozos(b); let d = 0; for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) d++; return d; };
+  function central(textos) { const sc = textos.map(a => textos.reduce((t, b) => t + distancia(a, b), 0)), m = Math.min(...sc); return sc.filter(x => x === m).length === 1 && sc[0] === m; }
+  function elegir(ok, unicos, rng) {
+    if (unicos.length <= 3) return unicos;
+    for (const k of [Math.min(4, unicos.length), 3]) {
+      const combos = [], rec = (i, act) => { if (act.length === k) { combos.push(act); return; } for (let j = i; j < unicos.length; j++) rec(j + 1, act.concat([unicos[j]])); };
+      rec(0, []);
+      const buenos = combos.filter(c => !central([ok, ...c.map(e => e.texto)]));
+      if (buenos.length) return buenos[rng.entero(0, buenos.length - 1)];
+    }
+    return unicos.slice(0, 4);
+  }
+
+  // Lo que falta en Datos para llegar a f x = u (auditoría del 3 dic): el valor en los ejes (0, ±1) o la regla del signo
+  // si u es negativo. Sale de _datos (fn y u; en dos-cond, el giro g; en producto, el segundo factor; en las
+  // cuadráticas, las raíces que existen). En radianes, la línea va con π.
+  const EJES = { sen: ['sen 0° = 0.', 'sen 90° = 1.', 'sen 270° = −1.'], cos: ['cos 90° = 0.', 'cos 0° = 1.', 'cos 180° = −1.'], tan: ['tan 0° = 0.'] };
+  const EJES_R = { sen: ['sen 0 = 0.', 'sen(π/2) = 1.', 'sen(3π/2) = −1.'], cos: ['cos(π/2) = 0.', 'cos 0 = 1.', 'cos π = −1.'], tan: ['tan 0 = 0.'] };
+  const SIGNO = { sen: 'sen(−x) = −sen x.', tan: 'tan(−x) = −tan x.', cos: 'cos(180° − x) = −cos x.' };
+  function extraDe(fn, u, enRad) {
+    const i = [0, 1, -1].findIndex(e => Math.abs(u - e) < 1e-9), ejes = (enRad ? EJES_R : EJES)[fn];
+    if (i >= 0 && ejes[i]) return [ejes[i]];
+    if (u >= 0) return [];
+    return [fn === 'cos' && enRad ? 'cos(π − x) = −cos x.' : SIGNO[fn]];
+  }
+  function conExtra(datos, d) {
+    if (!d) return datos;
+    const enRad = datos.some(l => /π/.test(l)), pares = [];
+    if (d.fn && typeof d.u === 'number') pares.push([d.fn, d.u]);
+    if (typeof d.g === 'number') pares.push(['sen', Math.sin(d.g * Math.PI / 180)], ['cos', Math.cos(d.g * Math.PI / 180)]);
+    if (d.f2 && typeof d.w === 'number') pares.push([d.f2, d.w]);
+    if (d.fn && typeof d.r1 === 'number') for (const r of [d.r1, d.r2]) if (Math.abs(r) <= 1) pares.push([d.fn, r]);
+    const todo = datos.join(' ');
+    // Una regla de signo que ya está (sen(π + x) = −sen x, cos(π − x) = −cos x…) no se repite con otra forma.
+    const extra = pares.flatMap(([f, u]) => extraDe(f, u, enRad).filter(l => !(u < 0 && new RegExp(`= −${f} x`).test(todo) && /= −/.test(l) && /x\)/.test(l))))
+      .filter(l => !todo.includes(l.replace(/\.$/, '')));
+    return [...new Set([...datos, ...extra])];
+  }
+  function generar(semilla, opciones) {
+    const o = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
+    const rng = Azar.crear(ID + '|' + semilla);
+    const forzado = !o.idea && !o.tipo && PAPEL[String(semilla)];
+    const tipo = o.tipo && CONSTRUIR[o.tipo] ? o.tipo : forzado || rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
+    for (let intento = 0; intento < 500; intento++) {
+      const pr = CONSTRUIR[tipo](rng);
+      if (!pr || !pr.correcta.texto) continue;
+      const errores = pr.errores.filter(e => e && e.clave !== pr.correcta.clave && e.texto !== pr.correcta.texto);
+      const unicos = []; for (const e of errores) if (!unicos.some(u => u.clave === e.clave)) unicos.push(e);
+      for (let i = unicos.length - 1; i > 0; i--) { const j = rng.entero(0, i); [unicos[i], unicos[j]] = [unicos[j], unicos[i]]; }
+      let alternativas;
+      const elegidos = elegir(pr.correcta.texto, unicos, rng);
+      try { alternativas = P.armarTexto({ correcta: pr.correcta, errores: elegidos, rng, total: Math.min(5, elegidos.length + 1) }); } catch (e) { continue; }
+      if (alternativas.length < 4) continue;
+      const usadas = new Set();
+      for (const linea of [pr.enunciado, pr.pregunta, ...pr.solucion]) for (const x of linea) if (x && typeof x === 'object' && x.v) usadas.add(x.v);
+      return {
+        id: `${ID}#${semilla}`, variables: Object.fromEntries([...usadas].map(k => [k, Object.assign({}, VARS[k])])),
+        enunciado: pr.enunciado, pregunta: pr.pregunta, datos: conExtra(pr.datos, pr._datos), alternativas, solucion: pr.solucion,
+        respuesta: { valor: pr.correcta.clave, unidad: '' },
+        _datos: Object.assign({ idea: IDEA_DE[tipo], tipo, nivel: NIVEL[tipo] }, pr._datos),
+      };
+    }
+    throw new Error(`${ID}: no se pudo generar un problema de ${tipo} con alternativas distintas`);
+  }
+
+  return { id: ID, titulo: 'Ecuaciones trigonométricas', generar, TIPOS_POR_IDEA, NIVEL, TIPOS: Object.keys(CONSTRUIR) };
 });

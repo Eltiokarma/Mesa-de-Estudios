@@ -1,110 +1,87 @@
 {
-  "titulo": "Ecuaciones trigonométricas en un intervalo: problemas para lápiz y papel",
-  "indicacion": "Resuélvelos sin la escena, con unos 3 minutos por problema. Antes de contar, escribe en qué rango se mueve el argumento (si x va de 0° a 360°, 3x va de 0° a 1080°). El seno y el coseno toman cada valor dos veces por vuelta, salvo en 1 y −1; la tangente se repite cada 180°. Si un producto es cero, cualquiera de sus factores puede serlo: no dividas entre una expresión que puede valer cero. Al final, revisa que cada solución esté dentro del intervalo y que la ecuación original exista en ella (sin cosenos imposibles ni secantes o tangentes que no existen).",
+  "titulo": "Ecuaciones trigonométricas: una vuelta, todas las vueltas y un intervalo: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
   "problemas": [
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Resuelve 2 cos(2x − 60°) = 1 en 0° ≤ x < 360°. ¿Cuánto suman sus soluciones?",
-      "respuesta": "Las soluciones son 0°, 60°, 180° y 240°; suman 480°.",
+      "enunciado": "La válvula de una rueda de radio 1 está a la altura sen x. ¿Qué ángulos de [0°; 360°⟩ cumplen sen x = −√2/2? Datos: sen 30° = 1/2; sen 45° = √2/2; sen 60° = √3/2; sen 90° = 1. arcsen u es el ángulo entre −90° y 90° cuyo seno es u. sen(−x) = −sen x; tan(−x) = −tan x; cos(180° − x) = −cos x. Alternativas: A) 225° y 315°   B) −45° y 225°   C) 45° y 135°   D) Solo 225°   E) 45° y 315°",
+      "respuesta": "A) 225° y 315°",
       "pasos": [
-        "Con u = 2x − 60°, la ecuación es cos u = 1/2, y u va de −60° a 660° (sin llegar).",
-        "cos u = 1/2 en u = ±60° + 360°·n: u = −60°, 60°, 300° y 420°.",
-        "x = (u + 60°)/2: x = 0°, 60°, 180° y 240°.",
-        "Suma: 0° + 60° + 180° + 240° = 480°."
-      ],
-      "verificar": [{ "fn": "soluciones", "args": ["cos", "1/2", 2, -60, 0, 360], "espera": { "soluciones": [0, 60, 180, 240], "suma": 480 } }]
+        "α = arcsen(−√2/2) = −45°; los giros de la vuelta son 180° − α y α + 360°.",
+        "x = 225° o 315°"
+      ]
     },
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Una rueda da dos vueltas completas: el ángulo x va de 0° a 720° (sin llegar). ¿En qué ángulos se cumple sen x = −√3/2?",
-      "respuesta": "En 240°, 300°, 600° y 660°: cuatro ángulos.",
+      "enunciado": "El avance de la válvula de una rueda de radio 1 es cos x. ¿Qué ángulos de [0°; 360°⟩ cumplen cos x = −1/2? Datos: cos 30° = √3/2; cos 45° = √2/2; cos 60° = 1/2; cos 90° = 0. arccos u es el ángulo entre 0° y 180° cuyo coseno es u. cos(360° − x) = cos x. cos(180° − x) = −cos x. Alternativas: A) 60° y 300°   B) 120° y 300°   C) 120° y 240°   D) 60° y 120°   E) Solo 120°",
+      "respuesta": "C) 120° y 240°",
       "pasos": [
-        "El seno es negativo en el III y el IV cuadrante. El ángulo de referencia de √3/2 es 60°.",
-        "En la primera vuelta: 180° + 60° = 240° y 360° − 60° = 300°.",
-        "En la segunda vuelta se suma 360°: 600° y 660°.",
-        "Son cuatro ángulos; si solo das 240°, te quedas con uno de cuatro."
-      ],
-      "verificar": [{ "fn": "soluciones", "args": ["sen", "-√3/2", 1, 0, 0, 720], "espera": { "soluciones": [240, 300, 600, 660], "cuantas": 4 } }]
+        "α = arccos(−1/2) = 120°; el otro giro es 360° − α.",
+        "x = 120° o 240°"
+      ]
     },
     {
       "id": "p3",
-      "nivel": "intermedio",
-      "enunciado": "¿Cuántas soluciones tiene sen 5x + sen x = 0 en 0° ≤ x < 360°?",
-      "respuesta": "10 soluciones.",
+      "nivel": "básico",
+      "enunciado": "Se piden todas las soluciones, de todas las vueltas. ¿Cuál es la solución general de cos x = −1/2, en grados? (k es entero) Datos: sen x = u: x = 180°k + (−1)ᵏα, con α = arcsen u. cos x = u: x = 360°k ± α, con α = arccos u. tan x = u: x = 180°k + α, con α = arctan u. cos 30° = √3/2; cos 45° = √2/2; cos 60° = 1/2; cos 90° = 0. cos(180° − x) = −cos x. Alternativas: A) 360°k ± 120°   B) 180°k + 120°   C) 360°k + 120°   D) 180°k + (−1)ᵏ · 120°",
+      "respuesta": "A) 360°k ± 120°",
       "pasos": [
-        "Suma a producto: sen 5x + sen x = 2 sen 3x · cos 2x.",
-        "sen 3x = 0: 3x = 0°, 180°, …, 900° ⇒ x = 0°, 60°, 120°, 180°, 240° y 300°.",
-        "cos 2x = 0: 2x = 90°, 270°, 450° y 630° ⇒ x = 45°, 135°, 225° y 315°.",
-        "Ninguna se repite: 6 + 4 = 10 soluciones."
-      ],
-      "verificar": [{ "fn": "union", "args": [[["sen", "0", 3], ["cos", "0", 2]]], "espera": { "cuantas": 10, "suma": 1620 } }]
+        "α = 120°; se usa la forma del coseno.",
+        "x = 360°k ± 120°"
+      ]
     },
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Resuelve 2 cos² x + 5 cos x − 3 = 0 en 0° ≤ x < 360°.",
-      "respuesta": "x = 60° y x = 300°.",
+      "enunciado": "cos x = −1 en ⟨180°; 900°]. ¿Cuántas soluciones tiene? Datos: cos x = u: x = 360°k ± α, con α = arccos u. cos 30° = √3/2; cos 45° = √2/2; cos 60° = 1/2; cos 90° = 0. [a; b] incluye a y b; ⟨a; b⟩ no incluye ninguno; [a; b⟩ incluye a y no b. cos 180° = −1. Alternativas: A) 1   B) 3   C) 4   D) 2",
+      "respuesta": "D) 2",
       "pasos": [
-        "Con c = cos x: 2c² + 5c − 3 = 0 ⇒ (2c − 1)(c + 3) = 0.",
-        "c = 1/2 o c = −3. El coseno nunca baja de −1: c = −3 se descarta.",
-        "cos x = 1/2 en 60° y en 360° − 60° = 300°.",
-        "Dos soluciones, no cuatro: la raíz imposible no aporta ángulos."
-      ],
-      "verificar": [{ "fn": "cuadraticaCoseno", "args": ["1/2", "-3"], "espera": { "soluciones": [60, 300], "cuantas": 2 } }]
+        "Se dan valores enteros a k en cada familia y se guardan los del intervalo.",
+        "x = 540° y 900°"
+      ]
     },
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "¿Cuántas soluciones tiene cos² 3x + cos² x = 1 en 0° ≤ x < 360°?",
-      "respuesta": "12 soluciones.",
+      "enunciado": "tan 3x = √3. ¿Cuántas soluciones tiene en [0°; 360°⟩? Datos: tan x = u: x = 180°k + α, con α = arctan u. tan 30° = √3/3; tan 45° = 1; tan 60° = √3. Alternativas: A) 6   B) 3   C) 12   D) 2",
+      "respuesta": "A) 6",
       "pasos": [
-        "Degrada: (1 + cos 6x)/2 + (1 + cos 2x)/2 = 1 ⇒ cos 6x + cos 2x = 0.",
-        "Suma a producto: 2 cos 4x · cos 2x = 0.",
-        "cos 4x = 0 da 8 ángulos: 22,5°, 67,5°, 112,5°, …, 337,5° (cada 45°).",
-        "cos 2x = 0 da 45°, 135°, 225° y 315°, que no se repiten con los anteriores: 8 + 4 = 12."
-      ],
-      "verificar": [{ "fn": "union", "args": [[["cos", "0", 4], ["cos", "0", 2]]], "espera": { "cuantas": 12 } }]
+        "3x va de 0° a 1080°: 3 vueltas con 2 soluciones cada una.",
+        "3 · 2 = 6"
+      ]
     },
     {
       "id": "p6",
-      "nivel": "avanzado",
-      "enunciado": "La temperatura de una bodega, t horas después de la medianoche (0 ≤ t < 24), es T(t) = 10 + 3 sen(πt/12) + 3√3 cos(πt/12), en °C. ¿A qué horas la temperatura es 13 °C?",
-      "respuesta": "A las 6 h y a las 22 h.",
+      "nivel": "intermedio",
+      "enunciado": "2 cos²x − cos x − 1 = 0. ¿Cuántas soluciones tiene en [0°; 360°⟩? Datos: Con t = sen x (o t = cos x), la ecuación queda en t. Si A · B = 0, entonces A = 0 o B = 0. cos 30° = √3/2; cos 45° = √2/2; cos 60° = 1/2; cos 90° = 0. sen x y cos x siempre están entre −1 y 1. cos 0° = 1. cos(180° − x) = −cos x. Alternativas: A) 3   B) 2   C) 4   D) 1",
+      "respuesta": "A) 3",
       "pasos": [
-        "3 sen u + 3√3 cos u = 6 sen(u + 60°), con u = πt/12 = 15t°, porque √(9 + 27) = 6.",
-        "13 = 10 + 6 sen(u + 60°) ⇒ sen(u + 60°) = 1/2.",
-        "u + 60° va de 60° a 420°: vale 150° o 390°, así que u = 90° o u = 330°.",
-        "t = u/15°: t = 6 y t = 22."
-      ],
-      "verificar": [{ "fn": "temperatura", "args": [10, 3, 5.196152422706632, 13], "espera": { "R": 6, "phi": 60, "instantes": [6, 22] } }]
+        "Con t = cos x: t = 1 o t = −1/2.",
+        "x = 0°, 120° y 240°"
+      ]
     },
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "¿Cuántas soluciones tiene cos 3x · sec x = −2 en 0° ≤ x < 360°?",
-      "respuesta": "4 soluciones: 60°, 120°, 240° y 300°.",
+      "enunciado": "sen x = √2/2 en [0; 4π⟩. ¿Cuánto suman sus soluciones? Datos: sen x = u: x = kπ + (−1)ᵏα, con α = arcsen u. sen(π/6) = 1/2; sen(π/4) = √2/2; sen(π/3) = √3/2. [a; b] incluye a y b; ⟨a; b⟩ no incluye ninguno; [a; b⟩ incluye a y no b. Alternativas: A) π   B) π/4   C) 6π   D) 10π",
+      "respuesta": "C) 6π",
       "pasos": [
-        "La secante exige cos x ≠ 0: fuera 90° y 270°.",
-        "cos 3x = 4cos³ x − 3cos x, así que la ecuación queda 4cos² x − 3 = −2 ⇒ cos² x = 1/4.",
-        "cos x = 1/2 da 60° y 300°; cos x = −1/2 da 120° y 240°.",
-        "Si hubieras pasado todo a un lado como cúbica, cos x = 0 aparecería como raíz: no vale."
-      ],
-      "verificar": [{ "fn": "cubicaSecante", "args": [-2], "espera": { "soluciones": [60, 120, 240, 300], "cuantas": 4 } }]
+        "Las soluciones son π/4, 3π/4, 9π/4 y 11π/4.",
+        "π/4 + 3π/4 + 9π/4 + 11π/4 = 6π"
+      ]
     },
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Resuelve (tan 2x + tan x)/(1 − tan 2x · tan x) = −1 en 0° ≤ x < 360°. ¿Cuál es la menor solución positiva?",
-      "respuesta": "105°.",
+      "enunciado": "2 cos²x + sen x − 1 = 0, en [0; 2π⟩. ¿Cuánto suman sus soluciones? Datos: sen²x + cos²x = 1. Con t = sen x (o t = cos x), la ecuación queda en t. Si A · B = 0, entonces A = 0 o B = 0. sen(π/6) = 1/2; sen(π/4) = √2/2; sen(π/3) = √3/2. sen(π + x) = −sen x. sen(π/2) = 1. Alternativas: A) 5π/2   B) 3π   C) 2π   D) 7π/2",
+      "respuesta": "D) 7π/2",
       "pasos": [
-        "Es la tangente de una suma: tan 3x = −1.",
-        "3x = −45° + 180°·n ⇒ x = 45°, 105°, 165°, 225°, 285° y 345°.",
-        "En 45° y 225°, 2x = 90° o 450°: tan 2x no existe y la expresión original tampoco. Se descartan.",
-        "Quedan 105°, 165°, 285° y 345°; la menor es 105°."
-      ],
-      "verificar": [{ "fn": "tangenteSuma", "args": [2, 1, 1, "-1"], "espera": { "soluciones": [105, 165, 285, 345], "cuantas": 4 } }]
+        "Con cos²x = 1 − sen²x y t = sen x: t = −1/2 o t = 1.",
+        "7π/6 + 11π/6 + π/2 = 7π/2"
+      ]
     }
   ]
 }

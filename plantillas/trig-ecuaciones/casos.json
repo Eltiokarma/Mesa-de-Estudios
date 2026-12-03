@@ -1,432 +1,649 @@
 {
-  "plantilla": "trig-ecuaciones",
-  "tolerancia": 0.000001,
-  "nota": "Ángulos en grados en entrada; respuesta en la unidad de modo (grados, radianes, horas, segundos, número de soluciones o m³). Intervalos semiabiertos: desde ≤ x < hasta.",
-  "verificacion": "Verificado a ciegas el 12 nov 2026 por un subagente verificador: cada ecuación evaluada tal como se escribe en todos los candidatos 180°·n/q (q ≤ 72) del intervalo, respetando dónde existen tan, sec y csc, con un barrido fino de control; las claves se rehicieron a mano por factorización. Los 25 coinciden con esperado.",
-  "casos": [
-    {
-      "semilla": 0,
-      "entrada": {
-        "tipo": "degradar",
-        "f1": "sen",
-        "p": 2,
-        "signo": -1,
-        "f2": "sen",
-        "q": 1,
-        "d": 0,
-        "modo": "grados",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 900,
-        "exacta": "900°"
-      }
-    },
-    {
-      "semilla": 1,
-      "entrada": {
-        "tipo": "tangente",
-        "p": 3,
-        "q": 1,
-        "signo": -1,
-        "k": "-√3",
-        "modo": "radianes",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 5.235987755982989,
-        "exacta": "5π/3"
-      }
-    },
-    {
-      "semilla": 2,
-      "entrada": {
-        "tipo": "degradar",
-        "f1": "sen",
-        "p": 4,
-        "signo": 1,
-        "f2": "sen",
-        "q": 1,
-        "d": 1,
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 14,
-        "exacta": "14 soluciones"
-      }
-    },
-    {
-      "semilla": 3,
-      "entrada": {
-        "tipo": "horas",
-        "c": 20,
-        "p": 4,
-        "q": -6.928203230275509,
-        "pTxt": "4",
-        "qTxt": "-4√3",
-        "valor": 16,
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 20,
-        "exacta": "20 h"
-      }
-    },
-    {
-      "semilla": 4,
-      "entrada": {
-        "tipo": "cuadratica",
-        "sub": "senales",
-        "forma": "pi-mas",
-        "Aesc": 3,
-        "B": 2,
-        "T": 18,
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 6,
-        "exacta": "6 veces"
-      }
-    },
-    {
-      "semilla": 5,
-      "entrada": {
-        "tipo": "cuadratica",
-        "sub": "coseno",
-        "alfa": 2,
-        "beta": 1,
-        "gamma": 1,
-        "q": 3,
-        "T": 18,
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 9,
-        "exacta": "9 veces"
-      }
-    },
-    {
-      "semilla": 6,
-      "entrada": {
-        "tipo": "suma-producto",
-        "f1": "sen",
-        "p": 6,
-        "signo": -1,
-        "f2": "sen",
-        "q": 2,
-        "rhs": "0",
-        "m": 4,
-        "hasta": 360,
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 12,
-        "exacta": "12 soluciones"
-      }
-    },
-    {
-      "semilla": 7,
-      "entrada": {
-        "tipo": "tangente",
-        "p": 2,
-        "q": 1,
-        "signo": 1,
-        "k": "1",
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 4,
-        "exacta": "4 soluciones"
-      }
-    },
-    {
-      "semilla": 8,
-      "entrada": {
-        "tipo": "degradar",
-        "f1": "cos",
-        "p": 3,
-        "signo": -1,
-        "f2": "cos",
-        "q": 2,
-        "d": 0,
-        "modo": "radianes",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 28.274333882308134,
-        "exacta": "9π"
-      }
-    },
-    {
-      "semilla": 9,
-      "entrada": {
-        "tipo": "cubica",
-        "forma": "cos",
-        "k": -2,
-        "hasta": 360,
-        "modo": "cisterna",
-        "pide": "cisterna",
-        "h": 4
-      },
-      "esperado": {
-        "respuesta": 50.26548245743669,
-        "exacta": "16π m³"
-      }
-    },
-    {
-      "semilla": 12,
-      "entrada": {
-        "tipo": "lineal",
-        "fn": "cos",
-        "a": 2,
-        "b": 45,
-        "k": "√2/2",
-        "modo": "radianes",
-        "pide": "mayor",
-        "j": null
-      },
-      "esperado": {
-        "respuesta": 5.497787143782138,
-        "exacta": "7π/4"
-      }
-    },
-    {
-      "semilla": 15,
-      "entrada": {
-        "tipo": "horas",
-        "c": 12,
-        "p": 4,
-        "q": 6.928203230275509,
-        "pTxt": "4",
-        "qTxt": "4√3",
-        "valor": 12,
-        "pide": "segunda"
-      },
-      "esperado": {
-        "respuesta": 20,
-        "exacta": "20 h"
-      }
-    },
-    {
-      "semilla": 16,
-      "entrada": {
-        "tipo": "horas",
-        "c": 14,
-        "p": 2,
-        "q": -3.4641016151377544,
-        "pTxt": "2",
-        "qTxt": "-2√3",
-        "valor": 12,
-        "pide": "primera"
-      },
-      "esperado": {
-        "respuesta": 2,
-        "exacta": "2 h"
-      }
-    },
-    {
-      "semilla": 20,
-      "entrada": {
-        "tipo": "tangente",
-        "p": 1,
-        "q": 1,
-        "signo": 1,
-        "k": "-√3/3",
-        "modo": "grados",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 840,
-        "exacta": "840°"
-      }
-    },
-    {
-      "semilla": 22,
-      "entrada": {
-        "tipo": "cubica",
-        "forma": "cos",
-        "k": -2,
-        "hasta": 360,
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 4,
-        "exacta": "4 soluciones"
-      }
-    },
-    {
-      "semilla": 26,
-      "entrada": {
-        "tipo": "suma-producto",
-        "f1": "cos",
-        "p": 3,
-        "signo": 1,
-        "f2": "cos",
-        "q": 1,
-        "rhs": "cos m",
-        "m": 2,
-        "hasta": 360,
-        "modo": "radianes",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 18.84955592153876,
-        "exacta": "6π"
-      }
-    },
-    {
-      "semilla": 27,
-      "entrada": {
-        "tipo": "cuadratica",
-        "sub": "senales",
-        "forma": "directa",
-        "Aesc": 1,
-        "B": 0,
-        "T": 18,
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 5,
-        "exacta": "5 veces"
-      }
-    },
-    {
-      "semilla": 31,
-      "entrada": {
-        "tipo": "lineal",
-        "fn": "sen",
-        "a": 3,
-        "b": -30,
-        "k": "-1/2",
-        "modo": "grados",
-        "pide": "kesima",
-        "j": 3
-      },
-      "esperado": {
-        "respuesta": 120,
-        "exacta": "120°"
-      }
-    },
-    {
-      "semilla": 44,
-      "entrada": {
-        "tipo": "cubica",
-        "forma": "cos",
-        "k": -2,
-        "hasta": 360,
-        "modo": "cisterna",
-        "pide": "cisterna",
-        "h": 2
-      },
-      "esperado": {
-        "respuesta": 25.132741228718345,
-        "exacta": "8π m³"
-      }
-    },
-    {
-      "semilla": 55,
-      "entrada": {
-        "tipo": "lineal",
-        "fn": "cos",
-        "a": 3,
-        "b": 90,
-        "k": "1/2",
-        "modo": "radianes",
-        "pide": "suma",
-        "j": null
-      },
-      "esperado": {
-        "respuesta": 21.991148575128552,
-        "exacta": "7π"
-      }
-    },
-    {
-      "semilla": 11,
-      "entrada": {
-        "tipo": "degradar",
-        "f1": "cos",
-        "p": 2,
-        "signo": -1,
-        "f2": "cos",
-        "q": 1,
-        "d": 0,
-        "modo": "segundos",
-        "pide": "suma"
-      },
-      "esperado": {
-        "respuesta": 30,
-        "exacta": "30 s"
-      }
-    },
-    {
-      "semilla": 152,
-      "entrada": {
-        "tipo": "tangente",
-        "p": 3,
-        "q": 1,
-        "signo": 1,
-        "k": "-√3",
-        "modo": "radianes",
-        "pide": "menor"
-      },
-      "esperado": {
-        "respuesta": 1.3089969389957472,
-        "exacta": "5π/12"
-      }
-    },
-    {
-      "semilla": 25,
-      "entrada": {
-        "tipo": "cubica",
-        "forma": "sen",
-        "k": 2,
-        "hasta": 720,
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 8,
-        "exacta": "8 soluciones"
-      }
-    },
-    {
-      "semilla": "entrada-1",
-      "entrada": {
-        "tipo": "cuadratica",
-        "sub": "coseno",
-        "alfa": 1,
-        "beta": 1,
-        "gamma": 1,
-        "q": 3,
-        "T": 18,
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 9,
-        "exacta": "9 veces"
-      }
-    },
-    {
-      "semilla": "salida-1",
-      "entrada": {
-        "tipo": "degradar",
-        "f1": "cos",
-        "p": 2,
-        "signo": -1,
-        "f2": "cos",
-        "q": 1,
-        "d": 0,
-        "modo": "cuantas",
-        "pide": "cuantas"
-      },
-      "esperado": {
-        "respuesta": 6,
-        "exacta": "6 soluciones"
-      }
-    }
-  ]
+ "plantilla": "trig-ecuaciones",
+ "nota": "Entrada = _datos del generador; esperado.texto es la alternativa correcta como la ve el alumno.",
+ "verificacion": "casos-verif.js (scratchpad e13/trigonometria, 3 dic 2026): no usa el generador para calcular; cada respuesta sale de un barrido de 0,05° de la ecuación escrita aparte, y cada familia se compara con el barrido de [−720°; 720°].",
+ "casos": [
+  {
+   "semilla": "caso-par-sen-0",
+   "opciones": {
+    "tipo": "par-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "par-sen",
+    "nivel": 1,
+    "fn": "sen",
+    "u": -0.7071067811865476,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "225° y 315°"
+   }
+  },
+  {
+   "semilla": "caso-par-sen-1",
+   "opciones": {
+    "tipo": "par-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "par-sen",
+    "nivel": 1,
+    "fn": "sen",
+    "u": 0.7071067811865476,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "45° y 135°"
+   }
+  },
+  {
+   "semilla": "caso-cuantas-sen-0",
+   "opciones": {
+    "tipo": "cuantas-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "cuantas-sen",
+    "nivel": 2,
+    "a": 2,
+    "b": -1,
+    "c": 0
+   },
+   "esperado": {
+    "texto": "Dos"
+   }
+  },
+  {
+   "semilla": "caso-cuantas-sen-1",
+   "opciones": {
+    "tipo": "cuantas-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "cuantas-sen",
+    "nivel": 2,
+    "a": 2,
+    "b": 2,
+    "c": 3
+   },
+   "esperado": {
+    "texto": "Dos"
+   }
+  },
+  {
+   "semilla": "caso-suma-sen-0",
+   "opciones": {
+    "tipo": "suma-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "suma-sen",
+    "nivel": 3,
+    "fn": "sen",
+    "u": 0.7071067811865476,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "180°"
+   }
+  },
+  {
+   "semilla": "caso-suma-sen-1",
+   "opciones": {
+    "tipo": "suma-sen"
+   },
+   "entrada": {
+    "idea": "cortes-recta",
+    "tipo": "suma-sen",
+    "nivel": 3,
+    "fn": "sen",
+    "u": 0.5,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "180°"
+   }
+  },
+  {
+   "semilla": "caso-par-cos-0",
+   "opciones": {
+    "tipo": "par-cos"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "par-cos",
+    "nivel": 1,
+    "fn": "cos",
+    "u": -0.7071067811865476,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "135° y 225°"
+   }
+  },
+  {
+   "semilla": "caso-par-cos-1",
+   "opciones": {
+    "tipo": "par-cos"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "par-cos",
+    "nivel": 1,
+    "fn": "cos",
+    "u": 0.7071067811865476,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "45° y 315°"
+   }
+  },
+  {
+   "semilla": "caso-par-tan-0",
+   "opciones": {
+    "tipo": "par-tan"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "par-tan",
+    "nivel": 2,
+    "fn": "tan",
+    "u": -0.5773502691896257,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "150° y 330°"
+   }
+  },
+  {
+   "semilla": "caso-par-tan-1",
+   "opciones": {
+    "tipo": "par-tan"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "par-tan",
+    "nivel": 2,
+    "fn": "tan",
+    "u": 1,
+    "lo": 0,
+    "hi": 360,
+    "abHi": true
+   },
+   "esperado": {
+    "texto": "45° y 225°"
+   }
+  },
+  {
+   "semilla": "caso-dos-cond-0",
+   "opciones": {
+    "tipo": "dos-cond"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "dos-cond",
+    "nivel": 3,
+    "g": 30
+   },
+   "esperado": {
+    "texto": "30°"
+   }
+  },
+  {
+   "semilla": "caso-dos-cond-1",
+   "opciones": {
+    "tipo": "dos-cond"
+   },
+   "entrada": {
+    "idea": "coseno-tangente",
+    "tipo": "dos-cond",
+    "nivel": 3,
+    "g": 330
+   },
+   "esperado": {
+    "texto": "330°"
+   }
+  },
+  {
+   "semilla": "caso-familia-0",
+   "opciones": {
+    "tipo": "familia"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "familia",
+    "nivel": 1,
+    "fn": "sen",
+    "u": -0.7071067811865476,
+    "forma": "grados"
+   },
+   "esperado": {
+    "texto": "180°k + (−1)ᵏ · (−45°)"
+   }
+  },
+  {
+   "semilla": "caso-familia-1",
+   "opciones": {
+    "tipo": "familia"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "familia",
+    "nivel": 1,
+    "fn": "cos",
+    "u": -0.7071067811865476,
+    "forma": "grados"
+   },
+   "esperado": {
+    "texto": "360°k ± 135°"
+   }
+  },
+  {
+   "semilla": "caso-es-sol-0",
+   "opciones": {
+    "tipo": "es-sol"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "es-sol",
+    "nivel": 2,
+    "fn": "cos",
+    "u": 0.5000000000000001,
+    "buena": 780
+   },
+   "esperado": {
+    "texto": "780°"
+   }
+  },
+  {
+   "semilla": "caso-es-sol-1",
+   "opciones": {
+    "tipo": "es-sol"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "es-sol",
+    "nivel": 2,
+    "fn": "cos",
+    "u": 0.5000000000000001,
+    "buena": -780
+   },
+   "esperado": {
+    "texto": "−780°"
+   }
+  },
+  {
+   "semilla": "caso-general-rad-0",
+   "opciones": {
+    "tipo": "general-rad"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "general-rad",
+    "nivel": 3,
+    "fn": "sen",
+    "u": 0.7071067811865476,
+    "forma": "radianes"
+   },
+   "esperado": {
+    "texto": "kπ + (−1)ᵏπ/4"
+   }
+  },
+  {
+   "semilla": "caso-general-rad-1",
+   "opciones": {
+    "tipo": "general-rad"
+   },
+   "entrada": {
+    "idea": "solucion-general",
+    "tipo": "general-rad",
+    "nivel": 3,
+    "fn": "sen",
+    "u": -0.7071067811865476,
+    "forma": "radianes"
+   },
+   "esperado": {
+    "texto": "kπ + (−1)ᵏ(−π/4)"
+   }
+  },
+  {
+   "semilla": "caso-contar-0",
+   "opciones": {
+    "tipo": "contar"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "contar",
+    "nivel": 1,
+    "fn": "cos",
+    "u": -1,
+    "lo": 180,
+    "hi": 900,
+    "abLo": true,
+    "abHi": false,
+    "pide": "cuantas"
+   },
+   "esperado": {
+    "texto": "2"
+   }
+  },
+  {
+   "semilla": "caso-contar-1",
+   "opciones": {
+    "tipo": "contar"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "contar",
+    "nivel": 1,
+    "fn": "cos",
+    "u": 1,
+    "lo": 0,
+    "hi": 1080,
+    "abLo": false,
+    "abHi": true,
+    "pide": "cuantas"
+   },
+   "esperado": {
+    "texto": "3"
+   }
+  },
+  {
+   "semilla": "caso-suma-tramo-0",
+   "opciones": {
+    "tipo": "suma-tramo"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "suma-tramo",
+    "nivel": 2,
+    "fn": "tan",
+    "u": -1.7320508075688772,
+    "lo": 0,
+    "hi": 720,
+    "abHi": true,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "26π/3"
+   }
+  },
+  {
+   "semilla": "caso-suma-tramo-1",
+   "opciones": {
+    "tipo": "suma-tramo"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "suma-tramo",
+    "nivel": 2,
+    "fn": "sen",
+    "u": -0.7071067811865476,
+    "lo": 0,
+    "hi": 720,
+    "abHi": true,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "10π"
+   }
+  },
+  {
+   "semilla": "caso-nesima-0",
+   "opciones": {
+    "tipo": "nesima"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "nesima",
+    "nivel": 3,
+    "fn": "sen",
+    "u": -0.5,
+    "n": 4
+   },
+   "esperado": {
+    "texto": "690°"
+   }
+  },
+  {
+   "semilla": "caso-nesima-1",
+   "opciones": {
+    "tipo": "nesima"
+   },
+   "entrada": {
+    "idea": "extremos",
+    "tipo": "nesima",
+    "nivel": 3,
+    "fn": "tan",
+    "u": 1.7320508075688772,
+    "n": 2
+   },
+   "esperado": {
+    "texto": "240°"
+   }
+  },
+  {
+   "semilla": "caso-fam-arg-0",
+   "opciones": {
+    "tipo": "fam-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "fam-arg",
+    "nivel": 1,
+    "fn": "tan",
+    "n": 4,
+    "u": -1
+   },
+   "esperado": {
+    "texto": "45°k − 11,25°"
+   }
+  },
+  {
+   "semilla": "caso-fam-arg-1",
+   "opciones": {
+    "tipo": "fam-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "fam-arg",
+    "nivel": 1,
+    "fn": "tan",
+    "n": 2,
+    "u": 1.7320508075688772
+   },
+   "esperado": {
+    "texto": "90°k + 30°"
+   }
+  },
+  {
+   "semilla": "caso-cuantas-arg-0",
+   "opciones": {
+    "tipo": "cuantas-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "cuantas-arg",
+    "nivel": 2,
+    "fn": "cos",
+    "n": 4,
+    "u": 0
+   },
+   "esperado": {
+    "texto": "8"
+   }
+  },
+  {
+   "semilla": "caso-cuantas-arg-1",
+   "opciones": {
+    "tipo": "cuantas-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "cuantas-arg",
+    "nivel": 2,
+    "fn": "cos",
+    "n": 3,
+    "u": 0.5
+   },
+   "esperado": {
+    "texto": "6"
+   }
+  },
+  {
+   "semilla": "caso-suma-arg-0",
+   "opciones": {
+    "tipo": "suma-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "suma-arg",
+    "nivel": 3,
+    "fn": "cos",
+    "n": 3,
+    "u": -1,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "3π"
+   }
+  },
+  {
+   "semilla": "caso-suma-arg-1",
+   "opciones": {
+    "tipo": "suma-arg"
+   },
+   "entrada": {
+    "idea": "argumento",
+    "tipo": "suma-arg",
+    "nivel": 3,
+    "fn": "tan",
+    "n": 3,
+    "u": -1,
+    "pide": "suma"
+   },
+   "esperado": {
+    "texto": "13π/2"
+   }
+  },
+  {
+   "semilla": "caso-producto-0",
+   "opciones": {
+    "tipo": "producto"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "producto",
+    "nivel": 1,
+    "f1": "sen",
+    "f2": "cos",
+    "w": 0.5
+   },
+   "esperado": {
+    "texto": "4"
+   }
+  },
+  {
+   "semilla": "caso-producto-1",
+   "opciones": {
+    "tipo": "producto"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "producto",
+    "nivel": 1,
+    "f1": "tan",
+    "f2": "sen",
+    "w": -0.5
+   },
+   "esperado": {
+    "texto": "4"
+   }
+  },
+  {
+   "semilla": "caso-cuadratica-0",
+   "opciones": {
+    "tipo": "cuadratica"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "cuadratica",
+    "nivel": 2,
+    "fn": "cos",
+    "r1": 1,
+    "r2": -0.5
+   },
+   "esperado": {
+    "texto": "3"
+   }
+  },
+  {
+   "semilla": "caso-cuadratica-1",
+   "opciones": {
+    "tipo": "cuadratica"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "cuadratica",
+    "nivel": 2,
+    "fn": "cos",
+    "r1": 1,
+    "r2": -0.5
+   },
+   "esperado": {
+    "texto": "3"
+   }
+  },
+  {
+   "semilla": "caso-identidad-0",
+   "opciones": {
+    "tipo": "identidad"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "identidad",
+    "nivel": 3,
+    "fn": "sen",
+    "r1": 0.5,
+    "r2": -1
+   },
+   "esperado": {
+    "texto": "5π/2"
+   }
+  },
+  {
+   "semilla": "caso-identidad-1",
+   "opciones": {
+    "tipo": "identidad"
+   },
+   "entrada": {
+    "idea": "factorizar",
+    "tipo": "identidad",
+    "nivel": 3,
+    "fn": "sen",
+    "r1": 0.5,
+    "r2": 1
+   },
+   "esperado": {
+    "texto": "3π/2"
+   }
+  }
+ ]
 }

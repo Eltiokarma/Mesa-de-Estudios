@@ -9,7 +9,7 @@
     "trigonometria.funciones-trigonometricas",
     "trigonometria.ecuaciones-trigonometricas"
   ],
-  "rehacer": ["trigonometria.angulos-en-posicion-normal", "trigonometria.reduccion-al-primer-cuadrante", "trigonometria.circunferencia-trigonometrica", "trigonometria.funciones-trigonometricas"],
+  "rehacer": ["trigonometria.angulos-en-posicion-normal", "trigonometria.reduccion-al-primer-cuadrante", "trigonometria.circunferencia-trigonometrica", "trigonometria.funciones-trigonometricas", "trigonometria.ecuaciones-trigonometricas"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

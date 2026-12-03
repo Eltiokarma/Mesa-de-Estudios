@@ -1,12 +1,18 @@
 {
   "id": "trig-ecuaciones",
-  "titulo": "Ecuaciones trigonométricas en un intervalo",
+  "titulo": "Ecuaciones trigonométricas: una vuelta, todas las vueltas y un intervalo",
   "formato": "predicciones",
   "unidades": [
     "trigonometria.ecuaciones-trigonometricas"
   ],
+  "temas": [
+    "Ecuaciones elementales",
+    "Solución general y particular",
+    "Ecuaciones no elementales",
+    "Sistemas de ecuaciones trigonométricas"
+  ],
   "estado": "borrador",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generador": "generador.js",
   "casos": "casos.json",
   "pruebas": "generador.test.js",
