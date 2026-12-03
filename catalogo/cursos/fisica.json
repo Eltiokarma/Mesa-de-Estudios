@@ -283,7 +283,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.temperatura-y-calor", "fisica.trabajo-y-energia"],
-      "plantillas": ["termodinamica"],
+      "plantillas": ["fis-termo", "termodinamica"],
       "investigacion": "docs/investigacion/fluidos-calor-termodinamica-ideas-erroneas.md"
     },
     {

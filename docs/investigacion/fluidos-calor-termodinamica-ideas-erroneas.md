@@ -420,3 +420,34 @@ hipótesis) o de la columna «trampa» de `docs/datos/admision-unmsm.csv`, y no 
 | TR-COND, TR-CONV, TR-RAD, TR-NADA | Elige el camino del calor equivocado, o cree que ningún camino se abre al entrar aire en un termo. |
 | TR-CM, TR-INV, TR-SIN-A | En la conducción por una pared: deja el grosor en cm (o pasa con 1000), multiplica por el grosor, u olvida el área. |
 | TR-HORAS, TR-KJ | No pasa las horas a segundos (o usa 60) o los kJ a joules. |
+
+## Termodinámica, etapa 14 (3 dic 2026): códigos de la unidad rehecha
+
+La unidad `fisica.termodinamica` (`contenido/teoria/fisica/termodinamica.js`) y su práctica `plantillas/fis-termo/` usan
+los documentados T4, T5, T7, T8, T9, T10, T11 y T14 de las tablas de arriba y estos códigos de diseño. Todos son
+**hipótesis** (respaldo `hipotesis`): salen de errores de cálculo plausibles o de la investigación de ChatGPT de la etapa
+14 (`docs/investigacion/etapa14/fisica.termodinamica.md`, que tampoco trae porcentajes medidos), y no tienen un porcentaje
+medido. La convención de signos es la de la unidad: Q > 0 si el gas recibe calor, W > 0 si el gas hace trabajo, Q = ΔU + W.
+
+| Código | Error |
+| --- | --- |
+| TD-CELSIUS | Usa grados Celsius en P · V = n · R · T, en P · V / T o en la eficiencia de Carnot. |
+| TD-MOLES, TD-R | Olvida los moles, o usa R = 0,082 (atm y litros) con kPa y litros. |
+| TD-INVERSA, TD-UNA-VAR | Pone una razón al revés (más presión, más volumen), o deja fija una variable que sí cambia (la temperatura del globo que sube). |
+| TD-CAMBIO, TD-FINAL | Da el cambio cuando piden el valor final, o usa el valor final (volumen, presión, temperatura) donde va el cambio. |
+| TD-SIN-32, TD-CP, TD-CV, TD-SIN-CV, TD-DIATOMICO | En la energía interna o el calor molar: olvida el 3/2, usa 5/2 donde va 3/2 (o al revés), olvida el calor molar, o usa 7/2 (diatómico) para el helio. |
+| TD-TAMANO, TD-GAS | Cree que la energía interna depende del volumen o de la presión del recipiente, y no solo de n y T; o del tipo de gas cuando todos son monoatómicos. |
+| TD-FALTA | Cree que falta un dato que la idea hace innecesario (el volumen en la energía interna, el camino en un ciclo). |
+| TD-ORDEN, TD-T, TD-DIF | En dos caminos entre los mismos estados: cree que el orden de los pasos no cambia el trabajo, que lo decide la temperatura, o multiplica la diferencia de presiones por la de volúmenes. |
+| TD-SUMA, TD-UNA-P, TD-TRIANGULO | En el área bajo el camino: suma los volúmenes, usa una sola presión en una recta inclinada, o toma solo el triángulo sin el rectángulo de abajo. |
+| TD-CM, TD-PRESION, TD-SIN-AREA | En un pistón: deja la distancia en cm o la presión en kPa sin pasar a m y Pa, u olvida el área; también usa la presión del nivel del mar en Juliaca. |
+| TD-SIN-PISTON | Cree que sin un pistón que se mueva no hay trabajo (el vapor que empuja el aire). |
+| TD-SIGNO, TD-RESTA, TD-SUMA (primera ley) | Resta al revés (W − Q), o resta el trabajo donde se suma (Q = ΔU + W). |
+| TD-CAL | Mezcla calorías con joules sin pasar (1 cal = 4,18 J). |
+| TD-CERO, TD-SOLO-W | Cree que a volumen fijo no entra calor porque no hay trabajo, o da solo el trabajo como calor. |
+| TD-SOLO-IDA, TD-SUMA-AREAS | En un ciclo: toma solo el área bajo la ida, o suma el área de la ida y la de la vuelta. |
+| TD-ETA-FRIO, TD-ETA-W, TD-ETA-SUMA, TD-ETA-POR | En la eficiencia: divide el calor que se echa, divide entre el calor que sale o entre la suma, o multiplica por el porcentaje como número entero. |
+| TD-QCAL, TD-VUELTA | Toma todo el calor como trabajo, o da el trabajo de una vuelta como potencia. |
+| TD-ETA-INV, TD-DIV-FRIO | En Carnot: da Tfrío / Tcal sin restarlo de 1, o divide la diferencia entre la temperatura fría. |
+| TD-TOPE, TD-DIFERENCIA, TD-CALIENTE | Cree que el motor ideal convierte todo el calor en trabajo; que solo importa la diferencia de temperaturas; o que siempre conviene calentar la caldera. |
+| TD-SIN-W | En la refrigeradora: olvida el trabajo eléctrico, que también sale a la cocina. |

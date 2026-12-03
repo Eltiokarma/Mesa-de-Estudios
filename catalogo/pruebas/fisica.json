@@ -539,6 +539,31 @@
       "respaldo": "hipotesis",
       "describe": "Hipótesis: copia el mismo número de grados en otra escala."
     }
+,
+    "TD-ORDEN": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: cree que el orden de los pasos no cambia el trabajo, y multiplica la presión alta por el cambio de volumen."
+    },
+    "TD-TRIANGULO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: usa el promedio de las presiones, como si el gas fuera en recta, en un camino de dos pasos."
+    },
+    "TD-DIF": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: multiplica la diferencia de presiones por la de volúmenes."
+    },
+    "TD-SIGNO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: resta al revés en la primera ley (W − Q), o cambia el signo de todo el resultado."
+    },
+    "T8": {
+      "respaldo": "documentado",
+      "describe": "Cree que todo el calor se vuelve energía interna y olvida el trabajo (Meltzer 2001)."
+    },
+    "T9": {
+      "respaldo": "documentado",
+      "describe": "Confunde el trabajo hecho por el gas con el hecho sobre el gas: cambia el signo de W (Meltzer 2001)."
+    }
   },
   "pares": [
     {
@@ -3453,6 +3478,140 @@
             "texto": "−15,78 °C",
             "valor": -15.78,
             "error": "ESC-32"
+          }
+        ]
+      }
+    },
+    {
+      "par": "td-01",
+      "plantilla": "fis-termo",
+      "unidad": "fisica.termodinamica",
+      "nombreUnidad": "Termodinámica",
+      "mide": "El trabajo depende del camino: con los mismos estados inicial y final, se expande a la presión baja y el área es menor",
+      "A": {
+        "enunciado": "Un gas pasa de 1 L y 100 kPa a 4 L y 400 kPa: primero se expande a 100 kPa y después sube la presión con el volumen fijo. ¿Cuánto trabajo hace? Datos: el trabajo es el área bajo el camino en el diagrama P–V; 1 kPa · 1 L = 1 J.",
+        "datos": {
+          "V1": 1,
+          "P1": 100,
+          "V2": 4,
+          "P2": 400
+        },
+        "opciones": [
+          {
+            "texto": "1200 J",
+            "valor": 1200,
+            "error": "TD-ORDEN"
+          },
+          {
+            "texto": "300 J",
+            "valor": 300,
+            "correcta": true
+          },
+          {
+            "texto": "750 J",
+            "valor": 750,
+            "error": "TD-TRIANGULO"
+          },
+          {
+            "texto": "900 J",
+            "valor": 900,
+            "error": "TD-DIF"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un gas pasa de 2 L y 150 kPa a 5 L y 350 kPa: primero se expande a 150 kPa y después sube la presión con el volumen fijo. ¿Cuánto trabajo hace? Datos: el trabajo es el área bajo el camino en el diagrama P–V; 1 kPa · 1 L = 1 J.",
+        "datos": {
+          "V1": 2,
+          "P1": 150,
+          "V2": 5,
+          "P2": 350
+        },
+        "opciones": [
+          {
+            "texto": "750 J",
+            "valor": 750,
+            "error": "TD-TRIANGULO"
+          },
+          {
+            "texto": "1050 J",
+            "valor": 1050,
+            "error": "TD-ORDEN"
+          },
+          {
+            "texto": "600 J",
+            "valor": 600,
+            "error": "TD-DIF"
+          },
+          {
+            "texto": "450 J",
+            "valor": 450,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "td-02",
+      "plantilla": "fis-termo",
+      "unidad": "fisica.termodinamica",
+      "nombreUnidad": "Termodinámica",
+      "mide": "La convención de signos en una compresión: el gas cede calor (Q < 0) y recibe trabajo (W < 0), y ΔU = Q − W",
+      "A": {
+        "enunciado": "Un pistón comprime un gas con 450 J de trabajo, y el gas cede 120 J de calor por las paredes. ¿Cuánto cambia su energía interna? Datos: Q = ΔU + W; Q > 0 si el gas recibe calor; W > 0 si el gas hace trabajo.",
+        "datos": {
+          "comprime": 450,
+          "cede": 120
+        },
+        "opciones": [
+          {
+            "texto": "330 J",
+            "valor": 330,
+            "correcta": true
+          },
+          {
+            "texto": "−570 J",
+            "valor": -570,
+            "error": "T9"
+          },
+          {
+            "texto": "−330 J",
+            "valor": -330,
+            "error": "TD-SIGNO"
+          },
+          {
+            "texto": "−120 J",
+            "valor": -120,
+            "error": "T8"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un pistón comprime un gas con 300 J de trabajo, y el gas cede 180 J de calor por las paredes. ¿Cuánto cambia su energía interna? Datos: Q = ΔU + W; Q > 0 si el gas recibe calor; W > 0 si el gas hace trabajo.",
+        "datos": {
+          "comprime": 300,
+          "cede": 180
+        },
+        "opciones": [
+          {
+            "texto": "−180 J",
+            "valor": -180,
+            "error": "T8"
+          },
+          {
+            "texto": "−120 J",
+            "valor": -120,
+            "error": "TD-SIGNO"
+          },
+          {
+            "texto": "120 J",
+            "valor": 120,
+            "correcta": true
+          },
+          {
+            "texto": "−480 J",
+            "valor": -480,
+            "error": "T9"
           }
         ]
       }

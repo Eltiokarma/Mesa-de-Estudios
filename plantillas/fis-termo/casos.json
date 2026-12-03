@@ -1,0 +1,276 @@
+{
+ "plantilla": "fis-termo",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta; texto: lo que ve el alumno.",
+ "verificacion": "Script aparte (3 dic 2026, python3, fuera del repo: scratchpad e14/fisica/casos.py), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano y su propio formato de número.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "cuatro-procesos",
+    "tipo": "presionHelio",
+    "nivel": 2,
+    "n": 2,
+    "dT": 10
+   },
+   "esperado": {
+    "respuesta": 415.5,
+    "texto": "415,5 J"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "primera-ley",
+    "tipo": "balance",
+    "nivel": 1,
+    "Q": 600,
+    "W": 350
+   },
+   "esperado": {
+    "respuesta": 250,
+    "texto": "250 J"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "primera-ley",
+    "tipo": "presionLey",
+    "nivel": 3,
+    "Pr": 300,
+    "V1": 2,
+    "dV": 3,
+    "dU": 600
+   },
+   "esperado": {
+    "respuesta": 1500,
+    "texto": "1 500 J"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "trabajo-area",
+    "tipo": "rectaComprime",
+    "nivel": 3,
+    "V1": 6,
+    "V2": 3,
+    "P1": 200,
+    "P2": 350
+   },
+   "esperado": {
+    "respuesta": -825.0,
+    "texto": "−825 J"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "trabajo-area",
+    "tipo": "presionFija",
+    "nivel": 1,
+    "Pr": 120,
+    "a": 9,
+    "b": 5
+   },
+   "esperado": {
+    "respuesta": -480,
+    "texto": "−480 J"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "gas-ideal",
+    "tipo": "globoSube",
+    "nivel": 2,
+    "P1": 96,
+    "P2": 64,
+    "V1": 4,
+    "t1": 27,
+    "t2": 7
+   },
+   "esperado": {
+    "respuesta": 5.6,
+    "texto": "5,6 L"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "ciclo",
+    "tipo": "rectangulo",
+    "nivel": 2,
+    "V1": 1,
+    "dV": 4,
+    "P1": 150,
+    "dP": 250,
+    "anti": true
+   },
+   "esperado": {
+    "respuesta": -1000,
+    "texto": "−1 000 J"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "gas-ideal",
+    "tipo": "energiaHelio",
+    "nivel": 3,
+    "V": 4,
+    "P1": 100,
+    "dP": 100
+   },
+   "esperado": {
+    "respuesta": 600.0,
+    "texto": "600 J"
+   }
+  },
+  {
+   "semilla": 10,
+   "entrada": {
+    "idea": "ciclo",
+    "tipo": "eficiencia",
+    "nivel": 1,
+    "Qc": 1200,
+    "pct": 15
+   },
+   "esperado": {
+    "respuesta": 15,
+    "texto": "15 %"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "maquina-termica",
+    "tipo": "trabajoMax",
+    "nivel": 3,
+    "Tc": 800,
+    "Tf": 200,
+    "Qc": 1200
+   },
+   "esperado": {
+    "respuesta": 900.0,
+    "texto": "900 J"
+   }
+  },
+  {
+   "semilla": 12,
+   "entrada": {
+    "idea": "maquina-termica",
+    "tipo": "carnotK",
+    "nivel": 1,
+    "Tc": 400,
+    "Tf": 300
+   },
+   "esperado": {
+    "respuesta": 25.0,
+    "texto": "25 %"
+   }
+  },
+  {
+   "semilla": 13,
+   "entrada": {
+    "idea": "ciclo",
+    "tipo": "potencia",
+    "nivel": 3,
+    "pct": 25,
+    "Qc": 800,
+    "vps": 25
+   },
+   "esperado": {
+    "respuesta": 5000.0,
+    "texto": "5 000 W"
+   }
+  },
+  {
+   "semilla": 14,
+   "entrada": {
+    "idea": "gas-ideal",
+    "tipo": "presionTanque",
+    "nivel": 1,
+    "n": 2,
+    "V": 8,
+    "t": 27
+   },
+   "esperado": {
+    "respuesta": 623.25,
+    "texto": "623,25 kPa"
+   }
+  },
+  {
+   "semilla": 16,
+   "entrada": {
+    "idea": "cuatro-procesos",
+    "tipo": "tanqueHelio",
+    "nivel": 1,
+    "n": 4,
+    "dT": 30
+   },
+   "esperado": {
+    "respuesta": 1495.8,
+    "texto": "1 495,8 J"
+   }
+  },
+  {
+   "semilla": 18,
+   "entrada": {
+    "idea": "trabajo-area",
+    "tipo": "piston",
+    "nivel": 2,
+    "Pk": 200,
+    "A": 0.02,
+    "d": 20
+   },
+   "esperado": {
+    "respuesta": 800.0,
+    "texto": "800 J"
+   }
+  },
+  {
+   "semilla": 32,
+   "entrada": {
+    "idea": "cuatro-procesos",
+    "tipo": "aislado",
+    "nivel": 3,
+    "n": 4,
+    "dT": 10,
+    "comp": false
+   },
+   "esperado": {
+    "respuesta": 498.6,
+    "texto": "498,6 J"
+   }
+  },
+  {
+   "semilla": 36,
+   "entrada": {
+    "idea": "maquina-termica",
+    "tipo": "carnotC",
+    "nivel": 2,
+    "tc": 527,
+    "tf": 27
+   },
+   "esperado": {
+    "respuesta": 62.5,
+    "texto": "62,5 %"
+   }
+  },
+  {
+   "semilla": 53,
+   "entrada": {
+    "idea": "primera-ley",
+    "tipo": "calorias",
+    "nivel": 2,
+    "C": 50,
+    "W": 90
+   },
+   "esperado": {
+    "respuesta": 119.0,
+    "texto": "119 J"
+   }
+  }
+ ]
+}

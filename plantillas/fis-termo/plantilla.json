@@ -1,0 +1,23 @@
+{
+  "id": "fis-termo",
+  "titulo": "Termodinámica",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.termodinamica"
+  ],
+  "temas": [
+    "Leyes de los gases y ecuación de estado",
+    "Modelo cinético y energía interna",
+    "Primera ley",
+    "Procesos y diagrama P-V",
+    "cp y cv",
+    "Máquinas térmicas y ciclo de Carnot",
+    "Segunda ley"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

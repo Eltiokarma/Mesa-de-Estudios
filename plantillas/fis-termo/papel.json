@@ -1,0 +1,87 @@
+{
+  "titulo": "Termodinámica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un balón de acero de 20 L guarda 3 mol de nitrógeno a 47 °C. ¿Qué presión tiene el gas, en kPa? Datos: Gas ideal: P · V = n · R · T, con T en kelvin. R = 8,31 J/(mol·K); con kPa y litros, P · V sale en joules. Temperatura en kelvin = temperatura en °C + 273. Alternativas: A) 398,88 kPa   B) 17 728 kPa   C) unos 3,94 kPa   D) unos 58,59 kPa   E) 132,96 kPa",
+      "respuesta": "A) 398,88 kPa",
+      "pasos": [
+        "T = 47 + 273 = 320 K.",
+        "P = 3 · 8,31 · 320 / 20 = 398,88 kPa."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un gas a 400 kPa se expande de 2 L a 4 L con la presión fija. ¿Cuánto trabajo hace el gas? Datos: Con la presión fija: W = P · ΔV. 1 kPa · 1 L = 1 J. W > 0 si el gas se expande; W < 0 si se comprime. Alternativas: A) −800 J   B) 2 400 J   C) 800 J   D) 1 600 J",
+      "respuesta": "C) 800 J",
+      "pasos": [
+        "ΔV = 4 − 2 = 2 L.",
+        "W = 400 · 2 = 800 J."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un gas recibe 800 J de calor y, al expandirse, hace 100 J de trabajo. ¿Cuánto cambia su energía interna? Datos: Primera ley: Q = ΔU + W. Q > 0 si el gas recibe calor; W > 0 si el gas hace trabajo. Alternativas: A) 700 J   B) 900 J   C) 800 J   D) −700 J",
+      "respuesta": "A) 700 J",
+      "pasos": [
+        "ΔU = Q − W.",
+        "ΔU = 800 − 100 = 700 J."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "En un tanque rígido, 0,5 mol de helio se calientan 20 K. ¿Cuánto calor reciben? Datos: Volumen fijo: Q = n · cv · ΔT; helio: cv = 3/2 · R. R = 8,31 J/(mol·K); con kPa y litros, P · V sale en joules. Alternativas: A) 0 J   B) 207,75 J   C) 83,1 J   D) 124,65 J",
+      "respuesta": "D) 124,65 J",
+      "pasos": [
+        "Volumen fijo: W = 0 y todo el calor sube la energía interna.",
+        "Q = 0,5 · 3/2 · 8,31 · 20 = 124,65 J."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En cada vuelta, un motor recibe 2 500 J de calor y echa 1 875 J al aire. ¿Cuál es su eficiencia? Datos: Eficiencia: η = W / Qcal. En cada vuelta: Qcal = W + Qfrío. Alternativas: A) 25 %   B) 75 %   C) unos 14,3 %   D) unos 33,3 %",
+      "respuesta": "A) 25 %",
+      "pasos": [
+        "W = 2 500 − 1 875 = 625 J.",
+        "η = 625 / 2 500 = 25 %."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un motor ideal trabaja entre una caldera a 1 000 K y un foco frío a 320 K. ¿Cuál es su eficiencia? Datos: Motor ideal (Carnot): η = 1 − Tfrío / Tcal, en kelvin. Alternativas: A) 68 %   B) 212,5 %   C) unos 51,5 %   D) 32 %",
+      "respuesta": "A) 68 %",
+      "pasos": [
+        "Tfrío / Tcal = 320 / 1 000.",
+        "η = 1 − 320/1 000 = 68 %."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un globo tiene 3 L de aire a 100 kPa y 27 °C. Sube y llega a 80 kPa y 7 °C, con la misma presión que el aire de afuera. ¿Qué volumen tiene ahora? Datos: Misma cantidad de gas: P · V / T no cambia. Temperatura en kelvin = temperatura en °C + 273. Alternativas: A) 3,5 L   B) unos 0,97 L   C) 2,24 L   D) 3,75 L",
+      "respuesta": "A) 3,5 L",
+      "pasos": [
+        "En kelvin: 300 K y 280 K.",
+        "V = 3 · 100/80 · 280/300 = 3,5 L."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un gas a 250 kPa se expande de 3 L a 4 L con la presión fija, y su energía interna sube 900 J. ¿Cuánto calor recibe? Datos: Primera ley: Q = ΔU + W. Q > 0 si el gas recibe calor; W > 0 si el gas hace trabajo. Con la presión fija: W = P · ΔV. 1 kPa · 1 L = 1 J. Alternativas: A) 900 J   B) 250 J   C) 650 J   D) 1 150 J   E) 1 900 J",
+      "respuesta": "D) 1 150 J",
+      "pasos": [
+        "W = 250 · 1 = 250 J.",
+        "Q = 900 + 250 = 1 150 J."
+      ]
+    }
+  ]
+}
