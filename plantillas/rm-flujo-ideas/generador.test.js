@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const gen = require('./generador.js');
 const casos = require('./casos.json');
-const { probarGenerador } = require('../../nucleo/probar-generador.js');
+const { probarGenerador, probarFugas, medirFugas } = require('../../nucleo/probar-generador.js');
 
 const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t ?? x.texto ?? '') : String(x ?? ''));
 const casi = (a, b) => Math.abs(a - b) < 1e-9;
@@ -147,6 +147,15 @@ test('Datos: lista no vacía, líneas de 22 palabras o menos, sin consejos; text
     assert.ok(!/\bnull\b|\bNaN\b|\bundefined\b|[_^]|\d\.\d/.test(todo), `${idea} ${s}: ${todo}`);
     assert.ok(!/\b1 (vueltas|valores)\b/.test(todo), `${idea} ${s}: concordancia`);
   }
+});
+
+// Fuga de forma (auditoría, 10 dic): la correcta no puede ser casi siempre la mayor o la menor (techo de la casa,
+// probarFugas) ni casi nunca (piso propio: en «cero» era la mayor o la menor en 3 de cada 100).
+probarFugas(gen, { semillas: 1800 });
+test('fuga de forma: en cada tipo, la correcta es la mayor o la menor en al menos 1 de cada 5 problemas', () => {
+  const bajos = Object.entries(medirFugas(gen, { semillas: 1800 })).filter(([, o]) => o.numericos >= 50 && o.extremo / o.numericos < 0.2)
+    .map(([k, o]) => `${k}: ${Math.round(100 * o.extremo / o.numericos)} %`);
+  assert.deepEqual(bajos, []);
 });
 
 const igual = (a, b) => casi(a, b);

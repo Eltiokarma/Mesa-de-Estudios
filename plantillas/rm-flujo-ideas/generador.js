@@ -189,9 +189,26 @@
   };
   const COLOR = { r: { nombre: 'lo que se busca', color: 'f' } };
   let PAPEL = false;   // semilla «papel-…»: el diagrama va escrito en el enunciado
+  // Fuga de forma (auditoría, 10 dic): los errores de un tipo suelen caer casi todos a un lado de la correcta, y la
+  // correcta quedaba casi siempre en el mismo puesto al ordenar las alternativas («la segunda mayor», «la menor»). Aquí se
+  // elige cuántos distractores van por debajo de la correcta, al azar entre lo posible, y se arman 3 o 4. Usa su propio
+  // azar, sembrado con los datos del problema, para no mover los problemas que ya salían (casos.json).
+  function equilibrar(datos, correcta, errores, texto) {
+    const rng = Azar.crear(ID + '|equilibrar|' + JSON.stringify(datos));
+    const vistos = new Set([texto(correcta)]), abajo = [], arriba = [];
+    for (const e of errores) {
+      if (!e || !Number.isFinite(e.valor) || e.valor <= 0 || !entero(e.valor)) continue;
+      const t = texto(e.valor);
+      if (vistos.has(t)) continue;
+      vistos.add(t); (e.valor < correcta ? abajo : arriba).push(e);
+    }
+    const hay = abajo.length + arriba.length, m = hay > 3 ? rng.entero(3, 4) : hay;
+    const k = rng.entero(Math.max(0, m - arriba.length), Math.min(abajo.length, m));
+    return rng.barajar(abajo).slice(0, k).concat(rng.barajar(arriba).slice(0, m - k));
+  }
   function cerrar(rng, o) {
     const texto = o.texto || num;
-    const alternativas = P.armar({ correcta: o.correcta, errores: o.errores.filter(e => e && Number.isFinite(e.valor) && e.valor > 0 && entero(e.valor)), rng, texto, total: 5 });
+    const alternativas = P.armar({ correcta: o.correcta, errores: equilibrar(o.datos, o.correcta, o.errores, texto), rng, texto, total: 5 });
     const p = {
       id: ID, unidadCatalogo: UNIDAD, variables: COLOR,
       enunciado: o.enunciado, pregunta: o.pregunta, datos: DATOS[o.datos.tipo].slice(),
@@ -347,7 +364,9 @@
       errores: [aVeces(rng, h('DF-07', una, 'Diste una vuelta antes de preguntar; el rombo va primero y aquí dice no desde el inicio.')),
         h('DF-02', x0, 'Te faltó la caja que está después del bucle.'),
         aVeces(rng, h('DF-07', aplicar(cu, x0), 'Diste una vuelta y te saltaste la caja de después del bucle.')),
-        h('DF-06', aplicar(post, L), `Usaste ${L}, el número del rombo, en vez del valor de x.`)],
+        h('DF-06', aplicar(post, L), `Usaste ${L}, el número del rombo, en vez del valor de x.`),
+        h('DF-06', L, `${L} es el número del rombo, no el valor de x.`),
+        h('DF-02', aplicar(cu, aplicar(post, x0)), 'Hiciste primero la caja de después del bucle y luego una vuelta; el rombo va primero y aquí dice no.')],
       bloques: bucle([ini0(x0)], c, [op(cu[0]).t], [op(post[0]).t]),
       enunciado: [SIGUE], pregunta: ['¿Qué valor tiene x al final?'],
       solucion: [[`En la primera pregunta, ${frase(c, x0)}: se sale por «no» y el bucle no da ninguna vuelta.`], [`${op(post[0]).t}: ${op(post[0]).cu(x0)} = ${num(R)}.`]] });
@@ -370,7 +389,8 @@
       errores: [h('DF-14', r.n, `${r.n} es la cantidad de valores mostrados; se pide su suma.`),
         aVeces(rng, h('DF-07', S + r.x, `Sumaste también ${num(r.x)}, que no se muestra.`)),
         h('DF-07', S - x0, `Dejaste fuera el primer valor, ${x0}.`),
-        h('DF-07', r.antes[r.n - 1], 'Ese es solo el último valor mostrado.')],
+        h('DF-07', r.antes[r.n - 1], 'Ese es solo el último valor mostrado.'),
+        h('DF-02', S - x0 + r.x, `Sumaste los valores después de la caja que cambia x; «mostrar x» va antes y escribe ${x0} en la primera vuelta.`)],
       bloques: b, enunciado: [SIGUE], pregunta: ['¿Cuánto suman los valores que se muestran?'], solucion: pasos.concat([[`${r.antes.map(num).join(' + ')} = ${num(S)}.`]]) });
   }
   function tRegistros(rng) {
@@ -381,7 +401,7 @@
     const b = bucle([ini('Inicio'), pro(`x ← ${x0}, C ← 0, S ← 0`)], c, [pro('S ← S + x, C ← C + 1'), pro(`x ← x + ${p}`)]);
     const err = pide === 'S'
       ? [h('DF-14', C, `${C} es lo que vale C, el contador; se pide S.`), aVeces(rng, h('DF-07', S + r.x, `Sumaste también ${num(r.x)}: con ese valor el rombo dice no.`)), h('DF-07', S - r.antes[r.n - 1], 'Te faltó la última vuelta.'), h('DF-07', S - x0, `Te faltó el primer valor, ${x0}.`)]
-      : [h('DF-14', S, `${num(S)} es lo que vale S, el acumulador; se pide C.`), h('DF-07', C + 1, 'Contaste una vuelta de más.'), aVeces(rng, h('DF-07', C - 1, 'Te faltó contar una vuelta.')), h('DF-07', r.x, `${num(r.x)} es el valor de x al salir.`)];
+      : [h('DF-14', S, `${num(S)} es lo que vale S, el acumulador; se pide C.`), h('DF-07', C + 1, 'Contaste una vuelta de más.'), h('DF-07', C - 1, 'Te faltó contar una vuelta.'), h('DF-07', r.x, `${num(r.x)} es el valor de x al salir.`)];
     return cerrar(rng, { datos: { tipo: 'registros', x0, c, p, pide }, correcta: R, errores: err, bloques: b,
       enunciado: [SIGUE], pregunta: [`¿Cuánto vale ${pide} al final?`],
       solucion: [[`En las vueltas, x vale ${r.antes.map(num).join(', ')}; con ${num(r.x)}, ${frase(c, r.x)} y se sale.`], pide === 'S' ? [`S = ${r.antes.map(num).join(' + ')} = ${num(S)}.`] : [`C suma 1 en cada vuelta: ${C} vueltas.`]] });

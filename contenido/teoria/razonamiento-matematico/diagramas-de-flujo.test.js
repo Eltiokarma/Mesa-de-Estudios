@@ -249,6 +249,26 @@ test('el texto no trae «_», «^», «**», NaN, undefined ni «[object Object]
   }
 });
 
+// Auditoría (10 dic): frases del resuelto que decían algo falso o torcido en algunos casos.
+test('los resueltos dicen lo que de verdad pasa: valor al llegar a «Fin», caja que lee otra variable, cero vueltas, el otro paréntesis', () => {
+  const casos = [];
+  for (const i of def.ideas) {
+    for (const e of i.ejemplos) casos.push({ sol: e.solucion, d: e.figura && e.figura.datos, t: plano(e.enunciado) });
+    for (let s = 0; s < 200; s++) { const c = i.resuelve.generar(s); casos.push({ sol: c.pasos || c.solucion, d: c.dibujo && c.dibujo.datos, t: plano(c.enunciado) }); }
+  }
+  for (const { sol, d, t } of casos) {
+    const txt = (sol || []).map(p => plano(p.texto ?? p)).join(' ');
+    let m;
+    if (d && d.nodos && (m = txt.match(/Al llegar a «Fin», (\w) vale (−?\d+)/))) assert.equal(num(ejecutar(d).env[m[1]]), m[2], `${t}: ${txt}`);
+    assert.ok(!/toma el valor que (\w) tiene[^.]*le suma el valor de \1\b/.test(txt), txt);
+    assert.ok(!(/0 vueltas|ninguna vez/.test(txt) && /la última vuelta/.test(txt)), txt);
+    assert.ok(!/\bSon 1 /.test(txt), `concordancia: ${txt}`);
+    if (/\) [+−] \(/.test(t)) assert.ok(!/Ese resultado ocupa/.test(txt), `${t}: ${txt}`);
+  }
+  const m6 = idea('tabla-de-operacion').mundo;
+  assert.ok(!/no tiene neutro|no existe|ninguno/i.test(m6.hecho + plano(m6.parrafos)), '«En el mundo» de la idea 6 regala su pregunta');
+});
+
 test('cada letra tiene su color en toda la unidad (molde §5b)', () => {
   const COLOR = { x: 'c-o', a: 'c-o', y: 'c-i', S: 'c-i', b: 'c-i' }, vistos = {};
   const anda = x => { if (Array.isArray(x)) x.forEach(anda); else if (x && typeof x === 'object') { if (typeof x.t === 'string' && x.v && /^[a-zA-Z]$/.test(x.t)) { assert.equal(x.v, COLOR[x.t], `«${x.t}» en ${x.v}`); vistos[x.t] = 1; } for (const v of Object.values(x)) if (v && typeof v === 'object') anda(v); } };

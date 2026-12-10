@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 9. Paso 2: ¿x > 12? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← 3x; después va al paso 5. Paso 4: x ← 3x + 1. Paso 5: Fin. ¿Qué valor tiene x al final? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Del rombo salen dos flechas, «sí» y «no»; se sigue una sola. Alternativas: A) 28   B) 27   C) 9   D) 82",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 9. Paso 2: ¿x > 12? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← 3x; después va al paso 5. Paso 4: x ← 3x + 1. Paso 5: Fin. ¿Qué valor tiene x al final? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Del rombo salen dos flechas, «sí» y «no»; se sigue una sola. Alternativas: A) 28   B) 9   C) 82   D) 27",
       "respuesta": "A) 28",
       "pasos": [
         "Con x = 9, el rombo pregunta ¿x > 12?: 9 no es mayor que 12, así que sale por «no».",
@@ -17,7 +17,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 7. Paso 2: ¿x ≤ 35? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← x + 8; después va al paso 2. Paso 4: Fin. ¿Cuántas vueltas da el bucle? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 4 vueltas   B) 39 vueltas   C) 3 vueltas   D) 5 vueltas",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 7. Paso 2: ¿x ≤ 35? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← x + 8; después va al paso 2. Paso 4: Fin. ¿Cuántas vueltas da el bucle? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 4 vueltas   B) 39 vueltas   C) 5 vueltas   D) 3 vueltas",
       "respuesta": "A) 4 vueltas",
       "pasos": [
         "Vuelta por vuelta, x vale 7, 15, 23, 31 al llegar al rombo, y el rombo dice sí.",
@@ -29,8 +29,8 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 5. Paso 2: ¿x < 32? Si sí, va al paso 3; si no, al paso 5. Paso 3: mostrar x. Paso 4: x ← 2x; después va al paso 2. Paso 5: Fin. ¿Cuántos valores se muestran? Datos: «mostrar x» escribe el valor de x en ese momento y no lo cambia. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 40 valores   B) 3 valores   C) 4 valores   D) 2 valores   E) 35 valores",
-      "respuesta": "B) 3 valores",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 5. Paso 2: ¿x < 32? Si sí, va al paso 3; si no, al paso 5. Paso 3: mostrar x. Paso 4: x ← 2x; después va al paso 2. Paso 5: Fin. ¿Cuántos valores se muestran? Datos: «mostrar x» escribe el valor de x en ese momento y no lo cambia. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 3 valores   B) 35 valores   C) 4 valores   D) 2 valores",
+      "respuesta": "A) 3 valores",
       "pasos": [
         "Se muestran 5, 10, 20; con x = 40, 40 no es menor que 32 y se sale.",
         "Son 3 valores.",
@@ -40,7 +40,7 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Se define la operación a ∗ b = ab + a. ¿Cuánto vale 8 ∗ 6? Datos: En a ∗ b, a es el primer dato y b, el segundo. Alternativas: A) 14   B) 56   C) 48   D) 54",
+      "enunciado": "Se define la operación a ∗ b = ab + a. ¿Cuánto vale 8 ∗ 6? Datos: En a ∗ b, a es el primer dato y b, el segundo. Alternativas: A) 54   B) 56   C) 48   D) 14",
       "respuesta": "B) 56",
       "pasos": [
         "En 8 ∗ 6, a = 8 y b = 6.",
@@ -51,7 +51,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 10. Paso 2: x ← 2x + 1. Paso 3: mostrar x. Paso 4: x ← x − 7. Paso 5: x ← 3x − 1. Paso 6: Fin. ¿Qué valor se muestra? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. «mostrar x» escribe el valor de x en ese momento y no lo cambia. Alternativas: A) 41   B) 10   C) 14   D) 21",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 10. Paso 2: x ← 2x + 1. Paso 3: mostrar x. Paso 4: x ← x − 7. Paso 5: x ← 3x − 1. Paso 6: Fin. ¿Qué valor se muestra? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. «mostrar x» escribe el valor de x en ese momento y no lo cambia. Alternativas: A) 14   B) 10   C) 41   D) 21",
       "respuesta": "D) 21",
       "pasos": [
         "Se empieza con x = 10.",
@@ -63,7 +63,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 14. Paso 2: ¿x ≥ 14? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← 3x + 1; después va al paso 5. Paso 4: x ← x + 3. Paso 5: Fin. ¿Qué valor tiene x al final? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Del rombo salen dos flechas, «sí» y «no»; se sigue una sola. Alternativas: A) 14   B) 17   C) 46   D) 43",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 14. Paso 2: ¿x ≥ 14? Si sí, va al paso 3; si no, al paso 4. Paso 3: x ← 3x + 1; después va al paso 5. Paso 4: x ← x + 3. Paso 5: Fin. ¿Qué valor tiene x al final? Datos: «←» se lee «recibe»: x ← 2x cambia el valor de x por su doble. Del rombo salen dos flechas, «sí» y «no»; se sigue una sola. Alternativas: A) 46   B) 14   C) 17   D) 43",
       "respuesta": "D) 43",
       "pasos": [
         "Con x = 14, el rombo pregunta ¿x ≥ 14?: 14 es mayor o igual que 14, así que sale por «sí».",
@@ -85,8 +85,8 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 4. Paso 2: ¿x ≤ 40? Si sí, va al paso 3; si no, al paso 5. Paso 3: mostrar x. Paso 4: x ← 2x; después va al paso 2. Paso 5: Fin. ¿Cuánto suman los valores que se muestran? Datos: «mostrar x» escribe el valor de x en ese momento y no lo cambia. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 32   B) 60   C) 56   D) 124   E) 4",
-      "respuesta": "B) 60",
+      "enunciado": "Un diagrama de flujo tiene estos pasos. Paso 1: Inicio: x = 4. Paso 2: ¿x ≤ 40? Si sí, va al paso 3; si no, al paso 5. Paso 3: mostrar x. Paso 4: x ← 2x; después va al paso 2. Paso 5: Fin. ¿Cuánto suman los valores que se muestran? Datos: «mostrar x» escribe el valor de x en ese momento y no lo cambia. Una vuelta: pasar una vez por las cajas que el rombo repite. Alternativas: A) 124   B) 56   C) 4   D) 60",
+      "respuesta": "D) 60",
       "pasos": [
         "Se muestran 4, 8, 16, 32; con x = 64, 64 no es menor o igual que 40 y se sale.",
         "4 + 8 + 16 + 32 = 60.",

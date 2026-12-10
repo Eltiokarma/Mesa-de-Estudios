@@ -245,6 +245,9 @@ estos ni `tt-01` y `tt-02` salen en la práctica.
     infinita de escribir π más antigua que se conoce», no «la primera fórmula exacta»). Los otros cinco siguen sin abrirse en
     su fuente (la red no llega); son hechos de libro o van con «unos». Verificar cuando haya red.
 
+17. **El último ángulo de una lista es u (lector en frío, 10 dic).** Antes era β, que en las ideas 1 a 4 es el segundo
+    ángulo; el lector lo leyó como otra cosa. Descartado: dejar β (decisión 6) y ω (otra letra griega más).
+
 ## Estado al parar (WIP)
 
 10 Dec 2026, 19:52 UTC (retoma). Hecho: la prueba propia en verde (16 pruebas, con el validador simulado con

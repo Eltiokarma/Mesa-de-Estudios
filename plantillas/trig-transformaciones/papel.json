@@ -76,7 +76,7 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Sin calculadora, con las fórmulas de los Datos. Simplifica E = sen 20° + sen 50° + … + sen 260°. Datos: sen α + sen(α + r) + … + sen β = sen(nr/2) / sen(r/2) · sen((α + β)/2). n = (β − α)/r + 1: el número de términos, con paso r. Alternativas: A) sen 270° sen 140° / sen 30°   B) sen 135° sen 140° / sen 15°   C) sen 135° sen 140°   D) 9 sen 140°",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. Simplifica E = sen 20° + sen 50° + … + sen 260°. Datos: sen α + sen(α + r) + … + sen u = sen(nr/2) / sen(r/2) · sen((α + u)/2). n = (u − α)/r + 1: el número de términos, con paso r. Alternativas: A) sen 270° sen 140° / sen 30°   B) sen 135° sen 140° / sen 15°   C) sen 135° sen 140°   D) 9 sen 140°",
       "respuesta": "B) sen 135° sen 140° / sen 15°",
       "pasos": [
         "Hay 9 términos con paso 30°, y el ángulo medio es 140°. Arriba va la mitad de 9 por 30°; abajo, la mitad del paso.",

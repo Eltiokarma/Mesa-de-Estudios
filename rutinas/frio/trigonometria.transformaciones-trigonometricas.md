@@ -165,3 +165,39 @@ Ninguna tarjeta trae dibujo; solo enunciado, Datos, Resuelto y respuesta. Compro
 - Tarjetas 02, 05, 06, 10, 11 y 13: fórmulas del Resuelto partidas a media expresión.
 - Tarjeta 15: la respuesta cambia de color (rojo en vez de morado).
 - Tarjetas 01 a 18: ninguna trae dibujo.
+
+## Correcciones de la ronda 1
+
+10 dic 2026, auditor del cierre delegado. Cada arreglo tiene su prueba en
+`contenido/teoria/trigonometria/transformaciones-trigonometricas.test.js` («correcciones del lector en frío, ronda 1»).
+
+| Lo que señaló el lector | Qué se hizo |
+| --- | --- |
+| cocientes, La regla: «donde el factor vale cero el cociente es 0/0» no vale si se anula el coseno de la semisuma (α = 100°, β = 80°) | La regla ahora dice: los ángulos donde el denominador vale cero quedan excluidos y ahí el cociente no existe, sea cero entre cero o un número entre cero |
+| restas-producto, Lee: α y β parecían cruzadas | El dibujo va sin arcos y rotula los puntos «P: α» y «Q: β» |
+| flechas-rombo, Juega: la β quedaba pegada a la altura de M | Igual: sin arcos, con «P: α» y «Q: β» en los puntos |
+| restas-producto, Mira y La regla: la rueda se salía por la derecha y se montaba sobre el texto | El dibujo usa la ventana de toda la rueda (se quitó el recorte) |
+| cocientes, Juega: «M» y «Q» encimadas; la misión no decía qué división | M va a la izquierda de su punto; la misión dice «alturas ÷ avances» |
+| cadena-flechas: β era el último ángulo aquí y el segundo en las ideas 1 a 4 | El último ángulo de una lista se llama u (letra nueva en `letras`, también en los Datos de la práctica); la regla va en tres renglones y ya no se parte en «+ sen │ β =» |
+| cadena-flechas, Predice: los puntos caían entre las cajitas | Las ocho canastillas van en 22,5° + 45°·k, sobre las cabinas que dibuja la rueda (8 · sen 22,5° ≈ 3,06; las de arriba ≈ 2,61) |
+| doblar-y-doblar, La regla, partida en «⋯ cos │ 2ⁿ⁻¹x» | Dos renglones: el producto y «= sen 2ⁿx / (2ⁿ sen x)» |
+| Tarjetas 02, 05, 10, 11 y 13: «sen │ 70°» partido | En todas las ecuaciones de la unidad (521 lugares) la razón va pegada a su ángulo con espacio duro: un renglón se puede partir entre dos factores, nunca entre «sen» y su ángulo |
+| Tarjeta 14: no mostraba de dónde salen sen 4x y sen x | Paso nuevo: la mitad de 4 por 2x es 4x; la mitad del paso, x |
+| Tarjeta 18: saltaba de «…/2» a «sen 80°/16» | Los cuatro pasos a la vista: /2, /4, /8, /16 |
+| flechas-rombo, En el mundo: salto de ángulos a notas | El párrafo dice que cada nota es el seno de un ángulo que da unas 440 vueltas por segundo |
+| producto-suma, En el mundo: «ocupa un poco más que la frecuencia que anuncia» | «ocupa una franja a los dos lados de la frecuencia que anuncia» |
+
+**No se cambió (con su motivo):**
+- **Tarjeta 15, respuesta en carmín:** la respuesta es un ángulo, y en la rama los ángulos van en carmín (`docs/molde-unidad.md`
+  §5b: la respuesta lleva el color de su magnitud). Es igual en el ejemplo 11 de cocientes.
+- **Deslizadores con el mismo valor y la bolita en otro lugar** (cocientes, producto-suma): tienen rangos distintos a
+  propósito, para que la misión tenga una sola respuesta y el juego no muestre la Predice. Que el control diga su mínimo y
+  su máximo es un cambio de `app/`: queda para Gerson.
+- **Válvula, rueda de bicicleta, reflectores y focos que no se reconocen:** son dibujos de prueba de la pieza `trig-pos`
+  (sin cambios en esta etapa, `docs/plan-calidad.md`, M4). Gerson decide si se encargan.
+- **flechas-rombo y restas-producto, La regla:** a 390 px el producto «2 sen (α + β)/2 · cos (α − β)/2» pasa a un segundo
+  renglón entre sus dos factores. `ecuaciones-ancho` lo da por bueno (61 pantallas, 384 renglones, nada partido en mal
+  sitio). Partir cada fórmula en dos renglones pondría el «=» al inicio de un renglón; se deja.
+- **Tarjeta 06** («cos α − cos β = −2 sen 90° · sen…», partida entre factores) y **09** (el dato tan 120° = −√3, que arma
+  el distractor C): la primera parte entre factores; el dato de la segunda es un valor de tabla, no la respuesta.
+- **P y Q cambian de lugar entre Juega y Predice** (flechas-rombo): en cada caso, P es la del ángulo α. Se deja.

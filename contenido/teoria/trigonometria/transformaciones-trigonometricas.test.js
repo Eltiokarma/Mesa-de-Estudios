@@ -191,9 +191,9 @@ test('las cuentas a la vista de Predice, del juego y de «En el mundo»', () => 
   assert.equal(Kit.formatear(S(50) - S(10)), '0,59'); assert.ok(S(120) < S(80)); assert.equal(Kit.formatear(2 * C(100) * S(20)), '−0,12');
   // Idea 3: opuestas, cero entre cero; tan 110° sí existe.
   assert.ok(Math.abs(S(20) + S(200)) < 1e-12 && Math.abs(C(20) + C(200)) < 1e-12 && def_(F.tan(110)));
-  // Idea 5: las ocho canastillas, 1,39 y 2,55.
-  const gs = [10, 55, 100, 145, 190, 235, 280, 325];
-  assert.ok(Math.abs(gs.reduce((t, g) => t + S(g), 0)) < 1e-12); assert.equal(Kit.formatear(8 * S(10)), '1,39'); assert.equal(Kit.formatear(gs.slice(0, 4).reduce((t, g) => t + S(g), 0)), '2,55');
+  // Idea 5: las ocho canastillas (sobre las ocho cabinas de la rueda, en 22,5° + 45°·k: lector, 10 dic), 3,06 y 2,61.
+  const gs = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5];
+  assert.ok(Math.abs(gs.reduce((t, g) => t + S(g), 0)) < 1e-12); assert.equal(Kit.formatear(8 * S(22.5)), '3,06'); assert.equal(Kit.formatear(gs.slice(0, 4).reduce((t, g) => t + S(g), 0)), '2,61');
   // Idea 6: 1/8 y cos 140°.
   assert.ok(cerca(C(20) * C(40) * C(80), 1 / 8)); assert.equal(Kit.formatear(C(140)), '−0,77');
   // En el mundo: 332; unos 4° en diez días de marzo; tres y seis corrientes; 1003 y 997; Viète con tres factores.
@@ -393,4 +393,34 @@ test('la alternativa E no se confunde con la expresión E (auditoría)', () => {
     assert.ok(!/(^|\. )E (?!=|no existe|existe|es )/.test(t), `${idea.id} ejemplo ${k + 1}: «E …» sin decir que es la alternativa`);
     assert.ok(!/^E: E =/.test(plano(e.respuesta)), `${idea.id} ejemplo ${k + 1}: «E: E =»`);
   });
+});
+
+// Lector en frío, ronda 1 (10 dic): cada arreglo con su prueba.
+test('correcciones del lector en frío, ronda 1', () => {
+  const idea = id => def.ideas.find(x => x.id === id);
+  // La regla de cocientes no dice que todo denominador cero es cero entre cero (α = 100°, β = 80°: arriba 1,97, abajo 0).
+  assert.match(plano(idea('cocientes').regla.texto), /un número entre cero/);
+  assert.ok(Math.abs(C(100) + C(80)) < 1e-12 && S(100) + S(80) > 1.9);
+  // En las sumas con paso constante el último ángulo es u, no β (β es el segundo ángulo en las ideas 1 a 4).
+  const t5 = [plano(idea('cadena-flechas').regla.ecuacion), plano(idea('cadena-flechas').regla.texto),
+    ...idea('cadena-flechas').ejemplos.flatMap(e => [plano(e.enunciado), ...(e.datos || []).map(plano)])].join(' ');
+  assert.ok(!/β/.test(t5), 'β en la idea 5'); assert.match(t5, /sen u/); assert.ok(def.letras.u);
+  // Las ocho canastillas de la Predice 5 caen sobre las ocho cabinas de la rueda (22,5° + 45°·k).
+  const P5 = idea('cadena-flechas').predice;
+  for (const p of P5.dibujo.datos.puntos.filter(q => q.x !== 0 || q.y !== 0)) {
+    const g = (Math.atan2(p.y, p.x) * 180 / Math.PI + 360) % 360;
+    assert.ok(Math.abs(((g - 22.5) % 45 + 45) % 45) < 1e-6 || Math.abs(((g - 22.5) % 45 + 45) % 45 - 45) < 1e-6, `${g}`);
+  }
+  // Lee de la idea 2 y el juego de la idea 1: α y β van junto a su punto, sin arcos que caigan en otro lado.
+  const lee2 = idea('restas-producto').lee.tarjetas[0].dibujo.datos;
+  assert.deepEqual(lee2.arcos, []); assert.deepEqual(lee2.puntos.slice(0, 2).map(p => p.rotulo), ['P: α', 'Q: β']);
+  const j1 = idea('flechas-rombo').juega.dibujo({ b: 90 }).datos;
+  assert.deepEqual(j1.arcos, []); assert.deepEqual(j1.puntos.slice(0, 2).map(p => p.rotulo), ['P: α', 'Q: β']);
+  // Mira y regla de la idea 2: la ventana deja ver la rueda entera.
+  const v = idea('restas-producto').mira.datos.ventana;
+  assert.ok(v.x[0] <= -1.1 && v.x[1] >= 1.1 && v.y[0] <= -1.1 && v.y[1] >= 1.1, JSON.stringify(v));
+  // Juego de cocientes: M va a la izquierda de su punto, lejos del rótulo de Q; la misión dice qué división.
+  const j3 = idea('cocientes').juega.dibujo({ a: 50, b: 20 }).datos;
+  assert.equal(j3.puntos.find(p => p.rotulo === 'M').lado, 'o');
+  assert.match(plano(idea('cocientes').juega.mision.texto), /alturas ÷ avances/);
 });

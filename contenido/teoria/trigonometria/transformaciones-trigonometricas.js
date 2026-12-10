@@ -202,7 +202,7 @@
       alt: o.alt || `Rueda de la fortuna de radio 1 con la canastilla P en ${a}° y la canastilla Q en ${b}°; su punto medio M está a una altura de ${fx(my)} sobre el centro, la mitad de la suma de las dos alturas`,
     });
   }
-  const juego1 = val => dosCan(30, val.b);
+  const juego1 = val => dosCan(30, val.b, { arcos: false, p: 'P: α', q: 'Q: β' });   // sin arcos: la β del arco caía sobre la altura de M (lector, 10 dic)
   function lectura1(b) {
     const suma = S(30) + S(b);
     return [`altura de M ${igu(suma / 2)} ${fx(suma / 2)}`, SEP, 'sen ', AL, ' + sen ', BE, ` ${igu(suma)} ${fx(suma)}: el doble`];
@@ -303,9 +303,9 @@
     hecho: 'Dos notas casi iguales suenan como una',
     parrafos: [
       'Para afinar una guitarra se hacen sonar a la vez dos notas que deberían ser iguales. Si una vibra unas 440 veces por segundo y la otra unas 444, no se oyen dos notas: se oye una sola, y su volumen sube y baja varias veces por segundo.',
-      ['Cada nota mueve el aire como un seno, y al oído llega la suma de los dos. La regla convierte esa suma en un producto de dos factores:',
+      ['Cada nota mueve el aire como el seno de un ángulo que da unas 440 vueltas por segundo, y al oído llega la suma. La regla la vuelve producto:',
         { linea: ['sen ', AL, ' + sen ', BE, ' = 2 sen ', SEMIS, ' cos ', SEMID] },
-        'El seno de la semisuma es la nota que se oye, la del promedio. El coseno de la semidiferencia cambia mucho más despacio y hace de volumen: por eso el sonido late.'],
+        'El seno de la semisuma es la nota que se oye, la del promedio. El coseno de la semidiferencia, mucho más lento, hace de volumen: por eso late.'],
     ],
     pregunta: {
       texto: 'Dos notas vibran unas 330 y unas 334 veces por segundo. Según la regla, ¿cuántas veces por segundo vibra la nota que se oye?',
@@ -710,7 +710,6 @@
   const MIRA2 = (() => {
     const [mx, my] = medio(120, 80), K = [C(120), S(80)];
     return RUEDA('bici', {
-      ventana: { x: [-1.25, 0.85], y: [-0.22, 1.32] },
       arcos: [giro(0, 100, 0.3, '100°', { desde: 2 }), giro(100, 120, 0.75, '20°', { desde: 2 })],
       rayos: [{ ang: 100, largo: 1.22, grosor: 'contorno', discontinua: true, punta: false, desde: 2 }],
       segmentos: [
@@ -734,7 +733,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Dos reflectores', texto: ['Una bicicleta está volteada en el taller y su rueda, de radio 1, gira libre. En el aro hay dos reflectores: P, que giró un ángulo ', AL, ' desde la derecha, y Q, que giró un ángulo ', BE, '. Sus alturas sobre el eje de la rueda son los senos de esos ángulos.'],
-          pieza: 'trig-pos', dibujo: { datos: dosRef(60, 20), estado: {} } },
+          pieza: 'trig-pos', dibujo: { datos: dosRef(60, 20, { arcos: false, p: 'P: α', q: 'Q: β' }), estado: {} } },
         { titulo: 'Restar alturas', texto: 'La resta del seno de α menos el seno de β dice cuánto más arriba está P que Q. Si sale negativa, P está más abajo. El orden importa: al restar al revés sale el mismo número con el signo cambiado.' },
         { titulo: 'La cuerda PQ', texto: 'La línea recta que une P con Q se llama cuerda. Para ir de Q a P por la cuerda se sube la resta de alturas, que en el dibujo es el tramo naranja, y se avanza hacia un lado la resta de avances, que es el tramo turquesa.' },
         { titulo: 'Qué mirar al jugar', texto: 'Mueve los dos reflectores en el primer cuarto de vuelta. Mira cuánto más arriba queda P que Q, y cómo cambia esa resta cuando los dos suben por la rueda sin cambiar su separación.' },
@@ -819,7 +818,7 @@
         ...(o.triangulo === false || enCentro ? [] : [{ de: [0, 0], a: [mx, 0], color: 'i' }, { de: [mx, 0], a: [mx, my], color: 'o' }]),
       ],
       puntos: [enAro(a, o.p || 'P'), enAro(b, o.q || 'Q'),
-        ...(o.m === false ? [] : [{ x: mx, y: my, rotulo: 'M', lado: enCentro ? 'se' : 'e' }])],
+        ...(o.m === false ? [] : [{ x: mx, y: my, rotulo: 'M', lado: enCentro ? 'se' : 'o' }])],
       alt: o.alt || `Rueda de la fortuna con las canastillas P en ${a}° y Q en ${b}°; el haz del reflector sale del centro y pasa por su punto medio M, con una inclinación de ${fx(Math.tan(rad(s)))}`,
     });
   }
@@ -1037,7 +1036,7 @@
     juega: {
       consigna: 'Un reflector en el centro de la rueda apunta al punto medio M de dos canastillas. Mueve P y Q.',
       mision: {
-        texto: 'Mueve P y Q hasta que la división valga exactamente 1.',
+        texto: 'Mueve P y Q hasta que alturas ÷ avances valga exactamente 1.',
         logrado: val => Math.abs(Math.tan(rad((val.a + val.b) / 2)) - 1) < 1e-9,
         bien: 'Listo: el haz apunta a 45°, a medio camino entre arriba y la derecha.',
       },
@@ -1235,7 +1234,7 @@
   const MUNDO4 = {
     hecho: 'Las radios AM van de 10 en 10',
     parrafos: [
-      'En el dial de AM, las emisoras de América están separadas 10 kHz, es decir, diez mil vibraciones por segundo: 540, 550, 560 y así hasta 1700. No pueden ir más juntas, porque cada emisora ocupa un poco más que la frecuencia que anuncia.',
+      'En el dial de AM, las emisoras de América están separadas 10 kHz, es decir, diez mil vibraciones por segundo: 540, 550, 560 y así hasta 1700. No pueden ir más juntas, porque cada emisora ocupa una franja a los dos lados de la frecuencia que anuncia.',
       ['Para mandar un sonido, la emisora multiplica su onda, que es muy rápida, por la onda del sonido, que es lenta. La regla abre ese producto en una suma:',
         { linea: ['2 cos ', AL, ' cos ', BE, ' = cos(', AL, ' + ', BE, ') + cos(', AL, ' − ', BE, ')'] },
         'Salen dos ondas nuevas: una con la suma de las frecuencias y otra con la resta. Por eso la emisora ocupa una franja a los dos lados de su número.'],
@@ -1497,7 +1496,8 @@
       respuesta: ['E = ', dF('0')] },
     { nivel: 2, titulo: 'Con una letra', enunciado: 'Simplifica E = sen x + sen 3x + sen 5x + sen 7x.',
       datos: [D5.su],
-      solucion: [{ texto: 'Son 4 términos con paso 2x. El ángulo medio es la semisuma de x y 7x, que es 4x:', ecuacion: ['E = ', { frac: ['sen 4x', 'sen x'] }, ' · sen 4x'] },
+      solucion: [{ texto: 'Son 4 términos con paso 2x. En la fórmula van la mitad de 4 por 2x, que es 4x, y la mitad del paso, que es x:', ecuacion: [{ frac: ['4 · 2x', '2'] }, ' = 4x', SEP, { frac: ['2x', '2'] }, ' = x'] },
+        { texto: 'El ángulo medio es la semisuma de x y 7x, que es 4x:', ecuacion: ['E = ', { frac: ['sen 4x', 'sen x'] }, ' · sen 4x'] },
         { texto: 'Los dos senos de 4x se juntan en un cuadrado:', ecuacion: ['E = ', { frac: ['sen²4x', 'sen x'] }] }],
       respuesta: ['E = ', dF('sen²4x / sen x')] },
     { nivel: 2, titulo: 'Cinco canastillas', enunciado: 'Una rueda de la fortuna de 8 m de radio lleva 5 canastillas ocupadas, a 30°, 60°, 90°, 120° y 150°. ¿Cuánto suman sus alturas sobre el centro?',
@@ -1710,17 +1710,17 @@
       arrastres: [manija('primera', 'primera canastilla', juego5, 'a')],
     },
     predice: {
-      pregunta: 'La rueda tiene 8 canastillas, una cada 45°, y ahora van todas ocupadas. La primera está en 10°. ¿Cuánto suman las ocho alturas?',
-      datos: ['Las alturas se miden desde el centro: las de abajo son negativas.', 'Los ángulos son 10°, 55°, 100°, 145°, 190°, 235°, 280° y 325°.'],
+      pregunta: 'La rueda tiene 8 canastillas, una cada 45°, y ahora van todas ocupadas. La primera está en 22,5°. ¿Cuánto suman las ocho alturas?',
+      datos: ['Las alturas se miden desde el centro: las de abajo son negativas.', 'Los ángulos son 22,5°, 67,5°, 112,5°, 157,5°, 202,5°, 247,5°, 292,5° y 337,5°.'],
       voz: 'Mira qué canastilla queda al frente de cada una.',
       opciones: [
         { id: 'c', texto: '0', correcta: true },
-        { id: 'mult', texto: 'Unos 1,39: ocho veces la altura de la primera', error: 'SUM-MULT', siFuera: 'Ocho veces la primera altura serviría si las ocho estuvieran en 10°. Pero cada una está en otro ángulo, y la mitad queda debajo del centro, con altura negativa.' },
-        { id: 'arriba', texto: 'Unos 2,55: lo que suman las de arriba', error: 'SUM-SIGNO', siFuera: 'Las cuatro de arriba sí suman unos 2,55. Pero las cuatro de abajo tienen alturas negativas del mismo tamaño, y también cuentan.' },
+        { id: 'mult', texto: 'Unos 3,06: ocho veces la altura de la primera', error: 'SUM-MULT', siFuera: 'Ocho veces la primera altura serviría si las ocho estuvieran en 22,5°. Pero cada una está en otro ángulo, y la mitad queda debajo del centro, con altura negativa.' },
+        { id: 'arriba', texto: 'Unos 2,61: lo que suman las de arriba', error: 'SUM-SIGNO', siFuera: 'Las cuatro de arriba sí suman unos 2,61. Pero las cuatro de abajo tienen alturas negativas del mismo tamaño, y también cuentan.' },
         { id: 'depende', texto: 'Depende de dónde esté la primera', error: 'SUM-DEPENDE', siFuera: 'Cada altura sí cambia cuando la rueda gira. Pero cada canastilla tiene otra justo al frente, con la altura opuesta: de a dos se anulan, esté donde esté la primera.' },
       ],
-      dibujo: { datos: lista(10, 45, 8, { arcos: false, alturas: false, rotulos: ['10°'], alt: 'La rueda de la fortuna con sus ocho canastillas ocupadas, una cada 45°; la primera está en 10°' }), estado: {} },
-      revelar: { datos: lista(10, 45, 8, { arcos: false, rotulos: ['10°'], alt: 'Las ocho canastillas con sus alturas: las cuatro de arriba suben lo mismo que bajan las cuatro de abajo, cada una con la que tiene al frente' }), estado: {} },
+      dibujo: { datos: lista(22.5, 45, 8, { arcos: false, alturas: false, rotulos: ['22,5°'], alt: 'La rueda de la fortuna con sus ocho canastillas ocupadas, una cada 45°; la primera está en 22,5°' }), estado: {} },
+      revelar: { datos: lista(22.5, 45, 8, { arcos: false, rotulos: ['22,5°'], alt: 'Las ocho canastillas con sus alturas: las cuatro de arriba suben lo mismo que bajan las cuatro de abajo, cada una con la que tiene al frente' }), estado: {} },
       coincide: 'Coincide: cada canastilla se anula con la que tiene al frente.',
       noCoincide: 'Revisemos: cada canastilla tiene otra al frente, con la altura opuesta. De a dos se anulan, y la suma es 0.',
     },
@@ -1854,7 +1854,8 @@
     { nivel: 3, titulo: 'Con el seno al final', enunciado: 'Simplifica E = cos 5° · cos 10° · cos 20° · cos 40° · sen 5°.',
       alternativas: ['sen 80° / 8', 'sen 40° / 8', 'sen 80° / 32', 'sen 80° / 16'],
       datos: [D6.dbl],
-      solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5° y después con cada coseno que sigue: son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }, SEP, 'E = ', { frac: ['sen 80°', '16'] }] },
+      solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5°, y queda un 2 abajo:', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }] },
+        { texto: 'Después, con cada coseno que sigue: otro 2 abajo cada vez. Son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 20° cos 20° cos 40°', '4'] }, ' = ', { frac: ['sen 40° cos 40°', '8'] }, ' = ', { frac: ['sen 80°', '16'] }] },
         { texto: [neg('A'), ' cuenta tres doses en vez de cuatro. ', neg('B'), ' no junta el último coseno con el seno. ', neg('C'), ' cuenta un 2 de más.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('sen 80° / 16')] },
     { nivel: 3, titulo: 'El último factor, disfrazado', enunciado: 'Calcula E = cos 24° · cos 48° · cos 96° · cos 168°.',

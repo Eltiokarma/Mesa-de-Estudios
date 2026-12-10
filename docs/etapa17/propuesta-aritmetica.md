@@ -49,4 +49,7 @@ partes de `docs/etapa17/wip-aritmetica/` quedaron viejas (la idea 6 y los arregl
   (pasos de `reconocer` y `traducir` según el banco, `contar` con «el enunciado V», sin el distractor «habla de otra
   cosa»); `casos.json` y `papel.json` regenerados y verificados aparte (3600 problemas, 0 fallas); `"rehacer"` y
   `unidades` en `plantillas/logica`; bloque LP en `nucleo/avance.js` con su prueba; `lp-01`, `lp-02` en la reserva.
-- Falta: `logica-proposicional.test.js`; capturas; `ecuaciones-ancho`; ícono; teoria.test.js final.
+- Cierre del constructor (10 dic, ~23:00 UTC): `logica-proposicional.test.js` nuevo (18 pruebas, evaluador propio);
+  `ecuaciones-ancho` sin hallazgos en mira, regla, resuelve y ejemplos; capturas de los ocho momentos de las seis ideas
+  miradas; `teoria.test.js`, avance, pruebas del curso, práctica, escena vieja y pieza en verde. Listo para el cierre
+  (lector en frío y auditor). No se marcó `calidad: 2`; el validador simulado da 0 en 200 semillas.

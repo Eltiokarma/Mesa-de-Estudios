@@ -184,12 +184,12 @@
     const pasos = [], v = Object.keys(p.ini)[0], val = valor(run, pide);
     const bucle = p.items.find(it => it.mientras), decs = p.items.filter(it => it.dec);
     const muestra = ps => ({ texto: `La caja «${ps.op.t}» escribe el valor que ${ps.op.v} tiene en ese momento, ${num(ps.sale)}, y no lo cambia.` });
-    const caja = ps => (ps.op.sal ? muestra(ps) : { texto: `La caja «${ps.op.t}» toma el valor que ${ps.op.lee} tiene en ese momento${ps.op.lee === ps.op.v ? `, ${num(ps.antes[ps.op.v])},` : ''} y ${ps.op.dice}. El valor anterior de ${ps.op.v} se pierde.`, ecuacion: cuentaDe(ps) });
+    const caja = ps => (ps.op.sal ? muestra(ps) : { texto: `La caja «${ps.op.t}» toma el valor que ${ps.op.v} tiene en ese momento, ${num(ps.antes[ps.op.v])}, y ${ps.op.dice}${ps.op.lee !== ps.op.v ? `, ${num(ps.antes[ps.op.lee])}` : ''}. El valor anterior de ${ps.op.v} se pierde.`, ecuacion: cuentaDe(ps) });
     if (bucle) {
       const c = bucle.mientras, n = run.vueltas, ult = run.filas.length ? run.filas[n - 1].e : run.e;
       pasos.push({ texto: `El rombo «${c.t}» se revisa antes de cada vuelta, con el valor de ese momento. El cuerpo se repite mientras la respuesta sea sí.` });
       if (n === 0) pasos.push({ texto: `En la primera visita, ${c.frase(p.ini)}: la respuesta es no, y el cuerpo no se ejecuta ninguna vez.`, ecuacion: [LETRA[c.v] || c.v, ` = ${num(p.ini[c.v])}:  0 vueltas`] });
-      else pasos.push({ texto: `Se anota una fila por vuelta, con el valor de ${c.v} al terminarla. Son ${vueltasTxt(n)}.`, ecuacion: cadena(c.v, [p.ini[c.v]].concat(run.filas.map(f => f.e[c.v]))) });
+      else pasos.push({ texto: `Se anota una fila por vuelta, con el valor de ${c.v} al terminarla. El bucle da ${vueltasTxt(n)}.`, ecuacion: cadena(c.v, [p.ini[c.v]].concat(run.filas.map(f => f.e[c.v]))) });
       if (n > 0) pasos.push({ texto: `Después de la vuelta ${n}, ${c.frase(ult)}: la respuesta es no y se sale del bucle.` });
       if (pide === 'suma') pasos.push({ texto: `Se mostraron ${lista(run.out)}. La pregunta pide sumarlos, no contarlos.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] });
       else if (pide === 'cuenta') pasos.push({ texto: `Se mostraron ${lista(run.out)}. La pregunta pide cuántos son, no cuánto suman.`, ecuacion: [F(num(val)), val === 1 ? ' valor' : ' valores'] });
@@ -197,7 +197,7 @@
       else if (pide === 'vueltas') pasos.push({ texto: 'Las vueltas son las veces que se ejecutó el cuerpo; la visita en que el rombo dice no, no cuenta.', ecuacion: [F(vueltasTxt(n))] });
       else if (pide === 'S') { const sum = run.filas.map((f, i) => f.e.S - (i ? run.filas[i - 1].e.S : p.ini.S)); pasos.push({ texto: `En cada vuelta, S recibe el valor que x tiene en ese momento: ${lista(sum)}. El acumulador los va sumando.`, ecuacion: [S, ` = ${sum.map(num).join(' + ')} = `, F(num(val))] }); }
       else if (pide === 'C') pasos.push({ texto: `El contador sube 1 en cada vuelta, valga lo que valga x: después de ${vueltasTxt(n)}, C vale ${n}.`, ecuacion: ['C = ', F(num(val))] });
-      else pasos.push({ texto: `Al salir, ${pide} conserva el valor que le dejó la última vuelta.`, ecuacion: [LETRA[pide] || pide, ' = ', F(num(val))] });
+      else pasos.push({ texto: n === 0 ? `Al salir, ${pide} conserva el valor del inicio: ninguna vuelta lo cambió.` : `Al salir, ${pide} conserva el valor que le dejó la última vuelta.`, ecuacion: [LETRA[pide] || pide, ' = ', F(num(val))] });
       return pasos.slice(0, 4);
     }
     if (decs.length) {
@@ -220,7 +220,7 @@
       pasos.push({ texto: 'Las cajas que siguen leen esos valores nuevos, no los del inicio.', ecuacion: run.pasos.filter(ps => !ps.op.sal).slice(2).flatMap((ps, i) => (i ? [';  '] : []).concat(cuentaDe(ps))) });
     }
     if (pide === 'suma') pasos.push({ texto: `Se mostraron ${lista(run.out)}: cada «mostrar» escribió el valor de su momento.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] });
-    else if (pide === 'mostrado' && run.pasos.length > 3) pasos.push({ texto: `«mostrar ${v}» escribe el valor de ese momento; las cajas de después ya no cambian lo mostrado.`, ecuacion: [F(num(val))] });
+    else if (pide === 'mostrado' && (run.pasos.length > 3 || run.pasos[run.pasos.length - 1].op.sal !== true)) pasos.push({ texto: `«mostrar ${v}» escribe el valor de ese momento; las cajas de después ya no cambian lo mostrado.`, ecuacion: [F(num(val))] });
     else if (run.pasos.length > 3 || pide !== v) pasos.push({ texto: `Al llegar a «Fin», ${pide.length === 1 ? pide : v} vale ${num(val)}.`, ecuacion: [LETRA[pide] || LETRA[v], ' = ', F(num(val))] });
     return pasos.slice(0, 4);
   }
@@ -372,7 +372,7 @@
         { titulo: 'El nombre y el valor', texto: ['Llamaremos ', X, ' al número que la pizarra muestra en este momento. El nombre ', X, ' no cambia; su valor sí. La pizarra guarda un solo valor: cuando se escribe uno nuevo, el anterior se borra.'] },
         { titulo: 'La flecha ←', texto: ['La instrucción de abajo se lee «', X, ' recibe ', X, ' más 4»: se hace la cuenta de la derecha con el valor de ahora y el resultado se guarda en ', X, '. No es una ecuación: es una orden que se cumple una vez.'], ecuacion: [X, ' ← ', X, ' + 4'] },
         { titulo: 'El diagrama de flujo', texto: 'Un diagrama de flujo dibuja las instrucciones en cajas unidas por flechas. Se empieza en «Inicio», se sigue cada flecha y se termina en «Fin». La caja inclinada «mostrar x» escribe el valor de ese momento y no lo cambia. Al jugar, mira qué valor usa cada caja.',
-          pieza: PZ, dibujo: fig({ escena: 'flujo', nodos: [{ k: 'ini', t: 'Inicio: x = 6' }, { k: 'pro', t: 'x ← x + 4' }, { k: 'fin', t: 'Fin' }], objeto: { tipo: 'pizarra', dentro: '6', t: 'vasos por preparar' } }) },
+          pieza: PZ, dibujo: fig({ escena: 'flujo', nodos: [{ k: 'ini', t: 'Inicio: x = 6' }, { k: 'pro', t: 'x ← x + 4' }, { k: 'sal', t: 'mostrar x' }, { k: 'fin', t: 'Fin' }], objeto: { tipo: 'pizarra', dentro: '6', t: 'vasos por preparar' } }) },
       ],
     },
     juega: {
@@ -424,7 +424,7 @@
       ],
     },
     regla: {
-      texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Una caja como la de abajo calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
+      texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Cada caja, como las de abajo, calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
       ecuacion: [X, ' ← 2', X, '   ·   ', X, ' ← ', X, ' + 3'],
       dibujo: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }, tabla: tablaX([4, 8, 11], { fin: true }) } })),
       condicion: 'cada caja se ejecuta una sola vez y en el orden de las flechas; si te saltas una caja o usas un valor que ya se borró, sale otro resultado.',
@@ -436,7 +436,7 @@
       hecho: 'En 1843 ya se escribía un programa en una tabla',
       parrafos: [
         'En 1843, Ada Lovelace publicó las instrucciones para que una máquina de calcular, que todavía no se había construido, obtuviera unos números difíciles llamados números de Bernoulli.',
-        'Las escribió en una tabla: cada fila es una operación y las columnas son las variables de la máquina, con el valor que cada una va tomando. Seguir esa tabla es lo mismo que seguir un diagrama: cada operación usa los valores que dejó la anterior.',
+        'Las escribió en una tabla, la de su nota G: según las copias que se conservan, cada fila es una operación y unas columnas guardan las variables de la máquina, con el valor que cada una va tomando. Seguir esa tabla es lo mismo que seguir un diagrama: cada operación usa los valores que dejó la anterior.',
       ],
       pregunta: {
         texto: 'En una tabla así, una variable guarda 6. La fila siguiente manda duplicarla y la que sigue, restarle 5. ¿Qué valor queda?',
@@ -669,7 +669,7 @@
     mundo: {
       hecho: 'Con índice UV de 3 o más, toca protegerse',
       parrafos: [
-        'El índice UV dice con un número qué tan fuerte llega la radiación del sol que quema la piel. En la sierra del Perú, donde el sol cae más fuerte por la altura, conviene mirarlo antes de salir.',
+        'El índice UV dice con un número qué tan fuerte llega la radiación del sol que quema la piel. En la sierra del Perú suele ser más alto que en la costa, porque a más altura hay menos aire que frene esa radiación.',
         ['La Organización Mundial de la Salud recomienda protegerse del sol cuando el índice es 3 o más. Esa frase es el rombo de un diagrama:', { linea: ['¿índice UV ≥ 3?'] }, 'Por la flecha «sí» se sale con sombrero y bloqueador, y por la flecha «no» se sale sin protección especial.'],
       ],
       pregunta: {
@@ -1326,6 +1326,7 @@
       texto: !ps.def ? `Con los dos resultados se hace la ${ps.t.includes('+') ? 'suma' : 'resta'} de siempre.`
         : n === 1 ? `En ${ps.t}, el ${num(ps.a)} va primero: ocupa el lugar de a. El ${num(ps.b)} va segundo: ocupa el lugar de b. Se reemplazan en la definición.`
           : k === 0 ? `Primero lo que está dentro del paréntesis: en ${ps.t}, a vale ${num(ps.a)} y b vale ${num(ps.b)}.`
+            : k === 1 && pasos.some(q => !q.def) ? `Después, el otro paréntesis: en ${ps.t}, a vale ${num(ps.a)} y b vale ${num(ps.b)}.`
             : `Ese resultado ocupa el lugar de su paréntesis. Ahora la cuenta es ${ps.t}: a vale ${num(ps.a)} y b vale ${num(ps.b)}${ps.def !== pasos[0].def && pasos[0].def ? `, con la definición de ${ps.def.sim}` : ''}.`,
       ecuacion: pasoEx(ps, k === n - 1),
     }));
@@ -1476,7 +1477,7 @@
     ejOp({ nivel: 2, titulo: 'Dos veces el mismo operador', defs: [DEF.pmas], x: op(op(2, 3), 2), espera: 24, enun: 'Se define a ∗ b = ab + a. ¿Cuánto vale (2 ∗ 3) ∗ 2?' }),
     ejOp({ nivel: 2, titulo: 'Sumar dos resultados', defs: [DEF.a2b], x: ['+', op(2, 5), op(5, 2)], espera: 21, enun: 'Se define a ∗ b = a + 2b. ¿Cuánto vale (2 ∗ 5) + (5 ∗ 2)?' }),
     ejOp({ nivel: 3, titulo: 'Paréntesis dentro de paréntesis', letra: 'E', defs: [DEF.dmas], x: op(op(op(1, 2), 3), 2), espera: 24, enun: 'Se define a ∗ b = 2a + b. ¿Cuánto vale ((1 ∗ 2) ∗ 3) ∗ 2?',
-      alts: R => [[R.mult, 'multiplica los cuatro números, como si ∗ fuera «por»'], [valEx(op(1, op(2, op(3, 2))), [DEF.dmas]), 'empieza por la derecha, 3 ∗ 2, sin mirar los paréntesis'], [R.orden, 'mete cada resultado en el lugar de b y no en el de a'], [R.suma, 'suma los cuatro números'], [24]] }),
+      alts: R => [[R.mult, 'multiplica los cuatro números, como si ∗ fuera «por»'], [valEx(op(1, op(2, op(3, 2))), [DEF.dmas]), 'empieza por la derecha, 3 ∗ 2, sin mirar los paréntesis'], [R.orden, 'cambia de lugar los dos datos en cada cuenta: 2 ∗ 1, después 3 ∗ 5 y después 2 ∗ 11'], [R.suma, 'suma los cuatro números'], [24]] }),
     ejOp({ nivel: 3, titulo: 'Dos operadores', letra: 'C', defs: [DEF.dmas, DEF.gato], x: op(op(3, 2), 4, '#'), espera: 28, enun: 'Se define a ∗ b = 2a + b y a # b = ab − b. ¿Cuánto vale (3 ∗ 2) # 4?',
       alts: R => [[R.mismo, 'usa la definición de ∗ también para el #'], [DEF.gato.f(4, 8), 'calcula 4 # 8: pone el resultado del paréntesis en el lugar de b'], [28], [8 * 4, 'en el # multiplica y olvida restar b']] }),
     armarEjemplo({ nivel: 3, titulo: 'Hallar el dato que falta', letra: 'A', datos: [DOP, 'n: un número que no se conoce.'], enun: 'Se define a ∗ b = 3a − b. Si n ∗ 4 = 11, ¿cuánto vale n?', un: '',
@@ -1669,10 +1670,10 @@
     // En el mundo (docs/teoria.md, 4k). Cuenta propia con las reglas de piedra, papel o tijera: a ∗ b es el gesto que
     // gana (o el mismo, si empatan). Fila de la piedra: piedra, papel, piedra. Ningún gesto deja igual a los otros dos.
     mundo: {
-      hecho: 'Piedra, papel o tijera no tiene neutro',
+      hecho: 'Piedra, papel o tijera es una tabla de operación',
       parrafos: [
         'En piedra, papel o tijera, cada par de gestos tiene un ganador, y dos gestos iguales empatan. Eso es una tabla de operación: a ∗ b es el gesto que gana, o el mismo gesto si los dos son iguales.',
-        'En esa tabla, la fila de la piedra dice piedra, papel y piedra: a la tijera no la deja igual, porque le gana. A los otros dos gestos les pasa lo mismo con el gesto al que vencen. Por eso en este juego no existe un gesto que «no haga nada».',
+        'En esa tabla, la fila de la piedra dice piedra, papel y piedra: al papel lo deja igual, porque pierde con él; a la tijera, no.',
       ],
       pregunta: {
         texto: '¿Cuál de los tres gestos es el elemento neutro de esa tabla?',
