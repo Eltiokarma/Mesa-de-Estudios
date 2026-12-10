@@ -666,7 +666,7 @@
           ? 'El signo está bien. Pero en la resta de senos van el coseno de la semisuma y el seno de la semidiferencia.'
           : 'Ese producto es el de la suma de cosenos. En la resta van dos senos.'],
         ['sinmitad', fn === 'sen' ? `−2 cos ${nx(p + q)} sen ${nx(q - p)}` : `2 sen ${nx(p + q)} sen ${nx(q - p)}`, 'TRF-SIN-MITAD', `El signo y las razones están bien. Falta sacar la mitad: la semisuma es ${nx(s)}, no ${nx(p + q)}.`],
-        ['lineal', `−${fn} ${nx(q - p)}`, 'TR16', `Restaste los ángulos: ${nx(p)} − ${nx(q)} = −${nx(q - p)}. Pero una resta de ${NOMS[fn]} no es el ${NOM[fn]} de la resta de los ángulos.`],
+        ['lineal', `${fn === 'sen' ? '−' : ''}${fn} ${nx(q - p)}`, 'TR16', `Restaste los ángulos y tomaste el ${NOM[fn]}: ${fn}(${nx(p)} − ${nx(q)}) = ${fn === 'sen' ? '−' : ''}${fn} ${nx(q - p)}. Pero una resta de ${NOMS[fn]} no es el ${NOM[fn]} de la resta de los ángulos.`],
       ]),
       solucion: { texto: `La semisuma es ${nx(s)} y la semidiferencia, en el orden escrito, −${nx(d)}. El seno de un ángulo opuesto cambia el signo del producto.`, ecuacion: [`${fn} ${nx(p)} − ${fn} ${nx(q)} = `, dF(ok)] },
     };
@@ -1267,16 +1267,18 @@
     const signo = exSuma(mit(t1), mit(exN(t2)));
     const c1 = tipo === 'ss' ? NOT('sen', d) : NOT(otra(T.h), s), c2 = tipo === 'ss' ? exN(NOT('sen', s)) : NOT(otra(T.h), d), cruce = exSuma(mit(c1), mit(c2));
     if (Math.abs(ok.v) < 1e-9) return null;
+    // Un distractor que vale lo mismo que la correcta u otro anterior (cos 60° + cos 30° = sen 30° + sen 60°) no entra.
+    const usados = [ok.v], nuevo = x => { if (usados.some(u => Math.abs(u - x.v) < 1e-9)) return null; usados.push(x.v); return x.t; };
     const P = `${con2 ? '2 ' : ''}${T.f} ${a}° ${T.g} ${b}°`;
     return {
       pregunta: [`¿Cuánto vale ${P}?`], datos: [T.dato, DN.not, DN.ejes, DN.sup],
       opciones: opcionesTR(ok.t, [
-        ['mitad', otro.t, 'PS-MITAD', con2
+        ['mitad', nuevo(otro), 'PS-MITAD', con2
           ? `Los términos están bien. Pero dividiste entre 2 de más: así sale ${otro.t}, y este producto ya trae su 2.`
           : `Los términos están bien: su suma da ${otro.t}. Falta dividir entre 2, porque el producto viene sin el 2.`],
-        ['signo', signo.t, 'PS-SIGNO', `Los ángulos ${s}° y ${d}° están bien. Revisa el signo entre los dos términos: ${T.da.toLowerCase()}.`],
-        ['cruce', cruce.t, 'PS-CRUCE', `Los ángulos están bien. Pero cambiaste la razón de los términos: ${T.da.toLowerCase()}.`],
-        ['opuesto', exSuma(mit(exN(t1)), mit(exN(t2))).t, 'PS-SIGNO', 'El tamaño está bien. Revisa el signo de cada término con su cuadrante.'],
+        ['signo', nuevo(signo), 'PS-SIGNO', `Los ángulos ${s}° y ${d}° están bien. Revisa el signo entre los dos términos; ${T.da.toLowerCase()}.`],
+        ['cruce', nuevo(cruce), 'PS-CRUCE', `Los ángulos están bien. Pero cambiaste la razón de los términos; ${T.da.toLowerCase()}.`],
+        ['opuesto', nuevo(exSuma(mit(exN(t1)), mit(exN(t2)))), 'PS-SIGNO', 'El tamaño está bien. Revisa el signo de cada término con su cuadrante.'],
       ]),
       solucion: { texto: `El ángulo suma es ${s}° y el ángulo diferencia, ${d}°. ${T.da}${con2 ? '' : ', y se divide entre 2'}.`, ecuacion: [`${P} = `, dF(ok.t)] },
     };
@@ -1558,7 +1560,7 @@
         ['saltos', `${n - 1}`, 'SUM-SALTOS', `La división está bien: (${u}° − ${a}°) ÷ ${r}° da ${n - 1}. Pero esos son los saltos; siempre hay un término más que saltos.`],
         ['ultimo', Number.isInteger(u / r) ? `${u / r}` : null, 'SUM-ULTIMO', `Dividiste el último ángulo entre el paso: ${u}° ÷ ${r}° = ${u / r}. Eso serviría si la lista empezara en ${r}°; aquí empieza en ${a}°.`],
         ['demas', `${n + 1}`, 'SUM-SALTOS', `Hay ${n - 1} saltos de ${r}° entre el primero y el último. Se suma 1, no 2: un término más que saltos.`],
-        ['doble', `${2 * (n - 1)}`, 'SUM-SIN-MITAD', `Contaste saltos de ${r / 2}°, la mitad del paso. El paso es ${r}°: lo que va del primer ángulo al segundo.`],
+        ['doble', `${2 * (n - 1)}`, 'SUM-SIN-MITAD', `Contaste saltos de ${fx(r / 2, 1)}°, la mitad del paso. El paso es ${r}°: lo que va del primer ángulo al segundo.`],
       ]),
       solucion: { texto: `Del primero al último hay ${n - 1} saltos de ${r}°, y un término más que saltos.`, ecuacion: [{ frac: [`${u}° − ${a}°`, `${r}°`] }, ' + 1 = ', dF(`${n}`)] },
     };
@@ -1908,17 +1910,19 @@
     }
     const x = rr.uno([5, 10, 15, 25, 35]), n = rr.uno([2, 3, 4]), d = 2 ** n, c = rr.uno([1, d, d / 2]), ult = d * x;
     const forma = (g, q) => (q === 1 ? `sen ${g}°` : `sen ${g}° / ${q}`), ok = forma(ult, d / c);
+    // Un distractor que vale lo mismo que la correcta u otro anterior (sen 120° = sen 60°) no entra.
+    const usados = [S(ult) / (d / c)], nv = (g, q) => { const v = S(g) / q; if (usados.some(u => Math.abs(u - v) < 1e-9)) return null; usados.push(v); return forma(g, q); };
     const E = `${c === 1 ? '' : c + ' '}sen ${x}° · ${cadenaTxt(dobles(x, n))}`;
     return {
       pregunta: [`Simplifica E = ${E}.`], datos: [D6.dbl],
       opciones: opcionesTR(ok, [
-        ['ultimo', forma(ult / 2, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el último coseno también se junta con el seno: arriba queda el seno de ${ult}°.`],
-        ['demas', forma(2 * ult, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el ángulo se dobla una vez por cada coseno: son ${n}, y se llega a ${ult}°.`],
-        ['sindos', c === d ? forma(ult, d) : forma(ult, 1), 'PROD-SIN-DOS', c === d
+        ['ultimo', nv(ult / 2, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el último coseno también se junta con el seno: arriba queda el seno de ${ult}°.`],
+        ['demas', nv(2 * ult, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el ángulo se dobla una vez por cada coseno: son ${n}, y se llega a ${ult}°.`],
+        ['sindos', c === d ? nv(ult, d) : nv(ult, 1), 'PROD-SIN-DOS', c === d
           ? `El seno está bien. Pero el ${c} de adelante se usa entero: da un 2 para cada ángulo doble, y no queda nada abajo.`
           : `El seno está bien. Falta contar los doses: cada ángulo doble deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante solo quita ${n - 1}`}.`],
-        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : forma(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
-        ['unomas', forma(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
+        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
+        ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
       ]),
       solucion: { texto: `El seno de ${x}° ya está: se junta con cada coseno, ${n} veces, y llega a ${ult}°. Cada vez deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante quita ${c === d ? 'todos' : 'todos menos uno'}`}.`, ecuacion: ['E = ', dF(ok)] },
     };

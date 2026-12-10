@@ -171,7 +171,7 @@ function juez(pregunta) {
   if ((m = /^Escribe (.*) como (?:producto|suma|resta)\.$/.exec(p))) { const e = m[1]; return t => equivalentes(e, t); }
   if ((m = /^Calcula (?:E = )?(.*)\.$/.exec(p))) { const v = constante(m[1]); return t => cerca(valor(t), v); }
   if ((m = /^Si (.*), ¿cuánto vale (.*)\?$/.exec(p))) { const v = valorBajo(m[1].split(' y '), m[2]); return t => cerca(valor(t), v, 1e-6); }
-  if ((m = /^¿Cuántos términos tiene (.*)\?$/.exec(p))) { const e = terminos(m[1]); assert.ok(e, `no es una suma con puntos: «${m[1]}»`); return t => String(t).trim() === String(e.lista.length); }
+  if ((m = /^¿Cuántos términos tiene (.*)\?$/.exec(p))) { const e = terminos(m[1]); assert.ok(e, `no es una suma con puntos: «${m[1]}»`); return t => String(t).trim().replace(/ términos?$/, '') === String(e.lista.length); }
   if ((m = /^¿Cuál es el ángulo medio de (.*)\?$/.exec(p))) { const e = terminos(m[1]); assert.ok(e && e.unidad === '°'); const med = (e.lista[0] + e.lista[e.lista.length - 1]) / 2; return t => cerca(grados(t), med); }
   if ((m = /^¿En cuál de estos ángulos no existe E = (.*)\?$/.exec(p))) { const f = expresion(m[1]); return t => { const g = grados(t); assert.ok(Number.isFinite(g), `no es un ángulo: «${t}»`); return !def_(f({ x: g, α: g, β: g })); }; }
   if ((m = /^¿Cuánto vale (?:E = )?(.*)\?$/.exec(p))) { const v = constante(m[1]); return t => cerca(valor(t), v); }

@@ -243,7 +243,7 @@ test('el texto no trae «_», «^», «**», NaN, undefined ni «[object Object]
   assert.ok(TEXTOS.length > 5000, `${TEXTOS.length}`);
   for (const t of TEXTOS) {
     assert.ok(!/[_^]|\*\*|NaN|undefined|\[object|Infinity|\bnull\b/.test(t), t);
-    assert.ok(!/\b1 (vueltas|valores|clics|veces|cajas)\b|\b0 vueltas\b(?!:| )|(^|[^\d,])1[a-zA-Z]\b(?! ←)/.test(t.replace(/\b1 [∗#]/g, '')), t);
+    assert.ok(!/\b1 (vueltas|valores|clics|veces|cajas)\b|\b0 vueltas\b(?!:| |$)|(^|[^\d,])1[a-zA-Z]\b(?! ←)/.test(t.replace(/\b1 [∗#]/g, '')), t);
     assert.ok(!/\d\.\d/.test(t), `decimal con punto: ${t}`);
     assert.ok(!/← 1[xy]\b|[+−] −|− -|\+ -/.test(t), t);
   }

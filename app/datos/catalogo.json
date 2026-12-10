@@ -1118,7 +1118,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -10599,6 +10599,27 @@
    "archivos": [
     "/plantillas/geo-congruencia/generador.js",
     "/plantillas/geo-congruencia/papel.json"
+   ]
+  },
+  "geo-poliedros": {
+   "id": "geo-poliedros",
+   "titulo": "Poliedros",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.poliedros"
+   ],
+   "url": "#/practica/geo-poliedros",
+   "ideas": [
+    "elementos",
+    "euler",
+    "regulares",
+    "medidas"
+   ],
+   "papel": null,
+   "archivos": [
+    "/plantillas/geo-poliedros/generador.js"
    ]
   },
   "geo-poligonos": {

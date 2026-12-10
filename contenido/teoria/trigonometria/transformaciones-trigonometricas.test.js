@@ -21,6 +21,9 @@ require('../../../nucleo/kit/piezas/trig-pos.js');
 const { F, expresion, valor, cerca, def_, equivalentes, constante, juez, nucleo, terminos } = require('../../../plantillas/trig-transformaciones/juez.js');
 
 const plano = x => Teoria.plano(x);
+// Igual que plano, pero con un separador entre las piezas de una lista: «1/2.» de un dato y «3/4» de la alternativa que
+// sigue no forman un decimal con punto.
+const planoSep = x => (Array.isArray(x) ? x.map(planoSep).join(' ¦ ') : plano(x));
 const S = g => Math.sin(g * Math.PI / 180), C = g => Math.cos(g * Math.PI / 180);
 
 // ---------- Ejemplos que no son una cuenta que el juez lea: lo que se comprueba a mano ----------
@@ -28,6 +31,10 @@ const S = g => Math.sin(g * Math.PI / 180), C = g => Math.cos(g * Math.PI / 180)
 const EXPLICITOS = {
   'flechas-rombo#1': e => { assert.equal((70 + 30) / 2, 50); assert.equal((70 - 30) / 2, 20); assert.match(plano(e.respuesta), /50°.*20°/); return null; },
   'flechas-rombo#9': e => { const v = 10 * (S(80) + S(40)); assert.ok(Math.abs(v - 16.3) < 0.05, `${v}`); assert.ok(cerca(10 * 2 * 0.866 * 0.940, 16.28, 1e-3)); assert.match(plano(e.respuesta), /16,3 m/); return null; },
+  'flechas-rombo#14': e => { // α + β = 120° y cos((α − β)/2) = 3/4: se busca un par que cumpla y se mide sen α + sen β
+    const h = Math.acos(3 / 4) * 180 / Math.PI, a = 60 + h, b = 60 - h; assert.ok(cerca(C((a - b) / 2), 0.75, 1e-12) && cerca(a + b, 120, 1e-12));
+    const k = e.alternativas.map((t, i) => (cerca(valor(t), S(a) + S(b), 1e-9) ? i : -1)).filter(i => i >= 0); assert.equal(k.length, 1); return k[0];
+  },
   'flechas-rombo#15': e => { // el mayor valor de sen α + sen β con α + β = 90°
     let m = -Infinity; for (let a = 0; a <= 90; a += 0.01) m = Math.max(m, S(a) + S(90 - a));
     assert.ok(cerca(m, Math.SQRT2, 1e-6)); const k = e.alternativas.findIndex(t => cerca(valor(t), m, 1e-6)); assert.ok(cerca(valor('(1 + √3)/2'), S(60) + S(30))); return k;
@@ -260,17 +267,17 @@ test('colores de la rama: α, β, x y r en carmín; la respuesta en violeta; sin
 test('nada crudo en lo que se ve: sin «_», «^», «**», «undefined», decimales con punto ni «1x»', () => {
   const textos = [];
   for (const idea of def.ideas) {
-    textos.push(plano([idea.titulo, idea.pregunta, idea.lee.tarjetas.map(t => [t.titulo, t.texto, t.ecuacion || '']), idea.juega.consigna, idea.juega.mision.texto, idea.juega.mision.bien, idea.juega.leyenda.map(l => [l.s, l.t]),
+    textos.push(planoSep([idea.titulo, idea.pregunta, idea.lee.tarjetas.map(t => [t.titulo, t.texto, t.ecuacion || '']), idea.juega.consigna, idea.juega.mision.texto, idea.juega.mision.bien, idea.juega.leyenda.map(l => [l.s, l.t]),
       idea.predice.pregunta, idea.predice.datos, idea.predice.opciones.map(o => [o.texto, o.siFuera || '']), idea.mira.pasos.map(p => [p.texto, p.ecuacion]), idea.regla.texto, idea.regla.ecuacion, idea.regla.condicion,
       idea.ejemplos.map(e => [e.titulo, e.enunciado, e.datos, e.alternativas || '', e.solucion.map(s => [s.texto, s.ecuacion || '']), e.respuesta]),
       idea.mundo.hecho, idea.mundo.parrafos.map(p => (Array.isArray(p) ? p.map(q => (q && q.linea) || q) : p)), idea.mundo.pregunta.texto, idea.mundo.pregunta.opciones.map(o => [o.texto, o.siFuera || '']), idea.mundo.pregunta.porque]));
     for (let s = 0; s < 120; s++) {
       const r = idea.resuelve.generar(s), c = idea.ahoraTu.generar(s);
-      textos.push(plano([r.enunciado, r.datos, r.pasos.map(p => [p.texto, p.ecuacion || '']), r.respuesta, c.pregunta, c.datos, c.opciones.map(o => [o.texto, o.siFuera || '']), c.solucion.texto, c.solucion.ecuacion]));
+      textos.push(planoSep([r.enunciado, r.datos, r.pasos.map(p => [p.texto, p.ecuacion || '']), r.respuesta, c.pregunta, c.datos, c.opciones.map(o => [o.texto, o.siFuera || '']), c.solucion.texto, c.solucion.ecuacion]));
     }
-    const cs = idea.juega.controles; textos.push(plano(idea.juega.lectura(Object.fromEntries(cs.map(c => [c.id, c.inicio])))));
+    const cs = idea.juega.controles; textos.push(planoSep(idea.juega.lectura(Object.fromEntries(cs.map(c => [c.id, c.inicio])))));
   }
-  for (const g of def.glosario) textos.push(plano([g.def, g.simple, g.ejemplos]));
+  for (const g of def.glosario) textos.push(planoSep([g.def, g.simple, g.ejemplos]));
   for (const t of textos) {
     assert.ok(!/_|\^|\*\*|undefined|NaN|\[object|null/.test(t), t.slice(0, 200));
     assert.ok(!/\d\.\d/.test(t), `decimal con punto: ${(/.{20}\d\.\d.{10}/.exec(t) || [t.slice(0, 80)])[0]}`);
