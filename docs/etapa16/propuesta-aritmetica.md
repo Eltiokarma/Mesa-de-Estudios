@@ -209,35 +209,28 @@ por eso la idea 2 no usa la sal del mar.
     Ejemplo «La ley media de dos platas»: 80 g y 20 g (ley 0,920), porque con 60 g y 40 g el promedio simple (0,875)
     quedaba a menos del 2 % de la correcta (0,890).
 
-## Estado al parar (10 dic)
+## Estado al cerrar el constructor (10 dic)
 
-Se paró por créditos al final de la fase 5. La unidad carga y `npm run -s catalogo` arma sin error.
+Un segundo constructor retomó y cerró las fases 1 a 5. Listo para el auditor.
 
 **Hecho**
-- Fases 1 a 4: las seis ideas completas (Lee, Juega con misión, Predice, Mira, regla, «En el mundo», «Así se resuelve»,
-  «Ahora tú» con tres tipos) y sus 15 ejemplos cada una (90), glosario (19 términos), `letras`, `estado: 'completa'`.
-  El validador con `calidad: 2` simulada y 200 semillas salía limpio salvo una falta: `texto-crudo` «1 quilates» en la
-  idea 6 («Ahora tú» y «Así se resuelve», tipo agregar, cuando la distancia es 1 quilate).
-- Pieza `arit-mezcla` (sin su `.test.js`). Capturas miradas solo de la idea 1.
-- Ficha del catálogo: tema «Mezclas alcohólicas» → «Concentración de una mezcla» y `requiere` → `aritmetica.porcentajes`.
-- Práctica `plantillas/mezclas-y-aleaciones/`: generador (12 tipos, dos por idea), `casos.json` (12 de 12 verificados
-  aparte con fracciones), `papel.json` y prueba. La prueba tiene 1 falla que es de la prueba: exige 4 alternativas y el
-  generador da 4 o 5 (cambiar a «4 o 5» y comparar los textos únicos con `alternativas.length`).
+- Seis ideas completas con 15 ejemplos cada una; glosario, `letras`, `estado: 'completa'` (sin `calidad`: la pone la
+  sesión al integrar). Validador con `calidad: 2` simulada y 200 semillas: limpio (el «1 quilates» ya no sale: `qt` en
+  singular). `npm run catalogo` sin avisos de esta unidad.
+- Cuentas rehechas aparte (scratchpad `aritmetica/`): `ejemplos.py` (los 90 ejemplos, con fracciones, leídos del
+  enunciado: 0 fallas), `ahora.js` («Ahora tú» y «Así se resuelve», 400 semillas por idea: 4800 casos, 0 fallas),
+  `practica.js` (práctica simulando la operación, 400 semillas por idea más los 12 de `casos.json`: 0 fallas).
+- Práctica `plantillas/mezclas-y-aleaciones/` (12 tipos, dos por idea) y su prueba en verde: la prueba leía la explicación
+  en `a.explicacion` y vive en `a.error.explicacion`; acepta 4 o 5 alternativas.
+- Ficha: plantillas `mezclas-y-aleaciones`, `mezclas` (`rehacer: true`) y `porcentajes-planteo` (unidad sumada a su
+  `rehacer`). Regla del papel simulada: sin fallas.
+- Avance: bloque `prediccionMZ`/`estudiadaMZ` en `REHECHAS_E6` y su prueba. Ítems mz-01 y mz-02 en la reserva con su
+  verificador.
+- Pruebas propias de la unidad (`mezclas-y-aleaciones.test.js`, 21) y de la pieza (`arit-mezcla.test.js`), en verde.
+- Códigos MZ-* en `docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md` («Mezclas y aleaciones (10 dic, Etapa 16)»).
+- Capturas de las seis ideas (momentos y 90 ejemplos, página entera) miradas por muestra; se corrigió el rótulo de la tira
+  del juego 2 («Litros de zumo dentro del refresco») y la lectura del juego 3 («S/ 5 sobre S/ 8, S/ 1 bajo S/ 14»).
 
-**Falta** (un lote de ediciones falló entero en su primer paso y no se aplicó nada de él)
-1. Idea 6: `qt` en singular con 1 y descartar en `casoAgr` los casos con distancia de 1 quilate.
-2. Ficha: `"plantillas": ["mezclas-y-aleaciones", "mezclas", "porcentajes-planteo"]`; `"rehacer": true` en
-   `plantillas/mezclas/plantilla.json`; sumar la unidad al `rehacer` de `plantillas/porcentajes-planteo/plantilla.json`.
-3. Avance: bloque en `REHECHAS_E6` de `nucleo/avance.js` (`prediccionMZ`, `estudiadaMZ`; cambian `precio-medio`, `aspa`,
-   `quilates`; antes `precio-medio`, `aspa`, `alcohol`, `quilates`) y su prueba en `nucleo/avance.test.js`.
-4. Ítems mz-01 (concentración al evaporar) y mz-02 (kilos por el aspa) en la reserva de `catalogo/pruebas/aritmetica.json`,
-   con sus errores y su verificador en `catalogo/pruebas/verificar.js`.
-5. Pruebas propias: `contenido/teoria/aritmetica/mezclas-y-aleaciones.test.js` (rehacer cuentas de «Ahora tú» desde `_q`,
-   distractores, fugas de forma, misión única) y `nucleo/kit/piezas/arit-mezcla.test.js` (encuadre y rótulos con
-   `rm-pruebas.js`). No se corrieron `teoria.test.js`, `ecuaciones-ancho.js` ni `papel-reglas.js` con la unidad completa.
-6. Sección «Mezclas y aleaciones (10 dic)» en `docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md` (códigos MZ-*).
-7. Capturas de las ideas 2 a 6 y de los ejemplos; redactor, lector en frío y auditor.
-
-**Cómo retomar:** `node /tmp/.../scratchpad/aritmetica/validar.js 200 cat` simula `calidad: 2` (el script es corto: carga
-la unidad, le pone `calidad: 2` y llama a `Teoria.problemas`). Los hechos de «En el mundo» 4 y 5 (OpenStax, FAO) van de
-memoria; el 1 (SBS) solo afirma el nombre de la publicación.
+**Queda para el cierre:** redactor, lector en frío y auditor (cargar los skills de dibujo y redacción). Los hechos de «En
+el mundo» 4 (OpenStax) y 5 (FAO) siguen de memoria y con cautela; el 1 (SBS) solo afirma el nombre de la publicación.
+Las jarras del juego 2 no cambian de nivel ni de color con los litros (la tira cuenta): mejora posible de la pieza.
