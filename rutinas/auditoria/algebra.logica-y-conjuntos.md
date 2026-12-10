@@ -94,3 +94,23 @@ Ninguno.
 | `mundo-repetido` | Ningún «En el mundo» repite el hecho de otra unidad (mismo autor y año en `fuente`). Hoy solo lo ve quien lee las dos. | Sí: comparar autor y año de las `fuente` de todas las unidades (falsos positivos: dos trabajos del mismo autor el mismo año). |
 | `predice-hermana` | Dos unidades que el catálogo marca como hermanas (mismo tema en dos cursos) no hacen la misma Predice. | A medias: comparar las palabras de las preguntas; marcar para revisión, no fallar. |
 | `simbolo-sin-dato` | Un signo lógico o de conjuntos (↔, ⊂, ∈, Δ…) que sale en una opción generada está en Datos, en `letras` o en un momento anterior de la idea. | Sí, con una lista de signos y sus definiciones por unidad. |
+
+## Correcciones (10 dic)
+
+Cada corrección con su prueba (la prueba falla con la versión anterior). Lo que es de Gerson va como «decidido por la
+sesión, Gerson revisa después» en `docs/etapa17/propuesta-algebra.md` (decisiones 10 y 11).
+
+| Hallazgo | Qué se hizo | Prueba |
+| --- | --- | --- |
+| M1 | Idea 1: Predice nueva (nadie rompió la regla y Eva no dejó su carné: no se llevó libro), con la figura de Eva con el libro «no se sabe», su revelado, y una línea en la Mira («Elio está como Eva»). Idea 5: Predice nueva (¿quién basta para tumbar «todos los que llegaron en bus llegaron tarde»?: Rosa), con su cartel y la Mira que dice que el contraejemplo tiene que ser de los que habla la frase. Distractores: LGC-INAC (documentado) y tres hipótesis anotadas. La práctica actualiza su lista `PREDICE`. La marca LGC del avance no cambia (las seis ideas ya estaban en `cambian`). | `logica-y-conjuntos.test.js`: «las Predice…» rehace las dos nuevas; «idea 1, 5 y En el mundo…» comprueba que no preguntan lo de Aritmética. |
+| M2 | Idea 1: Filón de Megara (regla del condicional, hace unos 2300 años). Idea 2: la paradoja de los cuervos de Hempel (1945), con la pregunta sobre «múltiplo de 4 → par». Idea 5: n² + n + 41 (Euler, 1772), con la pregunta sobre n² + n + 11. Cuentas con un script; fuentes en el comentario de cada una. | «idea 1, 5 y En el mundo…»: ningún autor y año de `fuente` está en Aritmética. |
+| M3 | `casoTauto` agrega la definición de ↔ a Datos cuando una opción la trae. | El validador y el oráculo, 200 semillas (0 casos con ↔ sin su dato). |
+| M4 | Negar una frase («Ahora tú», «Así se resuelve» y los ejemplos 8 y 9): Datos con las dos leyes (De Morgan y la negación del condicional) en las tres formas. | Validador en verde; lectura de 20 casos. |
+| M5 | Título «Las damas: un empate demostrado» y «damas inglesas, de 8 × 8 casillas»; comentario con IEEE Spectrum (10¹⁴ posiciones evaluadas). | Lectura. |
+| M6 | Ejemplo 15 de la idea 5: «Contraejemplo de un “para todo”: un elemento de A que no cumple la condición». | Validador en verde. |
+| B1–B4 | Regla de la idea 3 («reúne a los que están en A, en B o en ambos»), cuenta de 5 y 7 en el ejemplo 13 de la idea 4, Datos del ejemplo 4 de la idea 6, «¿Qué va en el espacio?» en la práctica. | Validador (tope de palabras de la regla) y prueba de la práctica en verde. |
+| B5, B6 | Quedan (anotadas arriba). | — |
+
+Pruebas: `contenido/teoria/algebra/logica-y-conjuntos.test.js` (12, en verde), `nucleo/kit/piezas/alg-logica.test.js`,
+`plantillas/logica-conjuntos-practica/generador.test.js` (en verde), validador con `calidad: 2` simulada en 200 semillas
+(0 problemas), oráculo propio en 200 semillas (0 diferencias), reglas del papel (0).

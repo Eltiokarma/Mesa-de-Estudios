@@ -123,3 +123,9 @@ fallan con la versión anterior):
   acortaron para entrar en las 50 palabras del resuelto y la consigna de la idea 3 en las 25.
 - Decidido por la sesión, Gerson revisa después: la letra del E° de una reacción sigue siendo E°, con la regla rotulada
   (media 1); la flecha de las escalas largas sin rótulo (media 7).
+- Después del lector en frío (ronda 1, `rutinas/frio/quimica.electroquimica.md`): convención espacial única en la escala
+  (derecha e izquierda), flechas sin rótulo en la regla de la idea 3, Datos de «Pila y electrólisis» sin los signos,
+  barras «grafito», pies de figura, m y M en la regla de la idea 5, pregunta de «En el mundo» de la idea 6, y los cuatro
+  puntos en la pregunta de «Así se resuelve» de zonas (motor de la práctica, banco `resuelve`). Una prueba nueva («lector
+  en frío, ronda 1»). Validador con `calidad: 2` simulada, 200 semillas: 0 problemas; cuentas de la práctica rehechas
+  otra vez en los tres bancos: 0 diferencias.

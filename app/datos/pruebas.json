@@ -3338,13 +3338,13 @@
      "respaldo": "hipotesis",
      "describe": "Usa la diagonal del cubo, a√3, para otro segmento que cruza un sólido"
     },
-    "GE-POLI9-suma-aristas": {
+    "GE-POLI9-diagonal-cara": {
      "respaldo": "hipotesis",
-     "describe": "Suma dos aristas en vez de medir la hipotenusa con Pitágoras"
+     "describe": "Mide en la cara un segmento que cruza el sólido por dentro: usa la diagonal de una cara, a√2"
     },
-    "GE-POLI9-arista": {
+    "GE-POLI9-centro-cara-propia": {
      "respaldo": "hipotesis",
-     "describe": "Cree que lo más largo que cruza el sólido mide lo mismo que su arista"
+     "describe": "Confunde la cara que contiene al vértice con la que no lo contiene: da la mitad de la diagonal de una cara, a√2/2"
     }
    },
    "pares": [

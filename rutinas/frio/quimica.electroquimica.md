@@ -200,3 +200,59 @@ de ánodo y cátodo en casi todas las tarjetas ya cansa en el nivel 14.
 - Tarjeta 11: «En la pila era el zinc, y era negativo» es ambiguo.
 - Ideas 2, 4, 5 y 6, En el mundo, y casi todas las tarjetas: no traen dibujo (pila de botón, refinería, celda
   de aluminio, agua de mina).
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Las capturas del lector son de antes de la auditoría. Lo que ya estaba corregido por la auditoría
+(`rutinas/auditoria/quimica.electroquimica.md`, «Correcciones») se marca así. Cada corrección tiene su prueba en
+`contenido/teoria/quimica/electroquimica.test.js` («lector en frío, ronda 1» y las tres «auditoría: …»), que falla con la
+versión anterior.
+
+- **«Más arriba / más abajo» en una escala horizontal (ideas 2, 3 y 4; tarjetas 04 y 08).** Una sola convención: la
+  escala se dibuja horizontal y todos los textos dicen «más a la derecha / a la izquierda» (Lee, Mira, regla, su voz,
+  Predice, «En el mundo» y los ejemplos); «el de la derecha se reduce». Las filas de los rótulos (Fe y Pb más altos) solo
+  separan los nombres: cada punto baja con su guía hasta la recta, y ningún texto habla ya de altura.
+- **Juego de la idea 2: rótulo de la flecha sobre las guías.** Ya corregido por la auditoría: en las escalas de seis u
+  ocho pares la flecha no lleva rótulo; el valor está en la lectura.
+- **Idea 3, la regla: rótulos encimados y fórmula partida.** Las dos flechas al 0 van sin rótulo en Predice (revelar),
+  Mira y la regla (los valores están en las ecuaciones de Mira). La ecuación de la regla, con notas cortas («reacción»,
+  «se reduce», «se oxida»), entra en un renglón (`ecuaciones-ancho`, abajo).
+- **Idea 3, Lee: azul y rojizo con dibujo gris.** El texto ya no nombra colores («se cubre de una capa de cobre»; título
+  «Un clavo cubierto de cobre»).
+- **Idea 3, «En el mundo»: el clavo en un vaso no muestra la capa ni la raya.** Sin figura (como las ideas 2, 4, 5 y 6):
+  el dibujo decía otra cosa que el texto.
+- **Idea 1, «En el mundo»: el pie adelantaba el polo.** El pie dice «Una linterna y su pila alcalina».
+- **Tarjeta 12 (idea 4, «Pila y electrólisis»): los Datos regalaban.** Ahora dan hechos sin los signos: en la pila los
+  electrones salen del ánodo; en la electrólisis la fuente le quita electrones al ánodo y se los da al cátodo; los
+  electrones salen del polo negativo. El signo de cada polo se deduce.
+- **Tarjeta 03: foco contra voltímetro.** «Una pila de hierro y cobre funciona, con su voltímetro en el alambre».
+- **Tarjeta 11: frase ambigua.** «En la pila de zinc y cobre, el ánodo era el zinc y era el polo negativo».
+- **Idea 4: la «C» de las barras.** Las barras dicen «grafito».
+- **Idea 4, misión:** ya corregido por la auditoría («salga», no «se deposite»: a 800 °C el sodio sale líquido).
+- **Idea 5, Predice: «dos celdas en serie» y una sola dibujada.** El pie dice «La celda de cobre; la de plata va en
+  serie», y el de la respuesta, «La celda de plata, en serie». La pieza dibuja un baño; dibujar los dos queda para
+  Gerson (pieza de prueba).
+- **Idea 5, la regla: m y M.** La regla dice «m es la masa y M, la masa molar». M sigue en tinta (mapa de colores de la
+  propuesta: la masa molar no es una magnitud que se busca).
+- **Idea 6, «En el mundo»: el diagrama del hierro que no se mostró.** La pregunta dice que el hierro tiene su diagrama,
+  armado como el del zinc; el texto ya dice qué pasa (sube el pH y el hierro pasa a hidróxido).
+- **Idea 6, «Así se resuelve»: «¿en cuál de estos puntos?» sin puntos.** «Así se resuelve» no muestra alternativas: la
+  pregunta trae ahora los cuatro puntos («¿Dónde es estable el ion Zn²⁺: pH 1 y +0,30 V; … o pH 11 y −0,60 V?»).
+  Cambio en `plantillas/electroquimica-practica/motor.js`, solo en el banco `resuelve` (la práctica y `casos.json` no
+  cambian).
+- **Idea 6, juego: el punto encima del rótulo Zn²⁺.** El punto empieza en pH 1 y +0,2 V, lejos del rótulo.
+- **Ya corregido por la auditoría:** [H⁺] presentado en Lee de la idea 6; las explicaciones de las secuencias V/F de las
+  ideas 1, 3 y 4; «En el mundo» de la idea 2 (sin relojes).
+
+**Queda, con su motivo:**
+- **Moles de producto en violeta (tarjetas 13 a 15).** Es el color de los moles en todo el curso (Mol, Estequiometría)
+  y la prueba propia exige que moles y potencial nunca estén en el mismo ejercicio. Decidido por la sesión, Gerson revisa
+  después si en esta unidad los moles van en tinta.
+- **La cuchara del baño (idea 5, Lee) y la linterna** son dibujos de prueba (`data-prueba`); Gerson decide si los
+  reemplaza.
+- **La pestaña «Glosario» que desaparece en Predice de la idea 3** no es de la unidad: `app/teoria.js` arma la pestaña
+  solo si el glosario del curso ya cargó (`aqui.length`, l. 328 y 433), y la captura salió antes de que llegara. Es de
+  la app; no se toca aquí.
+- **«En el mundo» sin dibujo en cuatro ideas y tarjetas sin dibujo:** no es falta del contrato; queda para Gerson.
+- **Tarjeta 17:** el dato «Zn(OH)₂ es un sólido que queda sobre el metal» hace falta para leer «se cubre»; no dice en qué
+  zona cae el punto.

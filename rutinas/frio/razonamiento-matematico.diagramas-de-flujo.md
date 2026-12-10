@@ -180,3 +180,46 @@ Nota de orden: miré primero bucle, contador y tabla, luego las tarjetas, y al f
 - tarjeta 09: la explicación de distractores usa el texto de la opción como sujeto y suena raro.
 - tabla-de-operacion, La regla: «a ✱ e = a · e ✱ a = a» usa «·» como separador y parece multiplicación.
 - Varias pantallas (paso-a-paso Lee, condicion Juega y Predice, seguir-un-bucle Ahora tú, tabla-de-operacion Lee): el globo de Faro aparece sin la mascota.
+
+## Correcciones de la ronda 1
+
+10 dic 2026, el auditor (`rutinas/auditoria/razonamiento-matematico.diagramas-de-flujo.md`). Cada arreglo con su prueba
+en `diagramas-de-flujo.test.js` («lector en frío: lo que trabó al lector queda resuelto») o en la de la pieza.
+
+- **Contador, La regla («C = 5 · S = 31» sin C ni S).** El dibujo de la regla es ahora el mismo recorrido de la Predice
+  con contador y acumulador: «x ← 1, C ← 0, S ← 0», «S ← S + x, C ← C + 1», «x ← 2x», con su libreta x · C · S (1 1 1,
+  2 2 3, 4 3 7, 8 4 15, 16 5 31) y la nota «C = 5 y S = 31». La prueba ejecuta ese dibujo.
+- **Contador sin C ni S fuera de Lee y Juega.** Los ejemplos 3, 4, 6, 8 y 13 sí los dibujan (no salieron en las tarjetas
+  del lector); con la regla nueva ya hay uno en la teoría. «Ahora tú» sigue con «mostrar x»: queda para Gerson si se
+  agrega un tipo con registros.
+- **Contador, Predice: «mostrar x» sin presentar.** Sus Datos dicen ahora «mostrar x: escribe el valor que x tiene en ese
+  momento, sin cambiarlo».
+- **Operadores, leyenda del color.** «a: el primer número que eliges (naranja)», «b: el segundo número que eliges
+  (turquesa)»: el color va con el número, y la segunda máquina hace b ∗ a.
+- **Operadores, máquinas sin unir.** La pieza `rm-flujo` dibuja con `enlace: 'a' | 'b'` una flecha punteada de la tarjeta
+  que sale de la primera máquina a la tarjeta de la segunda que la recibe. Va en Predice, su revelado, Mira, la regla y
+  en cada ejemplo con un paréntesis dentro de otra cuenta (no en los dos paréntesis sueltos de los ejemplos 8 y 10).
+- **Operadores, el «?» sin color en Mira.** La pieza conserva el color de su lugar en la tarjeta que todavía no se ve.
+- **Operadores, Faro sin paréntesis.** «Cada dato en su lugar; si hay paréntesis, va primero.»
+- **Tarjeta 12.** El resuelto dice «Se mostraron 4, 8, 12 y 16: cada vuelta muestra x antes de sumarle 4, y el 20 ya
+  no se muestra», antes de la suma y el promedio.
+- **Tabla, «·» como separador.** En toda la unidad las igualdades de una ecuación se separan con «;».
+- **Tabla, En el mundo sin orden de columnas.** «Si las filas y las columnas van en el orden piedra, papel y tijera, la
+  fila de la piedra dice…». (El título y el párrafo ya no regalan la respuesta: corrección del auditor.)
+- **Luhn.** La pregunta recuerda «a un doble que pasa de 9 se le resta 9».
+- **Enunciados partidos (tarjetas 13, 14, 15 y 18).** Entre un operador y sus datos van espacios que no cortan, en los
+  ejemplos y en «Así se resuelve» y «Ahora tú» de las ideas 5 y 6.
+- **Tarjeta 09.** Las alternativas en palabras van entre comillas en la explicación: «Da 5 vueltas» saldría si…
+- **Paso a paso, «como las de abajo».** «Cada caja del diagrama calcula…».
+- **Tabla: Así se resuelve y Ahora tú sin neutro ni inverso.** No se cambia: de cada tres semillas, una pide el inverso y
+  otra un inverso dentro de una cuenta (el lector vio solo la primera).
+
+**Quedan para Gerson** (dibujos de prueba de la pieza, `docs/plan-calidad.md` M4):
+- Tarjeta 04: en el rombo con dos ramas, la flecha del «no» entra por arriba de la caja de abajo y parece que el «sí»
+  también pasa por ella. Cambiarlo toca la geometría de `rm-flujo` en todas las unidades que la usen; propuesta: que el
+  «no» entre por el costado de su caja.
+- La balanza (parece una caja sobre una mesa) y la perilla sin ventilador: dibujos de prueba por reemplazar.
+- El globo de Faro sin mascota es de la app (no se toca aquí).
+
+Comprobado después de corregir: pruebas de la unidad, de la pieza y de la práctica en verde; cuentas rehechas aparte
+otra vez (2552, 0 diferencias); `ecuaciones-ancho` completo, 53 pantallas, sin hallazgos.

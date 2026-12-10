@@ -122,3 +122,7 @@ Todas con su prueba, que falla con la versión anterior (comprobado poniendo el 
   verifican en la fuente primaria cuando haya red.
 - **M9:** cinco textos cambiados; la prueba nueva rechaza «recibe» con el otro sentido en Lee, juego y ejemplos.
 - **B3:** regla de la idea 1. B4 a B8 se dejan, con su razón arriba; B8 queda para Gerson.
+
+Después de las correcciones: `ecuaciones-ancho` completo (53 pantallas, 367 renglones): sin hallazgos. Las cuentas
+aparte se volvieron a correr: 2552, 0 diferencias. Las correcciones del lector en frío están en
+`rutinas/frio/razonamiento-matematico.diagramas-de-flujo.md` («Correcciones de la ronda 1»).
