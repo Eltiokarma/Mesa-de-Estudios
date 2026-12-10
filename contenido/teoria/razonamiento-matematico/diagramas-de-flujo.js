@@ -362,6 +362,7 @@
       ds.push({ id: 'orden', texto: num(o), error: 'DF-02', siFuera: `Bien las cuentas, pero en otro orden: «${ult.t}» se hizo antes que «${pen.t}», y las flechas mandan al revés. Así sale ${num(o)}.` });
       ds.push({ id: 'falta', texto: num(f), error: 'DF-02', siFuera: `Bien hasta la penúltima caja. Falta ejecutar «${ult.t}»: sin ella, ${pide} se queda en ${num(f)}.` });
       if (c.tipo === 'dos') ds.push({ id: 'otra-variable', texto: num(run.e.x), error: 'DF-02', siFuera: 'Ese es el valor con que termina x. La pregunta pide el de y, que cambia en la primera caja y en la última.' });
+      if (c.tipo === 'dos') { const p2 = Object.assign({}, p, { items: [p.items[1], p.items[0]].concat(p.items.slice(2)) }), o2 = resolver(p2, pide, {}); ds.push({ id: 'orden-inicio', texto: num(o2), error: 'DF-02', siFuera: `Bien las cuentas, pero en otro orden: «${p.items[1].t}» se hizo antes que «${p.items[0].t}», y las flechas mandan al revés. Así sale ${num(o2)}.` }); }
       if (c.tipo === 'dos') ds.push({ id: 'sin-sumar', texto: num(p.ini.y + run.e.x), error: 'DF-02', siFuera: `Bien la última caja, que suma el x nuevo. Pero antes de ella, la primera caja ya había cambiado y: no partía de ${num(p.ini.y)}.` });
     }
     return opcionesTexto(num(c.val), ds.filter(d => d.texto !== 'undefined'));
@@ -826,6 +827,7 @@
         ds.push({ id: 'mas', texto: txt(n + 1), error: 'DF-07', siFuera: `Bien las ${n === 1 ? 'cuentas' : `${n} vueltas`}. Pero la visita en que el rombo dice no, con x = ${num(ult.x)}, no es una vuelta: el cuerpo ya no se ejecuta.` });
         ds.push({ id: 'dos-mas', texto: txt(n + 2), error: 'DF-02', siFuera: `Bien que cuentas las vueltas. Pero con x = ${num(ult.x)}, ${it.mientras.frase(ult)}: el bucle termina ahí, en la vuelta ${n}.` });
         if (n > 2) ds.push({ id: 'dos-menos', texto: txt(n - 2), error: 'DF-07', siFuera: `Bien las primeras vueltas. Pero el bucle sigue mientras la condición se cumpla, y todavía se cumple dos veces más.` });
+        ds.push({ id: 'valor', texto: txt(run.e.x), error: 'DF-14', siFuera: `${num(run.e.x)} es el valor con que x sale del bucle. La pregunta pide cuántas veces se ejecutó el cuerpo.` });
       }
     } else {
       const me = R({ menos: true }), ma = R({ mas: true });
@@ -1054,7 +1056,7 @@
       ds.push({ id: 'menos', texto: num(me), error: 'DF-07', siFuera: `Bien los primeros valores. Pero el ${num(ult)} también se muestra: antes de esa vuelta, la condición todavía se cumplía. Sin él, la suma da ${num(me)}.` });
       ds.push({ id: 'cuenta', texto: num(n), error: 'DF-14', siFuera: `Bien: se muestran ${n} valores. Pero eso es contarlos, y la pregunta pide sumarlos.` });
       if (c.tipo === 'tres') { const o = R({ ordenCuerpo: true }); ds.push({ id: 'orden', texto: num(o), error: 'DF-07', siFuera: `Bien las vueltas. Pero en el cuerpo, «${it.cuerpo[0].t}» va antes que «mostrar x»: se muestra el valor ya cambiado. Mostrando antes, la suma da ${num(o)}.` }); }
-      else ds.push({ id: 'mas', texto: num(ma), error: 'DF-07', siFuera: `Bien la suma de lo mostrado. Pero el ${num(fin)} no se muestra: con ese valor, el rombo dice no y se sale. Con él, la suma da ${num(ma)}.` });
+      ds.push({ id: 'mas', texto: num(ma), error: 'DF-07', siFuera: `Bien la suma de lo mostrado. Pero el ${num(fin)} no se muestra: con ese valor, el rombo dice no y se sale. Con él, la suma da ${num(ma)}.` });
       ds.push({ id: 'final', texto: num(fin), error: 'DF-07', siFuera: 'Ese es el valor con que x sale del bucle. La pregunta pide la suma de los valores mostrados, que son otros.' });
     }
     return opcionesTexto(num(c.val), ds.filter(d => d.texto !== 'undefined'));

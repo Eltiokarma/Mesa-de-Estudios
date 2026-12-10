@@ -269,6 +269,24 @@ test('los resueltos dicen lo que de verdad pasa: valor al llegar a «Fin», caja
   assert.ok(!/no tiene neutro|no existe|ninguno/i.test(m6.hecho + plano(m6.parrafos)), '«En el mundo» de la idea 6 regala su pregunta');
 });
 
+// Auditoría (10 dic): en «Ahora tú» de los bucles y los registros la correcta era siempre la misma al ordenar las opciones
+// (la segunda o la tercera menor, o la mayor): se adivinaba sin leer. Por tipo, ni casi siempre ni casi nunca un extremo.
+test('fuga de forma en «Ahora tú»: la correcta es la mayor o la menor entre 1 y 3 de cada 4 veces, por tipo', () => {
+  const v = t => { const m = /^(Ninguna|−?\d+)/.exec(String(t)); return m ? (m[1] === 'Ninguna' ? 0 : +m[1].replace('−', '-')) : NaN; };
+  const malos = [];
+  for (const i of def.ideas) for (let tipo = 0; tipo < 3; tipo++) {
+    let n = 0, ext = 0;
+    for (let s = tipo; s < 1200; s += 3) {
+      const c = i.ahoraTu.generar(s), vs = c.opciones.map(o => v(o.texto));
+      if (vs.some(Number.isNaN)) continue;
+      const cv = vs[c.opciones.findIndex(o => o.correcta)]; n++;
+      if (cv === Math.max(...vs) || cv === Math.min(...vs)) ext++;
+    }
+    if (n >= 100 && (ext / n < 0.1 || ext / n > 0.75)) malos.push(`${i.id} tipo ${tipo}: ${Math.round(100 * ext / n)} %`);
+  }
+  assert.deepEqual(malos, []);
+});
+
 test('cada letra tiene su color en toda la unidad (molde §5b)', () => {
   const COLOR = { x: 'c-o', a: 'c-o', y: 'c-i', S: 'c-i', b: 'c-i' }, vistos = {};
   const anda = x => { if (Array.isArray(x)) x.forEach(anda); else if (x && typeof x === 'object') { if (typeof x.t === 'string' && x.v && /^[a-zA-Z]$/.test(x.t)) { assert.equal(x.v, COLOR[x.t], `«${x.t}» en ${x.v}`); vistos[x.t] = 1; } for (const v of Object.values(x)) if (v && typeof v === 'object') anda(v); } };
