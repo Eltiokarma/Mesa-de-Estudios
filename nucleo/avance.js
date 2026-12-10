@@ -463,6 +463,11 @@
     { u: 'trigonometria.funciones-trigonometricas', p: 'prediccionFT', e: 'estudiadaFT',
       cambian: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'],
       antes: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'] },
+    // Etapa 15 (10 dic): Compatibilidad conservó cuatro-casillas e idea-principal, las dos con otra Predice, y sumó
+    // choque-implicito y alcance (docs/etapa15/propuesta-razonamiento-verbal.md). Quien terminó las dos de antes
+    // conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.compatibilidad', p: 'prediccionCMP', e: 'estudiadaCMP',
+      cambian: ['cuatro-casillas', 'idea-principal'], antes: ['cuatro-casillas', 'idea-principal'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

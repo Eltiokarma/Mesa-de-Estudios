@@ -7595,7 +7595,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 35
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7695,7 +7695,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 41
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7734,7 +7734,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
@@ -7776,7 +7776,7 @@
        "tapar-y-releer": "Lo que no se puede quitar",
        "sin-criterio": "Elegir sin que digan el criterio"
       },
-      "terminos": 31
+      "terminos": 34
      }
     },
     {
@@ -7817,7 +7817,7 @@
        "cierre": "Lo que cierra el texto",
        "descartar-ordenes": "Descartar órdenes en el examen"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -7866,7 +7866,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7914,7 +7914,7 @@
        "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -7961,7 +7961,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 42
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -8008,7 +8008,7 @@
        "relaciones": "Unir las ideas con su relación",
        "sintesis": "Sintetizar sin borrar voces"
       },
-      "terminos": 35
+      "terminos": 37
      }
     },
     {
@@ -8052,7 +8052,7 @@
        "escala": "La escala cambia la imagen",
        "texto-y-grafico": "Texto y gráfico se leen juntos"
       },
-      "terminos": 19
+      "terminos": 20
      }
     },
     {
@@ -8098,7 +8098,7 @@
        "implicito": "Lo que se da por supuesto",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 27
+      "terminos": 28
      }
     },
     {
@@ -8127,19 +8127,22 @@
       "razonamiento-verbal.inferencias"
      ],
      "plantillas": [
+      "compatibilidad",
       "lectura-verbal"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/compatibilidad.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 2,
+      "ideas": 4,
       "titulos": {
-       "cuatro-casillas": "Dice, deduce, contradice o no sabe",
+       "cuatro-casillas": "Compatible, incompatible o sin decidir",
+       "choque-implicito": "Chocar sin decirlo",
+       "alcance": "Todos, algunos, ninguno",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 20
+      "terminos": 30
      }
     },
     {
@@ -8181,7 +8184,7 @@
        "condicional": "Si A, entonces B",
        "mundos-posibles": "Qué queda en otro mundo"
       },
-      "terminos": 21
+      "terminos": 22
      }
     },
     {
@@ -8228,7 +8231,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 25
+      "terminos": 27
      }
     },
     {
@@ -8268,7 +8271,7 @@
        "emisor-destinatario": "Quién habla y a quién",
        "misma-frase": "La misma frase, otra acción"
       },
-      "terminos": 19
+      "terminos": 18
      }
     },
     {
@@ -8303,7 +8306,7 @@
        "texto-cientifico": "Dato, método, explicación y límite",
        "texto-filosofico": "Pregunta, término, tesis y objeción"
       },
-      "terminos": 25
+      "terminos": 26
      }
     },
     {
@@ -9125,6 +9128,28 @@
    "archivos": [
     "/plantillas/cohesion-coherencia/generador.js",
     "/plantillas/cohesion-coherencia/papel.json"
+   ]
+  },
+  "compatibilidad": {
+   "id": "compatibilidad",
+   "titulo": "Compatibilidad: compatible, incompatible o sin decidir; el choque implícito, el alcance y la idea principal",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.compatibilidad"
+   ],
+   "url": "#/practica/compatibilidad",
+   "ideas": [
+    "cuatro-casillas",
+    "choque-implicito",
+    "alcance",
+    "idea-principal"
+   ],
+   "papel": "/plantillas/compatibilidad/papel.json",
+   "archivos": [
+    "/plantillas/compatibilidad/generador.js",
+    "/plantillas/compatibilidad/papel.json"
    ]
   },
   "condensadores": {

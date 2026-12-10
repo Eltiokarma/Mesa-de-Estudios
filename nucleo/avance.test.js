@@ -1494,3 +1494,22 @@ test('Etapa 14, Inferencias rehecha: predicciones viejas sin huella borradas una
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 10 dic (etapa 15): Compatibilidad, rehecha con sus dos ids y otra Predice en cada uno; sumó choque-implicito y alcance.
+test('Etapa 15, Compatibilidad rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las dos', () => {
+  const U = 'razonamiento-verbal.compatibilidad';
+  const IDS = ['cuatro-casillas', 'idea-principal'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-14' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['idea-principal'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionCMP, 1);
+  assert.equal(est.estudiadaCMP, 1);
+  assert.equal(est.teoria[U].ideas['cuatro-casillas'].prediccion, undefined);
+  assert.equal(est.teoria[U].ideas['cuatro-casillas'].hecha, true);
+  assert.equal(est.teoria[U].ideas['idea-principal'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-14', 'terminó las dos de antes');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'cuatro-casillas': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las dos: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});
