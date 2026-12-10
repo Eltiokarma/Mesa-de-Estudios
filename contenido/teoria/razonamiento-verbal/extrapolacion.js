@@ -298,14 +298,14 @@
     'el pueblo cumple la primera condición, la helada; de la segunda, el sol fuerte, el caso no dice nada.', [
       ['falta', 'Sí se puede, porque allí las noches hielan.', 'que hiele es una de las dos condiciones; falta saber cómo es el sol.'],
       ['no', 'No se puede, porque el folleto es de Mañazo.', 'el folleto no pone a Mañazo como condición: pide helada y sol fuerte.'],
-      ['abs', 'Sí, porque en toda la sierra se hace chuño.', 'el folleto pone dos condiciones, y no toda la sierra las cumple.'],
+      ['abs', 'Sí: en toda la sierra se hace chuño.', 'el folleto pone dos condiciones, y no toda la sierra las cumple.'],
     ]);
 
   // «Así se resuelve» y «Ahora tú» (idea 1): textos distintos de los ejemplos, del juego y de la predicción.
   const RES_1 = [
     [Q(T('Papas nativas', ['folleto', 'Folleto de la feria de Paucartambo', 'los productores', 'los compradores'], [
       'Estas papas nativas se dan sobre los 3500 metros de altura.', 'Necesitan noches frías para crecer bien.',
-    ]), 'Una chacra de la costa, al nivel del mar, con noches tibias.', 'Allí no se esperaría una buena cosecha de estas papas nativas.',
+    ]), 'Una chacra de la costa, al nivel del mar, con noches tibias.', 'Allí estas papas nativas no darían una buena cosecha.',
     'la chacra no tiene la altura ni las noches frías: fallan las dos condiciones del folleto.', [
       ['mun', 'Se darán bien: en la costa también se siembra papa.', 'en la costa se siembran otras papas; el folleto habla de estas y de sus condiciones.'],
       ['lit', 'Estas papas nativas se dan sobre los 3500 metros.', 'eso dice el folleto de la altura; la pregunta es por la costa.'],
@@ -314,7 +314,7 @@
     ]), 'C'],
     [Q(T('Taller de ajedrez', ['puerta', 'Puerta de la casa de la juventud', 'el profesor de ajedrez', 'los vecinos'], [
       'El taller de ajedrez recibe a chicos de diez a quince años.', 'Solo pide llegar puntual, a las cuatro.',
-    ]), 'Mateo tiene doce años y siempre llega antes de las cuatro.', 'Mateo puede entrar al taller de ajedrez.',
+    ]), 'Mateo tiene doce años y siempre llega antes de las cuatro.', 'A Mateo lo reciben en el taller de ajedrez.',
     'tiene la edad y llega puntual: cumple todo lo que pide el aviso.', [
       ['nada', 'No se sabe si Mateo puede entrar.', 'se sabe: tiene la edad y llega puntual, que es todo lo que pide el aviso.'],
       ['ext', 'Mateo quizá gane el torneo del taller.', 'el aviso no habla de ningún torneo.'],
@@ -323,7 +323,7 @@
     ]), 'A'],
     [Q(T('Abono de lombriz', ['mural', 'Mural del biohuerto', 'la profesora de Ciencias', 'los alumnos'], [
       'Con abono de lombriz, las habas del biohuerto dieron el doble.', 'Las regamos dos veces por semana.',
-    ]), 'Las habas de primaria tendrán el mismo abono; no se dice si las regarán.', 'Podrían dar más, si además las riegan igual.',
+    ]), 'Las habas de primaria tendrán el mismo abono; no se dice si las regarán.', 'Podrían dar más, si las riegan igual.',
     'el abono se repite; del riego, que también estuvo, el caso no dice nada.', [
       ['falta', 'Darán el doble: tendrán el mismo abono.', 'el abono es una parte; falta saber si las regarán dos veces por semana.'],
       ['cer', 'Darán el doble con toda seguridad.', 'el mural cuenta lo que pasó una vez con abono y riego: no promete nada seguro.'],
@@ -351,7 +351,7 @@
     ]),
     Q(T('Carné de lector', ['puerta', 'Puerta de la biblioteca de Juli', 'la biblioteca', 'los lectores'], [
       'Con carné, cada lector se lleva dos libros por una semana.', 'El carné se saca con el DNI.',
-    ]), 'Flor tiene carné y quiere llevarse dos cuentos.', 'Flor puede llevarse los dos cuentos.',
+    ]), 'Flor tiene carné y quiere llevarse dos cuentos.', 'Flor se lleva los dos cuentos por una semana.',
     'Flor tiene carné, y dos cuentos son dos libros: se cumple lo que pide el aviso.', [
       ['nada', 'No se sabe, porque el aviso no habla de cuentos.', 'un cuento es un libro, y Flor tiene carné.'],
       ['ext', 'Flor podría llevarse también tres revistas.', 'el aviso habla de dos libros; de revistas no dice nada.'],
@@ -383,7 +383,7 @@
     ]),
     Q(T('Pintura para techos', ['cartel', 'Ferretería de Ilo', 'la ferretería', 'los clientes'], [
       'Esta pintura protege las calaminas del óxido.', 'Hay que aplicarla sobre la calamina seca y limpia.',
-    ]), 'Un techo de calamina en Tacna, recién lavado y ya seco.', 'En ese techo, la pintura puede proteger del óxido.',
+    ]), 'Un techo de calamina en Tacna, recién lavado y ya seco.', 'En ese techo, la pintura protegerá del óxido.',
     'el techo es de calamina y está seco y limpio: cumple lo que pide el cartel.', [
       ['no', 'No sirve allí, porque el cartel es de Ilo.', 'la ciudad no es una condición del cartel; la calamina seca y limpia, sí.'],
       ['ext', 'La pintura durará por lo menos veinte años en ese techo.', 'el cartel no dice cuánto dura.'],
@@ -481,7 +481,7 @@
     ]),
     Q(T('Cuyes de la asociación', ['folleto', 'Folleto de la asociación de criadores de Azángaro', 'la asociación', 'los socios'], [
       'Nuestros cuyes ganan peso rápido con alfalfa fresca todos los días.', 'También necesitan un galpón seco, sin corrientes de aire.',
-    ]), 'Una familia de Putina les dará alfalfa fresca a diario; no se dice cómo es su galpón.', 'Ganarán peso rápido si el galpón también es seco.',
+    ]), 'Una familia de Putina les dará alfalfa fresca a diario; no se dice cómo es su galpón.', 'Ganarán peso rápido si el galpón también es seco y sin corrientes.',
     'la alfalfa se cumple; del galpón, que también se pide, el caso no dice nada.', [
       ['falta', 'Ganarán peso rápido con alfalfa fresca todos los días.', 'la alfalfa es una condición; falta saber cómo es el galpón.'],
       ['no', 'No engordarán, porque el folleto es de Azángaro y no de Putina.', 'el lugar no es una de las condiciones del folleto.'],
@@ -490,7 +490,7 @@
     ]),
     Q(T('Bicicletas prestadas', ['cartel', 'Plaza de Armas de Lampa', 'la municipalidad', 'los vecinos'], [
       'Los domingos se prestan bicicletas a mayores de doce años.', 'Hay que dejar el DNI mientras dure el paseo.',
-    ]), 'Un domingo, Camila, de quince años, llega con su DNI.', 'A Camila le pueden prestar una bicicleta ese domingo.',
+    ]), 'Un domingo, Camila, de quince años, llega con su DNI.', 'A Camila le prestan una bicicleta ese domingo.',
     'es domingo, Camila pasa de los doce años y trae su DNI: cumple todo.', [
       ['nada', 'No se sabe: el cartel no nombra a Camila.', 'no hace falta que la nombre: Camila cumple el día, la edad y el DNI.'],
       ['ext', 'Camila quizá deje su DNI hasta el lunes.', 'el cartel pide el DNI mientras dure el paseo, no hasta el lunes.'],
@@ -511,13 +511,15 @@
   // «En el mundo» de la idea 1 (docs/teoria.md, 4k). Verificado (10 dic, búsqueda web: nota del Centro Internacional de
   // la Papa del 8 de marzo de 2017, «Indicators show potatoes can grow on Mars», y el estudio posterior en International
   // Journal of Astrobiology, 2017): el suelo se recogió en las Pampas de La Joya (Arequipa), el tubérculo se sembró en
+  // (auditoría, 10 dic: los tubérculos chicos salieron en la prueba de 2016 con esa tierra, fuera de la caja; en la caja,
+  // del 16 de febrero al 5 de marzo de 2017, la planta brotó y creció; ninguna fuente da tubérculos dentro de ella)
   // una caja sellada (CubeSat) que imitaba condiciones de Marte, en La Molina (Lima), y los resultados se presentaron
   // como preliminares: algunas variedades dieron tubérculos; el suelo era muy salino y se le agregó abono.
   const MUNDO_1 = {
     hecho: 'Papas peruanas en un «Marte» armado en Lima',
     parrafos: [
-      'En 2016, el Centro Internacional de la Papa, que tiene su sede en Lima, sembró papas en tierra traída de las Pampas de La Joya, en Arequipa: un desierto muy seco y salado. Las puso dentro de una caja cerrada que imitaba el aire y el frío de Marte.',
-      'Algunas de esas papas brotaron y llegaron a formar tubérculos dentro de la caja. El centro lo anunció en 2017 con cuidado: dijo que había «indicios» de que la papa podría crecer en Marte. La caja cumplía varias condiciones de ese planeta, no todas.',
+      'En 2016, el Centro Internacional de la Papa, que tiene su sede en Lima, trajo tierra de las Pampas de La Joya, en Arequipa: un desierto muy seco y salado. En febrero de 2017 sembró una papa en esa tierra, dentro de una caja cerrada que imitaba el aire y el frío de Marte.',
+      'La planta brotó y creció dentro de la caja. El centro lo anunció en marzo de 2017 con cuidado: habló de indicios de que la papa podría crecer en Marte, no de una prueba. La caja cumplía varias condiciones de ese planeta, no todas.',
     ],
     pregunta: {
       texto: 'Con ese experimento, ¿qué se puede decir de sembrar papas en Marte?',
@@ -639,7 +641,7 @@
   ]);
   const P2 = Q(PUENTE, 'Hoy el puente está abierto.', 'Hoy el río no ha crecido.',
     'con el río crecido, el puente estaría cerrado. Está abierto: entonces el río no creció.', [
-      ['nada', 'No se sabe si el río creció.', 'sí se sabe: con el río crecido, el puente estaría cerrado.'],
+      ['nada', 'No se sabe si creció.', 'sí se sabe: con el río crecido, el puente estaría cerrado.'],
       ['choca', 'El río creció, y el puente sigue abierto.', 'el cartel dice que, si el río crece, el puente se cierra.'],
       ['ext', 'El río crecerá hoy, y cerrarán el puente.', 'el cartel no dice cuándo va a crecer el río.'],
     ]);
@@ -659,7 +661,7 @@
     ]), 'Mayo terminó sin ninguna tardanza anotada.', 'El aula ganó su tarde de cine por puntualidad.',
     'se cumplió el mes sin tardanzas: la condición está, y el mural dice qué pasa entonces.', [
       ['nada', 'No se sabe si ganaron el premio.', 'se cumplió el mes sin tardanzas: el mural dice qué pasa entonces.'],
-      ['ext', 'El aula ganó también un paseo.', 'el mural ofrece una tarde de cine, nada más.'],
+      ['ext', 'El aula ganó también un paseo al campo por ser tan puntual.', 'el mural ofrece una tarde de cine, nada más.'],
       ['abs', 'El aula irá al cine todos los meses.', 'el premio es por cada mes sin tardanzas, y el caso habla de mayo.'],
       ['choca', 'El aula no gana la tarde de cine.', 'no hubo tardanzas en mayo: la condición se cumplió.'],
     ]), 'B'],
@@ -685,7 +687,7 @@
   const AHORA_2 = [
     Q(T('Lluvia en el recreo', ['mural', 'Mural del patio', 'el auxiliar', 'los alumnos'], [
       'Si llueve en el recreo, los alumnos se quedan en el coliseo.', 'El recreo empieza a las diez y media.',
-    ]), 'Hoy llueve fuerte a la hora del recreo.', 'Hoy pasan el recreo en el coliseo.',
+    ]), 'Hoy llueve fuerte a la hora del recreo.', 'Hoy los alumnos pasan el recreo en el coliseo.',
     'llueve en el recreo: la condición se cumple, y el mural dice qué pasa entonces.', [
       ['nada', 'No se sabe dónde pasan el recreo.', 'llueve en el recreo: la condición se cumple.'],
       ['ext', 'Hoy el recreo empieza a las diez.', 'el mural dice que empieza a las diez y media, con lluvia o sin ella.'],
@@ -771,7 +773,7 @@
     ]), 'Hoy llegaron treinta pacientes.', 'Hoy se abre el segundo consultorio.',
     'treinta son más de veinte: la condición se cumple, y el aviso dice qué pasa entonces.', [
       ['nada', 'No se sabe si se abre un segundo consultorio.', 'treinta son más de veinte: la condición se cumple.'],
-      ['ext', 'Hoy no atenderán por la tarde.', 'el aviso no dice hasta qué hora se atiende.'],
+      ['ext', 'Quizá hoy no atiendan por la tarde.', 'el aviso no dice hasta qué hora se atiende.'],
     ]),
     Q(T('Clase de natación', ['mensaje', 'Grupo de natación del club', 'el entrenador', ''], [
       'Si el agua está a menos de veinte grados, la clase se suspende.', 'También puedo suspenderla si hay tormenta.',
@@ -782,7 +784,7 @@
     ]),
     Q(T('Paseo al mirador', ['mural', 'Mural del aula de 5.º B', 'la tutora', 'los alumnos'], [
       'El paseo al mirador sale solo si se inscriben veinte alumnos.', 'Además, hace falta el permiso de la dirección.',
-    ]), 'Ya se inscribieron veintidós alumnos.', 'Todavía falta el permiso.',
+    ]), 'Ya se inscribieron veintidós alumnos.', 'Saldrá si también hay permiso de la dirección.',
     'los inscritos son un requisito, y está cumplido; el mural pide otro más, el permiso.', [
       ['basta', 'El paseo al mirador sale: ya se inscribieron veintidós.', 'los inscritos son un requisito; falta el permiso de la dirección.'],
       ['choca', 'El paseo se cancela por falta de inscritos.', 'hay veintidós inscritos, y se pedían veinte.'],
@@ -792,7 +794,7 @@
     ]), 'El timbre acaba de sonar tres veces seguidas.', 'Puede ser simulacro o reunión general.',
     'el mural da dos motivos para los tres timbres, y el caso no dice cuál es.', [
       ['inv', 'Es un simulacro.', 'tres timbres también anuncian reunión general: no señalan una sola cosa.'],
-      ['ext', 'Las clases terminaron por hoy.', 'el mural no dice que tres timbres terminen las clases.'],
+      ['ext', 'Quizá las clases terminaron por hoy.', 'el mural no dice que tres timbres terminen las clases.'],
     ]),
     Q(T('Bandera del muelle', ['cartel', 'Muelle de Capachica', 'los lancheros', 'los pasajeros'], [
       'Si hay viento fuerte, izamos la bandera roja.', 'Con bandera roja, las lanchas no salen.',
@@ -832,11 +834,11 @@
     ]),
     Q(T('Sirena del mercado', ['cartel', 'Mercado de Ayaviri', 'la administración', 'los vendedores'], [
       'Si hay un amago de incendio, suena la sirena.', 'Cada primer lunes, la sirena suena por prueba.',
-    ]), 'La sirena está sonando.', 'Puede ser un amago de incendio o la prueba del lunes.',
+    ]), 'La sirena está sonando.', 'Puede ser un amago o la prueba del lunes.',
     'el cartel da dos motivos para la sirena, y el caso no dice cuál es.', [
-      ['inv', 'Hay un amago de incendio en el mercado.', 'la sirena también suena por prueba: no señala una sola causa.'],
+      ['inv', 'Hay un amago de incendio en algún puesto del mercado.', 'la sirena también suena por prueba: no señala una sola causa.'],
       ['cer', 'Seguro es la prueba de los lunes.', 'el caso no dice que hoy sea primer lunes.'],
-      ['ext', 'Los bomberos llegarán en cinco minutos.', 'el cartel no habla de bomberos.'],
+      ['ext', 'Quizá los bomberos lleguen en cinco minutos.', 'el cartel no habla de bomberos.'],
       ['abs', 'Siempre que suena la sirena, hay un amago.', 'los primeros lunes suena por prueba.'],
     ]),
     Q(T('Luz verde del horno', ['cartel', 'Panadería del barrio', 'el panadero', 'los ayudantes'], [
@@ -922,14 +924,14 @@
 
   // ---------- Idea 3: qué queda en otro mundo (rehecha, etapa 16) ----------
   // Un mundo posible cambia una sola cosa del texto y deja lo demás como está. Cada oración se revisa aparte: la que
-  // el cambio niega, cambia; la que dependía solo de lo que cambió se queda sin apoyo (no se vuelve falsa); la que no
-  // depende, o tiene otra razón, sigue en pie.
+  // el cambio niega, cambia; la que dependía solo de lo que cambió se queda sin apoyo (no se vuelve falsa; si el texto
+  // cuenta o deja ver cómo era antes, vuelve lo de antes: auditoría, 10 dic); la que no depende, o tiene otra razón, sigue en pie.
   const I3 = {
     id: 'mundos-posibles', etq: 'Cambio', etq1: 'Conclusión', preg: 'Con ese cambio, ¿qué se puede decir?',
     juzga: 'Con ese cambio, ¿vale esta conclusión? ¿Por qué?',
     si: 'es lo que queda en pie con ese cambio', vozAhora: 'Otro texto y un cambio. ¿Qué dependía de eso?',
     pide: 'Piden imaginar un solo cambio en lo que cuenta el texto y decir qué pasa con lo demás.',
-    reglaCorta: 'Se cambia una sola cosa. Lo que el cambio niega, cambia; lo que dependía solo de eso se queda sin apoyo; lo que no depende, o tiene otra razón, sigue igual.',
+    reglaCorta: 'Se cambia una sola cosa. Lo que el cambio niega, cambia; lo que dependía solo de eso se queda sin apoyo (o vuelve a lo de antes, si el texto lo cuenta); lo que no depende, o tiene otra razón, sigue igual.',
     datos: ['Mundo posible: situación imaginada en la que cambia una cosa del texto.', 'Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que».'],
   };
 
@@ -977,7 +979,7 @@
     'Además, llovió casi todos los domingos.',
     'Por las dos cosas, llegaron menos compradores.',
   ]);
-  const P3 = Q(DOMINGOS, 'El pasaje no subió.', 'Igual pudieron llegar menos.',
+  const P3 = Q(DOMINGOS, 'El pasaje no subió.', 'Igual podrían haber llegado menos compradores.',
     'el cambio quita una de las dos razones; la lluvia de los domingos queda en el texto.', [
       ['neg', 'Habrían llegado los mismos compradores de antes.', 'el pasaje era una de dos razones; la lluvia sigue en el texto.'],
       ['mas', 'Tampoco habría llovido los domingos.', 'el cambio toca el pasaje; la lluvia queda como está.'],
@@ -1001,7 +1003,7 @@
       ['neg', 'El equipo no habría pasado a la final.', 'queda la otra razón: los tres entrenamientos por semana.'],
       ['mas', 'El equipo habría entrenado una vez por semana.', 'el cambio toca a la entrenadora; los entrenamientos quedan como están.'],
       ['cer', 'El equipo habría llegado a la final de todas maneras.', 'con una razón menos, el mural tampoco permite darlo por seguro.'],
-      ['ext', 'La entrenadora habría ido a otro colegio.', 'el mural no dice nada de eso.'],
+      ['ext', 'Quizá la entrenadora habría ido a otro colegio.', 'el mural no dice nada de eso.'],
     ]), 'E'],
     [Q(T('Mudanza del mercado', ['cartel', 'Entrada del mercado nuevo', 'la administración', 'los compradores'], [
       'En enero, el mercado se mudó a la avenida Circunvalación.', 'Por la mudanza, ahora hay estacionamiento.', 'Los puestos atienden de seis a tres, como en el local viejo.',
@@ -1045,7 +1047,7 @@
     'el cambio quita una de las dos razones; la lluvia a tiempo queda en el texto.', [
       ['neg', 'Habría cosechado lo mismo que otros años.', 'queda la lluvia a tiempo como razón.'],
       ['mas', 'No habría llovido a tiempo.', 'la lluvia no depende de la semilla.'],
-      ['ext', 'No habría sembrado habas ese año.', 'el cuaderno no dice eso.'],
+      ['ext', 'Quizá no habría sembrado habas ese año.', 'el cuaderno no dice eso.'],
     ]),
     Q(T('Profesor nuevo', ['mensaje', 'Grupo de 4.º B', 'la delegada', ''], [
       'Desde mayo tenemos profesor nuevo de Matemática.', 'Con él, ahora hay práctica cada viernes.', 'El curso sigue siendo a primera hora.',
@@ -1053,7 +1055,7 @@
     'la hora del curso «sigue siendo» la misma: no cambió con el profesor.', [
       ['mas', 'El curso pasaría a la última hora.', 'la hora no cambió con el profesor.'],
       ['con', 'Igual habría práctica cada viernes.', 'la práctica llegó con el profesor nuevo.'],
-      ['ext', 'El profesor anterior tomaría examen cada lunes.', 'el mensaje no dice qué hacía el anterior.'],
+      ['ext', 'Quizá el profesor anterior tomaría examen cada lunes.', 'el mensaje no dice qué hacía el anterior.'],
     ]),
     Q(T('El semáforo', ['mural', 'Periódico mural del barrio', 'un vecino', 'los vecinos'], [
       'En marzo pusieron un semáforo en la esquina del colegio.', 'Desde entonces, los carros paran y los niños cruzan tranquilos.', 'El colegio sigue entrando a las ocho.',
@@ -1145,16 +1147,16 @@
   const L3_3 = [
     Q(T('La represa', ['folleto', 'Folleto de la junta de regantes de Cabanillas', 'la junta de regantes', 'los agricultores'], [
       'Desde que se construyó la represa, hay riego en los meses secos.', 'Por eso, ahora se cosecha dos veces al año.', 'La helada de junio sigue dañando los cultivos.',
-    ]), 'La represa no se construyó.', 'No habría ese riego de la represa en los meses secos.',
+    ]), 'La represa no se construyó.', 'No habría riego en los meses secos.',
     'el riego de los meses secos llegó con la represa: sin ella, no hay de dónde sacarlo.', [
       ['con', 'Igual se cosecha dos veces al año.', 'la segunda cosecha llegó con el riego de la represa.'],
       ['mas', 'La helada de junio dejaría de dañar los cultivos.', 'la helada no depende de la represa: sigue igual.'],
-      ['ext', 'Los agricultores se habrían ido a la ciudad.', 'el folleto no dice nada de irse.'],
+      ['ext', 'Quizá los agricultores se habrían ido a la ciudad.', 'el folleto no dice nada de irse.'],
       ['abs', 'No habría nunca ninguna cosecha.', 'el folleto habla de dos cosechas con represa; sin ella, no dice que no haya ninguna.'],
     ]),
     Q(T('Menos truchas', ['mural', 'Mural de la asociación de pescadores', 'la asociación', 'los socios'], [
       'Este año entró menos agua a la laguna.', 'Además, se pescó en los meses de veda.', 'Por ambas razones hay menos truchas.',
-    ]), 'Se respetó la veda.', 'Igual podría haber menos truchas por la falta de agua.',
+    ]), 'Se respetó la veda.', 'Por la falta de agua, podría haber menos truchas.',
     'el cambio quita una de las dos razones; queda la otra: entró menos agua.', [
       ['neg', 'Habría tantas truchas como en años pasados.', 'queda la otra razón: entró menos agua a la laguna.'],
       ['mas', 'Este año habría entrado más agua a la laguna.', 'el agua no depende de la veda.'],
@@ -1168,7 +1170,7 @@
       ['con', 'Igual cosería diez mochilas al día.', 'las diez mochilas llegaron con la máquina.'],
       ['mas', 'Ya no habría feria los lunes.', 'la feria no depende del préstamo.'],
       ['abs', 'No cosería ninguna mochila.', 'antes de la máquina ya cosía tres al día.'],
-      ['ext', 'Habría pedido el préstamo en otro banco.', 'el cuaderno no dice qué habría hecho.'],
+      ['ext', 'Quizá habría pedido el préstamo en otro banco.', 'el cuaderno no dice qué habría hecho.'],
     ]),
     Q(T('El timbre malogrado', ['mural', 'Periódico mural del colegio', 'un alumno de 3.º', 'los alumnos'], [
       'El timbre automático se malogró el lunes.', 'Por eso, esa semana el auxiliar tocó la campana a mano.', 'Los recreos duraron lo mismo que cualquier semana.',
@@ -1243,14 +1245,14 @@
           ecuacion: [cubre('2'), ': sigue'] },
         { estado: { marcas: { s1: 'o', s2: 'i', s3: 'i', frase: 'f' }, fondo: true, nuevo: ['s3'] }, texto: 'La 3 tenía dos razones. Perdió una, el pasaje, y le queda la otra, la lluvia. Por eso todavía pudieron llegar menos compradores.',
           ecuacion: [prop('sin 1'), ' + ', cubre('con 2'), ' →\u00a0', justo('la 3 todavía tiene apoyo')] },
-        { estado: { marcas: { s1: 'o', s2: 'i', s3: 'i', frase: 'f' }, fondo: true }, texto: 'Con el pasaje como única razón, la 3 se habría quedado sin apoyo. Quedarse sin apoyo no es volverse falsa: tampoco se podría asegurar lo contrario.',
-          ecuacion: ['sin apoyo', ' no es ', prop('lo contrario')] },
+        { estado: { marcas: { s1: 'o', s2: 'i', s3: 'i', frase: 'f' }, fondo: true }, texto: 'Si el pasaje hubiera sido la única razón, la 3 se habría quedado sin apoyo: ya no se podría afirmar que llegaron menos. Con la lluvia, todavía se puede.',
+          ecuacion: [prop('sin su única razón'), ' →\u00a0', 'sin apoyo'] },
       ],
     },
     regla: {
-      texto: 'Un mundo posible cambia una sola cosa del texto y deja lo demás como está. Después se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de lo que cambió se queda sin apoyo: ya no se puede afirmar, pero tampoco lo contrario. La que no depende del cambio, o tiene otra razón, sigue en pie.',
+      texto: 'Un mundo posible cambia una sola cosa del texto y deja lo demás como está. Después se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de lo que cambió se queda sin apoyo: ya no se puede afirmar. Si el texto cuenta o deja ver cómo era antes, vuelve lo de antes; si no, tampoco se puede afirmar lo contrario. La que no depende del cambio, o tiene otra razón, sigue en pie.',
       ecuacion: [prop('un cambio'), ' →\u00a0', 'cada oración', ' →\u00a0', justo('cambia, sin apoyo o sigue')],
-      voz: 'Quitar una causa no prueba lo contrario del efecto.',
+      voz: 'Sin su única razón, vuelve lo de antes, si el texto lo cuenta.',
       condicion: 'cambia solo lo que la pregunta dice, y el texto muestra de qué depende cada oración con «por eso», «gracias a» o «desde que».',
       dibujo: fig(figTx(DOMINGOS, 's', casoDe(I3, P3)), { marcas: { s1: 'o', s2: 'i', s3: 'i', frase: 'f' }, fondo: true }),
     },
@@ -1311,7 +1313,7 @@
     'Cuando pasa de una hora, el alumno llega cansado al día siguiente.',
     'Por eso dejo tareas breves.',
   ]);
-  const P4 = Q(TAREAS, 'El colegio abre un curso de Robótica y le pregunta por las tareas.', 'Que Robótica deje tareas cortas.',
+  const P4 = Q(TAREAS, 'El colegio abre un curso de Robótica y le pregunta por las tareas.', 'Que en Robótica también se dejen tareas cortas.',
     'su razón vale igual para el curso nuevo: la tarea corta ayuda a repasar, y la larga cansa.', [
       ['abs', 'Que en Robótica nunca se deje tarea.', 'el profesor defiende la tarea corta: no pide quitarla.'],
       ['choca', 'Que Robótica deje tareas largas, de varias horas.', 'para él, la tarea de más de una hora cansa.'],
@@ -1479,7 +1481,7 @@
   const L3_4 = [
     Q(T('Grupos pequeños', ['mural', 'Periódico mural del colegio', 'una profesora de Ciencias', 'los profesores'], [
       'En un grupo de tres, cada alumno trabaja y opina.', 'En uno de siete, dos trabajan y cinco miran.', 'Por eso armo grupos pequeños.',
-    ]), 'Para la feria de ciencias, proponen un equipo de quince alumnos por aula.', 'Que el aula se divida en varios equipos pequeños.',
+    ]), 'Para la feria de ciencias, proponen un equipo de quince alumnos por aula.', 'Que el aula forme varios equipos pequeños.',
     'para ella, en un grupo grande pocos trabajan; por eso arma grupos pequeños.', [
       ['choca', 'Que el equipo de quince está bien.', 'para ella, en un grupo grande pocos trabajan y el resto mira.'],
       ['abs', 'Que cada alumno trabaje siempre solo.', 'ella defiende el grupo pequeño, no el trabajo a solas.'],
@@ -1531,7 +1533,7 @@
   const MUNDO_4 = {
     hecho: 'Una regla de 1993 y un correo que no nombra',
     parrafos: [
-      'La Constitución del Perú, de 1993, protege el secreto de «las comunicaciones y documentos privados» de cada persona. Habla así, en general: no nombra el correo electrónico ni los chats.',
+      'La Constitución del Perú, de 1993, dice que toda persona tiene derecho «al secreto y a la inviolabilidad de sus comunicaciones y documentos privados». Habla así, en general: no nombra el correo electrónico ni los chats.',
       'En 2004, el Tribunal Constitucional tuvo que decidir si esa protección alcanzaba al correo electrónico de un trabajador. Dijo que sí: es una comunicación privada, y abrirla necesita la orden de un juez.',
     ],
     pregunta: {

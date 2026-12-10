@@ -84,7 +84,7 @@ const REHACER = {
     : /electrones/.test(t) ? { c: n[0] * n[1] / e, 'sin-t': n[0] / e, carga: n[0] * n[1], 'por-e': n[0] * n[1] * e }
       : { c: n[1] / (n[0] * 1e-6), mm2: n[1] / n[0], por: n[1] * n[0] * 1e-6, mil: n[1] / (n[0] * 1e-3) }),
   'ohm-resistividad': (t, n) => (/mA/.test(t) ? { c: n[1] / (n[0] / 1000), ma: n[1] / n[0], por: n[1] * n[0] / 1000, inv: n[0] / 1000 / n[1] }
-    : /nicromo/.test(t) ? { c: rhoNi * n[0] / (n[1] * 1e-6), mm2: rhoNi * n[0] / n[1], inv: rhoNi * 1e6 * n[1] / n[0], mil: rhoNi * n[0] / (n[1] * 1e-3) }
+    : /nicromo/.test(t) ? { c: rhoNi * n[0] / (n[1] * 1e-6), mm2: rhoNi * n[0] / n[1], inv: rhoNi * n[1] * 1e-6 / n[0], mil: rhoNi * n[0] / (n[1] * 1e-3) }
       : (() => { const [a, b] = [...t.matchAll(/el (doble|triple|cuádruple)/g)].map(m => VEZ[m[1]]); return { c: n[0] * a / b ** 2, diam: n[0] * a / b, inv: n[0] * b * b / a, todo: n[0] * a * b * b }; })()),
   'serie-paralelo': (t, n) => (/en serie, se conectan/.test(t) ? { c: n[2] * n[1] / (n[0] + n[1]), mitad: n[2] / 2, otra: n[2] * n[0] / (n[0] + n[1]), todo: n[2] }
     : /en paralelo, se conectan/.test(t) ? { c: n[2] / n[0] + n[2] / n[1], serie: n[2] / (n[0] + n[1]), una: n[2] / n[0], por: n[2] * par(n[0], n[1]) }
@@ -228,4 +228,34 @@ test('laboratorio: la lectura de la mesa sale de las reglas por otro camino (24 
   assert.ok(m.invitaciones[1].logrado({ c: 1, n: 3, p: 3 }) && m.invitaciones[1].logrado({ c: 2, n: 3, p: 1 }));
   assert.ok(m.invitaciones[2].logrado({ c: 1, n: 3, p: 2 }, [{ c: 2, n: 3, p: 2 }, { c: 1, n: 3, p: 2 }]));
   assert.ok(!m.invitaciones[2].logrado({ c: 1, n: 2, p: 2 }, [{ c: 2, n: 2, p: 2 }, { c: 1, n: 2, p: 2 }]));
+});
+
+// Auditoría (10 dic): las cinco alternativas de los 30 ejemplos de nivel 3, rehechas aparte desde el enunciado y en su
+// orden (null: alternativas que son frases). Con la versión anterior fallaban «0,022 A» (Ohm, 11: con 1 mm² = 10⁻³ m²
+// salen 22 000 A) y «unos 262 °C» / «unos 242 °C» (Ohm, 14: ninguna salía del error que decía su explicación).
+const ALTERNATIVAS = {
+  'no-se-gasta': [[0.8 / e, 80 * e, 80 / e, 80, 112 / e], [10, 2 * 6, 2 * 4, 2 * 2 / 2, 10 / 2],
+    [3e8 * 1000, 3.4 / (nCu * e) * 1000, 3.4 / (nCu * e * 1e-6), 3.4 / (nCu * e * 1e-9) * 1000, 3.4 / (nCu * e * 1e-6) * 1000],
+    [4e-6 / 50 * 1000, 50 * 4e-6 * 1000, 50 * 4e-6 * 2 * Math.PI * 1000, 50 * 4e-3 * 1000, 4e-6 * 1000], null],
+  'ohm-resistividad': [[220 / (rhoNi * 5 / 0.55e-6), 220 * 10, 10, 220 / (rhoNi * 5 / 0.55e-3), 220 / (rhoNi * 5 / 0.55)],
+    [12 * 2 / 2, 12 * 2, 12 * 2 * 2, 12 / 4, 12 * 2 / 4], [0.85 / rhoCu, 0.85e-6 / rhoCu, rhoCu / 0.85e-6, 0.85e-3 / rhoCu, 0.85 * rhoCu * 1e-6],
+    [(59 / 50 - 1) / 0.0045, 59 / 50 / 0.0045 + 20, 9 / 0.0045, 20 + (59 / 50 - 1) / 0.0045, 20 - (59 / 50 - 1) / 0.0045], [16, 32, 64, 8, 4]],
+  'serie-paralelo': (() => { const It = 18 / (3 + par(6, 3)); return [[It, It * 2 / 3, It / 2, 18 / 6, It * 2 / 6], [100, 10, 50, 1000, 20],
+    [12 / 12, 0, 12 / 24, 12 / 6, 12 / 3], [12 / 11, 12 / 2, 12 / 2 + 12 / 3 + 12 / 6, 1, 12 / 3], [18 / 1.2, 30 / 1.2, 10 * 12 / 18, 18 * 1.2, 18]]; })(),
+  'fem-y-medidores': [[11, 12, 10, 11 - 5, 21], [9, 9 / 10, 81, 9 / 9, 90], [10, 8, 2, 0.5, 4], [9, 0, 9 / 6, 4.5, 54],
+    [4.5, 4.5 / 8 * 7.5, 0.5 * 1.5, 0.5, 3.75]],
+  'kirchhoff': [[24 / 7, 16 / 5, 24 / 3, dosMallas(16, 2, 8, 2, 3).i3, dosMallas(16, 2, 8, 2, 3).i1], [9, 6, 3, 12, 15],
+    [1.5 / 7.5, 4.5 / 7.5, 0, 1.5 / 6, 3 / 7.5], [12 / 2.5, 6 / 2.5, 6 / 3.5, 12 / 3, dosMallas(6, 1, 6, 1, 2.5).i3], null],
+  'potencia-joule': [[500, 1000, 2000, 250, 125], [250, 500, 1000, 2000, 4000],
+    [4180 * 100 / 2000, 4.18 * 80 / 2000, 4180 * 20 / 2000, 4180 * 80, 4180 * 80 / 2000], [9, 3, 72, 900, Math.sqrt(8 / 72)], [200, 100, 25, 50, 400]],
+};
+test('nivel 3: las cinco alternativas de cada ejemplo, rehechas aparte desde el enunciado', () => {
+  for (const id of IDS) ALTERNATIVAS[id].forEach((esp, k) => {
+    if (!esp) return;
+    const ej = idea(id).ejemplos[10 + k];
+    ej.alternativas.forEach((a, j) => {
+      const t = plano(a), v = numero(t);
+      assert.ok(/^unos /.test(t) ? redondeo(t, esp[j]) : cerca(v, esp[j]), `${id} ejemplo ${11 + k}, alternativa ${'ABCDE'[j]}: se lee «${t}» y sale ${esp[j]}`);
+    });
+  });
 });

@@ -68,7 +68,7 @@ Ninguna.
 | B5 | Cuentas | `comprobar('ejemplos de la idea 6')` y su comentario | Comprobaba 60 g + 40 g (0,890) cuando el ejemplo ya es 80 g + 20 g (0,920). | Actualizado. |
 | B6 | Prueba del curso | mz-02, forma B | Trigo de S/ 5 y S/ 9 con meta S/ 8: los mismos precios y la misma meta que el ejemplo 6 de la idea 3. | Cebada de S/ 4 y S/ 9, meta S/ 7, 50 kg (20 kg; 30, 25 y 3 los errores). |
 | B7 | Historia | `historia.texto` | «un objeto junta materiales de masas distintas» es vago. | El cubo de jade y piedra (MacTutor). |
-| B8 | Práctica | `papel.json` | 8 problemas: 3 de retirar y reponer, ninguno de la idea 5 (venta); la A es la correcta 3 de 8. Lo arma `papel-generador.js` con semillas fijas. | Queda: hace falta que el generador del papel reparta por idea (herramienta común). |
+| B8 | Práctica | `papel.json` | 8 problemas: 3 de retirar y reponer, ninguno de la idea 5 (venta); la A es la correcta 3 de 8. Lo arma `papel-generador.js` con semillas fijas. | Resuelto en la ronda del lector: semillas elegidas por idea, con `origen` propio. |
 | B9 | Datos | Ejemplo 1.10 «Diez veces más de cada uno» | La respuesta (S/ 12) está en el enunciado. Es a propósito: la idea es que el tamaño no cambia el precio. | Queda; se anota. |
 | B10 | Dibujo | Ejemplos 3.6 y 3.8 | La figura trae las restas del aspa hechas («9 − 8 = 1»), un paso del resuelto. No trae la respuesta. | Queda (es el planteamiento del aspa). |
 
@@ -106,6 +106,8 @@ Todas con prueba que falla con la versión del constructor (comprobado con una c
 - **M6:** 458 «S/ » con espacio duro; dos pruebas de la unidad ajustadas. Prueba «auditor M6».
 - **B1–B7:** hechos como dice la tabla. B6 en `catalogo/pruebas/aritmetica.json` (solo el bloque mz-02);
   `pruebas.test.js` en verde (la primera versión de B daba 3 kg, que copiaba un número del enunciado y la prueba lo marcó).
-- **Quedan:** B8 (papel, herramienta común), B9 y B10 (a propósito).
+- **Quedan:** B9 y B10 (a propósito). B8 se resolvió en la ronda del lector.
 - Después: validador con `calidad: 2` y 200 semillas, limpio; `verif.js`, 2400 de 2400; pruebas de la unidad, la
   pieza, el generador y la prueba del curso en verde.
+- Lector en frío, ronda 1: corregido todo lo que marcó (ver `rutinas/frio/aritmetica.mezclas-y-aleaciones.md`,
+  «Correcciones de la ronda 1»), y el papel ya trae un problema por idea con las letras repartidas (B8 resuelto).

@@ -406,7 +406,7 @@
   const REGLA1_FIG = poste({ PO: undefined, pts: [{ id: 'A', pos: [2.5, 0.9], esc: true, lado: -50 }],
     alt: 'Una recta PO perpendicular a un plano y un punto A del plano: el triángulo POA tiene su ángulo recto en O.' });
 
-  // Ejemplos de la idea 1. Cuentas rehechas aparte (cuentas.py): 8-6-10, 5-12-13, 8-15-17, 12-5-13 y 12-9-15, 9-12-15,
+  // Ejemplos de la idea 1. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): 8-6-10, 5-12-13, 8-15-17, 12-5-13 y 12-9-15, 9-12-15,
   // 24-7-25, 6-8-10 y 6-4,5-7,5, 12-16-20 y 12-5-13; el cuadrado de lado 6√2 (diagonal 12), 9-40-41, el circuncentro del
   // 6-8-10 (radio 5), el equilátero de lado 6√3 (circunradio 6) y el rectángulo 6 × 8 (media diagonal 5).
   const EJ1 = [
@@ -703,7 +703,7 @@
   const viga = (th, giro) => proy(th, { fija: true, giro, lA: 'A', lB: 'B', alt: `Una viga AB de 10 m apoyada en el piso por A, a ${th}° del piso; su sombra AB′ y la altura BB′ de su punta.` });
   const sombraDe = th => 10 * Math.cos(U.rad(th)), altoDe = th => 10 * Math.sin(U.rad(th));
   const ap2 = x => `${casi(Math.round(x * 100) / 100, x, 1e-7) ? '=' : '≈'} ${f(x)} m`;
-  // Ejemplos de la idea 2. Cuentas rehechas aparte (cuentas.py): triángulos 30-60 (k, k√3, 2k), 45-45 (k, k, k√2) y
+  // Ejemplos de la idea 2. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): triángulos 30-60 (k, k√3, 2k), 45-45 (k, k, k√2) y
   // 37-53 (3k, 4k, 5k); 13-12-5, 25-24-7, 17-15-8, 10-8-6 y 20-16-12.
   const EJ2 = [
     { nivel: 1, titulo: 'La sombra de una viga',
@@ -968,7 +968,7 @@
   const largoPX = t => Math.hypot(H3, D3, t), angPX = t => U.grados(Math.acos(Math.abs(t) / largoPX(t)));
   const focoJ = t => tres(H3, D3, { t, B: false, alt: `Un foco P a 4 m de altura, con su pie A a 3 m del borde ℓ de la pista; X es un punto del borde y PX mide ${f(largoPX(t))} m.` });
   const tresEj = (PA, AB, PB, alt) => fig(tres(4, 5, { PA, AB, PB, alt }));
-  // Ejemplos de la idea 3. Cuentas rehechas aparte (cuentas.py): 4-3-5, 12-5-13, 15-8-17, 24-7-25, 12-9-15, 12-16-20,
+  // Ejemplos de la idea 3. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): 4-3-5, 12-5-13, 15-8-17, 24-7-25, 12-9-15, 12-16-20,
   // 6-8-10; el triángulo rectángulo 6-8-10 (altura 4,8), el equilátero de lado 6 (altura 3√3) y el rombo de diagonales 12 y 16.
   const EJ3 = [
     { nivel: 1, titulo: 'Del foco al borde',
@@ -1231,7 +1231,7 @@
   const entreTrazos = (al, s) => { const c = Math.cos(U.rad(s)) ** 2 * Math.cos(U.rad(al)) + Math.sin(U.rad(s)) ** 2; return U.grados(Math.acos(Math.max(-1, Math.min(1, c)))); };
   const laptop = (al, s) => diedro(al, { s, H: false, lP: null, lO: 'O', ang: `${f(entreTrazos(al, s), 0)}°`, alt: `Una laptop abierta ${al}°; desde un punto O de la bisagra salen dos trazos, uno por el teclado y otro por la pantalla, inclinados ${s}° respecto de la perpendicular a la bisagra: forman ${f(entreTrazos(al, s), 0)}°.` });
   const dieEj = (al, o) => fig(diedro(al, o));
-  // Ejemplos de la idea 4. Cuentas rehechas aparte (cuentas.py): triángulos notables en la sección perpendicular a la
+  // Ejemplos de la idea 4. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): triángulos notables en la sección perpendicular a la
   // arista (30-60, 45-45, 37-53), 5-12-13 y 8-15-17; el ángulo entre dos diagonales de caras vecinas a 90° (60°).
   const EJ4 = [
     { nivel: 1, titulo: 'La tapa a 30°',
@@ -1485,7 +1485,7 @@
   const V1 = vert();
   const cuboEj = (o) => fig(caja(o));
   const NAR = { color: 'o' }, TUR = { color: 'i' };
-  // Ejemplos de la idea 5. Cuentas rehechas aparte (cuentas.py, con coordenadas): en el cubo ABCD-EFGH de arista a, AE y
+  // Ejemplos de la idea 5. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): en el cubo ABCD-EFGH de arista a, AE y
   // BC a distancia a; AE y BD a a√2/2; AC y FH a distancia a y 90°; AB y EG a 45°; AC y BG... (60°); AF y CH a 90°.
   const EJ5 = [
     { nivel: 1, titulo: '¿Paralelas, secantes o cruzadas?',
@@ -1606,7 +1606,7 @@
     },
     fuente: 'OACI, Anexo 2 (Reglamento del aire), tabla de niveles de crucero: separación vertical mínima de 1 000 pies.',
   };
-  // Casos del cubo: dos rectas, su ángulo y su distancia como [coeficiente, raíz] por la arista (cuentas.py los comprueba
+  // Casos del cubo: dos rectas, su ángulo y su distancia como [coeficiente, raíz] por la arista (geometria-del-espacio.test.js los comprueba
   // con coordenadas).
   const PARES5 = [
     { r: 'AB', s: 'CG', ang: 90, d: [1, 1], que: 'las aristas AB y CG' },
@@ -1748,7 +1748,7 @@
   const rincon = c => triDes(CA, CB, c, { alt: `Tres caras de cartulina, de ${CA}°, ${CB}° y ${c}°, abiertas sobre la mesa alrededor del vértice O: suman ${CA + CB + c}°.` });
   const diceTri = c => { const s = CA + CB + c; return s > 360 ? `suman ${s}°: sobra cartulina, no cierra` : s === 360 ? 'suman 360°: queda plano, no cierra' : c + CB <= CA ? `${CB}° + ${c}° no pasa de ${CA}°: no cierra` : `suman ${s}°: cierra en punta`; };
   const D_TRI = [D_TRI1, D_TRI2];
-  // Ejemplos de la idea 6. Cuentas rehechas aparte (cuentas.py, por fuerza bruta sobre los enteros): rangos de la tercera
+  // Ejemplos de la idea 6. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): rangos de la tercera
   // cara, conteos de valores enteros y máximos.
   const EJ6 = [
     { nivel: 1, titulo: '¿Cierra este rincón?',

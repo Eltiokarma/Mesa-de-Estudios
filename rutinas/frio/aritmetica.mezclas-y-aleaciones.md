@@ -126,3 +126,36 @@ De Lee solo veo la tarjeta 1/3; de Mira, el paso 1; de «Así se resuelve», el 
 - Tarjeta 14: «Merma» solo en el título, subrayado, sin usarse en el texto.
 - Tarjeta 16: la «cadena» está dibujada como anillo con piedra.
 - Tarjeta 18: la incógnita se llama x, cuando en 07 y 09 se llamaba C₂.
+
+## Correcciones de la ronda 1
+
+10 dic 2026, auditor. Cada arreglo tiene su prueba en `contenido/teoria/aritmetica/mezclas-y-aleaciones.test.js`
+(«lector: …») o en `nucleo/kit/piezas/arit-mezcla.test.js`, y la prueba falla con la versión que miró el lector. Las
+capturas que vio el lector son anteriores también a la auditoría (`rutinas/auditoria/aritmetica.mezclas-y-aleaciones.md`,
+«Correcciones»): la Predice de la idea 3 ya es con quinua de S/ 9 y S/ 15, y «S/» va pegado a su número.
+
+| Lo que trabó | Qué se hizo |
+|---|---|
+| Concentración: jarra de zumo y de agua del mismo gris | La pieza tiene `tono` (lo oscuro del relleno). Zumo oscuro, agua casi blanca y el refresco en medio, según su concentración; el líquido sube con los litros (`nivel`, de la auditoría). Vale para todo recipiente titulado «Zumo» o «Agua» (Predice de la idea 5 y ejemplos). |
+| Aspa, Lee: «le sobra» más abajo que «le falta» | En la recta, los rótulos de los tramos van en el mismo renglón cuando caben en su tramo; solo se escalonan si no caben. |
+| Precio medio, regla: P sin presentar | La regla dice «su cantidad (C₁, C₂) por su precio por unidad (P₁, P₂)». |
+| Retirar y reponer, Lee: el bidón parece maleta; la flecha de «Lo que entra» apunta a la jarra | El bidón se redibujó como botellón con cuello, tapa y caño, sin patas. El dibujo va en orden: el agua entra → el bidón → el refresco que se saca. |
+| Venta, Predice; tarjetas 05 y 13: «Refresco» y «Juntos» como maleta | El mismo bidón nuevo. |
+| Venta, Juega: precio y ganancia del mismo turquesa | La ganancia (%) va en tinta: control, lectura, figura, Lee y las ecuaciones de la idea 5 (`p`). El turquesa queda para el precio por unidad. **Decidido por la sesión, Gerson revisa después.** |
+| Venta, Ahora tú: Luma pregunta por «cada kilo» en un problema de litros | «Primero: ¿cuánto te costó cada kilo o cada litro que vendes?». |
+| Aleaciones: lingote de oro y de cobre del mismo gris | Oro oscuro y cobre claro (juego, Lee y figuras). |
+| Tarjeta 06: A usa el 30 % antes de que B lo explique | El orden de la explicación cambia: primero B (6 L de zumo en 20 L, el 30 %) y después A, que promedia ese 30 %. |
+| Tarjeta 08: el aspa no dice cuál es el agua; «30 L» parece del concentrado | Arriba dice «agua 0 %», el pie dice «30 L de refresco en total» y una nota: «abajo, el concentrado al 60 %». |
+| Tarjetas 10 y 11: la segunda tira ya muestra el resultado | Queda solo la tira de antes; la segunda línea es una nota con la pregunta («¿a qué %?», «¿cuánto zumo?»). |
+| Tarjeta 11: 64/80 sin decir de dónde sale | El resuelto dice «De los 80 L quedan 64 L» y la ecuación empieza por 80 − 16 = 64. |
+| Tarjeta 14: «merma» solo en el título | El resuelto dice «Los 5 kg que se pierden son la merma». |
+| Tarjeta 16: la cadena dibujada como anillo | Ícono nuevo de cadena (tres eslabones). |
+| Tarjeta 18: la incógnita es x y en 07 y 09 era C₂ | C₂ en el ejemplo y en el generador de la idea 6 (agregar oro puro). Se deja la x donde se resuelve una ecuación (idea 2). |
+
+**Además (lo pidió la sesión):** `plantillas/mezclas-y-aleaciones/papel.json` trae ahora un problema por idea, con
+dos más de aspa y de venta, y las letras correctas B, D, A, C, E, B, D, A. Se armó con el mismo generador y el mismo
+formato que `herramientas/papel-generador.js`, con otras semillas, y lleva su propio `origen`, así que la herramienta no
+lo vuelve a generar. Los 8 se rehicieron a mano: todos cuadran.
+
+**Lo que el lector anotó y no se cambió:** en la tarjeta 04 el dato «Parte pura = concentración ÷ 100 × total» obliga a
+despejar. Es a propósito (criterio, no memoria); el lector mismo lo da por bueno.

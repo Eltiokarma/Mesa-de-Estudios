@@ -37,7 +37,8 @@
   else root.Teoria.unidad(def);
 })(typeof self !== 'undefined' ? self : this, function (Kit) {
   'use strict';
-  const f = (n, d = 2) => Kit.formatear(n, d);
+  // Cuatro cifras van juntas (2000 W, como en los ejemplos escritos a mano); desde cinco, con espacio (18 000 C).
+  const f = (n, d = 2) => Kit.formatear(n, d).replace(/^([−-]?\d)[\s\u00a0\u202f](\d{3})(?=,|$)/, '$1$2');
   function azar(sm) {
     let q = (sm * 2654435761 + 12345) >>> 0;
     const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -369,7 +370,7 @@
         { estado: { paso: 2 }, texto: 'Así se dibuja en los exámenes. Por acuerdo, la corriente se dibuja saliendo del polo positivo de la pila. Los electrones, que son negativos, avanzan al revés.' },
         { estado: { paso: 3 }, texto: 'Una corriente de 0,6 A son 0,6 C cada segundo. En 30 s, la carga que pasa es la corriente por el tiempo.', ecuacion: ['Q = ', II, ' · t = 0,6 · 30 = 18 C'] },
         { estado: { paso: 4 }, texto: 'Cada electrón lleva una carga muy chica, e, de 1,6 × 10⁻¹⁹ C. Para juntar 18 C hacen falta muchísimos.', ecuacion: ['N = ', frac('Q', 'e'), ' = ', frac('18', ['1,6 × ', diez('−19')]), ' ≈ 1,1 × ', diez('20'), ' electrones'] },
-        { estado: { paso: 5 }, texto: 'Son tantos que avanzan lentísimo: es su rapidez de deriva. El foco enciende al instante porque todos los electrones del circuito arrancan a la vez.', ecuacion: [VD, ' = ', frac(II, 'n · e · A'), ' ≈ 0,044 mm/s'] },
+        { estado: { paso: 5 }, texto: 'La corriente repartida en el área del corte, A, es la densidad de corriente, J. Hay n electrones libres en cada metro cúbico de cobre: son tantos que avanzan lentísimo, con su rapidez de deriva. El foco enciende al instante porque todos arrancan a la vez.', ecuacion: ['J = ', frac(II, 'A'), SEP, VD, ' = ', frac(II, 'n · e · A'), ' ≈ 0,044 mm/s'] },
       ],
     },
     regla: {
@@ -572,12 +573,12 @@
       respuesta: [RR, ' = ', pR('15 Ω')] },
     { nivel: 3, titulo: 'La hornilla de nicromo',
       enunciado: ['La resistencia de una hornilla es un alambre de nicromo de 5 m de largo y 0,55 mm² de área de corte. ¿Qué corriente pasa por ella cuando se conecta a 220 V?'],
-      alternativas: ['22 A', '2200 A', '10 A', '0,022 A', '2,2 × 10⁷ A'],
+      alternativas: ['22 A', '2200 A', '10 A', '22 000 A', '2,2 × 10⁷ A'],
       datos: [D.rho, D.nicromo, D.mm2, D.ohm],
       solucion: [
         { texto: 'Primero la resistencia, con el área en metros cuadrados: 0,55 × 10⁻⁶ m².', ecuacion: [RR, ' = 1,1 × ', diez('−6'), ' · ', frac('5', ['0,55 × ', diez('−6')]), ' = 10 Ω'] },
         { texto: 'Después, la ley de Ohm:', ecuacion: [II, ' = ', frac(VV, RR), ' = ', frac('220', '10'), ' = ', pI('22 A')] },
-        { texto: '2200 A multiplica el voltaje por la resistencia; 10 A da los ohmios como si fueran amperes; 0,022 A toma 1 mm² como 10⁻³ m²; 2,2 × 10⁷ A deja el área en 0,55 m².' },
+        { texto: '2200 A multiplica el voltaje por la resistencia; 10 A da los ohmios como si fueran amperes; 22 000 A toma 1 mm² como 10⁻³ m²; 2,2 × 10⁷ A deja el área en 0,55 m².' },
       ],
       respuesta: [neg('A'), ', ', pI('22 A')] },
     { nivel: 3, titulo: 'Doble de largo y de diámetro',
@@ -602,12 +603,12 @@
       respuesta: [neg('B'), ', 50 m'] },
     { nivel: 3, titulo: 'Un termómetro de alambre',
       enunciado: ['Un alambre de platino tiene 50 Ω a 20 °C. Metido en un horno, su resistencia sube a 59 Ω. ¿A qué temperatura está el horno, si para el platino α = 0,0045 por °C?'],
-      alternativas: ['40 °C', 'unos 262 °C', '2000 °C', '60 °C', 'unos 242 °C'],
+      alternativas: ['40 °C', 'unos 282 °C', '2000 °C', '60 °C', '−20 °C'],
       datos: [D.temp],
       solucion: [
         { texto: 'Se divide la resistencia entre la de antes, para despejar el paréntesis:', ecuacion: ['1 + α · ΔT = ', frac('59', '50'), ' = 1,18'] },
         { texto: 'Queda α · ΔT = 0,18. El cambio de temperatura se suma a los 20 °C del inicio:', ecuacion: ['ΔT = ', frac('0,18', '0,0045'), ' = 40 °C', SEP, '20 + 40 = ', neg('60 °C')] },
-        { texto: '40 °C es solo lo que subió; unos 262 °C no resta el 1 del paréntesis; 2000 °C divide los 9 Ω de más entre α sin dividir entre 50; unos 242 °C suma el cambio a una resistencia y no a los 20 °C.' },
+        { texto: '40 °C es solo lo que subió; unos 282 °C no resta el 1 del paréntesis; 2000 °C divide los 9 Ω de más entre α sin dividir entre 50; −20 °C resta lo que subió en vez de sumarlo.' },
       ],
       respuesta: [neg('D'), ', 60 °C'] },
     { nivel: 3, titulo: 'El alambre que se estira',
@@ -633,8 +634,8 @@
     });
     if (tipo === 1) return elegir(() => {
       const L = r.de(resuelto ? [4, 20] : [2, 5, 10, 15, 25]), A = r.de(resuelto ? [0.5, 2.2] : [0.55, 1.1, 0.25, 2.5]);
-      const bien = 1.1 * L / A, err = [1.1e-6 * L / A, 1.1 * A / L, 1.1e-3 * L / A];
-      return exacto(bien, 2) && exacto(err[1], 3) && lejos(bien, fO, ...err) && { tipo, L, A, bien, err };
+      const bien = 1.1 * L / A, err = [1.1e-6 * L / A, 1.1e-12 * A / L, 1.1e-3 * L / A];
+      return exacto(bien, 2) && lejos(bien, fO, ...err) && { tipo, L, A, bien, err };
     });
     return elegir(() => {
       const R = r.de(resuelto ? [9, 20] : [8, 12, 18, 36, 48]), a = r.de(resuelto ? [3, 2] : [2, 3, 4]), b = r.de([2, 3]);
@@ -716,7 +717,7 @@
         { estado: { paso: 2 }, texto: 'Con el doble de largo, los electrones tienen el doble de camino con choques. La resistencia se duplica y pasa la mitad de corriente.', ecuacion: [RR, ' = ', frac('6', '1'), ' = 6 Ω'] },
         { estado: { paso: 3 }, texto: 'Con el doble de área, caben el doble de electrones avanzando a la vez. Pasa el doble de corriente: la resistencia baja a la mitad.', ecuacion: [RR, ' = ', frac('6', '4'), ' = 1,5 Ω'] },
         { estado: { paso: 4 }, texto: 'Las dos cosas van en una fórmula. La resistividad, ρ, es propia de cada material: la del nicromo es 1,1 × 10⁻⁶ Ω·m. El área va en metros cuadrados.', ecuacion: [RR, ' = ', frac('ρ · L', 'A'), ' = ', frac(['1,1 × ', diez('−6'), ' · 0,75'], ['2,75 × ', diez('−7')]), ' = 3 Ω'] },
-        { estado: { paso: 5 }, texto: 'Si el metal se calienta, sus átomos vibran más y los electrones chocan más seguido: la resistencia sube. Para el cobre, α vale 0,004 por cada grado.', ecuacion: [RR, ' = ', R0, ' · (1 + α · ΔT) = 10 · (1 + 0,004 · 50) = 12 Ω'] },
+        { estado: { paso: 5 }, texto: 'Si el metal se calienta, sus átomos vibran más y los electrones chocan más seguido: la resistencia sube. R₀ es la de antes de calentar, ΔT lo que sube la temperatura y α, el coeficiente de temperatura: 0,004 por grado en el cobre.', ecuacion: [RR, ' = ', R0, ' · (1 + α · ΔT) = 10 · (1 + 0,004 · 50) = 12 Ω'] },
       ],
     },
     regla: {
@@ -815,7 +816,7 @@
             datos: [D.rho, D.nicromo, D.mm2],
             opciones: opciones(q.bien, [
               { id: 'mm2', valor: q.err[0], error: 'CI-UNID', siFuera: t => `Usar la resistividad por el largo entre el área está bien, pero el área va en metros cuadrados: ${f(q.A)} × 10⁻⁶ m². Con ${f(q.A)} sin convertir sale ${t}.` },
-              { id: 'inv', valor: q.err[1], error: 'PR4', siFuera: t => `Pasar el área a metros cuadrados está bien, pero el largo va arriba y el área abajo: más largo, más resistencia. Al revés sale ${t}.` },
+              { id: 'inv', valor: q.err[1], error: 'PR4', siFuera: t => `Pasar el área a metros cuadrados está bien, pero el largo va arriba y el área abajo: más largo, más resistencia. Con el área arriba y el largo abajo sale ${t}.` },
               { id: 'mil', valor: q.err[2], error: 'CI-UNID', siFuera: t => `La fórmula está bien, pero 1 mm² es 10⁻⁶ m², no 10⁻³ m²: el milímetro va al cuadrado. Con 10⁻³ sale ${t}.` },
             ], fO),
             solucion: { texto: `Con el área en metros cuadrados, ${f(q.A)} × 10⁻⁶ m²:`, ecuacion: [RR, ' = 1,1 × ', diez('−6'), ' · ', frac(f(q.L), [`${f(q.A)} × `, diez('−6')]), ' = ', pR(fO(q.bien))] },
@@ -946,9 +947,9 @@
       figura: esq('12 V', [{ tipo: 'foco', brillo: 0.4, rotulo: '6 Ω' }, { tipo: 'foco', brillo: 0.4, rotulo: '6 Ω' }]),
       enunciado: ['Dos focos de 6 Ω están en serie con una batería de 12 V. Con un cable sin resistencia se unen los dos contactos del segundo foco. ¿Qué corriente pasa ahora por el primero?'],
       alternativas: ['1 A', '0 A', '0,5 A', '2 A', '4 A'],
-      datos: [D.serie, D.ohm, 'Un cable sin resistencia en paralelo con un foco se lleva toda la corriente'],
+      datos: [D.serie, D.ohm, 'Un cable sin resistencia tiene 0 V entre sus extremos'],
       solucion: [
-        { texto: 'El cable deja al segundo foco fuera del camino: la corriente pasa por el cable. En el circuito queda solo el primer foco.' },
+        { texto: 'El cable une los contactos del segundo foco: entre ellos quedan 0 V y, sin voltaje, por ese foco no pasa corriente. Toda pasa por el cable, y en el circuito queda solo el primer foco.' },
         { texto: 'Toda la batería queda sobre ese foco:', ecuacion: [II, ' = ', frac('12', '6'), ' = ', pI('2 A')] },
         { texto: '1 A es la corriente de antes, con los dos focos; 0 A apaga los dos; 0,5 A suma otra resistencia en vez de quitarla; 4 A pone los dos focos en paralelo.' },
       ],
@@ -1307,7 +1308,7 @@
       ],
       respuesta: [neg('C'), ', ', pR('2 Ω')] },
     { nivel: 3, titulo: 'Un voltímetro en serie',
-      figura: esq('9 V', [{ tipo: 'A', lectura: '' }, { tipo: 'foco', brillo: 0, rotulo: '6 Ω' }]),
+      figura: esq('9 V', [{ tipo: 'V', lectura: '' }, { tipo: 'foco', brillo: 0, rotulo: '6 Ω' }]),
       enunciado: ['Por error, un voltímetro ideal se conecta en serie con un foco de 6 Ω y una batería de 9 V sin resistencia interna, en el lugar del amperímetro. ¿Qué marca el voltímetro?'],
       alternativas: ['9 V', '0 V', '1,5 V', '4,5 V', '54 V'],
       datos: [D.medidores, D.ohm],
@@ -1416,7 +1417,7 @@
         { estado: { paso: 0 }, texto: 'Sin corriente, el voltímetro marca lo que las pilas dan de verdad: 4 · 1,5 = 6 V. Ese voltaje se llama fuerza electromotriz o fem, ε. No es una fuerza: se mide en voltios.', ecuacion: [EE, ' = 6 V'] },
         { estado: { paso: 1 }, texto: 'Con corriente, el voltímetro marca menos: 5 V. El voltio que falta se queda dentro de las pilas, que también frenan la corriente.' },
         { estado: { paso: 2 }, texto: 'En el esquema, la pila real se dibuja como una pila ideal con una resistencia pegada, r: su resistencia interna. Está en serie con la de afuera.', ecuacion: [II, ' = ', frac(EE, [RR, ' + ', RI]), ' = ', frac('6', '5 + 1'), ' = 1 A'] },
-        { estado: { paso: 3 }, texto: 'Dentro de la pila se pierde la corriente por la resistencia interna. A los bornes llega el resto de la fem.', ecuacion: [VV, ' = ', EE, ' − ', II, ' · ', RI, ' = 6 − 1 · 1 = 5 V'] },
+        { estado: { paso: 3 }, texto: 'Dentro de la pila se pierde un voltaje: la corriente por la resistencia interna. A los bornes llega el resto de la fem.', ecuacion: [VV, ' = ', EE, ' − ', II, ' · ', RI, ' = 6 − 1 · 1 = 5 V'] },
         { estado: { paso: 4 }, texto: 'Con una resistencia de 1 Ω pasa más corriente, 3 A, y adentro se pierde más: los bornes bajan a la mitad de la fem.', ecuacion: [VV, ' = 6 − 3 · 1 = 3 V'] },
         { estado: { paso: 5 }, texto: 'Los medidores no cambian la cuenta: el amperímetro ideal, en serie, no tiene resistencia, y por el voltímetro ideal, en paralelo, no pasa corriente.' },
       ],
@@ -1431,7 +1432,7 @@
     mundo: {
       hecho: 'Una pila nueva ya trae su resistencia',
       parrafos: [
-        'La hoja de datos de una pila alcalina AA dice dos cosas: 1,5 V y una resistencia interna de unas décimas de ohmio cuando está nueva, más o menos entre 0,15 y 0,3 Ω; con el uso, esa resistencia va subiendo.',
+        'La hoja de datos de una pila alcalina AA dice dos cosas: 1,5 V y una resistencia interna de unas décimas de ohmio cuando está nueva, alrededor de 0,15 Ω; con el uso, esa resistencia va subiendo.',
         ['Por eso una pila gastada todavía marca cerca de 1,5 V en un voltímetro, que casi no le pide corriente, pero no logra mover un juguete:',
           { linea: [VV, ' = ', EE, ' − ', II, ' · ', RI] },
           'cuando el motor le pide corriente, el voltaje de sus bornes se cae.'],
@@ -1447,7 +1448,7 @@
         ],
         porque: 'Adentro se pierden 0,5 · 0,2 = 0,1 V. En los bornes quedan 1,5 − 0,1 = 1,4 V.',
       },
-      fuente: 'Energizer, hoja de datos de la pila alcalina E91 (AA): 1,5 V; resistencia interna nueva del orden de 150 a 300 miliohmios (aproximado).',
+      fuente: 'Hojas de datos de la pila alcalina AA E91 de Energizer y Eveready: 1,5 V y unos 150 miliohmios de resistencia interna, nueva (aproximado).',
     },
     resuelve: {
       pieza: 'fis-electrico',
@@ -1519,11 +1520,11 @@
             pregunta: [`Sin corriente, un voltímetro marca ${f(q.e)} V en los bornes de una batería. Cuando entrega ${f(q.I)} A, marca ${f(q.V)} V. ¿Cuál es su resistencia interna?`],
             datos: [D.fem],
             opciones: opciones(q.bien, [
-              { id: 'afuera', valor: q.err[0], error: 'CI-OTRA-RESISTENCIA', siFuera: t => `Dividir un voltaje entre la corriente está bien, pero ${f(q.V)} V es el voltaje de afuera: así sale la resistencia conectada, ${t}. Adentro se pierden ${f(q.e - q.V)} V.` },
+              { id: 'afuera', valor: q.err[0], error: 'CI-OTRA-RESISTENCIA', siFuera: t => `Dividir un voltaje entre la corriente está bien, pero ${f(q.V)} V es el voltaje de afuera: así sale la resistencia conectada, ${t}. Adentro se ${q.e - q.V === 1 ? 'pierde' : 'pierden'} ${f(q.e - q.V)} V.` },
               { id: 'total', valor: q.err[1], error: 'CI-OTRA-RESISTENCIA', siFuera: t => `Dividir entre la corriente está bien, pero la fem entera da la resistencia total, de adentro y de afuera. Así sale ${t}.` },
               { id: 'por', valor: q.err[2], error: 'CI-OHM-POR', siFuera: t => `Restar los dos voltajes está bien, pero la resistencia es esa caída entre la corriente, no por la corriente. Multiplicando sale ${t}.` },
             ], fO),
-            solucion: { texto: `Adentro se pierden ${f(q.e)} − ${f(q.V)} = ${f(q.e - q.V)} V. Entre la corriente:`, ecuacion: [RI, ' = ', frac(f(q.e - q.V), f(q.I)), ' = ', pR(fO(q.bien))] },
+            solucion: { texto: `Adentro se ${q.e - q.V === 1 ? 'pierde' : 'pierden'} ${f(q.e)} − ${f(q.V)} = ${f(q.e - q.V)} V. Entre la corriente:`, ecuacion: [RI, ' = ', frac(f(q.e - q.V), f(q.I)), ' = ', pR(fO(q.bien))] },
           };
         }
         return {
@@ -1613,9 +1614,9 @@
       respuesta: [II, ' = ', pI('2 A')] },
     { nivel: 2, titulo: 'Los bornes mientras se carga',
       enunciado: ['Una batería de 12 V de fem y 0,5 Ω de resistencia interna se está cargando con 2 A, que entran por su borne positivo. ¿Qué voltaje hay entre sus bornes?'],
-      datos: [D.mallas, 'Si la corriente entra por el borne positivo, la caída en la resistencia interna se suma a la fem'],
+      datos: [D.fem, 'En esa fórmula, I es la corriente que sale por el borne positivo'],
       solucion: [
-        { texto: 'El cargador tiene que vencer la fem y, además, la caída en la resistencia interna, que vale 2 · 0,5 = 1 V.' },
+        { texto: 'Los 2 A entran por el borne positivo: en la fórmula de la pila, la corriente que sale es −2 A. El cargador vence la fem y, además, la caída en la resistencia interna, que vale 2 · 0,5 = 1 V.' },
         { texto: 'En los bornes hay más que la fem:', ecuacion: [VV, ' = 12 + 2 · 0,5 = ', pV('13 V')] },
       ],
       respuesta: [VV, ' = ', pV('13 V')] },
@@ -1774,7 +1775,7 @@
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Al recorrer la malla de la linterna, dos pilas empujan a favor y una en contra. Los voltajes se suman con su signo: queda el de una sola pila.', ecuacion: ['1,5 + 1,5 − 1,5 = 1,5 V', SEP, II, ' = 0,3 A'] },
-        { estado: { paso: 1 }, texto: 'Es la regla de mallas: en un camino cerrado, las fem suman lo mismo que los productos de cada corriente por su resistencia. Aquí, 9 V contra 3 V.', ecuacion: ['9 − 3 = ', II, ' · (2 + 1)', SEP, II, ' = 2 A'] },
+        { estado: { paso: 1 }, texto: 'Es la regla de mallas: en un camino cerrado, las fem suman lo mismo que los productos de cada corriente por su resistencia. En este otro circuito, una batería de 9 V empuja contra una de 3 V.', ecuacion: ['9 − 3 = ', II, ' · (2 + 1)', SEP, II, ' = 2 A'] },
         { estado: { paso: 2 }, texto: 'La regla de nudos es la del juego: la carga no se acumula en un nudo. Las corrientes que entran suman lo mismo que las que salen.', ecuacion: ['2,4 = 1,8 + 0,6'] },
         { estado: { paso: 3 }, texto: 'Con dos baterías en ramas distintas se usan las dos reglas. Se dibujan las corrientes de las baterías hacia el nudo de arriba, y la de la resistencia de 4 Ω saliendo.', ecuacion: [I1, ' + ', I2, ' = ', I3, SEP, '12 = 2 · ', I1, ' + 4 · ', I3, SEP, '6 = 2 · ', I2, ' + 4 · ', I3] },
         { estado: { paso: 4 }, texto: 'Al resolver, la corriente de la batería de 6 V sale negativa: va al revés de su flecha. Entra por su positivo: la batería grande la está cargando.', ecuacion: [I3, ' = 1,8 A', SEP, I1, ' = 2,4 A', SEP, I2, ' = −0,6 A'] },
@@ -1812,7 +1813,7 @@
         const r = azar(sm + 900), q = casoK(sm % 3, r, true);
         if (q.tipo === 0) {
           return {
-            enunciado: [`A un nudo llegan ${f(q.a)} A y ${f(q.b)} A por dos cables, y salen ${f(q.s)} A por un tercero. ¿Cuánta corriente sale por el cuarto cable?`],
+            enunciado: [`A un nudo llegan ${f(q.a)} A y ${f(q.b)} A por dos cables, y ${q.s === 1 ? 'sale' : 'salen'} ${f(q.s)} A por un tercero. ¿Cuánta corriente sale por el cuarto cable?`],
             dibujo: figNudo(q),
             datos: [D.nudos],
             pasos: [
@@ -1861,15 +1862,15 @@
         const r = azar(sm), q = casoK((sm + 1) % 3, r, false);
         if (q.tipo === 0) {
           return {
-            pregunta: [`A un nudo llegan ${f(q.a)} A y ${f(q.b)} A por dos cables, y salen ${f(q.s)} A por un tercero. ¿Cuánta corriente sale por el cuarto cable?`],
+            pregunta: [`A un nudo llegan ${f(q.a)} A y ${f(q.b)} A por dos cables, y ${q.s === 1 ? 'sale' : 'salen'} ${f(q.s)} A por un tercero. ¿Cuánta corriente sale por el cuarto cable?`],
             dibujo: figNudo(q),
             datos: [D.nudos],
             opciones: opciones(q.bien, [
-              { id: 'todo', valor: q.err[0], error: 'CI-NUDO-SUMA', siFuera: t => `Sumar las corrientes que entran está bien, pero los ${f(q.s)} A salen: no se suman a las que entran. Sumando las tres sale ${t}.` },
-              { id: 'entra', valor: q.err[1], error: 'CI-NUDO-SUMA', siFuera: t => `Es cierto que entran ${t} en total, pero ya salen ${f(q.s)} A por el tercer cable: al cuarto le toca solo el resto.` },
+              { id: 'todo', valor: q.err[0], error: 'CI-NUDO-SUMA', siFuera: t => `Sumar las corrientes que entran está bien, pero ${q.s === 1 ? 'el' : 'los'} ${f(q.s)} A ${q.s === 1 ? 'sale' : 'salen'}: no se suma${q.s === 1 ? '' : 'n'} a las que entran. Sumando las tres sale ${t}.` },
+              { id: 'entra', valor: q.err[1], error: 'CI-NUDO-SUMA', siFuera: t => `Es cierto que entran ${t} en total, pero ya ${q.s === 1 ? 'sale' : 'salen'} ${f(q.s)} A por el tercer cable: al cuarto le toca solo el resto.` },
               { id: 'resta', valor: q.err[2], error: 'CI-NUDO-SUMA', siFuera: t => `Usar las tres corrientes está bien, pero las dos que entran se suman entre sí, y la que sale se resta. Restando las que entran sale ${t}.` },
             ], fA),
-            solucion: { texto: `Entran ${f(q.a)} + ${f(q.b)} = ${f(q.a + q.b)} A y ya salen ${f(q.s)} A. Por el cuarto cable sale el resto:`, ecuacion: [II, ` = ${f(q.a + q.b)} − ${f(q.s)} = `, pI(fA(q.bien))] },
+            solucion: { texto: `Entran ${f(q.a)} + ${f(q.b)} = ${f(q.a + q.b)} A y ya ${q.s === 1 ? 'sale' : 'salen'} ${f(q.s)} A. Por el cuarto cable sale el resto:`, ecuacion: [II, ` = ${f(q.a + q.b)} − ${f(q.s)} = `, pI(fA(q.bien))] },
           };
         }
         if (q.tipo === 1) {
@@ -2039,7 +2040,7 @@
 
   // «Así se resuelve» y «Ahora tú» de la idea 6: 0 la potencia con la corriente y la resistencia; 1 un aparato conectado
   // a otro voltaje que el de su placa; 2 el tiempo que tarda un hervidor en calentar agua.
-  const fW = v => valor(v, 'W'), fS = v => valor(v, 's', 1);
+  const fW = v => valor(v, 'W'), fS = v => valor(v, 's', Math.abs(v) < 1 ? 3 : 1);
   function casoPot(tipo, r, resuelto) {
     if (tipo === 0) return elegir(() => {
       const I = r.de(resuelto ? [1.5, 6] : [2, 3, 4, 5]), R = r.de(resuelto ? [12, 20] : [4, 6, 8, 10, 15]);
@@ -2139,7 +2140,7 @@
     mundo: {
       hecho: 'El recibo de luz cobra energía, no potencia',
       parrafos: [
-        'El medidor de luz de una casa no cuenta watts: cuenta kilowatts hora. Un kilowatt hora es la energía que consume un aparato de 1000 W encendido durante una hora. En el Perú, para una casa, cuesta más o menos un sol o algo menos; el precio cambia cada mes y según la zona.',
+        'El medidor de luz de una casa no cuenta watts: cuenta kilowatts hora. Un kilowatt hora es la energía que consume un aparato de 1000 W encendido durante una hora. En el Perú, para una casa, cuesta menos de un sol, unos 70 u 80 céntimos; el precio cambia según el mes y la zona.',
         ['Por eso importa cuánto tiempo queda encendido cada aparato, y no solo su potencia:',
           { linea: ['E = ', PP, ' · t'] },
           'una terma de mucha potencia que se usa poco puede gastar menos que un foco que nunca se apaga.'],
@@ -2155,7 +2156,7 @@
         ],
         porque: 'En 30 días funciona 60 horas: 1,5 · 60 = 90 kWh. A S/ 0,80 cada uno, 90 · 0,80 = 72 soles.',
       },
-      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B, en soles por kWh). Precio aproximado; S/ 0,80 es un supuesto del ejercicio.',
+      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B, en soles por kWh). Precio aproximado, no comprobado en el pliego vigente; S/ 0,80 es un supuesto del ejercicio.',
     },
     resuelve: {
       pieza: 'fis-electrico',

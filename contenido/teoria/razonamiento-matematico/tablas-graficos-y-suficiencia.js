@@ -83,12 +83,15 @@
     }
     return out;
   }
-  const opcionesDe = c => [{ id: 'c', texto: c.txt(c.valor), correcta: true }].concat(distintos(c, 3).map(e => ({ id: e.id, texto: e.texto, error: e.error, siFuera: e.siFuera })));
+  // Un caso puede traer `ordenAhora` (ids de sus errores): «Ahora tú» toma sus tres distractores en ese orden, para que la
+  // correcta no quede siempre como la menor (auditoría, 10 dic); los ejemplos siguen con el orden de `errores`.
+  const ordenado = c => (c.ordenAhora ? Object.assign({}, c, { errores: c.ordenAhora.map(id => c.errores.find(e => e.id === id)) }) : c);
+  const opcionesDe = c => [{ id: 'c', texto: c.txt(c.valor), correcta: true }].concat(distintos(ordenado(c), 3).map(e => ({ id: e.id, texto: e.texto, error: e.error, siFuera: e.siFuera })));
   const unir = pasos => ({ texto: pasos.map(p => p.texto).join(' '), ecuacion: pasos.filter(p => p.ecuacion).flatMap((p, k) => (k ? ['   ·   '] : []).concat(p.ecuacion)) });
   // Busca un caso nuevo (que no sea del juego, la predicción ni un ejemplo) con cuatro opciones.
   function casoNuevo(idea, armar) {
     let c = null;
-    for (let k = 0; k < 400; k++) { c = armar(); if (c && !usado(idea, c.clave) && distintos(c, 3).length === 3) return c; }
+    for (let k = 0; k < 400; k++) { c = armar(); if (c && !usado(idea, c.clave) && distintos(ordenado(c), 3).length === 3) return c; }
     throw new Error(`casoNuevo ${idea}: sin caso`);
   }
   const respuestaDe = c => [F(c.unidad && c.valor !== 1 ? `${c.txt(c.valor)} ${c.unidad}` : c.txt(c.valor))];
@@ -151,6 +154,8 @@
         h('otra-direccion', ct - otra, 'T01', `Bien la idea de restar a un total. Pero ${ct} es el total de la columna y ${otra} está en la fila: se resta en una sola dirección.`, 'mezcla el total de la columna con una casilla de la fila'),
         h('vecina', arriba, 'T02', `Copiaste la casilla vecina de la columna, ${arriba}. Nada dice que las dos filas tengan lo mismo: la casilla sale de su total.`, 'copia la casilla vecina'),
       ],
+      // «Ahora tú»: primero los errores que pueden quedar por debajo de la casilla (antes era la menor en 52 de cada 100).
+      ordenAhora: ['vecina', 'otra-direccion', 'suma', 'general'],
       pide: `Piden una casilla de la tabla: la de la fila «${ctx.filas[f]}» y la columna «${ctx.cols[c]}».`,
       tengo: `El total de esa fila, ${rt}, y su otra casilla, ${otra}. También el total de la columna, ${ct}.`,
       regla: 'El total de una fila es la suma de sus casillas: la casilla que falta es el total menos las otras.',
@@ -172,7 +177,10 @@
         // «cruzada» va antes que «general» (10 dic): puede quedar por debajo de la casilla, y así la correcta no es siempre la menor.
         h('cruzada', rt - arriba, 'T01', `Bien el total de la fila, ${rt}. Pero le quitaste ${arriba}, que está en la otra fila: se quita la casilla de su misma fila, ${otra}.`, 'resta una casilla de la otra fila'),
         h('general', G - otra, 'T01', `Restaste al total general la casilla vecina: ${G} − ${otra} = ${G - otra}. Pero el total general también cuenta la otra fila, que suma ${rtO}.`, 'resta al total general una sola casilla'),
+        h('vecina', arriba, 'T02', `Copiaste la casilla de la otra fila en la misma columna, ${arriba}. Nada dice que las dos filas tengan lo mismo: la casilla sale de su total.`, 'copia la casilla vecina'),
       ],
+      // «Ahora tú»: con «vecina», la correcta deja de ser casi siempre la menor (antes, 60 de cada 100).
+      ordenAhora: ['total-fila', 'cruzada', 'vecina', 'total-columna', 'general'],
       pide: `Piden la casilla de la fila «${ctx.filas[f]}» y la columna «${ctx.cols[c]}». No se conoce el total de esa fila.`,
       tengo: `El total general, ${G}; el total de la otra fila, ${rtO}, y la otra casilla de la fila pedida, ${otra}.`,
       regla: 'El total general suma los totales de fila. Con el total de la fila, la casilla que falta es ese total menos las otras.',
@@ -659,7 +667,10 @@
         h('sobre-el-resto', dec1(100 * a / (S - a)), 'T07', `Bien la parte, ${num(a)}. Pero la comparaste con las otras barras, que suman ${num(S - a)}: el total también la incluye a ella.`, 'toma como base solo las otras barras'),
         h('numero', a, 'T03', `${num(a)} es el valor de la barra, no un porcentaje: lo sería solo si el total fuera 100.`, 'es el valor de la barra, no el porcentaje'),
         h('resto', 100 - v, 'T01', `Ese es el porcentaje de todo lo que no es «${n}».`, 'es el porcentaje del resto'),
+        h('sin-100', a / S, 'T03', `Bien: ${num(a)} ÷ ${num(S)} = ${num(a / S)} es la fracción del total. Pero falta multiplicarla por 100 para tenerla en porcentaje.`, 'no multiplica por 100'),
       ],
+      // «Ahora tú»: «sin-100» queda por debajo de la correcta (antes la correcta era siempre la menor).
+      ordenAhora: ['sobre-la-mayor', 'sin-100', 'resto', 'sobre-el-resto', 'numero'],
       pide: `Piden qué porcentaje del total es la barra «${n}».`, tengo: `El valor de cada barra; el de «${n}» es ${num(a)}.`,
       regla: 'El porcentaje es la parte entre su base, por 100; la base aquí es el total de todas las barras.',
       sentido: { texto: 'Comprobación: ese porcentaje del total devuelve la barra.', ecuacion: [`${num(v)} × ${num(S)} ÷ 100 = ${num(a)}`] } };
@@ -674,15 +685,15 @@
   function tJuntar(o) {
     const { ctx, n1, p1, n2, p2 } = o, a1 = n1 * p1 / 100, a2 = n2 * p2 / 100, v = 100 * (a1 + a2) / (n1 + n2);
     if (!entero(a1) || !entero(a2) || !entero(v * 10) || n1 === n2 || p1 === p2) return null;
-    return { clave: `juntar|${ctx.id}|${n1}|${p1}|${n2}|${p2}`, enunciado: ctx.enun(n1, p1, n2, p2), datos: [D3_PAR, D3_PCT],
+    return { clave: `juntar|${ctx.id}|${n1}|${p1}|${n2}|${p2}`, enunciado: ctx.enun(num(n1), num(p1), num(n2), num(p2)), datos: [D3_PAR, D3_PCT],
       figura: fig({ escena: 'tabla', soporte: 'cuaderno', titulo: ctx.titulo, columnas: ctx.cols, filas: ctx.filas.concat('Todos'), total: true, celdas: [[num(n1), pct(p1)], [num(n2), pct(p2)], [{ t: num(n1 + n2), papel: 'factor' }, { t: '?', resalto: true }]] }),
       pasos: [
-        { texto: `Cada porcentaje se pasa a cantidad con su propia base, ${n1} y ${n2}.`, ecuacion: [`${p1} × `, I(n1), ' ÷ 100 = ', O(num(a1)), '   ·   ', `${p2} × `, I(n2), ' ÷ 100 = ', O(num(a2))] },
+        { texto: `Cada porcentaje se pasa a cantidad con su propia base, ${n1} y ${n2}.`, ecuacion: [`${num(p1)} × `, I(num(n1)), ' ÷ 100 = ', O(num(a1)), '   ·   ', `${num(p2)} × `, I(num(n2)), ' ÷ 100 = ', O(num(a2))] },
         { texto: `La parte total, ${num(a1 + a2)}, se compara con la base total, ${n1 + n2}.`, ecuacion: [O(num(a1 + a2)), ' ÷ ', I(n1 + n2), ' × 100 = ', F(pct(v))] }],
       valor: v, txt: pct, unidad: '',
       errores: [
-        h('promedio', (p1 + p2) / 2, 'T09', `Promediaste los dos porcentajes: (${p1} + ${p2}) ÷ 2 = ${num((p1 + p2) / 2)}. Eso vale si los dos grupos son iguales; aquí son de ${n1} y de ${n2}.`, 'promedia los porcentajes sin mirar los tamaños'),
-        h('suma', p1 + p2, 'T27', `Sumaste ${p1} + ${p2} = ${p1 + p2}. Pero cada porcentaje tiene su propia base: primero se pasan a cantidades.`, 'suma porcentajes de bases distintas'),
+        h('promedio', (p1 + p2) / 2, 'T09', `Promediaste los dos porcentajes: (${num(p1)} + ${num(p2)}) ÷ 2 = ${num((p1 + p2) / 2)}. Eso vale si los dos grupos son iguales; aquí son de ${n1} y de ${n2}.`, 'promedia los porcentajes sin mirar los tamaños'),
+        h('suma', p1 + p2, 'T27', `Sumaste ${num(p1)} + ${num(p2)} = ${num(p1 + p2)}. Pero cada porcentaje tiene su propia base: primero se pasan a cantidades.`, 'suma porcentajes de bases distintas'),
         h('un-grupo', n1 > n2 ? p1 : p2, 'T01', 'Es el porcentaje del grupo más grande. El otro grupo también cuenta, y mueve el resultado.', 'es el porcentaje de un solo grupo'),
         h('cantidad', a1 + a2, 'T03', `${num(a1 + a2)} es la parte total, una cantidad. El porcentaje sale de compararla con la base total, ${n1 + n2}.`, 'es la cantidad, no el porcentaje'),
       ],
@@ -712,7 +723,10 @@
         h('intermedio', m, 'T20', `Bien: ${num(m)} es el ${pct(p)} del total. Falta tomar de ahí el ${pct(q)}.`, `es la primera parte, sin tomarle el ${pct(q)}`),
         h('complemento', m - v, 'T01', `Ese número es lo que queda de la parte de ${num(m)} al quitarle lo pedido.`, 'es el resto de la primera parte'),
         h('resta', p > q ? ent(N * (p - q) / 100) : NaN, 'T27', 'Aplicaste al total la resta de los dos porcentajes. El segundo no se resta: se toma de la parte que dejó el primero.', 'resta los dos porcentajes'),
+        h('otra-parte', ent(N * (100 - p) / 100 * q / 100), 'T01', `Tomaste el ${pct(q)} de la otra parte, la que no es «${ctx.A}». Pero «de ellos» se refiere a la parte de ${num(m)}.`, 'toma el porcentaje de la otra parte'),
       ],
+      // «Ahora tú»: primero los errores que pueden quedar por debajo de la correcta (antes era siempre la menor).
+      ordenAhora: ['otra-parte', 'complemento', 'al-total', 'suma', 'intermedio', 'resta'],
       pide: `Piden una cantidad de ${ctx.uni}: una parte de una parte del total.`, tengo: `El total, ${num(N)}; un primer porcentaje, ${pct(p)}, y un segundo porcentaje, ${pct(q)}, que se toma de la primera parte.`,
       regla: 'Cada porcentaje se aplica a su propia base: el segundo tiene por base la parte que dejó el primero.',
       sentido: `La respuesta, ${num(v)}, es menor que la primera parte, ${num(m)}, y esta es menor que el total: concuerda.` };
@@ -1103,7 +1117,10 @@
         h('suma', sumGF, 'T20', `Bien: la columna ${otra} suma ${sumGF}. Pero esa es la suma de toda la columna; a la casilla hay que quitarle las otras dos.`, 'es la suma de toda la columna'),
         h('parcial', sumaOtros, 'T20', `Esa es la suma de las otras dos casillas de la columna ${col}. La casilla es lo que falta para llegar a ${sumGF}.`, 'es la suma de las otras dos casillas'),
         h('todo', sumGF + sumaOtros, 'T21', `Sumaste la columna completa con las dos casillas conocidas. Las dos columnas deben sumar igual: se resta.`, 'suma en vez de restar'),
+        h('vecina', otros[0], 'T02', `Copiaste otra casilla de la columna ${col}. Nada dice que dos equipos anoten o reciban lo mismo: la casilla sale de la suma de la otra columna.`, `copia otra casilla de la columna ${col}`),
       ],
+      // «Ahora tú»: «vecina» puede quedar por debajo de la correcta (antes la correcta era la menor en 52 de cada 100).
+      ordenAhora: ['fila', 'vecina', 'parcial', 'suma', 'todo'],
       pide: `Piden la casilla ${col} de ${eqs[f]}.`, tengo: `La columna ${otra} completa, que suma ${sumGF}, y las otras dos casillas de la columna ${col}.`,
       regla: 'Cada gol se anota dos veces, a favor de uno y en contra de otro: las dos columnas de la tabla suman lo mismo.',
       sentido: { texto: `Comprobación: con esa casilla, la columna ${col} suma lo mismo que la columna ${otra}.`, ecuacion: [`${otros[0]} + ${otros[1]} + ${v} = ${sumGF}`] } };
@@ -1123,7 +1140,11 @@
         h('dos-equipos', t[1][0] + t[2][0], 'T24', `Sumaste los goles a favor de ${Y} y de ${Z}. Pero ahí están también los que le hicieron a ${X}, en otros partidos.`, `suma los goles a favor de ${Y} y ${Z} en todo el torneo`),
         h('total', total, 'T20', `Bien: ${total} son los goles de todo el triangular. Falta quitar los de los dos partidos de ${X}.`, 'son los goles de los tres partidos'),
         h('de-x', deX, 'T01', `Esos son los goles de los dos partidos de ${X}. Se pide el partido que ${X} no jugó.`, `son los goles de los partidos de ${X}`),
+        h('mitad', entero(v / 2) ? v / 2 : NaN, 'T22', `Bien: ${total} − ${deX} = ${v}. Pero después lo partiste entre 2, como si cada gol se hubiera contado dos veces. En la columna GF cada gol está una sola vez.`, 'divide entre 2 los goles del partido'),
+        h('tercio', entero(total / 3) ? total / 3 : NaN, 'T09', `Repartiste los ${total} goles por igual entre los tres partidos: ${total} ÷ 3 = ${num(total / 3)}. Pero nada dice que cada partido tenga los mismos goles.`, 'reparte los goles por igual entre los partidos'),
       ],
+      // «Ahora tú»: «tercio» y «de-x» pueden quedar por debajo de la correcta (antes era la menor en 91 de cada 100).
+      ordenAhora: ['mitad', 'tercio', 'de-x', 'solo-favor', 'total', 'dos-equipos'],
       pide: `Piden los goles del partido de ${Y} contra ${Z}, sumados los de ambos.`, tengo: 'La tabla completa de goles a favor y en contra de los tres equipos.',
       regla: 'Sumados, los goles a favor y en contra de un equipo son todos los goles de sus partidos.',
       sentido: { texto: `Comprobación con los marcadores: ${Y} y ${Z} anotaron entre los dos esos goles en su partido.`, ecuacion: [`${g[4]} + ${g[5]} = ${v}`] } };

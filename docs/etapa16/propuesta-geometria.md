@@ -163,33 +163,43 @@ caja son solo el armazón donde viven rectas y planos; no se calculan áreas ni 
 8. **Códigos GE-ESP1 a GE-ESP12, todos hipótesis.** Los ocho viejos se reordenaron y se sumaron cuatro; quedan
    descritos en `docs/investigacion/geometria-ideas-erroneas.md` (sección de la etapa 16).
 
-## Estado al parar (10 dic)
+9. **Predice de la idea 2 sin la sombra de 30° en los Datos** (decidido por la sesión, Gerson revisa después). Los Datos
+   decían «a 30° del piso la sombra midió ≈ 8,66 m», que es la respuesta. Ahora dan el triángulo de 30° y 60° y √3 ≈ 1,732.
+   El juego sí muestra la sombra a 30° (es lo que se juega); se mantiene, porque lo que mide la predicción es pasar del
+   ángulo con la vertical al ángulo con el piso.
+10. **Distractores sin error real, cambiados** (decidido por la sesión). Ejemplo 11 de la idea 2: «4 cm y 4√6 cm» por
+    «4√2 cm y 12 cm» (suma tres aristas) y «4√2 cm y 8 cm» (usa como altura la diagonal de una cara). Ejemplo 12 de la
+    idea 6: «x es menor que 90°» por «Existe para cualquier x» (acepta la igualdad, GE-ESP12). En «Ahora tú», el «doble
+    de la rampa» pasa a «reparte en proporción al ángulo» (GE-ESP7), y los repartos van con «≈». Los 30° y 120° sin
+    explicación de las ideas 4 y 5 se explican como medidas del dibujo en perspectiva o como suplemento.
+11. **«Ahora tú» de la idea 5 con pares de rectas nuevos** (AD y FH, AC y DE, CH y AF), porque los anteriores repetían
+    los ejemplos 2, 5 y 8. «Así se resuelve» de la idea 5 usa aristas de 10, 14, 18 y 22 cm y «Ahora tú», múltiplos de
+    4 desde 8 (no se cruzan ni repiten la predicción, de 4 cm, ni el ejemplo 6, de 6 cm). Los triedros generados evitan
+    los pares de la predicción, la misión y los ejemplos 6 y 7, y el caso 2x, 3x, 4x.
+12. **Mesas del laboratorio más chicas en su rango** para que los rótulos quepan: sombra con ángulos de 15° en 15° y AB
+    desde 2 m; tres perpendiculares con PA desde 1 m; diedro de 30° a 150° con OP desde 2 m. Si una medida no encuentra
+    sitio, se quita del dibujo (la lectura la sigue dando). Las lecturas usan «≈» cuando redondean.
 
-La etapa se cortó por créditos antes del cierre. Lo que quedó:
+## Estado al cerrar el constructor (10 dic)
 
-- **Fase alcanzada:** fases 1 a 5 escritas; faltó la comprobación final (prueba propia de la unidad, capturas y ancho de
-  ecuaciones).
-- **Ideas:** las seis completas (Lee, Juega con misión, Predice, Mira, regla, «En el mundo», «Así se resuelve», «Ahora
-  tú») y con 15 ejemplos cada una (5 por nivel). El validador con `calidad: 2` simulada da 0 problemas con 200
-  semillas. La unidad no lleva la marca.
-- **Práctica:** `plantillas/geo-rectas-planos` (18 tipos, tres por idea), con `casos.json` calculado aparte en Python,
-  papel de 8 problemas y su prueba en verde (6 de 6). La escena vieja `geometria-espacio` quedó con `"rehacer"`.
-- **Avance:** bloque `prediccionGE` / `estudiadaGE` en `nucleo/avance.js` con su prueba (`nucleo/avance.test.js`, 83 en verde).
-- **Ítems:** `ge-01` y `ge-02` en la reserva de `catalogo/pruebas/geometria.json`, con su cálculo en
-  `catalogo/pruebas/verificar.js`. `catalogo/pruebas/pruebas.test.js` terminó con 60 en verde y 3 fallas que no alcancé a separar (el árbol tiene cambios de otras unidades): hay que correrlo y ver si alguna es de ge-01 o ge-02.
-- **Falta:**
-  1. La prueba propia `contenido/teoria/geometria/geometria-del-espacio.test.js` (no existe): validador simulado,
-     misiones, letras repartidas (pensadas 6 de cada una, sin medir), figuras sin verde ni violeta ni rótulos apretados,
-     y las respuestas de «Ahora tú», «Así se resuelve» y los 90 ejemplos rehechas aparte. **Las cuentas de la teoría no
-     se rehicieron con un script independiente** (los comentarios de EJ1 a EJ6 nombran un `cuentas.py` que no se escribió):
-     es lo primero que debe hacer el auditor.
-  2. Capturas a 390 px de las seis ideas y `node herramientas/ecuaciones-ancho.js`. Solo se miraron en una galería
-     local las figuras de los momentos; el aviso de la idea 1 a la sesión no se mandó.
-  3. Rótulos: algunas figuras de «Así se resuelve» de la idea 3 y las mesas del laboratorio en casos extremos no
-     encuentran sitio libre (`F.apretado`); conviene dibujar el triángulo PAB más ancho.
-  4. Hechos de «En el mundo» sin verificar en fuente primaria (nivel de burbuja, paso cenital en Juliaca, inclinación
-     de paneles, separación de 1 000 pies, balón Telstar): están dichos con cautela, pero falta la verificación.
-  5. Redactor, lector en frío y auditor (cierre delegado); `npm run catalogo` final y `VERSION` los hace la sesión.
-- **Cómo retomar:** las partes de la unidad están en el archivo final (no hay que rearmar nada). Empezar por
-  `npm run -s test:corto -- contenido/teoria/teoria.test.js catalogo/pruebas/pruebas.test.js 'plantillas/geo-rectas-planos/*.test.js' nucleo/avance.test.js`,
-  después escribir la prueba propia con las cuentas rehechas y sacar las capturas.
+Un segundo constructor terminó lo que faltaba. La unidad queda lista para el auditor (sin `calidad: 2`; la pone la sesión).
+
+- **Ideas:** las seis completas, 15 ejemplos cada una (5 por nivel). Validador con `calidad: 2` simulada: 0 problemas
+  con 400 semillas. Papel de toda la ficha (regla 18): sin fallas, después de dar Datos al problema p7 de
+  `geo-proporcionalidad` (el del mástil, de esta unidad).
+- **Cuentas rehechas aparte:** `contenido/teoria/geometria/geometria-del-espacio.test.js` (17 pruebas en verde). Los 90
+  ejemplos se rehacen con coordenadas en el espacio (distancia de un punto a una recta, ángulo y distancia entre rectas
+  cruzadas en una caja con coordenadas, sección del diedro) y con fuerza bruta para los triedros; «Ahora tú» y «Así se
+  resuelve», leyendo el texto, en 400 semillas por idea; toda igualdad escrita en una ecuación se evalúa. Salieron y se
+  corrigieron: explicaciones de distractores que no daban su valor (ideas 1, 2, 3, 4, 5 y 6), cuentas escritas en la
+  prosa (unas 20, ahora en la ecuación o en palabras), redondeos sin «≈» en «Ahora tú» y en las lecturas, y casos que
+  repetían la predicción o un ejemplo (decisión 11). La letra correcta de nivel 3 queda 6 por letra.
+- **Figuras:** ningún rótulo sin sitio libre en 974 figuras (antes 456, casi todas del laboratorio y del triángulo PAB de
+  la idea 3, que ahora se dibuja más ancho); la laptop de 30° se ve más grande; las caras angostas del triedro llevan su
+  medida afuera. `herramientas/ecuaciones-ancho.js`: todo cabe (se partieron las reglas de las ideas 3, 5 y 6).
+- **«En el mundo»:** comprobados la separación vertical de 1 000 pies (OACI), el Telstar de 1970 (32 gajos, icosaedro
+  truncado), las fechas del paso del sol por el cenit en Juliaca y Puno (calculadas con la declinación: 5 a 8 de
+  noviembre y 6 a 8 de febrero) y el agua en ángulo recto con las curvas de nivel (la fuente pasa a la guía de cuencas de
+  Minnesota; no hallé la página del USGS). El nivel de burbuja y la inclinación de los paneles quedan como regla práctica.
+- **Ítems:** `ge-01` y `ge-02` pasan `pruebas.test.js`; las opciones redondeadas de `ge-01` ahora llevan «≈».
+- **Falta:** lector en frío y auditor (cierre delegado); `npm run catalogo` final y `VERSION` los hace la sesión.

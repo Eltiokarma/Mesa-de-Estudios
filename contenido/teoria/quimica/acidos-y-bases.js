@@ -266,8 +266,8 @@
   // lupa doble, además, pisaba su cuenta en un solo renglón.
   const L2 = Object.assign({ alto: 200 }, chicos(0.85)), L2D = Object.assign({ alto: 190, cuentaPorFila: 1 }, chicos(0.85));
   const lupaGota = (k, c) => lupa([cajaGota(k, c)], `${altGota(k, c)}.`, L2);
-  const AC = MA.solucion({ acido: 0.1, Ka: KA.acetico }), HF1 = MA.solucion({ acido: 0.1, Ka: KA.hf });
-  const P2 = { hcl: 0.0005, ac: 0.1, de1000: Math.round(1000 * AC.ionizacion), hAc: Math.round(AC.H * 1e4) / 1e4 };
+  const AC = MA.solucion({ acido: 0.5, Ka: KA.acetico }), HF1 = MA.solucion({ acido: 0.1, Ka: KA.hf });
+  const P2 = { hcl: 0.001, ac: 0.5, de1000: Math.round(1000 * AC.ionizacion), hAc: Math.round(AC.H * 1e4) / 1e4 };
   const VIN = MA.solucion({ acido: 0.8, Ka: KA.acetico });
   const D2 = { alfa: 'Grado de ionización: α = [H⁺] / C · 100 %, con C la molaridad del ácido que se disolvió', fuerte: 'Un ácido fuerte se ioniza por completo: su α es 100 %',
     fuerza: 'A mayor K_a, más fuerte es el ácido y más débil es su base conjugada', n: 'Moles de soluto: n = C · V, con V en litros' };
@@ -327,13 +327,13 @@
       voz: 'Dos preguntas: qué parte se ioniza y cuánto ácido hay.',
       opciones: [
         { id: 'c', texto: 'El CH₃COOH: es débil, pero hay mucho más ácido', correcta: true },
-        { id: 'fuerte', texto: 'El HCl: un ácido fuerte siempre tiene más H⁺', error: 'E04', siFuera: `Bien que el HCl se ioniza entero. Pero del acético hay 200 veces más ácido disuelto, y su pequeña parte ionizada alcanza para superar al HCl diluido.` },
+        { id: 'fuerte', texto: 'El HCl: un ácido fuerte siempre tiene más H⁺', error: 'E04', siFuera: `Bien que el HCl se ioniza entero. Pero del acético hay 500 veces más ácido disuelto, y su pequeña parte ionizada alcanza para superar al HCl diluido.` },
         { id: 'igual', texto: 'Los dos igual: son ácidos y sueltan sus H⁺', error: 'E20', siFuera: 'Bien que los dos sueltan H⁺. Pero no en la misma cantidad: cuenta qué parte se ioniza y cuánto ácido hay en cada litro.' },
-        { id: 'debil', texto: 'El HCl: el ácido débil casi no suelta H⁺', error: 'E06', siFuera: `Bien que el acético se ioniza poco. Pero poco no es nada: ${P2.de1000} de cada 1000, de una solución 200 veces más concentrada, superan al HCl diluido.` },
+        { id: 'debil', texto: 'El HCl: el ácido débil casi no suelta H⁺', error: 'E06', siFuera: `Bien que el acético se ioniza poco. Pero poco no es nada: ${P2.de1000} de cada 1000, de una solución 500 veces más concentrada, superan al HCl diluido.` },
       ],
       dibujo: FR([{ t: 'HCl', s: `${f(P2.hcl, 4)} mol/L` }, { t: 'CH₃COOH', s: `${f(P2.ac, 1)} mol/L` }], 'Dos frascos: ¿cuál tiene más H⁺?'),
       revelar: FR([{ t: 'HCl', s: `H⁺: ${f(P2.hcl, 4)}` }, { t: 'CH₃COOH', s: `H⁺: ${f(P2.hAc, 4)}` }], 'H⁺ de cada frasco, en mol/L'),
-      coincide: 'Coincide: el acético se ioniza poco, pero hay doscientas veces más ácido disuelto.',
+      coincide: 'Coincide: el acético se ioniza poco, pero hay quinientas veces más ácido disuelto.',
       noCoincide: `El acético tiene más: ${P2.de1000} de cada 1000 moléculas de una solución de ${f(P2.ac, 1)} mol/L dejan ${f(P2.hAc, 4)} mol/L de H⁺, más que el HCl diluido.`,
     },
     mira: Object.assign({ voz: 'Contemos iones, lupa por lupa.', pasos: [
@@ -425,7 +425,7 @@
       consigna: 'El medidor responde a los H⁺ que hay en cada litro. Cambia el exponente k y mira el pH.',
       mision: { texto: 'Encuentra el punto donde hay tanto H⁺ como OH⁻.', logrado: v => Math.abs(MA.desdePH(v.k).H - MA.desdePH(v.k).OH) < 1e-12, bien: 'Listo: los dos valen 10⁻⁷ mol/L. A una solución así se le llama neutra.' },
       voz: 'Mira el exponente del H⁺ y el número del medidor.',
-      leyenda: [{ s: pH_, t: 'lo que marca el medidor, sin unidad' }, { s: H_, t: 'moles de H⁺ en cada litro' }, { s: OH_, t: 'moles de OH⁻ en cada litro' }, { s: 'k', t: 'el número que tú eliges: [H⁺] = 10⁻ᵏ mol/L' }],
+      leyenda: [{ s: pH_, t: 'lo que marca el medidor, sin unidad' }, { s: H_, t: 'moles de H⁺ en cada litro' }, { s: OH_, t: 'moles de OH⁻ en cada litro' }, { s: 'k', t: 'tú lo eliges: [H⁺] = 10⁻ᵏ mol/L' }],
       controles: [{ id: 'k', etiqueta: 'k', color: 'c-o', min: 0, max: 14, paso: 1, inicio: 3, decimales: 0 }],
       dibujo: v => RECTA([{ tipo: 'punto', x: v.k, color: 'h', rotulo: `pH ${v.k}`, fila: 1 }]),
       lectura: v => [H_, ` = 10${sup(-v.k)} y `, OH_, ` = 10${sup(v.k - 14)} mol/L: `, Ph(`pH ${v.k}`)],
@@ -802,7 +802,7 @@
       { estado: { corte: 3 }, texto: `Por eso la equivalencia cae en pH ${f(PE6, 2)}, y el salto es más corto que con el HCl: va de cerca de 7 a cerca de 10.` },
       { estado: { corte: 3 }, texto: 'Si se titula una base débil, como el NH₃, con un ácido fuerte, queda NH₄⁺, que le da H⁺ al agua: la equivalencia cae bajo 7.', ecuacion: ['NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺'] },
       { estado: { corte: 4 }, texto: 'El indicador se elige para que vire dentro del salto: la fenolftaleína, que vira entre pH 8,2 y 10, sirve aquí. El naranja de metilo, entre 3,1 y 4,4, cambiaría mucho antes.' },
-    ] }, { pieza: 'ejes', datos: ejesTit({ curvas: [{ puntos: curva(undefined), color: 'h', discontinua: true, rotulo: 'HCl', en: [18, 1.2], desde: 1 }, { puntos: curva(KA.acetico), color: 'h', rotulo: 'CH₃COOH', en: [9, 5.6], desde: 2 }],
+    ] }, { pieza: 'ejes', datos: ejesTit({ curvas: [{ puntos: curva(undefined), color: 'h', discontinua: true, rotulo: 'HCl', en: [6, 2.3], desde: 1 }, { puntos: curva(KA.acetico), color: 'h', rotulo: 'CH₃COOH', en: [3, 6.1], desde: 2 }],
       puntos: [{ x: 25, y: 7, color: 'i', desde: 1 }, { x: 25, y: PE6, color: 'i', rotulo: f(PE6, 2), guias: true, desde: 3 }],
       alt: `Dos curvas de titulación con NaOH: la del HCl, punteada, salta en 25 mL y pasa por pH 7; la del ácido acético empieza más arriba y su equivalencia, también en 25 mL, cae en pH ${f(PE6, 2)}.` }).datos }),
     regla: {

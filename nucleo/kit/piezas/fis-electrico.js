@@ -77,7 +77,7 @@
   const cable = (x1, y1, x2, y2) => T.linea(x1, y1, x2, y2, { grosor: 2 });
   const punto = (x, y, r = 3.5) => `<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="currentColor"/>`;
   const camino = (pts, o = {}) => `<path d="M${pts.map(p => `${n(p[0])} ${n(p[1])}`).join('L')}${o.cerrar ? 'Z' : ''}" fill="${o.relleno || 'none'}"${o.op !== undefined ? ` fill-opacity="${o.op}"` : ''} stroke="${o.trazo || 'currentColor'}" stroke-width="${o.g || 2}" stroke-linejoin="round" stroke-linecap="round"${o.punteada ? ' stroke-dasharray="4 3"' : ''}/>`;
-  const COLOR_DE = { R: 'i', alambre: 'i', pila: 'o', A: 'h' };
+  const COLOR_DE = { R: 'i', alambre: 'i', pila: 'o', A: 'h', V: 'o' };
 
   // ---------------- Símbolos y objetos ----------------
   // Cada uno se dibuja centrado en (x, y) sobre un cable horizontal (h) o vertical. Devuelve { s, m, alto }: el SVG, el
@@ -158,6 +158,7 @@
     switch (e.tipo) {
       case 'foco': return foco(e, x, y, objeto);
       case 'A': return medidor(ctx, 'A', e.lectura, x, y, objeto);
+      case 'V': return medidor(ctx, 'V', e.lectura, x, y, objeto);   // un voltímetro puesto en serie (por error)
       case 'pila': return celda(e, x, y, h, objeto);
       case 'int': return interruptor(e, x, y);
       case 'alambre': return alambre(e, x, y);

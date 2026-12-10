@@ -161,13 +161,13 @@ test('las misiones: no están cumplidas al abrir y solo las cumple un caso del j
   }
 });
 
-test('el texto no trae «_», «^», NaN, undefined ni «[object Object]», tampoco en 60 semillas de los ejercicios', () => {
+test('el texto no trae «_», «^», NaN, undefined, «[object Object]» ni un decimal con punto, tampoco en 60 semillas de los ejercicios', () => {
   const todo = [];
   const junta = x => { if (x === null || x === undefined) return; if (typeof x === 'string') todo.push(x); else if (Array.isArray(x)) x.forEach(junta); else if (typeof x === 'object') for (const [k, v] of Object.entries(x)) if (!['figura', 'dibujo', 'revelar', 'datos', 'simbolo', 'id', 'error', 'pieza', '_caso'].includes(k) || (k === 'datos' && Array.isArray(v) && typeof v[0] === 'string')) junta(v); };
   junta(def.glosario); junta(def.historia);
   for (const i of def.ideas) { junta([i.lee, i.juega.consigna, i.juega.mision.texto, i.juega.mision.bien, i.predice, i.mira.pasos, i.regla, i.mundo, i.ejemplos]); for (let s = 0; s < 60; s++) junta([i.ahoraTu.generar(s), i.resuelve.generar(s)]); }
   assert.ok(todo.length > 5000);
-  for (const t of todo) assert.ok(!/[_^]|NaN|undefined|\[object|Infinity|\bnull\b/.test(t), t);
+  for (const t of todo) assert.ok(!/[_^]|NaN|undefined|\[object|Infinity|\bnull\b|\d\.\d/.test(t), t); // «\d.\d»: decimal con punto (auditoría, 10 dic)
 });
 
 test('cada papel tiene su color en toda la unidad (molde §5b): sin verde, y GF naranja y GC turquesa', () => {

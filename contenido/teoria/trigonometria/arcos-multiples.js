@@ -1335,7 +1335,7 @@
         { titulo: 'La canastilla lenta', texto: ['Ahora la segunda canastilla es M, que gira siempre la mitad que P. Si P gira ', X, ', M gira ', XM, ', que se lee «equis medios».'],
           pieza: 'trig-pos', dibujo: { datos: rueda4(100), estado: {} } },
         { titulo: 'El ángulo mitad', texto: 'A x/2 se le llama ángulo mitad. Su coseno es el avance de M: cuánto queda a la derecha o a la izquierda del centro.' },
-        { titulo: 'Qué mirar al jugar', texto: 'Gira P una vuelta entera. Abajo ves el avance de P y dos veces el cuadrado del avance de M. Resta los dos números en cada giro.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Gira P casi una vuelta entera. Abajo ves el avance de P y dos veces el cuadrado del avance de M. Resta los dos números en cada giro.' },
       ],
     },
     ejemplos: EJEMPLOS_4,

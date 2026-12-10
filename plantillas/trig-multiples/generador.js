@@ -79,7 +79,7 @@
     const [u, w] = rng.elegir(FR), daSen = rng.elegir([true, false]), s = Q(rng.elegir([1, -1]) * u, w), s2 = qM(s, s), f = daSen ? 'sen' : 'cos';
     const ok = daSen ? qR(UNO, qM(DOS, s2)) : qR(qM(DOS, s2), UNO);
     const preg = `Si ${f} x = ${T(s)}, ¿cuánto vale cos 2x?`;
-    return arma('Se conoce una sola razón del ángulo x.', preg, [D.cos2], ok, [
+    return arma('La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble.', preg, [D.cos2], ok, [
       err('TRAM-CRUZA', T(qN(ok)), `Usaste la forma de la otra razón. Con ${f} x va cos 2x = ${daSen ? '1 − 2 sen²x' : '2 cos²x − 1'}.`),
       err('TRAM-SIN-DOS', T(daSen ? qR(UNO, s2) : qR(s2, UNO)), `Elevaste bien al cuadrado: ${T(s2)}. Falta el 2 que multiplica al cuadrado.`),
       err('TRAM-LINEAL', T(qM(DOS, s)), 'Duplicaste el dato. El coseno del doble no es el doble de la razón.'),
@@ -90,7 +90,7 @@
   function sumaDoble(rng) {
     const [op, u, w] = rng.elegir(SUMAS), m = Q(u, w), m2 = qM(m, m), mas = op === '+', ok = mas ? qR(m2, UNO) : qR(UNO, m2);
     const preg = `Si sen x ${op} cos x = ${T(m)}, ¿cuánto vale sen 2x?`;
-    return arma('Un problema de examen: no hace falta hallar x.', preg, [D.sen2, D.pit, D.bin], ok, [
+    return arma('Un problema de examen sobre el ángulo x.', preg, [D.sen2, D.pit, D.bin], ok, [
       err('TRAM-SIGNO-DOBLE', T(qN(ok)), `Elevaste bien al cuadrado: ${T(m2)}. Pero el cuadrado de una ${mas ? 'suma' : 'resta'} da 1 ${mas ? '+' : '−'} sen 2x.`),
       err('TRAM-SIN-DOS', T(qD(ok, DOS)), 'Ese es el producto sen x cos x. Se pide sen 2x, que es dos veces ese producto.'),
       err('TRAM-SIN-UNO', T(m2), `Elevaste bien al cuadrado: ${T(m2)}. Falta el 1 que dejan sen²x + cos²x.`),
@@ -115,7 +115,7 @@
     const t = Q(...rng.elegir(TANS)), t2 = qM(t, t), mas = qS(UNO, t2), men = qR(UNO, t2), num = qM(DOS, t), pideSen = rng.elegir([true, false]);
     const ok = pideSen ? qD(num, mas) : qD(men, mas), f = pideSen ? 'sen' : 'cos';
     const preg = `Si tan x = ${T(t)}, ¿cuánto vale ${f} 2x?`;
-    return arma('Con la tangente de x también salen el seno y el coseno del doble.', preg, [D.sc2], ok, pideSen ? [
+    return arma('El haz de una lámpara giró un ángulo x frente a una pared; otro haz giró el doble.', preg, [D.sc2], ok, pideSen ? [
       err('TRAM-DENOMINADOR', T(qD(num, men)), `Ese valor es tan 2x. El seno del doble lleva abajo 1 + tan²x: ${T(mas)}.`),
       err('TRAM-LINEAL', T(num), `Ese es solo el numerador. Falta dividir entre 1 + tan²x, que es ${T(mas)}.`),
       err('TRAM-SIN-DOS', T(qD(t, mas)), `El denominador, ${T(mas)}, está bien. Arriba falta el 2.`),
@@ -132,7 +132,7 @@
   function tanCuadruple(rng) {
     const t = Q(...rng.elegir([[1, 2], [1, 3], [2, 1], [3, 1], [1, 4], [2, 3], [1, 5], [3, 2], [-1, 2], [-1, 3]])), d = tan2(t), ok = tan2(d);
     const preg = `Si tan x = ${T(t)}, ¿cuánto vale tan 4x?`;
-    return arma('El ángulo 4x es el doble de 2x: la fórmula se usa dos veces.', preg, [D.tan2], ok, [
+    return arma('Un haz de luz gira un ángulo x, y otro, cuatro veces ese ángulo: 4x.', preg, [D.tan2], ok, [
       err('TRAM-SIN-SEGUNDA', T(d), `Ese valor es tan 2x. Falta duplicar otra vez: tan 4x se arma con tan 2x = ${T(d)}.`),
       err('TRAM-LINEAL', T(qM(DOS, d)), `Hallaste bien tan 2x = ${T(d)}, pero después lo duplicaste. La segunda vez también va la fórmula entera.`),
       err('TRAM-RESTA-AL-REVES', T(qN(ok)), `El tamaño está bien. En el segundo paso el denominador es 1 − ${T(qM(d, d))}: revisa su signo.`),
@@ -146,7 +146,7 @@
     const [u, w] = rng.elegir(COS2), c = Q(rng.elegir([1, -1]) * u, w), pideSen = rng.elegir([true, false]), f = pideSen ? 'sen' : 'cos';
     const num = pideSen ? qR(UNO, c) : qS(UNO, c), otro = pideSen ? qS(UNO, c) : qR(UNO, c), ok = qD(num, DOS);
     const preg = `Si cos 2x = ${T(c)}, ¿cuánto vale ${f}²x?`;
-    return arma('Se conoce el coseno del ángulo doble y se pide un cuadrado.', preg, [D.dsen, D.dcos], ok, [
+    return arma('La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble.', preg, [D.dsen, D.dcos], ok, [
       err('TRAM-SIGNO-DEGRADA', T(qD(otro, DOS)), `Dividiste bien entre 2, pero ese es el otro cuadrado. Aquí va 1 ${pideSen ? '−' : '+'} cos 2x.`),
       err('TRAM-SIN-DIVIDIR', T(num), `El numerador, ${T(num)}, está bien. Falta dividirlo entre 2.`),
       err('TRAM-LINEAL', T(qD(c, DOS)), 'Tomaste la mitad del dato. La mitad va después de sumar o restar el dato a 1.'),
@@ -157,7 +157,7 @@
     const [u, w] = rng.elegir(COS2.slice(0, 8)), c = Q(rng.elegir([1, -1]) * u, w), a = rng.entero(2, 6); let b = rng.entero(1, 6); if (b === a) b = a === 6 ? 1 : a + 1;
     const s2 = qD(qR(UNO, c), DOS), c2 = qD(qS(UNO, c), DOS), E = (p, q) => qS(qM(Q(a), p), qM(Q(b), q)), ok = E(s2, c2);
     const preg = `Si cos 2x = ${T(c)}, ¿cuánto vale E = ${a} sen²x + ${b === 1 ? '' : b + ' '}cos²x?`;
-    return arma('Hay que bajar la potencia de los dos cuadrados.', preg, [D.dsen, D.dcos], ok, [
+    return arma('La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble.', preg, [D.dsen, D.dcos], ok, [
       err('TRAM-SIGNO-DEGRADA', T(E(c2, s2)), `Los dos cuadrados, ${T(s2)} y ${T(c2)}, están bien, pero cambiados: el seno lleva 1 − cos 2x.`),
       err('TRAM-SIN-DIVIDIR', T(E(qR(UNO, c), qS(UNO, c))), 'Sumaste y restaste bien el dato a 1. Falta dividir cada cuadrado entre 2.'),
       err('TRAM-PITAGORICA', String(a + b), `Sacar factor común sirve si los coeficientes son iguales. Aquí son ${a} y ${b}.`),
@@ -167,7 +167,7 @@
   function cuarto(rng) {
     const [u, w] = rng.elegir(COS2.slice(0, 8)), c = Q(rng.elegir([1, -1]) * u, w), k = rng.elegir([8, 16]), ok = qM(Q(k, 8), qR(UNO, c));
     const preg = `Si cos 4x = ${T(c)}, ¿cuánto vale E = ${k} sen²x cos²x?`;
-    return arma('Un problema de examen: se degrada dos veces.', preg, [D.sen2, D.da], ok, [
+    return arma('Un problema de examen sobre el ángulo x.', preg, [D.sen2, D.da], ok, [
       err('TRAM-SIGNO-DEGRADA', T(qM(Q(k, 8), qS(UNO, c))), 'Llegaste bien a sen²2x. Pero el cuadrado de un seno se degrada con el signo menos.'),
       err('TRAM-SIN-DOS', T(qD(qR(UNO, c), DOS)), `Ese valor es sen²2x. Pero ${k} sen²x cos²x es ${k / 4} veces sen²2x.`),
       err('TRAM-SIN-DIVIDIR', T(qM(Q(k, 4), qR(UNO, c))), 'Degradaste con el signo correcto, pero falta dividir entre 2.'),
@@ -181,7 +181,7 @@
     const [u, w] = rng.elegir(COS2), c = Q(rng.elegir([1, -1]) * u, w), pideSen = rng.elegir([true, false]), f = pideSen ? 'sen' : 'cos';
     const num = pideSen ? qR(UNO, c) : qS(UNO, c), otro = pideSen ? qS(UNO, c) : qR(UNO, c), ok = qD(num, DOS);
     const preg = `Si cos x = ${T(c)}, ¿cuánto vale ${f}²(x/2)?`;
-    return arma('La canastilla M gira la mitad que P. Se pide un cuadrado: todavía sin signo.', preg, [D.msen, D.mcos], ok, [
+    return arma('La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad.', preg, [D.msen, D.mcos], ok, [
       err('TRAM-SIGNO-DEGRADA', T(qD(otro, DOS)), `Dividiste bien entre 2, pero ese es el otro cuadrado. Aquí va 1 ${pideSen ? '−' : '+'} cos x.`),
       err('TRAM-SIN-DIVIDIR', T(num), `El numerador, ${T(num)}, está bien. Falta dividirlo entre 2.`),
       err('TRAM-LINEAL', T(qD(c, DOS)), 'Tomaste la mitad del coseno. La mitad del ángulo no da la mitad del valor.'),
@@ -193,7 +193,7 @@
     const lo = 90 * (q - 1) + (extra ? 360 : 0), hi = lo + 90, cm = Math.floor(((lo + hi) / 4) / 90) + 1, f = pideSen ? 'sen' : 'cos';
     const c = Q(n, d), raiz = Q(...(pideSen ? rs : rc)), sg = SG[cm][pideSen ? 0 : 1], cuad = qM(raiz, raiz), ok = Q(sg * raiz[0], raiz[1]), otra = pideSen ? rc : rs;
     const preg = `Si cos x = ${T(c)} y ${extra ? `${lo}° < x < ${hi}°` : `x está en el cuadrante ${ROM[q]}`}, ¿cuánto vale ${f}(x/2)?`;
-    return arma(extra ? 'El ángulo x pasa de una vuelta: su mitad no cae donde caería sin ella.' : 'El signo lo decide el cuadrante de x/2.', preg, [pideSen ? D.msen : D.mcos, D.signos], ok, [
+    return arma(extra ? 'La canastilla P de una rueda da más de una vuelta: gira un ángulo x, y la canastilla M, la mitad.' : 'La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad.', preg, [pideSen ? D.msen : D.mcos, D.signos], ok, [
       err('TRAM-CUADRANTE-ENTERO', T(qN(ok)), `El tamaño, ${T(raiz)}, está bien. Pero x/2 cae en el cuadrante ${ROM[cm]}, donde esa razón es ${signo(sg)}.`),
       err('TRAM-SIN-RAIZ', T(Q(sg * cuad[0], cuad[1])), `${T(cuad)} es el cuadrado. Falta sacar la raíz: ${T(raiz)}.`),
       err('TRAM-LINEAL', T(qD(c, DOS)), 'Tomaste la mitad del coseno. La mitad del ángulo no da la mitad del valor.'),
@@ -207,7 +207,7 @@
   function tripleT(rng) {
     const [u, w] = rng.elegir(FR.slice(0, 8).concat([[1, 2]])), s = Q(rng.elegir([1, 1, -1]) * u, w), esSen = rng.elegir([true, false]), f = esSen ? 'sen' : 'cos', s3 = qM(s, qM(s, s)), ok = triple(s, esSen);
     const preg = `Si ${f} x = ${T(s)}, ¿cuánto vale ${f} 3x?`;
-    return arma('La canastilla R gira el triple que P.', preg, [esSen ? D.sen3 : D.cos3], ok, [
+    return arma('La canastilla P de una rueda gira un ángulo x, y la canastilla R, el triple.', preg, [esSen ? D.sen3 : D.cos3], ok, [
       err('TRAM-LINEAL', T(qM(Q(3), s)), 'Triplicaste el dato. Falta el término con el cubo.'),
       err('TRAM-POTENCIA', T(s3), `Elevaste el dato al cubo. Eso es ${f}³x; en ${f} 3x, el 3 triplica el ángulo.`),
       err('TRAM-CRUZA-FORMULA', T(qN(ok)), `Las cuentas están bien, pero con el orden de la otra fórmula. Aquí va ${esSen ? '3 sen x − 4 sen³x' : '4 cos³x − 3 cos x'}.`),
@@ -219,7 +219,7 @@
     const sen = Q(ss * p, 5), cos = Q(sc * r, 5), dato = daSen ? sen : cos, otro = daSen ? cos : sen, fd = daSen ? 'sen' : 'cos', fp = daSen ? 'cos' : 'sen';
     const ok = triple(otro, !daSen), mal = triple(qN(otro), !daSen);
     const preg = `Si ${fd} x = ${T(dato)} y x está en el cuadrante ${ROM[q]}, ¿cuánto vale ${fp} 3x?`;
-    return arma('Primero hace falta la otra razón, con su signo.', preg, [daSen ? D.cos3 : D.sen3, D.pit, D.signos], ok, [
+    return arma('La canastilla P de una rueda gira un ángulo x, y la canastilla R, el triple.', preg, [daSen ? D.cos3 : D.sen3, D.pit, D.signos], ok, [
       err('TR12', T(mal), `La fórmula está bien, pero en el cuadrante ${ROM[q]} el ${fp === 'sen' ? 'seno' : 'coseno'} es ${signo(daSen ? sc : ss)}: ${fp} x = ${T(otro)}.`),
       err('TRAM-CRUZA', T(triple(dato, !daSen)), `Pusiste el dato en la fórmula. El dato es ${fd} x, y la fórmula de ${fp} 3x pide ${fp} x = ${T(otro)}.`),
       err('TRAM-LINEAL', T(qM(Q(3), otro)), `Hallaste bien ${fp} x = ${T(otro)}, pero lo triplicaste. Falta el término con el cubo.`),
@@ -230,7 +230,7 @@
     const [u, w] = rng.elegir(COS2), c = Q(rng.elegir([1, -1]) * u, w), esSen = rng.elegir([true, false]), f = esSen ? 'sen' : 'cos';
     const ok = esSen ? qS(UNO, qM(DOS, c)) : qR(qM(DOS, c), UNO);
     const preg = `Si cos 2x = ${T(c)}, ¿cuánto vale ${f} 3x ÷ ${f} x?`;
-    return arma('Un problema de examen: el triple y la degradación juntos.', preg, [esSen ? D.sen3 : D.cos3, esSen ? D.dsen : D.dcos], ok, [
+    return arma('Un problema de examen sobre el ángulo x y su triple.', preg, [esSen ? D.sen3 : D.cos3, esSen ? D.dsen : D.dcos], ok, [
       err('TRAM-LINEAL', '3', `Daría 3 si ${f} 3x fuera el triple de ${f} x. Al dividir la fórmula queda ${esSen ? '3 − 4 sen²x' : '4 cos²x − 3'}.`),
       err('TRAM-SIN-DEGRADAR', T(esSen ? qR(Q(3), qM(Q(4), c)) : qR(qM(Q(4), c), Q(3))), `Dividiste bien la fórmula. Pero pusiste cos 2x en el lugar de ${f}²x: antes hay que degradar.`),
       err('TRAM-CRUZA-FORMULA', T(esSen ? qR(qM(DOS, c), UNO) : qS(UNO, qM(DOS, c))), `Ese es el cociente con la otra razón. Aquí queda ${esSen ? '1 + 2 cos 2x' : '2 cos 2x − 1'}.`),

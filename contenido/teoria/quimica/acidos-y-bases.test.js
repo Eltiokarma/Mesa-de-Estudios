@@ -50,14 +50,14 @@ test('Predice, misiones y «En el mundo», rehechos aparte', () => {
   assert.match(I('acido-da-proton').predice.opciones.find(o => o.correcta).texto, /^El agua/);
   assert.equal(I('acido-da-proton').juega.mision.logrado({ k: 'hf', p: 2 }), true);
   assert.equal(I('acido-da-proton').juega.mision.logrado({ k: 'hcl', p: 2 }), false);
-  // Idea 2: acético 0,1 mol/L con Ka = 1,8 × 10⁻⁵ (cuadrática, sin el motor) contra HCl 0,0005 mol/L. Auditoría (10 dic):
-  // con HCl 0,001 la diferencia era de 1,3 veces, y redondear «13 de cada 1000» a 1 % daba «iguales»; ahora es más del doble.
-  const Ka = 1.8e-5, x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * 0.1)) / 2;
-  assert.ok(x > 2 * 0.0005, 'el acético deja más del doble de H⁺ que el HCl diluido');
-  assert.ok(x / 0.1 * 1000 > 10 && 0.01 * 0.1 > 0.0005, 'aun redondeando a 1 %, el acético gana');
-  assert.match(plano(I('fuerte-no-es-concentrado').predice.pregunta), /HCl se diluye hasta 0,0005 mol\/L/);
+  // Idea 2: acético 0,5 mol/L con Ka = 1,8 × 10⁻⁵ (cuadrática, sin el motor) contra HCl 0,001 mol/L. Auditoría (10 dic):
+  // con acético 0,1 la diferencia era de 1,3 veces, y redondear «13 de cada 1000» a 1 % daba «iguales»; ahora es 3 veces.
+  const Ka = 1.8e-5, x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * 0.5)) / 2;
+  assert.ok(x > 2 * 0.001, 'el acético deja más del doble de H⁺ que el HCl diluido');
+  assert.match(plano(I('fuerte-no-es-concentrado').predice.pregunta), /HCl se diluye hasta 0,001 mol\/L.*a 0,5 mol\/L/);
   const datos2 = plano(I('fuerte-no-es-concentrado').predice.datos);
-  assert.ok(datos2.includes(`se ionizan ${Math.round(1000 * x / 0.1)} de cada 1000`), datos2);
+  assert.ok(datos2.includes(`se ionizan ${Math.round(1000 * x / 0.5)} de cada 1000`), datos2);
+  assert.ok(Math.round(1000 * x / 0.5) / 1000 * 0.5 > 2 * 0.001, 'con lo que dicen los Datos, el acético gana por más del doble');
   // La lupa de HF: 0,2 mol/L son 40 dibujos de 0,005 mol/L, y se ionizan 2 (Ka = 6,8 × 10⁻⁴).
   const KHF = 6.8e-4, xf = (-KHF + Math.sqrt(KHF * KHF + 4 * KHF * 0.2)) / 2;
   assert.equal(Math.round(xf / 0.005), 2);
@@ -176,5 +176,18 @@ test('lupas: cada partícula tiene su casilla, ninguna es más ancha que la casi
         assert.ok(largo <= ancho + 8, `${donde}: la cuenta «${cuenta.slice(k, k + porFila).join(' ')}» no cabe en ${Math.round(ancho)}`);
       }
     }
+  }
+});
+
+// Auditoría (10 dic): en la Mira de la titulación, «HCl» caía sobre su curva y «CH₃COOH» sobre la del acético y la guía
+// de 8,72. Cada rótulo de curva queda a más de 0,4 de pH de toda curva y de toda guía en su tramo (unos 1,7 mL por letra,
+// 1 de pH de alto).
+test('titulación: los rótulos de las curvas no pisan ninguna curva ni la guía', () => {
+  const d = I('titulacion').mira.datos;
+  const guias = d.puntos.filter(p => p.guias).map(p => p.y);
+  for (const c of d.curvas.filter(x => x.rotulo)) {
+    const [x0, y0] = c.en, x1 = x0 + 1.7 * c.rotulo.replace(/[₀-₉]/g, '').length;
+    for (const o of d.curvas) for (const [x, y] of o.puntos) if (x >= x0 && x <= x1) assert.ok(y < y0 - 0.4 || y > y0 + 1.4, `«${c.rotulo}» pisa una curva en x = ${x} (pH ${y.toFixed(2)})`);
+    for (const g of guias) if (x0 < 25) assert.ok(g < y0 - 0.4 || g > y0 + 1.4, `«${c.rotulo}» pisa la guía de pH ${g}`);
   }
 });

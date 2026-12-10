@@ -56,14 +56,15 @@ de la sangre; el ácido láctico del ejercicio): sí. OpenStax A&P 2e §23.4: el
 | 2 | 10 de las lecciones | Juega y revelar de la idea 5 | Cinco cuentas en un renglón de 304: «0 OH⁻» y «0 H₂O» se pisan. | `cuentaPorFila: 3`. Misma prueba. |
 | 3 | 13 (Datos sin el paso) | Predice de la idea 5 | Los Datos traían los moles ya hechos («En 200 mL de HCl de 0,2 mol/L hay 0,04 mol de H⁺», «… 0,02 mol de OH⁻»): la predicción es justo contar moles en vez de volúmenes. Y la prueba propia lo exigía. | Datos: «200 mL son 0,2 L» y «Cada HCl entrega un H⁺, y cada NaOH, un OH⁻» (n = C · V está en «Lee»). La prueba propia ahora exige que no estén los moles. |
 | 4 | 13 (Datos sin el paso) | práctica `ph-fuerte` (y «Ahora tú» de la idea 3, que sale del mismo motor) | El Dato de ejemplo «log 10⁻³ = −3» es la cuenta del problema cuando el ácido tiene 0,001 mol/L: 100 de 400 semillas. | El ejemplo del Dato pasa a «log 10⁻⁹ = −9» (ningún problema de esos tipos pide 10⁻⁹). Prueba nueva en 400 semillas; papel regenerado. |
-| 5 | 16 y 14 (Predice limpia) | Predice de la idea 2 | HCl 0,001 contra acético 0,0013 mol/L: 1,3 veces. El que redondea «13 de cada 1000» a 1 % saca 0,001 = 0,001 y elige «Los dos igual», que no es su error. | HCl de 0,0005 mol/L (el acético tiene 2,6 veces más; aun redondeando a 1 % gana), «200 veces más ácido» en las explicaciones. La K_a no hace falta en Datos: va la parte ionizada (13 de cada 1000), que es lo que usa la cuenta. Prueba propia ajustada. |
+| 5 | 16 y 14 (Predice limpia) | Predice de la idea 2 | HCl 0,001 contra acético 0,0013 mol/L: 1,3 veces. El que redondea «13 de cada 1000» a 1 % saca 0,001 = 0,001 y elige «Los dos igual», que no es su error. | Acético de 0,5 mol/L contra el mismo HCl de 0,001 (se probó antes HCl 0,0005, pero «0,0005 mol/L» se salía de la etiqueta del frasco): se ionizan 6 de cada 1000 y deja 0,003 mol/L, 3 veces más; «500 veces más ácido» en las explicaciones. La K_a no hace falta en Datos: va la parte ionizada, que es lo que usa la cuenta. Prueba propia: rehace la cuadrática y exige que con lo que dicen los Datos el acético gane por más del doble. |
 | 6 | 19 (hecho verificado) | «En el mundo» de la idea 2 | «El jugo gástrico … es bastante más ácido que el vinagre»: OpenStax da pH 1,5 a 3,5 para el estómago, y el vinagre de 0,8 mol/L ronda pH 2,4. No siempre es más ácido. | «… y aun así, en sus momentos más ácidos, tiene más H⁺ por litro que el vinagre» (pH 1,5 son 0,03 mol/L contra 0,004). Fuente acortada (sin la palabra pH, que movía el término «escala de pH» del glosario a la idea 2). |
+| 8 | 10 de las lecciones (rótulo sobre trazo) | Mira de la idea 6 | «HCl» cae sobre su propia curva (en 18 mL, pH 1,2) y «CH₃COOH» toca la curva del acético y el punto de la equivalencia. | Rótulos en (6; 2,3) y (3; 6,1), entre las dos curvas y bajo la guía de 8,72. Prueba nueva en `acidos-y-bases.test.js` (con los rótulos de antes, falla). |
 | 7 | 15 (distractor con su error) | ejemplo 6.11 | «La D multiplica 0,5 por 14 sin pasar a litros: 7 g»: 0,5 · 14 = 7 son mol, no gramos; no es una cuenta que un alumno termine en «7 g». | D = 0,07 g: «da los moles de los 100 mL sin pasarlos a gramos». |
 
 ### Baja
 | # | Punto | Dónde | Evidencia | Corrección |
 |---|---|---|---|---|
-| 1 | 3 (leyenda) | Juega de la idea 3 | «k: el exponente que tú eliges»: el exponente es −k. | «k: el número que tú eliges: [H⁺] = 10⁻ᵏ mol/L». |
+| 1 | 3 (leyenda) | Juega de la idea 3 | «k: el exponente que tú eliges»: el exponente es −k. | «k: tú lo eliges: [H⁺] = 10⁻ᵏ mol/L» (tope de 8 palabras). |
 | 2 | fuente | «En el mundo» de la idea 3 | La fuente nombraba PMEL; lo comprobado es la colección «Ocean acidification» de noaa.gov. | Fuente cambiada. |
 | 3 | 9 / lección 3 | regla de la idea 1 | Arrhenius y Lewis aparecen por primera vez en la regla (Lee ya tiene 4 tarjetas, el tope). Lewis está en el glosario y en 2 ejemplos; Arrhenius, en 1. | No se tocó: decidir si va una tarjeta de Lee para Lewis (sacando otra) o si basta la regla. Gerson revisa. |
 | 4 | 8 | Juega y Predice de la idea 1 | La figura es solo texto («Cl — H + H₂O») en una caja grande y vacía. | No se tocó (la pieza `quim-molecula` es así en todo el curso). |
@@ -109,9 +110,10 @@ Todo lo alto y lo medio quedó corregido, cada cosa con su prueba (que falla con
 - Media 4: `plantillas/acidos-bases-practica/motor.js` (D3.pot, «log 10⁻⁹ = −9»); prueba nueva en
   `generador.test.js` (con la versión anterior falla en la semilla 0 de `ph-fuerte` con 0,001 mol/L); `papel.json`
   regenerado con `herramientas/papel-generador.js` (solo cambia ese Dato del problema 4).
-- Media 5: `P2.hcl` = 0,0005 en Predice, Mira, figuras y explicaciones; la prueba propia rehace la ventaja aparte.
+- Media 5: `P2.ac` = 0,5 (y `AC` a 0,5 mol/L) en Predice, Mira, figuras y explicaciones; la prueba propia rehace la ventaja aparte. La misma Predice y los mismos ids: el avance (`prediccionAB`) no cambia.
 - Media 6 y Baja 2: textos y fuentes de «En el mundo» de las ideas 2 y 3 (topes de 60 palabras y 140 caracteres).
 - Media 7: distractor D del ejemplo 6.11.
+- Media 8: rótulos de las curvas de la Mira de la titulación, con su prueba.
 - Baja 1: leyenda de k.
 - Quedan para Gerson: Baja 3 (Lewis y Arrhenius en la regla) y lo del núcleo. Quedan sin tocar las Bajas 4, 5, 6 y 8.
 - Después: validador con `calidad: 2` simulada (200 semillas): 0. `npm run -s test:corto` de la teoría, la práctica,
