@@ -1158,6 +1158,19 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // pol-01 y pol-02 (10 dic, etapa 17, Poliedros; reserva). geo-poliedros es un generador sin motor: aquí se cuenta
+  // aparte. pol-01: se arma la pirámide arista por arista; al cortar una esquina, cada arista que llegaba a ella deja una
+  // arista nueva (el borde de la cara chica). pol-02: el octaedro regular por coordenadas (±s, 0, 0)…, con arista s√2;
+  // los factores se redondean a 1,41 y 1,73 como pide el enunciado.
+  'pol-01': d => { const aristas = []; for (let i = 0; i < d.n; i++) aristas.push([i, (i + 1) % d.n], [i, d.n]);
+    const grado = Array(d.n + 1).fill(0); for (const [i, j] of aristas) { grado[i]++; grado[j]++; }
+    const nuevas = grado.reduce((s, g) => s + g, 0), V = d.n + 1, A = aristas.length, despues = A + nuevas;
+    return { correcta: despues, errores: { 'GE-POLI5-una-por-esquina': A + V, 'GE-POLI5-tres-por-esquina': A + 3 * V, 'GE-POLI3': 2 * despues } }; },
+  'pol-02': d => { const s = 1 / Math.SQRT2, P = [[s, 0, 0], [-s, 0, 0], [0, s, 0], [0, -s, 0], [0, 0, s], [0, 0, -s]];
+    const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), arista = dd(P[0], P[2]), opuestos = dd(P[0], P[1]);
+    if (Math.abs(arista - 1) > 1e-12) throw new Error('el octaedro no tiene arista 1');
+    const r1 = x => Math.round(x * 10) / 10, f2 = Math.round(opuestos * 100) / 100, f3 = Math.round(Math.hypot(1, 1, 1) * 100) / 100;
+    return { correcta: r1(d.a * f2), errores: { 'GE-POLI9-suma-aristas': 2 * d.a, 'GE-POLI9-arista': d.a, 'GE-POLI9': r1(d.a * f3) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;
@@ -1270,6 +1283,40 @@ const V = {
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
   'tt-02': d => { const r = motor('transformaciones-trig').cociente({ p: d.p, q: d.q, num: '+', den: '+' }), e = r.errores;
     return { correcta: r.texto, errores: { 'TT4-no-divide-entre-2': e.sinDividir.texto, 'TT2-semidiferencia-por-semisuma': e.intercambia.texto, 'TT3-cot-por-tan': e.funcion.texto } }; },
+  // trf-01 y trf-02 (reserva, 10 dic, Etapa 17: «Transformaciones y series»; las formas ya tienen 10 pares). Cuentas aparte,
+  // sin el generador: la resta de cosenos con Math.cos de los dos ángulos, y el cociente comprobado con Math en toda una
+  // vuelta antes de escribir su tangente.
+  'trf-01': d => { const R = g => Math.cos(g * PI / 180), v = R(d.a) - R(d.b);
+    return { correcta: v, errores: { 'TRF-SIGNO-resta-de-cosenos-sin-el-menos': -v, 'TRF-CRUCE-resta-de-cosenos-con-cosenos': 2 * R((d.a + d.b) / 2) * R((d.a - d.b) / 2),
+      'TR16-resta-de-cosenos-lineal': R(d.a - d.b) } }; },
+  'trf-02': d => { const R = g => g * PI / 180, h = (d.p - d.q) / 2;
+    const E = (Math.sin(R(d.p)) - Math.sin(R(d.q))) / (Math.cos(R(d.p)) + Math.cos(R(d.q)));
+    if (Math.abs(E - Math.tan(R(h))) > 1e-9) throw new Error('el cociente no es la tangente de la semidiferencia');
+    return { correcta: `tan ${h}°`, errores: { 'TT2-semidiferencia-por-semisuma': `tan ${(d.p + d.q) / 2}°`, 'TT4-no-divide-entre-2': `tan ${d.p - d.q}°`, 'TT3-cot-por-tan': `cot ${h}°` } }; },
+
+  // lp-01 y lp-02 (reserva, 10 dic, Etapa 17: «Lógica proposicional»; las formas ya tienen 10 pares). Ítems de la práctica
+  // logica-practica, verificados aquí sin su motor: lp-01 lee la fórmula con un analizador propio y recorre las 8 filas;
+  // lp-02 prueba el condicional en cada número del tramo.
+  'lp-01': d => {
+    const OP = { '∧': (a, b) => a && b, '∨': (a, b) => a || b, '→': (a, b) => !a || b, '↔': (a, b) => a === b };
+    const leer = t => { const tk = t.match(/[pqrs]|~|[∧∨→↔]|[()]/g); let i = 0;
+      const atomo = () => { const x = tk[i++]; if (x === '~') { const a = atomo(); return v => !a(v); } if (x === '(') { const e = expr(); i++; return e; } return v => v[x]; };
+      const expr = () => { const a = atomo(); if (OP[tk[i]]) { const op = OP[tk[i++]], b = atomo(); return v => op(a(v), b(v)); } return a; };
+      const e = expr(); if (i !== tk.length) throw new Error(`no leo ${t}`); return e; };
+    const falsas = t => { const f = leer(t); let n = 0; for (let k = 0; k < 8; k++) if (!f({ p: !(k & 4), q: !(k & 2), r: !(k & 1) })) n++; return n; };
+    const c = falsas(d.formula);
+    return { correcta: c, errores: { 'LP-cuenta-las-verdaderas': 8 - c, 'LP-o-como-y': falsas(d.formula.replace('∨', '∧')), 'condicional-como-bicondicional': falsas(d.formula.replace('→', '↔')) } };
+  },
+  'lp-02': d => {
+    const primo = n => n > 1 && [...Array(n).keys()].slice(2).every(k => n % k);
+    let contra = 0, uno = 0, pares = 0, cumplen = 0;
+    for (let x = d.desde; x <= d.hasta; x++) {
+      const impar = x % 2 === 1;
+      if (impar && !primo(x)) { contra++; if (x !== 1) uno++; } else cumplen++;
+      if (!impar) pares++;
+    }
+    return { correcta: contra, errores: { 'LP-olvida-que-1-no-es-primo': uno, 'LP-antecedente-falso-tambien-falla': contra + pares, 'LP-cuenta-los-que-cumplen': cumplen } };
+  },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).
   'cp-01': d => { const r = motor('coordenadas-polares').aPolares({ x: d.x, y: d.y }), e = r.errores;

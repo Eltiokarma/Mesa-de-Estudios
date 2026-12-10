@@ -164,8 +164,12 @@
         enunciadoR: [`¿Cuál de estos enunciados es una proposición? I. ${no[cats[0]]} II. ${c} III. ${no[cats[1]]}`],
         pasos: [paso('pide', 'Piden el enunciado que es una proposición.'), paso('datos', 'Hay tres enunciados. Se revisa uno por uno si afirma algo.'),
           paso('regla', 'Una proposición afirma algo que es verdadero o falso. Una pregunta, una orden, un deseo o una frase que no dice de qué habla no lo son.'),
-          paso('cuentas', `El I ${QUE_ES[cats[0]]}. El III ${QUE_ES[cats[1]]}. El II afirma algo que se puede revisar.`),
-          paso('sentido', falsa ? 'El II es falso, y eso no importa: una afirmación falsa sigue siendo una proposición.' : 'El II es verdadero, pero bastaba con que se pudiera decir si es V o F.')],
+          banco === 'resuelve'
+            ? paso('cuentas', `El I ${QUE_ES[cats[0]]}. El III ${QUE_ES[cats[1]]}. El II afirma algo que se puede revisar.`)
+            : paso('cuentas', `Entre las alternativas hay una pregunta, una orden, una exclamación o un deseo, y una frase que no dice de qué habla: ninguna afirma algo que se pueda revisar. «${c.replace(/\.$/, '')}» sí lo hace.`),
+          paso('sentido', banco === 'resuelve'
+            ? (falsa ? 'El II es falso, y eso no importa: una afirmación falsa sigue siendo una proposición.' : 'El II es verdadero, pero bastaba con que se pudiera decir si es V o F.')
+            : (falsa ? 'Es falso, y eso no importa: una afirmación falsa sigue siendo una proposición.' : 'Es verdadero, pero bastaba con que se pudiera decir si es V o F.'))],
         respuesta: ['El ', R('II'), ': ', c.replace(/\.$/, '')],
         _datos: { neg: false, correcta: c, falsa },
       };
@@ -180,8 +184,11 @@
       enunciadoR: [`¿Cuál de estos enunciados no es una proposición? I. ${fs[0]} II. ${vs[0]} III. ${c}`],
       pasos: [paso('pide', 'Piden el enunciado que no es una proposición.'), paso('datos', 'Hay tres enunciados. Se revisa uno por uno si afirma algo.'),
         paso('regla', 'Una proposición afirma algo que es verdadero o falso. Una pregunta, una orden, un deseo o una frase que no dice de qué habla no lo son.'),
-        paso('cuentas', `El I afirma algo y es falso. El II afirma algo y es verdadero. El III ${QUE_ES[k]}.`),
-        paso('sentido', 'El I es falso y aun así es una proposición: lo que cuenta es que afirme algo que se pueda revisar.')],
+        banco === 'resuelve'
+          ? paso('cuentas', `El I afirma algo y es falso. El II afirma algo y es verdadero. El III ${QUE_ES[k]}.`)
+          : paso('cuentas', `Cuatro alternativas afirman algo que se puede revisar: dos son falsas y dos, verdaderas. «${c.replace(/[.]$/, '')}» ${QUE_ES[k]}.`),
+        paso('sentido', banco === 'resuelve' ? 'El I es falso y aun así es una proposición: lo que cuenta es que afirme algo que se pueda revisar.'
+          : 'Una afirmación falsa sigue siendo una proposición: lo que cuenta es que afirme algo que se pueda revisar.')],
       respuesta: ['El ', R('III'), ': ', c.replace(/[.]$/, '')],
       _datos: { neg: true, correcta: c, categoria: k },
     };
@@ -238,18 +245,20 @@
     if (vs.length < nV || fs.length < nF || ab.length < nA || otros.length < nO) return null;
     const items = rng.barajar([...vs.map(t => ({ t, k: 'V' })), ...fs.map(t => ({ t, k: 'F' })), ...ab.map(t => ({ t, k: 'A' })), ...otros.map(t => ({ t, k: 'O' }))]);
     const k = nV + nF, n = x => String(x), cuales = z => items.map((it, i) => (z.includes(it.k) ? ROM[i] : null)).filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' y $1');
+    // En prosa, con su sustantivo: «el enunciado V» no se confunde con el valor V.
+    const losE = z => { const c = items.filter(it => z.includes(it.k)).length; return `${c > 1 ? 'los enunciados' : 'el enunciado'} ${cuales(z)}`; };
     return {
       enunciado: [items.map((it, i) => `${ROM[i]}. ${it.t}`).join(' ')], pregunta: ['¿Cuántos de estos enunciados son proposiciones?'], datos: [D_PROP],
       correcta: n(k), clave: k,
-      errores: [nF ? err('L-FAL', n(nV), `Buscar las que afirman algo está bien, pero dejaste fuera ${nF > 1 ? 'las falsas' : 'la falsa'} (${cuales(['F'])}): así sale ${nV}. Una proposición falsa también cuenta.`, nV) : null,
-        err('LP-ABIERTO', n(k + nA), `Contar las afirmaciones está bien, pero sumaste ${cuales(['A'])}, que no ${nA > 1 ? 'dicen' : 'dice'} de qué o de quién ${nA > 1 ? 'hablan' : 'habla'}: así sale ${k + nA}.`, k + nA),
-        err('LP-ORACION', '5', 'Todas son oraciones con sentido, pero así sale 5. Una pregunta, una orden o un deseo no afirman nada que sea V o F.', 5),
-        err('LP-NO', n(5 - k), `Separar los enunciados está bien, pero contaste los que no son proposiciones (${cuales(['A', 'O'])}): así sale ${5 - k}.`, 5 - k)],
+      errores: [nF ? err('L-FAL', n(nV), `Buscar las que afirman algo está bien, pero dejaste fuera ${nF > 1 ? 'las falsas' : 'la falsa'}, ${losE(['F'])}: así sale ${nV}. Una proposición falsa también cuenta.`, nV) : null,
+        err('LP-ABIERTO', n(k + nA), `Contar las afirmaciones está bien, pero sumaste ${losE(['A'])}, que no ${nA > 1 ? 'dicen' : 'dice'} de qué o de quién ${nA > 1 ? 'hablan' : 'habla'}: así sale ${k + nA}.`, k + nA),
+        err('LP-ORACION', '5', `Todas son oraciones con sentido, pero así sale 5. ${may(losE(['A', 'O']))} no ${5 - k > 1 ? 'afirman' : 'afirma'} nada que sea V o F.`, 5),
+        err('LP-NO', n(5 - k), `Separar los enunciados está bien, pero contaste los que no son proposiciones, ${losE(['A', 'O'])}: así sale ${5 - k}.`, 5 - k)],
       pasos: [paso('pide', 'Piden cuántos de los cinco enunciados son proposiciones.'), paso('datos', 'Se revisa cada enunciado: ¿afirma algo que sea verdadero o falso?'),
         paso('regla', 'Una proposición afirma algo que es V o F. No lo son las preguntas, las órdenes, los deseos ni las frases que no dicen de qué hablan.'),
-        paso('cuentas', `Afirman algo que se puede revisar: ${cuales(['V', 'F'])}. No son proposiciones: ${cuales(['A', 'O'])}.`, [`5 − ${5 - k} = `, R(k)]),
-        paso('sentido', nF ? `${cuales(['F'])} ${nF > 1 ? 'son falsas' : 'es falsa'} y también ${nF > 1 ? 'cuentan' : 'cuenta'}: ser proposición no depende de ser verdadera.`
-          : `${cuales(['A'])} ${nA > 1 ? 'parecen afirmaciones, pero no dicen' : 'parece una afirmación, pero no dice'} de qué o de quién ${nA > 1 ? 'hablan' : 'habla'}: sin ese dato no ${nA > 1 ? 'son' : 'es'} V ni F.`)],
+        paso('cuentas', `Afirman algo que se puede revisar ${losE(['V', 'F'])}. No son proposiciones ${losE(['A', 'O'])}.`, [`5 − ${5 - k} = `, R(k)]),
+        paso('sentido', nF ? `${may(losE(['F']))} ${nF > 1 ? 'son falsos' : 'es falso'} y también ${nF > 1 ? 'cuentan' : 'cuenta'}: ser proposición no depende de ser verdadera.`
+          : `${may(losE(['A']))} ${nA > 1 ? 'parecen afirmaciones, pero no dicen' : 'parece una afirmación, pero no dice'} de qué o de quién ${nA > 1 ? 'hablan' : 'habla'}: sin ese dato no ${nA > 1 ? 'son' : 'es'} V ni F.`)],
       respuesta: [R(k === 1 ? '1 proposición' : `${k} proposiciones`)],
       _datos: { items: items.map(it => it.k) },
     };
@@ -399,8 +408,9 @@
       enunciado: [`${c.defs} «${frase}»`], pregunta: ['¿Qué fórmula dice lo mismo que la frase?'], datos: [D_ANT, D_YAQUE, D_SII], correcta: corr, clave: corr,
       errores: cands.map(([id, f]) => err(id, txt(f), `Reconocer p y q está bien. Pero ${txt(f)} dice «${dice(f, cx)}»: no es lo que dice la frase.`)),
       pasos: [paso('pide', 'Piden escribir la frase con p, q y una flecha.'), paso('datos', `p es «${c.p}» y q es «${c.q}». La frase: «${frase}»`),
-        paso('regla', `En un condicional, primero se busca la condición: ${fo.clave}.`),
-        paso('cuentas', 'El antecedente va a la izquierda de la flecha y el consecuente, a la derecha.', [R(corr)]),
+        corr.includes('↔') ? paso('regla', 'Un «si y solo si» pide los dos sentidos: es el bicondicional, que es V cuando sus dos partes valen lo mismo.')
+          : paso('regla', `En un condicional, primero se busca la condición: ${fo.clave}.`),
+        paso('cuentas', corr.includes('↔') ? 'Cada parte va a un lado de la doble flecha, en el orden de la frase.' : 'El antecedente va a la izquierda de la flecha y el consecuente, a la derecha.', [R(corr)]),
         paso('sentido', `Léela de vuelta: ${corr} dice «${dice(fo.f, cx)}». Dice lo mismo que la frase.`)],
       respuesta: [R(corr)],
       _datos: { frase, formula: corr },
@@ -640,10 +650,10 @@
     };
   }
   const VERBAL = [
-    { todos: 'Todos los buses salen temprano', c: 'Algún bus no sale temprano', ninguno: 'Ningún bus sale temprano', alguno: 'Algún bus sale temprano', otra: 'Todos los buses salen llenos', uno: 'Solo un bus no sale temprano' },
-    { todos: 'Todas las cajas tienen sello', c: 'Alguna caja no tiene sello', ninguno: 'Ninguna caja tiene sello', alguno: 'Alguna caja tiene sello', otra: 'Todas las cajas tienen etiqueta', uno: 'Solo una caja no tiene sello' },
-    { todos: 'Todos los alumnos trajeron su libro', c: 'Algún alumno no trajo su libro', ninguno: 'Ningún alumno trajo su libro', alguno: 'Algún alumno trajo su libro', otra: 'Todos los alumnos trajeron su cuaderno', uno: 'Solo un alumno no trajo su libro' },
-    { todos: 'Todos los puestos venden queso', c: 'Algún puesto no vende queso', ninguno: 'Ningún puesto vende queso', alguno: 'Algún puesto vende queso', otra: 'Todos los puestos venden pan', uno: 'Solo un puesto no vende queso' },
+    { todos: 'Todos los buses salen temprano', c: 'Algún bus no sale temprano', ninguno: 'Ningún bus sale temprano', alguno: 'Algún bus sale temprano', uno: 'Solo un bus no sale temprano' },
+    { todos: 'Todas las cajas tienen sello', c: 'Alguna caja no tiene sello', ninguno: 'Ninguna caja tiene sello', alguno: 'Alguna caja tiene sello', uno: 'Solo una caja no tiene sello' },
+    { todos: 'Todos los alumnos trajeron su libro', c: 'Algún alumno no trajo su libro', ninguno: 'Ningún alumno trajo su libro', alguno: 'Algún alumno trajo su libro', uno: 'Solo un alumno no trajo su libro' },
+    { todos: 'Todos los puestos venden queso', c: 'Algún puesto no vende queso', ninguno: 'Ningún puesto vende queso', alguno: 'Algún puesto vende queso', uno: 'Solo un puesto no vende queso' },
   ];
   const D_NEGQ = 'La negación de una frase es verdadera justo cuando la frase es falsa.';
   function negarCuant(rng, banco) {
@@ -653,12 +663,10 @@
       const errores = deAlguno
         ? [err('L-CUAN', b.c, 'Negar lo que se dice está bien, pero falta cambiar «algún»: si unos cumplen y otros no, esta frase y la original son verdaderas a la vez.'),
           err('L-CUAN', b.todos, 'Esta frase no niega la original: si todos cumplen, las dos son verdaderas a la vez.'),
-          err('LP-UNO', b.uno, 'Si solo uno no cumple, los demás sí: la original sería verdadera, y esta también. No es su negación.'),
-          err('LP-OTRA', b.otra, 'Habla de otra cosa: puede ser verdadera o falsa sin que cambie el valor de la frase original.')]
+          err('LP-UNO', b.uno, 'Si solo uno no cumple, los demás sí: la original sería verdadera, y esta también. No es su negación.')]
         : [err('L-CUAN', b.ninguno, 'Negar va por buen camino, pero «ninguno» pide demasiado: si unos cumplen y otros no, la original es falsa y esta también. Basta uno que no cumpla.'),
           err('L-CUAN', b.alguno, 'Cambiar «todos» por «algún» está bien, pero falta negar lo que se dice: si todos cumplen, las dos frases son verdaderas a la vez.'),
-          err('LP-UNO', b.uno, 'Con uno que no cumpla basta, pero pueden ser más: si dos no cumplen, la original es falsa y esta también.'),
-          err('LP-OTRA', b.otra, 'Habla de otra cosa: puede ser verdadera o falsa sin que cambie el valor de la frase original.')];
+          err('LP-UNO', b.uno, 'Con uno que no cumpla basta, pero pueden ser más: si dos no cumplen, la original es falsa y esta también.')];
       return {
         enunciado: [`«${frase}.»`], pregunta: ['¿Cuál es la negación de esta frase?'], datos: [D_NEGQ], correcta: corr, clave: corr, errores,
         pasos: [paso('pide', 'Piden la frase que es verdadera justo cuando la frase dada es falsa.'), paso('datos', `La frase habla de ${deAlguno ? 'al menos uno' : 'todos'}: «${frase}».`),

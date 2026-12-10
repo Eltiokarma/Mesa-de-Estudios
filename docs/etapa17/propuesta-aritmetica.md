@@ -27,9 +27,11 @@ Práctica: `plantillas/logica-practica/` (motor compartido con la teoría), tres
 
 ## Estado al parar (WIP)
 
-- **Fase alcanzada:** fase 3 a medias. La unidad publicada (`contenido/teoria/aritmetica/logica-proposicional.js`) **no se tocó**: sigue la versión vieja y carga.
-- **Hecho y probado:** pieza `nucleo/kit/piezas/arit-encomienda.js` (muestras sin fallas de encuadre); práctica `plantillas/logica-practica/` (motor, generador, prueba en verde: 10 de 10; 3600 problemas verificados aparte en Python). Ideas 1 y 2 completas (momentos, mundo, 15 ejemplos, glosario) y sin faltas en el validador con `calidad: 2` simulada.
-- **Escrito sin validar:** ideas 3, 4 y 5 (`parte3.js` a `parte5.js`); falta su glosario en `parte9.js` y sumarlas a `IDEAS`.
-- **Falta:** idea 6 (`parte6.js`: momentos, mundo, 15 ejemplos, glosario; el motor ya tiene sus tres tipos); instalar la unidad; `logica-proposicional.test.js`; ficha del catálogo (`plantillas: ["logica-practica", "logica"]`) y `npm run catalogo`; `lp-01` y `lp-02` en `catalogo/pruebas/`; bloque `LP` en `nucleo/avance.js` y su prueba; revisar el ícono; capturas, `ecuaciones-ancho`, reglas del papel; script `ejemplos.py`; regenerar `casos.json` y `papel.json` (el motor cambió después de generarlos: `python3 verificar.py --casos` y `node herramientas/papel-generador.js logica-practica`).
-- **Ojo:** `nucleo/kit/piezas/arit-encomienda.test.js` falla hasta que la unidad nueva esté instalada (pide figuras de la teoría). `logica-practica` aún no está en ninguna ficha.
-- **Cómo retomar:** en `docs/etapa17/wip-aritmetica/` están las partes (`parte0.js` … `parte5.js`, `parte9.js`) y las herramientas (`*.txt`: quitar la extensión). `armar.sh` junta las partes; `node validar.js` valida con calidad 2 simulada; `armar.sh instalar` copia la unidad a su sitio. No se levantó ningún servidor.
+**Retoma del 10 dic, ~21:00 UTC (fase 3 a 4).** La unidad instalada (0.3.0, seis ideas) es la versión de trabajo; las
+partes de `docs/etapa17/wip-aritmetica/` quedaron viejas (la idea 6 y los arreglos están solo en el archivo instalado).
+- Hecho: ideas 3 a 6 revisadas (texto, 60 ejemplos recalculados a mano, validador con `calidad: 2` simulada en 0 con 200
+  semillas); glosario con `local: true` en antecedente, consecuente y contraejemplo; motor de `logica-practica` arreglado
+  (pasos de `reconocer` y `traducir` según el banco, `contar` con «el enunciado V», sin el distractor «habla de otra
+  cosa»); `casos.json` y `papel.json` regenerados y verificados aparte (3600 problemas, 0 fallas); `"rehacer"` y
+  `unidades` en `plantillas/logica`; bloque LP en `nucleo/avance.js` con su prueba; `lp-01`, `lp-02` en la reserva.
+- Falta: `logica-proposicional.test.js`; capturas; `ecuaciones-ancho`; ícono; teoria.test.js final.

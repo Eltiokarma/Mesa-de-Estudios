@@ -1,0 +1,87 @@
+{
+  "titulo": "Transformaciones y series trigonométricas: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. ¿Qué producto es igual a sen 60° + sen 20°? Datos: sen α + sen β = 2 sen((α + β)/2) cos((α − β)/2). Alternativas: A) sen 80°   B) 2 sen 80° cos 40°   C) sen 40° cos 20°   D) 2 sen 40° cos 20°",
+      "respuesta": "D) 2 sen 40° cos 20°",
+      "pasos": [
+        "Se sacan la semisuma y la semidiferencia, y se ponen en la fórmula.",
+        "(60° + 20°)/2 = 40°   ·   (60° − 20°)/2 = 20°   ·   sen 60° + sen 20° = 2 sen 40° cos 20°"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. ¿Cuánto vale sen 255° − sen 15°? Datos: sen α − sen β = 2 cos((α + β)/2) sen((α − β)/2). sen 30° = cos 60° = 1/2; sen 45° = cos 45° = √2/2; sen 60° = cos 30° = √3/2. sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) −√2/2   B) √6/2   C) −√3/2   D) −√6/2",
+      "respuesta": "D) −√6/2",
+      "pasos": [
+        "La semisuma es 135° y la semidiferencia, 120°. Se reemplazan sus valores notables.",
+        "2 cos 135° sen 120° = 2 · (−√2/2) · √3/2 = −√6/2"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. Simplifica E = (sen 9x + sen x) / (cos 9x + cos x). Datos: sen α + sen β = 2 sen((α + β)/2) cos((α − β)/2). cos α + cos β = 2 cos((α + β)/2) cos((α − β)/2). tan x = sen x / cos x y cot x = cos x / sen x. Alternativas: A) tan 4x   B) tan 5x   C) tan 10x   D) tan 9x + tan x",
+      "respuesta": "B) tan 5x",
+      "pasos": [
+        "Arriba queda 2 sen 5x cos 4x y abajo, 2 cos 5x cos 4x. Se cancela 2 cos 4x, donde no vale cero.",
+        "E = tan 5x"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. ¿Cuánto vale 2 sen 75° sen 45°? Datos: 2 sen α sen β = cos(α − β) − cos(α + β). sen 30° = cos 60° = 1/2; sen 45° = cos 45° = √2/2; sen 60° = cos 30° = √3/2. sen 90° = 1, cos 90° = 0, sen 180° = 0 y cos 180° = −1. sen(180° − x) = sen x y cos(180° − x) = −cos x. Alternativas: A) (√3 + 1)/2   B) (1 − √3)/2   C) (√3 + 1)/4   D) (√3 − 1)/2",
+      "respuesta": "A) (√3 + 1)/2",
+      "pasos": [
+        "El ángulo suma es 120° y el ángulo diferencia, 30°. Seno por seno da cosenos que se restan: primero el del ángulo diferencia.",
+        "2 sen 75° sen 45° = (√3 + 1)/2"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. ¿Cuál es el ángulo medio de sen 20° + sen 60° + … + sen 180°? Datos: El ángulo medio es la semisuma del primero y el último. Alternativas: A) 200°   B) 100°   C) 80°   D) 120°",
+      "respuesta": "B) 100°",
+      "pasos": [
+        "Es la semisuma del primer ángulo y el último.",
+        "(20° + 180°)/2 = 100°"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. ¿Cuánto vale cos 108° · cos 216°? Datos: cos x · cos 2x = sen 4x / (4 sen x), si sen x ≠ 0. sen(180° − x) = sen x; sen(180° + x) = −sen x; sen(360° − x) = −sen x. Una vuelta entera no cambia el seno: sen(360° + x) = sen x. Alternativas: A) 1/2   B) −1/4   C) 1/8   D) 1/4",
+      "respuesta": "D) 1/4",
+      "pasos": [
+        "El primer ángulo es 108° y hay 2 factores. El seno del último doble, 432°, es igual al seno de 108°.",
+        "(sen 432°)/(4 sen 108°) = 1/4"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. Simplifica E = (cos 11x + cos 3x) / (sen 11x − sen 3x). Datos: cos α + cos β = 2 cos((α + β)/2) cos((α − β)/2). sen α − sen β = 2 cos((α + β)/2) sen((α − β)/2). tan x = sen x / cos x y cot x = cos x / sen x. Alternativas: A) cot 8x   B) cot 4x   C) −cot 4x   D) cot 7x",
+      "respuesta": "B) cot 4x",
+      "pasos": [
+        "Arriba queda 2 cos 7x cos 4x y abajo, 2 cos 7x sen 4x. Se cancela 2 cos 7x, donde no vale cero.",
+        "E = cot 4x"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Sin calculadora, con las fórmulas de los Datos. Simplifica E = sen 20° + sen 50° + … + sen 260°. Datos: sen α + sen(α + r) + … + sen β = sen(nr/2) / sen(r/2) · sen((α + β)/2). n = (β − α)/r + 1: el número de términos, con paso r. Alternativas: A) sen 270° sen 140° / sen 30°   B) sen 135° sen 140° / sen 15°   C) sen 135° sen 140°   D) 9 sen 140°",
+      "respuesta": "B) sen 135° sen 140° / sen 15°",
+      "pasos": [
+        "Hay 9 términos con paso 30°, y el ángulo medio es 140°. Arriba va la mitad de 9 por 30°; abajo, la mitad del paso.",
+        "E = sen 135° sen 140° / sen 15°"
+      ]
+    }
+  ]
+}

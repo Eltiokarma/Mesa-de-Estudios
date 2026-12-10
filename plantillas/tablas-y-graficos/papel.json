@@ -1,0 +1,79 @@
+{
+  "titulo": "Tablas y gráficos: fila, columna y nota; la clave del gráfico; texto y figura; lo que los datos permiten decir: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Turnos de riego. Local de la junta de regantes de Lampa. De: la junta de regantes. Tabla (Sector, Día, Horas de riego): Alto, lunes, 4; Medio*, miércoles, 6; Bajo, viernes, 4. Nota: * En época de lluvia baja a 3 horas. Es época de lluvia. ¿Cuántas horas riega el sector Medio? Datos: Fila: los datos de un mismo caso, de izquierda a derecha. Columna: datos del mismo tipo; su encabezado dice cuáles son y en qué unidad. Nota al pie: aclaración que cambia o limita el dato marcado con *. Alternativas: A) 6 horas, como dice su fila   B) La tabla no habla de la lluvia   C) Solo 3 horas   D) 4 horas, como los otros sectores",
+      "respuesta": "C) Solo 3 horas",
+      "pasos": [
+        "La fila «Medio» dice 6 horas, pero lleva un asterisco, y la nota dice que en época de lluvia baja a 3."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Asistencia a la reunión. Mural de la junta vecinal. De: la junta vecinal. Gráfico de barras «Familias que asistieron (% de cada barrio)». El eje sale de cero. Norte: 80 %. Sur: 30 %. ¿De qué barrio asistieron más familias? Datos: Título y unidad: dicen qué mide cada barra (kilos, personas o una parte de un grupo). Eje: la línea con números desde la que salen las barras. Porcentaje (%): cuántos de cada 100 del grupo que se nombra. Alternativas: A) Del Norte: 80 familias   B) Del Norte: no faltó casi ninguna   C) No se puede saber: falta el tamaño de cada barrio   D) Del Sur, que es el barrio más grande",
+      "respuesta": "C) No se puede saber: falta el tamaño de cada barrio",
+      "pasos": [
+        "Las barras son partes de cada barrio; sin saber cuántas familias tiene cada uno, no se pasa de la parte a la cantidad."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Libros con atraso. Mural de la biblioteca del barrio. De: la biblioteca. Párrafo: La biblioteca presta cada libro por una semana. Cada día de atraso cuesta S/ 1. Tabla (Libro, Días de atraso): Cuento, 2; Novela, 5; Atlas, 0. Con el párrafo y la tabla, ¿cuánto se paga por el atraso de la novela? Datos: Texto mixto: un párrafo y una tabla o un gráfico que se leen juntos. «Según el gráfico» o «según la tabla»: vale solo lo que esa figura muestra. «Según el párrafo»: vale solo lo que dicen sus oraciones. Alternativas: A) S/ 1, por un solo día   B) S/ 2   C) No se sabe: la tabla no trae soles   D) S/ 5",
+      "respuesta": "D) S/ 5",
+      "pasos": [
+        "La tabla dice que la novela lleva 5 días de atraso, y el párrafo, que cada día cuesta S/ 1: en total, S/ 5."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Asistencia de marzo. Mural de 2.º B. De: la tutoría de 2.º B. Párrafo: Revisamos la asistencia de los 30 alumnos de 2.º B en marzo. Gráfico de barras «Alumnos de 2.º B». El eje sale de cero. Sin faltas: 30. Con faltas: 0. ¿Qué conclusión se sostiene con los datos? Datos: Se sostiene: los datos lo muestran tal como está dicho. Va más lejos: agrega una causa, pasa del grupo medido a todos o habla de lo que no se midió. Choca: dice lo contrario de un dato. Alternativas: A) En todo el colegio, nadie faltó en el mes de marzo   B) En 2.º B, algunos faltaron en marzo   C) No faltaron porque les gusta el colegio   D) Ningún alumno de 2.º B faltó en marzo",
+      "respuesta": "D) Ningún alumno de 2.º B faltó en marzo",
+      "pasos": [
+        "Se revisó a los 30 alumnos del aula, y los 30 están en la barra «Sin faltas»."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Atención de la posta. Puerta de la posta de Capachica. De: la posta. Tabla (Servicio, Días, Hora): Medicina, lunes a viernes, 8:00; Dental, martes y jueves, 9:00; Vacunas*, miércoles, 8:00. Nota: * Traer el carné de vacunas. ¿Cuándo atiende el servicio dental? Datos: Fila: los datos de un mismo caso, de izquierda a derecha. Columna: datos del mismo tipo; su encabezado dice cuáles son y en qué unidad. Nota al pie: aclaración que cambia o limita el dato marcado con *. Alternativas: A) A las 9:00, solo los miércoles   B) A las 9:00, los martes y los jueves   C) A las 9:00, con carné de vacunas   D) A las 8:00, de lunes a viernes   E) A las 9:00, todos los días",
+      "respuesta": "B) A las 9:00, los martes y los jueves",
+      "pasos": [
+        "En la fila «Dental», la columna «Días» dice martes y jueves, y la columna «Hora», 9:00."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Pregunta del simulacro. Venta de leche. Mural de la asociación de ganaderos de Ayaviri. De: la asociación. Gráfico de barras «Leche vendida por día (litros)». El eje sale de 500, no de cero. Lunes: 520. Martes: 560. ¿Cuánto más se vendió el martes que el lunes? Datos: Título y unidad: dicen qué mide cada barra (kilos, personas o una parte de un grupo). Eje: la línea con números desde la que salen las barras. Porcentaje (%): cuántos de cada 100 del grupo que se nombra. Alternativas: A) 40 litros más   B) 60 litros más que el lunes   C) El triple de litros   D) 40 litros menos   E) No se sabe: el eje está cortado",
+      "respuesta": "A) 40 litros más",
+      "pasos": [
+        "El eje sale de 500, así que se comparan los números: 560 litros contra 520."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Club de Ciencias. Mural del laboratorio del colegio. De: el club de Ciencias. Párrafo: El club se reúne los sábados en el laboratorio. Este trimestre construimos un pluviómetro. Gráfico de barras «Asistentes por mes». El eje sale de cero. Abril: 9. Mayo: 12. Junio: 16. Según el gráfico, ¿qué se puede afirmar? Datos: Texto mixto: un párrafo y una tabla o un gráfico que se leen juntos. «Según el gráfico» o «según la tabla»: vale solo lo que esa figura muestra. «Según el párrafo»: vale solo lo que dicen sus oraciones. Alternativas: A) Todos los meses fue un poco más gente   B) En junio fue menos gente que en el mes de mayo   C) El club se reúne todos los sábados   D) El pluviómetro se terminó en junio   E) En abril fue más gente que en junio",
+      "respuesta": "A) Todos los meses fue un poco más gente",
+      "pasos": [
+        "Las barras dicen 9 asistentes en abril, 12 en mayo y 16 en junio: cada mes, más que el anterior."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Pregunta del simulacro. Noticias de la panadería. Pizarra de la panadería del barrio. De: la panadería. Párrafo: En julio empezamos a vender pan de quinua. Ese mes también abrimos más temprano. Tabla (Mes, Panes vendidos al día): Junio, 400; Julio, 520. ¿Qué conclusión se sostiene con los datos? Datos: Se sostiene: los datos lo muestran tal como está dicho. Va más lejos: agrega una causa, pasa del grupo medido a todos o habla de lo que no se midió. Choca: dice lo contrario de un dato. Alternativas: A) El pan de quinua hizo subir las ventas   B) Todos los clientes compran pan de quinua   C) En julio se vendió más pan   D) En agosto se venderán 600 panes al día   E) En junio se vendió más pan que en julio",
+      "respuesta": "C) En julio se vendió más pan",
+      "pasos": [
+        "La tabla dice 520 panes al día en julio y 400 en junio."
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "Se encuestó a 50 vecinos de Juliaca: 32 desayunan con quinua, 26 con maca y 14 con las dos. ¿Cuántos no desayunan con ninguna de las dos?",
       "respuesta": "6 vecinos.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "De 40 alumnos, 23 aprobaron Álgebra, 19 aprobaron Aritmética y 8 no aprobaron ninguno de los dos cursos. ¿Cuántos aprobaron solo uno de los dos cursos?",
       "respuesta": "22 alumnos.",
@@ -59,6 +61,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "En un aula de 36 alumnos, 20 son mujeres y 15 usan lentes. Hay 9 varones que no usan lentes. ¿Cuántas mujeres usan lentes?",
       "respuesta": "8 mujeres.",
@@ -71,6 +74,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Un grupo de 80 turistas visitó Cusco: 45 fueron a Machu Picchu, 38 al Valle Sagrado y 30 a Moray; 20 fueron a Machu Picchu y al Valle, 15 a Machu Picchu y a Moray, 12 al Valle y a Moray (en cada uno de estos números se cuentan también los que fueron a los tres lugares), y 8 fueron a los tres. ¿Cuántos no fueron a ninguno de los tres lugares?",
       "respuesta": "6 turistas.",
@@ -127,6 +131,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "En una academia de idiomas: 14 estudian solo inglés, 9 solo quechua, 6 solo portugués; 5 estudian inglés y quechua pero no portugués; 3 inglés y portugués pero no quechua; 2 quechua y portugués pero no inglés, y 4 estudian los tres idiomas. ¿Cuántos estudian inglés? ¿Cuántos estudian exactamente dos idiomas?",
       "respuesta": "26 estudian inglés y 10 estudian exactamente dos idiomas.",
@@ -169,6 +174,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "Un conjunto M tiene 5 elementos. ¿Cuántos subconjuntos tiene? ¿Cuántos son subconjuntos propios (distintos de M)?",
       "respuesta": "32 subconjuntos y 31 propios.",
@@ -265,6 +271,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Un conjunto tiene 63 subconjuntos propios. ¿Cuántos elementos tiene? ¿Y cuántos subconjuntos tendría si se le agregaran dos elementos más?",
       "respuesta": "6 elementos; con dos más tendría 256 subconjuntos.",
@@ -278,6 +285,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "A = {2x + 1 / x es entero, 1 ≤ x ≤ 4} y B = {x / x es entero positivo y divisor de 6}. Escribe A y B por extensión, halla A ∩ B y di cuántos elementos tiene A × B.",
       "respuesta": "A = {3, 5, 7, 9}, B = {1, 2, 3, 6}, A ∩ B = {3} y A × B tiene 16 elementos.",
@@ -323,6 +331,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "U = {1, 2, 3, 4, 5, 6, 7, 8, 9}, A = {1, 2, 3, 4, 5, 6} y B = {2, 4, 6, 8}. Halla A − B, B − A, A Δ B y (A ∪ B)′.",
       "respuesta": "A − B = {1, 3, 5}, B − A = {8}, A Δ B = {1, 3, 5, 8} y (A ∪ B)′ = {7, 9}.",
@@ -339,6 +348,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["aritmetica.conjuntos", "algebra.logica-y-conjuntos"],
       "nivel": "avanzado",
       "enunciado": "A = {1, {2}, 3}. Di si cada afirmación es verdadera o falsa: 2 ∈ A; {2} ∈ A; {1, 3} ⊂ A; {2} ⊂ A; ∅ ⊂ A. ¿Cuántos subconjuntos tiene A?",
       "respuesta": "F, V, V, F, V. A tiene 8 subconjuntos.",

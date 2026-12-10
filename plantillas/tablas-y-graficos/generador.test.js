@@ -11,10 +11,10 @@ const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.
 
 // Juez aparte: por ítem, un trozo que solo trae la respuesta defendible (sin puntuación, sin mayúsculas).
 const CLAVE = {
-  mercado: 'no dice cuánto pesa', riego: '3 horas', gimnasio: 'cualquiera', posta: '9:00 martes y jueves',
+  mercado: 'no da el peso', riego: 'solo 3 horas', gimnasio: 'cualquiera', posta: '9:00 los martes y los jueves',
   reunion: 'falta el tamaño', leche: '40 litros más', cuyes: 'subieron todos los meses', basura: 'cuadra 2 20',
   feria: 'no dice cuántos kilos', atraso: 's/ 5', club: 'todos los meses fue', panes: 'en la cocina',
-  bibliotecas: 'falta cuántos socios', panaderia: 'julio se vendió más', faltas: 'nadie de 2.º b', bicicleta: 'menos de la mitad',
+  bibliotecas: 'falta el total de socios', panaderia: 'julio se vendió más', faltas: 'ningún alumno de 2º b', bicicleta: 'menos de la mitad',
 };
 const items = Object.values(gen.BANCO).flat();
 const limpio = t => t.toLowerCase().replace(/[.,;:«»]/g, '').replace(/\s+/g, ' ');
@@ -26,7 +26,7 @@ test('los ids del banco no se repiten, y el juez conoce cada ítem', () => {
 });
 
 function recalcular(p) {
-  const b = p.alternativas.filter(a => limpio(a.texto).includes(CLAVE[p._datos.item]));
+  const b = p.alternativas.filter(a => limpio(a.texto).includes(limpio(CLAVE[p._datos.item])));
   assert.equal(b.length, 1, `${p._datos.item}: ${b.length} alternativas con la clave`);
   return b[0].valor;
 }

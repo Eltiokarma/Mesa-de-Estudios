@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "¿Cuántas filas tiene la tabla de verdad de la fórmula [(p ∨ s) ∧ ~q] ↔ (r → p)?",
       "respuesta": "16 filas.",
@@ -49,6 +50,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "Si p es verdadera, q es falsa y r es falsa, halla el valor de verdad de (p ∨ q) → (q ↔ r).",
       "respuesta": "V.",
@@ -61,6 +63,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "básico",
       "enunciado": "Se sabe que la proposición ~p → q es falsa. ¿Cuáles son los valores de p y de q?",
       "respuesta": "p es F y q es F.",
@@ -106,6 +109,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Arma la tabla de verdad de (p ∧ q) → ~p y di si es tautología, contradicción o contingencia.",
       "respuesta": "Contingencia: su columna es F V V V.",
@@ -119,6 +123,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Clasifica la fórmula [(p → q) ∧ p] → q.",
       "respuesta": "Es una tautología.",
@@ -164,6 +169,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Escribe la negación de «Luis juega fútbol o va al cine», con p: Luis juega fútbol y q: Luis va al cine.",
       "respuesta": "~p ∧ ~q: «Luis no juega fútbol y no va al cine».",
@@ -221,6 +227,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Niega la proposición «Si hace frío, me pongo la chompa» y escríbela en palabras.",
       "respuesta": "«Hace frío y no me pongo la chompa» (p ∧ ~q).",
@@ -277,6 +284,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "intermedio",
       "enunciado": "Simplifica ~(~p ∨ q) ∨ q usando leyes lógicas.",
       "respuesta": "p ∨ q.",
@@ -289,6 +297,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "avanzado",
       "enunciado": "Se sabe que (p ∧ ~q) → (r ∨ s) es falsa. Halla el valor de verdad de (p ↔ r) Δ (q ∨ s).",
       "respuesta": "F.",
@@ -303,6 +312,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["aritmetica.logica-proposicional", "algebra.logica-y-conjuntos"],
       "nivel": "avanzado",
       "enunciado": "Escribe la negación de «Todos los números primos son impares». ¿La frase original es verdadera o falsa?",
       "respuesta": "«Algún número primo no es impar». La original es falsa, porque 2 es primo y par.",

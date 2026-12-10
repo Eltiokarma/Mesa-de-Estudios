@@ -217,3 +217,31 @@ estos ni `tt-01` y `tt-02` salen en la práctica.
    algunos sitios): se cotejaron con el buscador y se escriben con «unos». Quedan anotados para verificar al cerrar.
 10. **El ícono de la unidad no se toca** (dos flechas y su suma, sin texto): sigue diciendo de qué trata y no escribe
     ninguna respuesta.
+
+---
+
+## Decisiones para Gerson (retoma del 10 dic)
+
+11. **La práctica usa los mismos constructores que «Ahora tú».** `plantillas/trig-transformaciones/generador.js` se arma
+    con una herramienta que copia de la unidad las 18 funciones de caso y sus ayudas (la pantalla de práctica no carga la
+    teoría); se adapta al formato «predicciones» y elige 3 o 4 errores. Descartado: un segundo juego de constructores a
+    mano (el doble de cuentas que verificar). Si se cambia un caso en la unidad, se vuelve a armar el generador.
+12. **Fugas de forma en «Ahora tú».** Cada distractor cambia un solo rasgo de la correcta, así que con todos a la vista la
+    correcta era la «central» (hasta el 100 % de los casos en cinco tipos). Ahora `opcionesTR` elige 3 o 4 errores con los
+    que no lo es, y la prueba propia lo mide (≤ 40 % por nivel). Para que siempre haya con qué, entraron dos distractores
+    de dos errores juntos: «cos s − cos d» y parecidos en producto a suma (nivel 1) y «sen (último/2) / 2» en los
+    productos que se doblan (nivel 3).
+13. **Datos del nivel 1 de la idea 6.** «Simplifica E = cos 2x · cos 4x» traía en Datos la fórmula de dos factores, que es la
+    respuesta con otra letra: ahora trae solo sen 2x = 2 sen x cos x.
+14. **Ítems de la prueba del curso.** `trf-01`: cos 15° − cos 75° (√2/2) y cos 195° − cos 75° (−√6/2), con el menos olvidado,
+    los cosenos de la suma y la resta lineal; `trf-02`: (sen 80° − sen 20°)/(cos 80° + cos 20°) = tan 30° y
+    (sen 110° − sen 30°)/(cos 110° + cos 30°) = tan 40°, con los errores TT2, TT3 y TT4 que ya tenía `tt-02`. A la reserva.
+    Tres códigos nuevos en `catalogo/pruebas/trigonometria.json` (TRF-SIGNO-…, TRF-CRUCE-…, TR16-resta-de-cosenos-lineal).
+
+## Estado al parar (WIP)
+
+10 Dec 2026, 19:52 UTC (retoma). Hecho: la prueba propia en verde (16 pruebas, con el validador simulado con
+`calidad: 2` en 200 semillas); práctica `plantillas/trig-transformaciones/` (generador armado por
+`docs/etapa17/wip-trigonometria/` + scratch, prueba, 20 casos, papel de 8); ficha (práctica primero y la escena vieja
+con `"rehacer": true`); bloque `TRF` en `nucleo/avance.js` con su prueba; `trf-01` y `trf-02` en la reserva y en
+`verificar.js`. Falta: ecuaciones-ancho y capturas.

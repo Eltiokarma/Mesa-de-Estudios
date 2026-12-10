@@ -1,0 +1,100 @@
+
+  // ======================= Formato «predicciones» =======================
+  const FUENTE_TR = 'docs/investigacion/trigonometria-ideas-erroneas.md';
+  const FUENTE_TT = 'docs/investigacion/etapas-17-20/trigonometria.transformaciones-trigonometricas.md';
+  const resp = id => (id === 'TR16' ? { respaldo: 'parcial', fuente: FUENTE_TR } : id === 'PROD-EXACTO' ? { respaldo: 'parcial', fuente: FUENTE_TT } : { respaldo: 'hipotesis', fuente: null });
+  const VARS = { ang: { nombre: 'el ángulo', color: 'h' }, alt: { nombre: 'la altura', color: 'o' }, avance: { nombre: 'el avance', color: 'i' }, pide: { nombre: 'lo que se pide', color: 'f' } };
+  const CLAVE = { 'c-h': 'ang', 'c-o': 'alt', 'c-i': 'avance', 'c-f': 'pide' };
+  const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? (x.frac ? fracTxt(x) : x.negrita ? plano(x.negrita) : String(x.t)) : String(x));
+  // Una fracción de la unidad, en una línea: (a + b)/2.
+  const conPar = t => (/[ +−·]/.test(t.trim()) ? `(${t})` : t);
+  const fracTxt = x => `${conPar(plano(x.frac[0]))}/${conPar(plano(x.frac[1]))}`;
+  // Los nodos de la unidad, como tramos de la práctica: textos y variables de color.
+  function tramos(x) {
+    const out = [];
+    const ir = y => {
+      if (Array.isArray(y)) y.forEach(ir);
+      else if (y === null || y === undefined) return;
+      else if (typeof y === 'string' || typeof y === 'number') out.push(String(y));
+      else if (y.frac) out.push(fracTxt(y));
+      else if (y.negrita) ir(y.negrita);
+      else if (y.v) out.push(P.v(CLAVE[y.v] || 'ang', y.t));
+    };
+    ir(x);
+    return out;
+  }
+  const ENUN = 'Sin calculadora, con las fórmulas de los Datos.';
+  const CONSTRUIR = {
+    'sp-forma': casoForma1, 'sp-valor': casoValor1, 'sp-factor': casoFactor1,
+    'rp-forma': casoForma2, 'rp-valor': casoValor2, 'rp-orden': casoOrden2,
+    'co-tan': casoTan3, 'co-mixto': casoMixto3, 'co-dominio': casoDominio3,
+    'ps-forma': casoForma4, 'ps-valor': casoValor4, 'ps-reduce': casoReduce4,
+    'su-cuenta': casoCuenta5, 'su-formula': casoFormula5, 'su-valor': casoValor5,
+    'pr-forma': casoForma6, 'pr-valor': casoValor6, 'pr-examen': casoExamen6,
+  };
+  const TIPOS_POR_IDEA = {
+    'flechas-rombo': ['sp-forma', 'sp-valor', 'sp-factor'],
+    'restas-producto': ['rp-forma', 'rp-valor', 'rp-orden'],
+    cocientes: ['co-tan', 'co-mixto', 'co-dominio'],
+    'producto-suma': ['ps-forma', 'ps-valor', 'ps-reduce'],
+    'cadena-flechas': ['su-cuenta', 'su-formula', 'su-valor'],
+    'doblar-y-doblar': ['pr-forma', 'pr-valor', 'pr-examen'],
+  };
+  const IDEAS = Object.keys(TIPOS_POR_IDEA);
+  const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
+  const NIVEL = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map((t, k) => [t, k + 1])));
+  // Papel (regla 6; herramientas/papel-generador.js usa «papel-1» a «papel-8»): de menos a más, las seis ideas.
+  const PAPEL = { 'papel-1': 'sp-forma', 'papel-2': 'rp-valor', 'papel-3': 'co-tan', 'papel-4': 'ps-valor', 'papel-5': 'su-cuenta',
+    'papel-6': 'pr-valor', 'papel-7': 'co-mixto', 'papel-8': 'su-formula' };
+  // Expresiones de la prueba del curso (tt-01, tt-02, trf-01, trf-02) que la práctica no pregunta.
+  const FUERA = ['sen 165° + sen 105°', 'sen 195° + sen 105°', '(sen 11x + sen 5x) / (cos 11x + cos 5x)', '(sen 9x + sen 5x) / (cos 9x + cos 5x)',
+    'cos 15° − cos 75°', 'cos 195° − cos 75°', '(sen 80° − sen 20°) / (cos 80° + cos 20°)', '(sen 110° − sen 30°) / (cos 110° + cos 30°)'];
+
+  // Elige 3 o 4 errores de modo que la correcta no sea la «central» (la más parecida a todas por la forma del texto) ni,
+  // si se puede, la mayor o la menor: cada error cambia un solo rasgo de la correcta (esCentral y esExtremo vienen de la
+  // unidad, arriba).
+  function elegir(ok, errores, rng) {
+    const todos = [];
+    for (const k of [3, 4]) {
+      const rec = (i, act) => { if (act.length === k) { todos.push(act); return; } for (let j = i; j < errores.length; j++) rec(j + 1, act.concat([errores[j]])); };
+      rec(0, []);
+    }
+    const sinFuga = c => !esCentral([ok, ...c.map(e => e.texto)]), sinExtremo = c => !esExtremo([ok, ...c.map(e => e.texto)]);
+    const ambos = todos.filter(c => sinFuga(c) && sinExtremo(c)), buenos = ambos.length ? ambos : todos.filter(sinFuga);
+    const lista = buenos.length ? buenos : todos.filter(c => c.length === 3);
+    const c = lista.length ? lista[rng.entero(0, lista.length - 1)] : errores;
+    return c.slice();
+  }
+
+  function generar(semilla, opciones) {
+    const o = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
+    const rng = Azar.crear(ID + '|' + semilla);
+    const forzado = !o.idea && !o.tipo && PAPEL[String(semilla)];
+    const tipo = o.tipo && CONSTRUIR[o.tipo] ? o.tipo : forzado || rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
+    const rr = azar(rng.entero(0, 2147483646));
+    for (let intento = 0; intento < 500; intento++) {
+      const c = CONSTRUIR[tipo](rr);
+      if (!c) continue;
+      const preg = plano(c.pregunta);
+      if (FUERA.some(e => preg.includes(e))) continue;
+      const ok = c.opciones.find(x => x.correcta);
+      const errores = c.opciones.filter(x => !x.correcta).map(x => Object.assign({ id: x.error, clave: x.texto, texto: x.texto, explicacion: plano(x.siFuera) }, resp(x.error)));
+      const elegidos = elegir(ok.texto, errores, rng);
+      let alternativas;
+      try { alternativas = P.armarTexto({ correcta: { clave: ok.texto, texto: ok.texto }, errores: elegidos, rng, total: 5 }); } catch (e) { continue; }
+      if (alternativas.length < 4) continue;
+      const pregunta = tramos(c.pregunta), solucion = [tramos(c.solucion.texto), tramos(c.solucion.ecuacion)];
+      const usadas = new Set();
+      for (const linea of [pregunta, ...solucion]) for (const x of linea) if (x && typeof x === 'object' && x.v) usadas.add(x.v);
+      return {
+        id: `${ID}#${semilla}`, variables: Object.fromEntries([...usadas].map(k => [k, Object.assign({}, VARS[k])])),
+        enunciado: [ENUN], pregunta, datos: c.datos.map(plano), alternativas, solucion,
+        respuesta: { valor: ok.texto, unidad: '' },
+        _datos: { idea: IDEA_DE[tipo], tipo, nivel: NIVEL[tipo], pregunta: preg },
+      };
+    }
+    throw new Error(`${ID}: no se pudo generar un problema de ${tipo}`);
+  }
+
+  return { id: ID, titulo: 'Transformaciones y series trigonométricas', generar, TIPOS_POR_IDEA, NIVEL, TIPOS: Object.keys(CONSTRUIR) };
+});

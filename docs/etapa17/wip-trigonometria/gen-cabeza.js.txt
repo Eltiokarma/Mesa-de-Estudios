@@ -1,0 +1,38 @@
+/*
+ * Generador «Transformaciones y series trigonométricas»: la práctica de las seis ideas de
+ * trigonometria.transformaciones-trigonometricas (contenido/teoria/trigonometria/transformaciones-trigonometricas.js).
+ * Formato "predicciones" (docs/arquitectura.md). Funciona en el navegador (window.Generadores['trig-transformaciones']) y
+ * en Node (require). No usa ningún motor: los valores salen de los ángulos notables, escritos como números exactos.
+ *
+ * Propuesta: docs/etapa17/propuesta-trigonometria.md §7 (Gerson delegó el criterio).
+ * Los casos son los mismos constructores de «Ahora tú» de la unidad (copiados aquí con herramienta: la teoría no se carga en
+ * la pantalla de práctica). Decisión 11 de la propuesta: una sola fuente de casos, con otras semillas.
+ *
+ * Tipos por idea (TIPOS_POR_IDEA; nivel 1 un paso, 2 dos pasos, 3 de examen). generar(semilla, { idea }) da solo los de
+ * esa idea; generar(semilla, { tipo }) uno solo; sin nada, las seis ideas con el mismo peso.
+ *   flechas-rombo     sp-forma (1) qué producto es · sp-valor (2) valor exacto con notables · sp-factor (3) tres términos
+ *   restas-producto   rp-forma (1) · rp-valor (2) · rp-orden (3) la resta con el ángulo menor adelante y su signo
+ *   cocientes         co-tan (1) sumas entre sumas · co-mixto (2) restas y sumas · co-dominio (3) dónde no existe
+ *   producto-suma     ps-forma (1) · ps-valor (2) · ps-reduce (3) abrir y cancelar
+ *   cadena-flechas    su-cuenta (1) términos o ángulo medio · su-formula (2) · su-valor (3) sumas que dan valores notables
+ *   doblar-y-doblar   pr-forma (1) · pr-valor (2) · pr-examen (3) en radianes o con el seno de ayuda puesto
+ *
+ * Colores de la unidad (§6 de la propuesta): los ángulos en carmín (ang, h), la respuesta en violeta (pide, f); sin verde.
+ * Datos: las fórmulas de la idea y los valores notables; nunca el paso hecho ni la respuesta.
+ * Errores: TR16 es de docs/investigacion/trigonometria-ideas-erroneas.md (parcial); PROD-EXACTO, TT-01 de Weber (2005)
+ * (parcial, docs/investigacion/etapas-17-20/…); los TRF-*, PS-*, SUM-* y PROD-* son hipótesis de aula.
+ * Cuentas comprobadas aparte con plantillas/trig-transformaciones/juez.js (no usa este generador ni la unidad): casos.json
+ * y generador.test.js.
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  const api = fabrica(nodo ? require('../../nucleo/azar.js') : root.Azar,
+                      nodo ? require('../../nucleo/predicciones.js') : root.Predicciones);
+  if (nodo) module.exports = api;
+  else (root.Generadores = root.Generadores || {})[api.id] = api;
+})(typeof self !== 'undefined' ? self : this, function (Azar, P) {
+  'use strict';
+  const ID = 'trig-transformaciones';
+  const Kit = { formatear: P.formatear };
+
+  // ======================= Copiado de la unidad (herramienta: SCRATCH/extraer.js) =======================

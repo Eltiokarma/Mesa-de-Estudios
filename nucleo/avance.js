@@ -142,6 +142,21 @@
     // conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'razonamiento-verbal.textos-discontinuos', p: 'prediccionTXD', e: 'estudiadaTXD',
       cambian: ['tabla', 'escala', 'texto-y-grafico'], antes: ['tabla', 'escala', 'texto-y-grafico'] },
+    // Etapa 17 (10 dic): Transformaciones trigonométricas conservó sus cuatro ids, todos con otra Predice, y sumó
+    // restas-producto y cocientes (docs/etapa17/propuesta-trigonometria.md, decisión 1). Quien terminó las cuatro de
+    // antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'trigonometria.transformaciones-trigonometricas', p: 'prediccionTRF', e: 'estudiadaTRF',
+      cambian: ['flechas-rombo', 'producto-suma', 'cadena-flechas', 'doblar-y-doblar'], antes: ['flechas-rombo', 'producto-suma', 'cadena-flechas', 'doblar-y-doblar'] },
+    // Etapa 17 (10 dic): Lógica proposicional conservó sus cinco ids, los cinco con otra Predice, y sumó proposicion
+    // (docs/etapa17/propuesta-aritmetica.md, decisión 1). Quien terminó las cinco de antes conserva «Ya la estudié»;
+    // la nueva le queda por hacer.
+    { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
+      cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
+    // Etapa 17 (10 dic): Poliedros conservó elementos, euler y regulares, los tres con otra Predice, y sumó medidas
+    // (docs/etapa17/propuesta-geometria.md, decisión 2). Quien terminó las tres de antes conserva «Ya la estudié»; la
+    // nueva le queda por hacer.
+    { u: 'geometria.poliedros', p: 'prediccionPOL', e: 'estudiadaPOL',
+      cambian: ['elementos', 'euler', 'regulares'], antes: ['elementos', 'euler', 'regulares'] },
     // Etapa 14 (3 dic): Razonamiento con figuras conservó cinco ids con otra Predice, perdió rutas (el tema lo cubre
     // Razonamiento matemático) y sumó conteo-de-cuadrilateros (docs/etapa14/propuesta-geometria.md, decisión 2). Quien
     // terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.

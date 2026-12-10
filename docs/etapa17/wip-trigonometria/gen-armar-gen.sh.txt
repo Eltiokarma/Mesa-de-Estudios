@@ -1,0 +1,7 @@
+#!/bin/sh
+# Arma plantillas/trig-transformaciones/generador.js: cabeza + casos copiados de la unidad + formato.
+set -e
+D=/tmp/claude-0/s/810348975748/scratchpad/trigonometria
+cd $D && OUT=$D/extraido.js node extraer.js casoForma1 casoValor1 casoFactor1 casoForma2 casoValor2 casoOrden2 casoTan3 casoMixto3 casoDominio3 casoForma4 casoValor4 casoReduce4 casoCuenta5 casoFormula5 casoValor5 casoForma6 casoValor6 casoExamen6 opcionesTR azar esCentral esExtremo distancia
+cp $D/extraido.js $D/extraido2.js
+cat $D/cabeza.js $D/extraido2.js $D/cola.js > /home/user/mesa-de-estudios/plantillas/trig-transformaciones/generador.js

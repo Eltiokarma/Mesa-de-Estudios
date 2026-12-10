@@ -143,6 +143,18 @@
       "respaldo": "hipotesis",
       "describe": "Da la cotangente en vez de la tangente (avance entre altura)"
     },
+    "TRF-SIGNO-resta-de-cosenos-sin-el-menos": {
+      "respaldo": "hipotesis",
+      "describe": "Escribe la resta de cosenos como 2 sen((α + β)/2) sen((α − β)/2), sin el menos"
+    },
+    "TRF-CRUCE-resta-de-cosenos-con-cosenos": {
+      "respaldo": "hipotesis",
+      "describe": "Usa en la resta de cosenos los dos cosenos de la suma de cosenos"
+    },
+    "TR16-resta-de-cosenos-lineal": {
+      "respaldo": "hipotesis",
+      "describe": "Reparte el coseno en la resta: cos α − cos β = cos(α − β)"
+    },
     "CP10-arctan-de-la-calculadora": {
       "respaldo": "hipotesis",
       "describe": "Toma θ = arctan(y/x) tal como sale de la calculadora, sin mirar el cuadrante (CP10)"
@@ -1152,6 +1164,126 @@
           {
             "texto": "tan 14x",
             "error": "TT4-no-divide-entre-2"
+          }
+        ]
+      }
+    },
+    {
+      "par": "trf-01",
+      "plantilla": "trig-transformaciones",
+      "unidad": "trigonometria.transformaciones-trigonometricas",
+      "mide": "Resta de cosenos a producto: cos α − cos β = −2 sen((α + β)/2) sen((α − β)/2), con el menos y los dos senos",
+      "A": {
+        "enunciado": "Sin usar tabla ni calculadora, ¿cuánto vale cos 15° − cos 75°?",
+        "datos": {
+          "a": 15,
+          "b": 75
+        },
+        "opciones": [
+          {
+            "texto": "−√2/2",
+            "valor": -0.7071067811865476,
+            "error": "TRF-SIGNO-resta-de-cosenos-sin-el-menos"
+          },
+          {
+            "texto": "√6/2",
+            "valor": 1.2247448713915892,
+            "error": "TRF-CRUCE-resta-de-cosenos-con-cosenos"
+          },
+          {
+            "texto": "√2/2",
+            "valor": 0.7071067811865476,
+            "correcta": true
+          },
+          {
+            "texto": "1/2",
+            "valor": 0.5,
+            "error": "TR16-resta-de-cosenos-lineal"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Sin usar tabla ni calculadora, ¿cuánto vale cos 195° − cos 75°?",
+        "datos": {
+          "a": 195,
+          "b": 75
+        },
+        "opciones": [
+          {
+            "texto": "−√2/2",
+            "valor": -0.7071067811865476,
+            "error": "TRF-CRUCE-resta-de-cosenos-con-cosenos"
+          },
+          {
+            "texto": "√6/2",
+            "valor": 1.224744871391589,
+            "error": "TRF-SIGNO-resta-de-cosenos-sin-el-menos"
+          },
+          {
+            "texto": "−1/2",
+            "valor": -0.5,
+            "error": "TR16-resta-de-cosenos-lineal"
+          },
+          {
+            "texto": "−√6/2",
+            "valor": -1.224744871391589,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "trf-02",
+      "plantilla": "trig-transformaciones",
+      "unidad": "trigonometria.transformaciones-trigonometricas",
+      "mide": "Cociente (sen α − sen β)/(cos α + cos β) = tan((α − β)/2): se cancela el coseno de la semisuma y queda la semidiferencia",
+      "A": {
+        "enunciado": "Simplifica la expresión (sen 80° − sen 20°)/(cos 80° + cos 20°), sin calculadora.",
+        "datos": {
+          "p": 80,
+          "q": 20
+        },
+        "opciones": [
+          {
+            "texto": "tan 50°",
+            "error": "TT2-semidiferencia-por-semisuma"
+          },
+          {
+            "texto": "cot 30°",
+            "error": "TT3-cot-por-tan"
+          },
+          {
+            "texto": "tan 60°",
+            "error": "TT4-no-divide-entre-2"
+          },
+          {
+            "texto": "tan 30°",
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Simplifica la expresión (sen 110° − sen 30°)/(cos 110° + cos 30°), sin calculadora.",
+        "datos": {
+          "p": 110,
+          "q": 30
+        },
+        "opciones": [
+          {
+            "texto": "tan 40°",
+            "correcta": true
+          },
+          {
+            "texto": "tan 80°",
+            "error": "TT4-no-divide-entre-2"
+          },
+          {
+            "texto": "tan 70°",
+            "error": "TT2-semidiferencia-por-semisuma"
+          },
+          {
+            "texto": "cot 40°",
+            "error": "TT3-cot-por-tan"
           }
         ]
       }

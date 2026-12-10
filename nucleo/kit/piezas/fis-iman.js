@@ -5,7 +5,7 @@
  *
  * Una sola escena, la «mesa»: un plano en centímetros (datos.vista = { x0, x1, y0, y1 }) que se encaja en el lienzo con
  * una sola escala (los círculos son círculos). Sobre la mesa se ponen, en este orden de dibujo:
- *   zonas      [{ x0, x1, y0, y1, sentido: 'entra'|'sale'|'derecha'|'izquierda'|'arriba'|'abajo', paso?, borde? }]  región con
+ *   zonas      [{ x0, x1, y0, y1, sentido: 'entra'|'sale'|'derecha'|'izquierda'|'arriba'|'abajo', paso?, borde?, huecos? }]  región con
  *              campo uniforme: × si entra en la pantalla, puntos si sale, flechitas si va en el plano (turquesa)
  *   rects      [{ x, y, w, h, relleno?, op?, punteada?, color?, grosor? }]   (x, y: el centro)
  *   contornos  [{ puntos: [[x, y]…], cerrar?, relleno?, op?, color?, grosor?, punteada? }]
@@ -99,6 +99,8 @@
     const ANG = { derecha: 0, arriba: -90, izquierda: 180, abajo: 90 };
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
       const cx = x0 + px * (i + 0.5), cy = y0 + py * (j + 0.5);
+      // huecos: [[x, y]…] en cm, marcas que no se dibujan para dejar sitio a un rótulo o a un objeto.
+      if ((z.huecos || []).some(([hx, hy]) => Math.abs(g.X(hx) - cx) < 0.3 * px && Math.abs(g.Y(hy) - cy) < 0.3 * py)) continue;
       if (z.sentido === 'entra') s += `<path d="M${n(cx - 3)} ${n(cy - 3)}L${n(cx + 3)} ${n(cy + 3)}M${n(cx - 3)} ${n(cy + 3)}L${n(cx + 3)} ${n(cy - 3)}" stroke="${col}" stroke-width="1.5" stroke-linecap="round" data-campo="entra"/>`;
       else if (z.sentido === 'sale') s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="2.2" fill="${col}" data-campo="sale"/>`;
       else {

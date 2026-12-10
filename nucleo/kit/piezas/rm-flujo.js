@@ -244,10 +244,10 @@
     const partes = [];
     if (d.meta) partes.push(d.meta);
     if (d.escena === 'flujo') {
-      partes.push(`Diagrama de flujo, de arriba abajo: ${(d.nodos || []).map(x => (x.k === 'dec' ? `rombo «${x.t}»` : x.k === 'sal' ? `salida «${x.t}»` : `«${x.t}»`)).join(', ')}`);
+      if ((d.nodos || []).length) partes.push(`Diagrama de flujo, de arriba abajo: ${(d.nodos || []).map(x => (x.k === 'dec' ? `rombo «${x.t}»` : x.k === 'sal' ? `salida «${x.t}»` : `«${x.t}»`)).join(', ')}`);
       for (const st of d.saltos || []) partes.push(`Una flecha${st.rot ? ` «${st.rot}»` : ''} va de «${(d.nodos[st.de] || {}).t}» a la entrada de «${(d.nodos[st.a] || {}).t}»`);
       const ob = elige(d.objeto, 0);
-      if (ob) partes.push(`Al lado, ${{ pizarra: 'una pizarra', balanza: 'una balanza con un paquete', frasco: 'un frasco con monedas' }[ob.tipo] || 'un objeto'}${ob.dentro ? ` que dice ${ob.dentro}` : ''}${ob.t ? ` (${ob.t})` : ''}`);
+      if (ob) partes.push(`${(d.nodos || []).length ? 'Al lado, ' : 'Dibujo: '}${{ pizarra: 'una pizarra', balanza: 'una balanza con un paquete', frasco: 'un frasco con monedas' }[ob.tipo] || 'un objeto'}${ob.dentro ? ` que dice ${ob.dentro}` : ''}${ob.t ? ` (${ob.t})` : ''}`);
       if (d.tabla) partes.push(`${d.tabla.libreta ? 'Libreta' : 'Tabla de estados'} con las columnas ${(d.tabla.cols || []).map(tt).join(', ')} y ${(d.tabla.filas || []).length} filas`);
     }
     if (d.escena === 'maquina') partes.push((d.maquinas || []).map(m => `máquina ${m.simbolo || '∗'} con las tarjetas ${tt(m.a)}${m.b ? ` y ${tt(m.b)}` : ''} que entran y la tarjeta que sale${m.rot ? ` (${m.rot})` : ''}`).join('; '));

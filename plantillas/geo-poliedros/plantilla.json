@@ -15,5 +15,6 @@
   "version": "0.1.0",
   "generador": "generador.js",
   "casos": "casos.json",
-  "pruebas": "generador.test.js"
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
 }

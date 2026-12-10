@@ -1,0 +1,87 @@
+{
+  "titulo": "Poliedros: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un pisapapeles de vidrio tiene forma de pirámide con base de 14 lados. ¿Cuántas aristas tiene? Datos: Pirámide: una base y una cara lateral triangular por cada lado de la base; todas llegan a la punta. Cara: cada polígono plano del sólido. Arista: borde donde se juntan dos caras. Vértice: punto donde terminan las aristas. Alternativas: A) 56   B) 15   C) 28   D) 14",
+      "respuesta": "C) 28",
+      "pasos": [
+        "Las aristas de la base y las laterales:",
+        "14 + 14 = 28."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una lámpara de papel tiene forma de poliedro convexo, con 18 caras y 27 aristas. ¿Cuántos vértices tiene? Datos: Teorema de Euler, en un poliedro convexo: C + V = A + 2. C: el número de caras. V: el de vértices. A: el de aristas. Alternativas: A) 7   B) 45   C) 29   D) 11   E) 9",
+      "respuesta": "D) 11",
+      "pasos": [
+        "Se reemplaza en C + V = A + 2 y se despeja.",
+        "27 + 2 − 18 = 11."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una lámpara tiene forma de icosaedro regular. ¿Cuántos vértices tiene? Datos: Caras: tetraedro, 4 triángulos; hexaedro, 6 cuadrados; octaedro, 8 triángulos; dodecaedro, 12 pentágonos; icosaedro, 20 triángulos. Cada arista es lado de dos caras: los lados de todas las caras suman 2A. Teorema de Euler, en un poliedro convexo: C + V = A + 2. Alternativas: A) 12   B) 60   C) 42   D) 30   E) 20",
+      "respuesta": "A) 12",
+      "pasos": [
+        "Las aristas: 20 · 3 ÷ 2 = 30.",
+        "Con Euler: 30 + 2 − 20 = 12."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un dado tiene forma de cubo de 11 cm de arista. ¿Cuánto mide la diagonal de una de sus caras? Datos: Cubo de arista a: diagonal de una cara, d = a√2; diagonal del cubo, D = a√3. Alternativas: A) 22 cm   B) 11√2 cm   C) 11 cm   D) 11√3 cm   E) 242 cm",
+      "respuesta": "B) 11√2 cm",
+      "pasos": [
+        "Se pide la diagonal de una cara cuadrada, d = a√2.",
+        "Con a = 11 cm: 11√2 cm."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una pieza de madera tiene forma de poliedro convexo. Sus caras son 8 triángulos y 18 cuadriláteros. ¿Cuántas aristas tiene? Datos: Cada arista es lado de dos caras: los lados de todas las caras suman 2A. C: el número de caras. V: el de vértices. A: el de aristas. Alternativas: A) 24   B) 48   C) 96   D) 50   E) 26",
+      "respuesta": "B) 48",
+      "pasos": [
+        "Se suman los lados de todas las caras: 8 · 3 + 18 · 4 = 96.",
+        "Cada arista lleva dos lados: 96 ÷ 2 = 48."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En cada vértice de un octaedro regular se juntan 4 triángulos equiláteros. ¿Cuánto les falta a los ángulos que se juntan en un vértice para sumar 360°? Datos: Ángulo interior de un polígono regular de n lados: 180° · (n − 2) ÷ n. Alternativas: A) 300°   B) 120°   C) 180°   D) 240°   E) 30°",
+      "respuesta": "B) 120°",
+      "pasos": [
+        "Cada ángulo interior mide 180° · (3 − 2) ÷ 3 = 60°, y se juntan 4: 4 · 60° = 240°.",
+        "360° − 240° = 120°."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se pegan por la base dos pirámides iguales con base de 8 lados. ¿Cuántas caras tiene el sólido que resulta? Datos: Pirámide con base de n lados: C = n + 1, V = n + 1, A = 2n. C: el número de caras. V: el de vértices. A: el de aristas. Alternativas: A) 17   B) 24   C) 16   D) 18   E) 10",
+      "respuesta": "C) 16",
+      "pasos": [
+        "Se suman los dos sólidos y se quita lo que se repite: las dos caras pegadas quedan adentro y ya no son caras.",
+        "9 + 9 − 2 = 16."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "La diagonal de un cubo mide 4√3 cm. ¿Cuánto mide la diagonal de una de sus caras? Datos: Cubo de arista a: diagonal de una cara, d = a√2; diagonal del cubo, D = a√3. Alternativas: A) 4√3 cm   B) 4 cm   C) 4√2 cm   D) 8 cm   E) 4√6 cm",
+      "respuesta": "C) 4√2 cm",
+      "pasos": [
+        "Primero la arista: a√3 = 4√3, así que a = 4 cm.",
+        "Con esa arista, d = a√2 = 4√2 cm."
+      ]
+    }
+  ]
+}

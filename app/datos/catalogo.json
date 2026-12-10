@@ -2267,11 +2267,12 @@
        "/nucleo/kit/piezas/quim-electro.js",
        "/nucleo/kit/piezas/recta.js"
       ],
-      "ideas": 1,
+      "ideas": 2,
       "titulos": {
-       "pila-galvanica": "Cómo funciona una pila"
+       "pila-galvanica": "Cómo funciona una pila",
+       "potencial-fem": "La fem de una pila"
       },
-      "terminos": 26
+      "terminos": 30
      }
     },
     {
@@ -2631,20 +2632,21 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/logica-y-conjuntos.js",
       "requiere": [
+       "/nucleo/kit/piezas/alg-logica.js",
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-venn.js",
        "/nucleo/kit/piezas/recta.js"
       ],
       "ideas": 6,
       "titulos": {
-       "condicional": "El condicional solo falla una vez",
-       "equivalencias": "Misma columna, misma proposición",
-       "operaciones": "Cada operación junta regiones",
-       "potencia": "Con o sin cada elemento",
-       "cuantificadores": "Un contraejemplo basta",
-       "certezas": "Seguro es en todos los casos"
+       "condicional": "Proposiciones y condicional",
+       "equivalencias": "Equivalencias y tautologías",
+       "operaciones": "Operaciones con conjuntos",
+       "potencia": "Subconjuntos y conjunto potencia",
+       "cuantificadores": "Cuantificadores y contraejemplo",
+       "certezas": "Juegos lógicos y certezas"
       },
-      "terminos": 27
+      "terminos": 34
      }
     },
     {
@@ -2897,7 +2899,7 @@
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -3274,7 +3276,7 @@
        "inversa": "La inversa deshace",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -3536,7 +3538,7 @@
        "recta-de-nivel": "La recta de nivel se despide",
        "casos-especiales": "Lado entero, sin tope o vacío"
       },
-      "terminos": 23
+      "terminos": 24
      }
     },
     {
@@ -5435,6 +5437,7 @@
       "geometria.poligonos-regulares"
      ],
      "plantillas": [
+      "geo-poliedros",
       "solidos"
      ],
      "teoria": {
@@ -6282,6 +6285,7 @@
       "trigonometria.arcos-multiples"
      ],
      "plantillas": [
+      "trig-transformaciones",
       "transformaciones-trig"
      ],
      "teoria": {
@@ -8047,8 +8051,11 @@
      },
      "potencial_visual": "medio",
      "grado": 3,
-     "requiere": [],
+     "requiere": [
+      "razonamiento-verbal.inferencias"
+     ],
      "plantillas": [
+      "tablas-y-graficos",
       "textos-discontinuos"
      ],
      "teoria": {
@@ -9247,6 +9254,9 @@
     "/plantillas/conjuntos/index.html",
     "/plantillas/conjuntos/motor.js",
     "/plantillas/conjuntos/papel.json"
+   ],
+   "rehacer": [
+    "algebra.logica-y-conjuntos"
    ]
   },
   "conversion-unidades": {
@@ -10617,9 +10627,10 @@
     "regulares",
     "medidas"
    ],
-   "papel": null,
+   "papel": "/plantillas/geo-poliedros/papel.json",
    "archivos": [
-    "/plantillas/geo-poliedros/generador.js"
+    "/plantillas/geo-poliedros/generador.js",
+    "/plantillas/geo-poliedros/papel.json"
    ]
   },
   "geo-poligonos": {
@@ -11361,6 +11372,10 @@
     "/plantillas/logica/index.html",
     "/plantillas/logica/motor.js",
     "/plantillas/logica/papel.json"
+   ],
+   "rehacer": [
+    "aritmetica.logica-proposicional",
+    "algebra.logica-y-conjuntos"
    ]
   },
   "logica-practica": {
@@ -13006,6 +13021,30 @@
     "razonamiento-matematico.maximos-y-minimos"
    ]
   },
+  "rm-flujo-ideas": {
+   "id": "rm-flujo-ideas",
+   "titulo": "Diagramas de flujo y operadores: pasos, rombos, bucles, registros, operadores y tablas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.diagramas-de-flujo"
+   ],
+   "url": "#/practica/rm-flujo-ideas",
+   "ideas": [
+    "paso-a-paso",
+    "condicion",
+    "seguir-un-bucle",
+    "contador-y-acumulador",
+    "operadores",
+    "tabla-de-operacion"
+   ],
+   "papel": "/plantillas/rm-flujo-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-flujo-ideas/generador.js",
+    "/plantillas/rm-flujo-ideas/papel.json"
+   ]
+  },
   "rm-induccion": {
    "id": "rm-induccion",
    "titulo": "De los casos chicos a la regla",
@@ -13428,6 +13467,9 @@
     "/plantillas/solidos/index.html",
     "/plantillas/solidos/motor.js",
     "/plantillas/solidos/papel.json"
+   ],
+   "rehacer": [
+    "geometria.poliedros"
    ]
   },
   "soluciones": {
@@ -13926,7 +13968,8 @@
     "/plantillas/transformaciones-trig/index.html",
     "/plantillas/transformaciones-trig/motor.js",
     "/plantillas/transformaciones-trig/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "traslados-sucesos": {
    "id": "traslados-sucesos",
@@ -14300,6 +14343,30 @@
    "archivos": [
     "/plantillas/trig-sistemas-angulares/generador.js",
     "/plantillas/trig-sistemas-angulares/papel.json"
+   ]
+  },
+  "trig-transformaciones": {
+   "id": "trig-transformaciones",
+   "titulo": "Transformaciones y series trigonométricas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.transformaciones-trigonometricas"
+   ],
+   "url": "#/practica/trig-transformaciones",
+   "ideas": [
+    "flechas-rombo",
+    "restas-producto",
+    "cocientes",
+    "producto-suma",
+    "cadena-flechas",
+    "doblar-y-doblar"
+   ],
+   "papel": "/plantillas/trig-transformaciones/papel.json",
+   "archivos": [
+    "/plantillas/trig-transformaciones/generador.js",
+    "/plantillas/trig-transformaciones/papel.json"
    ]
   },
   "valor-absoluto-practica": {

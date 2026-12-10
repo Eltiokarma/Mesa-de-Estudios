@@ -240,7 +240,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["geometria.geometria-del-espacio", "geometria.poligonos-regulares"],
-      "plantillas": ["solidos"],
+      "plantillas": ["geo-poliedros", "solidos"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {

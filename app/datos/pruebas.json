@@ -880,6 +880,26 @@
    "version": "2.2.0",
    "minutos": 16,
    "errores": {
+    "LP-cuenta-las-verdaderas": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las filas en que la fórmula es verdadera cuando se piden las falsas"
+    },
+    "LP-o-como-y": {
+     "respaldo": "parcial",
+     "describe": "Lee el «o» como «y»: exige las dos partes (L-YO, investigación de Lógica proposicional, por verificar)"
+    },
+    "LP-olvida-que-1-no-es-primo": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el 1 por primo y no lo cuenta como contraejemplo"
+    },
+    "LP-antecedente-falso-tambien-falla": {
+     "respaldo": "parcial",
+     "describe": "Cuenta como contraejemplo de un «si…, entonces…» a un elemento que no cumple la condición (L-ANT, por verificar)"
+    },
+    "LP-cuenta-los-que-cumplen": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
+    },
     "suma-descuentos": {
      "respaldo": "parcial",
      "describe": "Suma los porcentajes sucesivos (AR1)"
@@ -3257,6 +3277,30 @@
     "GE13-cuenta-caras": {
      "respaldo": "hipotesis",
      "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"
+    },
+    "GE-POLI5-una-por-esquina": {
+     "respaldo": "hipotesis",
+     "describe": "Al cortar las esquinas de un sólido, suma una arista nueva por esquina en vez de una por cada arista que llegaba a ella"
+    },
+    "GE-POLI5-tres-por-esquina": {
+     "respaldo": "hipotesis",
+     "describe": "Al cortar las esquinas, suma tres aristas nuevas por esquina, como si a todas llegaran tres"
+    },
+    "GE-POLI3": {
+     "respaldo": "hipotesis",
+     "describe": "Toma los lados de todas las caras como aristas: cada arista queda contada dos veces"
+    },
+    "GE-POLI9": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la diagonal del cubo, a√3, para otro segmento que cruza un sólido"
+    },
+    "GE-POLI9-suma-aristas": {
+     "respaldo": "hipotesis",
+     "describe": "Suma dos aristas en vez de medir la hipotenusa con Pitágoras"
+    },
+    "GE-POLI9-arista": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que lo más largo que cruza el sólido mide lo mismo que su arista"
     }
    },
    "pares": [
@@ -5412,6 +5456,18 @@
     "TT3-cot-por-tan": {
      "respaldo": "hipotesis",
      "describe": "Da la cotangente en vez de la tangente (avance entre altura)"
+    },
+    "TRF-SIGNO-resta-de-cosenos-sin-el-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Escribe la resta de cosenos como 2 sen((α + β)/2) sen((α − β)/2), sin el menos"
+    },
+    "TRF-CRUCE-resta-de-cosenos-con-cosenos": {
+     "respaldo": "hipotesis",
+     "describe": "Usa en la resta de cosenos los dos cosenos de la suma de cosenos"
+    },
+    "TR16-resta-de-cosenos-lineal": {
+     "respaldo": "hipotesis",
+     "describe": "Reparte el coseno en la resta: cos α − cos β = cos(α − β)"
     },
     "CP10-arctan-de-la-calculadora": {
      "respaldo": "hipotesis",

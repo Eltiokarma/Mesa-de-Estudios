@@ -285,7 +285,13 @@
     "GE-RCF11": {"respaldo": "hipotesis", "describe": "Multiplica las líneas en vez de las parejas de líneas"},
     "GE-RCF12": {"respaldo": "hipotesis", "describe": "En el cubo pintado quita una sola capa: usa n − 1 en vez de n − 2"},
     "GE-RCF12-los-de-adentro": {"respaldo": "hipotesis", "describe": "Da los cubitos de adentro, sin pintura, en vez de los que tienen alguna cara pintada"},
-    "GE13-cuenta-caras": {"respaldo": "hipotesis", "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"}
+    "GE13-cuenta-caras": {"respaldo": "hipotesis", "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"},
+    "GE-POLI5-una-por-esquina": {"respaldo": "hipotesis", "describe": "Al cortar las esquinas de un sólido, suma una arista nueva por esquina en vez de una por cada arista que llegaba a ella"},
+    "GE-POLI5-tres-por-esquina": {"respaldo": "hipotesis", "describe": "Al cortar las esquinas, suma tres aristas nuevas por esquina, como si a todas llegaran tres"},
+    "GE-POLI3": {"respaldo": "hipotesis", "describe": "Toma los lados de todas las caras como aristas: cada arista queda contada dos veces"},
+    "GE-POLI9": {"respaldo": "hipotesis", "describe": "Usa la diagonal del cubo, a√3, para otro segmento que cruza un sólido"},
+    "GE-POLI9-suma-aristas": {"respaldo": "hipotesis", "describe": "Suma dos aristas en vez de medir la hipotenusa con Pitágoras"},
+    "GE-POLI9-arista": {"respaldo": "hipotesis", "describe": "Cree que lo más largo que cruza el sólido mide lo mismo que su arista"}
   },
   "pares": [
     {
@@ -2829,6 +2835,134 @@
           }
         ]
       }
-    }
+    },
+      {
+        "par": "pol-01",
+        "plantilla": "geo-poliedros",
+        "unidad": "geometria.poliedros",
+        "mide": "Al cortar las esquinas de un sólido, cada esquina deja tantas aristas nuevas como aristas llegaban a ella: se suman a las de antes; ni una ni tres por esquina, ni los lados de todas las caras",
+        "A": {
+          "enunciado": "Un adorno de madera tiene forma de pirámide de base pentagonal. Con un corte plano y pequeño se le quita cada una de sus esquinas, también la punta, y en lugar de cada esquina queda una cara chica. ¿Cuántas aristas tiene el adorno ahora?",
+          "datos": {
+            "modelo": {
+              "n": 5
+            }
+          },
+          "opciones": [
+            {
+              "texto": "16",
+              "valor": 16,
+              "error": "GE-POLI5-una-por-esquina"
+            },
+            {
+              "texto": "28",
+              "valor": 28,
+              "error": "GE-POLI5-tres-por-esquina"
+            },
+            {
+              "texto": "60",
+              "valor": 60,
+              "error": "GE-POLI3"
+            },
+            {
+              "texto": "30",
+              "valor": 30,
+              "correcta": true
+            }
+          ]
+        },
+        "B": {
+          "enunciado": "Un pisapapeles de vidrio tiene forma de pirámide de base cuadrada. Con un corte plano y pequeño se le quita cada una de sus esquinas, también la punta, y en lugar de cada esquina queda una cara chica. ¿Cuántas aristas tiene el pisapapeles ahora?",
+          "datos": {
+            "modelo": {
+              "n": 4
+            }
+          },
+          "opciones": [
+            {
+              "texto": "24",
+              "valor": 24,
+              "correcta": true
+            },
+            {
+              "texto": "48",
+              "valor": 48,
+              "error": "GE-POLI3"
+            },
+            {
+              "texto": "13",
+              "valor": 13,
+              "error": "GE-POLI5-una-por-esquina"
+            },
+            {
+              "texto": "23",
+              "valor": 23,
+              "error": "GE-POLI5-tres-por-esquina"
+            }
+          ]
+        }
+      },
+      {
+        "par": "pol-02",
+        "plantilla": "geo-poliedros",
+        "unidad": "geometria.poliedros",
+        "mide": "Dos vértices opuestos de un octaedro regular son esquinas opuestas de un cuadrado de lado a: su distancia es a√2; ni la suma de dos aristas, ni a√3, ni la arista",
+        "A": {
+          "enunciado": "Un adorno de cristal tiene forma de octaedro regular de 10 cm de arista. ¿Qué distancia hay, por dentro, entre dos de sus vértices opuestos? Usa √2 ≈ 1,41 y √3 ≈ 1,73.",
+          "datos": {
+            "a": 10
+          },
+          "opciones": [
+            {
+              "texto": "20 cm",
+              "valor": 20,
+              "error": "GE-POLI9-suma-aristas"
+            },
+            {
+              "texto": "14,1 cm",
+              "valor": 14.1,
+              "correcta": true
+            },
+            {
+              "texto": "10 cm",
+              "valor": 10,
+              "error": "GE-POLI9-arista"
+            },
+            {
+              "texto": "17,3 cm",
+              "valor": 17.3,
+              "error": "GE-POLI9"
+            }
+          ]
+        },
+        "B": {
+          "enunciado": "Una lámpara de papel tiene forma de octaedro regular de 20 cm de arista. ¿Qué distancia hay, por dentro, entre dos de sus vértices opuestos? Usa √2 ≈ 1,41 y √3 ≈ 1,73.",
+          "datos": {
+            "a": 20
+          },
+          "opciones": [
+            {
+              "texto": "34,6 cm",
+              "valor": 34.6,
+              "error": "GE-POLI9"
+            },
+            {
+              "texto": "20 cm",
+              "valor": 20,
+              "error": "GE-POLI9-arista"
+            },
+            {
+              "texto": "40 cm",
+              "valor": 40,
+              "error": "GE-POLI9-suma-aristas"
+            },
+            {
+              "texto": "28,2 cm",
+              "valor": 28.2,
+              "correcta": true
+            }
+          ]
+        }
+      }
   ]
 }

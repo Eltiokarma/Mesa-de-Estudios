@@ -7,6 +7,7 @@
     "geometria.solidos-de-revolucion",
     "geometria.poliedros"
   ],
+  "rehacer": ["geometria.poliedros"],
   "estado": "borrador",
   "version": "0.2.0",
   "escena": "index.html",

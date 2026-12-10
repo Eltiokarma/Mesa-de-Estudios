@@ -1,1 +1,181 @@
-{"descripcion":"x","casos":[]}
+{
+ "descripcion": "Casos de plantillas/tablas-y-graficos (etapa 17, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada documento del banco (CLAVE en generador.test.js): la única alternativa que trae la lectura defendible, no la marca del generador. Un caso por documento.",
+ "casos": [
+  {
+   "semilla": "caso-tabla-0",
+   "idea": "tabla",
+   "entrada": {
+    "tipo": "tabla-examen",
+    "item": "gimnasio"
+   },
+   "esperado": {
+    "texto": "Cualquiera de los tres turnos"
+   }
+  },
+  {
+   "semilla": "caso-tabla-1",
+   "idea": "tabla",
+   "entrada": {
+    "tipo": "tabla",
+    "item": "mercado"
+   },
+   "esperado": {
+    "texto": "No se sabe: la tabla no da el peso"
+   }
+  },
+  {
+   "semilla": "caso-tabla-2",
+   "idea": "tabla",
+   "entrada": {
+    "tipo": "tabla-examen",
+    "item": "riego"
+   },
+   "esperado": {
+    "texto": "Solo 3 horas"
+   }
+  },
+  {
+   "semilla": "caso-tabla-4",
+   "idea": "tabla",
+   "entrada": {
+    "tipo": "tabla",
+    "item": "posta"
+   },
+   "esperado": {
+    "texto": "A las 9:00, los martes y los jueves"
+   }
+  },
+  {
+   "semilla": "caso-escala-0",
+   "idea": "escala",
+   "entrada": {
+    "tipo": "clave-examen",
+    "item": "cuyes"
+   },
+   "esperado": {
+    "texto": "Las ventas subieron todos los meses del gráfico"
+   }
+  },
+  {
+   "semilla": "caso-escala-1",
+   "idea": "escala",
+   "entrada": {
+    "tipo": "clave-examen",
+    "item": "basura"
+   },
+   "esperado": {
+    "texto": "En la cuadra 2: 20 familias"
+   }
+  },
+  {
+   "semilla": "caso-escala-2",
+   "idea": "escala",
+   "entrada": {
+    "tipo": "clave-examen",
+    "item": "leche"
+   },
+   "esperado": {
+    "texto": "40 litros más"
+   }
+  },
+  {
+   "semilla": "caso-escala-6",
+   "idea": "escala",
+   "entrada": {
+    "tipo": "clave",
+    "item": "reunion"
+   },
+   "esperado": {
+    "texto": "No se puede saber: falta el tamaño de cada barrio"
+   }
+  },
+  {
+   "semilla": "caso-texto-y-grafico-0",
+   "idea": "texto-y-grafico",
+   "entrada": {
+    "tipo": "mixto",
+    "item": "club"
+   },
+   "esperado": {
+    "texto": "Todos los meses fue un poco más gente"
+   }
+  },
+  {
+   "semilla": "caso-texto-y-grafico-1",
+   "idea": "texto-y-grafico",
+   "entrada": {
+    "tipo": "mixto",
+    "item": "feria"
+   },
+   "esperado": {
+    "texto": "El documento no dice cuántos kilos de papa se vendieron"
+   }
+  },
+  {
+   "semilla": "caso-texto-y-grafico-2",
+   "idea": "texto-y-grafico",
+   "entrada": {
+    "tipo": "mixto",
+    "item": "panes"
+   },
+   "esperado": {
+    "texto": "El taller se hace en la cocina"
+   }
+  },
+  {
+   "semilla": "caso-texto-y-grafico-6",
+   "idea": "texto-y-grafico",
+   "entrada": {
+    "tipo": "mixto-examen",
+    "item": "atraso"
+   },
+   "esperado": {
+    "texto": "S/ 5"
+   }
+  },
+  {
+   "semilla": "caso-conclusion-0",
+   "idea": "conclusion",
+   "entrada": {
+    "tipo": "conclusion",
+    "item": "panaderia"
+   },
+   "esperado": {
+    "texto": "En julio se vendió más pan"
+   }
+  },
+  {
+   "semilla": "caso-conclusion-2",
+   "idea": "conclusion",
+   "entrada": {
+    "tipo": "conclusion-examen",
+    "item": "bibliotecas"
+   },
+   "esperado": {
+    "texto": "No se sabe: falta el total de socios"
+   }
+  },
+  {
+   "semilla": "caso-conclusion-3",
+   "idea": "conclusion",
+   "entrada": {
+    "tipo": "conclusion",
+    "item": "faltas"
+   },
+   "esperado": {
+    "texto": "Ningún alumno de 2.º B faltó en marzo"
+   }
+  },
+  {
+   "semilla": "caso-conclusion-8",
+   "idea": "conclusion",
+   "entrada": {
+    "tipo": "conclusion",
+    "item": "bicicleta"
+   },
+   "esperado": {
+    "texto": "En 1.º A, menos de la mitad tiene bicicleta"
+   }
+  }
+ ]
+}

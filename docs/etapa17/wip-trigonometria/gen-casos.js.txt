@@ -1,0 +1,18 @@
+// Arma plantillas/trig-transformaciones/casos.json: el problema sale del generador, pero la respuesta la elige el juez
+// (juez.js lee la pregunta como texto y evalúa cada alternativa con Math.sin y Math.cos), sin mirar cuál marca el generador.
+const R = '/home/user/mesa-de-estudios/plantillas/trig-transformaciones/';
+const gen = require(R + 'generador.js'), { juez } = require(R + 'juez.js'), fs = require('fs');
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const casos = [];
+const pedidos = gen.TIPOS.map(t => [t, 1]).concat([['sp-valor', 2], ['co-dominio', 2]]);
+for (const [tipo, k] of pedidos) {
+  const semilla = `caso-${tipo}-${k}`, p = gen.generar(semilla, { tipo }), preg = plano(p.pregunta), j = juez(preg);
+  const buenas = p.alternativas.map(a => a.texto).filter(t => j(t));
+  if (buenas.length !== 1) throw new Error(`${semilla}: ${buenas.length} buenas`);
+  casos.push({ semilla, opciones: { tipo }, entrada: { idea: p._datos.idea, tipo, nivel: p._datos.nivel, pregunta: preg, alternativas: p.alternativas.map(a => a.texto) }, esperado: { texto: buenas[0] } });
+}
+fs.writeFileSync(R + 'casos.json', JSON.stringify({ plantilla: 'trig-transformaciones',
+  nota: 'entrada.pregunta y entrada.alternativas son las del generador; esperado.texto es la única alternativa que acepta el juez.',
+  verificacion: 'node casos.js (scratchpad de la Etapa 17, 10 dic 2026): juez.js lee la pregunta como texto, evalúa cada expresión con Math.sin y Math.cos en 90 ternas de valores (o el número exacto en grados) y elige la única alternativa equivalente; no usa el generador ni la unidad para calcular.',
+  casos }, null, 1) + '\n');
+console.log(casos.length, 'casos');

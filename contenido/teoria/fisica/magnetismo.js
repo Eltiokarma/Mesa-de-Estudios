@@ -87,7 +87,9 @@
   const sci = (x, d = 2) => { if (x === 0) return '0'; const p = partesSci(x, d); return p.m === 1 ? `10${alta(p.e)}` : `${f(p.m, d)} × 10${alta(p.e)}`; };
   // El número que acompaña a π va exacto: «π», «2π», «0,4π» (nunca «1π»).
   const piSci = x => { const p = partesSci(x, 3); return `${p.m === 1 ? '' : f(p.m, 3)}π × 10${alta(p.e)}`; };
-  const conPi = (k, un) => `${Math.abs(k - 1) < 1e-12 ? '' : f(k, 3)}π ${un}`;
+  const conPi = (k, un) => `${Math.abs(k - 1) < 1e-12 ? '' : f(k, 4)}π ${un}`;
+  // Un valor escrito a mano en una opción: con «unos» si no sale exacto con esos decimales (lecciones, 15).
+  const talCual = (x, d) => `${exacto(x, d) ? '' : 'unos '}${f(x, d)}`;
 
   // ---- Letras con su color (un color por magnitud) ----
   const c = (col, t) => ({ v: `c-${col}`, t });
@@ -155,6 +157,7 @@
   // partir el imán (Predice; EL9, los polos como cargas, Singh 2008; MG-ROTO y MG-DUENO, hipótesis).
   // =====================================================================================================================
   const V1 = { x0: -10, x1: 10, y0: -5.5, y1: 8.5 };
+  const V_LEE = { x0: -8, x1: 8, y0: -3.5, y1: 6.5 };
   const IMAN = { x: 0, y: 0, largo: 0.06, ang: 0, B0: 5e-3, a: 0.02 };
   const campoIman1 = (x, y, im = IMAN) => M.campoIman(im, { x: x / 100, y: y / 100 });
   const angIman = (x, y) => { const b = campoIman1(x, y); return Math.atan2(b.y, b.x) * GR; };
@@ -163,8 +166,8 @@
   const LINEAS1 = M.lineasIman(IMAN, 12, { x0: -0.097, x1: 0.097, y0: -0.052, y1: 0.082 }, { desdeS: true })
     .map(l => ({ puntos: l.filter((_, k) => k % 8 === 0 || k === l.length - 1).map(p => [p.x * 100, p.y * 100]), color: 'i', grosor: 1.1, op: 0.75, puntas: [0.55] }));
   const imanFig = (o = {}) => FIG(Object.assign({ vista: V1, imanes: [BARRA] }, o));
-  const juegoIman = val => imanFig({ brujulas: [{ x: val.x, y: val.y, ang: angIman(val.x, val.y) }],
-    textos: [{ x: val.x, y: val.y + 1.45, t: `B = ${f(campoIman1(val.x, val.y).modulo * 1000, 2)} mT`, color: 'i', peso: 600 }],
+  const juegoIman = val => imanFig({ brujulas: [{ x: val.x, y: val.y, ang: angIman(val.x, val.y), r: 17 }],
+    textos: [{ x: val.x, y: val.y + 1.85, t: `B = ${f(campoIman1(val.x, val.y).modulo * 1000, 2)} mT`, color: 'i', peso: 600 }],
     alt: `Un imán de barra con su polo norte a la derecha y una brújula ${f(val.y)} cm más arriba, ${val.x === 0 ? 'sobre su centro' : `${f(Math.abs(val.x))} cm a la ${val.x > 0 ? 'derecha' : 'izquierda'} de su centro`}.` });
   // El imán partido: dos pedazos de 3 cm, cada uno con su polo norte a la derecha, como el imán entero.
   const PEDAZO = x => ({ x, y: -1.5, largo: 3, alto: 1.6, norte: 'der' });
@@ -339,9 +342,9 @@
     lee: {
       tarjetas: [
         { titulo: 'El imán de barra', texto: ['Un imán atrae el hierro sin tocarlo. Sus dos extremos se llaman polos: uno es el polo norte y el otro, el polo sur. Dos polos iguales se rechazan y dos polos distintos se atraen.'],
-          dibujo: imanFig({ alt: 'Un imán de barra: su mitad derecha dice norte y su mitad izquierda dice sur.' }) },
+          dibujo: imanFig({ vista: V_LEE, alt: 'Un imán de barra: su mitad derecha dice norte y su mitad izquierda dice sur.' }) },
         { titulo: 'La brújula', texto: ['La aguja de una brújula es un imán pequeño que gira libre. Su punta marcada, aquí de color turquesa, es su polo norte. Cerca de un imán, la aguja se acomoda sola: algo la orienta en cada lugar.'],
-          dibujo: imanFig({ brujulas: [{ x: 6, y: 4, ang: angIman(6, 4) }], alt: 'El imán de barra y una brújula arriba a la derecha, con su punta marcada inclinada.' }) },
+          dibujo: imanFig({ vista: V_LEE, brujulas: [{ x: 6, y: 4, ang: angIman(6, 4), r: 17 }], alt: 'El imán de barra y una brújula arriba a la derecha, con su punta marcada inclinada.' }) },
         { titulo: 'El campo magnético', texto: ['Ese algo se llama campo magnético y se escribe ', BV, '. Su tamaño, ', BB, ', se mide en teslas (T). Un imán de mesa da milésimas de tesla: militeslas (mT). Al jugar, mira hacia dónde apunta la punta marcada en cada lugar.'] },
       ],
     },
@@ -532,21 +535,24 @@
   const angCable = (sale, x, y) => M.campoHilos([{ I: sale ? 1 : -1, x: 0, y: 0 }], { x: x / 100, y: y / 100 }).angulo;
   const uT = v => `${f(v, 1)} μT`;
   const VISTA_ARRIBA = { x: -5.2, y: 4.7, t: 'vista desde arriba' };
+  // Más allá de 6 cm la brújula se dibuja a 6 cm (si no, sale de la tarjeta) y el dibujo avisa que no está a escala.
   function cableFig(I, d, sale = true, o = {}) {
+    const dd = Math.min(d, 6);
     return FIG({ vista: V2,
       cables: [{ x: 0, y: 0, sale }],
-      circulos: o.circulo ? [{ c: [0, 0], r: d, color: 'i', punteada: true, grosor: 1.3, puntas: [{ ang: 135, giro: sale ? 1 : -1 }, { ang: 315, giro: sale ? 1 : -1 }] }] : [],
-      brujulas: [{ x: d, y: 0, ang: angCable(sale, d, 0) }],
-      cotas: [{ de: [0, -1.15], a: [d, -1.15], texto: `d = ${f(d)} cm`, lado: -1 }],
-      textos: [VISTA_ARRIBA, { x: -0.75, y: 0, t: `I = ${f(I)} A, ${sale ? 'sale' : 'entra'}`, ancla: 'end', peso: 600 },
-        { x: d, y: 1.3, t: o.sinB ? 'B = ?' : `B = ${f(bCable(I, d), 1)} μT`, color: o.sinB ? undefined : 'i', peso: 600 }],
+      circulos: o.circulo ? [{ c: [0, 0], r: dd, color: 'i', punteada: true, grosor: 1.3, puntas: [{ ang: 135, giro: sale ? 1 : -1 }, { ang: 315, giro: sale ? 1 : -1 }] }] : [],
+      brujulas: [{ x: dd, y: 0, ang: angCable(sale, d, 0) }],
+      cotas: [{ de: [0, -1.15], a: [dd, -1.15], texto: `d = ${f(d)} cm`, lado: -1 }],
+      textos: [VISTA_ARRIBA, { x: -0.75, y: 0.4, t: `I = ${f(I)} A`, ancla: 'end', peso: 600 }, { x: -0.75, y: -0.4, t: sale ? 'sale' : 'entra', ancla: 'end', peso: 600 },
+        ...(d > dd ? [{ x: 3.9, y: -4.7, t: 'el dibujo no está a escala' }] : []),
+        { x: dd, y: 1.3, t: o.sinB ? 'B = ?' : `B = ${f(bCable(I, d), 1)} μT`, color: o.sinB ? undefined : 'i', peso: 600 }],
       alt: `Vista desde arriba: un cable de punta con ${f(I)} A que ${sale ? 'salen hacia el lector' : 'entran en la pantalla'} y una brújula a ${f(d)} cm, a su derecha${o.circulo ? ', sobre un círculo de campo que rodea al cable' : ''}.` });
   }
   const CARTON = FIG({ vista: VO,
     contornos: [{ puntos: [[-7, -2], [4, -2], [8, 2], [-3, 2]], cerrar: true, relleno: 'tinta', op: 0.07, grosor: 1.6 },
       { puntos: [[0.5, -5.2], [0.5, 6.3]], grosor: 3.2 },
       { puntos: [[0.5, -5.2], [-4.9, -5.2]], grosor: 1.6 }, { puntos: [[0.5, 6.3], [-8.9, 6.3], [-8.9, -5.2], [-7.9, -5.2]], grosor: 1.6 }],
-    brujulas: [{ x: 4.3, y: 0.2, ang: 115, r: 12 }], pilas: [{ x: -6.3, y: -5.2 }],
+    brujulas: [{ x: 4.3, y: 0.2, ang: 45, r: 12 }], pilas: [{ x: -6.3, y: -5.2 }],
     flechas: [{ de: [1.7, 3], ang: 90, largo: 2.2, texto: 'I', dx: 8, dy: 12 }],
     textos: [{ x: -4, y: -1.2, t: 'cartón' }, { x: 2.3, y: 5.6, t: 'cable', ancla: 'start' }, { x: 5.6, y: -3, t: 'brújula' }, { x: -6.3, y: -3.9, t: 'pila' }],
     alt: 'Un cable vertical atraviesa un cartón horizontal y está conectado a una pila; sobre el cartón, junto al cable, hay una brújula.' });
@@ -1328,18 +1334,19 @@
     return FIG({ vista: VT, zonas: ZONA_TV(sale ? 'sale' : 'entra'), contornos: TUBO, rects: CANON,
       lineas: [{ puntos: h.puntos, grosor: 1.8 }],
       flechas: [{ de: [-7.4, 0], ang: 0, largo: 2.2, color: 'o', texto: 'v⃗', dx: -14, dy: -8, ancla: 'middle' },
-        ...(o.sinF ? [] : [{ de: [-2.5, arriba ? 0.3 : -0.3], ang: arriba ? 90 : 270, largo: 3 * BmT, color: 'h', texto: 'F⃗', dx: 9, dy: arriba ? 8 : -2, ancla: 'start' }])],
-      textos: [...ROT_TUBO, { x: -5.6, y: arriba ? -2.6 : 2.6, t: `campo B⃗: ${sale ? 'sale' : 'entra'}`, color: 'i', peso: 600 }],
+        // La fuerza va junto al borde de salida de la zona, para no tapar sus marcas; su largo crece con el campo, con tope.
+        ...(o.sinF ? [] : [{ de: [-0.55, arriba ? 0.3 : -0.3], ang: arriba ? 90 : 270, largo: Math.min(3 * BmT, 3.6), color: 'h', texto: 'F⃗', dx: 9, dy: arriba ? 8 : -2, ancla: 'start' }])],
+      textos: [...ROT_TUBO, { x: -5.6, y: arriba ? -3.3 : 2.6, t: `campo B⃗: ${sale ? 'sale' : 'entra'}`, color: 'i', peso: 600 }],
       alt: `El tubo de un televisor visto de costado: el haz de electrones sale del cañón, cruza una zona donde el campo ${sale ? 'sale de' : 'entra en'} la pantalla, se tuerce hacia ${h.sentido} y llega a la pantalla.` });
   }
   const teleParalelo = revela => FIG({ vista: VT, zonas: ZONA_TV('derecha'), contornos: TUBO, rects: CANON,
     lineas: [{ puntos: revela ? [[-8.1, 0], [6, 0]] : [[-8.1, 0], [-4, 0]], grosor: 1.8 }],
     flechas: [{ de: [-7.4, 0], ang: 0, largo: 2.2, color: 'o', texto: 'v⃗', dx: -14, dy: -8, ancla: 'middle' }],
-    textos: [...ROT_TUBO, { x: -5.6, y: 2.6, t: 'campo B⃗: hacia la pantalla del televisor', color: 'i', peso: 600, ancla: 'start' }, ...(revela ? [] : [{ x: 2, y: 0, t: '?', peso: 700, tam: 15 }])],
+    textos: [...ROT_TUBO, { x: -9.6, y: 6.2, t: 'campo B⃗: hacia la pantalla', color: 'i', peso: 600, ancla: 'start' }, { x: -9.6, y: 5.2, t: 'del televisor', color: 'i', peso: 600, ancla: 'start' }, ...(revela ? [] : [{ x: 2, y: 0, t: '?', peso: 700, tam: 15 }])],
     alt: revela ? 'El tubo del televisor con el campo a lo largo del haz: el haz sigue derecho hasta el centro de la pantalla.' : 'El tubo del televisor con el campo a lo largo del haz, hacia la pantalla; un signo de pregunta después de la zona del campo.' });
   const teleSolo = conZona => FIG({ vista: VT, zonas: conZona ? ZONA_TV('entra') : [], contornos: TUBO.slice(0, 2), rects: CANON,
     lineas: [{ puntos: [[-8.1, 0], [conZona ? -4 : 6, 0]], grosor: 1.8 }],
-    textos: [ROT_TUBO[0], ROT_TUBO[1], { x: conZona ? -6 : 0, y: 1.1, t: 'haz de electrones' }, ...(conZona ? [{ x: -2.5, y: -2.4, t: 'zona del campo', color: 'i', peso: 600 }] : [])],
+    textos: [ROT_TUBO[0], ROT_TUBO[1], { x: conZona ? -6.8 : 0, y: conZona ? 1.9 : 1.1, t: 'haz de electrones' }, ...(conZona ? [{ x: -2.5, y: -2.4, t: 'zona del campo', color: 'i', peso: 600 }] : [])],
     alt: conZona ? 'El tubo del televisor con una zona marcada con cruces en el camino del haz: ahí hay campo magnético.' : 'El tubo de un televisor antiguo visto de costado: el cañón, al fondo, lanza un haz de electrones que llega a la pantalla.' });
   // Una carga con su velocidad dentro de un campo; la fuerza sale de fuerzaCarga (regla 1). Sin F: va la pregunta.
   const sentidoF = (signo, v, B) => M.fuerzaCarga(signo, VEC3[v], VEC3[B]).sentido;
@@ -1347,7 +1354,8 @@
     const Fs = sentidoF(signo, v, B), plano = B === 'entra' || B === 'sale';
     const fl = [{ de: [0.7 * VEC3[v].x, 0.7 * VEC3[v].y], ang: ANG[v], largo: 2.8, color: 'o', texto: 'v⃗' }];
     if (o.F && ANG[Fs] !== undefined) fl.push({ de: [0.7 * VEC3[Fs].x, 0.7 * VEC3[Fs].y], ang: ANG[Fs], largo: 2.8, color: 'h', texto: 'F⃗' });
-    return FIG({ vista: VT, zonas: [{ x0: -6, x1: 6, y0: -4.6, y1: 4.6, sentido: B, paso: 2.4 }],
+    // Marcas en x = ±1,5 y ±4,5, y = ±2: ninguna cae sobre la carga ni sobre sus flechas.
+    return FIG({ vista: VT, zonas: [{ x0: -6, x1: 6, y0: -4, y1: 4, sentido: B, paso: 3 }],
       puntos: [{ x: 0, y: 0, r: 8, signo: signo > 0 ? '+' : '−' }], flechas: fl,
       textos: [{ x: 0, y: 5.7, t: `campo B⃗: ${plano ? (B === 'entra' ? 'entra en la pantalla' : 'sale de la pantalla') : HACIA[B]}`, color: 'i', peso: 600 }],
       alt: `Una carga ${signo > 0 ? 'positiva' : 'negativa'} con velocidad ${HACIA[v]} en un campo que ${plano ? (B === 'entra' ? 'entra en la pantalla' : 'sale de la pantalla') : `apunta ${HACIA[B]}`}${o.F ? `; la fuerza va ${HACIA[Fs]}` : ''}.` });
@@ -1714,7 +1722,7 @@
   const AMPOLLA = [{ c: [0, 0], r: 10.9, grosor: 3.4 }, { c: [0, 0], r: 10.2, grosor: 1.5, relleno: 'tinta', op: 0.03 }];
   function ampollaFig(BmT, sale, o = {}) {
     const ob = orbita(BmT, sale), arriba = ob.c[1] > 0, otra = o.doble ? orbita(BmT, sale, 2 * V_AMP) : null;
-    return FIG({ vista: VA, zonas: [{ x0: -7, x1: 7, y0: -7, y1: 7, sentido: sale ? 'sale' : 'entra', borde: false, paso: 3.5 }],
+    return FIG({ vista: VA, zonas: [{ x0: -7, x1: 7, y0: -7, y1: 7, sentido: sale ? 'sale' : 'entra', borde: false, paso: 3.5, huecos: [[1.75, 1.75], [-1.75, 1.75], [1.75, -1.75], [-1.75, -1.75]] }],
       circulos: [...AMPOLLA, { c: ob.c, r: ob.r, grosor: 1.9, punteada: !!otra, puntas: [{ ang: arriba ? 90 : 270, giro: ob.giro }] },
         ...(otra ? [{ c: otra.c, r: otra.r, grosor: 1.9, puntas: [{ ang: arriba ? 90 : 270, giro: otra.giro }] }] : [])],
       rects: [{ x: -0.7, y: 0, w: 1.2, h: 1, relleno: 'tinta', op: 0.5 }],
@@ -1722,12 +1730,12 @@
       flechas: [{ de: [0.3, 0], ang: 0, largo: 3, color: 'o', texto: 'v⃗', dy: arriba ? 15 : -7, dx: -6, ancla: 'middle' },
         ...(o.sinF ? [] : [{ de: [-1.4, arriba ? 0.5 : -0.5], ang: arriba ? 90 : 270, largo: 0.8 * BmT, color: 'h', texto: 'F⃗', dx: -8, dy: arriba ? 6 : 2, ancla: 'end' }])],
       textos: [{ x: -15.6, y: 10.2, t: 'bobina', ancla: 'start' }, { x: 15.6, y: 10.2, t: `campo B⃗: ${sale ? 'sale' : 'entra'}`, color: 'i', peso: 600, ancla: 'end' },
-        ...(o.sinRadio ? [] : [{ x: ob.c[0] + ob.r / 2, y: ob.c[1] + (arriba ? 0.9 : -0.9), t: 'r' }]),
+        ...(o.sinRadio || ob.r < 1.5 ? [] : [{ x: ob.c[0] + ob.r / 2, y: ob.c[1] + (arriba ? 0.9 : -0.9), t: 'r' }]),
         { x: -15.6, y: -10.3, t: o.abajoIzq || `r ≈ ${f(ob.r, 1)} cm`, ancla: 'start', peso: 600 }, { x: 15.6, y: -10.3, t: o.abajoDer || `T ≈ ${f(tAmp(BmT), 1)} ns`, ancla: 'end', peso: 600 }],
       alt: o.alt || `Una ampolla de vidrio entre dos bobinas: el haz de electrones sale del cañón hacia la derecha y cierra un círculo de ${f(ob.r, 1)} cm de radio, ${arriba ? 'por arriba' : 'por abajo'}; el campo ${sale ? 'sale de' : 'entra en'} la pantalla.` });
   }
   // Un ion que entra de costado a una zona de campo uniforme y describe media vuelta (los ejemplos).
-  const mediaVuelta = (o = {}) => FIG({ vista: VT, zonas: [{ x0: -3, x1: 8, y0: -5.6, y1: 5.6, sentido: 'entra', paso: 2.2 }],
+  const mediaVuelta = (o = {}) => FIG({ vista: VT, zonas: [{ x0: -3, x1: 8, y0: -5.6, y1: 5.6, sentido: 'entra', paso: 2.2, huecos: [[-1.9, 2.24], [-1.9, 0], [-1.9, -2.24], [0.3, 0]] }],
     lineas: [{ puntos: [[-9, -3], [-3, -3]], grosor: 1.8 }, { puntos: Array.from({ length: 19 }, (_, k) => [-3 + 3 * Math.sin(k * Math.PI / 18), -3 * Math.cos(k * Math.PI / 18)]), grosor: 1.8, puntas: [0.5] }],
     puntos: [{ x: -7, y: -3, r: 7, signo: '+' }],
     flechas: [{ de: [-6.2, -3], ang: 0, largo: 2.4, color: 'o', texto: 'v⃗', dy: -8, dx: -8, ancla: 'middle' }],
@@ -1740,7 +1748,7 @@
   // El sentido de giro, con trayectoria() del motor. Letras de nivel 3: A, E, D, C, B.
   const EJEMPLOS_GIRO = [
     { nivel: 1, titulo: 'El radio del giro',
-      figura: mediaVuelta({ textos: [{ x: 1.6, y: 0, t: 'r = ?', peso: 600 }] }),
+      figura: mediaVuelta({ textos: [{ x: -1.6, y: 0, t: 'r = ?', peso: 600 }] }),
       enunciado: ['Un ion de 3,2 × 10⁻²⁶ kg y carga 1,6 × 10⁻¹⁹ C entra a 2 × 10⁵ m/s, perpendicular a un campo uniforme de 0,2 T. ¿Con qué radio gira?'],
       datos: [D.radio],
       solucion: [{ texto: 'Todo está en unidades del SI: se reemplaza.', ecuacion: ['r = ', frac(['3,2 × ', pot(-26), ' · 2 × ', pot(5)], ['1,6 × ', pot(-19), ' · 0,2']), ' = ', neg('0,2 m')] }],
@@ -2076,19 +2084,21 @@
   const fAlambre = (I, s) => M.fuerzaConductorVector(I, { x: s * L_AL, y: 0, z: 0 }, { x: 0, y: 0, z: -B_AL });
   function alambreFig(I, s, o = {}) {
     const F = fAlambre(I, s), arriba = F.sentido === 'arriba', ESC = 20;           // 20 cm de flecha por newton
-    return FIG({ vista: V6, zonas: [{ x0: -4, x1: 4, y0: -3, y1: 4.2, sentido: 'entra', paso: 2 }],
+    return FIG({ vista: V6, // Sin la fila de marcas que pasa junto al alambre: ahí van la corriente, el peso y la fuerza.
+      zonas: [{ x0: -4, x1: 4, y0: -3, y1: 4.2, sentido: 'entra', paso: 2, huecos: [[-8 / 3, 0.6], [0, 0.6], [8 / 3, 0.6]] }],
       contornos: [{ puntos: [[-1.3, 7], [-4, 7], [-4, 1]], grosor: 1.5 }, { puntos: [[1.1, 7], [4, 7], [4, 1]], grosor: 1.5 }, { puntos: [[-4, 1], [4, 1]], grosor: 4.2 }],
       pilas: [{ x: 0, y: 7 }],
       flechas: [{ de: [s > 0 ? -3.7 : -2.3, 0.35], ang: s > 0 ? 0 : 180, largo: 1.4, grosor: 2.2 },
-        ...(o.sinFuerzas ? [] : [{ de: [-1.8, 0.85], ang: 270, largo: ESC * PESO_AL, texto: 'peso' },
-          { de: [1.2, arriba ? 1.15 : 0.85], ang: arriba ? 90 : 270, largo: ESC * F.modulo, color: 'h', texto: 'F⃗' }])],
+        ...(o.sinFuerzas ? [] : [{ de: [-4 / 3, 0.85], ang: 270, largo: ESC * PESO_AL, texto: 'peso' },
+          { de: [4 / 3, arriba ? 1.15 : 0.85], ang: arriba ? 90 : 270, largo: ESC * F.modulo, color: 'h', texto: 'F⃗' }])],
       cotas: [{ de: [-4, -3.6], a: [4, -3.6], texto: 'L = 20 cm', lado: -1 }],
       textos: [{ x: -1.7, y: 2.1, t: `I = ${f(I, 1)} A`, peso: 600 }, { x: -9.6, y: -5.5, t: 'campo B⃗: entra', color: 'i', peso: 600, ancla: 'start' }, { x: 4.6, y: 4, t: 'hilo', ancla: 'start' }, { x: 2.6, y: 7, t: 'pila', ancla: 'start' }],
       alt: `Un alambre horizontal cuelga de dos hilos conectados a una pila, dentro de un campo que entra en la pantalla. La corriente de ${f(I, 1)} A va hacia la ${s > 0 ? 'derecha' : 'izquierda'}${o.sinFuerzas ? '' : ` y la fuerza magnética apunta hacia ${F.sentido}`}.` });
   }
-  // Dos cables de punta a 5 cm (aquí la vista sí está a escala). Campos y fuerzas, con el motor.
+  // Dos cables de punta, a escala desde 5 cm; más cerca se dibujan a 5 cm (si no, sus flechas se pisan) y el dibujo
+  // avisa que no está a escala. Campos y fuerzas, con el motor.
   function paralelosFig(sale2, o = {}) {
-    const d = o.d || 5, x1 = -d / 2, x2 = d / 2, I1 = o.I1 || 10, I2 = o.I2 || 10;
+    const d = o.d || 5, dd = Math.max(d, 5), x1 = -dd / 2, x2 = dd / 2, I1 = o.I1 || 10, I2 = o.I2 || 10;
     const B1en2 = M.campoHilos([{ I: 1, x: x1 / 100, y: 0 }], { x: x2 / 100, y: 0 }), B2en1 = M.campoHilos([{ I: sale2 ? 1 : -1, x: x2 / 100, y: 0 }], { x: x1 / 100, y: 0 });
     const F2 = M.fuerzaConductorVector(1, { x: 0, y: 0, z: sale2 ? 1 : -1 }, { x: B1en2.x, y: B1en2.y, z: 0 }).sentido;
     const F1 = M.fuerzaConductorVector(1, { x: 0, y: 0, z: 1 }, { x: B2en1.x, y: B2en1.y, z: 0 }).sentido;
@@ -2096,11 +2106,13 @@
     if (o.campo) fl.push({ de: [x2, B1en2.y > 0 ? 0.7 : -0.7], ang: B1en2.angulo, largo: 1.8, color: 'i', texto: 'B⃗ del cable 1', dx: 8, dy: B1en2.y > 0 ? 6 : 2, ancla: 'start' });
     if (o.f2) fl.push({ de: [x2 + (F2 === 'derecha' ? 0.7 : -0.7), 0], ang: ANG[F2], largo: 1.8, color: 'h', texto: 'F⃗', dy: 18, dx: F2 === 'derecha' ? -10 : 10, ancla: 'middle' });
     if (o.f1) fl.push({ de: [x1 + (F1 === 'derecha' ? 0.7 : -0.7), 0], ang: ANG[F1], largo: 1.8, color: 'h', texto: 'F⃗', dy: 18, dx: F1 === 'derecha' ? -10 : 10, ancla: 'middle' });
-    return FIG({ vista: V2, cables: [{ x: x1, y: 0, sale: true }, { x: x2, y: 0, sale: sale2 }],
-      circulos: o.campo ? [{ c: [x1, 0], r: d, color: 'i', punteada: true, grosor: 1.2, puntas: [{ ang: 180, giro: 1 }] }] : [],
+    // Con el círculo del campo, la vista se abre (VO) para que el círculo quepa entero.
+    return FIG({ vista: o.campo ? VO : V2, cables: [{ x: x1, y: 0, sale: true }, { x: x2, y: 0, sale: sale2 }],
+      circulos: o.campo ? [{ c: [x1, 0], r: dd, color: 'i', punteada: true, grosor: 1.2, puntas: [{ ang: 180, giro: 1 }] }] : [],
       flechas: fl,
-      cotas: o.sinCota ? [] : [{ de: [x1, -2.1], a: [x2, -2.1], texto: `d = ${f(d)} cm`, lado: -1 }],
-      textos: [VISTA_ARRIBA, { x: x1, y: 1.5, t: o.t1 || 'cable 1', peso: 600 }, { x: x2, y: o.campo ? -1.3 : 1.5, t: o.t2 || 'cable 2', peso: 600 }, ...(o.pregunta ? [{ x: 0, y: 3.4, t: '¿qué hacen?' }] : [])],
+      cotas: o.sinCota ? [] : [{ de: [x1, o.campo ? -5.7 : -2.1], a: [x2, o.campo ? -5.7 : -2.1], texto: `d = ${f(d)} cm`, lado: -1 }],
+      textos: [o.campo ? { x: -6.5, y: 6.3, t: VISTA_ARRIBA.t } : VISTA_ARRIBA, { x: x1, y: 1.5, t: o.t1 || 'cable 1', peso: 600 }, (o.campo ? { x: x2 + 1.6, y: 0.9, t: o.t2 || 'cable 2', peso: 600, ancla: 'start' } : { x: x2, y: 1.5, t: o.t2 || 'cable 2', peso: 600 }), ...(o.pregunta ? [{ x: 0, y: 3.4, t: '¿qué hacen?' }] : []),
+        ...(dd > d ? [{ x: 3.9, y: -4.7, t: 'el dibujo no está a escala' }] : [])],
       alt: o.alt || `Vista desde arriba: dos cables de punta a ${f(d)} cm; en uno la corriente sale y en el otro ${sale2 ? 'también sale' : 'entra'}${o.f1 || o.f2 ? `; las fuerzas los ${F2 === 'derecha' ? 'separan' : 'acercan'}` : ''}.` });
   }
   const PAR_PREDICE = M.cablesParalelos(10, -10, 0.05);
@@ -2432,8 +2444,8 @@
             { id: 'alreves', texto: `${mN(q.bien)}; ${HACEN(!q.atrae)}`, error: 'MG4', siFuera: q.atrae
               ? 'El tamaño de la fuerza está bien. Pero las corrientes van en el mismo sentido, y así los cables se atraen: cada uno empuja al otro hacia sí.'
               : 'El tamaño de la fuerza está bien. Pero las corrientes van en sentidos opuestos, y así los cables se repelen: con corrientes no vale «lo opuesto se atrae».' },
-            { id: 'r2', texto: `${f(q.err[0], 2)} mN; ${HACEN(q.atrae)}`, valor: q.err[0], error: 'MG-R2', siFuera: t => `El sentido está bien, pero la fuerza se divide entre la separación, no entre su cuadrado. Con el cuadrado sale ${t.split(';')[0]}.` },
-            { id: 'suma', texto: `${f(q.err[1], 2)} mN; ${HACEN(q.atrae)}`, valor: q.err[1], error: 'MG-SUMAI', siFuera: t => `El sentido está bien, pero las dos corrientes se multiplican, no se suman. Sumadas sale ${t.split(';')[0]}.` },
+            { id: 'r2', texto: `${talCual(q.err[0], 2)} mN; ${HACEN(q.atrae)}`, valor: q.err[0], error: 'MG-R2', siFuera: t => `El sentido está bien, pero la fuerza se divide entre la separación, no entre su cuadrado. Con el cuadrado sale ${t.split(';')[0]}.` },
+            { id: 'suma', texto: `${talCual(q.err[1], 2)} mN; ${HACEN(q.atrae)}`, valor: q.err[1], error: 'MG-SUMAI', siFuera: t => `El sentido está bien, pero las dos corrientes se multiplican, no se suman. Sumadas sale ${t.split(';')[0]}.` },
           ]),
           solucion: { texto: `Con ${f(q.d / 100, 2)} m de separación y ${f(q.L)} m de largo; ${q.mismo ? 'mismo sentido' : 'sentidos opuestos'}, ${HACEN(q.atrae)}:`, ecuacion: [FF, ' = ', frac(['4π × ', pot(-7), ` · ${f(q.I1)} · ${f(q.I2)}`], `2π · ${f(q.d / 100, 2)}`), ` · ${f(q.L)} = `, pF(`${sci(q.bien / 1000)} N`)] },
         };

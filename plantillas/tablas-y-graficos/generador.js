@@ -87,20 +87,20 @@
     tabla: [
       R('tabla', 'mercado', 'Precios del mercado', 'Pizarra del mercado de Azángaro', 'la asociación de comerciantes',
         ['Tabla (Producto, Se vende por, Precio): Papa, kilo, S/ 2; Queso, molde, S/ 14; Huevos, docena, S/ 9.'],
-        '¿Cuánto pesa un molde de queso?', 'La tabla no dice cuánto pesa un molde',
+        '¿Cuánto pesa un molde de queso?', 'No se sabe: la tabla no da el peso',
         'las columnas dicen cómo se vende cada producto y su precio; ninguna trae el peso del molde.', [
           ['vec', 'Un kilo', '«kilo» está en la fila de la papa, la de arriba: es cómo se vende la papa.'],
-          ['con', 'Catorce kilos', '14 está en la columna «Precio»: son soles, no kilos.'],
-          ['ext', 'Medio kilo', 'la tabla no da el peso del molde.'],
-          ['abs', 'Todos pesan dos kilos', 'el 2 es el precio de la papa, y la tabla no pesa ningún molde.'],
+          ['con', '14 kilos', '14 está en la columna «Precio»: son soles, no kilos.'],
+          ['ext', 'Medio kilo, porque un molde de queso suele ser chico', 'la tabla no da el peso del molde, y el tamaño no lo dice.'],
+          ['abs', 'Ningún molde de queso pesa más de 2 kilos', 'el 2 es el precio de la papa, y la tabla no pesa ningún molde.'],
         ]),
       R('tabla', 'riego', 'Turnos de riego', 'Local de la junta de regantes de Lampa', 'la junta de regantes',
         ['Tabla (Sector, Día, Horas de riego): Alto, lunes, 4; Medio*, miércoles, 6; Bajo, viernes, 4.', 'Nota: * En época de lluvia baja a 3 horas.'],
-        'Es época de lluvia. ¿Cuántas horas riega el sector Medio?', '3 horas',
+        'Es época de lluvia. ¿Cuántas horas riega el sector Medio?', 'Solo 3 horas',
         'la fila «Medio» dice 6 horas, pero lleva un asterisco, y la nota dice que en época de lluvia baja a 3.', [
           ['nota', '6 horas, como dice su fila', 'eso dice la celda, pero el asterisco manda a la nota: con lluvia baja a 3 horas.'],
           ['vec', '4 horas, como los otros sectores', '4 horas son las de los sectores Alto y Bajo, las filas de al lado.'],
-          ['abs', 'Ninguna: con lluvia nadie riega', 'la nota no quita el riego: lo baja a 3 horas, y solo en el sector Medio.'],
+          ['abs', 'Ninguna hora', 'la nota no quita el riego: lo baja a 3 horas, y solo en el sector Medio.'],
           ['nada', 'La tabla no habla de la lluvia', 'la nota al pie sí habla de ella.'],
         ]),
       R('tabla', 'gimnasio', 'Turnos del gimnasio', 'Cartel del gimnasio municipal de Ayaviri', 'la municipalidad',
@@ -108,13 +108,13 @@
         'Una señora de 40 años quiere ir al gimnasio. ¿Qué turnos puede tomar?', 'Cualquiera de los tres turnos',
         'la nota limita el turno de la tarde a los mayores de 15 años, y ella lo es; los otros dos no tienen límite.', [
           ['inv', 'Solo el turno de la tarde', 'la nota dice quiénes entran a la tarde, no que esas personas deban ir solo a ese turno.'],
-          ['nota', 'El de la mañana y el de la noche', 'también puede ir a la tarde: la nota pide más de 15 años, y ella tiene 40.'],
+          ['nota', 'Todos menos el turno de la tarde', 'también puede ir a la tarde: la nota pide más de 15 años, y ella tiene 40.'],
           ['nada', 'La tabla no dice quién puede ir', 'la nota da el único límite de edad, y es para el turno de la tarde.'],
           ['ext', 'El de la noche, que tiene más cupos', 'tener más cupos no le cierra los otros dos turnos.'],
         ]),
       R('tabla', 'posta', 'Atención de la posta', 'Puerta de la posta de Capachica', 'la posta',
         ['Tabla (Servicio, Días, Hora): Medicina, lunes a viernes, 8:00; Dental, martes y jueves, 9:00; Vacunas*, miércoles, 8:00.', 'Nota: * Traer el carné de vacunas.'],
-        '¿Cuándo atiende el servicio dental?', 'A las 9:00, martes y jueves',
+        '¿Cuándo atiende el servicio dental?', 'A las 9:00, los martes y los jueves',
         'en la fila «Dental», la columna «Días» dice martes y jueves, y la columna «Hora», 9:00.', [
           ['vec', 'A las 8:00, de lunes a viernes', 'esos son los días y la hora de «Medicina», la fila de arriba.'],
           ['con', 'A las 9:00, solo los miércoles', 'la fila «Dental» dice martes y jueves; el miércoles es de «Vacunas».'],
@@ -128,8 +128,8 @@
         '¿De qué barrio asistieron más familias?', 'No se puede saber: falta el tamaño de cada barrio',
         'las barras son partes de cada barrio; sin saber cuántas familias tiene cada uno, no se pasa de la parte a la cantidad.', [
           ['base', 'Del Norte: 80 familias', '80 es un porcentaje, 80 de cada 100; el gráfico no dice cuántas familias son.'],
-          ['abs', 'Del Norte: fueron casi todas', 'eso dice su porcentaje, pero un barrio chico con 80 % puede tener menos asistentes que uno grande con 30 %.'],
-          ['ext', 'Del Sur, que es más grande', 'el gráfico no dice el tamaño de ningún barrio.'],
+          ['abs', 'Del Norte: no faltó casi ninguna', '80 % es la parte del Norte que fue, y un barrio chico con 80 % puede tener menos asistentes que uno grande con 30 %.'],
+          ['ext', 'Del Sur, que es el barrio más grande', 'el gráfico no dice el tamaño de ningún barrio.'],
           ['con', 'De los dos por igual', 'las barras dicen 80 % y 30 %, y sin el tamaño de los barrios no se sabe cuántas familias son.'],
         ]),
       R('escala', 'leche', 'Venta de leche', 'Mural de la asociación de ganaderos de Ayaviri', 'la asociación',
@@ -147,35 +147,35 @@
         'las barras cuentan cuyes y el eje sale de cero: 30 en enero, 45 en febrero y 90 en marzo.', [
           ['vec', 'En febrero se vendió el triple de cuyes que en enero', 'febrero dice 45, que es una vez y media los 30 de enero.'],
           ['inv', 'En enero se vendió el triple que en marzo', 'es al revés: enero dice 30 y marzo, 90.'],
-          ['con', 'Las ventas bajaron de febrero a marzo', 'febrero dice 45 y marzo, 90: subieron.'],
+          ['con', 'Las ventas bajaron todos los meses del gráfico', 'las barras dicen 30, 45 y 90: cada mes, más que el anterior.'],
           ['ext', 'En abril se venderán 180 cuyes', 'el gráfico llega hasta marzo.'],
         ]),
       R('escala', 'basura', 'Basura separada', 'Mural de la municipalidad de Juli', 'la municipalidad',
         ['Gráfico de barras «Familias que separan su basura (% de cada cuadra)». El eje sale de cero.', 'Cuadra 1: 50 %. Cuadra 2: 25 %.', 'Nota: la cuadra 1 tiene 20 familias; la cuadra 2, 80.'],
         '¿En qué cuadra separan su basura más familias?', 'En la cuadra 2: 20 familias',
         'las barras son partes de cada cuadra. Con la nota, el 25 % de 80 familias son 20, y el 50 % de 20 son 10.', [
-          ['base', 'En la cuadra 1: 50 familias', '50 es un porcentaje, no familias: el 50 % de las 20 familias de la cuadra 1 son 10.'],
+          ['base', 'En la cuadra 1: separan 50 familias', '50 es un porcentaje, no familias: el 50 % de las 20 familias de la cuadra 1 son 10.'],
           ['inv', 'En la cuadra 1: 10 familias', '10 familias separan en la cuadra 1, sí, pero en la cuadra 2 son 20: son más.'],
-          ['abs', 'En todas se separa por igual', 'con la nota salen 10 familias en una cuadra y 20 en la otra.'],
+          ['abs', 'En todas igual', 'con la nota salen 10 familias en una cuadra y 20 en la otra.'],
           ['nada', 'No se puede saber: son porcentajes', 'la nota da el tamaño de cada cuadra, y con él se pasa de la parte a la cantidad.'],
         ]),
     ],
     'texto-y-grafico': [
       R('texto-y-grafico', 'feria', 'Feria de productores', 'Mural de la municipalidad de Yunguyo', 'la municipalidad',
         ['Párrafo: La feria fue el domingo, en la plaza. Vinieron productores de tres distritos.', 'Tabla (Producto, Puestos): Papa, 14; Queso, 8; Habas, 5.'],
-        '¿Cuántos kilos de papa se vendieron en la feria?', 'El documento no dice cuántos kilos se vendieron',
+        '¿Cuántos kilos de papa se vendieron en la feria?', 'El documento no dice cuántos kilos de papa se vendieron',
         'el párrafo dice dónde y cuándo fue la feria, y la tabla cuenta puestos: ninguna parte trae kilos vendidos.', [
           ['vec', 'Catorce kilos', '14 está en la columna «Puestos»: son puestos de papa, no kilos.'],
           ['tit', 'Tres kilos', 'tres son los distritos que nombra el párrafo, no kilos.'],
-          ['ext', 'Unos cien kilos', 'ninguna de las dos partes da kilos.'],
-          ['abs', 'Todos los que se llevaron', 'ni el párrafo ni la tabla dicen cuánta papa se llevó ni cuánta se vendió.'],
+          ['ext', 'No menos de cien kilos', 'ninguna de las dos partes da kilos.'],
+          ['abs', 'Toda la papa que llevaron los catorce puestos', 'ni el párrafo ni la tabla dicen cuánta papa se llevó ni cuánta se vendió.'],
         ]),
       R('texto-y-grafico', 'atraso', 'Libros con atraso', 'Mural de la biblioteca del barrio', 'la biblioteca',
         ['Párrafo: La biblioteca presta cada libro por una semana. Cada día de atraso cuesta S/ 1.', 'Tabla (Libro, Días de atraso): Cuento, 2; Novela, 5; Atlas, 0.'],
         'Con el párrafo y la tabla, ¿cuánto se paga por el atraso de la novela?', 'S/ 5',
-        'la tabla dice que la novela lleva 5 días de atraso, y el párrafo, que cada día cuesta S/ 1.', [
-          ['vec', 'S/ 2, por dos días', 'eso se paga por el cuento, la fila de arriba: 2 días de atraso.'],
-          ['tit', 'S/ 1, por el libro', 'eso cuesta un solo día, según el párrafo; la tabla dice que son 5 días.'],
+        'la tabla dice que la novela lleva 5 días de atraso, y el párrafo, que cada día cuesta S/ 1: en total, S/ 5.', [
+          ['vec', 'S/ 2', 'eso se paga por el cuento, la fila de arriba: 2 días de atraso.'],
+          ['tit', 'S/ 1, por un solo día', 'eso cuesta un solo día, según el párrafo; la tabla dice que son 5 días.'],
           ['nada', 'No se sabe: la tabla no trae soles', 'el costo de cada día está en el párrafo.'],
           ['ext', 'S/ 7, por todos los días', 'eso suma los atrasos del cuento y de la novela; se pide solo la novela.'],
         ]),
@@ -183,14 +183,14 @@
         ['Párrafo: El club se reúne los sábados en el laboratorio. Este trimestre construimos un pluviómetro.', 'Gráfico de barras «Asistentes por mes». El eje sale de cero. Abril: 9. Mayo: 12. Junio: 16.'],
         'Según el gráfico, ¿qué se puede afirmar?', 'Todos los meses fue un poco más gente',
         'las barras dicen 9 asistentes en abril, 12 en mayo y 16 en junio: cada mes, más que el anterior.', [
-          ['tit', 'El club se reúne los sábados', 'lo dice el párrafo, y la pregunta pide el gráfico.'],
+          ['tit', 'El club se reúne todos los sábados', 'lo dice el párrafo, y la pregunta pide el gráfico.'],
           ['con', 'En junio fue menos gente que en el mes de mayo', 'junio dice 16, más que los 12 de mayo.'],
           ['ext', 'El pluviómetro se terminó en junio', 'ninguna de las dos partes dice cuándo se terminó.'],
           ['inv', 'En abril fue más gente que en junio', 'es al revés: abril dice 9 y junio, 16.'],
         ]),
       R('texto-y-grafico', 'panes', 'Taller de panadería', 'Mural de la cocina del colegio', 'la profesora del taller',
         ['Párrafo: El taller de panadería es en la cocina del colegio. Cada alumno trae su mandil.', 'Tabla (Día, Receta): lunes, pan de quinua; miércoles, empanadas; viernes, bizcocho.'],
-        'Según el párrafo, ¿qué se puede afirmar?', 'El taller es en la cocina del colegio',
+        'Según el párrafo, ¿qué se puede afirmar?', 'El taller se hace en la cocina',
         'lo dice la primera oración del párrafo.', [
           ['tit', 'El miércoles se hacen empanadas', 'eso está en la tabla, y la pregunta pide el párrafo.'],
           ['con', 'El taller es en el patio del colegio', 'el párrafo dice que es en la cocina.'],
@@ -201,12 +201,12 @@
     conclusion: [
       R('conclusion', 'bibliotecas', 'Dos bibliotecas', 'Mural de la municipalidad de Juli', 'la municipalidad',
         ['Tabla (Biblioteca, Devolvieron tarde): Centro, 20 socios; Norte, 10 socios.', 'Nota: datos de un mes.'],
-        '¿En qué biblioteca devolvió tarde una parte mayor de los socios?', 'No se puede saber: falta cuántos socios tiene cada una',
+        '¿En qué biblioteca devolvió tarde una parte mayor de los socios?', 'No se sabe: falta el total de socios',
         'la tabla da cuántos devolvieron tarde, pero no cuántos socios hay en cada biblioteca; sin eso no hay parte que comparar.', [
           ['base', 'En Centro: fueron 20', '20 es una cantidad; para saber la parte falta el total de socios de cada biblioteca.'],
           ['inv', 'En Norte: fueron menos', 'que sean menos no dice qué parte son: depende de cuántos socios tiene Norte.'],
-          ['cau', 'En Centro, porque queda lejos', 'la tabla cuenta devoluciones, no por qué se atrasan.'],
-          ['abs', 'En Centro: ahí todos devuelven tarde', 'la tabla dice 20 socios, y no cuántos socios hay en total.'],
+          ['cau', 'En Centro, porque no hay buses', 'la tabla cuenta devoluciones, no por qué se atrasan.'],
+          ['abs', 'En Centro: todos devolvieron tarde', 'la tabla dice 20 socios, y no cuántos socios hay en total.'],
         ]),
       R('conclusion', 'panaderia', 'Noticias de la panadería', 'Pizarra de la panadería del barrio', 'la panadería',
         ['Párrafo: En julio empezamos a vender pan de quinua. Ese mes también abrimos más temprano.', 'Tabla (Mes, Panes vendidos al día): Junio, 400; Julio, 520.'],
@@ -219,21 +219,21 @@
         ]),
       R('conclusion', 'faltas', 'Asistencia de marzo', 'Mural de 2.º B', 'la tutoría de 2.º B',
         ['Párrafo: Revisamos la asistencia de los 30 alumnos de 2.º B en marzo.', 'Gráfico de barras «Alumnos de 2.º B». El eje sale de cero. Sin faltas: 30. Con faltas: 0.'],
-        '¿Qué conclusión se sostiene con los datos?', 'En marzo, nadie de 2.º B faltó',
+        '¿Qué conclusión se sostiene con los datos?', 'Ningún alumno de 2.º B faltó en marzo',
         'se revisó a los 30 alumnos del aula, y los 30 están en la barra «Sin faltas».', [
-          ['abs', 'En todo el colegio nadie faltó en marzo', 'se revisó solo a 2.º B.'],
+          ['abs', 'En todo el colegio, nadie faltó en el mes de marzo', 'se revisó solo a 2.º B.'],
           ['cau', 'No faltaron porque les gusta el colegio', 'se contaron las faltas, no por qué no las hubo.'],
           ['con', 'En 2.º B, algunos faltaron en marzo', 'la barra «Con faltas» dice 0.'],
-          ['ext', 'En abril tampoco habrá faltas en 2.º B', 'los datos son de marzo: de abril no dicen nada.'],
+          ['ext', 'En abril no habrá faltas en 2.º B', 'los datos son de marzo: de abril no dicen nada.'],
         ]),
       R('conclusion', 'bicicleta', 'Encuesta de 1.º A', 'Mural de 1.º A', 'los alumnos de 1.º A',
         ['Párrafo: Preguntamos a los 25 alumnos de 1.º A si tienen bicicleta.', 'Gráfico de barras «Alumnos de 1.º A». El eje sale de cero. Sí: 10. No: 15.'],
         '¿Qué conclusión se sostiene con los datos?', 'En 1.º A, menos de la mitad tiene bicicleta',
-        'tienen bicicleta 10 de los 25 alumnos, y la mitad serían 12 o 13.', [
+        'tienen bicicleta 10 de los 25 alumnos, y 10 no llega a la mitad de 25.', [
           ['abs', 'En el colegio, nadie va en bicicleta', 'se preguntó solo a 1.º A, y 10 alumnos sí tienen bicicleta.'],
           ['cau', 'No tienen bicicleta porque viven cerca', 'la encuesta preguntó si tienen bicicleta, no por qué.'],
           ['con', 'En 1.º A, más de la mitad tiene bicicleta', 'la barra «Sí» dice 10 de 25, menos de la mitad.'],
-          ['ext', 'El próximo año más alumnos tendrán bicicleta', 'la encuesta es de hoy: del próximo año no dice nada.'],
+          ['ext', 'El próximo año habrá más bicicletas en el aula de 1.º A', 'la encuesta es de hoy: del próximo año no dice nada.'],
         ]),
     ],
   };
@@ -248,8 +248,9 @@
   const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
   const TIPOS = Object.keys(IDEA_DE);
   const NIVEL_T = Object.fromEntries(TIPOS.map(t => [t, /examen/.test(t) ? 3 : 2]));
-  const PAPEL = { 'papel-1': 'tabla', 'papel-2': 'clave', 'papel-3': 'mixto', 'papel-4': 'conclusion',
-    'papel-5': 'tabla-examen', 'papel-6': 'clave-examen', 'papel-7': 'mixto-examen', 'papel-8': 'conclusion-examen' };
+  // El papel: un tipo y un documento por problema, ocho documentos distintos.
+  const PAPEL = { 'papel-1': ['tabla', 'riego'], 'papel-2': ['clave', 'reunion'], 'papel-3': ['mixto', 'atraso'], 'papel-4': ['conclusion', 'faltas'],
+    'papel-5': ['tabla-examen', 'posta'], 'papel-6': ['clave-examen', 'leche'], 'papel-7': ['mixto-examen', 'club'], 'papel-8': ['conclusion-examen', 'panaderia'] };
 
   // El documento tal como se muestra: nombre, lugar, quién lo publica y su contenido.
   const mostrar = it => `${it.nombre}. ${it.lugar}. De: ${it.de}. ${it.cuerpo.join(' ')}`;
@@ -257,8 +258,9 @@
   function generar(semilla, opciones) {
     const o = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
     const rng = Azar.crear(`${ID}|${semilla}`);
-    const tipo = (!o.idea && PAPEL[String(semilla)]) || rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
-    const idea = IDEA_DE[tipo], examen = NIVEL_T[tipo] === 3, it = rng.elegir(BANCO[idea]);
+    const pap = !o.idea && PAPEL[String(semilla)];
+    const tipo = pap ? pap[0] : rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
+    const idea = IDEA_DE[tipo], examen = NIVEL_T[tipo] === 3, it = pap ? BANCO[idea].find(x => x.id === pap[1]) : rng.elegir(BANCO[idea]);
     const malas = examen ? it.malas : rng.barajar(it.malas.slice()).slice(0, 3);
     const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
     const alternativas = P.armarTexto({ correcta: { clave: 'bien', texto: it.bien }, errores, rng });

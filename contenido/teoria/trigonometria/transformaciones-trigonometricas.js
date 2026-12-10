@@ -92,15 +92,50 @@
     return rr;
   }
   // Opciones de «Ahora tú»: la correcta y los distractores sin repetir texto (la app las baraja). Cada distractor es
-  // [id, texto, código de error, explicación].
+  // [id, texto, código de error, explicación]. Cada error cambia un solo rasgo de la correcta: si entraran todos, la
+  // correcta sería la «central» (la más parecida a todas) y se adivinaría por la forma. Por eso se eligen 3 o 4 con los
+  // que no lo es (la misma medida que nucleo/probar-generador.js, «fugas»); la elección depende solo de los textos.
+  const trozos = t => String(t).replace(/[()[\]]/g, ' ').split(/[\s;,]+|(?=[+−\-·/])|(?<=[+−\-·/])/).filter(Boolean);
+  const distancia = (a, b) => { const A = trozos(a), B = trozos(b); let d = 0; for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) d++; return d; };
+  const esCentral = ts => { const sc = ts.map(a => ts.reduce((t, b) => t + distancia(a, b), 0)), m = Math.min(...sc); return sc[0] === m && sc.filter(x => x === m).length === 1; };
+  // Valor de un texto numérico en grados («2 sen 60° cos 40°», «(√3 + 1)/4», «sen 80° / 8»); NaN si lleva letras. Solo
+  // sirve para que la correcta no quede casi siempre como la mayor o la menor; las cuentas se comprueban aparte (juez.js).
+  function valorTxt(t) {
+    if (/[xαβπ…]/.test(t)) return NaN;
+    const s = String(t).replace(/−/g, '-').replace(/\s+/g, ''); let i = 0;
+    const FN = { sen: S, cos: C, tan: g => S(g) / C(g), cot: g => C(g) / S(g) };
+    const numero = () => { const m = /^\d+(?:,\d+)?/.exec(s.slice(i)); if (!m) throw new Error('número'); i += m[0].length; return parseFloat(m[0].replace(',', '.')); };
+    function factor() {
+      if (s[i] === '-') { i++; return -factor(); }
+      if (s[i] === '(') { i++; const v = expr(); if (s[i] !== ')') throw new Error(')'); i++; return v; }
+      if (s[i] === '√') { i++; return Math.sqrt(numero()); }
+      const f = /^(sen|cos|tan|cot)(²)?/.exec(s.slice(i));
+      if (f) {
+        i += f[0].length; let g;
+        if (s[i] === '(') { i++; g = expr(); if (s[i] === '°') i++; if (s[i] !== ')') throw new Error(')'); i++; } else { g = numero(); if (s[i] !== '°') throw new Error('°'); i++; }
+        const v = FN[f[1]](g); return f[2] ? v * v : v;
+      }
+      return numero();
+    }
+    function term() { let v = factor(); for (;;) { if (s[i] === '·') { i++; v *= factor(); } else if (s[i] === '/') { i++; v /= factor(); } else if (i < s.length && /[\d(√sct]/.test(s[i])) v *= factor(); else return v; } }
+    function expr() { let v = term(); while (s[i] === '+' || s[i] === '-') { const o = s[i++]; v = o === '+' ? v + term() : v - term(); } return v; }
+    try { const v = expr(); return i === s.length && Number.isFinite(v) ? v : NaN; } catch (e) { return NaN; }
+  }
+  const esExtremo = ts => { const v = ts.map(valorTxt); return v.every(Number.isFinite) && (v[0] === Math.max(...v) || v[0] === Math.min(...v)); };
   function opcionesTR(correcta, distractores) {
-    const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }];
+    const vistos = new Set([correcta]), ds = [];
     for (const d of distractores) {
       if (!d || d[1] === null || d[1] === undefined || vistos.has(d[1])) continue;
       vistos.add(d[1]);
-      ops.push({ id: d[0], texto: d[1], error: d[2], siFuera: d[3] });
+      ds.push({ id: d[0], texto: d[1], error: d[2], siFuera: d[3] });
     }
-    return ops.slice(0, 5);
+    const combos = [];
+    for (const k of [4, 3]) { const rec = (i, act) => { if (act.length === k) { combos.push(act); return; } for (let j = i; j < ds.length; j++) rec(j + 1, act.concat([ds[j]])); }; rec(0, []); }
+    const sinFuga = c => !esCentral([correcta, ...c.map(d => d.texto)]), ambos = combos.filter(c => sinFuga(c) && !esExtremo([correcta, ...c.map(d => d.texto)]));
+    const buenos = ambos.length ? ambos : combos.filter(sinFuga);
+    let h = 7; for (const ch of correcta + ds.map(d => d.texto).join('|')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const elegidos = buenos.length ? buenos[h % buenos.length] : ds.slice(0, 4);
+    return [{ id: 'c', texto: correcta, correcta: true }, ...ds.filter(d => elegidos.includes(d))];
   }
   // Un caso de «Ahora tú» que no repite un ejemplo, la predicción ni «Así se resuelve» de su idea.
   const firma = x => Kit.plano(x).replace(/\s+/g, ' ').trim();
@@ -555,8 +590,8 @@
     { nivel: 3, titulo: 'Resta de cuadrados', enunciado: 'Simplifica E = sen²5x − sen²3x.',
       alternativas: ['sen²2x', '4 sen 8x sen 2x', 'sen 8x', 'sen 8x sen 2x'],
       datos: ['a² − b² = (a + b)(a − b).', D1.sp, D2.rs, 'sen 2x = 2 sen x cos x.'],
-      solucion: [{ texto: 'Es una diferencia de cuadrados: una suma por una resta, y cada una se transforma.', ecuacion: ['E = (sen 5x + sen 3x)(sen 5x − sen 3x)', SEP, 'E = (2 sen 4x cos x)(2 cos 4x sen x)'] },
-        { texto: 'Se reordena para armar dos ángulos dobles:', ecuacion: ['E = (2 sen 4x cos 4x)(2 sen x cos x) = sen 8x sen 2x'] },
+      solucion: [{ texto: 'Es una diferencia de cuadrados: E es la suma de sen 5x y sen 3x por su resta. Cada una se transforma:', ecuacion: ['sen 5x + sen 3x = 2 sen 4x cos x', SEP, 'sen 5x − sen 3x = 2 cos 4x sen x'] },
+        { texto: 'Se multiplican los dos productos y se reordenan para armar dos ángulos dobles:', ecuacion: ['E = 2 sen 4x cos 4x · 2 sen x cos x', SEP, 'E = sen 8x sen 2x'] },
         { texto: [neg('A'), ' resta los ángulos dentro del cuadrado. ', neg('B'), ' arma los ángulos dobles y deja además el 4. ', neg('C'), ' suma los ángulos y pierde el otro factor.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('sen 8x sen 2x')] },
     { nivel: 3, titulo: 'Ángulos que suman 180°', enunciado: 'Si α + β = 180°, ¿a qué es igual cos α − cos β?',
@@ -634,7 +669,7 @@
     };
   }
   // B (nivel 2): el valor exacto. Los ítems trf-01 de la prueba del curso no salen. Errores: TRF-SIN-DOS, TRF-CRUCE, TRF-SIGNO, TR16.
-  const FUERA2 = new Set(['cos 255° − cos 15°', 'cos 285° − cos 15°']);
+  const FUERA2 = new Set(['cos 255° − cos 15°', 'cos 285° − cos 15°', 'cos 195° − cos 75°']);   // trf-01 (prueba del curso)
   function casoValor2(rr) {
     const [a, b] = rr.uno(PARES_N), fn = rr.uno(['sen', 'cos']), s = (a + b) / 2, d = (a - b) / 2, E = `${fn} ${a}° − ${fn} ${b}°`;
     if (FUERA2.has(E)) return null;
@@ -1254,6 +1289,10 @@
           : tipo === 'cc' ? 'Los ángulos están bien. Pero coseno por coseno da cosenos; los senos salen de seno por coseno.'
             : 'Los ángulos y la razón están bien. Pero esa suma es la de coseno por coseno; con dos senos, los cosenos se restan.'],
         ['mitad', tipo === 'ss' ? `(cos ${d}° − cos ${s}°)/2` : `(${T.h} ${s}° + ${T.h} ${d}°)/2`, 'PS-MITAD', 'Los términos están bien. Pero el producto ya trae su 2: no hay que dividir entre 2.'],
+        // Dos errores juntos (solo en la práctica, que elige entre todos; aquí no entra, porque «Ahora tú» muestra cinco).
+        ['dos', tipo === 'sc' ? `cos ${s}° − cos ${d}°` : tipo === 'cc' ? `sen ${s}° − sen ${d}°` : `sen ${d}° − sen ${s}°`, 'PS-CRUCE', tipo === 'ss'
+          ? 'Los ángulos y su orden están bien. Pero seno por seno da cosenos, no senos.'
+          : `Los ángulos están bien. Pero ${tipo === 'sc' ? 'seno por coseno da senos' : 'coseno por coseno da cosenos'}, y los dos términos se suman.`],
       ]),
       solucion: { texto: `El ángulo suma es ${s}° y el ángulo diferencia, ${d}°. ${T.da}.`, ecuacion: [`2 ${T.f} ${a}° ${T.g} ${b}° = `, dF(ok)] },
     };
@@ -1482,7 +1521,7 @@
     { nivel: 3, titulo: 'Cuatro cosenos de ángulos pares', enunciado: 'Calcula E = cos 40° + cos 80° + cos 120° + cos 160°.',
       alternativas: ['−1/2', '1/2', '0', '−1'],
       datos: [D5.cu, D5.doble, DN.sup],
-      solucion: [{ texto: 'Son 4 términos con paso 40° y ángulo medio 100°, cuyo coseno es el opuesto de cos 80°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 20°'] }, ' · cos 100° = −', { frac: ['sen 80° cos 80°', 'sen 20°'] }] },
+      solucion: [{ texto: 'Son 4 términos con paso 40° y ángulo medio 100°, cuyo coseno es el opuesto de cos 80°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 20°'] }, ' · cos 100°', SEP, 'E = −', { frac: ['sen 80° cos 80°', 'sen 20°'] }] },
         { texto: 'Con el ángulo doble, y como sen 160° es igual a sen 20°:', ecuacion: ['E = −', { frac: ['sen 160°', '2 sen 20°'] }, ' = −1/2'] },
         { texto: [neg('B'), ' pierde el signo de cos 100°. ', neg('C'), ' supone que los términos se anulan. ', neg('D'), ' olvida el 2 del ángulo doble.'] }],
       respuesta: [neg('A'), ': ', 'E = ', dF('−1/2')] },
@@ -1500,7 +1539,7 @@
         { texto: 'El ángulo medio es la semisuma del primero y el último:', ecuacion: [{ frac: ['5° + 115°', '2'] }, ' = 60°'] },
         { texto: [neg('A'), ' cuenta 12 saltos en vez de 11. ', neg('B'), ' olvida que la lista empieza en 5°: 12 · 10°. ', neg('D'), ' resta los extremos en vez de sumarlos.'] }],
       respuesta: [neg('C'), ': β = ', dH('115°'), '; medio, ', dH('60°')] },
-    { nivel: 3, titulo: 'Dos sumas al cuadrado', enunciado: 'Calcula E = (sen 10° + sen 30° + sen 50°)² + (cos 10° + cos 30° + cos 50°)².',
+    { nivel: 3, titulo: 'Dos sumas al cuadrado', enunciado: 'E es la suma de dos cuadrados: el de sen 10° + sen 30° + sen 50° y el de cos 10° + cos 30° + cos 50°. ¿Cuánto vale E?',
       alternativas: ['3', '1', '1 / (2 sen 10°)', '1 / (4 sen²10°)', '4 sen²10°'],
       datos: [D5.su, D5.cu, 'sen²x + cos²x = 1.', 'sen 30° = 1/2.'],
       solucion: [{ texto: 'Las dos sumas tienen 3 términos, paso 20° y ángulo medio 30°. Comparten el primer factor:', ecuacion: ['E = ', { par: [{ frac: ['sen 30°', 'sen 10°'] }] }, '² · (sen²30° + cos²30°)'] },
@@ -1689,7 +1728,7 @@
       datos: lista(40, 20, 3, { arcos: false, rotulos: ['40°', '60°', '80°'], alt: 'La rueda de la fortuna con tres canastillas ocupadas, en 40°, 60° y 80°, cada una con su altura' }),
       voz: 'Un factor de más hace que casi todo se cancele.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Tres alturas con paso 20°. Para sumarlas sin calcular cada una, se multiplica toda la suma por 2 sen 10°: el doble del seno de medio paso.', ecuacion: ['2 sen 10° · (sen 40° + sen 60° + sen 80°)'] },
+        { estado: { corte: 1 }, texto: 'Tres alturas con paso 20°. Para sumarlas sin calcular cada una, se multiplica cada término por 2 sen 10°: el doble del seno de medio paso.', ecuacion: ['2 sen 40° sen 10°', SEP, '2 sen 60° sen 10°', SEP, '2 sen 80° sen 10°'] },
         { estado: { corte: 1 }, texto: 'Cada producto de dos senos se abre con producto a suma, y da una resta de cosenos. Los ángulos de esos cosenos van de 20° en 20°.', ecuacion: ['2 sen 40° sen 10° = cos 30° − cos 50°', SEP, '2 sen 60° sen 10° = cos 50° − cos 70°', SEP, '2 sen 80° sen 10° = cos 70° − cos 90°'] },
         { estado: { corte: 1 }, texto: 'Al sumar las tres líneas, los cosenos de en medio aparecen una vez con más y otra con menos, y se cancelan. Solo quedan el primero y el último.', ecuacion: ['cos 30° − cos 90°'] },
         { estado: { corte: 1 }, texto: 'Esa resta de cosenos se transforma en producto. Su semisuma, 60°, es el ángulo medio de la lista; su semidiferencia tiene tamaño 30°, tres veces medio paso.', ecuacion: ['cos 30° − cos 90° = 2 sen 60° sen 30°'] },
@@ -1772,7 +1811,7 @@
       respuesta: ['E = ', dF('−1/8')] },
     { nivel: 2, titulo: 'El seno ya está', enunciado: 'Simplifica E = sen 10° · cos 10° · cos 20° · cos 40°.',
       datos: [D6.dbl],
-      solucion: [{ texto: 'No hace falta poner un seno de ayuda: ya está. Se junta con cada coseno, y cada vez queda un 2 abajo.', ecuacion: ['E = ', { frac: ['sen 20° cos 20° cos 40°', '2'] }, ' = ', { frac: ['sen 40° cos 40°', '4'] }] },
+      solucion: [{ texto: 'No hace falta poner un seno de ayuda: ya está. Se junta con cada coseno, y cada vez queda un 2 abajo.', ecuacion: ['E = ', { frac: ['sen 20° cos 20° cos 40°', '2'] }, SEP, 'E = ', { frac: ['sen 40° cos 40°', '4'] }] },
         { texto: 'Una vez más, con el seno y el coseno de 40°:', ecuacion: ['E = ', { frac: ['sen 80°', '8'] }] }],
       respuesta: ['E = ', dF('sen 80° / 8')] },
     { nivel: 2, titulo: 'Cuatro factores', enunciado: 'Calcula E = cos 12° · cos 24° · cos 48° · cos 96°.',
@@ -1809,7 +1848,7 @@
     { nivel: 3, titulo: 'Con el seno al final', enunciado: 'Simplifica E = cos 5° · cos 10° · cos 20° · cos 40° · sen 5°.',
       alternativas: ['sen 80° / 8', 'sen 40° / 16', 'sen 80° / 32', 'sen 80° / 16'],
       datos: [D6.dbl],
-      solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5° y después con cada coseno que sigue: son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }, ' = ', { frac: ['sen 80°', '16'] }] },
+      solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5° y después con cada coseno que sigue: son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }, SEP, 'E = ', { frac: ['sen 80°', '16'] }] },
         { texto: [neg('A'), ' cuenta tres doses en vez de cuatro. ', neg('B'), ' no usa el último coseno. ', neg('C'), ' cuenta un 2 de más.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('sen 80° / 16')] },
     { nivel: 3, titulo: 'El último factor, disfrazado', enunciado: 'Calcula E = cos 24° · cos 48° · cos 96° · cos 168°.',
@@ -1865,7 +1904,7 @@
     const k = rr.uno([1, 2, 3, 5]), n = rr.uno([2, 3]), d = 2 ** n, ks = dobles(k, n);
     const E = ks.map(q => `cos ${nx(q)}`).join(' · '), ok = `sen ${nx(d * k)} / (${d} sen ${nx(k)})`;
     return {
-      pregunta: [`Simplifica E = ${E}.`], datos: [D6[n]],
+      pregunta: [`Simplifica E = ${E}.`], datos: [D6.dbl],
       opciones: opcionesTR(ok, [
         ['suma', `cos ${nx((d - 1) * k)}`, 'PROD-SUMA', `Sumaste los ángulos: ${ks.map(nx).join(' + ')} = ${nx((d - 1) * k)}. Un producto de cosenos no es el coseno de la suma de sus ángulos.`],
         ['pot', n === 2 ? null : `sen ${nx(d * k)} / (${2 * n} sen ${nx(k)})`, 'PROD-POTENCIA', `Los senos están bien. Pero los doses de abajo se multiplican: con ${n} factores quedan ${d}, no ${2 * n}.`],
@@ -1923,6 +1962,9 @@
           : `El seno está bien. Falta contar los doses: cada ángulo doble deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante solo quita ${n - 1}`}.`],
         ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
         ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
+        ['dos', d / c === 1 ? nv(ult / 2, 2) : nv(ult / 2, 1), 'PROD-ULTIMO', d / c === 1
+          ? `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y el ${c} de adelante alcanza para todos los doses, así que abajo no queda nada.`
+          : `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y los doses que no pone el número de adelante quedan abajo: ${d / c}.`],
       ]),
       solucion: { texto: `El seno de ${x}° ya está: se junta con cada coseno, ${n} veces, y llega a ${ult}°. Cada vez deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante quita ${c === d ? 'todos' : 'todos menos uno'}`}.`, ecuacion: ['E = ', dF(ok)] },
     };

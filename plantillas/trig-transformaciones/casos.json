@@ -1,0 +1,427 @@
+{
+ "plantilla": "trig-transformaciones",
+ "nota": "entrada.pregunta y entrada.alternativas son las del generador; esperado.texto es la única alternativa que acepta el juez.",
+ "verificacion": "node casos.js (scratchpad de la Etapa 17, 10 dic 2026): juez.js lee la pregunta como texto, evalúa cada expresión con Math.sin y Math.cos en 90 ternas de valores (o el número exacto en grados) y elige la única alternativa equivalente; no usa el generador ni la unidad para calcular.",
+ "casos": [
+  {
+   "semilla": "caso-sp-forma-1",
+   "opciones": {
+    "tipo": "sp-forma"
+   },
+   "entrada": {
+    "idea": "flechas-rombo",
+    "tipo": "sp-forma",
+    "nivel": 1,
+    "pregunta": "¿Qué producto es igual a sen 80° + sen 60°?",
+    "alternativas": [
+     "2 sen 140° cos 20°",
+     "2 sen 70° cos 10°",
+     "sen 70° cos 10°",
+     "sen 140°"
+    ]
+   },
+   "esperado": {
+    "texto": "2 sen 70° cos 10°"
+   }
+  },
+  {
+   "semilla": "caso-sp-valor-1",
+   "opciones": {
+    "tipo": "sp-valor"
+   },
+   "entrada": {
+    "idea": "flechas-rombo",
+    "tipo": "sp-valor",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale cos 105° + cos 15°?",
+    "alternativas": [
+     "√6/2",
+     "−√2/2",
+     "√2/2",
+     "−1/2"
+    ]
+   },
+   "esperado": {
+    "texto": "√2/2"
+   }
+  },
+  {
+   "semilla": "caso-sp-factor-1",
+   "opciones": {
+    "tipo": "sp-factor"
+   },
+   "entrada": {
+    "idea": "flechas-rombo",
+    "tipo": "sp-factor",
+    "nivel": 3,
+    "pregunta": "Simplifica E = cos x + cos 3x + cos 5x.",
+    "alternativas": [
+     "cos 3x (1 + 2 cos 2x)",
+     "2 cos 3x cos 2x",
+     "3 cos 3x",
+     "cos 9x"
+    ]
+   },
+   "esperado": {
+    "texto": "cos 3x (1 + 2 cos 2x)"
+   }
+  },
+  {
+   "semilla": "caso-rp-forma-1",
+   "opciones": {
+    "tipo": "rp-forma"
+   },
+   "entrada": {
+    "idea": "restas-producto",
+    "tipo": "rp-forma",
+    "nivel": 1,
+    "pregunta": "¿Qué producto es igual a cos 50° − cos 30°?",
+    "alternativas": [
+     "2 cos 40° cos 10°",
+     "−2 sen 40° sen 10°",
+     "−2 sen 80° sen 20°",
+     "cos 20°"
+    ]
+   },
+   "esperado": {
+    "texto": "−2 sen 40° sen 10°"
+   }
+  },
+  {
+   "semilla": "caso-rp-valor-1",
+   "opciones": {
+    "tipo": "rp-valor"
+   },
+   "entrada": {
+    "idea": "restas-producto",
+    "tipo": "rp-valor",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale sen 165° − sen 75°?",
+    "alternativas": [
+     "−√2/2",
+     "√6/2",
+     "1",
+     "−√2/4"
+    ]
+   },
+   "esperado": {
+    "texto": "−√2/2"
+   }
+  },
+  {
+   "semilla": "caso-rp-orden-1",
+   "opciones": {
+    "tipo": "rp-orden"
+   },
+   "entrada": {
+    "idea": "restas-producto",
+    "tipo": "rp-orden",
+    "nivel": 3,
+    "pregunta": "¿Qué producto es igual a cos x − cos 5x?",
+    "alternativas": [
+     "−2 sen 3x sen 2x",
+     "cos 4x",
+     "2 sen 3x sen 2x",
+     "2 sen 6x sen 4x"
+    ]
+   },
+   "esperado": {
+    "texto": "2 sen 3x sen 2x"
+   }
+  },
+  {
+   "semilla": "caso-co-tan-1",
+   "opciones": {
+    "tipo": "co-tan"
+   },
+   "entrada": {
+    "idea": "cocientes",
+    "tipo": "co-tan",
+    "nivel": 1,
+    "pregunta": "Simplifica E = (sen 5x + sen x) / (cos 5x + cos x).",
+    "alternativas": [
+     "tan 2x",
+     "tan 3x",
+     "tan 6x",
+     "tan 5x + tan x"
+    ]
+   },
+   "esperado": {
+    "texto": "tan 3x"
+   }
+  },
+  {
+   "semilla": "caso-co-mixto-1",
+   "opciones": {
+    "tipo": "co-mixto"
+   },
+   "entrada": {
+    "idea": "cocientes",
+    "tipo": "co-mixto",
+    "nivel": 2,
+    "pregunta": "Simplifica E = (cos 6x − cos 8x) / (sen 8x + sen 6x).",
+    "alternativas": [
+     "tan 7x",
+     "tan x",
+     "−tan x",
+     "tan 2x"
+    ]
+   },
+   "esperado": {
+    "texto": "tan x"
+   }
+  },
+  {
+   "semilla": "caso-co-dominio-1",
+   "opciones": {
+    "tipo": "co-dominio"
+   },
+   "entrada": {
+    "idea": "cocientes",
+    "tipo": "co-dominio",
+    "nivel": 3,
+    "pregunta": "¿En cuál de estos ángulos no existe E = (sen 7x + sen x) / (cos 7x + cos x)?",
+    "alternativas": [
+     "15°",
+     "10°",
+     "30°",
+     "0°"
+    ]
+   },
+   "esperado": {
+    "texto": "30°"
+   }
+  },
+  {
+   "semilla": "caso-ps-forma-1",
+   "opciones": {
+    "tipo": "ps-forma"
+   },
+   "entrada": {
+    "idea": "producto-suma",
+    "tipo": "ps-forma",
+    "nivel": 1,
+    "pregunta": "¿Qué suma es igual a 2 sen 50° cos 20°?",
+    "alternativas": [
+     "cos 70° + cos 30°",
+     "sen 70° + sen 30°",
+     "cos 70° − cos 30°",
+     "sen 50° + cos 20°"
+    ]
+   },
+   "esperado": {
+    "texto": "sen 70° + sen 30°"
+   }
+  },
+  {
+   "semilla": "caso-ps-valor-1",
+   "opciones": {
+    "tipo": "ps-valor"
+   },
+   "entrada": {
+    "idea": "producto-suma",
+    "tipo": "ps-valor",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale 2 sen 45° cos 15°?",
+    "alternativas": [
+     "(√3 + 1)/4",
+     "(−√3 − 1)/2",
+     "(√3 + 1)/2",
+     "(√3 − 1)/2"
+    ]
+   },
+   "esperado": {
+    "texto": "(√3 + 1)/2"
+   }
+  },
+  {
+   "semilla": "caso-ps-reduce-1",
+   "opciones": {
+    "tipo": "ps-reduce"
+   },
+   "entrada": {
+    "idea": "producto-suma",
+    "tipo": "ps-reduce",
+    "nivel": 3,
+    "pregunta": "Simplifica E = 2 cos 4x cos 2x − cos 2x.",
+    "alternativas": [
+     "cos 2x",
+     "cos 6x",
+     "0",
+     "2 cos 6x"
+    ]
+   },
+   "esperado": {
+    "texto": "cos 6x"
+   }
+  },
+  {
+   "semilla": "caso-su-cuenta-1",
+   "opciones": {
+    "tipo": "su-cuenta"
+   },
+   "entrada": {
+    "idea": "cadena-flechas",
+    "tipo": "su-cuenta",
+    "nivel": 1,
+    "pregunta": "¿Cuál es el ángulo medio de sen 15° + sen 45° + … + sen 225°?",
+    "alternativas": [
+     "120°",
+     "240°",
+     "105°",
+     "135°"
+    ]
+   },
+   "esperado": {
+    "texto": "120°"
+   }
+  },
+  {
+   "semilla": "caso-su-formula-1",
+   "opciones": {
+    "tipo": "su-formula"
+   },
+   "entrada": {
+    "idea": "cadena-flechas",
+    "tipo": "su-formula",
+    "nivel": 2,
+    "pregunta": "Simplifica E = cos 5° + cos 35° + … + cos 155°.",
+    "alternativas": [
+     "sen 90° cos 80° / sen 15°",
+     "sen 180° cos 80° / sen 30°",
+     "6 cos 80°",
+     "sen 90° cos 80°"
+    ]
+   },
+   "esperado": {
+    "texto": "sen 90° cos 80° / sen 15°"
+   }
+  },
+  {
+   "semilla": "caso-su-valor-1",
+   "opciones": {
+    "tipo": "su-valor"
+   },
+   "entrada": {
+    "idea": "cadena-flechas",
+    "tipo": "su-valor",
+    "nivel": 3,
+    "pregunta": "¿Cuánto vale cos 36° + cos 108°?",
+    "alternativas": [
+     "1",
+     "0",
+     "−1/2",
+     "1/2"
+    ]
+   },
+   "esperado": {
+    "texto": "1/2"
+   }
+  },
+  {
+   "semilla": "caso-pr-forma-1",
+   "opciones": {
+    "tipo": "pr-forma"
+   },
+   "entrada": {
+    "idea": "doblar-y-doblar",
+    "tipo": "pr-forma",
+    "nivel": 1,
+    "pregunta": "Simplifica E = cos 2x · cos 4x · cos 8x.",
+    "alternativas": [
+     "sen 16x / (8 sen 2x)",
+     "cos 14x",
+     "sen 16x / (16 sen 2x)",
+     "sen 16x / 8"
+    ]
+   },
+   "esperado": {
+    "texto": "sen 16x / (8 sen 2x)"
+   }
+  },
+  {
+   "semilla": "caso-pr-valor-1",
+   "opciones": {
+    "tipo": "pr-valor"
+   },
+   "entrada": {
+    "idea": "doblar-y-doblar",
+    "tipo": "pr-valor",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale cos 36° · cos 72°?",
+    "alternativas": [
+     "1/4",
+     "1/2",
+     "1/8",
+     "−1/4"
+    ]
+   },
+   "esperado": {
+    "texto": "1/4"
+   }
+  },
+  {
+   "semilla": "caso-pr-examen-1",
+   "opciones": {
+    "tipo": "pr-examen"
+   },
+   "entrada": {
+    "idea": "doblar-y-doblar",
+    "tipo": "pr-examen",
+    "nivel": 3,
+    "pregunta": "¿Cuánto vale cos 2π/17 · cos 4π/17 · cos 8π/17 · cos 16π/17?",
+    "alternativas": [
+     "−1/8",
+     "−1/16",
+     "1/16",
+     "−1/32"
+    ]
+   },
+   "esperado": {
+    "texto": "−1/16"
+   }
+  },
+  {
+   "semilla": "caso-sp-valor-2",
+   "opciones": {
+    "tipo": "sp-valor"
+   },
+   "entrada": {
+    "idea": "flechas-rombo",
+    "tipo": "sp-valor",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale sen 195° + sen 75°?",
+    "alternativas": [
+     "√2/4",
+     "√2/2",
+     "−1",
+     "−√2/2"
+    ]
+   },
+   "esperado": {
+    "texto": "√2/2"
+   }
+  },
+  {
+   "semilla": "caso-co-dominio-2",
+   "opciones": {
+    "tipo": "co-dominio"
+   },
+   "entrada": {
+    "idea": "cocientes",
+    "tipo": "co-dominio",
+    "nivel": 3,
+    "pregunta": "¿En cuál de estos ángulos no existe E = (sen 7x + sen x) / (cos 7x + cos x)?",
+    "alternativas": [
+     "30°",
+     "0°",
+     "15°",
+     "45°"
+    ]
+   },
+   "esperado": {
+    "texto": "30°"
+   }
+  }
+ ]
+}

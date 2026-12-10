@@ -139,7 +139,7 @@
         er('GE-POLI1', m.C, `${m.C} es el número de caras. Las aristas salen de sus lados: ${m.L} lados, y cada arista lleva dos.`),
         er('GE-POLI2', m.A + 2, `${m.A + 2} le suma 2 a la mitad de los lados. Esa mitad, ${m.A}, ya son las aristas; el 2 es del teorema de Euler.`),
         er('GE-POLI1', m.V, `${m.V} es el número de vértices. Las aristas son la mitad de los ${m.L} lados de las caras.`),
-        er('GE-POLI3', m.L / 4, `${m.L / 4} divide dos veces entre 2. Los ${m.L} lados se dividen entre 2 una sola vez.`)],
+        ...(m.L % 4 === 0 ? [er('GE-POLI3', m.L / 4, `${m.L / 4} divide dos veces entre 2. Los ${m.L} lados se dividen entre 2 una sola vez.`)] : [])],
       solucion: [['Se suman los lados de todas las caras: ', `${ladosTxt(cs)} = ${m.L}`, '.'], [`Cada arista lleva dos lados: ${m.L} ÷ 2 = `, v('x', `${m.A}`), '.']],
       _datos: { tipo: 'lados', idea: 'euler', nivel: 2, caras: cs } };
   }
@@ -182,7 +182,8 @@
         er('GE-POLI7', 360 - b, `${360 - b}° resta un solo ángulo de ${b}°. En el vértice se juntan ${g.m}.`),
         er('GE-POLI7', 360 - 60 * g.m, `${360 - 60 * g.m}° usa 60° para cada ángulo. Eso vale en el triángulo equilátero; aquí cada ángulo mide ${b}°.`),
         er('GE-POLI7', 360 - 180 * (g.n - 2), `${360 - 180 * (g.n - 2)}° resta la suma de los ángulos de una cara entera. En el vértice se junta un solo ángulo de cada cara.`),
-        er('GE-POLI7', 360 - g.m * 360 / g.n, `${360 - g.m * 360 / g.n}° usa el ángulo exterior, 360° ÷ ${g.n}. El interior mide ${b}°.`)],
+        er('GE-POLI7', 360 - g.m * 360 / g.n, `${360 - g.m * 360 / g.n}° usa el ángulo exterior, 360° ÷ ${g.n}. El interior mide ${b}°.`),
+        er('GE-POLI7', x / g.m, `${x / g.m}° reparte entre los ${g.m} ángulos lo que falta. Se pide lo que le falta a la suma, sin repartir.`)],
       solucion: [[`Cada ángulo interior mide 180° · (${g.n} − 2) ÷ ${g.n} = ${b}°, y se juntan ${g.m}: ${g.m} · ${b}° = ${s}°.`], [`360° − ${s}° = `, v('x', `${x}°`), '.']],
       _datos: { tipo: 'hueco', idea: 'regulares', nivel: 2, nombre: nom } };
   }
@@ -226,7 +227,8 @@
       errores: [er('GE-POLI10', a, `${a} cm es la arista, que sube inclinada. La altura baja recta al centro de la base y es más corta.`, `${a} cm`),
         er('GE-POLI10', a * R3 / 2, `${rz(a / 2, 3)} cm es la altura de una cara, un triángulo equilátero. La del tetraedro va de la punta al centro de la base.`, `${rz(a / 2, 3)} cm`),
         er('GE-POLI10', a * R6, `${rz(a, 6)} cm multiplica por √6, pero falta dividir entre 3.`, `${rz(a, 6)} cm`),
-        er('GE-POLI9', a * R2, `${rz(a, 2)} cm sale de a√2, la diagonal de una cara de un cubo. Para la altura del tetraedro se usa a√6/3.`, `${rz(a, 2)} cm`)],
+        er('GE-POLI9', a * R2, `${rz(a, 2)} cm sale de a√2, la diagonal de una cara de un cubo. Para la altura del tetraedro se usa a√6/3.`, `${rz(a, 2)} cm`),
+        er('GE-POLI10', k * R3, `${rz(k, 3)} cm es la distancia de una esquina de la base a su centro, que va acostada en el piso. La altura sube de ese centro a la punta.`, `${rz(k, 3)} cm`)],
       solucion: [[`Con a = ${a} cm, la altura es ${a}√6 ÷ 3.`], ['Mide ', v('x', `${rz(k, 6)} cm`), '.']],
       _datos: { tipo: 'tetra', idea: 'medidas', nivel: 2, a, pide: 'h' } };
   }
@@ -243,7 +245,7 @@
         er('GE11', (deD ? 2 : 3) * k, `${(deD ? 2 : 3) * k} cm multiplica la arista por ${deD ? 2 : 3}. La diagonal lleva la raíz: ${k}√${n1}.`, `${(deD ? 2 : 3) * k} cm`)];
     return { enunciado: [`La diagonal ${deD ? 'de un cubo' : 'de una cara de un cubo'} mide ${rz(k, n0)} cm.`], pregunta: [suma ? '¿Cuánto suman las longitudes de sus 12 aristas?' : `¿Cuánto mide ${deD ? 'la diagonal de una de sus caras' : 'la diagonal del cubo'}?`], datos: [D.cubo],
       valor: suma ? 12 * k : k * Math.sqrt(n1), texto: suma ? `${12 * k} cm` : `${rz(k, n1)} cm`, u: 'cm', errores,
-      solucion: [[`Primero la arista: a√${n0} = ${rz(k, n0)}, así que a = ${k} cm.`], suma ? [`12 · ${k} = `, v('x', `${12 * k} cm`), '.'] : [`Con la arista: ${k}√${n1}, es decir, `, v('x', `${rz(k, n1)} cm`), '.']],
+      solucion: [[`Primero la arista: a√${n0} = ${rz(k, n0)}, así que a = ${k} cm.`], suma ? [`12 · ${k} = `, v('x', `${12 * k} cm`), '.'] : [`Con esa arista, ${deD ? 'd = a√2' : 'D = a√3'} = `, v('x', `${rz(k, n1)} cm`), '.']],
       _datos: { tipo: 'inversa', idea: 'medidas', nivel: 3, a: k, dato: deD ? 'D' : 'd', pide: suma ? 's' : deD ? 'd' : 'D' } };
   }
 

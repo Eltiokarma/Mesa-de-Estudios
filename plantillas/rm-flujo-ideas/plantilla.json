@@ -1,0 +1,22 @@
+{
+  "id": "rm-flujo-ideas",
+  "titulo": "Diagramas de flujo y operadores: pasos, rombos, bucles, registros, operadores y tablas",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.diagramas-de-flujo"
+  ],
+  "temas": [
+    "Seguir un diagrama caja por caja",
+    "Rombos: condiciones y ramas",
+    "Seguir un diagrama con bucles y condiciones",
+    "Contadores y acumuladores",
+    "Operadores definidos por una regla",
+    "Operaciones por tabla: neutro e inverso"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

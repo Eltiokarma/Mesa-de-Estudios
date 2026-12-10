@@ -9,5 +9,6 @@
   "version": "0.2.0",
   "banco": "../../contenido/razonamiento-verbal/indice-textos-discontinuos.json",
   "pruebas": "../../contenido/razonamiento-verbal/banco.test.js",
-  "papel": "papel.json"
+  "papel": "papel.json",
+  "rehacer": true
 }

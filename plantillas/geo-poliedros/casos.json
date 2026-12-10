@@ -1,0 +1,140 @@
+{
+  "plantilla": "geo-poliedros",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo. Conteos enteros; longitudes en cm (el valor numérico de a√b), ángulos en grados. «texto» es lo que ve el alumno.",
+  "verificacion": "Calculados con un script de Python aparte (no usa el generador, 10 dic 2026): cuenta caras, vértices y aristas enumerando los de cada sólido (el cuboctaedro y el icosaedro por coordenadas), despeja con Euler y mide las diagonales y la altura del tetraedro con distancias entre puntos.",
+  "casos": [
+    {
+      "semilla": "caso-contar",
+      "opciones": {
+        "tipo": "contar"
+      },
+      "enunciado": "Una vela tiene forma de prisma con base de 15 lados. ¿Cuántos vértices tiene?",
+      "esperado": {
+        "valor": 30,
+        "texto": "30"
+      }
+    },
+    {
+      "semilla": "caso-inverso",
+      "opciones": {
+        "tipo": "inverso"
+      },
+      "enunciado": "Una pirámide tiene 14 aristas. ¿Cuántas caras tiene?",
+      "esperado": {
+        "valor": 8,
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": "caso-pegados",
+      "opciones": {
+        "tipo": "pegados"
+      },
+      "enunciado": "Sobre un prisma con base de 8 lados se pega una pirámide con la misma base, que tapa toda la cara de arriba. ¿Cuántas aristas tiene el sólido que resulta?",
+      "esperado": {
+        "valor": 32,
+        "texto": "32"
+      }
+    },
+    {
+      "semilla": "caso-falta",
+      "opciones": {
+        "tipo": "falta"
+      },
+      "enunciado": "Una lámpara de papel tiene forma de poliedro convexo, con 11 caras y 20 aristas. ¿Cuántos vértices tiene?",
+      "esperado": {
+        "valor": 11,
+        "texto": "11"
+      }
+    },
+    {
+      "semilla": "caso-lados",
+      "opciones": {
+        "tipo": "lados"
+      },
+      "enunciado": "Un dado de un juego de mesa tiene forma de poliedro convexo. Sus caras son 8 triángulos y 6 cuadriláteros. ¿Cuántas aristas tiene?",
+      "esperado": {
+        "valor": 24,
+        "texto": "24"
+      }
+    },
+    {
+      "semilla": "caso-vertices",
+      "opciones": {
+        "tipo": "vertices"
+      },
+      "enunciado": "Las caras de un poliedro convexo son 2 cuadriláteros y 8 triángulos. ¿Cuántos vértices tiene?",
+      "esperado": {
+        "valor": 8,
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": "caso-nombre",
+      "opciones": {
+        "tipo": "nombre"
+      },
+      "enunciado": "Una lámpara tiene forma de icosaedro regular. ¿Cuántos vértices tiene?",
+      "esperado": {
+        "valor": 12,
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": "caso-hueco",
+      "opciones": {
+        "tipo": "hueco"
+      },
+      "enunciado": "En cada vértice de un octaedro regular se juntan 4 triángulos equiláteros. ¿Cuánto les falta a los ángulos que se juntan en un vértice para sumar 360°?",
+      "esperado": {
+        "valor": 120,
+        "texto": "120°"
+      }
+    },
+    {
+      "semilla": "caso-nm",
+      "opciones": {
+        "tipo": "nm"
+      },
+      "enunciado": "En un poliedro regular, cada cara tiene 3 lados y en cada vértice se juntan 4 caras. Sin usar la tabla, ¿cuántas aristas tiene?",
+      "esperado": {
+        "valor": 12,
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": "caso-diag",
+      "opciones": {
+        "tipo": "diag"
+      },
+      "enunciado": "Un bloque de madera tiene forma de cubo de 3 cm de arista. ¿Cuánto mide la diagonal del cubo?",
+      "esperado": {
+        "valor": 5.196152422706632,
+        "texto": "3√3 cm"
+      }
+    },
+    {
+      "semilla": "caso-tetra",
+      "opciones": {
+        "tipo": "tetra"
+      },
+      "enunciado": "La altura de un tetraedro regular mide √6 cm. ¿Cuánto mide su arista?",
+      "esperado": {
+        "valor": 2.9999999999999996,
+        "texto": "3 cm"
+      }
+    },
+    {
+      "semilla": "caso-inversa",
+      "opciones": {
+        "tipo": "inversa"
+      },
+      "enunciado": "La diagonal de un cubo mide 7√3 cm. ¿Cuánto suman las longitudes de sus 12 aristas?",
+      "esperado": {
+        "valor": 84.0,
+        "texto": "84 cm"
+      }
+    }
+  ]
+}

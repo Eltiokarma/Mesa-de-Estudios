@@ -10,8 +10,8 @@
       "respuesta": "E) 9 es un número par.",
       "pasos": [
         "Una proposición afirma algo que es verdadero o falso. Una pregunta, una orden, un deseo o una frase que no dice de qué habla no lo son.",
-        "El I no dice de qué número o de quién habla: sin ese dato no es V ni F. El III es una orden: pide hacer algo y no afirma nada. El II afirma algo que se puede revisar.",
-        "El II es falso, y eso no importa: una afirmación falsa sigue siendo una proposición."
+        "Entre las alternativas hay una pregunta, una orden, una exclamación o un deseo, y una frase que no dice de qué habla: ninguna afirma algo que se pueda revisar. «9 es un número par» sí lo hace.",
+        "Es falso, y eso no importa: una afirmación falsa sigue siendo una proposición."
       ]
     },
     {
@@ -44,8 +44,8 @@
       "enunciado": "Sean p: «Ana aprueba el examen» y q: «Ana viaja a Arequipa». «Ana aprueba el examen si y solo si Ana viaja a Arequipa.» ¿Qué fórmula dice lo mismo que la frase? Datos: Antecedente: la condición; va a la izquierda de la flecha. Consecuente: lo que va a la derecha. El antecedente va después de «si», «ya que» o «puesto que». Bicondicional (↔, «si y solo si»): es V solo si sus dos partes tienen el mismo valor. Alternativas: A) p ∨ q   B) q → p   C) ~p → q   D) p ↔ q   E) ~p → ~q",
       "respuesta": "D) p ↔ q",
       "pasos": [
-        "En un condicional, primero se busca la condición: «si y solo si» pide los dos sentidos: es el bicondicional.",
-        "El antecedente va a la izquierda de la flecha y el consecuente, a la derecha.",
+        "Un «si y solo si» pide los dos sentidos: es el bicondicional, que es V cuando sus dos partes valen lo mismo.",
+        "Cada parte va a un lado de la doble flecha, en el orden de la frase.",
         "p ↔ q",
         "Léela de vuelta: p ↔ q dice «Ana aprueba el examen si y solo si Ana viaja a Arequipa». Dice lo mismo que la frase."
       ]
