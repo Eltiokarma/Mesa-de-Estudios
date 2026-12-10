@@ -263,7 +263,7 @@
     {
       const p = MC.celda({ anodo: 'Al', catodo: 'Ni' });
       const al = alternativas('FVV', [{ v: 'VFF', por: 'lee la notación al revés y cambia las tres' }, { v: 'FFV', por: 'manda los electrones del cátodo al ánodo' },
-        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'cree que el cátodo es el electrodo de donde salen los electrones: llama cátodo al aluminio y polo positivo al níquel' }], 'C');
+        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'cree que el cátodo es el electrodo de donde salen los electrones' }], 'C');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: `Pila: ${p.notacion}. I. El aluminio es el cátodo. II. Los electrones van del aluminio al níquel. III. El níquel es el polo positivo. ¿Cuál es la secuencia correcta?`,
         datos: dat(D.nota, D.an, D.polo), alternativas: al.alternativas,
         solucion: [{ texto: 'El aluminio va a la izquierda: es el ánodo y I es falsa. Del ánodo salen los electrones hacia el níquel, y II es verdadera. El cátodo de una pila es el polo positivo: III es verdadera.' }, al.explica], respuesta: al.respuesta });
@@ -407,9 +407,9 @@
   // La escala del juego: los seis pares, los dos elegidos rellenos y una flecha del ánodo al cátodo con la lectura.
   function escala2(v) {
     const c = pila2(v);
-    return escala(PARES2, c ? [salto(E0(c.anodo), E0(c.catodo), fFem(c.E))] : [], { llenos: [v.a, v.b],
+    return escala(PARES2, c ? [salto(E0(c.anodo), E0(c.catodo), null)] : [], { llenos: [v.a, v.b],
       alt: `Escala de potenciales con seis pares: ${PARES2.map(x => `${parT(x)} ${fV(E0(x))}`).join('; ')}. Elegidos: ${nom(v.a)} y ${nom(v.b)}.`
-        + (c ? ` Una flecha va del par ${parT(c.anodo)} al ${parT(c.catodo)}, rotulada ${fFem(c.E)}.` : ' Son el mismo par: no hay flecha.') });
+        + (c ? ` Una flecha va del par ${parT(c.anodo)} al ${parT(c.catodo)}; el voltímetro marca ${fFem(c.E)}.` : ' Son el mismo par: no hay flecha.') });
   }
   const lectura2 = v => { const c = pila2(v); return c ? ['El voltímetro marca ', femV(c.E), `; cátodo: ${nom(c.catodo)}.`] : ['Dos electrodos iguales: marca ', femV(0), '.']; };
   const C2 = MC.celda({ anodo: 'Zn', catodo: 'Ag' });
@@ -592,8 +592,8 @@
   const e3 = v => red(E0(v.ion) - E0(v.met));
   const lectura3 = v => (v.met === v.ion ? [`${simb(v.met)} en ${ion(v.ion)}: su propio ion, no cambia nada.`]
     : [`${simb(v.met)} en ${ion(v.ion)}: `, E_, ' = ', volt(e3(v)), e3(v) > 0 ? `; se cubre de ${nom(v.ion)}.` : '; no pasa nada.']);
-  const escala3 = v => escala(PARES3, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(e3(v)))], { llenos: [v.met, v.ion],
-    alt: `Escala de potenciales con seis pares. Una lámina de ${nom(v.met)} en una disolución de ${ion(v.ion)}` + (v.met === v.ion ? ': es su propio ion.' : `: una flecha va del par ${parT(v.met)} al ${parT(v.ion)}, rotulada ${fV(e3(v))}.`) });
+  const escala3 = v => escala(PARES3, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), null)], { llenos: [v.met, v.ion],
+    alt: `Escala de potenciales con seis pares. Una lámina de ${nom(v.met)} en una disolución de ${ion(v.ion)}` + (v.met === v.ion ? ': es su propio ion.' : `: una flecha va del par ${parT(v.met)} al ${parT(v.ion)}; E° = ${fV(e3(v))}.`) });
   const EZ = red(0 - E0('Zn')), ECU = red(0 - E0('Cu'));
 
   // Ejemplos de la idea 3. Los E° salen de la tabla del motor; revisados aparte (electroquimica.test.js). Letras de nivel 3: B, D, A, C, E.
@@ -679,7 +679,7 @@
     ejemplos: EJEMPLOS_ESP,
     juega: {
       pieza: 'recta',
-      consigna: 'Mete un metal en la disolución de un ion. La flecha va del par del metal al del ion, con el E° de la reacción.',
+      consigna: 'Mete un metal en la disolución de un ion. La flecha va del par del metal al del ion; abajo, el E° de la reacción.',
       mision: { texto: 'Encuentra un metal y una disolución que no reaccionen.', logrado: v => v.met !== v.ion && e3(v) < 0,
         bien: 'Ahí no pasa nada: el E° sale negativo.',
         pista: 'Fíjate hacia dónde apunta la flecha.' },
@@ -832,8 +832,8 @@
         solucion: [{ texto: 'En las dos, el ánodo es donde ocurre la oxidación y el cátodo, donde ocurre la reducción. Lo que se invierte es el signo: en la pila el ánodo es negativo; en la electrólisis, positivo.' }, al.explica], respuesta: al.respuesta });
     }
     {
-      const al = alternativas('Cobre', [{ v: 'Sodio', por: 'cree que todo metal se deposita desde su disolución' }, { v: 'Potasio', por: 'lee la escala al revés y elige el par más bajo, −2,93 V' },
-        { v: 'Magnesio', por: 'elige el par más cercano al del agua, sin ver que −2,37 V sigue debajo de −0,83 V' }, { v: 'Calcio', por: 'confunde el símbolo Ca con el del cobre, Cu' }], 'B');
+      const al = alternativas('Cobre', [{ v: 'Sodio', por: 'cree que todo metal se deposita desde su disolución' }, { v: 'Potasio', por: 'lee la escala al revés' },
+        { v: 'Magnesio', por: 'elige el par más cercano al del agua, pero debajo de él' }, { v: 'Calcio', por: 'confunde Ca con Cu' }], 'B');
       E.push({ nivel: 3, titulo: 'Desde el agua', enunciado: 'Se electrolizan, por separado, disoluciones acuosas de sales de sodio, potasio, magnesio, cobre y calcio. ¿De cuál se deposita el metal en el cátodo?',
         datos: dat('E°: K⁺/K −2,93 V; Ca²⁺/Ca −2,87 V; Na⁺/Na −2,71 V', datoE('Mg'), datoE('Cu'), D.agua, D.cat), alternativas: al.alternativas,
         solucion: [{ texto: 'Se deposita el metal solo si su par está más arriba que el del agua, −0,83 V. De los cinco, solo el cobre, con +0,34 V. En los demás sale H₂.' }, al.explica], respuesta: al.respuesta });
@@ -1348,7 +1348,7 @@
   // guardado se lea solo. Los retos los comprueban las mismas cuentas del motor.
   const LAB_PARES = ['Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Pb', 'Cu', 'Ag'];
   const eLab = v => red(E0(v.ion) - E0(v.met));
-  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(eLab(v)))], {
+  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), null)], {
     alt: `Escala de potenciales con una flecha del par ${parT(v.met)} al par ${parT(v.ion)}: E° = ${fV(eLab(v))}.` });
   const depLab = v => MC.faraday({ especie: v.x, I: v.i, s: v.t });
   const LAB_BANO = ['Cu', 'Ag', 'Ni', 'Zn'];

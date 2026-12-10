@@ -72,6 +72,7 @@ Ninguno. Ninguna cuenta mal, ningún sentido de fuerza o de campo al revés, nin
 | B5 | 10 (creíble) | idea 4, ejemplo 14, y práctica tipo «gota» | Una gotita de 1 a 5 mg con 2 a 8 μC: esa carga en una gota de un milímetro es imposible (decenas de millones de voltios). Es un clásico de academia. | Dejar; para Gerson: «una partícula» o cargas en nanoculombios. |
 | B6 | 8 (pantalla bien usada) | juegos de las ideas 1 y 2 | La figura deja mucho blanco: el imán de 6 cm en una vista de 20 cm de ancho (la brújula recorre de −8 a 8 cm), y el cable con su brújula en la mitad derecha de una vista centrada. | Dejar en la 1 (el recorrido lo exige); en la 2, encuadrar el juego de −4,5 a 7,5 cm daría un 27 % más. No se toca: es poco y mueve las pruebas de encuadre. |
 | B7 | estilo | figura de Predice de la idea 1 y del juego | El rótulo «norte» sobre la mitad gris lleva un halo claro que se lee como letra con borde. | Dejar o pintar el rótulo en tinta sin halo (pieza). Para Gerson, al mirar las capturas. |
+| B9 | 3 (rótulos) | juego de la idea 4 | Las dos marcas de la pantalla del televisor dicen «marca»; la misión pide «la de arriba». Se entiende por la posición. | Dejar; si se cambia, «marca de arriba» no cabe a la derecha de la pantalla sin mover el dibujo. |
 | B8 | propuesta, decisión 10 | laboratorio | Quedan dos mesas (la 3D y «Dos cables a tu medida»); la propuesta decía dos mesas nuevas más la 3D. Cada mesa dice su idea. | Dejar; anotar en la propuesta. |
 
 ## Lo que está bien y hay que copiar al molde
@@ -93,3 +94,34 @@ Ninguno. Ninguna cuenta mal, ningún sentido de fuerza o de campo al revés, nin
 | `glosario-predice-frase` | Además del valor, el glosario no trae un par de ejemplos que muestren el cambio que pregunta la Predice (invertir, duplicar). | No del todo: se puede marcar cuando dos ejemplos del mismo término difieren solo en una palabra y su contraria (antihorario/horario, se acerca/se aleja). |
 | `cuenta-en-prosa` | Ninguna igualdad con operación en el texto de un paso de ejemplo o de «Así se resuelve». | Sí (ya la proponen nueve unidades; aquí la prueba propia la exige). |
 | `letra-doble-papel` | En un problema de papel, una letra de la tabla de letras de la unidad (R radio) no se usa en sus Datos o pasos con otro sentido (R resistencia). | Parcial: con la tabla de letras y una lista de usos comunes. |
+
+## Correcciones (10 dic)
+
+Todas con su prueba, que falla con la versión anterior (comprobado antes de cambiar el contenido).
+
+- **M1:** idea 2, ejemplos 14 y 15: la alternativa de la espira pasa a «0,4 A» y «0,3 A» (distancia al cuadrado:
+  8 × 10⁻⁶ · 0,1² / 2 × 10⁻⁷ y 2,4 × 10⁻⁵ · 0,05² / 2 × 10⁻⁷), y los Datos ya no traen la fórmula de la espira. «Ahora
+  tú» de la idea 2: el error MG-ESPIRA pasa a MG-D2 (dividir entre d²), con su valor en `casoCable`; Datos sin la espira.
+  Prueba nueva «la idea del cable recto no usa la espira antes de presentarla» (ejemplos con su solución y 60 semillas
+  de «Ahora tú» y «Así se resuelve»); el oráculo de nivel 3 y el de «Ahora tú» rehacen el error nuevo. Queda B4 (práctica).
+- **M2:** glosario «mano derecha»: el tercer ejemplo es ahora «Un cable vertical con corriente hacia arriba: al norte del
+  cable, el campo apunta al oeste» (ẑ × ŷ = −x̂). Prueba nueva: el glosario no trae los dos giros ni la corriente que se
+  aleja o se invierte.
+- **M3:** las tres cuentas pasan a la ecuación del paso. Prueba nueva «las cuentas de los resueltos van en la ecuación»
+  (90 ejemplos y 60 semillas de «Así se resuelve» por idea).
+- **M4:** fuente de Huancayo (Ishitsuka, 2015), «puede llegar a unos 20 μT» y el resonador sin nombre de hospital. Prueba
+  nueva «En el mundo: fuentes bien citadas y hechos con su alcance». Decidido por la sesión, Gerson revisa después.
+- **M5:** papel de `carga-en-campo`: ley de Ohm en palabras (p7, p8), μ₀ con su letra y «≈» (indicación, p8), el hilo
+  recto con d. Prueba nueva en `plantillas/carga-en-campo/generador.test.js`.
+- **B1:** «unas 12,6 millonésimas». Prueba nueva de concordancia.
+- **B2:** `fis-magnetismo`: «n = 400 / 1,2 ≈ 333,3». Prueba nueva en `generador.test.js` (400 semillas de los dos tipos de
+  solenoide). El papel no cambia (`--revisar` al día).
+- **B3:** `mg-01` A y B traen «Datos: B = μ₀·I/(2π·d) …; 1 cm = 0,01 m; 1 T = 1 000 000 µT». La prueba de la reserva
+  (`catalogo/pruebas/pruebas.test.js`, 63 en verde) ya cubre que ningún número del enunciado sea una opción: con
+  «1 m = 100 cm» fallaba (100 µT es una opción de B), por eso va «1 cm = 0,01 m».
+- **B4 a B9:** se dejan, con su razón arriba; B5, B7 y B8 quedan para Gerson (`docs/etapa17/propuesta-fisica.md`,
+  «Decisiones para Gerson»).
+
+Después de corregir: validador con `calidad: 2` simulada y 200 semillas, 0 hallazgos; pruebas de la unidad, de
+`fis-iman`, `fis-magnetismo`, `magnetismo` y `carga-en-campo` (105) en verde; bloque MG de `nucleo/avance.test.js` en
+verde; `npm run catalogo` corrido (glosario de física).

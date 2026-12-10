@@ -521,19 +521,21 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'Llega Dana. No se lleva ningún libro, pero igual dejó su carné en la caja. Según el cartel, ¿Dana rompe la regla?',
-      datos: ['p: «se lleva un libro». En Dana, p es falsa', 'q: «dejó su carné». En Dana, q es verdadera'],
-      voz: '¿A quién le pide algo el cartel?',
+      // Auditoría (10 dic): la Predice de antes (Dana sin libro y con carné) era casi la de aritmetica.logica-proposicional
+      // (la caja sin etiqueta y con sello). Esta pregunta va del otro lado: q falsa y la regla cumplida, ¿qué se sabe de p?
+      pregunta: 'Al cerrar, el encargado anota: «Hoy nadie rompió la regla del cartel». En la caja no está el carné de Eva, que también salió de la biblioteca. ¿Qué se puede asegurar de Eva?',
+      datos: ['q: «dejó su carné». En Eva, q es falsa', 'Hoy nadie rompió la regla del cartel'],
+      voz: '¿Qué le habría pasado a Eva con un libro en la mano?',
       opciones: [
-        { id: 'c', texto: 'No: el cartel solo obliga a quien se lleva un libro', correcta: true },
-        { id: 'conv', texto: 'Sí: quien deja su carné tiene que llevarse un libro', error: 'LGC-CONV', siFuera: 'Bien pensar en las dos partes del cartel. Pero el cartel va en un solo sentido: obliga a dejar el carné a quien lleva libro, no a llevar libro a quien dejó el carné.' },
-        { id: 'inac', texto: 'Sí: sin libro, la regla ya no se cumple', error: 'LGC-INAC', siFuera: 'Bien notar que Dana no lleva libro. Pero romper la regla es llevarse un libro sin dejar el carné, y Dana no se lleva nada.' },
-        { id: 'nose', texto: 'No se puede saber: el cartel no habla de quien no lleva libro', error: 'LGC-INAC', siFuera: 'Bien: el cartel no le pide nada a Dana. Justo por eso sí se puede saber: a quien no se le pide nada, no puede romper la regla.' },
+        { id: 'c', texto: 'Que no se llevó ningún libro', correcta: true },
+        { id: 'nose', texto: 'Nada: el cartel solo habla de quien se lleva un libro', error: 'LGC-INAC', siFuera: 'Bien: el cartel solo le pide algo a quien se lleva un libro. Pero si Eva se hubiera llevado uno sin dejar su carné, habría roto la regla, y hoy nadie la rompió.' },
+        { id: 'lleva', texto: 'Que se llevó un libro: por eso el carné no está', error: 'TAL-CARNE-SALE', siFuera: 'Bien fijarte en que falta su carné. Pero quien se lleva un libro deja su carné: si Eva se hubiera llevado uno, su carné estaría en la caja.' },
+        { id: 'rompe', texto: 'Que rompió la regla, porque no dejó su carné', error: 'TAL-SIN-CARNE', siFuera: 'Bien recordar que en el juego romper la regla era salir sin carné. Pero esos alumnos salían con un libro. Sin libro, no dejar el carné no rompe nada, y hoy nadie rompió la regla.' },
       ],
-      dibujo: biblioteca([alumno('Dana', false, true, { pie: '¿rompe?' })]),
-      revelar: biblioteca([alumno('Dana', false, true, { pie: { t: '✓ cumple', color: 'f' }, marco: 'f' })]),
-      coincide: 'Coincide: Dana no rompe nada. El cartel solo le pide el carné a quien se lleva un libro.',
-      noCoincide: 'Revisemos: romper la regla es llevarse un libro sin dejar el carné. Dana no se lleva ninguno: no la rompe.',
+      dibujo: biblioteca([alumno('Eva', null, false, { pie: '¿libro?' })]),
+      revelar: biblioteca([alumno('Eva', false, false, { pie: { t: 'sin libro', color: 'f' }, marco: 'f' })]),
+      coincide: 'Coincide: con un libro y sin carné, Eva habría roto la regla. Como nadie la rompió, no se llevó ninguno.',
+      noCoincide: 'Revisemos: llevarse un libro sin dejar el carné rompe la regla. Eva no dejó su carné y nadie rompió la regla: no se llevó ningún libro.',
     },
     mira: {
       pieza: 'alg-logica',
@@ -2096,19 +2098,22 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'El profesor dice: «Todos los alumnos del salón aprobaron». ¿Qué frase dice exactamente que eso es falso, ni más ni menos?',
-      datos: ['Negar una frase: decir justo los casos en que la frase es falsa'],
-      voz: '¿Con cuántos desaprobados ya es falsa?',
+      // Auditoría (10 dic): la Predice de antes (la negación de «todos aprobaron») era casi la de
+      // aritmetica.logica-proposicional (la negación de «todas las cajas tienen etiqueta»). Esta pregunta pide otra cosa:
+      // el caso que tumba un «todos los que…» tiene que ser de los que habla la frase.
+      pregunta: 'El auxiliar anota: «Todos los alumnos que llegaron en bus llegaron tarde». ¿Cuál de estos alumnos basta, él solo, para que esa frase sea falsa?',
+      datos: ['Rosa: llegó en bus y temprano', 'Luis: llegó en bus y tarde', 'Pedro: llegó a pie y temprano'],
+      voz: '¿De quiénes habla la frase?',
       opciones: [
-        { id: 'c', texto: 'Al menos un alumno del salón no aprobó', correcta: true },
-        { id: 'ninguno', texto: 'Ningún alumno del salón aprobó', error: 'LGC-CUAN', siFuera: 'Bien: si ninguno aprobó, la frase del profesor es falsa. Pero también es falsa si desaprobó uno solo, y esta frase no cubre ese caso.' },
-        { id: 'uno', texto: 'Exactamente un alumno del salón no aprobó', error: 'TAL-UNO-SOLO', siFuera: 'Bien: con un desaprobado, la frase del profesor ya es falsa. Pero también lo es con dos o con diez, y «exactamente uno» deja fuera esos casos.' },
-        { id: 'alguno', texto: 'Al menos un alumno del salón aprobó', error: 'TAL-NIEGA-CUANT', siFuera: 'Bien cambiar «todos» por «al menos uno». Pero falta negar «aprobó»: si aprobaron todos, la frase del profesor y esta son verdaderas a la vez.' },
+        { id: 'c', texto: 'Rosa', correcta: true },
+        { id: 'confirma', texto: 'Luis', error: 'TAL-CONFIRMA', siFuera: 'Bien buscar a alguien que llegó en bus. Pero Luis llegó tarde: cumple la frase. Un caso que la cumple no puede volverla falsa.' },
+        { id: 'fuera', texto: 'Pedro', error: 'TAL-FUERA-DOMINIO', siFuera: 'Bien buscar a alguien que llegó temprano. Pero Pedro llegó a pie, y la frase solo habla de los que llegaron en bus: con él no se rompe.' },
+        { id: 'varios', texto: 'Ninguno: un solo alumno no basta', error: 'TAL-TODOS-PARA-NEGAR', siFuera: 'Bien ser cuidadoso. Pero como con los focos, un «todos» cae con un solo caso que falle, si ese caso es de los que habla la frase.' },
       ],
-      dibujo: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos', 'del salón aprobaron».'], rotulo: 'El profesor dice:' }], nota: [{ t: 'Su negación: ¿cuál es?' }], notas: 2, alt: 'Un cartel con la frase del profesor: «Todos los alumnos del salón aprobaron». Debajo: su negación, ¿cuál es? Dibujo de prueba.' }),
-      revelar: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos', 'del salón aprobaron».'], rotulo: 'El profesor dice:' }], nota: [{ t: 'Su negación:' }, { t: '«Al menos un alumno no aprobó».', color: 'f', fuerte: true }], notas: 2, alt: 'Un cartel con la frase del profesor: «Todos los alumnos del salón aprobaron». Debajo, su negación: «Al menos un alumno no aprobó». Dibujo de prueba.' }),
-      coincide: 'Coincide: la frase del profesor es falsa apenas hay un alumno que no aprobó, sean uno o varios.',
-      noCoincide: 'Revisemos: como con los focos, un «todos» cae con un solo caso. Es falsa si hay al menos un alumno que no aprobó.',
+      dibujo: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: '¿Quién basta para que sea falsa?' }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los que llegaron en bus llegaron tarde». Debajo: ¿quién basta para que sea falsa? Dibujo de prueba.' }),
+      revelar: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: 'La vuelve falsa:' }, { t: 'Rosa, que llegó en bus y temprano.', color: 'f', fuerte: true }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los que llegaron en bus llegaron tarde». Debajo: la vuelve falsa Rosa, que llegó en bus y temprano. Dibujo de prueba.' }),
+      coincide: 'Coincide: Rosa es de las que llegaron en bus y no llegó tarde. Con ella sola, la frase es falsa.',
+      noCoincide: 'Revisemos: la frase habla solo de los que llegaron en bus. Rosa llegó en bus y temprano: con ella sola, la frase es falsa.',
     },
     mira: {
       pieza: 'alg-logica',
@@ -2119,7 +2124,7 @@
         { estado: { corte: 1 }, texto: 'Ese solo foco hace falsa la frase «todos los focos están encendidos». Un caso que rompe un «todos» se llama contraejemplo, y con uno basta.' },
         { estado: { corte: 2 }, texto: 'Entonces, negar «todos están encendidos» es decir «al menos uno está apagado». No hace falta que los cinco estén apagados.', ecuacion: ['~[∀x ∈ ', A, ': ', P, '(x)] ≡ ∃x ∈ ', A, ': ~', P, '(x)'] },
         { estado: { corte: 3 }, texto: 'Al revés: «algún foco está encendido» solo es falsa si ninguno lo está. Negar «alguno cumple» es «ninguno cumple», o sea, «todos no cumplen».', ecuacion: ['~[∃x ∈ ', A, ': ', P, '(x)] ≡ ∀x ∈ ', A, ': ~', P, '(x)'] },
-        { estado: { corte: 3, final: true }, texto: 'Para probar un «para todo» hay que revisar todos los casos; para negarlo basta un contraejemplo. Para probar un «existe» basta mostrar un caso.' },
+        { estado: { corte: 3, final: true }, texto: 'Para probar un «para todo» hay que revisar todos los casos; para negarlo basta un contraejemplo, que tiene que ser de los elementos de los que habla la frase, como Rosa entre los que llegaron en bus. Para probar un «existe» basta mostrar un caso.' },
       ],
     },
     regla: {

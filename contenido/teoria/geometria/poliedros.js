@@ -197,9 +197,11 @@
   // «Mira»: la misma caja, ahora transparente; cada paso pinta lo que cuenta.
   const miraHex = (() => {
     const id = i => 'P' + i, tapa = HEX_C.caras.find(c => c.every(i => i >= 6)), fondo = HEX_C.caras.find(c => c.every(i => i < 6));
+    const vistas = new Set(alFrente({ tresD: TD, vista: VISTA, puntos: [] }, HEX, HEX_C.caras).flatMap(c => c.map((x, m) => `${x}-${c[(m + 1) % c.length]}`)));
     const d = solidoFig(HEX, 'La caja de base hexagonal vista por dentro: la tapa y el fondo en naranja, los 12 vértices en turquesa y las 18 aristas en violeta, también las de atrás.', { mas: {
       regiones: [{ puntos: tapa.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 1, hasta: 1 }, { puntos: fondo.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 1, hasta: 1 }],
-      segmentos: HEX_C.aristas.map(([a, b]) => ({ de: id(a), a: id(b), color: 'f', grosor: 'variable', desde: 3 })),
+      // Las aristas de atrás van en violeta con línea discontinua, como en el paso 1 (lector en frío, 10 dic).
+      segmentos: HEX_C.aristas.map(([a, b]) => ({ de: id(a), a: id(b), color: 'f', grosor: 'variable', desde: 3, discontinua: !vistas.has(`${a}-${b}`) && !vistas.has(`${b}-${a}`) || undefined })),
     } });
     d.puntos.forEach(q => { q.sinPunto = false; q.desde = 2; });
     return d;
@@ -275,7 +277,7 @@
     alternativas: ['8', '10', '16', '24', '12'],
     solucion: [{ texto: 'Se suman las tres cuentas con la base de n lados:', ecuacion: junto(['(n + 2) + 2n + 3n = 50', FL, '6n + 2 = 50', FL, 'n = 8']) },
       { texto: 'Con n = 8:', ecuacion: junto([dO('C'), ' = 8 + 2 = ', dO('10')]) },
-      { texto: '8 son los lados de la base; 16, los vértices; 24, las aristas. 12 sale de olvidar el 2 al despejar: 6n = 60, n = 10 y 10 + 2 = 12.' }],
+      { texto: '8 son los lados de la base; 16, los vértices; 24, las aristas. 12 sale de sumar el 2 al despejar, en vez de restarlo: con n = 10, las caras serían 10 + 2.' }],
     respuesta: [dO('10 caras')] });
   EJ1.push({ nivel: 3, titulo: 'Un prisma y una pirámide',
     enunciado: 'Un prisma y una pirámide tienen la misma base. Entre los dos suman 30 aristas. ¿Cuántos vértices tiene la pirámide?',
@@ -307,7 +309,7 @@
     respuesta: 'Un prisma de 15 vértices.' });
 
   // «Ahora tú» y «Así se resuelve» de la idea 1. Los objetos son macizos o cerrados: todas sus caras cuentan.
-  const OBJ_PRISMA = ['Un bloque de madera', 'Una vela', 'Un jabón artesanal', 'Una caja de regalo cerrada', 'Un frasco de vidrio macizo'];
+  const OBJ_PRISMA = ['Un bloque de madera', 'Una vela', 'Un jabón artesanal', 'Una caja de regalo cerrada', 'Un bloque de vidrio'];
   const OBJ_PIR = ['Un pisapapeles de vidrio', 'Un adorno de madera', 'Una vela', 'Un bloque de yeso'];
   const cuentaTxt = (tipo, n, e) => (tipo === 'prisma'
     ? { C: `2 + ${n}`, V: `${n} + ${n}`, A: `${n} + ${n} + ${n}` }
@@ -668,7 +670,8 @@
       { texto: '1800° olvida las bases; 2520° toma las 7 caras como cuadriláteros y 3780°, como pentágonos; 900° suma una base y una sola cara lateral.' }],
     respuesta: [dH('2880°')] });
   EJ2.push({ nivel: 3, titulo: 'Un cubo con puntas',
-    enunciado: 'Sobre cada cara de un cubo se pega una pirámide baja de base cuadrada, que la tapa entera. El sólido queda convexo. ¿Cuántas aristas tiene?',
+    figura: fig(solidoFig(SOLIDOS.cubo().concat([[1.75, 0, 0], [-1.75, 0, 0], [0, 1.75, 0], [0, -1.75, 0], [0, 0, 1.75], [0, 0, -1.75]]), 'Un cubo con una pirámide baja pegada sobre cada cara: cada cara del cubo queda cubierta por 4 triángulos que suben a una punta.', { opaco: true })),
+    enunciado: 'Sobre cada cara de un cubo se pega una pirámide baja de base cuadrada, que la cubre entera. El sólido queda convexo. ¿Cuántas aristas tiene?',
     datos: [D_EULER, D_LADOS, D_CVA],
     solucion: [{ texto: 'Las caras del cubo quedan tapadas. Afuera se ven 4 triángulos por cada una de las 6 pirámides: 24 caras triangulares.', ecuacion: junto(['24 · 3 = 72', FL, dF('A'), ' = 72 ÷ 2 = ', dF('36')]) },
       { texto: 'Se comprueba con Euler: los vértices son los 8 del cubo y las 6 puntas.', ecuacion: junto('24 + 14 = 36 + 2') }],
@@ -803,12 +806,29 @@
   // En el mundo (idea 2). FIFA, «The adidas Telstar begins ball chain»; Smithsonian (National Museum of American
   // History), «Soccer Ball»: 32 parches cosidos a mano, 12 pentágonos negros y 20 hexágonos blancos (comprobado con el
   // buscador el 10 dic 2026). El balón inflado es curvo: se habla de los parches planos, antes de inflarlo.
+  // El balón: un icosaedro truncado (12 pentágonos y 20 hexágonos); se ven solo los parches de adelante, con los
+  // pentágonos en tinta. Así no se pueden contar las costuras en el dibujo (lector en frío, 10 dic: no tenía figura).
+  const BALON = (() => {
+    const p = (1 + Math.sqrt(5)) / 2, e = 0.4, base = [[0, 1, 3 * p], [1, 2 + p, 2 * p], [p, 2, 2 * p + 1]], out = [];
+    for (const [x, y, z] of base) for (const sx of x ? [-1, 1] : [1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      const v = [sx * x, sy * y, sz * z];
+      for (const q of [[0, 1, 2], [1, 2, 0], [2, 0, 1]]) out.push(q.map(i => v[i] * e));
+    }
+    return out;
+  })();
+  const balonFig = (() => {
+    const TDB = { giro: -20, alza: 18 }, d = solidoFig(BALON, 'Un balón de 12 pentágonos y 20 hexágonos cosidos; solo se ven los parches de adelante.', { opaco: true, tresD: TDB });
+    const fr = alFrente(d, BALON, casco(BALON).caras);
+    d.regiones = fr.filter(c => c.length === 5).map(c => ({ puntos: c.map(i => 'P' + i), opacidad: 0.75 }));
+    return d;
+  })();
   const MUNDO_EULER = {
     hecho: 'El balón clásico se cose con 32 parches',
     parrafos: [
       'El balón blanco y negro que casi todos dibujan es el Telstar, que se usó en el Mundial de México 1970. Estaba hecho de 32 parches de cuero cosidos a mano: 12 pentágonos negros y 20 hexágonos blancos.',
       'Antes de inflarlo, cada parche es plano, como la cara de un poliedro. Cada costura une un lado de un parche con un lado de otro, igual que una arista junta dos caras. Por eso se puede saber cuántas costuras lleva el balón sin contarlas una por una.',
     ],
+    figura: fig(balonFig),
     pregunta: {
       texto: 'Si cada costura une un lado de un parche con un lado de otro, ¿cuántas costuras tiene ese balón?',
       opciones: [
@@ -933,15 +953,18 @@
       let p = [0, 0], dir = -90 + k * ins;
       const v = [p];
       for (let m = 0; m < n - 1; m++) { p = U.polar(p, L, dir); v.push(p); dir += 360 / n; }
-      regs.push({ puntos: v, color: 'o', opacidad: k % 2 ? 0.12 : 0.26 });
+      regs.push({ puntos: v, color: 'o', opacidad: 0.22, sinBorde: false }); // todas iguales y con borde: una más clara parecía un hueco (lector en frío)
     }
-    const suma = q * ins;
+    const suma = q * ins, hueco = 360 - suma, dirH = -90 + suma + hueco / 2;
+    // El hueco, rotulado en carmín (el color de los ángulos): adentro si cabe, afuera si es angosto.
+    const rotH = hueco >= 20 ? [Object.assign({ texto: 'hueco', color: 'h' }, (([x, y]) => ({ x, y }))(U.polar([0, 0], hueco >= 70 ? L * 0.8 : L * 1.25, dirH)))] : [];
     return {
       alt: alt || `${q} ${NOMP[n]} planos alrededor de un vértice: sus ángulos suman ${suma}°; ${suma < 360 ? `queda un hueco de ${360 - suma}° y se pueden doblar en punta` : suma === 360 ? 'no queda hueco: cubren la mesa y no forman punta' : 'se montan unos sobre otros: no caben'}.`,
       vista: { x: [-3.7, 3.7], y: [-3.7, 3.7] },
       puntos: [pt('O', [0, 0, 0], { color: 'i' }), pt('E0', U.polar([0, 0], L, -90), { sinPunto: true }), pt('E1', U.polar([0, 0], L, -90 + suma), { sinPunto: true })],
       regiones: regs,
       segmentos: [{ de: 'O', a: 'E0', color: 'h', grosor: 'variable' }, { de: 'O', a: 'E1', color: 'h', grosor: 'variable' }],
+      rotulos: rotH,
     };
   };
   const DOS = SOLIDOS.dosTetraedros();
@@ -963,7 +986,9 @@
       const [dx, dy] = lugar[k], des = [dx * Math.cos(g), dy / Math.cos(U.rad(TD.alza)), dx * Math.sin(g)];
       const P = SOLIDOS[SOL_REG[nom]]().map(p => p.map((x, i) => x * esc[nom] + des[i]));
       P.forEach((p, i) => d.puntos.push(pt(`${nom[0]}${i}`, p, { sinPunto: true })));
-      d.solidos.push({ caras: casco(P).caras.map(c => c.map(i => `${nom[0]}${i}`)) });
+      // El dodecaedro y el icosaedro, sin aristas de atrás: con ellas se veían enredados en el celular (lector en frío).
+      const cs = casco(P).caras, ver = /^(dodecaedro|icosaedro)$/.test(nom) ? alFrente({ tresD: TD, vista: VISTA, puntos: [] }, P, cs) : cs;
+      d.solidos.push({ caras: ver.map(c => c.map(i => `${nom[0]}${i}`)) });
       d.rotulos.push({ x: des[0], y: des[1] - 1.42 / Math.cos(U.rad(TD.alza)), z: des[2], texto: nom });
     });
     return d;
@@ -986,8 +1011,9 @@
     respuesta: [dH('300°')] });
   EJ3.push({ nivel: 1, titulo: 'Cuadrados de tres en tres',
     enunciado: 'Las caras de un poliedro regular son cuadrados, y en cada vértice se juntan 3. ¿Cuál de los cinco es?',
-    datos: [D_TABLA],
-    solucion: [{ texto: 'De los cinco poliedros regulares, solo uno tiene caras cuadradas: el hexaedro, que es el cubo. En cada esquina de un cubo se juntan 3 caras.' }],
+    datos: [D_NOMBRES],
+    solucion: [{ texto: 'Tres cuadrados por vértice es la esquina de una caja: cada vértice de un cubo junta 3 caras cuadradas. El sólido es el cubo.' },
+      { texto: 'El cubo tiene 6 caras, y el regular de 6 caras se llama hexaedro.' }],
     respuesta: 'El hexaedro regular, o cubo.' });
   EJ3.push({ nivel: 1, titulo: 'Un vértice del dodecaedro',
     enunciado: 'En cada vértice de un dodecaedro regular se juntan 3 pentágonos regulares. ¿Cuánto suman los ángulos que se juntan en un vértice?',
@@ -1196,7 +1222,7 @@
       'Visto con un microscopio electrónico, el adenovirus, uno de los virus que causan resfríos, no es una bolita: su cáscara es un icosaedro regular. Está armada con piezas de proteína que se repiten muchas veces.',
       'La cáscara usa dos clases de piezas: las más comunes cubren las caras y las otras, llamadas pentones, van una en cada vértice. De cada pentón sale una fibra delgada, que el virus usa para engancharse a una célula.',
     ],
-    figura: fig(solidoFig(SOLIDOS.icosaedro(), 'Un icosaedro regular, la forma de la cáscara del adenovirus.', { opaco: true })),
+    figura: fig(solidoFig(SOLIDOS.icosaedro(), 'Un icosaedro regular, la forma de la cáscara del adenovirus.', { opaco: true, tresD: { giro: -12, alza: 18 } })),
     pregunta: {
       texto: 'Si hay un pentón en cada vértice del icosaedro, ¿cuántos pentones tiene la cáscara de un adenovirus?',
       opciones: [
@@ -1306,7 +1332,7 @@
   // rótulo de cada trazo (o nada). Auditoría (10 dic): la diagonal del cubo iba de P1 a P6 y, con esta vista, pasaba casi
   // por un vértice del frente; parecía dos diagonales de cara. De P3 a P4 ningún vértice le queda cerca
   // (poliedros.test.js).
-  const GIRO_TET = 80, A_ROT = [-1.3, 0, 1.3], D_ROT = [0.1, -0.75, 0.1], DD_ROT = [0.55, 0.35, 0.35];
+  const GIRO_TET = 80, A_ROT = [-1.3, 0, 1.3], D_ROT = [0.1, -0.75, 0.1], DD_ROT = [0.05, 0.1, 0.75];
   function cuboMed(alt, o = {}) {
     const k = o.k || 1, P = CUBO.map(p => p.map(x => x * k)), seg = [], rot = [];
     const R = (p, texto, color, desde, ancla) => rot.push({ x: p[0] * k, y: p[1] * k, z: p[2] * k, texto, color, desde, ancla });
@@ -1352,7 +1378,7 @@
     const kc = 0.85, kt = 0.8, xc = -1.85, xt = 1.9;
     const c = cuboMed('', { a: 'a', d: 'd', D: 'D' }), t = tetraMed('', { a: 'a', h: 'h' });
     const d = { alt: 'A la izquierda, un cubo con una arista a, la diagonal de una cara d y la diagonal del cubo D. A la derecha, un tetraedro regular de arista a con su altura h.',
-      vista: { x: [-3.6, 3.6], y: [-1.9, 1.9] }, puntos: [], solidos: [], segmentos: [], rotulos: [] };
+      tresD: TD, vista: { x: [-3.6, 3.6], y: [-1.9, 1.9] }, puntos: [], solidos: [], segmentos: [], rotulos: [] };
     for (const [f0, pre, k, dx] of [[c, 'K', kc, xc], [t, 'T', kt, xt]]) {
       f0.puntos.forEach(q => { const [x, y, z] = mover([[q.x, q.y, q.z]], dx, k)[0]; d.puntos.push(Object.assign({}, q, { id: pre + q.id, x, y, z })); });
       f0.solidos.forEach(s => d.solidos.push({ caras: s.caras.map(ca => ca.map(i => pre + i)) }));
@@ -1406,11 +1432,11 @@
     enunciado: 'Una caja con forma de cubo mide 12 cm de arista por dentro. ¿Cabe en ella, sin doblarse, un pincel de 20 cm?',
     datos: [D_CUBO4, D_RAICES],
     solucion: [{ texto: 'El lugar más largo de la caja es la diagonal del cubo:', ecuacion: junto([dF('D'), ' = ', dO('12'), '√3 ≈ 12 · 1,73 ≈ ', dF('20,8 cm')]) },
-      { texto: 'Como 20,8 cm es más que 20 cm, el pincel cabe de un vértice al vértice opuesto. Sobre el fondo no cabría: su diagonal mide unos 16,9 cm.' }],
+      { texto: 'Como 20,8 cm es más que 20 cm, el pincel cabe de un vértice al vértice opuesto. Sobre el fondo no cabría: su diagonal mide unos 17 cm.' }],
     respuesta: 'Sí: la diagonal del cubo mide unos 20,8 cm.' });
   EJ4.push({ nivel: 2, titulo: 'Una diagonal sin raíz',
     enunciado: 'La diagonal de una cara de un cubo mide 8 cm. ¿Cuánto mide la diagonal del cubo?',
-    datos: [D_CUBO4, 'Para quitar la raíz de un denominador: 8/√2 = 8√2/2.'],
+    datos: [D_CUBO4, 'Para quitar la raíz de un denominador se multiplican el numerador y el denominador por esa raíz: √2 · √2 = 2.'],
     solucion: [{ texto: 'Primero la arista:', ecuacion: junto(['a√2 = 8', FL, dO('a'), ' = ', { frac: ['8', '√2'] }, ' = ', { frac: ['8√2', '2'] }, ' = 4√2 cm']) },
       { texto: 'Después la diagonal del cubo; las dos raíces se multiplican entre sí:', ecuacion: junto([dF('D'), ' = 4√2 · √3 = ', dF('4√6 cm')]) }],
     respuesta: [dF('4√6 cm'), ', unos 9,8 cm'] });
@@ -1449,8 +1475,9 @@
     respuesta: [dF('2√3 cm'), ', unos 3,46 cm'] });
   EJ4.push({ nivel: 3, titulo: 'Entre dos caras vecinas',
     enunciado: 'En un cubo de 6 cm de arista, ¿qué distancia hay entre los centros de dos caras vecinas?',
-    datos: [D_PIT, 'El centro de una cara cuadrada está a media arista de cada uno de sus lados.'],
-    solucion: [{ texto: 'Desde el punto medio de la arista que comparten las dos caras, cada centro está a 3 cm, y esos dos tramos forman un ángulo recto.', ecuacion: junto(['3² + 3² = 18', FL, '√18 = ', dF('3√2 cm')]) }],
+    figura: fig(centrosFig),
+    datos: [D_PIT, 'El centro de una cara cuadrada está a media arista de cada uno de sus lados.', 'Dos caras vecinas de un cubo son perpendiculares.'],
+    solucion: [{ texto: 'Desde el punto medio de la arista que comparten las dos caras, cada centro está a 3 cm. Como las caras son perpendiculares, esos dos tramos forman un ángulo recto.', ecuacion: junto(['3² + 3² = 18', FL, '√18 = ', dF('3√2 cm')]) }],
     respuesta: [dF('3√2 cm'), ', unos 4,24 cm'] });
   EJ4.push({ nivel: 3, titulo: 'Un tetraedro dentro del cubo',
     enunciado: 'Cuatro vértices de un cubo de 3 cm de arista, tomados salteados, son los vértices de un tetraedro regular. ¿Cuánto mide la altura de ese tetraedro?',
@@ -1465,7 +1492,7 @@
   // varilla más larga que cabe (examen) y la distancia al centro.
   const cm = t => `${t} cm`;
   function casoDiag4(r) {
-    const a = r.de([3, 5, 7, 8, 9, 11, 13, 15]), e = r.de(['d', 'D']), obj = r.de(['Una caja', 'Un dado', 'Una pecera', 'Un bloque de madera']);
+    const a = r.de([3, 5, 7, 8, 9, 11, 13, 15]), e = r.de(['d', 'D']), obj = r.de(['Una caja', 'Un dado', 'Una caja de cartón', 'Un bloque de madera']);
     const malos = e === 'D' ? [
       { id: 'cara', valor: a * R2, texto: cm(rz(a, 2)), error: 'GE-POLI9', siFuera: `${rz(a, 2)} cm es la diagonal de una cara. La del cubo cruza por dentro, de un vértice al opuesto, y es más larga.` },
       { id: 'suma', valor: 2 * a, texto: cm(2 * a), error: 'GE11', siFuera: `Sumaste dos aristas: ${a} + ${a} = ${2 * a}. Una diagonal es una hipotenusa: se suman los cuadrados, no los lados.` },
@@ -1563,7 +1590,7 @@
   function resuelveMed(s) {
     const r = azar(s + 900);
     if (s % 2 === 0) {
-      const a = [5, 7, 9, 11, 3, 13][(s / 2) % 6], obj = r.de(['Una caja de regalo', 'Un florero de vidrio', 'Una pecera']);
+      const a = [5, 7, 9, 11, 3, 13][(s / 2) % 6], obj = r.de(['Una caja de regalo', 'Un cubo de madera', 'Una caja de cartón']);
       return {
         enunciado: `${obj} tiene forma de cubo de ${a} cm de arista. Sin usar la fórmula, halla la diagonal del cubo.`,
         datos: [D_PIT],
@@ -1628,7 +1655,7 @@
     lee: {
       tarjetas: [
         { titulo: 'Una caja y una varilla', texto: 'En una caja con forma de cubo, todas las aristas miden lo mismo. Una varilla recta apoyada en el fondo, de una esquina a la esquina opuesta, queda sobre la diagonal de esa cara.',
-          pieza: GF, dibujo: fig(cuboMed('Una caja con forma de cubo; una varilla va por el fondo, de una esquina a la esquina opuesta.', { d: '' })) },
+          pieza: GF, dibujo: fig(cuboMed('Una caja con forma de cubo; una varilla va por el fondo, de una esquina a la esquina opuesta.', { d: 'varilla' })) },
         { titulo: 'Un triángulo rectángulo', texto: 'La diagonal parte la cara cuadrada en dos triángulos rectángulos. Los catetos son dos aristas y la diagonal es la hipotenusa: ahí vale el teorema de Pitágoras.', ecuacion: junto('hipotenusa² = cateto² + cateto²') },
         { titulo: 'Qué mirar al jugar', texto: 'Vas a cambiar la arista de la caja. Mira cuánto mide la varilla y compárala con la arista: fíjate en cuántas veces cabe la arista en la varilla.' },
       ],
