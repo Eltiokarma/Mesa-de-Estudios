@@ -48,7 +48,7 @@ const EXPLICITOS = {
   },
   'cocientes#15': e => { assert.ok(equivalentes('(cos x − cos 3x) / (sen 3x − sen x)', 'tan 2x')); assert.equal(e.alternativas[1], '2'); return 1; },
   'cadena-flechas#9': e => { const v = 8 * [30, 60, 90, 120, 150].reduce((t, g) => t + S(g), 0); assert.ok(Math.abs(v - 29.9) < 0.05, `${v}`); assert.ok(Math.abs(8 * 0.9659 / 0.2588 - 29.86) < 0.01); assert.match(plano(e.respuesta), /29,9 m/); return null; },
-  'cadena-flechas#14': e => { const b = 5 + 11 * 10; assert.equal(b, 115); assert.equal((5 + b) / 2, 60); assert.equal(e.alternativas[2], 'β = 115°; medio, 60°'); return 2; },
+  'cadena-flechas#14': e => { const b = 5 + 11 * 10; assert.equal(b, 115); assert.equal((5 + b) / 2, 60); assert.equal(e.alternativas[2], 'u = 115°; medio, 60°'); return 2; },
   'cadena-flechas#15': e => { // E = (sen 10° + sen 30° + sen 50°)² + (cos 10° + cos 30° + cos 50°)², dicho en palabras
     assert.match(plano(e.enunciado), /sen 10° \+ sen 30° \+ sen 50°.*cos 10° \+ cos 30° \+ cos 50°/);
     const v = (S(10) + S(30) + S(50)) ** 2 + (C(10) + C(30) + C(50)) ** 2, k = e.alternativas.map((t, i) => (cerca(valor(t), v, 1e-9) ? i : -1)).filter(i => i >= 0);

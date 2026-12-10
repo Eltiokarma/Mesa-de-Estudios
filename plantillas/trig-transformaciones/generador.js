@@ -428,9 +428,9 @@
   }
   const angulos = (a, r, n) => Array.from({ length: n }, (_, k) => a + k * r);
   const D5 = {
-    su: 'sen α + sen(α + r) + … + sen β = sen(nr/2) / sen(r/2) · sen((α + β)/2).',
-    cu: 'cos α + cos(α + r) + … + cos β = sen(nr/2) / sen(r/2) · cos((α + β)/2).',
-    n: 'n = (β − α)/r + 1: el número de términos, con paso r.',
+    su: 'sen α + sen(α + r) + … + sen u = sen(nr/2) / sen(r/2) · sen((α + u)/2).',
+    cu: 'cos α + cos(α + r) + … + cos u = sen(nr/2) / sen(r/2) · cos((α + u)/2).',
+    n: 'n = (u − α)/r + 1: el número de términos, con paso r.',
     med: 'El ángulo medio es la semisuma del primero y el último.',
     doble: 'sen 2x = 2 sen x cos x.',
   };
