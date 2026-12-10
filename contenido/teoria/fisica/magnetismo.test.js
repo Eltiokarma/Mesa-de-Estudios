@@ -78,8 +78,8 @@ const ALTERNATIVAS = {
     [12 - 3, 3, 6, 12 / 3, 2 * 12 / (6 - 2) + 12],                                                  // al otro, bien, medio, tercio, opuestas
     [30 + 40, 40 - 30, 35, 50, K * 6 / 0.05 * 1e6],
     [50 - 25, 50 + 25, 50, 37.5, 0],
-    [8e-6 * 10 / K, 8e-6 * 0.001 / K, 2 * 0.1 * 8e-6 / MU, 0.1 * 8e-6 / MU, 8e-6 * 0.1 / K],
-    [0.05 * 24e-6 / MU, 12, 6, 5 * 24e-6 / K, 2 * 0.05 * 24e-6 / MU],
+    [8e-6 * 10 / K, 8e-6 * 0.001 / K, 8e-6 * 0.1 ** 2 / K, 0.1 * 8e-6 / MU, 8e-6 * 0.1 / K],        // cm, 0,001 m, d², sin 2π, bien
+    [0.05 * 24e-6 / MU, 12, 6, 5 * 24e-6 / K, 24e-6 * 0.05 ** 2 / K],                              // sin 2π, doble, bien, cm, d²
   ],
   'espira-solenoide': [
     [10 / 2, 10, 2 * (2 * Math.PI * 0.1 * 2 * Math.PI * 1e-5 / MU), 2 * (2 * 0.2 * 2 * Math.PI * 1e-5 / MU), 20],
@@ -169,8 +169,8 @@ function rehecho(id, a) {
       const [D, I1, I2] = n, B1 = K * I1 / (D / 200) * 1e6, B2 = K * I2 / (D / 200) * 1e6, op = /opuestos/.test(q);
       return de(['c', 'alreves', 'distancia', 'uno'], [op ? B1 + B2 : Math.abs(B1 - B2), op ? Math.abs(B1 - B2) : B1 + B2, (op ? B1 + B2 : Math.abs(B1 - B2)) / 2, Math.max(B1, B2)]);
     }
-    if (/Qué corriente/.test(q)) { const [d, B] = n, b = B * 1e-6; return de(['c', 'cm', 'espira', 'sin2pi'], [b * (d / 100) / K, b * d / K, 2 * (d / 100) * b / MU, (d / 100) * b / MU]); }
-    const [I, d] = n; return de(['c', 'cm', 'sin2pi', 'espira'], [K * I / (d / 100) * 1e6, K * I / d * 1e6, MU * I / (d / 100) * 1e6, MU * I / (2 * d / 100) * 1e6]);
+    if (/Qué corriente/.test(q)) { const [d, B] = n, b = B * 1e-6; return de(['c', 'cm', 'cuadrado', 'sin2pi'], [b * (d / 100) / K, b * d / K, b * (d / 100) ** 2 / K, (d / 100) * b / MU]); }
+    const [I, d] = n; return de(['c', 'cm', 'sin2pi', 'cuadrado'], [K * I / (d / 100) * 1e6, K * I / d * 1e6, MU * I / (d / 100) * 1e6, K * I / (d / 100) ** 2 * 1e6]);
   }
   if (id === 'espira-solenoide') {
     if (/Qué corriente/.test(q)) { const [N, l, B] = n, b = B * 1e-3; return de(['c', 'total', 'cm', 'invertida'], [b / (MU * N / (l / 100)), b / (MU * N), b / (MU * N / l), MU * N / (l / 100) / b]); }
@@ -379,4 +379,14 @@ test('el glosario define «tesla» (Inducción electromagnética manda a verlo d
   assert.equal(new Set(t).size, t.length);
   const ind = require('./induccion-electromagnetica.js');
   assert.ok(ind.glosario.some(g => (g.ver || []).includes('tesla')));
+});
+
+// Auditoría (10 dic, punto 9 del contrato): la idea del cable no nombra la espira, que se presenta en la idea siguiente
+// (ni en Datos ni en las alternativas de sus ejemplos y de «Ahora tú»).
+test('la idea del cable recto no usa la espira antes de presentarla', () => {
+  const i = def.ideas.find(x => x.id === 'oersted');
+  const textos = [...i.ejemplos.map(e => plano([e.enunciado, e.datos, e.solucion, e.respuesta])),
+    ...Array.from({ length: 60 }, (_, s) => { const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
+      return plano([a.pregunta, a.datos, a.opciones.map(o => [o.texto, o.siFuera]), a.solucion, r.enunciado, r.datos, r.pasos.map(x => [x.texto, x.ecuacion])]); })];
+  for (const t of textos) assert.ok(!/espira/i.test(t), `nombra la espira: ${t.slice(0, 120)}`);
 });

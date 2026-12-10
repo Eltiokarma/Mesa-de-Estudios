@@ -604,14 +604,14 @@
   });
   const seVe = min => (88 - min) / (82 - min);
   const JUEGO_2 = {
-    consigna: 'La cooperativa pegó este gráfico en su mural. Cambia el número desde el que sale el eje y compara las dos barras.',
+    consigna: 'La cooperativa pegó este gráfico en su mural. Lee qué cuenta cada barra; después, cambia el número desde el que sale el eje y compara las dos barras.',
     mision: { texto: 'Haz que la barra de Juliaca mida cuatro veces el largo de la de Puno.', logrado: val => Math.abs(seVe(val.min) - 4) < 1e-9,
       bien: 'Con el eje desde 80 t, se ve cuatro veces más larga. Los números no cambiaron.' },
     voz: 'Mira el largo, y después el número escrito.',
     leyenda: [{ s: cubre('turquesa'), t: 'barras que salen de cero' }, { s: prop('naranja'), t: 'barras con el eje cortado' }, { s: 't', t: 'toneladas' }],
     controles: [{ id: 'min', etiqueta: 'El eje sale de', opciones: [0, 60, 80].map(v => ({ valor: v, texto: `${v} t` })), inicio: 0 }],
     dibujo: val => ({ datos: figDoc(quinua(val.min)), estado: marcar(['sb1', 'sb2'], val.min > 0 ? 'o' : 'i') }),
-    lectura: val => ['Largo: ', (val.min > 0 ? prop : cubre)(`${f(seVe(val.min), seVe(val.min) % 1 ? 2 : 0)} veces`), ' el de Puno. Números: ', cubre('88 t y 82 t')],
+    lectura: val => ['Cada barra cuenta toneladas vendidas. Largo: ', (val.min > 0 ? prop : cubre)(`${f(seVe(val.min), seVe(val.min) % 1 ? 2 : 0)} veces`), ' el de Puno. Números: ', cubre('88 t y 82 t')],
     minimo: 3,
   };
 
@@ -732,7 +732,7 @@
     [Q(D('Peso de las truchas', ['mural', 'Criadero de Chucuito', 'la asociación de criadores', 'los socios'], {
       barras: { t: 'Peso de una trucha, en gramos (g)', items: [['Poza 1', 410], ['Poza 2', 430]], max: 440, min: 400, nota: 'Datos de un caso ficticio.' },
     }), null, 'Las truchas de la poza 2 pesan 20 g más.', 'el eje sale de 400, así que se comparan los números: 430 g contra 410 g.', [
-      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'el eje sale de 400 g, y los números dicen 430 g y 410 g.'],
+      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'el eje sale de 400 g, y los números dicen 430 g y 410 g: solo 20 g de diferencia.'],
     ]), 'asp'],
     [Q(D('Alumnos con bicicleta', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
       barras: { t: 'Van al colegio en bicicleta (% de cada grado)', u: ' %', items: [['3.º', 10], ['4.º', 25], ['5.º', 20]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
@@ -842,6 +842,24 @@
       'En 1786, el escocés William Playfair publicó en Londres un atlas sin mapas: traía más de cuarenta gráficos sobre el comercio de Inglaterra. Casi todos eran líneas que subían y bajaban con el paso de los años.',
       'De Escocia solo consiguió los datos de un año, y con un solo año no hay línea que trazar. Entonces dibujó diecisiete lugares, uno debajo del otro, y para cada lugar dos barras: una con lo que Escocia le vendió y otra con lo que le compró. Es el gráfico de barras más antiguo que se conoce.',
     ],
+    figura: {
+      // Esquema de prueba (no es la lámina original ni sus cifras): cómo se arma un gráfico con dos barras por lugar.
+      svg: `<svg viewBox="0 0 320 196" width="320" height="196" xmlns="http://www.w3.org/2000/svg" data-prueba="1" font-family="inherit">
+  <text x="160" y="18" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">Esquema, no es el gráfico original</text>
+  <g font-size="14" fill="currentColor">
+    <text x="12" y="56">Lugar 1</text><text x="12" y="104">Lugar 2</text><text x="12" y="152">Lugar 3</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.55">
+    <rect x="80" y="38" width="170" height="14" rx="3"/><rect x="80" y="86" width="90" height="14" rx="3"/><rect x="80" y="134" width="130" height="14" rx="3"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="80" y="55" width="110" height="14" rx="3"/><rect x="80" y="103" width="150" height="14" rx="3"/><rect x="80" y="151" width="60" height="14" rx="3"/>
+  </g>
+  <rect x="40" y="178" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.55"/><text x="68" y="189" font-size="13" fill="currentColor">lo vendido</text>
+  <rect x="170" y="178" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><text x="198" y="189" font-size="13" fill="currentColor">lo comprado</text>
+</svg>`,
+      alt: 'Esquema de un gráfico como el de Playfair: tres lugares, uno debajo del otro, y en cada lugar una barra rellena para lo vendido y una barra hueca para lo comprado.',
+    },
     pregunta: {
       texto: 'En ese gráfico, cada lugar tiene dos barras. ¿Qué hay que leer antes de comparar la barra de un lugar con la de otro?',
       opciones: [
@@ -866,7 +884,7 @@
         { titulo: 'El gráfico de la cooperativa', texto: 'La cooperativa de Cabana pegó este gráfico en su mural, para contar a los socios cuánta quinua vendió en dos ferias. Cada barra es una feria, y su largo quiere mostrar cuánto se vendió.',
           pieza: 'rv-soporte', dibujo: JUEGO_2.dibujo({ min: 0 }) },
         { titulo: 'La clave para leerlo', texto: 'Un gráfico de barras trae una clave: el título dice qué se cuenta, la unidad dice en qué se mide, y el eje, la línea con números que va debajo, dice desde qué número salen las barras.' },
-        { titulo: 'Qué mirar al jugar', texto: 'Con el control, cambia el número desde el que sale el eje. Mira qué pasa con el largo de las barras y qué pasa con los números escritos al final de cada una.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Primero lee el título y la unidad: qué cuenta cada barra. Después, con el control, cambia el número desde el que sale el eje. Mira qué pasa con el largo de las barras y qué pasa con los números escritos al final de cada una.' },
       ],
     },
     actividad: 'Cambiar el número desde el que sale el eje de un gráfico y comparar sus barras.',
@@ -907,7 +925,7 @@
   // Aquí ninguna trampa pone una causa entre dos hechos: eso se estrena en la Predice de la idea 4.
   const I3 = {
     id: 'texto-y-grafico', preg: 'Según el documento, ¿qué se puede afirmar?', juzga: '¿esta lectura es correcta? ¿Por qué?', etq: 'Lectura',
-    si: 'lo dice la parte que se pide', vozAhora: 'Otro texto mixto. ¿Qué parte trae ese dato?',
+    si: 'es lo que sostiene el documento', vozAhora: 'Otro texto mixto. ¿Qué parte trae ese dato?',
     pide: 'Piden un dato de un texto mixto: hay que ver qué parte lo trae, el párrafo o la figura, y si la pregunta limita la respuesta a una sola.',
     reglaCorta: 'El párrafo cuenta hechos y la tabla o el gráfico da las cifras. La respuesta sale de la parte que trae el dato; «según el gráfico» pide solo el gráfico.',
     datos: ['Texto mixto: un párrafo y una tabla o un gráfico que se leen juntos.', '«Según el gráfico» o «según la tabla»: vale solo lo que esa figura muestra.', '«Según el párrafo»: vale solo lo que dicen sus oraciones.'],
@@ -1195,6 +1213,26 @@
       'Cuando se acerca una helada, una nevada o una lluvia fuerte, el SENAMHI, el servicio que estudia el tiempo en el Perú, publica un aviso. Cada aviso trae un mapa pintado por zonas y un texto corto.',
       'El mapa dice dónde y qué tan grave: amarillo es un peligro común en la zona; naranja, un fenómeno peligroso; rojo, uno de gran magnitud. El texto dice lo que un color no puede pintar: qué fenómeno es y entre qué fechas se espera.',
     ],
+    figura: {
+      // Esquema de prueba (no es un aviso real): el mapa pinta zonas y el texto da el fenómeno y las fechas.
+      svg: `<svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" data-prueba="1" font-family="inherit">
+  <text x="160" y="18" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">Esquema de un aviso, no es uno real</text>
+  <rect x="12" y="30" width="140" height="160" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M12 110 H152" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="13" y="111" width="138" height="78" rx="7" fill="var(--c-o)" fill-opacity="0.35"/>
+  <text x="82" y="66" font-size="13" fill="currentColor" text-anchor="middle">otra zona:</text>
+  <text x="82" y="84" font-size="13" fill="currentColor" text-anchor="middle">amarillo</text>
+  <text x="82" y="146" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Puno:</text>
+  <text x="82" y="164" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">naranja</text>
+  <rect x="166" y="30" width="142" height="160" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g font-size="13" fill="currentColor">
+    <text x="178" y="54" font-weight="700">Texto del aviso</text>
+    <text x="178" y="82">Helada en la</text><text x="178" y="100">sierra sur.</text>
+    <text x="178" y="128">Del 14 al 16</text><text x="178" y="146">de julio.</text>
+  </g>
+</svg>`,
+      alt: 'Esquema de un aviso: a la izquierda, un mapa con una zona en amarillo y Puno en naranja; a la derecha, el texto del aviso: «Helada en la sierra sur. Del 14 al 16 de julio».',
+    },
     pregunta: {
       texto: 'El mapa de un aviso pinta Puno de naranja. ¿Qué tienes que leer en el texto para saber cuándo abrigarte?',
       opciones: [
@@ -1260,7 +1298,7 @@
   // que vendrá; choca lo que dice lo contrario de un dato. A veces lo que se sostiene es que los datos no alcanzan.
   const I4 = {
     id: 'conclusion', preg: '¿Qué conclusión se sostiene con los datos?', juzga: '¿esta conclusión se sostiene con los datos? ¿Por qué?', etq: 'Conclusión',
-    si: 'se sostiene con los datos', vozAhora: 'Otros datos. ¿Qué se midió, y a quiénes?',
+    si: 'es lo que los datos permiten decir', vozAhora: 'Otros datos. ¿Qué se midió, y a quiénes?',
     pide: 'Piden la conclusión que los datos sostienen: la que no agrega una causa, no pasa del grupo medido a todos y no habla de lo que nadie midió.',
     reglaCorta: 'Se sostiene lo que los datos muestran, tal como se midió. Va más lejos lo que agrega una causa, pasa del grupo medido a todos o anuncia lo que vendrá.',
     datos: ['Se sostiene: los datos lo muestran tal como está dicho.', 'Va más lejos: agrega una causa, pasa del grupo medido a todos o habla de lo que no se midió.', 'Choca: dice lo contrario de un dato.'],

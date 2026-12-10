@@ -686,20 +686,20 @@
       respuesta: [neg('A'), ', ', pB('25 μT')] },
     { nivel: 3, titulo: 'La corriente desconocida',
       enunciado: ['A 10 cm de un cable recto y largo, un sensor mide un campo de 8 μT. Sin contar el campo de la Tierra, ¿qué corriente lleva el cable?'],
-      alternativas: ['400 A', '0,04 A', 'unos 1,27 A', 'unos 0,64 A', '4 A'],
-      datos: [D.cable, D.espira, D.mu, D.uT, D.cm],
+      alternativas: ['400 A', '0,04 A', '0,4 A', 'unos 0,64 A', '4 A'],
+      datos: [D.cable, D.mu, D.uT, D.cm],
       solucion: [
         { texto: 'Es un cable recto: se despeja la corriente de su fórmula, con 0,1 m y 8 × 10⁻⁶ T.', ecuacion: ['I = ', frac(['2π · 0,1 · 8 × ', pot(-6)], ['4π × ', pot(-7)]), ' = ', neg('4 A')] },
-        { texto: '400 A deja la distancia en centímetros; 0,04 A la toma como 0,001 m; unos 1,27 A usa la fórmula de la espira; unos 0,64 A olvida el 2π.' },
+        { texto: '400 A deja la distancia en centímetros; 0,04 A la toma como 0,001 m; 0,4 A pone la distancia al cuadrado; unos 0,64 A olvida el 2π.' },
       ],
       respuesta: [neg('E'), ', 4 A'] },
     { nivel: 3, titulo: 'La brújula bajo el cable',
       enunciado: ['Un cable horizontal va de sur a norte, 5 cm por encima de una brújula. Allí el campo de la Tierra mide 24 μT hacia el norte. Al conectar el cable, la aguja gira 45°. ¿Qué corriente pasa?'],
-      alternativas: ['unos 0,95 A', '12 A', '6 A', '600 A', 'unos 1,91 A'],
+      alternativas: ['unos 0,95 A', '12 A', '6 A', '600 A', '0,3 A'],
       datos: [D.cable, D.mu, D.aguja, 'tan 45° = 1', D.uT],
       solucion: [
         { texto: 'Bajo el cable, su campo es horizontal y va de costado: en ángulo recto con el de la Tierra. Si la aguja gira 45°, los dos miden lo mismo: 24 μT.', ecuacion: ['I = ', frac(['2π · 0,05 · 2,4 × ', pot(-5)], ['4π × ', pot(-7)]), ' = ', neg('6 A')] },
-        { texto: 'Unos 0,95 A olvida el 2π; 12 A duplica el campo; 600 A deja los 5 cm sin pasar a metros; unos 1,91 A usa la fórmula de la espira.' },
+        { texto: 'Unos 0,95 A olvida el 2π; 12 A duplica el campo; 600 A deja los 5 cm sin pasar a metros; 0,3 A pone la distancia al cuadrado.' },
       ],
       respuesta: [neg('C'), ', 6 A'] },
   ];
@@ -709,13 +709,13 @@
   function casoCable(tipo, r, resuelto) {
     if (tipo === 0) return elegir(() => {
       const I = r.de(resuelto ? [4, 8] : [3, 6, 9, 12, 15]), d = r.de(resuelto ? [5, 10] : [2, 3, 4, 6, 12]);
-      const m = M.campoHilo(I, d / 100), bien = m.B * 1e6, err = [M.campoHilo(I, d).B * 1e6, m.errores.sinDosPi * 1e6, m.errores.comoEspira * 1e6];
+      const m = M.campoHilo(I, d / 100), bien = m.B * 1e6, err = [M.campoHilo(I, d).B * 1e6, m.errores.sinDosPi * 1e6, 2e-7 * I / (d / 100) ** 2 * 1e6];
       if (I === 5 && d === 2) return null;                                       // el del primer ejemplo
       return exacto(bien, 1) && lejos(bien, uT, ...err) && { tipo, I, d, bien, err };
     });
     if (tipo === 1) return elegir(() => {
       const I = r.de(resuelto ? [5, 8] : [2, 3, 6, 9, 15]), d = r.de(resuelto ? [4, 10] : [2, 3, 5, 6]);
-      const B = bCable(I, d), amp = v => `${f(v, 2)} A`, err = [I * 100, I / Math.PI, I / (2 * Math.PI)];
+      const B = bCable(I, d), amp = v => `${f(v, 2)} A`, err = [I * 100, I * d / 100, I / (2 * Math.PI)];
       return exacto(B, 0) && lejos(I, amp, ...err) && { tipo, I, d, B, bien: I, err };
     });
     return elegir(() => {
@@ -889,11 +889,11 @@
         if (q.tipo === 0) {
           return {
             pregunta: [`Un cable recto y largo lleva ${f(q.I)} A. ¿Cuánto mide su campo magnético a ${f(q.d)} cm de él?`],
-            datos: [D.cable, D.espira, D.mu, D.cm, D.uT],
+            datos: [D.cable, D.mu, D.cm, D.uT],
             opciones: opciones(q.bien, [
               { id: 'cm', valor: q.err[0], error: 'MG-UNID', siFuera: t => `Usar la fórmula del cable está bien, pero la distancia va en metros: ${f(q.d)} cm son ${f(q.d / 100, 2)} m. Con centímetros sale ${t}.` },
               { id: 'sin2pi', valor: q.err[1], error: 'MG-2PI', siFuera: t => `Multiplicar μ₀ por la corriente y dividir entre la distancia está bien, pero falta el 2π de abajo. Sin él sale ${t}.` },
-              { id: 'espira', valor: q.err[2], error: 'MG-ESPIRA', siFuera: t => `Pasar a metros está bien, pero μ₀ · I entre 2 por la distancia es la fórmula de la espira, no la del cable recto. Con ella sale ${t}.` },
+              { id: 'cuadrado', valor: q.err[2], error: 'MG-D2', siFuera: t => `Pasar a metros está bien, pero el campo del cable se divide entre la distancia, no entre su cuadrado. Con el cuadrado sale ${t}.` },
             ], uT),
             solucion: { texto: `Con ${f(q.d / 100, 2)} m:`, ecuacion: [BB, ' = ', frac(['4π × ', pot(-7), ` · ${f(q.I)}`], `2π · ${f(q.d / 100, 2)}`), ' = ', pB(uT(q.bien))] },
           };
@@ -902,10 +902,10 @@
           const amp = v => `${f(v, 2)} A`;
           return {
             pregunta: [`A ${f(q.d)} cm de un cable recto y largo, su campo mide ${f(q.B)} μT. ¿Qué corriente lleva el cable?`],
-            datos: [D.cable, D.espira, D.mu, D.cm, D.uT],
+            datos: [D.cable, D.mu, D.cm, D.uT],
             opciones: opciones(q.bien, [
               { id: 'cm', valor: q.err[0], error: 'MG-UNID', siFuera: t => `Despejar la corriente está bien, pero la distancia va en metros: ${f(q.d)} cm son ${f(q.d / 100, 2)} m. Con centímetros sale ${t}.` },
-              { id: 'espira', valor: q.err[1], error: 'MG-ESPIRA', siFuera: t => `Despejar la corriente está bien, pero de la fórmula del cable recto, que lleva 2π abajo. Con la de la espira sale ${t}.` },
+              { id: 'cuadrado', valor: q.err[1], error: 'MG-D2', siFuera: t => `Despejar la corriente está bien, pero la distancia va sola, no al cuadrado. Con el cuadrado sale ${t}.` },
               { id: 'sin2pi', valor: q.err[2], error: 'MG-2PI', siFuera: t => `Pasar todo al SI está bien, pero al despejar, el 2π pasa multiplicando. Sin él sale ${t}.` },
             ], amp),
             solucion: { texto: `Con ${f(q.d / 100, 2)} m y ${sci(q.B * 1e-6)} T:`, ecuacion: ['I = ', frac(`2π · ${f(q.d / 100, 2)} · ${sci(q.B * 1e-6)}`, ['4π × ', pot(-7)]), ' = ', neg(amp(q.bien))] },
