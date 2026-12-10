@@ -102,9 +102,13 @@
   }
 
   // ---------- Barras ----------
-  const XA = 58, XB = 300, YT = 64, YB = 184;
+  const XA0 = 58, XB = 300, YT = 64, YB = 184;
   function barras(d, corte) {
     const min = d.min || 0, max = d.max, paso = d.paso || (max - min) / 4, bs = d.barras || [];
+    // Con números anchos en el eje («1 200»), el eje se corre a la derecha para que el rótulo no toque el borde del soporte
+    // (lector en frío, 10 dic: se comía el 1). Con los de siempre queda en XA.
+    let ancho = 0; for (let v = min; v <= max + 1e-9; v += paso) ancho = Math.max(ancho, T.ancho(Kit.formatear(v, Number.isInteger(v) ? 0 : 1), 14));
+    const XA = Math.max(XA0, Math.ceil(ancho) + 32);
     const Y = v => YB - (v - min) / (max - min) * (YB - YT);
     let s = '', eje = '';
     for (let v = min; v <= max + 1e-9; v += paso) {
@@ -223,5 +227,5 @@
     return `Tabla ${tit} con las columnas ${(d.columnas || []).join(', ')}. ${filas.join('; ')}.`;
   }
 
-  return { id: 'rm-datos', dibujar, alt, PAPELES, constantes: { W, R, CX, CY, XA, XB, YT, YB }, geometria: { sectores: geoSectores, cajaRotulo, tabla: geoTabla, Y: (d, v) => YB - (v - (d.min || 0)) / (d.max - (d.min || 0)) * (YB - YT) } };
+  return { id: 'rm-datos', dibujar, alt, PAPELES, constantes: { W, R, CX, CY, XA: XA0, XB, YT, YB }, geometria: { sectores: geoSectores, cajaRotulo, tabla: geoTabla, Y: (d, v) => YB - (v - (d.min || 0)) / (d.max - (d.min || 0)) * (YB - YT) } };
 });

@@ -130,3 +130,13 @@ test('lo pedido va con «?» y las escenas se distinguen', () => {
   const escenas = MUESTRAS.map(m => P.dibujar(m, {}));
   assert.equal(new Set(escenas).size, escenas.length);
 });
+
+// Lector en frío (10 dic): en el ejemplo del aumento, «1 200» y «1 000» del eje tocaban el borde del afiche (x = 8) y se
+// comían el 1. Cada rótulo del eje empieza al menos 6 unidades dentro del borde.
+test('los números del eje de barras no tocan el borde del soporte, también con miles', () => {
+  const Tz = require('../trazo.js');
+  for (const max of [60, 500, 1500, 2500]) {
+    const s = P.dibujar({ escena: 'barras', soporte: 'afiche', titulo: 'Eje', min: 0, max, paso: max / 5, barras: [{ n: 'A', v: max / 2, rot: true }, { n: 'B', v: max / 5, rot: true }] }, {});
+    for (const [, x, t] of s.matchAll(/<text[^>]*x="([\d.]+)"[^>]*text-anchor="end"[^>]*>([^<]+)<\/text>/g)) assert.ok(+x - Tz.ancho(t, 14) >= 8 + 6, `${t}: empieza en ${(+x - Tz.ancho(t, 14)).toFixed(1)}`);
+  }
+});
