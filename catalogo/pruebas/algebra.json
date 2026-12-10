@@ -3230,49 +3230,22 @@
       "par": "pln-01",
       "plantilla": "programacion-lineal-practica",
       "unidad": "algebra.programacion-lineal",
-      "mide": "Vértices de una región factible: un cruce de bordes solo es vértice si cumple las demás restricciones (San Marcos y UNI, región factible)",
+      "mide": "Vértices de una región factible: un cruce de bordes solo es vértice si cumple las demás restricciones; una restricción puede no dar ningún vértice (San Marcos y UNI, región factible)",
       "A": {
-        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 8, x ≤ 6 e y ≤ 5. ¿Cuántos vértices tiene?",
+        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 11, x ≤ 7 e y ≤ 2. ¿Cuántos vértices tiene?",
         "datos": {
           "modelo": {
-            "s": 8,
-            "m": 6,
-            "n": 5
+            "s": 11,
+            "m": 7,
+            "n": 2
           }
         },
         "opciones": [
-          {
-            "texto": "6",
-            "valor": 6,
-            "error": "VER-cuenta-un-cruce-de-fuera"
-          },
-          {
-            "texto": "4",
-            "valor": 4,
-            "error": "TAL-SIN-ORIGEN-olvida-el-origen"
-          },
           {
             "texto": "5",
             "valor": 5,
-            "correcta": true
+            "error": "VER-cuenta-un-cruce-de-fuera"
           },
-          {
-            "texto": "8",
-            "valor": 8,
-            "error": "VER-cuenta-todos-los-cruces"
-          }
-        ]
-      },
-      "B": {
-        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 10, x ≤ 4 e y ≤ 5. ¿Cuántos vértices tiene?",
-        "datos": {
-          "modelo": {
-            "s": 10,
-            "m": 4,
-            "n": 5
-          }
-        },
-        "opciones": [
           {
             "texto": "4",
             "valor": 4,
@@ -3287,11 +3260,38 @@
             "texto": "3",
             "valor": 3,
             "error": "TAL-SIN-ORIGEN-olvida-el-origen"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 13, x ≤ 6 e y ≤ 2. ¿Cuántos vértices tiene?",
+        "datos": {
+          "modelo": {
+            "s": 13,
+            "m": 6,
+            "n": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "VER-cuenta-todos-los-cruces"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "TAL-SIN-ORIGEN-olvida-el-origen"
           },
           {
             "texto": "5",
             "valor": 5,
             "error": "VER-cuenta-un-cruce-de-fuera"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
           }
         ]
       }
@@ -3302,25 +3302,20 @@
       "unidad": "algebra.programacion-lineal",
       "mide": "Mínimo de la función objetivo en una región no acotada: está en un vértice, y hay que evaluar los dos (San Marcos, costo mínimo)",
       "A": {
-        "enunciado": "¿Cuál es el valor mínimo de Z = 3x + 2y en la región de x ≥ 0, y ≥ 1 y x + y ≥ 5?",
+        "enunciado": "¿Cuál es el valor mínimo de Z = 5x + 3y en la región de x ≥ 0, y ≥ 2 y x + y ≥ 8?",
         "datos": {
           "modelo": {
-            "s": 5,
-            "n0": 1,
-            "p": 3,
-            "q": 2
+            "s": 8,
+            "n0": 2,
+            "p": 5,
+            "q": 3
           }
         },
         "opciones": [
           {
-            "texto": "14",
-            "valor": 14,
+            "texto": "36",
+            "valor": 36,
             "error": "VER-el-otro-vertice"
-          },
-          {
-            "texto": "10",
-            "valor": 10,
-            "correcta": true
           },
           {
             "texto": "0",
@@ -3328,20 +3323,25 @@
             "error": "TAL-ORIGEN-cero-en-el-origen"
           },
           {
-            "texto": "2",
-            "valor": 2,
+            "texto": "24",
+            "valor": 24,
+            "correcta": true
+          },
+          {
+            "texto": "6",
+            "valor": 6,
             "error": "UNA-ignora-una-restriccion"
           }
         ]
       },
       "B": {
-        "enunciado": "¿Cuál es el valor mínimo de Z = 2x + 5y en la región de x ≥ 0, y ≥ 2 y x + y ≥ 7?",
+        "enunciado": "¿Cuál es el valor mínimo de Z = 5x + 2y en la región de x ≥ 0, y ≥ 3 y x + y ≥ 7?",
         "datos": {
           "modelo": {
             "s": 7,
-            "n0": 2,
-            "p": 2,
-            "q": 5
+            "n0": 3,
+            "p": 5,
+            "q": 2
           }
         },
         "opciones": [
@@ -3351,18 +3351,18 @@
             "error": "TAL-ORIGEN-cero-en-el-origen"
           },
           {
-            "texto": "35",
-            "valor": 35,
-            "error": "VER-el-otro-vertice"
-          },
-          {
-            "texto": "10",
-            "valor": 10,
+            "texto": "6",
+            "valor": 6,
             "error": "UNA-ignora-una-restriccion"
           },
           {
-            "texto": "20",
-            "valor": 20,
+            "texto": "26",
+            "valor": 26,
+            "error": "VER-el-otro-vertice"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
             "correcta": true
           }
         ]

@@ -10,11 +10,11 @@ const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.
 
 // Juez aparte: por ítem, un trozo que solo trae la respuesta defendible (sin puntuación, sin mayúsculas).
 const CLAVE = {
-  botica: 'también los domingos', gimnasio: 'necesita ir acompañado',
+  botica: 'también los días domingo', gimnasio: 'necesita ir acompañado',
   canasta: 'se queda sin canasta', guardia: 'mario descansa',
   kioscos: 'al menos un kiosco', colectivos: 'a las 10 de la noche',
-  pilas: 'tacho de siempre', dormir: 'no trae problemas',
-  ludoteca: 'solo dentro de la sala', refuerzo: 'le toca ir al refuerzo', lectores: 'ya había ganado', vereda: 'está bien estacionar',
+  pilas: 'tacho de siempre', dormir: 'dormir poco no hace daño',
+  ludoteca: 'solo adentro', refuerzo: 'tiene que ir al refuerzo', lectores: 'ya ganó antes', vereda: 'está bien parquear',
 };
 const items = Object.values(gen.BANCO).flat();
 const limpio = t => t.toLowerCase().replace(/[.,;:«»]/g, '').replace(/\s+/g, ' ');
@@ -86,8 +86,8 @@ test('cada explicación empieza por lo que el alumno hizo bien, y sin «_» ni �
   }
 });
 
-// Fugas de forma, en total (2000 semillas): con doce textos, cada uno pesa 8 puntos, así que el margen es de 15.
-test('la correcta no se adivina sin leer: la más larga, la más corta, la que más repite el texto, la primera ni la última (azar ± 15 puntos)', () => {
+// Fugas de forma, en total (2000 semillas): azar ± 10 puntos (etapa 15, tercer tramo: medidas 21/27/26 % con azar 22 %).
+test('la correcta no se adivina sin leer: la más larga, la más corta, la que más repite el texto, la primera ni la última (azar ± 10 puntos)', () => {
   const VACIAS = new Set('el la los las un una unos unas de del a al en y o que se su sus con por para es no lo le como pero'.split(' '));
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w));
   const r = { larga: 0, corta: 0, repite: 0, primera: 0, ultima: 0, azar: 0 }, N = 2000;
@@ -100,5 +100,5 @@ test('la correcta no se adivina sin leer: la más larga, la más corta, la que m
   }
   for (const k of Object.keys(r)) r[k] /= N;
   if (process.env.FUGAS) console.log('FUGAS', JSON.stringify(r));
-  for (const k of ['larga', 'corta', 'repite', 'primera', 'ultima']) assert.ok(Math.abs(r[k] - r.azar) <= 0.15, `${k}: ${(100 * r[k]).toFixed(0)} % (azar ${(100 * r.azar).toFixed(0)} %)`);
+  for (const k of ['larga', 'corta', 'repite', 'primera', 'ultima']) assert.ok(Math.abs(r[k] - r.azar) <= 0.10, `${k}: ${(100 * r[k]).toFixed(0)} % (azar ${(100 * r.azar).toFixed(0)} %)`);
 });

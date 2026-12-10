@@ -1,7 +1,7 @@
 {
  "plantilla": "equilibrio-practica",
  "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
- "verificacion": "Script aparte (10 dic 2026, scratchpad quimica/verif/casos.js con esperado.js): de cada caso se toman solo las entradas (_datos y el texto del problema) y la respuesta se calcula sin el generador ni los motores: la ecuación se lee como texto, Kc, Kp y Q se arman con sus exponentes dejando fuera lo que no es gas, Δn se cuenta, y el sentido sale de comparar Q con Kc, de Δn o del signo de ΔH. En «afirmacion» la correcta se leyó contra la regla de la idea 1.",
+ "verificacion": "Segundo camino (11 dic 2026, auditoría de cierre; scratchpad quimica/verif/resolver.py): un script en Python, sin los motores ni el generador, lee el TEXTO de cada problema tal como lo ve el alumno (ecuación con sus estados, valores, Kc, volumen, temperatura), lo resuelve con fracciones exactas (Kc, Kp y Q con sus exponentes y sin sólidos ni líquidos puros, Δn de los gases, T + 273, fracciones molares, tabla de cambio, sentido por Q contra Kc, por Δn o por el signo de ΔH) y compara con «esperado». Los 38 casos coinciden; el mismo script rehízo 5997 problemas de la unidad (práctica, «Ahora tú», «Así se resuelve», ejemplos y papel) sin diferencias. La correcta de «afirmacion» se leyó a mano contra la regla de la idea 1. Antes (10 dic) se armó con el mismo recálculo de generador.test.js.",
  "casos": [
   {
    "semilla": 3,

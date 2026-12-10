@@ -65,11 +65,15 @@
   const trozos = t => String(t).replace(/[()]/g, ' ').split(/[\s;,]+|(?=[+−\-·/])|(?<=[+−\-·/])/).filter(Boolean);
   const dist = (a, b) => { const A = trozos(a), B = trozos(b); let d = 0; for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) d++; return d; };
   function* combinaciones(l, k, i = 0, acc = []) { if (acc.length === k) { yield acc; return; } for (let j = i; j < l.length; j++) yield* combinaciones(l, k, j + 1, [...acc, l[j]]); }
+  // Primero busca un grupo donde la correcta tampoco sea, sola, la más larga ni la más corta en letras (auditoría del 11
+  // dic: «despejar» daba la más corta el 69 % de las veces y «afirmacion» la más larga el 65 %); si no hay, solo lo otro.
+  const unica = (l, f) => l.filter(x => x === f(...l)).length === 1;
+  const fugaLargo = al => { const L = al.map(a => a.length); return (L[0] === Math.max(...L) && unica(L, Math.max)) || (L[0] === Math.min(...L) && unica(L, Math.min)); };
   function elegirSinFuga(correcta, pool) {
-    for (const k of [4, 3]) for (const subc of combinaciones(pool, Math.min(k, pool.length))) {
+    for (const largo of [true, false]) for (const k of [4, 3]) for (const subc of combinaciones(pool, Math.min(k, pool.length))) {
       if (subc.length < 3) continue;
       const al = [correcta, ...subc.map(e => e.texto)], sc = al.map(a => al.reduce((t, x) => t + dist(a, x), 0)), min = Math.min(...sc);
-      if (!(sc[0] === min && sc.filter(x => x === min).length === 1)) return subc;
+      if (!(sc[0] === min && sc.filter(x => x === min).length === 1) && !(largo && fugaLargo(al))) return subc;
     }
     return null;
   }
@@ -202,14 +206,14 @@
       respuesta: [v('w', `${fmtS(x)} ${u}`)] };
   }
   const AFIRMA = {
-    ahoraTu: { si: ['Las dos reacciones siguen, con la misma velocidad', 'Las concentraciones ya no cambian, aunque no sean iguales', 'Unas moléculas de N₂O₄ se parten mientras otras se vuelven a formar', 'La velocidad directa y la inversa son iguales, y ninguna vale cero'],
+    ahoraTu: { si: ['Las dos reacciones siguen, con la misma velocidad', 'Las concentraciones quedan fijas, aunque distintas', 'Unas moléculas de N₂O₄ se parten y otras se forman', 'Las dos velocidades son iguales y ninguna es cero'],
       no: [['EQ3', 'La reacción ya terminó: por eso el color no cambia', 'Bien que el color ya no cambia. Pero no porque la reacción termine: sigue en los dos sentidos, con la misma velocidad.'],
-        ['EQ1', 'Hay la misma concentración de N₂O₄ que de NO₂', 'Bien que algo se iguala. Pero son las velocidades, no las concentraciones: estas quedan constantes y casi siempre distintas.'],
+        ['EQ1', 'Ya hay la misma concentración de N₂O₄ que de NO₂', 'Bien que algo se iguala. Pero son las velocidades, no las concentraciones: estas quedan constantes y casi siempre distintas.'],
         ['EQ2', 'Primero se parte todo el N₂O₄ y después se vuelve a formar', 'Bien que hay ida y vuelta. Pero ocurren a la vez, no por turnos: por eso nunca se acaba ninguna de las dos sustancias.'],
         ['SEP', 'El N₂O₄ queda a un lado del tubo y el NO₂ al otro', 'Bien que hay dos sustancias. Pero son gases mezclados en todo el tubo: los dos lados son de la ecuación, no del tubo.'],
-        ['EQ4', 'La reacción inversa va más lenta que la directa', 'Bien que hay dos velocidades. Pero en el equilibrio son iguales: si una ganara, las concentraciones seguirían cambiando.'],
+        ['EQ4', 'La reacción inversa va más lenta que la reacción directa', 'Bien que hay dos velocidades. Pero en el equilibrio son iguales: si una ganara, las concentraciones seguirían cambiando.'],
         ['QM-ABIERTO', 'El equilibrio seguiría igual con el tubo destapado', 'Bien que nada cambia con el tubo cerrado. Pero destapado, el gas se escapa: las concentraciones bajan y deja de haber equilibrio.']] },
-    resuelve: { si: ['El color no cambia porque lo que se parte se vuelve a formar', 'Las dos velocidades son iguales y distintas de cero'],
+    resuelve: { si: ['El color no cambia porque lo que se parte se vuelve a formar', 'La directa y la inversa van igual de rápido, sin parar'],
       no: [['EQ3', 'Las moléculas dejaron de chocar y de reaccionar', 'Bien que a simple vista nada cambia. Pero las moléculas siguen chocando y reaccionando en los dos sentidos.'],
         ['EQ1', 'Las dos concentraciones tienen que ser iguales', 'Bien que algo es igual. Pero son las velocidades: las concentraciones solo quedan constantes.'],
         ['QM-COMPLETA', 'Solo queda NO₂: el N₂O₄ se acabó', 'Bien que el N₂O₄ se parte. Pero el NO₂ también se une de nuevo: en el equilibrio quedan las dos sustancias.'],
@@ -218,7 +222,7 @@
   function afirmacion(rng, banco = 'ahoraTu') {
     const B = AFIRMA[banco] || AFIRMA.ahoraTu, si = rng.elegir(B.si), k = B.si.indexOf(si);
     return { correcta: si, clave: `si${k}`, _datos: { si: k },
-      enunciado: [`Una mezcla de N₂O₄ y NO₂ lleva ${rng.elegir(banco === 'resuelve' ? ['media hora', 'cuatro horas'] : ['dos horas', 'un día', 'toda la noche', 'tres horas', 'una semana'])} en un ${rng.elegir(['tubo', 'frasco', 'balón'])} cerrado, a temperatura fija, y su color ya no cambia: N₂O₄(g) ⇌ 2 NO₂(g).`],
+      enunciado: [`Una mezcla de N₂O₄ y NO₂ lleva ${rng.elegir(banco === 'resuelve' ? ['media hora', 'cuatro horas'] : banco === 'ejemplo' ? ['cinco horas', 'dos días', 'un mes', 'seis horas', 'diez días'] : ['dos horas', 'un día', 'toda la noche', 'tres horas', 'una semana'])} en un ${rng.elegir(['tubo', 'frasco', 'balón'])} cerrado, a temperatura fija, y su color ya no cambia: N₂O₄(g) ⇌ 2 NO₂(g).`],
       pregunta: ['¿Cuál afirmación es correcta?'], datos: [D.din],
       errores: B.no.map(([id, t, e]) => err(id, t, e)),
       solucion: [['El color quieto no es una reacción detenida: las dos reacciones siguen, con la misma velocidad, y por eso las concentraciones quedan constantes, sin tener que ser iguales.'], [si]],
@@ -288,8 +292,10 @@
   }
   // Despejar una concentración: [ecuación, valores de equilibrio, especie que se pide]. Kc sale de los valores.
   const DESP = {
-    ahoraTu: [[R.hi, { H2: 0.2, I2: 0.2, HI: 1.4 }, 'HI'], [R.hi, { H2: 0.1, I2: 0.4, HI: 0.8 }, 'HI'], [R.n2o4, { N2O4: 0.25, NO2: 0.3 }, 'NO2'], [R.n2o4, { N2O4: 1, NO2: 0.6 }, 'N2O4'],
-      [R.pcl5, { PCl5: 0.4, PCl3: 0.2, Cl2: 0.2 }, 'Cl2'], [R.so3, { SO2: 0.2, O2: 0.1, SO3: 0.4 }, 'O2'], [R.so3, { SO2: 0.5, O2: 0.2, SO3: 1 }, 'SO3'], [R.pcl5, { PCl5: 0.5, PCl3: 0.3, Cl2: 0.5 }, 'PCl5']],
+    // 11 dic: la lista de antes tenía cuatro casos que nunca se armaban y la correcta, redonda, era la más corta el 69 %
+    // de las veces; estos dan la correcta con tantas cifras como los errores.
+    ahoraTu: [[R.so3, { SO2: 0.5, O2: 0.2, SO3: 1 }, 'SO3'], [R.hi, { H2: 0.4, I2: 0.4, HI: 1.25 }, 'HI'], [R.n2o4, { N2O4: 0.36, NO2: 0.15 }, 'NO2'], [R.n2o4, { N2O4: 0.125, NO2: 0.3 }, 'N2O4'],
+      [R.n2o4, { N2O4: 0.64, NO2: 0.24 }, 'NO2'], [R.nocl, { NOCl: 0.25, NO: 0.5, Cl2: 0.15 }, 'Cl2'], [R.nocl, { NOCl: 0.125, NO: 0.25, Cl2: 0.4 }, 'NOCl']],
     resuelve: [[R.hi, { H2: 0.5, I2: 0.5, HI: 1 }, 'HI'], [R.nocl, { NOCl: 0.5, NO: 0.2, Cl2: 0.1 }, 'Cl2'], [R.n2o4, { N2O4: 0.04, NO2: 0.12 }, 'NO2']],
   };
   function despejar(rng, banco = 'ahoraTu') {
@@ -322,7 +328,7 @@
   const OPS = { inv: [-1, 'se invierte'], doble: [2, 'se multiplica por 2'], mitad: [0.5, 'se divide entre 2'], invDoble: [-2, 'se invierte y se multiplica por 2'], invMitad: [-0.5, 'se invierte y se divide entre 2'] };
   const derivada = (ec, f) => { const e = MQ.leer(ec), m = l => l.map(x => Object.assign({}, x, { coef: x.coef * Math.abs(f) })); return f < 0 ? { reactivos: m(e.productos), productos: m(e.reactivos) } : { reactivos: m(e.reactivos), productos: m(e.productos) }; };
   function ecuacionDerivada(rng, banco = 'ahoraTu') {
-    const [ec, K] = rng.elegir(BASES[banco] || BASES.ahoraTu), op = rng.elegir(Object.keys(OPS)), [f, dicho] = OPS[op];
+    const [ec, K, opFijo] = rng.elegir(BASES[banco] || BASES.ahoraTu), op = opFijo || rng.elegir(Object.keys(OPS)), [f, dicho] = OPS[op];
     const e2 = derivada(ec, f), x = red(MQ.escalar(K, f)), como = { [-1]: `1 / ${fmtS(K)}`, 2: `${fmtS(K)}²`, 0.5: `√${fmtS(K)}`, [-2]: `1 / ${fmtS(K)}²`, [-0.5]: `1 / √${fmtS(K)}` };
     const E = (id, g, por) => (g === f ? null : errN(id, Math.pow(K, g), '', t => `${por} ${t}.`));
     return { correcta: fmtS(x), clave: num(fmtS(x)), escala: 1e4, _datos: { ec, K, op, f },
@@ -638,7 +644,7 @@
     const S0 = tres.map((c, i) => (c.mas ? i : -1)).filter(i => i >= 0), volt = i => (S0.includes(i) ? S0.filter(j => j !== i) : [...S0, i].sort());
     const por = c => `${c.t.toLowerCase()} ${c.mas ? 'sí' : 'no'} deja más ${S(prod)}: ${c.por}`;
     return { correcta: nomSub(S0), clave: nomSub(S0), _datos: { ec, prod, cambios: tres.map(c => c.id), si: S0 },
-      enunciado: [`En ${mostrar(ec)}, ΔH = ${signo(DH[ec])} kJ/mol. Se hace, por separado: ${tres.map((c, i) => `${ROM[i]}. ${c.t}.`).join(' ')}`],
+      enunciado: [`${banco === 'ejemplo' ? 'En un reactor cerrado con' : 'En'} ${mostrar(ec)}, ΔH = ${signo(DH[ec])} kJ/mol. Se hace, por separado: ${tres.map((c, i) => `${ROM[i]}. ${c.t}.`).join(' ')}`],
       pregunta: [`¿Cuáles dejan más ${S(prod)} en el nuevo equilibrio?`], datos: [D.vol, D.calor, D.dH, D.cat, D.inerte],
       errores: [...tres.map((c, i) => err(c.cod, nomSub(volt(i)), `Bien los otros dos. Pero ${ROM[i]} ${c.mas ? 'sí' : 'no'}: ${c.por}.`)),
         S0.length !== 3 ? err('EQ14', 'I, II y III', `Bien que miras los tres. Pero ${por(tres.find(c => !c.mas))}.`) : null,
@@ -650,6 +656,41 @@
         paso('sentido', `Dejar más ${S(prod)} es desplazar hacia los productos; llegar antes al equilibrio no es lo mismo.`)],
       respuesta: [nomSub(S0)] };
   }
+
+  // ---- Banco «ejemplo»: los 15 ejemplos resueltos de cada idea en la teoría (11 dic 2026). Casos propios, distintos de
+  // los de «Ahora tú» (ahoraTu) y de «Así se resuelve» (resuelve): la teoría toma cada entrada por su índice
+  // (EJ_PLAN en la unidad), sin azar, y su prueba comprueba que ningún enunciado sale en dos bancos.
+  TABLAS.ejemplo = [{ A: [0.4, 0.3, 0.2, 0.15, 0.15, 0.15], paso: 6 }, { A: [1.6, 1.2, 0.8, 0.6, 0.5, 0.5], paso: 5 }, { A: [0.7, 0.5, 0.35, 0.25, 0.25, 0.25], paso: 4 },
+    { A: [2, 1.4, 1, 0.8, 0.8, 0.8], paso: 3 }, { A: [0.3, 0.2, 0.15, 0.12, 0.1, 0.1], paso: 8 }];
+  VEL.ejemplo = [[0.3, 0.6, 0.5], [0.12, 0.48, 2], [0.6, 0.3, 0.05], [0.8, 0.4, 0.25], [0.05, 0.2, 3]];
+  AFIRMA.ejemplo = { si: ['El NO₂ se forma tan rápido como desaparece', 'Un N₂O₄ que se parte puede volver a formarse', 'Cada segundo se parten tantos N₂O₄ como se forman',
+    'Nada cambia porque las dos reacciones van igual', 'Quedan N₂O₄ y NO₂ mezclados, y ninguno se acaba'],
+  no: [['EQ3', 'Las moléculas ya no chocan ni reaccionan entre sí', 'Bien que a simple vista nada cambia. Pero las moléculas siguen chocando y reaccionando en los dos sentidos, al mismo ritmo.'],
+    ['EQ1', 'Ya hay tantos moles de N₂O₄ como moles de NO₂', 'Bien que algo se iguala. Pero son las dos velocidades: las cantidades solo quedan fijas, y casi nunca son iguales.'],
+    ['EQ2', 'Ahora solo se forma N₂O₄, y luego le tocará al NO₂', 'Bien que hay ida y vuelta. Pero las dos reacciones van a la vez, no por turnos.'],
+    ['EQ4', 'La reacción directa se detuvo y solo sigue la inversa', 'Bien que la inversa sigue. Pero la directa también: si solo fuera una, el color seguiría cambiando.'],
+    ['SEP', 'El gas pardo quedó arriba y el incoloro abajo', 'Bien que hay dos gases. Pero están mezclados en todo el recipiente, no en capas.']] };
+  EQS.ejemplo = [[R.hi, { H2: 0.3, I2: 0.3, HI: 1.2 }], [R.nocl, { NOCl: 0.2, NO: 0.4, Cl2: 0.1 }], [R.nh3, { N2: 0.4, H2: 0.2, NH3: 0.08 }], [R.metanol, { CO: 0.5, H2: 0.4, CH3OH: 0.2 }],
+    [R.no, { N2: 0.5, O2: 0.2, NO: 0.1 }]];
+  HET.ejemplo = [[R.carbon, { C: 3, CO2: 0.25, CO: 0.5 }], [R.fe, { Fe: 1, H2O: 0.4, Fe3O4: 0.5, H2: 0.2 }], [R.agua, { CO2: 0.2, H2: 0.5, CO: 0.4, H2O: 3 }]];
+  DESP.ejemplo = [[R.so3, { SO2: 0.4, O2: 0.25, SO3: 1.25 }, 'SO3'], [R.n2o4, { N2O4: 0.375, NO2: 0.3 }, 'N2O4']];
+  BASES.ejemplo = [[R.hi, 16, 'invMitad'], [R.n2o4, 0.25, 'doble'], [R.so3, 25, 'mitad'], [R.nocl, 0.04, 'inv'], [R.nh3, 0.5, 'invDoble']];
+  SENT.ejemplo = [[R.n2o4, 0.36, { N2O4: 0.1, NO2: 0.3 }], [R.hi, 16, { H2: 0.2, I2: 0.3, HI: 0.6 }], [R.so3, 4, { SO2: 0.2, O2: 0.5, SO3: 0.4 }], [R.pcl5, 0.5, { PCl5: 0.3, PCl3: 0.2, Cl2: 0.6 }],
+    [R.nh3, 0.1, { N2: 1, H2: 0.5, NH3: 0.1 }]];
+  AGREGA.ejemplo = [[R.so3, { SO2: 0.4, O2: 0.25, SO3: 0.8 }, 'SO2', 0.8], [R.n2o4, { N2O4: 0.09, NO2: 0.18 }, 'NO2', 0.36], [R.pcl5, { PCl5: 0.2, PCl3: 0.4, Cl2: 0.15 }, 'PCl5', 0.1],
+    [R.hi, { H2: 0.3, I2: 0.3, HI: 1.2 }, 'HI', 0.6], [R.nocl, { NOCl: 0.4, NO: 0.2, Cl2: 0.1 }, 'Cl2', 0.4]];
+  QMOL.ejemplo = [[R.n2o4, 0.36, 2, { N2O4: 0.4, NO2: 0.6 }], [R.hi, 16, 4, { H2: 0.4, I2: 0.8, HI: 2 }], [R.pcl5, 0.5, 2, { PCl5: 1, PCl3: 0.4, Cl2: 1 }], [R.so3, 4, 10, { SO2: 2, O2: 1, SO3: 1 }],
+    [R.nocl, 0.025, 2, { NOCl: 0.8, NO: 0.2, Cl2: 0.4 }]];
+  TABLA.ejemplo = [[R.n2o4, 0.6, 0.45, 'NO2'], [R.hid, 0.9, 0.5, 'I2'], [R.so3d, 1, 0.6, 'SO2'], [R.nh3d, 0.8, 0.4, 'N2'], [R.pcl5, 0.7, 0.5, 'Cl2']];
+  ALFA.ejemplo = [[R.n2o4, 0.6, 'NO2', 0.3], [R.hid, 0.5, 'H2', 0.1], [R.so3d, 1, 'O2', 0.15], [R.pcl5, 0.4, 'PCl3', 0.12], [R.nh3d, 0.5, 'N2', 0.1]];
+  KALFA.ejemplo = [[R.n2o4, 0.8, 0.25], [R.so3d, 0.5, 0.4], [R.hid, 0.5, 0.4], [R.nocl, 0.8, 0.5], [R.n2o4, 0.3, 0.5]];
+  PRES.ejemplo = [[R.n2o4, { N2O4: 0.9, NO2: 0.6 }], [R.so3, { SO2: 0.4, O2: 0.5, SO3: 0.8 }], [R.nh3, { N2: 2, H2: 1, NH3: 0.5 }], [R.hi, { H2: 0.4, I2: 0.1, HI: 0.6 }], [R.metanol, { CO: 1, H2: 2, CH3OH: 0.4 }]];
+  KPKC.ejemplo = [[R.n2o4, 0.1, 327], [R.pcl5, 0.02, 427], [R.nh3, 0.5, 327], [R.so3, 10, 527], [R.nocl, 0.01, 727]];
+  PTOT.ejemplo = [[R.n2o4, { N2O4: 1, NO2: 3 }, 4], [R.pcl5, { PCl5: 1, PCl3: 2, Cl2: 1 }, 8], [R.so3, { SO2: 2, O2: 1, SO3: 1 }, 4], [R.nh3, { N2: 1, H2: 3, NH3: 1 }, 10],
+    [R.hi, { H2: 1, I2: 1, HI: 2 }, 4]];
+  VOLS.ejemplo = [[R.pcl5, false], [R.metanol, true], [R.cal, true], [R.nocl, false], [R.agua, true]];
+  TEMPS.ejemplo = [[R.hi, true], [R.nh3d, false], [R.so3d, true], [R.cal, false], [R.so3d, false]];
+  SISTEMAS.ejemplo = [[R.nh3d, 'N2', 'NH3'], [R.so3d, 'O2', 'SO3'], [R.no, 'NO', 'N2'], [R.hi, 'HI', 'I2'], [R.metanol, 'CH3OH', 'H2']];
 
   const TIPOS_POR_IDEA = {
     'equilibrio-dinamico': ['meseta', 'velocidad-inversa', 'afirmacion'], 'kc-kp': ['kc-directa', 'heterogeneo', 'despejar', 'ecuacion-derivada'],

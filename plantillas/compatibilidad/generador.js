@@ -89,23 +89,23 @@
     'cuatro-casillas': [
       R('cuatro-casillas', 'botica', 'i', 'Horario de la botica', 'Puerta de la botica de Ilave', 'la boticaria', [
         'La botica atiende de lunes a sábado, de 8 a 8.', 'Las recetas se atienden por la ventanilla.', 'Las inyecciones se ponen solo por la mañana.'],
-      'La botica atiende también los domingos.', 'la oración 1 dice que atiende de lunes a sábado.', [
+      'La botica atiende también los días domingo.', 'la oración 1 dice que atiende de lunes a sábado.', [
         ['dic', 'Quien trae receta se acerca a la ventanilla.', 'la oración 2 dice lo mismo con otras palabras.'],
-        ['nen', 'Por la tarde no se ponen inyecciones.', 'se ponen solo por la mañana: es la oración 3.'],
+        ['nen', 'Después del mediodía no se aplican inyecciones.', 'se ponen solo por la mañana: es la oración 3.'],
         ['aus', 'La botica vende también útiles escolares.', 'la puerta no dice qué más se vende.'],
         ['lej', 'A las 9 de la noche, la botica ya cerró.', 'atiende de 8 a 8: a las 9 ya no. La oración 1 la obliga.'],
       ]),
       R('cuatro-casillas', 'gimnasio', 'c', 'Gimnasio municipal', 'Cartel del gimnasio municipal de Puno', 'la administración', [
         'La entrada al gimnasio cuesta dos soles.', 'Los menores de 14 años entran con un adulto.', 'Se entra con zapatillas limpias.'],
       'Un niño de 10 años necesita ir acompañado.', 'tiene menos de 14 años, y esos entran con un adulto: es la oración 2.', [
-        ['cho', 'La entrada al gimnasio cuesta cinco soles.', 'la oración 1 dice dos soles.'],
-        ['neg', 'Al gimnasio no hace falta ir con zapatillas.', 'la oración 3 pide entrar con zapatillas limpias.'],
+        ['cho', 'La entrada al gimnasio municipal cuesta cinco soles.', 'la oración 1 dice dos soles.'],
+        ['neg', 'Al gimnasio no hace falta ir con zapatillas limpias.', 'la oración 3 pide entrar con zapatillas limpias.'],
         ['ext', 'El gimnasio municipal tiene máquinas nuevas.', 'el cartel no dice qué máquinas hay.'],
         ['mun', 'Los gimnasios se llenan en enero.', 'eso pasa en muchos gimnasios, y el cartel no lo dice.'],
       ]),
       R('cuatro-casillas', 'ludoteca', 'c', 'Ludoteca del barrio', 'Puerta de la ludoteca de Juliaca', 'la encargada', [
         'La ludoteca abre de 3 a 6 de la tarde.', 'Los juegos de mesa no salen de la sala.', 'Cada niño guarda lo que usó.'],
-      'Los juegos de mesa se usan solo dentro de la sala.', 'no salen de la sala: se usan adentro. Es la oración 2, con otras palabras.', [
+      'Los juegos de mesa se usan solo adentro.', 'no salen de la sala: se usan adentro. Es la oración 2, con otras palabras.', [
         ['cho', 'La ludoteca abre de 3 a 8 de la tarde.', 'la oración 1 dice de 3 a 6.'],
         ['neg', 'Los niños no tienen que guardar nada.', 'la oración 3 dice que cada niño guarda lo que usó.'],
         ['ext', 'La ludoteca recibe juegos donados.', 'la puerta no dice de dónde vienen los juegos.'],
@@ -117,7 +117,7 @@
         'Todos los trabajadores con más de un año en la fábrica reciben canasta.', 'La canasta se entrega el 20 de diciembre.', 'Don Raúl trabaja en la fábrica desde hace seis años.'],
       'Don Raúl se queda sin canasta este año.', 'lleva seis años, más de uno, y todos los que pasan de un año la reciben: las oraciones 1 y 3 juntas chocan con ella.', [
         ['lej', 'A don Raúl le toca recibir canasta.', 'lleva seis años, más de uno: las oraciones 1 y 3 la obligan.'],
-        ['dic', 'La entrega de canastas es en diciembre.', 'la oración 2 dice que se entrega el 20 de diciembre.'],
+        ['dic', 'La canasta se reparte en el mes de diciembre.', 'la oración 2 dice que se entrega el 20 de diciembre.'],
         ['aus', 'La canasta trae panetón y chocolate.', 'el mural no dice qué trae la canasta.'],
         ['nen', 'Don Raúl no es nuevo en la fábrica.', 'trabaja ahí desde hace seis años: es la oración 3.'],
       ]),
@@ -125,26 +125,26 @@
         'Quien hace guardia de noche descansa al día siguiente.', 'El martes por la noche hace guardia el técnico Mario.', 'La posta abre a las 8.'],
       'El miércoles, Mario descansa.', 'hace guardia el martes de noche, y quien hace guardia descansa al día siguiente: las oraciones 1 y 2 juntas lo obligan.', [
         ['imp', 'Mario atiende en la posta el miércoles.', 'hace guardia el martes de noche y descansa al día siguiente: las oraciones 1 y 2 juntas chocan con eso.'],
-        ['cho', 'La posta abre a las 10.', 'la oración 3 dice que abre a las 8.'],
-        ['ext', 'Mario vive cerca de la posta.', 'el mural no dice dónde vive Mario.'],
+        ['cho', 'La posta abre recién a las 10.', 'la oración 3 dice que abre a las 8.'],
+        ['ext', 'Mario vive muy cerca de la posta.', 'el mural no dice dónde vive Mario.'],
         ['abs', 'Mario hace guardia todas las noches.', 'el mural solo habla del martes.'],
       ]),
       R('choque-implicito', 'refuerzo', 'i', 'Clases de refuerzo', 'Mural del colegio de Lampa', 'la subdirección', [
         'Van a refuerzo solo los alumnos con nota menor que 11 en Matemática.', 'El refuerzo es los sábados a las 9.', 'Óscar sacó 14 en Matemática.'],
-      'A Óscar le toca ir al refuerzo de Matemática.', 'sacó 14, que no es menor que 11, y al refuerzo van solo los de menos de 11: las oraciones 1 y 3 juntas chocan con ella.', [
+      'Óscar tiene que ir al refuerzo el sábado.', 'sacó 14, que no es menor que 11, y al refuerzo van solo los de menos de 11: las oraciones 1 y 3 juntas chocan con ella.', [
         ['lej', 'Óscar queda fuera de la lista de refuerzo.', 'con 14 no tiene menos de 11: las oraciones 1 y 3 la obligan.'],
         ['dic', 'El refuerzo se dicta un día por semana.', 'los sábados: un día de cada semana. Es la oración 2.'],
         ['aus', 'El refuerzo lo dicta el profesor Quispe.', 'el mural no dice quién lo dicta.'],
-        ['nen', 'Óscar no sacó menos de 11.', 'sacó 14: es la oración 3.'],
+        ['nen', 'Óscar no sacó una nota menor que 11.', 'sacó 14: es la oración 3.'],
       ]),
     ],
     alcance: [
       R('alcance', 'kioscos', 'c', 'Kioscos del parque', 'Cartel del parque de Ayaviri', 'la municipalidad', [
         'No todos los kioscos del parque venden comida.', 'Todos cierran a las 9 de la noche.', 'Ninguno abre los lunes.'],
-      'Al menos un kiosco no vende comida.', '«no todos venden» asegura que al menos uno no vende: la oración 1 lo obliga.', [
+      'Al menos un kiosco del parque no vende comida.', 'la oración 1 dice que no todos venden comida: al menos uno no la vende.', [
         ['cho', 'Algunos kioscos del parque abren los lunes.', 'la oración 3 dice que ninguno abre los lunes.'],
         ['neg', 'Ningún kiosco del parque vende comida.', '«no todos» niega «todos»; no dice que no venda ninguno.'],
-        ['abs', 'Todos los kioscos venden comida y bebidas.', 'la oración 1 dice justo que no todos venden comida.'],
+        ['abs', 'Todos los kioscos del parque venden comida y también bebidas.', 'la oración 1 dice justo que no todos venden comida.'],
         ['ext', 'Los kioscos del parque son de madera.', 'el cartel no dice de qué son.'],
       ]),
       R('alcance', 'colectivos', 'i', 'Colectivos a Ilave', 'Cartel del paradero de Puno', 'la asociación de choferes', [
@@ -157,9 +157,9 @@
       ]),
       R('alcance', 'lectores', 'i', 'Lectores del mes', 'Mural de la biblioteca de Azángaro', 'la bibliotecaria', [
         'Todos los lectores del mes recibieron un libro.', 'No todos son escolares.', 'Ninguno había ganado antes.'],
-      'Uno de los lectores del mes ya había ganado el año pasado.', 'la oración 3 dice que ninguno había ganado antes.', [
+      'Un lector del mes ya ganó antes.', 'la oración 3 dice que ninguno había ganado antes.', [
         ['lej', 'Al menos un lector del mes no es escolar.', '«no todos son escolares» asegura que al menos uno no lo es: la oración 2 la obliga.'],
-        ['dic', 'Cada lector del mes se llevó un libro.', 'es lo que dice la oración 1, con otras palabras.'],
+        ['dic', 'Cada uno de los lectores del mes se llevó un libro.', 'es lo que dice la oración 1, con otras palabras.'],
         ['nen', 'Ningún lector del mes repetía el premio.', 'ninguno había ganado antes: es la oración 3.'],
         ['aus', 'Los libros de premio eran de cuentos.', 'el mural no dice de qué eran los libros.'],
       ]),
@@ -169,25 +169,25 @@
         'Una pila tirada a la basura contamina la tierra.', 'En la Dirección hay una caja para pilas usadas.', 'Sabemos que caminar hasta la Dirección da flojera.', 'Aun así, lleva tus pilas a la caja.'],
       'Las pilas usadas pueden ir al tacho de siempre.', 'el texto entero pide lo contrario: llevarlas a la caja, porque en la basura contaminan.', [
         ['adm', 'Ir hasta la Dirección da flojera.', 'eso lo admite la oración 3, y el texto lo pide de todos modos.'],
-        ['dic', 'Botar una pila a la basura hace daño a la tierra.', 'es la razón de la oración 1, con otras palabras.'],
+        ['dic', 'Botar pilas a la basura daña la tierra.', 'es la razón de la oración 1, con otras palabras.'],
         ['aus', 'La caja de pilas es de color rojo.', 'el texto no dice de qué color es.'],
         ['det', 'La caja para pilas está en la biblioteca.', 'choca con la oración 2, que dice dónde está; el pedido sigue en pie.'],
       ]),
       R('idea-principal', 'dormir', 'ip', 'Dormir ocho horas', 'Folleto de la posta de Juli', 'la enfermera', [
         'Quien duerme poco atiende menos en clase.', 'El cuerpo crece mientras duerme.', 'A los 15 años hacen falta unas ocho horas de sueño.', 'Acuéstate temprano.'],
-      'A los 15 años, dormir poco no trae problemas.', 'el folleto entero sostiene lo contrario: que hay que dormir lo suficiente.', [
-        ['dic', 'Con poco sueño se atiende peor.', 'es la razón de la oración 1, con otras palabras.'],
+      'A los 15 años, dormir poco no hace daño.', 'el folleto entero sostiene lo contrario: que hay que dormir lo suficiente.', [
+        ['dic', 'Con poco descanso, cuesta atender en el aula.', 'es la razón de la oración 1, con otras palabras.'],
         ['nen', 'Sin dormir, el cuerpo no aprovecha para crecer.', 'la oración 2 dice que crece mientras duerme.'],
-        ['aus', 'La siesta de la tarde ayuda a estudiar.', 'el folleto no habla de la siesta.'],
-        ['lej', 'Quien se acuesta temprano cuida su atención en clase.', 'acostarse temprano es dormir más, y quien duerme poco atiende menos: las oraciones 1 y 4 la respaldan.'],
+        ['aus', 'La siesta de la tarde ayuda a estudiar mejor.', 'el folleto no habla de la siesta.'],
+        ['lej', 'Quien se acuesta temprano cuida su atención en la clase.', 'acostarse temprano es dormir más, y quien duerme poco atiende menos: las oraciones 1 y 4 la respaldan.'],
       ]),
       R('idea-principal', 'vereda', 'ip', 'Vereda libre', 'Mural de la junta vecinal de Bellavista', 'la junta vecinal', [
         'Varios vecinos dejan sus motos sobre la vereda.', 'Las personas mayores tienen que bajar a la pista para pasar.', 'Entendemos que no todos tienen cochera.', 'Aun así, pedimos dejar la vereda libre.'],
-      'Está bien estacionar las motos sobre la vereda.', 'el aviso entero pide lo contrario: dejar la vereda libre para que todos pasen.', [
-        ['adm', 'Hay vecinos que no tienen cochera.', 'eso lo admite la oración 3, y el aviso pide la vereda libre de todos modos.'],
+      'Está bien parquear la moto en la vereda.', 'el aviso entero pide lo contrario: dejar la vereda libre para que todos pasen.', [
+        ['adm', 'Algunos vecinos no cuentan con cochera.', 'eso lo admite la oración 3, y el aviso pide la vereda libre de todos modos.'],
         ['dic', 'Los mayores terminan caminando por la pista.', 'es la razón de la oración 2, con otras palabras.'],
-        ['aus', 'La junta vecinal pintará la vereda.', 'el aviso no habla de pintar.'],
-        ['nen', 'La vereda no debe usarse para estacionar.', 'es lo que el aviso sostiene, con otras palabras.'],
+        ['aus', 'La junta vecinal sembrará árboles.', 'el aviso no habla de árboles.'],
+        ['nen', 'La vereda no debe usarse para estacionar las motos.', 'es lo que el aviso sostiene, con otras palabras.'],
       ]),
     ],
   };

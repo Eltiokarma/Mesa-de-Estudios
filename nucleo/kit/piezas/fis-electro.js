@@ -126,8 +126,8 @@
     marca(ctx, 120, 62, 270, 144);
     for (const y of [82, 103, 124]) { s += signo(136, y, '+'); s += signo(254, y, '−'); }
     s += txt(ctx, 195, 52, d.titulo || 'un papelito, de cerca', { ancla: 'middle', peso: 400 });
-    if (d.cerca) s += txt(ctx, 148, 108, d.cerca, { peso: 400, tam: 12 });
-    if (d.lejos) s += txt(ctx, 244, 108, d.lejos, { ancla: 'end', peso: 400, tam: 12 });
+    if (d.cerca) s += txt(ctx, 148, 95, d.cerca, { peso: 400, tam: 12 });
+    if (d.lejos) s += txt(ctx, 244, 121, d.lejos, { ancla: 'end', peso: 400, tam: 12 });
     if (d.flechas) {
       s += flechaH(ctx, 116, 160, -44, 'h') + flechaH(ctx, 274, 160, 20, 'h');
       s += txt(ctx, 94, 184, 'la atrae más', { ancla: 'middle', color: 'h', tam: 12 }) + txt(ctx, 268, 184, 'la repele menos', { ancla: 'middle', color: 'h', tam: 12 });

@@ -91,6 +91,14 @@ test('ejemplos: 15 por idea, 5 por nivel; nivel 3 con la letra repartida y cada 
   }
   for (const L of 'ABCD') assert.ok(cuenta[L] >= 6 && cuenta[L] <= 9, `${L}: ${cuenta[L]}`);
 });
+test('los ejemplos no repiten casos de «Ahora tú» ni de «Así se resuelve», y sus títulos no se repiten', () => {
+  for (const idea of def.ideas) {
+    const otros = new Set();
+    for (let s = 0; s < 200; s++) { otros.add(plano(idea.ahoraTu.generar(s).pregunta)); otros.add(plano(idea.resuelve.generar(s).enunciado)); }
+    for (const e of idea.ejemplos) assert.ok(!otros.has(plano(e.enunciado)), `${idea.id}: «${plano(e.enunciado)}»`);
+    assert.equal(new Set(idea.ejemplos.map(e => e.titulo)).size, 15, `${idea.id}: títulos repetidos`);
+  }
+});
 test('el tiempo y el volumen, los dos turquesa, nunca van en el mismo ejercicio; K solo en violeta', () => {
   for (const idea of def.ideas) for (let s = 0; s < 60; s++) {
     const c = idea.ahoraTu.generar(s), ms = new Set();

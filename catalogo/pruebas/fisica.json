@@ -556,6 +556,30 @@
       "respaldo": "hipotesis",
       "describe": "Hipótesis: resta al revés en la primera ley (W − Q), o cambia el signo de todo el resultado."
     },
+    "EL-SUMA": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: suma las cargas de las dos esferas que se tocan y le da el total a cada una, sin repartirlo."
+    },
+    "EL-SIGNO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: suma las cargas sin sus signos, como si una negativa sumara lo mismo que una positiva."
+    },
+    "EL-UNA": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: toma en cuenta solo una de las cargas (o una de las fuentes) y olvida la otra."
+    },
+    "EL-CV": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: en una serie, le da más voltaje al condensador de más capacidad (reparte el voltaje en proporción a la capacidad)."
+    },
+    "EL-REPARTO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: en una serie, reparte el voltaje en partes iguales sin mirar las capacidades."
+    },
+    "EL-PARALELO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: trata una serie como si fuera paralelo y le da a cada condensador todo el voltaje de la fuente."
+    },
     "T8": {
       "respaldo": "documentado",
       "describe": "Cree que todo el calor se vuelve energía interna y olvida el trabajo (Meltzer 2001)."
@@ -3621,38 +3645,38 @@
       "plantilla": "fis-electro",
       "unidad": "fisica.electrostatica",
       "nombreUnidad": "Electrostática",
-      "mide": "Dos esferas metálicas iguales que se tocan se reparten por mitades la suma de sus cargas, contada con signos",
+      "mide": "Dos esferas de metal iguales que se tocan se reparten por mitades la suma de sus cargas, contada con signos",
       "A": {
-        "enunciado": "Dos esferas metálicas iguales, sobre soportes de plástico, tienen +14 nC y −6 nC. Se tocan y se separan. ¿Con qué carga queda cada una? Datos: dos esferas metálicas iguales que se tocan quedan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
+        "enunciado": "Dos bolitas de aluminio idénticas cuelgan de hilos de seda. Una tiene +18 nC y la otra, −8 nC. Se juntan hasta tocarse y luego se apartan. ¿Qué carga queda en cada bolita? Datos: dos cuerpos de metal idénticos que se tocan terminan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
         "datos": {
-          "a": 14,
-          "b": -6
+          "a": 18,
+          "b": -8
         },
         "opciones": [
           {
-            "texto": "+8 nC",
-            "valor": 8,
+            "texto": "+10 nC",
+            "valor": 10,
             "error": "EL-SUMA"
           },
           {
-            "texto": "+4 nC",
-            "valor": 4,
+            "texto": "+5 nC",
+            "valor": 5,
             "correcta": true
           },
           {
-            "texto": "+10 nC",
-            "valor": 10,
+            "texto": "+13 nC",
+            "valor": 13,
             "error": "EL-SIGNO"
           },
           {
-            "texto": "+7 nC",
-            "valor": 7,
-            "error": "EL8"
+            "texto": "+9 nC",
+            "valor": 9,
+            "error": "EL-UNA"
           }
         ]
       },
       "B": {
-        "enunciado": "Dos esferas metálicas iguales, sobre soportes de plástico, tienen −10 nC y +4 nC. Se tocan y se separan. ¿Con qué carga queda cada una? Datos: dos esferas metálicas iguales que se tocan quedan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
+        "enunciado": "Dos bolitas de aluminio idénticas cuelgan de hilos de seda. Una tiene −10 nC y la otra, +4 nC. Se juntan hasta tocarse y luego se apartan. ¿Qué carga queda en cada bolita? Datos: dos cuerpos de metal idénticos que se tocan terminan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
         "datos": {
           "a": -10,
           "b": 4
@@ -3661,7 +3685,7 @@
           {
             "texto": "−5 nC",
             "valor": -5,
-            "error": "EL8"
+            "error": "EL-UNA"
           },
           {
             "texto": "+7 nC",
@@ -3688,37 +3712,37 @@
       "nombreUnidad": "Electrostática",
       "mide": "En una serie de condensadores la carga es la misma y el voltaje se reparte al revés que la capacidad: el de menos capacidad se lleva más",
       "A": {
-        "enunciado": "Un condensador de 3 μF y uno de 9 μF, sin carga, se conectan en serie a una fuente de 36 V. ¿Qué voltaje queda en el de 3 μF? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
+        "enunciado": "En un circuito, dos condensadores descargados, C₁ = 2 μF y C₂ = 6 μF, quedan uno tras otro (en serie) entre los bornes de una batería de 32 V. ¿Qué diferencia de potencial queda entre las placas de C₁? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
         "datos": {
-          "C1": 3,
-          "C2": 9,
-          "V": 36
+          "C1": 2,
+          "C2": 6,
+          "V": 32
         },
         "opciones": [
           {
-            "texto": "9 V",
-            "valor": 9,
+            "texto": "8 V",
+            "valor": 8,
             "error": "EL-CV"
           },
           {
-            "texto": "18 V",
-            "valor": 18,
+            "texto": "16 V",
+            "valor": 16,
             "error": "EL-REPARTO"
           },
           {
-            "texto": "36 V",
-            "valor": 36,
+            "texto": "32 V",
+            "valor": 32,
             "error": "EL-PARALELO"
           },
           {
-            "texto": "27 V",
-            "valor": 27,
+            "texto": "24 V",
+            "valor": 24,
             "correcta": true
           }
         ]
       },
       "B": {
-        "enunciado": "Un condensador de 8 μF y uno de 24 μF, sin carga, se conectan en serie a una fuente de 40 V. ¿Qué voltaje queda en el de 8 μF? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
+        "enunciado": "En un circuito, dos condensadores descargados, C₁ = 8 μF y C₂ = 24 μF, quedan uno tras otro (en serie) entre los bornes de una batería de 40 V. ¿Qué diferencia de potencial queda entre las placas de C₁? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
         "datos": {
           "C1": 8,
           "C2": 24,

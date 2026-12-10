@@ -991,7 +991,7 @@
   const LADOS = [['a la derecha', 'a la izquierda'], ['hacia arriba', 'hacia abajo'], ['hacia el norte', 'hacia el sur']];
   function casoCampo(tipo, r, resuelto) {
     if (tipo === 0) {
-      const [Q, d] = r.de(resuelto ? [[6, 3], [2, 6], [8, 4]] : [[2, 3], [4, 3], [8, 6], [5, 3], [6, 6], [9, 9], [3, 3]]);
+      const [Q, d] = r.de(resuelto ? [[6, 3], [2, 6], [8, 4]] : [[4, 6], [4, 3], [8, 6], [5, 3], [6, 6], [9, 9], [3, 3]]);
       return { tipo, Q, d, bien: EkN(Q, d), err: [90 * Q / d, EkN(Q, d) / 1e4, 90 * Q / (2 * d)] };
     }
     if (tipo === 1) return elegir(() => {
@@ -1043,7 +1043,7 @@
       ],
       controles: [
         { id: 'q', etiqueta: 'Carga de la sonda, q', color: 'c-o', min: 1, max: 3, paso: 1, inicio: 1, unidad: 'nC', decimales: 0 },
-        { id: 'r', etiqueta: 'Distancia, r', color: 'c-i', min: 3, max: 12, paso: 1, inicio: 3, unidad: 'cm', decimales: 0 },
+        { id: 'r', etiqueta: 'Distancia, r', color: 'c-i', min: 4, max: 12, paso: 1, inicio: 4, unidad: 'cm', decimales: 0 },
       ],
       dibujo: val => sondaFig(val.r, val.q),
       lectura: val => [FF, ` = ${f(Fmu(Q3, val.q, val.r), 1)} μN; `, FF, ' ÷ ', qq, ` = ${f(EkN(Q3, val.r), 1)} μN por cada nC`],
@@ -1212,7 +1212,7 @@
     arriba: [{ x: lado * r, texto: o.V || `V = ${f(Vv(Q4, r), 1)} V`, color: 'f' }],
     cotas: [{ de: Math.min(0, lado * r), a: Math.max(0, lado * r), texto: `r = ${f(r)} cm` }] });
   const medioFig = (b, V, flechas) => lineaFig([[0, 2], [12, b]], { puntos: [{ x: 6, nombre: 'P' }], arriba: V ? [{ x: 6, texto: V, color: 'f' }] : [],
-    flechas: flechas ? [{ x: 6, valor: 5, texto: 'E_{1}', nivel: 1 }, { x: 6, valor: b > 0 ? -5 : 5, texto: 'E_{2}', nivel: 2 }] : [], escala: 6, cotas: [{ de: 0, a: 6, texto: '6 cm' }] });
+    flechas: flechas ? [{ x: 6, valor: 5, texto: 'E_{1}', nivel: 1 }, { x: 6, valor: b > 0 ? -5 : 5, texto: 'E_{2}', nivel: b > 0 ? 1 : 0 }] : [], escala: 6, cotas: [{ de: 0, a: 6, texto: '6 cm' }] });
   const placasFig = (o = {}) => FIG({ escena: 'placas', casos: [Object.assign({ d: 4, dmax: 4, lineas: 4 }, o)] });
 
   // Ejemplos de la idea 4. Cuentas rehechas aparte: 900·4/9; 900·(−5)/15; 200 − 80; 3e-9·500; 120/0,04; 600 − 300;
@@ -1351,7 +1351,7 @@
     return elegir(() => {
       const dV = r.de(resuelto ? [80, 450] : [60, 90, 120, 150, 240, 300]), d = r.de(resuelto ? [2, 5] : [2, 3, 4, 5, 6]);
       const bien = dV / (d / 100), err = [dV / d, dV * d / 100, dV / (d / 1000)];
-      return exacto(bien, 0) && exacto(err[0], 1) && { tipo, dV, d, bien, err };
+      return exacto(bien, 0) && exacto(err[0], 1) && !(dV === 120 && d === 4) && { tipo, dV, d, bien, err };
     });
   }
   const nJ = v => conSigno(v, 'nJ');
@@ -2022,7 +2022,7 @@
     if (tipo === 0) return elegir(() => {
       const C = r.de(resuelto ? [3, 12] : [2, 4, 5, 6, 8, 10]), V = r.de(resuelto ? [8, 40] : [6, 10, 12, 20, 30]);
       const bien = 0.5 * C * V * V, err = [C * V * V, 0.5 * C * V, C * V];
-      return lejos(bien, v => `${f(v)} μJ`, ...err) && { tipo, C, V, bien, err };
+      return !(C === 4 && V === 10) && lejos(bien, v => `${f(v)} μJ`, ...err) && { tipo, C, V, bien, err };
     });
     if (tipo === 1) {
       const [A, d] = r.de(resuelto ? [[300, 1], [100, 0.5]] : [[100, 1], [200, 1], [400, 2], [200, 0.5], [100, 2], [400, 1]]);

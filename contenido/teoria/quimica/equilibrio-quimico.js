@@ -19,7 +19,8 @@
  * O hueco).
  * Objetos de la primera pantalla (quim-equilibrio, de prueba): tubo sellado en agua (1), bandeja con tres tubos (2), balón
  * con llave y jeringa (3), tubo y cuaderno con tabla (4), tanque con manómetro (5) y jeringa sellada (6).
- * Los ejemplos salen del motor de la práctica; «Ahora tú» salta los casos que ya son un ejemplo de su idea (EJ_VISTOS).
+ * Los ejemplos salen del motor de la práctica, de su banco propio «ejemplo» (EJ_PLAN: tipo, entrada y título de cada uno),
+ * que no comparte casos con «Ahora tú» ni con «Así se resuelve».
  * Seguridad: el NO₂ es tóxico; todo es de laboratorio y nada invita a prepararlo.
  * Fuentes (no van al alumno): OpenStax, Chemistry 2e, cap. 13; R = 0,082 atm·L/(mol·K).
  */
@@ -85,44 +86,62 @@
       respuesta: conv(o.respuesta),
     };
   }
-  // Ejemplos resueltos: 15 por idea, del motor de la práctica (5 por nivel). Los de nivel 3 llevan alternativas A–E; la
-  // letra correcta rota (A, B, C, D, E) y el resuelto nombra cada alternativa incorrecta con lo que da su error.
+  // Ejemplos resueltos: 15 por idea (5 por nivel), del motor de la práctica pero con su propio banco («ejemplo»), que no
+  // comparte casos con «Ahora tú» (ahoraTu) ni con «Así se resuelve» (resuelve). EJ_PLAN dice, por idea y en orden, qué
+  // tipo, qué entrada del banco y qué título lleva cada ejemplo (11 dic 2026: antes salían del banco de «Ahora tú», con
+  // títulos genéricos). Los de nivel 3 llevan alternativas; la letra correcta rota y el resuelto nombra cada incorrecta.
   const EJ_VISTOS = {};
   const LETRAS = ['A', 'B', 'C', 'D', 'E'], IDEAS_ORDEN = Object.keys(MP.TIPOS_POR_IDEA);
+  const B_ = MP.BANCOS;
+  const BANCO_EJ = { meseta: B_.TABLAS.ejemplo, 'velocidad-inversa': B_.VEL.ejemplo, afirmacion: B_.AFIRMA.ejemplo.si, 'kc-directa': B_.EQS.ejemplo, heterogeneo: B_.HET.ejemplo,
+    despejar: B_.DESP.ejemplo, 'ecuacion-derivada': B_.BASES.ejemplo, sentido: B_.SENT.ejemplo, 'tras-agregar': B_.AGREGA.ejemplo, 'q-moles': B_.QMOL.ejemplo, 'tabla-avance': B_.TABLA.ejemplo,
+    'alfa-tabla': B_.ALFA.ejemplo, 'kc-alfa': B_.KALFA.ejemplo, 'kp-directa': B_.PRES.ejemplo, 'kp-de-kc': B_.KPKC.ejemplo, 'parcial-total': B_.PTOT.ejemplo, volumen: B_.VOLS.ejemplo,
+    temperatura: B_.TEMPS.ejemplo, 'varios-cambios': B_.SISTEMAS.ejemplo };
+  const cinco = (tipo, titulos) => titulos.map((t, i) => [tipo, i, t]);
+  const EJ_PLAN = {
+    'equilibrio-dinamico': [...cinco('meseta', ['Medida cada 6 minutos', 'Empieza con 1,6 mol/L', 'Medida cada 4 minutos', 'Empieza con 2 mol/L', 'Una tabla que tarda más']),
+      ...cinco('velocidad-inversa', ['Inversa con k = 0,5', 'Una k de 2 por minuto', 'Una k muy pequeña', 'Hay más A que B', 'Poca A y k grande']),
+      ...cinco('afirmacion', ['Lo que pasa con el NO₂', 'Una molécula que se parte', 'Cada segundo, dentro del tubo', 'Por qué el color no cambia', 'Ninguno de los dos se acaba'])],
+    'kc-kp': [...cinco('kc-directa', ['Kc del HI', 'Kc del NOCl', 'Kc del amoníaco', 'Kc del metanol', 'Kc del NO']),
+      ...cinco('heterogeneo', ['Carbón y CO₂', 'Hierro y vapor de agua', 'Con agua líquida']), ...cinco('despejar', ['Despejar [SO₃] con raíz', 'Despejar el N₂O₄']),
+      ...cinco('ecuacion-derivada', ['Al revés y a la mitad', 'Toda la ecuación por 2', 'Toda la ecuación a la mitad', 'La del NOCl, al revés', 'Al revés y por 2'])],
+    'cociente-q': [...cinco('sentido', ['Q del tubo de N₂O₄', 'Q del HI', 'Q del SO₃', 'Q del PCl₅', 'Q del amoníaco']),
+      ...cinco('tras-agregar', ['Más SO₂ en el recipiente', 'Más NO₂ en el tubo', 'Se retira PCl₅', 'Se retira HI', 'Más Cl₂ en el recipiente']),
+      ...cinco('q-moles', ['N₂O₄ y NO₂ en 2 L', 'Mezcla de HI en 4 L', 'Mezcla de PCl₅ en 2 L', 'Mezcla de SO₃ en 10 L', 'Mezcla de NOCl en 2 L'])],
+    'grado-reaccion': [...cinco('tabla-avance', ['El NO₂ que se formó', 'El I₂ que deja el HI', 'El SO₂ que deja el SO₃', 'El N₂ que deja el NH₃', 'El Cl₂ que deja el PCl₅']),
+      ...cinco('alfa-tabla', ['α desde el NO₂', 'α desde el H₂', 'α desde el O₂', 'α desde el PCl₃', 'α desde el N₂']),
+      ...cinco('kc-alfa', ['Kc del N₂O₄ con α', 'Kc del SO₃ con α', 'Kc del HI con α', 'Kc del NOCl con α', 'Kc con la mitad partida'])],
+    'presiones-kp': [...cinco('kp-directa', ['Kp del N₂O₄', 'Kp del SO₃', 'Kp del amoníaco', 'Kp del HI', 'Kp del metanol']),
+      ...cinco('kp-de-kc', ['N₂O₄ a 327 °C', 'PCl₅ a 427 °C', 'Amoníaco a 327 °C', 'SO₃ a 527 °C', 'NOCl a 727 °C']),
+      ...cinco('parcial-total', ['N₂O₄ y NO₂ a 4 atm', 'Mezcla de PCl₅ a 8 atm', 'Mezcla de SO₃ a 4 atm', 'Mezcla de amoníaco a 10 atm', 'Mezcla de HI a 4 atm'])],
+    'le-chatelier': [...cinco('volumen', ['Expandir el PCl₅', 'Comprimir el metanol', 'Comprimir el horno de cal', 'Expandir el NOCl', 'Comprimir con agua líquida']),
+      ...cinco('temperatura', ['Calentar el HI', 'Enfriar el amoníaco', 'Calentar el SO₃', 'Enfriar la caliza', 'Enfriar el SO₃']),
+      ...cinco('varios-cambios', ['Tres cambios al NH₃', 'Tres cambios al SO₃', 'Tres cambios al NO', 'Tres cambios al HI', 'Tres cambios al metanol'])],
+  };
+  // Un azar que toma la entrada i del banco «ejemplo» y deja al azar con semilla lo demás (el orden de los errores).
+  function rngEjemplo(tipo, i) {
+    const lista = BANCO_EJ[tipo], r = MP.crear(`equilibrio-ejemplo|${tipo}|${i}`);
+    return Object.assign({}, r, { elegir: l => (l === lista ? l[i] : r.elegir(l)) });
+  }
   function ejemplosDe(idea) {
-    const tipos = MP.TIPOS_POR_IDEA[idea], porNivel = { 1: [], 2: [], 3: [] }, E = [], titulos = {};
+    const E = [], porNivel = { 1: 0, 2: 0, 3: 0 };
     EJ_VISTOS[idea] = new Set();
-    for (const t of tipos) porNivel[MP.NIVEL[t]].push(t);
-    for (const nivel of [1, 2, 3]) {
-      const vistos = new Set();
-      let s = 0, k = 0;
-      while (k < 5 && s < 400) {
-        const tipo = porNivel[nivel][idx(s, porNivel[nivel].length)], o = MP.construir(tipo, MP.crear(`equilibrio-ejemplo|${tipo}|${s}`), s % 7 === 6 ? 'resuelve' : 'ahoraTu');
-        s++;
-        const clave = `${planoG(o.enunciado)}|${o.correcta}`;
-        if (vistos.has(clave)) continue;
-        vistos.add(clave);
-        EJ_VISTOS[idea].add(clave);
-        const quim = (planoG(o.enunciado).match(/[A-Z][A-Za-z]*[₀-₉][A-Za-z₀-₉]*/g) || []).pop(), base = quim && tipo !== 'afirmacion' ? `${TITULOS[tipo]}: ${quim}` : TITULOS[tipo];
-        titulos[base] = (titulos[base] || 0) + 1;
-        const ej = { nivel, titulo: titulos[base] > 1 ? `${base}, caso ${titulos[base]}` : base, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)),
-          solucion: [{ texto: o.solucion.slice(0, -1).map(planoG).join(' '), ecuacion: conv(o.solucion[o.solucion.length - 1]) }], respuesta: conv(o.respuesta) };
-        if (nivel === 3) {
-          const L = idx(k + IDEAS_ORDEN.indexOf(idea), 4), lista = o.errores.slice(0, 3).map(e => ({ t: e.texto, por: e.explicacion }));
-          lista.splice(L, 0, { t: o.correcta, bien: true });
-          ej.alternativas = lista.map(x => x.t);
-          lista.forEach((x, i) => { if (!x.bien) ej.solucion.push({ texto: [letra(LETRAS[i]), `: ${x.por}`] }); });
-          ej.respuesta = [letra(LETRAS[L]), ', ', ...conv(o.correcta)];
-        }
-        E.push(ej);
-        k++;
+    for (const [tipo, i, titulo] of EJ_PLAN[idea]) {
+      const nivel = MP.NIVEL[tipo], k = porNivel[nivel]++, o = MP.construir(tipo, rngEjemplo(tipo, i), 'ejemplo');
+      EJ_VISTOS[idea].add(`${planoG(o.enunciado)}|${o.correcta}`);
+      const ej = { nivel, titulo, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)),
+        solucion: [{ texto: o.solucion.slice(0, -1).map(planoG).join(' '), ecuacion: conv(o.solucion[o.solucion.length - 1]) }], respuesta: conv(o.respuesta) };
+      if (nivel === 3) {
+        const L = idx(k + IDEAS_ORDEN.indexOf(idea), 4), lista = o.errores.slice(0, 3).map(e => ({ t: e.texto, por: e.explicacion }));
+        lista.splice(L, 0, { t: o.correcta, bien: true });
+        ej.alternativas = lista.map(x => x.t);
+        lista.forEach((x, n) => { if (!x.bien) ej.solucion.push({ texto: [letra(LETRAS[n]), `: ${x.por}`] }); });
+        ej.respuesta = [letra(LETRAS[L]), ', ', ...conv(o.correcta)];
       }
+      E.push(ej);
     }
     return E;
   }
-  const TITULOS = { meseta: 'Leer la tabla', 'velocidad-inversa': 'Las dos velocidades', afirmacion: 'El tubo que no cambia', 'kc-directa': 'Armar Kc', heterogeneo: 'Con un sólido', despejar: 'Despejar una concentración',
-    'ecuacion-derivada': 'Otra ecuación', sentido: 'Q contra Kc', 'tras-agregar': 'Después del cambio', 'q-moles': 'Con moles y litros', 'tabla-avance': 'La fila de cambio', 'alfa-tabla': 'Hallar α', 'kc-alfa': 'Kc con α',
-    'kp-directa': 'Armar Kp', 'kp-de-kc': 'De Kc a Kp', 'parcial-total': 'Desde la presión total', volumen: 'Cambiar el volumen', temperatura: 'Cambiar la temperatura', 'varios-cambios': 'Tres cambios' };
 
   // ---------- Figuras ----------
   const ATOMOS = { N: { estilo: 'lleno', r: 5 }, O: { estilo: 'hueco', r: 4.5 }, Ar: { estilo: 'punto', r: 5 }, Ca: { estilo: 'lleno', r: 6 }, C: { estilo: 'punto', r: 4.5 } };

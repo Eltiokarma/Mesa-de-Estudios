@@ -2401,6 +2401,30 @@
      "respaldo": "hipotesis",
      "describe": "Hipótesis: resta al revés en la primera ley (W − Q), o cambia el signo de todo el resultado."
     },
+    "EL-SUMA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: suma las cargas de las dos esferas que se tocan y le da el total a cada una, sin repartirlo."
+    },
+    "EL-SIGNO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: suma las cargas sin sus signos, como si una negativa sumara lo mismo que una positiva."
+    },
+    "EL-UNA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: toma en cuenta solo una de las cargas (o una de las fuentes) y olvida la otra."
+    },
+    "EL-CV": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: en una serie, le da más voltaje al condensador de más capacidad (reparte el voltaje en proporción a la capacidad)."
+    },
+    "EL-REPARTO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: en una serie, reparte el voltaje en partes iguales sin mirar las capacidades."
+    },
+    "EL-PARALELO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: trata una serie como si fuera paralelo y le da a cada condensador todo el voltaje de la fuente."
+    },
     "T8": {
      "respaldo": "documentado",
      "describe": "Cree que todo el calor se vuelve energía interna y olvida el trabajo (Meltzer 2001)."
@@ -3281,6 +3305,30 @@
     "GE13-cuenta-caras": {
      "respaldo": "hipotesis",
      "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"
+    },
+    "GE-SIM-directo-recto": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, mide el segmento de A a B, que no la toca"
+    },
+    "GE-SIM-directo-baja": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, baja recto hasta ella, la sigue y sube recto: la toca, pero no es el más corto"
+    },
+    "GE-SIM-directo-suma": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, suma lo que se avanza a lo ancho y a lo alto, sin raíz"
+    },
+    "GE-SIM5-sin-horizontal": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta los planos verticales, uno por cada eje de la base, y olvida el horizontal a media altura"
+    },
+    "GE-SIM-doble": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta dos veces cada plano vertical"
+    },
+    "GE-SIM5-dos-horizontales": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"
     }
    },
    "pares": [
@@ -4897,6 +4945,30 @@
     "RMP262-la-cara": {
      "respaldo": "hipotesis",
      "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"
+    },
+    "FS-E01-regla-de-tres": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la regla de tres con los toques: el doble de toques tardaría el doble (PRO)"
+    },
+    "RMP1-por-toque": {
+     "respaldo": "hipotesis",
+     "describe": "Halla bien el intervalo, pero cuenta tantos intervalos como toques (RMP1)"
+    },
+    "RMP1-entre-toques": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el tiempo entre los toques, no entre los intervalos (RMP1)"
+    },
+    "FS-E08-sin-primera": {
+     "respaldo": "hipotesis",
+     "describe": "No cuenta la coincidencia del momento inicial (INI)"
+    },
+    "FS-E10-producto": {
+     "respaldo": "hipotesis",
+     "describe": "Usa el producto de los dos tiempos en vez del MCM (PRD)"
+    },
+    "FS-E14-uno-solo": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las veces de uno solo de los sucesos, no las coincidencias"
     }
    },
    "pares": [

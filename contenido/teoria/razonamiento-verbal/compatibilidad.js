@@ -925,10 +925,10 @@
 
   const RES_3 = [
     [Q(T('Lanchas del muelle', ['cartel', 'Muelle de Puno', 'la capitanía', 'los viajeros'], [
-      'Todas las lanchas de la mañana van a Taquile.', 'Algunas lanchas de la tarde van a Amantaní.', 'Ninguna lancha sale después de las 4.', 'Los boletos se compran en el muelle.',
-    ]), 'i', 'Una lancha sale a las 5.', 'la oración 3 dice que ninguna sale después de las 4: no puede haber una a las 5.', [
+      'Todas las lanchas de la mañana van a Taquile.', 'Algunas lanchas de la tarde van a Amantaní.', 'Ninguna lancha sale de noche.', 'Los boletos se compran en el muelle.',
+    ]), 'i', 'Una lancha sale de noche.', 'la oración 3 dice que ninguna sale de noche: ni una sola.', [
       ['lej', 'Al menos una lancha de la mañana va a Taquile.', 'si van todas, va al menos una: la oración 1 la obliga.'],
-      ['nen', 'Después de las 4 no sale ninguna lancha.', 'es lo que dice la oración 3.'],
+      ['nen', 'De noche no sale ninguna lancha.', 'es lo que dice la oración 3.'],
       ['aus', 'Las lanchas de la mañana salen llenas.', 'el cartel no dice cuánta gente viaja.'],
       ['dic', 'En el muelle se venden los boletos.', 'es lo que dice la oración 4.'],
     ]), 'A'],
@@ -974,7 +974,7 @@
     ]),
     Q(T('Buses a Juliaca', ['cartel', 'Terminal de Azángaro', 'la administración', 'los pasajeros'], [
       'Ningún bus a Juliaca sale antes de las 5 de la mañana.', 'Todos paran en Calapuja.', 'Algunos llevan carga en el techo.',
-    ]), 'i', 'Un bus a Juliaca sale a las 4.', 'la oración 1 dice que ninguno sale antes de las 5.', [
+    ]), 'i', 'Un bus a Juliaca sale a las 4 de la mañana.', 'la oración 1 dice que ninguno sale antes de las 5.', [
       ['lej', 'El primer bus a Juliaca para en Calapuja.', 'todos paran ahí, también el primero: la oración 2 la obliga.'],
       ['dic', 'Hay buses que llevan carga en el techo.', 'es lo que dice la oración 3.'],
       ['aus', 'Los buses a Juliaca tienen cuarenta asientos.', 'el cartel no dice cuántos asientos tienen.'],
@@ -995,7 +995,7 @@
     ]),
     Q(T('Postas del distrito', ['folleto', 'Red de salud de Lampa', 'la red de salud', 'los vecinos'], [
       'Todas las postas del distrito vacunan los sábados.', 'Solo algunas tienen dentista.', 'Ninguna cobra por la vacuna.',
-    ]), 'c', 'La vacuna es gratis en cualquier posta.', 'ninguna posta cobra por la vacuna: en cualquiera es gratis. Es la oración 3.', [
+    ]), 'c', 'La vacuna es gratis en cualquier posta del distrito.', 'ninguna posta cobra por la vacuna: en cualquiera es gratis. Es la oración 3.', [
       ['abs', 'En todas las postas del distrito atiende un dentista.', 'la oración 2 dice que solo algunas tienen dentista.', 'I'],
       ['neg', 'Las postas del distrito no vacunan los sábados.', 'la oración 1 dice que todas vacunan los sábados.'],
       ['mun', 'En las postas hay cola desde temprano.', 'eso pasa en muchas postas, y el folleto no lo dice.'],
@@ -1012,7 +1012,7 @@
     [Q(T('Taller de teatro', ['mensaje', 'Grupo del taller de teatro', 'el profesor Hugo', ''], [
       'Algunos alumnos del taller ya saben su papel.', 'El ensayo general es el viernes.',
     ]), 'c', 'Al menos un alumno ya sabe su papel.', '«algunos» asegura que hay uno o más.', [
-      ['abs', 'Todos los alumnos del taller ya saben su papel.', '«algunos» asegura que hay uno o más; el mensaje no dice si son todos.'],
+      ['abs', 'Todos los alumnos del taller ya saben su papel.', 'el mensaje dice «algunos»: uno o más, sin decir si son todos.'],
     ]), 'abs'],
     [Q(T('Días de mercado', ['cartel', 'Mercado de Juli', 'la administración', 'los compradores'], [
       'El mercado nunca abre los martes.', 'Los sábados abre desde las 5.',
@@ -1022,7 +1022,7 @@
     [Q(T('Becados del instituto', ['mural', 'Mural del instituto de Juliaca', 'la secretaría', 'los estudiantes'], [
       'No todos los becados viven en Juliaca.', 'La beca cubre la pensión.',
     ]), 'i', 'Todos los becados viven en Juliaca.', 'la oración 1 dice justo que no todos viven ahí.', [
-      ['lej', 'Al menos un becado vive fuera de Juliaca.', '«no todos viven en Juliaca» asegura que al menos uno no: la oración 1 la obliga.'],
+      ['lej', 'Al menos un becado vive fuera de Juliaca.', 'la oración 1 dice que no todos viven en Juliaca: al menos uno vive fuera.'],
     ]), 'lej'],
   ];
   const L2_3 = [
@@ -1034,7 +1034,7 @@
     ]),
     Q(T('Juegos del recreo', ['mural', 'Mural del patio', 'el auxiliar', 'los alumnos'], [
       'En el recreo siempre hay un profesor en el patio.', 'A veces se prestan las pelotas del colegio.', 'Nunca se juega en las escaleras.',
-    ]), 'i', 'Ayer no hubo profesor en el patio.', 'la oración 1 dice «siempre»: ayer también hubo uno.', [
+    ]), 'i', 'Ayer, en el recreo, no hubo profesor en el patio.', 'la oración 1 dice «siempre»: en el recreo de ayer también hubo uno.', [
       ['dic', 'Hay recreos en que se prestan las pelotas.', 'es lo que dice la oración 2: a veces.'],
       ['nen', 'En las escaleras no se juega.', 'la oración 3 dice que nunca se juega ahí.'],
     ]),

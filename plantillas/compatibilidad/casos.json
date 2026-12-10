@@ -9,7 +9,7 @@
     "item": "ludoteca"
    },
    "esperado": {
-    "texto": "Los juegos de mesa se usan solo dentro de la sala."
+    "texto": "Los juegos de mesa se usan solo adentro."
    }
   },
   {
@@ -20,7 +20,7 @@
     "item": "botica"
    },
    "esperado": {
-    "texto": "La botica atiende también los domingos."
+    "texto": "La botica atiende también los días domingo."
    }
   },
   {
@@ -53,7 +53,7 @@
     "item": "ludoteca"
    },
    "esperado": {
-    "texto": "Los juegos de mesa se usan solo dentro de la sala."
+    "texto": "Los juegos de mesa se usan solo adentro."
    }
   },
   {
@@ -64,7 +64,7 @@
     "item": "refuerzo"
    },
    "esperado": {
-    "texto": "A Óscar le toca ir al refuerzo de Matemática."
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
    }
   },
   {
@@ -86,7 +86,7 @@
     "item": "refuerzo"
    },
    "esperado": {
-    "texto": "A Óscar le toca ir al refuerzo de Matemática."
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
    }
   },
   {
@@ -97,7 +97,7 @@
     "item": "refuerzo"
    },
    "esperado": {
-    "texto": "A Óscar le toca ir al refuerzo de Matemática."
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
    }
   },
   {
@@ -108,7 +108,7 @@
     "item": "refuerzo"
    },
    "esperado": {
-    "texto": "A Óscar le toca ir al refuerzo de Matemática."
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
    }
   },
   {
@@ -119,7 +119,7 @@
     "item": "lectores"
    },
    "esperado": {
-    "texto": "Uno de los lectores del mes ya había ganado el año pasado."
+    "texto": "Un lector del mes ya ganó antes."
    }
   },
   {
@@ -130,7 +130,7 @@
     "item": "lectores"
    },
    "esperado": {
-    "texto": "Uno de los lectores del mes ya había ganado el año pasado."
+    "texto": "Un lector del mes ya ganó antes."
    }
   },
   {
@@ -152,7 +152,7 @@
     "item": "kioscos"
    },
    "esperado": {
-    "texto": "Al menos un kiosco no vende comida."
+    "texto": "Al menos un kiosco del parque no vende comida."
    }
   },
   {
@@ -174,7 +174,7 @@
     "item": "dormir"
    },
    "esperado": {
-    "texto": "A los 15 años, dormir poco no trae problemas."
+    "texto": "A los 15 años, dormir poco no hace daño."
    }
   },
   {
@@ -196,7 +196,7 @@
     "item": "dormir"
    },
    "esperado": {
-    "texto": "A los 15 años, dormir poco no trae problemas."
+    "texto": "A los 15 años, dormir poco no hace daño."
    }
   },
   {
@@ -207,7 +207,7 @@
     "item": "vereda"
    },
    "esperado": {
-    "texto": "Está bien estacionar las motos sobre la vereda."
+    "texto": "Está bien parquear la moto en la vereda."
    }
   },
   {
@@ -219,6 +219,17 @@
    },
    "esperado": {
     "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-22",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "canasta"
+   },
+   "esperado": {
+    "texto": "Don Raúl se queda sin canasta este año."
    }
   }
  ]

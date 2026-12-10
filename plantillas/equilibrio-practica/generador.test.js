@@ -2,8 +2,8 @@
 // partir de _datos o del texto del problema, con cuentas escritas aquí (no se usa ningún motor): la ecuación se lee como
 // texto, Kc, Kp y Q se arman con sus exponentes dejando fuera lo que no es gas, y el sentido sale de comparar Q con Kc,
 // de Δn o del signo de ΔH. Cada explicación de un error numérico da el valor de su alternativa. Los datos: lista de
-// líneas de 22 palabras o menos, sin consejos ni la respuesta. casos.json se armó con este mismo recálculo en un script
-// aparte (scratchpad quimica/verif/casos.js), sin el generador ni los motores.
+// líneas de 22 palabras o menos, sin consejos ni la respuesta. casos.json se comprobó además por un segundo camino (11 dic,
+// su campo «verificacion»): un script en Python que resuelve desde el texto que ve el alumno, con fracciones exactas.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -143,8 +143,10 @@ test('«Así se resuelve» no repite un enunciado de «Ahora tú»', () => {
   const MP = require('./motor.js');
   for (const tipo of gen.TIPOS) {
     const de = banco => { const c = new Set(); for (let s = 0; s < 300; s++) { const p = MP.CONSTRUIR[tipo](MP.crear(`rep|${tipo}|${s}`), banco); if (p) c.add(plano(p.enunciado) + plano(p.pregunta)); } return c; };
-    const a = de('ahoraTu');
-    for (const k of de('resuelve')) assert.ok(!a.has(k), `${tipo}: «${k}» sale en los dos bancos`);
+    const a = de('ahoraTu'), r = de('resuelve');
+    for (const k of r) assert.ok(!a.has(k), `${tipo}: «${k}» sale en los dos bancos`);
+    // El banco «ejemplo» (los ejemplos resueltos de la teoría) no comparte casos con los otros dos.
+    for (const k of de('ejemplo')) assert.ok(!a.has(k) && !r.has(k), `${tipo}: «${k}» es un ejemplo y sale en otro banco`);
   }
 });
 test('en el navegador, el generador baja sus dos motores si no están', () => {

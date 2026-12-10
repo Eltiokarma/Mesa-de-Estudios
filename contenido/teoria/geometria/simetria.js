@@ -293,7 +293,7 @@
       ['B′ = ', dF('(1; 4)')]),
   ];
 
-  // «En el mundo» (4k). Hecho conocido; la cita de la norma queda por verificar en su fuente (propuesta, decisión 7).
+  // «En el mundo» (4k). Hecho a la vista en las calles; la NTS 051-MINSA no se pudo leer en su texto oficial (solo resúmenes), así que no se cita (cierre, 10 dic).
   const MUNDO1 = {
     hecho: 'La palabra AMBULANCIA se pinta al revés',
     parrafos: [
@@ -312,7 +312,7 @@
       ],
       porque: 'El simétrico de cada punto queda a la misma distancia de la recta vertical, del otro lado. En la A, cada punto de la mitad izquierda tiene su pareja en la derecha: el reflejo cae sobre la misma letra.',
     },
-    fuente: 'Rotulado habitual de las ambulancias; en el Perú lo pide la norma técnica de transporte asistido del MINSA (NTS 051). Cita por verificar.',
+    fuente: 'Rotulado habitual de las ambulancias, que se ve en el frente de las del Perú y de muchos otros países.',
   };
 
   // «Así se resuelve» (idea 1): tres tipos que «Ahora tú» no pregunta igual (eje horizontal, distancia y eje desde P y P′).
@@ -669,7 +669,7 @@
   const MUNDO2 = {
     hecho: 'El rey de los naipes no tiene pies',
     parrafos: [
-      'En una baraja antigua, el rey, la reina y la sota se dibujaban de cuerpo entero, con pies. Si la carta te llegaba de cabeza, la girabas para mirarla bien, y ese gesto les avisaba a los demás jugadores que tenías una figura en la mano.',
+      'En una baraja antigua, el rey, la reina y la sota se dibujaban de cuerpo entero, con pies. Si la carta te llegaba de cabeza, la girabas para mirarla bien, y se cuenta que ese gesto les avisaba a los demás jugadores que tenías una figura en la mano.',
       'En el siglo XIX los fabricantes cambiaron el dibujo: partieron la figura por la mitad y la repitieron girada media vuelta en torno al centro de la carta. Desde entonces la carta tiene centro de simetría: de cabeza se ve exactamente igual, y nadie necesita girarla.',
     ],
     figura: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200"><rect x="100" y="14" width="120" height="172" rx="12" fill="none" stroke="currentColor" stroke-width="2"/><line x1="100" y1="100" x2="220" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="4 5"/><g fill="none" stroke="var(--c-o)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="160" cy="58" r="13"/><path d="M146 40l5 -12l9 9l9 -9l5 12"/><path d="M130 100c4 -22 16 -28 30 -28s26 6 30 28"/></g><g fill="none" stroke="var(--c-f)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 160 100)"><circle cx="160" cy="58" r="13"/><path d="M146 40l5 -12l9 9l9 -9l5 12"/><path d="M130 100c4 -22 16 -28 30 -28s26 6 30 28"/></g><circle cx="160" cy="100" r="4" fill="var(--c-i)"/></svg>',
@@ -684,7 +684,7 @@
       ],
       porque: 'Poner la carta de cabeza es girarla media vuelta en torno a su centro. Se ve igual solo si ese centro queda en la mitad entre cada punto del dibujo y otro punto igual: un centro de simetría.',
     },
-    fuente: 'International Playing-Card Society (i-p-c-s.org), historia de las figuras de dos cabezas, que se difundieron en el siglo XIX.',
+    fuente: 'International Playing-Card Society (i-p-c-s.org), historia de los naipes: con el dibujo de dos cabezas ya no hace falta girar la figura para verla bien. Encyclopaedia Britannica, «Playing card»: las figuras de dos cabezas son un invento del siglo XIX.',
   };
 
   function resuelve2(s) {
@@ -998,7 +998,7 @@
       ],
       porque: 'Dos reflejos en ejes que se cortan dan un giro del doble de su ángulo alrededor del cruce: 2 · 60° = 120°. Y un número par de reflejos no voltea.',
     },
-    fuente: 'Óptica elemental del espejo plano (por ejemplo, Hecht, Óptica, cap. 5). El caleidoscopio lo patentó David Brewster en 1817.',
+    fuente: 'Óptica elemental del espejo plano (por ejemplo, Hecht, Óptica, cap. 5). El caleidoscopio lo patentó David Brewster en Gran Bretaña en 1817 (patente n.º 4136).',
   };
 
   function resuelve3(s) {
