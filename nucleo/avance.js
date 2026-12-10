@@ -463,6 +463,11 @@
     { u: 'trigonometria.funciones-trigonometricas', p: 'prediccionFT', e: 'estudiadaFT',
       cambian: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'],
       antes: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'] },
+    // Etapa 16 (10 dic): Mezclas y aleaciones conservó precio-medio, aspa y quilates, los tres con otra Predice; quitó
+    // alcohol y sumó concentracion, retirar-reponer y venta (docs/etapa16/propuesta-aritmetica.md, decisión 5). Quien
+    // terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'aritmetica.mezclas-y-aleaciones', p: 'prediccionMZ', e: 'estudiadaMZ',
+      cambian: ['precio-medio', 'aspa', 'quilates'], antes: ['precio-medio', 'aspa', 'alcohol', 'quilates'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

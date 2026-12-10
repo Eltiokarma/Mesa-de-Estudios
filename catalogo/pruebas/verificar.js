@@ -885,6 +885,17 @@ const V = {
     const si = d.n1 * d.p1 / 100 + d.n2 * d.p2 / 100, todos = d.n1 + d.n2;
     return { correcta: si / todos * 100, errores: { 'AR15-promedio-simple': (d.p1 + d.p2) / 2, 'suma-los-porcentajes-de-los-grupos': d.p1 + d.p2, 'solo-el-grupo-grande': d.n1 > d.n2 ? d.p1 : d.p2 } };
   },
+  // mz-01 y mz-02 (10 dic, etapa 16: «Mezclas y aleaciones»; reserva: las formas ya tienen 10 pares). Verificados aquí sin
+  // el generador: el azúcar en gramos antes y después de hervir, y los kilos del aspa por fuerza bruta sobre el balance.
+  'mz-01': d => {
+    const puro = d.T0 * 1000 * d.p0 / 100, perdido = (d.T0 - d.T1) / d.T0 * 100;
+    return { correcta: puro / (d.T1 * 1000) * 100, errores: { 'concentracion-no-cambia': d.p0, 'baja-como-el-peso': d.p0 * d.T1 / d.T0, 'suma-el-porcentaje-perdido': d.p0 + perdido } };
+  },
+  'mz-02': d => {
+    const xs = []; for (let c = 0; c <= d.T; c++) if (c * d.p1 + (d.T - c) * d.p2 === d.m * d.T) xs.push(c);
+    if (xs.length !== 1) return null;
+    return { correcta: xs[0], errores: { 'aspa-al-reves': d.T - xs[0], 'AR15-mitad-y-mitad': d.T / 2, 'distancia-como-kilos': d.m - d.p1 } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;

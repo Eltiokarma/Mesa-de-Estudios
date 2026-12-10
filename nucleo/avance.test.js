@@ -1494,3 +1494,21 @@ test('Etapa 14, Inferencias rehecha: predicciones viejas sin huella borradas una
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 10 dic (etapa 16): Mezclas y aleaciones, rehecha: precio-medio, aspa y quilates con otra Predice; sale alcohol; entran tres.
+test('Etapa 16, Mezclas y aleaciones rehecha: predicciones viejas borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'aritmetica.mezclas-y-aleaciones';
+  const antes = ['precio-medio', 'aspa', 'alcohol', 'quilates'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(antes.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  A.migrar(est);
+  assert.equal(est.prediccionMZ, 1); assert.equal(est.estudiadaMZ, 1);
+  for (const id of ['precio-medio', 'aspa', 'quilates']) {
+    assert.equal(est.teoria[U].ideas[id].prediccion, undefined, `${id}: otra Predice, se vuelve a preguntar`);
+    assert.equal(est.teoria[U].ideas[id].hecha, true, `${id}: la idea sigue hecha`);
+  }
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'precio-medio': { hecha: true }, aspa: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});

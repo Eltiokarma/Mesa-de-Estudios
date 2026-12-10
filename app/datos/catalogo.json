@@ -3727,7 +3727,7 @@
        "de-morgan": "Equivalente es misma tabla",
        "cuantificadores": "Para todo y existe"
       },
-      "terminos": 24
+      "terminos": 25
      }
     },
     {
@@ -3823,7 +3823,7 @@
        "medias": "Proporción continua y medias",
        "cambios": "Cuando las cantidades cambian"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -3874,7 +3874,7 @@
        "reparto": "Reparto directamente proporcional",
        "inverso-compuesto": "Reparto inverso y compuesto"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3926,7 +3926,7 @@
        "grupos": "Porcentaje de grupos juntos",
        "igv": "El IGV y el precio final"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
@@ -3983,7 +3983,7 @@
      "nombre": "Mezclas y aleaciones",
      "temas": [
       "Precio medio",
-      "Mezclas alcohólicas",
+      "Concentración de una mezcla",
       "Regla del aspa",
       "Aleaciones y ley del oro en quilates"
      ],
@@ -4002,26 +4002,28 @@
      "potencial_visual": "medio",
      "grado": 4,
      "requiere": [
-      "aritmetica.razones-y-proporciones"
+      "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "mezclas-y-aleaciones",
       "mezclas",
       "porcentajes-planteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/mezclas-y-aleaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/arit-tiras.js"
+       "/nucleo/kit/piezas/arit-mezcla.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "precio-medio": "El precio medio pesa",
-       "aspa": "El aspa: distancias cruzadas",
-       "alcohol": "Grados: litros de alcohol puro",
-       "quilates": "Quilates: oro de cada 24 partes"
+       "precio-medio": "El precio medio",
+       "concentracion": "Concentración de una mezcla",
+       "aspa": "La regla del aspa",
+       "retirar-reponer": "Retirar y reponer",
+       "venta": "Vender la mezcla",
+       "quilates": "Aleaciones: ley y quilates"
       },
-      "terminos": 20
+      "terminos": 37
      }
     },
     {
@@ -4234,7 +4236,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
@@ -4294,7 +4296,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4350,7 +4352,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 45
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4410,7 +4412,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4468,7 +4470,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4528,7 +4530,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4582,7 +4584,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },
@@ -11520,6 +11522,31 @@
     "/plantillas/mezclas/index.html",
     "/plantillas/mezclas/motor.js",
     "/plantillas/mezclas/papel.json"
+   ],
+   "rehacer": true
+  },
+  "mezclas-y-aleaciones": {
+   "id": "mezclas-y-aleaciones",
+   "titulo": "Mezclas y aleaciones: precio medio, concentración, aspa, retirar y reponer, venta y quilates",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.mezclas-y-aleaciones"
+   ],
+   "url": "#/practica/mezclas-y-aleaciones",
+   "ideas": [
+    "precio-medio",
+    "concentracion",
+    "aspa",
+    "retirar-reponer",
+    "venta",
+    "quilates"
+   ],
+   "papel": "/plantillas/mezclas-y-aleaciones/papel.json",
+   "archivos": [
+    "/plantillas/mezclas-y-aleaciones/generador.js",
+    "/plantillas/mezclas-y-aleaciones/papel.json"
    ]
   },
   "mol-composicion": {
@@ -12113,7 +12140,8 @@
     "/plantillas/porcentajes-planteo/papel.json"
    ],
    "rehacer": [
-    "aritmetica.porcentajes"
+    "aritmetica.porcentajes",
+    "aritmetica.mezclas-y-aleaciones"
    ]
   },
   "porcentajes-sucesivos": {
