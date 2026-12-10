@@ -556,7 +556,8 @@
       ],
     },
     regla: {
-      texto: ['El condicional ', P, ' → ', Q, ', «si p, entonces q», es falso en un solo caso: ', P, ' verdadera y ', Q, ' falsa. Ahí ', P, ' es condición suficiente para ', Q, ', y ', Q, ' es condición necesaria para ', P, '. Además, ~', P, ' cambia el valor de ', P, '; ', P, ' ∧ ', Q, ' pide las dos verdaderas, y ', P, ' ∨ ', Q, ', al menos una.'],
+      // Texto plano: app/teoria.js lo pinta con esc() (con letras de color salía «[object Object]», lector en frío 10 dic).
+      texto: 'El condicional p → q, «si p, entonces q», es falso en un solo caso: p verdadera y q falsa. Ahí p es condición suficiente para q, y q es condición necesaria para p. Además, ~p cambia el valor de p; p ∧ q pide las dos verdaderas, y p ∨ q, al menos una.',
       ecuacion: ['V → F da F', SEP, 'V → V, F → V y F → F dan V'],
       condicion: 'p y q son proposiciones: cada una es verdadera o es falsa. El «o» incluye el caso en que las dos son verdaderas.',
       voz: 'Solo falla con V → F.',
@@ -1389,7 +1390,8 @@
       ],
     },
     regla: {
-      texto: ['La unión ', A, ' ∪ ', B, ' reúne a los que están en A, en B o en ambos. La intersección ', A, ' ∩ ', B, ', los que están en los dos. La diferencia ', A, ' − ', B, ', los de A que no están en B. El complemento ', A, '′, los de U que no están en A. Al contar la unión, el cruce se resta una vez.'],
+      // Texto plano: app/teoria.js lo pinta con esc() (con letras de color salía «[object Object]», lector en frío 10 dic).
+      texto: 'La unión A ∪ B reúne a los que están en A, en B o en ambos. La intersección A ∩ B, los que están en los dos. La diferencia A − B, los de A que no están en B. El complemento A′, los de U que no están en A. Al contar la unión, el cruce se resta una vez.',
       ecuacion: ['n(', A, `${NB}∪${NB}`, B, ') = n(', A, ') + n(', B, ') − n(', A, `${NB}∩${NB}`, B, ')', SEP, '12 + 9 − 5 = 16'],
       condicion: 'A y B son conjuntos de un mismo universo U, y cada elemento se cuenta una sola vez. Con tres conjuntos, las zonas se llenan desde el centro.',
       voz: 'El cruce se cuenta una sola vez.',
@@ -1744,7 +1746,8 @@
       ],
     },
     regla: {
-      texto: [A, ' ⊂ ', B, ' significa que todo elemento de A está en B. El vacío, ∅, y el mismo conjunto son subconjuntos de cualquier conjunto. El conjunto potencia P(', A, ') reúne todos los subconjuntos de A: si A tiene n(', A, ') elementos, P(', A, ') tiene 2 elevado a n(', A, '). El signo ∈ une un elemento con su conjunto; ⊂ une dos conjuntos.'],
+      // Texto plano: app/teoria.js lo pinta con esc() (con letras de color salía «[object Object]», lector en frío 10 dic).
+      texto: 'A ⊂ B significa que todo elemento de A está en B. El vacío, ∅, y el mismo conjunto son subconjuntos de cualquier conjunto. El conjunto potencia P(A) reúne todos los subconjuntos de A: si A tiene n(A) elementos, P(A) tiene 2 elevado a n(A). El signo ∈ une un elemento con su conjunto; ⊂ une dos conjuntos.',
       ecuacion: ['n[P(', A, ')] = ', { sup: ['2', ['n(', A, ')']] }, SEP, 'con 3 cremas: ', pot(2, 3), ' = 8'],
       condicion: 'un elemento repetido se cuenta una sola vez y el orden no importa. Subconjuntos propios de A: todos menos el mismo A.',
       voz: 'Cada elemento entra o no entra.',
@@ -2130,7 +2133,8 @@
       ],
     },
     regla: {
-      texto: ['∀x ∈ ', A, ': ', P, '(x) dice que todos los elementos de A cumplen la condición p; es falsa si hay un contraejemplo, un elemento que no la cumple. ∃x ∈ ', A, ': ', P, '(x) dice que al menos uno la cumple; es falsa solo si ninguno la cumple. Al negar, el cuantificador cambia y la condición se niega.'],
+      // Texto plano: app/teoria.js lo pinta con esc() (con letras de color salía «[object Object]», lector en frío 10 dic).
+      texto: '∀x ∈ A: p(x) dice que todos los elementos de A cumplen la condición p; es falsa si hay un contraejemplo, un elemento que no la cumple. ∃x ∈ A: p(x) dice que al menos uno la cumple; es falsa solo si ninguno la cumple. Al negar, el cuantificador cambia y la condición se niega.',
       ecuacion: ['~[∀x ∈ ', A, ': ', P, '(x)] ≡ ∃x ∈ ', A, ': ~', P, '(x)', SEP, '~[∃x ∈ ', A, ': ', P, '(x)] ≡ ∀x ∈ ', A, ': ~', P, '(x)'],
       condicion: 'x recorre solo los elementos de A, y «algún» significa al menos uno, no exactamente uno.',
       voz: 'Todos cae con uno; algún vive con uno.',

@@ -301,3 +301,25 @@ test('idea 1, 5 y «En el mundo»: no repiten lo de la unidad hermana de Aritmé
     assert.doesNotMatch(liso(def.ideas.find(i => i.id === id).predice.pregunta), re, `${id}: Predice como la de Aritmética`);
   }
 });
+
+// Lector en frío (10 dic): «La regla» salía con «,[object Object],» en cuatro ideas. app/teoria.js pinta con esc() (texto
+// plano) la regla y su condición, los títulos, la fuente de «En el mundo» y de los ejemplos, las etiquetas y opciones de
+// los controles y el glosario: ahí solo van textos, nunca listas con letras de color.
+test('los textos que la app pinta como texto plano son textos (sin «[object Object]»)', () => {
+  const planos = [];
+  for (const i of def.ideas) {
+    planos.push([`${i.id} título`, i.titulo], [`${i.id} regla`, i.regla.texto], [`${i.id} condición`, i.regla.condicion]);
+    if (i.mundo) planos.push([`${i.id} fuente del mundo`, i.mundo.fuente]);
+    for (const t of (i.lee && i.lee.tarjetas) || []) if (t.titulo !== undefined) planos.push([`${i.id} Lee`, t.titulo]);
+    for (const c of i.juega.controles || []) {
+      planos.push([`${i.id} control`, c.etiqueta]);
+      for (const o of c.opciones || []) planos.push([`${i.id} opción de control`, o.texto]);
+    }
+    for (const e of i.ejemplos) { planos.push([`${i.id} ejemplo`, e.titulo]); if (e.fuente !== undefined) planos.push([`${i.id} fuente`, e.fuente]); }
+  }
+  for (const g of def.glosario) for (const k of ['termino', 'simple', 'def', 'simbolo']) if (g[k] !== undefined) planos.push([`glosario ${g.termino} ${k}`, g[k]]);
+  for (const [donde, t] of planos) {
+    assert.equal(typeof t, 'string', `${donde}: la app lo pinta como texto plano y aquí no es un texto`);
+    assert.doesNotMatch(String(t), /\[object Object\]/, donde);
+  }
+});
