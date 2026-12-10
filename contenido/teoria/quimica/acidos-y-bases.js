@@ -548,7 +548,7 @@
       controles: [{ id: 'x', etiqueta: 'Ionizadas', min: 0, max: 10, paso: 1, inicio: 1, decimales: 0 }],
       dibujo: v => lupaCl(v.x),
       // Lector en frío (10 dic): el cociente salía con números, sin decir de qué concentraciones; ahora va su fórmula.
-      lectura: v => ['Cociente ', { frac: [['[H⁺] · [ClO₂⁻]'], ['[HClO₂]']] }, v.x === 0 ? ' = 0: sin iones' : ` = ${f(v.x * U4, 2)} · ${f(v.x * U4, 2)} / ${f((N4 - v.x) * U4, 2)}${ig(coc(v.x), 4)}${f(coc(v.x), 4)}`],
+      lectura: v => ['Cociente ', { frac: [['[H⁺] · [ClO₂⁻]'], ['[HClO₂]']] }, ...(v.x === 0 ? [' = 0: sin iones'] : [' = ', { frac: [[`${f(v.x * U4, 2)} · ${f(v.x * U4, 2)}`], [f((N4 - v.x) * U4, 2)]] }, `${ig(coc(v.x), 4)}${f(coc(v.x), 4)}`])],
       minimo: 3,
     },
     predice: {
