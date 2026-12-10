@@ -254,14 +254,22 @@
     Object.assign(g, { cx: 160, cy: 84, giros: ((d.giros || 0) % 4 + 4) % 4 });
     if (d.rotulo) pon(g, 84, 24, d.rotulo, { ancla: 'middle', peso: 400, color: 'h' });
     if (d.pie) pon(g, 160, 190, d.pie, { ancla: 'middle', peso: 400 });
+    // Con «antes», cada aspa pintada dice cuál es: la de antes (punteada) y la de después.
+    if (d.antes !== undefined) {
+      const lugar = k => [[250, 112, 'start'], [118, 50, 'end'], [70, 112, 'end'], [118, 160, 'end']][((k % 4) + 4) % 4];
+      const [ax, ay, aa] = lugar(d.antes), [bx, by, ba] = lugar(g.giros);
+      pon(g, ax, ay, 'antes', { ancla: aa === 'start' ? 'middle' : aa, peso: 400, color: 'o' });
+      pon(g, bx, by, 'después', { ancla: ba, peso: 600, color: 'o' });
+    }
     return g;
   }
   function dibMolinete(g) {
     const { cx, cy, giros, d } = g; let s = linea(cx, cy, cx, 172, { grosor: 3 });
     const pt = (r, a) => `${n(cx + r * Math.cos(a * RAD))} ${n(cy - r * Math.sin(a * RAD))}`;
     const aspa = (k, o) => `<path d="M${n(cx)} ${n(cy)}L${pt(62, 90 * k)}L${pt(40, 90 * k + 52)}Z" stroke-linejoin="round" ${o}/>`;
-    if (d.antes !== undefined) s += aspa(d.antes, `fill="none" stroke="${T.color('o')}" stroke-width="1.6" stroke-dasharray="4 4"`);
     for (let k = 0; k < 4; k++) s += k === giros ? aspa(k, `fill="${T.color('o')}" fill-opacity="0.45" stroke="${T.color('o')}" stroke-width="2"`) : aspa(k, 'fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.6"');
+    // La posición de antes va encima del aspa gris que ocupa ese lugar, para que se vea (lector en frío, 10 dic).
+    if (d.antes !== undefined) s += aspa(d.antes, `fill="${T.color('o')}" fill-opacity="0.12" stroke="${T.color('o')}" stroke-width="2" stroke-dasharray="5 4"`);
     s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="4" fill="currentColor"/>`;
     if (d.arco) {
       const a0 = 90 * (d.antes === undefined ? giros : d.antes) + 8, a1 = a0 + 74, ps = []; for (let a = a0; a <= a1; a += 6) ps.push([cx + 76 * Math.cos(a * RAD), cy - 76 * Math.sin(a * RAD)]);
@@ -351,7 +359,12 @@
     s += `<rect x="10" y="12" width="300" height="172" rx="10" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.6"/>`;
     s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${T.color('i')}" fill-opacity="0.16" stroke="${T.color('i')}" stroke-width="2" stroke-dasharray="5 5"/>`;
     s += T.linea(cx, cy, cx + R, cy, { color: 'i', grosor: 2 });
-    s += `<path d="M${cx - 6} ${cy + 7}H${cx + 6}L${cx} ${cy - 6}Z" fill="currentColor"/>`;
+    // El aspersor (dibujo de prueba): base, tubo y cabeza, con chorros punteados que salen hacia todos lados.
+    s += `<rect x="${cx - 7}" y="${cy + 6}" width="14" height="5" rx="2" fill="currentColor"/><rect x="${cx - 2}" y="${cy - 2}" width="4" height="9" fill="currentColor"/><circle cx="${cx}" cy="${cy - 3}" r="4.5" fill="currentColor"/>`;
+    for (const a of [40, 90, 140, 200, 250, 300]) {
+      const c = Math.cos(a * RAD), sn = Math.sin(a * RAD);
+      s += `<path d="M${n(cx + 8 * c)} ${n(cy - 3 - 8 * sn)}Q${n(cx + 22 * c)} ${n(cy - 3 - 22 * sn - 6)} ${n(cx + 34 * c)} ${n(cy - 3 - 34 * sn)}" fill="none" stroke="${T.color('i')}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/>`;
+    }
     const flor = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="1.8" fill="currentColor"/>`;
     s += flor(cx - 30, cy + 20) + flor(262, 72);
     return s;

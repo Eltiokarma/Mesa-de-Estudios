@@ -71,6 +71,7 @@ de la sangre; el ácido láctico del ejercicio): sí. OpenStax A&P 2e §23.4: el
 | 5 | variedad | práctica | `lewis` y `ph-base` dan 6 problemas distintos en 400 semillas; `grado-ionizacion`, `h-con-alfa`, `veces-ph`, `diluir-ph`, `k-conjugado`, `ph-mezcla-theta`, `volumen-equivalencia` y `concentracion-titulada`, 7. En el repaso se repiten pronto. | No se tocó; anotado para una pasada de la práctica. |
 | 6 | 15 | ejemplos 2.13 (D) y 2.15 (E) | «La D pone primero el número menor, 1,8» no explica el resto del orden; «la E calcula mal el α de HB» no da el valor del error (0,1 sin el · 100). | No se tocó (baratas, pero el lector puede pedir más; quedan para su ronda). |
 | 7 | texto | Juega de la idea 4 y «Lee» | «mol/L» se parte en «mol /L» porque «mol» es término tocable del glosario (de Soluciones). | Es de `app/teoria.js` (el término tocable no se une a lo que sigue); ver «Para el núcleo». |
+| 9 | 10 de las lecciones | revelar y Mira de la idea 4 | El título «Con el doble de agua» toca el borde derecho de la figura a 390 px. | «Doble de agua». |
 | 8 | texto | `h-con-alfa`, QM-INV | «dividir C entre 0,6 da 0,8333 mol/L»: cuatro decimales. | No se tocó. |
 
 ## Lo que está bien y hay que copiar al molde
@@ -114,7 +115,7 @@ Todo lo alto y lo medio quedó corregido, cada cosa con su prueba (que falla con
 - Media 6 y Baja 2: textos y fuentes de «En el mundo» de las ideas 2 y 3 (topes de 60 palabras y 140 caracteres).
 - Media 7: distractor D del ejemplo 6.11.
 - Media 8: rótulos de las curvas de la Mira de la titulación, con su prueba.
-- Baja 1: leyenda de k.
+- Bajas 1 y 9: leyenda de k; título de la caja de la lupa doble.
 - Quedan para Gerson: Baja 3 (Lewis y Arrhenius en la regla) y lo del núcleo. Quedan sin tocar las Bajas 4, 5, 6 y 8.
 - Después: validador con `calidad: 2` simulada (200 semillas): 0. `npm run -s test:corto` de la teoría, la práctica,
   `acidos-bases` y `quimica-conceptos`: en verde.

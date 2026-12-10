@@ -496,7 +496,7 @@
   const AT4 = chicos(0.7).atomos, ES4 = chicos(0.7).especies;
   const lupaCl = x => lupa([cajaCl(x, 'HClO₂ en una gota')], `${N4 - x} moléculas de HClO₂ enteras, ${x} iones H⁺ y ${x} iones ClO₂⁻.`, { separacion: 26, atomos: AT4, especies: ES4 });
   const X4D = Math.round(N4 * DIL4.ionizacion);
-  const lupaDil = lupa([cajaCl(Math.round(N4 * EQ4.ionizacion), `Antes: ${f(C4, 1)} mol/L`, 1), cajaCl(X4D, `Con el doble de agua`, 2)],
+  const lupaDil = lupa([cajaCl(Math.round(N4 * EQ4.ionizacion), `Antes: ${f(C4, 1)} mol/L`, 1), cajaCl(X4D, `Doble de agua`, 2)],
     `antes, ${N4 - 4} moléculas enteras y 4 pares de iones; con el doble de agua, ${N4 - X4D} enteras y ${X4D} pares de iones.`, { separacion: 24, alto: 170, cuentaPorFila: 1, atomos: AT4, especies: ES4 });
   const D4 = { ka: 'Para HA ⇌ H⁺ + A⁻: K_a = [H⁺] · [A⁻] / [HA], con las concentraciones del equilibrio', raiz: 'Si se ioniza menos del 5 %: [H⁺] = √(K_a · C)', raizB: 'Para una base débil que se ioniza menos del 5 %: [OH⁻] = √(K_b · C)',
     conj: 'En un par conjugado, a 25 °C: K_a · K_b = K_w = 10⁻¹⁴', alfa: 'Grado de ionización: α = [H⁺] / C · 100 %', ph: 'pH = −log [H⁺]', prod: 'log (a · b) = log a + log b' };
