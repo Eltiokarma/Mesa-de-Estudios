@@ -9,6 +9,14 @@ frío, ninguna tiene `calidad: 2` y la suite entera no se corrió. Gerson decidi
 Lo que sí está: las ocho unidades rehechas en borrador, con todas sus ideas y 15 ejemplos por idea, y sus propuestas en
 `docs/etapa16/propuesta-<curso>.md`. Con todo el árbol, `npm run -s catalogo` arma sin error (158 unidades, 301 plantillas).
 
+## Retomada (10 dic, sesión nueva)
+
+Una sesión nueva retomó la etapa sobre esta rama. Lanzó ocho constructores, uno por unidad, para terminar lo de la columna
+«Falta». Después vienen el auditor (`cierre-delegado.md`), el lector en frío y la integración por lotes. Los encargos
+comunes viven en el scratchpad de la sesión: `fin-comun.txt` es el del constructor, `aud-comun.txt` el del auditor y
+`lec-comun.txt` el del lector. Se armaron desde `etapa-delegada.md`, `cierre-delegado.md` y `lector-delegado.md`, y se les sumaron las reglas del encargo de
+la etapa.
+
 ## Estado de cada unidad
 
 «Reportó» quiere decir que el constructor alcanzó a mandar su estado (y lo dejó en «Estado al parar (10 dic)» de su
