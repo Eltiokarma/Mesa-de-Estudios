@@ -741,9 +741,11 @@
     const bien = pool.find(([p, e]) => zona(p, e) === pide), otras = ['metal', 'ion', 'hidroxido'].filter(z => z !== pide);
     const m1 = pool.find(([p, e]) => zona(p, e) === otras[0]), m2 = pool.find(([p, e]) => zona(p, e) === otras[1]), m3 = pool.find(pt => zona(pt[0], pt[1]) !== pide && pt !== m1 && pt !== m2 && pt[0] !== m1[0] && pt[0] !== m2[0] && pt[0] !== bien[0]);
     const txt = ([p, e]) => `pH ${fpH(p)} y ${fE(e)}`, correcta = txt(bien);
+    // «Así se resuelve» no muestra alternativas: los cuatro puntos van en la pregunta, de menor a mayor pH (sin usar el azar).
+    const listaPuntos = pts => { const t = pts.filter(Boolean).slice().sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(txt); return `${t.slice(0, -1).join('; ')} o ${t[t.length - 1]}`; };
     const ids = { metal: 'QM-PB-METAL', ion: 'QM-PB-ION', hidroxido: 'QM-PB-HIDROXIDO' };
     return { correcta, clave: correcta, _datos: { pide, punto: bien, malos: [m1, m2, m3] }, figura: { svg: mapaSVG(), alt: altMapa() },
-      enunciado: ['El diagrama de Pourbaix del zinc tiene tres zonas: Zn²⁺, Zn(OH)₂ y Zn.'], pregunta: [`¿En cuál de estos puntos es estable ${ZONAS[pide].nombre}?`], datos: [D6.mapa, D6.zona],
+      enunciado: [banco === 'resuelve' ? 'Diagrama de Pourbaix del zinc.' : 'El diagrama de Pourbaix del zinc tiene tres zonas: Zn²⁺, Zn(OH)₂ y Zn.'], pregunta: [banco === 'resuelve' ? `¿Dónde es estable ${ZONAS[pide].nombre}: ${listaPuntos([bien, m1, m2, m3])}?` : `¿En cuál de estos puntos es estable ${ZONAS[pide].nombre}?`], datos: [D6.mapa, D6.zona],
       errores: [m1, m2, m3].filter(Boolean).map((m, i) => err(i === 2 ? 'QM-PB-ZONA' : ids[zona(m[0], m[1])], txt(m), `Bien que ubicas el punto con sus dos datos. Pero a pH ${fpH(m[0])} y ${fE(m[1])} el punto ${descZona(zona(m[0], m[1]))}.`)),
       solucion: [[`El punto de pH ${fpH(bien[0])} y ${fE(bien[1])} ${descZona(pide)}.`], [`pH ${fpH(bien[0])}; E = `, v('f', fE(bien[1])), ` → ${ZONAS[pide].t}`]],
       pasos: [paso('pide', `Piden el punto que cae en la zona donde es estable ${ZONAS[pide].nombre}.`),

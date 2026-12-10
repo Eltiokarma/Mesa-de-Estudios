@@ -11,7 +11,8 @@ const Teoria = require('../../../nucleo/teoria.js');
 const def = require('./diagramas-de-flujo.js');
 for (const r of def.requiere) require(path.join(__dirname, '..', '..', '..', r));
 const idea = id => def.ideas.find(i => i.id === id);
-const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? (x.linea ? ` ${plano(x.linea)} ` : String(x.t ?? x.negrita ?? '')) : String(x ?? ''));
+// Los espacios que no cortan (entre un operador y sus datos) se leen como espacios.
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? (x.linea ? ` ${plano(x.linea)} ` : String(x.t ?? x.negrita ?? '')) : String(x ?? '')).replace(/\u00a0/g, ' ');
 const correcta = ops => ops.find(o => o.correcta).texto;
 const num = v => String(v).replace('-', '−').replace('.', ',');
 
@@ -290,6 +291,34 @@ test('fuga de forma en «Ahora tú»: la correcta es la mayor o la menor entre 1
     if (n >= 100 && (ext / n < 0.1 || ext / n > 0.75)) malos.push(`${i.id} tipo ${tipo}: ${Math.round(100 * ext / n)} %`);
   }
   assert.deepEqual(malos, []);
+});
+
+// Lector en frío, ronda 1 (10 dic).
+test('lector en frío: lo que trabó al lector queda resuelto', () => {
+  const crudo = x => (Array.isArray(x) ? x.map(crudo).join('') : x && typeof x === 'object' ? String(x.t ?? x.negrita ?? '') : String(x ?? ''));
+  // La regla de contador y acumulador dibuja un diagrama con C y S, y su nota habla de ellos.
+  const r4 = idea('contador-y-acumulador').regla.dibujo.datos, cajas4 = r4.nodos.map(nd => nd.t).join(' | ');
+  assert.ok(/C ← C \+ 1/.test(cajas4) && /S ← S \+ x/.test(cajas4), cajas4);
+  const r = ejecutar(r4); assert.equal(r.env.C, 5); assert.equal(r.env.S, 31);
+  // La Predice que estrena «mostrar x» lo explica en sus Datos.
+  assert.ok(idea('contador-y-acumulador').predice.datos.some(l => /^mostrar x:/.test(l)));
+  // Las dos máquinas encadenadas llevan una flecha de la primera a la segunda, en el lugar del paréntesis.
+  const i5 = idea('operadores');
+  for (const f of [i5.predice.dibujo.datos, i5.predice.revelar.datos, i5.mira.datos, i5.regla.dibujo.datos]) assert.equal(f.enlace, 'b');
+  for (const e of i5.ejemplos) {
+    const t = plano(e.enunciado), m = e.figura && e.figura.datos.maquinas;
+    if (/\(\d+ [∗#] \d+\) [∗#]/.test(t)) assert.equal(e.figura.datos.enlace, 'a', t);
+    else if (/[∗#] \(\d+ [∗#] \d+\)/.test(t)) assert.equal(e.figura.datos.enlace, 'b', t);
+    else if (m && m.length > 1) assert.ok(!e.figura.datos.enlace, t);
+    assert.ok(!/\d [∗#] \d/.test(crudo(e.enunciado)), `operador partible: ${t}`);
+  }
+  assert.ok(!/paréntesis/.test(i5.ahoraTu.voz.split(';')[0]), 'la voz de «Ahora tú» no supone un paréntesis');
+  assert.ok(!/entra primero|entra segundo/.test(i5.juega.leyenda.map(l => l.t).join(' ')), 'la leyenda no ata el color a la máquina');
+  // «·» no separa igualdades (se lee como producto).
+  for (const i of def.ideas) for (const ec of [i.regla.ecuacion].concat((i.mira.pasos || []).map(p => p.ecuacion))) assert.ok(!/ {2}· {2}/.test(crudo(ec || [])), `${i.id}: «·» como separador`);
+  // Luhn recuerda la regla del doble en la pregunta; piedra, papel o tijera dice el orden de filas y columnas.
+  assert.ok(/se le resta 9/.test(idea('contador-y-acumulador').mundo.pregunta.texto));
+  assert.ok(/orden piedra, papel y tijera/.test(plano(idea('tabla-de-operacion').mundo.parrafos)));
 });
 
 test('cada letra tiene su color en toda la unidad (molde §5b)', () => {

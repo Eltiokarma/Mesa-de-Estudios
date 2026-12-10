@@ -550,7 +550,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'Cuatro alumnos, uno por cada caso posible: con libro o sin libro, con el carné en la caja o sin dejarlo.' },
         { estado: { corte: 1 }, texto: 'Ana lleva libro y dejó su carné: cumple. Beto lleva libro y no lo dejó: es el único que rompe la regla.' },
-        { estado: { corte: 2 }, texto: 'Dana y Elio no llevan libro. El cartel no les pide nada, así que no pueden romperlo: con ellos la regla sigue en pie.' },
+        { estado: { corte: 2 }, texto: 'Dana y Elio no llevan libro. El cartel no les pide nada, así que no pueden romperlo. Elio está como Eva: sin carné, cumple solo porque no lleva libro.' },
         { estado: { corte: 2 }, texto: ['Con V y F: ', P, ' → ', Q, ' es falsa en un solo caso, el de Beto. En los otros tres es verdadera.'], ecuacion: ['V → V da V', SEP, 'V → F da F', SEP, 'F → V da V', SEP, 'F → F da V'] },
         { estado: { corte: 2, final: true }, texto: ['Llevarse un libro basta para tener que dejar el carné: ', P, ' es condición suficiente para ', Q, '. Y sin carné en la caja no sale ningún libro: ', Q, ' es condición necesaria para ', P, '.'] },
       ],
@@ -1632,7 +1632,7 @@
       solucion: [
         { texto: 'A todos los subconjuntos se les quitó el vacío y el mismo A:', ecuacion: ['62 + 2 = 64'] },
         { texto: 'Y 64 es 2 multiplicado 6 veces: A tiene 6 elementos.' },
-        { texto: '64 es el número de subconjuntos, no de elementos. 31 parte 62 en dos. 5 y 7 salen de no devolver bien los dos que se quitaron.' },
+        { texto: '64 es el número de subconjuntos, no de elementos. 31 parte 62 en dos, y 5 sale de 31 + 1 = 32 = 2⁵. 7 sale de duplicar 64: 128 = 2⁷.' },
       ],
       respuesta: ['n(', A, ') = ', MR('6')] },
     { nivel: 3, titulo: 'Un elemento más',
@@ -2383,7 +2383,7 @@
       solucion: [{ texto: 'Para el primer puesto hay 3 personas; para el segundo, las 2 que quedan; el tercero queda fijo.', ecuacion: ['3 · 2 · 1 = 6'] }],
       respuesta: [MR('6 maneras')] },
     { nivel: 1, titulo: 'Posible no es seguro',
-      enunciado: ['En una bolsa hay 4 caramelos de fresa y 1 de limón. Si sacas uno sin mirar, ¿es seguro que sea de fresa?'], datos: [DD.seguro],
+      enunciado: ['En una bolsa hay 4 caramelos de fresa y 1 de limón. Si sacas uno sin mirar, ¿es seguro que sea de fresa?'], datos: ['Seguro: pasa en todos los casos posibles. Posible: pasa en alguno'],
       solucion: [{ texto: 'Lo más probable es que salga de fresa, pero puede salir el de limón. Pasa en algunos casos, no en todos.' }],
       respuesta: [MR('No: es posible, no seguro')] },
     { nivel: 1, titulo: 'Un parentesco corto',

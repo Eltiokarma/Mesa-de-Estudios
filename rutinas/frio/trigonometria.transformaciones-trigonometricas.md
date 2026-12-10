@@ -201,3 +201,8 @@ Ninguna tarjeta trae dibujo; solo enunciado, Datos, Resuelto y respuesta. Compro
 - **Tarjeta 06** («cos α − cos β = −2 sen 90° · sen…», partida entre factores) y **09** (el dato tan 120° = −√3, que arma
   el distractor C): la primera parte entre factores; el dato de la segunda es un valor de tabla, no la respuesta.
 - **P y Q cambian de lugar entre Juega y Predice** (flechas-rombo): en cada caso, P es la del ángulo α. Se deja.
+
+Al cerrar, `ecuaciones-ancho` a 390 px dio dos más (el ejemplo 3 de cadena-flechas, «sen 15° + … + sen 115°», partido
+después de «+», y el paso nuevo del ejemplo 14 de doblar-y-doblar, partido después de «=»). El 3 pasó a «sen x + sen 4x + … +
+sen 10x» y el 14 va en tres igualdades separadas. Resultado: 61 pantallas, 386 renglones, ninguna ecuación partida en mal
+sitio. Validador con `calidad: 2` simulada en 200 semillas: 0 avisos.

@@ -1647,7 +1647,7 @@
   const MUNDO_MED = {
     hecho: 'El primer envase de Tetra Pak era un tetraedro',
     parrafos: [
-      'En 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Era liviano y se armaba con muy poco material.',
+      'En 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Era liviano y muy distinto de las botellas de vidrio que se usaban entonces.',
       'De esa forma viene el nombre de la empresa que lo fabricó: «Tetra» sale de «tetraedro». Como el envase se apoya sobre una de sus caras, su alto no es el largo de una arista, sino la altura del tetraedro, que es menor.',
     ],
     figura: fig(solidoFig(TET_MUNDO, 'Un envase de cartón con forma de tetraedro, apoyado sobre una de sus caras.', { opaco: true })),

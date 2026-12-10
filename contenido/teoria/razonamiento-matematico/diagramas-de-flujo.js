@@ -270,9 +270,11 @@
   const D_CS = 'C ← C + 1: C sube en 1.  S ← S + x: S sube lo que vale x.';
   const ERRORES = ['orden', 'falta', 'viejo', 'ambas', 'viejoCond', 'ninguna', 'menos', 'mas', 'post', 'ordenCuerpo'];
   const palabras = t => (String(t).match(/[\p{L}\d]+/gu) || []).length;
+  // Un operador y sus datos no se parten entre dos renglones («3 / ∗ 4»): espacios que no cortan (lector en frío, 10 dic).
+  const pega = t => (typeof t === 'string' ? t.replace(/ ([∗#]) /g, '\u00a0$1\u00a0') : t);
   function armarEjemplo(o, val, figura, sol, casoId) {
     const un = o.un || '', txtDe = v => (typeof v === 'string' ? v : `${num(v)}${un}`), resp = txtDe(o.resp !== undefined ? o.resp : val);
-    const e = { nivel: o.nivel, titulo: o.titulo, enunciado: o.enun, datos: o.datos, figura, solucion: sol, respuesta: [F(resp)], _caso: casoId };
+    const e = { nivel: o.nivel, titulo: o.titulo, enunciado: pega(o.enun), datos: o.datos, figura, solucion: sol, respuesta: [F(resp)], _caso: casoId };
     if (!figura) delete e.figura;
     if (o.espera !== undefined && o.espera !== val) throw new Error(`ejemplo «${o.titulo}»: la cuenta da ${val}, no ${o.espera}`);
     if (o.alts) {
@@ -282,7 +284,8 @@
       if (alts[ic] !== resp) throw new Error(`ejemplo «${o.titulo}»: la correcta no es ${alts[ic]} sino ${resp}`);
       if ('ABCDE'[ic] !== o.letra) throw new Error(`ejemplo «${o.titulo}»: la correcta está en ${'ABCDE'[ic]}, no en ${o.letra}`);
       e.alternativas = alts;
-      const motivos = filas.filter(f => f.length > 1).map(f => `${txtDe(f[0])} ${f[1]}`);
+      // Una alternativa en palabras va entre comillas, para que no se lea como el sujeto de la frase (lector en frío, 10 dic).
+      const motivos = filas.filter(f => f.length > 1).map(f => `${/[a-záéíóúñ]/i.test(txtDe(f[0])) ? `«${txtDe(f[0])}»` : txtDe(f[0])} ${f[1]}`);
       const una = `${Mayus(motivos.join('; '))}.`, mitad = Math.ceil(motivos.length / 2);
       const lineas = palabras(una) <= 48 ? [una] : [motivos.slice(0, mitad), motivos.slice(mitad)].map(l => `${Mayus(l.join('; '))}.`);
       e.solucion = sol.concat(lineas.map(texto => ({ texto })));
@@ -436,7 +439,7 @@
     },
     regla: {
       texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Cada caja del diagrama calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
-      ecuacion: [X, ' ← 2', X, '   ·   ', X, ' ← ', X, ' + 3'],
+      ecuacion: [X, ' ← 2', X, ';   ', X, ' ← ', X, ' + 3'],
       dibujo: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }, tabla: tablaX([4, 8, 11], { fin: true }) } })),
       condicion: 'cada caja se ejecuta una sola vez y en el orden de las flechas; si te saltas una caja o usas un valor que ya se borró, sale otro resultado.',
       voz: 'El valor de ahora, no el del inicio.',
@@ -670,7 +673,7 @@
     },
     regla: {
       texto: ['En un rombo se responde la condición con el valor que ', X, ' tiene al llegar, y se sigue una sola flecha: «sí» si se cumple y «no» si no. Los signos > y < no incluyen al igual; ≥ («mayor o igual») y ≤ («menor o igual») sí. Después de una rama se continúa por su flecha, sin volver a la otra.'],
-      ecuacion: ['4 > 4: no   ·   4 ≥ 4: sí'],
+      ecuacion: ['4 > 4: no;   4 ≥ 4: sí'],
       dibujo: dibujoAgencia(3, { extra: { nodos: diag(progJ2(3)).nodos.map((n, k) => (k === 4 ? Object.assign({}, n, { papel: 'seguro' }) : n)) } }),
       condicion: 'la condición se responde donde está el rombo, después de las cajas anteriores; si la respondes con el valor del inicio, puedes salir por la rama equivocada.',
       voz: 'Una sola flecha por visita.',
@@ -903,7 +906,7 @@
     },
     regla: {
       texto: 'Un bucle repite su cuerpo mientras la condición del rombo se cumple. La condición se revisa antes de cada vuelta, con el valor de ese momento: si falla en la primera visita, el cuerpo no se ejecuta ninguna vez. Para seguirlo se anota una fila por vuelta, y se sale apenas la condición falla.',
-      ecuacion: ['sí: una vuelta más   ·   no: salir del bucle'],
+      ecuacion: ['sí: una vuelta más;   no: salir del bucle'],
       dibujo: fig(Object.assign(dibujoJ3(20, { sinFinal: true, vacia: true }).datos, { apagados: [2], activo: 3, nota: [{ t: '0 vueltas: x sigue en 20', papel: 'seguro' }] })),
       condicion: 'alguna caja del cuerpo cambia la variable del rombo y la acerca a la salida; si ninguna lo hace, la condición se cumple siempre y el bucle no termina.',
       voz: 'Preguntar, dar la vuelta y volver a preguntar.',
@@ -1228,7 +1231,7 @@
     ej({ nivel: 3, titulo: 'El promedio de lo mostrado', letra: 'B', p: P14A, pide: 'suma', espera: 40, resp: 10,
       datos: DA.concat(['Promedio: la suma de los valores dividida entre cuántos son.']),
       enun: 'El diagrama empieza con x = 4 y muestra x mientras x ≤ 16. ¿Cuál es el promedio de los valores mostrados?',
-      sol: resuelto(P14A, correr(P14A), 'suma').slice(1, 3).concat([{ texto: 'El promedio necesita las dos cuentas: la suma de lo mostrado, que es 40, y cuántos valores son, que es 4.', ecuacion: ['40 ÷ 4 = ', F('10')] }]),
+      sol: resuelto(P14A, correr(P14A), 'suma').slice(1, 3).concat([{ texto: 'Se mostraron 4, 8, 12 y 16: cada vuelta muestra x antes de sumarle 4, y el 20 ya no se muestra. El promedio necesita las dos cuentas: la suma de lo mostrado, que es 40, y cuántos valores son, que es 4.', ecuacion: ['40 ÷ 4 = ', F('10')] }]),
       alts: (R, alt) => [[alt({}, 'suma'), 'da la suma de lo mostrado y no la divide'], [10], [alt({}, 'cuenta'), 'da cuántos valores son: el contador'], [(4 + 8 + 12) / 3, 'deja fuera el 16, aunque «menor o igual» lo incluye']] }),
     ej({ nivel: 3, titulo: 'Un mostrar después del bucle', letra: 'C', p: P15A, pide: 'suma', espera: 66, datos: DA,
       enun: 'El diagrama empieza con x = 3. Muestra x en cada vuelta y una vez más al salir del bucle. ¿Cuánto suman todos los valores mostrados?',
@@ -1316,7 +1319,7 @@
     }
     throw new Error('casoOp');
   }
-  const enunOp = c => `Se define ${c.defs.map(d => d.t).join(' y ')}. ¿Cuánto vale ${textoEx(c.x)}?`;
+  const enunOp = c => pega(`Se define ${c.defs.map(d => d.t).join(' y ')}. ¿Cuánto vale ${textoEx(c.x)}?`);
   const conAb = defs => (defs.some(d => /ab/.test(d.t)) ? [DAB] : []);
   const datosOp = c => (c.tipo === 'directo' ? [DOP] : [DOP, DPAR]).concat(conAb(c.defs));
   function opcionesOp(c) {
@@ -1588,7 +1591,7 @@
     }
     throw new Error('casoTabla');
   }
-  const enunT = c => (c.tipo === 'inverso' ? `La tabla define la operación ∗. ¿Cuál es el inverso de ${num(c.x[1])}?` : `La tabla define la operación ∗. ¿Cuánto vale ${textoT(c.x)}?`);
+  const enunT = c => pega(c.tipo === 'inverso' ? `La tabla define la operación ∗. ¿Cuál es el inverso de ${num(c.x[1])}?` : `La tabla define la operación ∗. ¿Cuánto vale ${textoT(c.x)}?`);
   const datosT = c => (c.tipo === 'casillas' ? [DT, DPAR] : [DT, DN, DI]);
   function opcionesT(c) {
     const { T, x, ev } = c, e = neutro(T), ds = [];
@@ -1674,13 +1677,13 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'Se prueba cada número con todos los demás. La fila del 3 dice 1, 2, 3 y 4: repite los encabezados de arriba. Con el 3 primero, el otro dato queda igual.' },
         { estado: { corte: 1 }, texto: 'La columna del 3 también repite los encabezados de la izquierda: 1, 2, 3 y 4. Con el 3 segundo, el otro dato también queda igual.' },
-        { estado: { corte: 2 }, texto: ['El 3 deja igual a cualquier otro por los dos lados: es el elemento neutro de esta tabla, y se le llama e.'], ecuacion: [A, ' ∗ 3 = ', A, '   ·   3 ∗ ', A, ' = ', A] },
+        { estado: { corte: 2 }, texto: ['El 3 deja igual a cualquier otro por los dos lados: es el elemento neutro de esta tabla, y se le llama e.'], ecuacion: [A, ' ∗ 3 = ', A, ';   3 ∗ ', A, ' = ', A] },
         { estado: { corte: 3 }, texto: 'El 1 no lo es, aunque lo sea al multiplicar: en esta tabla, 1 ∗ 2 da 4, y el 2 no quedó igual. Cada tabla tiene su propio neutro, o no tiene ninguno.' },
       ],
     },
     regla: {
       texto: ['En una tabla de operación, el primer dato elige la fila y el segundo, la columna. El elemento neutro, e, deja igual a cualquier otro por los dos lados: su fila y su columna repiten los encabezados. El inverso de ', A, ' es el elemento que, operado con ', A, ' en los dos órdenes, da el neutro. Hay tablas sin neutro.'],
-      ecuacion: [A, ' ∗ e = ', A, '   ·   e ∗ ', A, ' = ', A, '   ·   ', A, ' ∗ (inverso de ', A, ') = e'],
+      ecuacion: [A, ' ∗ e = ', A, ';   e ∗ ', A, ' = ', A, ';   ', A, ' ∗ (inverso de ', A, ') = e'],
       dibujo: figT(T6, { marcas: [{ fila: 2 }, { col: 2 }, { celda: [2, 2], papel: 'seguro' }] }),
       condicion: 'la tabla trae todas sus casillas y se comprueban los dos órdenes; si la fila de un elemento repite los encabezados pero su columna no, ese elemento no es neutro.',
       voz: 'El neutro deja igual; el inverso lleva al neutro.',
@@ -1691,7 +1694,7 @@
       hecho: 'Piedra, papel o tijera es una tabla de operación',
       parrafos: [
         'En piedra, papel o tijera, cada par de gestos tiene un ganador, y dos gestos iguales empatan. Eso es una tabla de operación: a ∗ b es el gesto que gana, o el mismo gesto si los dos son iguales.',
-        'En esa tabla, la fila de la piedra dice piedra, papel y piedra: al papel lo deja igual, porque pierde con él; a la tijera, no.',
+        'Si las filas y las columnas van en el orden piedra, papel y tijera, la fila de la piedra dice piedra, papel y piedra: al papel lo deja igual, porque pierde con él; a la tijera, no.',
       ],
       pregunta: {
         texto: '¿Cuál de los tres gestos es el elemento neutro de esa tabla?',

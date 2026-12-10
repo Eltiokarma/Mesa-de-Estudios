@@ -170,7 +170,7 @@ test('auditoría: notación presentada y hechos con cautela', () => {
   const lee6 = I('pourbaix').lee.tarjetas.map(t => t.texto).join(' ');
   assert.match(lee6, /se escribe \[H⁺\]/);
   // El E° de una reacción se distingue del de un par en la regla de la idea 3.
-  assert.equal(I('espontaneidad').regla.ecuacion[0].nota, 'de la reacción');
+  assert.equal(I('espontaneidad').regla.ecuacion[0].nota, 'reacción');
   assert.match(def.letras.E, /reacción/);
   // Idea 2, «En el mundo»: los relojes suelen usar pilas de óxido de plata, y el litio no es el más bajo de toda tabla.
   const m2 = I('potencial-fem').mundo.parrafos.join(' ');
@@ -185,4 +185,28 @@ test('auditoría: en las escalas con muchos pares, la flecha no lleva rótulo (s
   assert.ok(sinRotulo(I('espontaneidad').juega.dibujo({ met: 'Zn', ion: 'Cu' })));
   assert.ok(sinRotulo(def.laboratorio[0].dibujo({ met: 'Zn', ion: 'Cu' })));
   assert.match(plano(I('potencial-fem').juega.lectura({ a: 'Zn', b: 'Cu' })), /1,10 V/);
+});
+
+test('lector en frío, ronda 1: una sola convención espacial y datos que no regalan', () => {
+  // La escala de potenciales se dibuja horizontal: los textos dicen derecha o izquierda, nunca arriba o abajo.
+  for (const id of ['potencial-fem', 'espontaneidad', 'celda-electrolitica']) {
+    const i = I(id), vis = textos([i.lee, i.juega.consigna, i.juega.voz, i.predice, i.mira.pasos, i.regla.texto, i.regla.voz, i.mundo, i.ejemplos]).join(' ');
+    assert.doesNotMatch(vis, /más (arriba|abajo)|tan abajo|de arriba se|arriba el cobre|abajo el magnesio/, id);
+  }
+  // Idea 3: las dos flechas que llegan al 0 no llevan rótulo (se encimaban); los valores van en Mira.
+  assert.ok(I('espontaneidad').regla.dibujo.datos.elementos.filter(e => e.tipo === 'salto').every(e => !e.rotulo));
+  // Idea 1: el pie de «En el mundo» no dice a qué extremo va el zinc; el ejemplo del circuito no habla de un foco.
+  assert.doesNotMatch(I('pila-galvanica').mundo.figura.datos.nombre, /extremo|plano/);
+  assert.doesNotMatch(plano(ej('pila-galvanica', 'El circuito completo').enunciado), /foco/);
+  // Idea 4: los Datos de «Pila y electrólisis» no traen los signos ya puestos; las barras dicen «grafito», no «C».
+  assert.doesNotMatch(ej('celda-electrolitica', 'Pila y electrólisis').datos.map(plano).join(' '), /es el polo negativo|unido al polo negativo/);
+  assert.equal(I('celda-electrolitica').juega.dibujo({ fu: 'izq', on: 'si' }).datos.izq.electrodo, 'grafito');
+  // Idea 6: «En el mundo» dice qué es el diagrama del hierro; «Así se resuelve» de zonas da los puntos en la pregunta.
+  assert.match(I('pourbaix').mundo.pregunta.texto, /armado como el del zinc/);
+  for (let s = 0; s < 30; s += 3) {
+    const r = I('pourbaix').resuelve.generar(s), t = plano(r.enunciado);
+    if (/Dónde es estable/.test(t)) assert.match(t, /pH \d+ y [−+]?\d,\d+ V; .* o pH/, t);
+  }
+  // Idea 5: la regla dice qué son m y M.
+  assert.match(I('electrolisis-faraday').regla.texto, /m es la masa y M, la masa molar/);
 });

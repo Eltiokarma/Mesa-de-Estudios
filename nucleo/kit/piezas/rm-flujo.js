@@ -186,7 +186,7 @@
     // tarjeta de la segunda que la recibe; por la izquierda a la tarjeta a, por la derecha a la tarjeta b.
     if (ms.length > 1 && (d.enlace === 'a' || d.enlace === 'b')) {
       const xr = d.enlace === 'a' ? 160 : 306, xc = d.enlace === 'a' ? cxs[1] - 53 : cxs[1] + 53;
-      s += `<polyline data-enlace="${d.enlace}" points="${cxs[0]},${n(y + 134)} ${cxs[0]},${n(y + 141)} ${xr},${n(y + 141)} ${xr},${n(y + 14)} ${n(xr + (xc > xr ? 2 : -2))},${n(y + 14)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>`
+      s += `<polyline data-enlace="${d.enlace}" points="${cxs[0]},${n(y + 134)} ${cxs[0]},${n(y + 139)} ${xr},${n(y + 139)} ${xr},${n(y + 14)} ${n(xr + (xc > xr ? 2 : -2))},${n(y + 14)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>`
         + T.flecha(xr, y + 14, xc, y + 14, { grosor: 1.6 });
     }
     return s;
