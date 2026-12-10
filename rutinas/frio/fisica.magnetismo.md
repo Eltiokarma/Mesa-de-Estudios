@@ -119,3 +119,37 @@ En los otros 72 ejemplos (los que no son tarjeta) también comprobé cada cuenta
 - tarjeta 10: «sen 180° = 0» en los Datos regala la respuesta.
 - tarjeta 06: el error «toma 10 cm como 0,001 m» no es creíble.
 - fuerza-carga, 8 Ahora tú: la etiqueta «v» queda montada sobre el borde del cuadro.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada una con su prueba, que falla con la versión anterior. Capturas nuevas en
+`/tmp/claude-0/s/810348975748/scratchpad/aud-fisica/lector3/`. Validador con `calidad: 2` simulada (200 semillas): 0.
+
+- **Pila al revés (oersted Lee; fuerza-cable Juega y ejemplo 4):** la pieza `fis-iman` acepta `pilas: [{ mas: 'der' }]`
+  (la pila reflejada, con su «+» y su borne a la derecha). En el cartón la corriente sube por el cable y vuelve por la
+  izquierda: «+» a la derecha. En el alambre colgado el «+» va del lado por donde sale la corriente (izquierda si va a la
+  derecha; derecha si va a la izquierda). Pruebas: «la pila pone su «+»…» (`fis-iman.test.js`) y «la pila de cada dibujo
+  tiene el «+» del lado por donde sale la corriente» (juego en los dos sentidos, Lee y ejemplos).
+- **Datos que faltaban o regalaban:** fuerza-carga, Lee 3 dice «de 2 × 10⁷ m/s»; orbita, Lee 3 dice «unos 8,8 × 10⁶
+  m/s»; el juego del alambre rotula «campo B⃗ de 0,5 T: entra» (con L = 20 cm y el peso de 0,12 N ya se calcula la
+  misión); el Lee del alambre dibuja 0,8 A, no los 1,2 A de la misión. Ejemplo «En contra del campo»: los Datos traen
+  sen 0°, sen 90° y sen 180° para elegir. Pruebas nuevas. Lo de orbita Predice (r ≈ 2,5 cm y 17,9 ns) no se cambia: es
+  el estado del que parte la pregunta, después del juego; lo que se pregunta (doble rapidez) no se ve.
+- **«arriba» con dos sentidos:** convención en toda la unidad: lo vertical de la mesa es «hacia el techo» (Lee 1 de
+  oersted, glosario «mano derecha»); en una vista desde arriba, «el borde de arriba de la pantalla» (Lee 2 de oersted lo
+  dice; ejemplo «Hacia dónde apunta el campo», Mira de fuerza-cable). Prueba «vista desde arriba: «arriba» con un solo
+  sentido».
+- **Rótulos:** «norte» y «sur» de los pedazos del Mira de la idea 1 van dentro de su mitad (vista más cerca, `V_PED`, y la
+  pieza los pone dentro cuando caben) y sin halo (kit.css lo ponía a todo rótulo; sobre el gris se leía como letra con
+  borde). «brújula» del cartón, junto a la brújula; «pila» del alambre, fuera del cable. La «v» de una velocidad vertical
+  en «Ahora tú» de fuerza-carga va al costado de la punta, lejos del borde de la zona. Pruebas en `fis-iman.test.js` y
+  `magnetismo.test.js`.
+- **Respuestas con π:** la solución de «Ahora tú» (espira, solenoide, período) agrega su valor decimal («= 0,96π mT ≈
+  3,02 mT»). Las opciones siguen con π, como en el examen (decidido por la sesión, Gerson revisa después).
+- **Tarjeta 06:** la alternativa «0,04 A la toma como 0,001 m» pasa a «4000 A lee los 8 μT como 8 mT».
+- **Se deja, con su razón:** (a) espira-solenoide «nunca dibuja una espira sola»: sí la dibuja, en Lee 2 («Una espira,
+  de frente», corriente antihoraria y campo que sale), Mira 4–5 y los ejemplos 3 y 9; el lector solo veía la primera
+  tarjeta de Lee y el primer paso de Mira. (b) Datos con la fórmula del cable recto en «Así se resuelve» de la espira:
+  el contrato (punto 13) pide las fórmulas entre las que se elige cuando el ejercicio practica elegir. (c) Pitágoras en
+  los Datos de «Ahora tú» de la idea 1: es la fórmula, no el paso hecho. (d) Tarjeta 05 sin el sentido: la pregunta pide
+  cuánto mide.

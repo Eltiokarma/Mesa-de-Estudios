@@ -243,4 +243,7 @@ Tomadas por la sesión con la opción recomendada; Gerson revisa después. Detal
    unos 20 μT»; el resonador va sin nombre de hospital (las notas sobre el del Cayetano Heredia se contradicen). Ninguna
    fuente primaria se pudo abrir desde la sesión (who.int, igp.gob.pe, sungeosphere.org y noaa.gov no resuelven).
 3. **Se quedan, para mirar:** la gotita de miligramos con microculombios (idea 4, ejemplo 14 y práctica «gota»), clásico
-   de academia pero imposible; el halo del rótulo «norte»; dos mesas de laboratorio en lugar de tres.
+   de academia pero imposible; dos mesas de laboratorio en lugar de tres.
+4. **Lector en frío:** «arriba» con un solo sentido (lo vertical es «hacia el techo»; en una vista desde arriba, «el
+   borde de arriba de la pantalla»); las respuestas con π de «Ahora tú» siguen con π en las opciones y su solución da
+   el decimal; la pila de `fis-iman` acepta `mas: 'der'`.

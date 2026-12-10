@@ -71,7 +71,7 @@ Ninguno. Ninguna cuenta mal, ningún sentido de fuerza o de campo al revés, nin
 | B4 | 9 (orden) | práctica `fis-magnetismo`, tipos «cable-campo» y «cable-corriente» | El error MG-ESPIRA nombra la espira en la práctica de la idea 2. | Cambiarlo por el de la distancia al cuadrado. Se deja: el cambio mueve las entradas de `casos.json` (el error de d² cae fuera de escala con 2 a 4 cm y obliga a reintentar). Para Gerson, menor. |
 | B5 | 10 (creíble) | idea 4, ejemplo 14, y práctica tipo «gota» | Una gotita de 1 a 5 mg con 2 a 8 μC: esa carga en una gota de un milímetro es imposible (decenas de millones de voltios). Es un clásico de academia. | Dejar; para Gerson: «una partícula» o cargas en nanoculombios. |
 | B6 | 8 (pantalla bien usada) | juegos de las ideas 1 y 2 | La figura deja mucho blanco: el imán de 6 cm en una vista de 20 cm de ancho (la brújula recorre de −8 a 8 cm), y el cable con su brújula en la mitad derecha de una vista centrada. | Dejar en la 1 (el recorrido lo exige); en la 2, encuadrar el juego de −4,5 a 7,5 cm daría un 27 % más. No se toca: es poco y mueve las pruebas de encuadre. |
-| B7 | estilo | figura de Predice de la idea 1 y del juego | El rótulo «norte» sobre la mitad gris lleva un halo claro que se lee como letra con borde. | Dejar o pintar el rótulo en tinta sin halo (pieza). Para Gerson, al mirar las capturas. |
+| B7 | estilo | figura de Predice de la idea 1 y del juego | El rótulo «norte» sobre la mitad gris lleva un halo claro que se lee como letra con borde. | Rótulos de dentro del imán sin halo (pieza). Corregido en la ronda del lector (`rutinas/frio/fisica.magnetismo.md`). |
 | B9 | 3 (rótulos) | juego de la idea 4 | Las dos marcas de la pantalla del televisor dicen «marca»; la misión pide «la de arriba». Se entiende por la posición. | Dejar; si se cambia, «marca de arriba» no cabe a la derecha de la pantalla sin mover el dibujo. |
 | B8 | propuesta, decisión 10 | laboratorio | Quedan dos mesas (la 3D y «Dos cables a tu medida»); la propuesta decía dos mesas nuevas más la 3D. Cada mesa dice su idea. | Dejar; anotar en la propuesta. |
 
@@ -119,7 +119,7 @@ Todas con su prueba, que falla con la versión anterior (comprobado antes de cam
 - **B3:** `mg-01` A y B traen «Datos: B = μ₀·I/(2π·d) …; 1 cm = 0,01 m; 1 T = 1 000 000 µT». La prueba de la reserva
   (`catalogo/pruebas/pruebas.test.js`, 63 en verde) ya cubre que ningún número del enunciado sea una opción: con
   «1 m = 100 cm» fallaba (100 µT es una opción de B), por eso va «1 cm = 0,01 m».
-- **B4 a B9:** se dejan, con su razón arriba; B5, B7 y B8 quedan para Gerson (`docs/etapa17/propuesta-fisica.md`,
+- **B4 a B9:** se dejan, con su razón arriba (B7 se corrigió después, con la ronda del lector); B5 y B8 quedan para Gerson (`docs/etapa17/propuesta-fisica.md`,
   «Decisiones para Gerson»).
 
 Después de corregir: validador con `calidad: 2` simulada y 200 semillas, 0 hallazgos; pruebas de la unidad, de
