@@ -249,3 +249,53 @@ compenso un poco que en Predice 2 y en la 11 la que duda o la que «no se sabe»
 - Tarjeta 11: el Datos define «propuesta extrema» y empuja a descartar la correcta C («siempre»).
 - Tarjeta 12: hay que saber que Juliaca está en el altiplano; el texto no lo dice.
 - Niveles: los n14 no son más difíciles que los n8; tienen alternativas de relleno (pileta, bomberos, regalo del vivero).
+
+---
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Lo que pesa:
+- **Tarjeta 09 (timbre) y regla 3.** El lector tenía razón: el texto no contaba cómo era antes. La oración 2 dice ahora
+  «tocó a mano la campana, que las otras semanas no se usa», y la regla se reescribió para leerse de una vez: «La que
+  dependía solo de eso pierde su apoyo: si el texto cuenta cómo era antes, vuelve eso; si no, ni se afirma ni se niega».
+  Voz: «¿El texto cuenta cómo era antes? Entonces vuelve eso». La etiqueta de la respuesta en la idea 3 pasa de «es lo
+  que queda en pie» a «es lo que se puede decir con ese cambio».
+- **Tarjeta 05 (paseo).** «Saldrá si también hay permiso» daba por suficientes dos requisitos que el texto solo pide. La
+  clave es ahora «Para salir, aún necesita el permiso de la dirección»; el resuelto dice «el requisito de los inscritos
+  ya se cumplió; el mural pide otro más».
+- **Tarjeta 11 (agua hervida).** Datos de la idea 4 suma una línea: «Repetir un «siempre» o un «nunca» que el texto mismo
+  pone no es ir más lejos». En el glosario, «extremo»: «suele traer un «todo», un «nunca» o un «prohibir» que el texto
+  no pone».
+- **Fugas.** «En el mundo» 1: la correcta ya no copia «indicios» («Que es posible, aunque no está asegurado»).
+  «En el mundo» 4: el párrafo ya no dice «es una comunicación privada» («el correo también queda protegido»). Predice 4:
+  «Que en Robótica la tarea tome poco rato». «Ahora tú» de la luz: «Que alguien lo apague antes de irse». Predice 1 y 3:
+  una trampa más que duda («Quizá no se pueda: el folleto es de Mañazo», «Quizá tampoco habría llovido…»). Con eso y lo
+  de la auditoría, ninguna regla de forma de la prueba propia se aparta más de 9 puntos del azar, en la unidad ni por idea.
+  Que la correcta de una pregunta de «probable» dude (02, 06, 08) es propio de esas preguntas; la medida por idea queda
+  dentro de la vara.
+- **Tarjeta 12.** El caso dice «Un colegio de Juliaca, en el altiplano, …».
+- **Niveles.** Se cambiaron los dos rellenos que el lector nombró: la pileta (ahora «Que plante los árboles que crezcan
+  más rápido», que tienta) y los bomberos («Todos deben salir del mercado de inmediato»). El regalo del vivero queda.
+  Hacer más difíciles todos los n14 es trabajo de otra ronda: queda para Gerson.
+- **Idea 2, Ahora tú.** El texto de la lluvia en el recreo (copia la oración 1) pasó al final de la lista: el primero
+  que sale ahora es el de la combi.
+- **Así se resuelve.** Cada idea abre en otra hoja: idea 1 en la 16, idea 2 en la 17, idea 3 en la 18, idea 4 en la 19.
+
+Lo menor:
+- Idea 1, Juega: la leyenda dice «el caso, cuando se puede llevar».
+- Idea 4, Juega: los botones dicen «A: prohibir», «B: un mapa», «C: cuando quiera», «D: enchufes».
+- Idea 4, Predice: «Para: los alumnos». «Ahora tú»: «Mural del aula de 5.º A».
+- Nivel 2: el resuelto ya no nombra dos veces la trampa (la línea de descartes deja fuera la letra de «La trampa»).
+- Tarjeta 10: la pregunta es «¿La persona que escribe respondería así?» («quien» sin tilde era correcto, pero se leía
+  como pregunta).
+
+No se tocó (fuera de la unidad o decisión de Gerson):
+- Idea 1, La regla: el recuadro del caso pasa a violeta porque en la regla es «lo que se puede decir»; es el código de
+  color de toda la unidad.
+- Idea 2, La regla: 9 líneas, dentro del tope de 60 palabras.
+- Idea 4, fila de ideas: el círculo cortado es de la app (`app/teoria.js`), no de la unidad.
+- Las alternativas salen antes del texto en las tarjetas de nivel 2 y 3: es el orden de la tarjeta en `app/teoria.js`
+  (igual en todo verbal). Para Gerson: decidir si en verbal la figura va antes que las alternativas.
+
+Pruebas: `extrapolacion.test.js` 46 de 46 (el juez aparte con las claves nuevas), validador con `calidad: 2` simulada sin
+problemas.
