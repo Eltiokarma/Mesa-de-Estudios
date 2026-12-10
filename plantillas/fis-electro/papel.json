@@ -1,0 +1,87 @@
+{
+  "titulo": "Electrostática: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un tubo de PVC se frota y queda con una carga de −4,8 nC. ¿Cuántos electrones ganó? Datos: Carga de un cuerpo: q = ± n · e, con n el número de electrones que ganó o perdió. Carga elemental: e = 1,6 × 10⁻¹⁹ C. 1 nC = 10⁻⁹ C. Alternativas: A) 3 × 10¹⁰ electrones   B) 7,68 × 10¹⁰ electrones   C) unos 0,33 × 10¹⁰ electrones   D) 30 × 10¹⁰ electrones",
+      "respuesta": "A) 3 × 10¹⁰ electrones",
+      "pasos": [
+        "4,8 nC = 4,8 × 10⁻⁹ C, sin contar el signo.",
+        "n = 4,8 × 10⁻⁹ / 1,6 × 10⁻¹⁹ = 3 × 10¹⁰ electrones."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Dos esferitas con +4 nC y +6 nC están a 6 cm una de otra. ¿Con qué fuerza se repelen, en micronewtons? Datos: Ley de Coulomb: F = k · q₁ · q₂ / r², con las cargas sin signo. k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 μN = 10⁻⁶ N. Alternativas: A) 60 μN   B) 3,6 μN   C) 25 μN   D) 0,006 μN",
+      "respuesta": "A) 60 μN",
+      "pasos": [
+        "En coulombs y metros: F = 9 × 10⁹ · 4 × 10⁻⁹ · 6 × 10⁻⁹ / 0,06².",
+        "F = 60 μN sobre cada esferita."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una esfera pequeña tiene una carga de +6 nC. Un punto está a 3 cm de su centro. ¿Cuánto vale el campo eléctrico en ese punto, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 1 800 kN/C   B) 1,8 kN/C   C) 60 kN/C   D) 0,9 kN/C",
+      "respuesta": "C) 60 kN/C",
+      "pasos": [
+        "E = 9 × 10⁹ · 6 × 10⁻⁹ / 0,03² = 60 000 N/C.",
+        "Son 60 kN/C, alejándose de la esfera."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un punto está a 6 cm de una carga de +4 nC y a 6 cm de otra de −1 nC. ¿Cuánto vale el potencial eléctrico en ese punto? Datos: Potencial de una carga puntual Q a una distancia r: V = k · Q / r, con el signo de Q. k = 9 × 10⁹ N·m²/C². El potencial de varias cargas es la suma de sus potenciales. 1 nC = 10⁻⁹ C. 1 cm = 0,01 m. Alternativas: A) 450 V   B) 7 500 V   C) 750 V   D) 600 V",
+      "respuesta": "A) 450 V",
+      "pasos": [
+        "De la positiva: 9 × 10⁹ · 4 × 10⁻⁹ / 0,06 = 600 V. De la negativa: −150 V.",
+        "V = 600 + (−150) = 450 V."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un condensador de 6 μF y uno de 12 μF se conectan en serie. ¿Cuál es la capacidad equivalente? Datos: En serie: 1 / C_eq = 1 / C₁ + 1 / C₂; todos guardan la misma carga. En paralelo: C_eq = C₁ + C₂; todos tienen el mismo voltaje. Alternativas: A) 0,25 μF   B) 4 μF   C) 9 μF   D) 18 μF",
+      "respuesta": "B) 4 μF",
+      "pasos": [
+        "1 / C_eq = 1/6 + 1/12 = 18/72.",
+        "C_eq = 72/18 = 4 μF."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un condensador de 5 μF está cargado a 40 V. ¿Cuánta energía guarda, en microjoules? Datos: Energía de un condensador: U = ½ · C · ΔV² = Q² / (2 · C). Con C en μF y ΔV en voltios, U sale en μJ. Alternativas: A) 200 μJ   B) 8 000 μJ   C) 100 μJ   D) 4 000 μJ",
+      "respuesta": "D) 4 000 μJ",
+      "pasos": [
+        "U = ½ · 5 · 40².",
+        "U = 4 000 μJ."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Dos esferas metálicas iguales, sobre soportes de plástico, tienen +22 nC y −6 nC. Se tocan y se separan. ¿Con qué carga queda cada una? Datos: Dos esferas metálicas iguales que se tocan quedan con la misma carga. En un sistema aislado, la suma de las cargas no cambia. Alternativas: A) +16 nC   B) +14 nC   C) +8 nC   D) +11 nC",
+      "respuesta": "C) +8 nC",
+      "pasos": [
+        "Total: 22 + (−6) = 16 nC.",
+        "Cada una: 16 / 2 = +8 nC."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una carga de +8 nC y otra de −4 nC están a 6 cm. El punto P está entre ellas, a 3 cm de la primera. ¿Cuánto vale el campo eléctrico en P, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². El campo sale de las cargas positivas y entra a las negativas. Los campos se suman como flechas: a favor se suman, en contra se restan. 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 120 kN/C   B) 3,6 kN/C   C) 80 kN/C   D) 40 kN/C",
+      "respuesta": "A) 120 kN/C",
+      "pasos": [
+        "Campos en P: 80 kN/C y 40 kN/C.",
+        "Los dos apuntan hacia la negativa: 80 + 40 = 120 kN/C."
+      ]
+    }
+  ]
+}

@@ -9,30 +9,6 @@
   ],
   "nota": "Diez pares, dos por cada módulo del curso. Comparten motor con aritmética y álgebra, pero los ítems son otros (planteo, juegos, engranajes, inducción, relojes).",
   "errores": {
-    "T09-promedia-porcentajes": {
-      "respaldo": "hipotesis",
-      "describe": "Promedia los porcentajes de dos grupos de distinto tamaño (T09)"
-    },
-    "T27-suma-porcentajes": {
-      "respaldo": "hipotesis",
-      "describe": "Suma porcentajes que tienen bases distintas"
-    },
-    "T01-un-solo-grupo": {
-      "respaldo": "hipotesis",
-      "describe": "Responde con el porcentaje de un solo grupo, el más grande"
-    },
-    "T01-partidos-con-ganador": {
-      "respaldo": "hipotesis",
-      "describe": "Responde los partidos con ganador en vez de los empatados"
-    },
-    "T23-empate-quita-dos": {
-      "respaldo": "hipotesis",
-      "describe": "Cree que cada empate le quita 2 puntos al total del torneo"
-    },
-    "T22-partidos-dobles": {
-      "respaldo": "hipotesis",
-      "describe": "Cuenta cada partido dos veces: n(n − 1) partidos"
-    },
     "RM4-resta-en-encuentro": {
       "respaldo": "hipotesis",
       "describe": "Resta las rapideces cuando los móviles van uno hacia el otro (RM4)"
@@ -346,7 +322,37 @@
     "RMP255-sin-dobles": {"respaldo": "hipotesis", "describe": "Suma los puntos del dominó sin los dobles"},
     "RMP260-cara-vista": {"respaldo": "hipotesis", "describe": "Cuenta 7 por cada dado de la pila, también la cara de arriba, que se ve"},
     "RMP261-sin-la-de-arriba": {"respaldo": "hipotesis", "describe": "Olvida la cara de abajo del dado de arriba de la pila"},
-    "RMP262-la-cara": {"respaldo": "hipotesis", "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"}
+    "RMP262-la-cara": {"respaldo": "hipotesis", "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"},
+    "FS-E01-regla-de-tres": {"respaldo": "hipotesis", "describe": "Arma la regla de tres con los toques: el doble de toques tardaría el doble (PRO)"},
+    "RMP1-por-toque": {"respaldo": "hipotesis", "describe": "Halla bien el intervalo, pero cuenta tantos intervalos como toques (RMP1)"},
+    "RMP1-entre-toques": {"respaldo": "hipotesis", "describe": "Divide el tiempo entre los toques, no entre los intervalos (RMP1)"},
+    "FS-E08-sin-primera": {"respaldo": "hipotesis", "describe": "No cuenta la coincidencia del momento inicial (INI)"},
+    "FS-E10-producto": {"respaldo": "hipotesis", "describe": "Usa el producto de los dos tiempos en vez del MCM (PRD)"},
+    "FS-E14-uno-solo": {"respaldo": "hipotesis", "describe": "Cuenta las veces de uno solo de los sucesos, no las coincidencias"},
+    "T09-promedia-porcentajes": {
+      "respaldo": "hipotesis",
+      "describe": "Promedia los porcentajes de dos grupos de distinto tamaño (T09)"
+    },
+    "T27-suma-porcentajes": {
+      "respaldo": "hipotesis",
+      "describe": "Suma porcentajes que tienen bases distintas"
+    },
+    "T01-un-solo-grupo": {
+      "respaldo": "hipotesis",
+      "describe": "Responde con el porcentaje de un solo grupo, el más grande"
+    },
+    "T01-partidos-con-ganador": {
+      "respaldo": "hipotesis",
+      "describe": "Responde los partidos con ganador en vez de los empatados"
+    },
+    "T23-empate-quita-dos": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que cada empate le quita 2 puntos al total del torneo"
+    },
+    "T22-partidos-dobles": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta cada partido dos veces: n(n − 1) partidos"
+    }
   },
   "pares": [
     {
@@ -2547,6 +2553,8 @@
     {"par": "rm-35", "plantilla": "rm-cortes-ideas", "unidad": "razonamiento-matematico.cortes-y-pesadas", "nombreUnidad": "Cortes, pesadas y balanzas", "mide": "Una pesada parte un montón en dos partes conocidas: repartir con la pesa a un lado y sacar ahorran pesadas frente a pesar de a pesa", "A": {"enunciado": "Un bodeguero tiene un saco de 45 kg de arroz, una balanza de dos platillos y una sola pesa de 5 kg. ¿Cuál es el menor número de pesadas para separar 15 kg?", "datos": {"N": 45, "p": 5, "T": 15}, "opciones": [{"texto": "3 pesadas", "valor": 3, "error": "RMP235-de-a-pesa"}, {"texto": "1 pesada", "valor": 1, "error": "RMP245-una-menos"}, {"texto": "2 pesadas", "valor": 2, "correcta": true}, {"texto": "4 pesadas", "valor": 4, "error": "RMP239-dos-mas"}]}, "B": {"enunciado": "Un bodeguero tiene un saco de 40 kg de azúcar, una balanza de dos platillos y una sola pesa de 6 kg. ¿Cuál es el menor número de pesadas para separar 14 kg?", "datos": {"N": 40, "p": 6, "T": 14}, "opciones": [{"texto": "2 pesadas", "valor": 2, "correcta": true}, {"texto": "4 pesadas", "valor": 4, "error": "RMP239-dos-mas"}, {"texto": "1 pesada", "valor": 1, "error": "RMP245-una-menos"}, {"texto": "3 pesadas", "valor": 3, "error": "RMP235-de-a-pesa"}]}},
     {"par": "rm-36", "plantilla": "rm-recreativos-ideas", "unidad": "razonamiento-matematico.juegos-recreativos", "nombreUnidad": "Elementos recreativos", "mide": "En el dominó cada número sale una vez más que la cantidad de números: n + 2 veces, porque en su doble sale dos veces", "A": {"enunciado": "Un juego de dominó usa los números del 0 al 5 y trae una sola ficha por cada pareja de números, dobles incluidos. ¿Cuántos puntos suman todas sus fichas juntas?", "datos": {"n": 5}, "opciones": [{"texto": "90 puntos", "valor": 90, "error": "RMP255-n-mas-uno"}, {"texto": "105 puntos", "valor": 105, "correcta": true}, {"texto": "15 puntos", "valor": 15, "error": "RMP256-una-vez"}, {"texto": "75 puntos", "valor": 75, "error": "RMP255-sin-dobles"}]}, "B": {"enunciado": "Un juego de dominó usa los números del 0 al 8 y trae una sola ficha por cada pareja de números, dobles incluidos. ¿Cuántos puntos suman todas sus fichas juntas?", "datos": {"n": 8}, "opciones": [{"texto": "36 puntos", "valor": 36, "error": "RMP256-una-vez"}, {"texto": "288 puntos", "valor": 288, "error": "RMP255-sin-dobles"}, {"texto": "360 puntos", "valor": 360, "correcta": true}, {"texto": "324 puntos", "valor": 324, "error": "RMP255-n-mas-uno"}]}},
     {"par": "rm-37", "plantilla": "rm-recreativos-ideas", "unidad": "razonamiento-matematico.juegos-recreativos", "nombreUnidad": "Elementos recreativos", "mide": "En una pila de dados, las caras tapadas son pares de opuestas que suman 7, más la opuesta de la cara de arriba", "A": {"enunciado": "Leo arma una torre con 3 dados de ludo sobre el piso, y en lo más alto se ve un 5. ¿Cuánto suman los puntos escondidos, los de cada cara que toca el piso u otro dado?", "datos": {"k": 3, "a": 5}, "opciones": [{"texto": "14 puntos", "valor": 14, "error": "RMP261-sin-la-de-arriba"}, {"texto": "16 puntos", "valor": 16, "correcta": true}, {"texto": "21 puntos", "valor": 21, "error": "RMP260-cara-vista"}, {"texto": "19 puntos", "valor": 19, "error": "RMP262-la-cara"}]}, "B": {"enunciado": "Leo arma una torre con 4 dados de ludo sobre el piso, y en lo más alto se ve un 2. ¿Cuánto suman los puntos escondidos, los de cada cara que toca el piso u otro dado?", "datos": {"k": 4, "a": 2}, "opciones": [{"texto": "23 puntos", "valor": 23, "error": "RMP262-la-cara"}, {"texto": "28 puntos", "valor": 28, "error": "RMP260-cara-vista"}, {"texto": "21 puntos", "valor": 21, "error": "RMP261-sin-la-de-arriba"}, {"texto": "26 puntos", "valor": 26, "correcta": true}]}},
+    {"par": "fs-01", "plantilla": "rm-sucesos-ideas", "unidad": "razonamiento-matematico.frecuencia-de-sucesos", "nombreUnidad": "Frecuencia de sucesos", "mide": "El tiempo de una tanda es el de sus intervalos, uno menos que los toques: el doble de toques no tarda el doble", "A": {"enunciado": "Durante el desfile escolar, el bombo de la banda suena 5 veces en 8 segundos: el primer golpe al empezar, el último al terminar y todos con la misma separación. Con ese mismo ritmo, ¿cuánto dura una tanda de 11 golpes?", "datos": {"N": 5, "T": 8, "N2": 11}, "opciones": [{"texto": "17,6 s", "valor": 17.6, "error": "FS-E01-regla-de-tres"}, {"texto": "16 s", "valor": 16, "error": "RMP1-entre-toques"}, {"texto": "20 s", "valor": 20, "correcta": true}, {"texto": "22 s", "valor": 22, "error": "RMP1-por-toque"}]}, "B": {"enunciado": "En la estación, el tren silba 4 veces en 9 segundos: el primer silbido al empezar, el último al terminar y todos con la misma separación. Con ese mismo ritmo, ¿cuánto dura una tanda de 10 silbidos?", "datos": {"N": 4, "T": 9, "N2": 10}, "opciones": [{"texto": "27 s", "valor": 27, "correcta": true}, {"texto": "30 s", "valor": 30, "error": "RMP1-por-toque"}, {"texto": "20,25 s", "valor": 20.25, "error": "RMP1-entre-toques"}, {"texto": "22,5 s", "valor": 22.5, "error": "FS-E01-regla-de-tres"}]}},
+    {"par": "fs-02", "plantilla": "rm-sucesos-ideas", "unidad": "razonamiento-matematico.frecuencia-de-sucesos", "nombreUnidad": "Frecuencia de sucesos", "mide": "Dos sucesos que empiezan juntos coinciden cada MCM, no cada producto; en un tramo, las coincidencias son los intervalos más una", "A": {"enunciado": "En un taller, una máquina sella una caja cada 8 segundos y otra pega una etiqueta cada 12 segundos. Ahora las dos lo hacen en el mismo instante. ¿Cuántas veces lo hacen en el mismo instante en los próximos 144 segundos, contando esta vez y la del final?", "datos": {"a": 8, "b": 12, "T": 144}, "opciones": [{"texto": "19 veces", "valor": 19, "error": "FS-E14-uno-solo"}, {"texto": "7 veces", "valor": 7, "correcta": true}, {"texto": "2 veces", "valor": 2, "error": "FS-E10-producto"}, {"texto": "6 veces", "valor": 6, "error": "FS-E08-sin-primera"}]}, "B": {"enunciado": "En un parque de diversiones, la montaña rusa arranca cada 6 minutos y la rueda grande, cada 10 minutos. Ahora arrancan en el mismo instante. ¿Cuántas veces arrancan en el mismo instante en los próximos 120 minutos, contando esta vez y la del final?", "datos": {"a": 6, "b": 10, "T": 120}, "opciones": [{"texto": "4 veces", "valor": 4, "error": "FS-E08-sin-primera"}, {"texto": "21 veces", "valor": 21, "error": "FS-E14-uno-solo"}, {"texto": "3 veces", "valor": 3, "error": "FS-E10-producto"}, {"texto": "5 veces", "valor": 5, "correcta": true}]}},
     {"par": "tg-01", "plantilla": "rm-datos-ideas", "unidad": "razonamiento-matematico.tablas-graficos-y-suficiencia", "nombreUnidad": "Tablas, gráficos y suficiencia de datos", "mide": "El porcentaje de dos grupos juntos sale de pasar cada porcentaje a cantidad con su propia base, no de promediarlos ni sumarlos", "A": {"enunciado": "En un simulacro, en el aula 1, de 60 alumnos, aprobó el 25 %. En el aula 2, de 20 alumnos, aprobó el 65 %. ¿Qué porcentaje de los 80 alumnos aprobó?", "datos": {"n1": 60, "p1": 25, "n2": 20, "p2": 65}, "opciones": [{"texto": "45 %", "valor": 45, "error": "T09-promedia-porcentajes"}, {"texto": "35 %", "valor": 35, "correcta": true}, {"texto": "90 %", "valor": 90, "error": "T27-suma-porcentajes"}, {"texto": "25 %", "valor": 25, "error": "T01-un-solo-grupo"}]}, "B": {"enunciado": "A un taller de danza se inscribieron 50 alumnos en la mañana y asistió el 80 %. En la tarde se inscribieron 30 y asistió el 40 %. ¿Qué porcentaje de los 80 inscritos asistió?", "datos": {"n1": 50, "p1": 80, "n2": 30, "p2": 40}, "opciones": [{"texto": "80 %", "valor": 80, "error": "T01-un-solo-grupo"}, {"texto": "120 %", "valor": 120, "error": "T27-suma-porcentajes"}, {"texto": "65 %", "valor": 65, "correcta": true}, {"texto": "60 %", "valor": 60, "error": "T09-promedia-porcentajes"}]}},
     {"par": "tg-02", "plantilla": "rm-datos-ideas", "unidad": "razonamiento-matematico.tablas-graficos-y-suficiencia", "nombreUnidad": "Tablas, gráficos y suficiencia de datos", "mide": "En un torneo de todos contra todos con 3 puntos por victoria, cada empate le quita un punto al total: los empates son el máximo posible menos los puntos repartidos", "A": {"enunciado": "En un barrio de Juliaca, 5 equipos disputaron una liguilla: cada equipo enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 5 reunieron 26 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 5, "S": 26}, "opciones": [{"texto": "6 partidos", "valor": 6, "error": "T01-partidos-con-ganador"}, {"texto": "2 partidos", "valor": 2, "error": "T23-empate-quita-dos"}, {"texto": "34 partidos", "valor": 34, "error": "T22-partidos-dobles"}, {"texto": "4 partidos", "valor": 4, "correcta": true}]}, "B": {"enunciado": "En Puno, 6 colegios disputaron una liguilla: cada colegio enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 6 reunieron 43 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 6, "S": 43}, "opciones": [{"texto": "2 partidos", "valor": 2, "correcta": true}, {"texto": "47 partidos", "valor": 47, "error": "T22-partidos-dobles"}, {"texto": "1 partido", "valor": 1, "error": "T23-empate-quita-dos"}, {"texto": "13 partidos", "valor": 13, "error": "T01-partidos-con-ganador"}]}}
   ]

@@ -1078,6 +1078,19 @@ const V = {
   'nc-02': d => { let mayor = 0, menor = Infinity; for (let g = 0; g < 3600; g++) { const t = g * Math.PI / 1800, m = Math.hypot(d.a + d.R * Math.cos(t), d.b + d.R * Math.sin(t)); mayor = Math.max(mayor, m); menor = Math.min(menor, m); }
     const h = Math.hypot(d.a, d.b); if (Math.abs(mayor - (h + d.R)) > 1e-3) throw new Error('nc-02: el mayor no es centro más radio');
     return { correcta: Math.round(mayor), errores: { 'TAL-SOLO-CENTRO-modulo-del-centro': h, 'TAL-PIDE-OTRA-da-el-menor': Math.round(menor), 'TAL-SUMA-PARTES-suma-las-partes-del-centro': Math.abs(d.a) + Math.abs(d.b) + d.R } }; },
+  // pln-01 y pln-02 (reserva, 10 dic, etapa 15 de álgebra: «Programación lineal»). La plantilla
+  // programacion-lineal-practica no tiene motor: se rehace aquí, cruzando las rectas de dos en dos y quedándose con los
+  // cruces que cumplen todo. pln-01: vértices de x ≥ 0, y ≥ 0, x + y ≤ s, x ≤ m, y ≤ n. pln-02: mínimo de px + qy con
+  // x ≥ 0, y ≥ n0, x + y ≥ s (región no acotada; con p y q positivos el mínimo está en un vértice).
+  'pln-01': d => { const R = [[1, 0, 0, 1], [0, 1, 0, 1], [1, 1, d.s, -1], [1, 0, d.m, -1], [0, 1, d.n, -1]], ok = P => R.every(([a, b, c, g]) => g * (a * P[0] + b * P[1] - c) >= -1e-9);
+    const todos = []; for (let i = 0; i < 5; i++) for (let k = i + 1; k < 5; k++) { const D = R[i][0] * R[k][1] - R[k][0] * R[i][1]; if (!D) continue;
+      const P = [(R[i][2] * R[k][1] - R[k][2] * R[i][1]) / D, (R[i][0] * R[k][2] - R[k][0] * R[i][2]) / D]; if (!todos.some(Q => Math.abs(Q[0] - P[0]) + Math.abs(Q[1] - P[1]) < 1e-9)) todos.push(P); }
+    const N = todos.filter(ok).length;
+    return { correcta: N, errores: { 'VER-cuenta-un-cruce-de-fuera': N + 1, 'TAL-SIN-ORIGEN-olvida-el-origen': N - 1, 'VER-cuenta-todos-los-cruces': todos.length } }; },
+  'pln-02': d => { if (!(d.p > 0 && d.q > 0)) throw new Error('el ítem supone p y q positivos');
+    const z = P => d.p * P[0] + d.q * P[1], A = [d.s - d.n0, d.n0], B = [0, d.s], min = Math.min(z(A), z(B));
+    for (let x = 0; x <= 30; x += 0.5) for (let y = d.n0; y <= 30; y += 0.5) if (x + y >= d.s && z([x, y]) < min - 1e-9) throw new Error('hay un punto de la región con menos');
+    return { correcta: min, errores: { 'VER-el-otro-vertice': Math.max(z(A), z(B)), 'TAL-ORIGEN-cero-en-el-origen': 0, 'UNA-ignora-una-restriccion': z([0, d.n0]) } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1188,6 +1201,14 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // sim-01 y sim-02: geometria.simetria (etapa 15, reserva). sim-01: el recorrido mínimo de A a B tocando el eje x, por
+  // búsqueda numérica del punto de contacto (sin reflejar). sim-02: los planos de simetría de un prisma recto de base
+  // regular, contados con nucleo/solidos3d.js.
+  'sim-01': d => { const largo = x => Math.hypot(x - d.ax, d.ay) + Math.hypot(d.bx - x, d.by); let lo = Math.min(d.ax, d.bx), hi = Math.max(d.ax, d.bx);
+    for (let i = 0; i < 200; i++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (largo(m1) < largo(m2)) hi = m2; else lo = m1; }
+    return { correcta: Math.round(largo((lo + hi) / 2) * 1e6) / 1e6, errores: { 'GE-SIM-directo-recto': Math.hypot(d.bx - d.ax, d.by - d.ay), 'GE-SIM-directo-baja': d.ay + Math.abs(d.bx - d.ax) + d.by, 'GE-SIM-directo-suma': Math.abs(d.bx - d.ax) + Math.abs(d.by - d.ay) } }; },
+  'sim-02': d => { const S3 = require(path.join(__dirname, '..', '..', 'nucleo', 'solidos3d.js'));
+    return { correcta: S3.planosSimetria(S3.poliedro(`prisma-${d.lados}`)).length, errores: { 'GE-SIM5-sin-horizontal': d.lados, 'GE-SIM-doble': 2 * d.lados, 'GE-SIM5-dos-horizontales': d.lados + 2 } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;
@@ -1295,6 +1316,15 @@ const V = {
     const p = ps[0];
     return { correcta: p, errores: { 'TRID-SIGNO-DOBLE-signo-del-termino-doble': -p, 'TRID-MITAD-no-divide-entre-2': 2 * p,
       'TRID-SIN-UNO-olvida-el-uno': signo * d.s * d.s / 2 } }; },
+  // aco-01 y aco-02 (reserva, 10 dic, etapa 15: «Suma y diferencia de ángulos»). Cuentas aparte, con Math: aco-01 toma los dos ángulos
+  // agudos con Math.asin y halla el seno de su suma; aco-02 resta los arcos tangentes de las dos visuales. Los errores rehacen la cuenta
+  // con el paso que se salta.
+  'aco-01': d => { const a = Math.asin(d.sa), b = Math.asin(d.sb);
+    return { correcta: Math.sin(a + b), errores: { 'TR16-suma-de-senos-lineal': d.sa + d.sb, 'COMP-SIGNO-resta-los-productos': Math.sin(a - b),
+      'COMP-CRUCE-junta-seno-con-seno': Math.cos(a - b) } }; },
+  'aco-02': d => { const arriba = Math.atan((d.h + d.e) / d.d), abajo = Math.atan(d.h / d.d), t = Math.tan(arriba - abajo);
+    return { correcta: t, errores: { 'TR16-resta-las-tangentes': Math.tan(arriba) - Math.tan(abajo), 'COMP-RAZON-objeto-entre-altura-total': d.e / (d.h + d.e),
+      'COMP-INVIERTE-divide-al-reves': 1 / t } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1364,6 +1394,13 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // eqq-01 y eqq-02 (reserva, 10 dic, etapa 15: «Equilibrio químico»). El motor de la escena de equilibrio da el cociente
+  // (cociente y constante); aquí se despeja la concentración pedida y se arman los errores: sin la raíz, la mitad en vez
+  // de la raíz y la constante al revés; con moles en vez de concentraciones, sin exponentes y al revés.
+  'eqq-01': d => { const M = motor('equilibrio-quimico'), resto = M.cociente(d.ec, Object.assign({}, d.val, { [d.sp]: 1 })), x2 = d.K / resto;
+    return { correcta: Math.sqrt(x2), errores: { 'QM-SIN-RAIZ': x2, 'QM-MITAD': x2 / 2, 'QM-K-INV': Math.sqrt(1 / (d.K * resto)) } }; },
+  'eqq-02': d => { const M = motor('equilibrio-quimico'), r = M.constante(d.ec, { moles: d.mol, V: d.V }), e = M.leer(d.ec);
+    return { correcta: r.valor, errores: { CON: r.conMoles, 'QM-EXP': r.conc[e.productos[0].sp] / r.conc[e.reactivos[0].sp], 'QM-K-INV': 1 / r.valor } }; },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 
@@ -1523,12 +1560,50 @@ const V = {
     return { correcta: (lo + hi) / 2 / d.R3, errores: { 'CIR-SUMA-FEM': (d.e1 + d.e2) / R, 'CIR-RESTA-FEM': (d.e1 - d.e2) / R,
       'CIR-SUMA-SOLAS': d.e1 / (d.R1 + d.R3) + d.e2 / (d.R2 + d.R3) } };
   },
+  // est-01 y est-02 (reserva, 10 dic, etapa 15: «Electrostática»). Sin motor: el contacto reparte el total moviendo
+  // carga de a poco hasta igualar; el voltaje en la serie sale de la carga común (Q = C_eq · ΔV; ΔV₁ = Q / C₁).
+  'est-01': d => {
+    let a = d.a, b = d.b;
+    for (let k = 0; k < 200; k++) { const paso = (a - b) / 4; a -= paso; b += paso; }   // dos esferas iguales: se igualan
+    return { correcta: a, errores: { 'EL-SUMA': d.a + d.b, 'EL-SIGNO': (Math.abs(d.a) + Math.abs(d.b)) / 2, 'EL-UNA': d.a / 2 } };
+  },
+  'est-02': d => {
+    const Q = d.V / (1 / d.C1 + 1 / d.C2);
+    return { correcta: Q / d.C1, errores: { 'EL-CV': Q / d.C2, 'EL-REPARTO': d.V / 2, 'EL-PARALELO': d.V } };
+  },
+
+  // ---------------- Frecuencia de sucesos (etapa 15, 10 dic 2026): se simulan los sucesos uno por uno ----------------
+  'fs-01': d => {
+    // El intervalo, buscado: el paso que hace que N toques tarden T.
+    let paso = 0; for (let x = 0.25; x <= 60 && !paso; x += 0.25) if (Math.abs(x * (d.N - 1) - d.T) < 1e-9) paso = x;
+    let t2 = 0; for (let k = 1; k < d.N2; k++) t2 += paso;
+    return { correcta: t2, errores: { 'FS-E01-regla-de-tres': d.T * d.N2 / d.N, 'RMP1-por-toque': d.N2 * paso, 'RMP1-entre-toques': d.T / d.N * (d.N2 - 1) } };
+  },
+  'fs-02': d => {
+    const veces = f => { let k = 0; for (let y = 0; y <= d.T; y++) if (f(y)) k++; return k; };
+    const juntas = veces(y => y % d.a === 0 && y % d.b === 0);
+    return { correcta: juntas, errores: { 'FS-E08-sin-primera': juntas - 1, 'FS-E10-producto': veces(y => y % (d.a * d.b) === 0), 'FS-E14-uno-solo': veces(y => y % d.a === 0) } };
+  },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------
   'ari-01': d => { const f = (1 - d.a / 100) * (1 - d.b / 100);
     return { correcta: d.P * f, errores: { 'suma-descuentos': d.P * (1 - (d.a + d.b) / 100), 'monto-descuento': d.P * (1 - f), 'un-solo-descuento': d.P * (1 - Math.max(d.a, d.b) / 100) } }; },
   'ari-04': d => { const f = (1 + d.a / 100) * (1 - d.a / 100);
     return { correcta: d.P * f, errores: { 'se-compensan': d.P, 'solo-aumento': d.P * (1 + d.a / 100), 'monto-variacion': d.P - d.P * f } }; },
+
+  // ids-01 e ids-02 (reserva, 10 dic, etapa 15: «Interés y descuento»; las formas ya tienen 10 pares). Sin motor: el
+  // capital se busca sol por sol, haciendo crecer cada candidato año por año hasta el monto; el vencimiento común se
+  // busca día por día (mes de 30 días) como la fecha en que lo que una letra adelanta y la otra atrasa se compensan.
+  'ids-01': d => {
+    let C = null;
+    for (let c = 1; c <= d.M && C === null; c++) { let s = c * 100; for (let k = 0; k < d.n; k++) s += s * d.r / 100; if (Math.abs(s - d.M * 100) < 1e-6) C = c; }
+    return { correcta: C, errores: { 'resta-el-porcentaje-al-monto': d.M - d.M * d.n * d.r / 100, 'baja-el-porcentaje-cada-anio': d.M * (1 - d.r / 100) ** d.n, 'divide-entre-el-factor-simple': d.M / (1 + d.n * d.r / 100) } };
+  },
+  'ids-02': d => {
+    let x = null;
+    for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
+    return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
+  },
 };
 
 module.exports = { verificadores: V, num };

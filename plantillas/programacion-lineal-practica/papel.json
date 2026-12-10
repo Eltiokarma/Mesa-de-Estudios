@@ -1,0 +1,87 @@
+{
+  "titulo": "Inecuaciones con dos variables y programación lineal: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La inecuación es x + 2y ≤ 9. ¿Cuál de estos puntos la cumple? Datos: Un par (x; y) cumple una inecuación si, al reemplazar x e y, la comparación queda verdadera. Alternativas: A) (5; 6)   B) (6; 6)   C) (2; 5)   D) (0; 4)",
+      "respuesta": "D) (0; 4)",
+      "pasos": [
+        "Se reemplaza cada punto en x + 2y.",
+        "En (0; 4) queda 8, y 8 ≤ 9 es verdadero: cumple (0; 4)."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Dos restricciones son x + y ≤ 9 y x + 2y ≤ 15. ¿En qué punto se cruzan sus bordes? Datos: El cruce de dos rectas es el par (x; y) que cumple las dos ecuaciones. Alternativas: A) (9; 0)   B) (15; 0)   C) (6; 3)   D) (3; 6)",
+      "respuesta": "D) (3; 6)",
+      "pasos": [
+        "Se restan las ecuaciones de los bordes: y = 6, así que y = 6 y x = 9 − 6.",
+        "Se cruzan en (3; 6)."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La función objetivo es Z = 7x + 3y. ¿Cuánto vale Z en el plan (8; 5)? Datos: El valor de Z en un plan (x; y) se halla reemplazando x e y. Alternativas: A) 13   B) 61   C) 71   D) 59",
+      "respuesta": "C) 71",
+      "pasos": [
+        "Se reemplaza: Z = 7·8 + 3·5.",
+        "Z = 71."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una región factible tiene vértices (0; 0), (3; 0), (3; 5), (2; 6) y (0; 6). ¿Cuál es el valor máximo de Z = 5x + 4y en ella? Datos: En una región cerrada y acotada, el máximo y el mínimo de Z están en vértices. El valor de Z en un plan (x; y) se halla reemplazando x e y. Alternativas: A) 39   B) 24   C) 35   D) 34",
+      "respuesta": "C) 35",
+      "pasos": [
+        "Z en cada vértice: (0; 0) da 0; (3; 0) da 15; (3; 5) da 35; (2; 6) da 34; (0; 6) da 24.",
+        "El máximo es 35, en (3; 5)."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La región de x ≥ 0, y ≥ 3 y x + y ≥ 9 sigue sin fin hacia arriba y hacia la derecha. ¿Qué valores extremos tiene Z = 6x + 4y en ella? Datos: Una región no acotada sigue sin fin hacia algún lado: Z puede no tener máximo o no tener mínimo. Un vértice es el cruce de dos bordes que además cumple las demás restricciones. Alternativas: A) Mínimo 36, sin máximo   B) Máximo 48, sin mínimo   C) Máximo 36, sin mínimo   D) Mínimo 48, sin máximo",
+      "respuesta": "A) Mínimo 36, sin máximo",
+      "pasos": [
+        "Hacia arriba y a la derecha Z crece sin tope. En los vértices (6; 3) y (0; 9) vale 48 y 36.",
+        "Tiene mínimo 36 y no tiene máximo."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 7 y x ≤ 4. ¿Cuál es su área? Datos: Un vértice es el cruce de dos bordes que además cumple las demás restricciones. Área de un rectángulo: base · altura ; área de un triángulo: base · altura / 2. Alternativas: A) 12 u²   B) 49/2 u²   C) 28 u²   D) 20 u²",
+      "respuesta": "D) 20 u²",
+      "pasos": [
+        "Vértices (0; 0), (4; 0), (4; 3) y (0; 7): un rectángulo de 4 por 3 y un triángulo de base 4 y altura 4.",
+        "12 + 8 = 20 u²."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una carpintería gana S/ 50 por mesa y S/ 30 por silla. Cada mesa usa 3 h de corte y 1 h de barnizado; cada silla, 1 y 1. Hay 24 h de corte y 12 h de barnizado. ¿Cuál es la ganancia máxima? Datos: x: número de mesas; y: número de sillas. En una región cerrada y acotada, el máximo y el mínimo de Z están en vértices. Alternativas: A) S/ 360   B) S/ 400   C) S/ 480   D) S/ 760",
+      "respuesta": "C) S/ 480",
+      "pasos": [
+        "Restricciones: 3x + y ≤ 24 y x + y ≤ 12. Sus bordes se cruzan en (6; 6). Z = 50x + 30y vale 400, 480 y 360 en los vértices.",
+        "La ganancia máxima es S/ 480."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "x e y son enteros mayores o iguales que 0, con 2x + y ≤ 12 y x + 2y ≤ 7. ¿Cuál es el máximo de Z = 3x + 2y? Datos: Si x e y deben ser enteros, solo valen los puntos de coordenadas enteras de la región. El cruce de dos rectas es el par (x; y) que cumple las dos ecuaciones. Alternativas: A) 20   B) 15   C) 18   D) 55/3",
+      "respuesta": "C) 18",
+      "pasos": [
+        "Los bordes se cruzan en (17/3; 2/3), que no es entero. Entre los enteros cercanos que cumplen todo, el mejor es (6; 0).",
+        "El máximo es 18."
+      ]
+    }
+  ]
+}

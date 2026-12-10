@@ -224,30 +224,6 @@
       "respaldo": "hipotesis",
       "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
-    "C04-resta-los-cuadrados": {
-      "respaldo": "documentado",
-      "describe": "Toma i² como 1 al multiplicar (a + bi)(a − bi) y da a² − b² en vez de a² + b² (Seloane, Ramaila y Ndlovu, 2023)"
-    },
-    "TAL-SUMA-PARTES-suma-las-partes": {
-      "respaldo": "hipotesis",
-      "describe": "Da z · z̄ como la suma de las partes sin signo, |a| + |b|, sin multiplicar"
-    },
-    "TAL-DOBLE-dobla-en-vez-de-elevar": {
-      "respaldo": "hipotesis",
-      "describe": "Dobla cada parte en vez de elevarla al cuadrado: 2|a| + 2|b|"
-    },
-    "TAL-SOLO-CENTRO-modulo-del-centro": {
-      "respaldo": "hipotesis",
-      "describe": "Da el módulo del centro del disco y olvida sumarle el radio"
-    },
-    "TAL-SUMA-PARTES-suma-las-partes-del-centro": {
-      "respaldo": "hipotesis",
-      "describe": "Mide el centro sumando sus partes sin signo (|a| + |b|) en vez de usar Pitágoras, y le suma el radio"
-    },
-    "TAL-PIDE-OTRA-da-el-menor": {
-      "respaldo": "hipotesis",
-      "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
-    },
     "AL22-quitar-las-barras": {
       "respaldo": "parcial",
       "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"
@@ -464,12 +440,78 @@
       "respaldo": "hipotesis",
       "describe": "Calcula Δ con 2ac en vez de 4ac"
     },
-    "AL22-un-solo-caso": {"respaldo": "parcial", "describe": "Resuelve solo el caso en que lo de adentro es igual, y olvida el del opuesto"},
-    "TAL-CASO-MAL-cambia-un-termino": {"respaldo": "hipotesis", "describe": "En el caso del opuesto cambia el signo de un solo término"},
-    "TAL-SIGNO-SUMA-cambia-el-signo": {"respaldo": "hipotesis", "describe": "Suma bien las soluciones pero cambia el signo del resultado"},
-    "TAL-BORDE-quita-los-bordes": {"respaldo": "hipotesis", "describe": "Con ≤ deja fuera los bordes, como si fuera <"},
-    "TAL-SIN-DIVIDIR-no-divide": {"respaldo": "hipotesis", "describe": "Cuenta los enteros del tramo de px sin dividir entre p"},
-    "TAL-EXTERIOR-toma-lo-de-afuera": {"respaldo": "hipotesis", "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"}
+    "AL22-un-solo-caso": {
+      "respaldo": "parcial",
+      "describe": "Resuelve solo el caso en que lo de adentro es igual, y olvida el del opuesto"
+    },
+    "TAL-CASO-MAL-cambia-un-termino": {
+      "respaldo": "hipotesis",
+      "describe": "En el caso del opuesto cambia el signo de un solo término"
+    },
+    "TAL-SIGNO-SUMA-cambia-el-signo": {
+      "respaldo": "hipotesis",
+      "describe": "Suma bien las soluciones pero cambia el signo del resultado"
+    },
+    "TAL-BORDE-quita-los-bordes": {
+      "respaldo": "hipotesis",
+      "describe": "Con ≤ deja fuera los bordes, como si fuera <"
+    },
+    "TAL-SIN-DIVIDIR-no-divide": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta los enteros del tramo de px sin dividir entre p"
+    },
+    "TAL-EXTERIOR-toma-lo-de-afuera": {
+      "respaldo": "hipotesis",
+      "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"
+    },
+    "VER-cuenta-un-cruce-de-fuera": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta como vértice un cruce de bordes que no cumple otra restricción"
+    },
+    "TAL-SIN-ORIGEN-olvida-el-origen": {
+      "respaldo": "hipotesis",
+      "describe": "Olvida que el origen también es vértice cuando x ≥ 0 e y ≥ 0 limitan la región"
+    },
+    "VER-cuenta-todos-los-cruces": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta todos los cruces de rectas, estén o no en la región"
+    },
+    "VER-el-otro-vertice": {
+      "respaldo": "hipotesis",
+      "describe": "Toma un vértice sin comparar su valor con el del otro"
+    },
+    "TAL-ORIGEN-cero-en-el-origen": {
+      "respaldo": "hipotesis",
+      "describe": "Da 0 como mínimo, en el origen, aunque el origen no es de la región"
+    },
+    "UNA-ignora-una-restriccion": {
+      "respaldo": "hipotesis",
+      "describe": "Evalúa un punto que cumple una restricción y no las demás"
+    },
+    "C04-resta-los-cuadrados": {
+      "respaldo": "documentado",
+      "describe": "Toma i² como 1 al multiplicar (a + bi)(a − bi) y da a² − b² en vez de a² + b² (Seloane, Ramaila y Ndlovu, 2023)"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes": {
+      "respaldo": "hipotesis",
+      "describe": "Da z · z̄ como la suma de las partes sin signo, |a| + |b|, sin multiplicar"
+    },
+    "TAL-DOBLE-dobla-en-vez-de-elevar": {
+      "respaldo": "hipotesis",
+      "describe": "Dobla cada parte en vez de elevarla al cuadrado: 2|a| + 2|b|"
+    },
+    "TAL-SOLO-CENTRO-modulo-del-centro": {
+      "respaldo": "hipotesis",
+      "describe": "Da el módulo del centro del disco y olvida sumarle el radio"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes-del-centro": {
+      "respaldo": "hipotesis",
+      "describe": "Mide el centro sumando sus partes sin signo (|a| + |b|) en vez de usar Pitágoras, y le suma el radio"
+    },
+    "TAL-PIDE-OTRA-da-el-menor": {
+      "respaldo": "hipotesis",
+      "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
+    }
   },
   "pares": [
     {
@@ -3204,6 +3246,148 @@
             "texto": "20",
             "valor": 20,
             "error": "TAL-ELEMENTO-IJ-fila-y-columna-cambiadas"
+          }
+        ]
+      }
+    },
+    {
+      "par": "pln-01",
+      "plantilla": "programacion-lineal-practica",
+      "unidad": "algebra.programacion-lineal",
+      "mide": "Vértices de una región factible: un cruce de bordes solo es vértice si cumple las demás restricciones; una restricción puede no dar ningún vértice (San Marcos y UNI, región factible)",
+      "A": {
+        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 11, x ≤ 7 e y ≤ 2. ¿Cuántos vértices tiene?",
+        "datos": {
+          "modelo": {
+            "s": 11,
+            "m": 7,
+            "n": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "VER-cuenta-un-cruce-de-fuera"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "VER-cuenta-todos-los-cruces"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "TAL-SIN-ORIGEN-olvida-el-origen"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una región está dada por x ≥ 0, y ≥ 0, x + y ≤ 13, x ≤ 6 e y ≤ 2. ¿Cuántos vértices tiene?",
+        "datos": {
+          "modelo": {
+            "s": 13,
+            "m": 6,
+            "n": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "VER-cuenta-todos-los-cruces"
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "TAL-SIN-ORIGEN-olvida-el-origen"
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "VER-cuenta-un-cruce-de-fuera"
+          },
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "pln-02",
+      "plantilla": "programacion-lineal-practica",
+      "unidad": "algebra.programacion-lineal",
+      "mide": "Mínimo de la función objetivo en una región no acotada: está en un vértice, y hay que evaluar los dos (San Marcos, costo mínimo)",
+      "A": {
+        "enunciado": "¿Cuál es el valor mínimo de Z = 5x + 3y en la región de x ≥ 0, y ≥ 2 y x + y ≥ 8?",
+        "datos": {
+          "modelo": {
+            "s": 8,
+            "n0": 2,
+            "p": 5,
+            "q": 3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "36",
+            "valor": 36,
+            "error": "VER-el-otro-vertice"
+          },
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "TAL-ORIGEN-cero-en-el-origen"
+          },
+          {
+            "texto": "24",
+            "valor": 24,
+            "correcta": true
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "UNA-ignora-una-restriccion"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "¿Cuál es el valor mínimo de Z = 5x + 2y en la región de x ≥ 0, y ≥ 3 y x + y ≥ 7?",
+        "datos": {
+          "modelo": {
+            "s": 7,
+            "n0": 3,
+            "p": 5,
+            "q": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "0",
+            "valor": 0,
+            "error": "TAL-ORIGEN-cero-en-el-origen"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "UNA-ignora-una-restriccion"
+          },
+          {
+            "texto": "26",
+            "valor": 26,
+            "error": "VER-el-otro-vertice"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "correcta": true
           }
         ]
       }

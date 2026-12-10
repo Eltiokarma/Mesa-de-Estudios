@@ -1,0 +1,95 @@
+{
+  "titulo": "Frecuencia de sucesos: intervalos, tomas, coincidencias y ciclos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "A Nora le recetaron 2 pastillas cada 12 horas durante 2 días completos. Hace la primera toma al empezar y la última justo al terminar. ¿Cuántas pastillas toma en total? Datos: Toma: cada vez que se toma el medicamento. 1 día = 24 horas. Alternativas: A) 10   B) 5   C) 12   D) 8   E) 9",
+      "respuesta": "A) 10",
+      "pasos": [
+        "Son 48 horas: 48 ÷ 12 = 4 intervalos y 5 tomas, con la de la hora 0.",
+        "2 × 5 = 10 pastillas.",
+        "Respuesta: 10."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En un cruce, un letrero se enciende cada 18 segundos y otro, cada 24. Ahora se encienden a la vez. ¿Dentro de cuántos segundos vuelven a coincidir? Datos: Múltiplos de un número: lo que da al multiplicarlo por 1, 2, 3 y así. Los sucesos empiezan a la vez y cada uno mantiene su ritmo. Alternativas: A) 72 s   B) 6 s   C) 432 s   D) 144 s   E) 42 s",
+      "respuesta": "A) 72 s",
+      "pasos": [
+        "Múltiplos de 18: 18, 36, 54, 72. Múltiplos de 24: 24, 48, 72.",
+        "El primero que está en las dos listas es 72.",
+        "Respuesta: 72 s."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 9 min, chorro bajo 5 min y pausa 3 min. Arranca con el chorro alto. ¿A los cuántos minutos de arrancar empieza la pausa por cuarta vez? Datos: Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera. Alternativas: A) 56 min   B) 82 min   C) 51 min   D) 65 min   E) 68 min",
+      "respuesta": "D) 65 min",
+      "pasos": [
+        "Una vuelta dura 9 + 5 + 3 = 17 min, y en cada vuelta la pausa llega a los 14 min.",
+        "Antes hay 3 vueltas completas: 3 × 17 + 14 = 65 min.",
+        "Respuesta: 65 min."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Un herrero tarda 10 segundos en dar 3 golpes, a intervalos iguales. ¿Cuánto tarda en dar 6 golpes? Datos: Intervalo: el tiempo que pasa entre un suceso y el siguiente. El tiempo se cuenta desde el primer suceso hasta el último. Alternativas: A) 25 s   B) 35 s   C) 30 s   D) 20 s",
+      "respuesta": "A) 25 s",
+      "pasos": [
+        "Entre 3 golpes hay 2 intervalos: cada uno dura 10 ÷ 2 = 5 s.",
+        "Entre 6 golpes hay 5 intervalos: 5 × 5 = 25 s.",
+        "Respuesta: 25 s."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "A Diego le recetaron 28 pastillas en total: 2 cada 4 horas. ¿Cuántas horas pasan desde la primera toma hasta la última? Datos: Toma: cada vez que se toma el medicamento. Intervalo: el tiempo que pasa entre un suceso y el siguiente. Alternativas: A) 52 h   B) 60 h   C) 108 h   D) 13 h   E) 56 h",
+      "respuesta": "A) 52 h",
+      "pasos": [
+        "Son 28 ÷ 2 = 14 tomas.",
+        "Entre 14 tomas hay 13 intervalos: 13 × 4 = 52 h.",
+        "Respuesta: 52 h."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "De un terminal sale un bus a Ayaviri cada 12 minutos y uno a Lampa, cada 15. Ahora salen a la vez. ¿Cuántas veces salen a la vez en los próximos 300 minutos, contando esta y la del final? Datos: Múltiplos de un número: lo que da al multiplicarlo por 1, 2, 3 y así. Los sucesos empiezan a la vez y cada uno mantiene su ritmo. Alternativas: A) 5   B) 6   C) 26   D) 4   E) 2",
+      "respuesta": "B) 6",
+      "pasos": [
+        "Coinciden cada 60 min, el menor múltiplo de 12 y de 15 a la vez.",
+        "300 ÷ 60 = 5 intervalos, y una vez más: 6.",
+        "Respuesta: 6."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 11 min, chorro bajo 6 min y pausa 4 min. Arranca con el chorro alto. A los 182 minutos de arrancar, ¿cuánto lleva la vuelta que corre? Datos: Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera. Alternativas: A) 35 min   B) 8 min   C) 7 min   D) 161 min   E) 14 min",
+      "respuesta": "E) 14 min",
+      "pasos": [
+        "Una vuelta dura 11 + 6 + 4 = 21 min.",
+        "182 = 21 × 8 + 14: 8 vueltas completas, y la que corre lleva 14 min.",
+        "Respuesta: 14 min."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "La sirena de una fábrica da 14 pitidos seguidos, con 3 segundos entre uno y el siguiente. ¿Cuánto tiempo pasa desde el primero hasta el último? Datos: Intervalo: el tiempo que pasa entre un suceso y el siguiente. El tiempo se cuenta desde el primer suceso hasta el último. Alternativas: A) 45 s   B) 36 s   C) 39 s   D) 42 s   E) 13 s",
+      "respuesta": "C) 39 s",
+      "pasos": [
+        "Entre 14 pitidos hay 13 intervalos de 3 s.",
+        "13 × 3 = 39 s.",
+        "Respuesta: 39 s."
+      ]
+    }
+  ]
+}

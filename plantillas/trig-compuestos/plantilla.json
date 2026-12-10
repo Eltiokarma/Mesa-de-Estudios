@@ -1,0 +1,23 @@
+{
+  "id": "trig-compuestos",
+  "titulo": "Suma y diferencia de ángulos: seno, coseno, tangente, tres ángulos y auxiliares",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.arcos-compuestos"
+  ],
+  "temas": [
+    "Seno de la suma de dos ángulos",
+    "Coseno de la suma",
+    "Seno y coseno de la diferencia",
+    "Tangente de la suma y de la diferencia",
+    "Ángulo de observación",
+    "Suma de tres ángulos",
+    "Identidades auxiliares"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -118,8 +118,8 @@
     // trigonométricas (su práctica es trig-funciones) y queda solo en Identidades: ya no es mixto y su fila sale.
     // 3 dic (etapa 14, docs/etapa14/propuesta-trigonometria.md): trig-identidades sale de Identidades fundamentales (su
     // práctica es trig-fundamentales); sus tipos suma-k y cofuncion quedan sin unidad, fuera del repaso.
-    'trig-identidades': { ...todo(T + 'arcos-multiples', ['triple-producto', 'reduccion-doble', 'triangulo-doble', 'maximo', 'acotar', 'cadena']),
-      ...todo(T + 'arcos-compuestos', ['condicional', 'terreno']) },
+    // 10 dic (etapa 15, docs/etapa15/propuesta-trigonometria.md, decisión 5): trig-identidades sale también de Arcos compuestos (su
+    // práctica es trig-compuestos) y queda solo en Arcos múltiples: ya no es mixto y su fila sale.
     'trig-oblicuangulos': { ...todo(T + 'triangulos-oblicuangulos', ['circunradio', 'faro', 'ley-tangentes']), ...todo(T + 'areas-y-lineas-notables', ['lado-minimo', 'ceviana', 'areas']) },
     'velocidad-relativa': { ...todo(F + 'movimiento-rectilineo', ['cruce', 'marco', 'idavuelta']), botes: F + 'impulso-y-choques', bote: F + 'vectores' },
   };

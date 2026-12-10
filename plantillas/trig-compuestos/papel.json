@@ -1,0 +1,89 @@
+{
+  "titulo": "Suma y diferencia de ángulos: seno, coseno, tangente, tres ángulos y auxiliares: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La canastilla de una rueda de la fortuna de radio 1 gira α y después β. Si sen α = 24/25, cos α = 7/25, sen β = 20/29 y cos β = 21/29, ¿cuánto vale sen(α + β)? Datos: sen(α + β) = sen α cos β + cos α sen β. Alternativas: A) 644/725   B) −333/725   C) 627/725   D) 364/725   E) 1196/725",
+      "respuesta": "A) 644/725",
+      "pasos": [
+        "sen(α + β) = 24/25 · 21/29 + 7/25 · 20/29.",
+        "sen(α + β) = 644/725"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La canastilla de una rueda de la fortuna de radio 1 gira α y después β. Si sen α = 15/17, cos α = 8/17, sen β = 21/29 y cos β = 20/29, ¿cuánto vale sen(α − β)? Datos: sen(α − β) = sen α cos β − cos α sen β. Alternativas: A) 78/493   B) 132/493   C) −155/493   D) 475/493   E) 468/493",
+      "respuesta": "B) 132/493",
+      "pasos": [
+        "sen(α − β) = 15/17 · 20/29 − 8/17 · 21/29.",
+        "sen(α − β) = 132/493"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una lámpara frente a una pared gira α y después baja β. Si tan α = 1/5 y tan β = 5, ¿cuánto vale tan(α − β)? Datos: tan(α − β) = (tan α − tan β) / (1 + tan α tan β). Alternativas: A) −5/12   B) −24/5   C) 1   D) −12/5",
+      "respuesta": "D) −12/5",
+      "pasos": [
+        "Numerador: 1/5 − 5 = −24/5. Denominador: 1 + 1/5 · 5 = 2.",
+        "tan(α − β) = −12/5"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La expresión depende de un solo ángulo, x. ¿Cuál es el menor valor de E = 16 sen x + 12 cos x, cuando x recorre todos los ángulos? Datos: a sen x + b cos x = R sen(x + φ), con R = √(a² + b²). El seno de cualquier ángulo va de −1 a 1. Alternativas: A) −20   B) −4   C) −16   D) −28   E) 20",
+      "respuesta": "A) −20",
+      "pasos": [
+        "R = √(256 + 144) = 20; E va de −20 a 20.",
+        "Menor valor: −20"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Esta expresión tiene la forma de una de las fórmulas de arcos compuestos. ¿Cuánto vale sen 80° cos 40° + cos 80° sen 40°? Datos: sen(α + β) = sen α cos β + cos α sen β. sen 30° = cos 60° = 1/2, cos 30° = sen 60° = √3/2 y sen 45° = cos 45° = √2/2. sen 120° = sen 60° y cos 120° = −cos 60°. Alternativas: A) 1   B) −√3/2   C) −1/2   D) √3/2",
+      "respuesta": "D) √3/2",
+      "pasos": [
+        "Es la fórmula del seno de una suma, leída de derecha a izquierda.",
+        "sen(80° + 40°) = sen 120° = √3/2"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un banderín triangular tiene ángulos A, B y C. En un triángulo ABC, tan A = 4 y tan B = 1. ¿Cuánto vale tan C? Datos: Si A + B + C = 180°, tan A + tan B + tan C = tan A · tan B · tan C. Los ángulos de un triángulo suman 180°. Alternativas: A) 5/3   B) 5   C) −3/5   D) 4   E) −5/3",
+      "respuesta": "A) 5/3",
+      "pasos": [
+        "Con t = tan C: 5 + t = 4 · t.",
+        "tan C = 5/3"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Dos giros, α y β, se hacen uno después del otro. Si sen α = 8/17, con α en el cuadrante II, y cos β = 7/25, con β en el cuadrante I, ¿cuánto vale cos(α − β)? Datos: cos(α − β) = cos α cos β + sen α sen β. sen²x + cos²x = 1, para todo ángulo x. Cuadrante I: sen y cos positivos. II: solo sen positivo. III: ninguno. IV: solo cos positivo. Alternativas: A) 416/425   B) −297/425   C) 297/425   D) 87/425",
+      "respuesta": "D) 87/425",
+      "pasos": [
+        "Por la pitagórica y los cuadrantes: sen α = 8/17, cos α = −15/17, sen β = 24/25 y cos β = 7/25.",
+        "cos(α − β) = (−15/17) · 7/25 + 8/17 · 24/25.",
+        "cos(α − β) = 87/425"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "El ángulo θ con que se ve un objeto es la resta de dos ángulos de elevación. Sobre una torre de 8 m hay un tanque de agua de 2 m de alto. Desde un punto del suelo, a 12 m, ¿cuánto vale la tangente del ángulo θ con que se ve el tanque? Datos: tan(α − β) = (tan α − tan β) / (1 + tan α tan β). En un triángulo rectángulo, la tangente de un ángulo es su cateto opuesto entre su cateto adyacente. θ es el ángulo entre las visuales a lo más alto y a lo más bajo del objeto. Alternativas: A) 1/6   B) 1/5   C) 3/28   D) 3/8   E) 5/9",
+      "respuesta": "C) 3/28",
+      "pasos": [
+        "La visual de arriba sube 10 m en 12 m y la de abajo, 8 m: tan α = 5/6 y tan β = 2/3.",
+        "Numerador: 5/6 − 2/3 = 1/6. Denominador: 1 + 5/6 · 2/3 = 14/9.",
+        "tan θ = 3/28"
+      ]
+    }
+  ]
+}

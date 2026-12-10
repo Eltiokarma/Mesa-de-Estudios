@@ -1,0 +1,20 @@
+{
+  "id": "compatibilidad",
+  "titulo": "Compatibilidad: compatible, incompatible o sin decidir; el choque implícito, el alcance y la idea principal",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.compatibilidad"
+  ],
+  "temas": [
+    "Compatibilidad e incompatibilidad",
+    "Incompatibilidad implícita",
+    "Alcance: todos, algunos, ninguno",
+    "Incompatibilidad con la idea principal"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

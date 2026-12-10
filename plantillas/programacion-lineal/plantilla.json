@@ -5,6 +5,7 @@
   "unidades": [
     "algebra.programacion-lineal"
   ],
+  "rehacer": ["algebra.programacion-lineal"],
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

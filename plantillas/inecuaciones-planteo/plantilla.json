@@ -8,7 +8,7 @@
     "algebra.valor-absoluto-y-radicales",
     "algebra.programacion-lineal"
   ],
-  "rehacer": ["algebra.inecuaciones", "algebra.valor-absoluto-y-radicales"],
+  "rehacer": ["algebra.inecuaciones", "algebra.valor-absoluto-y-radicales", "algebra.programacion-lineal"],
   "estado": "borrador",
   "version": "0.3.0",
   "generador": "generador.js",

@@ -285,7 +285,13 @@
     "GE-RCF11": {"respaldo": "hipotesis", "describe": "Multiplica las líneas en vez de las parejas de líneas"},
     "GE-RCF12": {"respaldo": "hipotesis", "describe": "En el cubo pintado quita una sola capa: usa n − 1 en vez de n − 2"},
     "GE-RCF12-los-de-adentro": {"respaldo": "hipotesis", "describe": "Da los cubitos de adentro, sin pintura, en vez de los que tienen alguna cara pintada"},
-    "GE13-cuenta-caras": {"respaldo": "hipotesis", "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"}
+    "GE13-cuenta-caras": {"respaldo": "hipotesis", "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"},
+    "GE-SIM-directo-recto": {"respaldo": "hipotesis", "describe": "En el recorrido que debe tocar una recta, mide el segmento de A a B, que no la toca"},
+    "GE-SIM-directo-baja": {"respaldo": "hipotesis", "describe": "En el recorrido que debe tocar una recta, baja recto hasta ella, la sigue y sube recto: la toca, pero no es el más corto"},
+    "GE-SIM-directo-suma": {"respaldo": "hipotesis", "describe": "En el recorrido que debe tocar una recta, suma lo que se avanza a lo ancho y a lo alto, sin raíz"},
+    "GE-SIM5-sin-horizontal": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta los planos verticales, uno por cada eje de la base, y olvida el horizontal a media altura"},
+    "GE-SIM-doble": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta dos veces cada plano vertical"},
+    "GE-SIM5-dos-horizontales": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"}
   },
   "pares": [
     {
@@ -2826,6 +2832,140 @@
             "texto": "218",
             "valor": 218,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "sim-01",
+      "plantilla": "geo-simetria",
+      "unidad": "geometria.simetria",
+      "mide": "El recorrido mínimo que toca una recta se halla reflejando un extremo en la recta y midiendo el segmento hasta el otro; no es el segmento que no toca la recta, ni bajar recto y seguirla, ni sumar avances",
+      "A": {
+        "enunciado": "Una niña sale de su casa, en A(2; 7), va hasta la orilla recta de una laguna, que sigue el eje x, llena un balde y lo lleva a la huerta, en B(14; 2). Las coordenadas están en metros. ¿Cuánto mide el recorrido más corto?",
+        "datos": {
+          "ax": 2,
+          "ay": 7,
+          "bx": 14,
+          "by": 2
+        },
+        "opciones": [
+          {
+            "texto": "17 m",
+            "valor": 17,
+            "error": "GE-SIM-directo-suma"
+          },
+          {
+            "texto": "15 m",
+            "valor": 15,
+            "correcta": true
+          },
+          {
+            "texto": "21 m",
+            "valor": 21,
+            "error": "GE-SIM-directo-baja"
+          },
+          {
+            "texto": "13 m",
+            "valor": 13,
+            "error": "GE-SIM-directo-recto"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un vigilante camina desde la caseta, en A(3; 6), hasta la reja recta del parque, que sigue el eje x, y de ahí hasta la pileta, en B(18; 14). Las coordenadas están en metros. ¿Cuánto mide el recorrido más corto?",
+        "datos": {
+          "ax": 3,
+          "ay": 6,
+          "bx": 18,
+          "by": 14
+        },
+        "opciones": [
+          {
+            "texto": "35 m",
+            "valor": 35,
+            "error": "GE-SIM-directo-baja"
+          },
+          {
+            "texto": "17 m",
+            "valor": 17,
+            "error": "GE-SIM-directo-recto"
+          },
+          {
+            "texto": "23 m",
+            "valor": 23,
+            "error": "GE-SIM-directo-suma"
+          },
+          {
+            "texto": "25 m",
+            "valor": 25,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "sim-02",
+      "plantilla": "geo-simetria",
+      "unidad": "geometria.simetria",
+      "mide": "Los planos de simetría de un prisma recto de base regular se cuentan por clases: uno vertical por cada eje de la base y uno horizontal a media altura; ni se olvida el horizontal, ni se cuenta doble, ni hay dos horizontales",
+      "A": {
+        "enunciado": "Un pisapapeles de vidrio tiene forma de prisma recto, y sus dos bases son pentágonos regulares. ¿Cuántos planos de simetría tiene?",
+        "datos": {
+          "modelo": {
+            "lados": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "7 planos",
+            "valor": 7,
+            "error": "GE-SIM5-dos-horizontales"
+          },
+          {
+            "texto": "5 planos",
+            "valor": 5,
+            "error": "GE-SIM5-sin-horizontal"
+          },
+          {
+            "texto": "10 planos",
+            "valor": 10,
+            "error": "GE-SIM-doble"
+          },
+          {
+            "texto": "6 planos",
+            "valor": 6,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una carpa de campaña tiene forma de prisma recto echado, y sus dos bases, las tapas de los extremos, son triángulos equiláteros. ¿Cuántos planos de simetría tiene?",
+        "datos": {
+          "modelo": {
+            "lados": 3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "4 planos",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "6 planos",
+            "valor": 6,
+            "error": "GE-SIM-doble"
+          },
+          {
+            "texto": "3 planos",
+            "valor": 3,
+            "error": "GE-SIM5-sin-horizontal"
+          },
+          {
+            "texto": "5 planos",
+            "valor": 5,
+            "error": "GE-SIM5-dos-horizontales"
           }
         ]
       }

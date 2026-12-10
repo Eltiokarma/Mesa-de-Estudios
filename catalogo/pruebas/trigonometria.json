@@ -391,6 +391,26 @@
     "TRID-SIN-UNO-olvida-el-uno": {
       "respaldo": "hipotesis",
       "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
+    },
+    "COMP-SIGNO-resta-los-productos": {
+      "respaldo": "hipotesis",
+      "describe": "En el seno de la suma resta los dos productos en vez de sumarlos"
+    },
+    "COMP-CRUCE-junta-seno-con-seno": {
+      "respaldo": "hipotesis",
+      "describe": "Usa la forma del coseno (coseno por coseno y seno por seno) para el seno de la suma"
+    },
+    "TR16-resta-las-tangentes": {
+      "respaldo": "hipotesis",
+      "describe": "Resta las dos tangentes y olvida el denominador de la tangente de una diferencia"
+    },
+    "COMP-RAZON-objeto-entre-altura-total": {
+      "respaldo": "hipotesis",
+      "describe": "Divide el alto del objeto entre la altura total en vez de usar las dos visuales"
+    },
+    "COMP-INVIERTE-divide-al-reves": {
+      "respaldo": "hipotesis",
+      "describe": "Divide el denominador entre el numerador en la tangente de una diferencia"
     }
   },
   "pares": [
@@ -2542,6 +2562,144 @@
             "texto": "24/49",
             "valor": 0.4897959183673469,
             "error": "TRID-MITAD-no-divide-entre-2"
+          }
+        ]
+      }
+    },
+    {
+      "par": "aco-01",
+      "plantilla": "trig-compuestos",
+      "unidad": "trigonometria.arcos-compuestos",
+      "mide": "Seno de la suma de dos ángulos agudos desde sus senos: los cosenos salen de la pitagórica y cada seno va con el coseno del otro",
+      "A": {
+        "enunciado": "Los ángulos α y β son agudos, sen α = 5/13 y sen β = 4/5. ¿Cuánto vale sen(α + β)?",
+        "datos": {
+          "modelo": {
+            "sa": 0.38461538461538464,
+            "sb": 0.8
+          }
+        },
+        "opciones": [
+          {
+            "texto": "77/65",
+            "valor": 1.1846153846153846,
+            "error": "TR16-suma-de-senos-lineal"
+          },
+          {
+            "texto": "63/65",
+            "valor": 0.9692307692307692,
+            "correcta": true
+          },
+          {
+            "texto": "56/65",
+            "valor": 0.8615384615384616,
+            "error": "COMP-CRUCE-junta-seno-con-seno"
+          },
+          {
+            "texto": "−33/65",
+            "valor": -0.5076923076923077,
+            "error": "COMP-SIGNO-resta-los-productos"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Los ángulos α y β son agudos, sen α = 3/5 y sen β = 8/17. ¿Cuánto vale sen(α + β)?",
+        "datos": {
+          "modelo": {
+            "sa": 0.6,
+            "sb": 0.47058823529411764
+          }
+        },
+        "opciones": [
+          {
+            "texto": "13/85",
+            "valor": 0.15294117647058825,
+            "error": "COMP-SIGNO-resta-los-productos"
+          },
+          {
+            "texto": "84/85",
+            "valor": 0.9882352941176471,
+            "error": "COMP-CRUCE-junta-seno-con-seno"
+          },
+          {
+            "texto": "77/85",
+            "valor": 0.9058823529411765,
+            "correcta": true
+          },
+          {
+            "texto": "91/85",
+            "valor": 1.0705882352941176,
+            "error": "TR16-suma-de-senos-lineal"
+          }
+        ]
+      }
+    },
+    {
+      "par": "aco-02",
+      "plantilla": "trig-compuestos",
+      "unidad": "trigonometria.arcos-compuestos",
+      "mide": "Tangente del ángulo con que se ve un objeto puesto sobre otro: la tangente de la diferencia de dos visuales",
+      "A": {
+        "enunciado": "Un edificio de 15 m tiene encima una antena de 5 m. Desde un punto del suelo, a 10 m del edificio, ¿cuánto vale la tangente del ángulo con que se ve la antena?",
+        "datos": {
+          "modelo": {
+            "h": 15,
+            "e": 5,
+            "d": 10
+          }
+        },
+        "opciones": [
+          {
+            "texto": "1/2",
+            "valor": 0.5,
+            "error": "TR16-resta-las-tangentes"
+          },
+          {
+            "texto": "1/4",
+            "valor": 0.25,
+            "error": "COMP-RAZON-objeto-entre-altura-total"
+          },
+          {
+            "texto": "1/8",
+            "valor": 0.125,
+            "correcta": true
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "COMP-INVIERTE-divide-al-reves"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un muro de 6 m tiene encima un letrero de 4 m de alto. Desde un punto del suelo, a 5 m del muro, ¿cuánto vale la tangente del ángulo con que se ve el letrero?",
+        "datos": {
+          "modelo": {
+            "h": 6,
+            "e": 4,
+            "d": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "4/17",
+            "valor": 0.23529411764705882,
+            "correcta": true
+          },
+          {
+            "texto": "2/5",
+            "valor": 0.4,
+            "error": "COMP-RAZON-objeto-entre-altura-total"
+          },
+          {
+            "texto": "17/4",
+            "valor": 4.25,
+            "error": "COMP-INVIERTE-divide-al-reves"
+          },
+          {
+            "texto": "4/5",
+            "valor": 0.8,
+            "error": "TR16-resta-las-tangentes"
           }
         ]
       }

@@ -166,12 +166,12 @@
     {
       "id": "trigonometria.arcos-compuestos",
       "nombre": "Suma y diferencia de ángulos",
-      "temas": ["Seno, coseno y tangente de la suma y la diferencia", "Identidades auxiliares", "Suma de tres ángulos"],
+      "temas": ["Seno de la suma de dos ángulos", "Coseno de la suma", "Seno y coseno de la diferencia", "Tangente de la suma y de la diferencia", "Ángulo de observación", "Suma de tres ángulos", "Identidades condicionales", "Identidades auxiliares", "Mayor y menor valor de a sen x + b cos x"],
       "universidades": {"uni": {"semanas": [7]}, "unmsm": {"temas": [8]}},
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["trigonometria.identidades-fundamentales"],
-      "plantillas": ["identidades-trig", "trig-angulos-verticales", "trig-identidades"],
+      "plantillas": ["trig-compuestos", "identidades-trig", "trig-angulos-verticales"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {

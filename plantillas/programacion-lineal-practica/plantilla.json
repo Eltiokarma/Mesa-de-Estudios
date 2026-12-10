@@ -1,0 +1,21 @@
+{
+  "id": "programacion-lineal-practica",
+  "titulo": "Inecuaciones con dos variables y programación lineal",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.programacion-lineal"
+  ],
+  "temas": [
+    "Inecuaciones con dos variables",
+    "Sistemas de inecuaciones",
+    "Región factible",
+    "Función objetivo",
+    "Método gráfico de optimización"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
