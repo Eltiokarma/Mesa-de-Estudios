@@ -1,6 +1,6 @@
 # Pendientes y traspaso
 
-Actualizado el 3 de diciembre de 2026. La siguiente sesión empieza aquí, después de `CLAUDE.md`: el estado más reciente, cómo arrancar y lo siguiente. Lo anterior está en `docs/pendientes-archivo.md`, con el índice al final de este archivo; no se lee entero, solo la sección que haga falta (búscala por su título).
+Actualizado el 10 de diciembre de 2026. La siguiente sesión empieza aquí, después de `CLAUDE.md`: el estado más reciente, cómo arrancar y lo siguiente. Lo anterior está en `docs/pendientes-archivo.md`, con el índice al final de este archivo; no se lee entero, solo la sección que haga falta (búscala por su título).
 
 Al cerrar una etapa, escribe su «Estado al…» arriba y mueve el anterior al principio de `docs/pendientes-archivo.md`, para que este archivo siga corto.
 
@@ -23,6 +23,23 @@ Las lecciones que se repetían están en `docs/metodo/unidad/lecciones-e10-e11.m
   1. Aplicar lo que salga de la revisión al método (`docs/metodo/unidad/`) y al validador. Los auditores propusieron reglas nuevas: fugas en palabras, «\*\*» crudo, numeración de tarjetas y otras, listadas en el índice.
   2. Los pendientes de la app que no son de una unidad (en el índice).
   3. Etapa 15 con las 60 unidades que faltan.
+
+## Al 10 dic: etapas 15, 16 y 17 a medias, en sus ramas
+
+Se lanzaron tres sesiones en paralelo, una por etapa, con el mismo método. Los créditos se acabaron antes de que terminaran, y cada una guardó su trabajo a medias (WIP) en su rama, **no en `main`**:
+
+| Etapa | Rama | Unidades |
+|---|---|---|
+| 15 | `claude/etapa-15` | programación lineal, interés y descuento, electrostática, simetría, equilibrio químico, frecuencia de sucesos, compatibilidad y arcos compuestos |
+| 16 | `claude/etapa-16` | números complejos, mezclas y aleaciones, corriente y circuitos, geometría del espacio, ácidos y bases, tablas y gráficos, extrapolación y arcos múltiples |
+| 17 | `claude/etapa-17` | lógica y conjuntos, lógica proposicional, magnetismo, poliedros, electroquímica, diagramas de flujo, textos discontinuos y transformaciones trigonométricas |
+
+**Para retomar:**
+1. Lee `docs/etapaN/decisiones.md` en cada rama: dice en qué fase quedó cada unidad y qué le falta.
+2. Termina el cierre de cada unidad: auditor, lector en frío y correcciones.
+3. Integra a `main` con la suite entera en verde.
+
+Las marcas de avance y los prefijos de los ítems ya están repartidos para que no choquen. Están en el encargo de cada sesión y en sus propuestas.
 
 ## Cómo arrancar una sesión nueva
 
