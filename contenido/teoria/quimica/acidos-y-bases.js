@@ -486,10 +486,15 @@
   const EQ4 = MA.solucion({ acido: C4, Ka: KA.cloroso }), DIL4 = MA.solucion({ acido: C4 / 2, Ka: KA.cloroso });
   const cajaCl = (x, titulo, desde = 0, cuenta = true) => ({ titulo, forma: 'vaso', nivel: 0.95, particulas: [{ e: 'HClO2', n: N4 - x, desde }, { e: 'H+', n: x, desde }, { e: 'ClO2-', n: x, desde }],
     cuenta: cuenta ? [{ e: 'HClO2', texto: `${N4 - x} HClO₂`, desde }, { e: 'H+', texto: `${x} H⁺`, desde }, { e: 'ClO2-', texto: `${x} ClO₂⁻`, desde }] : [] });
-  const lupaCl = x => lupa([cajaCl(x, 'HClO₂ en una gota')], `${N4 - x} moléculas de HClO₂ enteras, ${x} iones H⁺ y ${x} iones ClO₂⁻.`, { separacion: 26 });
+  // Auditoría (10 dic): con los átomos de las otras lupas, el HClO₂ mide unos 30 de ancho y se enciman en casillas de 22
+  // a 26; aquí van a 0,7 de tamaño (unos 21 de ancho). Y la lupa doble cuenta en tres renglones: en uno se pisaban.
+  const chico = (o, k) => Object.fromEntries(Object.entries(o).map(([e, v]) => [e, k(v)]));
+  const AT4 = chico(ATOMOS, a => Object.assign({}, a, { r: Math.round(a.r * 0.7 * 10) / 10 }));
+  const ES4 = chico(ESPECIES, l => l.map(([sim, dx, dy]) => [sim, Math.round(dx * 0.7 * 10) / 10, Math.round(dy * 0.7 * 10) / 10]));
+  const lupaCl = x => lupa([cajaCl(x, 'HClO₂ en una gota')], `${N4 - x} moléculas de HClO₂ enteras, ${x} iones H⁺ y ${x} iones ClO₂⁻.`, { separacion: 26, atomos: AT4, especies: ES4 });
   const X4D = Math.round(N4 * DIL4.ionizacion);
   const lupaDil = lupa([cajaCl(Math.round(N4 * EQ4.ionizacion), `Antes: ${f(C4, 1)} mol/L`, 1), cajaCl(X4D, `Con el doble de agua`, 2)],
-    `antes, ${N4 - 4} moléculas enteras y 4 pares de iones; con el doble de agua, ${N4 - X4D} enteras y ${X4D} pares de iones.`, { separacion: 24 });
+    `antes, ${N4 - 4} moléculas enteras y 4 pares de iones; con el doble de agua, ${N4 - X4D} enteras y ${X4D} pares de iones.`, { separacion: 24, alto: 170, cuentaPorFila: 1, atomos: AT4, especies: ES4 });
   const D4 = { ka: 'Para HA ⇌ H⁺ + A⁻: K_a = [H⁺] · [A⁻] / [HA], con las concentraciones del equilibrio', raiz: 'Si se ioniza menos del 5 %: [H⁺] = √(K_a · C)', raizB: 'Para una base débil que se ioniza menos del 5 %: [OH⁻] = √(K_b · C)',
     conj: 'En un par conjugado, a 25 °C: K_a · K_b = K_w = 10⁻¹⁴', alfa: 'Grado de ionización: α = [H⁺] / C · 100 %', ph: 'pH = −log [H⁺]', prod: 'log (a · b) = log a + log b' };
   const EJ4 = [
@@ -551,7 +556,7 @@
         { id: 'menos', texto: 'Una parte menor: hay menos ácido por litro', error: 'QM-ALFA-BAJA', siFuera: 'Bien que hay menos ácido por litro. Pero bajan las tres concentraciones a la vez: arriba se multiplican dos mitades y abajo va una sola. El cociente cae y se ionizan más moléculas.' },
         { id: 'mitad', texto: 'La mitad de antes, como la concentración', error: 'QM-MITAD', siFuera: 'Bien que la concentración baja a la mitad. Pero la parte ionizada compara iones con moléculas de la misma solución: no se reparte con el agua.' },
       ],
-      dibujo: lupa([cajaCl(4, `En equilibrio: ${f(C4, 1)} mol/L`)], `${N4 - 4} moléculas de HClO₂ enteras y 4 pares de iones, antes de agregar agua.`, { separacion: 26 }),
+      dibujo: lupa([cajaCl(4, `En equilibrio: ${f(C4, 1)} mol/L`)], `${N4 - 4} moléculas de HClO₂ enteras y 4 pares de iones, antes de agregar agua.`, { separacion: 26, atomos: AT4, especies: ES4 }),
       revelar: Object.assign({}, lupaDil, { estado: { corte: 2 } }),
       coincide: 'Coincide: con más agua, el cociente cae por debajo de la constante y se ionizan más moléculas hasta recuperarlo.',
       noCoincide: `Se ioniza una parte mayor, cerca del ${f(100 * DIL4.ionizacion, 0)} %: al diluir, el cociente cae a la mitad de la constante y la reacción avanza hasta recuperarlo.`,
