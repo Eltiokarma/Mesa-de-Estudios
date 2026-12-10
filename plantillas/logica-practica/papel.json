@@ -1,0 +1,102 @@
+{
+  "titulo": "Lógica proposicional: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En la agencia de encomiendas se oyen frases de todo tipo. ¿Cuál de estos enunciados es una proposición? Datos: Proposición: enunciado que afirma algo y es verdadero (V) o falso (F). Alternativas: A) Guarda el recibo.   B) ¡Feliz viaje!   C) x + 2 es igual a 5.   D) ¿Quién firmó el cuaderno?   E) 9 es un número par.",
+      "respuesta": "E) 9 es un número par.",
+      "pasos": [
+        "Una proposición afirma algo que es verdadero o falso. Una pregunta, una orden, un deseo o una frase que no dice de qué habla no lo son.",
+        "Entre las alternativas hay una pregunta, una orden, una exclamación o un deseo, y una frase que no dice de qué habla: ninguna afirma algo que se pueda revisar. «9 es un número par» sí lo hace.",
+        "Es falso, y eso no importa: una afirmación falsa sigue siendo una proposición."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Sean p: «tiene etiqueta» y q: «tiene sello». La caja tiene etiqueta, pero no tiene sello. ¿Cuánto valen p ∧ q, ~p ∨ q y p Δ q, en ese orden? Datos: Conjunción (∧, «y»): es V solo si sus dos partes son V. Disyunción (∨, «o»): es F solo si sus dos partes son F. Disyunción exclusiva (Δ, «o… o…»): es V solo si sus dos partes tienen valores distintos. Negación (~, «no»): da el valor contrario. Alternativas: A) F, F, V   B) F, V, V   C) V, F, V   D) V, V, F   E) V, V, V",
+      "respuesta": "A) F, F, V",
+      "pasos": [
+        "p ∧ q es V solo si las dos son V. p ∨ q es F solo si las dos son F. p Δ q es V solo si tienen valores distintos. El ~ da el valor contrario.",
+        "Se reemplaza cada letra por su valor; primero las negaciones, después el conectivo.",
+        "p ∧ q = V ∧ F = F   ·   ~p ∨ q = F ∨ F = F   ·   p Δ q = V Δ F = V",
+        "Con los mismos valores de p y q, cada conectivo da lo suyo: ∧ pide las dos, ∨ pide al menos una y Δ pide solo una. La respuesta va en el orden en que las piden: F, F, V."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Se arma la tabla de verdad de [(q ∨ s) ∧ ~r] ↔ (p → q). ¿Cuántas filas tiene la tabla? Datos: Con n proposiciones distintas, la tabla de verdad tiene 2ⁿ filas. Alternativas: A) 4 filas   B) 16 filas   C) 10 filas   D) 8 filas   E) 32 filas",
+      "respuesta": "B) 16 filas",
+      "pasos": [
+        "Cada proposición puede ser V o F, y cada una duplica los casos: con n proposiciones hay 2ⁿ filas.",
+        "Se multiplica 2 por sí mismo 4 veces.",
+        "2⁴ = 16",
+        "Con una letra menos habría 8 filas, la mitad. Las 5 apariciones no cuentan: la tabla tiene una columna por letra distinta."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Sean p: «Ana aprueba el examen» y q: «Ana viaja a Arequipa». «Ana aprueba el examen si y solo si Ana viaja a Arequipa.» ¿Qué fórmula dice lo mismo que la frase? Datos: Antecedente: la condición; va a la izquierda de la flecha. Consecuente: lo que va a la derecha. El antecedente va después de «si», «ya que» o «puesto que». Bicondicional (↔, «si y solo si»): es V solo si sus dos partes tienen el mismo valor. Alternativas: A) p ∨ q   B) q → p   C) ~p → q   D) p ↔ q   E) ~p → ~q",
+      "respuesta": "D) p ↔ q",
+      "pasos": [
+        "Un «si y solo si» pide los dos sentidos: es el bicondicional, que es V cuando sus dos partes valen lo mismo.",
+        "Cada parte va a un lado de la doble flecha, en el orden de la frase.",
+        "p ↔ q",
+        "Léela de vuelta: p ↔ q dice «Ana aprueba el examen si y solo si Ana viaja a Arequipa». Dice lo mismo que la frase."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "«Carmen lleva paraguas y lleva casaca.» ¿Cuál es la negación de esta frase? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Alternativas: A) Carmen no lleva paraguas o lleva casaca   B) Carmen lleva paraguas o lleva casaca   C) Carmen no lleva paraguas y no lleva casaca   D) Carmen lleva paraguas o no lleva casaca   E) Carmen no lleva paraguas o no lleva casaca",
+      "respuesta": "E) Carmen no lleva paraguas o no lleva casaca",
+      "pasos": [
+        "Ley de De Morgan: al negar un «y», se niega cada parte y el conectivo cambia a «o».",
+        "En símbolos:",
+        "~(p ∧ q) ≡ ~p ∨ ~q",
+        "La frase con «y» es falsa apenas falla una parte: por eso su negación dice que falla una o la otra."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Sea A = {3; 5; 8; 10; 13}. Se afirma: «∀x ∈ A: x > 4». ¿Qué número es un contraejemplo de esa afirmación? Datos: ∀x ∈ A: «para todo elemento x del conjunto A». Contraejemplo de «para todo»: un elemento de A que no cumple la propiedad. Alternativas: A) 3   B) 8   C) 13   D) 4   E) 5",
+      "respuesta": "A) 3",
+      "pasos": [
+        "«Para todo» es falso apenas un elemento del conjunto no cumple la propiedad. Ese elemento es el contraejemplo.",
+        "Se prueba la propiedad en cada elemento de A: 3 no, 5 sí, 8 sí, 10 sí, 13 sí.",
+        "3 no es mayor que 4: x = 3 no cumple",
+        "Los otros cuatro elementos cumplen, pero con uno que falle basta: «∀x ∈ A: x > 4» es falsa."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se sabe que (p ∧ ~q) → r es falsa. ¿Cuánto valen p, q y r? Datos: Condicional (→, «si… entonces…»): es F solo si el antecedente es V y el consecuente es F. Conjunción (∧, «y»): es V solo si sus dos partes son V. Negación (~, «no»): da el valor contrario. Alternativas: A) p = F, q = V, r = F   B) p = F, q = V, r = V   C) p = V, q = V, r = F   D) p = V, q = F, r = V   E) p = V, q = F, r = F",
+      "respuesta": "E) p = V, q = F, r = F",
+      "pasos": [
+        "Un condicional solo es F de una manera: con el antecedente V y el consecuente F.",
+        "El antecedente es una conjunción V: sus dos partes son V. El consecuente es F. Donde hay ~, la letra vale lo contrario.",
+        "p ∧ ~q = V   ·   r = F   ·   p = V, q = F, r = F",
+        "Comprueba: con p = V, q = F, r = F, el antecedente da V y el consecuente da F. Es la única de las 8 filas en que la fórmula es F."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Se quiere simplificar ~(~q → p). ¿A cuál de estas fórmulas es equivalente? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Condicional: p → q ≡ ~p ∨ q. Distributiva: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)   ·   p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r). p ∨ ~p ≡ V   ·   p ∧ ~p ≡ F   ·   p ∧ V ≡ p   ·   p ∨ F ≡ p. Alternativas: A) ~p ∨ ~q   B) ~p ∨ q   C) p ∧ q   D) p ∨ ~q   E) ~p ∧ ~q",
+      "respuesta": "E) ~p ∧ ~q",
+      "pasos": [
+        "Simplificar es reemplazar una parte por otra equivalente. La tabla lo comprueba: la fórmula corta tiene la misma columna.",
+        "Se halla la columna de la fórmula y se busca la fórmula corta que la repite.",
+        "~(~q → p): F, F, F, V   ·   ~p ∧ ~q: F, F, F, V",
+        "Las dos columnas son iguales en las 4 filas: ~p ∧ ~q dice lo mismo con menos símbolos."
+      ]
+    }
+  ]
+}
