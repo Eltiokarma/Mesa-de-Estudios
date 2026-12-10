@@ -1,0 +1,20 @@
+{
+  "id": "rm-sucesos-ideas",
+  "titulo": "Frecuencia de sucesos: intervalos, tomas, coincidencias y ciclos",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.frecuencia-de-sucesos"
+  ],
+  "temas": [
+    "Número de campanadas",
+    "Pastillas y recetas",
+    "Dietas y turnos",
+    "Ciclos que se repiten"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

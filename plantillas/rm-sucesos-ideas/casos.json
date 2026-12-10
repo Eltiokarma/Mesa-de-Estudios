@@ -1,0 +1,143 @@
+{
+  "plantilla": "rm-sucesos-ideas",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (8), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 15 (10 dic 2026): los 8 casos se resolvieron aparte desde su entrada, sin el generador (Python, en el scratchpad de la etapa): los toques y las tomas simulados uno por uno, los múltiplos comunes probando cada número y los ciclos recorridos unidad por unidad. 8/8 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "total"
+      },
+      "entrada": {
+        "idea": "toques-e-intervalos",
+        "tipo": "total",
+        "N": 14,
+        "t": 8
+      },
+      "esperado": {
+        "respuesta": 104
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "otra"
+      },
+      "entrada": {
+        "idea": "toques-e-intervalos",
+        "tipo": "otra",
+        "N": 4,
+        "T": 18,
+        "N2": 8
+      },
+      "esperado": {
+        "respuesta": 42
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "pastillas"
+      },
+      "entrada": {
+        "idea": "tomas-cada-t",
+        "tipo": "pastillas",
+        "k": 2,
+        "t": 4,
+        "T": 72
+      },
+      "esperado": {
+        "respuesta": 38
+      }
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "duracion"
+      },
+      "entrada": {
+        "idea": "tomas-cada-t",
+        "tipo": "duracion",
+        "P": 11,
+        "k": 1,
+        "t": 12
+      },
+      "esperado": {
+        "respuesta": 120
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "proxima"
+      },
+      "entrada": {
+        "idea": "turnos-mcm",
+        "tipo": "proxima",
+        "a": 10,
+        "b": 15
+      },
+      "esperado": {
+        "respuesta": 30
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "cuantas"
+      },
+      "entrada": {
+        "idea": "turnos-mcm",
+        "tipo": "cuantas",
+        "a": 4,
+        "b": 10,
+        "T": 120
+      },
+      "esperado": {
+        "respuesta": 7
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "empieza"
+      },
+      "entrada": {
+        "idea": "ciclos-y-residuo",
+        "tipo": "empieza",
+        "ciclo": 0,
+        "d": [
+          12,
+          5,
+          9
+        ],
+        "k": 1,
+        "n": 3
+      },
+      "esperado": {
+        "respuesta": 64
+      }
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "residuo"
+      },
+      "entrada": {
+        "idea": "ciclos-y-residuo",
+        "tipo": "residuo",
+        "ciclo": 1,
+        "d": [
+          9,
+          5,
+          3
+        ],
+        "T": 112
+      },
+      "esperado": {
+        "respuesta": 10
+      }
+    }
+  ]
+}

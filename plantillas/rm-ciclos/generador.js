@@ -191,6 +191,14 @@
   const D_ESPIRAL = ['Los números se escriben en espiral: el 1 al centro, el 2 a su derecha y se sigue en sentido antihorario.'];
   const datosInductivo = (tipo, d) => (tipo === 'espiral' && d && d.pide === 'rayo' ? D_ESPIRAL : DATOS_INDUCTIVO[tipo]);
   const TIPOS_POR_UNIDAD = { [INDUCTIVO]: Object.keys(DATOS_INDUCTIVO) };
+  // Etapa 15 (10 dic): los tipos de Frecuencia de sucesos también traen Datos (contrato, punto 13): hechos del enunciado,
+  // no el método.
+  const DATOS_SUCESOS = {
+    canciones: ['La lista se repite sin pausas y siempre en el mismo orden.', '1 h = 60 min.'],
+    pista: ['Marcas equidistantes: hay la misma distancia entre dos marcas vecinas.', 'Sentido antihorario: al revés de como giran las agujas del reloj.'],
+    fichas: ['Sentido horario: como giran las agujas del reloj.', 'Después de la última casilla sigue la casilla 1.'],
+    avance: ['Cada día sube primero; si no llegó arriba, de noche resbala.'],
+  };
   function generar(semilla, opciones) {
     const op = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
     const propia = op.unidad === INDUCTIVO;
@@ -204,7 +212,7 @@
         : P.armar({ correcta: o.correcta, errores: o.errores, rng, negativos: true, texto: o.texto });
       if (alternativas.length < 4) continue;
       const p = {
-        id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: propia ? datosInductivo(tipo, o.datos) : '',
+        id: `${ID}#${semilla}`, variables: o.variables, enunciado: o.enunciado, pregunta: o.pregunta, datos: propia ? datosInductivo(tipo, o.datos) : (DATOS_SUCESOS[tipo] || ''),
         alternativas, solucion: o.solucion, respuesta: { valor: o.textos ? o.correcta.clave : o.correcta, unidad: o.unidad || '' }, _datos: o.datos,
       };
       if (o.figura) p.figura = o.figura;

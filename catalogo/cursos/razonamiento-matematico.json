@@ -144,13 +144,13 @@
     {
       "id": "razonamiento-matematico.frecuencia-de-sucesos",
       "nombre": "Frecuencia de sucesos",
-      "temas": ["Pastillas y recetas", "Dietas y turnos", "Número de campanadas"],
+      "temas": ["Número de campanadas", "Pastillas y recetas", "Dietas y turnos", "Ciclos que se repiten"],
       "universidades": {"unmsm": {"temas": [10]}},
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["traslados-sucesos", "rm-ciclos"],
-      "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
+      "plantillas": ["rm-sucesos-ideas", "rm-ciclos", "traslados-sucesos"],
+      "investigacion": "docs/investigacion/etapa15/razonamiento-matematico.frecuencia-de-sucesos.md"
     },
     {
       "id": "razonamiento-matematico.ruedas-poleas-engranajes",

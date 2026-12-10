@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "básico",
       "enunciado": "A un niño le indican en la posta una pastilla cada 4 horas durante 2 días. Toma la primera apenas empieza el tratamiento y la última justo cuando se cumplen los 2 días. ¿Cuántas pastillas toma?",
       "respuesta": "13 pastillas.",
@@ -17,6 +18,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "intermedio",
       "enunciado": "Una receta dice: «2 pastillas cada 12 horas durante 5 días». La primera toma es al empezar y la última toma es 12 horas antes de que se cumplan los 5 días (al cumplirse ya no se toma). ¿Cuántas pastillas hay que comprar?",
       "respuesta": "20 pastillas.",
@@ -29,6 +31,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "básico",
       "enunciado": "El reloj de la municipalidad da una campanada cada 15 minutos, desde las 8:00 hasta las 11:00 de la mañana, contando la de las 8:00 y la de las 11:00. ¿Cuántas campanadas da en ese tiempo?",
       "respuesta": "13 campanadas.",
@@ -40,6 +43,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "básico",
       "enunciado": "Del terminal salen buses a Puno cada 15 minutos y buses a Cusco cada 25 minutos. A las 5:30 salieron juntos un bus de cada destino. ¿A qué hora vuelven a salir juntos?",
       "respuesta": "A las 6:45.",
@@ -52,6 +56,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "intermedio",
       "enunciado": "En una feria, una alarma suena cada 20 minutos y otra cada 30 minutos. A las 6:00 sonaron juntas. ¿Cuántas veces suenan juntas desde las 6:00 hasta las 12:00, contando la de las 6:00 y la de las 12:00?",
       "respuesta": "7 veces.",
@@ -64,6 +69,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "intermedio",
       "enunciado": "Una enfermera trabaja 3 días seguidos y descansa el cuarto, siempre así, sin importar domingos ni feriados. Su primer descanso fue un miércoles. ¿Qué día de la semana es su descanso número 15?",
       "respuesta": "Un miércoles.",
@@ -77,6 +83,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
       "nivel": "avanzado",
       "enunciado": "Ana almuerza pescado cada 3 días (después de un día de pescado, pasan 2 días sin pescado y al tercero le toca otra vez) y Beto cada 5 días (4 días sin pescado y al quinto le toca). Un martes los dos almorzaron pescado. ¿Qué día de la semana vuelven a almorzar pescado el mismo día por primera vez?",
       "respuesta": "Un miércoles.",
@@ -92,6 +99,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "intermedio",
       "enunciado": "Desde la puerta del mercado, Rosa camina 18 cuadras al sur, después 8 al oeste y después 3 al norte. Todas las cuadras miden lo mismo. ¿A cuántas cuadras queda, en línea recta, de la puerta del mercado, y hacia qué dirección?",
       "respuesta": "A 17 cuadras, hacia el suroeste.",
@@ -105,6 +113,7 @@
     },
     {
       "id": "p9",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "básico",
       "enunciado": "Un soldado mira al este. Gira 90° a la izquierda, después otra vez 90° a la izquierda y después 270° a la derecha. ¿Hacia dónde mira al final?",
       "respuesta": "Hacia el sur.",
@@ -117,6 +126,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["razonamiento-matematico.traslados-y-puntos-cardinales"],
       "nivel": "avanzado",
       "enunciado": "Quince fichas redondas iguales forman un triángulo que apunta hacia arriba: 5 en la fila de abajo, luego 4, 3, 2 y 1. Una jugada es levantar una ficha y ponerla en otro lugar. ¿Cuántas jugadas hacen falta, como mínimo, para que el triángulo apunte hacia abajo?",
       "respuesta": "5 jugadas.",
