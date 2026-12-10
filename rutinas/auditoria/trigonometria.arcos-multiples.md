@@ -119,3 +119,9 @@ pasan con la nueva.
   `calidad: 2` simulada y 200 semillas: 0 faltas.
 - Decidido por la sesión, Gerson revisa después: las figuras de cuadrante (dibujo de prueba) y la pregunta nueva de
   «En el mundo» de la idea 5.
+
+### Después del lector en frío (ronda 1)
+Lo que marcó el lector y cómo quedó está en `rutinas/frio/trigonometria.arcos-multiples.md` («Correcciones de la
+ronda 1»). Toca esta auditoría en dos puntos. Las figuras de cuadrante (M7) ahora rotulan el gajo con P y no con x,
+porque se leía como si x fuera todo el gajo. Y el seno y el coseno de la mitad se piden con el intervalo de x, no con
+el cuadrante: era un grave que se me pasó.

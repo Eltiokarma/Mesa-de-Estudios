@@ -983,7 +983,7 @@
       segmentos: [{ de: 'O', a: 'r1', grosor: 'contorno' }, { de: 'O', a: 'r2', grosor: 'contorno' }, { de: 'P', a: 'A', color: 'i', grosor: 'variable', texto: '8 cm', lado: 1 },
         { de: 'P', a: 'B1', color: 'o', grosor: 'variable', texto: '10 cm', lado: 1 },
         { de: 'O', a: 'A', grosor: 'contorno', discontinua: true, texto: '?', lado: -1 }],
-      curvas: [{ puntos: ar.puntos, color: 'h' }], rotulos: [palabra(sum(O, por([Math.cos(U.rad(42)), 0, -Math.sin(U.rad(42))], 1.35)), '60°', { color: 'h' })],
+      curvas: [{ puntos: ar.puntos, color: 'h' }], rotulos: [palabra(sum(O, por([Math.cos(U.rad(16)), 0, Math.sin(U.rad(16))], 1.45)), '60°', { color: 'h' })],
     });
   }
   const tresEj = (PA, AB, PB, alt) => fig(tres(4, 5, { PA, AB, PB, alt }));

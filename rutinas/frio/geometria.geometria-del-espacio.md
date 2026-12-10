@@ -141,3 +141,52 @@ Casi ninguna tarjeta tiene dibujo: solo la 13 y la 14 lo traen. Para geometría 
 - Tarjeta 15: el resuelto habla de «medir el dibujo» y la tarjeta no tiene dibujo.
 - Tarjeta 18: usa «la diferencia de las dos caras», que la regla nunca enseñó; la frase de los topes es confusa.
 - Tarjetas 05 y 11: son casi geometría plana; la 07 es demasiado fácil para su nivel.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Todo en `contenido/teoria/geometria/geometria-del-espacio.js`, con pruebas nuevas en su `.test.js` (fallan con la versión
+anterior). Capturas después de corregir: `/tmp/claude-0/s/373945784915/scratchpad/geometria/aud/cap4/` y `cap5/`.
+
+**Grave**
+- **Triedro, Predice (abanico a escala):** la pregunta dice «El dibujo no está a escala» y las caras se dibujan con 125°,
+  105° y 55°; ya no se mide el hueco.
+- **Diedro, Predice:** «no está a escala» y la laptop se dibuja abierta 50° con el rótulo de 30°: la altura dibujada ya no es
+  la mitad de 24. Datos: el triángulo de 30° y 60° (el mismo de toda la unidad) y √3 ≈ 1,732; sale la cuenta hecha del
+  distractor (12√3 ≈ 20,78).
+- **Recta perpendicular, Predice:** la figura ya no dibuja los cuadraditos de 90° (los dice el texto); queda la varilla, m,
+  n, c y el «?».
+- **Tres perpendiculares, Predice:** los Datos dan 12² = 144 y 5² = 25; sale 13² = 169.
+- **Tarjeta 13 (idea 5, ejemplo 3):** la figura solo resalta AB y CG; BC y sus ángulos rectos quedan para el resuelto.
+
+**Medio**
+- **Rectas cruzadas:** «Así se resuelve» usa AB y CG, AD y BF, AC y FH (caras opuestas, la distancia es una arista) y nombra
+  la arista que hace de perpendicular común; «Ahora tú» pasa a una caja de base 3k por 4k (la distancia es la altura del
+  triángulo ABD). Ya no repiten la Predice con otro número. *BD en línea llena por detrás:* el trazo lo pone la pieza para
+  todo segmento resaltado; queda anotado para la pieza (no es de la unidad).
+- **Triedro, Juega:** la misión dice «Baja la tercera cara, de 10° en 10°, hasta la menor que todavía cierra el rincón»: el
+  valor exacto es el del control (30°).
+- **Diedro, Juega:** el control se llama «inclinación de los trazos»; «Lee» explica que 0° es perpendicular a la bisagra y
+  que los dos se inclinan hacia el mismo lado; la leyenda nombra el trazo negro del teclado.
+- **Diedro, Mundo:** la pregunta trae el triángulo de 37° y 53° (3k, 4k y 5k, con 3k frente a 37°).
+- **Recta perpendicular, Juega:** el control se llama «inclinación desde la vertical» y «Lee» dice que la lectura da el
+  ángulo con m y con n.
+- **Tarjetas con dibujo:** llevan figura el 14 de la idea 2 (caja, «no a escala»), el 14 de la idea 3 (las dos rectas, P y
+  A), el 14 de la idea 4 (la cartulina doblada, con M) y el 14 de la idea 5 (AG y BD en el cubo).
+- **Tarjeta 09:** el resuelto dice que las dos distancias del pie salen de las tres perpendiculares (hipotenusa 10, cateto 8)
+  y que A cae en la bisectriz por estar a 6 cm de las dos rectas *dentro de la abertura de 60°*. El enunciado dice ahora
+  «sobre esa abertura»: sin eso, P sobre la abertura de 120° daba 4√3 cm, otra alternativa (lo encontró el auditor).
+- **Tarjeta 12:** «Sea M el punto medio de AB, que queda sobre el doblez».
+- **Tarjeta 18:** la regla del triedro enseña la diferencia: «Dadas dos caras, la tercera supera su diferencia y no llega a
+  su suma ni a lo que falta para 360°».
+
+**Menor**
+- **Proyección, Juega:** «Lee» dice que «cámara» solo gira la vista. La viga del juego mide 8 m (no los 10 m de Predice): a
+  30° la lectura decía ≈ 8,66 m, la respuesta de Predice (lo encontró el auditor).
+- **Tres perpendiculares, Mundo:** «Aquí aparecen las tres perpendiculares del teorema» (el término largo del glosario se
+  salía de la tarjeta) y el pie se toma en el plano horizontal de la canaleta, no en el piso.
+- **Triedro, Mundo:** el primer párrafo termina en punto.
+- **Tarjeta 14:** AH va en tinta punteada; solo BG es naranja.
+- **Sin cambiar (anotado para Gerson):** los cortes de línea del ² en «cateto²» los hace el lector de la app; el foco como
+  punto y el borde como raya, la viga que parece echada y el puente que parece apoyado son dibujos de prueba de
+  `geo-figura` (propuesta, decisión 7). Las tarjetas 05 y 11 (escalera; clavo entre dos paredes) quedan: son el paso al
+  espacio de un caso plano conocido; la 07 es de nivel 1 a propósito.

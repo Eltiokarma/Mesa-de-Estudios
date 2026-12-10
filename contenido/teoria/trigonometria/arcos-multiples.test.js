@@ -259,3 +259,26 @@ test('auditoría: lo que la regla de la tangente del doble dice del seno y el co
   const t = plano(def.ideas[1].mira.pasos.map(p => p.ecuacion || ''));
   assert.ok(/1 \+ tan²x/.test(t), t);
 });
+
+// ---------- Lector en frío, ronda 1 (10 dic): cada prueba falla con la versión anterior ----------
+test('lector: el seno y el coseno de x/2 se piden con el intervalo de x, no solo con su cuadrante', () => {
+  const G = require('../../../plantillas/trig-multiples/generador.js');
+  const pide = q => /(sen|cos)\(x\/2\)/.test(q) && !/tan\(x\/2\)/.test(q) && /^Si /.test(q);
+  const qs = def.ideas[3].ejemplos.map(e => plano(e.enunciado));
+  for (let s = 0; s < 200; s++) qs.push(plano(def.ideas[3].ahoraTu.generar(s).pregunta), plano(def.ideas[3].resuelve.generar(s).enunciado));
+  for (const t of ['mitad-signo', 'mitad-vuelta']) for (let s = 0; s < 100; s++) qs.push(plano(G.generar(s, { tipo: t }).pregunta));
+  for (const q of qs) if (pide(q) && /cuadrante|< x </.test(q)) assert.ok(/° < x < /.test(q), q);
+});
+
+test('lector: la misión de la degradación se lee en la pantalla; las voces de Predice no dicen dónde quedó la canastilla', () => {
+  const J = def.ideas[2].juega;
+  assert.ok(!/0,25/.test(plano(J.mision.texto)), plano(J.mision.texto));
+  for (const idea of def.ideas) assert.ok(!/ya pasó/.test(plano(idea.predice.voz)), `${idea.id}: ${plano(idea.predice.voz)}`);
+});
+
+test('lector: ningún Dato de un ejemplo es solo «… = la respuesta» (una tabla de valores sí va)', () => {
+  for (const idea of def.ideas) for (const e of idea.ejemplos) {
+    const r = plano(e.respuesta).split(/[=:]/).pop().trim();
+    for (const d of e.datos || []) { const t = plano(d); if (!/,| y /.test(t)) assert.ok(!t.endsWith(`= ${r}.`), `${idea.id} «${plano(e.titulo)}»: ${t}`); }
+  }
+});

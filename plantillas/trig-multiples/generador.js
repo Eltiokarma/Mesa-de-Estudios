@@ -9,7 +9,7 @@
  *   angulo-doble     sen-doble (1) con seno y coseno · cos-doble (2) con una razón · suma-doble (3) desde sen x ± cos x
  *   tangente-doble   tan-doble (1) · doble-con-tan (2) sen 2x o cos 2x con tan x · tan-cuadruple (3) duplicar dos veces
  *   degradacion      cuadrado-doble (1) · degrada-combo (2) a sen²x + b cos²x · cuarto (3) k sen²x cos²x con cos 4x
- *   angulo-mitad     mitad-cuadrado (1) · mitad-signo (2) con el cuadrante · mitad-vuelta (3) con una vuelta de más
+ *   angulo-mitad     mitad-cuadrado (1) · mitad-signo (2) con el intervalo de x · mitad-vuelta (3) con una vuelta de más
  *   angulo-triple    triple (1) · triple-cuadrante (2) cos 3x desde sen x · cociente-triple (3) con cos 2x
  * _datos: { idea, tipo, nivel, pregunta } (la pregunta tal como la ve el alumno: la lee el juez).
  * Errores: TR12 (docs/investigacion/trigonometria-ideas-erroneas.md, parcial); los TRAM-* son hipótesis.
@@ -46,7 +46,7 @@
   const FR = [[1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [2, 7], [3, 7]];
   const D = {
     sen2: 'sen 2x = 2 sen x cos x.',
-    cos2: 'cos 2x = cos²x − sen²x = 1 − 2 sen²x = 2 cos²x − 1.',
+    cos2: 'cos 2x = cos²x − sen²x = 1 − 2\u00a0sen²x = 2\u00a0cos²x − 1.',   // espacio fijo: «2 / sen²x» se partía (lector, 10 dic)
     pit: 'sen²x + cos²x = 1.',
     signos: 'Cuadrante I: sen y cos positivos. II: solo sen positivo. III: ninguno. IV: solo cos positivo.',
     bin: '(a + b)² = a² + 2ab + b² y (a − b)² = a² − 2ab + b².',
@@ -192,7 +192,8 @@
     const [n, d, rs, rc] = rng.elegir(MIT), pideSen = rs && rc ? rng.elegir([true, false]) : !!rs, q = n > 0 ? rng.elegir([1, 4]) : rng.elegir([2, 3]);
     const lo = 90 * (q - 1) + (extra ? 360 : 0), hi = lo + 90, cm = Math.floor(((lo + hi) / 4) / 90) + 1, f = pideSen ? 'sen' : 'cos';
     const c = Q(n, d), raiz = Q(...(pideSen ? rs : rc)), sg = SG[cm][pideSen ? 0 : 1], cuad = qM(raiz, raiz), ok = Q(sg * raiz[0], raiz[1]), otra = pideSen ? rc : rs;
-    const preg = `Si cos x = ${T(c)} y ${extra ? `${lo}° < x < ${hi}°` : `x está en el cuadrante ${ROM[q]}`}, ¿cuánto vale ${f}(x/2)?`;
+    // Siempre el intervalo de x: el cuadrante solo no decide el signo de x/2 (lector en frío, 10 dic).
+    const preg = `Si cos x = ${T(c)} y ${lo}° < x < ${hi}°, ¿cuánto vale ${f}(x/2)?`;
     return arma(extra ? 'La canastilla P de una rueda da más de una vuelta: gira un ángulo x, y la canastilla M, la mitad.' : 'La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad.', preg, [pideSen ? D.msen : D.mcos, D.signos], ok, [
       err('TRAM-CUADRANTE-ENTERO', T(qN(ok)), `El tamaño, ${T(raiz)}, está bien. Pero x/2 cae en el cuadrante ${ROM[cm]}, donde esa razón es ${signo(sg).replace(/o$/, 'a')}.`),
       err('TRAM-SIN-RAIZ', T(Q(sg * cuad[0], cuad[1])), `${T(cuad)} es el cuadrado. Falta sacar la raíz: ${T(raiz)}.`),

@@ -44,7 +44,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble. Si sen x = 3/7, ¿cuánto vale cos 2x? Datos: cos 2x = cos²x − sen²x = 1 − 2 sen²x = 2 cos²x − 1. Alternativas: A) 6/7   B) 1/7   C) 31/49   D) 40/49   E) −31/49",
+      "enunciado": "La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble. Si sen x = 3/7, ¿cuánto vale cos 2x? Datos: cos 2x = cos²x − sen²x = 1 − 2 sen²x = 2 cos²x − 1. Alternativas: A) 6/7   B) 1/7   C) 31/49   D) 40/49   E) −31/49",
       "respuesta": "C) 31/49",
       "pasos": [
         "sen²x = 9/49.",
@@ -54,7 +54,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad. Si cos x = −7/9 y x está en el cuadrante II, ¿cuánto vale cos(x/2)? Datos: cos²(x/2) = (1 + cos x) ÷ 2. Cuadrante I: sen y cos positivos. II: solo sen positivo. III: ninguno. IV: solo cos positivo. Alternativas: A) 1/9   B) −1/3   C) −7/18   D) 1/3   E) 2/9",
+      "enunciado": "La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad. Si cos x = −7/9 y 90° < x < 180°, ¿cuánto vale cos(x/2)? Datos: cos²(x/2) = (1 + cos x) ÷ 2. Cuadrante I: sen y cos positivos. II: solo sen positivo. III: ninguno. IV: solo cos positivo. Alternativas: A) 1/9   B) −1/3   C) −7/18   D) 1/3   E) 2/9",
       "respuesta": "D) 1/3",
       "pasos": [
         "cos²(x/2) = (1 + (−7/9)) ÷ 2 = 1/9.",

@@ -120,3 +120,44 @@ De Lee y de «Así se resuelve» solo veo la primera tarjeta o el primer paso en
 - Tarjeta 14: el recuadro Datos trae cos 120° = −1/2, que es la respuesta; el título «segundo cuadrante» confunde.
 - Tarjetas 02 y 13: el recuadro Datos trae el valor notable que casi es la respuesta.
 - Tarjeta 01: la fórmula del recuadro Datos se parte en «1 − 2 / sen²x» y parece una división.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada corrección lleva su prueba en `contenido/teoria/trigonometria/arcos-multiples.test.js` (las tres «lector: …»,
+que fallan con la versión anterior y pasan con la nueva). Validador con `calidad: 2` simulada y 200 semillas: 0 faltas.
+Cuentas rehechas aparte (2000 casos de la unidad y 3000 de la práctica): 0 diferencias.
+
+**Grave**
+- angulo-mitad, «Así se resuelve», «Ahora tú» y práctica (`mitad-signo`): el seno y el coseno de x/2 ahora se piden
+  con el intervalo de x («180° < x < 270°»), nunca solo con el cuadrante. Lo mismo en los ejemplos 4.6, 4.7, 4.10 y
+  4.15. La tangente de la mitad sigue con el cuadrante: no lleva raíz, y el signo sale solo. `casos.json` (2
+  preguntas) y `papel.json` puestos al día.
+
+**Medias**
+- degradacion, Juega: la misión es ahora «Haz que los dos números de la lectura sean iguales» (se cumple en 30°, los
+  dos valen 0,50). La consigna y la tarjeta de Lee dicen «Bajo la rueda, la lectura da…» en vez de «Abajo ves».
+- degradacion, Mira: la voz es ahora «Del avance de D sale el cuadrado de la altura de P».
+- Voces de Predice: angulo-doble «Imagina a D en 120° antes de elegir»; tangente-doble «Imagina el segundo haz en 120°
+  antes de elegir».
+- Tarjetas 02, 13 y 14, y también 1.4, 1.5 y 2.3, que tenían lo mismo: el valor notable va dentro de una tabla de tres
+  valores, y la reducción, como fórmula con u («u es un ángulo cualquiera: sen(180° − u) = sen u»). El resuelto hace
+  ese paso. El título de la 14 pasa a «Un triple que pasa de 90°».
+- Tarjetas 05, 08 y 11, y las demás figuras de cuadrante: el gajo lleva la letra P (la canastilla está en algún punto
+  de ese cuadrante), no x.
+- Tarjeta 06: el resuelto resuelve la ecuación y después elige «tan x = 1/3».
+- Tarjeta 12: toda fórmula con u empieza por «u es un ángulo cualquiera: …».
+
+**Menores**
+- angulo-doble, Mira: la voz es ahora «El triángulo O, A, D se mide de dos maneras».
+- tangente-doble, Mira: la voz es ahora «Mira hacia dónde apunta cada haz».
+- angulo-triple, Mira: la voz es ahora «El giro triple es el doble más otro giro x».
+- angulo-mitad, Mira y revelar: el punto hueco se llama «M antes».
+- degradacion, Mira: «−1» sube sobre el eje y el punto de abajo se llama solo «P», a su derecha, lejos de la pata.
+- La O se movió fuera de la lámpara. El aspersor ahora tiene base, caño y cabeza. Los dos siguen siendo dibujos de
+  prueba: Gerson decide si se reemplazan.
+- Tarjeta 05: muestra 2 tan x = 2 · (−5/12) = −5/6 y 1 − tan²x = 119/144 en renglones propios.
+- Tarjeta 01: «2 sen²x» y «2 cos²x» van con espacio fijo en los Datos (también en la práctica).
+- Mareas: «el ángulo 2x da dos vueltas».
+
+**No se tocó:** la lámpara de la pieza `trig-ct` (el cono de luz y la forma de moño son de la pieza, compartida con
+«Identidades fundamentales»): Gerson decide.
