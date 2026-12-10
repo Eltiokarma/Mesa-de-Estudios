@@ -2048,7 +2048,7 @@
     },
     regla: {
       texto: 'Un producto de cosenos donde cada ángulo dobla al anterior se reduce con un seno de ayuda: se multiplica y se divide entre el seno del primer ángulo, y se usa el ángulo doble una vez por factor. Con n factores, arriba queda el seno del último doble; abajo, 2 elevado a n por el seno del primero.',
-      ecuacion: ['E = cos ', X, ' · cos 2', X, ' ⋯ cos ', { sup: ['2', 'n − 1'] }, X, SEP, 'E = ', { frac: [['sen ', { sup: ['2', 'n'] }, X], [{ sup: ['2', 'n'] }, ' sen ', X]] }],
+      ecuacion: ['cos ', X, ' · cos 2', X, ' ⋯ cos ', { sup: ['2', 'n − 1'] }, X, SEP, '= ', { frac: [['sen ', { sup: ['2', 'n'] }, X], [{ sup: ['2', 'n'] }, ' sen ', X]] }],
       condicion: 'sen x no vale cero; si vale cero, el cociente sería cero entre cero, y el producto se calcula directamente, factor por factor.',
       voz: 'Un seno de ayuda y un 2 por cada factor.',
     },

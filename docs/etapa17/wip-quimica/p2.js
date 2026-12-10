@@ -21,7 +21,7 @@
   // Ejemplos de la idea 2. Las fem salen de MC.celda; revisadas aparte (electroquimica.test.js). Letras de nivel 3: D, E, B, C, A.
   const EJEMPLOS_FEM = (() => {
     const E = [], cel = (a, c) => MC.celda({ anodo: a, catodo: c });
-    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', c.Eanodo < 0 ? Po(`(${fV(c.Eanodo)})`) : Po(`${f2(c.Eanodo)} V`), ' = ', femV(c.E)];
+    const cuenta = c => [Po(sg(c.Ecatodo)), ' − ', c.Eanodo < 0 ? Po(`(${sg(c.Eanodo)})`) : Po(sg(c.Eanodo)), ' = ', femV(c.E)];
     E.push({ nivel: 1, titulo: 'Quién se reduce', enunciado: 'Una pila usa los pares Fe²⁺/Fe y Pb²⁺/Pb, con sus iones a 1 mol/L. ¿Qué electrodo es el cátodo?', datos: dat(datoE('Fe'), datoE('Pb'), D.ca),
       solucion: [{ texto: 'El par del plomo tiene el potencial más alto, −0,13 V contra −0,44 V: su ion es el que más tiende a ganar electrones. Se reduce el Pb²⁺, y el plomo es el cátodo.', ecuacion: conv(semiRed('Pb')) }],
       respuesta: ['El de plomo'] });
@@ -37,11 +37,11 @@
     E.push({ nivel: 1, titulo: 'El voltímetro no dice cuál', enunciado: 'Un voltímetro conectado a una pila de níquel y plata marca 1,05 V. ¿Qué electrodo es el ánodo?', datos: dat(datoE('Ni'), datoE('Ag'), D.an),
       solucion: [{ texto: 'Se reduce el par de mayor potencial, el de la plata. El otro, el níquel, se oxida: es el ánodo.', ecuacion: conv(par('Ni').red + ' → ' + par('Ni').ox + ' + 2 e⁻') }], respuesta: ['El de níquel'] });
     { const c = cel('Al', 'Cu');
-      E.push({ nivel: 2, titulo: 'Con coeficientes', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Cu'), D.fem),
+      E.push({ nivel: 2, titulo: 'Con coeficientes', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Cu'), D.fem),
         solucion: [{ texto: 'El ion Cu²⁺ se reduce: el cobre es el cátodo y el aluminio, el ánodo. Los coeficientes 2 y 3 solo igualan los electrones.' },
           { texto: 'Los potenciales se usan tal como están en la tabla, sin multiplicarlos.', ecuacion: cuenta(c) }], respuesta: [femV(c.E)] }); }
     E.push({ nivel: 2, titulo: 'El potencial que falta', enunciado: 'Una pila con cátodo de cobre marca 1,10 V en condiciones estándar. ¿Cuál es el potencial de reducción del par de su ánodo, y de qué metal es?', datos: dat(datoE('Cu'), D.fem, datoE('Zn'), datoE('Fe')),
-      solucion: [{ texto: 'De la fem se despeja el potencial del ánodo: es el del cátodo menos la fem.', ecuacion: [Ean, ' = ', volt(0.34), ' − ', femV(1.1), ' = ', volt(-0.76)] },
+      solucion: [{ texto: 'De la fem se despeja el potencial del ánodo: es el del cátodo menos la fem.', ecuacion: [Po('0,34'), ' − ', Po('1,10'), ' = ', volt(-0.76)] },
         { texto: 'Ese valor es el del par Zn²⁺/Zn: el ánodo es de zinc.' }], respuesta: [volt(-0.76), ': zinc'] });
     { const otros = ['Mg', 'Ni', 'Cu', 'Ag'].map(x => [x, MC.pila('Zn', x)]);
       E.push({ nivel: 2, titulo: 'La pareja que más da', enunciado: 'Se arma una pila con un electrodo de zinc y otro de magnesio, níquel, cobre o plata. ¿Con cuál de los cuatro marca más?', datos: dat(datoE('Zn'), datoE('Mg'), datoE('Ni'), datoE('Cu'), datoE('Ag')),
@@ -54,27 +54,27 @@
         respuesta: [femV(c.E)] }); }
     { const tres = [['Fe', 'Cu'], ['Ni', 'Ag'], ['Zn', 'Pb']].map(([a, k]) => [a, k, cel(a, k)]);
       E.push({ nivel: 2, titulo: 'Ordenar tres pilas', enunciado: 'Tres pilas en condiciones estándar: hierro y cobre, níquel y plata, zinc y plomo. ¿Cómo se ordenan de mayor a menor fem?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Pb'), datoE('Cu'), datoE('Ag')),
-        solucion: [{ texto: 'En cada una, el cátodo es el de mayor potencial. Las tres restas dan:', ecuacion: [tres.map(([a, k, c]) => `${a} y ${k}: ${fFem(c.E)}`).join(SEP)] },
+        solucion: [{ texto: 'En cada una, el cátodo es el de mayor potencial. Las tres restas dan:', ecuacion: [tres.map(([a, k, c]) => `${a} y ${k}: ${fFem(c.E)}`).join(';  ')] },
           { texto: 'De mayor a menor: níquel y plata, hierro y cobre, zinc y plomo.' }], respuesta: ['Ni y Ag; Fe y Cu; Zn y Pb'] }); }
     // Nivel 3: cada error con su valor exacto.
     {
       const c = cel('Mg', 'Ag');
       const al = alternativas(c.E, [{ v: c.errores.multiplicaCoeficientes, por: 'multiplica la plata por 2: 2 · 0,80 + 2,37 = {v}' }, { v: c.errores.sumaSinCambiarSigno, por: 'suma: 0,80 + (−2,37) = {v}' },
         { v: c.errores.restaAlReves, por: 'resta al revés' }, { v: c.Ecatodo, por: 'no resta el ánodo' }], 'D', fFem, femV);
-      E.push({ nivel: 3, titulo: 'Magnesio y plata', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Mg'), datoE('Ag'), D.fem), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Magnesio y plata', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Mg'), datoE('Ag'), D.fem), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce la plata, el par de mayor potencial. El coeficiente 2 no toca el potencial.', ecuacion: cuenta(c) }, al.explica], respuesta: al.respuesta });
     }
     {
       const al = alternativas(-0.13, [{ v: 0.81, por: 'suma: 0,34 + 0,47 = {v}' }, { v: 0.13, por: 'resta al revés: 0,47 − 0,34 = {v}' },
         { v: -0.47, por: 'toma la fem, con signo menos, como potencial del ánodo' }, { v: 0.47, por: 'toma la fem como potencial del ánodo' }], 'E', fV, volt);
       E.push({ nivel: 3, titulo: 'El metal escondido', enunciado: 'La pila X │ X²⁺ ║ Cu²⁺ │ Cu marca 0,47 V en condiciones estándar. ¿Cuál es el potencial de reducción del par X²⁺/X?', datos: dat(D.nota, datoE('Cu'), D.fem), alternativas: al.alternativas,
-        solucion: [{ texto: 'X está a la izquierda: es el ánodo. Se despeja su potencial: el del cátodo menos la fem.', ecuacion: [Ean, ' = ', volt(0.34), ' − ', femV(0.47), ' = ', volt(-0.13)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'X está a la izquierda: es el ánodo. Se despeja su potencial: el del cátodo menos la fem.', ecuacion: [Po('0,34'), ' − ', Po('0,47'), ' = ', volt(-0.13)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const c = cel('Al', 'Ni');
       const al = alternativas(c.E, [{ v: c.errores.multiplicaCoeficientes, por: 'multiplica por los coeficientes: 3 · (−0,25) − 2 · (−1,66) = {v}' }, { v: c.errores.sumaSinCambiarSigno, por: 'suma: −0,25 + (−1,66) = {v}' },
         { v: c.errores.restaAlReves, por: 'resta al revés' }, { v: c.errores.duplicada, por: 'duplica la fem: 2 · 1,41 = {v}' }], 'B', fFem, femV);
-      E.push({ nivel: 3, titulo: 'Aluminio y níquel', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Ni'), D.fem), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Aluminio y níquel', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Ni'), D.fem), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce el ion Ni²⁺, el de mayor potencial; el aluminio es el ánodo. Los coeficientes 3 y 2 no cambian los potenciales.', ecuacion: cuenta(c) }, al.explica], respuesta: al.respuesta });
     }
     {

@@ -144,9 +144,43 @@ Quien cierre la unidad debería abrir las cuatro.
 
 ### Decisiones chicas al escribir (fases 2 a 5)
 
-(Se completa al terminar.)
+8. **La práctica `geo-poliedros` tiene tres tipos por idea** (contar, inverso, pegados · falta, lados, vertices ·
+   nombre, hueco, nm · diag, tetra, inversa) y su papel lo arma `herramientas/papel-generador.js` (8 problemas, dos por
+   idea). Para que la correcta no quedara siempre en un extremo se sumaron dos distractores reales: en «hueco», repartir
+   lo que falta entre los ángulos (GE-POLI7); en la altura del tetraedro, la distancia de una esquina de la base a su
+   centro, a√3/3 (GE-POLI10). En «lados» el error de dividir dos veces entre 2 solo sale si da entero.
+9. **La escena vieja `solidos` va a «Más mesas del tema»** (`"rehacer": ["geometria.poliedros"]`) y cada problema de su
+   papel dice su unidad (p9 es de esta; los demás, de «Prisma y pirámide» o de «Sólidos de revolución»).
+10. **Ítems de la prueba, a la reserva** (las formas ya tienen 10 pares): `pol-01` corta todas las esquinas de una
+    pirámide (cuántas aristas quedan; errores: una o tres aristas nuevas por esquina, contar lados de caras) y `pol-02`
+    mide la distancia entre vértices opuestos de un octaedro regular con √2 ≈ 1,41 (errores: suma de dos aristas, a√3, la
+    arista). `pol-02` es la misma tarea que el ejemplo 10 de la idea 4 con otros números; si Gerson prefiere que la
+    prueba no repita un ejemplo, se cambia por la distancia del vértice al centro del cubo.
+11. **Un color por magnitud en las figuras de las ideas 3 y 4:** los vértices de 4 caras de la bipirámide iban en carmín
+    (el color de los ángulos) y el radio a√3/3 del tetraedro en turquesa (el de d); los dos pasaron a tinta.
+12. **El envase de «En el mundo» (idea 4) se dibuja girado** para que se vean dos caras: con el giro de las demás figuras
+    del tetraedro (elegido para que la arista de adelante no tape la altura) parecía un triángulo plano. Las figuras con
+    la altura quedan como estaban.
+13. **Concordancia:** «un palito de anticucho recta» de «Ahora tú» (idea 4) pasó a «recto».
 
-## Estado al parar (WIP, 10 dic 2026)
+## Estado al parar (WIP, 10 dic 2026, segunda sesión, cerca de las 23:00 UTC)
+
+Fases 1 a 5 terminadas. Nada está en commit. La unidad **no** lleva `calidad: 2`; simulada, el validador da 0 (200
+semillas, en `poliedros.test.js`).
+
+- **Hecho en esta sesión:** la práctica `plantillas/geo-poliedros/` (generador revisado, `casos.json` calculado aparte con
+  Python, `papel.json`, `generador.test.js` con casco convexo propio) y sumada a la ficha; `contenido/teoria/geometria/
+  poliedros.test.js` (16 pruebas: validador, misiones, juego, lecturas, Predice, «Ahora tú» y «Así se resuelve» rehechos
+  en 400 semillas, ejemplos, cuentas, texto crudo, figuras, colores, ficha, letras); `ecuaciones-ancho` sin hallazgos (44
+  pantallas); `"rehacer"` y `"unidades"` en `plantillas/solidos/`; bloque `POL` en `nucleo/avance.js` y su prueba;
+  `pol-01` y `pol-02` en `catalogo/pruebas/geometria.json` (reserva) y `verificar.js`; los códigos GE-POLI1 a GE-POLI10
+  en `docs/investigacion/geometria-ideas-erroneas.md`; figuras revisadas en captura (decisiones 11 y 12).
+- **Falta (para el cierre):** abrir las cuatro fuentes de «En el mundo» (la red de esta sesión tampoco dejó: GIA,
+  Smithsonian, NCBI y Tetra Pak dieron 403 en el proxy).
+- **Capturas:** `/tmp/claude-0/s/810348975748/scratchpad/geometria/cap/`.
+
+## Estado al parar (WIP, 10 dic 2026, primera sesión)
+
 
 La sesión se cortó por créditos en plena fase 3-5. Nada está en commit.
 

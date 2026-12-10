@@ -443,7 +443,7 @@
   // ---- Idea 4: la celda electrolítica ----
   const D4 = {
     ac: 'Cátodo: el electrodo donde ocurre la reducción. Ánodo: donde ocurre la oxidación',
-    agua: 'Agua en el cátodo: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻, a −0,83 V',
+    agua: 'Agua en el cátodo: se reduce a H₂ y OH⁻, con −0,83 V',
     aguaAn: 'Ánodo: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻',
     cat: 'En el cátodo se reduce la especie de mayor potencial de reducción',
   };

@@ -31,7 +31,7 @@
       solucion: [{ texto: 'El punto baja en vertical y cruza la línea de −0,76 V.' }, { texto: 'Abajo es la zona del zinc metálico: el zinc deja de disolverse.' }], respuesta: ['Deja de disolverse: queda como metal'] });
     E.push({ nivel: 2, titulo: 'Del [H⁺] a la zona', enunciado: 'Una lámina de zinc está en un agua con [H⁺] = 10⁻¹² mol/L, a −0,40 V. ¿Qué le pasa?', datos: dat(D.mapa, DAT_PH, 'Zn(OH)₂ es un sólido que queda sobre el metal'), figura: fig(),
       solucion: [{ texto: 'El pH es 12.' }, { texto: 'A pH 12, el punto de −0,40 V queda a la derecha de la vertical y arriba de la inclinada: zona del Zn(OH)₂.' }], respuesta: ['pH 12; se cubre de Zn(OH)₂'] });
-    E.push({ nivel: 2, titulo: 'Una línea inclinada', enunciado: 'La línea entre el Zn(OH)₂ y el Zn corresponde a Zn(OH)₂ + 2 H⁺ + 2 e⁻ → Zn + 2 H₂O. ¿Por qué es inclinada?', datos: dat(D.lineas),
+    E.push({ nivel: 2, titulo: 'Una línea inclinada', enunciado: 'La línea entre el Zn(OH)₂ y el Zn corresponde a ' + nb('Zn(OH)₂ + 2 H⁺ + 2 e⁻ → Zn + 2 H₂O') + '. ¿Por qué es inclinada?', datos: dat(D.lineas),
       solucion: [{ texto: 'El cambio tiene electrones, así que depende del potencial, y tiene H⁺, así que depende del pH.' }, { texto: 'Depende de los dos: la línea es inclinada.' }], respuesta: ['Tiene electrones y H⁺'] });
     E.push({ nivel: 2, titulo: 'Lluvia sobre la calamina', enunciado: 'Una gota de lluvia de pH 5 queda sobre el zinc de una calamina, a +0,20 V. ¿Qué le pasa al zinc bajo la gota?', datos: dat(D.mapa, D.zona), figura: fig(),
       solucion: [{ texto: 'pH 5 está a la izquierda de la vertical, que está en 5,7, y +0,20 V queda arriba de −0,76 V: zona del Zn²⁺.' }, { texto: 'El zinc se disuelve de a poco.' }], respuesta: ['Se disuelve como Zn²⁺'] });

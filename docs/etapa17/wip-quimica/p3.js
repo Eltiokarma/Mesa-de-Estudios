@@ -16,7 +16,7 @@
   // Ejemplos de la idea 3. Los E° salen de la tabla del motor; revisados aparte (electroquimica.test.js). Letras de nivel 3: B, D, A, C, E.
   const EJEMPLOS_ESP = (() => {
     const E = [];
-    const cuenta = (rd, ox) => { const v = red(E0(rd) - E0(ox)), b = E0(ox) < 0 ? Po(`(${fV(E0(ox))})`) : Po(`${f2(E0(ox))} V`); return [E_, ' = ', volt(E0(rd)), ' − ', b, ' = ', volt(v)]; };
+    const cuenta = (rd, ox) => { const v = red(E0(rd) - E0(ox)), b = E0(ox) < 0 ? Po(`(${sg(E0(ox))})`) : Po(sg(E0(ox))); return [Po(sg(E0(rd))), ' − ', b, ' = ', volt(v)]; };
     E.push({ nivel: 1, titulo: 'El signo manda', enunciado: 'Se mete una lámina de níquel en una disolución 1 mol/L de Cu²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Ni'), datoE('Cu'), D.e),
       solucion: [{ texto: 'El Cu²⁺ se reduciría y el níquel se oxidaría.', ecuacion: cuenta('Cu', 'Ni') }, { texto: 'El E° es positivo: ocurre sola. El níquel se cubre de cobre.' }], respuesta: ['Sí: ', volt(0.59)] });
     E.push({ nivel: 1, titulo: 'Al revés no', enunciado: 'Se mete una lámina de cobre en una disolución 1 mol/L de Zn²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Zn'), datoE('Cu'), D.e),
@@ -30,9 +30,9 @@
     E.push({ nivel: 2, titulo: 'Un tanque de hierro', enunciado: '¿Se puede guardar una disolución de CuSO₄, con iones Cu²⁺, en un tanque de hierro sin que el tanque se gaste?', datos: dat(datoE('Fe'), datoE('Cu'), D.e),
       solucion: [{ texto: 'Si el hierro reaccionara, el Cu²⁺ se reduciría y el hierro se oxidaría.', ecuacion: cuenta('Cu', 'Fe') }, { texto: 'Es positivo: la reacción ocurre sola. El hierro se disuelve como Fe²⁺ y el tanque se gasta.' }],
       respuesta: ['No: el hierro reacciona'] });
-    E.push({ nivel: 2, titulo: 'La que sí ocurre', enunciado: '¿Ocurre sola la reacción Pb + Ni²⁺ → Pb²⁺ + Ni? Si no, ¿cuál ocurre?', datos: dat(datoE('Ni'), datoE('Pb'), D.e),
+    E.push({ nivel: 2, titulo: 'La que sí ocurre', enunciado: `¿Ocurre sola la reacción ${nb('Pb + Ni²⁺ → Pb²⁺ + Ni')}? Si no, ¿cuál ocurre?`, datos: dat(datoE('Ni'), datoE('Pb'), D.e),
       solucion: [{ texto: 'Así escrita, se reduce el Ni²⁺ y se oxida el plomo.', ecuacion: cuenta('Ni', 'Pb') }, { texto: 'Es negativo: no ocurre. Ocurre sola la inversa, con el mismo número y el signo cambiado.', ecuacion: ['Ni + Pb²⁺ → Ni²⁺ + Pb', SEP, E_, ' = ', volt(0.12)] }],
-      respuesta: ['No; ocurre Ni + Pb²⁺ → Ni²⁺ + Pb'] });
+      respuesta: [`No; ocurre ${nb('Ni + Pb²⁺ → Ni²⁺ + Pb')}`] });
     E.push({ nivel: 2, titulo: 'Sacar el hierro', enunciado: 'Se quiere sacar el hierro de una disolución de FeSO₄, con iones Fe²⁺, metiendo otro metal. ¿Cuál sirve: cobre, plata, zinc o níquel?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Cu'), datoE('Ag')),
       solucion: [{ texto: 'Para que el Fe²⁺ se reduzca, el otro metal debe oxidarse, y el E° tiene que salir positivo: su par debe estar más abajo que el del hierro.' }, { texto: 'Solo el zinc está más abajo.', ecuacion: cuenta('Fe', 'Zn') }],
       respuesta: ['El zinc'] });
@@ -44,7 +44,7 @@
     {
       const al = alternativas('Sí: E° = +1,24 V', [{ v: 'No: E° = −1,24 V', por: 'resta al revés, el hierro menos la plata' }, { v: 'Sí: E° = +0,36 V', por: 'suma: 0,80 + (−0,44) = 0,36 V' },
         { v: 'Sí: E° = +2,04 V', por: 'multiplica la plata por 2: 2 · 0,80 + 0,44 = 2,04 V' }, { v: 'No: E° = +1,24 V', por: 'calcula bien, pero cree que un E° positivo no ocurre' }], 'B');
-      E.push({ nivel: 3, titulo: 'Hierro en plata', enunciado: 'Se mete un clavo de hierro en una disolución 1 mol/L de AgNO₃, que tiene iones Ag⁺. Ocurriría Fe + 2 Ag⁺ → Fe²⁺ + 2 Ag. ¿Ocurre sola, y con qué E°?', datos: dat(datoE('Fe'), datoE('Ag'), D.e), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Hierro en plata', enunciado: 'Se mete un clavo de hierro en una disolución 1 mol/L de AgNO₃, que tiene iones Ag⁺. Ocurriría ' + nb('Fe + 2 Ag⁺ → Fe²⁺ + 2 Ag') + '. ¿Ocurre sola, y con qué E°?', datos: dat(datoE('Fe'), datoE('Ag'), D.e), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce el Ag⁺ y se oxida el hierro; el 2 no toca el potencial.', ecuacion: cuenta('Ag', 'Fe') }, al.explica], respuesta: al.respuesta });
     }
     {
@@ -62,7 +62,7 @@
     {
       const al = alternativas('VFV', [{ v: 'VVV', por: 'cree que todo metal desplaza al ion de otro' }, { v: 'FVF', por: 'lee la escala al revés' },
         { v: 'VFF', por: 'confunde el agente reductor con el oxidante' }, { v: 'FFV', por: 'resta al revés y obtiene −0,59 V' }], 'C');
-      E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre Cu + Ni²⁺ → Cu²⁺ + Ni. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
+      E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre ' + nb('Cu + Ni²⁺ → Cu²⁺ + Ni') + '. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
         datos: dat(datoE('Ni'), datoE('Cu'), D.e, D.ag), alternativas: al.alternativas,
         solucion: [{ texto: 'I: Cu²⁺ con níquel da +0,59 V, verdadera. II: es la inversa, con −0,59 V, falsa. III: el níquel se oxida, así que es el reductor, verdadera.', ecuacion: cuenta('Cu', 'Ni') }, al.explica], respuesta: al.respuesta });
     }
@@ -139,7 +139,7 @@
     },
     regla: {
       texto: 'Una reacción redox ocurre sola si su E° es positivo. Ese E° es el potencial de reducción de quien se reduce menos el de quien se oxida. Si sale negativo, no ocurre sola: la que ocurre sola es la reacción inversa, con el signo cambiado.',
-      ecuacion: [E_, ' = ', Po('E°(se reduce)'), ' − ', Po('E°(se oxida)')],
+      ecuacion: [E_, ' = ', { llave: [E_], nota: 'del que se reduce' }, ' − ', { llave: [E_], nota: 'del que se oxida' }],
       condicion: 'las especies están a 1 mol/L y a 25 °C, y se tocan. El signo dice si la reacción ocurre, no qué tan rápido.',
       voz: 'Primero decide quién se reduce; después, el signo.',
       dibujo: REC(escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ)), salto(E0('Cu'), 0, fV(ECU))])),

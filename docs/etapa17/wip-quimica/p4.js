@@ -148,7 +148,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'En el juego, la sal fundida solo tenía Na⁺ y Cl⁻. En el cátodo se reducía el Na⁺ y salía sodio.', ecuacion: conv(`Cátodo: ${semiRed('Na')}`) },
         { estado: { corte: 1 }, texto: 'Con agua, al cátodo, unido al polo negativo, llegan los Na⁺, pero también está el agua. Puede reducirse cualquiera de los dos.' },
-        { estado: { corte: 2 }, texto: 'Se reduce el de mayor potencial. El agua, con −0,83 V, gana al Na⁺, con −2,71 V: sale hidrógeno y quedan iones OH⁻.', ecuacion: conv(D.agua.split(': ')[1].replace(', a −0,83 V', '')) },
+        { estado: { corte: 2 }, texto: 'Se reduce el de mayor potencial. El agua, con −0,83 V, gana al Na⁺, con −2,71 V: sale hidrógeno y quedan iones OH⁻.', ecuacion: ['2 H₂O + 2 ', e_, ' → H₂ + 2 OH⁻'] },
         { estado: { corte: 2 }, texto: 'En el ánodo, unido al polo positivo, se oxida el Cl⁻ de la sal concentrada y sale cloro.', ecuacion: ['2 Cl⁻ → Cl₂ + 2 ', e_] },
         { estado: { corte: 2 }, texto: 'Los nombres no cambian: ánodo, oxidación; cátodo, reducción. Los signos sí: aquí el cátodo es el negativo, al revés que en una pila.' },
         { estado: { corte: 2 }, texto: 'Por eso el sodio metálico no se saca del agua con sal: se saca de la sal fundida.' },

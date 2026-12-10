@@ -2487,7 +2487,7 @@
 
   // Figuras de Predice, Mira y la regla: los seis órdenes en papelitos; los que rompen la pista, tachados.
   const CARTEL_P = { t: 'Lía está antes que Nico.', rotulo: 'Lo único que se sabe:' };
-  const papeles = (desde, color) => ORD6.map(o => Object.assign({ t: ordTxt(o) }, PISTA_P(o) ? (color ? { color: 'f', desde: color } : {}) : { fuera: desde }));
+  const papeles = desde => ORD6.map(o => Object.assign({ t: ordTxt(o) }, PISTA_P(o) ? {} : { fuera: desde }));
   const certezasIdea = {
     id: 'certezas',
     titulo: 'Juegos lógicos y certezas',
@@ -2541,7 +2541,7 @@
     },
     mira: {
       pieza: 'alg-logica',
-      datos: LOG({ escena: 'cola', carteles: [CARTEL_P], lista: { titulo: 'Los 6 órdenes', items: papeles(1, 2) },
+      datos: LOG({ escena: 'cola', carteles: [CARTEL_P], lista: { titulo: 'Los 6 órdenes', items: papeles(1) },
         nota: [{ t: '«Nico no es el primero»: en los 3. Seguro.', desde: 2, color: 'f', fuerte: true }, { t: '«Lía es la primera»: en 2 de 3. Posible.', desde: 3 }, { t: '«Nico es el primero»: en ninguno. Imposible.', desde: 4 }], notas: 3,
         alt: 'Los seis órdenes de Lía, Mario y Nico. La pista tacha tres. En los tres que quedan, Nico no es el primero; Lía es la primera en dos; Nico no es el primero en ninguno. Dibujo de prueba.' }).datos,
       voz: 'Seguro es en todos; posible, en alguno.',

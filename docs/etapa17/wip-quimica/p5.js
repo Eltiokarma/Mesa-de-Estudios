@@ -17,29 +17,29 @@
     E.push({ nivel: 1, titulo: 'La carga', enunciado: 'Una corriente de 2 A pasa durante 10 min por una celda. ¿Qué carga pasó?', datos: dat(D.q, D.min),
       solucion: [{ texto: 'Primero el tiempo en segundos: 10 min son 600 s. Después, corriente por tiempo.', ecuacion: [Q_, ' = 2 A · 600 s = ', coul(1200)] }], respuesta: [coul(1200)] });
     E.push({ nivel: 1, titulo: 'Moles de electrones', enunciado: 'Por una celda pasan 19 300 C. ¿Cuántos moles de electrones son?', datos: dat(D.F, D.ne),
-      solucion: [{ texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', coul(19300), ' / 96 500 C/mol = ', molE(0.2)] }], respuesta: [molE(0.2)] });
+      solucion: [{ texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', Ca('19 300'), ' / 96 500 = ', molE(0.2)] }], respuesta: [molE(0.2)] });
     E.push({ nivel: 1, titulo: 'Cuántos pide el aluminio', enunciado: 'En el cátodo ocurre Al³⁺ + 3 e⁻ → Al. ¿Cuántos moles de electrones hacen falta para 0,5 mol de aluminio?', datos: dat(D.z),
       solucion: [{ texto: 'Cada ion Al³⁺ pide tres electrones: z = 3.', ecuacion: [ne_, ' = 3 · ', moles(0.5), ' = ', molE(1.5)] }], respuesta: [molE(1.5)] });
     E.push({ nivel: 1, titulo: 'Masa de plata', enunciado: 'En un baño de plata, Ag⁺ + e⁻ → Ag, pasan 0,05 mol de electrones. ¿Qué masa de plata se deposita?', datos: dat('Ag: 108 g/mol', D.nm),
-      solucion: [{ texto: 'Un electrón por átomo: 0,05 mol de electrones dan 0,05 mol de plata.', ecuacion: [m_, ' = ', moles(0.05), ' · 108 g/mol = ', gram(5.4)] }], respuesta: [gram(5.4)] });
+      solucion: [{ texto: 'Un electrón por átomo: 0,05 mol de electrones dan 0,05 mol de plata.', ecuacion: [m_, ' = ', Mo('0,05'), ' · 108 = ', gram(5.4)] }], respuesta: [gram(5.4)] });
     { const r = fa('Zn', { Q: 19300 });
       E.push({ nivel: 1, titulo: 'Masa de zinc', enunciado: 'Por un baño de ZnSO₄ pasan 19 300 C, y en el cátodo ocurre Zn²⁺ + 2 e⁻ → Zn. ¿Qué masa de zinc se deposita?', datos: dat('Zn: 65 g/mol', D.F, D.m),
-        solucion: [{ texto: 'Son 0,2 mol de electrones, y cada átomo de zinc pide dos: 0,1 mol de zinc.', ecuacion: [m_, ' = 65 g/mol · ', coul(19300), ' / (2 · 96 500 C/mol) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: 'Son 0,2 mol de electrones, y cada átomo de zinc pide dos: 0,1 mol de zinc.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 65 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = fa('Ni', { I: 5, s: 3860 });
       E.push({ nivel: 2, titulo: 'Con corriente y tiempo', enunciado: 'Una corriente de 5 A pasa 3 860 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.q, D.F, D.m),
-        solucion: [{ texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 3 860 s = ', coul(r.Q)] }, { texto: 'Con z = 2:', ecuacion: [m_, ' = 58,7 · ', coul(r.Q), ' / (2 · 96 500) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 3 860 s = ', coul(r.Q)] }, { texto: 'Son 0,2 mol de electrones; con z = 2, 0,1 mol de níquel.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 58,7 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = MC.tiempoFaraday({ especie: 'Ag', g: 2.16, I: 2 });
       E.push({ nivel: 2, titulo: 'Cuánto tiempo', enunciado: 'Se quiere depositar 2,16 g de plata con una corriente de 2 A; en el cátodo, Ag⁺ + e⁻ → Ag. ¿Cuántos segundos debe pasar la corriente?', datos: dat('Ag: 108 g/mol', D.nm, D.F, D.q),
-        solucion: [{ texto: 'Son 0,02 mol de plata, y cada uno pide un mol de electrones: la carga es 0,02 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.02), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'El tiempo es carga entre corriente.', ecuacion: ['t = ', coul(r.Q), ' / 2 A = ', `${fmt(r.s, 0)} s`] }],
+        solucion: [{ texto: 'Son 0,02 mol de plata, y cada uno pide un mol de electrones: la carga es 0,02 mol de electrones.', ecuacion: [Q_, ' = ', El('0,02'), ' · 96 500 = ', coul(r.Q)] }, { texto: 'El tiempo es carga entre corriente.', ecuacion: ['t = ', coul(r.Q), ' / 2 A = ', `${fmt(r.s, 0)} s`] }],
         respuesta: [`${fmt(r.s, 0)} s`] }); }
     { const r = fa('Ni', { I: 2, s: 4825 });
       E.push({ nivel: 2, titulo: 'Primero, los segundos', enunciado: 'Una corriente de 2 A pasa 80 min con 25 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.min, D.q, D.F, D.m),
-        solucion: [{ texto: '80 min con 25 s son 4 825 s.', ecuacion: [Q_, ' = 2 A · 4 825 s = ', coul(r.Q)] }, { texto: 'Es 0,1 mol de electrones; con z = 2, 0,05 mol de níquel.', ecuacion: [m_, ' = ', moles(0.05), ' · 58,7 g/mol = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: '80 min con 25 s son 4 825 s.', ecuacion: [Q_, ' = 2 A · 4 825 s = ', coul(r.Q)] }, { texto: 'Es 0,1 mol de electrones; con z = 2, 0,05 mol de níquel.', ecuacion: [m_, ' = ', Mo('0,05'), ' · 58,7 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = MC.tiempoFaraday({ especie: 'Al', g: 5.4, I: 1 }), I = r.Q / 9650;
       E.push({ nivel: 2, titulo: 'La corriente que hace falta', enunciado: 'Se quiere obtener 5,4 g de aluminio en 9 650 s; en el cátodo, Al³⁺ + 3 e⁻ → Al. ¿Qué corriente hace falta?', datos: dat('Al: 27 g/mol', D.nm, D.F, D.q),
-        solucion: [{ texto: 'Son 0,2 mol de aluminio; con z = 3, 0,6 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.6), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'La corriente es carga entre tiempo.', ecuacion: ['I = ', coul(r.Q), ' / 9 650 s = ', `${fmt(I, 2)} A`] }],
+        solucion: [{ texto: 'Son 0,2 mol de aluminio; con z = 3, 0,6 mol de electrones.', ecuacion: [Q_, ' = ', El('0,6'), ' · 96 500 = ', coul(r.Q)] }, { texto: 'La corriente es carga entre tiempo.', ecuacion: ['I = ', coul(r.Q), ' / 9 650 s = ', `${fmt(I, 2)} A`] }],
         respuesta: [`${fmt(I, 2)} A`] }); }
-    E.push({ nivel: 2, titulo: 'Hidrógeno del agua', enunciado: 'Se electroliza agua y por la celda pasan 19 300 C. En el cátodo, 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. ¿Qué volumen de H₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm),
+    E.push({ nivel: 2, titulo: 'Hidrógeno del agua', enunciado: 'Se electroliza agua y por la celda pasan 19 300 C. En el cátodo, ' + nb('2 H₂O + 2 e⁻ → H₂ + 2 OH⁻') + '. ¿Qué volumen de H₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm),
       solucion: [{ texto: 'Son 0,2 mol de electrones, y cada H₂ pide dos: 0,1 mol de H₂.', ecuacion: [n_, ' = ', molE(0.2), ' / 2 = ', moles(0.1)] }, { texto: 'Cada mol de gas ocupa 22,4 L.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }], respuesta: ['2,24 L'] });
     // Nivel 3
     {
@@ -47,7 +47,7 @@
       const al = alternativas(r.g, [{ v: r.errores.sinCarga, por: 'no divide entre z = 2: 0,2 · 63,5 = {v}' }, { v: r.errores.multiplicaCarga, por: 'multiplica por 2 en vez de dividir: 0,4 · 63,5 = {v}' },
         { v: red(r.mol), por: 'da los moles de cobre como si fueran gramos' }, { v: red(r.g / 2), por: 'divide entre 2 dos veces' }], 'A', gL, gram);
       E.push({ nivel: 3, titulo: 'Un baño de cobre', enunciado: 'Una corriente de 4 A pasa 4 825 s por un baño de CuSO₄; en el cátodo, Cu²⁺ + 2 e⁻ → Cu. ¿Qué masa de cobre se deposita?', datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'La carga es 19 300 C: 0,2 mol de electrones, que dan 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(r.g)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'La carga es 19 300 C: 0,2 mol de electrones, que dan 0,1 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 63,5 = ', gram(r.g)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const r = MC.tiempoFaraday({ especie: 'Al', g: 2.7, I: 10 }), sL = x => `${fmt(x, 2)} s`;
@@ -61,21 +61,21 @@
       const al = alternativas(cu.g, [{ v: ag.g, por: 'cree que igual carga deposita igual masa' }, { v: red(2 * cu.g), por: 'usa un electrón por átomo de cobre: 0,2 · 63,5 = {v}' },
         { v: red(cu.g / 2), por: 'divide entre 2 dos veces: 0,05 · 63,5 = {v}' }, { v: red(ag.g / 2), por: 'divide la masa de la plata entre 2' }], 'C', gL, gram);
       E.push({ nivel: 3, titulo: 'Plata y cobre en serie', enunciado: 'Dos celdas en serie: una con AgNO₃ y otra con CuSO₄. En la primera se depositan 21,6 g de plata. ¿Qué masa de cobre se deposita en la segunda?', datos: dat('Ag⁺ + e⁻ → Ag; Ag: 108 g/mol', 'Cu²⁺ + 2 e⁻ → Cu; Cu: 63,5 g/mol', D.serie, D.nm), alternativas: al.alternativas,
-        solucion: [{ texto: '21,6 g de plata son 0,2 mol, y pidieron 0,2 mol de electrones. Los mismos pasan por la de cobre: 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(cu.g)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: '21,6 g de plata son 0,2 mol, y pidieron 0,2 mol de electrones. Los mismos pasan por la de cobre: 0,1 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 63,5 = ', gram(cu.g)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const lL = x => `${fmt(x, 2)} L`;
       const al = alternativas(2.24, [{ v: 4.48, por: 'usa dos electrones, como el H₂: 0,2 · 22,4 = {v}' }, { v: 8.96, por: 'toma los electrones como gas: 0,4 · 22,4 = {v}' },
         { v: 3.2, por: 'da los gramos: 0,1 · 32 = 3,2' }, { v: 6.72, por: 'suma los dos gases' }], 'D', lL, x => x);
       E.push({ nivel: 3, titulo: 'El oxígeno del ánodo', enunciado: 'Se electroliza agua y pasan 38 600 C. En el ánodo, 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. ¿Qué volumen de O₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm, 'O₂: 32 g/mol'), alternativas: al.alternativas,
-        solucion: [{ texto: 'Son 0,4 mol de electrones, y cada O₂ pide cuatro: 0,1 mol de O₂.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'Son 0,4 mol de electrones, y cada O₂ pide cuatro: 0,1 mol de O₂.', ecuacion: ['V = ', Mo('0,1'), ' · 22,4 = 2,24 L'] }, al.explica], respuesta: al.respuesta });
     }
     {
       const al = alternativas('VVF', [{ v: 'VVV', por: 'no divide entre z = 2: 0,04 · 63,5 = 2,54 g' }, { v: 'VFF', por: 'confunde los moles de electrones con los de cobre' },
         { v: 'FVF', por: 'descarta la I sin hacer la cuenta' }, { v: 'FFF', por: 'divide la corriente entre el tiempo' }], 'E');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Un baño de CuSO₄ recibe 2 A durante 1 930 s; Cu²⁺ + 2 e⁻ → Cu. I. La carga es 3 860 C. II. Pasan 0,04 mol de electrones. III. Se depositan 2,54 g de cobre. ¿Qué secuencia es correcta?',
         datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'I y II son verdaderas:', ecuacion: [Q_, ' = 2 A · 1 930 s = ', coul(3860), SEP, ne_, ' = ', coul(3860), ' / 96 500 C/mol = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', moles(0.02), ' · 63,5 g/mol = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'I es verdadera:', ecuacion: [Q_, ' = 2 · 1 930 = ', coul(3860)] }, { texto: 'II es verdadera:', ecuacion: [ne_, ' = ', Ca('3860'), ' / 96 500 = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,02'), ' · 63,5 = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
     }
     return E;
   })();

@@ -58,6 +58,10 @@
   const { fV, fFem, sv, f2, par, nom, art, ion, parT, datoE, semiRed, fmt } = MP;
   const E0 = id => par(id).E;
   const Art = id => art(id).replace(/^./, c => c.toUpperCase());
+  // Una fórmula dentro de la prosa no se parte en dos renglones: sus espacios son duros.
+  // Un potencial sin unidad ni «+», para las cuentas cortas: −0,25 o 0,34.
+  const sg = x => `${x < -1e-9 ? '−' : ''}${f2(x)}`;
+  const nb = t => String(t).replace(/ /g, '\u00a0');
 
   // ---------- Colores (un color fijo por magnitud en la unidad) ----------
   const col = (c, m) => t => ({ v: c, t: String(t), m });
@@ -218,7 +222,7 @@
   // Ejemplos de la idea 1. Los papeles salen de MC.pila; revisados aparte (verif/ejemplos.py). Letras correctas de nivel 3: C, A, E, B, D.
   const EJEMPLOS_PG = (() => {
     const E = [];
-    const semis = (a, c) => { const p = MC.celda({ anodo: a, catodo: c }); return [p.oxidacion.texto, p.reduccion.texto, p]; };
+    const semis = (a, c) => { const p = MC.celda({ anodo: a, catodo: c }); return [nb(p.oxidacion.texto), nb(p.reduccion.texto), p]; };
     { const [ox, rd] = semis('Mg', 'Cu');
       E.push({ nivel: 1, titulo: 'Ánodo y cátodo', enunciado: `En una pila ocurren estas semirreacciones: ${ox} y ${rd}. ¿Cuál electrodo es el ánodo?`, datos: dat(D.an, D.ca),
         solucion: [{ texto: 'El magnesio pierde electrones: se oxida. El electrodo donde ocurre la oxidación es el ánodo.', ecuacion: conv(ox) }], respuesta: ['El de magnesio'] }); }
@@ -245,7 +249,7 @@
         respuesta: [p.notacion] }); }
     { const p = MC.celda({ anodo: 'Mg', catodo: 'Pb' });
       E.push({ nivel: 2, titulo: 'De la notación a la reacción', enunciado: `Una pila se anota ${p.notacion}. ¿Cuál es la reacción de la pila?`, datos: dat(D.nota, D.an),
-        solucion: [{ texto: 'A la izquierda está el ánodo: el magnesio se oxida. A la derecha, el ion Pb²⁺ se reduce.', ecuacion: conv(`${p.oxidacion.texto}${SEP}${p.reduccion.texto}`) },
+        solucion: [{ texto: 'A la izquierda está el ánodo: el magnesio se oxida. A la derecha, el ion Pb²⁺ se reduce.', ecuacion: conv(p.oxidacion.texto) }, { texto: 'Y en el cátodo:', ecuacion: conv(p.reduccion.texto) },
           { texto: 'Los dos intercambian dos electrones: se suman las semirreacciones y los electrones se cancelan.', ecuacion: [p.reaccion.texto] }], respuesta: [p.reaccion.texto] }); }
     { const [ox, rd] = semis('Ni', 'Ag');
       E.push({ nivel: 2, titulo: 'La pila dibujada al revés', enunciado: `En la pila del dibujo, la plata está a la izquierda y el níquel a la derecha. Ocurren ${ox} y ${rd}. ¿Hacia qué lado van los electrones por el alambre?`, datos: dat(D.an, D.ca),
@@ -413,7 +417,7 @@
   // Ejemplos de la idea 2. Las fem salen de MC.celda; revisadas aparte (electroquimica.test.js). Letras de nivel 3: D, E, B, C, A.
   const EJEMPLOS_FEM = (() => {
     const E = [], cel = (a, c) => MC.celda({ anodo: a, catodo: c });
-    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', c.Eanodo < 0 ? Po(`(${fV(c.Eanodo)})`) : Po(`${f2(c.Eanodo)} V`), ' = ', femV(c.E)];
+    const cuenta = c => [Po(sg(c.Ecatodo)), ' − ', c.Eanodo < 0 ? Po(`(${sg(c.Eanodo)})`) : Po(sg(c.Eanodo)), ' = ', femV(c.E)];
     E.push({ nivel: 1, titulo: 'Quién se reduce', enunciado: 'Una pila usa los pares Fe²⁺/Fe y Pb²⁺/Pb, con sus iones a 1 mol/L. ¿Qué electrodo es el cátodo?', datos: dat(datoE('Fe'), datoE('Pb'), D.ca),
       solucion: [{ texto: 'El par del plomo tiene el potencial más alto, −0,13 V contra −0,44 V: su ion es el que más tiende a ganar electrones. Se reduce el Pb²⁺, y el plomo es el cátodo.', ecuacion: conv(semiRed('Pb')) }],
       respuesta: ['El de plomo'] });
@@ -429,11 +433,11 @@
     E.push({ nivel: 1, titulo: 'El voltímetro no dice cuál', enunciado: 'Un voltímetro conectado a una pila de níquel y plata marca 1,05 V. ¿Qué electrodo es el ánodo?', datos: dat(datoE('Ni'), datoE('Ag'), D.an),
       solucion: [{ texto: 'Se reduce el par de mayor potencial, el de la plata. El otro, el níquel, se oxida: es el ánodo.', ecuacion: conv(par('Ni').red + ' → ' + par('Ni').ox + ' + 2 e⁻') }], respuesta: ['El de níquel'] });
     { const c = cel('Al', 'Cu');
-      E.push({ nivel: 2, titulo: 'Con coeficientes', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Cu'), D.fem),
+      E.push({ nivel: 2, titulo: 'Con coeficientes', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Cu'), D.fem),
         solucion: [{ texto: 'El ion Cu²⁺ se reduce: el cobre es el cátodo y el aluminio, el ánodo. Los coeficientes 2 y 3 solo igualan los electrones.' },
           { texto: 'Los potenciales se usan tal como están en la tabla, sin multiplicarlos.', ecuacion: cuenta(c) }], respuesta: [femV(c.E)] }); }
     E.push({ nivel: 2, titulo: 'El potencial que falta', enunciado: 'Una pila con cátodo de cobre marca 1,10 V en condiciones estándar. ¿Cuál es el potencial de reducción del par de su ánodo, y de qué metal es?', datos: dat(datoE('Cu'), D.fem, datoE('Zn'), datoE('Fe')),
-      solucion: [{ texto: 'De la fem se despeja el potencial del ánodo: es el del cátodo menos la fem.', ecuacion: [Ean, ' = ', volt(0.34), ' − ', femV(1.1), ' = ', volt(-0.76)] },
+      solucion: [{ texto: 'De la fem se despeja el potencial del ánodo: es el del cátodo menos la fem.', ecuacion: [Po('0,34'), ' − ', Po('1,10'), ' = ', volt(-0.76)] },
         { texto: 'Ese valor es el del par Zn²⁺/Zn: el ánodo es de zinc.' }], respuesta: [volt(-0.76), ': zinc'] });
     { const otros = ['Mg', 'Ni', 'Cu', 'Ag'].map(x => [x, MC.pila('Zn', x)]);
       E.push({ nivel: 2, titulo: 'La pareja que más da', enunciado: 'Se arma una pila con un electrodo de zinc y otro de magnesio, níquel, cobre o plata. ¿Con cuál de los cuatro marca más?', datos: dat(datoE('Zn'), datoE('Mg'), datoE('Ni'), datoE('Cu'), datoE('Ag')),
@@ -446,27 +450,27 @@
         respuesta: [femV(c.E)] }); }
     { const tres = [['Fe', 'Cu'], ['Ni', 'Ag'], ['Zn', 'Pb']].map(([a, k]) => [a, k, cel(a, k)]);
       E.push({ nivel: 2, titulo: 'Ordenar tres pilas', enunciado: 'Tres pilas en condiciones estándar: hierro y cobre, níquel y plata, zinc y plomo. ¿Cómo se ordenan de mayor a menor fem?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Pb'), datoE('Cu'), datoE('Ag')),
-        solucion: [{ texto: 'En cada una, el cátodo es el de mayor potencial. Las tres restas dan:', ecuacion: [tres.map(([a, k, c]) => `${a} y ${k}: ${fFem(c.E)}`).join(SEP)] },
+        solucion: [{ texto: 'En cada una, el cátodo es el de mayor potencial. Las tres restas dan:', ecuacion: [tres.map(([a, k, c]) => `${a} y ${k}: ${fFem(c.E)}`).join(';  ')] },
           { texto: 'De mayor a menor: níquel y plata, hierro y cobre, zinc y plomo.' }], respuesta: ['Ni y Ag; Fe y Cu; Zn y Pb'] }); }
     // Nivel 3: cada error con su valor exacto.
     {
       const c = cel('Mg', 'Ag');
       const al = alternativas(c.E, [{ v: c.errores.multiplicaCoeficientes, por: 'multiplica la plata por 2: 2 · 0,80 + 2,37 = {v}' }, { v: c.errores.sumaSinCambiarSigno, por: 'suma: 0,80 + (−2,37) = {v}' },
         { v: c.errores.restaAlReves, por: 'resta al revés' }, { v: c.Ecatodo, por: 'no resta el ánodo' }], 'D', fFem, femV);
-      E.push({ nivel: 3, titulo: 'Magnesio y plata', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Mg'), datoE('Ag'), D.fem), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Magnesio y plata', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Mg'), datoE('Ag'), D.fem), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce la plata, el par de mayor potencial. El coeficiente 2 no toca el potencial.', ecuacion: cuenta(c) }, al.explica], respuesta: al.respuesta });
     }
     {
       const al = alternativas(-0.13, [{ v: 0.81, por: 'suma: 0,34 + 0,47 = {v}' }, { v: 0.13, por: 'resta al revés: 0,47 − 0,34 = {v}' },
         { v: -0.47, por: 'toma la fem, con signo menos, como potencial del ánodo' }, { v: 0.47, por: 'toma la fem como potencial del ánodo' }], 'E', fV, volt);
       E.push({ nivel: 3, titulo: 'El metal escondido', enunciado: 'La pila X │ X²⁺ ║ Cu²⁺ │ Cu marca 0,47 V en condiciones estándar. ¿Cuál es el potencial de reducción del par X²⁺/X?', datos: dat(D.nota, datoE('Cu'), D.fem), alternativas: al.alternativas,
-        solucion: [{ texto: 'X está a la izquierda: es el ánodo. Se despeja su potencial: el del cátodo menos la fem.', ecuacion: [Ean, ' = ', volt(0.34), ' − ', femV(0.47), ' = ', volt(-0.13)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'X está a la izquierda: es el ánodo. Se despeja su potencial: el del cátodo menos la fem.', ecuacion: [Po('0,34'), ' − ', Po('0,47'), ' = ', volt(-0.13)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const c = cel('Al', 'Ni');
       const al = alternativas(c.E, [{ v: c.errores.multiplicaCoeficientes, por: 'multiplica por los coeficientes: 3 · (−0,25) − 2 · (−1,66) = {v}' }, { v: c.errores.sumaSinCambiarSigno, por: 'suma: −0,25 + (−1,66) = {v}' },
         { v: c.errores.restaAlReves, por: 'resta al revés' }, { v: c.errores.duplicada, por: 'duplica la fem: 2 · 1,41 = {v}' }], 'B', fFem, femV);
-      E.push({ nivel: 3, titulo: 'Aluminio y níquel', enunciado: `En una pila ocurre ${c.reaccion.texto}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Ni'), D.fem), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Aluminio y níquel', enunciado: `En una pila ocurre ${nb(c.reaccion.texto)}, en condiciones estándar. ¿Cuál es su fem?`, datos: dat(datoE('Al'), datoE('Ni'), D.fem), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce el ion Ni²⁺, el de mayor potencial; el aluminio es el ánodo. Los coeficientes 3 y 2 no cambian los potenciales.', ecuacion: cuenta(c) }, al.explica], respuesta: al.respuesta });
     }
     {
@@ -595,7 +599,7 @@
   // Ejemplos de la idea 3. Los E° salen de la tabla del motor; revisados aparte (electroquimica.test.js). Letras de nivel 3: B, D, A, C, E.
   const EJEMPLOS_ESP = (() => {
     const E = [];
-    const cuenta = (rd, ox) => { const v = red(E0(rd) - E0(ox)), b = E0(ox) < 0 ? Po(`(${fV(E0(ox))})`) : Po(`${f2(E0(ox))} V`); return [E_, ' = ', volt(E0(rd)), ' − ', b, ' = ', volt(v)]; };
+    const cuenta = (rd, ox) => { const v = red(E0(rd) - E0(ox)), b = E0(ox) < 0 ? Po(`(${sg(E0(ox))})`) : Po(sg(E0(ox))); return [Po(sg(E0(rd))), ' − ', b, ' = ', volt(v)]; };
     E.push({ nivel: 1, titulo: 'El signo manda', enunciado: 'Se mete una lámina de níquel en una disolución 1 mol/L de Cu²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Ni'), datoE('Cu'), D.e),
       solucion: [{ texto: 'El Cu²⁺ se reduciría y el níquel se oxidaría.', ecuacion: cuenta('Cu', 'Ni') }, { texto: 'El E° es positivo: ocurre sola. El níquel se cubre de cobre.' }], respuesta: ['Sí: ', volt(0.59)] });
     E.push({ nivel: 1, titulo: 'Al revés no', enunciado: 'Se mete una lámina de cobre en una disolución 1 mol/L de Zn²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Zn'), datoE('Cu'), D.e),
@@ -609,9 +613,9 @@
     E.push({ nivel: 2, titulo: 'Un tanque de hierro', enunciado: '¿Se puede guardar una disolución de CuSO₄, con iones Cu²⁺, en un tanque de hierro sin que el tanque se gaste?', datos: dat(datoE('Fe'), datoE('Cu'), D.e),
       solucion: [{ texto: 'Si el hierro reaccionara, el Cu²⁺ se reduciría y el hierro se oxidaría.', ecuacion: cuenta('Cu', 'Fe') }, { texto: 'Es positivo: la reacción ocurre sola. El hierro se disuelve como Fe²⁺ y el tanque se gasta.' }],
       respuesta: ['No: el hierro reacciona'] });
-    E.push({ nivel: 2, titulo: 'La que sí ocurre', enunciado: '¿Ocurre sola la reacción Pb + Ni²⁺ → Pb²⁺ + Ni? Si no, ¿cuál ocurre?', datos: dat(datoE('Ni'), datoE('Pb'), D.e),
+    E.push({ nivel: 2, titulo: 'La que sí ocurre', enunciado: `¿Ocurre sola la reacción ${nb('Pb + Ni²⁺ → Pb²⁺ + Ni')}? Si no, ¿cuál ocurre?`, datos: dat(datoE('Ni'), datoE('Pb'), D.e),
       solucion: [{ texto: 'Así escrita, se reduce el Ni²⁺ y se oxida el plomo.', ecuacion: cuenta('Ni', 'Pb') }, { texto: 'Es negativo: no ocurre. Ocurre sola la inversa, con el mismo número y el signo cambiado.', ecuacion: ['Ni + Pb²⁺ → Ni²⁺ + Pb', SEP, E_, ' = ', volt(0.12)] }],
-      respuesta: ['No; ocurre Ni + Pb²⁺ → Ni²⁺ + Pb'] });
+      respuesta: [`No; ocurre ${nb('Ni + Pb²⁺ → Ni²⁺ + Pb')}`] });
     E.push({ nivel: 2, titulo: 'Sacar el hierro', enunciado: 'Se quiere sacar el hierro de una disolución de FeSO₄, con iones Fe²⁺, metiendo otro metal. ¿Cuál sirve: cobre, plata, zinc o níquel?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Cu'), datoE('Ag')),
       solucion: [{ texto: 'Para que el Fe²⁺ se reduzca, el otro metal debe oxidarse, y el E° tiene que salir positivo: su par debe estar más abajo que el del hierro.' }, { texto: 'Solo el zinc está más abajo.', ecuacion: cuenta('Fe', 'Zn') }],
       respuesta: ['El zinc'] });
@@ -623,7 +627,7 @@
     {
       const al = alternativas('Sí: E° = +1,24 V', [{ v: 'No: E° = −1,24 V', por: 'resta al revés, el hierro menos la plata' }, { v: 'Sí: E° = +0,36 V', por: 'suma: 0,80 + (−0,44) = 0,36 V' },
         { v: 'Sí: E° = +2,04 V', por: 'multiplica la plata por 2: 2 · 0,80 + 0,44 = 2,04 V' }, { v: 'No: E° = +1,24 V', por: 'calcula bien, pero cree que un E° positivo no ocurre' }], 'B');
-      E.push({ nivel: 3, titulo: 'Hierro en plata', enunciado: 'Se mete un clavo de hierro en una disolución 1 mol/L de AgNO₃, que tiene iones Ag⁺. Ocurriría Fe + 2 Ag⁺ → Fe²⁺ + 2 Ag. ¿Ocurre sola, y con qué E°?', datos: dat(datoE('Fe'), datoE('Ag'), D.e), alternativas: al.alternativas,
+      E.push({ nivel: 3, titulo: 'Hierro en plata', enunciado: 'Se mete un clavo de hierro en una disolución 1 mol/L de AgNO₃, que tiene iones Ag⁺. Ocurriría ' + nb('Fe + 2 Ag⁺ → Fe²⁺ + 2 Ag') + '. ¿Ocurre sola, y con qué E°?', datos: dat(datoE('Fe'), datoE('Ag'), D.e), alternativas: al.alternativas,
         solucion: [{ texto: 'Se reduce el Ag⁺ y se oxida el hierro; el 2 no toca el potencial.', ecuacion: cuenta('Ag', 'Fe') }, al.explica], respuesta: al.respuesta });
     }
     {
@@ -641,7 +645,7 @@
     {
       const al = alternativas('VFV', [{ v: 'VVV', por: 'cree que todo metal desplaza al ion de otro' }, { v: 'FVF', por: 'lee la escala al revés' },
         { v: 'VFF', por: 'confunde el agente reductor con el oxidante' }, { v: 'FFV', por: 'resta al revés y obtiene −0,59 V' }], 'C');
-      E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre Cu + Ni²⁺ → Cu²⁺ + Ni. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
+      E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre ' + nb('Cu + Ni²⁺ → Cu²⁺ + Ni') + '. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
         datos: dat(datoE('Ni'), datoE('Cu'), D.e, D.ag), alternativas: al.alternativas,
         solucion: [{ texto: 'I: Cu²⁺ con níquel da +0,59 V, verdadera. II: es la inversa, con −0,59 V, falsa. III: el níquel se oxida, así que es el reductor, verdadera.', ecuacion: cuenta('Cu', 'Ni') }, al.explica], respuesta: al.respuesta });
     }
@@ -718,7 +722,7 @@
     },
     regla: {
       texto: 'Una reacción redox ocurre sola si su E° es positivo. Ese E° es el potencial de reducción de quien se reduce menos el de quien se oxida. Si sale negativo, no ocurre sola: la que ocurre sola es la reacción inversa, con el signo cambiado.',
-      ecuacion: [E_, ' = ', Po('E°(se reduce)'), ' − ', Po('E°(se oxida)')],
+      ecuacion: [E_, ' = ', { llave: [E_], nota: 'del que se reduce' }, ' − ', { llave: [E_], nota: 'del que se oxida' }],
       condicion: 'las especies están a 1 mol/L y a 25 °C, y se tocan. El signo dice si la reacción ocurre, no qué tan rápido.',
       voz: 'Primero decide quién se reduce; después, el signo.',
       dibujo: REC(escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ)), salto(E0('Cu'), 0, fV(ECU))])),
@@ -894,7 +898,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'En el juego, la sal fundida solo tenía Na⁺ y Cl⁻. En el cátodo se reducía el Na⁺ y salía sodio.', ecuacion: conv(`Cátodo: ${semiRed('Na')}`) },
         { estado: { corte: 1 }, texto: 'Con agua, al cátodo, unido al polo negativo, llegan los Na⁺, pero también está el agua. Puede reducirse cualquiera de los dos.' },
-        { estado: { corte: 2 }, texto: 'Se reduce el de mayor potencial. El agua, con −0,83 V, gana al Na⁺, con −2,71 V: sale hidrógeno y quedan iones OH⁻.', ecuacion: conv(D.agua.split(': ')[1].replace(', a −0,83 V', '')) },
+        { estado: { corte: 2 }, texto: 'Se reduce el de mayor potencial. El agua, con −0,83 V, gana al Na⁺, con −2,71 V: sale hidrógeno y quedan iones OH⁻.', ecuacion: ['2 H₂O + 2 ', e_, ' → H₂ + 2 OH⁻'] },
         { estado: { corte: 2 }, texto: 'En el ánodo, unido al polo positivo, se oxida el Cl⁻ de la sal concentrada y sale cloro.', ecuacion: ['2 Cl⁻ → Cl₂ + 2 ', e_] },
         { estado: { corte: 2 }, texto: 'Los nombres no cambian: ánodo, oxidación; cátodo, reducción. Los signos sí: aquí el cátodo es el negativo, al revés que en una pila.' },
         { estado: { corte: 2 }, texto: 'Por eso el sodio metálico no se saca del agua con sal: se saca de la sal fundida.' },
@@ -946,29 +950,29 @@
     E.push({ nivel: 1, titulo: 'La carga', enunciado: 'Una corriente de 2 A pasa durante 10 min por una celda. ¿Qué carga pasó?', datos: dat(D.q, D.min),
       solucion: [{ texto: 'Primero el tiempo en segundos: 10 min son 600 s. Después, corriente por tiempo.', ecuacion: [Q_, ' = 2 A · 600 s = ', coul(1200)] }], respuesta: [coul(1200)] });
     E.push({ nivel: 1, titulo: 'Moles de electrones', enunciado: 'Por una celda pasan 19 300 C. ¿Cuántos moles de electrones son?', datos: dat(D.F, D.ne),
-      solucion: [{ texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', coul(19300), ' / 96 500 C/mol = ', molE(0.2)] }], respuesta: [molE(0.2)] });
+      solucion: [{ texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', Ca('19 300'), ' / 96 500 = ', molE(0.2)] }], respuesta: [molE(0.2)] });
     E.push({ nivel: 1, titulo: 'Cuántos pide el aluminio', enunciado: 'En el cátodo ocurre Al³⁺ + 3 e⁻ → Al. ¿Cuántos moles de electrones hacen falta para 0,5 mol de aluminio?', datos: dat(D.z),
       solucion: [{ texto: 'Cada ion Al³⁺ pide tres electrones: z = 3.', ecuacion: [ne_, ' = 3 · ', moles(0.5), ' = ', molE(1.5)] }], respuesta: [molE(1.5)] });
     E.push({ nivel: 1, titulo: 'Masa de plata', enunciado: 'En un baño de plata, Ag⁺ + e⁻ → Ag, pasan 0,05 mol de electrones. ¿Qué masa de plata se deposita?', datos: dat('Ag: 108 g/mol', D.nm),
-      solucion: [{ texto: 'Un electrón por átomo: 0,05 mol de electrones dan 0,05 mol de plata.', ecuacion: [m_, ' = ', moles(0.05), ' · 108 g/mol = ', gram(5.4)] }], respuesta: [gram(5.4)] });
+      solucion: [{ texto: 'Un electrón por átomo: 0,05 mol de electrones dan 0,05 mol de plata.', ecuacion: [m_, ' = ', Mo('0,05'), ' · 108 = ', gram(5.4)] }], respuesta: [gram(5.4)] });
     { const r = fa('Zn', { Q: 19300 });
       E.push({ nivel: 1, titulo: 'Masa de zinc', enunciado: 'Por un baño de ZnSO₄ pasan 19 300 C, y en el cátodo ocurre Zn²⁺ + 2 e⁻ → Zn. ¿Qué masa de zinc se deposita?', datos: dat('Zn: 65 g/mol', D.F, D.m),
-        solucion: [{ texto: 'Son 0,2 mol de electrones, y cada átomo de zinc pide dos: 0,1 mol de zinc.', ecuacion: [m_, ' = 65 g/mol · ', coul(19300), ' / (2 · 96 500 C/mol) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: 'Son 0,2 mol de electrones, y cada átomo de zinc pide dos: 0,1 mol de zinc.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 65 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = fa('Ni', { I: 5, s: 3860 });
       E.push({ nivel: 2, titulo: 'Con corriente y tiempo', enunciado: 'Una corriente de 5 A pasa 3 860 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.q, D.F, D.m),
-        solucion: [{ texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 3 860 s = ', coul(r.Q)] }, { texto: 'Con z = 2:', ecuacion: [m_, ' = 58,7 · ', coul(r.Q), ' / (2 · 96 500) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 3 860 s = ', coul(r.Q)] }, { texto: 'Son 0,2 mol de electrones; con z = 2, 0,1 mol de níquel.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 58,7 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = MC.tiempoFaraday({ especie: 'Ag', g: 2.16, I: 2 });
       E.push({ nivel: 2, titulo: 'Cuánto tiempo', enunciado: 'Se quiere depositar 2,16 g de plata con una corriente de 2 A; en el cátodo, Ag⁺ + e⁻ → Ag. ¿Cuántos segundos debe pasar la corriente?', datos: dat('Ag: 108 g/mol', D.nm, D.F, D.q),
-        solucion: [{ texto: 'Son 0,02 mol de plata, y cada uno pide un mol de electrones: la carga es 0,02 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.02), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'El tiempo es carga entre corriente.', ecuacion: ['t = ', coul(r.Q), ' / 2 A = ', `${fmt(r.s, 0)} s`] }],
+        solucion: [{ texto: 'Son 0,02 mol de plata, y cada uno pide un mol de electrones: la carga es 0,02 mol de electrones.', ecuacion: [Q_, ' = ', El('0,02'), ' · 96 500 = ', coul(r.Q)] }, { texto: 'El tiempo es carga entre corriente.', ecuacion: ['t = ', coul(r.Q), ' / 2 A = ', `${fmt(r.s, 0)} s`] }],
         respuesta: [`${fmt(r.s, 0)} s`] }); }
     { const r = fa('Ni', { I: 2, s: 4825 });
       E.push({ nivel: 2, titulo: 'Primero, los segundos', enunciado: 'Una corriente de 2 A pasa 80 min con 25 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.min, D.q, D.F, D.m),
-        solucion: [{ texto: '80 min con 25 s son 4 825 s.', ecuacion: [Q_, ' = 2 A · 4 825 s = ', coul(r.Q)] }, { texto: 'Es 0,1 mol de electrones; con z = 2, 0,05 mol de níquel.', ecuacion: [m_, ' = ', moles(0.05), ' · 58,7 g/mol = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+        solucion: [{ texto: '80 min con 25 s son 4 825 s.', ecuacion: [Q_, ' = 2 A · 4 825 s = ', coul(r.Q)] }, { texto: 'Es 0,1 mol de electrones; con z = 2, 0,05 mol de níquel.', ecuacion: [m_, ' = ', Mo('0,05'), ' · 58,7 = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
     { const r = MC.tiempoFaraday({ especie: 'Al', g: 5.4, I: 1 }), I = r.Q / 9650;
       E.push({ nivel: 2, titulo: 'La corriente que hace falta', enunciado: 'Se quiere obtener 5,4 g de aluminio en 9 650 s; en el cátodo, Al³⁺ + 3 e⁻ → Al. ¿Qué corriente hace falta?', datos: dat('Al: 27 g/mol', D.nm, D.F, D.q),
-        solucion: [{ texto: 'Son 0,2 mol de aluminio; con z = 3, 0,6 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.6), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'La corriente es carga entre tiempo.', ecuacion: ['I = ', coul(r.Q), ' / 9 650 s = ', `${fmt(I, 2)} A`] }],
+        solucion: [{ texto: 'Son 0,2 mol de aluminio; con z = 3, 0,6 mol de electrones.', ecuacion: [Q_, ' = ', El('0,6'), ' · 96 500 = ', coul(r.Q)] }, { texto: 'La corriente es carga entre tiempo.', ecuacion: ['I = ', coul(r.Q), ' / 9 650 s = ', `${fmt(I, 2)} A`] }],
         respuesta: [`${fmt(I, 2)} A`] }); }
-    E.push({ nivel: 2, titulo: 'Hidrógeno del agua', enunciado: 'Se electroliza agua y por la celda pasan 19 300 C. En el cátodo, 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. ¿Qué volumen de H₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm),
+    E.push({ nivel: 2, titulo: 'Hidrógeno del agua', enunciado: 'Se electroliza agua y por la celda pasan 19 300 C. En el cátodo, ' + nb('2 H₂O + 2 e⁻ → H₂ + 2 OH⁻') + '. ¿Qué volumen de H₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm),
       solucion: [{ texto: 'Son 0,2 mol de electrones, y cada H₂ pide dos: 0,1 mol de H₂.', ecuacion: [n_, ' = ', molE(0.2), ' / 2 = ', moles(0.1)] }, { texto: 'Cada mol de gas ocupa 22,4 L.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }], respuesta: ['2,24 L'] });
     // Nivel 3
     {
@@ -976,7 +980,7 @@
       const al = alternativas(r.g, [{ v: r.errores.sinCarga, por: 'no divide entre z = 2: 0,2 · 63,5 = {v}' }, { v: r.errores.multiplicaCarga, por: 'multiplica por 2 en vez de dividir: 0,4 · 63,5 = {v}' },
         { v: red(r.mol), por: 'da los moles de cobre como si fueran gramos' }, { v: red(r.g / 2), por: 'divide entre 2 dos veces' }], 'A', gL, gram);
       E.push({ nivel: 3, titulo: 'Un baño de cobre', enunciado: 'Una corriente de 4 A pasa 4 825 s por un baño de CuSO₄; en el cátodo, Cu²⁺ + 2 e⁻ → Cu. ¿Qué masa de cobre se deposita?', datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'La carga es 19 300 C: 0,2 mol de electrones, que dan 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(r.g)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'La carga es 19 300 C: 0,2 mol de electrones, que dan 0,1 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 63,5 = ', gram(r.g)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const r = MC.tiempoFaraday({ especie: 'Al', g: 2.7, I: 10 }), sL = x => `${fmt(x, 2)} s`;
@@ -990,21 +994,21 @@
       const al = alternativas(cu.g, [{ v: ag.g, por: 'cree que igual carga deposita igual masa' }, { v: red(2 * cu.g), por: 'usa un electrón por átomo de cobre: 0,2 · 63,5 = {v}' },
         { v: red(cu.g / 2), por: 'divide entre 2 dos veces: 0,05 · 63,5 = {v}' }, { v: red(ag.g / 2), por: 'divide la masa de la plata entre 2' }], 'C', gL, gram);
       E.push({ nivel: 3, titulo: 'Plata y cobre en serie', enunciado: 'Dos celdas en serie: una con AgNO₃ y otra con CuSO₄. En la primera se depositan 21,6 g de plata. ¿Qué masa de cobre se deposita en la segunda?', datos: dat('Ag⁺ + e⁻ → Ag; Ag: 108 g/mol', 'Cu²⁺ + 2 e⁻ → Cu; Cu: 63,5 g/mol', D.serie, D.nm), alternativas: al.alternativas,
-        solucion: [{ texto: '21,6 g de plata son 0,2 mol, y pidieron 0,2 mol de electrones. Los mismos pasan por la de cobre: 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(cu.g)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: '21,6 g de plata son 0,2 mol, y pidieron 0,2 mol de electrones. Los mismos pasan por la de cobre: 0,1 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,1'), ' · 63,5 = ', gram(cu.g)] }, al.explica], respuesta: al.respuesta });
     }
     {
       const lL = x => `${fmt(x, 2)} L`;
       const al = alternativas(2.24, [{ v: 4.48, por: 'usa dos electrones, como el H₂: 0,2 · 22,4 = {v}' }, { v: 8.96, por: 'toma los electrones como gas: 0,4 · 22,4 = {v}' },
         { v: 3.2, por: 'da los gramos: 0,1 · 32 = 3,2' }, { v: 6.72, por: 'suma los dos gases' }], 'D', lL, x => x);
       E.push({ nivel: 3, titulo: 'El oxígeno del ánodo', enunciado: 'Se electroliza agua y pasan 38 600 C. En el ánodo, 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. ¿Qué volumen de O₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm, 'O₂: 32 g/mol'), alternativas: al.alternativas,
-        solucion: [{ texto: 'Son 0,4 mol de electrones, y cada O₂ pide cuatro: 0,1 mol de O₂.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'Son 0,4 mol de electrones, y cada O₂ pide cuatro: 0,1 mol de O₂.', ecuacion: ['V = ', Mo('0,1'), ' · 22,4 = 2,24 L'] }, al.explica], respuesta: al.respuesta });
     }
     {
       const al = alternativas('VVF', [{ v: 'VVV', por: 'no divide entre z = 2: 0,04 · 63,5 = 2,54 g' }, { v: 'VFF', por: 'confunde los moles de electrones con los de cobre' },
         { v: 'FVF', por: 'descarta la I sin hacer la cuenta' }, { v: 'FFF', por: 'divide la corriente entre el tiempo' }], 'E');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Un baño de CuSO₄ recibe 2 A durante 1 930 s; Cu²⁺ + 2 e⁻ → Cu. I. La carga es 3 860 C. II. Pasan 0,04 mol de electrones. III. Se depositan 2,54 g de cobre. ¿Qué secuencia es correcta?',
         datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'I y II son verdaderas:', ecuacion: [Q_, ' = 2 A · 1 930 s = ', coul(3860), SEP, ne_, ' = ', coul(3860), ' / 96 500 C/mol = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', moles(0.02), ' · 63,5 g/mol = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'I es verdadera:', ecuacion: [Q_, ' = 2 · 1 930 = ', coul(3860)] }, { texto: 'II es verdadera:', ecuacion: [ne_, ' = ', Ca('3860'), ' / 96 500 = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', Mo('0,02'), ' · 63,5 = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
     }
     return E;
   })();
@@ -1130,7 +1134,7 @@
       solucion: [{ texto: 'El punto baja en vertical y cruza la línea de −0,76 V.' }, { texto: 'Abajo es la zona del zinc metálico: el zinc deja de disolverse.' }], respuesta: ['Deja de disolverse: queda como metal'] });
     E.push({ nivel: 2, titulo: 'Del [H⁺] a la zona', enunciado: 'Una lámina de zinc está en un agua con [H⁺] = 10⁻¹² mol/L, a −0,40 V. ¿Qué le pasa?', datos: dat(D.mapa, DAT_PH, 'Zn(OH)₂ es un sólido que queda sobre el metal'), figura: fig(),
       solucion: [{ texto: 'El pH es 12.' }, { texto: 'A pH 12, el punto de −0,40 V queda a la derecha de la vertical y arriba de la inclinada: zona del Zn(OH)₂.' }], respuesta: ['pH 12; se cubre de Zn(OH)₂'] });
-    E.push({ nivel: 2, titulo: 'Una línea inclinada', enunciado: 'La línea entre el Zn(OH)₂ y el Zn corresponde a Zn(OH)₂ + 2 H⁺ + 2 e⁻ → Zn + 2 H₂O. ¿Por qué es inclinada?', datos: dat(D.lineas),
+    E.push({ nivel: 2, titulo: 'Una línea inclinada', enunciado: 'La línea entre el Zn(OH)₂ y el Zn corresponde a ' + nb('Zn(OH)₂ + 2 H⁺ + 2 e⁻ → Zn + 2 H₂O') + '. ¿Por qué es inclinada?', datos: dat(D.lineas),
       solucion: [{ texto: 'El cambio tiene electrones, así que depende del potencial, y tiene H⁺, así que depende del pH.' }, { texto: 'Depende de los dos: la línea es inclinada.' }], respuesta: ['Tiene electrones y H⁺'] });
     E.push({ nivel: 2, titulo: 'Lluvia sobre la calamina', enunciado: 'Una gota de lluvia de pH 5 queda sobre el zinc de una calamina, a +0,20 V. ¿Qué le pasa al zinc bajo la gota?', datos: dat(D.mapa, D.zona), figura: fig(),
       solucion: [{ texto: 'pH 5 está a la izquierda de la vertical, que está en 5,7, y +0,20 V queda arriba de −0,76 V: zona del Zn²⁺.' }, { texto: 'El zinc se disuelve de a poco.' }], respuesta: ['Se disuelve como Zn²⁺'] });

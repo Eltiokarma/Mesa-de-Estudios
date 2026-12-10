@@ -22,7 +22,7 @@
   // Ejemplos de la idea 1. Los papeles salen de MC.pila; revisados aparte (verif/ejemplos.py). Letras correctas de nivel 3: C, A, E, B, D.
   const EJEMPLOS_PG = (() => {
     const E = [];
-    const semis = (a, c) => { const p = MC.celda({ anodo: a, catodo: c }); return [p.oxidacion.texto, p.reduccion.texto, p]; };
+    const semis = (a, c) => { const p = MC.celda({ anodo: a, catodo: c }); return [nb(p.oxidacion.texto), nb(p.reduccion.texto), p]; };
     { const [ox, rd] = semis('Mg', 'Cu');
       E.push({ nivel: 1, titulo: 'Ánodo y cátodo', enunciado: `En una pila ocurren estas semirreacciones: ${ox} y ${rd}. ¿Cuál electrodo es el ánodo?`, datos: dat(D.an, D.ca),
         solucion: [{ texto: 'El magnesio pierde electrones: se oxida. El electrodo donde ocurre la oxidación es el ánodo.', ecuacion: conv(ox) }], respuesta: ['El de magnesio'] }); }
@@ -49,7 +49,7 @@
         respuesta: [p.notacion] }); }
     { const p = MC.celda({ anodo: 'Mg', catodo: 'Pb' });
       E.push({ nivel: 2, titulo: 'De la notación a la reacción', enunciado: `Una pila se anota ${p.notacion}. ¿Cuál es la reacción de la pila?`, datos: dat(D.nota, D.an),
-        solucion: [{ texto: 'A la izquierda está el ánodo: el magnesio se oxida. A la derecha, el ion Pb²⁺ se reduce.', ecuacion: conv(`${p.oxidacion.texto}${SEP}${p.reduccion.texto}`) },
+        solucion: [{ texto: 'A la izquierda está el ánodo: el magnesio se oxida. A la derecha, el ion Pb²⁺ se reduce.', ecuacion: conv(p.oxidacion.texto) }, { texto: 'Y en el cátodo:', ecuacion: conv(p.reduccion.texto) },
           { texto: 'Los dos intercambian dos electrones: se suman las semirreacciones y los electrones se cancelan.', ecuacion: [p.reaccion.texto] }], respuesta: [p.reaccion.texto] }); }
     { const [ox, rd] = semis('Ni', 'Ag');
       E.push({ nivel: 2, titulo: 'La pila dibujada al revés', enunciado: `En la pila del dibujo, la plata está a la izquierda y el níquel a la derecha. Ocurren ${ox} y ${rd}. ¿Hacia qué lado van los electrones por el alambre?`, datos: dat(D.an, D.ca),

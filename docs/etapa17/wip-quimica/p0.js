@@ -58,6 +58,10 @@
   const { fV, fFem, sv, f2, par, nom, art, ion, parT, datoE, semiRed, fmt } = MP;
   const E0 = id => par(id).E;
   const Art = id => art(id).replace(/^./, c => c.toUpperCase());
+  // Una fórmula dentro de la prosa no se parte en dos renglones: sus espacios son duros.
+  // Un potencial sin unidad ni «+», para las cuentas cortas: −0,25 o 0,34.
+  const sg = x => `${x < -1e-9 ? '−' : ''}${f2(x)}`;
+  const nb = t => String(t).replace(/ /g, '\u00a0');
 
   // ---------- Colores (un color fijo por magnitud en la unidad) ----------
   const col = (c, m) => t => ({ v: c, t: String(t), m });

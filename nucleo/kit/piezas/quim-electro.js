@@ -144,7 +144,7 @@
   }
 
   // ---------- Vista «mapa» (diagrama potencial-pH) ----------
-  const PX0 = 52, PX1 = 306, PY0 = 24, PY1 = 184, ALTO_MAPA = 226;
+  const PX0 = 52, PX1 = 306, PY0 = 24, PY1 = 184, ALTO_MAPA = 232;
   function escalas(d) {
     const sx = (d.x.max - d.x.min) || 1, sy = (d.y.max - d.y.min) || 1;
     const X = v => PX0 + (PX1 - PX0) * (v - d.x.min) / sx, Y = v => PY1 - (PY1 - PY0) * (v - d.y.min) / sy;
