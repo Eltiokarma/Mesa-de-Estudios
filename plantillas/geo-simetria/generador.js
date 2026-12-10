@@ -199,7 +199,8 @@
   };
   // Papel (regla 6; herramientas/papel-generador.js usa «papel-1» a «papel-8»): las cuatro ideas.
   const PAPEL = { 'papel-1': 'absc', 'papel-2': 'ordC', 'papel-3': 'tras', 'papel-4': 'cota', 'papel-5': 'distC', 'papel-6': 'planos', 'papel-7': 'rio', 'papel-8': 'final' };
-  // Prueba del curso (reserva sim-01 y sim-02: catalogo/pruebas/geometria.json).
+  // Prueba del curso (reserva sim-01 y sim-02: catalogo/pruebas/geometria.json): los tipos que miden esos ítems. Los
+  // ítems usan otros contextos y números (pruebas.test.js comprueba que no repiten un problema de este generador).
   const PRUEBA = { 'sim-01': 'rio', 'sim-02': 'planos' };
 
   function generar(semilla, opciones = {}) {
