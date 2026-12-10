@@ -17,15 +17,15 @@
  *              numeros (1, 2, 3… bajo cada suceso), resalta: [tiempos] (sucesos con aro: las coincidencias; violeta,
  *              o del papel resaltaPapel), una fila cortada no va a escala,
  *              total { t, papel } (la llave del primer suceso al último, con su rótulo) }].
- *   'ciclo'  la tira de un ciclo que se repite: etapas: [{ t, dur, papel }], vueltas (cuántas se dibujan), unidad,
+ *   'ciclo'  la tira de un ciclo que se repite: etapas: [{ t, dur }] (en tinta, de clara a oscura: no llevan color de variable), vueltas (cuántas se dibujan), unidad,
  *            T (el instante marcado, o null) con rotT { t, papel }, inicio { x, t } (otra marca, en tinta, con su texto
  *            debajo), rotCiclo { t } (la llave de la primera vuelta), escala (los tiempos donde empieza cada vuelta),
  *            sigue («…» al final), leyenda (por defecto sí: un cuadro de color por etapa con su nombre y lo que dura).
  *   cabecera { objeto, t }: el objeto grande con su nombre, arriba (la primera pantalla de cada idea).
  *
  * Papeles de color (quien llama dice el papel, no el color; el mapa de la unidad):
- *   dato ..... naranja (o): los sucesos y su número, el suceso A, la primera etapa
- *   factor ... turquesa (i): el intervalo, el suceso B, el residuo, la segunda etapa
+ *   dato ..... naranja (o): los sucesos y su número, el suceso A
+ *   factor ... turquesa (i): el intervalo, el suceso B, el residuo
  *   seguro ... violeta (f): lo pedido, ya hallado (solo al resolver)
  *   tenue .... gris: lo que ya no cuenta
  *   (sin papel) tinta
@@ -79,11 +79,13 @@
         + `<path d="M${n(cx + 5 * s)} ${n(cy - 4 * s)}A${n(5 * s)} ${n(5 * s)} 0 0 1 ${n(cx + 5 * s)} ${n(cy + 4 * s)}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`
         + `<path d="M${n(cx + 8 * s)} ${n(cy - 7 * s)}A${n(8.5 * s)} ${n(8.5 * s)} 0 0 1 ${n(cx + 8 * s)} ${n(cy + 7 * s)}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
     },
+    // Un foco (bombilla con su rosca) con tres rayitos arriba: que no se lea como un sol (lector en frío, 10 dic 2026).
     foco(cx, cy, s, c) {
-      let r = `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(5 * s)}" fill="${c}" fill-opacity="0.3" stroke="${c}" stroke-width="1.5"/>`;
-      for (let k = 0; k < 8; k++) {
-        const a = k * Math.PI / 4;
-        r += `<line x1="${n(cx + 7 * s * Math.cos(a))}" y1="${n(cy + 7 * s * Math.sin(a))}" x2="${n(cx + 10 * s * Math.cos(a))}" y2="${n(cy + 10 * s * Math.sin(a))}" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
+      let r = `<circle cx="${n(cx)}" cy="${n(cy - 1.5 * s)}" r="${n(5.5 * s)}" fill="${c}" fill-opacity="0.3" stroke="${c}" stroke-width="1.5"/>`
+        + `<rect x="${n(cx - 2.8 * s)}" y="${n(cy + 3.6 * s)}" width="${n(5.6 * s)}" height="${n(5 * s)}" rx="${n(1 * s)}" fill="${c}" fill-opacity="0.45" stroke="${c}" stroke-width="1.5"/>`
+        + `<line x1="${n(cx - 2.8 * s)}" y1="${n(cy + 6.1 * s)}" x2="${n(cx + 2.8 * s)}" y2="${n(cy + 6.1 * s)}" stroke="${c}" stroke-width="1"/>`;
+      for (const a of [-Math.PI / 2, -Math.PI / 4, -3 * Math.PI / 4]) {
+        r += `<line x1="${n(cx + 7.8 * s * Math.cos(a))}" y1="${n(cy - 1.5 * s + 7.8 * s * Math.sin(a))}" x2="${n(cx + 10 * s * Math.cos(a))}" y2="${n(cy - 1.5 * s + 10 * s * Math.sin(a))}" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
       }
       return r;
     },
@@ -177,6 +179,9 @@
 
   // ---------- La tira de un ciclo ----------
   const durCiclo = d => (d.etapas || []).reduce((a, e) => a + (e.dur || 0), 0) || 1;
+  // Las etapas de un ciclo no son variables: van en tinta, de más clara a más oscura, para no prestarles el color de una
+  // letra (el residuo r es turquesa) ni pintar «verde» de naranja (lector en frío, 10 dic 2026). Su nombre, en la leyenda.
+  const TONO_ETAPA = k => [0.06, 0.22, 0.4, 0.58, 0.14][k % 5];
   function ciclo(d, G, corte) {
     const C = durCiclo(d), v = Math.max(1, d.vueltas || 1), tot = C * v, xf = d.sigue ? X1 - 20 : X1, x = t => X0 + t / tot * (xf - X0);
     const yRot = G.y + 16, yB = G.y + 36, alto = 28;
@@ -184,7 +189,7 @@
     for (let k = 0; k < v; k++) {
       let t0 = k * C;
       for (const e of d.etapas || []) {
-        const c = col(e.papel), op = tok(e.papel) ? 0.32 : 0.1;
+        const c = 'currentColor', op = TONO_ETAPA(d.etapas.indexOf(e));
         q += `<rect${CAJA} x="${n(x(t0))}" y="${n(yB)}" width="${n(x(t0 + e.dur) - x(t0))}" height="${alto}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="1.5"/>`;
         t0 += e.dur;
       }
@@ -225,8 +230,8 @@
     }
     // La leyenda: un cuadro de color por etapa, con su nombre y lo que dura, en dos columnas.
     if (d.leyenda !== false) (d.etapas || []).forEach((e, k) => {
-      const cx = k % 2 === 0 ? X0 - 16 : 166, cy = y + 4 + Math.floor(k / 2) * 22, c = col(e.papel);
-      s += `<rect x="${n(cx)}" y="${n(cy)}" width="12" height="12" fill="${c}" fill-opacity="${tok(e.papel) ? 0.32 : 0.1}" stroke="${c}" stroke-width="1.5"/>`;
+      const cx = k % 2 === 0 ? X0 - 16 : 166, cy = y + 4 + Math.floor(k / 2) * 22, c = 'currentColor';
+      s += `<rect x="${n(cx)}" y="${n(cy)}" width="12" height="12" fill="${c}" fill-opacity="${TONO_ETAPA(k)}" stroke="${c}" stroke-width="1.5"/>`;
       s += txt(cx + 18, cy + 11, e.sinDur ? e.t : `${e.t}: ${e.dur} ${d.unidad || 'min'}`, { max: k % 2 === 0 ? 162 : W - M });
     });
     return s;

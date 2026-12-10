@@ -182,7 +182,8 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["aritmetica.porcentajes"],
-      "plantillas": ["interes"],
+      "plantillas": ["interes-descuento",
+        "interes"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

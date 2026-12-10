@@ -898,7 +898,7 @@
     },
     regla: {
       texto: 'El simétrico de P respecto de un punto O es el punto P′ que deja a O en la mitad de PP′: media vuelta alrededor de O. La figura queda girada, no volteada. Una figura tiene centro de simetría si con esa media vuelta cae sobre sí misma, y tiene un eje si cae sobre sí misma al reflejarla.',
-      ecuacion: [junto(['centro O(', dI('h'), '; ', dI('k'), '):   (x; y) → (2', dI('h'), ' − x; 2', dI('k'), ' − y)']), RL, junto('origen:   (x; y) → (−x; −y)')],
+      ecuacion: [junto(['centro O(', dI('h'), '; ', dI('k'), '):']), RL, junto(['(x; y) → (2', dI('h'), ' − x; 2', dI('k'), ' − y)']), RL, junto('origen:   (x; y) → (−x; −y)')],
       condicion: 'O está en la recta PP′, en su mitad. Todo paralelogramo tiene centro, el cruce de sus diagonales; ejes, solo el rectángulo y el rombo (2) y el cuadrado (4). Un polígono regular de n lados tiene n ejes, y centro si n es par.',
       voz: 'El centro siempre al medio. Y cada prueba, con la figura entera.',
       dibujo: { pieza: PZ, datos: reglaCentral(), estado: {} },
@@ -1543,7 +1543,7 @@
     },
     regla: {
       texto: 'El simétrico de P respecto de un plano es el punto P′ que está en la perpendicular al plano por P, a la misma distancia y del otro lado. Un sólido tiene un plano de simetría si, al reflejarlo en ese plano, cae sobre sí mismo. Los planos de un sólido se cuentan por clases; el cubo tiene 9.',
-      ecuacion: [junto('plano xy:   (x; y; z) → (x; y; −z)'), RL, junto(['plano z = ', dI('c'), ':   (x; y; z) → (x; y; 2', dI('c'), ' − z)'])],
+      ecuacion: [junto('plano xy:   (x; y; z) → (x; y; −z)'), RL, junto(['plano z = ', dI('c'), ':']), RL, junto(['(x; y; z) → (x; y; 2', dI('c'), ' − z)'])],
       condicion: 'el plano corta a PP′ en ángulo recto y por su mitad: es su plano mediador. Respecto del plano xz cambia de signo la y, y respecto del plano yz, la x: la coordenada que no está en el nombre del plano.',
       voz: 'Como en la hoja, pero el espejo ahora es un plano.',
       dibujo: { pieza: PZ, datos: planoFig(1.5, 0), estado: {} },

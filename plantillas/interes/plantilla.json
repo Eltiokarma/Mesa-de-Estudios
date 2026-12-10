@@ -5,6 +5,7 @@
   "unidades": [
     "aritmetica.interes-y-descuento"
   ],
+  "rehacer": true,
   "estado": "borrador",
   "version": "0.1.0",
   "escena": "index.html",

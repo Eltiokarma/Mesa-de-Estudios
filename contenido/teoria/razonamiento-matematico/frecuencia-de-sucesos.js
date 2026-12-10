@@ -70,6 +70,9 @@
   // (regla 15 de la Etapa 6). Cada ejemplo guarda su clave en _caso.
   const CLAVES = {};
   const usado = (idea, clave) => !!(CLAVES[idea] && CLAVES[idea].has(clave));
+  // «Así se resuelve» y «Ahora tú» se reparten los casos por la clave (sus números), para que lo resuelto no vuelva a
+  // salir al practicar (lector en frío, 10 dic 2026): cada clave es de uno de los dos, nunca de ambos.
+  const lado = (clave, cual) => [...clave].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 1000003, 7) % 2 === (cual === 'resuelve' ? 0 : 1);
   const juntar = (idea, ejemplos, extra) => { CLAVES[idea] = new Set(extra.concat(ejemplos.map(e => e._caso).filter(Boolean))); };
   // Un ejemplo: con alternativas (nivel 3), las últimas líneas del resuelto nombran cada incorrecta por su valor.
   function ejemplo(o) {
@@ -143,7 +146,7 @@
       const c = { tipo, ctx: r.elegir(LISTA1[cual]), t: r.ent(2, 6), N: tipo === 'otra' ? r.ent(3, 7) : tipo === 'cuantos' ? r.ent(6, 13) : r.ent(4, 12) };
       if (tipo === 'otra') { c.N2 = r.elegir([2 * c.N, c.N + 3, c.N + 4, 2 * c.N - 1, c.N + 2]); if (c.N2 > 13 || c.N2 === c.N) continue; }
       const clave = `${tipo}|${c.N}|${c.t}|${c.N2 || 0}`;
-      if (usado('toques-e-intervalos', clave)) continue;
+      if (usado('toques-e-intervalos', clave) || !lado(clave, cual)) continue;
       return Object.assign(c, resolverT(c), { clave });
     }
     throw new Error('casoT');
@@ -475,7 +478,7 @@
       }
       c.cual = cual;
       const clave = `${tipo}|${c.T || 0}|${c.t}|${c.k || 0}|${c.P || c.N || 0}|${c.h0 || 0}`;
-      if (usado('tomas-cada-t', clave)) continue;
+      if (usado('tomas-cada-t', clave) || !lado(clave, cual)) continue;
       return Object.assign(c, resolver2(c), { clave });
     }
     throw new Error('caso2');
@@ -799,7 +802,7 @@
       if (tipo === 'hora') { c.H = r.ent(6, 9); if (CTX3[c.ctx].u !== 'min') continue; }
       if (tipo === 'cuantas') c.T = mcm(c.a, c.b) * r.ent(3, 8);
       const clave = `${tipo}|${c.a}|${c.b}|${c.c || 0}|${c.T || 0}`;
-      if (usado('turnos-mcm', clave)) continue;
+      if (usado('turnos-mcm', clave) || !lado(clave, cual)) continue;
       return Object.assign(c, resolver3(c), { clave });
     }
     throw new Error('caso3');
@@ -1124,7 +1127,7 @@
         if (tipo === 'hora' && (enBorde(c.d, c.mm % C) || etapaEn(c.d, c.mm % C) === c.et)) continue;
       }
       const clave = `${tipo}|${c.d.join('-')}|${c.T || 0}|${c.k || 0}|${c.n || 0}`;
-      if (usado('ciclos-y-residuo', clave)) continue;
+      if (usado('ciclos-y-residuo', clave) || !lado(clave, cual)) continue;
       return Object.assign(c, { clave });
     }
     throw new Error('caso4');

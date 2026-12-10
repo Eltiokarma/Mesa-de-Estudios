@@ -91,7 +91,7 @@
     if (unicos.length < 3) return null;
     // Cuántos van debajo de la correcta: al azar entre los posibles, así la correcta cae en cualquier lugar.
     const abajo = unicos.filter(z => z.valor < o.correcta), arriba = unicos.filter(z => z.valor > o.correcta);
-    const n = Math.min(unicos.length, rng.elegir([3, 4])), posibles = [];
+    const n = Math.min(unicos.length, rng.elegir([3, 3, 4])), posibles = [];
     for (let k = Math.max(0, n - arriba.length); k <= Math.min(n, abajo.length); k++) posibles.push(k);
     const kb = rng.elegir(posibles);
     const errores = abajo.slice(0, kb).concat(arriba.slice(0, n - kb)).map(z => ({ id: z.id, valor: z.valor, explicacion: z.explica(texto(z.valor)), respaldo: z.respaldo, fuente: z.respaldo === 'hipotesis' ? null : FUENTE }));
@@ -393,6 +393,7 @@
         e('ID-DES', V * (1 - k.x), t => `Hallar que la tasa por el tiempo es ${f(k.x * 100)} % está bien, pero quitarle ese porcentaje al nominal da ${t}: eso es el descuento comercial. El racional divide.`),
         e('ID-INV', V * (1 + k.x), t => `Usar el número ${fx(1 + k.x)} está bien, pero multiplicar da ${t}: eso lleva el dinero hacia adelante. Para traer la letra a hoy se divide.`),
         e('ID-CAP', V - A, t => `La división está bien hecha, pero ${t} es el descuento racional, lo que se rebaja. Piden lo que se recibe.`),
+        P_ < 12 && e('ID-PER', V / (1 + k.r / 100 * k.m / 12), t => `Dividir está bien, pero pasar ${k.m} meses a años da ${t}: la tasa es ${k.per}, no anual.`),
         P_ > 1 && e('ID-PER', V / (1 + k.r / 100 * k.m), t => `Dividir está bien, pero tomar ${f(k.r)} % por cada uno de los ${k.m} meses da ${t}: la tasa es ${k.per}.`),
         P_ !== k.m && e('ID-PER', V / (1 + k.r / 100), t => `Dividir está bien, pero entre ${fx(1 + k.r / 100)} da ${t}: así faltaría ${PER[k.per].un} justo. Faltan ${k.m} meses.`),
       ],
@@ -431,7 +432,7 @@
         e('ID-CAP', A, t => `Hallar que la tasa por el tiempo es ${f(x * 100)} % está bien, pero ${f(r2(Dr))} ÷ ${fx(x)} da ${t}: es el valor actual racional. El nominal sale del comercial.`),
         e('ID-INV', V * (1 + x), t => `Hallar el nominal con ${f(r2(Dc))} ÷ ${fx(x)} está bien, pero multiplicar además por ${fx(1 + x)} da ${t}: eso lo lleva más allá de su fecha.`),
         e('ID-CAP', Dc + Dr, t => `Sumar los dos descuentos da ${t}, pero son dos maneras de rebajar la misma letra, no dos partes de ella.`),
-        e('ID-DES', A + Dc, t => `Sumar al valor actual un descuento está bien encaminado, pero el valor actual racional, ${f(A)}, más el descuento comercial da ${t}: se mezclan los dos descuentos.`),
+        e('ID-CAP', (Dc + Dr) / x, t => `Hallar que la tasa por el tiempo es ${f(x * 100)} % está bien, pero dividir la suma de los descuentos entre ${fx(x)} da ${t}: se divide solo el comercial.`),
         e('ID-BAS', Dc * Dr / (Dc + Dr), t => `Multiplicar los dos descuentos tiene sentido, pero dividir entre su suma da ${t}. Se divide entre su diferencia.`),
         e('ID-CAP', (Dc - Dr) / x, t => `Hallar la tasa por el tiempo, ${f(x * 100)} %, está bien, pero dividir la diferencia ${f(r2(Dc - Dr))} entre ${fx(x)} da ${t}: es el descuento racional, no el nominal.`),
       ],

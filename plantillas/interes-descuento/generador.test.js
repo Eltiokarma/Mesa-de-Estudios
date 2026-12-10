@@ -118,9 +118,9 @@ const ERRORES = {
   actual: q => [q.Dc, q.V * (1 - q.r / 100), q.V + q.Dc, q.V * (1 - q.r / 100 * q.meses), q.V * (1 - q.r / 100 * (q.k + q.meses) / q.P), q.V * (1 - q.r / 100 * q.k / q.P)],
   tasa: q => { const D = q.V - q.A; return [D / q.V * 100 / q.meses, D / q.V * 100, D / q.A * 100 / q.meses * q.Pq, D / q.V * 100 / q.meses * 12, D / q.V * 100 / q.Pq]; },
   letras: q => [q.S / 2, q.S / (2 - q.r3 * (q.t1 + q.t2) / 100), q.S / (2 * q.b), q.S / (2 * q.a), q.S / (2 - 2 * q.r3 / 3 * (q.t1 + q.t2) / 100), q.S / 2 * (1 - q.r3 / 3 * (q.t1 + q.t2) / 200)],
-  'actual-r': q => [q.V * (1 - q.x), q.V * (1 + q.x), q.V - q.r_, q.V / (1 + q.r / 100), q.V / (1 + q.r / 100 * q.meses)],
+  'actual-r': q => [q.V * (1 - q.x), q.V * (1 + q.x), q.V - q.r_, q.V / (1 + q.r / 100), q.V / (1 + q.r / 100 * q.meses), q.V / (1 + q.r / 100 * q.meses / 12)],
   comercial: q => [q.Dr, q.A, q.Dr / (1 + q.x), q.V, q.Dr * q.x],
-  'nominal-r': q => [q.A, q.V * (1 + q.x), q.Dc + q.Dr, q.Dc * q.Dr / (q.Dc + q.Dr), (q.Dc - q.Dr) / q.x, q.A + q.Dc],
+  'nominal-r': q => [q.A, q.V * (1 + q.x), q.Dc + q.Dr, q.Dc * q.Dr / (q.Dc + q.Dr), (q.Dc - q.Dr) / q.x, (q.Dc + q.Dr) / q.x],
   dos: q => vc(q), tres: q => vc(q),
   cambio: q => [q.V, q.V / (1 - q.rm * q.t2 / 100), q.V * (1 + q.rm * (q.t2 - q.t1) / 100), q.A, q.V * (1 - q.rm * q.t2 / 100) / (1 - q.rm * q.t1 / 100), q.V * (1 + q.rm * q.t2 / 100)],
 };

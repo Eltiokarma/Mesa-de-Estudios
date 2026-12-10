@@ -1,0 +1,137 @@
+{
+  "titulo": "Interés y descuento: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 o 4 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Armado desde el generador del módulo con una semilla por problema (gen.generar(«papel-<idea>-<n>», { idea }), la primera que da el tipo pedido), para que cada idea de la unidad tenga papel. herramientas/papel-generador.js no elige por idea, así que no lo regenera.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "semilla": "papel-interes-simple-1",
+      "idea": "interes-simple",
+      "enunciado": "Una asociación de tejedoras presta S/ 5000 a una socia al 3 % trimestral de interés simple, por 18 meses. ¿Cuánto interés cobra la asociación? Datos: Interés simple: I = C × r/100 × t, con t en la unidad de la tasa. 1 año = 12 meses = 6 bimestres = 4 trimestres = 2 semestres. Alternativas: A) S/ 225   B) S/ 150   C) S/ 900   D) S/ 50",
+      "respuesta": "C) S/ 900",
+      "pasos": [
+        "La tasa es 3 % trimestral: 18 meses son 6 trimestres.",
+        "5000 × 3/100 × 6 = 900.",
+        "Respuesta: S/ 900."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "semilla": "papel-simple-compuesto-4",
+      "idea": "simple-compuesto",
+      "enunciado": "Una profesora deja S/ 20 000 a plazo fijo en una caja municipal, al 6 % anual de interés compuesto, durante 2 años. ¿Cuál es el monto al final? Datos: Interés compuesto: M = C × (1 + r/100)ⁿ, con n periodos. Potencias: 1,06² = 1,1236; 1,06³ = 1,191016. Alternativas: A) S/ 23 820,32   B) S/ 22 472   C) S/ 21 200   D) S/ 42 472",
+      "respuesta": "B) S/ 22 472",
+      "pasos": [
+        "Cada año el saldo se multiplica por 1,06.",
+        "20 000 × 1,06² = 20 000 × 1,1236 = 22 472.",
+        "Respuesta: S/ 22 472."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "semilla": "papel-descuento-3",
+      "idea": "descuento",
+      "enunciado": "Un molino de quinua tiene una letra de S/ 6000 que se firmó hace 6 meses. Hoy le faltan 8 meses para vencer y la cobra en el banco, con descuento comercial del 3 % trimestral. ¿Cuánto recibe el molino? Datos: Descuento comercial: D_c = V_n × r/100 × t, con t lo que falta para vencer. Valor actual: V_a = V_n − D. 1 año = 12 meses = 6 bimestres = 4 trimestres = 2 semestres. Alternativas: A) S/ 5160   B) S/ 480   C) S/ 5520   D) S/ 5820",
+      "respuesta": "C) S/ 5520",
+      "pasos": [
+        "Descuento: 6000 × 3/100 × 8/3 = 480.",
+        "Recibe 6000 − 480 = 5520.",
+        "Respuesta: S/ 5520."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "semilla": "papel-interes-simple-2",
+      "idea": "interes-simple",
+      "enunciado": "Una bodega pidió S/ 6000 al 15 % anual de interés simple y devolvió S/ 6375 en total. ¿Cuántos meses duró el préstamo? Datos: Interés simple: I = C × r/100 × t, con t en la unidad de la tasa. Monto: M = C + I. 1 año = 12 meses = 6 bimestres = 4 trimestres = 2 semestres. Alternativas: A) 0,42 meses   B) 5 meses   C) 4,71 meses   D) 28,8 meses   E) 85 meses",
+      "respuesta": "B) 5 meses",
+      "pasos": [
+        "Interés: 6375 − 6000 = 375. En un año gana 6000 × 15/100 = 900.",
+        "Tiempo: 375 ÷ 900 = 5/12 de año, es decir, 5 meses.",
+        "Respuesta: 5 meses."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "semilla": "papel-tasas-1",
+      "idea": "tasas",
+      "enunciado": "Un taller de carpintería debe S/ 5000 al 24 % anual capitalizable cada semestre, y no paga nada durante 1 año y 6 meses. ¿Cuánto debe al final? Datos: Tasa de cada periodo = tasa nominal anual ÷ m, con m periodos en el año. Interés compuesto: M = C × (1 + r/100)ⁿ, con n periodos. Potencias: 1,12² = 1,2544; 1,12³ = 1,404928. Alternativas: A) S/ 7024,64   B) S/ 12 024,64   C) S/ 5600   D) S/ 9869,11   E) S/ 9533,12",
+      "respuesta": "A) S/ 7024,64",
+      "pasos": [
+        "Tasa de cada periodo: 24 % ÷ 2 = 12 %; en 1 año y 6 meses hay 3 semestres.",
+        "5000 × 1,12³ = 7024,64.",
+        "Respuesta: S/ 7024,64."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "semilla": "papel-descuento-racional-2",
+      "idea": "descuento-racional",
+      "enunciado": "Una letra de S/ 2625 vence dentro de 5 meses. Un prestamista la compra hoy con descuento racional al 12 % anual. ¿Cuánto paga por ella? Datos: Descuento racional: V_a = V_n ÷ (1 + r/100 × t); D_r = V_n − V_a. 1 año = 12 meses = 6 bimestres = 4 trimestres = 2 semestres. Alternativas: A) S/ 2756,25   B) S/ 1640,63   C) S/ 125   D) S/ 2500",
+      "respuesta": "D) S/ 2500",
+      "pasos": [
+        "Tasa por tiempo: 12 % × 5/12 = 5 %.",
+        "2625 ÷ 1,05 = 2500.",
+        "Respuesta: S/ 2500."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "intermedio",
+      "semilla": "papel-vencimiento-comun-1",
+      "idea": "vencimiento-comun",
+      "enunciado": "Un ferretero debe pagar dos letras: S/ 3000 a 1 mes y S/ 4000 a 8 meses. Las cambia por una sola de S/ 7000. ¿A los cuántos meses vence la letra única? Datos: Vencimiento común: t = (V₁ × t₁ + V₂ × t₂ + …) ÷ (V₁ + V₂ + …). Alternativas: A) 5 meses   B) 4 meses   C) 8 meses   D) 1 mes   E) 4,5 meses",
+      "respuesta": "A) 5 meses",
+      "pasos": [
+        "Cada plazo pesa según su letra: 3000 × 1 + 4000 × 8 = 35 000.",
+        "Entre 7000: 35 000 ÷ 7000 = 5.",
+        "Respuesta: 5 meses."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "semilla": "papel-tasas-2",
+      "idea": "tasas",
+      "enunciado": "Una cooperativa anuncia sus depósitos a plazo al 8 % anual capitalizable cada semestre. ¿Cuál es su tasa efectiva anual? Datos: Tasa de cada periodo = tasa nominal anual ÷ m, con m periodos en el año. Tasa efectiva anual: lo que crece en porcentaje un saldo en un año. Potencias: 1,04² = 1,0816; 1,04³ = 1,124864. Alternativas: A) 16 %   B) 16,64 %   C) 8,16 %   D) 12,49 %",
+      "respuesta": "C) 8,16 %",
+      "pasos": [
+        "Tasa de cada semestre: 8 % ÷ 2 = 4 %. En un año hay 2 semestres.",
+        "1,04² = 1,0816: crece 8,16 %.",
+        "Respuesta: 8,16 %."
+      ]
+    },
+    {
+      "id": "p9",
+      "nivel": "avanzado",
+      "semilla": "papel-descuento-9",
+      "idea": "descuento",
+      "enunciado": "Una cocina industrial cuesta S/ 9600 al contado. Un restaurante la paga con dos letras de igual valor nominal, a 3 y a 5 meses, que el banco descuenta al 3 % trimestral. ¿Cuál es el valor nominal de cada letra? Datos: Descuento comercial: D_c = V_n × r/100 × t, con t lo que falta para vencer. Valor actual: V_a = V_n − D. Dos letras son equivalentes si hoy tienen el mismo valor actual. Alternativas: A) S/ 5000   B) S/ 5217,39   C) S/ 4800   D) S/ 4608",
+      "respuesta": "A) S/ 5000",
+      "pasos": [
+        "Por mes: 3 % ÷ 3 = 1 %. Cada letra de valor V vale hoy V × 0,97 y V × 0,95.",
+        "V × 1,92 = 9600; V = 5000.",
+        "Respuesta: S/ 5000."
+      ]
+    },
+    {
+      "id": "p10",
+      "nivel": "avanzado",
+      "semilla": "papel-vencimiento-comun-10",
+      "idea": "vencimiento-comun",
+      "enunciado": "Una letra de S/ 2400 vence dentro de 4 meses. El deudor la cambia por otra que vence dentro de 10 meses, con descuento comercial del 1 % mensual. ¿Cuál debe ser el valor nominal de la nueva letra? Datos: Descuento comercial: D_c = V_n × r/100 × t. Valor actual: V_a = V_n − D. Dos letras son equivalentes si hoy tienen el mismo valor actual. Alternativas: A) S/ 2640   B) S/ 2400   C) S/ 2560   D) S/ 2304",
+      "respuesta": "C) S/ 2560",
+      "pasos": [
+        "Hoy, la primera vale 2400 × 0,96 = 2304.",
+        "La nueva, por 0,9, debe dar lo mismo: 2304 ÷ 0,9 = 2560.",
+        "Respuesta: S/ 2560."
+      ]
+    }
+  ]
+}

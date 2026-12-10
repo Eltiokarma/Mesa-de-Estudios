@@ -127,10 +127,11 @@ condensadores, microfaradios y voltios (microcoulombs y microjoules); en las pla
 90 ejemplos (15 por idea: 5, 5 y 5 por nivel; los de nivel 3, con cinco alternativas, la letra repartida y cada
 distractor con su error y su valor). Cuentas rehechas aparte en `contenido/teoria/fisica/electrostatica.test.js`.
 
-Práctica: plantilla nueva `fis-electro` (formato «predicciones», `TIPOS_POR_IDEA`, tres tipos por idea, niveles 1 a 3),
+Práctica: plantilla nueva `fis-electro` (formato «predicciones», `TIPOS_POR_IDEA`, dos tipos por idea, 12 en total, niveles 1 y 2),
 con `casos.json` verificados aparte y `papel.json` con Datos. Las tres plantillas viejas siguen en la ficha: la escena
 `electrostatica` pasa a «Más mesas del tema» con `"rehacer": true`; `condensadores` y `cargas-sistema` (generadores de
-antes) se quedan como práctica extra del tema.
+antes) pasan también a «Más mesas del tema» con `"rehacer": true` (cierre del 10 dic: usan V para el voltaje, μC a
+decenas de centímetros y la energía de un sistema de cargas, que la unidad no presenta, y su papel no trae Datos).
 
 Prueba del curso: dos ítems a la reserva, `est-01` (dos esferas iguales se tocan: carga final y electrones que pasan) y
 `est-02` (voltaje de un condensador en una serie), con su verificador.
@@ -172,4 +173,22 @@ se habla de corriente ni de resistencia. «En serie» y «en paralelo» se defin
    potencial, que es lo que más se pide. Descartado: E verde, como estaba.
 6. **«En el mundo» sin verificar en fuente primaria.** Los seis hechos van con cautela y marcados para el cierre.
 7. **Plantillas viejas.** `electrostatica` (escena) a «Más mesas del tema» con `rehacer`; `condensadores` y
-   `cargas-sistema` siguen en la ficha sin cambios.
+   `cargas-sistema` también, con `"rehacer": true` (decidido por la sesión al cerrar, Gerson revisa después): su
+   notación (V para el voltaje, 1/Ceq), sus μC a decenas de centímetros y la energía de un sistema de cargas no son
+   los de la unidad, y su papel no trae Datos. Descartado: escribir Datos a sus 18 problemas y dejarlas como práctica.
+8. **Códigos de error de la prueba** (cierre del 10 dic, decidido por la sesión, Gerson revisa después): `est-01` y
+   `est-02` usan `EL-SUMA`, `EL-SIGNO`, `EL-UNA`, `EL-CV`, `EL-REPARTO` y `EL-PARALELO`, agregados al diccionario de
+   `catalogo/pruebas/fisica.json` como hipótesis. «Repartir una sola carga» dejó de llamarse EL8 (en la unidad, la
+   práctica y la prueba): EL8 es otro error documentado (la carga se reparte por igual y no según el potencial) y la
+   práctica lo marcaba como documentado sin serlo. Los dos ítems se reescribieron (bolitas de aluminio colgadas de
+   hilos de seda; condensadores «uno tras otro» entre los bornes de una batería) para no repetir los enunciados del
+   generador, y `est-02A` pasó a 2 μF, 6 μF y 32 V para que copiar un número del enunciado dé lo mismo en A y B.
+9. **«En el mundo», verificado al cerrar.** Abejorros: la carga va «de unas decenas a unos cientos de billonésimas de
+   coulomb» (la Universidad de Bristol midió unos 120 pC en 2021; antes decía solo «decenas»). Alfombra: la ESD
+   Association da de 1500 V a 35 000 V según la humedad; la chispa entrega «como mucho» q · ΔV (el voltaje baja mientras
+   sale la carga). Pantalla: en las de capacidad mutua el dedo **baja** la capacidad del cruce; el texto y la pregunta
+   decían que subía y se corrigieron. Agua (unas 80 veces), aire (unos 3 × 10⁶ N/C) y desfibrilador (hasta 360 J):
+   valores de tabla y guías, se quedan con «unos» y «hasta».
+10. **«unos» solo en incorrectas.** Como en el resto del curso, un valor redondeado va con «unos», y eso hoy solo pasa en
+    distractores (14 de 150 alternativas de nivel 3; en «Ahora tú», en 1 de cada 3 o 4 casos). Se deja así por
+    coherencia con las unidades de física con calidad 2; queda propuesta una regla para el validador.
