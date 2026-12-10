@@ -118,8 +118,8 @@
     circulo: 'Área de un círculo de diámetro d: π · d² / 4',
     temp: [RR, ' = ', R0, ' · (1 + α · ΔT), con ', R0, ' la resistencia antes de calentar'],
     alfaCu: 'Cobre: α = 0,004 por °C',
-    serie: ['En serie: ', REQ, ' = ', R1, ' + ', R2, '; la misma corriente en las dos'],
-    paralelo: ['En paralelo: ', frac('1', REQ), ' = ', frac('1', R1), ' + ', frac('1', R2), '; el mismo voltaje en las dos'],
+    serie: ['En serie: ', REQ, ' = ', R1, ' + ', R2, '; la misma corriente en todas'],
+    paralelo: ['En paralelo: ', frac('1', REQ), ' = ', frac('1', R1), ' + ', frac('1', R2), '; el mismo voltaje en todas'],
     fem: ['Pila real: ', VV, ' = ', EE, ' − ', II, ' · ', RI, ', con ', RI, ' la resistencia interna'],
     femI: [II, ' = ', frac(EE, [RR, ' + ', RI])],
     medidores: 'Medidores ideales: el amperímetro no tiene resistencia; por el voltímetro no pasa corriente',
@@ -309,7 +309,7 @@
       tarjetas: [
         { titulo: 'Una linterna por dentro', texto: ['Una linterna tiene pilas, un foco y un interruptor, unidos por piezas de metal. Juntos forman un camino cerrado que sale de un extremo de las pilas, pasa por el foco y vuelve al otro extremo: un circuito. El interruptor abre o cierra ese camino.'],
           dibujo: linterna(2, { abierto: true, antes: '0 A' }) },
-        { titulo: 'Carga y corriente', texto: ['Los metales tienen electrones libres, que llevan carga. Con el circuito cerrado, avanzan todos a la vez. La carga que pasa se llama Q y se mide en coulombs (C). La corriente, ', II, ', dice cuántos coulombs pasan cada segundo: se mide en amperes (A). Ojo: en Temperatura y calor, Q era el calor.'] },
+        { titulo: 'Carga y corriente', texto: ['Los metales tienen electrones libres, que llevan carga. Con el circuito cerrado, avanzan todos a la vez. La carga que pasa se llama Q y se mide en coulombs (C). La corriente, ', II, ', dice cuántos coulombs pasan cada segundo: se mide en amperes (A). Ojo: en el tema del calor, la letra Q era el calor.'] },
         { titulo: 'Qué mirar al jugar', texto: ['El amperímetro es el medidor de la corriente: se intercala en el cable, para que la carga pase por él. Cierra el interruptor, cambia el número de pilas y deja correr el tiempo, t. Mira lo que marca el amperímetro y la carga que ya pasó.'] },
       ],
     },
@@ -367,14 +367,14 @@
       pasos: [
         { estado: { paso: 0 }, texto: 'Los dos amperímetros marcan lo mismo. Por cada coulomb que entra al foco por un contacto, sale un coulomb por el otro: la carga no se queda en el foco.', ecuacion: [sub(II, 'antes'), ' = ', sub(II, 'después'), ' = 0,6 A'] },
         { estado: { paso: 1 }, texto: 'Lo que el foco gasta es energía. Cada coulomb sale de las pilas con energía, la deja en el foco como luz y calor, y vuelve a las pilas a buscar más.' },
-        { estado: { paso: 2 }, texto: 'Así se dibuja en los exámenes. Por acuerdo, la corriente se dibuja saliendo del polo positivo de la pila. Los electrones, que son negativos, avanzan al revés.' },
+        { estado: { paso: 2 }, texto: 'Así se dibuja en los exámenes: la pila son dos rayas; el foco, un círculo con una X, y el amperímetro, un círculo con A. La corriente se dibuja saliendo del polo positivo.' },
         { estado: { paso: 3 }, texto: 'Una corriente de 0,6 A son 0,6 C cada segundo. En 30 s, la carga que pasa es la corriente por el tiempo.', ecuacion: ['Q = ', II, ' · t = 0,6 · 30 = 18 C'] },
         { estado: { paso: 4 }, texto: 'Cada electrón lleva una carga muy chica, e, de 1,6 × 10⁻¹⁹ C. Para juntar 18 C hacen falta muchísimos.', ecuacion: ['N = ', frac('Q', 'e'), ' = ', frac('18', ['1,6 × ', diez('−19')]), ' ≈ 1,1 × ', diez('20'), ' electrones'] },
         { estado: { paso: 5 }, texto: 'La corriente entre el área del corte, A, es la densidad de corriente, J. El cobre tiene n electrones libres por metro cúbico: tantos que avanzan lentísimo, con su rapidez de deriva.', ecuacion: ['J = ', frac(II, 'A'), SEP, VD, ' = ', frac(II, 'n · e · A'), ' ≈ 0,044 mm/s'] },
       ],
     },
     regla: {
-      texto: 'La corriente es la carga que pasa por un punto del cable cada segundo: un ampere es un coulomb por segundo. En un camino sin desvíos es la misma en todos sus puntos: el foco gasta energía, no carga. La densidad de corriente la reparte en el área del cable, y la rapidez de deriva dice cuánto avanzan los electrones.',
+      texto: ['La corriente es la carga que pasa cada segundo por un punto del cable; sin desvíos, es la misma en todo el camino: el foco gasta energía, no carga. J es la densidad de corriente; A, el área del corte (no el ampere); n, los electrones libres por m³; e, la carga de uno, y ', VD, ', su rapidez de deriva.'],
       ecuacion: [II, ' = ', frac('Q', 't'), SEP, 'J = ', frac(II, 'A'), SEP, II, ' = n · e · A · ', VD],
       condicion: 'la corriente no cambia durante ese tiempo y el camino no tiene desvíos; si el cable se divide en dos caminos, la corriente se reparte entre ellos.',
       voz: 'El foco gasta energía, no corriente.',
@@ -655,10 +655,10 @@
     actividad: 'Cambiar el voltaje y el largo de un alambre y leer su amperímetro.',
     lee: {
       tarjetas: [
-        { titulo: 'El voltaje empuja', texto: ['Entre los dos extremos de una pila hay un voltaje, ', VV, ': la diferencia de potencial de Electrostática, la energía que recibe cada coulomb que pasa. Se mide en voltios (V), con un voltímetro que toca los dos puntos. Cada pila común da 1,5 V, y varias pilas, una tras otra, suman sus voltajes.'],
+        { titulo: 'El voltaje empuja', texto: ['Entre los dos extremos de una pila hay un voltaje, ', VV, ': la diferencia de potencial que viste con las cargas eléctricas, la energía que recibe cada coulomb que pasa. Se mide en voltios (V), con un voltímetro que toca los dos puntos. Cada pila común da 1,5 V, y varias pilas, una tras otra, suman sus voltajes.'],
           dibujo: tablero(3, 1, { I: 'A' }) },
         { titulo: 'El alambre frena', texto: ['El nicromo es el metal de las hornillas eléctricas y las tostadoras. Sus electrones libres chocan a cada rato con los átomos del metal: por eso no cualquier corriente pasa por un alambre. Este mide 1,5 m y está estirado sobre una regla; una pinza elige cuánto alambre recorre la corriente.'] },
-        { titulo: 'Qué mirar al jugar', texto: ['Cambia el voltaje sin tocar la pinza y mira el amperímetro. Después deja el voltaje quieto y cambia el largo, L. En cada caso, divide el voltaje entre la corriente: ¿cuándo cambia ese resultado y cuándo no?'] },
+        { titulo: 'Qué mirar al jugar', texto: ['Cambia el voltaje sin tocar la pinza y mira el amperímetro. Después deja el voltaje quieto y cambia el largo, L. En cada caso, divide el voltaje entre la corriente; el resultado se mide en ohmios (Ω). ¿Cuándo cambia y cuándo no?'] },
       ],
     },
     ejemplos: EJEMPLOS_OHM,
@@ -679,7 +679,7 @@
       ],
       controles: [
         { id: 'V', etiqueta: 'Voltaje de las pilas, V', color: 'c-o', min: 1.5, max: 6, paso: 1.5, inicio: 3, unidad: 'V', decimales: 1 },
-        { id: 'L', etiqueta: 'Largo del alambre, L', color: 'c-i', min: 0.25, max: 1.5, paso: 0.25, inicio: 1, unidad: 'm', decimales: 2 },
+        { id: 'L', etiqueta: 'Largo del alambre, L', color: 'c-i', min: 0.25, max: 1.5, paso: 0.25, inicio: 1.5, unidad: 'm', decimales: 2 },
       ],
       dibujo: val => tablero(val.V, val.L),
       lectura: val => [VV, ' entre ', II, `: ${f(val.V)} / ${f(val.V / R_ALAMBRE(val.L), 3)} = ${f(R_ALAMBRE(val.L))} Ω`],
@@ -721,7 +721,7 @@
       ],
     },
     regla: {
-      texto: 'La resistencia de un conductor es el voltaje entre sus extremos dividido entre la corriente que pasa. En un alambre a temperatura fija no cambia con el voltaje: es la ley de Ohm. Crece con el largo, baja con el área de corte y depende del material por su resistividad. Si el metal se calienta, la resistencia sube.',
+      texto: 'La resistencia es el voltaje entre la corriente; a temperatura fija no cambia con el voltaje: es la ley de Ohm. Crece con el largo L, baja con el área A y depende de la resistividad ρ del material. Al calentarse sube: R₀ es la de antes, α el coeficiente de temperatura y ΔT lo que sube la temperatura.',
       ecuacion: [VV, ' = ', II, ' · ', RR, SEP, RR, ' = ρ · ', frac('L', 'A'), SEP, RR, ' = ', R0, ' · (1 + α · ΔT)'],
       condicion: 'la temperatura del alambre no cambia mientras se mide; en el filamento de un foco, que se calienta al encender, la resistencia sube y la gráfica deja de ser una recta.',
       voz: 'Más largo frena más; más grueso frena menos.',
@@ -840,10 +840,10 @@
   // Idea 3: serie y paralelo. Los focos de 4 Ω de una maqueta, con una batería. En el juego los focos van solo en serie
   // (de uno a tres). Se reserva: al agregar un foco igual en paralelo, la batería entrega el doble (Predice; C1 y CI-REQ).
   // =====================================================================================================================
-  const enSerie = (n, V, o = {}) => FIG({ estilo: o.esquema ? 'esquema' : 'objeto', fuente: { tipo: 'bateria', n: 2, rotulo: `${f(V)} V` },
+  const enSerie = (n, V, o = {}) => FIG({ estilo: o.esquema ? 'esquema' : 'objeto', fuente: { tipo: 'bateria', bloque: true, rotulo: `${f(V)} V` },
     serie: Array.from({ length: n }, () => ({ tipo: 'foco', brillo: Math.min(1, (V / n) ** 2 / 144), rotulo: `${f(V / n)} V`, color: 'o' })),
     abajo: { tipo: 'A', lectura: `${f(V / (4 * n), 3)} A` } });
-  const enParalelo = (total, ramas, o = {}) => FIG({ estilo: o.esquema ? 'esquema' : 'objeto', fuente: { tipo: 'bateria', n: 2, rotulo: '12 V', corriente: total },
+  const enParalelo = (total, ramas, o = {}) => FIG({ estilo: o.esquema ? 'esquema' : 'objeto', fuente: { tipo: 'bateria', bloque: true, rotulo: '12 V', corriente: total },
     ramas: ramas.map(t => ({ tipo: 'foco', brillo: 0.8, corriente: t })) });
   const esq = (fuente, serie, ramas, mas) => FIG(Object.assign({ estilo: 'esquema', fuente: typeof fuente === 'string' ? { rotulo: fuente } : fuente, serie, ramas }, mas));
   const Rr = (rot, mas) => Object.assign({ tipo: 'R', rotulo: rot }, mas);
@@ -1063,9 +1063,9 @@
         esq({ rotulo: '12 V', corriente: '6 A' }, [], [Rr('3 Ω', { corriente: '4 A' }), Rr('6 Ω', { corriente: '2 A' })]).datos,
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'En paralelo, cada foco tiene sus dos contactos en los bornes de la batería: recibe los 12 V enteros y deja pasar 3 A, como si estuviera solo.', ecuacion: [II, ' = ', frac('12', '4'), ' = 3 A en cada foco'] },
+        { estado: { paso: 0 }, texto: 'En paralelo, cada foco tiene sus dos contactos en los bornes de la batería: recibe los 12 V enteros y, con sus 4 Ω, deja pasar 3 A, como si estuviera solo.', ecuacion: [II, ' = ', frac('12', '4'), ' = 3 A en cada foco'] },
         { estado: { paso: 1 }, texto: 'La batería alimenta los dos caminos a la vez: entrega la suma de las dos corrientes. Mantiene su voltaje, no su corriente.', ecuacion: [II, ' = 3 + 3 = 6 A'] },
-        { estado: { paso: 2 }, texto: 'Para la batería, los dos focos juntos son como una sola resistencia: la equivalente. En paralelo sale menor que cada una, porque hay más caminos.', ecuacion: [REQ, ' = ', frac('12', '6'), ' = 2 Ω', SEP, frac('1', REQ), ' = ', frac('1', '4'), ' + ', frac('1', '4')] },
+        { estado: { paso: 2 }, texto: 'Para la batería, los dos focos son como una sola resistencia, la equivalente, menor que cada una. En el esquema, la batería son dos rayas y cada foco, un zigzag.', ecuacion: [REQ, ' = ', frac('12', '6'), ' = 2 Ω', SEP, frac('1', REQ), ' = ', frac('1', '4'), ' + ', frac('1', '4')] },
         { estado: { paso: 3 }, texto: 'En serie hay un solo camino: la misma corriente pasa por los dos focos y las resistencias se suman. Cada foco recibe una parte del voltaje.', ecuacion: [REQ, ' = 4 + 4 = 8 Ω', SEP, II, ' = ', frac('12', '8'), ' = 1,5 A'] },
         { estado: { paso: 4 }, texto: 'Si las resistencias en serie son distintas, la corriente sigue siendo una sola, y la resistencia mayor se queda con más voltaje.', ecuacion: [V1, ' = 2 · 2 = 4 V', SEP, V2, ' = 2 · 4 = 8 V'] },
         { estado: { paso: 5 }, texto: 'Si las resistencias en paralelo son distintas, el voltaje sigue siendo uno solo, y por la resistencia menor pasa más corriente.', ecuacion: [I1, ' = ', frac('12', '3'), ' = 4 A', SEP, I2, ' = ', frac('12', '6'), ' = 2 A'] },
@@ -1360,7 +1360,7 @@
     actividad: 'Cambiar la resistencia conectada a un portapilas y leer su voltímetro y su amperímetro.',
     lee: {
       tarjetas: [
-        { titulo: 'Un portapilas con dos medidores', texto: ['Un portapilas junta cuatro pilas de 1,5 V, una tras otra. El voltímetro toca sus dos bornes, sin cortar ningún cable: está en paralelo con el portapilas. El amperímetro, en cambio, va intercalado en el cable, en serie, para que toda la corriente pase por él.'],
+        { titulo: 'Un portapilas con dos medidores', texto: ['Un portapilas junta cuatro pilas de 1,5 V, una tras otra. El voltímetro toca sus dos bornes, sin cortar ningún cable: está en paralelo con el portapilas. El amperímetro, en cambio, va intercalado en el cable, en serie, para que toda la corriente pase por él. La resistencia es la cápsula con franjas.'],
           dibujo: portapilas(2, { V: 'V', I: 'A' }) },
         { titulo: 'Medidores que no estorban', texto: ['Un buen amperímetro casi no tiene resistencia: deja pasar la corriente como si fuera un pedazo de cable. Un buen voltímetro tiene una resistencia enorme: casi no pasa corriente por él. Así, ninguno de los dos cambia lo que mide. En esta unidad los medidores son ideales.'] },
         { titulo: 'Qué mirar al jugar', texto: ['Las pilas también son de materiales que frenan la corriente: tienen su propia resistencia, por dentro. Cambia la resistencia que está conectada al portapilas y mira los dos medidores: ¿marca siempre lo mismo el voltímetro?'] },
@@ -1548,11 +1548,11 @@
   // deja pasar 0,3 A, lo de una sola pila (Predice; C10 de Periago y Bohigas 2005).
   // =====================================================================================================================
   const nudoJuego = val => { const p = val.R2 * val.R3 / (val.R2 + val.R3), I = 12 / (2 + p), Vp = I * p; return { I, I2: Vp / val.R2, I3: Vp / val.R3 }; };
-  const tableroNudo = (val, objeto) => { const q = nudoJuego(val); return FIG({ estilo: objeto ? 'objeto' : 'esquema', fuente: { tipo: 'bateria', n: 2, rotulo: '12 V' },
+  const tableroNudo = (val, objeto) => { const q = nudoJuego(val); return FIG({ estilo: objeto ? 'objeto' : 'esquema', fuente: { tipo: 'bateria', bloque: true, rotulo: '12 V' },
     serie: [Rr('2 Ω', { corriente: `${f(q.I)} A` })], ramas: [Rr(`${val.R2} Ω`, { corriente: `${f(q.I2)} A` }), Rr(`${val.R3} Ω`, { corriente: `${f(q.I3)} A` })] }); };
   const alReves = lectura => FIG({ estilo: 'objeto', fuente: { n: 3, invertidas: [1], rotulo: '3 pilas' }, serie: [{ tipo: 'A', lectura }, { tipo: 'foco', brillo: lectura === '0,3 A' ? 0.12 : 0 }], interruptor: 'cerrado' });
   const PILA = (rot, inv) => ({ tipo: 'pila', rotulo: rot, invertida: !!inv });
-  const dosMallas = (e1, r1, r3, e2, r2, mas = {}) => esq({ rotulo: e1 }, [Rr(r1, { corriente: mas.I1 })], [[Rr(r3, { corriente: mas.I3 })], [PILA(e2, true), Rr(r2)]]);
+  const dosMallas = (e1, r1, r3, e2, r2, mas = {}) => esq({ rotulo: e1 }, [Rr(r1, { corriente: mas.I1 })], [[Rr(r3, { corriente: mas.I3 })], [Object.assign(PILA(e2, true), { corriente: mas.I2 }), Rr(r2)]]);
   const NUDO = cables => FIG({ escena: 'nudo', cables });
 
   // Ejemplos de la idea 5. Cuentas rehechas aparte en la prueba: 5+3; 6−2,5; 3/6; (9−3)/4; 12−7; 4+1,5−2; (12−6)/(4+1+1);
@@ -1666,8 +1666,8 @@
       alternativas: ['4,8 A', '2,4 A', 'unos 1,71 A', '4 A', '2 A'],
       datos: [D.nudos, D.mallas],
       solucion: [
-        { texto: 'Por simetría, cada batería entrega la mitad de la corriente de la resistencia. En la malla de una batería con la resistencia:', ecuacion: ['6 = 1 · ', frac(II, '2'), ' + 2,5 · ', II] },
-        { texto: 'Queda 6 = 3 · I:', ecuacion: [II, ' = ', frac('6', '3'), ' = ', pI('2 A')] },
+        { texto: 'Las dos baterías son iguales y están conectadas igual: cada una entrega lo mismo, la mitad de la corriente de la resistencia. En la malla de una batería con la resistencia:', ecuacion: ['6 = 1 · ', frac(II, '2'), ' + 2,5 · ', II] },
+        { texto: ['Queda 6 = 3 · ', II, ':'], ecuacion: [II, ' = ', frac('6', '3'), ' = ', pI('2 A')] },
         { texto: '4,8 A suma las fem y olvida las resistencias internas; 2,4 A usa una batería sin resistencia interna; unos 1,71 A usa una sola batería; 4 A suma las fem.' },
       ],
       respuesta: [neg('E'), ', ', pI('2 A')] },
@@ -1771,7 +1771,7 @@
         esq('9 V', [Rr('2 Ω'), PILA('3 V', true), Rr('1 Ω')], undefined, { }).datos,
         NUDO([{ lado: 'izq', entra: true, texto: '2,4 A' }, { lado: 'der', entra: false, texto: '1,8 A' }, { lado: 'aba', entra: false, texto: '0,6 A' }]).datos,
         dosMallas('12 V', '2 Ω', '4 Ω', '6 V', '2 Ω').datos,
-        dosMallas('12 V', '2 Ω', '4 Ω', '6 V', '2 Ω', { I1: '2,4 A', I3: '1,8 A' }).datos,
+        dosMallas('12 V', '2 Ω', '4 Ω', '6 V', '2 Ω', { I1: 'I₁ = 2,4 A', I3: 'I₃ = 1,8 A', I2: '0,6 A' }).datos,
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Al recorrer la malla de la linterna, dos pilas empujan a favor y una en contra. Los voltajes se suman con su signo: queda el de una sola pila.', ecuacion: ['1,5 + 1,5 − 1,5 = 1,5 V', SEP, II, ' = 0,3 A'] },
@@ -1786,7 +1786,7 @@
       ecuacion: ['Nudo: ', I1, ' + ', I2, ' = ', I3, SEP, 'Malla: suma de ', EE, ' = suma de ', II, ' · ', RR],
       condicion: 'cada corriente tiene su flecha dibujada antes de escribir las ecuaciones y se respeta en todas; si un resultado sale negativo no se borra el signo: esa corriente va al revés.',
       voz: 'Lo que entra al nudo, sale del nudo.',
-      dibujo: dosMallas('12 V', '2 Ω', '4 Ω', '6 V', '2 Ω', { I1: '2,4 A', I3: '1,8 A' }),
+      dibujo: dosMallas('12 V', '2 Ω', '4 Ω', '6 V', '2 Ω', { I1: 'I₁ = 2,4 A', I3: 'I₃ = 1,8 A', I2: '0,6 A' }),
     },
     mundo: {
       hecho: 'Por qué no se mezclan pilas nuevas y gastadas',
@@ -1906,7 +1906,7 @@
   // el juego los focos están siempre en paralelo. Se reserva: dos focos de 220 V, de 25 W y de 100 W, en serie: brilla
   // más el de 25 W (Predice; CI-NOMINAL y CI-IGUAL-I, hipótesis).
   // =====================================================================================================================
-  const dosFocos = RA => FIG({ estilo: 'objeto', fuente: { tipo: 'bateria', n: 2, rotulo: '12 V' },
+  const dosFocos = RA => FIG({ estilo: 'objeto', fuente: { tipo: 'bateria', bloque: true, rotulo: '12 V' },
     ramas: [{ tipo: 'foco', brillo: Math.min(1, 144 / RA / 72), rotulo: `${f(RA)} Ω`, color: 'i', corriente: `${f(12 / RA)} A` }, { tipo: 'foco', brillo: 24 / 72, rotulo: '6 Ω', color: 'i', corriente: '2 A' }],
     textos: [{ x: 184, y: 58, t: 'foco A', ancla: 'middle' }, { x: 262, y: 58, t: 'foco B', ancla: 'middle' }] });
   const placas = (a, b) => FIG({ escena: 'aparatos', aparatos: [Object.assign({ tipo: 'foco', titulo: 'foco A', placa: ['220 V', '25 W'] }, a), Object.assign({ tipo: 'foco', titulo: 'foco B', placa: ['220 V', '100 W'] }, b)] });
@@ -1926,7 +1926,7 @@
       datos: [D.potR],
       solucion: [{ texto: 'Se usa la forma con la corriente al cuadrado:', ecuacion: [PP, ' = ', cuad(II), ' · ', RR, ' = 3² · 5 = ', pP('45 W')] }],
       respuesta: [PP, ' = ', pP('45 W')] },
-    { nivel: 1, titulo: 'Con el voltaje y la resistencia',
+    { nivel: 1, titulo: 'Un foco de casa',
       enunciado: ['El filamento de un foco encendido tiene 484 Ω y está conectado a 220 V. ¿Qué potencia consume?'],
       datos: [D.potR],
       solucion: [{ texto: 'Se usa la forma con el voltaje al cuadrado; 220² es 48 400.', ecuacion: [PP, ' = ', frac(cuad(VV), RR), ' = ', frac('48 400', '484'), ' = ', pP('100 W')] }],
@@ -2069,7 +2069,7 @@
     actividad: 'Cambiar la resistencia de un foco y comparar su potencia con la de otro.',
     lee: {
       tarjetas: [
-        { titulo: 'Brillar es gastar energía', texto: ['Un foco convierte energía eléctrica en luz y calor. Cuanta más energía convierte cada segundo, más brilla. La energía que un aparato convierte cada segundo es su potencia, ', PP, ', la misma de Trabajo y energía: se mide en watts (W), y un watt es un joule por segundo.'],
+        { titulo: 'Brillar es gastar energía', texto: ['Un foco convierte energía eléctrica en luz y calor. Cuanta más energía convierte cada segundo, más brilla. La energía que un aparato convierte cada segundo es su potencia, ', PP, ', la misma que viste con el trabajo y la energía: se mide en watts (W), y un watt es un joule por segundo.'],
           dibujo: dosFocos(6) },
         { titulo: 'La placa de un aparato', texto: ['Cada aparato trae escritos dos números: el voltaje para el que fue hecho y la potencia que consume con ese voltaje. Un foco dice, por ejemplo, 220 V y 100 W; un hervidor, 220 V y 2000 W.'] },
         { titulo: 'Qué mirar al jugar', texto: ['Dos focos están en paralelo con una batería de 12 V: los dos reciben el mismo voltaje. Cambia la resistencia del foco A y mira su corriente, su brillo y su potencia. ¿Brilla más el de más resistencia o el de menos?'] },
@@ -2122,7 +2122,7 @@
         { escena: 'aparatos', aparatos: [{ tipo: 'hervidor', titulo: 'hervidor', placa: ['220 V', '2000 W'], abajo: '3 minutos encendido' }] },
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'Cada coulomb que pasa por el foco A le deja 12 J, y pasan 3 C cada segundo. La potencia es el voltaje por la corriente.', ecuacion: [PP, ' = ', VV, ' · ', II, ' = 12 · 3 = 36 W'] },
+        { estado: { paso: 0 }, texto: 'En el juego, con el foco A de 4 Ω, cada coulomb le deja 12 J y pasan 3 C cada segundo. La potencia es el voltaje por la corriente.', ecuacion: [PP, ' = ', VV, ' · ', II, ' = 12 · 3 = 36 W'] },
         { estado: { paso: 1 }, texto: 'Con la ley de Ohm, la misma potencia se escribe con la resistencia. Con el voltaje fijo, como en paralelo, a menos resistencia, más potencia.', ecuacion: [PP, ' = ', cuad(II), ' · ', RR, ' = 3² · 4 = 36 W', SEP, PP, ' = ', frac(cuad(VV), RR), ' = ', frac('144', '4'), ' = 36 W'] },
         { estado: { paso: 2 }, texto: 'De la placa de cada foco sale su resistencia: el voltaje al cuadrado entre la potencia. El de 25 W tiene cuatro veces la del de 100 W.', ecuacion: [frac('220²', '25'), ' = 1936 Ω', SEP, frac('220²', '100'), ' = 484 Ω'] },
         { estado: { paso: 3 }, texto: 'En serie, la corriente es una sola: los 220 V entre la suma de las dos resistencias, que da un onceavo de ampere.', ecuacion: [II, ' = ', frac('220', '1936 + 484'), ' = ', frac('220', '2420'), ' = ', frac('1', '11'), ' A'] },
@@ -2156,7 +2156,7 @@
         ],
         porque: 'En 30 días funciona 60 horas: 1,5 · 60 = 90 kWh. A S/ 0,80 cada uno, 90 · 0,80 = 72 soles.',
       },
-      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B). Precio aproximado, sin comprobar el vigente; S/ 0,80 es un supuesto.',
+      fuente: 'Osinergmin, pliegos tarifarios de la tarifa residencial BT5B, en soles por kWh (precio aproximado).',
     },
     resuelve: {
       pieza: 'fis-electrico',

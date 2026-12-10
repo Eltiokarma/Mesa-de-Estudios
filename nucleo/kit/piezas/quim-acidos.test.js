@@ -40,6 +40,9 @@ test('cada texto de una etiqueta o de la pantalla cabe en su marco, con 2 de air
     for (const t of g.dentro) {
       const [x0, y0, x1, y1] = t.marco;
       assert.ok(t.x0 >= x0 + 2 && t.x1 <= x1 - 2 && t.y0 >= y0 + 1 && t.y1 <= y1 - 1, `«${t.txt}» no cabe en su etiqueta (${Math.round(t.x1 - t.x0)} de ${x1 - x0})`);
+      // Auditoría (10 dic): «0,001 mol/L» tocaba el borde de la etiqueta en el navegador; el ancho estimado se queda
+      // corto en un 10 %, así que se pide ese margen más 2 de aire por lado.
+      assert.ok((t.x1 - t.x0) * 1.1 <= x1 - x0 - 4, `«${t.txt}» queda justo en su etiqueta (${Math.round(t.x1 - t.x0)} de ${x1 - x0})`);
     }
     for (let i = 0; i < g.dentro.length; i++) for (let j = i + 1; j < g.dentro.length; j++) assert.ok(!solapan(g.dentro[i], g.dentro[j]), `«${g.dentro[i].txt}» pisa «${g.dentro[j].txt}»`);
   }

@@ -109,7 +109,7 @@
 
   // ---------- Idea 2: escala y ángulo ----------
   function tSector(rng) {
-    const T = rng.elegir([120, 180, 240, 360, 480, 600, 720]), g = rng.elegir([30, 45, 60, 72, 90, 120, 135, 150]), x = T * g / 360;
+    const T = rng.elegir([120, 180, 240, 480, 600, 720]), g = rng.elegir([30, 45, 60, 72, 90, 120, 135, 150]), x = T * g / 360;
     if (!entero(x)) return null;
     return cerrar(rng, { datos: { tipo: 'sector', T, g }, correcta: x, unidad: 'alumnos',
       errores: [h('T05', T * g / 100, `${g}° no es ${g} de cada 100: el círculo entero mide 360°.`), h('T03', entero(g / 3.6 * 10) ? g / 3.6 : NaN, `${g} ÷ 360 × 100 = ${num(g / 3.6)} es el porcentaje del círculo que ocupa el sector, no la cantidad de alumnos: falta aplicarlo al total.`), h('T03', g, `${g} es el ángulo, en grados, no la cantidad de alumnos.`), h('T01', T - x, 'Ese es el resto del círculo: los que no eligieron fútbol.'), h('T05', T * g / 180, 'Comparaste con 180°, media vuelta: el total es el círculo entero.')],
@@ -142,7 +142,7 @@
     if (!entero(x)) return null;
     return cerrar(rng, { datos: { tipo: 'parte', T, p }, correcta: x, unidad: 'sacos',
       errores: [h('T08', T - p, `${p} % no es ${p} sacos: es ${p} de cada 100 del total.`), h('T03', p, `${p} es el porcentaje, no la cantidad.`), h('T01', T - x, `Ese es el resto: el ${100 - p} % que no es papa.`), h('T08', T / p * 10, 'El porcentaje multiplica a la base y se divide entre 100.')],
-      enunciado: [`Una chacra de Ilave cosechó ${T} sacos. En el gráfico de sectores de la cosecha, el sector de papa dice ${p} %.`],
+      enunciado: [`Una chacra de Acora cosechó ${T} sacos. En el gráfico de sectores de la cosecha, el sector de papa dice ${p} %.`],
       pregunta: ['¿Cuántos sacos fueron de papa?'],
       solucion: [[`La base del porcentaje es el total: ${p} × ${T} ÷ 100 = ${x}.`]] });
   }

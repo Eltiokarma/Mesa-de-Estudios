@@ -214,11 +214,11 @@
         { texto: `La fila «${fa}» suma ${M}: sin esa casilla, queda la de «${cb}».`, ecuacion: [I(M), ' − ', O(m00), ' = ', F(v)] }],
       valor: v, txt: num, unidad: ctx.unidad,
       errores: [
-        h('sin-separar', M - L, 'T01', `Restaste ${M} − ${L} = ${M - L}. Pero los ${L} de «${ca}» no son todos de «${fa}»: ${hh} son de «${fb}».`, `resta toda la columna «${ca}»`),
+        h('sin-separar', M - L, 'T01', `Restaste ${M} − ${L} = ${M - L}. Pero los ${L} de «${ca}» no son todos de «${fa}»: ${hh} son de «${fb}».`, `es ${M} − ${L}: resta toda la columna «${ca}»`),
         h('intermedio', m00, 'T20', `Bien: ${L} − ${hh} = ${m00} es la casilla de «${fa}» en «${ca}». Pero se pide la de «${cb}»: falta restarla del total de la fila.`, `es la casilla de «${ca}»`),
         h('otra-fila', N - M - hh, 'T01', `Ese número es la casilla de «${fb}» en «${cb}». La pregunta es por la fila «${fa}».`, `es la casilla de la fila «${fb}»`),
-        h('resta-vecina', M - hh, 'T01', `Restaste ${M} − ${hh} = ${M - hh}. Pero ${hh} está en la fila «${fb}»: a la fila «${fa}» se le quita su propia casilla de «${ca}».`, 'resta una casilla de la otra fila'),
-        h('total-columna', N - L, 'T20', `Bien: ${N} − ${L} = ${N - L} es el total de «${cb}». Pero ahí están las dos filas; se pide solo «${fa}».`, `es el total de la columna «${cb}»`),
+        h('resta-vecina', M - hh, 'T01', `Restaste ${M} − ${hh} = ${M - hh}. Pero ${hh} está en la fila «${fb}»: a la fila «${fa}» se le quita su propia casilla de «${ca}».`, `es ${M} − ${hh}: a la fila «${fa}» le quita una casilla de la fila «${fb}»`),
+        h('total-columna', N - L, 'T20', `Bien: ${N} − ${L} = ${N - L} es el total de «${cb}». Pero ahí están las dos filas; se pide solo «${fa}».`, `es ${N} − ${L}, el total de la columna «${cb}»`),
       ],
       pide: `Piden la casilla de la fila «${fa}» y la columna «${cb}» de una tabla que hay que armar con el enunciado.`,
       tengo: `El total general, ${N}; el total de la fila «${fa}», ${M}; el de la columna «${ca}», ${L}, y una casilla, ${hh}.`,
@@ -367,11 +367,11 @@
   const D2_SEC = 'Parte de un sector = total × ángulo del sector ÷ 360°.';
   const D2_CIR = 'Los ángulos de todos los sectores suman 360°.';
   const D2_BAR = 'El valor de una barra se lee en la escala del eje, a la altura de su techo.';
-  const D2_VEC = 'Cuántas veces cabe un valor en otro: el otro dividido entre el primero.';
+  const D2_VEC = 'Cuántas veces cabe un valor en otro: se divide el otro entre el que cabe.';
   const sect = (titulo, total, partes, nota) => Object.assign({ escena: 'sectores', soporte: 'afiche', titulo, partes }, total ? { total } : {}, nota !== undefined ? { nota } : {});
   const CS2 = [
     { id: 'deporte', titulo: 'Deporte favorito', uni: 'alumnos', intro: T => `Una encuesta preguntó a ${T} alumnos por su deporte favorito.`, partes: [['Fútbol', 'eligieron fútbol'], ['Vóley', 'eligieron vóley'], ['Básquet', 'eligieron básquet'], ['Otros', 'eligieron otro deporte']] },
-    { id: 'cosecha', titulo: 'Cosecha de la chacra', uni: 'sacos', intro: T => `Una chacra de Ilave cosechó ${T} sacos entre varios cultivos.`, partes: [['Papa', 'fueron de papa'], ['Oca', 'fueron de oca'], ['Olluco', 'fueron de olluco'], ['Habas', 'fueron de habas']] },
+    { id: 'cosecha', titulo: 'Cosecha de la chacra', uni: 'sacos', intro: T => `Una chacra de Acora cosechó ${T} sacos entre varios cultivos.`, partes: [['Papa', 'fueron de papa'], ['Oca', 'fueron de oca'], ['Olluco', 'fueron de olluco'], ['Habas', 'fueron de habas']] },
     { id: 'libros', titulo: 'Libros de la biblioteca', uni: 'libros', intro: T => `La biblioteca del colegio tiene ${T} libros.`, partes: [['Cuentos', 'son de cuentos'], ['Ciencia', 'son de ciencia'], ['Historia', 'son de historia'], ['Poesía', 'son de poesía']] },
     { id: 'llegada', titulo: 'Cómo llegan al colegio', uni: 'alumnos', intro: T => `Se preguntó a ${T} alumnos cómo llegan al colegio.`, partes: [['A pie', 'llegan a pie'], ['Combi', 'llegan en combi'], ['Bici', 'llegan en bicicleta'], ['Moto', 'llegan en mototaxi']] },
   ];
@@ -489,7 +489,7 @@
   const ANG2 = [[150, 90, 120], [120, 90, 60, 90], [144, 72, 90, 54], [135, 90, 45, 90], [90, 120, 150], [72, 108, 120, 60], [160, 80, 120], [100, 140, 120]];
   function azar2(r, tipo, cual) {
     if (tipo === 'sector') {
-      const ctx = r.elegir(cual === 'ahora' ? CS2.slice(0, 2) : CS2.slice(2)), gs = r.elegir(ANG2), T = r.elegir([120, 180, 240, 360, 480, 600, 720]);
+      const ctx = r.elegir(cual === 'ahora' ? CS2.slice(0, 2) : CS2.slice(2)), gs = r.elegir(ANG2), T = r.elegir([120, 180, 240, 480, 600, 720]); // sin 360: la parte saldría igual al ángulo (lector, 10 dic)
       return tSector({ ctx, T, gs, k: r.ent(0, gs.length - 1), inv: r() < 0.4 });
     }
     if (tipo === 'barras') {
@@ -637,7 +637,7 @@
     const { ctx, T, ps, k } = o, p = ps[k], v = T * p / 100, [n, q] = ctx.partes[k], k2 = (k + 1) % ps.length;
     if (!entero(v)) return null;
     return { clave: `parte|${ctx.id}|${T}|${ps}|${k}`,
-      enunciado: `${ctx.intro(num(T))} El gráfico da el porcentaje de cada sector. ¿Cuántos ${ctx.uni} ${q}?`,
+      enunciado: `${ctx.intro(num(T)).replace('biblioteca del colegio', 'biblioteca municipal')} El gráfico da el porcentaje de cada sector. ¿Cuántos ${ctx.uni} ${q}?`,
       datos: [D3_PAR, 'La base de cada porcentaje del gráfico es el total.'],
       figura: fig(sect(ctx.titulo, `Total: ${num(T)} ${ctx.uni}`, ps.map((x, i) => ({ n: ctx.partes[i][0], g: 3.6 * x, rot: pct(x) })))),
       pasos: [{ texto: `El ${pct(p)} del sector «${n}» tiene por base el total, ${num(T)}.`, ecuacion: [`${p} × `, I(num(T)), ' ÷ 100 = ', F(num(v))] }],
@@ -770,7 +770,7 @@
     return tDeEllos({ ctx: r.elegir(cual === 'ahora' ? CC3.slice(0, 2) : CC3.slice(2)), N: r.elegir([400, 500, 800, 1000, 1200, 2000]), p: 5 * r.ent(6, 16), q: 5 * r.ent(2, 12) });
   }
   const TIPOS3 = ['parte', 'juntar', 'deellos'];
-  const tablaJ3 = v => { const x = 40 * v.a / 100, y = 20 * v.b / 100; return { escena: 'tabla', soporte: 'cuaderno', titulo: 'Simulacro: aprobados', columnas: ['Alumnos', 'Aprobó', 'Son'], filas: ['Aula 1', 'Aula 2'], celdas: [[{ t: '40', papel: 'factor' }, { t: pct(v.a), papel: 'dato' }, num(x)], [{ t: '20', papel: 'factor' }, { t: pct(v.b), papel: 'dato' }, num(y)]], nota: `Aprobados en total: ${num(x + y)}` }; };
+  const tablaJ3 = v => { const x = 40 * v.a / 100, y = 20 * v.b / 100; return { escena: 'tabla', soporte: 'cuaderno', titulo: 'Simulacro: aprobados', columnas: ['Alumnos', 'Aprobó', 'Son'], filas: ['Aula 1', 'Aula 2'], celdas: [[{ t: '40', papel: 'factor' }, pct(v.a), { t: num(x), papel: 'dato' }], [{ t: '20', papel: 'factor' }, pct(v.b), { t: num(y), papel: 'dato' }]], nota: `Aprobados en total: ${num(x + y)}` }; };
   const tablaP3 = corte => ({ escena: 'tabla', soporte: 'cuaderno', titulo: 'Simulacro: aprobados', columnas: ['Alumnos', 'Aprobó', 'Son'], filas: ['Aula 1', 'Aula 2', 'Todos'], total: true,
     celdas: [[{ t: '40', papel: 'factor' }, '50 %', corte ? { t: '20', papel: 'dato', desde: 1 } : ''], [{ t: '10', papel: 'factor' }, '100 %', corte ? { t: '10', papel: 'dato', desde: 1 } : ''],
       [{ t: '50', papel: 'factor' }, corte ? [{ t: '?', resalto: true, hasta: 2 }, { t: '60 %', papel: 'seguro', resalto: true, desde: 3 }] : { t: '?', resalto: true }, corte ? { t: '30', papel: 'dato', desde: 2 } : '']] });
@@ -786,8 +786,9 @@
     lee: {
       tarjetas: [
         { titulo: 'Dos aulas, dos tamaños', texto: 'Un profesor anota cuántos alumnos aprobaron el simulacro en sus dos aulas. Las aulas no son iguales: en una hay 40 alumnos y en la otra, 20.',
-          pieza: PZ, dibujo: fig({ escena: 'tabla', soporte: 'cuaderno', titulo: 'Simulacro: aprobados', columnas: ['Alumnos', 'Aprobó'], filas: ['Aula 1', 'Aula 2'], celdas: [[{ t: '40', papel: 'factor' }, { t: '50 %', papel: 'dato' }], [{ t: '20', papel: 'factor' }, { t: '50 %', papel: 'dato' }]] }) },
+          pieza: PZ, dibujo: fig({ escena: 'tabla', soporte: 'cuaderno', titulo: 'Simulacro: aprobados', columnas: ['Alumnos', 'Aprobó'], filas: ['Aula 1', 'Aula 2'], celdas: [[{ t: '40', papel: 'factor' }, '50 %'], [{ t: '20', papel: 'factor' }, '50 %']] }) },
         { titulo: 'El porcentaje y su base', texto: 'Un porcentaje dice cuántos de cada 100. Siempre es porcentaje de algo: ese algo, el total del que se toma la parte, es la base del porcentaje. Aquí, la base de cada aula son sus alumnos.' },
+        { titulo: 'La base puede cambiar', texto: 'En «el 30 % de ellos», la base es el grupo del que se acaba de hablar, no el total. Y en un aumento, la base es la cantidad de antes: «subió 10 %» quiere decir el 10 % de lo que había.' },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia el porcentaje de aprobados de cada aula y mira cuántos alumnos son en cada una.' },
       ],
     },
@@ -801,15 +802,15 @@
       },
       voz: 'Mira de cuántos alumnos es cada porcentaje.',
       leyenda: [
-        { s: O('50 %'), t: 'el porcentaje de aprobados (naranja)' },
+        { s: O('20'), t: 'los aprobados de un aula: la parte (naranja)' },
         { s: I('40'), t: 'su base: los alumnos del aula (turquesa)' },
       ],
       controles: [
-        { id: 'a', etiqueta: 'Aprobó en el aula 1', min: 0, max: 100, paso: 5, inicio: 50, unidad: '%', decimales: 0, color: 'c-o' },
-        { id: 'b', etiqueta: 'Aprobó en el aula 2', min: 0, max: 100, paso: 5, inicio: 50, unidad: '%', decimales: 0, color: 'c-o' },
+        { id: 'a', etiqueta: 'Aprobó en el aula 1', min: 0, max: 100, paso: 5, inicio: 50, unidad: '%', decimales: 0 },
+        { id: 'b', etiqueta: 'Aprobó en el aula 2', min: 0, max: 100, paso: 5, inicio: 50, unidad: '%', decimales: 0 },
       ],
       dibujo: v => fig(tablaJ3(v)),
-      lectura: v => [O(pct(v.a)), ' de ', I('40'), ` son ${num(40 * v.a / 100)}; `, O(pct(v.b)), ' de ', I('20'), ` son ${num(20 * v.b / 100)}`],
+      lectura: v => [`${pct(v.a)} de `, I('40'), ' son ', O(num(40 * v.a / 100)), `; ${pct(v.b)} de `, I('20'), ' son ', O(num(20 * v.b / 100))],
       minimo: 3,
     },
     predice: {
@@ -960,8 +961,8 @@
       enunciado: `En ${ctx.nom}, ${eq} jugó ${J} partidos, ${p === 0 ? 'no perdió ninguno' : `perdió ${p}`} y sumó ${S} puntos. ¿Cuántos partidos ganó?`,
       datos: [D4_PTS, D4_EQ], figura: fig(piz(ctx.tit, ['PJ', 'PG', 'PE', 'PP', 'Pts'], eq, [num(J), Q, '', num(p), num(S)])),
       pasos: [
-        { texto: `${p === 0 ? 'No perdió ninguno: todos' : p === 1 ? 'Sin el partido perdido, quedan' : `Sin los ${p} perdidos, quedan`} los partidos que ganó o empató; cada uno dio al menos 1 punto.`, ecuacion: [`${J} − ${p} = `, I(num(nd))] },
-        { texto: 'Los puntos que pasan de esa cuenta son 2 por cada victoria.', ecuacion: ['(', O(num(S)), ' − ', I(num(nd)), ') ÷ 2 = ', F(num(g))] }],
+        { texto: `${p === 0 ? 'No perdió ninguno: todos' : p === 1 ? 'Sin el partido perdido, quedan' : `Sin los ${p} perdidos, quedan`} los que ganó o empató. Como empates, darían ${nd} ${nd === 1 ? 'punto' : 'puntos'}.`, ecuacion: [`${J} − ${p} = `, I(num(nd))] },
+        { texto: `Tiene ${S}: le sobran ${S - nd}. Cada victoria da 2 puntos más que un empate.`, ecuacion: ['(', O(num(S)), ' − ', I(num(nd)), ') ÷ 2 = ', F(num(g))] }],
       valor: g, txt: num, unidad: 'partidos',
       errores: [
         h('empatados', e, 'T01', `Ese es el número de partidos que empató. Se pregunta por los que ganó.`, 'es el número de partidos empatados'),
@@ -976,7 +977,7 @@
   }
   function azar4(r, tipo, cual) {
     const ctx = r.elegir(cual === 'ahora' ? CT4.slice(0, 2) : CT4.slice(2));
-    if (tipo === 'partidos') return tPartidos({ ctx, n: r.ent(4, 12), v: r() < 0.35 ? 2 : 1 });
+    if (tipo === 'partidos') { const n = r.ent(4, 12), v = r() < 0.35 ? 2 : 1; return n === 6 && v === 1 ? null : tPartidos({ ctx, n, v }); } // 6 equipos a una vuelta: la misión del juego
     // Empates (10 dic): con E par entra la opción «la mitad» (T23), más chica que la correcta; si no, la correcta era casi
     // siempre la menor de las cuatro y se adivinaba sin leer.
     if (tipo === 'empates') { const n = r.ent(4, 8), mx = Math.min(9, n * (n - 1) / 2 - 1); return tEmpates({ ctx, n, E: r() < 0.65 ? 2 * r.ent(1, Math.floor(mx / 2)) : r.ent(1, mx) }); }
@@ -1005,13 +1006,13 @@
     },
     juega: {
       pieza: PZ,
-      consigna: 'Cada punto del cuadro es un partido entre el equipo de su fila y el de su columna.',
+      consigna: 'Cada marca ● del cuadro es un partido entre el equipo de su fila y el de su columna.',
       mision: { texto: 'Arma un torneo que tenga exactamente 15 partidos.', logrado: v => v.n * (v.n - 1) / 2 === 15, bien: ['Con 6 equipos: cada uno tiene 5 rivales, y cada partido se cuenta una sola vez.'] },
-      voz: 'Cuenta los puntos de cada fila.',
+      voz: 'Cuenta las marcas de cada fila.',
       leyenda: [{ s: O('●'), t: 'un partido: fila contra columna (naranja)' }],
       controles: [{ id: 'n', etiqueta: 'Equipos', min: 3, max: 7, paso: 1, inicio: 4, decimales: 0, color: 'c-i' }],
       dibujo: v => fig(cuadroJ4(v.n)),
-      lectura: v => [I(num(v.n)), ` equipos, ${v.n - 1} rivales cada uno: `, O(num(v.n * (v.n - 1) / 2)), ' partidos'],
+      lectura: v => [I(num(v.n)), ` equipos, cada partido con dos: ${v.n} × ${v.n - 1} ÷ 2 = `, O(num(v.n * (v.n - 1) / 2)), ' partidos'],
       minimo: 3,
     },
     predice: {
@@ -1113,7 +1114,7 @@
     return { clave: `casilla|${eqs[0]}|${g}|${f}${c}`,
       enunciado: `La pizarra de un triangular perdió una casilla: ${c === 0 ? 'los goles a favor' : 'los goles en contra'} de ${eqs[f]}. ¿Qué número va ahí?`,
       datos: [D5_GF, D5_SUM], figura: fig(piz5(eqs, celdas)),
-      pasos: [{ texto: `La columna ${otra} está completa y suma ${sumGF}: la columna ${col} tiene que sumar lo mismo. Sus otras dos casillas suman ${sumaOtros}.`, ecuacion: [I(num(sumGF)), ' − ', O(num(sumaOtros)), ' = ', F(num(v))] }],
+      pasos: [{ texto: `La columna ${otra} está completa y suma ${sumGF}: la columna ${col} tiene que sumar lo mismo. Sus otras dos casillas suman ${sumaOtros}.`, ecuacion: [(c === 0 ? I : O)(num(sumGF)), ' − ', (c === 0 ? O : I)(num(sumaOtros)), ' = ', F(num(v))] }],
       valor: v, txt: num, unidad: 'goles',
       errores: [
         h('fila', t[f][1 - c], 'T25', `Copiaste la otra casilla de ${eqs[f]}. Un equipo no tiene por qué anotar lo mismo que recibe: lo que se iguala son las sumas de las dos columnas.`, 'iguala a favor y en contra de un solo equipo'),
@@ -1136,8 +1137,8 @@
       enunciado: `La pizarra resume un triangular. ¿Cuántos goles se anotaron, entre los dos equipos, en el partido de ${Y} contra ${Z}?`,
       datos: [D5_GF, D5_TRI], figura: fig(piz5(eqs, gfgc(t))),
       pasos: [
-        { texto: 'Los goles a favor de los tres equipos son todos los goles del triangular.', ecuacion: [`${t[0][0]} + ${t[1][0]} + ${t[2][0]} = `, I(num(total))] },
-        { texto: `${X} jugó los otros dos partidos: sus goles a favor y en contra, ${t[0][0]} y ${t[0][1]}, son todos los goles de esos partidos.`, ecuacion: [I(num(total)), ' − ', O(num(deX)), ' = ', F(num(v))] }],
+        { texto: 'Los goles a favor de los tres equipos son todos los goles del triangular.', ecuacion: [`${t[0][0]} + ${t[1][0]} + ${t[2][0]} = ${num(total)}`] },
+        { texto: `${X} jugó los otros dos partidos: sus goles a favor y en contra, ${t[0][0]} y ${t[0][1]}, son todos los goles de esos partidos.`, ecuacion: [`${num(total)} − ${num(deX)} = `, F(num(v))] }],
       valor: v, txt: num, unidad: 'goles',
       errores: [
         h('solo-favor', total - t[0][0], 'T24', `Bien el total, ${total}. Pero le quitaste solo los goles a favor de ${X}: en sus partidos también están los ${t[0][1]} que recibió.`, `no quita los goles en contra de ${X}`),
@@ -1194,7 +1195,7 @@
     actividad: 'Cambiar el marcador de un partido del triangular y ver qué casillas se mueven.',
     lee: {
       tarjetas: [
-        { titulo: 'El triangular de fulbito', texto: 'Tres equipos juegan un triangular: cada uno enfrenta una vez a los otros dos, así que hay tres partidos. La pizarra resume los goles de cada equipo.',
+        { titulo: 'El triangular de fulbito', texto: 'Tres equipos juegan un triangular: cada uno enfrenta una vez a los otros dos, así que hay tres partidos. En esta pizarra ya se jugaron dos; falta el de Pumas contra Vicuñas.',
           pieza: PZ, dibujo: fig(piz5(TRIOS5[0], gfgc(tabla5([0, 0, 1, 0, 2, 2])))) },
         { titulo: 'A favor y en contra', texto: 'GF son los goles a favor: los que el equipo anotó en todos sus partidos. GC son los goles en contra: los que recibió.' },
         { titulo: 'El marcador', texto: 'El marcador de un partido dice los goles de cada equipo en ese partido. «Pumas 1 – Cóndores 0» es un gol de Pumas y ninguno de Cóndores.' },
@@ -1348,8 +1349,10 @@
         : { texto: `Cada caso: ${par6(ctx)}. Cumplen el dato ${casoTxt(ctx, c1)}, que responde ${c1[2]}, y ${casoTxt(ctx, c2)}, que responde ${c2[2]}. Hay dos respuestas: no alcanza.` }],
       valor: a.alcanza ? SI(a.resp[0]) : NO, txt: x => x, unidad: '',
       errores: a.alcanza ? [
-        h('todas', 'No alcanza: falta saber cada cantidad', 'T13', 'Es cierto que el dato puede no fijar cada cantidad. Pero no se pregunta por cada una: todos los casos que cumplen el dato dan la misma respuesta.', 'exige saber lo que no se pregunta'),
         h('varias', NO, 'T13', 'Puede haber varios casos, pero lo que cuenta son las respuestas: aquí todos los casos responden lo mismo.', 'confunde varios casos con varias respuestas'),
+        // «copia» (lector en frío, 10 dic): con una sola opción «Sí» con número, la correcta se adivinaba sin probar casos.
+        h('copia', SI(d.n), 'T03', `${d.n} es el número que trae el dato, no la respuesta: falta ver qué responde cada caso que lo cumple.`, 'copia el número del dato'),
+        h('todas', 'No alcanza: falta saber cada cantidad', 'T13', 'Es cierto que el dato puede no fijar cada cantidad. Pero no se pregunta por cada una: todos los casos que cumplen el dato dan la misma respuesta.', 'exige saber lo que no se pregunta'),
         h('otro-valor', SI(otroValor), 'T01', `Ese número es una de las cantidades de un caso, no lo que se pregunta. La pregunta es otra: ${textoPreg(q, ctx)}`, 'responde otra cantidad'),
       ] : [
         h('un-caso', SI(c1[2]), 'T14', `Ese valor sale de un caso que cumple el dato: ${casoTxt(ctx, c1)}. Pero ${casoTxt(ctx, c2)} también lo cumple y responde otra cosa.`, 'toma un caso como si fuera el único'),
@@ -1365,7 +1368,7 @@
     const { ctx, q, d1, d2 } = o, a1 = analiza(ctx, q, [d1]), a2 = analiza(ctx, q, [d2]), a12 = analiza(ctx, q, [d1, d2]);
     if (!a12.casos.length || [a1, a2, a12].some(a => a.casos.length && malo6(q, a))) return null;
     const cat = a1.alcanza && a2.alcanza ? 3 : a1.alcanza ? 0 : a2.alcanza ? 1 : a12.alcanza ? 2 : 4;
-    const juicio = (a, n) => { if (a.alcanza) return `${n}: siempre da ${a.resp[0]}; alcanza.`; const [p, s] = dosCasos(a); return `${n}: ${casoTxt(ctx, p)} da ${p[2]}; ${casoTxt(ctx, s)}, ${s[2]}. No alcanza.`; };
+    const juicio = (a, n) => { if (a.alcanza) return a.casos.length === 1 ? `${n}: solo ${casoTxt(ctx, a.casos[0])} lo cumple, y da ${a.resp[0]}; alcanza.` : `${n}: ${casoTxt(ctx, a.casos[0])} y ${casoTxt(ctx, a.casos[1])} lo cumplen, y los dos dan ${a.resp[0]}; alcanza.`; const [p, s] = dosCasos(a); return `${n}: ${casoTxt(ctx, p)} da ${p[2]}; ${casoTxt(ctx, s)}, ${s[2]}. No alcanza.`; };
     const tres = !a1.alcanza && !a2.alcanza;
     const pasos = [{ texto: `${tres ? 'Casos' : 'Cada caso'}: ${par6(ctx)}. ${juicio(a1, 'I solo')}` }, { texto: juicio(a2, 'II solo') }];
     if (cat === 2 || cat === 4) pasos.push({ texto: juicio(a12, 'Juntos') });
@@ -1377,9 +1380,13 @@
     const sf = k => (k === 0 ? `Elegiste que solo I alcanza. ${porque[0]} ${porque[1]}` : k === 1 ? `Elegiste que solo II alcanza. ${porque[1]} ${porque[0]}`
       : k === 2 ? `Juntos pueden servir, pero antes se prueba cada dato solo. ${porque[0]} ${porque[1]}${cat === 4 ? ` ${porque[2]}` : ''}`
         : k === 3 ? `Para eso cada dato tendría que fijar la respuesta sin el otro. ${porque[0]} ${porque[1]}` : `Parece que faltara algo. ${cat === 2 ? porque[2] : `${porque[0]} ${porque[1]}`}`);
-    const cortos = ['dice que solo I alcanza', 'dice que solo II alcanza', 'junta los datos sin probar cada uno solo', 'dice que cada dato alcanza solo', 'dice que ni juntos alcanzan'];
+    const cortos = ['dice que solo I alcanza', 'dice que solo II alcanza', 'los junta sin probarlos solos', 'dice que cada uno alcanza solo', 'dice que ni juntos alcanzan'];
     const cods = ['T16', 'T16', 'T16', 'T14', 'T13'];
-    return { clave: `dos|${ctx.id}|${q}|${d1.k}${d1.n}|${d2.k}${d2.n}`, cat,
+    // Por qué falla cada alternativa, con lo que salió al probar (lector en frío, 10 dic: «no dicen lo que salió» no explicaba).
+    const motivo = k => (k === 0 ? (a1.alcanza ? 'II también alcanza solo' : 'I solo no alcanza') : k === 1 ? (a2.alcanza ? 'I también alcanza solo' : 'II solo no alcanza')
+      : k === 2 ? (a1.alcanza ? 'I ya alcanza solo' : a2.alcanza ? 'II ya alcanza solo' : 'ni juntos alcanzan') : k === 3 ? (a1.alcanza ? 'II solo no alcanza' : 'I solo no alcanza')
+        : (a1.alcanza ? 'I alcanza solo' : a2.alcanza ? 'II alcanza solo' : 'juntos sí alcanzan'));
+    return { clave: `dos|${ctx.id}|${q}|${d1.k}${d1.n}|${d2.k}${d2.n}`, cat, explica: k => `${cortos[k]}, pero ${motivo(k)}`,
       enunciado: `${ctx.intro}. ${textoPreg(q, ctx)} Hay dos datos: I, sobre ${tema6(d1, ctx)}, y II, sobre ${tema6(d2, ctx)}. ¿Cuáles alcanzan?`,
       datos: [`Dato I: ${textoDato(d1, ctx)}`, `Dato II: ${textoDato(d2, ctx)}`, D6_DEF, D6_ENT],
       figura: fig(tarj(ctx, q, [{ n: 'I', t: textoDato(d1, ctx) }, { n: 'II', t: textoDato(d2, ctx) }])),
@@ -1397,7 +1404,9 @@
     if (!conAlternativas) return e;
     const letra = 'ABCDE'[c.cat];
     e.alternativas = CAT6.slice();
-    e.solucion.push({ texto: ['Las otras alternativas (', ...'ABCDE'.split('').filter(l => l !== letra).flatMap((l, k) => (k ? [', '] : []).concat([{ negrita: l }])), ') no dicen lo que salió al probar cada dato solo y los dos juntos.'] });
+    const otras = [0, 1, 2, 3, 4].filter(k => k !== c.cat);
+    const paso = c.pasos.length >= 3 ? 4 : 2; // de 1 a 4 líneas en el resuelto
+    for (let i = 0; i < otras.length; i += paso) e.solucion.push({ texto: otras.slice(i, i + paso).flatMap((k, j) => (j ? ['; '] : []).concat([{ negrita: 'ABCDE'[k] }, ` ${c.explica(k)}`])).concat('.') });
     e.respuesta = [{ negrita: letra }, ', ', F(c.valor)];
     return e;
   }
@@ -1409,6 +1418,9 @@
     const ctx = r.elegir(cual === 'ahora' ? CT6.slice(0, 2) : CT6.slice(2)), y = r.ent(2, 9), x = r() < 0.4 ? y * r.ent(2, 3) : y + r.ent(1, 8);
     const q = r.elegir(tipo === 'combinada' ? ['suma', 'dif', 'x'] : ['x', 'y', 'suma']), d1 = DATO6(r, ctx, x, y), d2 = DATO6(r, ctx, x, y);
     if (!valido6(d1) || !valido6(d2)) return null;
+    // «Así se resuelve» no usa un dato que ya dice lo que se pregunta («Hay 3 triciclos» para «¿cuántos triciclos?»; lector, 10 dic).
+    const directo = d => (d.k === 'val' && q === 'y') || (d.k === 'suma' && q === 'suma') || (d.k === 'dif' && q === 'dif');
+    if (cual === 'resuelve' && tipo === 'dos' && (directo(d1) || directo(d2))) return null;
     if (tipo === 'una') { const u = tUna({ ctx, q, d: d1 }); return u && (meta === undefined || u.cat === meta) ? u : null; }
     if (d1.k === d2.k) return null;
     const c = tDos({ ctx, q, d1, d2 });
@@ -1451,7 +1463,7 @@
       consigna: 'Los precios son soles enteros. Prueba casos: un precio para el cuaderno y otro para el lapicero.',
       mision: { texto: 'Encuentra el caso que cumple las dos tarjetas a la vez.', logrado: v => J6.I(v.x, v.y) && J6.II(v.x, v.y), bien: ['Con S/ 4 y S/ 2: es el único caso que cumple I y II.'] },
       voz: 'Una marca por cada tarjeta que se cumple.',
-      leyenda: [{ s: 'I, II', t: 'los dos datos, cada uno en su tarjeta' }, { s: I('✓'), t: 'el caso cumple ese dato (turquesa)' }],
+      leyenda: [{ s: 'I, II', t: 'los dos datos, cada uno en su tarjeta' }, { s: I('✓'), t: 'lo cumple (turquesa); ✗: no lo cumple' }],
       controles: [
         { id: 'x', etiqueta: 'Cuaderno (S/)', min: 1, max: 8, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
         { id: 'y', etiqueta: 'Lapicero (S/)', min: 1, max: 8, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
@@ -1463,12 +1475,12 @@
     predice: {
       pregunta: 'Ahora se pregunta cuánto cuestan en total 6 cuadernos y 4 lapiceros, y solo se tiene el dato I. ¿Alcanza ese dato?',
       datos: ['Dato I: 3 cuadernos y 2 lapiceros cuestan S/ 16.', 'Los precios son soles enteros.'],
-      voz: 'Mira qué se pregunta, no qué falta saber.',
+      voz: 'Prueba dos casos que cumplan el dato I.',
       opciones: [
         { id: 'cada-precio', texto: 'No: falta el precio de cada útil', error: 'T13', siFuera: 'Es cierto que con el dato I no se sabe cada precio. Pero no se pregunta eso: se pregunta por una compra que es justo el doble de la del dato.' },
         { id: 'falta-ii', texto: 'No: hace falta otro dato más', error: 'T16', siFuera: 'Otro dato serviría para hallar cada precio. Pero la pregunta es por el total, y ese total sale igual en todos los casos que cumplen I.' },
-        { id: 'c', texto: 'Sí: en todos los casos suman S/ 32', correcta: true },
-        { id: 'un-caso', texto: 'Sí, pero solo si el cuaderno cuesta S/ 4', error: 'T14', siFuera: 'Con S/ 4 y S/ 2 se cumple el dato y sale una respuesta. Pero con S/ 2 y S/ 5 también se cumple: la respuesta no puede depender de un caso.' },
+        { id: 'c', texto: 'Sí: S/ 32 con cualquier caso que cumpla I', correcta: true },
+        { id: 'un-caso', texto: 'Sí: S/ 32, pero solo si el cuaderno cuesta S/ 4', error: 'T14', siFuera: 'Con S/ 4 y S/ 2 se cumple el dato y la compra cuesta S/ 32. Pero con S/ 2 y S/ 5 también se cumple, y la compra también cuesta S/ 32: no depende de ese caso.' },
       ],
       dibujo: fig(tarjP6(false)),
       revelar: fig(tarjP6(true), { corte: 3 }),
@@ -1487,10 +1499,10 @@
       ],
     },
     regla: {
-      texto: 'Un dato alcanza si con él la pregunta tiene una sola respuesta, aunque otras cantidades queden sin saberse. Si dos casos compatibles dan respuestas distintas, no alcanza. Con dos datos, I y II, se prueba cada uno solo; si ninguno alcanza, se prueban juntos. Un dato redundante repite a otro y no agrega nada.',
+      texto: 'Un dato alcanza si con él la pregunta tiene una sola respuesta, aunque otras cantidades queden sin saberse. Si dos casos compatibles dan respuestas distintas, no alcanza. Con dos datos, primero se prueba cada uno por su cuenta, sin mirar el otro; si ninguno alcanza así, se prueban juntos. Un dato redundante repite a otro y no agrega nada.',
       ecuacion: ['el dato alcanza: todos sus casos compatibles dan ', F('una sola respuesta')],
       dibujo: fig({ escena: 'tarjetas', soporte: 'cuaderno', pregunta: '¿Cuánto cuesta un cuaderno?', infos: [{ n: 'I', t: J6_I }, { n: 'II', t: J6_II }], nota: { t: 'Solos no alcanzan; juntos: S/ 4', papel: 'seguro' } }),
-      condicion: 'hay al menos un caso compatible con los datos, y cada dato se prueba sin usar el otro.',
+      condicion: 'hay al menos un caso que cumple los datos que se prueban.',
       voz: 'No preguntes qué falta: pregunta cuántas respuestas quedan.',
     },
     // En el mundo: el epicentro de un sismo se ubica con las distancias a tres estaciones (USGS; IGP).
@@ -1501,18 +1513,20 @@
         'Cada estación nueva traza su propio círculo, y el epicentro tiene que estar en todos a la vez. Por eso se usan al menos tres estaciones: con tres queda un solo punto, el único en el que se cruzan los tres círculos.',
       ],
       pregunta: {
-        texto: 'Dos estaciones ya dieron su distancia al sismo. ¿Alcanzan esos dos datos para decir dónde fue el epicentro?',
+        texto: 'Dos estaciones ya dieron su distancia al sismo, y sus dos círculos se cortan. ¿Cuántos lugares posibles quedan para el epicentro?',
         opciones: [
-          { id: 'c', texto: 'No: aún quedan dos lugares posibles', correcta: true },
-          { id: 'si', texto: 'Sí: dos distancias fijan un punto', error: 'T17', siFuera: 'Dos datos para un lugar parecen suficientes. Pero dos círculos se cruzan en dos puntos: mientras queden dos respuestas, los datos no alcanzan.' },
-          { id: 'cualquiera', texto: 'No: pudo ser en cualquier lugar del mapa', error: 'T13', siFuera: 'Eso pasaría sin ninguna estación. Cada distancia descarta casi todo el mapa: con dos, solo quedan los dos cruces de los círculos.' },
+          { id: 'c', texto: 'Dos: los cruces de los dos círculos', correcta: true },
+          { id: 'si', texto: 'Uno: ya se sabe dónde fue', error: 'T17', siFuera: 'Dos datos para un lugar parecen suficientes. Pero dos círculos que se cortan se cruzan en dos puntos: mientras queden dos respuestas, los datos no alcanzan.' },
+          { id: 'cualquiera', texto: 'Todo un círculo, como con una estación', error: 'T13', siFuera: 'Eso pasa con una sola estación. La segunda descarta casi todo ese círculo: solo quedan los puntos donde los dos círculos se cruzan.' },
         ],
         porque: 'Un dato alcanza cuando deja una sola respuesta. Dos distancias dejan dos puntos posibles, y la tercera estación descarta uno de ellos.',
       },
       fuente: 'USGS, «How do seismologists locate an earthquake?»: el epicentro se ubica con las distancias a tres estaciones.',
     },
     ejemplos: null,
-    resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'resuelve', meta6(s)))); } },
+    // «Así se resuelve» de dos datos muestra siempre el caso que pide juntarlos: con I o II solo, el dato decía la respuesta
+    // tal cual («Hay 3 triciclos»; lector en frío, 10 dic).
+    resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'resuelve', s % 3 === 1 ? 2 : meta6(s)))); } },
     // Ahora tú (semilla % 3): 0 un solo dato · 1 dos datos, pregunta por una cantidad · 2 dos datos de examen (cada uno
     // alcanza, ninguno alcanza, o la pregunta es por una suma o una diferencia).
     ahoraTu: { pieza: PZ, voz: 'Prueba cada dato solo, con casos.', generar(s) { const r = azar(s); return ahoraDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'ahora', meta6(s)))); } },
@@ -1529,7 +1543,7 @@
     ej6(1, 'El doble, sin más', tUna({ ctx: CT6[2], q: 'y', d: s6('mult', 2) })),
     ej6(2, 'Total y diferencia', tDos({ ctx: CT6[0], q: 'x', d1: s6('suma', 11), d2: s6('dif', 3) })),
     ej6(2, 'Patas y cuyes', tDos({ ctx: CT6[1], q: 'x', d1: s6('lin', 36), d2: s6('val', 5) })),
-    ej6(2, 'El dato que ya responde', tDos({ ctx: CT6[3], q: 'y', d1: s6('val', 6), d2: s6('dif', 2) })),
+    ej6(2, 'El total, duplicado', tDos({ ctx: CT6[3], q: 'suma', d1: s6('dbl', 20), d2: s6('dif', 2) })),
     ej6(2, 'El total y los triciclos', tDos({ ctx: CT6[3], q: 'y', d1: s6('suma', 10), d2: s6('val', 3) })),
     ej6(2, 'Monedas de la alcancía', tDos({ ctx: CT6[2], q: 'y', d1: s6('suma', 10), d2: s6('lin', 38) })),
     ej6(3, 'Cuántos más, de examen', tDos({ ctx: CT6[0], q: 'dif', d1: s6('dif', 3), d2: s6('suma', 13) }), true),

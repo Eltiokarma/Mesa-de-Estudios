@@ -59,9 +59,9 @@
       const cx = cs[i];
       s += `<path d="M${cx - 12} 52V62Q${cx - 46} 66 ${cx - 46} 82V140Q${cx - 46} 146 ${cx - 40} 146H${cx + 40}Q${cx + 46} 146 ${cx + 46} 140V82Q${cx + 46} 66 ${cx + 12} 62V52Z" fill="currentColor" fill-opacity="0.07" ${tinta(2)}/>`;
       s += `<rect x="${cx - 15}" y="40" width="30" height="12" rx="3" fill="currentColor" fill-opacity="0.4" ${tinta(1.4)}/>`;
-      s += `<rect x="${cx - 42}" y="84" width="84" height="${e.s ? 48 : 30}" rx="3" fill="var(--card)" ${tinta(1.2)}/>`;
+      s += `<rect x="${cx - 44}" y="84" width="88" height="${e.s ? 48 : 30}" rx="3" fill="var(--card)" ${tinta(1.2)}/>`;
       s += rot(cx, e.s ? 104 : 105, e.t, { ancla: 'middle', tam: 14, peso: 700 });
-      if (e.s) s += rot(cx, 124, e.s, { ancla: 'middle', tam: 14 });
+      if (e.s) s += rot(cx, 124, e.s, { ancla: 'middle', tam: 13 });
     });
     return s + mesa(Math.max(8, cs[0] - 60), Math.min(312, cs[cs.length - 1] + 60));
   }
@@ -92,9 +92,9 @@
     if (d.objeto !== 'frascos') return [];
     const et = etiquetasDe(d), cs = CENTROS[et.length], out = [];
     et.forEach((e, i) => {
-      const marco = [cs[i] - 42, 84, cs[i] + 42, e.s ? 132 : 114];
+      const marco = [cs[i] - 44, 84, cs[i] + 44, e.s ? 132 : 114];
       out.push(Object.assign(cajaTexto(e.t, cs[i], e.s ? 104 : 105, 14, 700), { marco }));
-      if (e.s) out.push(Object.assign(cajaTexto(e.s, cs[i], 124, 14, 400), { marco }));
+      if (e.s) out.push(Object.assign(cajaTexto(e.s, cs[i], 124, 13, 400), { marco }));
     });
     return out;
   }

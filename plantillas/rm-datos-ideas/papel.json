@@ -16,7 +16,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Una chacra de Ilave cosechó 160 sacos. En el gráfico de sectores de la cosecha, el sector de papa dice 40 %. ¿Cuántos sacos fueron de papa? Datos: Parte = porcentaje × base ÷ 100. Alternativas: A) 96   B) 64   C) 40   D) 120",
+      "enunciado": "Una chacra de Acora cosechó 160 sacos. En el gráfico de sectores de la cosecha, el sector de papa dice 40 %. ¿Cuántos sacos fueron de papa? Datos: Parte = porcentaje × base ÷ 100. Alternativas: A) 96   B) 64   C) 40   D) 120",
       "respuesta": "B) 64",
       "pasos": [
         "La base del porcentaje es el total: 40 × 160 ÷ 100 = 64.",

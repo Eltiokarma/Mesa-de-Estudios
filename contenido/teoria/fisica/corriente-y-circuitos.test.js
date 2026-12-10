@@ -280,3 +280,17 @@ test('auditoría: «Ahora tú» con «unos» queda a menos del 2 % de su valor, 
     for (const o of c.opciones) if (/^unos /.test(o.texto)) assert.ok(cerca(numero(o.texto), o.valor, 0.02), `${id} semilla ${sm}: «${o.texto}» por ${o.valor}`);
   }
 });
+
+// Lector en frío, ronda 1 (10 dic).
+test('lector: 12 V es una batería de bloque, la pila al revés se señala, la pila del esquema lleva +, y la regla dice sus letras', () => {
+  const txt = JSON.stringify(def.ideas.map(i => [i.lee, i.juega && i.juega.dibujo && i.juega.dibujo({ n: 2, V: 12, RA: 6, R2: 4, R3: 4 }), i.predice.dibujo, i.regla.dibujo]));
+  assert.ok(!/"tipo":"bateria","n":2/.test(txt), 'ninguna batería de 12 V con dos pilas de linterna');
+  assert.match(P.dibujar(idea('kirchhoff').predice.dibujo.datos), /al revés/);
+  assert.match(P.dibujar(idea('kirchhoff').regla.dibujo.datos), />\+</);
+  assert.match(P.dibujar(idea('kirchhoff').regla.dibujo.datos), /0,6 A/);
+  assert.match(plano(idea('no-se-gasta').regla.texto), /densidad de corriente.*área del corte.*electrones libres.*rapidez de deriva/);
+  assert.match(plano(idea('ohm-resistividad').regla.texto), /resistividad ρ.*R₀.*coeficiente de temperatura.*ΔT/);
+  const todo = JSON.stringify(def.ideas.map(i => [i.lee, i.mira, i.regla, i.ejemplos.map(e => e.datos)]));
+  assert.ok(!/(de|en) (Electrostática|Trabajo y energía|Temperatura y calor)/.test(todo), 'nombres de unidades con mayúscula');
+  assert.ok(!/en las dos'/.test(todo) && !/en las dos"/.test(todo));
+});
