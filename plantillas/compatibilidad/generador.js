@@ -84,7 +84,7 @@
     return { idea, id, pide, nombre, lugar, de, oraciones, bien, porque, malas: malas.map(([f, t, por]) => ({ f, t, por, cod: FAM[f].cod })) };
   }
 
-  // ---------------- El banco: dos textos por idea (ninguno de la teoría) ----------------
+  // ---------------- El banco: tres textos por idea (ninguno de la teoría) ----------------
   const BANCO = {
     'cuatro-casillas': [
       R('cuatro-casillas', 'botica', 'i', 'Horario de la botica', 'Puerta de la botica de Ilave', 'la boticaria', [
@@ -102,6 +102,14 @@
         ['neg', 'Al gimnasio no hace falta ir con zapatillas.', 'la oración 3 pide entrar con zapatillas limpias.'],
         ['ext', 'El gimnasio municipal tiene máquinas nuevas.', 'el cartel no dice qué máquinas hay.'],
         ['mun', 'Los gimnasios se llenan en enero.', 'eso pasa en muchos gimnasios, y el cartel no lo dice.'],
+      ]),
+      R('cuatro-casillas', 'ludoteca', 'c', 'Ludoteca del barrio', 'Puerta de la ludoteca de Juliaca', 'la encargada', [
+        'La ludoteca abre de 3 a 6 de la tarde.', 'Los juegos de mesa no salen de la sala.', 'Cada niño guarda lo que usó.'],
+      'Los juegos de mesa se usan solo dentro de la sala.', 'no salen de la sala: se usan adentro. Es la oración 2, con otras palabras.', [
+        ['cho', 'La ludoteca abre de 3 a 8 de la tarde.', 'la oración 1 dice de 3 a 6.'],
+        ['neg', 'Los niños no tienen que guardar nada.', 'la oración 3 dice que cada niño guarda lo que usó.'],
+        ['ext', 'La ludoteca recibe juegos donados.', 'la puerta no dice de dónde vienen los juegos.'],
+        ['abs', 'Todos los niños del barrio van a la ludoteca.', 'la puerta no dice cuántos niños van.'],
       ]),
     ],
     'choque-implicito': [
@@ -121,6 +129,14 @@
         ['ext', 'Mario vive cerca de la posta.', 'el mural no dice dónde vive Mario.'],
         ['abs', 'Mario hace guardia todas las noches.', 'el mural solo habla del martes.'],
       ]),
+      R('choque-implicito', 'refuerzo', 'i', 'Clases de refuerzo', 'Mural del colegio de Lampa', 'la subdirección', [
+        'Van a refuerzo solo los alumnos con nota menor que 11 en Matemática.', 'El refuerzo es los sábados a las 9.', 'Óscar sacó 14 en Matemática.'],
+      'A Óscar le toca ir al refuerzo de Matemática.', 'sacó 14, que no es menor que 11, y al refuerzo van solo los de menos de 11: las oraciones 1 y 3 juntas chocan con ella.', [
+        ['lej', 'Óscar queda fuera de la lista de refuerzo.', 'con 14 no tiene menos de 11: las oraciones 1 y 3 la obligan.'],
+        ['dic', 'El refuerzo se dicta un día por semana.', 'los sábados: un día de cada semana. Es la oración 2.'],
+        ['aus', 'El refuerzo lo dicta el profesor Quispe.', 'el mural no dice quién lo dicta.'],
+        ['nen', 'Óscar no sacó menos de 11.', 'sacó 14: es la oración 3.'],
+      ]),
     ],
     alcance: [
       R('alcance', 'kioscos', 'c', 'Kioscos del parque', 'Cartel del parque de Ayaviri', 'la municipalidad', [
@@ -139,6 +155,14 @@
         ['nen', 'Después de las 8 de la noche no sale ninguno.', 'es lo que dice la oración 3.'],
         ['aus', 'El pasaje a Ilave cuesta cinco soles.', 'el cartel no dice cuánto cuesta el pasaje.'],
       ]),
+      R('alcance', 'lectores', 'i', 'Lectores del mes', 'Mural de la biblioteca de Azángaro', 'la bibliotecaria', [
+        'Todos los lectores del mes recibieron un libro.', 'No todos son escolares.', 'Ninguno había ganado antes.'],
+      'Uno de los lectores del mes ya había ganado el año pasado.', 'la oración 3 dice que ninguno había ganado antes.', [
+        ['lej', 'Al menos un lector del mes no es escolar.', '«no todos son escolares» asegura que al menos uno no lo es: la oración 2 la obliga.'],
+        ['dic', 'Cada lector del mes se llevó un libro.', 'es lo que dice la oración 1, con otras palabras.'],
+        ['nen', 'Ningún lector del mes repetía el premio.', 'ninguno había ganado antes: es la oración 3.'],
+        ['aus', 'Los libros de premio eran de cuentos.', 'el mural no dice de qué eran los libros.'],
+      ]),
     ],
     'idea-principal': [
       R('idea-principal', 'pilas', 'ip', 'Pilas usadas', 'Mural del colegio', 'el club de ciencias', [
@@ -156,6 +180,14 @@
         ['nen', 'Sin dormir, el cuerpo no aprovecha para crecer.', 'la oración 2 dice que crece mientras duerme.'],
         ['aus', 'La siesta de la tarde ayuda a estudiar.', 'el folleto no habla de la siesta.'],
         ['lej', 'Quien se acuesta temprano cuida su atención en clase.', 'acostarse temprano es dormir más, y quien duerme poco atiende menos: las oraciones 1 y 4 la respaldan.'],
+      ]),
+      R('idea-principal', 'vereda', 'ip', 'Vereda libre', 'Mural de la junta vecinal de Bellavista', 'la junta vecinal', [
+        'Varios vecinos dejan sus motos sobre la vereda.', 'Las personas mayores tienen que bajar a la pista para pasar.', 'Entendemos que no todos tienen cochera.', 'Aun así, pedimos dejar la vereda libre.'],
+      'Está bien estacionar las motos sobre la vereda.', 'el aviso entero pide lo contrario: dejar la vereda libre para que todos pasen.', [
+        ['adm', 'Hay vecinos que no tienen cochera.', 'eso lo admite la oración 3, y el aviso pide la vereda libre de todos modos.'],
+        ['dic', 'Los mayores terminan caminando por la pista.', 'es la razón de la oración 2, con otras palabras.'],
+        ['aus', 'La junta vecinal pintará la vereda.', 'el aviso no habla de pintar.'],
+        ['nen', 'La vereda no debe usarse para estacionar.', 'es lo que el aviso sostiene, con otras palabras.'],
       ]),
     ],
   };

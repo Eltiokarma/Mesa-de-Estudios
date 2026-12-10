@@ -14,6 +14,7 @@ const CLAVE = {
   canasta: 'se queda sin canasta', guardia: 'mario descansa',
   kioscos: 'al menos un kiosco', colectivos: 'a las 10 de la noche',
   pilas: 'tacho de siempre', dormir: 'no trae problemas',
+  ludoteca: 'solo dentro de la sala', refuerzo: 'le toca ir al refuerzo', lectores: 'ya había ganado', vereda: 'está bien estacionar',
 };
 const items = Object.values(gen.BANCO).flat();
 const limpio = t => t.toLowerCase().replace(/[.,;:«»]/g, '').replace(/\s+/g, ' ');
@@ -85,7 +86,7 @@ test('cada explicación empieza por lo que el alumno hizo bien, y sin «_» ni �
   }
 });
 
-// Fugas de forma, en total (2000 semillas): con ocho textos, cada uno pesa 12 puntos, así que el margen es de 15.
+// Fugas de forma, en total (2000 semillas): con doce textos, cada uno pesa 8 puntos, así que el margen es de 15.
 test('la correcta no se adivina sin leer: la más larga, la más corta, la que más repite el texto, la primera ni la última (azar ± 15 puntos)', () => {
   const VACIAS = new Set('el la los las un una unos unas de del a al en y o que se su sus con por para es no lo le como pero'.split(' '));
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w));

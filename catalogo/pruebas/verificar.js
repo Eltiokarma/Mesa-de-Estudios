@@ -1048,6 +1048,19 @@ const V = {
     return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
   'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
     return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
+  // pln-01 y pln-02 (reserva, 10 dic, etapa 15 de álgebra: «Programación lineal»). La plantilla
+  // programacion-lineal-practica no tiene motor: se rehace aquí, cruzando las rectas de dos en dos y quedándose con los
+  // cruces que cumplen todo. pln-01: vértices de x ≥ 0, y ≥ 0, x + y ≤ s, x ≤ m, y ≤ n. pln-02: mínimo de px + qy con
+  // x ≥ 0, y ≥ n0, x + y ≥ s (región no acotada; con p y q positivos el mínimo está en un vértice).
+  'pln-01': d => { const R = [[1, 0, 0, 1], [0, 1, 0, 1], [1, 1, d.s, -1], [1, 0, d.m, -1], [0, 1, d.n, -1]], ok = P => R.every(([a, b, c, g]) => g * (a * P[0] + b * P[1] - c) >= -1e-9);
+    const todos = []; for (let i = 0; i < 5; i++) for (let k = i + 1; k < 5; k++) { const D = R[i][0] * R[k][1] - R[k][0] * R[i][1]; if (!D) continue;
+      const P = [(R[i][2] * R[k][1] - R[k][2] * R[i][1]) / D, (R[i][0] * R[k][2] - R[k][0] * R[i][2]) / D]; if (!todos.some(Q => Math.abs(Q[0] - P[0]) + Math.abs(Q[1] - P[1]) < 1e-9)) todos.push(P); }
+    const N = todos.filter(ok).length;
+    return { correcta: N, errores: { 'VER-cuenta-un-cruce-de-fuera': N + 1, 'TAL-SIN-ORIGEN-olvida-el-origen': N - 1, 'VER-cuenta-todos-los-cruces': todos.length } }; },
+  'pln-02': d => { if (!(d.p > 0 && d.q > 0)) throw new Error('el ítem supone p y q positivos');
+    const z = P => d.p * P[0] + d.q * P[1], A = [d.s - d.n0, d.n0], B = [0, d.s], min = Math.min(z(A), z(B));
+    for (let x = 0; x <= 30; x += 0.5) for (let y = d.n0; y <= 30; y += 0.5) if (x + y >= d.s && z([x, y]) < min - 1e-9) throw new Error('hay un punto de la región con menos');
+    return { correcta: min, errores: { 'VER-el-otro-vertice': Math.max(z(A), z(B)), 'TAL-ORIGEN-cero-en-el-origen': 0, 'UNA-ignora-una-restriccion': z([0, d.n0]) } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1158,6 +1171,14 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // sim-01 y sim-02: geometria.simetria (etapa 15, reserva). sim-01: el recorrido mínimo de A a B tocando el eje x, por
+  // búsqueda numérica del punto de contacto (sin reflejar). sim-02: los planos de simetría de un prisma recto de base
+  // regular, contados con nucleo/solidos3d.js.
+  'sim-01': d => { const largo = x => Math.hypot(x - d.ax, d.ay) + Math.hypot(d.bx - x, d.by); let lo = Math.min(d.ax, d.bx), hi = Math.max(d.ax, d.bx);
+    for (let i = 0; i < 200; i++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (largo(m1) < largo(m2)) hi = m2; else lo = m1; }
+    return { correcta: Math.round(largo((lo + hi) / 2) * 1e6) / 1e6, errores: { 'GE-SIM-directo-baja': d.ay + Math.abs(d.bx - d.ax) + d.by, 'GE-SIM-directo-suma': Math.abs(d.bx - d.ax) + Math.abs(d.by - d.ay), 'GE-SIM-directo-doble': 2 * Math.abs(d.bx - d.ax) } }; },
+  'sim-02': d => { const S3 = require(path.join(__dirname, '..', '..', 'nucleo', 'solidos3d.js'));
+    return { correcta: S3.planosSimetria(S3.poliedro(`prisma-${d.lados}`)).length, errores: { 'GE-SIM5-sin-horizontal': d.lados, 'GE-SIM-doble': 2 * d.lados, 'GE-SIM5-dos-horizontales': d.lados + 2 } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;

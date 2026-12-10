@@ -456,6 +456,30 @@
     "TAL-EXTERIOR-toma-lo-de-afuera": {
      "respaldo": "hipotesis",
      "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"
+    },
+    "VER-cuenta-un-cruce-de-fuera": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta como vértice un cruce de bordes que no cumple otra restricción"
+    },
+    "TAL-SIN-ORIGEN-olvida-el-origen": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida que el origen también es vértice cuando x ≥ 0 e y ≥ 0 limitan la región"
+    },
+    "VER-cuenta-todos-los-cruces": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta todos los cruces de rectas, estén o no en la región"
+    },
+    "VER-el-otro-vertice": {
+     "respaldo": "hipotesis",
+     "describe": "Toma un vértice sin comparar su valor con el del otro"
+    },
+    "TAL-ORIGEN-cero-en-el-origen": {
+     "respaldo": "hipotesis",
+     "describe": "Da 0 como mínimo, en el origen, aunque el origen no es de la región"
+    },
+    "UNA-ignora-una-restriccion": {
+     "respaldo": "hipotesis",
+     "describe": "Evalúa un punto que cumple una restricción y no las demás"
     }
    },
    "pares": [

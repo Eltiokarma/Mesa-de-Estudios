@@ -65,7 +65,7 @@ function res4(t, tipo) {
   const cual = T => et[tira[T % C]].n;
   if (tipo === 0) return cual(+t.match(/a los (\d+) (?:min|s) de arrancar/)[1]);
   if (tipo === 1) {
-    const m = t.match(/de arrancar (.+) por ([a-zé]+) vez/), k = et.findIndex(e => m[1].includes(e.n)), n = ['', 'primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'].indexOf(m[2]);
+    const m = t.match(/de arrancar (.+) por ([a-zé]+) vez/), k = et.findIndex(e => m[1].includes(e.n) || (!/\d/.test(e.n) && m[1].includes(e.n.slice(0, -1)))), n = ['', 'primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'].indexOf(m[2]);
     let veces = 0;
     for (let T = 0; T < 20 * C; T++) if (tira[T % C] === k && (T === 0 || tira[(T - 1) % C] !== k)) { veces++; if (veces === n) return `${T} ${u}`; }
   }

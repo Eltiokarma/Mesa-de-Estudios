@@ -7,6 +7,27 @@ ninguna tiene `calidad: 2` y nada se integró a `main`.** Todo está en la rama 
 Lo que dice cada sección sale del reporte final de cada constructor. La sesión solo miró las capturas de Juega,
 Predice y La regla de la idea 1 de siete unidades (falta química), en su primera versión. **La suite entera no se corrió.**
 
+## Segundo tramo, cortado a los pocos minutos (léelo primero)
+
+A las 05:45 UTC la coordinadora pidió seguir y los ocho constructores se reanudaron para terminar su lista de
+«Falta». **Todos se cortaron a los pocos minutos por el límite del plan** (HTTP 429), sin mensaje final. Lo que
+alcanzaron a escribir está en el segundo commit WIP y **nadie lo probó**: trátalo como edición a medias. Después del
+corte solo se comprobó que las ocho unidades, `verificar.js` y `avance.js` cargan.
+
+| Archivo cambiado en el segundo tramo | De quién | Qué parece ser (sin confirmar) |
+| --- | --- | --- |
+| `catalogo/pruebas/algebra.json`, `catalogo/pruebas/verificar.js` | álgebra | ítems `pln-01` y `pln-02` y su verificador, empezados |
+| `catalogo/pruebas/geometria.json`, `catalogo/pruebas/verificar.js` | geometría | ítems `sim-01` y `sim-02` rehechos, empezados (los borradores siguen en `docs/etapa15/borradores/`) |
+| `contenido/teoria/fisica/electrostatica.test.js`, `plantillas/fis-electro/generador.test.js` (nuevos) | física | las dos pruebas propias que faltaban; sin correr |
+| `nucleo/kit/piezas/quim-equilibrio.js` y su prueba (nuevos), `contenido/teoria/quimica/equilibrio-quimico.js` | química | la pieza de la primera pantalla, empezada; puede no estar conectada del todo |
+| `contenido/teoria/razonamiento-matematico/frecuencia-de-sucesos.js` y su prueba | RM | retoques; sin correr |
+| `plantillas/compatibilidad/` (generador, prueba, casos) | verbal | el tercer texto por idea de la práctica, empezado |
+| `app/datos/pruebas.json` | — | regenerado por algún agente; volver a correr `npm run catalogo` |
+
+Aritmética y trigonometría no dejaron cambios en el segundo tramo. **Todo lo que dice «Falta» en cada sección de
+abajo sigue pendiente**, salvo que el archivo de esta tabla lo resuelva y pase sus pruebas. Lo primero al retomar:
+`npm run -s catalogo` y correr las pruebas propias de cada unidad y las compartidas, para ver qué quedó roto a medias.
+
 ## Estado por unidad
 
 | Unidad | Ideas | Fase alcanzada | Carga | Validador con calidad 2 simulada | Listo para auditar |
@@ -32,8 +53,8 @@ Predice y La regla de la idea 1 de siete unidades (falta química), en su primer
 4. Las marcas del avance y los prefijos de ítems ya están repartidos y varios ya están escritos: `PLN`, `IDS`, `EST`,
    `SIM`, `EQQ`, `FS`, `CMP`, `ACO`; ítems `pln-`, `ids-`, `est-`, `sim-`, `eqq-`, `fs-`, `aco-` (verbal no tiene prueba
    de curso, así que `cmp-01` y `cmp-02` no se usan).
-5. Las partes fuente y los scripts de verificación de cada constructor estaban en el scratchpad de la sesión y **se
-   perdieron con el contenedor**; lo que vale es lo que está en la rama.
+5. Las partes fuente y los scripts de verificación de cada constructor estaban en el scratchpad de la sesión y no
+   están en la rama (se pierden con el contenedor); lo que vale es lo que está en la rama.
 
 ## Álgebra · `algebra.programacion-lineal`
 

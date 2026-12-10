@@ -208,7 +208,7 @@
       { tipo: 'datos', texto: `Son ${N} ${x.varios} y cada intervalo dura ${t} s.` }, regla,
       { tipo: 'cuentas', texto: `Los intervalos son uno menos que ${art} ${x.varios}.`, ecuacion: [`${N} − 1 = ${N - 1} intervalos`] },
       { tipo: 'cuentas', texto: 'El tiempo es el de todos los intervalos.', ecuacion: [TT, ` = ${N - 1} × ${t} = `, F(`${T} s`)] },
-      { tipo: 'sentido', texto: `Comprobación: ${prim(x)} suena en el segundo 0 y ${ulti(x)}, ${N - 1} intervalos después. No son ${N * t} s, porque antes de ${prim(x)} no hay intervalo.` }];
+      { tipo: 'sentido', texto: `Comprobación: ${prim(x)} suena en el segundo 0 y ${ulti(x)}, ${N - 1} intervalos después. No son ${N * t} s, porque antes ${x.g === 'f' ? 'de la primera' : 'del primero'} no hay intervalo.` }];
     if (c.tipo === 'intervalo') return [
       { tipo: 'pide', texto: 'Piden lo que dura un intervalo.' },
       { tipo: 'datos', texto: `Son ${N} ${x.varios} y pasan ${T} s desde ${prim(x)} hasta ${ulti(x)}.` }, regla,
@@ -807,7 +807,7 @@
     if (c.tipo === 'proxima') return `${x.intro(c.a, c.b)} ${x.ahora} ¿Dentro de cuántos ${x.varios} vuelven a ${x.verbo}?`;
     if (c.tipo === 'hora') return `${x.intro(c.a, c.b)} A las ${c.H}:00 ${x.ver3}. ¿A qué hora vuelven a ${x.verbo}?`;
     if (c.tipo === 'cuantas') return `${x.intro(c.a, c.b)} ${x.ahora} ¿Cuántas veces ${x.ver3} en los próximos ${c.T} ${x.varios}, contando esta y la del final?`;
-    return `${x.tres(c.a, c.b, c.c)} ${x.ahora} ¿Dentro de cuántos ${x.varios} vuelven a ${x.verbo} los tres?`;
+    return `${x.tres(c.a, c.b, c.c)} ${x.ahora} ¿Dentro de cuántos ${x.varios} vuelven a ${x.verbo} ${['combis', 'luces', 'alarmas'].includes(c.ctx) ? 'las' : 'los'} tres?`;
   }
   const datos3 = c => (c.tipo === 'hora' ? [D3_MULT, D3_JUNTOS, D3_HORA] : [D3_MULT, D3_JUNTOS]);
   // La figura: las primeras veces de cada uno, antes de la primera coincidencia, y «…».

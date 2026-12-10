@@ -17,8 +17,9 @@
  * presión naranja (c-o), tiempo y volumen turquesa (c-i, nunca juntos), Kc y Kp violeta (c-f), velocidad violeta (solo
  * en la idea 1, donde no hay K), temperatura carmín (c-h); Q, α, n y ΔH en tinta. Las partículas van en tinta (N lleno,
  * O hueco).
- * Pendiente (10 dic, plazo de la etapa): los objetos de la primera pantalla (pieza quim-equilibrio) no se dibujaron; las
- * tarjetas de Lee usan las cajas de partículas. Los ejemplos salen del banco de «Ahora tú» del motor.
+ * Objetos de la primera pantalla (quim-equilibrio, de prueba): tubo sellado en agua (1), bandeja con tres tubos (2), balón
+ * con llave y jeringa (3), tubo y cuaderno con tabla (4), tanque con manómetro (5) y jeringa sellada (6).
+ * Los ejemplos salen del motor de la práctica; «Ahora tú» salta los casos que ya son un ejemplo de su idea (EJ_VISTOS).
  * Seguridad: el NO₂ es tóxico; todo es de laboratorio y nada invita a prepararlo.
  * Fuentes (no van al alumno): OpenStax, Chemistry 2e, cap. 13; R = 0,082 atm·L/(mol·K).
  */
@@ -63,7 +64,10 @@
   const conv = linea => [].concat(...[].concat(linea).map(x => (typeof x === 'string' ? pintar(x) : x && x.v ? [(COLOR_G[x.v] || col(x.v))(x.t)] : [x])));
   const planoG = linea => [].concat(linea).map(x => (typeof x === 'string' ? x : x.t)).join('');
   function desdeGenerador(tipos, s) {
-    const tipo = tipos[idx(s, tipos.length)], o = MP.construir(tipo, MP.crear(`equilibrio-teoria|${tipo}|${s}`));
+    const tipo = tipos[idx(s, tipos.length)], vistos = EJ_VISTOS[MP.IDEA_DE[tipo]] || new Set();
+    let o = MP.construir(tipo, MP.crear(`equilibrio-teoria|${tipo}|${s}`));
+    // Un caso que ya es un ejemplo resuelto de la idea se salta (hasta 40 intentos; si el banco no da más, se queda).
+    for (let j = 1; j <= 40 && vistos.has(`${planoG(o.enunciado)}|${o.correcta}`); j++) o = MP.construir(tipo, MP.crear(`equilibrio-teoria|${tipo}|${s}|${j}`));
     const ultima = o.solucion[o.solucion.length - 1], antes = o.solucion.slice(0, -1);
     return {
       pregunta: [...conv(o.enunciado), ' ', ...conv(o.pregunta)],
@@ -83,9 +87,11 @@
   }
   // Ejemplos resueltos: 15 por idea, del motor de la práctica (5 por nivel). Los de nivel 3 llevan alternativas A–E; la
   // letra correcta rota (A, B, C, D, E) y el resuelto nombra cada alternativa incorrecta con lo que da su error.
+  const EJ_VISTOS = {};
   const LETRAS = ['A', 'B', 'C', 'D', 'E'], IDEAS_ORDEN = Object.keys(MP.TIPOS_POR_IDEA);
   function ejemplosDe(idea) {
-    const tipos = MP.TIPOS_POR_IDEA[idea], porNivel = { 1: [], 2: [], 3: [] }, E = [];
+    const tipos = MP.TIPOS_POR_IDEA[idea], porNivel = { 1: [], 2: [], 3: [] }, E = [], titulos = {};
+    EJ_VISTOS[idea] = new Set();
     for (const t of tipos) porNivel[MP.NIVEL[t]].push(t);
     for (const nivel of [1, 2, 3]) {
       const vistos = new Set();
@@ -96,7 +102,10 @@
         const clave = `${planoG(o.enunciado)}|${o.correcta}`;
         if (vistos.has(clave)) continue;
         vistos.add(clave);
-        const ej = { nivel, titulo: `${TITULOS[tipo]} ${k + 1}`, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)),
+        EJ_VISTOS[idea].add(clave);
+        const quim = (planoG(o.enunciado).match(/[A-Z][A-Za-z]*[₀-₉][A-Za-z₀-₉]*/g) || []).pop(), base = quim && tipo !== 'afirmacion' ? `${TITULOS[tipo]}: ${quim}` : TITULOS[tipo];
+        titulos[base] = (titulos[base] || 0) + 1;
+        const ej = { nivel, titulo: titulos[base] > 1 ? `${base}, caso ${titulos[base]}` : base, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)),
           solucion: [{ texto: o.solucion.slice(0, -1).map(planoG).join(' '), ecuacion: conv(o.solucion[o.solucion.length - 1]) }], respuesta: conv(o.respuesta) };
         if (nivel === 3) {
           const L = idx(k + IDEAS_ORDEN.indexOf(idea), 4), lista = o.errores.slice(0, 3).map(e => ({ t: e.texto, por: e.explicacion }));
@@ -119,6 +128,7 @@
   const ATOMOS = { N: { estilo: 'lleno', r: 5 }, O: { estilo: 'hueco', r: 4.5 }, Ar: { estilo: 'punto', r: 5 }, Ca: { estilo: 'lleno', r: 6 }, C: { estilo: 'punto', r: 4.5 } };
   const ESPECIES = { NO2: [['N', 0, -1], ['O', -6, 4], ['O', 6, 4]], N2O4: [['N', -3.5, 0], ['N', 3.5, 0], ['O', -8, -5], ['O', -8, 5], ['O', 8, -5], ['O', 8, 5]], Ar: [['Ar', 0, 0]], CO2: [['C', 0, 0], ['O', -8, 0], ['O', 8, 0]] };
   const lupa = (cajas, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: ATOMOS, especies: ESPECIES, alto: 150, separacion: 24, cajas }, extra), estado: {} });
+  const OBJ = (objeto, nombre, extra = {}) => ({ pieza: 'quim-equilibrio', datos: Object.assign({ vista: 'objeto', objeto, nombre }, extra), estado: {} });
   const EJ = d => Kit.piezas.ejes.geometria(d);
   const K0 = MP.KC_HILO, EC = MP.R.n2o4, EQ0 = { N2O4: 0.25, NO2: 0.3 };
   const qDe = (n2o4, no2) => red(MQ.cociente(EC, { N2O4: n2o4, NO2: no2 }));
@@ -159,7 +169,7 @@
     actividad: 'Seguir las concentraciones de un tubo cerrado hasta que dejan de cambiar.',
     lee: { tarjetas: [
       { titulo: 'Un gas pardo en un tubo', texto: 'En el laboratorio, un tubo de vidrio sellado guarda dos gases: N₂O₄, sin color, y NO₂, pardo. El tubo está en agua a 100 °C. Nadie lo abre: el NO₂ es tóxico y aquí solo se mira.',
-        pieza: 'quim-particulas', dibujo: lupa([tubo(3, 4, 'Tubo sellado', 'N₂O₄ y NO₂')]) },
+        pieza: 'quim-equilibrio', dibujo: OBJ('tubo', 'Tubo sellado, en agua a 100 °C') },
       { titulo: 'Ida y vuelta', texto: 'Una molécula de N₂O₄ da dos de NO₂ al romperse, y dos de NO₂ dan una de N₂O₄ al unirse. Una reacción así es reversible y se escribe con dos flechas. La que va hacia la derecha es la reacción directa; la otra, la inversa.', ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g)'] },
       { titulo: 'Qué mirar', texto: ['Entre corchetes va la concentración en mol/L, como en Cinética: ', cc('NO₂'), '. En el juego eliges con qué empieza el tubo y avanzas el tiempo ', t_, '. Mira dónde terminan las dos curvas.'] },
     ] },
@@ -254,7 +264,7 @@
     actividad: 'Probar cuentas con las concentraciones de tres tubos en equilibrio.',
     lee: { tarjetas: [
       { titulo: 'Tres tubos, tres mezclas', texto: 'En una bandeja hay tres tubos sellados con N₂O₄ y NO₂, todos a 100 °C y todos en equilibrio. Se llenaron con cantidades distintas y por eso sus concentraciones no se parecen: el tubo 3 es mucho más oscuro que el tubo 1.',
-        pieza: 'quim-particulas', dibujo: lupa([tubo(1, 2, 'Tubo 1', 'el más claro'), tubo(3, 3, 'Tubo 2', ''), tubo(5, 5, 'Tubo 3', 'el más oscuro')], { alt: 'Tres tubos sellados con mezclas de N₂O₄ y NO₂, cada uno con más gas que el anterior. Las moléculas dibujadas son solo una muestra.' }) },
+        pieza: 'quim-equilibrio', dibujo: OBJ('bandeja', 'Tres tubos en equilibrio') },
       { titulo: 'Algo tienen en común', texto: 'Si los tres están en equilibrio a la misma temperatura, algo debe repetirse en ellos. No son las concentraciones. En el juego pruebas cuatro cuentas hechas con las dos concentraciones de cada tubo.' },
       { titulo: 'Qué mirar', texto: 'La recta muestra el resultado de la cuenta en cada tubo, con un punto por tubo. Busca la cuenta que pone los tres puntos en el mismo lugar.' },
     ] },
@@ -338,8 +348,8 @@
     aprendizaje: 'Q es la cuenta de Kc con lo que hay ahora: si Q es menor que Kc avanza a productos; si es mayor, a reactivos.',
     actividad: 'Añadir o retirar un gas del tubo y ver cómo vuelve al equilibrio.',
     lee: { tarjetas: [
-      { titulo: 'Un tubo con llave', texto: 'Ahora el recipiente tiene una llave: por ella se puede añadir o retirar un poco de N₂O₄ o de NO₂ sin cambiar la temperatura. Justo después, la mezcla ya no está en equilibrio.',
-        pieza: 'quim-particulas', dibujo: lupa([tubo(5, 6, 'En equilibrio', ''), tubo(5, 9, 'Con más NO₂', '¿y ahora?')], { flechas: true, alt: 'El tubo en equilibrio, con 5 N₂O₄ y 6 NO₂, y el mismo tubo después de añadir 3 NO₂.' }) },
+      { titulo: 'Un tubo con llave', texto: 'Ahora el gas está en un balón de vidrio con una llave: por ella se puede añadir o retirar un poco de N₂O₄ o de NO₂ sin cambiar la temperatura. Justo después, la mezcla ya no está en equilibrio.',
+        pieza: 'quim-equilibrio', dibujo: OBJ('llave', 'Balón con llave y jeringa de gas') },
       { titulo: 'La misma cuenta, en otro momento', texto: ['La cuenta de ', Kc, ' se puede hacer en cualquier momento, con las concentraciones que hay. Entonces se llama cociente de reacción y se escribe Q. Aquí la letra Q no es calor.'], ecuacion: ['Q = ', { frac: [{ sup: [cc('NO₂'), '2'] }, cc('N₂O₄')] }] },
       { titulo: 'Qué mirar', texto: ['En la recta, el punto violeta es ', Kc, ' y el otro es Q. Elige un cambio, mira de qué lado cae Q y después espera el nuevo equilibrio.'] },
     ] },
@@ -426,7 +436,7 @@
     actividad: 'Partir una fracción de diez moléculas y contar lo que queda.',
     lee: { tarjetas: [
       { titulo: 'El tubo recién cargado', texto: 'Un tubo se carga solo con N₂O₄ y se sella. Mientras llega al equilibrio, una parte del N₂O₄ se parte en NO₂. Para saber cuánto hay de cada uno al final, se lleva la cuenta en una tabla.',
-        pieza: 'quim-particulas', dibujo: lupa([{ titulo: 'Recién cargado', forma: 'caja', particulas: [{ e: 'N2O4', n: 10 }], rotulo: 'solo N₂O₄' }]) },
+        pieza: 'quim-equilibrio', dibujo: OBJ('cuaderno', 'El tubo y su tabla', { tono: 0.1 }) },
       { titulo: 'Tres filas', texto: 'La tabla tiene una columna por sustancia y tres filas: lo que había al inicio, lo que cambió y lo que hay en el equilibrio. La fila del equilibrio es la del inicio más el cambio.' },
       { titulo: 'La fracción que reacciona', texto: 'La letra griega α, alfa, es el grado de reacción: la fracción del reactivo que llegó a reaccionar. Va de 0 a 1. En el juego la eliges tú; cuenta lo que queda en la segunda caja.' },
     ] },
@@ -510,7 +520,7 @@
     actividad: 'Cambiar la presión del NO₂ de un tanque en equilibrio y leer la del N₂O₄.',
     lee: { tarjetas: [
       { titulo: 'Un tanque con manómetro', texto: 'Un tanque de acero guarda la mezcla de N₂O₄ y NO₂. Su manómetro marca la presión total, en atmósferas. Esa presión la hacen entre los dos gases, cada uno con su parte.',
-        pieza: 'quim-particulas', dibujo: lupa([tanque(2)]) },
+        pieza: 'quim-equilibrio', dibujo: OBJ('tanque', 'Tanque con manómetro') },
       { titulo: 'La parte de cada gas', texto: ['La presión parcial de un gas es la presión que hace él solo dentro de la mezcla. Se escribe con una p y el gas entre paréntesis: ', pp('NO₂'), '. Las presiones parciales suman la presión total.'], ecuacion: [pp('NO₂'), ' + ', pp('N₂O₄'), ' = presión total'] },
       { titulo: 'Qué mirar', texto: 'En el juego, cada molécula dibujada vale 0,5 atm de su gas. Cambia la presión del NO₂ y mira cuánto N₂O₄ hace falta para que el tanque siga en equilibrio.' },
     ] },
@@ -594,7 +604,7 @@
     actividad: 'Comprimir y expandir la mezcla en una jeringa y ver hacia dónde va.',
     lee: { tarjetas: [
       { titulo: 'La mezcla en una jeringa', texto: 'La mezcla de N₂O₄ y NO₂ está ahora en una jeringa sellada de 1 L. Al empujar el émbolo, el mismo gas queda en menos volumen; al jalarlo, en más. La temperatura sigue en 100 °C.',
-        pieza: 'quim-particulas', dibujo: lupa([{ titulo: '1 L', forma: 'cilindro', nivel: 1, particulas: [{ e: 'N2O4', n: 5 }, { e: 'NO2', n: 6 }] }, { titulo: '0,5 L', forma: 'cilindro', nivel: 0.5, particulas: [{ e: 'N2O4', n: 5 }, { e: 'NO2', n: 6 }] }], { flechas: true, alt: 'La misma mezcla en una jeringa de 1 L y, con el émbolo empujado, en 0,5 L.' }) },
+        pieza: 'quim-equilibrio', dibujo: OBJ('jeringa', 'Jeringa sellada de 1 L') },
       { titulo: 'Las concentraciones saltan', texto: ['La concentración es moles entre volumen. Si el volumen ', V_, ' baja a la mitad, todas las concentraciones se duplican en ese instante, antes de que la reacción responda.'] },
       { titulo: 'Qué mirar', texto: ['Elige el volumen y mira Q justo después del cambio. Luego espera el nuevo equilibrio y fíjate en los moles de NO₂ de la lectura.'] },
     ] },
@@ -731,7 +741,7 @@
     unidad: 'quimica.equilibrio-quimico',
     version: '0.3.0',
     estado: 'completa',
-    requiere: ['/plantillas/equilibrio-quimico/motor.js', '/plantillas/equilibrio-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/plantillas/equilibrio-quimico/motor.js', '/plantillas/equilibrio-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-equilibrio.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

@@ -1,15 +1,15 @@
 {
- "descripcion": "Casos de plantillas/compatibilidad (etapa 15, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js), no de la marca del generador.",
+ "descripcion": "Casos de plantillas/compatibilidad (etapa 15, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco, no de la marca del generador.",
  "casos": [
   {
    "semilla": "caso-0",
    "idea": "cuatro-casillas",
    "entrada": {
     "tipo": "casillas-examen",
-    "item": "gimnasio"
+    "item": "ludoteca"
    },
    "esperado": {
-    "texto": "Un niño de 10 años necesita ir acompañado."
+    "texto": "Los juegos de mesa se usan solo dentro de la sala."
    }
   },
   {
@@ -39,21 +39,21 @@
    "idea": "cuatro-casillas",
    "entrada": {
     "tipo": "casillas-examen",
-    "item": "botica"
+    "item": "gimnasio"
    },
    "esperado": {
-    "texto": "La botica atiende también los domingos."
+    "texto": "Un niño de 10 años necesita ir acompañado."
    }
   },
   {
    "semilla": "caso-4",
-   "idea": "choque-implicito",
+   "idea": "cuatro-casillas",
    "entrada": {
-    "tipo": "implicito",
-    "item": "guardia"
+    "tipo": "casillas",
+    "item": "ludoteca"
    },
    "esperado": {
-    "texto": "El miércoles, Mario descansa."
+    "texto": "Los juegos de mesa se usan solo dentro de la sala."
    }
   },
   {
@@ -61,10 +61,10 @@
    "idea": "choque-implicito",
    "entrada": {
     "tipo": "implicito",
-    "item": "guardia"
+    "item": "refuerzo"
    },
    "esperado": {
-    "texto": "El miércoles, Mario descansa."
+    "texto": "A Óscar le toca ir al refuerzo de Matemática."
    }
   },
   {
@@ -83,32 +83,32 @@
    "idea": "choque-implicito",
    "entrada": {
     "tipo": "implicito",
-    "item": "guardia"
+    "item": "refuerzo"
    },
    "esperado": {
-    "texto": "El miércoles, Mario descansa."
+    "texto": "A Óscar le toca ir al refuerzo de Matemática."
    }
   },
   {
    "semilla": "caso-8",
-   "idea": "alcance",
+   "idea": "choque-implicito",
    "entrada": {
-    "tipo": "alcance",
-    "item": "colectivos"
+    "tipo": "implicito",
+    "item": "refuerzo"
    },
    "esperado": {
-    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+    "texto": "A Óscar le toca ir al refuerzo de Matemática."
    }
   },
   {
    "semilla": "caso-9",
-   "idea": "alcance",
+   "idea": "choque-implicito",
    "entrada": {
-    "tipo": "alcance-examen",
-    "item": "colectivos"
+    "tipo": "implicito-examen",
+    "item": "refuerzo"
    },
    "esperado": {
-    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+    "texto": "A Óscar le toca ir al refuerzo de Matemática."
    }
   },
   {
@@ -116,6 +116,28 @@
    "idea": "alcance",
    "entrada": {
     "tipo": "alcance-examen",
+    "item": "lectores"
+   },
+   "esperado": {
+    "texto": "Uno de los lectores del mes ya había ganado el año pasado."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "lectores"
+   },
+   "esperado": {
+    "texto": "Uno de los lectores del mes ya había ganado el año pasado."
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
     "item": "colectivos"
    },
    "esperado": {
@@ -123,7 +145,18 @@
    }
   },
   {
-   "semilla": "caso-11",
+   "semilla": "caso-13",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "kioscos"
+   },
+   "esperado": {
+    "texto": "Al menos un kiosco no vende comida."
+   }
+  },
+  {
+   "semilla": "caso-14",
    "idea": "alcance",
    "entrada": {
     "tipo": "alcance",
@@ -134,43 +167,54 @@
    }
   },
   {
-   "semilla": "caso-12",
-   "idea": "idea-principal",
-   "entrada": {
-    "tipo": "principal-examen",
-    "item": "pilas"
-   },
-   "esperado": {
-    "texto": "Las pilas usadas pueden ir al tacho de siempre."
-   }
-  },
-  {
-   "semilla": "caso-13",
-   "idea": "idea-principal",
-   "entrada": {
-    "tipo": "principal-examen",
-    "item": "pilas"
-   },
-   "esperado": {
-    "texto": "Las pilas usadas pueden ir al tacho de siempre."
-   }
-  },
-  {
-   "semilla": "caso-14",
-   "idea": "idea-principal",
-   "entrada": {
-    "tipo": "principal",
-    "item": "pilas"
-   },
-   "esperado": {
-    "texto": "Las pilas usadas pueden ir al tacho de siempre."
-   }
-  },
-  {
    "semilla": "caso-15",
    "idea": "idea-principal",
    "entrada": {
     "tipo": "principal",
+    "item": "dormir"
+   },
+   "esperado": {
+    "texto": "A los 15 años, dormir poco no trae problemas."
+   }
+  },
+  {
+   "semilla": "caso-16",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-17",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "dormir"
+   },
+   "esperado": {
+    "texto": "A los 15 años, dormir poco no trae problemas."
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "vereda"
+   },
+   "esperado": {
+    "texto": "Está bien estacionar las motos sobre la vereda."
+   }
+  },
+  {
+   "semilla": "caso-19",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
     "item": "pilas"
    },
    "esperado": {

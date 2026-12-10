@@ -2829,6 +2829,136 @@
           }
         ]
       }
+    },
+    {
+      "par": "sim-01",
+      "plantilla": "geo-simetria",
+      "unidad": "geometria.simetria",
+      "mide": "El recorrido mínimo que toca una recta se halla reflejando un extremo y midiendo el segmento hasta el otro; no es bajar recto y caminar por la orilla, ni sumar avances, ni el doble del ancho",
+      "A": {
+        "enunciado": "Un canal recto corre por el eje x. Hay que ir del caserío A(0; 1) al canal y después a la chacra B(8; 5), con las coordenadas en kilómetros. ¿Cuánto mide el camino más corto?",
+        "datos": {
+          "ax": 0,
+          "ay": 1,
+          "bx": 8,
+          "by": 5
+        },
+        "opciones": [
+          {
+            "texto": "14 km",
+            "valor": 14,
+            "error": "GE-SIM-directo-baja"
+          },
+          {
+            "texto": "10 km",
+            "valor": 10,
+            "correcta": true
+          },
+          {
+            "texto": "16 km",
+            "valor": 16,
+            "error": "GE-SIM-directo-doble"
+          },
+          {
+            "texto": "12 km",
+            "valor": 12,
+            "error": "GE-SIM-directo-suma"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una tubería recta corre por el eje x. Una manguera debe ir de la casa A(3; 4) a la tubería y después al tanque B(8; 8), con las coordenadas en metros. ¿Cuánto mide, como mínimo?",
+        "datos": {
+          "ax": 3,
+          "ay": 4,
+          "bx": 8,
+          "by": 8
+        },
+        "opciones": [
+          {
+            "texto": "9 m",
+            "valor": 9,
+            "error": "GE-SIM-directo-suma"
+          },
+          {
+            "texto": "17 m",
+            "valor": 17,
+            "error": "GE-SIM-directo-baja"
+          },
+          {
+            "texto": "13 m",
+            "valor": 13,
+            "correcta": true
+          },
+          {
+            "texto": "10 m",
+            "valor": 10,
+            "error": "GE-SIM-directo-doble"
+          }
+        ]
+      }
+    },
+    {
+      "par": "sim-02",
+      "plantilla": "geo-simetria",
+      "unidad": "geometria.simetria",
+      "mide": "Los planos de simetría de un prisma recto se cuentan por clases: uno vertical por cada eje de la base y uno horizontal; ni se olvida el horizontal, ni se cuenta doble, ni hay dos horizontales",
+      "A": {
+        "enunciado": "Un prisma recto tiene por base un cuadrado y es más alto que ancho. ¿Cuántos planos de simetría tiene?",
+        "datos": {
+          "lados": 4
+        },
+        "opciones": [
+          {
+            "texto": "4",
+            "valor": 4,
+            "error": "GE-SIM5-sin-horizontal"
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "GE-SIM-doble"
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "correcta": true
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "GE-SIM5-dos-horizontales"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un prisma recto tiene por base un triángulo equilátero. ¿Cuántos planos de simetría tiene?",
+        "datos": {
+          "lados": 3
+        },
+        "opciones": [
+          {
+            "texto": "4",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "3",
+            "valor": 3,
+            "error": "GE-SIM5-sin-horizontal"
+          },
+          {
+            "texto": "5",
+            "valor": 5,
+            "error": "GE-SIM5-dos-horizontales"
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "GE-SIM-doble"
+          }
+        ]
+      }
     }
   ]
 }
