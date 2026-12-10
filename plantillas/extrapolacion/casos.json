@@ -1,0 +1,137 @@
+{
+ "descripcion": "Casos de plantillas/extrapolacion (etapa 16, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada se escribió aparte, leyendo cada texto del banco con su caso: la única alternativa defendible, no la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar",
+    "item": "domicilio"
+   },
+   "esperado": {
+    "texto": "Depende de si muestra o no su recibo de luz."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion-examen",
+    "item": "asamblea"
+   },
+   "esperado": {
+    "texto": "No hay que esperar: empieza a las seis."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio-examen",
+    "item": "hotel"
+   },
+   "esperado": {
+    "texto": "El hotel igual pudo llenarse, por el congreso."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor",
+    "item": "quechua"
+   },
+   "esperado": {
+    "texto": "Que lo apoya: sirve para hablar con los abuelos."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio-examen",
+    "item": "bebedero"
+   },
+   "esperado": {
+    "texto": "Seguirían comprando botellas."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor-examen",
+    "item": "extintor"
+   },
+   "esperado": {
+    "texto": "Que cambien ese extintor ya, sin falta."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar-examen",
+    "item": "charqui"
+   },
+   "esperado": {
+    "texto": "Allí la carne no quedaría igual de seca."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion-examen",
+    "item": "tuberia"
+   },
+   "esperado": {
+    "texto": "No se sabe si es una tubería rota o la limpieza del tanque."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion",
+    "item": "final"
+   },
+   "esperado": {
+    "texto": "Tomás no pasa a la final."
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio-examen",
+    "item": "gas"
+   },
+   "esperado": {
+    "texto": "El pan seguiría viniendo de la tienda."
+   }
+  },
+  {
+   "semilla": "caso-23",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor",
+    "item": "canastas"
+   },
+   "esperado": {
+    "texto": "Que los sirva en vasos que se devuelven."
+   }
+  },
+  {
+   "semilla": "caso-24",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar",
+    "item": "lancha"
+   },
+   "esperado": {
+    "texto": "Probablemente lleguen más visitantes que este año."
+   }
+  }
+ ]
+}

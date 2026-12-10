@@ -1,0 +1,20 @@
+{
+  "id": "mezclas-y-aleaciones",
+  "titulo": "Mezclas y aleaciones: precio medio, concentración, aspa, retirar y reponer, venta y quilates",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.mezclas-y-aleaciones"
+  ],
+  "temas": [
+    "Precio medio",
+    "Concentración de una mezcla",
+    "Regla del aspa",
+    "Aleaciones y ley del oro en quilates"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

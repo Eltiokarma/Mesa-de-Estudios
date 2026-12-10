@@ -190,7 +190,7 @@
       "nombre": "Mezclas y aleaciones",
       "temas": [
         "Precio medio",
-        "Mezclas alcohólicas",
+        "Concentración de una mezcla",
         "Regla del aspa",
         "Aleaciones y ley del oro en quilates"
       ],
@@ -208,7 +208,7 @@
       },
       "potencial_visual": "medio",
       "grado": 4,
-      "requiere": ["aritmetica.razones-y-proporciones"],
+      "requiere": ["aritmetica.porcentajes"],
       "plantillas": ["mezclas", "porcentajes-planteo"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },

@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 57
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -958,7 +958,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -1000,19 +1000,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/corriente-y-circuitos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-circuito.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/fis-electrico.js"
       ],
       "ideas": 6,
       "titulos": {
-       "no-se-gasta": "La corriente no se gasta",
-       "ohm-resistividad": "La pendiente es la resistencia",
-       "fem-y-medidores": "La pila también se resiste",
-       "serie-paralelo": "En paralelo, toda la pila",
-       "kirchhoff": "Lo que entra al nudo sale",
-       "potencia-joule": "Qué foco brilla más"
+       "no-se-gasta": "Corriente antes y después del foco",
+       "ohm-resistividad": "Ley de Ohm y resistividad",
+       "serie-paralelo": "Serie y paralelo",
+       "fem-y-medidores": "La pila real y sus medidores",
+       "kirchhoff": "Las reglas de Kirchhoff",
+       "potencia-joule": "Potencia y efecto Joule"
       },
-      "terminos": 42
+      "terminos": 50
      }
     },
     {
@@ -1454,7 +1453,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -1504,7 +1503,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1551,7 +1550,7 @@
        "energia-ionizacion": "Energía de ionización y afinidad electrónica",
        "electronegatividad": "Electronegatividad y carácter metálico"
       },
-      "terminos": 49
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/quimica/propiedades-periodicas.js"
     },
@@ -1607,7 +1606,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 56
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1715,7 +1714,7 @@
        "sales": "Sales haloideas y oxisales",
        "sales-acidas-basicas-hidratadas": "Sales ácidas, básicas e hidratadas"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -1774,7 +1773,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -1830,7 +1829,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -2201,25 +2200,33 @@
       "algebra.exponenciales-y-logaritmos"
      ],
      "plantillas": [
+      "acidos-bases-practica",
       "acidos-bases",
       "quimica-conceptos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/quimica/acidos-y-bases.js",
       "requiere": [
+       "/nucleo/elementos.js",
+       "/plantillas/acidos-bases/motor.js",
+       "/plantillas/acidos-bases-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/quim-acidos.js",
+       "/nucleo/kit/piezas/quim-soluciones.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "acido-da-proton": "El ácido da, la base recibe",
+       "acido-da-proton": "Quién da el protón",
        "fuerte-no-es-concentrado": "Fuerte no es concentrado",
-       "ph-al-diluir": "El pH al diluir",
-       "neutralizacion": "Neutralizar no siempre da 7"
+       "ph-al-diluir": "La escala de pH",
+       "constante-de-acidez": "La constante de acidez",
+       "neutralizacion": "Neutralizar es contar moles",
+       "titulacion": "La titulación"
       },
-      "terminos": 33
+      "terminos": 60
      }
     },
     {
@@ -2271,7 +2278,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "Potencial y pH en un mapa"
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -3111,7 +3118,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3170,7 +3177,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 77
+      "terminos": 78
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3363,19 +3370,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/algebra/numeros-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/flechas.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/alg-complejo.js"
       ],
       "ideas": 6,
       "titulos": {
+       "forma-binomica": "Un número con dos partes",
        "por-i-gira": "Multiplicar por i gira 90°",
-       "forma-binomica": "Sumar partes, multiplicar distribuyendo",
-       "conjugado-modulo": "Reflejo y largo de la flecha",
-       "polar": "Multiplicar estira y gira",
-       "raices": "n raíces en un polígono",
+       "conjugado-modulo": "Conjugado, módulo y división",
+       "polar": "Forma polar: largo y ángulo",
+       "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 36
+      "terminos": 55
      }
     },
     {
@@ -3636,7 +3642,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -3727,7 +3733,7 @@
        "de-morgan": "Equivalente es misma tabla",
        "cuantificadores": "Para todo y existe"
       },
-      "terminos": 24
+      "terminos": 25
      }
     },
     {
@@ -3823,7 +3829,7 @@
        "medias": "Proporción continua y medias",
        "cambios": "Cuando las cantidades cambian"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -3874,7 +3880,7 @@
        "reparto": "Reparto directamente proporcional",
        "inverso-compuesto": "Reparto inverso y compuesto"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3926,7 +3932,7 @@
        "grupos": "Porcentaje de grupos juntos",
        "igv": "El IGV y el precio final"
       },
-      "terminos": 37
+      "terminos": 39
      }
     },
     {
@@ -3983,7 +3989,7 @@
      "nombre": "Mezclas y aleaciones",
      "temas": [
       "Precio medio",
-      "Mezclas alcohólicas",
+      "Concentración de una mezcla",
       "Regla del aspa",
       "Aleaciones y ley del oro en quilates"
      ],
@@ -4002,7 +4008,7 @@
      "potencial_visual": "medio",
      "grado": 4,
      "requiere": [
-      "aritmetica.razones-y-proporciones"
+      "aritmetica.porcentajes"
      ],
      "plantillas": [
       "mezclas",
@@ -4011,17 +4017,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/mezclas-y-aleaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/arit-tiras.js"
+       "/nucleo/kit/piezas/arit-mezcla.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "precio-medio": "El precio medio pesa",
-       "aspa": "El aspa: distancias cruzadas",
-       "alcohol": "Grados: litros de alcohol puro",
-       "quilates": "Quilates: oro de cada 24 partes"
+       "precio-medio": "El precio medio",
+       "concentracion": "Concentración de una mezcla",
+       "aspa": "La regla del aspa",
+       "retirar-reponer": "Retirar y reponer",
+       "venta": "Vender la mezcla",
+       "quilates": "Aleaciones: ley y quilates"
       },
-      "terminos": 20
+      "terminos": 38
      }
     },
     {
@@ -4234,7 +4241,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
@@ -4294,7 +4301,7 @@
        "defecto-exceso": "Sobran o faltan para otra bolsita",
        "cifras-producto": "Cifras del producto y del cociente"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/aritmetica/cuatro-operaciones.js"
     },
@@ -4350,7 +4357,7 @@
        "criterios-pesos": "Criterios del 11, 7 y 13",
        "diofanticas": "Dos clases de monedas, pago justo"
       },
-      "terminos": 45
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/aritmetica/divisibilidad.js"
     },
@@ -4410,7 +4417,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4468,7 +4475,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 37
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4528,7 +4535,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4582,7 +4589,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },
@@ -4889,7 +4896,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 68
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -5382,6 +5389,7 @@
       "geometria.relaciones-metricas"
      ],
      "plantillas": [
+      "geo-rectas-planos",
       "geometria-espacio",
       "geo-proporcionalidad"
      ],
@@ -5394,14 +5402,14 @@
       ],
       "ideas": 6,
       "titulos": {
-       "recta-perpendicular": "Perpendicular a todo el plano",
-       "proyeccion-y-angulo": "La sombra que mide el ángulo",
-       "tres-perpendiculares": "Tres perpendiculares",
-       "diedro": "El diedro se mide de canto",
-       "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
-       "triedro": "Tres caras que cierran"
+       "recta-perpendicular": "Recta perpendicular a un plano",
+       "proyeccion-y-angulo": "Proyección y ángulo con el plano",
+       "tres-perpendiculares": "Teorema de las tres perpendiculares",
+       "diedro": "Ángulo diedro",
+       "rectas-cruzadas": "Rectas cruzadas: ángulo y distancia",
+       "triedro": "Ángulo triedro"
       },
-      "terminos": 43
+      "terminos": 71
      }
     },
     {
@@ -5504,7 +5512,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -5806,7 +5814,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -6231,6 +6239,7 @@
       "trigonometria.arcos-compuestos"
      ],
      "plantillas": [
+      "trig-multiples",
       "identidades-trig",
       "trig-identidades"
      ],
@@ -6238,16 +6247,18 @@
       "archivo": "/contenido/teoria/trigonometria/arcos-multiples.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
        "angulo-doble": "El doble del ángulo",
+       "tangente-doble": "La tangente del doble",
        "degradacion": "Bajar la potencia",
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 32
+      "terminos": 46
      }
     },
     {
@@ -6502,7 +6513,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -6550,7 +6561,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -6823,7 +6834,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -7452,22 +7463,25 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-datos-ideas",
       "tablas-graficos",
       "rm-planteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/tablas-graficos-y-suficiencia.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-tablero.js"
+       "/nucleo/kit/piezas/rm-datos.js"
       ],
-      "ideas": 3,
+      "ideas": 6,
       "titulos": {
-       "leer-con-escala": "La altura depende del eje",
-       "puntos-de-una-liga": "Cuántos puntos reparte una liga",
-       "suficiencia": "Bastan si todos coinciden"
+       "doble-entrada": "Fila, columna y total",
+       "barras-y-sectores": "Escala y ángulo",
+       "porcentaje-y-base": "El porcentaje pide su base",
+       "partidos-y-puntos": "Partidos y puntos del torneo",
+       "tabla-de-goles": "Cada gol se anota dos veces",
+       "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 19
+      "terminos": 47
      }
     },
     {
@@ -7595,7 +7609,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 35
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7695,7 +7709,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 41
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7734,7 +7748,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
@@ -7817,7 +7831,7 @@
        "cierre": "Lo que cierra el texto",
        "descartar-ordenes": "Descartar órdenes en el examen"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -7866,7 +7880,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7914,7 +7928,7 @@
        "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -7961,7 +7975,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -8139,7 +8153,7 @@
        "cuatro-casillas": "Dice, deduce, contradice o no sabe",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 20
+      "terminos": 21
      }
     },
     {
@@ -8168,20 +8182,22 @@
       "razonamiento-verbal.inferencias"
      ],
      "plantillas": [
+      "extrapolacion",
       "lectura-verbal"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/extrapolacion.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
        "caso-nuevo": "Llevar la relación a otro caso",
-       "condicional": "Si A, entonces B",
-       "mundos-posibles": "Qué queda en otro mundo"
+       "condicional": "Si pasa esto, pasa aquello",
+       "mundos-posibles": "Qué queda en otro mundo",
+       "criterio-del-autor": "Lo que el autor aprobaría"
       },
-      "terminos": 21
+      "terminos": 31
      }
     },
     {
@@ -8365,6 +8381,31 @@
     "/plantillas/acidos-bases/index.html",
     "/plantillas/acidos-bases/motor.js",
     "/plantillas/acidos-bases/papel.json"
+   ],
+   "rehacer": true
+  },
+  "acidos-bases-practica": {
+   "id": "acidos-bases-practica",
+   "titulo": "Ácidos y bases",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.acidos-y-bases"
+   ],
+   "url": "#/practica/acidos-bases-practica",
+   "ideas": [
+    "acido-da-proton",
+    "fuerte-no-es-concentrado",
+    "ph-al-diluir",
+    "constante-de-acidez",
+    "neutralizacion",
+    "titulacion"
+   ],
+   "papel": "/plantillas/acidos-bases-practica/papel.json",
+   "archivos": [
+    "/plantillas/acidos-bases-practica/generador.js",
+    "/plantillas/acidos-bases-practica/papel.json"
    ]
   },
   "ampliadora": {
@@ -8845,7 +8886,8 @@
     "/plantillas/circuitos-cc/index.html",
     "/plantillas/circuitos-cc/motor.js",
     "/plantillas/circuitos-cc/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circuitos-joule": {
    "id": "circuitos-joule",
@@ -8861,7 +8903,8 @@
    "archivos": [
     "/plantillas/circuitos-joule/generador.js",
     "/plantillas/circuitos-joule/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circuitos-mallas": {
    "id": "circuitos-mallas",
@@ -8877,7 +8920,8 @@
    "archivos": [
     "/plantillas/circuitos-mallas/generador.js",
     "/plantillas/circuitos-mallas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circular-aceleracion-total": {
    "id": "circular-aceleracion-total",
@@ -9125,6 +9169,30 @@
    "archivos": [
     "/plantillas/cohesion-coherencia/generador.js",
     "/plantillas/cohesion-coherencia/papel.json"
+   ]
+  },
+  "complejos-practica": {
+   "id": "complejos-practica",
+   "titulo": "Números complejos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.numeros-complejos"
+   ],
+   "url": "#/practica/complejos-practica",
+   "ideas": [
+    "forma-binomica",
+    "por-i-gira",
+    "conjugado-modulo",
+    "polar",
+    "raices",
+    "regiones"
+   ],
+   "papel": "/plantillas/complejos-practica/papel.json",
+   "archivos": [
+    "/plantillas/complejos-practica/generador.js",
+    "/plantillas/complejos-practica/papel.json"
    ]
   },
   "condensadores": {
@@ -9940,6 +10008,28 @@
     "/plantillas/exponentes-radicales/papel.json"
    ]
   },
+  "extrapolacion": {
+   "id": "extrapolacion",
+   "titulo": "Extrapolación: llevar el texto a un caso nuevo, condicionales, mundos posibles y lo que el autor aprobaría",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.extrapolacion"
+   ],
+   "url": "#/practica/extrapolacion",
+   "ideas": [
+    "caso-nuevo",
+    "condicional",
+    "mundos-posibles",
+    "criterio-del-autor"
+   ],
+   "papel": "/plantillas/extrapolacion/papel.json",
+   "archivos": [
+    "/plantillas/extrapolacion/generador.js",
+    "/plantillas/extrapolacion/papel.json"
+   ]
+  },
   "factorizacion-practica": {
    "id": "factorizacion-practica",
    "titulo": "Factorización",
@@ -10684,6 +10774,30 @@
     "/plantillas/geo-razona-figuras/papel.json"
    ]
   },
+  "geo-rectas-planos": {
+   "id": "geo-rectas-planos",
+   "titulo": "Rectas y planos en el espacio",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.geometria-del-espacio"
+   ],
+   "url": "#/practica/geo-rectas-planos",
+   "ideas": [
+    "recta-perpendicular",
+    "proyeccion-y-angulo",
+    "tres-perpendiculares",
+    "diedro",
+    "rectas-cruzadas",
+    "triedro"
+   ],
+   "papel": "/plantillas/geo-rectas-planos/papel.json",
+   "archivos": [
+    "/plantillas/geo-rectas-planos/generador.js",
+    "/plantillas/geo-rectas-planos/papel.json"
+   ]
+  },
   "geo-relaciones-metricas": {
    "id": "geo-relaciones-metricas",
    "titulo": "Relaciones métricas",
@@ -10858,6 +10972,9 @@
     "/plantillas/geometria-espacio/index.html",
     "/plantillas/geometria-espacio/motor.js",
     "/plantillas/geometria-espacio/papel.json"
+   ],
+   "rehacer": [
+    "geometria.geometria-del-espacio"
    ]
   },
   "geometria-fuerzas": {
@@ -10960,7 +11077,8 @@
     "/plantillas/identidades-trig/papel.json"
    ],
    "rehacer": [
-    "trigonometria.identidades-fundamentales"
+    "trigonometria.identidades-fundamentales",
+    "trigonometria.arcos-multiples"
    ]
   },
   "impulso-grafica": {
@@ -11520,6 +11638,30 @@
     "/plantillas/mezclas/index.html",
     "/plantillas/mezclas/motor.js",
     "/plantillas/mezclas/papel.json"
+   ]
+  },
+  "mezclas-y-aleaciones": {
+   "id": "mezclas-y-aleaciones",
+   "titulo": "Mezclas y aleaciones: precio medio, concentración, aspa, retirar y reponer, venta y quilates",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.mezclas-y-aleaciones"
+   ],
+   "url": "#/practica/mezclas-y-aleaciones",
+   "ideas": [
+    "precio-medio",
+    "concentracion",
+    "aspa",
+    "retirar-reponer",
+    "venta",
+    "quilates"
+   ],
+   "papel": "/plantillas/mezclas-y-aleaciones/papel.json",
+   "archivos": [
+    "/plantillas/mezclas-y-aleaciones/generador.js",
+    "/plantillas/mezclas-y-aleaciones/papel.json"
    ]
   },
   "mol-composicion": {
@@ -12825,6 +12967,30 @@
     "/plantillas/rm-cuadros/papel.json"
    ]
   },
+  "rm-datos-ideas": {
+   "id": "rm-datos-ideas",
+   "titulo": "Tablas, gráficos y suficiencia: casillas, sectores, porcentajes, torneos, goles y datos que alcanzan",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.tablas-graficos-y-suficiencia"
+   ],
+   "url": "#/practica/rm-datos-ideas",
+   "ideas": [
+    "doble-entrada",
+    "barras-y-sectores",
+    "porcentaje-y-base",
+    "partidos-y-puntos",
+    "tabla-de-goles",
+    "suficiencia"
+   ],
+   "papel": "/plantillas/rm-datos-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-datos-ideas/generador.js",
+    "/plantillas/rm-datos-ideas/papel.json"
+   ]
+  },
   "rm-deduccion": {
    "id": "rm-deduccion",
    "titulo": "Lo que se deduce: clases, frascos y condicionales",
@@ -13509,6 +13675,9 @@
     "/plantillas/tablas-graficos/index.html",
     "/plantillas/tablas-graficos/motor.js",
     "/plantillas/tablas-graficos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.tablas-graficos-y-suficiencia"
    ]
   },
   "tema-idea-principal": {
@@ -14048,6 +14217,9 @@
    "archivos": [
     "/plantillas/trig-identidades/generador.js",
     "/plantillas/trig-identidades/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.arcos-multiples"
    ]
   },
   "trig-inversas": {
@@ -14072,6 +14244,29 @@
    "archivos": [
     "/plantillas/trig-inversas/generador.js",
     "/plantillas/trig-inversas/papel.json"
+   ]
+  },
+  "trig-multiples": {
+   "id": "trig-multiples",
+   "titulo": "Ángulo doble, mitad y triple: doble, tangente del doble, degradación, mitad y triple",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.arcos-multiples"
+   ],
+   "url": "#/practica/trig-multiples",
+   "ideas": [
+    "angulo-doble",
+    "tangente-doble",
+    "degradacion",
+    "angulo-mitad",
+    "angulo-triple"
+   ],
+   "papel": "/plantillas/trig-multiples/papel.json",
+   "archivos": [
+    "/plantillas/trig-multiples/generador.js",
+    "/plantillas/trig-multiples/papel.json"
    ]
   },
   "trig-oblicuangulos": {

@@ -247,8 +247,8 @@
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["tablas-graficos", "rm-planteo"],
-      "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
+      "plantillas": ["rm-datos-ideas", "tablas-graficos", "rm-planteo"],
+      "investigacion": "docs/investigacion/etapa16/razonamiento-matematico.tablas-graficos-y-suficiencia.md"
     },
     {
       "id": "razonamiento-matematico.diagramas-de-flujo",

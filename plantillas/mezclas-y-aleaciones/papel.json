@@ -1,0 +1,98 @@
+{
+  "titulo": "Mezclas y aleaciones: precio medio, concentración, aspa, retirar y reponer, venta y quilates: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Se juntan 20 kg de jarabe al 15 % de azúcar con 10 kg de jarabe al 30 %. ¿Qué concentración de azúcar tiene la mezcla? Datos: Parte pura = concentración ÷ 100 × total de la mezcla. Concentración (%) = parte pura ÷ total de la mezcla × 100. Alternativas: A) 45 %   B) 22,5 %   C) 20 %   D) 25 %   E) 15 %",
+      "respuesta": "C) 20 %",
+      "pasos": [
+        "Partes puras: 3 + 3 = 6.",
+        "Entre el total: 6 ÷ 30 × 100 = 20.",
+        "Respuesta: 20 %."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una tostaduría de Sandia mezcla 12 kg de café de segunda de S/ 25 el kilo con 4 kg de café de exportación de S/ 45 el kilo. ¿A cuánto le sale el kilo de la mezcla? Datos: Costo de un ingrediente = su cantidad × su precio por unidad. Precio medio = costo total ÷ cantidad total. Alternativas: A) S/ 40   B) S/ 25   C) S/ 70   D) S/ 35   E) S/ 30",
+      "respuesta": "E) S/ 30",
+      "pasos": [
+        "Costo total: 12 × 25 + 4 × 45 = 480.",
+        "Entre los 16 kg: 480 ÷ 16 = 30.",
+        "Respuesta: S/ 30."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "En un taller se funden 24 g de oro de 12 quilates con 6 g de oro de 21 quilates. ¿De cuántos quilates es la aleación que sale? Datos: Quilates = 24 × ley del oro. El oro puro es de 24 quilates. Al fundir se suman los pesos de metal fino y se suman los pesos totales. Alternativas: A) 13,8 quilates   B) 21 quilates   C) 19,2 quilates   D) 12 quilates   E) 16,5 quilates",
+      "respuesta": "A) 13,8 quilates",
+      "pasos": [
+        "Cada peso por sus quilates: 24 × 12 + 6 × 21 = 414.",
+        "Entre los 30 g: 414 ÷ 30 = 13,8.",
+        "Respuesta: 13,8 quilates."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se quiere preparar 50 kg de jarabe al 50 % de azúcar mezclando uno al 20 % con otro al 70 %. ¿Cuánto se necesita del que está al 20 %? Datos: Balance: lo que le falta a un ingrediente para la meta lo compensa lo que le sobra al otro. Aspa: las cantidades van en razón inversa a las distancias de cada valor a la meta. Alternativas: A) 30 kg   B) 25 kg   C) 10 kg   D) 20 kg",
+      "respuesta": "D) 20 kg",
+      "pasos": [
+        "Distancias a la meta: 30 y 20. Del primero van 20 partes de cada 50.",
+        "20 ÷ 50 × 50 = 20.",
+        "Respuesta: 20 kg."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "De un depósito con 50 L de refresco de camu camu al 80 % de zumo se sacan 10 L y se completa con agua. Se remueve y se hace lo mismo otra vez. ¿Qué concentración queda? Datos: En una mezcla bien removida, al sacar una fracción de ella sale esa misma fracción de la parte pura. El agua no trae parte pura: está al 0 %. Concentración (%) = parte pura ÷ total de la mezcla × 100. Alternativas: A) 51,2 %   B) 64 %   C) 80 %   D) 32 %   E) 48 %",
+      "respuesta": "A) 51,2 %",
+      "pasos": [
+        "Cada vez queda la fracción (50 − 10)/50 de la parte pura.",
+        "Primera vez: 80 × 40 ÷ 50 = 64.",
+        "Segunda vez: 64 × 40 ÷ 50 = 51,2.",
+        "Respuesta: 51,2 %."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un molino tiene 5 kg de cebada de S/ 4 el kilo y los mezcla con cañihua de S/ 12, para que salga a S/ 10 el kilo. ¿Cuántos kilos de cañihua necesita? Datos: Balance: lo que le falta a un ingrediente para la meta lo compensa lo que le sobra al otro. Aspa: las cantidades van en razón inversa a las distancias de cada valor a la meta. Alternativas: A) 6 kg   B) 15 kg   C) 2 kg   D) 5 kg",
+      "respuesta": "B) 15 kg",
+      "pasos": [
+        "Distancias a la meta: 10 − 4 = 6 y 12 − 10 = 2.",
+        "Razón inversa: 5 × 6 ÷ 2 = 15.",
+        "Respuesta: 15 kg."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "De un depósito con 80 L de emoliente al 50 % de extracto se sacan 32 L y se completa con agua. Se remueve y se hace lo mismo otra vez. ¿Qué concentración queda? Datos: En una mezcla bien removida, al sacar una fracción de ella sale esa misma fracción de la parte pura. El agua no trae parte pura: está al 0 %. Concentración (%) = parte pura ÷ total de la mezcla × 100. Alternativas: A) 18 %   B) 10 %   C) 30 %   D) 15 %   E) 50 %",
+      "respuesta": "A) 18 %",
+      "pasos": [
+        "Cada vez queda la fracción (80 − 32)/80 de la parte pura.",
+        "Primera vez: 50 × 48 ÷ 80 = 30.",
+        "Segunda vez: 30 × 48 ÷ 80 = 18.",
+        "Respuesta: 18 %."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "De un depósito con 30 L de refresco de camu camu al 50 % de zumo se sacan 9 L y se completa con agua. Se remueve y se hace lo mismo otra vez. ¿Qué concentración queda? Datos: En una mezcla bien removida, al sacar una fracción de ella sale esa misma fracción de la parte pura. El agua no trae parte pura: está al 0 %. Concentración (%) = parte pura ÷ total de la mezcla × 100. Alternativas: A) 17,5 %   B) 50 %   C) 24,5 %   D) 20 %   E) 35 %",
+      "respuesta": "C) 24,5 %",
+      "pasos": [
+        "Cada vez queda la fracción (30 − 9)/30 de la parte pura.",
+        "Primera vez: 50 × 21 ÷ 30 = 35.",
+        "Segunda vez: 35 × 21 ÷ 30 = 24,5.",
+        "Respuesta: 24,5 %."
+      ]
+    }
+  ]
+}

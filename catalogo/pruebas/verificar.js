@@ -730,6 +730,17 @@ const V = {
     let t = op(d.a); for (let i = 1; i < d.k; i++) { const c = 1 + (i % 6); t += c + op(c); }
     return { correcta: t, errores: { 'RMP260-cara-vista': t + d.a, 'RMP261-sin-la-de-arriba': t - op(d.a), 'RMP262-la-cara': t - op(d.a) + d.a } };
   },
+  // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
+  // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
+  'tg-01': d => {
+    let parte = 0; for (let k = 0; k < d.n1; k++) parte += d.p1 / 100; for (let k = 0; k < d.n2; k++) parte += d.p2 / 100;
+    return { correcta: Math.round(parte) / (d.n1 + d.n2) * 100, errores: { 'T09-promedia-porcentajes': (d.p1 + d.p2) / 2, 'T27-suma-porcentajes': d.p1 + d.p2, 'T01-un-solo-grupo': d.n1 > d.n2 ? d.p1 : d.p2 } };
+  },
+  'tg-02': d => {
+    let G = 0; for (let i = 0; i < d.n; i++) for (let j = i + 1; j < d.n; j++) G++;
+    let E = 0; while (3 * (G - E) + 2 * E !== d.S) E++;
+    return { correcta: E, errores: { 'T01-partidos-con-ganador': G - E, 'T23-empate-quita-dos': E / 2, 'T22-partidos-dobles': 6 * G - d.S } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };
@@ -1158,6 +1169,14 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // ge-01 y ge-02 (10 dic, etapa 16, Rectas y planos en el espacio; reserva). geo-rectas-planos es un generador sin motor:
+  // aquí se calcula aparte, con coordenadas. ge-01: se recorre la recta del borde y se toma el punto más cercano al foco.
+  // ge-02: el ángulo de la diagonal (a, b, h) con el plano de la base, por su componente vertical, redondeado al grado.
+  'ge-01': d => { const r2 = x => Math.round(x * 100) / 100; let min = Infinity;
+    for (let t = -50; t <= 50; t += 0.001) min = Math.min(min, Math.hypot(d.d, t, d.h));
+    return { correcta: Math.round(min * 1e6) / 1e6, errores: { 'GE-ESP5': d.h, 'GE-ESP6': d.h + d.d, 'GE-ESP6-resta': r2(Math.sqrt(Math.abs(d.h * d.h - d.d * d.d))) } }; },
+  'ge-02': d => { const g = x => Math.round(x * 180 / Math.PI), largo = Math.hypot(d.a, d.b, d.h);
+    return { correcta: g(Math.asin(d.h / largo)), errores: { 'GE-ESP3-arista': g(Math.atan2(d.h, d.a)), 'GE-ESP2': g(Math.atan2(d.b, d.a)), 'GE-ESP2-otro': g(Math.atan2(d.a, d.b)) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;
@@ -1265,6 +1284,16 @@ const V = {
     const p = ps[0];
     return { correcta: p, errores: { 'TRID-SIGNO-DOBLE-signo-del-termino-doble': -p, 'TRID-MITAD-no-divide-entre-2': 2 * p,
       'TRID-SIN-UNO-olvida-el-uno': signo * d.s * d.s / 2 } }; },
+  // am-01 y am-02 (reserva, 10 dic, etapa 16: «Ángulo doble, mitad y triple»). Cuentas aparte, con Math: am-01 halla el ángulo agudo
+  // de tangente t con Math.atan y calcula la tangente y el seno de su doble; am-02 busca con un barrido de 0,001° el giro del cuadrante q
+  // con coseno c y calcula el seno de su mitad. Los errores rehacen la cuenta con el paso que se salta.
+  'am-01': d => { const x = Math.atan(d.t), ok = Math.tan(2 * x);
+    return { correcta: ok, errores: { 'TRAM-LINEAL-duplica-la-tangente': 2 * Math.tan(x), 'TRAM-DENOMINADOR-uno-mas-el-cuadrado': Math.sin(2 * x), 'TRAM-SIN-DOS-olvida-el-dos': ok / 2 } }; },
+  'am-02': d => { const R = g => g * Math.PI / 180;
+    let x = null, e = Infinity; for (let i = 1; i < 90000; i++) { const g = (d.q - 1) * 90 + i / 1000, y = Math.cos(R(g)); if (Math.abs(y - d.c) < e) { e = Math.abs(y - d.c); x = g; } }
+    if (e > 1e-4) throw new Error('el coseno no cabe en ese cuadrante');
+    const ok = Math.sin(R(x / 2));
+    return { correcta: ok, errores: { 'TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x': -ok, 'TRAM-SIN-RAIZ-da-el-cuadrado': ok * ok, 'TRAM-LINEAL-mitad-del-coseno': d.c / 2 } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },

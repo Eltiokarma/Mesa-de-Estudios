@@ -1,0 +1,344 @@
+{
+  "plantilla": "rm-datos-ideas",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 16 (10 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad razonamiento-matematico/casos.py, Python): casillas y empates por búsqueda, sectores y porcentajes con fracciones exactas, partidos contando parejas, goles probando todos los marcadores posibles del triangular y suficiencia por fuerza bruta de casos. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "fila"
+      },
+      "entrada": {
+        "idea": "doble-entrada",
+        "tipo": "fila",
+        "a": 12,
+        "T": 59
+      },
+      "esperado": {
+        "respuesta": 47
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "general"
+      },
+      "entrada": {
+        "idea": "doble-entrada",
+        "tipo": "general",
+        "R1": 63,
+        "c": 32,
+        "G": 109
+      },
+      "esperado": {
+        "respuesta": 14
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "cruce"
+      },
+      "entrada": {
+        "idea": "doble-entrada",
+        "tipo": "cruce",
+        "N": 90,
+        "M": 56,
+        "L": 45,
+        "h": 22
+      },
+      "esperado": {
+        "respuesta": 33
+      }
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "sector"
+      },
+      "entrada": {
+        "idea": "barras-y-sectores",
+        "tipo": "sector",
+        "T": 600,
+        "g": 120
+      },
+      "esperado": {
+        "respuesta": 200
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "veces"
+      },
+      "entrada": {
+        "idea": "barras-y-sectores",
+        "tipo": "veces",
+        "a": 60,
+        "b": 30,
+        "min": 20
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "secdif"
+      },
+      "entrada": {
+        "idea": "barras-y-sectores",
+        "tipo": "secdif",
+        "gs": [
+          72,
+          108,
+          120
+        ],
+        "por": 2
+      },
+      "esperado": {
+        "respuesta": 120
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "parte"
+      },
+      "entrada": {
+        "idea": "porcentaje-y-base",
+        "tipo": "parte",
+        "T": 200,
+        "p": 25
+      },
+      "esperado": {
+        "respuesta": 50
+      }
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "juntar"
+      },
+      "entrada": {
+        "idea": "porcentaje-y-base",
+        "tipo": "juntar",
+        "n1": 70,
+        "p1": 50,
+        "n2": 80,
+        "p2": 35
+      },
+      "esperado": {
+        "respuesta": 42
+      }
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "deellos"
+      },
+      "entrada": {
+        "idea": "porcentaje-y-base",
+        "tipo": "deellos",
+        "N": 500,
+        "p": 75,
+        "q": 40
+      },
+      "esperado": {
+        "respuesta": 150
+      }
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "partidos"
+      },
+      "entrada": {
+        "idea": "partidos-y-puntos",
+        "tipo": "partidos",
+        "n": 4,
+        "v": 1
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "empates"
+      },
+      "entrada": {
+        "idea": "partidos-y-puntos",
+        "tipo": "empates",
+        "n": 6,
+        "S": 43
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "equipo"
+      },
+      "entrada": {
+        "idea": "partidos-y-puntos",
+        "tipo": "equipo",
+        "J": 7,
+        "pp": 0,
+        "S": 11
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "casilla"
+      },
+      "entrada": {
+        "idea": "tabla-de-goles",
+        "tipo": "casilla",
+        "gf": [
+          2,
+          4,
+          7
+        ],
+        "gc": [
+          6,
+          3
+        ]
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "partido"
+      },
+      "entrada": {
+        "idea": "tabla-de-goles",
+        "tipo": "partido",
+        "t": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "marcador"
+      },
+      "entrada": {
+        "idea": "tabla-de-goles",
+        "tipo": "marcador",
+        "t": [
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "a": 1,
+        "b": 0
+      },
+      "esperado": {
+        "respuesta": 12
+      }
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "dos"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "dos",
+        "q": "x",
+        "d1": {
+          "k": "suma",
+          "n": 14
+        },
+        "d2": {
+          "k": "lin",
+          "n": 40
+        }
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "combinada"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "combinada",
+        "q": "suma",
+        "d1": {
+          "k": "dif",
+          "n": 7
+        },
+        "d2": {
+          "k": "suma",
+          "n": 23
+        }
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "redundante"
+      },
+      "entrada": {
+        "idea": "suficiencia",
+        "tipo": "redundante",
+        "q": "suma",
+        "d1": {
+          "k": "lin",
+          "n": 48
+        },
+        "d2": {
+          "k": "dbl",
+          "n": 36
+        }
+      },
+      "esperado": {
+        "respuesta": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+ "plantilla": "acidos-bases-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (10 dic 2026, scratchpad quimica/verif/casos.py): de cada caso se toman solo las entradas (_datos) y la respuesta se calcula en Python, sin el generador ni los motores: logaritmos y raíces de math, fracciones exactas para los moles, logaritmos de academia para los pH con decimales, y los pares conjugados contando los H y la carga de cada fórmula.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "quien-acido"
+   },
+   "esperado": {
+    "respuesta": "HCl"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "quien-acido"
+   },
+   "esperado": {
+    "respuesta": "HCl"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "conjugado"
+   },
+   "esperado": {
+    "respuesta": "Cl⁻"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "conjugado"
+   },
+   "esperado": {
+    "respuesta": "Cl⁻"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "lewis"
+   },
+   "esperado": {
+    "respuesta": "BF₃: acepta un par de electrones"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "acido-da-proton",
+    "tipo": "lewis"
+   },
+   "esperado": {
+    "respuesta": "BF₃: acepta un par de electrones"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "grado-ionizacion"
+   },
+   "esperado": {
+    "respuesta": "8 %"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "grado-ionizacion"
+   },
+   "esperado": {
+    "respuesta": "8 %"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "h-con-alfa"
+   },
+   "esperado": {
+    "respuesta": "0,0013 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "h-con-alfa"
+   },
+   "esperado": {
+    "respuesta": "0,0013 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "ordenar-fuerza"
+   },
+   "esperado": {
+    "respuesta": "CN⁻"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "fuerte-no-es-concentrado",
+    "tipo": "ordenar-fuerza"
+   },
+   "esperado": {
+    "respuesta": "CN⁻"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-fuerte"
+   },
+   "esperado": {
+    "respuesta": "4"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-fuerte"
+   },
+   "esperado": {
+    "respuesta": "4"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-base"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-base"
+   },
+   "esperado": {
+    "respuesta": "12"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "veces-ph"
+   },
+   "esperado": {
+    "respuesta": "100 veces"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "veces-ph"
+   },
+   "esperado": {
+    "respuesta": "100 veces"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-log"
+   },
+   "esperado": {
+    "respuesta": "2,7"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "ph-log"
+   },
+   "esperado": {
+    "respuesta": "2,7"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "diluir-ph"
+   },
+   "esperado": {
+    "respuesta": "3"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "ph-al-diluir",
+    "tipo": "diluir-ph"
+   },
+   "esperado": {
+    "respuesta": "3"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "h-debil"
+   },
+   "esperado": {
+    "respuesta": "0,003 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "h-debil"
+   },
+   "esperado": {
+    "respuesta": "0,003 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "ph-debil"
+   },
+   "esperado": {
+    "respuesta": "2,52"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "ph-debil"
+   },
+   "esperado": {
+    "respuesta": "2,52"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "k-conjugado"
+   },
+   "esperado": {
+    "respuesta": "5,6 × 10⁻¹⁰"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "k-conjugado"
+   },
+   "esperado": {
+    "respuesta": "5,6 × 10⁻¹⁰"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "ka-desde-ph"
+   },
+   "esperado": {
+    "respuesta": "10⁻⁵"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "constante-de-acidez",
+    "tipo": "ka-desde-ph"
+   },
+   "esperado": {
+    "respuesta": "10⁻⁵"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "moles-sobran"
+   },
+   "esperado": {
+    "respuesta": "0,02 mol de H⁺"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "moles-sobran"
+   },
+   "esperado": {
+    "respuesta": "0,02 mol de H⁺"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "ph-mezcla"
+   },
+   "esperado": {
+    "respuesta": "1"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "ph-mezcla"
+   },
+   "esperado": {
+    "respuesta": "1"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "ph-mezcla-theta"
+   },
+   "esperado": {
+    "respuesta": "13"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "neutralizacion",
+    "tipo": "ph-mezcla-theta"
+   },
+   "esperado": {
+    "respuesta": "13"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "volumen-equivalencia"
+   },
+   "esperado": {
+    "respuesta": "40 mL"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "volumen-equivalencia"
+   },
+   "esperado": {
+    "respuesta": "40 mL"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "concentracion-titulada"
+   },
+   "esperado": {
+    "respuesta": "0,15 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "concentracion-titulada"
+   },
+   "esperado": {
+    "respuesta": "0,15 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "ph-equivalencia"
+   },
+   "esperado": {
+    "respuesta": "Mayor que 7: queda CH₃COO⁻, una base débil"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "titulacion",
+    "tipo": "ph-equivalencia"
+   },
+   "esperado": {
+    "respuesta": "Mayor que 7: queda CH₃COO⁻, una base débil"
+   }
+  }
+ ]
+}

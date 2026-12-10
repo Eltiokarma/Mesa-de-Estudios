@@ -1,0 +1,87 @@
+{
+  "titulo": "Ácidos y bases: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La especie HCl puede dar un H⁺. ¿Cuál es su base conjugada? Datos: Par conjugado: dos especies que se diferencian en un solo H⁺. Un H⁺ lleva carga +1: quien lo pierde baja su carga en 1 y quien lo gana la sube en 1. Alternativas: A) H₂Cl⁺   B) Cl⁺   C) Cl⁻   D) Cl",
+      "respuesta": "C) Cl⁻",
+      "pasos": [
+        "HCl pierde un H⁺: un H menos en la fórmula y la carga baja en 1.",
+        "HCl → Cl⁻ + H⁺"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una solución de CH₃COOH tiene 0,5 mol/L y se ioniza 0,6 %. ¿Qué concentración de H⁺ tiene? Datos: Grado de ionización: α = [H⁺] / C · 100 %, con C la molaridad del ácido que se disolvió. Alternativas: A) 0,0003 mol/L   B) 0,3 mol/L   C) 0,003 mol/L   D) 0,497 mol/L   E) 0,5 mol/L",
+      "respuesta": "C) 0,003 mol/L",
+      "pasos": [
+        "De cada 100 moléculas se ionizan 0,6: se multiplica C por 0,006.",
+        "[H⁺] = 0,006 · 0,5 = 0,003 mol/L"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Una solución de Ca(OH)₂, una base fuerte, tiene 0,005 mol/L. ¿Cuál es su pH a 25 °C? Datos: pOH = −log [OH⁻]. A 25 °C: pH + pOH = 14. Una base fuerte se disocia por completo: cada fórmula entrega θ iones OH⁻ (en Ca(OH)₂, θ = 2). Alternativas: A) 9   B) 2   C) 13   D) 11,7   E) 12",
+      "respuesta": "E) 12",
+      "pasos": [
+        "Cada Ca(OH)₂ entrega 2 OH⁻: [OH⁻] = 0,01 mol/L, así que pOH = 2. El pH es lo que falta para 14.",
+        "pH = 14 − 2 = 12"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se mide el pH de dos muestras: el jugo de limón marca pH 2 y el café, pH 5. ¿Cuántas veces más H⁺ por litro tiene el jugo de limón? Datos: pH = −log [H⁺], con [H⁺] en mol/L. El logaritmo de una potencia de 10 es su exponente: log 10⁻³ = −3. Alternativas: A) 3 veces   B) 0,001 veces   C) 10 000 veces   D) 2,5 veces   E) 1000 veces",
+      "respuesta": "E) 1000 veces",
+      "pasos": [
+        "[H⁺] es 10⁻² mol/L en una muestra y 10⁻⁵ en la otra. Se dividen: los exponentes se restan.",
+        "10⁻² / 10⁻⁵ = 10³ = 1000 veces"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Una solución de HCOOH, un ácido débil, tiene 0,2 mol/L. ¿Cuál es su concentración de H⁺? Datos: K_a de HCOOH = 1,8 × 10⁻⁴. Si se ioniza menos del 5 %: [H⁺] = √(K_a · C). Alternativas: A) 3,6 × 10⁻⁵ mol/L   B) 0,2 mol/L   C) 0,013 mol/L   D) 0,006 mol/L   E) 0,03 mol/L",
+      "respuesta": "D) 0,006 mol/L",
+      "pasos": [
+        "Es un ácido débil: se usa su constante. El producto de K_a por C es 3,6 × 10⁻⁵, y su raíz es [H⁺].",
+        "[H⁺] = √(1,8 × 10⁻⁴ · 0,2) = 0,006 mol/L"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Se mezclan 100 mL de HNO₃ 0,25 mol/L con 100 mL de KOH 0,05 mol/L. ¿Cuál es el pH de la mezcla? Datos: Moles de soluto: n = C · V, con V en litros (1 L = 1000 mL). Neutralización: H⁺ + OH⁻ → H₂O, uno con uno. Los volúmenes se suman; la concentración de lo que sobra es sus moles entre el volumen total. pH = −log [H⁺], con [H⁺] en mol/L. Alternativas: A) 7   B) 0,7   C) 13   D) 1",
+      "respuesta": "D) 1",
+      "pasos": [
+        "Hay 0,025 mol de H⁺ y 0,005 mol de OH⁻: sobran 0,02 mol de H⁺ en 0,2 L de mezcla. Eso da [H⁺] = 0,1 mol/L.",
+        "pH = −log 10⁻¹ = 1"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Para titular 25 mL de una solución de H₂SO₄ se gastan 15 mL de NaOH 0,2 mol/L hasta el punto de equivalencia. ¿Cuál es la concentración del ácido? Datos: En el punto de equivalencia: θ_a · C_a · V_a = θ_b · C_b · V_b (a: el ácido; b: la base). En H₂SO₄, θ = 2; en NaOH, θ = 1. Alternativas: A) 0,1667 mol/L   B) 0,06 mol/L   C) 0,24 mol/L   D) 0,2 mol/L   E) 3 mol/L",
+      "respuesta": "B) 0,06 mol/L",
+      "pasos": [
+        "La base entregó 3 mmol de OH⁻: esos mismos milimoles de H⁺ tenía el ácido. Se despeja su concentración.",
+        "C_a = 1 · 0,2 · 15 / (2 · 25) = 0,06 mol/L"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una solución de un ácido débil HA tiene 0,2 mol/L y su pH es 3. ¿Cuánto vale su K_a? Datos: pH = −log [H⁺], con [H⁺] en mol/L. Para HA ⇌ H⁺ + A⁻: K_a = [H⁺] · [A⁻] / [HA]. Cada HA que se ioniza da un H⁺ y un A⁻; aquí se ioniza menos del 5 %. Alternativas: A) 10⁻³   B) 2 × 10⁻⁷   C) 10⁻⁶   D) 5 × 10⁻³   E) 5 × 10⁻⁶",
+      "respuesta": "E) 5 × 10⁻⁶",
+      "pasos": [
+        "Del pH: [H⁺] = 10⁻³ mol/L, y [A⁻] vale lo mismo. Casi todo el HA sigue entero: [HA] ≈ 0,2 mol/L.",
+        "K_a = (10⁻³)² / 0,2 = 5 × 10⁻⁶"
+      ]
+    }
+  ]
+}

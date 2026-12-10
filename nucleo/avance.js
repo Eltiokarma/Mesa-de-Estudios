@@ -132,6 +132,21 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 16 (10 dic): Corriente eléctrica y circuitos conservó sus seis ids, los seis con otra Predice y en otro orden
+    // (serie-paralelo pasa antes de fem-y-medidores), sin sumar ideas (docs/etapa16/propuesta-fisica.md): «Ya la estudié»
+    // no se toca.
+    { u: 'fisica.corriente-y-circuitos', p: 'prediccionCIR',
+      cambian: ['no-se-gasta', 'ohm-resistividad', 'serie-paralelo', 'fem-y-medidores', 'kirchhoff', 'potencia-joule'] },
+    // Etapa 16 (10 dic): Ángulo doble, mitad y triple conservó sus cuatro ids (angulo-doble, degradacion, angulo-mitad y
+    // angulo-triple), los cuatro con otra Predice, y sumó tangente-doble (docs/etapa16/propuesta-trigonometria.md).
+    // Quien terminó las cuatro de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.arcos-multiples', p: 'prediccionAM', e: 'estudiadaAM',
+      cambian: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'], antes: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'] },
+    // Etapa 16 (10 dic): Extrapolación conservó caso-nuevo, condicional y mundos-posibles, los tres con otra Predice, y
+    // sumó criterio-del-autor (docs/etapa16/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de
+    // antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.extrapolacion', p: 'prediccionEX', e: 'estudiadaEX',
+      cambian: ['caso-nuevo', 'condicional', 'mundos-posibles'], antes: ['caso-nuevo', 'condicional', 'mundos-posibles'] },
     // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
     // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
@@ -156,6 +171,11 @@
     { u: 'algebra.matrices-y-determinantes', p: 'prediccionMD', e: 'estudiadaMD',
       cambian: ['fila-por-columna', 'tipos-traza-transpuesta', 'determinante-area', 'inversa-adjunta', 'rango'],
       antes: ['fila-por-columna', 'tipos-traza-transpuesta', 'determinante-area', 'inversa-adjunta', 'rango'] },
+    // Etapa 16 (10 dic): Números complejos conservó sus seis ids, en otro orden y los seis con otra Predice
+    // (docs/etapa16/propuesta-algebra.md). Quien terminó las seis de antes conserva «Ya la estudié».
+    { u: 'algebra.numeros-complejos', p: 'prediccionNC', e: 'estudiadaNC',
+      cambian: ['forma-binomica', 'por-i-gira', 'conjugado-modulo', 'polar', 'raices', 'regiones'],
+      antes: ['por-i-gira', 'forma-binomica', 'conjugado-modulo', 'polar', 'raices', 'regiones'] },
     // Etapa 14 (3 dic): Identidades fundamentales conservó sus cuatro ids, los cuatro con otra Predice, y sumó
     // otras-pitagoricas (docs/etapa14/propuesta-trigonometria.md). Quien terminó las cuatro de antes conserva
     // «Ya la estudié»; la nueva le queda por hacer.
@@ -463,6 +483,17 @@
     { u: 'trigonometria.funciones-trigonometricas', p: 'prediccionFT', e: 'estudiadaFT',
       cambian: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'],
       antes: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'] },
+    // Etapa 16 (10 dic): Tablas, gráficos y suficiencia de datos conservó suficiencia con otra Predice; leer-con-escala y
+    // puntos-de-una-liga dejaron su lugar a cinco ideas nuevas (docs/etapa16/propuesta-razonamiento-matematico.md). Quien
+    // terminó las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.tablas-graficos-y-suficiencia', p: 'prediccionTG', e: 'estudiadaTG',
+      cambian: ['suficiencia'], antes: ['leer-con-escala', 'puntos-de-una-liga', 'suficiencia'] },
+    // Etapa 16 (10 dic): Rectas y planos en el espacio conservó sus seis ids, los seis con otra Predice
+    // (docs/etapa16/propuesta-geometria.md, decisión 2). No sumó ni quitó ideas: quien terminó las seis conserva
+    // «Ya la estudié».
+    { u: 'geometria.geometria-del-espacio', p: 'prediccionGE', e: 'estudiadaGE',
+      cambian: ['recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro', 'rectas-cruzadas', 'triedro'],
+      antes: ['recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro', 'rectas-cruzadas', 'triedro'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

@@ -1,0 +1,23 @@
+{
+  "id": "geo-rectas-planos",
+  "titulo": "Rectas y planos en el espacio",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.geometria-del-espacio"
+  ],
+  "temas": [
+    "Recta perpendicular a un plano",
+    "Proyección ortogonal",
+    "Ángulo entre recta y plano",
+    "Teorema de las tres perpendiculares",
+    "Ángulo diedro",
+    "Distancia entre rectas cruzadas",
+    "Ángulo triedro"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

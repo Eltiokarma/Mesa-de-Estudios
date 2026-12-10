@@ -3257,6 +3257,30 @@
     "GE13-cuenta-caras": {
      "respaldo": "hipotesis",
      "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"
+    },
+    "GE-ESP5": {
+     "respaldo": "hipotesis",
+     "describe": "Da la distancia al plano, o la del pie, cuando se pide la distancia a una recta"
+    },
+    "GE-ESP6": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los largos en vez de sus cuadrados"
+    },
+    "GE-ESP6-resta": {
+     "respaldo": "hipotesis",
+     "describe": "Resta los cuadrados cuando lo pedido es la hipotenusa"
+    },
+    "GE-ESP3-arista": {
+     "respaldo": "hipotesis",
+     "describe": "Toma una arista de la base como proyección de la diagonal de la caja"
+    },
+    "GE-ESP2": {
+     "respaldo": "hipotesis",
+     "describe": "Lee el ángulo en la base como si fuera el ángulo del espacio"
+    },
+    "GE-ESP2-otro": {
+     "respaldo": "hipotesis",
+     "describe": "Da el otro ángulo agudo de la base rectangular"
     }
    },
    "pares": [
@@ -4454,6 +4478,30 @@
    "version": "1.2.0",
    "minutos": 17,
    "errores": {
+    "T09-promedia-porcentajes": {
+     "respaldo": "hipotesis",
+     "describe": "Promedia los porcentajes de dos grupos de distinto tamaño (T09)"
+    },
+    "T27-suma-porcentajes": {
+     "respaldo": "hipotesis",
+     "describe": "Suma porcentajes que tienen bases distintas"
+    },
+    "T01-un-solo-grupo": {
+     "respaldo": "hipotesis",
+     "describe": "Responde con el porcentaje de un solo grupo, el más grande"
+    },
+    "T01-partidos-con-ganador": {
+     "respaldo": "hipotesis",
+     "describe": "Responde los partidos con ganador en vez de los empatados"
+    },
+    "T23-empate-quita-dos": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que cada empate le quita 2 puntos al total del torneo"
+    },
+    "T22-partidos-dobles": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta cada partido dos veces: n(n − 1) partidos"
+    },
     "RM4-resta-en-encuentro": {
      "respaldo": "hipotesis",
      "describe": "Resta las rapideces cuando los móviles van uno hacia el otro (RM4)"
@@ -5660,6 +5708,30 @@
     "TRID-SIN-UNO-olvida-el-uno": {
      "respaldo": "hipotesis",
      "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
+    },
+    "TRAM-LINEAL-duplica-la-tangente": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la tangente del doble es el doble de la tangente"
+    },
+    "TRAM-DENOMINADOR-uno-mas-el-cuadrado": {
+     "respaldo": "hipotesis",
+     "describe": "Pone 1 + tan²x en el denominador: obtiene el seno del doble"
+    },
+    "TRAM-SIN-DOS-olvida-el-dos": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el 2 del numerador de la tangente del doble"
+    },
+    "TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x": {
+     "respaldo": "hipotesis",
+     "describe": "Pone al seno de la mitad el signo que el seno tiene en el cuadrante de x"
+    },
+    "TRAM-SIN-RAIZ-da-el-cuadrado": {
+     "respaldo": "hipotesis",
+     "describe": "Da el cuadrado del seno de la mitad, sin sacar la raíz"
+    },
+    "TRAM-LINEAL-mitad-del-coseno": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la mitad del ángulo da la mitad del coseno"
     }
    },
    "pares": [

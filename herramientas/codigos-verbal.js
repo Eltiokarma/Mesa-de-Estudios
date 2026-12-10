@@ -27,7 +27,8 @@ function construir(md = fs.readFileSync(INFORME, 'utf8')) {
   // Desde la etapa 11, RVEn (los de «Eliminación de oraciones», después de los RVP).
   // Desde la etapa 12, RVTn (los de «El texto y sus tipos», después de los RVE).
   // Desde la etapa 13, RVRn (los de «Resumen y síntesis», después de los RVT).
-  const filas = [...md.matchAll(/^\| (RV[DASCKPETR]?\d+) \|(.*)\|\s*$/gm)];
+  // Desde la etapa 16, RVXn (los de «Extrapolación», después de los RVR).
+  const filas = [...md.matchAll(/^\| (RV[DASCKPETRX]?\d+) \|(.*)\|\s*$/gm)];
   const out = {};
   for (const [, id, resto] of filas) {
     const celdas = resto.split(' | ').map(x => x.trim());

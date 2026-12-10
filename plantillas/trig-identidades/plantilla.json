@@ -6,6 +6,9 @@
     "trigonometria.arcos-multiples",
     "trigonometria.arcos-compuestos"
   ],
+  "rehacer": [
+    "trigonometria.arcos-multiples"
+  ],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

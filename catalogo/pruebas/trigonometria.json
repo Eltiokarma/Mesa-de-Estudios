@@ -391,6 +391,30 @@
     "TRID-SIN-UNO-olvida-el-uno": {
       "respaldo": "hipotesis",
       "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
+    },
+    "TRAM-LINEAL-duplica-la-tangente": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la tangente del doble es el doble de la tangente"
+    },
+    "TRAM-DENOMINADOR-uno-mas-el-cuadrado": {
+      "respaldo": "hipotesis",
+      "describe": "Pone 1 + tan²x en el denominador: obtiene el seno del doble"
+    },
+    "TRAM-SIN-DOS-olvida-el-dos": {
+      "respaldo": "hipotesis",
+      "describe": "Olvida el 2 del numerador de la tangente del doble"
+    },
+    "TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x": {
+      "respaldo": "hipotesis",
+      "describe": "Pone al seno de la mitad el signo que el seno tiene en el cuadrante de x"
+    },
+    "TRAM-SIN-RAIZ-da-el-cuadrado": {
+      "respaldo": "hipotesis",
+      "describe": "Da el cuadrado del seno de la mitad, sin sacar la raíz"
+    },
+    "TRAM-LINEAL-mitad-del-coseno": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la mitad del ángulo da la mitad del coseno"
     }
   },
   "pares": [
@@ -2542,6 +2566,140 @@
             "texto": "24/49",
             "valor": 0.4897959183673469,
             "error": "TRID-MITAD-no-divide-entre-2"
+          }
+        ]
+      }
+    },
+    {
+      "par": "am-01",
+      "plantilla": "trig-multiples",
+      "unidad": "trigonometria.arcos-multiples",
+      "mide": "Tangente del ángulo doble: dos veces la tangente entre 1 menos su cuadrado",
+      "A": {
+        "enunciado": "Si tan x = 2/7, ¿cuánto vale tan 2x?",
+        "datos": {
+          "modelo": {
+            "t": 0.2857142857142857
+          }
+        },
+        "opciones": [
+          {
+            "texto": "4/7",
+            "valor": 0.5714285714285714,
+            "error": "TRAM-LINEAL-duplica-la-tangente"
+          },
+          {
+            "texto": "28/45",
+            "valor": 0.6222222222222222,
+            "correcta": true
+          },
+          {
+            "texto": "28/53",
+            "valor": 0.5283018867924528,
+            "error": "TRAM-DENOMINADOR-uno-mas-el-cuadrado"
+          },
+          {
+            "texto": "14/45",
+            "valor": 0.3111111111111111,
+            "error": "TRAM-SIN-DOS-olvida-el-dos"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si tan x = 3/7, ¿cuánto vale tan 2x?",
+        "datos": {
+          "modelo": {
+            "t": 0.42857142857142855
+          }
+        },
+        "opciones": [
+          {
+            "texto": "21/29",
+            "valor": 0.7241379310344828,
+            "error": "TRAM-DENOMINADOR-uno-mas-el-cuadrado"
+          },
+          {
+            "texto": "21/40",
+            "valor": 0.525,
+            "error": "TRAM-SIN-DOS-olvida-el-dos"
+          },
+          {
+            "texto": "21/20",
+            "valor": 1.05,
+            "correcta": true
+          },
+          {
+            "texto": "6/7",
+            "valor": 0.8571428571428571,
+            "error": "TRAM-LINEAL-duplica-la-tangente"
+          }
+        ]
+      }
+    },
+    {
+      "par": "am-02",
+      "plantilla": "trig-multiples",
+      "unidad": "trigonometria.arcos-multiples",
+      "mide": "Seno del ángulo mitad: el signo lo pone el cuadrante de x/2, no el de x",
+      "A": {
+        "enunciado": "Si cos x = 31/49 y x está en el cuadrante IV, ¿cuánto vale sen(x/2)?",
+        "datos": {
+          "modelo": {
+            "c": 0.6326530612244898,
+            "q": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "−3/7",
+            "valor": -0.42857142857142855,
+            "error": "TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x"
+          },
+          {
+            "texto": "9/49",
+            "valor": 0.1836734693877551,
+            "error": "TRAM-SIN-RAIZ-da-el-cuadrado"
+          },
+          {
+            "texto": "31/98",
+            "valor": 0.3163265306122449,
+            "error": "TRAM-LINEAL-mitad-del-coseno"
+          },
+          {
+            "texto": "3/7",
+            "valor": 0.42857142857142855,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si cos x = 41/49 y x está en el cuadrante IV, ¿cuánto vale sen(x/2)?",
+        "datos": {
+          "modelo": {
+            "c": 0.8367346938775511,
+            "q": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "2/7",
+            "valor": 0.2857142857142857,
+            "correcta": true
+          },
+          {
+            "texto": "41/98",
+            "valor": 0.41836734693877553,
+            "error": "TRAM-LINEAL-mitad-del-coseno"
+          },
+          {
+            "texto": "−2/7",
+            "valor": -0.2857142857142857,
+            "error": "TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x"
+          },
+          {
+            "texto": "4/49",
+            "valor": 0.08163265306122448,
+            "error": "TRAM-SIN-RAIZ-da-el-cuadrado"
           }
         ]
       }

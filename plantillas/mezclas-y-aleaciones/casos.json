@@ -1,0 +1,208 @@
+{
+  "plantilla": "mezclas-y-aleaciones",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo (12), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 16 (10 dic 2026): los 12 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad aritmetica/casos.py, Python con fracciones exactas y fuerza bruta donde se puede). 12/12 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "precio-medio"
+      },
+      "entrada": {
+        "idea": "precio-medio",
+        "tipo": "pm2",
+        "c1": 3,
+        "p1": 5,
+        "c2": 12,
+        "p2": 9
+      },
+      "esperado": {
+        "respuesta": 8.2
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "precio-medio"
+      },
+      "entrada": {
+        "idea": "precio-medio",
+        "tipo": "falta",
+        "c1": 3,
+        "p1": 3,
+        "c2": 5,
+        "pm": 8
+      },
+      "esperado": {
+        "respuesta": 11
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "concentracion"
+      },
+      "entrada": {
+        "idea": "concentracion",
+        "tipo": "agua",
+        "T": 20,
+        "p": 80,
+        "w": 5
+      },
+      "esperado": {
+        "respuesta": 64
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "concentracion"
+      },
+      "entrada": {
+        "idea": "concentracion",
+        "tipo": "juntar",
+        "T1": 8,
+        "p1": 10,
+        "T2": 24,
+        "p2": 70
+      },
+      "esperado": {
+        "respuesta": 55
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "aspa"
+      },
+      "entrada": {
+        "idea": "aspa",
+        "tipo": "total",
+        "T": 90,
+        "p1": 15,
+        "p2": 60,
+        "m": 30
+      },
+      "esperado": {
+        "respuesta": 60
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "aspa"
+      },
+      "entrada": {
+        "idea": "aspa",
+        "tipo": "otro",
+        "c1": 5,
+        "p1": 5,
+        "p2": 13,
+        "m": 11
+      },
+      "esperado": {
+        "respuesta": 15
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "retirar-reponer"
+      },
+      "entrada": {
+        "idea": "retirar-reponer",
+        "tipo": "una",
+        "T": 50,
+        "p": 60,
+        "x": 20
+      },
+      "esperado": {
+        "respuesta": 36
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "retirar-reponer"
+      },
+      "entrada": {
+        "idea": "retirar-reponer",
+        "tipo": "dos",
+        "T": 80,
+        "p": 40,
+        "x": 60
+      },
+      "esperado": {
+        "respuesta": 2.5
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "venta"
+      },
+      "entrada": {
+        "idea": "venta",
+        "tipo": "gan",
+        "c1": 30,
+        "p1": 5,
+        "c2": 10,
+        "p2": 9,
+        "g": 30
+      },
+      "esperado": {
+        "respuesta": 7.8
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "venta"
+      },
+      "entrada": {
+        "idea": "venta",
+        "tipo": "gratis",
+        "T": 24,
+        "p": 8,
+        "w": 8,
+        "g": 40
+      },
+      "esperado": {
+        "respuesta": 8.4
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "quilates"
+      },
+      "entrada": {
+        "idea": "quilates",
+        "tipo": "fundir",
+        "W1": 8,
+        "K1": 14,
+        "W2": 20,
+        "K2": 21
+      },
+      "esperado": {
+        "respuesta": 19
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "quilates"
+      },
+      "entrada": {
+        "idea": "quilates",
+        "tipo": "gramos",
+        "W": 20,
+        "K": 21
+      },
+      "esperado": {
+        "respuesta": 17.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rm-datos-ideas",
+  "titulo": "Tablas, gráficos y suficiencia: casillas, sectores, porcentajes, torneos, goles y datos que alcanzan",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-matematico.tablas-graficos-y-suficiencia"
+  ],
+  "temas": [
+    "Lectura de tablas y gráficos",
+    "Situaciones deportivas",
+    "Suficiencia de datos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

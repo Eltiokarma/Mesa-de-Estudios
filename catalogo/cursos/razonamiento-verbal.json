@@ -205,7 +205,7 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": ["razonamiento-verbal.inferencias"],
-      "plantillas": ["lectura-verbal"],
+      "plantillas": ["extrapolacion", "lectura-verbal"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {

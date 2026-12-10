@@ -1,0 +1,22 @@
+{
+  "id": "complejos-practica",
+  "titulo": "Números complejos",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.numeros-complejos"
+  ],
+  "temas": [
+    "Unidad imaginaria",
+    "Forma binómica y operaciones",
+    "Conjugado y módulo",
+    "Forma polar y exponencial",
+    "Fórmula de De Moivre y raíces",
+    "Regiones en el plano complejo"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
