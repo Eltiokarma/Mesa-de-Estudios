@@ -2163,7 +2163,8 @@
        "/plantillas/equilibrio-practica/motor.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/kit/piezas/quim-equilibrio.js"
       ],
       "ideas": 6,
       "titulos": {

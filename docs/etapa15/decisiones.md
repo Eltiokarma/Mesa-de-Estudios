@@ -7,6 +7,18 @@ ninguna tiene `calidad: 2` y nada se integró a `main`.** Todo está en la rama 
 Lo que dice cada sección sale del reporte final de cada constructor. La sesión solo miró las capturas de Juega,
 Predice y La regla de la idea 1 de siete unidades (falta química), en su primera versión. **La suite entera no se corrió.**
 
+## Tercer tramo (10 dic, tarde): terminar y auditar
+
+Una sesión nueva retomó la etapa. Al arrancar, `npm run catalogo` y las cuatro pruebas compartidas dieron 10 fallas,
+todas de unidades en obra: `pruebas.test.js` en física (formas paralelas, `est-01`/`est-02` repiten el generador, atajo
+distinto en A y B), geometría (formas, distractores fuera del motor, `sim-01` repite el generador), RM (formas, errores
+`FS-E08`/`FS-E10` fuera del diccionario, `fs-01`/`fs-02` repiten el generador) y álgebra (`pln-01A` trae la respuesta en
+el enunciado); `teoria.test.js` en química (9 títulos de ejemplo de 7 palabras). Avance y catálogo, en verde.
+
+Se lanzó un agente por unidad que termina el «Falta» de su sección y después audita (no escribió la unidad), con el
+encargo común en el scratchpad de la sesión (copia del método: `cierre-delegado.md` + `5-auditor.md`). Luego van el
+lector en frío y las correcciones. Si este tramo se corta, lo que haya quedado está en el commit WIP más reciente.
+
 ## Segundo tramo, cortado a los pocos minutos (léelo primero)
 
 A las 05:45 UTC la coordinadora pidió seguir y los ocho constructores se reanudaron para terminar su lista de
