@@ -1300,7 +1300,7 @@
     regla: {
       texto: 'Con un cateto y θ, multiplica el cateto que conoces por la razón de θ que tiene arriba el lado que buscas y abajo el que conoces.',
       ecuacion: [junto([CA, ' = ', CO, ' · cot ', th]), SEP, junto(['H = ', CO, ' · csc ', th]), SEP, junto([CO, ' = ', CA, ' · tan ', th]), SEP, junto(['H = ', CA, ' · sec ', th])],
-      condicion: ['θ agudo y lados nombrados desde θ; ', junto(['cot θ = ', CA, '/', CO]), ', ', junto(['sec θ = H/', CA]), ' y ', junto(['csc θ = H/', CO]), '.'],
+      condicion: 'θ agudo y lados nombrados desde θ; cot θ = CA/CO, sec θ = H/CA y csc θ = H/CO.',
       voz: 'El buscado en el numerador: así nunca divides.',
       dibujo: { pieza: VI, datos: triFig(3, 4, { h: 'H', t: 'θ', co: 'CO', ca: 'CA' }, { escala: true }), estado: {} },
     },

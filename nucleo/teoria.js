@@ -521,9 +521,16 @@
       const r = idea.regla;
       if (!r || !r.texto) mal(d, 'sin regla');
       else {
+        // El lector (app/teoria.js, reglaHTML) muestra el texto y la condición con esc(): un arreglo con nodos de ecuación
+        // sale como «[object Object]» (10 dic, etapas 16 y 17). Las letras van en `ecuacion`; el texto, plano.
+        if (typeof r.texto !== 'string') mal(`${d} regla`, 'el texto de la regla es texto plano (string): un arreglo con nodos sale como «[object Object]»; las letras van en la ecuación');
         tope(`${d} regla`, 'regla', r.texto);
         if (r.ecuacion) ecuacion(`${d} regla`, r.ecuacion);
-        if (!r.condicion) mal(d, 'regla sin condición (cuándo vale)'); else tope(`${d} regla`, 'condicion', r.condicion);
+        if (!r.condicion) mal(d, 'regla sin condición (cuándo vale)');
+        else {
+          if (typeof r.condicion !== 'string') mal(`${d} regla`, 'la condición de la regla es texto plano (string): un arreglo con nodos sale como «[object Object]»');
+          tope(`${d} regla`, 'condicion', r.condicion);
+        }
         // Dibujo propio de la regla (opcional, 18 nov): { pieza?, datos, estado? }, puro y sin NaN, como los otros momentos.
         if (r.dibujo !== undefined) {
           if (!r.dibujo || typeof r.dibujo !== 'object' || r.dibujo.datos === undefined) mal(`${d} regla (dibujo)`, 'el dibujo de la regla es { pieza?, datos, estado? }');
