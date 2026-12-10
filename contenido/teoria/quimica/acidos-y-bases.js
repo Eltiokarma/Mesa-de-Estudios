@@ -17,7 +17,7 @@
  * [OH⁻] concentraciones de esos iones (H⁺ es la forma corta de H₃O⁺), V volumen, n moles, α grado de ionización, K_a, K_b
  * y K_w constantes, θ los H⁺ u OH⁻ que entrega cada fórmula (como en Soluciones), HA un ácido cualquiera y A⁻ su base
  * conjugada, B una base cualquiera; subíndices a (ácido) y b (base).
- * Mapa de colores (propuesta §8, un color fijo por magnitud): toda concentración naranja (c-o: C, [H⁺], [OH⁻]), V
+ * Mapa de colores (propuesta §8, un color fijo por magnitud): la molaridad C naranja (c-o); [H⁺] y [OH⁻] en tinta (lector en frío, 10 dic: junto a C no se distinguían), V
  * turquesa (c-i), n violeta (c-f), como en Soluciones; pH y pOH carmín (c-h). Las constantes, α y θ en tinta. Las
  * partículas van con la paleta de elementos (nucleo/elementos.js), nunca junto a un color de variable.
  * Objetos de la primera pantalla (quim-acidos, de prueba): el limón y el jabón (1), dos frascos iguales (2), el medidor
@@ -49,11 +49,11 @@
   const Co = col('c-o', 'concentración'), Vi = col('c-i', 'volumen'), Nf = col('c-f', 'moles'), Ph = col('c-h', 'pH');
   const sb = (x, s) => ({ sub: [x, s] });
   const Ka = sb('K', 'a'), Kb = sb('K', 'b'), Kw = sb('K', 'w');
-  const C_ = Co('C'), V_ = Vi('V'), n_ = Nf('n'), pH_ = Ph('pH'), pOH_ = Ph('pOH'), H_ = Co('[H⁺]'), OH_ = Co('[OH⁻]');
+  const C_ = Co('C'), V_ = Vi('V'), n_ = Nf('n'), pH_ = Ph('pH'), pOH_ = Ph('pOH'), H_ = '[H⁺]', OH_ = '[OH⁻]';
   // De un texto a partes: cada letra toma su color y los subíndices escritos con «_» pasan a subíndices de verdad.
-  const RE = /(?<![A-Za-zÁ-úñ0-9₀-₉])(\[[^\]\s]+\]|pOH|pH|K_[abw]|θ_[ab]|[CV]_[ab]|[CV][₁₂]?|n)(?![A-Za-zÁ-úñ₀-₉(])/g;
+  const RE = /(?<![A-Za-zÁ-úñ0-9₀-₉°])(\[[^\]\s]+\]|pOH|pH|K_[abw]|θ_[ab]|[CV]_[ab]|[CV][₁₂]?|n)(?![A-Za-zÁ-úñ₀-₉(])/g;
   function ficha(t) {
-    if (t[0] === '[') return Co(t);
+    if (t[0] === '[') return t;
     if (t === 'pH' || t === 'pOH') return Ph(t);
     if (t[0] === 'K' || t[0] === 'θ') return sb(t[0], t[2]);
     if (t[1] === '_') return sb((t[0] === 'C' ? Co : Vi)(t[0]), t[2]);
@@ -135,7 +135,8 @@
       atomos: [{ id: 'a', t: P.a, x: 0, y: 0 }, { id: 'h', t: 'H', x: 1.15, y: 0 }, { id: 'b', t: P.b, x: 3.4, y: 0 },
         { id: 'a2', t: P.ac, x: 0.1, y: 1.9, desde: 2 }, { id: 'h2', t: 'H', x: 2.5, y: 1.9, desde: 2 }, { id: 'b2', t: P.bc, x: 3.6, y: 1.9, desde: 2 }],
       enlaces: [{ a: 'a', b: 'h' }, { a: 'h2', b: 'b2', desde: 2 }],
-      textos: [{ x: 1.85, y: 0, t: '+' }, { x: 1.85, y: 1.9, t: '+', desde: 2 }],
+      // Lector en frío (10 dic): «H—NH₃⁺» no se reconocía como NH₄⁺; debajo va su fórmula de siempre.
+      textos: [{ x: 1.85, y: 0, t: '+' }, { x: 1.85, y: 1.9, t: '+', desde: 2 }, { x: 3.1, y: pares ? 2.95 : 2.75, t: `(${P.cj})`, desde: 2 }],
       flechas: [{ de: [1.3, -0.5], a: [3.1, -0.5], desde: 1 }],
       resaltos: pares ? [{ atomos: ['a', 'h', 'a2'], texto: 'par 1', desde: 3 }, { atomos: ['b', 'h2', 'b2'], texto: 'par 2', desde: 4 }] : [],
       alt: `${P.n} + ${P.b}: arriba, el ${P.n} con su H unido y, al lado, ${P.b}${corte >= 2 ? `; abajo, lo que queda: ${P.ac} y ${P.cj}, con el H ya unido al ${P.b}` : corte === 1 ? '; una flecha lleva el H de uno al otro' : ''}.` }, estado: { corte } };
@@ -340,11 +341,11 @@
       { estado: { corte: 1 }, texto: `HCl a 0,1 mol/L: las ${gota('hcl', 0.1).tot} moléculas se ionizaron. Un ácido que se ioniza por completo es un ácido fuerte, y su ecuación lleva una sola flecha.`, ecuacion: ['HCl → H⁺ + Cl⁻'] },
       { estado: { corte: 2 }, texto: `HF a la misma concentración: solo ${gota('hf', 0.1).ion} de ${gota('hf', 0.1).tot}. Es un ácido débil, y su ecuación lleva doble flecha: unas moléculas se rompen mientras otras se vuelven a formar.`, ecuacion: ['HF ⇌ H⁺ + F⁻'] },
       { estado: { corte: 2 }, texto: 'La parte ionizada se llama grado de ionización, α: compara los H⁺ que hay con el ácido que se disolvió. Para el HF de la lupa, la medida exacta da esto.', ecuacion: ['α = ', { frac: [H_, C_] }, ` · 100 % ≈ ${f(100 * HF1.ionizacion, 1)} %`] },
-      { estado: { corte: 2 }, texto: `En la predicción, el acético se ioniza ${f(100 * AC.ionizacion, 1)} %. Eso basta para pasar al HCl de ${f(P2.hcl, 4)} mol/L, que da todo lo suyo.`, ecuacion: [H_, ` ≈ ${f(AC.ionizacion, 3)} · ${f(P2.ac, 1)} ≈ `, Co(`${f(P2.hAc, 4)} mol/L`)] },
+      { estado: { corte: 2 }, texto: `En la predicción, el acético se ioniza ${f(100 * AC.ionizacion, 1)} %. Eso basta para pasar al HCl de ${f(P2.hcl, 4)} mol/L, que da todo lo suyo.`, ecuacion: [H_, ` ≈ ${f(AC.ionizacion, 3)} · ${f(P2.ac, 1)} ≈ `, `${f(P2.hAc, 4)} mol/L`] },
       { estado: { corte: 2 }, texto: ['Fuerte o débil es de cada ácido, y lo mide su ', Ka, '. Concentrado o diluido es de cada solución. Cuanto más fuerte es un ácido, más débil es su base conjugada.'] },
     ] }, { pieza: 'quim-particulas', datos: lupa([cajaGota('hcl', 0.1, 1), cajaGota('hf', 0.1, 2)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`, L2D).datos }),
     regla: {
-      texto: ['Un ácido fuerte se ioniza por completo; uno débil, solo en parte: su grado de ionización, α, es la parte ionizada de lo disuelto. Fuerte no es concentrado: la fuerza es del ácido y la concentración, de la solución. A mayor constante de acidez, ', Ka, ', más fuerte es el ácido y más débil su base conjugada.'],
+      texto: 'Un ácido fuerte se ioniza por completo; uno débil, solo en parte: su grado de ionización, α, es la parte ionizada de lo disuelto. Fuerte no es concentrado: la fuerza es del ácido y la concentración, de la solución. A mayor constante de acidez, Kₐ, más fuerte es el ácido y más débil su base conjugada.',
       ecuacion: ['α = ', { frac: [H_, C_] }, ' · 100 %'],
       condicion: 'el ácido entrega un solo H⁺ por molécula. En los exámenes son ácidos fuertes HCl, HBr, HI, HNO₃, HClO₄ y H₂SO₄, y bases fuertes NaOH, KOH, Ca(OH)₂ y Ba(OH)₂; los demás se toman como débiles.',
       voz: 'Fuerte es cuánto se ioniza; concentrado, cuánto hay.',
@@ -426,7 +427,7 @@
       mision: { texto: 'Encuentra el punto donde hay tanto H⁺ como OH⁻.', logrado: v => Math.abs(MA.desdePH(v.k).H - MA.desdePH(v.k).OH) < 1e-12, bien: 'Listo: los dos valen 10⁻⁷ mol/L. A una solución así se le llama neutra.' },
       voz: 'Mira el exponente del H⁺ y el número del medidor.',
       leyenda: [{ s: pH_, t: 'lo que marca el medidor, sin unidad' }, { s: H_, t: 'moles de H⁺ en cada litro' }, { s: OH_, t: 'moles de OH⁻ en cada litro' }, { s: 'k', t: 'tú lo eliges: [H⁺] = 10⁻ᵏ mol/L' }],
-      controles: [{ id: 'k', etiqueta: 'k', color: 'c-o', min: 0, max: 14, paso: 1, inicio: 3, decimales: 0 }],
+      controles: [{ id: 'k', etiqueta: 'k', min: 0, max: 14, paso: 1, inicio: 3, decimales: 0 }],
       dibujo: v => RECTA([{ tipo: 'punto', x: v.k, color: 'h', rotulo: `pH ${v.k}`, fila: 1 }]),
       lectura: v => [H_, ` = 10${sup(-v.k)} y `, OH_, ` = 10${sup(v.k - 14)} mol/L: `, Ph(`pH ${v.k}`)],
       minimo: 3,
@@ -448,7 +449,7 @@
     },
     mira: Object.assign({ voz: 'Del exponente al pH, y del pH al pOH.', pasos: [
       { estado: { corte: 1 }, texto: 'Con 10⁻² mol/L de H⁺ el medidor marcó 2, y con 10⁻³, marcó 3. El pH es el exponente de esa concentración con el signo cambiado: menos su logaritmo.', ecuacion: [pH_, ' = −log ', H_] },
-      { estado: { corte: 2 }, texto: 'Al diluir 100 veces, la concentración de H⁺ se divide entre 100 y baja dos potencias de 10. Cada unidad de pH es un factor 10 en los H⁺.', ecuacion: [H_, ' = 10⁻² / 10² = ', Co('10⁻⁴ mol/L')] },
+      { estado: { corte: 2 }, texto: 'Al diluir 100 veces, la concentración de H⁺ se divide entre 100 y baja dos potencias de 10. Cada unidad de pH es un factor 10 en los H⁺.', ecuacion: [H_, ' = 10⁻² / 10² = ', '10⁻⁴ mol/L'] },
       { estado: { corte: 2 }, texto: ['El agua misma se ioniza un poco. A 25 °C, el producto de las concentraciones de H⁺ y de OH⁻ vale siempre lo mismo: la constante del agua, ', Kw, '.'], ecuacion: [H_, ' · ', OH_, ' = ', Kw, ' = 10⁻¹⁴'] },
       { estado: { corte: 3 }, texto: 'Con los OH⁻ se define igual el pOH. Como el producto es 10⁻¹⁴, los dos exponentes siempre suman 14.', ecuacion: [pH_, ' + ', pOH_, ' = 14'] },
       { estado: { corte: 3 }, texto: 'Si hay tanto H⁺ como OH⁻, cada uno vale 10⁻⁷ mol/L y el pH es 7: la solución es neutra. Bajo 7 es ácida; sobre 7, básica.' },
@@ -456,9 +457,9 @@
     ] }, { pieza: 'recta', datos: RECTA([{ tipo: 'punto', x: 2, color: 'h', rotulo: '10⁻² mol/L', fila: 1, desde: 1 }, { tipo: 'salto', a: 2, b: 4, color: 'h', rotulo: 'entre 100', fila: 2, desde: 2 },
       { tipo: 'punto', x: 7, rotulo: 'neutro', fila: 1, abierto: true, desde: 3 }]).datos }),
     regla: {
-      texto: ['El pH es menos el logaritmo de la concentración de H⁺, y el pOH, lo mismo con los OH⁻. A 25 °C suman 14, porque el producto de las dos concentraciones es ', Kw, '. Cada unidad de pH es un factor 10: a menor pH, más ácida. En un ácido o una base fuertes, cada fórmula entrega θ iones.'],
+      texto: 'El pH es menos el logaritmo de [H⁺]; el pOH, lo mismo con [OH⁻]. Suman 14: el producto de [H⁺] y [OH⁻] es la constante del agua, 10⁻¹⁴. Cada unidad de pH es un factor 10; a menor pH, más ácida. Un ácido o una base fuertes entregan θ iones por fórmula: los H⁺ u OH⁻ de cada una.',
       ecuacion: [pH_, ' = −log ', H_, SEP, pH_, ' + ', pOH_, ' = 14'],
-      condicion: ['la solución está a 25 °C, donde ', Kw, ' = 10⁻¹⁴, y está diluida. En H₂SO₄ y Ca(OH)₂, θ = 2. Si un ácido se diluye hasta cerca de 10⁻⁷ mol/L, se cuenta también el H⁺ del agua.'],
+      condicion: 'la solución está a 25 °C, donde la constante del agua vale 10⁻¹⁴. En H₂SO₄, Ca(OH)₂ y Ba(OH)₂, θ = 2. Si un ácido se diluye hasta cerca de 10⁻⁷ mol/L, se cuenta también el H⁺ del agua.',
       voz: 'El pH es el exponente del H⁺, cambiado de signo.',
       dibujo: RECTA([{ tipo: 'distancia', a: 0, b: 7, rotulo: 'ácida', fila: 1 }, { tipo: 'distancia', a: 7, b: 14, rotulo: 'básica', fila: 1 }, { tipo: 'punto', x: 7, rotulo: 'neutra', fila: 2, abierto: true }]),
     },
@@ -573,7 +574,7 @@
       { estado: { corte: 2 }, texto: 'En un par conjugado, las dos constantes multiplicadas dan la del agua: cuanto mayor es una, menor es la otra.', ecuacion: [Ka, ' · ', Kb, ' = ', Kw] },
     ] }, { pieza: 'quim-particulas', datos: lupaDil.datos }),
     regla: {
-      texto: ['La constante de acidez, ', Ka, ', es el cociente de las concentraciones en el equilibrio: los dos iones multiplicados, entre el ácido entero. No cambia al diluir. Si se ioniza menos del 5 %, los H⁺ salen con la raíz. Con una base débil se usa ', Kb, ' y salen los OH⁻. En un par conjugado, el producto de las dos es ', Kw, '.'],
+      texto: 'La constante de acidez, Kₐ, es el cociente de concentraciones en el equilibrio: los dos iones multiplicados, entre el ácido entero. No cambia al diluir. Si se ioniza menos del 5 %, los H⁺ salen con la raíz. Una base débil tiene su constante de basicidad, que da los OH⁻. En un par conjugado, su producto es 10⁻¹⁴.',
       ecuacion: [Ka, ' = ', { frac: [['[H⁺] · [A⁻]'], ['[HA]']] }, SEP, H_, ' = ', { raiz: [Ka, ' · ', C_] }, SEP, Ka, ' · ', Kb, ' = ', Kw],
       condicion: 'la solución está en equilibrio a 25 °C y el ácido da un solo H⁺. La raíz vale si se ioniza menos del 5 %; si no, se resuelve la ecuación completa. [HA] es el ácido que quedó entero.',
       voz: 'La constante no cambia al diluir; la parte ionizada, sí.',
@@ -685,12 +686,12 @@
       { estado: {}, texto: 'Primero los moles de cada uno, con el volumen en litros. El ácido trae estos moles de H⁺.', ecuacion: [n_, ' = 0,2 · 0,2 = ', Nf(`${cn(p5.nA)} mol`)] },
       { estado: {}, texto: 'La base trae la mitad de moles de OH⁻. Reaccionan uno con uno, hasta que el OH⁻ se acaba.', ecuacion: [n_, ' = 0,1 · 0,2 = ', Nf(`${cn(p5.nB)} mol`)] },
       { estado: {}, texto: 'Lo que sobra es H⁺, y queda repartido en todo el líquido: los dos volúmenes se suman.', ecuacion: [`${cn(p5.nA)} − ${cn(p5.nB)} = `, Nf(`${cn(p5.ex)} mol de H⁺`)] },
-      { estado: {}, texto: 'La concentración de lo que sobra son esos moles entre los 0,4 L de mezcla.', ecuacion: [H_, ` = ${cn(p5.ex)} / 0,4 = `, Co(`${cn(p5.H)} mol/L`)] },
+      { estado: {}, texto: 'La concentración de lo que sobra son esos moles entre los 0,4 L de mezcla.', ecuacion: [H_, ` = ${cn(p5.ex)} / 0,4 = `, `${cn(p5.H)} mol/L`] },
       { estado: {}, texto: 'Y de ahí sale el pH, con log 5 igual a 0,70: la mezcla queda ácida.', ecuacion: [pH_, ' = 2 − 0,70 = ', Ph(f(P5.pH, 2))] },
       { estado: {}, texto: 'Si la base entrega 2 OH⁻ por fórmula, como el Ca(OH)₂, o el ácido 2 H⁺, como el H₂SO₄, sus moles se multiplican por ese número, θ.', ecuacion: [n_, ' = θ · ', C_, ' · ', V_] },
     ] }, { pieza: 'quim-particulas', datos: lupaNeu(4, 'Cada dibujo: 0,005 mol').datos }),
     regla: {
-      texto: 'Neutralizar es juntar H⁺ con OH⁻ para formar agua, uno con uno. Se cuentan los moles de cada uno, con el θ de su fórmula, y se restan. Lo que sobra, entre el volumen total, da la concentración de H⁺ o de OH⁻, y de ahí el pH. Si no sobra nada, el pH es 7.',
+      texto: 'Neutralizar es juntar H⁺ con OH⁻ para formar agua, uno con uno. Se cuentan los moles de cada uno, con su θ (los H⁺ u OH⁻ de cada fórmula), y se restan. Lo que sobra, entre el volumen total, da la concentración de H⁺ o de OH⁻, y de ahí el pH. Si no sobra nada, el pH es 7.',
       ecuacion: [n_, ' = θ · ', C_, ' · ', V_, SEP, H_, ' = ', { frac: [['moles que sobran'], [V_, ' total']] }],
       condicion: 'el ácido y la base son fuertes, los volúmenes se pueden sumar y la temperatura es 25 °C. Si sobra OH⁻, primero sale el pOH. Volúmenes iguales no significan moles iguales.',
       voz: 'Primero moles; después, volumen total; al final, pH.',

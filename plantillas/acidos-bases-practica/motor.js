@@ -195,7 +195,7 @@
   function gradoIonizacion(rng, banco = 'ahoraTu') {
     const [fo, C, x] = rng.elegir(GI[banco] || GI.ahoraTu), a = red(100 * x / C);
     return { correcta: pct(a), clave: a, _datos: { fo, C, x },
-      enunciado: ['Se disuelve ', fo, ' hasta ', v('o', molL(C)), '. En el equilibrio se mide ', v('o', `[H⁺] = ${molL(x)}`), '.'],
+      enunciado: ['Se disuelve ', fo, ' hasta ', v('o', molL(C)), '. En el equilibrio se mide ', String(`[H⁺] = ${molL(x)}`), '.'],
       pregunta: ['¿Qué porcentaje del ácido se ionizó?'], datos: [D2.alfa],
       errores: [errN('QM-QUEDA', red(100 * (C - x) / C), pct, t => `Bien que comparas con lo disuelto. Pero ${t} es la parte que quedó entera; se pide la que se ionizó`),
         errN('QM-SIN-CIEN', red(x / C), pct, t => `Bien la división de [H⁺] entre C. Pero falta pasar a porcentaje: sin multiplicar por 100 queda ${t}`),
@@ -203,7 +203,7 @@
         errN('E04', 100, pct, t => `Bien para un ácido fuerte, que se ioniza entero. Pero aquí [H⁺] es mucho menor que C: no llega a ${t}`)],
       solucion: [['Lo que se ionizó, entre lo que se disolvió, por 100.'], [`α = ${cn(x)} / ${cn(C)} · 100 % = `, pct(a)]],
       pasos: [paso('pide', 'Piden qué parte del ácido disuelto soltó su H⁺, en porcentaje.'),
-        paso('datos', ['Se disolvieron ', v('o', molL(C)), ' y hay ', v('o', molL(x)), ' de H⁺.']),
+        paso('datos', ['Se disolvieron ', v('o', molL(C)), ' y hay ', String(molL(x)), ' de H⁺.']),
         paso('regla', 'El grado de ionización compara lo que se ionizó con lo que se disolvió.', ['α = [H⁺] / C · 100 %']),
         paso('cuentas', 'Divido y paso a porcentaje.', [`α = ${cn(x)} / ${cn(C)} · 100 % = `, pct(a)]),
         paso('sentido', `Es mucho menos que 100 %: la mayoría de las moléculas de ${fo} sigue entera. Es un ácido débil.`)],
@@ -222,13 +222,13 @@
         errN('QM-SIN-CIEN', red(C * a), molL, t => `Bien que multiplicas C por α. Pero ${pct(a)} es ${fmt(a / 100, 4)} en decimal: sin dividir entre 100 sale ${t}`),
         errN('QM-INV', red(C / a), molL, t => `Bien que usas los dos datos. Pero se multiplica: dividir C entre ${fmt(a, 2)} da ${t}`),
         errN('QM-COMA', red(x / 10), molL, t => `Bien que multiplicas C por α en decimal. Pero ${pct(a)} es ${fmt(a / 100, 4)}: con la coma un lugar de más sale ${t}`)],
-      solucion: [[`De cada 100 moléculas se ionizan ${fmt(a, 2)}: se multiplica C por ${fmt(a / 100, 4)}.`], [`[H⁺] = ${fmt(a / 100, 4)} · ${cn(C)} = `, v('o', molL(x))]],
+      solucion: [[`De cada 100 moléculas se ionizan ${fmt(a, 2)}: se multiplica C por ${fmt(a / 100, 4)}.`], [`[H⁺] = ${fmt(a / 100, 4)} · ${cn(C)} = `, String(molL(x))]],
       pasos: [paso('pide', 'Piden cuántos moles de H⁺ hay en cada litro.'),
         paso('datos', ['Hay ', v('o', molL(C)), ` de ${fo} y se ioniza ${pct(a)}.`]),
         paso('regla', 'Del grado de ionización se despeja [H⁺]: la parte ionizada de lo disuelto.', ['[H⁺] = α · C']),
-        paso('cuentas', `${pct(a)} es ${fmt(a / 100, 4)} en decimal.`, [`[H⁺] = ${fmt(a / 100, 4)} · ${cn(C)} = `, v('o', molL(x))]),
+        paso('cuentas', `${pct(a)} es ${fmt(a / 100, 4)} en decimal.`, [`[H⁺] = ${fmt(a / 100, 4)} · ${cn(C)} = `, String(molL(x))]),
         paso('sentido', `Un HCl de solo ${molL(hcl)}, fuerte y diluido, tiene ${x > hcl ? 'menos' : 'más'} H⁺ que esta solución: fuerte no es concentrado.`)],
-      respuesta: ['[H⁺] = ', v('o', molL(x))] };
+      respuesta: ['[H⁺] = ', String(molL(x))] };
   }
   // [fórmula, base conjugada, K_a]
   const KAS = [['HF', 'F⁻', 6.8e-4], ['HNO₂', 'NO₂⁻', 4.5e-4], ['HCOOH', 'HCOO⁻', 1.8e-4], ['CH₃COOH', 'CH₃COO⁻', 1.8e-5], ['HClO', 'ClO⁻', 3.0e-8], ['HCN', 'CN⁻', 4.9e-10]];
@@ -307,7 +307,7 @@
       pasos: [paso('pide', 'Piden el pH de una base fuerte.'),
         paso('datos', ['La base tiene ', v('o', molL(C)), ` y cada fórmula entrega ${th === 2 ? '2' : '1'} OH⁻.`]),
         paso('regla', 'Con una base se halla primero el pOH, y el pH es lo que falta para 14.', ['pOH = −log [OH⁻]', '   ·   ', 'pH + pOH = 14']),
-        paso('cuentas', th === 2 ? 'Primero los OH⁻ por litro, con θ = 2; después el pOH.' : 'Primero los OH⁻ por litro; después el pOH.', [`[OH⁻] = ${th} · ${cn(C)} = `, v('o', molL(OH))]),
+        paso('cuentas', th === 2 ? 'Primero los OH⁻ por litro, con θ = 2; después el pOH.' : 'Primero los OH⁻ por litro; después el pOH.', [`[OH⁻] = ${th} · ${cn(C)} = `, String(molL(OH))]),
         paso('cuentas', `${cn(OH)} es ${sci(OH)}: el pOH es ${pOH}.`, [`pH = 14 − ${pOH} = `, v('h', pH2(p))]),
         paso('sentido', 'Es mayor que 7: la solución es básica.')],
       respuesta: ['pH = ', v('h', pH2(p))] };
@@ -352,7 +352,7 @@
       pasos: [paso('pide', `Piden el pH de ${ac ? 'un ácido fuerte' : 'una base fuerte'} cuya concentración no es una potencia exacta de 10.`),
         paso('datos', ['Tiene ', v('o', molL(C)), ` y cada fórmula entrega ${th} ${ion}; log ${fmt(m, 1)} = ${lg2(lg)}.`]),
         paso('regla', ac ? 'El pH es menos el logaritmo de [H⁺].' : 'Con una base se halla el pOH con [OH⁻], y el pH es lo que falta para 14.', ac ? ['pH = −log [H⁺]'] : ['pOH = −log [OH⁻]', '   ·   ', 'pH + pOH = 14']),
-        paso('cuentas', `Primero los ${ion} por litro.`, [`[${ion}] = ${th} · ${cn(C)} = `, v('o', `${fmt(m, 1)} × 10${sup(-k)} mol/L`)]),
+        paso('cuentas', `Primero los ${ion} por litro.`, [`[${ion}] = ${th} · ${cn(C)} = `, String(`${fmt(m, 1)} × 10${sup(-k)} mol/L`)]),
         paso('cuentas', `El logaritmo de ${fmt(m, 1)} × 10${sup(-k)} es ${lg2(lg)} − ${k}; se le cambia el signo.`, [`${pn} = ${k} − ${lg2(lg)} = `, ac ? v('h', pH2(pX)) : pH2(pX)]),
         ...(ac ? [] : [paso('cuentas', 'Y el pH es lo que falta para 14.', [`pH = 14 − ${pH2(pX)} = `, v('h', pH2(p))])]),
         paso('sentido', ac ? `Queda entre ${k - 1} y ${k}, porque [H⁺] está entre 10${sup(-k)} y 10${sup(-k + 1)} mol/L.` : `Es mayor que 7, y queda entre ${14 - k} y ${14 - k + 1}.`)].slice(0, 6),
@@ -411,14 +411,14 @@
         errN('E04', C, molL, t => `Bien para ${ac ? 'un ácido fuerte' : 'una base fuerte'}, que se ioniza por completo. Pero ${fo} es débil: no llega a ${t}`),
         errN('QM-SIN-C', sciNum(Math.sqrt(K)), molL, t => `Bien la raíz. Pero adentro va ${kn} por C: la raíz de ${kn} solo da ${t}`),
         errN('QM-DIVIDE', sciNum(Math.sqrt(K / C)), molL, t => `Bien la raíz y los dos datos. Pero se multiplican: con ${kn} entre C sale ${t}`)],
-      solucion: [[`Es ${ac ? 'un ácido' : 'una base'} débil: se usa su constante. El producto de ${kn} por C es ${sci(prod)}, y su raíz es [${ion}].`], [`[${ion}] = √(${sci(K)} · ${cn(C)}) = `, v('o', molL(x))]],
+      solucion: [[`Es ${ac ? 'un ácido' : 'una base'} débil: se usa su constante. El producto de ${kn} por C es ${sci(prod)}, y su raíz es [${ion}].`], [`[${ion}] = √(${sci(K)} · ${cn(C)}) = `, String(molL(x))]],
       pasos: [paso('pide', `Piden los moles de ${ion} por litro de ${ac ? 'un ácido' : 'una base'} débil.`),
         paso('datos', ['Hay ', v('o', molL(C)), ` de ${fo} y su ${kn} es ${sci(K)}.`]),
         paso('regla', `Como se ioniza poco, casi todo ${fo} sigue entero y [${ion}] es la raíz de la constante por la concentración.`, [`[${ion}] = √(${kn} · C)`]),
         paso('cuentas', 'Primero el producto.', [`${sci(K)} · ${cn(C)} = ${sci(prod)}`]),
-        paso('cuentas', 'Después su raíz.', [`[${ion}] = √(${sci(prod)}) = `, v('o', molL(x))]),
+        paso('cuentas', 'Después su raíz.', [`[${ion}] = √(${sci(prod)}) = `, String(molL(x))]),
         paso('sentido', `Se ionizó ${pct(red(100 * x / C))} de lo disuelto: menos del 5 %, así que la aproximación vale.`)],
-      respuesta: [`[${ion}] = `, v('o', molL(x))] };
+      respuesta: [`[${ion}] = `, String(molL(x))] };
   }
   function phDebil(rng, banco = 'ahoraTu') {
     const { fo, K, C, ac, s, x, kn, ion } = debil(rng, banco), { m, e } = partes(x), k = -e, lg = LOG[m], pX = red(k - lg), p = ac ? pX : red(14 - pX);
@@ -437,7 +437,7 @@
       pasos: [paso('pide', `Piden el pH de ${ac ? 'un ácido' : 'una base'} débil: primero hace falta [${ion}].`),
         paso('datos', ['Hay ', v('o', molL(C)), ` de ${fo}; ${kn} = ${sci(K)} y log ${fmt(m, 1)} = ${lg2(lg)}.`]),
         paso('regla', `Con la constante se halla [${ion}], y con su logaritmo, el ${ac ? 'pH' : 'pOH'}.`, [`[${ion}] = √(${kn} · C)`]),
-        paso('cuentas', 'La raíz del producto.', [`[${ion}] = √(${sci(K)} · ${cn(C)}) = `, v('o', `${sci(x)} mol/L`)]),
+        paso('cuentas', 'La raíz del producto.', [`[${ion}] = √(${sci(K)} · ${cn(C)}) = `, String(`${sci(x)} mol/L`)]),
         paso('cuentas', ac ? 'Menos el logaritmo: el exponente menos el logaritmo del número que lo acompaña.' : 'El pOH es el exponente menos el logaritmo del número que lo acompaña; el pH, lo que falta para 14.',
           ac ? [`pH = ${k} − ${lg2(lg)} = `, v('h', pH2(p))] : [`pH = 14 − (${k} − ${lg2(lg)}) = `, v('h', pH2(p))]),
         paso('sentido', ac ? `Un ácido fuerte de la misma concentración tendría pH ${pH2(fuerte)}: el débil queda más cerca de 7.` : `Una base fuerte de la misma concentración tendría pH ${pH2(fuerte)}: la débil queda más cerca de 7.`)],
@@ -535,7 +535,7 @@
         paso('datos', [v('i', mL(Va)), ' de ácido ', v('o', molL(Ca)), ' y ', v('i', mL(Vb)), ' de base ', v('o', molL(Cb)), '.']),
         paso('regla', 'Primero los moles: H⁺ y OH⁻ se gastan uno con uno. Lo que sobra, entre el volumen total, da el pH.', ['n = C · V']),
         paso('cuentas', `Hay ${mol(nA)} de H⁺ y ${mol(nB)} de OH⁻.`, [`${cn(nA)} − ${cn(nB)} = `, v('f', `${mol(ex)} de H⁺`)]),
-        paso('cuentas', `El volumen total es ${fmt(Va, 0)} + ${fmt(Vb, 0)} = ${fmt(m.mL, 0)} mL.`, [`[H⁺] = ${cn(ex)} / ${fmt(Vt, 3)} = `, v('o', molL(H))]),
+        paso('cuentas', `El volumen total es ${fmt(Va, 0)} + ${fmt(Vb, 0)} = ${fmt(m.mL, 0)} mL.`, [`[H⁺] = ${cn(ex)} / ${fmt(Vt, 3)} = `, String(molL(H))]),
         paso('cuentas', 'Y el pH.', [`pH = −log ${sci(H)} = `, v('h', pH2(p))])],
       respuesta: ['pH = ', v('h', pH2(p))] };
   }

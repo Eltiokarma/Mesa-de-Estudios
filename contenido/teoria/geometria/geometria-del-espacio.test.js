@@ -77,7 +77,7 @@ const ESPERA = {
     [aRecta([0, 12, 0], [9, 0, 0], [9, 0, 1])], [aRecta([0, 6, 0], [-8, 0, 8], [8, 0, 8])], [aRecta([0, 12, 0], [5, 0, 0], [5, 0, 12])],
     [aRecta([0, 12, 0], [5, 0, 0], [5, 0, 1]), aRecta([0, 12, 0], [16, 0, 0], [16, 0, 1])],
     [lar(cruz(res([0, 8, 0], [6, 0, 0]), res([6, 0, 7], [6, 0, 0]))) / 2],
-    [aRecta([0, 3.6, 0], [6, 0, 0], [0, 0, 8])], [aRecta([0, 3.6, 0], [6, 0, 0], [0, 0, 8])],
+    [aRecta([0, 3.6, 0], [6, 0, 0], [0, 0, 8])], [aRecta([0, 5.4, 0], [9, 0, 0], [0, 0, 12])],   // el rombo: O en el origen, vértices en las medias diagonales
     [aRecta([0, 3, 0], [6, 0, 0], [3, 0, 3 * s3])],
     // P a 10 de dos rectas por O que forman 60° y a 8 del plano: su pie está en la bisectriz, a t de O.
     [(() => { let lo = 0, hi = 40; for (let k = 0; k < 200; k++) { const t = (lo + hi) / 2; if (aRecta([t * cos(30), 8, t * sen(30)], [0, 0, 0], [1, 0, 0]) < 10) lo = t; else hi = t; } return lo; })()],   // bisección
@@ -477,4 +477,37 @@ test('el juego de la proyección no muestra el valor que pide la Predice', () =>
   const j = idea('proyeccion-y-angulo').juega;
   for (const v of grilla(j)) assert.ok(!/8,66/.test(plano(j.lectura(v))) && !/8,66/.test(JSON.stringify(j.dibujo(v))), String(v.th));
   assert.ok(!/8,66/.test(plano(j.consigna) + plano(j.mision.bien)));
+});
+
+// Auditoría y lector en frío (10 dic). Cada aserción falla con la versión anterior.
+test('auditoría: una sola respuesta, sin «cruzar» por «cortar», sin regalos en Datos ni en figuras de Predice', () => {
+  const txt = x => plano(JSON.stringify(x, (k, v) => (typeof v === 'function' ? undefined : v)));
+  // La idea 3, ejemplo 14: con dos rectas que se cortan, P puede estar sobre la abertura de 60° o la de 120°; se dice cuál.
+  assert.match(plano(idea('tres-perpendiculares').ejemplos[13].enunciado), /sobre esa abertura/);
+  // «Cruzar» es de las rectas cruzadas (idea 5): antes no se usa por «cortar».
+  for (const id of ['recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro']) {
+    const i = idea(id), ts = [i.lee, i.juega.consigna, i.juega.mision.bien, i.predice, i.mira, i.regla, i.mundo, i.ejemplos].map(txt).join(' ');
+    assert.ok(!/\bcruz(a|an|ar|adas)\b/.test(ts), id);
+  }
+  assert.ok(!/cruza a BD/.test(txt(idea('rectas-cruzadas').predice)));
+  // Diedro: con trazos inclinados el ángulo puede crecer (si se inclinan hacia lados opuestos); no se afirma «menor» sin más.
+  const d = idea('diedro');
+  assert.ok(!/sale un ángulo menor/.test(plano(d.aprendizaje) + plano(d.regla.condicion)) && !/el ángulo que marcan es menor que/.test(txt(d.ejemplos[2])));
+  // Datos de Predice sin la cuenta hecha: ni 13² = 169 (idea 3) ni 20,78 (idea 4).
+  assert.ok(!/169/.test(txt(idea('tres-perpendiculares').predice.datos)));
+  assert.ok(!/20,78/.test(txt(d.predice.datos)));
+  // Figuras de Predice que se podían medir: van «no a escala» y dibujadas con otra medida.
+  assert.match(plano(d.predice.pregunta), /no está a escala/);
+  assert.match(plano(idea('triedro').predice.pregunta), /no está a escala/);
+  assert.ok(!/30°/.test(txt(d.predice.dibujo.datos.alt).replace(/abierta 30°/, '')) || /no a escala/.test(d.predice.dibujo.datos.alt));
+  // La Predice de la idea 1 no dibuja los ángulos rectos (los dice el texto).
+  assert.ok(!(idea('recta-perpendicular').predice.dibujo.datos.regiones || []).some(r => r.puntos && r.puntos.length === 4 && r.opacidad === 0.05));
+  // Rectas cruzadas: «Así se resuelve» y «Ahora tú» no repiten la Predice (AE y BD en un cubo) con otro número.
+  for (let s = 0; s < 200; s++) {
+    const i = idea('rectas-cruzadas');
+    assert.ok(!/En un cubo .*arista AE y la diagonal BD/.test(plano(i.resuelve.generar(s).enunciado)), `resuelve ${s}`);
+    assert.ok(!/En un cubo .*arista (AE|CG) y la diagonal BD/.test(plano(i.ahoraTu.generar(s).pregunta)), `ahoraTu ${s}`);
+  }
+  // Ejemplo 3 de la idea 5: la figura no marca la perpendicular común antes del resuelto.
+  assert.ok(!idea('rectas-cruzadas').ejemplos[2].figura.datos.segmentos.some(g => g.de === 'B' && g.a === 'C'));
 });

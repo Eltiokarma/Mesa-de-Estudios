@@ -15,7 +15,8 @@
  *   constante-de-acidez       h-debil (1) · ph-debil (2) · k-conjugado (2) · ka-desde-ph (3)
  *   neutralizacion            moles-sobran (1) · ph-mezcla (2) · ph-mezcla-theta (3)
  *   titulacion                volumen-equivalencia (1) · concentracion-titulada (2) · ph-equivalencia (3)
- * Colores: concentración naranja, volumen turquesa, moles violeta, pH carmín; las constantes, α y θ en tinta.
+ * Colores: la molaridad C naranja, volumen turquesa, moles violeta, pH carmín; [H⁺], [OH⁻], las constantes, α y θ en tinta
+ * (lector en frío, 10 dic: [H⁺] y C juntos en naranja no se distinguían).
  * Errores: AB1 a AB9 y E01 a E21 (parciales); los QM- son hipótesis. Los distractores no llevan tope de escala: en este
  * tema el error típico cambia el resultado por potencias de 10 (olvidar la raíz, K_w o un cero).
  */

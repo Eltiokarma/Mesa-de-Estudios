@@ -119,3 +119,40 @@ De Lee, Mira y «Así se resuelve» solo veo la primera tarjeta o el primer paso
 - Tarjeta 12: el foco como círculo con X no se vio antes.
 - Tarjeta 15: el «Por simetría» salta un paso; a la batería del medio le falta el «+».
 - Tarjeta 16: «voltaje» resaltado en morado (color de P), no en naranja.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada cosa con su prueba en `contenido/teoria/fisica/corriente-y-circuitos.test.js` («lector: 12 V es una batería de
+bloque…») o en la de la pieza; validador con `calidad: 2` y 200 semillas, limpio; capturas nuevas en
+`scratchpad/fisica/aud/ronda1/`.
+
+- **Idea 1, Regla:** el texto dice qué son J, A (el área, «no el ampere»), n, e y v_d. Mira, paso 6, ya presentaba J y n
+  (auditoría, M1), y el paso 3 dice ahora cómo se dibujan la pila, el foco (círculo con X) y el amperímetro en el esquema
+  (esto también resuelve la tarjeta 12).
+- **Idea 2, Lee:** «la diferencia de potencial que viste con las cargas eléctricas». Lo mismo en las ideas 1 («en el
+  tema del calor, la letra Q era el calor») y 6 («la misma que viste con el trabajo y la energía»).
+- **Idea 2, Juega:** el Lee dice antes de jugar que el resultado de dividir se mide en ohmios (Ω); el juego abre con
+  1,5 m (0,5 A), sin dos «0,75» juntos.
+- **Idea 2, Regla:** el texto nombra L, A, ρ, R₀, α y ΔT.
+- **Ideas 3, 5 y 6:** las baterías de 12 V se dibujan como una batería de bloque (ancha, con dos bornes y franjas), no
+  como dos pilas de linterna. La pieza tiene `bloque: true`; las pilas de linterna y el portapilas de la idea 4 (cuatro
+  pilas, 6 V) siguen como estaban. Dibujo de prueba, para Gerson.
+- **Idea 3, Mira:** el paso 1 dice «con sus 4 Ω»; el paso 3 dice que en el esquema la batería son dos rayas y cada foco,
+  un zigzag.
+- **Idea 4, Lee:** «La resistencia es la cápsula con franjas». No se unificó el dibujo de objeto y el de esquema (el
+  amperímetro de caja y de círculo, la resistencia de cápsula y de zigzag): es la convención de toda la pieza, que ahora
+  se explica en Mira 1 y Mira 3. Queda para Gerson si quiere un solo dibujo.
+- **Idea 5, Predice:** la pila del medio lleva «← al revés» a su lado (y el rótulo «3 pilas» baja).
+- **Idea 5, Regla y Mira 5:** el dibujo marca I₁ = 2,4 A e I₃ = 1,8 A, y la rama de 6 V lleva su flecha con 0,6 A (hacia
+  abajo, entrando por el positivo, que es su sentido real).
+- **Idea 5, Ahora tú (y tarjeta 15):** toda pila del esquema lleva su «+» junto a la raya larga.
+- **Idea 6, Mira paso 1:** «En el juego, con el foco A de 4 Ω, …».
+- **Idea 6, En el mundo:** fuente sin notas para el alumno: «Osinergmin, pliegos tarifarios de la tarifa residencial
+  BT5B, en soles por kWh (precio aproximado)».
+- **Tarjeta 09:** los Datos de serie y paralelo dicen «en todas».
+- **Tarjeta 15:** «Las dos baterías son iguales y están conectadas igual: cada una entrega lo mismo…» en vez de «por
+  simetría»; «Queda 6 = 3 · I» con la I en carmín.
+- **Tarjeta 16:** el título pasa a «Un foco de casa» (el morado de «voltaje» era el subrayado del glosario, no el color de
+  P; sin la palabra en el título, ya no confunde).
+- **Datos de la Predice 4** («cuatro pilas de 1,5 V»): no se cambió; sin ese dato no se puede calcular la fem, y la
+  trampa (C7) es creer que sin corriente no hay voltaje.
