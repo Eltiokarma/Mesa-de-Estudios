@@ -194,6 +194,13 @@
     { u: 'quimica.cinetica-quimica', p: 'prediccionCQ', e: 'estudiadaCQ',
       cambian: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'],
       antes: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'] },
+    // Etapa 16 (10 dic): Ácidos y bases conservó acido-da-proton, fuerte-no-es-concentrado, ph-al-diluir y neutralizacion;
+    // acido-da-proton, ph-al-diluir y neutralizacion tienen otra Predice (fuerte-no-es-concentrado conserva la suya, con
+    // los mismos ids de opción), y sumó constante-de-acidez y titulacion (docs/etapa16/propuesta-quimica.md). Quien
+    // terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'quimica.acidos-y-bases', p: 'prediccionAB', e: 'estudiadaAB',
+      cambian: ['acido-da-proton', 'ph-al-diluir', 'neutralizacion'],
+      antes: ['acido-da-proton', 'fuerte-no-es-concentrado', 'ph-al-diluir', 'neutralizacion'] },
     // Etapa 14 (3 dic): Tanto por ciento conservó sus cinco ids (base, variacion, sucesivos, costo-venta, igv), los cinco
     // con otra Predice, y sumó grupos (docs/etapa14/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva
     // «Ya la estudié»; la nueva le queda por hacer.

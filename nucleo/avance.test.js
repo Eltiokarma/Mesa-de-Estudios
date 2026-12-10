@@ -1598,3 +1598,22 @@ test('Etapa 16, Corriente eléctrica y circuitos rehecha: predicciones viejas bo
   assert.equal(est.marcadas[U], '2026-11-16', '«Ya la estudié» no se toca');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 10 dic (etapa 16): Ácidos y bases conservó cuatro ids (tres con otra Predice) y sumó constante-de-acidez y titulacion.
+test('Etapa 16, Ácidos y bases rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las cuatro', () => {
+  const U = 'quimica.acidos-y-bases';
+  const ids = ['acido-da-proton', 'fuerte-no-es-concentrado', 'ph-al-diluir', 'neutralizacion'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-20' }, marcadas: {}, teoria: { [U]: { ideas: Object.fromEntries(ids.map(id => [id, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas.neutralizacion.prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionAB, 1); assert.equal(est.estudiadaAB, 1);
+  assert.equal(est.teoria[U].ideas['ph-al-diluir'].prediccion, undefined, 'otra Predice: se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas['ph-al-diluir'].hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['fuerte-no-es-concentrado'].prediccion, 'c', 'la misma Predice: se conserva');
+  assert.equal(est.teoria[U].ideas.neutralizacion.prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-20', 'terminó las cuatro de antes: conserva «Ya la estudié»');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { 'ph-al-diluir': { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las cuatro: le quedan por hacer');
+});
