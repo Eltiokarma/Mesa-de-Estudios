@@ -1,0 +1,88 @@
+{
+  "titulo": "Electroquímica: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En una pila de hierro y plata ocurren estas semirreacciones: Ag⁺ + e⁻ → Ag y Fe → Fe²⁺ + 2 e⁻. ¿Por dónde y hacia dónde viajan los electrones? Datos: Ánodo: el electrodo donde ocurre la oxidación. Cátodo: el electrodo donde ocurre la reducción. Oxidarse es perder electrones; reducirse es ganarlos. Alternativas: A) Por el alambre, de la plata al hierro   B) Por el puente salino, del hierro a la plata   C) Por el alambre, del hierro a la plata   D) Por el puente salino, de la plata al hierro",
+      "respuesta": "C) Por el alambre, del hierro a la plata",
+      "pasos": [
+        "En Fe → Fe²⁺ + 2 e⁻, el hierro pierde electrones: se oxida, y su electrodo es el ánodo.",
+        "Los electrones que pierde el ánodo salen por el alambre y llegan al cátodo, donde el otro ion los gana.",
+        "e⁻: Fe → Ag, por el alambre"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Se arma una pila con un electrodo de magnesio en Mg²⁺ y otro de zinc en Zn²⁺, a 1 mol/L y 25 °C. ¿Cuál es su fem estándar? Datos: E°(Mg²⁺/Mg) = −2,37 V. E°(Zn²⁺/Zn) = −0,76 V. Fem de una pila: E°celda = E°cátodo − E°ánodo, con los dos potenciales de reducción. Alternativas: A) −0,76 V   B) 3,22 V   C) 1,61 V   D) −1,61 V   E) −3,13 V",
+      "respuesta": "C) 1,61 V",
+      "pasos": [
+        "El par de mayor potencial se reduce: el cátodo es el zinc y el ánodo, el magnesio.",
+        "E°celda = (−0,76) − (−2,37) = 1,61 V"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Se sumerge una lámina de cobre en una disolución 1 mol/L de Ni²⁺. ¿Ocurre sola una reacción? ¿Cuánto vale su E°? Datos: E°(Cu²⁺/Cu) = +0,34 V. E°(Ni²⁺/Ni) = −0,25 V. E° de una reacción: E°(de quien se reduce) − E°(de quien se oxida). Alternativas: A) Sí: E° = +0,09 V   B) Sí: E° = +0,59 V   C) No: E° = −0,59 V   D) Sí: E° = −0,59 V   E) Sí: un metal siempre desplaza al ion de otro",
+      "respuesta": "C) No: E° = −0,59 V",
+      "pasos": [
+        "Si reaccionan, el Ni²⁺ se reduce y el cobre se oxida. E° sale negativo: no ocurre.",
+        "E° = (−0,25) − 0,34 = −0,59 V"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Se electroliza KBr fundido con electrodos de grafito. ¿Qué se obtiene en el cátodo y a qué polo de la fuente está unido? Datos: KBr fundido: sin agua, solo tiene los iones K⁺ y Br⁻. Cátodo: el electrodo donde ocurre la reducción. Ánodo: donde ocurre la oxidación. Alternativas: A) Br₂, en el polo negativo   B) Br₂, en el polo positivo   C) H₂, en el polo negativo   D) K, en el polo positivo   E) K, en el polo negativo",
+      "respuesta": "E) K, en el polo negativo",
+      "pasos": [
+        "En el cátodo ocurre la reducción: el catión K⁺ gana electrones y sale K. La fuente le da electrones: es el polo negativo.",
+        "Cátodo (−): K⁺ + e⁻ → K"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Por MgCl₂ fundido pasa una corriente de 1,93 A durante 1000 s. ¿Qué masa de magnesio se deposita en el cátodo? Datos: Cátodo: Mg²⁺ + 2 e⁻ → Mg. Masa molar del Mg: 24 g/mol. Carga: Q = I · t, con t en segundos. F = 96 500 C/mol: la carga de 1 mol de electrones. m = M · Q / (z · F), con z los moles de electrones por mol de producto. Alternativas: A) 0,48 g   B) 0,02 g   C) 0,96 g   D) 0,24 g",
+      "respuesta": "D) 0,24 g",
+      "pasos": [
+        "La carga es corriente por tiempo. Entre F da los moles de electrones, y cada mol de magnesio pide 2 mol de electrones.",
+        "Q = 1,93 · 1000 = 1930 C   ·   m = 24 · 1930 / (2 · 96 500) = 0,24 g"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En un diagrama de Pourbaix, una línea separa la zona del Ni²⁺ de la del Ni. El cambio entre las dos especies es Ni²⁺ + 2 e⁻ → Ni. ¿Cómo es esa línea y de qué depende el cambio? Datos: Eje horizontal: el pH. Eje vertical: el potencial E. Un cambio con electrones depende del potencial; uno con H⁺ o con OH⁻ depende del pH. Alternativas: A) Horizontal: depende solo del pH   B) Horizontal: depende solo del potencial   C) Inclinada: depende del pH y del potencial   D) Vertical: depende solo del pH   E) Vertical: depende solo del potencial",
+      "respuesta": "B) Horizontal: depende solo del potencial",
+      "pasos": [
+        "En la semirreacción hay electrones y no hay H⁺ ni OH⁻: el cambio depende solo del potencial y la línea es horizontal.",
+        "Ni²⁺ + 2 e⁻ → Ni   →   horizontal"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se arma una pila con electrodos de cobre y de estaño, cada uno en una disolución 1 mol/L de su ion. ¿Cuál es su notación y cuál es su fem estándar? Datos: E°(Cu²⁺/Cu) = +0,34 V. E°(Sn²⁺/Sn) = −0,14 V. Fem de una pila: E°celda = E°cátodo − E°ánodo, con los dos potenciales de reducción. Notación de una pila: ánodo │ ion del ánodo ║ ion del cátodo │ cátodo. Alternativas: A) Sn │ Sn²⁺ ║ Cu²⁺ │ Cu; 0,48 V   B) Cu │ Cu²⁺ ║ Sn²⁺ │ Sn; −0,48 V   C) Sn │ Sn²⁺ ║ Cu²⁺ │ Cu; 0,34 V   D) Cu │ Cu²⁺ ║ Sn²⁺ │ Sn; 0,48 V",
+      "respuesta": "A) Sn │ Sn²⁺ ║ Cu²⁺ │ Cu; 0,48 V",
+      "pasos": [
+        "+0,34 V es mayor que −0,14 V: se reduce el Cu²⁺ (cátodo) y se oxida el estaño (ánodo, a la izquierda).",
+        "E°celda = 0,34 − (−0,14) = 0,48 V   ·   Sn │ Sn²⁺ ║ Cu²⁺ │ Cu"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Dos celdas electrolíticas están conectadas en serie: una con CuSO₄ y otra con NiSO₄. En la primera se depositan 6,35 g de cobre. ¿Qué masa de níquel se deposita en la segunda? Datos: Cátodos: Cu²⁺ + 2 e⁻ → Cu; Ni²⁺ + 2 e⁻ → Ni. Masas molares: Cu, 63,5 g/mol; Ni, 58,7 g/mol. En celdas en serie pasa la misma carga por todas. Moles: n = m / M. Alternativas: A) 6,35 g   B) 5,87 g   C) 6,869 g   D) 2,935 g",
+      "respuesta": "B) 5,87 g",
+      "pasos": [
+        "Con la masa de cobre se hallan los moles de electrones, que son los mismos en la otra celda. Ahí, cada mol de níquel pide 2 mol.",
+        "nₑ = 6,35 / 63,5 · 2 = 0,2 mol   ·   m = 0,2 / 2 · 58,7 = 5,87 g"
+      ]
+    }
+  ]
+}

@@ -137,6 +137,11 @@
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'razonamiento-verbal.inferencias', p: 'prediccionINF', e: 'estudiadaINF',
       cambian: ['necesaria-probable', 'implicito', 'intencion-global'], antes: ['necesaria-probable', 'implicito', 'intencion-global'] },
+    // Etapa 17 (10 dic): Textos discontinuos conservó tabla, escala y texto-y-grafico, los tres con otra Predice, y
+    // sumó conclusion (docs/etapa17/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de antes
+    // conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.textos-discontinuos', p: 'prediccionTXD', e: 'estudiadaTXD',
+      cambian: ['tabla', 'escala', 'texto-y-grafico'], antes: ['tabla', 'escala', 'texto-y-grafico'] },
     // Etapa 14 (3 dic): Razonamiento con figuras conservó cinco ids con otra Predice, perdió rutas (el tema lo cubre
     // Razonamiento matemático) y sumó conteo-de-cuadrilateros (docs/etapa14/propuesta-geometria.md, decisión 2). Quien
     // terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.

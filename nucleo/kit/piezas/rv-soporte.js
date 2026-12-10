@@ -21,6 +21,7 @@
  *     oraciones: [{ id: 'o1', t: '…' }],          // numeradas 1, 2, 3… dentro de cada hoja
  *     tabla:  { titulo, cols: ['Año', 'Vende'], filas: [{ id: 'f1', celdas: ['2005', '200 kg'] }], nota },
  *     barras: { titulo, max, unidad, items: [{ id: 'b1', t: 'Antes', v: 12 }], nota },   // los valores los trae quien llama
+ *                                       // barras.eje: { min: 80 } dibuja el eje y saca las barras de min (etapa 17)
  *     chica: true,                      // un papel más angosto, a la derecha (el «otro aviso» del mural)
  *     ilustracion: 'balsa',             // dibujo de prueba bajo la firma (la balsa de totora del folleto del muelle)
  *   }],
@@ -170,10 +171,14 @@
       if (b.titulo) for (const r of renglones(b.titulo, tw, 14, 700)) { items.push(Object.assign({ tipo: 'titulo', x: tx, y: y + 14, tam: 14, peso: 700 }, r)); y += 20; }
       // La barra más larga deja sitio a su valor: el largo es proporcional al dato desde 0 (escala que empieza en cero).
       const largoMax = tw - nom - 52;
+      // Etapa 17 (Textos discontinuos): con `eje: { min }` se dibuja el eje con sus dos números y las barras salen de
+      // `min`, no de cero (con min > 0, el eje lleva su corte). Sin `eje`, todo sigue igual: desde cero y sin eje.
+      const eje = b.eje && Number.isFinite(b.eje.min) && b.eje.min < max ? b.eje : null, min = eje ? eje.min : 0;
       for (const it of b.items || []) {
-        items.push({ tipo: 'barra', id: it.id, x: tx, y, w: tw, h: 28, nombre: it.t, valor: `${it.v}${b.unidad || ''}`, x0: tx + nom, largo: largoMax * it.v / max });
+        items.push({ tipo: 'barra', id: it.id, x: tx, y, w: tw, h: 28, nombre: it.t, valor: `${it.v}${b.unidad || ''}`, x0: tx + nom, largo: largoMax * Math.max(0, it.v - min) / (max - min) });
         y += 30;
       }
+      if (eje) { items.push({ tipo: 'eje', x: tx + nom, y: y + 2, w: largoMax, h: 20, min: `${min}${b.unidad || ''}`, max: `${max}${b.unidad || ''}`, corte: min > 0 }); y += 24; }
       if (b.nota) for (const r of renglones(b.nota, tw, 14)) { items.push(Object.assign({ tipo: 'nota', x: tx, y: y + 16, tam: 14, peso: 400 }, r)); y += 19; }
       y += 4;
     }
@@ -448,6 +453,14 @@
         tinta += `<text class="kit-txt" x="${T.n(it.x0 + Math.max(2, it.largo) + 6)}" y="${T.n(it.y + 19)}" fill="currentColor" font-size="${TAM}" font-weight="700" style="font-variant-numeric:tabular-nums"${op(it.id)}>${T.esc(it.valor)}</text>`;
         continue;
       }
+      if (it.tipo === 'eje') {
+        // Etapa 17: el eje de las barras, con el número donde empieza (en negrita si no es cero) y el número donde termina.
+        fondo += `<line class="rv-eje" x1="${T.n(it.x)}" y1="${T.n(it.y)}" x2="${T.n(it.x + it.w)}" y2="${T.n(it.y)}" stroke="currentColor" stroke-opacity="0.6" stroke-width="${T.GROSOR.contorno}" stroke-linecap="round"/>`;
+        if (it.corte) fondo += `<path class="rv-corte" d="M${T.n(it.x + 4)} ${T.n(it.y + 3)}l3 -6l3 6l3 -6" fill="none" stroke="currentColor" stroke-width="${T.GROSOR.contorno}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        tinta += `<text class="kit-txt" x="${T.n(it.x)}" y="${T.n(it.y + 17)}" fill="currentColor" font-size="14" font-weight="${it.corte ? 700 : 400}" text-anchor="middle" style="font-variant-numeric:tabular-nums">${T.esc(it.min)}</text>`;
+        tinta += `<text class="kit-txt" x="${T.n(it.x + it.w)}" y="${T.n(it.y + 17)}" fill="currentColor" font-size="14" text-anchor="middle" style="font-variant-numeric:tabular-nums">${T.esc(it.max)}</text>`;
+        continue;
+      }
     }
     if (L.frase) {
       const F = L.frase, c = col('frase') || 'o';
@@ -509,8 +522,8 @@
     const hs = (d.hojas || []).map(h => {
       const cab = [h.titulo, h.de ? `de ${h.de}` : '', h.para ? `para ${h.para}` : ''].filter(Boolean).join(', ');
       const ors = (h.oraciones || []).map((o, k) => `${k + 1}. ${o.lema ? `${o.lema}. ` : ''}${o.t}`).join(' ');
-      const tb = h.tabla ? ` Tabla${h.tabla.titulo ? ` «${h.tabla.titulo}»` : ''}: ${(h.tabla.cols || []).join(', ')}; ${(h.tabla.filas || []).map(f => f.celdas.join(', ')).join('; ')}.` : '';
-      const br = h.barras ? ` Gráfico de barras${h.barras.titulo ? ` «${h.barras.titulo}»` : ''}: ${(h.barras.items || []).map(i => `${i.t}, ${i.v}${h.barras.unidad || ''}`).join('; ')}.` : '';
+      const tb = h.tabla ? ` Tabla${h.tabla.titulo ? ` «${h.tabla.titulo}»` : ''}: ${(h.tabla.cols || []).join(', ')}; ${(h.tabla.filas || []).map(f => f.celdas.join(', ')).join('; ')}.${h.tabla.nota ? ` Nota: ${h.tabla.nota}` : ''}` : '';
+      const br = h.barras ? ` Gráfico de barras${h.barras.titulo ? ` «${h.barras.titulo}»` : ''}: ${(h.barras.items || []).map(i => `${i.t}, ${i.v}${h.barras.unidad || ''}`).join('; ')}.${h.barras.eje && h.barras.eje.min > 0 ? ` El eje empieza en ${h.barras.eje.min}${h.barras.unidad || ''}, no en cero.` : ''}${h.barras.nota ? ` Nota: ${h.barras.nota}` : ''}` : '';
       return `${cab ? `${cab}: ` : ''}${h.ilustracion === 'balsa' ? '(Dibujo de una balsa de totora.) ' : ''}${ors}${tb}${br}`;
     });
     const alts = (d.alternativas || []).map(a => `${a.id}) ${a.t}`).join(' ');

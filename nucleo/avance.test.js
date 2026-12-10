@@ -1494,3 +1494,23 @@ test('Etapa 14, Inferencias rehecha: predicciones viejas sin huella borradas una
   assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
   assert.equal(A.migrar(est), false, 'una sola vez');
 });
+
+// 10 dic (etapa 17): Textos discontinuos, rehecha con sus tres ids y otra Predice en cada uno; sumó conclusion.
+test('Etapa 17, Textos discontinuos rehecha: predicciones viejas sin huella borradas una vez; «Ya la estudié» a quien terminó las tres', () => {
+  const U = 'razonamiento-verbal.textos-discontinuos';
+  const IDS = ['tabla', 'escala', 'texto-y-grafico'];
+  const est = { avanceV: 1, vistas: { [U]: '2026-11-15' }, teoria: { [U]: { ideas: Object.fromEntries(IDS.map(i => [i, { hecha: true, prediccion: 'c' }])) } } };
+  est.teoria[U].ideas['texto-y-grafico'].prediccionDe = 'h1';
+  A.migrar(est);
+  assert.equal(est.prediccionTXD, 1);
+  assert.equal(est.estudiadaTXD, 1);
+  assert.equal(est.teoria[U].ideas.tabla.prediccion, undefined, 'tabla: otra Predice, se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.escala.prediccion, undefined, 'escala: otra Predice, se vuelve a preguntar');
+  assert.equal(est.teoria[U].ideas.tabla.hecha, true, 'la idea sigue hecha');
+  assert.equal(est.teoria[U].ideas['texto-y-grafico'].prediccion, 'c', 'con huella: la revisa la app');
+  assert.equal(est.marcadas[U], '2026-11-15', 'terminó las tres de antes: conserva «Ya la estudié»');
+  const otro = { avanceV: 1, teoria: { [U]: { ideas: { tabla: { hecha: true } } } } };
+  A.migrar(otro);
+  assert.ok(!(otro.marcadas || {})[U], 'no terminó las tres: le quedan por hacer');
+  assert.equal(A.migrar(est), false, 'una sola vez');
+});

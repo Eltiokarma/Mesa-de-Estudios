@@ -235,7 +235,7 @@
     {
       "id": "geometria.poliedros",
       "nombre": "Poliedros",
-      "temas": ["Elementos y clasificación", "Teorema de Euler", "Poliedros regulares"],
+      "temas": ["Elementos y clasificación", "Teorema de Euler", "Poliedros regulares", "Medidas del cubo y del tetraedro"],
       "universidades": {"uni": {"semanas": [14, 15]}, "unmsm": {"temas": [13]}},
       "potencial_visual": "alto",
       "grado": 5,

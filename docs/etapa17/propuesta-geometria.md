@@ -1,0 +1,147 @@
+# Propuesta de ideas: «Poliedros»
+
+`geometria.poliedros` · Etapa 17 (10 dic 2026) · criterio delegado (`docs/metodo/unidad/etapa-delegada.md`). Archivo:
+`contenido/teoria/geometria/poliedros.js`. Investigación previa (ChatGPT, por verificar):
+`docs/investigacion/etapas-17-20/geometria.poliedros.md`. No hay CONFLICTO CRÍTICO.
+
+## Lo que pregunta la admisión
+
+- UNI: el sílabo del CEPRE-UNI trae elementos, convexidad, teorema de Euler, suma de los ángulos de las caras,
+  poliedros regulares y conjugados (semanas 14 y 15 del catálogo). En el examen 2018-II hay una pregunta de conteo
+  antes y después de añadirle una parte a un poliedro (informe previo, F01).
+- San Marcos: el boletín del CEPRE (semana 13) pide Euler y las medidas del tetraedro, el cubo y el octaedro. En
+  `docs/datos/admision-unmsm.csv` no hay una pregunta clasificada en esta unidad: las de sólidos caen en prisma y pirámide.
+- UNSA: «diedros, poliedros y Euler» en su temario. De UNA Puno y UNSAAC no hay muestra.
+
+## 0. Qué tiene hoy la unidad y qué se queda o sale
+
+Versión 0.2.0, sin `calidad`: tres ideas (`elementos`, `euler`, `regulares`) sin Lee, misión, leyenda, ejemplos, «En el
+mundo» ni «Así se resuelve»; su Predice de la idea 1 (aristas del prisma hexagonal) se podía ver en el juego. Práctica:
+solo la escena vieja compartida `solidos`.
+
+- **Se queda:** los tres ids, la notación C, V, A del examen peruano, el casco convexo que calcula las caras, el juego
+  de los polígonos alrededor de un vértice y las cuatro mesas del laboratorio (familias, vértice, cinco regulares y el
+  desarrollo que se pliega en 3D).
+- **Cambia:** las tres Predice, los colores (el verde de las caras iba junto al naranja de los vértices) y los juegos de
+  las ideas 1 y 2, que ahora no muestran lo que se predice.
+- **Entra:** la idea 4, `medidas` (diagonal del cubo y altura del tetraedro regular), que pide San Marcos.
+- **Sale del alcance:** áreas y volúmenes (son de «Prisma y pirámide»), desarrollos como idea propia (queda la mesa del
+  laboratorio; el diedro y el desarrollo los presenta «Geometría del espacio») y la fórmula general de diagonales.
+
+## 1. Las ideas, en orden
+
+| # | id | Título | Aprendizaje |
+| --- | --- | --- | --- |
+| 1 | `elementos` | Caras, aristas y vértices | Un poliedro se cuenta entero: todas sus caras, aristas y vértices, también los de atrás, y cada uno una sola vez. |
+| 2 | `euler` | El teorema de Euler | En un poliedro convexo, caras más vértices da aristas más 2; los lados de todas las caras suman el doble de las aristas. |
+| 3 | `regulares` | Los cinco poliedros regulares | Regular pide caras regulares iguales y lo mismo en cada vértice; como los ángulos de un vértice suman menos de 360°, hay cinco. |
+| 4 | `medidas` | Diagonales y alturas | Un segmento que cruza un sólido se mide en un triángulo rectángulo: la diagonal del cubo es a√3 y la altura del tetraedro regular, a√6/3. |
+
+Ninguna usa algo de una idea posterior: la 2 cuenta con la 1; la 3 usa Euler y el doble conteo de la 2; la 4 usa los
+nombres de la 3 y el teorema de Pitágoras (de `relaciones-metricas`, en la cadena de `requiere`).
+
+## 2. Objeto de la primera pantalla (dibujos de prueba, con `geo-figura`)
+
+1. Una caja de cartón cerrada, como las de encomienda, vista desde una esquina.
+2. Un jabón de lavar con forma de cubo, al que después se le corta una esquina.
+3. Piezas de cartulina (triángulos, cuadrados, pentágonos) juntas alrededor de una esquina, como en una manualidad.
+4. Una caja cúbica con una varilla apoyada en diagonal sobre el fondo.
+
+## 3. Misión de «Juega» (meta que el motor comprueba)
+
+1. «Arma el sólido que tiene 6 caras y 6 vértices.» (pirámide de base pentagonal; el juego llega a bases de 5 lados).
+2. «Encuentra un sólido en el que caras más vértices sumen 20.» (varias salidas: prisma hexagonal, pirámide de 9 lados,
+   bipirámide hexagonal).
+3. «Deja un hueco de exactamente 36° alrededor del vértice.» (tres pentágonos).
+4. «Halla la arista más corta con la que la diagonal de la cara pasa de 10 cm.» (8 cm).
+
+## 4. La predicción de cada idea (con sus errores)
+
+1. Una caja de bombones con forma de prisma hexagonal, cerrada y opaca: «¿cuántas aristas tiene en total?». Correcta:
+   18. Errores: las que se ven en el dibujo (GE13), solo las de las dos bases (GE-POLI1), los lados de todas las caras
+   sin dividir entre 2 (GE-POLI3). El juego no pasa de bases de 5 lados.
+2. A un cubo de jabón se le corta una esquina de un tajo que pasa cerca del vértice: «¿cómo queda el sólido?».
+   Correcta: 7 caras, 10 vértices y 15 aristas. Errores: quita el vértice y no pone los nuevos (7, 7, 12); pone los
+   nuevos sin quitar el cortado (7, 11, 15); solo quita (6, 7, 9). Todos GE-POLI5.
+3. Dos tetraedros regulares iguales pegados por una cara: «¿es un poliedro regular?». Correcta: no, porque en unos
+   vértices se juntan 3 caras y en otros 4. Errores: sí por las caras iguales (GE-POLI6), sí por convexo (GE-POLI6),
+   no porque «pegar nunca da un regular» (GE-POLI6).
+4. Una caja cúbica de 10 cm de arista: «¿cabe una varilla recta de 17 cm?». Correcta: sí, de un vértice al opuesto.
+   Errores: lo más largo es la diagonal de una cara (GE-POLI9), nada más largo que la arista (GE-POLI9), la diagonal
+   del fondo mide 20 cm (suma de lados, GE11).
+
+## 5. Tabla de letras y símbolos (campo `letras`)
+
+| Letra | Significado |
+| --- | --- |
+| C | el número de caras |
+| V | el número de vértices |
+| A | el número de aristas |
+| n | el número de lados de la base (prisma o pirámide) o de cada cara (poliedro regular) |
+| m | el número de caras que se juntan en cada vértice de un poliedro regular |
+| a | la arista de un poliedro regular (su longitud) |
+| d | la diagonal de una cara del cubo |
+| D | la diagonal del cubo, de un vértice al opuesto |
+| h | la altura del tetraedro regular |
+
+Avisos: C, V y A son la notación del examen peruano (C + V = A + 2). Como A y C nombran magnitudes, **ninguna figura
+lleva puntos con letras y ningún resuelto nombra una alternativa por su letra**: van por su valor. La «a» de la arista
+es la de los libros; en «Polígonos regulares» la a es la apotema, que aquí no aparece.
+
+## 6. Mapa de colores (§5b y las reglas del curso)
+
+| Color | Magnitud |
+| --- | --- |
+| naranja `c-o` | las caras (C) y, en la idea 4, la arista a (nunca en un mismo problema con C) |
+| turquesa `c-i` | los vértices (V); en la idea 3, m; en la idea 4, la diagonal de una cara (d) |
+| violeta `c-f` | las aristas (A), lo que más se pide en las ideas 1 a 3; en la idea 4, la diagonal D y la altura h |
+| carmín `c-h` | los ángulos (idea 3) |
+
+Sin verde: iba junto al naranja. En las figuras, lo pedido va con «?» o no va.
+
+## 7. Práctica y datos del mundo
+
+### 7a. Qué existe y qué falta
+
+Existe solo la escena `solidos` (compartida con «Prisma y pirámide» y «Sólidos de revolución»), que queda en «Más
+mesas del tema». Falta la práctica por idea: se crea `plantillas/geo-poliedros/` (formato predicciones) con tres tipos
+por idea, casos verificados aparte y papel con datos.
+
+### 7b. Datos del mundo (uno por idea, verificados el 10 dic 2026)
+
+1. El diamante en bruto suele tener forma de dos pirámides unidas por la base (GIA, Gem Encyclopedia, «Diamond»).
+2. El balón Telstar de México 1970 tenía 32 parches: 12 pentágonos negros y 20 hexágonos blancos (FIFA; Smithsonian).
+3. La cápside del adenovirus es un icosaedro con una pieza distinta en cada vértice: 12 pentones y 240 hexones
+   (Baron, «Medical Microbiology», 4.ª ed., cap. 67, NCBI Bookshelf).
+4. El primer envase de Tetra Pak (1952) era un tetraedro, y de ahí viene el nombre de la empresa (Tetra Pak, «Our
+   trademark and brand» y su historia).
+
+La red de esta sesión no dejó abrir las páginas: se comprobaron con el buscador, que cita las frases de cada fuente.
+Quien cierre la unidad debería abrir las cuatro.
+
+## 8. Riesgos de orden con otras unidades (`requiere`)
+
+- Pide `geometria.geometria-del-espacio` y `geometria.poligonos-regulares` (sin cambio). El ángulo interior de un
+  polígono regular y el radio de un triángulo equilátero vienen de «Polígonos regulares»; Pitágoras, de más atrás.
+- «Prisma y pirámide» (etapa posterior) pide esta unidad: aquí se cuentan los elementos de prismas y pirámides, pero
+  no se dan áreas ni volúmenes ni sus clases (recto, oblicuo, regular).
+- «Cara», «arista» y «sólido» ya están en el glosario del curso («Simetría»): no se repiten.
+
+## 9. Decisiones tomadas (Gerson revisa después)
+
+1. **Cuatro ideas, no las seis del informe previo.** Motivo: las ideas 4 (desarrollos) y 6 (área, volumen y escala)
+   del informe son de otras unidades o de la mesa 3D. Descartado: seis ideas, que repetían «Prisma y pirámide».
+2. **Entra `medidas`.** Motivo: San Marcos pide las medidas del cubo, el tetraedro y el octaedro. Descartado: dejar
+   la unidad en tres ideas de puro conteo.
+3. **Notación C, V, A; lados por cara n y caras por vértice m.** Descartado: n_c, n_v, n_a, p y q del informe previo,
+   que no son las del examen peruano.
+4. **Las alternativas se nombran por su valor, nunca por su letra,** porque A y C son magnitudes de la unidad.
+5. **Las áreas del tetraedro y del octaedro quedan fuera** (irán con «Prisma y pirámide»). Descartado: darlas como
+   suma de caras en la idea 4.
+6. **Colores:** caras naranja, vértices turquesa, aristas violeta; sin verde.
+7. **Predice de la idea 3:** la bipirámide de dos tetraedros (del informe previo), en vez de «tres hexágonos por
+   vértice», que el juego ya dejaba ver.
+
+### Decisiones chicas al escribir (fases 2 a 5)
+
+(Se completa al terminar.)

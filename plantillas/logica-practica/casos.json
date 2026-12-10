@@ -1,0 +1,367 @@
+{
+ "plantilla": "logica-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (10 dic 2026, scratchpad aritmetica/verificar.py): de cada caso se toman solo el texto del problema y sus _datos, y la respuesta se calcula con un analizador propio de fórmulas y tablas de verdad, sin el generador ni el motor: valores de cada fórmula, filas 2ⁿ, clases por conteo de V, equivalencias por columnas iguales, traducciones por las palabras de la frase y cuantificadores probando cada elemento.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "reconocer"
+   },
+   "esperado": {
+    "respuesta": "La semana tiene siete días."
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "reconocer"
+   },
+   "esperado": {
+    "respuesta": "Lleva tu DNI a la agencia."
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "negacion"
+   },
+   "esperado": {
+    "respuesta": "V, F, F"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "negacion"
+   },
+   "esperado": {
+    "respuesta": "V, F, F"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "contar"
+   },
+   "esperado": {
+    "respuesta": "1"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "proposicion",
+    "tipo": "contar"
+   },
+   "esperado": {
+    "respuesta": "3"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "terna"
+   },
+   "esperado": {
+    "respuesta": "V, V, F"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "terna"
+   },
+   "esperado": {
+    "respuesta": "F, F, V"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "deducir"
+   },
+   "esperado": {
+    "respuesta": "p = V y q = F"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "deducir"
+   },
+   "esperado": {
+    "respuesta": "p = F y q = F"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "simbolizar"
+   },
+   "esperado": {
+    "respuesta": "~p ∧ ~q"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "conectivos",
+    "tipo": "simbolizar"
+   },
+   "esperado": {
+    "respuesta": "p ∨ q"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "cumple"
+   },
+   "esperado": {
+    "respuesta": "V, F, V"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "cumple"
+   },
+   "esperado": {
+    "respuesta": "V, F, F"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "traducir"
+   },
+   "esperado": {
+    "respuesta": "q → p"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "traducir"
+   },
+   "esperado": {
+    "respuesta": "~p → ~q"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "falso"
+   },
+   "esperado": {
+    "respuesta": "p = V, q = V, r = F"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "condicional",
+    "tipo": "falso"
+   },
+   "esperado": {
+    "respuesta": "p = F, q = V, r = F"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "filas"
+   },
+   "esperado": {
+    "respuesta": "16 filas"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "filas"
+   },
+   "esperado": {
+    "respuesta": "8 filas"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "clasificar"
+   },
+   "esperado": {
+    "respuesta": "V en 3 de 4: contingencia"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "clasificar"
+   },
+   "esperado": {
+    "respuesta": "V en 4 de 4: tautología"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "cuales"
+   },
+   "esperado": {
+    "respuesta": "Las tres"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "tautologia",
+    "tipo": "cuales"
+   },
+   "esperado": {
+    "respuesta": "Solo II"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "negar"
+   },
+   "esperado": {
+    "respuesta": "La caja no tiene etiqueta o no tiene sello"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "negar"
+   },
+   "esperado": {
+    "respuesta": "Rosa no estudia inglés y no practica vóley"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "equivalente"
+   },
+   "esperado": {
+    "respuesta": "p Δ q"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "equivalente"
+   },
+   "esperado": {
+    "respuesta": "~q → ~p"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "simplificar"
+   },
+   "esperado": {
+    "respuesta": "p ∨ q"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "de-morgan",
+    "tipo": "simplificar"
+   },
+   "esperado": {
+    "respuesta": "p"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "contraejemplo"
+   },
+   "esperado": {
+    "respuesta": "1"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "contraejemplo"
+   },
+   "esperado": {
+    "respuesta": "7"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "negar-cuant"
+   },
+   "esperado": {
+    "respuesta": "∀x ∈ A: x ≤ 4"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "negar-cuant"
+   },
+   "esperado": {
+    "respuesta": "Ningún alumno trajo su libro"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "valores"
+   },
+   "esperado": {
+    "respuesta": "F, V, F"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cuantificadores",
+    "tipo": "valores"
+   },
+   "esperado": {
+    "respuesta": "F, V, V"
+   }
+  }
+ ]
+}

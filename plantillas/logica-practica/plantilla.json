@@ -1,0 +1,23 @@
+{
+  "id": "logica-practica",
+  "titulo": "Lógica proposicional",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.logica-proposicional"
+  ],
+  "temas": [
+    "Proposiciones simples y compuestas",
+    "Conectivos lógicos",
+    "Tablas de verdad",
+    "Tautología, contradicción y contingencia",
+    "Leyes lógicas",
+    "Cuantificadores"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "motor": "motor.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
