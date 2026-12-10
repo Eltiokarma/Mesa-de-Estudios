@@ -78,7 +78,7 @@ const ALTERNATIVAS = {
     [12 - 3, 3, 6, 12 / 3, 2 * 12 / (6 - 2) + 12],                                                  // al otro, bien, medio, tercio, opuestas
     [30 + 40, 40 - 30, 35, 50, K * 6 / 0.05 * 1e6],
     [50 - 25, 50 + 25, 50, 37.5, 0],
-    [8e-6 * 10 / K, 8e-6 * 0.001 / K, 8e-6 * 0.1 ** 2 / K, 0.1 * 8e-6 / MU, 8e-6 * 0.1 / K],        // cm, 0,001 m, d², sin 2π, bien
+    [8e-6 * 10 / K, 8e-3 * 0.1 / K, 8e-6 * 0.1 ** 2 / K, 0.1 * 8e-6 / MU, 8e-6 * 0.1 / K],          // cm, μT leído como mT, d², sin 2π, bien
     [0.05 * 24e-6 / MU, 12, 6, 5 * 24e-6 / K, 24e-6 * 0.05 ** 2 / K],                              // sin 2π, doble, bien, cm, d²
   ],
   'espira-solenoide': [
@@ -422,5 +422,64 @@ test('las cuentas de los resueltos van en la ecuación, no en el texto', () => {
   for (const i of def.ideas) {
     i.ejemplos.forEach((e, k) => e.solucion.forEach(s => assert.ok(!cuenta.test(plano(s.texto)), `${i.id} ejemplo ${k + 1}: ${plano(s.texto)}`)));
     for (let s = 0; s < 60; s++) for (const p of i.resuelve.generar(s).pasos) assert.ok(!cuenta.test(plano(p.texto)), `${i.id} resuelve ${s}: ${plano(p.texto)}`);
+  }
+});
+
+// Lector en frío (10 dic): la corriente sale por el «+» de la pila. En el cartón de Oersted la corriente sube por el
+// cable y vuelve a la pila por la izquierda: el «+» queda a la derecha. En el alambre colgado (pila arriba, hilos a
+// los dos lados), la corriente hacia la derecha sale del «+» de la izquierda, y hacia la izquierda, del de la derecha.
+test('la pila de cada dibujo tiene el «+» del lado por donde sale la corriente', () => {
+  const lee = def.ideas.find(i => i.id === 'oersted').lee.tarjetas[0].dibujo;
+  assert.equal(lee.datos.pilas[0].mas, 'der', 'cartón: la corriente sube por el cable');
+  const al = def.ideas.find(i => i.id === 'fuerza-cable');
+  for (const s of [1, -1]) {
+    const d = al.juega.dibujo({ I: 0.8, s }).datos;
+    assert.equal(d.pilas[0].mas === 'der', s < 0, `juego, corriente hacia la ${s > 0 ? 'derecha' : 'izquierda'}`);
+  }
+  for (const e of al.ejemplos.filter(e => e.figura && e.figura.datos && e.figura.datos.pilas)) {
+    const fl = e.figura.datos.flechas.find(x => x.ang === 0 || x.ang === 180 && !x.color);
+    assert.equal(e.figura.datos.pilas[0].mas === 'der', fl.ang === 180, `ejemplo «${e.titulo}»`);
+  }
+});
+
+// Lector en frío (10 dic): el juego da todo lo que hace falta para comprobar su lectura y su misión (la rapidez del
+// haz, el campo del imán), y el «Lee» del alambre no muestra la corriente de la misión (1,2 A).
+test('los juegos dicen sus datos y el Lee del alambre no adelanta la misión', () => {
+  const idea = id => def.ideas.find(i => i.id === id), lee = id => idea(id).lee.tarjetas.map(t => plano(t.texto)).join(' ');
+  assert.match(lee('fuerza-carga'), /2 × 10⁷ m\/s/);
+  assert.match(lee('orbita'), /8,8 × 10⁶ m\/s/);
+  const al = idea('fuerza-cable');
+  assert.match(JSON.stringify(al.juega.dibujo({ I: 0.4, s: -1 }).datos.textos), /0,5 T/);
+  assert.ok(!/1,2 A/.test(JSON.stringify(al.lee.tarjetas.map(t => t.dibujo && t.dibujo.datos))), 'el Lee muestra la corriente de la misión');
+});
+
+// Lector en frío (10 dic): un ejemplo de nivel 1 no regala su respuesta en Datos con el único seno que se usa.
+test('«En contra del campo» da los senos entre los que se elige, no solo el de 180°', () => {
+  const e = def.ideas.find(i => i.id === 'fuerza-carga').ejemplos.find(x => x.titulo === 'En contra del campo');
+  const d = plano(e.datos);
+  assert.match(d, /sen 0°/); assert.match(d, /sen 90°/);
+});
+
+// Lector en frío (10 dic): con «vista desde arriba», «hacia arriba» tiene dos sentidos (el techo o el borde de la
+// pantalla). Convención: lo vertical de la mesa es «hacia el techo»; en una vista desde arriba, «el borde de arriba de
+// la pantalla». El «Lee» de oersted lo dice.
+test('vista desde arriba: «arriba» con un solo sentido', () => {
+  const o = def.ideas.find(i => i.id === 'oersted');
+  assert.match(plano(o.lee.tarjetas[1].texto), /borde de arriba de (la|tu) pantalla/);
+  assert.match(plano(o.lee.tarjetas[0].texto), /techo/);
+  const textos = [...o.ejemplos.map(e => plano([e.enunciado, e.solucion.map(x => x.texto), e.respuesta])),
+    ...def.ideas.find(i => i.id === 'fuerza-cable').mira.pasos.map(p => plano(p.texto || ''))];
+  for (const t of textos) assert.ok(!/arriba de la pantalla|pasan hacia arriba|dedos hacia arriba/.test(t.replace(/borde de arriba de la pantalla/g, '')), t);
+});
+
+// Lector en frío (10 dic): una respuesta con π («0,96π mT») trae en la solución de «Ahora tú» su valor decimal.
+test('«Ahora tú»: la solución da el valor decimal de una respuesta con π', () => {
+  for (const id of ['espira-solenoide', 'orbita']) for (let s = 0; s < 60; s++) {
+    const a = def.ideas.find(i => i.id === id).ahoraTu.generar(s), c = a.opciones.find(o => o.correcta).texto;
+    if (!/π/.test(c)) continue;
+    const t = plano(a.solucion.ecuacion), m = / ≈ ([\d ,]+) (mT|μT|μs)$/.exec(t);
+    assert.ok(m, `${id}/${s}: «${t}»`);
+    const k = c.startsWith('π') ? 1 : +c.split('π')[0].replace(/\s/g, '').replace(',', '.');
+    assert.ok(Math.abs(+m[1].replace(/\s/g, '').replace(',', '.') - k * Math.PI) <= 0.006 * k * Math.PI + 0.005, `${id}/${s}: ${t}`);
   }
 });

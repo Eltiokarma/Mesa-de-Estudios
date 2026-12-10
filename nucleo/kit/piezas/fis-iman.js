@@ -16,7 +16,7 @@
  *   cables     [{ x, y, sale: true|false, r? }]   cable visto de punta: ⊙ si la corriente sale, ⊗ si entra
  *   brujulas   [{ x, y, ang, r? }]   la punta marcada (turquesa) apunta a ang grados (0 a la derecha, 90 arriba)
  *   puntos     [{ x, y, r?, color?, signo?: '+'|'−', hueco? }]   una carga o un sensor
- *   pilas      [{ x, y }]
+ *   pilas      [{ x, y, mas? }]  (mas: 'der' pone el «+» a la derecha; si no, a la izquierda)
  *   flechas    [{ de: [x, y], ang, largo (cm) | px, color?, grosor?, punteada?, texto?, dx?, dy?, ancla? }]
  *   cotas      [{ de, a, texto, lado?: 1|-1 }]   una medida con sus topes y su rótulo
  *   textos     [{ x, y, t, ancla?, color?, peso?, tam? }]
@@ -72,7 +72,9 @@
     }
     partes.push(esc(resto));
     const col = T.color(o.color);
-    let out = `<text class="kit-txt" x="${n(xx)}" y="${n(y)}" fill="${col}" stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="${tam}"${peso !== 400 ? ` font-weight="${peso}"` : ''}${ancla !== 'start' ? ` text-anchor="${ancla}"` : ''} style="font-variant-numeric:tabular-nums">${partes.join('')}</text>`;
+    // Sin halo dentro de un relleno (las mitades del imán): sobre el gris, el halo claro se leía como letra con borde.
+    const halo = o.sinHalo ? '' : ' stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+    let out = `<text class="kit-txt" x="${n(xx)}" y="${n(y)}" fill="${col}"${halo} font-size="${tam}"${peso !== 400 ? ` font-weight="${peso}"` : ''}${ancla !== 'start' ? ` text-anchor="${ancla}"` : ''} style="font-variant-numeric:tabular-nums">${partes.join('')}</text>`;
     if (conVec) {
       // La flechita va sobre la letra que lleva el signo de vector (la anterior a él).
       const antes = crudo.slice(0, crudo.indexOf(VEC)), letra = antes.slice(-1);
@@ -172,7 +174,12 @@
       const tN = m.marcas === '?' ? '?' : 'norte', tS = m.marcas === '?' ? '?' : 'sur';
       const cN = nDer ? cx + L / 4 : cx - L / 4, cS = nDer ? cx - L / 4 : cx + L / 4;
       if (L / 2 >= 44 && H >= 16) {
-        s += txt(ctx, cN, cy + 4.5, tN, { ancla: 'middle', tam: 12 }) + txt(ctx, cS, cy + 4.5, tS, { ancla: 'middle', tam: 12 });
+        s += txt(ctx, cN, cy + 4.5, tN, { ancla: 'middle', tam: 12, sinHalo: true }) + txt(ctx, cS, cy + 4.5, tS, { ancla: 'middle', tam: 12, sinHalo: true });
+      } else if (H >= 14 && [10, 9].some(t => T.ancho(tN, t, 600) <= L / 2 - 6)) {
+        // Pedazo mediano (un imán partido en dos, dibujado de cerca): cada rótulo dentro de su mitad, más chico. Arriba y
+        // abajo no se sabía si nombraban la mitad o el pedazo entero (lector en frío, 10 dic).
+        const tam = T.ancho(tN, 10, 600) <= L / 2 - 6 ? 10 : 9;
+        s += txt(ctx, cN, cy + tam * 0.36, tN, { ancla: 'middle', tam, sinHalo: true }) + txt(ctx, cS, cy + tam * 0.36, tS, { ancla: 'middle', tam, sinHalo: true });
       } else {
         // Pedazo angosto: «norte» arriba de su mitad y «sur» debajo de la suya, para que no se pisen.
         s += txt(ctx, cN, y0 - 5, tN, { ancla: 'middle', tam: 12 }) + txt(ctx, cS, y0 + H + 14, tS, { ancla: 'middle', tam: 12 });
@@ -208,9 +215,10 @@
     return `<g data-prueba="carga">${s}</g>`;
   }
   function pila(ctx, g, p) {
-    const cx = g.X(p.x), cy = g.Y(p.y), w = 34, h = 18;
-    marca(ctx, cx - w / 2 - 3, cy - h / 2, cx + w / 2, cy + h / 2);
-    return `<g data-prueba="pila"><rect x="${n(cx - w / 2)}" y="${n(cy - h / 2)}" width="${w}" height="${h}" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>`
+    const cx = g.X(p.x), cy = g.Y(p.y), w = 34, h = 18, der = p.mas === 'der';
+    // El «+» (y su borne) a la izquierda; con mas: 'der', la misma pila reflejada: el «+» a la derecha.
+    marca(ctx, cx - w / 2 - (der ? 0 : 3), cy - h / 2, cx + w / 2 + (der ? 3 : 0), cy + h / 2);
+    return `<g data-prueba="pila"${der ? ` transform="translate(${n(2 * cx)}, 0) scale(-1, 1)"` : ''}><rect x="${n(cx - w / 2)}" y="${n(cy - h / 2)}" width="${w}" height="${h}" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>`
       + `<rect x="${n(cx - w / 2 - 3)}" y="${n(cy - 4)}" width="3" height="8" fill="currentColor"/>`
       + `<path d="M${n(cx - 11)} ${n(cy)}h6M${n(cx - 8)} ${n(cy - 3)}v6M${n(cx + 6)} ${n(cy)}h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>`;
   }

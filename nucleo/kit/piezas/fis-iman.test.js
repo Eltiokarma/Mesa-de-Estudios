@@ -88,3 +88,26 @@ test('sin NaN ni colores fijos, alto fijo, puro, con texto alternativo y marca d
   }
   assert.equal(altos.size, 1);
 });
+
+// Lector en frío de magnetismo (10 dic): la pila dice de qué lado está su «+». `mas: 'der'` la dibuja al revés: el
+// borne (el rectángulo chico) y el «+» a la derecha.
+test('fis-iman: la pila pone su «+» a la izquierda o, con mas: «der», a la derecha', () => {
+  const svg = mas => P.dibujar({ vista: V, pilas: [{ x: 0, y: 0, mas }] });
+  const izq = svg(undefined), der = svg('der');
+  assert.match(der, /data-prueba="pila"[^>]*transform="[^"]*scale\(-1,\s*1\)/);
+  assert.ok(!/data-prueba="pila"[^>]*transform/.test(izq));
+});
+
+// Lector en frío de magnetismo (10 dic): en un pedazo de 3 cm dibujado de cerca (el «Mira» del imán partido) «norte» y
+// «sur» van dentro de su mitad, y los rótulos de dentro del imán no llevan halo (sobre el gris se leía como letra con borde).
+test('fis-iman: los rótulos de un pedazo de imán van dentro de su mitad y sin halo', () => {
+  const s = P.dibujar({ vista: { x0: -6, x1: 6, y0: -4.5, y1: 3.5 }, imanes: [{ x: 0, y: 0, largo: 3, alto: 1.6, norte: 'der' }] });
+  const caja = /<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/.exec(s).slice(1).map(Number);
+  for (const t of ['norte', 'sur']) {
+    const m = new RegExp(`<text[^>]*x="([\\d.]+)" y="([\\d.]+)"([^>]*)>${t}<`).exec(s);
+    assert.ok(m, t);
+    const x = +m[1], y = +m[2];
+    assert.ok(x > caja[0] && x < caja[0] + caja[2] && y > caja[1] && y < caja[1] + caja[3], `${t} fuera del pedazo`);
+    assert.ok(!/stroke=/.test(m[3]), `${t} con halo`);
+  }
+});

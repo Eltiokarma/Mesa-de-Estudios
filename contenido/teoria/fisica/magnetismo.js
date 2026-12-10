@@ -158,6 +158,7 @@
   // =====================================================================================================================
   const V1 = { x0: -10, x1: 10, y0: -5.5, y1: 8.5 };
   const V_LEE = { x0: -8, x1: 8, y0: -3.5, y1: 6.5 };
+  const V_PED = { x0: -6, x1: 6, y0: -4.5, y1: 3.5 };                              // «Mira»: los pedazos de cerca, con «norte» y «sur» dentro de cada mitad
   const IMAN = { x: 0, y: 0, largo: 0.06, ang: 0, B0: 5e-3, a: 0.02 };
   const campoIman1 = (x, y, im = IMAN) => M.campoIman(im, { x: x / 100, y: y / 100 });
   const angIman = (x, y) => { const b = campoIman1(x, y); return Math.atan2(b.y, b.x) * GR; };
@@ -391,8 +392,8 @@
     mira: {
       pieza: 'fis-iman',
       datos: { pasos: [
-        { vista: V1, imanes: [PEDAZO(-3), PEDAZO(3)], brujulas: [{ x: 0, y: -1.5, ang: entrePedazos }], alt: 'Los dos pedazos del imán y una brújula entre ellos: su punta marcada apunta del pedazo izquierdo al derecho.' },
-        { vista: V1, imanes: [PEDAZO(-3), { x: 1.6, y: -1.5, largo: 1.5, alto: 1.6, norte: 'der' }, { x: 4.6, y: -1.5, largo: 1.5, alto: 1.6, norte: 'der' }], alt: 'Un pedazo partido otra vez: ahora son tres pedazos, cada uno con su mitad norte y su mitad sur.' },
+        { vista: V_PED, imanes: [PEDAZO(-3), PEDAZO(3)], brujulas: [{ x: 0, y: -1.5, ang: entrePedazos }], alt: 'Los dos pedazos del imán y una brújula entre ellos: su punta marcada apunta del pedazo izquierdo al derecho.' },
+        { vista: V_PED, imanes: [PEDAZO(-3), { x: 1.6, y: -1.5, largo: 1.5, alto: 1.6, norte: 'der' }, { x: 4.6, y: -1.5, largo: 1.5, alto: 1.6, norte: 'der' }], alt: 'Un pedazo partido otra vez: ahora son tres pedazos, cada uno con su mitad norte y su mitad sur.' },
         { vista: V1, imanes: [BARRA], lineas: LINEAS1, brujulas: [{ x: 6, y: 4, ang: angIman(6, 4) }], alt: 'El imán entero con sus líneas de campo, que salen del polo norte y entran al polo sur, y una brújula sobre una de ellas.' },
         { vista: V1, imanes: [BARRA], lineas: LINEAS1, puntos: [{ x: 4, y: 2, r: 3.5, color: 'i' }, { x: 0, y: 6, r: 3.5, color: 'i' }],
           textos: [{ x: 6.2, y: 2.9, t: `B ≈ ${f(B_CERCA, 1)} mT`, color: 'i', peso: 600 }, { x: 0, y: 7.2, t: `B ≈ ${f(B_LEJOS, 1)} mT`, color: 'i', peso: 600 }], alt: 'Las líneas de campo del imán con dos puntos: uno cerca del polo norte, donde las líneas están juntas, y otro lejos, donde están separadas.' },
@@ -553,9 +554,9 @@
     contornos: [{ puntos: [[-7, -2], [4, -2], [8, 2], [-3, 2]], cerrar: true, relleno: 'tinta', op: 0.07, grosor: 1.6 },
       { puntos: [[0.5, -5.2], [0.5, 6.3]], grosor: 3.2 },
       { puntos: [[0.5, -5.2], [-4.9, -5.2]], grosor: 1.6 }, { puntos: [[0.5, 6.3], [-8.9, 6.3], [-8.9, -5.2], [-7.9, -5.2]], grosor: 1.6 }],
-    brujulas: [{ x: 4.3, y: 0.2, ang: 45, r: 12 }], pilas: [{ x: -6.3, y: -5.2 }],
+    brujulas: [{ x: 4.3, y: 0.2, ang: 45, r: 12 }], pilas: [{ x: -6.3, y: -5.2, mas: 'der' }],
     flechas: [{ de: [1.7, 3], ang: 90, largo: 2.2, texto: 'I', dx: 8, dy: 12 }],
-    textos: [{ x: -4, y: -1.2, t: 'cartón' }, { x: 2.3, y: 5.6, t: 'cable', ancla: 'start' }, { x: 5.6, y: -3, t: 'brújula' }, { x: -6.3, y: -3.9, t: 'pila' }],
+    textos: [{ x: -4, y: -1.2, t: 'cartón' }, { x: 2.3, y: 5.6, t: 'cable', ancla: 'start' }, { x: 4.3, y: -1.35, t: 'brújula' }, { x: -6.3, y: -3.9, t: 'pila' }],
     alt: 'Un cable vertical atraviesa un cartón horizontal y está conectado a una pila; sobre el cartón, junto al cable, hay una brújula.' });
   const PUNTA_Y_COLA = FIG({ vista: V2, cables: [{ x: -3.5, y: 1, sale: true, r: 13 }, { x: 3.5, y: 1, sale: false, r: 13 }],
     textos: [{ x: -3.5, y: -1.1, t: 'sale: viene hacia ti', peso: 600 }, { x: 3.5, y: -1.1, t: 'entra: se aleja de ti', peso: 600 }, { x: -3.5, y: -2.2, t: 'ves la punta de la flecha' }, { x: 3.5, y: -2.2, t: 'ves sus plumas en cruz' }],
@@ -591,8 +592,8 @@
         alt: 'Vista desde arriba: un cable de punta con la corriente saliendo hacia el lector y un punto P a su derecha.' }),
       enunciado: ['La corriente de un cable sale de la pantalla hacia ti. ¿Hacia dónde apunta su campo en el punto P, a la derecha del cable?'],
       datos: [D.rodear],
-      solucion: [{ texto: 'Pulgar derecho hacia ti, con la corriente. Los dedos se cierran en sentido antihorario: a la derecha del cable pasan hacia arriba.' }],
-      respuesta: ['Hacia arriba de la pantalla'] },
+      solucion: [{ texto: 'Pulgar derecho hacia ti, con la corriente. Los dedos se cierran en sentido antihorario: a la derecha del cable pasan hacia el borde de arriba de la pantalla.' }],
+      respuesta: ['Hacia el borde de arriba de la pantalla'] },
     { nivel: 1, titulo: 'Con el triple de corriente',
       enunciado: ['En un punto cercano a un cable recto, el campo mide 15 μT cuando pasan 2 A. ¿Cuánto mide en el mismo punto si pasan 6 A?'],
       datos: [D.cable],
@@ -687,11 +688,11 @@
       respuesta: [neg('A'), ', ', pB('25 μT')] },
     { nivel: 3, titulo: 'La corriente desconocida',
       enunciado: ['A 10 cm de un cable recto y largo, un sensor mide un campo de 8 μT. Sin contar el campo de la Tierra, ¿qué corriente lleva el cable?'],
-      alternativas: ['400 A', '0,04 A', '0,4 A', 'unos 0,64 A', '4 A'],
+      alternativas: ['400 A', '4000 A', '0,4 A', 'unos 0,64 A', '4 A'],
       datos: [D.cable, D.mu, D.uT, D.cm],
       solucion: [
         { texto: 'Es un cable recto: se despeja la corriente de su fórmula, con 0,1 m y 8 × 10⁻⁶ T.', ecuacion: ['I = ', frac(['2π · 0,1 · 8 × ', pot(-6)], ['4π × ', pot(-7)]), ' = ', neg('4 A')] },
-        { texto: '400 A deja la distancia en centímetros; 0,04 A la toma como 0,001 m; 0,4 A pone la distancia al cuadrado; unos 0,64 A olvida el 2π.' },
+        { texto: '400 A deja la distancia en centímetros; 4000 A lee los 8 μT como 8 mT; 0,4 A pone la distancia al cuadrado; unos 0,64 A olvida el 2π.' },
       ],
       respuesta: [neg('E'), ', 4 A'] },
     { nivel: 3, titulo: 'La brújula bajo el cable',
@@ -739,8 +740,8 @@
     actividad: 'Cambiar la corriente de un cable y alejar una brújula para leer el campo.',
     lee: {
       tarjetas: [
-        { titulo: 'El cable y la brújula', texto: ['Un cable atraviesa un cartón y lleva corriente hacia arriba. La corriente se escribe I y se mide en amperios (A). Sobre el cartón, cerca del cable, descansa una brújula.'], dibujo: CARTON },
-        { titulo: 'Mirar desde arriba', texto: ['Vista desde arriba, esa corriente viene hacia ti. Se dibuja con un punto, como la punta de una flecha que se acerca. Si la corriente se alejara, verías las plumas de la flecha: una cruz.'], dibujo: PUNTA_Y_COLA },
+        { titulo: 'El cable y la brújula', texto: ['Un cable atraviesa un cartón y lleva corriente hacia arriba, hacia el techo. La corriente se escribe I y se mide en amperios (A). Sobre el cartón, cerca del cable, descansa una brújula.'], dibujo: CARTON },
+        { titulo: 'Mirar desde arriba', texto: ['Vista desde arriba, esa corriente viene hacia ti. Se dibuja con un punto, como la punta de una flecha que se acerca. Si la corriente se alejara, verías las plumas de la flecha: una cruz. En esta vista, «arriba» es el borde de arriba de tu pantalla.'], dibujo: PUNTA_Y_COLA },
         { titulo: 'Qué mirar al jugar', texto: ['Aquí solo contamos el campo del cable; el de la Tierra queda fuera. La distancia d va del centro del cable a la brújula. El campo se lee en microteslas (μT): millonésimas de tesla. Cambia la corriente y aleja la brújula.'] },
       ],
     },
@@ -1278,7 +1279,7 @@
               { id: 'sin2', texto: conPi(2 * q.k, 'μT'), valor: q.err[1], error: 'MG-SIN-2', siFuera: t => `Usar la fórmula de la espira está bien, pero abajo va 2R, no R. Sin el 2 sale ${t}.` },
               { id: 'cm', texto: conPi(q.k / 100, 'μT'), valor: q.err[2], error: 'MG-UNID', siFuera: t => `Usar la fórmula de la espira está bien, pero el radio va en metros: ${f(q.R)} cm son ${f(q.R / 100, 2)} m. Con centímetros sale ${t}.` },
             ]),
-            solucion: { texto: `Con R = ${f(q.R / 100, 2)} m, y el π de μ₀ en el resultado:`, ecuacion: [BB, ' = ', frac(['4π × ', pot(-7), ` · ${f(q.N)} · ${f(q.I)}`], `2 · ${f(q.R / 100, 2)}`), ' = ', pB(conPi(q.k, 'μT'))] },
+            solucion: { texto: `Con R = ${f(q.R / 100, 2)} m, y el π de μ₀ en el resultado:`, ecuacion: [BB, ' = ', frac(['4π × ', pot(-7), ` · ${f(q.N)} · ${f(q.I)}`], `2 · ${f(q.R / 100, 2)}`), ' = ', pB(conPi(q.k, 'μT')), ` ≈ ${f(q.k * Math.PI, 2)} μT`] },
           };
         }
         if (q.tipo === 1) {
@@ -1290,7 +1291,7 @@
               { id: 'cm', texto: conPi(q.err[1], 'mT'), valor: q.err[1], error: 'MG-UNID', siFuera: t => `Dividir las vueltas entre el largo está bien, pero el largo va en metros: ${f(q.l)} cm son ${f(q.l / 100, 2)} m. Con centímetros sale ${t}.` },
               { id: 'producto', texto: conPi(q.err[2], 'mT'), valor: q.err[2], error: 'MG-INV', siFuera: t => `Pasar el largo a metros está bien, pero las vueltas por metro salen de dividir las vueltas entre el largo, no de multiplicarlos. Así sale ${t}.` },
             ]),
-            solucion: { texto: `Son ${f(q.n)} vueltas por metro:`, ecuacion: [BB, ' = 4π × ', pot(-7), ` · ${f(q.n)} · ${f(q.I)} = `, pB(`${sci(q.k * 1e-3)}π T`)] },
+            solucion: { texto: `Son ${f(q.n)} vueltas por metro:`, ecuacion: [BB, ' = 4π × ', pot(-7), ` · ${f(q.n)} · ${f(q.I)} = `, pB(`${sci(q.k * 1e-3)}π T`), ` ≈ ${f(q.k * Math.PI, 2)} mT`] },
           };
         }
         const amp = v => `${f(v, 2)} A`;
@@ -1387,7 +1388,7 @@
       respuesta: [FF, ' = ', pF('0'), ': ninguna'] },
     { nivel: 1, titulo: 'En contra del campo',
       enunciado: ['Un protón se mueve a 10⁶ m/s en sentido contrario a un campo de 0,2 T. ¿Qué fuerza magnética recibe?'],
-      datos: [D.fuerzaQ, D.theta, 'sen 180° = 0'],
+      datos: [D.fuerzaQ, D.theta, 'sen 0° = 0; sen 90° = 1; sen 180° = 0'],
       solucion: [{ texto: 'La velocidad y el campo están en la misma recta, en sentidos contrarios: el ángulo es 180° y su seno vale 0. No se frena.' }],
       respuesta: [FF, ' = ', pF('0'), ': sigue derecho, con la misma rapidez'] },
     { nivel: 1, titulo: 'Hacia dónde va la fuerza',
@@ -1535,7 +1536,7 @@
       tarjetas: [
         { titulo: 'El televisor de tubo', texto: ['Los televisores antiguos tenían un tubo de vidrio sin aire. Al fondo, un cañón dispara electrones: partículas de carga negativa. Donde el haz de electrones toca la pantalla, se enciende un punto de luz.'], dibujo: teleSolo(false) },
         { titulo: 'El campo en el camino', texto: ['Unas bobinas, afuera del tubo, crean un campo magnético en una parte del camino. Las cruces dicen que el campo entra en la pantalla de tu celular; con puntos, que sale hacia ti. Es la misma señal que usaste para la corriente.'], dibujo: teleSolo(true) },
-        { titulo: 'Qué mirar al jugar', texto: ['Cada electrón entra a la zona del campo con una velocidad, ', VVEC, '. Cambia el tamaño del campo y su sentido. Mira hacia dónde se tuerce el haz y en qué lugar llega a la pantalla.'] },
+        { titulo: 'Qué mirar al jugar', texto: ['Cada electrón entra a la zona del campo con una velocidad, ', VVEC, ', de 2 × 10⁷ m/s. Cambia el tamaño del campo y su sentido. Mira hacia dónde se tuerce el haz y en qué lugar llega a la pantalla.'] },
       ],
     },
     ejemplos: EJEMPLOS_CARGA,
@@ -1909,7 +1910,7 @@
         { titulo: 'La ampolla de vidrio', texto: ['En un laboratorio, una ampolla de vidrio con muy poco gas deja ver el camino de un haz de electrones: el gas brilla por donde pasan. Dos bobinas, una delante y otra detrás, crean un campo magnético parejo en toda la ampolla: un campo uniforme.'],
           dibujo: ampollaFig(1, true, { sinF: true, sinRadio: true, abajoIzq: 'ampolla de vidrio', abajoDer: 'haz de electrones', alt: 'Una ampolla de vidrio redonda, rodeada por una bobina: adentro, el haz de electrones sale de un cañón y cierra un círculo.' }) },
         { titulo: 'Radio y período', texto: ['Si el haz se cierra en un círculo, su radio se escribe r. El tiempo de una vuelta completa es el período y se escribe T. Ojo: junto a un número, T es la unidad tesla; sola, aquí es el período.'] },
-        { titulo: 'Qué mirar al jugar', texto: ['Los electrones salen del cañón siempre con la misma rapidez. Cambia el campo de las bobinas y mira el radio del círculo y cuánto tarda cada vuelta. El tiempo va en nanosegundos (ns): milmillonésimas de segundo.'] },
+        { titulo: 'Qué mirar al jugar', texto: ['Los electrones salen del cañón siempre con la misma rapidez: unos 8,8 × 10⁶ m/s. Cambia el campo de las bobinas y mira el radio del círculo y cuánto tarda cada vuelta. El tiempo va en nanosegundos (ns): milmillonésimas de segundo.'] },
       ],
     },
     ejemplos: EJEMPLOS_GIRO,
@@ -2063,7 +2064,7 @@
               { id: 'media', texto: conPi(q.k / 2, 'μs'), valor: q.k * Math.PI / 2, error: 'MG-MEDIA', siFuera: t => `Usar la masa, la carga y el campo está bien, pero arriba va 2π, no π. Con π sale ${t}, el tiempo de media vuelta.` },
               { id: 'doble', texto: conPi(2 * q.k, 'μs'), valor: 2 * q.k * Math.PI, error: 'MG-DIAM', siFuera: t => `Usar la masa, la carga y el campo está bien, pero arriba va 2π, no 4π. Con 4π sale ${t}, el tiempo de dos vueltas.` },
             ]),
-            solucion: { texto: 'El período no depende de la rapidez:', ecuacion: ['T = ', frac(`2π · ${sci(q.m)}`, `${sci(q.q)} · ${f(q.B)}`), ' = ', neg(`${piSci(q.k * 1e-6)} s`), ' = ', neg(conPi(q.k, 'μs'))] },
+            solucion: { texto: 'El período no depende de la rapidez:', ecuacion: ['T = ', frac(`2π · ${sci(q.m)}`, `${sci(q.q)} · ${f(q.B)}`), ' = ', neg(`${piSci(q.k * 1e-6)} s`), ' = ', neg(conPi(q.k, 'μs')), ` ≈ ${f(q.k * Math.PI, 2)} μs`] },
           };
         }
         return {
@@ -2094,12 +2095,12 @@
     return FIG({ vista: V6, // Sin la fila de marcas que pasa junto al alambre: ahí van la corriente, el peso y la fuerza.
       zonas: [{ x0: -4, x1: 4, y0: -3, y1: 4.2, sentido: 'entra', paso: 2, huecos: [[-8 / 3, 0.6], [0, 0.6], [8 / 3, 0.6]] }],
       contornos: [{ puntos: [[-1.3, 7], [-4, 7], [-4, 1]], grosor: 1.5 }, { puntos: [[1.1, 7], [4, 7], [4, 1]], grosor: 1.5 }, { puntos: [[-4, 1], [4, 1]], grosor: 4.2 }],
-      pilas: [{ x: 0, y: 7 }],
+      pilas: [{ x: 0, y: 7, mas: s > 0 ? 'izq' : 'der' }],                     // la corriente sale por el «+»
       flechas: [{ de: [s > 0 ? -3.7 : -2.3, 0.35], ang: s > 0 ? 0 : 180, largo: 1.4, grosor: 2.2 },
         ...(o.sinFuerzas ? [] : [{ de: [-4 / 3, 0.85], ang: 270, largo: ESC * PESO_AL, texto: 'peso' },
           { de: [4 / 3, arriba ? 1.15 : 0.85], ang: arriba ? 90 : 270, largo: ESC * F.modulo, color: 'h', texto: 'F⃗' }])],
       cotas: [{ de: [-4, -3.6], a: [4, -3.6], texto: 'L = 20 cm', lado: -1 }],
-      textos: [{ x: -1.7, y: 2.1, t: `I = ${f(I, 1)} A`, peso: 600 }, { x: -9.6, y: -5.5, t: 'campo B⃗: entra', color: 'i', peso: 600, ancla: 'start' }, { x: 4.6, y: 4, t: 'hilo', ancla: 'start' }, { x: 2.6, y: 7, t: 'pila', ancla: 'start' }],
+      textos: [{ x: -1.7, y: 2.1, t: `I = ${f(I, 1)} A`, peso: 600 }, { x: -9.6, y: -5.5, t: 'campo B⃗ de 0,5 T: entra', color: 'i', peso: 600, ancla: 'start' }, { x: 4.6, y: 4, t: 'hilo', ancla: 'start' }, { x: 2.6, y: 7, t: 'pila', ancla: 'start' }],
       alt: `Un alambre horizontal cuelga de dos hilos conectados a una pila, dentro de un campo que entra en la pantalla. La corriente de ${f(I, 1)} A va hacia la ${s > 0 ? 'derecha' : 'izquierda'}${o.sinFuerzas ? '' : ` y la fuerza magnética apunta hacia ${F.sentido}`}.` });
   }
   // Dos cables de punta, a escala desde 5 cm; más cerca se dibujan a 5 cm (si no, sus flechas se pisan) y el dibujo
@@ -2278,7 +2279,7 @@
     actividad: 'Cambiar la corriente de un alambre colgado dentro del campo de un imán hasta sostenerlo.',
     lee: {
       tarjetas: [
-        { titulo: 'El alambre colgado', texto: ['Un alambre de cobre cuelga de dos hilos, también de cobre, conectados a una pila. La corriente baja por un hilo, cruza el alambre y sube por el otro. Dentro del alambre, la corriente son muchísimas cargas que avanzan.'], dibujo: alambreFig(1.2, 1, { sinFuerzas: true }) },
+        { titulo: 'El alambre colgado', texto: ['Un alambre de cobre cuelga de dos hilos, también de cobre, conectados a una pila. La corriente baja por un hilo, cruza el alambre y sube por el otro. Dentro del alambre, la corriente son muchísimas cargas que avanzan.'], dibujo: alambreFig(0.8, 1, { sinFuerzas: true }) },
         { titulo: 'El campo del imán', texto: ['El alambre está entre los polos de un imán grande. Allí el campo es parejo y, visto desde aquí, entra en la pantalla: por eso se dibuja con cruces. El tramo de alambre que queda dentro del campo mide L.'] },
         { titulo: 'Qué mirar al jugar', texto: ['El alambre pesa 0,12 N. Cambia la corriente y su sentido, y mira la flecha de la fuerza magnética, ', FV, ', sobre el alambre. Compárala con la flecha del peso: las dos están dibujadas con la misma escala.'] },
       ],
@@ -2334,8 +2335,8 @@
         paralelosFig(true, { f1: true, f2: true }).datos,
       ] },
       pasos: [
-        { estado: { paso: 0 }, texto: 'El cable 1 crea un campo que le da vueltas. Con la mano derecha: donde está el cable 2, ese campo apunta hacia arriba de la pantalla.' },
-        { estado: { paso: 1 }, texto: 'El cable 2 está dentro de ese campo. Palma derecha: pulgar hacia adentro, con su corriente; dedos hacia arriba, con el campo. La palma empuja hacia la derecha: lejos del cable 1.' },
+        { estado: { paso: 0 }, texto: 'El cable 1 crea un campo que le da vueltas. Con la mano derecha: donde está el cable 2, ese campo apunta hacia el borde de arriba de la pantalla.' },
+        { estado: { paso: 1 }, texto: 'El cable 2 está dentro de ese campo. Palma derecha: pulgar hacia adentro, con su corriente; dedos hacia el borde de arriba, con el campo. La palma empuja hacia la derecha: lejos del cable 1.' },
         { estado: { paso: 2 }, texto: 'Al cambiar los papeles pasa lo mismo: el campo del cable 2 empuja al cable 1 hacia la izquierda. Las dos fuerzas miden igual y son contrarias.' },
         { estado: { paso: 3 }, texto: 'La fuerza sobre cada metro de cable crece con las dos corrientes y baja con la separación.', ecuacion: [frac(FF, 'L'), ' = ', frac(['4π × ', pot(-7), ' · 10 · 10'], '2π · 0,05'), ' = 4 × ', pot(-4), ' N/m'] },
         { estado: { paso: 4 }, texto: 'Si las dos corrientes van en el mismo sentido, la fuerza sobre cada cable apunta hacia el otro: se atraen.' },
@@ -2541,7 +2542,7 @@
     { termino: 'mano derecha', formas: ['regla de la mano derecha', 'mano derecha', 'pulgar derecho'],
       def: 'Da el sentido del campo de un cable: pulgar con la corriente; los demás dedos giran como el campo.',
       simple: 'El pulgar marca la corriente; los otros dedos, el giro del campo.',
-      ejemplos: ['Corriente hacia arriba: visto desde arriba, el campo gira en sentido antihorario.', 'Corriente hacia ti: el campo gira en sentido antihorario.', 'Un cable vertical con corriente hacia arriba: al norte del cable, el campo apunta al oeste.'],
+      ejemplos: ['Corriente hacia el techo: vista desde arriba, el campo gira en sentido antihorario.', 'Corriente hacia ti: el campo gira en sentido antihorario.', 'Un cable vertical con corriente hacia el techo: al norte del cable, el campo apunta al oeste.'],
       ver: ['campo magnético'] },
     { termino: 'permeabilidad del vacío', simbolo: 'μ₀', medida: 'T·m/A', formas: ['permeabilidad del vacío', 'μ₀'],
       def: 'Constante que dice cuánto campo magnético crea una corriente en el vacío o el aire: unos 4π × 10⁻⁷ T·m/A.',
