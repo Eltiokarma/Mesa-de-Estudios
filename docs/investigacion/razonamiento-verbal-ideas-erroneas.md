@@ -328,6 +328,16 @@ Agregados en la etapa 13 (3 dic 2026) para la unidad «Resumen y síntesis» (`c
 | RVR2 | **Se cambia una posibilidad por una certeza.** | «En julio puede haber heladas» se resume «En julio habrá heladas». | Sin estudio encontrado; vecino de RV11. | Hipótesis (ligada a RV11) | — |
 | RVR3 | **Se invierte la relación: la causa por el efecto, el orden de dos hechos o quién hace qué.** | «El club le ganó a Juliaca» se parafrasea «Juliaca le ganó al club», con casi las mismas palabras. | Sin estudio encontrado; vecino de RV44. | Hipótesis (ligada a RV44) | — |
 
+### Extrapolación (códigos RVX, etapa 16)
+
+Agregados en la etapa 16 (10 dic 2026) para la unidad «Extrapolación y lectura crítica» (`contenido/teoria/razonamiento-verbal/extrapolacion.js`, propuesta en `docs/etapa16/propuesta-razonamiento-verbal.md`) y su práctica (`plantillas/extrapolacion/`). Los tres son hipótesis de la sesión, sin estudio propio: la teoría anterior ya usaba RVX1 y RVX2 sin fila en este informe.
+
+| Código | Idea errónea | Ejemplo | Dato | Respaldo | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| RVX1 | **Se lleva la relación a un caso que no cumple todas sus condiciones.** | «La totora crece en agua baja y tranquila» se lleva a un río bajo y correntoso «porque también es agua baja». | Sin estudio encontrado; vecino de RV12 y RVD5. | Hipótesis (ligada a RV12) | — |
+| RVX2 | **Quitada la condición o la causa, se da por caído el resultado.** | «Si llueve, la feria pasa al coliseo»: sin lluvia, «la feria no va al coliseo, seguro». | Sin estudio encontrado; vecino de RVR3. | Hipótesis (ligada a RVR3) | — |
+| RVX3 | **Al imaginar un cambio, se cambia también lo que el cambio no toca.** | «Si el pasaje no hubiera subido»: «tampoco habría llovido los domingos». | Sin estudio encontrado; vecino de RV63. | Hipótesis (ligada a RV63) | — |
+
 ## Lo que no tiene respaldo (todavía)
 
 Errores que suponemos en los ítems de academia, sin estudio que los mida. Cada uno se liga a un error con algo de respaldo:

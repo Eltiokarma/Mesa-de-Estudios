@@ -763,5 +763,20 @@
   "nombre": "Se invierte la relación: la causa por el efecto, el orden de dos hechos o quién hace qué",
   "respaldo": "hipotesis",
   "por_verificar": false
+ },
+ "RVX1": {
+  "nombre": "Se lleva la relación a un caso que no cumple todas sus condiciones",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVX2": {
+  "nombre": "Quitada la condición o la causa, se da por caído el resultado",
+  "respaldo": "hipotesis",
+  "por_verificar": false
+ },
+ "RVX3": {
+  "nombre": "Al imaginar un cambio, se cambia también lo que el cambio no toca",
+  "respaldo": "hipotesis",
+  "por_verificar": false
  }
 }

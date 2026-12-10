@@ -1,0 +1,19 @@
+{
+  "id": "extrapolacion",
+  "titulo": "Extrapolación: llevar el texto a un caso nuevo, condicionales, mundos posibles y lo que el autor aprobaría",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.extrapolacion"
+  ],
+  "temas": [
+    "Extrapolación cognitiva y referencial",
+    "Condicional subjuntivo",
+    "Mundos posibles"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
