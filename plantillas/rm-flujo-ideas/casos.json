@@ -1,0 +1,440 @@
+{
+  "plantilla": "rm-flujo-ideas",
+  "tolerancia": 1e-9,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 17 (10 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (Python con fracciones exactas): los diagramas recorriendo sus cajas, el valor de inicio y el dato n buscando entre 1 y 999, y las tablas probando todos los elementos para el neutro y el inverso. 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": "caso-0",
+      "opciones": {
+        "tipo": "final"
+      },
+      "entrada": {
+        "idea": "paso-a-paso",
+        "tipo": "final",
+        "x0": 10,
+        "ops": [
+          [
+            "mas",
+            -7
+          ],
+          [
+            "lin",
+            2,
+            2
+          ],
+          [
+            "mas",
+            -2
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-1",
+      "opciones": {
+        "tipo": "mostrado"
+      },
+      "entrada": {
+        "idea": "paso-a-paso",
+        "tipo": "mostrado",
+        "x0": 3,
+        "ops": [
+          [
+            "lin",
+            3,
+            -1
+          ],
+          [
+            "mas",
+            6
+          ],
+          [
+            "por",
+            3
+          ]
+        ],
+        "k": 1
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": "caso-2",
+      "opciones": {
+        "tipo": "inicio"
+      },
+      "entrada": {
+        "idea": "paso-a-paso",
+        "tipo": "inicio",
+        "ops": [
+          [
+            "mas",
+            5
+          ],
+          [
+            "por",
+            2
+          ],
+          [
+            "por",
+            2
+          ]
+        ],
+        "R": 40
+      },
+      "esperado": {
+        "respuesta": 5
+      }
+    },
+    {
+      "semilla": "caso-3",
+      "opciones": {
+        "tipo": "rama"
+      },
+      "entrada": {
+        "idea": "condicion",
+        "tipo": "rama",
+        "x0": 16,
+        "c": [
+          "≤",
+          14
+        ],
+        "A": [
+          [
+            "por",
+            2
+          ]
+        ],
+        "B": [
+          [
+            "lin",
+            3,
+            1
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 49
+      }
+    },
+    {
+      "semilla": "caso-4",
+      "opciones": {
+        "tipo": "frontera"
+      },
+      "entrada": {
+        "idea": "condicion",
+        "tipo": "frontera",
+        "x0": 12,
+        "c": [
+          ">",
+          12
+        ],
+        "A": [
+          [
+            "entre",
+            2
+          ]
+        ],
+        "B": [
+          [
+            "mas",
+            -4
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": "caso-5",
+      "opciones": {
+        "tipo": "antes"
+      },
+      "entrada": {
+        "idea": "condicion",
+        "tipo": "antes",
+        "x0": 6,
+        "pre": [
+          [
+            "mas",
+            6
+          ]
+        ],
+        "c": [
+          "≥",
+          8
+        ],
+        "A": [
+          [
+            "mas",
+            5
+          ]
+        ],
+        "B": [
+          [
+            "lin",
+            3,
+            1
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 17
+      }
+    },
+    {
+      "semilla": "caso-6",
+      "opciones": {
+        "tipo": "vueltas"
+      },
+      "entrada": {
+        "idea": "seguir-un-bucle",
+        "tipo": "vueltas",
+        "x0": 4,
+        "c": [
+          "<",
+          63
+        ],
+        "cuerpo": [
+          [
+            "por",
+            3
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": "caso-7",
+      "opciones": {
+        "tipo": "final-bucle"
+      },
+      "entrada": {
+        "idea": "seguir-un-bucle",
+        "tipo": "final-bucle",
+        "x0": 2,
+        "c": [
+          "<",
+          21
+        ],
+        "cuerpo": [
+          [
+            "lin",
+            2,
+            1
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 23
+      }
+    },
+    {
+      "semilla": "caso-8",
+      "opciones": {
+        "tipo": "cero"
+      },
+      "entrada": {
+        "idea": "seguir-un-bucle",
+        "tipo": "cero",
+        "x0": 10,
+        "c": [
+          ">",
+          16
+        ],
+        "cuerpo": [
+          [
+            "entre",
+            2
+          ]
+        ],
+        "post": [
+          [
+            "por",
+            2
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": "caso-9",
+      "opciones": {
+        "tipo": "contar"
+      },
+      "entrada": {
+        "idea": "contador-y-acumulador",
+        "tipo": "contar",
+        "x0": 1,
+        "c": [
+          "<",
+          54
+        ],
+        "cuerpo": [
+          [
+            "por",
+            3
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": "caso-10",
+      "opciones": {
+        "tipo": "sumar"
+      },
+      "entrada": {
+        "idea": "contador-y-acumulador",
+        "tipo": "sumar",
+        "x0": 6,
+        "c": [
+          "<",
+          45
+        ],
+        "cuerpo": [
+          [
+            "por",
+            2
+          ]
+        ]
+      },
+      "esperado": {
+        "respuesta": 42
+      }
+    },
+    {
+      "semilla": "caso-11",
+      "opciones": {
+        "tipo": "registros"
+      },
+      "entrada": {
+        "idea": "contador-y-acumulador",
+        "tipo": "registros",
+        "x0": 1,
+        "c": [
+          "≤",
+          17
+        ],
+        "p": 3,
+        "pide": "C"
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    },
+    {
+      "semilla": "caso-12",
+      "opciones": {
+        "tipo": "directo"
+      },
+      "entrada": {
+        "idea": "operadores",
+        "tipo": "directo",
+        "r": "ab-b",
+        "m": 7,
+        "n": 8
+      },
+      "esperado": {
+        "respuesta": 48
+      }
+    },
+    {
+      "semilla": "caso-13",
+      "opciones": {
+        "tipo": "anidado"
+      },
+      "entrada": {
+        "idea": "operadores",
+        "tipo": "anidado",
+        "r": "2a+b",
+        "p": 4,
+        "q": 1,
+        "s": 5,
+        "izq": false
+      },
+      "esperado": {
+        "respuesta": 15
+      }
+    },
+    {
+      "semilla": "caso-14",
+      "opciones": {
+        "tipo": "incognita"
+      },
+      "entrada": {
+        "idea": "operadores",
+        "tipo": "incognita",
+        "r": "ab-b",
+        "k": 6,
+        "R": 42
+      },
+      "esperado": {
+        "respuesta": 8
+      }
+    },
+    {
+      "semilla": "caso-15",
+      "opciones": {
+        "tipo": "casilla"
+      },
+      "entrada": {
+        "idea": "tabla-de-operacion",
+        "tipo": "casilla",
+        "n": 5,
+        "ka": 2,
+        "s": 0,
+        "a": 2,
+        "b": 1,
+        "c": 2
+      },
+      "esperado": {
+        "respuesta": 1
+      }
+    },
+    {
+      "semilla": "caso-16",
+      "opciones": {
+        "tipo": "neutro"
+      },
+      "entrada": {
+        "idea": "tabla-de-operacion",
+        "tipo": "neutro",
+        "n": 5,
+        "e": 4
+      },
+      "esperado": {
+        "respuesta": 4
+      }
+    },
+    {
+      "semilla": "caso-17",
+      "opciones": {
+        "tipo": "inverso"
+      },
+      "entrada": {
+        "idea": "tabla-de-operacion",
+        "tipo": "inverso",
+        "n": 5,
+        "e": 4,
+        "a": 5
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    }
+  ]
+}

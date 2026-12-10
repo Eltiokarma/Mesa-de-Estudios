@@ -254,15 +254,18 @@
       "id": "razonamiento-matematico.diagramas-de-flujo",
       "nombre": "Diagramas de flujo y operadores",
       "temas": [
+        "Seguir un diagrama caja por caja",
+        "Rombos: condiciones y ramas",
         "Seguir un diagrama con bucles y condiciones",
         "Contadores y acumuladores",
-        "Operadores definidos por una regla"
+        "Operadores definidos por una regla",
+        "Operaciones por tabla: neutro e inverso"
       ],
       "universidades": {"unmsm": {"temas": [1]}},
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["rm-diagramas-flujo"],
-      "investigacion": "docs/investigacion/codigos-rm-procesos.md"
+      "plantillas": ["rm-flujo-ideas", "rm-diagramas-flujo"],
+      "investigacion": "docs/investigacion/etapas-17-20/razonamiento-matematico.diagramas-de-flujo.md"
     }  ]
 }
