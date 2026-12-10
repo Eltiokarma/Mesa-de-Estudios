@@ -1,0 +1,236 @@
+{
+ "descripcion": "Casos de plantillas/compatibilidad (etapa 15, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco, no de la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "ludoteca"
+   },
+   "esperado": {
+    "texto": "Los juegos de mesa se usan solo adentro."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "botica"
+   },
+   "esperado": {
+    "texto": "La botica atiende también los días domingo."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "gimnasio"
+   },
+   "esperado": {
+    "texto": "Un niño de 10 años necesita ir acompañado."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "gimnasio"
+   },
+   "esperado": {
+    "texto": "Un niño de 10 años necesita ir acompañado."
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas",
+    "item": "ludoteca"
+   },
+   "esperado": {
+    "texto": "Los juegos de mesa se usan solo adentro."
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "refuerzo"
+   },
+   "esperado": {
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "guardia"
+   },
+   "esperado": {
+    "texto": "El miércoles, Mario descansa."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "refuerzo"
+   },
+   "esperado": {
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "refuerzo"
+   },
+   "esperado": {
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "refuerzo"
+   },
+   "esperado": {
+    "texto": "Óscar tiene que ir al refuerzo el sábado."
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "lectores"
+   },
+   "esperado": {
+    "texto": "Un lector del mes ya ganó antes."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "lectores"
+   },
+   "esperado": {
+    "texto": "Un lector del mes ya ganó antes."
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Juli salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "kioscos"
+   },
+   "esperado": {
+    "texto": "Al menos un kiosco del parque no vende comida."
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Juli salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal",
+    "item": "dormir"
+   },
+   "esperado": {
+    "texto": "A los 15 años, dormir poco no hace daño."
+   }
+  },
+  {
+   "semilla": "caso-16",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-17",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "dormir"
+   },
+   "esperado": {
+    "texto": "A los 15 años, dormir poco no hace daño."
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "vereda"
+   },
+   "esperado": {
+    "texto": "Está bien parquear la moto en la vereda."
+   }
+  },
+  {
+   "semilla": "caso-19",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-22",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "canasta"
+   },
+   "esperado": {
+    "texto": "Don Raúl se queda sin canasta este año."
+   }
+  }
+ ]
+}
