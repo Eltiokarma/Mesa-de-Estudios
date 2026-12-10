@@ -145,3 +145,30 @@ Quien cierre la unidad debería abrir las cuatro.
 ### Decisiones chicas al escribir (fases 2 a 5)
 
 (Se completa al terminar.)
+
+## Estado al parar (WIP, 10 dic 2026)
+
+La sesión se cortó por créditos en plena fase 3-5. Nada está en commit.
+
+- **Fase alcanzada:** fases 1 a 3 y la parte de teoría de la 4. `contenido/teoria/geometria/poliedros.js` carga y, con
+  `calidad: 2` simulada (200 semillas, con el tema nuevo del catálogo), el validador no daba problemas en la última
+  corrida completa. La unidad **no** lleva la marca.
+- **Completo en la teoría:** las cuatro ideas (`elementos`, `euler`, `regulares`, `medidas`) con Lee, Juega con misión
+  y leyenda, Predice, Mira, La regla, «En el mundo», «Así se resuelve», «Ahora tú» y 15 ejemplos cada una; glosario,
+  `letras`, laboratorio (4 mesas) y el tema nuevo «Medidas del cubo y del tetraedro» en `catalogo/cursos/geometria.json`.
+- **Sin revisar:** el último cambio (el tetraedro de la idea 4 girado para que la arista no tape la altura, y los
+  rótulos «4 caras», «D» y «≈ 17,3 cm» movidos) se instaló pero no se miró en captura. Las capturas anteriores están
+  en `/tmp/claude-0/s/270121874815/scratchpad/geometria/` (`ent/`, `h1.png` a `h4.png`, `f1.png`, `f2.png`).
+- **Falta (todo):** `contenido/teoria/geometria/poliedros.test.js` (cuentas rehechas aparte: casco convexo, tabla de
+  sólidos mixtos, longitudes con coordenadas, una sola correcta en 400 semillas, valor exacto de cada distractor);
+  `node herramientas/ecuaciones-ancho.js geometria.poliedros`; la práctica `plantillas/geo-poliedros/` (generador con
+  `TIPOS_POR_IDEA`, casos, papel, plantilla) y sumarla a la ficha; `"rehacer"` y `"unidades"` del papel de `solidos`;
+  el bloque `POL` de `nucleo/avance.js` (`prediccionPOL`, `estudiadaPOL`; cambian y antes: `elementos`, `euler`,
+  `regulares`) con su prueba; los ítems `pol-01` y `pol-02` en `catalogo/pruebas/geometria.json` y `verificar.js`; los
+  códigos GE-POLI1 a GE-POLI10 en `docs/investigacion/geometria-ideas-erroneas.md` y en `errores` de las pruebas;
+  `contenido/teoria/teoria.test.js`; abrir las cuatro fuentes de «En el mundo» (solo se comprobaron con el buscador);
+  el mensaje de la fase 2 a la sesión no se envió.
+- **Cómo retomar:** la unidad se armó por partes en `/tmp/claude-0/s/270121874815/scratchpad/geometria/partes/`
+  (`p1.js` a `p4.js`, `p9.js`; `instala.sh` arma, valida e instala). Si el scratch ya no existe, se sigue editando el
+  archivo instalado, que es idéntico. Herramientas de revisión en el mismo scratch: `figs.js` (grilla de figuras) y
+  `hoja.py` (capturas lado a lado).

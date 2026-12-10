@@ -132,3 +132,34 @@ La letra correcta se reparte.
 ## 10. Decisiones tomadas (Gerson revisa después)
 
 Se completa al terminar la construcción (ver abajo).
+
+## Estado al parar (WIP, 10 dic 2026)
+
+La sesión se detuvo por créditos. **No está lista para integrar.**
+
+- **Fase alcanzada:** fases 1 a 4 (propuesta, las cuatro ideas con sus momentos, 15 ejemplos por idea, glosario, «En el
+  mundo», historia y laboratorio). El archivo de la unidad carga y pasó `Teoria.problemas` con 0 problemas, también
+  simulando `calidad: 2` con 200 semillas (medido antes del último ajuste de fugas; el último armado dio 0 y 0).
+- **Ideas completas:** `tabla`, `escala`, `texto-y-grafico` y `conclusion` (nueva). Fugas de forma medidas en palabras y
+  en letras (14 reglas, unidad y por idea): todas dentro de azar ± 10 en la última medición.
+- **Hecho además:** `barras.eje` en `rv-soporte` (con prueba, 37 en verde); corte del eje de `rv-barras` en tinta;
+  bloque TXD en `nucleo/avance.js` con su prueba (pasa); `npm run catalogo` corrido una vez con la unidad nueva.
+- **Falta:**
+  1. La prueba propia `contenido/teoria/razonamiento-verbal/textos-discontinuos.test.js` (juez aparte `CLAVE`, `CUENTAS`
+     de la idea 2, paleta i/o/f, glosario sin respuestas de Predice, fugas). El medidor está en
+     `SCRATCH/fugas.js` y `SCRATCH/lista.js` y sirve de base.
+  2. La práctica: `plantillas/tablas-y-graficos/` (generador con `TIPOS_POR_IDEA`, casos, papel, pruebas), modelo
+     `plantillas/inferencias/`. No se empezó.
+  3. La ficha en `catalogo/cursos/razonamiento-verbal.json` (`requiere: inferencias`, plantilla nueva, la vieja a
+     «rehacer») y los ítems de reserva `txd-01` y `txd-02` (`catalogo/pruebas/razonamiento-verbal.json` no existe aún).
+  4. Capturas miradas de las ideas 2 a 4 y de los ejemplos (solo se miraron Juega, Predice y La regla de la idea 1),
+     `herramientas/ecuaciones-ancho.js`, la regla del papel y releer las opciones que cambiaron al equilibrar las fugas.
+  5. La sección 10 (decisiones) de esta propuesta, y `npm run catalogo` otra vez (el glosario cambió después).
+- **Cómo retomar:** las partes de la unidad están en `SCRATCH/partes/` (p0 a p4 y pz) y se arman con
+  `SCRATCH/build.sh` (valida fuera del árbol; `--c2 200` simula la marca); el archivo del árbol es la copia armada, así
+  que también se puede seguir editándolo directo. `SCRATCH` es
+  `/tmp/claude-0/s/270121874815/scratchpad/razonamiento-verbal` (se puede perder: lo que importa ya está en el árbol).
+- **Decisiones ya tomadas, para Gerson:** cuatro ideas con una nueva (`conclusion`); las cuentas de la versión anterior
+  salen de las predicciones; sin códigos nuevos (RVG1 pasa a RV68); historia de PISA 2000 en vez de Nightingale (guerra);
+  hechos de «En el mundo» verificados solo por búsqueda web (el proxy no abre inei.gob.pe, wikipedia ni gwern);
+  «No se puede saber» es correcta en cuatro ejercicios.

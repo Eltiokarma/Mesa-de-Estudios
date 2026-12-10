@@ -228,3 +228,30 @@ Ca²⁺/Ca −2,87, Na⁺/Na −2,71 y agua −0,83 V (CRC); Kps del Zn(OH)₂, 
    iones naranja y verde juntos.
 9. **«En el mundo» de la idea 5 sin cifras de energía**: la carga por kilo la calcula el motor con Faraday. Descartada:
    citar los kWh por kilo de aluminio, que cambian según la fuente.
+
+## Estado al parar (WIP, 10 dic 2026)
+
+La sesión se detuvo por falta de créditos en medio de la fase 2. **No está lista para integrar.**
+
+- **Fase alcanzada:** fase 1 completa (esta propuesta); fase 2 a medias (idea 1 escrita y validada con `calidad: 2`
+  simulada, 0 problemas en 60 semillas; capturas de celular miradas una vez, sin `--entera`, `--oscuro` ni `--ancha`).
+- **Hecho y en verde:** `plantillas/electroquimica-practica/` (motor con los 19 tipos de las seis ideas, generador,
+  15 pruebas, 41 casos calculados aparte, papel de 8 problemas); `nucleo/kit/piezas/quim-electro.js` (seis objetos y el
+  mapa de Pourbaix) y `quim-celda.js` rehecha, las dos con su prueba numérica (13 pruebas).
+- **La unidad instalada** (`contenido/teoria/quimica/electroquimica.js`) carga, pero es **parcial**: solo la idea 1
+  (`pila-galvanica`, con 15 ejemplos, «En el mundo» y glosario), `estado: 'borrador'` y dos mesas de laboratorio. Las
+  ideas viejas `espontaneidad`, `electrolisis-faraday` y `pourbaix` no están en el archivo: si se integra así, la
+  unidad pierde tres ideas. Para volver a la versión anterior: `git checkout -- contenido/teoria/quimica/electroquimica.js`
+  (y `nucleo/kit/piezas/quim-celda.js` con su prueba, que la versión vieja necesita).
+- **Falta:** ideas 2 a 6 (momentos, 15 ejemplos cada una, «En el mundo», glosario; el diseño está en §3 a §6 y §10, y
+  «Así se resuelve» y «Ahora tú» ya salen del motor); mesa del mapa; prueba propia `electroquimica.test.js`; ficha del
+  catálogo (agregar `electroquimica-practica`, `"rehacer"` en `celda-galvanica`); `"unidades"` en el papel de las
+  plantillas compartidas; bloque `EQM` en `nucleo/avance.js` y su prueba; ítems `eqm-01` y `eqm-02`;
+  `nucleo/repaso-tipos.js`; ícono (`icono-respuesta`); `ecuaciones-ancho`; capturas de todas las ideas.
+- **Cómo retomar:** las partes de la unidad están en `docs/etapa17/wip-quimica/` (`p0.js` cabecera y ayudas, `p1.js`
+  idea 1, `pglos.js` glosario, `plab.js` laboratorio, `pcierre.js`, `pfin.js`). Se escribe `p2.js` … `p6.js` (constantes
+  `ideaFem`, `ideaEsp`, `ideaElec`, `ideaFar`, `ideaPou`) y `pglos2.js` … `pglos6.js`; `node build.js 1,2,…` arma una
+  copia de trabajo y `node validar.js` corre el validador con `calidad: 2` simulada; `node build.js 1,2,3,4,5,6
+  contenido/teoria/quimica/electroquimica.js` la instala. Al terminar, borrar `docs/etapa17/wip-quimica/`.
+- **Sin verificar:** los hechos de «En el mundo» (§10) se comprobaron solo con el buscador; los sitios primarios no
+  abren desde la sesión. `npm run catalogo` se corrió con la unidad parcial.
