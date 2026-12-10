@@ -604,14 +604,14 @@
   });
   const seVe = min => (88 - min) / (82 - min);
   const JUEGO_2 = {
-    consigna: 'La cooperativa pegó este gráfico en su mural. Lee qué cuenta cada barra; después, cambia el número desde el que sale el eje y compara las dos barras.',
+    consigna: 'La cooperativa pegó este gráfico. Lee qué cuenta cada barra; después, cambia desde dónde sale el eje y compara las barras.',
     mision: { texto: 'Haz que la barra de Juliaca mida cuatro veces el largo de la de Puno.', logrado: val => Math.abs(seVe(val.min) - 4) < 1e-9,
       bien: 'Con el eje desde 80 t, se ve cuatro veces más larga. Los números no cambiaron.' },
     voz: 'Mira el largo, y después el número escrito.',
     leyenda: [{ s: cubre('turquesa'), t: 'barras que salen de cero' }, { s: prop('naranja'), t: 'barras con el eje cortado' }, { s: 't', t: 'toneladas' }],
     controles: [{ id: 'min', etiqueta: 'El eje sale de', opciones: [0, 60, 80].map(v => ({ valor: v, texto: `${v} t` })), inicio: 0 }],
     dibujo: val => ({ datos: figDoc(quinua(val.min)), estado: marcar(['sb1', 'sb2'], val.min > 0 ? 'o' : 'i') }),
-    lectura: val => ['Cada barra cuenta toneladas vendidas. Largo: ', (val.min > 0 ? prop : cubre)(`${f(seVe(val.min), seVe(val.min) % 1 ? 2 : 0)} veces`), ' el de Puno. Números: ', cubre('88 t y 82 t')],
+    lectura: val => ['Largo: ', (val.min > 0 ? prop : cubre)(`${f(seVe(val.min), seVe(val.min) % 1 ? 2 : 0)} veces`), ' el de Puno. Números: ', cubre('88 t y 82 t')],
     minimo: 3,
   };
 
@@ -1499,7 +1499,7 @@
     Q(D('Encuesta del recreo', ['mural', 'Mural de primaria', 'los alumnos de 6.º', 'todo el colegio'], {
       o: ['Preguntamos a 50 alumnos de primaria qué juegan en el recreo.'],
       barras: { t: 'Alumnos de primaria', items: [['Fútbol', 20], ['Vóley', 12], ['Ligas', 18]], max: 20, min: 0 },
-    }), null, 'Ningún juego fue más nombrado que el fútbol',
+    }), null, 'El fútbol fue el juego más nombrado',
     'la barra del fútbol dice 20 alumnos; las otras dos, 12 y 18.', [
       ['ext', 'En secundaria también se prefiere el fútbol', 'la encuesta se hizo solo en primaria.'],
       ['con', 'El vóley fue el juego más nombrado', 'la barra del vóley dice 12, el número más bajo.'],

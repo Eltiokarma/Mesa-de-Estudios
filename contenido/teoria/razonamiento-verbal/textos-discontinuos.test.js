@@ -121,7 +121,7 @@ const CLAVE = {
   'Mascotas en casa': 'Entre los 20 encuestados',
   'Horas de sueño': '^Más de la mitad',
   'Tardanzas': 'bajaron todos los meses',
-  'Encuesta del recreo': '^Ningún juego',
+  'Encuesta del recreo': '^El fútbol fue el juego más nombrado',
   'Peso de las mochilas': '^En 5.º hubo más',
   'Uso de la losa': '^Esa semana',
   'Encuesta sobre el celular': 'Lo más común fue',
