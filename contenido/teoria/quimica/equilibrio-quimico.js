@@ -281,7 +281,7 @@
       alt: `Recta con el resultado de la cuenta ${CUENTAS[c].texto} en cada tubo: ${v.map((x, i) => `tubo ${i + 1}, ${f(x, 2)}`).join('; ')}.` };
   };
   // El horno por dentro: el gas (CO₂) y la caliza sólida (CaCO₃), dibujada como bloques en el fondo.
-  const horno = (n, titulo, rotulo, bloques = 1) => ({ titulo, forma: 'caja', particulas: [{ e: 'CO2', n }, ...Array.from({ length: bloques }, (_, k) => ({ e: 'CaCO3', n: 1, x: 0.25 + 0.5 * k, y: 0.86 }))], rotulo });
+  const horno = (n, titulo, rotulo, bloques = 1) => ({ titulo, forma: 'caja', particulas: [...[[0.3, 0.25], [0.7, 0.45]].slice(0, n).map(([x, y]) => ({ e: 'CO2', n: 1, x, y })), ...Array.from({ length: bloques }, (_, k) => ({ e: 'CaCO3', n: 1, x: 0.25 + 0.5 * k, y: 0.82 }))], rotulo });
   const constante = {
     id: 'kc-kp',
     titulo: 'La constante Kc',
@@ -668,7 +668,7 @@
       // 11 dic (lector en frío): el dibujo sigue a los pasos; primero comprimir (Q salta a 0,72), después calentar (Kc sube).
       datos: { min: 0, max: 1.5, paso: 0.1, cada: 5, decimales: 1, variable: '', filas: 3,
         elementos: [{ tipo: 'punto', x: K0, color: 'f', rotulo: 'Kc = 0,36 a 100 °C', fila: 2 },
-          { tipo: 'punto', x: 0.72, rotulo: 'Q = 0,72 al comprimir', fila: 1, desde: 1 }, { tipo: 'salto', a: 0.72, b: K0, fila: 1, desde: 1 },
+          { tipo: 'punto', x: 0.72, rotulo: 'Q = 0,72', fila: 1, desde: 1 }, { tipo: 'salto', a: 0.72, b: K0, fila: 1, desde: 1 },
           { tipo: 'punto', x: red(K120), color: 'f', rotulo: `Kc ≈ ${f(K120, 2)} a 120 °C`, fila: 3, desde: 2 }, { tipo: 'salto', a: K0, b: red(K120), color: 'f', fila: 3, desde: 2 }],
         alt: `Recta numérica: Kc = 0,36 a 100 °C; al comprimir, Q salta a 0,72 y vuelve hacia Kc; al calentar a 120 °C, Kc sube a ${f(K120, 2)}.` },
       voz: 'La temperatura mueve Kc; lo demás mueve Q.',
