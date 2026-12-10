@@ -193,7 +193,7 @@
       "potencial_visual": "bajo",
       "grado": 5,
       "requiere": ["trigonometria.arcos-multiples"],
-      "plantillas": ["transformaciones-trig"],
+      "plantillas": ["trig-transformaciones", "transformaciones-trig"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {
