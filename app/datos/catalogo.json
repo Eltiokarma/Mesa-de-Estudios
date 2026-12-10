@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 30
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 47
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -491,7 +491,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 57
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -546,7 +546,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 67
+      "terminos": 68
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -597,7 +597,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 64
+      "terminos": 63
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 57
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -703,7 +703,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 60
+      "terminos": 59
      }
     },
     {
@@ -801,7 +801,7 @@
        "empuje": "Principio de Arquímedes",
        "bernoulli": "Caudal y Bernoulli"
       },
-      "terminos": 48
+      "terminos": 46
      }
     },
     {
@@ -938,27 +938,27 @@
       "fisica.trabajo-y-energia"
      ],
      "plantillas": [
-      "electrostatica",
+      "fis-electro",
       "condensadores",
-      "cargas-sistema"
+      "cargas-sistema",
+      "electrostatica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/electrostatica.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-lienzo.js",
-       "/nucleo/kit/piezas/fis-circuito.js",
-       "/nucleo/kit/piezas/fis-cuentas.js"
+       "/nucleo/kit/piezas/fis-electro.js",
+       "/nucleo/kit/piezas/fis-circuito.js"
       ],
       "ideas": 6,
       "titulos": {
-       "electrizacion": "La carga se reparte",
-       "coulomb": "La misma fuerza sobre las dos",
-       "campo-potencial": "Campo cero no es potencial cero",
-       "campo-uniforme": "Entre placas, el campo es parejo",
-       "serie-paralelo": "En serie, la misma carga",
-       "energia-condensador": "Conectado o aislado cambia todo"
+       "electrizacion": "Carga y electrización",
+       "coulomb": "La ley de Coulomb",
+       "campo": "El campo eléctrico",
+       "campo-potencial": "Potencial eléctrico",
+       "serie-paralelo": "Condensadores en serie y paralelo",
+       "energia-condensador": "Energía de un condensador"
       },
-      "terminos": 30
+      "terminos": 47
      }
     },
     {
@@ -1012,7 +1012,7 @@
        "kirchhoff": "Lo que entra al nudo sale",
        "potencia-joule": "Qué foco brilla más"
       },
-      "terminos": 42
+      "terminos": 40
      }
     },
     {
@@ -1272,7 +1272,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 39
+      "terminos": 40
      }
     }
    ]
@@ -1607,7 +1607,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 56
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1830,7 +1830,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -1951,7 +1951,7 @@
        "graham": "El más liviano escapa primero",
        "gas-de-reaccion": "El gas de una reacción"
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {
@@ -2010,7 +2010,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y gas sobre agua"
       },
-      "terminos": 55
+      "terminos": 56
      }
     },
     {
@@ -2152,24 +2152,30 @@
       "quimica.soluciones"
      ],
      "plantillas": [
+      "equilibrio-practica",
       "equilibrio-quimico",
       "quimica-conceptos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/quimica/equilibrio-quimico.js",
       "requiere": [
+       "/plantillas/equilibrio-quimico/motor.js",
+       "/plantillas/equilibrio-practica/motor.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-particulas.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/nucleo/kit/piezas/quim-equilibrio.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "equilibrio-dinamico": "Equilibrio: dos rapideces iguales",
-       "kc-kp": "La constante: Kc y Kp",
-       "grado-reaccion": "El grado de reacción α",
-       "le-chatelier": "Le Chatelier: compara Q con K"
+       "equilibrio-dinamico": "Equilibrio dinámico",
+       "kc-kp": "La constante Kc",
+       "cociente-q": "El cociente Q",
+       "grado-reaccion": "La tabla de equilibrio y α",
+       "presiones-kp": "Kp y presiones parciales",
+       "le-chatelier": "Le Chatelier"
       },
-      "terminos": 31
+      "terminos": 42
      }
     },
     {
@@ -2271,7 +2277,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "Potencial y pH en un mapa"
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -2547,7 +2553,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 47
+      "terminos": 48
      }
     }
    ]
@@ -2692,7 +2698,7 @@
        "acotados": "Acotado no es tener máximo",
        "tabla-operacion": "Una tabla se comprueba"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -2897,7 +2903,7 @@
        "puntos-criticos": "Puntos críticos",
        "fraccionarias": "Inecuación fraccionaria"
       },
-      "terminos": 50
+      "terminos": 51
      }
     },
     {
@@ -3001,7 +3007,7 @@
        "igualdad": "Polinomios idénticos",
        "operaciones": "Multiplicar polinomios"
       },
-      "terminos": 45
+      "terminos": 46
      },
      "apertura": "/contenido/aperturas/algebra/polinomios.js"
     },
@@ -3274,7 +3280,7 @@
        "inversa": "La inversa deshace",
        "modelacion": "Un modelo tiene su dominio"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -3519,24 +3525,27 @@
       "algebra.inecuaciones"
      ],
      "plantillas": [
+      "programacion-lineal-practica",
       "programacion-lineal",
       "inecuaciones-planteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/programacion-lineal.js",
       "requiere": [
+       "/nucleo/kit/piezas/alg-region.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/programacion-lineal/motor.js",
        "/nucleo/kit/piezas/alg-techo-3d.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
-       "semiplano": "Una desigualdad, medio plano",
+       "semiplano": "Una inecuación, medio plano",
        "region-factible": "Lo que cumple todo junto",
-       "recta-de-nivel": "La recta de nivel se despide",
-       "casos-especiales": "Lado entero, sin tope o vacío"
+       "funcion-objetivo": "Posible no es lo mejor",
+       "recta-de-nivel": "El óptimo está en un vértice",
+       "casos-especiales": "Empate, sin tope o vacía"
       },
-      "terminos": 23
+      "terminos": 38
      }
     },
     {
@@ -3636,7 +3645,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -3874,7 +3883,7 @@
        "reparto": "Reparto directamente proporcional",
        "inverso-compuesto": "Reparto inverso y compuesto"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/magnitudes-proporcionales.js"
     },
@@ -3959,23 +3968,24 @@
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "interes-descuento",
       "interes"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/interes-y-descuento.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-tiras.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/arit-interes.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "simple-compuesto": "El interés que gana interés",
-       "tasas": "Nominal, efectiva y continua",
-       "presente-futuro": "Traer el dinero al presente",
-       "descuento": "Descuento comercial y racional",
-       "vencimiento-comun": "Varias letras, una fecha"
+       "interes-simple": "Interés simple",
+       "simple-compuesto": "Interés compuesto",
+       "tasas": "Tasa nominal y tasa efectiva",
+       "descuento": "Descuento comercial",
+       "descuento-racional": "Descuento racional",
+       "vencimiento-comun": "Vencimiento común"
       },
-      "terminos": 31
+      "terminos": 40
      }
     },
     {
@@ -4234,7 +4244,7 @@
        "base-desconocida": "La base que no se ve",
        "conteo-cifras": "Contar cifras por bloques"
       },
-      "terminos": 33
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/aritmetica/numeracion.js"
     },
@@ -4784,7 +4794,7 @@
        "paralelas": "Paralelas cortadas por una secante",
        "quiebre": "El quiebre entre paralelas"
       },
-      "terminos": 49
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/geometria/segmentos-y-angulos.js"
     },
@@ -4837,7 +4847,7 @@
        "lineas-notables": "Líneas notables",
        "angulo-de-bisectrices": "Ángulos entre bisectrices"
       },
-      "terminos": 71
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/geometria/triangulos.js"
     },
@@ -4889,7 +4899,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 68
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -4941,7 +4951,7 @@
        "rectangulo-rombo-cuadrado": "Rectángulo, rombo y cuadrado",
        "trapecios": "El trapecio y su mediana"
       },
-      "terminos": 71
+      "terminos": 72
      },
      "apertura": "/contenido/aperturas/geometria/poligonos-y-cuadrilateros.js"
     },
@@ -5046,7 +5056,7 @@
        "area-y-escala": "Áreas de figuras semejantes",
        "ceva-menelao": "Teoremas de Ceva y Menelao"
       },
-      "terminos": 67
+      "terminos": 68
      },
      "apertura": "/contenido/aperturas/geometria/proporcionalidad-y-semejanza.js"
     },
@@ -5098,7 +5108,7 @@
        "excentro": "El excentro y la exinscrita",
        "euler": "La recta de Euler"
       },
-      "terminos": 78
+      "terminos": 79
      },
      "apertura": "/contenido/aperturas/geometria/puntos-notables.js"
     },
@@ -5154,7 +5164,7 @@
        "potencia": "Cuerdas, secantes y tangente",
        "ptolomeo": "Diagonales del cuadrilátero inscrito"
       },
-      "terminos": 88
+      "terminos": 89
      }
     },
     {
@@ -5211,8 +5221,9 @@
      "id": "geometria.simetria",
      "nombre": "Simetría en el plano y en el espacio",
      "temas": [
-      "Simetría respecto de un punto",
       "Simetría respecto de una recta",
+      "Simetría respecto de un punto",
+      "Composición de dos reflexiones",
       "Simetría respecto de un plano"
      ],
      "universidades": {
@@ -5229,6 +5240,7 @@
       "geometria.congruencia"
      ],
      "plantillas": [
+      "geo-simetria",
       "simetria"
      ],
      "teoria": {
@@ -5238,13 +5250,14 @@
        "/nucleo/solidos3d.js",
        "/nucleo/kit/piezas/geo-simetria-3d.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
-       "simetria-axial": "El eje es la mediatriz",
+       "simetria-axial": "Reflejo en una recta",
        "simetria-central": "Simetría central: media vuelta",
+       "dos-reflejos": "Dos reflejos seguidos",
        "simetria-plano": "Reflejo en un plano"
       },
-      "terminos": 39
+      "terminos": 61
      }
     },
     {
@@ -5504,7 +5517,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -5560,7 +5573,7 @@
        "zona-y-casquete": "Franjas de igual área",
        "pappus": "Lo que recorre el centro"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -5655,7 +5668,7 @@
        "conteo-de-cuadrilateros": "Contar rectángulos",
        "cubos-ocultos": "Los cubitos que no se ven"
       },
-      "terminos": 40
+      "terminos": 41
      }
     }
    ]
@@ -6047,7 +6060,7 @@
        "mayores-negativos": "Primero se quitan las vueltas",
        "cofuncion": "Con 90° y 270°, la cofunción"
       },
-      "terminos": 57
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/trigonometria/reduccion-al-primer-cuadrante.js"
     },
@@ -6160,9 +6173,15 @@
      "id": "trigonometria.arcos-compuestos",
      "nombre": "Suma y diferencia de ángulos",
      "temas": [
-      "Seno, coseno y tangente de la suma y la diferencia",
+      "Seno de la suma de dos ángulos",
+      "Coseno de la suma",
+      "Seno y coseno de la diferencia",
+      "Tangente de la suma y de la diferencia",
+      "Ángulo de observación",
+      "Suma de tres ángulos",
+      "Identidades condicionales",
       "Identidades auxiliares",
-      "Suma de tres ángulos"
+      "Mayor y menor valor de a sen x + b cos x"
      ],
      "universidades": {
       "uni": {
@@ -6182,25 +6201,27 @@
       "trigonometria.identidades-fundamentales"
      ],
      "plantillas": [
+      "trig-compuestos",
       "identidades-trig",
-      "trig-angulos-verticales",
-      "trig-identidades"
+      "trig-angulos-verticales"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/arcos-compuestos.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/triangulo.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/nucleo/kit/piezas/trig-vista.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
        "seno-suma": "El seno no se reparte",
+       "coseno-diferencia": "El coseno y las restas",
        "tangente-suma": "La tangente y su denominador",
-       "una-sola-onda": "Dos ondas, una sola cresta",
-       "tres-angulos": "Tres ángulos que suman 180°"
+       "tres-angulos": "Tres ángulos que suman 180°",
+       "una-sola-onda": "Dos aportes, una sola diagonal"
       },
-      "terminos": 24
+      "terminos": 56
      }
     },
     {
@@ -6247,7 +6268,7 @@
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 32
+      "terminos": 30
      }
     },
     {
@@ -6293,7 +6314,7 @@
        "cadena-flechas": "Una cadena de flechas",
        "doblar-y-doblar": "Doblar y doblar"
       },
-      "terminos": 33
+      "terminos": 32
      }
     },
     {
@@ -6349,7 +6370,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 67
+      "terminos": 65
      }
     },
     {
@@ -6452,7 +6473,7 @@
        "argumento": "El ángulo de adentro: sen 2x",
        "factorizar": "Factorizar sin dividir"
       },
-      "terminos": 49
+      "terminos": 47
      }
     },
     {
@@ -6734,7 +6755,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 32
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6823,7 +6844,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6905,7 +6926,7 @@
        "torre-que-se-muda": "La torre que se muda",
        "pasar-un-numero": "Pasar un número, mover el doble"
       },
-      "terminos": 25
+      "terminos": 26
      }
     },
     {
@@ -6989,7 +7010,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 46
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -7036,7 +7057,7 @@
        "dado-que-rueda": "El dado que rueda",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 42
+      "terminos": 44
      }
     },
     {
@@ -7081,7 +7102,7 @@
        "dia-de-la-semana": "Las semanas completas no cuentan",
        "bisiestos": "Uno o dos días por año"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -7123,7 +7144,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 39
+      "terminos": 40
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7131,9 +7152,10 @@
      "id": "razonamiento-matematico.frecuencia-de-sucesos",
      "nombre": "Frecuencia de sucesos",
      "temas": [
+      "Número de campanadas",
       "Pastillas y recetas",
       "Dietas y turnos",
-      "Número de campanadas"
+      "Ciclos que se repiten"
      ],
      "universidades": {
       "unmsm": {
@@ -7146,22 +7168,23 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
-      "traslados-sucesos",
-      "rm-ciclos"
+      "rm-sucesos-ideas",
+      "rm-ciclos",
+      "traslados-sucesos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/frecuencia-de-sucesos.js",
       "requiere": [
-       "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/rm-tablero.js"
+       "/nucleo/kit/piezas/rm-sucesos.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
+       "toques-e-intervalos": "Entre toque y toque",
        "tomas-cada-t": "La primera toma también cuenta",
-       "turnos-mcm": "Turnos que vuelven a coincidir",
-       "campanadas-del-dia": "Sumar las campanadas del día"
+       "turnos-mcm": "Volver a coincidir",
+       "ciclos-y-residuo": "Vueltas completas y lo que sobra"
       },
-      "terminos": 14
+      "terminos": 25
      }
     },
     {
@@ -7243,7 +7266,7 @@
        "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 47
+      "terminos": 48
      }
     },
     {
@@ -7290,7 +7313,7 @@
        "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 45
+      "terminos": 46
      }
     },
     {
@@ -7334,7 +7357,7 @@
        "moviles": "El camino no cambia",
        "cuadratica": "Si costara menos, compraría más"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -7382,7 +7405,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 33
+      "terminos": 34
      }
     },
     {
@@ -8695,7 +8718,8 @@
    "archivos": [
     "/plantillas/cargas-sistema/generador.js",
     "/plantillas/cargas-sistema/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "caso-ambiguo": {
    "id": "caso-ambiguo",
@@ -9166,7 +9190,8 @@
    "archivos": [
     "/plantillas/condensadores/generador.js",
     "/plantillas/condensadores/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "conectores": {
    "id": "conectores",
@@ -9707,7 +9732,8 @@
     "/plantillas/electrostatica/index.html",
     "/plantillas/electrostatica/motor.js",
     "/plantillas/electrostatica/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "eliminacion-oraciones": {
    "id": "eliminacion-oraciones",
@@ -9812,6 +9838,30 @@
     "/plantillas/enlace-lewis/papel.json"
    ]
   },
+  "equilibrio-practica": {
+   "id": "equilibrio-practica",
+   "titulo": "Equilibrio químico",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.equilibrio-quimico"
+   ],
+   "url": "#/practica/equilibrio-practica",
+   "ideas": [
+    "equilibrio-dinamico",
+    "kc-kp",
+    "cociente-q",
+    "grado-reaccion",
+    "presiones-kp",
+    "le-chatelier"
+   ],
+   "papel": "/plantillas/equilibrio-practica/papel.json",
+   "archivos": [
+    "/plantillas/equilibrio-practica/generador.js",
+    "/plantillas/equilibrio-practica/papel.json"
+   ]
+  },
   "equilibrio-quimico": {
    "id": "equilibrio-quimico",
    "titulo": "Equilibrio químico",
@@ -9827,7 +9877,8 @@
     "/plantillas/equilibrio-quimico/index.html",
     "/plantillas/equilibrio-quimico/motor.js",
     "/plantillas/equilibrio-quimico/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "estadistica-datos": {
    "id": "estadistica-datos",
@@ -10035,6 +10086,30 @@
    "archivos": [
     "/plantillas/fis-dinamica/generador.js",
     "/plantillas/fis-dinamica/papel.json"
+   ]
+  },
+  "fis-electro": {
+   "id": "fis-electro",
+   "titulo": "Electrostática",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.electrostatica"
+   ],
+   "url": "#/practica/fis-electro",
+   "ideas": [
+    "electrizacion",
+    "coulomb",
+    "campo",
+    "campo-potencial",
+    "serie-paralelo",
+    "energia-condensador"
+   ],
+   "papel": "/plantillas/fis-electro/papel.json",
+   "archivos": [
+    "/plantillas/fis-electro/generador.js",
+    "/plantillas/fis-electro/papel.json"
    ]
   },
   "fis-energia": {
@@ -10789,6 +10864,28 @@
     "/plantillas/geo-semejanza/papel.json"
    ]
   },
+  "geo-simetria": {
+   "id": "geo-simetria",
+   "titulo": "Simetría",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.simetria"
+   ],
+   "url": "#/practica/geo-simetria",
+   "ideas": [
+    "simetria-axial",
+    "simetria-central",
+    "dos-reflejos",
+    "simetria-plano"
+   ],
+   "papel": "/plantillas/geo-simetria/papel.json",
+   "archivos": [
+    "/plantillas/geo-simetria/generador.js",
+    "/plantillas/geo-simetria/papel.json"
+   ]
+  },
   "geo-triangulos": {
    "id": "geo-triangulos",
    "titulo": "Triángulos y líneas notables",
@@ -10985,7 +11082,8 @@
     "/plantillas/identidades-trig/papel.json"
    ],
    "rehacer": [
-    "trigonometria.identidades-fundamentales"
+    "trigonometria.identidades-fundamentales",
+    "trigonometria.arcos-compuestos"
    ]
   },
   "impulso-grafica": {
@@ -11058,7 +11156,8 @@
    ],
    "rehacer": [
     "algebra.inecuaciones",
-    "algebra.valor-absoluto-y-radicales"
+    "algebra.valor-absoluto-y-radicales",
+    "algebra.programacion-lineal"
    ]
   },
   "inecuaciones-practica": {
@@ -11121,6 +11220,31 @@
     "/plantillas/interes/index.html",
     "/plantillas/interes/motor.js",
     "/plantillas/interes/papel.json"
+   ],
+   "rehacer": true
+  },
+  "interes-descuento": {
+   "id": "interes-descuento",
+   "titulo": "Interés y descuento: simple, compuesto, tasas, descuento comercial y racional, vencimiento común",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.interes-y-descuento"
+   ],
+   "url": "#/practica/interes-descuento",
+   "ideas": [
+    "interes-simple",
+    "simple-compuesto",
+    "tasas",
+    "descuento",
+    "descuento-racional",
+    "vencimiento-comun"
+   ],
+   "papel": "/plantillas/interes-descuento/papel.json",
+   "archivos": [
+    "/plantillas/interes-descuento/generador.js",
+    "/plantillas/interes-descuento/papel.json"
    ]
   },
   "lectura-ingles": {
@@ -12303,6 +12427,32 @@
     "/plantillas/programacion-lineal/index.html",
     "/plantillas/programacion-lineal/motor.js",
     "/plantillas/programacion-lineal/papel.json"
+   ],
+   "rehacer": [
+    "algebra.programacion-lineal"
+   ]
+  },
+  "programacion-lineal-practica": {
+   "id": "programacion-lineal-practica",
+   "titulo": "Inecuaciones con dos variables y programación lineal",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.programacion-lineal"
+   ],
+   "url": "#/practica/programacion-lineal-practica",
+   "ideas": [
+    "semiplano",
+    "region-factible",
+    "funcion-objetivo",
+    "recta-de-nivel",
+    "casos-especiales"
+   ],
+   "papel": "/plantillas/programacion-lineal-practica/papel.json",
+   "archivos": [
+    "/plantillas/programacion-lineal-practica/generador.js",
+    "/plantillas/programacion-lineal-practica/papel.json"
    ]
   },
   "propiedades-tabla": {
@@ -13154,6 +13304,28 @@
     "/plantillas/rm-rumbos/papel.json"
    ]
   },
+  "rm-sucesos-ideas": {
+   "id": "rm-sucesos-ideas",
+   "titulo": "Frecuencia de sucesos: intervalos, tomas, coincidencias y ciclos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.frecuencia-de-sucesos"
+   ],
+   "url": "#/practica/rm-sucesos-ideas",
+   "ideas": [
+    "toques-e-intervalos",
+    "tomas-cada-t",
+    "turnos-mcm",
+    "ciclos-y-residuo"
+   ],
+   "papel": "/plantillas/rm-sucesos-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-sucesos-ideas/generador.js",
+    "/plantillas/rm-sucesos-ideas/papel.json"
+   ]
+  },
   "rm-trasvases": {
    "id": "rm-trasvases",
    "titulo": "Recipientes sin marcas: trasvases y repartos",
@@ -13304,6 +13476,9 @@
     "/plantillas/simetria/index.html",
     "/plantillas/simetria/motor.js",
     "/plantillas/simetria/papel.json"
+   ],
+   "rehacer": [
+    "geometria.simetria"
    ]
   },
   "sistemas-ecuaciones": {
@@ -13866,6 +14041,9 @@
     "/plantillas/traslados-sucesos/index.html",
     "/plantillas/traslados-sucesos/motor.js",
     "/plantillas/traslados-sucesos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.frecuencia-de-sucesos"
    ]
   },
   "trazos-rutas": {
@@ -13921,7 +14099,8 @@
    "archivos": [
     "/plantillas/trig-angulos-verticales/generador.js",
     "/plantillas/trig-angulos-verticales/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "trig-arco-sector": {
    "id": "trig-arco-sector",
@@ -13968,6 +14147,29 @@
    "archivos": [
     "/plantillas/trig-circunferencia/generador.js",
     "/plantillas/trig-circunferencia/papel.json"
+   ]
+  },
+  "trig-compuestos": {
+   "id": "trig-compuestos",
+   "titulo": "Suma y diferencia de ángulos: seno, coseno, tangente, tres ángulos y auxiliares",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.arcos-compuestos"
+   ],
+   "url": "#/practica/trig-compuestos",
+   "ideas": [
+    "seno-suma",
+    "coseno-diferencia",
+    "tangente-suma",
+    "tres-angulos",
+    "una-sola-onda"
+   ],
+   "papel": "/plantillas/trig-compuestos/papel.json",
+   "archivos": [
+    "/plantillas/trig-compuestos/generador.js",
+    "/plantillas/trig-compuestos/papel.json"
    ]
   },
   "trig-ecuaciones": {
@@ -14065,8 +14267,7 @@
    "estado": "borrador",
    "version": "0.1.0",
    "unidades": [
-    "trigonometria.arcos-multiples",
-    "trigonometria.arcos-compuestos"
+    "trigonometria.arcos-multiples"
    ],
    "url": "#/practica/trig-identidades",
    "papel": "/plantillas/trig-identidades/papel.json",

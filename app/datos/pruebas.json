@@ -456,6 +456,30 @@
     "TAL-EXTERIOR-toma-lo-de-afuera": {
      "respaldo": "hipotesis",
      "describe": "Con «menor que» toma los tramos de afuera, que tienen infinitos enteros"
+    },
+    "VER-cuenta-un-cruce-de-fuera": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta como vértice un cruce de bordes que no cumple otra restricción"
+    },
+    "TAL-SIN-ORIGEN-olvida-el-origen": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida que el origen también es vértice cuando x ≥ 0 e y ≥ 0 limitan la región"
+    },
+    "VER-cuenta-todos-los-cruces": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta todos los cruces de rectas, estén o no en la región"
+    },
+    "VER-el-otro-vertice": {
+     "respaldo": "hipotesis",
+     "describe": "Toma un vértice sin comparar su valor con el del otro"
+    },
+    "TAL-ORIGEN-cero-en-el-origen": {
+     "respaldo": "hipotesis",
+     "describe": "Da 0 como mínimo, en el origen, aunque el origen no es de la región"
+    },
+    "UNA-ignora-una-restriccion": {
+     "respaldo": "hipotesis",
+     "describe": "Evalúa un punto que cumple una restricción y no las demás"
     }
    },
    "pares": [
@@ -1407,6 +1431,30 @@
     "solo-el-grupo-grande": {
      "respaldo": "hipotesis",
      "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
+    },
+    "resta-el-porcentaje-al-monto": {
+     "respaldo": "documentado",
+     "describe": "Para volver al capital, le quita al monto los porcentajes sumados de todos los años (ID-INV, Pournara 2013)"
+    },
+    "baja-el-porcentaje-cada-anio": {
+     "respaldo": "documentado",
+     "describe": "Deshace cada año bajando el mismo porcentaje, en vez de dividir entre el factor (ID-INV, Pournara 2013)"
+    },
+    "divide-entre-el-factor-simple": {
+     "respaldo": "parcial",
+     "describe": "Divide el monto entre el factor del interés simple, 1 + n·r/100 (AR16)"
+    },
+    "promedia-los-plazos": {
+     "respaldo": "hipotesis",
+     "describe": "Promedia los plazos de las letras sin pesarlos por su valor nominal (ID-PROM)"
+    },
+    "suma-los-plazos": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los plazos de las letras: la fecha común cae después de la última (ID-FEC)"
+    },
+    "plazo-de-la-letra-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "Da el plazo de la letra que vale más, como si las demás no pesaran (ID-PROM)"
     }
    },
    "pares": [
@@ -2377,6 +2425,30 @@
      "respaldo": "hipotesis",
      "describe": "Hipótesis: resta al revés en la primera ley (W − Q), o cambia el signo de todo el resultado."
     },
+    "EL-SUMA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: suma las cargas de las dos esferas que se tocan y le da el total a cada una, sin repartirlo."
+    },
+    "EL-SIGNO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: suma las cargas sin sus signos, como si una negativa sumara lo mismo que una positiva."
+    },
+    "EL-UNA": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: toma en cuenta solo una de las cargas (o una de las fuentes) y olvida la otra."
+    },
+    "EL-CV": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: en una serie, le da más voltaje al condensador de más capacidad (reparte el voltaje en proporción a la capacidad)."
+    },
+    "EL-REPARTO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: en una serie, reparte el voltaje en partes iguales sin mirar las capacidades."
+    },
+    "EL-PARALELO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: trata una serie como si fuera paralelo y le da a cada condensador todo el voltaje de la fuente."
+    },
     "T8": {
      "respaldo": "documentado",
      "describe": "Cree que todo el calor se vuelve energía interna y olvida el trabajo (Meltzer 2001)."
@@ -3257,6 +3329,30 @@
     "GE13-cuenta-caras": {
      "respaldo": "hipotesis",
      "describe": "Cuenta las caras pintadas (6 · n · n) en vez de los cubitos"
+    },
+    "GE-SIM-directo-recto": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, mide el segmento de A a B, que no la toca"
+    },
+    "GE-SIM-directo-baja": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, baja recto hasta ella, la sigue y sube recto: la toca, pero no es el más corto"
+    },
+    "GE-SIM-directo-suma": {
+     "respaldo": "hipotesis",
+     "describe": "En el recorrido que debe tocar una recta, suma lo que se avanza a lo ancho y a lo alto, sin raíz"
+    },
+    "GE-SIM5-sin-horizontal": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta los planos verticales, uno por cada eje de la base, y olvida el horizontal a media altura"
+    },
+    "GE-SIM-doble": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta dos veces cada plano vertical"
+    },
+    "GE-SIM5-dos-horizontales": {
+     "respaldo": "hipotesis",
+     "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"
     }
    },
    "pares": [
@@ -4030,6 +4126,26 @@
     "QM-VREAC": {
      "respaldo": "hipotesis",
      "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "QM-SIN-RAIZ": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja el cuadrado de la concentración y no saca la raíz"
+    },
+    "QM-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Quita el cuadrado dividiendo entre 2 en vez de sacar la raíz"
+    },
+    "QM-EXP": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la constante o el cociente sin elevar cada concentración a su coeficiente"
+    },
+    "CON": {
+     "respaldo": "parcial",
+     "describe": "Usa los moles como si fueran concentraciones, sin dividir entre el volumen"
+    },
+    "QM-K-INV": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la constante o el cociente con los reactivos arriba"
     }
    },
    "pares": [
@@ -4853,6 +4969,30 @@
     "RMP262-la-cara": {
      "respaldo": "hipotesis",
      "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"
+    },
+    "FS-E01-regla-de-tres": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la regla de tres con los toques: el doble de toques tardaría el doble (PRO)"
+    },
+    "RMP1-por-toque": {
+     "respaldo": "hipotesis",
+     "describe": "Halla bien el intervalo, pero cuenta tantos intervalos como toques (RMP1)"
+    },
+    "RMP1-entre-toques": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el tiempo entre los toques, no entre los intervalos (RMP1)"
+    },
+    "FS-E08-sin-primera": {
+     "respaldo": "hipotesis",
+     "describe": "No cuenta la coincidencia del momento inicial (INI)"
+    },
+    "FS-E10-producto": {
+     "respaldo": "hipotesis",
+     "describe": "Usa el producto de los dos tiempos en vez del MCM (PRD)"
+    },
+    "FS-E14-uno-solo": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las veces de uno solo de los sucesos, no las coincidencias"
     }
    },
    "pares": [
@@ -5660,6 +5800,26 @@
     "TRID-SIN-UNO-olvida-el-uno": {
      "respaldo": "hipotesis",
      "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
+    },
+    "COMP-SIGNO-resta-los-productos": {
+     "respaldo": "hipotesis",
+     "describe": "En el seno de la suma resta los dos productos en vez de sumarlos"
+    },
+    "COMP-CRUCE-junta-seno-con-seno": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la forma del coseno (coseno por coseno y seno por seno) para el seno de la suma"
+    },
+    "TR16-resta-las-tangentes": {
+     "respaldo": "hipotesis",
+     "describe": "Resta las dos tangentes y olvida el denominador de la tangente de una diferencia"
+    },
+    "COMP-RAZON-objeto-entre-altura-total": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el alto del objeto entre la altura total en vez de usar las dos visuales"
+    },
+    "COMP-INVIERTE-divide-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el denominador entre el numerador en la tangente de una diferencia"
     }
    },
    "pares": [
