@@ -881,8 +881,8 @@ de la unidad y del generador lo rehacen desde el error.
 | `MZ-ASPA` | Pone las distancias del aspa al revés: más cantidad al valor más lejano de la meta | hipótesis | Trampa de San Marcos 2019-I |
 | `MZ-DIST` | Da la distancia a la meta como si fuera la cantidad | hipótesis | — |
 | `MZ-GRATIS` | No cuenta lo que no cuesta (el agua) al repartir el costo | hipótesis | Trampa de San Marcos 2024-II |
-| `MZ-BASE` | Pone la ganancia sobre la otra base (del costo cuando es de la venta, o al revés) | hipótesis | — |
-| `MZ-K100` | Lee los quilates como porcentaje (18 quilates como 18 %) | hipótesis | — |
+| `MZ-BASE` | Toma el porcentaje o la razón sobre otra base: la ganancia del costo cuando es de la venta (o al revés), el porcentaje sobre los litros en vez de los soles, el oro contra el cobre en vez de contra el total | hipótesis | — |
+| `MZ-K100` | Lee los quilates como porcentaje (18 quilates como 18 %) o como un peso (los gramos de oro como quilates) | hipótesis | — |
 | `MZ-TODO` | Toma toda la pieza como metal fino | hipótesis | — |
 | `AT-CUAL` | Da otra cantidad del problema (un solo retiro, el otro metal, el peso final) | hipótesis | Heredado |
 | `PC-SOLES`, `PC-TOTAL` | Los de Tanto por ciento: los soles por el porcentaje; repartir el costo también entre lo que se malogra | hipótesis | Ver la sección de la Etapa 14 |

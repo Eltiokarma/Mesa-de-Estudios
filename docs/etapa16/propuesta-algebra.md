@@ -158,6 +158,17 @@ primarias en esta sesión: los seis hechos van para la revisión del auditor.
 10. **Cada `siFuera` de «Ahora tú» empieza por «Bien …» y termina con el valor de su opción** (igualdad: «Sumándolos
     sale …», «Con las partes cruzadas sale x + y = …»; producto: «Tomando i² como 1 sale …»). En las Predice de las ideas
     1, 3 y 4 se agregó la cuenta del error (7 + 2 = 9; 16 − 1 = 15; 6 − 2 = 4; 150 ÷ 30 = 5; 150° + 30° = 180°).
+11. **«número complejo», «conjugado» y «opuesto» van como términos locales del glosario.** El curso ya los define en
+    Ecuaciones polinomiales (con i antes de presentarla), Productos notables (el conjugado de un binomio) y Valor
+    absoluto (el opuesto de un real); aquí significan lo mismo extendido a los complejos, y la definición de esta unidad
+    es la que sirve al alumno que llega sin i. *Descartado:* quitarlos y dejar que el lector marque las del curso.
+12. **Ecuaciones a 390 px:** el dato del módulo pasa a «Módulo: |a + bi| = √(a² + b²)» y cada «z = valor» de los
+    enunciados va sin corte (espacios duros, función `ig`), para que ningún renglón termine en «=». La ecuación de la
+    regla de la idea 4 nombra z y w antes de dividir.
+13. **Dos fugas corregidas en las capturas:** el juego de la idea 1 abría en z = 1 − 2i, con z + w = 2 real (lo mismo que
+    descubre la Predice); ahora abre en z = 1 + i. La voz de la Predice de la idea 6 decía «todos los puntos a la misma
+    distancia de uno fijo» (la respuesta); ahora pregunta dónde caen. El punto del dibujo se rotula «2 + i», como en la
+    pregunta, y no «z₀».
 
 ## Estado al cerrar el constructor (10 dic)
 
@@ -180,7 +191,9 @@ Lo que hay, comprobado:
 
 Corregido al cerrar: la falla de diccionario de nc-01/nc-02; la prueba propia de letras (tomaba «1 − i» dentro de
 «−1 − i»); dos `siFuera` de «Ahora tú» que no empezaban por «Bien»; «1·i» y «−1i²» en la idea 2 y en la práctica; el
-hecho de la idea 4 (ver §8).
+hecho de la idea 4 (ver §8); el glosario repetido; 7 renglones partidos tras «=» y 26 del dato del módulo; las fugas de
+la decisión 13. `ecuaciones-ancho.js`: «Ninguna ecuación se corta» (62 pantallas). Capturas mirando Juega, Predice y
+la regla de las seis ideas.
 
 Para el auditor: los seis hechos de «En el mundo» siguen sin abrir en su fuente primaria (en especial el radio de 12 km
 del Sabancaya en el reporte vigente del IGP); los objetos de Lee son dibujos de prueba; el laboratorio viejo sigue

@@ -109,3 +109,14 @@ test('casos.json: la respuesta de cada caso es la calculada aparte', () => {
     assert.equal(p.alternativas.find(a => a.correcta).texto, c.esperado.respuesta, `${c.entrada.tipo} semilla ${c.semilla}`);
   }
 });
+// Auditoría (10 dic): el ejemplo de logaritmo de los Datos no puede ser la cuenta del problema («log 10⁻³ = −3» con
+// HBr de 0,001 mol/L regalaba el pH en una de cada cuatro semillas).
+test('datos: el ejemplo de «log 10⁻ᵏ = −k» no es la potencia que pide el problema', () => {
+  const t = x => Array.isArray(x) ? x.map(t).join('') : (x && typeof x === 'object') ? (x.t !== undefined ? x.t : '') : String(x);
+  for (const tipo of ['ph-fuerte', 'veces-ph']) for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s, { idea: 'ph-al-diluir', tipo });
+    const m = p.datos.map(t).join(' | ').match(/log 10⁻(\S+) = −/);
+    if (!m) continue;
+    assert.ok(!p.solucion.map(t).join(' ').includes(`10⁻${m[1]}`), `${tipo} semilla ${s}: los Datos ya traen log 10⁻${m[1]}`);
+  }
+});

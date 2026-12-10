@@ -43,13 +43,19 @@ test('ningún texto visible trae «_», «^», «undefined» ni «NaN»; nada in
   }
 });
 test('Predice, misiones y «En el mundo», rehechos aparte', () => {
+  // Auditoría (10 dic): la Predice de neutralización no trae los moles ya calculados (eran el paso que se predice).
+  const datos5 = plano(I('neutralizacion').predice.datos);
+  assert.ok(!/0,04|0,02 mol/.test(datos5), datos5);
   // Idea 1: en NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ el que pierde un H es el agua.
   assert.match(I('acido-da-proton').predice.opciones.find(o => o.correcta).texto, /^El agua/);
   assert.equal(I('acido-da-proton').juega.mision.logrado({ k: 'hf', p: 2 }), true);
   assert.equal(I('acido-da-proton').juega.mision.logrado({ k: 'hcl', p: 2 }), false);
-  // Idea 2: acético 0,1 mol/L con Ka = 1,8 × 10⁻⁵ (cuadrática, sin el motor) contra HCl 0,001 mol/L.
+  // Idea 2: acético 0,1 mol/L con Ka = 1,8 × 10⁻⁵ (cuadrática, sin el motor) contra HCl 0,0005 mol/L. Auditoría (10 dic):
+  // con HCl 0,001 la diferencia era de 1,3 veces, y redondear «13 de cada 1000» a 1 % daba «iguales»; ahora es más del doble.
   const Ka = 1.8e-5, x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * 0.1)) / 2;
-  assert.ok(x > 0.001, 'el acético deja más H⁺ que el HCl diluido');
+  assert.ok(x > 2 * 0.0005, 'el acético deja más del doble de H⁺ que el HCl diluido');
+  assert.ok(x / 0.1 * 1000 > 10 && 0.01 * 0.1 > 0.0005, 'aun redondeando a 1 %, el acético gana');
+  assert.match(plano(I('fuerte-no-es-concentrado').predice.pregunta), /HCl se diluye hasta 0,0005 mol\/L/);
   const datos2 = plano(I('fuerte-no-es-concentrado').predice.datos);
   assert.ok(datos2.includes(`se ionizan ${Math.round(1000 * x / 0.1)} de cada 1000`), datos2);
   // La lupa de HF: 0,2 mol/L son 40 dibujos de 0,005 mol/L, y se ionizan 2 (Ka = 6,8 × 10⁻⁴).
@@ -77,7 +83,8 @@ test('Predice, misiones y «En el mundo», rehechos aparte', () => {
   assert.ok(Math.abs(1.8e-5 / 4.3e-7 - 40) < 3);
   // Idea 5: 200 mL de 0,2 y 200 mL de 0,1 mol/L: 0,04 y 0,02 mol; sobran 0,02 mol en 0,4 L.
   const p5 = I('neutralizacion').predice;
-  assert.match(plano(p5.datos), /hay 0,04 mol de H⁺.*hay 0,02 mol de OH⁻/);
+  assert.match(plano(p5.datos), /200 mL son 0,2 L/);
+  assert.match(plano(p5.pregunta), /200 mL de HCl de 0,2 mol\/L con 200 mL de NaOH de 0,1 mol\/L/);
   assert.equal(plano(p5.opciones.find(o => o.correcta).texto), `Ácida: sobran ${String(0.2 * 0.2 - 0.2 * 0.1).slice(0, 4).replace('.', ',')} mol de H⁺`);
   assert.equal(I('neutralizacion').juega.mision.logrado({ b: 8 }), true);
   assert.equal(I('neutralizacion').juega.mision.logrado({ b: 7 }), false);

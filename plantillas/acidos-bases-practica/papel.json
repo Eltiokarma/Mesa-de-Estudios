@@ -36,7 +36,7 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "Se mide el pH de dos muestras: el jugo de limón marca pH 2 y el café, pH 5. ¿Cuántas veces más H⁺ por litro tiene el jugo de limón? Datos: pH = −log [H⁺], con [H⁺] en mol/L. El logaritmo de una potencia de 10 es su exponente: log 10⁻³ = −3. Alternativas: A) 3 veces   B) 0,001 veces   C) 10 000 veces   D) 2,5 veces   E) 1000 veces",
+      "enunciado": "Se mide el pH de dos muestras: el jugo de limón marca pH 2 y el café, pH 5. ¿Cuántas veces más H⁺ por litro tiene el jugo de limón? Datos: pH = −log [H⁺], con [H⁺] en mol/L. El logaritmo de una potencia de 10 es su exponente: log 10⁻⁹ = −9. Alternativas: A) 3 veces   B) 0,001 veces   C) 10 000 veces   D) 2,5 veces   E) 1000 veces",
       "respuesta": "E) 1000 veces",
       "pasos": [
         "[H⁺] es 10⁻² mol/L en una muestra y 10⁻⁵ en la otra. Se dividen: los exponentes se restan.",

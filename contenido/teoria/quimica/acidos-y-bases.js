@@ -261,7 +261,7 @@
   const altGota = (k, c) => { const g = gota(k, c); return `${AC2[k].n} ${f(c, 2)} mol/L, ${g.entero} moléculas enteras, ${g.ion} iones H⁺ y ${g.ion} iones ${AC2[k].ant}`; };
   const lupaGota = (k, c) => lupa([cajaGota(k, c)], `${altGota(k, c)}.`);
   const AC = MA.solucion({ acido: 0.1, Ka: KA.acetico }), HF1 = MA.solucion({ acido: 0.1, Ka: KA.hf });
-  const P2 = { hcl: 0.001, ac: 0.1, de1000: Math.round(1000 * AC.ionizacion), hAc: Math.round(AC.H * 1e4) / 1e4 };
+  const P2 = { hcl: 0.0005, ac: 0.1, de1000: Math.round(1000 * AC.ionizacion), hAc: Math.round(AC.H * 1e4) / 1e4 };
   const VIN = MA.solucion({ acido: 0.8, Ka: KA.acetico });
   const D2 = { alfa: 'Grado de ionización: α = [H⁺] / C · 100 %, con C la molaridad del ácido que se disolvió', fuerte: 'Un ácido fuerte se ioniza por completo: su α es 100 %',
     fuerza: 'A mayor K_a, más fuerte es el ácido y más débil es su base conjugada', n: 'Moles de soluto: n = C · V, con V en litros' };
@@ -316,25 +316,25 @@
       minimo: 3,
     },
     predice: {
-      pregunta: `El HCl se diluye hasta ${f(P2.hcl, 3)} mol/L. En otro frasco hay CH₃COOH, el ácido débil del vinagre, a ${f(P2.ac, 1)} mol/L. ¿Cuál de los dos tiene más H⁺ por litro?`,
+      pregunta: `El HCl se diluye hasta ${f(P2.hcl, 4)} mol/L. En otro frasco hay CH₃COOH, el ácido débil del vinagre, a ${f(P2.ac, 1)} mol/L. ¿Cuál de los dos tiene más H⁺ por litro?`,
       datos: ['El HCl se ioniza por completo', `En el CH₃COOH ${f(P2.ac, 1)} mol/L se ionizan ${P2.de1000} de cada 1000 moléculas`],
       voz: 'Dos preguntas: qué parte se ioniza y cuánto ácido hay.',
       opciones: [
         { id: 'c', texto: 'El CH₃COOH: es débil, pero hay mucho más ácido', correcta: true },
-        { id: 'fuerte', texto: 'El HCl: un ácido fuerte siempre tiene más H⁺', error: 'E04', siFuera: `Bien que el HCl se ioniza entero. Pero del acético hay 100 veces más ácido disuelto, y su pequeña parte ionizada alcanza para superar al HCl diluido.` },
+        { id: 'fuerte', texto: 'El HCl: un ácido fuerte siempre tiene más H⁺', error: 'E04', siFuera: `Bien que el HCl se ioniza entero. Pero del acético hay 200 veces más ácido disuelto, y su pequeña parte ionizada alcanza para superar al HCl diluido.` },
         { id: 'igual', texto: 'Los dos igual: son ácidos y sueltan sus H⁺', error: 'E20', siFuera: 'Bien que los dos sueltan H⁺. Pero no en la misma cantidad: cuenta qué parte se ioniza y cuánto ácido hay en cada litro.' },
-        { id: 'debil', texto: 'El HCl: el ácido débil casi no suelta H⁺', error: 'E06', siFuera: `Bien que el acético se ioniza poco. Pero poco no es nada: ${P2.de1000} de cada 1000, de una solución 100 veces más concentrada, superan al HCl diluido.` },
+        { id: 'debil', texto: 'El HCl: el ácido débil casi no suelta H⁺', error: 'E06', siFuera: `Bien que el acético se ioniza poco. Pero poco no es nada: ${P2.de1000} de cada 1000, de una solución 200 veces más concentrada, superan al HCl diluido.` },
       ],
-      dibujo: FR([{ t: 'HCl', s: `${f(P2.hcl, 3)} mol/L` }, { t: 'CH₃COOH', s: `${f(P2.ac, 1)} mol/L` }], 'Dos frascos: ¿cuál tiene más H⁺?'),
-      revelar: FR([{ t: 'HCl', s: `H⁺: ${f(P2.hcl, 3)}` }, { t: 'CH₃COOH', s: `H⁺: ${f(P2.hAc, 4)}` }], 'H⁺ de cada frasco, en mol/L'),
-      coincide: 'Coincide: el acético se ioniza poco, pero hay cien veces más ácido disuelto.',
+      dibujo: FR([{ t: 'HCl', s: `${f(P2.hcl, 4)} mol/L` }, { t: 'CH₃COOH', s: `${f(P2.ac, 1)} mol/L` }], 'Dos frascos: ¿cuál tiene más H⁺?'),
+      revelar: FR([{ t: 'HCl', s: `H⁺: ${f(P2.hcl, 4)}` }, { t: 'CH₃COOH', s: `H⁺: ${f(P2.hAc, 4)}` }], 'H⁺ de cada frasco, en mol/L'),
+      coincide: 'Coincide: el acético se ioniza poco, pero hay doscientas veces más ácido disuelto.',
       noCoincide: `El acético tiene más: ${P2.de1000} de cada 1000 moléculas de una solución de ${f(P2.ac, 1)} mol/L dejan ${f(P2.hAc, 4)} mol/L de H⁺, más que el HCl diluido.`,
     },
     mira: Object.assign({ voz: 'Contemos iones, lupa por lupa.', pasos: [
       { estado: { corte: 1 }, texto: `HCl a 0,1 mol/L: las ${gota('hcl', 0.1).tot} moléculas se ionizaron. Un ácido que se ioniza por completo es un ácido fuerte, y su ecuación lleva una sola flecha.`, ecuacion: ['HCl → H⁺ + Cl⁻'] },
       { estado: { corte: 2 }, texto: `HF a la misma concentración: solo ${gota('hf', 0.1).ion} de ${gota('hf', 0.1).tot}. Es un ácido débil, y su ecuación lleva doble flecha: unas moléculas se rompen mientras otras se vuelven a formar.`, ecuacion: ['HF ⇌ H⁺ + F⁻'] },
       { estado: { corte: 2 }, texto: 'La parte ionizada se llama grado de ionización, α: compara los H⁺ que hay con el ácido que se disolvió. Para el HF de la lupa, la medida exacta da esto.', ecuacion: ['α = ', { frac: [H_, C_] }, ` · 100 % ≈ ${f(100 * HF1.ionizacion, 1)} %`] },
-      { estado: { corte: 2 }, texto: `En la predicción, el acético se ioniza ${f(100 * AC.ionizacion, 1)} %. Eso basta para pasar al HCl de ${f(P2.hcl, 3)} mol/L, que da todo lo suyo.`, ecuacion: [H_, ` ≈ ${f(AC.ionizacion, 3)} · ${f(P2.ac, 1)} ≈ `, Co(`${f(P2.hAc, 4)} mol/L`)] },
+      { estado: { corte: 2 }, texto: `En la predicción, el acético se ioniza ${f(100 * AC.ionizacion, 1)} %. Eso basta para pasar al HCl de ${f(P2.hcl, 4)} mol/L, que da todo lo suyo.`, ecuacion: [H_, ` ≈ ${f(AC.ionizacion, 3)} · ${f(P2.ac, 1)} ≈ `, Co(`${f(P2.hAc, 4)} mol/L`)] },
       { estado: { corte: 2 }, texto: ['Fuerte o débil es de cada ácido, y lo mide su ', Ka, '. Concentrado o diluido es de cada solución. Cuanto más fuerte es un ácido, más débil es su base conjugada.'] },
     ] }, { pieza: 'quim-particulas', datos: lupa([cajaGota('hcl', 0.1, 1), cajaGota('hf', 0.1, 2)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`).datos }),
     regla: {
@@ -347,7 +347,7 @@
     mundo: {
       hecho: 'El vinagre lleva más ácido que tu estómago',
       parrafos: [
-        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL; uno común trae cerca de 5 g, unos 0,8 mol/L. El jugo gástrico de tu estómago lleva ácido clorhídrico mucho más diluido, por lo general menos de 0,1 mol/L, y aun así es bastante más ácido que el vinagre.',
+        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL; uno común trae cerca de 5 g, unos 0,8 mol/L. El jugo gástrico de tu estómago lleva ácido clorhídrico mucho más diluido, por lo general menos de 0,1 mol/L, y aun así, en sus momentos más ácidos, tiene más H⁺ por litro que el vinagre.',
         `La diferencia está en la fuerza de cada ácido y no en la cantidad disuelta: el HCl se ioniza por completo, mientras que en el vinagre solo se ionizan unas ${Math.round(1000 * VIN.ionizacion)} de cada 1000 moléculas de ácido acético.`,
       ],
       pregunta: {
@@ -359,7 +359,7 @@
         ],
         porque: `El grado de ionización es la parte ionizada: el 0,5 % de 0,8 mol/L son ${f(0.8 * 0.005, 3)} mol/L de H⁺. Un HCl de 0,01 mol/L, mucho más diluido, ya tiene más.`,
       },
-      fuente: 'FDA, Compliance Policy Guide 525.825 (vinagre: al menos 4 g de ácido acético por 100 mL); OpenStax, Anatomy and Physiology 2e, §23.4.',
+      fuente: 'FDA, Compliance Policy Guide 525.825 (vinagre: al menos 4 g de ácido acético por 100 mL); OpenStax, Anatomy and Physiology 2e, §23.4 (el contenido del estómago tiene pH de 1,5 a 3,5).',
     },
     resuelve: { generar: s => resolverDesde(T['fuerte-no-es-concentrado'], s) },
     ahoraTu: { voz: 'Separa cuánto ácido hay de cuánto se ioniza.', generar: s => desdeGenerador(T['fuerte-no-es-concentrado'], s) },
@@ -471,7 +471,7 @@
         ],
         porque: 'Cada unidad de pH es un factor 10 en la concentración de H⁺, y el pH baja cuando los H⁺ suben: habría 10 veces más.',
       },
-      fuente: 'NOAA, Pacific Marine Environmental Laboratory, «Ocean Acidification»: el pH de la superficie del mar bajó unas 0,1 unidades.',
+      fuente: 'NOAA, «Ocean acidification» (noaa.gov, colección educativa): desde el inicio de la era industrial, el pH de la superficie del mar bajó unas 0,1 unidades y hoy ronda 8,1.',
     },
     resuelve: { generar: s => resolverDesde(T['ph-al-diluir'], s) },
     ahoraTu: { voz: 'Primero la concentración del ion; después, su logaritmo.', generar: s => desdeGenerador(T['ph-al-diluir'], s) },
@@ -660,7 +660,7 @@
     },
     predice: {
       pregunta: 'Mezclas 200 mL de HCl de 0,2 mol/L con 200 mL de NaOH de 0,1 mol/L. ¿Cómo queda la mezcla?',
-      datos: ['200 mL son 0,2 L', `En 200 mL de HCl de 0,2 mol/L hay ${cn(p5.nA)} mol de H⁺`, `En 200 mL de NaOH de 0,1 mol/L hay ${cn(p5.nB)} mol de OH⁻`],
+      datos: ['200 mL son 0,2 L', 'Cada HCl entrega un H⁺, y cada NaOH, un OH⁻'],
       voz: 'Cuenta moles, no mililitros.',
       opciones: [
         { id: 'c', texto: `Ácida: sobran ${cn(p5.ex)} mol de H⁺`, correcta: true },

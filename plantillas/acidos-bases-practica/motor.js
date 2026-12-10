@@ -265,7 +265,7 @@
     ph: 'pH = −log [H⁺], con [H⁺] en mol/L',
     poh: 'pOH = −log [OH⁻]',
     suma: 'A 25 °C: pH + pOH = 14',
-    pot: 'El logaritmo de una potencia de 10 es su exponente: log 10⁻³ = −3',
+    pot: 'El logaritmo de una potencia de 10 es su exponente: log 10⁻⁹ = −9',
     fuerte: 'Un ácido fuerte se ioniza por completo: cada fórmula entrega θ iones H⁺',
     baseF: 'Una base fuerte se disocia por completo: cada fórmula entrega θ iones OH⁻',
     logs: 'log 2 = 0,30; log 3 = 0,48; log 5 = 0,70',

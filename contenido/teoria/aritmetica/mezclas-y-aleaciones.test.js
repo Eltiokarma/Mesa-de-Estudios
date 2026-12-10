@@ -133,11 +133,11 @@ test('cada misión se cumple de una sola manera en la grilla del juego, y no al 
 
 test('las Predice tienen la correcta que dice su cuenta', () => {
   const C = Object.fromEntries(def.ideas.map(i => [i.id, i.predice.opciones.find(o => o.correcta).texto]));
-  assert.equal(C['precio-medio'], `S/ ${(10 * 30 + 5 * 42) / 15}`);
+  assert.equal(C['precio-medio'], `S/\u00a0${(10 * 30 + 5 * 42) / 15}`);
   assert.equal(C.concentracion, `${0.30 * 20 / 15 * 100}\u00a0%`);
   assert.equal(C.aspa, `${30 * (14 - 12) / (14 - 8)} kg`);
   assert.equal(C['retirar-reponer'], `${40 * 0.5 * 0.5}\u00a0%`);
-  assert.equal(C.venta, `S/ ${12 * 10 / 15}`);
+  assert.equal(C.venta, `S/\u00a0${12 * 10 / 15}`);
   assert.equal(C.quilates, `${18 / 24 * 8} g`);
 });
 
@@ -197,4 +197,9 @@ test('auditor B: MZ-K100 (quilates como porcentaje) solo en la idea de quilates'
 test('auditor M5: «En el mundo» de la idea 1 dice que la SBS publica compra y venta', () => {
   const t = JSON.stringify(def.ideas[0].mundo.parrafos);
   assert.match(t, /compra/); assert.match(t, /venta/);
+});
+
+test('auditor M6: «S/» va pegado a su número con espacio duro (en el celular se partía «S/» al final del renglón)', () => {
+  const t = JSON.stringify(def.ideas.map(i => [i.lee, i.predice, i.mira, i.regla, i.mundo, i.ejemplos, i.juega.mision, [0, 1, 2, 3].map(s => [i.ahoraTu.generar(s), i.resuelve.generar(s)])]), (k, v) => (k === '_q' ? undefined : v));
+  assert.ok(!/S\/ [\d?…]/.test(t), (t.match(/.{30}S\/ [\d?…].{10}/) || [''])[0]);
 });
