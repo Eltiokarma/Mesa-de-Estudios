@@ -435,7 +435,7 @@
       ],
     },
     regla: {
-      texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Cada caja, como las de abajo, calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
+      texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Cada caja del diagrama calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
       ecuacion: [X, ' ← 2', X, '   ·   ', X, ' ← ', X, ' + 3'],
       dibujo: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }, tabla: tablaX([4, 8, 11], { fin: true }) } })),
       condicion: 'cada caja se ejecuta una sola vez y en el orden de las flechas; si te saltas una caja o usas un valor que ya se borró, sale otro resultado.',
@@ -1024,6 +1024,8 @@
   if (SOL_J4.join() !== '9,10') throw new Error(`juego de la idea 4: ${SOL_J4}`);
   const P4 = mientras(1, cond('x', '<', 20), OPS.mostrar('x'), OPS.por('x', 2));   // la predicción: 1, 2, 4, 8, 16
   if (resolver(P4, 'suma') !== 31 || resolver(P4, 'x') !== 32 || resolver(P4, 'cuenta') !== 5 || resolver(P4, 'suma', { menos: true }) !== 15) throw new Error('predicción de la idea 4');
+  const P4R = { ini: { x: 1, C: 0, S: 0 }, caja: 'x ← 1, C ← 0, S ← 0', items: [{ mientras: cond('x', '<', 20), cuerpo: [sumaS, OPS.mas('C', 1), OPS.por('x', 2)] }] };
+  if (correr(P4R).e.C !== 5 || correr(P4R).e.S !== 31) throw new Error('regla de la idea 4');
   const tablaMuestra = (run, o = {}) => ({ libreta: true, cols: ['se muestra'], reserva: o.reserva || 5, filas: run.out.map((v, k) => ({ c: [{ t: num(v), papel: 'dato' }], desde: o.desde ? o.desde(k) : 0 })) });
   // Los casos: suma (la suma de lo mostrado), cuenta (cuántos valores se muestran) y tres (tres cajas en el cuerpo: se
   // cambia, se muestra y se vuelve a cambiar).
@@ -1100,7 +1102,7 @@
     },
     predice: {
       pregunta: 'Otro diagrama empieza con x = 1. Mientras x < 20, muestra x y después lo duplica. ¿Cuánto suman los valores mostrados?',
-      datos: ['Inicio: x = 1.', 'Duplicar: multiplicar por 2.'],
+      datos: ['Inicio: x = 1.', 'Duplicar: multiplicar por 2.', D_MOSTRAR],
       voz: 'Anota lo que se muestra, vuelta por vuelta.',
       opciones: [
         { id: 'final', texto: '32', error: 'DF-07', siFuera: 'Bien la tabla de x: llega hasta 32. Pero 32 es el valor con que x sale del bucle, y ese ni siquiera se muestra. La pregunta pide sumar lo mostrado.' },
@@ -1126,8 +1128,10 @@
     },
     regla: {
       texto: ['Un contador, C, empieza en 0 y sube 1 en cada vuelta: dice cuántas veces pasó algo. Un acumulador, ', S, ', empieza en 0 y en cada vuelta suma el valor de ese momento: dice cuánto juntan. El orden dentro del cuerpo decide qué valores entran: lo que se suma o se muestra antes de cambiar ', X, ' usa el valor anterior.'],
-      ecuacion: ['C ← C + 1   ·   ', S, ' ← ', S, ' + ', X],
-      dibujo: fig(diag(P4, { extra: { tabla: tablaMuestra(correr(P4)), nota: [{ t: 'C = 5   ·   S = 31', papel: 'seguro' }] } })),
+      ecuacion: ['C ← C + 1;   ', S, ' ← ', S, ' + ', X],
+      // Lector en frío (10 dic): la nota «C = 5 · S = 31» iba bajo un diagrama sin C ni S. Ahora el diagrama de la regla
+      // lleva el contador y el acumulador: el mismo recorrido de la predicción (1, 2, 4, 8, 16), sumado en S y contado en C.
+      dibujo: fig(diag(P4R, { extra: { tabla: { libreta: true, cols: COLS4, reserva: 6, filas: correr(P4R).filas.map(f => ({ c: [{ t: num(f.e.x / 2), papel: 'dato' }, num(f.e.C), { t: num(f.e.S), papel: 'factor' }] })) }, nota: [{ t: 'C = 5 y S = 31', papel: 'seguro' }] } })),
       condicion: 'C y S se ponen en 0 antes del bucle y cambian dentro del cuerpo; si se pusieran en 0 dentro del cuerpo, solo guardarían lo de la última vuelta.',
       voz: 'Uno cuenta; el otro suma.',
     },
@@ -1141,7 +1145,7 @@
         'Si la suma final termina en 0, el número puede ser correcto; si no, alguien se equivocó al teclear, y la página avisa sin consultar al banco. El método lo patentó Hans Peter Luhn en 1960 y hoy lo usan tarjetas de todo el mundo.',
       ],
       pregunta: {
-        texto: 'Un número de práctica es 2 5 8 3. De derecha a izquierda, se duplican el 8 y el 2. ¿Cuánto vale el acumulador al final?',
+        texto: 'Un número de práctica es 2 5 8 3. De derecha a izquierda, se duplican el 8 y el 2, y a un doble que pasa de 9 se le resta 9. ¿Cuánto vale el acumulador al final?',
         opciones: [
           { id: 'c', texto: '19', correcta: true },
           { id: 'sin-duplicar', texto: '18', error: 'DF-02', siFuera: 'Bien que sumas los cuatro dígitos. Pero el cuerpo duplica el 8 y el 2 antes de sumarlos: al acumulador entra el valor ya cambiado.' },
@@ -1284,7 +1288,9 @@
     const rec = y => { if (esHoja(y)) return; rec(y[1]); rec(y[2]); if (y[0] !== '+' && y[0] !== '−') nodos.push(y); };
     rec(x);
     const hoja = (y, lado) => ({ t: esHoja(y) ? num(y) : '?', papel: lado });
-    return figMq(defs.map(d => d.t), nodos.slice(0, 2).map((y, k) => ({ a: hoja(y[1], 'dato'), b: hoja(y[2], 'factor'), sale: { t: '?' }, simbolo: y[0], rot: nodos.length > 1 ? (k === 0 ? 'primero' : 'después') : textoEx(y) })));
+    // La flecha lleva lo que sale de la primera máquina al lugar de la segunda que lo recibe (lector en frío, 10 dic).
+    const enlace = nodos.length > 1 ? (!esHoja(nodos[1][1]) ? 'a' : !esHoja(nodos[1][2]) ? 'b' : null) : null;
+    return figMq(defs.map(d => d.t), nodos.slice(0, 2).map((y, k) => ({ a: hoja(y[1], 'dato'), b: hoja(y[2], 'factor'), sale: { t: '?' }, simbolo: y[0], rot: nodos.length > 1 ? (k === 0 ? 'primero' : 'después') : textoEx(y) })), enlace ? { enlace } : {});
   }
   const DAB = 'ab: el producto de a por b.';
   const DOP = 'a: el número que va primero; b: el que va segundo.';
@@ -1377,8 +1383,8 @@
       },
       voz: 'Mira qué número entra primero en cada máquina.',
       leyenda: [
-        { s: A, t: 'el número que entra primero (naranja)' },
-        { s: B, t: 'el número que entra segundo (turquesa)' },
+        { s: A, t: 'el primer número que eliges (naranja)' },
+        { s: B, t: 'el segundo número que eliges (turquesa)' },
         { s: '∗', t: 'el operador: la cuenta de la ficha' },
       ],
       controles: [
@@ -1399,15 +1405,15 @@
         { id: 'gira', texto: '11', error: 'DF-10', siFuera: 'Bien el paréntesis: 1 ∗ 2 da 4. Pero después metiste el 4 primero y el 3 segundo, y en 3 ∗ (1 ∗ 2) el 3 va primero.' },
         { id: 'mult', texto: '6', error: 'DF-08', siFuera: 'Ese resultado sale de multiplicar 3 por 1 por 2. Pero el símbolo ∗ no es la multiplicación: vale lo que dice la ficha de la máquina.' },
       ],
-      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '?' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '?', papel: 'factor' }, sale: { t: '?' }, rot: '3 ∗ (1 ∗ 2)' }]),
-      revelar: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }]),
+      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '?' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '?', papel: 'factor' }, sale: { t: '?' }, rot: '3 ∗ (1 ∗ 2)' }], { enlace: 'b' }),
+      revelar: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }], { enlace: 'b' }),
       coincide: 'Coincide: el paréntesis da 4, y con el 3 primero y el 4 segundo sale 10.',
       noCoincide: 'Revisemos qué cuenta va primero y en qué lugar entra su resultado.',
     },
     mira: {
       pieza: PZ,
       datos: { escena: 'maquina', meta: `Ficha: ${J5.t}`, maquinas: [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4', desde: 0 }, rot: '1 ∗ 2' },
-        { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor', desde: 1 }, sale: { t: '10', papel: 'seguro', desde: 1 }, rot: '3 ∗ (1 ∗ 2)' }] },
+        { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor', desde: 1 }, sale: { t: '10', papel: 'seguro', desde: 1 }, rot: '3 ∗ (1 ∗ 2)' }], enlace: 'b' },
       voz: 'Primero la máquina del paréntesis.',
       pasos: [
         { estado: { corte: 0 }, texto: 'El paréntesis encierra una cuenta completa, y va primero. En 1 ∗ 2, el 1 entra primero y el 2, segundo.', ecuacion: ['1 ∗ 2 = 2 × 1 + 2 = 4'] },
@@ -1418,7 +1424,7 @@
     regla: {
       texto: ['Un operador es un símbolo con una definición propia, que da el problema. Para calcular ', A, ' ∗ ', B, ' se reemplaza ', A, ' por el primer dato y ', B, ' por el segundo, sin cambiarlos de lugar. Si hay paréntesis, primero se calcula lo de adentro y su resultado ocupa ese lugar. No se le suponen propiedades de la suma ni de la multiplicación.'],
       ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B],
-      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }]),
+      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }], { enlace: 'b' }),
       condicion: 'los datos son números que la definición permite; si la definición divide, el divisor no puede ser 0, y el símbolo no vale fuera de su problema.',
       voz: 'La definición manda; el parecido, no.',
     },
@@ -1461,7 +1467,7 @@
     // distintos. Cada distractor da el valor de su error.
     ahoraTu: {
       pieza: PZ,
-      voz: 'Primero el paréntesis; cada dato, en su lugar.',
+      voz: 'Cada dato en su lugar; si hay paréntesis, va primero.',
       generar(s) {
         const r = azar(s), tipo = ['directo', 'anidado', 'dos'][s % 3];
         const { c, ops } = conOpciones(() => casoOp(r, tipo, 'ahora'), opcionesOp);

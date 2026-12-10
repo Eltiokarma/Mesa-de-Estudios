@@ -282,3 +282,22 @@ test('laboratorio: las tres mesas de antes, con sus ids, y cada una en su idea',
   assert.deepEqual(def.laboratorio.map(m => m.id), ['dos-formulas', 'tres-conjuntos', 'contraejemplo']);
   for (const [m, ideas] of Object.entries(def.laboratorioIdeas)) for (const i of ideas) assert.ok(IDS.includes(i), `${m}: ${i}`);
 });
+
+// Auditoría (10 dic): las dos unidades de lógica llegan juntas. «En el mundo» no repite ningún hecho de
+// aritmetica.logica-proposicional (antes repetía Wason, Shannon y el 641 de Euler), ni sus Predice de las ideas 1 y 5
+// preguntan lo mismo (la caja sin etiqueta y con sello; la negación de «todas las cajas…»).
+test('idea 1, 5 y «En el mundo»: no repiten lo de la unidad hermana de Aritmética', () => {
+  const fs = require('node:fs');
+  const her = fs.readFileSync(path.join(__dirname, '..', 'aritmetica', 'logica-proposicional.js'), 'utf8');
+  const fuentesHer = [...her.matchAll(/fuente: ['{][^\n]*/g)].map(m => m[0]).join('\n');
+  for (const i of def.ideas) {
+    // El mismo autor con el mismo año es el mismo hecho (Euler sale en las dos, pero con trabajos distintos: 1738 y 1772).
+    const f = liso(i.mundo.fuente), autor = (f.match(/[A-ZÁÉÍÓÚ][a-záéíóúñ]{3,}/) || [''])[0], anio = (f.match(/\d{4}/) || [''])[0];
+    const repetida = fuentesHer.split('\n').some(l => l.includes(autor) && (!anio || l.includes(anio)));
+    assert.ok(autor && !repetida, `${i.id}: «En el mundo» de ${autor} ${anio} ya está en Aritmética`);
+    assert.ok(!her.includes(i.mundo.hecho), `${i.id}: el título de «En el mundo» ya está en Aritmética`);
+  }
+  for (const [id, re] of [['condicional', /sin etiqueta|antecedente falso|Dana/], ['cuantificadores', /^¿Cuál .*negación/]]) {
+    assert.doesNotMatch(liso(def.ideas.find(i => i.id === id).predice.pregunta), re, `${id}: Predice como la de Aritmética`);
+  }
+});

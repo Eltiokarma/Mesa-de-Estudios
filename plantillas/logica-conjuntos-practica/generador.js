@@ -103,7 +103,7 @@
 
   // Las Predice de la unidad, que la práctica no repite (su planteamiento, con sus nombres y números).
   const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
-  const PREDICE = [/Dana/, /taller A tiene 12 inscritos/, /12[^\d]+9[^\d]+5 /, /salsa golf/, /Todos los alumnos del salón aprobaron/, /Lía está antes que Nico/, /no te llevas un libro/];
+  const PREDICE = [/carné de Eva/, /taller A tiene 12 inscritos/, /12[^\d]+9[^\d]+5 /, /salsa golf/, /llegaron en bus llegaron tarde/, /Lía está antes que Nico/, /no te llevas un libro/];
   const repitePredice = pr => PREDICE.some(re => re.test(plano([pr.enunciado, pr.pregunta])));
 
   function generar(semilla, opciones) {
@@ -247,7 +247,7 @@
     const real = por(k);
     const ERR = { 0: 'LGC-CONV', 1: 'LGC-CONV', 2: 'LGC-CONV', 3: 'TAL-NI-NI' };
     return {
-      enunciado: [`Completa: «Ser ${x} es condición ___ para ser ${y}».`], pregunta: ['¿Qué palabra va en el espacio?'],
+      enunciado: [`Completa: «Ser ${x} es condición ___ para ser ${y}».`], pregunta: ['¿Qué va en el espacio?'],
       datos: [D.suf, D.nec], correcta: CLASES[k],
       errores: [0, 1, 2, 3].filter(j => j !== k).map(j => et(k === 2 || j === 2 ? 'LGC-CONV' : ERR[j], CLASES[j], t => `Bien probar con números. Pero «${t}» no calza: ${real}.`)),
       solucion: [[`Se prueba en los dos sentidos: ${real}.`], ['Es condición ', TX(CLASES[k]), '.']],

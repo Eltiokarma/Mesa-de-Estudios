@@ -163,7 +163,8 @@
   }
 
   // ---------- La máquina de las dos tarjetas ----------
-  const carta = (x, corte) => { const c = norm(x); return !c ? null : ve(c, corte) ? c : { t: c.antes === undefined ? '?' : c.antes }; };
+  // Antes de su paso, la tarjeta muestra «?» con el color de su lugar (lector en frío, 10 dic: en Mira perdía el color).
+  const carta = (x, corte) => { const c = norm(x); return !c ? null : ve(c, corte) ? c : { t: c.antes === undefined ? '?' : c.antes, papel: c.papel }; };
   function maquina(d, G, corte) {
     const ms = d.maquinas || [], cxs = ms.length > 1 ? [88, 232] : [160], y = G.y0 + 4;
     let s = '';
@@ -181,6 +182,13 @@
       if (m.rot) p += txt(cx, y + 156, m.rot, { ancla: 'middle', min: cx - 72, max: cx + 72 });
       s += objeto('maquina', p);
     });
+    // enlace: 'a' | 'b' (etapa 17, lector en frío): una flecha lleva la tarjeta que sale de la primera máquina a la
+    // tarjeta de la segunda que la recibe; por la izquierda a la tarjeta a, por la derecha a la tarjeta b.
+    if (ms.length > 1 && (d.enlace === 'a' || d.enlace === 'b')) {
+      const xr = d.enlace === 'a' ? 160 : 306, xc = d.enlace === 'a' ? cxs[1] - 53 : cxs[1] + 53;
+      s += `<polyline data-enlace="${d.enlace}" points="${cxs[0]},${n(y + 134)} ${cxs[0]},${n(y + 141)} ${xr},${n(y + 141)} ${xr},${n(y + 14)} ${n(xr + (xc > xr ? 2 : -2))},${n(y + 14)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>`
+        + T.flecha(xr, y + 14, xc, y + 14, { grosor: 1.6 });
+    }
     return s;
   }
 

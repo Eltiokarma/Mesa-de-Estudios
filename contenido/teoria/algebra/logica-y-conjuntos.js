@@ -2471,13 +2471,14 @@
   // S. Sutphen, «Checkers Is Solved», Science 317 (2007), 1518–1522: las damas inglesas (8 × 8) terminan en empate si
   // los dos juegan sin errores; el cálculo empezó en 1989 y el juego tiene unas 5 × 10²⁰ posiciones (resumen del
   // artículo). Comprobado con el buscador el 10 dic 2026 (resúmenes; la red no dejó abrir el original): por eso «cerca
-  // de» y «casi».
+  // de» y «casi». Auditoría (10 dic): son las damas inglesas, de 8 × 8 (no las de 10 × 10), y el programa no revisó las
+  // 5 × 10²⁰ posiciones (IEEE Spectrum: unas 10¹⁴); el título y el texto ya no dicen «jugada por jugada».
   const MUNDO_6 = {
-    hecho: 'Las damas, revisadas jugada por jugada',
+    hecho: 'Las damas: un empate demostrado',
     parrafos: [
-      ['En 2007, un equipo de la Universidad de Alberta, en Canadá, dirigido por Jonathan Schaeffer, publicó que las damas terminan en empate si los dos jugadores no se equivocan nunca.',
+      ['En 2007, un equipo de la Universidad de Alberta, en Canadá, dirigido por Jonathan Schaeffer, publicó que las damas inglesas, de 8 × 8 casillas, terminan en empate si los dos jugadores no se equivocan nunca.',
         'El juego tiene cerca de 5 × 10²⁰ posiciones posibles.'],
-      ['No bastaba con que su programa ganara o empatara muchas partidas. Para decirlo con certeza, sus computadoras trabajaron casi 18 años y probaron que, responda lo que responda el rival, ninguno puede forzar la victoria.'],
+      ['No bastaba con que su programa ganara o empatara muchas partidas. Para decirlo con certeza, sus computadoras trabajaron casi 18 años y probaron que, responda lo que responda el rival, ninguno de los dos puede forzar la victoria.'],
     ],
     pregunta: {
       texto: 'Un programa de ajedrez ganó sus últimas 100 partidas. ¿Es seguro que nunca perderá?',
