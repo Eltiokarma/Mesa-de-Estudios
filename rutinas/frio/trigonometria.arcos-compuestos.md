@@ -116,3 +116,41 @@ Ninguna de las 15 tarjetas trae dibujo. Solo tienen enunciado, Datos, Resuelto y
 - Tarjeta 08: falta en Datos que sen = cateto opuesto/hipotenusa.
 - Tarjetas 10, 11, 12 y tres-angulos · 3 Predice: todas dan tan C = 1.
 - Tarjetas 01, 07 y 15, y una-sola-onda · 3 Predice: el recuadro Datos regala el resultado.
+
+## Correcciones de la ronda 1 (10 dic 2026, cierre delegado)
+
+Cada una con su prueba en `contenido/teoria/trigonometria/arcos-compuestos.test.js` («lector R1…» y «rótulos…»). Detalle
+y hallazgos del auditor en `rutinas/auditoria/trigonometria.arcos-compuestos.md`.
+
+- **coseno-diferencia · Predice («Cargando…»):** recapturada; la pregunta, los Datos y las cuatro opciones se ven bien.
+  Fue la máquina cargada, no la unidad.
+- **coseno-diferencia · En el mundo (panel de espaldas al Sol):** los rayos llegan ahora por la izquierda; el panel, que
+  sube hacia la derecha, mira al Sol y el ángulo es α − β.
+- **coseno-diferencia · La regla (colores y «cos α cos β» sobre OQ):** los rótulos de los tramos van en tinta (el tramo
+  conserva su color de dirección; en la fórmula, cada factor el suyo) y «cos α cos β» va a la derecha de Q, lejos de OQ.
+- **tangente-suma · Lee (lámpara):** un foco de pie con un solo haz; la escena ya no dibuja ejes que lo crucen.
+- **tres-angulos · Lee (banderín):** cuelga de un cordel, con dos banderines vecinos; A y B arriba, C abajo.
+- **tres-angulos · La regla:** la igualdad de 90° está escrita.
+- **tangente-suma · En el mundo:** dibujo del mural con α, β y θ; el texto dice θ = α − β y la fórmula sale como
+  fracción. **tres-angulos · En el mundo:** tres ángulos A, B y C con suma conocida, «como en el banderín», que aquí
+  es 45°.
+- **Juega de las ideas 1, 2 y 3 (α y β lejos de sus arcos; triangulito rojo):** arcos más grandes, los rótulos junto a
+  su arco; la flechita del segundo giro se quitó.
+- **Fórmulas cortadas a mitad de término (seno-suma 5, coseno-diferencia 5, tangente-suma 4):** «sen(45° + 30°)» y
+  «cos(60° + 45°)» en la regla, fracciones apiladas en la tangente, cada cadena larga en su renglón. `ecuaciones-ancho`
+  no marca ninguna partida dentro de un paréntesis ni en un operador.
+- **coseno-diferencia · Ahora tú repetía la idea 1:** la idea 2 usa su propia sal; en ninguna semilla comparten razones.
+- **Tarjetas sin dibujo:** no se agregaron. Las de las ideas 1, 2 y 4 son cuentas con razones o tangentes dadas, y un
+  dibujo mostraría ángulos que el alumno debe hallar; cinco tarjetas de las ideas 1, 2, 3 y 5 (rueda, lámpara, ropero) ya
+  traen el suyo, y se agregó el del ropero a la 14 de la idea 5. Decidido por la sesión, Gerson revisa después.
+- **Tarjeta 06 (sen 75° − sen 15°):** el resuelto muestra los dos productos, después sen 75° y sen 15°, y la resta; B es
+  ahora 0 (resta mal el paréntesis), un error real con su cuenta.
+- **Tarjeta 08:** los Datos dicen que el seno es cateto opuesto entre hipotenusa.
+- **Tarjetas 10, 11, 12 y Predice de tres-angulos (todo da 1):** los ejemplos 3, 8 y 14 cambian de datos (11/7, 18/13 y
+  un C obtuso de 135°) y el 6 usa 5/2 y 7/3; el 14 ya no repite los datos de la Predice.
+- **Tarjetas 01, 07 y 15 y Predice de una-sola-onda (Datos que regalan):** fuera «sen 30° = 1/2» (ahora la tabla de
+  notables), «= 2 + √3» (ahora los productos para racionalizar), los cuadrados y la raíz del ropero, y «√6,25 = 2,5».
+- **Niveles:** el nivel 3 de tres-angulos sube (el seno de un C obtuso); los demás niveles 3 ya piden cuadrantes,
+  fórmulas al revés o el ángulo de observación.
+- **Sin cambio:** que Mira de coseno-diferencia empiece con una suma (la resta se deduce en el paso 5 con el giro al
+  revés, como dice la propuesta) y la letra O en Lee (agregada en la rueda).

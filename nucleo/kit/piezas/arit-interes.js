@@ -136,12 +136,28 @@
     if (d.titulo) { s += rot(M + 2, y + 16, d.titulo, { peso: 700, tam: 14 }); y += 24; }
     const marcas = (d.marcas || []).slice().sort((a, b) => a.x - b.x);
     const dos = marcas.some(m => m.t2 !== undefined && m.t2 !== null);
-    const yL1 = y + 15, yL2 = yL1 + 19, yBase = dos ? yL2 : yL1, yA = yBase + 30;
-    // Los rótulos se corren, sin cambiar de orden, hasta no pisarse (8 de aire).
+    // Los rótulos se corren, sin cambiar de orden, hasta no pisarse (10 de aire). Si alguno quedaría lejos de su punto
+    // (más de 14 px; lector en frío, 10 dic: «letra 2» sobre el 9 con su punto en el 6), van en dos filas alternadas.
     const ws = marcas.map(m => Math.max(T.ancho(tt(m.t), TAM, 700), dos ? T.ancho(tt(m.t2), TAM, 400) : 0));
-    const cx = marcas.map(m => X(m.x));
-    for (let i = 0; i < cx.length; i++) cx[i] = Math.max(cx[i], (i ? cx[i - 1] + ws[i - 1] / 2 + 10 : M + 2) + ws[i] / 2);
-    for (let i = cx.length - 1; i >= 0; i--) cx[i] = Math.min(cx[i], (i < cx.length - 1 ? cx[i + 1] - ws[i + 1] / 2 - 10 : W - M - 2) - ws[i] / 2);
+    // correr(items): items = [{ x, w }] en orden; los corre hasta que no se pisen, sin cambiar el orden.
+    const correr = items => {
+      const c = items.map(it => it.x);
+      for (let k = 0; k < c.length; k++) c[k] = Math.max(c[k], (k ? c[k - 1] + items[k - 1].w / 2 + 10 : M + 2) + items[k].w / 2);
+      for (let k = c.length - 1; k >= 0; k--) c[k] = Math.min(c[k], (k < c.length - 1 ? c[k + 1] - items[k + 1].w / 2 - 10 : W - M - 2) - items[k].w / 2);
+      return c;
+    };
+    const todos = marcas.map((_, i) => i), cx = correr(todos.map(i => ({ x: X(marcas[i].x), w: ws[i] })));
+    let filas = cx.some((c, i) => Math.abs(c - X(marcas[i].x)) > 14) ? 2 : 1, fila = marcas.map((_, i) => (filas === 2 ? i % 2 : 0));
+    if (filas === 2) {
+      // Dos filas: cada fila se corre aparte. Si una guía de la fila de arriba cruza un rótulo de la de abajo, se vuelve
+      // a una sola fila (puntos muy juntos al borde).
+      const dosF = todos.map(i => X(marcas[i].x));
+      for (const r of [0, 1]) { const idx = todos.filter(i => fila[i] === r), c = correr(idx.map(i => ({ x: X(marcas[i].x), w: ws[i] }))); idx.forEach((i, k) => { dosF[i] = c[k]; }); }
+      const cruza = todos.some(i => fila[i] === 1 && todos.some(j => fila[j] === 0 && Math.abs((dosF[i] + X(marcas[i].x)) / 2 - dosF[j]) < ws[j] / 2 + 4));
+      if (cruza) { filas = 1; fila = marcas.map(() => 0); } else todos.forEach(i => { cx[i] = dosF[i]; });
+    }
+    const altoF = dos ? 38 : 19, yL1s = [y + 15 + (filas - 1) * (altoF + 4), y + 15];
+    const yBase = yL1s[0] + (dos ? 19 : 0), yA = yBase + 30;
     s += linea(xa, yA, xb, yA, { w: 2 });
     const ticks = d.ticks || (() => { const o = [], c = +d.cada || 1; for (let v = lo; v <= hi + 1e-9; v += c) o.push({ x: v, t: String(Math.round(v * 100) / 100).replace('.', ',') }); return o; })();
     for (const k of ticks) { s += linea(X(k.x), yA - 4, X(k.x), yA + 4, { w: 1.2 }); s += txt(X(k.x), yA + 20, k.t, { ancla: 'middle', tam: 14 }); }
@@ -153,7 +169,8 @@
     marcas.forEach((m, i) => {
       if (!ve(m, corte)) return;
       const c = col(m.papel), px = X(m.x);
-      let z = `<line x1="${n(cx[i])}" y1="${n(yBase + 8)}" x2="${n(px)}" y2="${n(yA - 7)}" stroke="${c}" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>`
+      const yL1 = yL1s[fila[i]], yL2 = yL1 + 19;
+      let z = `<line x1="${n(cx[i])}" y1="${n((dos ? yL2 : yL1) + 8)}" x2="${n(px)}" y2="${n(yA - 7)}" stroke="${c}" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>`
         + `<circle cx="${n(px)}" cy="${n(yA)}" r="4.5" fill="${m.hueco ? 'none' : c}" stroke="${c}" stroke-width="1.8"/>`;
       z += txt(cx[i], yL1, tt(m.t), { ancla: 'middle', peso: 700, color: tok(m.papel) });
       if (dos && tt(m.t2)) z += txt(cx[i], yL2, tt(m.t2), { ancla: 'middle', color: tok(m.papel) });

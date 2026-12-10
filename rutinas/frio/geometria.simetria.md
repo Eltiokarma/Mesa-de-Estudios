@@ -101,7 +101,7 @@ Aviso único: de Lee veo solo la tarjeta 1, de Mira solo el paso 1 y de «Así s
 | Idea 1 · Ahora tú repetía P(−1; 5) de «Así se resuelve» y los Datos traían la fórmula del eje | «Ahora tú» (las cuatro ideas) ya no repite un punto ni los números de los casos 0, 1, 2 y el actual de «Así se resuelve». Sus Datos dejan la definición (perpendicular, misma distancia, otro lado) y sacan las fórmulas: la regla se usa de memoria. |
 | Idea 4 · Ahora tú y tarjeta 10: los Datos regalaban la respuesta | Igual: Datos con las coordenadas en el espacio y la definición del simétrico respecto de un plano, sin las fórmulas de cada plano (también en los ejemplos 1, 2, 3 y 10 de la idea 4). |
 | Ideas 2 y 3 · el «banderín» no se reconocía; el «chinche» era un punto | El banderín lleva su palo (en tinta, se refleja y gira con él); el chinche tiene cabeza (círculo turquesa relleno). |
-| Idea 3 · Juega: P y P″ encimadas | La separación empieza en 2,5 (P, P′ y P″ lejos) y los rótulos se acomodan solos; ninguno pisa un trazo en ningún estado del juego. |
+| Idea 3 · Juega: P y P″ encimadas | La separación empieza en 1 (con 0,5, P″ caía junto a P; con 2,5, junto a P′) y los rótulos se acomodan solos; ninguno pisa un trazo en ningún estado del juego. |
 | Idea 1 · Juega: «doblez en x =» sin ejes | Debajo de la hoja, el rótulo «x = 0» marca esa columna. |
 | Idea 2 · Juega: «O a lo ancho/alto» en 0 con O en medio | El tablero muestra los ejes x e y (O empieza en el origen) y los controles dicen «x de O» e «y de O». |
 | Idea 3 · Datos con «r» y «s» que el enunciado no nombra | El dato dice «Primero se refleja en la primera recta que nombra el problema; después, lo que salió se refleja en la segunda». En la tarjeta 07 (un solo eje) se quitó. |

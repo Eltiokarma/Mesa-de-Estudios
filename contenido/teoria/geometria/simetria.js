@@ -1209,7 +1209,7 @@
         { s: 'P′', t: 'la imagen de P en r' },
         { s: dF('P″'), t: 'la imagen de P′ en s' },
       ],
-      controles: [{ id: 'd', etiqueta: 'separación', min: 0.5, max: 2.5, paso: 0.5, inicio: 2.5, unidad: '', decimales: 1 }],
+      controles: [{ id: 'd', etiqueta: 'separación', min: 0.5, max: 2.5, paso: 0.5, inicio: 1, unidad: '', decimales: 1 }],
       dibujo: v => ({ datos: mesa(v.d), estado: {} }),
       arrastres: [{ id: 'espejo-s', etiqueta: 'espejo s',
         donde: v => enPantalla(mesa(v.d), [v.d, 2.1]),

@@ -1379,6 +1379,7 @@
       respuesta: [neg('A'), ': k = ', dF('6')] },
     { nivel: 3, titulo: 'El techo que hace falta', enunciado: 'Un ropero de 2,4 m de alto y 0,7 m de fondo se arma echado. ¿Qué altura mínima debe tener el techo para pararlo girándolo sobre una esquina?',
       alternativas: ['2,4 m', '3,1 m', '1,7 m', '6,25 m', '2,5 m'],
+      figura: figT(ropero(35, { a: 2.4, b: 0.7, alt: 'Un ropero alto y angosto a medio parar, inclinado sobre su esquina O; P es su esquina más alta. No está a escala' })),
       datos: [D5.diag],
       solucion: [{ texto: 'Mientras gira, su esquina más alta sube hasta la diagonal:', ecuacion: ['R = √(5,76 + 0,49) = √6,25 = 2,5 m'] },
         { texto: [neg('A'), ' mira solo el ropero ya parado. ', neg('B'), ' suma los dos lados y ', neg('C'), ' los resta. ', neg('D'), ' olvida sacar la raíz.'] }],

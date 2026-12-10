@@ -159,6 +159,6 @@ Se anotan al final del trabajo, en el mensaje de entrega.
 3. **Rótulos que se acomodan solos.** En las figuras generadas y en los ejemplos, cada rótulo prueba lugares alrededor
    de su punto (y los extremos del eje turquesa) y se queda con el primero que no pisa un trazo, otro rótulo ni el borde.
    La prueba de la unidad lo mide.
-4. **Juego de la idea 4:** la canica empieza a altura 2 (antes 1, con P, H, P′ y las dos manijas amontonados), y los
+4. **Juegos:** en la idea 3 la separación empieza en 1 (antes 0,5, con P y P″ encimadas). En la idea 4 la canica empieza a altura 2 (antes 1, con P, H, P′ y las dos manijas amontonados), y los
    tramos PH y HP′ llevan marcas de igual en vez de su número.
 
