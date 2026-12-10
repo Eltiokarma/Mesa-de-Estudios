@@ -80,3 +80,11 @@ test('la jarra con nivel: vacía con 0 litros y más alta con más litros', () =
   assert.equal(jarras({ Z: 2, A: 0 })[1].nivel, 0, 'el agua con 0 L va vacía en el juego');
   assert.ok(jarras({ Z: 2, A: 6 })[2].nivel > jarras({ Z: 2, A: 6 })[0].nivel, 'el refresco tiene más litros que el zumo');
 });
+
+// Lector en frío (10 dic): los dos rótulos de los tramos de la recta en el mismo renglón cuando caben; la cadena existe.
+test('recta: «le falta» y «le sobra» a la misma altura; hay ícono de cadena', () => {
+  const svg = P.dibujar({ escena: 'recta', min: 8, max: 14, puntos: [{ x: 11, abajo: 'mezcla', hueco: true }], tramos: [{ a: 8, b: 11, t: 'le falta' }, { a: 11, b: 14, t: 'le sobra' }] });
+  const y = t => (svg.match(new RegExp(`y="([\\d.]+)"[^>]*>${t}<`)) || [])[1];
+  assert.ok(y('le falta') && y('le falta') === y('le sobra'), `${y('le falta')} y ${y('le sobra')}`);
+  assert.match(P.dibujar({ escena: 'recipientes', items: [{ icono: 'cadena', titulo: 'Cadena', lineas: ['12 g'] }] }), /<ellipse/);
+});

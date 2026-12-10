@@ -115,6 +115,9 @@
     F: { el: 'F', estilo: 'lleno', r: 6 }, Fm: { el: 'F', estilo: 'lleno', r: 6, carga: '-' }, O: { el: 'O', estilo: 'lleno', r: 5 }, Om: { el: 'O', estilo: 'lleno', r: 6, carga: '-' }, Na: { el: 'Na', estilo: 'punto', r: 6, carga: '+' } };
   const ESPECIES = { HCl: [['Cl', -3, 0], ['H', 6, 0]], HF: [['F', -3, 0], ['H', 6, 0]], 'H+': [['Hp', 0, 0]], 'Cl-': [['Clm', 0, 0]], 'F-': [['Fm', 0, 0]], 'Na+': [['Na', 0, 0]],
     HClO2: [['Cl', 0, -2], ['O', -8, 4], ['O', 8, 4], ['H', 12, -2]], 'ClO2-': [['Clm', 0, -2], ['O', -8, 4], ['O', 8, 4]], 'OH-': [['Om', 0, 0], ['H', 8, -3]], H2O: [['O', 0, -1], ['H', -6, 4], ['H', 6, 4]] };
+  // Átomos y especies a escala k (auditoría, 10 dic): con muchas partículas en la caja, las de tamaño normal se encimaban.
+  const chicos = k => ({ atomos: Object.fromEntries(Object.entries(ATOMOS).map(([e, a]) => [e, Object.assign({}, a, { r: Math.round(a.r * k * 10) / 10 })])),
+    especies: Object.fromEntries(Object.entries(ESPECIES).map(([e, l]) => [e, l.map(([sim, dx, dy]) => [sim, Math.round(dx * k * 10) / 10, Math.round(dy * k * 10) / 10])])) });
   const lupa = (cajas, alt, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: ATOMOS, especies: ESPECIES, alto: 150, separacion: 22, cajas, alt: `Lupa (modelo; el agua que disuelve no se dibuja): ${alt}` }, extra), estado: {} });
 
   // =====================================================================================================================
@@ -259,7 +262,10 @@
       cuenta: [{ e: A.e, texto: `${g.entero} ${A.n}`, desde }, { e: 'H+', texto: `${g.ion} H⁺`, desde }, { e: A.an, texto: `${g.ion} ${A.ant}`, desde }] };
   }
   const altGota = (k, c) => { const g = gota(k, c); return `${AC2[k].n} ${f(c, 2)} mol/L, ${g.entero} moléculas enteras, ${g.ion} iones H⁺ y ${g.ion} iones ${AC2[k].ant}`; };
-  const lupaGota = (k, c) => lupa([cajaGota(k, c)], `${altGota(k, c)}.`);
+  // Auditoría (10 dic): con 80 partículas (HCl 0,2 mol/L) la caja de alto 150 se quedaba sin casillas y se encimaban; la
+  // lupa doble, además, pisaba su cuenta en un solo renglón.
+  const L2 = Object.assign({ alto: 200 }, chicos(0.85)), L2D = Object.assign({ alto: 190, cuentaPorFila: 1 }, chicos(0.85));
+  const lupaGota = (k, c) => lupa([cajaGota(k, c)], `${altGota(k, c)}.`, L2);
   const AC = MA.solucion({ acido: 0.1, Ka: KA.acetico }), HF1 = MA.solucion({ acido: 0.1, Ka: KA.hf });
   const P2 = { hcl: 0.0005, ac: 0.1, de1000: Math.round(1000 * AC.ionizacion), hAc: Math.round(AC.H * 1e4) / 1e4 };
   const VIN = MA.solucion({ acido: 0.8, Ka: KA.acetico });
@@ -336,18 +342,18 @@
       { estado: { corte: 2 }, texto: 'La parte ionizada se llama grado de ionización, α: compara los H⁺ que hay con el ácido que se disolvió. Para el HF de la lupa, la medida exacta da esto.', ecuacion: ['α = ', { frac: [H_, C_] }, ` · 100 % ≈ ${f(100 * HF1.ionizacion, 1)} %`] },
       { estado: { corte: 2 }, texto: `En la predicción, el acético se ioniza ${f(100 * AC.ionizacion, 1)} %. Eso basta para pasar al HCl de ${f(P2.hcl, 4)} mol/L, que da todo lo suyo.`, ecuacion: [H_, ` ≈ ${f(AC.ionizacion, 3)} · ${f(P2.ac, 1)} ≈ `, Co(`${f(P2.hAc, 4)} mol/L`)] },
       { estado: { corte: 2 }, texto: ['Fuerte o débil es de cada ácido, y lo mide su ', Ka, '. Concentrado o diluido es de cada solución. Cuanto más fuerte es un ácido, más débil es su base conjugada.'] },
-    ] }, { pieza: 'quim-particulas', datos: lupa([cajaGota('hcl', 0.1, 1), cajaGota('hf', 0.1, 2)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`).datos }),
+    ] }, { pieza: 'quim-particulas', datos: lupa([cajaGota('hcl', 0.1, 1), cajaGota('hf', 0.1, 2)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`, L2D).datos }),
     regla: {
       texto: ['Un ácido fuerte se ioniza por completo; uno débil, solo en parte: su grado de ionización, α, es la parte ionizada de lo disuelto. Fuerte no es concentrado: la fuerza es del ácido y la concentración, de la solución. A mayor constante de acidez, ', Ka, ', más fuerte es el ácido y más débil su base conjugada.'],
       ecuacion: ['α = ', { frac: [H_, C_] }, ' · 100 %'],
       condicion: 'el ácido entrega un solo H⁺ por molécula. En los exámenes son ácidos fuertes HCl, HBr, HI, HNO₃, HClO₄ y H₂SO₄, y bases fuertes NaOH, KOH, Ca(OH)₂ y Ba(OH)₂; los demás se toman como débiles.',
       voz: 'Fuerte es cuánto se ioniza; concentrado, cuánto hay.',
-      dibujo: lupa([cajaGota('hcl', 0.1), cajaGota('hf', 0.1)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`),
+      dibujo: lupa([cajaGota('hcl', 0.1), cajaGota('hf', 0.1)], `${altGota('hcl', 0.1)}; ${altGota('hf', 0.1)}.`, L2D),
     },
     mundo: {
       hecho: 'El vinagre lleva más ácido que tu estómago',
       parrafos: [
-        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL; uno común trae cerca de 5 g, unos 0,8 mol/L. El jugo gástrico de tu estómago lleva ácido clorhídrico mucho más diluido, por lo general menos de 0,1 mol/L, y aun así, en sus momentos más ácidos, tiene más H⁺ por litro que el vinagre.',
+        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL; uno común, cerca de 5 g: unos 0,8 mol/L. Tu jugo gástrico lleva ácido clorhídrico mucho más diluido, casi siempre menos de 0,1 mol/L, y aun así, en sus momentos más ácidos, tiene más H⁺ por litro que el vinagre.',
         `La diferencia está en la fuerza de cada ácido y no en la cantidad disuelta: el HCl se ioniza por completo, mientras que en el vinagre solo se ionizan unas ${Math.round(1000 * VIN.ionizacion)} de cada 1000 moléculas de ácido acético.`,
       ],
       pregunta: {
@@ -359,7 +365,7 @@
         ],
         porque: `El grado de ionización es la parte ionizada: el 0,5 % de 0,8 mol/L son ${f(0.8 * 0.005, 3)} mol/L de H⁺. Un HCl de 0,01 mol/L, mucho más diluido, ya tiene más.`,
       },
-      fuente: 'FDA, Compliance Policy Guide 525.825 (vinagre: al menos 4 g de ácido acético por 100 mL); OpenStax, Anatomy and Physiology 2e, §23.4 (el contenido del estómago tiene pH de 1,5 a 3,5).',
+      fuente: 'FDA, CPG 525.825 (vinagre: al menos 4 g de acético por 100 mL); OpenStax, Anatomy and Physiology 2e, §23.4 (la acidez del estómago).',
     },
     resuelve: { generar: s => resolverDesde(T['fuerte-no-es-concentrado'], s) },
     ahoraTu: { voz: 'Separa cuánto ácido hay de cuánto se ioniza.', generar: s => desdeGenerador(T['fuerte-no-es-concentrado'], s) },
@@ -419,7 +425,7 @@
       consigna: 'El medidor responde a los H⁺ que hay en cada litro. Cambia el exponente k y mira el pH.',
       mision: { texto: 'Encuentra el punto donde hay tanto H⁺ como OH⁻.', logrado: v => Math.abs(MA.desdePH(v.k).H - MA.desdePH(v.k).OH) < 1e-12, bien: 'Listo: los dos valen 10⁻⁷ mol/L. A una solución así se le llama neutra.' },
       voz: 'Mira el exponente del H⁺ y el número del medidor.',
-      leyenda: [{ s: pH_, t: 'lo que marca el medidor, sin unidad' }, { s: H_, t: 'moles de H⁺ en cada litro' }, { s: OH_, t: 'moles de OH⁻ en cada litro' }, { s: 'k', t: 'el exponente que tú eliges' }],
+      leyenda: [{ s: pH_, t: 'lo que marca el medidor, sin unidad' }, { s: H_, t: 'moles de H⁺ en cada litro' }, { s: OH_, t: 'moles de OH⁻ en cada litro' }, { s: 'k', t: 'el número que tú eliges: [H⁺] = 10⁻ᵏ mol/L' }],
       controles: [{ id: 'k', etiqueta: 'k', color: 'c-o', min: 0, max: 14, paso: 1, inicio: 3, decimales: 0 }],
       dibujo: v => RECTA([{ tipo: 'punto', x: v.k, color: 'h', rotulo: `pH ${v.k}`, fila: 1 }]),
       lectura: v => [H_, ` = 10${sup(-v.k)} y `, OH_, ` = 10${sup(v.k - 14)} mol/L: `, Ph(`pH ${v.k}`)],
@@ -471,7 +477,7 @@
         ],
         porque: 'Cada unidad de pH es un factor 10 en la concentración de H⁺, y el pH baja cuando los H⁺ suben: habría 10 veces más.',
       },
-      fuente: 'NOAA, «Ocean acidification» (noaa.gov, colección educativa): desde el inicio de la era industrial, el pH de la superficie del mar bajó unas 0,1 unidades y hoy ronda 8,1.',
+      fuente: 'NOAA, «Ocean acidification» (noaa.gov): desde la era industrial, el pH de la superficie del mar bajó unas 0,1 unidades; hoy ronda 8,1.',
     },
     resuelve: { generar: s => resolverDesde(T['ph-al-diluir'], s) },
     ahoraTu: { voz: 'Primero la concentración del ion; después, su logaritmo.', generar: s => desdeGenerador(T['ph-al-diluir'], s) },
@@ -486,11 +492,8 @@
   const EQ4 = MA.solucion({ acido: C4, Ka: KA.cloroso }), DIL4 = MA.solucion({ acido: C4 / 2, Ka: KA.cloroso });
   const cajaCl = (x, titulo, desde = 0, cuenta = true) => ({ titulo, forma: 'vaso', nivel: 0.95, particulas: [{ e: 'HClO2', n: N4 - x, desde }, { e: 'H+', n: x, desde }, { e: 'ClO2-', n: x, desde }],
     cuenta: cuenta ? [{ e: 'HClO2', texto: `${N4 - x} HClO₂`, desde }, { e: 'H+', texto: `${x} H⁺`, desde }, { e: 'ClO2-', texto: `${x} ClO₂⁻`, desde }] : [] });
-  // Auditoría (10 dic): con los átomos de las otras lupas, el HClO₂ mide unos 30 de ancho y se enciman en casillas de 22
-  // a 26; aquí van a 0,7 de tamaño (unos 21 de ancho). Y la lupa doble cuenta en tres renglones: en uno se pisaban.
-  const chico = (o, k) => Object.fromEntries(Object.entries(o).map(([e, v]) => [e, k(v)]));
-  const AT4 = chico(ATOMOS, a => Object.assign({}, a, { r: Math.round(a.r * 0.7 * 10) / 10 }));
-  const ES4 = chico(ESPECIES, l => l.map(([sim, dx, dy]) => [sim, Math.round(dx * 0.7 * 10) / 10, Math.round(dy * 0.7 * 10) / 10]));
+  // Auditoría (10 dic): el HClO₂ mide unos 30 de ancho y se encimaba en casillas de 22 a 26; aquí va a 0,7 de tamaño.
+  const AT4 = chicos(0.7).atomos, ES4 = chicos(0.7).especies;
   const lupaCl = x => lupa([cajaCl(x, 'HClO₂ en una gota')], `${N4 - x} moléculas de HClO₂ enteras, ${x} iones H⁺ y ${x} iones ClO₂⁻.`, { separacion: 26, atomos: AT4, especies: ES4 });
   const X4D = Math.round(N4 * DIL4.ionizacion);
   const lupaDil = lupa([cajaCl(Math.round(N4 * EQ4.ionizacion), `Antes: ${f(C4, 1)} mol/L`, 1), cajaCl(X4D, `Con el doble de agua`, 2)],
@@ -607,7 +610,7 @@
     const q = cuenta5(b);
     return lupa([{ titulo, forma: 'vaso', nivel: 0.95, particulas: [{ e: 'H+', n: q.h }, { e: 'OH-', n: q.oh }, { e: 'H2O', n: q.agua }, { e: 'Cl-', n: NH5 }, { e: 'Na+', n: b }],
       cuenta: [{ e: 'H+', texto: `${q.h} H⁺` }, { e: 'OH-', texto: `${q.oh} OH⁻` }, { e: 'H2O', texto: `${q.agua} H₂O` }, { e: 'Cl-', texto: `${NH5} Cl⁻` }, { e: 'Na+', texto: `${b} Na⁺` }] }],
-    `${q.h} iones H⁺, ${q.oh} iones OH⁻, ${q.agua} moléculas de agua recién formadas, ${NH5} iones Cl⁻ y ${b} iones Na⁺.`, { separacion: 26 });
+    `${q.h} iones H⁺, ${q.oh} iones OH⁻, ${q.agua} moléculas de agua recién formadas, ${NH5} iones Cl⁻ y ${b} iones Na⁺.`, { separacion: 26, cuentaPorFila: 3 });
   }
   const sobra5 = b => { const q = cuenta5(b); return q.h ? `sobra${q.h === 1 ? '' : 'n'} ${q.h} H⁺` : q.oh ? `sobra${q.oh === 1 ? '' : 'n'} ${q.oh} OH⁻` : 'no sobra ninguno'; };
   const P5 = MA.mezclar({ acido: { C: 0.2, mL: 200 }, base: { C: 0.1, mL: 200 } });
@@ -742,7 +745,7 @@
     E(2, 'Una base débil en el matraz', 'Al titular NH₃ con HCl, el punto de equivalencia cae en pH 5,3. ¿Qué indicador conviene?', [D6.ind, D6.sal], ['Queda NH₄⁺, un ácido débil: por eso el pH cae bajo 7. El intervalo que contiene 5,3 es el del rojo de metilo.'], 'El rojo de metilo'),
     E3('La acidez de un vinagre', 'Para titular 10 mL de vinagre se gastan 14 mL de NaOH de 0,5 mol/L. ¿Cuántos gramos de ácido acético hay en 100 mL de ese vinagre?', [D6.n, 'En la equivalencia, los moles de NaOH igualan a los de ácido acético', 'Masa molar del ácido acético: 60 g/mol'],
       [['Moles de NaOH gastados, que son los de ácido en 10 mL.', 'n = 0,5 · 0,014 = 0,007 mol'], ['En gramos.', '0,007 · 60 = 0,42 g'], 'En 100 mL hay 10 veces más: 4,2 g.'], '4,2 g',
-      [['0,42 g', 'da los gramos de los 10 mL: 0,42 g'], ['42 g', 'multiplica por 100 en vez de por 10: 42 g'], ['0,07 g', 'se queda en los moles de ácido de los 100 mL, 0,07, sin pasarlos a gramos: 0,07 g'], ['2,1 g', 'cuenta dos H⁺ por cada CH₃COOH: 2,1 g']], 'C'),
+      [['0,42 g', 'da los gramos de los 10 mL: 0,42 g'], ['42 g', 'multiplica por 100 en vez de por 10: 42 g'], ['0,07 g', 'da los moles de los 100 mL sin pasarlos a gramos: 0,07 g'], ['2,1 g', 'cuenta dos H⁺ por cada CH₃COOH: 2,1 g']], 'C'),
     E3('A mitad de camino', 'A 25 mL de HCl de 0,1 mol/L se le agregan 15 mL de NaOH de 0,1 mol/L. ¿Cuál es el pH?', [D6.n, D6.tot, D6.ph, 'log 2,5 = 0,40', D6.prod],
       [['Hay 0,0025 mol de H⁺ y 0,0015 mol de OH⁻: sobran 0,001 mol de H⁺ en 0,04 L.', '[H⁺] = 0,001 / 0,04 = 0,025 mol/L'], ['0,025 es 2,5 × 10⁻².', 'pH = 2 − 0,40 = 1,60']], '1,60',
       [['7', 'cree que toda mezcla de ácido y base queda neutra: 7'], ['1,40', 'divide solo entre los 25 mL del ácido: 1,40'], ['3', 'no divide entre el volumen: 3'], ['12,40', 'da el pOH: 12,40']], 'E'),

@@ -143,3 +143,38 @@ test('el «Vale si» empieza por lo que tiene que cumplirse; las partículas no 
   const lupas = JSON.stringify(def.ideas.map(i => [i.juega.dibujo(Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio !== undefined ? c.inicio : c.opciones[0].valor]))), i.regla.dibujo]));
   assert.ok(!/"atomos":\{[^}]*"color"/.test(lupas));
 });
+
+// Auditoría (10 dic): en las lupas, las partículas se encimaban (HCl 0,2 mol/L tenía 80 partículas para 65 casillas; el
+// HClO₂ medía 30 de ancho en casillas de 24) y la lupa doble pisaba su cuenta en un renglón. Se rehace aparte la cuadrícula
+// de nucleo/kit/piezas/quim-particulas.js: caben todas, la especie más ancha no pasa de la casilla y cada renglón de la
+// cuenta cabe en su caja (unos 9 px por carácter).
+test('lupas: cada partícula tiene su casilla, ninguna es más ancha que la casilla y la cuenta cabe', () => {
+  const figs = [];
+  const juntar = (f, donde) => { if (f && f.pieza === 'quim-particulas') figs.push([f.datos, donde]); };
+  for (const idea of def.ideas) {
+    const j = idea.juega;
+    if (typeof j.dibujo === 'function') {
+      const opc = (j.controles || []).map(c => c.opciones ? c.opciones.map(o => o.valor) : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => c.min + k * c.paso));
+      const combos = opc.reduce((acc, vals, k) => acc.flatMap(a => vals.map(v => Object.assign({}, a, { [j.controles[k].id]: v }))), [{}]);
+      for (const v of combos) juntar(j.dibujo(v), `${idea.id} juega ${JSON.stringify(v)}`);
+    }
+    for (const m of ['predice', 'regla']) for (const k of ['dibujo', 'revelar']) if (idea[m] && idea[m][k] && typeof idea[m][k] !== 'function') juntar(idea[m][k], `${idea.id} ${m}.${k}`);
+    if (idea.mira && idea.mira.pieza === 'quim-particulas') figs.push([idea.mira.datos, `${idea.id} mira`]);
+  }
+  assert.ok(figs.length > 20, `${figs.length} lupas`);
+  for (const [d, donde] of figs) {
+    const n = d.cajas.length, ancho = (320 - 16 - 12 * (n - 1)) / n, alto = d.alto || 150, s = d.separacion || 22;
+    const ancho1 = e => { const xs = (d.especies[e] || [[e, 0, 0]]).map(([sim, dx]) => [dx, (d.atomos[sim] || { r: 6 }).r]); return Math.max(...xs.map(([x, r]) => x + r)) - Math.min(...xs.map(([x, r]) => x - r)); };
+    for (const c of d.cajas) {
+      const nivel = c.nivel === undefined ? 0.8 : c.nivel, h = (alto - 8) * nivel - 8, celdas = Math.floor((ancho - 12) / s) * Math.floor(h / s);
+      const total = c.particulas.reduce((a, p) => a + (p.n === undefined ? 1 : p.n), 0);
+      assert.ok(total <= celdas, `${donde}: ${total} partículas para ${celdas} casillas`);
+      for (const p of c.particulas) if (p.n) assert.ok(ancho1(p.e) <= s - 3, `${donde}: ${p.e} mide ${ancho1(p.e)} en casillas de ${s}`);
+      const porFila = d.cuentaPorFila || Infinity, cuenta = (c.cuenta || []).map(x => x.texto);
+      for (let k = 0; k < cuenta.length; k += Math.min(porFila, cuenta.length)) {
+        const largo = cuenta.slice(k, k + porFila).reduce((a, t) => a + 9 * t.length + 24, 0);
+        assert.ok(largo <= ancho + 8, `${donde}: la cuenta «${cuenta.slice(k, k + porFila).join(' ')}» no cabe en ${Math.round(ancho)}`);
+      }
+    }
+  }
+});

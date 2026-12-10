@@ -114,7 +114,8 @@
   const D = (t, desde) => ({ t, papel: 'dato', desde });
   const V = (t, desde) => ({ t, papel: 'factor', desde });
   const S = (t, desde) => ({ t, papel: 'seguro', desde });
-  const it = (icono, titulo, lineas, o = {}) => Object.assign({ icono, titulo, lineas }, o);
+  const TONO = { Zumo: 0.5, Agua: 0.06, 'Oro puro': 0.45, Cobre: 0.04 };   // lo puro oscuro, el agua y el cobre claros
+  const it = (icono, titulo, lineas, o = {}) => Object.assign({ icono, titulo, lineas }, TONO[titulo] !== undefined ? { tono: TONO[titulo] } : {}, o);
   const fila = (items, signos) => ({ escena: 'recipientes', items, signos });
   const sacos = (items, signos, o = {}) => fig(Object.assign(fila(items, signos), o.nota ? { nota: o.nota } : {}), o.estado);
   // Datos que se repiten (una línea cada uno; docs/teoria.md, punto 13 del contrato).
@@ -271,7 +272,7 @@
       ],
     },
     regla: {
-      texto: 'El precio medio de una mezcla, Pm, es lo que cuesta cada unidad de ella: el costo total entre la cantidad total. Cada ingrediente cuesta su cantidad por su precio. Por eso el precio medio queda entre los precios de los ingredientes, y más cerca del que pone más cantidad.',
+      texto: 'El precio medio de una mezcla, Pm, es lo que cuesta cada unidad de ella: el costo total entre la cantidad total. Cada ingrediente cuesta su cantidad (C₁, C₂) por su precio por unidad (P₁, P₂). Por eso el precio medio queda entre los precios de los ingredientes, y más cerca del que pone más cantidad.',
       ecuacion: [PM, ' = ', fr([C1, ' × ', P1, ' + ', C2, ' × ', P2], [C1, ' + ', C2]), SEP, fr([O('5'), ' × ', I('24'), ' + ', O('3'), ' × ', I('40')], [O('5'), ' + ', O('3')]), ' = 30'],
       condicion: 'los precios son por la misma unidad (todos por kilo o todos por litro) y nada se pierde al mezclar; si algo se pierde, el costo se reparte entre lo que queda.',
       voz: 'Soles entre kilos: ese es el precio medio.',
@@ -503,7 +504,7 @@
   const D_100 = 'La parte pura sola está al 100 %.';
   const D_EVAP = 'Al hervir se evapora agua; lo disuelto se queda en la olla.';
   // Las tres jarras son del mismo tamaño (caben 16 L) y el líquido sube con los litros: el agua con 0 L va vacía.
-  const jarraFig = (z, a) => fig({ escenas: [fila([it('jarra', 'Zumo', [lt(z)], { nivel: z / 16 }), it('jarra', 'Agua', [lt(a)], { nivel: a / 16 }), it('jarra', 'Refresco', [D(lt(z + a)), V(pct(z / (z + a) * 100))], { nivel: (z + a) / 16 })], ['+', '=']),
+  const jarraFig = (z, a) => fig({ escenas: [fila([it('jarra', 'Zumo', [lt(z)], { nivel: z / 16, tono: 0.5 }), it('jarra', 'Agua', [lt(a)], { nivel: a / 16, tono: 0.06 }), it('jarra', 'Refresco', [D(lt(z + a)), V(pct(z / (z + a) * 100))], { nivel: (z + a) / 16, tono: 0.06 + 0.44 * z / (z + a) })], ['+', '=']),
     { escena: 'tiras', max: 16, tiras: [{ rotulo: 'Litros de zumo dentro del refresco', total: z + a, puro: z, texto: `${f0(z)} de ${f0(z + a)}` }] }] });
   const CTX_C = {
     refresco: { que: 'refresco de maracuyá', puro: 'zumo', u: 'L' },
@@ -878,7 +879,7 @@
       errores: { '20 %': (30 + 10) / 2, '30 %': 6 / 20 * 100, '60 %': 50 + 10, '22,5 %': 9 / 40 * 100 },
       solucion: [{ texto: 'Se sigue el zumo: 6 L de la primera jarra, nada del agua y 3 L de la segunda.', ecuacion: [I('0,50'), ' × ', O('12'), ' + ', I('0,10'), ' × ', O('30'), ' = 6 + 3 = 9'] },
         { texto: 'El total suma todo lo que entró, también el agua.', ecuacion: [O('12'), ' + ', O('8'), ' + ', O('30'), ' = ', O('50'), SEP, fr('9', O('50')), ' × 100 = ', F('18 %')] }],
-      explica: '**A** promedia el 30 % de la primera mezcla con el 10 %: 20; **B** se queda en la primera mezcla, 6 de 20; **C** suma 50 + 10, y **D** olvida los 8 L de agua en el total: 9 de 40 es 22,5 %.',
+      explica: '**B** se queda en la primera mezcla: 6 L de zumo en 20 L, el 30 %; **A** promedia ese 30 % con el 10 %: 20; **C** suma 50 + 10, y **D** olvida los 8 L de agua en el total: 9 de 40 es 22,5 %.',
       respuesta: [{ negrita: 'E' }, ', ', F('18 %')] }),
     ejemplo({ nivel: 3, titulo: 'El jugo de caña se espesa', caso: 'evx|50|16|40',
       enunciado: 'Una paila con 50 kg de jugo de caña al 16 % de azúcar hierve hasta quedar al 40 %. Solo se evapora agua. ¿Cuántos kilos de agua se evaporaron?',
@@ -1181,7 +1182,7 @@
     ejemplo({ nivel: 2, titulo: 'El aspa con agua', caso: 't|30|0|60|40',
       enunciado: 'Se quiere 30 L de refresco al 40 % de zumo mezclando un concentrado al 60 % con agua. ¿Cuántos litros de agua van?',
       datos: [D_ASPA, D_AGUA],
-      figura: fig(aspaFig('0 %', '60 %', '40 %', { cab: 'zumo', da: D('60 − 40 = 20'), db: D('40 − 0 = 40'), pie: '30 L en total' })),
+      figura: fig(Object.assign(aspaFig('agua 0 %', '60 %', '40 %', { cab: 'zumo', da: D('60 − 40 = 20'), db: D('40 − 0 = 40'), pie: '30 L de refresco en total' }), { nota: ['abajo, el concentrado al 60 %'] })),
       solucion: [{ texto: 'El agua entra al aspa con 0 %. Salen 20 partes de agua y 40 de concentrado: 1 y 2.', ecuacion: [fr('agua', 'concentrado'), ' = ', fr([I('60'), ' − 40'], ['40 − ', I('0')]), ' = ', fr('1', '2')] },
         { texto: 'El agua es 1 de cada 3 partes.', ecuacion: [fr('1', '3'), ' × ', O('30'), ' = ', F('10')] }],
       respuesta: [F('10 L de agua')] }),
@@ -1310,7 +1311,7 @@
       tarjetas: [
         { titulo: 'El bidón del quiosco', texto: 'En el quiosco hay un bidón con refresco ya preparado. Antes de servir se remueve, para que el zumo quede repartido por igual: así cada vaso sale con el mismo sabor.' },
         { titulo: 'Sacar y completar', texto: 'Sacar refresco y echar agua son dos acciones distintas. Al sacar, baja lo que hay en el bidón. Al completar con agua, el bidón vuelve a estar lleno, pero el agua no trae zumo.',
-          pieza: PZ, dibujo: fig(fila([it('bidon', 'Bidón', [D('20 L')]), it('jarra', 'Lo que se saca', ['refresco'], { tam: 0.75 }), it('jarra', 'Lo que entra', ['agua'], { tam: 0.75 })], ['→', '←'])) },
+          pieza: PZ, dibujo: fig(fila([it('jarra', 'Lo que entra', ['agua'], { tam: 0.75, tono: 0.06 }), it('bidon', 'Bidón', [D('20 L')]), it('jarra', 'Lo que se saca', ['refresco'], { tam: 0.75 })], ['→', '→'])) },
         { titulo: 'Qué mirar al jugar', texto: 'Elige cuántos litros se sacan y se completan con agua. Mira en las tiras cuánto zumo había antes y cuánto queda después, aunque el bidón siga teniendo los mismos litros.' },
       ],
     },
@@ -1439,7 +1440,7 @@
     ejemplo({ nivel: 1, titulo: 'Sacar y completar una vez', caso: 'rr|1|10|40|2|2',
       enunciado: 'De 10 L de refresco al 40 % de zumo se sacan 2 L y se completa con agua. ¿Qué concentración queda?',
       datos: [D_HOMO, D_AGUA, D_CONC],
-      figura: fig({ escena: 'tiras', max: 10, tiras: [{ rotulo: 'Antes: 10 L al 40 %', total: 10, puro: 4, texto: '4 L de zumo' }, { rotulo: 'Se sacan 2 L y entra agua', total: 10, puro: 3.2, texto: '? %' }] }),
+      figura: fig({ escena: 'tiras', max: 10, tiras: [{ rotulo: 'Antes: 10 L al 40 %', total: 10, puro: 4, texto: '4 L de zumo' }], nota: ['Se sacan 2 L y entra agua: ¿a qué %?'] }),
       solucion: [{ texto: 'Quedan 8 de cada 10 partes del zumo, y el agua devuelve el total.', ecuacion: [I('40 %'), ' × ', fr('8', '10'), ' = ', F('32 %')] }],
       respuesta: [F('32 % de zumo')] }),
     ejemplo({ nivel: 1, titulo: 'La fracción que queda', caso: 'fr|30|6',
@@ -1466,9 +1467,9 @@
     ejemplo({ nivel: 2, titulo: 'Los litros de zumo', caso: 'rr|1|80|25|16|16',
       enunciado: 'De 80 L de limonada al 25 % de zumo se sacan 16 L y se completa con agua. ¿Cuántos litros de zumo quedan?',
       datos: [D_HOMO, D_AGUA, D_PURO],
-      figura: fig({ escena: 'tiras', max: 80, tiras: [{ rotulo: 'Antes: 80 L al 25 %', total: 80, puro: 20, texto: '20 L de zumo' }, { rotulo: 'Se sacan 16 L y entra agua', total: 80, puro: 16, texto: '? L' }] }),
+      figura: fig({ escena: 'tiras', max: 80, tiras: [{ rotulo: 'Antes: 80 L al 25 %', total: 80, puro: 20, texto: '20 L de zumo' }], nota: ['Se sacan 16 L y entra agua: ¿cuánto zumo?'] }),
       solucion: [{ texto: 'Al inicio hay 20 L de zumo.', ecuacion: [I('0,25'), ' × ', O('80'), ' = 20'] },
-        { texto: 'Salió la quinta parte de la limonada: quedan cuatro quintos del zumo.', ecuacion: ['20 × ', fr('64', '80'), ' = ', F('16')] }],
+        { texto: 'De los 80 L quedan 64 L: salió la quinta parte de la limonada, y quedan cuatro quintos del zumo.', ecuacion: [O('80'), ' − 16 = 64', SEP, '20 × ', fr('64', O('80')), ' = 20 × ', fr('4', '5'), ' = ', F('16')] }],
       respuesta: [F('16 L de zumo')] }),
     ejemplo({ nivel: 2, titulo: 'La concentración de antes', caso: 'inv|25|5|24',
       enunciado: 'De un bidón de 25 L de refresco se sacaron 5 L y se completó con agua. Quedó al 24 % de zumo. ¿A qué concentración estaba antes?',
@@ -1542,7 +1543,7 @@
   const pv = sb('P', 'v');
   const puestoFig = (c2, g) => { const pm = (VC * VA + c2 * VB) / (VC + c2); return sacos([
     it('saco', 'Pasas', [D(kg(VC)), V(`${sol(VA)} el kilo`)]), it('saco', 'Castañas', [D(kg(c2)), V(`${sol(VB)} el kilo`)], { tam: 0.62 + 0.035 * c2 }),
-    it('saco', 'Mezcla', [`costo ${sol(pm)}`, V(`+ ${pct(g)}`), `venta ${sol(pm * (1 + g / 100))}`])], ['+', '=']); };
+    it('saco', 'Mezcla', [`costo ${sol(pm)}`, `+ ${pct(g)}`, `venta ${sol(pm * (1 + g / 100))}`])], ['+', '=']); };
   const GS = [10, 20, 25, 30, 40, 50];
   function casoGan(r, ids, idea = 'venta') {
     for (let i = 0; i < 1500; i++) {
@@ -1638,7 +1639,7 @@
       tarjetas: [
         { titulo: 'El costo de la mezcla', texto: 'Quien vende una mezcla primero necesita saber cuánto le costó cada kilo. Ese costo es el precio medio que ya conoces: todo lo que pagó entre todos los kilos.' },
         { titulo: 'La ganancia', texto: 'Para ganar, vende cada kilo a más de lo que le costó. La ganancia se suele decir como un porcentaje del costo: ganar el 10 % es cobrar el costo más su décima parte.',
-          pieza: PZ, dibujo: sacos([it('saco', 'Mezcla', ['costo S/ 20', V('+ 10 %'), 'venta S/ 22'])]) },
+          pieza: PZ, dibujo: sacos([it('saco', 'Mezcla', ['costo S/ 20', '+ 10 %', 'venta S/ 22'])]) },
         { titulo: 'Qué mirar al jugar', texto: 'Cambia los kilos de castañas y el porcentaje de ganancia. Mira la lectura: primero el costo de cada kilo de la mezcla, y después el precio de venta que sale de ese costo.' },
       ],
     },
@@ -1655,14 +1656,14 @@
       leyenda: [
         { s: O('kg'), t: 'los kilos de cada saco' },
         { s: I('S/ … el kilo'), t: 'el precio de cada ingrediente' },
-        { s: I('+ %'), t: 'la ganancia, como porcentaje del costo' },
+        { s: '+ %', t: 'la ganancia, como porcentaje del costo (en tinta)' },
       ],
       controles: [
         { id: 'C2', etiqueta: 'Kilos de castañas', color: 'c-o', min: 0, max: 10, paso: 1, inicio: 2, unidad: 'kg', decimales: 0 },
-        { id: 'G', etiqueta: 'Ganancia (% del costo)', color: 'c-i', min: 0, max: 50, paso: 5, inicio: 10, unidad: '%', decimales: 0 },
+        { id: 'G', etiqueta: 'Ganancia (% del costo)', min: 0, max: 50, paso: 5, inicio: 10, unidad: '%', decimales: 0 },
       ],
       dibujo: v => puestoFig(v.C2, v.G),
-      lectura: v => { const pm = (VC * VA + v.C2 * VB) / (VC + v.C2); return [`costo ${sol(pm)} + `, I(pct(v.G)), ` → venta ${sol(pm * (1 + v.G / 100))}`]; },
+      lectura: v => { const pm = (VC * VA + v.C2 * VB) / (VC + v.C2); return [`costo ${sol(pm)} + `, pct(v.G), ` → venta ${sol(pm * (1 + v.G / 100))}`]; },
       minimo: 3,
     },
     predice: {
@@ -1675,8 +1676,8 @@
         { id: 'prom', texto: 'S/ 5', error: 'AR15', siFuera: 'El agua vale S/ 0, bien visto, pero promediar 10 y 0 da 5: eso valdría con tanta agua como zumo. Hay 12 L de zumo y solo 3 L de agua.' },
         { id: 'prop', texto: 'S/ 7,50', error: 'MZ-PROP', siFuera: 'El agua es la cuarta parte del zumo, bien, pero bajar el precio en una cuarta parte da 7,50: los soles se reparten entre los litros de ahora.' },
       ],
-      dibujo: fig(fila([it('jarra', 'Zumo', [D('12 L'), V('S/ 10 el litro')]), it('jarra', 'Agua', [D('3 L'), 'no cuesta'], { tam: 0.7 }), it('bidon', 'Refresco', ['15 L', '? el litro'])], ['+', '='])),
-      revelar: fig({ escenas: [fila([it('jarra', 'Zumo', [D('12 L'), V('S/ 10 el litro')]), it('jarra', 'Agua', [D('3 L'), 'no cuesta'], { tam: 0.7 }), it('bidon', 'Refresco', ['15 L', S('S/ 8 el litro')])], ['+', '='])], nota: [S('S/ 120 entre 15 L')] }),
+      dibujo: fig(fila([it('jarra', 'Zumo', [D('12 L'), V('S/ 10 el litro')], { tono: 0.5 }), it('jarra', 'Agua', [D('3 L'), 'no cuesta'], { tam: 0.7, tono: 0.06 }), it('bidon', 'Refresco', ['15 L', '? el litro'])], ['+', '='])),
+      revelar: fig({ escenas: [fila([it('jarra', 'Zumo', [D('12 L'), V('S/ 10 el litro')], { tono: 0.5 }), it('jarra', 'Agua', [D('3 L'), 'no cuesta'], { tam: 0.7, tono: 0.06 }), it('bidon', 'Refresco', ['15 L', S('S/ 8 el litro')])], ['+', '='])], nota: [S('S/ 120 entre 15 L')] }),
       coincide: 'Coincide: se pagaron S/ 120 y hay 15 L para vender.',
       noCoincide: 'Revisemos: ¿cuántos soles se pagaron en total, y cuántos litros hay ahora para vender?',
     },
@@ -1695,7 +1696,7 @@
     },
     regla: {
       texto: 'Para vender una mezcla, el costo de cada unidad es su precio medio: todo lo que se pagó entre todo lo que se vende. Lo que no cuesta, como el agua, suma cantidad y no soles; lo que se malogra quita cantidad y no soles. La ganancia se toma de ese costo, salvo que digan «de la venta».',
-      ecuacion: [pv, ' = ', PM, ' × (1 + ', fr(I('p'), '100'), ')', SEP, '30 = 24 × (1 + ', fr(I('25'), '100'), ')'],
+      ecuacion: [pv, ' = ', PM, ' × (1 + ', fr('p', '100'), ')', SEP, '30 = 24 × (1 + ', fr('25', '100'), ')'],
       condicion: 'la ganancia es un porcentaje del costo; si es un porcentaje de la venta, el precio de venta es el costo dividido entre (1 − p/100).',
       voz: 'Lo pagado, entre lo que de verdad vendes.',
       dibujo: puestoFig(4, 25),
@@ -1733,7 +1734,7 @@
             pasos: [
               { tipo: 'pide', texto: `Piden el precio de venta de cada ${q.cx.u}, con la ganancia incluida.` },
               { tipo: 'datos', texto: `Se pagaron ${sol(q.pago)} por ${q.T} ${agua ? 'L' : 'kg'}. Para vender hay ${q.N} ${agua ? 'L, porque el agua suma litros' : 'kg, porque lo malogrado no se vende'}.` },
-              { tipo: 'regla', texto: 'El costo de cada unidad es todo lo pagado entre lo que de verdad se vende. La ganancia se suma a ese costo.', ecuacion: [pv, ' = costo × (1 + ', fr(I('p'), '100'), ')'] },
+              { tipo: 'regla', texto: 'El costo de cada unidad es todo lo pagado entre lo que de verdad se vende. La ganancia se suma a ese costo.', ecuacion: [pv, ' = costo × (1 + ', fr('p', '100'), ')'] },
               { tipo: 'cuentas', texto: `Primero el costo de cada ${q.cx.u} que se vende; después se multiplica por ${f2(1 + q.g / 100)}.`, ecuacion: ecAM(q) },
               { tipo: 'sentido', texto: `Comprueba: ${q.N} ${agua ? 'L' : 'kg'} a ${sol(q.pv)} dan ${sol(q.N * q.pv)}, y eso es lo pagado, ${sol(q.pago)}, más su ${pct(q.g)}.` },
             ],
@@ -1748,7 +1749,7 @@
               pasos: [
                 { tipo: 'pide', texto: 'Piden los litros de agua que se agregan al zumo.' },
                 { tipo: 'datos', texto: `El zumo costó ${sol(q.pago)} en total. El precio de venta, ${sol(q.v)}, ya lleva la ganancia del ${pct(q.g)}.` },
-                { tipo: 'regla', texto: 'Si el precio de venta es el costo por (1 + p/100), el costo es el precio de venta dividido entre ese número. Y el costo por litro es lo pagado entre los litros que se venden.', ecuacion: ['costo = ', pv, ' ÷ (1 + ', fr(I('p'), '100'), ')'] },
+                { tipo: 'regla', texto: 'Si el precio de venta es el costo por (1 + p/100), el costo es el precio de venta dividido entre ese número. Y el costo por litro es lo pagado entre los litros que se venden.', ecuacion: ['costo = ', pv, ' ÷ (1 + ', fr('p', '100'), ')'] },
                 { tipo: 'cuentas', texto: `Cada litro debe costar ${sol(q.cu)}. Lo pagado entre ese costo da los litros que debe haber; lo que pasa de ${q.T} L es agua.`, ecuacion: ecAX(q) },
                 { tipo: 'sentido', texto: `Comprueba: ${f0(q.N)} L a ${sol(q.cu)} cuestan ${sol(q.pago)}, y ${sol(q.cu)} más su ${pct(q.g)} da ${sol(q.v)}.` },
               ],
@@ -1761,7 +1762,7 @@
             pasos: [
               { tipo: 'pide', texto: 'Piden el precio de venta del kilo. Ojo con la base: la ganancia es un porcentaje de la venta.' },
               { tipo: 'datos', texto: `Los dos sacos cuestan ${sol(q.costo)} y pesan ${q.T} kg: el costo es ${sol(q.pm)} el kilo.` },
-              { tipo: 'regla', texto: `Si la ganancia es el ${pct(q.g)} de la venta, el costo es el otro ${pct(100 - q.g)} de la venta. La venta sale de dividir el costo entre esa fracción.`, ecuacion: [pv, ' = costo ÷ (1 − ', fr(I('p'), '100'), ')'] },
+              { tipo: 'regla', texto: `Si la ganancia es el ${pct(q.g)} de la venta, el costo es el otro ${pct(100 - q.g)} de la venta. La venta sale de dividir el costo entre esa fracción.`, ecuacion: [pv, ' = costo ÷ (1 − ', fr('p', '100'), ')'] },
               { tipo: 'cuentas', texto: `Se divide el costo entre ${f2(1 - q.g / 100)}.`, ecuacion: [`${solT(q.pm)} ÷ ${f2(1 - q.g / 100)} = `, F(sol(q.pvV))] },
               { tipo: 'sentido', texto: `Comprueba: la ganancia es ${sol(q.pvV - q.pm)} por kilo, y eso es el ${pct(q.g)} de ${sol(q.pvV)}. Sobre el costo habría salido menos: ${sol(q.pv)}.` },
             ],
@@ -1774,7 +1775,7 @@
           pasos: [
             { tipo: 'pide', texto: 'Piden el precio de venta del kilo de mezcla, con la ganancia incluida.' },
             { tipo: 'datos', texto: `Hay ${q.c1} kg de ${sol(q.p1)} y ${q.c2} kg de ${sol(q.p2)}. La ganancia es el ${pct(q.g)} del costo.` },
-            { tipo: 'regla', texto: 'El costo de cada kilo es el precio medio de la mezcla. El precio de venta es ese costo más su ganancia.', ecuacion: [pv, ' = ', PM, ' × (1 + ', fr(I('p'), '100'), ')'] },
+            { tipo: 'regla', texto: 'El costo de cada kilo es el precio medio de la mezcla. El precio de venta es ese costo más su ganancia.', ecuacion: [pv, ' = ', PM, ' × (1 + ', fr('p', '100'), ')'] },
             { tipo: 'cuentas', texto: `Primero el precio medio; después se multiplica por ${f2(1 + q.g / 100)}.`, ecuacion: ecGan(q) },
             { tipo: 'sentido', texto: `Gana ${sol(q.pv - q.pm)} por kilo, que es el ${pct(q.g)} de ${sol(q.pm)}. El precio de venta queda por encima del costo, como debe ser.` },
           ],
@@ -1786,7 +1787,7 @@
     // venta, o los litros de agua para ganar tanto (San Marcos 2023-II y 2024-II: nivel examen).
     ahoraTu: {
       pieza: PZ,
-      voz: 'Primero: ¿cuánto te costó cada kilo?',
+      voz: 'Primero: ¿cuánto te costó cada kilo o cada litro que vendes?',
       generar(s) {
         const r = azar(s), tipo = tipoDe(s);
         if (tipo === 1) {
@@ -1820,7 +1821,7 @@
     ejemplo({ nivel: 1, titulo: 'Costo más ganancia', caso: 'v|16|25',
       enunciado: 'Una mezcla de café le sale a un tostador a S/ 16 el kilo. Quiere ganar el 25 % del costo. ¿A cuánto vende el kilo?',
       datos: [D_GAN],
-      solucion: [{ texto: 'Ganar el 25 % del costo es cobrar el costo y su cuarta parte más.', ecuacion: ['16 × (1 + ', fr(I('25'), '100'), ') = 16 × 1,25 = ', F('20')] }],
+      solucion: [{ texto: 'Ganar el 25 % del costo es cobrar el costo y su cuarta parte más.', ecuacion: ['16 × (1 + ', fr('25', '100'), ') = 16 × 1,25 = ', F('20')] }],
       respuesta: [F('S/ 20 el kilo')] }),
     ejemplo({ nivel: 1, titulo: 'Qué porcentaje gana', caso: 'pg|12|15',
       enunciado: 'Una mezcla de arroz sale a S/ 12 el kilo y se vende a S/ 15. ¿Qué porcentaje del costo es la ganancia?',
@@ -1858,7 +1859,7 @@
     ejemplo({ nivel: 2, titulo: 'Merma y ganancia', caso: 'am|merma|50|4.5|5',
       enunciado: 'Un mayorista compra 50 kg de papa a S/ 4,50 el kilo. Se le pierden 5 kg. Quiere ganar el 20 % del costo. ¿A cuánto vende el kilo?',
       datos: [D_COSTOU, D_GAN],
-      solucion: [{ texto: 'Pagó S/ 225 y vende 45 kg: cada kilo que vende le costó S/ 5.', ecuacion: [fr([O('50'), ' × ', I('4,50')], [O('45')]), ' = 5'] },
+      solucion: [{ texto: 'Los 5 kg que se pierden son la merma: pagó S/ 225 y solo vende 45 kg. Cada kilo que vende le costó S/ 5.', ecuacion: [fr([O('50'), ' × ', I('4,50')], [O('45')]), ' = 5'] },
         { texto: 'A ese costo se le suma su 20 %.', ecuacion: ['5 × 1,20 = ', F('6')] }],
       respuesta: [F('S/ 6 el kilo')] }),
     ejemplo({ nivel: 2, titulo: 'Ganancia sobre la venta', caso: 'gv|12|20',
@@ -1933,7 +1934,7 @@
   const D_CU = 'El cobre no tiene oro: entra con ley 0 (0 quilates).';
   const D_FUND = 'Al fundir se suman los pesos de metal fino y se suman los pesos totales.';
   const qt = v => `${f2(v)} ${Math.abs(v - 1) < 1e-9 ? 'quilate' : 'quilates'}`;
-  const joyaFig = (oro, cu) => fig(fila([it('lingote', 'Oro puro', [gr(oro)], { tam: 0.6 + 0.01 * oro }), it('lingote', 'Cobre', [gr(cu)], { tam: 0.6 + 0.01 * cu }), it('anillo', 'Aleación', [D(gr(oro + cu)), V(qt(24 * oro / (oro + cu)))])], ['+', '=']));
+  const joyaFig = (oro, cu) => fig(fila([it('lingote', 'Oro puro', [gr(oro)], { tam: 0.6 + 0.01 * oro, tono: 0.45 }), it('lingote', 'Cobre', [gr(cu)], { tam: 0.6 + 0.01 * cu, tono: 0.04 }), it('anillo', 'Aleación', [D(gr(oro + cu)), V(qt(24 * oro / (oro + cu)))])], ['+', '=']));
   const KS = [10, 12, 14, 15, 16, 18, 20, 21, 22], WS = [4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 36, 40, 48];
   function casoConv(r, modo, idea = 'quilates') {
     for (let i = 0; i < 800; i++) {
@@ -2007,7 +2008,7 @@
   }
   const ecAgr = q => (q.modo === 'cobre'
     ? [fr(I(q.K1), '24'), ' × ', O(q.W), ` = ${f2(q.W * q.K1 / 24)}`, SEP, `${f2(q.W * q.K1 / 24)} ÷ `, fr(I(q.K2), '24'), ` = ${f0(q.Tf)}`, SEP, `${f0(q.Tf)} − `, O(q.W), ' = ', F(gr(q.x))]
-    : [fr(O(q.W), 'x'), ' = ', fr([`24 − ${q.K2}`], [`${q.K2} − `, I(q.K1)]), ' = ', fr(24 - q.K2, q.d), SEP, 'x = ', O(q.W), ` × ${q.d} ÷ ${24 - q.K2} = `, F(gr(q.x))]);
+    : [fr(O(q.W), C2), ' = ', fr([`24 − ${q.K2}`], [`${q.K2} − `, I(q.K1)]), ' = ', fr(24 - q.K2, q.d), SEP, C2, ' = ', O(q.W), ` × ${q.d} ÷ ${24 - q.K2} = `, F(gr(q.x))]);
   const solAgr = q => ({ texto: q.modo === 'cobre' ? `El oro puro no cambia. Debe ser ${q.K2} partes de cada 24 del peso nuevo: ese peso menos lo que había es el cobre.`
     : `El oro puro entra con 24 quilates. En el aspa, lo que le falta a la pieza, ${q.d}, lo pone lo que le sobra al oro puro, ${24 - q.K2}.`, ecuacion: ecAgr(q) });
 
@@ -2023,7 +2024,7 @@
       tarjetas: [
         { titulo: 'El oro puro es blando', texto: 'Un anillo de oro puro se raya y se dobla con facilidad. Por eso los joyeros funden el oro con otro metal más duro, como el cobre. Una mezcla de metales fundidos se llama aleación.' },
         { titulo: 'Metal fino', texto: 'En una aleación, al oro o a la plata que interesa se le llama metal fino. La pieza entera pesa más que su metal fino, porque también lleva el otro metal.',
-          pieza: PZ, dibujo: fig(fila([it('lingote', 'Oro puro', ['metal fino']), it('lingote', 'Cobre', ['el otro metal'], { tam: 0.8 }), it('anillo', 'Aleación', ['la pieza entera'])], ['+', '='])) },
+          pieza: PZ, dibujo: fig(fila([it('lingote', 'Oro puro', ['metal fino'], { tono: 0.45 }), it('lingote', 'Cobre', ['el otro metal'], { tam: 0.8, tono: 0.04 }), it('anillo', 'Aleación', ['la pieza entera'])], ['+', '='])) },
         { titulo: 'Qué mirar al jugar', texto: 'Elige cuántos gramos de oro puro y de cobre se funden. La lectura dice qué fracción de la pieza es oro y cuántos quilates son. Fíjate qué pasa con los quilates cuando solo agregas cobre.' },
       ],
     },
@@ -2191,7 +2192,7 @@
     ejemplo({ nivel: 1, titulo: 'El oro de una cadena', caso: 'cv|gramos|12|14',
       enunciado: 'Una cadena de oro de 14 quilates pesa 12 g. ¿Cuántos gramos de oro puro tiene?',
       datos: [D_LEY, D_K],
-      figura: fig(fila([it('anillo', 'Cadena', [D('12 g'), V('14 quilates'), '? g de oro puro'])])),
+      figura: fig(fila([it('cadena', 'Cadena', [D('12 g'), V('14 quilates'), '? g de oro puro'])])),
       solucion: [{ texto: 'De cada 24 partes de la cadena, 14 son oro.', ecuacion: [fr(I('14'), '24'), ' × ', O('12'), ' = ', F('7')] }],
       respuesta: [F('7 g de oro puro')] }),
     ejemplo({ nivel: 1, titulo: 'Plata de ley 0,925', caso: 'pl|40|0.925',
@@ -2267,8 +2268,8 @@
       datos: [D_K, D_ASPA, D_FUND],
       alternativas: ['5 g', '50 g', '20 g', '6,67 g', '17,5 g'], correcta: '20 g',
       errores: { '5 g': 30 * 4 / 24, '50 g': 30 + 20, '6,67 g': 30 * 4 / 18, '17,5 g': 30 * 14 / 24 },
-      solucion: [{ texto: 'El oro puro entra con 24 quilates. A la pieza le faltan 4 quilates para la meta y al oro puro le sobran 6.', ecuacion: [fr(O('30'), 'x'), ' = ', fr('24 − 18', ['18 − ', I('14')]), ' = ', fr('6', '4')] },
-        { texto: 'Van 4 partes de oro puro por cada 6 de la pieza.', ecuacion: ['x = ', O('30'), ' × 4 ÷ 6 = ', F('20')] }],
+      solucion: [{ texto: 'El oro puro entra con 24 quilates. A la pieza le faltan 4 quilates para la meta y al oro puro le sobran 6.', ecuacion: [fr(O('30'), C2), ' = ', fr('24 − 18', ['18 − ', I('14')]), ' = ', fr('6', '4')] },
+        { texto: 'Van 4 partes de oro puro por cada 6 de la pieza.', ecuacion: [C2, ' = ', O('30'), ' × 4 ÷ 6 = ', F('20')] }],
       explica: '**A** toma los 4 quilates que faltan como 4/24 de 30 g: 5; **B** da el peso final, 50 g; **D** divide los 4 quilates entre la meta: 30 × 4 ÷ 18 ≈ 6,67, y **E** da el oro puro que ya había, 17,5 g.',
       respuesta: [{ negrita: 'C' }, ', ', F('20 g')] }),
     ejemplo({ nivel: 3, titulo: 'El aspa con leyes', caso: 'asl|60|0.95|0.8|0.9',

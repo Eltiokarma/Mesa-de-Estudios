@@ -151,7 +151,7 @@ test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo q
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(t), t.slice(0, 200));
     assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b/i.test(t), (t.match(/.{40}(alcohol|licor|cerveza|pisco|vino|ron).{20}/i) || [t.slice(0, 100)])[0]);
     assert.ok(!/"c-[dh]"/.test(t), 'verde o carmín');
-    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
+    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|tono|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
     assert.ok(!/\b1 (quilates|kilos|litros|gramos|partes)\b/.test(t), (t.match(/.{30}\b1 (quilates|kilos|litros|gramos|partes).{10}/) || [''])[0]);
   }
 });
@@ -202,4 +202,35 @@ test('auditor M5: «En el mundo» de la idea 1 dice que la SBS publica compra y 
 test('auditor M6: «S/» va pegado a su número con espacio duro (en el celular se partía «S/» al final del renglón)', () => {
   const t = JSON.stringify(def.ideas.map(i => [i.lee, i.predice, i.mira, i.regla, i.mundo, i.ejemplos, i.juega.mision, [0, 1, 2, 3].map(s => [i.ahoraTu.generar(s), i.resuelve.generar(s)])]), (k, v) => (k === '_q' ? undefined : v));
   assert.ok(!/S\/ [\d?…]/.test(t), (t.match(/.{30}S\/ [\d?…].{10}/) || [''])[0]);
+});
+
+// Lector en frío, ronda 1 (10 dic, rutinas/frio/aritmetica.mezclas-y-aleaciones.md). Cada prueba fallaba antes.
+test('lector: lo puro y el agua (o el oro y el cobre) no son del mismo gris; el agua entra al bidón', () => {
+  const [z, a] = def.ideas[1].juega.dibujo({ Z: 2, A: 4 }).datos.escenas[0].items;
+  assert.ok(z.tono > a.tono + 0.2, 'zumo más oscuro que el agua');
+  const [oro, cu] = def.ideas[5].juega.dibujo({ ORO: 20, CU: 20 }).datos.items;
+  assert.ok(oro.tono > cu.tono + 0.2, 'oro más oscuro que el cobre');
+  const lee = def.ideas[3].lee.tarjetas[1].dibujo.datos;
+  assert.deepEqual(lee.signos, ['→', '→']); assert.equal(lee.items[0].titulo, 'Lo que entra'); assert.equal(lee.items[1].icono, 'bidon');
+});
+
+test('lector: la regla 1 presenta C y P; la ganancia no lleva el turquesa del precio; Luma no dice solo «kilo»', () => {
+  assert.match(def.ideas[0].regla.texto, /P₁/); assert.match(def.ideas[0].regla.texto, /C₁/);
+  const v = def.ideas[4];
+  assert.ok(!v.juega.controles.find(c => c.id === 'G').color, 'control de ganancia sin color');
+  assert.ok(!JSON.stringify(v.juega.lectura({ C2: 4, G: 25 })).includes('c-i'), 'lectura: la ganancia en tinta');
+  assert.ok(!/"c-i","t":"\+/.test(JSON.stringify(v.juega.dibujo({ C2: 4, G: 25 }))), 'figura: la ganancia en tinta');
+  assert.match(v.ahoraTu.voz, /litro/);
+});
+
+test('lector: tarjetas de ejemplos (tiras sin el resultado, 64 = 80 − 16, merma, cadena, C₂)', () => {
+  const ej = (id, t) => def.ideas.find(i => i.id === id).ejemplos.find(e => e.titulo === t);
+  for (const t of ['Sacar y completar una vez', 'Los litros de zumo']) assert.equal(ej('retirar-reponer', t).figura.datos.tiras.length, 1, t);
+  assert.match(plano(ej('retirar-reponer', 'Los litros de zumo').solucion), /80 − 16 = 64/);
+  assert.match(plano(ej('venta', 'Merma y ganancia').solucion), /merma/);
+  assert.equal(ej('quilates', 'El oro de una cadena').figura.datos.items[0].icono, 'cadena');
+  const q = def.ideas.find(i => i.id === 'quilates');
+  assert.ok(!/(^|[^a-z])x = /.test(plano(ej('quilates', 'Oro puro para subir a 18').solucion)));
+  for (let s = 0; s < 60; s++) assert.ok(!/\(x\)|x = /.test(plano(q.ahoraTu.generar(s).solucion) + plano(q.resuelve.generar(s).pasos)), `semilla ${s}`);
+  assert.match(JSON.stringify(ej('aspa', 'El aspa con agua').figura.datos), /agua 0/);
 });

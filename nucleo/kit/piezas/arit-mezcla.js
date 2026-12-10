@@ -9,8 +9,8 @@
  * Una figura apila una o más escenas: datos = { escenas: [escena, …], nota } o una sola escena en `escena` (con sus
  * campos al mismo nivel). Escenas:
  *   recipientes { items: [{ icono, titulo, lineas: [texto, …], tam, nivel, desde }], signos: ['+', '='] }: de uno a tres
- *                 recipientes en fila (saco, jarra, olla, bidon, lingote, anillo), cada uno con su título arriba y hasta
- *                 tres líneas debajo; entre uno y otro puede ir un signo. tam (0,6 a 1) achica el dibujo; nivel (0 a 1, solo la
+ *                 recipientes en fila (saco, jarra, olla, bidon, lingote, anillo, cadena), cada uno con su título arriba y hasta
+ *                 tres líneas debajo; entre uno y otro puede ir un signo. tam (0,6 a 1) achica el dibujo; tono (0 a 0,6) es lo oscuro del relleno; nivel (0 a 1, solo la
  *                 jarra) es la altura del líquido, y con 0 la jarra va vacía.
  *   tiras       { tiras: [{ rotulo, total, puro, texto, desde }], max }: tiras a la misma escala (el largo es la cantidad
  *                 total); la parte pura va rellena desde la izquierda. Es una cuenta, no una foto: en la mezcla real lo
@@ -64,7 +64,7 @@
     const c = 'currentColor', sw = n(1.3 * Math.max(0.8, Math.min(1.6, e)));
     const st = `stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"`;
     const P = pts => pts.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a)} ${Y(b)}`).join('');
-    const lleno = `fill="${c}" fill-opacity="0.12"`;
+    const op = o.tono === undefined ? 0.12 : Math.max(0, Math.min(0.6, +o.tono)), lleno = `fill="${c}" fill-opacity="${n(op)}"`;
     switch (nombre) {
       // Saco de yute: panza ancha, cuello amarrado y la boca abierta arriba, con una costura.
       case 'saco': return `<path d="${P([[-7, -1], [-9, -7], [-7, -13], [-3, -15.5], [3, -15.5], [7, -13], [9, -7], [7, -1]])}Z" ${lleno} ${st}/>`
@@ -77,23 +77,26 @@
         const nv = o.nivel === undefined ? null : Math.max(0, Math.min(1, +o.nivel || 0)), yl = nv === null ? -10.5 : -1.6 - 13.4 * nv;
         const xi = y => -5.5 - (-1 - y) / 14, xd = y => 5 - (-1 - y) / 16;
         return `<path d="${P([[-5.5, -1], [-6.5, -15], [-9, -18], [-4.5, -17], [4, -17], [5, -1]])}Z" fill="none" ${st}/>`
-        + (nv === 0 ? '' : `<path data-liquido="si" d="${P([[-5.6, -1.6], [xi(yl) - 0.1, yl], [xd(yl) - 0.1, yl], [4.9, -1.6]])}Z" fill="${c}" fill-opacity="0.2" stroke="none"/>`)
+        + (nv === 0 ? '' : `<path data-liquido="si" d="${P([[-5.6, -1.6], [xi(yl) - 0.1, yl], [xd(yl) - 0.1, yl], [4.9, -1.6]])}Z" fill="${c}" fill-opacity="${n(o.tono === undefined ? 0.2 : op)}" stroke="none"/>`)
         + `<path d="M${X(4.3)} ${Y(-14)}A${R(4.5)} ${R(4.5)} 0 0 1 ${X(4.7)} ${Y(-5)}" fill="none" ${st}/>`;
       }
       // Olla con tapa, perilla y dos asas.
       case 'olla': return `<rect x="${X(-8)}" y="${Y(-11)}" width="${R(16)}" height="${R(10)}" rx="${R(2)}" ${lleno} ${st}/>`
         + `<path d="${P([[-9, -12.5], [9, -12.5]])}${P([[-8, -8], [-10, -8]])}${P([[8, -8], [10, -8]])}" fill="none" ${st}/>`
         + `<circle cx="${X(0)}" cy="${Y(-14.6)}" r="${R(1.3)}" fill="${c}" ${st}/>`;
-      // Bidón de refresco con tapa y caño.
-      case 'bidon': return `<rect x="${X(-6.5)}" y="${Y(-16.5)}" width="${R(13)}" height="${R(13.5)}" rx="${R(2)}" ${lleno} ${st}/>`
-        + `<rect x="${X(-3)}" y="${Y(-19.5)}" width="${R(6)}" height="${R(3)}" rx="${R(0.8)}" fill="none" ${st}/>`
-        + `<path d="${P([[6.5, -6], [9.5, -6], [9.5, -3.5]])}${P([[-5.5, -3], [-5.5, -1]])}${P([[5.5, -3], [5.5, -1]])}" fill="none" ${st}/>`;
+      // Bidón de refresco: botellón con hombros, cuello con tapa y un caño abajo a la derecha (sin patas: antes parecía
+      // una maleta con ruedas, lector en frío del 10 dic).
+      case 'bidon': return `<path d="${P([[-6, -1], [-7.5, -3], [-7.5, -12], [-4.5, -15], [-2.2, -15.5], [-2.2, -17.5], [2.2, -17.5], [2.2, -15.5], [4.5, -15], [7.5, -12], [7.5, -3], [6, -1]])}Z" ${lleno} ${st}/>`
+        + `<rect x="${X(-3)}" y="${Y(-19.5)}" width="${R(6)}" height="${R(2)}" rx="${R(0.6)}" fill="${c}" fill-opacity="0.35" ${st}/>`
+        + `<path d="${P([[7.5, -5.5], [10, -5.5], [10, -3]])}" fill="none" ${st}/>`;
       // Lingote: barra con la cara de arriba a la vista.
       case 'lingote': return `<path d="${P([[-9.5, -1], [-7.5, -8], [7.5, -8], [9.5, -1]])}Z" ${lleno} ${st}/>`
-        + `<path d="${P([[-7.5, -8], [-5, -12.5], [5, -12.5], [7.5, -8]])}Z" fill="${c}" fill-opacity="0.28" ${st}/>`;
+        + `<path d="${P([[-7.5, -8], [-5, -12.5], [5, -12.5], [7.5, -8]])}Z" fill="${c}" fill-opacity="${n(Math.min(0.6, op + 0.16))}" ${st}/>`;
       // Anillo con su piedra.
       case 'anillo': return `<circle cx="${X(0)}" cy="${Y(-7.5)}" r="${R(6)}" fill="none" stroke="${c}" stroke-width="${n(2.6 * Math.max(0.8, Math.min(1.6, e)))}"/>`
         + `<path d="${P([[-2.8, -14.5], [0, -18.5], [2.8, -14.5], [0, -12.6]])}Z" fill="${c}" fill-opacity="0.3" ${st}/>`;
+      // Cadena: tres eslabones enlazados.
+      case 'cadena': return [-6, 0, 6].map((d, i) => `<ellipse cx="${X(d)}" cy="${Y(-9)}" rx="${R(i % 2 ? 2.2 : 4)}" ry="${R(i % 2 ? 4.5 : 2.6)}" fill="none" stroke="${c}" stroke-width="${n(2 * Math.max(0.8, Math.min(1.6, e)))}"/>`).join('');
       default: return `<circle cx="${X(0)}" cy="${Y(-10)}" r="${R(7)}" ${lleno} ${st}/>`;
     }
   }
@@ -109,7 +112,7 @@
       if (!ve(z, corte)) return;
       const x0 = M + cw * i, cx = x0 + cw / 2, lim = { min: x0 + 1, max: x0 + cw - 1 };
       if (z.titulo) s += rot(cx, y0 + 16, z.titulo, corte, Object.assign({ ancla: 'middle', peso: 700, tam: 14 }, lim));
-      s += icono(z.icono || 'saco', cx, base, { s: S * Math.max(0.6, Math.min(1, z.tam || 1)), nivel: z.nivel });
+      s += icono(z.icono || 'saco', cx, base, { s: S * Math.max(0.6, Math.min(1, z.tam || 1)), nivel: z.nivel, tono: z.tono });
       (z.lineas || []).forEach((l, j) => { s += rot(cx, base + 19 + 19 * j, l, corte, Object.assign({ ancla: 'middle', tam: 14 }, lim)); });
     });
     (d.signos || []).forEach((sg, i) => { if (i < k - 1 && sg) s += rot(M + cw * (i + 1), top + S / 2 + 7, sg, corte, { ancla: 'middle', peso: 700, tam: 18 }); });
@@ -150,7 +153,8 @@
       if (!ve(tr, corte)) return;
       const a = px(Math.min(tr.a, tr.b)), b = px(Math.max(tr.a, tr.b)), y = y0 + 84;
       s += `<path${CAJA} d="M${n(a + 1)} ${n(y - 5)}L${n(a + 1)} ${n(y)}L${n(b - 1)} ${n(y)}L${n(b - 1)} ${n(y - 5)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`;
-      s += rot((a + b) / 2, y + 19 + 19 * (i % 2), Object.assign({}, norm(tr.t), { desde: 0 }), corte, { ancla: 'middle', tam: 14 });
+      const cabe = trs.every(z => String(norm(z.t).t).length * 7.5 + 8 <= Math.abs(px(z.b) - px(z.a)));
+      s += rot((a + b) / 2, y + 19 + (cabe ? 0 : 19 * (i % 2)), Object.assign({}, norm(tr.t), { desde: 0 }), corte, { ancla: 'middle', tam: 14 });
     });
     return { alto: trs.length ? 84 + 19 * Math.min(2, trs.length) + 10 : 80, svg: obj('recta', s) };
   }
@@ -211,7 +215,7 @@
 
   // ---------- Texto alternativo ----------
   const tt = x => { const c = norm(x); return !c ? '' : String(c.t === undefined ? '' : c.t); };
-  const NOMBRE = { saco: 'un saco', jarra: 'una jarra', olla: 'una olla', bidon: 'un bidón', lingote: 'un lingote', anillo: 'un anillo' };
+  const NOMBRE = { saco: 'un saco', jarra: 'una jarra', olla: 'una olla', bidon: 'un bidón', lingote: 'un lingote', anillo: 'un anillo', cadena: 'una cadena' };
   function altEscena(x) {
     switch (x.escena) {
       case 'recipientes': return (x.items || []).map(z => `${NOMBRE[z.icono] || 'un recipiente'}${z.titulo ? ` (${tt(z.titulo)})` : ''}${(z.lineas || []).length ? `: ${(z.lineas || []).map(tt).join(', ')}` : ''}`).join('; ');
