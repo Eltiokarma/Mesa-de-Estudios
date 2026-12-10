@@ -61,13 +61,23 @@
   const usado = (idea, clave) => !!(CLAVES[idea] && CLAVES[idea].has(clave));
   const juntar = (idea, ejemplos, extra) => { CLAVES[idea] = new Set(extra.concat(ejemplos.map(e => e._caso).filter(Boolean))); };
   // Opciones de texto: la correcta y los errores con un texto distinto (hasta cuatro).
+  // Fuga de forma (auditoría, 10 dic): si los distractores caen casi todos a un lado de la correcta, la correcta queda
+  // siempre en el mismo puesto al ordenar las opciones («la tercera menor»). Con respuestas numéricas se elige, al azar
+  // entre lo posible y con un azar sembrado por el propio caso, cuántos distractores van por debajo de la correcta.
+  const valorDe = t => { const m = /^(Ninguna|−?\d+)/.exec(String(t)); return m ? (m[1] === 'Ninguna' ? 0 : +m[1].replace('−', '-')) : NaN; };
   function opcionesTexto(correcta, distractores, max = 4) {
-    const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }];
+    const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }], cand = [];
     for (const d of distractores) {
-      if (!d || d.texto === undefined || /NaN|undefined|Infinity/.test(d.texto) || vistos.has(d.texto) || ops.length >= max) continue;
-      vistos.add(d.texto); ops.push({ id: d.id, texto: d.texto, error: d.error, siFuera: d.siFuera });
+      if (!d || d.texto === undefined || /NaN|undefined|Infinity/.test(d.texto) || vistos.has(d.texto)) continue;
+      vistos.add(d.texto); cand.push({ id: d.id, texto: d.texto, error: d.error, siFuera: d.siFuera });
     }
-    return ops;
+    const vc = valorDe(correcta), m = Math.min(max - 1, cand.length);
+    if (Number.isNaN(vc) || cand.some(d => Number.isNaN(valorDe(d.texto)))) return ops.concat(cand.slice(0, m));
+    const r = azar([...cand.map(d => d.texto), correcta].join('|').split('').reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7));
+    const abajo = cand.filter(d => valorDe(d.texto) < vc), arriba = cand.filter(d => valorDe(d.texto) > vc);
+    const k = r.ent(Math.max(0, m - arriba.length), Math.min(abajo.length, m));
+    const toma = (xs, j) => { const l = xs.slice(); for (let i = l.length - 1; i > 0; i--) { const q = Math.floor(r() * (i + 1)); [l[i], l[q]] = [l[q], l[i]]; } return l.slice(0, j); };
+    return ops.concat(toma(abajo, k), toma(arriba, m - k));
   }
   function conOpciones(caso, opciones, min = 4) {
     let c, ops;
