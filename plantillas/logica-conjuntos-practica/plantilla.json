@@ -1,0 +1,23 @@
+{
+  "id": "logica-conjuntos-practica",
+  "titulo": "Lógica, conjuntos y juegos lógicos",
+  "formato": "predicciones",
+  "unidades": [
+    "algebra.logica-y-conjuntos"
+  ],
+  "temas": [
+    "Proposiciones y conectores",
+    "Tautología y equivalencias",
+    "Condición necesaria y suficiente",
+    "Conjuntos y operaciones",
+    "Conjunto potencia y cardinalidad",
+    "Cuantificadores",
+    "Juegos lógicos: ordenamientos, parentescos y certezas"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

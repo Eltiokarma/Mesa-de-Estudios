@@ -26,8 +26,8 @@
       "potencial_visual": "medio",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["conjuntos", "logica"],
-      "investigacion": null
+      "plantillas": ["logica-conjuntos-practica", "conjuntos", "logica"],
+      "investigacion": "docs/investigacion/etapas-17-20/algebra.logica-y-conjuntos.md"
     },
     {
       "id": "algebra.numeros-reales",
