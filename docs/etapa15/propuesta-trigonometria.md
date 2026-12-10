@@ -191,3 +191,46 @@ repaso). `identidades-trig` (escena de tres unidades) va a «Más mesas del tema
 9. **Historia:** se queda la de Ptolomeo (MacTutor).
 10. **Avance:** los cuatro ids conservados cambian su Predice (marca `prediccionACO`); entra una idea, así que quien
     terminó las cuatro de antes conserva «Ya la estudié» (marca `estudiadaACO`).
+11. **El ropero de la idea 5 se para de costado, y su medida corta es el ancho** (decidido por la sesión en el cierre, 10
+    dic; Gerson revisa después). Un ropero de 1,5 m de fondo no existe; de 1,5 m de ancho, sí. Las cuentas no cambian
+    (2 m por 1,5 m, diagonal 2,5 m). «En el mundo» y el ejemplo 14 siguen con el fondo (58 cm y 0,7 m), que son medidas
+    reales. La práctica `trig-compuestos` y «Ahora tú» dan a cada medida un objeto que la tiene (ya no salen
+    refrigeradoras de 2,4 m). Descartado: cambiar el ropero por uno de 2,4 m por 0,7 m (rehacer misión, Mira y regla).
+12. **La lámpara de la idea 3 es un foco de pie de un solo haz** (decidido por la sesión). La pieza `trig-ct` ganó la
+    opción `foco: true` (opt-in; la circunferencia trigonométrica sigue con su lámpara de dos haces) y la escena ya no
+    dibuja ejes, que cruzaban el foco. Si el foco tampoco se reconoce, es el primer dibujo que Gerson cambia.
+13. **El banderín cuelga de un cordel**, con dos vecinos cortados a los lados: A y B arriba, C abajo (decidido por la
+    sesión). Con el palito abajo se leía como un eje.
+14. **Los rótulos de los tramos (sen α cos β, cos α sen β, cos α cos β, sen α sen β) van en tinta** (decidido por la
+    sesión). El tramo conserva el color de su dirección (naranja lo vertical, turquesa lo horizontal); el producto mezcla
+    un seno y un coseno, y en la fórmula cada factor lleva su color. Con el rótulo de color, «sen α sen β» salía turquesa
+    en el dibujo y naranja en la fórmula. Descartado: colorear el producto entero en la fórmula.
+15. **Sin la flechita del segundo giro** en el juego de la idea 2: nadie la explicaba y tapaba la α. El sentido lo dicen
+    el control («avanza» o «regresa») y el rayo punteado del primer giro.
+
+## 10. Estado al cierre (10 dic 2026, cierre delegado)
+
+- **Pruebas:** la propia de la unidad (18, con cinco nuevas del cierre), la práctica `trig-compuestos`, las de
+  `identidades-trig` y `trig-angulos-verticales`, `nucleo/repaso-tipos.test.js`, las piezas `trig-ct` y `trig-pos`, y la
+  parte de trigonometría de `teoria.test.js`, `pruebas.test.js`, `avance.test.js` y `catalogo.test.js`, en verde. Las
+  fallas que quedan en las compartidas son de otras unidades en obra (química, geometría y razonamiento matemático).
+- **Validador con `calidad: 2` simulada:** 0 problemas en 200 semillas. Regla del papel con la marca simulada: 0 fallas.
+- **Cuentas rehechas aparte:** 1 000 «Ahora tú» y 1 000 «Así se resuelve» (200 por idea), 300 problemas de la práctica
+  (20 por tipo), los 75 ejemplos (los 25 de nivel 3 con cada distractor a mano), las 5 predicciones, los 5 «En el mundo»,
+  el papel (8) y los ítems `aco-01` y `aco-02`. Todo cuadra.
+- **Rótulos:** una prueba mide cada texto contra cada trazo y punto en todas las figuras (Juega en todo su recorrido, Mira
+  paso a paso, ejemplos, «Así se resuelve» y «Ahora tú»): 0 encimados.
+- **`ecuaciones-ancho`:** ninguna fórmula se parte dentro de un paréntesis ni en un operador. Quedan 19 renglones con el
+  resultado corto solo después del último «=» (las cuentas de fracciones de las ideas 1 y 2 y dos de tangentes), que la
+  herramienta acepta y la app arreglará.
+- **Fugas de forma:** la correcta casi nunca es la más larga ni la más corta (entre 0 y 9 % en «Ahora tú», contra un 20 %
+  por azar); en Predice ya no lo es. En «En el mundo» de las ideas 1 y 4 la correcta es la más corta porque es un número
+  (0,8 y 1).
+- **«En el mundo», verificado:** CORDIC (Volder, IRE Transactions on Electronic Computers, 1959), Regiomontano (carta de
+  1471, en Dörrie), Dase (200 cifras en 1844, con 1/2, 1/5 y 1/8; Crelle 27), el Sol en Juliaca (latitud 15,5° S más la
+  declinación de 23,44° da unos 39° de la vertical al mediodía del solsticio) y el ropero PAX (IKEA pide 244 cm de techo
+  para armar echado uno de 236 cm; la guía del Reino Unido, 245 cm para el de 58 cm de fondo). El texto dice «unos
+  244 cm».
+- **Pendiente para la sesión:** poner `calidad: 2` e invertir las pruebas que lo exigen (lista en
+  `rutinas/auditoria/trigonometria.arcos-compuestos.md`), subir `VERSION` de `app/sw.js` y revisar con Gerson los
+  dibujos de prueba (rueda, foco, banderín, ropero y los dos de «En el mundo»).
