@@ -135,6 +135,7 @@ semillas: 0. Respuestas rehechas aparte otra vez (2400 casos, 0 diferencias).
 | Tarjeta 05 (y 04, 08, 09): p y q pierden su color; la flecha sale chica en la fórmula violeta | Las fórmulas de los pasos del resuelto van con p naranja y q turquesa (`fx`); la respuesta sigue en violeta. Son 8 ecuaciones de las ideas 2 y 3. |
 | Tarjeta 15: salta De Morgan | Dos pasos: el condicional como disyunción, y después De Morgan con ~(~p) = p. |
 | Tarjeta 14: «comprueba con la tabla» sin tabla | Lleva la tabla de p → q y ~q → ~p con «?». |
+| Tope nuevo de la regla (sesión, 10 dic): la del condicional tenía 64 palabras | Quedó en 60 («Su recíproca, q → p, es otra»; «es V si p y q valen igual»). Prueba propia: regla ≤ 60 y condición ≤ 45 en las seis ideas. |
 | tautologia: la cinta no se reconoce | Mira 2 y los Datos de Predice dicen «la banda oscura que cruza la tapa». Sigue siendo dibujo de prueba (`data-prueba`): Gerson decide. |
 
 **No se cambió, con motivo:**

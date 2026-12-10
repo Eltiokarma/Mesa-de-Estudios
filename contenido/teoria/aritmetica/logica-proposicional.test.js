@@ -349,3 +349,8 @@ test('frío: en las fórmulas del resuelto, p y q conservan su color (la flecha 
     for (const x of [].concat(z.ecuacion || [])) if (x && x.v === 'c-f') assert.ok(!/[pq].*[∧∨→↔Δ]/.test(x.t), `${id} ejemplo ${k + 1}: «${x.t}» entera en violeta`);
   }));
 });
+
+test('topes de la regla: texto de 60 palabras o menos y condición de 45 o menos', () => {
+  const w = t => txt(t).trim().split(/\s+/).length;
+  for (const i of def.ideas) { assert.ok(w(i.regla.texto) <= 60, `${i.id}: regla de ${w(i.regla.texto)} palabras`); assert.ok(w(i.regla.condicion) <= 45, `${i.id}: condición de ${w(i.regla.condicion)} palabras`); }
+});
