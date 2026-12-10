@@ -235,3 +235,45 @@ test('las cuentas escritas en los 75 ejemplos son verdaderas', () => {
   });
   assert.ok(vistas >= 100, `solo se revisaron ${vistas} cuentas`);
 });
+
+// Rótulos sobre trazos (10 dic, auditoría y lector en frío: «(8; 0)» tachado por x + y = 10, «Z = 18» sobre el eje y,
+// «Z = 40» cruzado por la recta de nivel). En las figuras fijas de la unidad (momentos y ejemplos), ningún rótulo toca
+// una recta ni un eje, salvo junto a su propio punto (a menos de 16 px, donde nacen las rectas que pasan por él: «(0; 7)» roza el
+// comienzo de x + 2y = 14, sin taparse), y
+// ninguna recta de nivel termina en la punta de la flecha del eje x.
+test('figuras fijas: ningún rótulo sobre una recta o un eje, ni rectas que tapan la flecha del eje', () => {
+  const P = require('../../../nucleo/kit/piezas/alg-region.js');
+  const figs = [], vistos = new Set();
+  const junta = (o, ruta) => { if (!o || typeof o !== 'object' || vistos.has(o)) return; vistos.add(o);
+    if (o.pieza === 'alg-region' && o.datos) { figs.push([ruta, o]); return; }
+    for (const [k, v] of Object.entries(o)) if (typeof v !== 'function') junta(v, `${ruta}.${k}`); };
+  for (const I of def.ideas) junta(I, I.id);
+  const toca = (x1, y1, x2, y2, b, lejos) => { for (let t = 0; t <= 1; t += 0.004) { const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+    if (x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1 && lejos(x, y)) return true; } return false; };
+  const malos = [];
+  for (const [ruta, F] of figs) { const d = F.datos; if (d.objeto) continue;
+    const cortes = new Set([0, ...[...(d.rectas || []), ...(d.puntos || [])].map(q => q.desde || 0)]);
+    for (const corte of cortes) { const g = P.geometria(d, { corte });
+      for (const r of d.rectas || []) if (g.ve(r) && [r.p1, r.p2].some(Q => Q[1] === g.e.ymin && Q[0] === g.e.xmax)) malos.push(`${ruta}: una recta termina en la flecha del eje x`);
+      for (const b of g.rotulos) {
+        const dueño = [...(d.puntos || [])].find(q => q.rotulo && String(q.rotulo) === b.txt);
+        const lejos = (x, y) => !dueño || Math.hypot(x - g.X(dueño.x), y - g.Y(dueño.y)) > 16;
+        const trazos = [...(d.rectas || []).filter(r => g.ve(r)).map(r => [g.X(r.p1[0]), g.Y(r.p1[1]), g.X(r.p2[0]), g.Y(r.p2[1])]),
+          [g.PX0 - 3, g.ejeX, g.PXF + 8, g.ejeX], [g.ejeY, g.PY1 + 3, g.ejeY, g.PY0 - 8]];
+        if (trazos.some(s => toca(...s, b, lejos))) malos.push(`${ruta} (paso ${corte}): «${b.txt}»`);
+      }
+    }
+  }
+  assert.ok(figs.length >= 30, `solo ${figs.length} figuras`);
+  assert.deepEqual([...new Set(malos)], []);
+});
+
+// Lo que señaló el lector en frío (10 dic): la hornilla se lee en minutos, como la consigna; los Datos de la Predice 3 no
+// dan un plan que deje 36 (era la respuesta); la regla 4 trae el origen y su Z = 0; la regla 2 trae x ≥ 0 e y ≥ 0.
+test('lector en frío: hornilla en minutos, Datos sin el 36, el origen en la regla 4 y x ≥ 0, y ≥ 0 en la regla 2', () => {
+  assert.equal(idea('region-factible').juega.lectura({ x: 2, y: 3 })[0], 'Litros: 5 ≤ 10. Hornilla: 80 min ≤ 140 min');
+  assert.ok(!/36/.test(liso(idea('funcion-objetivo').predice.datos)));
+  assert.ok(liso(idea('recta-de-nivel').regla.ecuacion).includes('(0; 0): 0'));
+  assert.ok(/x ≥ 0, y ≥ 0/.test(liso(idea('region-factible').regla.ecuacion)));
+  assert.ok(!/S\//.test(idea('casos-especiales').juega.controles[0].unidad || ''));
+});

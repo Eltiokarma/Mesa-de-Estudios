@@ -214,3 +214,99 @@ test('descuento comercial: la Predice cuenta solo el tiempo que falta, y la regl
   assert.match(idea('descuento').regla.texto, /tiempo que falta/);
   assert.match(txt(idea('descuento').regla.condicion), /falta/);
 });
+
+// Auditoría (10 dic): tasas creíbles en las ideas 2 y 3 también. Un depósito, un ahorro o una cuenta gana hasta 10 % al
+// año (nominal); lo que pasa de eso es una deuda, un préstamo o un crédito, y el texto lo dice. Se miran «Ahora tú»,
+// «Así se resuelve» y los ejemplos.
+test('tasas creíbles en las ideas 2 y 3: los depósitos ganan hasta 10 % al año; las tasas altas son de deudas', () => {
+  const revisar = (t, donde) => {
+    const m = t.match(/(\d+(?:,\d+)?) % anual/);
+    if (!m || num(m[1]) <= 10) return;
+    assert.ok(/préstamo|prest|deuda|debe|crédito|cobra/.test(t) && !/deposit|ahorro|cuenta|plazo fijo/.test(t), `${donde}: «${t}»`);
+  };
+  for (const id of ['simple-compuesto', 'tasas']) {
+    for (let s = 0; s < N; s++) {
+      revisar(txt(idea(id).ahoraTu.generar(s).pregunta), `${id} ahora tú ${s}`);
+      revisar(txt(idea(id).resuelve.generar(s).enunciado), `${id} resuelve ${s}`);
+    }
+    idea(id).ejemplos.forEach((e, k) => revisar(txt(e.enunciado), `${id} ejemplo ${k + 1}`));
+  }
+});
+
+// Auditoría (10 dic): en cada tipo de «Ahora tú» la correcta es a veces la mayor o la menor de las opciones (antes había
+// tipos donde nunca lo era y bastaba descartar los extremos).
+test('«Ahora tú»: la correcta no queda siempre en medio', () => {
+  for (const id of IDEAS) for (let tipo = 0; tipo < 3; tipo++) {
+    let n = 0, ext = 0;
+    for (let s = tipo; s < 600; s += 3) {
+      const ops = idea(id).ahoraTu.generar(s).opciones, v = ops.find(o => o.correcta)._v, vs = ops.map(o => o._v);
+      n++; if (v === Math.max(...vs) || v === Math.min(...vs)) ext++;
+    }
+    assert.ok(ext / n >= 0.15, `${id} tipo ${tipo}: la correcta es un extremo solo el ${(100 * ext / n).toFixed(0)} %`);
+  }
+});
+
+// Cada distractor de «Ahora tú» sale de su error, rehecho aquí desde el texto de la pregunta (sin el código de la unidad).
+const ERR = {
+  'interes-simple': [
+    t => { const C = soles(t)[0], r = tasa(t), m = tiempos(t)[0], P = periodo(t), I = C * r * m / (100 * P); return { meses: C * r * m / 100, uno: C * r / 100, monto: C + I, mes: C * r / 100 / P, anual: C * r * m / 1200 }; },
+    t => { const M = soles(t)[0], r = tasa(t), a = tiempos(t)[0] / 12, x = r * a / 100, C = M / (1 + x); return { resta: M * (1 - x), unanio: M / (1 + r / 100), interes: M - C, monto: M, meses: M / (1 + r / 100 * a * 12) }; },
+    t => { const [M1, M2] = soles(t), [t1, t2] = tiempos(t), k = (M2 - M1) / (t2 - t1); return { una: M1 - (M2 - M1), mes: k, dif: M2 - M1, medio: (M1 + M2) / 2, primero: M1, suma: M1 + t1 * k }; },
+  ],
+  'simple-compuesto': [
+    t => { const C = soles(t)[0], r = tasa(t) / 100, n = tiempos(t)[0] / 12, f = 1 + r, M = C * f ** n; return { simple: C * (1 + n * r), demas: C * f ** (n + 1), interes: M - C, uno: C * f, veces: C * f * n, dos: C + M }; },
+    t => { const M = soles(t)[0], r = tasa(t) / 100, n = tiempos(t)[0] / 12, f = 1 + r, C = M / f ** n; return { baja: M * (1 - r) ** n, quita: M * (1 - n * r), simple: M / (1 + n * r), uno: M / f, interes: M - C, demas: M / f ** (n + 1) }; },
+    t => { const D = soles(t)[0], r = tasa(t) / 100, C = D / (r * r); return { una: D / r, dos: 2 * C, doble: D / (2 * r), mitad: C / 2, monto: C * (1 + r) ** 2 }; },
+  ],
+  tasas: [
+    t => { const C = soles(t)[0], j = tasa(t), P = cada(t), meses = tiempos(t).pop(), n = meses / P, m = 12 / P, i = j / m, f = 1 + i / 100, M = C * f ** n;
+      return { simple: C * (1 + j / 100 * meses / 12), uno: C * f, nominal: C * (1 + j / 100) ** n, interes: M - C, veces: C * f ** (n * m), dos: C + M, ultimo: C * f ** (n - 1) * i / 100 }; },
+    t => { const j = tasa(t), m = 12 / cada(t), i = j / m, f = 1 + i / 100;
+      return { doble: j + i * i / 100 * m, nominal: j, periodo: i, veces: j * m, demas: r2((f ** (m + 1) - 1) * 100), menos: r2((f ** (m - 1) - 1) * 100), cada: r2(((1 + j / 100) ** m - 1) * 100) }; },
+    t => { const [C, M] = soles(t), m = 12 / cada(t), fa = M / C, tp = (fa ** (1 / m) - 1) * 100, tea = r2((fa - 1) * 100);
+      return { tea, periodo: tp, mitad: tea / m, divide: tp / m, factor: fa * 100, doble: tea * m }; },
+  ],
+  descuento: [
+    t => { const V = soles(t)[0], r = tasa(t), m = tiempos(t)[0], P = periodo(t), D = V * r * m / (100 * P);
+      return { desc: D, uno: V * (1 - r / 100), suma: V + D, meses: V * (1 - r * m / 100), racional: V / (1 + r * m / (100 * P)), nominal: V }; },
+    t => { const s = soles(t), V = Math.max(...s), D = Math.min(...s) < V / 2 ? Math.min(...s) : V - Math.min(...s), m = tiempos(t)[0], pq = MESES[t.match(/tasa (trimestral|anual|bimestral|semestral)/)[1]], rm = D / V * 100 / m;
+      return { mes: rm, total: D / V * 100, actual: D / (V - D) * 100 / m * pq, anual: rm * 12, divide: D / V * 100 / pq }; },
+    t => { const S = soles(t)[0], mm = t.match(/a(?: los)? (\d+) y (?:a los |a |en )?(\d+) meses|en (\d+) y en (\d+) meses/), t1 = +(mm[1] || mm[3]), t2 = +(mm[2] || mm[4]), r3 = tasa(t), rm = r3 / 3;
+      return { mitad: S / 2, sinconv: S / (2 - r3 * (t1 + t2) / 100), una: S / (2 - 2 * rm * t2 / 100), primera: S / (2 - 2 * rm * t1 / 100), plazos: S / (2 - 2 * rm * (t1 + t2) / 100), 'mitad-d': S / 2 * (1 - rm * (t1 + t2) / 200) }; },
+  ],
+  'descuento-racional': [
+    t => { const V = soles(t)[0], r = tasa(t), m = tiempos(t)[0], P = periodo(t), x = r * m / (100 * P);
+      return { comercial: V * (1 - x), suma: V * (1 + x), desc: V - V / (1 + x), uno: V / (1 + r / 100), meses: V / (1 + r * m / 100), anual: V / (1 + r * m / 1200) }; },
+    t => { const Dr = soles(t)[0], x = tasa(t) * tiempos(t)[0] / (100 * periodo(t)), A = Dr / x;
+      return { igual: Dr, actual: A, inverso: Dr / (1 + x), nominal: A + Dr, tasa: Dr * x }; },
+    t => { const [Dc, Dr] = soles(t), x = Dc / Dr - 1, V = Dc / x;
+      return { actual: Dr / x, demas: V * (1 + x), suma: Dc + Dr, prod: Dc * Dr / (Dc + Dr), sumax: (Dc + Dr) / x }; },
+  ],
+  'vencimiento-comun': [0, 1].map(() => t => {
+    const ls = [...t.replace(/(\d) (?=\d{3}\b)/g, '$1').matchAll(/S\/ (\d+) a (\d+) mes/g)].map(m => [+m[1], +m[2]]), ts = ls.map(l => l[1]), n = ts.length;
+    const mayor = ls.reduce((a, l) => (l[0] > a[0] ? l : a)), S = ls.reduce((a, l) => a + l[0], 0);
+    return { simple: ts.reduce((a, b) => a + b, 0) / n, mayor: mayor[1], suma: ts.reduce((a, b) => a + b, 0), extremos: (ts[0] + ts[n - 1]) / 2, primera: Math.min(...ts), cruzado: n === 2 ? (ls[1][0] * ts[0] + ls[0][0] * ts[1]) / S : NaN };
+  }).concat([t => { const V = soles(t)[0], [t1, t2] = tiempos(t).sort((a, b) => a - b), rm = tasa(t), f1 = 1 - rm * t1 / 100, f2 = 1 - rm * t2 / 100;
+    return { igual: V, directo: V / f2, suma: V * (1 + rm * (t2 - t1) / 100), actual: V * f1, inverso: V * f2 / f1, todo: V * (1 + rm * t2 / 100) }; }]),
+};
+test('«Ahora tú»: cada distractor es el valor de su error, rehecho aquí desde el texto', () => {
+  for (const id of IDEAS) for (let s = 0; s < N; s++) {
+    const a = idea(id).ahoraTu.generar(s), t = txt(a.pregunta), e = ERR[id][s % 3](t);
+    for (const o of a.opciones.filter(x => !x.correcta)) {
+      assert.ok(o.id in e, `${id} ${s}: el error «${o.id}» no está rehecho aquí`);
+      assert.ok(Math.abs(o._v - e[o.id]) <= 1e-6 + 0.006 * Math.abs(e[o.id]) * (id === 'tasas' && s % 3 === 2 ? 1 : 0.001), `${id} ${s}: «${o.id}» vale ${o._v} y el error da ${e[o.id]} («${t}»)`);
+    }
+  }
+});
+
+// Auditoría (10 dic): en los ejemplos de nivel 3, ninguna alternativa incorrecta queda a menos del 2 % de la correcta
+// (antes 4.13 tenía S/ 2997,30 junto a S/ 3000, y 3.13, S/ 1102,50 junto a S/ 1105,17).
+test('ejemplos de nivel 3: ninguna alternativa incorrecta a menos del 2 % de la correcta', () => {
+  const v = t => nums(t)[0];
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
+    if (!e.alternativas) return;
+    const c = e.alternativas['ABCDE'.indexOf(e.respuesta[0].negrita)];
+    if (/años y|meses y/.test(c)) return;   // «12 años y 6 meses»: el primer número no es el valor
+    for (const a of e.alternativas) if (a !== c) assert.ok(Math.abs(v(a) - v(c)) >= 0.02 * v(c), `${i.id} ejemplo ${k + 1}: ${a} junto a ${c}`);
+  });
+});

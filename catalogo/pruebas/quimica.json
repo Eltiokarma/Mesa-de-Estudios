@@ -2275,30 +2275,30 @@
         "nombreUnidad": "Equilibrio químico",
         "mide": "Despejar una concentración de equilibrio con Kc: el coeficiente va de exponente y al final se saca la raíz",
         "A": {
-          "enunciado": "Para H₂(g) + I₂(g) ⇌ 2 HI(g), Kc = 16. En el equilibrio, [H₂] = 0,1 mol/L e [I₂] = 0,4 mol/L. ¿Cuánto vale [HI]?",
+          "enunciado": "Para H₂(g) + I₂(g) ⇌ 2 HI(g), Kc = 25. En el equilibrio, [H₂] = 0,25 mol/L e [I₂] = 0,25 mol/L. ¿Cuánto vale [HI]?",
           "datos": {
             "ec": "H2(g) + I2(g) = 2 HI(g)",
-            "K": 16,
+            "K": 25,
             "val": {
-              "H2": 0.1,
-              "I2": 0.4
+              "H2": 0.25,
+              "I2": 0.25
             },
             "sp": "HI"
           },
           "opciones": [
             {
-              "texto": "0,64 mol/L",
-              "valor": 0.64,
+              "texto": "1,56 mol/L",
+              "valor": 1.5625,
               "error": "QM-SIN-RAIZ"
             },
             {
-              "texto": "0,8 mol/L",
-              "valor": 0.8,
+              "texto": "1,25 mol/L",
+              "valor": 1.25,
               "correcta": true
             },
             {
-              "texto": "0,32 mol/L",
-              "valor": 0.32,
+              "texto": "0,781 mol/L",
+              "valor": 0.78125,
               "error": "QM-MITAD"
             },
             {
@@ -2309,10 +2309,10 @@
           ]
         },
         "B": {
-          "enunciado": "Para N₂O₄(g) ⇌ 2 NO₂(g), Kc = 0,16. En el equilibrio, [N₂O₄] = 0,25 mol/L. ¿Cuánto vale [NO₂]?",
+          "enunciado": "Para N₂O₄(g) ⇌ 2 NO₂(g), Kc = 0,09. En el equilibrio, [N₂O₄] = 0,25 mol/L. ¿Cuánto vale [NO₂]?",
           "datos": {
             "ec": "N2O4(g) = 2 NO2(g)",
-            "K": 0.16,
+            "K": 0.09,
             "val": {
               "N2O4": 0.25
             },
@@ -2320,23 +2320,23 @@
           },
           "opciones": [
             {
-              "texto": "0,2 mol/L",
-              "valor": 0.2,
+              "texto": "0,15 mol/L",
+              "valor": 0.15,
               "correcta": true
             },
             {
-              "texto": "0,04 mol/L",
-              "valor": 0.04,
+              "texto": "0,0225 mol/L",
+              "valor": 0.0225,
               "error": "QM-SIN-RAIZ"
             },
             {
-              "texto": "1,25 mol/L",
-              "valor": 1.25,
+              "texto": "1,67 mol/L",
+              "valor": 1.6666666666666667,
               "error": "QM-K-INV"
             },
             {
-              "texto": "0,02 mol/L",
-              "valor": 0.02,
+              "texto": "0,0113 mol/L",
+              "valor": 0.01125,
               "error": "QM-MITAD"
             }
           ]

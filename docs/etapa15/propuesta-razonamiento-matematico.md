@@ -140,3 +140,11 @@ rehicieron aparte.
    el pueblo se repite.
 6. **La escena `traslados-sucesos` queda con `rehacer` para esta unidad** y cada problema de su papel dice de qué
    unidad es. Descartado: rehacer la escena en esta etapa.
+7. **Las etapas de un ciclo van en tinta, de clara a oscura** (decidido por la sesión al cerrar, Gerson revisa
+   después). Motivo: el lector en frío vio un semáforo con el verde en naranja y el rojo en gris, y los avisos en el
+   mismo turquesa que el residuo r. Las etapas no son variables, así que no toman el color de una letra; su nombre va
+   en la leyenda. Descartado: pintar cada luz de su color real (el verde no va junto al naranja y el rojo se confunde
+   con el carmín de los ángulos).
+8. **Las luces de la idea 3 ya no tienen color en el enunciado** («una luz parpadea cada 8 s y otra cada 12») y el
+   icono de luz es un foco con rosca, no un sol (decidido por la sesión, Gerson revisa después). Descartado: luces
+   «roja» y «azul» dibujadas en naranja y turquesa.

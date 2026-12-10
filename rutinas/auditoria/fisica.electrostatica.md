@@ -81,7 +81,7 @@ alumno, sacan los números con expresiones regulares y calculan en SI.
 | # | Lección | Dónde | Evidencia | Corrección |
 | --- | --- | --- | --- | --- |
 | M1 | L15 | «Ahora tú» de electrización; práctica `contacto`; `est-01` | «Repartir solo la primera carga» y «falta el segundo contacto» con el código EL8, que es otro error (la carga se reparte por igual y no según el potencial); la práctica lo marcaba **documentado** | `EL-UNA` y `EL-UN-CONTACTO`, hipótesis; prueba |
-| M2 | L15 | ejemplo 12 de la idea 3 | «2,5 × 10⁵ m/s² divide entre la carga en vez de multiplicar»: ese valor es campo · masa / carga | Queda (menor de redacción); ver «Pendiente» |
+| M2 | L15 | ejemplo 12 de la idea 3 | «2,5 × 10⁵ m/s² divide entre la carga en vez de multiplicar»: ese valor es campo · masa / carga | «pone al revés la carga y la masa: campo por masa entre carga» |
 | M3 | L8 | «Ahora tú» de campo, potencial y energía | Tres casos repetían un ejemplo (campo a 3 cm de +2 nC; placas a 4 cm con 120 V; 4 μF a 10 V) | Fuera de las listas; prueba propia en verde |
 | M4 | L10 | Mira de la idea 1; juego de la idea 3; Predice, Mira y regla de la idea 4 | «lado cercano» pisaba «lado lejano»; con la sonda a 3 cm, «Q = +4 nC» pisaba «q = +1 nC»; «E₂» pisaba «V = 600 V» | Rótulos en dos alturas; distancia mínima del juego 4 cm; E₂ en la misma altura que E₁ cuando apuntan a lados opuestos |
 | M5 | L19 | «En el mundo» de la idea 4 | La chispa: «la energía es esa carga por la caída de potencial», pero el voltaje baja durante la descarga | «como mucho»; la pregunta también |
@@ -125,11 +125,14 @@ alumno, sacan los números con expresiones regulares y calculan en SI.
 
 ## Correcciones (10 dic)
 
-Todo lo Alto y Medio de arriba, salvo M2, se corrigió con su prueba:
+Todo lo Alto y Medio de arriba se corrigió con su prueba:
 - `contenido/teoria/fisica/electrostatica.test.js`: 3 pruebas nuevas (errores en SI y valores de los ejemplos 11 y 14 de
   Coulomb; EL8 fuera de electrización; la pantalla baja la capacidad). Las dos fallas que traía (un «Ahora tú» que
   repetía un ejemplo; rótulos encimados) ya no salen: eran M3 y M4.
 - `plantillas/fis-electro/generador.test.js`: prueba nueva de EL-R2 y EL-DOBLE en SI (600 semillas).
 - `pruebas.test.js` en verde para física (los tres fallos de la sesión); avance, catálogo y `teoria.test.js` sin fallas
   de esta unidad.
-- **Pendiente:** M2 (explicación de un distractor del ejemplo 12 de la idea 3) y m2 a m4.
+- Lo del lector en frío (ronda 1), en `rutinas/frio/fisica.electrostatica.md`, con una prueba más (números de las
+  figuras, Predice del campo sin flecha, desfibrilador de 360 J).
+- **Pendiente:** m2 a m4; un dibujo para el ejemplo 14 de Coulomb (la esferita que flota: la pieza no tiene mesa
+  vertical).

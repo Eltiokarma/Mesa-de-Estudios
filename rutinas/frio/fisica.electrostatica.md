@@ -116,3 +116,23 @@ De Lee, Mira y «Así se resuelve» solo veo la primera tarjeta o el primer paso
 - Carga, Predice: la chompa con sus «+» no tiene etiqueta de carga.
 - Tarjetas 06, 14 y la mayoría de las demás: no tienen dibujo. En la 06 (la esferita que flota) es donde más falta.
 - Tarjetas 17 y 18: en los Datos, la fórmula U = ½·C·ΔV² se parte en dos líneas. En la 05, «C²» queda sola en otra línea.
+
+## Correcciones de la ronda 1 (10 dic)
+
+| Nota del lector | Qué se hizo |
+| --- | --- |
+| Tarjeta 07: el dibujo trae una fuente de +3 nC que no está en el enunciado | Figura quitada (el enunciado no tiene fuente); «El campo es la fuerza dividida entre la carga de la sonda». Script: en las 22 figuras de ejemplos, todo número del dibujo está en el enunciado |
+| Campo, Predice: la flecha de la fuerza ya está dibujada | La figura de la pregunta ya no trae flecha; aparece al revelar |
+| Desfibrilador: 400 J choca con «hasta 360 J» | 1,8 × 10⁻⁴ F a 2000 V: 360 J (720 J y 0,18 J los errores) |
+| Chispa en el aire: las tres opciones dicen «no llega» | 5 μC en la esfera de 10 cm: 4,5 × 10⁶ N/C, salta. Errores: sin cuadrado (4,5 × 10⁵, no llega) y comparar mal el límite |
+| C₁ y C₂ en naranja, el color de Q | Los condensadores van en tinta (como dice la propuesta) |
+| Coulomb, Juega: la misión se cumple solo con poner 4 nC | La distancia empieza en 9 cm: hay que mover las dos cosas |
+| Potencial, Regla: W, ΔV, d y placas sin presentar | Están en los pasos 4 y 5 de Mira (la captura muestra el paso 1); ΔV en Lee 2. Sin cambio |
+| ε₀ y A sin explicar; n y e en q = ± n · e | La regla 6 dice «área A de placa» y «ε₀ es una constante, la permitividad del vacío»; la regla 1, «número entero n de cargas elementales e» |
+| Campo, Juega y Regla: rótulos de Q y q a 4 cm, y E con F | La mesa de la sonda va de −2,5 a 12,5 cm: a 4 cm quedan 16 px entre «Q = +4 nC» y «q»; la prueba de rótulos sigue en verde. E en tinta es la decisión 5 de la propuesta |
+| Energía, Predice y Mira: «−2 nC» y «+2 nC» juntos en el medio | Con dos casos lado a lado, la carga izquierda va arriba y la derecha abajo (pieza `fis-electro`) |
+| Serie, Mira: «las láminas del medio» no se marcan | «la lámina derecha de C₁ y la izquierda de C₂, unidas por el cable del medio» |
+| Electrización, Predice: la chompa sin etiqueta | Vuelve el rótulo «chompa: +16 nC» |
+| Tarjetas sin dibujo (06, la esferita que flota) | No se dibujó: la pieza no tiene mesa vertical. Queda para Gerson (encargo de dibujo) |
+| Tarjeta 09 sin distancias | Cotas de 3 cm y 6 cm en el ejemplo 14 de la idea 3 |
+| Datos que se parten (U = ½ · C · ΔV²; «C²» sola) | La fórmula va al final del renglón de Datos (energía, Coulomb, placas); «C²» y «N·m²/C²» con espacio que no se parte. `ecuaciones-ancho`: ningún renglón partido después de «·»; quedan 13 «= ⏎ resultado corto», que arregla la app |

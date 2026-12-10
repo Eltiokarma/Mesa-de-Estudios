@@ -255,3 +255,18 @@ test('En el mundo de la pantalla: el dedo baja la capacidad del cruce (capacidad
   assert.match(ok, /^Bajó/);
   assert.ok(cerca(2.7e-12 / 3, 9e-13) && /9 × 10⁻¹³ F/.test(ok));
 });
+
+// Lector en frío (10 dic): el dibujo de un ejemplo no trae números que el enunciado no tiene; la Predice del campo no
+// dibuja la fuerza; el desfibrilador guarda lo que el texto dice que entrega.
+test('figuras de los ejemplos con los números del enunciado; Predice del campo sin flecha; desfibrilador de 360 J', () => {
+  const nums = t => (t.replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').match(/\d+(?:,\d+)?/g) || []).map(x => String(+x.replace(',', '.')));
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
+    if (!e.figura || e.figura.pieza !== 'fis-electro') return;
+    const en = new Set(nums(plano(e.enunciado))), fig = P.cajas(e.figura.datos).cajas.map(c => c.t).join(' ');
+    const fuera = nums(fig).filter(n => !en.has(n) && !['1', '2', '3', '0'].includes(n) && !(i.id === 'campo' && k === 13 && n === '6'));
+    assert.deepEqual(fuera, [], `${i.id} ejemplo ${k + 1}: «${fig}»`);
+  });
+  assert.equal((idea('campo').predice.dibujo.datos.flechas || []).length, 0);
+  const m = idea('energia-condensador').mundo;
+  assert.ok(m.pregunta.opciones.find(o => o.correcta).texto === '360 J' && plano(m.parrafos).includes('hasta 360 joules'));
+});

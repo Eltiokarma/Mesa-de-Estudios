@@ -111,7 +111,7 @@
     nCcm: '1 nC = 10⁻⁹ C; 1 cm = 0,01 m',
     muN: '1 μN = 10⁻⁶ N',
     k: 'k = 9 × 10⁹ N·m²/C²',
-    coulomb: ['Ley de Coulomb, con ', rr, ' la distancia entre las cargas: ', FF, ' = k · ', frac(['|', q1, '| · |', q2, '|'], cuad(rr))],
+    coulomb: [FF, ' = k · ', frac(['|', q1, '| · |', q2, '|'], cuad(rr)), ': ley de Coulomb, con ', rr, ' la distancia entre las cargas'],
     tercera: 'Tercera ley de Newton: si A empuja a B, B empuja a A con la misma fuerza, en sentido opuesto',
     flechas: 'Las fuerzas sobre un mismo cuerpo se suman como flechas: a favor se suman, en contra se restan',
     peso: 'Peso = m · g, con g = 10 m/s²',
@@ -952,7 +952,7 @@
       solucion: [
         { texto: 'La fuerza del campo:', ecuacion: [FF, ' = 4 × 10⁻¹² · 5000 = 2 × 10⁻⁸ N'] },
         { texto: 'Y la segunda ley de Newton:', ecuacion: ['a = ', frac(FF, 'm'), ' = ', frac('2 × 10⁻⁸', '2 × 10⁻¹⁰'), ' = ', neg('100 m/s²')] },
-        { texto: '0,01 m/s² divide la masa entre la fuerza; 4 × 10⁻¹⁸ m/s² las multiplica; 2,5 × 10¹³ m/s² olvida la carga; 2,5 × 10⁵ m/s² divide entre la carga en vez de multiplicar.' },
+        { texto: '0,01 m/s² divide la masa entre la fuerza; 4 × 10⁻¹⁸ m/s² las multiplica; 2,5 × 10¹³ m/s² olvida la carga; 2,5 × 10⁵ m/s² pone al revés la carga y la masa: campo por masa entre carga.' },
       ],
       respuesta: [neg('C'), ', 100 m/s², contra el campo'] },
     { nivel: 3, titulo: 'Dos campos en ángulo recto',

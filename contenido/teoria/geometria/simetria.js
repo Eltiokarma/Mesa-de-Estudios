@@ -98,8 +98,18 @@
   // «Ahora tú» no repite un ejemplo de su idea ni la predicción (lección 8): firma de números y pregunta.
   const firmaDe = t => { const q = Kit.plano(t); return `${(q.match(/−?\d+(?:,\d+)?/g) || []).join(' ')}|${((q.match(/¿[^?]*\?/g) || []).pop() || '').replace(/−?\d+(?:,\d+)?/g, '#')}`; };
   const firmasDe = (ejs, mas = []) => new Set(ejs.map(e => firmaDe(e.enunciado)).concat(mas.map(firmaDe)));
-  function conCuatro(caso, r, vetadas) {
-    for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta)))) return c; }
+  // Ni repite un punto ni los números de los primeros casos de «Así se resuelve» (lector en frío, 10 dic: el primer
+  // «Ahora tú» de la idea 1 volvía a pedir P(−1; 5), el punto del primer «Así se resuelve»).
+  const tuplasDe = t => (Kit.plano(t).match(/\((−?\d+(?:,\d+)?(?:; −?\d+(?:,\d+)?)+)\)/g) || []);
+  const numsDe = t => (Kit.plano(t).match(/−?\d+(?:,\d+)?/g) || []).join(' ');
+  function deResuelve(fn, s) {
+    const out = new Set();
+    for (const k of new Set([0, 1, 2, s])) { try { const e = fn(k).enunciado; tuplasDe(e).forEach(x => out.add(x)); if (numsDe(e)) out.add(`#${numsDe(e)}`); } catch (e) { /* sin caso */ } }
+    return out;
+  }
+  const repite = (t, evitar) => !!evitar && (tuplasDe(t).some(x => evitar.has(x)) || (!!numsDe(t) && evitar.has(`#${numsDe(t)}`)));
+  function conCuatro(caso, r, vetadas, evitar) {
+    for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta))) && !repite(c.pregunta, evitar)) return c; }
     throw new Error(`${caso.name}: no salieron cuatro opciones distintas`);
   }
   // Un ejemplo resuelto: pasos = [[texto, ecuacion?], …].
@@ -170,6 +180,11 @@
   // El banderín (una marca que no tiene ninguna simetría): con él se ve si la imagen quedó volteada o solo girada. Su
   // punta P es el primer punto.
   const BAND = [[0, 0], [-1.5, 0.5], [-2, -1], [-1, -2], [-0.5, -1]];
+  // El palo del banderín (ideas 2 y 3; lector en frío, 10 dic: sin palo no se reconocía): sigue el lado del banderín que
+  // va de (−1,5; 0,5) a (−2; −1) y sobresale por los dos extremos. Se transforma igual que el banderín.
+  const PALO = [[-1.25, 1.25], [-2.3, -1.9]];
+  const conPalo = (pref, extremos, o = {}) => ({ puntos: [pt(`${pref}a`, extremos[0], { sinPunto: true }), pt(`${pref}b`, extremos[1], { sinPunto: true })],
+    segmento: Object.assign({ de: `${pref}a`, a: `${pref}b`, grosor: 'contorno' }, o) });
 
   // ---------- Datos (contrato, punto 13): una línea por dato, herramientas y no el paso hecho ----------
   const D = {
@@ -193,7 +208,8 @@
     para: 'En un paralelogramo, las diagonales se cortan en su punto medio.',
     dpar: 'Dos reflejos en ejes paralelos separados d: una traslación de 2d, del primer eje hacia el segundo.',
     dcor: 'Dos reflejos en ejes que se cortan en O con ángulo θ: un giro de 2θ alrededor de O.',
-    orden: 'Primero se refleja en r; después, lo que salió se refleja en s.',
+    orden: 'Primero se refleja en la primera recta que nombra el problema; después, lo que salió se refleja en la segunda.',
+    mov: 'Una traslación desliza la figura sin girarla; un giro la hace dar vuelta alrededor de un punto fijo.',
     sep: 'Separación de las rectas x = h₁ y x = h₂: la diferencia entre h₂ y h₁, sin signo.',
     pl: 'Simétrico respecto de un plano: P′ está en la perpendicular al plano por P, a igual distancia y del otro lado.',
     xyz: 'Coordenadas en el espacio: (x; y; z); el piso es el plano xy y z es la altura.',
@@ -216,14 +232,16 @@
     const orig = mueve(BAND, P1[0], P1[1]), img = orig.map(q => refV(q, k)), Pp = refV(P1, k);
     return {
       alt: `Una hoja cuadriculada con una marca de tinta y un doblez vertical: la esquina P de la marca y su imagen P′ quedan a ${f(k - P1[0])} del doblez, una a cada lado, y la marca reflejada queda volteada`,
-      vista: { x: [-5.6, 8.6], y: [-2.6, 3.2] }, cuadricula: { paso: 1 }, alto: 190,
+      vista: { x: [-5.6, 8.6], y: [-3.5, 3.2] }, cuadricula: { paso: 1 }, alto: 210,
       puntos: [pt('P', P1, { rotulo: 'P', color: 'o', lado: 90 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: 90 }), pt('M', [k, P1[1]], { sinPunto: true }),
-        pt('e1', [k, -2.6], { sinPunto: true }), pt('e2', [k, 3.2], { sinPunto: true })],
+        pt('e1', [k, -2.5], { sinPunto: true }), pt('e2', [k, 3.2], { sinPunto: true })],
       regiones: [{ puntos: [[-5.5, -2.5], [8.5, -2.5], [8.5, 3.1], [-5.5, 3.1]], opacidad: 0.04, sinBorde: false },
         { puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: img, color: 'f', opacidad: 0.3, sinBorde: false }],
       circulos: [{ centro: META1, r: 0.5, discontinua: true }],
       segmentos: [{ de: 'e1', a: 'e2', color: 'i', grosor: 'variable' }, { de: 'P', a: 'M', discontinua: true, grosor: 'fino', marcas: 1 }, { de: 'M', a: 'Q', discontinua: true, grosor: 'fino', marcas: 1 }],
-      rotulos: [{ x: k + 0.25, y: -1.7, texto: 'doblez', color: 'i', ancla: 'start' }],
+      // Abajo de la hoja, dónde está x = 0 (lector en frío, 10 dic: el control dice «doblez en x =» y la hoja no
+      // mostraba dónde está x = 0).
+      rotulos: [{ x: k + 0.25, y: -1.7, texto: 'doblez', color: 'i', ancla: 'start' }, { x: 0, y: -3.1, texto: 'x = 0', ancla: 'middle' }],
     };
   };
   const PRED1 = 'Ahora el doblez es inclinado: pasa por (0; 0) y por (4; 4). La esquina P de la marca está en (5; 1). Al doblar la hoja, ¿dónde cae su imagen P′?';
@@ -408,7 +426,7 @@
   function casoEjes(r) {
     const P = [r.ent(1, 6) * r.de([-1, 1]), r.ent(1, 6) * r.de([-1, 1])], enX = r() < 0.5, Q = enX ? [P[0], -P[1]] : [-P[0], P[1]];
     if (Math.abs(P[0]) === Math.abs(P[1])) return null;
-    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto del eje ${enX ? 'x' : 'y'}?`, datos: [D.per, D.ex, D.ey],
+    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto del eje ${enX ? 'x' : 'y'}?`, datos: [D.per],
       dibujo: FG(fig2({ alt: `El punto P${par(P)} y el eje ${enX ? 'x' : 'y'}, que hace de eje de simetría`, pts: [['P', P, pc('P', P), 'o', P[1] > 0 ? 90 : -90]], [enX ? 'ejeH' : 'ejeV']: 0, rotH: null, rotV: null, vista: { x: [-7.6, 7.6], y: [-7.6, 7.6] }, alto: 300 })),
       opciones: opsT(par(Q), [
         { id: 'otro', texto: par(enX ? [-P[0], P[1]] : [P[0], -P[1]]), error: 'GE-SIM1', siFuera: `Cambiar el signo de una sola coordenada está bien. Pero ese punto es el reflejo en el eje ${enX ? 'y' : 'x'}: respecto del eje ${enX ? 'x' : 'y'} cambia la ${enX ? 'y' : 'x'}.` },
@@ -420,7 +438,7 @@
   function casoRecta(r) {
     const h = r.ent(1, 4) * r.de([-1, 1]), P = [h + r.ent(1, 5) * r.de([-1, 1]), r.ent(1, 6) * r.de([-1, 1])], Q = refV(P, h);
     if (P[0] === 0 || P[0] === P[1]) return null;
-    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto de la recta x = ${f(h)}?`, datos: [D.per, D.xh, D.yk],
+    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto de la recta x = ${f(h)}?`, datos: [D.per],
       dibujo: FG(fig2({ alt: `El punto P${par(P)} y la recta vertical x = ${f(h)}, que hace de eje de simetría`, pts: [['P', P, pc('P', P), 'o', P[1] > 0 ? 90 : -90]], ejeV: h, vista: { x: [-10.6, 10.6], y: [-8.2, 9.4] }, alto: 300 })),
       opciones: opsT(par(Q), [
         { id: 'ejey', texto: par([-P[0], P[1]]), error: 'GE-SIM1', siFuera: `Cambiar el signo de la x sirve cuando el espejo es el eje y. Aquí el eje es la recta x = ${f(h)}: la x pasa a 2 · ${pn(h)} − ${pn(P[0])}.` },
@@ -433,7 +451,7 @@
   function casoDiag(r) {
     const P = [r.ent(1, 7) * r.de([-1, 1]), r.ent(1, 7) * r.de([-1, 1])], Q = refD(P);
     if (Math.abs(P[0]) === Math.abs(P[1])) return null;
-    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto de la recta y = x?`, datos: [D.per, D.ex, D.ey, D.yx],
+    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto de la recta y = x?`, datos: [D.per],
       dibujo: FG(fig2({ alt: `El punto P${par(P)} y la recta inclinada y = x, que hace de eje de simetría`, pts: [['P', P, pc('P', P), 'o', P[1] > P[0] ? 90 : -90]], diag: true, vista: { x: [-8.6, 8.6], y: [-8.6, 8.6] }, alto: 300 })),
       opciones: opsT(par(Q), [
         { id: 'hor', texto: par([-P[0], P[1]]), error: 'GE-SIM-oblicuo', siFuera: 'Cruzar en horizontal sirve cuando el eje es vertical. La recta y = x es inclinada: se cruza por su perpendicular, y las coordenadas se intercambian.' },
@@ -548,7 +566,7 @@
     ahoraTu: {
       pieza: PZ,
       voz: 'Mira si el eje es vertical, horizontal o inclinado. Después, la perpendicular.',
-      generar(s) { return conCuatro([casoEjes, casoRecta, casoDiag, casoEje, casoRio][s % 5], azar(s + 7), firmasDe(EJ1, [PRED1])); },
+      generar(s) { return conCuatro([casoEjes, casoRecta, casoDiag, casoEje, casoRio][s % 5], azar(s + 7), firmasDe(EJ1, [PRED1]), deResuelve(resuelve1, s)); },
     },
   };
 
@@ -559,15 +577,20 @@
   const P2 = [-2, -1], META2 = [4, 3];
   const tablero = (ox, oy) => {
     const O = [ox, oy], orig = mueve(BAND, P2[0], P2[1]), img = orig.map(q => refO(q, O)), Pp = refO(P2, O), d = dist(P2, O);
-    return {
+    const p0 = mueve(PALO, P2[0], P2[1]), pa = conPalo('~p', p0), pb = conPalo('~q', p0.map(q => refO(q, O)));
+    const dir = Math.round(Math.atan2(O[1] - P2[1], O[0] - P2[0]) * 180 / Math.PI);
+    const datos = {
       alt: `Un banderín de cartulina y su copia girada media vuelta alrededor del chinche O${par(O)}: O queda en la mitad entre la punta P y su imagen P′, a ${f(d)} de cada una`,
-      vista: { x: [-4.8, 8.4], y: [-3.6, 7.4] }, cuadricula: { paso: 1 }, alto: 290,
-      puntos: [pt('O', O, { rotulo: 'O', color: 'i', lado: -45, lejos: 4 }), pt('P', P2, { rotulo: 'P', color: 'o', lado: 90 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: Math.round(Math.atan2(Pp[1] - O[1], Pp[0] - O[0]) * 180 / Math.PI) })],
+      vista: { x: [-4.8, 8.4], y: [-3.6, 7.4] }, cuadricula: { paso: 1 }, ejes: true, alto: 290,
+      puntos: [pt('O', O, { rotulo: 'O', color: 'i', lado: dir - 90 }), pt('P', P2, { rotulo: 'P', color: 'o', lado: dir + 180 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: Math.round(Math.atan2(Pp[1] - O[1], Pp[0] - O[0]) * 180 / Math.PI) })],
       regiones: [{ puntos: [[-4.7, -3.5], [8.3, -3.5], [8.3, 7.3], [-4.7, 7.3]], opacidad: 0.04, sinBorde: false },
         { puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: img, color: 'f', opacidad: 0.3, sinBorde: false }],
-      circulos: [{ centro: META2, r: 0.5, discontinua: true }],
-      segmentos: d > 1e-9 ? [{ de: 'P', a: 'O', discontinua: true, grosor: 'fino', marcas: 1 }, { de: 'O', a: 'Q', discontinua: true, grosor: 'fino', marcas: 1 }] : [],
+      circulos: [{ centro: META2, r: 0.5, discontinua: true }, { centro: O, r: 0.28, color: 'i', relleno: true }],
+      segmentos: [pa.segmento, pb.segmento, ...(d > 1e-9 ? [{ de: 'P', a: 'O', discontinua: true, grosor: 'fino', marcas: 1 }, { de: 'O', a: 'Q', discontinua: true, grosor: 'fino', marcas: 1 }] : [])],
     };
+    datos.puntos.push(...pa.puntos, ...pb.puntos);
+    // Los rótulos prueban lugares desde el preferido (P detrás de su punta, O al costado de PP′) hasta uno libre.
+    return acomoda(datos, new Set(datos.puntos.filter(q => q.rotulo)), new Set());
   };
   const PRED2 = 'Este romboide de cartulina calza justo en su hueco del tablero. Se prueban dos movimientos: darle media vuelta alrededor de O, o voltearlo sobre la diagonal AC, como al doblar una hoja. ¿Con cuál vuelve a calzar en su hueco?';
   const ROMB = { A: [0, 0], B: [5, 0], C: [7, 3], D: [2, 3] };
@@ -777,7 +800,7 @@
   function casoCentro(r) {
     const O = [r.ent(1, 3) * r.de([-1, 1]), r.ent(1, 3) * r.de([-1, 1])], P = [O[0] + r.ent(1, 5) * r.de([-1, 1]), O[1] + r.ent(1, 5) * r.de([-1, 1])], Q = refO(P, O);
     if (P[0] === 0 || P[1] === 0) return null;
-    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto del punto O${par(O)}?`, datos: [D.cen, D.oh, D.or],
+    return { pregunta: `¿Cuál es el simétrico de P${par(P)} respecto del punto O${par(O)}?`, datos: [D.cen],
       dibujo: FG(fig2({ alt: `El punto P${par(P)} y el centro O${par(O)}`, pts: [['P', P, pc('P', P), 'o', P[1] > O[1] ? 90 : -90], ['O', O, pc('O', O), 'i', P[1] > O[1] ? -90 : 90]], vista: { x: [-10.6, 10.6], y: [-9.6, 9.6] }, alto: 300 })),
       opciones: opsT(par(Q), [
         { id: 'eje', texto: par([Q[0], P[1]]), error: 'BG10', siFuera: 'Llevar P al otro lado de O está bien. Pero ese punto es su reflejo en la recta vertical que pasa por O: respecto de un punto cambian las dos coordenadas.' },
@@ -813,7 +836,7 @@
   function casoParal(r) {
     const O = [r.ent(2, 5), r.ent(2, 5)], A = [O[0] - r.ent(2, 4), O[1] - r.ent(1, 3)], B = [O[0] + r.ent(1, 3), O[1] - r.ent(1, 2)], C = refO(A, O), Dp = refO(B, O);
     if (casi((B[0] - A[0]) * (O[1] - A[1]), (B[1] - A[1]) * (O[0] - A[0]))) return null;
-    return { pregunta: `En el paralelogramo ABCD, A${par(A)}, B${par(B)}, y las diagonales AC y BD se cortan en O${par(O)}. ¿Cuál es el vértice D?`, datos: [D.para, D.cen, D.oh],
+    return { pregunta: `En el paralelogramo ABCD, A${par(A)}, B${par(B)}, y las diagonales AC y BD se cortan en O${par(O)}. ¿Cuál es el vértice D?`, datos: [D.para, D.cen],
       dibujo: FG(fig2({ alt: `Los vértices A${par(A)} y B${par(B)} de un paralelogramo y el punto O${par(O)}, donde se cortan sus diagonales`, pts: [['A', A, pc('A', A), 'o', -90], ['B', B, pc('B', B), 'o', -90], ['O', O, pc('O', O), 'i']], vista: { x: [-3.6, 12.6], y: [-2.6, 11.6] }, alto: 300 })),
       opciones: opsT(par(Dp), [
         { id: 'vc', texto: par(C), error: 'GE-SIM4', siFuera: `La cuenta está bien hecha, pero con A: ${par(C)} es el vértice C, el de enfrente de A. D está enfrente de B, sobre la diagonal BD.` },
@@ -859,8 +882,8 @@
         { s: dI('O'), t: 'el chinche, que no se mueve' },
       ],
       controles: [
-        { id: 'ox', etiqueta: 'O a lo ancho', min: 0, max: 2, paso: 0.5, inicio: 0, unidad: '', decimales: 1, color: 'c-i' },
-        { id: 'oy', etiqueta: 'O a lo alto', min: 0, max: 2, paso: 0.5, inicio: 0, unidad: '', decimales: 1, color: 'c-i' },
+        { id: 'ox', etiqueta: 'x de O', min: 0, max: 2, paso: 0.5, inicio: 0, unidad: '', decimales: 1, color: 'c-i' },
+        { id: 'oy', etiqueta: 'y de O', min: 0, max: 2, paso: 0.5, inicio: 0, unidad: '', decimales: 1, color: 'c-i' },
       ],
       dibujo: v => ({ datos: tablero(v.ox, v.oy), estado: {} }),
       arrastres: [{ id: 'chinche', etiqueta: 'chinche O', color: 'c-i',
@@ -908,7 +931,7 @@
     ahoraTu: {
       pieza: PZ,
       voz: '¿Te piden un punto o las simetrías de una figura? Empieza por ahí.',
-      generar(s) { return conCuatro([casoCentro, casoHallaCentro, casoFigura, casoDistCentro, casoParal][s % 5], azar(s + 7), firmasDe(EJ2, [PRED2])); },
+      generar(s) { return conCuatro([casoCentro, casoHallaCentro, casoFigura, casoDistCentro, casoParal][s % 5], azar(s + 7), firmasDe(EJ2, [PRED2]), deResuelve(resuelve2, s)); },
     },
   };
 
@@ -919,28 +942,31 @@
   const P3 = [-2, 0.5];
   const mesa = (d, o = {}) => {
     const orig = mueve(BAND, P3[0], P3[1]), r1 = orig.map(q => refV(q, 0)), r2 = r1.map(q => refV(q, d));
-    return {
+    const p0 = mueve(PALO, P3[0], P3[1]), p1 = p0.map(q => refV(q, 0)), pa = conPalo('~p', p0), pm = conPalo('~m', p1, { discontinua: true, grosor: 'fino' }), pb = conPalo('~q', p1.map(q => refV(q, d)));
+    const datos = {
       alt: o.alt || `Una mesa vista desde arriba con dos espejos paralelos separados ${f(d)}: el banderín se refleja en el primero y esa imagen, en el segundo; el banderín final queda ${f(2 * d)} a la derecha del original, sin voltear`,
       vista: { x: [-4.6, 4.8], y: [-2.4, 2.6] }, cuadricula: { paso: 1 }, alto: 200,
       puntos: [pt('P', P3, { rotulo: 'P', color: 'o', lado: 90 }), pt('P1', refV(P3, 0), { rotulo: 'P′', hueco: true, lado: d === 2 ? 180 : 90 }), pt('P2', refV(refV(P3, 0), d), { rotulo: 'P″', color: 'f', lado: d < 2 ? 120 : d === 2 ? 0 : 30, lejos: 4 }),
-        pt('r1', [0, -2.4], { sinPunto: true }), pt('r2', [0, 2.6], { sinPunto: true }), pt('s1', [d, -2.4], { sinPunto: true }), pt('s2', [d, 2.6], { sinPunto: true })],
+        pt('r1', [0, -2.4], { sinPunto: true }), pt('r2', [0, 2.6], { sinPunto: true }), pt('s1', [d, -2.4], { sinPunto: true }), pt('s2', [d, 2.6], { sinPunto: true }), ...pa.puntos, ...pm.puntos, ...pb.puntos],
       regiones: [{ puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: r1, opacidad: 0.04, discontinua: true }, { puntos: r2, color: 'f', opacidad: 0.3, sinBorde: false }],
-      segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' }],
+      segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' }, pa.segmento, pm.segmento, pb.segmento],
       rotulos: [{ x: -0.25, y: -2, texto: 'r', color: 'i', ancla: 'end' }, { x: d + 0.25, y: -2, texto: 's', ancla: 'start' }],
     };
+    return acomoda(datos, new Set(datos.puntos.filter(q => q.rotulo)), new Set());
   };
   const PRED3 = 'Ahora los dos espejos se cruzan en ángulo recto en el punto O. El banderín se refleja primero en r, y esa imagen se refleja en s. ¿Qué movimiento único lleva el banderín original al final?';
   const cruz = (o = {}) => {
     const k = o.pasos || {}, orig = mueve(BAND, 3, 2.5), r1 = orig.map(q => [-q[0], q[1]]), r2 = r1.map(q => [q[0], -q[1]]);
+    const p0 = mueve(PALO, 3, 2.5), p1 = p0.map(q => [-q[0], q[1]]), pa = conPalo('~p', p0), pm = conPalo('~m', p1, { discontinua: true, grosor: 'fino', desde: k.a || 0 }), pb = conPalo('~q', p1.map(q => [q[0], -q[1]]), { desde: k.b || 0 });
     return {
       alt: o.alt || 'Dos espejos que se cruzan en ángulo recto en O, el espejo r vertical y el espejo s horizontal, y el banderín arriba a la derecha',
       vista: { x: [-3.8, 3.8], y: [-3.8, 3.8] }, cuadricula: { paso: 1 }, alto: 290,
       puntos: [pt('O', [0, 0], { rotulo: 'O', lado: -45, lejos: 2 }), pt('r1', [0, -3.8], { sinPunto: true }), pt('r2', [0, 3.8], { sinPunto: true }), pt('s1', [-3.8, 0], { sinPunto: true }), pt('s2', [3.8, 0], { sinPunto: true }),
-        pt('P', [3, 2.5], { rotulo: 'P', color: 'o', lado: 90 }),
+        pt('P', [3, 2.5], { rotulo: 'P', color: 'o', lado: 90 }), ...pa.puntos, ...(o.sol ? [...pm.puntos, ...pb.puntos] : []),
         ...(o.sol ? [pt('P1', [-3, 2.5], { rotulo: 'P′', hueco: true, lado: 90, desde: k.a || 0 }), pt('P2', [-3, -2.5], { rotulo: 'P″', color: 'f', lado: -90, desde: k.b || 0 })] : [])],
       regiones: [{ puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false },
         ...(o.sol ? [{ puntos: r1, opacidad: 0.04, discontinua: true, desde: k.a || 0 }, { puntos: r2, color: 'f', opacidad: 0.3, sinBorde: false, desde: k.b || 0 }] : [])],
-      segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' },
+      segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' }, pa.segmento, ...(o.sol ? [pm.segmento, pb.segmento] : []),
         ...(o.sol ? [{ de: 'P', a: 'P2', discontinua: true, grosor: 'fino', desde: k.c || 0 }] : [])],
       angulos: [{ en: 'O', de: 's2', a: 'r2', color: 'h' }],
       rotulos: [{ x: 0.3, y: -3.3, texto: 'r', color: 'i', ancla: 'start' }, { x: 3.4, y: -0.5, texto: 's', ancla: 'middle' }],
@@ -1090,7 +1116,7 @@
   const cmT = x => `${f(x)} cm`, grT = x => `${f(x)}°`;
   function casoParalelas(r) {
     const h1 = r.ent(-3, 3), sp = r.ent(1, 4) * r.de([-1, 1]), h2 = h1 + sp, P = [r.ent(-5, 5), r.ent(1, 5) * r.de([-1, 1])], Q = refV(P, h1), R = refV(Q, h2);
-    return { pregunta: `El punto P${par(P)} se refleja en la recta x = ${f(h1)}, y su imagen, en la recta x = ${f(h2)}. ¿Cuál es el punto final P″?`, datos: [D.xh, D.orden, D.dpar],
+    return { pregunta: `El punto P${par(P)} se refleja en la recta x = ${f(h1)}, y su imagen, en la recta x = ${f(h2)}. ¿Cuál es el punto final P″?`, datos: [D.orden, D.per],
       opciones: opsT(par(R), [
         { id: 'inicial', texto: par(refV(P, h2)), error: 'GE-SIM-inicial', siFuera: `La fórmula está bien usada, pero sobre P. El segundo reflejo se aplica a la imagen del primero, P′${par(Q)}, no al punto inicial.` },
         { id: 'orden', texto: par([P[0] - 2 * sp, P[1]]), error: 'GE-SIM-orden', siFuera: 'El tamaño de la traslación está bien: el doble de la separación. Pero va del primer eje hacia el segundo, y aquí quedó en sentido contrario.' },
@@ -1101,7 +1127,7 @@
   }
   function casoTraslada(r) {
     const d = r.de([12, 15, 18, 25, 35, 45, 60, 75]);
-    return { pregunta: `Dos espejos paralelos están separados ${d} cm. Una figura se refleja en uno, y esa imagen, en el otro. ¿Cuánto quedó trasladada la figura?`, datos: [D.dpar, D.dcor],
+    return { pregunta: `Dos espejos paralelos están separados ${d} cm. Una figura se refleja en uno, y esa imagen, en el otro. ¿Cuánto quedó trasladada la figura?`, datos: [D.mov],
       opciones: ops(2 * d, [
         { id: 'una', valor: d, error: 'GE-SIM-angulo', siFuera: 'Que sea una traslación está bien. Pero no mide lo que separa a los espejos, sino el doble: la figura cruza esa separación en cada reflejo.' },
         { id: 'mitad', valor: d / 2, error: 'GE-SIM-angulo', siFuera: 'La separación no se parte: se duplica. La mitad saldría si te dieran la traslación y pidieran la separación.' },
@@ -1111,7 +1137,7 @@
   }
   function casoGira(r) {
     const th = r.de([20, 25, 35, 40, 50, 55, 65, 70, 80]);
-    return { pregunta: `Dos ejes se cortan en O y forman un ángulo de ${th}°. Una figura se refleja en uno, y su imagen, en el otro. ¿Cuánto giró la figura alrededor de O?`, datos: [D.dpar, D.dcor],
+    return { pregunta: `Dos ejes se cortan en O y forman un ángulo de ${th}°. Una figura se refleja en uno, y su imagen, en el otro. ¿Cuánto giró la figura alrededor de O?`, datos: [D.mov],
       opciones: ops(2 * th, [
         { id: 'una', valor: th, error: 'GE-SIM-angulo', siFuera: 'Que sea un giro alrededor de O está bien. Pero no mide lo que abren los ejes, sino el doble.' },
         { id: 'media', valor: 180, error: 'GE-SIM-cancela', siFuera: 'Media vuelta sale solo cuando los ejes forman 90°. Con otro ángulo, el giro es el doble de ese ángulo.' },
@@ -1121,7 +1147,7 @@
   }
   function casoSepara(r) {
     const d = r.de([6, 9, 14, 16, 22, 26, 34, 42]);
-    return { pregunta: `Una figura se reflejó en un espejo, y su imagen, en otro espejo paralelo al primero. Quedó trasladada ${2 * d} cm. ¿Qué separación tienen los espejos?`, datos: [D.dpar],
+    return { pregunta: `Una figura se reflejó en un espejo, y su imagen, en otro espejo paralelo al primero. Quedó trasladada ${2 * d} cm. ¿Qué separación tienen los espejos?`, datos: [D.mov],
       opciones: ops(d, [
         { id: 'igual', valor: 2 * d, error: 'GE-SIM-angulo', siFuera: 'La traslación no es igual a la separación: es su doble. Entonces la separación es la mitad de lo que se trasladó la figura.' },
         { id: 'doble', valor: 4 * d, error: 'GE-SIM-angulo', siFuera: 'El doble va al revés: la traslación es el doble de la separación. Aquí te dan la traslación, así que se divide entre 2.' },
@@ -1134,7 +1160,7 @@
     if (Math.abs(P[0]) === Math.abs(P[1])) return null;
     const m1 = xPrimero ? [P[0], -P[1]] : refD(P), R = xPrimero ? refD(m1) : [m1[0], -m1[1]], alreves = xPrimero ? [P[1], -P[0]] : [-P[1], P[0]];
     const uno = xPrimero ? 'el eje x' : 'la recta y = x', dos = xPrimero ? 'la recta y = x' : 'el eje x';
-    return { pregunta: `El punto P${par(P)} se refleja en ${uno}, y su imagen, en ${dos}. ¿Cuál es el punto final P″?`, datos: [D.ex, D.yx, D.orden],
+    return { pregunta: `El punto P${par(P)} se refleja en ${uno}, y su imagen, en ${dos}. ¿Cuál es el punto final P″?`, datos: [D.orden, D.per],
       opciones: opsT(par(R), [
         { id: 'orden', texto: par(alreves), error: 'GE-SIM-orden', siFuera: `Las dos fórmulas están bien usadas, pero en el otro orden. Primero va ${uno}, y lo que sale se refleja en ${dos}.` },
         { id: 'primero', texto: par(m1), error: 'GE-SIM-inicial', siFuera: `Ese es P′, la imagen del primer reflejo. Falta reflejarlo en ${dos}.` },
@@ -1175,7 +1201,7 @@
         { s: 'P′', t: 'la imagen de P en r' },
         { s: dF('P″'), t: 'la imagen de P′ en s' },
       ],
-      controles: [{ id: 'd', etiqueta: 'separación', min: 0.5, max: 2.5, paso: 0.5, inicio: 0.5, unidad: '', decimales: 1 }],
+      controles: [{ id: 'd', etiqueta: 'separación', min: 0.5, max: 2.5, paso: 0.5, inicio: 2.5, unidad: '', decimales: 1 }],
       dibujo: v => ({ datos: mesa(v.d), estado: {} }),
       arrastres: [{ id: 'espejo-s', etiqueta: 'espejo s',
         donde: v => enPantalla(mesa(v.d), [v.d, 2.1]),
@@ -1211,7 +1237,7 @@
     },
     regla: {
       texto: 'Dos reflejos, primero en r y después en s, equivalen a un solo movimiento que no voltea la figura. Si los ejes son paralelos y están separados d, es una traslación de 2d, del primero hacia el segundo. Si se cortan en O y forman un ángulo θ, es un giro de 2θ alrededor de O; con 90°, media vuelta.',
-      ecuacion: [junto(['ejes paralelos:   traslación de 2d']), RL, junto(['ejes que se cortan:   giro de 2', dH('θ')])],
+      ecuacion: [junto(['ejes paralelos:']), RL, junto(['traslación de 2d']), RL, junto(['ejes que se cortan:']), RL, junto(['giro de 2', dH('θ')])],
       condicion: 'el segundo reflejo se aplica a la imagen que dejó el primero, no a la figura original. Si se cambia el orden, la traslación o el giro van en sentido contrario. Dos reflejos en el mismo eje devuelven la figura a su lugar.',
       voz: '¿Paralelos o se cortan? De eso depende todo.',
       dibujo: { pieza: PZ, datos: mesa(1.5, { alt: 'Dos ejes paralelos r y s: el punto P se refleja en r y da P′, y P′ se refleja en s y da P″, que queda trasladado el doble de la separación de los ejes' }), estado: {} },
@@ -1221,7 +1247,7 @@
     ahoraTu: {
       pieza: PZ,
       voz: 'Primero mira si los ejes son paralelos o se cortan.',
-      generar(s) { return conCuatro([casoParalelas, casoTraslada, casoGira, casoSepara, casoCadena][s % 5], azar(s + 7), firmasDe(EJ3, [PRED3])); },
+      generar(s) { return conCuatro([casoParalelas, casoTraslada, casoGira, casoSepara, casoCadena][s % 5], azar(s + 7), firmasDe(EJ3, [PRED3]), deResuelve(resuelve3, s)); },
     },
   };
 
@@ -1236,6 +1262,8 @@
       alt: `Una canica P colgada a ${f(h)} sobre un espejo acostado y su simétrico P′ a ${f(h)} debajo, en la misma perpendicular al espejo, que lo toca en H`,
       tresD: TD, vista: { x: [-3.6, 3.6], y: [-3.6, 3.4] },
       puntos: [pt('P', P, { rotulo: 'P', color: 'o', lado: 0 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: 0 }), pt('H', H, { rotulo: 'H', lado: 180, lejos: 6 })],
+      // La canica, una bolita naranja (lector en frío, 10 dic: solo se veía el aro de la manija).
+      circulos: [{ centro: P, r: 0.22, color: 'o', relleno: true }],
       regiones: [{ puntos: [[-2.5, 0, -2], [2.5, 0, -2], [2.5, 0, 2], [-2.5, 0, 2]], color: 'i', opacidad: 0.16, sinBorde: false }],
       segmentos: [{ de: 'P', a: 'H', color: 'o', grosor: 'variable', marcas: 1 }, { de: 'H', a: 'Q', color: 'f', grosor: 'variable', discontinua: true, marcas: 1 }],
 
@@ -1289,13 +1317,13 @@
   // Ejemplos de la idea 4. Cuentas rehechas aparte (simetria.test.js: cada simétrico se rehace con el pie de la
   // perpendicular al plano; distancias con sus tres coordenadas; planos de simetría, con nucleo/solidos3d.js).
   const EJ4 = [
-    ej(1, 'Reflejo en el piso', 'El piso es el plano xy. Halla el simétrico de P(2; 3; 4) respecto del piso.', [D.xyz, D.pl, D.pxy], null,
+    ej(1, 'Reflejo en el piso', 'El piso es el plano xy. Halla el simétrico de P(2; 3; 4) respecto del piso.', [D.xyz, D.pl], null,
       [['P está 4 arriba del piso. Su simétrico queda 4 debajo, en la misma vertical: x e y no cambian.', ['(2; 3; 4) → ', dF('(2; 3; −4)')]]],
       ['P′ = ', dF('(2; 3; −4)')]),
-    ej(1, 'Reflejo en el plano yz', 'Halla el simétrico de P(−1; 5; 2) respecto del plano yz.', [D.xyz, D.pxy, D.pxz, D.pyz], null,
+    ej(1, 'Reflejo en el plano yz', 'Halla el simétrico de P(−1; 5; 2) respecto del plano yz.', [D.xyz, D.pl], null,
       [['El plano yz contiene a los ejes y y z: la perpendicular a él va en la dirección de x. Cambia de signo la x.', ['(−1; 5; 2) → ', dF('(1; 5; 2)')]]],
       ['P′ = ', dF('(1; 5; 2)')]),
-    ej(1, 'Reflejo en el plano xz', 'Halla el simétrico de P(3; −2; 6) respecto del plano xz.', [D.xyz, D.pxy, D.pxz, D.pyz], null,
+    ej(1, 'Reflejo en el plano xz', 'Halla el simétrico de P(3; −2; 6) respecto del plano xz.', [D.xyz, D.pl], null,
       [['Cambia de signo la coordenada que no está en el nombre del plano: la y.', ['(3; −2; 6) → ', dF('(3; 2; 6)')]]],
       ['P′ = ', dF('(3; 2; 6)')]),
     ej(1, 'Una canica sobre un espejo', 'Una canica cuelga a 1,2 m sobre un espejo acostado en el piso. ¿A qué distancia de la canica está su simétrico respecto del espejo?', [D.pl],
@@ -1313,7 +1341,7 @@
       [['El plano corta a PP′ por su mitad. PP′ es vertical: solo cambia la z.', ['(7 + (−1)) ÷ 2 = 3']],
         ['El plano horizontal que pasa por esa altura es el buscado.', [dI('z = 3')]]],
       ['El plano ', dI('z = 3')]),
-    ej(2, 'Los planos de una caja', '¿Cuántos planos de simetría tiene un ladrillo, con largo, ancho y alto distintos?', [D.tp], null,
+    ej(2, 'Los planos de una caja', '¿Cuántos planos de simetría tiene un ladrillo, con largo, ancho y alto distintos?', [D.tp, 'Cada cara del ladrillo es un rectángulo que no es cuadrado: sus diagonales no son ejes de simetría.'], null,
       [['Un plano paralelo a dos caras opuestas, a media distancia entre ellas, refleja una en la otra. Hay tres pares de caras opuestas: tres planos.'],
         ['Un plano por la diagonal de una cara no sirve: la cara es un rectángulo, y su diagonal no es eje de simetría.']],
       [dF('3 planos'), ' de simetría']),
@@ -1321,7 +1349,7 @@
       [['P está 6 debajo del plano xy; su simétrico, 6 arriba, en la misma vertical.', ['P′(3; 4; 6)']],
         ['El segmento PP′ es vertical y mide el doble de la distancia al plano.', ['2 · 6 = ', dF('12')]]],
       ['PP′ = ', dF('12')]),
-    ej(2, 'Dos planos seguidos', 'P(1; 2; 3) se refleja en el plano xy, y su imagen, en el plano yz. Halla el punto final.', [D.xyz, D.pxy, D.pyz], null,
+    ej(2, 'Dos planos seguidos', 'P(1; 2; 3) se refleja en el plano xy, y su imagen, en el plano yz. Halla el punto final.', [D.xyz, D.pl], null,
       [['Primero cambia de signo la z; después, en lo que salió, la x.', ['(1; 2; 3)', FL, '(1; 2; −3)', FL, dF('(−1; 2; −3)')]]],
       ['P″ = ', dF('(−1; 2; −3)')]),
     ej(3, 'El cable más corto', 'En un cuarto, el piso es el plano xy y las coordenadas están en metros. Un cable va de A(0; 0; 2) a un punto del piso y de ahí a B(3; 4; 10). ¿Cuánto mide, como mínimo?', [D.pxy, D.cons3, D.recto, D.d3], null,
@@ -1337,7 +1365,7 @@
       [['Respecto de un punto, en el espacio pasa lo mismo que en el plano: el centro queda en la mitad. Cambian las tres coordenadas.', ['P′(−2; 3; −5)']],
         ['Con la distancia entre dos puntos:', ['√(4² + 6² + 10²) = √152 ≈ ', dF('12,33')]]],
       ['P′ = ', dF('(−2; 3; −5)'), '; PP′ ≈ ', dF('12,33')]),
-    ej(3, 'Pirámide de base cuadrada', '¿Cuántos planos de simetría tiene una pirámide regular de base cuadrada?', [D.tp, D.te], null,
+    ej(3, 'Pirámide de base cuadrada', '¿Cuántos planos de simetría tiene una pirámide regular de base cuadrada?', [D.tp, D.te, 'Los ejes de simetría de un cuadrado son sus dos diagonales y las dos rectas que unen puntos medios de lados opuestos.'], null,
       [['Todo plano de simetría debe dejar la punta en su lugar: pasa por ella y es vertical.'],
         ['En la base, ese plano deja una recta que tiene que ser eje del cuadrado, y el cuadrado tiene 4 ejes: 4 planos.'],
         ['No hay plano horizontal: la punta no tiene pareja abajo.']],
@@ -1423,7 +1451,7 @@
   function casoPlanoCoord(r) {
     const P = [r.ent(1, 6) * r.de([-1, 1]), r.ent(1, 6) * r.de([-1, 1]), r.ent(1, 6) * r.de([-1, 1])], t = r.ent(0, 2);
     const nom = ['xy', 'xz', 'yz'], cam = [2, 1, 0], ref = i => P.map((v, j) => (j === cam[i] ? -v : v)), otros = [0, 1, 2].filter(i => i !== t);
-    return { pregunta: `¿Cuál es el simétrico de P${tri(P)} respecto del plano ${nom[t]}?`, datos: [D.xyz, D.pxy, D.pxz, D.pyz],
+    return { pregunta: `¿Cuál es el simétrico de P${tri(P)} respecto del plano ${nom[t]}?`, datos: [D.xyz, D.pl],
       opciones: opsT(tri(ref(t)), otros.map(i => ({ id: `p${nom[i]}`, texto: tri(ref(i)), error: 'GE-SIM1', siFuera: `Cambiar un solo signo está bien. Pero ese punto es el reflejo en el plano ${nom[i]}: respecto del plano ${nom[t]} cambia la coordenada que no está en su nombre.` }))
         .concat([{ id: 'tres', texto: tri(P.map(v => -v)), error: 'GE-SIM2', siFuera: 'Cambiar los tres signos es la simetría respecto del origen, que es un punto. Respecto de un plano cambia una sola coordenada: la perpendicular a él.' }])),
       solucion: { texto: `El plano ${nom[t]} contiene a los ejes ${nom[t][0]} y ${nom[t][1]}: la perpendicular va en la dirección de ${'xyz'[cam[t]]}, y esa coordenada cambia de signo.`, ecuacion: junto([tri(P), FL, dF(tri(ref(t)))]) } };
@@ -1432,7 +1460,7 @@
     const c = r.ent(1, 4), P = [r.ent(1, 5) * r.de([-1, 1]), r.ent(1, 5) * r.de([-1, 1]), c + r.ent(1, 5)], z = 2 * c - P[2];
     if (z === 0 || c - P[2] === z) return null;
     const con = v => [P[0], P[1], v];
-    return { pregunta: `¿Cuál es el simétrico de P${tri(P)} respecto del plano horizontal z = ${f(c)}?`, datos: [D.xyz, D.pl, D.pxy, D.pzc],
+    return { pregunta: `¿Cuál es el simétrico de P${tri(P)} respecto del plano horizontal z = ${f(c)}?`, datos: [D.xyz, D.pl],
       opciones: opsT(tri(con(z)), [
         { id: 'piso', texto: tri(con(-P[2])), error: 'GE-SIM1', siFuera: `Cambiar el signo de z sirve cuando el plano es el xy, a altura 0. Este plano está a altura ${f(c)}: la z pasa a 2 · ${f(c)} − ${f(P[2])}.` },
         { id: 'una', texto: tri(con(c - P[2])), error: 'GE-SIM3', siFuera: `Dejar x e y iguales está bien. Pero la z no es ${f(c)} − ${f(P[2])}: hay que llegar al plano y bajar otro tanto, por eso c va dos veces.` },
@@ -1483,7 +1511,8 @@
     // Lee: el espejo como plano, las tres coordenadas y qué mirar. No cuenta planos de ningún sólido (la predicción).
     lee: {
       tarjetas: [
-        { titulo: 'Del papel al espacio', texto: 'En una hoja, el espejo era una recta. En el espacio, un espejo es una superficie plana: un plano. Aquí hay un espejo acostado sobre la mesa y una canica colgada encima. La recta que cae a plomo sobre el espejo es una perpendicular al plano.' },
+        { titulo: 'Del papel al espacio', texto: 'En una hoja, el espejo era una recta. En el espacio, un espejo es una superficie plana: un plano. Aquí hay un espejo acostado sobre la mesa y una canica colgada encima. La recta que cae a plomo sobre el espejo es una perpendicular al plano.',
+          pieza: PZ, dibujo: { datos: planoFig(1.5, 0), estado: {} } },
         { titulo: 'Tres coordenadas', texto: 'En el espacio un punto necesita tres números: (x; y; z). Los dos primeros lo ubican sobre el piso, como en la hoja, y z dice a qué altura está. El piso es el plano xy; los planos xz y yz son dos paredes que se juntan en una esquina.' },
         { titulo: 'Sólidos y planos de simetría', texto: 'Un sólido es un cuerpo con volumen, como una caja o un cubo, que tiene caras planas y aristas. Si un plano lo parte en dos mitades y cada una es el reflejo de la otra, ese plano es un plano de simetría del sólido.' },
         { titulo: 'Qué mirar al jugar', texto: 'Sube y baja la canica. Mira por dónde se va de P a su reflejo P′, y compara las dos distancias al espejo.' },
@@ -1554,7 +1583,7 @@
     ahoraTu: {
       pieza: PZ,
       voz: '¿Qué coordenada es perpendicular al plano? Esa es la que cambia.',
-      generar(s) { return conCuatro([casoPlanoCoord, casoPlanoAltura, casoDistPlano, casoSolido, casoCable][s % 5], azar(s + 7), firmasDe(EJ4, [PRED4])); },
+      generar(s) { return conCuatro([casoPlanoCoord, casoPlanoAltura, casoDistPlano, casoSolido, casoCable][s % 5], azar(s + 7), firmasDe(EJ4, [PRED4]), deResuelve(resuelve4, s)); },
     },
   };
 
