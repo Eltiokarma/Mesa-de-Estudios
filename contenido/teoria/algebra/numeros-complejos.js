@@ -682,7 +682,7 @@
     { nivel: 2, titulo: 'El cuadrado de un complejo',
       enunciado: ['¿Cuánto es (3 + 2i)²?'], datos: [DD.producto, 'Cuadrado de un binomio: (x + y)² = x² + 2xy + y²'],
       solucion: [{ texto: 'Con el cuadrado del binomio:', ecuacion: ['9 + 12i + 4i²'] },
-        { texto: 'El término 4i² vale −4:', ecuacion: ['9 − 4 = 5'] }],
+        { texto: 'El término 4i² vale −4 y va a la parte real; el 12i queda como parte imaginaria:', ecuacion: ['9 + 12i − 4 = 5 + 12i'] }],
       respuesta: [MR('5 + 12i')] },
     { nivel: 2, titulo: 'Cuatro potencias seguidas',
       enunciado: ['¿Cuánto es i¹³ + i¹⁴ + i¹⁵ + i¹⁶?'], datos: [DD.ciclo],
