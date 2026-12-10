@@ -513,7 +513,7 @@
       voz: 'Cada parte se suma con la de su mismo tipo.',
       leyenda: [{ s: Z, t: 'el complejo que mueves: a + bi' }, { s: Wt, t: 'el complejo fijo, 1 + 2i' }, { s: MR('z + w'), t: 'la suma: del origen al final' }],
       controles: [
-        { id: 'a', etiqueta: 'a, parte real de z', min: -1, max: 4, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+        { id: 'a', etiqueta: 'a, parte real de z', min: -1, max: 4, paso: 1, inicio: 3, decimales: 0, color: 'c-o' },
         { id: 'b', etiqueta: 'b, parte imaginaria de z', min: -3, max: 2, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
       ],
       dibujo: v => ({ datos: dibujoSuma(v).datos, estado: {} }),
@@ -657,7 +657,7 @@
       respuesta: ['i²² = ', MR('−1')] },
     { nivel: 1, titulo: 'Un cuarto de vuelta',
       enunciado: ['¿Cuánto es (2 + 3i)·i?'], datos: [DD.producto],
-      figura: PL({ ventana: [-4, -1, 4, 4], flechas: [fl([2, 3], 'o', 'z')] }),
+      figura: PL({ ventana: [-4, -1, 4, 4], flechas: [fl([2, 3], 'o', '2 + 3i')] }),
       solucion: [{ texto: 'Se distribuye la i y se cambia i² por −1:', ecuacion: ['2i + 3i² = 2i − 3'] },
         { texto: 'Es la misma flecha, girada 90° en sentido antihorario.' }],
       respuesta: [MR('−3 + 2i')] },
@@ -697,7 +697,7 @@
     { nivel: 3, titulo: 'Una potencia de 1 + i',
       enunciado: ['¿Cuánto vale (1 + i)⁸?'],
       alternativas: ['16i', '16', '−16', '256', '8'],
-      datos: [DD.producto, DD.ciclo, 'Una potencia de potencia multiplica los exponentes: (x²)⁴ = x⁸'],
+      datos: [DD.producto, DD.ciclo, 'Una potencia de potencia multiplica los exponentes: (x³)² = x⁶'],
       solucion: [
         { texto: 'El cuadrado es muy simple:', ecuacion: ['(1 + i)² = 1 + 2i + i² = 2i'] },
         { texto: 'Y la potencia 8 es ese cuadrado a la cuarta:', ecuacion: ['(2i)⁴ = 16·i⁴ = 16'] },
@@ -727,10 +727,10 @@
     { nivel: 3, titulo: 'Una potencia de 1 − i',
       enunciado: ['¿Cuánto vale (1 − i)⁶?'],
       alternativas: ['−8i', '−8', '8', '64i', '8i'],
-      datos: [DD.producto, DD.ciclo, 'Una potencia de potencia multiplica los exponentes: (x²)³ = x⁶'],
+      datos: [DD.producto, DD.ciclo, 'Una potencia de potencia multiplica los exponentes: (x³)⁴ = x¹²'],
       solucion: [
-        { texto: 'El cuadrado:', ecuacion: ['(1 − i)² = 1 − 2i + i² = −2i'] },
-        { texto: 'Al cubo, el signo menos se queda (exponente impar):', ecuacion: ['(−2i)³ = −8·i³', SEP, '−8·(−i) = 8i'] },
+        { texto: 'La sexta potencia es el cubo del cuadrado. Primero el cuadrado:', ecuacion: ['(1 − i)⁶ = ((1 − i)²)³', SEP, '(1 − i)² = 1 − 2i + i² = −2i'] },
+        { texto: 'Después el cubo de −2i: el 2 se eleva al cubo y el signo menos se queda, porque el exponente es impar:', ecuacion: ['(−2i)³ = −8·i³', SEP, '−8·(−i) = 8i'] },
         { texto: '−8i olvida que i³ = −i. −8 y 8 toman i³ como 1 o como −1. 64i eleva 2 a la sexta.' },
       ],
       respuesta: [MR('8i')] },
@@ -854,7 +854,7 @@
     },
     mundo: MUNDO_2,
     resuelve: { pieza: 'alg-complejo', generar: s => resolverCaso(TIPOS2, s) },
-    ahoraTu: { pieza: 'alg-complejo', voz: 'Distribuye, y cambia i² por −1.', generar: s => ahoraCaso(TIPOS2, s) },
+    ahoraTu: { pieza: 'alg-complejo', voz: 'Cada i es un cuarto de vuelta, e i² = −1.', generar: s => ahoraCaso(TIPOS2, s) },
   };
 
   // ---------- Idea 3: conjugado, módulo y división (un cerro reflejado en el lago) ----------
@@ -980,7 +980,7 @@
         { texto: 'Se simplifica: 8 es 4 por 2, y la raíz de 4 sale como 2.' }],
       respuesta: [MR('2√2')] },
     { nivel: 2, titulo: 'Una división',
-      enunciado: ['¿Cuánto es (5 + 5i) ÷ (1 + 2i)?'], datos: [DD.div, DD.conj, DD.i2],
+      enunciado: ['¿Cuánto es (5 + 5i) ÷ (1 + 2i)?'], datos: [DD.div, DD.conj, DD.zzc, DD.i2],
       solucion: [{ texto: 'Se multiplica arriba y abajo por 1 − 2i:', ecuacion: ['abajo: 1² + 2² = 5', SEP, 'arriba: 5 − 10i + 5i − 10i²'] },
         { texto: 'Arriba queda 15 − 5i, y cada parte se divide entre 5.' }],
       respuesta: [MR('3 − i')] },
@@ -1030,7 +1030,8 @@
       solucion: [
         { texto: 'Primero el producto:', ecuacion: ['3 − i + 6i − 2i² = 5 + 5i'] },
         { texto: 'Después el módulo:', ecuacion: ['√(5² + 5²) = √50'] },
-        { texto: '√50 se simplifica: 50 es 25 por 2. 10 suma las partes, 50 no saca la raíz, 25 es un solo cuadrado y 5, una sola parte.' },
+        { texto: '√50 se simplifica: 50 es 25 por 2, y la raíz de 25 sale como 5.', ecuacion: ['√50 = √25 · √2 = 5√2'] },
+        { texto: 'Las otras: 10 suma las partes, 50 no saca la raíz, 25 es un solo cuadrado y 5, una sola parte.' },
       ],
       respuesta: [ab(Z), ' = ', MR('5√2')] },
     { nivel: 3, titulo: 'Conjugado y cuadrado',
@@ -1052,9 +1053,9 @@
   const MUNDO_3 = {
     hecho: 'La corriente de casa se calcula con módulos',
     parrafos: [
-      'La corriente de los enchufes cambia de sentido 60 veces por segundo. Un ventilador se le opone de dos maneras: con su resistencia, que la frena, y con el alambre enrollado de su motor, que la retrasa. En 1893, el ingeniero Charles Steinmetz propuso juntar las dos en un solo complejo, la impedancia.',
-      ['La resistencia es la parte real, y el efecto del alambre enrollado, la imaginaria. Lo que de verdad limita la corriente es el módulo de ese complejo, que se mide en ohmios. En un ventilador con 30 ohmios de resistencia y 40 del enrollado, el módulo es este:',
-        { linea: ['√(30² + 40²) = 50 ohmios'] }],
+      'En el Perú, la corriente de los enchufes da 60 idas y vueltas por segundo: es alterna. Un ventilador se le opone de dos maneras: con su resistencia, que la frena, y con el alambre enrollado de su motor, que la retrasa. En 1893, el ingeniero Charles Steinmetz propuso juntar las dos en un solo complejo, la impedancia.',
+      ['La resistencia es la parte real, y el efecto del alambre enrollado, la imaginaria. Lo que de verdad limita la corriente es el módulo de ese complejo, que se mide en ohmios. En un ventilador con 300 ohmios de resistencia y 400 del enrollado, el módulo es este:',
+        { linea: ['√(300² + 400²) = 500 ohmios'] }],
     ],
     pregunta: {
       texto: 'Una bomba de agua tiene 60 ohmios de resistencia y 80 del enrollado. ¿Cuánto mide el módulo de su impedancia?',
@@ -1091,7 +1092,7 @@
         { titulo: 'El conjugado', texto: ['El conjugado de un complejo es su reflejo en el eje real, que hace de orilla. Se escribe con una raya encima, z̄, y solo cambia el signo de la parte imaginaria: la parte real queda igual.'],
           ecuacion: [Z, ' = 3 + 2i', SEP, cj(Z), ' = 3 − 2i'] },
         { titulo: 'El módulo', texto: ['El módulo de z es el largo de su flecha: la distancia del punto al origen. Se escribe |z|. Las dos partes son los catetos de un triángulo rectángulo y la flecha es su hipotenusa: se calcula con el teorema de Pitágoras.'],
-          ecuacion: [ab('3 + 4i'), ' = √(3² + 4²) = 5'] },
+          ecuacion: [ab('5 + 12i'), ' = √(5² + 12²) = 13'] },
         { titulo: 'Qué mirar al jugar', texto: ['Mueve ', Z, ' y mira su conjugado, del otro lado del eje real. La lectura dice cuánto mide cada flecha. Fíjate qué cambia y qué no cambia al reflejar.'] },
       ],
     },
@@ -1107,8 +1108,8 @@
       voz: 'El reflejo mide lo mismo que z.',
       leyenda: [{ s: Z, t: 'el complejo que mueves' }, { s: MR('z̄'), t: 'su conjugado: el reflejo' }, { s: '|z|', t: 'el módulo: el largo de la flecha' }],
       controles: [
-        { id: 'a', etiqueta: 'a, parte real de z', min: -4, max: 4, paso: 1, inicio: 2, decimales: 0, color: 'c-o' },
-        { id: 'b', etiqueta: 'b, parte imaginaria de z', min: -4, max: 4, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+        { id: 'a', etiqueta: 'a, parte real de z', min: -4, max: 4, paso: 1, inicio: -2, decimales: 0, color: 'c-o' },
+        { id: 'b', etiqueta: 'b, parte imaginaria de z', min: -4, max: 4, paso: 1, inicio: 3, decimales: 0, color: 'c-o' },
       ],
       dibujo: v => ({ datos: dibujoConj(v).datos, estado: {} }),
       lectura: v => [Z, ` = ${fz([v.a, v.b])} y `, MR(`z̄ = ${fz([v.a, -v.b])}`), `: |z| = |z̄| = ${raiz(v.a * v.a + v.b * v.b)}`],
@@ -1125,14 +1126,14 @@
         { id: 'cuad', texto: '15 + 8i', error: 'TAL-CUADRADO', siFuera: 'Bien distribuir. Pero multiplicaste 4 + i por sí mismo: eso es z². El conjugado tiene la parte imaginaria con el otro signo, 4 − i.' },
         { id: 'raiz', texto: '√17', error: 'TAL-PIDE-OTRA', siFuera: 'Bien pensar en el largo de la flecha. Pero ese es el módulo; el producto de z por su conjugado es el módulo al cuadrado.' },
       ],
-      dibujo: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'i', 'z̄')] }),
-      revelar: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'i', 'z̄')], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4 }] }),
+      dibujo: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'f', 'z̄')] }),
+      revelar: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'f', 'z̄')], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4 }] }),
       coincide: 'Coincide: los términos con i se cancelan y queda 16 + 1 = 17, un número real. Es el cuadrado del módulo de z.',
       noCoincide: 'Revisemos: (4 + i)(4 − i) = 16 − 4i + 4i − i². Los términos con i se cancelan, y −i² vale +1: queda 17.',
     },
     mira: {
       pieza: 'alg-complejo',
-      datos: { ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z', { desde: 1 }), fl([4, -1], 'i', 'z̄', { desde: 1 })], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4, desde: 1 }, { de: [0, 0], a: [4, 0], color: 'f', desde: 4, rotulo: '4' }, { de: [4, 0], a: [4, 1], color: 'f', desde: 4 }] },
+      datos: { ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z', { desde: 1 }), fl([4, -1], 'f', 'z̄', { desde: 1 })], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4, desde: 1 }, { de: [0, 0], a: [4, 0], desde: 4, rotulo: '4' }, { de: [4, 0], a: [4, 1], desde: 4 }] },
       voz: 'Término por término.',
       pasos: [
         { estado: { corte: 1 }, texto: 'z = 4 + i y su conjugado, 4 − i, son reflejo uno del otro: misma parte real, parte imaginaria con el signo contrario.' },
@@ -1147,11 +1148,11 @@
       ecuacion: [ab(Z), ' = √(a² + b²)', SEP, Z, ' · ', cj(Z), ' = a² + b²', SEP, '(4 + i)(4 − i) = 16 + 1 = ', MR('17'), SEP, { frac: [Z, Wt] }, ' = ', { frac: [[Z, ' · ', cj(Wt)], ['|w|²']] }],
       condicion: 'el denominador no es 0. Conjugar cambia solo el signo de la parte imaginaria; si se cambian los dos signos sale −z, el opuesto, que es otra flecha.',
       voz: 'Un complejo por su reflejo da un número real.',
-      dibujo: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'i', 'z̄')], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4 }] }),
+      dibujo: PL({ ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z'), fl([4, -1], 'f', 'z̄')], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4 }] }),
     },
     mundo: MUNDO_3,
     resuelve: { pieza: 'alg-complejo', generar: s => resolverCaso(TIPOS3, s) },
-    ahoraTu: { pieza: 'alg-complejo', voz: 'El conjugado solo cambia un signo.', generar: s => ahoraCaso(TIPOS3, s) },
+    ahoraTu: { pieza: 'alg-complejo', voz: 'Mira qué piden: el reflejo, el largo o un cociente.', generar: s => ahoraCaso(TIPOS3, s) },
   };
 
   // ---------- Idea 4: forma polar, largo y ángulo (la pantalla de un radar) ----------
@@ -1294,7 +1295,7 @@
         { texto: '450° es una vuelta entera y 90° más: la flecha apunta hacia arriba.', ecuacion: ['450° − 360° = 90°'] }],
       respuesta: [MR('8i')] },
     { nivel: 2, titulo: 'Un cociente con ángulo negativo',
-      enunciado: [`¿Cuánto es (6${NB}cis${NB}30°) ÷ (3${NB}cis${NB}120°), en forma binómica?`], datos: [DD.polar, DD.divPolar, 'cos 270° = 0 ; sen 270° = −1'],
+      enunciado: [`¿Cuánto es (6${NB}cis${NB}30°) ÷ (3${NB}cis${NB}120°), en forma binómica?`], datos: [DD.polar, DD.divPolar, 'Un argumento negativo se lleva entre 0° y 360° sumando 360°', 'cos 270° = 0 ; sen 270° = −1'],
       solucion: [{ texto: 'Módulos divididos, argumentos restados:', ecuacion: ['6 ÷ 3 = 2', SEP, '30° − 120° = −90°'] },
         { texto: 'Girar 90° hacia atrás deja la flecha en 270°, apuntando hacia abajo.', ecuacion: ['−90° + 360° = 270°'] }],
       respuesta: [MR('−2i')] },
@@ -1335,13 +1336,13 @@
       ],
       respuesta: [Z, ' = ', MR(`1 + ${R3I}`)] },
     { nivel: 3, titulo: 'Tres complejos en polar',
-      enunciado: ['Si ', Z, `${ig('6 cis 80°')}, `, Wt, `${ig('2 cis 70°')} y u${ig('3 cis 30°')}, ¿cuánto es (`, Z, ' · ', Wt, ') ÷ u?'],
-      alternativas: [`4${NB}cis${NB}180°`, `−2 − 2${R3I}`, `2 + 2${R3I}`, `5${NB}cis${NB}120°`, `−2 + 2${R3I}`],
-      datos: [DD.prodPolar, DD.divPolar, DD.partesPolar, 'cos 120° = −1/2 ; sen 120° = √3/2', 'u es un tercer complejo'],
+      enunciado: ['Si ', Z, `${ig('6 cis 80°')}, `, Wt, `${ig('2 cis 70°')} y u${ig('3 cis 30°')}, ¿cuánto es (`, Z, ' · ', Wt, ') ÷ u, en forma binómica?'],
+      alternativas: ['−4', `−2 − 2${R3I}`, `2 + 2${R3I}`, `−6 + 6${R3I}`, `−2 + 2${R3I}`],
+      datos: [DD.prodPolar, DD.divPolar, DD.partesPolar, 'cos 120° = −1/2 ; sen 120° = √3/2', 'cos 180° = −1 ; sen 180° = 0', 'u es un tercer complejo'],
       solucion: [
         { texto: 'Módulos y argumentos, cada uno por su lado:', ecuacion: ['6 · 2 ÷ 3 = 4', SEP, '80° + 70° − 30° = 120°'] },
         { texto: 'En binómica:', ecuacion: ['a = 4·(−1/2) = −2', SEP, 'b = 4·(√3/2) = 2√3'] },
-        { texto: `El de 180° suma los tres ángulos. −2 − 2${R3I} y 2 + 2${R3I} fallan en un signo. El de módulo 5 suma y resta los módulos.` },
+        { texto: `−4 suma los tres ángulos: 4 cis 180° = −4. −2 − 2${R3I} y 2 + 2${R3I} fallan en un signo. −6 + 6${R3I} no divide el módulo entre 3: es 12 cis 120°.` },
       ],
       respuesta: [MR(`−2 + 2${R3I}`)] },
     { nivel: 3, titulo: 'Un punto del cuarto cuadrante',
@@ -1382,8 +1383,8 @@
   const Z4 = [2, 30];
   const dibujoPolar = v => {
     const R = Z4[0] * v.r, T = Z4[1] + v.t;
-    return PL({ ventana: [-5, -5, 5, 5], cada: 2, flechas: [fl(xy(...Z4).map(limpio), 'o', 'z'), fl(xy(v.r, v.t).map(limpio), 'i', 'w'), fl(xy(R, T).map(limpio), 'f', 'z · w')],
-      arcos: [{ de: 0, a: T, color: 'h', rotulo: G(T), radio: 14 }],
+    return PL({ ventana: [-4.5, -2.5, 4.5, 4.5], flechas: [fl(xy(...Z4).map(limpio), 'o', 'z'), fl(xy(v.r, v.t).map(limpio), 'i', 'w'), fl(xy(R, T).map(limpio), 'f', 'z · w')],
+      arcos: [{ de: 0, a: T, color: 'h', rotulo: G(T), radio: 24 }],
       alt: `Plano complejo: z mide 2 con ángulo 30°, w mide ${f(v.r)} con ángulo ${G(v.t)}, y z · w mide ${f(R)} con ángulo ${G(T)}.` });
   };
   const polar = {
@@ -1453,15 +1454,15 @@
       ],
     },
     regla: {
-      texto: 'Todo complejo distinto de 0 se puede dar con su módulo r y su argumento θ: es la forma polar, z = r cis θ. Al multiplicar, los módulos se multiplican y los argumentos se suman; al dividir, se dividen y se restan. Con θ en radianes se escribe también r·eⁱᶿ, la forma exponencial.',
+      texto: 'Todo complejo distinto de 0 se puede dar con su módulo r y su argumento θ: es la forma polar, z = r cis θ. Al multiplicar, los módulos se multiplican y los argumentos se suman; al dividir, se dividen y se restan. Hay una tercera escritura, la forma exponencial, r·eⁱᶿ: dice lo mismo que r cis θ, con el ángulo en radianes, otra unidad de ángulo en la que π rad = 180°.',
       ecuacion: ['r cis ', TH, ' = r(cos ', TH, ' + i sen ', TH, ')', SEP, 'a = r cos ', TH, ' ; b = r sen ', TH, SEP, Z, `${ig('6 cis 150°')} ; `, Wt, `${ig('2 cis 30°')}`, SEP, Z, ' ÷ ', Wt, ' = ', MR(cis(3, 120))],
       condicion: 'el complejo no es 0, que no tiene argumento. El argumento se elige según el cuadrante del punto: si solo se mira el triángulo, sale un ángulo del primer cuadrante, que puede ser otro número.',
-      voz: 'Los largos se multiplican; los ángulos se suman.',
+      voz: 'Al dividir, los largos se dividen y los ángulos se restan.',
       dibujo: PL({ ventana: [-7, -2, 3, 5], numeros: false, flechas: [fl(xy(6, 150).map(limpio), 'o', 'z'), fl(xy(2, 30).map(limpio), 'i', 'w'), fl(xy(3, 120).map(limpio), 'f', 'z ÷ w')] }),
     },
     mundo: MUNDO_4,
     resuelve: { pieza: 'alg-complejo', generar: s => resolverCaso(TIPOS4, s) },
-    ahoraTu: { pieza: 'alg-complejo', voz: 'Módulos por un lado, ángulos por otro.', generar: s => ahoraCaso(TIPOS4, s) },
+    ahoraTu: { pieza: 'alg-complejo', voz: 'Largo y ángulo; o las partes, con coseno y seno.', generar: s => ahoraCaso(TIPOS4, s) },
   };
 
   // ---------- Idea 5: potencias y raíces (la rueda de la feria) ----------
@@ -1643,7 +1644,7 @@
     { nivel: 3, titulo: 'Una raíz y su cuadrado',
       enunciado: ['u es la raíz cúbica de −8 que está en el primer cuadrante. ¿Cuánto vale u², en forma binómica?'],
       alternativas: ['4', `−2 − 2√3${NB}i`, `2 + 2√3${NB}i`, `1 + √3${NB}i`, `−2 + 2√3${NB}i`],
-      datos: [`−8 = ${c5(8, 180)}`, DD.raices, DD.moivre, 'cos 120° = −1/2 ; sen 120° = √3/2', 'u es el complejo que se busca'],
+      datos: [`−8 = ${c5(8, 180)}`, DD.raices, DD.moivre, 'cos 120° = −1/2 ; sen 120° = √3/2'],
       solucion: [
         { texto: 'Las raíces miden 2 y sus argumentos son 180° ÷ 3 = 60°, y después 180° y 300°. En el primer cuadrante está la de 60°.' },
         { texto: 'Su cuadrado, por De Moivre:', ecuacion: ['2² = 4', SEP, '2 · 60° = 120°', SEP, '4·(−1/2) = −2', SEP, '4·(√3/2) = 2√3'] },
@@ -1669,7 +1670,7 @@
     hecho: 'Los cables de alta tensión van de tres en tres',
     parrafos: [
       'Las torres de alta tensión llevan sus cables de tres en tres, y no es casualidad. La electricidad se produce y se transporta en tres ondas iguales, las tres fases, y cada una va retrasada un tercio de vuelta respecto de la anterior.',
-      ['Los ingenieros dibujan cada fase como un complejo de módulo 1, y las tres apuntan a 0°, 120° y 240°. Son justo las tres raíces cúbicas de 1, los vértices de un triángulo equilátero. Cuando las tres llevan la misma carga, su suma es 0, y por eso el cable de retorno puede ser delgado:',
+      ['Los ingenieros dibujan cada fase como un complejo, las tres del mismo módulo. Tomando ese módulo como 1, apuntan a 0°, 120° y 240°: son justo las tres raíces cúbicas de 1, los vértices de un triángulo equilátero. Cuando las tres llevan la misma carga, su suma es 0, y por eso la línea no necesita un cable de vuelta:',
         { linea: ['cis 0° + cis 120° + cis 240° = 0'] }],
     ],
     figura: PL({ ventana: [-2, -2, 2, 2], numeros: false, circulos: [{ r: 1, discontinua: true }], flechas: [fl([1, 0], 'f', 'fase 1'), fl(xy(1, 120).map(limpio), 'f', 'fase 2'), fl(xy(1, 240).map(limpio), 'f', 'fase 3')],
@@ -1691,7 +1692,7 @@
   const CIRC1 = { ventana: [-2, -2, 2, 2], numeros: false, circulos: [{ r: 1, discontinua: true }] };
   const dibujoPot = v => {
     const p = k => xy(1, k * v.t).map(limpio);
-    return PL(Object.assign({}, CIRC1, { flechas: [fl(p(1), 'o', 'u'), fl(p(2), null, 'u²', { discontinua: true }), fl(p(3), 'f', 'u³')], puntos: [pt([1, 0], null, '1', { hueco: true, hacia: [1, -1] })],
+    return PL(Object.assign({}, CIRC1, { ventana: [-1.7, -1.7, 1.7, 1.7], flechas: [fl(p(1), 'o', 'u', { en: 0.8 }), fl(p(2), null, 'u²', { en: 0.8 }), fl(p(3), 'f', 'u³', { en: 0.8 })], puntos: [pt([1, 0], null, '1', { hueco: true, hacia: [1, -1] })],
       alt: `Circunferencia de radio 1: u apunta a ${G(v.t)}, u² a ${G(red(2 * v.t))} y u³ a ${G(red(3 * v.t))}.` }));
   };
   const cuadrado = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -1724,14 +1725,14 @@
         pista: 'Tres veces el ángulo tiene que dar una vuelta entera, o dos.',
       },
       voz: 'Cada potencia suma otra vez el mismo ángulo.',
-      leyenda: [{ s: MZ('u'), t: 'la flecha de largo 1 que giras' }, { s: MR('u³'), t: 'u por u por u' }, { s: '1', t: 'el punto de llegada' }],
+      leyenda: [{ s: MZ('u'), t: 'la flecha de largo 1 que giras' }, { s: 'u²', t: 'u por u, en tinta' }, { s: MR('u³'), t: 'u por u por u' }, { s: '1', t: 'el punto de llegada' }],
       controles: [{ id: 't', etiqueta: 'ángulo de u', min: 0, max: 345, paso: 15, inicio: 45, unidad: '°', decimales: 0, color: 'c-o' }],
       dibujo: v => ({ datos: dibujoPot(v).datos, estado: {} }),
       lectura: v => [MR('u³'), `: ángulo 3 · ${G(v.t)} = ${G(3 * v.t)}${v.t !== 0 && (3 * v.t) % 360 === 0 ? ', vueltas enteras: es 1' : ''}`],
       minimo: 4,
     },
     predice: {
-      pregunta: 'Con el cubo encontraste más de un número que llega a 1. ¿Cuántos complejos distintos u cumplen u⁴ = 1?',
+      pregunta: 'En el juego, con el cubo, más de un ángulo lleva u³ justo a 1. ¿Cuántos complejos distintos u cumplen u⁴ = 1?',
       datos: ['u⁴ = u · u · u · u', 'Al multiplicar, los módulos se multiplican y los argumentos se suman', 'Una vuelta entera, 360°, deja la flecha donde estaba'],
       voz: '¿Qué ángulos, sumados cuatro veces, dan vueltas enteras?',
       opciones: [
@@ -1762,7 +1763,7 @@
     regla: {
       texto: 'Fórmula de De Moivre: al elevar a la n, el módulo se eleva a la n y el argumento se multiplica por n. Al revés, todo complejo distinto de 0 tiene n raíces n-ésimas: todas con el mismo módulo, la raíz n-ésima de r, y con argumentos separados 360° ÷ n. Son los vértices de un polígono regular.',
       ecuacion: ['(r cis ', TH, ')ⁿ = rⁿ cis (n·', TH, ')', SEP, 'argumentos de las raíces: (', TH, ' + 360°·k) ÷ n', SEP, 'u⁴ = 1: ', MR('1, i, −1 y −i')],
-      condicion: 'n es un entero positivo y, en las raíces, k recorre 0, 1, …, n − 1. Con k = n el argumento ya repite al de k = 0: seguir contando no da raíces nuevas.',
+      condicion: 'n es un entero positivo y, en las raíces, r y θ son el módulo y el argumento del número al que se le sacan, y k recorre 0, 1, …, n − 1. Con k = n el argumento ya repite al de k = 0: seguir contando no da raíces nuevas.',
       voz: 'n raíces, repartidas por igual en la vuelta.',
       dibujo: PL(Object.assign({}, CIRC1, { poligonos: [{ puntos: cuadrado, color: 'f' }], puntos: [pt([1, 0], 'f', '1'), pt([0, 1], 'f', 'i'), pt([-1, 0], 'f', '−1'), pt([0, -1], 'f', '−i')] })),
     },
@@ -1917,7 +1918,7 @@
       figura: PL({ ventana: [-5, -5, 5, 5], cada: 2, circulos: [{ r: 2, r2: 4, relleno: true, color: 'f' }] }),
       solucion: [
         { texto: 'Es un anillo: el disco de radio 4 sin el disco de radio 2.', ecuacion: ['π·4² − π·2² = 16π − 4π'] },
-        { texto: '4π y 16π son un solo disco. 20π suma los dos. 2π resta los radios antes de elevar y olvida un factor.' },
+        { texto: '4π y 16π son un solo disco. 20π suma los dos. 2π resta los radios y no los eleva: π·(4 − 2) = 2π.' },
       ],
       respuesta: [MR('12π')] },
     { nivel: 3, titulo: 'El punto más lejano',
@@ -1944,7 +1945,7 @@
     { nivel: 3, titulo: 'Una circunferencia y una recta',
       enunciado: ['Dos complejos cumplen a la vez |z| = 5 y Re(z) = 3. ¿Qué distancia hay entre ellos?'],
       alternativas: ['3', '4', '5', '6', '8'],
-      datos: [DD.circ, DD.mod, DD.dist],
+      datos: [DD.partes, DD.circ, DD.mod, DD.dist],
       figura: PL({ ventana: [-6, -6, 6, 6], cada: 2, circulos: [{ r: 5 }], segmentos: [{ de: [3, -6], a: [3, 6], discontinua: true }] }),
       solucion: [
         { texto: 'Con parte real 3 y módulo 5:', ecuacion: ['3² + b² = 25', SEP, 'b = 4 o b = −4'] },
@@ -1970,7 +1971,7 @@
   const MUNDO_6 = {
     hecho: 'El volcán tiene una zona prohibida redonda',
     parrafos: [
-      'El Sabancaya, en Arequipa, es uno de los volcanes más activos del Perú. Cuando lanza ceniza y fragmentos de roca, el Instituto Geofísico del Perú recomienda no acercarse a menos de cierta distancia del cráter. En sus reportes de los últimos años, esa distancia ha sido de 12 kilómetros.',
+      'El Sabancaya, en Arequipa, es uno de los volcanes más activos del Perú. Cuando lanza ceniza y fragmentos de roca, el Instituto Geofísico del Perú recomienda no acercarse a menos de cierta distancia del cráter. En sus reportes de 2023 y 2024, esa distancia fue de 12 kilómetros; el IGP la revisa según cómo esté el volcán.',
       ['En el mapa, esa recomendación es una región del plano: todos los puntos que están a menos de 12 kilómetros del cráter. Si el cráter es el punto z₀ y cada lugar es un punto z, con las distancias en kilómetros, la zona se escribe así:',
         { linea: ['|z − z₀| < 12'] }],
     ],
@@ -1983,7 +1984,7 @@
       ],
       porque: 'La distancia al cráter es el módulo de 9 + 8i. Como 81 + 64 = 145 y 12 · 12 = 144, el mirador queda fuera por muy poco.',
     },
-    fuente: 'Instituto Geofísico del Perú (IGP), reportes de actividad del volcán Sabancaya: radio de 12 km alrededor del cráter.',
+    fuente: 'Instituto Geofísico del Perú (IGP), Centro Vulcanológico Nacional, reportes vulcanológicos diarios del Sabancaya (por ejemplo, 18 sep 2023 y 19 abr 2024): no acercarse a menos de 12 km del cráter.',
     voz: 'Esto pasa de verdad: una región con centro y radio.',
   };
 
@@ -2011,7 +2012,7 @@
         { titulo: 'El aspersor del jardín', texto: 'En el jardín del colegio, el aspersor lanza agua hasta 3 metros. Moja todo lo que está a 3 metros o menos de él, en cualquier dirección, y lo demás queda seco.',
           pieza: 'alg-complejo', dibujo: OBJ('aspersor') },
         { titulo: 'Restar es medir', texto: ['La flecha z − w va del punto w al punto z. Por eso su largo, |z − w|, es la distancia entre los dos puntos del plano. Se calcula restando parte con parte y sacando el módulo.'],
-          ecuacion: ['(4 + 3i) − (1 − i) = 3 + 4i', SEP, ab('3 + 4i'), ' = 5'] },
+          ecuacion: ['(7 + 7i) − (1 − i) = 6 + 8i', SEP, ab('6 + 8i'), ' = 10'] },
         { titulo: 'Qué mirar al jugar', texto: ['El punto turquesa es ', Z0, ' = 1 − i, y no se mueve. Mueve ', Z, ': la lectura dice a qué distancia está de z₀. Busca varios puntos que estén a la misma distancia.'] },
       ],
     },
@@ -2072,7 +2073,7 @@
     },
     mundo: MUNDO_6,
     resuelve: { pieza: 'alg-complejo', generar: s => resolverCaso(TIPOS6, s) },
-    ahoraTu: { pieza: 'alg-complejo', voz: 'El centro es lo que se resta a z.', generar: s => ahoraCaso(TIPOS6, s) },
+    ahoraTu: { pieza: 'alg-complejo', voz: 'Escribe la resta como z − (centro): el centro va con sus signos.', generar: s => ahoraCaso(TIPOS6, s) },
   };
 
   // ---------- Glosario (por idea; ningún término dice la respuesta de la Predice de su idea) ----------

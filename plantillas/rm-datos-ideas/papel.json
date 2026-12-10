@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Una encuesta preguntó a 600 alumnos por su deporte favorito. En el gráfico de sectores, el sector de fútbol mide 90°. ¿Cuántos alumnos eligieron fútbol? Datos: Parte de un sector = total × ángulo del sector ÷ 360°. Alternativas: A) 540   B) 90   C) 150   D) 300   E) 450",
+      "enunciado": "Una encuesta preguntó a 600 alumnos por su deporte favorito. En el gráfico de sectores, el sector de fútbol mide 90°. ¿Cuántos alumnos eligieron fútbol? Datos: Parte de un sector = total × ángulo del sector ÷ 360°. Alternativas: A) 540   B) 25   C) 150   D) 450   E) 90",
       "respuesta": "C) 150",
       "pasos": [
         "El sector es 90° de 360°: 600 × 90 ÷ 360 = 150.",
@@ -36,7 +36,7 @@
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "En la pizarra de un triangular se lee: Pumas, 1 gol a favor y 6 en contra; Vicuñas, 5 a favor y 0 en contra; Cóndores, 3 a favor y una casilla borrada. ¿Cuántos goles en contra tiene Cóndores? Datos: GF: goles a favor, los que el equipo anotó. GC: goles en contra, los que recibió. En toda la tabla, la suma de GF es igual a la suma de GC. Alternativas: A) 6   B) 3   C) 9   D) 15",
+      "enunciado": "En la pizarra de un triangular se lee: Pumas, 1 gol a favor y 6 en contra; Vicuñas, 5 a favor y 0 en contra; Cóndores, 3 a favor y una casilla borrada. ¿Cuántos goles en contra tiene Cóndores? Datos: GF: goles a favor, los que el equipo anotó. GC: goles en contra, los que recibió. En toda la tabla, la suma de GF es igual a la suma de GC. Alternativas: A) 9   B) 3   C) 6   D) 15",
       "respuesta": "B) 3",
       "pasos": [
         "Los goles a favor suman 1 + 5 + 3 = 9; los goles en contra tienen que sumar lo mismo.",
@@ -57,7 +57,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "En el cuaderno de un quiosco, la fila de jugos suma 60. En la fila de panes solo se lee la casilla de la mañana, 34, y el total general de la tabla es 113. ¿Cuántos panes se vendieron en la tarde? Datos: Total de una fila o de una columna: la suma de sus casillas. Total general: la suma de los totales de fila; también, la de los totales de columna. Alternativas: A) 53   B) 19   C) 79   D) 87   E) 26",
+      "enunciado": "En el cuaderno de un quiosco, la fila de jugos suma 60. En la fila de panes solo se lee la casilla de la mañana, 34, y el total general de la tabla es 113. ¿Cuántos panes se vendieron en la tarde? Datos: Total de una fila o de una columna: la suma de sus casillas. Total general: la suma de los totales de fila; también, la de los totales de columna. Alternativas: A) 53   B) 19   C) 34   D) 79   E) 26",
       "respuesta": "B) 19",
       "pasos": [
         "Total de panes: 113 − 60 = 53.",
