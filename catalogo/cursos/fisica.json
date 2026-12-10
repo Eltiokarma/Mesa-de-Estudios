@@ -323,7 +323,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.electrostatica"],
-      "plantillas": ["circuitos-cc", "circuitos-mallas", "circuitos-joule"],
+      "plantillas": ["fis-circuitos", "circuitos-cc", "circuitos-mallas", "circuitos-joule"],
       "investigacion": "docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md"
     },
     {
