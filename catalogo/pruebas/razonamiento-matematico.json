@@ -352,6 +352,30 @@
     "T22-partidos-dobles": {
       "respaldo": "hipotesis",
       "describe": "Cuenta cada partido dos veces: n(n − 1) partidos"
+    },
+    "DF-07-una-vuelta-menos": {
+      "respaldo": "hipotesis",
+      "describe": "Responde el valor con que empezó la última vuelta, antes de que el cuerpo lo cambie"
+    },
+    "DF-07-una-vuelta-mas": {
+      "respaldo": "hipotesis",
+      "describe": "Da una vuelta más aunque el rombo ya dice que no"
+    },
+    "DF-06-el-limite": {
+      "respaldo": "hipotesis",
+      "describe": "Responde el número del rombo en vez del valor de x"
+    },
+    "DF-10-cambia-el-orden": {
+      "respaldo": "hipotesis",
+      "describe": "Pone el resultado del paréntesis en el otro lugar de la operación"
+    },
+    "DF-12-agrupa-distinto": {
+      "respaldo": "hipotesis",
+      "describe": "Opera primero los dos de la izquierda, sin mirar el paréntesis"
+    },
+    "DF-08-como-suma": {
+      "respaldo": "hipotesis",
+      "describe": "Lee el operador definido como una suma de los tres números"
     }
   },
   "pares": [
@@ -2556,6 +2580,144 @@
     {"par": "fs-01", "plantilla": "rm-sucesos-ideas", "unidad": "razonamiento-matematico.frecuencia-de-sucesos", "nombreUnidad": "Frecuencia de sucesos", "mide": "El tiempo de una tanda es el de sus intervalos, uno menos que los toques: el doble de toques no tarda el doble", "A": {"enunciado": "Durante el desfile escolar, el bombo de la banda suena 5 veces en 8 segundos: el primer golpe al empezar, el último al terminar y todos con la misma separación. Con ese mismo ritmo, ¿cuánto dura una tanda de 11 golpes?", "datos": {"N": 5, "T": 8, "N2": 11}, "opciones": [{"texto": "17,6 s", "valor": 17.6, "error": "FS-E01-regla-de-tres"}, {"texto": "16 s", "valor": 16, "error": "RMP1-entre-toques"}, {"texto": "20 s", "valor": 20, "correcta": true}, {"texto": "22 s", "valor": 22, "error": "RMP1-por-toque"}]}, "B": {"enunciado": "En la estación, el tren silba 4 veces en 9 segundos: el primer silbido al empezar, el último al terminar y todos con la misma separación. Con ese mismo ritmo, ¿cuánto dura una tanda de 10 silbidos?", "datos": {"N": 4, "T": 9, "N2": 10}, "opciones": [{"texto": "27 s", "valor": 27, "correcta": true}, {"texto": "30 s", "valor": 30, "error": "RMP1-por-toque"}, {"texto": "20,25 s", "valor": 20.25, "error": "RMP1-entre-toques"}, {"texto": "22,5 s", "valor": 22.5, "error": "FS-E01-regla-de-tres"}]}},
     {"par": "fs-02", "plantilla": "rm-sucesos-ideas", "unidad": "razonamiento-matematico.frecuencia-de-sucesos", "nombreUnidad": "Frecuencia de sucesos", "mide": "Dos sucesos que empiezan juntos coinciden cada MCM, no cada producto; en un tramo, las coincidencias son los intervalos más una", "A": {"enunciado": "En un taller, una máquina sella una caja cada 8 segundos y otra pega una etiqueta cada 12 segundos. Ahora las dos lo hacen en el mismo instante. ¿Cuántas veces lo hacen en el mismo instante en los próximos 144 segundos, contando esta vez y la del final?", "datos": {"a": 8, "b": 12, "T": 144}, "opciones": [{"texto": "19 veces", "valor": 19, "error": "FS-E14-uno-solo"}, {"texto": "7 veces", "valor": 7, "correcta": true}, {"texto": "2 veces", "valor": 2, "error": "FS-E10-producto"}, {"texto": "6 veces", "valor": 6, "error": "FS-E08-sin-primera"}]}, "B": {"enunciado": "En un parque de diversiones, la montaña rusa arranca cada 6 minutos y la rueda grande, cada 10 minutos. Ahora arrancan en el mismo instante. ¿Cuántas veces arrancan en el mismo instante en los próximos 120 minutos, contando esta vez y la del final?", "datos": {"a": 6, "b": 10, "T": 120}, "opciones": [{"texto": "4 veces", "valor": 4, "error": "FS-E08-sin-primera"}, {"texto": "21 veces", "valor": 21, "error": "FS-E14-uno-solo"}, {"texto": "3 veces", "valor": 3, "error": "FS-E10-producto"}, {"texto": "5 veces", "valor": 5, "correcta": true}]}},
     {"par": "tg-01", "plantilla": "rm-datos-ideas", "unidad": "razonamiento-matematico.tablas-graficos-y-suficiencia", "nombreUnidad": "Tablas, gráficos y suficiencia de datos", "mide": "El porcentaje de dos grupos juntos sale de pasar cada porcentaje a cantidad con su propia base, no de promediarlos ni sumarlos", "A": {"enunciado": "En un simulacro, en el aula 1, de 60 alumnos, aprobó el 25 %. En el aula 2, de 20 alumnos, aprobó el 65 %. ¿Qué porcentaje de los 80 alumnos aprobó?", "datos": {"n1": 60, "p1": 25, "n2": 20, "p2": 65}, "opciones": [{"texto": "45 %", "valor": 45, "error": "T09-promedia-porcentajes"}, {"texto": "35 %", "valor": 35, "correcta": true}, {"texto": "90 %", "valor": 90, "error": "T27-suma-porcentajes"}, {"texto": "25 %", "valor": 25, "error": "T01-un-solo-grupo"}]}, "B": {"enunciado": "A un taller de danza se inscribieron 50 alumnos en la mañana y asistió el 80 %. En la tarde se inscribieron 30 y asistió el 40 %. ¿Qué porcentaje de los 80 inscritos asistió?", "datos": {"n1": 50, "p1": 80, "n2": 30, "p2": 40}, "opciones": [{"texto": "80 %", "valor": 80, "error": "T01-un-solo-grupo"}, {"texto": "120 %", "valor": 120, "error": "T27-suma-porcentajes"}, {"texto": "65 %", "valor": 65, "correcta": true}, {"texto": "60 %", "valor": 60, "error": "T09-promedia-porcentajes"}]}},
-    {"par": "tg-02", "plantilla": "rm-datos-ideas", "unidad": "razonamiento-matematico.tablas-graficos-y-suficiencia", "nombreUnidad": "Tablas, gráficos y suficiencia de datos", "mide": "En un torneo de todos contra todos con 3 puntos por victoria, cada empate le quita un punto al total: los empates son el máximo posible menos los puntos repartidos", "A": {"enunciado": "En un barrio de Juliaca, 5 equipos disputaron una liguilla: cada equipo enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 5 reunieron 26 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 5, "S": 26}, "opciones": [{"texto": "6 partidos", "valor": 6, "error": "T01-partidos-con-ganador"}, {"texto": "2 partidos", "valor": 2, "error": "T23-empate-quita-dos"}, {"texto": "34 partidos", "valor": 34, "error": "T22-partidos-dobles"}, {"texto": "4 partidos", "valor": 4, "correcta": true}]}, "B": {"enunciado": "En Puno, 6 colegios disputaron una liguilla: cada colegio enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 6 reunieron 43 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 6, "S": 43}, "opciones": [{"texto": "2 partidos", "valor": 2, "correcta": true}, {"texto": "47 partidos", "valor": 47, "error": "T22-partidos-dobles"}, {"texto": "1 partido", "valor": 1, "error": "T23-empate-quita-dos"}, {"texto": "13 partidos", "valor": 13, "error": "T01-partidos-con-ganador"}]}}
+    {"par": "tg-02", "plantilla": "rm-datos-ideas", "unidad": "razonamiento-matematico.tablas-graficos-y-suficiencia", "nombreUnidad": "Tablas, gráficos y suficiencia de datos", "mide": "En un torneo de todos contra todos con 3 puntos por victoria, cada empate le quita un punto al total: los empates son el máximo posible menos los puntos repartidos", "A": {"enunciado": "En un barrio de Juliaca, 5 equipos disputaron una liguilla: cada equipo enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 5 reunieron 26 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 5, "S": 26}, "opciones": [{"texto": "6 partidos", "valor": 6, "error": "T01-partidos-con-ganador"}, {"texto": "2 partidos", "valor": 2, "error": "T23-empate-quita-dos"}, {"texto": "34 partidos", "valor": 34, "error": "T22-partidos-dobles"}, {"texto": "4 partidos", "valor": 4, "correcta": true}]}, "B": {"enunciado": "En Puno, 6 colegios disputaron una liguilla: cada colegio enfrentó una vez a cada uno de los demás. Con tres puntos por victoria y uno por empate, entre los 6 reunieron 43 puntos. ¿Cuántos encuentros acabaron igualados?", "datos": {"n": 6, "S": 43}, "opciones": [{"texto": "2 partidos", "valor": 2, "correcta": true}, {"texto": "47 partidos", "valor": 47, "error": "T22-partidos-dobles"}, {"texto": "1 partido", "valor": 1, "error": "T23-empate-quita-dos"}, {"texto": "13 partidos", "valor": 13, "error": "T01-partidos-con-ganador"}]}},
+    {
+      "par": "df-01",
+      "plantilla": "rm-flujo-ideas",
+      "unidad": "razonamiento-matematico.diagramas-de-flujo",
+      "nombreUnidad": "Diagramas de flujo y operadores",
+      "mide": "En un bucle «mientras», el rombo pregunta antes de cada vuelta: x termina en el primer valor que ya no cumple",
+      "A": {
+        "enunciado": "Un diagrama de flujo empieza con x = 3. Mientras x sea menor que 40, la caja del bucle cambia x por su doble; cuando x ya no es menor que 40, termina. ¿Cuánto vale x al terminar?",
+        "datos": {
+          "x0": 3,
+          "L": 40,
+          "modelo": {
+            "k": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "24",
+            "valor": 24,
+            "error": "DF-07-una-vuelta-menos"
+          },
+          {
+            "texto": "40",
+            "valor": 40,
+            "error": "DF-06-el-limite"
+          },
+          {
+            "texto": "48",
+            "valor": 48,
+            "correcta": true
+          },
+          {
+            "texto": "96",
+            "valor": 96,
+            "error": "DF-07-una-vuelta-mas"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un diagrama de flujo empieza con x = 5. Mientras x sea menor que 70, la caja del bucle cambia x por su doble; cuando x ya no es menor que 70, termina. ¿Cuánto vale x al terminar?",
+        "datos": {
+          "x0": 5,
+          "L": 70,
+          "modelo": {
+            "k": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "80",
+            "valor": 80,
+            "correcta": true
+          },
+          {
+            "texto": "160",
+            "valor": 160,
+            "error": "DF-07-una-vuelta-mas"
+          },
+          {
+            "texto": "70",
+            "valor": 70,
+            "error": "DF-06-el-limite"
+          },
+          {
+            "texto": "40",
+            "valor": 40,
+            "error": "DF-07-una-vuelta-menos"
+          }
+        ]
+      }
+    },
+    {
+      "par": "df-02",
+      "plantilla": "rm-flujo-ideas",
+      "unidad": "razonamiento-matematico.diagramas-de-flujo",
+      "nombreUnidad": "Diagramas de flujo y operadores",
+      "mide": "Un operador definido se calcula con su regla y respetando el paréntesis y el orden de los datos (no conmuta ni asocia)",
+      "A": {
+        "enunciado": "Se define la operación a ∗ b = a + 2b. ¿Cuánto vale 5 ∗ (2 ∗ 3)?",
+        "datos": {
+          "p": 5,
+          "q": 2,
+          "s": 3
+        },
+        "opciones": [
+          {
+            "texto": "18",
+            "valor": 18,
+            "error": "DF-10-cambia-el-orden"
+          },
+          {
+            "texto": "21",
+            "valor": 21,
+            "correcta": true
+          },
+          {
+            "texto": "15",
+            "valor": 15,
+            "error": "DF-12-agrupa-distinto"
+          },
+          {
+            "texto": "10",
+            "valor": 10,
+            "error": "DF-08-como-suma"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se define la operación a ∗ b = a + 2b. ¿Cuánto vale 4 ∗ (3 ∗ 1)?",
+        "datos": {
+          "p": 4,
+          "q": 3,
+          "s": 1
+        },
+        "opciones": [
+          {
+            "texto": "12",
+            "valor": 12,
+            "error": "DF-12-agrupa-distinto"
+          },
+          {
+            "texto": "8",
+            "valor": 8,
+            "error": "DF-08-como-suma"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "DF-10-cambia-el-orden"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "correcta": true
+          }
+        ]
+      }
+    }
   ]
 }

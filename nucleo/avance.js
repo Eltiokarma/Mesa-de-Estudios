@@ -552,6 +552,27 @@
     // Quien terminó las cuatro de antes conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'trigonometria.arcos-multiples', p: 'prediccionAM', e: 'estudiadaAM',
       cambian: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'], antes: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'] },
+    // Etapa 17 (10 dic): Textos discontinuos conservó tabla, escala y texto-y-grafico, los tres con otra Predice, y
+    // sumó conclusion (docs/etapa17/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de antes
+    // conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.textos-discontinuos', p: 'prediccionTXD', e: 'estudiadaTXD',
+      cambian: ['tabla', 'escala', 'texto-y-grafico'], antes: ['tabla', 'escala', 'texto-y-grafico'] },
+    // Etapa 17 (10 dic): Transformaciones trigonométricas conservó sus cuatro ids, todos con otra Predice, y sumó
+    // restas-producto y cocientes (docs/etapa17/propuesta-trigonometria.md, decisión 1). Quien terminó las cuatro de
+    // antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'trigonometria.transformaciones-trigonometricas', p: 'prediccionTRF', e: 'estudiadaTRF',
+      cambian: ['flechas-rombo', 'producto-suma', 'cadena-flechas', 'doblar-y-doblar'], antes: ['flechas-rombo', 'producto-suma', 'cadena-flechas', 'doblar-y-doblar'] },
+    // Etapa 17 (10 dic): Diagramas de flujo y operadores conservó seguir-un-bucle, contador-y-acumulador y operadores,
+    // los tres con otra Predice, y sumó paso-a-paso, condicion y tabla-de-operacion
+    // (docs/etapa17/propuesta-razonamiento-matematico.md, decisión 1). Quien terminó las tres de antes conserva «Ya la
+    // estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.diagramas-de-flujo', p: 'prediccionDF', e: 'estudiadaDF',
+      cambian: ['seguir-un-bucle', 'contador-y-acumulador', 'operadores'], antes: ['seguir-un-bucle', 'contador-y-acumulador', 'operadores'] },
+    // Etapa 17 (10 dic): Electroquímica conservó pila-galvanica, espontaneidad, electrolisis-faraday y pourbaix, los
+    // cuatro con otra Predice, y sumó potencial-fem y celda-electrolitica (docs/etapa17/propuesta-quimica.md, decisión 1).
+    // Quien terminó las cuatro de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'quimica.electroquimica', p: 'prediccionEQM', e: 'estudiadaEQM',
+      cambian: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'], antes: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

@@ -310,6 +310,18 @@
     "E11": {
       "respaldo": "parcial",
       "describe": "Cree que volúmenes iguales de ácido y base se neutralizan siempre"
+    },
+    "EQ-12": {
+      "respaldo": "parcial",
+      "describe": "Cree que la misma carga deposita la misma masa en celdas en serie"
+    },
+    "QM-Z-IGUAL": {
+      "respaldo": "hipotesis",
+      "describe": "Da a los dos metales los mismos electrones por átomo: iguala los moles de metal"
+    },
+    "QM-SIN-MOLES": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica la masa por la razón de electrones sin pasar a moles"
     }
   },
   "pares": [
@@ -2575,6 +2587,142 @@
             "texto": "240 mL",
             "valor": 240.0,
             "error": "QM-THETA-REVES"
+          }
+        ]
+      }
+    },
+    {
+      "par": "eqm-01",
+      "plantilla": "electroquimica-practica",
+      "unidad": "quimica.electroquimica",
+      "nombreUnidad": "Electroquímica",
+      "mide": "La fem de una pila con coeficientes: cátodo menos ánodo, sin multiplicar el potencial",
+      "A": {
+        "enunciado": "Una pila se anota Al │ Al³⁺ ║ Ni²⁺ │ Ni; en ella ocurre 2 Al + 3 Ni²⁺ → 2 Al³⁺ + 3 Ni. Los potenciales de reducción son E°(Al³⁺/Al) = −1,66 V y E°(Ni²⁺/Ni) = −0,25 V. ¿Cuál es la fem estándar de la pila?",
+        "datos": {
+          "anodo": "Al",
+          "catodo": "Ni",
+          "Eanodo": -1.66,
+          "Ecatodo": -0.25
+        },
+        "opciones": [
+          {
+            "texto": "2,57 V",
+            "valor": 2.57,
+            "error": "fem-multiplica-coeficientes"
+          },
+          {
+            "texto": "−1,91 V",
+            "valor": -1.91,
+            "error": "fem-suma-sin-cambiar-signo"
+          },
+          {
+            "texto": "1,41 V",
+            "valor": 1.41,
+            "correcta": true
+          },
+          {
+            "texto": "−1,41 V",
+            "valor": -1.41,
+            "error": "fem-resta-al-reves"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una pila se anota Mg │ Mg²⁺ ║ Ag⁺ │ Ag; en ella ocurre Mg + 2 Ag⁺ → Mg²⁺ + 2 Ag. Los potenciales de reducción son E°(Mg²⁺/Mg) = −2,37 V y E°(Ag⁺/Ag) = +0,80 V. ¿Cuál es la fem estándar de la pila?",
+        "datos": {
+          "anodo": "Mg",
+          "catodo": "Ag",
+          "Eanodo": -2.37,
+          "Ecatodo": 0.8
+        },
+        "opciones": [
+          {
+            "texto": "3,17 V",
+            "valor": 3.17,
+            "correcta": true
+          },
+          {
+            "texto": "3,97 V",
+            "valor": 3.97,
+            "error": "fem-multiplica-coeficientes"
+          },
+          {
+            "texto": "−1,57 V",
+            "valor": -1.57,
+            "error": "fem-suma-sin-cambiar-signo"
+          },
+          {
+            "texto": "−3,17 V",
+            "valor": -3.17,
+            "error": "fem-resta-al-reves"
+          }
+        ]
+      }
+    },
+    {
+      "par": "eqm-02",
+      "plantilla": "electroquimica-practica",
+      "unidad": "quimica.electroquimica",
+      "nombreUnidad": "Electroquímica",
+      "mide": "Celdas en serie: la misma carga da los mismos moles de electrones, no la misma masa",
+      "A": {
+        "enunciado": "Un mismo cable une un baño de AgNO₃ con uno de CuSO₄, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 10,8 g de plata (Ag⁺ + e⁻ → Ag; 108 g/mol), ¿cuánto cobre ganó la del segundo (Cu²⁺ + 2 e⁻ → Cu; 63,5 g/mol)?",
+        "datos": {
+          "primero": "Ag",
+          "segundo": "Cu",
+          "m": 10.8
+        },
+        "opciones": [
+          {
+            "texto": "10,8 g",
+            "valor": 10.8,
+            "error": "EQ-12"
+          },
+          {
+            "texto": "6,35 g",
+            "valor": 6.35,
+            "error": "QM-Z-IGUAL"
+          },
+          {
+            "texto": "5,4 g",
+            "valor": 5.4,
+            "error": "QM-SIN-MOLES"
+          },
+          {
+            "texto": "3,175 g",
+            "valor": 3.175,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un mismo cable une un baño de ZnSO₄ con uno de AgNO₃, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol), ¿cuánta plata ganó la del segundo (Ag⁺ + e⁻ → Ag; 108 g/mol)?",
+        "datos": {
+          "primero": "Zn",
+          "segundo": "Ag",
+          "m": 6.5
+        },
+        "opciones": [
+          {
+            "texto": "6,5 g",
+            "valor": 6.5,
+            "error": "EQ-12"
+          },
+          {
+            "texto": "21,6 g",
+            "valor": 21.6,
+            "correcta": true
+          },
+          {
+            "texto": "10,8 g",
+            "valor": 10.8,
+            "error": "QM-Z-IGUAL"
+          },
+          {
+            "texto": "13 g",
+            "valor": 13.0,
+            "error": "QM-SIN-MOLES"
           }
         ]
       }

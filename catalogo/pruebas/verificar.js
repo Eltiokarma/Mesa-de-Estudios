@@ -730,6 +730,16 @@ const V = {
     let t = op(d.a); for (let i = 1; i < d.k; i++) { const c = 1 + (i % 6); t += c + op(c); }
     return { correcta: t, errores: { 'RMP260-cara-vista': t + d.a, 'RMP261-sin-la-de-arriba': t - op(d.a), 'RMP262-la-cara': t - op(d.a) + d.a } };
   },
+  // df-01 y df-02 (etapa 17, 10 dic): Diagramas de flujo y operadores, a la reserva. Se resuelven recorriendo el bucle
+  // vuelta por vuelta y con la regla a ∗ b = a + 2b escrita aquí (no usan el generador rm-flujo-ideas).
+  'df-01': d => {
+    let x = d.x0, antes = x; while (x < d.L) { antes = x; x *= d.k; }
+    return { correcta: x, errores: { 'DF-07-una-vuelta-menos': antes, 'DF-07-una-vuelta-mas': x * d.k, 'DF-06-el-limite': d.L } };
+  },
+  'df-02': d => {
+    const f = (a, b) => a + 2 * b, dentro = f(d.q, d.s);
+    return { correcta: f(d.p, dentro), errores: { 'DF-10-cambia-el-orden': f(dentro, d.p), 'DF-12-agrupa-distinto': f(f(d.p, d.q), d.s), 'DF-08-como-suma': d.p + d.q + d.s } };
+  },
   // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
   // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
   'tg-01': d => {
@@ -1348,6 +1358,16 @@ const V = {
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
   'tt-02': d => { const r = motor('transformaciones-trig').cociente({ p: d.p, q: d.q, num: '+', den: '+' }), e = r.errores;
     return { correcta: r.texto, errores: { 'TT4-no-divide-entre-2': e.sinDividir.texto, 'TT2-semidiferencia-por-semisuma': e.intercambia.texto, 'TT3-cot-por-tan': e.funcion.texto } }; },
+  // trf-01 y trf-02 (reserva, 10 dic, Etapa 17: «Transformaciones y series»; las formas ya tienen 10 pares). Cuentas aparte,
+  // sin el generador: la resta de cosenos con Math.cos de los dos ángulos, y el cociente comprobado con Math en toda una
+  // vuelta antes de escribir su tangente.
+  'trf-01': d => { const R = g => Math.cos(g * PI / 180), v = R(d.a) - R(d.b);
+    return { correcta: v, errores: { 'TRF-SIGNO-resta-de-cosenos-sin-el-menos': -v, 'TRF-CRUCE-resta-de-cosenos-con-cosenos': 2 * R((d.a + d.b) / 2) * R((d.a - d.b) / 2),
+      'TR16-resta-de-cosenos-lineal': R(d.a - d.b) } }; },
+  'trf-02': d => { const R = g => g * PI / 180, h = (d.p - d.q) / 2;
+    const E = (Math.sin(R(d.p)) - Math.sin(R(d.q))) / (Math.cos(R(d.p)) + Math.cos(R(d.q)));
+    if (Math.abs(E - Math.tan(R(h))) > 1e-9) throw new Error('el cociente no es la tangente de la semidiferencia');
+    return { correcta: `tan ${h}°`, errores: { 'TT2-semidiferencia-por-semisuma': `tan ${(d.p + d.q) / 2}°`, 'TT4-no-divide-entre-2': `tan ${d.p - d.q}°`, 'TT3-cot-por-tan': `cot ${h}°` } }; },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).
   'cp-01': d => { const r = motor('coordenadas-polares').aPolares({ x: d.x, y: d.y }), e = r.errores;
@@ -1412,6 +1432,19 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // eqm-01 y eqm-02 (reserva, 10 dic, etapa 17: «Electroquímica»; las formas ya tienen 10 pares). eqm-01 la resuelve el
+  // motor de la escena (celda: cátodo menos ánodo, con sus errores); eqm-02, faraday y serie del mismo motor: la carga de
+  // la primera celda pasa entera por la segunda.
+  'eqm-01': d => {
+    const c = motor('celda-galvanica').celda({ anodo: d.anodo, catodo: d.catodo });
+    if (Math.abs(c.Eanodo - d.Eanodo) > 1e-9 || Math.abs(c.Ecatodo - d.Ecatodo) > 1e-9) throw new Error('los potenciales del enunciado no son los del motor');
+    return { correcta: c.E, errores: { 'fem-multiplica-coeficientes': c.errores.multiplicaCoeficientes, 'fem-suma-sin-cambiar-signo': c.errores.sumaSinCambiarSigno, 'fem-resta-al-reves': c.errores.restaAlReves } };
+  },
+  'eqm-02': d => {
+    const C = motor('celda-galvanica'), p1 = C.par(d.primero), p2 = C.par(d.segundo);
+    const Q = C.tiempoFaraday({ especie: d.primero, g: d.m, I: 1 }).Q, [, b] = C.serie(Q, [d.primero, d.segundo]);
+    return { correcta: b.g, errores: { 'EQ-12': d.m, 'QM-Z-IGUAL': d.m / p1.M * p2.M, 'QM-SIN-MOLES': d.m * p1.n / p2.n } };
+  },
   // ab-01 y ab-02 (reserva, 10 dic, etapa 16: «Ácidos y bases»; las formas ya tienen 10 pares). El pH de la mezcla y el
   // volumen de la equivalencia los da el motor de la escena (acidos-bases: mezclar, volumenEquivalencia).
   'ab-01': d => { const m = motor('acidos-bases').mezclar({ acido: { C: d.Ca, mL: d.Va }, base: { C: d.Cb, mL: d.Vb } });

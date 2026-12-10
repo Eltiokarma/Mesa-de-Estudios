@@ -1504,7 +1504,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 45
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1551,7 +1551,7 @@
        "energia-ionizacion": "Energía de ionización y afinidad electrónica",
        "electronegatividad": "Electronegatividad y carácter metálico"
       },
-      "terminos": 50
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/quimica/propiedades-periodicas.js"
     },
@@ -1607,7 +1607,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 57
+      "terminos": 56
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1658,7 +1658,7 @@
        "forma-polaridad": "Polaridad de la molécula",
        "fuerzas-intermoleculares": "Fuerzas entre moléculas"
       },
-      "terminos": 45
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/quimica/geometria-molecular.js"
     },
@@ -2010,7 +2010,7 @@
        "diagrama-fases": "El mapa de las fases",
        "gas-humedo": "Aire húmedo y gas sobre agua"
       },
-      "terminos": 56
+      "terminos": 55
      }
     },
     {
@@ -2266,6 +2266,7 @@
       "quimica.soluciones"
      ],
      "plantillas": [
+      "electroquimica-practica",
       "celda-galvanica",
       "quimica-conceptos",
       "clasificar-reacciones",
@@ -2274,18 +2275,22 @@
      "teoria": {
       "archivo": "/contenido/teoria/quimica/electroquimica.js",
       "requiere": [
+       "/plantillas/celda-galvanica/motor.js",
+       "/plantillas/electroquimica-practica/motor.js",
        "/nucleo/kit/piezas/quim-celda.js",
-       "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/quim-electro.js",
+       "/nucleo/kit/piezas/recta.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "pila-galvanica": "Electrones por el alambre",
-       "espontaneidad": "Espontánea si E es positivo",
+       "pila-galvanica": "Cómo funciona una pila",
+       "potencial-fem": "La fem de una pila",
+       "espontaneidad": "Reacciones que ocurren solas",
+       "celda-electrolitica": "La electrólisis",
        "electrolisis-faraday": "La carga decide la masa",
-       "pourbaix": "Potencial y pH en un mapa"
+       "pourbaix": "El diagrama de Pourbaix"
       },
-      "terminos": 41
+      "terminos": 53
      }
     },
     {
@@ -2561,7 +2566,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 48
+      "terminos": 49
      }
     }
    ]
@@ -5830,7 +5835,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -5973,7 +5978,7 @@
        "ecuaciones": "Tres ecuaciones, una recta",
        "paralelas-perpendiculares": "Paralelas, perpendiculares y distancia"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -6126,7 +6131,7 @@
        "variacion-cuadrantes": "Cómo varía cada línea",
        "areas-ct": "Áreas en la circunferencia"
       },
-      "terminos": 69
+      "terminos": 68
      }
     },
     {
@@ -6177,7 +6182,7 @@
        "simplificar-demostrar": "Demostrar no es probar valores",
        "auxiliares": "El término doble"
       },
-      "terminos": 53
+      "terminos": 55
      }
     },
     {
@@ -6313,22 +6318,25 @@
       "trigonometria.arcos-multiples"
      ],
      "plantillas": [
+      "trig-transformaciones",
       "transformaciones-trig"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/trigonometria/transformaciones-trigonometricas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/trig-pos.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "flechas-rombo": "Dos flechas, un rombo",
-       "producto-suma": "Un producto, dos ondas",
-       "cadena-flechas": "Una cadena de flechas",
-       "doblar-y-doblar": "Doblar y doblar"
+       "flechas-rombo": "Suma a producto",
+       "restas-producto": "Resta a producto",
+       "cocientes": "Cocientes y factor común",
+       "producto-suma": "Producto a suma",
+       "cadena-flechas": "Sumas con paso constante",
+       "doblar-y-doblar": "Productos que se doblan"
       },
-      "terminos": 32
+      "terminos": 63
      }
     },
     {
@@ -6384,7 +6392,7 @@
        "secante-copas": "Secante y cosecante: copas",
        "rango-tramo": "El rango en un tramo"
       },
-      "terminos": 65
+      "terminos": 64
      }
     },
     {
@@ -6585,7 +6593,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 39
+      "terminos": 37
      }
     },
     {
@@ -6769,7 +6777,7 @@
        "si-entonces": "Si llueve, la pista se moja",
        "parentesco": "Subir y bajar por el árbol"
       },
-      "terminos": 33
+      "terminos": 34
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-deductivo.js"
     },
@@ -6813,7 +6821,7 @@
        "deslizar-lados": "Deslizar lados hasta el borde",
        "arcos-que-suman": "Los arcos chicos suman igual"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -6858,7 +6866,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 52
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -6900,7 +6908,7 @@
        "verdad-y-mentira": "Una verdad y una mentira",
        "cuantos-mienten": "¿Cuántos mienten?"
       },
-      "terminos": 31
+      "terminos": 33
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/verdades-y-mentiras.js"
     },
@@ -6980,7 +6988,7 @@
        "producto-magico": "Cuando las líneas multiplican",
        "piramide-de-sumas": "La pirámide de sumas"
       },
-      "terminos": 34
+      "terminos": 35
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/arreglos-numericos.js"
     },
@@ -7024,7 +7032,7 @@
        "cuenta-larga": "Casos chicos de una cuenta larga",
        "lo-que-se-repite": "Lo que se repite"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -7071,7 +7079,7 @@
        "dado-que-rueda": "El dado que rueda",
        "cerillas": "Cerillas y cuadrados de todo tamaño"
       },
-      "terminos": 44
+      "terminos": 46
      }
     },
     {
@@ -7116,7 +7124,7 @@
        "dia-de-la-semana": "Las semanas completas no cuentan",
        "bisiestos": "Uno o dos días por año"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -7158,7 +7166,7 @@
        "parejas": "Parejas y sumas",
        "llaves": "Llaves y candados"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/certezas.js"
     },
@@ -7198,7 +7206,7 @@
        "turnos-mcm": "Volver a coincidir",
        "ciclos-y-residuo": "Vueltas completas y lo que sobra"
       },
-      "terminos": 25
+      "terminos": 26
      }
     },
     {
@@ -7235,7 +7243,7 @@
        "faja": "La faja lleva el mismo borde",
        "mismo-eje": "En un mismo eje, mismas vueltas"
       },
-      "terminos": 22
+      "terminos": 24
      }
     },
     {
@@ -7280,7 +7288,7 @@
        "encaje": "Dividir casillas no basta",
        "reflejo": "Reflejar para enderezar el camino"
       },
-      "terminos": 48
+      "terminos": 51
      }
     },
     {
@@ -7327,7 +7335,7 @@
        "sacar-una-cantidad": "Una pesada parte un montón",
        "minimo-de-pesadas": "Cada pesada deja un tercio"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -7371,7 +7379,7 @@
        "moviles": "El camino no cambia",
        "cuadratica": "Si costara menos, compraría más"
       },
-      "terminos": 39
+      "terminos": 41
      }
     },
     {
@@ -7419,7 +7427,7 @@
        "rodamiento": "Lo que recorre el centro",
        "area-barrida": "El área que barre un giro"
       },
-      "terminos": 34
+      "terminos": 35
      }
     },
     {
@@ -7507,16 +7515,19 @@
        "tabla-de-goles": "Cada gol se anota dos veces",
        "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 50
+      "terminos": 52
      }
     },
     {
      "id": "razonamiento-matematico.diagramas-de-flujo",
      "nombre": "Diagramas de flujo y operadores",
      "temas": [
+      "Seguir un diagrama caja por caja",
+      "Rombos: condiciones y ramas",
       "Seguir un diagrama con bucles y condiciones",
       "Contadores y acumuladores",
-      "Operadores definidos por una regla"
+      "Operadores definidos por una regla",
+      "Operaciones por tabla: neutro e inverso"
      ],
      "universidades": {
       "unmsm": {
@@ -7529,21 +7540,24 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-flujo-ideas",
       "rm-diagramas-flujo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/diagramas-de-flujo.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-tablero.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/rm-flujo.js"
       ],
-      "ideas": 3,
+      "ideas": 6,
       "titulos": {
-       "seguir-un-bucle": "La tabla de estados",
+       "paso-a-paso": "Cada paso cambia el valor",
+       "condicion": "La condición elige un camino",
+       "seguir-un-bucle": "Repetir mientras se cumpla",
        "contador-y-acumulador": "Contar no es sumar",
-       "operadores": "El operador manda su regla"
+       "operadores": "El operador trae su regla",
+       "tabla-de-operacion": "Tabla, neutro e inverso"
       },
-      "terminos": 16
+      "terminos": 30
      }
     }
    ]
@@ -7683,7 +7697,7 @@
        "sinonimo-antonimo": "Sinónimos y antónimos en un rasgo",
        "puente-justa": "La oración puente justa"
       },
-      "terminos": 30
+      "terminos": 29
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/analogias.js"
     },
@@ -7735,7 +7749,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 46
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7954,7 +7968,7 @@
        "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 39
+      "terminos": 40
      }
     },
     {
@@ -8001,7 +8015,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 45
+      "terminos": 47
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -8076,23 +8090,27 @@
      },
      "potencial_visual": "medio",
      "grado": 3,
-     "requiere": [],
+     "requiere": [
+      "razonamiento-verbal.inferencias"
+     ],
      "plantillas": [
+      "tablas-y-graficos",
       "textos-discontinuos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-discontinuos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js",
+       "/nucleo/kit/piezas/rv-soporte.js",
        "/nucleo/kit/piezas/rv-barras.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
-       "tabla": "Cada dato con su total",
-       "escala": "La escala cambia la imagen",
-       "texto-y-grafico": "Texto y gráfico se leen juntos"
+       "tabla": "Fila, columna y nota",
+       "escala": "La clave del gráfico",
+       "texto-y-grafico": "Texto y gráfico se completan",
+       "conclusion": "Lo que los datos permiten decir"
       },
-      "terminos": 20
+      "terminos": 30
      }
     },
     {
@@ -8138,7 +8156,7 @@
        "implicito": "Lo que se da por supuesto",
        "intencion-global": "La intención sale del todo"
       },
-      "terminos": 28
+      "terminos": 29
      }
     },
     {
@@ -8182,7 +8200,7 @@
        "alcance": "Todos, algunos, ninguno",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 31
+      "terminos": 32
      }
     },
     {
@@ -8226,7 +8244,7 @@
        "mundos-posibles": "Qué queda en otro mundo",
        "criterio-del-autor": "Lo que el autor aprobaría"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -8273,7 +8291,7 @@
        "cuestion-y-posturas": "Dos autores, una cuestión",
        "tesis-antitesis-sintesis": "Tesis, antítesis y síntesis"
       },
-      "terminos": 27
+      "terminos": 28
      }
     },
     {
@@ -8348,7 +8366,7 @@
        "texto-cientifico": "Dato, método, explicación y límite",
        "texto-filosofico": "Pregunta, término, tesis y objeción"
       },
-      "terminos": 26
+      "terminos": 28
      }
     },
     {
@@ -8798,6 +8816,9 @@
     "/plantillas/celda-galvanica/index.html",
     "/plantillas/celda-galvanica/motor.js",
     "/plantillas/celda-galvanica/papel.json"
+   ],
+   "rehacer": [
+    "quimica.electroquimica"
    ]
   },
   "choques": {
@@ -9787,6 +9808,30 @@
    "archivos": [
     "/plantillas/ecuaciones-polinomiales-practica/generador.js",
     "/plantillas/ecuaciones-polinomiales-practica/papel.json"
+   ]
+  },
+  "electroquimica-practica": {
+   "id": "electroquimica-practica",
+   "titulo": "Electroquímica",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.electroquimica"
+   ],
+   "url": "#/practica/electroquimica-practica",
+   "ideas": [
+    "pila-galvanica",
+    "potencial-fem",
+    "espontaneidad",
+    "celda-electrolitica",
+    "electrolisis-faraday",
+    "pourbaix"
+   ],
+   "papel": "/plantillas/electroquimica-practica/papel.json",
+   "archivos": [
+    "/plantillas/electroquimica-practica/generador.js",
+    "/plantillas/electroquimica-practica/papel.json"
    ]
   },
   "electrostatica": {
@@ -13231,7 +13276,8 @@
    "archivos": [
     "/plantillas/rm-diagramas-flujo/generador.js",
     "/plantillas/rm-diagramas-flujo/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "rm-diofanticas": {
    "id": "rm-diofanticas",
@@ -13297,6 +13343,30 @@
    ],
    "rehacer": [
     "razonamiento-matematico.maximos-y-minimos"
+   ]
+  },
+  "rm-flujo-ideas": {
+   "id": "rm-flujo-ideas",
+   "titulo": "Diagramas de flujo y operadores: pasos, rombos, bucles, registros, operadores y tablas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.diagramas-de-flujo"
+   ],
+   "url": "#/practica/rm-flujo-ideas",
+   "ideas": [
+    "paso-a-paso",
+    "condicion",
+    "seguir-un-bucle",
+    "contador-y-acumulador",
+    "operadores",
+    "tabla-de-operacion"
+   ],
+   "papel": "/plantillas/rm-flujo-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-flujo-ideas/generador.js",
+    "/plantillas/rm-flujo-ideas/papel.json"
    ]
   },
   "rm-induccion": {
@@ -13913,6 +13983,28 @@
     "razonamiento-matematico.tablas-graficos-y-suficiencia"
    ]
   },
+  "tablas-y-graficos": {
+   "id": "tablas-y-graficos",
+   "titulo": "Tablas y gráficos: fila, columna y nota; la clave del gráfico; texto y figura; lo que los datos permiten decir",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.textos-discontinuos"
+   ],
+   "url": "#/practica/tablas-y-graficos",
+   "ideas": [
+    "tabla",
+    "escala",
+    "texto-y-grafico",
+    "conclusion"
+   ],
+   "papel": "/plantillas/tablas-y-graficos/papel.json",
+   "archivos": [
+    "/plantillas/tablas-y-graficos/generador.js",
+    "/plantillas/tablas-y-graficos/papel.json"
+   ]
+  },
   "tema-idea-principal": {
    "id": "tema-idea-principal",
    "titulo": "Tema central, idea principal y título",
@@ -14225,7 +14317,8 @@
     "/plantillas/transformaciones-trig/index.html",
     "/plantillas/transformaciones-trig/motor.js",
     "/plantillas/transformaciones-trig/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "traslados-sucesos": {
    "id": "traslados-sucesos",
@@ -14651,6 +14744,30 @@
    "archivos": [
     "/plantillas/trig-sistemas-angulares/generador.js",
     "/plantillas/trig-sistemas-angulares/papel.json"
+   ]
+  },
+  "trig-transformaciones": {
+   "id": "trig-transformaciones",
+   "titulo": "Transformaciones y series trigonométricas",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.transformaciones-trigonometricas"
+   ],
+   "url": "#/practica/trig-transformaciones",
+   "ideas": [
+    "flechas-rombo",
+    "restas-producto",
+    "cocientes",
+    "producto-suma",
+    "cadena-flechas",
+    "doblar-y-doblar"
+   ],
+   "papel": "/plantillas/trig-transformaciones/papel.json",
+   "archivos": [
+    "/plantillas/trig-transformaciones/generador.js",
+    "/plantillas/trig-transformaciones/papel.json"
    ]
   },
   "valor-absoluto-practica": {
