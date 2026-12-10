@@ -1339,7 +1339,7 @@
       enunciado: 'Una cartulina rectangular ABCD, con AB = 12 cm y BC = 10 cm, se dobla por la recta que une los puntos medios de AB y CD hasta formar un diedro de 90°. ¿Cuánto mide ahora el segmento AB?',
       alternativas: ['12 cm', '6 cm', '6√2 cm', '6√3 cm', '2√61 cm'],
       datos: [D_DIE, D_PIT, D_45],
-      figura: dieEj(90, { H: false, r: 2.6, lO: 'M', lP: 'A', OP: '6 cm', OQ: '6 cm', palabras: [[[3.05, 0.25, 0.6], 'B']], alt: 'La cartulina doblada a 90°: M es el punto medio de AB, sobre el doblez; MA está en una cara y MB en la otra, de 6 cm cada uno.' }),
+      figura: dieEj(90, { H: false, ang: null, r: 2.6, lO: 'M', lP: 'A', OP: '6 cm', OQ: '6 cm', palabras: [[[3.05, 0.25, 0.6], 'B']], alt: 'La cartulina doblada a 90°: M es el punto medio de AB, sobre el doblez; MA está en una cara y MB en la otra, de 6 cm cada uno.' }),
       solucion: [p('Sea M el punto medio de AB, que queda sobre el doblez. El doblez deja a cada lado media cartulina. Los tramos MA y MB, de 6 cm cada uno, son perpendiculares al doblez: forman el ángulo plano, de 90°.'),
         p('A, M y B forman un triángulo rectángulo de catetos iguales:', ['AB = ', dF('6√2 cm')]),
         p('12 cm es AB antes de doblar; 6 cm es un solo tramo; 6√3 cm sería con un diedro de 120°; 2√61 cm es la diagonal AC de la cartulina sin doblar.')],
