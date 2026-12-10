@@ -98,6 +98,10 @@ de la sangre; el ácido láctico del ejercicio): sí. OpenStax A&P 2e §23.4: el
 - `nucleo/kit/piezas/quim-particulas.js`: cuando hay más partículas que casillas, la pieza las encima en silencio; un
   aviso (o una prueba) lo habría encontrado. Ver `lupa-cabe`.
 
+- `nucleo/teoria.js` (`Teoria.problemas`): una `regla.texto` o `regla.condicion` que no es texto (un arreglo con `{ sub }`)
+  pasa el validador, pero la app la muestra como «,[object Object],» (la encontró el lector en frío de esta unidad, en tres
+  reglas). Conviene que el formato exija texto en esos dos campos.
+
 ## Pruebas que hay que invertir al poner `calidad: 2`
 Ninguna prueba de la unidad ni compartida exige que la unidad no tenga calidad 2 (búsqueda de `quimica.acidos-y-bases`
 en `contenido/teoria/teoria.test.js`, `catalogo/` y `nucleo/teoria-reglas.js`).

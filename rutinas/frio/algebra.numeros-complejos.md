@@ -134,3 +134,33 @@ Hay 18 tarjetas, tres por idea (niveles 3, 8 y 14). Comprobé todas las cuentas 
 - Tarjeta 06: salta a «Al cubo» sin decir (1 − i)⁶ = ((1 − i)²)³.
 - Tarjeta 08: el resuelto usa 1² + 2² y Datos no trae z · z̄ = a² + b².
 - Tarjeta 15: Datos dice «u es el complejo que se busca», pero se busca u².
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+| Lo que marcó el lector | Qué se hizo |
+| --- | --- |
+| Idea 3: z̄ violeta en Juega y verde azulado en Predice, Mira y la regla (el color de w) | z̄ en violeta en todas las figuras; los catetos del paso 4 de Mira, en tinta. Prueba propia. |
+| Idea 3, Ahora tú: \|2 + i\| = √5 ya salía en Juega | El juego abre en z = −2 + 3i (√13). |
+| Voces de Ahora tú (ideas 2, 3 y 6) | «Cada i es un cuarto de vuelta, e i² = −1»; «Mira qué piden: el reflejo, el largo o un cociente»; «Escribe la resta como z − (centro): el centro va con sus signos». Idea 4: «Largo y ángulo; o las partes, con coseno y seno». Prueba propia. |
+| Idea 2, En el mundo: Mandelbrot sin dibujo | Figura con los dos primeros pasos para c = 1 + i (0 → 1 + i → 1 + 3i); el texto ya no promete «imágenes». |
+| Idea 4, Juega: rótulos encimados junto al origen | Ventana más chica (flechas 37 % más largas) y arco de 24 px. |
+| Idea 4, regla: «radianes» y r·eⁱᶿ sin presentar | La regla dice que es otra escritura de r cis θ, con θ en radianes, «otra unidad: π rad = 180°». La voz de la regla habla de dividir, como su ejemplo. |
+| Idea 5, Juega: u² y u³ juntos; u² sin leyenda | Rótulos en la punta de cada flecha, u² en trazo lleno y en la leyenda («u por u, en tinta»); figura más grande. |
+| Idea 5, Predice: «Con el cubo encontraste…» | «En el juego, con el cubo, más de un ángulo lleva u³ justo a 1.» |
+| Idea 5, regla: ¿de quién es θ? | La condición dice que r y θ son los del número de partida. |
+| Idea 6, Lee: el aspersor es un triángulo | Dibujo con base, tubo, cabeza y chorros punteados (sigue como dibujo de prueba). |
+| Ideas 1 y 3: faltan números del eje real | La pieza prueba, para cada número, el otro lado del eje o a un costado de la línea que lo corta. En la Predice de la idea 1 ya salen 1, 2 y 4; en la de la idea 3 sigue faltando el 1, con flechas encima y debajo (baja). |
+| Idea 1, En el mundo: puntos en x = −1 sobre los números | Números cada 2 (±2, ±4), lejos de los puntos ±1, ±3. |
+| Idea 2, Lee: el molinete no muestra el antes | El aspa de antes, punteada y encima, con sus rótulos «antes» y «después». |
+| Idea 3, En el mundo: 60 cambios de sentido | «En el Perú, la corriente de los enchufes da 60 idas y vueltas por segundo: es alterna.» Ventilador con 300 y 400 Ω (500 Ω). |
+| Tarjeta 09 (\|(1 + 2i)(3 − i)\|) | Ecuación √50 = √25 · √2 = 5√2; las alternativas en su propio párrafo. |
+| Tarjeta 18 (\|z\| = 5 y Re(z) = 3) | Datos trae la definición de Re(z); el 3 del eje sale a un costado de la línea punteada. |
+| Tarjeta 06 ((1 − i)⁶) | El resuelto empieza por (1 − i)⁶ = ((1 − i)²)³; el dato de potencia de potencia ya no trae los exponentes de la pregunta. |
+| Tarjeta 08 ((5 + 5i) ÷ (1 + 2i)) | Datos trae z · z̄ = a² + b² = \|z\|². |
+| Tarjeta 15 (u²) | Se quitó «u es el complejo que se busca» (u está en la tabla de letras). |
+| Tarjeta 05 ((3 + 2i)²) | El último paso escribe 9 + 12i − 4 = 5 + 12i. |
+| Tarjeta 04 ((2 + 3i)·i) | La flecha se rotula «2 + 3i», como la nombra el enunciado. |
+| Tarjeta 12 ((z · w) ÷ u) | «…, en forma binómica?»; las opciones polares pasan a −4 y −6 + 6√3 i, con su cuenta. |
+
+Quedan sin tocar (bajas): «u» sin color en la tarjeta 03; el rótulo «90°» del juego de la idea 2 algo lejos del arco; la
+«z» del juego de la idea 6 junto a la manija; el «1» del eje real en la Predice de la idea 3.

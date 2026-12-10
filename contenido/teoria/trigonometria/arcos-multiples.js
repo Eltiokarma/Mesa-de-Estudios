@@ -87,14 +87,14 @@
     if (!/^[-+\d./√()]+$/.test(s)) return null;
     try { return Function(`"use strict";return (${s.replace(/(\d|\))(?=√|\()/g, '$1*').replace(/√(\d+(\.\d+)?)/g, 'Math.sqrt($1)').replace(/√\(/g, 'Math.sqrt(')});`)(); } catch (e) { return null; }
   }
-  // Opciones de «Ahora tú»: la correcta y los distractores sin repetir texto ni quedar a menos del 2 % de la correcta
-  // (la app las baraja).
+  // Opciones de «Ahora tú»: la correcta y los distractores sin repetir texto ni quedar a menos del 3 % de la correcta
+  // (la app las baraja). Era 2 %: 7/48 contra 1/7 y 107/216 contra 13/27 se confundían (auditoría, 10 dic).
   function opcionesAM(correcta, distractores) {
     const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }], vc = aNum(correcta);
     for (const d of distractores) {
       if (!d || d.texto === null || d.texto === undefined || vistos.has(d.texto)) continue;
       const vd = aNum(d.texto);
-      if (vc !== null && vd !== null && Math.abs(vd - vc) <= 0.02 * Math.max(Math.abs(vc), 1e-9)) continue;
+      if (vc !== null && vd !== null && Math.abs(vd - vc) <= 0.03 * Math.max(Math.abs(vc), 1e-9)) continue;
       vistos.add(d.texto);
       ops.push({ id: d.id, texto: d.texto, error: d.error, siFuera: d.siFuera });
     }
@@ -139,6 +139,12 @@
     return r;
   };
   const figR = datos => ({ pieza: 'trig-pos', datos, estado: {} });
+  // Figura de un ejemplo con cuadrante (auditoría, 10 dic: 1 de 75 ejemplos traía figura): la rueda con el cuadrante
+  // donde cae x sombreado en carmín y la letra x. No se dibuja la canastilla en su sitio exacto, porque en la rueda a
+  // escala se mediría lo que se pide; tampoco el cuadrante de x/2 ni el de 2x, que son el paso que se practica.
+  const figCuad = (q, alt, o = {}) => figR(RUEDA({
+    sectores: [{ de: (q - 1) * 90, a: q * 90, r: 1, color: 'h' }], arcos: o.arcos || [],
+    rotulos: [{ x: 0.6 * C((q - 0.5) * 90), y: 0.6 * S((q - 0.5) * 90) - 0.06, texto: o.rot || 'x', color: 'h' }].concat(o.rotulos || []), alt }));
   // La rueda con la canastilla P en g y otra (D, M o R) en k·g, cada una con lo que se le pida: 'alt' o 'av'.
   function dosCanastillas(g, k, letra, o = {}) {
     const g2 = k * g, segs = [radio(g), radio(g2)];
@@ -221,6 +227,7 @@
         { texto: 'Se reemplaza en el seno del doble:', ecuacion: ['sen 2x = 2 · 5/13 · (−12/13)', SEP, 'sen 2x = −120/169'] }],
       respuesta: ['sen ', X2, ' = ', dF('−120/169')] },
     { nivel: 2, titulo: 'En el tercer cuadrante', enunciado: 'Si cos x = −3/5 y x está en el cuadrante III, ¿cuánto vale sen 2x?',
+      figura: figCuad(3, 'Rueda de radio 1 con el cuadrante III sombreado: ahí cae el giro x de la canastilla P'),
       datos: [D1.sen2, D1.pit, D1.signos],
       solucion: [{ texto: 'El seno sale de la pitagórica, y en el cuadrante III es negativo:', ecuacion: ['sen²x = 1 − 9/25 = 16/25', SEP, 'sen x = −4/5'] },
         { texto: 'Dos negativos dan un producto positivo:', ecuacion: ['sen 2x = 2 · (−4/5) · (−3/5) = 24/25'] }],
@@ -242,6 +249,7 @@
       respuesta: ['sen ', X2, ' = ', dF('0,44')] },
     { nivel: 3, titulo: 'Con una raíz y un signo', enunciado: 'Si cos x = 1/3 y x está en el cuadrante IV, ¿cuánto vale E = 9 sen 2x?',
       alternativas: ['−4√2', '4√2', '−2√2', '−12√2'],
+      figura: figCuad(4, 'Rueda de radio 1 con el cuadrante IV sombreado: ahí cae el giro x de la canastilla P'),
       datos: [D1.sen2, D1.pit, D1.signos, '√8 = 2√2.'],
       solucion: [{ texto: 'El seno sale de la pitagórica; en el cuadrante IV es negativo:', ecuacion: ['sen²x = 1 − 1/9 = 8/9', SEP, 'sen x = −2√2/3'] },
         { texto: 'Se arma el seno del doble y se multiplica por 9:', ecuacion: ['sen 2x = 2 · (−2√2/3) · 1/3', SEP, 'sen 2x = −4√2/9', SEP, 'E = −4√2'] },
@@ -263,6 +271,7 @@
       respuesta: [neg('C'), ': E = ', dF('7/8')] },
     { nivel: 3, titulo: 'El área de un banderín', enunciado: 'Un banderín triangular tiene dos lados de 10 cm, y cada uno forma con el tercer lado un ángulo x con cos x = 4/5. ¿Cuál es su área?',
       alternativas: ['24 cm²', '30 cm²', '60 cm²', '48 cm²'],
+      figura: { pieza: 'trig-plano', estado: {}, datos: { ventana: { x: [-1, 1], y: [-0.25, 0.8] }, ejes: false, numeros: 0, segmentos: [{ de: [-0.8, 0], a: [0.8, 0], grosor: 'contorno' }, { de: [-0.8, 0], a: [0, 0.6], grosor: 'contorno' }, { de: [0.8, 0], a: [0, 0.6], grosor: 'contorno' }], arcos: [{ de: 0, a: 36.87, r: 0.2, cx: -0.8, cy: 0, flecha: false, color: 'h' }, { de: 143.13, a: 180, r: 0.2, cx: 0.8, cy: 0, flecha: false, color: 'h' }], rotulos: [{ x: -0.5, y: 0.035, texto: 'x', color: 'h' }, { x: 0.5, y: 0.035, texto: 'x', color: 'h' }, { x: -0.52, y: 0.4, texto: '10 cm', ancla: 'end' }, { x: 0.52, y: 0.4, texto: '10 cm', ancla: 'start' }], alt: 'Banderín triangular: dos lados de 10 cm y, entre cada uno y el tercer lado, el ángulo x' } },
       datos: [D1.sen2, D1.pit, 'Área de un triángulo: la mitad del producto de dos lados por el seno del ángulo entre ellos.', 'sen(180° − 2x) = sen 2x.'],
       solucion: [{ texto: 'Los tres ángulos suman 180°: entre los lados iguales queda 180° − 2x, y su seno es sen 2x. Como x es agudo, sen x = 3/5.', ecuacion: ['sen 2x = 2 · 3/5 · 4/5 = 24/25'] },
         { texto: 'El área:', ecuacion: ['área = 1/2 · 10 · 10 · 24/25 = 48 cm²'] },
@@ -575,6 +584,7 @@
         { texto: 'Es negativo: con tan x = 2, el ángulo x pasa de 45° y su doble pasa de 90°.' }],
       respuesta: ['cos ', X2, ' = ', dF('−3/5')] },
     { nivel: 2, titulo: 'Desde el seno y el cuadrante', enunciado: 'Si sen x = 5/13 y x está en el cuadrante II, ¿cuánto vale tan 2x?',
+      figura: figCuad(2, 'Rueda de radio 1 con el cuadrante II sombreado: ahí cae el ángulo x'),
       datos: [D2.tan2, D2.coc, D1.pit, D1.signos],
       solucion: [{ texto: 'En el cuadrante II el coseno es negativo: cos x = −12/13. Entonces:', ecuacion: ['tan x = (5/13) ÷ (−12/13) = −5/12'] },
         { texto: 'Se reemplaza en la tangente del doble:', ecuacion: ['tan 2x = (−5/6) ÷ (1 − 25/144) = (−5/6) ÷ (119/144) = −120/119'] }],
@@ -612,9 +622,10 @@
       respuesta: [neg('E'), ': ', dF('53,3 %')] },
     { nivel: 3, titulo: 'De vuelta al ángulo simple', enunciado: 'Si tan 2x = 3/4 y x es agudo, ¿cuánto vale tan x?',
       alternativas: ['3/8', '1/3', '3', '−3'],
-      datos: [D2.tan2, 'Las soluciones de 3a² + 8a − 3 = 0 son a = 1/3 y a = −3.'],
+      // Los Datos traen la fórmula general, no las soluciones de la ecuación (auditoría, 10 dic: regalaban la respuesta).
+      datos: [D2.tan2, 'Si p·a² + q·a + r = 0, con p ≠ 0, entonces a = (−q ± √(q² − 4pr)) ÷ (2p).'],
       solucion: [{ texto: 'Se escribe la fórmula con el dato y se multiplica en cruz:', ecuacion: ['2 tan x ÷ (1 − tan²x) = 3/4', SEP, '8 tan x = 3 − 3 tan²x'] },
-        { texto: 'Queda 3 tan²x + 8 tan x − 3 = 0, con soluciones 1/3 y −3. Un ángulo agudo tiene tangente positiva.' },
+        { texto: 'Queda una ecuación de segundo grado en tan x. Un ángulo agudo tiene tangente positiva: vale 1/3.', ecuacion: ['3 tan²x + 8 tan x − 3 = 0', SEP, 'tan x = (−8 ± √100) ÷ 6 = (−8 ± 10) ÷ 6', SEP, 'tan x = 1/3 o tan x = −3'] },
         { texto: '3/8 toma la mitad del dato. −3 es la otra solución, que no es de un ángulo agudo. 3 le cambia el signo.' }],
       respuesta: [neg('B'), ': tan ', X, ' = ', dF('1/3')] },
     { nivel: 3, titulo: 'Un ángulo escondido', enunciado: 'Si x es agudo y tan x = √2 − 1, ¿cuánto mide x?',
@@ -637,7 +648,7 @@
   const MUNDO2 = {
     hecho: 'Cien cifras de π duplicando un ángulo',
     parrafos: [
-      'En 1706, el inglés John Machin calculó a mano las primeras 100 cifras decimales de π. Partió de un ángulo x pequeño, de tangente 1/5, con el que las cuentas son fáciles, y lo duplicó dos veces con la regla de la tangente del doble.',
+      'En 1706 se publicaron las primeras 100 cifras decimales de π, que el inglés John Machin había calculado a mano. Partió de un ángulo x pequeño, de tangente 1/5, con el que las cuentas son fáciles, y lo duplicó dos veces con la regla de la tangente del doble.',
       ['Después de duplicarlo dos veces, la tangente del ángulo 4x queda apenas por encima de 1:',
         { linea: ['tan ', dH('4x'), ' = 120/119'] },
         'Como la tangente de 45° vale 1, el ángulo 4x es casi 45°, y la pequeña diferencia se corrige aparte. Con fórmulas de este tipo se calculó π durante más de dos siglos.'],
@@ -719,7 +730,7 @@
       pregunta: [`¿Cuánto vale ${txt}?`],
       datos: [D2.tan2, 'tan 30° = √3/3 y cot 30° = √3.', D2.sigT],
       opciones: opcionesAM(ok, [
-        { id: 'signo', texto: opT(ok), error: 'TR12', siFuera: `El tamaño está bien. Pero ${2 * A}° cae en el cuadrante ${cuad}, donde la tangente y la cotangente son ${signoTxt(tanE(2 * A))}s.` },
+        { id: 'signo', texto: opT(ok), error: 'TR12', siFuera: `El tamaño está bien. Pero ${2 * A}° cae en el cuadrante ${cuad}, donde la tangente y la cotangente son ${signoTxt(tanE(2 * A)).replace(/o$/, 'a')}s.` },
         { id: 'voltea', texto: otra, error: 'TRAM-VOLTEA', siFuera: `Ese valor es la ${dir ? 'cotangente' : 'tangente'} de ${2 * A}°. La fracción, tal como está escrita, es la ${dir ? 'tangente' : 'cotangente'} del doble.` },
         { id: 'voltea2', texto: opT(otra), error: 'TRAM-VOLTEA', siFuera: `La fracción, tal como está escrita, es la ${dir ? 'tangente' : 'cotangente'} de ${2 * A}°: revisa cuál va arriba y el signo del cuadrante ${cuad}.` },
         { id: 'cruza', texto: senT(2 * A), error: 'TRAM-CRUZA', siFuera: `Ese es el seno de ${2 * A}°. La fracción con tangentes arma la ${dir ? 'tangente' : 'cotangente'} del doble.` },
@@ -788,6 +799,10 @@
         { estado: { corte: 2 }, texto: 'La tangente es seno entre coseno. Con las fórmulas del doble, y dividiendo arriba y abajo entre cos²x, queda solo la tangente.', ecuacion: ['tan ', X2, ' = ', { frac: [['2 sen ', X, ' cos ', X], ['cos²', X, ' − sen²', X]] }, ' = ', { frac: [['2 tan ', X], ['1 − tan²', X]] }] },
         { estado: { corte: 3 }, texto: 'Con tan 60° = √3, el cuadrado es 3 y el denominador sale negativo. Por eso el resultado cambia de signo.', ecuacion: ['2√3 ÷ (1 − 3) = −√3'] },
         { estado: { corte: 4 }, texto: 'Con x = 45°, tan x = 1 y el denominador es 0: el haz doble queda paralelo a la pared y tan 90° no existe.', ecuacion: ['1 − tan²45° = 1 − 1 = 0'] },
+        // Lo que la regla dice del seno y el coseno del doble con la tangente se ve hecho antes (auditoría, 10 dic).
+        { estado: { corte: 4 }, texto: 'El seno y el coseno del doble también se escriben con la tangente. Se divide entre sen²x + cos²x, que vale 1, y después arriba y abajo entre cos²x.',
+          ecuacion: ['sen ', X2, ' = ', { frac: [['2 sen ', X, ' cos ', X], ['sen²', X, ' + cos²', X]] }, ' = ', { frac: [['2 tan ', X], ['1 + tan²', X]] }, SEP,
+            'cos ', X2, ' = ', { frac: [['cos²', X, ' − sen²', X], ['sen²', X, ' + cos²', X]] }, ' = ', { frac: [['1 − tan²', X], ['1 + tan²', X]] }] },
       ],
     },
     regla: {
@@ -864,12 +879,13 @@
         { texto: 'Se reemplaza el dato:', ecuacion: ['E = 3 − 1/4 = 11/4'] }],
       respuesta: ['E = ', dF('11/4')] },
     { nivel: 2, titulo: 'Del doble al seno', enunciado: 'Si cos 2x = 7/25 y x está en el cuadrante II, ¿cuánto vale sen x?',
+      figura: figCuad(2, 'Rueda de radio 1 con el cuadrante II sombreado: ahí cae el giro x de la canastilla P'),
       datos: [D3.sen2, D1.signos],
       solucion: [{ texto: 'Primero el cuadrado del seno:', ecuacion: ['sen²x = (1 − 7/25) ÷ 2 = 9/25'] },
         { texto: 'Sus raíces son 3/5 y −3/5. En el cuadrante II el seno es positivo.' }],
       respuesta: ['sen ', X, ' = ', dF('3/5')] },
     { nivel: 2, titulo: 'Con otro ángulo adentro', enunciado: '¿A qué es igual sen²3x?',
-      datos: ['sen²a = (1 − cos 2a) ÷ 2, para cualquier ángulo a.'],
+      datos: ['sen²u = (1 − cos 2u) ÷ 2, para cualquier ángulo u.'],
       solucion: [{ texto: 'La fórmula vale para cualquier ángulo. Aquí el ángulo es 3x, y su doble es 6x:', ecuacion: ['sen²3x = (1 − cos 6x) ÷ 2'] },
         { texto: 'El exponente se fue y el ángulo se duplicó: de 3x a 6x.' }],
       respuesta: ['sen²', X3, ' = ', dF('(1 − cos 6x) ÷ 2')] },
@@ -880,7 +896,7 @@
       respuesta: [dF('1/9')] },
     { nivel: 3, titulo: 'Bajar una cuarta potencia', enunciado: '¿A qué es igual sen⁴x?',
       alternativas: ['(1 − cos 4x) ÷ 2', '(1 − 2 cos 2x + cos 4x) ÷ 4', '(1 − cos 2x)² ÷ 2', '(3 − 4 cos 2x + cos 4x) ÷ 8'],
-      datos: [D3.sen2, 'cos²a = (1 + cos 2a) ÷ 2, para cualquier ángulo a.', D1.bin],
+      datos: [D3.sen2, 'cos²u = (1 + cos 2u) ÷ 2, para cualquier ángulo u.', D1.bin],
       solucion: [{ texto: 'sen⁴x es el cuadrado de sen²x:', ecuacion: ['sen⁴x = (1 − 2 cos 2x + cos²2x) ÷ 4'] },
         { texto: 'Queda un cuadrado, cos²2x, que se degrada otra vez: (1 + cos 4x) ÷ 2. Al juntar todo:', ecuacion: ['sen⁴x = (3 − 4 cos 2x + cos 4x) ÷ 8'] },
         { texto: [neg('A'), ' duplica el ángulo dos veces sin desarrollar el cuadrado. ', neg('B'), ' cambia cos²2x por cos 4x directamente. ', neg('C'), ' eleva al cuadrado solo el numerador.'] }],
@@ -894,7 +910,7 @@
       respuesta: [neg('B'), ': ', dF('180°')] },
     { nivel: 3, titulo: 'Hasta el ángulo cuádruple', enunciado: 'Si cos 4x = 1/3, ¿cuánto vale E = 8 sen²x cos²x?',
       alternativas: ['2/3', '4/3', '1/3', '8/9'],
-      datos: [D1.sen2, 'sen²a = (1 − cos 2a) ÷ 2, para cualquier ángulo a.'],
+      datos: [D1.sen2, 'sen²u = (1 − cos 2u) ÷ 2, para cualquier ángulo u.'],
       solucion: [{ texto: 'El producto sen x cos x es la mitad de sen 2x; al cuadrado:', ecuacion: ['E = 8 · sen²2x ÷ 4 = 2 sen²2x'] },
         { texto: 'Se degrada sen²2x: el doble de 2x es 4x.', ecuacion: ['E = 1 − cos 4x = 1 − 1/3 = 2/3'] },
         { texto: '4/3 degrada con el signo más. 1/3 se queda en sen²2x y olvida el 2. 8/9 reemplaza el dato en lugar de cada cuadrado.' }],
@@ -908,6 +924,7 @@
       respuesta: [neg('E'), ': E = ', dF('9')] },
     { nivel: 3, titulo: 'Con el signo del cuadrante', enunciado: 'Si cos 2x = −7/25 y x está en el cuadrante III, ¿cuánto vale E = 5 cos x?',
       alternativas: ['3', '−4', '−3', '−9/5'],
+      figura: figCuad(3, 'Rueda de radio 1 con el cuadrante III sombreado: ahí cae el giro x de la canastilla P'),
       datos: [D3.cos2, D3.sen2, D1.signos],
       solucion: [{ texto: 'El cuadrado del coseno:', ecuacion: ['cos²x = (1 − 7/25) ÷ 2 = 9/25'] },
         { texto: 'En el cuadrante III el coseno es negativo:', ecuacion: ['cos x = −3/5', SEP, 'E = 5 · (−3/5) = −3'] },
@@ -1014,7 +1031,7 @@
     const [u, v] = rr.uno(FR3.slice(0, 8)), c = R(rr.uno([1, -1]) * u, v), k = rr.uno([8, 16, 4]), ok = rM(R(k, 8), rR(R(1), c));
     return {
       pregunta: ['Si cos ', dH('4x'), ` = ${rT(c)}, ¿cuánto vale E = ${k} sen²`, X, ' cos²', X, '?'],
-      datos: [D1.sen2, 'sen²a = (1 − cos 2a) ÷ 2, para cualquier ángulo a.'],
+      datos: [D1.sen2, 'sen²u = (1 − cos 2u) ÷ 2, para cualquier ángulo u.'],
       opciones: opcionesAM(rT(ok), [
         { id: 'signo', texto: rT(rM(R(k, 8), rS(R(1), c))), error: 'TRAM-SIGNO-DEGRADA', siFuera: 'Llegaste bien a sen²2x. Pero el cuadrado de un seno se degrada con el signo menos: (1 − cos 4x) ÷ 2.' },
         { id: 'sen2', texto: rT(rD(rR(R(1), c), R(2))), error: 'TRAM-SIN-DOS', siFuera: `Ese valor es sen²2x. Pero ${k} sen²x cos²x es ${k / 4} veces sen²2x: falta ese factor.` },
@@ -1079,7 +1096,7 @@
       datos: MIRA3,
       voz: 'El cuadrado de P se lee en el avance de D.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Cuando P está arriba o abajo, sen²x vale 1. En los dos casos D está en el mismo sitio: a la izquierda, con avance −1.', ecuacion: ['sen²90° = 1² = 1', SEP, 'sen²270° = (−1)² = 1'] },
+        { estado: { corte: 1 }, texto: 'Arriba y abajo, sen²x vale 1, y D está en el mismo sitio, con avance −1. Media vuelta de P es una vuelta entera de D: sen²x se repite cada 180°.', ecuacion: ['sen²90° = 1² = 1', SEP, 'sen²270° = (−1)² = 1'] },
         { estado: { corte: 2 }, texto: 'En el juego, dos veces sen²x más cos 2x daba siempre 1: es la segunda forma del coseno del doble. Se despeja el cuadrado.', ecuacion: ['cos ', X2, ' = 1 − 2 sen²', X, SEP, 'sen²', X, ' = ', { frac: [['1 − cos ', X2], '2'] }] },
         { estado: { corte: 3 }, texto: 'Con x = 30°, D está en 60° y su avance es 1/2. El cuadrado de la altura de P sale sin elevar nada.', ecuacion: ['sen²30° = (1 − 1/2) ÷ 2 = 1/4'] },
         { estado: { corte: 3 }, texto: 'Con la tercera forma, cos 2x = 2 cos²x − 1, se despeja igual el cuadrado del coseno. Cambia un signo.', ecuacion: ['cos²', X, ' = ', { frac: [['1 + cos ', X2], '2'] }, SEP, 'cos²30° = (1 + 1/2) ÷ 2 = 3/4'] },
@@ -1155,11 +1172,13 @@
       solucion: [{ texto: 'El dato entra con su signo: restar un negativo es sumar.', ecuacion: ['sen²(x/2) = (1 + 0,6) ÷ 2 = 0,8'] }],
       respuesta: ['sen²(', XM, ') = ', dF('0,8')] },
     { nivel: 2, titulo: 'Desde el tercer cuadrante', enunciado: 'Si cos x = −7/25 y x está en el cuadrante III, ¿cuánto vale sen(x/2)?',
+      figura: figCuad(3, 'Rueda de radio 1 con el cuadrante III sombreado: ahí cae el giro x de la canastilla P; la canastilla M no está dibujada'),
       datos: [D4.sen, D1.signos],
       solucion: [{ texto: 'El cuadrado:', ecuacion: ['sen²(x/2) = (1 + 7/25) ÷ 2 = 16/25'] },
         { texto: 'x está entre 180° y 270°: su mitad, entre 90° y 135°, en el cuadrante II. Ahí el seno es positivo, aunque sen x sea negativo.' }],
       respuesta: ['sen(', XM, ') = ', dF('4/5')] },
     { nivel: 2, titulo: 'Desde el cuarto cuadrante', enunciado: 'Si cos x = 7/25 y x está en el cuadrante IV, ¿cuánto vale cos(x/2)?',
+      figura: figCuad(4, 'Rueda de radio 1 con el cuadrante IV sombreado: ahí cae el giro x de la canastilla P; la canastilla M no está dibujada'),
       datos: [D4.cos, D1.signos],
       solucion: [{ texto: 'El cuadrado:', ecuacion: ['cos²(x/2) = (1 + 7/25) ÷ 2 = 16/25'] },
         { texto: 'x está entre 270° y 360°: su mitad, entre 135° y 180°, en el cuadrante II. Ahí el coseno es negativo, aunque cos x sea positivo.' }],
@@ -1181,6 +1200,7 @@
       respuesta: ['cos(', XM, ') = ', dF('−√26/26')] },
     { nivel: 3, titulo: 'Una vuelta de más', enunciado: 'Si cos x = 7/25 y 360° < x < 450°, ¿cuánto vale sen(x/2)?',
       alternativas: ['3/5', '−3/5', '−4/5', '4/5'],
+      figura: figCuad(1, 'Rueda de radio 1: una flecha en espiral da una vuelta entera y sigue hasta el cuadrante I, sombreado, donde cae el giro x; la canastilla M no está dibujada', { arcos: [{ de: 0, a: 405, r: 0.22, espiral: 9, flecha: true, color: 'h' }], rot: 'x − 360°' }),
       datos: [D4.sen, D1.signos],
       solucion: [{ texto: 'El cuadrado no depende de las vueltas:', ecuacion: ['sen²(x/2) = (1 − 7/25) ÷ 2 = 9/25'] },
         { texto: 'El signo sí: x/2 está entre 180° y 225°, en el cuadrante III, donde el seno es negativo.' },
@@ -1195,19 +1215,20 @@
       respuesta: [neg('D'), ': ', dF('cos 20°')] },
     { nivel: 3, titulo: 'De la mitad al ángulo entero', enunciado: 'Si csc x − cot x = 2/3, ¿cuánto vale tan x?',
       alternativas: ['4/3', '3/2', '12/5', '−12/5'],
-      datos: [D4.tan, 'csc x = 1 ÷ sen x y cot x = cos x ÷ sen x.', 'tan 2a = 2 tan a ÷ (1 − tan²a), para cualquier ángulo a.'],
+      datos: [D4.tan, 'csc x = 1 ÷ sen x y cot x = cos x ÷ sen x.', 'tan 2u = 2 tan u ÷ (1 − tan²u), para cualquier ángulo u.'],
       solucion: [{ texto: 'La resta, con denominador común, es la tangente de la mitad:', ecuacion: ['csc x − cot x = (1 − cos x) ÷ sen x = tan(x/2) = 2/3'] },
         { texto: 'x es el doble de x/2: se usa la tangente del doble.', ecuacion: ['tan x = (4/3) ÷ (1 − 4/9) = (4/3) ÷ (5/9) = 12/5'] },
         { texto: '4/3 duplica la tangente de la mitad. 3/2 la voltea. −12/5 resta al revés en el denominador.' }],
       respuesta: [neg('C'), ': tan ', X, ' = ', dF('12/5')] },
     { nivel: 3, titulo: 'Con la tangente de la mitad', enunciado: 'Si tan(x/2) = 1/2, ¿cuánto vale sen x?',
       alternativas: ['4/5', '3/5', '1', '4/3'],
-      datos: ['sen 2a = 2 tan a ÷ (1 + tan²a), para cualquier ángulo a.'],
+      datos: ['sen 2u = 2 tan u ÷ (1 + tan²u), para cualquier ángulo u.'],
       solucion: [{ texto: 'x es el doble de x/2. Se usa el seno del doble escrito con la tangente:', ecuacion: ['sen x = 2 · (1/2) ÷ (1 + 1/4) = 1 ÷ (5/4) = 4/5'] },
         { texto: '3/5 es el coseno: pone 1 − tan² arriba. 1 duplica la tangente y no divide. 4/3 es tan x: usa 1 − tan² abajo.' }],
       respuesta: [neg('A'), ': sen ', X, ' = ', dF('4/5')] },
     { nivel: 3, titulo: 'Seno y coseno de la mitad', enunciado: 'Si cos x = −1/9 y x está en el cuadrante III, ¿cuánto vale E = 3 cos(x/2) − 3√5 sen(x/2)?',
       alternativas: ['7', '3', '−3', '−2', '−7'],
+      figura: figCuad(3, 'Rueda de radio 1 con el cuadrante III sombreado: ahí cae el giro x de la canastilla P; la canastilla M no está dibujada'),
       datos: [D4.sen, D4.cos, D1.signos],
       solucion: [{ texto: 'Los dos cuadrados:', ecuacion: ['cos²(x/2) = (1 − 1/9) ÷ 2 = 4/9', SEP, 'sen²(x/2) = (1 + 1/9) ÷ 2 = 5/9'] },
         { texto: 'x/2 cae en el cuadrante II: coseno negativo y seno positivo.', ecuacion: ['E = 3 · (−2/3) − 3√5 · (√5/3)', SEP, 'E = −2 − 5 = −7'] },
@@ -1298,7 +1319,7 @@
       pregunta: [`Si ${fd} `, X, ` = ${rT(dato)} y `, X, ` está en el cuadrante ${ROM[q]}, ¿cuánto vale tan(`, XM, ')?'],
       datos: [D4.tan, D1.pit, D1.signos],
       opciones: opcionesAM(rT(ok), [
-        { id: 'signocos', texto: rT(rD(rS(R(1), cos), sen)), error: 'TR12', siFuera: `La fórmula está bien, pero revisa el signo del coseno: en el cuadrante ${ROM[q]}, cos x = ${rT(cos)}, y se resta de 1.` },
+        { id: 'signocos', texto: rT(rD(rS(R(1), cos), sen)), error: 'TR12', siFuera: `Esa cuenta suma el coseno a 1, o le cambia el signo. Arriba va 1 − cos x, con cos x = ${rT(cos)} en el cuadrante ${ROM[q]}.` },
         { id: 'mitad', texto: rT(rD(rD(sen, cos), R(2))), error: 'TRAM-LINEAL', siFuera: 'Tomaste la mitad de tan x. La tangente de la mitad no es la mitad de la tangente: va (1 − cos x) ÷ sen x.' },
         { id: 'signo', texto: rT(rN(ok)), error: 'TR12', siFuera: `El tamaño está bien. Pero en el cuadrante ${ROM[q]}, sen x = ${rT(sen)}: el signo del cociente es ${signoTxt(ok[0])}.` },
         { id: 'cruza', texto: rT(rD(rR(R(1), sen), cos)), error: 'TRAM-CRUZA', siFuera: 'Cruzaste los papeles: arriba va 1 menos el coseno y abajo, el seno.' },
@@ -1317,7 +1338,7 @@
       opciones: opcionesAM(ok, [
         { id: 'conj', texto: conj, error: 'TRAM-SIGNO-DEGRADA', siFuera: `La forma es la correcta, pero arriba va 1 − cos ${doble}°, con el signo que tiene ese coseno en su cuadrante.` },
         { id: 'mitad', texto: mitad, error: 'TRAM-LINEAL', siFuera: `Tomaste la mitad de tan ${doble}°. La tangente de la mitad no es la mitad de la tangente.` },
-        { id: 'signo', texto: opuesto, error: 'TR12', siFuera: `El tamaño está bien. Pero ${A} cae en el cuadrante ${doble < 180 ? 'I' : 'II'}, donde la tangente es ${signoTxt(tanE(doble / 2))}.` },
+        { id: 'signo', texto: opuesto, error: 'TR12', siFuera: `El tamaño está bien. Pero ${A} cae en el cuadrante ${doble < 180 ? 'I' : 'II'}, donde la tangente es ${signoTxt(tanE(doble / 2)).replace(/o$/, 'a')}.` },
       ]),
       solucion: { texto: `${A} es la mitad de ${doble}°. Se reemplazan su seno y su coseno, con sus signos, y se simplifica.`, ecuacion: [`tan ${A} = (1 − cos ${doble}°) ÷ sen ${doble}° = `, dF(ok)] },
     };
@@ -1379,7 +1400,7 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'P no distingue 40° de 400°: mismo seno y mismo coseno. M sí: pasó al punto opuesto, y su seno y su coseno cambiaron de signo.', ecuacion: ['400° ÷ 2 = 200°'] },
         { estado: { corte: 2 }, texto: 'En el juego, la resta de los dos números daba siempre 1. Es la degradación, leída con x/2: el doble de x/2 es x.', ecuacion: ['cos²(', XM, ') = ', { frac: [['1 + cos ', X], '2'] }, SEP, 'sen²(', XM, ') = ', { frac: [['1 − cos ', X], '2'] }] },
-        { estado: { corte: 2 }, texto: 'Con x = 120°, el avance de P es −1/2. El cuadrado del avance de M:', ecuacion: ['cos²60° = (1 − 1/2) ÷ 2 = 1/4'] },
+        { estado: { corte: 2 }, texto: 'Con x = 120°, el avance de P es −1/2. El cuadrado del avance de M:', ecuacion: ['cos²60° = (1 + (−1/2)) ÷ 2 = 1/4'] },
         { estado: { corte: 2 }, texto: 'Las raíces son 1/2 y −1/2. Elige el cuadrante de x/2: 60° está en el I, coseno positivo. Con x = 480°, la mitad sería 240° y valdría −1/2.', ecuacion: ['cos 60° = ', dF('1/2')] },
         { estado: { corte: 2 }, texto: 'La tangente de la mitad se escribe sin raíz, y el signo sale solo. Con x = 120°:', ecuacion: ['tan(', XM, ') = ', { frac: [['1 − cos ', X], ['sen ', X]] }, SEP, '(1 + 1/2) ÷ (√3/2) = √3'] },
       ],
@@ -1467,6 +1488,7 @@
         { texto: '120° está en el cuadrante II, donde el coseno es negativo:', ecuacion: ['cos 120° = −1/2'] }],
       respuesta: [dF('−1/2')] },
     { nivel: 2, titulo: 'Del seno al coseno del triple', enunciado: 'Si sen x = 12/13 y x está en el cuadrante II, ¿cuánto vale cos 3x?',
+      figura: figCuad(2, 'Rueda de radio 1 con el cuadrante II sombreado: ahí cae el giro x de la canastilla P'),
       datos: [D5.cos3, D1.pit, D1.signos],
       solucion: [{ texto: 'En el cuadrante II el coseno es negativo: cos x = −5/13. Su cubo es −125/2197.' },
         { texto: 'Se reemplaza:', ecuacion: ['cos 3x = −500/2197 + 15/13 = −500/2197 + 2535/2197 = 2035/2197'] }],
@@ -1499,9 +1521,11 @@
       respuesta: [neg('D'), ': E = ', dF('√3')] },
     { nivel: 3, titulo: 'El seno de 18°', enunciado: '¿Cuánto vale sen 18°?',
       alternativas: ['(√5 + 1)/4', '(√5 − 1)/4', '(√5 − 1)/2', '1/4'],
-      datos: ['Con x = 18°, sen 2x = cos 3x, porque 36° + 54° = 90°.', D1.sen2, D5.cos3, D1.pit, 'Las soluciones de 4a² + 2a − 1 = 0 son a = (−1 + √5)/4 y a = (−1 − √5)/4.'],
-      solucion: [{ texto: 'Se escribe la igualdad con las dos fórmulas y se divide entre cos x:', ecuacion: ['2 sen x cos x = 4 cos³x − 3 cos x', SEP, '2 sen x = 4 cos²x − 3'] },
-        { texto: 'Con cos²x = 1 − sen²x queda una ecuación de segundo grado en sen x:', ecuacion: ['4 sen²x + 2 sen x − 1 = 0'] },
+      // Los Datos traen el hecho (seno y coseno de ángulos que suman 90°) y la fórmula general, no el paso ni las
+      // soluciones (auditoría, 10 dic).
+      datos: ['Si dos ángulos suman 90°, el seno de uno es igual al coseno del otro.', D1.sen2, D5.cos3, D1.pit, 'Si p·a² + q·a + r = 0, con p ≠ 0, entonces a = (−q ± √(q² − 4pr)) ÷ (2p).', '√20 = 2√5.'],
+      solucion: [{ texto: 'Con x = 18°, 2x = 36° y 3x = 54° suman 90°: sen 2x = cos 3x. Se escribe con las dos fórmulas y se divide entre cos x:', ecuacion: ['2 sen x cos x = 4 cos³x − 3 cos x', SEP, '2 sen x = 4 cos²x − 3'] },
+        { texto: 'Con cos²x = 1 − sen²x queda una ecuación de segundo grado en sen x:', ecuacion: ['4 sen²x + 2 sen x − 1 = 0', SEP, 'sen x = (−2 ± √20) ÷ 8 = (−1 ± √5)/4'] },
         { texto: 'El seno de 18° es positivo: vale (√5 − 1)/4. (√5 + 1)/4 cambia un signo; (√5 − 1)/2 olvida un 2 del denominador; 1/4 no resuelve la ecuación.' }],
       respuesta: [neg('B'), ': ', dF('(√5 − 1)/4')] },
     { nivel: 3, titulo: 'La temperatura de un vivero', enunciado: 'En un vivero, la temperatura en °C es T = 20 + 8 cos x cos(60° − x) cos(60° + x), donde x cambia con la hora. ¿Cuál es la temperatura mínima?',
@@ -1527,13 +1551,15 @@
         'Es una ecuación de tercer grado. La regla y el compás solo construyen sumas, restas, productos, cocientes y raíces cuadradas, y con esas operaciones su solución no se alcanza.'],
     ],
     pregunta: {
-      texto: 'Si c es el coseno de 20°, ¿cuánto vale 4c³ − 3c?',
+      // La pregunta no es la igualdad del párrafo (con 20° la respuesta, cos 60°, ya estaba escrita; auditoría, 10 dic):
+      // partir 150° en tres pide el coseno de 50° (40° ya es el ejemplo 8).
+      texto: 'Para partir un ángulo de 150° en tres hay que construir el coseno de 50°. ¿Cuánto vale 4 cos³50° − 3 cos 50°?',
       opciones: [
-        { id: 'c', texto: '1/2', correcta: true },
-        { id: 'cruza', texto: '√3/2', error: 'TRAM-CRUZA', siFuera: 'Ese es el seno de 60°. La expresión 4c³ − 3c, con c un coseno, es el coseno del triple.' },
-        { id: 'signo', texto: '−1/2', error: 'TRAM-CRUZA-FORMULA', siFuera: 'Ese signo saldría con 3c − 4c³, que tiene la forma del seno del triple. Para el coseno va primero el cubo.' },
+        { id: 'c', texto: '−√3/2', correcta: true },
+        { id: 'signo', texto: '√3/2', error: 'TR12', siFuera: 'Ese es el coseno de 30°. El triple de 50° es 150°, que cae en el cuadrante II, donde el coseno es negativo.' },
+        { id: 'cruza', texto: '1/2', error: 'TRAM-CRUZA', siFuera: 'Ese es el seno de 150°. La expresión 4 cos³50° − 3 cos 50° tiene la forma del coseno del triple, no del seno.' },
       ],
-      porque: 'Por la regla, cuatro veces el cubo del coseno menos tres veces el coseno da el coseno del triple. El triple de 20° es 60°, y su coseno es 1/2.',
+      porque: 'Por la regla, cuatro veces el cubo del coseno menos tres veces el coseno da el coseno del triple. El triple de 50° es 150°, y su coseno es −√3/2.',
     },
     fuente: 'P. L. Wantzel, Journal de Mathématiques Pures et Appliquées 2 (1837), pp. 366-372: la trisección con regla y compás.',
   };
@@ -1706,7 +1732,7 @@
     x: 'el ángulo: el giro de la canastilla P o de la lámpara', P: 'la canastilla que gira x', D: 'la canastilla que gira el doble, 2x',
     M: 'la canastilla que gira la mitad, x/2', R: 'la canastilla que gira el triple, 3x', O: 'el centro de la rueda o la lámpara',
     A: 'el punto (1; 0): de donde parten las canastillas y el pie de la pared', T: 'la mancha del haz girado x en la pared', U: 'la mancha del haz girado 2x en la pared',
-    n: 'un número entero', E: 'la expresión que se calcula o se simplifica', a: 'un número cualquiera', b: 'otro número cualquiera', c: 'el número cos 20°',
+    n: 'un número entero', E: 'la expresión que se calcula o se simplifica', a: 'un número cualquiera', b: 'otro número cualquiera', u: 'un ángulo cualquiera en una fórmula', c: 'el número cos 20°',
   };
   const GLOSARIO = GLOS2.concat(GLOS3, GLOS4, GLOS5, [
     { termino: 'ángulo doble', formas: ['ángulo doble', 'ángulos dobles', 'doble del ángulo'],

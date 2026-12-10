@@ -300,7 +300,7 @@
       enunciado: ['Una solución de ', fo, ', una base fuerte, tiene ', v('o', molL(C)), '.'],
       pregunta: ['¿Cuál es su pH a 25 °C?'], datos: [D3.poh, D3.suma, `${D3.baseF}${th === 2 ? ` (en ${fo}, θ = 2)` : ` (en ${fo}, θ = 1)`}`],
       errores: [errN('AB7', pOH, pH2, t => `Bien el −log [OH⁻] = ${t}. Pero eso es el pOH; el pH sale de restarlo de 14`),
-        errN('QM-SIETE', 7 + pOH, pH2, t => `Bien que una base queda sobre 7. Pero el pOH se resta de 14, no se suma a 7: así sale ${t}`),
+        errN('QM-SIETE', 7 + pOH, pH2, t => `Bien que una base queda por encima de 7. Pero el pOH se resta de 14, no se suma a 7: así sale ${t}`),
         th === 2 ? errN('QM-SIN-THETA', red(s.errores.sinTheta), pH2, t => `Bien el camino por el pOH. Pero cada ${fo} entrega 2 OH⁻: con [OH⁻] = ${cn(C)} mol/L sale ${t}`) : null,
         errN('QM-CEROS', 14 - (pOH - 1), pH2, t => `Bien restar de 14. Pero ${cn(OH)} es 10${sup(-pOH)}: con pOH ${pOH - 1} sale ${t}`)],
       solucion: [[`Cada ${fo} entrega ${th === 2 ? '2' : 'un'} OH⁻: [OH⁻] = ${molL(OH)}, así que pOH = ${pOH}. El pH es lo que falta para 14.`], [`pH = 14 − ${pOH} = `, v('h', pH2(p))]],
@@ -639,8 +639,8 @@
         err('E10', 'Igual a 7: se gastaron tantos OH⁻ como H⁺ había', `Bien: eso es la equivalencia, moles iguales. Pero no dice que la solución quede neutra: el ${ion} que queda reacciona con el agua`),
         lado === 'mayor' ? err('QM-EQUIV-ACIDA', 'Menor que 7: se tituló un ácido', `Bien que al inicio la solución era ácida. Pero en la equivalencia ya no queda ${fa}: queda ${ion}, que toma H⁺ del agua y deja OH⁻`)
           : err('QM-EQUIV-BASICA', 'Mayor que 7: se tituló una base', `Bien que al inicio la solución era básica. Pero en la equivalencia ya no queda ${fb}: queda ${ion}, que le da H⁺ al agua`),
-        lado === 'mayor' ? err('QM-SOBRA', `Mayor que 7: sobra ${fb}`, `Bien que el pH queda sobre 7. Pero en la equivalencia no sobra ${fb}: el OH⁻ sale de ${ion}, que toma H⁺ del agua`)
-          : err('QM-SOBRA', `Menor que 7: sobra ${fa}`, `Bien que el pH queda bajo 7. Pero en la equivalencia no sobra ${fa}: el H⁺ sale de ${ion}, que se lo da al agua`)];
+        lado === 'mayor' ? err('QM-SOBRA', `Mayor que 7: sobra ${fb}`, `Bien que el pH queda por encima de 7. Pero en la equivalencia no sobra ${fb}: el OH⁻ sale de ${ion}, que toma H⁺ del agua`)
+          : err('QM-SOBRA', `Menor que 7: sobra ${fa}`, `Bien que el pH queda por debajo de 7. Pero en la equivalencia no sobra ${fa}: el H⁺ sale de ${ion}, que se lo da al agua`)];
     const rx = lado === 'mayor' ? `${ion} + H₂O ⇌ ${fa} + OH⁻` : lado === 'menor' ? `NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺` : `${fa} + ${fb} → sal + H₂O`;
     return { correcta: bien, clave: bien, _datos: { fa, Ka, fb, Kb, lado },
       enunciado: [`Se titula ${fa}, un ácido ${fuerteA ? 'fuerte' : 'débil'}, con ${fb}, una base ${fuerteB ? 'fuerte' : 'débil'}, hasta el punto de equivalencia, a 25 °C.`],

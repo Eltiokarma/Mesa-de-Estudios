@@ -511,3 +511,7 @@ test('auditoría: una sola respuesta, sin «cruzar» por «cortar», sin regalos
   // Ejemplo 3 de la idea 5: la figura no marca la perpendicular común antes del resuelto.
   assert.ok(!idea('rectas-cruzadas').ejemplos[2].figura.datos.segmentos.some(g => g.de === 'B' && g.a === 'C'));
 });
+
+test('auditoría: el glosario no trae el camino de la Predice de rectas cruzadas (AE y BD en el cubo de 4 cm)', () => {
+  assert.ok(!def.glosario.some(g => (g.ejemplos || []).some(e => /AE y BD/.test(e))));
+});

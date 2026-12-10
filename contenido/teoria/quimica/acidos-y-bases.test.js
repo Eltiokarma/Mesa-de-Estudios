@@ -191,3 +191,51 @@ test('titulación: los rótulos de las curvas no pisan ninguna curva ni la guía
     for (const g of guias) if (x0 < 25) assert.ok(g < y0 - 0.4 || g > y0 + 1.4, `«${c.rotulo}» pisa la guía de pH ${g}`);
   }
 });
+
+// Lector en frío (10 dic): la regla y su condición son texto plano (app/teoria.js las pasa por esc). Con un arreglo, la app
+// mostraba «,[object Object],» en las reglas de las ideas 2, 3 y 4, y el validador no lo vio. Se revisa todo campo que la app
+// muestra como texto plano, y además todo texto de la unidad, armado.
+test('ningún texto muestra «[object Object]», «undefined» ni «NaN»', () => {
+  for (const idea of def.ideas) {
+    for (const k of ['texto', 'condicion']) assert.equal(typeof idea.regla[k], 'string', `${idea.id}: regla.${k} tiene que ser texto plano`);
+    if (idea.mundo) assert.equal(typeof idea.mundo.fuente, 'string', `${idea.id}: mundo.fuente`);
+    for (const c of idea.juega.controles || []) for (const o of c.opciones || []) assert.equal(typeof o.texto, 'string', `${idea.id}: opción de ${c.id}`);
+  }
+  const vistos = [];
+  const recorrer = (x, donde) => {
+    if (typeof x === 'string') vistos.push([x, donde]);
+    else if (Array.isArray(x)) { vistos.push([plano(x), donde]); x.forEach((y, i) => recorrer(y, `${donde}[${i}]`)); }
+    else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x)) recorrer(y, `${donde}.${k}`);
+  };
+  recorrer(def, 'unidad');
+  for (const idea of def.ideas) for (let s = 0; s < 40; s++) { recorrer(idea.resuelve.generar(s), `${idea.id} resuelve ${s}`); recorrer(idea.ahoraTu.generar(s), `${idea.id} ahoraTu ${s}`); }
+  for (const [t, donde] of vistos) assert.ok(!/\[object Object\]|undefined|NaN/.test(t), `${donde}: «${t.slice(0, 80)}»`);
+});
+
+// Lector en frío (10 dic): un color por variable. [H⁺] y [OH⁻] van en tinta (junto a C, en naranja, no se distinguían), y
+// la «C» de «25 °C» no se pinta como la molaridad.
+test('colores: solo C es naranja; [H⁺], [OH⁻], [A⁻] y [HA] en tinta; la C de «°C» sin pintar', () => {
+  const malos = [];
+  const recorrer = (x, donde, previo) => {
+    if (Array.isArray(x)) x.forEach((y, i) => recorrer(y, `${donde}[${i}]`, i ? x[i - 1] : null));
+    else if (x && typeof x === 'object') {
+      if (x.v === 'c-o' && /^\[|H⁺|OH⁻/.test(String(x.t))) malos.push(`${donde}: «${x.t}» en naranja`);
+      if (x.v === 'c-o' && x.t === 'C' && typeof previo === 'string' && /°$/.test(previo)) malos.push(`${donde}: la C de °C pintada`);
+      for (const [k, y] of Object.entries(x)) if (k !== 'datos' || !x.pieza) recorrer(y, `${donde}.${k}`, null);
+    }
+  };
+  recorrer(def.ideas, 'ideas', null);
+  for (const idea of def.ideas) for (let s = 0; s < 40; s++) { recorrer(idea.resuelve.generar(s), `${idea.id} resuelve ${s}`, null); recorrer(idea.ahoraTu.generar(s), `${idea.id} ahoraTu ${s}`, null); }
+  assert.deepEqual(malos.slice(0, 10), []);
+});
+
+// Lector en frío (10 dic): la Mira de neutralización mostraba la mezcla final desde el paso 1.
+test('neutralización: la Mira empieza con el ácido solo y el agua aparece recién al reaccionar', () => {
+  const m = I('neutralizacion').mira, caja = m.datos.cajas[0], ve = (p, c) => (p.desde || 0) <= c && !(p.hasta < c);
+  const en = c => caja.particulas.filter(p => ve(p, c)).reduce((a, p) => Object.assign(a, { [p.e]: (a[p.e] || 0) + p.n }), {});
+  assert.deepEqual(en(1), { 'H+': 8, 'Cl-': 8 });
+  assert.deepEqual(en(2), { 'H+': 8, 'Cl-': 8, 'OH-': 4, 'Na+': 4 });
+  assert.deepEqual(en(3), { 'H+': 4, 'Cl-': 8, 'Na+': 4, H2O: 4 });
+  assert.equal(m.pasos[0].estado.corte, 1);
+  assert.ok(m.pasos.slice(2).every(p => p.estado.corte === 3));
+});

@@ -127,3 +127,50 @@ Ninguna de las 18 tarjetas trae dibujo, solo texto: enunciado, Datos, Resuelto y
 - Tarjeta 09: falta un paso en «Su logaritmo es 0,70 − 3».
 - Tarjetas de ejemplos: ninguna trae dibujo.
 - La escala de pH: la carpeta es «ph-al-diluir», pero la idea se llama «La escala de pH».
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Todo lo que marca el lector, con el mismo criterio que la auditoría (`rutinas/auditoria/quimica.acidos-y-bases.md`); cada
+arreglo con su prueba en `contenido/teoria/quimica/acidos-y-bases.test.js`, que falla con la versión anterior.
+
+- **Grave: «,[object Object],» en las reglas de las ideas 2, 3 y 4.** La app muestra `regla.texto` y `regla.condicion`
+  como texto plano (`esc` en `app/teoria.js`), y la unidad les pasaba arreglos con `{ sub }`. Ahora son texto: «Kₐ» con
+  su subíndice de Unicode; la de basicidad y la del agua, en palabras y con su valor («la constante del agua, 10⁻¹⁴»).
+  Prueba nueva: la regla y su condición son texto, y ningún texto de la unidad (con 40 semillas de «Así se resuelve» y
+  «Ahora tú») muestra «[object Object]», «undefined» ni «NaN». Para el núcleo: `Teoria.problemas` no lo vio porque
+  cuenta las palabras de un arreglo sin quejarse de que no sea texto (al pasarlo a texto, tres reglas pasaban el tope de
+  60 palabras; se acortaron).
+- **pH: cuánto vale K_w.** La regla dice «el producto de [H⁺] y [OH⁻] es la constante del agua, 10⁻¹⁴», y la condición,
+  «donde la constante del agua vale 10⁻¹⁴».
+- **Constante: K_b y K_w sin presentar.** Los presenta la Mira (pasos 5 y 6, que el lector no ve en las capturas); la
+  regla ahora también los dice en palabras.
+- **θ antes de definirse.** Las reglas de pH y de Neutralizar dicen qué es: «los H⁺ u OH⁻ de cada fórmula». La condición
+  de pH suma el Ba(OH)₂ a los de θ = 2.
+- **Un solo naranja.** Mapa nuevo: solo la molaridad C va en naranja; [H⁺], [OH⁻], [A⁻], [HA] y k van en tinta (la
+  teoría, la lectura del juego y el motor de la práctica, que da «Así se resuelve» y «Ahora tú»). Prueba nueva.
+- **La C de «25 °C» pintada.** El pintor de la unidad ya no toma la letra que sigue a «°». Misma prueba.
+- **Protón, regla.** Debajo de «H—NH₃⁺» va «(NH₄⁺)» (y «(H₃O⁺)» debajo de «H—OH₂⁺» en el juego). Lewis y Arrhenius se
+  presentan en la Mira (paso 6), ahora con su ejemplo: BF₃ + F⁻ → BF₄⁻.
+- **Protón, juego.** La misión dice «Elige el HF y haz que le pase su H⁺ al agua». Quedan para Gerson: el agua dibujada
+  como molécula (la pieza `quim-molecula` dibuja fórmulas en todo el curso) y «HCl» que se lee «HCI» en los botones (es
+  la letra de la app, Inter, donde l e I se parecen).
+- **pH, Mira.** El punto del eje de pH dice «pH 2» (decía «10⁻² mol/L») y el salto, «H⁺ entre 100».
+- **Neutralizar, Mira.** La figura va por pasos: el ácido solo (8 H⁺ y 8 Cl⁻), llega la base (4 OH⁻ y 4 Na⁺) y recién en
+  el paso 3 reaccionan (4 H⁺, 4 H₂O). Prueba nueva.
+- **Neutralizar, juego.** El Na⁺ va relleno y más grande (r 7,5), distinto del H⁺ hueco.
+- **Constante, juego.** La lectura dice «Cociente [H⁺] · [ClO₂⁻] / [HClO₂] = 0,01 · 0,01 / 0,19 ≈ 0,0005».
+- **Titulación, regla.** La curva del HCl va punteada y en tinta (la del acético, en carmín), y los rótulos quedan entre
+  las dos curvas, lejos de la guía de 8,72 (lo había corregido la auditoría; ahora también el color). Prueba de rótulos.
+- **Titulación, mundo.** «Porque esa equivalencia queda por encima de 7». «Sobre 7» y «bajo 7» se cambiaron en toda la
+  unidad y en la práctica («por encima de», «mayor que»).
+- **Voces de «Ahora tú».** Constante: «Con la constante salen los H⁺; con los H⁺, el pH o la constante». Titulación:
+  «Iguala los moles de H⁺ y de OH⁻: de ahí sale lo que piden».
+- **Tarjeta 09** (y las otras tres con el mismo salto, 3.11, 3.13 y 4.6): «Es 5 × 10⁻³: su logaritmo es log 5 + log 10⁻³,
+  o sea, 0,70 − 3». Tarjeta 08: dice antes que sus [H⁺] son 10⁻⁴ y 10⁻⁸ mol/L.
+- **Tarjetas sin dibujo.** 10 ejemplos de neutralización llevan los frascos con su volumen (el que se pide, «? mL») y 9 de
+  titulación, la bureta sobre el matraz con lo que tiene cada uno. Ninguno muestra la respuesta.
+- **«ph-al-diluir» contra «La escala de pH».** El id queda (lo usa el avance). El título calza con la idea: enseña la
+  escala (pH, pOH, K_w), y diluir es solo su Predice.
+- **No se tocó:** «Masa molar» en morado (tarjeta 14): no es un color de variable, es el subrayado de un término del
+  glosario de otra unidad. «100 = 10²» en los Datos de la Predice 3: es la equivalencia que hace falta y no dice qué
+  pasa con el pH.

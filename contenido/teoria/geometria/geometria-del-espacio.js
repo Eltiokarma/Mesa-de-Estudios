@@ -2246,7 +2246,7 @@
         ejemplos: ['Un puente peatonal y la pista que pasa por debajo.', 'En un cubo, una arista vertical y una diagonal de la base que no la toca.', 'Las rutas de dos aviones que vuelan a alturas distintas.'] },
       { termino: 'perpendicular común', simple: 'El puentecito más corto entre dos líneas que no se tocan.',
         def: 'Único segmento que forma 90° con dos rectas cruzadas a la vez. Su largo es la distancia entre ellas.',
-        ejemplos: ['Entre un puente y la pista, el segmento vertical en el punto donde se cruzan.', 'En un cubo de 4 cm, entre AE y BD va de A al centro de la base.', 'Entre dos aristas cruzadas de un cubo, la arista que las une.'] },
+        ejemplos: ['Entre un puente y la pista, el segmento vertical en el punto donde se cruzan.', 'Entre dos cables horizontales a distinta altura, el tramo vertical en el cruce.', 'Entre dos aristas cruzadas de un cubo, la arista que las une.'] },
       { termino: 'triedro', formas: ['ángulo triedro', 'triedros', 'triedro'], simple: 'Un rincón de tres caras, como la esquina de una caja.',
         def: 'Rincón de tres caras planas que salen de un mismo vértice.',
         ejemplos: ['La esquina de un cuarto: dos paredes y el piso.', 'La punta de una carpa de tres lados.', 'Caras de 80°, 100° y 120°: suman 300° y cierran.'] },

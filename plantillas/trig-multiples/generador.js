@@ -54,7 +54,7 @@
     sc2: 'sen 2x = 2 tan x ÷ (1 + tan²x) y cos 2x = (1 − tan²x) ÷ (1 + tan²x).',
     dsen: 'sen²x = (1 − cos 2x) ÷ 2.',
     dcos: 'cos²x = (1 + cos 2x) ÷ 2.',
-    da: 'sen²a = (1 − cos 2a) ÷ 2, para cualquier ángulo a.',
+    da: 'sen²u = (1 − cos 2u) ÷ 2, para cualquier ángulo u.',
     msen: 'sen²(x/2) = (1 − cos x) ÷ 2.',
     mcos: 'cos²(x/2) = (1 + cos x) ÷ 2.',
     sen3: 'sen 3x = 3 sen x − 4 sen³x.',
@@ -194,7 +194,7 @@
     const c = Q(n, d), raiz = Q(...(pideSen ? rs : rc)), sg = SG[cm][pideSen ? 0 : 1], cuad = qM(raiz, raiz), ok = Q(sg * raiz[0], raiz[1]), otra = pideSen ? rc : rs;
     const preg = `Si cos x = ${T(c)} y ${extra ? `${lo}° < x < ${hi}°` : `x está en el cuadrante ${ROM[q]}`}, ¿cuánto vale ${f}(x/2)?`;
     return arma(extra ? 'La canastilla P de una rueda da más de una vuelta: gira un ángulo x, y la canastilla M, la mitad.' : 'La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad.', preg, [pideSen ? D.msen : D.mcos, D.signos], ok, [
-      err('TRAM-CUADRANTE-ENTERO', T(qN(ok)), `El tamaño, ${T(raiz)}, está bien. Pero x/2 cae en el cuadrante ${ROM[cm]}, donde esa razón es ${signo(sg)}.`),
+      err('TRAM-CUADRANTE-ENTERO', T(qN(ok)), `El tamaño, ${T(raiz)}, está bien. Pero x/2 cae en el cuadrante ${ROM[cm]}, donde esa razón es ${signo(sg).replace(/o$/, 'a')}.`),
       err('TRAM-SIN-RAIZ', T(Q(sg * cuad[0], cuad[1])), `${T(cuad)} es el cuadrado. Falta sacar la raíz: ${T(raiz)}.`),
       err('TRAM-LINEAL', T(qD(c, DOS)), 'Tomaste la mitad del coseno. La mitad del ángulo no da la mitad del valor.'),
       otra ? err('TRAM-CRUZA', T(Q(sg * otra[0], otra[1])), `Ese tamaño es el de la otra razón de la mitad. Aquí va 1 ${pideSen ? '−' : '+'} cos x.`) : null,
@@ -263,7 +263,10 @@
     for (let intento = 0; intento < 500; intento++) {
       const pr = CONSTRUIR[tipo](rng);
       if (!pr || !pr.correcta.texto) continue;
-      const errores = pr.errores.filter(e => e && e.texto && e.clave !== pr.correcta.clave);
+      // Ningún distractor a menos del 3 % de la correcta (35/36 contra 17/18 se confundía; auditoría, 10 dic).
+      const fr = t => { const m = /^(−?)(\d+)(?:\/(\d+))?$/.exec(String(t)); return m ? (m[1] ? -1 : 1) * m[2] / (m[3] || 1) : null; };
+      const vc = fr(pr.correcta.texto), lejos = e => { const vd = fr(e.texto); return vc === null || vd === null || Math.abs(vd - vc) > 0.03 * Math.max(Math.abs(vc), 1e-9); };
+      const errores = pr.errores.filter(e => e && e.texto && e.clave !== pr.correcta.clave && lejos(e));
       const unicos = []; for (const e of errores) if (!unicos.some(u => u.clave === e.clave)) unicos.push(e);
       for (let i = unicos.length - 1; i > 0; i--) { const j = rng.entero(0, i); [unicos[i], unicos[j]] = [unicos[j], unicos[i]]; }
       let alternativas;
