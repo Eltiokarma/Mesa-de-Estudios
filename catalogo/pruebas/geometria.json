@@ -2906,59 +2906,59 @@
         "par": "pol-02",
         "plantilla": "geo-poliedros",
         "unidad": "geometria.poliedros",
-        "mide": "Dos vértices opuestos de un octaedro regular son esquinas opuestas de un cuadrado de lado a: su distancia es a√2; ni la suma de dos aristas, ni a√3, ni la arista",
+        "mide": "La distancia de un vértice de un cubo al centro de una cara que no lo contiene es la hipotenusa de un triángulo rectángulo de catetos a y a√2/2: a√6/2; ni la diagonal de una cara, ni la del cubo, ni la distancia al centro de una cara que sí lo contiene",
         "A": {
-          "enunciado": "Un adorno de cristal tiene forma de octaedro regular de 10 cm de arista. ¿Qué distancia hay, por dentro, entre dos de sus vértices opuestos? Usa √2 ≈ 1,41 y √3 ≈ 1,73.",
+          "enunciado": "Un dado grande tiene forma de cubo de 8 cm de arista. ¿Qué distancia hay, por dentro, de uno de sus vértices al centro de una cara que no lo contiene? Usa √2 ≈ 1,41, √3 ≈ 1,73 y √6 ≈ 2,45.",
           "datos": {
-            "a": 10
+            "a": 8
           },
           "opciones": [
             {
-              "texto": "20 cm",
-              "valor": 20,
-              "error": "GE-POLI9-suma-aristas"
+              "texto": "11,3 cm",
+              "valor": 11.3,
+              "error": "GE-POLI9-diagonal-cara"
             },
             {
-              "texto": "14,1 cm",
-              "valor": 14.1,
+              "texto": "9,8 cm",
+              "valor": 9.8,
               "correcta": true
             },
             {
-              "texto": "10 cm",
-              "valor": 10,
-              "error": "GE-POLI9-arista"
+              "texto": "5,6 cm",
+              "valor": 5.6,
+              "error": "GE-POLI9-centro-cara-propia"
             },
             {
-              "texto": "17,3 cm",
-              "valor": 17.3,
+              "texto": "13,8 cm",
+              "valor": 13.8,
               "error": "GE-POLI9"
             }
           ]
         },
         "B": {
-          "enunciado": "Una lámpara de papel tiene forma de octaedro regular de 20 cm de arista. ¿Qué distancia hay, por dentro, entre dos de sus vértices opuestos? Usa √2 ≈ 1,41 y √3 ≈ 1,73.",
+          "enunciado": "Una caja de cartón tiene forma de cubo de 12 cm de arista. ¿Qué distancia hay, por dentro, de una de sus esquinas al centro de una cara que no la contiene? Usa √2 ≈ 1,41, √3 ≈ 1,73 y √6 ≈ 2,45.",
           "datos": {
-            "a": 20
+            "a": 12
           },
           "opciones": [
             {
-              "texto": "34,6 cm",
-              "valor": 34.6,
+              "texto": "20,8 cm",
+              "valor": 20.8,
               "error": "GE-POLI9"
             },
             {
-              "texto": "20 cm",
-              "valor": 20,
-              "error": "GE-POLI9-arista"
+              "texto": "8,5 cm",
+              "valor": 8.5,
+              "error": "GE-POLI9-centro-cara-propia"
             },
             {
-              "texto": "40 cm",
-              "valor": 40,
-              "error": "GE-POLI9-suma-aristas"
+              "texto": "16,9 cm",
+              "valor": 16.9,
+              "error": "GE-POLI9-diagonal-cara"
             },
             {
-              "texto": "28,2 cm",
-              "valor": 28.2,
+              "texto": "14,7 cm",
+              "valor": 14.7,
               "correcta": true
             }
           ]

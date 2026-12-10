@@ -444,7 +444,7 @@
     hecho: 'El diamante en bruto parece dos pirámides pegadas',
     parrafos: [
       'Un diamante recién sacado de la mina no tiene el brillo ni la forma de los que se ven en una joyería. Según el Instituto Gemológico de América, lo más común es que el cristal en bruto parezca dos pirámides de base cuadrada unidas por la base.',
-      'Esa forma no la talla nadie: sale sola, porque los átomos de carbono se acomodan en capas planas mientras el cristal crece. Los talladores cuentan sus caras y sus aristas antes de decidir por dónde partirlo.',
+      'Esa forma no la talla nadie: sale sola, porque los átomos de carbono se ordenan siempre siguiendo el mismo patrón mientras el cristal crece. Recién después, el tallador le saca otras caras para que brille.',
     ],
     figura: fig(solidoFig(SOLIDOS.bipiramide(4), 'Un cristal con forma de dos pirámides de base cuadrada unidas por la base.', { opaco: true, tresD: { giro: -18, alza: 14 } })),
     pregunta: {
@@ -669,8 +669,17 @@
     solucion: [{ texto: 'Las 2 bases son pentágonos y las 5 caras laterales, cuadriláteros. Cada pentágono suma 180° · 3 = 540° y cada cuadrilátero, 360°.', ecuacion: junto(['2 · 540° + 5 · 360° = ', dH('2880°')]) },
       { texto: '1800° olvida las bases; 2520° toma las 7 caras como cuadriláteros y 3780°, como pentágonos; 900° suma una base y una sola cara lateral.' }],
     respuesta: [dH('2880°')] });
+  // El cubo con puntas: las aristas del cubo en tinta y las que suben a las puntas, más finas y en gris; vértices del
+  // cubo y puntas sin marcar (se cuentan con Euler, no en el dibujo).
+  const puntasFig = (() => {
+    const P = SOLIDOS.cubo().concat([[1.9, 0, 0], [-1.9, 0, 0], [0, 1.9, 0], [0, -1.9, 0], [0, 0, 1.9], [0, 0, -1.9]]);
+    const d = solidoFig(P, 'Un cubo con una pirámide baja pegada sobre cada cara: cada cara del cubo queda cubierta por 4 triángulos que suben a una punta; la pirámide de arriba y la del frente van sombreadas.', { opaco: true, tresD: { giro: -20, alza: 24 } });
+    // Las pirámides de arriba (punta P10) y del frente (punta P12), sombreadas para que se vea qué se pegó.
+    d.regiones = casco(P).caras.filter(c => c.includes(10) || c.includes(12)).map(c => ({ puntos: c.map(i => 'P' + i), color: 'o', opacidad: c.includes(10) ? 0.3 : 0.16 }));
+    return d;
+  })();
   EJ2.push({ nivel: 3, titulo: 'Un cubo con puntas',
-    figura: fig(solidoFig(SOLIDOS.cubo().concat([[1.75, 0, 0], [-1.75, 0, 0], [0, 1.75, 0], [0, -1.75, 0], [0, 0, 1.75], [0, 0, -1.75]]), 'Un cubo con una pirámide baja pegada sobre cada cara: cada cara del cubo queda cubierta por 4 triángulos que suben a una punta.', { opaco: true })),
+    figura: fig(puntasFig),
     enunciado: 'Sobre cada cara de un cubo se pega una pirámide baja de base cuadrada, que la cubre entera. El sólido queda convexo. ¿Cuántas aristas tiene?',
     datos: [D_EULER, D_LADOS, D_CVA],
     solucion: [{ texto: 'Las caras del cubo quedan tapadas. Afuera se ven 4 triángulos por cada una de las 6 pirámides: 24 caras triangulares.', ecuacion: junto(['24 · 3 = 72', FL, dF('A'), ' = 72 ÷ 2 = ', dF('36')]) },
@@ -825,7 +834,7 @@
   const MUNDO_EULER = {
     hecho: 'El balón clásico se cose con 32 parches',
     parrafos: [
-      'El balón blanco y negro que casi todos dibujan es el Telstar, que se usó en el Mundial de México 1970. Estaba hecho de 32 parches de cuero cosidos a mano: 12 pentágonos negros y 20 hexágonos blancos.',
+      'El balón blanco y negro que casi todos dibujan es el Telstar, que se usó en el Mundial de México 1970. Estaba hecho de 32 parches de cuero cosidos: 12 pentágonos negros y 20 hexágonos blancos.',
       'Antes de inflarlo, cada parche es plano, como la cara de un poliedro. Cada costura une un lado de un parche con un lado de otro, igual que una arista junta dos caras. Por eso se puede saber cuántas costuras lleva el balón sin contarlas una por una.',
     ],
     figura: fig(balonFig),
@@ -942,6 +951,8 @@
   const SOL_REG = { tetraedro: 'tetraedro', hexaedro: 'cubo', octaedro: 'octaedro', dodecaedro: 'dodecaedro', icosaedro: 'icosaedro' };
   const D_REG = 'Poliedro regular: caras regulares iguales y el mismo número de caras en cada vértice.';
   const D_TABLA = 'Caras: tetraedro, 4 triángulos; hexaedro, 6 cuadrados; octaedro, 8 triángulos; dodecaedro, 12 pentágonos; icosaedro, 20 triángulos.';
+  // Sin el número de lados de cada cara: la tabla de arriba regalaba «¿cuál tiene caras cuadradas?» (lector en frío).
+  const D_NOMBRES = 'Los poliedros regulares se nombran por su número de caras: tetraedro, 4; hexaedro, 6; octaedro, 8; dodecaedro, 12; icosaedro, 20.';
   const D_INT = 'Ángulo interior de un polígono regular de n lados: 180° · (n − 2) ÷ n.';
   const D_VERT = 'En un vértice de un poliedro, los ángulos de las caras que se juntan suman menos de 360°.';
   const D_PUNTAS = 'Cada arista une 2 vértices: si a cada vértice llegan m aristas, m · V = 2A.';
@@ -1233,7 +1244,7 @@
       ],
       porque: 'Hay un pentón por vértice. Las 20 caras triangulares tienen 60 esquinas y en cada vértice se juntan 5: 60 ÷ 5 = 12.',
     },
-    fuente: '«Adenoviruses», en S. Baron (ed.), Medical Microbiology, 4.ª ed. (NCBI Bookshelf, NBK8503).',
+    fuente: '«Adenoviruses», en S. Baron (ed.), Medical Microbiology, 4.ª ed., cap. 67 (NCBI Bookshelf).',
   };
 
   const regIdea = {
@@ -1473,6 +1484,15 @@
     solucion: [{ texto: 'El centro está en la mitad de la diagonal del cubo:', ecuacion: junto([dF('D'), ' = 4√3 cm', FL, '4√3 ÷ 2 = ', dF('2√3 cm')]) },
       { texto: '2 cm es media arista; 2√2 cm, la distancia al centro de una cara; 4√3 cm, la diagonal entera; 4 cm, la arista.' }],
     respuesta: [dF('2√3 cm'), ', unos 3,46 cm'] });
+  // Los centros de dos caras vecinas (la de arriba y la del frente), unidos por el punto medio de la arista común.
+  const centrosFig = (() => {
+    const d = solidoFig(CUBO, 'Un cubo de 6 cm de arista con los centros de la cara de arriba y de la del frente marcados; cada uno se une con el punto medio de la arista que comparten, y la distancia entre los centros va con un signo de pregunta.', { opaco: true });
+    const h = 1.1;
+    d.puntos.push(pt('Ct', [0, h, 0]), pt('Cf', [0, 0, h]), pt('M', [0, h, h], { sinPunto: true }));
+    d.segmentos = [{ de: 'P1', a: 'P3', color: 'o', grosor: 'variable' }, { de: 'Ct', a: 'M' }, { de: 'Cf', a: 'M' }, { de: 'Ct', a: 'Cf', color: 'f', grosor: 'variable', discontinua: true }];
+    d.rotulos = [{ x: A_ROT[0], y: A_ROT[1], z: A_ROT[2], texto: '6 cm', color: 'o', ancla: 'end' }, { x: 0.25, y: 0.35, z: 0.35, texto: '?', color: 'f' }];
+    return d;
+  })();
   EJ4.push({ nivel: 3, titulo: 'Entre dos caras vecinas',
     enunciado: 'En un cubo de 6 cm de arista, ¿qué distancia hay entre los centros de dos caras vecinas?',
     figura: fig(centrosFig),
@@ -1627,7 +1647,7 @@
   const MUNDO_MED = {
     hecho: 'El primer envase de Tetra Pak era un tetraedro',
     parrafos: [
-      'En noviembre de 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Reemplazaba a las botellas de vidrio, que pesaban mucho más.',
+      'En 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Era liviano y se armaba con muy poco material.',
       'De esa forma viene el nombre de la empresa que lo fabricó: «Tetra» sale de «tetraedro». Como el envase se apoya sobre una de sus caras, su alto no es el largo de una arista, sino la altura del tetraedro, que es menor.',
     ],
     figura: fig(solidoFig(TET_MUNDO, 'Un envase de cartón con forma de tetraedro, apoyado sobre una de sus caras.', { opaco: true })),

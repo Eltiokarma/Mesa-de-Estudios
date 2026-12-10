@@ -228,9 +228,11 @@ test('texto crudo: nada de «_», «^», «+ −», «[object», «undefined» n
 
 test('las Predice: la correcta es la que da el caso, contada aparte', () => {
   const pred = id => liso(idea(id).predice.opciones.find(o => o.correcta).texto);
-  // Idea 1: Dana no lleva libro (p F) y dejó carné (q V): p → q es V, no rompe.
-  assert.equal(analizar('p → q')({ p: false, q: true }), true);
-  assert.match(pred('condicional'), /^No/);
+  // Idea 1 (auditoría, 10 dic): Eva no dejó carné (q F) y nadie rompió la regla (p → q V): de los dos casos con q F,
+  // el único con p → q V tiene p F; no se llevó libro.
+  const conQF = filas(['p', 'q']).filter(e => !e.q && analizar('p → q')(e));
+  assert.deepEqual(conQF.map(e => e.p), [false]);
+  assert.equal(pred('condicional'), 'Que no se llevó ningún libro');
   // Idea 2: la contrarrecíproca da igual en las cuatro filas.
   assert.ok(filas(['p', 'q']).every(e => analizar('p → q')(e) === analizar('~q → ~p')(e)));
   assert.match(pred('equivalencias'), /ninguno/i);
@@ -240,8 +242,12 @@ test('las Predice: la correcta es la que da el caso, contada aparte', () => {
   assert.equal(pred('operaciones'), '16');
   // Idea 4: pedidos con cuatro cremas, uno por uno.
   assert.equal(cuentaSub(4), 16); assert.equal(pred('potencia'), '16');
-  // Idea 5: la negación de «todos aprobaron».
-  assert.match(pred('cuantificadores'), /^Al menos un alumno .* no aprobó$/);
+  // Idea 5 (auditoría, 10 dic): «todos los que llegaron en bus llegaron tarde» cae solo con quien llegó en bus y temprano.
+  const alumnos = { Rosa: { bus: true, tarde: false }, Luis: { bus: true, tarde: true }, Pedro: { bus: false, tarde: false } };
+  const tumba = Object.keys(alumnos).filter(n => alumnos[n].bus && !alumnos[n].tarde);
+  assert.deepEqual(tumba, ['Rosa']);
+  assert.equal(pred('cuantificadores'), 'Rosa');
+  for (const n of Object.keys(alumnos)) assert.ok(liso(idea('cuantificadores').predice.datos).includes(n), `${n} está en los datos`);
   // Idea 6: con «Lía antes que Nico» quedan tres órdenes, y en los tres Nico no es el primero.
   const q = perms(['Lía', 'Mario', 'Nico']).filter(o => o.indexOf('Lía') < o.indexOf('Nico'));
   assert.equal(q.length, 3);

@@ -453,27 +453,28 @@
       respuesta: [MR('FVF')] },
   ];
 
-  // «En el mundo» de la idea 1. P. C. Wason, «Reasoning about a rule», Quarterly Journal of Experimental Psychology 20(3),
-  // 1968, pp. 273–281: la tarea de selección; menos del 10 % elige bien (comprobado en los resúmenes del artículo que da
-  // el buscador, 10 dic 2026; el original no se pudo abrir desde la sesión: se dice «menos de una de cada diez» y «en su
-  // versión más conocida», con cautela). La pregunta es la tarea misma, con cartas A, K, 4 y 7.
+  // «En el mundo» de la idea 1 (auditoría, 10 dic: Wason ya es el «En el mundo» del condicional de
+  // aritmetica.logica-proposicional; se cambió). Filón de Megara (hacia el 300 a. C.): un condicional es falso cuando y
+  // solo cuando su antecedente es verdadero y su consecuente falso; Diodoro Crono lo definía de otro modo. Fuentes:
+  // Sexto Empírico, Contra los matemáticos VIII, 109–117, según S. Bobzien, «Ancient Logic», Stanford Encyclopedia of
+  // Philosophy, §4 (leída el 10 dic 2026). «Hace unos 2300 años» con cautela: de Filón no se sabe la fecha exacta.
   const MUNDO_1 = {
-    hecho: 'Cuatro cartas que casi nadie acierta',
+    hecho: 'Un «si…, entonces…» de hace unos 2300 años',
     parrafos: [
-      'En 1968, el psicólogo inglés Peter Wason publicó una prueba con cuatro cartas. En su versión más conocida, cada carta tiene una letra en una cara y un número en la otra. La regla dice: si una carta tiene una vocal, entonces tiene un número par en la otra cara.',
-      'Sobre la mesa se ven cuatro caras: A, K, 4 y 7. Hay que voltear solo las cartas que podrían romper la regla. En los estudios de Wason, menos de una de cada diez personas eligió bien: el condicional engaña también a los adultos.',
+      'Hace unos 2300 años, en Grecia, el filósofo Filón de Megara propuso cómo decidir si un «si…, entonces…» es verdadero. Para él, es falso en un solo caso: cuando empieza con algo verdadero y termina con algo falso.',
+      'Diodoro Crono, otro filósofo de su tiempo, pensaba distinto, y la discusión siguió por siglos. La lógica que se enseña hoy usa la regla de Filón: es la tabla del condicional de esta idea.',
     ],
     pregunta: {
-      texto: '¿Qué cartas hay que voltear para saber si la regla se rompe?',
+      texto: 'Con la regla de Filón, ¿cuál de estas frases, dicha a mediodía, es falsa?',
       opciones: [
-        { id: 'c', texto: 'La A y el 7', correcta: true },
-        { id: 'conv', texto: 'La A y el 4', error: 'LGC-CONV', siFuera: 'Bien la A: si atrás hay un impar, rompe la regla. Pero el 4 no puede romperla: la regla no dice que detrás de un par haya una vocal.' },
-        { id: 'solo', texto: 'Solo la A', error: 'TAL-SOLO-P', siFuera: 'Bien la A. Pero falta el 7: si detrás tiene una vocal, esa carta tiene vocal y número impar, y rompe la regla.' },
+        { id: 'c', texto: '«Si es de día, entonces es de noche»', correcta: true },
+        { id: 'inac', texto: '«Si es de noche, entonces es de día»', error: 'LGC-INAC', siFuera: 'Bien ver que a mediodía «es de noche» es falsa. Pero esa es la primera parte: un condicional que empieza con algo falso es verdadero para Filón.' },
+        { id: 'ff', texto: '«Si es de noche, entonces no es de día»', error: 'LGC-INAC', siFuera: 'Bien ver que a mediodía las dos partes son falsas. Pero Filón solo da por falso el caso que empieza verdadero y termina falso: con las dos falsas, es verdadero.' },
       ],
-      porque: 'La regla solo se rompe con vocal y número impar. Eso puede pasar en la A, si atrás hay un impar, y en el 7, si atrás hay una vocal.',
+      porque: 'A mediodía «es de día» es verdadera y «es de noche» es falsa: la primera frase empieza con algo verdadero y termina con algo falso.',
     },
-    fuente: 'P. C. Wason (1968), «Reasoning about a rule», Quarterly Journal of Experimental Psychology 20(3), 273–281.',
-    voz: 'Esto pasa de verdad: el condicional engaña.',
+    fuente: 'Sexto Empírico, Contra los matemáticos VIII, 109–117; S. Bobzien, «Ancient Logic», Stanford Encyclopedia of Philosophy, §4.',
+    voz: 'Esto pasa de verdad: la regla tiene siglos.',
   };
 
   // El juego: tres alumnos con libro; se decide quién dejó su carné.
@@ -608,7 +609,8 @@
     const una = CONTINGENTES.find(m => tx(m.x) === malas[0].texto), eUna = primeraFila(ls, w => ev(una.x, w) !== pideT);
     return {
       pregunta: [`¿Cuál de estas proposiciones es una ${pideT ? 'tautología' : 'contradicción'}?`],
-      datos: [DD.tauto, DD.cond, DD.y, DD.o, DD.no],
+      // Auditoría (10 dic): ↔ sale en algunas opciones y no se presenta en otro lado: va su definición en Datos.
+      datos: [DD.tauto, DD.cond, DD.y, DD.o, DD.no, ...(malas.some(m => m.texto.includes('↔')) ? [DD.sii] : [])],
       opciones: distintas([{ id: 'c', texto: tx(c), correcta: true }, ...malas]),
       solucion: { texto: `Solo ${tx(c)} da ${VF(pideT)} en todas sus filas.`, ecuacion: fs.map(e => `${filaTxt(e, lsC)}: ${conValores(c, e)} da ${VF(ev(c, e))}`).reduce((a, b) => (a.length ? [...a, SEP, b] : [b]), []) },
       pasos: [
@@ -693,21 +695,21 @@
     const orig = forma === 'si' ? cond(a, b) : mayus(une(a, forma, b));
     let c, malas, ley, datos, simb, simbNeg;
     if (forma === 'y') {
-      c = une(na, 'o', nb); simb = 'p ∧ q'; simbNeg = '~p ∨ ~q'; datos = [DD.morgan]; ley = 'Por De Morgan, negar un «y» da un «o» con las dos partes negadas.';
+      c = une(na, 'o', nb); simb = 'p ∧ q'; simbNeg = '~p ∨ ~q'; datos = [DD.morgan, DD.negCond]; ley = 'Por De Morgan, negar un «y» da un «o» con las dos partes negadas.';
       malas = [
         { id: 'dm', texto: mayus(une(na, 'y', nb)), error: 'AT-DEMORGAN', siFuera: `Bien negar las dos partes. Pero la frase ya es falsa si falla una sola: por ejemplo, si ${une(a, 'y', nb)}.` },
         { id: 'alc', texto: mayus(une(na, 'y', b)), error: 'TAL-ALCANCE', siFuera: `Bien negar la primera parte. Pero la frase también es falsa si ${une(a, 'y', nb)}, y esa opción no lo cubre.` },
         { id: 'quita', texto: mayus(une(a, 'o', b)), error: 'TAL-QUITA-NEG', siFuera: `Bien cambiar el «y» por «o». Pero falta negar cada parte: si ${une(a, 'y', b)}, la frase y esta opción son verdaderas a la vez.` },
       ];
     } else if (forma === 'o') {
-      c = une(na, 'y', nb); simb = 'p ∨ q'; simbNeg = '~p ∧ ~q'; datos = [DD.morgan]; ley = 'Por De Morgan, negar un «o» da un «y» con las dos partes negadas.';
+      c = une(na, 'y', nb); simb = 'p ∨ q'; simbNeg = '~p ∧ ~q'; datos = [DD.morgan, DD.negCond]; ley = 'Por De Morgan, negar un «o» da un «y» con las dos partes negadas.';
       malas = [
         { id: 'dm', texto: mayus(une(na, 'o', nb)), error: 'AT-DEMORGAN', siFuera: `Bien negar las dos partes. Pero un «o» solo es falso si fallan las dos: si ${une(a, 'y', nb)}, la frase sigue siendo verdadera.` },
         { id: 'alc', texto: mayus(une(na, 'o', b)), error: 'TAL-ALCANCE', siFuera: `Bien negar la primera parte. Pero si ${une(na, 'y', b)}, la frase y esta opción son verdaderas a la vez.` },
         { id: 'quita', texto: mayus(une(a, 'y', b)), error: 'TAL-QUITA-NEG', siFuera: `Bien cambiar el «o» por «y». Pero falta negar cada parte: si ${une(a, 'y', b)}, la frase y esta opción son verdaderas a la vez.` },
       ];
     } else {
-      c = une(a, 'y', nb); simb = 'p → q'; simbNeg = 'p ∧ ~q'; datos = [DD.negCond, DD.cond]; ley = 'Un condicional solo falla con la primera parte verdadera y la segunda falsa: su negación dice justo eso.';
+      c = une(a, 'y', nb); simb = 'p → q'; simbNeg = 'p ∧ ~q'; datos = [DD.morgan, DD.negCond]; ley = 'Un condicional solo falla con la primera parte verdadera y la segunda falsa: su negación dice justo eso.';
       malas = [
         { id: 'todo', texto: mayus(une(na, 'y', nb)), error: 'TAL-SIGNO', siFuera: `Bien negar la segunda parte. Pero la primera se conserva: el condicional falla cuando ${une(a, 'y', nb)}.` },
         { id: 'consec', texto: cond(a, nb), error: 'TAL-NIEGA-CONSEC', siFuera: `Bien negar la segunda parte. Pero negar un condicional no deja otro condicional: si ${suj}${na}, la frase y esta opción son verdaderas a la vez.` },
@@ -802,12 +804,12 @@
         { texto: 'Con una fila distinta basta: no son equivalentes.' }],
       respuesta: [P, ' F, ', Q, ' V: ', MR('una da V y la otra, F')] },
     { nivel: 2, titulo: 'Negar una frase con «o»',
-      enunciado: ['¿Cuál es la negación de «Compro pan o compro queso»?'], datos: [DD.morgan],
+      enunciado: ['¿Cuál es la negación de «Compro pan o compro queso»?'], datos: [DD.morgan, DD.negCond],
       solucion: [{ texto: 'p: «compro pan». q: «compro queso». La frase es p ∨ q.' },
         { texto: 'Por De Morgan, su negación es ~p ∧ ~q: las dos partes negadas, unidas con «y».' }],
       respuesta: [MR('«No compro pan y no compro queso»')] },
     { nivel: 2, titulo: 'Negar un condicional',
-      enunciado: ['¿Cuál es la negación de «Si estudio, entonces apruebo»?'], datos: [DD.negCond, DD.cond],
+      enunciado: ['¿Cuál es la negación de «Si estudio, entonces apruebo»?'], datos: [DD.morgan, DD.negCond],
       solucion: [{ texto: 'El condicional solo falla cuando la primera parte es verdadera y la segunda, falsa.' },
         { texto: 'Su negación dice justo ese caso: p ∧ ~q.' }],
       respuesta: [MR('«Estudio y no apruebo»')] },
@@ -867,27 +869,29 @@
       respuesta: [MR('1')] },
   ];
 
-  // «En el mundo» de la idea 2. C. E. Shannon, «A Symbolic Analysis of Relay and Switching Circuits», Transactions of the
-  // AIEE 57(12), 1938, pp. 713–723 (sale de su tesis de maestría del MIT, 1937): los circuitos de relés en serie y en
-  // paralelo se calculan con el álgebra de Boole y se simplifican con sus equivalencias; se aplicó a las centrales
-  // telefónicas. Comprobado en los resúmenes del artículo que da el buscador (10 dic 2026); el original no se pudo abrir.
+  // «En el mundo» de la idea 2 (auditoría, 10 dic: Shannon ya es el «En el mundo» de los conectivos de
+  // aritmetica.logica-proposicional; se cambió). C. G. Hempel, «Studies in the Logic of Confirmation (I.)», Mind 54
+  // (1945), 1–26: «todos los cuervos son negros» equivale a su contrarrecíproca, y un objeto que no es negro ni cuervo
+  // parece confirmarla (la paradoja de los cuervos). Datos del artículo comprobados con el buscador (10 dic 2026); el
+  // original no se abrió. La manzana verde es un ejemplo de la unidad, no se le atribuye a Hempel. La pregunta usa
+  // números (múltiplos de 4), no los cuervos, para no repetir lo que dicen los párrafos.
   const MUNDO_2 = {
-    hecho: 'Interruptores que obedecen a la lógica',
+    hecho: 'Los cuervos negros y una manzana verde',
     parrafos: [
-      'En 1938, el ingeniero Claude Shannon publicó una idea que cambió la electrónica. Dos interruptores puestos uno tras otro dejan pasar la corriente solo si los dos están cerrados, igual que un «y». Dos interruptores puestos lado a lado la dejan pasar si al menos uno está cerrado, igual que un «o».',
-      'Así, cada circuito es una proposición, y dos proposiciones equivalentes son dos circuitos que hacen lo mismo. Shannon usó las equivalencias para cambiar un circuito por otro igual con menos piezas. Las centrales telefónicas de su época, y después las computadoras, se diseñaron de esa manera.',
+      'En 1945, el filósofo alemán Carl Hempel publicó un problema que todavía se discute. Tomó la frase «si algo es un cuervo, entonces es negro» y su contrarrecíproca, «si algo no es negro, entonces no es un cuervo». Las dos son equivalentes: valen lo mismo en todos los casos.',
+      'Pero una manzana verde no es negra y no es un cuervo: cumple la segunda frase. Si las dos dicen lo mismo, mirar esa manzana parecería apoyar también la primera, sin ver ningún cuervo. Hempel lo llamó una paradoja, y los filósofos aún discuten cómo resolverla.',
     ],
     pregunta: {
-      texto: 'Un foco enciende cuando no es cierto que los interruptores p y q están cerrados los dos. ¿Qué circuito hace exactamente lo mismo?',
+      texto: '¿Cuál de estas frases es equivalente a «Si un número es múltiplo de 4, entonces es par»?',
       opciones: [
-        { id: 'c', texto: 'El que enciende si p está abierto o q está abierto', correcta: true },
-        { id: 'dm', texto: 'El que enciende si p y q están abiertos los dos', error: 'AT-DEMORGAN', siFuera: 'Bien negar las dos partes. Pero al negar un «y» el conector pasa a «o»: con p abierto y q cerrado, el primer circuito enciende y este no.' },
-        { id: 'alc', texto: 'El que enciende si p está abierto y q está cerrado', error: 'TAL-ALCANCE', siFuera: 'Bien negar a p. Pero la negación alcanza a las dos partes: con los dos abiertos, el primer circuito enciende y este no.' },
+        { id: 'c', texto: '«Si un número no es par, entonces no es múltiplo de 4»', correcta: true },
+        { id: 'conv', texto: '«Si un número es par, entonces es múltiplo de 4»', error: 'LGC-CONV', siFuera: 'Bien voltear las dos partes. Pero sin negarlas sale la recíproca, que no equivale: el 6 es par y no es múltiplo de 4.' },
+        { id: 'inv', texto: '«Si un número no es múltiplo de 4, entonces no es par»', error: 'TAL-NIEGA-SIN-VOLTEAR', siFuera: 'Bien negar las dos partes. Pero sin voltearlas no equivale: el 6 no es múltiplo de 4 y es par.' },
       ],
-      porque: 'Por De Morgan, negar «p y q cerrados» equivale a «p abierto o q abierto»: basta que uno de los dos esté abierto.',
+      porque: 'Es la contrarrecíproca: se voltean las partes y se niegan las dos. Vale lo mismo que la frase en todos los casos.',
     },
-    fuente: 'C. E. Shannon (1938), «A Symbolic Analysis of Relay and Switching Circuits», Transactions of the AIEE 57(12), 713–723.',
-    voz: 'Esto pasa de verdad: los circuitos son proposiciones.',
+    fuente: 'C. G. Hempel (1945), «Studies in the Logic of Confirmation (I.)», Mind 54(213), 1–26.',
+    voz: 'Esto pasa de verdad: la equivalencia sorprende.',
   };
 
   const quien2 = v => CUATRO.find(c => c[0] === v.alumno);
@@ -1385,7 +1389,7 @@
       ],
     },
     regla: {
-      texto: ['La unión ', A, ' ∪ ', B, ' reúne los elementos que están en A, en B o en los dos. La intersección ', A, ' ∩ ', B, ', los que están en los dos. La diferencia ', A, ' − ', B, ', los de A que no están en B. El complemento ', A, '′, los del universo U que no están en A. Al contar la unión, el cruce se resta una vez.'].map(x => (typeof x === 'string' ? x.replace('reúne los elementos que', 'reúne lo que') : x)),
+      texto: ['La unión ', A, ' ∪ ', B, ' reúne a los que están en A, en B o en ambos. La intersección ', A, ' ∩ ', B, ', los que están en los dos. La diferencia ', A, ' − ', B, ', los de A que no están en B. El complemento ', A, '′, los de U que no están en A. Al contar la unión, el cruce se resta una vez.'],
       ecuacion: ['n(', A, `${NB}∪${NB}`, B, ') = n(', A, ') + n(', B, ') − n(', A, `${NB}∩${NB}`, B, ')', SEP, '12 + 9 − 5 = 16'],
       condicion: 'A y B son conjuntos de un mismo universo U, y cada elemento se cuenta una sola vez. Con tres conjuntos, las zonas se llenan desde el centro.',
       voz: 'El cruce se cuenta una sola vez.',
@@ -2025,7 +2029,7 @@
     { nivel: 3, titulo: 'Contar los contraejemplos',
       enunciado: ['En ', A, ' = {−2, −1, 0, 1, 2}, ¿cuántos contraejemplos tiene la proposición ∀x ∈ ', A, ': x² > x?'],
       alternativas: ['0', '1', '3', '2', '5'],
-      datos: [DD.todo, DD.contraej],
+      datos: [DD.todo, 'Contraejemplo de un «para todo»: un elemento de A que no cumple la condición'],
       solucion: [
         { texto: 'Se prueba cada elemento. Los negativos y el 2 cumplen: su cuadrado es 4, 1 y 4.' },
         { texto: 'Fallan el 0 y el 1, porque su cuadrado es igual al número:', ecuacion: ['0² = 0', SEP, '1² = 1'] },
@@ -2034,32 +2038,30 @@
       respuesta: [MR('2')] },
   ];
 
-  // «En el mundo» de la idea 5. Fermat creyó (carta a Frénicle, 1640) que todos los números 2^(2ⁿ) + 1 son primos; Euler
-  // mostró en 1732 que el sexto, 2³² + 1 = 4 294 967 297, es divisible entre 641 (L. Euler, «Observationes de theoremate
-  // quodam Fermatiano aliisque ad numeros primos spectantibus», Commentarii Academiae Scientiarum Petropolitanae 6
-  // (1732/33), 1738, pp. 103–107; Euler Archive, E26). Comprobado con el buscador (10 dic 2026: notas de K. Conrad y
-  // The Prime Pages citan el artículo). Las cuentas las hace el código: 641 · 6 700 417 = 4 294 967 297.
-  const F5 = 2 ** 32 + 1;
+  // «En el mundo» de la idea 5 (auditoría, 10 dic: Fermat y el 641 ya son el «En el mundo» de los cuantificadores de
+  // aritmetica.logica-proposicional; se cambió). Euler, carta a Johann III Bernoulli (Nouveaux Mémoires de l'Académie
+  // royale des sciences de Berlin, 1772, pp. 35–36; Euler Archive, E461): n² + n + 41 da primos para n = 0 a 39; con
+  // n = 40 da 1681 = 41 · 41. Comprobado con el buscador (10 dic 2026: Euler Archive y Mathematical Gazette 2024); no se
+  // dice que Euler creyera que todos son primos. La pregunta usa n² + n + 11 (primos de n = 0 a 9; 121 = 11 · 11 en n = 10).
   const MUNDO_5 = {
-    hecho: 'Un solo número tumbó una idea de Fermat',
+    hecho: 'Cuarenta primos seguidos y un tropiezo',
     parrafos: [
-      ['En 1640, el matemático francés Pierre de Fermat se fijó en los números que salen de elevar 2 a una potencia de 2 y sumar 1:',
-        { linea: [pot(2, 2), ' + 1 = 5'] }, { linea: [pot(2, 4), ' + 1 = 17'] }, { linea: [pot(2, 8), ' + 1 = 257'] },
-        'Los cinco primeros números de esa lista son primos, y Fermat creyó que todos los de la lista lo serían: una afirmación con «para todo».'],
-      ['Casi cien años después, en 1732, Leonhard Euler revisó el sexto número de la lista, que pasa de cuatro mil millones, y halló que se puede dividir entre 641:',
-        { linea: [pot(2, 32), ` + 1 = ${f(F5)} = 641 · ${f(F5 / 641)}`] },
-        'Ese único contraejemplo bastó para que la afirmación de Fermat quedara falsa.'],
+      ['En una carta de 1772, el matemático Leonhard Euler anotó que la expresión n² + n + 41 da un número primo para n = 0, 1, 2 y así hasta 39: cuarenta primos seguidos, que empiezan así:',
+        { linea: ['0² + 0 + 41 = 41'] }, { linea: ['1² + 1 + 41 = 43'] }, { linea: ['2² + 2 + 41 = 47'] }],
+      ['Pero cuarenta casos a favor no prueban un «para todo», y con n = 40 la cuenta da un número que no es primo:',
+        { linea: ['40² + 40 + 41 = 1681 = 41 · 41'] },
+        'Ese solo valor es un contraejemplo: la frase «n² + n + 41 es primo para todo n» es falsa.'],
     ],
     pregunta: {
-      texto: 'Alguien afirma: «Todos los números impares mayores que 1 son primos». ¿Qué hace falta para mostrar que la afirmación es falsa?',
+      texto: 'La expresión n² + n + 11 da números primos para n = 0, 1, 2 y así hasta 9. ¿Con qué valor de n deja de dar un primo por primera vez?',
       opciones: [
-        { id: 'c', texto: 'Un solo impar mayor que 1 que no sea primo, como el 9', correcta: true },
-        { id: 'todos', texto: 'Revisar todos los impares, uno por uno', error: 'TAL-TODOS-PARA-NEGAR', siFuera: 'Bien querer revisar con cuidado. Pero revisar todos hace falta para probar un «para todo», no para negarlo: un caso que falla ya alcanza.' },
-        { id: 'ninguno', texto: 'Mostrar que ningún impar es primo', error: 'LGC-CUAN', siFuera: 'Bien buscar impares que no sean primos. Pero negar «todos son primos» no es «ninguno lo es»: el 3 y el 5 son primos, y la afirmación igual es falsa.' },
+        { id: 'c', texto: 'Con n = 10', correcta: true },
+        { id: 'once', texto: 'Con n = 11', error: 'TAL-COPIA-CONSTANTE', siFuera: 'Bien: con n = 11 sale 143, que es 11 · 13 y no es primo. Pero no es el primero: con n = 10 ya sale 121, que es 11 · 11.' },
+        { id: 'nunca', texto: 'Con ninguno: diez primos seguidos bastan', error: 'LGC-EJEM', siFuera: 'Bien revisar varios casos. Pero varios casos a favor no prueban un «para todo»: con n = 10 sale 121, que es 11 · 11.' },
       ],
-      porque: 'Un «para todo» se niega con un contraejemplo. El 9 es impar, es mayor que 1 y se divide entre 3: con él basta.',
+      porque: 'Del 0 al 9 todos dan primos. Con n = 10 sale 121, que es 11 · 11: es el primer contraejemplo.',
     },
-    fuente: 'L. Euler (1738), «Observationes de theoremate quodam Fermatiano…», Commentarii Acad. Sci. Petropolitanae 6, 103–107 (E26).',
+    fuente: 'L. Euler (1772), carta a J. Bernoulli, Nouveaux Mémoires de l’Académie royale des sciences de Berlin (1772), 35–36 (E461).',
     voz: 'Esto pasa de verdad: un contraejemplo basta.',
   };
 
@@ -2124,7 +2126,7 @@
         { estado: { corte: 1 }, texto: 'Ese solo foco hace falsa la frase «todos los focos están encendidos». Un caso que rompe un «todos» se llama contraejemplo, y con uno basta.' },
         { estado: { corte: 2 }, texto: 'Entonces, negar «todos están encendidos» es decir «al menos uno está apagado». No hace falta que los cinco estén apagados.', ecuacion: ['~[∀x ∈ ', A, ': ', P, '(x)] ≡ ∃x ∈ ', A, ': ~', P, '(x)'] },
         { estado: { corte: 3 }, texto: 'Al revés: «algún foco está encendido» solo es falsa si ninguno lo está. Negar «alguno cumple» es «ninguno cumple», o sea, «todos no cumplen».', ecuacion: ['~[∃x ∈ ', A, ': ', P, '(x)] ≡ ∀x ∈ ', A, ': ~', P, '(x)'] },
-        { estado: { corte: 3, final: true }, texto: 'Para probar un «para todo» hay que revisar todos los casos; para negarlo basta un contraejemplo, que tiene que ser de los elementos de los que habla la frase, como Rosa entre los que llegaron en bus. Para probar un «existe» basta mostrar un caso.' },
+        { estado: { corte: 3, final: true }, texto: 'Un «para todo» se prueba revisando todos los casos y se niega con un contraejemplo de los que habla la frase, como Rosa. Un «existe» se prueba con un solo caso.' },
       ],
     },
     regla: {

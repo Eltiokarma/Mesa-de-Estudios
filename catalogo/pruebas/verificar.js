@@ -1179,17 +1179,19 @@ const V = {
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
   // pol-01 y pol-02 (10 dic, etapa 17, Poliedros; reserva). geo-poliedros es un generador sin motor: aquí se cuenta
   // aparte. pol-01: se arma la pirámide arista por arista; al cortar una esquina, cada arista que llegaba a ella deja una
-  // arista nueva (el borde de la cara chica). pol-02: el octaedro regular por coordenadas (±s, 0, 0)…, con arista s√2;
-  // los factores se redondean a 1,41 y 1,73 como pide el enunciado.
+  // arista nueva (el borde de la cara chica). pol-02 (cambiado por el auditor, 10 dic: el del octaedro repetía el
+  // ejemplo 10 de la idea 4): el cubo de arista 1 por coordenadas, del vértice (0, 0, 0) al centro de la cara x = 1;
+  // los factores se redondean a 1,41, 1,73 y 2,45 como pide el enunciado.
   'pol-01': d => { const aristas = []; for (let i = 0; i < d.n; i++) aristas.push([i, (i + 1) % d.n], [i, d.n]);
     const grado = Array(d.n + 1).fill(0); for (const [i, j] of aristas) { grado[i]++; grado[j]++; }
     const nuevas = grado.reduce((s, g) => s + g, 0), V = d.n + 1, A = aristas.length, despues = A + nuevas;
     return { correcta: despues, errores: { 'GE-POLI5-una-por-esquina': A + V, 'GE-POLI5-tres-por-esquina': A + 3 * V, 'GE-POLI3': 2 * despues } }; },
-  'pol-02': d => { const s = 1 / Math.SQRT2, P = [[s, 0, 0], [-s, 0, 0], [0, s, 0], [0, -s, 0], [0, 0, s], [0, 0, -s]];
-    const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), arista = dd(P[0], P[2]), opuestos = dd(P[0], P[1]);
-    if (Math.abs(arista - 1) > 1e-12) throw new Error('el octaedro no tiene arista 1');
-    const r1 = x => Math.round(x * 10) / 10, f2 = Math.round(opuestos * 100) / 100, f3 = Math.round(Math.hypot(1, 1, 1) * 100) / 100;
-    return { correcta: r1(d.a * f2), errores: { 'GE-POLI9-suma-aristas': 2 * d.a, 'GE-POLI9-arista': d.a, 'GE-POLI9': r1(d.a * f3) } }; },
+  'pol-02': d => { const P = [0, 1].flatMap(x => [0, 1].flatMap(y => [0, 1].map(z => [x, y, z])));
+    const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), v = P[0], lejos = [1, 0.5, 0.5], cerca = [0, 0.5, 0.5];
+    const r1 = x => Math.round(x * 10) / 10, f = x => Math.round(x * 100) / 100;
+    // El centro de la cara x = 1 (no contiene al vértice) queda a √1,5 = √6/2 de la arista; se redondea con √6 ≈ 2,45.
+    if (Math.abs(dd(v, lejos) - Math.sqrt(6) / 2) > 1e-12) throw new Error('la distancia al centro lejano no es √6/2');
+    return { correcta: r1(d.a * f(Math.sqrt(6)) / 2), errores: { 'GE-POLI9-diagonal-cara': r1(d.a * f(dd(v, P[3]))), 'GE-POLI9': r1(d.a * f(dd(v, P[7]))), 'GE-POLI9-centro-cara-propia': r1(d.a * f(Math.SQRT2) / 2) } }; },
   'sa-01': d => { const r = motor('segmentos-angulos').ecuacionPar('alternos internos', [d.a1, d.b1], [d.a2, d.b2]), e = r.errores;
     return { correcta: r.x, errores: { 'GE17-suplementa-alternos': e.otraRelacion.x, 'despeje-signo': e.despejeSigno, 'da-el-angulo-y-no-x': e.xEsElAngulo } }; },
   'sa-02': d => { const r = motor('segmentos-angulos').solapados({ AC: d.AC, BD: d.BD, AD: d.AD }), e = r.errores;
