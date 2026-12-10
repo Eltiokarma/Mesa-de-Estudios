@@ -60,6 +60,7 @@ Ninguna: ninguna respuesta es falsa y ningún ejercicio queda sin poder resolver
 | B5 | Lee el número romano y el valor | proposicion, tipo `contar` | «El enunciado V no afirma nada que sea V o F»: el V numeral y el V valor en la misma frase | Decir «el quinto enunciado» cuando el numeral es V |
 | B6 | Distractores flojos | tautologia ej. 15 (D: 4, E: 1), cuantificadores ej. 14 (E: 0) | «da V a la mitad», «no acepta ninguna»: no salen de un error descrito | Hipótesis; se dejan |
 | B7 | Glosario que da un ejemplo | tautologia, glosario «tautología»: «(p ∧ q) → p» | Es la respuesta del ejemplo 6 de la idea 4 (no de la Predice) | Se deja |
+| B9 | Lectura del juego | tautologia, juego | «Pasa 1 de las 4 cajas (etiqueta, sello)»: el paréntesis no dice qué es (está para que la leyenda se vea) | Se probó «…, por etiqueta y sello» y se leía como causa; se deja como está |
 | B8 | Mira 3 de la idea 3 | ecuación «F → V = V · V → F = F» | Las dos cuentas son de la caja C, pero una es p → q y la otra q → p sin decirlo | Se deja; el texto lo dice |
 
 ### Contradicciones con la unidad hermana (algebra.logica-y-conjuntos, no se tocó)
@@ -102,7 +103,7 @@ scratchpad) y pasan ahora. Validador con `calidad: 2` simulada, 200 semillas: 0.
 | M6 | «En el mundo» de la idea 1: los números perfectos impares (6 y 28 son perfectos; si existe uno impar, tiene más de 1500 cifras: Ochem y Rao, Mathematics of Computation 81, 2012). El distractor de L-MUE pasa a «proposición falsa: nadie ha hallado ninguno». Hecho de memoria con cita exacta, no releído en la web: va con cautela («se sabe que, si existe…»). |
 | B1, B2 | `negarCuant` escribe ~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x); el paso de cuentas de `negar` y `negarCuant` dice «En símbolos:» y ya no repite la regla. |
 | B5 | `contar`: «no afirma nada que sea verdadero o falso» (antes «… que sea V o F» junto al enunciado V). |
-| B3, B4, B6, B7, B8 | Quedan anotados (variedad de `deducir`, códigos de error del motor, dos distractores flojos, un ejemplo del glosario, la ecuación de Mira 3). |
+| B3, B4, B6, B7, B8, B9 | Quedan anotados (variedad de `deducir`, códigos de error del motor, dos distractores flojos, un ejemplo del glosario, la ecuación de Mira 3). |
 
 **Decidido por la sesión, Gerson revisa después:** el hecho nuevo de «En el mundo» de la idea 1; la línea de Datos de
 la tricotomía; juntar Δ y ↔ en una línea de Datos cuando no caben. Las contradicciones con Álgebra (comas o punto y coma

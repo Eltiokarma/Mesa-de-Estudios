@@ -111,6 +111,14 @@ sesión, Gerson revisa después» en `docs/etapa17/propuesta-algebra.md` (decisi
 | B1–B4 | Regla de la idea 3 («reúne a los que están en A, en B o en ambos»), cuenta de 5 y 7 en el ejemplo 13 de la idea 4, Datos del ejemplo 4 de la idea 6, «¿Qué va en el espacio?» en la práctica. | Validador (tope de palabras de la regla) y prueba de la práctica en verde. |
 | B5, B6 | Quedan (anotadas arriba). | — |
 
+Capturas (139, sin duplicados ni pantallas de error, en `/tmp/claude-0/s/810348975748/scratchpad/aud-algebra/lector`):
+se miraron las de las ideas 2, 4 y 5 que el constructor no abrió y las de las Predice y «En el mundo» nuevos. Bien:
+nada encimado ni fuera de la tarjeta; la figura de la Predice de la idea 2 y de la 5 dejan un hueco blanco bajo el
+dibujo (las notas reservadas), sin daño. En la Predice nueva de la idea 5 el cartel decía «Todos los que llegaron…» y la
+pregunta «Todos los alumnos que llegaron…»: se igualó. La voz de la Predice de la idea 1 («¿Qué le habría pasado a Eva
+con un libro en la mano?») guiaba demasiado: pasó a «Piensa en los dos casos posibles de Eva: con libro y sin libro».
+Ecuaciones a 390 px (`ecuaciones-ancho`, copia con esperas largas): 65 pantallas, 328 renglones, todo cabe.
+
 Pruebas: `contenido/teoria/algebra/logica-y-conjuntos.test.js` (12, en verde), `nucleo/kit/piezas/alg-logica.test.js`,
 `plantillas/logica-conjuntos-practica/generador.test.js` (en verde), validador con `calidad: 2` simulada en 200 semillas
 (0 problemas), oráculo propio en 200 semillas (0 diferencias), reglas del papel (0).
