@@ -1,6 +1,9 @@
-# Etapa 15: trabajo a medias (10 dic 2026)
+# Etapa 15: decisiones (10 dic 2026)
 
-La etapa se detuvo a las 05:44 UTC del 10 de diciembre por orden de la coordinadora: se acababan los créditos. Solo
+**Estado actual: cerrada.** Las ocho unidades pasaron auditor y lector en frío, tienen `calidad: 2` y se integraron
+a `main` (sección «Tercer tramo»). Lo que sigue a esa sección es el registro de cómo quedó el trabajo a medias antes.
+
+Primer tramo: la etapa se detuvo a las 05:44 UTC del 10 de diciembre por orden de la coordinadora: se acababan los créditos. Solo
 trabajaron los **constructores** (unos 40 minutos cada uno). **Ninguna unidad pasó por auditor ni por lector en frío,
 ninguna tiene `calidad: 2` y nada se integró a `main`.** Todo está en la rama `claude/etapa-15`, en un commit WIP.
 
