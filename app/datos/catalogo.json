@@ -11221,6 +11221,30 @@
     "/plantillas/interes/papel.json"
    ]
   },
+  "interes-descuento": {
+   "id": "interes-descuento",
+   "titulo": "Interés y descuento: simple, compuesto, tasas, descuento comercial y racional, vencimiento común",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "aritmetica.interes-y-descuento"
+   ],
+   "url": "#/practica/interes-descuento",
+   "ideas": [
+    "interes-simple",
+    "simple-compuesto",
+    "tasas",
+    "descuento",
+    "descuento-racional",
+    "vencimiento-comun"
+   ],
+   "papel": "/plantillas/interes-descuento/papel.json",
+   "archivos": [
+    "/plantillas/interes-descuento/generador.js",
+    "/plantillas/interes-descuento/papel.json"
+   ]
+  },
   "lectura-ingles": {
    "id": "lectura-ingles",
    "titulo": "Reading in English",

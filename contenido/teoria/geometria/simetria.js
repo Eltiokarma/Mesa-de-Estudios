@@ -922,7 +922,7 @@
     return {
       alt: o.alt || `Una mesa vista desde arriba con dos espejos paralelos separados ${f(d)}: el banderín se refleja en el primero y esa imagen, en el segundo; el banderín final queda ${f(2 * d)} a la derecha del original, sin voltear`,
       vista: { x: [-4.6, 4.8], y: [-2.4, 2.6] }, cuadricula: { paso: 1 }, alto: 200,
-      puntos: [pt('P', P3, { rotulo: 'P', color: 'o', lado: 90 }), pt('P1', refV(P3, 0), { rotulo: 'P′', hueco: true, lado: d === 2 ? 0 : 90 }), pt('P2', refV(refV(P3, 0), d), { rotulo: 'P″', color: 'f', lado: d < 2 ? 120 : 30, lejos: 4 }),
+      puntos: [pt('P', P3, { rotulo: 'P', color: 'o', lado: 90 }), pt('P1', refV(P3, 0), { rotulo: 'P′', hueco: true, lado: d === 2 ? 180 : 90 }), pt('P2', refV(refV(P3, 0), d), { rotulo: 'P″', color: 'f', lado: d < 2 ? 120 : d === 2 ? 0 : 30, lejos: 4 }),
         pt('r1', [0, -2.4], { sinPunto: true }), pt('r2', [0, 2.6], { sinPunto: true }), pt('s1', [d, -2.4], { sinPunto: true }), pt('s2', [d, 2.6], { sinPunto: true })],
       regiones: [{ puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: r1, opacidad: 0.04, discontinua: true }, { puntos: r2, color: 'f', opacidad: 0.3, sinBorde: false }],
       segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' }],

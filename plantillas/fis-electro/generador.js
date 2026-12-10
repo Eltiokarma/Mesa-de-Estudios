@@ -201,7 +201,7 @@
       pregunta: ['¿Cuánto vale el campo eléctrico en ese punto, en kN/C?'], datos: [D.campo, D.k, D.nC, D.kNC], correcta: bien, fmt: u('kN/C', 3), unidad: 'kN/C',
       errores: [
         e('EL-R2', bien * r / 100, x => `Usar la carga de la esfera está bien, pero la distancia va al cuadrado. Sin elevarla sale ${x}.`),
-        e('EL-DOBLE', 90 * Q / (2 * r), x => `Usar la carga de la esfera está bien, pero elevar al cuadrado no es multiplicar por 2. Con 2 · r sale ${x}.`),
+        e('EL-DOBLE', bien * r / 200, x => `Usar la carga de la esfera está bien, pero elevar al cuadrado no es multiplicar por 2. Con 2 · r sale ${x}.`),
         e('EL-R2V', 900 * Q / r, x => `Esa cuenta, sin el cuadrado, da el potencial en voltios: ${f(900 * Q / r)} V. El campo es otra magnitud: ${x} no es.`),
       ],
       solucion: [[`E = 9 × 10⁹ · ${f(Q)} × 10⁻⁹ / ${f(r / 100)}² = ${f(bien * 1000)} N/C.`], [`Son ${f(bien, 3)} kN/C, alejándose de la esfera.`]],

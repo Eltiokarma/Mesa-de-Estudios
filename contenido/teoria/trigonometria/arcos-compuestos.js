@@ -376,9 +376,9 @@
   // La figura del ejemplo de la rueda de 10 m: el primer giro (con sen α = 0,6) y 30° más, sin la altura.
   function rueda1ej() {
     const a = 36.87, s = a + 30;
-    return RUEDA({ objeto: { tipo: 'rueda', r: 1, cabina: s }, arcos: [arco(0, a, 0.3, 'α'), arco(a, s, 0.46, '30°')],
+    return RUEDA({ objeto: { tipo: 'rueda', r: 1, cabina: s }, arcos: [arco(0, a, 0.4, 'α'), arco(a, s, 0.62, '30°')],
       segmentos: [{ de: [0, 0], a: [C(a), S(a)], grosor: 'contorno', discontinua: true }, { de: [0, 0], a: [C(s), S(s)], grosor: 'contorno' }, { de: [C(s), 0], a: [C(s), S(s)], color: 'o' }],
-      rotulos: [{ x: C(s) + 0.08, y: S(s) / 2, texto: '?', ancla: 'start' }, { x: 0.3, y: 0.78, texto: '10 m', ancla: 'end' }],
+      rotulos: [{ x: C(s) + 0.08, y: S(s) * 0.75, texto: '?', ancla: 'start' }, { x: 0.12, y: 0.55, texto: '10 m', ancla: 'end' }],
       puntos: [{ x: C(s), y: S(s), color: 'h', rotulo: 'P', lado: 'ne' }],
       alt: 'Rueda de la fortuna de 10 m de radio: la canastilla P giró α y después 30° más; su altura sobre el centro está marcada con «?»' });
   }
@@ -502,7 +502,7 @@
   function rueda2(a, b, sentido) {
     const g = sentido === 'regresa' ? -1 : 1, s = a + g * b;
     return RUEDA({ objeto: { tipo: 'rueda', r: 1, cabina: s },
-      arcos: [arco(0, a, 0.5, 'α'), arco(a, s, 0.78, 'β', { flecha: true })],
+      arcos: [arco(0, a, 0.5, 'α'), arco(a, s, 0.78, 'β')],
       segmentos: [{ de: [0, 0], a: [C(a), S(a)], grosor: 'contorno', discontinua: true }, { de: [0, 0], a: [C(s), S(s)], grosor: 'contorno' },
         ...(Math.abs(C(s)) > 1e-9 ? [{ de: [0, 0], a: [C(s), 0], color: 'i' }] : []), { de: [C(s), 0], a: [C(s), S(s)], grosor: 'contorno', discontinua: true }],
       puntos: [{ x: C(s), y: S(s), color: 'h', rotulo: 'P', lado: ladoDe(s) }],
@@ -729,14 +729,14 @@
   function lampara(a, b, o = {}) {
     const s = a + b, ta = TG(a), tb = TG(b), ts = TG(s), xT = 1.42, tic = y => ({ de: [xT - 0.06, y], a: [xT + 0.06, y], grosor: 'contorno' });
     const hay = s < 89.9 && ts < 1.95;
-    return { ventana: o.ventana || VL, nombres: ['', ''], objeto: { tipo: 'pared', paredes: ['x'], lampara: s, foco: true },
+    return { ventana: o.ventana || VL, ejes: false, nombres: ['', ''], objeto: { tipo: 'pared', paredes: ['x'], lampara: s, foco: true },
       arcos: b ? [arco(0, a, 0.45, o.ra === undefined ? 'α' : o.ra), arco(a, s, 0.7, o.rb === undefined ? 'β' : o.rb)] : [arco(0, a, 0.45, o.ra === undefined ? 'α' : o.ra)],
       segmentos: [{ de: [0, 0], a: [1, 0], grosor: 'contorno' },
         ...(b ? [{ de: [0, 0], a: [1, ta], grosor: 'contorno', discontinua: true }] : []),
         hay ? { de: [0, 0], a: [1, ts], grosor: 'contorno' } : { de: [0, 0], a: [1.9 * C(s), 1.9 * S(s)], grosor: 'contorno' },
         ...(hay ? [{ de: [1, 0], a: [1, ts], color: 'o' }] : []),
         ...(o.torre ? [{ de: [xT, 0], a: [xT, ta + tb], grosor: 'contorno' }, tic(0), tic(ta), tic(ta + tb)] : [])].concat(o.segmentos || []),
-      rotulos: [{ x: 0.5, y: -0.14, texto: '1 m' }, { x: -0.07, y: -0.12, texto: 'O', ancla: 'end' },
+      rotulos: [{ x: 0.5, y: -0.14, texto: '1 m' }, { x: -0.12, y: -0.12, texto: 'O', ancla: 'end' },
         ...(o.torre ? [{ x: xT + 0.1, y: ta / 2, texto: 'tan α', ancla: 'start' }, { x: xT + 0.1, y: ta + tb / 2, texto: 'tan β', ancla: 'start' }] : [])].concat(o.rotulos || []),
       puntos: (hay ? [{ x: 1, y: ts, color: 'o', rotulo: o.rT === undefined ? 'T' : o.rT, lado: 'no' }] : []).concat(o.puntos || []),
       alt: o.alt || `Una lámpara en O frente a una pared a 1 m: el haz giró ${a}° y después ${b}°; la mancha T queda a ${fx(ts)} m de altura y la suma de las dos alturas sueltas es ${fx(ta + tb)} m` };
@@ -1198,7 +1198,7 @@
     actividad: 'Cambiar los ángulos de un banderín triangular y comparar dos cuentas con sus tangentes.',
     lee: {
       tarjetas: [
-        { titulo: 'Un banderín', texto: 'El banderín del dibujo es un triángulo de cartulina. Sus tres ángulos se llaman A, B y C. Como en todo triángulo, suman 180°: si conoces dos, el tercero ya está decidido.',
+        { titulo: 'Un banderín', texto: 'El banderín del dibujo es un triángulo de cartulina que cuelga de un cordel. Sus tres ángulos se llaman A, B y C. Como en todo triángulo, suman 180°: si conoces dos, el tercero ya está decidido.',
           pieza: 'trig-pos', dibujo: { datos: banderin(50, 70), estado: {} } },
         { titulo: 'Una condición', texto: 'Una igualdad que vale solo cuando los ángulos cumplen un requisito, como sumar 180°, es una identidad condicional. Fuera de esa condición puede fallar.' },
         { titulo: 'Qué mirar al jugar', texto: 'La lectura hace dos cuentas con las tangentes de los tres ángulos: su suma y su producto. Cambia el banderín y compáralas.' },
@@ -1216,7 +1216,7 @@
       leyenda: [
         { s: dH('A'), t: 'el ángulo de la izquierda' },
         { s: dH('B'), t: 'el ángulo de la derecha' },
-        { s: dH('C'), t: 'el de arriba: lo que falta para 180°' },
+        { s: dH('C'), t: 'el de abajo: lo que falta para 180°' },
       ],
       controles: [
         { id: 'A', etiqueta: 'ángulo A', color: 'c-h', min: 30, max: 80, paso: 5, inicio: 50, unidad: '°', decimales: 0 },

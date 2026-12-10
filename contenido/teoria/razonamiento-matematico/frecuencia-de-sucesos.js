@@ -498,7 +498,7 @@
   function fig2(c) {
     const w = palabras2(c);
     if (c.tipo === 'tomas' || c.tipo === 'pastillas') return fig({ filas: [{ icono: w.icono, n: c.N, cada: c.t, corta: true,
-      bajo: [{ x: 0, t: '0 h' }, { x: c.t, t: `${c.t} h` }, { x: c.T, t: `${c.T} h` }], total: c.tipo === 'pastillas' ? `${c.k} pastillas por toma` : `¿cuánt${w.uno === 'riego' ? 'os' : 'as'} ${w.varios}?` }] });
+      bajo: [{ x: 0, t: '0 h' }, { x: c.t, t: `${c.t} h` }, { x: c.T, t: `${c.T} h` }], rotulo: c.tipo === 'pastillas' ? `${c.k} pastillas por toma` : undefined, total: c.tipo === 'pastillas' ? '¿cuántas pastillas?' : `¿cuánt${w.uno === 'riego' ? 'os' : 'as'} ${w.varios}?` }] });
     if (c.tipo === 'duracion') return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '?' }] });
     return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '¿cuándo es la última?' }] });
   }
@@ -616,7 +616,7 @@
         { id: 'c', texto: '20', correcta: true },
         { id: 'suma-una', texto: '19', error: 'FS-E08', siFuera: 'Bien las 18 pastillas de 9 tomas. Pero por la primera toma agregaste 1 pastilla: 18 + 1 = 19; esa toma también trae 2.' },
       ],
-      dibujo: fig({ filas: [{ icono: 'pastilla', n: 10, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 72, t: '72 h' }], total: '2 pastillas por toma' }] }),
+      dibujo: fig({ filas: [{ icono: 'pastilla', n: 10, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 72, t: '72 h' }], rotulo: '2 pastillas por toma', total: '¿cuántas pastillas?' }] }),
       revelar: fig({ filas: tira72({ arcos: true, numeros: false, total: { t: '10 tomas: 20 pastillas', papel: 'seguro' } }) }),
       coincide: 'Coincide: en 72 horas hay 9 intervalos de 8 horas y 10 tomas, y cada toma trae 2 pastillas.',
       noCoincide: 'Revisemos cuántas tomas hay, empezando por la de la hora 0.',
@@ -724,7 +724,7 @@
       respuesta: [{ negrita: 'C' }, ', ', F('jueves a las 22:00')] }),
     ejemplo({ nivel: 3, titulo: 'Lo que cuesta el tratamiento', caso: 'costo|48|8|3', letra: 'D', valor: 3 * (48 / 8 + 1) * 2, espera: 42,
       enunciado: 'A Paola le recetaron 3 pastillas cada 8 horas durante 2 días completos, con una toma al empezar y otra justo al terminar. Cada pastilla cuesta S/ 2. ¿Cuánto gasta en pastillas?',
-      datos: [D2_TOMA, D2_DIA], figura: fig({ filas: [{ icono: 'pastilla', n: 7, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 48, t: '48 h' }], total: '3 pastillas por toma' }] }),
+      datos: [D2_TOMA, D2_DIA], figura: fig({ filas: [{ icono: 'pastilla', n: 7, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 48, t: '48 h' }], rotulo: '3 pastillas por toma', total: '¿cuántas pastillas?' }] }),
       alternativas: ['S/ 36', 'S/ 14', 'S/ 48', 'S/ 42'], correcta: 'S/ 42',
       solucion: [{ texto: 'En 48 horas hay 6 intervalos de 8 horas y 7 tomas, de 3 pastillas cada una.', ecuacion: ['3 × (48 ÷ 8 + 1) = 21 pastillas'] },
         { texto: 'Cada pastilla cuesta S/ 2.', ecuacion: ['21 × 2 = ', F('S/ 42')] }],

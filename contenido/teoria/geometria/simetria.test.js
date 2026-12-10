@@ -213,3 +213,32 @@ test('misiones: no están cumplidas al abrir y cada una se cumple en un solo pun
     assert.ok(n >= 1 && n <= (i.id === 'simetria-plano' ? 7 : 1), `${i.id}: ${n} casos cumplen la misión`);
   }
 });
+
+// Cierre (10 dic): en las figuras generadas, «P(−1; 5)» caía sobre el eje y, «y = 1» sobre los ejes de coordenadas y «P′»
+// sobre el segmento OP′ del juego. Ningún rótulo pisa un eje de coordenadas ni un segmento (lección 10 de las etapas 10 y 11).
+test('rótulos: ninguno pisa un eje de coordenadas ni un segmento de la figura', () => {
+  const malos = [];
+  for (const [donde, d] of figuras()) {
+    const g = G.geometria(d), cajas = [], trazos = [];
+    for (const q of d.puntos || []) {
+      if (!q.rotulo) continue;
+      const [x, y] = g.S(q.id), a = (q.lado === undefined ? 90 : q.lado) * Math.PI / 180, dl = 15 + (+q.lejos || 0), w = T.ancho(q.rotulo, T.TEXTO, 600);
+      const cx = x + Math.cos(a) * dl, cy = y - Math.sin(a) * dl;
+      cajas.push({ t: q.rotulo, x0: cx - w / 2, x1: cx + w / 2, y0: cy - 7, y1: cy + 7 });
+    }
+    for (const r of d.rotulos || []) {
+      const p = g.S([r.x, r.y, r.z || 0]), w = T.ancho(r.texto, T.TEXTO, 700), x0 = r.ancla === 'start' ? p[0] : r.ancla === 'end' ? p[0] - w : p[0] - w / 2;
+      cajas.push({ t: r.texto, x0, x1: x0 + w, y0: p[1] - 7, y1: p[1] + 7 });
+    }
+    if (d.ejes && d.vista) trazos.push(['el eje y', g.S([0, d.vista.y[0], 0]), g.S([0, d.vista.y[1], 0])], ['el eje x', g.S([d.vista.x[0], 0, 0]), g.S([d.vista.x[1], 0, 0])]);
+    for (const s of d.segmentos || []) trazos.push([`${s.de}${s.a}`, g.S(s.de), g.S(s.a)]);
+    for (const c of cajas) for (const [n, a, b] of trazos) {
+      if (!a || !b) continue;
+      for (let t = 0; t <= 1; t += 0.01) {
+        const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+        if (x > c.x0 + 1 && x < c.x1 - 1 && y > c.y0 + 1 && y < c.y1 - 1) { malos.push(`${donde}: «${c.t}» sobre ${n}`); break; }
+      }
+    }
+  }
+  assert.deepEqual(malos, []);
+});
