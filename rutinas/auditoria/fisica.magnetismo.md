@@ -125,3 +125,9 @@ Todas con su prueba, que falla con la versión anterior (comprobado antes de cam
 Después de corregir: validador con `calidad: 2` simulada y 200 semillas, 0 hallazgos; pruebas de la unidad, de
 `fis-iman`, `fis-magnetismo`, `magnetismo` y `carga-en-campo` (105) en verde; bloque MG de `nucleo/avance.test.js` en
 verde; `npm run catalogo` corrido (glosario de física).
+
+**Pendiente del constructor, cerrado:** `herramientas/ecuaciones-ancho.js` (copia con esperas de 90 s y reintentos)
+recorrió la unidad completa, también los Ejemplos de la idea 1: 60 pantallas, 511 renglones, ninguno se corta ni se
+parte mal. La captura de Juega de la idea 1 que salió en «Abriendo la teoría…» era de la máquina cargada: con más espera
+se ve el juego entero (`claro-cel-iman-brujula-2-juega.png`). Capturas del lector: 48 momentos y 90 ejemplos, sin
+pantallas de error ni repetidas.
