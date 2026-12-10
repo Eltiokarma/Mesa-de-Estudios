@@ -123,6 +123,29 @@ test('las barras son proporcionales al dato desde cero', () => {
   assert.ok(T.ancho('160', 15, 700) + b.x0 + b.largo + 6 <= 320 - 4);
 });
 
+// Etapa 17 (Textos discontinuos): el eje de las barras. Con `eje.min`, las barras salen de ese número y no de cero.
+test('eje de las barras: se dibuja con sus dos números, las barras salen de min y nada se sale ni se pisa', () => {
+  const hoja = eje => ({ soporte: 'mural', lugar: 'Mural', hojas: [{ id: 'a', titulo: 'Ventas', oraciones: ors('o', 1),
+    barras: Object.assign({ titulo: 'Quinua vendida', max: 90, unidad: ' t', items: [{ id: 'b1', t: 'Puno', v: 82 }, { id: 'b2', t: 'Juliaca', v: 88 }], nota: 'Datos de un caso ficticio.' }, eje ? { eje } : {}) }] });
+  const sin = P.disponer(hoja(null)), cero = P.disponer(hoja({ min: 0 })), corte = P.disponer(hoja({ min: 80 }));
+  assert.ok(!sin.items.some(i => i.tipo === 'eje'), 'sin `eje`, no hay eje');
+  const largos = L => L.items.filter(i => i.tipo === 'barra').map(i => i.largo);
+  assert.deepEqual(largos(sin), largos(cero), 'con min 0, las barras miden lo mismo que sin eje');
+  const [p, j] = largos(corte);
+  assert.ok(Math.abs(j / p - (88 - 80) / (82 - 80)) < 1e-9, 'desde 80, la de 88 mide 4 veces la de 82');
+  for (const L of [cero, corte]) {
+    const e = L.items.find(i => i.tipo === 'eje'), bs = L.items.filter(i => i.tipo === 'barra'), nota = L.items.find(i => i.tipo === 'nota');
+    assert.ok(e && e.y >= Math.max(...bs.map(b => b.y + b.h)) - 0.01, 'el eje va debajo de la última barra');
+    assert.ok(e.y + e.h <= nota.y - 14 + 0.5, 'los números del eje no pisan la nota');
+    assert.ok(e.x - T.ancho(e.min, 14, 700) / 2 >= 4 && e.x + e.w + T.ancho(e.max, 14) / 2 <= 320 - 4, 'los números del eje caben');
+    assert.ok(T.ancho(e.min, 14, 700) / 2 + T.ancho(e.max, 14) / 2 + 8 <= e.w, 'los dos números no se pisan');
+    for (const b of bs) assert.ok(b.x0 + b.largo <= e.x + e.w + 0.01, 'ninguna barra pasa del final del eje');
+  }
+  const svg = P.dibujar(hoja({ min: 80 }));
+  assert.ok(/rv-corte/.test(svg) && /rv-eje/.test(svg) && !/rv-corte/.test(P.dibujar(hoja({ min: 0 }))), 'el corte solo va si el eje no empieza en cero');
+  assert.ok(/El eje empieza en 80 t, no en cero\./.test(P.alt(hoja({ min: 80 }))) && /Nota: Datos de un caso ficticio\./.test(P.alt(hoja(null))), 'el texto alternativo dice el corte y la nota');
+});
+
 test('la bandeja queda debajo de la hoja, con sus rótulos dentro del lienzo, y la balsa no pisa el texto', () => {
   const L = P.disponer(CASOS.bandeja), B = L.bandeja;
   const hoja = L.papeles.find(p => p.w);

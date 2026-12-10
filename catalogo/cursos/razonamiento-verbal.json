@@ -162,8 +162,8 @@
       "universidades": {"uni": {"semanas": [13]}, "unmsm": {"temas": [1, 9, 15]}},
       "potencial_visual": "medio",
       "grado": 3,
-      "requiere": [],
-      "plantillas": ["textos-discontinuos"],
+      "requiere": ["razonamiento-verbal.inferencias"],
+      "plantillas": ["tablas-y-graficos", "textos-discontinuos"],
       "investigacion": "docs/investigacion/razonamiento-verbal-ideas-erroneas.md"
     },
     {

@@ -78,11 +78,12 @@
       if (estado.valores !== false) s += T.rotulo(x + 6, y + 16, fmt(b.valor), { peso: 700, color: c, max: W - 2 });
     }
     // Eje: línea base, valores mínimo y máximo, y el corte si la escala no empieza en cero.
+    // Etapa 17: el corte y su número van en tinta y en negrita (antes, carmín): la unidad usa solo la paleta de lectura.
     s += T.linea(L.x0, L.barras.length ? L.barras[0].y - 6 : L.ejeY, L.x0, L.ejeY, { grosor: T.GROSOR.contorno });
     s += T.linea(L.x0, L.ejeY, L.x1, L.ejeY, { grosor: T.GROSOR.cuadricula });
-    s += T.rotulo(L.x0, L.ejeY + 20, fmt(Number.isFinite(d.min) ? d.min : 0), { ancla: 'middle', peso: d.min > 0 ? 700 : 400, color: d.min > 0 ? 'h' : null });
+    s += T.rotulo(L.x0, L.ejeY + 20, fmt(Number.isFinite(d.min) ? d.min : 0), { ancla: 'middle', peso: d.min > 0 ? 700 : 400 });
     s += T.rotulo(L.x1, L.ejeY + 20, fmt(d.max), { ancla: 'middle' });
-    if (d.min > 0) s += `<path class="rv-corte" d="M${T.n(L.x0 - 6)} ${T.n(L.ejeY + 2)}l4 -6l4 6l4 -6" fill="none" stroke="${T.color('h')}" stroke-width="${T.GROSOR.contorno}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (d.min > 0) s += `<path class="rv-corte" d="M${T.n(L.x0 - 6)} ${T.n(L.ejeY + 2)}l4 -6l4 6l4 -6" fill="none" stroke="currentColor" stroke-width="${T.GROSOR.contorno}" stroke-linecap="round" stroke-linejoin="round"/>`;
     if (d.fuente) s += `<text class="kit-txt" x="${PAD}" y="${T.n(L.ejeY + 42)}" fill="currentColor" font-size="14" opacity="0.75">${T.esc(d.fuente)}</text>`;
     return T.svg(W, L.alto, s, { alt: alt(d), clase: 'rv-barras' });
   }
