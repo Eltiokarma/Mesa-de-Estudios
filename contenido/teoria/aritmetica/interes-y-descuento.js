@@ -93,13 +93,24 @@
   }
   // Opciones: la correcta y los errores que dan un valor distinto y posible. Cada distractor guarda su valor (_v) para la
   // prueba que rehace la cuenta del error. Ninguno queda a menos del 2 % de la correcta (lección 15).
+  // Auditoría (10 dic): antes se tomaban siempre los tres primeros errores de la lista, y en muchos tipos la correcta
+  // nunca era la mayor ni la menor (quien descarta los extremos acertaba). Ahora se juntan todos los errores posibles y,
+  // con una semilla del caso, se elige cuántos van debajo de la correcta entre los repartos que se pueden armar.
   function opciones(correcta, distractores, fmt, max = 4) {
-    const vistos = new Set([fmt(correcta)]), ops = [{ id: 'c', texto: fmt(correcta), correcta: true, _v: correcta }];
+    const vistos = new Set([fmt(correcta)]), cands = [];
     for (const z of distractores) {
-      if (!z || !Number.isFinite(z.valor) || z.valor <= 0 || vistos.has(fmt(z.valor)) || ops.length >= max) continue;
+      if (!z || !Number.isFinite(z.valor) || z.valor <= 0 || vistos.has(fmt(z.valor))) continue;
       if (Math.abs(z.valor - correcta) < 0.02 * Math.abs(correcta)) continue;
-      vistos.add(fmt(z.valor)); ops.push({ id: z.id, texto: fmt(z.valor), error: z.error, siFuera: z.siFuera(fmt(z.valor)), _v: z.valor });
+      vistos.add(fmt(z.valor)); cands.push(z);
     }
+    const n = Math.min(max - 1, cands.length), abajo = cands.filter(z => z.valor < correcta), arriba = cands.filter(z => z.valor > correcta);
+    const posibles = [];
+    for (let k = Math.max(0, n - arriba.length); k <= Math.min(n, abajo.length); k++) posibles.push(k);
+    const r = azar(Math.round(correcta * 100) + 31 * cands.length + Math.round(cands.reduce((a, z) => a + z.valor, 0)));
+    const mezcla = xs => xs.map(x => [r(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), kb = r.elegir(posibles);
+    const elegidos = new Set(mezcla(abajo).slice(0, kb).concat(mezcla(arriba).slice(0, n - kb)));
+    const ops = [{ id: 'c', texto: fmt(correcta), correcta: true, _v: correcta }];
+    for (const z of cands) if (elegidos.has(z)) ops.push({ id: z.id, texto: fmt(z.valor), error: z.error, siFuera: z.siFuera(fmt(z.valor)), _v: z.valor });
     return ops;
   }
   function conOpciones(caso, ops, min = 4) {
@@ -175,6 +186,8 @@
       { id: 'meses', valor: q.C * q.tasa / 100 * q.m, error: 'ID-PER', siFuera: v => `Multiplicar capital, tasa y tiempo está bien, pero ${f0(q.C)} × ${f2(q.tasa)}/100 × ${q.m} da ${v}: así serían ${q.m} ${p.pl}. La tasa es ${q.per}, y ${mesesT(q.m)} son ${frT}.` },
       { id: 'uno', valor: q.C * q.tasa / 100, error: 'ID-PER', siFuera: v => `El ${f2(q.tasa)} % de ${f0(q.C)} da ${v}: ese es el interés de ${p.un} entero. El dinero estuvo ${mesesT(q.m)}, que son ${frT}.` },
       { id: 'monto', valor: q.C + q.I, error: 'ID-CAP', siFuera: v => `La cuenta del interés está bien, pero sumarle el capital da ${v}: eso es el monto. Piden solo el interés, lo que se gana de más.` },
+      { id: 'mes', valor: q.C * q.tasa / 100 / q.P, error: 'ID-PER', siFuera: v => `Hallar lo que gana en un mes está bien: ${v}. Pero el dinero estuvo ${mesesT(q.m)}, no uno.` },
+      q.P < 12 && { id: 'anual', valor: q.C * q.tasa / 100 * q.m / 12, error: 'ID-PER', siFuera: v => `Pasar ${mesesT(q.m)} a años está bien si la tasa es anual, y da ${v}. Pero aquí la tasa es ${q.per}: ${mesesT(q.m)} son ${frT}.` },
     ], sol);
   }
   // --- Tipo «capital»: el capital desde el monto (se divide entre 1 + r/100 × t).
@@ -200,6 +213,8 @@
       { id: 'resta', valor: q.M * (1 - q.x), error: 'ID-INV', siFuera: v => `Hallar que el interés es el ${px} % está bien, pero quitarle el ${px} % a ${f0(q.M)} da ${v}: ese porcentaje se toma del capital, no del monto. Se divide entre ${f2(1 + q.x)}.` },
       { id: 'unanio', valor: q.M / (1 + q.tasa / 100), error: 'ID-PER', siFuera: v => `Dividir está bien, pero ${f0(q.M)} ÷ ${f2(1 + q.tasa / 100)} da ${v}: así el dinero habría estado un solo año. En ${aniosMeses(q.t)} gana el ${px} %.` },
       { id: 'interes', valor: q.I, error: 'ID-CAP', siFuera: v => `Las cuentas están bien, pero ${v} es el interés: lo que el monto pasa del capital. Piden el capital, el dinero del inicio.` },
+      { id: 'monto', valor: q.M, error: 'ID-CAP', siFuera: v => `${v} es el monto: el capital ya junto con su interés. Piden el capital, lo que había al inicio.` },
+      { id: 'meses', valor: q.M / (1 + q.tasa / 100 * q.t * 12), error: 'ID-PER', siFuera: v => `Dividir el monto está bien, pero contar ${f2(q.t * 12)} periodos de ${f2(q.tasa)} % da ${v}: la tasa es anual, y ${f2(q.t * 12)} meses son ${f2(q.t)} años.` },
     ], sol);
   }
   const D_FACTOR_S = ['M = ', C_, ' × ', par(['1 + ', R100, ' × t'])];
@@ -226,6 +241,8 @@
       { id: 'mes', valor: q.k, error: 'ID-CAP', siFuera: v => `Hallar lo que gana cada mes está bien, pero ${v} es ese interés mensual. El capital es el primer monto sin sus ${mesesT(q.t1)} de interés.` },
       { id: 'dif', valor: dif, error: 'ID-CAP', siFuera: v => `Restar los montos está bien, pero ${f0(q.M2)} − ${f0(q.M1)} da ${v}: ese es el interés de ${mesesT(q.d)}, no el capital.` },
       { id: 'medio', valor: (q.M1 + q.M2) / 2, error: 'ID-PROM', siFuera: v => `Promediar los montos da ${v}, pero el capital es menor que los dos: es lo que había antes de ganar interés.` },
+      { id: 'primero', valor: q.M1, error: 'ID-CAP', siFuera: v => `${v} es el primer monto: ya trae ${mesesT(q.t1)} de interés. El capital es lo que había antes de todo interés.` },
+      { id: 'suma', valor: q.M1 + q.t1 * q.k, error: 'ID-INV', siFuera: v => `Hallar lo que gana cada mes está bien, pero sumarle al primer monto sus ${mesesT(q.t1)} de interés da ${v}: para volver al inicio se resta.` },
     ], sol);
   }
   const D_IGUAL = 'En el interés simple, cada mes gana el mismo interés.';
@@ -558,6 +575,8 @@
     { id: 'demas', valor: q.C * Math.pow(q.f, q.n + 1), error: 'ID-PER', siFuera: v => `Multiplicar por ${f2(q.f)} cada año está bien, pero hacerlo ${q.n + 1} veces da ${v}: son ${q.n} años, y el día del depósito todavía no se gana nada.` },
     { id: 'interes', valor: q.M - q.C, error: 'ID-CAP', siFuera: v => `Las cuentas están bien, pero ${v} es solo el interés. El monto es todo lo que hay al final: el capital con su interés.` },
     { id: 'uno', valor: q.C * q.f, error: 'ID-PER', siFuera: v => `Multiplicar por ${f2(q.f)} está bien, pero una sola vez da ${v}: ese es el saldo del primer año. Son ${q.n} años: se multiplica ${q.n} veces.` },
+    { id: 'veces', valor: q.C * q.f * q.n, error: 'ID-LIN', siFuera: v => `Usar el factor ${f2(q.f)} está bien, pero multiplicarlo por ${q.n} años da ${v}: el factor se aplica una vez por año, es una potencia.` },
+    { id: 'dos', valor: q.C + q.M, error: 'ID-CAP', siFuera: v => `El monto, ${sol(q.M)}, está bien hallado, pero sumarle otra vez el capital da ${v}: el monto ya lo trae.` },
   ], sol);
   const pideMonto = '¿Cuál es el monto?';
   const CTX_K = {
@@ -570,6 +589,9 @@
     { id: 'baja', valor: q.M * Math.pow(1 - q.tasa / 100, q.n), error: 'ID-INV', siFuera: v => `Deshacer año por año está bien, pero bajar ${q.tasa} % cada vez da ${v}: bajar ${q.tasa} % no deshace una subida de ${q.tasa} %. Se divide entre ${f2(q.f)}.` },
     { id: 'quita', valor: q.M * (1 - q.n * q.tasa / 100), error: 'ID-INV', siFuera: v => `Quitarle ${q.n * q.tasa} % al monto da ${v}: ese porcentaje se sumó de otra manera, año por año y sobre saldos menores. Se divide entre ${fx(Math.pow(q.f, q.n))}.` },
     { id: 'simple', valor: q.M / (1 + q.n * q.tasa / 100), error: 'AR16', siFuera: v => `Dividir está bien, pero entre ${f2(1 + q.n * q.tasa / 100)} da ${v}: ese es el factor del interés simple. En el compuesto el factor es ${f2(q.f)} multiplicado ${q.n} veces.` },
+    { id: 'uno', valor: q.M / q.f, error: 'ID-PER', siFuera: v => `Dividir entre ${f2(q.f)} está bien, pero una sola vez da ${v}: deshace un año, y son ${q.n}.` },
+    { id: 'interes', valor: q.M - q.C, error: 'ID-CAP', siFuera: v => `Las cuentas están bien, pero ${v} es el interés que se juntó. Piden el capital, lo del inicio.` },
+    { id: 'demas', valor: q.M / Math.pow(q.f, q.n + 1), error: 'ID-PER', siFuera: v => `Dividir entre ${f2(q.f)} una vez por año está bien, pero ${q.n + 1} veces da ${v}: son ${q.n} años.` },
   ], sol);
   const CTX_F = {
     a: q => `Un capital se deposita 2 años al ${q.tasa} % anual. Con interés compuesto gana ${sol(q.D)} más que con interés simple. ¿Cuál es el capital?`,
@@ -590,6 +612,7 @@
     { id: 'dos', valor: 2 * q.D * 10000 / (q.tasa * q.tasa), error: 'ID-LIN', siFuera: v => `Dividir dos veces entre ${f2(q.tasa / 100)} está bien, pero duplicar además el resultado da ${v}: la diferencia aparece una sola vez, en el segundo año, no en cada año.` },
     { id: 'doble', valor: q.D * 100 / (2 * q.tasa), error: 'ID-LIN', siFuera: v => `Dividir entre ${f2(2 * q.tasa / 100)} da ${v}: ese ${2 * q.tasa} % es todo el interés simple, no la diferencia. La diferencia es el interés que ganó el interés del primer año.` },
     { id: 'mitad', valor: q.D * 10000 / (q.tasa * q.tasa) / 2, error: 'ID-BAS', siFuera: v => `Dividir dos veces entre ${f2(q.tasa / 100)} está bien, pero partirlo además en 2 da ${v}: la diferencia nace una sola vez, en el segundo año.` },
+    { id: 'monto', valor: q.C * (1 + q.tasa / 100) * (1 + q.tasa / 100), error: 'ID-CAP', siFuera: v => `Las cuentas del capital están bien, pero multiplicarlo por ${fx((1 + q.tasa / 100) ** 2)} da ${v}: ese es el monto compuesto, no lo que se depositó.` },
   ], sol);
 
   // ---------- Ejemplos resueltos de «Interés compuesto» ----------
@@ -905,6 +928,9 @@
     { id: 'simple', valor: q.C * (1 + q.r / 100 * q.meses / 12), error: 'AR16', siFuera: v => `Usar el ${q.r} % anual por ${tiempo} está bien para el interés simple, y da ${v}. Aquí el interés se capitaliza ${p.cada}: son ${q.n} ${p.pl} al ${f2(q.tp)} %.` },
     { id: 'uno', valor: q.C * q.f, error: 'ID-PER', siFuera: v => `Sacar la tasa de cada ${p.uno}, ${f2(q.tp)} %, está bien, pero aplicarla una sola vez da ${v}. En ${tiempo} hay ${q.n} ${p.pl}.` },
     { id: 'nominal', valor: q.C * Math.pow(1 + q.r / 100, q.n), error: 'ID-NOM', siFuera: v => `Contar ${q.n} periodos está bien, pero aplicar ${q.r} % en cada uno da ${v}: el ${q.r} % es de todo el año. A cada ${p.uno} le toca ${f2(q.tp)} %.` },
+    { id: 'interes', valor: q.M - q.C, error: 'ID-CAP', siFuera: v => `Las cuentas están bien, pero ${v} es solo el interés. Piden todo lo que hay al final.` },
+    { id: 'veces', valor: q.C * Math.pow(q.f, q.n * q.m), error: 'ID-PER', siFuera: v => `Usar ${f2(q.tp)} % por periodo está bien, pero contar ${q.n * q.m} periodos da ${v}: en ${tiempo} hay ${q.n} ${p.pl}.` },
+    { id: 'dos', valor: q.C + q.M, error: 'ID-CAP', siFuera: v => `El saldo final, ${sol(q.M)}, está bien hallado, pero sumarle otra vez el capital da ${v}: el saldo ya lo trae.` },
   ], sol); };
   const TEAS = [[40, 'semestral'], [10, 'semestral'], [30, 'cuatrimestral'], [12, 'semestral'], [24, 'semestral'], [60, 'cuatrimestral']];
   const CTX_T = {
@@ -922,6 +948,9 @@
     { id: 'nominal', valor: q.r, error: 'ID-NOM', siFuera: v => `${v} es la tasa nominal, la que se anuncia. Como el interés se capitaliza ${p.cada}, cada ${p.uno} gana sobre un saldo mayor y el año crece más.` },
     { id: 'periodo', valor: q.tp, error: 'ID-NOM', siFuera: v => `Dividir ${q.r} entre ${q.m} está bien, y da ${v}: esa es la tasa de un ${p.uno}. Piden lo que crece en el año entero: ${q.m} ${p.pl} seguidos.` },
     { id: 'veces', valor: q.r * q.m, error: 'ID-NOM', siFuera: v => `Multiplicar ${q.r} por ${q.m} da ${v}, pero el ${q.r} % ya es de todo el año. A cada ${p.uno} le toca ${f2(q.tp)} %, y eso se aplica ${q.m} veces.` },
+    { id: 'demas', valor: r2((Math.pow(q.f, q.m + 1) - 1) * 100), error: 'ID-PER', siFuera: v => `Multiplicar el factor ${fx(q.f)} por sí mismo está bien, pero ${q.m + 1} veces da ${v}: en un año hay ${q.m} ${p.pl}.` },
+    { id: 'menos', valor: r2((Math.pow(q.f, q.m - 1) - 1) * 100), error: 'ID-PER', siFuera: v => `Multiplicar el factor ${fx(q.f)} por sí mismo está bien, pero ${q.m - 1} ${q.m - 1 === 1 ? 'vez' : 'veces'} da ${v}: en un año hay ${q.m} ${p.pl}.` },
+    { id: 'cada', valor: r2((Math.pow(1 + q.r / 100, q.m) - 1) * 100), error: 'ID-NOM', siFuera: v => `Capitalizar ${q.m} veces está bien, pero con ${q.r} % cada vez da ${v}: el ${q.r} % es de todo el año; a cada ${p.uno} le toca ${f2(q.tp)} %.` },
   ], pct); };
   const CTX_N = {
     a: q => `Un depósito de ${sol(q.C)}, a una tasa nominal anual capitalizable ${PER[q.per].cada}, se convirtió en ${sol(q.M)} en un año. ¿Cuál es la tasa nominal anual?`,
@@ -941,6 +970,8 @@
     { id: 'tea', valor: q.tea, error: 'ID-NOM', siFuera: v => `Ver cuánto creció el depósito está bien: ${v} es la tasa efectiva del año. La nominal es la de un ${p.uno}, ${f2(q.tp)} %, por los ${q.m} ${p.pl} del año.` },
     { id: 'periodo', valor: q.tp, error: 'ID-NOM', siFuera: v => `Hallar el factor de un ${p.uno} está bien, pero ${v} es la tasa de un solo ${p.uno}. La nominal anual junta los ${q.m} ${p.pl}: se multiplica por ${q.m}.` },
     { id: 'mitad', valor: q.tea / q.m, error: 'ID-NOM', siFuera: v => `Repartir lo que creció en el año entre ${q.m} da ${v}, pero los ${p.pl} no ganan lo mismo: cada uno gana sobre un saldo mayor. Se busca el factor que, repetido, da ${fx(q.fa)}.` },
+    { id: 'divide', valor: q.tp / q.m, error: 'ID-NOM', siFuera: v => `Hallar la tasa de un ${p.uno}, ${f2(q.tp)} %, está bien, pero dividirla entre ${q.m} da ${v}: la nominal anual junta los ${q.m} ${p.pl}, se multiplica.` },
+    { id: 'doble', valor: q.tea * q.m, error: 'ID-NOM', siFuera: v => `Ver que el año creció ${pct(q.tea)} está bien, pero multiplicarlo por ${q.m} da ${v}: ese crecimiento ya es de todo el año.` },
   ], pct); };
 
   // ---------- Ejemplos resueltos de «Tasa nominal y tasa efectiva» ----------

@@ -145,7 +145,7 @@
 
   // ---------- Figuras ----------
   const ATOMOS = { N: { estilo: 'lleno', r: 5 }, O: { estilo: 'hueco', r: 4.5 }, Ar: { estilo: 'punto', r: 5 }, Ca: { estilo: 'lleno', r: 6 }, C: { estilo: 'punto', r: 4.5 } };
-  const ESPECIES = { NO2: [['N', 0, -1], ['O', -6, 4], ['O', 6, 4]], N2O4: [['N', -3.5, 0], ['N', 3.5, 0], ['O', -8, -5], ['O', -8, 5], ['O', 8, -5], ['O', 8, 5]], Ar: [['Ar', 0, 0]], CO2: [['C', 0, 0], ['O', -8, 0], ['O', 8, 0]] };
+  const ESPECIES = { NO2: [['N', 0, -1], ['O', -6, 4], ['O', 6, 4]], N2O4: [['N', -3.5, 0], ['N', 3.5, 0], ['O', -8, -5], ['O', -8, 5], ['O', 8, -5], ['O', 8, 5]], Ar: [['Ar', 0, 0]], CO2: [['C', 0, 0], ['O', -8, 0], ['O', 8, 0]], CaCO3: [['Ca', -6, -6], ['Ca', 6, -6], ['Ca', -6, 6], ['Ca', 6, 6]] };
   const lupa = (cajas, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: ATOMOS, especies: ESPECIES, alto: 160, separacion: 30, cajas }, extra), estado: {} });
   const OBJ = (objeto, nombre, extra = {}) => ({ pieza: 'quim-equilibrio', datos: Object.assign({ vista: 'objeto', objeto, nombre }, extra), estado: {} });
   const EJ = d => Kit.piezas.ejes.geometria(d);
@@ -207,7 +207,7 @@
     },
     predice: {
       pregunta: 'El tubo ya lleva una hora con el mismo color. Si pudieras seguir a una sola molécula de N₂O₄, ¿qué le pasaría?',
-      datos: ['El tubo está cerrado y a temperatura fija', 'Las concentraciones ya no cambian'],
+      datos: ['El tubo está cerrado y a temperatura fija', 'Las concentraciones ya no cambian', 'En el dibujo, N₂O₄ tiene seis bolitas y NO₂, tres'],
       voz: 'Piensa en una molécula, no en todo el tubo.',
       opciones: [
         { id: 'c', texto: 'Puede partirse en dos NO₂, mientras en otro lugar dos NO₂ se unen', correcta: true },
@@ -225,8 +225,8 @@
       datos: lupa([tubo(5, 6, 'Minuto 60', '5 N₂O₄ y 6 NO₂'), tubo(5, 6, 'Minuto 61', '5 N₂O₄ y 6 NO₂')], { flechas: true, alt: 'El mismo tubo en dos minutos seguidos: 5 N₂O₄ y 6 NO₂ las dos veces.' }).datos,
       voz: 'Las dos reacciones siguen, con la misma velocidad.',
       pasos: [
-        { estado: {}, texto: 'En cada minuto, algunas N₂O₄ se parten: es la reacción directa. Su velocidad depende de cuánto N₂O₄ hay.', ecuacion: [vd, ` = ${f(MP.KD, 2)} · ${f(EQ0.N2O4, 2)} = `, Ve(`${f(VEQ, 2)} mol/(L·min)`)] },
-        { estado: {}, texto: 'En ese mismo minuto, otras NO₂ se unen de dos en dos: es la reacción inversa. Con las concentraciones del tubo, va igual de rápido.', ecuacion: [vi, ` = 1 · ${f(EQ0.NO2, 2)}² = `, Ve(`${f(VEQ, 2)} mol/(L·min)`)] },
+        { estado: {}, texto: `En cada minuto, algunas N₂O₄ se parten: es la reacción directa. Su velocidad es su constante de velocidad, ${f(MP.KD, 2)} por minuto en este tubo, por la concentración de N₂O₄.`, ecuacion: [vd, ` = ${f(MP.KD, 2)} · ${f(EQ0.N2O4, 2)} = `, Ve(`${f(VEQ, 3)} mol/(L·min)`)] },
+        { estado: {}, texto: `En ese mismo minuto, otras NO₂ se unen de dos en dos: es la reacción inversa. Su constante de velocidad es ${f(MP.KI, 1)}, y va por la concentración de NO₂ al cuadrado: con las del tubo, va igual de rápido.`, ecuacion: [vi, ` = ${f(MP.KI, 1)} · ${f(EQ0.NO2, 2)}² = `, Ve(`${f(VEQ, 3)} mol/(L·min)`)] },
         { estado: {}, texto: 'Lo que se parte se vuelve a formar: por eso las concentraciones no cambian. Eso es el equilibrio químico, y es dinámico porque nada se detiene.', ecuacion: [vd, ' = ', vi] },
         { estado: {}, texto: 'Las concentraciones quedan constantes, pero no iguales: 0,25 de una y 0,30 de la otra. Y se llega a las mismas empezando con N₂O₄ o con NO₂.' },
       ],
@@ -269,10 +269,11 @@
   const recta2 = c => {
     const v = valoresDe(c), igual = juntos(c);
     return { min: 0, max: 3.5, paso: 0.1, cada: 5, decimales: 1, variable: '', filas: 3,
-      elementos: igual ? [{ tipo: 'punto', x: v[0], color: 'f', rotulo: `los tres: ${f(v[0], 2)}`, fila: 2 }] : v.map((x, i) => ({ tipo: 'punto', x, rotulo: `tubo ${i + 1}`, fila: i + 1 })),
+      elementos: igual ? [{ tipo: 'punto', x: v[0], color: 'f', rotulo: `los tres: ${f(v[0], 2)}`, fila: 2 }] : v.map((x, i) => ({ tipo: 'punto', x, rotulo: `${i + 1}`, fila: i + 1 })),
       alt: `Recta con el resultado de la cuenta ${CUENTAS[c].texto} en cada tubo: ${v.map((x, i) => `tubo ${i + 1}, ${f(x, 2)}`).join('; ')}.` };
   };
-  const horno = (n, titulo, rotulo) => ({ titulo, forma: 'caja', particulas: [{ e: 'CO2', n }], rotulo });
+  // El horno por dentro: el gas (CO₂) y la caliza sólida (CaCO₃), dibujada como bloques en el fondo.
+  const horno = (n, titulo, rotulo, bloques = 1) => ({ titulo, forma: 'caja', particulas: [{ e: 'CO2', n }, ...Array.from({ length: bloques }, (_, k) => ({ e: 'CaCO3', n: 1, x: 0.25 + 0.5 * k, y: 0.86 }))], rotulo });
   const constante = {
     id: 'kc-kp',
     titulo: 'La constante Kc',
@@ -289,7 +290,7 @@
     ] },
     ejemplos: ejemplosDe('kc-kp'),
     juega: {
-      consigna: 'Tres tubos en equilibrio a 100 °C, con N₂O₄ ⇌ 2 NO₂. Elige una cuenta: la recta muestra cuánto da en cada tubo.',
+      consigna: 'Tres tubos en equilibrio a 100 °C, con N₂O₄ ⇌ 2 NO₂. Elige una cuenta: en la recta, los puntos 1, 2 y 3 dicen cuánto da en cada tubo.',
       mision: { texto: 'Encuentra la cuenta que da lo mismo en los tres tubos.', logrado: val => juntos(val.c), bien: 'Listo: esa cuenta da lo mismo en los tres tubos.' },
       voz: 'Cambia de cuenta y mira si los puntos se juntan.',
       leyenda: [{ s: cc('NO₂'), t: 'concentración de NO₂, en mol/L' }, { s: cc('N₂O₄'), t: 'concentración de N₂O₄, en mol/L' }],
@@ -300,7 +301,7 @@
     },
     predice: {
       pregunta: 'Un horno cerrado está en equilibrio: CaCO₃(s) ⇌ CaO(s) + CO₂(g). Sin cambiar la temperatura, se añade más CaCO₃ sólido. ¿Qué pasa con la concentración de CO₂?',
-      datos: ['(s): sólido; (g): gas', 'El horno está cerrado y su volumen no cambia', 'Antes de añadir, [CO₂] = 0,04 mol/L'],
+      datos: ['(s): sólido; (g): gas', 'El horno está cerrado y su volumen no cambia', 'Antes de añadir, [CO₂] = 0,04 mol/L', 'En el dibujo, el bloque de cuatro bolitas es CaCO₃ sólido'],
       voz: 'El sólido es un reactivo… ¿cuenta como los gases?',
       opciones: [
         { id: 'c', texto: 'No cambia: sigue en 0,04 mol/L', correcta: true },
@@ -308,8 +309,8 @@
         { id: 'k', texto: 'Sube de 0,04 mol/L: la constante aumenta', error: 'EQ10', siFuera: 'Bien que piensas en la constante. Pero la constante solo cambia con la temperatura, y aquí no cambió.' },
         { id: 'baja', texto: 'Baja de 0,04 mol/L: el sólido quita lugar', error: 'QM-SOLIDO-VOL', siFuera: 'Bien que el sólido ocupa lugar. Pero el volumen para el gas no cambia en este horno, y la concentración del CO₂ tampoco.' },
       ],
-      dibujo: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(0, 'Con más CaCO₃', '[CO₂] = ?')], { flechas: true, alt: 'Dos vistas del gas del horno: antes, con 2 moléculas de CO₂ dibujadas; después de añadir CaCO₃, vacío y con un signo de pregunta.' }),
-      revelar: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(2, 'Con más CaCO₃', '[CO₂] = 0,04 mol/L')], { flechas: true, alt: 'El gas del horno antes y después de añadir CaCO₃: la misma cantidad de CO₂.' }),
+      dibujo: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(0, 'Con más CaCO₃', '[CO₂] = ?', 2)], { flechas: true, alt: 'Dos vistas del horno: antes, un bloque de CaCO₃ sólido y 2 moléculas de CO₂; después de añadir CaCO₃, dos bloques y el gas sin dibujar, con un signo de pregunta.' }),
+      revelar: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(2, 'Con más CaCO₃', '[CO₂] = 0,04 mol/L', 2)], { flechas: true, alt: 'El horno antes y después de añadir CaCO₃: un bloque más de sólido y la misma cantidad de CO₂.' }),
       coincide: 'Coincide: el CO₂ sigue en 0,04 mol/L. Un sólido puro no entra en la cuenta del equilibrio.',
       noCoincide: 'El CO₂ sigue en 0,04 mol/L: un sólido puro tiene siempre la misma concentración y no entra en la cuenta.',
     },
@@ -649,19 +650,24 @@
         { id: 'baja', texto: 'Kc disminuye y el tubo se aclara', error: 'QM-CALOR-INV', siFuera: 'Bien que la temperatura cambia Kc. Pero el calor favorece el sentido que lo absorbe, que aquí es partir el N₂O₄ en NO₂ pardo.' },
         { id: 'q', texto: 'Kc no cambia, pero el tubo se oscurece', error: 'EQ9', siFuera: 'Bien el color. Pero las concentraciones no saltaron: si la mezcla se mueve, es porque Kc pasó a valer otro número.' },
       ],
-      dibujo: { pieza: 'recta', datos: rectaQK(K0, K0, { elementos: [{ tipo: 'punto', x: K0, color: 'f', rotulo: 'Q = Kc = 0,36, a 100 °C', fila: 2 }], alt: 'Recta numérica con Q y Kc juntos en 0,36, a 100 °C.' }), estado: {} },
+      dibujo: { pieza: 'recta', datos: rectaQK(K0, K0, { elementos: [{ tipo: 'punto', x: K0, color: 'f', rotulo: 'Q = Kc = 0,36', fila: 2 }], alt: 'Recta numérica con Q y Kc juntos en 0,36, a 100 °C.' }), estado: {} },
       revelar: { pieza: 'recta', datos: rectaQK(K0, red(K120), { alt: `Recta numérica: a 120 °C, Kc sube a ${f(K120, 2)} y Q sigue en 0,36; la mezcla avanza hacia NO₂.` }), estado: {} },
       coincide: `Coincide: a 120 °C, Kc sube a cerca de ${f(K120, 2)}. Q quedó por debajo y la mezcla forma más NO₂, pardo.`,
       noCoincide: `A 120 °C, Kc sube a cerca de ${f(K120, 2)}. Q quedó por debajo y la mezcla forma más NO₂: el tubo se oscurece.`,
     },
     mira: {
-      datos: rectaQK(K0, red(K120)),
+      // 11 dic (lector en frío): el dibujo sigue a los pasos; primero comprimir (Q salta a 0,72), después calentar (Kc sube).
+      datos: { min: 0, max: 1.5, paso: 0.1, cada: 5, decimales: 1, variable: '', filas: 3,
+        elementos: [{ tipo: 'punto', x: K0, color: 'f', rotulo: 'Kc = 0,36 a 100 °C', fila: 2 },
+          { tipo: 'punto', x: 0.72, rotulo: 'Q = 0,72 al comprimir', fila: 1, desde: 1 }, { tipo: 'salto', a: 0.72, b: K0, fila: 1, desde: 1 },
+          { tipo: 'punto', x: red(K120), color: 'f', rotulo: `Kc ≈ ${f(K120, 2)} a 120 °C`, fila: 3, desde: 2 }, { tipo: 'salto', a: K0, b: red(K120), color: 'f', fila: 3, desde: 2 }],
+        alt: `Recta numérica: Kc = 0,36 a 100 °C; al comprimir, Q salta a 0,72 y vuelve hacia Kc; al calentar a 120 °C, Kc sube a ${f(K120, 2)}.` },
       voz: 'La temperatura mueve Kc; lo demás mueve Q.',
       pasos: [
-        { estado: {}, texto: 'En el juego, al comprimir a 0,5 L las dos concentraciones se duplicaron y Q subió por encima de Kc: la mezcla fue hacia N₂O₄, el lado con menos moles de gas.', ecuacion: ['Q = 0,6² / 0,5 = 0,72 > ', Kc] },
-        { estado: {}, texto: 'Al calentar, las concentraciones no saltan: Q sigue en 0,36. La que cambia es Kc. Como partir el N₂O₄ absorbe calor, Kc sube y la mezcla avanza hacia NO₂.', ecuacion: ['Q = 0,36 < ', Kc, ' ≈ ', Kf(f(K120, 2))] },
-        { estado: {}, texto: 'El calor de reacción ΔH, de Cinética, dice el sentido: si es positivo, la reacción directa absorbe calor y calentar la favorece; si es negativo, calentar favorece la inversa.', ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g):   ΔH = +57 kJ/mol'] },
-        { estado: {}, texto: 'Un catalizador acelera igual la reacción directa y la inversa: no cambia Q ni Kc. Solo hace que el equilibrio llegue antes.' },
+        { estado: { corte: 1 }, texto: 'En el juego, al comprimir a 0,5 L las dos concentraciones se duplicaron y Q subió por encima de Kc: la mezcla fue hacia N₂O₄, el lado con menos moles de gas.', ecuacion: ['Q = 0,6² / 0,5 = 0,72 > ', Kc] },
+        { estado: { corte: 2 }, texto: 'Al calentar, las concentraciones no saltan: Q sigue en 0,36. La que cambia es Kc. Como partir el N₂O₄ absorbe calor, Kc sube y la mezcla avanza hacia NO₂.', ecuacion: ['Q = 0,36 < ', Kc, ' ≈ ', Kf(f(K120, 2))] },
+        { estado: { corte: 2 }, texto: 'El calor de reacción ΔH, de Cinética, dice el sentido: si es positivo, la reacción directa absorbe calor y calentar la favorece; si es negativo, calentar favorece la inversa.', ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g):   ΔH = +57 kJ/mol'] },
+        { estado: { corte: 2 }, texto: 'Un catalizador acelera igual la reacción directa y la inversa: no cambia Q ni Kc. Solo hace que el equilibrio llegue antes.' },
       ],
     },
     regla: {

@@ -47,8 +47,8 @@ test('Predice y misiones, rehechas aparte', () => {
   for (const ini of ['n2o4', 'no2']) { const c = P.en(ini, 16); assert.ok(Math.abs(c.n2o4 - 0.25) < 0.005 && Math.abs(c.no2 - 0.3) < 0.005, `${ini}: ${c.n2o4} y ${c.no2}`); assert.ok(cerca(2 * c.n2o4 + c.no2, 0.8, 1e-6), 'se conserva el nitrógeno'); }
   const m1 = I('equilibrio-dinamico').juega.mision;
   assert.equal(m1.logrado({ ini: 'n2o4', t: 16 }), false); assert.equal(m1.logrado({ ini: 'no2', t: 0 }), false); assert.equal(m1.logrado({ ini: 'no2', t: 15 }), true);
-  // Idea 1, Mira: las dos velocidades valen 0,09.
-  assert.ok(cerca(0.36 * 0.25, 0.09) && cerca(1 * 0.3 ** 2, 0.09) && cerca(P.VEQ, 0.09));
+  // Idea 1, Mira: las dos velocidades valen 0,045 (constantes 0,18 y 0,5; 0,18 / 0,5 = 0,36 = Kc).
+  assert.ok(cerca(0.18 * 0.25, 0.045) && cerca(0.5 * 0.3 ** 2, 0.045) && cerca(P.VEQ, 0.045) && cerca(0.18 / 0.5, 0.36));
   // Idea 2: solo [NO₂]² / [N₂O₄] da lo mismo en los tres tubos, y da 0,36.
   for (const [a, b] of P.TUBOS) assert.ok(cerca(b * b / a, 0.36));
   assert.deepEqual(['simple', 'doble', 'suma', 'cuad'].filter(c => P.juntos(c)), ['cuad']);

@@ -152,7 +152,8 @@
   // ---- Idea 1: equilibrio dinámico ----
   // Tubo cerrado con N₂O₄ ⇌ 2 NO₂ a 100 °C (Kc = 0,36): v directa = KD·[N₂O₄], v inversa = KI·[NO₂]², con KD/KI = Kc.
   // camino({ n2o4, no2 }, t) integra con pasos de 0,01 min (Runge-Kutta 4) y devuelve las dos concentraciones.
-  const KC_HILO = 0.36, KD = 0.36, KI = 1;
+  // 11 dic (lector en frío): KD ya no vale 0,36, que es Kc; así la velocidad directa no repite el número de la constante.
+  const KC_HILO = 0.36, KD = 0.18, KI = 0.5;
   function camino(c0, t) {
     let a = c0.n2o4, b = c0.no2;
     const f = (x, y) => -KD * x + KI * y * y, h = 0.01, N = Math.round(t / h);

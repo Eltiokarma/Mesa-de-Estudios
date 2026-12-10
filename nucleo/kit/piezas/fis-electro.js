@@ -207,8 +207,11 @@
       s += T.linea(x, y0 - 4, x, y1 + 4, { color: 'f', grosor: 1.6, discontinua: true });
       if (q.texto) s += txt(ctx, x, y0 - 10, q.texto, { ancla: 'middle', color: 'f', tam: 12 });
     }
-    if (c.izq) s += txt(ctx, xl - 8, ym + 4, c.izq, { ancla: 'end', color: 'o', tam: 12.5, min: cx - ancho / 2 + 2 });
-    if (c.der) s += txt(ctx, xr + 8, ym + 4, c.der, { color: 'o', tam: 12.5, max: cx + ancho / 2 - 2 });
+    // Con dos casos lado a lado, la carga de la izquierda va arriba y la de la derecha abajo: así la «−» de un caso y la
+    // «+» del otro no quedan juntas en el medio, como si fueran un par (lector en frío, 10 dic).
+    const dos = ancho < 200, yI = dos ? y0 + 12 : ym + 4, yD = dos ? y1 - 2 : ym + 4;
+    if (c.izq) s += txt(ctx, xl - 8, yI, c.izq, { ancla: 'end', color: 'o', tam: 12.5, min: cx - ancho / 2 + 2 });
+    if (c.der) s += txt(ctx, xr + 8, yD, c.der, { color: 'o', tam: 12.5, max: cx + ancho / 2 - 2 });
     if (c.particula) {
       const p = c.particula, x = xl + sep * p.en, y = p.y || ym;
       marca(ctx, x - 6, y - 6, x + 6, y + 6);

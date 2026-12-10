@@ -88,11 +88,11 @@
   }
   // Un caso de «Ahora tú» que no repite un ejemplo, la predicción ni «Así se resuelve» de su idea.
   const firma = x => Kit.plano(x).replace(/\s+/g, ' ').trim();
-  function sinRepetir(caso, sem, idea) {
+  function sinRepetir(caso, sem, idea, sal = 0) {
     const previos = new Set((idea.ejemplos || []).map(e => firma(e.enunciado)).concat([firma(idea.predice.pregunta)]));
     if (idea.resuelve) for (let s = 0; s < 12; s++) previos.add(firma(idea.resuelve.generar(s).enunciado));
     for (let i = 0; i < 300; i++) {
-      const c = caso(azar(sem * 7 + 17 + i * 7919));
+      const c = caso(azar(sem * 7 + 17 + sal + i * 7919));
       if (c && c.opciones.length >= 4 && !previos.has(firma(c.pregunta))) return c;
     }
     throw new Error(`${caso.name}: no salió un caso distinto de los ejemplos`);
@@ -300,7 +300,7 @@
       solucion: [{ texto: 'Con α = 45° y β = 30°:', ecuacion: ['sen 75° = sen 45° cos 30° + cos 45° sen 30°', SEP, 'sen 75° = √2/2 · √3/2 + √2/2 · 1/2 = (√6 + √2)/4'] }],
       respuesta: ['sen 75° = ', dF('(√6 + √2)/4')] },
     { nivel: 1, titulo: 'La fórmula, al revés', enunciado: '¿Cuánto vale sen 20° cos 10° + cos 20° sen 10°?',
-      datos: [D.senS, 'sen 30° = 1/2.'],
+      datos: [D.senS, D.todos],
       solucion: [{ texto: 'Es el lado derecho de la fórmula, con α = 20° y β = 10°. Se lee de derecha a izquierda:', ecuacion: ['sen 20° cos 10° + cos 20° sen 10° = sen(20° + 10°)', SEP, 'sen 30° = 1/2'] }],
       respuesta: [dF('1/2')] },
     { nivel: 1, titulo: '¿Se reparte el seno?', enunciado: 'Un compañero dice que sen(30° + 60°) = sen 30° + sen 60°. Compara los dos lados.',
@@ -582,11 +582,12 @@
         { texto: [neg('B'), ' suma los productos: 24 + 60. ', neg('C'), ' resta al revés: 60 − 24. ', neg('D'), ' usa la forma del seno con el signo cambiado: 32 − 45.'] }],
       respuesta: [neg('A'), ': ', 'E = ', dF('−36')] },
     { nivel: 3, titulo: 'Setenta y cinco menos quince', enunciado: 'Calcula E = sen 75° − sen 15°.',
-      alternativas: ['√3/2', '1/2', '√2/2', '√6/2'],
+      alternativas: ['√3/2', '0', '√2/2', '√6/2'],
       datos: [D.senS, D.senR, D.n3045, '√2 · √3 = √6.'],
-      solucion: [{ texto: '75° = 45° + 30° y 15° = 45° − 30°. Las dos fórmulas tienen los mismos productos, con el signo del medio distinto:', ecuacion: ['sen 75° = (√6 + √2)/4', SEP, 'sen 15° = (√6 − √2)/4'] },
-        { texto: 'Al restar, √6 se va:', ecuacion: ['E = 2√2/4 = √2/2'] },
-        { texto: [neg('A'), ' reparte el seno: sen(75° − 15°) = sen 60°. ', neg('B'), ' se queda con sen 30°, la mitad de esa resta. ', neg('D'), ' suma los dos senos: 2√6/4.'] }],
+      solucion: [{ texto: '75° = 45° + 30° y 15° = 45° − 30°. Las dos fórmulas llevan los mismos productos; solo cambia el signo del medio:', ecuacion: ['sen 45° cos 30° = √2/2 · √3/2 = √6/4', SEP, 'cos 45° sen 30° = √2/2 · 1/2 = √2/4'] },
+        { texto: 'Con esos dos productos:', ecuacion: ['sen 75° = √6/4 + √2/4', SEP, 'sen 15° = √6/4 − √2/4'] },
+        { texto: 'Al restar, √6/4 se va y √2/4 queda dos veces:', ecuacion: ['E = √2/4 + √2/4 = 2√2/4 = √2/2'] },
+        { texto: [neg('A'), ' reparte el seno: sen(75° − 15°) = sen 60°. ', neg('B'), ' resta mal el paréntesis: (√6 + √2)/4 − (√6 − √2)/4 no es (√2 − √2)/4. ', neg('D'), ' suma los dos senos: 2√6/4.'] }],
       respuesta: [neg('C'), ': ', 'E = ', dF('√2/2')] },
     { nivel: 3, titulo: 'Hallar el segundo coseno', enunciado: 'Los ángulos α y β son agudos, cos α = 3/5 y cos(α + β) = −5/13. ¿Cuánto vale cos β?',
       alternativas: ['63/65', '16/65', '56/65', '−33/65', '33/65'],
@@ -608,7 +609,7 @@
     const rayo = k => linM(mx + k * 40 * C(b) - 150 * S(a), my - k * 40 * S(b) - 150 * C(a), mx + k * 40 * C(b), my - k * 40 * S(b), { d: true, w: 2 });
     return { svg: svgM('0 0 340 230', `${linM(20, y0, 320, y0, { w: 2 })}${linM(x0, y0, x1, y1, { c: 'i', w: 7 })}${linM(x1, y1, x1, y0, { w: 3 })}
       ${rayo(-1)}${rayo(0)}${rayo(1)}${linM(mx, my, mx, my - 120, { w: 1.5 })}
-      ${txtM(mx - 22, my - 96, 'α', { c: 'h', a: 'end' })}${txtM(x0 + 50, y0 - 2, 'β', { c: 'h' })}${txtM(210, 40, 'rayos del Sol', { fs: 14, a: 'start' })}${txtM(x1 + 10, y0 - 14, 'panel', { c: 'i', a: 'start' })}`),
+      ${txtM(mx - 22, my - 96, 'α', { c: 'h', a: 'end' })}${txtM(x0 + 50, y0 - 2, 'β', { c: 'h' })}${txtM(60, 22, 'rayos del Sol', { fs: 14, a: 'start' })}${txtM(x1 + 10, y0 - 14, 'panel', { c: 'i', a: 'start' })}`),
       alt: 'Un panel solar inclinado un ángulo β sobre un techo plano; los rayos del Sol llegan formando un ángulo α con la vertical' };
   })();
   const MUNDO2 = {
@@ -717,7 +718,8 @@
     ahoraTu: {
       pieza: 'trig-pos',
       voz: 'Mira primero si es seno o coseno, suma o resta.',
-      generar(sem) { return sinRepetir(ciclo([casoCuatro2, casoReves2, casoCuadrante2], sem), sem, cosenoDiferencia); },
+      // Con su propia sal: con la misma semilla que la idea 1, salían las mismas cuatro razones (lector en frío, 10 dic).
+      generar(sem) { return sinRepetir(ciclo([casoCuatro2, casoReves2, casoCuadrante2], sem), sem, cosenoDiferencia, 3001); },
     },
   };
 
@@ -754,7 +756,7 @@
       solucion: [{ texto: 'En la resta, arriba se restan y abajo va 1 más el producto:', ecuacion: ['2 − 3/4 = 5/4', SEP, '1 + 2 · 3/4 = 5/2', SEP, 'tan(α − β) = 5/4 ÷ 5/2 = 1/2'] }],
       respuesta: ['tan(', AL, ' − ', BE, ') = ', dF('1/2')] },
     { nivel: 1, titulo: 'Setenta y cinco grados', enunciado: 'Calcula tan 75°, escribiendo 75° como 45° + 30°.',
-      datos: [D.tanS, D.tanN, '(3 + √3)/(3 − √3) = 2 + √3, al racionalizar.'],
+      datos: [D.tanS, D.tanN, '(3 − √3)(3 + √3) = 6 y (3 + √3)² = 12 + 6√3.'],
       solucion: [{ texto: 'Con α = 45° y β = 30°:', ecuacion: ['tan 75° = (1 + √3/3)/(1 − √3/3)'] },
         { texto: 'Se multiplica arriba y abajo por 3, y se racionaliza:', ecuacion: ['tan 75° = (3 + √3)/(3 − √3) = 2 + √3'] }],
       respuesta: ['tan 75° = ', dF('2 + √3')] },
@@ -777,7 +779,7 @@
       solucion: [{ texto: 'β es lo que falta para llegar de α a α + β: β = (α + β) − α. Se usa la tangente de esa resta:', ecuacion: ['3 − 1/2 = 5/2', SEP, '1 + 3 · 1/2 = 5/2', SEP, 'tan β = 5/2 ÷ 5/2 = 1'] }],
       respuesta: ['tan ', BE, ' = ', dF('1')] },
     { nivel: 2, titulo: 'Desde el seno', enunciado: 'El ángulo α es agudo, con sen α = 3/5, y tan β = 1/7. ¿Cuánto vale tan(α + β)?',
-      datos: [D.tanS, 'Un triángulo rectángulo de catetos 3 y 4 tiene hipotenusa 5.', D.cateto],
+      datos: [D.tanS, 'Un triángulo rectángulo de catetos 3 y 4 tiene hipotenusa 5.', 'En un triángulo rectángulo, el seno de un ángulo es su cateto opuesto entre la hipotenusa.', D.cateto],
       solucion: [{ texto: 'En el triángulo 3, 4 y 5, el cateto opuesto a α mide 3 y el adyacente, 4:', ecuacion: ['tan α = 3/4'] },
         { texto: 'Después, la fórmula:', ecuacion: ['3/4 + 1/7 = 25/28', SEP, '1 − 3/4 · 1/7 = 25/28', SEP, 'tan(α + β) = 1'] }],
       respuesta: ['tan(', AL, ' + ', BE, ') = ', dF('1')] },
@@ -827,12 +829,25 @@
         { texto: [neg('A'), ' resta las tangentes y olvida el denominador. ', neg('B'), ' divide al revés. ', neg('C'), ' divide el letrero entre la altura total: 6/10. ', neg('D'), ' suma las tangentes: 2 + 4/5.'] }],
       respuesta: [neg('E'), ': tan ', TH, ' = ', dF('6/13')] },
   ];
+  // El mural visto desde abajo: las dos visuales, sus ángulos α y β con la horizontal y θ entre ellas (lector en frío,
+  // 10 dic: sin dibujo, θ no se ligaba con α − β). No está a escala.
+  const FIG_M3 = (() => {
+    const ex = 40, ey = 200, wx = 290, yb = 150, yt = 40, d = wx - ex, ab = Math.atan2(ey - yb, d), at = Math.atan2(ey - yt, d);
+    const arcoM = (r, a1, a2, c) => `<path d="M${r1(ex + r * Math.cos(a1))} ${r1(ey - r * Math.sin(a1))}A${r} ${r} 0 0 0 ${r1(ex + r * Math.cos(a2))} ${r1(ey - r * Math.sin(a2))}" fill="none" style="stroke:var(--c-${c})" stroke-width="3"/>`;
+    const txtA = (r, ang, t) => txtM(ex + r * Math.cos(ang), ey - r * Math.sin(ang) + 5, t, { c: 'h' });
+    return { svg: svgM('0 0 340 240', `${linM(wx, 10, wx, 230, { w: 4 })}${linM(wx - 2, yt, wx - 2, yb, { w: 9 })}${linM(ex, ey, wx, ey, { d: true, w: 1.5 })}
+      ${linM(ex, ey, wx, yt, { w: 2 })}${linM(ex, ey, wx, yb, { w: 2 })}<circle cx="${ex}" cy="${ey}" r="6" style="fill:currentColor"/>
+      ${arcoM(150, 0, ab, 'h')}${arcoM(95, 0, at, 'h')}${arcoM(205, ab, at, 'h')}
+      ${txtA(170, ab / 2, 'β')}${txtA(112, at - 0.04, 'α')}${txtA(225, (ab + at) / 2, 'θ')}${txtM(wx - 12, (yt + yb) / 2, 'mural', { a: 'end', fs: 14 })}${txtM(ex, ey + 26, 'ojos', { fs: 14 })}`),
+      alt: 'El mural en la pared, visto desde abajo: la visual a su borde de arriba sube un ángulo α y la de su borde de abajo, un ángulo β; el mural se ve con el ángulo θ que queda entre las dos. No está a escala' };
+  })();
   const MUNDO3 = {
     hecho: 'Un cuadro alto se ve más chico desde muy cerca',
+    figura: FIG_M3,
     parrafos: [
       'En 1471, el astrónomo Regiomontano preguntó desde qué distancia se ve más grande una vara colgada en lo alto. La pregunta vale para un mural, una pantalla o un arco de fútbol visto desde la banda: muy lejos se ve chico, y pegado a la pared, también.',
-      ['El ángulo θ con que se ve el cuadro es una resta: el ángulo de la visual a su borde de arriba menos el de la visual a su borde de abajo. Su tangente sale de esta fórmula:',
-        { linea: ['tan(', AL, ' − ', BE, ') = (', dO('tan '), AL, ' − ', dO('tan '), BE, ') / (1 + ', dO('tan '), AL, ' ', dO('tan '), BE, ')'] },
+      ['La visual al borde de arriba sube un ángulo α y la del borde de abajo, un ángulo β. El cuadro se ve con el ángulo que queda entre las dos, θ = α − β, y su tangente sale de la fórmula de la resta:',
+        { linea: ['tan ', TH, ' = ', { frac: [[dO('tan '), AL, ' − ', dO('tan '), BE], ['1 + ', dO('tan '), AL, ' ', dO('tan '), BE]] }] },
         'Al acercarse, las dos tangentes crecen, pero su producto, que está en el denominador, crece más rápido que su resta.'],
     ],
     pregunta: {
@@ -1029,10 +1044,10 @@
       datos: [D.tres180, D4.tri],
       solucion: [{ texto: 'En todo triángulo sin ángulo recto, la suma de las tres tangentes vale lo mismo que su producto.' }],
       respuesta: ['La suma vale ', dF('6')] },
-    { nivel: 1, titulo: 'Tres ángulos que suman 90°', enunciado: 'Si A + B + C = 90°, tan A = 1/2 y tan B = 1/3, ¿cuánto vale tan C?',
+    { nivel: 1, titulo: 'Tres ángulos que suman 90°', enunciado: 'Si A + B + C = 90°, tan A = 1/3 y tan B = 1/4, ¿cuánto vale tan C?',
       datos: [D.tres90],
-      solucion: [{ texto: 'Los productos de a dos suman 1. Con t = tan C:', ecuacion: ['1/2 · 1/3 + 1/3 · t + t · 1/2 = 1', SEP, '1/6 + 5t/6 = 1', SEP, 't = 1'] }],
-      respuesta: ['tan ', dH('C'), ' = ', dF('1')] },
+      solucion: [{ texto: 'Los productos de a dos suman 1. Con t = tan C:', ecuacion: ['1/3 · 1/4 + 1/4 · t + t · 1/3 = 1', SEP, '1/12 + 7t/12 = 1', SEP, 't = 11/7'] }],
+      respuesta: ['tan ', dH('C'), ' = ', dF('11/7')] },
     { nivel: 1, titulo: 'El triángulo equilátero', enunciado: 'En un triángulo equilátero, cada ángulo mide 60°. Comprueba que la suma de sus tres tangentes es igual a su producto.',
       datos: ['tan 60° = √3.', '√3 · √3 = 3.'],
       solucion: [{ texto: 'La suma y el producto:', ecuacion: ['√3 + √3 + √3 = 3√3', SEP, '√3 · √3 · √3 = 3√3'] }],
@@ -1042,9 +1057,9 @@
       solucion: [{ texto: 'Se puede sumar directamente:', ecuacion: ['1 + √3 + 2 + √3 = 3 + 2√3'] },
         { texto: 'El producto da lo mismo: √3 · (2 + √3) = 2√3 + 3.' }],
       respuesta: ['La suma vale ', dF('3 + 2√3')] },
-    { nivel: 2, titulo: '¿Cuánto mide el tercero?', enunciado: 'En un triángulo ABC, tan A = 3 y tan B = 2. ¿Cuánto mide el ángulo C?',
+    { nivel: 2, titulo: '¿Cuánto mide el tercero?', enunciado: 'En un triángulo ABC, tan A = 5/2 y tan B = 7/3. ¿Cuánto mide el ángulo C?',
       datos: [D.tres180, D.tanN],
-      solucion: [{ texto: 'Primero su tangente, con t = tan C:', ecuacion: ['3 + 2 + t = 6t', SEP, '5 = 5t', SEP, 't = 1'] },
+      solucion: [{ texto: 'Primero su tangente, con t = tan C:', ecuacion: ['5/2 + 7/3 + t = 35t/6', SEP, '29/6 = 29t/6', SEP, 't = 1'] },
         { texto: 'En un triángulo, el único ángulo con tangente 1 es 45°.' }],
       respuesta: [dH('C'), ' = ', dF('45°')] },
     { nivel: 2, titulo: 'Un ángulo obtuso', enunciado: 'En un triángulo ABC, tan A = 1/2 y tan B = 1/3. ¿Cuánto vale tan C?',
@@ -1052,11 +1067,11 @@
       solucion: [{ texto: 'Con t = tan C:', ecuacion: ['1/2 + 1/3 + t = t/6', SEP, '5/6 = −5t/6', SEP, 't = −1'] },
         { texto: 'La tangente negativa dice que C es obtuso: mide 135°. A y B, juntos, suman solo 45°.' }],
       respuesta: ['tan ', dH('C'), ' = ', dF('−1')] },
-    { nivel: 2, titulo: 'Con suma de 90°', enunciado: 'Si A + B + C = 90°, tan A = 1/4 y tan B = 3/5, ¿cuánto vale tan C?',
+    { nivel: 2, titulo: 'Con suma de 90°', enunciado: 'Si A + B + C = 90°, tan A = 1/4 y tan B = 2/5, ¿cuánto vale tan C?',
       datos: [D.tres90],
-      solucion: [{ texto: 'Con t = tan C, los productos de a dos suman 1:', ecuacion: ['1/4 · 3/5 + 3t/5 + t/4 = 1', SEP, '3/20 + 17t/20 = 1', SEP, 't = 1'] },
-        { texto: 'Entonces C mide 45°, y A + B, los otros 45°.' }],
-      respuesta: ['tan ', dH('C'), ' = ', dF('1')] },
+      solucion: [{ texto: 'Con t = tan C, los productos de a dos suman 1:', ecuacion: ['1/4 · 2/5 + 2t/5 + t/4 = 1', SEP, '1/10 + 13t/20 = 1', SEP, 't = 18/13'] },
+        { texto: 'Sale positiva y mayor que 1: C es agudo y mide más de 45°.' }],
+      respuesta: ['tan ', dH('C'), ' = ', dF('18/13')] },
     { nivel: 2, titulo: 'Por la tangente de la suma', enunciado: 'En un triángulo ABC, tan A = 2 y tan B = 5. Halla tan C con la tangente de A + B.',
       datos: [D.tanS, 'A + B = 180° − C, y tan(180° − C) = −tan C.'],
       solucion: [{ texto: 'La tangente de A + B:', ecuacion: ['tan(A + B) = (2 + 5)/(1 − 2 · 5) = −7/9'] },
@@ -1086,12 +1101,12 @@
       solucion: [{ texto: 'Con t = tan C:', ecuacion: ['1/2 · 1/5 + t/5 + t/2 = 1', SEP, '1/10 + 7t/10 = 1', SEP, 't = 9/7'] },
         { texto: [neg('A'), ' suma las dos tangentes. ', neg('B'), ' la invierte. ', neg('C'), ' usa la regla de 180° y le quita el signo: 7/10 ÷ 9/10. ', neg('D'), ' resta las tangentes: 1/2 − 1/5.'] }],
       respuesta: [neg('E'), ': tan ', dH('C'), ' = ', dF('9/7')] },
-    { nivel: 3, titulo: 'Del ángulo a su seno', enunciado: 'En un triángulo ABC, tan A = 2 y tan B = 3. ¿Cuánto vale sen C?',
-      alternativas: ['1/2', '√2/2', '√3/2', '1'],
-      datos: [D.tres180, 'sen 30° = 1/2, sen 45° = √2/2 y sen 60° = √3/2.', D.tanN],
-      solucion: [{ texto: 'Con t = tan C:', ecuacion: ['2 + 3 + t = 6t', SEP, 't = 1'] },
-        { texto: 'El ángulo de un triángulo con tangente 1 mide 45°, y sen 45° = √2/2.' },
-        { texto: [neg('A'), ' y ', neg('C'), ' toman C como 30° o 60°. ', neg('D'), ' responde la tangente, no el seno.'] }],
+    { nivel: 3, titulo: 'Del ángulo a su seno', enunciado: 'En un triángulo ABC, tan A = 1/5 y tan B = 2/3. ¿Cuánto vale sen C?',
+      alternativas: ['−1', '√2/2', '−√2/2', '1/2'],
+      datos: [D.tres180, 'tan 45° = 1 y tan 135° = −1.', 'sen 45° = √2/2 y sen 135° = sen 45°.'],
+      solucion: [{ texto: 'Con t = tan C:', ecuacion: ['1/5 + 2/3 + t = 2t/15', SEP, '13/15 = −13t/15', SEP, 't = −1'] },
+        { texto: 'La tangente es negativa: C es obtuso y mide 135°. Su seno es positivo, como el de todo ángulo de un triángulo: sen 135° = √2/2.' },
+        { texto: [neg('A'), ' responde la tangente, no el seno. ', neg('C'), ' le copia a la tangente el signo menos. ', neg('D'), ' toma C como 30°.'] }],
       respuesta: [neg('B'), ': sen ', dH('C'), ' = ', dF('√2/2')] },
     { nivel: 3, titulo: 'La suma completa', enunciado: 'En un triángulo ABC, tan A = 4 y tan B = 1. Calcula E = tan A + tan B + tan C.',
       alternativas: ['5/3', '5', '4', '20/3'],
@@ -1292,7 +1307,7 @@
       alt: o.alt || `Un ropero de ${fx(a, 1)} m por ${fx(b, 1)} m inclinado ${fx(x, 0)}° sobre su esquina O: su esquina más alta, P, está a ${fx(P[1])} m del piso` };
   }
   const lectura5 = x => ['altura de P ≈ ', dO(fx(2 * S(x))), ' + ', dI(fx(1.5 * C(x))), ` ≈ ${fx(2 * S(x) + 1.5 * C(x))} m`];
-  const MIRA5 = ropero(30, { aportes: true, diagonal: true, alt: 'El ropero inclinado 30°: la altura de P es el aporte del largo, a sen x, más el del fondo, b cos x; la diagonal OP mide R y forma el ángulo φ con el largo' });
+  const MIRA5 = ropero(30, { aportes: true, diagonal: true, alt: 'El ropero inclinado 30°: la altura de P es el aporte del largo, a sen x, más el del ancho, b cos x; la diagonal OP mide R y forma el ángulo φ con el largo' });
   const D5 = { diag: 'La diagonal de un rectángulo de lados a y b mide √(a² + b²).' };
   const EJEMPLOS_5 = [
     { nivel: 1, titulo: 'El valor de R', enunciado: 'Se escribe 3 sen x + 4 cos x como R sen(x + φ). ¿Cuánto vale R?',
@@ -1312,7 +1327,7 @@
       solucion: [{ texto: 'Los dos coeficientes valen 1:', ecuacion: ['R = √(1² + 1²) = √2'] },
         { texto: 'El mayor valor es √2, cerca de 1,41: menos que 1 + 1, porque el seno y el coseno no valen 1 en el mismo ángulo.' }],
       respuesta: ['El mayor valor es ', dF('√2')] },
-    { nivel: 1, titulo: 'La diagonal del ropero', enunciado: 'Un ropero de 2,4 m de alto y 1 m de fondo está echado. Al pararlo girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?',
+    { nivel: 1, titulo: 'La diagonal del ropero', enunciado: 'Un ropero de 2,4 m de alto y 1 m de ancho está echado de costado. Al pararlo girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?',
       datos: [D5.diag, '2,4² = 5,76 y √6,76 = 2,6.'],
       figura: figT(ropero(25, { a: 2.4, b: 1, alt: 'Un ropero de 2,4 m por 1 m a medio parar, inclinado sobre su esquina O; P es su esquina más alta' })),
       solucion: [{ texto: 'La esquina sube hasta que la diagonal queda vertical. La diagonal mide:', ecuacion: ['R = √(2,4² + 1²) = √6,76 = 2,6 m'] }],
@@ -1364,7 +1379,7 @@
       respuesta: [neg('A'), ': k = ', dF('6')] },
     { nivel: 3, titulo: 'El techo que hace falta', enunciado: 'Un ropero de 2,4 m de alto y 0,7 m de fondo se arma echado. ¿Qué altura mínima debe tener el techo para pararlo girándolo sobre una esquina?',
       alternativas: ['2,4 m', '3,1 m', '1,7 m', '6,25 m', '2,5 m'],
-      datos: [D5.diag, '2,4² = 5,76, 0,7² = 0,49 y √6,25 = 2,5.'],
+      datos: [D5.diag],
       solucion: [{ texto: 'Mientras gira, su esquina más alta sube hasta la diagonal:', ecuacion: ['R = √(5,76 + 0,49) = √6,25 = 2,5 m'] },
         { texto: [neg('A'), ' mira solo el ropero ya parado. ', neg('B'), ' suma los dos lados y ', neg('C'), ' los resta. ', neg('D'), ' olvida sacar la raíz.'] }],
       respuesta: [neg('E'), ': ', dF('2,5 m')] },
@@ -1428,15 +1443,16 @@
       solucion: { texto: `La parte con seno y coseno va de −${r} a ${r}; el número suelto se ${c < 0 ? 'resta' : 'suma'} después.`, ecuacion: [`${numS(g * r)} ${c < 0 ? '−' : '+'} ${Math.abs(c)} = `, dF(numS(ok))] },
     };
   }
-  const ROP = [[2.4, 1, 2.6], [2.4, 0.7, 2.5], [2.1, 2, 2.9], [1.5, 0.8, 1.7], [2, 1.5, 2.5], [1.2, 0.5, 1.3], [1.6, 1.2, 2], [1.8, 2.4, 3]];
-  const COSAS = ['Un ropero', 'Una refrigeradora', 'Un estante', 'Una vitrina'];
+  // Cada medida con un objeto que la tiene de verdad (auditoría, 10 dic: salían refrigeradoras de 2,4 m de fondo).
+  const ROP = [[2.4, 1, 2.6, 'Un ropero'], [2.4, 0.7, 2.5, 'Un estante'], [2.1, 2, 2.9, 'Un ropero'], [1.5, 0.8, 1.7, 'Una refrigeradora'], [2, 1.5, 2.5, 'Un ropero'],
+    [1.2, 0.5, 1.3, 'Un estante'], [1.6, 1.2, 2, 'Una vitrina'], [1.8, 2.4, 3, 'Una vitrina']];
   function casoRopero(rr) {
-    const [a, b, r] = rr.uno(ROP), cosa = rr.uno(COSAS), m = v => `${fx(v, v * 10 % 1 ? 2 : 1)} m`;
+    const [a, b, r, cosa] = rr.uno(ROP), m = v => `${fx(v, v * 10 % 1 ? 2 : 1)} m`, f = cosa.startsWith('Una');
     return {
-      pregunta: [`${cosa} de ${m(a)} de alto y ${m(b)} de fondo está ${cosa.startsWith('Una') ? 'echada' : 'echado'}. Al ${cosa.startsWith('Una') ? 'pararla' : 'pararlo'} girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?`],
-      datos: [D5.diag, `${fx(a, 1)}² = ${fx(a * a)}, ${fx(b, 1)}² = ${fx(b * b)} y √${fx(r * r)} = ${fx(r, 1)}.`],
+      pregunta: [`${cosa} de ${m(a)} de alto y ${m(b)} de ancho está ${f ? 'echada' : 'echado'} de costado. Al ${f ? 'pararla' : 'pararlo'} girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?`],
+      datos: [D5.diag, `${fx(a, 1)}² = ${fx(a * a)} y ${fx(b, 1)}² = ${fx(b * b)}.`],
       opciones: opcionesAC(m(r), [
-        { id: 'suma', texto: m(a + b), error: 'COMP-SUMA-AB', siFuera: 'Sumaste el alto y el fondo. Los dos no aportan todo a la vez: la esquina llega hasta la diagonal.' },
+        { id: 'suma', texto: m(a + b), error: 'COMP-SUMA-AB', siFuera: 'Sumaste el alto y el ancho. Los dos no aportan todo a la vez: la esquina llega hasta la diagonal.' },
         { id: 'alto', texto: m(Math.max(a, b)), error: 'COMP-EXTREMOS', siFuera: 'Ese es el lado más largo. A medio giro la esquina sube más que eso: hasta la diagonal.' },
         { id: 'raiz', texto: m(a * a + b * b), error: 'COMP-SIN-RAIZ', siFuera: 'Sumaste los cuadrados de los dos lados, y está bien. Falta sacar la raíz cuadrada.' },
         { id: 'resta', texto: m(Math.abs(a - b)), error: 'COMP-SUMA-AB', siFuera: 'Restaste los dos lados. La diagonal sale de la suma de sus cuadrados.' },
@@ -1470,26 +1486,26 @@
     actividad: 'Parar un ropero echado y seguir la altura de su esquina.',
     lee: {
       tarjetas: [
-        { titulo: 'El ropero echado', texto: 'Un ropero de 2 m de largo y 1,5 m de fondo está echado en el piso. Para pararlo, se gira sobre su esquina O. Mientras gira, su esquina más alta es P.',
+        { titulo: 'El ropero echado', texto: 'Un ropero de 2 m de largo y 1,5 m de ancho está echado de costado en el piso. Para pararlo, se gira sobre su esquina O. Mientras gira, su esquina más alta es P.',
           pieza: 'trig-pos', dibujo: { datos: ropero(20), estado: {} } },
-        { titulo: 'Dos aportes', texto: ['Cuando el ropero está inclinado un ángulo ', X, ', la altura de P tiene dos partes. El largo, a, sube a sen x. El fondo, b, que es perpendicular al largo, sube b cos x.'], ecuacion: ['altura de P = ', dO('a sen '), X, ' + ', dI('b cos '), X] },
+        { titulo: 'Dos aportes', texto: ['Cuando el ropero está inclinado un ángulo ', X, ', la altura de P tiene dos partes. El largo, a, sube a sen x. El ancho, b, que es perpendicular al largo, sube b cos x.'], ecuacion: ['altura de P = ', dO('a sen '), X, ' + ', dI('b cos '), X] },
         { titulo: 'Qué mirar al jugar', texto: 'Inclina el ropero poco a poco y sigue los dos aportes. Uno crece y el otro se achica.' },
       ],
     },
     ejemplos: EJEMPLOS_5,
     juega: {
-      consigna: 'El ropero mide a = 2 m de largo y b = 1,5 m de fondo. Inclínalo sobre su esquina O y mira la altura de P.',
+      consigna: 'El ropero mide a = 2 m de largo y b = 1,5 m de ancho. Inclínalo sobre su esquina O y mira la altura de P.',
       mision: {
         texto: 'Inclina el ropero hasta que su largo aporte 1 m de altura.',
         logrado: val => val.x === 30,
-        bien: 'Con 30°, el largo aporta 1 m y el fondo, otros 1,30 m.',
+        bien: 'Con 30°, el largo aporta 1 m y el ancho, otros 1,30 m.',
       },
       voz: '¿Los dos aportes crecen a la vez?',
       leyenda: [
         { s: X, t: 'la inclinación del ropero' },
         { s: 'P', t: 'la esquina más alta' },
         { s: dO('a sen x'), t: 'lo que sube el largo' },
-        { s: dI('b cos x'), t: 'lo que sube el fondo' },
+        { s: dI('b cos x'), t: 'lo que sube el ancho' },
       ],
       controles: [{ id: 'x', etiqueta: 'inclinación x', color: 'c-h', min: 0, max: 30, paso: 5, inicio: 10, unidad: '°', decimales: 0 }],
       dibujo: val => ({ datos: ropero(val.x, { aportes: true }), estado: {} }),
@@ -1498,12 +1514,12 @@
     },
     predice: {
       pregunta: 'El ropero, de 2 m por 1,5 m, está echado en una habitación con el techo a 2,4 m. ¿Se puede parar girándolo sobre su esquina?',
-      datos: ['El techo está a 2,4 m del piso.', '√6,25 = 2,5.'],
+      datos: ['El techo está a 2,4 m del piso.', 'El ropero es rígido: sus lados no cambian al girar.'],
       voz: 'Piensa en todo el giro, no solo en el final.',
       opciones: [
         { id: 'c', texto: 'No: en el giro, su esquina llega a 2,5 m', correcta: true },
         { id: 'alto', texto: 'Sí: su esquina nunca pasa de 2 m', error: 'COMP-EXTREMOS', siFuera: 'Parado mide 2 m, y cabe. Pero a medio giro los dos lados aportan altura a la vez, y la esquina sube más que eso.' },
-        { id: 'suma', texto: 'No: en el giro, su esquina llega a 3,5 m', error: 'COMP-SUMA-AB', siFuera: 'No pasa, es cierto. Pero sumar los dos lados da 3,5 m, y el largo y el fondo nunca están los dos verticales a la vez.' },
+        { id: 'suma', texto: 'No: en el giro, su esquina llega a 3,5 m', error: 'COMP-SUMA-AB', siFuera: 'No pasa, es cierto. Pero sumar los dos lados da 3,5 m, y el largo y el ancho nunca están los dos verticales a la vez.' },
       ],
       dibujo: { datos: ropero(0, { techo: 2.4, alt: 'El ropero de 2 m por 1,5 m echado en el piso; el techo está a 2,4 m' }), estado: {} },
       revelar: { datos: ropero(53.13, { techo: 2.4, diagonal: true, ladoP: 'no', alt: 'A medio giro, la diagonal del ropero queda vertical y su esquina P llega a 2,5 m: pasa del techo, que está a 2,4 m' }), estado: {} },
@@ -1515,7 +1531,7 @@
       datos: MIRA5,
       voz: 'Los dos aportes son, juntos, la altura de una sola diagonal.',
       pasos: [
-        { estado: {}, texto: 'La altura de P son dos aportes: lo que sube el largo y lo que sube el fondo.', ecuacion: ['altura de P = ', dO('2 sen '), X, ' + ', dI('1,5 cos '), X] },
+        { estado: {}, texto: 'La altura de P son dos aportes: lo que sube el largo y lo que sube el ancho.', ecuacion: ['altura de P = ', dO('2 sen '), X, ' + ', dI('1,5 cos '), X] },
         { estado: {}, texto: 'La diagonal OP no cambia mientras el ropero gira. Mide R, por Pitágoras, y forma con el largo un ángulo fijo, φ.', ecuacion: [dF('R'), ' = √(2² + 1,5²) = √6,25 = 2,5', SEP, 'cos ', FI, ' = 2/2,5 = 0,8', SEP, 'sen ', FI, ' = 1,5/2,5 = 0,6'] },
         { estado: {}, texto: 'La diagonal está girada x + φ sobre el piso. La altura de su punta, P, es R por el seno de ese ángulo.', ecuacion: ['altura de P = ', dF('R'), ' sen(', X, ' + ', FI, ')'] },
         { estado: {}, texto: 'Es el seno de la suma, leído al revés: se saca R como factor común y aparecen cos φ y sen φ.', ecuacion: ['2 sen x + 1,5 cos x', SEP, '= 2,5 (0,8 sen x + 0,6 cos x)', SEP, '= 2,5 (sen x cos φ + cos x sen φ)', SEP, '= 2,5 sen(x + φ)'] },
@@ -1541,7 +1557,7 @@
   // ---------- Glosario (de 2 a 4 términos con `simple` por idea, cada uno con tres ejemplos) ----------
   const LETRAS = {
     'α': 'el primer giro', 'β': 'el segundo giro', 'θ': 'un ángulo que se pide', A: 'un ángulo de un triángulo', B: 'otro ángulo del triángulo', C: 'el tercer ángulo del triángulo',
-    x: 'el ángulo que cambia: la inclinación', a: 'el coeficiente del seno: el largo del ropero', b: 'el coeficiente del coseno: el fondo del ropero', R: 'el mayor valor de a sen x + b cos x: la diagonal', 'φ': 'el ángulo auxiliar',
+    x: 'el ángulo que cambia: la inclinación', a: 'el coeficiente del seno: el largo del ropero', b: 'el coeficiente del coseno: el ancho del ropero', R: 'el mayor valor de a sen x + b cos x: la diagonal', 'φ': 'el ángulo auxiliar',
     P: 'la canastilla o la esquina más alta', Q: 'el pie de la perpendicular', O: 'el centro o la esquina de apoyo', T: 'la mancha de luz en la pared', E: 'la expresión que se calcula', d: 'una distancia por el suelo', h: 'una altura',
     t: 'la tangente que se busca', k: 'un coeficiente que se busca',
   };
@@ -1631,8 +1647,8 @@
       lectura: v => lectura5(v.x),
       invitaciones: [
         { texto: 'Busca la inclinación donde P queda más alta.', logrado: v => v.x === 55, bien: 'Cerca de 53° la diagonal queda vertical: P llega a unos 2,5 m.' },
-        { texto: 'Deja el ropero parado.', logrado: v => v.x === 90, bien: 'Parado, P está a 2 m: el fondo ya no aporta altura.' },
-        { texto: 'Haz que el largo aporte más altura que el fondo.', logrado: v => 2 * S(v.x) > 1.5 * C(v.x), bien: 'Pasados los 37°, el largo aporta más que el fondo.' },
+        { texto: 'Deja el ropero parado.', logrado: v => v.x === 90, bien: 'Parado, P está a 2 m: el ancho ya no aporta altura.' },
+        { texto: 'Haz que el largo aporte más altura que el ancho.', logrado: v => 2 * S(v.x) > 1.5 * C(v.x), bien: 'Pasados los 37°, el largo aporta más que el ancho.' },
       ] },
   ];
 
