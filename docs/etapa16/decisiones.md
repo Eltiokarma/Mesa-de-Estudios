@@ -1,6 +1,104 @@
 # Etapa 16: decisiones y estado
 
-**Estado al 10 dic 2026: A MEDIAS (WIP en la rama `claude/etapa-16`). Nada de esta etapa está en `main`.**
+**Estado actual (10 dic 2026, noche): cerrada.** Las ocho unidades pasaron auditor y lector en frío, tienen `calidad: 2`
+y se integraron a `main` en dos lotes (sección «Segundo tramo»). Lo que sigue a esa sección es el registro del trabajo a
+medias de antes.
+
+## Segundo tramo (10 dic, tarde y noche): cerrada e integrada
+
+Una sesión nueva retomó la etapa. Por unidad trabajaron tres agentes distintos:
+1. Un constructor terminó el «Falta» de su fila.
+2. Un auditor la revisó, sin haberla escrito (`rutinas/auditoria/<unidad>.md`).
+3. Un lector en frío miró solo las capturas (`rutinas/frio/<unidad>.md`), y el auditor corrigió lo que señaló
+   («Correcciones de la ronda 1»).
+
+Las ocho cerraron con «Listo para integrar: sí», 0 problemas del validador con `calidad: 2` y la regla del papel sin
+fallas. Antes de cada auditor, la sesión rehízo las predicciones de cada unidad.
+
+**Integración.** Se hizo en un worktree desde `origin/main`, en dos lotes:
+- **Lote 1:** Mezclas, Extrapolación, Tablas y gráficos, Circuitos y Números complejos. Entró a `main` en 879cf61, con
+  merge de la etapa 15, que había subido antes, y con VERSION v324. Suite entera: 15 697 en verde.
+- **Lote 2:** Ácidos y bases, Rectas y planos y Ángulo doble, con VERSION v325.
+
+En el merge, los JSON de pruebas se juntaron por estructura: los errores y la reserva de las dos etapas. Los bloques de
+`avance` y `verificar` se volvieron a insertar con `herramientas/integracion/`, porque la unión de texto cortaba los
+cierres. Se invirtió una prueba que exigía la falta de la marca (`geometria-del-espacio.test.js`).
+
+Lo grave o medio que salió y se corrigió, una línea por unidad:
+- **Álgebra (Números complejos):**
+  - «En el mundo» decía que la corriente de 60 Hz «cambia de sentido 60 veces por segundo».
+  - El Lee de las ideas 3 y 6 resolvía la misión.
+  - Los Datos de dos ejemplos traían el paso.
+  - z̄ cambiaba de color entre momentos.
+  - El juego de la idea 4 tenía los rótulos encimados.
+- **Aritmética (Mezclas):**
+  - El juego de la idea 3 adelantaba la Predice; ahora es quinua de S/ 9 y S/ 15, meta S/ 13.
+  - Las jarras no mostraban los litros.
+  - Había concordancia mal en lo generado y «S/» suelto al final del renglón.
+  - El lector no reconocía el bidón (parecía maleta) ni los metales (todos del mismo gris); se redibujaron.
+- **Física (Circuitos):**
+  - Letras sin presentar (J, A de área, ρ, α).
+  - Distractores cuyo valor no salía de su error.
+  - Datos que regalaban el paso.
+  - Dos pilas de linterna que marcaban 12 V; ahora es una batería de bloque.
+- **Geometría (Rectas y planos):**
+  - El ejemplo 3.14 tenía dos respuestas.
+  - Una regla del diedro era falsa en general.
+  - El juego de la idea 2 adelantaba la Predice.
+  - Las figuras del triedro y del diedro dejaban medir la respuesta.
+  - Rectas cruzadas repetía el mismo problema tres veces.
+  - «Cruzar» se usaba por «cortar».
+- **Química (Ácidos y bases):**
+  - Seis «[object Object]» en tres reglas. El validador no los vio; ahora los busca una prueba propia.
+  - Partículas encimadas en las lupas.
+  - Los Datos de la Predice 5 traían los moles.
+  - La Predice 2 era demasiado justa; ahora es acético de 0,5 mol/L.
+  - Un solo naranja para seis variables.
+- **RM (Tablas, gráficos y suficiencia):**
+  - La correcta era la menor en el 91 % de los casos de «Ahora tú» y de la práctica; ahora lo es como máximo en el 40 %.
+  - Suficiencia se adivinaba sin resolver.
+  - La regla de suficiencia se contradecía.
+- **Verbal (Extrapolación):**
+  - La regla de la idea 3 contradecía cinco claves.
+  - «En el mundo» de la idea 1 decía algo falso de la papa en la caja.
+  - Dos claves no eran la única defendible.
+  - La correcta era la más corta en las cuatro Predice.
+- **Trigonometría (Ángulo doble, mitad y triple):**
+  - Los ejercicios del ángulo mitad daban solo el cuadrante de x; ahora dan el intervalo.
+  - Datos que regalaban raíces y valores notables.
+  - La letra «a» tenía dos sentidos; pasó a «u».
+  - Solo 1 de 75 ejemplos traía figura; ahora son 17.
+
+Decidido por la sesión al integrar (Gerson revisa después): los problemas p1, p2, p4 y p9 del papel de
+`trig-identidades` estaban marcados de «Suma y diferencia de ángulos», que la etapa 15 sacó de esa plantilla. Se
+resuelven con ángulo doble y degradación, así que pasaron a «Ángulo doble, mitad y triple».
+
+Pendientes para Gerson o para la app:
+- **«En el mundo».** Varios se comprobaron solo con buscador, porque la red de la sesión no abre esas páginas: IGP
+  (Sabancaya), INEI (Puno), NOAA, Osinergmin (kWh, que queda aproximado), la pila AA y OpenStax. Cada informe de
+  auditoría dice cuáles.
+- **Dibujos de prueba:**
+  - linterna, foco de rosca y batería de bloque (física);
+  - molinete, aspersor y radar (álgebra);
+  - bidón, jarras y lingotes (aritmética);
+  - foco, viga y puente (geometría);
+  - lámpara y aspersor (trigonometría).
+- **La app:**
+  - En las tarjetas de nivel 2 y 3 de verbal, las alternativas salen antes del texto.
+  - El círculo de la idea 1 sale cortado en la fila de ideas.
+  - «mol/L» se parte en «mol /L» cuando «mol» es término del glosario.
+  - El validador común debería exigir texto en la regla y en su condición, para atrapar los «[object Object]».
+- **Verbal:** la trampa con palabra absoluta casi nunca es la correcta (9,5 % en Extrapolación), igual que en Inferencias.
+- **Física:** la mesa «Focos en serie o en paralelo» del laboratorio deja ver lo que pregunta la Predice 3; se llega a
+  ella con un toque.
+- **Álgebra:** la unidad quedó sin mesa de laboratorio.
+- **Aritmética:** el ítem ari-22 sigue diciendo «alcohol de 60° de farmacia».
+
+Las decisiones de cada unidad están al final de su propuesta (`docs/etapa16/propuesta-<curso>.md`).
+
+## Primer tramo (registro)
+
+Estado al 10 dic 2026 por la mañana: a medias, en WIP en la rama `claude/etapa-16`, sin nada en `main`.
 
 Los ocho constructores (fase 1 del método delegado, `docs/metodo/unidad/etapa-delegada.md`) trabajaron unos 40 minutos y
 se cortaron a la vez por el límite de uso del plan, hacia las 05:47 UTC. Ninguna unidad llegó al auditor ni al lector en
