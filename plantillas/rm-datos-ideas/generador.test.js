@@ -103,3 +103,19 @@ test('los textos concuerdan: nada de «1 partidos», «_» ni «^»', () => {
 });
 
 probarGenerador(gen, { recalcular });
+
+// Auditoría (10 dic): la correcta no se adivina por su valor. Antes era la menor de las cinco en 90 de cada 100 en
+// «partido», 83 en «deellos», 62 en «casilla», 55 en «sector», 54 en «general» y 43 en «empates».
+test('en cada tipo numérico, la correcta no es la menor ni la mayor de las alternativas más de 4 de cada 10 veces (400 semillas)', () => {
+  const valor = t => { const m = String(t).replace(/(\d) (\d)/g, '$1$2').match(/\d+(,\d+)?/g); return m && m.length === 1 ? +m[0].replace(',', '.') : null; };
+  for (const tipo of Object.values(gen.TIPOS_POR_IDEA).flat()) {
+    let n = 0, menor = 0, mayor = 0;
+    for (let s = 0; s < 400; s++) {
+      const al = gen.generar('fuga' + s, { tipo }).alternativas, xs = al.map(a => valor(a.texto));
+      if (xs.some(x => x === null)) continue;
+      const c = xs[al.findIndex(a => a.correcta)]; n++;
+      if (c === Math.min(...xs)) menor++; if (c === Math.max(...xs)) mayor++;
+    }
+    if (n >= 100) { assert.ok(menor / n <= 0.4, `${tipo}: la menor ${menor} de ${n}`); assert.ok(mayor / n <= 0.4, `${tipo}: la mayor ${mayor} de ${n}`); }
+  }
+});

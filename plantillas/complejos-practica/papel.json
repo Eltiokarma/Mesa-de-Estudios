@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Las potencias de i se repiten cada cuatro. ¿Cuánto vale i⁷⁷? Datos: i¹ = i ; i² = −1 ; i³ = −i ; i⁴ = 1, y de ahí se repiten. Alternativas: A) i   B) 1   C) −1   D) −i",
+      "enunciado": "Una potencia de i con exponente 77. ¿Cuánto vale i⁷⁷? Datos: i¹ = i ; i² = −1 ; i³ = −i ; i⁴ = 1, y de ahí se repiten. Alternativas: A) i   B) 1   C) −1   D) −i",
       "respuesta": "A) i",
       "pasos": [
         "77 = 4·19 + 1: los grupos de cuatro valen 1 y queda i¹.",

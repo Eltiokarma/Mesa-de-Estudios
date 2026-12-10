@@ -159,3 +159,8 @@ lo vuelve a generar. Los 8 se rehicieron a mano: todos cuadran.
 
 **Lo que el lector anotó y no se cambió:** en la tarjeta 04 el dato «Parte pura = concentración ÷ 100 × total» obliga a
 despejar. Es a propósito (criterio, no memoria); el lector mismo lo da por bueno.
+
+**Ecuaciones a 390 px** (`herramientas/ecuaciones-ancho.js`): marcaba ecuaciones partidas después de «=» o «+» en
+cadenas como «0,950 × 80 + 0,800 × 20 = 76 + 16 = 92». Las siete cadenas «= a + b = c» de los resueltos quedan en
+«= c», y la del ejemplo «Tres jarras» va en tres productos y una suma. La segunda pasada solo marcó esa última,
+que ya se corrigió.

@@ -92,7 +92,7 @@
   function tGeneral(rng) {
     const a = rng.entero(12, 40), b = rng.entero(12, 40), c = rng.entero(12, 40), d = rng.entero(12, 40), R1 = a + b, G = R1 + c + d;
     return cerrar(rng, { datos: { tipo: 'general', R1, c, G }, correcta: d, unidad: 'panes',
-      errores: [h('T20', G - R1, `Bien: ${G} − ${R1} = ${G - R1} es el total de panes. Falta quitarle los ${c} de la mañana.`), h('T01', G - c, 'El total general también cuenta los jugos: primero se halla el total de panes.'), h('T01', R1 - c, 'Restaste al total de jugos una casilla de panes: son filas distintas.'), h('T21', G - R1 + c, 'Al total de panes se le resta su casilla de la mañana; no se le suma.')],
+      errores: [h('T20', G - R1, `Bien: ${G} − ${R1} = ${G - R1} es el total de panes. Falta quitarle los ${c} de la mañana.`), h('T02', c, 'Copiaste la casilla de la mañana: nada dice que los dos turnos vendan lo mismo.'), h('T01', R1 - c, 'Restaste al total de jugos una casilla de panes: son filas distintas.'), h('T01', G - c, 'El total general también cuenta los jugos: primero se halla el total de panes.'), h('T21', G - R1 + c, 'Al total de panes se le resta su casilla de la mañana; no se le suma.')],
       enunciado: [`En el cuaderno de un quiosco, la fila de jugos suma ${R1}. En la fila de panes solo se lee la casilla de la mañana, ${c}, y el total general de la tabla es ${G}.`],
       pregunta: ['¿Cuántos panes se vendieron en la tarde?'],
       solucion: [[`Total de panes: ${G} − ${R1} = ${G - R1}.`], [`Sin los de la mañana: ${G - R1} − ${c} = ${d}.`]] });
@@ -112,7 +112,7 @@
     const T = rng.elegir([120, 180, 240, 360, 480, 600, 720]), g = rng.elegir([30, 45, 60, 72, 90, 120, 135, 150]), x = T * g / 360;
     if (!entero(x)) return null;
     return cerrar(rng, { datos: { tipo: 'sector', T, g }, correcta: x, unidad: 'alumnos',
-      errores: [h('T05', T * g / 100, `${g}° no es ${g} de cada 100: el círculo entero mide 360°.`), h('T03', g, `${g} es el ángulo, en grados, no la cantidad de alumnos.`), h('T01', T - x, 'Ese es el resto del círculo: los que no eligieron fútbol.'), h('T05', T * g / 180, 'Comparaste con 180°, media vuelta: el total es el círculo entero.')],
+      errores: [h('T05', T * g / 100, `${g}° no es ${g} de cada 100: el círculo entero mide 360°.`), h('T03', entero(g / 3.6 * 10) ? g / 3.6 : NaN, `${g} ÷ 360 × 100 = ${num(g / 3.6)} es el porcentaje del círculo que ocupa el sector, no la cantidad de alumnos: falta aplicarlo al total.`), h('T03', g, `${g} es el ángulo, en grados, no la cantidad de alumnos.`), h('T01', T - x, 'Ese es el resto del círculo: los que no eligieron fútbol.'), h('T05', T * g / 180, 'Comparaste con 180°, media vuelta: el total es el círculo entero.')],
       enunciado: [`Una encuesta preguntó a ${T} alumnos por su deporte favorito. En el gráfico de sectores, el sector de fútbol mide ${g}°.`],
       pregunta: ['¿Cuántos alumnos eligieron fútbol?'],
       solucion: [[`El sector es ${g}° de 360°: ${T} × ${g} ÷ 360 = ${x}.`]] });
@@ -159,7 +159,7 @@
     const N = rng.elegir([400, 500, 800, 1000, 1200, 2000]), p = 5 * rng.entero(6, 16), q = 5 * rng.entero(2, 12), m = N * p / 100, x = m * q / 100;
     if (!entero(m) || !entero(x) || p === q) return null;
     return cerrar(rng, { datos: { tipo: 'deellos', N, p, q }, correcta: x, unidad: 'visitantes',
-      errores: [h('T07', ent(N * q / 100), `El ${q} % no es del total: su base son los ${num(m)} peruanos.`), h('T27', ent(N * (p + q) / 100), 'Los dos porcentajes tienen bases distintas: no se suman.'), h('T20', m, `Esos son los peruanos; falta tomar de ellos el ${q} %.`), h('T01', m - x, 'Esos son los peruanos que no venían de Lima.')],
+      errores: [h('T01', p === 50 ? NaN : ent(N * (100 - p) / 100 * q / 100), `Tomaste el ${q} % de los que no son peruanos. «De ellos» se refiere a los ${num(m)} peruanos.`), h('T01', m - x, 'Esos son los peruanos que no venían de Lima.'), h('T07', ent(N * q / 100), `El ${q} % no es del total: su base son los ${num(m)} peruanos.`), h('T27', ent(N * (p + q) / 100), 'Los dos porcentajes tienen bases distintas: no se suman.'), h('T20', m, `Esos son los peruanos; falta tomar de ellos el ${q} %.`)],
       enunciado: [`Un mes llegaron ${num(N)} visitantes a la isla Taquile. El ${p} % eran peruanos y, de ellos, el ${q} % venía de Lima.`],
       pregunta: ['¿Cuántos visitantes venían de Lima?'],
       solucion: [[`Peruanos: ${p} × ${num(N)} ÷ 100 = ${num(m)}.`], [`De Lima: ${q} × ${num(m)} ÷ 100 = ${num(x)}.`]] });
@@ -175,9 +175,11 @@
       solucion: [[`${n} × ${n - 1} ÷ 2 = ${una} partidos por vuelta${vu === 2 ? `; de ida y vuelta, ${una} × 2 = ${x}` : ''}.`]] });
   }
   function tEmpates(rng) {
-    const n = rng.entero(4, 8), G = n * (n - 1) / 2, E = rng.entero(1, Math.min(9, G - 1)), S = 3 * G - E;
+    // Con E par entra «la mitad» (T23), menor que la correcta; sin eso, la correcta era la menor en 43 de cada 100
+    // (auditoría, 10 dic; lo mismo que la teoría).
+    const n = rng.entero(4, 8), G = n * (n - 1) / 2, mx = Math.min(9, G - 1), E = rng.entero(0, 99) < 65 ? 2 * rng.entero(1, Math.floor(mx / 2)) : rng.entero(1, mx), S = 3 * G - E;
     return cerrar(rng, { datos: { tipo: 'empates', n, S }, correcta: E, unidad: 'empates',
-      errores: [h('T01', G - E, 'Esos son los partidos que tuvieron ganador.'), h('T23', E % 2 === 0 ? E / 2 : NaN, 'Cada empate quita un solo punto: reparte 2 en vez de 3.'), h('T22', 6 * G - S, `Son ${G} partidos, no ${2 * G}: cada partido es de dos equipos.`), h('T20', G, 'Ese es el total de partidos; no todos se empataron.'), h('T01', Math.floor(S / n), 'Repartir los puntos entre los equipos no cuenta empates.')],
+      errores: [h('T01', G - E, 'Esos son los partidos que tuvieron ganador.'), h('T23', E % 2 === 0 ? E / 2 : NaN, 'Cada empate quita un solo punto: reparte 2 en vez de 3.'), h('T22', 6 * G - S, `Son ${G} partidos, no ${2 * G}: cada partido es de dos equipos.`), h('T20', G, 'Ese es el total de partidos; no todos se empataron.'), h('T01', ent(S / n), `${S} ÷ ${n} reparte los puntos entre los equipos: eso no cuenta empates.`)],
       enunciado: [`En un campeonato jugaron ${n} equipos, todos contra todos, una sola vez. Al final, los puntos de todos los equipos suman ${S}.`],
       pregunta: ['¿Cuántos partidos terminaron en empate?'],
       solucion: [[`Partidos: ${n} × ${n - 1} ÷ 2 = ${G}. Si todos tuvieran ganador, repartirían 3 × ${G} = ${3 * G} puntos.`], [`Cada empate quita un punto: ${3 * G} − ${S} = ${E}.`]] });
@@ -185,7 +187,7 @@
   function tEquipo(rng) {
     const g = rng.entero(1, 7), e = rng.entero(1, 5), pp = rng.entero(0, 4), J = g + e + pp, S = 3 * g + e, nd = g + e;
     return cerrar(rng, { datos: { tipo: 'equipo', J, pp, S }, correcta: g, unidad: 'partidos',
-      errores: [h('T01', e, 'Esos son los partidos que empató.'), h('T20', Math.floor(S / 3), 'No todos los puntos vienen de victorias: los empates dan 1.'), h('T20', nd, 'Ahí están juntos los ganados y los empatados.'), h('T20', S - nd, 'Cada victoria aporta 2 de esos puntos de más: falta dividir entre 2.'), h('T01', (S - J) % 2 === 0 ? (S - J) / 2 : NaN, 'Los partidos perdidos no dieron puntos.')],
+      errores: [h('T01', e, 'Esos son los partidos que empató.'), h('T20', Math.floor(S / 3), `En ${S} puntos caben ${Math.floor(S / 3)} victorias${S % 3 ? ` y sobra${S % 3 === 1 ? ' 1 punto' : 'n 2 puntos'}` : ''}. Pero no todos los puntos vienen de victorias: los empates dan 1.`), h('T20', nd, 'Ahí están juntos los ganados y los empatados.'), h('T20', S - nd, 'Cada victoria aporta 2 de esos puntos de más: falta dividir entre 2.'), h('T01', (S - J) % 2 === 0 ? (S - J) / 2 : NaN, 'Los partidos perdidos no dieron puntos.')],
       enunciado: [`En un campeonato, un equipo jugó ${J} partidos, ${pp === 0 ? 'no perdió ninguno' : `perdió ${pp}`} y sumó ${S} puntos.`],
       pregunta: ['¿Cuántos partidos ganó?'],
       solucion: [[`Ganó o empató ${J} − ${pp} = ${nd} partidos; cada uno dio al menos 1 punto.`], [`Los puntos de más son 2 por victoria: (${S} − ${nd}) ÷ 2 = ${g}.`]] });
@@ -202,7 +204,7 @@
     const g = marc(rng); if (!g) return null;
     const t = tabla(g), gf = t.map(r => r[0]), gc = [t[0][1], t[1][1]], x = t[2][1], S = gf[0] + gf[1] + gf[2];
     return cerrar(rng, { datos: { tipo: 'casilla', gf, gc }, correcta: x, unidad: 'goles',
-      errores: [h('T25', gf[2], 'Un equipo no tiene por qué recibir los mismos goles que anota.'), h('T20', S, 'Esa es la suma de todos los goles a favor.'), h('T20', gc[0] + gc[1], 'Esa es la suma de las otras dos casillas de goles en contra.'), h('T21', S + gc[0] + gc[1], 'Las dos columnas deben sumar igual: se resta.')],
+      errores: [h('T25', gf[2], 'Un equipo no tiene por qué recibir los mismos goles que anota.'), h('T02', gc[0], 'Copiaste los goles en contra de Pumas: nada dice que dos equipos reciban lo mismo.'), h('T02', gc[1], 'Copiaste los goles en contra de Vicuñas: nada dice que dos equipos reciban lo mismo.'), h('T20', S, 'Esa es la suma de todos los goles a favor.'), h('T20', gc[0] + gc[1], 'Esa es la suma de las otras dos casillas de goles en contra.'), h('T21', S + gc[0] + gc[1], 'Las dos columnas deben sumar igual: se resta.')],
       enunciado: [`En la pizarra de un triangular se lee: Pumas, ${gl(gf[0])} a favor y ${gc[0]} en contra; Vicuñas, ${gf[1]} a favor y ${gc[1]} en contra; Cóndores, ${gf[2]} a favor y una casilla borrada.`],
       pregunta: ['¿Cuántos goles en contra tiene Cóndores?'],
       solucion: [[`Los goles a favor suman ${gf[0]} + ${gf[1]} + ${gf[2]} = ${S}; los goles en contra tienen que sumar lo mismo.`], [`${S} − ${gc[0]} − ${gc[1]} = ${x}.`]] });
@@ -211,7 +213,7 @@
     const g = marc(rng); if (!g) return null;
     const t = tabla(g), S = t[0][0] + t[1][0] + t[2][0], deX = t[0][0] + t[0][1], x = S - deX;
     return cerrar(rng, { datos: { tipo: 'partido', t }, correcta: x, unidad: 'goles',
-      errores: [h('T24', S - t[0][0], `También hay que quitar los ${t[0][1]} goles que recibió Pumas.`), h('T24', t[1][0] + t[2][0], 'Ahí están también los goles que le hicieron a Pumas.'), h('T20', S, 'Esos son los goles de los tres partidos.'), h('T01', deX, 'Esos son los goles de los dos partidos de Pumas.')],
+      errores: [h('T22', entero(x / 2) ? x / 2 : NaN, `${S} − ${deX} = ${x}; no se divide entre 2: en la columna de goles a favor cada gol está una sola vez.`), h('T09', entero(S / 3) ? S / 3 : NaN, `Repartiste los ${S} goles por igual entre los tres partidos: nada dice que cada partido tenga los mismos goles.`), h('T01', deX, 'Esos son los goles de los dos partidos de Pumas.'), h('T24', S - t[0][0], `También hay que quitar los ${t[0][1]} goles que recibió Pumas.`), h('T24', t[1][0] + t[2][0], 'Ahí están también los goles que le hicieron a Pumas.'), h('T20', S, 'Esos son los goles de los tres partidos.')],
       enunciado: [`La pizarra de un triangular dice: ${tablaTxt(t)}.`],
       pregunta: ['¿Cuántos goles se anotaron, entre los dos equipos, en el partido de Vicuñas contra Cóndores?'],
       solucion: [[`Goles del triangular: ${t[0][0]} + ${t[1][0]} + ${t[2][0]} = ${S}.`], [`Los dos partidos de Pumas tienen ${t[0][0]} + ${t[0][1]} = ${deX} goles: quedan ${S} − ${deX} = ${x}.`]] });

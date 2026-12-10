@@ -868,7 +868,7 @@
       datos: [D_PURO, D_CONC],
       alternativas: ['27,5 %', '30 %', '90 %', '20 %', '5,5 %'], correcta: '27,5 %',
       errores: { '30 %': (10 + 20 + 60) / 3, '90 %': 10 + 20 + 60, '20 %': 20, '5,5 %': 0.5 + 2 + 3 },
-      solucion: [{ texto: 'El zumo de las tres jarras se suma.', ecuacion: [I('0,10'), ' × ', O('5'), ' + ', I('0,20'), ' × ', O('10'), ' + ', I('0,60'), ' × ', O('5'), ' = 5,5'] },
+      solucion: [{ texto: 'El zumo de cada jarra, y después el de las tres juntas.', ecuacion: [I('0,10'), ' × ', O('5'), ' = 0,5', SEP, I('0,20'), ' × ', O('10'), ' = 2', SEP, I('0,60'), ' × ', O('5'), ' = 3', SEP, '0,5 + 2 + 3 = 5,5'] },
         { texto: 'El total son 20 L.', ecuacion: [fr('5,5', O('20')), ' × 100 = ', F('27,5 %')] }],
       explica: '**B** promedia los tres porcentajes: 90 ÷ 3 = 30; **C** los suma: 90; **D** toma solo la jarra más grande, y **E** da los litros de zumo, 5,5, como si fueran el porcentaje.',
       respuesta: [{ negrita: 'A' }, ', ', F('27,5 %')] }),

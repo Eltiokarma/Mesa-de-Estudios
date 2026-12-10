@@ -166,7 +166,7 @@
   function potenciaI(rng) {
     const n = rng.entero(11, 99), k = n % 4;
     return {
-      enunciado: ['Las potencias de i se repiten cada cuatro.'], pregunta: [`¿Cuánto vale i${SUP(n)}?`],
+      enunciado: [`Una potencia de i con exponente ${n}.`], pregunta: [`¿Cuánto vale i${SUP(n)}?`],
       datos: [D.ciclo], correcta: POT_I[k],
       errores: [0, 1, 2, 3].filter(j => j !== k).map(j => et('C05', POT_I[j], t => `Bien usar que se repiten cada cuatro. Pero ${t} sale con resto ${j}, y ${n} entre 4 deja resto ${k}.`)),
       solucion: [[`${n} = 4·${Math.floor(n / 4)} + ${k}: los grupos de cuatro valen 1 y queda i${SUP(k)}.`], [`i${SUP(n)} = `, TX(POT_I[k]), '.']],
@@ -194,7 +194,7 @@
     let ih = [1, 0]; for (let k = 0; k < h; k++) ih = mul(ih, [0, s]);
     const b2 = s > 0 ? '2i' : '−2i', base = fz([1, s]);
     return {
-      enunciado: [`El cuadrado de ${base} es un imaginario puro.`], pregunta: [`¿Cuánto vale (${base})${SUP(n)}?`],
+      enunciado: [TZ(), ` = ${base}.`], pregunta: [`¿Cuánto vale z${SUP(n)}?`],
       datos: [D.producto, D.ciclo, 'Una potencia de potencia multiplica los exponentes: (x²)ⁿ = x²ⁿ'], correcta: fz(C),
       errores: [
         et('TAL-SIGNO', fz([-C[0], -C[1]]), t => `Bien el tamaño, ${f(2 ** h)}. Pero (${s > 0 ? 'i' : '−i'})${SUP(h)} = ${fz(ih)}; con el signo contrario sale ${t}.`),

@@ -145,9 +145,12 @@
     g.marcas = [];
     if (d.numeros !== false) {
       const cada = d.cada || (Math.max(x1 - x0, y1 - y0) > 9 ? 2 : 1);
-      const marca = (x, y, txt, o) => { const t = texto(x, y, txt, Object.assign({ peso: 400 }, o)); if (t.x0 >= M && t.x1 <= W - M && !g.todos.some(u => pisa(u, t, 3)) && !g.duros.some(sg => corta(sg, t))) { g.todos.push(t); g.textos.push(t); g.marcas.push(t); } };
-      if (ejeRe) for (let k = Math.ceil(x0 / cada) * cada; k <= x1 + 1e-9; k += cada) if (Math.abs(k) > 1e-9) marca(X(k), Y(0) + 15, f(k), { ancla: 'middle' });
-      if (ejeIm) for (let k = Math.ceil(y0 / cada) * cada; k <= y1 + 1e-9; k += cada) if (Math.abs(k) > 1e-9) marca(X(0) - 6, Y(k) + 5, f(k), { ancla: 'end' });
+      // Cada número prueba su lugar de siempre y, si una flecha o un rótulo lo pisan, el otro lado del eje (lector en
+      // frío, 10 dic: faltaban el 1, el 2 y el 4 del eje real cuando las flechas bajaban por debajo de él).
+      const libre = t => t.x0 >= M && t.x1 <= W - M && t.y0 >= 0 && t.y1 <= g.H && !g.todos.some(u => pisa(u, t, 3)) && !g.duros.some(sg => corta(sg, t));
+      const marca = (...lugares) => { for (const [x, y, txt, o] of lugares) { const t = texto(x, y, txt, Object.assign({ peso: 400 }, o)); if (libre(t)) { g.todos.push(t); g.textos.push(t); g.marcas.push(t); return; } } };
+      if (ejeRe) for (let k = Math.ceil(x0 / cada) * cada; k <= x1 + 1e-9; k += cada) if (Math.abs(k) > 1e-9) marca([X(k), Y(0) + 15, f(k), { ancla: 'middle' }], [X(k), Y(0) - 5, f(k), { ancla: 'middle' }]);
+      if (ejeIm) for (let k = Math.ceil(y0 / cada) * cada; k <= y1 + 1e-9; k += cada) if (Math.abs(k) > 1e-9) marca([X(0) - 6, Y(k) + 5, f(k), { ancla: 'end' }], [X(0) + 6, Y(k) + 5, f(k), { ancla: 'start' }]);
     }
     g.textos = g.textos.filter(t => ve(t.q, e));
     g.ejeRe = ejeRe; g.ejeIm = ejeIm; g.ronda = ronda;
