@@ -113,7 +113,7 @@ Cada una con su prueba, que falla con la versión anterior (comprobado con copia
   Prueba nueva en `generador.test.js`: «cada explicación lleva un solo «pero» y su comienzo calza con la opción».
   `casos.json` y el papel no cambian.
 - **B1, B2, B3**: cambiados en el texto.
-- Pruebas: la de la unidad (47) y la de la práctica (27) en verde; el validador con `calidad: 2` simulada sigue en 0;
+- Pruebas: la de la unidad (48, con la de la ronda 1 del lector) y la de la práctica (27) en verde; el validador con `calidad: 2` simulada sigue en 0;
   `rv-soporte`, `rv-barras` y el bloque TXD de `nucleo/avance.test.js`, en verde.
 
 Pendiente para Gerson: el cotejo de los cuatro «En el mundo» en su fuente primaria (INEI, SENAMHI, el atlas de Playfair

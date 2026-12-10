@@ -95,3 +95,45 @@ De Lee y de Mira veo solo la primera tarjeta o paso; de «Así se resuelve», so
 - Tarjeta 18 (Libros leídos): la etiqueta «se sostiene con los datos» acompaña a «no se puede saber».
 - Tarjeta 04 (Truchas): el resuelto no dice la diferencia real (20 g).
 - Tarjeta 16 (Recreo): la opción C, en forma negativa, cuesta leerla.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada una con su prueba en `contenido/teoria/razonamiento-verbal/textos-discontinuos.test.js` («ronda 1 del lector»),
+que falla con la versión anterior.
+
+- **Tabla · Ahora tú (Cine del barrio), dos respuestas defendibles.** El cartel dice ahora «Hay funciones todos los
+  días.»; el porqué de la correcta y el de «La tabla no dice qué días hay cine» se apoyan en esa línea. Queda una sola
+  correcta.
+- **Escala · Predice sobre algo que no se jugó.** El juego ahora pide leer primero qué cuenta cada barra: la consigna
+  («Lee qué cuenta cada barra; después, cambia desde dónde sale el eje…») y la tarjeta «Qué mirar al jugar» de Lee
+  («Primero lee el título y la unidad: qué cuenta cada barra»); la leyenda ya decía «t: toneladas». La Predice aplica
+  esa clave a un caso nuevo (porcentaje de cada sección), sin que el juego lo adelante. No se agregó un control de
+  porcentaje al juego: habría dado la respuesta de la Predice.
+- **Conclusión · «Vale si» que pedía «cuándo».** Ahora dice «el documento dice qué se midió y a quiénes; si no lo dice,
+  ni la conclusión más prudente tiene dónde apoyarse». La voz de la regla y la de «Ahora tú» preguntan «¿Qué se midió, y
+  a quiénes?».
+- **Colores.** Tabla · Juega: la columna elegida va en tinta («Cerámica y la columna «Hora» se cruzan en 9:00»); solo la
+  fila va en turquesa, como dice la leyenda. Conclusión · Mira, paso 1: la barra de 2024 va en turquesa y la de 2025 en
+  violeta, como «30 sacos» y «42 sacos» en la ecuación.
+- **Etiquetas de las respuestas.** Idea 3: «es lo que sostiene el documento» (antes «lo dice la parte que se pide», que
+  no calzaba cuando se piden las dos partes, como en Cloro). Idea 4: «es lo que los datos permiten decir» (antes «se
+  sostiene con los datos», que chocaba con «No se puede saber», como en Libros leídos).
+- **Truchas (tarjeta 04).** El resuelto dice la diferencia real: «430 g y 410 g: solo 20 g de diferencia».
+- **Playfair y SENAMHI sin figura.** Cada «En el mundo» lleva un esquema propio marcado como dibujo de prueba
+  (`data-prueba`): tres lugares con una barra rellena (lo vendido) y una hueca (lo comprado); un mapa con una zona en
+  amarillo y Puno en naranja junto al texto del aviso. Los dos dicen «Esquema…, no es el original» (o «no es uno real»).
+  Gerson decide si se reemplazan.
+- **Estantes nuevos.** El título del gráfico lleva su unidad: «Préstamos por año (libros)».
+- **Capturas repetidas (lector/07, 09, 11…).** No es la unidad: la carpeta `lector/` juntó las copias de dos corridas de
+  la herramienta (la primera se cayó por tiempo con la máquina cargada y la segunda volvió a numerar desde donde quedó).
+  En la carpeta principal hay 60 capturas de ejemplos distintas (md5 sin repetir), 15 por idea.
+
+**No se cambió, con su motivo.**
+- **Recreo (tarjeta 16), la correcta en forma negativa.** Pasarla a «El fútbol fue el juego más nombrado» hace que «la
+  que trae una palabra absoluta» acierte solo 14 % en la idea 4 (azar 25 %): descartarla ayudaría sin leer. Se deja.
+- **El «1» delante de la única oración del cartel.** Lo pone `rv-soporte` en todas las unidades verbales: es de la pieza
+  compartida, no de esta unidad. Queda para la sesión.
+- **Botón de ideas cortado en el borde y la mascota que falta junto a algunos globos.** Son de la app (`app/teoria.js`).
+- **Libros leídos (tarjeta 18) se parece a la idea 2.** Es a propósito: la idea 4 junta las conclusiones que van más
+  lejos, y «por alumno» sin el tamaño del aula es una de ellas. Se deja.
+- **Texto y gráfico · Juega muestra solo la A.** Es la captura: el juego tiene las cuatro afirmaciones.
