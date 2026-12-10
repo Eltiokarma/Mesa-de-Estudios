@@ -1301,20 +1301,24 @@
   const D_TETRA = 'Tetraedro regular de arista a: altura, h = a√6/3.';
   const D_RAICES = '√2 ≈ 1,41 y √3 ≈ 1,73.';
   const D_CENTRO = 'El centro de un cubo es el punto medio de cada una de sus diagonales.';
-  // El cubo con sus medidas. Vértices: P1 abajo al frente, P4 abajo al fondo, P6 arriba al fondo (P1–P4: diagonal del
-  // fondo; P4–P6: una arista vertical; P1–P6: la diagonal del cubo). o.a, o.d, o.D: el rótulo de cada trazo (o nada).
+  // El cubo con sus medidas. Vértices: P1 abajo al frente, a la izquierda; P3 arriba, sobre P1; P4 abajo al fondo, a la
+  // derecha (P1–P4: diagonal del fondo; P1–P3: una arista vertical; P3–P4: la diagonal del cubo). o.a, o.d, o.D: el
+  // rótulo de cada trazo (o nada). Auditoría (10 dic): la diagonal del cubo iba de P1 a P6 y, con esta vista, pasaba casi
+  // por un vértice del frente; parecía dos diagonales de cara. De P3 a P4 ningún vértice le queda cerca
+  // (poliedros.test.js).
+  const GIRO_TET = 80, A_ROT = [-1.3, 0, 1.3], D_ROT = [0.1, -0.75, 0.1], DD_ROT = [0.55, 0.35, 0.35];
   function cuboMed(alt, o = {}) {
     const k = o.k || 1, P = CUBO.map(p => p.map(x => x * k)), seg = [], rot = [];
     const R = (p, texto, color, desde, ancla) => rot.push({ x: p[0] * k, y: p[1] * k, z: p[2] * k, texto, color, desde, ancla });
-    if (o.a !== undefined) { seg.push({ de: 'P4', a: 'P6', color: 'o', grosor: 'variable', desde: o.desdeA }); if (o.a) R([1.42, 0, -1.42], o.a, 'o', o.desdeA, 'start'); }
-    if (o.d !== undefined) { seg.push({ de: 'P1', a: 'P4', color: 'i', grosor: 'variable', discontinua: true, desde: o.desdeD }); if (o.d) R([0, -0.7, 0], o.d, 'i', o.desdeD); }
-    if (o.D !== undefined) { seg.push({ de: 'P1', a: 'P6', color: 'f', grosor: 'variable', discontinua: true, desde: o.desdeD2 }); if (o.D) R(o.D.length > 3 ? [-0.3, 2.05, 0] : [-0.5, 0.5, 0.1], o.D, 'f', o.desdeD2); }
+    if (o.a !== undefined) { seg.push({ de: 'P1', a: 'P3', color: 'o', grosor: 'variable', desde: o.desdeA }); if (o.a) R(A_ROT, o.a, 'o', o.desdeA, 'end'); }
+    if (o.d !== undefined) { seg.push({ de: 'P1', a: 'P4', color: 'i', grosor: 'variable', discontinua: true, desde: o.desdeD }); if (o.d) R(D_ROT, o.d, 'i', o.desdeD); }
+    if (o.D !== undefined) { seg.push({ de: 'P3', a: 'P4', color: 'f', grosor: 'variable', discontinua: true, desde: o.desdeD2 }); if (o.D) R(o.D.length > 3 ? [-0.3, 2.05, 0] : DD_ROT, o.D, 'f', o.desdeD2); }
     return solidoFig(P, alt, { opaco: true, vista: o.vista, mas: { segmentos: seg, rotulos: rot } });
   }
   // El tetraedro regular con su altura. P2: un vértice de la base, a la derecha; P3: la punta; G: el centro de la base.
   // La base va girada para que ninguna arista tape la altura. Va opaco: la altura y el tramo del centro al vértice,
   // que quedan adentro, van con línea discontinua.
-  const TET_L = 2.7, TET = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, 100), [0, y0 + TET_L * R6 / 3, 0]]; })();
+  const TET_L = 2.7, TET = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, GIRO_TET), [0, y0 + TET_L * R6 / 3, 0]]; })();
   // El envase de «En el mundo» no lleva la altura: se gira para que se vean dos caras (con el giro de los otros dibujos,
   // elegido para que la arista de adelante no tape la altura, parecía un triángulo plano).
   const GIRO_MUNDO = 57, TET_MUNDO = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, GIRO_MUNDO), [0, y0 + TET_L * R6 / 3, 0]]; })();
@@ -1324,7 +1328,7 @@
     const R = (p, texto, color, ancla) => d.rotulos.push({ x: p[0], y: p[1], z: p[2], texto, color, ancla });
     const mas = (p, q) => p.map((x, i) => x + q[i]);
     if (o.a !== undefined) { d.segmentos.push({ de: 'P2', a: 'P3', color: 'o', grosor: 'variable' }); if (o.a) R(mas(mas(U.medio(B, T3), der(0.22)), [0, 0.12, 0]), o.a, 'o', 'start'); }
-    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.62, 0]), o.r); } // en tinta: el turquesa es d
+    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.85, 0]), o.r); } // en tinta: el turquesa es d
     if (o.h !== undefined) { d.segmentos.push({ de: 'G', a: 'P3', color: 'f', grosor: 'variable', discontinua: true }); if (o.h) R(mas(mas(U.medio(G0, T3), der(0.16)), [0, -0.2, 0]), o.h, 'f', 'start'); }
     if (o.sinCentro) d.puntos = d.puntos.filter(q => q.id !== 'G');
     return d;
@@ -1348,7 +1352,7 @@
     const kc = 0.85, kt = 0.8, xc = -1.85, xt = 1.9;
     const c = cuboMed('', { a: 'a', d: 'd', D: 'D' }), t = tetraMed('', { a: 'a', h: 'h' });
     const d = { alt: 'A la izquierda, un cubo con una arista a, la diagonal de una cara d y la diagonal del cubo D. A la derecha, un tetraedro regular de arista a con su altura h.',
-      tresD: TD, vista: { x: [-3.6, 3.6], y: [-1.9, 1.9] }, puntos: [], solidos: [], segmentos: [], rotulos: [] };
+      vista: { x: [-3.6, 3.6], y: [-1.9, 1.9] }, puntos: [], solidos: [], segmentos: [], rotulos: [] };
     for (const [f0, pre, k, dx] of [[c, 'K', kc, xc], [t, 'T', kt, xt]]) {
       f0.puntos.forEach(q => { const [x, y, z] = mover([[q.x, q.y, q.z]], dx, k)[0]; d.puntos.push(Object.assign({}, q, { id: pre + q.id, x, y, z })); });
       f0.solidos.forEach(s => d.solidos.push({ caras: s.caras.map(ca => ca.map(i => pre + i)) }));

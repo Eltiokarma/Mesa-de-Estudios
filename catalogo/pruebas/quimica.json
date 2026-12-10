@@ -2366,7 +2366,7 @@
         ]
       },
       "B": {
-        "enunciado": "Un mismo cable une un baño de ZnSO₄ con uno de AgNO₃, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol), ¿cuánto plata ganó la del segundo (Ag⁺ + e⁻ → Ag; 108 g/mol)?",
+        "enunciado": "Un mismo cable une un baño de ZnSO₄ con uno de AgNO₃, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol), ¿cuánta plata ganó la del segundo (Ag⁺ + e⁻ → Ag; 108 g/mol)?",
         "datos": {
           "primero": "Zn",
           "segundo": "Ag",

@@ -263,7 +263,7 @@
     {
       const p = MC.celda({ anodo: 'Al', catodo: 'Ni' });
       const al = alternativas('FVV', [{ v: 'VFF', por: 'lee la notación al revés y cambia las tres' }, { v: 'FFV', por: 'manda los electrones del cátodo al ánodo' },
-        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'toma el primer metal de la notación como cátodo' }], 'C');
+        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'cree que el cátodo es el electrodo de donde salen los electrones: llama cátodo al aluminio y polo positivo al níquel' }], 'C');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: `Pila: ${p.notacion}. I. El aluminio es el cátodo. II. Los electrones van del aluminio al níquel. III. El níquel es el polo positivo. ¿Cuál es la secuencia correcta?`,
         datos: dat(D.nota, D.an, D.polo), alternativas: al.alternativas,
         solucion: [{ texto: 'El aluminio va a la izquierda: es el ánodo y I es falsa. Del ánodo salen los electrones hacia el níquel, y II es verdadera. El cátodo de una pila es el polo positivo: III es verdadera.' }, al.explica], respuesta: al.respuesta });
@@ -564,7 +564,7 @@
     mundo: {
       hecho: 'Una pila de botón de litio da 3 V',
       parrafos: [
-        'Las pilas de botón de los relojes y de las balanzas de cocina suelen ser de litio y marcan unos 3 V, el doble que una pila alcalina. El par Li⁺/Li tiene el potencial de reducción más bajo de la tabla: −3,04 V.',
+        'Las pilas de botón planas y anchas, como las de las balanzas de cocina, suelen ser de litio y marcan unos 3 V, el doble que una pila alcalina. El par Li⁺/Li tiene uno de los potenciales de reducción más bajos de la tabla: −3,04 V.',
         'En esas pilas el litio se oxida en el ánodo. Con un ánodo tan abajo en la escala, la distancia hasta el par del cátodo es grande, y por eso la pila da más voltios con una sola celda.',
       ],
       pregunta: {
@@ -644,7 +644,7 @@
     }
     {
       const al = alternativas('VFV', [{ v: 'VVV', por: 'cree que todo metal desplaza al ion de otro' }, { v: 'FVF', por: 'lee la escala al revés' },
-        { v: 'VFF', por: 'confunde el agente reductor con el oxidante' }, { v: 'FFV', por: 'resta al revés y obtiene −0,59 V' }], 'C');
+        { v: 'VFF', por: 'confunde el agente reductor con el oxidante' }, { v: 'FFV', por: 'resta al revés solo en el primer vaso, −0,25 − 0,34 = −0,59 V, y acierta las otras dos' }], 'C');
       E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre ' + nb('Cu + Ni²⁺ → Cu²⁺ + Ni') + '. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
         datos: dat(datoE('Ni'), datoE('Cu'), D.e, D.ag), alternativas: al.alternativas,
         solucion: [{ texto: 'I: Cu²⁺ con níquel da +0,59 V, verdadera. II: es la inversa, con −0,59 V, falsa. III: el níquel se oxida, así que es el reductor, verdadera.', ecuacion: cuenta('Cu', 'Ni') }, al.explica], respuesta: al.respuesta });
@@ -722,7 +722,7 @@
     },
     regla: {
       texto: 'Una reacción redox ocurre sola si su E° es positivo. Ese E° es el potencial de reducción de quien se reduce menos el de quien se oxida. Si sale negativo, no ocurre sola: la que ocurre sola es la reacción inversa, con el signo cambiado.',
-      ecuacion: [E_, ' = ', { llave: [E_], nota: 'del que se reduce' }, ' − ', { llave: [E_], nota: 'del que se oxida' }],
+      ecuacion: [{ llave: [E_], nota: 'de la reacción' }, ' = ', { llave: [E_], nota: 'del que se reduce' }, ' − ', { llave: [E_], nota: 'del que se oxida' }],
       condicion: 'las especies están a 1 mol/L y a 25 °C, y se tocan. El signo dice si la reacción ocurre, no qué tan rápido.',
       voz: 'Primero decide quién se reduce; después, el signo.',
       dibujo: REC(escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ)), salto(E0('Cu'), 0, fV(ECU))])),
@@ -832,8 +832,8 @@
         solucion: [{ texto: 'En las dos, el ánodo es donde ocurre la oxidación y el cátodo, donde ocurre la reducción. Lo que se invierte es el signo: en la pila el ánodo es negativo; en la electrólisis, positivo.' }, al.explica], respuesta: al.respuesta });
     }
     {
-      const al = alternativas('Cobre', [{ v: 'Sodio', por: 'cree que todo metal se deposita desde su disolución' }, { v: 'Potasio', por: 'mira el ion y no el potencial' },
-        { v: 'Magnesio', por: 'no compara con el agua' }, { v: 'Calcio', por: 'lee la escala al revés' }], 'B');
+      const al = alternativas('Cobre', [{ v: 'Sodio', por: 'cree que todo metal se deposita desde su disolución' }, { v: 'Potasio', por: 'lee la escala al revés y elige el par más bajo, −2,93 V' },
+        { v: 'Magnesio', por: 'elige el par más cercano al del agua, sin ver que −2,37 V sigue debajo de −0,83 V' }, { v: 'Calcio', por: 'confunde el símbolo Ca con el del cobre, Cu' }], 'B');
       E.push({ nivel: 3, titulo: 'Desde el agua', enunciado: 'Se electrolizan, por separado, disoluciones acuosas de sales de sodio, potasio, magnesio, cobre y calcio. ¿De cuál se deposita el metal en el cátodo?',
         datos: dat('E°: K⁺/K −2,93 V; Ca²⁺/Ca −2,87 V; Na⁺/Na −2,71 V', datoE('Mg'), datoE('Cu'), D.agua, D.cat), alternativas: al.alternativas,
         solucion: [{ texto: 'Se deposita el metal solo si su par está más arriba que el del agua, −0,83 V. De los cinco, solo el cobre, con +0,34 V. En los demás sale H₂.' }, al.explica], respuesta: al.respuesta });
@@ -863,7 +863,7 @@
     juega: {
       pieza: 'quim-celda',
       consigna: 'Una celda con NaCl fundido. Elige de qué lado va el polo positivo de la fuente y enciéndela.',
-      mision: { texto: 'Haz que el sodio se deposite en la barra de la derecha.', logrado: v => on4(v) && v.fu === 'izq',
+      mision: { texto: 'Haz que el sodio salga en la barra de la derecha.', logrado: v => on4(v) && v.fu === 'izq',
         bien: 'El sodio sale en la barra unida al polo negativo.',
         pista: 'Mira a qué polo va la barra donde sale el sodio.' },
       voz: 'Cambia el polo positivo de lado y mira el sodio.',
@@ -1186,7 +1186,7 @@
       tarjetas: [
         { titulo: 'Un techo bajo la lluvia', texto: 'Una calamina es una plancha de acero cubierta de zinc. Bajo la lluvia, el zinc a veces se disuelve, a veces se cubre de un polvo blanco y a veces queda igual. Depende del agua que la moja.',
           pieza: 'quim-electro', dibujo: OBJ('calamina', 'Un techo de calamina bajo la lluvia') },
-        { titulo: 'El pH', texto: 'El pH dice qué tan ácida es el agua, de 0 a 14: 7 es neutra, menos de 7 es ácida y más de 7 es básica. Se lee en el exponente de los iones H⁺: con [H⁺] = 10⁻⁴ mol/L, el pH es 4.' },
+        { titulo: 'El pH', texto: 'El pH dice qué tan ácida es el agua, de 0 a 14: 7 es neutra, menos de 7 es ácida y más de 7 es básica. Se lee en el exponente de la concentración de H⁺, que se escribe [H⁺]: con [H⁺] = 10⁻⁴ mol/L, el pH es 4.' },
         { titulo: 'El potencial del medio', texto: 'El agua también tiene un potencial, E, en voltios. Un medio de potencial alto tiende a quitarle electrones al metal; uno de potencial bajo, a dárselos.' },
         { titulo: 'El mapa del zinc', texto: 'El diagrama de Pourbaix pone el pH en el eje horizontal y E en el vertical. Cada zona lleva el nombre de la especie estable: Zn²⁺ disuelto, Zn(OH)₂ sólido o zinc metálico. Mueve el punto por el mapa.',
           pieza: 'quim-electro', dibujo: MAPA(null) },
@@ -1332,7 +1332,7 @@
   ];
 
   // Letras de la unidad (regla letras-datos): toda letra que aparece en datos o enunciados se explica aquí.
-  const LETRAS_U = { E: 'potencial, en V; E° es el estándar de reducción y E°celda, la fem de una pila', Q: 'carga eléctrica, en C', I: 'corriente, en A', t: 'tiempo, en s', F: 'constante de Faraday, 96 500 C/mol',
+  const LETRAS_U = { E: 'potencial, en V; E° es el estándar de reducción de un par (o el de una reacción: el de quien se reduce menos el de quien se oxida) y E°celda, la fem de una pila', Q: 'carga eléctrica, en C', I: 'corriente, en A', t: 'tiempo, en s', F: 'constante de Faraday, 96 500 C/mol',
     n: 'cantidad de sustancia, en mol', n_e: 'moles de electrones', z: 'moles de electrones por mol de producto', M: 'masa molar, en g/mol (o un metal sin nombre)', m: 'masa, en g', V: 'volumen de un gas, en L',
     C: 'coulomb, la unidad de carga (o grafito, en un electrodo)', A: 'amperio, la unidad de corriente', X: 'un metal sin nombre', K: 'potasio, el símbolo del metal', p: 'la p de pH: la acidez del agua, de 0 a 14', e: 'electrón, e⁻' };
   const HISTORIA = {

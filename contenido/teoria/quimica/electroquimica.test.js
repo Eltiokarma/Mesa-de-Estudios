@@ -150,3 +150,31 @@ test('«Vale si» empieza por lo que tiene que cumplirse (minúscula, sin «vale
   for (const idea of def.ideas) assert.match(idea.regla.condicion, /^[a-záéíóúñ]/, idea.id);
   for (const idea of def.ideas) assert.doesNotMatch(idea.regla.condicion, /^vale/i, idea.id);
 });
+
+// Auditoría (10 dic 2026, rutinas/auditoria/quimica.electroquimica.md): cada corrección con su prueba.
+const ej = (id, titulo) => I(id).ejemplos.find(e => e.titulo === titulo);
+const explica = e => plano(e.solucion[e.solucion.length - 1].texto);
+test('auditoría: las explicaciones de las secuencias V/F calzan con su error', () => {
+  // Idea 1: VVV sale de llamar cátodo al electrodo de donde salen los electrones (con eso, las tres parecen ciertas).
+  assert.match(explica(ej('pila-galvanica', 'Tres afirmaciones')), /cátodo es el electrodo de donde salen los electrones/);
+  // Idea 3: restar al revés en los dos vasos daría FVV; FFV es el error en el primer vaso solo.
+  assert.match(explica(ej('espontaneidad', 'Dos vasos cruzados')), /solo en el primer vaso/);
+  // Idea 4: leer la escala al revés lleva al par más bajo, el potasio, no al calcio.
+  const e15 = explica(ej('celda-electrolitica', 'Desde el agua')), letraDe = v => 'ABCDE'[ej('celda-electrolitica', 'Desde el agua').alternativas.indexOf(v)];
+  assert.match(e15, new RegExp(`${letraDe('Potasio')}\\s*lee la escala al revés`));
+  assert.doesNotMatch(e15, new RegExp(`${letraDe('Calcio')}\\s*lee la escala al revés`));
+});
+
+test('auditoría: notación presentada y hechos con cautela', () => {
+  // [H⁺] se presenta antes de usarse (idea 6, Lee).
+  const lee6 = I('pourbaix').lee.tarjetas.map(t => t.texto).join(' ');
+  assert.match(lee6, /se escribe \[H⁺\]/);
+  // El E° de una reacción se distingue del de un par en la regla de la idea 3.
+  assert.equal(I('espontaneidad').regla.ecuacion[0].nota, 'de la reacción');
+  assert.match(def.letras.E, /reacción/);
+  // Idea 2, «En el mundo»: los relojes suelen usar pilas de óxido de plata, y el litio no es el más bajo de toda tabla.
+  const m2 = I('potencial-fem').mundo.parrafos.join(' ');
+  assert.doesNotMatch(m2, /relojes|el potencial de reducción más bajo/);
+  // Idea 4: a 800 °C el sodio sale líquido; no «se deposita».
+  assert.doesNotMatch(I('celda-electrolitica').juega.mision.texto, /deposit/);
+});

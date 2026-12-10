@@ -97,7 +97,7 @@
       "datos": [
         "Ánodo: el electrodo donde ocurre la oxidación. Cátodo: donde ocurre la reducción",
         "Agente reductor: la especie que se oxida",
-        "Batería de plomo, en uno de sus electrodos: Pb → Pb²⁺ + 2 e⁻"
+        "Batería de plomo, en uno de sus electrodos: Pb + SO₄²⁻ → PbSO₄ + 2 e⁻"
       ],
       "unidades": [
         "quimica.electroquimica"
