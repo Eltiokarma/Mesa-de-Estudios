@@ -730,6 +730,17 @@ const V = {
     let t = op(d.a); for (let i = 1; i < d.k; i++) { const c = 1 + (i % 6); t += c + op(c); }
     return { correcta: t, errores: { 'RMP260-cara-vista': t + d.a, 'RMP261-sin-la-de-arriba': t - op(d.a), 'RMP262-la-cara': t - op(d.a) + d.a } };
   },
+  // tg-01 y tg-02 (reserva, 10 dic, etapa 16: «Tablas, gráficos y suficiencia de datos»). Sin motor: los aprobados se
+  // cuentan alumno por alumno y los empates se buscan probando cuántos partidos, de todas las parejas, repartieron 2 puntos.
+  'tg-01': d => {
+    let parte = 0; for (let k = 0; k < d.n1; k++) parte += d.p1 / 100; for (let k = 0; k < d.n2; k++) parte += d.p2 / 100;
+    return { correcta: Math.round(parte) / (d.n1 + d.n2) * 100, errores: { 'T09-promedia-porcentajes': (d.p1 + d.p2) / 2, 'T27-suma-porcentajes': d.p1 + d.p2, 'T01-un-solo-grupo': d.n1 > d.n2 ? d.p1 : d.p2 } };
+  },
+  'tg-02': d => {
+    let G = 0; for (let i = 0; i < d.n; i++) for (let j = i + 1; j < d.n; j++) G++;
+    let E = 0; while (3 * (G - E) + 2 * E !== d.S) E++;
+    return { correcta: E, errores: { 'T01-partidos-con-ganador': G - E, 'T23-empate-quita-dos': E / 2, 'T22-partidos-dobles': 6 * G - d.S } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };
@@ -1059,6 +1070,14 @@ const V = {
     return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
   'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
     return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
+  // nc-01 y nc-02 (reserva, 10 dic, etapa 16 de álgebra: «Números complejos»). La plantilla complejos-practica no tiene
+  // motor: se rehace aquí. nc-01: z · z̄ multiplicando (a + bi)(a − bi) término por término. nc-02: el mayor |z| del disco
+  // |z − (a + bi)| ≤ R, recorriendo su borde grado por grado.
+  'nc-01': d => { const re = d.a * d.a - d.b * (-d.b), im = d.a * (-d.b) + d.b * d.a; if (im !== 0) throw new Error('nc-01: z · z̄ no salió real');
+    return { correcta: re, errores: { 'C04-resta-los-cuadrados': d.a * d.a - d.b * d.b, 'TAL-SUMA-PARTES-suma-las-partes': Math.abs(d.a) + Math.abs(d.b), 'TAL-DOBLE-dobla-en-vez-de-elevar': 2 * Math.abs(d.a) + 2 * Math.abs(d.b) } }; },
+  'nc-02': d => { let mayor = 0, menor = Infinity; for (let g = 0; g < 3600; g++) { const t = g * Math.PI / 1800, m = Math.hypot(d.a + d.R * Math.cos(t), d.b + d.R * Math.sin(t)); mayor = Math.max(mayor, m); menor = Math.min(menor, m); }
+    const h = Math.hypot(d.a, d.b); if (Math.abs(mayor - (h + d.R)) > 1e-3) throw new Error('nc-02: el mayor no es centro más radio');
+    return { correcta: Math.round(mayor), errores: { 'TAL-SOLO-CENTRO-modulo-del-centro': h, 'TAL-PIDE-OTRA-da-el-menor': Math.round(menor), 'TAL-SUMA-PARTES-suma-las-partes-del-centro': Math.abs(d.a) + Math.abs(d.b) + d.R } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1487,6 +1506,22 @@ const V = {
   'td-02': d => {
     const Q = -d.cede, W = -d.comprime;
     return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
+  },
+  // cir-01 y cir-02 (reserva, 10 dic, etapa 16: «Corriente eléctrica y circuitos»). Sin motor: la resistencia interna se
+  // busca por bisección hasta que la fem menos su caída dé el voltaje medido; en cir-02, el voltaje del nudo se busca por
+  // bisección hasta que la corriente que entra por las dos baterías iguale la que sale por la resistencia de en medio.
+  'cir-01': d => {
+    let lo = 0, hi = 100;
+    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (d.abierto - d.I * m > d.cerrado) lo = m; else hi = m; }
+    return { correcta: (lo + hi) / 2, errores: { 'CIR-R-FOCO': d.cerrado / d.I, 'CIR-FEM-ENTRE-I': d.abierto / d.I, 'CIR-SIN-DIVIDIR': d.abierto - d.cerrado } };
+  },
+  'cir-02': d => {
+    let lo = 0, hi = Math.max(d.e1, d.e2);
+    const sobra = V => (d.e1 - V) / d.R1 + (d.e2 - V) / d.R2 - V / d.R3;
+    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (sobra(m) > 0) lo = m; else hi = m; }
+    const R = d.R1 + d.R2 + d.R3;
+    return { correcta: (lo + hi) / 2 / d.R3, errores: { 'CIR-SUMA-FEM': (d.e1 + d.e2) / R, 'CIR-RESTA-FEM': (d.e1 - d.e2) / R,
+      'CIR-SUMA-SOLAS': d.e1 / (d.R1 + d.R3) + d.e2 / (d.R2 + d.R3) } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

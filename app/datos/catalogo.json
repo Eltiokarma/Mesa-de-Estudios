@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 57
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -958,7 +958,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -993,6 +993,7 @@
       "fisica.electrostatica"
      ],
      "plantillas": [
+      "fis-circuitos",
       "circuitos-cc",
       "circuitos-mallas",
       "circuitos-joule"
@@ -1000,19 +1001,18 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/corriente-y-circuitos.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-circuito.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/fis-electrico.js"
       ],
       "ideas": 6,
       "titulos": {
-       "no-se-gasta": "La corriente no se gasta",
-       "ohm-resistividad": "La pendiente es la resistencia",
-       "fem-y-medidores": "La pila también se resiste",
-       "serie-paralelo": "En paralelo, toda la pila",
-       "kirchhoff": "Lo que entra al nudo sale",
-       "potencia-joule": "Qué foco brilla más"
+       "no-se-gasta": "Corriente antes y después del foco",
+       "ohm-resistividad": "Ley de Ohm y resistividad",
+       "serie-paralelo": "Serie y paralelo",
+       "fem-y-medidores": "La pila real y sus medidores",
+       "kirchhoff": "Las reglas de Kirchhoff",
+       "potencia-joule": "Potencia y efecto Joule"
       },
-      "terminos": 42
+      "terminos": 48
      }
     },
     {
@@ -3111,7 +3111,7 @@
        "teorema-factor": "Divisores binómicos y teorema del factor",
        "mcd-mcm": "MCD y MCM de polinomios"
       },
-      "terminos": 53
+      "terminos": 54
      },
      "apertura": "/contenido/aperturas/algebra/factorizacion.js"
     },
@@ -3170,7 +3170,7 @@
        "cambio-de-variable": "Bicuadradas y recíprocas",
        "binomica": "Ecuaciones de dos términos"
       },
-      "terminos": 77
+      "terminos": 78
      },
      "apertura": "/contenido/aperturas/algebra/ecuaciones-polinomiales.js"
     },
@@ -3357,25 +3357,25 @@
       "trigonometria.razones-trigonometricas-agudas"
      ],
      "plantillas": [
+      "complejos-practica",
       "numeros-complejos",
       "ecuaciones-polinomiales"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/algebra/numeros-complejos.js",
       "requiere": [
-       "/nucleo/kit/piezas/flechas.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/alg-complejo.js"
       ],
       "ideas": 6,
       "titulos": {
+       "forma-binomica": "Un número con dos partes",
        "por-i-gira": "Multiplicar por i gira 90°",
-       "forma-binomica": "Sumar partes, multiplicar distribuyendo",
-       "conjugado-modulo": "Reflejo y largo de la flecha",
-       "polar": "Multiplicar estira y gira",
-       "raices": "n raíces en un polígono",
+       "conjugado-modulo": "Conjugado, módulo y división",
+       "polar": "Forma polar: largo y ángulo",
+       "raices": "Potencias y raíces",
        "regiones": "El módulo mide distancias"
       },
-      "terminos": 36
+      "terminos": 55
      }
     },
     {
@@ -3636,7 +3636,7 @@
        "exponente-no-natural": "Exponente que no es natural",
        "potencia-trinomio": "La potencia de un trinomio"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/algebra/binomio-de-newton.js"
     }
@@ -6825,7 +6825,7 @@
        "orden-circular": "La mesa redonda",
        "mesa-cuadrada": "Frente a frente"
       },
-      "terminos": 50
+      "terminos": 51
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/ordenamiento-de-informacion.js"
     },
@@ -7454,22 +7454,25 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-datos-ideas",
       "tablas-graficos",
       "rm-planteo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/tablas-graficos-y-suficiencia.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-plano.js",
-       "/nucleo/kit/piezas/rm-tablero.js"
+       "/nucleo/kit/piezas/rm-datos.js"
       ],
-      "ideas": 3,
+      "ideas": 6,
       "titulos": {
-       "leer-con-escala": "La altura depende del eje",
-       "puntos-de-una-liga": "Cuántos puntos reparte una liga",
-       "suficiencia": "Bastan si todos coinciden"
+       "doble-entrada": "Fila, columna y total",
+       "barras-y-sectores": "Escala y ángulo",
+       "porcentaje-y-base": "El porcentaje pide su base",
+       "partidos-y-puntos": "Partidos y puntos del torneo",
+       "tabla-de-goles": "Cada gol se anota dos veces",
+       "suficiencia": "Alcanza si la respuesta es única"
       },
-      "terminos": 19
+      "terminos": 48
      }
     },
     {
@@ -7597,7 +7600,7 @@
        "definicion-defectuosa": "Cuando la definición no define",
        "definicion-en-texto": "La definición dentro del texto"
       },
-      "terminos": 35
+      "terminos": 38
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/definiciones.js"
     },
@@ -7697,7 +7700,7 @@
        "sentido-figurado": "Literal o figurado",
        "inferir-significado": "El significado sale de las pistas"
       },
-      "terminos": 41
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/sentido-contextual.js"
     },
@@ -7736,7 +7739,7 @@
        "locuciones": "Varias palabras, un conector",
        "varios-espacios": "Varios espacios, una alternativa"
       },
-      "terminos": 31
+      "terminos": 32
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/conectores.js"
     },
@@ -7819,7 +7822,7 @@
        "cierre": "Lo que cierra el texto",
        "descartar-ordenes": "Descartar órdenes en el examen"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -7868,7 +7871,7 @@
        "conocido-y-nuevo": "Lo conocido trae lo nuevo",
        "incluir": "La oración que falta"
       },
-      "terminos": 38
+      "terminos": 39
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/cohesion-y-coherencia.js"
     },
@@ -7916,7 +7919,7 @@
        "tipo-dominante": "Varias secuencias, un tipo",
        "niveles": "Tres niveles de lectura"
       },
-      "terminos": 37
+      "terminos": 38
      }
     },
     {
@@ -7963,7 +7966,7 @@
        "jerarquia": "Principal y secundarias",
        "alternativas": "Elegir en el examen"
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/razonamiento-verbal/tema-e-idea-principal.js"
     },
@@ -8141,7 +8144,7 @@
        "cuatro-casillas": "Dice, deduce, contradice o no sabe",
        "idea-principal": "Chocar con la idea principal"
       },
-      "terminos": 20
+      "terminos": 21
      }
     },
     {
@@ -8170,20 +8173,22 @@
       "razonamiento-verbal.inferencias"
      ],
      "plantillas": [
+      "extrapolacion",
       "lectura-verbal"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/extrapolacion.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-soporte.js"
       ],
-      "ideas": 3,
+      "ideas": 4,
       "titulos": {
        "caso-nuevo": "Llevar la relación a otro caso",
-       "condicional": "Si A, entonces B",
-       "mundos-posibles": "Qué queda en otro mundo"
+       "condicional": "Si pasa esto, pasa aquello",
+       "mundos-posibles": "Qué queda en otro mundo",
+       "criterio-del-autor": "Lo que el autor aprobaría"
       },
-      "terminos": 21
+      "terminos": 30
      }
     },
     {
@@ -8847,7 +8852,8 @@
     "/plantillas/circuitos-cc/index.html",
     "/plantillas/circuitos-cc/motor.js",
     "/plantillas/circuitos-cc/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circuitos-joule": {
    "id": "circuitos-joule",
@@ -8863,7 +8869,8 @@
    "archivos": [
     "/plantillas/circuitos-joule/generador.js",
     "/plantillas/circuitos-joule/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circuitos-mallas": {
    "id": "circuitos-mallas",
@@ -8879,7 +8886,8 @@
    "archivos": [
     "/plantillas/circuitos-mallas/generador.js",
     "/plantillas/circuitos-mallas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "circular-aceleracion-total": {
    "id": "circular-aceleracion-total",
@@ -9127,6 +9135,30 @@
    "archivos": [
     "/plantillas/cohesion-coherencia/generador.js",
     "/plantillas/cohesion-coherencia/papel.json"
+   ]
+  },
+  "complejos-practica": {
+   "id": "complejos-practica",
+   "titulo": "Números complejos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.numeros-complejos"
+   ],
+   "url": "#/practica/complejos-practica",
+   "ideas": [
+    "forma-binomica",
+    "por-i-gira",
+    "conjugado-modulo",
+    "polar",
+    "raices",
+    "regiones"
+   ],
+   "papel": "/plantillas/complejos-practica/papel.json",
+   "archivos": [
+    "/plantillas/complejos-practica/generador.js",
+    "/plantillas/complejos-practica/papel.json"
    ]
   },
   "condensadores": {
@@ -9642,7 +9674,8 @@
     "/plantillas/ecuaciones-polinomiales/papel.json"
    ],
    "rehacer": [
-    "algebra.ecuaciones-polinomiales"
+    "algebra.ecuaciones-polinomiales",
+    "algebra.numeros-complejos"
    ]
   },
   "ecuaciones-polinomiales-practica": {
@@ -9942,6 +9975,28 @@
     "/plantillas/exponentes-radicales/papel.json"
    ]
   },
+  "extrapolacion": {
+   "id": "extrapolacion",
+   "titulo": "Extrapolación: llevar el texto a un caso nuevo, condicionales, mundos posibles y lo que el autor aprobaría",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.extrapolacion"
+   ],
+   "url": "#/practica/extrapolacion",
+   "ideas": [
+    "caso-nuevo",
+    "condicional",
+    "mundos-posibles",
+    "criterio-del-autor"
+   ],
+   "papel": "/plantillas/extrapolacion/papel.json",
+   "archivos": [
+    "/plantillas/extrapolacion/generador.js",
+    "/plantillas/extrapolacion/papel.json"
+   ]
+  },
   "factorizacion-practica": {
    "id": "factorizacion-practica",
    "titulo": "Factorización",
@@ -9988,6 +10043,30 @@
    "archivos": [
     "/plantillas/fis-calor/generador.js",
     "/plantillas/fis-calor/papel.json"
+   ]
+  },
+  "fis-circuitos": {
+   "id": "fis-circuitos",
+   "titulo": "Corriente eléctrica y circuitos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.corriente-y-circuitos"
+   ],
+   "url": "#/practica/fis-circuitos",
+   "ideas": [
+    "no-se-gasta",
+    "ohm-resistividad",
+    "serie-paralelo",
+    "fem-y-medidores",
+    "kirchhoff",
+    "potencia-joule"
+   ],
+   "papel": "/plantillas/fis-circuitos/papel.json",
+   "archivos": [
+    "/plantillas/fis-circuitos/generador.js",
+    "/plantillas/fis-circuitos/papel.json"
    ]
   },
   "fis-dinamica": {
@@ -11780,6 +11859,9 @@
     "/plantillas/numeros-complejos/index.html",
     "/plantillas/numeros-complejos/motor.js",
     "/plantillas/numeros-complejos/papel.json"
+   ],
+   "rehacer": [
+    "algebra.numeros-complejos"
    ]
   },
   "numeros-reales": {
@@ -12853,6 +12935,30 @@
     "/plantillas/rm-cuadros/papel.json"
    ]
   },
+  "rm-datos-ideas": {
+   "id": "rm-datos-ideas",
+   "titulo": "Tablas, gráficos y suficiencia: casillas, sectores, porcentajes, torneos, goles y datos que alcanzan",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-matematico.tablas-graficos-y-suficiencia"
+   ],
+   "url": "#/practica/rm-datos-ideas",
+   "ideas": [
+    "doble-entrada",
+    "barras-y-sectores",
+    "porcentaje-y-base",
+    "partidos-y-puntos",
+    "tabla-de-goles",
+    "suficiencia"
+   ],
+   "papel": "/plantillas/rm-datos-ideas/papel.json",
+   "archivos": [
+    "/plantillas/rm-datos-ideas/generador.js",
+    "/plantillas/rm-datos-ideas/papel.json"
+   ]
+  },
   "rm-deduccion": {
    "id": "rm-deduccion",
    "titulo": "Lo que se deduce: clases, frascos y condicionales",
@@ -13537,6 +13643,9 @@
     "/plantillas/tablas-graficos/index.html",
     "/plantillas/tablas-graficos/motor.js",
     "/plantillas/tablas-graficos/papel.json"
+   ],
+   "rehacer": [
+    "razonamiento-matematico.tablas-graficos-y-suficiencia"
    ]
   },
   "tema-idea-principal": {

@@ -468,6 +468,26 @@
     // terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
     { u: 'aritmetica.mezclas-y-aleaciones', p: 'prediccionMZ', e: 'estudiadaMZ',
       cambian: ['precio-medio', 'aspa', 'quilates'], antes: ['precio-medio', 'aspa', 'alcohol', 'quilates'] },
+    // Etapa 16 (10 dic): Extrapolación conservó caso-nuevo, condicional y mundos-posibles, los tres con otra Predice, y
+    // sumó criterio-del-autor (docs/etapa16/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las tres de
+    // antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'razonamiento-verbal.extrapolacion', p: 'prediccionEX', e: 'estudiadaEX',
+      cambian: ['caso-nuevo', 'condicional', 'mundos-posibles'], antes: ['caso-nuevo', 'condicional', 'mundos-posibles'] },
+    // Etapa 16 (10 dic): Tablas, gráficos y suficiencia de datos conservó suficiencia con otra Predice; leer-con-escala y
+    // puntos-de-una-liga dejaron su lugar a cinco ideas nuevas (docs/etapa16/propuesta-razonamiento-matematico.md). Quien
+    // terminó las tres de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.tablas-graficos-y-suficiencia', p: 'prediccionTG', e: 'estudiadaTG',
+      cambian: ['suficiencia'], antes: ['leer-con-escala', 'puntos-de-una-liga', 'suficiencia'] },
+    // Etapa 16 (10 dic): Corriente eléctrica y circuitos conservó sus seis ids, los seis con otra Predice y en otro orden
+    // (serie-paralelo pasa antes de fem-y-medidores), sin sumar ideas (docs/etapa16/propuesta-fisica.md): «Ya la estudié»
+    // no se toca.
+    { u: 'fisica.corriente-y-circuitos', p: 'prediccionCIR',
+      cambian: ['no-se-gasta', 'ohm-resistividad', 'serie-paralelo', 'fem-y-medidores', 'kirchhoff', 'potencia-joule'] },
+    // Etapa 16 (10 dic): Números complejos conservó sus seis ids, en otro orden y los seis con otra Predice
+    // (docs/etapa16/propuesta-algebra.md). Quien terminó las seis de antes conserva «Ya la estudié».
+    { u: 'algebra.numeros-complejos', p: 'prediccionNC', e: 'estudiadaNC',
+      cambian: ['forma-binomica', 'por-i-gira', 'conjugado-modulo', 'polar', 'raices', 'regiones'],
+      antes: ['por-i-gira', 'forma-binomica', 'conjugado-modulo', 'polar', 'raices', 'regiones'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

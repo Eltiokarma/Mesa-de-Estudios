@@ -217,6 +217,30 @@
      "respaldo": "hipotesis",
      "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
+    "C04-resta-los-cuadrados": {
+     "respaldo": "documentado",
+     "describe": "Toma i² como 1 al multiplicar (a + bi)(a − bi) y da a² − b² en vez de a² + b² (Seloane, Ramaila y Ndlovu, 2023)"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes": {
+     "respaldo": "hipotesis",
+     "describe": "Da z · z̄ como la suma de las partes sin signo, |a| + |b|, sin multiplicar"
+    },
+    "TAL-DOBLE-dobla-en-vez-de-elevar": {
+     "respaldo": "hipotesis",
+     "describe": "Dobla cada parte en vez de elevarla al cuadrado: 2|a| + 2|b|"
+    },
+    "TAL-SOLO-CENTRO-modulo-del-centro": {
+     "respaldo": "hipotesis",
+     "describe": "Da el módulo del centro del disco y olvida sumarle el radio"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes-del-centro": {
+     "respaldo": "hipotesis",
+     "describe": "Mide el centro sumando sus partes sin signo (|a| + |b|) en vez de usar Pitágoras, y le suma el radio"
+    },
+    "TAL-PIDE-OTRA-da-el-menor": {
+     "respaldo": "hipotesis",
+     "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
+    },
     "AL22-quitar-las-barras": {
      "respaldo": "parcial",
      "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"
@@ -2404,6 +2428,30 @@
     "T9": {
      "respaldo": "documentado",
      "describe": "Confunde el trabajo hecho por el gas con el hecho sobre el gas: cambia el signo de W (Meltzer 2001)."
+    },
+    "CIR-R-FOCO": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: divide el voltaje de los bornes entre la corriente y obtiene la resistencia del foco, no la interna."
+    },
+    "CIR-FEM-ENTRE-I": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: divide la fem entre la corriente y obtiene la resistencia de todo el circuito, foco incluido."
+    },
+    "CIR-SIN-DIVIDIR": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: toma la caída de voltaje en la pila, en voltios, como si fuera la resistencia interna, sin dividirla entre la corriente."
+    },
+    "CIR-SUMA-FEM": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: con dos baterías unidas por sus positivos, suma sus fem y todas las resistencias como si fuera una sola malla en serie."
+    },
+    "CIR-SUMA-SOLAS": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: suma la corriente que daría cada batería sola con la resistencia de en medio, como si no se estorbaran."
+    },
+    "CIR-RESTA-FEM": {
+     "respaldo": "hipotesis",
+     "describe": "Hipótesis: resta las fem de dos baterías que empujan hacia el mismo nudo, como si estuvieran en serie una contra otra."
     }
    },
    "pares": [
@@ -4474,6 +4522,30 @@
    "version": "1.2.0",
    "minutos": 17,
    "errores": {
+    "T09-promedia-porcentajes": {
+     "respaldo": "hipotesis",
+     "describe": "Promedia los porcentajes de dos grupos de distinto tamaño (T09)"
+    },
+    "T27-suma-porcentajes": {
+     "respaldo": "hipotesis",
+     "describe": "Suma porcentajes que tienen bases distintas"
+    },
+    "T01-un-solo-grupo": {
+     "respaldo": "hipotesis",
+     "describe": "Responde con el porcentaje de un solo grupo, el más grande"
+    },
+    "T01-partidos-con-ganador": {
+     "respaldo": "hipotesis",
+     "describe": "Responde los partidos con ganador en vez de los empatados"
+    },
+    "T23-empate-quita-dos": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que cada empate le quita 2 puntos al total del torneo"
+    },
+    "T22-partidos-dobles": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta cada partido dos veces: n(n − 1) partidos"
+    },
     "RM4-resta-en-encuentro": {
      "respaldo": "hipotesis",
      "describe": "Resta las rapideces cuando los móviles van uno hacia el otro (RM4)"
