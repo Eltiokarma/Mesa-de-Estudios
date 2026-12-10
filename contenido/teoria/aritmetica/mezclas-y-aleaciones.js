@@ -200,7 +200,7 @@
       { id: 'costo', valor: q.pm * q.T - q.c1 * q.p1, error: 'AT-CUAL', siFuera: v => `La resta está bien hecha, pero ${v} es lo que costaron los ${q.c2} kg juntos. Piden el precio de un kilo: falta dividir entre ${q.c2}.` },
     ], sol);
   }
-  const elLa = n => (/^(arroz|maíz|maní|trigo|café)/.test(n) ? 'el ' : 'la ') + n;
+  const elLa = n => (/^(arroz|maíz|maní|trigo|café)/.test(n) ? 'el ' : /^(pasas|lentejas)/.test(n) ? 'las ' : 'la ') + n;
 
   const precioMedio = {
     id: 'precio-medio',
@@ -283,7 +283,7 @@
     mundo: {
       hecho: 'El precio del dólar es un promedio ponderado',
       parrafos: [
-        'Cada día se cambian dólares en los bancos del Perú a precios un poco distintos. La Superintendencia de Banca, Seguros y AFP, la SBS, publica un solo precio para ese día, y lo llama «tipo de cambio promedio ponderado».',
+        'Cada día se cambian dólares en los bancos del Perú a precios un poco distintos. La Superintendencia de Banca, Seguros y AFP, la SBS, publica para ese día un solo precio de compra y uno de venta, y los llama «tipo de cambio promedio ponderado».',
         ['«Ponderado» quiere decir que no todos los precios pesan igual en ese promedio. Un precio pesa más cuando a ese precio se cambiaron más dólares, como el saco que pone más kilos en la mezcla.',
           { linea: ['precio medio = soles pagados en total ÷ dólares cambiados en total'] },
           'Por eso una sola operación grande mueve el promedio más que muchas operaciones chicas.'],
@@ -293,7 +293,7 @@
         opciones: [
           { id: 'c', texto: 'S/ 3,79', correcta: true },
           { id: 'prom', texto: 'S/ 3,75', error: 'AR15', siFuera: 'Sumar 3,70 + 3,80 y dividir entre 2 da 3,75: eso valdría con los mismos dólares a cada precio. A S/ 3,80 se cambiaron nueve veces más.' },
-          { id: 'cruz', texto: 'S/ 3,71', error: 'MZ-CRUZ', siFuera: 'Ese precio queda pegado a S/ 3,70, pero a S/ 3,70 se cambiaron menos dólares: el promedio se acerca al precio con más dólares.' },
+          { id: 'cruz', texto: 'S/ 3,71', error: 'MZ-CRUZ', siFuera: 'Cruzar los dólares con los precios da 3,71: los 1000 dólares a S/ 3,80 y los 9000 a S/ 3,70. Cada precio va con sus propios dólares, y el promedio se acerca al precio con más dólares.' },
         ],
         porque: `Por los ${f0(10000)} dólares se pagaron ${f0(37900)} soles en total. Al repartirlos sale S/ 3,79 por dólar: cerca de S/ 3,80, porque a ese precio se cambió casi todo.`,
       },
@@ -502,18 +502,20 @@
   const D_AGUA = 'El agua no trae parte pura: está al 0 %.';
   const D_100 = 'La parte pura sola está al 100 %.';
   const D_EVAP = 'Al hervir se evapora agua; lo disuelto se queda en la olla.';
-  const jarraFig = (z, a) => fig({ escenas: [fila([it('jarra', 'Zumo', [lt(z)], { tam: 0.8 }), it('jarra', 'Agua', [lt(a)], { tam: 0.8 }), it('jarra', 'Refresco', [D(lt(z + a)), V(pct(z / (z + a) * 100))])], ['+', '=']),
+  // Las tres jarras son del mismo tamaño (caben 16 L) y el líquido sube con los litros: el agua con 0 L va vacía.
+  const jarraFig = (z, a) => fig({ escenas: [fila([it('jarra', 'Zumo', [lt(z)], { nivel: z / 16 }), it('jarra', 'Agua', [lt(a)], { nivel: a / 16 }), it('jarra', 'Refresco', [D(lt(z + a)), V(pct(z / (z + a) * 100))], { nivel: (z + a) / 16 })], ['+', '=']),
     { escena: 'tiras', max: 16, tiras: [{ rotulo: 'Litros de zumo dentro del refresco', total: z + a, puro: z, texto: `${f0(z)} de ${f0(z + a)}` }] }] });
   const CTX_C = {
     refresco: { que: 'refresco de maracuyá', puro: 'zumo', u: 'L' },
-    nectar: { que: 'néctar de durazno', puro: 'pulpa', u: 'L' },
+    nectar: { que: 'néctar de durazno', puro: 'pulpa', u: 'L', fem: true },
     limonada: { que: 'limonada', puro: 'zumo de limón', u: 'L' },
     naranjada: { que: 'naranjada', puro: 'zumo de naranja', u: 'L' },
     almibar: { que: 'almíbar', puro: 'azúcar', u: 'kg' },
-    salmuera: { que: 'salmuera', puro: 'sal', u: 'kg' },
+    salmuera: { que: 'salmuera', puro: 'sal', u: 'kg', fem: true },
     jarabe: { que: 'jarabe de caña', puro: 'azúcar', u: 'kg' },
   };
   const uu = u => ({ L: 'litros', kg: 'kilos', g: 'gramos' }[u]);
+  const delP = cx => (cx.fem ? 'de la ' : 'del ') + cx.puro, loP = cx => (cx.fem ? 'la' : 'lo');
   const TOT = [6, 8, 10, 12, 15, 16, 20, 24, 30, 40, 50];
   function casoAgua(r, ids, idea = 'concentracion') {
     for (let i = 0; i < 800; i++) {
@@ -695,8 +697,8 @@
         texto: 'De 100 kg de leche fresca con 12,5 % de sólidos se quiere sacar leche con 25 % de sólidos. ¿Cuántos kilos de leche deben quedar?',
         opciones: [
           { id: 'c', texto: '50 kg', correcta: true },
-          { id: 'dif', texto: '75 kg', error: 'MZ-DIF', siFuera: 'El 25 % es la concentración que se busca, no los kilos de agua que se quitan: no se resta de los 100 kg.' },
-          { id: 'cual', texto: '87,5 kg', error: 'AT-CUAL', siFuera: 'Los 12,5 kg son los sólidos, y justo eso es lo que no se va. Lo que sale con el vapor es agua.' },
+          { id: 'dif', texto: '75 kg', error: 'MZ-DIF', siFuera: 'Restar 25 de los 100 kg da 75, pero el 25 % es la concentración que se busca, no los kilos de agua que se quitan.' },
+          { id: 'cual', texto: '87,5 kg', error: 'AT-CUAL', siFuera: 'Restar los 12,5 kg de sólidos a los 100 kg da 87,5, pero los sólidos son justo lo que no se va. Lo que sale con el vapor es agua.' },
         ],
         porque: 'Los 12,5 kg de sólidos siguen ahí. Para que sean el 25 %, la cuarta parte, el total debe ser cuatro veces 12,5 kg: se evapora la mitad de la leche.',
       },
@@ -1006,29 +1008,29 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'La tienda quiere 30 kg de mezcla que salga a S/ 12 el kilo, con la quinua de S/ 8 y la de S/ 14. ¿Cuántos kilos debe poner de la quinua de S/ 8?',
-      datos: ['Quinua blanca: S/ 8 el kilo. Quinua roja: S/ 14 el kilo.', 'Mezcla que se quiere: 30 kg, a S/ 12 el kilo.'],
+      pregunta: 'Otra tienda tiene quinua de S/ 9 el kilo y quinua de S/ 15. Quiere 30 kg de mezcla que salga a S/ 13 el kilo. ¿Cuántos kilos debe poner de la quinua de S/ 9?',
+      datos: ['Quinua blanca: S/ 9 el kilo. Quinua roja: S/ 15 el kilo.', 'Mezcla que se quiere: 30 kg, a S/ 13 el kilo.'],
       voz: 'Ahora sabes la meta y buscas los kilos.',
       opciones: [
         { id: 'c', texto: '10 kg', correcta: true },
-        { id: 'inv', texto: '20 kg', error: 'MZ-ASPA', siFuera: 'Repartir los 30 kg en partes de 1 y 2 está bien, pero al revés: con 20 kg de la barata la mezcla quedaría cerca de S/ 8, y la meta está más cerca de S/ 14.' },
-        { id: 'mitad', texto: '15 kg', error: 'AR15', siFuera: 'Con 15 kg de cada una la mezcla saldría justo al medio, a S/ 11. La meta es S/ 12, que está más cerca de la quinua cara.' },
-        { id: 'dist', texto: '4 kg', error: 'MZ-DIST', siFuera: 'De S/ 8 a S/ 12 sí hay 4 de distancia, pero son soles, no kilos. Las distancias dicen en qué razón van las cantidades.' },
+        { id: 'inv', texto: '20 kg', error: 'MZ-ASPA', siFuera: 'Repartir los 30 kg en partes de 1 y 2 está bien, pero al revés: con 20 kg de la barata la mezcla quedaría cerca de S/ 9, y la meta está más cerca de S/ 15.' },
+        { id: 'mitad', texto: '15 kg', error: 'AR15', siFuera: 'Con 15 kg de cada una la mezcla saldría justo al medio, a S/ 12. La meta es S/ 13, que está más cerca de la quinua cara.' },
+        { id: 'dist', texto: '4 kg', error: 'MZ-DIST', siFuera: 'De S/ 9 a S/ 13 sí hay 4 de distancia, pero son soles, no kilos. Las distancias dicen en qué razón van las cantidades.' },
       ],
-      dibujo: fig(fila([it('saco', 'De S/ 8', ['? kg']), it('saco', 'De S/ 14', ['? kg']), it('saco', 'Mezcla', [D('30 kg'), V('S/ 12 el kilo')])], ['+', '='])),
-      revelar: fig({ escenas: [fila([it('saco', 'De S/ 8', [S('10 kg')], { tam: 0.8 }), it('saco', 'De S/ 14', [S('20 kg')]), it('saco', 'Mezcla', [D('30 kg'), V('S/ 12 el kilo')])], ['+', '='])], nota: [S('80 + 280 = 360 soles, entre 30 kg')] }),
-      coincide: 'Coincide: 10 kg de la barata y 20 kg de la cara cuestan S/ 360, y son 30 kg.',
-      noCoincide: 'Revisemos: ¿de cuál de los dos precios está más cerca la meta de S/ 12?',
+      dibujo: fig(fila([it('saco', 'De S/ 9', ['? kg']), it('saco', 'De S/ 15', ['? kg']), it('saco', 'Mezcla', [D('30 kg'), V('S/ 13 el kilo')])], ['+', '='])),
+      revelar: fig({ escenas: [fila([it('saco', 'De S/ 9', [S('10 kg')], { tam: 0.8 }), it('saco', 'De S/ 15', [S('20 kg')]), it('saco', 'Mezcla', [D('30 kg'), V('S/ 13 el kilo')])], ['+', '='])], nota: [S('90 + 300 = 390 soles, entre 30 kg')] }),
+      coincide: 'Coincide: 10 kg de la barata y 20 kg de la cara cuestan S/ 390, y son 30 kg.',
+      noCoincide: 'Revisemos: ¿de cuál de los dos precios está más cerca la meta de S/ 13?',
     },
     mira: {
       pieza: PZ,
-      datos: aspaFig('S/ 8', 'S/ 14', 'S/ 12', { da: D('14 − 12 = 2', 2), db: D('12 − 8 = 4', 2), pie: { t: '2 + 4 = 6 partes para 30 kg', desde: 3 } }),
+      datos: aspaFig('S/ 9', 'S/ 15', 'S/ 13', { da: D('15 − 13 = 2', 2), db: D('13 − 9 = 4', 2), pie: { t: '2 + 4 = 6 partes para 30 kg', desde: 3 } }),
       voz: 'Lo que falta se paga con lo que sobra.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'A cada kilo de la quinua de S/ 8 le faltan S/ 4 para valer lo que la meta. A cada kilo de la de S/ 14 le sobran S/ 2.', ecuacion: ['12 − ', I('8'), ' = 4', SEP, I('14'), ' − 12 = 2'] },
-        { estado: { corte: 1 }, texto: 'Para que la mezcla salga justo a S/ 12, lo que falta en un saco se paga con lo que sobra en el otro. Cada kilo barato necesita 2 kilos caros.', ecuacion: [C1, ' × 4 = ', C2, ' × 2'] },
+        { estado: { corte: 0 }, texto: 'A cada kilo de la quinua de S/ 9 le faltan S/ 4 para valer lo que la meta. A cada kilo de la de S/ 15 le sobran S/ 2.', ecuacion: ['13 − ', I('9'), ' = 4', SEP, I('15'), ' − 13 = 2'] },
+        { estado: { corte: 1 }, texto: 'Para que la mezcla salga justo a S/ 13, lo que falta en un saco se paga con lo que sobra en el otro. Cada kilo barato necesita 2 kilos caros.', ecuacion: [C1, ' × 4 = ', C2, ' × 2'] },
         { estado: { corte: 2 }, texto: 'El aspa ordena esa cuenta: cada diferencia se escribe cruzada y da las partes del otro ingrediente. De la barata van 2 partes y de la cara, 4.', ecuacion: [fr(C1, C2), ' = ', fr('2', '4')] },
-        { estado: { corte: 3 }, texto: 'Son 6 partes para 30 kg: cada parte vale 5 kg. De la quinua de S/ 8 van 2 partes.', ecuacion: [O('30'), ' ÷ 6 = 5', SEP, '2 × 5 = ', F('10')] },
+        { estado: { corte: 3 }, texto: 'Son 6 partes para 30 kg: cada parte vale 5 kg. De la quinua de S/ 9 van 2 partes.', ecuacion: [O('30'), ' ÷ 6 = 5', SEP, '2 × 5 = ', F('10')] },
       ],
     },
     regla: {
@@ -1057,7 +1059,7 @@
         ],
         porque: 'Al maíz le faltan 12 puntos y a la soya le sobran 24. En el aspa, 24 partes son de maíz y 12 de soya: el doble de maíz, que es el que está más cerca de la meta.',
       },
-      fuente: 'Guías de formulación de raciones: método del cuadrado de Pearson (Servicio de Extensión Agrícola, Universidad de Puerto Rico, 2022).',
+      fuente: 'Cuadrado de Pearson para balancear raciones: Colorado State University Extension (ficha 1.618) y Ohio State University.',
     },
     ejemplos: null,
     resuelve: {
@@ -1242,7 +1244,7 @@
       respuesta: [{ negrita: 'C' }, ', ', F('10 L')] }),
   ];
   aspa.ejemplos = EJEMPLOS_AS;
-  juntar('aspa', EJEMPLOS_AS, ['t|30|8|14|12']);
+  juntar('aspa', EJEMPLOS_AS, ['t|30|9|15|13']);
 
   // ====================================================================================================================
   // ---------- Idea 4: retirar y reponer ----------
@@ -1264,14 +1266,14 @@
     }
     throw new Error('casoRR');
   }
-  const inicioRR = q => `De un bidón con ${q.T} L de ${q.cx.que} al ${pct(q.p0)} de ${q.cx.puro} se sacan ${q.x1} L y se completa con agua.`;
+  const inicioRR = q => `De un bidón con ${q.T} L de ${q.cx.que} al ${pct(q.p0)} de ${q.cx.puro} ${q.x1 === 1 ? 'se saca' : 'se sacan'} ${q.x1} L y se completa con agua.`;
   const enunRR = q => (q.veces === 1 ? `${inicioRR(q)} ¿Qué concentración queda?`
     : q.veces === 2 ? `${inicioRR(q)} Se remueve y se hace lo mismo otra vez. ¿Qué concentración queda?`
-      : `${inicioRR(q)} Después se sacan ${q.x2} L y se vuelve a completar. ¿Cuántos litros de ${q.cx.puro} quedan?`);
+      : `${inicioRR(q)} Después ${q.x2 === 1 ? 'se saca' : 'se sacan'} ${q.x2} L y se vuelve a completar. ¿Cuántos litros de ${q.cx.puro} quedan?`);
   function opcionesRR(q) {
     const f1 = 1 - q.k1, f2_ = 1 - q.k2;
     if (q.veces === 1) return opciones(q.pf, [
-      { id: 'igual', valor: q.p0, error: 'MZ-IGUAL', siFuera: v => `El total sí vuelve a ser ${q.T} L, pero no queda al ${v}: con los ${q.x1} L que salieron se fue parte del ${q.cx.puro}, y el agua no lo repone.` },
+      { id: 'igual', valor: q.p0, error: 'MZ-IGUAL', siFuera: v => `El total sí vuelve a ser ${q.T} L, pero no queda al ${v}: con los ${q.x1} L que salieron se fue parte ${delP(q.cx)}, y el agua no ${loP(q.cx)} repone.` },
       { id: 'sale', valor: q.p0 * f1, error: 'AT-CUAL', siFuera: v => `Tomar la fracción ${q.x1}/${q.T} de ${pct(q.p0)} da ${v}: eso es lo que se fue. Queda lo demás.` },
       { id: 'resta', valor: q.p0 - q.x1, error: 'MZ-RESTA', siFuera: v => `La concentración sí baja, pero restar los ${q.x1} L al ${pct(q.p0)} da ${v}: litros y porcentajes no se restan. Se multiplica por la fracción que queda.` },
       { id: 'puntos', valor: q.p0 - f1 * 100, error: 'MZ-PROP', siFuera: v => `Salió el ${pct(f1 * 100)} del bidón, bien, pero restarlo como puntos al ${pct(q.p0)} da ${v}: salió esa fracción de la parte pura, no esos puntos.` },
@@ -1279,14 +1281,14 @@
     if (q.veces === 2) return opciones(q.pf, [
       { id: 'resta', valor: q.p0 * (1 - 2 * f1), error: 'MZ-RESTA', min: 0, siFuera: v => `La primera vez sí se pierden ${f2(q.p0 * f1)} puntos, pero restar lo mismo otra vez da ${v}: la segunda vez sale menos ${q.cx.puro}, porque la mezcla ya está más aguada.` },
       { id: 'una', valor: q.p1, error: 'AT-CUAL', siFuera: v => `Tras la primera vez queda al ${v}, bien hallado. Falta la segunda: se vuelve a multiplicar por la fracción que queda.` },
-      { id: 'igual', valor: q.p0, error: 'MZ-IGUAL', siFuera: v => `El total sí vuelve a ser ${q.T} L cada vez, pero no queda al ${v}: con cada retiro se va parte del ${q.cx.puro}, y el agua no lo repone.` },
+      { id: 'igual', valor: q.p0, error: 'MZ-IGUAL', siFuera: v => `El total sí vuelve a ser ${q.T} L cada vez, pero no queda al ${v}: con cada retiro se va parte ${delP(q.cx)}, y el agua no ${loP(q.cx)} repone.` },
       { id: 'mitad', valor: q.p0 * q.k1 / 2, error: 'MZ-PROP', siFuera: v => `La primera vez está bien, pero dividir entre 2 por ser la segunda vez da ${v}: se multiplica otra vez por la fracción que queda, no entre el número de veces.` },
     ], pct, 4, { max: 100, min: 0 });
     return opciones(q.purof, [
-      { id: 'resta', valor: q.puro0 * (1 - f1 - f2_), error: 'MZ-RESTA', siFuera: v => `Restar del ${q.cx.puro} del inicio lo de cada retiro da ${v}, pero el segundo retiro se toma de lo que quedaba, que ya tenía menos ${q.cx.puro}.` },
+      { id: 'resta', valor: q.puro0 * (1 - f1 - f2_), error: 'MZ-RESTA', siFuera: v => `Restar ${delP(q.cx)} del inicio lo de cada retiro da ${v}, pero el segundo retiro se toma de lo que quedaba, que ya tenía menos ${q.cx.puro}.` },
       { id: 'una', valor: q.puro1, error: 'AT-CUAL', siFuera: v => `Tras el primer retiro quedan ${v}, bien hallado. Falta el segundo: sale la fracción ${q.x2}/${q.T} de eso.` },
       { id: 'salen', valor: q.puro0 * f1 * f2_, error: 'AT-CUAL', siFuera: v => `Multiplicar por las fracciones está bien, pero con las que salen da ${v}: se multiplica por las fracciones que quedan en el bidón.` },
-      { id: 'dos', valor: q.puro0 * q.k2, error: 'AT-CUAL', siFuera: v => `Contar solo el segundo retiro da ${v}: antes ya se había ido parte del ${q.cx.puro} con el primero.` },
+      { id: 'dos', valor: q.puro0 * q.k2, error: 'AT-CUAL', siFuera: v => `Contar solo el segundo retiro da ${v}: antes ya se había ido parte ${delP(q.cx)} con el primero.` },
     ], lt);
   }
   const frK = (x, T) => fr(`${T} − ${x}`, String(T));
@@ -1582,7 +1584,7 @@
     return opciones(q.pv, [
       { id: 'sin', valor: q.p * k, error: agua ? 'MZ-GRATIS' : 'PC-TOTAL', siFuera: v => (agua ? `Sumar la ganancia está bien, pero sobre ${sol(q.p)} da ${v}: ese es el costo del zumo solo. El agua no cuesta, pero sus litros también se venden.` : `Sumar la ganancia está bien, pero sobre ${sol(q.p)} da ${v}: ese costo reparte lo pagado entre los ${q.T} kg, y solo se venden ${q.N} kg.`) },
       { id: 'costo', valor: q.cu, error: 'AT-CUAL', siFuera: v => `El costo de cada ${q.cx.u} que se vende, ${v}, está bien hallado. Falta sumarle la ganancia del ${pct(q.g)}.` },
-      { id: 'prop', valor: q.p * (agua ? 1 - q.w / q.T : 1 + q.w / q.T) * k, error: 'MZ-PROP', siFuera: v => `Cambiar el costo por ${agua ? 'el agua' : 'lo que se malogró'} está bien, pero ${agua ? 'bajarlo' : 'subirlo'} en la fracción ${q.w}/${q.T} da ${v}: lo pagado, ${sol(q.pago)}, se reparte entre las ${q.N} unidades que se venden.` },
+      { id: 'prop', valor: q.p * (agua ? 1 - q.w / q.T : 1 + q.w / q.T) * k, error: 'MZ-PROP', siFuera: v => `Cambiar el costo por ${agua ? 'el agua' : 'lo que se malogró'} está bien, pero ${agua ? 'bajarlo' : 'subirlo'} en la fracción ${q.w}/${q.T} da ${v}: lo pagado, ${sol(q.pago)}, se reparte entre los ${q.N} ${q.cx.u === 'litro' ? 'L' : 'kg'} que se venden.` },
       { id: 'soles', valor: q.cu + q.g, error: 'PC-SOLES', siFuera: v => `El costo, ${sol(q.cu)}, está bien, pero sumarle ${q.g} soles da ${v}: el ${pct(q.g)} es un porcentaje del costo, no ${q.g} soles.` },
     ], sol);
   }
@@ -1618,7 +1620,7 @@
     return opciones(q.x, [
       { id: 'sinG', valor: q.sinG, error: 'AT-CUAL', min: 0.5, siFuera: v => `Repartir los ${sol(q.pago)} entre más litros está bien, pero con ${sol(q.v)} como costo da ${v}: ${sol(q.v)} es el precio de venta, que ya lleva la ganancia. El costo debe ser ${sol(q.cu)}.` },
       { id: 'total', valor: q.N, error: 'AT-CUAL', siFuera: v => `Los ${v} que debe haber en total están bien hallados. Piden solo el agua: falta restar los ${q.T} L de zumo.` },
-      { id: 'pct', valor: q.T * q.g / 100, error: 'MZ-K100', siFuera: v => `El ${pct(q.g)} de ${q.T} L da ${v}, pero la ganancia es un porcentaje del costo en soles, no de los litros.` },
+      { id: 'pct', valor: q.T * q.g / 100, error: 'MZ-BASE', siFuera: v => `El ${pct(q.g)} de ${q.T} L da ${v}, pero la ganancia es un porcentaje del costo en soles, no de los litros.` },
       { id: 'venta', valor: q.pago / (q.v * (1 - q.g / 100)) - q.T, error: 'MZ-BASE', siFuera: v => `Quitar la ganancia al precio de venta está bien, pero quitarle el ${pct(q.g)} de la venta da ${v}: la ganancia es del costo, y se divide entre ${f2(1 + q.g / 100)}.` },
     ], lt);
   }
@@ -1703,7 +1705,7 @@
     mundo: {
       hecho: 'Un tercio de los alimentos se pierde',
       parrafos: [
-        'La FAO, la organización de las Naciones Unidas para la alimentación, calculó en 2011 que cerca de un tercio de los alimentos que se producen en el mundo se pierde o se desperdicia antes de que alguien los coma.',
+        'La FAO, la organización de las Naciones Unidas para la alimentación, calculó en 2011 que cerca de un tercio de los alimentos que se producen en el mundo para las personas se pierde o se desperdicia antes de que alguien los coma.',
         ['En una tienda, la fruta que se malogra ya fue pagada, y ese costo no desaparece con ella. El vendedor lo reparte entre los kilos que sí logra vender.',
           { linea: ['costo por kilo = lo pagado ÷ kilos que se venden'] },
           'Por eso una parte de lo que pagas por un kilo de fruta cubre los kilos que no llegaron a venderse.'],
@@ -1790,7 +1792,7 @@
         if (tipo === 1) {
           const { c: q, ops } = conOpciones(() => casoAM(r, ['zumo', 'fresa']), opcionesAM);
           return { _tipo: 'am', _q: q, pregunta: enunAM(q), datos: [D_COSTOU, D_GAN], opciones: ops,
-            solucion: { texto: `Lo pagado, ${sol(q.pago)}, se reparte entre las ${q.N} unidades que se venden. A ese costo se le suma su ${pct(q.g)}.`, ecuacion: ecAM(q) } };
+            solucion: { texto: `Lo pagado, ${sol(q.pago)}, se reparte entre los ${q.N} ${q.cx.u === 'litro' ? 'L' : 'kg'} que se venden. A ese costo se le suma su ${pct(q.g)}.`, ecuacion: ecAM(q) } };
         }
         if (tipo === 2) {
           if (s % 2) {
@@ -2069,13 +2071,13 @@
       voz: 'Dieciocho partes de veinticuatro.',
       pasos: [
         { estado: { corte: 0 }, texto: 'Los quilates cuentan cuántas de 24 partes iguales de una pieza son oro puro. El oro puro tiene las 24: es de 24 quilates.' },
-        { estado: { corte: 1 }, texto: 'En el anillo, 18 de cada 24 partes son oro. Esa fracción es su ley: tres cuartos, que en decimal es 0,750.', ecuacion: [fr(I('18'), '24'), ' = ', fr('3', '4'), ' = 0,75'] },
+        { estado: { corte: 1 }, texto: 'En el anillo, 18 de cada 24 partes son oro. Esa fracción es su ley: tres cuartos, que en decimal es 0,750.', ecuacion: [fr(I('18'), '24'), ' = ', fr('3', '4'), ' = 0,750'] },
         { estado: { corte: 2 }, texto: 'De los 8 g del anillo, tres cuartos son oro: 6 g. Los otros 2 g son de otro metal, que lo hace más duro.', ecuacion: [fr('3', '4'), ' × ', O('8'), ' = ', F('6')] },
       ],
     },
     regla: {
-      texto: 'Una aleación es una mezcla de metales fundidos. Su ley, L, es la fracción de su peso que es metal fino. En el oro, la ley también se dice en quilates, K: cuántas de 24 partes son oro puro. Al fundir dos aleaciones se suma el metal fino y se suman los pesos, como en toda mezcla.',
-      ecuacion: ['L = ', fr('metal fino', O('peso total')), SEP, 'K = 24 × L', SEP, fr('30', O('40')), ' = 0,75', SEP, '24 × 0,75 = ', I('18')],
+      texto: 'Una aleación es una mezcla de metales fundidos. Su ley, L (esta L no es la de litros), es la fracción de su peso que es metal fino. En el oro, la ley también se dice en quilates, K: cuántas de 24 partes son oro puro. Al fundir, se suman el metal fino y los pesos.',
+      ecuacion: ['L = ', fr('metal fino', O('peso total')), SEP, 'K = 24 × L', SEP, fr('30', O('40')), ' = 0,750', SEP, '24 × 0,750 = ', I('18')],
       condicion: 'la ley y el peso hablan del mismo metal fino y nada se pierde al fundir; el cobre, o cualquier metal sin oro, entra con ley 0.',
       voz: 'Metal fino entre peso total.',
       dibujo: joyaFig(30, 10),
@@ -2171,10 +2173,10 @@
 
   // ---------- Ejemplos resueltos de «Aleaciones: ley y quilates» ----------
   // Comprobados al cargar y aparte: 1 → 0,750 · 2 → 12 quilates · 3 → 7 g · 4 → 37 g · 5 → 0,900 · 6 → 18 quilates ·
-  // 7 → 18 quilates · 8 → 0,860 · 9 → 2 g · 10 → 16 g · 11 → 12 g (E) · 12 → 19 quilates (A) · 13 → 0,890 (D) ·
+  // 7 → 18 quilates · 8 → 0,860 · 9 → 2 g · 10 → 16 g · 11 → 12 g (E) · 12 → 19 quilates (A) · 13 → 0,920 (D) ·
   // 14 → 20 g (C) · 15 → 40 g (B).
   comprobar('ejemplos de la idea 6', [[18 / 24, 0.75], [24 * 0.5, 12], [14 / 24 * 12, 7], [0.925 * 40, 37], [9 / 10, 0.9], [(10 * 24 + 30 * 16) / 40, 18], [15 / 20 * 24, 18],
-    [(30 * 0.9 + 20 * 0.8) / 50, 0.86], [16 * 3 / 24, 2], [12 / (18 / 24), 16], [36 * 20 / 15 - 36, 12], [(20 * 18 + 10 * 21) / 30, 19], [(60 * 0.95 + 40 * 0.8) / 100, 0.89], [30 * (18 - 14) / (24 - 18), 20], [60 * (0.9 - 0.8) / (0.95 - 0.8), 40]]);
+    [(30 * 0.9 + 20 * 0.8) / 50, 0.86], [16 * 3 / 24, 2], [12 / (18 / 24), 16], [36 * 20 / 15 - 36, 12], [(20 * 18 + 10 * 21) / 30, 19], [(80 * 0.95 + 20 * 0.8) / 100, 0.92], [30 * (18 - 14) / (24 - 18), 20], [60 * (0.9 - 0.8) / (0.95 - 0.8), 40]]);
   const EJEMPLOS_QU = [
     ejemplo({ nivel: 1, titulo: 'De quilates a ley', caso: 'kl|18',
       enunciado: 'Una pulsera es de oro de 18 quilates. ¿Cuál es su ley?',
@@ -2212,8 +2214,8 @@
     ejemplo({ nivel: 2, titulo: 'Oro puro con cobre', caso: 'cv|quilates|20|18',
       enunciado: 'Se funden 15 g de oro puro con 5 g de cobre. ¿De cuántos quilates es la aleación?',
       datos: [D_LEY, D_K],
-      solucion: [{ texto: 'La aleación pesa 20 g y tiene 15 g de oro: su ley es tres cuartos.', ecuacion: [fr('15', O('20')), ' = 0,75'] },
-        { texto: 'Los quilates son 24 veces la ley.', ecuacion: ['24 × 0,75 = ', F('18')] }],
+      solucion: [{ texto: 'La aleación pesa 20 g y tiene 15 g de oro: su ley es tres cuartos.', ecuacion: [fr('15', O('20')), ' = 0,750'] },
+        { texto: 'Los quilates son 24 veces la ley.', ecuacion: ['24 × 0,750 = ', F('18')] }],
       respuesta: [F('18 quilates')] }),
     ejemplo({ nivel: 2, titulo: 'Dos platas distintas', caso: 'pl2|30|0.9|20|0.8',
       enunciado: 'Se funden 30 g de plata de ley 0,900 con 20 g de plata de ley 0,800. ¿Qué ley tiene la aleación?',
@@ -2230,8 +2232,8 @@
     ejemplo({ nivel: 2, titulo: 'El peso de la joya', caso: 'peso|12|18',
       enunciado: 'Una joya de oro de 18 quilates tiene 12 g de oro puro. ¿Cuánto pesa la joya entera?',
       datos: [D_LEY, D_K],
-      solucion: [{ texto: 'Su ley es 18/24, que es 0,75: el oro puro es tres cuartos del peso.', ecuacion: ['0,75 × ', O('peso'), ' = 12'] },
-        { texto: 'El peso total sale de dividir el oro entre la ley.', ecuacion: ['12 ÷ 0,75 = ', F('16')] }],
+      solucion: [{ texto: 'Su ley es 18/24, que es 0,750: el oro puro es tres cuartos del peso.', ecuacion: ['0,750 × ', O('peso'), ' = 12'] },
+        { texto: 'El peso total sale de dividir el oro entre la ley.', ecuacion: ['12 ÷ 0,750 = ', F('16')] }],
       respuesta: [F('16 g')] }),
     ejemplo({ nivel: 3, titulo: 'Cobre para bajar a 15', caso: 'ag|36|20|15',
       enunciado: 'Un joyero tiene 36 g de oro de 20 quilates. ¿Cuántos gramos de cobre debe fundir con ellos para que quede de 15 quilates?',
@@ -2247,7 +2249,7 @@
       datos: [D_K, D_FUND, 'Impureza: la parte de la aleación que no es metal fino.'],
       alternativas: ['19 quilates', '11 quilates', '19,5 quilates', '18 quilates', '20 quilates'], correcta: '19 quilates',
       errores: { '11 quilates': (20 * 6 + 10 * 21) / 30, '19,5 quilates': (18 + 21) / 2, '18 quilates': 18, '20 quilates': (20 * 21 + 10 * 18) / 30 },
-      solucion: [{ texto: 'Con 25 % de impureza, el 75 % es oro: la ley es 0,75, que son 18 quilates.', ecuacion: ['24 × 0,75 = 18'] },
+      solucion: [{ texto: 'Con 25 % de impureza, el 75 % es oro: la ley es 0,750, que son 18 quilates.', ecuacion: ['24 × 0,750 = 18'] },
         { texto: 'Ahora se funden 20 g de 18 quilates con 10 g de 21 quilates.', ecuacion: [fr([O('20'), ' × ', I('18'), ' + ', O('10'), ' × ', I('21')], [O('30')]), ' = ', fr('570', O('30')), ' = ', F('19')] }],
       explica: '**B** usa la impureza como si fuera la ley: 25 % son 6 quilates, y sale 11; **C** promedia 18 y 21 sin mirar los pesos; **D** se queda con la primera pieza, y **E** cruza los pesos: (20 × 21 + 10 × 18) ÷ 30 = 20.',
       respuesta: [{ negrita: 'A' }, ', ', F('19 quilates')] }),
@@ -2300,7 +2302,7 @@
     { termino: 'concentración', formas: ['concentración', 'concentraciones'], def: 'El porcentaje de una mezcla que es parte pura: la parte pura entre el total de la mezcla, por 100.',
       simple: 'Qué tan cargada está una mezcla.',
       ejemplos: ['Un refresco con 1 L de zumo en 4 L está al 25 %.', 'El agua sola está al 0 %; el zumo solo, al 100 %.', 'En algunos exámenes va en grados: 35° es 35 %.'] },
-    { termino: 'parte pura', formas: ['parte pura', 'partes puras'], def: 'Lo que se sigue dentro de una mezcla: el zumo de un refresco o el azúcar de un almíbar.',
+    { termino: 'parte pura', formas: ['parte pura', 'partes puras'], def: 'Lo que se cuenta aparte dentro de una mezcla: el zumo de un refresco o el azúcar de un almíbar.',
       simple: 'Lo que le da el sabor a la mezcla.',
       ejemplos: ['La pulpa de un néctar.', 'La sal disuelta en el agua de las aceitunas.', 'No se va cuando el agua se evapora.'] },
     { termino: 'evaporar', formas: ['evaporar', 'evapora', 'evaporarla', 'evaporaron', 'se evapora'], def: 'Pasar de líquido a vapor. Al hervir una mezcla con agua, el agua se va y lo disuelto se queda.',
@@ -2370,7 +2372,7 @@
     },
     glosario: GLOSARIO,
     historia: {
-      texto: 'Los problemas de mezclas son mucho más antiguos que la química moderna. En el siglo XIII, Yang Hui comentó problemas de los Nueve capítulos donde un objeto junta materiales de masas distintas, y había que recuperar las cantidades a partir de los totales. No usaban porcentajes ni nuestros símbolos, pero la estructura es la misma: cada parte aporta según cuánto hay de ella.',
+      texto: 'Los problemas de mezclas son mucho más antiguos que la química moderna. En el siglo XIII, Yang Hui resolvió a su manera un problema de los Nueve capítulos: un cubo de jade y piedra, que pesan distinto: con su peso total se halla cuánto hay de cada uno. No usaban porcentajes ni nuestros símbolos, pero la estructura es la misma: cada parte aporta según cuánto hay de ella.',
       pregunta: '¿Cómo sabrías cuánto oro tiene una joya sin separarlo?',
       fuente: { titulo: 'O’Connor y Robertson, Yang Hui — MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/' },
     },

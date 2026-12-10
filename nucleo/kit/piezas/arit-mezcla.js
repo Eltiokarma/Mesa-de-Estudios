@@ -8,9 +8,10 @@
  *
  * Una figura apila una o más escenas: datos = { escenas: [escena, …], nota } o una sola escena en `escena` (con sus
  * campos al mismo nivel). Escenas:
- *   recipientes { items: [{ icono, titulo, lineas: [texto, …], tam, desde }], signos: ['+', '='] }: de uno a tres
+ *   recipientes { items: [{ icono, titulo, lineas: [texto, …], tam, nivel, desde }], signos: ['+', '='] }: de uno a tres
  *                 recipientes en fila (saco, jarra, olla, bidon, lingote, anillo), cada uno con su título arriba y hasta
- *                 tres líneas debajo; entre uno y otro puede ir un signo. tam (0,6 a 1) achica el dibujo.
+ *                 tres líneas debajo; entre uno y otro puede ir un signo. tam (0,6 a 1) achica el dibujo; nivel (0 a 1, solo la
+ *                 jarra) es la altura del líquido, y con 0 la jarra va vacía.
  *   tiras       { tiras: [{ rotulo, total, puro, texto, desde }], max }: tiras a la misma escala (el largo es la cantidad
  *                 total); la parte pura va rellena desde la izquierda. Es una cuenta, no una foto: en la mezcla real lo
  *                 puro está repartido.
@@ -70,10 +71,15 @@
         + `<path d="${P([[-3, -15.5], [-5.5, -19.5], [5.5, -19.5], [3, -15.5]])}" fill="none" ${st}/>`
         + `<path d="${P([[-3.4, -15.5], [3.4, -15.5]])}" fill="none" stroke="${c}" stroke-width="${n(2.4 * Math.max(0.8, Math.min(1.6, e)))}" stroke-linecap="round"/>`
         + `<path d="${P([[-4, -5], [-1.5, -6.5], [1.5, -5], [4, -6.5]])}" fill="none" ${st}/>`;
-      // Jarra: pico a la izquierda, asa a la derecha y el líquido hasta la mitad.
-      case 'jarra': return `<path d="${P([[-5.5, -1], [-6.5, -15], [-9, -18], [-4.5, -17], [4, -17], [5, -1]])}Z" fill="none" ${st}/>`
-        + `<path d="${P([[-5.6, -1.6], [-6.2, -10.5], [4.5, -10.5], [4.9, -1.6]])}Z" fill="${c}" fill-opacity="0.2" stroke="none"/>`
+      // Jarra: pico a la izquierda, asa a la derecha y el líquido hasta la mitad; con o.nivel (0 a 1), el líquido sube
+      // con los litros (1 es la jarra llena hasta el borde del cuerpo) y con 0 la jarra va vacía.
+      case 'jarra': {
+        const nv = o.nivel === undefined ? null : Math.max(0, Math.min(1, +o.nivel || 0)), yl = nv === null ? -10.5 : -1.6 - 13.4 * nv;
+        const xi = y => -5.5 - (-1 - y) / 14, xd = y => 5 - (-1 - y) / 16;
+        return `<path d="${P([[-5.5, -1], [-6.5, -15], [-9, -18], [-4.5, -17], [4, -17], [5, -1]])}Z" fill="none" ${st}/>`
+        + (nv === 0 ? '' : `<path data-liquido="si" d="${P([[-5.6, -1.6], [xi(yl) - 0.1, yl], [xd(yl) - 0.1, yl], [4.9, -1.6]])}Z" fill="${c}" fill-opacity="0.2" stroke="none"/>`)
         + `<path d="M${X(4.3)} ${Y(-14)}A${R(4.5)} ${R(4.5)} 0 0 1 ${X(4.7)} ${Y(-5)}" fill="none" ${st}/>`;
+      }
       // Olla con tapa, perilla y dos asas.
       case 'olla': return `<rect x="${X(-8)}" y="${Y(-11)}" width="${R(16)}" height="${R(10)}" rx="${R(2)}" ${lleno} ${st}/>`
         + `<path d="${P([[-9, -12.5], [9, -12.5]])}${P([[-8, -8], [-10, -8]])}${P([[8, -8], [10, -8]])}" fill="none" ${st}/>`
@@ -103,7 +109,7 @@
       if (!ve(z, corte)) return;
       const x0 = M + cw * i, cx = x0 + cw / 2, lim = { min: x0 + 1, max: x0 + cw - 1 };
       if (z.titulo) s += rot(cx, y0 + 16, z.titulo, corte, Object.assign({ ancla: 'middle', peso: 700, tam: 14 }, lim));
-      s += icono(z.icono || 'saco', cx, base, { s: S * Math.max(0.6, Math.min(1, z.tam || 1)) });
+      s += icono(z.icono || 'saco', cx, base, { s: S * Math.max(0.6, Math.min(1, z.tam || 1)), nivel: z.nivel });
       (z.lineas || []).forEach((l, j) => { s += rot(cx, base + 19 + 19 * j, l, corte, Object.assign({ ancla: 'middle', tam: 14 }, lim)); });
     });
     (d.signos || []).forEach((sg, i) => { if (i < k - 1 && sg) s += rot(M + cw * (i + 1), top + S / 2 + 7, sg, corte, { ancla: 'middle', peso: 700, tam: 18 }); });

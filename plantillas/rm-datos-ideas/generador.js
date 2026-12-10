@@ -123,7 +123,7 @@
     return cerrar(rng, { datos: { tipo: 'veces', a, b, min }, correcta: x, texto: y => `${num(y)} ${y === 1 ? 'vez' : 'veces'}`,
       errores: [h('T11', (a - min) / (b - min), `Esa es la razón de las alturas dibujadas, que nacen en ${min} y no en 0.`), h('T01', b / a, 'Dividiste el menor entre el mayor: la pregunta es al revés.'), h('T08', a - b, '«Cuántas veces» compara dividiendo, no restando.'), h('T11', a / (b - min), 'A una barra le quitaste el inicio del eje y a la otra no.')],
       enunciado: [`En un gráfico de barras cuyo eje vertical empieza en ${min}, el techo de la barra de quinua está en ${a} kg y el de la barra de cañihua, en ${b} kg.`],
-      pregunta: ['¿Cuántas veces la venta de cañihua es la venta de quinua?'],
+      pregunta: ['¿Cuántas veces cabe la venta de cañihua en la de quinua?'],
       solucion: [[`Se dividen los valores que marca la escala, no las alturas dibujadas: ${a} ÷ ${b} = ${num(x)}.`]] });
   }
   function tSecDif(rng) {

@@ -45,6 +45,8 @@ Se usaron los códigos de error T01 a T19, la idea de «dirección de la celda»
 8. **(Cierre) Largos de Predice y de «En el mundo» de suficiencia:** la correcta era la más larga («Sí: cuestan S/ 32, sea cual sea cada precio») y en «En el mundo», la más corta; se reescribieron para quedar en medio. En la Predice de goles, «No se puede saber» pasó a «No se sabe» (la correcta era la más corta).
 9. **(Cierre) Fugas de valor en ejercicios numéricos:** en «empates», con E par entra la opción «la mitad» (T23), menor que la correcta (antes la correcta era casi siempre la menor); en «general» (idea 1), «cruzada» pasó delante de «general» (la correcta era la menor el 100 %; ahora 59 %). Quedan, para el auditor: en la casilla y el partido de la tabla de goles, la correcta sigue siendo la menor la mitad de las veces o más, porque los errores reales suman de más.
 10. **(Cierre) tg-02 de la prueba del curso:** el verificador sí cuadraba; fallaba la regla de que cada dato del ítem esté en cifras en el enunciado («Cinco equipos…», «Seis colegios…»). Se reescribió «En un barrio de Juliaca, 5 equipos…» y «En Puno, 6 colegios…». Los dos pares quedan en la reserva.
+11. **(Cierre) «¿Cuántas veces el valor de B es el valor de A?» pasó a «¿Cuántas veces cabe el valor de B en el de A?»** (Predice de la idea 2, sus ejercicios, sus Datos y la práctica): la frase de antes se lee en los dos sentidos.
+12. **(Cierre) La figura de la regla de suficiencia ya no pone ✗ en las tarjetas:** en el juego la ✗ dice «el caso no cumple este dato» y en la regla decía «este dato no alcanza solo». Ahora la nota dice «Solos no alcanzan; juntos: S/ 4».
 
 ## Estado al cerrar el constructor (10 dic)
 

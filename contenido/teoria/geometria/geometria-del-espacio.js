@@ -378,15 +378,16 @@
   function cierra(a, b, c) { const m = Math.max(a, b, c); return a + b + c < 360 && m < a + b + c - m; }
   function triDes(a, b, c, o = {}) {
     const R = 2.6, O = [0, 0], cortes = [0, a, a + b, a + b + c], ts = o.ts || [`${a}°`, `${b}°`, `${c}°`], op = [0.07, 0.15, 0.24];
-    return {
+    return acomodar({
       alt: o.alt || `Las tres caras de un rincón, de ${a}°, ${b}° y ${c}°, abiertas sobre la mesa alrededor del vértice O: suman ${a + b + c}°.`,
       alto: o.alto || 230, vista: { x: [-3.2, 3.2], y: [-3.2, 3.2] },
       puntos: [pt('O', O, a + b + c <= 330 ? { rotulo: 'O', lado: 90 + (a + b + c) / 2 } : {}), pt('E0', U.polar(O, R, -90), { sinPunto: true }), pt('E1', U.polar(O, R, -90 + a), { sinPunto: true }),
         pt('E2', U.polar(O, R, -90 + a + b), { sinPunto: true }), pt('E3', U.polar(O, R, -90 + a + b + c), { sinPunto: true })],
       regiones: [0, 1, 2].map(i => ({ puntos: [O, ...U.arco(O, R, -90 + cortes[i], -90 + cortes[i + 1], 24)], opacidad: op[i], sinBorde: false })),
       segmentos: [{ de: 'O', a: 'E0', color: 'o', grosor: 'variable' }, { de: 'O', a: 'E3', color: 'o', grosor: 'variable' }],
-      rotulos: [0, 1, 2].map(i => { const m = U.polar(O, R * 0.62, -90 + (cortes[i] + cortes[i + 1]) / 2); return { x: m[0], y: m[1], texto: ts[i], color: 'h' }; }),
-    };
+      // Una cara angosta (menos de 35°) no tiene sitio adentro: su medida va afuera del arco.
+      rotulos: [0, 1, 2].map(i => { const m = U.polar(O, R * (cortes[i + 1] - cortes[i] < 35 ? 1.2 : 0.62), -90 + (cortes[i] + cortes[i + 1]) / 2); return { x: m[0], y: m[1], texto: ts[i], color: 'h' }; }),
+    });
   }
 
   // Ayudas para escribir ejemplos: un paso del resuelto y una raíz.
@@ -810,7 +811,7 @@
   const MUNDO2 = {
     hecho: 'En Juliaca hay dos mediodías sin sombra al año',
     parrafos: [
-      'Juliaca y Puno están entre los trópicos, a unos 15,5° al sur del ecuador. Por eso, dos veces al año, a comienzos de noviembre y de febrero, el sol del mediodía pasa casi exactamente por encima de la ciudad y sus rayos caen perpendiculares al piso.',
+      'Juliaca y Puno están entre los trópicos, entre 15,5° y 16° al sur del ecuador. Por eso, dos veces al año, a comienzos de noviembre y de febrero, el sol del mediodía pasa casi exactamente por encima de la ciudad y sus rayos caen perpendiculares al piso.',
       'Ese mediodía, la sombra de cada cosa es su proyección ortogonal sobre el piso. Un poste bien parado se queda sin sombra, porque todos sus puntos bajan al mismo pie. Un poste inclinado sí la tiene, y esa sombra mide lo mismo que su proyección.',
     ],
     pregunta: {
@@ -823,7 +824,7 @@
       ],
       porque: 'Tubo, sombra y altura forman un triángulo rectángulo de 30° y 60°. La sombra está junto al ángulo de 60°, frente al de 30°: mide la mitad del tubo.',
     },
-    fuente: 'Latitud de Juliaca (15,5° S) y declinación del Sol: el paso cenital ocurre cuando la declinación iguala la latitud (NOAA, Solar Calculator).',
+    fuente: 'Latitudes de Juliaca (15,5° S) y Puno (15,8° S); el sol pasa por el cenit cuando su declinación iguala la latitud (NOAA)',
   };
   const NOT2 = [[30, 2], [60, 2], [45, 1], [37, 5], [53, 5]];   // ángulo y de cuánto en cuánto va la hipotenusa
   function casoAng2(r) { const [th, paso] = r.de(NOT2.filter(q => q[0] !== 45)), L = paso * r.ent(2, 8); const [op, ad] = CAT[th](L); return { th, L, op, ad, u: th === 45 ? '√2' : '' }; }
@@ -1083,7 +1084,7 @@
       ],
       porque: 'El camino más corto de un punto a una recta es el perpendicular, y por las tres perpendiculares ese camino es también el que más baja por cada metro.',
     },
-    fuente: 'USGS, guía de lectura de mapas topográficos: el agua escurre en perpendicular a las curvas de nivel.',
+    fuente: 'Junta de Agua y Suelos de Minnesota (BWSR), guía para delimitar cuencas: el agua baja en ángulo recto a las curvas de nivel.',
   };
   function resuelve3(s) {
     const r = azar(s + 900), [x, y, c] = r.de(TERNAS), [h, d] = s % 4 < 2 ? [x, y] : [y, x];
@@ -1331,6 +1332,8 @@
         p('8 m suma las dos aguas; 4 m supone un triángulo equilátero; 4√2 m supone un diedro de 90°; 2√3 m es solo la mitad.')],
       respuesta: ['Hay ', dF('4√3 m'), ', unos 6,93 m'] },
   ];
+  // La laptop de la predicción, a 30°, se ve chata: una vista más cerrada la agranda y deja sitio a los rótulos.
+  const V30 = { x: [-1.4, 3.6], y: [-1.5, 2.2] };
   const PRED4 = 'Una laptop está abierta 30°: ese es el diedro entre su pantalla y su teclado. El borde alto de la pantalla está a 24 cm de la bisagra. ¿A qué altura queda ese borde sobre el teclado?';
   const MUNDO4 = {
     hecho: 'Los paneles solares se inclinan según la latitud',
@@ -1444,13 +1447,13 @@
         { id: 'arista', texto: '24 cm', error: 'GE-ESP8', siFuera: '24 cm es la distancia del borde a la bisagra, medida sobre la pantalla. La altura baja en perpendicular al teclado y es menor.' },
         { id: 'prop', texto: '8 cm', error: 'GE-ESP7', siFuera: 'Es cierto que 30° es la tercera parte de 90°, pero la altura no se reparte así: 8 cm sale de una regla de tres que aquí no vale.' },
       ],
-      dibujo: fig(diedro(30, { OP: '24 cm', PH: '?', lO: null, lH: null, lP: null, alt: 'Una laptop abierta 30°: el borde alto de la pantalla está a 24 cm de la bisagra; su altura sobre el teclado lleva «?».' })),
-      revelar: fig(diedro(30, { OP: '24 cm', PH: '12 cm', alt: 'La altura del borde de la pantalla mide 12 cm: es el cateto frente a 30° de un triángulo de hipotenusa 24 cm.' })),
+      dibujo: fig(diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '?', lO: null, lH: null, lP: null, alt: 'Una laptop abierta 30°: el borde alto de la pantalla está a 24 cm de la bisagra; su altura sobre el teclado lleva «?».' })),
+      revelar: fig(diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '12 cm', alt: 'La altura del borde de la pantalla mide 12 cm: es el cateto frente a 30° de un triángulo de hipotenusa 24 cm.' })),
       coincide: 'Coincide: la altura es el cateto frente a 30°, la mitad de 24 cm.',
       noCoincide: 'Revisemos: en la sección perpendicular a la bisagra hay un triángulo rectángulo con 30° en la bisagra e hipotenusa de 24 cm. La altura está frente a 30°: 12 cm.',
     },
     mira: {
-      datos: diedro(30, { OP: '24 cm', PH: '12 cm', pasos: { a: 1, h: 2 }, alt: 'La sección perpendicular a la bisagra: OP de 24 cm, el ángulo de 30° en O y la altura PH de 12 cm.' }),
+      datos: diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '12 cm', pasos: { a: 1, h: 2 }, alt: 'La sección perpendicular a la bisagra: OP de 24 cm, el ángulo de 30° en O y la altura PH de 12 cm.' }),
       voz: 'El diedro vive en la sección perpendicular a la arista.',
       pasos: [
         { estado: { corte: 0 }, texto: 'P es un punto del borde alto de la pantalla. OP va por la pantalla, perpendicular a la bisagra, y mide 24 cm.', ecuacion: junto([dO('OP'), ' = 24 cm']) },
@@ -1725,7 +1728,7 @@
     },
     regla: {
       texto: 'Dos rectas cruzadas no se cortan ni son paralelas: no caben en un mismo plano. Su ángulo es el que forma una de ellas con una paralela a la otra que la corte. Su distancia es el largo de la perpendicular común: el único segmento que toca a las dos y forma 90° con cada una.',
-      ecuacion: [junto(['s′ ∥ s', FL, dH('φ'), ' = ángulo entre r y s′']), RL, junto([dI('MN'), ' ⊥ r', Y, dI('MN'), ' ⊥ s', FL, 'd = ', dI('MN')])],
+      ecuacion: [junto([dH('φ'), ' = ángulo entre r y s′']), RL, junto(['con s′ ∥ s']), RL, junto([dI('MN'), ' ⊥ r', Y, dI('MN'), ' ⊥ s']), RL, junto(['→ d = ', dI('MN')])],
       condicion: 'el segmento es perpendicular a las dos rectas; uno que las une y forma 90° con una sola no mide la distancia: es más largo.',
       voz: 'Ángulo: traslada una. Distancia: perpendicular a las dos.',
       dibujo: fig(puente(60, 4, { ang: 'φ', alt: 'Dos rectas cruzadas r y s; la sombra de s sobre el plano de r forma con r el ángulo φ; MN es perpendicular a las dos.' })),
@@ -1869,7 +1872,7 @@
       ],
       porque: 'Las caras de un triedro suman menos de 360°. Tres ángulos de 135° suman 405°: no caben alrededor de un punto ni siquiera en un plano.',
     },
-    fuente: 'Balón Telstar (Adidas, Mundial de 1970): icosaedro truncado de 20 hexágonos y 12 pentágonos.',
+    fuente: 'Balón Telstar (Adidas, Mundial de México 1970): 32 gajos con forma de icosaedro truncado, 20 hexágonos y 12 pentágonos.',
   };
   const rangoDe = (a, b) => [Math.abs(a - b), Math.min(a + b, 360 - a - b)];
   // Pares que ya usan la predicción, la misión y los ejemplos: «Así se resuelve» y «Ahora tú» no los repiten.

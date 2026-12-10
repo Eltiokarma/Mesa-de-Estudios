@@ -32,7 +32,7 @@ function resolver(ideaId, e) {
   if (ideaId === 'barras-y-sectores') {
     if (d.escena === 'barras') {
       if (/suman las/.test(t)) return String(d.barras.reduce((a, b) => a + b.v, 0));
-      const [, B, A] = t.match(/valor de «(.+?)» es el valor de «(.+?)»/), v = x => d.barras.find(b => b.n === x).v;
+      const [, B, A] = t.match(/cabe el valor de «(.+?)» en el de «(.+?)»/), v = x => d.barras.find(b => b.n === x).v;
       return `${Math.round(v(A) / v(B) * 100) / 100}v`;
     }
     const k = d.partes.findIndex(p => p.rot === '?'), T = d.total ? n(d.total.replace('Total:', '')) : null;

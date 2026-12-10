@@ -1996,7 +1996,7 @@
       alt: `Plano complejo: el punto fijo z₀ = ${fz(C6)}, el punto z = ${fz(z)} y el tramo que los une.` });
   };
   const d2 = v => (v.a - C6[0]) ** 2 + (v.b - C6[1]) ** 2;
-  const CIRC6 = { ventana: [-2, -3, 6, 5], puntos: [pt([2, 1], 'i', 'z₀')] };
+  const CIRC6 = { ventana: [-2, -3, 6, 5], puntos: [pt([2, 1], 'i', '2 + i')] };
   const regiones = {
     id: 'regiones',
     titulo: 'El módulo mide distancias',
@@ -2038,7 +2038,7 @@
     predice: {
       pregunta: 'Si marcaras todos los complejos z, no solo los de la cuadrícula, que cumplen |z − (2 + i)| = 3, ¿qué figura formarían?',
       datos: ['|z − (2 + i)| es la distancia entre el punto z y el punto 2 + i'],
-      voz: 'Todos los puntos a la misma distancia de uno fijo.',
+      voz: 'Imagina muchos z que cumplen. ¿Dónde caen?',
       opciones: [
         { id: 'c', texto: 'Una circunferencia de centro 2 + i y radio 3', correcta: true },
         { id: 'origen', texto: 'Una circunferencia de centro 0 y radio 3', error: 'CX36', siFuera: 'Bien: es una circunferencia de radio 3. Pero la distancia se mide desde 2 + i, que es lo que se resta, no desde el origen.' },

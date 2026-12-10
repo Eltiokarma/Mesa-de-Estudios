@@ -47,8 +47,8 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "En un corral hay gallinas y cuyes. Se pregunta: ¿Cuántas gallinas hay? Dato I: hay 8 gallinas más que cuyes. Dato II: entre todos suman 28 patas. ¿Qué datos alcanzan para responder? Datos: Un dato alcanza si todos los casos que lo cumplen dan la misma respuesta. Las cantidades son números enteros, de 1 en adelante. Alternativas: A) El dato I alcanza solo; el II, no   B) Ni con los dos datos juntos alcanza   C) Cada dato alcanza por separado   D) Hacen falta los dos datos juntos   E) El dato II alcanza solo; el I, no",
-      "respuesta": "D) Hacen falta los dos datos juntos",
+      "enunciado": "En un corral hay gallinas y cuyes. Se pregunta: ¿Cuántas gallinas hay? Dato I: en total son 10 animales. Dato II: entre todos suman 26 patas. ¿Qué datos alcanzan para responder? Datos: Un dato alcanza si todos los casos que lo cumplen dan la misma respuesta. Las cantidades son números enteros, de 1 en adelante. Alternativas: A) El dato II alcanza solo; el I, no   B) Hacen falta los dos datos juntos   C) Ni con los dos datos juntos alcanza   D) Cada dato alcanza por separado   E) El dato I alcanza solo; el II, no",
+      "respuesta": "B) Hacen falta los dos datos juntos",
       "pasos": [
         "Se prueba cada dato solo, con casos (gallinas y cuyes), y después los dos juntos: I solo deja varias respuestas; II solo deja varias respuestas; juntos dejan una sola respuesta.",
         "Respuesta: Hacen falta los dos datos juntos."
@@ -68,7 +68,7 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "En un gráfico de barras cuyo eje vertical empieza en 30, el techo de la barra de quinua está en 150 kg y el de la barra de cañihua, en 60 kg. ¿Cuántas veces la venta de cañihua es la venta de quinua? Datos: El valor de una barra se lee en la escala del eje, a la altura de su techo. Alternativas: A) 0,4 veces   B) 90 veces   C) 5 veces   D) 2,5 veces   E) 4 veces",
+      "enunciado": "En un gráfico de barras cuyo eje vertical empieza en 30, el techo de la barra de quinua está en 150 kg y el de la barra de cañihua, en 60 kg. ¿Cuántas veces cabe la venta de cañihua en la de quinua? Datos: El valor de una barra se lee en la escala del eje, a la altura de su techo. Alternativas: A) 0,4 veces   B) 90 veces   C) 5 veces   D) 2,5 veces   E) 4 veces",
       "respuesta": "D) 2,5 veces",
       "pasos": [
         "Se dividen los valores que marca la escala, no las alturas dibujadas: 150 ÷ 60 = 2,5.",

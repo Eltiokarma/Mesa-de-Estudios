@@ -151,7 +151,7 @@ test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo q
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(t), t.slice(0, 200));
     assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b/i.test(t), (t.match(/.{40}(alcohol|licor|cerveza|pisco|vino|ron).{20}/i) || [t.slice(0, 100)])[0]);
     assert.ok(!/"c-[dh]"/.test(t), 'verde o carmín');
-    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
+    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|nivel|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
     assert.ok(!/\b1 (quilates|kilos|litros|gramos|partes)\b/.test(t), (t.match(/.{30}\b1 (quilates|kilos|litros|gramos|partes).{10}/) || [''])[0]);
   }
 });
@@ -162,4 +162,39 @@ test('cifras de cuatro dígitos sin espacio y «%» pegado con espacio duro en l
     assert.ok(!/\b\d \d{3}\b/.test(t), t);
     assert.ok(!/\d %/.test(t), `«%» con espacio que parte: ${t}`);
   }
+});
+
+// Correcciones del auditor (10 dic, rutinas/auditoria/aritmetica.mezclas-y-aleaciones.md). Cada prueba fallaba antes.
+test('auditor M1: la Predice de la idea 3 no usa los precios del juego (en la grilla se leía 1 kg + 2 kg → S/ 12)', () => {
+  const aspa = def.ideas.find(i => i.id === 'aspa'), datos = aspa.predice.datos.join(' ');
+  const precios = [...new Set(Teoria.grilla(aspa.juega.controles).flatMap(v => (plano(aspa.juega.lectura(Object.assign({}, Teoria.inicio(aspa.juega), v))).match(/S\/\s\d+/g) || [])))];
+  for (const p of ['S/ 8', 'S/ 14']) assert.ok(!datos.replace(/ /g, ' ').includes(p + ' '), `la Predice usa ${p}, un precio del juego`);
+  assert.ok(precios.length > 2, 'la lectura del juego dice precios');
+});
+
+test('auditor M4: concordancia en lo generado (la pasas, del pulpa, se sacan 1 L, unidades)', () => {
+  for (const idea of def.ideas) for (let s = 0; s < 200; s++) {
+    for (const g of [idea.ahoraTu.generar(s), idea.resuelve.generar(s)]) {
+      const t = JSON.stringify(g, (k, v) => (k === '_q' ? undefined : v));
+      assert.ok(!/\bla pasas\b|\bla lentejas\b|\bdel pulpa\b|\bdel sal\b|se sacan 1 L|las \d+ unidades/.test(t), (t.match(/.{30}(la pasas|del pulpa|del sal|se sacan 1 L|las \d+ unidades).{10}/) || [''])[0]);
+    }
+  }
+});
+
+test('auditor M3 y B: la ley se escribe con tres decimales y la regla avisa que su L no es la de litros', () => {
+  const q = def.ideas.find(i => i.id === 'quilates');
+  assert.match(q.regla.texto, /no es la de litros/);
+  const t = JSON.stringify([q.mira, q.regla, q.ejemplos, q.predice]);
+  assert.ok(!/0,75(?!\d)/.test(t), (t.match(/.{30}0,75(?!\d).{10}/) || [''])[0]);
+});
+
+test('auditor B: MZ-K100 (quilates como porcentaje) solo en la idea de quilates', () => {
+  for (const idea of def.ideas.filter(i => i.id !== 'quilates')) for (let s = 0; s < 200; s++) {
+    for (const o of idea.ahoraTu.generar(s).opciones) assert.notEqual(o.error, 'MZ-K100', `${idea.id} ${s}: ${o.siFuera}`);
+  }
+});
+
+test('auditor M5: «En el mundo» de la idea 1 dice que la SBS publica compra y venta', () => {
+  const t = JSON.stringify(def.ideas[0].mundo.parrafos);
+  assert.match(t, /compra/); assert.match(t, /venta/);
 });

@@ -101,7 +101,7 @@
     if (ds.length < 3 || k > ds.length) throw new Error(`ejemplo «${titulo}»: ${ds.length} distractores, no alcanza para la letra ${letra}`);
     const alts = ds.map(d => d.texto); alts.splice(k, 0, c.txt(c.valor));
     e.alternativas = alts;
-    for (let i = 0; i < ds.length; i += 2) e.solucion.push({ texto: ds.slice(i, i + 2).map(d => `${d.texto} ${d.corto}`).join('; ') + '.' });
+    for (let i = 0; i < ds.length; i += 2) e.solucion.push({ texto: ds.slice(i, i + 2).map((d, j) => `${j ? d.texto.replace(/^Empataron/, 'empataron') : d.texto} ${d.corto}`).join('; ') + '.' });
     e.respuesta = [{ negrita: letra }, ', '].concat(respuestaDe(c));
     return e;
   }
@@ -356,7 +356,7 @@
   const D2_SEC = 'Parte de un sector = total × ángulo del sector ÷ 360°.';
   const D2_CIR = 'Los ángulos de todos los sectores suman 360°.';
   const D2_BAR = 'El valor de una barra se lee en la escala del eje, a la altura de su techo.';
-  const D2_VEC = 'Cuántas veces un valor es otro: el primero dividido entre el segundo.';
+  const D2_VEC = 'Cuántas veces cabe un valor en otro: el otro dividido entre el primero.';
   const sect = (titulo, total, partes, nota) => Object.assign({ escena: 'sectores', soporte: 'afiche', titulo, partes }, total ? { total } : {}, nota !== undefined ? { nota } : {});
   const CS2 = [
     { id: 'deporte', titulo: 'Deporte favorito', uni: 'alumnos', intro: T => `Una encuesta preguntó a ${T} alumnos por su deporte favorito.`, partes: [['Fútbol', 'eligieron fútbol'], ['Vóley', 'eligieron vóley'], ['Básquet', 'eligieron básquet'], ['Otros', 'eligieron otro deporte']] },
@@ -430,7 +430,7 @@
     }
     const a = vals[i], b = vals[j], v = a / b, A = ctx.nombres[i], B = ctx.nombres[j];
     return { clave: `veces|${ctx.id}|${min}|${paso}|${vals}|${i}${j}`,
-      enunciado: `${ctx.intro} El eje vertical empieza en ${min}. ¿Cuántas veces el valor de «${B}» es el valor de «${A}»?`,
+      enunciado: `${ctx.intro} El eje vertical empieza en ${min}. ¿Cuántas veces cabe el valor de «${B}» en el de «${A}»?`,
       datos: [D2_BAR, D2_VEC], figura: barrasFig(ctx, min, paso, vals),
       pasos: [
         { texto: `En la escala, «${A}» llega a ${num(a)} y «${B}», a ${num(b)}.` },
@@ -442,7 +442,7 @@
         h('resta', a - b, 'T08', `Bien leídos los valores: se llevan ${num(a - b)}. Pero «cuántas veces» compara dividiendo, no restando.`, 'resta en vez de dividir'),
         h('marcas', (a - b) / paso, 'T04', `Contaste las marcas que separan los dos techos. Pero «cuántas veces» compara los valores, ${num(a)} y ${num(b)}, dividiendo.`, 'cuenta las marcas entre los dos techos'),
       ],
-      pide: `Piden cuántas veces el valor de «${B}» es el de «${A}».`, tengo: `Un eje que empieza en ${min}, con marcas de ${paso} en ${paso}, y el techo de cada barra.`,
+      pide: `Piden cuántas veces cabe el valor de «${B}» en el de «${A}».`, tengo: `Un eje que empieza en ${min}, con marcas de ${paso} en ${paso}, y el techo de cada barra.`,
       regla: 'Una barra vale lo que marca la escala a la altura de su techo; con el eje cortado, las alturas no guardan la proporción de los valores.',
       sentido: { texto: 'Comprobación: el valor menor, tantas veces, da el mayor.', ecuacion: [`${num(b)} × ${num(v)} = ${num(a)}`] } };
   }
@@ -532,7 +532,7 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'En este gráfico el eje vertical empieza en 40, y la barra de quinua se ve el doble de alta que la de cañihua. ¿Cuántas veces la venta de cañihua es la venta de quinua?',
+      pregunta: 'En este gráfico el eje vertical empieza en 40, y la barra de quinua se ve el doble de alta que la de cañihua. ¿Cuántas veces cabe la venta de cañihua en la de quinua?',
       datos: ['Las marcas del eje van de 10 en 10.'],
       voz: 'Mira dónde empieza el eje.',
       opciones: [
@@ -1461,7 +1461,7 @@
     regla: {
       texto: 'Un dato alcanza si con él la pregunta tiene una sola respuesta, aunque otras cantidades queden sin saberse. Si dos casos compatibles dan respuestas distintas, no alcanza. Con dos datos, I y II, se prueba cada uno solo; si ninguno alcanza, se prueban juntos. Un dato redundante repite a otro y no agrega nada.',
       ecuacion: ['el dato alcanza: todos sus casos compatibles dan ', F('una sola respuesta')],
-      dibujo: fig({ escena: 'tarjetas', soporte: 'cuaderno', pregunta: '¿Cuánto cuesta un cuaderno?', infos: [{ n: 'I', t: J6_I, marca: 'no' }, { n: 'II', t: J6_II, marca: 'no' }], nota: { t: 'Juntos: S/ 4. Hacen falta los dos', papel: 'seguro' } }),
+      dibujo: fig({ escena: 'tarjetas', soporte: 'cuaderno', pregunta: '¿Cuánto cuesta un cuaderno?', infos: [{ n: 'I', t: J6_I }, { n: 'II', t: J6_II }], nota: { t: 'Solos no alcanzan; juntos: S/ 4', papel: 'seguro' } }),
       condicion: 'hay al menos un caso compatible con los datos, y cada dato se prueba sin usar el otro.',
       voz: 'No preguntes qué falta: pregunta cuántas respuestas quedan.',
     },

@@ -68,3 +68,15 @@ test('las tiras van a la misma escala: el largo es el total y la parte rellena, 
   assert.equal(ws.length, 4);
   assert.ok(Math.abs(ws[1] / ws[0] - 0.4) < 0.01 && Math.abs(ws[2] / ws[0] - 0.5) < 0.01 && Math.abs(ws[3] / ws[2] - 0.5) < 0.01, ws.join(', '));
 });
+
+// Auditor (10 dic): la jarra dibuja sus litros. Con nivel 0 va vacía; con más nivel, el líquido sube.
+test('la jarra con nivel: vacía con 0 litros y más alta con más litros', () => {
+  const alto = nivel => { const svg = P.dibujar({ escena: 'recipientes', items: [{ icono: 'jarra', titulo: 'Agua', lineas: ['x'], nivel }] });
+    const m = svg.match(/data-liquido="si" d="M[\d.-]+ [\d.-]+L[\d.-]+ ([\d.-]+)/); return m ? +m[1] : null; };
+  assert.equal(alto(0), null, 'con 0 L no hay líquido');
+  assert.ok(alto(0.25) > alto(0.75), 'con más litros el líquido llega más arriba (y menor)');
+  const def = require('../../../contenido/teoria/aritmetica/mezclas-y-aleaciones.js');
+  const juego = def.ideas.find(i => i.id === 'concentracion').juega, jarras = v => juego.dibujo(v).datos.escenas[0].items;
+  assert.equal(jarras({ Z: 2, A: 0 })[1].nivel, 0, 'el agua con 0 L va vacía en el juego');
+  assert.ok(jarras({ Z: 2, A: 6 })[2].nivel > jarras({ Z: 2, A: 6 })[0].nivel, 'el refresco tiene más litros que el zumo');
+});

@@ -3674,12 +3674,12 @@
         ]
       },
       "B": {
-        "enunciado": "Se quiere 60 kg de mezcla que salga a S/ 8 el kilo, con trigo de S/ 5 el kilo y trigo de S/ 9 el kilo. ¿Cuántos kilos van del trigo de S/ 5?",
+        "enunciado": "Se quiere 50 kg de mezcla que salga a S/ 7 el kilo, con cebada de S/ 4 el kilo y cebada de S/ 9 el kilo. ¿Cuántos kilos van de la cebada de S/ 4?",
         "datos": {
-          "T": 60,
-          "p1": 5,
+          "T": 50,
+          "p1": 4,
           "p2": 9,
-          "m": 8
+          "m": 7
         },
         "opciones": [
           {
@@ -3688,18 +3688,18 @@
             "error": "distancia-como-kilos"
           },
           {
-            "texto": "30 kg",
-            "valor": 30,
+            "texto": "25 kg",
+            "valor": 25,
             "error": "AR15-mitad-y-mitad"
           },
           {
-            "texto": "45 kg",
-            "valor": 45,
+            "texto": "30 kg",
+            "valor": 30,
             "error": "aspa-al-reves"
           },
           {
-            "texto": "15 kg",
-            "valor": 15,
+            "texto": "20 kg",
+            "valor": 20,
             "correcta": true
           }
         ]
