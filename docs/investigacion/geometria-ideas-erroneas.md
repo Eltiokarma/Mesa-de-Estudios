@@ -613,3 +613,24 @@ del piloto. Reemplazan a los ocho GE-ESP de la versión 0.2.0 de la unidad.
 | GE-ESP11 | En un triedro revisa una sola condición: olvida que las caras suman menos de 360° | Idea 6 |
 | GE-ESP12 | Acepta la igualdad en las condiciones del triedro, o se corre en el conteo de valores enteros | Idea 6 |
 
+
+## Poliedros (etapa 17, 10 dic 2026)
+
+Códigos de `contenido/teoria/geometria/poliedros.js` y de la práctica `geo-poliedros` (`docs/etapa17/propuesta-geometria.md`).
+Son **hipótesis** (temario de la UNI y de San Marcos, práctica de academia y el informe de
+`docs/investigacion/etapas-17-20/geometria.poliedros.md`, sin verificar) hasta la medición del piloto. GE-POLI3 es la
+transferencia de BG15 que ya anota la actualización del 1 dic (arriba): no se presenta como error observado en poliedros.
+Junto a ellos se usan GE13 (cuenta lo que se ve) y GE11 (Pitágoras mal aplicado), documentados.
+
+| Código | Hipótesis (lo que hace el alumno) | Dónde aparece |
+| --- | --- | --- |
+| GE-POLI1 | Cuenta una parte del sólido: solo las bases, una sola base, sin la punta o sin las laterales; o da otro elemento (caras por aristas) o la cuenta de otra familia (prisma por pirámide) | Ideas 1 a 4 |
+| GE-POLI2 | Usa mal C + V = A + 2: olvida el 2, lo resta o lo suma del lado equivocado, o resta caras y vértices | Ideas 2 y 3 |
+| GE-POLI3 | Toma los lados de todas las caras como aristas (cada arista contada dos veces), o divide entre 2 de más | Ideas 1 a 3 |
+| GE-POLI4 | Lee el nombre del regular (tetra-, octa-…) como los lados de cada cara, no como el número de caras | Idea 3 |
+| GE-POLI5 | Al pegar o cortar un sólido, suma o resta las cuentas sin quitar lo que se repite o sin poner lo que aparece | Ideas 1 y 2 |
+| GE-POLI6 | Cree que un sólido es regular porque sus caras son iguales o porque es convexo, sin mirar los vértices | Idea 3 |
+| GE-POLI7 | En la suma de ángulos de un vértice usa otro ángulo (el exterior, 60° para todo polígono, la suma de una cara entera), cuenta un solo ángulo o reparte lo que falta | Idea 3 |
+| GE-POLI8 | Confunde los elementos de un regular o de su conjugado: da las caras por los vértices o al revés | Idea 3 |
+| GE-POLI9 | Cree que lo más largo de un cubo es la arista o la diagonal de una cara; confunde d = a√2 con D = a√3 | Idea 4 |
+| GE-POLI10 | En el tetraedro regular toma la arista, la altura de una cara o la distancia del vértice de la base al centro como la altura del sólido, o despeja mal a√6/3 | Idea 4 |

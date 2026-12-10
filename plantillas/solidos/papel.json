@@ -4,6 +4,7 @@
   "problemas": [
     {
       "id": "p1",
+      "unidades": ["geometria.prisma-y-piramide"],
       "nivel": "básico",
       "enunciado": "Una caja de cartón tiene base de 5 cm por 4 cm y altura de 3 cm. Calcula su área lateral, su área total y su volumen.",
       "respuesta": "A_L = 54 cm², A_T = 94 cm² y V = 60 cm³.",
@@ -131,6 +132,7 @@
     },
     {
       "id": "p2",
+      "unidades": ["geometria.prisma-y-piramide"],
       "nivel": "básico",
       "enunciado": "Una pirámide cuadrangular regular tiene arista básica de 10 m y altura de 12 m. Calcula su apotema, su área total y su volumen.",
       "respuesta": "ap = 13 m, A_T = 360 m² y V = 400 m³.",
@@ -260,6 +262,7 @@
     },
     {
       "id": "p3",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "básico",
       "enunciado": "Un cono circular recto tiene radio de 8 cm y altura de 6 cm. Calcula su generatriz, su área lateral, su área total, su volumen y el ángulo del sector de su desarrollo.",
       "respuesta": "g = 10 cm; A_L = 80π cm²; A_T = 144π cm²; V = 128π cm³; el sector mide 288°.",
@@ -459,6 +462,7 @@
     },
     {
       "id": "p4",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "intermedio",
       "enunciado": "Un recipiente cilíndrico de 10 cm de diámetro tiene agua. Al hundir por completo una piedra, el nivel sube 1,2 cm. ¿Cuál es el volumen de la piedra? Se saca la piedra y se hunde un cubo de 4 cm de arista, que queda cubierto: ¿cuánto sube ahora el agua?",
       "respuesta": "La piedra mide 30π cm³ (unos 94 cm³). Con el cubo, el agua sube 64/(25π) cm, unos 0,81 cm.",
@@ -577,6 +581,7 @@
     },
     {
       "id": "p5",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "intermedio",
       "enunciado": "Con un sector circular de 240° y 9 cm de radio se arma la superficie lateral de un cono. Calcula el radio de la base y la altura del cono.",
       "respuesta": "r = 6 cm y h = 3√5 cm (unos 6,7 cm).",
@@ -652,6 +657,7 @@
     },
     {
       "id": "p6",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "avanzado",
       "enunciado": "Una esfera de 10 cm de radio se corta con un plano y queda un casquete de 4 cm de altura. Calcula el área del casquete, el radio del círculo de corte y el volumen del segmento esférico que encierra. ¿Qué mide más: el casquete o el círculo de corte?",
       "respuesta": "El casquete mide 80π cm²; el círculo de corte tiene radio 8 cm y área 64π cm², así que el casquete mide más. El segmento esférico mide 416π/3 cm³ (unos 436 cm³).",
@@ -766,6 +772,7 @@
     },
     {
       "id": "p7",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "avanzado",
       "enunciado": "Una maceta tiene forma de tronco de cono: el fondo tiene 4 cm de radio, la boca 10 cm y la altura es de 12 cm. Se llena de tierra hasta la mitad de su altura. ¿Qué volumen de tierra tiene y qué fracción de la maceta ocupa?",
       "respuesta": "186π cm³ (unos 584 cm³), que es 31/104 de la maceta: cerca del 30 %, no la mitad.",
@@ -881,6 +888,7 @@
     },
     {
       "id": "p8",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "avanzado",
       "enunciado": "Un vaso tiene forma de tronco de cono: el radio de la boca es 4 cm, el del fondo 2 cm y la altura 6 cm. ¿Cuánto líquido le cabe?",
       "respuesta": "56π cm³ (unos 176 cm³).",
@@ -950,9 +958,10 @@
     },
     {
       "id": "p9",
+      "unidades": ["geometria.poliedros"],
       "nivel": "básico",
       "enunciado": "Un poliedro convexo tiene 12 caras y 30 aristas. ¿Cuántos vértices tiene?",
-      "respuesta": "20 vértices (es el dodecaedro regular).",
+      "respuesta": "20 vértices (los tiene, por ejemplo, el dodecaedro regular).",
       "pasos": [
         "Teorema de Euler: C + V = A + 2.",
         "12 + V = 30 + 2, así que V = 20.",
@@ -990,6 +999,7 @@
     },
     {
       "id": "p10",
+      "unidades": ["geometria.solidos-de-revolucion"],
       "nivel": "avanzado",
       "enunciado": "Una cartulina de 12 cm por 8 cm se enrolla para formar la superficie lateral de un cilindro, sin solapar los bordes. Se puede enrollar de dos formas. ¿Cuál cilindro tiene mayor volumen y cuántas veces el otro?",
       "respuesta": "El de 8 cm de alto (la circunferencia mide 12 cm): 288/π cm³, que es 3/2 del otro (192/π cm³).",
