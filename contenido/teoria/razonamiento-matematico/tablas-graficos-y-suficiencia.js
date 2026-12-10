@@ -169,8 +169,9 @@
       errores: [
         h('total-fila', rt, 'T20', `Bien: ${G} − ${rtO} = ${rt} es el total de la fila. Pero ese total junta dos casillas; falta quitarle ${otra}.`, 'es el total de la fila, no la casilla'),
         h('total-columna', ct, 'T20', `Bien: ${G} − ${ctO} = ${ct} es el total de la columna. Pero ahí está también la casilla ${arriba}; falta quitarla.`, 'es el total de la columna'),
-        h('general', G - otra, 'T01', `Restaste al total general la casilla vecina: ${G} − ${otra} = ${G - otra}. Pero el total general también cuenta la otra fila, que suma ${rtO}.`, 'resta al total general una sola casilla'),
+        // «cruzada» va antes que «general» (10 dic): puede quedar por debajo de la casilla, y así la correcta no es siempre la menor.
         h('cruzada', rt - arriba, 'T01', `Bien el total de la fila, ${rt}. Pero le quitaste ${arriba}, que está en la otra fila: se quita la casilla de su misma fila, ${otra}.`, 'resta una casilla de la otra fila'),
+        h('general', G - otra, 'T01', `Restaste al total general la casilla vecina: ${G} − ${otra} = ${G - otra}. Pero el total general también cuenta la otra fila, que suma ${rtO}.`, 'resta al total general una sola casilla'),
       ],
       pide: `Piden la casilla de la fila «${ctx.filas[f]}» y la columna «${ctx.cols[c]}». No se conoce el total de esa fila.`,
       tengo: `El total general, ${G}; el total de la otra fila, ${rtO}, y la otra casilla de la fila pedida, ${otra}.`,
@@ -297,25 +298,25 @@
       condicion: 'cada cosa contada está en una sola fila y en una sola columna, y el total es de esa misma fila o columna.',
       voz: 'Primero el total; después, la casilla.',
     },
-    // En el mundo (docs/teoria.md, 4k). Censo 2017, departamento de Puno (INEI, resultados definitivos, cuadro 2.1, según
-    // la investigación de la etapa; por verificar en la fuente antes de publicar): 1 172 697 censados, 630 648 en el
-    // área urbana. La resta la hace el código.
+    // En el mundo (docs/teoria.md, 4k). Censo 2017, departamento de Puno (INEI, resultados definitivos): 1 172 697
+    // censados y 630 648 en el área urbana, según la investigación de la etapa. El 10 dic no se pudo abrir la fuente
+    // primaria (el sitio del INEI no carga desde la sesión), así que se dan redondeados a miles, como aproximados.
     mundo: {
       hecho: 'El censo de Puno cuadra con una resta',
       parrafos: [
-        `El censo de 2017 contó ${num(1172697)} personas en el departamento de Puno. El INEI publica ese número como el total de una tabla que separa a quienes viven en la zona urbana de quienes viven en la zona rural.`,
-        `En la zona urbana se contaron ${num(630648)} personas de ese total censado. Como cada persona está en una sola de las dos casillas, la que falta se halla con el total, sin volver a contar a nadie.`,
+        `El censo de 2017 contó cerca de ${num(1173000)} personas en el departamento de Puno. El INEI publica ese número como el total de una tabla que separa a quienes viven en la zona urbana de quienes viven en la zona rural.`,
+        `En la zona urbana se contaron cerca de ${num(631000)} personas de ese total censado. Como cada persona está en una sola de las dos casillas, la que falta se halla con el total, sin volver a contar a nadie.`,
       ],
       pregunta: {
-        texto: '¿Cuántas personas contó ese censo en la zona rural de Puno?',
+        texto: 'Con esos números redondeados, ¿cerca de cuántas personas contó ese censo en la zona rural de Puno?',
         opciones: [
-          { id: 'c', texto: num(1172697 - 630648), correcta: true },
-          { id: 'suma', texto: num(1172697 + 630648), error: 'T21', siFuera: 'Sumaste el total con la zona urbana. Pero el total ya contiene a la zona urbana: para hallar la otra casilla, se resta.' },
-          { id: 'igual', texto: num(630648), error: 'T02', siFuera: 'Así las dos zonas tendrían la misma cantidad de personas, y juntas pasarían del total censado. La casilla que falta sale del total.' },
+          { id: 'c', texto: `Cerca de ${num(1173000 - 631000)}`, correcta: true },
+          { id: 'suma', texto: `Cerca de ${num(1173000 + 631000)}`, error: 'T21', siFuera: 'Sumaste el total con la zona urbana. Pero el total ya contiene a la zona urbana: para hallar la otra casilla, se resta.' },
+          { id: 'igual', texto: `Cerca de ${num(631000)}`, error: 'T02', siFuera: 'Así las dos zonas tendrían la misma cantidad de personas, y juntas pasarían del total censado. La casilla que falta sale del total.' },
         ],
-        porque: `El total es la suma de las dos zonas: la rural es el total menos la urbana, ${num(1172697 - 630648)} personas.`,
+        porque: `El total es la suma de las dos zonas: la rural es el total menos la urbana, cerca de ${num(1173000 - 631000)} personas.`,
       },
-      fuente: 'INEI, Censos Nacionales 2017: resultados definitivos del departamento de Puno (2018), cuadro 2.1.',
+      fuente: 'INEI, Censos Nacionales 2017: resultados definitivos del departamento de Puno (2018). Cifras redondeadas a miles.',
     },
     ejemplos: null,
     resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('doble-entrada', () => azar1(r, TIPOS1[s % 3], 'resuelve'))); } },
@@ -827,13 +828,14 @@
       condicion: 'la parte está contenida en su base, y la base no es cero.',
       voz: 'Antes de operar: ¿de qué es este porcentaje?',
     },
-    // En el mundo (docs/teoria.md, 4k). INEI, nota de resultados del Censo 2017 para Puno, según la investigación de la
-    // etapa (por verificar en la fuente antes de publicar): población de 15 y más años con educación superior, 19,9 % en
-    // 2007 y 25,4 % en 2017. Las cuentas las hace el código.
+    // En el mundo (docs/teoria.md, 4k). INEI, Censo 2017 para Puno, según la investigación de la etapa: población de 15 y
+    // más años con educación superior, 19,9 % en 2007 y 25,4 % en 2017. El 10 dic no se pudo abrir la fuente primaria (el
+    // sitio del INEI no carga desde la sesión). No se redondean: con 20 % y 25 % el aumento sale 25 %, igual al valor de
+    // 2017, y se acertaría por copiar. Se dicen «alrededor de» y la fuente los marca aproximados; queda para el auditor comprobarlos. Las cuentas las hace el código.
     mundo: {
       hecho: 'De 19,9 % a 25,4 %: dos maneras de decirlo',
       parrafos: [
-        'Según el INEI, en el departamento de Puno el 19,9 % de las personas de 15 años o más tenía educación superior en el censo de 2007. En el censo de 2017, ese valor llegó a 25,4 %.',
+        'Según el INEI, en el departamento de Puno alrededor del 19,9 % de las personas de 15 años o más tenía educación superior en el censo de 2007. En el censo de 2017, ese valor llegó a alrededor del 25,4 %.',
         `La resta de los dos valores da ${num(25.4 - 19.9)}, y a esa diferencia se le llama puntos porcentuales. El aumento en porcentaje es otra cosa, porque tiene su propia base: el valor de antes.`,
       ],
       pregunta: {
@@ -845,7 +847,7 @@
         ],
         porque: `La parte es la diferencia, ${num(25.4 - 19.9)} puntos, y la base es el valor de antes, 19,9: la diferencia entre la base, por 100, da cerca de ${Kit.formatear((25.4 - 19.9) / 19.9 * 100, 1)} %.`,
       },
-      fuente: 'INEI (2018), resultados del Censo 2017 para Puno: educación superior en la población de 15 y más años.',
+      fuente: 'INEI (2018), resultados del Censo 2017 para Puno: educación superior en la población de 15 y más años (valores aproximados).',
     },
     ejemplos: null,
     resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('porcentaje-y-base', () => azar3(r, TIPOS3[s % 3], 'resuelve'))); } },
@@ -958,7 +960,9 @@
   function azar4(r, tipo, cual) {
     const ctx = r.elegir(cual === 'ahora' ? CT4.slice(0, 2) : CT4.slice(2));
     if (tipo === 'partidos') return tPartidos({ ctx, n: r.ent(4, 12), v: r() < 0.35 ? 2 : 1 });
-    if (tipo === 'empates') { const n = r.ent(4, 8); return tEmpates({ ctx, n, E: r.ent(1, Math.min(9, n * (n - 1) / 2 - 1)) }); }
+    // Empates (10 dic): con E par entra la opción «la mitad» (T23), más chica que la correcta; si no, la correcta era casi
+    // siempre la menor de las cuatro y se adivinaba sin leer.
+    if (tipo === 'empates') { const n = r.ent(4, 8), mx = Math.min(9, n * (n - 1) / 2 - 1); return tEmpates({ ctx, n, E: r() < 0.65 ? 2 * r.ent(1, Math.floor(mx / 2)) : r.ent(1, mx) }); }
     return tEquipo({ ctx, eq: r.elegir(EQ4), g: r.ent(1, 7), e: r.ent(1, 5), p: r.ent(0, 4) });
   }
   const TIPOS4 = ['partidos', 'empates', 'equipo'];
@@ -1042,7 +1046,7 @@
         ],
         porque: 'Seis partidos con ganador repartirían 18 puntos. Faltan 3 para llegar a ese máximo, y cada empate quita exactamente un punto.',
       },
-      fuente: 'FIFA: desde la Copa Mundial de 1994, la victoria en la fase de grupos vale 3 puntos (antes, 2).',
+      fuente: 'Museo FIFA, «USA 94: A World Cup of firsts»: desde 1994, la victoria en la fase de grupos vale 3 puntos (antes, 2).',
     },
     ejemplos: null,
     resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('partidos-y-puntos', () => azar4(r, TIPOS4[s % 3], 'resuelve'))); } },
@@ -1194,7 +1198,7 @@
         { id: 'totales', texto: 'Vicuñas ganó 2 a 1', error: 'T24', siFuera: 'Tomaste los goles a favor de cada uno en todo el torneo. Pero a Vicuñas hay que quitarle el gol que le hizo a Pumas.' },
         { id: 'c', texto: 'Empataron 1 a 1', correcta: true },
         { id: 'a-medias', texto: 'Vicuñas ganó 1 a 0', error: 'T24', siFuera: 'Bien el gol de Vicuñas en este partido. Pero Cóndores no le anotó a Pumas, que recibió un solo gol: su único gol fue aquí.' },
-        { id: 'sin-datos', texto: 'No se puede saber', error: 'T13', siFuera: 'Parece que faltan marcadores. Pero cada equipo jugó solo dos partidos: conocido uno, los goles del otro salen restando.' },
+        { id: 'sin-datos', texto: 'No se sabe', error: 'T13', siFuera: 'Parece que faltan marcadores. Pero cada equipo jugó solo dos partidos: conocido uno, los goles del otro salen restando.' },
       ],
       dibujo: fig(piz5(TRIOS5[0], gfgc(tabla5(G_P5)), 'Pumas 3 – Vicuñas 1', 'Otro triangular')),
       revelar: fig(piz5(TRIOS5[0], gfgc(tabla5(G_P5)), { t: 'Vicuñas 1 – Cóndores 1', papel: 'seguro' }, 'Otro triangular')),
@@ -1235,7 +1239,7 @@
         ],
         porque: 'Cada gol está una vez en la columna de goles a favor y otra en la de goles en contra: cada columna suma 172, y las dos juntas, el doble.',
       },
-      fuente: 'FIFA, Copa Mundial de Qatar 2022: 172 goles en 64 partidos.',
+      fuente: 'FIFA, informe anual 2022 (resumen de la Copa Mundial de Qatar 2022): 172 goles en 64 partidos, récord; el anterior, 171, era de 1998 y 2014.',
     },
     ejemplos: null,
     resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('tabla-de-goles', () => azar5(r, TIPOS5[s % 3], 'resuelve'))); } },
@@ -1308,7 +1312,7 @@
     if (!a.casos.length || (!a.alcanza && a.casos.length < 2)) return null;
     const SI = n => `Sí alcanza: la respuesta es ${n}`, NO = 'No alcanza: hay más de una respuesta', [c1, c2] = a.alcanza ? [a.casos[0], a.casos[1] || a.casos[0]] : dosCasos(a);
     const otroValor = a.alcanza ? (a.casos[0][0] !== a.resp[0] ? a.casos[0][0] : a.casos[0][1]) : null;
-    return { clave: `una|${ctx.id}|${q}|${d.k}${d.n}`,
+    return { clave: `una|${ctx.id}|${q}|${d.k}${d.n}`, cat: a.alcanza ? 0 : 1,
       enunciado: `${ctx.intro}. Se pregunta: ${textoPreg(q, ctx)} Solo se tiene el dato I, sobre ${tema6(d, ctx)}. ¿Alcanza para responder?`,
       datos: [`Dato I: ${textoDato(d, ctx)}`, D6_DEF, D6_ENT], figura: fig(tarj(ctx, q, [{ n: 'I', t: textoDato(d, ctx) }])),
       pasos: [a.alcanza
@@ -1352,7 +1356,9 @@
       datos: [`Dato I: ${textoDato(d1, ctx)}`, `Dato II: ${textoDato(d2, ctx)}`, D6_DEF, D6_ENT],
       figura: fig(tarj(ctx, q, [{ n: 'I', t: textoDato(d1, ctx) }, { n: 'II', t: textoDato(d2, ctx) }])),
       pasos, valor: CAT6[cat], txt: x => x, unidad: '',
-      errores: [0, 1, 2, 3, 4].filter(k => k !== cat).map(k => h(`cat-${k}`, CAT6[k], cods[k], sf(k), cortos[k])),
+      // Las incorrectas, en giro desde la siguiente a la correcta: «Ahora tú» toma las tres primeras, y así cada texto falta
+      // en una categoría distinta (antes «Ni con los dos…» solo aparecía cuando era la correcta).
+      errores: [1, 2, 3, 4].map(i => (cat + i) % 5).map(k => h(`cat-${k}`, CAT6[k], cods[k], sf(k), cortos[k])),
       pide: 'Piden decidir qué datos alcanzan: I solo, II solo, los dos juntos, cada uno o ninguno.', tengo: `I: «${textoDato(d1, ctx)}» II: «${textoDato(d2, ctx)}»`,
       regla: 'Se prueba cada dato por separado; si ninguno alcanza solo, se prueban juntos. Alcanza el que deja una sola respuesta.',
       sentido: cat === 4 ? 'Dos datos no siempre valen por dos: si uno repite al otro, es un dato redundante y no agrega nada.' : 'La decisión no depende de cuántos datos hay, sino de cuántas respuestas quedan posibles.' };
@@ -1369,19 +1375,25 @@
   }
   const DATO6 = (r, ctx, x, y) => r.elegir([{ k: 'suma', n: x + y }, { k: 'lin', n: ctx.px * x + ctx.py * y }, { k: 'dif', n: x - y }, { k: 'mult', n: x / y }, { k: 'val', n: y }, { k: 'dbl', n: 2 * x + 2 * y }]);
   const valido6 = d => Number.isInteger(d.n) && d.n >= (d.k === 'dif' ? 2 : 1) && (d.k !== 'mult' || (d.n >= 2 && d.n <= 4));
-  function azar6(r, tipo, cual) {
+  // meta (10 dic): la categoría que se busca, fijada por la semilla, para que la correcta se reparta. En «una», 0 alcanza
+  // y 1 no alcanza; en «dos» y «combinada», el índice de CAT6. Sin meta, la más frecuente salía en 6 de cada 10 casos.
+  function azar6(r, tipo, cual, meta) {
     const ctx = r.elegir(cual === 'ahora' ? CT6.slice(0, 2) : CT6.slice(2)), y = r.ent(2, 9), x = r() < 0.4 ? y * r.ent(2, 3) : y + r.ent(1, 8);
     const q = r.elegir(tipo === 'combinada' ? ['suma', 'dif', 'x'] : ['x', 'y', 'suma']), d1 = DATO6(r, ctx, x, y), d2 = DATO6(r, ctx, x, y);
     if (!valido6(d1) || !valido6(d2)) return null;
-    if (tipo === 'una') return tUna({ ctx, q, d: d1 });
+    if (tipo === 'una') { const u = tUna({ ctx, q, d: d1 }); return u && (meta === undefined || u.cat === meta) ? u : null; }
     if (d1.k === d2.k) return null;
     const c = tDos({ ctx, q, d1, d2 });
     // «dos»: la pregunta es por una cantidad y la respuesta es A, B o C. «combinada»: lo demás (D, E, o una pregunta por la suma o la diferencia).
     if (!c) return null;
     const simple = (q === 'x' || q === 'y') && c.cat <= 2;
-    return (tipo === 'dos') === simple ? c : null;
+    return (tipo === 'dos') === simple && (meta === undefined || c.cat === meta) ? c : null;
   }
   const TIPOS6 = ['una', 'dos', 'combinada'];
+  // Reparto de metas por tipo: «una», dos de cada tres alcanzan (la opción «No alcanza: hay más de una respuesta» sale
+  // siempre, y así es la correcta 1 de cada 3 veces, no 1 de cada 2); «dos», A, B y C; «combinada», sobre todo D y E.
+  const METAS6 = { una: [0, 1, 0], dos: [0, 1, 2], combinada: [3, 4, 3, 4, 3, 4, 0, 1, 2] };
+  const meta6 = s => { const m = METAS6[TIPOS6[s % 3]]; return m[Math.floor(s / 3) % m.length]; };
   const J6 = { ctx: CT6[0], I: (x, y) => 3 * x + 2 * y === 16, II: (x, y) => x === y + 2 };
   const J6_I = '3 cuadernos y 2 lapiceros cuestan S/ 16.', J6_II = 'Un cuaderno cuesta S/ 2 más que un lapicero.';
   const tarjJ6 = v => ({ escena: 'tarjetas', soporte: 'cuaderno', pregunta: '¿Cuánto cuesta un cuaderno?',
@@ -1427,7 +1439,7 @@
       opciones: [
         { id: 'cada-precio', texto: 'No: falta el precio de cada útil', error: 'T13', siFuera: 'Es cierto que con el dato I no se sabe cada precio. Pero no se pregunta eso: se pregunta por una compra que es justo el doble de la del dato.' },
         { id: 'falta-ii', texto: 'No: hace falta otro dato más', error: 'T16', siFuera: 'Otro dato serviría para hallar cada precio. Pero la pregunta es por el total, y ese total sale igual en todos los casos que cumplen I.' },
-        { id: 'c', texto: 'Sí: cuestan S/ 32, sea cual sea cada precio', correcta: true },
+        { id: 'c', texto: 'Sí: en todos los casos suman S/ 32', correcta: true },
         { id: 'un-caso', texto: 'Sí, pero solo si el cuaderno cuesta S/ 4', error: 'T14', siFuera: 'Con S/ 4 y S/ 2 se cumple el dato y sale una respuesta. Pero con S/ 2 y S/ 5 también se cumple: la respuesta no puede depender de un caso.' },
       ],
       dibujo: fig(tarjP6(false)),
@@ -1463,19 +1475,19 @@
       pregunta: {
         texto: 'Dos estaciones ya dieron su distancia al sismo. ¿Alcanzan esos dos datos para decir dónde fue el epicentro?',
         opciones: [
-          { id: 'c', texto: 'No: quedan dos lugares posibles', correcta: true },
+          { id: 'c', texto: 'No: aún quedan dos lugares posibles', correcta: true },
           { id: 'si', texto: 'Sí: dos distancias fijan un punto', error: 'T17', siFuera: 'Dos datos para un lugar parecen suficientes. Pero dos círculos se cruzan en dos puntos: mientras queden dos respuestas, los datos no alcanzan.' },
-          { id: 'cualquiera', texto: 'No: puede estar en cualquier lugar', error: 'T13', siFuera: 'Eso pasaría sin ninguna estación. Cada distancia descarta casi todo el mapa: con dos, solo quedan los dos cruces de los círculos.' },
+          { id: 'cualquiera', texto: 'No: pudo ser en cualquier lugar del mapa', error: 'T13', siFuera: 'Eso pasaría sin ninguna estación. Cada distancia descarta casi todo el mapa: con dos, solo quedan los dos cruces de los círculos.' },
         ],
         porque: 'Un dato alcanza cuando deja una sola respuesta. Dos distancias dejan dos puntos posibles, y la tercera estación descarta uno de ellos.',
       },
       fuente: 'USGS, «How do seismologists locate an earthquake?»: el epicentro se ubica con las distancias a tres estaciones.',
     },
     ejemplos: null,
-    resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'resuelve'))); } },
+    resuelve: { pieza: PZ, generar(s) { const r = azar(s + 900); return resuelveDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'resuelve', meta6(s)))); } },
     // Ahora tú (semilla % 3): 0 un solo dato · 1 dos datos, pregunta por una cantidad · 2 dos datos de examen (cada uno
     // alcanza, ninguno alcanza, o la pregunta es por una suma o una diferencia).
-    ahoraTu: { pieza: PZ, voz: 'Prueba cada dato solo, con casos.', generar(s) { const r = azar(s); return ahoraDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'ahora'))); } },
+    ahoraTu: { pieza: PZ, voz: 'Prueba cada dato solo, con casos.', generar(s) { const r = azar(s); return ahoraDe(casoNuevo('suficiencia', () => azar6(r, TIPOS6[s % 3], 'ahora', meta6(s)))); } },
   };
   // ---------- Ejemplos resueltos de «Alcanza si la respuesta es única» ----------
   // La categoría de cada ejemplo la decide analiza() por fuerza bruta; la prueba de la unidad la rehace aparte. Nivel 3:

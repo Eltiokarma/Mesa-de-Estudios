@@ -2864,7 +2864,7 @@
             "error": "GE-ESP5"
           },
           {
-            "texto": "12,69 dm",
+            "texto": "≈ 12,69 dm",
             "valor": 12.69,
             "error": "GE-ESP6-resta"
           }
@@ -2883,7 +2883,7 @@
             "error": "GE-ESP5"
           },
           {
-            "texto": "22,96 m",
+            "texto": "≈ 22,96 m",
             "valor": 22.96,
             "error": "GE-ESP6-resta"
           },

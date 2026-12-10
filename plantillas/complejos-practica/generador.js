@@ -179,12 +179,12 @@
       enunciado: [TZ(), ` = ${fz(z)} y `, TW(), ` = ${fz(w)}.`], pregunta: ['¿Cuánto es z · w?'],
       datos: [D.producto], correcta: fz(C),
       errores: [
-        et('C04', fz([a * c + b * d, a * d + b * c]), t => `Bien distribuir. Pero i² = −1: el término ${f(b * d)}i² vale ${f(-b * d)}; tomando i² como 1 sale ${t}.`),
+        et('C04', fz([a * c + b * d, a * d + b * c]), t => `Bien distribuir. Pero i² = −1: el término ${mono(b * d, 'i²')} vale ${f(-b * d)}; tomando i² como 1 sale ${t}.`),
         et('TAL-PARTE-PARTE', fz([a * c, b * d]), t => `Bien multiplicar real con real. Pero el producto se distribuye, no va parte con parte; así sale ${t}.`),
         et('TAL-OLVIDA-I2', fz([a * c, a * d + b * c]), t => `Bien la parte imaginaria, ${f(C[1])}. Pero falta el término con i², que va a la parte real; sin él sale ${t}.`),
         et('TAL-SIGNO', fz([C[0], -C[1]]), t => `Bien la parte real, ${f(C[0])}. Pero la imaginaria es ${f(a * d)}${mas(b * c, f(Math.abs(b * c)))} = ${f(C[1])}; con el signo cambiado sale ${t}.`),
       ],
-      solucion: [[`Se distribuye: ${f(a * c)}${mas(a * d, mono(Math.abs(a * d), 'i'))}${mas(b * c, mono(Math.abs(b * c), 'i'))}${mas(b * d, `${f(Math.abs(b * d))}i²`)}, con i² = −1.`], ['z · w = ', TX(fz(C)), '.']],
+      solucion: [[`Se distribuye: ${f(a * c)}${mas(a * d, mono(Math.abs(a * d), 'i'))}${mas(b * c, mono(Math.abs(b * c), 'i'))}${mas(b * d, mono(Math.abs(b * d), 'i²'))}, con i² = −1.`], ['z · w = ', TX(fz(C)), '.']],
       _datos: { z, w },
     };
   }

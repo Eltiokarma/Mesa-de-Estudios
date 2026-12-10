@@ -73,7 +73,7 @@ const CLAVE = {
   "Si un libro se devuelve tarde,": "queda", // Devolución de libros
   "Se entra al laboratorio solo s": "no entra", // Mandil de laboratorio
   "Si hay un amago de incendio, s": "o la", // Sirena del mercado
-  "Si el horno llegó a su tempera": "listo", // Luz verde del horno
+  "Si el horno llegó a su tempera": "falta calentar", // Luz verde del horno
   "Si hay reunión de profesores, ": "sabe", // hoja 16
   "Si el aula completa un mes sin": "ganó su", // hoja 17
   "Postula a la beca solo quien t": "falta", // hoja 18
@@ -82,7 +82,7 @@ const CLAVE = {
   "Si la combi se llena, sale ant": "siete", // ahora 1
   "Se cambia el producto solo si ": "No le", // ahora 2
   "Si falta el doctor, la posta a": "sabe", // ahora 3
-  "Si la puerta del congelador qu": "no quedó", // ahora 4
+  "Si la puerta del congelador qu": "cerrada", // ahora 4
   "Si la compra pasa de cien sole": "cobran", // ahora 5
   "Este año subió el pasaje a la ": "Igual", // Predice
   "Regamos el huerto con el agua ": "para regar", // El huerto del colegio (nivel 1, Sí)

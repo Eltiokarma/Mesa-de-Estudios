@@ -247,7 +247,7 @@
           : `Bien que ${x[0]} es un ácido débil de la lista. Pero su K_a, ${sci(x[2])}, es menor que ${sci(fuerte[2])}`))];
     return { correcta: bien, clave: bien, _datos: { lista: lista.map(x => [x[0], x[2]]), pideBase },
       enunciado: [`Se comparan cuatro ácidos débiles: ${lista.map(x => x[0]).join(', ')}.`],
-      pregunta: [pideBase ? `Entre sus bases conjugadas (${lista.map(x => x[1]).join(', ')}), ¿cuál es la más fuerte?` : '¿Cuál es el ácido más fuerte?'], datos: [datosK, D2.fuerza],
+      pregunta: [pideBase ? `¿Cuál de sus bases conjugadas es la más fuerte: ${lista.slice(0, -1).map(x => x[1]).join(', ')} o ${lista[lista.length - 1][1]}?` : '¿Cuál es el ácido más fuerte?'], datos: [datosK, D2.fuerza],
       errores,
       solucion: [[pideBase ? `El K_a más chico es el de ${debil[0]}, ${sci(debil[2])}: es el ácido más débil, y su base conjugada, la más fuerte.` : `El K_a más grande es el de ${fuerte[0]}: primero se compara la potencia de 10 y después el número que la acompaña.`],
         [orden.map(x => x[0]).join(' > ')]],
@@ -312,7 +312,7 @@
         paso('sentido', 'Es mayor que 7: la solución es básica.')],
       respuesta: ['pH = ', v('h', pH2(p))] };
   }
-  const PARES_PH = { ahoraTu: [[2, 4, 'el jugo de limón', 'el jugo de tomate'], [3, 6, 'el vinagre', 'la leche'], [5, 6, 'el café', 'la leche'], [1, 4, 'una muestra de laboratorio', 'otra muestra'],
+  const PARES_PH = { ahoraTu: [[2, 4, 'el jugo de limón', 'el jugo de tomate'], [3, 6, 'el vinagre', 'la leche'], [5, 6, 'el café', 'la leche'], [1, 4, 'un limpiador de sarro', 'el jugo de tomate'],
     [2, 5, 'el jugo de limón', 'el café'], [4, 7, 'el jugo de tomate', 'el agua pura'], [3, 5, 'el vinagre', 'el café']], resuelve: [[4, 6, 'el jugo de naranja', 'la leche'], [2, 6, 'el jugo de limón', 'la leche']] };
   function vecesPH(rng, banco = 'ahoraTu') {
     const [a, b, na, nb] = rng.elegir(PARES_PH[banco] || PARES_PH.ahoraTu), r = MA.razonH(a, b), x = Math.round(r.veces), veces = y => `${fmt(y, 4).replace(/\B(?=(\d{3})+(?!\d))/g, y >= 10000 ? ' ' : '')} veces`;
@@ -540,8 +540,8 @@
       respuesta: ['pH = ', v('h', pH2(p))] };
   }
   // [ácido, θ, C, mL, base, θ, C, mL]: con θ = 2 en alguno o con la base de sobra; el exceso entre el volumen total es potencia de 10.
-  const MZ3 = { ahoraTu: [['HCl', 1, 0.1, 100, 'NaOH', 1, 0.3, 100], ['H₂SO₄', 2, 0.05, 100, 'NaOH', 1, 0.12, 100], ['HCl', 1, 0.1, 50, 'Ca(OH)₂', 2, 0.06, 50], ['H₂SO₄', 2, 0.1, 50, 'KOH', 1, 0.22, 50],
-    ['HNO₃', 1, 0.2, 25, 'Ba(OH)₂', 2, 0.2, 25], ['H₂SO₄', 2, 0.06, 100, 'NaOH', 1, 0.1, 100], ['HCl', 1, 0.05, 200, 'Ca(OH)₂', 2, 0.035, 200]],
+  const MZ3 = { ahoraTu: [['HCl', 1, 0.1, 100, 'NaOH', 1, 0.3, 100], ['H₂SO₄', 2, 0.05, 100, 'NaOH', 1, 0.12, 100], ['HCl', 1, 0.1, 50, 'Ba(OH)₂', 2, 0.06, 50], ['H₂SO₄', 2, 0.1, 50, 'KOH', 1, 0.22, 50],
+    ['HNO₃', 1, 0.2, 25, 'Ba(OH)₂', 2, 0.2, 25], ['H₂SO₄', 2, 0.06, 100, 'NaOH', 1, 0.1, 100], ['HCl', 1, 0.05, 200, 'Ba(OH)₂', 2, 0.035, 200]],
     resuelve: [['H₂SO₄', 2, 0.1, 30, 'NaOH', 1, 0.1, 70], ['HCl', 1, 0.2, 50, 'Ba(OH)₂', 2, 0.2, 50]] };
   function phMezclaTheta(rng, banco = 'ahoraTu') {
     const [fa, ta, Ca, Va, fb, tb, Cb, Vb] = rng.elegir(MZ3[banco] || MZ3.ahoraTu), m = MA.mezclar({ acido: { C: Ca, mL: Va, theta: ta }, base: { C: Cb, mL: Vb, theta: tb } });
@@ -576,11 +576,11 @@
     eq: 'En el punto de equivalencia: θ_a · C_a · V_a = θ_b · C_b · V_b (a: el ácido; b: la base)',
     theta: 'θ: los H⁺ que entrega cada fórmula del ácido o los OH⁻ que entrega cada fórmula de la base',
     sal: 'El ion que deja un ácido débil es una base débil; el que deja una base débil es un ácido débil',
-    fuertes: 'Los iones que dejan un ácido fuerte y una base fuerte (Na⁺, K⁺, Cl⁻, NO₃⁻) no reaccionan con el agua',
+    fuertes: 'Los iones que dejan los ácidos y las bases fuertes, como Na⁺, K⁺, Cl⁻ y NO₃⁻, no reaccionan con el agua',
   };
     // [ácido, θ, C, mL, base, θ, C]
   const VE = { ahoraTu: [['HCl', 1, 0.2, 20, 'NaOH', 1, 0.1], ['H₂SO₄', 2, 0.1, 25, 'NaOH', 1, 0.2], ['CH₃COOH', 1, 0.1, 30, 'NaOH', 1, 0.15], ['HNO₃', 1, 0.05, 40, 'KOH', 1, 0.1], ['H₂SO₄', 2, 0.05, 20, 'KOH', 1, 0.1],
-    ['HCl', 1, 0.1, 30, 'Ca(OH)₂', 2, 0.05], ['H₂SO₄', 2, 0.2, 15, 'NaOH', 1, 0.5], ['HCl', 1, 0.3, 10, 'Ba(OH)₂', 2, 0.1]], resuelve: [['H₂SO₄', 2, 0.15, 20, 'NaOH', 1, 0.1], ['HNO₃', 1, 0.4, 25, 'Ca(OH)₂', 2, 0.1]] };
+    ['HCl', 1, 0.1, 30, 'Ba(OH)₂', 2, 0.05], ['H₂SO₄', 2, 0.2, 15, 'NaOH', 1, 0.5], ['HCl', 1, 0.3, 10, 'Ba(OH)₂', 2, 0.1]], resuelve: [['H₂SO₄', 2, 0.15, 20, 'NaOH', 1, 0.1], ['HNO₃', 1, 0.4, 25, 'Ba(OH)₂', 2, 0.1]] };
   function volumenEquivalencia(rng, banco = 'ahoraTu') {
     const [fa, ta, Ca, Va, fb, tb, Cb] = rng.elegir(VE[banco] || VE.ahoraTu), r = MA.volumenEquivalencia({ C: Ca, mL: Va, theta: ta }, { C: Cb, theta: tb }), x = red(r.mL);
     return { correcta: mL(x), clave: x, _datos: { fa, ta, Ca, Va, fb, tb, Cb },

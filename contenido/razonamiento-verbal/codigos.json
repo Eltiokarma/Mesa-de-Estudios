@@ -329,6 +329,16 @@
   "respaldo": "hipotesis",
   "por_verificar": false
  },
+ "RV67": {
+  "nombre": "Se da por comprendido un procedimiento al que le falta un dato indispensable",
+  "respaldo": "parcial",
+  "por_verificar": false
+ },
+ "RV68": {
+  "nombre": "Se explica un gráfico o una imagen por su aspecto y no por la información que agrega al texto",
+  "respaldo": "parcial",
+  "por_verificar": false
+ },
  "RVD1": {
   "nombre": "Se toma un rasgo frecuente por necesario",
   "respaldo": "hipotesis",
@@ -767,16 +777,6 @@
  "RVX3": {
   "nombre": "Al imaginar un cambio, se cambia también lo que el cambio no toca",
   "respaldo": "hipotesis",
-  "por_verificar": false
- },
- "RV67": {
-  "nombre": "Se da por comprendido un procedimiento al que le falta un dato indispensable",
-  "respaldo": "parcial",
-  "por_verificar": false
- },
- "RV68": {
-  "nombre": "Se explica un gráfico o una imagen por su aspecto y no por la información que agrega al texto",
-  "respaldo": "parcial",
   "por_verificar": false
  }
 }

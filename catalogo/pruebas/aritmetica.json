@@ -3576,31 +3576,31 @@
       "nombreUnidad": "Mezclas y aleaciones",
       "mide": "Al evaporarse el agua, la parte pura no cambia y la concentración sube",
       "A": {
-        "enunciado": "Una olla con 30 kg de almíbar al 20 % de azúcar hierve hasta que quedan 24 kg; solo se evapora agua. ¿Qué concentración de azúcar tiene ahora?",
+        "enunciado": "Una olla con 40 kg de almíbar al 18 % de azúcar hierve hasta que quedan 30 kg; solo se evapora agua. ¿Qué concentración de azúcar tiene ahora?",
         "datos": {
-          "T0": 30,
-          "p0": 20,
-          "T1": 24
+          "T0": 40,
+          "p0": 18,
+          "T1": 30
         },
         "opciones": [
           {
-            "texto": "20 %",
-            "valor": 20,
+            "texto": "18 %",
+            "valor": 18,
             "error": "concentracion-no-cambia"
           },
           {
-            "texto": "16 %",
-            "valor": 16,
+            "texto": "13,5 %",
+            "valor": 13.5,
             "error": "baja-como-el-peso"
           },
           {
-            "texto": "25 %",
-            "valor": 25,
+            "texto": "24 %",
+            "valor": 24,
             "correcta": true
           },
           {
-            "texto": "40 %",
-            "valor": 40,
+            "texto": "43 %",
+            "valor": 43,
             "error": "suma-el-porcentaje-perdido"
           }
         ]
@@ -3643,27 +3643,27 @@
       "nombreUnidad": "Mezclas y aleaciones",
       "mide": "Diseñar una mezcla desde su meta: más cantidad del ingrediente que está más cerca de la meta",
       "A": {
-        "enunciado": "Se quiere 30 kg de mezcla que salga a S/ 6 el kilo, con arroz de S/ 4 el kilo y arroz de S/ 7 el kilo. ¿Cuántos kilos van del arroz de S/ 4?",
+        "enunciado": "Se quiere 36 kg de mezcla que salga a S/ 6 el kilo, con arroz de S/ 4 el kilo y arroz de S/ 7 el kilo. ¿Cuántos kilos van del arroz de S/ 4?",
         "datos": {
-          "T": 30,
+          "T": 36,
           "p1": 4,
           "p2": 7,
           "m": 6
         },
         "opciones": [
           {
-            "texto": "20 kg",
-            "valor": 20,
+            "texto": "24 kg",
+            "valor": 24,
             "error": "aspa-al-reves"
           },
           {
-            "texto": "10 kg",
-            "valor": 10,
+            "texto": "12 kg",
+            "valor": 12,
             "correcta": true
           },
           {
-            "texto": "15 kg",
-            "valor": 15,
+            "texto": "18 kg",
+            "valor": 18,
             "error": "AR15-mitad-y-mitad"
           },
           {

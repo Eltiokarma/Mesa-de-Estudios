@@ -563,6 +563,30 @@
     "T9": {
       "respaldo": "documentado",
       "describe": "Confunde el trabajo hecho por el gas con el hecho sobre el gas: cambia el signo de W (Meltzer 2001)."
+    },
+    "CIR-R-FOCO": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: divide el voltaje de los bornes entre la corriente y obtiene la resistencia del foco, no la interna."
+    },
+    "CIR-FEM-ENTRE-I": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: divide la fem entre la corriente y obtiene la resistencia de todo el circuito, foco incluido."
+    },
+    "CIR-SIN-DIVIDIR": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: toma la caída de voltaje en la pila, en voltios, como si fuera la resistencia interna, sin dividirla entre la corriente."
+    },
+    "CIR-SUMA-FEM": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: con dos baterías unidas por sus positivos, suma sus fem y todas las resistencias como si fuera una sola malla en serie."
+    },
+    "CIR-SUMA-SOLAS": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: suma la corriente que daría cada batería sola con la resistencia de en medio, como si no se estorbaran."
+    },
+    "CIR-RESTA-FEM": {
+      "respaldo": "hipotesis",
+      "describe": "Hipótesis: resta las fem de dos baterías que empujan hacia el mismo nudo, como si estuvieran en serie una contra otra."
     }
   },
   "pares": [
@@ -3612,6 +3636,144 @@
             "texto": "−480 J",
             "valor": -480,
             "error": "T9"
+          }
+        ]
+      }
+    },
+    {
+      "par": "cir-01",
+      "plantilla": "fis-circuitos",
+      "unidad": "fisica.corriente-y-circuitos",
+      "nombreUnidad": "Corriente eléctrica y circuitos",
+      "mide": "La resistencia interna sale de lo que baja el voltaje de los bornes al pasar corriente, dividido entre esa corriente",
+      "A": {
+        "enunciado": "Mientras el carrito de juguete está apagado, un voltímetro puesto en sus tres pilas lee 4,5 V. Al prenderlo, el motor les pide 0,6 A y la lectura cae a 4,2 V. ¿Cuánto vale la resistencia que las pilas tienen por dentro, entre todas? Datos: pila o batería real: V = ε − I · r, con V lo que lee el voltímetro, ε la fem y r la resistencia interna; si no pasa corriente, V = ε.",
+        "datos": {
+          "abierto": 4.5,
+          "cerrado": 4.2,
+          "I": 0.6
+        },
+        "opciones": [
+          {
+            "texto": "7 Ω",
+            "valor": 7,
+            "error": "CIR-R-FOCO"
+          },
+          {
+            "texto": "0,5 Ω",
+            "valor": 0.5,
+            "correcta": true
+          },
+          {
+            "texto": "0,3 Ω",
+            "valor": 0.3,
+            "error": "CIR-SIN-DIVIDIR"
+          },
+          {
+            "texto": "7,5 Ω",
+            "valor": 7.5,
+            "error": "CIR-FEM-ENTRE-I"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Mientras un carro eléctrico de juguete, de los que maneja un niño, está apagado, un voltímetro puesto en su batería lee 12 V. Al prenderlo, el motor le pide 1,5 A y la lectura cae a 11,4 V. ¿Cuánto vale la resistencia que la batería tiene por dentro? Datos: pila o batería real: V = ε − I · r, con V lo que lee el voltímetro, ε la fem y r la resistencia interna; si no pasa corriente, V = ε.",
+        "datos": {
+          "abierto": 12,
+          "cerrado": 11.4,
+          "I": 1.5
+        },
+        "opciones": [
+          {
+            "texto": "8 Ω",
+            "valor": 8,
+            "error": "CIR-FEM-ENTRE-I"
+          },
+          {
+            "texto": "7,6 Ω",
+            "valor": 7.6,
+            "error": "CIR-R-FOCO"
+          },
+          {
+            "texto": "0,4 Ω",
+            "valor": 0.4,
+            "correcta": true
+          },
+          {
+            "texto": "0,6 Ω",
+            "valor": 0.6,
+            "error": "CIR-SIN-DIVIDIR"
+          }
+        ]
+      }
+    },
+    {
+      "par": "cir-02",
+      "plantilla": "fis-circuitos",
+      "unidad": "fisica.corriente-y-circuitos",
+      "nombreUnidad": "Corriente eléctrica y circuitos",
+      "mide": "Dos baterías unidas por sus positivos a un mismo nudo: la corriente de la rama común sale de las reglas de nudos y de mallas, no de sumar ni restar las fem",
+      "A": {
+        "enunciado": "Una batería de 6 V con una resistencia de 2 Ω en serie y otra de 4 V con una de 4 Ω en serie tienen sus positivos unidos al mismo nudo. Desde ese nudo, las dos alimentan juntas una resistencia de 2 Ω que vuelve a sus negativos. ¿Qué corriente pasa por esa resistencia? Datos: regla de nudos: lo que entra a un nudo es igual a lo que sale; regla de mallas: en cada malla, la suma de las fem es igual a la suma de los I · R.",
+        "datos": {
+          "e1": 6,
+          "R1": 2,
+          "e2": 4,
+          "R2": 4,
+          "R3": 2
+        },
+        "opciones": [
+          {
+            "texto": "1,25 A",
+            "valor": 1.25,
+            "error": "CIR-SUMA-FEM"
+          },
+          {
+            "texto": "0,25 A",
+            "valor": 0.25,
+            "error": "CIR-RESTA-FEM"
+          },
+          {
+            "texto": "1,6 A",
+            "valor": 1.6,
+            "correcta": true
+          },
+          {
+            "texto": "unos 2,17 A",
+            "valor": 2.1666666666666665,
+            "error": "CIR-SUMA-SOLAS"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una batería de 6 V con una resistencia de 3 Ω en serie y otra de 4 V con una de 3 Ω en serie tienen sus positivos unidos al mismo nudo. Desde ese nudo, las dos alimentan juntas una resistencia de 1 Ω que vuelve a sus negativos. ¿Qué corriente pasa por esa resistencia? Datos: regla de nudos: lo que entra a un nudo es igual a lo que sale; regla de mallas: en cada malla, la suma de las fem es igual a la suma de los I · R.",
+        "datos": {
+          "e1": 6,
+          "R1": 3,
+          "e2": 4,
+          "R2": 3,
+          "R3": 1
+        },
+        "opciones": [
+          {
+            "texto": "unos 1,43 A",
+            "valor": 1.4285714285714286,
+            "error": "CIR-SUMA-FEM"
+          },
+          {
+            "texto": "2 A",
+            "valor": 2,
+            "correcta": true
+          },
+          {
+            "texto": "2,5 A",
+            "valor": 2.5,
+            "error": "CIR-SUMA-SOLAS"
+          },
+          {
+            "texto": "unos 0,29 A",
+            "valor": 0.2857142857142857,
+            "error": "CIR-RESTA-FEM"
           }
         ]
       }

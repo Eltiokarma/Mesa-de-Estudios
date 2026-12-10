@@ -11,10 +11,10 @@ const { probarGenerador, probarFugas } = require('../../nucleo/probar-generador.
 
 // Juez aparte: por ítem, un trozo que solo trae la respuesta defendible (sin puntuación, sin mayúsculas).
 const CLAVE = {
-  charqui: 'no quedaría', domicilio: 'depende', lancha: 'probablemente',
-  asamblea: 'no hay que esperar', tuberia: 'no se sabe si es', final: 'no pasa',
-  bebedero: 'seguirían comprando', hotel: 'igual pudo', gas: 'seguiría viniendo',
-  canastas: 'se devuelven', quechua: 'lo apoya sirve', extintor: 'cambien ese',
+  charqui: 'no quedaría', domicilio: 'depende', lancha: 'probablemente', quinua: 'crecería bien', bus: 'recorrido', alpaca: 'puede recibir',
+  asamblea: 'no hay que esperar', tuberia: 'no se sabe si es', final: 'queda fuera', riego: 'riegan desde', sala: 'profesor presente', leche: 'pasada',
+  bebedero: 'seguirían comprando', hotel: 'igual pudo', gas: 'seguiría viniendo', tejedoras: 'otra vez', dental: 'seguiría vacunando', techo: 'podría ser en el patio',
+  canastas: 'se devuelven', quechua: 'guardan historias', extintor: 'cambien ese', bicicletas: 'lugar seguro', cajones: 'huerto pequeño', pantalla: 'también es leer',
 };
 const items = Object.values(gen.BANCO).flat();
 const limpio = t => t.toLowerCase().replace(/[.,;:«»]/g, '').replace(/\s+/g, ' ');
@@ -99,7 +99,7 @@ test('la correcta no se adivina sin leer: la más larga, la más corta, la que m
 // Fugas por idea (auditoría del 3 dic): cada regla de forma acierta entre el azar − 10 y el azar + 10 puntos. Al
 // revés también es fuga: si «la que más repite» nunca acierta, descartarla ayuda sin leer. Las marcas propias de la
 // unidad son las mismas que mide la prueba de la teoría.
-test('por idea, ninguna regla de forma acierta más de la mitad de las veces (pendiente: volver a azar ± 10 con un banco mayor)', () => {
+test('por idea, ninguna regla de forma acierta más que el azar + 10 puntos ni menos que el azar − 10', () => {
   const VACIAS = new Set('el la los las un una unos unas de del a al en y o que se su sus con por para es no lo le como pero'.split(' '));
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w));
   const CON = /(^|[^\p{L}])(aunque|porque|como|pero|pese|sin embargo|aun así|por eso|salvo|si|luego|después|primero|tras|mientras|cuando)($|[^\p{L}])/iu;
@@ -133,10 +133,9 @@ test('por idea, ninguna regla de forma acierta más de la mitad de las veces (pe
     for (const [n, v] of Object.entries(r)) {
       const p = v / N;
       if (process.env.FUGAS) console.log(`FUGA ${idea} | ${n} | ${(100 * p).toFixed(0)} | azar ${(100 * azar).toFixed(0)}`);
-      // PENDIENTE del cierre (10 dic): con tres textos por idea, cada texto pesa 33 puntos y la vara de ±10 no se alcanza
-      // en todas las reglas. Aquí se exige que ninguna regla acierte siempre ni más de la mitad (≤ 50 %); la medición
-      // completa, con FUGAS=1, está en la propuesta (§8). El banco debe crecer a seis textos por idea para volver a ±10.
-      assert.ok(p <= 0.5 + 1e-9, `${idea}: «la ${n}» acierta ${(100 * p).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %)`);
+      // Con seis textos por idea (10 dic, cierre del constructor) se exige la vara de siempre: azar ± 10 puntos.
+      assert.ok(p <= azar + 0.1, `${idea}: «la ${n}» acierta ${(100 * p).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %)`);
+      assert.ok(p >= azar - 0.1, `${idea}: «la ${n}» acierta solo ${(100 * p).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %): descartarla ayuda sin leer`);
     }
   }
 });

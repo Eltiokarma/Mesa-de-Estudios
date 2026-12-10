@@ -200,6 +200,15 @@ por eso la idea 2 no usa la sal del mar.
 9. **Skills:** por presupuesto de contexto de un solo agente no cargué los skills de dibujo y redacción; apliqué sus
    reglas tal como están en el molde y en las lecciones. El redactor y el auditor del cierre sí deben cargarlos.
 
+10. **(Constructor que retomó, decidido por la sesión.)** El «%» va pegado a su número con espacio duro en toda la unidad,
+    como en Tanto por ciento (antes solo en lo generado por `pct`). La entrada «ganancia» sale del glosario de la unidad:
+    ya la define Tanto por ciento y el lector la marca sola (`npm run catalogo` avisaba del doble). Idea 5 queda con dos
+    términos nuevos (costo por unidad, merma).
+11. **(Ídem.)** Ítems de la prueba: mz-01 A pasa a 40 kg al 18 % que quedan en 30 kg (24 %) y mz-02 A a 36 kg (12 kg),
+    porque con los números de antes daban las mismas respuestas y distractores que las Predice de las ideas 2 y 3.
+    Ejemplo «La ley media de dos platas»: 80 g y 20 g (ley 0,920), porque con 60 g y 40 g el promedio simple (0,875)
+    quedaba a menos del 2 % de la correcta (0,890).
+
 ## Estado al parar (10 dic)
 
 Se paró por créditos al final de la fase 5. La unidad carga y `npm run -s catalogo` arma sin error.

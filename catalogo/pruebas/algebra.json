@@ -224,6 +224,30 @@
       "respaldo": "hipotesis",
       "describe": "Corre el ciclo de las potencias de i un lugar (i⁰ = i)"
     },
+    "C04-resta-los-cuadrados": {
+      "respaldo": "documentado",
+      "describe": "Toma i² como 1 al multiplicar (a + bi)(a − bi) y da a² − b² en vez de a² + b² (Seloane, Ramaila y Ndlovu, 2023)"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes": {
+      "respaldo": "hipotesis",
+      "describe": "Da z · z̄ como la suma de las partes sin signo, |a| + |b|, sin multiplicar"
+    },
+    "TAL-DOBLE-dobla-en-vez-de-elevar": {
+      "respaldo": "hipotesis",
+      "describe": "Dobla cada parte en vez de elevarla al cuadrado: 2|a| + 2|b|"
+    },
+    "TAL-SOLO-CENTRO-modulo-del-centro": {
+      "respaldo": "hipotesis",
+      "describe": "Da el módulo del centro del disco y olvida sumarle el radio"
+    },
+    "TAL-SUMA-PARTES-suma-las-partes-del-centro": {
+      "respaldo": "hipotesis",
+      "describe": "Mide el centro sumando sus partes sin signo (|a| + |b|) en vez de usar Pitágoras, y le suma el radio"
+    },
+    "TAL-PIDE-OTRA-da-el-menor": {
+      "respaldo": "hipotesis",
+      "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
+    },
     "AL22-quitar-las-barras": {
       "respaldo": "parcial",
       "describe": "Quita las barras del valor absoluto: |x − a| ≤ r como x ≤ a + r"

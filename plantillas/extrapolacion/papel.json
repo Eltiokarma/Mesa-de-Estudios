@@ -6,53 +6,53 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Visitantes de la isla. Mural del muelle de la isla. De: la asociación de lancheros. Desde que hay lancha diaria, cada año llegan más visitantes a la isla. La lancha seguirá saliendo cada día. Caso nuevo: «El año que viene, con la misma lancha diaria.» ¿Qué se puede decir del caso nuevo, según el texto? Datos: Extrapolar: llevar lo que dice un texto a un caso del que no habla. Caso nuevo: el lugar, el momento o el grupo al que se lleva. Condición: lo que tiene que cumplirse para que algo pase. Alternativas: A) A los visitantes les gusta el pescado frito.   B) No se puede decir nada de eso.   C) Probablemente lleguen más visitantes que este año.   D) Seguro llegará el doble de visitantes.",
-      "respuesta": "C) Probablemente lleguen más visitantes que este año.",
+      "enunciado": "El bus escolar. Mural de la entrada del colegio. De: la dirección. El bus escolar recoge a los alumnos que viven junto a la carretera. Pasa a las seis y media. Caso nuevo: «Un alumno nuevo vive en la quebrada, a una hora de la carretera.» ¿Qué se puede decir del caso nuevo, según el texto? Datos: Extrapolar: llevar lo que dice un texto a un caso del que no habla. Caso nuevo: el lugar, el momento o el grupo al que se lleva. Condición: lo que tiene que cumplirse para que algo pase. Alternativas: A) El alumno nuevo comprará una bicicleta.   B) El bus recoge a los alumnos a las seis y media.   C) Ese alumno quedaría fuera del recorrido del bus.   D) Lo recogerá, porque también es alumno del colegio.",
+      "respuesta": "C) Ese alumno quedaría fuera del recorrido del bus.",
       "pasos": [
-        "La subida de cada año, con la lancha que sigue igual, apoya que suba otra vez."
+        "El bus recoge a quienes viven junto a la carretera, y él vive a una hora de ella."
       ]
     },
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Final de oratoria. Mural del patio. De: el profesor de Comunicación. Un alumno pasa a la final solo si ganó en su aula. La final es el viernes, en el patio. Caso: «Tomás perdió en su aula.» ¿Qué se puede decir en ese caso, según el texto? Datos: Condicional: oración que une una condición y un resultado con «si». Requisito: condición que hace falta para el resultado; se anuncia con «solo si». Alternativas: A) Tomás no pasa a la final.   B) Tomás no competirá el próximo año.   C) Tomás nunca llegará a una final.   D) No se sabe si Tomás pasa a la final.",
-      "respuesta": "A) Tomás no pasa a la final.",
+      "enunciado": "Sala de cómputo. Puerta de la sala de cómputo. De: la dirección. La sala de cómputo se presta solo si hay un profesor presente. Cada aula la usa una hora. Caso: «Ayer prestaron la sala a 3.º B.» ¿Qué se puede decir en ese caso, según el texto? Datos: Condicional: oración que une una condición y un resultado con «si». Requisito: condición que hace falta para el resultado; se anuncia con «solo si». Alternativas: A) Ayer había un profesor presente en la sala.   B) Basta un profesor para que cualquiera use la sala.   C) Ayer, 3.º B usó la sala sin profesor.   D) No se sabe si había un profesor en la sala.",
+      "respuesta": "A) Ayer había un profesor presente en la sala.",
       "pasos": [
-        "«solo si» hace de ganar en el aula un requisito: sin eso, no pasa."
+        "«solo si» pone un requisito: si la prestaron, el requisito se cumplía."
       ]
     },
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "El bebedero. Mural del municipio escolar. De: el municipio escolar. Antes, los alumnos compraban agua en botella. Desde que el colegio tiene bebedero, ya no la compran. El quiosco sigue vendiendo fruta. Cambio: «El colegio no puso el bebedero.» Con ese cambio, ¿qué se puede decir? Datos: Mundo posible: situación imaginada en la que cambia una cosa del texto. Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que». Alternativas: A) Seguirían comprando botellas.   B) Nadie tomaría agua en el colegio.   C) Igual habrían dejado de comprar agua en botella.   D) Llevarían agua hervida desde su casa.",
-      "respuesta": "A) Seguirían comprando botellas.",
+      "enunciado": "El hotel lleno. Cuaderno de la dueña del hotel. De: doña Marta. Este mes hubo feria en el pueblo. También llegó un congreso de profesores. Por las dos cosas, el hotel se llenó. Cambio: «Este mes no hubo feria.» Con ese cambio, ¿qué se puede decir? Datos: Mundo posible: situación imaginada en la que cambia una cosa del texto. Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que». Alternativas: A) El hotel quizá habría bajado sus precios ese mes.   B) El hotel no se habría llenado este mes.   C) Sin duda, el hotel se habría llenado igual este mes.   D) Igual pudo llenarse por el congreso.",
+      "respuesta": "D) Igual pudo llenarse por el congreso.",
       "pasos": [
-        "Dejaron de comprarla por el bebedero; sin él, queda lo de antes."
+        "El cambio quita una de las dos razones; queda el congreso."
       ]
     },
     {
       "id": "p4",
       "nivel": "intermedio",
-      "enunciado": "El quechua. Periódico mural del colegio. De: una alumna de 5.º. Algunos dicen que el quechua ya no sirve. Yo lo hablo con mi abuela, y así conozco sus historias. Por eso quiero que se enseñe en el colegio. Caso nuevo: «Proponen un taller de aimara para quienes tienen abuelos que lo hablan.» ¿Qué diría quien escribe, según su texto? Datos: Principio: la razón general con la que alguien decide qué apoya y qué rechaza. Propuesta extrema: la que va más lejos de lo que el texto pide. Alternativas: A) Que lo apoya: sirve para hablar con los abuelos.   B) Que el taller debería ser de inglés.   C) Que el taller debería dictarlo ella misma.   D) Que el taller debería ser para todos.",
-      "respuesta": "A) Que lo apoya: sirve para hablar con los abuelos.",
+      "enunciado": "El extintor. Cartel de la compañía de bomberos. De: los bomberos voluntarios. Un extintor vencido puede fallar cuando hace falta. Con el fuego no hay descuido pequeño. Revise la fecha cada mes, siempre. Caso nuevo: «Un extintor venció hace una semana.» ¿Qué diría quien escribe, según su texto? Datos: Principio: la razón general con la que alguien decide qué apoya y qué rechaza. Propuesta extrema: la que va más lejos de lo que el texto pide. Alternativas: A) Que hay que pintar el extintor de rojo.   B) Que cambien ese extintor ya, sin falta.   C) Que hay que comprar dos extintores más.   D) Que un extintor vencido sirve igual.",
+      "respuesta": "B) Que cambien ese extintor ya, sin falta.",
       "pasos": [
-        "Su razón para el quechua vale igual: la lengua de los abuelos deja conocer sus historias."
+        "El cartel no deja excepciones: con el fuego no hay descuido pequeño."
       ]
     },
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "Pregunta del simulacro. Visitantes de la isla. Mural del muelle de la isla. De: la asociación de lancheros. Desde que hay lancha diaria, cada año llegan más visitantes a la isla. La lancha seguirá saliendo cada día. Caso nuevo: «El año que viene, con la misma lancha diaria.» ¿Qué se puede decir del caso nuevo, según el texto? Datos: Extrapolar: llevar lo que dice un texto a un caso del que no habla. Caso nuevo: el lugar, el momento o el grupo al que se lleva. Condición: lo que tiene que cumplirse para que algo pase. Alternativas: A) A los visitantes les gusta el pescado frito.   B) El año que viene llegarán menos visitantes.   C) Probablemente lleguen más visitantes que este año.   D) No se puede decir nada de eso.   E) Seguro llegará el doble de visitantes.",
-      "respuesta": "C) Probablemente lleguen más visitantes que este año.",
+      "enunciado": "Pregunta del simulacro. Vacuna de las crías. Folleto de la posta veterinaria de Macusani. De: el veterinario. La vacuna protege a las crías de alpaca si se pone antes del primer mes. Se pone una vez. Caso nuevo: «Una cría de alpaca de tres semanas, que aún no tiene la vacuna.» ¿Qué se puede decir del caso nuevo, según el texto? Datos: Extrapolar: llevar lo que dice un texto a un caso del que no habla. Caso nuevo: el lugar, el momento o el grupo al que se lleva. Condición: lo que tiene que cumplirse para que algo pase. Alternativas: A) Las alpacas de Macusani dan buena fibra.   B) A las tres semanas ya es tarde para vacunarla.   C) Toda alpaca, de cualquier edad, se puede vacunar.   D) Con la vacuna, seguro esa cría nunca se enfermará.   E) Esa cría todavía puede recibir la vacuna.",
+      "respuesta": "E) Esa cría todavía puede recibir la vacuna.",
       "pasos": [
-        "La subida de cada año, con la lancha que sigue igual, apoya que suba otra vez."
+        "Tres semanas es menos de un mes: la cría cumple la condición del folleto."
       ]
     },
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "Pregunta del simulacro. Hora de la asamblea. Mural de la casa comunal. De: la directiva. Si asiste más de la mitad de los socios, la asamblea empieza a las seis. Si no, se espera hasta las siete. Caso: «A las seis hay treinta de los cuarenta socios.» ¿Qué se puede decir en ese caso, según el texto? Datos: Condicional: oración que une una condición y un resultado con «si». Requisito: condición que hace falta para el resultado; se anuncia con «solo si». Alternativas: A) No hay que esperar: empieza a las seis.   B) La asamblea no terminará antes de las ocho.   C) No se sabe a qué hora empieza la asamblea.   D) La asamblea siempre empieza a las seis.   E) Se espera a los demás hasta las siete.",
-      "respuesta": "A) No hay que esperar: empieza a las seis.",
+      "enunciado": "Pregunta del simulacro. Hora de la asamblea. Mural de la casa comunal. De: la directiva. Si asiste más de la mitad de los socios, la asamblea empieza a las seis. Si no, se espera hasta las siete. Caso: «A las seis hay treinta de los cuarenta socios.» ¿Qué se puede decir en ese caso, según el texto? Datos: Condicional: oración que une una condición y un resultado con «si». Requisito: condición que hace falta para el resultado; se anuncia con «solo si». Alternativas: A) Se espera a los demás hasta las siete.   B) No hay que esperar: empieza a las seis.   C) Esa noche, la asamblea durará dos horas.   D) No se sabe a qué hora empieza la asamblea.   E) La asamblea siempre empieza a las seis.",
+      "respuesta": "B) No hay que esperar: empieza a las seis.",
       "pasos": [
         "Treinta es más de la mitad de cuarenta: la condición se cumple."
       ]
@@ -60,19 +60,19 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Pregunta del simulacro. Sin gas. Grupo de la familia Ccama. De: la mamá. En marzo, la lluvia tapó la carretera y el camión de gas no subió. Por eso cocinamos con leña esa semana. El pan lo compramos en la tienda, como cada mes. Cambio: «La carretera no se tapó.» Con ese cambio, ¿qué se puede decir? Datos: Mundo posible: situación imaginada en la que cambia una cosa del texto. Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que». Alternativas: A) El pan seguiría viniendo de la tienda.   B) No se sabe nada de esa semana.   C) Igual habrían cocinado con leña esa semana.   D) El balón de gas habría costado menos.   E) El pan lo habrían hecho en la casa.",
-      "respuesta": "A) El pan seguiría viniendo de la tienda.",
+      "enunciado": "Pregunta del simulacro. El patio sin techo. Periódico mural del colegio. De: el municipio escolar. El patio del colegio no tiene techo. Por eso, cuando llueve, la formación se hace en las aulas. Los lunes se canta el himno. Cambio: «El colegio techa el patio.» Con ese cambio, ¿qué se puede decir? Datos: Mundo posible: situación imaginada en la que cambia una cosa del texto. Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que». Alternativas: A) Los lunes quizá ya no se cantaría el himno.   B) Seguro nunca más se formaría en las aulas.   C) Con lluvia, la formación seguiría haciéndose en las aulas.   D) Con lluvia, la formación ya podría ser en el patio.   E) Quizá el patio se usaría para una feria.",
+      "respuesta": "D) Con lluvia, la formación ya podría ser en el patio.",
       "pasos": [
-        "El pan se compra en la tienda «como cada mes»: no depende de la carretera."
+        "La formación va a las aulas porque el patio no tiene techo; con techo, esa razón no está."
       ]
     },
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Pregunta del simulacro. El extintor. Cartel de la compañía de bomberos. De: los bomberos voluntarios. Un extintor vencido puede fallar cuando hace falta. Con el fuego no hay descuido pequeño. Revise la fecha cada mes, siempre. Caso nuevo: «Un extintor venció hace una semana.» ¿Qué diría quien escribe, según su texto? Datos: Principio: la razón general con la que alguien decide qué apoya y qué rechaza. Propuesta extrema: la que va más lejos de lo que el texto pide. Alternativas: A) Que cambien ese extintor ya, sin falta.   B) Que hay que comprar dos extintores más.   C) Que puede esperar, si pasó poco tiempo.   D) Que un extintor vencido sirve igual.   E) Que hay que pintar el extintor de rojo.",
-      "respuesta": "A) Que cambien ese extintor ya, sin falta.",
+      "enunciado": "Pregunta del simulacro. Huerto en cajones. Folleto del taller de biohuertos. De: la ingeniera del taller. Una lechuga del huerto no lleva químicos y cuesta menos. Cada familia puede sembrar en un rincón. Por eso enseño a sembrar en cajones. Caso nuevo: «Una familia vive en un departamento con un balcón pequeño.» ¿Qué diría quien escribe, según su texto? Datos: Principio: la razón general con la que alguien decide qué apoya y qué rechaza. Propuesta extrema: la que va más lejos de lo que el texto pide. Alternativas: A) Que venda sus lechugas en la feria del domingo.   B) Que siembre en su balcón toda la comida de la casa.   C) Que arme un huerto pequeño en su propio balcón.   D) Que compre las lechugas más baratas del mercado.   E) Que no siembre, porque tiene poco espacio.",
+      "respuesta": "C) Que arme un huerto pequeño en su propio balcón.",
       "pasos": [
-        "El cartel no deja excepciones: con el fuego no hay descuido pequeño."
+        "Para ella, cada familia puede sembrar en un rincón: el balcón alcanza."
       ]
     }
   ]

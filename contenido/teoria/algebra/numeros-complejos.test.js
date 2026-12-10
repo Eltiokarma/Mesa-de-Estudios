@@ -1,5 +1,5 @@
 // Pruebas propias de «Números complejos» (Etapa 16): estructura (seis ideas, 15 ejemplos por idea, letra correcta
-// repartida), colores de la unidad (sin verde), y un recálculo propio de «Ahora tú» y «Así se resuelve» en 300 semillas
+// repartida; se toma la alternativa más larga que nombra la respuesta, porque «1 − i» está dentro de «−1 − i»), colores de la unidad (sin verde), y un recálculo propio de «Ahora tú» y «Así se resuelve» en 300 semillas
 // por idea: con los números del caso (_v) se rehace la respuesta por otro camino (complejos como pares de decimales,
 // potencias por multiplicación repetida, raíces comprobadas elevando, extremos recorriendo el borde del disco) y se lee
 // cada opción de su texto. Una sola opción cumple y es la marcada.
@@ -66,7 +66,7 @@ test('ejemplos de nivel 3: la respuesta está entre las alternativas y su letra 
   const cuenta = {};
   for (const i of def.ideas) {
     const letras = i.ejemplos.filter(e => e.nivel === 3).map(e => {
-      const r = plano(e.respuesta), k = e.alternativas.findIndex(a => r.includes(a));
+      const r = plano(e.respuesta), dentro = e.alternativas.filter(a => r.includes(a)).sort((x, y) => y.length - x.length), k = dentro.length ? e.alternativas.indexOf(dentro[0]) : -1;
       assert.ok(k >= 0, `${i.id} «${e.titulo}»: la respuesta no nombra una alternativa`);
       return 'ABCDE'[k];
     });

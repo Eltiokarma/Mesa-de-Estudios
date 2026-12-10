@@ -28,7 +28,8 @@
  *
  * datos comunes: { escena, textos?: [{ x, y, t, ancla, color, peso, tam }], alt? }; para «Mira», { pasos: [datos…] } con
  *   estado = { paso }.
- *  circuito: { estilo, fuente, serie: [el…], ramas: [el | [el, el]…], abajo: el?, interruptor?: 'abierto' | 'cerrado' }
+ *  circuito: { estilo, fuente, serie: [el…], ramas: [el | [el, el]…], abajo: el?, interruptor?: 'abierto' | 'cerrado',
+ *              linterna?: true (con estilo 'objeto': la linterna cerrada arriba a la izquierda) }
  *    fuente = { tipo?: 'pilas' | 'bateria', n?: 1..4, invertidas?: [k…], rotulo?, r?: texto, voltimetro?: texto,
  *               corriente?: texto, color? }
  *    el = { tipo: 'foco' | 'R' | 'alambre' | 'A' | 'pila' | 'int', rotulo?, color?, lectura? (A), brillo? (foco),
@@ -91,9 +92,13 @@
     }
     s += `<circle cx="${n(x)}" cy="${n(y)}" r="11" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`;
     if (b > 0.02) s += `<circle cx="${n(x)}" cy="${n(y)}" r="10" fill="var(--c-f)" fill-opacity="${n(0.15 + 0.5 * b)}"/>`;
-    if (objeto) s += camino([[x - 6, y + 3], [x - 3, y - 4], [x, y + 2], [x + 3, y - 4], [x + 6, y + 3]], { g: 1.6 });
-    else s += T.linea(x - 7, y - 7, x + 7, y + 7, { grosor: 1.8 }) + T.linea(x - 7, y + 7, x + 7, y - 7, { grosor: 1.8 });
-    return { s: `<g data-prueba="foco" data-brillo="${n(b)}">${s}</g>`, m: 11, alto: b > 0.02 ? 18 + 7 * Math.sqrt(b) : 12 };
+    if (objeto) {
+      // Foco de rosca (dibujo de prueba, 10 dic): dos postes, el filamento en zigzag entre ellos y la rosca debajo del vidrio.
+      s += camino([[x - 4, y + 9], [x - 4, y + 1]], { g: 1.4 }) + camino([[x + 4, y + 9], [x + 4, y + 1]], { g: 1.4 })
+        + camino([[x - 4, y + 1], [x - 2, y - 4], [x, y + 1], [x + 2, y - 4], [x + 4, y + 1]], { g: 1.6 })
+        + rect(x - 6, y + 10, 12, 8, { rx: 1.5, relleno: 'var(--card)', g: 1.6 }) + T.linea(x - 6, y + 13, x + 6, y + 13, { grosor: 1.2 }) + T.linea(x - 6, y + 16, x + 6, y + 16, { grosor: 1.2 });
+    } else s += T.linea(x - 7, y - 7, x + 7, y + 7, { grosor: 1.8 }) + T.linea(x - 7, y + 7, x + 7, y - 7, { grosor: 1.8 });
+    return { s: `<g data-prueba="foco" data-brillo="${n(b)}">${s}</g>`, m: 11, alto: Math.max(objeto ? 19 : 12, b > 0.02 ? 18 + 7 * Math.sqrt(b) : 12) };
   }
   function resistencia(e, x, y, h, objeto) {
     const c = T.color(e.color || 'i');
@@ -203,6 +208,17 @@
     const xRam = ramas.length === 1 ? [262] : ramas.length === 2 ? [184, 262] : [138, 200, 262];
     const xFin = ramas.length ? xRam[xRam.length - 1] : XR;
     let s = fuente(ctx, f, objeto);
+    // linterna: true (dibujo de prueba, 10 dic): arriba a la izquierda, la linterna cerrada, para que se reconozca que el
+    // circuito de abajo es lo que lleva por dentro. Con brillo, su haz sale por el vidrio.
+    if (d.linterna && objeto) {
+      const lx = 12, ly = 26, foco0 = (d.serie || []).find(e => e.tipo === 'foco'), luz = foco0 && foco0.brillo > 0.02;
+      s += '<g data-prueba="linterna">' + rect(lx, ly - 7, 58, 14, { rx: 6, relleno: 'currentColor', op: 0.12, g: 1.8 })
+        + camino([[lx + 58, ly - 7], [lx + 74, ly - 12], [lx + 74, ly + 12], [lx + 58, ly + 7]], { cerrar: true, relleno: 'currentColor', op: 0.12, g: 1.8 })
+        + T.linea(lx + 76, ly - 11, lx + 76, ly + 11, { grosor: 2.4 }) + rect(lx + 24, ly - 11, 10, 4, { rx: 1.5, relleno: 'currentColor', g: 1 });
+      if (luz) s += camino([[lx + 79, ly - 9], [lx + 98, ly - 16]], { trazo: 'var(--c-f)', g: 2 }) + camino([[lx + 79, ly], [lx + 100, ly]], { trazo: 'var(--c-f)', g: 2 }) + camino([[lx + 79, ly + 9], [lx + 98, ly + 16]], { trazo: 'var(--c-f)', g: 2 });
+      s += '</g>';
+      marca(ctx, lx, ly - 12, lx + (luz ? 100 : 77), ly + 16, 'linterna');
+    }
     // Corriente de la fuente: una flecha sobre el cable de arriba, al salir del polo positivo.
     const xS0 = XL + (f.corriente ? 44 : 22), xS1 = (ramas.length ? xRam[0] : XR) - 16;
     if (f.corriente) {
@@ -392,7 +408,7 @@
       case 'nudo': return 'Un nudo donde se juntan varios cables, con la flecha de la corriente de cada uno.';
       default: {
         const f = d.fuente || {}, ramas = (d.ramas || []).map(r => (Array.isArray(r) ? r : [r]));
-        let t = `Circuito ${d.estilo === 'objeto' ? 'dibujado con sus objetos' : 'en esquema'}: una fuente${f.rotulo ? ` (${String(f.rotulo).replace(/_\{([^}]*)\}/g, '$1')})` : ''}${f.r ? ' con resistencia interna' : ''}${f.voltimetro ? `, con un voltímetro en sus bornes que marca ${f.voltimetro}` : ''}`;
+        let t = `${d.linterna && d.estilo === 'objeto' ? 'Una linterna y, abierto, el circuito que lleva por dentro' : `Circuito ${d.estilo === 'objeto' ? 'dibujado con sus objetos' : 'en esquema'}`}: una fuente${f.rotulo ? ` (${String(f.rotulo).replace(/_\{([^}]*)\}/g, '$1')})` : ''}${f.r ? ' con resistencia interna' : ''}${f.voltimetro ? `, con un voltímetro en sus bornes que marca ${f.voltimetro}` : ''}`;
         if ((d.serie || []).length) t += `; en el cable de arriba, ${d.serie.map(de).join(', ')}`;
         if (ramas.length) t += `; en ${ramas.length} ramas en paralelo, ${ramas.map(r => r.map(de).join(' con ')).join('; ')}`;
         if (d.abajo) t += `; en el cable de vuelta, ${de(d.abajo)}`;

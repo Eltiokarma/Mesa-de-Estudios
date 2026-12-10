@@ -115,7 +115,9 @@ Había dos plantillas: `numeros-complejos` (escena vieja) y `ecuaciones-polinomi
 2. **El conjunto de Mandelbrot** sale de repetir «elevar al cuadrado y sumar c» (Mandelbrot 1980; Peitgen y Richter 1986).
 3. **La impedancia** de la corriente alterna es un complejo y lo que limita la corriente es su módulo (Steinmetz, 1893).
    Los ohmios del ventilador y de la bomba son de ejemplo.
-4. **La música se guarda como módulos y ángulos** (transformada rápida de Fourier, Cooley y Tukey 1965).
+4. **Las barras del reproductor de música son módulos** (transformada rápida de Fourier, Cooley y Tukey 1965). Al
+   cerrar el constructor se quitó «el archivo guarda complejos»: los formatos comprimidos guardan coeficientes reales; lo
+   que sale de la cuenta con complejos es el dibujo de las barras.
 5. **Las tres fases de la red eléctrica** son las tres raíces cúbicas de 1 y suman 0 (Grainger y Stevenson 1994).
 6. **La zona de 12 km del volcán Sabancaya** es un disco (reportes del IGP). **Por verificar** el radio del reporte
    vigente al publicar: lo escribí de memoria y con cautela («en sus reportes de los últimos años»).
@@ -145,3 +147,42 @@ primarias en esta sesión: los seis hechos van para la revisión del auditor.
    ejes «x» e «y». *Pendiente:* rehacerlo sobre `alg-complejo` (lo que guardó un alumno en `est.coleccion` de esas mesas
    queda sin mesa).
 7. **Glosario:** «argumento» va como término local (en verbal es otra cosa).
+8. **Ítems nc-01 y nc-02 en la reserva, con sus códigos en el diccionario del curso.** Los seis códigos que usan
+   (`C04-resta-los-cuadrados`, `TAL-SUMA-PARTES-…`, `TAL-DOBLE-…`, `TAL-SOLO-CENTRO-…`, `TAL-PIDE-OTRA-da-el-menor`) se
+   agregaron a `errores` de `catalogo/pruebas/algebra.json`, junto a los CX de la unidad, con su respaldo (C04
+   documentado; los demás, hipótesis). *Descartado:* cambiarlos por códigos viejos parecidos (`AL9-modulo-suma-partes`
+   describe el módulo, no z · z̄). Decidido por la sesión al cerrar el constructor.
+9. **Los cuatro productos de (a + bi)(c + di) se escriben entre paréntesis** («(1)(i) = i», «(−3i)(2) = −6i») en «Así se
+   resuelve»: con el punto salía «1·i» cuando una parte vale 1. Y el término con i² usa el mismo formato sin 1 («−i²»,
+   no «−1i²»), en la teoría y en la práctica. Decidido por la sesión.
+10. **Cada `siFuera` de «Ahora tú» empieza por «Bien …» y termina con el valor de su opción** (igualdad: «Sumándolos
+    sale …», «Con las partes cruzadas sale x + y = …»; producto: «Tomando i² como 1 sale …»). En las Predice de las ideas
+    1, 3 y 4 se agregó la cuenta del error (7 + 2 = 9; 16 − 1 = 15; 6 − 2 = 4; 150 ÷ 30 = 5; 150° + 30° = 180°).
+
+## Estado al cerrar el constructor (10 dic)
+
+Lo que hay, comprobado:
+
+- **Teoría:** seis ideas, 15 ejemplos cada una (5 por nivel), «En el mundo» en las seis, letra correcta del nivel 3
+  repartida (B, D, A, E, C en cada idea; 6 por letra). Validador con `calidad: 2` simulado en 400 semillas: 0 hallazgos
+  (la marca no se puso).
+- **Cuentas recalculadas aparte:** los 90 ejemplos con la aritmética compleja de Python, leyendo los números del
+  enunciado (90 de 90 cumplen); «Ahora tú» (300 semillas por idea) y «Así se resuelve» (200) con el recálculo propio de
+  `numeros-complejos.test.js`; los 15 casos de la práctica, a mano en Python (15 de 15).
+- **Práctica:** `complejos-practica` con `TIPOS_POR_IDEA` (15 tipos, tabla del §7), `casos.json` verificado, papel de 8
+  problemas con Datos (regenerado; sin cambios). La escena vieja `numeros-complejos` sigue en «Más mesas del tema» con
+  `rehacer`; `ecuaciones-polinomiales` es compartida y su papel pasa la regla.
+- **Avance:** bloque `prediccionNC` / `estudiadaNC` en `REHECHAS_E6` (`nucleo/avance.js`) y su prueba en
+  `nucleo/avance.test.js`.
+- **Prueba del curso:** nc-01 (z · z̄) y nc-02 (mayor |z| de un disco) en la reserva de `catalogo/pruebas/algebra.json`,
+  con su verificador en `catalogo/pruebas/verificar.js`.
+- **Pieza:** `nucleo/kit/piezas/alg-complejo.js` con su prueba.
+
+Corregido al cerrar: la falla de diccionario de nc-01/nc-02; la prueba propia de letras (tomaba «1 − i» dentro de
+«−1 − i»); dos `siFuera` de «Ahora tú» que no empezaban por «Bien»; «1·i» y «−1i²» en la idea 2 y en la práctica; el
+hecho de la idea 4 (ver §8).
+
+Para el auditor: los seis hechos de «En el mundo» siguen sin abrir en su fuente primaria (en especial el radio de 12 km
+del Sabancaya en el reporte vigente del IGP); los objetos de Lee son dibujos de prueba; el laboratorio viejo sigue
+quitado (decisión 6).
+

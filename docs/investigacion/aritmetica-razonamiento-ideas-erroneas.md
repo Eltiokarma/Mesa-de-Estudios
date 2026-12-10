@@ -856,3 +856,38 @@ y la del generador lo rehacen desde el error.
 Prueba del curso: ari-48 (lo que queda tras dos gastos, el segundo sobre lo que quedó) y ari-49 (porcentaje de dos
 grupos juntos) a la reserva, con los errores `segundo-porcentaje-del-total`, `olvida-el-segundo-gasto`, `da-lo-gastado`,
 `suma-los-porcentajes-de-los-grupos` y `solo-el-grupo-grande` (hipótesis) y `AR15-promedio-simple` (parcial).
+
+## Mezclas y aleaciones (10 dic, Etapa 16)
+
+Códigos de `contenido/teoria/aritmetica/mezclas-y-aleaciones.js` y de la práctica `plantillas/mezclas-y-aleaciones/`
+(propuesta: `docs/etapa16/propuesta-aritmetica.md`). Se usan los códigos que ya tenía el catálogo cuando son el mismo
+error (AR15, AT-CUAL, PC-SOLES, PC-TOTAL) y MZ-* los demás, todos hipótesis: salen de las trampas que anotan las preguntas
+de San Marcos 2019-I a 2027-I (`docs/datos/admision-unmsm.csv`) y de la investigación previa
+(`docs/investigacion/etapa16/aritmetica.mezclas-y-aleaciones.md`), cuyos M01 a M05 (Taiwán y México) inspiran MZ-IGUAL y
+MZ-PROP sin citarse aquí como documentados. Cada explicación de un distractor dice el valor que da su error, y las pruebas
+de la unidad y del generador lo rehacen desde el error.
+
+| Código | Qué hace el alumno | Respaldo | Fuente o nota |
+| --- | --- | --- | --- |
+| `AR15` | Promedia precios, concentraciones o leyes sin pesar las cantidades (mitad y mitad en el aspa) | parcial | Pollatsek, Lima y Well (1981), llevado a mezclas por transferencia; trampa de San Marcos 2019-I, 2025-I y 2026-II |
+| `MZ-SUMA` | Suma los precios, los porcentajes o las leyes de los ingredientes | hipótesis | — |
+| `MZ-UNO` | Da el precio (o la concentración) de un solo ingrediente, el de más cantidad o el último | hipótesis | — |
+| `MZ-CRUZ` | Multiplica cada cantidad por el precio del otro ingrediente | hipótesis | — |
+| `MZ-DIV` | Reparte el costo entre el número de ingredientes o entre todos los kilos cuando es de una parte | hipótesis | — |
+| `MZ-IGUAL` | Cree que la concentración no cambia al agregar o quitar agua, o al retirar y reponer | hipótesis | Inspirado en M01 a M05 de la investigación previa |
+| `MZ-PROP` | Baja o sube la concentración (o el precio) en la proporción de la cantidad, al revés | hipótesis | Inspirado en M01 a M05 de la investigación previa |
+| `MZ-DIF` | Toma la diferencia de concentraciones como porcentaje del total de antes | hipótesis | — |
+| `MZ-RESTA` | Resta lo mismo en cada retiro, o resta litros a un porcentaje | hipótesis | — |
+| `MZ-ASPA` | Pone las distancias del aspa al revés: más cantidad al valor más lejano de la meta | hipótesis | Trampa de San Marcos 2019-I |
+| `MZ-DIST` | Da la distancia a la meta como si fuera la cantidad | hipótesis | — |
+| `MZ-GRATIS` | No cuenta lo que no cuesta (el agua) al repartir el costo | hipótesis | Trampa de San Marcos 2024-II |
+| `MZ-BASE` | Pone la ganancia sobre la otra base (del costo cuando es de la venta, o al revés) | hipótesis | — |
+| `MZ-K100` | Lee los quilates como porcentaje (18 quilates como 18 %) | hipótesis | — |
+| `MZ-TODO` | Toma toda la pieza como metal fino | hipótesis | — |
+| `AT-CUAL` | Da otra cantidad del problema (un solo retiro, el otro metal, el peso final) | hipótesis | Heredado |
+| `PC-SOLES`, `PC-TOTAL` | Los de Tanto por ciento: los soles por el porcentaje; repartir el costo también entre lo que se malogra | hipótesis | Ver la sección de la Etapa 14 |
+
+Prueba del curso: mz-01 (concentración al evaporar) y mz-02 (kilos por el aspa) a la reserva, con los errores
+`concentracion-no-cambia`, `baja-como-el-peso`, `suma-el-porcentaje-perdido`, `aspa-al-reves` y `distancia-como-kilos`
+(hipótesis) y `AR15-mitad-y-mitad` (parcial). Los ítems ari-21 y ari-22 siguen con el motor de la escena vieja `mezclas`;
+ari-22 dice «alcohol de 60° de farmacia» y no se tocó (aviso para Gerson).

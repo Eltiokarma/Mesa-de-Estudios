@@ -2310,7 +2310,7 @@
         ]
       },
       "B": {
-        "enunciado": "Se mezclan 300 mL de HCl de 0,02 mol/L con 200 mL de NaOH de 0,01 mol/L, los dos fuertes. ¿Cuál es el pH de la mezcla, a 25 °C?",
+        "enunciado": "Se mezclan 300 mL de HCl de 0,02 mol/L con 200 mL de NaOH de 0,005 mol/L, los dos fuertes. ¿Cuál es el pH de la mezcla, a 25 °C?",
         "datos": {
           "Ca": 0.02,
           "Va": 300,

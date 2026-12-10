@@ -134,15 +134,15 @@ test('cada misión se cumple de una sola manera en la grilla del juego, y no al 
 test('las Predice tienen la correcta que dice su cuenta', () => {
   const C = Object.fromEntries(def.ideas.map(i => [i.id, i.predice.opciones.find(o => o.correcta).texto]));
   assert.equal(C['precio-medio'], `S/ ${(10 * 30 + 5 * 42) / 15}`);
-  assert.equal(C.concentracion, `${0.30 * 20 / 15 * 100} %`);
+  assert.equal(C.concentracion, `${0.30 * 20 / 15 * 100}\u00a0%`);
   assert.equal(C.aspa, `${30 * (14 - 12) / (14 - 8)} kg`);
-  assert.equal(C['retirar-reponer'], `${40 * 0.5 * 0.5} %`);
+  assert.equal(C['retirar-reponer'], `${40 * 0.5 * 0.5}\u00a0%`);
   assert.equal(C.venta, `S/ ${12 * 10 / 15}`);
   assert.equal(C.quilates, `${18 / 24 * 8} g`);
 });
 
 test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo que ve el alumno', () => {
-  const textos = [JSON.stringify(def)];
+  const textos = [JSON.stringify(def, (k, v) => (k.startsWith('_') || k === 'fuente' || k === 'version' ? undefined : v))];  // claves internas y fuentes no las ve el alumno
   for (const idea of def.ideas) {
     for (const v of Teoria.grilla(idea.juega.controles)) textos.push(plano(idea.juega.lectura(Object.assign({}, Teoria.inicio(idea.juega), v))));
     for (let s = 0; s < 120; s++) { textos.push(JSON.stringify(idea.ahoraTu.generar(s), (k, v) => (k === '_q' ? undefined : v))); textos.push(JSON.stringify(idea.resuelve.generar(s), (k, v) => (k === '_q' ? undefined : v))); }
@@ -151,7 +151,7 @@ test('nada roto, ni bebidas, ni verde ni carmín, ni decimales con punto en lo q
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(t), t.slice(0, 200));
     assert.ok(!/alcohol|licor|cerveza|pisco|\bvino\b|\bron\b/i.test(t), (t.match(/.{40}(alcohol|licor|cerveza|pisco|vino|ron).{20}/i) || [t.slice(0, 100)])[0]);
     assert.ok(!/"c-[dh]"/.test(t), 'verde o carmín');
-    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
+    assert.ok(!/\d\.\d/.test(t.replace(/"(tam|_v|valor|total|puro|x|min|max)":-?[\d.]+/g, '').replace(/"version":"[\d.]+"/, '').replace(/https?:[^"]+/g, '')), (t.match(/.{30}\d\.\d.{20}/) || [''])[0]);
     assert.ok(!/\b1 (quilates|kilos|litros|gramos|partes)\b/.test(t), (t.match(/.{30}\b1 (quilates|kilos|litros|gramos|partes).{10}/) || [''])[0]);
   }
 });

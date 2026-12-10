@@ -1,0 +1,87 @@
+{
+  "titulo": "Corriente eléctrica y circuitos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Por el motor de un carrito de juguete pasan 0,4 A durante 30 s. ¿Cuánta carga pasa por el motor? Datos: Corriente: I = Q / t, la carga que pasa entre el tiempo. 1 A = 1 C/s. Alternativas: A) 75 C   B) 30,4 C   C) unos 0,01 C   D) 12 C",
+      "respuesta": "D) 12 C",
+      "pasos": [
+        "Pasan 0,4 C cada segundo.",
+        "Q = 0,4 · 30 = 12 C."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una resistencia de 12 Ω se conecta a una batería de 9 V. ¿Qué corriente pasa por ella? Datos: Ley de Ohm: V = I · R. Alternativas: A) 0,75 A   B) 9 A   C) unos 1,33 A   D) 108 A",
+      "respuesta": "A) 0,75 A",
+      "pasos": [
+        "De V = I · R se despeja la corriente.",
+        "I = 9 / 12 = 0,75 A."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Tres resistencias, de 2 Ω, 4 Ω y 6 Ω, se conectan en serie a una batería de 36 V. ¿Qué corriente pasa por ellas? Datos: En serie, la resistencia equivalente es la suma R₁ + R₂; la misma corriente en todas. Ley de Ohm: V = I · R. Alternativas: A) 18 A   B) 3 A   C) 33 A   D) unos 0,33 A",
+      "respuesta": "B) 3 A",
+      "pasos": [
+        "En serie se suman: 2 + 4 + 6 = 12 Ω.",
+        "I = 36 / 12 = 3 A."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una batería de 12 V de fem y 1 Ω de resistencia interna entrega 1 A. ¿Qué voltaje hay entre sus bornes? Datos: Pila real: V = ε − I · r, con r la resistencia interna. Alternativas: A) 11 V   B) 12 V   C) 13 V   D) 1 V",
+      "respuesta": "A) 11 V",
+      "pasos": [
+        "Adentro se pierden 1 · 1 = 1 V.",
+        "V = 12 − 1 = 11 V."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "A un nudo llegan 5 A por un cable. Por una de las dos salidas se van 0,5 A. ¿Cuánta corriente se va por la otra salida? Datos: Regla de nudos: lo que entra a un nudo es igual a lo que sale. Alternativas: A) 2,5 A   B) 5,5 A   C) 4,5 A   D) 5 A",
+      "respuesta": "C) 4,5 A",
+      "pasos": [
+        "Lo que entra es igual a lo que sale.",
+        "I = 5 − 0,5 = 4,5 A."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un aparato conectado a 24 V deja pasar 2,5 A. ¿Qué potencia consume? Datos: Potencia: P = V · I. Alternativas: A) 26,5 W   B) 60 W   C) 150 W   D) 9,6 W",
+      "respuesta": "B) 60 W",
+      "pasos": [
+        "La potencia es V · I.",
+        "P = 24 · 2,5 = 60 W."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un alambre de nicromo tiene 4 Ω por cada metro. Se corta un pedazo de 2 m y se conecta a 6 V. ¿Qué corriente pasa por el pedazo? Datos: Ley de Ohm: V = I · R. La resistencia de un alambre es proporcional a su largo. Alternativas: A) unos 1,33 A   B) 0,75 A   C) 1,5 A   D) 3 A",
+      "respuesta": "B) 0,75 A",
+      "pasos": [
+        "La resistencia del pedazo: 4 · 2 = 8 Ω.",
+        "I = 6 / 8 = 0,75 A."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una resistencia de 6 Ω está en serie con un grupo de dos en paralelo, de 20 Ω y 5 Ω. Todo se conecta a 30 V. ¿Qué voltaje hay en el grupo en paralelo? Datos: En serie, la resistencia equivalente es la suma R₁ + R₂; la misma corriente en todas. En paralelo, la resistencia equivalente R cumple 1/R = 1/R₁ + 1/R₂; el mismo voltaje en todas. Ley de Ohm: V = I · R. Alternativas: A) 15 V   B) 12 V   C) 30 V   D) 18 V",
+      "respuesta": "B) 12 V",
+      "pasos": [
+        "El grupo equivale a 4 Ω; la corriente es 30 / (6 + 4) = 3 A.",
+        "V = 3 · 4 = 12 V."
+      ]
+    }
+  ]
+}

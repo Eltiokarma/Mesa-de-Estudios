@@ -132,9 +132,9 @@
       atomos: [{ id: 'a', t: P.a, x: 0, y: 0 }, { id: 'h', t: 'H', x: 1.15, y: 0 }, { id: 'b', t: P.b, x: 3.4, y: 0 },
         { id: 'a2', t: P.ac, x: 0.1, y: 1.9, desde: 2 }, { id: 'h2', t: 'H', x: 2.5, y: 1.9, desde: 2 }, { id: 'b2', t: P.bc, x: 3.6, y: 1.9, desde: 2 }],
       enlaces: [{ a: 'a', b: 'h' }, { a: 'h2', b: 'b2', desde: 2 }],
-      textos: [{ x: 2.3, y: 0, t: '+' }, { x: 1.35, y: 1.9, t: '+', desde: 2 }, { x: 1.7, y: 0.95, t: '↓', desde: 1 }],
+      textos: [{ x: 2.3, y: 0, t: '+' }, { x: 1.85, y: 1.9, t: '+', desde: 2 }, { x: 1.95, y: 0.95, t: '↓', desde: 1 }],
       flechas: [{ de: [1.3, -0.5], a: [3.1, -0.5], desde: 1 }],
-      resaltos: pares ? [{ atomos: ['a', 'h', 'a2'], texto: 'par 1', desde: 3 }, { atomos: ['b', 'b2'], texto: 'par 2', desde: 4 }] : [],
+      resaltos: pares ? [{ atomos: ['a', 'h', 'a2'], texto: 'par 1', desde: 3 }, { atomos: ['b', 'h2', 'b2'], texto: 'par 2', desde: 4 }] : [],
       alt: `${P.n} + ${P.b}: arriba, el ${P.n} con su H unido y, al lado, ${P.b}${corte >= 2 ? `; abajo, lo que queda: ${P.ac} y ${P.cj}, con el H ya unido al ${P.b}` : corte === 1 ? '; una flecha lleva el H de uno al otro' : ''}.` }, estado: { corte } };
   }
   const LEE1 = (k, p) => (p === 0 ? [`El ${PARES[k].n} todavía tiene su H; el agua espera`] : p === 1 ? [`El H⁺ sale del ${PARES[k].n} y va hacia el agua`] : [`El ${PARES[k].n} dio el H⁺: quedan ${PARES[k].ac} y H₃O⁺`]);
@@ -200,7 +200,10 @@
         { id: 'recibe', texto: 'El NH₃: es el que recibe el H⁺', error: 'E02', siFuera: 'Bien visto: el NH₃ recibe el H⁺. Pero quien lo recibe es la base; el ácido es quien lo da, y aquí lo da el agua.' },
         { id: 'neutra', texto: 'Ninguno: el agua es neutra y no cuenta', error: 'AB1', siFuera: 'Bien que el agua pura es neutra. Pero neutra no quiere decir que no participe: aquí pierde un H⁺ y queda como OH⁻.' },
       ],
-      dibujo: parDibujo('nh3', 0), revelar: parDibujo('nh3', 4, true),
+      // Sin el H suelto del juego: dibujar el agua como HO—H junto al NH₃ diría cuál da el protón (lo vería el alumno antes de responder).
+      dibujo: { pieza: 'quim-molecula', datos: { escala: 50, alto: 230, atomos: [{ id: 'n', t: 'NH₃', x: 0.4, y: 0 }, { id: 'w', t: 'H₂O', x: 3, y: 0 }], enlaces: [],
+        textos: [{ x: 1.7, y: 0, t: '+' }], flechas: [], resaltos: [], alt: 'NH₃ + H₂O: el amoníaco y una molécula de agua, antes de reaccionar.' }, estado: { corte: 0 } },
+      revelar: parDibujo('nh3', 4, true),
       coincide: 'Coincide: el agua pierde un H⁺ y queda como OH⁻; el NH₃ lo gana y queda como NH₄⁺.',
       noCoincide: 'El ácido es el agua: pierde un H⁺ y queda como OH⁻. El NH₃ lo recibe y queda como NH₄⁺: es la base.',
     },
@@ -214,7 +217,7 @@
     ] }, { pieza: 'quim-molecula', datos: parDibujo('nh3', 4, true).datos }),
     regla: {
       texto: 'Arrhenius: en agua, un ácido libera H⁺ y una base libera OH⁻. Brønsted-Lowry: el ácido da un H⁺ y la base lo recibe; lo que queda del ácido es su base conjugada, y lo que se forma de la base, su ácido conjugado. Lewis: el ácido acepta un par de electrones y la base lo da.',
-      ecuacion: [{ llave: ['HA'], nota: 'ácido' }, ' + ', { llave: ['B'], nota: 'base' }, ' ⇌ ', { llave: ['A⁻'], nota: 'base conj.' }, ' + ', { llave: ['HB⁺'], nota: 'ácido conj.' }],
+      ecuacion: [{ llave: ['HA'], nota: 'ácido' }, ' + ', { llave: ['B'], nota: 'base' }, ' ⇌ ', { llave: ['A⁻'], nota: 'conjugada' }, ' + ', { llave: ['HB⁺'], nota: 'conjugado' }],
       condicion: 'cada par conjugado se diferencia en un solo H⁺ y en una carga. El papel depende de la reacción: el agua hace de base con el HF y de ácido con el NH₃.',
       voz: 'El ácido da el protón; la base lo recibe.',
       dibujo: parDibujo('nh3', 4, true),
@@ -223,7 +226,7 @@
       hecho: 'El bicarbonato de tu sangre da y recibe protones',
       parrafos: [
         ['Cuando corres fuerte, tus músculos sueltan ácidos a la sangre que los rodea. El ion bicarbonato, HCO₃⁻, que la sangre lleva disuelto, recibe esos protones de sobra y se convierte en ácido carbónico, que después sale como dióxido de carbono por los pulmones.', { linea: ['HCO₃⁻ + H⁺ → H₂CO₃'] }],
-        'Si en cambio faltan protones, el mismo ion puede soltar el suyo y quedar como carbonato. Por eso la sangre resiste los cambios: lleva una sustancia que hace de base o de ácido según lo que haga falta.',
+        'Si en cambio faltan protones, el ácido carbónico suelta uno y vuelve a quedar como bicarbonato. Por eso la sangre resiste los cambios: lleva un par conjugado que recibe o da protones según lo que haga falta.',
       ],
       pregunta: {
         texto: 'Cuando el HCO₃⁻ recibe un H⁺ y queda como H₂CO₃, ¿qué papel hace, y qué es el H₂CO₃ para él?',
@@ -344,7 +347,7 @@
     mundo: {
       hecho: 'El vinagre lleva más ácido que tu estómago',
       parrafos: [
-        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL, cerca de 0,8 mol/L. El jugo gástrico de tu estómago lleva ácido clorhídrico mucho más diluido, por lo general menos de 0,1 mol/L, y aun así es bastante más ácido que el vinagre.',
+        'El vinagre de cocina trae al menos 4 g de ácido acético en cada 100 mL; uno común trae cerca de 5 g, unos 0,8 mol/L. El jugo gástrico de tu estómago lleva ácido clorhídrico mucho más diluido, por lo general menos de 0,1 mol/L, y aun así es bastante más ácido que el vinagre.',
         `La diferencia está en la fuerza de cada ácido y no en la cantidad disuelta: el HCl se ioniza por completo, mientras que en el vinagre solo se ionizan unas ${Math.round(1000 * VIN.ionizacion)} de cada 1000 moléculas de ácido acético.`,
       ],
       pregunta: {
@@ -380,17 +383,17 @@
     E(1, 'El otro número', 'Una gaseosa marca pH 3,5 a 25 °C. ¿Cuál es su pOH?', [D3.suma], [['Lo que le falta al pH para 14.', 'pOH = 14 − 3,5 = 10,5']], 'pOH = 10,5'),
     E(1, 'Los OH⁻ de un ácido', 'En una solución ácida, a 25 °C, [H⁺] = 10⁻⁴ mol/L. ¿Cuál es su concentración de OH⁻?', [D3.kw], [['El producto de las dos es 10⁻¹⁴: se divide.', '[OH⁻] = 10⁻¹⁴ / 10⁻⁴ = 10⁻¹⁰ mol/L']], '[OH⁻] = 10⁻¹⁰ mol/L'),
     E(2, 'Una base muy diluida', '¿Cuál es el pH de una solución de NaOH, una base fuerte, de 10⁻⁵ mol/L, a 25 °C?', [D3.poh, D3.suma, D3.pot], [['Cada NaOH entrega un OH⁻: [OH⁻] = 10⁻⁵ mol/L.', 'pOH = −log 10⁻⁵ = 5'], ['El pH es lo que falta para 14.', 'pH = 14 − 5 = 9']], 'pH = 9'),
-    E(2, 'Dos OH⁻ por fórmula', '¿Cuál es el pH de una solución de Ca(OH)₂, una base fuerte, de 0,05 mol/L, a 25 °C?', [D3.poh, D3.suma, `${D3.th} (en Ca(OH)₂, θ = 2)`], [['Cada fórmula entrega 2 OH⁻.', '[OH⁻] = 2 · 0,05 = 0,1 mol/L'], ['0,1 es 10⁻¹: el pOH es 1.', 'pH = 14 − 1 = 13']], 'pH = 13'),
-    E(2, 'Cuatro unidades de diferencia', 'Una gaseosa marca pH 3 y el agua pura, pH 7. ¿Cuántas veces más H⁺ por litro tiene la gaseosa?', [D3.ph, D3.pot], [['Se dividen las dos concentraciones: los exponentes se restan.', '10⁻³ / 10⁻⁷ = 10⁴ = 10 000']], '10 000 veces'),
+    E(2, 'Dos OH⁻ por fórmula', '¿Cuál es el pH de una solución de Ba(OH)₂, una base fuerte, de 0,05 mol/L, a 25 °C?', [D3.poh, D3.suma, `${D3.th} (en Ba(OH)₂, θ = 2)`], [['Cada fórmula entrega 2 OH⁻.', '[OH⁻] = 2 · 0,05 = 0,1 mol/L'], ['0,1 es 10⁻¹: el pOH es 1.', 'pH = 14 − 1 = 13']], 'pH = 13'),
+    E(2, 'Cuatro unidades de diferencia', 'Un jugo de tomate marca pH 4 y un agua de mar, pH 8. ¿Cuántas veces más H⁺ por litro tiene el jugo?', [D3.ph, D3.pot], [['Se dividen las dos concentraciones: los exponentes se restan.', '10⁻⁴ / 10⁻⁸ = 10⁴ = 10 000']], '10 000 veces'),
     E(2, 'El ácido de dos H⁺', 'En los exámenes, el H₂SO₄ entrega sus dos H⁺. ¿Cuál es el pH de una solución de H₂SO₄ de 0,005 mol/L?', [D3.ph, `${D3.th} (en H₂SO₄, θ = 2)`], [['Cada fórmula entrega 2 H⁺.', '[H⁺] = 2 · 0,005 = 0,01 mol/L'], ['0,01 es 10⁻².', 'pH = −log 10⁻² = 2']], 'pH = 2'),
     E(2, 'Diluir una base', 'Una solución de KOH, una base fuerte, marca pH 13. Se le agrega agua hasta 10 veces su volumen. ¿Qué pH queda?', [D3.poh, D3.suma], [['El pOH era 1: [OH⁻] pasa de 10⁻¹ a 10⁻² mol/L y el pOH sube a 2.', 'pH = 14 − 2 = 12'], 'El pH de una base baja al diluirla: se acerca a 7.'], 'pH = 12'),
     E3('Con log 2', '¿Cuál es el pH de una solución de HCl, un ácido fuerte, de 0,02 mol/L?', [D3.ph, 'log 2 = 0,30', D3.prod],
       [['[H⁺] = 0,02 mol/L = 2 × 10⁻² mol/L. Su logaritmo es 0,30 − 2; se le cambia el signo.', 'pH = 2 − 0,30 = 1,70']], '1,70',
       [['2,30', 'suma el logaritmo en vez de restarlo: 2,30'], ['2', 'olvida el 2 que acompaña a la potencia: 2'], ['0,70', 'escribe 0,02 como 2 × 10⁻¹: 0,70'], ['12,30', 'da el pOH: 12,30']], 'A'),
-    E3('La cal apagada', '¿Cuál es el pH de una solución de Ca(OH)₂, una base fuerte, de 0,025 mol/L, a 25 °C?', [D3.poh, D3.suma, `${D3.th} (en Ca(OH)₂, θ = 2)`, 'log 5 = 0,70', D3.prod],
+    E3('El hidróxido de bario', '¿Cuál es el pH de una solución de Ba(OH)₂, una base fuerte, de 0,025 mol/L, a 25 °C?', [D3.poh, D3.suma, `${D3.th} (en Ba(OH)₂, θ = 2)`, 'log 5 = 0,70', D3.prod],
       [['Cada fórmula entrega 2 OH⁻.', '[OH⁻] = 2 · 0,025 = 0,05 mol/L'], ['0,05 es 5 × 10⁻².', 'pOH = 2 − 0,70 = 1,30'], ['Lo que falta para 14.', 'pH = 14 − 1,30 = 12,70']], '12,70',
       [['1,30', 'da el pOH: 1,30'], ['12,40', 'no cuenta los 2 OH⁻ de cada fórmula: 12,40'], ['11,30', 'suma el logaritmo en el pOH: 11,30'], ['12', 'olvida el 5 que acompaña a la potencia: 12']], 'C'),
-    E3('Un ácido casi sin ácido', `¿Cuál es el pH de una solución de HCl de 10⁻⁸ mol/L, a 25 °C?`, [D3.ph, 'El H⁺ total es el del ácido más el del agua', `En esta solución, el agua aporta ${sci(EXT.OH)} mol/L de H⁺`, 'log 1,05 = 0,02', D3.prod],
+    E3('Un ácido casi sin ácido', `¿Cuál es el pH de una solución de HCl de 10⁻⁸ mol/L, a 25 °C?`, [D3.ph, 'El H⁺ total es el del ácido más el del agua', `En esta solución, el agua aporta ${sci(EXT.OH)} mol/L de H⁺`, 'log 1,05 ≈ 0,02', D3.prod],
       [['El ácido está tan diluido que el agua aporta más H⁺ que él.', '[H⁺] = 10⁻⁸ + 9,5 × 10⁻⁸ = 1,05 × 10⁻⁷ mol/L'], ['Su logaritmo es 0,02 − 7.', `pH = 7 − 0,02 = ${f(EXT.pH, 2)}`]], f(EXT.pH, 2),
       [['8', 'no cuenta el H⁺ del agua, y un ácido no puede quedar básico: 8'], ['7', 'da el pH del agua pura, sin el ácido: 7'], ['6', 'cuenta mal el exponente: 6'], ['7,02', 'suma el 0,02 en vez de restarlo: 7,02']], 'E'),
     E3('No se promedia', 'Se mezclan volúmenes iguales de HCl de pH 2 y de HCl de pH 4. ¿Qué pH tiene la mezcla?', [D3.ph, 'Al mezclar, se suman los moles y se suman los volúmenes', 'log 5 = 0,70', D3.prod],
@@ -608,7 +611,7 @@
     tot: 'Los volúmenes se suman; la concentración de lo que sobra es sus moles entre el volumen total', ph: 'pH = −log [H⁺]; pOH = −log [OH⁻]; a 25 °C, pH + pOH = 14', prod: 'log (a · b) = log a + log b' };
   const EJ5 = [
     E(1, 'Los H⁺ de un frasco', '¿Cuántos moles de H⁺ hay en 250 mL de HCl, un ácido fuerte, de 0,2 mol/L?', [D5.n], [['250 mL son 0,25 L.', 'n = 0,2 · 0,25 = 0,05 mol']], '0,05 mol de H⁺'),
-    E(1, 'Dos OH⁻ por fórmula', '¿Cuántos moles de OH⁻ hay en 50 mL de Ca(OH)₂, una base fuerte, de 0,1 mol/L?', [D5.th, 'En Ca(OH)₂, θ = 2'], [['50 mL son 0,05 L, y cada fórmula entrega 2 OH⁻.', 'n = 2 · 0,1 · 0,05 = 0,01 mol']], '0,01 mol de OH⁻'),
+    E(1, 'Dos OH⁻ por fórmula', '¿Cuántos moles de OH⁻ hay en 50 mL de Ba(OH)₂, una base fuerte, de 0,1 mol/L?', [D5.th, 'En Ba(OH)₂, θ = 2'], [['50 mL son 0,05 L, y cada fórmula entrega 2 OH⁻.', 'n = 2 · 0,1 · 0,05 = 0,01 mol']], '0,01 mol de OH⁻'),
     E(1, 'Qué sobra', 'En un vaso se juntan 0,03 mol de H⁺ y 0,05 mol de OH⁻. ¿Qué sobra, y cuánto?', [D5.neu], [['Se gastan uno con uno hasta que se acaba el H⁺.', '0,05 − 0,03 = 0,02 mol de OH⁻']], 'Sobran 0,02 mol de OH⁻'),
     E(1, 'Los que solo miran', 'Se mezcla HNO₃ con KOH, los dos fuertes. ¿Cuál es la reacción de verdad y qué iones quedan sin cambiar?', [D5.neu], ['El HNO₃ está como H⁺ y NO₃⁻; el KOH, como K⁺ y OH⁻. Reaccionan el H⁺ y el OH⁻; el K⁺ y el NO₃⁻ son espectadores.'], 'H⁺ + OH⁻ → H₂O; quedan K⁺ y NO₃⁻'),
     E(1, 'Justo', 'Se mezclan 40 mL de HCl de 0,5 mol/L con 100 mL de NaOH de 0,2 mol/L. ¿Sobra algo?', [D5.n, D5.neu], [['Moles de H⁺.', 'n = 0,5 · 0,04 = 0,02 mol'], ['Moles de OH⁻.', 'n = 0,2 · 0,1 = 0,02 mol'], 'Son iguales: no sobra ninguno. Con ácido y base fuertes, la mezcla queda en pH 7.'], 'No sobra nada: pH 7'),
@@ -625,7 +628,7 @@
       [['1,70', 'da el pOH: 1,70'], ['12,60', 'cuenta un solo H⁺ por cada H₂SO₄: 12,60'], ['7', 'cree que toda mezcla de ácido y base queda neutra: 7'], ['12,70', 'divide solo entre los 200 mL del ácido: 12,70']], 'A'),
     E3('Llegar a pH 2', '¿Qué volumen de NaOH de 0,1 mol/L hay que agregar a 100 mL de HCl de 0,1 mol/L para que el pH quede en 2?', [D5.n, D5.neu, D5.tot, D5.ph],
       [['Con pH 2 deben quedar 0,01 mol/L de H⁺. Si V es el volumen de base en litros, sobran 0,01 − 0,1 · V moles en 0,1 + V litros.', '0,01 − 0,1 · V = 0,01 · (0,1 + V)'], ['Se despeja V.', 'V = 0,009 / 0,11 ≈ 0,0818 L']], '81,8 mL',
-      [['100 mL', 'neutraliza todo el ácido: 100 mL'], ['90 mL', 'olvida que el volumen crece al agregar la base: 90 mL'], ['99 mL', 'resta el pH de los 100 mL: 99 mL'], ['10 mL', 'da el volumen de ácido que queda sin neutralizar: 10 mL']], 'C'),
+      [['100 mL', 'neutraliza todo el ácido: 100 mL'], ['90 mL', 'olvida que el volumen crece al agregar la base: 90 mL'], ['99 mL', 'deja sin neutralizar el 1 % del ácido: 99 mL'], ['10 mL', 'neutraliza solo los 0,001 mol que deben sobrar: 10 mL']], 'C'),
     E3('Cal en gramos', '¿Cuántos gramos de Ca(OH)₂ sólido neutralizan 2 L de HCl de 0,05 mol/L?', [D5.n, D5.neu, 'Cada Ca(OH)₂ entrega 2 OH⁻', 'Masa molar del Ca(OH)₂: 74 g/mol'],
       [['Moles de H⁺.', 'n = 0,05 · 2 = 0,1 mol'], ['Cada Ca(OH)₂ neutraliza 2 H⁺: hace falta la mitad de moles.', '0,05 · 74 = 3,7 g']], '3,7 g',
       [['7,4 g', 'usa un mol de cal por cada mol de H⁺: 7,4 g'], ['14,8 g', 'multiplica por 2 en vez de dividir: 14,8 g'], ['0,05 g', 'da los moles de cal, no los gramos: 0,05 g'], ['1,85 g', 'divide dos veces entre 2: 1,85 g']], 'B'),
@@ -688,8 +691,8 @@
     mundo: {
       hecho: 'La cal le quita la acidez a la chacra',
       parrafos: [
-        'En la selva peruana, la lluvia abundante lava el suelo y lo deja ácido, a veces con pH menor que 5. En un suelo así, el cacao y el café crecen mal. Por eso muchos agricultores le echan cal agrícola meses antes de sembrar, y a eso le llaman encalar.',
-        ['La cal apagada es hidróxido de calcio, y cada una de sus fórmulas entrega dos OH⁻, que se juntan con los H⁺ del suelo y forman agua:', { linea: ['Ca(OH)₂ + 2 H⁺ → Ca²⁺ + 2 H₂O'] }, 'La dosis no se calcula a ojo: sale de un análisis del suelo y de contar moles, igual que en el laboratorio.'],
+        'En la selva peruana, la lluvia abundante lava el suelo y lo deja ácido, a veces con pH menor que 5. En un suelo así, el cacao y el café crecen mal. Por eso muchos agricultores le echan cal meses antes de sembrar, y a eso le llaman encalar.',
+        ['Una de las que se usan es la cal apagada, hidróxido de calcio, y cada una de sus fórmulas entrega dos OH⁻, que se juntan con los H⁺ del suelo y forman agua:', { linea: ['Ca(OH)₂ + 2 H⁺ → Ca²⁺ + 2 H₂O'] }, 'La dosis no se calcula a ojo: sale de un análisis del suelo y de contar moles, igual que en el laboratorio.'],
       ],
       pregunta: {
         texto: '¿Cuántos moles de H⁺ neutralizan 5 mol de Ca(OH)₂?',
@@ -734,7 +737,7 @@
     E(2, 'Una base débil en el matraz', 'Al titular NH₃ con HCl, el punto de equivalencia cae en pH 5,3. ¿Qué indicador conviene?', [D6.ind, D6.sal], ['Queda NH₄⁺, un ácido débil: por eso el pH cae bajo 7. El intervalo que contiene 5,3 es el del rojo de metilo.'], 'El rojo de metilo'),
     E3('La acidez de un vinagre', 'Para titular 10 mL de vinagre se gastan 14 mL de NaOH de 0,5 mol/L. ¿Cuántos gramos de ácido acético hay en 100 mL de ese vinagre?', [D6.n, 'En la equivalencia, los moles de NaOH igualan a los de ácido acético', 'Masa molar del ácido acético: 60 g/mol'],
       [['Moles de NaOH gastados, que son los de ácido en 10 mL.', 'n = 0,5 · 0,014 = 0,007 mol'], ['En gramos.', '0,007 · 60 = 0,42 g'], 'En 100 mL hay 10 veces más: 4,2 g.'], '4,2 g',
-      [['0,42 g', 'da los gramos de los 10 mL: 0,42 g'], ['42 g', 'multiplica por 100 en vez de por 10: 42 g'], ['7 g', 'no usa la masa molar: 7 g'], ['2,1 g', 'divide entre 2 sin motivo: 2,1 g']], 'C'),
+      [['0,42 g', 'da los gramos de los 10 mL: 0,42 g'], ['42 g', 'multiplica por 100 en vez de por 10: 42 g'], ['7 g', 'multiplica 0,5 por 14 sin pasar a litros: 7 g'], ['2,1 g', 'cuenta dos H⁺ por cada CH₃COOH: 2,1 g']], 'C'),
     E3('A mitad de camino', 'A 25 mL de HCl de 0,1 mol/L se le agregan 15 mL de NaOH de 0,1 mol/L. ¿Cuál es el pH?', [D6.n, D6.tot, D6.ph, 'log 2,5 = 0,40', D6.prod],
       [['Hay 0,0025 mol de H⁺ y 0,0015 mol de OH⁻: sobran 0,001 mol de H⁺ en 0,04 L.', '[H⁺] = 0,001 / 0,04 = 0,025 mol/L'], ['0,025 es 2,5 × 10⁻².', 'pH = 2 − 0,40 = 1,60']], '1,60',
       [['7', 'cree que toda mezcla de ácido y base queda neutra: 7'], ['1,40', 'divide solo entre los 25 mL del ácido: 1,40'], ['3', 'no divide entre el volumen: 3'], ['12,40', 'da el pOH: 12,40']], 'E'),
@@ -743,7 +746,7 @@
       [['1,70', 'da el pOH: 1,70'], ['12,70', 'divide solo entre los 25 mL del ácido: 12,70'], ['7', 'cree que toda mezcla de ácido y base queda neutra: 7'], ['11,10', 'no divide entre el volumen: 11,10']], 'A'),
     E3('La pureza de una soda', 'Una muestra de 0,5 g de soda cáustica se disuelve y gasta 20 mL de HCl de 0,5 mol/L. ¿Qué porcentaje de la muestra es NaOH?', [D6.n, 'En la equivalencia, los moles de HCl igualan a los de NaOH', 'Masa molar del NaOH: 40 g/mol'],
       [['Moles de HCl gastados, que son los de NaOH.', 'n = 0,5 · 0,02 = 0,01 mol'], ['En gramos.', '0,01 · 40 = 0,4 g'], ['De los 0,5 g de muestra.', '0,4 / 0,5 · 100 % = 80 %']], '80 %',
-      [['100 %', 'supone que toda la muestra es NaOH: 100 %'], ['40 %', 'toma la masa molar como porcentaje: 40 %'], ['20 %', 'da la parte que no es NaOH: 20 %'], ['125 %', 'divide al revés: 125 %']], 'B'),
+      [['100 %', 'supone que toda la muestra es NaOH: 100 %'], ['40 %', 'no divide entre la masa de la muestra: 40 %'], ['20 %', 'da la parte que no es NaOH: 20 %'], ['125 %', 'divide al revés: 125 %']], 'B'),
     E3('Tres frases sobre titular', 'I. En toda titulación, la equivalencia cae en pH 7. II. Para titular CH₃COOH con NaOH sirve la fenolftaleína. III. 25 mL de H₂SO₄ 0,1 mol/L gastan 50 mL de NaOH 0,1 mol/L. ¿Cuál es la secuencia?', [D6.eq, D6.ind, D6.sal],
       ['I es falsa: con un ácido débil la equivalencia queda básica. II es verdadera: vira en esa zona. III es verdadera: cada H₂SO₄ entrega 2 H⁺.'], 'FVV',
       [['VVV', 'cree que equivalencia es pH 7'], ['FFV', 'descarta la fenolftaleína'], ['FVF', 'cuenta un solo H⁺ por cada H₂SO₄'], ['VFF', 'falla en las tres']], 'D'),
@@ -803,7 +806,7 @@
     mundo: {
       hecho: 'El aceite de oliva «extra virgen» se decide titulando',
       parrafos: [
-        'Un aceite de oliva solo puede llamarse extra virgen si su acidez no pasa de 0,8 %: menos de 0,8 g de ácido oleico libre por cada 100 g de aceite. Ese número no se prueba con la lengua, porque el ácido oleico es tan débil que no se siente agrio.',
+        'Un aceite de oliva solo puede llamarse extra virgen si su acidez no pasa de 0,8 %: menos de 0,8 g de ácido oleico libre por cada 100 g de aceite. Ese número no se adivina probando el aceite: hay que medirlo.',
         'Se mide en el laboratorio: se pesa el aceite, se disuelve y se le agrega una base fuerte desde una bureta, con fenolftaleína, hasta que aparece un rosado que no se va. Con el volumen gastado se cuentan los moles de ácido, como en cualquier titulación.',
       ],
       pregunta: {
@@ -845,7 +848,7 @@
     { termino: 'solución neutra', formas: ['solución neutra', 'neutra', 'neutro'], simple: 'La que tiene tanto H⁺ como OH⁻, como el agua pura.', def: 'Solución con la misma concentración de H⁺ que de OH⁻; a 25 °C marca 7.', ejemplos: ['El agua pura.', 'Agua con sal de mesa.', 'HCl y NaOH mezclados en moles iguales.'], ver: ['escala de pH'] },
     { termino: 'constante del agua', simbolo: 'K_w', def: 'Producto de las concentraciones de H⁺ y de OH⁻ en cualquier solución en agua: 10⁻¹⁴ a 25 °C.', ejemplos: ['En el agua pura: 10⁻⁷ por 10⁻⁷.', 'Con 10⁻³ mol/L de H⁺ hay 10⁻¹¹ mol/L de OH⁻.', 'Cambia con la temperatura.'], ver: ['escala de pH', 'pOH'] },
     { termino: 'constante de basicidad', simbolo: 'K_b', simple: 'El número que dice qué tan fuerte es una base débil.', def: 'Cociente de equilibrio de una base débil con el agua; con él sale la concentración de OH⁻.', ejemplos: ['NH₃: 1,8 × 10⁻⁵.', 'La del CN⁻ sale de dividir 10⁻¹⁴ entre la del HCN.', 'A mayor valor, más OH⁻.'], ver: ['constante de acidez'] },
-    { termino: 'ácido cloroso', simple: 'Un ácido débil de laboratorio, de fórmula HClO₂.', def: 'Ácido débil, HClO₂, bastante más fuerte que el acético: su constante es de unos 0,01.', ejemplos: ['HClO₂ ⇌ H⁺ + ClO₂⁻.', 'A 0,2 mol/L se ioniza la quinta parte.', 'Su base conjugada es el ClO₂⁻.'], ver: ['ácido débil'] },
+    { termino: 'ácido cloroso', simple: 'Un ácido débil de laboratorio, de fórmula HClO₂.', def: 'Ácido débil, HClO₂, bastante más fuerte que el acético: su constante es de unos 0,01.', ejemplos: ['HClO₂ ⇌ H⁺ + ClO₂⁻.', 'Se ioniza bastante más que el ácido acético a la misma concentración.', 'Su base conjugada es el ClO₂⁻.'], ver: ['ácido débil'] },
     { termino: 'neutralización', formas: ['neutralización', 'neutralizar', 'neutraliza', 'neutralizan'], simple: 'Cuando un ácido y una base se gastan uno al otro y forman agua.', def: 'Reacción de un ácido con una base: cada H⁺ se une a un OH⁻ y forma agua.', ejemplos: ['HCl + NaOH → NaCl + H₂O.', 'H⁺ + OH⁻ → H₂O.', 'La cal sobre un suelo ácido.'], ver: ['ion espectador'] },
     { termino: 'ion espectador', formas: ['ion espectador', 'iones espectadores', 'espectadores'], simple: 'Un ion que está en la mezcla pero no reacciona.', def: 'Ion que queda igual antes y después de una reacción en solución.', ejemplos: ['El Na⁺ del NaOH.', 'El Cl⁻ del HCl.', 'El K⁺ y el NO₃⁻ al mezclar KOH con HNO₃.'], ver: ['neutralización'] },
     { termino: 'titulación', formas: ['titulación', 'titulaciones', 'titular', 'titula', 'titulan'], simple: 'Medir cuánto ácido hay agregándole una base gota a gota.', def: 'Agregar una solución de concentración conocida hasta gastar justo lo que se quiere medir.', ejemplos: ['HCl con NaOH desde una bureta.', 'La acidez de un vinagre.', 'La acidez del aceite de oliva.'], ver: ['punto de equivalencia', 'indicador'] },
@@ -895,6 +898,5 @@
     laboratorio: LAB,
     laboratorioIdeas: { 'curva-de-titulacion': ['titulacion', 'neutralizacion'] },
     ideas: [quien, fuerza, escala, constante, neutralizar, titular],
-    _probar: { KA, P2, P3, p5, PE6, gota, coc, cuenta5, phTit, pintar, EXT, EQ4, DIL4 },
   };
 });

@@ -40,8 +40,8 @@ test('cuatro o cinco alternativas, una correcta; cada distractor a más del 2 % 
     assert.equal(new Set(p.alternativas.map(a => a.texto)).size, p.alternativas.length, `${idea} ${s}: textos repetidos`);
     for (const a of p.alternativas.filter(x => !x.correcta)) {
       assert.ok(Math.abs(a.valor - c[0].valor) >= 0.02 * Math.abs(c[0].valor), `${idea} ${s}: ${a.texto} pegado a ${c[0].texto}`);
-      assert.ok(plano(a.explicacion).includes(a.texto), `${idea} ${s}: la explicación de ${a.texto} no dice su valor: ${plano(a.explicacion)}`);
-      assert.ok(a.respaldo === 'hipotesis' || (a.id === 'AR15' && a.respaldo === 'parcial'), `${idea} ${s}: respaldo de ${a.id}`);
+      assert.ok(a.error && plano(a.error.explicacion).includes(a.texto), `${idea} ${s}: la explicación de ${a.texto} no dice su valor: ${a.error && plano(a.error.explicacion)}`);
+      assert.ok(a.error.respaldo === 'hipotesis' || (a.error.id === 'AR15' && a.error.respaldo === 'parcial'), `${idea} ${s}: respaldo de ${a.error.id}`);
     }
   }
 });
@@ -66,7 +66,7 @@ test('Datos: lista no vacía, líneas de 22 palabras o menos, sin consejos ni la
       assert.ok(!/^(Recuerda|Ojo|Cuidado|No olvides|Ten en cuenta|Fíjate|Conviene|Primero)/.test(l), l);
       assert.ok(!l.includes(c.texto), `${idea} ${s}: los Datos traen la respuesta`);
     }
-    const todo = [plano(p.enunciado), plano(p.pregunta), ...p.datos, ...p.alternativas.map(a => a.texto + ' ' + plano(a.explicacion || '')), ...p.solucion.map(plano)].join(' ');
+    const todo = [plano(p.enunciado), plano(p.pregunta), ...p.datos, ...p.alternativas.map(a => a.texto + ' ' + plano(a.error ? a.error.explicacion : '')), ...p.solucion.map(plano)].join(' ');
     assert.ok(!/NaN|undefined|null|Infinity|\[object/.test(todo), `${idea} ${s}: ${todo}`);
     assert.ok(!/\d\.\d/.test(todo), `${idea} ${s}: decimal con punto: ${todo}`);
     assert.ok(!/alcohol|licor|vino|cerveza|pisco/i.test(todo), `${idea} ${s}: bebidas`);

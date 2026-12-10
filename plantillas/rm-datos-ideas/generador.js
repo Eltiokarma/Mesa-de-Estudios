@@ -242,6 +242,7 @@
     const a = respuestas(q, [d1]) === 1, b = respuestas(q, [d2]) === 1, j = respuestas(q, [d1, d2]);
     return j === 0 ? 0 : a && b ? 4 : a ? 1 : b ? 2 : j === 1 ? 3 : 5;
   }
+  const ACEPTA_SUF = { dos: [1, 1, 0.25, 1, 1], combinada: [1, 1, 0.45, 1, 1], redundante: [0.12, 0.15, 0.07, 1, 0.8] };
   function tSuf(tipo) {
     return rng => {
       const y = rng.entero(2, 9), x = y + rng.entero(2, 8), todos = [{ k: 'suma', n: x + y }, { k: 'lin', n: 2 * x + 4 * y }, { k: 'dif', n: x - y }, { k: 'val', n: y }, { k: 'dbl', n: 2 * x + 2 * y }];
@@ -252,6 +253,10 @@
       if ((tipo === 'redundante') !== red) return null;
       const cat = categoria(q, d1, d2);
       if (!cat) return null;
+      // Reparto de la correcta (10 dic): sin esto, «Hacen falta los dos datos juntos» era la respuesta en la mitad de los
+      // casos. Se acepta cada categoría con una probabilidad que empareja las de cada tipo; las de «cada dato alcanza» y
+      // «ni juntos» solo salen con un dato redundante, por eso ese tipo las favorece.
+      if (rng.sig() >= ACEPTA_SUF[tipo][cat - 1]) return null;
       const porque = [respuestas(q, [d1]) === 1 ? 'I alcanza solo' : 'I solo deja varias respuestas', respuestas(q, [d2]) === 1 ? 'II alcanza solo' : 'II solo deja varias respuestas', respuestas(q, [d1, d2]) === 1 ? 'juntos dejan una sola respuesta' : 'ni juntos dejan una sola respuesta'];
       const exp = `Al probar con casos: ${porque[0]}; ${porque[1]}; ${porque[2]}.`;
       return cerrar(rng, { datos: { tipo, q, d1, d2 }, correcta: cat, texto: k => CAT[k - 1],

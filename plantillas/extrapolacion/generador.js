@@ -93,20 +93,20 @@
     return { idea, id, nombre, lugar, de, oraciones, caso, bien, porque, malas: malas.map(([f, t, por]) => ({ f, t, por, cod: FAM[f].cod })) };
   }
 
-  // ---------------- El banco: tres textos por idea (ninguno de la teoría) ----------------
+  // ---------------- El banco: seis textos por idea (ninguno de la teoría) ----------------
   const BANCO = {
     'caso-nuevo': [
       R('caso-nuevo', 'charqui', 'El charqui', 'Folleto de la feria de Santa Rosa', 'los productores', [
         'El charqui se seca en la puna, con sol fuerte y viento frío.', 'La carne se extiende varios días al aire libre.'],
-      'Un puerto de la costa con viento, neblina y casi nada de sol.', 'Allí la carne no quedaría igual de seca.', 'en el puerto hay viento, y falta el sol fuerte que pide el folleto.', [
+      'Un puerto de la costa con viento, neblina y casi nada de sol.', 'En ese puerto, la carne no quedaría igual de seca.', 'en el puerto hay viento, y falta el sol fuerte que pide el folleto.', [
         ['falta', 'Se secará igual, porque en el puerto también hay viento.', 'el viento es una de las condiciones; falta el sol fuerte.'],
         ['lit', 'El charqui se seca con sol fuerte y viento frío.', 'eso dice el folleto de la puna; la pregunta es por el puerto.'],
-        ['ext', 'En la costa, el charqui no saldría tan salado.', 'el folleto no habla del sabor.'],
+        ['ext', 'En la costa, el charqui quizá no saldría tan salado.', 'el folleto no habla del sabor.'],
         ['abs', 'Ninguna carne se puede secar cerca de la costa.', 'el folleto habla de sus condiciones, no de todo lugar junto al mar.'],
       ]),
       R('caso-nuevo', 'domicilio', 'Libros a domicilio', 'Puerta de la biblioteca de Lampa', 'la biblioteca', [
         'La biblioteca presta libros a domicilio a los vecinos del distrito.', 'Hay que mostrar un recibo de luz con la dirección.'],
-      'Doña Irma vive en el distrito; no se dice si tiene el recibo.', 'Depende de si muestra o no su recibo de luz.', 'doña Irma cumple una condición, vivir en el distrito; del recibo, el caso no dice nada.', [
+      'Doña Irma vive en el distrito; no se dice si tiene el recibo.', 'Depende de si muestra su recibo de luz.', 'doña Irma cumple una condición, vivir en el distrito; del recibo, el caso no dice nada.', [
         ['falta', 'Le prestan libros, porque vive en el distrito.', 'vivir en el distrito es una condición; falta el recibo.'],
         ['no', 'No le prestan, porque el aviso no la nombra.', 'el aviso no tiene que nombrarla: basta con que cumpla lo que pide.'],
         ['ext', 'Quizá le presten cinco libros.', 'el aviso no dice cuántos libros se prestan.'],
@@ -114,11 +114,35 @@
       ]),
       R('caso-nuevo', 'lancha', 'Visitantes de la isla', 'Mural del muelle de la isla', 'la asociación de lancheros', [
         'Desde que hay lancha diaria, cada año llegan más visitantes a la isla.', 'La lancha seguirá saliendo cada día.'],
-      'El año que viene, con la misma lancha diaria.', 'Probablemente lleguen más visitantes que este año.', 'la subida de cada año, con la lancha que sigue igual, apoya que suba otra vez.', [
+      'El año que viene, con la misma lancha diaria.', 'Probablemente lleguen más visitantes que en este año.', 'la subida de cada año, con la lancha que sigue igual, apoya que suba otra vez.', [
         ['cer', 'Seguro llegará el doble de visitantes.', 'la subida apoya lo probable; el doble no sale del mural.'],
         ['nada', 'No se puede decir nada de eso.', 'varios años de subida, con la misma lancha, sí permiten una conclusión probable.'],
-        ['choca', 'El año que viene llegarán menos visitantes.', 'la cuenta viene subiendo, y la lancha sigue igual.'],
-        ['mun', 'A los visitantes les gusta el pescado frito.', 'el mural no dice qué les gusta.'],
+        ['choca', 'Llegarán menos turistas que en este año.', 'la cuenta viene subiendo, y la lancha sigue igual.'],
+        ['mun', 'Los visitantes prefieren el pescado frito.', 'el mural no dice qué les gusta.'],
+      ]),
+      R('caso-nuevo', 'quinua', 'Quinua para suelo arenoso', 'Bolsa de semillas de la cooperativa', 'la cooperativa', [
+        'Esta quinua crece bien en suelos arenosos.', 'Necesita lluvia en enero y en febrero.'],
+      'Una chacra arenosa de Acora, con lluvias en enero y en febrero.', 'Allí, esa quinua crecería bien.', 'la chacra de Acora cumple las dos condiciones: suelo arenoso y lluvia en enero y en febrero.', [
+        ['no', 'No crecerá: la bolsa no habla de Acora.', 'la bolsa no tiene que nombrar el lugar: basta con que cumpla sus condiciones.'],
+        ['nada', 'No se sabe nada de cómo crecerá allí.', 'la chacra cumple las dos condiciones que pide la bolsa.'],
+        ['ext', 'Allí la quinua saldría más dulce.', 'la bolsa no habla del sabor.'],
+        ['abs', 'Toda planta crece bien en suelos arenosos.', 'la bolsa habla de esta quinua, no de todas las plantas.'],
+      ]),
+      R('caso-nuevo', 'bus', 'El bus escolar', 'Mural de la entrada del colegio', 'la dirección', [
+        'El bus escolar recoge a los alumnos que viven junto a la carretera.', 'Pasa a las seis y media.'],
+      'Un alumno nuevo vive en la quebrada, a una hora de la carretera.', 'Ese alumno quedaría fuera del recorrido del bus.', 'el bus recoge a quienes viven junto a la carretera, y él vive a una hora de ella.', [
+        ['falta', 'Lo recogerá, porque también es alumno del colegio.', 'ser alumno no basta: el bus pide vivir junto a la carretera.'],
+        ['lit', 'El bus recoge a los alumnos a las seis y media.', 'eso dice el mural de los que viven junto a la carretera; la pregunta es por el alumno nuevo.'],
+        ['abs', 'Todos los alumnos del colegio viajan en el bus.', 'el mural habla de los que viven junto a la carretera.'],
+        ['ext', 'El alumno nuevo comprará una bicicleta.', 'el mural no habla de bicicletas.'],
+      ]),
+      R('caso-nuevo', 'alpaca', 'Vacuna de las crías', 'Folleto de la posta veterinaria de Macusani', 'el veterinario', [
+        'La vacuna protege a las crías de alpaca si se pone antes del primer mes.', 'Se pone una vez.'],
+      'Una cría de alpaca de tres semanas, que aún no tiene la vacuna.', 'Esa cría todavía puede recibir la vacuna.', 'tres semanas es menos de un mes: la cría cumple la condición del folleto.', [
+        ['choca', 'A las tres semanas ya es tarde para vacunarla.', 'tres semanas es menos de un mes.'],
+        ['mun', 'Las alpacas de Macusani dan buena fibra.', 'el folleto no habla de la fibra.'],
+        ['cer', 'Con la vacuna, seguro esa cría nunca se enfermará.', 'el folleto dice que la vacuna protege; no promete que nunca se enferme.'],
+        ['abs', 'Toda alpaca, de cualquier edad, se puede vacunar.', 'el folleto pone una condición: antes del primer mes.'],
       ]),
     ],
     condicional: [
@@ -127,7 +151,7 @@
       'A las seis hay treinta de los cuarenta socios.', 'No hay que esperar: empieza a las seis.', 'treinta es más de la mitad de cuarenta: la condición se cumple.', [
         ['nada', 'No se sabe a qué hora empieza la asamblea.', 'treinta es más de la mitad de cuarenta: la condición se cumple.'],
         ['choca', 'Se espera a los demás hasta las siete.', 'se espera cuando no llega más de la mitad, y llegaron treinta de cuarenta.'],
-        ['ext', 'La asamblea no terminará antes de las ocho.', 'el mural no dice cuándo termina.'],
+        ['ext', 'Esa noche, la asamblea durará dos horas.', 'el mural no dice cuánto dura.'],
         ['abs', 'La asamblea siempre empieza a las seis.', 'cuando no llega más de la mitad, se espera hasta las siete.'],
       ]),
       R('condicional', 'tuberia', 'Agua de la cuadra', 'Mural de la junta de agua', 'la junta de agua', [
@@ -140,29 +164,53 @@
       ]),
       R('condicional', 'final', 'Final de oratoria', 'Mural del patio', 'el profesor de Comunicación', [
         'Un alumno pasa a la final solo si ganó en su aula.', 'La final es el viernes, en el patio.'],
-      'Tomás perdió en su aula.', 'Tomás no pasa a la final.', '«solo si» hace de ganar en el aula un requisito: sin eso, no pasa.', [
+      'Tomás perdió en su aula.', 'Tomás queda fuera de la final.', '«solo si» hace de ganar en el aula un requisito: sin eso, no pasa.', [
         ['nada', 'No se sabe si Tomás pasa a la final.', '«solo si» pone un requisito, y Tomás no lo cumple.'],
-        ['ext', 'Tomás no competirá el próximo año.', 'el mural no habla del próximo año.'],
+        ['ext', 'Tomás no competirá en el concurso del próximo año.', 'el mural no habla del próximo año.'],
         ['choca', 'Tomás pasa a la final del viernes.', 'a la final pasa solo quien ganó en su aula.'],
-        ['abs', 'Tomás nunca llegará a una final.', 'el mural habla de este concurso, no de todos los que vengan.'],
+        ['abs', 'Tomás nunca llegará a una final de oratoria.', 'el mural habla de este concurso, no de todos los que vengan.'],
+      ]),
+      R('condicional', 'riego', 'Turno de riego', 'Mural de la comisión de regantes', 'la comisión de regantes', [
+        'Si el canal trae agua, el turno de riego empieza a las cinco.', 'Cada familia riega una hora.'],
+      'Hoy el canal trae agua.', 'Hoy las familias riegan desde las cinco.', 'el caso cumple la condición: el canal trae agua.', [
+        ['nada', 'No se sabe a qué hora empieza hoy el riego.', 'el caso cumple la condición del mural: el canal trae agua.'],
+        ['choca', 'Hoy no hay turno de riego.', 'con agua en el canal, el turno empieza a las cinco.'],
+        ['ext', 'Hoy cada familia riega dos horas.', 'el mural dice una hora por familia, y no habla de cambios.'],
+        ['abs', 'El riego siempre empieza a las cinco, haya o no agua.', 'el mural pone una condición: que el canal traiga agua.'],
+      ]),
+      R('condicional', 'sala', 'Sala de cómputo', 'Puerta de la sala de cómputo', 'la dirección', [
+        'La sala de cómputo se presta solo si hay un profesor presente.', 'Cada aula la usa una hora.'],
+      'Ayer prestaron la sala a 3.º B.', 'Ayer había un profesor presente en la sala.', '«solo si» pone un requisito: si la prestaron, el requisito se cumplía.', [
+        ['nada', 'No se sabe si había un profesor en la sala.', 'sin profesor, la sala no se presta, y ayer se prestó.'],
+        ['inv', 'Basta un profesor para que cualquiera use la sala.', 'el profesor es un requisito; la puerta no dice que alcance.'],
+        ['ext', 'En la sala de cómputo hay veinte computadoras.', 'la puerta no dice cuántas hay.'],
+        ['choca', 'Ayer, 3.º B usó la sala sin profesor.', 'la sala se presta solo con un profesor presente.'],
+      ]),
+      R('condicional', 'leche', 'Leche fresca', 'Cartel de la planta lechera', 'la planta lechera', [
+        'Si la leche está fresca, no se corta al hervirla.', 'Guárdela en un lugar fresco.'],
+      'Esta leche se cortó al hervirla.', 'Esta leche ya estaba pasada al hervirla.', 'la leche fresca no se corta al hervirla; esta se cortó, así que no estaba fresca.', [
+        ['nada', 'No se puede saber cómo estaba la leche.', 'la leche fresca no se corta al hervirla, y esta se cortó.'],
+        ['choca', 'Esta leche estaba fresca al hervirla.', 'la leche fresca no se corta, y esta se cortó.'],
+        ['mun', 'A veces la leche se corta por una olla sucia.', 'eso no está en el cartel: se responde con lo que el cartel da.'],
+        ['abs', 'Toda leche se corta al hervirla.', 'el cartel dice que la fresca no se corta.'],
       ]),
     ],
     'mundos-posibles': [
       R('mundos-posibles', 'bebedero', 'El bebedero', 'Mural del municipio escolar', 'el municipio escolar', [
         'Antes, los alumnos compraban agua en botella.', 'Desde que el colegio tiene bebedero, ya no la compran.', 'El quiosco sigue vendiendo fruta.'],
-      'El colegio no puso el bebedero.', 'Seguirían comprando botellas.', 'dejaron de comprarla por el bebedero; sin él, queda lo de antes.', [
+      'El colegio no puso el bebedero.', 'Sin el bebedero seguirían comprando agua en botella.', 'dejaron de comprarla por el bebedero; sin él, queda lo de antes.', [
         ['con', 'Igual habrían dejado de comprar agua en botella.', 'la dejaron de comprar desde que hay bebedero.'],
         ['mas', 'El quiosco dejaría de vender fruta.', 'la fruta del quiosco no depende del bebedero.'],
-        ['ext', 'Llevarían agua hervida desde su casa.', 'el mural no dice eso.'],
+        ['ext', 'Quizá llevarían agua hervida desde su casa.', 'el mural no dice eso.'],
         ['abs', 'Nadie tomaría agua en el colegio.', 'antes del bebedero tomaban agua de botella.'],
       ]),
       R('mundos-posibles', 'hotel', 'El hotel lleno', 'Cuaderno de la dueña del hotel', 'doña Marta', [
         'Este mes hubo feria en el pueblo.', 'También llegó un congreso de profesores.', 'Por las dos cosas, el hotel se llenó.'],
-      'Este mes no hubo feria.', 'El hotel igual pudo llenarse, por el congreso.', 'el cambio quita una de las dos razones; queda el congreso.', [
-        ['neg', 'El hotel se habría quedado con cuartos vacíos.', 'queda la otra razón: el congreso de profesores.'],
+      'Este mes no hubo feria.', 'Igual pudo llenarse por el congreso.', 'el cambio quita una de las dos razones; queda el congreso.', [
+        ['neg', 'El hotel no se habría llenado este mes.', 'queda la otra razón: el congreso de profesores.'],
         ['mas', 'Tampoco habría llegado el congreso de profesores.', 'el congreso no depende de la feria.'],
-        ['cer', 'El hotel se habría llenado igual, sin duda.', 'con una razón menos, el cuaderno tampoco permite darlo por seguro.'],
-        ['ext', 'El hotel quizá habría bajado sus precios.', 'el cuaderno no habla de precios.'],
+        ['cer', 'Sin duda, el hotel se habría llenado igual este mes.', 'con una razón menos, el cuaderno tampoco permite darlo por seguro.'],
+        ['ext', 'El hotel quizá habría bajado sus precios ese mes.', 'el cuaderno no habla de precios.'],
       ]),
       R('mundos-posibles', 'gas', 'Sin gas', 'Grupo de la familia Ccama', 'la mamá', [
         'En marzo, la lluvia tapó la carretera y el camión de gas no subió.', 'Por eso cocinamos con leña esa semana.', 'El pan lo compramos en la tienda, como cada mes.'],
@@ -171,6 +219,30 @@
         ['con', 'Igual habrían cocinado con leña esa semana.', 'cocinaron con leña porque el gas no subió; sin carretera tapada, esa razón no está.'],
         ['ext', 'El balón de gas habría costado menos.', 'el mensaje no habla de precios.'],
         ['nada', 'No se sabe nada de esa semana.', 'se sabe lo que no depende de la carretera: el pan de la tienda.'],
+      ]),
+      R('mundos-posibles', 'tejedoras', 'Las tejedoras', 'Mural de la asociación de tejedoras', 'la asociación de tejedoras', [
+        'Desde que hay combi a la ciudad, las tejedoras venden en el mercado de Puno.', 'Antes vendían solo en su comunidad.', 'Tejen con lana de sus alpacas.'],
+      'La combi deja de pasar.', 'Probablemente venderían otra vez en su comunidad.', 'venden en Puno desde que hay combi; sin ella, lo probable es volver a lo de antes.', [
+        ['con', 'Igual seguirían vendiendo en Puno cada semana.', 'venden en Puno desde que hay combi.'],
+        ['mas', 'Ya no tejerían con lana de sus alpacas.', 'la lana de sus alpacas no depende de la combi.'],
+        ['abs', 'Nunca más venderían una chompa.', 'antes de la combi vendían en su comunidad.'],
+        ['ext', 'Quizá empezarían a vender sus tejidos por internet.', 'el mural no habla de internet.'],
+      ]),
+      R('mundos-posibles', 'dental', 'El consultorio dental', 'Mural de la posta', 'la posta', [
+        'En marzo, la posta abrió un consultorio dental.', 'Desde entonces, los niños se atienden los dientes aquí.', 'Las vacunas se ponen los jueves, como siempre.'],
+      'La posta no abrió el consultorio dental.', 'Los jueves se seguiría vacunando en la posta.', 'las vacunas van los jueves «como siempre»: no dependen del consultorio.', [
+        ['mas', 'Las vacunas dejarían de ponerse los jueves.', 'las vacunas no dependen del consultorio dental.'],
+        ['con', 'Igual se atenderían los dientes en la posta.', 'se atienden los dientes en la posta desde que hay consultorio.'],
+        ['lit', 'Los niños se atienden los dientes en la posta.', 'eso dice el mural con el consultorio abierto; el cambio lo quita.'],
+        ['nada', 'No se sabe nada de lo que pasaría en la posta.', 'se sabe lo que no depende del consultorio: las vacunas.'],
+      ]),
+      R('mundos-posibles', 'techo', 'El patio sin techo', 'Periódico mural del colegio', 'el municipio escolar', [
+        'El patio del colegio no tiene techo.', 'Por eso, cuando llueve, la formación se hace en las aulas.', 'Los lunes se canta el himno.'],
+      'El colegio techa el patio.', 'Con lluvia, la formación ya podría ser en el patio.', 'la formación va a las aulas porque el patio no tiene techo; con techo, esa razón no está.', [
+        ['con', 'Con lluvia, la formación seguiría haciéndose en las aulas.', 'va a las aulas porque el patio no tiene techo.'],
+        ['mas', 'Los lunes quizá ya no se cantaría el himno.', 'el himno de los lunes no depende del techo.'],
+        ['cer', 'Seguro nunca más se formaría en las aulas.', 'el techo quita la razón de la lluvia; el mural no permite darlo por seguro.'],
+        ['ext', 'Quizá el patio se usaría para una feria.', 'el mural no habla de ferias.'],
       ]),
     ],
     'criterio-del-autor': [
@@ -184,11 +256,11 @@
       ]),
       R('criterio-del-autor', 'quechua', 'El quechua', 'Periódico mural del colegio', 'una alumna de 5.º', [
         'Algunos dicen que el quechua ya no sirve.', 'Yo lo hablo con mi abuela, y así conozco sus historias.', 'Por eso quiero que se enseñe en el colegio.'],
-      'Proponen un taller de aimara para quienes tienen abuelos que lo hablan.', 'Que lo apoya: sirve para hablar con los abuelos.', 'su razón para el quechua vale igual: la lengua de los abuelos deja conocer sus historias.', [
-        ['aut', 'Que no lo apoya: esas lenguas ya no sirven.', 'eso lo dicen «algunos»; ella lo cita y responde.'],
+      'Proponen un taller de aimara para quienes tienen abuelos que lo hablan.', 'Que lo apoya: los abuelos guardan historias.', 'su razón para el quechua vale igual: la lengua de los abuelos deja conocer sus historias.', [
+        ['aut', 'Que no lo apoya: el quechua ya no sirve.', 'eso lo dicen «algunos»; ella lo cita y responde.'],
         ['abs', 'Que el taller debería ser para todos.', 'ella pide que la lengua se enseñe, no que se obligue a cada alumno.'],
         ['tema', 'Que el taller debería ser de inglés.', 'su razón es hablar con los abuelos, no aprender cualquier idioma.'],
-        ['ext', 'Que el taller debería dictarlo ella misma.', 'su texto no dice eso.'],
+        ['ext', 'Que el taller debería dictarlo ella misma, en su aula.', 'su texto no dice eso.'],
       ]),
       R('criterio-del-autor', 'extintor', 'El extintor', 'Cartel de la compañía de bomberos', 'los bomberos voluntarios', [
         'Un extintor vencido puede fallar cuando hace falta.', 'Con el fuego no hay descuido pequeño.', 'Revise la fecha cada mes, siempre.'],
@@ -197,6 +269,30 @@
         ['tema', 'Que hay que pintar el extintor de rojo.', 'el cartel habla de la fecha, no del color.'],
         ['ext', 'Que hay que comprar dos extintores más.', 'el cartel no dice cuántos hacen falta.'],
         ['choca', 'Que un extintor vencido sirve igual.', 'el cartel dice que vencido puede fallar.'],
+      ]),
+      R('criterio-del-autor', 'bicicletas', 'Bicicletas al colegio', 'Periódico mural del colegio', 'un profesor de Educación Física', [
+        'Venir en bicicleta ahorra el pasaje y hace bien al cuerpo.', 'Pero sin un lugar seguro, la bicicleta se queda en casa.', 'Pido un estacionamiento con candado en el patio.'],
+      'La posta quiere que su personal vaya a trabajar en bicicleta.', 'Que les dé un lugar seguro donde dejar sus bicicletas.', 'es su misma razón: sin un lugar seguro, la bicicleta se queda en casa.', [
+        ['abs', 'Que todos vayan en bicicleta, sin excepción.', 'él da razones para ir en bicicleta; no pide obligar a nadie.'],
+        ['tema', 'Que la posta pague el pasaje a su personal.', 'su razón es tener dónde dejar la bicicleta, no el pasaje.'],
+        ['choca', 'Que las dejen en la calle, sin candado.', 'para él, sin un lugar seguro, la bicicleta se queda en casa.'],
+        ['ext', 'Que la posta regale bicicletas a su personal.', 'su texto no habla de regalar bicicletas.'],
+      ]),
+      R('criterio-del-autor', 'cajones', 'Huerto en cajones', 'Folleto del taller de biohuertos', 'la ingeniera del taller', [
+        'Una lechuga del huerto no lleva químicos y cuesta menos.', 'Cada familia puede sembrar en un rincón.', 'Por eso enseño a sembrar en cajones.'],
+      'Una familia vive en un departamento con un balcón pequeño.', 'Que arme un huerto pequeño en su propio balcón.', 'para ella, cada familia puede sembrar en un rincón: el balcón alcanza.', [
+        ['baja', 'Que no siembre, porque tiene poco espacio.', 'para ella, cada familia puede sembrar en un rincón.'],
+        ['abs', 'Que siembre en su balcón toda la comida de la casa.', 'ella habla de un rincón para sembrar, no de toda la comida.'],
+        ['tema', 'Que compre las lechugas más baratas del mercado.', 'su razón es sembrar las propias.'],
+        ['ext', 'Que venda sus lechugas en la feria del domingo.', 'el folleto no habla de vender.'],
+      ]),
+      R('criterio-del-autor', 'pantalla', 'Leer en pantalla', 'Blog de la biblioteca escolar', 'la bibliotecaria', [
+        'Hay quien dice que leer en el celular no es leer.', 'Yo leo cuentos en el celular cuando viajo, y los termino.', 'Lo que importa es leer.'],
+      'Un alumno lee historietas en una tablet.', 'Que eso también es leer.', 'para ella, lo que importa es leer, en papel o en pantalla.', [
+        ['aut', 'Que eso no es leer de verdad.', 'eso lo dice «hay quien»; ella lo cita y responde.'],
+        ['tema', 'Que la tablet le cansará la vista.', 'su razón es leer, no el cuidado de la vista.'],
+        ['ext', 'Que lea las historietas en voz alta.', 'su texto no dice cómo leer.'],
+        ['abs', 'Que lea historietas todo el día.', 'ella dice que lo que importa es leer, no leer sin parar.'],
       ]),
     ],
   };
@@ -211,8 +307,10 @@
   const IDEA_DE = Object.fromEntries(IDEAS.flatMap(i => TIPOS_POR_IDEA[i].map(t => [t, i])));
   const TIPOS = Object.keys(IDEA_DE);
   const NIVEL_T = Object.fromEntries(TIPOS.map(t => [t, /examen/.test(t) ? 3 : 2]));
-  const PAPEL = { 'papel-1': 'llevar', 'papel-2': 'condicion', 'papel-3': 'cambio', 'papel-4': 'autor',
-    'papel-5': 'llevar-examen', 'papel-6': 'condicion-examen', 'papel-7': 'cambio-examen', 'papel-8': 'autor-examen' };
+  // El papel (herramientas/papel-generador.js usa las semillas «papel-1» a «papel-8»): un tipo por semilla y el lugar de la
+  // correcta fijado de antemano, para que en las ocho hojas la letra se reparta (con el barajado salían seis «A»).
+  const PAPEL = { 'papel-1': ['llevar', 2], 'papel-2': ['condicion', 0], 'papel-3': ['cambio', 3], 'papel-4': ['autor', 1],
+    'papel-5': ['llevar-examen', 4], 'papel-6': ['condicion-examen', 1], 'papel-7': ['cambio-examen', 3], 'papel-8': ['autor-examen', 2] };
 
   // El texto tal como se muestra: nombre, lugar, quién lo escribe, sus oraciones y el caso.
   const mostrar = it => `${it.nombre}. ${it.lugar}. De: ${it.de}. ${it.oraciones.join(' ')} ${ETQ[it.idea]}: «${it.caso}»`;
@@ -220,13 +318,18 @@
   function generar(semilla, opciones) {
     const o = typeof opciones === 'string' ? { unidad: opciones } : opciones || {};
     const rng = Azar.crear(`${ID}|${semilla}`);
-    const tipo = (!o.idea && PAPEL[String(semilla)]) || rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
+    const papel = !o.idea && PAPEL[String(semilla)];
+    const tipo = papel ? papel[0] : rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
     const idea = IDEA_DE[tipo], examen = NIVEL_T[tipo] === 3, it = rng.elegir(BANCO[idea]);
     const malas = examen ? it.malas : rng.barajar(it.malas.slice()).slice(0, 3);
     const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
     const cods = errores.map(e => e.id);
     if (new Set(cods).size !== cods.length) falla(`${it.id}: códigos repetidos ${cods}`);
-    const alternativas = P.armarTexto({ correcta: { clave: 'bien', texto: it.bien }, errores, rng });
+    let alternativas = P.armarTexto({ correcta: { clave: 'bien', texto: it.bien }, errores, rng });
+    if (papel) { // gira la lista (las incorrectas conservan su orden) hasta dejar la correcta en su lugar
+      const k = alternativas.findIndex(a => a.correcta), n = alternativas.length;
+      alternativas = alternativas.map((_, i) => alternativas[(i + k - papel[1] + n) % n]).map((a, i) => ({ ...a, letra: P.LETRAS[i] }));
+    }
     return {
       id: `${ID}#${semilla}`, variables: {},
       enunciado: [`${examen ? 'Pregunta del simulacro. ' : ''}${mostrar(it)}`], pregunta: [PREGUNTA[idea]], datos: DATOS[idea], alternativas,

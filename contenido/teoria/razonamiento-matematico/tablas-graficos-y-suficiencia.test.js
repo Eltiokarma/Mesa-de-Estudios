@@ -20,7 +20,7 @@ const celda = c => (c === '' || c === null || c === undefined ? null : Array.isA
 function completaTabla(d) {
   const m = d.celdas.map(r => r.map(c => { const t = celda(c); return t === null || t === '?' ? null : n(t); }));
   for (let vuelta = 0; vuelta < 6; vuelta++) {
-    for (let f = 0; f < 3; f++) { const r = m[f], k = r.indexOf(null); if (k >= 0 && r.filter(x => x === null).length === 1) r[k] = k === 2 ? r[0] + r[1] : r[2] - r[0] - r[1] + 0 * 0 + (k === 0 ? 0 : 0) + (k === 0 ? 0 : 0) + (k === 2 ? 0 : 0) + (k === 0 ? 0 : 0), (k !== 2) && (r[k] = r[2] - r[1 - k]); }
+    for (let f = 0; f < 3; f++) { const r = m[f], k = r.indexOf(null); if (k >= 0 && r.filter(x => x === null).length === 1) r[k] = k === 2 ? r[0] + r[1] : r[2] - r[1 - k]; }
     for (let c = 0; c < 3; c++) { const col = [m[0][c], m[1][c], m[2][c]], k = col.indexOf(null); if (k >= 0 && col.filter(x => x === null).length === 1) m[k][c] = k === 2 ? col[0] + col[1] : col[2] - col[1 - k]; }
   }
   return m;
@@ -101,7 +101,7 @@ test('los 90 ejemplos: la respuesta es la del resolvedor aparte, y con alternati
   let k = 0;
   for (const i of def.ideas) for (const [j, e] of i.ejemplos.entries()) {
     const aparte = resolver(i.id, e), escrita = txt(e.respuesta).replace(/^[A-E], /, '');
-    const valor = /alcanza|Empataron|ganó/.test(escrita) ? escrita : escrita.replace(/^(S\/ [\d\s,]+|[\d\s,]+(?: %|°| veces| vez)?).*$/, '$1');
+    const valor = /alcanza|Empataron|ganó/.test(escrita) ? escrita : escrita.replace(/^(S\/ [\d\s,]+|[\d\s,]*\d(?: %|°| veces| vez)?).*$/, '$1');
     assert.ok(igual(valor, aparte), `${i.id} ejemplo ${j + 1}: dice «${escrita}», aparte sale «${aparte}»`);
     if (e.alternativas) { const letra = e.respuesta[0].negrita; assert.ok(igual(e.alternativas['ABCDE'.indexOf(letra)], aparte), `${i.id} ejemplo ${j + 1}: la letra ${letra}`); assert.equal(e.alternativas.filter(a => igual(a, aparte)).length, 1); }
     k++;
@@ -119,12 +119,12 @@ test('«Ahora tú» (300 semillas) y «Así se resuelve» (150): la correcta es 
       for (const o of a.opciones.filter(o => !o.correcta)) {
         assert.ok(!igual(o.texto, aparte), `${i.id} ${s}: dos correctas`);
         const x = parseFloat(forma(o.texto).replace('S/', '')), c = parseFloat(forma(bien[0].texto).replace('S/', ''));
-        if (!/alcanza|Empataron|ganó/.test(o.texto)) assert.ok(Math.abs(x - c) >= 0.02 * Math.abs(c), `${i.id} ${s}: «${o.texto}» a menos del 2 % de «${bien[0].texto}»`);
+        if (!/alcanza|Empataron|ganó|datos/.test(o.texto + bien[0].texto)) assert.ok(Math.abs(x - c) >= 0.02 * Math.abs(c), `${i.id} ${s}: «${o.texto}» a menos del 2 % de «${bien[0].texto}»`);
         assert.ok(o.error && o.siFuera, `${i.id} ${s}`);
       }
       tipos.add(s % 3);
     }
-    for (let s = 0; s < 150; s++) { const r = i.resuelve.generar(s); assert.ok(igual(txt(r.respuesta).replace(/^(S\/ [\d\s,]+|[\d\s,]+(?: %|°| veces| vez)?).*$/, '$1'), resolver(i.id, r)), `${i.id} resuelve ${s}: «${txt(r.respuesta)}» y aparte «${resolver(i.id, r)}»`); }
+    for (let s = 0; s < 150; s++) { const r = i.resuelve.generar(s); assert.ok(igual(txt(r.respuesta).replace(/^(S\/ [\d\s,]+|[\d\s,]*\d(?: %|°| veces| vez)?).*$/, '$1'), resolver(i.id, r)), `${i.id} resuelve ${s}: «${txt(r.respuesta)}» y aparte «${resolver(i.id, r)}»`); }
   }
 });
 
@@ -145,7 +145,7 @@ test('las predicciones, resueltas aparte', () => {
 
 test('«En el mundo», resuelto aparte', () => {
   const ok = id => idea(id).mundo.pregunta.opciones.find(o => o.correcta).texto;
-  assert.equal(ok('doble-entrada'), '542 049'); assert.equal(630648 + 542049, 1172697);
+  assert.equal(ok('doble-entrada'), 'Cerca de 542 000'); assert.equal(631000 + 542000, 1173000);
   assert.equal(ok('barras-y-sectores'), `${24 * 90 / 360} horas`);
   assert.equal(ok('porcentaje-y-base'), 'Cerca de 27,6 %'); assert.equal(Math.round((25.4 - 19.9) / 19.9 * 1000) / 10, 27.6);
   assert.equal(ok('partidos-y-puntos'), `${3 * 6 - 15} partidos`);
@@ -187,4 +187,16 @@ test('validador con calidad 2 simulada, 200 semillas: sin hallazgos', () => {
   const c = require('../../../catalogo/cursos/razonamiento-matematico.json').unidades.find(u => u.id === def.unidad);
   const p = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: c.temas, semillas: 200 });
   assert.deepEqual(p, [], p.join('\n'));
+});
+
+test('suficiencia sin fugas de forma (400 semillas de «Ahora tú»): ninguna opción es la correcta más de 4 de cada 10 veces que sale, ni la más larga ni la más corta pasan del 35 %', () => {
+  const i = idea('suficiencia'), sale = {}, acierta = {}; let larga = 0, corta = 0;
+  for (let s = 0; s < 400; s++) {
+    const op = i.ahoraTu.generar(s).opciones, L = op.map(o => o.texto.length), c = op.findIndex(o => o.correcta);
+    if (L[c] === Math.max(...L)) larga += 1 / L.filter(x => x === L[c]).length;
+    if (L[c] === Math.min(...L)) corta += 1 / L.filter(x => x === L[c]).length;
+    for (const o of op) { const t = o.texto.replace(/\d+/g, '#'); sale[t] = (sale[t] || 0) + 1; if (o.correcta) acierta[t] = (acierta[t] || 0) + 1; }
+  }
+  for (const t in sale) assert.ok((acierta[t] || 0) / sale[t] <= 0.4, `«${t}»: correcta ${acierta[t]} de ${sale[t]} veces`);
+  assert.ok(larga / 400 <= 0.35 && corta / 400 <= 0.35, `más larga ${larga}, más corta ${corta}`);
 });

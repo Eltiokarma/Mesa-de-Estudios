@@ -179,7 +179,7 @@
         const ld = pref + dd, c = cajaTxt(x + Math.cos(U.rad(ld)) * (dl + mas), y - Math.sin(U.rad(ld)) * (dl + mas) + 5, q.rotulo, 600, 1);
         if (libre(c)) { elegido = [ld, c, mas]; break busca; }
       }
-      if (!elegido) { elegido = [pref, cajaTxt(x + Math.cos(U.rad(pref)) * dl, y - Math.sin(U.rad(pref)) * dl + 5, q.rotulo, 600)]; F.apretado = (F.apretado || 0) + 1; }
+      if (!elegido) { elegido = [pref, cajaTxt(x + Math.cos(U.rad(pref)) * dl, y - Math.sin(U.rad(pref)) * dl + 5, q.rotulo, 600)]; F.apretado = (F.apretado || 0) + 1; (F.apretadoEn = F.apretadoEn || []).push(q.rotulo); }
       q.lado = elegido[0]; if (elegido[2]) q.lejos = (+q.lejos || 0) + elegido[2]; cajas.push(elegido[1]);
     }
     // Medidas de los segmentos: a un lado del tramo, cerca de su centro.
@@ -196,7 +196,7 @@
         const px = a[0] + (b[0] - a[0]) * t + sg * nx * dist, py = a[1] + (b[1] - a[1]) * t + sg * ny * dist, c = cajaTxt(px, py + 5, l.texto);
         if (libre(c)) { elegido = [t, sg * dist, c]; break busca; }
       }
-      if (!elegido) { elegido = [0.5, 15, cajaTxt(mx + nx * 15, my + ny * 15 + 5, l.texto)]; F.apretado = (F.apretado || 0) + 1; }
+      if (!elegido) { elegido = [0.5, 15, cajaTxt(mx + nx * 15, my + ny * 15 + 5, l.texto)]; F.apretado = (F.apretado || 0) + 1; (F.apretadoEn = F.apretadoEn || []).push(l.texto); }
       const [t, d, c] = elegido, dx = d * nx / g.s, dy = -d * ny / g.s;
       const W = sum(sum(A, por(res(B, A), t)), por(der, dx), por(arr, dy));
       rot.push({ x: W[0], y: W[1], z: W[2], texto: l.texto, color: l.color, desde: l.desde, hasta: l.hasta });
@@ -340,7 +340,7 @@
     const F = {
       alt: o.alt, alto: o.alto || 230, tresD: o.tresD || TD, vista: o.vista || { x: [-2.3, 2.3], y: [-2.0, 2.1] },
       puntos: Object.keys(V).map(id => pt(id, V[id], sin === true || sin.includes(id) ? { sinPunto: true } : { sinPunto: true, rotulo: id, lado: LADO[id] }))
-        .concat((o.pts || []).map(q => pt(q.id, q.pos, { rotulo: q.rotulo, lado: q.lado, color: q.color, desde: q.desde }))),
+        .concat((o.pts || []).map(q => pt(q.id, q.pos, { rotulo: q.rotulo, lado: q.lado, color: q.color, desde: q.desde, lejos: q.lejos }))),
       solidos: [{ caras: CARAS }],
       regiones: (o.escs || []).map(([v, a, b, x]) => escuadra(X(v), res(X(a), X(v)), res(X(b), X(v)), 0.24, x || {})).concat(o.regiones || []),
       segmentos: (o.segs || []).map(([de, a, x]) => Object.assign({ de, a, grosor: 'variable' }, x || {})),
@@ -478,7 +478,7 @@
       enunciado: 'ABCD es un cuadrado de 6√2 cm de lado y O es su centro. El segmento PO es perpendicular al plano del cuadrado y mide 8 cm. ¿Cuánto mide PA?',
       alternativas: ['10 cm', '14 cm', '2√34 cm', '4√13 cm', '2√7 cm'],
       datos: [D_PERP, D_PIT, D_DIAG],
-      solucion: [p('La diagonal del cuadrado mide 6√2 · √2 = 12 cm, y O está en su punto medio:', ['OA = 12 ÷ 2 = 6 cm']),
+      solucion: [p('La diagonal del cuadrado mide su lado por √2, y O está en su punto medio:', ['AC = 6√2 · √2 = 12 cm', FL, 'OA = 6 cm']),
         p('PO forma 90° con OA, que está en el plano y pasa por O:', ['PA = ', rq('8² + 6²'), ' = ', rq('100'), ' = ', dF('10 cm')]),
         p('14 cm suma los catetos; 2√34 cm usa el lado como OA; 4√13 cm usa la diagonal entera; 2√7 cm resta los cuadrados en vez de sumarlos.')],
       respuesta: ['PA = ', dF('10 cm')] },
@@ -496,7 +496,7 @@
       datos: [D_PERP, D_PIT, D_CIRC],
       solucion: [p('Las tres distancias iguales dicen que el pie de P está a la misma distancia de los tres vértices: es el punto medio de la hipotenusa.', [rq('6² + 8²'), ' = 10 cm', FL, '10 ÷ 2 = 5 cm']),
         p('La distancia de P al plano es el otro cateto:', [rq('13² − 5²'), ' = ', rq('144'), ' = ', dF('12 cm')]),
-        p('5 cm es la distancia del pie a un vértice; 8 cm resta 13 − 5; 8,31 cm usa la hipotenusa entera; 11,53 cm pone el pie en un vértice.')],
+        p('5 cm es la distancia del pie a un vértice; 8 cm resta 13 − 5; 8,31 cm usa la hipotenusa entera; 11,53 cm usa el cateto de 6 cm como si fuera la distancia del pie a un vértice.')],
       respuesta: ['P está a ', dF('12 cm'), ' del plano'] },
     { nivel: 3, titulo: 'Sobre un triángulo equilátero',
       enunciado: 'El centro O de un triángulo equilátero ABC está a 6 cm de cada vértice. El segmento PO es perpendicular al plano del triángulo y PA mide 10 cm. ¿Cuánto mide PO?',
@@ -720,7 +720,7 @@
     { nivel: 1, titulo: 'Proyección a 45°',
       enunciado: 'Un tubo de 6√2 m sale del piso y forma 45° con él. ¿Cuánto mide su proyección sobre el piso?',
       datos: [D_ANG, D_45],
-      solucion: [p('En el triángulo de 45° y 45° la hipotenusa es k√2. Aquí k√2 = 6√2, así que cada cateto mide 6 m: la proyección es uno de ellos.', ['k = ', dF('6 m')])],
+      solucion: [p('En el triángulo de 45° y 45° la hipotenusa es k√2. La proyección es uno de los catetos, k:', ['k√2 = 6√2', FL, 'k = ', dF('6 m')])],
       respuesta: ['La proyección mide ', dF('6 m')] },
     { nivel: 1, titulo: 'Recta perpendicular al plano',
       enunciado: 'Un poste es perpendicular al piso. ¿Qué figura es su proyección sobre el piso y qué ángulo forma el poste con el piso?',
@@ -767,19 +767,19 @@
 
     { nivel: 3, titulo: 'La diagonal de un cubo',
       enunciado: 'En un cubo de 4 cm de arista, ¿cuánto mide la proyección de una diagonal del cubo sobre la base, y cuánto mide esa diagonal?',
-      alternativas: ['4 cm y 4√2 cm', '4√2 cm y 4√3 cm', '4√2 cm y 8 cm', '2√2 cm y 2√6 cm', '4 cm y 4√6 cm'],
+      alternativas: ['4 cm y 4√2 cm', '4√2 cm y 4√3 cm', '4√2 cm y 12 cm', '2√2 cm y 2√6 cm', '4√2 cm y 8 cm'],
       datos: [D_PROY, D_PIT, D_DIAG],
       solucion: [p('La diagonal del cubo sale de un vértice de la base y llega al vértice opuesto de arriba. Su proyección es la diagonal de la base:', ['4√2 cm']),
         p('Con la arista vertical forma un triángulo rectángulo:', [rq('(4√2)² + 4²'), ' = ', rq('48'), ' = ', dF('4√3 cm')]),
-        p('4 cm y 4√2 cm, y también 4 cm y 4√6 cm, toman una arista como proyección; 4√2 cm y 8 cm suma sin elevar al cuadrado; 2√2 cm y 2√6 cm usa media diagonal.')],
+        p('4 cm y 4√2 cm toma una arista como proyección; 4√2 cm y 12 cm suma tres aristas; 2√2 cm y 2√6 cm usa media diagonal de la base; 4√2 cm y 8 cm usa como altura la diagonal de una cara.')],
       respuesta: ['Proyección ', dF('4√2 cm'), ' y diagonal ', dF('4√3 cm')] },
     { nivel: 3, titulo: 'Poste inclinado',
       enunciado: 'Un poste de 10 m quedó inclinado: forma 53° con la vertical. ¿A qué altura quedó su punta?',
       alternativas: ['8 m', '5 m', '6 m', '7,5 m', '10 m'],
       datos: [D_ANG, D_37, 'La vertical es perpendicular al piso.'],
       solucion: [p('El ángulo con el piso es lo que falta para 90°:', ['90° − 53° = 37°']),
-        p('El poste es la hipotenusa, 5k = 10, y la altura está frente a 37°:', ['k = 2', FL, '3 · 2 = ', dF('6 m')]),
-        p('8 m usa 53° como ángulo con el piso; 5 m toma la mitad, como si fuera de 30°; 7,5 m reparte mal las partes; 10 m repite el largo.')],
+        p('El poste es la hipotenusa, 5k, y la altura está frente a 37°, 3k:', ['5k = 10', FL, 'k = 2', FL, '3 · 2 = ', dF('6 m')]),
+        p('8 m usa 53° como ángulo con el piso; 5 m toma la mitad, como si fuera de 30°; 7,5 m toma tres cuartos del poste, como si el poste fuera 4k; 10 m repite el largo.')],
       respuesta: ['Quedó a ', dF('6 m')] },
     { nivel: 3, titulo: 'Proyecciones de dos oblicuas',
       enunciado: 'Desde un punto P, a 12 cm de un plano, bajan dos oblicuas de 13 cm y 20 cm. Sus proyecciones forman 90°. ¿Qué distancia hay entre los pies de las oblicuas?',
@@ -802,8 +802,8 @@
       alternativas: ['10 cm', '6 cm', '12 cm', '8 cm', '4√5 cm'],
       datos: [D_PROY, D_PIT],
       solucion: [p('Si la proyección mide x, la oblicua mide x + 4, y con la altura de 8 cm:', ['(x + 4)² = x² + 8²', FL, '8x + 16 = 64', FL, 'x = 6']),
-        p('La oblicua mide 6 + 4 = ', [dF('10 cm')]),
-        p('6 cm es la proyección; 12 cm y 8 cm suman o repiten los datos; 4√5 cm toma 4 y 8 como catetos.')],
+        p('La oblicua mide 4 cm más que su proyección:', ['6 + 4 = ', dF('10 cm')]),
+        p('6 cm es la proyección; 12 cm suma la altura y los 4 cm de diferencia; 8 cm repite la altura; 4√5 cm toma 4 y 8 como catetos.')],
       respuesta: ['La oblicua mide ', dF('10 cm')] },
   ];
   const PRED2 = 'Una viga de 10 m se apoya en el piso y forma 60° con la vertical, que es la recta perpendicular al piso. ¿Cuánto mide su proyección sobre el piso?';
@@ -855,7 +855,7 @@
       opciones: ops(med(bien[0], bien[1], 'm'), [
         dis('otro', med(mal[0], mal[1], 'm'), 'GE-ESP4', `Usar el triángulo notable está bien, pero ${rz(mal[0], mal[1])} m es el otro cateto: ${alt ? 'la proyección, que está junto al ángulo' : 'la altura, que está frente al ángulo'} de ${th}°.`),
         dis('igual', num(L, 'm'), 'GE-ESP3', `${L} m es la rampa entera, la hipotenusa. Ni la proyección ni la altura pueden medir lo mismo: son catetos.`),
-        dis('doble', num(2 * L, 'm'), 'GE-ESP3', `${2 * L} m es más que la rampa. La proyección y la altura son catetos: siempre miden menos que la hipotenusa.`),
+        dis('reparte', aprox(L * (alt ? th : 90 - th) / 90, 'm'), 'GE-ESP7', `La ${alt ? 'altura' : 'proyección'} no se reparte en proporción al ángulo, como si a ${alt ? th : 90 - th}° de 90° le tocara esa parte de la rampa: sale de los lados del triángulo notable.`),
         dis('mitad', num(L / 2, 'm'), 'GE-ESP4', `La mitad de la hipotenusa es el cateto frente a 30°. Aquí el ángulo es de ${th}° y se pide otro cateto.`),
       ]),
       solucion: { texto: `En el triángulo notable de ${th}°, con hipotenusa ${L} m:`, ecuacion: junto([dF(`${rz(bien[0], bien[1])} m`)]) } };
@@ -870,7 +870,7 @@
         dis('cable', num(c, 'm'), 'GE-ESP3', `${c} m es el cable. Su proyección es un cateto del triángulo y mide menos.`),
         dis('suma', aprox(Math.hypot(c, h), 'm'), 'GE-ESP6', 'El cable ya es la hipotenusa: para la proyección, a su cuadrado se le resta el de la subida.'),
       ]),
-      solucion: { texto: `El cable sube ${h0 + h} − ${h0} = ${h} m.`, ecuacion: junto([rq(`${c}² − ${h}²`), ' = ', rq(`${pr * pr}`), ' = ', dF(`${pr} m`)]) } };
+      solucion: { texto: `El cable sube ${h0 + h} m menos ${h0} m: ${h} m.`, ecuacion: junto([rq(`${c}² − ${h}²`), ' = ', rq(`${pr * pr}`), ' = ', dF(`${pr} m`)]) } };
   }
   function casoVertical2(r) {
     const tv = r.de([30, 60, 37, 53]), th = 90 - tv, L = (th === 37 || th === 53 ? 5 : 2) * r.ent(2, 9), [op, ad] = CAT[th](L);
@@ -880,9 +880,9 @@
         dis('normal', med(ad[0], ad[1], 'm'), 'GE-ESP4', `Usar el triángulo notable está bien, pero ${tv}° es el ángulo con la vertical. Con el piso forma ${th}°, y la altura está frente a ese ángulo.`),
         dis('igual', num(L, 'm'), 'GE-ESP3', `${L} m sería la altura con el poste bien parado. Inclinado, su punta queda más abajo.`),
         dis('mitad', num(L / 2, 'm'), 'GE-ESP4', 'La mitad del poste sería la altura si formara 30° con el piso. Revisa qué ángulo forma aquí con el piso.'),
-        dis('resta', num(L * tv / 90, 'm'), 'GE-ESP7', 'La altura no se reparte en proporción al ángulo: sale de los lados del triángulo notable.'),
+        dis('resta', aprox(L * th / 90, 'm'), 'GE-ESP7', `La altura no se reparte en proporción al ángulo, como si a ${th}° de 90° le tocara esa parte del poste: sale de los lados del triángulo notable.`),
       ]),
-      solucion: { texto: `Con el piso forma 90° − ${tv}° = ${th}°; la altura está frente a ese ángulo.`, ecuacion: junto([dF(`${rz(op[0], op[1])} m`)]) } };
+      solucion: { texto: `Con el piso forma lo que le falta a ${tv}° para 90°, es decir, ${th}°; la altura está frente a ese ángulo.`, ecuacion: junto([dF(`${rz(op[0], op[1])} m`)]) } };
   }
   const ideaProy = {
     id: 'proyeccion-y-angulo',
@@ -922,7 +922,7 @@
     },
     predice: {
       pregunta: PRED2,
-      datos: ['La vertical forma 90° con el piso.', 'En el juego, a 30° del piso la sombra midió ≈ 8,66 m; a 60° del piso, 5 m.'],
+      datos: ['La vertical forma 90° con el piso.', D_30, '√3 ≈ 1,732'],
       voz: 'Ojo con cuál ángulo te dan.',
       opciones: [
         { id: 'c', texto: '≈ 8,66 m', correcta: true },
@@ -966,7 +966,7 @@
   const H3 = 4, D3 = 3;
   const largoPX = t => Math.hypot(H3, D3, t), angPX = t => U.grados(Math.acos(Math.abs(t) / largoPX(t)));
   const focoJ = t => tres(H3, D3, { t, B: false, alt: `Un foco P a 4 m de altura, con su pie A a 3 m del borde ℓ de la pista; X es un punto del borde y PX mide ${f(largoPX(t))} m.` });
-  const tresEj = (PA, AB, PB, alt) => fig(tres(4, 3, { PA, AB, PB, alt }));
+  const tresEj = (PA, AB, PB, alt) => fig(tres(4, 5, { PA, AB, PB, alt }));
   // Ejemplos de la idea 3. Cuentas rehechas aparte (cuentas.py): 4-3-5, 12-5-13, 15-8-17, 24-7-25, 12-9-15, 12-16-20,
   // 6-8-10; el triángulo rectángulo 6-8-10 (altura 4,8), el equilátero de lado 6 (altura 3√3) y el rombo de diagonales 12 y 16.
   const EJ3 = [
@@ -1040,15 +1040,15 @@
       datos: [D_3P, D_DREC, D_PIT, 'Las diagonales de un rombo se cortan en su punto medio y forman 90°.', 'En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa.'],
       solucion: [p('Las medias diagonales, 6 cm y 8 cm, son catetos de un triángulo cuya hipotenusa es un lado, de 10 cm. Desde O, la perpendicular al lado mide:', ['6 · 8 ÷ 10 = 4,8 cm']),
         p('Con PO:', [rq('3,6² + 4,8²'), ' = ', dF('6 cm')]),
-        p('4,8 cm se queda en el plano; 8,4 cm suma los largos; 7 cm usa media diagonal; 10 cm es el lado.')],
+        p('4,8 cm se queda en el plano; 8,4 cm suma los largos; unos 7 cm usa una media diagonal, 6 cm, en vez de la perpendicular al lado; 10 cm es el lado.')],
       respuesta: ['Está a ', dF('6 cm'), ' del lado'] },
     { nivel: 3, titulo: 'Vértice de un equilátero',
       enunciado: 'ABC es un triángulo equilátero de 6 cm de lado. PA es perpendicular a su plano y mide 3 cm. ¿Qué distancia hay de P al lado BC?',
       alternativas: ['3√3 cm', '3√5 cm', '9 cm', '3√2 cm', '6 cm'],
       datos: [D_3P, D_DREC, D_PIT, D_30],
-      solucion: [p('Desde A, la perpendicular a BC es la altura del equilátero. Parte el triángulo en dos de 30° y 60° con k = 3:', ['AM = 3√3 cm']),
+      solucion: [p('Desde A, la perpendicular a BC es la altura del equilátero. Parte el triángulo en dos de 30° y 60°, con el lado de 6 cm como hipotenusa 2k:', ['k = 3', FL, 'AM = 3√3 cm']),
         p('PM es perpendicular a BC:', ['PM = ', rq('3² + (3√3)²'), ' = ', rq('36'), ' = ', dF('6 cm')]),
-        p('3√3 cm es solo la altura; 3√5 cm usa el lado en vez de la altura; 9 cm suma sin elevar al cuadrado; 3√2 cm resta los cuadrados.')],
+        p('3√3 cm es solo la altura; 3√5 cm usa el lado en vez de la altura; 9 cm suma PA y el lado, 3 cm y 6 cm; 3√2 cm resta los cuadrados.')],
       respuesta: ['PM = ', dF('6 cm')] },
     { nivel: 3, titulo: 'Distancias iguales a dos rectas',
       enunciado: 'Dos rectas de un plano se cortan en O y forman 60°. Un punto P está a 10 cm de cada recta y a 8 cm del plano. ¿Cuánto mide OA, si A es el pie de P?',
@@ -1056,7 +1056,7 @@
       datos: [D_3P, D_DREC, D_PIT, D_30],
       solucion: [p('El pie A está a la misma distancia de las dos rectas:', [rq('10² − 8²'), ' = 6 cm']),
         p('Por eso A está en la bisectriz: OA forma 30° con cada recta. En ese triángulo de 30° y 60°, los 6 cm están frente a 30°:', ['OA = 2 · 6 = ', dF('12 cm')]),
-        p('6 cm es la distancia de A a cada recta; 6√3 cm y 4√3 cm toman otro lado del triángulo notable; 3 cm divide en vez de duplicar.')],
+        p('6 cm es la distancia de A a cada recta; 6√3 cm es el otro cateto del triángulo notable; 4√3 cm pone los 6 cm frente a 60°; 3 cm divide en vez de duplicar.')],
       respuesta: ['OA = ', dF('12 cm')] },
     { nivel: 3, titulo: 'El ángulo con el plano',
       enunciado: 'PA es perpendicular a un plano. AB es perpendicular a la recta ℓ del plano y mide 5 cm, y la distancia de P a ℓ es 10 cm. ¿Qué ángulo forma PB con el plano?',
@@ -1148,7 +1148,7 @@
         dis('cat2', aprox(Math.hypot(h, c), 'cm'), 'GE-ESP10', `Eso es PC, que une P con el vértice C. PC no cruza a BC en ángulo recto: la distancia va al pie de la altura trazada desde A.`),
         dis('suma', num(h + alt, 'cm'), 'GE-ESP6', `Hallar la altura de ${f(alt)} cm está bien, pero con PA forma un ángulo recto: se suman los cuadrados.`),
       ]),
-      solucion: { texto: `Desde A, la perpendicular a BC mide ${b} · ${c} ÷ ${hip} = ${f(alt)} cm.`, ecuacion: junto([rq(`${f(h)}² + ${f(alt)}²`), ' = ', dF(`${f(x)} cm`)]) } };
+      solucion: { texto: `Desde A, la perpendicular a BC es la altura AH del triángulo, y con PA forma un triángulo rectángulo:`, ecuacion: junto([`AH = ${b} · ${c} ÷ ${hip} = ${f(alt)} cm`, FL, rq(`${f(h)}² + ${f(alt)}²`), ' = ', dF(`${f(x)} cm`)]) } };
   }
   const ideaTres = {
     id: 'tres-perpendiculares',
@@ -1180,7 +1180,7 @@
       arrastres: [{ id: 'punto-x', etiqueta: 'punto X del borde', color: 'c-o',
         donde: v => enPantalla(focoJ(v.t), [XL, 0, Z3 + v.t * E3]),
         mover: (q, v) => ({ t: G.sobreRecta(focoJ(v.t), [XL, 0, Z3], [XL, 0, Z3 + E3], q) }) }],
-      lectura: v => [junto(`PX ${casi(largoPX(v.t), 5) ? '=' : '≈'} ${f(largoPX(v.t))} m`), SEP, junto(`PX y ℓ forman ${f(angPX(v.t), 0)}°`)],
+      lectura: v => [junto(`PX ${casi(largoPX(v.t), 5) ? '=' : '≈'} ${f(largoPX(v.t))} m`), SEP, junto(`PX y ℓ forman ${casi(angPX(v.t), Math.round(angPX(v.t)), 1e-6) ? '' : '≈ '}${f(angPX(v.t), 0)}°`)],
       minimo: 3,
     },
     predice: {
@@ -1287,7 +1287,7 @@
     { nivel: 2, titulo: 'Diedro obtuso',
       enunciado: 'Una tapa está abierta 120° respecto de la boca de una caja. Un punto P de su borde libre está a 20 cm de la bisagra. ¿A qué altura está P sobre el plano de la boca?',
       datos: [D_DIE, D_DCARA, D_30, 'Un ángulo de 120° y uno de 60° suman 180°.'],
-      solucion: [p('Con más de 90°, el pie de P cae en la prolongación de la boca, al otro lado de la bisagra. Ahí el triángulo tiene 180° − 120° = 60° en la bisagra.'),
+      solucion: [p('Con más de 90°, el pie de P cae en la prolongación de la boca, al otro lado de la bisagra. Ahí el triángulo tiene en la bisagra lo que le falta a 120° para 180°:', ['180° − 120° = 60°']),
         p('La altura está frente a 60°:', ['2k = 20', FL, 'k√3 = ', dF('10√3 cm')])],
       respuesta: ['Está a ', dF('10√3 cm'), ', unos 17,32 cm'] },
 
@@ -1297,7 +1297,7 @@
       datos: [D_DIAG, D_EQUI],
       solucion: [p('Las dos diagonales miden a√2. El segmento que une sus otros extremos es la diagonal de una tercera cara, y también mide a√2.'),
         p('El triángulo tiene sus tres lados iguales: es equilátero, y el ángulo pedido mide ', [dF('60°')]),
-        p('90° es el diedro entre las caras, que se mide con trazos perpendiculares a la arista; 45° es el ángulo de cada diagonal con la arista; 75° y 120° no salen de ningún triángulo de la figura.')],
+        p('90° es el diedro entre las caras, que se mide con trazos perpendiculares a la arista; 45° es el ángulo de cada diagonal con la arista; 120° es lo que le falta a 60° para 180°; 75° sale de medir el dibujo, que en perspectiva deforma los ángulos.')],
       respuesta: ['Forman ', dF('60°')] },
     { nivel: 3, titulo: 'Punto dentro del diedro',
       enunciado: 'Un punto P está dentro de un diedro de 90°, a 8 cm de una cara y a 15 cm de la otra. ¿A qué distancia está de la arista?',
@@ -1320,7 +1320,7 @@
       datos: [D_DIE, D_PIT, D_45],
       solucion: [p('El doblez deja a cada lado media cartulina. Los tramos MA y MB, de 6 cm cada uno, son perpendiculares al doblez: forman el ángulo plano, de 90°.'),
         p('A, M y B forman un triángulo rectángulo de catetos iguales:', ['AB = ', dF('6√2 cm')]),
-        p('12 cm es AB antes de doblar; 6 cm es un solo tramo; 6√3 cm y 2√61 cm usan otros triángulos.')],
+        p('12 cm es AB antes de doblar; 6 cm es un solo tramo; 6√3 cm sería con un diedro de 120°; 2√61 cm es la diagonal AC de la cartulina sin doblar.')],
       respuesta: ['AB = ', dF('6√2 cm')] },
     { nivel: 3, titulo: 'Cumbrera de un techo',
       enunciado: 'Las dos aguas de un techo forman un diedro de 120° en la cumbrera. Cada agua mide 4 m desde la cumbrera hasta su borde bajo, en perpendicular. ¿Qué distancia hay entre los dos bordes bajos?',
@@ -1346,7 +1346,7 @@
         { id: 'igual', texto: '2 m', error: 'GE-ESP8', siFuera: '2 m es el largo del panel, la distancia de su borde alto al borde apoyado. La altura se mide en perpendicular al piso y es menor.' },
         { id: 'prop', texto: '≈ 0,82 m', error: 'GE-ESP7', siFuera: 'Eso reparte los 2 m en proporción a 37° de 90°. La altura no crece así con el ángulo: sale de los lados del triángulo notable.' },
       ],
-      porque: 'En la sección perpendicular al borde apoyado, el panel es la hipotenusa: 5k = 2 m, y la altura está frente a 37°: 3k = 1,2 m.',
+      porque: 'En la sección perpendicular al borde apoyado, el panel es la hipotenusa, 5k, de 2 m: k vale 0,4 m. La altura está frente a 37° y es 3k, 1,2 m.',
     },
     fuente: 'Regla práctica de las instalaciones fotovoltaicas fijas: inclinación cercana a la latitud del lugar (Puno, 15,8° S), mirando al norte.',
   };
@@ -1375,7 +1375,7 @@
       opciones: ops(med(c.op[0], c.op[1], 'cm'), [
         dis('otro', med(c.ad[0], c.ad[1], 'cm'), 'GE-ESP7', `Usar el triángulo notable está bien, pero ${rz(c.ad[0], c.ad[1])} cm es el cateto junto al ángulo: la distancia de la bisagra al pie de P. La altura está frente a ${c.th}°.`),
         dis('arista', num(c.L, 'cm'), 'GE-ESP8', `${c.L} cm es la distancia de P a la bisagra, medida sobre la tapa. La distancia al plano de la boca baja en perpendicular y es menor.`),
-        dis('prop', num(Math.round(c.L * c.th / 90 * 100) / 100, 'cm'), 'GE-ESP7', `Eso reparte los ${c.L} cm en proporción a ${c.th}° de 90°. La distancia sale de los lados del triángulo notable, no de una regla de tres.`),
+        dis('prop', aprox(c.L * c.th / 90, 'cm'), 'GE-ESP7', `Eso reparte los ${c.L} cm en proporción a ${c.th}° de 90°. La distancia sale de los lados del triángulo notable, no de una regla de tres.`),
         dis('mitad', num(c.L / 2, 'cm'), 'GE-ESP7', `La mitad de la hipotenusa es el cateto frente a 30°. Aquí el diedro mide ${c.th}°.`),
       ]),
       solucion: { texto: `En la sección perpendicular a la bisagra, P está frente al ángulo de ${c.th}°.`, ecuacion: junto([dF(`${rz(c.op[0], c.op[1])} cm`)]) } };
@@ -1477,7 +1477,7 @@
   // ---------- Idea 5: rectas cruzadas: ángulo y distancia ----------
   // Cambia: el giro y la altura del puente · Permanece: la pista · Progresa: de cortarse a cruzarse ·
   // Se reserva: el cubo (Predice) · Debe verse: dos rectas cruzadas tienen ángulo (con la sombra) y distancia (la vertical común).
-  const pista = (phi, h) => puente(phi, h, { MN: h > 0 ? `${h} m` : undefined });
+  const pista = (phi, h) => puente(phi, h, { MN: h >= 2 ? `${h} m` : undefined });
   const estado5 = v => (v.h === 0 ? (v.phi === 0 ? 'una encima de la otra' : `se cortan y forman ${v.phi}°`) : v.phi === 0 ? `paralelas, a ${v.h} m` : `se cruzan: forman ${v.phi}°, a ${v.h} m`);
   const V1 = vert();
   const cuboEj = (o) => fig(caja(o));
@@ -1517,7 +1517,7 @@
     { nivel: 2, titulo: 'Arista y diagonal de la base',
       enunciado: 'En un cubo ABCD-EFGH de 6 cm de arista, ¿qué distancia hay entre la arista AE y la diagonal BD de la base?',
       datos: [D_CRUZ_D, D_DIAG, D_PERP],
-      figura: cuboEj({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'O', Object.assign({ texto: '?' }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: -90 }], alt: 'Un cubo con la arista AE, la diagonal BD de la base y el segmento AO, que va de A al centro O de la base y lleva «?».' }),
+      figura: cuboEj({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'O', Object.assign({ texto: '?' }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: 60 }], alt: 'Un cubo con la arista AE, la diagonal BD de la base y el segmento AO, que va de A al centro O de la base y lleva «?».' }),
       solucion: [p('AE es perpendicular a la base, así que forma 90° con AO. Y AO, media diagonal, es perpendicular a la otra diagonal, BD. AO es la perpendicular común:', ['AO = 6√2 ÷ 2 = ', dF('3√2 cm')])],
       respuesta: ['d = ', dF('3√2 cm'), ', unos 4,24 cm'] },
     { nivel: 2, titulo: 'Diagonales de caras opuestas',
@@ -1550,7 +1550,7 @@
       datos: [D_CRUZ_A, D_DIAG, D_EQUI],
       solucion: [p('AH es paralela a BG y corta a AF en A. El triángulo AFH tiene por lados tres diagonales de caras: AF, AH y FH.'),
         p('Es equilátero, y el ángulo en A mide ', [dF('60°')]),
-        p('90° confunde las caras, que sí son perpendiculares, con sus diagonales; 45° es el ángulo de una diagonal con una arista; 30° y 120° no salen del triángulo AFH.')],
+        p('90° confunde las caras, que sí son perpendiculares, con sus diagonales; 45° es el ángulo de una diagonal con una arista; 30° y 120° salen de medir el dibujo, que en perspectiva deforma los ángulos.')],
       respuesta: ['Forman ', dF('60°')] },
     { nivel: 3, titulo: 'Diagonal del cubo y arista',
       enunciado: 'En un cubo ABCD-EFGH de 10 cm de arista, ¿qué distancia hay entre la diagonal AG del cubo y la arista BF?',
@@ -1580,7 +1580,8 @@
       alternativas: ['6 cm', '√6 cm', '2√6 cm', '3√2 cm', '3 cm'],
       datos: [D_CRUZ_D, D_PERP, D_DIAG, 'En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa.'],
       solucion: [p('BD es perpendicular al plano de A, C y G, y lo atraviesa en O, el centro de la base. La distancia pedida es la de O a la recta AG, dentro de ese plano.'),
-        p('En el triángulo ACG, rectángulo en C, la altura desde C mide 6√2 · 6 ÷ 6√3 = 2√6 cm. O es el punto medio de AC: está a la mitad.', ['2√6 ÷ 2 = ', dF('√6 cm')]),
+        p('En el triángulo ACG, rectángulo en C, los catetos son AC = 6√2 cm y CG = 6 cm, y la hipotenusa es la diagonal del cubo, 6√3 cm. La altura desde C mide cateto por cateto entre hipotenusa:', ['6√2 · 6 ÷ 6√3 = 2√6 cm']),
+        p('O es el punto medio de AC: su distancia a AG es la mitad de esa altura.', ['2√6 ÷ 2 = ', dF('√6 cm')]),
         p('2√6 cm es la altura desde C, sin la mitad; 3√2 cm es OA, que no es perpendicular a AG; 3 cm y 6 cm son media arista y la arista.')],
       respuesta: ['d = ', dF('√6 cm'), ', unos 2,45 cm'] },
   ];
@@ -1614,7 +1615,7 @@
   ];
   const cuboDe = (q, o = {}) => fig(caja(Object.assign({ segs: [[q.r[0], q.r[1], NAR], [q.s[0], q.s[1], {}]], alt: `Un cubo ABCD-EFGH, con E encima de A, y resaltadas las rectas ${q.r} y ${q.s}.` }, o)));
   function resuelve5(s) {
-    const r = azar(s + 900), q = PARES5[[1, 5, 2][s % 3]], a = 2 * r.ent(2, 9), d = rz(a * q.d[0], q.d[1]);
+    const r = azar(s + 900), q = PARES5[[1, 5, 2][s % 3]], a = r.de([10, 14, 18, 22]), d = rz(a * q.d[0], q.d[1]);   // 4 y 6 son la predicción y un ejemplo; «Ahora tú» usa múltiplos de 4
     return {
       enunciado: `En un cubo ABCD-EFGH de ${a} cm de arista, con E encima de A, ¿qué distancia hay entre ${q.que}?`,
       datos: [D_CRUZ_D, D_PERP, D_DIAG],
@@ -1631,7 +1632,7 @@
     };
   }
   function casoDist5(r) {
-    const q = PARES5[r.de([1, 5])], a = 2 * r.ent(2, 12);
+    const q = PARES5[r.de([1, 5])], a = 4 * r.ent(2, 6);   // múltiplos de 4 desde 8: «Así se resuelve» usa otros
     return { pregunta: `En un cubo ABCD-EFGH de ${a} cm de arista, con E encima de A, ¿qué distancia hay entre ${q.que}?`,
       datos: [D_CRUZ_D, D_PERP, D_DIAG], dibujo: cuboDe(q),
       opciones: ops(med(a / 2, 2, 'cm'), [
@@ -1643,7 +1644,8 @@
       solucion: { texto: `La perpendicular común va de ${q.r[0]} al centro de la base: media diagonal.`, ecuacion: junto([`${a}√2 ÷ 2 = `, dF(`${rz(a / 2, 2)} cm`)]) } };
   }
   function casoAng5(r) {
-    const t = r.de([0, 1, 2]), q = [{ r: 'AB', s: 'EG', ang: 45, par: 'AC', por: 'un lado y la diagonal de un cuadrado forman 45°' }, { r: 'AC', s: 'BG', ang: 60, par: 'AH', por: 'el triángulo ACH tiene por lados tres diagonales de caras: es equilátero' }, { r: 'AD', s: 'BF', ang: 90, par: 'AE', por: 'dos aristas de una cara cuadrada forman 90°' }][t], a = r.ent(3, 15);
+    // Pares distintos de los ejemplos (AB y EG, AC y BG, AB y CG): la paralela corta a la otra recta en «en».
+    const t = r.de([0, 1, 2]), q = [{ r: 'AD', s: 'FH', ang: 45, par: 'BD', en: 'D', por: 'un lado y la diagonal de un cuadrado forman 45°' }, { r: 'AC', s: 'DE', ang: 60, par: 'CF', en: 'C', por: 'el triángulo ACF tiene por lados tres diagonales de caras: es equilátero' }, { r: 'CH', s: 'AF', ang: 90, par: 'DG', en: 'el centro de la cara CDHG', por: 'las diagonales de un cuadrado forman 90°' }][t], a = r.ent(3, 15);
     return { pregunta: `En un cubo ABCD-EFGH de ${a} cm de arista, con E encima de A, ¿qué ángulo forman las rectas cruzadas ${q.r} y ${q.s}?`,
       datos: [D_CRUZ_A, D_DIAG, D_EQUI], dibujo: cuboDe(q),
       opciones: ops({ valor: q.ang, texto: `${q.ang}°` }, [
@@ -1652,7 +1654,7 @@
         dis('a60', { valor: 60, texto: '60°' }, 'GE-ESP9', '60° sale cuando las dos rectas, puestas a cortarse, son lados de un triángulo equilátero. Aquí, al trasladar una, no se forma ese triángulo.'),
         dis('a0', { valor: 30, texto: '30°' }, 'GE-ESP2', 'Ese ángulo sale de medir el dibujo, que en perspectiva deforma los ángulos. Hay que trasladar una recta y razonar con la figura real.'),
       ]),
-      solucion: { texto: `${q.par} es paralela a ${q.s} y corta a ${q.r} en A; ${q.por}.`, ecuacion: junto([dH('φ'), ' = ', dF(`${q.ang}°`)]) } };
+      solucion: { texto: `${q.par} es paralela a ${q.s} y corta a ${q.r} en ${q.en}; ${q.por}.`, ecuacion: junto([dH('φ'), ' = ', dF(`${q.ang}°`)]) } };
   }
   function casoCables5(r) {
     const h1 = r.ent(4, 9), dh = r.ent(2, 8), ang = r.de([30, 40, 50, 60, 70]);
@@ -1706,12 +1708,12 @@
         { id: 'cero', texto: '0 cm: si se prolongan, se cortan', error: 'GE-ESP9', siFuera: 'En un plano, dos rectas que no son paralelas se cortan. En el espacio no: AE sube desde A, y BD se queda en la base sin pasar por A.' },
       ],
       dibujo: fig(caja({ segs: [['A', 'E', NAR], ['B', 'D', {}]], alt: 'Un cubo ABCD-EFGH con la arista AE y la diagonal BD de la base resaltadas.' })),
-      revelar: fig(caja({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'O', Object.assign({ texto: '2√2 cm' }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: -90 }], alt: 'El segmento AO, de A al centro O de la base, mide 2√2 cm y es perpendicular a AE y a BD.' })),
+      revelar: fig(caja({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'O', Object.assign({ texto: '2√2 cm' }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: 60 }], alt: 'El segmento AO, de A al centro O de la base, mide 2√2 cm y es perpendicular a AE y a BD.' })),
       coincide: 'Coincide: la perpendicular común va de A al centro de la base y mide 2√2 cm.',
       noCoincide: 'Revisemos: AE es perpendicular a la base, así que forma 90° con AO. Y AO, media diagonal, forma 90° con BD. AO mide la mitad de 4√2 cm.',
     },
     mira: {
-      datos: caja({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'C', { grosor: 'contorno', discontinua: true, desde: 1 }], ['A', 'O', Object.assign({ texto: '2√2 cm', desde: 2 }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: -90, desde: 1 }],
+      datos: caja({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'C', { grosor: 'contorno', discontinua: true, desde: 1 }], ['A', 'O', Object.assign({ texto: '2√2 cm', desde: 2 }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: 60, desde: 1 }],
         alt: 'El cubo con AE y BD; la diagonal AC corta a BD en O; AO es perpendicular a AE y a BD.' }),
       voz: 'Perpendicular a una y a la otra.',
       pasos: [
@@ -1778,20 +1780,20 @@
       enunciado: 'Dos caras de un triedro miden 70° y 110°. ¿Entre qué valores está la tercera cara?',
       datos: D_TRI,
       solucion: [p('Para que 110° sea menor que la suma de las otras dos, la tercera pasa de:', ['110° − 70° = 40°']),
-        p('La tercera es menor que 70° + 110° = 180°, y además las tres suman menos de 360°: también 360° − 180° = 180°.'),
+        p('Por arriba hay dos topes: la suma de las otras dos caras y lo que les falta para 360°. Aquí dan lo mismo:', ['70° + 110° = 180°', Y, '360° − 180° = 180°']),
         p('Queda entre los dos límites:', [dF('40° < x < 180°')])],
       respuesta: [dF('Entre 40° y 180°'), ', sin tocarlos'] },
     { nivel: 2, titulo: 'El límite es la suma',
       enunciado: 'Dos caras de un triedro miden 140° y 130°. ¿Entre qué valores está la tercera cara?',
       datos: D_TRI,
       solucion: [p('Por abajo, la tercera pasa de la diferencia:', ['140° − 130° = 10°']),
-        p('Por arriba hay dos topes, 140° + 130° = 270° y lo que falta para 360°. Manda el menor:', ['360° − 270° = 90°']),
+        p('Por arriba hay dos topes: la suma de las otras dos caras y lo que les falta para 360°. Manda el menor:', ['140° + 130° = 270°', Y, '360° − 270° = 90°']),
         p('Queda:', [dF('10° < x < 90°')])],
       respuesta: [dF('Entre 10° y 90°'), ', sin tocarlos'] },
     { nivel: 2, titulo: 'La mayor cara entera',
       enunciado: 'Dos caras de un triedro miden 100° cada una. Si la tercera mide un número entero de grados, ¿cuál es su mayor valor?',
       datos: D_TRI,
-      solucion: [p('La tercera es menor que 100° + 100° = 200° y menor que 360° − 200° = 160°. Manda 160°.'),
+      solucion: [p('La tercera es menor que la suma de las otras dos y menor que lo que les falta para 360°. Manda el menor de los dos topes:', ['100° + 100° = 200°', Y, '360° − 200° = 160°']),
         p('El mayor entero menor que 160:', [dF('159°')])],
       respuesta: ['Su mayor valor es ', dF('159°')] },
     { nivel: 2, titulo: 'Caras iguales, valor entero',
@@ -1812,40 +1814,40 @@
       enunciado: 'Dos caras de un triedro miden 150° y 130°. ¿Cuántos valores enteros, en grados, puede tomar la tercera cara?',
       alternativas: ['59', '60', '61', '79', '259'],
       datos: D_TRI,
-      solucion: [p('La tercera pasa de 150° − 130° = 20° y no llega a 360° − 280° = 80°:', ['20° < x < 80°']),
-        p('Los enteros van de 21 a 79:', ['79 − 21 + 1 = ', dF('59')]),
+      solucion: [p('La tercera pasa de la diferencia de las otras dos y no llega a lo que les falta para 360°:', ['150° − 130° = 20°', Y, '360° − 280° = 80°']),
+        p('Entre 20° y 80°, sin los extremos, los enteros van de 21 a 79:', ['79 − 21 + 1 = ', dF('59')]),
         p('60 y 61 cuentan uno o los dos extremos, que no valen; 79 cuenta desde 1; 259 usa como tope 150° + 130°.')],
       respuesta: ['Puede tomar ', dF('59'), ' valores'] },
     { nivel: 3, titulo: 'Caras x, 2x y 3x',
       enunciado: 'Las caras de un supuesto triedro miden x, 2x y 3x. ¿Qué se puede afirmar?',
-      alternativas: ['x es menor que 60°', 'No existe ese triedro', 'x es menor que 120°', 'x mide 60°', 'x es menor que 90°'],
+      alternativas: ['x es menor que 60°', 'No existe ese triedro', 'x es menor que 120°', 'x mide 60°', 'Existe para cualquier x'],
       datos: D_TRI,
       solucion: [p('La cara mayor tendría que ser menor que la suma de las otras dos:', ['3x < x + 2x', FL, '3x < 3x']),
         p('Eso nunca se cumple: las dos caras chicas quedan pegadas sobre la grande, sin formar rincón. ', [dF('No existe')], '.'),
-        p('«Menor que 60°» mira solo la suma, 6x < 360°; las otras tres tampoco revisan la cara mayor.')],
+        p('«Menor que 60°» mira solo la suma de las tres caras; «menor que 120°» pide solo que la cara mayor no llegue a 360°; «mide 60°» toma la suma igual a 360°; «para cualquier x» acepta que la cara mayor iguale a las otras dos juntas.')],
       respuesta: [dF('No existe'), ' ese triedro'] },
     { nivel: 3, titulo: 'Caras 2x, 3x y 4x',
       enunciado: 'Las caras de un triedro miden 2x, 3x y 4x, con x un número entero de grados. ¿Cuál es el mayor valor de la cara mayor?',
       alternativas: ['160°', '176°', '156°', '39°', '117°'],
       datos: D_TRI,
-      solucion: [p('La cara mayor, 4x, es menor que 2x + 3x = 5x para cualquier x positivo. La suma pide:', ['9x < 360°', FL, 'x < 40°']),
-        p('El mayor entero es x = 39°, y la cara mayor:', ['4 · 39° = ', dF('156°')]),
-        p('160° usa x = 40°, que da justo 360°; 176° usa x = 44°; 39° es x y no la cara; 117° es la cara de 3x.')],
+      solucion: [p('La cara mayor, 4x, es menor que la suma de las otras dos, 5x, para cualquier x positivo. La suma de las tres pide:', ['9x < 360°', FL, 'x < 40°']),
+        p('El mayor entero que cumple es 39°, y la cara mayor:', ['4 · 39° = ', dF('156°')]),
+        p('160° usa x = 40°, que da justo 360°; 176° pide solo que la cara mayor sea menor que 180°, con x = 44°; 39° es x y no la cara; 117° es la cara de 3x.')],
       respuesta: ['La cara mayor mide ', dF('156°')] },
     { nivel: 3, titulo: 'Dos caras iguales',
       enunciado: 'Un triedro tiene dos caras de 75° cada una. ¿Cuántos valores enteros, en grados, puede tomar la tercera cara?',
       alternativas: ['150', '209', '148', '149', '151'],
       datos: D_TRI,
-      solucion: [p('Por abajo, la diferencia de las dos caras iguales es 0°: basta que la tercera sea positiva. Por arriba, 75° + 75° = 150° manda sobre 360° − 150° = 210°.', ['0° < x < 150°']),
-        p('Los enteros van de 1 a 149:', [dF('149')]),
-        p('150 cuenta el extremo; 209 usa 360° − 150° como tope; 148 y 151 se corren en el conteo.')],
+      solucion: [p('Por abajo, la diferencia de las dos caras iguales es 0°: basta que la tercera sea positiva. Por arriba, la suma de las dos caras manda sobre lo que les falta para 360°:', ['75° + 75° = 150°', Y, '360° − 150° = 210°']),
+        p('Entre 0° y 150°, sin los extremos, los enteros van de 1 a 149:', [dF('149')]),
+        p('150 cuenta el extremo; 209 usa 360° − 150° como tope; 151 cuenta el 0 y el 150; 148 quita dos extremos a la lista del 1 al 150, aunque el 1 sí vale.')],
       respuesta: ['Puede tomar ', dF('149'), ' valores'] },
     { nivel: 3, titulo: 'La menor cara entera',
       enunciado: 'Las caras de un triedro miden 3x, 4x y 110°, con x un número entero de grados. ¿Cuál es el mayor valor de x?',
       alternativas: ['36°', '110°', '16°', '15°', '35°'],
       datos: D_TRI,
-      solucion: [p('La suma pide:', ['7x + 110° < 360°', FL, 'x < 35,7°']),
-        p('Con x = 35°, las caras son 105°, 140° y 110°. La mayor, 140°, es menor que 105° + 110° = 215°: cumple. El mayor valor es ', [dF('35°')]),
+      solucion: [p('La suma pide:', ['7x + 110° < 360°', FL, 'x < 250 ÷ 7 ≈ 35,7°']),
+        p('Con x = 35°, las caras son 105°, 140° y 110°. La mayor, 140°, es menor que las otras dos juntas: cumple.', ['140° < 105° + 110°', FL, 'x = ', dF('35°')]),
         p('36° da 362°, más de 360°; 110° repite un dato; 16° y 15° salen de la otra condición, que da el menor valor de x.')],
       respuesta: ['x = ', dF('35°')] },
   ];
@@ -1870,10 +1872,12 @@
     fuente: 'Balón Telstar (Adidas, Mundial de 1970): icosaedro truncado de 20 hexágonos y 12 pentágonos.',
   };
   const rangoDe = (a, b) => [Math.abs(a - b), Math.min(a + b, 360 - a - b)];
+  // Pares que ya usan la predicción, la misión y los ejemplos: «Así se resuelve» y «Ahora tú» no los repiten.
+  const VISTOS6 = new Set([[150, 130], [140, 130], [110, 70], [120, 100]].flatMap(([x, y]) => [`${x}-${y}`, `${y}-${x}`]));
   function resuelve6(s) {
     const r = azar(s + 900);
     let a, b, lo, hi;
-    do { a = 10 * r.ent(5, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || hi - lo < 20);
+    do { a = 10 * r.ent(5, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || VISTOS6.has(`${a}-${b}`) || hi - lo < 20);
     const n = hi - lo - 1, porSuma = 360 - a - b < a + b;
     return {
       enunciado: `Dos caras de un triedro miden ${a}° y ${b}°. La tercera mide un número entero de grados. ¿Cuántos valores puede tomar?`,
@@ -1883,7 +1887,7 @@
         { tipo: 'pide', texto: 'Piden cuántos valores enteros puede tener la tercera cara, en grados.' },
         { tipo: 'datos', texto: `Dos caras miden ${a}° y ${b}°. La tercera, x, es un número entero de grados.` },
         { tipo: 'regla', texto: 'En un triedro, cada cara es menor que la suma de las otras dos, y las tres suman menos de 360°. De ahí salen un límite por abajo y uno por arriba.', ecuacion: junto(['cara mayor < suma de las otras dos', Y, 'suma de las tres < 360°']) },
-        { tipo: 'cuentas', texto: `Por abajo, x pasa de la diferencia, ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${lo}°. Por arriba hay dos topes, ${a + b}° y 360° − ${a + b}° = ${360 - a - b}°: manda el menor.`, ecuacion: junto([`${lo}° < x < ${hi}°`, FL, `${hi - 1} − ${lo + 1} + 1 = `, dF(`${n}`)]) },
+        { tipo: 'cuentas', texto: `Por abajo, x pasa de la diferencia: ${Math.max(a, b)}° menos ${Math.min(a, b)}° da ${lo}°. Por arriba hay dos topes, la suma, ${a + b}°, y lo que le falta para 360°, ${360 - a - b}°: manda el menor. Los enteros entre los dos límites se cuentan así:`, ecuacion: junto([`${lo}° < x < ${hi}°`, FL, `${hi - 1} − ${lo + 1} + 1 = `, dF(`${n}`)]) },
         { tipo: 'sentido', texto: `Los extremos no valen: con ${lo}° las dos caras menores quedan pegadas sobre la mayor, y con ${hi}° ${porSuma ? 'las tres suman 360° y quedan planas' : 'la tercera iguala a las otras dos juntas'}.` },
       ],
       respuesta: ['Puede tomar ', dF(`${n}`), ' valores'],
@@ -1892,7 +1896,7 @@
   const grados = x => ({ valor: x, texto: `${x}°` });
   function casoRango6(r) {
     let a, b, lo, hi;
-    do { a = 10 * r.ent(6, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || hi - lo < 30 || a + b === 180);
+    do { a = 10 * r.ent(6, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || VISTOS6.has(`${a}-${b}`) || hi - lo < 30 || a + b === 180);
     const mayor = r() < 0.5, ok = mayor ? hi - 1 : lo + 1, porSuma = 360 - a - b < a + b;
     return { pregunta: `Dos caras de un triedro miden ${a}° y ${b}°. La tercera mide un número entero de grados. ¿Cuál es su ${mayor ? 'mayor' : 'menor'} valor?`,
       datos: D_TRI,
@@ -1902,7 +1906,7 @@
         dis('otro2', grados(porSuma ? a + b : 360 - a - b), 'GE-ESP11', `Hay dos topes, ${a + b}° y ${360 - a - b}°: manda el menor, y además la cara tiene que quedar por debajo de él.`),
         dis('lo', grados(lo + 1), 'GE-ESP12', `${lo + 1}° es el menor valor posible. Preguntan por el mayor.`),
       ] : [
-        dis('tope', grados(lo), 'GE-ESP12', `Restar ${Math.max(a, b)}° − ${Math.min(a, b)}° = ${lo}° está bien, pero la tercera tiene que pasar de ese valor: con ${lo}° justos el rincón queda aplastado.`),
+        dis('tope', grados(lo), 'GE-ESP12', `Hallar la diferencia, ${lo}°, está bien, pero la tercera tiene que pasar de ese valor: con ${lo}° justos el rincón queda aplastado.`),
         dis('uno', grados(1), 'GE-ESP12', `Con 1°, la cara de ${Math.max(a, b)}° sería mayor que las otras dos juntas, ${Math.min(a, b) + 1}°: no cierra.`),
         dis('hi', grados(hi - 1), 'GE-ESP12', `${hi - 1}° es el mayor valor posible. Preguntan por el menor.`),
         dis('menos', grados(Math.max(1, lo - 1)), 'GE-ESP12', `Con ese valor, la cara de ${Math.max(a, b)}° sería mayor que las otras dos juntas: la tercera tiene que pasar de ${lo}°.`),
@@ -1911,7 +1915,7 @@
   }
   function casoCuenta6(r) {
     let a, b, lo, hi;
-    do { a = 10 * r.ent(6, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || hi - lo < 30 || a + b === 180);
+    do { a = 10 * r.ent(6, 15); b = 10 * r.ent(4, 14); [lo, hi] = rangoDe(a, b); } while (a === b || VISTOS6.has(`${a}-${b}`) || hi - lo < 30 || a + b === 180);
     const n = hi - lo - 1, otro = (360 - a - b < a + b ? a + b : 360 - a - b) - lo - 1;
     return { pregunta: `Dos caras de un triedro miden ${a}° y ${b}°. ¿Cuántos valores enteros, en grados, puede tomar la tercera cara?`,
       datos: D_TRI,
@@ -1924,18 +1928,18 @@
       solucion: { texto: `La tercera cara cumple ${lo}° < x < ${hi}°: los enteros van de ${lo + 1} a ${hi - 1}.`, ecuacion: junto([`${hi - 1} − ${lo + 1} + 1 = `, dF(`${n}`)]) } };
   }
   function casoMult6(r) {
-    const [p1, p2, p3] = r.de([[2, 3, 4], [3, 4, 5], [2, 2, 3], [3, 5, 7], [4, 5, 6], [1, 1, 1], [2, 3, 3]]), S = p1 + p2 + p3, xm = Math.ceil(360 / S) - 1, ok = p3 * xm;
+    const [p1, p2, p3] = r.de([[3, 4, 5], [2, 2, 3], [3, 5, 7], [4, 5, 6], [1, 1, 1], [2, 3, 3], [1, 2, 2]]), S = p1 + p2 + p3, xm = Math.ceil(360 / S) - 1, ok = p3 * xm;
     const nombre = k => (k === 1 ? 'x' : `${k}x`);
     return { pregunta: `Las caras de un triedro miden ${nombre(p1)}, ${nombre(p2)} y ${nombre(p3)}, con x un número entero de grados. ¿Cuál es el mayor valor de la cara de ${nombre(p3)}?`,
       datos: D_TRI,
       opciones: ops(grados(ok), [
         dis('x', grados(xm), 'GE-ESP12', `${xm}° es el mayor valor de x. Preguntan por la cara de ${nombre(p3)}, que mide ${p3} veces eso.`),
-        dis('justo', grados(p3 * Math.ceil(360 / S)), 'GE-ESP11', `Con x = ${Math.ceil(360 / S)}°, las tres caras suman ${S * Math.ceil(360 / S)}°: no menos de 360°, como hace falta.`),
-        dis('menos', grados(p3 * (xm - 1)), 'GE-ESP12', `Con x = ${xm - 1}° el triedro existe, pero x todavía puede valer ${xm}°: las caras sumarían ${S * xm}°, menos de 360°.`),
-        dis('p2', grados(p2 * xm), 'GE-ESP12', `${p2 * xm}° es la cara de ${nombre(p2)} con x = ${xm}°. Preguntan por la de ${nombre(p3)}.`),
+        dis('justo', grados(p3 * Math.ceil(360 / S)), 'GE-ESP11', `Con x de ${Math.ceil(360 / S)}°, las tres caras suman ${S * Math.ceil(360 / S)}°, y tienen que sumar menos de 360°.`),
+        dis('menos', grados(p3 * (xm - 1)), 'GE-ESP12', `Con x de ${xm - 1}° el triedro existe, pero x todavía puede valer ${xm}°: las caras sumarían ${S * xm}°, menos de 360°.`),
+        dis('p2', grados(p2 * xm), 'GE-ESP12', `${p2 * xm}° es la cara de ${nombre(p2)} con x de ${xm}°. Preguntan por la de ${nombre(p3)}.`),
         dis('180', grados(179), 'GE-ESP11', 'Que una cara sea menor que 180° no basta: las tres juntas tienen que sumar menos de 360°.'),
       ]),
-      solucion: { texto: `La suma pide ${S}x < 360°: el mayor entero es x = ${xm}°.`, ecuacion: junto([`${p3} · ${xm}° = `, dF(`${ok}°`)]) } };
+      solucion: { texto: `La suma de las tres caras, ${S}x, tiene que ser menor que 360°: el mayor entero que cumple es ${xm}°.`, ecuacion: junto([`${p3} · ${xm}° = `, dF(`${ok}°`)]) } };
   }
   const ideaTri = {
     id: 'triedro',
@@ -1971,14 +1975,14 @@
       voz: 'Otras dos caras. Prueba cada opción.',
       opciones: [
         { id: 'c', texto: '70°', correcta: true },
-        { id: 'plano', texto: '80°', error: 'GE-ESP11', siFuera: 'Sumar las tres está bien: 150° + 130° + 80° = 360°. Pero con una vuelta completa las caras quedan planas sobre la mesa: para cerrar en punta tiene que faltar algo.' },
-        { id: 'aplastado', texto: '20°', error: 'GE-ESP12', siFuera: 'La suma total alcanza, pero 130° + 20° = 150°: las dos caras menores juntas miden lo mismo que la mayor y quedan pegadas sobre ella, sin levantar punta.' },
-        { id: 'pasa', texto: '100°', error: 'GE-ESP11', siFuera: 'Cada cara es menor que las otras dos juntas, pero 150° + 130° + 100° = 380°. Sobra cartulina: no caben alrededor de un punto.' },
+        { id: 'plano', texto: '80°', error: 'GE-ESP11', siFuera: 'Sumar las tres está bien: dan 360° justos. Pero con una vuelta completa las caras quedan planas sobre la mesa: para cerrar en punta tiene que faltar algo.' },
+        { id: 'aplastado', texto: '20°', error: 'GE-ESP12', siFuera: 'La suma total alcanza, pero 130° y 20° juntas dan 150°: las dos caras menores juntas miden lo mismo que la mayor y quedan pegadas sobre ella, sin levantar punta.' },
+        { id: 'pasa', texto: '100°', error: 'GE-ESP11', siFuera: 'Cada cara es menor que las otras dos juntas, pero las tres suman 380°. Sobra cartulina: no caben alrededor de un punto.' },
       ],
-      dibujo: fig(triDes(150, 130, 50, { ts: ['150°', '130°', '?'], alt: 'Dos caras de 150° y 130° abiertas sobre la mesa y una tercera, que lleva «?».' })),
+      dibujo: fig(triDes(150, 130, 45, { ts: ['150°', '130°', '?'], alt: 'Dos caras de 150° y 130° abiertas sobre la mesa y una tercera, que lleva «?».' })),
       revelar: fig(triDes(150, 130, 70, { alt: 'Caras de 150°, 130° y 70°: suman 350° y cierran en punta.' })),
       coincide: 'Coincide: con 70°, las caras suman 350° y la mayor es menor que las otras dos juntas.',
-      noCoincide: 'Revisemos: la tercera tiene que pasar de 150° − 130° = 20° y quedar por debajo de 360° − 280° = 80°. De las cuatro, solo 70° está entre 20° y 80°.',
+      noCoincide: 'Revisemos: la tercera tiene que pasar de la diferencia, 20°, y quedar por debajo de lo que les falta a 150° y 130° para 360°, 80°. De las cuatro, solo 70° está entre 20° y 80°.',
     },
     mira: {
       datos: triDes(150, 130, 70, { alt: 'Caras de 150°, 130° y 70° alrededor del vértice O: suman 350°.' }),
@@ -2008,24 +2012,29 @@
   // ---------- Laboratorio: juego libre, sin preguntas ----------
   // Mesa 1, más rica que la idea 2: también cambia el largo de AB, y el ángulo llega a 0° (AB echado: la sombra es el
   // segmento entero) y a 90° (AB de pie: la sombra es un punto). Se arrastra B en su plano vertical: ángulo y largo.
-  const ESC = 0.9;
+  const ESC = 1.1;
+  // Las mesas cambian mucho de tamaño: si una medida no encuentra sitio libre, se quita del dibujo (la lectura la da).
+  const sinApretar = (arma, quitables) => { let F = arma({}); for (let k = 1; F.apretado && k <= quitables.length; k++) F = arma(Object.fromEntries(quitables.slice(0, k).map(q => [q, q === 'ang' ? null : '']))); return F; };
+  // «= 2,5» si el valor es exacto con dos decimales; «≈ 3,46» si se redondeó (lección 1 de la etapa 5).
+  const igual = x => `${casi(Math.round(x * 100) / 100, x, 1e-7) ? '=' : '≈'} ${f(x)}`;
+  const unos = x => `${casi(Math.round(x * 100) / 100, x, 1e-7) ? '' : 'unos '}${f(x)}`;
   // Motor de la mesa: la sombra AB′ y la altura BB′ del segmento AB a θ grados del plano (triángulo rectángulo ABB′).
   const largoSombra = v => v.ab * Math.cos(U.rad(v.th)), alturaB = v => v.ab * Math.sin(U.rad(v.th));
-  const sombra = v => proy(v.th, { fija: true, giro: v.giro, L: ESC * v.ab, AB: f(v.ab), ABp: v.th < 90 ? f(largoSombra(v)) : '', BB: v.th > 0 ? f(alturaB(v)) : '',
-    alt: `Un segmento AB de ${f(v.ab)} m a ${v.th}° del plano: su sombra AB′ mide ${f(largoSombra(v))} m y la altura BB′, ${f(alturaB(v))} m.` });
+  const sombra = v => sinApretar(q => proy(v.th, Object.assign({ fija: true, giro: v.giro, L: ESC * v.ab, AB: '', ABp: v.th < 90 ? f(largoSombra(v)) : '', BB: v.th > 0 ? f(alturaB(v)) : '',
+    alt: `Un segmento AB de ${f(v.ab)} m a ${v.th}° del plano: su sombra AB′ mide ${unos(largoSombra(v))} m y la altura BB′, ${unos(alturaB(v))} m.` }, q)), ['ABp', 'BB', 'ang']);
   const mesaSombra = {
     id: 'sombra-libre', titulo: 'Sombra de cualquier segmento', pieza: GF,
     consigna: 'Arrastra B: cambia el ángulo y el largo de AB. Prueba 0° y 90°. Gira la cámara y compara la sombra.',
     controles: [
-      { id: 'th', etiqueta: 'ángulo real', min: 0, max: 90, paso: 5, inicio: 30, unidad: '°', decimales: 0, color: 'c-h' },
-      { id: 'ab', etiqueta: 'AB', min: 1, max: 4, paso: 0.5, inicio: 4, unidad: 'm', decimales: 1, color: 'c-o' },
+      { id: 'th', etiqueta: 'ángulo real', min: 0, max: 90, paso: 15, inicio: 30, unidad: '°', decimales: 0, color: 'c-h' },
+      { id: 'ab', etiqueta: 'AB', min: 2, max: 4, paso: 0.5, inicio: 4, unidad: 'm', decimales: 1, color: 'c-o' },
       { id: 'giro', etiqueta: 'cámara', min: -60, max: 60, paso: 10, inicio: -30, unidad: '°', decimales: 0 },
     ],
     dibujo: v => ({ datos: sombra(v), estado: {} }),
     arrastres: [{ id: 'punta-b', etiqueta: 'punta B del segmento', color: 'c-o',
       donde: v => enPantalla(sombra(v), puntaB(v.th, ESC * v.ab)),
       mover: (q, v) => { const [u, w] = enPlano(sombra(v), A2, DIR, [0, 1, 0], q); return { th: U.grados(Math.atan2(w, u)), ab: Math.hypot(u, w) / ESC }; } }],
-    lectura: v => [junto(`θ = ${v.th}°`), SEP, junto(`AB = ${f(v.ab)} m`), SEP, junto(`AB′ = ${f(largoSombra(v))} m`), SEP, junto(`BB′ = ${f(alturaB(v))} m`)],
+    lectura: v => [junto(`θ = ${v.th}°`), SEP, junto(`AB = ${f(v.ab)} m`), SEP, junto(`AB′ ${igual(largoSombra(v))} m`), SEP, junto(`BB′ ${igual(alturaB(v))} m`)],
     invitaciones: [
       { texto: 'Haz que la sombra AB′ mida justo la mitad de AB.',
         logrado: v => casi(largoSombra(v), v.ab / 2),
@@ -2050,13 +2059,13 @@
   // medio en medio. Se arrastran P y A.
   // Motor de la mesa: PB = √(PA² + AB²), por las tres perpendiculares.
   const largoPB = v => Math.hypot(v.h, v.d);
-  const tresLibre = v => tres(v.h, v.d, { PA: f(v.h), AB: v.d > 0 ? f(v.d) : '', PB: f(largoPB(v)), B: v.d > 0 ? undefined : false,
-    alt: `PA de ${f(v.h)} m, perpendicular al plano, y A a ${f(v.d)} m de la recta ℓ: PB mide ${f(largoPB(v))} m y es perpendicular a ℓ.` });
+  const tresLibre = v => sinApretar(q => tres(v.h, v.d, Object.assign({ PA: v.h >= 1.5 ? f(v.h) : '', AB: v.d >= 1.5 ? f(v.d) : '', PB: f(largoPB(v)), B: v.d > 0 ? undefined : false,
+    alt: `PA de ${f(v.h)} m, perpendicular al plano, y A a ${f(v.d)} m de la recta ℓ: PB mide ${unos(largoPB(v))} m y es perpendicular a ℓ.` }, q)), ['PB', 'PA', 'AB']);
   const mesaTres = {
     id: 'tres-perpendiculares-libre', titulo: 'Tres perpendiculares sin límites', pieza: GF,
     consigna: 'Arrastra P y A. Lleva A hasta la recta ℓ: ¿qué pasa con PB? Compara PB con PA y AB.',
     controles: [
-      { id: 'h', etiqueta: 'PA', min: 0.5, max: 4, paso: 0.5, inicio: 3, unidad: 'm', decimales: 1, color: 'c-i' },
+      { id: 'h', etiqueta: 'PA', min: 1, max: 4, paso: 0.5, inicio: 3, unidad: 'm', decimales: 1, color: 'c-i' },
       { id: 'd', etiqueta: 'AB', min: 0, max: 4, paso: 0.5, inicio: 2, unidad: 'm', decimales: 1 },
     ],
     dibujo: v => ({ datos: tresLibre(v), estado: {} }),
@@ -2068,7 +2077,7 @@
         donde: v => enPantalla(tresLibre(v), [XL - v.d * E3, 0, Z3]),
         mover: (q, v) => ({ d: G.sobreRecta(tresLibre(v), [XL, 0, Z3], [XL - E3, 0, Z3], q) }) },
     ],
-    lectura: v => [junto(`PA = ${f(v.h)} m`), SEP, junto(`AB = ${f(v.d)} m`), SEP, junto(`PB = ${f(largoPB(v))} m`)],
+    lectura: v => [junto(`PA = ${f(v.h)} m`), SEP, junto(`AB = ${f(v.d)} m`), SEP, junto(`PB ${igual(largoPB(v))} m`)],
     invitaciones: [
       { texto: 'Haz que la distancia PB de P a la recta ℓ mida justo 5 m.',
         logrado: v => casi(largoPB(v), 5),
@@ -2090,20 +2099,20 @@
   const RD = 0.65, VD = { x: [-3.6, 3.9], y: [-1.9, 3.1] };
   // Motor de la mesa: PH es la distancia a la otra cara; OH dice dónde cae H (negativo: fuera de la cara).
   const largoPH = v => v.d * Math.sin(U.rad(v.al)), pieH = v => v.d * Math.cos(U.rad(v.al));
-  const diedroLibre = v => diedro(v.al, { r: RD * v.d, vista: VD, OP: f(v.d), PH: f(largoPH(v)),
-    alt: `Un diedro de ${v.al}°: P, a ${f(v.d)} m de la arista, está a ${f(largoPH(v))} m de la otra cara${v.al > 90 ? '; H cae en la prolongación de esa cara' : ''}.` });
+  const diedroLibre = v => sinApretar(q => diedro(v.al, Object.assign({ r: RD * v.d, vista: VD, OP: '', PH: f(largoPH(v)),
+    alt: `Un diedro de ${v.al}°: P, a ${f(v.d)} m de la arista, está a ${unos(largoPH(v))} m de la otra cara${v.al > 90 ? '; H cae en la prolongación de esa cara' : ''}.` }, q)), ['PH', 'ang']);
   const mesaDiedro = {
     id: 'diedro-abierto', titulo: 'Diedro hasta obtuso', pieza: GF,
     consigna: 'Arrastra P: abre la cara más allá de 90° y aleja P de la arista. Mira dónde cae H.',
     controles: [
-      { id: 'al', etiqueta: 'diedro', min: 15, max: 165, paso: 15, inicio: 120, unidad: '°', decimales: 0, color: 'c-h' },
-      { id: 'd', etiqueta: 'OP', min: 1, max: 4, paso: 0.5, inicio: 4, unidad: 'm', decimales: 1, color: 'c-o' },
+      { id: 'al', etiqueta: 'diedro', min: 30, max: 150, paso: 15, inicio: 120, unidad: '°', decimales: 0, color: 'c-h' },
+      { id: 'd', etiqueta: 'OP', min: 2, max: 4, paso: 0.5, inicio: 4, unidad: 'm', decimales: 1, color: 'c-o' },
     ],
     dibujo: v => ({ datos: diedroLibre(v), estado: {} }),
     arrastres: [{ id: 'punto-p', etiqueta: 'punto P de la cara que gira', color: 'c-o',
       donde: v => enPantalla(diedroLibre(v), sum([0, 0, 0.6], por([Math.cos(U.rad(v.al)), Math.sin(U.rad(v.al)), 0], RD * v.d))),
       mover: (q, v) => { const [u, w] = enPlano(diedroLibre(v), [0, 0, 0.6], [1, 0, 0], [0, 1, 0], q); return { al: U.grados(Math.atan2(w, u)), d: Math.hypot(u, w) / RD }; } }],
-    lectura: v => [junto(`α = ${v.al}°`), SEP, junto(`OP = ${f(v.d)} m`), SEP, junto(`PH = ${f(largoPH(v))} m${v.al > 90 ? ', H fuera' : ''}`)],
+    lectura: v => [junto(`α = ${v.al}°`), SEP, junto(`OP = ${f(v.d)} m`), SEP, junto(`PH ${igual(largoPH(v))} m${v.al > 90 ? ', H fuera' : ''}`)],
     invitaciones: [
       { texto: 'Haz que P quede justo a 2 m de la otra cara.',
         logrado: v => casi(largoPH(v), 2),
@@ -2138,8 +2147,8 @@
     ],
     dibujo: v => ({ datos: v.modo === 'diedro' ? { modo: 'diedro', phi: v.phi, p: v.p } : { modo: 'varilla', a: v.a, L: v.L }, estado: {} }),
     lectura: v => (v.modo === 'diedro'
-      ? [{ v: 'c-h', t: `diedro ${f(v.phi, 0)}°` }, SEP, { v: 'c-i', t: `PH = ${f(die3(v).PH)}` }, SEP, die3(v).dentro ? 'H en la cara' : 'H fuera de la cara']
-      : [`sombra ${f(var3(v).sombra)}`, SEP, { v: 'c-i', t: `altura ${f(var3(v).altura)}` }, SEP, { v: 'c-h', t: `${f(v.a, 0)}°` }]),
+      ? [{ v: 'c-h', t: `diedro ${f(v.phi, 0)}°` }, SEP, { v: 'c-i', t: `PH ${igual(die3(v).PH)}` }, SEP, die3(v).dentro ? 'H en la cara' : 'H fuera de la cara']
+      : [`sombra ${igual(var3(v).sombra)}`, SEP, { v: 'c-i', t: `altura ${igual(var3(v).altura)}` }, SEP, { v: 'c-h', t: `${f(v.a, 0)}°` }]),
     invitaciones: [
       { texto: 'Haz que la sombra mida justo la mitad de la varilla.',
         logrado: v => v.modo === 'varilla' && Math.abs(var3(v).sombra - v.L / 2) < 1e-9,

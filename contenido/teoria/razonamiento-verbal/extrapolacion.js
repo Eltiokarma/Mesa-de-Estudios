@@ -717,7 +717,7 @@
     ]),
     Q(T('Alarma del congelador', ['cartel', 'Heladería de la plaza', 'la dueña', 'los ayudantes'], [
       'Si la puerta del congelador queda abierta, suena la alarma.', 'La alarma se oye desde la calle.',
-    ]), 'La alarma no ha sonado en la tarde.', 'La puerta no quedó abierta.',
+    ]), 'La alarma no ha sonado en la tarde.', 'La puerta siguió cerrada en la tarde.',
     'con la puerta abierta habría sonado la alarma. No sonó: la puerta no quedó abierta.', [
       ['nada', 'No se sabe si la puerta quedó abierta.', 'con la puerta abierta habría sonado la alarma.'],
       ['ext', 'Los helados de hoy no se vendieron.', 'el cartel no habla de ventas.'],
@@ -841,7 +841,7 @@
     ]),
     Q(T('Luz verde del horno', ['cartel', 'Panadería del barrio', 'el panadero', 'los ayudantes'], [
       'Si el horno llegó a su temperatura, se prende la luz verde.', 'Recién entonces entra el pan.',
-    ]), 'La luz verde sigue apagada.', 'El horno aún no está listo.',
+    ]), 'La luz verde sigue apagada.', 'Al horno todavía le falta calentar.',
     'a su temperatura, la luz estaría prendida. Sigue apagada: el horno no llegó.', [
       ['nada', 'No se sabe cómo está el horno.', 'a su temperatura, la luz estaría prendida, y sigue apagada.'],
       ['choca', 'El pan ya puede entrar al horno.', 'el pan entra recién con la luz verde.'],
@@ -1387,7 +1387,7 @@
     'el cartel no deja excepciones: un atajo ya abre camino a cien más.', [
       ['baja', 'Que salga, si son pocos metros.', 'para los guías, un atajo ya abre camino a cien más.'],
       ['tema', 'Que no use flash en las fotos.', 'el cartel habla de las pisadas, no de las fotos.'],
-      ['ext', 'Que pague una multa por la foto.', 'el cartel no habla de multas.'],
+      ['ext', 'Que pague una multa por salir a tomar la foto.', 'el cartel no habla de multas.'],
     ]),
     Q(T('Mochilas pesadas', ['folleto', 'Folleto de la posta', 'el médico de la posta', 'los padres'], [
       'Una mochila muy pesada cansa la espalda de un niño.', 'Lo que no se usa ese día puede quedarse en casa.', 'Revise la mochila cada noche.',

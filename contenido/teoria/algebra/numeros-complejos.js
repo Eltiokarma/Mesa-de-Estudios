@@ -83,6 +83,7 @@
   const Q = (p, q = 1) => { if (q < 0) { p = -p; q = -q; } const g = mcd(p, q) || 1; return { p: p / g, q: q / g }; };
   const aQ = x => (typeof x === 'object' ? x : Q(x));
   const fr = z => (z.q === 1 ? f(z.p) : `${z.p < 0 ? '−' : ''}${Math.abs(z.p)}/${z.q}`);
+  const ig = t => `${NB}=${NB}${String(t).replace(/ /g, NB)}`;   // « = valor» sin corte: el renglón no termina en «=» (ecuaciones-ancho)
   const SEP = '   ;   ';   // separa dos relaciones: la app pone cada una en su renglón
   const pn = v => (v < 0 ? `(${f(v)})` : f(v));       // un número entre paréntesis si es negativo: 3·(−2)
   const mono = (k, L) => (k === 1 ? L : k === -1 ? `−${L}` : `${f(k)}${L}`);   // 1x no se escribe: x
@@ -203,7 +204,7 @@
     giro: 'Multiplicar por i gira la flecha 90° en sentido antihorario',
     puro: 'Un imaginario puro tiene parte real 0 y parte imaginaria distinta de 0',
     conj: 'El conjugado de z = a + bi es z̄ = a − bi',
-    mod: 'El módulo de z = a + bi es |z| = √(a² + b²)',
+    mod: 'Módulo: |a + bi| = √(a² + b²)',
     zzc: 'z · z̄ = a² + b² = |z|²',
     div: 'Para dividir, se multiplican el numerador y el denominador por el conjugado del denominador',
     polar: 'Forma polar: z = r cis θ = r(cos θ + i sen θ), con r el módulo y θ el argumento',
@@ -236,7 +237,7 @@
     const mitad = [C[0], kz[1] - s * w[1]], soloReal = [C[0], z[1] + s * w[1]], todo = esc(k, sum(z, esc(s, w)));
     const hace = s > 0 ? 'se suma' : 'se resta';
     return {
-      pregunta: ['Si ', Z, ` = ${fz(z)} y `, Wt, ` = ${fz(w)}, ¿cuánto es ${k}`, Z, ` ${op} `, Wt, '?'],
+      pregunta: ['Si ', Z, `${ig(fz(z))} y `, Wt, `${ig(fz(w))}, ¿cuánto es ${k}`, Z, ` ${op} `, Wt, '?'],
       datos: [DD.suma, `${k}z multiplica por ${k} las dos partes de z`],
       opciones: distintas([
         { id: 'c', texto: fz(C), correcta: true },
@@ -263,7 +264,7 @@
     const z = [r.noCero(-5, 6), r.noCero(-5, 6)], w = [r.noCero(-6, 7), r.noCero(-6, 7)], k = r.ent(2, 3);
     const kz = esc(k, z), T = sum(kz, w), masW = sum(T, w);
     return {
-      pregunta: ['¿Qué complejo ', Z, ` cumple ${k}`, Z, ` + (${fz(w)}) = ${fz(T)}?`],
+      pregunta: ['¿Qué complejo ', Z, ` cumple ${k}`, Z, `${NB}+${NB}(${fz(w).replace(/ /g, NB)})${ig(fz(T))}?`],
       datos: [DD.suma, DD.igualdad],
       opciones: distintas([
         { id: 'c', texto: fz(z), correcta: true },
@@ -326,8 +327,8 @@
       opciones: distintas([
         { id: 'c', texto: f(val), correcta: true },
         { id: 'x', texto: f(x), error: 'TAL-PIDE-OTRA', siFuera: `Bien x = ${f(x)}. Pero piden ${pide}, y falta usar y = ${f(y)}.` },
-        { id: 'datos', texto: f(prod ? A * B : A + B), error: 'TAL-OPERA-DATOS', siFuera: prod ? `Multiplicaste los dos números de la derecha: ${f(A)}·${pn(B)} = ${f(A * B)}. Pero ${f(A)} es x + ${mono(p, 'y')}, no x: primero se hallan x e y.` : `Sumaste los dos números de la derecha: ${f(A)} + ${pn(B)} = ${f(A + B)}. Pero ${f(A)} es x + ${mono(p, 'y')}, no x: primero se hallan x e y.` },
-        { id: 'cruz', texto: fr(cruz), error: 'TAL-IGUALA-CRUZADO', siFuera: `Bien armar dos ecuaciones. Pero la parte real va con la real: x + ${mono(p, 'y')} se iguala a ${f(A)}, no a ${f(B)}.` },
+        { id: 'datos', texto: f(prod ? A * B : A + B), error: 'TAL-OPERA-DATOS', siFuera: `Bien leer los dos números de la derecha. Pero ${f(A)} es x + ${mono(p, 'y')}, no x: primero se hallan x e y. ${prod ? `Multiplicándolos sale ${f(A)}·${pn(B)} = ${f(A * B)}.` : `Sumándolos sale ${f(A)} + ${pn(B)} = ${f(A + B)}.`}` },
+        { id: 'cruz', texto: fr(cruz), error: 'TAL-IGUALA-CRUZADO', siFuera: `Bien armar dos ecuaciones. Pero la parte real va con la real: x + ${mono(p, 'y')} se iguala a ${f(A)}, no a ${f(B)}. Con las partes cruzadas sale ${pide} = ${fr(cruz)}.` },
       ]),
       _libre: true,
       solucion: { texto: 'Dos complejos iguales tienen la misma parte real y la misma parte imaginaria: salen dos ecuaciones con x e y.',
@@ -367,7 +368,7 @@
       solucion: [{ texto: 'Cada parte se resta con la suya. La parte imaginaria de 2 + i es 1.', ecuacion: ['6 − 2 = 4', SEP, '5 − 1 = 4'] }],
       respuesta: [MR('4 + 4i')] },
     { nivel: 1, titulo: 'Las partes, en otro orden',
-      enunciado: ['¿Cuál es la parte imaginaria de ', Z, ' = 5i − 2?'], datos: [DD.partes],
+      enunciado: ['¿Cuál es la parte imaginaria de ', Z, `${ig('5i − 2')}?`], datos: [DD.partes],
       solucion: [{ texto: 'El orden en que se escribe no cambia las partes: la imaginaria es el número que acompaña a i. Aquí z = −2 + 5i.', ecuacion: ['Im(z) = 5'] }],
       respuesta: ['Im(z) = ', MR('5')] },
     { nivel: 2, titulo: 'El doble de z, más w',
@@ -392,7 +393,7 @@
         { texto: 'La parte imaginaria quedó en 0: el resultado está sobre el eje real. Es un número real, y sigue siendo un complejo.' }],
       respuesta: [Z, ' + ', Wt, ' = ', MR('3'), ', un número real'] },
     { nivel: 2, titulo: 'Despejar un complejo',
-      enunciado: ['¿Qué complejo ', Z, ' cumple ', Z, ' + (2 − i) = 5 + 3i?'], datos: [DD.suma, DD.igualdad],
+      enunciado: ['¿Qué complejo ', Z, ' cumple ', Z, `${NB}+${NB}(2${NB}−${NB}i)${ig('5 + 3i')}?`], datos: [DD.suma, DD.igualdad],
       solucion: [{ texto: 'Se resta 2 − i a los dos lados, cada parte con la suya:', ecuacion: ['5 − 2 = 3', SEP, '3 − (−1) = 4'] },
         { texto: 'Se comprueba sumando: 3 + 2 da 5 y 4 + (−1) da 3.' }],
       respuesta: [Z, ' = ', MR('3 + 4i')] },
@@ -528,7 +529,7 @@
         { id: 'c', texto: '5', correcta: true },
         { id: 'i', texto: '5i', error: 'C19', siFuera: 'Bien restar 7 − 2 = 5. Pero ese 5 es la parte real: va sin i. La parte imaginaria quedó en 0, y un complejo no necesita llevar i.' },
         { id: 'signo', texto: '5 − 4i', error: 'TAL-SIGNO-IMAG', siFuera: 'Bien la parte real, 5. Pero en la imaginaria se resta −2, y restar un negativo es sumar: −2 − (−2) = 0, no −4.' },
-        { id: 'suma', texto: '9 − 4i', error: 'C17', siFuera: 'Bien operar parte con parte. Pero piden una resta, y tú sumaste: en la parte real es 7 − 2, no 7 + 2.' },
+        { id: 'suma', texto: '9 − 4i', error: 'C17', siFuera: 'Bien operar parte con parte. Pero piden una resta, y tú sumaste: en la parte real es 7 − 2, no 7 + 2 = 9.' },
       ],
       dibujo: PL({ ventana: [-1, -4, 8, 3], flechas: [fl([7, -2], 'o', 'z'), fl([2, -2], 'i', 'w')] }),
       revelar: PL({ ventana: [-1, -4, 8, 3], flechas: [fl([7, -2], 'o', 'z'), fl([2, -2], 'i', 'w'), fl([5, 0], 'f', 'z − w')] }),
@@ -596,16 +597,16 @@
       datos: [DD.producto],
       opciones: distintas([
         { id: 'c', texto: fz(C), correcta: true },
-        { id: 'mas', texto: fz(mas1), error: 'C04', siFuera: `Bien distribuir los cuatro productos. Pero i² vale −1, no 1: el último término es ${f(b * d)}·(−1) = ${f(-b * d)}, y la parte real queda ${f(a * c)}${mas(-b * d, f(Math.abs(b * d)))} = ${f(C[0])}.` },
-        { id: 'partes', texto: fz(partes), error: 'TAL-PARTE-PARTE', siFuera: 'Bien multiplicar real con real. Pero un producto no va parte con parte, como la suma: se distribuye, y cada término de un factor multiplica a los dos del otro.' },
-        { id: 'sin', texto: fz(sinI2), error: 'TAL-OLVIDA-I2', siFuera: `Bien la parte imaginaria, ${f(C[1])}. Pero el producto de los dos términos con i también cuenta: ${f(b * d)}i² = ${f(-b * d)}, que va a la parte real.` },
+        { id: 'mas', texto: fz(mas1), error: 'C04', siFuera: `Bien distribuir los cuatro productos. Pero i² vale −1, no 1: el último término es ${f(b * d)}·(−1) = ${f(-b * d)}, y la parte real queda ${f(a * c)}${mas(-b * d, f(Math.abs(b * d)))} = ${f(C[0])}. Tomando i² como 1 sale ${fz(mas1)}.` },
+        { id: 'partes', texto: fz(partes), error: 'TAL-PARTE-PARTE', siFuera: `Bien multiplicar real con real. Pero un producto no va parte con parte, como la suma: se distribuye, y cada término de un factor multiplica a los dos del otro. Parte con parte sale ${fz(partes)}.` },
+        { id: 'sin', texto: fz(sinI2), error: 'TAL-OLVIDA-I2', siFuera: `Bien la parte imaginaria, ${f(C[1])}. Pero el producto de los dos términos con i también cuenta: ${mono(b * d, 'i²')} = ${f(-b * d)}, que va a la parte real. Sin él sale ${fz(sinI2)}.` },
       ]),
       solucion: { texto: 'Se distribuye: cada término del primero por cada término del segundo. Después i² se cambia por −1 y se juntan las partes.',
-        ecuacion: [`${f(a * c)}${mas(a * d, mono(Math.abs(a * d), 'i'))}${mas(b * c, mono(Math.abs(b * c), 'i'))}${mas(b * d, `${f(Math.abs(b * d))}i²`)}`, SEP, `parte real: ${f(a * c)}${mas(-b * d, f(Math.abs(b * d)))} = ${f(C[0])}`, SEP, `parte imaginaria: ${f(a * d)}${mas(b * c, f(Math.abs(b * c)))} = ${f(C[1])}`] },
+        ecuacion: [`${f(a * c)}${mas(a * d, mono(Math.abs(a * d), 'i'))}${mas(b * c, mono(Math.abs(b * c), 'i'))}${mas(b * d, mono(Math.abs(b * d), 'i²'))}`, SEP, `parte real: ${f(a * c)}${mas(-b * d, f(Math.abs(b * d)))} = ${f(C[0])}`, SEP, `parte imaginaria: ${f(a * d)}${mas(b * c, f(Math.abs(b * c)))} = ${f(C[1])}`] },
       pasos: [
         { tipo: 'pide', texto: 'Piden el producto de dos complejos. El resultado es otro complejo, con su parte real y su parte imaginaria.' },
         { tipo: 'regla', texto: 'Se multiplica como dos binomios: cada término del primero por cada término del segundo. La única novedad es que i² se cambia por −1.' },
-        { tipo: 'cuentas', texto: 'Los cuatro productos:', ecuacion: [`${f(a)}·${pn(c)} = ${f(a * c)}`, SEP, `${f(a)}·${pn(d)}i = ${mono(a * d, 'i')}`, SEP, `${mono(b, 'i')}·${pn(c)} = ${mono(b * c, 'i')}`, SEP, `${mono(b, 'i')}·${d === 1 ? 'i' : `${pn(d)}i`} = ${f(b * d)}i²`] },
+        { tipo: 'cuentas', texto: 'Los cuatro productos:', ecuacion: [`(${f(a)})(${f(c)}) = ${f(a * c)}`, SEP, `(${f(a)})(${mono(d, 'i')}) = ${mono(a * d, 'i')}`, SEP, `(${mono(b, 'i')})(${f(c)}) = ${mono(b * c, 'i')}`, SEP, `(${mono(b, 'i')})(${mono(d, 'i')}) = ${mono(b * d, 'i²')}`] },
         { tipo: 'cuentas', texto: `Como i² = −1, el último término vale ${f(-b * d)} y se junta con el primero. Los dos términos con i forman la parte imaginaria.`, ecuacion: [`${f(a * c)}${mas(-b * d, f(Math.abs(b * d)))} = ${f(C[0])}`, SEP, `${f(a * d)}${mas(b * c, f(Math.abs(b * c)))} = ${f(C[1])}`] },
         { tipo: 'sentido', texto: `El producto es ${fz(C)}. Multiplicar parte con parte, como en la suma, daría ${fz(partes)}, que es otro número.` },
       ],
@@ -867,7 +868,7 @@
     const z = [r.noCero(-7, 8), r.noCero(-7, 8)], [a, b] = z, n = norma(z);
     if (Math.abs(a) === Math.abs(b)) return null;
     return {
-      pregunta: ['¿Cuánto vale el módulo de ', Z, ` = ${fz(z)}?`],
+      pregunta: ['¿Cuánto vale el módulo de ', Z, `${ig(fz(z))}?`],
       datos: [DD.mod],
       opciones: distintas([
         { id: 'c', texto: raiz(n), correcta: true },
@@ -1120,7 +1121,7 @@
       voz: 'Distribuye y mira qué se cancela.',
       opciones: [
         { id: 'c', texto: '17', correcta: true },
-        { id: 'menos', texto: '15', error: 'C04', siFuera: 'Bien que los términos con i se cancelan. Pero el último producto es −i², y como i² = −1, vale +1: se suma a 16, no se resta.' },
+        { id: 'menos', texto: '15', error: 'C04', siFuera: 'Bien que los términos con i se cancelan. Pero el último producto es −i², y como i² = −1, vale +1: se suma a 16, no se resta como en 16 − 1 = 15.' },
         { id: 'cuad', texto: '15 + 8i', error: 'TAL-CUADRADO', siFuera: 'Bien distribuir. Pero multiplicaste 4 + i por sí mismo: eso es z². El conjugado tiene la parte imaginaria con el otro signo, 4 − i.' },
         { id: 'raiz', texto: '√17', error: 'TAL-PIDE-OTRA', siFuera: 'Bien pensar en el largo de la flecha. Pero ese es el módulo; el producto de z por su conjugado es el módulo al cuadrado.' },
       ],
@@ -1166,7 +1167,7 @@
   function casoABinomica(r) {
     const g = r.uno(NOTABLES), m = r.uno([2, 4, 6]), c = cosX(g), s = senX(g), R = Rz(m);
     return {
-      pregunta: ['Escribe en forma binómica el complejo ', Z, ` = ${cis(m, g)}. ¿Cuál es?`],
+      pregunta: ['Escribe en forma binómica el complejo ', Z, `${ig(cis(m, g))}. ¿Cuál es?`],
       datos: [DD.polar, DD.partesPolar, `cos ${G(g)} = ${rzTxt(c)} ; sen ${G(g)} = ${rzTxt(s)}`],
       opciones: distintas([
         { id: 'c', texto: binX(m, g), correcta: true },
@@ -1204,7 +1205,7 @@
     ];
     const vuelta = T0 !== T;
     return {
-      pregunta: ['Si ', Z, ` = ${cis(r1, t1)} y `, Wt, ` = ${cis(r2, t2)}, ¿cuánto es `, Z, ` ${op} `, Wt, ', con el argumento entre 0° y 360°?'],
+      pregunta: ['Si ', Z, `${ig(cis(r1, t1))} y `, Wt, `${ig(cis(r2, t2))}, ¿cuánto es `, Z, ` ${op} `, Wt, ', con el argumento entre 0° y 360°?'],
       datos: [DD.polar, div ? DD.divPolar : DD.prodPolar, 'Un argumento negativo, o de 360° o más, se lleva a ese tramo sumando o restando 360°'],
       opciones: distintas([{ id: 'c', texto: cis(R, T), correcta: true }, ...ops]),
       solucion: { texto: div ? 'Al dividir, los módulos se dividen y los argumentos se restan.' : 'Al multiplicar, los módulos se multiplican y los argumentos se suman.',
@@ -1226,7 +1227,7 @@
     const ref = Math.min(g % 180, 180 - (g % 180)), bin = binX(m, g), mTxt = rzTxt(m), cuad = Math.floor(g / 90);
     const a = rzMul(m, cosX(g)), b = rzMul(m, senX(g)), n2 = Math.round(rzVal(m) ** 2);
     return {
-      pregunta: ['Escribe en forma polar el complejo ', Z, ` = ${bin}, con el argumento entre 0° y 360°. ¿Cuál es?`],
+      pregunta: ['Escribe en forma polar el complejo ', Z, `${ig(bin)}, con el argumento entre 0° y 360°. ¿Cuál es?`],
       datos: [DD.polar, DD.mod, DD.cuadrante, fam45 ? 'Si los dos catetos de un triángulo rectángulo son iguales, sus ángulos agudos miden 45°' : 'Si los catetos están como 1 y √3, sus ángulos opuestos miden 30° y 60°'],
       opciones: distintas([
         { id: 'c', texto: cis(m, g), correcta: true },
@@ -1283,7 +1284,7 @@
         { texto: 'Las dos partes son iguales y positivas: la flecha va por la mitad del primer cuadrante, a 45°.' }],
       respuesta: [Z, ' = ', MR(`√2${NB}cis${NB}45°`)] },
     { nivel: 2, titulo: 'Un argumento del segundo cuadrante',
-      enunciado: ['Escribe en forma binómica ', Z, ` = 2${NB}cis${NB}135°.`], datos: [DD.polar, DD.partesPolar, 'cos 135° = −√2/2 ; sen 135° = √2/2'],
+      enunciado: ['Escribe en forma binómica ', Z, `${ig('2 cis 135°')}.`], datos: [DD.polar, DD.partesPolar, 'cos 135° = −√2/2 ; sen 135° = √2/2'],
       figura: figPolar(2, 135),
       solucion: [{ texto: 'El coseno es negativo: la flecha va hacia la izquierda.', ecuacion: ['a = 2·(−√2/2) = −√2', SEP, 'b = 2·(√2/2) = √2'] }],
       respuesta: [Z, ' = ', MR(`−√2 + √2${NB}i`)] },
@@ -1334,7 +1335,7 @@
       ],
       respuesta: [Z, ' = ', MR(`1 + ${R3I}`)] },
     { nivel: 3, titulo: 'Tres complejos en polar',
-      enunciado: ['Si ', Z, ` = 6${NB}cis${NB}80°, `, Wt, ` = 2${NB}cis${NB}70° y u = 3${NB}cis${NB}30°, ¿cuánto es (`, Z, ' · ', Wt, ') ÷ u?'],
+      enunciado: ['Si ', Z, `${ig('6 cis 80°')}, `, Wt, `${ig('2 cis 70°')} y u${ig('3 cis 30°')}, ¿cuánto es (`, Z, ' · ', Wt, ') ÷ u?'],
       alternativas: [`4${NB}cis${NB}180°`, `−2 − 2${R3I}`, `2 + 2${R3I}`, `5${NB}cis${NB}120°`, `−2 + 2${R3I}`],
       datos: [DD.prodPolar, DD.divPolar, DD.partesPolar, 'cos 120° = −1/2 ; sen 120° = √3/2', 'u es un tercer complejo'],
       solucion: [
@@ -1359,13 +1360,13 @@
   // series», Mathematics of Computation 19 (1965): la transformada rápida de Fourier. Cada componente de frecuencia es un
   // complejo; su módulo es la amplitud (lo que dibujan las barras de un analizador de espectro) y su argumento, la fase.
   const MUNDO_4 = {
-    hecho: 'Tu música se guarda como módulos y ángulos',
+    hecho: 'Las barras del reproductor de música son módulos',
     parrafos: [
-      'Un archivo de música no guarda el sonido tal cual. El programa descompone cada instante en notas puras, y de cada nota guarda un número complejo. La receta para hacer esa cuenta muy rápido la publicaron Cooley y Tukey en 1965, y hoy está en todos los celulares.',
-      'De cada uno de esos complejos lo que importa es su forma polar. El módulo dice qué tan fuerte suena la nota: es la altura de cada barra que sube y baja en la pantalla de un reproductor. El argumento dice en qué punto de su vaivén empieza la onda de esa nota.',
+      'Las barras que suben y bajan en un reproductor de música no se dibujan a ojo. El programa toma un pedacito del sonido, lo descompone en notas puras y de cada nota obtiene un número complejo. La receta para hacer esa cuenta muy rápido la publicaron Cooley y Tukey en 1965, y hoy está en todos los celulares.',
+      'De cada uno de esos complejos lo que importa es su forma polar. El módulo dice qué tan fuerte suena la nota: es la altura de su barra. El argumento dice en qué punto de su vaivén empieza la onda de esa nota.',
     ],
     pregunta: {
-      texto: 'Dos notas quedaron guardadas como 3 cis 20° y 2 cis 300°. ¿Cuál de las dos suena más fuerte?',
+      texto: 'De dos notas salieron los complejos 3 cis 20° y 2 cis 300°. ¿Cuál de las dos suena más fuerte?',
       opciones: [
         { id: 'c', texto: 'La de 3 cis 20°', correcta: true },
         { id: 'ang', texto: 'La de 2 cis 300°', error: 'TAL-ANG-TAMANO', siFuera: 'Bien mirar los dos números de cada nota. Pero 300° es el argumento: dice hacia dónde apunta la flecha, no cuánto mide. Lo fuerte lo da el módulo.' },
@@ -1430,9 +1431,9 @@
       voz: '¿Qué número, por w, da z?',
       opciones: [
         { id: 'c', texto: cis(3, 120), correcta: true },
-        { id: 'mod', texto: cis(4, 120), error: 'C15', siFuera: 'Bien restar los ángulos. Pero el largo no sale de una resta: hace falta un número que, multiplicado por 2, dé 6.' },
-        { id: 'ang', texto: cis(3, 5), error: 'TAL-ANG-DIVIDE', siFuera: 'Bien dividir los módulos. Pero los ángulos se sumaban al multiplicar: hace falta un ángulo que, sumado a 30°, dé 150°.' },
-        { id: 'suma', texto: cis(3, 180), error: 'TAL-ANG-SUMA', siFuera: 'Bien dividir los módulos. Pero sumar los ángulos es lo que hace el producto; dividir lo deshace, y el giro va hacia atrás.' },
+        { id: 'mod', texto: cis(4, 120), error: 'C15', siFuera: 'Bien restar los ángulos. Pero el largo no sale de una resta, 6 − 2 = 4: hace falta un número que, multiplicado por 2, dé 6.' },
+        { id: 'ang', texto: cis(3, 5), error: 'TAL-ANG-DIVIDE', siFuera: 'Bien dividir los módulos. Pero los ángulos no se dividen, como en 150 ÷ 30 = 5: se sumaban al multiplicar, y hace falta un ángulo que, sumado a 30°, dé 150°.' },
+        { id: 'suma', texto: cis(3, 180), error: 'TAL-ANG-SUMA', siFuera: 'Bien dividir los módulos. Pero sumar los ángulos, 150° + 30° = 180°, es lo que hace el producto; dividir lo deshace, y el giro va hacia atrás.' },
       ],
       dibujo: PL({ ventana: [-7, -2, 3, 5], numeros: false, flechas: [fl(xy(6, 150).map(limpio), 'o', 'z'), fl(xy(2, 30).map(limpio), 'i', 'w')] }),
       revelar: PL({ ventana: [-7, -2, 3, 5], numeros: false, flechas: [fl(xy(6, 150).map(limpio), 'o', 'z'), fl(xy(2, 30).map(limpio), 'i', 'w'), fl(xy(3, 120).map(limpio), 'f', 'z ÷ w')] }),
@@ -1453,7 +1454,7 @@
     },
     regla: {
       texto: 'Todo complejo distinto de 0 se puede dar con su módulo r y su argumento θ: es la forma polar, z = r cis θ. Al multiplicar, los módulos se multiplican y los argumentos se suman; al dividir, se dividen y se restan. Con θ en radianes se escribe también r·eⁱᶿ, la forma exponencial.',
-      ecuacion: ['r cis ', TH, ' = r(cos ', TH, ' + i sen ', TH, ')', SEP, 'a = r cos ', TH, ' ; b = r sen ', TH, SEP, `(6${NB}cis${NB}150°) ÷ (2${NB}cis${NB}30°) = `, MR(cis(3, 120))],
+      ecuacion: ['r cis ', TH, ' = r(cos ', TH, ' + i sen ', TH, ')', SEP, 'a = r cos ', TH, ' ; b = r sen ', TH, SEP, Z, `${ig('6 cis 150°')} ; `, Wt, `${ig('2 cis 30°')}`, SEP, Z, ' ÷ ', Wt, ' = ', MR(cis(3, 120))],
       condicion: 'el complejo no es 0, que no tiene argumento. El argumento se elige según el cuadrante del punto: si solo se mira el triángulo, sale un ángulo del primer cuadrante, que puede ser otro número.',
       voz: 'Los largos se multiplican; los ángulos se suman.',
       dibujo: PL({ ventana: [-7, -2, 3, 5], numeros: false, flechas: [fl(xy(6, 150).map(limpio), 'o', 'z'), fl(xy(2, 30).map(limpio), 'i', 'w'), fl(xy(3, 120).map(limpio), 'f', 'z ÷ w')] }),
@@ -1808,7 +1809,7 @@
     const z = [r.noCero(-6, 7), r.noCero(-6, 7)], w = [r.noCero(-6, 7), r.noCero(-6, 7)], d = res(z, w), n = norma(d), s = sum(z, w);
     if (d[0] === 0 || d[1] === 0 || Math.abs(d[0]) === Math.abs(d[1])) return null;
     return {
-      pregunta: ['¿Qué distancia hay entre los puntos ', Z, ` = ${fz(z)} y `, Wt, ` = ${fz(w)} del plano complejo?`],
+      pregunta: ['¿Qué distancia hay entre los puntos ', Z, `${ig(fz(z))} y `, Wt, `${ig(fz(w))} del plano complejo?`],
       datos: [DD.dist, DD.mod],
       opciones: distintas([
         { id: 'c', texto: raiz(n), correcta: true },
@@ -2075,9 +2076,11 @@
   };
 
   // ---------- Glosario (por idea; ningún término dice la respuesta de la Predice de su idea) ----------
+  // «número complejo», «conjugado» y «opuesto» van como locales (10 dic): el curso ya los define en Ecuaciones polinomiales
+  // (con i antes de presentarla), Productos notables (el conjugado de un binomio) y Valor absoluto (el opuesto de un real).
   const GLOSARIO = [
     // Idea 1. Ninguno resta dos complejos ni dice que un real es un complejo (la predicción).
-    { termino: 'número complejo', formas: ['número complejo', 'números complejos', 'complejo', 'complejos'], def: 'Número de la forma a + bi, con a y b reales: junta dos números en uno solo.',
+    { termino: 'número complejo', local: true, formas: ['número complejo', 'números complejos', 'complejo', 'complejos'], def: 'Número de la forma a + bi, con a y b reales: junta dos números en uno solo.',
       simple: 'Un dato doble: cuánto a lo ancho y cuánto hacia arriba.', ver: ['parte real', 'parte imaginaria'],
       ejemplos: ['3 + 2i.', '−2 − i.', '4i − 1, que es −1 + 4i.'] },
     { termino: 'parte real', formas: ['parte real', 'partes reales'], simbolo: 'Re(z)', def: 'En z = a + bi, el número a: lo que el punto avanza sobre el eje real.',
@@ -2100,13 +2103,13 @@
       simple: 'Un número que solo sube o baja: no va a lo ancho.', ver: ['parte real'],
       ejemplos: ['3i.', '−i.', '2 + 3i no lo es: tiene parte real.'] },
     // Idea 3. Ninguno multiplica 4 + i por su conjugado (la predicción).
-    { termino: 'conjugado', formas: ['conjugado', 'conjugados', 'conjugar'], simbolo: 'z̄', def: 'El complejo con la misma parte real y la parte imaginaria de signo contrario: el reflejo en el eje real.',
+    { termino: 'conjugado', local: true, formas: ['conjugado', 'conjugados', 'conjugar'], simbolo: 'z̄', def: 'El complejo con la misma parte real y la parte imaginaria de signo contrario: el reflejo en el eje real.',
       simple: 'El reflejo de un número, como el de un cerro en el lago.', ver: ['módulo'],
       ejemplos: ['El de 3 + 2i es 3 − 2i.', 'El de −1 − 5i es −1 + 5i.', 'El de 7 es 7.'] },
     { termino: 'módulo', formas: ['módulo', 'módulos'], simbolo: '|z|', def: 'El largo de la flecha de un complejo: su distancia al origen, √(a² + b²).',
       simple: 'Qué tan lejos del origen está el número.', ver: ['conjugado'],
       ejemplos: ['|3 + 4i| = 5.', '|−6| = 6.', '|1 + i| = √2.'] },
-    { termino: 'opuesto', formas: ['opuesto', 'opuestos'], def: 'El complejo −z: las dos partes con el signo cambiado; la misma flecha, apuntando al revés.',
+    { termino: 'opuesto', local: true, formas: ['opuesto', 'opuestos'], def: 'El complejo −z: las dos partes con el signo cambiado; la misma flecha, apuntando al revés.',
       simple: 'El mismo camino, hecho de vuelta.', ver: ['conjugado'],
       ejemplos: ['El de 3 + 2i es −3 − 2i.', 'Sumado con el número da 0.', 'No es el conjugado: cambia los dos signos.'] },
     // Idea 4. Ninguno divide dos complejos en forma polar (la predicción). «argumento» es local: en verbal es otra cosa.

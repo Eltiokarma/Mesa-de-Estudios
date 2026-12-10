@@ -161,7 +161,11 @@ test('todas las figuras de fis-electrico caben con 4 de margen y ningún rótulo
     const rec = (k, val) => { if (k === ctr.length) { figs.push([`${i.id} juega ${JSON.stringify(val)}`, i.juega.dibujo(val).datos]); return; } for (const v of dom[k]) rec(k + 1, Object.assign({}, val, { [ctr[k].id]: v })); };
     rec(0, {});
   }
-  for (const m of def.laboratorio || []) figs.push([`mesa ${m.id}`, m.dibujo(Object.fromEntries(m.controles.map(c => [c.id, c.inicio]))).datos]);
+  for (const m of def.laboratorio || []) {   // la mesa, en toda su grilla de controles
+    const dom = m.controles.map(c => (c.opciones ? c.opciones.map(o => o.valor) : Array.from({ length: Math.round((c.max - c.min) / c.paso) + 1 }, (_, k) => +(c.min + k * c.paso).toFixed(6))));
+    const rec = (k, val) => { if (k === m.controles.length) { figs.push([`mesa ${m.id} ${JSON.stringify(val)}`, m.dibujo(val).datos]); return; } for (const v of dom[k]) rec(k + 1, Object.assign({}, val, { [m.controles[k].id]: v })); };
+    rec(0, {});
+  }
   assert.ok(figs.length > 300, String(figs.length));
   const { W, ALTO } = P.constantes;
   for (const [donde, d] of figs) {
@@ -203,4 +207,25 @@ test('ningún «_» ni «^» crudo, ni punto decimal, en lo que se lee', () => {
   for (const i of def.ideas) { junta([i.titulo, i.lee, i.predice, i.mira.pasos, i.regla, i.mundo, i.ejemplos, i.juega.consigna, i.juega.mision.texto, i.juega.leyenda]); for (let s = 0; s < 40; s++) junta([i.ahoraTu.generar(s), i.resuelve.generar(s)]); }
   junta(def.glosario.map(g => [g.def, g.simple, g.ejemplos]));
   for (const t of textos) { assert.ok(!/[_^]|\*\*/.test(t), t); assert.ok(!/\d\.\d/.test(t), `punto decimal: ${t}`); }
+});
+
+test('laboratorio: la lectura de la mesa sale de las reglas por otro camino (24 casos) y cada reto tiene un caso que lo cumple', () => {
+  const m = def.laboratorio[0];
+  const num = s => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
+  for (const c of [1, 2]) for (let n = 1; n <= 3; n++) for (let p = 1; p <= 4; p++) {
+    const val = { c, n, p }, V = 1.5 * p;
+    // Otro camino: en serie, la corriente que hace que las caídas sumen el voltaje (por bisección); en paralelo, la suma de ramas.
+    let I;
+    if (c === 1) { let lo = 0, hi = 10; for (let k = 0; k < 100; k++) { const x = (lo + hi) / 2; if (n * 6 * x < V) lo = x; else hi = x; } I = (lo + hi) / 2; }
+    else { I = 0; for (let k = 0; k < n; k++) I += V / 6; }
+    const Vf = c === 1 ? I * 6 : V, Pf = Vf * (Vf / 6);
+    const t = m.lectura(val).map(x => (typeof x === 'string' ? x : x.t)).join('');
+    const nums = t.match(/\d+(?:,\d+)?/g).map(num);
+    assert.ok(Math.abs(nums[0] - I) <= 0.006, `${JSON.stringify(val)}: ${t}`);
+    assert.ok(Math.abs(nums[nums.length - 1] - Pf) <= 0.006, `${JSON.stringify(val)}: ${t}`);
+  }
+  assert.ok(m.invitaciones[0].logrado({ c: 2, n: 3, p: 4 }));
+  assert.ok(m.invitaciones[1].logrado({ c: 1, n: 3, p: 3 }) && m.invitaciones[1].logrado({ c: 2, n: 3, p: 1 }));
+  assert.ok(m.invitaciones[2].logrado({ c: 1, n: 3, p: 2 }, [{ c: 2, n: 3, p: 2 }, { c: 1, n: 3, p: 2 }]));
+  assert.ok(!m.invitaciones[2].logrado({ c: 1, n: 2, p: 2 }, [{ c: 2, n: 2, p: 2 }, { c: 1, n: 2, p: 2 }]));
 });

@@ -9,7 +9,7 @@
  *   no-se-gasta        cargaPasa (1) Q = I · t · bateriaDura (2) las horas que dura una batería en mAh · cargaGrafica (3)
  *                      el área bajo una gráfica de corriente contra tiempo
  *   ohm-resistividad   corrienteOhm (1) I = V / R · alambreMetro (2) un alambre de tantos ohmios por metro · caliente (3)
- *                      R = R0 · (1 + α · ΔT)
+ *                      R = R₀ · (1 + α · ΔT)
  *   serie-paralelo     tresSerie (1) la corriente de tres en serie · igualesParalelo (2) n focos iguales en paralelo ·
  *                      voltajeGrupo (3) el voltaje de un grupo en paralelo dentro de un circuito mixto
  *   fem-y-medidores    bornes (1) V = ε − I · r · corrienteReal (2) I = ε / (R + r) · femOculta (3) la fem desde el
@@ -44,9 +44,9 @@
     mah: '1 mAh: la carga que pasa con 1 mA durante 1 hora',
     area: 'En una gráfica de corriente contra tiempo, la carga es el área bajo la línea',
     ohm: 'Ley de Ohm: V = I · R',
-    temp: 'R = R0 · (1 + α · ΔT), con R0 la resistencia antes de calentar',
-    serie: 'En serie: Req = R1 + R2; la misma corriente en todas',
-    paralelo: 'En paralelo: 1/Req = 1/R1 + 1/R2; el mismo voltaje en todas',
+    temp: 'R = R₀ · (1 + α · ΔT), con R₀ la resistencia antes de calentar',
+    serie: 'En serie, la resistencia equivalente es la suma R₁ + R₂; la misma corriente en todas',
+    paralelo: 'En paralelo, la resistencia equivalente R cumple 1/R = 1/R₁ + 1/R₂; el mismo voltaje en todas',
     fem: 'Pila real: V = ε − I · r, con r la resistencia interna',
     femI: 'I = ε / (R + r)',
     nudos: 'Regla de nudos: lo que entra a un nudo es igual a lo que sale',
@@ -148,7 +148,7 @@
       datos: [D.ohm], correcta: bien, fmt: u('A'), unidad: 'A',
       errores: [e('CI-OHM-INV', R / V, x => `Dividir está bien, pero va el voltaje entre la resistencia. Al revés sale ${x}.`),
         e('CI-OHM-POR', V * R, x => `Usar la ley de Ohm está bien, pero la corriente es el voltaje entre la resistencia. Multiplicando sale ${x}.`),
-        e('CI-SUMA', V - R, x => `Usar los dos datos está bien, pero se dividen. Restándolos sale ${x}.`)],
+        e('CI-SIN-R', V, x => `Es cierto que la batería da ${f(V)} V, pero eso es el voltaje: la corriente depende también de la resistencia. Copiando el voltaje como corriente sale ${x}.`)],
       solucion: [['De ', v('V', 'V'), ' = ', v('I', 'I'), ' · ', v('R', 'R'), ' se despeja la corriente.'], [`I = ${f(V)} / ${f(R)} = ${f(bien)} A.`]], _datos: { R, V } };
   }
   function alambreMetro(rng) {
@@ -216,7 +216,7 @@
       datos: [D.femI], correcta: bien, fmt: u('A'), unidad: 'A',
       errores: [e('CI-SIN-INTERNA', eps / R, x => `Dividir la fem entre la resistencia está bien, pero falta la interna, que está en serie. Sin ella sale ${x}.`),
         e('CI-OTRA-RESISTENCIA', eps / r, x => `Dividir la fem entre una resistencia está bien, pero van las dos, la del foco y la interna. Con la interna sola sale ${x}.`),
-        e('CI-RESTA', eps / (R - r), x => `Usar las dos resistencias está bien, pero están en serie: se suman. Restándolas sale ${x}.`)],
+        e('CI-OHM-INV', (R + r) / eps, x => `Sumar las dos resistencias está bien, pero la corriente es la fem entre esa suma, no al revés. Invertida sale ${x}.`)],
       solucion: [['La resistencia interna está en serie con la del foco: ', v('R', `${f(R)} + ${f(r)} = ${f(R + r)} Ω`), '.'], [`I = ${eps} / ${f(R + r)} = ${f(bien)} A.`]], _datos: { eps, r, R } };
   }
   function femOculta(rng) {
@@ -225,7 +225,7 @@
       datos: [D.fem, D.ohm], correcta: bien, fmt: u('V'), unidad: 'V',
       errores: [e('CI-SIN-INTERNA', V, x => `Es cierto que los bornes tienen ${x}, pero la fem es mayor: falta lo que se pierde en la resistencia interna.`),
         e('CI-SUMA-PERDIDA', V - I * r, x => `La corriente de ${f(I)} A y la caída interna están bien, pero la fem es el voltaje de los bornes más esa caída. Restándola sale ${x}.`),
-        e('CI-OTRA-MAGNITUD', V + r, x => `Sumar algo al voltaje de los bornes está bien, pero se suma la caída, corriente por resistencia interna, no los ohmios. Así sale ${x}.`)],
+        e('CI-OTRA-RESISTENCIA', 2 * V, x => `Sumar la caída interna al voltaje de los bornes está bien, pero la corriente sale de la resistencia de afuera, ${R} Ω, que es la que mide el voltímetro. Con la interna, la corriente sería ${f(V)} / ${f(r)} y la fem daría ${x}.`)],
       solucion: [['La corriente: ', v('I', `${f(V)} / ${R} = ${f(I)} A`), '.'], [`ε = ${f(V)} + ${f(I)} · ${f(r)} = ${f(bien)} V.`]], _datos: { r, R, V } };
   }
   // ---------------- Idea 5 ----------------
@@ -273,7 +273,7 @@
       errores: [e('CI-SIN-TIEMPO', W / 1000 * h * precio, x => `La energía de un día está bien, pero son ${dias} días. Con un solo día sale ${x}.`),
         e('CI-SIN-TIEMPO', W / 1000 * dias * precio, x => `Pasar a kilowatts está bien, pero cada día funciona ${h} horas, no una. Sin las horas sale ${x}.`),
         e('CI-UNID', W / 1000 * h * dias, x => `La energía, ${f(W / 1000 * h * dias)} kWh, está bien, pero falta multiplicarla por el precio de cada kWh. Sin el precio sale ${x}.`)],
-      solucion: [['Energía: ', v('P', `${f(W / 1000)} kW`), ` · ${h} h · ${dias} = ${f(W / 1000 * h * dias)} kWh.`], [`Costo: ${f(W / 1000 * h * dias)} · ${f(precio)} = S/ ${f(bien)}.`]], _datos: { W, h, dias, precio } };
+      solucion: [['Energía: ', v('P', `${f(W / 1000)} kW`), ` · ${h} h · ${dias} = ${f(W / 1000 * h * dias)} kWh.`], [`Costo: ${f(W / 1000 * h * dias)} · ${f(precio).replace(/,(\d)$/, ',$10')} = S/ ${f(bien)}.`]], _datos: { W, h, dias, precio } };
   }
   function serieCalor(rng) {
     const a = rng.elegir([2, 3, 4, 6]), b = rng.elegir([6, 8, 9, 12]), V = rng.elegir([12, 24, 36]), I = V / (a + b), bien = I * I * b;

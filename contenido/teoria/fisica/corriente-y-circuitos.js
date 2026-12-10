@@ -141,7 +141,7 @@
   // marca un segundo amperímetro puesto después del foco (Predice; C2 y C3 de Engelhardt y Beichner 2004).
   // =====================================================================================================================
   const I_LINT = val => (val.int === 'cerrado' ? 0.3 * val.n : 0);
-  const linterna = (n, o = {}) => FIG(Object.assign({ estilo: 'objeto', fuente: { n, rotulo: n === 1 ? '1 pila' : `${n} pilas` },
+  const linterna = (n, o = {}) => FIG(Object.assign({ estilo: 'objeto', linterna: true, fuente: { n, rotulo: n === 1 ? '1 pila' : `${n} pilas` },
     serie: [{ tipo: 'A', lectura: o.antes }, { tipo: 'foco', brillo: o.brillo || 0 }].concat(o.despues ? [{ tipo: 'A', lectura: o.despues }] : []),
     interruptor: o.abierto ? 'abierto' : 'cerrado' }, o.mas));
   const cuenta = (t, Q) => ({ textos: [{ x: 184, y: 138, t: `t = ${f(t)} s`, ancla: 'middle' }, { x: 184, y: 157, t: `Q = ${f(Q)} C`, ancla: 'middle', peso: 600 }] });
@@ -333,7 +333,7 @@
         { id: 't', etiqueta: 'Tiempo, t', min: 0, max: 60, paso: 5, inicio: 10, unidad: 's', decimales: 0 },
       ],
       dibujo: val => { const I = I_LINT(val); return linterna(val.n, { abierto: val.int !== 'cerrado', antes: `${f(I)} A`, brillo: I ? (val.n / 3) ** 2 : 0, mas: cuenta(val.t, I * val.t) }); },
-      lectura: val => { const I = I_LINT(val); return I ? [II, ` = ${f(I)} A: en ${f(val.t)} s pasan ${f(I)} · ${f(val.t)} = ${f(I * val.t)} C`] : ['Interruptor abierto: no pasa carga. ', II, ' = 0 A']; },
+      lectura: val => { const I = I_LINT(val); return I ? [II, ` = ${f(I)} A: en ${f(val.t)} s pasan ${f(I)} · ${f(val.t)} = ${f(I * val.t)} C`] : ['Abierto: ', II, ' = 0 A, no pasa carga']; },
       minimo: 3,
     },
     predice: {
@@ -381,7 +381,7 @@
     mundo: {
       hecho: 'Un rayo: muchísima corriente, poca carga',
       parrafos: [
-        'Un rayo típico lleva unos 30 000 amperes, cien mil veces la corriente de una linterna. Pero cada descarga dura muy poco: menos de una milésima de segundo.',
+        'Un rayo típico lleva unos 30 000 amperes, unas cien mil veces la corriente de una linterna. Pero cada descarga dura muy poco: menos de una milésima de segundo.',
         ['La carga que pasa es la corriente por el tiempo:',
           { linea: ['Q = ', II, ' · t'] },
           'con un tiempo tan corto, la carga de una descarga es parecida a la que pasa por una linterna en un minuto.'],
@@ -395,7 +395,7 @@
           { id: 'sola', texto: '30 000 C', error: 'CI-CARGA-TOTAL',
             siFuera: 'Es cierto que 30 000 A son 30 000 C cada segundo. Pero la descarga no dura un segundo: dura una pequeña parte, y solo pasa esa parte de la carga.' },
         ],
-        porque: 'La carga es la corriente por el tiempo: 30 000 · 0,0005 = 15 C. Una linterna común deja pasar más que eso en un minuto.',
+        porque: 'La carga es la corriente por el tiempo: 30 000 · 0,0005 = 15 C. Es una carga parecida a la que pasa por una linterna en un minuto.',
       },
       fuente: 'NOAA National Weather Service, «How Powerful Is Lightning?»: un rayo típico lleva unos 30 000 amperes.',
     },
@@ -1430,7 +1430,7 @@
     mundo: {
       hecho: 'Una pila nueva ya trae su resistencia',
       parrafos: [
-        'La hoja de datos de una pila alcalina AA dice dos cosas: 1,5 V y una resistencia interna de 0,15 a 0,3 Ω cuando está nueva; con el uso, esa resistencia va subiendo.',
+        'La hoja de datos de una pila alcalina AA dice dos cosas: 1,5 V y una resistencia interna de unas décimas de ohmio cuando está nueva, más o menos entre 0,15 y 0,3 Ω; con el uso, esa resistencia va subiendo.',
         ['Por eso una pila gastada todavía marca cerca de 1,5 V en un voltímetro, que casi no le pide corriente, pero no logra mover un juguete:',
           { linea: [VV, ' = ', EE, ' − ', II, ' · ', RI] },
           'cuando el motor le pide corriente, el voltaje de sus bornes se cae.'],
@@ -1446,7 +1446,7 @@
         ],
         porque: 'Adentro se pierden 0,5 · 0,2 = 0,1 V. En los bornes quedan 1,5 − 0,1 = 1,4 V.',
       },
-      fuente: 'Energizer, hoja de datos de la pila alcalina E91 (AA): 1,5 V; resistencia interna de 150 a 300 miliohmios.',
+      fuente: 'Energizer, hoja de datos de la pila alcalina E91 (AA): 1,5 V; resistencia interna nueva del orden de 150 a 300 miliohmios (aproximado).',
     },
     resuelve: {
       pieza: 'fis-electrico',
@@ -1743,7 +1743,7 @@
         { id: 'R3', etiqueta: 'Rama derecha', color: 'c-i', inicio: 4, opciones: [4, 12].map(x => ({ valor: x, texto: `${x} Ω` })) },
       ],
       dibujo: val => tableroNudo(val, true),
-      lectura: val => { const q = nudoJuego(val); return ['Al nudo llega ', II, ` = ${f(q.I)} A y salen ${f(q.I2)} + ${f(q.I3)} = ${f(q.I)} A`]; },
+      lectura: val => { const q = nudoJuego(val); return ['Entra ', II, ` = ${f(q.I)} A; salen ${f(q.I2)} + ${f(q.I3)} = ${f(q.I)} A`]; },
       minimo: 3,
     },
     predice: {
@@ -2138,7 +2138,7 @@
     mundo: {
       hecho: 'El recibo de luz cobra energía, no potencia',
       parrafos: [
-        'El medidor de luz de una casa no cuenta watts: cuenta kilowatts hora. Un kilowatt hora es la energía que consume un aparato de 1000 W encendido durante una hora. En el Perú, cada uno cuesta menos de un sol; el precio cambia cada mes y según la zona.',
+        'El medidor de luz de una casa no cuenta watts: cuenta kilowatts hora. Un kilowatt hora es la energía que consume un aparato de 1000 W encendido durante una hora. En el Perú, para una casa, cuesta más o menos un sol o algo menos; el precio cambia cada mes y según la zona.',
         ['Por eso importa cuánto tiempo queda encendido cada aparato, y no solo su potencia:',
           { linea: ['E = ', PP, ' · t'] },
           'una terma de mucha potencia que se usa poco puede gastar menos que un foco que nunca se apaga.'],
@@ -2154,7 +2154,7 @@
         ],
         porque: 'En 30 días funciona 60 horas: 1,5 · 60 = 90 kWh. A S/ 0,80 cada uno, 90 · 0,80 = 72 soles.',
       },
-      fuente: 'Osinergmin, pliegos tarifarios del servicio público de electricidad (tarifa residencial BT5B, en soles por kWh).',
+      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B, en soles por kWh). Precio aproximado; S/ 0,80 es un supuesto del ejercicio.',
     },
     resuelve: {
       pieza: 'fis-electrico',
@@ -2359,6 +2359,44 @@
     d: 'diámetro del alambre', J: 'densidad de corriente (J es también el símbolo del joule)', n: 'electrones libres por metro cúbico', e: 'carga de un electrón', v_d: 'rapidez de deriva',
     N: 'número de electrones', 'α': 'coeficiente de temperatura', 'ΔT': 'cambio de temperatura', P: 'potencia', E: 'energía', m: 'masa', c: 'calor específico' };
 
+  // Laboratorio (10 dic, etapa 16): una mesa más rica que los juegos. Focos de 6 Ω, en serie o en paralelo, con 1 a 4 pilas de
+  // 1,5 V (sin resistencia interna). Junta las ideas 3 y 6: corriente de las pilas y potencia de cada foco. Los retos usan
+  // las mismas cuentas que el dibujo (labCuentas).
+  const labCuentas = val => { const V = 1.5 * val.p, Vf = val.c === 1 ? V / val.n : V, I = val.c === 1 ? V / (6 * val.n) : val.n * V / 6;
+    return { V, Vf, I, If: Vf / 6, Pf: Vf * Vf / 6 }; };
+  const labDibujo = val => { const q = labCuentas(val), foco = () => ({ tipo: 'foco', brillo: Math.min(1, q.Pf / 6) });
+    const fuente = { n: val.p, rotulo: `${f(q.V)} V` };
+    return val.c === 1
+      ? FIG({ estilo: 'objeto', fuente, serie: Array.from({ length: val.n }, () => Object.assign(foco(), { rotulo: `${f(q.Vf)} V`, color: 'o' })), abajo: { tipo: 'A', lectura: `${f(q.I)} A` } })
+      : FIG({ estilo: 'objeto', fuente: Object.assign(fuente, { corriente: `${f(q.I)} A` }), ramas: Array.from({ length: val.n }, () => Object.assign(foco(), { corriente: `${f(q.If)} A` })) }); };
+  const labMismos = (g, val) => g.c === val.c && g.n === val.n && g.p === val.p;
+  const LABORATORIO = [
+    {
+      id: 'focos-libres', titulo: 'Focos en serie o en paralelo', pieza: 'fis-electrico',
+      consigna: 'Focos iguales de 6 Ω y pilas de 1,5 V. Elige cómo conectarlos, cuántos focos y cuántas pilas.',
+      controles: [
+        { id: 'c', etiqueta: 'Conexión', inicio: 1, opciones: [{ valor: 1, texto: 'En serie' }, { valor: 2, texto: 'En paralelo' }] },
+        { id: 'n', etiqueta: 'Focos', min: 1, max: 3, paso: 1, inicio: 2, unidad: '', decimales: 0 },
+        { id: 'p', etiqueta: 'Pilas', color: 'c-o', min: 1, max: 4, paso: 1, inicio: 2, unidad: '', decimales: 0 },
+      ],
+      dibujo: labDibujo,
+      lectura: val => { const q = labCuentas(val); return [II, ` = ${f(q.I)} A desde las pilas; en cada foco, `, PP, ` = ${f(q.Pf)} W`]; },
+      invitaciones: [
+        { texto: 'Haz que las pilas entreguen 3 A.',
+          logrado: val => Math.abs(labCuentas(val).I - 3) < 1e-9,
+          bien: 'Tres caminos a la vez y todo el voltaje en cada uno.' },
+        { texto: 'Con tres focos, consigue que cada uno reciba 1,5 V.',
+          logrado: val => val.n === 3 && Math.abs(labCuentas(val).Vf - 1.5) < 1e-9,
+          bien: '¿Hay otra manera? Prueba con la otra conexión.' },
+        { texto: 'Guarda dos casos iguales salvo la conexión, con nueve veces la potencia por foco.',
+          logrado: (val, guardados) => guardados.some(g => g.n === val.n && g.p === val.p && g.c !== val.c
+            && (Math.abs(labCuentas(g).Pf - 9 * labCuentas(val).Pf) < 1e-9 || Math.abs(labCuentas(val).Pf - 9 * labCuentas(g).Pf) < 1e-9))
+            && guardados.some(g => labMismos(g, val)),
+          bien: 'En paralelo, cada foco recibe todo el voltaje; en serie, un tercio.' },
+      ],
+    },
+  ];
+
   return {
     unidad: 'fisica.corriente-y-circuitos',
     version: '0.2.0',
@@ -2372,5 +2410,7 @@
       fuente: { titulo: 'Museo Galileo — La pila de Volta', url: 'https://catalogo.museogalileo.it/approfondimento/Pila.html' },
     },
     ideas: IDEAS,
+    laboratorio: LABORATORIO,
+    laboratorioIdeas: { 'focos-libres': ['serie-paralelo', 'potencia-joule'] },
   };
 });

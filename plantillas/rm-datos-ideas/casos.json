@@ -1,8 +1,8 @@
 {
   "plantilla": "rm-datos-ideas",
-  "tolerancia": 1e-09,
+  "tolerancia": 1e-9,
   "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
-  "verificacion": "Etapa 16 (10 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad razonamiento-matematico/casos.py, Python): casillas y empates por búsqueda, sectores y porcentajes con fracciones exactas, partidos contando parejas, goles probando todos los marcadores posibles del triangular y suficiencia por fuerza bruta de casos. 18/18 coinciden.",
+  "verificacion": "Etapa 16 (10 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad razonamiento-matematico/casos.py, Python): casillas y empates por búsqueda, sectores y porcentajes con fracciones exactas, partidos contando parejas, goles probando todos los marcadores posibles del triangular y suficiencia por fuerza bruta de casos. 18/18 coinciden. 10 dic: al emparejar las respuestas de la suficiencia cambiaron caso-15 y caso-17; se rehicieron aparte (scratchpad razonamiento-matematico/suf.py) y coinciden.",
   "casos": [
     {
       "semilla": "caso-0",
@@ -282,18 +282,18 @@
       "entrada": {
         "idea": "suficiencia",
         "tipo": "dos",
-        "q": "x",
+        "q": "y",
         "d1": {
-          "k": "suma",
-          "n": 14
+          "k": "val",
+          "n": 5
         },
         "d2": {
-          "k": "lin",
-          "n": 40
+          "k": "suma",
+          "n": 15
         }
       },
       "esperado": {
-        "respuesta": 3
+        "respuesta": 1
       }
     },
     {
@@ -326,18 +326,18 @@
       "entrada": {
         "idea": "suficiencia",
         "tipo": "redundante",
-        "q": "suma",
+        "q": "x",
         "d1": {
-          "k": "lin",
-          "n": 48
+          "k": "dbl",
+          "n": 34
         },
         "d2": {
-          "k": "dbl",
-          "n": 36
+          "k": "dif",
+          "n": 7
         }
       },
       "esperado": {
-        "respuesta": 2
+        "respuesta": 3
       }
     }
   ]

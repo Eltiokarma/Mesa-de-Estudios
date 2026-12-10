@@ -1531,6 +1531,22 @@ const V = {
     const Q = -d.cede, W = -d.comprime;
     return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
   },
+  // cir-01 y cir-02 (reserva, 10 dic, etapa 16: «Corriente eléctrica y circuitos»). Sin motor: la resistencia interna se
+  // busca por bisección hasta que la fem menos su caída dé el voltaje medido; en cir-02, el voltaje del nudo se busca por
+  // bisección hasta que la corriente que entra por las dos baterías iguale la que sale por la resistencia de en medio.
+  'cir-01': d => {
+    let lo = 0, hi = 100;
+    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (d.abierto - d.I * m > d.cerrado) lo = m; else hi = m; }
+    return { correcta: (lo + hi) / 2, errores: { 'CIR-R-FOCO': d.cerrado / d.I, 'CIR-FEM-ENTRE-I': d.abierto / d.I, 'CIR-SIN-DIVIDIR': d.abierto - d.cerrado } };
+  },
+  'cir-02': d => {
+    let lo = 0, hi = Math.max(d.e1, d.e2);
+    const sobra = V => (d.e1 - V) / d.R1 + (d.e2 - V) / d.R2 - V / d.R3;
+    for (let k = 0; k < 200; k++) { const m = (lo + hi) / 2; if (sobra(m) > 0) lo = m; else hi = m; }
+    const R = d.R1 + d.R2 + d.R3;
+    return { correcta: (lo + hi) / 2 / d.R3, errores: { 'CIR-SUMA-FEM': (d.e1 + d.e2) / R, 'CIR-RESTA-FEM': (d.e1 - d.e2) / R,
+      'CIR-SUMA-SOLAS': d.e1 / (d.R1 + d.R3) + d.e2 / (d.R2 + d.R3) } };
+  },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------
   'ari-01': d => { const f = (1 - d.a / 100) * (1 - d.b / 100);

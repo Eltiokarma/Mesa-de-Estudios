@@ -50,40 +50,46 @@ test('Predice, misiones y «En el mundo», rehechos aparte', () => {
   // Idea 2: acético 0,1 mol/L con Ka = 1,8 × 10⁻⁵ (cuadrática, sin el motor) contra HCl 0,001 mol/L.
   const Ka = 1.8e-5, x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * 0.1)) / 2;
   assert.ok(x > 0.001, 'el acético deja más H⁺ que el HCl diluido');
-  assert.equal(def._probar.P2.de1000, Math.round(1000 * x / 0.1));
-  assert.ok(cerca(def._probar.P2.hAc, Math.round(x * 1e4) / 1e4));
+  const datos2 = plano(I('fuerte-no-es-concentrado').predice.datos);
+  assert.ok(datos2.includes(`se ionizan ${Math.round(1000 * x / 0.1)} de cada 1000`), datos2);
   // La lupa de HF: 0,2 mol/L son 40 dibujos de 0,005 mol/L, y se ionizan 2 (Ka = 6,8 × 10⁻⁴).
   const KHF = 6.8e-4, xf = (-KHF + Math.sqrt(KHF * KHF + 4 * KHF * 0.2)) / 2;
   assert.equal(Math.round(xf / 0.005), 2);
-  assert.deepEqual([def._probar.gota('hf', 0.2).tot, def._probar.gota('hf', 0.2).ion], [40, 2]);
-  assert.equal(def._probar.gota('hcl', 0.1).ion, 20);
+  const m2 = I('fuerte-no-es-concentrado').juega.mision.logrado;
+  for (const k of ['hcl', 'hf']) for (const c of [0.05, 0.1, 0.2]) assert.equal(m2({ k, c }), k === 'hf' && c === 0.2, `${k} ${c}`);
+  assert.match(plano(I('fuerte-no-es-concentrado').juega.lectura({ k: 'hcl', c: 0.1 })), /20 H⁺ por 20 disueltos/);
   // «En el mundo» 2: vinagre de 0,8 mol/L ionizado 0,5 %.
   assert.equal(I('fuerte-no-es-concentrado').mundo.pregunta.opciones.find(o => o.correcta).texto, '0,004 mol/L');
   // Idea 3: pH 2 diluido 100 veces: −log(10⁻² / 100) = 4. Neutro: 10⁻⁷ de cada uno.
-  assert.equal(def._probar.P3.ph, Math.round(-Math.log10(1e-2 / 100)));
+  assert.ok(plano(I('ph-al-diluir').predice.opciones.find(o => o.correcta).texto).startsWith(`${Math.round(-Math.log10(1e-2 / 100))}:`));
   assert.equal(I('ph-al-diluir').juega.mision.logrado({ k: 7 }), true);
   assert.equal(I('ph-al-diluir').juega.mision.logrado({ k: 6 }), false);
   assert.ok(Math.abs(10 ** 0.1 - 1.26) < 0.005);
   // HCl 10⁻⁸ mol/L con el agua: h² − c·h − Kw = 0.
   const h = (1e-8 + Math.sqrt(1e-16 + 4e-14)) / 2;
-  assert.ok(Math.abs(-Math.log10(h) - def._probar.EXT.pH) < 1e-6 && Math.abs(-Math.log10(h) - 6.98) < 0.005);
+  assert.ok(Math.abs(-Math.log10(h) - 6.98) < 0.005 && Math.abs(1e-14 / h - 9.5e-8) < 0.05e-8);
+  assert.ok(I('ph-al-diluir').ejemplos.some(e => plano(e.respuesta).includes('6,98')));
   // Idea 4: con 4 de 20 (0,04 · 0,04 / 0,16) el cociente es 0,01; al doble de volumen se ioniza cerca del 27 %.
-  assert.ok(cerca(def._probar.coc(4), 0.04 * 0.04 / 0.16) && cerca(def._probar.coc(4), 0.01));
+  assert.ok(cerca(0.04 * 0.04 / 0.16, 0.01));
   for (let k = 0; k <= 10; k++) assert.equal(I('constante-de-acidez').juega.mision.logrado({ x: k }), k === 4);
   const xd = (-0.01 + Math.sqrt(1e-4 + 4 * 0.01 * 0.1)) / 2;
-  assert.ok(Math.abs(def._probar.DIL4.ionizacion - xd / 0.1) < 1e-6 && xd / 0.1 > 0.2);
+  assert.ok(xd / 0.1 > 0.2 && plano(I('constante-de-acidez').mira.pasos.map(p => p.texto)).includes(`cerca del ${Math.round(100 * xd / 0.1)} % (en la lupa, ${Math.round(20 * xd / 0.1)} de 20)`));
   assert.ok(Math.abs(1.8e-5 / 4.3e-7 - 40) < 3);
   // Idea 5: 200 mL de 0,2 y 200 mL de 0,1 mol/L: 0,04 y 0,02 mol; sobran 0,02 mol en 0,4 L.
-  assert.deepEqual([def._probar.p5.nA, def._probar.p5.nB, def._probar.p5.ex, def._probar.p5.H], [0.04, 0.02, 0.02, 0.05]);
+  const p5 = I('neutralizacion').predice;
+  assert.match(plano(p5.datos), /hay 0,04 mol de H⁺.*hay 0,02 mol de OH⁻/);
+  assert.equal(plano(p5.opciones.find(o => o.correcta).texto), `Ácida: sobran ${String(0.2 * 0.2 - 0.2 * 0.1).slice(0, 4).replace('.', ',')} mol de H⁺`);
   assert.equal(I('neutralizacion').juega.mision.logrado({ b: 8 }), true);
   assert.equal(I('neutralizacion').juega.mision.logrado({ b: 7 }), false);
   assert.equal(I('neutralizacion').mundo.pregunta.opciones.find(o => o.correcta).texto, `${5 * 2} mol`);
   // Idea 6: equivalencia del acético 0,1 mol/L con NaOH 0,1 mol/L: acetato 0,05 mol/L, Kb = Kw/Ka.
   const Kb = 1e-14 / Ka, oh = Math.sqrt(Kb * 0.05);
-  assert.ok(Math.abs(14 + Math.log10(oh) - def._probar.PE6) < 0.01 && def._probar.PE6 > 8.2 && def._probar.PE6 < 10, 'cae en el viraje de la fenolftaleína');
+  const pe6 = 14 + Math.log10(oh);
+  assert.ok(pe6 > 8.2 && pe6 < 10, 'cae en el viraje de la fenolftaleína');
+  assert.ok(plano(I('titulacion').mira.pasos.map(p => p.texto)).includes(`pH ${pe6.toFixed(2).replace('.', ',')}`));
   assert.equal(I('titulacion').juega.mision.logrado({ v: 25 }), true);
   assert.equal(I('titulacion').juega.mision.logrado({ v: 22.5 }), false);
-  assert.ok(Math.abs(def._probar.phTit(25) - 7) < 1e-6);
+  assert.match(plano(I('titulacion').juega.lectura({ v: 25 })), /pH 7\b/);
 });
 // Toda igualdad «a op b = c» escrita con números en los ejemplos (·, /, +, −) se rehace aquí.
 const leer = t => Number(String(t).replace(/\s/g, '').replace('−', '-').replace(',', '.'));
@@ -94,7 +100,7 @@ test('ejemplos: las cuentas simples escritas se cumplen, y ninguna cuenta con «
     assert.ok(!/\d\s*[·/+−]\s*\d[^.;:]*=\s*\d/.test(prosa), `${idea.id} ejemplo ${k + 1}: cuenta en la prosa: «${prosa}»`);
     if (!p.ecuacion) continue;
     const eq = plano(p.ecuacion);
-    for (const m of eq.matchAll(/(?:^|= )(\d+(?:,\d+)?) ([·/+−]) (\d+(?:,\d+)?)(?: ([·/]) (\d+(?:,\d+)?))? = (\d+(?:,\d+)?)(?! ×)/g)) {
+    for (const m of eq.matchAll(/(?:^|= )(\d+(?:,\d+)?) ([·/+−]) (\d+(?:,\d+)?)(?: ([·/]) (\d+(?:,\d+)?))? = (\d+(?:,\d+)?)(?![\d,⁰¹²³⁴⁵⁶⁷⁸⁹⁻]| ×)/g)) {
       const op = (a, o, b) => (o === '·' ? a * b : o === '/' ? a / b : o === '+' ? a + b : a - b);
       let v = op(leer(m[1]), m[2], leer(m[3]));
       if (m[4]) v = op(v, m[4], leer(m[5]));

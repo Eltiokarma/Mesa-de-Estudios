@@ -1,85 +1,19 @@
 {
- "descripcion": "Casos de plantillas/extrapolacion (etapa 16, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada se escribió aparte, leyendo cada texto del banco con su caso: la única alternativa defendible, no la marca del generador.",
+ "descripcion": "Casos de plantillas/extrapolacion (etapa 16, 10 dic; uno por cada texto del banco, seis por idea). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada se escribió aparte, leyendo cada texto del banco con su caso: la única alternativa defendible, no la marca del generador.",
  "casos": [
   {
    "semilla": "caso-0",
    "idea": "caso-nuevo",
    "entrada": {
     "tipo": "llevar",
-    "item": "domicilio"
+    "item": "lancha"
    },
    "esperado": {
-    "texto": "Depende de si muestra o no su recibo de luz."
+    "texto": "Probablemente lleguen más visitantes que en este año."
    }
   },
   {
    "semilla": "caso-1",
-   "idea": "condicional",
-   "entrada": {
-    "tipo": "condicion-examen",
-    "item": "asamblea"
-   },
-   "esperado": {
-    "texto": "No hay que esperar: empieza a las seis."
-   }
-  },
-  {
-   "semilla": "caso-2",
-   "idea": "mundos-posibles",
-   "entrada": {
-    "tipo": "cambio-examen",
-    "item": "hotel"
-   },
-   "esperado": {
-    "texto": "El hotel igual pudo llenarse, por el congreso."
-   }
-  },
-  {
-   "semilla": "caso-3",
-   "idea": "criterio-del-autor",
-   "entrada": {
-    "tipo": "autor",
-    "item": "quechua"
-   },
-   "esperado": {
-    "texto": "Que lo apoya: sirve para hablar con los abuelos."
-   }
-  },
-  {
-   "semilla": "caso-6",
-   "idea": "mundos-posibles",
-   "entrada": {
-    "tipo": "cambio-examen",
-    "item": "bebedero"
-   },
-   "esperado": {
-    "texto": "Seguirían comprando botellas."
-   }
-  },
-  {
-   "semilla": "caso-7",
-   "idea": "criterio-del-autor",
-   "entrada": {
-    "tipo": "autor-examen",
-    "item": "extintor"
-   },
-   "esperado": {
-    "texto": "Que cambien ese extintor ya, sin falta."
-   }
-  },
-  {
-   "semilla": "caso-8",
-   "idea": "caso-nuevo",
-   "entrada": {
-    "tipo": "llevar-examen",
-    "item": "charqui"
-   },
-   "esperado": {
-    "texto": "Allí la carne no quedaría igual de seca."
-   }
-  },
-  {
-   "semilla": "caso-9",
    "idea": "condicional",
    "entrada": {
     "tipo": "condicion-examen",
@@ -90,18 +24,7 @@
    }
   },
   {
-   "semilla": "caso-13",
-   "idea": "condicional",
-   "entrada": {
-    "tipo": "condicion",
-    "item": "final"
-   },
-   "esperado": {
-    "texto": "Tomás no pasa a la final."
-   }
-  },
-  {
-   "semilla": "caso-18",
+   "semilla": "caso-2",
    "idea": "mundos-posibles",
    "entrada": {
     "tipo": "cambio-examen",
@@ -112,7 +35,205 @@
    }
   },
   {
+   "semilla": "caso-3",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor",
+    "item": "bicicletas"
+   },
+   "esperado": {
+    "texto": "Que les dé un lugar seguro donde dejar sus bicicletas."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio-examen",
+    "item": "hotel"
+   },
+   "esperado": {
+    "texto": "Igual pudo llenarse por el congreso."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor-examen",
+    "item": "pantalla"
+   },
+   "esperado": {
+    "texto": "Que eso también es leer."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar-examen",
+    "item": "domicilio"
+   },
+   "esperado": {
+    "texto": "Depende de si muestra su recibo de luz."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion-examen",
+    "item": "final"
+   },
+   "esperado": {
+    "texto": "Tomás queda fuera de la final."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor-examen",
+    "item": "extintor"
+   },
+   "esperado": {
+    "texto": "Que cambien ese extintor ya, sin falta."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion",
+    "item": "sala"
+   },
+   "esperado": {
+    "texto": "Ayer había un profesor presente en la sala."
+   }
+  },
+  {
+   "semilla": "caso-18",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio-examen",
+    "item": "dental"
+   },
+   "esperado": {
+    "texto": "Los jueves se seguiría vacunando en la posta."
+   }
+  },
+  {
+   "semilla": "caso-22",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio",
+    "item": "techo"
+   },
+   "esperado": {
+    "texto": "Con lluvia, la formación ya podría ser en el patio."
+   }
+  },
+  {
    "semilla": "caso-23",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor",
+    "item": "quechua"
+   },
+   "esperado": {
+    "texto": "Que lo apoya: los abuelos guardan historias."
+   }
+  },
+  {
+   "semilla": "caso-24",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar",
+    "item": "alpaca"
+   },
+   "esperado": {
+    "texto": "Esa cría todavía puede recibir la vacuna."
+   }
+  },
+  {
+   "semilla": "caso-25",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion-examen",
+    "item": "leche"
+   },
+   "esperado": {
+    "texto": "Esta leche ya estaba pasada al hervirla."
+   }
+  },
+  {
+   "semilla": "caso-28",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar-examen",
+    "item": "quinua"
+   },
+   "esperado": {
+    "texto": "Allí, esa quinua crecería bien."
+   }
+  },
+  {
+   "semilla": "caso-30",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio",
+    "item": "bebedero"
+   },
+   "esperado": {
+    "texto": "Sin el bebedero seguirían comprando agua en botella."
+   }
+  },
+  {
+   "semilla": "caso-34",
+   "idea": "mundos-posibles",
+   "entrada": {
+    "tipo": "cambio",
+    "item": "tejedoras"
+   },
+   "esperado": {
+    "texto": "Probablemente venderían otra vez en su comunidad."
+   }
+  },
+  {
+   "semilla": "caso-36",
+   "idea": "caso-nuevo",
+   "entrada": {
+    "tipo": "llevar",
+    "item": "bus"
+   },
+   "esperado": {
+    "texto": "Ese alumno quedaría fuera del recorrido del bus."
+   }
+  },
+  {
+   "semilla": "caso-37",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion-examen",
+    "item": "asamblea"
+   },
+   "esperado": {
+    "texto": "No hay que esperar: empieza a las seis."
+   }
+  },
+  {
+   "semilla": "caso-43",
+   "idea": "criterio-del-autor",
+   "entrada": {
+    "tipo": "autor-examen",
+    "item": "cajones"
+   },
+   "esperado": {
+    "texto": "Que arme un huerto pequeño en su propio balcón."
+   }
+  },
+  {
+   "semilla": "caso-55",
    "idea": "criterio-del-autor",
    "entrada": {
     "tipo": "autor",
@@ -123,14 +244,25 @@
    }
   },
   {
-   "semilla": "caso-24",
+   "semilla": "caso-60",
    "idea": "caso-nuevo",
    "entrada": {
     "tipo": "llevar",
-    "item": "lancha"
+    "item": "charqui"
    },
    "esperado": {
-    "texto": "Probablemente lleguen más visitantes que este año."
+    "texto": "En ese puerto, la carne no quedaría igual de seca."
+   }
+  },
+  {
+   "semilla": "caso-93",
+   "idea": "condicional",
+   "entrada": {
+    "tipo": "condicion",
+    "item": "riego"
+   },
+   "esperado": {
+    "texto": "Hoy las familias riegan desde las cinco."
    }
   }
  ]
