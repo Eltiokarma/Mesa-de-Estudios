@@ -34,7 +34,7 @@ Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo m
 - **Regla nueva del validador** (`nucleo/teoria.js`, prueba `nucleo/teoria-regla-texto.test.js`): `regla.texto` y `regla.condicion` deben ser texto plano en toda unidad; las letras van en `regla.ecuacion`. Salió porque Corriente y circuitos mostraba «[object Object]».
 - **Lección de integración en paralelo:** los JSON de `catalogo/pruebas/` chocan en git al juntar etapas; se resuelven por estructura y los bloques de avance y verificador se reinsertan con `herramientas/integracion/` sobre la versión de `main`.
 - **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
-- **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más los decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
+- **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más las decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
 ## Cómo arrancar una sesión nueva
 
