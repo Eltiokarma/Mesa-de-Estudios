@@ -101,7 +101,7 @@
   const EJ_PLAN = {
     'equilibrio-dinamico': [...cinco('meseta', ['Medida cada 6 minutos', 'Empieza con 1,6 mol/L', 'Medida cada 4 minutos', 'Empieza con 2 mol/L', 'Una tabla que tarda más']),
       ...cinco('velocidad-inversa', ['Inversa con k = 0,5', 'Una k de 2 por minuto', 'Una k muy pequeña', 'Hay más A que B', 'Poca A y k grande']),
-      ...cinco('afirmacion', ['Lo que pasa con el NO₂', 'Una molécula que se parte', 'Cada segundo, dentro del tubo', 'Por qué el color no cambia', 'Ninguno de los dos se acaba'])],
+      ...cinco('afirmacion', ['Un tubo de cinco horas', 'Un balón de cinco horas', 'Un tubo de un mes', 'Un tubo de seis horas', 'Un frasco de dos días'])],
     'kc-kp': [...cinco('kc-directa', ['Kc del HI', 'Kc del NOCl', 'Kc del amoníaco', 'Kc del metanol', 'Kc del NO']),
       ...cinco('heterogeneo', ['Carbón y CO₂', 'Hierro y vapor de agua', 'Con agua líquida']), ...cinco('despejar', ['Despejar [SO₃] con raíz', 'Despejar el N₂O₄']),
       ...cinco('ecuacion-derivada', ['Al revés y a la mitad', 'Toda la ecuación por 2', 'Toda la ecuación a la mitad', 'La del NOCl, al revés', 'Al revés y por 2'])],
@@ -556,7 +556,7 @@
     },
     predice: {
       pregunta: 'Al tanque en equilibrio, con 2 atm de cada gas, se le inyecta argón, que no reacciona. El volumen y la temperatura no cambian, y la presión total sube a 6 atm. ¿Qué pasa con el equilibrio?',
-      datos: ['N₂O₄(g) ⇌ 2 NO₂(g)', 'Antes: p(NO₂) = 2 atm y p(N₂O₄) = 2 atm', 'El argón añade 2 atm a la presión total'],
+      datos: ['N₂O₄(g) ⇌ 2 NO₂(g)', 'Antes, en atm: p(NO₂) = 2 y p(N₂O₄) = 2', 'El argón añade 2 atm a la presión total'],
       voz: 'Subió la presión total. ¿Y la de cada gas?',
       opciones: [
         { id: 'c', texto: 'No se desplaza: las presiones parciales siguen iguales', correcta: true },
@@ -564,7 +564,7 @@
         { id: 'baja', texto: 'Va hacia NO₂: sus presiones parciales bajaron', error: 'PAR', siFuera: 'Bien que su fracción de la mezcla bajó. Pero la presión total subió en la misma medida: cada presión parcial sigue en 2 atm.' },
         { id: 'k', texto: 'Cambia Kp, porque cambió la mezcla', error: 'EQ10', siFuera: 'Bien que la mezcla tiene un gas más. Pero Kp solo cambia con la temperatura.' },
       ],
-      dibujo: lupa([tanque(2, [], 'total: 4 atm'), { titulo: 'Con argón', forma: 'caja', particulas: [{ e: 'Ar', n: 4 }], rotulo: 'total: 6 atm' }], { flechas: true, alt: 'El tanque con 4 NO₂ y 4 N₂O₄, y al lado el tanque con el argón añadido, donde solo se ve el argón.' }),
+      dibujo: lupa([tanque(2, [], 'total: 4 atm'), { titulo: 'Argón que entra', forma: 'caja', particulas: [{ e: 'Ar', n: 4 }], rotulo: '+2 atm de argón' }], { flechas: true, alt: 'El tanque con 4 NO₂ y 4 N₂O₄ (total 4 atm) y, al lado, solo el argón que se inyecta: 4 átomos, 2 atm más.' }),
       revelar: lupa([tanque(2, [], 'total: 4 atm'), tanque(2, [{ e: 'Ar', n: 4 }], 'total: 6 atm')], { flechas: true, alt: 'Antes y después de añadir argón: las mismas 4 NO₂ y 4 N₂O₄; se suman 4 átomos de argón.' }),
       coincide: 'Coincide: el argón sube la presión total, pero el NO₂ y el N₂O₄ siguen con 2 atm cada uno.',
       noCoincide: 'No se desplaza: el argón sube la presión total, pero el NO₂ y el N₂O₄ siguen con 2 atm cada uno.',
@@ -622,7 +622,7 @@
     aprendizaje: 'Comprimir lleva al lado con menos moles de gas; calentar favorece el sentido endotérmico y cambia K; el catalizador no desplaza.',
     actividad: 'Comprimir y expandir la mezcla en una jeringa y ver hacia dónde va.',
     lee: { tarjetas: [
-      { titulo: 'La mezcla en una jeringa', texto: 'La mezcla de N₂O₄ y NO₂ está ahora en una jeringa sellada de 1 L. Al empujar el émbolo, el mismo gas queda en menos volumen; al jalarlo, en más. La temperatura sigue en 100 °C.',
+      { titulo: 'La mezcla en una jeringa', texto: 'La mezcla de N₂O₄ y NO₂ está ahora en una jeringa sellada de 1 L. Al empujar el émbolo, el mismo gas queda en menos volumen; al jalarlo, en más. La temperatura sigue en 100 °C.',
         pieza: 'quim-equilibrio', dibujo: OBJ('jeringa', 'Jeringa sellada de 1 L') },
       { titulo: 'Las concentraciones saltan', texto: ['La concentración es moles entre volumen. Si el volumen ', V_, ' baja a la mitad, todas las concentraciones se duplican en ese instante, antes de que la reacción responda.'] },
       { titulo: 'Qué mirar', texto: ['Elige el volumen y mira Q justo después del cambio. Luego espera el nuevo equilibrio y fíjate en los moles de NO₂ de la lectura.'] },
@@ -636,7 +636,7 @@
       controles: [{ id: 'v', etiqueta: 'V', color: 'c-i', opciones: [{ valor: 1, texto: '1 L' }, { valor: 0.5, texto: '0,5 L' }, { valor: 2, texto: '2 L' }] },
         { id: 'm', etiqueta: 'Momento', opciones: [{ valor: 'justo', texto: 'Justo después' }, { valor: 'nuevo', texto: 'Nuevo equilibrio' }] }],
       dibujo: val => ({ datos: rectaQK(vol6(val).q, K0), estado: {} }),
-      lectura: val => { const x = vol6(val); return [V_, ` = ${f(val.v, 1)} L: Q ≈ ${f(x.q, 2)}, con ${f(x.moles.NO2, 2)} mol de NO₂`]; },
+      lectura: val => { const x = vol6(val); return [V_, ` = ${f(val.v, 1)} L: Q ${Math.abs(x.q - Math.round(x.q * 100) / 100) < 1e-9 ? '=' : '≈'} ${f(x.q, 2)}, con ${f(x.moles.NO2, 2)} mol de NO₂`]; },
       minimo: 3,
     },
     predice: {

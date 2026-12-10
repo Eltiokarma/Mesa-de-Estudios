@@ -481,7 +481,7 @@
     },
     regla: {
       texto: 'El seno de una suma no es la suma de los senos. Cada seno se multiplica por el coseno del otro ángulo, y los dos productos se suman. La fórmula también se lee de derecha a izquierda: una expresión con esa forma es el seno de la suma de sus dos ángulos.',
-      ecuacion: ['sen(', AL, ' + ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' + ', dI('cos '), AL, dO(' sen '), BE, SEP, 'sen 75° = sen 45° cos 30° + cos 45° sen 30°', SEP, 'sen 75° = ', dF('(√6 + √2)/4')],
+      ecuacion: ['sen(', AL, ' + ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' + ', dI('cos '), AL, dO(' sen '), BE, SEP, 'sen 75° = sen(45° + 30°)', SEP, 'sen 75° = ', dF('(√6 + √2)/4')],
       condicion: 'α y β son dos ángulos cualesquiera, medidos en la misma unidad.',
       voz: 'Cada seno, con el coseno del otro.',
       dibujo: { pieza: 'trig-pos', datos: MIRA1, estado: { corte: 5 } },
@@ -707,7 +707,7 @@
     },
     regla: {
       texto: 'El coseno de una suma junta coseno con coseno y seno con seno, y lleva el signo contrario al de la operación: la suma lleva menos y la resta lleva más. El seno de una resta conserva el menos. Estas fórmulas también se leen de derecha a izquierda.',
-      ecuacion: ['cos(', AL, ' ± ', BE, ') = ', dI('cos '), AL, dI(' cos '), BE, ' ∓ ', dO('sen '), AL, dO(' sen '), BE, SEP, 'sen(', AL, ' − ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' − ', dI('cos '), AL, dO(' sen '), BE, SEP, 'cos 105° = cos 60° cos 45° − sen 60° sen 45° = ', dF('(√2 − √6)/4')],
+      ecuacion: ['cos(', AL, ' ± ', BE, ') = ', dI('cos '), AL, dI(' cos '), BE, ' ∓ ', dO('sen '), AL, dO(' sen '), BE, SEP, 'sen(', AL, ' − ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' − ', dI('cos '), AL, dO(' sen '), BE, SEP, 'cos 105° = cos(60° + 45°)', SEP, 'cos 105° = ', dF('(√2 − √6)/4')],
       condicion: 'α y β son dos ángulos cualesquiera. En «±» y «∓» se lee arriba con arriba: con la suma va el menos.',
       voz: 'En el coseno, el signo va al revés.',
       dibujo: { pieza: 'trig-pos', datos: MIRA2, estado: { corte: 4 } },
@@ -904,7 +904,7 @@
       pasos: [
         { tipo: 'pide', texto: [`Piden la tangente del giro total: la altura de la mancha en la pared, en metros.`] },
         { tipo: 'datos', texto: [`Las tangentes de los dos giros: ${rT(x)} y ${rT(y)}. El segundo ${op === '+' ? 'sube: se suma' : 'baja: se resta'}.`] },
-        { tipo: 'regla', texto: [`La tangente de una ${op === '+' ? 'suma' : 'resta'} lleva denominador, con el signo contrario al de arriba:`], ecuacion: [(op === '+' ? D.tanS : D.tanR).slice(0, -1)] },
+        { tipo: 'regla', texto: [`La tangente de una ${op === '+' ? 'suma' : 'resta'} lleva denominador, con el signo contrario al de arriba:`], ecuacion: ['tan(α ' + op + ' β) = ', { frac: ['tan α ' + op + ' tan β', '1 ' + (op === '+' ? '−' : '+') + ' tan α tan β'] }] },
         { tipo: 'cuentas', texto: ['Primero el numerador, después el denominador y al final la división:'], ecuacion: cuentaTan(op, x, y, ok, `tan(α ${op} β)`) },
         { tipo: 'sentido', texto: [op === '+' ? `La mancha queda más arriba que la suma de las dos alturas sueltas, ${rT(rS(x, y))}.` : `La mancha bajó, pero no queda a ${rT(rR(x, y))}, la resta de las dos alturas sueltas.`] },
       ],
@@ -971,11 +971,11 @@
       datos: MIRA3,
       voz: 'La tangente se arma dividiendo el seno entre el coseno.',
       pasos: [
-        { estado: {}, texto: 'La tangente de la suma es el seno de la suma entre el coseno de la suma.', ecuacion: ['tan(', AL, ' + ', BE, ') = (sen ', AL, ' cos ', BE, ' + cos ', AL, ' sen ', BE, ') / (cos ', AL, ' cos ', BE, ' − sen ', AL, ' sen ', BE, ')'] },
-        { estado: {}, texto: 'Se divide cada término, arriba y abajo, entre cos α cos β. Cada seno entre su coseno se vuelve una tangente.', ecuacion: ['tan(', AL, ' + ', BE, ') = (tan ', AL, ' + tan ', BE, ') / (1 − tan ', AL, ' tan ', BE, ')'] },
+        { estado: {}, texto: 'La tangente de la suma es el seno de la suma entre el coseno de la suma.', ecuacion: ['tan(', AL, ' + ', BE, ') = ', { frac: [['sen ', AL, ' cos ', BE, ' + cos ', AL, ' sen ', BE], ['cos ', AL, ' cos ', BE, ' − sen ', AL, ' sen ', BE]] }] },
+        { estado: {}, texto: 'Se divide cada término, arriba y abajo, entre cos α cos β. Cada seno entre su coseno se vuelve una tangente.', ecuacion: ['tan(', AL, ' + ', BE, ') = ', { frac: [['tan ', AL, ' + tan ', BE], ['1 − tan ', AL, ' tan ', BE]] }] },
         { estado: {}, texto: 'En el dibujo, las tangentes de los giros son 1/2 y 1/3. El denominador es menor que 1: por eso la mancha queda más arriba que la torre.', ecuacion: ['1/2 + 1/3 = 5/6', SEP, '1 − 1/2 · 1/3 = 5/6', SEP, 'tan(', AL, ' + ', BE, ') = 5/6 ÷ 5/6 = 1'] },
         { estado: {}, texto: 'Con 60° y 30°, el producto de las tangentes es 1 y el denominador da 0: no se puede dividir, y la tangente de 90° no existe.', ecuacion: ['1 − √3 · √3/3 = 1 − 1 = 0'] },
-        { estado: {}, texto: 'Para una resta, β gira al revés y su tangente cambia de signo: cambian los dos signos de la fórmula.', ecuacion: ['tan(', AL, ' − ', BE, ') = (tan ', AL, ' − tan ', BE, ') / (1 + tan ', AL, ' tan ', BE, ')'] },
+        { estado: {}, texto: 'Para una resta, β gira al revés y su tangente cambia de signo: cambian los dos signos de la fórmula.', ecuacion: ['tan(', AL, ' − ', BE, ') = ', { frac: [['tan ', AL, ' − tan ', BE], ['1 + tan ', AL, ' tan ', BE]] }] },
       ],
     },
     regla: {
@@ -1280,7 +1280,7 @@
     const rot = [];
     if (o.aportes && x > 0) {
       seg.push({ de: [U[0], 0], a: U, color: 'o' }, { de: U, a: [P[0], U[1]], grosor: 'contorno', discontinua: true }, { de: [P[0], U[1]], a: P, color: 'i' });
-      const yL = P[1] - 0.12, xL = P[0] + (U[0] - P[0]) * (P[1] - yL) / (P[1] - U[1]) + 0.12;
+      const yL = P[1] - 0.12, xL = P[1] - U[1] > 0.2 ? P[0] + (U[0] - P[0]) * (P[1] - yL) / (P[1] - U[1]) + 0.12 : Math.max(P[0], U[0]) + 0.12;
       rot.push({ x: U[0] + 0.08, y: Math.max(U[1] / 2, 0.2), texto: 'a sen x', color: 'o', ancla: 'start' }, { x: xL, y: yL, texto: 'b cos x', color: 'i', ancla: 'start' });
     }
     if (o.diagonal) { seg.push({ de: [0, 0], a: P, color: 'f' }); rot.push({ x: P[0] * 0.3 - 0.1, y: P[1] * 0.3 + 0.05, texto: 'R', color: 'f', ancla: 'end' }); }
@@ -1518,13 +1518,13 @@
         { estado: {}, texto: 'La altura de P son dos aportes: lo que sube el largo y lo que sube el fondo.', ecuacion: ['altura de P = ', dO('2 sen '), X, ' + ', dI('1,5 cos '), X] },
         { estado: {}, texto: 'La diagonal OP no cambia mientras el ropero gira. Mide R, por Pitágoras, y forma con el largo un ángulo fijo, φ.', ecuacion: [dF('R'), ' = √(2² + 1,5²) = √6,25 = 2,5', SEP, 'cos ', FI, ' = 2/2,5 = 0,8', SEP, 'sen ', FI, ' = 1,5/2,5 = 0,6'] },
         { estado: {}, texto: 'La diagonal está girada x + φ sobre el piso. La altura de su punta, P, es R por el seno de ese ángulo.', ecuacion: ['altura de P = ', dF('R'), ' sen(', X, ' + ', FI, ')'] },
-        { estado: {}, texto: 'Es el seno de la suma, leído al revés: se saca R como factor común y aparecen cos φ y sen φ.', ecuacion: ['2 sen x + 1,5 cos x = 2,5 (0,8 sen x + 0,6 cos x)', SEP, '2,5 (sen x cos φ + cos x sen φ) = 2,5 sen(x + φ)'] },
+        { estado: {}, texto: 'Es el seno de la suma, leído al revés: se saca R como factor común y aparecen cos φ y sen φ.', ecuacion: ['2 sen x + 1,5 cos x', SEP, '= 2,5 (0,8 sen x + 0,6 cos x)', SEP, '= 2,5 (sen x cos φ + cos x sen φ)', SEP, '= 2,5 sen(x + φ)'] },
         { estado: {}, texto: 'Un seno vale 1 como máximo. La esquina llega a 2,5 m, con la diagonal vertical, y nunca a los 3,5 m de sumar los dos lados.', ecuacion: ['mayor valor = ', dF('R'), ' = 2,5 m'] },
       ],
     },
     regla: {
       texto: 'Una suma de un seno y un coseno del mismo ángulo se junta en un solo seno. Su amplitud, R, es la diagonal del rectángulo de lados a y b. Cuando x recorre todos los ángulos, la suma va de −R a R: su mayor valor es R, no a + b. Esta igualdad es una identidad auxiliar.',
-      ecuacion: [dO('a sen '), X, ' + ', dI('b cos '), X, ' = ', dF('R'), ' sen(', X, ' + ', FI, ')', SEP, dF('R'), ' = √(a² + b²)', SEP, 'cos ', FI, ' = a/R', SEP, 'sen ', FI, ' = b/R', SEP, '2 sen x + 1,5 cos x = 2,5 sen(x + φ)'],
+      ecuacion: [dO('a sen '), X, ' + ', dI('b cos '), X, ' = ', dF('R'), ' sen(', X, ' + ', FI, ')', SEP, dF('R'), ' = √(a² + b²)', SEP, 'cos ', FI, ' = a/R', SEP, 'sen ', FI, ' = b/R', SEP, '2 sen x + 1,5 cos x', SEP, '= 2,5 sen(x + φ)'],
       condicion: 'a y b son números fijos, no los dos cero, y x recorre todos los ángulos; si x está limitado a un tramo, hay que ver si x + φ llega a 90°.',
       voz: 'El tope es la diagonal, no la suma.',
       dibujo: { pieza: 'trig-pos', datos: MIRA5, estado: {} },

@@ -856,7 +856,7 @@
   // una sonda negativa, el campo no cambia y la fuerza se invierte (Predice; PRU, DIR y EL-ANULA, hipótesis).
   // =====================================================================================================================
   const Q3 = 4, ESC_S = 1.2;
-  const sondaFig = (r, q, o = {}) => FIG({ escena: 'mesa', vista: [-1.5, 14.5],
+  const sondaFig = (r, q, o = {}) => FIG({ escena: 'mesa', vista: [-2.5, 12.5],
     esferas: [{ x: 0, signo: (o.Q || Q3) > 0 ? '+' : '−', abajo: `Q = ${nC(o.Q || Q3)}`, r: 14 }, { x: r, signo: q > 0 ? '+' : '−', sonda: true, abajo: o.sinQ ? undefined : `q = ${nC(q)}` }],
     flechas: [...(o.F === false ? [] : [{ x: r, valor: Math.sign(q * (o.Q || Q3)) * Math.abs(Fmu(o.Q || Q3, q, r)), texto: o.F === '?' ? 'F = ?' : `F = ${mN(Math.abs(Fmu(o.Q || Q3, q, r)))}`, color: 'h' }]),
       ...(o.E ? [{ x: r, valor: Math.sign(o.Q || Q3) * EkN(Math.abs(o.Q || Q3), r) * 2, texto: o.E === true ? 'E' : o.E, nivel: 1 }] : [])],
@@ -878,10 +878,9 @@
       solucion: [{ texto: 'La carga por el campo:', ecuacion: [FF, ' = 4 × 10⁻⁹ · 5000 = ', pF('2 × 10⁻⁵ N')] }],
       respuesta: [FF, ' = ', pF('2 × 10⁻⁵ N'), ', en el sentido del campo'] },
     { nivel: 1, titulo: 'Medir el campo con una sonda',
-      figura: sondaFig(6, 2, { F: false, sinQ: true, Q: 3 }),
       enunciado: ['Una sonda con +2 nC siente una fuerza de 3 × 10⁻⁵ N en un punto. ¿Cuánto vale el campo eléctrico allí?'],
       datos: [D.campoDef, D.nC],
-      solucion: [{ texto: 'La fuerza entre la carga de la sonda:', ecuacion: ['E = ', frac('3 × 10⁻⁵', '2 × 10⁻⁹'), ' = ', neg('1,5 × 10⁴ N/C')] }],
+      solucion: [{ texto: 'El campo es la fuerza dividida entre la carga de la sonda:', ecuacion: ['E = ', frac('3 × 10⁻⁵', '2 × 10⁻⁹'), ' = ', neg('1,5 × 10⁴ N/C')] }],
       respuesta: ['E = ', neg('1,5 × 10⁴ N/C')] },
     { nivel: 1, titulo: '¿Hacia dónde apunta?',
       enunciado: ['Una esfera tiene −6 nC. En un punto a su derecha, ¿hacia dónde apunta el campo eléctrico?'],
@@ -967,7 +966,7 @@
       ],
       respuesta: [neg('B'), ', 50 kN/C'] },
     { nivel: 3, titulo: 'Una carga negativa entre dos fuentes',
-      figura: dosFuentes(2, -8, 9, 3),
+      figura: dosFuentes(2, -8, 9, 3, { cotas: [{ de: 0, a: 3, texto: '3 cm' }, { de: 3, a: 9, texto: '6 cm' }] }),
       enunciado: ['Una carga de +2 nC y otra de −8 nC están a 9 cm. En el punto P, a 3 cm de la positiva y entre las dos, se pone una carga de −5 nC. ¿Qué fuerza siente?'],
       alternativas: ['0 μN', '200 μN, hacia la carga de −8 nC', '100 μN, hacia la carga de +2 nC', '200 μN, hacia la carga de +2 nC', '40 μN, hacia la carga de +2 nC'],
       datos: [D.campoQ, D.k, D.sentido, D.campos, D.fuerzaE, D.nCcm],
@@ -1062,7 +1061,7 @@
         { id: 'anula', texto: 'El campo y la fuerza desaparecen', error: 'EL-ANULA',
           siFuera: 'Es cierto que +2 nC y −2 nC sumarían cero. Pero la sonda positiva ya no está: solo quedan la fuente y la sonda negativa, que se atraen.' },
       ],
-      dibujo: sondaFig(6, -2, { F: '?' , }),
+      dibujo: sondaFig(6, -2, { F: false }),
       revelar: sondaFig(6, -2, { E: 'E' }),
       coincide: 'Coincide: el campo lo pone la esfera y sigue igual; la sonda negativa siente la fuerza al revés, hacia la esfera.',
     },

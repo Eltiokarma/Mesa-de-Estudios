@@ -629,8 +629,8 @@
     const vol = c => porVolumen(ec, c), tem = c => porTemperatura(ec, c), [nr, np] = molesGas(ec), endo = DH[ec] > 0;
     const gas = `hay ${nr} ${nr === 1 ? 'mol' : 'moles'} de gas en los reactivos y ${np} en los productos`;
     return [
-      { id: 'comprimir', t: 'Comprimir la mezcla', mas: vol(true) === 'directa', por: `al comprimir va al lado con menos gas, y ${gas}`, cod: 'EQ11' },
-      { id: 'expandir', t: 'Aumentar el volumen', mas: vol(false) === 'directa', por: `al expandir va al lado con más gas, y ${gas}`, cod: 'EQ11' },
+      { id: 'comprimir', t: 'Comprimir la mezcla', mas: vol(true) === 'directa', por: nr === np ? `${gas}: con lo mismo a cada lado, el volumen no desplaza` : `al comprimir va al lado con menos gas, y ${gas}`, cod: 'EQ11' },
+      { id: 'expandir', t: 'Aumentar el volumen', mas: vol(false) === 'directa', por: nr === np ? `${gas}: con lo mismo a cada lado, el volumen no desplaza` : `al expandir va al lado con más gas, y ${gas}`, cod: 'EQ11' },
       { id: 'calentar', t: 'Calentar', mas: tem(true) === 'directa', por: `calentar favorece el sentido que absorbe calor, y la reacción directa lo ${endo ? 'absorbe' : 'libera'}`, cod: 'EQ8' },
       { id: 'enfriar', t: 'Enfriar', mas: tem(false) === 'directa', por: `enfriar favorece el sentido que libera calor, y la reacción directa lo ${endo ? 'absorbe' : 'libera'}`, cod: 'EQ8' },
       { id: 'catalizador', t: 'Añadir un catalizador', mas: false, por: 'el catalizador acelera igual la ida y la vuelta: llega antes al mismo equilibrio', cod: 'EQ12' },

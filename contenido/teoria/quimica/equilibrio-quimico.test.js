@@ -97,6 +97,11 @@ test('los ejemplos no repiten casos de «Ahora tú» ni de «Así se resuelve»,
     for (let s = 0; s < 200; s++) { otros.add(plano(idea.ahoraTu.generar(s).pregunta)); otros.add(plano(idea.resuelve.generar(s).enunciado)); }
     for (const e of idea.ejemplos) assert.ok(!otros.has(plano(e.enunciado)), `${idea.id}: «${plano(e.enunciado)}»`);
     assert.equal(new Set(idea.ejemplos.map(e => e.titulo)).size, 15, `${idea.id}: títulos repetidos`);
+    // El título no adelanta la alternativa correcta (lección 16): ninguna palabra de 5 letras o más del título está en ella.
+    for (const e of idea.ejemplos.filter(x => x.alternativas)) {
+      const resp = plano(e.respuesta).toLowerCase();
+      for (const w of e.titulo.toLowerCase().match(/[\p{L}]{5,}/gu) || []) assert.ok(!resp.includes(w), `${idea.id}: «${e.titulo}» adelanta «${resp}»`);
+    }
   }
 });
 test('el tiempo y el volumen, los dos turquesa, nunca van en el mismo ejercicio; K solo en violeta', () => {

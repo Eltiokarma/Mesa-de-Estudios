@@ -3580,61 +3580,61 @@
       "nombreUnidad": "Interés y descuento",
       "mide": "Del monto al capital con interés compuesto: se divide entre el factor de cada año, no se resta el porcentaje",
       "A": {
-        "enunciado": "Teodoro pidió un préstamo a una financiera que cobra 20 % anual de interés compuesto. No pagó nada y, a los 2 años, debía S/ 8640. ¿Cuánto le prestaron?",
+        "enunciado": "Teodoro tomó un préstamo de una financiera que cobra 25 % anual de interés compuesto. No abonó nada y, a los 2 años, le cobraron S/ 6250. ¿Cuánto le prestaron?",
         "datos": {
-          "M": 8640,
-          "r": 20,
+          "M": 6250,
+          "r": 25,
           "n": 2
         },
         "opciones": [
           {
-            "texto": "S/ 5529,60",
-            "valor": 5529.6,
+            "texto": "S/ 3515,63",
+            "valor": 3515.625,
             "error": "baja-el-porcentaje-cada-anio"
           },
           {
-            "texto": "S/ 6000",
-            "valor": 6000,
+            "texto": "S/ 4000",
+            "valor": 4000,
             "correcta": true
           },
           {
-            "texto": "S/ 5184",
-            "valor": 5184,
+            "texto": "S/ 3125",
+            "valor": 3125,
             "error": "resta-el-porcentaje-al-monto"
           },
           {
-            "texto": "S/ 6171,43",
-            "valor": 6171.43,
+            "texto": "S/ 4166,67",
+            "valor": 4166.67,
             "error": "divide-entre-el-factor-simple"
           }
         ]
       },
       "B": {
-        "enunciado": "Una comerciante pidió un crédito al 20 % anual de interés compuesto. Sin hacer pagos, a los 2 años su deuda llegó a S/ 4320. ¿Cuánto le prestaron?",
+        "enunciado": "Una comerciante se prestó dinero al 25 % anual de interés compuesto. No abonó nada y, a los 2 años, le cobraron S/ 3125. ¿Cuánto le prestaron?",
         "datos": {
-          "M": 4320,
-          "r": 20,
+          "M": 3125,
+          "r": 25,
           "n": 2
         },
         "opciones": [
           {
-            "texto": "S/ 3085,71",
-            "valor": 3085.71,
+            "texto": "S/ 2083,33",
+            "valor": 2083.33,
             "error": "divide-entre-el-factor-simple"
           },
           {
-            "texto": "S/ 2592",
-            "valor": 2592,
+            "texto": "S/ 1562,50",
+            "valor": 1562.5,
             "error": "resta-el-porcentaje-al-monto"
           },
           {
-            "texto": "S/ 2764,80",
-            "valor": 2764.8,
+            "texto": "S/ 1757,81",
+            "valor": 1757.8125,
             "error": "baja-el-porcentaje-cada-anio"
           },
           {
-            "texto": "S/ 3000",
-            "valor": 3000,
+            "texto": "S/ 2000",
+            "valor": 2000,
             "correcta": true
           }
         ]
@@ -3647,7 +3647,7 @@
       "nombreUnidad": "Interés y descuento",
       "mide": "Vencimiento común: cada plazo pesa según el valor nominal de su letra",
       "A": {
-        "enunciado": "Una librería debe dos letras: una de S/ 2000 que vence en 2 meses y otra de S/ 6000 que vence en 6 meses. Las reemplaza por una sola letra de S/ 8000. ¿Dentro de cuántos meses vence esa letra?",
+        "enunciado": "Una librería tiene que pagar una letra de S/ 2000 dentro de 2 meses y otra de S/ 6000 dentro de 6 meses. El banco le acepta cambiarlas por una única letra de S/ 8000. ¿Dentro de cuántos meses debe pagarla?",
         "datos": {
           "V1": 2000,
           "t1": 2,
@@ -3678,32 +3678,32 @@
         ]
       },
       "B": {
-        "enunciado": "Un vivero debe dos letras: una de S/ 3000 que vence en 3 meses y otra de S/ 1000 que vence en 7 meses. Las reemplaza por una sola letra de S/ 4000. ¿Dentro de cuántos meses vence esa letra?",
+        "enunciado": "Un vivero tiene que pagar una letra de S/ 4500 dentro de 2 meses y otra de S/ 1500 dentro de 6 meses. El banco le acepta cambiarlas por una única letra de S/ 6000. ¿Dentro de cuántos meses debe pagarla?",
         "datos": {
-          "V1": 3000,
-          "t1": 3,
-          "V2": 1000,
-          "t2": 7
+          "V1": 4500,
+          "t1": 2,
+          "V2": 1500,
+          "t2": 6
         },
         "opciones": [
           {
-            "texto": "4 meses",
-            "valor": 4,
+            "texto": "3 meses",
+            "valor": 3,
             "correcta": true
           },
           {
-            "texto": "10 meses",
-            "valor": 10,
+            "texto": "8 meses",
+            "valor": 8,
             "error": "suma-los-plazos"
           },
           {
-            "texto": "5 meses",
-            "valor": 5,
+            "texto": "4 meses",
+            "valor": 4,
             "error": "promedia-los-plazos"
           },
           {
-            "texto": "3 meses",
-            "valor": 3,
+            "texto": "2 meses",
+            "valor": 2,
             "error": "plazo-de-la-letra-mayor"
           }
         ]

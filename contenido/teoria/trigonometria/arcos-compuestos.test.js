@@ -146,7 +146,7 @@ test('nada roto en lo que se ve: sin undefined, NaN, «**», «_» ni «^» crud
 });
 
 test('el dibujo y la ecuación de cada regla son del mismo caso', () => {
-  assert.match(plano(idea('seno-suma').regla.ecuacion), /sen 75° = sen 45° cos 30°/);
+  assert.match(plano(idea('seno-suma').regla.ecuacion), /sen 75° = sen\(45° \+ 30°\)/);
   assert.match(idea('seno-suma').regla.dibujo.datos.alt, /75°/);
   assert.match(plano(idea('coseno-diferencia').regla.ecuacion), /cos 105°/);
   assert.match(idea('coseno-diferencia').regla.dibujo.datos.alt, /105°/);
