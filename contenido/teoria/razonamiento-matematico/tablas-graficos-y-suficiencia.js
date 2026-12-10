@@ -1498,7 +1498,7 @@
       hecho: 'Un sismo se ubica con tres estaciones',
       parrafos: [
         'Cuando la tierra tiembla, cada estación sísmica puede calcular a qué distancia ocurrió el sismo, pero no en qué dirección. Con una sola estación, el epicentro puede estar en cualquier punto de un círculo trazado a esa distancia.',
-        'Cada estación nueva traza su propio círculo, y el epicentro tiene que estar en todos a la vez. Por eso los sismólogos esperan la tercera estación: con ella queda un solo punto, el único en el que se cruzan los tres círculos.',
+        'Cada estación nueva traza su propio círculo, y el epicentro tiene que estar en todos a la vez. Por eso se usan al menos tres estaciones: con tres queda un solo punto, el único en el que se cruzan los tres círculos.',
       ],
       pregunta: {
         texto: 'Dos estaciones ya dieron su distancia al sismo. ¿Alcanzan esos dos datos para decir dónde fue el epicentro?',
