@@ -212,3 +212,46 @@ test('con la marca de calidad 2 puesta en una copia, el validador no encuentra n
   const copia = Object.assign({}, def, { calidad: 2 });
   assert.deepEqual(Teoria.problemas(copia, { semillas: 400 }), []);
 });
+
+// Auditoría del 10 dic (tercer tramo): olvidar el cuadrado se cuenta en SI, no con el atajo de nC y cm (antes salía 100
+// veces mayor); la carga que se reparte con una sola esfera no es EL8; los rótulos del papelito no se pisan.
+test('«sin el cuadrado», «con 2 · r» y el campo de una carga: el valor de cada error, rehecho en SI', () => {
+  const num = t => primerNumero(String(t).replace(/^unos /, ''));
+  for (let s = 0; s < 400; s++) {
+    for (const id of ['coulomb', 'campo']) {
+      const q = idea(id).ahoraTu.generar(s), t = plano(q.pregunta), ok = q.opciones.find(o => o.correcta);
+      let m = t.match(/con \+(\d+) nC y \+(\d+) nC están a (\d+) cm/);
+      if (m) {
+        const F = K * m[1] * n9 * m[2] * n9 / (m[3] / 100) ** 2;
+        assert.ok(cerca(num(ok.texto), F * 1e6), `${id} ${s}: ${ok.texto}`);
+        const o = q.opciones.find(x => x.error === 'EL-R2');
+        if (o) assert.ok(cerca(o.valor, K * m[1] * n9 * m[2] * n9 / (m[3] / 100) * 1e6), `${id} ${s}: sin cuadrado ${o.texto}`);
+      }
+      m = t.match(/a (\d+) cm de una carga puntual de \+(\d+) nC/);
+      if (m) {
+        const r = m[1] / 100, Q = m[2] * n9;
+        const o = q.opciones.find(x => x.error === 'EL-R2'), dob = q.opciones.find(x => x.error === 'EL-DOBLE');
+        if (o) assert.ok(cerca(o.valor, K * Q / r / 1000), `${id} ${s}: sin cuadrado ${o.texto}`);
+        if (dob) assert.ok(cerca(dob.valor, K * Q / (2 * r) / 1000), `${id} ${s}: con 2 · r ${dob.texto}`);
+      }
+      m = t.match(/misma carga están a (\d+) cm y se repelen con ([\d,]+) μN/);
+      if (m) {
+        const o = q.opciones.find(x => x.error === 'EL-R2');
+        if (o) assert.ok(cerca(o.valor, Math.sqrt(+m[2].replace(',', '.') * 1e-6 * (m[1] / 100) / K) / n9), `${id} ${s}: sin cuadrado ${o.texto}`);
+      }
+    }
+  }
+  const alt = (id, k) => idea(id).ejemplos[k - 1].alternativas;
+  assert.ok(alt('coulomb', 11).includes('7,2 μN'), 'Coulomb 11: sin el cuadrado, (3,2 × 10⁻⁴ − 8 × 10⁻⁵) · 0,03 N');
+  assert.ok(alt('coulomb', 14).includes('unos 17,3 nC'), 'Coulomb 14: √(9 × 10⁻⁵ · 0,03 / 9 × 10⁹) C');
+});
+
+test('EL8 (la carga se reparte por igual, y no según el potencial) no se usa para «repartir una sola carga»', () => {
+  for (let s = 0; s < 200; s++) for (const o of idea('electrizacion').ahoraTu.generar(s).opciones) assert.notEqual(o.error, 'EL8');
+});
+
+test('En el mundo de la pantalla: el dedo baja la capacidad del cruce (capacidad mutua)', () => {
+  const m = idea('serie-paralelo').mundo, ok = m.pregunta.opciones.find(o => o.correcta).texto;
+  assert.match(ok, /^Bajó/);
+  assert.ok(cerca(2.7e-12 / 3, 9e-13) && /9 × 10⁻¹³ F/.test(ok));
+});

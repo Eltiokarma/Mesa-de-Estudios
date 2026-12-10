@@ -106,3 +106,24 @@ test('datos en líneas cortas, sin la respuesta ni consejos; nada roto ni crudo 
     assert.ok(!/\^|\d\.\d/.test(todo), `semilla ${s}: «^» o decimal con punto`);
   }
 });
+
+// Auditoría del 10 dic: olvidar el cuadrado (o poner 2 · r) se cuenta en SI; antes salía con el atajo de nC y cm, cien
+// veces mayor que lo que de verdad da ese error.
+test('EL-R2 y EL-DOBLE: el valor que da ese error en SI (600 semillas)', () => {
+  let vistos = 0;
+  for (let s = 0; s < 600; s++) {
+    const p = gen.generar(s), d = p._datos;
+    for (const a of p.alternativas) {
+      if (a.correcta) continue;
+      let esp = null;
+      if (d.tipo === 'fuerza' && a.error.id === 'EL-R2') esp = K * d.a * 1e-9 * d.b * 1e-9 / (d.r / 100) * 1e6;
+      if (d.tipo === 'campoPunto' && a.error.id === 'EL-R2') esp = K * d.Q * 1e-9 / (d.r / 100) / 1000;
+      if (d.tipo === 'campoPunto' && a.error.id === 'EL-DOBLE') esp = K * d.Q * 1e-9 / (2 * d.r / 100) / 1000;
+      if (d.tipo === 'dosFuentes' && a.error.id === 'EL-R2') esp = Math.abs(K * d.a * 1e-9 / (d.x / 100) - K * d.b * 1e-9 / (d.y / 100)) / 1000;
+      if (esp === null) continue;
+      vistos++;
+      assert.ok(cerca(a.valor, esp), `semilla ${s} ${d.tipo} ${a.error.id}: ${a.valor} y ${esp}`);
+    }
+  }
+  assert.ok(vistos > 50, `vistos: ${vistos}`);
+});

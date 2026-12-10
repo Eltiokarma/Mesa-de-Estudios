@@ -128,6 +128,7 @@
         P_ > 1 && e('ID-PER', C * r / 100 * m, t => `Multiplicar capital, tasa y tiempo está bien, pero con ${m} da ${t}: así serían ${m} ${p.pl}. La tasa es ${per}, y ${m} meses son ${tF}.`),
         e('ID-PER', C * r / 100, t => `El ${f(r)} % de ${f(C)} da ${t}: es el interés de ${p.un} entero. El dinero estuvo ${m} meses, que son ${tF}.`),
         P_ > 1 && e('ID-PER', C * r / 100 / P_, t => `Hallar el interés de un mes está bien: ${t}. Pero el dinero estuvo ${m} meses, no uno.`),
+        P_ === 1 && e('ID-PER', C * r * 12 / 100 * m, t => `Pasar la tasa a anual, ${f(r * 12)} %, puede servir, pero usarla con ${m} meses da ${t}: con tasa anual, el tiempo va en años.`),
         P_ < 12 && e('ID-PER', C * r / 100 * m / 12, t => `Pasar ${m} meses a años está bien si la tasa es anual, y da ${t}. Pero aquí la tasa es ${per}: ${m} meses son ${tF}.`),
       ],
       enunciado: [cx.en({ C, r, per, m })], pregunta: [cx.pide],
@@ -146,6 +147,7 @@
       errores: [
         e('ID-INV', M * (1 - x), t2 => `Hallar que el interés es el ${f(x * 100)} % está bien, pero quitarle el ${f(x * 100)} % a ${f(M)} da ${t2}: ese porcentaje se toma del capital, no del monto.`),
         e('ID-CAP', M - C, t2 => `Las cuentas están bien, pero ${t2} es el interés: lo que el monto pasa del capital. Piden el capital.`),
+        e('ID-CAP', M, t2 => `${t2} es el monto: el capital ya junto con su interés. Piden el capital, lo que había al inicio.`),
         e('ID-PER', M / (1 + r / 100), t2 => `Dividir está bien, pero ${f(M)} ÷ ${f(1 + r / 100)} da ${t2}: así el dinero habría estado un solo año. Estuvo ${aniosMeses(t)}.`),
         e('ID-INV', M * (1 - r / 100), t2 => `Quitarle al monto el ${f(r)} % da ${t2}: ese es el interés de un solo año, y además se toma del capital, no del monto.`),
         !entero(t) && e('ID-PER', M / (1 + r / 100 * Math.floor(t)), t2 => `Dividir entre 1 más la tasa por el tiempo está bien, pero contar solo ${aniosT(Math.floor(t))} da ${t2}: faltan los 6 meses, medio año más.`),
@@ -311,23 +313,25 @@
   // Descuento de letras: 12 % a 24 % anual, o su parte del trimestre o del mes.
   const TASAS_D = { anual: [12, 15, 18, 24], trimestral: [3, 4, 4.5, 6], mensual: [1, 1.5, 2] };
   const CTX_A = [
-    { en: q => `Una distribuidora de Arequipa tiene una letra de ${sol(q.V)} que vence dentro de ${q.m} meses. El banco se la descuenta hoy, con descuento comercial al ${f(q.r)} % ${q.per}.`, pide: '¿Cuánto recibe la distribuidora?' },
-    { en: q => `Un molino de quinua cobra hoy una letra de ${sol(q.V)} a la que le faltan ${q.m} meses para vencer, con descuento comercial del ${f(q.r)} % ${q.per}.`, pide: '¿Cuánto recibe el molino?' },
+    { en: q => `Una distribuidora de Arequipa firmó hace ${mesesT(q.k)} una letra de ${sol(q.V)}, que vence dentro de ${q.m} meses. Hoy el banco se la descuenta, con descuento comercial al ${f(q.r)} % ${q.per}.`, pide: '¿Cuánto recibe la distribuidora?' },
+    { en: q => `Un molino de quinua tiene una letra de ${sol(q.V)} que se firmó hace ${mesesT(q.k)}. Hoy le faltan ${q.m} meses para vencer y la cobra en el banco, con descuento comercial del ${f(q.r)} % ${q.per}.`, pide: '¿Cuánto recibe el molino?' },
   ];
   function tActual(rng) {
     const cx = rng.elegir(CTX_A), per = rng.elegir(['anual', 'anual', 'trimestral', 'mensual']), P_ = PER[per].meses, r = rng.elegir(TASAS_D[per]);
     const V = rng.elegir([2000, 2400, 3000, 3600, 4500, 5000, 6000, 8000, 9000]), m = rng.elegir([2, 3, 4, 5, 6, 8, 9].filter(x => x !== P_));
-    const Dc = V * r / 100 * m / P_, A = V - Dc;
-    if (!exacto2(Dc)) return null;
+    const Dc = V * r / 100 * m / P_, A = V - Dc, k = rng.elegir([1, 2, 3, 4, 6]);
+    if (!exacto2(Dc) || k === m) return null;
     const p = PER[per], tF = m % P_ === 0 ? `${m / P_} ${p.pl}` : `${m}/${P_} de ${p.uno}`;
-    return cerrar(rng, { datos: { tipo: 'actual', V, r, per, m }, datos_: [D.dc, D.va, D.per], correcta: A, texto: sol,
+    return cerrar(rng, { datos: { tipo: 'actual', V, r, per, m, k }, datos_: [D.dc, D.va, D.per], correcta: A, texto: sol,
       errores: [
+        e('ID-ANT', V * (1 - r / 100 * (k + m) / P_), t => `Restar el descuento está bien, pero contar desde la firma, ${k + m} meses, da ${t}: el banco solo adelanta los ${m} meses que faltan.`),
+        e('ID-ANT', V * (1 - r / 100 * k / P_), t => `Restar el descuento está bien, pero contar los ${mesesT(k)} que ya pasaron da ${t}: el descuento es por lo que falta, ${m} meses.`),
         e('ID-CAP', Dc, t => `La cuenta del descuento está bien, pero ${t} es lo que se queda el banco. Se recibe el valor nominal menos eso.`),
         e('ID-PER', V * (1 - r / 100), t => `Descontar el ${f(r)} % entero da ${t}: así faltaría ${p.un} completo. Faltan ${m} meses, que son ${tF}.`),
         e('ID-CAP', V + Dc, t => `La cuenta del descuento está bien, pero sumarlo da ${t}: por cobrar antes se recibe menos que el valor nominal.`),
         P_ > 1 && e('ID-PER', V * (1 - r / 100 * m), t => `Restar el descuento está bien, pero tomar ${f(r)} % por cada mes da ${t}: la tasa es ${per}, y ${m} meses son ${tF}.`),
       ],
-      enunciado: [cx.en({ V, r, per, m })], pregunta: [cx.pide],
+      enunciado: [cx.en({ V, r, per, m, k })], pregunta: [cx.pide],
       solucion: [['Descuento: ', v('a', f(V)), ' × ', v('b', `${f(r)}/100`), ` × ${m % P_ === 0 ? m / P_ : `${m}/${P_}`} = ${f(Dc)}.`], [`Recibe ${f(V)} − ${f(Dc)} = ${f(A)}.`]] });
   }
   const CTX_R = [
@@ -547,7 +551,7 @@
       case 'periodos': { const m = 12 / Pm(d.per); return r2(d.C * Math.pow(1 + d.j / m / 100, d.n)); }
       case 'tea': { const m = 12 / Pm(d.per); return r2((Math.pow(1 + d.j / m / 100, m) - 1) * 100); }
       case 'nominal': return 2 * (Math.sqrt(d.M / d.C) - 1) * 100;
-      case 'actual': return d.V * (1 - d.r / 100 * d.m / Pm(d.per));
+      case 'actual': return d.V * (1 - d.r / 100 * d.m / Pm(d.per));   // el tiempo que ya pasó (k) no cuenta
       case 'tasa': return (d.V - d.A) / d.V / d.m * Pm(d.pq) * 100;
       case 'letras': return d.S / (2 - d.r3 / 3 * (d.t1 + d.t2) / 100);
       case 'actual-r': return d.V / (1 + d.r / 100 * d.m / Pm(d.per));

@@ -1235,9 +1235,9 @@
     return {
       alt: `Una canica P colgada a ${f(h)} sobre un espejo acostado y su simétrico P′ a ${f(h)} debajo, en la misma perpendicular al espejo, que lo toca en H`,
       tresD: TD, vista: { x: [-3.6, 3.6], y: [-3.6, 3.4] },
-      puntos: [pt('P', P, { rotulo: 'P', color: 'o', lado: 0 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: 0 }), pt('H', H, { rotulo: 'H', lado: 200 })],
+      puntos: [pt('P', P, { rotulo: 'P', color: 'o', lado: 0 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: 0 }), pt('H', H, { rotulo: 'H', lado: 180, lejos: 6 })],
       regiones: [{ puntos: [[-2.5, 0, -2], [2.5, 0, -2], [2.5, 0, 2], [-2.5, 0, 2]], color: 'i', opacidad: 0.16, sinBorde: false }],
-      segmentos: [{ de: 'P', a: 'H', color: 'o', grosor: 'variable', texto: f(h) }, { de: 'H', a: 'Q', color: 'f', grosor: 'variable', discontinua: true, texto: f(h) }],
+      segmentos: [{ de: 'P', a: 'H', color: 'o', grosor: 'variable', marcas: 1 }, { de: 'H', a: 'Q', color: 'f', grosor: 'variable', discontinua: true, marcas: 1 }],
 
     };
   };
@@ -1501,7 +1501,7 @@
         { s: 'H', t: 'donde la perpendicular toca el espejo' },
       ],
       controles: [
-        { id: 'h', etiqueta: 'altura de P', min: 0.5, max: 2.5, paso: 0.5, inicio: 1, unidad: '', decimales: 1, color: 'c-o' },
+        { id: 'h', etiqueta: 'altura de P', min: 0.5, max: 2.5, paso: 0.5, inicio: 2, unidad: '', decimales: 1, color: 'c-o' },
         { id: 'x', etiqueta: 'P a lo ancho', min: -1.5, max: 1.5, paso: 0.5, inicio: 0, unidad: '', decimales: 1 },
       ],
       dibujo: v => ({ datos: planoFig(v.h, v.x), estado: {} }),

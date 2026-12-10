@@ -64,8 +64,8 @@ function leer(p) {
     return { tipo: 'nominal', C, M, r_: x };
   }
   if (/descuento comercial (al|del) .*¿Cuánto recibe/.test(t)) {
-    const meses = N(t.match(/(\d+) meses/)[1]), V = S[0];
-    return { tipo: 'actual', V, ...T, meses, Dc: V * T.r * meses / (100 * T.P), r_: V - V * T.r * meses / (100 * T.P) };
+    const meses = N(t.match(/(?:vence dentro de|le faltan) (\d+) meses/)[1]), k = N(t.match(/hace (\d+) mes/)[1]), V = S[0];
+    return { tipo: 'actual', V, ...T, meses, k, Dc: V * T.r * meses / (100 * T.P), r_: V - V * T.r * meses / (100 * T.P) };
   }
   if ((m = t.match(/tasa (anual|semestral|trimestral|bimestral) de descuento/))) {
     const [V, A] = S, meses = N(t.match(/(\d+) meses/)[1]), Pq = MESES[m[1]];
@@ -106,23 +106,23 @@ const recalcular = p => leer(p).r_;
 
 // El valor que da cada error, rehecho aquí desde lo leído (no desde el generador).
 const ERRORES = {
-  interes: q => [q.C + q.r_, q.C * q.r / 100 * q.meses, q.C * q.r / 100, q.C * q.r / 100 / q.P, q.C * q.r / 100 * q.meses / 12],
-  capital: q => [q.M * (1 - q.r * q.años / 100), q.M - q.r_, q.M / (1 + q.r / 100), q.M * (1 - q.r / 100), q.M / (1 + q.r / 100 * q.años * 12), q.M / (1 + q.r / 100 * Math.floor(q.años))],
-  tiempo: q => [q.r_ / 12, q.M / (q.C * q.r / 100) * 12, (q.M - q.C) / (q.M * q.r / 100) * 12, q.r_ * 30],
-  monto: q => { const fa = 1 + q.r / 100; return [q.C * (1 + q.n * q.r / 100), q.r_ - q.C, q.C * fa, q.r_ * fa, q.C * fa * q.n]; },
-  'capital-c': q => { const fa = 1 + q.r / 100; return [q.M * (1 - q.r / 100) ** q.n, q.M * (1 - q.n * q.r / 100), q.M / (1 + q.n * q.r / 100), q.M / fa]; },
+  interes: q => [q.C + q.r_, q.C * q.r / 100 * q.meses, q.C * q.r / 100, q.C * q.r / 100 / q.P, q.C * q.r / 100 * q.meses / 12, q.C * q.r * 12 / 100 * q.meses],
+  capital: q => [q.M * (1 - q.r * q.años / 100), q.M - q.r_, q.M / (1 + q.r / 100), q.M * (1 - q.r / 100), q.M, q.M / (1 + q.r / 100 * q.años * 12), q.M / (1 + q.r / 100 * Math.floor(q.años))],
+  tiempo: q => [q.r_ / 12, q.M / (q.C * q.r / 100) * 12, (q.M - q.C) / (q.M * q.r / 100) * 12, q.r_ * 30, 12 * q.C * q.r / 100 / (q.M - q.C)],
+  monto: q => { const fa = 1 + q.r / 100; return [q.C * (1 + q.n * q.r / 100), q.r_ - q.C, q.C * fa, q.r_ * fa, q.C * fa * q.n, q.C + q.r_]; },
+  'capital-c': q => { const fa = 1 + q.r / 100; return [q.M * (1 - q.r / 100) ** q.n, q.M * (1 - q.n * q.r / 100), q.M / (1 + q.n * q.r / 100), q.M / fa, q.M - q.r_, q.r_ / fa]; },
   diferencia: q => { const x = q.r / 100; return [q.D / x, 2 * q.r_, q.D / (2 * x), q.r_ / 2, q.r_ * (1 + x) ** 2]; },
-  periodos: q => { const i = q.j * q.P / 12 / 100; return [q.C * (1 + q.j / 100 * q.n * q.P / 12), q.C * (1 + i), q.C * (1 + q.j / 100) ** q.n, q.r_ - q.C, q.C * (1 + i) ** (q.n * 12 / q.P)]; },
-  tea: q => [q.j, q.i, q.j * q.mm, q.j + q.i * q.i / 100 * q.mm, ((1 + q.i / 100) ** (q.mm + 1) - 1) * 100],
-  nominal: q => { const tea = (q.M / q.C - 1) * 100; return [tea, q.r_ / 2, tea / 2, 2 * tea]; },
-  actual: q => [q.Dc, q.V * (1 - q.r / 100), q.V + q.Dc, q.V * (1 - q.r / 100 * q.meses)],
-  tasa: q => { const D = q.V - q.A; return [D / q.V * 100 / q.meses, D / q.V * 100, D / q.A * 100 / q.meses * q.Pq, D / q.V * 100 / q.meses * 12]; },
-  letras: q => [q.S / 2, q.S / (2 - q.r3 * (q.t1 + q.t2) / 100), q.S / (2 * q.b), q.S / (2 * q.a)],
-  'actual-r': q => [q.V * (1 - q.x), q.V * (1 + q.x), q.V - q.r_, q.V / (1 + q.r / 100)],
-  comercial: q => [q.Dr, q.A, q.Dr / (1 + q.x), q.V],
-  'nominal-r': q => [q.A, q.V * (1 + q.x), q.Dc + q.Dr, q.Dc * q.Dr / (q.Dc + q.Dr), (q.Dc - q.Dr) / q.x],
+  periodos: q => { const i = q.j * q.P / 12 / 100; return [q.C * (1 + q.j / 100 * q.n * q.P / 12), q.C * (1 + i), q.C * (1 + q.j / 100) ** q.n, q.r_ - q.C, q.C * (1 + i) ** (q.n * 12 / q.P), q.C + q.r_]; },
+  tea: q => [q.j, q.i, q.j * q.mm, q.j + q.i * q.i / 100 * q.mm, ((1 + q.i / 100) ** (q.mm + 1) - 1) * 100, ((1 + q.i / 100) ** (q.mm - 1) - 1) * 100, ((1 + q.j / 100) ** q.mm - 1) * 100],
+  nominal: q => { const tea = (q.M / q.C - 1) * 100; return [tea, q.r_ / 2, tea / 2, 2 * tea, q.r_ / 4]; },
+  actual: q => [q.Dc, q.V * (1 - q.r / 100), q.V + q.Dc, q.V * (1 - q.r / 100 * q.meses), q.V * (1 - q.r / 100 * (q.k + q.meses) / q.P), q.V * (1 - q.r / 100 * q.k / q.P)],
+  tasa: q => { const D = q.V - q.A; return [D / q.V * 100 / q.meses, D / q.V * 100, D / q.A * 100 / q.meses * q.Pq, D / q.V * 100 / q.meses * 12, D / q.V * 100 / q.Pq]; },
+  letras: q => [q.S / 2, q.S / (2 - q.r3 * (q.t1 + q.t2) / 100), q.S / (2 * q.b), q.S / (2 * q.a), q.S / (2 - 2 * q.r3 / 3 * (q.t1 + q.t2) / 100), q.S / 2 * (1 - q.r3 / 3 * (q.t1 + q.t2) / 200)],
+  'actual-r': q => [q.V * (1 - q.x), q.V * (1 + q.x), q.V - q.r_, q.V / (1 + q.r / 100), q.V / (1 + q.r / 100 * q.meses)],
+  comercial: q => [q.Dr, q.A, q.Dr / (1 + q.x), q.V, q.Dr * q.x],
+  'nominal-r': q => [q.A, q.V * (1 + q.x), q.Dc + q.Dr, q.Dc * q.Dr / (q.Dc + q.Dr), (q.Dc - q.Dr) / q.x, q.A + q.Dc],
   dos: q => vc(q), tres: q => vc(q),
-  cambio: q => [q.V, q.V / (1 - q.rm * q.t2 / 100), q.V * (1 + q.rm * (q.t2 - q.t1) / 100), q.A, q.V * (1 - q.rm * q.t2 / 100) / (1 - q.rm * q.t1 / 100)],
+  cambio: q => [q.V, q.V / (1 - q.rm * q.t2 / 100), q.V * (1 + q.rm * (q.t2 - q.t1) / 100), q.A, q.V * (1 - q.rm * q.t2 / 100) / (1 - q.rm * q.t1 / 100), q.V * (1 + q.rm * q.t2 / 100)],
 };
 function vc(q) {
   const ts = q.ls.map(l => l.t), n = ts.length, mayor = q.ls.reduce((a, l) => (l.V > a.V ? l : a));
@@ -212,8 +212,8 @@ test('Datos: lista no vacía, líneas de 22 palabras o menos, sin consejos ni la
       // El valor de la respuesta no está en los Datos (salvo dentro de un número más largo).
       if (correcta.length >= 3) assert.ok(!new RegExp(`(^|[^\\d,/])${correcta.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d,])`).test(l) || p._datos.tipo === 'nominal', `${idea} ${s}: «${l}» trae ${correcta}`);
     }
-    const visto = plano(p.enunciado) + plano(p.pregunta) + p.datos.join(' ') + p.alternativas.map(a => a.texto).join(' | ') + plano(p.solucion) + p.alternativas.filter(a => a.error).map(a => a.error.explicacion).join(' ');
-    assert.ok(!/\bnull\b|\bNaN\b|\bundefined\b|\[object|\b1 meses\b|\b1 años\b|(^|\D)\d \d{3}(?!\d)|S\/ \d+,\d(?!\d)|[_^]/.test(visto.replace(/D_c|D_r|V_n|V_a/g, '')), `${idea} ${s}: ${visto}`);
+    const visto = plano(p.enunciado) + ' ' + plano(p.pregunta) + ' ' + p.datos.join(' ') + ' | ' + p.alternativas.map(a => a.texto).join(' | ') + ' | ' + p.solucion.map(plano).join(' ') + ' ' + p.alternativas.filter(a => a.error).map(a => a.error.explicacion).join(' ');
+    assert.ok(!/\bnull\b|\bNaN\b|\bundefined\b|\[object|(^|[^\d,])1 (meses|años)\b|(^|\D)\d \d{3}(?!\d)|S\/ \d+,\d(?!\d)|[_^]/.test(visto.replace(/D_c|D_r|V_n|V_a/g, '')), `${idea} ${s}: ${visto}`);
   }
 });
 

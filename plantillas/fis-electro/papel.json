@@ -16,7 +16,7 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Dos esferitas con +4 nC y +6 nC están a 6 cm una de otra. ¿Con qué fuerza se repelen, en micronewtons? Datos: Ley de Coulomb: F = k · q₁ · q₂ / r², con las cargas sin signo. k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 μN = 10⁻⁶ N. Alternativas: A) 60 μN   B) 360 μN   C) 25 μN   D) 0,006 μN",
+      "enunciado": "Dos esferitas con +4 nC y +6 nC están a 6 cm una de otra. ¿Con qué fuerza se repelen, en micronewtons? Datos: Ley de Coulomb: F = k · q₁ · q₂ / r², con las cargas sin signo. k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 μN = 10⁻⁶ N. Alternativas: A) 60 μN   B) 3,6 μN   C) 25 μN   D) 0,006 μN",
       "respuesta": "A) 60 μN",
       "pasos": [
         "En coulombs y metros: F = 9 × 10⁹ · 4 × 10⁻⁹ · 6 × 10⁻⁹ / 0,06².",
@@ -26,7 +26,7 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Una esfera pequeña tiene una carga de +6 nC. Un punto está a 3 cm de su centro. ¿Cuánto vale el campo eléctrico en ese punto, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 1 800 kN/C   B) 180 kN/C   C) 60 kN/C   D) 90 kN/C",
+      "enunciado": "Una esfera pequeña tiene una carga de +6 nC. Un punto está a 3 cm de su centro. ¿Cuánto vale el campo eléctrico en ese punto, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 1 800 kN/C   B) 1,8 kN/C   C) 60 kN/C   D) 0,9 kN/C",
       "respuesta": "C) 60 kN/C",
       "pasos": [
         "E = 9 × 10⁹ · 6 × 10⁻⁹ / 0,03² = 60 000 N/C.",
@@ -76,7 +76,7 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Una carga de +8 nC y otra de −4 nC están a 6 cm. El punto P está entre ellas, a 3 cm de la primera. ¿Cuánto vale el campo eléctrico en P, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². El campo sale de las cargas positivas y entra a las negativas. Los campos se suman como flechas: a favor se suman, en contra se restan. 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 120 kN/C   B) 360 kN/C   C) 80 kN/C   D) 40 kN/C",
+      "enunciado": "Una carga de +8 nC y otra de −4 nC están a 6 cm. El punto P está entre ellas, a 3 cm de la primera. ¿Cuánto vale el campo eléctrico en P, en kN/C? Datos: Campo de una carga puntual Q a una distancia r: E = k · Q / r². k = 9 × 10⁹ N·m²/C². El campo sale de las cargas positivas y entra a las negativas. Los campos se suman como flechas: a favor se suman, en contra se restan. 1 nC = 10⁻⁹ C. 1 cm = 0,01 m; 1 kN/C = 1000 N/C. Alternativas: A) 120 kN/C   B) 3,6 kN/C   C) 80 kN/C   D) 40 kN/C",
       "respuesta": "A) 120 kN/C",
       "pasos": [
         "Campos en P: 80 kN/C y 40 kN/C.",

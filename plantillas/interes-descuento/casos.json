@@ -61,8 +61,8 @@
       "entrada": {
         "idea": "simple-compuesto",
         "tipo": "capital-c",
-        "M": 6272,
-        "r": 12,
+        "M": 6050,
+        "r": 10,
         "n": 2
       },
       "esperado": {
@@ -155,10 +155,10 @@
       "entrada": {
         "idea": "descuento",
         "tipo": "letras",
-        "S": 9100,
+        "S": 9300,
         "r3": 6,
-        "t1": 3,
-        "t2": 6
+        "t1": 2,
+        "t2": 5
       },
       "esperado": {
         "respuesta": 5000
@@ -192,7 +192,8 @@
         "V": 8000,
         "r": 12,
         "per": "anual",
-        "m": 9
+        "m": 9,
+        "k": 4
       },
       "esperado": {
         "respuesta": 7280
