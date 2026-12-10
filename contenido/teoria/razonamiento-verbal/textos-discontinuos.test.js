@@ -97,7 +97,7 @@ const CLAVE = {
   'Jornada de limpieza': 'bolsas',
   'Taller de robótica': 'junio, con 26',
   'Fruta en el quiosco': '^Subió cada mes',
-  'Semana de la lectura': '^Ningún día tuvo más',
+  'Semana de la lectura': '^Ningún día se prestó más',
   'Campaña de abrigo': 'Qué día se entregará',
   'Feria de ciencias': 'primer puesto a 5.º B',
   'Cloro en las piletas': '=La de la escuela',
@@ -108,9 +108,9 @@ const CLAVE = {
   'Reciclaje en el barrio': 'cuánto plástico se recogió',
   'Día del logro': 'presentaron un proyecto',
   'Venta de truchas': '^El domingo se vendieron más',
-  'Taller de teatro': 'Cuántos ensayos',
+  'Taller de teatro': 'Cuántas veces ensayan',
   'Kermés del colegio': '560', // 70 platos a S/ 8
-  'Museo del colegio': 'segundo sábado',
+  'Museo del colegio': '=El sábado 2',
   'Limpieza de la orilla': 'recogieron 34 kilos de plástico',
   // Idea 4: lo que los datos permiten decir
   'Noticias de la cooperativa': 'subió en un año',
@@ -134,7 +134,7 @@ const CLAVE = {
   'Consumo de agua': 'junio se consumió menos',
   'Simulacro de noviembre': 'parte mayor de su turno', // 8 de 10 y 20 de 40
   'Encuesta de lonchera': 'Entre los encuestados',
-  'Club de ajedrez': 'subió de marzo a mayo',
+  'Club de ajedrez': 'subiendo de marzo a mayo',
   'Talleres de la tarde': 'En teatro terminó una parte mayor', // 9 de 10 y 30 de 40
   'Carné de biblioteca': 'alumnos de 5.º C tienen carné',
   'Simulacro por aulas': '^Faltan datos',

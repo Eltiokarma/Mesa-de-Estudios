@@ -109,12 +109,22 @@
     return d;
   }
   const pilaFig = (x, y, ver, estado) => CEL(pilaDatos(x, y, ver), estado);
-  // La escala de potenciales (pieza recta): los pares de `ids`, con sus rótulos repartidos en filas para que no choquen.
+  // La escala de potenciales (pieza recta): los pares de `ids`, rotulados con el símbolo del metal (H₂ para el hidrógeno)
+  // y repartidos en filas para que no choquen: cada rótulo va en la fila más baja donde queda a 34 px del anterior.
+  const simb = id => par(id).red;
   function escala(ids, extra = [], o = {}) {
-    const orden = ids.slice().sort((a, b) => E0(a) - E0(b));
-    return Object.assign({ min: -2.5, max: 1, paso: 0.5, cada: 1, variable: 'E°', color: 'f', sufijo: ' V', decimales: 1, filas: 4,
-      elementos: [...orden.map((x, i) => ({ tipo: 'punto', x: E0(x), rotulo: parT(x), fila: 1 + (i % 3), abierto: true })), ...extra],
+    const orden = ids.slice().sort((a, b) => E0(a) - E0(b)), px = x => (x + 2.5) * 282 / 3.5, ult = [];
+    const el = orden.map(x => {
+      let f = 1;
+      while (ult[f] !== undefined && px(E0(x)) - ult[f] < 34) f++;
+      ult[f] = px(E0(x));
+      return Object.assign({ tipo: 'punto', x: E0(x), rotulo: simb(x), fila: f, abierto: true }, (o.llenos || []).includes(x) ? { abierto: false } : {});
+    });
+    const filas = Math.max(2, ult.length - 1);
+    const r = Object.assign({ min: -2.5, max: 1, paso: 0.5, cada: 1, variable: 'E°', color: 'f', sufijo: ' V', decimales: 1, filas, elementos: [...el, ...extra],
       alt: `Escala de potenciales estándar de reducción, en voltios: ${orden.map(x => `${parT(x)} ${fV(E0(x))}`).join('; ')}.` }, o);
+    delete r.llenos;
+    return r;
   }
   const REC = (datos, estado = {}) => ({ pieza: 'recta', datos, estado });
   const salto = (a, b, rotulo, extra = {}) => Object.assign({ tipo: 'salto', a, b, color: 'f', rotulo, fila: 0 }, extra);

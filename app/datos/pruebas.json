@@ -5,6 +5,30 @@
    "version": "1.4.0",
    "minutos": 15,
    "errores": {
+    "LGC-DOB-suma-sin-restar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los dos cardinales sin restar los elementos comunes, que quedan contados dos veces"
+    },
+    "TAL-RESTA-DOBLE-resta-dos-veces": {
+     "respaldo": "hipotesis",
+     "describe": "Resta los elementos comunes dos veces, como si hubiera que quitarlos de los dos conjuntos"
+    },
+    "TAL-SUMA-INTER-suma-los-comunes": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los elementos comunes en vez de restarlos"
+    },
+    "LGC-DUP-cuenta-el-repetido": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta dos veces un elemento escrito dos veces en la lista del conjunto"
+    },
+    "LGC-SUB-sin-el-vacio": {
+     "respaldo": "parcial",
+     "describe": "Deja fuera el conjunto vacío al contar los subconjuntos (Zazkis y Gunn 1997, por verificar en el original)"
+    },
+    "TAL-DOBLE-suma-en-vez-de-multiplicar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
+    },
     "MT4-lineal": {
      "respaldo": "parcial",
      "describe": "Saca el factor k del determinante una sola vez, como si det(kA) fuera k · det A (Aygör y Özdağ, 2012)"
@@ -2000,6 +2024,26 @@
     "MG-hilo-uno-sobre-d2": {
      "respaldo": "hipotesis",
      "describe": "Hace bajar el campo del hilo con 1/d², como la fuerza de Coulomb"
+    },
+    "MG-mismo-sentido-se-suman": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los campos de dos corrientes del mismo sentido en el punto medio, cuando ahí apuntan a lados contrarios y se restan"
+    },
+    "MG-solo-el-cable-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta solo el campo del cable con más corriente y olvida el del otro"
+    },
+    "MG-periodo-crece-con-v": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que con más rapidez la vuelta dura más, porque el círculo es más grande (el período no depende de v)"
+    },
+    "MG-periodo-baja-con-v": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que con más rapidez la vuelta dura menos, como si el radio no cambiara"
+    },
+    "MG-periodo-sin-2pi": {
+     "respaldo": "hipotesis",
+     "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
     },
     "MG8-MG9-contra-el-campo": {
      "respaldo": "documentado",
@@ -4897,6 +4941,30 @@
     "RMP262-la-cara": {
      "respaldo": "hipotesis",
      "describe": "Suma la cara de arriba en vez de su opuesta, la tapada"
+    },
+    "DF-07-una-vuelta-menos": {
+     "respaldo": "hipotesis",
+     "describe": "Responde el valor con que empezó la última vuelta, antes de que el cuerpo lo cambie"
+    },
+    "DF-07-una-vuelta-mas": {
+     "respaldo": "hipotesis",
+     "describe": "Da una vuelta más aunque el rombo ya dice que no"
+    },
+    "DF-06-el-limite": {
+     "respaldo": "hipotesis",
+     "describe": "Responde el número del rombo en vez del valor de x"
+    },
+    "DF-10-cambia-el-orden": {
+     "respaldo": "hipotesis",
+     "describe": "Pone el resultado del paréntesis en el otro lugar de la operación"
+    },
+    "DF-12-agrupa-distinto": {
+     "respaldo": "hipotesis",
+     "describe": "Opera primero los dos de la izquierda, sin mirar el paréntesis"
+    },
+    "DF-08-como-suma": {
+     "respaldo": "hipotesis",
+     "describe": "Lee el operador definido como una suma de los tres números"
     }
    },
    "pares": [

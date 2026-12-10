@@ -340,7 +340,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["fisica.corriente-y-circuitos", "fisica.movimiento-circular"],
-      "plantillas": ["magnetismo", "carga-en-campo"],
+      "plantillas": ["fis-magnetismo", "carga-en-campo", "magnetismo"],
       "investigacion": "docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md"
     },
     {

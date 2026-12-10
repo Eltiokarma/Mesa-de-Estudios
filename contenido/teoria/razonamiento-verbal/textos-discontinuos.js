@@ -333,7 +333,7 @@
       tabla: { cols: ['Plato', 'Precio'], filas: [['Trucha frita', 'S/ 14'], ['Chairo', 'S/ 9'], ['Queso frito*', 'S/ 7']], nota: '* Solo hasta el mediodía.' },
     }), 'Son las 3 de la tarde y tienes S/ 10. ¿Qué plato puedes comprar?', 'El chairo, que cuesta S/ 9',
     'cuesta S/ 9 y su fila no lleva asterisco: se vende toda la tarde y alcanza con S/ 10.', [
-      ['nota', 'El queso frito', 'el precio alcanza, pero la fila lleva un asterisco: se vende solo hasta el mediodía.'],
+      ['nota', 'El queso frito', 'el precio alcanza; la fila lleva un asterisco: se vende solo hasta el mediodía.'],
       ['con', 'La trucha frita', 'su fila dice S/ 14, y solo hay S/ 10.'],
       ['abs', 'Cualquiera de los tres platos', 'la trucha pasa de S/ 10 y el queso frito ya no se vende a las 3.'],
       ['nada', 'La tabla no permite saberlo', 'da el precio de cada plato y la nota dice hasta qué hora se vende uno.'],
@@ -342,7 +342,7 @@
       tabla: { cols: ['Ruta', 'Sale de', 'Pasa cada'], filas: [['12', 'Terminal', '10 min'], ['18', 'Mercado', '15 min'], ['31*', 'Óvalo', '20 min']], nota: '* Los domingos pasa cada 40 min.' },
     }), 'Es domingo. ¿Cada cuánto pasa la ruta que sale del óvalo?', 'Cada 40 minutos',
     'la ruta que sale del óvalo es la 31; lleva un asterisco, y la nota dice que los domingos pasa cada 40 minutos.', [
-      ['nota', 'Cada 20 minutos', 'eso dice la celda, pero el asterisco manda a la nota: los domingos cambia.'],
+      ['nota', 'Cada 20 minutos', 'eso dice la celda; el asterisco manda a la nota: los domingos cambia.'],
       ['vec', 'Cada 15 minutos', 'esa es la ruta 18, la que sale del mercado.'],
       ['abs', 'Los domingos nunca pasa', 'la nota no dice que no pase: dice que pasa cada 40 minutos.'],
       ['nada', 'La tabla no habla de los domingos', 'la nota al pie sí habla de ellos.'],
@@ -362,14 +362,14 @@
     }), '¿Cuántos litros de leche dio la granja en la semana 2?', '32 litros',
     'en la fila de la semana 2, la columna «Leche (L)» dice 32; la L del encabezado quiere decir litros.', [
       ['col', '91 litros', '91 está en la columna «Huevos» de esa fila: son huevos, no litros.'],
-      ['vec', '35 litros', '35 es la leche de la semana 1, la fila de arriba.'],
-      ['ext', '32 huevos', 'el número está bien leído, pero su encabezado dice «Leche (L)»: son litros, no huevos.'],
+      ['nada', 'La tabla no da litros', 'el encabezado «Leche (L)» dice que esa columna va en litros.'],
+      ['ext', '32 huevos', 'el número está bien leído; su encabezado dice «Leche (L)»: son litros, no huevos.'],
     ]),
     Q(D('Trámites', ['mural', 'Entrada de la municipalidad de Ayaviri', 'la municipalidad', 'los vecinos'], {
       tabla: { cols: ['Trámite', 'Ventanilla', 'Costo'], filas: [['Partida', '2', 'S/ 12'], ['Licencia', '4', 'S/ 35'], ['Reclamo', '1', 'gratis']] },
     }), '¿En qué ventanilla se pide una licencia?', 'En la 4',
     'en la fila «Licencia», la columna «Ventanilla» dice 4.', [
-      ['vec', 'En la 2', 'la 2 es la ventanilla de la fila «Partida», la de arriba.'],
+      ['mun', 'En la de informes', 'la tabla no tiene ventanilla de informes: la fila «Licencia» dice 4.'],
       ['col', 'En la 35', '35 está en la columna «Costo»: son los soles que cuesta la licencia.'],
       ['con', 'En la 1', 'la 1 es la ventanilla de la fila «Reclamo»; la fila «Licencia» dice 4.'],
     ]),
@@ -377,7 +377,7 @@
       tabla: { cols: ['Pago', 'Monto'], filas: [['Matrícula', 'S/ 20'], ['Mensualidad*', 'S/ 30'], ['Vestuario', 'S/ 45']], nota: '* Los hermanos pagan la mitad cada uno.' },
     }), 'Dos hermanas llevan el taller. ¿Cuánto paga cada una de mensualidad?', 'S/ 15',
     'la mensualidad lleva un asterisco, y la nota dice que los hermanos pagan la mitad: la mitad de S/ 30.', [
-      ['nota', 'S/ 30', 'ese es el monto de la celda, pero el asterisco manda a la nota: los hermanos pagan la mitad.'],
+      ['nota', 'S/ 30', 'ese es el monto de la celda; el asterisco manda a la nota: los hermanos pagan la mitad.'],
       ['vec', 'S/ 20', 'ese es el monto de la matrícula, la fila de arriba.'],
       ['ext', 'S/ 10', 'la mitad se saca de la mensualidad, que es S/ 30, no de la matrícula.'],
     ]),
@@ -388,14 +388,14 @@
     'en la columna «Mínima», el martes marca −4 °C, que está más abajo del cero que −2 °C.', [
       ['inv', 'El miércoles, con 0 °C', '0 °C es la mínima más alta de las tres: −4 °C es más frío que 0 °C.'],
       ['col', 'El martes, con 16 °C', '16 °C está en la columna «Máxima»; la mínima del martes es −4 °C.'],
-      ['vec', 'El lunes, con −2 °C', 'la mínima del lunes es −2 °C, y la del martes baja más: −4 °C.'],
+      ['nada', 'La tabla no da la mínima de cada día', 'la columna «Mínima» trae la de cada día: la más baja es −4 °C, el martes.'],
     ]),
     Q(D('Campaña de reciclaje', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
       tabla: { cols: ['Aula', 'Botellas', 'Papel (kg)'], filas: [['5.º A', '120', '14'], ['5.º B', '95', '21'], ['5.º C', '140', '9']] },
     }), '¿Qué aula juntó más kilos, sumando botellas y papel?', 'No se puede saber: las botellas no están en kilos',
     'el encabezado «Papel (kg)» da kilos, pero «Botellas» cuenta unidades: no se pueden sumar.', [
       ['ext', '5.º C, con 149 kilos', '149 sale de sumar 140 botellas con 9 kilos de papel: son unidades distintas.'],
-      ['vec', '5.º B, con 21 kilos', '21 kg es solo su papel, y la pregunta suma también las botellas.'],
+      ['mun', '5.º A, porque es el aula más grande', 'la tabla no dice el tamaño de las aulas, y las botellas no están en kilos.'],
       ['col', '5.º A, con 120 kilos', '120 está en la columna «Botellas»: son botellas, no kilos.'],
     ]),
   ];
@@ -461,7 +461,7 @@
       tabla: { cols: ['Libro', 'Plazo'], filas: [['Cuento', '7 días'], ['Novela', '14 días'], ['Revista*', '3 días']], nota: '* Solo para socios con carné.' },
     }), 'Una vecina sin carné quiere llevarse una revista. ¿Qué le dice la tabla?', 'Que no puede llevársela sin carné',
     'la fila «Revista» lleva un asterisco, y la nota dice que ese préstamo es solo para socios con carné.', [
-      ['nota', 'Que se la prestan por 3 días', 'ese plazo está en la celda, pero el asterisco manda a la nota: es solo para socios con carné.'],
+      ['nota', 'Que se la prestan por 3 días', 'ese plazo está en la celda; el asterisco manda a la nota: es solo para socios con carné.'],
       ['vec', 'Que se la prestan por 7 días', 'ese es el plazo de la fila «Cuento», y además la revista pide carné.'],
     ]),
   ];
@@ -479,7 +479,7 @@
       tabla: { cols: ['Zona', 'Días'], filas: [['Centro', 'lun, mié, vie'], ['Norte', 'mar y jue'], ['Sur*', 'mar y sáb']], nota: '* En feriados no hay recojo en la zona Sur.' },
     }), 'Este martes es feriado. ¿En qué zonas pasa el camión?', 'En la zona Norte',
     'el martes pasan Norte y Sur, pero Sur lleva un asterisco: en feriados no hay recojo ahí. Queda Norte.', [
-      ['nota', 'En las zonas Norte y Sur', 'esas son las dos filas con martes, pero la nota quita a la zona Sur en los feriados.'],
+      ['nota', 'En las zonas Norte y Sur', 'esas son las dos filas con martes; la nota quita a la zona Sur en los feriados.'],
       ['vec', 'En la zona Centro', 'la fila «Centro» dice lunes, miércoles y viernes: el martes no pasa.'],
       ['abs', 'En ninguna: es feriado', 'la nota solo habla de la zona Sur; la fila «Norte» no lleva asterisco.'],
       ['nada', 'La tabla no habla de feriados', 'la nota al pie sí habla de ellos.'],
@@ -498,7 +498,7 @@
       tabla: { cols: ['Nivel', 'Hora', 'Vacantes'], filas: [['Básico', '8:00', '0'], ['Intermedio', '10:00', '6'], ['Avanzado*', '10:00', '4']], nota: '* Pide haber aprobado el nivel intermedio.' },
     }), 'Una alumna que nunca llevó el taller quiere estudiar a las 10:00. ¿Dónde puede matricularse?', 'En Intermedio, que tiene 6 vacantes',
     'a las 10:00 hay dos niveles; el avanzado lleva un asterisco y pide haber aprobado el intermedio. Queda Intermedio, con 6 vacantes.', [
-      ['nota', 'En Avanzado, que tiene 4 vacantes', 'es a las 10:00 y tiene vacantes, pero la nota pide haber aprobado el intermedio.'],
+      ['nota', 'En Avanzado, que tiene 4 vacantes', 'es a las 10:00 y tiene vacantes; la nota pide haber aprobado el intermedio.'],
       ['vec', 'En Básico, a las 8:00', 'la fila «Básico» dice 8:00 y 0 vacantes.'],
       ['abs', 'En cualquiera de los tres niveles', 'el básico no tiene vacantes y el avanzado pide un nivel aprobado.'],
       ['nada', 'En ningún nivel: no quedan vacantes', 'la fila «Intermedio» dice 6 vacantes.'],
@@ -630,7 +630,7 @@
       barras: { t: 'Agua en el reservorio (m³)', items: [['Marzo', 950], ['Abril', 920]], max: 960, min: 900, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánta agua menos había en abril que en marzo?', '30 m³ menos',
     'el eje sale de 900, así que se comparan los números: marzo dice 950 m³ y abril, 920 m³.', [
-      ['asp', 'Menos de la mitad', 'así se ven las barras, pero el eje sale de 900: los números dicen 920 y 950, casi lo mismo.'],
+      ['asp', 'Menos de la mitad', 'así se ven las barras; el eje sale de 900: los números dicen 920 y 950, casi lo mismo.'],
       ['con', '50 m³ menos', '50 es lo que la barra de marzo se aleja de 900, el inicio del eje; entre los dos meses hay 30.'],
       ['inv', '30 m³ más', 'abril dice 920, que es menos que los 950 de marzo.'],
       ['ext', '30 m³ menos cada mes', 'el gráfico trae solo dos meses: no dice qué pasa cada mes.'],
@@ -668,7 +668,7 @@
       barras: { t: 'Botellas juntadas (kg)', items: [['5.º A', 32], ['5.º B', 36]], max: 38, min: 30, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánto más juntó 5.º B?', '4 kg más que 5.º A',
     'el eje sale de 30, así que se comparan los números: 36 kg contra 32 kg.', [
-      ['asp', 'El triple que 5.º A', 'así se ven las barras, pero el eje sale de 30 kg: los números dicen 36 y 32.'],
+      ['asp', 'El triple que 5.º A', 'así se ven las barras; el eje sale de 30 kg: los números dicen 36 y 32.'],
       ['con', '6 kg más que 5.º A', '6 es lo que la barra de 5.º B se aleja de 30, el inicio del eje; contra 5.º A son 4.'],
       ['nada', 'No se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
     ]),
@@ -677,7 +677,7 @@
     }), '¿En qué turno aprobaron más alumnos?', 'No se puede saber: falta el tamaño de cada turno',
     'las barras son partes de cada turno; sin saber cuántos alumnos tiene cada uno, no se pasa de la parte a la cantidad.', [
       ['base', 'En la mañana: 90 alumnos', '90 es un porcentaje, 90 de cada 100; el gráfico no dice cuántos alumnos son.'],
-      ['abs', 'En la mañana: casi todos aprobaron', 'eso dice su porcentaje, pero un turno chico con 90 % puede tener menos aprobados que uno grande con 60 %.'],
+      ['abs', 'En la mañana: casi todos aprobaron', 'eso dice su porcentaje; un turno chico con 90 % puede tener menos aprobados que uno grande con 60 %.'],
       ['ext', 'En la tarde, que es el turno más grande', 'el gráfico no dice el tamaño de ningún turno.'],
     ]),
     Q(D('Visitantes del mirador', ['cartel', 'Mirador de Puno', 'la oficina de turismo', 'los visitantes'], {
@@ -692,7 +692,7 @@
       barras: { t: 'Habas cosechadas (sacos de 50 kg)', items: [['Parcela 1', 8], ['Parcela 2', 12]], max: 12, min: 0, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuántos kilos de habas dio la parcela 2?', '600 kg',
     'el título dice que cada barra cuenta sacos de 50 kg: 12 sacos de 50 kg son 600 kg.', [
-      ['nota', '12 kg', '12 es lo que dice la barra, pero el título avisa que son sacos, y cada saco trae 50 kg.'],
+      ['nota', '12 kg', '12 es lo que dice la barra; el título avisa que son sacos, y cada saco trae 50 kg.'],
       ['vec', '400 kg', 'esos son los kilos de la parcela 1: 8 sacos de 50 kg.'],
       ['nada', 'El gráfico no da los kilos', 'el título dice cuántos kilos trae cada saco.'],
     ]),
@@ -700,7 +700,7 @@
       barras: { t: 'Pasajeros por semana', items: [['Semana 1', 210], ['Semana 2', 240]], max: 250, min: 200, nota: 'Datos de un caso ficticio.' },
     }), null, 'En la semana 2 hubo 30 pasajeros más',
     'el eje sale de 200, así que se comparan los números: 240 contra 210.', [
-      ['asp', 'En la semana 2 hubo el cuádruple de pasajeros', 'así se ven las barras, pero el eje sale de 200: los números dicen 240 y 210.'],
+      ['asp', 'En la semana 2 hubo el cuádruple de pasajeros', 'así se ven las barras; el eje sale de 200: los números dicen 240 y 210.'],
       ['con', 'En la semana 2 hubo 40 pasajeros más', '40 es lo que la barra de la semana 2 se aleja de 200, el inicio del eje.'],
       ['inv', 'En la semana 1 hubo 30 pasajeros más', 'la semana 1 dice 210, menos que los 240 de la semana 2.'],
     ]),
@@ -728,7 +728,7 @@
     [Q(D('Peso de las truchas', ['mural', 'Criadero de Chucuito', 'la asociación de criadores', 'los socios'], {
       barras: { t: 'Peso de una trucha, en gramos (g)', items: [['Poza 1', 410], ['Poza 2', 430]], max: 440, min: 400, nota: 'Datos de un caso ficticio.' },
     }), null, 'Las truchas de la poza 2 pesan 20 g más.', 'el eje sale de 400, así que se comparan los números: 430 g contra 410 g.', [
-      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'así se ven las barras, pero el eje sale de 400 g: los números dicen 430 g y 410 g.'],
+      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'así se ven las barras; el eje sale de 400 g: los números dicen 430 g y 410 g.'],
     ]), 'asp'],
     [Q(D('Alumnos con bicicleta', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
       barras: { t: 'Van al colegio en bicicleta (% de cada grado)', u: ' %', items: [['3.º', 10], ['4.º', 25], ['5.º', 20]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
@@ -746,7 +746,7 @@
       barras: { t: 'Papa vendida por feria (sacos)', items: [['Sábado', 52], ['Domingo', 56]], max: 58, min: 50, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánto más se vendió el domingo que el sábado?', '4 sacos más',
     'el eje sale de 50, así que se comparan los números: 56 sacos contra 52.', [
-      ['asp', 'El triple de sacos', 'así se ven las barras, pero el eje sale de 50: los números dicen 56 y 52.'],
+      ['asp', 'El triple de sacos', 'así se ven las barras; el eje sale de 50: los números dicen 56 y 52.'],
       ['con', '6 sacos más', '6 es lo que la barra del domingo se aleja de 50, el inicio del eje; contra el sábado son 4.'],
     ]),
     Q(D('Cuotas del club', ['mural', 'Mural del club deportivo', 'la tesorería', 'los socios'], {
@@ -754,7 +754,7 @@
     }), '¿En qué grupo pagaron más personas?', 'En fútbol: 20 personas',
     'las barras son partes de cada grupo. Con la nota, el 50 % de 40 socios son 20, y el 80 % de 10 son 8.', [
       ['base', 'En vóley: 80 personas', '80 es un porcentaje, no personas: el 80 % de los 10 socios de vóley son 8.'],
-      ['inv', 'En vóley: 8 personas', '8 personas pagaron en vóley, sí, pero en fútbol pagaron 20: son más.'],
+      ['inv', 'En vóley: 8 personas', '8 personas pagaron en vóley, sí; en fútbol pagaron 20: son más.'],
     ]),
     Q(D('Asistencia al taller', ['mural', 'Mural de la casa de la cultura', 'la casa de la cultura', 'los vecinos'], {
       barras: { t: 'Asistentes por día (personas)', items: [['Lunes', 18], ['Miércoles', 24], ['Viernes', 12]], max: 30, min: 0, nota: 'Datos de un caso ficticio.' },
@@ -767,7 +767,7 @@
       barras: { t: 'Temperatura al mediodía, en grados Celsius (°C)', items: [['Ayer', 16], ['Hoy', 18]], max: 20, min: 14, nota: 'Datos de un caso ficticio.' },
     }), null, 'Hoy hizo 2 °C más que ayer',
     'el eje sale de 14, así que se comparan los números: 18 °C contra 16 °C.', [
-      ['asp', 'Hoy hizo el doble de calor que ayer', 'así se ven las barras, pero el eje sale de 14 °C: los números dicen 18 y 16.'],
+      ['asp', 'Hoy hizo el doble de calor que ayer', 'así se ven las barras; el eje sale de 14 °C: los números dicen 18 y 16.'],
       ['con', 'Hoy hizo 4 °C más que ayer', '4 es lo que la barra de hoy se aleja de 14, el inicio del eje; contra ayer son 2.'],
     ]),
     Q(D('Refrescos del quiosco', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
@@ -783,9 +783,9 @@
       barras: { t: 'Alumnos matriculados', items: [['2023', 480], ['2024', 500], ['2025', 540]], max: 560, min: 460, nota: 'Datos de un caso ficticio.' },
     }), 'Según el gráfico, ¿qué se puede afirmar?', 'De 2023 a 2025, la matrícula subió en 60 alumnos',
     'el eje sale de 460, así que se comparan los números: 540 contra 480.', [
-      ['asp', 'En 2025 hubo el cuádruple de alumnos que en 2023', 'así se ven las barras, pero el eje sale de 460: los números dicen 540 y 480.'],
+      ['asp', 'En 2025 hubo el cuádruple de alumnos que en 2023', 'así se ven las barras; el eje sale de 460: los números dicen 540 y 480.'],
       ['con', 'La matrícula bajó de 2024 a 2025', 'la barra de 2024 dice 500 y la de 2025, 540: subió.'],
-      ['abs', 'La matrícula sube todos los años en 20 alumnos', 'de 2023 a 2024 subió 20, pero de 2024 a 2025 subió 40.'],
+      ['abs', 'La matrícula sube todos los años en 20 alumnos', 'de 2023 a 2024 subió 20; de 2024 a 2025 subió 40.'],
       ['nada', 'No se puede comparar: el eje no sale de cero', 'los números están escritos al final de cada barra, y con ellos se compara.'],
     ]),
     Q(D('Ingresantes de la academia', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
@@ -819,7 +819,7 @@
       barras: { t: 'Precio del balón de gas, en soles (S/)', items: [['Enero', 48], ['Julio', 52]], max: 54, min: 46, nota: 'Datos de un caso ficticio.' },
     }), 'Un vecino dice: «El gas cuesta ahora el triple». ¿Qué responde el gráfico?', 'Que subió S/ 4: de S/ 48 a S/ 52',
     'el eje sale de 46, así que se comparan los números: S/ 52 en julio contra S/ 48 en enero.', [
-      ['asp', 'Que tiene razón: la barra de julio mide el triple', 'así se ven las barras, pero el eje sale de S/ 46: los números dicen 52 y 48.'],
+      ['asp', 'Que tiene razón: la barra de julio mide el triple', 'así se ven las barras; el eje sale de S/ 46: los números dicen 52 y 48.'],
       ['con', 'Que subió S/ 6, lo que mide la barra', '6 es lo que la barra de julio se aleja de 46, el inicio del eje; contra enero son 4.'],
       ['inv', 'Que bajó S/ 4 de enero a julio', 'enero dice 48 y julio, 52: subió.'],
       ['nada', 'Que no se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
@@ -1018,7 +1018,7 @@
     Q(D('Taller de teatro', ['mural', 'Mural del auditorio', 'el profesor de teatro', 'los alumnos'], {
       o: ['El taller ensaya en el auditorio, martes y jueves.', 'La obra se estrena el 15 de diciembre.'],
       tabla: { cols: ['Mes', 'Ensayos'], filas: [['Octubre', '8'], ['Noviembre', '9'], ['Diciembre', '4']] },
-    }), '¿Qué dato trae la tabla que el párrafo no da?', 'Cuántos ensayos hay en cada mes',
+    }), '¿Qué dato trae la tabla que el párrafo no da?', 'Cuántas veces ensayan en cada mes',
     'el párrafo dice dónde y qué días se ensaya; cuántos ensayos hay por mes solo está en la tabla.', [
       ['tit', 'Qué días de la semana se ensaya', 'eso lo dice la oración 1 del párrafo: martes y jueves.'],
       ['ext', 'Cuántos actores tiene la obra de teatro', 'ninguna de las dos partes lo dice.'],
@@ -1036,9 +1036,9 @@
     Q(D('Museo del colegio', ['mural', 'Entrada del museo escolar', 'los alumnos de 5.º', 'los visitantes'], {
       o: ['El museo escolar abre los sábados.', 'Los guías son alumnos de 5.º.'],
       barras: { t: 'Visitantes por sábado', items: [['Sábado 1', 25], ['Sábado 2', 40], ['Sábado 3', 35]], max: 40, min: 0, nota: 'Datos de un caso ficticio.' },
-    }), 'Según el gráfico, ¿qué sábado fue más gente?', 'El segundo sábado',
+    }), 'Según el gráfico, ¿qué sábado fue más gente?', 'El sábado 2',
     'la barra «Sábado 2» dice 40 visitantes, el número más alto.', [
-      ['vec', 'El tercer sábado', 'la barra «Sábado 3» dice 35, menos que los 40 del segundo.'],
+      ['vec', 'El tercer sábado', 'la barra «Sábado 3» dice 35, menos que los 40 del sábado 2.'],
       ['abs', 'Todos por igual: el museo abre los sábados', 'que abra los sábados lo dice el párrafo; las barras dan 25, 40 y 35.'],
       ['nada', 'El gráfico no lo dice', 'cada barra lleva escrito su número de visitantes.'],
     ]),
@@ -1058,7 +1058,7 @@
       o: ['En marzo plantamos árboles en tres barrios.', 'Cada familia cuidará el árbol de su vereda.'],
       tabla: { cols: ['Barrio', 'Árboles'], filas: [['Centro', '40'], ['San Juan', '65'], ['Bellavista', '55']] },
     }), null, 'Según la tabla, en San Juan se plantaron 65 árboles.', 'en la fila «San Juan», la columna «Árboles» dice 65.', [
-      ['tit', 'Según la tabla, cada familia cuidará un árbol.', 'eso es verdad, pero lo dice la oración 2 del párrafo; la tabla solo cuenta árboles por barrio.'],
+      ['tit', 'Según la tabla, cada familia cuidará un árbol.', 'eso es verdad; lo dice la oración 2 del párrafo; la tabla solo cuenta árboles por barrio.'],
     ]), 'c'],
     [Q(D('Olimpiada escolar', ['mural', 'Mural del patio', 'el área de Educación Física', 'los alumnos'], {
       o: ['La olimpiada se jugó del 10 al 14 de noviembre.', 'El equipo de 5.º B ganó la final de vóley.'],
@@ -1070,7 +1070,7 @@
       o: ['El paseo a Sillustani será el viernes 21.', 'Salimos de la puerta del colegio.'],
       tabla: { cols: ['Hora', 'Actividad'], filas: [['7:00', 'Salida'], ['9:00', 'Visita guiada'], ['13:00', 'Regreso']] },
     }), null, 'Según el párrafo, el paseo será el viernes 21.', 'lo dice la oración 1 del párrafo.', [
-      ['tit', 'Según el párrafo, la salida es a las 7:00.', 'la hora está en la tabla; el párrafo dice el día y el lugar de la salida, pero no la hora.'],
+      ['tit', 'Según el párrafo, la salida es a las 7:00.', 'la hora está en la tabla; el párrafo dice el día y el lugar de la salida; no la hora.'],
     ]), 'tit'],
     [Q(D('Feria de artesanías', ['cartel', 'Muelle de Puno', 'la asociación de artesanos', 'los visitantes'], {
       o: ['La feria atendió sábado y domingo en el muelle.'],
@@ -1105,7 +1105,7 @@
     Q(D('Jornada de limpieza', ['mural', 'Mural de la junta vecinal', 'la junta vecinal', 'los vecinos'], {
       o: ['El sábado limpiamos la ribera del río.', 'Vinieron vecinos de cuatro cuadras.'],
       tabla: { cols: ['Material', 'Bolsas'], filas: [['Plástico', '22'], ['Vidrio', '6'], ['Papel', '9']] },
-    }), '¿Qué dato trae la tabla que el párrafo no da?', 'Cuántas bolsas se llenaron de cada material',
+    }), '¿Qué dato trae la tabla que el párrafo no da?', 'Cuántas bolsas se llenaron con cada material recogido',
     'el párrafo dice qué día fue y quiénes vinieron; las bolsas de cada material solo están en la tabla.', [
       ['tit', 'Qué día fue la jornada de limpieza', 'eso lo dice la oración 1 del párrafo: el sábado.'],
       ['ext', 'Cuántos vecinos fueron a limpiar', 'ninguna de las dos partes da esa cifra: el párrafo solo dice de cuántas cuadras vinieron.'],
@@ -1131,7 +1131,7 @@
     Q(D('Semana de la lectura', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'los alumnos'], {
       o: ['Del 20 al 23 de abril celebramos la Semana de la lectura.', 'El miércoles nos visitó un escritor de Puno.'],
       barras: { t: 'Libros prestados por día', items: [['Lunes', 30], ['Martes', 45], ['Miércoles', 80], ['Jueves', 50]], max: 80, min: 0, nota: 'Datos de un caso ficticio.' },
-    }), 'Según el gráfico, ¿qué se puede afirmar?', 'Ningún día tuvo más préstamos que el miércoles',
+    }), 'Según el gráfico, ¿qué se puede afirmar?', 'Ningún día se prestó más que el miércoles',
     'la barra del miércoles dice 80, el número más alto de las cuatro.', [
       ['tit', 'El miércoles visitó el colegio un escritor de Puno', 'lo dice la oración 2 del párrafo, y la pregunta pide el gráfico.'],
       ['con', 'El jueves se prestaron más libros que el miércoles', 'la barra del jueves dice 50, menos que los 80 del miércoles.'],
@@ -1175,7 +1175,7 @@
     'el párrafo dice S/ 300 en tres cuotas iguales, o sea S/ 100 cada una; la tabla dice que hasta el 31 de julio vencen dos.', [
       ['vec', 'S/ 100', 'eso es una sola cuota, y hasta el 31 de julio ya vencieron dos.'],
       ['tit', 'S/ 300', 'ese es el costo total que da el párrafo; la tercera cuota vence recién en agosto.'],
-      ['con', 'S/ 150', 'esa sería la mitad, pero las cuotas son tres iguales: cada una es de S/ 100.'],
+      ['con', 'S/ 150', 'esa sería la mitad; las cuotas son tres iguales: cada una es de S/ 100.'],
       ['nada', 'No se sabe: la tabla no trae montos', 'el monto sale del párrafo: S/ 300 en tres cuotas iguales.'],
     ]),
   ];
@@ -1312,7 +1312,7 @@
       barras: { t: 'Deporte que practican (vecinos)', items: [['Fútbol', 36], ['Vóley', 28], ['Ninguno', 16]], max: 40, min: 0 },
     }), null, 'Menos de la mitad de los encuestados practica fútbol',
     'practican fútbol 36 de los 80 encuestados, y la mitad serían 40.', [
-      ['con', 'Más de la mitad de los encuestados practica fútbol', 'el fútbol es lo más nombrado, pero 36 de 80 no llega a la mitad, que son 40.'],
+      ['con', 'Más de la mitad de los encuestados practica fútbol', 'el fútbol es lo más nombrado; 36 de 80 no llega a la mitad, que son 40.'],
       ['abs', 'En Puno, el fútbol es el deporte de todos', 'se encuestó a 80 vecinos de un barrio, y 44 de ellos no lo practican.'],
       ['cau', 'Practican fútbol porque en el barrio hay más canchas', 'la encuesta preguntó qué deporte practican, no por qué.'],
       ['ext', 'Los vecinos que no practican deporte son los mayores', 'la encuesta no preguntó la edad de nadie.'],
@@ -1322,7 +1322,7 @@
       tabla: { cols: ['Producto', 'Lunes', 'Viernes'], filas: [['Fruta', '20', '35'], ['Galletas', '50', '30']], nota: 'Unidades vendidas en el día.' },
     }), null, 'El viernes se vendió más fruta que el lunes',
     'en la fila «Fruta», el lunes dice 20 y el viernes, 35.', [
-      ['cau', 'La campaña hizo que se vendiera más fruta', 'la campaña y la subida aparecen juntas, pero dos días no bastan para saber qué causó el cambio.'],
+      ['cau', 'La campaña hizo que se vendiera más fruta', 'la campaña y la subida aparecen juntas; dos días no bastan para saber qué causó el cambio.'],
       ['abs', 'Ya nadie compra galletas en el quiosco', 'el viernes se vendieron 30 galletas.'],
       ['ext', 'La próxima semana se venderá más fruta todavía', 'la tabla trae dos días: de la próxima semana no dice nada.'],
       ['inv', 'El viernes se vendieron más galletas que el lunes', 'es al revés: las galletas bajaron de 50 a 30.'],
@@ -1332,7 +1332,7 @@
       tabla: { cols: ['Mes', 'Consumo'], filas: [['Abril', '150 m³'], ['Mayo', '120 m³'], ['Junio', '118 m³']] },
     }), null, 'En junio se consumió menos agua que en abril',
     'la tabla dice 118 m³ en junio y 150 m³ en abril.', [
-      ['cau', 'Arreglar los caños hizo bajar el consumo', 'es posible, pero la tabla solo muestra que bajó: no mide cuánta agua perdían los caños.'],
+      ['cau', 'Arreglar los caños hizo bajar el consumo', 'es posible; la tabla solo muestra que bajó: no mide cuánta agua perdían los caños.'],
       ['abs', 'El consumo de agua seguirá bajando todos los meses', 'la tabla tiene tres meses, y de mayo a junio casi no cambió.'],
       ['con', 'En mayo se consumió más agua que en abril', 'mayo dice 120 m³, menos que los 150 m³ de abril.'],
       ['nada', 'No se puede comparar ningún mes', 'los tres meses están medidos en la misma unidad.'],
@@ -1355,15 +1355,15 @@
     }), null, 'Entre los encuestados, el pan fue lo más común',
     'la barra del pan dice 15 alumnos, el número más alto de la encuesta.', [
       ['abs', 'En el colegio, todos los alumnos traen pan', 'se preguntó solo a 30 alumnos de 2.º A, y 15 no traen pan.'],
-      ['cau', 'Traen pan porque la fruta es más cara', 'la encuesta preguntó qué traen, no por qué.'],
+      ['cau', 'Traen pan porque la fruta es más cara en el mercado', 'la encuesta preguntó qué traen, no por qué.'],
       ['con', 'La fruta fue lo más común', 'la barra de la fruta dice 12, menos que los 15 del pan.'],
     ]),
     Q(D('Club de ajedrez', ['mural', 'Mural del patio', 'el club de ajedrez', 'los alumnos'], {
       o: ['En abril, el club de ajedrez cambió de aula.'],
       tabla: { cols: ['Mes', 'Asistentes'], filas: [['Marzo', '18'], ['Abril', '22'], ['Mayo', '27']] },
-    }), null, 'La asistencia subió de marzo a mayo',
+    }), null, 'La asistencia fue subiendo de marzo a mayo',
     'la tabla dice 18 asistentes en marzo, 22 en abril y 27 en mayo.', [
-      ['cau', 'El cambio de aula hizo subir la asistencia', 'el cambio y la subida aparecen juntos, pero nadie midió que uno cause lo otro.'],
+      ['cau', 'El cambio de aula hizo subir la asistencia', 'el cambio y la subida aparecen juntos; nadie midió que uno cause lo otro.'],
       ['ext', 'En junio irán más de 30 personas', 'la tabla llega hasta mayo.'],
       ['con', 'En abril fue menos gente que en marzo', 'abril dice 22, más que los 18 de marzo.'],
     ]),
@@ -1373,7 +1373,7 @@
     'en teatro terminaron 9 de 10; en danza, 30 de 40, que son 3 de cada 4.', [
       ['base', 'En danza terminó una parte mayor: fueron 30', '30 es la cantidad; como parte, 30 de 40 es menos que 9 de 10.'],
       ['abs', 'En teatro terminaron todos los inscritos', 'terminaron 9 de los 10 inscritos.'],
-      ['ext', 'El taller de teatro es el más divertido', 'la tabla cuenta inscritos y los que terminaron, no qué tan divertido es.'],
+      ['ext', 'El taller de teatro es el más divertido de la tarde', 'la tabla cuenta inscritos y los que terminaron, no qué tan divertido es.'],
     ]),
     Q(D('Carné de biblioteca', ['mural', 'Mural de 5.º C', 'la tutoría de 5.º C', 'los alumnos'], {
       o: ['Revisamos a los 28 alumnos de 5.º C.'],
@@ -1398,7 +1398,7 @@
       barras: { t: 'Árboles plantados', items: [['2023', 25], ['2024', 60]], max: 60, min: 0, nota: 'Datos de un caso ficticio.' },
     }), null, 'El segundo año se plantaron más árboles',
     'las barras dicen 25 árboles en 2023 y 60 en 2024.', [
-      ['cau', 'Se plantó más porque ayudaron los alumnos de primaria', 'las dos cosas pasaron el mismo año, pero nadie contó cuántos plantó cada grupo.'],
+      ['cau', 'Se plantó más porque ayudaron los alumnos de primaria', 'las dos cosas pasaron el mismo año; nadie contó cuántos plantó cada grupo.'],
       ['ext', 'En 2025 se plantarán más de cien árboles nuevos', 'el gráfico llega hasta 2024.'],
       ['abs', 'Todos los alumnos del colegio plantaron un árbol cada uno', 'el gráfico cuenta árboles, no quiénes los plantaron.'],
     ]),
@@ -1421,13 +1421,13 @@
       o: ['En 2025, la biblioteca estrenó estantes nuevos.'],
       barras: { t: 'Libros prestados en el año', items: [['2024', 300], ['2025', 360]], max: 400, min: 0, nota: 'Datos de un caso ficticio.' },
     }), null, 'Los préstamos subieron de 2024 a 2025.', 'las barras dicen 300 libros en 2024 y 360 en 2025.', [
-      ['cau', 'Los estantes nuevos hicieron subir los préstamos.', 'el mural pone juntos los estantes y los préstamos, pero no mide que una cosa cause la otra.'],
+      ['cau', 'Los estantes nuevos hicieron subir los préstamos.', 'el mural pone juntos los estantes y los préstamos; no mide que una cosa cause la otra.'],
     ]), 'cau'],
     [Q(D('Torneo de vóley', ['mural', 'Mural del patio', 'el área de Educación Física', 'los alumnos'], {
       o: ['Así va el torneo después de seis fechas.'],
       tabla: { cols: ['Aula', 'Ganados'], filas: [['5.º A', '3'], ['5.º B', '5'], ['5.º C', '2']] },
     }), null, 'Hasta ahora, 5.º B es el aula con más partidos ganados.', 'la fila de 5.º B dice 5, el número más alto de la columna «Ganados».', [
-      ['ext', 'El aula de 5.º B será la campeona del torneo.', 'va primera después de seis fechas, pero la tabla no dice cómo terminará el torneo.'],
+      ['ext', 'El aula de 5.º B será la campeona del torneo.', 'va primera después de seis fechas; la tabla no dice cómo terminará el torneo.'],
     ]), 'ext'],
     [Q(D('Mascotas en casa', ['mural', 'Mural de 3.º A', 'los alumnos de 3.º A', 'todo el colegio'], {
       o: ['Preguntamos a 20 alumnos de 3.º A qué mascota tienen.'],
@@ -1450,7 +1450,7 @@
       tabla: { cols: ['Mes', 'Tardanzas'], filas: [['Abril', '48'], ['Mayo', '30'], ['Junio', '21']] },
     }), null, 'Las tardanzas bajaron todos los meses, de abril a junio',
     'la tabla dice 48 tardanzas en abril, 30 en mayo y 21 en junio.', [
-      ['cau', 'El cambio de hora hizo bajar las tardanzas', 'el cambio y la baja aparecen juntos, pero la tabla no mide que uno cause lo otro.'],
+      ['cau', 'El cambio de hora hizo bajar las tardanzas', 'el cambio y la baja aparecen juntos; la tabla no mide que uno cause lo otro.'],
       ['ext', 'En julio habrá menos de 21 tardanzas', 'la tabla llega hasta junio: de julio no dice nada.'],
     ]),
     Q(D('Encuesta del recreo', ['mural', 'Mural de primaria', 'los alumnos de 6.º', 'todo el colegio'], {

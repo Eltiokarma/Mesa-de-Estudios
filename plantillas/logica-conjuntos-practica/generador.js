@@ -190,7 +190,7 @@
     const vs = con.map(F => F.ev(a, b)), cad = vs.map(VF).join('');
     const flip = ks => vs.map((x, i) => VF(ks.includes(i) ? con[i].mal(a, b)[1] : x)).join('');
     const hizo = i => con[i].mal(a, b)[2], porque = i => con[i].mal(a, b)[3];
-    const errores = [0, 1, 2].map(i => et(con[i].mal(a, b)[0], flip([i]), t => `Bien las otras dos. Pero en ${ROM[i]} ${hizo(i)}, y ${porque(i)}. Así queda ${t}.`))
+    const errores = [0, 1, 2].map(i => et(con[i].mal(a, b)[0], flip([i]), t => `Bien las otras dos. Pero en ${ROM[i]} ${hizo(i)}: ${porque(i)}. Así queda ${t}.`))
       .concat([[0, 1], [0, 2], [1, 2]].map(([i, j]) => et(con[i].mal(a, b)[0], flip([i, j]), t => `Bien la que queda. Pero en ${ROM[i]} ${hizo(i)}, y en ${ROM[j]} ${hizo(j)}. Así queda ${t}.`)));
     return {
       enunciado: ['Si ', TP(), ` es ${VF(a)} y `, TQ(), ` es ${VF(b)}: I. ${con[0].t}   II. ${con[1].t}   III. ${con[2].t}.`],

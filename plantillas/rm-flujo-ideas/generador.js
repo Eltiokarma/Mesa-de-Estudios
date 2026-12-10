@@ -206,6 +206,9 @@
     return p;
   }
   const SIGUE = 'Sigue el diagrama desde Inicio.';
+  // A veces se deja fuera un distractor que siempre cae a un lado de la correcta: así la correcta no queda siempre en el
+  // medio de las alternativas (una fuga de forma).
+  const aVeces = (rng, e) => (rng.entero(0, 1) ? e : null);
 
   // ---------- Idea 1: paso a paso ----------
   const OPS1 = rng => {
@@ -318,15 +321,16 @@
     const pasos = [[`Vuelta por vuelta, x vale ${r.antes.map(num).join(', ')} al llegar al rombo, y el rombo dice sí.`], [`Con x = ${num(r.x)}: ${frase(c, r.x)}; se sale por «no».`]];
     if (!final) return cerrar(rng, { datos: { tipo: 'vueltas', x0, c, cuerpo: cu }, correcta: r.n, texto: vueltasTxt,
       errores: [h('DF-07', r.n + 1, `Contaste también la pregunta en la que el rombo dice no (con ${num(r.x)}): ahí ya no se da vuelta.`),
-        h('DF-07', r.n - 1, `Dejaste de contar la última vuelta, la que empieza con x = ${num(r.antes[r.n - 1])}.`),
+        aVeces(rng, h('DF-07', r.n - 1, `Dejaste de contar la última vuelta, la que empieza con x = ${num(r.antes[r.n - 1])}.`)),
         h('DF-06', mientras(x0, [{ '<': '≤', '≤': '<', '>': '≥', '≥': '>' }[c[0]], L], cu) ? mientras(x0, [{ '<': '≤', '≤': '<', '>': '≥', '≥': '>' }[c[0]], L], cu).n : NaN, `Leíste «${c[0]}» como «${{ '<': '≤', '≤': '<', '>': '≥', '≥': '>' }[c[0]]}»: la igualdad cambia la última pregunta.`),
-        h('DF-07', r.n + 2, 'Contaste dos vueltas de más.')],
+        aVeces(rng, h('DF-07', r.n + 2, 'Contaste dos vueltas de más.')),
+        h('DF-14', r.x, `${num(r.x)} es el valor de x al salir, no la cantidad de vueltas.`)],
       bloques: bucle(ini, c, [op(cu[0]).t]),
       enunciado: [SIGUE], pregunta: ['¿Cuántas vueltas da el bucle?'], solucion: pasos.concat([[`Se contaron ${r.n} vueltas.`]]) });
     const unaMenos = r.antes[r.n - 1];
     return cerrar(rng, { datos: { tipo: 'final-bucle', x0, c, cuerpo: cu }, correcta: r.x,
       errores: [h('DF-07', unaMenos, `${num(unaMenos)} es el valor al empezar la última vuelta; el cuerpo todavía lo cambia.`),
-        h('DF-07', aplicar(cu, r.x), 'Diste una vuelta de más: con ese valor el rombo ya dice no.'),
+        aVeces(rng, h('DF-07', aplicar(cu, r.x), 'Diste una vuelta de más: con ese valor el rombo ya dice no.')),
         h('DF-06', L, `${L} es el número del rombo, no el valor de x.`),
         h('DF-02', x0, 'Ese es el valor del inicio: el bucle lo cambia.')],
       bloques: bucle(ini, c, [op(cu[0]).t]),
@@ -340,9 +344,9 @@
     if (cumple(c, x0) || x0 <= 0) return null;
     const R = aplicar(post, x0), una = aplicar(post, aplicar(cu, x0));
     return cerrar(rng, { datos: { tipo: 'cero', x0, c, cuerpo: cu, post }, correcta: R,
-      errores: [h('DF-07', una, 'Diste una vuelta antes de preguntar; el rombo va primero y aquí dice no desde el inicio.'),
+      errores: [aVeces(rng, h('DF-07', una, 'Diste una vuelta antes de preguntar; el rombo va primero y aquí dice no desde el inicio.')),
         h('DF-02', x0, 'Te faltó la caja que está después del bucle.'),
-        h('DF-07', aplicar(cu, x0), 'Diste una vuelta y te saltaste la caja de después del bucle.'),
+        aVeces(rng, h('DF-07', aplicar(cu, x0), 'Diste una vuelta y te saltaste la caja de después del bucle.')),
         h('DF-06', aplicar(post, L), `Usaste ${L}, el número del rombo, en vez del valor de x.`)],
       bloques: bucle([ini0(x0)], c, [op(cu[0]).t], [op(post[0]).t]),
       enunciado: [SIGUE], pregunta: ['¿Qué valor tiene x al final?'],
@@ -359,12 +363,12 @@
     if (pide === 'contar') return cerrar(rng, { datos: { tipo: 'contar', x0, c, cuerpo: cu }, correcta: r.n, texto: valoresTxt,
       errores: [h('DF-14', S, `${num(S)} es la suma de los valores mostrados; se pide cuántos son.`),
         h('DF-07', r.n + 1, `Contaste también ${num(r.x)}, que no se muestra: el rombo dice no antes.`),
-        h('DF-07', r.n - 1, `No contaste el primer valor, ${x0}: se muestra antes del primer cambio.`),
+        aVeces(rng, h('DF-07', r.n - 1, `No contaste el primer valor, ${x0}: se muestra antes del primer cambio.`)),
         h('DF-07', r.x, `${num(r.x)} es el valor de x al salir, no la cantidad de valores mostrados.`)],
       bloques: b, enunciado: [SIGUE], pregunta: ['¿Cuántos valores se muestran?'], solucion: pasos.concat([[`Son ${r.n} valores.`]]) });
     return cerrar(rng, { datos: { tipo: 'sumar', x0, c, cuerpo: cu }, correcta: S,
       errores: [h('DF-14', r.n, `${r.n} es la cantidad de valores mostrados; se pide su suma.`),
-        h('DF-07', S + r.x, `Sumaste también ${num(r.x)}, que no se muestra.`),
+        aVeces(rng, h('DF-07', S + r.x, `Sumaste también ${num(r.x)}, que no se muestra.`)),
         h('DF-07', S - x0, `Dejaste fuera el primer valor, ${x0}.`),
         h('DF-07', r.antes[r.n - 1], 'Ese es solo el último valor mostrado.')],
       bloques: b, enunciado: [SIGUE], pregunta: ['¿Cuánto suman los valores que se muestran?'], solucion: pasos.concat([[`${r.antes.map(num).join(' + ')} = ${num(S)}.`]]) });
@@ -376,8 +380,8 @@
     const S = r.antes.reduce((s, x) => s + x, 0), C = r.n, R = pide === 'S' ? S : C;
     const b = bucle([ini('Inicio'), pro(`x ← ${x0}, C ← 0, S ← 0`)], c, [pro('S ← S + x, C ← C + 1'), pro(`x ← x + ${p}`)]);
     const err = pide === 'S'
-      ? [h('DF-14', C, `${C} es lo que vale C, el contador; se pide S.`), h('DF-07', S + r.x, `Sumaste también ${num(r.x)}: con ese valor el rombo dice no.`), h('DF-07', S - r.antes[r.n - 1], 'Te faltó la última vuelta.'), h('DF-07', S - x0, `Te faltó el primer valor, ${x0}.`)]
-      : [h('DF-14', S, `${num(S)} es lo que vale S, el acumulador; se pide C.`), h('DF-07', C + 1, 'Contaste una vuelta de más.'), h('DF-07', C - 1, 'Te faltó contar una vuelta.'), h('DF-07', r.x, `${num(r.x)} es el valor de x al salir.`)];
+      ? [h('DF-14', C, `${C} es lo que vale C, el contador; se pide S.`), aVeces(rng, h('DF-07', S + r.x, `Sumaste también ${num(r.x)}: con ese valor el rombo dice no.`)), h('DF-07', S - r.antes[r.n - 1], 'Te faltó la última vuelta.'), h('DF-07', S - x0, `Te faltó el primer valor, ${x0}.`)]
+      : [h('DF-14', S, `${num(S)} es lo que vale S, el acumulador; se pide C.`), h('DF-07', C + 1, 'Contaste una vuelta de más.'), aVeces(rng, h('DF-07', C - 1, 'Te faltó contar una vuelta.')), h('DF-07', r.x, `${num(r.x)} es el valor de x al salir.`)];
     return cerrar(rng, { datos: { tipo: 'registros', x0, c, p, pide }, correcta: R, errores: err, bloques: b,
       enunciado: [SIGUE], pregunta: [`¿Cuánto vale ${pide} al final?`],
       solucion: [[`En las vueltas, x vale ${r.antes.map(num).join(', ')}; con ${num(r.x)}, ${frase(c, r.x)} y se sale.`], pide === 'S' ? [`S = ${r.antes.map(num).join(' + ')} = ${num(S)}.`] : [`C suma 1 en cada vuelta: ${C} vueltas.`]] });
@@ -452,13 +456,14 @@
       solucion: [[`Fila ${a}, columna ${b}: ${a} ∗ ${b} = ${ab}.`], [`Fila ${ab}, columna ${c}: ${ab} ∗ ${c} = ${R}.`]] });
   }
   function tNeutro(rng, inverso) {
-    const n = rng.elegir([4, 5]), e = rng.entero(2, n), f = celdaG(n, e);
+    const n = rng.elegir([4, 5]), e = rng.entero(1, n), f = celdaG(n, e);
     if (!inverso) return cerrar(rng, { datos: { tipo: 'neutro', n, e }, correcta: e,
       errores: [h('DF-11', 1, 'El 1 es neutro en la multiplicación, no en esta tabla: su fila no repite los encabezados.'),
         h('DF-11', f(1, 1), `${f(1, 1)} es lo que da 1 ∗ 1; el neutro es el que deja igual a todos.`),
-        h('DF-11', n, `${n} es el último elemento; hay que buscar la fila que repite los encabezados.`),
+        aVeces(rng, h('DF-11', n, `${n} es el último elemento; hay que buscar la fila que repite los encabezados.`)),
         h('DF-10', f(e, e) !== e ? f(e, e) : NaN, 'Ese es el resultado de operar el neutro consigo mismo.'),
-        h('DF-11', f(n, n), `${f(n, n)} es lo que da ${n} ∗ ${n}.`)],
+        h('DF-11', f(n, n), `${f(n, n)} es lo que da ${n} ∗ ${n}.`),
+        h('DF-11', f(2, 2), `${f(2, 2)} es lo que da 2 ∗ 2.`)],
       figura: dibujarTabla(n, f), enunciado: ['La tabla define la operación ∗.'], pregunta: ['¿Cuál es el elemento neutro de ∗?'],
       solucion: [[`La fila de ${e} repite los encabezados: ${e} ∗ a = a.`], [`La columna de ${e} también: a ∗ ${e} = a.`]] });
     const a = rng.entero(1, n);

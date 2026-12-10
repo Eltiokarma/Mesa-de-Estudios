@@ -1,0 +1,21 @@
+{
+  "id": "fis-magnetismo",
+  "titulo": "Campo y fuerza magnética",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.magnetismo"
+  ],
+  "temas": [
+    "Imanes y experimento de Oersted",
+    "Campo de un conductor recto, una espira y un solenoide",
+    "Fuerza magnética sobre una carga",
+    "Fuerza sobre un conductor",
+    "Fuerza entre cables paralelos"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

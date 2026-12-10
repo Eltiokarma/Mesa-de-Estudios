@@ -233,7 +233,8 @@
       if (pide === 'suma') return { texto: `${fin} Se mostraron ${lista(run.out)}.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] };
       if (pide === 'cuenta') return { texto: `${fin} Se mostraron ${lista(run.out)}: se cuentan, no se suman.`, ecuacion: [F(num(val)), val === 1 ? ' valor' : ' valores'] };
       if (pide === 'vueltas') return { texto: fin, ecuacion: cadena(c.v, vals).concat(['  →  ', F(Mayus(vueltasTxt(n)))]) };
-      return { texto: fin, ecuacion: pide === c.v ? cadena(c.v, vals, true) : cadena(c.v, vals).concat([';  ', LETRA[pide] || pide, ' = ', F(num(val))]) };
+      if (pide === c.v) return { texto: fin, ecuacion: cadena(c.v, vals, true) };
+      return { texto: `${fin} En el recorrido, ${c.v} pasa por ${lista(vals)}.`, ecuacion: [LETRA[pide] || pide, ' = ', F(num(val))] };
     }
     if (decs.length) {
       const rm = run.ramas[run.ramas.length - 1], n = run.ramas.length;
@@ -1403,7 +1404,7 @@
     },
     regla: {
       texto: ['Un operador es un símbolo con una definición propia, que da el problema. Para calcular ', A, ' ∗ ', B, ' se reemplaza ', A, ' por el primer dato y ', B, ' por el segundo, sin cambiarlos de lugar. Si hay paréntesis, primero se calcula lo de adentro y su resultado ocupa ese lugar. No se le suponen propiedades de la suma ni de la multiplicación.'],
-      ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B, '   ·   3 ∗ (1 ∗ 2) = 3 ∗ 4 = ', F('10')],
+      ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B],
       dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }]),
       condicion: 'los datos son números que la definición permite; si la definición divide, el divisor no puede ser 0, y el símbolo no vale fuera de su problema.',
       voz: 'La definición manda; el parecido, no.',

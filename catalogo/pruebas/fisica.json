@@ -159,6 +159,26 @@
       "respaldo": "hipotesis",
       "describe": "Hace bajar el campo del hilo con 1/d², como la fuerza de Coulomb"
     },
+    "MG-mismo-sentido-se-suman": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los campos de dos corrientes del mismo sentido en el punto medio, cuando ahí apuntan a lados contrarios y se restan"
+    },
+    "MG-solo-el-cable-mayor": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta solo el campo del cable con más corriente y olvida el del otro"
+    },
+    "MG-periodo-crece-con-v": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que con más rapidez la vuelta dura más, porque el círculo es más grande (el período no depende de v)"
+    },
+    "MG-periodo-baja-con-v": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que con más rapidez la vuelta dura menos, como si el radio no cambiara"
+    },
+    "MG-periodo-sin-2pi": {
+      "respaldo": "hipotesis",
+      "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
+    },
     "MG8-MG9-contra-el-campo": {
       "respaldo": "documentado",
       "describe": "Pone el campo inducido siempre contra el del imán, y no contra el cambio del flujo"
@@ -3612,6 +3632,146 @@
             "texto": "−480 J",
             "valor": -480,
             "error": "T9"
+          }
+        ]
+      }
+    },
+    {
+      "par": "mg-01",
+      "plantilla": "magnetismo",
+      "unidad": "fisica.magnetismo",
+      "nombreUnidad": "Campo y fuerza magnética",
+      "mide": "Campo en el punto medio entre dos corrientes del mismo sentido: los dos campos apuntan a lados contrarios y se restan, cada uno con la mitad de la separación",
+      "A": {
+        "enunciado": "En un taller, dos cables rectos y muy largos van paralelos, a 10 cm uno del otro, y llevan 30 A y 10 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos?",
+        "datos": {
+          "dcm": 10,
+          "I1": 30,
+          "I2": 10
+        },
+        "opciones": [
+          {
+            "texto": "160 µT",
+            "valor": 160,
+            "error": "MG-mismo-sentido-se-suman"
+          },
+          {
+            "texto": "80 µT",
+            "valor": 80,
+            "correcta": true
+          },
+          {
+            "texto": "40 µT",
+            "valor": 40,
+            "error": "MG-usa-la-distancia-entre-cables"
+          },
+          {
+            "texto": "120 µT",
+            "valor": 120,
+            "error": "MG-solo-el-cable-mayor"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una obra, dos cables rectos y muy largos van paralelos, a 12 cm uno del otro, y llevan 24 A y 6 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos?",
+        "datos": {
+          "dcm": 12,
+          "I1": 24,
+          "I2": 6
+        },
+        "opciones": [
+          {
+            "texto": "30 µT",
+            "valor": 30,
+            "error": "MG-usa-la-distancia-entre-cables"
+          },
+          {
+            "texto": "80 µT",
+            "valor": 80,
+            "error": "MG-solo-el-cable-mayor"
+          },
+          {
+            "texto": "100 µT",
+            "valor": 100,
+            "error": "MG-mismo-sentido-se-suman"
+          },
+          {
+            "texto": "60 µT",
+            "valor": 60,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "mg-02",
+      "plantilla": "magnetismo",
+      "unidad": "fisica.magnetismo",
+      "nombreUnidad": "Campo y fuerza magnética",
+      "mide": "El período del giro de una carga en un campo uniforme no depende de su rapidez: más rápido, el círculo es más grande y la vuelta dura lo mismo",
+      "A": {
+        "enunciado": "Un ion de 4,8 × 10⁻²⁶ kg y carga 1,6 × 10⁻¹⁹ C gira en un campo uniforme de 0,4 T a 2 × 10⁵ m/s. Si entrara con el triple de rapidez, ¿cuánto tardaría en dar una vuelta? Datos: T = 2π·m/(|q|·B); π ≈ 3,14; 1 s = 1 000 000 μs.",
+        "datos": {
+          "m": 4.8,
+          "B": 0.4,
+          "k": 3,
+          "modelo": {
+            "v": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "≈ 4,71 μs",
+            "valor": 4.712388980384691,
+            "correcta": true
+          },
+          {
+            "texto": "≈ 14,14 μs",
+            "valor": 14.13716694115407,
+            "error": "MG-periodo-crece-con-v"
+          },
+          {
+            "texto": "≈ 1,57 μs",
+            "valor": 1.5707963267948968,
+            "error": "MG-periodo-baja-con-v"
+          },
+          {
+            "texto": "0,75 μs",
+            "valor": 0.75,
+            "error": "MG-periodo-sin-2pi"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un ion de 6,4 × 10⁻²⁶ kg y carga 1,6 × 10⁻¹⁹ C gira en un campo uniforme de 0,5 T a 10⁵ m/s. Si entrara con el doble de rapidez, ¿cuánto tardaría en dar una vuelta? Datos: T = 2π·m/(|q|·B); π ≈ 3,14; 1 s = 1 000 000 μs.",
+        "datos": {
+          "m": 6.4,
+          "B": 0.5,
+          "k": 2,
+          "modelo": {
+            "v": 1
+          }
+        },
+        "opciones": [
+          {
+            "texto": "≈ 2,51 μs",
+            "valor": 2.5132741228718345,
+            "error": "MG-periodo-baja-con-v"
+          },
+          {
+            "texto": "0,8 μs",
+            "valor": 0.8,
+            "error": "MG-periodo-sin-2pi"
+          },
+          {
+            "texto": "≈ 5,03 μs",
+            "valor": 5.026548245743669,
+            "correcta": true
+          },
+          {
+            "texto": "≈ 10,05 μs",
+            "valor": 10.053096491487338,
+            "error": "MG-periodo-crece-con-v"
           }
         ]
       }

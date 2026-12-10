@@ -730,6 +730,16 @@ const V = {
     let t = op(d.a); for (let i = 1; i < d.k; i++) { const c = 1 + (i % 6); t += c + op(c); }
     return { correcta: t, errores: { 'RMP260-cara-vista': t + d.a, 'RMP261-sin-la-de-arriba': t - op(d.a), 'RMP262-la-cara': t - op(d.a) + d.a } };
   },
+  // df-01 y df-02 (etapa 17, 10 dic): Diagramas de flujo y operadores, a la reserva. Se resuelven recorriendo el bucle
+  // vuelta por vuelta y con la regla a ∗ b = a + 2b escrita aquí (no usan el generador rm-flujo-ideas).
+  'df-01': d => {
+    let x = d.x0, antes = x; while (x < d.L) { antes = x; x *= d.k; }
+    return { correcta: x, errores: { 'DF-07-una-vuelta-menos': antes, 'DF-07-una-vuelta-mas': x * d.k, 'DF-06-el-limite': d.L } };
+  },
+  'df-02': d => {
+    const f = (a, b) => a + 2 * b, dentro = f(d.q, d.s);
+    return { correcta: f(d.p, dentro), errores: { 'DF-10-cambia-el-orden': f(dentro, d.p), 'DF-12-agrupa-distinto': f(f(d.p, d.q), d.s), 'DF-08-como-suma': d.p + d.q + d.s } };
+  },
   'rm-27': d => {
     const C = require(path.join(__dirname, '..', '..', 'plantillas', 'rm-induccion', 'generador.js')).calc, L = d.ciclo.length, q = Math.floor(d.k / L);
     return { correcta: C.toca(d.ciclo, d.k), errores: { 'RMP171-cociente': C.toca(d.ciclo, q === 0 ? L : q), 'RMP27-una-de-mas': C.toca(d.ciclo, d.k + 1), 'RMP27-ultima': d.ciclo[L - 1] } };
@@ -1048,6 +1058,15 @@ const V = {
     return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
   'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
     return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
+  // lgc-01 y lgc-02 (reserva, 10 dic, etapa 17 de álgebra: «Lógica, conjuntos y juegos lógicos»). La plantilla
+  // logica-conjuntos-practica no tiene motor: se rehace aquí, contando elementos. lgc-01: n(A ∪ B) armando los dos
+  // conjuntos con a, b y c elementos (los c comunes) y contando la unión; los errores no restan, restan dos veces o suman
+  // los comunes. lgc-02: los subconjuntos se cuentan uno por uno (máscaras de bits) sobre los elementos distintos de la
+  // lista escrita; los errores cuentan el repetido, quitan el vacío o suman en vez de multiplicar.
+  'lgc-01': d => { const A = Array.from({ length: d.a }, (_, i) => i), B = Array.from({ length: d.b }, (_, i) => i + d.a - d.c);
+    return { correcta: new Set([...A, ...B]).size, errores: { 'LGC-DOB-suma-sin-restar': d.a + d.b, 'TAL-RESTA-DOBLE-resta-dos-veces': d.a + d.b - 2 * d.c, 'TAL-SUMA-INTER-suma-los-comunes': d.a + d.b + d.c } }; },
+  'lgc-02': d => { const sub = n => { let k = 0; for (let m = 0; m < 2 ** n; m++) k++; return k; }, n = new Set(d.lista).size;
+    return { correcta: sub(n), errores: { 'LGC-DUP-cuenta-el-repetido': sub(d.lista.length), 'LGC-SUB-sin-el-vacio': sub(n) - 1, 'TAL-DOBLE-suma-en-vez-de-multiplicar': 2 * n } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1523,6 +1542,21 @@ const V = {
   'td-02': d => {
     const Q = -d.cede, W = -d.comprime;
     return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
+  },
+
+  // mg-01 y mg-02 (reserva, 10 dic, etapa 17: «Campo y fuerza magnética»). El motor de la escena magnetismo da el campo
+  // en el punto medio de dos cables del mismo sentido (puntoMedio, en T) y el período del giro (movimientoCircular).
+  'mg-01': d => {
+    const r = motor('magnetismo').puntoMedio(d.I1, d.I2, d.dcm / 100), uT = x => x * 1e6;
+    if (r.seSuman) throw new Error('mg-01: las corrientes deben ir en el mismo sentido');
+    return { correcta: uT(r.B), errores: { 'MG-mismo-sentido-se-suman': uT(r.errores.alReves),
+      'MG-usa-la-distancia-entre-cables': uT(r.errores.distanciaEntreCables), 'MG-solo-el-cable-mayor': uT(Math.max(r.B1, r.B2)) } };
+  },
+  'mg-02': d => {
+    const M = motor('magnetismo'), uno = M.movimientoCircular(M.E_CARGA, d.m * 1e-26, d.v * 1e5, d.B), otro = M.movimientoCircular(M.E_CARGA, d.m * 1e-26, d.k * d.v * 1e5, d.B);
+    if (Math.abs(uno.T - otro.T) > 1e-15) throw new Error('mg-02: el período no debería cambiar con la rapidez');
+    const T = otro.T * 1e6;
+    return { correcta: T, errores: { 'MG-periodo-crece-con-v': T * d.k, 'MG-periodo-baja-con-v': T / d.k, 'MG-periodo-sin-2pi': T / (2 * Math.PI) } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

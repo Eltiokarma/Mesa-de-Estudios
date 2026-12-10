@@ -6,6 +6,7 @@
       "id": "p1",
       "nivel": "básico",
       "enunciado": "Un protón entra con una rapidez de 3 × 10⁵ m/s a un campo magnético uniforme de 0,15 T, perpendicular a su velocidad. ¿Cuál es el radio de su trayectoria, en cm?",
+      "datos": ["Protón: masa 1,6 × 10⁻²⁷ kg y carga 1,6 × 10⁻¹⁹ C", "Radio del giro: r = m·v/(|q|·B)", "1 m = 100 cm"],
       "respuesta": "2 cm",
       "pasos": [
         "La fuerza magnética hace de fuerza centrípeta: |q|·v·B = m·v²/r, así que r = m·v/(|q|·B).",
@@ -17,6 +18,7 @@
       "id": "p2",
       "nivel": "básico",
       "enunciado": "Una partícula alfa gira en un campo magnético uniforme de 0,5 T. ¿Cuál es su periodo? Si entrara con el doble de rapidez, ¿cuál sería?",
+      "datos": ["Partícula alfa: masa 6,4 × 10⁻²⁷ kg y carga 3,2 × 10⁻¹⁹ C", "Período del giro: T = 2π·m/(|q|·B)"],
       "respuesta": "8π × 10⁻⁸ s en los dos casos",
       "pasos": [
         "T = 2π·r/v = 2π·m/(|q|·B): la rapidez se simplifica.",
@@ -29,6 +31,7 @@
       "id": "p3",
       "nivel": "básico",
       "enunciado": "Dos iones iguales entran al mismo campo magnético, perpendiculares a él, uno a 2 × 10⁵ m/s y el otro a 6 × 10⁵ m/s. ¿Cuántas veces es mayor el radio del segundo que el del primero?",
+      "datos": ["Radio del giro: r = m·v/(|q|·B)"],
       "respuesta": "3 veces",
       "pasos": [
         "Con la misma masa, carga y campo, r = m·v/(|q|·B) es proporcional a v.",
@@ -40,6 +43,7 @@
       "id": "p4",
       "nivel": "intermedio",
       "enunciado": "Un deuterón parte del reposo, se acelera con una diferencia de potencial y luego entra perpendicular a un campo magnético de 0,2 T, donde describe una circunferencia de 4 cm de radio. ¿Qué diferencia de potencial lo aceleró?",
+      "datos": ["Deuterón: masa 3,2 × 10⁻²⁷ kg y carga 1,6 × 10⁻¹⁹ C", "Radio del giro: r = m·v/(|q|·B)", "Energía que gana al acelerarse: |q|·ΔV = ½·m·v²", "1 m = 100 cm"],
       "respuesta": "1 600 V",
       "pasos": [
         "En el campo magnético: v = |q|·B·r/m = 1,6 × 10⁻¹⁹ · 0,2 · 0,04 / 3,2 × 10⁻²⁷ = 4 × 10⁵ m/s.",
@@ -52,6 +56,7 @@
       "id": "p5",
       "nivel": "intermedio",
       "enunciado": "Un protón entra con una rapidez de 5 × 10⁵ m/s a un campo magnético uniforme de 0,1 T, con su velocidad a 37° del campo. ¿Qué trayectoria describe? Halla su radio y su paso, en cm.",
+      "datos": ["Protón: masa 1,6 × 10⁻²⁷ kg y carga 1,6 × 10⁻¹⁹ C", "Radio del giro: r = m·v⊥/(|q|·B); período: T = 2π·m/(|q|·B)", "Paso de la hélice: lo que avanza en un período, v∥·T", "sen 37° = 3/5; cos 37° = 4/5"],
       "respuesta": "Una hélice de 3 cm de radio y 8π cm (unos 25 cm) de paso",
       "pasos": [
         "Se descompone la velocidad: perpendicular al campo, v·sen 37° = 3 × 10⁵ m/s; paralela, v·cos 37° = 4 × 10⁵ m/s.",
@@ -66,6 +71,7 @@
       "id": "p6",
       "nivel": "intermedio",
       "enunciado": "Entre dos placas paralelas separadas 2 cm hay un campo magnético de 20 mT. ¿Qué voltaje hay que poner entre las placas para que los iones que entran a 3 × 10⁵ m/s, perpendiculares a los dos campos, pasen sin desviarse?",
+      "datos": ["Fuerza eléctrica: F = |q|·E; fuerza magnética: F = |q|·v·B", "Entre placas paralelas: ΔV = E·d", "1 T = 1000 mT; 1 m = 100 cm"],
       "respuesta": "120 V",
       "pasos": [
         "Sin desviarse, la fuerza eléctrica y la magnética se anulan: |q|·E = |q|·v·B, y E = v·B, sin importar la carga.",
@@ -78,6 +84,7 @@
       "id": "p7",
       "nivel": "básico",
       "enunciado": "Una barra metálica descansa sobre dos rieles horizontales separados 50 cm, unidos por una batería de 12 V. La resistencia total del circuito es 3 Ω y hay un campo magnético vertical de 0,4 T. ¿Qué fuerza hay que hacer para que la barra no se mueva?",
+      "datos": ["Ley de Ohm: I = V/R", "Fuerza sobre un tramo de cable: F = I·L·B", "1 m = 100 cm"],
       "respuesta": "0,8 N",
       "pasos": [
         "Primero la corriente, con la ley de Ohm: I = 12/3 = 4 A (no se usa el voltaje directamente).",
@@ -90,6 +97,7 @@
       "id": "p8",
       "nivel": "avanzado",
       "enunciado": "Una espira circular de 10 cm de radio está hecha con un alambre de 2 Ω. ¿Qué voltaje hay que aplicarle para que el campo en su centro sea 2π × 10⁻⁵ T? ¿Qué saldría si usaras, por error, la fórmula del hilo recto?",
+      "datos": ["Centro de una espira de radio R: B = μ₀·I/(2R)", "Cable recto: B = μ₀·I/(2π·d)", "μ₀ = 4π × 10⁻⁷ T·m/A; ley de Ohm: V = I·R"],
       "respuesta": "20 V; con la fórmula del hilo saldría 20π V, unos 63 V",
       "pasos": [
         "En el centro de una espira, B = µ0·I/(2R), sin π en el denominador.",

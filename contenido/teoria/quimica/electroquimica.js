@@ -109,12 +109,22 @@
     return d;
   }
   const pilaFig = (x, y, ver, estado) => CEL(pilaDatos(x, y, ver), estado);
-  // La escala de potenciales (pieza recta): los pares de `ids`, con sus rótulos repartidos en filas para que no choquen.
+  // La escala de potenciales (pieza recta): los pares de `ids`, rotulados con el símbolo del metal (H₂ para el hidrógeno)
+  // y repartidos en filas para que no choquen: cada rótulo va en la fila más baja donde queda a 34 px del anterior.
+  const simb = id => par(id).red;
   function escala(ids, extra = [], o = {}) {
-    const orden = ids.slice().sort((a, b) => E0(a) - E0(b));
-    return Object.assign({ min: -2.5, max: 1, paso: 0.5, cada: 1, variable: 'E°', color: 'f', sufijo: ' V', decimales: 1, filas: 4,
-      elementos: [...orden.map((x, i) => ({ tipo: 'punto', x: E0(x), rotulo: parT(x), fila: 1 + (i % 3), abierto: true })), ...extra],
+    const orden = ids.slice().sort((a, b) => E0(a) - E0(b)), px = x => (x + 2.5) * 282 / 3.5, ult = [];
+    const el = orden.map(x => {
+      let f = 1;
+      while (ult[f] !== undefined && px(E0(x)) - ult[f] < 34) f++;
+      ult[f] = px(E0(x));
+      return Object.assign({ tipo: 'punto', x: E0(x), rotulo: simb(x), fila: f, abierto: true }, (o.llenos || []).includes(x) ? { abierto: false } : {});
+    });
+    const filas = Math.max(2, ult.length - 1);
+    const r = Object.assign({ min: -2.5, max: 1, paso: 0.5, cada: 1, variable: 'E°', color: 'f', sufijo: ' V', decimales: 1, filas, elementos: [...el, ...extra],
       alt: `Escala de potenciales estándar de reducción, en voltios: ${orden.map(x => `${parT(x)} ${fV(E0(x))}`).join('; ')}.` }, o);
+    delete r.llenos;
+    return r;
   }
   const REC = (datos, estado = {}) => ({ pieza: 'recta', datos, estado });
   const salto = (a, b, rotulo, extra = {}) => Object.assign({ tipo: 'salto', a, b, color: 'f', rotulo, fila: 0 }, extra);
@@ -249,7 +259,7 @@
     {
       const p = MC.celda({ anodo: 'Al', catodo: 'Ni' });
       const al = alternativas('FVV', [{ v: 'VFF', por: 'lee la notación al revés y cambia las tres' }, { v: 'FFV', por: 'manda los electrones del cátodo al ánodo' },
-        { v: 'FVF', por: 'pone el polo positivo en el ánodo, como en una electrólisis' }, { v: 'VVV', por: 'toma el primer metal de la notación como cátodo' }], 'C');
+        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'toma el primer metal de la notación como cátodo' }], 'C');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: `Pila: ${p.notacion}. I. El aluminio es el cátodo. II. Los electrones van del aluminio al níquel. III. El níquel es el polo positivo. ¿Cuál es la secuencia correcta?`,
         datos: dat(D.nota, D.an, D.polo), alternativas: al.alternativas,
         solucion: [{ texto: 'El aluminio va a la izquierda: es el ánodo y I es falsa. Del ánodo salen los electrones hacia el níquel, y II es verdadera. El cátodo de una pila es el polo positivo: III es verdadera.' }, al.explica], respuesta: al.respuesta });
@@ -355,7 +365,7 @@
     regla: {
       texto: 'En toda celda, el ánodo es el electrodo donde ocurre la oxidación y el cátodo, donde ocurre la reducción. En una pila, el ánodo es el polo negativo y el cátodo, el positivo: los electrones van del ánodo al cátodo por el alambre. Por el puente salino van iones: los aniones al ánodo y los cationes al cátodo.',
       ecuacion: [{ llave: ['Zn │ Zn²⁺'], nota: 'ánodo (−): se oxida' }, ' ║ ', { llave: ['Cu²⁺ │ Cu'], nota: 'cátodo (+): se reduce' }],
-      condicion: 'la reacción ocurre sola, que es lo que pasa en una pila, también llamada celda galvánica. En una celda electrolítica, que llega en la idea 4, los signos de los polos se invierten; los nombres de los electrodos, no.',
+      condicion: 'la reacción ocurre sola, que es lo que pasa en una pila, también llamada celda galvánica. Cuando una fuente obliga a ocurrir la reacción, en la idea 4, los signos de los polos se invierten; los nombres de los electrodos, no.',
       voz: 'Primero busca dónde ocurre la oxidación: ese es el ánodo.',
       dibujo: pilaFig('Zn', 'Cu', { roles: true, electrones: true, medidor: true, iones: true }),
     },
@@ -392,12 +402,10 @@
   const pila2 = v => (v.a === v.b ? null : MC.pila(v.a, v.b));
   // La escala del juego: los seis pares, los dos elegidos rellenos y una flecha del ánodo al cátodo con la lectura.
   function escala2(v) {
-    const c = pila2(v), orden = PARES2.slice().sort((a, b) => E0(a) - E0(b));
-    const el = orden.map((x, i) => ({ tipo: 'punto', x: E0(x), rotulo: parT(x), fila: 1 + (i % 3), abierto: !(x === v.a || x === v.b) }));
-    if (c) el.push(salto(E0(c.anodo), E0(c.catodo), fFem(c.E)));
-    return { min: -2.5, max: 1, paso: 0.5, cada: 1, variable: 'E°', color: 'f', sufijo: ' V', decimales: 1, filas: 4, elementos: el,
-      alt: `Escala de potenciales con seis pares: ${orden.map(x => `${parT(x)} ${fV(E0(x))}`).join('; ')}. Elegidos: ${v.a} y ${v.b}.`
-        + (c ? ` Una flecha va del par ${parT(c.anodo)} al ${parT(c.catodo)}, rotulada ${fFem(c.E)}.` : ' Son el mismo par: no hay flecha.') };
+    const c = pila2(v);
+    return escala(PARES2, c ? [salto(E0(c.anodo), E0(c.catodo), fFem(c.E))] : [], { llenos: [v.a, v.b],
+      alt: `Escala de potenciales con seis pares: ${PARES2.map(x => `${parT(x)} ${fV(E0(x))}`).join('; ')}. Elegidos: ${nom(v.a)} y ${nom(v.b)}.`
+        + (c ? ` Una flecha va del par ${parT(c.anodo)} al ${parT(c.catodo)}, rotulada ${fFem(c.E)}.` : ' Son el mismo par: no hay flecha.') });
   }
   const lectura2 = v => { const c = pila2(v); return c ? ['El voltímetro marca ', femV(c.E), `; cátodo: ${nom(c.catodo)}.`] : ['Dos electrodos iguales: marca ', femV(0), '.']; };
   const C2 = MC.celda({ anodo: 'Zn', catodo: 'Ag' });
@@ -405,7 +413,7 @@
   // Ejemplos de la idea 2. Las fem salen de MC.celda; revisadas aparte (electroquimica.test.js). Letras de nivel 3: D, E, B, C, A.
   const EJEMPLOS_FEM = (() => {
     const E = [], cel = (a, c) => MC.celda({ anodo: a, catodo: c });
-    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', volt(c.Eanodo).t.startsWith('−') ? Po(`(${fV(c.Eanodo)})`) : volt(c.Eanodo), ' = ', femV(c.E)];
+    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', c.Eanodo < 0 ? Po(`(${fV(c.Eanodo)})`) : Po(`${f2(c.Eanodo)} V`), ' = ', femV(c.E)];
     E.push({ nivel: 1, titulo: 'Quién se reduce', enunciado: 'Una pila usa los pares Fe²⁺/Fe y Pb²⁺/Pb, con sus iones a 1 mol/L. ¿Qué electrodo es el cátodo?', datos: dat(datoE('Fe'), datoE('Pb'), D.ca),
       solucion: [{ texto: 'El par del plomo tiene el potencial más alto, −0,13 V contra −0,44 V: su ion es el que más tiende a ganar electrones. Se reduce el Pb²⁺, y el plomo es el cátodo.', ecuacion: conv(semiRed('Pb')) }],
       respuesta: ['El de plomo'] });
@@ -484,7 +492,7 @@
     id: 'potencial-fem',
     titulo: 'La fem de una pila',
     pregunta: '¿Cuántos voltios da una pila de dos metales?',
-    temas: ['Celdas galvánicas y fem'],
+    temas: ['Semirreacciones y potenciales de reducción', 'Celdas galvánicas y fem'],
     pieza: 'recta',
     aprendizaje: 'La fem es el potencial del cátodo menos el del ánodo. Se reduce el par de mayor potencial, y el potencial no se multiplica.',
     actividad: 'Elegir dos metales sobre la escala de potenciales y leer el voltímetro.',
@@ -535,7 +543,7 @@
       datos: escala(['Zn', 'Ag'], [salto(E0('Zn'), E0('Ag'), fFem(C2.E), { desde: 2 })]),
       voz: 'Sigamos los dos pares en la escala.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'En la escala, el par Zn²⁺/Zn está en −0,76 V y el par Ag⁺/Ag en +0,80 V. La plata está más arriba.' },
+        { estado: { corte: 0 }, texto: 'En la escala, el par Zn²⁺/Zn está en −0,76 V y el par Ag⁺/Ag en +0,80 V. La plata está más arriba.' },
         { estado: { corte: 1 }, texto: 'Se reduce el par de mayor potencial: el ion Ag⁺ gana electrones y la plata es el cátodo. El zinc se oxida: es el ánodo.', ecuacion: conv(`${C2.oxidacion.texto}${SEP}${C2.reduccion.texto}`) },
         { estado: { corte: 2 }, texto: 'La fem es la distancia entre los dos pares: el potencial del cátodo menos el del ánodo.', ecuacion: [Ecel, ' = ', volt(0.8), ' − ', Po('(−0,76 V)'), ' = ', femV(C2.E)] },
         { estado: { corte: 2 }, texto: 'Para igualar los electrones, la semirreacción de la plata se multiplica por 2. Su potencial no cambia: dice cuánto empuja cada electrón, no cuántos pasan.', ecuacion: ['2 Ag⁺ + 2 ', e_, ' → 2 Ag', SEP, E_, ' = ', volt(0.8)] },
@@ -570,7 +578,357 @@
     ahoraTu: { pieza: 'quim-celda', voz: 'Ubica primero cuál par se reduce.', generar: s => desdeGenerador(TIPOS2, s) },
   };
 
-  const IDEAS = [ideaPila, ideaFem];
+  // =====================================================================================================================
+  // ---------- Idea 3: reacciones que ocurren solas (otra Predice: qué metal burbujea en un ácido) ----------
+  // Objeto: un clavo de hierro en un vaso con sulfato de cobre (quim-electro). Juego: un metal en la disolución de un ion,
+  // con la flecha sobre la escala (seis pares, sin el hidrógeno). Cambia: el metal y el ion · Permanece: la escala · Debe
+  // verse: el metal reacciona cuando el par del ion está más arriba que el suyo, y el E° sale positivo. Se reserva: el par
+  // H⁺/H₂ (la Predice: el ácido). Errores: QM-ACIDO-TODO (todo metal reacciona con un ácido), QM-ESCALA-REVES, EC8.
+  const PARES3 = ['Mg', 'Zn', 'Fe', 'Ni', 'Cu', 'Ag'];
+  const e3 = v => red(E0(v.ion) - E0(v.met));
+  const lectura3 = v => (v.met === v.ion ? [`${simb(v.met)} en ${ion(v.ion)}: su propio ion, no cambia nada.`]
+    : [`${simb(v.met)} en ${ion(v.ion)}: `, E_, ' = ', volt(e3(v)), e3(v) > 0 ? `; se cubre de ${nom(v.ion)}.` : '; no pasa nada.']);
+  const escala3 = v => escala(PARES3, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(e3(v)))], { llenos: [v.met, v.ion],
+    alt: `Escala de potenciales con seis pares. Una lámina de ${nom(v.met)} en una disolución de ${ion(v.ion)}` + (v.met === v.ion ? ': es su propio ion.' : `: una flecha va del par ${parT(v.met)} al ${parT(v.ion)}, rotulada ${fV(e3(v))}.`) });
+  const EZ = red(0 - E0('Zn')), ECU = red(0 - E0('Cu'));
+
+  // Ejemplos de la idea 3. Los E° salen de la tabla del motor; revisados aparte (electroquimica.test.js). Letras de nivel 3: B, D, A, C, E.
+  const EJEMPLOS_ESP = (() => {
+    const E = [];
+    const cuenta = (rd, ox) => { const v = red(E0(rd) - E0(ox)), b = E0(ox) < 0 ? Po(`(${fV(E0(ox))})`) : Po(`${f2(E0(ox))} V`); return [E_, ' = ', volt(E0(rd)), ' − ', b, ' = ', volt(v)]; };
+    E.push({ nivel: 1, titulo: 'El signo manda', enunciado: 'Se mete una lámina de níquel en una disolución 1 mol/L de Cu²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Ni'), datoE('Cu'), D.e),
+      solucion: [{ texto: 'El Cu²⁺ se reduciría y el níquel se oxidaría.', ecuacion: cuenta('Cu', 'Ni') }, { texto: 'El E° es positivo: ocurre sola. El níquel se cubre de cobre.' }], respuesta: ['Sí: ', volt(0.59)] });
+    E.push({ nivel: 1, titulo: 'Al revés no', enunciado: 'Se mete una lámina de cobre en una disolución 1 mol/L de Zn²⁺. ¿Ocurre sola una reacción?', datos: dat(datoE('Zn'), datoE('Cu'), D.e),
+      solucion: [{ texto: 'El Zn²⁺ tendría que reducirse y el cobre oxidarse.', ecuacion: cuenta('Zn', 'Cu') }, { texto: 'El E° es negativo: no ocurre. La lámina queda igual.' }], respuesta: ['No: ', volt(-1.1)] });
+    E.push({ nivel: 1, titulo: 'El agente oxidante', enunciado: 'En la reacción Zn + Cu²⁺ → Zn²⁺ + Cu, ¿cuál es el agente oxidante?', datos: dat(D.ag, D.ox),
+      solucion: [{ texto: 'El ion Cu²⁺ gana dos electrones y queda como cobre: se reduce. La especie que se reduce es el agente oxidante.', ecuacion: conv(semiRed('Cu')) }], respuesta: ['El ion Cu²⁺'] });
+    E.push({ nivel: 1, titulo: 'Plata en ácido', enunciado: 'Se echa un anillo de plata en ácido clorhídrico, que tiene iones H⁺ a 1 mol/L. ¿Ocurre sola una reacción?', datos: dat(datoE('Ag'), 'E°(H⁺/H₂) = 0,00 V', D.e),
+      solucion: [{ texto: 'El H⁺ tendría que reducirse a hidrógeno y la plata oxidarse.', ecuacion: cuenta('H2', 'Ag') }, { texto: 'Negativo: la plata no reacciona con el ácido.' }], respuesta: ['No: ', volt(-0.8)] });
+    E.push({ nivel: 1, titulo: 'Muy poco, pero positivo', enunciado: 'Se mete una lámina de estaño en una disolución 1 mol/L de Pb²⁺. ¿Ocurre sola una reacción?', datos: dat('E°(Sn²⁺/Sn) = −0,14 V', datoE('Pb'), D.e),
+      solucion: [{ texto: 'El Pb²⁺ se reduciría y el estaño se oxidaría.', ecuacion: cuenta('Pb', 'Sn') }, { texto: 'Es muy poco, pero es positivo: ocurre sola. Lo que decide es el signo.' }], respuesta: ['Sí: ', volt(0.01)] });
+    E.push({ nivel: 2, titulo: 'Un tanque de hierro', enunciado: '¿Se puede guardar una disolución de CuSO₄, con iones Cu²⁺, en un tanque de hierro sin que el tanque se gaste?', datos: dat(datoE('Fe'), datoE('Cu'), D.e),
+      solucion: [{ texto: 'Si el hierro reaccionara, el Cu²⁺ se reduciría y el hierro se oxidaría.', ecuacion: cuenta('Cu', 'Fe') }, { texto: 'Es positivo: la reacción ocurre sola. El hierro se disuelve como Fe²⁺ y el tanque se gasta.' }],
+      respuesta: ['No: el hierro reacciona'] });
+    E.push({ nivel: 2, titulo: 'La que sí ocurre', enunciado: '¿Ocurre sola la reacción Pb + Ni²⁺ → Pb²⁺ + Ni? Si no, ¿cuál ocurre?', datos: dat(datoE('Ni'), datoE('Pb'), D.e),
+      solucion: [{ texto: 'Así escrita, se reduce el Ni²⁺ y se oxida el plomo.', ecuacion: cuenta('Ni', 'Pb') }, { texto: 'Es negativo: no ocurre. Ocurre sola la inversa, con el mismo número y el signo cambiado.', ecuacion: ['Ni + Pb²⁺ → Ni²⁺ + Pb', SEP, E_, ' = ', volt(0.12)] }],
+      respuesta: ['No; ocurre Ni + Pb²⁺ → Ni²⁺ + Pb'] });
+    E.push({ nivel: 2, titulo: 'Sacar el hierro', enunciado: 'Se quiere sacar el hierro de una disolución de FeSO₄, con iones Fe²⁺, metiendo otro metal. ¿Cuál sirve: cobre, plata, zinc o níquel?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Cu'), datoE('Ag')),
+      solucion: [{ texto: 'Para que el Fe²⁺ se reduzca, el otro metal debe oxidarse, y el E° tiene que salir positivo: su par debe estar más abajo que el del hierro.' }, { texto: 'Solo el zinc está más abajo.', ecuacion: cuenta('Fe', 'Zn') }],
+      respuesta: ['El zinc'] });
+    E.push({ nivel: 2, titulo: 'El mejor reductor', enunciado: 'Entre magnesio, hierro y cobre, ¿cuál es el agente reductor más fuerte?', datos: dat(datoE('Mg'), datoE('Fe'), datoE('Cu'), D.ag),
+      solucion: [{ texto: 'El agente reductor se oxida. Se oxida con más facilidad el metal cuyo par está más abajo en la escala.' }, { texto: 'El más bajo es el magnesio, con −2,37 V: es el reductor más fuerte de los tres.' }], respuesta: ['El magnesio'] });
+    E.push({ nivel: 2, titulo: 'Un metal, dos disoluciones', enunciado: 'Una lámina de níquel se mete en una disolución de Cu²⁺ y otra igual, en una de Zn²⁺. ¿En cuál ocurre una reacción?', datos: dat(datoE('Zn'), datoE('Ni'), datoE('Cu'), D.e),
+      solucion: [{ texto: 'Con el Cu²⁺:', ecuacion: cuenta('Cu', 'Ni') }, { texto: 'Con el Zn²⁺:', ecuacion: cuenta('Zn', 'Ni') }, { texto: 'Solo la primera es positiva.' }], respuesta: ['Solo en la de Cu²⁺'] });
+    // Nivel 3
+    {
+      const al = alternativas('Sí: E° = +1,24 V', [{ v: 'No: E° = −1,24 V', por: 'resta al revés, el hierro menos la plata' }, { v: 'Sí: E° = +0,36 V', por: 'suma: 0,80 + (−0,44) = 0,36 V' },
+        { v: 'Sí: E° = +2,04 V', por: 'multiplica la plata por 2: 2 · 0,80 + 0,44 = 2,04 V' }, { v: 'No: E° = +1,24 V', por: 'calcula bien, pero cree que un E° positivo no ocurre' }], 'B');
+      E.push({ nivel: 3, titulo: 'Hierro en plata', enunciado: 'Se mete un clavo de hierro en una disolución 1 mol/L de AgNO₃, que tiene iones Ag⁺. Ocurriría Fe + 2 Ag⁺ → Fe²⁺ + 2 Ag. ¿Ocurre sola, y con qué E°?', datos: dat(datoE('Fe'), datoE('Ag'), D.e), alternativas: al.alternativas,
+        solucion: [{ texto: 'Se reduce el Ag⁺ y se oxida el hierro; el 2 no toca el potencial.', ecuacion: cuenta('Ag', 'Fe') }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('De cobre', [{ v: 'De zinc', por: 'da −0,13 − (−0,76) = +0,63 V' }, { v: 'De hierro', por: 'da +0,31 V' },
+        { v: 'De níquel', por: 'da +0,12 V' }, { v: 'De magnesio', por: 'da +2,24 V: los cuatro se gastan' }], 'D');
+      E.push({ nivel: 3, titulo: 'El recipiente que aguanta', enunciado: 'Se quiere guardar una disolución 1 mol/L de Pb(NO₃)₂, con iones Pb²⁺. ¿De qué metal debe ser el recipiente para que no reaccione?', datos: dat(datoE('Mg'), datoE('Zn'), datoE('Fe'), datoE('Ni'), datoE('Pb'), datoE('Cu')), alternativas: al.alternativas,
+        solucion: [{ texto: 'El recipiente no reacciona si su par está más arriba que el del plomo: así el E° sale negativo. De la lista, solo el cobre.', ecuacion: cuenta('Pb', 'Cu') }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('Ag⁺', [{ v: 'Zn²⁺', por: 'lee la escala al revés' }, { v: 'Ag', por: 'elige el metal y no su ion: la plata metálica no gana electrones' },
+        { v: 'Zn', por: 'elige el reductor más fuerte' }, { v: 'Fe²⁺', por: 'se queda con el ion del medio de la escala' }], 'A');
+      E.push({ nivel: 3, titulo: 'El oxidante más fuerte', enunciado: 'Se comparan los pares Zn²⁺/Zn, Fe²⁺/Fe y Ag⁺/Ag. ¿Cuál especie es el agente oxidante más fuerte?', datos: dat(datoE('Zn'), datoE('Fe'), datoE('Ag'), D.ag), alternativas: al.alternativas,
+        solucion: [{ texto: 'El agente oxidante se reduce: es el ion de un par. El que más tiende a reducirse es el del par más alto, Ag⁺/Ag, con +0,80 V.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('VFV', [{ v: 'VVV', por: 'cree que todo metal desplaza al ion de otro' }, { v: 'FVF', por: 'lee la escala al revés' },
+        { v: 'VFF', por: 'confunde el agente reductor con el oxidante' }, { v: 'FFV', por: 'resta al revés y obtiene −0,59 V' }], 'C');
+      E.push({ nivel: 3, titulo: 'Dos vasos cruzados', enunciado: 'Níquel en CuSO₄ y cobre en NiSO₄, a 1 mol/L. I. En el primer vaso, E° = +0,59 V. II. En el segundo ocurre Cu + Ni²⁺ → Cu²⁺ + Ni. III. El níquel es el reductor del primero. ¿Qué secuencia es correcta?',
+        datos: dat(datoE('Ni'), datoE('Cu'), D.e, D.ag), alternativas: al.alternativas,
+        solucion: [{ texto: 'I: Cu²⁺ con níquel da +0,59 V, verdadera. II: es la inversa, con −0,59 V, falsa. III: el níquel se oxida, así que es el reductor, verdadera.', ecuacion: cuenta('Cu', 'Ni') }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('3', [{ v: '6', por: 'cree que todo metal desplaza al ion de otro' }, { v: '0', por: 'cree que dos metales distintos no reaccionan' },
+        { v: '1', por: 'cuenta solo la de mayor E°, zinc en Cu²⁺' }, { v: '2', por: 'cuenta solo las del zinc' }], 'E');
+      E.push({ nivel: 3, titulo: 'Seis combinaciones', enunciado: 'Se tienen láminas de zinc, níquel y cobre, y disoluciones 1 mol/L de Zn²⁺, Ni²⁺ y Cu²⁺. Cada lámina se mete en las disoluciones de los otros dos metales. ¿En cuántos de los seis vasos ocurre una reacción?',
+        datos: dat(datoE('Zn'), datoE('Ni'), datoE('Cu'), D.e), alternativas: al.alternativas,
+        solucion: [{ texto: 'Reacciona cada metal con los iones de los pares más altos que el suyo: el zinc con Ni²⁺ y con Cu²⁺, y el níquel con Cu²⁺. El cobre, con ninguno.', ecuacion: ['Zn/Ni²⁺: +0,51 V', SEP, 'Zn/Cu²⁺: +1,10 V', SEP, 'Ni/Cu²⁺: +0,59 V'] }, al.explica], respuesta: al.respuesta });
+    }
+    return E;
+  })();
+
+  const TIPOS3 = MP.TIPOS_POR_IDEA.espontaneidad;
+  const ideaEsp = {
+    id: 'espontaneidad',
+    titulo: 'Reacciones que ocurren solas',
+    pregunta: '¿Cómo saber si una reacción redox ocurre sola?',
+    temas: ['Espontaneidad redox'],
+    pieza: 'recta',
+    aprendizaje: 'Una redox ocurre sola si su E° es positivo. Si sale negativo, la que ocurre sola es la reacción inversa.',
+    actividad: 'Meter un metal en la disolución de otro y ver si reacciona.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Un clavo que cambia de color', texto: 'Un clavo de hierro metido en una disolución azul de sulfato de cobre se cubre, en minutos, de una capa rojiza de cobre. Nadie lo empuja: la reacción ocurre sola, es una reacción espontánea. En cambio, una lámina de cobre en una disolución de hierro queda igual.',
+          pieza: 'quim-electro', dibujo: OBJ('clavo', 'Un clavo de hierro en sulfato de cobre', { capa: true }) },
+        { titulo: 'Sin pila, la misma reacción', texto: 'Es la misma redox de una pila, con el metal y el ion juntos en un vaso: los electrones pasan directo del metal al ion. Su E° se calcula como la fem: el potencial de quien se reduce menos el de quien se oxida.' },
+        { titulo: 'Prueba combinaciones', texto: 'Elige un metal y la disolución de un ion. La flecha va del par del metal al par del ion. Mira cuándo el metal se cubre y qué signo tiene el número.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_ESP,
+    juega: {
+      pieza: 'recta',
+      consigna: 'Mete un metal en la disolución de un ion. La flecha va del par del metal al del ion, con el E° de la reacción.',
+      mision: { texto: 'Encuentra un metal y una disolución que no reaccionen.', logrado: v => v.met !== v.ion && e3(v) < 0,
+        bien: 'Ahí no pasa nada: el E° sale negativo.',
+        pista: 'Fíjate hacia dónde apunta la flecha.' },
+      voz: 'Compara el signo del número con lo que le pasa al metal.',
+      leyenda: [{ s: E_, t: 'el potencial de la reacción, en voltios' }, { s: '→', t: 'del par del metal al del ion' }],
+      controles: [
+        { id: 'met', etiqueta: 'Metal', inicio: 'Zn', opciones: PARES3.map(x => ({ valor: x, texto: nom(x) })) },
+        { id: 'ion', etiqueta: 'Disolución', inicio: 'Cu', opciones: PARES3.slice().reverse().map(x => ({ valor: x, texto: ion(x) })) },
+      ],
+      dibujo: v => REC(escala3(v)),
+      lectura: lectura3,
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Un trozo de zinc y uno de cobre se echan en ácido clorhídrico, que tiene iones H⁺ a 1 mol/L. Si un metal reacciona, el H⁺ se reduce a hidrógeno y salen burbujas. ¿Cuál burbujea?',
+      datos: [datoE('Zn'), datoE('Cu'), 'E°(H⁺/H₂) = 0,00 V: 2 H⁺ + 2 e⁻ → H₂'].map(conv),
+      voz: 'Ubica el par del hidrógeno en la escala.',
+      opciones: [
+        { id: 'los-dos', texto: 'Los dos: todo metal reacciona con un ácido', error: 'QM-ACIDO-TODO', siFuera: 'Bien que el zinc reacciona. Pero con el cobre, el E° sería 0,00 − 0,34 = −0,34 V: negativo, así que el cobre no reacciona con el ácido.' },
+        { id: 'c', texto: 'Solo el zinc', correcta: true },
+        { id: 'cobre', texto: 'Solo el cobre', error: 'QM-ESCALA-REVES', siFuera: 'Bien que solo uno reacciona. Pero es el de par más bajo: con el zinc, E° = 0,00 + 0,76 = +0,76 V; con el cobre, −0,34 V.' },
+        { id: 'ninguno', texto: 'Ninguno: el H⁺ no es el ion de un metal', error: 'QM-SOLO-METALES', siFuera: 'Bien que el H⁺ no es el ion de un metal. Pero tiene su par en la escala, con 0,00 V, y el zinc está más abajo: con él, E° = +0,76 V y la reacción ocurre.' },
+      ],
+      dibujo: REC(escala(['Zn', 'Cu', 'H2'])),
+      revelar: REC(escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ)), salto(E0('Cu'), 0, fV(ECU))])),
+      coincide: 'Coincide: solo el zinc. Su par está más abajo que el del hidrógeno; el del cobre, más arriba.',
+      noCoincide: 'Burbujea solo el zinc: su par está más abajo que el del hidrógeno, y el del cobre, más arriba.',
+    },
+    mira: {
+      pieza: 'recta',
+      datos: escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ), { desde: 1 }), salto(E0('Cu'), 0, fV(ECU), { desde: 2 })]),
+      voz: 'Pongamos el hidrógeno en la escala.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'El ion del ácido es H⁺. Su par, H⁺/H₂, vale 0,00 V: queda entre el zinc y el cobre.' },
+        { estado: { corte: 1 }, texto: 'Con el zinc, el H⁺ se reduce y el zinc se oxida. El E° es positivo: ocurre sola y salen burbujas de hidrógeno.', ecuacion: [E_, ' = ', volt(0), ' − ', Po('(−0,76 V)'), ' = ', volt(EZ)] },
+        { estado: { corte: 2 }, texto: 'Con el cobre, el E° sale negativo: el cobre no reacciona con el ácido.', ecuacion: [E_, ' = ', volt(0), ' − ', Po('0,34 V'), ' = ', volt(ECU)] },
+        { estado: { corte: 2 }, texto: 'Si el E° de una reacción es negativo, la que ocurre sola es la inversa, con el signo cambiado.', ecuacion: ['H₂ + Cu²⁺ → 2 H⁺ + Cu', SEP, E_, ' = ', volt(-ECU)] },
+        { estado: { corte: 2 }, texto: 'En la escala: un metal reacciona solo con los iones de los pares que están más arriba que el suyo, como viste en el juego.' },
+      ],
+    },
+    regla: {
+      texto: 'Una reacción redox ocurre sola si su E° es positivo. Ese E° es el potencial de reducción de quien se reduce menos el de quien se oxida. Si sale negativo, no ocurre sola: la que ocurre sola es la reacción inversa, con el signo cambiado.',
+      ecuacion: [E_, ' = ', Po('E°(se reduce)'), ' − ', Po('E°(se oxida)')],
+      condicion: 'las especies están a 1 mol/L y a 25 °C, y se tocan. El signo dice si la reacción ocurre, no qué tan rápido.',
+      voz: 'Primero decide quién se reduce; después, el signo.',
+      dibujo: REC(escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, fV(EZ)), salto(E0('Cu'), 0, fV(ECU))])),
+    },
+    mundo: {
+      hecho: 'El zinc se gasta para cuidar al acero',
+      parrafos: [
+        'Muchos clavos, alambres y postes de acero se galvanizan: se cubren con una capa de zinc. Si la capa se raya y el acero queda al aire húmedo, el que se oxida primero es el zinc, no el hierro del acero.',
+        'El zinc se va gastando de a poco, y mientras quede zinc alrededor de la raya, el acero casi no se oxida. Por eso se dice que el zinc se sacrifica por el acero.',
+      ],
+      figura: OBJ('clavo', 'Un clavo galvanizado'),
+      pregunta: {
+        texto: '¿Por qué se oxida el zinc y no el hierro del acero?',
+        opciones: [
+          { id: 'c', texto: 'Su par está más abajo que el del hierro', correcta: true },
+          { id: 'reves', texto: 'Su par está más arriba que el del hierro', error: 'QM-ESCALA-REVES', siFuera: 'Bien que la escala lo decide. Pero el zinc tiene −0,76 V y el hierro −0,44 V: el zinc está más abajo, y el de más abajo es el que se oxida.' },
+          { id: 'reduce', texto: 'El zinc se reduce y forma una capa', error: 'QM-PAPEL-REVES', siFuera: 'Bien que el zinc protege. Pero no se reduce: pierde electrones, se oxida, y así el hierro no tiene que oxidarse.' },
+        ],
+        porque: 'Entre zinc y hierro, se oxida el de menor potencial de reducción: el zinc, con −0,76 V contra −0,44 V.',
+      },
+      fuente: 'American Galvanizers Association, «What is cathodic protection?» (zinc que se sacrifica sobre el acero).',
+    },
+    resuelve: { pieza: 'recta', generar: s => resolverDesde(TIPOS3, s) },
+    ahoraTu: { pieza: 'recta', voz: 'Decide primero quién se reduce.', generar: s => desdeGenerador(TIPOS3, s) },
+  };
+
+  // =====================================================================================================================
+  // ---------- Idea 4: la electrólisis (nueva) ----------
+  // Objeto: un vaso con agua, dos barras de grafito y una fuente, con burbujas en las dos barras (quim-electro). Juego: la
+  // fuente conectada a una celda con NaCl fundido; se elige de qué lado queda su polo positivo y se enciende. Cambia: el
+  // lado del polo positivo y el encendido · Permanece: la sal fundida, sin agua · Debe verse: el sodio sale siempre en el
+  // electrodo unido al polo negativo, y el cloro en el otro. Se reserva: la misma sal disuelta en agua (la Predice).
+  // Errores: EC7 (sale sodio desde el agua), QM-ELECTRODOS, QM-GASES-AGUA (el oxígeno en el cátodo, trampa de 2024-I).
+  // Una celda electrolítica de grafito: `fu`, el lado del polo positivo; `on`, encendida; `sal`, qué hay en el vaso.
+  function celdaE(fu, on, o = {}) {
+    const sal = o.sal || 'NaCl fundido', cat = o.cat || { producto: 'Na' }, an = o.an || { producto: 'Cl₂', gas: true };
+    const lado = k => (k === fu ? Object.assign({ electrodo: 'C', polo: '+' }, on ? Object.assign({ rol: 'ánodo', proceso: 'oxidación' }, an) : {})
+      : Object.assign({ electrodo: 'C', polo: '−' }, on ? Object.assign({ rol: 'cátodo', proceso: 'reducción' }, cat) : {}));
+    const ladoCat = fu === 'izq' ? 'der' : 'izq', dice = k => (k === 'izq' ? 'izquierda' : 'derecha');
+    const d = { tipo: 'electrolitica', fuente: fu, disolucion: sal, cationes: o.cationes || 'Na⁺', aniones: o.aniones || 'Cl⁻', izq: lado('izq'), der: lado('der'),
+      electrones: on ? ladoCat : null, iones: on, medidor: on ? '5 V' : null };
+    if (on && o.flujo !== undefined) d.flujo = o.flujo;
+    if (o.desde) d.desde = o.desde;
+    d.alt = `Celda electrolítica con ${sal} y dos barras de grafito. El polo positivo de la fuente va a la barra de la ${dice(fu)}. `
+      + (on ? `La fuente está encendida: la barra de la ${dice(ladoCat)} es el cátodo, donde sale ${cat.producto}; la otra es el ánodo, donde sale ${an.producto}. Los electrones van por el cable hacia el cátodo.` : 'La fuente está apagada.');
+    return d;
+  }
+  const on4 = v => v.on === 'si';
+  const lectura4 = v => (!on4(v) ? ['Fuente apagada: no pasa nada.'] : [`Sale sodio a la ${v.fu === 'izq' ? 'derecha' : 'izquierda'} y cloro a la ${v.fu === 'izq' ? 'izquierda' : 'derecha'}.`]);
+  const ACUOSA = { sal: 'NaCl en agua', cat: { producto: 'H₂', gas: true }, an: { producto: 'Cl₂', gas: true } };
+
+  // Ejemplos de la idea 4. Los productos salen de la regla y de la tabla del motor (MP.productosAcuosa); revisados aparte. Letras de nivel 3: E, C, D, A, B.
+  const EJEMPLOS_ELEC = (() => {
+    const E = [], acu = (sal, cat, an, extra = {}) => MP.productosAcuosa(Object.assign({ sal, cat, an }, extra));
+    E.push({ nivel: 1, titulo: 'Lo que sale en el cátodo', enunciado: 'Se electroliza KCl fundido con barras de grafito. ¿Qué se obtiene en el cátodo?', datos: dat('KCl fundido: sin agua, solo tiene los iones K⁺ y Cl⁻', D.ac),
+      solucion: [{ texto: 'Al cátodo van los cationes, K⁺, y ahí ganan electrones: se reducen a potasio metálico.', ecuacion: conv(`Cátodo: ${semiRed('K')}`) }], respuesta: ['Potasio, K'] });
+    E.push({ nivel: 1, titulo: 'El polo del ánodo', enunciado: 'En una electrólisis, ¿a qué polo de la fuente va unido el ánodo?', datos: dat(D.ac, D.polosE),
+      solucion: [{ texto: 'La fuente le quita electrones al ánodo, donde ocurre la oxidación: el ánodo va al polo positivo. Es al revés que en una pila; el nombre del electrodo sigue la reacción.' }], respuesta: ['Al polo positivo'] });
+    E.push({ nivel: 1, titulo: 'Hacia dónde van los iones', enunciado: 'Se electroliza MgCl₂ fundido. ¿Hacia qué electrodo van los iones Mg²⁺?', datos: dat('MgCl₂ fundido: solo tiene los iones Mg²⁺ y Cl⁻', D.polosE, D.ion),
+      solucion: [{ texto: 'El Mg²⁺ es un catión, con carga positiva: lo atrae el electrodo unido al polo negativo, que es el cátodo. Ahí se reduce a magnesio.' }], respuesta: ['Al cátodo'] });
+    { const P = acu('CuSO₄', 'Cu', 'SO₄²⁻');
+      E.push({ nivel: 1, titulo: 'Cobre desde el agua', enunciado: 'Se electroliza una disolución acuosa de CuSO₄. En el cátodo pueden reducirse el Cu²⁺ o el agua. ¿Qué sale?', datos: dat(datoE('Cu'), D.agua, D.cat),
+        solucion: [{ texto: 'El par del cobre, +0,34 V, está más arriba que el del agua, −0,83 V: se reduce el Cu²⁺.', ecuacion: conv(`Cátodo: ${semiRed('Cu')}`) }], respuesta: [`${P.cat}, cobre metálico`] }); }
+    { const P = acu('Na₂SO₄', 'Na', 'SO₄²⁻');
+      E.push({ nivel: 1, titulo: 'El agua en el ánodo', enunciado: 'Se electroliza una disolución acuosa de Na₂SO₄. El ion SO₄²⁻ no se oxida en agua. ¿Qué sale en el ánodo?', datos: dat(D.aguaAn),
+        solucion: [{ texto: 'Como el sulfato no se oxida, en el ánodo se oxida el agua: sale oxígeno.', ecuacion: conv(`Ánodo: ${D.aguaAn.split(': ')[1]}`) }], respuesta: [`${P.an}, oxígeno`] }); }
+    E.push({ nivel: 2, titulo: 'Sal de mesa en agua', enunciado: 'Se electroliza agua con mucha sal, NaCl concentrado. ¿Qué sale en cada electrodo, y qué queda disuelto?', datos: dat(datoE('Na'), D.agua, D.cat, 'En una disolución concentrada, el ion Cl⁻ se oxida antes que el agua'),
+      solucion: [{ texto: 'Cátodo: −2,71 V es menor que −0,83 V; se reduce el agua y sale H₂, con iones OH⁻. Ánodo: se oxida el Cl⁻ y sale Cl₂.', ecuacion: ['Cátodo (−): H₂', SEP, 'Ánodo (+): Cl₂'] },
+        { texto: 'En el agua quedan los iones Na⁺ y OH⁻: una disolución de NaOH.', ecuacion: ['2 NaCl + 2 H₂O → 2 NaOH + H₂ + Cl₂'] }], respuesta: ['H₂ y Cl₂; queda NaOH'] });
+    E.push({ nivel: 2, titulo: 'Los dos gases del agua', enunciado: 'Se electroliza agua con un poco de Na₂SO₄, que no se gasta. ¿Qué gas sale en cada electrodo y cuántas moléculas de H₂ salen por cada una de O₂?', datos: dat(D.agua, D.aguaAn),
+      solucion: [{ texto: 'En el cátodo se reduce el agua y sale H₂; en el ánodo se oxida y sale O₂.' }, { texto: 'Para igualar electrones, la del cátodo va por 2: cuatro electrones dan dos H₂ y un O₂.', ecuacion: ['2 H₂O → 2 H₂ + O₂'] }],
+      respuesta: ['H₂ en el cátodo y O₂ en el ánodo; 2 por cada 1'] });
+    { const c = MC.electrolisis('Zn', 'Cu');
+      E.push({ nivel: 2, titulo: 'La pila forzada', enunciado: 'Una fuente fuerza la reacción Cu + Zn²⁺ → Cu²⁺ + Zn, al revés que en la pila de zinc y cobre. ¿Qué electrodo es el ánodo, y a qué polo va?', datos: dat(D.an, D.polosE),
+        solucion: [{ texto: 'Ahora el cobre pierde electrones: se oxida, y su electrodo es el ánodo.', ecuacion: conv(c.oxidacion.texto) }, { texto: 'En una electrólisis, el ánodo va al polo positivo de la fuente. En la pila era el zinc, y era negativo.' }],
+        respuesta: ['El de cobre, unido al polo positivo'] }); }
+    E.push({ nivel: 2, titulo: '¿Alcanza la fuente?', enunciado: 'Para forzar Cu + Zn²⁺ → Cu²⁺ + Zn se usa una fuente de 1,0 V. ¿Alcanza?', datos: dat(datoE('Zn'), datoE('Cu'), D.e),
+      solucion: [{ texto: 'La reacción tiene E° negativo: no ocurre sola.', ecuacion: [E_, ' = ', volt(-0.76), ' − ', Po('0,34 V'), ' = ', volt(-1.1)] }, { texto: 'Para forzarla, la fuente debe dar más de 1,10 V. Con 1,0 V no alcanza.' }],
+      respuesta: ['No: hacen falta más de 1,10 V'] });
+    { const P = acu('AgNO₃', 'Ag', 'NO₃⁻');
+      E.push({ nivel: 2, titulo: 'Plata en una cuchara', enunciado: 'Se electroliza una disolución acuosa de AgNO₃. El ion NO₃⁻ no se oxida en agua. ¿Qué sale en cada electrodo?', datos: dat(datoE('Ag'), D.agua, D.cat, D.aguaAn),
+        solucion: [{ texto: 'Cátodo: +0,80 V es mayor que −0,83 V; se reduce el Ag⁺ y se deposita plata.' }, { texto: 'Ánodo: el nitrato no se oxida; lo hace el agua y sale O₂.', ecuacion: [`Cátodo (−): ${P.cat}${SEP}Ánodo (+): ${P.an}`] }], respuesta: ['Plata en el cátodo y O₂ en el ánodo'] }); }
+    // Nivel 3
+    {
+      const al = alternativas('Ca en el cátodo y Br₂ en el ánodo', [{ v: 'Br₂ en el cátodo y Ca en el ánodo', por: 'cambia los electrodos' }, { v: 'H₂ en el cátodo y Br₂ en el ánodo', por: 'pone agua en una sal fundida' },
+        { v: 'Ca en el cátodo y O₂ en el ánodo', por: 'también pone agua, ahora en el ánodo' }, { v: 'Nada: los iones solo se separan', por: 'cree que la corriente solo separa los iones' }], 'E');
+      E.push({ nivel: 3, titulo: 'Bromuro de calcio fundido', enunciado: 'Se electroliza CaBr₂ fundido con barras de grafito. ¿Qué se obtiene?', datos: dat('CaBr₂ fundido: sin agua, solo tiene los iones Ca²⁺ y Br⁻', D.ac), alternativas: al.alternativas,
+        solucion: [{ texto: 'Al cátodo va el Ca²⁺ y se reduce a calcio; al ánodo va el Br⁻ y se oxida a bromo.', ecuacion: conv(`Cátodo: ${semiRed('Ca')}${SEP}Ánodo: 2 Br⁻ → Br₂ + 2 e⁻`) }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('H₂ en el cátodo y O₂ en el ánodo', [{ v: 'K en el cátodo y O₂ en el ánodo', por: 'deposita potasio desde el agua' }, { v: 'H₂ en el cátodo y NO₂ en el ánodo', por: 'oxida el nitrato' },
+        { v: 'K en el cátodo y NO₂ en el ánodo', por: 'la trata como si estuviera fundida' }, { v: 'O₂ en el cátodo y H₂ en el ánodo', por: 'cambia los gases de electrodo' }], 'C');
+      E.push({ nivel: 3, titulo: 'Nitrato de potasio en agua', enunciado: 'Se electroliza una disolución acuosa de KNO₃. El ion NO₃⁻ no se oxida en agua. ¿Qué se obtiene?', datos: dat(datoE('K'), D.agua, D.cat, D.aguaAn), alternativas: al.alternativas,
+        solucion: [{ texto: 'Cátodo: −2,93 V es menor que −0,83 V; se reduce el agua y sale H₂. Ánodo: el nitrato no se oxida; sale O₂.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('VFF', [{ v: 'VVF', por: 'cree que en el ánodo siempre se oxida el agua' }, { v: 'FFF', por: 'pone el cátodo en el polo positivo, como en una pila' },
+        { v: 'VFV', por: 'manda los aniones al cátodo' }, { v: 'FVV', por: 'cambia todos los papeles' }], 'D');
+      E.push({ nivel: 3, titulo: 'Cloruro de cobre en agua', enunciado: 'Se electroliza CuCl₂ concentrado en agua. I. El cobre se deposita en el electrodo unido al polo negativo. II. En el ánodo sale O₂. III. Los iones Cl⁻ van hacia el cátodo. ¿Qué secuencia es correcta?',
+        datos: dat(datoE('Cu'), D.agua, 'En una disolución concentrada, el ion Cl⁻ se oxida antes que el agua', D.polosE), alternativas: al.alternativas,
+        solucion: [{ texto: 'El Cu²⁺ se reduce en el cátodo, unido al polo negativo: I es verdadera. En el ánodo se oxida el Cl⁻ y sale Cl₂: II es falsa. El Cl⁻ es un anión y va al ánodo: III es falsa.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('Los signos de los polos; los nombres no', [{ v: 'Los nombres; los signos no', por: 'cree que el ánodo cambia de reacción' }, { v: 'Los nombres y los signos', por: 'cree que todo se invierte' },
+        { v: 'Nada: todo queda igual', por: 'lleva los signos de la pila a la electrólisis' }, { v: 'Que la reducción pasa al ánodo', por: 'cambia la reacción de cada electrodo' }], 'A');
+      E.push({ nivel: 3, titulo: 'Pila y electrólisis', enunciado: 'Se compara una pila con una celda electrolítica. ¿Qué cambia de una a la otra?', datos: dat(D.an, D.ca, D.polo, D.polosE), alternativas: al.alternativas,
+        solucion: [{ texto: 'En las dos, el ánodo es donde ocurre la oxidación y el cátodo, donde ocurre la reducción. Lo que se invierte es el signo: en la pila el ánodo es negativo; en la electrólisis, positivo.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('Cobre', [{ v: 'Sodio', por: 'cree que todo metal se deposita desde su disolución' }, { v: 'Potasio', por: 'mira el ion y no el potencial' },
+        { v: 'Magnesio', por: 'no compara con el agua' }, { v: 'Calcio', por: 'lee la escala al revés' }], 'B');
+      E.push({ nivel: 3, titulo: 'Desde el agua', enunciado: 'Se electrolizan, por separado, disoluciones acuosas de sales de sodio, potasio, magnesio, cobre y calcio. ¿De cuál se deposita el metal en el cátodo?',
+        datos: dat('E°: K⁺/K −2,93 V; Ca²⁺/Ca −2,87 V; Na⁺/Na −2,71 V', datoE('Mg'), datoE('Cu'), D.agua, D.cat), alternativas: al.alternativas,
+        solucion: [{ texto: 'Se deposita el metal solo si su par está más arriba que el del agua, −0,83 V. De los cinco, solo el cobre, con +0,34 V. En los demás sale H₂.' }, al.explica], respuesta: al.respuesta });
+    }
+    return E;
+  })();
+
+  const TIPOS4 = MP.TIPOS_POR_IDEA['celda-electrolitica'];
+  const ideaElec = {
+    id: 'celda-electrolitica',
+    titulo: 'La electrólisis',
+    pregunta: '¿Qué pasa cuando una fuente empuja la reacción?',
+    temas: ['Electrólisis'],
+    pieza: 'quim-celda',
+    aprendizaje: 'Una fuente fuerza una redox que no ocurre sola. El cátodo va al polo negativo; en agua, el agua puede reaccionar antes que la sal.',
+    actividad: 'Conectar una fuente a una celda con sal fundida y ver dónde sale cada producto.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Una reacción a la fuerza', texto: 'En una pila, la reacción ocurre sola y da corriente. Al revés también se puede: una fuente de voltaje empuja electrones y obliga a ocurrir una redox que no ocurre sola. Eso es una electrólisis.',
+          pieza: 'quim-electro', dibujo: OBJ('electrolisis', 'Un vaso con dos barras de grafito y una fuente') },
+        { titulo: 'La celda electrolítica', texto: 'Un vaso con dos barras de grafito unidas a una fuente. Cada barra va a un polo: una al positivo y otra al negativo. El ánodo sigue siendo el electrodo donde ocurre la oxidación y el cátodo, donde ocurre la reducción.' },
+        { titulo: 'Sal fundida', texto: 'El cloruro de sodio, NaCl, se funde a unos 800 °C. Fundido no tiene agua: solo iones Na⁺ y Cl⁻ que se mueven libres. Conecta la fuente y mira qué sale en cada barra.',
+          pieza: 'quim-celda', dibujo: CEL(celdaE('der', false)) },
+      ],
+    },
+    ejemplos: EJEMPLOS_ELEC,
+    juega: {
+      pieza: 'quim-celda',
+      consigna: 'Una celda con NaCl fundido. Elige de qué lado va el polo positivo de la fuente y enciéndela.',
+      mision: { texto: 'Haz que el sodio se deposite en la barra de la derecha.', logrado: v => on4(v) && v.fu === 'izq',
+        bien: 'El sodio sale en la barra unida al polo negativo.',
+        pista: 'Mira a qué polo va la barra donde sale el sodio.' },
+      voz: 'Cambia el polo positivo de lado y mira el sodio.',
+      leyenda: [{ s: e_, t: 'electrones: los puntos turquesa del cable' }, { s: '(+) y (−)', t: 'polos de la fuente' }],
+      controles: [
+        { id: 'fu', etiqueta: 'Polo positivo', inicio: 'der', opciones: [{ valor: 'izq', texto: 'a la izquierda' }, { valor: 'der', texto: 'a la derecha' }] },
+        { id: 'on', etiqueta: 'Fuente', inicio: 'no', opciones: [{ valor: 'no', texto: 'apagada' }, { valor: 'si', texto: 'encendida' }] },
+      ],
+      dibujo: v => CEL(celdaE(v.fu, on4(v), { flujo: 0.3 })),
+      lectura: lectura4,
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Ahora la misma sal se disuelve en agua, bien concentrada, y se electroliza. En el cátodo pueden ganar electrones los iones Na⁺ o el agua. ¿Qué sale en el cátodo?',
+      datos: [datoE('Na'), D.agua, 'La disolución tiene iones Na⁺ y Cl⁻, y mucha agua'].map(conv),
+      voz: 'Compara los dos potenciales del cátodo.',
+      opciones: [
+        { id: 'sodio', texto: 'Sodio, como en la sal fundida', error: 'EC7', siFuera: 'Bien que al cátodo van los Na⁺. Pero ahí compiten con el agua, que tiene −0,83 V, más que −2,71 V: se reduce el agua, y el sodio se queda disuelto.' },
+        { id: 'cloro', texto: 'Cloro', error: 'QM-ELECTRODOS', siFuera: 'Bien que sale cloro en esta celda. Pero sale en el ánodo, donde se oxida el Cl⁻; en el cátodo hay una reducción.' },
+        { id: 'c', texto: 'Hidrógeno', correcta: true },
+        { id: 'oxigeno', texto: 'Oxígeno', error: 'QM-GASES-AGUA', siFuera: 'Bien que el agua reacciona. Pero cuando el agua se reduce suelta hidrógeno; el oxígeno sale cuando el agua se oxida, en el ánodo.' },
+      ],
+      dibujo: CEL(celdaE('izq', false, ACUOSA)),
+      revelar: CEL(celdaE('izq', true, ACUOSA)),
+      coincide: 'Coincide: hidrógeno. El agua, con −0,83 V, se reduce antes que el Na⁺, con −2,71 V.',
+      noCoincide: 'Sale hidrógeno: en el cátodo se reduce el agua, que tiene más potencial que el Na⁺.',
+    },
+    mira: {
+      pieza: 'quim-celda',
+      datos: celdaE('izq', true, Object.assign({ desde: { roles: 1, electrones: 1, iones: 1, productos: 2 } }, ACUOSA)),
+      voz: 'Comparemos la sal fundida con la sal en agua.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'En el juego, la sal fundida solo tenía Na⁺ y Cl⁻. En el cátodo se reducía el Na⁺ y salía sodio.', ecuacion: conv(`Cátodo: ${semiRed('Na')}`) },
+        { estado: { corte: 1 }, texto: 'Con agua, al cátodo, unido al polo negativo, llegan los Na⁺, pero también está el agua. Puede reducirse cualquiera de los dos.' },
+        { estado: { corte: 2 }, texto: 'Se reduce el de mayor potencial. El agua, con −0,83 V, gana al Na⁺, con −2,71 V: sale hidrógeno y quedan iones OH⁻.', ecuacion: conv(D.agua.split(': ')[1].replace(', a −0,83 V', '')) },
+        { estado: { corte: 2 }, texto: 'En el ánodo, unido al polo positivo, se oxida el Cl⁻ de la sal concentrada y sale cloro.', ecuacion: ['2 Cl⁻ → Cl₂ + 2 ', e_] },
+        { estado: { corte: 2 }, texto: 'Los nombres no cambian: ánodo, oxidación; cátodo, reducción. Los signos sí: aquí el cátodo es el negativo, al revés que en una pila.' },
+        { estado: { corte: 2 }, texto: 'Por eso el sodio metálico no se saca del agua con sal: se saca de la sal fundida.' },
+      ],
+    },
+    regla: {
+      texto: 'En una electrólisis, una fuente obliga a ocurrir una redox que no ocurre sola. El cátodo va al polo negativo y recibe a los cationes, que se reducen; el ánodo va al positivo y recibe a los aniones, que se oxidan. Con agua, en el cátodo se reduce lo de mayor potencial: el catión o el agua.',
+      ecuacion: [{ llave: ['Cátodo (−)'], nota: 'se reduce' }, SEP, { llave: ['Ánodo (+)'], nota: 'se oxida' }],
+      condicion: 'hay una fuente conectada que da más voltios que los que la reacción pide. Con agua, se comparan los potenciales del catión y del agua, −0,83 V.',
+      voz: 'Primero el polo de cada barra; después, quién se reduce.',
+      dibujo: CEL(celdaE('izq', true, ACUOSA)),
+    },
+    mundo: {
+      hecho: 'En Ilo, el cobre puro sale como cátodo',
+      parrafos: [
+        'En la refinería de cobre de Ilo, en Moquegua, el cobre se purifica por electrólisis. Las planchas de cobre impuro van al polo positivo, y unas láminas delgadas, al negativo, dentro de una disolución de sulfato de cobre.',
+        'Durante días, el cobre de las planchas impuras pasa a la disolución y se deposita en las láminas. Las planchas que salen, de cobre casi puro, se venden con el nombre de cátodos.',
+      ],
+      pregunta: {
+        texto: '¿Por qué las planchas de cobre puro se llaman cátodos?',
+        opciones: [
+          { id: 'c', texto: 'En ellas el Cu²⁺ se reduce y se deposita', correcta: true },
+          { id: 'positivo', texto: 'Van unidas al polo positivo', error: 'EC3', siFuera: 'Bien que el polo decide. Pero en una electrólisis el cátodo va al polo negativo: el positivo es el de las planchas impuras, que se oxidan.' },
+          { id: 'oxida', texto: 'En ellas el cobre se oxida', error: 'QM-PAPEL-REVES', siFuera: 'Bien que en las planchas hay una redox. Pero ahí el Cu²⁺ gana electrones: se reduce, y el electrodo donde ocurre la reducción es el cátodo.' },
+        ],
+        porque: 'El cátodo es donde ocurre la reducción: ahí el Cu²⁺ gana dos electrones y queda pegado como cobre.',
+      },
+      fuente: 'Southern Copper Corporation, Form 10-K 2024: refinería de Ilo, cátodos de cobre de 99,99 %.',
+    },
+    resuelve: { pieza: 'quim-celda', generar: s => resolverDesde(TIPOS4, s) },
+    ahoraTu: { pieza: 'quim-celda', voz: 'Primero mira si hay agua.', generar: s => desdeGenerador(TIPOS4, s) },
+  };
+
+  const IDEAS = [ideaPila, ideaFem, ideaEsp, ideaElec];
 
   // =====================================================================================================================
   // ---------- Glosario (docs/teoria.md §4d): las palabras que la unidad estrena en el curso ----------
@@ -599,12 +957,30 @@
     { idea: 'potencial-fem', termino: 'fem', formas: ['fem', 'fuerza electromotriz'], simple: 'Los voltios que da una pila: el empuje que mueve a sus electrones.',
       def: 'Lo que marca un voltímetro entre los dos electrodos de una pila. En condiciones estándar se escribe E°celda.',
       ejemplos: ['La pila de zinc y cobre: 1,10 V.', 'La pila de níquel y cobre: 0,59 V.', 'Una pila alcalina nueva: cerca de 1,5 V.'], ver: ['potencial estándar de reducción', 'pila'] },
+    // Idea 3
+    { idea: 'espontaneidad', termino: 'reacción espontánea', formas: ['reacción espontánea', 'reacciones espontáneas', 'espontánea', 'espontáneas', 'espontáneo'],
+      simple: 'Una reacción que ocurre sola, sin una fuente que la empuje.',
+      def: 'Reacción que ocurre sin ayuda externa. En una redox, su E° es positivo.',
+      ejemplos: ['Zinc en una disolución de Cu²⁺: E° = +1,10 V.', 'La reacción de una pila mientras da corriente.', 'Un clavo de hierro que se oxida al aire húmedo.'], ver: ['potencial estándar de reducción'] },
+    { idea: 'espontaneidad', termino: 'galvanizado', formas: ['galvanizado', 'galvanizada', 'galvanizados', 'galvanizan', 'galvanizar'],
+      simple: 'Acero cubierto con una capa de zinc.',
+      def: 'Acero o hierro cubierto con zinc, que se oxida antes que el hierro y lo protege.',
+      ejemplos: ['Un clavo galvanizado.', 'El alambre de un cerco.', 'Una plancha de calamina.'], ver: ['reacción espontánea'] },
+    // Idea 4
+    { idea: 'celda-electrolitica', termino: 'electrólisis', formas: ['electrólisis', 'electroliza', 'electrolizan', 'electrolizar', 'electrolizada'],
+      simple: 'Una reacción redox que ocurre porque una fuente empuja los electrones.',
+      def: 'Proceso en que una fuente de voltaje obliga a ocurrir una redox que no ocurre sola.',
+      ejemplos: ['Sacar sodio y cloro de la sal fundida.', 'Separar el agua en hidrógeno y oxígeno.', 'Cubrir una cuchara con plata.'], ver: ['celda electrolítica'] },
+    { idea: 'celda-electrolitica', termino: 'celda electrolítica', formas: ['celda electrolítica', 'celdas electrolíticas'],
+      simple: 'El recipiente con dos electrodos y una fuente donde ocurre una electrólisis.',
+      def: 'Celda en que una fuente fuerza la reacción. Su cátodo va al polo negativo y su ánodo, al positivo.',
+      ejemplos: ['Un vaso con agua y dos barras de grafito unidas a una fuente.', 'Las piscinas de una refinería de cobre.', 'Un baño para cubrir metales.'], ver: ['electrólisis', 'cátodo'] },
   ];
 
   // Letras de la unidad (regla letras-datos): toda letra que aparece en datos o enunciados se explica aquí.
   const LETRAS_U = { E: 'potencial, en V; E° es el estándar de reducción y E°celda, la fem de una pila', Q: 'carga eléctrica, en C', I: 'corriente, en A', t: 'tiempo, en s', F: 'constante de Faraday, 96 500 C/mol',
     n: 'cantidad de sustancia, en mol', n_e: 'moles de electrones', z: 'moles de electrones por mol de producto', M: 'masa molar, en g/mol (o un metal sin nombre)', m: 'masa, en g', V: 'volumen de un gas, en L',
-    C: 'coulomb, la unidad de carga (o grafito, en un electrodo)', A: 'amperio, la unidad de corriente', X: 'un metal sin nombre', p: 'la p de pH: la acidez del agua, de 0 a 14', e: 'electrón, e⁻' };
+    C: 'coulomb, la unidad de carga (o grafito, en un electrodo)', A: 'amperio, la unidad de corriente', X: 'un metal sin nombre', K: 'potasio, el símbolo del metal', p: 'la p de pH: la acidez del agua, de 0 a 14', e: 'electrón, e⁻' };
   const HISTORIA = {
     texto: 'En marzo de 1800, Alessandro Volta describió en una carta una columna de discos de zinc y de plata, separados por cartones mojados en agua con sal, que daba corriente sin parar. Años después, Michael Faraday midió cuánta sustancia transformaba cada cantidad de electricidad y publicó sus leyes de la electrólisis.',
     pregunta: '¿Cómo medirías cuánta materia transforma una corriente?',
@@ -618,7 +994,7 @@
   // guardado se lea solo. Los retos los comprueban las mismas cuentas del motor.
   const LAB_PARES = ['Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Pb', 'Cu', 'Ag'];
   const eLab = v => red(E0(v.ion) - E0(v.met));
-  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(eLab(v)))], { filas: 4,
+  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(eLab(v)))], {
     alt: `Escala de potenciales con una flecha del par ${parT(v.met)} al par ${parT(v.ion)}: E° = ${fV(eLab(v))}.` });
   const depLab = v => MC.faraday({ especie: v.x, I: v.i, s: v.t });
   const LAB_BANO = ['Cu', 'Ag', 'Ni', 'Zn'];
@@ -666,7 +1042,7 @@
       ],
     },
   ];
-  const LAB_IDEAS = { 'escala-completa': ['pila-galvanica'], 'bano-libre': ['pila-galvanica'] };
+  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['pila-galvanica'] };
   const PROBAR = { C1, PB, PH0, pintar, conv, escala, mapaDatos, pilaDatos, LAB_PARES };
 
   // =====================================================================================================================

@@ -1,0 +1,187 @@
+{
+  "plantilla": "logica-conjuntos-practica",
+  "nota": "Un caso por tipo (18 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Cada caso es de una semilla menor que 400 con su idea, y generador.test.js («una sola alternativa cumple, rehecha aparte») rehace esas 400 semillas por idea con su camino propio: fórmulas evaluadas con una tabla escrita aparte, pistas y afirmaciones leídas de su texto y probadas en los 24 órdenes, subconjuntos contados uno por uno, condiciones probadas del 1 al 1000 y la certeza buscada cantidad por cantidad; no mira cuál marca el generador. Revisado a mano el 10 dic 2026.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "valores"
+      },
+      "esperado": {
+        "texto": "VFV"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "rompe"
+      },
+      "esperado": {
+        "texto": "Toño"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "condicional",
+        "tipo": "suf-nec"
+      },
+      "esperado": {
+        "texto": "ni necesaria ni suficiente"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "equivalencias",
+        "tipo": "filas"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "equivalencias",
+        "tipo": "contra"
+      },
+      "esperado": {
+        "texto": "Si no es par, el número no es múltiplo de 6"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "equivalencias",
+        "tipo": "tauto"
+      },
+      "esperado": {
+        "texto": "~(p ∧ ~p)"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "operaciones",
+        "tipo": "opera"
+      },
+      "esperado": {
+        "texto": "{10, 11}"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "operaciones",
+        "tipo": "cardinal"
+      },
+      "esperado": {
+        "texto": "23"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "operaciones",
+        "tipo": "solo-uno"
+      },
+      "esperado": {
+        "texto": "24"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "potencia",
+        "tipo": "subconjuntos"
+      },
+      "esperado": {
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "potencia",
+        "tipo": "propios"
+      },
+      "esperado": {
+        "texto": "15"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "potencia",
+        "tipo": "potencia-union"
+      },
+      "esperado": {
+        "texto": "128"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "cuantificadores",
+        "tipo": "contraejemplo"
+      },
+      "esperado": {
+        "texto": "18"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "cuantificadores",
+        "tipo": "niega"
+      },
+      "esperado": {
+        "texto": "Todos los panes de la canasta son integrales"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "cuantificadores",
+        "tipo": "tres-cuant"
+      },
+      "esperado": {
+        "texto": "VFV"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "certezas",
+        "tipo": "parentesco"
+      },
+      "esperado": {
+        "texto": "Tu sobrino"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "certezas",
+        "tipo": "certeza"
+      },
+      "esperado": {
+        "texto": "12"
+      }
+    },
+    {
+      "semilla": 6,
+      "entrada": {
+        "idea": "certezas",
+        "tipo": "seguro"
+      },
+      "esperado": {
+        "texto": "Nico es el segundo"
+      }
+    }
+  ]
+}

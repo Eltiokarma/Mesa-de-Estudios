@@ -265,7 +265,7 @@
       "potencial_visual": "alto",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["rm-diagramas-flujo"],
-      "investigacion": "docs/investigacion/codigos-rm-procesos.md"
+      "plantillas": ["rm-flujo-ideas", "rm-diagramas-flujo"],
+      "investigacion": "docs/investigacion/etapas-17-20/razonamiento-matematico.diagramas-de-flujo.md"
     }  ]
 }

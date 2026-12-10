@@ -6,7 +6,7 @@
   // guardado se lea solo. Los retos los comprueban las mismas cuentas del motor.
   const LAB_PARES = ['Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Pb', 'Cu', 'Ag'];
   const eLab = v => red(E0(v.ion) - E0(v.met));
-  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(eLab(v)))], { filas: 4,
+  const escalaLab = v => escala(LAB_PARES, v.met === v.ion ? [] : [salto(E0(v.met), E0(v.ion), fV(eLab(v)))], {
     alt: `Escala de potenciales con una flecha del par ${parT(v.met)} al par ${parT(v.ion)}: E° = ${fV(eLab(v))}.` });
   const depLab = v => MC.faraday({ especie: v.x, I: v.i, s: v.t });
   const LAB_BANO = ['Cu', 'Ag', 'Ni', 'Zn'];

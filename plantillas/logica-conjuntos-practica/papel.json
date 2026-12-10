@@ -1,0 +1,87 @@
+{
+  "titulo": "Lógica, conjuntos y juegos lógicos: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Si p es V y q es V: I. p ∨ q II. p ∧ ~q III. ~p ∧ q. ¿Qué valores tienen I, II y III, en ese orden? Datos: p ∨ q es falsa solo cuando p y q son falsas. p ∧ q es verdadera solo cuando p y q son verdaderas. ~p tiene el valor contrario al de p. Alternativas: A) VFV   B) VVF   C) FFF   D) VFF   E) VVV",
+      "respuesta": "D) VFF",
+      "pasos": [
+        "I: V. II: F. III: F.",
+        "En orden: VFF."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "La regla es «Si hay luz, la radio suena». ¿Qué frase dice lo mismo? Datos: Dos proposiciones son equivalentes si valen lo mismo en todas las filas de la tabla. p → q es falsa solo cuando p es verdadera y q es falsa. Alternativas: A) Hay luz y la radio no suena   B) Si la radio no suena, no hay luz   C) Si la radio suena, hay luz   D) Hay luz y la radio suena   E) Si no hay luz, la radio no suena",
+      "respuesta": "B) Si la radio no suena, no hay luz",
+      "pasos": [
+        "La contrarrecíproca voltea las dos partes y las niega: p → q ≡ ~q → ~p.",
+        "«Si la radio no suena, no hay luz»."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "En un colegio, 21 alumnos van a natación (A) y 12 a básquet (B); 6 van a los dos. ¿Cuántos alumnos van a por lo menos uno de los dos talleres? Datos: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Alternativas: A) 39   B) 21   C) 27   D) 33",
+      "respuesta": "C) 27",
+      "pasos": [
+        "n(A ∪ B) = 21 + 12 − 6.",
+        "Van 27 alumnos."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "A = {3, 9, 9, 2}. ¿Cuántos subconjuntos tiene A? Datos: n(A) es el número de elementos distintos de A. Un conjunto con n elementos tiene 2 elevado a n subconjuntos. El conjunto vacío y el mismo conjunto también son subconjuntos. Alternativas: A) 16   B) 7   C) 3   D) 8   E) 6",
+      "respuesta": "D) 8",
+      "pasos": [
+        "A tiene 3 elementos distintos: 9 se cuenta una vez.",
+        "2³ = 8 subconjuntos."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La frase es «Todos los panes de la canasta son integrales». ¿Cuál es su negación? Datos: Negar «todos cumplen» es «al menos uno no cumple». Negar «al menos uno cumple» es «ninguno cumple». Alternativas: A) Ningún pan de la canasta es integral   B) Al menos un pan de la canasta no es integral   C) Exactamente un pan de la canasta no es integral   D) Al menos un pan de la canasta es integral",
+      "respuesta": "B) Al menos un pan de la canasta no es integral",
+      "pasos": [
+        "Al negar, el cuantificador cambia y lo que se dice se niega.",
+        "«Al menos un pan de la canasta no es integral»."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "En una bolsa hay 5 caramelos de menta, 2 de coco y 5 de limón. Se sacan sin mirar. ¿Cuántos hay que sacar, como mínimo, para tener con certeza dos de limón? Datos: Peor caso: la suerte que más tarda en cumplir la meta. Con certeza: pase lo que pase, sin contar con la suerte. Alternativas: A) 8   B) 2   C) 9   D) 7   E) 12",
+      "respuesta": "C) 9",
+      "pasos": [
+        "Peor caso: 5 + 2 = 7 de los otros sabores.",
+        "7 + 2 = 9."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Se encuestó a 27 alumnos: 14 van a natación (A), 12 a básquet (B) y 8 a ninguno de los dos. ¿Cuántos van a uno solo de los dos talleres? Datos: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). U: los alumnos encuestados. Alternativas: A) 26   B) 19   C) 7   D) 12",
+      "respuesta": "D) 12",
+      "pasos": [
+        "Van a alguno: 27 − 8 = 19. A los dos: 14 + 12 − 19 = 7.",
+        "A uno solo: 19 − 7 = 12."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "En una cola están Lía, Mario, Nico y Olga, uno por puesto. Pistas: Lía está justo detrás de Nico; Olga y Lía no están juntos; Mario está antes que Olga. ¿Qué es seguro? Datos: Seguro: pasa en todos los órdenes que cumplen las pistas. «Antes que» admite otros en medio; «justo detrás» no. Alternativas: A) Lía no es la tercera   B) Lía no es la cuarta   C) Mario es el segundo   D) Nico no es el tercero   E) Nico no es el primero",
+      "respuesta": "A) Lía no es la tercera",
+      "pasos": [
+        "Quedan 2 órdenes: Mario, Olga, Nico, Lía; Nico, Lía, Mario, Olga.",
+        "En todos: Lía no es la tercera."
+      ]
+    }
+  ]
+}

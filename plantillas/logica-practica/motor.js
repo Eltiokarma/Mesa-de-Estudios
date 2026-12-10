@@ -82,7 +82,10 @@
   const sust = (f, m) => (esLetra(f) ? (m[f] || f) : f[0] === '~' ? limpiar(N(sust(f[1], m))) : [f[0], sust(f[1], m), sust(f[2], m)]);
   const limpiar = f => (!esLetra(f) && f[0] === '~' && !esLetra(f[1]) && f[1][0] === '~' ? f[1][1] : f);
   // Una fórmula con sus letras en color: partes para el texto (p naranja, q turquesa).
-  const fx = t => { const out = []; let buf = ''; for (const ch of String(t)) { if (ch === 'p' || ch === 'q') { if (buf) out.push(buf); buf = ''; out.push({ v: ch, t: ch }); } else buf += ch; } if (buf) out.push(buf); return out; };
+  // En el celular, una fórmula no se parte dentro de un paréntesis ni después de un conectivo: esos espacios van sin
+  // corte (ecuaciones-ancho). Se puede partir antes de un conectivo de afuera: «~p ∨ (p ∧ ~q) ⏎ ≡ …».
+  const pegar = t => { let d = 0, o = ''; const s = String(t); for (let i = 0; i < s.length; i++) { const ch = s[i]; if ('([{'.includes(ch)) d++; if (')]}'.includes(ch)) d--; o += ch === ' ' && (d > 0 || /[∧∨Δ→↔≡]/.test(s[i - 1])) ? '\u00a0' : ch; } return o; };
+  const fx = t => { const out = []; let buf = ''; for (const ch of pegar(t)) { if (ch === 'p' || ch === 'q') { if (buf) out.push(buf); buf = ''; out.push({ v: ch, t: ch }); } else buf += ch; } if (buf) out.push(buf); return out; };
   const fxf = f => fx(txt(f));
   const R = t => ({ v: 'f', t: String(t) });
   const SEP = '   ·   ';

@@ -1,0 +1,336 @@
+{
+  "plantilla": "fis-magnetismo",
+  "nota": "Un caso por tipo (18). generar(semilla, opciones) da el problema; entrada son los datos del caso y esperado, la respuesta.",
+  "verificacion": "Las respuestas se rehicieron con un oráculo aparte (fórmulas escritas de nuevo, con μ₀ = 4π × 10⁻⁷ y e = 1,6 × 10⁻¹⁹), que solo lee las entradas del caso; generador.test.js lo repite en 400 semillas por tipo.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "tipo": "campos-recta"
+      },
+      "entrada": {
+        "idea": "iman-brujula",
+        "tipo": "campos-recta",
+        "nivel": 1,
+        "b1": 3,
+        "b2": 1.5,
+        "mismo": 1
+      },
+      "esperado": {
+        "respuesta": 1.5,
+        "unidad": "mT"
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "tipo": "campos-recto"
+      },
+      "entrada": {
+        "idea": "iman-brujula",
+        "tipo": "campos-recto",
+        "nivel": 2,
+        "b1": 2,
+        "b2": 1.5
+      },
+      "esperado": {
+        "respuesta": 2.5,
+        "unidad": "mT"
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "tipo": "brujula-giro"
+      },
+      "entrada": {
+        "idea": "iman-brujula",
+        "tipo": "brujula-giro",
+        "nivel": 3,
+        "bt": 24,
+        "th": 53
+      },
+      "esperado": {
+        "respuesta": 32.00000000000001,
+        "unidad": "μT"
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "tipo": "cable-campo"
+      },
+      "entrada": {
+        "idea": "oersted",
+        "tipo": "cable-campo",
+        "nivel": 1,
+        "I": 15,
+        "d": 2
+      },
+      "esperado": {
+        "respuesta": 150,
+        "unidad": "μT"
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "tipo": "cable-corriente"
+      },
+      "entrada": {
+        "idea": "oersted",
+        "tipo": "cable-corriente",
+        "nivel": 2,
+        "I": 5,
+        "d": 2
+      },
+      "esperado": {
+        "respuesta": 5,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "tipo": "dos-cables"
+      },
+      "entrada": {
+        "idea": "oersted",
+        "tipo": "dos-cables",
+        "nivel": 3,
+        "D": 12,
+        "I1": 12,
+        "I2": 5,
+        "mismo": 1
+      },
+      "esperado": {
+        "respuesta": 23.333333333333332,
+        "unidad": "μT"
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "tipo": "espira"
+      },
+      "entrada": {
+        "idea": "espira-solenoide",
+        "tipo": "espira",
+        "nivel": 1,
+        "N": 20,
+        "R": 4,
+        "I": 2
+      },
+      "esperado": {
+        "respuesta": 628.3185307179587,
+        "unidad": "μT"
+      }
+    },
+    {
+      "semilla": 7,
+      "opciones": {
+        "tipo": "solenoide"
+      },
+      "entrada": {
+        "idea": "espira-solenoide",
+        "tipo": "solenoide",
+        "nivel": 2,
+        "N": 400,
+        "l": 200,
+        "I": 3
+      },
+      "esperado": {
+        "respuesta": 0.7539822368615504,
+        "unidad": "mT"
+      }
+    },
+    {
+      "semilla": 8,
+      "opciones": {
+        "tipo": "solenoide-corriente"
+      },
+      "entrada": {
+        "idea": "espira-solenoide",
+        "tipo": "solenoide-corriente",
+        "nivel": 3,
+        "l": 20,
+        "N": 500,
+        "k": 1.2
+      },
+      "esperado": {
+        "respuesta": 1.2,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 9,
+      "opciones": {
+        "tipo": "fuerza-angulo"
+      },
+      "entrada": {
+        "idea": "fuerza-carga",
+        "tipo": "fuerza-angulo",
+        "nivel": 1,
+        "q": -4,
+        "v": 40000,
+        "B": 0.5,
+        "th": 30
+      },
+      "esperado": {
+        "respuesta": 40,
+        "unidad": "mN"
+      }
+    },
+    {
+      "semilla": 10,
+      "opciones": {
+        "tipo": "componentes"
+      },
+      "entrada": {
+        "idea": "fuerza-carga",
+        "tipo": "componentes",
+        "nivel": 2,
+        "par": 3,
+        "per": 4,
+        "esc": 1000000,
+        "B": 0.2,
+        "electron": 0
+      },
+      "esperado": {
+        "respuesta": 1.28e-13,
+        "unidad": "N"
+      }
+    },
+    {
+      "semilla": 11,
+      "opciones": {
+        "tipo": "gota"
+      },
+      "entrada": {
+        "idea": "fuerza-carga",
+        "tipo": "gota",
+        "nivel": 3,
+        "m": 2,
+        "q": 2,
+        "B": 0.4
+      },
+      "esperado": {
+        "respuesta": 25,
+        "unidad": "m/s"
+      }
+    },
+    {
+      "semilla": 12,
+      "opciones": {
+        "tipo": "radio"
+      },
+      "entrada": {
+        "idea": "orbita",
+        "tipo": "radio",
+        "nivel": 1,
+        "m": 6.4e-26,
+        "z": 1,
+        "v": 200000,
+        "B": 0.25
+      },
+      "esperado": {
+        "respuesta": 32,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 13,
+      "opciones": {
+        "tipo": "periodo"
+      },
+      "entrada": {
+        "idea": "orbita",
+        "tipo": "periodo",
+        "nivel": 2,
+        "m": 6.4e-26,
+        "z": 1,
+        "v": 100000,
+        "B": 0.2
+      },
+      "esperado": {
+        "respuesta": 12.566370614359174,
+        "unidad": "μs"
+      }
+    },
+    {
+      "semilla": 14,
+      "opciones": {
+        "tipo": "helice"
+      },
+      "entrada": {
+        "idea": "orbita",
+        "tipo": "helice",
+        "nivel": 3,
+        "m": 3.2e-26,
+        "v": 400000,
+        "B": 0.2,
+        "th": 30
+      },
+      "esperado": {
+        "respuesta": 20.000000000000004,
+        "unidad": "cm"
+      }
+    },
+    {
+      "semilla": 15,
+      "opciones": {
+        "tipo": "cable-fuerza"
+      },
+      "entrada": {
+        "idea": "fuerza-cable",
+        "tipo": "cable-fuerza",
+        "nivel": 1,
+        "I": 10,
+        "L": 20,
+        "B": 0.2,
+        "th": 53
+      },
+      "esperado": {
+        "respuesta": 0.32000000000000006,
+        "unidad": "N"
+      }
+    },
+    {
+      "semilla": 16,
+      "opciones": {
+        "tipo": "sostener"
+      },
+      "entrada": {
+        "idea": "fuerza-cable",
+        "tipo": "sostener",
+        "nivel": 2,
+        "m": 80,
+        "L": 20,
+        "B": 0.4
+      },
+      "esperado": {
+        "respuesta": 9.999999999999998,
+        "unidad": "A"
+      }
+    },
+    {
+      "semilla": 17,
+      "opciones": {
+        "tipo": "paralelos"
+      },
+      "entrada": {
+        "idea": "fuerza-cable",
+        "tipo": "paralelos",
+        "nivel": 3,
+        "I1": 5,
+        "I2": 30,
+        "d": 20,
+        "mismo": 1
+      },
+      "esperado": {
+        "respuesta": 0.15000000000000002,
+        "unidad": "mN/m"
+      }
+    }
+  ]
+}

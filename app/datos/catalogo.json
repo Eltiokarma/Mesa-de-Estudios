@@ -1044,8 +1044,9 @@
       "fisica.movimiento-circular"
      ],
      "plantillas": [
-      "magnetismo",
-      "carga-en-campo"
+      "fis-magnetismo",
+      "carga-en-campo",
+      "magnetismo"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/fisica/magnetismo.js",
@@ -1392,7 +1393,7 @@
        "masa-energia": "Poca masa, muchísima energía",
        "vida-media": "La mitad cada cierto tiempo"
       },
-      "terminos": 54
+      "terminos": 55
      },
      "apertura": "/contenido/aperturas/quimica/materia-y-energia.js"
     },
@@ -1894,7 +1895,7 @@
        "pureza-rendimiento": "Pureza y rendimiento",
        "masa-equivalente": "Equivalente y masa equivalente"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -2267,12 +2268,14 @@
        "/nucleo/kit/piezas/quim-electro.js",
        "/nucleo/kit/piezas/recta.js"
       ],
-      "ideas": 2,
+      "ideas": 4,
       "titulos": {
        "pila-galvanica": "Cómo funciona una pila",
-       "potencial-fem": "La fem de una pila"
+       "potencial-fem": "La fem de una pila",
+       "espontaneidad": "Reacciones que ocurren solas",
+       "celda-electrolitica": "La electrólisis"
       },
-      "terminos": 30
+      "terminos": 44
      }
     },
     {
@@ -2492,7 +2495,7 @@
        "combustion": "Con poco oxígeno sale CO",
        "mena-ley-metal": "La ley no es la pureza"
       },
-      "terminos": 36
+      "terminos": 37
      }
     },
     {
@@ -2626,6 +2629,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "logica-conjuntos-practica",
       "conjuntos",
       "logica"
      ],
@@ -7502,6 +7506,7 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "rm-flujo-ideas",
       "rm-diagramas-flujo"
      ],
      "teoria": {
@@ -10178,6 +10183,30 @@
     "/plantillas/fis-impulso-choques/papel.json"
    ]
   },
+  "fis-magnetismo": {
+   "id": "fis-magnetismo",
+   "titulo": "Campo y fuerza magnética",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.magnetismo"
+   ],
+   "url": "#/practica/fis-magnetismo",
+   "ideas": [
+    "iman-brujula",
+    "oersted",
+    "espira-solenoide",
+    "fuerza-carga",
+    "orbita",
+    "fuerza-cable"
+   ],
+   "papel": "/plantillas/fis-magnetismo/papel.json",
+   "archivos": [
+    "/plantillas/fis-magnetismo/generador.js",
+    "/plantillas/fis-magnetismo/papel.json"
+   ]
+  },
   "fis-mru": {
    "id": "fis-mru",
    "titulo": "La combi, la gráfica y el río",
@@ -11378,6 +11407,30 @@
     "algebra.logica-y-conjuntos"
    ]
   },
+  "logica-conjuntos-practica": {
+   "id": "logica-conjuntos-practica",
+   "titulo": "Lógica, conjuntos y juegos lógicos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "algebra.logica-y-conjuntos"
+   ],
+   "url": "#/practica/logica-conjuntos-practica",
+   "ideas": [
+    "condicional",
+    "equivalencias",
+    "operaciones",
+    "potencia",
+    "cuantificadores",
+    "certezas"
+   ],
+   "papel": "/plantillas/logica-conjuntos-practica/papel.json",
+   "archivos": [
+    "/plantillas/logica-conjuntos-practica/generador.js",
+    "/plantillas/logica-conjuntos-practica/papel.json"
+   ]
+  },
   "logica-practica": {
    "id": "logica-practica",
    "titulo": "Lógica proposicional",
@@ -11417,7 +11470,8 @@
     "/plantillas/magnetismo/index.html",
     "/plantillas/magnetismo/motor.js",
     "/plantillas/magnetismo/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "magnitudes-proporcionales": {
    "id": "magnitudes-proporcionales",
@@ -12953,7 +13007,8 @@
    "archivos": [
     "/plantillas/rm-diagramas-flujo/generador.js",
     "/plantillas/rm-diagramas-flujo/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "rm-diofanticas": {
    "id": "rm-diofanticas",

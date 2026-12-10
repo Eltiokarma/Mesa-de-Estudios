@@ -1317,11 +1317,11 @@
   const TET_L = 2.7, TET = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, 100), [0, y0 + TET_L * R6 / 3, 0]]; })();
   function tetraMed(alt, o = {}) {
     const G0 = [0, TET[0][1], 0], B = TET[2], T3 = TET[3], g = U.rad(TD.giro), der = k => [k * Math.cos(g), 0, k * Math.sin(g)];
-    const d = solidoFig(TET, alt, { opaco: true, mas: { puntos: [pt('G', G0, { color: 'i', hueco: true })], segmentos: [], rotulos: [] } });
+    const d = solidoFig(TET, alt, { opaco: true, mas: { puntos: [pt('G', G0, { hueco: true })], segmentos: [], rotulos: [] } });
     const R = (p, texto, color, ancla) => d.rotulos.push({ x: p[0], y: p[1], z: p[2], texto, color, ancla });
     const mas = (p, q) => p.map((x, i) => x + q[i]);
     if (o.a !== undefined) { d.segmentos.push({ de: 'P2', a: 'P3', color: 'o', grosor: 'variable' }); if (o.a) R(mas(mas(U.medio(B, T3), der(0.22)), [0, 0.12, 0]), o.a, 'o', 'start'); }
-    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', color: 'i', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.62, 0]), o.r, 'i'); }
+    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.62, 0]), o.r); } // en tinta: el turquesa es d
     if (o.h !== undefined) { d.segmentos.push({ de: 'G', a: 'P3', color: 'f', grosor: 'variable', discontinua: true }); if (o.h) R(mas(mas(U.medio(G0, T3), der(0.16)), [0, -0.2, 0]), o.h, 'f', 'start'); }
     if (o.sinCentro) d.puntos = d.puntos.filter(q => q.id !== 'G');
     return d;
@@ -1526,8 +1526,8 @@
   // La varilla entera más larga que cabe: solo aristas donde 1,73 y √3 dan el mismo entero, lejos del borde.
   const ARISTAS_VARILLA = [6, 7, 8, 9, 11, 13, 14, 16, 18, 20].filter(a => Math.floor(a * 1.73) === Math.floor(a * R3) && a * R3 - Math.floor(a * R3) > 0.08 && Math.floor(a * 1.41) === Math.floor(a * R2));
   function casoVarilla4(r) {
-    const a = r.de(ARISTAS_VARILLA), x = Math.floor(a * R3), obj = r.de(['una varilla', 'un palito de anticucho', 'una aguja de tejer']);
-    return { pregunta: `Una caja con forma de cubo mide ${a} cm de arista por dentro. ¿Cuál es el mayor número entero de centímetros que puede medir ${obj} recta para caber en ella?`,
+    const a = r.de(ARISTAS_VARILLA), x = Math.floor(a * R3), obj = r.de(['una varilla recta', 'un palito de anticucho recto', 'una aguja de tejer recta']);
+    return { pregunta: `Una caja con forma de cubo mide ${a} cm de arista por dentro. ¿Cuál es el mayor número entero de centímetros que puede medir ${obj} para caber en ella?`,
       datos: [D_CUBO4, D_RAICES],
       opciones: ops({ valor: x, texto: cm(x) }, [
         { id: 'cara', valor: Math.floor(a * R2), texto: cm(Math.floor(a * R2)), error: 'GE-POLI9', siFuera: `Usaste la diagonal de una cara, unos ${f(a * 1.41)} cm. De un vértice al opuesto, por dentro, cabe más: ${a}√3.` },

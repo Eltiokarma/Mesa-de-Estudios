@@ -245,3 +245,9 @@ estos ni `tt-01` y `tt-02` salen en la práctica.
 `docs/etapa17/wip-trigonometria/` + scratch, prueba, 20 casos, papel de 8); ficha (práctica primero y la escena vieja
 con `"rehacer": true`); bloque `TRF` en `nucleo/avance.js` con su prueba; `trf-01` y `trf-02` en la reserva y en
 `verificar.js`. Falta: ecuaciones-ancho y capturas.
+
+10 Dec 2026, 20:08 UTC (cierre del constructor). Fases 1 a 5 terminadas. Ecuaciones a 390 px: 7 renglones
+corregidos (paréntesis, «−» y dos «=» partidos); quedan 2 partidos después de «=» antes de una fracción ancha (Mira 2 de
+`cocientes` y la regla de `doblar-y-doblar`), que la regla deja a la app. Capturas de los 48 momentos y de la
+práctica miradas (en el scratch de la sesión). Pruebas: unidad (16), práctica (11), avance, pruebas del curso y
+`transformaciones-trig` en verde; validador con `calidad: 2` simulada en 0 (200 semillas); papel sin fallas.

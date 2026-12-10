@@ -22,7 +22,7 @@
       "pasos": [
         "p ∧ q es V solo si las dos son V. p ∨ q es F solo si las dos son F. p Δ q es V solo si tienen valores distintos. El ~ da el valor contrario.",
         "Se reemplaza cada letra por su valor; primero las negaciones, después el conectivo.",
-        "p ∨ q = V ∨ F = V   ·   ~p ∧ q = F ∧ F = F   ·   p Δ ~q = V Δ V = F",
+        "p ∨ q = V ∨ F = V   ·   ~p ∧ q = F ∧ F = F   ·   p Δ ~q = V Δ V = F",
         "Con los mismos valores de p y q, cada conectivo da lo suyo: ∧ pide las dos, ∨ pide al menos una y Δ pide solo una. La respuesta va en el orden en que las piden: V, F, F."
       ]
     },
@@ -58,7 +58,7 @@
       "pasos": [
         "Ley de De Morgan: al negar un «y», se niega cada parte y el conectivo cambia a «o».",
         "Se niega cada parte y se cambia el conectivo.",
-        "~(p ∧ q) ≡ ~p ∨ ~q",
+        "~(p ∧ q) ≡ ~p ∨ ~q",
         "La frase con «y» es falsa apenas falla una parte: por eso su negación dice que falla una o la otra."
       ]
     },
@@ -82,7 +82,7 @@
       "pasos": [
         "Un condicional solo es F de una manera: con el antecedente V y el consecuente F.",
         "El antecedente es una conjunción V: sus dos partes son V. El consecuente es F. Donde hay ~, la letra vale lo contrario.",
-        "p ∧ ~q = V   ·   r = F   ·   p = V, q = F, r = F",
+        "p ∧ ~q = V   ·   r = F   ·   p = V, q = F, r = F",
         "Comprueba: con p = V, q = F, r = F, el antecedente da V y el consecuente da F. Es la única de las 8 filas en que la fórmula es F."
       ]
     },
@@ -94,7 +94,7 @@
       "pasos": [
         "Simplificar es reemplazar una parte por otra equivalente. La tabla lo comprueba: la fórmula corta tiene la misma columna.",
         "Se halla la columna de la fórmula y se busca la fórmula corta que la repite.",
-        "~(~q → p): F, F, F, V   ·   ~p ∧ ~q: F, F, F, V",
+        "~(~q → p): F, F, F, V   ·   ~p ∧ ~q: F, F, F, V",
         "Las dos columnas son iguales en las 4 filas: ~p ∧ ~q dice lo mismo con menos símbolos."
       ]
     }
