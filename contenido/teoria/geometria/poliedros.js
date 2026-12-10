@@ -951,7 +951,7 @@
     if (capas) {
       d.puntos.forEach((q, i) => { q.sinPunto = false; q.desde = i >= 3 ? 1 : 2; if (i < 3) q.color = 'h'; });
       d.rotulos = [{ x: 0.5, y: DOS[3][1] + 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 }, { x: 0.5, y: DOS[4][1] - 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 },
-        { x: -1.55, y: -0.5, z: 0, texto: '4 caras', color: 'h', ancla: 'end', desde: 2 }];
+        { x: -1.8, y: -0.55, z: 0, texto: '4 caras', color: 'h', ancla: 'end', desde: 2 }];
     }
     return d;
   };
@@ -1308,7 +1308,7 @@
     const R = (p, texto, color, desde, ancla) => rot.push({ x: p[0] * k, y: p[1] * k, z: p[2] * k, texto, color, desde, ancla });
     if (o.a !== undefined) { seg.push({ de: 'P4', a: 'P6', color: 'o', grosor: 'variable', desde: o.desdeA }); if (o.a) R([1.42, 0, -1.42], o.a, 'o', o.desdeA, 'start'); }
     if (o.d !== undefined) { seg.push({ de: 'P1', a: 'P4', color: 'i', grosor: 'variable', discontinua: true, desde: o.desdeD }); if (o.d) R([0, -0.7, 0], o.d, 'i', o.desdeD); }
-    if (o.D !== undefined) { seg.push({ de: 'P1', a: 'P6', color: 'f', grosor: 'variable', discontinua: true, desde: o.desdeD2 }); if (o.D) R([-0.5, 0.5, 0.1], o.D, 'f', o.desdeD2); }
+    if (o.D !== undefined) { seg.push({ de: 'P1', a: 'P6', color: 'f', grosor: 'variable', discontinua: true, desde: o.desdeD2 }); if (o.D) R(o.D.length > 3 ? [-0.3, 2.05, 0] : [-0.5, 0.5, 0.1], o.D, 'f', o.desdeD2); }
     return solidoFig(P, alt, { opaco: true, vista: o.vista, mas: { segmentos: seg, rotulos: rot } });
   }
   // El tetraedro regular con su altura. P2: un vértice de la base, a la derecha; P3: la punta; G: el centro de la base.
@@ -1321,8 +1321,8 @@
     const R = (p, texto, color, ancla) => d.rotulos.push({ x: p[0], y: p[1], z: p[2], texto, color, ancla });
     const mas = (p, q) => p.map((x, i) => x + q[i]);
     if (o.a !== undefined) { d.segmentos.push({ de: 'P2', a: 'P3', color: 'o', grosor: 'variable' }); if (o.a) R(mas(mas(U.medio(B, T3), der(0.22)), [0, 0.12, 0]), o.a, 'o', 'start'); }
-    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', color: 'i', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, 0.2, 0]), o.r, 'i'); }
-    if (o.h !== undefined) { d.segmentos.push({ de: 'G', a: 'P3', color: 'f', grosor: 'variable', discontinua: true }); if (o.h) R(mas(mas(U.medio(G0, T3), der(-0.16)), [0, 0.25, 0]), o.h, 'f', 'end'); }
+    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', color: 'i', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.62, 0]), o.r, 'i'); }
+    if (o.h !== undefined) { d.segmentos.push({ de: 'G', a: 'P3', color: 'f', grosor: 'variable', discontinua: true }); if (o.h) R(mas(mas(U.medio(G0, T3), der(0.16)), [0, -0.2, 0]), o.h, 'f', 'start'); }
     if (o.sinCentro) d.puntos = d.puntos.filter(q => q.id !== 'G');
     return d;
   }
