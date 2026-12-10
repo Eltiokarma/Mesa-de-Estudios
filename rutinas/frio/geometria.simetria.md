@@ -93,3 +93,27 @@ Aviso único: de Lee veo solo la tarjeta 1, de Mira solo el paso 1 y de «Así s
 - Tarjetas 07 y 08: los datos hablan de r y s, que el enunciado no nombra; además no tienen dibujo.
 - Tarjetas 09 a 12: sin dibujo; en la 11 (ladrillo) y la 12 (pirámide) faltan en los datos «el rectángulo no tiene su diagonal como eje» y «el cuadrado tiene 4 ejes».
 - Tarjeta 10: los datos traen las tres fórmulas y regalan la respuesta.
+
+## Correcciones de la ronda 1 (10 dic, auditor del cierre)
+
+| Lo que trabó | Qué se hizo |
+| --- | --- |
+| Idea 1 · Ahora tú repetía P(−1; 5) de «Así se resuelve» y los Datos traían la fórmula del eje | «Ahora tú» (las cuatro ideas) ya no repite un punto ni los números de los casos 0, 1, 2 y el actual de «Así se resuelve». Sus Datos dejan la definición (perpendicular, misma distancia, otro lado) y sacan las fórmulas: la regla se usa de memoria. |
+| Idea 4 · Ahora tú y tarjeta 10: los Datos regalaban la respuesta | Igual: Datos con las coordenadas en el espacio y la definición del simétrico respecto de un plano, sin las fórmulas de cada plano (también en los ejemplos 1, 2, 3 y 10 de la idea 4). |
+| Ideas 2 y 3 · el «banderín» no se reconocía; el «chinche» era un punto | El banderín lleva su palo (en tinta, se refleja y gira con él); el chinche tiene cabeza (círculo turquesa relleno). |
+| Idea 3 · Juega: P y P″ encimadas | La separación empieza en 2,5 (P, P′ y P″ lejos) y los rótulos se acomodan solos; ninguno pisa un trazo en ningún estado del juego. |
+| Idea 1 · Juega: «doblez en x =» sin ejes | Debajo de la hoja, el rótulo «x = 0» marca esa columna. |
+| Idea 2 · Juega: «O a lo ancho/alto» en 0 con O en medio | El tablero muestra los ejes x e y (O empieza en el origen) y los controles dicen «x de O» e «y de O». |
+| Idea 3 · Datos con «r» y «s» que el enunciado no nombra | El dato dice «Primero se refleja en la primera recta que nombra el problema; después, lo que salió se refleja en la segunda». En la tarjeta 07 (un solo eje) se quitó. |
+| Idea 3 · «Así se resuelve», «Ahora tú» y tarjeta 08 sin dibujo | Las dos rectas paralelas con P se dibujan (la primera en turquesa, la segunda en tinta, cada una con su nombre). Al revisarlo apareció que el ejemplo 6 nombraba x = 4 y no la dibujaba: corregido. |
+| Idea 4 · Lee sin dibujo; Juega: la canica era un aro | Lee lleva el espejo con la canica; la canica es una bolita naranja; la misión de 2,5 está dentro del control (0,5 a 2,5). |
+| Idea 3 · La regla: «traslación de / 2d» partido | Cada caso en dos renglones: «ejes paralelos:» / «traslación de 2d», «ejes que se cortan:» / «giro de 2θ». |
+| Tarjeta 11 (ladrillo) y 12 (pirámide) | Datos con el hecho: «Cada cara del ladrillo es un rectángulo que no es cuadrado: sus diagonales no son ejes de simetría» y «Los ejes de simetría de un cuadrado son sus dos diagonales y las dos rectas que unen puntos medios de lados opuestos» (sin decir el 4). |
+
+**Queda para Gerson (dibujos de prueba que faltan, `docs/plan-calidad.md` M4):** el dibujo de «En el mundo» de la idea 4
+(manos) y del naipe de la idea 2 (cuesta reconocer al rey); dibujos para «Así se resuelve» y «Ahora tú» de la idea 4 y
+para las tarjetas 09, 10, 11 y 12 (eje y recta y = x, punto en el espacio, ladrillo, pirámide); y en Mira de la idea 4,
+los tres planos paralelos a las caras se ven a la vez y se enciman (mostrarlos de a uno pide tocar la pieza del cubo).
+
+Pruebas después de corregir: `simetria.test.js` (11, con la de rótulos contra trazos), cuentas aparte (1600 casos),
+validador con `calidad: 2` simulada en 0.

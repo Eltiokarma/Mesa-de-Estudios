@@ -1855,7 +1855,7 @@
     },
     predice: {
       pregunta: 'Una letra de S/ 1200 vence en 4 años y la tasa es 25 % anual. Con el descuento comercial, el banco no entregaría nada. ¿Cuánto entregaría con el descuento racional?',
-      datos: ['Valor nominal: S/ 1200.', 'Tasa: 25 % anual; faltan 4 años.', 'Descuento comercial de esta letra: S/ 1200, todo el valor nominal.'],
+      datos: ['Valor nominal: S/ 1200.', 'Tasa: 25 % anual; faltan 4 años.', 'Descuento comercial de esta letra: S/ 1200, todo el valor nominal.'],
       voz: '¿Qué cantidad de hoy llegaría a S/ 1200?',
       opciones: [
         { id: 'c', texto: 'S/ 600', correcta: true },

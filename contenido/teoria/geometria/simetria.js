@@ -173,10 +173,10 @@
       segmentos.unshift({ de: `~${id}a`, a: `~${id}b`, color, grosor: 'variable' });
       if (texto) { const r = { x: rx, y: ry, texto, color, ancla }; if (Array.isArray(rx)) { r.opciones = rx.map(([x, y, an]) => ({ x, y, ancla: an })); Object.assign(r, r.opciones[0]); autoRots.add(r); } rotulos.push(r); }
     };
-    if (o.ejeV !== undefined) eje('v', [o.ejeV, v.y[0]], [o.ejeV, v.y[1]], o.rotV === undefined ? `x = ${f(o.ejeV)}` : o.rotV, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV + 0.25, y, 'start'], [o.ejeV - 0.25, y, 'end']]));
+    if (o.ejeV !== undefined) eje('v', [o.ejeV, v.y[0]], [o.ejeV, v.y[1]], o.rotV === undefined ? `x = ${f(o.ejeV)}` : o.rotV, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => (o.ejeV2 > o.ejeV ? [[o.ejeV - 0.25, y, 'end'], [o.ejeV + 0.25, y, 'start']] : [[o.ejeV + 0.25, y, 'start'], [o.ejeV - 0.25, y, 'end']])));
     if (o.ejeH !== undefined) eje('h', [v.x[0], o.ejeH], [v.x[1], o.ejeH], o.rotH === undefined ? `y = ${f(o.ejeH)}` : o.rotH, [-0.8, 0.8, -1.3, 1.3].flatMap(dy => [[v.x[0] + 0.15, o.ejeH + dy, 'start'], [v.x[1] - 0.15, o.ejeH + dy, 'end'], ...[0.5, 0.25, 0.75].map(t => [v.x[0] + (v.x[1] - v.x[0]) * t, o.ejeH + dy, 'middle'])]));
     // Un segundo eje (idea 3), en tinta: ejeV2 o ejeH2 (cierre, 10 dic: el ejemplo 6 nombraba x = 4 y no la dibujaba).
-    if (o.ejeV2 !== undefined) eje('w', [o.ejeV2, v.y[0]], [o.ejeV2, v.y[1]], `x = ${f(o.ejeV2)}`, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV2 + 0.25, y, 'start'], [o.ejeV2 - 0.25, y, 'end']]), undefined, undefined, null);
+    if (o.ejeV2 !== undefined) eje('w', [o.ejeV2, v.y[0]], [o.ejeV2, v.y[1]], `x = ${f(o.ejeV2)}`, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV2 + 0.15, y, 'start'], [o.ejeV2 - 0.15, y, 'end']]), undefined, undefined, null);
     if (o.ejeH2 !== undefined) eje('g', [v.x[0], o.ejeH2], [v.x[1], o.ejeH2], `y = ${f(o.ejeH2)}`, [-0.8, 0.8, -1.3, 1.3].flatMap(dy => [[v.x[0] + 0.15, o.ejeH2 + dy, 'start'], [v.x[1] - 0.15, o.ejeH2 + dy, 'end'], ...[0.5, 0.25, 0.75].map(t => [v.x[0] + (v.x[1] - v.x[0]) * t, o.ejeH2 + dy, 'middle'])]), undefined, undefined, null);
     if (o.diag) { const a = Math.max(v.x[0], v.y[0]), b = Math.min(v.x[1], v.y[1]); eje('d', [a, a], [b, b], 'y = x', b - 0.2, b - 1.1, 'start'); }
     return acomoda({ alt: o.alt, vista: v, cuadricula: { paso: 1 }, ejes: o.coord !== false, alto: o.alto, puntos, segmentos, regiones: o.regs, angulos: o.angs, circulos: o.circs, rotulos }, autoPts, autoRots);
@@ -987,7 +987,7 @@
     ej(1, 'Dos espejos que se cortan', 'Dos ejes se cortan en O y forman un ángulo de 30°. Una figura se refleja en uno y después en el otro. ¿Cuánto giró?', [D.dpar, D.dcor], null,
       [['Los ejes se cortan: el resultado es un giro alrededor de O, del doble del ángulo entre ellos.', ['2 · 30° = ', dF('60°')]]],
       ['Giró ', dF('60°'), ' alrededor de O']),
-    ej(1, 'Dos veces el mismo eje', 'El punto P(3; 2) se refleja en el eje x, y su imagen se vuelve a reflejar en el eje x. ¿Dónde queda?', [D.ex, D.orden], null,
+    ej(1, 'Dos veces el mismo eje', 'El punto P(3; 2) se refleja en el eje x, y su imagen se vuelve a reflejar en el eje x. ¿Dónde queda?', [D.ex], null,
       [['El primer reflejo cambia el signo de la y; el segundo lo cambia de nuevo.', ['(3; 2)', FL, '(3; −2)', FL, dF('(3; 2)')]],
         ['Reflejar dos veces en el mismo eje devuelve cada punto a su lugar.']],
       ['P″ = ', dF('(3; 2)'), ', el mismo punto']),
@@ -1010,8 +1010,9 @@
         ['Segundo reflejo, con h = 1:', ['2 · 1 − 6 = −4', FL, dF('P″(−4; 3)')]],
         ['P retrocedió 6: la traslación va del primer eje hacia el segundo, que ahora está a la izquierda.']],
       ['P″ = ', dF('(−4; 3)')]),
-    ej(2, 'Dos rectas horizontales', 'El punto P(1; 0) se refleja en la recta y = −1, y su imagen, en la recta y = 2. Halla el punto final P″.', [D.yk, D.orden], null,
-      [['Primer reflejo, con k = −1:', ['2 · (−1) − 0 = −2', FL, 'P′(1; −2)']],
+    ej(2, 'Dos rectas horizontales', 'El punto P(1; 0) se refleja en la recta y = −1, y su imagen, en la recta y = 2. Halla el punto final P″.', [D.yk, D.orden],
+      fig2({ alt: 'El punto P(1; 0), la primera recta y = −1, en turquesa, y la segunda, y = 2', pts: [['P', [1, 0], pc('P', [1, 0]), 'o']], ejeH: -1, ejeH2: 2, margen: 2.2, alto: 260 }),
+      [['Primer reflejo, con k = −1: la y pasa a 2k − y.', ['2 · (−1) − 0 = −2', FL, 'P′(1; −2)']],
         ['Segundo reflejo, con k = 2:', ['2 · 2 − (−2) = 6', FL, dF('P″(1; 6)')]],
         ['P subió 6: el doble de la separación de las rectas, que es 3.']],
       ['P″ = ', dF('(1; 6)')]),
