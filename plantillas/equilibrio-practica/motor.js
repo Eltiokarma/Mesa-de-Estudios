@@ -240,9 +240,9 @@
     cal: 'CaCO3(s) = CaO(s) + CO2(g)', carbon: 'C(s) + CO2(g) = 2 CO(g)', nh4hs: 'NH4HS(s) = NH3(g) + H2S(g)', fe: '3 Fe(s) + 4 H2O(g) = Fe3O4(s) + 4 H2(g)', agua: 'CO2(g) + H2(g) = CO(g) + H2O(l)',
     metanol: 'CO(g) + 2 H2(g) = CH3OH(g)', no: 'N2(g) + O2(g) = 2 NO(g)' };
   const EQS = {
-    ahoraTu: [[R.n2o4, { N2O4: 0.25, NO2: 0.3 }], [R.n2o4, { N2O4: 0.5, NO2: 0.2 }], [R.hi, { H2: 0.2, I2: 0.2, HI: 1.4 }], [R.hi, { H2: 0.1, I2: 0.4, HI: 0.8 }], [R.so3, { SO2: 0.2, O2: 0.1, SO3: 0.4 }],
-      [R.pcl5, { PCl5: 0.4, PCl3: 0.2, Cl2: 0.2 }], [R.nh3, { N2: 0.5, H2: 1, NH3: 0.2 }], [R.so3, { SO2: 0.5, O2: 0.2, SO3: 1 }]],
-    resuelve: [[R.n2o4, { N2O4: 0.4, NO2: 0.8 }], [R.nocl, { NOCl: 0.5, NO: 0.2, Cl2: 0.1 }], [R.nh3, { N2: 0.2, H2: 2, NH3: 0.8 }]],
+    ahoraTu: [[R.n2o4, { N2O4: 0.25, NO2: 0.3 }], [R.n2o4, { N2O4: 0.5, NO2: 0.2 }], [R.hi, { H2: 0.2, I2: 0.2, HI: 1.4 }], [R.hi, { H2: 0.1, I2: 0.4, HI: 0.8 }], [R.so3, { SO2: 0.4, O2: 0.5, SO3: 1.2 }],
+      [R.pcl5, { PCl5: 0.25, PCl3: 0.5, Cl2: 0.4 }], [R.nh3, { N2: 0.5, H2: 1, NH3: 0.2 }], [R.so3, { SO2: 0.5, O2: 0.2, SO3: 1 }]],
+    resuelve: [[R.n2o4, { N2O4: 0.4, NO2: 0.8 }], [R.nocl, { NOCl: 0.1, NO: 0.3, Cl2: 0.2 }], [R.nh3, { N2: 0.2, H2: 2, NH3: 0.8 }]],
   };
   // Kc o Kp desde los valores de equilibrio (pr: con presiones parciales).
   function kDirecta(rng, banco, pr) {
@@ -268,9 +268,11 @@
   const kcDirecta = (rng, banco) => kDirecta(rng, banco, false);
   // Equilibrios con sólidos o líquidos puros: sus moles se dan, pero no entran en Kc. Recipiente de 1 L.
   const HET = {
-    ahoraTu: [[R.cal, { CaCO3: 0.5, CaO: 0.2, CO2: 0.04 }], [R.carbon, { C: 2, CO2: 0.1, CO: 0.4 }], [R.nh4hs, { NH4HS: 0.5, NH3: 0.2, H2S: 0.2 }], [R.fe, { Fe: 3, H2O: 0.1, Fe3O4: 2, H2: 0.2 }], [R.agua, { CO2: 0.5, H2: 0.4, CO: 0.1, H2O: 2 }],
-      [R.carbon, { C: 0.5, CO2: 0.5, CO: 0.2 }]],
-    resuelve: [[R.carbon, { C: 4, CO2: 0.2, CO: 0.1 }], [R.nh4hs, { NH4HS: 0.4, NH3: 0.1, H2S: 0.3 }], [R.fe, { Fe: 2, H2O: 0.2, Fe3O4: 4, H2: 0.1 }]],
+    // 11 dic: cuatro de los seis casos de antes nunca se armaban (dejaban menos de tres errores en escala); con un sólido
+    // como único gas ausente de la cuenta (la cal, NH₄HS) Kc coincide con casi todos los errores.
+    ahoraTu: [[R.carbon, { C: 2, CO2: 0.1, CO: 0.4 }], [R.carbon, { C: 0.5, CO2: 0.5, CO: 0.2 }], [R.carbon, { C: 2, CO2: 0.4, CO: 0.6 }], [R.fe, { Fe: 2, H2O: 0.5, Fe3O4: 1, H2: 0.25 }],
+      [R.agua, { CO2: 0.4, H2: 0.25, CO: 0.3, H2O: 2 }], [R.agua, { CO2: 0.2, H2: 0.3, CO: 0.12, H2O: 4 }]],
+    resuelve: [[R.carbon, { C: 4, CO2: 0.2, CO: 0.1 }], [R.agua, { CO2: 0.5, H2: 0.5, CO: 0.5, H2O: 2 }], [R.fe, { Fe: 2, H2O: 0.2, Fe3O4: 4, H2: 0.1 }]],
   };
   function heterogeneo(rng, banco = 'ahoraTu') {
     const [ec, val] = rng.elegir(HET[banco] || HET.ahoraTu), e = MQ.leer(ec), K = red(MQ.cociente(ec, val)), todos = [...e.reactivos, ...e.productos];
@@ -296,7 +298,7 @@
     // de las veces; estos dan la correcta con tantas cifras como los errores.
     ahoraTu: [[R.so3, { SO2: 0.5, O2: 0.2, SO3: 1 }, 'SO3'], [R.hi, { H2: 0.4, I2: 0.4, HI: 1.25 }, 'HI'], [R.n2o4, { N2O4: 0.36, NO2: 0.15 }, 'NO2'], [R.n2o4, { N2O4: 0.125, NO2: 0.3 }, 'N2O4'],
       [R.n2o4, { N2O4: 0.64, NO2: 0.24 }, 'NO2'], [R.nocl, { NOCl: 0.25, NO: 0.5, Cl2: 0.15 }, 'Cl2'], [R.nocl, { NOCl: 0.125, NO: 0.25, Cl2: 0.4 }, 'NOCl']],
-    resuelve: [[R.hi, { H2: 0.5, I2: 0.5, HI: 1 }, 'HI'], [R.nocl, { NOCl: 0.5, NO: 0.2, Cl2: 0.1 }, 'Cl2'], [R.n2o4, { N2O4: 0.04, NO2: 0.12 }, 'NO2']],
+    resuelve: [[R.hi, { H2: 0.3, I2: 0.6, HI: 1.5 }, 'HI'], [R.nocl, { NOCl: 0.2, NO: 0.5, Cl2: 0.32 }, 'Cl2'], [R.n2o4, { N2O4: 0.04, NO2: 0.12 }, 'NO2']],
   };
   function despejar(rng, banco = 'ahoraTu') {
     const [ec, val, sp] = rng.elegir(DESP[banco] || DESP.ahoraTu), e = MQ.leer(ec), K = red(MQ.cociente(ec, val)), x = val[sp];
@@ -370,8 +372,8 @@
         paso('sentido', q < K ? 'Q tiene que subir hasta Kc: se forman más productos y se gastan reactivos.' : 'Q tiene que bajar hasta Kc: parte de los productos vuelve a ser reactivos.')] };
   };
   const SENT = {
-    ahoraTu: [[R.n2o4, 0.36, { N2O4: 0.5, NO2: 0.6 }], [R.n2o4, 0.36, { N2O4: 1, NO2: 0.3 }], [R.n2o4, 0.36, { N2O4: 0.2, NO2: 0.4 }], [R.hi, 49, { H2: 0.5, I2: 0.5, HI: 2 }], [R.hi, 49, { H2: 0.1, I2: 0.1, HI: 1 }],
-      [R.so3, 40, { SO2: 0.5, O2: 0.1, SO3: 0.5 }], [R.so3, 40, { SO2: 0.1, O2: 0.2, SO3: 0.4 }], [R.pcl5, 0.1, { PCl5: 0.5, PCl3: 0.1, Cl2: 0.1 }], [R.pcl5, 0.1, { PCl5: 0.2, PCl3: 0.2, Cl2: 0.3 }]],
+    ahoraTu: [[R.n2o4, 0.36, { N2O4: 0.4, NO2: 0.5 }], [R.n2o4, 0.36, { N2O4: 1, NO2: 0.3 }], [R.n2o4, 0.36, { N2O4: 0.2, NO2: 0.4 }], [R.hi, 49, { H2: 0.5, I2: 0.5, HI: 2 }], [R.hi, 49, { H2: 0.1, I2: 0.1, HI: 1 }],
+      [R.so3, 40, { SO2: 0.5, O2: 0.1, SO3: 0.5 }], [R.so3, 40, { SO2: 0.1, O2: 0.2, SO3: 0.4 }], [R.pcl5, 0.1, { PCl5: 0.5, PCl3: 0.1, Cl2: 0.1 }], [R.hi, 49, { H2: 0.2, I2: 0.3, HI: 2.4 }]],
     resuelve: [[R.n2o4, 0.36, { N2O4: 0.8, NO2: 0.4 }], [R.hi, 4, { H2: 0.2, I2: 0.4, HI: 0.8 }], [R.nocl, 0.016, { NOCl: 0.4, NO: 0.2, Cl2: 0.2 }]],
   };
   function sentido(rng, banco = 'ahoraTu') {
@@ -402,7 +404,7 @@
   const QMOL = {
     ahoraTu: [[R.n2o4, 0.36, 2, { N2O4: 1, NO2: 1.2 }], [R.n2o4, 0.36, 5, { N2O4: 2, NO2: 1 }], [R.n2o4, 0.36, 4, { N2O4: 0.4, NO2: 0.8 }], [R.n2o4, 0.36, 0.5, { N2O4: 0.1, NO2: 0.1 }],
       [R.pcl5, 0.1, 2, { PCl5: 1, PCl3: 0.4, Cl2: 0.4 }], [R.pcl5, 0.1, 5, { PCl5: 1, PCl3: 1, Cl2: 1 }], [R.so3, 40, 2, { SO2: 0.4, O2: 0.4, SO3: 0.8 }]],
-    resuelve: [[R.n2o4, 0.36, 4, { N2O4: 1, NO2: 2 }], [R.pcl5, 0.1, 10, { PCl5: 2, PCl3: 1, Cl2: 1 }], [R.so3, 40, 5, { SO2: 1, O2: 0.5, SO3: 2 }]],
+    resuelve: [[R.n2o4, 0.36, 4, { N2O4: 1.2, NO2: 1 }], [R.pcl5, 0.1, 10, { PCl5: 2, PCl3: 1, Cl2: 1 }], [R.so3, 40, 5, { SO2: 1, O2: 0.5, SO3: 2 }]],
   };
   function qMoles(rng, banco = 'ahoraTu') {
     const [ec, K, V, mol] = rng.elegir(QMOL[banco] || QMOL.ahoraTu), e = MQ.leer(ec), r = MQ.constante(ec, { moles: mol, V }), val = Object.fromEntries(Object.entries(r.conc).map(([k, x]) => [k, red(x)]));
@@ -469,8 +471,8 @@
   }
   // Kc desde la concentración inicial y α: [ecuación, c inicial, α].
   const KALFA = {
-    ahoraTu: [[R.n2o4, 0.5, 0.2], [R.n2o4, 0.4, 0.375], [R.n2o4, 1, 0.5], [R.n2o4, 0.25, 0.2], [R.pcl5, 0.5, 0.2], [R.pcl5, 1, 0.5], [R.pcl5, 0.6, 0.5], [R.hid, 1, 0.2], [R.hid, 0.8, 0.5]],
-    resuelve: [[R.n2o4, 2, 0.1], [R.pcl5, 0.2, 0.5], [R.nocl, 1, 0.2]],
+    ahoraTu: [[R.n2o4, 0.5, 0.2], [R.n2o4, 0.4, 0.375], [R.n2o4, 0.5, 0.4], [R.n2o4, 0.25, 0.2], [R.so3d, 0.8, 0.5], [R.nocl, 1, 0.3], [R.pcl5, 0.6, 0.5], [R.hid, 1, 0.2], [R.hid, 0.8, 0.5]],
+    resuelve: [[R.n2o4, 2, 0.1], [R.so3d, 1, 0.2], [R.nocl, 1, 0.2]],
   };
   function kcAlfa(rng, banco = 'ahoraTu') {
     const [ec, c0, al] = rng.elegir(KALFA[banco] || KALFA.ahoraTu), e = MQ.leer(ec), Rx = e.reactivos[0], a = Rx.coef, x = red(c0 * al);
@@ -505,8 +507,8 @@
   const kpDirecta = (rng, banco) => kDirecta(rng, banco, true);
   // De Kc a Kp: [ecuación, Kc, temperatura en °C]. R·T sale redondo con 227 °C (41), 727 °C (82) y 127 °C (32,8).
   const KPKC = {
-    ahoraTu: [[R.n2o4, 0.5, 127], [R.n2o4, 0.2, 227], [R.pcl5, 0.04, 227], [R.so3, 41, 227], [R.so3, 82, 727], [R.nh3d, 0.002, 227], [R.carbon, 0.05, 727], [R.nh3, 4, 227], [R.so3, 20.5, 227]],
-    resuelve: [[R.pcl5, 0.5, 727], [R.so3, 164, 727], [R.n2o4, 0.1, 727]],
+    ahoraTu: [[R.n2o4, 0.5, 127], [R.n2o4, 0.2, 227], [R.pcl5, 0.04, 227], [R.so3, 61.5, 227], [R.pcl5, 0.12, 727], [R.nh3d, 0.002, 227], [R.carbon, 0.05, 727], [R.nocl, 0.5, 227], [R.so3, 20.5, 227]],
+    resuelve: [[R.pcl5, 0.5, 727], [R.so3, 120, 727], [R.n2o4, 0.1, 727]],
   };
   function kpDeKc(rng, banco = 'ahoraTu') {
     const [ec, Kc, tc] = rng.elegir(KPKC[banco] || KPKC.ahoraTu), T = tc + 273, r = MQ.kp(ec, Kc, T), dn = r.deltaN, RT = red(r.RT), x = red(r.valor), e = MQ.leer(ec);
@@ -674,7 +676,7 @@
     [R.no, { N2: 0.5, O2: 0.2, NO: 0.1 }]];
   HET.ejemplo = [[R.carbon, { C: 3, CO2: 0.25, CO: 0.5 }], [R.fe, { Fe: 1, H2O: 0.4, Fe3O4: 0.5, H2: 0.2 }], [R.agua, { CO2: 0.2, H2: 0.5, CO: 0.4, H2O: 3 }]];
   DESP.ejemplo = [[R.so3, { SO2: 0.4, O2: 0.25, SO3: 1.25 }, 'SO3'], [R.n2o4, { N2O4: 0.375, NO2: 0.3 }, 'N2O4']];
-  BASES.ejemplo = [[R.hi, 16, 'invMitad'], [R.n2o4, 0.25, 'doble'], [R.so3, 25, 'mitad'], [R.nocl, 0.04, 'inv'], [R.nh3, 0.5, 'invDoble']];
+  BASES.ejemplo = [[R.hi, 16, 'invMitad'], [R.n2o4, 1.5, 'doble'], [R.so3, 6.25, 'mitad'], [R.nocl, 0.04, 'inv'], [R.nh3, 0.5, 'invDoble']];
   SENT.ejemplo = [[R.n2o4, 0.36, { N2O4: 0.1, NO2: 0.3 }], [R.hi, 16, { H2: 0.2, I2: 0.3, HI: 0.6 }], [R.so3, 4, { SO2: 0.2, O2: 0.5, SO3: 0.4 }], [R.pcl5, 0.5, { PCl5: 0.3, PCl3: 0.2, Cl2: 0.6 }],
     [R.nh3, 0.1, { N2: 1, H2: 0.5, NH3: 0.1 }]];
   AGREGA.ejemplo = [[R.so3, { SO2: 0.4, O2: 0.25, SO3: 0.8 }, 'SO2', 0.8], [R.n2o4, { N2O4: 0.09, NO2: 0.18 }, 'NO2', 0.36], [R.pcl5, { PCl5: 0.2, PCl3: 0.4, Cl2: 0.15 }, 'PCl5', 0.1],
@@ -684,7 +686,7 @@
   TABLA.ejemplo = [[R.n2o4, 0.6, 0.45, 'NO2'], [R.hid, 0.9, 0.5, 'I2'], [R.so3d, 1, 0.6, 'SO2'], [R.nh3d, 0.8, 0.4, 'N2'], [R.pcl5, 0.7, 0.5, 'Cl2']];
   ALFA.ejemplo = [[R.n2o4, 0.6, 'NO2', 0.3], [R.hid, 0.5, 'H2', 0.1], [R.so3d, 1, 'O2', 0.15], [R.pcl5, 0.4, 'PCl3', 0.12], [R.nh3d, 0.5, 'N2', 0.1]];
   KALFA.ejemplo = [[R.n2o4, 0.8, 0.25], [R.so3d, 0.5, 0.4], [R.hid, 0.5, 0.4], [R.nocl, 0.8, 0.5], [R.n2o4, 0.3, 0.5]];
-  PRES.ejemplo = [[R.n2o4, { N2O4: 0.9, NO2: 0.6 }], [R.so3, { SO2: 0.4, O2: 0.5, SO3: 0.8 }], [R.nh3, { N2: 2, H2: 1, NH3: 0.5 }], [R.hi, { H2: 0.4, I2: 0.1, HI: 0.6 }], [R.metanol, { CO: 1, H2: 2, CH3OH: 0.4 }]];
+  PRES.ejemplo = [[R.n2o4, { N2O4: 0.9, NO2: 0.6 }], [R.so3, { SO2: 0.4, O2: 0.5, SO3: 0.8 }], [R.nh3, { N2: 2, H2: 1, NH3: 0.5 }], [R.hi, { H2: 0.4, I2: 0.25, HI: 0.5 }], [R.metanol, { CO: 1, H2: 2, CH3OH: 0.4 }]];
   KPKC.ejemplo = [[R.n2o4, 0.1, 327], [R.pcl5, 0.02, 427], [R.nh3, 0.5, 327], [R.so3, 10, 527], [R.nocl, 0.01, 727]];
   PTOT.ejemplo = [[R.n2o4, { N2O4: 1, NO2: 3 }, 4], [R.pcl5, { PCl5: 1, PCl3: 2, Cl2: 1 }, 8], [R.so3, { SO2: 2, O2: 1, SO3: 1 }, 4], [R.nh3, { N2: 1, H2: 3, NH3: 1 }, 10],
     [R.hi, { H2: 1, I2: 1, HI: 2 }, 4]];

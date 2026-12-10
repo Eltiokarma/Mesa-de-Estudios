@@ -93,9 +93,11 @@ Sin verde (no va junto al naranja) y sin carmín (en el curso es de los ángulos
 
 ## 7. Práctica
 
-Generador nuevo `rm-sucesos-ideas` con `TIPOS_POR_IDEA` (16 tipos, 4 por idea), `casos.json` verificados aparte,
-`papel.json` con Datos. La escena `traslados-sucesos` pasa a «Más mesas del tema» (`rehacer`) y su papel dice de qué
-unidad es cada problema. `rm-ciclos` sale de la ficha de esta unidad (decisión 3).
+Generador nuevo `rm-sucesos-ideas` con `TIPOS_POR_IDEA` (8 tipos, 2 por idea: `total` y `otra`; `pastillas` y
+`duracion`; `proxima` y `cuantas`; `empieza` y `residuo`), `casos.json` verificados aparte (8 casos, uno por tipo) y
+`papel.json` (8 problemas) con Datos. La escena `traslados-sucesos` pasa a «Más mesas del tema» (`rehacer`) y su papel
+dice de qué unidad es cada problema (p1 a p7 de esta unidad, p8 a p10 de Traslados). `rm-ciclos` se queda en la ficha
+(decisión 3).
 
 ## 8. «En el mundo»
 
@@ -125,9 +127,11 @@ rehicieron aparte.
    diferencias de acumulados.
 2. **Sale «Sumar las campanadas del día».** Motivo: es una suma 1 + 2 + … + n, de Sucesiones, no un conteo de
    intervalos. Descartado: conservarla como quinta idea. El avance la trata como idea de antes (`estudiadaFS`).
-3. **`rm-ciclos` sale de la ficha de la unidad.** Motivo: sus cuatro tipos de esta unidad no traen Datos y el
-   generador es compartido con Razonamiento inductivo; la práctica de ciclos pasa a `rm-sucesos-ideas`. Descartado:
-   editar un generador compartido en plena etapa. `nucleo/repaso-tipos.js` no se toca.
+3. **`rm-ciclos` se queda en la ficha de la unidad** (corregido al cerrar: la primera versión de esta propuesta decía
+   que salía, pero la ficha y las pruebas lo conservan). Motivo: es un generador compartido con Razonamiento inductivo
+   que no se edita en plena etapa; su tipo `canciones` y sus problemas de papel de esta unidad (p1, p2, p3 y p9) ya
+   traen Datos y pasan la regla del papel, y el repaso (`nucleo/repaso-tipos.js`) no cambia. La práctica por idea
+   vive en `rm-sucesos-ideas`. Descartado: sacarlo de la ficha, que dejaba sin unidad esos problemas de papel.
 4. **Pastillas, pero como conteo.** Motivo: es el tema del catálogo y del examen. Los enunciados dicen «le recetaron» y
    nunca aconsejan; se alternan con rondas de vigilancia, riego y controles. Descartado: cambiar todo por sobres de una
    feria, como propone la investigación.
