@@ -146,7 +146,7 @@
   // ---------- Figuras ----------
   const ATOMOS = { N: { estilo: 'lleno', r: 5 }, O: { estilo: 'hueco', r: 4.5 }, Ar: { estilo: 'punto', r: 5 }, Ca: { estilo: 'lleno', r: 6 }, C: { estilo: 'punto', r: 4.5 } };
   const ESPECIES = { NO2: [['N', 0, -1], ['O', -6, 4], ['O', 6, 4]], N2O4: [['N', -3.5, 0], ['N', 3.5, 0], ['O', -8, -5], ['O', -8, 5], ['O', 8, -5], ['O', 8, 5]], Ar: [['Ar', 0, 0]], CO2: [['C', 0, 0], ['O', -8, 0], ['O', 8, 0]] };
-  const lupa = (cajas, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: ATOMOS, especies: ESPECIES, alto: 150, separacion: 24, cajas }, extra), estado: {} });
+  const lupa = (cajas, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: ATOMOS, especies: ESPECIES, alto: 160, separacion: 30, cajas }, extra), estado: {} });
   const OBJ = (objeto, nombre, extra = {}) => ({ pieza: 'quim-equilibrio', datos: Object.assign({ vista: 'objeto', objeto, nombre }, extra), estado: {} });
   const EJ = d => Kit.piezas.ejes.geometria(d);
   const K0 = MP.KC_HILO, EC = MP.R.n2o4, EQ0 = { N2O4: 0.25, NO2: 0.3 };
@@ -171,7 +171,7 @@
   const ejes1 = val => ({
     x: { min: 0, max: 16, paso: 4, nombre: 't', unidad: 'min', decimales: 0, color: 'i' },
     y: { min: 0, max: 0.8, paso: 0.2, nombre: 'concentración', unidad: 'mol/L', decimales: 1, color: 'o' },
-    curvas: [{ puntos: muestra(x => en(val.ini, x).n2o4, 0, 16, 32), color: 'o', rotulo: 'N₂O₄', en: [13.5, 0.18] }, { puntos: muestra(x => en(val.ini, x).no2, 0, 16, 32), color: 'o', discontinua: true, rotulo: 'NO₂', en: [13.5, 0.38] }],
+    curvas: [{ puntos: muestra(x => en(val.ini, x).n2o4, 0, 16, 32), color: 'o', rotulo: 'N₂O₄', en: [13.5, 0.1] }, { puntos: muestra(x => en(val.ini, x).no2, 0, 16, 32), color: 'o', discontinua: true, rotulo: 'NO₂', en: [13.5, 0.38] }],
     puntos: [{ x: val.t, y: en(val.ini, val.t).n2o4, color: 'o', guias: true }, { x: val.t, y: en(val.ini, val.t).no2, color: 'o' }],
     ajustado: true,
     alt: `Concentraciones contra el tiempo en un tubo cerrado que empieza solo con ${val.ini === 'no2' ? 'NO₂' : 'N₂O₄'}: en el minuto ${val.t}, N₂O₄ ${f(en(val.ini, val.t).n2o4, 2)} y NO₂ ${f(en(val.ini, val.t).no2, 2)} mol/L.`,
@@ -202,7 +202,7 @@
       controles: [{ id: 'ini', etiqueta: 'Empieza con', opciones: [{ valor: 'n2o4', texto: 'Solo N₂O₄' }, { valor: 'no2', texto: 'Solo NO₂' }] },
         { id: 't', etiqueta: 't', color: 'c-i', min: 0, max: 16, paso: 1, inicio: 0, unidad: 'min', decimales: 0 }],
       dibujo: val => ({ datos: ejes1(val), estado: {} }),
-      lectura: val => [`Minuto ${val.t}: `, cc('N₂O₄'), ` ≈ ${f(en(val.ini, val.t).n2o4, 2)} y `, cc('NO₂'), ` ≈ ${f(en(val.ini, val.t).no2, 2)} mol/L`],
+      lectura: val => [cc('N₂O₄'), ` ≈ ${f(en(val.ini, val.t).n2o4, 2)} y `, cc('NO₂'), ` ≈ ${f(en(val.ini, val.t).no2, 2)} mol/L`],
       minimo: 3,
     },
     predice: {
@@ -295,7 +295,7 @@
       leyenda: [{ s: cc('NO₂'), t: 'concentración de NO₂, en mol/L' }, { s: cc('N₂O₄'), t: 'concentración de N₂O₄, en mol/L' }],
       controles: [{ id: 'c', etiqueta: 'Cuenta', opciones: ['simple', 'doble', 'suma', 'cuad'].map(k => ({ valor: k, texto: CUENTAS[k].texto })) }],
       dibujo: val => ({ datos: recta2(val.c), estado: {} }),
-      lectura: val => { const v = valoresDe(val.c); return [cc('NO₂'), ' y ', cc('N₂O₄'), ` → tubo 1: ${f(v[0], 2)} · tubo 2: ${f(v[1], 2)} · tubo 3: ${f(v[2], 2)}`]; },
+      lectura: val => { const v = valoresDe(val.c); return [`Da ${f(v[0], 2)}, ${f(v[1], 2)} y ${f(v[2], 2)} en los tubos 1, 2 y 3`]; },
       minimo: 3,
     },
     predice: {
@@ -304,9 +304,9 @@
       voz: 'El sólido es un reactivo… ¿cuenta como los gases?',
       opciones: [
         { id: 'c', texto: 'No cambia: sigue en 0,04 mol/L', correcta: true },
-        { id: 'sube', texto: 'Sube: hay más reactivo y se forma más CO₂', error: 'SOL', siFuera: 'Bien que el CaCO₃ es el reactivo. Pero es un sólido puro: un trozo más grande tiene la misma concentración, y no empuja la reacción.' },
-        { id: 'k', texto: 'Sube, porque la constante aumenta con más reactivo', error: 'EQ10', siFuera: 'Bien que piensas en la constante. Pero la constante solo cambia con la temperatura, y aquí no cambió.' },
-        { id: 'baja', texto: 'Baja: el sólido nuevo ocupa el lugar del gas', error: 'QM-SOLIDO-VOL', siFuera: 'Bien que el sólido ocupa lugar. Pero el volumen para el gas no cambia en este horno, y la concentración del CO₂ tampoco.' },
+        { id: 'sube', texto: 'Sube de 0,04 mol/L: hay más reactivo', error: 'SOL', siFuera: 'Bien que el CaCO₃ es el reactivo. Pero es un sólido puro: un trozo más grande tiene la misma concentración, y no empuja la reacción.' },
+        { id: 'k', texto: 'Sube de 0,04 mol/L: la constante aumenta', error: 'EQ10', siFuera: 'Bien que piensas en la constante. Pero la constante solo cambia con la temperatura, y aquí no cambió.' },
+        { id: 'baja', texto: 'Baja de 0,04 mol/L: el sólido quita lugar', error: 'QM-SOLIDO-VOL', siFuera: 'Bien que el sólido ocupa lugar. Pero el volumen para el gas no cambia en este horno, y la concentración del CO₂ tampoco.' },
       ],
       dibujo: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(0, 'Con más CaCO₃', '[CO₂] = ?')], { flechas: true, alt: 'Dos vistas del gas del horno: antes, con 2 moléculas de CO₂ dibujadas; después de añadir CaCO₃, vacío y con un signo de pregunta.' }),
       revelar: lupa([horno(2, 'Antes', '[CO₂] = 0,04 mol/L'), horno(2, 'Con más CaCO₃', '[CO₂] = 0,04 mol/L')], { flechas: true, alt: 'El gas del horno antes y después de añadir CaCO₃: la misma cantidad de CO₂.' }),
@@ -367,7 +367,7 @@
     aprendizaje: 'Q es la cuenta de Kc con lo que hay ahora: si Q es menor que Kc avanza a productos; si es mayor, a reactivos.',
     actividad: 'Añadir o retirar un gas del tubo y ver cómo vuelve al equilibrio.',
     lee: { tarjetas: [
-      { titulo: 'Un tubo con llave', texto: 'Ahora el gas está en un balón de vidrio con una llave: por ella se puede añadir o retirar un poco de N₂O₄ o de NO₂ sin cambiar la temperatura. Justo después, la mezcla ya no está en equilibrio.',
+      { titulo: 'Un balón con llave', texto: 'Ahora el gas está en un balón de vidrio con una llave: por ella se puede añadir o retirar un poco de N₂O₄ o de NO₂ sin cambiar la temperatura. Justo después, la mezcla ya no está en equilibrio.',
         pieza: 'quim-equilibrio', dibujo: OBJ('llave', 'Balón con llave y jeringa de gas') },
       { titulo: 'La misma cuenta, en otro momento', texto: ['La cuenta de ', Kc, ' se puede hacer en cualquier momento, con las concentraciones que hay. Entonces se llama cociente de reacción y se escribe Q. Aquí la letra Q no es calor.'], ecuacion: ['Q = ', { frac: [{ sup: [cc('NO₂'), '2'] }, cc('N₂O₄')] }] },
       { titulo: 'Qué mirar', texto: ['En la recta, el punto violeta es ', Kc, ' y el otro es Q. Elige un cambio, mira de qué lado cae Q y después espera el nuevo equilibrio.'] },
@@ -382,12 +382,12 @@
       controles: [{ id: 'c', etiqueta: 'Cambio', opciones: Object.keys(CAMBIOS).map(k => ({ valor: k, texto: CAMBIOS[k][0] })) },
         { id: 'm', etiqueta: 'Momento', opciones: [{ valor: 'justo', texto: 'Justo después' }, { valor: 'nuevo', texto: 'Nuevo equilibrio' }] }],
       dibujo: val => ({ datos: rectaQK(tras(val).q, K0), estado: {} }),
-      lectura: val => { const x = tras(val); return x.fin ? ['Q = ', Kc, ` otra vez, con `, cc('NO₂'), ` ≈ ${f(x.conc.NO2, 2)} mol/L`] : [`Q ≈ ${f(x.q, 2)}, ${x.q < K0 ? 'menor' : 'mayor'} que `, Kc, `: ${HACIA[x.s]}`]; },
+      lectura: val => { const x = tras(val); return x.fin ? ['Q = ', Kc, ` otra vez, con `, cc('NO₂'), ` ≈ ${f(x.conc.NO2, 2)} mol/L`] : [`Q ${Math.abs(x.q - Math.round(x.q * 100) / 100) < 1e-9 ? '=' : '≈'} ${f(x.q, 2)}, ${x.q < K0 ? 'menor' : 'mayor'} que `, Kc, `: ${HACIA[x.s]}`]; },
       minimo: 3,
     },
     predice: {
       pregunta: 'Al tubo en equilibrio se le añaden los dos gases a la vez, hasta duplicar las dos concentraciones. ¿Hacia dónde avanza la mezcla?',
-      datos: ['N₂O₄(g) ⇌ 2 NO₂(g), con Kc = 0,36', 'Antes: [N₂O₄] = 0,25 y [NO₂] = 0,30 mol/L', 'Después: [N₂O₄] = 0,50 y [NO₂] = 0,60 mol/L'],
+      datos: ['N₂O₄(g) ⇌ 2 NO₂(g), con Kc = 0,36', 'Antes, en mol/L: [N₂O₄] = 0,25 y [NO₂] = 0,30', 'Después, en mol/L: [N₂O₄] = 0,50 y [NO₂] = 0,60'],
       voz: 'Haz la cuenta de Q con las concentraciones nuevas.',
       opciones: [
         { id: 'c', texto: 'Hacia N₂O₄: Q queda mayor que Kc', correcta: true },
@@ -442,7 +442,7 @@
   // Juego: 10 N₂O₄ al inicio; el alumno mueve α y cuenta lo que queda y lo que se forma. Se reserva: un inicio que ya
   // tiene producto (la Predice).
   const cajas4 = a => { const x = Math.round(10 * a); return lupa([{ titulo: 'Inicio', forma: 'caja', particulas: [{ e: 'N2O4', n: 10 }], rotulo: '10 N₂O₄' },
-    { titulo: 'Equilibrio', forma: 'caja', particulas: [{ e: 'N2O4', n: 10 - x }, { e: 'NO2', n: 2 * x }], rotulo: `${10 - x} N₂O₄ y ${2 * x} NO₂` }], { flechas: true, separacion: 22, alt: `De 10 N₂O₄ se parten ${x}: quedan ${10 - x} N₂O₄ y se forman ${2 * x} NO₂.` }); };
+    { titulo: 'Equilibrio', forma: 'caja', particulas: [{ e: 'N2O4', n: 10 - x }, { e: 'NO2', n: 2 * x }], rotulo: `${10 - x} N₂O₄ y ${2 * x} NO₂` }], { flechas: true, alt: `De 10 N₂O₄ se parten ${x}: quedan ${10 - x} N₂O₄ y se forman ${2 * x} NO₂.` }); };
   const P4 = { c0: 0.5, p0: 0.2, x: 0.1 };
   P4.fin = red(P4.p0 + 2 * P4.x);
   const tabla = {
@@ -467,7 +467,7 @@
       leyenda: [{ s: 'α', t: 'fracción del N₂O₄ que se parte' }, { s: '●', t: 'átomo de nitrógeno; el hueco, de oxígeno' }],
       controles: [{ id: 'a', etiqueta: 'α', min: 0.1, max: 0.9, paso: 0.1, inicio: 0.2, decimales: 1 }],
       dibujo: val => cajas4(val.a),
-      lectura: val => { const x = Math.round(10 * val.a); return [`α = ${f(val.a, 1)}: se parten ${x} de 10 y quedan ${10 - x} N₂O₄`]; },
+      lectura: val => { const x = Math.round(10 * val.a); return [`α = ${f(val.a, 1)}: se parten ${x} y quedan ${10 - x} N₂O₄`]; },
       minimo: 3,
     },
     predice: {
