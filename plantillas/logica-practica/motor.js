@@ -284,7 +284,7 @@
   const TERNAS2 = [[Y('p', 'q'), O('p', 'q'), X('p', 'q')], [Y('p', N('q')), O('p', 'q'), X('p', 'q')], [Y('p', 'q'), O(N('p'), 'q'), X('p', 'q')],
     [O('p', 'q'), Y(N('p'), 'q'), X('p', N('q'))], [X('p', 'q'), O('p', N('q')), Y('p', 'q')], [Y(N('p'), N('q')), X('p', 'q'), O('p', 'q')]];
   function ternaDe(rng, banco, ternas, ctxs, valores, datos, regla, sentido) {
-    const cx = rng.elegir(del(ctxs, banco)), fs = rng.elegir(ternas), vals = rng.elegir(valores).map(Boolean), val = { p: vals[0], q: vals[1] };
+    const cx = rng.elegir(del(ctxs, banco)), fs = rng.elegir(del(ternas, banco)), vals = rng.elegir(valores).map(Boolean), val = { p: vals[0], q: vals[1] };
     const corr = lista(fs.map(f => ev(f, val))), ts = fs.map(txt), pide = `${ts[0]}, ${ts[1]} y ${ts[2]}`;
     const paso1 = f => { const t = txt(f), s = t.replace(/p/g, VF(val.p)).replace(/q/g, VF(val.q)).replace(/~V/g, 'F').replace(/~F/g, 'V'); return [...fx(t), ` = ${s} = `, R(VF(ev(f, val)))]; };
     return {
@@ -519,7 +519,7 @@
         : err('L-MUE', nomConj(z), `Revisar cada fórmula está bien, pero ${ROM[i]} no es una tautología: con ${pareja(v)} da F. Una sola fila con F basta.`), dif };
     }).sort((a, b) => a.dif - b.dif).slice(0, 5).map(x => x.e);
     return {
-      enunciado: [`I. ${txt(fs[0])}   II. ${txt(fs[1])}   III. ${txt(fs[2])}`], pregunta: ['¿Cuáles de estas fórmulas son tautologías?'], datos: [D_SI, D_Y, D_O, D_CLASES], correcta: corr, clave: corr,
+      enunciado: [[`I. ${txt(fs[0])}`, `II. ${txt(fs[1])}`, `III. ${txt(fs[2])}`].map(t => t.replace(/ /g, '\u00a0')).join('   ')], pregunta: ['¿Cuáles de estas fórmulas son tautologías?'], datos: [D_SI, D_Y, D_O, D_CLASES], correcta: corr, clave: corr,
       errores,
       pasos: [paso('pide', 'Piden cuáles de las tres fórmulas son tautologías.'), paso('datos', 'Cada fórmula tiene las letras p y q: su tabla tiene 4 filas, en el orden V V, V F, F V, F F.'),
         paso('regla', 'Una tautología es V en todas las filas. Si una sola fila da F, ya no lo es.'),
@@ -533,7 +533,8 @@
   // =====================================================================================================================
   // ---- Idea 5: equivalencias y leyes ----
   const D_EQ = 'Dos fórmulas son equivalentes (≡) si tienen el mismo valor en todas las filas.';
-  const D_DM = 'De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q';
+  // Cada lado de ≡ con espacios duros: no se parte en el celular (lector en frío, 10 dic).
+  const D_DM = 'De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q'.replace(/([^≡·]+?)(?= ≡|   ·|$)/g, t => t.replace(/(\S) (?=\S)/g, '$1\u00a0'));
   const D_CONDO = 'Condicional: p → q ≡ ~p ∨ q';
   function negar(rng, banco) {
     const cx = rng.elegir(del(CTX2, banco)), esY = rng.moneda(), f = esY ? Y('p', 'q') : O('p', 'q'), frase = `${cx.s} ${dice(f, cx)}`;
@@ -706,7 +707,7 @@
     const tod = lista(ps.map(pr => A.every(pr.f))), alg = lista(ps.map(pr => A.some(pr.f))), cam = lista(qs.map((q, i) => val(q === '∀' ? '∃' : '∀', ps[i]))), inv = lista(vs.map(x => !x));
     const motivo = i => { const pr = ps[i]; if (qs[i] === '∀') { const c = A.find(x => !pr.f(x)); return c === undefined ? 'todos cumplen' : `${pr.por(c)}: no cumple`; } const c = A.find(pr.f); return c === undefined ? 'ninguno cumple' : `${pr.por(c)}: cumple`; };
     return {
-      enunciado: [`Sea A = ${conj(A)}.   ${ps.map((pr, i) => `${ROM[i]}. ${qs[i]}x ∈ A: ${pr.t}`).join('   ')}`], pregunta: ['¿Cuánto valen I, II y III, en ese orden?'], datos: [D_TODO, D_EXISTE], correcta: corr, clave: corr,
+      enunciado: [`Sea A = ${conj(A)}.   ${ps.map((pr, i) => `${ROM[i]}. ${qs[i]}x ∈ A: ${pr.t}`.replace(/ /g, '\u00a0')).join('   ')}`], pregunta: ['¿Cuánto valen I, II y III, en ese orden?'], datos: [D_TODO, D_EXISTE], correcta: corr, clave: corr,
       errores: [err('L-MUE', alg, `${como} Pero diste por verdadera cada una apenas algún elemento cumple: así sale ${alg}. Con ∀ tienen que cumplir todos.`),
         err('LP-EXISTE-TODOS', tod, `${como} Pero pediste que cumplan todos también donde dice ∃: así sale ${tod}. Con ∃ basta un elemento.`),
         err('L-CUAN', cam, `${como} Pero leíste ∀ como «existe» y ∃ como «para todo»: así sale ${cam}. ∀ es «para todo» y ∃, «existe».`),

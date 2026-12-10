@@ -1,7 +1,7 @@
 {
  "plantilla": "logica-practica",
  "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
- "verificacion": "Script aparte (10 dic 2026, scratchpad aritmetica/verificar.py): de cada caso se toman solo el texto del problema y sus _datos, y la respuesta se calcula con un analizador propio de fórmulas y tablas de verdad, sin el generador ni el motor: valores de cada fórmula, filas 2ⁿ, clases por conteo de V, equivalencias por columnas iguales, traducciones por las palabras de la frase y cuantificadores probando cada elemento.",
+ "verificacion": "Script aparte (10 dic 2026, scratchpad aritmetica/verificar.py): de cada caso se toman solo el texto del problema y sus _datos, y la respuesta se calcula con un analizador propio de fórmulas y tablas de verdad, sin el generador ni el motor: valores de cada fórmula, filas 2ⁿ, clases por conteo de V, equivalencias por columnas iguales, traducciones por las palabras de la frase y cuantificadores probando cada elemento. Auditoría del 10 dic: «Así se resuelve» y «Ahora tú» sacan sus ternas de listas distintas; los casos 7, 8, 13 y 14 (terna y cumple) se rehicieron a mano con el texto: Carmen (p = F, q = V) da V, F, F; Rosa (p = V, q = V), F, V, V; el equipo (p = F, q = F), V, V, V; la feria (p = V, q = F), F, V, V.",
  "casos": [
   {
    "semilla": 3,
@@ -70,7 +70,7 @@
     "tipo": "terna"
    },
    "esperado": {
-    "respuesta": "V, V, F"
+    "respuesta": "V, F, F"
    }
   },
   {
@@ -80,7 +80,7 @@
     "tipo": "terna"
    },
    "esperado": {
-    "respuesta": "F, F, V"
+    "respuesta": "F, V, V"
    }
   },
   {
@@ -130,7 +130,7 @@
     "tipo": "cumple"
    },
    "esperado": {
-    "respuesta": "V, F, V"
+    "respuesta": "V, V, V"
    }
   },
   {
@@ -140,7 +140,7 @@
     "tipo": "cumple"
    },
    "esperado": {
-    "respuesta": "V, F, F"
+    "respuesta": "F, V, V"
    }
   },
   {

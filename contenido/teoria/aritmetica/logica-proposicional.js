@@ -54,6 +54,9 @@
   const col = x => (Array.isArray(x) ? x.map(col) : x && typeof x === 'object' && COLOR[x.v] ? { v: COLOR[x.v], t: x.t } : x);
   const fx = t => col(M.fx(t));               // una fórmula escrita, con p naranja y q turquesa
   const VF = M.VF;
+  // Una fórmula o un enunciado corto que no se parte en dos renglones: los espacios van duros (lector en frío, 10 dic:
+  // «~(p / ∨ q)» y «III. p / ∨ (q ∨ ~q)» quedaban partidos en el celular).
+  const NB = x => (Array.isArray(x) ? x.map(NB) : typeof x === 'string' ? x.replace(/ /g, '\u00a0') : x);
   // val('(p → q) ∧ ~q', { p: true, q: false }) → 'F': lee la fórmula escrita y la calcula (regla 1: ningún valor de verdad
   // de Mira, la regla o los ejemplos se escribe a mano). Es otro camino que el del motor, que arma árboles.
   const OPS = { '∧': (a, b) => a && b, '∨': (a, b) => a || b, 'Δ': (a, b) => a !== b, '→': (a, b) => !a || b, '↔': (a, b) => a === b };
@@ -77,7 +80,9 @@
   const papelDe = l => (l === 'p' ? 'p' : l === 'q' ? 'q' : undefined);
   // Tabla de verdad de unas fórmulas escritas. o.celda(i, k, valor) → la celda de la fila i y la fórmula k.
   function tablaE(ls, formulas, o = {}) {
-    return { escena: 'tabla', fila: o.fila, columnas: [...ls.map(l => ({ t: l, papel: papelDe(l) })), ...formulas.map(t => ({ t }))],
+    // La cabecera de una fórmula aparece con su primera celda (auditoría del 10 dic: Δ se veía antes de presentarse).
+    const desdeCol = k => (o.celda ? Math.min(...M.filas(ls).map((v, i) => (o.celda(i, k, 'V') || {}).desde || 0)) : 0);
+    return { escena: 'tabla', fila: o.fila, columnas: [...ls.map(l => ({ t: l, papel: papelDe(l) })), ...formulas.map((t, k) => Object.assign({ t }, desdeCol(k) ? { desde: desdeCol(k) } : {}))],
       filas: M.filas(ls).map((v, i) => [...ls.map(l => VF(v[l])), ...formulas.map((t, k) => (o.celda ? o.celda(i, k, val(t, v)) : val(t, v)))]) };
   }
   // Un ejemplo: con alternativas (nivel 3), las últimas líneas del resuelto nombran cada incorrecta por su letra.
@@ -137,9 +142,10 @@
   const D_ANT = 'Antecedente: la condición; va a la izquierda de la flecha. Consecuente: lo que va a la derecha.';
   const D_YAQUE = 'El antecedente va después de «si», «ya que» o «puesto que».';
   const D_FILAS = 'Con n proposiciones distintas, la tabla de verdad tiene 2ⁿ filas.';
+  const D_ORDEN = 'Orden de las filas, con p y q: V V, V F, F V, F F.';
   const D_CLASES = 'Tautología: V en todas las filas. Contradicción: F en todas. Contingencia: V en unas y F en otras.';
   const D_EQ = 'Dos fórmulas son equivalentes (≡) si tienen el mismo valor en todas las filas.';
-  const D_DM = 'De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q';
+  const D_DM = `De Morgan: ${NB('~(p ∧ q)')} ≡ ${NB('~p ∨ ~q')}   ·   ${NB('~(p ∨ q)')} ≡ ${NB('~p ∧ ~q')}`;
   const D_CONDO = 'Condicional: p → q ≡ ~p ∨ q';
   const D_TODO = '∀x ∈ A: «para todo elemento x del conjunto A».';
   const D_EXISTE = '∃x ∈ A: «existe al menos un elemento x del conjunto A».';
@@ -365,6 +371,12 @@
       explica: '**A** confunde no saber con no tener valor; **B** y **C** le ponen un valor sin haber contado; **E** lo trata como un enunciado abierto, pero aquí sí se sabe de qué costal se habla.',
       respuesta: [{ negrita: 'D' }, ', ', F('es una proposición')] }),
   ];
+  // Un ejemplo que escribe columnas de cuatro valores sin una tabla dibujada dice en sus Datos el orden de las filas
+  // (lector en frío, 10 dic: «el orden VV, VF, FV, FF se da por sabido»).
+  const conOrden = ejs => ejs.forEach(e => {
+    const plano = JSON.stringify(e.solucion);
+    if (/[VF], [VF], [VF], [VF]/.test(plano) && !(e.figura && /"tabla"/.test(JSON.stringify(e.figura))) && !e.datos.includes(D_ORDEN)) e.datos.push(D_ORDEN);
+  });
   proposicion.ejemplos = EJEMPLOS_PROP;
 
   // ====================================================================================================================
@@ -437,7 +449,7 @@
       datos: { escenas: [tablaE(['p', 'q'], ['p ∧ q', 'p ∨ q', 'p Δ q'], { celda: (i, k, x) => ({ t: x, desde: k + 1, papel: i === 0 && k > 0 ? 'seguro' : undefined, marco: i === 0 && k > 0 }) })] },
       voz: 'El «o» de la lógica incluye el caso de las dos.',
       pasos: [
-        { estado: { corte: 0 }, texto: 'Cada caja es un caso: lo que valen p («tiene etiqueta») y q («tiene sello»). Con dos proposiciones hay cuatro casos, uno por fila.' },
+        { estado: { corte: 0 }, texto: 'Cada fila de la tabla es una clase de caja: lo que valen p («tiene etiqueta») y q («tiene sello»). Con dos proposiciones hay cuatro casos.' },
         { estado: { corte: 1 }, texto: 'El cartel 1 se escribe p ∧ q y se lee «p y q». Solo pasa la caja que tiene las dos cosas: es V en un solo caso.', ecuacion: [...fx('p ∧ q'), ' = V solo en el caso V, V'] },
         { estado: { corte: 2 }, texto: 'El cartel 2 se escribe p ∨ q y se lee «p o q». La caja nueva pasa: tiene lo que el cartel pide. Solo se queda la que no tiene ninguna.', ecuacion: [...fx('p ∨ q'), ' = F solo en el caso F, F'] },
         { estado: { corte: 3 }, texto: 'Para decir «solo una de las dos» hay otro conectivo: p Δ q, que se lee «o p o q». Es V cuando p y q tienen valores distintos.', ecuacion: ['V ∨ V = ', F(val('p ∨ q', 'VV')), SEP, 'V Δ V = ', F(val('p Δ q', 'VV'))] },
@@ -522,12 +534,12 @@
       enunciado: ['Sean ', P, ': «Julia lleva lonchera» y ', Q, ': «Julia lleva termo». Escribe con símbolos: «Julia lleva lonchera, pero no lleva termo».'],
       datos: [D_Y, D_NEG],
       solucion: [{ texto: '«Pero» afirma las dos partes, igual que «y»: es una conjunción.' },
-        { texto: ['La primera parte es ', P, '. La segunda dice «no lleva termo»: es ~', Q, '.'], ecuacion: [F('p ∧ ~q')] }],
+        { texto: ['La primera parte es ', P, '. La segunda dice «no lleva termo»: es ~', Q, '.'], ecuacion: [...fx('p ∧ ~q')] }],
       respuesta: [F('p ∧ ~q')] }),
     ejemplo({ nivel: 2, titulo: 'Ni lo uno ni lo otro',
       enunciado: ['Sean ', P, ': «el museo abre hoy» y ', Q, ': «el museo cobra entrada». Escribe con símbolos: «El museo ni abre hoy ni cobra entrada».'],
       datos: [D_Y, D_NEG],
-      solucion: [{ texto: '«Ni… ni…» niega las dos partes y afirma las dos negaciones juntas: no abre hoy y no cobra entrada.', ecuacion: [F('~p ∧ ~q')] }],
+      solucion: [{ texto: '«Ni… ni…» niega las dos partes y afirma las dos negaciones juntas: no abre hoy y no cobra entrada.', ecuacion: [...fx('~p ∧ ~q')] }],
       respuesta: [F('~p ∧ ~q')] }),
     ejemplo({ nivel: 2, titulo: 'De una fórmula a otra',
       enunciado: ['Se sabe que ', ...fx('p ∧ q'), ' es V. ¿Cuánto vale ', ...fx('p Δ q'), '?'],
@@ -555,7 +567,7 @@
       datos: [D_Y, D_O, D_NEG],
       alternativas: ['p ∨ (q ∧ ~r)', '(p ∧ q) ∧ ~r', '(p Δ q) ∧ ~r', '(p ∨ q) ∧ ~r', '~(p ∨ q) ∧ r'], correcta: '(p ∨ q) ∧ ~r',
       solucion: [{ texto: 'La coma parte la frase en dos: «tiene etiqueta o sello» y «no tiene cinta». «Pero» las une como una conjunción.' },
-        { texto: 'La primera parte es una disyunción y va entre paréntesis; la segunda es una negación.', ecuacion: [F('(p ∨ q) ∧ ~r')] }],
+        { texto: 'La primera parte es una disyunción y va entre paréntesis; la segunda es una negación.', ecuacion: [...fx('(p ∨ q) ∧ ~r')] }],
       explica: '**A** junta «no tiene cinta» solo con el sello: una caja con etiqueta y cinta pasaría; **B** exige etiqueta y sello a la vez; **C** rechaza la caja que tiene las dos, y el cartel no dice «solo una»; **E** niega la primera parte y pide cinta.',
       respuesta: [{ negrita: 'D' }, ', ', F('(p ∨ q) ∧ ~r')] }),
     ejemplo({ nivel: 3, titulo: 'Qué cajas pasan',
@@ -579,7 +591,7 @@
       enunciado: ['En la piscina: «O muestras tu carné o pagas la entrada, pero no las dos cosas». Renzo mostró carné y también pagó. Con ', P, ': «muestra carné» y ', Q, ': «paga entrada», ¿cuál es la fórmula y cuánto vale?'],
       datos: [D_O, D_X],
       alternativas: ['p ∨ q, y vale V', 'p ∧ q, y vale V', 'p Δ q, y vale F', 'p Δ q, y vale V', 'p ∨ q, y vale F'], correcta: 'p Δ q, y vale F',
-      solucion: [{ texto: '«O… o…, pero no las dos cosas» es la disyunción exclusiva.', ecuacion: [F('p Δ q')] },
+      solucion: [{ texto: '«O… o…, pero no las dos cosas» es la disyunción exclusiva.', ecuacion: [...fx('p Δ q')] },
         { texto: ['Renzo hizo las dos cosas: ', P, ' es V y ', Q, ' es V. Con valores iguales, la exclusiva es F.'], ecuacion: [`${cuenta('p Δ q', 'VV')} = `, F(val('p Δ q', 'VV'))] }],
       explica: '**A** usa el «o» que admite las dos; **B** lee la regla como «carné y entrada»; **D** escribe bien la fórmula, pero le da V con las dos partes V; **E** usa ∨ y además le da F con las dos partes V.',
       respuesta: [{ negrita: 'C' }, ', ', F('p Δ q, y vale F')] }),
@@ -655,7 +667,7 @@
         tablaE(['p', 'q'], ['p → q', 'q → p', 'p ↔ q'], { celda: (i, k, x) => ({ t: x, desde: k === 0 ? (i < 2 ? 1 : 2) : k + 2 }) })] },
       voz: 'Un condicional solo falla de una manera.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'Con etiqueta y con sello, la caja A cumple el cartel. Con etiqueta y sin sello, la caja B lo incumple: ahí p → q es F.', ecuacion: [`V → V = ${val('p → q', 'VV')}`, SEP, `V → F = ${val('p → q', 'VF')}`] },
+        { estado: { corte: 1 }, texto: 'Aquí p es «tiene etiqueta» y q, «tiene sello». La caja A, con las dos cosas, cumple el cartel. La caja B, con etiqueta y sin sello, lo incumple: ahí p → q es F.', ecuacion: [`V → V = ${val('p → q', 'VV')}`, SEP, `V → F = ${val('p → q', 'VF')}`] },
         { estado: { corte: 2 }, texto: 'Sin etiqueta, la condición no se da: una caja así no puede incumplir el cartel, tenga sello o no. En esos dos casos p → q es V.', ecuacion: ['F → V = ', F(val('p → q', 'FV')), SEP, 'F → F = ', F(val('p → q', 'FF'))] },
         { estado: { corte: 3 }, texto: 'p es el antecedente y q, el consecuente. Si cambian de lugar sale otro cartel, q → p, la recíproca, que falla en otra fila: en la de la caja C.', ecuacion: [`F → V = ${val('p → q', 'FV')}`, SEP, `V → F = ${val('q → p', 'FV')}`] },
         { estado: { corte: 3 }, texto: 'El antecedente es lo que va después de «si» o de «ya que», aunque la frase lo diga al final: «tiene sello, si tiene etiqueta» es el mismo cartel.', ecuacion: [...fx('p → q')] },
@@ -742,12 +754,12 @@
     ejemplo({ nivel: 2, titulo: 'La condición al final',
       enunciado: ['Sean ', P, ': «Tomás estudia» y ', Q, ': «Tomás aprueba». Escribe con símbolos: «Tomás aprueba, si estudia».'],
       datos: [D_ANT, D_YAQUE],
-      solucion: [{ texto: ['La condición es lo que va después de «si»: «estudia», que es ', P, '. Aunque esté al final de la frase, es el antecedente.'], ecuacion: [F('p → q')] }],
+      solucion: [{ texto: ['La condición es lo que va después de «si»: «estudia», que es ', P, '. Aunque esté al final de la frase, es el antecedente.'], ecuacion: [...fx('p → q')] }],
       respuesta: [F('p → q')] }),
     ejemplo({ nivel: 2, titulo: 'Con «ya que»',
       enunciado: ['Sean ', P, ': «el piso está mojado» y ', Q, ': «llovió». Escribe con símbolos: «El piso está mojado, ya que llovió».'],
       datos: [D_ANT, D_YAQUE],
-      solucion: [{ texto: ['Lo que va después de «ya que» es el antecedente: «llovió», que es ', Q, '. La flecha sale de ', Q, ' y llega a ', P, '.'], ecuacion: [F('q → p')] }],
+      solucion: [{ texto: ['Lo que va después de «ya que» es el antecedente: «llovió», que es ', Q, '. La flecha sale de ', Q, ' y llega a ', P, '.'], ecuacion: [...fx('q → p')] }],
       respuesta: [F('q → p')] }),
     ejemplo({ nivel: 2, titulo: 'Con el consecuente negado',
       enunciado: ['Si ', P, ' es V y ', Q, ' es V, ¿cuánto vale ', ...fx('p → ~q'), '?'],
@@ -783,7 +795,7 @@
       datos: [D_SI, '«p solo si q»: no puede darse p sin que se dé q.'],
       alternativas: ['q → p', 'p → q', 'p ↔ q', 'p ∧ q', '~p → q'], correcta: 'p → q',
       solucion: [{ texto: ['La frase descarta un solo caso: que Valeria viaje sin tener pasaje. Es decir, ', P, ' verdadera con ', Q, ' falsa.'] },
-        { texto: 'El condicional que es F justo en ese caso tiene a p de antecedente.', ecuacion: [F('p → q')] }],
+        { texto: 'El condicional que es F justo en ese caso tiene a p de antecedente.', ecuacion: [...fx('p → q')] }],
       explica: '**A** dice «si tiene pasaje, entonces viaja», y puede tener pasaje y quedarse; **C** exige además ese otro sentido; **D** afirma que viaja y que tiene pasaje; **E** dice «si no viaja, entonces tiene pasaje».',
       respuesta: [{ negrita: 'B' }, ', ', F('p → q')] }),
     ejemplo({ nivel: 3, titulo: 'Un «ya que» con tres partes',
@@ -791,7 +803,7 @@
       datos: [D_ANT, D_YAQUE, D_Y],
       alternativas: ['r → (p ∧ q)', '(p ∨ q) → r', 'r ↔ (p ∧ q)', '(p ∧ q) → r', '(r ∧ p) → q'], correcta: '(p ∧ q) → r',
       solucion: [{ texto: 'Lo que va después de «ya que» es el antecedente: «hay feria y se cierran las calles», una conjunción.', ecuacion: [...fx('p ∧ q')] },
-        { texto: 'El consecuente es lo que se dijo primero: r.', ecuacion: [F('(p ∧ q) → r')] }],
+        { texto: 'El consecuente es lo que se dijo primero: r.', ecuacion: [...fx('(p ∧ q) → r')] }],
       explica: '**A** pone la flecha en el orden en que se lee la frase; **B** cambia el «y» por «o»; **C** exige los dos sentidos, y la frase solo da uno; **E** corta la frase en la «y» y deja q de consecuente.',
       respuesta: [{ negrita: 'D' }, ', ', F('(p ∧ q) → r')] }),
     ejemplo({ nivel: 3, titulo: 'De un condicional falso a otras',
@@ -879,7 +891,7 @@
       voz: 'Cada proposición nueva duplica los casos.',
       pasos: [
         { estado: { corte: 0 }, texto: 'Con etiqueta y sello hay 4 cajas posibles: 2 posibilidades para la etiqueta, y por cada una, 2 para el sello.', ecuacion: ['2 × 2 = 4'] },
-        { estado: { corte: 1 }, texto: 'Cada una de esas 4 puede venir sin cinta o con cinta: la cinta duplica los casos. Con tres proposiciones hay 8.', ecuacion: ['2 × 2 × 2 = ', F('8')] },
+        { estado: { corte: 1 }, texto: 'Cada una de esas 4 puede venir sin cinta o con cinta, la banda oscura que cruza la tapa: la cinta duplica los casos. Con tres proposiciones hay 8.', ecuacion: ['2 × 2 × 2 = ', F('8')] },
         { estado: { corte: 2 }, texto: 'Con n proposiciones distintas hay 2ⁿ casos. La lista ordenada de todos los casos, con el valor de la fórmula en cada uno, es su tabla de verdad: una fila por caso.', ecuacion: ['2³ = 8 filas'] },
         { estado: { corte: 3 }, texto: 'Una fórmula que es V en todas las filas es una tautología. Si es F en todas, es una contradicción. Si tiene V y F, es una contingencia. Son los tres carteles del juego.' },
       ],
@@ -1011,7 +1023,7 @@
       explica: '**A** multiplica 2 × 3 = 6; **B** cuenta las 6 apariciones: 2⁶ = 64; **C** cambia la base por el exponente: 3² = 9; **E** duplica las 6 apariciones: 2 × 6 = 12.',
       respuesta: [{ negrita: 'D' }, ', ', F('8 filas')] }),
     ejemplo({ nivel: 3, titulo: 'Cuáles dependen del caso',
-      enunciado: ['I. ', ...fx('p → ~p'), '   II. ', ...fx('(p ∧ q) ∨ ~q'), '   III. ', ...fx('p ∨ (q ∨ ~q)'), '   ¿Cuáles son contingencias?'],
+      enunciado: [...NB(['I. ', ...fx('p → ~p')]), '   ', ...NB(['II. ', ...fx('(p ∧ q) ∨ ~q')]), '   ', ...NB(['III. ', ...fx('p ∨ (q ∨ ~q)')]), '   ¿Cuáles son contingencias?'],
       datos: [D_SI, D_Y, D_O, D_CLASES],
       alternativas: ['Solo I', 'Solo II', 'I y II', 'II y III', 'Las tres'], correcta: 'I y II',
       solucion: [{ texto: ['I es F cuando ', P, ' es V y V cuando ', P, ' es F: depende del caso. II también tiene V y F.'], ecuacion: [`I: ${colu('p → ~p', ['p']).join(', ')}`, SEP, `II: ${colu('(p ∧ q) ∨ ~q').join(', ')}`] },
@@ -1027,6 +1039,7 @@
       explica: '**A** cree que la fila V, V, F la hace falsa, pero ahí q ∨ r es V: 7; **C** descarta las dos filas en que p y q son V: 6; **D** da V a la mitad: 4; **E**, solo a la fila V, V, V: 1.',
       respuesta: [{ negrita: 'B' }, ', ', F('8 filas')] }),
   ];
+  conOrden(EJEMPLOS_TAB);
   tablas.ejemplos = EJEMPLOS_TAB;
 
   // ====================================================================================================================
@@ -1102,7 +1115,7 @@
       datos: { escenas: [tablaE(['p', 'q'], TRES, { fila: [1], celda: (i, k, x) => ({ t: x, desde: k + 1, papel: i === 1 && k === 0 ? 'seguro' : undefined, marco: i === 1 && k === 0 }) })] },
       voz: 'Una sola fila distinta ya separa a dos fórmulas.',
       pasos: [
-        { estado: { corte: 1 }, texto: 'La nota de la encargada es ~(p ∧ q): niega la conjunción entera. Para la caja con etiqueta y sin sello, la conjunción es F y su negación es V.', ecuacion: [`~(V ∧ F) = ~F = `, F(val('~(p ∧ q)', 'VF'))] },
+        { estado: { corte: 1 }, texto: 'Con p: «tiene etiqueta» y q: «tiene sello», la nota de la encargada es ~(p ∧ q). Para la caja con etiqueta y sin sello, p ∧ q es F y su negación es V.', ecuacion: [`~(V ∧ F) = ~F = `, F(val('~(p ∧ q)', 'VF'))] },
         { estado: { corte: 2 }, texto: 'La nota «no tiene etiqueta y no tiene sello» es ~p ∧ ~q. Para esa misma caja es F, porque sí tiene etiqueta: no dice lo mismo que la primera.', ecuacion: [`${cuenta('~p ∧ ~q', 'VF')} = ${val('~p ∧ ~q', 'VF')}`] },
         { estado: { corte: 3 }, texto: 'La nota «no tiene etiqueta o no tiene sello» es ~p ∨ ~q. Coincide con la primera en las cuatro filas: son fórmulas equivalentes, y se escribe con ≡.', ecuacion: [...fx('~(p ∧ q) ≡ ~p ∨ ~q')] },
         { estado: { corte: 3 }, texto: 'Es una ley de De Morgan: al negar un «y», se niega cada parte y el «y» cambia a «o». Al negar un «o» pasa lo mismo, al revés.', ecuacion: [...fx('~(p ∨ q) ≡ ~p ∧ ~q')] },
@@ -1195,6 +1208,7 @@
     ejemplo({ nivel: 2, titulo: 'La contrarrecíproca',
       enunciado: ['La contrarrecíproca de ', ...fx('p → q'), ' es ', ...fx('~q → ~p'), '. Comprueba con la tabla que son equivalentes.'],
       datos: [D_EQ, D_SI, D_NEG],
+      figura: fig(tablaE(['p', 'q'], ['p → q', '~q → ~p'], { celda: () => '?' })),
       solucion: [{ texto: 'El condicional solo es F en la fila V, F.', ecuacion: [...fx('p → q'), `: ${colu('p → q').join(', ')}`] },
         { texto: ['Su contrarrecíproca solo es F cuando ~', Q, ' es V y ~', P, ' es F: con ', Q, ' falsa y ', P, ' verdadera, la misma fila.'], ecuacion: [...fx('~q → ~p'), ': ', F(colu('~q → ~p').join(', '))] }],
       respuesta: ['Las dos columnas son ', F(colu('~q → ~p').join(', '))] }),
@@ -1240,7 +1254,8 @@
       datos: [D_CONDO, D_DM, '~(~p) ≡ p'],
       alternativas: ['Hay sol y no hace calor', 'No hay sol y no hace calor', 'Si no hay sol, entonces no hace calor', 'No hay sol o hace calor', 'Si hay sol, entonces no hace calor'], correcta: 'Hay sol y no hace calor',
       solucion: [{ texto: ['Con ', P, ': «hay sol» y ', Q, ': «hace calor», la frase es ', ...fx('~(p → q)'), '.'] },
-        { texto: 'El condicional solo es F con antecedente V y consecuente F: negarlo es afirmar ese caso.', ecuacion: [...fx('~(p → q) ≡ ~(~p ∨ q) ≡ '), F('p ∧ ~q')] }],
+        { texto: 'Primero, el condicional se cambia por su disyunción.', ecuacion: [...fx('~(p → q) ≡ ~(~p ∨ q)')] },
+        { texto: ['Después, De Morgan: se niega cada parte y el «o» cambia a «y»; negar ~', P, ' devuelve ', P, '. Queda el único caso que el condicional descarta.'], ecuacion: [...fx('~(~p ∨ q) ≡ ~(~p) ∧ ~q ≡ '), F('p ∧ ~q')] }],
       explica: '**B** niega las dos partes y pone «y»; **C** niega las dos partes y deja la flecha; **D** es el mismo condicional sin negar, escrito con «o»; **E** niega solo el consecuente y deja la flecha.',
       respuesta: [{ negrita: 'A' }, ', ', F('«Hay sol y no hace calor»')] }),
     ejemplo({ nivel: 3, titulo: 'Un corchete negado',
@@ -1253,6 +1268,7 @@
       explica: '**A** niega las partes y deja el «o»; **B** y **C** niegan una sola de las dos partes; **D** olvida la negación de afuera y se queda con el corchete simplificado.',
       respuesta: [{ negrita: 'E' }, ', ', F('p ∧ q')] }),
   ];
+  conOrden(EJEMPLOS_LEY);
   leyes.ejemplos = EJEMPLOS_LEY;
 
   // ====================================================================================================================
@@ -1322,12 +1338,12 @@
         { estado: { corte: 0 }, texto: 'En este estante, cinco cajas tienen etiqueta y una no. La frase «Todas las cajas tienen etiqueta» es falsa: la caja 5 lo muestra.' },
         { estado: { corte: 1 }, texto: 'Una caja así se llama contraejemplo: un solo caso que no cumple basta para que «todas» sea falsa. Por eso su negación es «alguna caja no tiene etiqueta».' },
         { estado: { corte: 1 }, texto: 'Con símbolos: A es el estante, x ∈ A es una caja cualquiera de A y P(x) dice «x tiene etiqueta». Los cuantificadores son ∀, «para todo», y ∃, «existe».', ecuacion: ['∀x ∈ A: P(x)', SEP, '∃x ∈ A: P(x)'] },
-        { estado: { corte: 1 }, texto: 'Al negar, ∀ y ∃ se intercambian y se niega la propiedad. Negar «existe una que cumple» da «para todas, no se cumple»: ninguna cumple.', ecuacion: ['~[∀x ∈ A: P(x)] ≡ ∃x ∈ A: ~P(x)', SEP, '~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x)'] },
+        { estado: { corte: 1 }, texto: 'Al negar, ∀ y ∃ se intercambian y se niega la propiedad. Negar «existe una que cumple» da «para todas, no se cumple»: ninguna cumple.', ecuacion: [NB('~[∀x ∈ A: P(x)]') + ' ≡ ' + NB('∃x ∈ A: ~P(x)'), SEP, NB('~[∃x ∈ A: P(x)]') + ' ≡ ' + NB('∀x ∈ A: ~P(x)')] },
       ],
     },
     regla: {
-      texto: '«Para todo x de A, P(x)» se escribe ∀x ∈ A: P(x), y es F apenas un elemento de A no cumple: ese elemento es un contraejemplo. «Existe x en A con P(x)» se escribe ∃x ∈ A: P(x), y es V apenas un elemento cumple. Al negar, ∀ y ∃ se intercambian y se niega la propiedad.',
-      ecuacion: ['~[∀x ∈ A: P(x)] ≡ ∃x ∈ A: ~P(x)', SEP, '~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x)'],
+      texto: 'Con A un conjunto y P(x) una propiedad de sus elementos x: ∀x ∈ A: P(x) («para todo») es F apenas un elemento no cumple, que es un contraejemplo. ∃x ∈ A: P(x) («existe») es V apenas uno cumple. Al negar, ∀ y ∃ se intercambian y se niega la propiedad.',
+      ecuacion: [NB('~[∀x ∈ A: P(x)]') + ' ≡ ' + NB('∃x ∈ A: ~P(x)'), SEP, NB('~[∃x ∈ A: P(x)]') + ' ≡ ' + NB('∀x ∈ A: ~P(x)')],
       condicion: 'se dice de qué conjunto son los elementos. La misma frase puede ser verdadera en un conjunto y falsa en otro.',
       voz: 'Para «todos», busca uno que falle.',
       dibujo: fig({ escenas: [estante(0, { sin: 5 })], nota: ['∀x ∈ A: P(x) es F: la caja 5 no cumple', '∃x ∈ A: P(x) es V: la caja 1 cumple'] }),
@@ -1400,12 +1416,12 @@
     ejemplo({ nivel: 2, titulo: 'Negar un «todos»',
       enunciado: 'Escribe la negación de «Todos los alumnos del salón entregaron la tarea».',
       datos: [D_NEGF, D_NEGQ],
-      solucion: [{ texto: 'La frase es falsa apenas un alumno no entregó. Al negar, «todos» cambia a «algún» y se niega lo que se dice.', ecuacion: ['~[∀x ∈ A: P(x)] ≡ ∃x ∈ A: ~P(x)'] }],
+      solucion: [{ texto: 'La frase es falsa apenas un alumno no entregó. Al negar, «todos» cambia a «algún» y se niega lo que se dice.', ecuacion: [NB('~[∀x ∈ A: P(x)]') + ' ≡ ' + NB('∃x ∈ A: ~P(x)')] }],
       respuesta: [F('«Algún alumno del salón no entregó la tarea»')] }),
     ejemplo({ nivel: 2, titulo: 'Negar un «alguna»',
       enunciado: 'Escribe la negación de «Alguna lancha del muelle sale hoy».',
       datos: [D_NEGF, D_NEGQ],
-      solucion: [{ texto: 'La frase solo es falsa cuando no sale ninguna. Al negar, «alguna» cambia a «todas» y se niega lo que se dice: cada lancha del muelle no sale hoy, es decir, no sale ninguna.', ecuacion: ['~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x)'] }],
+      solucion: [{ texto: 'La frase solo es falsa cuando no sale ninguna. Al negar, «alguna» cambia a «todas» y se niega lo que se dice: cada lancha del muelle no sale hoy, es decir, no sale ninguna.', ecuacion: [NB('~[∃x ∈ A: P(x)]') + ' ≡ ' + NB('∀x ∈ A: ~P(x)')] }],
       respuesta: [F('«Ninguna lancha del muelle sale hoy»')] }),
     ejemplo({ nivel: 2, titulo: 'Negar con símbolos',
       enunciado: 'Escribe la negación de «∀x ∈ A: x² > 10».',
@@ -1426,7 +1442,7 @@
       respuesta: [F('V'), ' con el primero y ', F('F'), ' con el segundo'] }),
     // Nivel 3 (tipo examen). Letras de la correcta: C, E, A, B, D.
     ejemplo({ nivel: 3, titulo: 'Tres proposiciones',
-      enunciado: 'Sea A = {1; 2; 3; 4; 5}.   I. ∀x ∈ A: x + 3 < 8   II. ∃x ∈ A: x² = 16   III. ∀x ∈ A: x es primo.   Halla los valores de I, II y III, en ese orden.',
+      enunciado: ['Sea A = {1; 2; 3; 4; 5}.   ', NB('I. ∀x ∈ A: x + 3 < 8'), '   ', NB('II. ∃x ∈ A: x² = 16'), '   ', NB('III. ∀x ∈ A: x es primo.'), '   Halla los valores de I, II y III, en ese orden.'],
       datos: [D_TODO, D_EXISTE, 'Número primo: mayor que 1, y solo se divide exacto entre 1 y entre él mismo.'],
       alternativas: ['V, V, F', 'F, F, F', 'F, V, F', 'V, V, V', 'F, V, V'], correcta: 'F, V, F',
       solucion: [{ texto: 'En I, el 5 es un contraejemplo: su suma no es menor que 8. En II, el 4 cumple.', ecuacion: ['5 + 3 = 8', SEP, '4² = 16'] },
@@ -1448,7 +1464,7 @@
       explica: '**B** pide demasiado: si solo un bus llega tarde, la frase es falsa y **B** también; **C** puede ser verdadera junto con la frase; **D** dice lo mismo que **B** con otras palabras, y pide lo mismo de más; **E** dice lo mismo que la frase, no lo contrario.',
       respuesta: [{ negrita: 'A' }, ', ', F('«Algún bus de la mañana llega tarde»')] }),
     ejemplo({ nivel: 3, titulo: 'Cuántas son verdaderas',
-      enunciado: 'Sea A = {2; 3; 5; 7}.   I. ∀x ∈ A: x es primo   II. ∃x ∈ A: x es par   III. ∀x ∈ A: x es impar   IV. ∃x ∈ A: x > 7.   ¿Cuántas son verdaderas?',
+      enunciado: ['Sea A = {2; 3; 5; 7}.   ', NB('I. ∀x ∈ A: x es primo'), '   ', NB('II. ∃x ∈ A: x es par'), '   ', NB('III. ∀x ∈ A: x es impar'), '   ', NB('IV. ∃x ∈ A: x > 7.'), '   ¿Cuántas son verdaderas?'],
       datos: [D_TODO, D_EXISTE],
       alternativas: ['1', '2', '3', '4', '0'], correcta: '2',
       solucion: [{ texto: 'I es V: los cuatro son primos. II es V: el 2 es par.' },

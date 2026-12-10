@@ -134,7 +134,7 @@
     const mira = new Set([].concat(d.fila === undefined || d.fila === null ? [] : d.fila));
     let s = '';
     for (const i of mira) if (i >= 0 && i < fs.length) s += `<rect${CAJA} x="${n(X0)}" y="${n(y0 + CAB + FILA * i)}" width="${n(X1 - X0)}" height="${FILA}" rx="4" fill="currentColor" fill-opacity="0.12"/>`;
-    cs.forEach((c, j) => { s += rot((xs[j] + xs[j + 1]) / 2, y0 + 19, c, { ancla: 'middle', peso: 700, min: xs[j] + 1, max: xs[j + 1] - 1 }); });
+    cs.forEach((c, j) => { if (!ve(norm(c), corte)) return; s += rot((xs[j] + xs[j + 1]) / 2, y0 + 19, c, { ancla: 'middle', peso: 700, min: xs[j] + 1, max: xs[j + 1] - 1 }); });
     s += `<line${CAJA} x1="${n(X0)}" y1="${n(y0 + CAB - 2)}" x2="${n(X1)}" y2="${n(y0 + CAB - 2)}" stroke="currentColor" stroke-width="1.6"/>`;
     for (let j = 1; j < cs.length; j++) s += `<line${CAJA} x1="${n(xs[j])}" y1="${n(y0 + 4)}" x2="${n(xs[j])}" y2="${n(y0 + CAB + FILA * fs.length)}" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>`;
     fs.forEach((f, i) => {

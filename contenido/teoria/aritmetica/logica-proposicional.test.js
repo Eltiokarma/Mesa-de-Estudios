@@ -242,7 +242,8 @@ test('«En el mundo»: las cuentas del braille y de Fermat', () => {
 
 // ---------- Auditoría del 10 dic (rutinas/auditoria/aritmetica.logica-proposicional.md) ----------
 const casos = (i, mom, n = 200) => Array.from({ length: n }, (_, s) => i[mom].generar(s));
-const lineasDe = d => (d || []).map(txt);
+const sinNB = t => String(t).replace(/\u00a0/g, ' ');
+const lineasDe = d => (d || []).map(x => sinNB(txt(x)));
 
 test('auditoría: ningún Dato escribe la negación de la propiedad («la negación de “x > 7” es “x ≤ 7”»)', () => {
   const malo = /La negación de «[^»]*[<>≤≥][^»]*» es «/;
@@ -254,7 +255,7 @@ test('auditoría: ningún Dato escribe la negación de la propiedad («la negaci
 
 test('auditoría: los Datos de un ejemplo no traen «lo que se pregunta ≡ la respuesta»', () => {
   for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
-    const pide = txt(e.enunciado), resp = txt(e.respuesta);
+    const pide = sinNB(txt(e.enunciado)), resp = sinNB(txt(e.respuesta));
     for (const l of lineasDe(e.datos)) for (const tramo of l.replace(/^[^:]*:\s*/, '').split('·')) {
       const [iz, de] = tramo.split('≡').map(x => (x || '').trim());
       if (iz && de) assert.ok(!(pide.includes(iz) && resp.includes(de)), `${i.id} ejemplo ${k + 1}: los Datos dicen ${iz} ≡ ${de}`);
