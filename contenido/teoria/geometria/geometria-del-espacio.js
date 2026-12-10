@@ -109,6 +109,7 @@
   const D_EQUI = 'En un triángulo equilátero, cada ángulo mide 60°.';
   const D_TRI1 = 'En un triedro, cada cara es menor que la suma de las otras dos.';
   const D_TRI2 = 'En un triedro, las tres caras suman menos de 360°.';
+  const D_ALTH = 'En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa.';
   const D_CIRC = 'El punto a igual distancia de los tres vértices de un triángulo rectángulo es el punto medio de su hipotenusa.';
   const dato30 = th => (th === 45 ? D_45 : th === 37 || th === 53 ? D_37 : D_30);
   // Los catetos de un triángulo notable de hipotenusa L: [frente al ángulo th, junto al ángulo th], como [k, raíz].
@@ -521,7 +522,7 @@
     hecho: 'El nivel de burbuja se apoya dos veces',
     parrafos: [
       'Para saber si una mesa, una losa o una lavadora quedó horizontal se usa un nivel de burbuja: una regla con un tubito de líquido y una burbuja de aire. Cuando la regla está horizontal, la burbuja se queda quieta en el centro del tubito.',
-      'El nivel revisa una sola recta de la superficie, y una recta horizontal no basta para que toda la superficie lo sea. Por eso se apoya dos veces, en dos direcciones que se cruzan: a lo ancho y a lo largo. Si la burbuja queda centrada las dos veces, la vertical es perpendicular a toda la superficie.',
+      'El nivel revisa una sola recta de la superficie, y una recta horizontal no basta para que toda la superficie lo sea. Por eso se apoya dos veces, en dos direcciones que se cortan: a lo ancho y a lo largo. Si la burbuja queda centrada las dos veces, la vertical es perpendicular a toda la superficie.',
     ],
     pregunta: {
       texto: 'Un albañil apoya el nivel sobre una losa en una sola dirección y la burbuja queda centrada. ¿Qué puede asegurar?',
@@ -532,7 +533,7 @@
         { id: 'inclinada', texto: 'Que la losa está inclinada hacia un costado', error: 'GE-ESP1',
           siFuera: 'Una burbuja centrada no avisa de ninguna inclinación: dice que esa recta está horizontal. De la otra dirección todavía no se sabe nada, ni a favor ni en contra.' },
       ],
-      porque: 'Una recta es perpendicular a un plano cuando lo es a dos rectas del plano que se cortan. Con el nivel centrado en dos direcciones cruzadas, la vertical cumple eso con la losa.',
+      porque: 'Una recta es perpendicular a un plano cuando lo es a dos rectas del plano que se cortan. Con el nivel centrado en dos direcciones que se cortan, la vertical cumple eso con la losa.',
     },
     fuente: 'Uso del nivel de burbuja: los manuales de instalación de lavadoras piden nivelar de lado a lado y de adelante hacia atrás.',
   };
@@ -791,9 +792,10 @@
         p('21 cm suma las proyecciones; 11 cm las resta; √569 cm usa las oblicuas; 7 cm resta las oblicuas.')],
       respuesta: ['Hay ', dF('√281 cm'), ', unos 16,76 cm'] },
     { nivel: 3, titulo: 'El ángulo de la diagonal',
-      enunciado: 'Una caja tiene base rectangular de 3 cm por 4 cm y 5 cm de altura. ¿Qué ángulo forma una diagonal de la caja con la base?',
+      enunciado: 'Una caja tiene base rectangular de 3 cm por 4 cm y 5 cm de altura. ¿Qué ángulo forma una diagonal de la caja con la base? El dibujo no está a escala.',
       alternativas: ['30°', '37°', '53°', '60°', '45°'],
       datos: [D_ANG, D_PIT, D_45],
+      figura: fig(caja({ dim: [0.8, 0.75, 1.15], segs: [['A', 'G', { color: 'o' }]], alt: 'Una caja ABCD-EFGH de base rectangular, más baja de lo que es (no a escala), con su diagonal AG resaltada.' })),
       solucion: [p('La proyección de la diagonal de la caja es la diagonal de la base:', [rq('3² + 4²'), ' = 5 cm']),
         p('Proyección y altura miden 5 cm las dos: el triángulo rectángulo tiene catetos iguales, y sus ángulos agudos miden ', [dF('45°')]),
         p('37° y 53° salen de mirar solo la base de 3 por 4; 30° y 60° no corresponden a dos catetos iguales.')],
@@ -963,10 +965,27 @@
 
   // ---------- Idea 3: teorema de las tres perpendiculares ----------
   // Cambia: el punto X del borde · Permanece: el foco P a 4 m y su pie A a 3 m del borde · Progresa: el largo PX ·
-  // Se reserva: el caso 12 y 5 (Predice) · Debe verse: PX es mínimo justo donde AX cruza el borde a 90°.
+  // Se reserva: el caso 12 y 5 (Predice) · Debe verse: PX es mínimo justo donde AX corta el borde a 90°.
   const H3 = 4, D3 = 3;
   const largoPX = t => Math.hypot(H3, D3, t), angPX = t => U.grados(Math.acos(Math.abs(t) / largoPX(t)));
   const focoJ = t => tres(H3, D3, { t, B: false, alt: `Un foco P a 4 m de altura, con su pie A a 3 m del borde ℓ de la pista; X es un punto del borde y PX mide ${f(largoPX(t))} m.` });
+  // Ejemplo 14: dos rectas del plano que forman 60° en O y el punto P sobre esa abertura, con su pie A. OA lleva «?».
+  function dosRectas60() {
+    const e = 0.2, O = [-2.6, 0, 0], u1 = [Math.cos(U.rad(30)), 0, Math.sin(U.rad(30))], u2 = [Math.cos(U.rad(30)), 0, -Math.sin(U.rad(30))];
+    const A = sum(O, [12 * e, 0, 0]), P = sum(A, [0, 8 * e, 0]), B1 = sum(O, por(u1, 6 * Math.sqrt(3) * e)), B2 = sum(O, por(u2, 6 * Math.sqrt(3) * e));
+    const ar = arco3(O, u1, u2, 0.8);
+    return acomodar({
+      alt: 'Dos rectas del plano se cortan en O y forman 60°. P está sobre esa abertura, a 8 cm del plano, y a 10 cm de cada recta; A es su pie. OA lleva «?».',
+      alto: 230, tresD: TD, vista: { x: [-3.4, 3.4], y: [-2.0, 2.6] },
+      puntos: [pt('O', O, { rotulo: 'O', lado: 180 }), pt('A', A, { rotulo: 'A', lado: -40 }), pt('P', P, { rotulo: 'P', lado: 90 }),
+        pt('r1', sum(O, por(u1, 5.6)), { sinPunto: true }), pt('r2', sum(O, por(u2, 5.6)), { sinPunto: true }), pt('B1', B1, { sinPunto: true }), pt('B2', B2, { sinPunto: true })],
+      regiones: [plano(3.4, -2.2, 2.2), escuadra(A, [0, 1, 0], [-1, 0, 0], 0.26)],
+      segmentos: [{ de: 'O', a: 'r1', grosor: 'contorno' }, { de: 'O', a: 'r2', grosor: 'contorno' }, { de: 'P', a: 'A', color: 'i', grosor: 'variable', texto: '8 cm', lado: 1 },
+        { de: 'P', a: 'B1', color: 'o', grosor: 'variable', texto: '10 cm' }, { de: 'P', a: 'B2', color: 'o', grosor: 'variable', discontinua: true },
+        { de: 'O', a: 'A', grosor: 'contorno', discontinua: true, texto: '?', lado: -1 }],
+      curvas: [{ puntos: ar.puntos, color: 'h' }], rotulos: [palabra(ar.rotulo, '60°', { color: 'h' })],
+    });
+  }
   const tresEj = (PA, AB, PB, alt) => fig(tres(4, 5, { PA, AB, PB, alt }));
   // Ejemplos de la idea 3. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): 4-3-5, 12-5-13, 15-8-17, 24-7-25, 12-9-15, 12-16-20,
   // 6-8-10; el triángulo rectángulo 6-8-10 (altura 4,8), el equilátero de lado 6 (altura 3√3) y el rombo de diagonales 12 y 16.
@@ -984,7 +1003,7 @@
     { nivel: 1, titulo: '¿Cuál es la tercera perpendicular?',
       enunciado: 'PA es perpendicular a un plano. En el plano, AB es perpendicular a la recta ℓ, con B en ℓ. ¿Qué otro segmento es perpendicular a ℓ?',
       datos: [D_3P],
-      solucion: [p('Hay dos perpendiculares dadas: PA al plano y AB a la recta ℓ. El teorema asegura la tercera: el segmento que une P con B también cruza a ℓ en ángulo recto.')],
+      solucion: [p('Hay dos perpendiculares dadas: PA al plano y AB a la recta ℓ. El teorema asegura la tercera: el segmento que une P con B también corta a ℓ en ángulo recto.')],
       respuesta: [dF('PB'), ' es perpendicular a ℓ'] },
     { nivel: 1, titulo: 'Del pie a la recta',
       enunciado: 'Un punto P está a 24 cm de un plano y a 25 cm de una recta ℓ de ese plano. ¿A qué distancia de ℓ está el pie de la perpendicular desde P?',
@@ -1052,8 +1071,9 @@
         p('3√3 cm es solo la altura; 3√5 cm usa el lado en vez de la altura; 9 cm suma PA y el lado, 3 cm y 6 cm; 3√2 cm resta los cuadrados.')],
       respuesta: ['PM = ', dF('6 cm')] },
     { nivel: 3, titulo: 'Distancias iguales a dos rectas',
-      enunciado: 'Dos rectas de un plano se cortan en O y forman 60°. Un punto P, sobre la abertura de 60°, está a 10 cm de cada recta y a 8 cm del plano. ¿Cuánto mide OA, si A es el pie de P?',
+      enunciado: 'Dos rectas de un plano se cortan en O y forman 60°. P, sobre esa abertura, está a 10 cm de cada recta y a 8 cm del plano. Si A es el pie de P, ¿cuánto mide OA?',
       alternativas: ['12 cm', '6 cm', '6√3 cm', '4√3 cm', '3 cm'],
+      figura: fig(dosRectas60()),
       datos: [D_3P, D_DREC, D_PIT, D_30],
       solucion: [p('Por las tres perpendiculares, desde el pie A la distancia a cada recta forma con PA un triángulo rectángulo de hipotenusa 10 cm. Las dos dan lo mismo:', [rq('10² − 8²'), ' = 6 cm']),
         p('A está a 6 cm de las dos rectas y dentro de la abertura de 60°: está en su bisectriz, que la parte en dos ángulos de 30°. En ese triángulo de 30° y 60°, los 6 cm están frente a 30°:', ['OA = 2 · 6 = ', dF('12 cm')]),
@@ -1073,12 +1093,12 @@
     hecho: 'El agua de un techo baja derecho a la canaleta',
     parrafos: [
       'En un techo de calamina inclinado, la lluvia no baja en diagonal: cada gota corre por la línea de mayor pendiente y llega a la canaleta del borde formando un ángulo recto con ella. Por eso las ondas de la calamina se colocan en esa misma dirección.',
-      'Es el teorema de las tres perpendiculares, con la canaleta en el papel de recta horizontal del techo. Si desde la gota se baja una perpendicular al piso, y desde ese pie otra perpendicular a la línea de la canaleta, el camino de la gota es la tercera: el más corto y el más empinado.',
+      'Es el teorema de las tres perpendiculares, con la canaleta en el papel de recta horizontal del techo. Si desde la gota se baja una perpendicular al plano horizontal que pasa por la canaleta, y desde ese pie otra perpendicular a la canaleta, el camino de la gota es la tercera: el más corto y el más empinado.',
     ],
     pregunta: {
       texto: 'En la ladera plana de un cerro, un sendero va horizontal. ¿Por dónde baja el agua de lluvia que cae más arriba hasta llegar al sendero?',
       opciones: [
-        { id: 'c', texto: 'En línea recta, hasta cruzar el sendero en ángulo recto', correcta: true },
+        { id: 'c', texto: 'En línea recta, hasta llegar al sendero en ángulo recto', correcta: true },
         { id: 'diag', texto: 'En diagonal, hacia un extremo del sendero', error: 'GE-ESP10', siFuera: 'Es cierto que el agua busca lo más bajo. Pero todo el sendero está a la misma altura: ningún extremo está más abajo, y la diagonal es más larga y menos empinada.' },
         { id: 'paralela', texto: 'Paralela al sendero', error: 'GE-ESP5', siFuera: 'Una recta de la ladera paralela al sendero también es horizontal. Por ella el agua no bajaría nada.' },
       ],
@@ -1145,8 +1165,8 @@
       datos: [D_3P, D_DREC, D_PIT, 'En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa.'],
       opciones: ops(num(x, 'cm'), [
         dis('alt', num(alt, 'cm'), 'GE-ESP5', `${f(alt)} cm es la altura del triángulo, la distancia de A a BC. Falta subir hasta P con Pitágoras.`),
-        dis('cat', aprox(Math.hypot(h, b), 'cm'), 'GE-ESP10', `Eso es PB, que une P con el vértice B. PB no cruza a BC en ángulo recto: la distancia va al pie de la altura trazada desde A.`),
-        dis('cat2', aprox(Math.hypot(h, c), 'cm'), 'GE-ESP10', `Eso es PC, que une P con el vértice C. PC no cruza a BC en ángulo recto: la distancia va al pie de la altura trazada desde A.`),
+        dis('cat', aprox(Math.hypot(h, b), 'cm'), 'GE-ESP10', `Eso es PB, que une P con el vértice B. PB no corta a BC en ángulo recto: la distancia va al pie de la altura trazada desde A.`),
+        dis('cat2', aprox(Math.hypot(h, c), 'cm'), 'GE-ESP10', `Eso es PC, que une P con el vértice C. PC no corta a BC en ángulo recto: la distancia va al pie de la altura trazada desde A.`),
         dis('suma', num(h + alt, 'cm'), 'GE-ESP6', `Hallar la altura de ${f(alt)} cm está bien, pero con PA forma un ángulo recto: se suman los cuadrados.`),
       ]),
       solucion: { texto: `Desde A, la perpendicular a BC es la altura AH del triángulo, y con PA forma un triángulo rectángulo:`, ecuacion: junto([`AH = ${b} · ${c} ÷ ${hip} = ${f(alt)} cm`, FL, rq(`${f(h)}² + ${f(alt)}²`), ' = ', dF(`${f(x)} cm`)]) } };
@@ -1171,7 +1191,7 @@
     juega: {
       consigna: 'El foco P está a 4 m de altura y su pie A, a 3 m del borde ℓ. X recorre el borde.',
       mision: { texto: 'Lleva X al punto del borde más cercano al foco.', logrado: v => v.t === 0,
-        bien: 'Listo: ahí PX mide 5 m y cruza el borde a 90°, igual que AX.' },
+        bien: 'Listo: ahí PX mide 5 m y corta el borde a 90°, igual que AX.' },
       voz: 'Mueve X por el borde y mira cuánto mide PX.',
       leyenda: [
         { s: 'P', t: 'el foco' }, { s: 'A', t: 'el pie del poste' }, { s: 'ℓ', t: 'el borde de la pista' }, { s: { v: 'c-o', t: 'X' }, t: 'un punto del borde' },
@@ -1186,7 +1206,7 @@
     },
     predice: {
       pregunta: PRED3,
-      datos: ['El poste es perpendicular al piso.', D_PIT],
+      datos: ['El poste es perpendicular al piso.', '12² = 144 y 5² = 25.'],
       voz: 'Otro poste, más alto. Piensa en el punto más cercano.',
       opciones: [
         { id: 'c', texto: '13 m', correcta: true },
@@ -1196,7 +1216,7 @@
       ],
       dibujo: fig(tres(4, 3, { PA: '12 m', AB: '5 m', PB: '?', escP: false, alt: 'Un foco P sobre un poste de 12 m; su pie A está a 5 m del borde ℓ. La distancia del foco al borde lleva «?».' })),
       revelar: fig(tres(4, 3, { PA: '12 m', AB: '5 m', PB: '13 m', alt: 'El segmento PB mide 13 m y es perpendicular al borde ℓ.' })),
-      coincide: 'Coincide: el foco está a 13 m del borde, por el segmento que lo cruza a 90°.',
+      coincide: 'Coincide: el foco está a 13 m del borde, por el segmento que lo corta a 90°.',
       noCoincide: 'Revisemos: el punto más cercano del borde es el que está frente al pie. Con la altura de 12 m y los 5 m del piso, la hipotenusa mide 13 m.',
     },
     mira: {
@@ -1206,13 +1226,13 @@
         { estado: { corte: 0 }, texto: 'Primera perpendicular: el poste PA forma 90° con el piso.', ecuacion: junto([dI('PA'), ' ⊥ piso']) },
         { estado: { corte: 1 }, texto: 'Segunda: desde el pie A, el tramo AB llega al borde ℓ en ángulo recto. Es la distancia del pie al borde, 5 m.', ecuacion: junto(['AB ⊥ ℓ']) },
         { estado: { corte: 2 }, texto: 'Como en el juego, el punto del borde más cercano al foco es ese mismo B. PA forma 90° con AB, y el triángulo PAB da el largo de PB.', ecuacion: junto([dO('PB'), ' = ', rq('12² + 5²'), ' = 13 m']) },
-        { estado: { corte: 3 }, texto: 'Tercera perpendicular: PB también cruza el borde a 90°. Por eso PB es la distancia del foco al borde.', ecuacion: junto([dO('PB'), ' ⊥ ℓ']) },
+        { estado: { corte: 3 }, texto: 'Tercera perpendicular: PB también corta el borde a 90°. Por eso PB es la distancia del foco al borde.', ecuacion: junto([dO('PB'), ' ⊥ ℓ']) },
       ],
     },
     regla: {
       texto: 'Si desde un punto P baja la perpendicular PA a un plano, y desde su pie A se traza AB perpendicular a una recta ℓ del plano, con B en ℓ, entonces PB también es perpendicular a ℓ. Por eso PB es la distancia de P a ℓ, y se calcula en el triángulo PAB, rectángulo en A.',
       ecuacion: [junto([dI('PA'), ' ⊥ plano', Y, 'AB ⊥ ℓ']), RL, junto(['→ ', dO('PB'), ' ⊥ ℓ']), RL, junto([dO('PB'), '² = ', dI('PA'), '² + AB²'])],
-      condicion: 'PA es perpendicular al plano y AB a la recta, con B en ella; si AB llega a la recta inclinado, PB tampoco la cruza a 90° y no es la distancia.',
+      condicion: 'PA es perpendicular al plano y AB a la recta, con B en ella; si AB llega a la recta inclinado, PB tampoco la corta a 90° y no es la distancia.',
       voz: 'Perpendicular al plano, perpendicular a la recta: PB también.',
       dibujo: fig(tres(4, 3, { alt: 'PA perpendicular al plano, AB perpendicular a la recta ℓ y PB perpendicular a ℓ.' })),
     },
@@ -1319,7 +1339,8 @@
       enunciado: 'Una cartulina rectangular ABCD, con AB = 12 cm y BC = 10 cm, se dobla por la recta que une los puntos medios de AB y CD hasta formar un diedro de 90°. ¿Cuánto mide ahora el segmento AB?',
       alternativas: ['12 cm', '6 cm', '6√2 cm', '6√3 cm', '2√61 cm'],
       datos: [D_DIE, D_PIT, D_45],
-      solucion: [p('El doblez deja a cada lado media cartulina. Los tramos MA y MB, de 6 cm cada uno, son perpendiculares al doblez: forman el ángulo plano, de 90°.'),
+      figura: dieEj(90, { H: false, r: 2.6, lO: 'M', lP: 'A', OP: '6 cm', OQ: '6 cm', palabras: [[[2.85, 0, 0.6], 'B']], alt: 'La cartulina doblada a 90°: M es el punto medio de AB, sobre el doblez; MA está en una cara y MB en la otra, de 6 cm cada uno.' }),
+      solucion: [p('Sea M el punto medio de AB, que queda sobre el doblez. El doblez deja a cada lado media cartulina. Los tramos MA y MB, de 6 cm cada uno, son perpendiculares al doblez: forman el ángulo plano, de 90°.'),
         p('A, M y B forman un triángulo rectángulo de catetos iguales:', ['AB = ', dF('6√2 cm')]),
         p('12 cm es AB antes de doblar; 6 cm es un solo tramo; 6√3 cm sería con un diedro de 120°; 2√61 cm es la diagonal AC de la cartulina sin doblar.')],
       respuesta: ['AB = ', dF('6√2 cm')] },
@@ -1334,7 +1355,7 @@
   ];
   // La laptop de la predicción, a 30°, se ve chata: una vista más cerrada la agranda y deja sitio a los rótulos.
   const V30 = { x: [-1.4, 3.6], y: [-1.5, 2.2] };
-  const PRED4 = 'Una laptop está abierta 30°: ese es el diedro entre su pantalla y su teclado. El borde alto de la pantalla está a 24 cm de la bisagra. ¿A qué altura queda ese borde sobre el teclado? El dibujo no está a escala.';
+  const PRED4 = 'Una laptop está abierta 30°: el diedro entre pantalla y teclado. El borde alto de la pantalla está a 24 cm de la bisagra. ¿A qué altura queda sobre el teclado? El dibujo no está a escala.';
   const MUNDO4 = {
     hecho: 'Los paneles solares se inclinan según la latitud',
     parrafos: [
@@ -1414,7 +1435,7 @@
     pregunta: '¿Cómo se mide la abertura de una laptop?',
     temas: ['Ángulo diedro'],
     pieza: GF,
-    aprendizaje: 'Un diedro se mide con dos rayos perpendiculares a la arista, uno en cada cara; con trazos inclinados sale otro ángulo, que no es el diedro.',
+    aprendizaje: 'Un diedro se mide con dos rayos perpendiculares a la arista, uno en cada cara; con trazos inclinados sale otro ángulo.',
     actividad: 'Abrir una laptop y girar dos trazos, uno en el teclado y otro en la pantalla.',
     lee: {
       tarjetas: [
@@ -1430,7 +1451,7 @@
       mision: { texto: 'Gira los trazos hasta que marquen la abertura completa de la laptop.', logrado: v => v.s === 0,
         bien: 'Listo: perpendiculares a la bisagra, los trazos marcan toda la abertura.' },
       voz: 'Gira los trazos y compara con la abertura.',
-      leyenda: [{ s: 'O', t: 'un punto de la bisagra' }, { s: { v: 'c-o', t: 'trazo naranja' }, t: 'el que va por la pantalla' }, { s: 'trazo negro', t: 'el que va por el teclado' }, { s: 'inclinación', t: 'cuánto se apartan los dos trazos de la perpendicular a la bisagra (0°: perpendiculares)' }],
+      leyenda: [{ s: 'O', t: 'un punto de la bisagra' }, { s: { v: 'c-o', t: 'trazo naranja' }, t: 'el que va por la pantalla' }, { s: 'trazo negro', t: 'el que va por el teclado' }],
       controles: [{ id: 'al', etiqueta: 'abertura de la laptop', min: 60, max: 120, paso: 30, inicio: 90, unidad: '°', decimales: 0, color: 'c-h' },
         { id: 's', etiqueta: 'inclinación de los trazos', min: 0, max: 60, paso: 15, inicio: 45, unidad: '°', decimales: 0 }],
       dibujo: v => ({ datos: laptop(v.al, v.s), estado: {} }),
@@ -1465,7 +1486,7 @@
     regla: {
       texto: 'Un diedro son dos caras planas que comparten una recta, su arista. Se mide con su ángulo plano: desde un punto O de la arista, un rayo en cada cara, los dos perpendiculares a ella. Si OP es uno de esos rayos y H es el pie de P en la otra cara, el triángulo OHP es rectángulo en H.',
       ecuacion: [junto([dH('α'), ' = ángulo entre ', dO('OP'), ' y OH']), RL, junto([dO('OP'), '² = OH² + ', dI('PH'), '²'])],
-      condicion: 'los dos rayos son perpendiculares a la arista; con trazos inclinados sale otro ángulo: menor que el diedro si los dos se inclinan hacia el mismo lado, como en el juego. Si el diedro pasa de 90°, H cae en la prolongación de la otra cara.',
+      condicion: 'los dos rayos son perpendiculares a la arista; con trazos inclinados sale otro ángulo, menor si los dos se inclinan hacia el mismo lado, como en el juego. Si el diedro pasa de 90°, H cae en la prolongación de la otra cara.',
       voz: 'Dos rayos perpendiculares a la arista.',
       dibujo: fig(diedro(50, { ang: 'α', alt: 'Un diedro de medida α: OP y OH son perpendiculares a la arista, y PH es perpendicular a la otra cara.', OH: '' })),
     },
@@ -1503,7 +1524,7 @@
     { nivel: 1, titulo: 'Distancia entre dos aristas',
       enunciado: 'En un cubo ABCD-EFGH de 5 cm de arista, ¿qué distancia hay entre las rectas cruzadas AB y CG?',
       datos: [D_CRUZ_D],
-      figura: cuboEj({ segs: [['A', 'B', NAR], ['C', 'G', {}], ['B', 'C', TUR]], escs: [['B', 'A', 'C'], ['C', 'B', 'G']], alt: 'Un cubo con las aristas AB y CG, y la arista BC, que las une formando 90° con las dos.' }),
+      figura: cuboEj({ segs: [['A', 'B', NAR], ['C', 'G', {}]], alt: 'Un cubo con las aristas AB y CG resaltadas.' }),
       solucion: [p('La arista BC toca a AB en B y a CG en C, y es perpendicular a las dos: es la perpendicular común.', ['d = BC = ', dF('5 cm')])],
       respuesta: ['d = ', dF('5 cm')] },
     { nivel: 1, titulo: 'El puente y la pista',
@@ -1532,7 +1553,7 @@
     { nivel: 2, titulo: 'Diagonales de caras vecinas',
       enunciado: 'En un cubo ABCD-EFGH, ¿qué ángulo forman las rectas cruzadas AC y BG?',
       datos: [D_CRUZ_A, D_DIAG, D_EQUI],
-      figura: cuboEj({ segs: [['A', 'C', {}], ['B', 'G', NAR], ['A', 'H', Object.assign({ discontinua: true }, NAR)], ['H', 'C', { discontinua: true, grosor: 'contorno' }]], alt: 'Un cubo con la diagonal AC de la base, la diagonal BG de una cara lateral y, punteadas, AH (paralela a BG) y HC.' }),
+      figura: cuboEj({ segs: [['A', 'C', {}], ['B', 'G', NAR], ['A', 'H', { discontinua: true, grosor: 'contorno' }], ['H', 'C', { discontinua: true, grosor: 'contorno' }]], alt: 'Un cubo con la diagonal AC de la base, la diagonal BG de una cara lateral y, punteadas, AH (paralela a BG) y HC.' }),
       solucion: [p('AH es paralela a BG y corta a AC en A. El ángulo pedido es el que forman AC y AH.'),
         p('AC, AH y HC son diagonales de tres caras: miden lo mismo. El triángulo ACH es equilátero:', [dH('φ'), ' = ', dF('60°')])],
       respuesta: ['Forman ', dF('60°')] },
@@ -1573,6 +1594,7 @@
     { nivel: 3, titulo: 'Ángulo con una diagonal del cubo',
       enunciado: 'En un cubo ABCD-EFGH, ¿qué ángulo forman la diagonal AG del cubo y la diagonal BD de la base?',
       alternativas: ['60°', '45°', '90°', '30°', '≈ 55°'],
+      figura: cuboEj({ segs: [['A', 'G', NAR], ['B', 'D', {}]], alt: 'Un cubo ABCD-EFGH con la diagonal AG del cubo y la diagonal BD de la base resaltadas.' }),
       datos: [D_CRUZ_A, D_PERP, 'Las diagonales de un cuadrado forman 90°.'],
       solucion: [p('BD es perpendicular a AC, la otra diagonal de la base, y a la arista CG, que es perpendicular a toda la base.'),
         p('AC y CG se cortan en C: BD es perpendicular al plano que las contiene, y AG está en ese plano. BD forma con AG ', [dF('90°')]),
@@ -1616,9 +1638,11 @@
     { r: 'AD', s: 'BF', ang: 90, d: [1, 1], que: 'las aristas AD y BF' },
     { r: 'CG', s: 'BD', ang: 90, d: [0.5, 2], que: 'la arista CG y la diagonal BD de la base' },
   ];
+  // La arista que hace de perpendicular común (AC y FH no tienen una: va de centro a centro).
+  const UNE5 = { ABCG: 'BC', ADBF: 'AB' };
   const cuboDe = (q, o = {}) => fig(caja(Object.assign({ segs: [[q.r[0], q.r[1], NAR], [q.s[0], q.s[1], {}]], alt: `Un cubo ABCD-EFGH, con E encima de A, y resaltadas las rectas ${q.r} y ${q.s}.` }, o)));
   function resuelve5(s) {
-    const r = azar(s + 900), q = PARES5[[1, 5, 2][s % 3]], a = r.de([10, 14, 18, 22]), d = rz(a * q.d[0], q.d[1]);   // 4 y 6 son la predicción y un ejemplo; «Ahora tú» usa múltiplos de 4
+    const r = azar(s + 900), q = PARES5[[0, 4, 2][s % 3]], a = r.de([10, 14, 18, 22]), d = rz(a * q.d[0], q.d[1]);   // pares de caras opuestas: la Predice (AE y BD) no se repite; «Ahora tú» usa una caja
     return {
       enunciado: `En un cubo ABCD-EFGH de ${a} cm de arista, con E encima de A, ¿qué distancia hay entre ${q.que}?`,
       datos: [D_CRUZ_D, D_PERP, D_DIAG],
@@ -1627,24 +1651,28 @@
         { tipo: 'pide', texto: `Piden la distancia entre las rectas ${q.r} y ${q.s}: el largo del segmento que es perpendicular a las dos.` },
         { tipo: 'datos', texto: `El cubo tiene ${a} cm de arista. ${q.r} y ${q.s} no se cortan ni son paralelas: son rectas cruzadas.` },
         { tipo: 'regla', texto: 'La distancia entre dos rectas cruzadas es el largo de su perpendicular común: el único segmento que toca a las dos y forma 90° con cada una.', ecuacion: junto(['d = ', dI('MN'), ', con ', dI('MN'), ' ⊥ r', Y, dI('MN'), ' ⊥ s']) },
-        { tipo: 'cuentas', texto: q.d[1] === 2 ? `La arista ${q.r} es perpendicular a la base. Desde su pie, la perpendicular a ${q.s} es media diagonal de la base, y forma 90° con las dos rectas:` : `${q.r} y ${q.s} están en dos caras opuestas del cubo. El segmento que une los centros de esas caras es perpendicular a las dos y mide una arista:`,
+        { tipo: 'cuentas', texto: q.d[1] === 2 ? `La arista ${q.r} es perpendicular a la base. Desde su pie, la perpendicular a ${q.s} es media diagonal de la base, y forma 90° con las dos rectas:` : (UNE5[q.r + q.s] ? `${q.r} y ${q.s} están en dos caras opuestas del cubo. La arista ${UNE5[q.r + q.s]} toca a las dos rectas y es perpendicular a las dos caras, así que forma 90° con cada recta, y mide una arista:` : `${q.r} y ${q.s} están en dos caras opuestas del cubo. El segmento que une los centros de esas caras es perpendicular a las dos y mide una arista:`),
           ecuacion: junto(q.d[1] === 2 ? [`${a}√2 ÷ 2 = `, dF(`${d} cm`)] : ['d = ', dF(`${d} cm`)]) },
         { tipo: 'sentido', texto: q.d[1] === 2 ? `Sale ${d} cm, menos que la arista de ${a} cm: la arista que une las dos rectas toca a ambas, pero solo es perpendicular a una.` : `Sale ${d} cm, lo que separa a las dos caras: ningún segmento entre ellas puede ser más corto.` },
       ],
       respuesta: ['d = ', dF(`${d} cm`)],
     };
   }
+  // «Ahora tú» de la distancia: una caja de base rectangular (no el cubo de Predice ni el de «Así se resuelve»). La
+  // perpendicular común de AE y BD es la altura del triángulo rectángulo ABD sobre su hipotenusa (lector en frío, 10 dic).
   function casoDist5(r) {
-    const q = PARES5[r.de([1, 5])], a = 4 * r.ent(2, 6);   // múltiplos de 4 desde 8: «Así se resuelve» usa otros
-    return { pregunta: `En un cubo ABCD-EFGH de ${a} cm de arista, con E encima de A, ¿qué distancia hay entre ${q.que}?`,
-      datos: [D_CRUZ_D, D_PERP, D_DIAG], dibujo: cuboDe(q),
-      opciones: ops(med(a / 2, 2, 'cm'), [
-        dis('arista', num(a, 'cm'), 'GE-ESP10', `${a} cm es una arista que toca a las dos rectas, pero solo es perpendicular a ${q.r}: con ${q.s} forma 45°. La perpendicular común llega al centro de la base.`),
-        dis('diag', med(a, 2, 'cm'), 'GE-ESP10', `${rz(a, 2)} cm es la diagonal entera de la base. La perpendicular común llega solo hasta su punto medio.`),
-        dis('media', num(a / 2, 'cm'), 'GE-ESP10', `${a / 2} cm es media arista. La perpendicular común es media diagonal de la base, que mide más que medio lado.`),
-        dis('cubo', med(a / 2, 3, 'cm'), 'GE-ESP10', `${rz(a / 2, 3)} cm es media diagonal del cubo, que no toca a ninguna de las dos rectas.`),
+    const k = r.ent(2, 5), [p, q] = r.de([[3, 4], [4, 3]]), h = r.de([10, 12, 15]), ab = p * k, ad = q * k, bd = 5 * k, d = ab * ad / bd;
+    const esc = 1.25 / Math.max(ab, ad, h), dim = [ab * esc, h * esc, ad * esc];
+    return { pregunta: `Una caja ABCD-EFGH, con E encima de A, tiene AB = ${ab} cm, AD = ${ad} cm y AE = ${h} cm. ¿Qué distancia hay entre la arista AE y la diagonal BD de la base?`,
+      datos: [D_CRUZ_D, D_PERP, D_PIT, D_ALTH],
+      dibujo: fig(caja({ dim, segs: [['A', 'E', NAR], ['B', 'D', {}]], alt: `Una caja ABCD-EFGH de base rectangular, con la arista AE y la diagonal BD de la base resaltadas.` })),
+      opciones: ops(num(d, 'cm'), [
+        dis('media', num(bd / 2, 'cm'), 'GE-ESP10', `${f(bd / 2)} cm es media diagonal de la base. En un cuadrado, la perpendicular común llega al centro; en este rectángulo, las diagonales no forman 90° y no llega ahí.`),
+        dis('lado', num(Math.min(ab, ad), 'cm'), 'GE-ESP10', `${Math.min(ab, ad)} cm es un lado de la base: toca a las dos rectas y es perpendicular a AE, pero no a BD.`),
+        dis('diag', num(bd, 'cm'), 'GE-ESP10', `${bd} cm es la diagonal BD entera. La distancia es la altura del triángulo ABD trazada desde A.`),
+        dis('alto', num(h, 'cm'), 'GE-ESP5', `${h} cm es la arista AE, que es una de las dos rectas: no las une.`),
       ]),
-      solucion: { texto: `La perpendicular común va de ${q.r[0]} al centro de la base: media diagonal.`, ecuacion: junto([`${a}√2 ÷ 2 = `, dF(`${rz(a / 2, 2)} cm`)]) } };
+      solucion: { texto: 'AE es perpendicular a la base: la perpendicular común es la altura del triángulo ABD desde A.', ecuacion: junto([`BD = ${bd} cm`, FL, `${ab} · ${ad} ÷ ${bd} = `, dF(`${f(d)} cm`)]) } };
   }
   function casoAng5(r) {
     // Pares distintos de los ejemplos (AB y EG, AC y BG, AB y CG): la paralela corta a la otra recta en «en».
@@ -1707,7 +1735,7 @@
       opciones: [
         { id: 'c', texto: '2√2 cm ≈ 2,83 cm', correcta: true },
         { id: 'arista', texto: '4 cm', error: 'GE-ESP10', siFuera: 'La arista AB une las dos rectas y es perpendicular a AE. Pero con la diagonal BD forma 45°: no es perpendicular a las dos, y hay un segmento más corto.' },
-        { id: 'diag', texto: '4√2 cm ≈ 5,66 cm', error: 'GE-ESP10', siFuera: 'Mirar la otra diagonal de la base está bien: sale de A y cruza a BD a 90°. Pero llega a BD en su punto medio: sirve solo la mitad.' },
+        { id: 'diag', texto: '4√2 cm ≈ 5,66 cm', error: 'GE-ESP10', siFuera: 'Mirar la otra diagonal de la base está bien: sale de A y corta a BD a 90°. Pero llega a BD en su punto medio: sirve solo la mitad.' },
         { id: 'cero', texto: '0 cm: si se prolongan, se cortan', error: 'GE-ESP9', siFuera: 'En un plano, dos rectas que no son paralelas se cortan. En el espacio no: AE sube desde A, y BD se queda en la base sin pasar por A.' },
       ],
       dibujo: fig(caja({ segs: [['A', 'E', NAR], ['B', 'D', {}]], alt: 'Un cubo ABCD-EFGH con la arista AE y la diagonal BD de la base resaltadas.' })),

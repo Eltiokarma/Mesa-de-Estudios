@@ -139,8 +139,8 @@
     const [b, c, h, x] = rng.elegir(HIPS), z = Math.hypot(b, c), a = b * c / z;
     return { enunciado: [`ABC es un triángulo rectángulo en A con catetos de ${b} cm y ${c} cm. PA es perpendicular a su plano y mide ${f(h)} cm.`], pregunta: ['¿Qué distancia hay de P a la hipotenusa BC?'], datos: [D.tres, D.drec, D.pit, D.alt], valor: x, u: 'cm',
       errores: [er('GE-ESP5', a, `${f(a)} cm es la altura del triángulo, de A a BC. Falta subir hasta P.`),
-        er('GE-ESP10', r2(Math.hypot(h, b)), 'Eso es PB, que no cruza a BC en ángulo recto.'),
-        er('GE-ESP10', r2(Math.hypot(h, c)), 'Eso es PC, que no cruza a BC en ángulo recto.'),
+        er('GE-ESP10', r2(Math.hypot(h, b)), 'Eso es PB, que no corta a BC en ángulo recto.'),
+        er('GE-ESP10', r2(Math.hypot(h, c)), 'Eso es PC, que no corta a BC en ángulo recto.'),
         er('GE-ESP6', r2(h + a), `La altura de ${f(a)} cm y PA forman un ángulo recto: se suman los cuadrados.`)],
       solucion: [[`Desde A, la perpendicular a BC mide ${b} · ${c} ÷ ${z} = ${f(a)} cm.`], [`√(${f(h)}² + ${f(a)}²) = `, v('x', `${f(x)} cm`), '.']], _datos: { tipo: 'hip', idea: 'tres-perpendiculares', nivel: 3 } };
   }

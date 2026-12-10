@@ -174,11 +174,14 @@
     let s = '', y0, y1;
     if (objeto && f.bloque) {
       // Batería de bloque (10 dic, auditoría): una caja con su borne +, para que 12 V no parezcan dos pilas de linterna.
-      const c = T.color(f.color || 'o'), alto = 52, top = yF - alto / 2;
-      s += `<g data-prueba="bateria">${rect(XL - 12, top, 24, alto, { rx: 4, relleno: 'var(--card)', trazo: c })}${rect(XL - 12, top, 24, alto, { rx: 4, relleno: c, op: 0.2, g: 0 })}`
-        + rect(XL - 5, top - 4, 10, 4, { relleno: c, trazo: c, g: 1 }) + '</g>';
-      y0 = top - 4; y1 = top + alto;
-      marca(ctx, XL - 12, y0, XL + 12, y1, 'fuente');
+      // Ancha y baja, con dos bornes arriba y franjas: se ve como la batería de una moto, no como una pila alargada.
+      const c = T.color(f.color || 'o'), alto = 40, top = yF - alto / 2, w = 17;
+      s += `<g data-prueba="bateria">${rect(XL - w, top, 2 * w, alto, { rx: 3, relleno: 'var(--card)', trazo: c })}${rect(XL - w, top, 2 * w, alto, { rx: 3, relleno: c, op: 0.2, g: 0 })}`
+        + rect(XL - 3, top - 5, 6, 5, { relleno: c, trazo: c, g: 1 }) + rect(XL + w - 10, top - 4, 6, 4, { relleno: 'var(--card)', trazo: c, g: 1 })
+        + `<line x1="${n(XL - w + 5)}" y1="${n(top + 14)}" x2="${n(XL + w - 5)}" y2="${n(top + 14)}" stroke="${c}" stroke-width="1.4"/>`
+        + `<line x1="${n(XL - w + 5)}" y1="${n(top + 22)}" x2="${n(XL + w - 5)}" y2="${n(top + 22)}" stroke="${c}" stroke-width="1.4"/>` + '</g>';
+      y0 = top - 5; y1 = top + alto;
+      marca(ctx, XL - w, y0, XL + w, y1, 'fuente');
     } else if (objeto) {
       const k = Math.max(1, Math.min(4, f.n || 1)), hP = 24, alto = k * hP + (k - 1) * 2, top = yF - alto / 2, c = T.color(f.color || 'o');
       for (let j = 0; j < k; j++) {
@@ -196,7 +199,7 @@
       y0 = yF - 6; y1 = yF + 8;
       marca(ctx, XL - 14, y0, XL + 14, y1, 'fuente');
     }
-    s += txt(ctx, XL + (objeto ? 13 : 19), y0 + (objeto ? 8 : -5), '+', { tam: 13, peso: 700 });
+    s += f.bloque && objeto ? txt(ctx, XL - 20, y0 + 10, '+', { tam: 13, peso: 700, ancla: 'end' }) : txt(ctx, XL + (objeto ? 13 : 19), y0 + (objeto ? 8 : -5), '+', { tam: 13, peso: 700 });
     s += cable(XL, YT, XL, y0);
     if (f.r && !objeto) {
       s += cable(XL, y1, XL, yR - 18) + resistencia({ color: 'i' }, XL, yR, false, false).s + cable(XL, yR + 18, XL, YB);
@@ -204,7 +207,7 @@
       marca(ctx, XL - 16, yF - 22, XL + 16, yR + 24, 'pila real');
     } else s += cable(XL, y1, XL, YB);
     const bajoPilas = objeto && (f.invertidas || []).length;   // con una pila al revés, el rótulo va debajo de las pilas
-    if (f.rotulo) s += txt(ctx, XL + (f.r && !objeto ? 22 : bajoPilas ? 9 : 19), bajoPilas ? y1 + 16 : yF + (objeto && (f.n || 1) === 1 && !f.bloque ? 14 : 5), f.rotulo, { color: f.color || 'o' });
+    if (f.rotulo) s += txt(ctx, XL + (f.r && !objeto ? 22 : bajoPilas ? 9 : f.bloque && objeto ? 23 : 19), bajoPilas ? y1 + 16 : yF + (objeto && (f.n || 1) === 1 && !f.bloque ? 14 : 5), f.rotulo, { color: f.color || 'o' });
     if (f.r) s += txt(ctx, XL + (objeto ? 19 : 22), objeto ? yF + 22 : yR + 5, f.r, { color: 'i' });
     if (f.voltimetro !== undefined && f.voltimetro !== null) {
       const ya = objeto ? y0 - 12 : yF - 30, yb = objeto ? y1 + 12 : (f.r ? yR + 30 : yF + 30), ym = (ya + yb) / 2, xm = 24;

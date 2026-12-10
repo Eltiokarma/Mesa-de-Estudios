@@ -187,6 +187,8 @@ function rehacer(t) {
   // Idea 5: el cubo con coordenadas; los cables, como dos rectas horizontales a distinta altura.
   if ((m = re('En un cubo ABCD-EFGH de # cm de arista, con E encima de A, ¿qué distancia hay entre (.+)\\?').exec(t))) {
     const [r, s] = m[2].match(/\b[A-H]{2}\b/g); return dCubo(cajaDe(n(1)), r, s); }
+  if ((m = re('Una caja ABCD-EFGH, con E encima de A, tiene AB = # cm, AD = # cm y AE = # cm\\. ¿Qué distancia hay entre la arista AE y la diagonal BD de la base').exec(t))) {
+    const A = [0, 0, 0], B = [n(1), 0, 0], D = [0, n(2), 0], E = [0, 0, n(3)]; return entreRectas(A, E, B, D); }
   if ((m = re('En un cubo ABCD-EFGH de # cm de arista, con E encima de A, ¿qué ángulo forman las rectas cruzadas ([A-H]{2}) y ([A-H]{2})\\?').exec(t))) return aCubo(cajaDe(n(1)), m[2], m[3]);
   if ((m = re('Un cable recto y horizontal pasa a # m del piso\\. Otro, también horizontal, pasa a # m y lo cruza por debajo a #°').exec(t))) return entreRectas([0, 0, n(1)], [1, 0, n(1)], [0, 0, n(2)], [cos(n(3)), sen(n(3)), n(2)]);
   // Idea 6: triedros por fuerza bruta.
