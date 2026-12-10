@@ -181,7 +181,7 @@
       enunciado: `«${q.tx.nombre}». ${pregDe(I, q)}`,
       alternativas: alts.map(a => a.t),
       figura: fig(figTx(q.tx, 's', casoDe(I, q)), {}),
-      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${FAM[primera.m.f].trampa}`] }, ...descartes(alts.filter(a => a !== primera)).map(texto => ({ texto }))],
       respuesta: [buena(L), ': ', justo(I.si)],
     };
   }
@@ -225,6 +225,7 @@
     };
   }
   // Las piezas de una idea a partir de sus listas: 5 + 5 + 5 ejemplos, 4 hojas y 6 casos de «Ahora tú».
+  const GIRO = { 'caso-nuevo': 0, condicional: 1, 'mundos-posibles': 2, 'criterio-del-autor': 3 };
   function piezas(I, L1, L2, L3, letras2, letras3, base, RES, AHO) {
     if (L1.length !== 5 || L2.length !== 5 || L3.length !== 5 || RES.length !== 4 || AHO.length !== 6) falla(`${I.id}: listas incompletas`);
     const ejemplos = [
@@ -235,7 +236,8 @@
     const res = RES.map(([q, L], k) => ({ q, L, n: base + 6 + k }));
     return {
       ejemplos,
-      resuelve: { pieza: 'rv-soporte', generar(s) { return resuelveDe(I, res[s % res.length]); } },
+      // Cada idea abre en otra hoja (16, 17, 18, 19), para que la primera no sea siempre la 16 (lector en frío, 10 dic).
+      resuelve: { pieza: 'rv-soporte', generar(s) { return resuelveDe(I, res[(s + GIRO[I.id]) % res.length]); } },
       ahoraTu: { pieza: 'rv-soporte', voz: I.vozAhora, generar(s) { return ahoraDe(I, AHO[s % AHO.length], s); } },
     };
   }
@@ -276,7 +278,7 @@
     mision: { texto: 'Busca el caso al que sí se puede llevar lo que dice el folleto.', logrado: val => viaja(CASOS_1[val.k]),
       bien: 'La laguna de Lampa: su agua es poco profunda y tranquila, como pide el folleto.' },
     voz: 'No basta con que haya agua: mira qué agua pide el folleto.',
-    leyenda: [{ s: cubre('turquesa'), t: 'la condición que el caso cumple' }, { s: prop('naranja'), t: 'la condición que el caso no cumple' }, { s: justo('violeta'), t: 'el caso al que se puede llevar' }],
+    leyenda: [{ s: cubre('turquesa'), t: 'la condición que el caso cumple' }, { s: prop('naranja'), t: 'la condición que el caso no cumple' }, { s: justo('violeta'), t: 'el caso, cuando se puede llevar' }],
     controles: [{ id: 'k', etiqueta: 'Caso nuevo', opciones: [{ valor: 'laguna', texto: 'laguna baja' }, { valor: 'rio', texto: 'río' }, { valor: 'honda', texto: 'laguna honda' }], inicio: 'rio' }],
     dibujo: val => {
       const c = CASOS_1[val.k];
@@ -297,7 +299,7 @@
   const P1 = Q(CHUNO, 'Un pueblo donde las noches hielan; no se dice cómo es su sol.', 'Depende de cómo sea allí el sol del día.',
     'el pueblo cumple la primera condición, la helada; de la segunda, el sol fuerte, el caso no dice nada.', [
       ['falta', 'Sí se puede, porque allí las noches hielan.', 'que hiele es una de las dos condiciones; falta saber cómo es el sol.'],
-      ['no', 'No se puede, porque el folleto es de Mañazo.', 'el folleto no pone a Mañazo como condición: pide helada y sol fuerte.'],
+      ['no', 'Quizá no se pueda: el folleto es de Mañazo.', 'el folleto no pone a Mañazo como condición: pide helada y sol fuerte.'],
       ['abs', 'Sí: en toda la sierra se hace chuño.', 'el folleto pone dos condiciones, y no toda la sierra las cumple.'],
     ]);
 
@@ -519,16 +521,16 @@
     hecho: 'Papas peruanas en un «Marte» armado en Lima',
     parrafos: [
       'En 2016, el Centro Internacional de la Papa, que tiene su sede en Lima, trajo tierra de las Pampas de La Joya, en Arequipa: un desierto muy seco y salado. En febrero de 2017 sembró una papa en esa tierra, dentro de una caja cerrada que imitaba el aire y el frío de Marte.',
-      'La planta brotó y siguió creciendo dentro de la caja cerrada. El centro lo anunció en marzo de 2017 con cuidado: habló de indicios de que la papa podría crecer en Marte, no de una prueba. La caja cumplía varias condiciones de ese planeta, no todas.',
+      'La planta brotó y siguió creciendo dentro de la caja cerrada. El centro lo anunció en marzo de 2017 con cuidado: dijo que había indicios a favor de la papa en Marte, sin darlo por probado. La caja cumplía varias condiciones de ese planeta, no todas.',
     ],
     pregunta: {
       texto: 'Con ese experimento, ¿qué se puede decir de sembrar papas en Marte?',
       opciones: [
-        { id: 'c', texto: 'Que hay indicios de que podría hacerse', correcta: true },
+        { id: 'c', texto: 'Que es posible, aunque no está asegurado', correcta: true },
         { id: 'e1', texto: 'Que es seguro que crecerán allá', error: 'RVR2', siFuera: 'Bien que seguiste hacia dónde apunta el experimento, pero la caja imitaba varias condiciones de Marte, no todas: por eso el centro habló de indicios.' },
         { id: 'e2', texto: 'Que no dice nada, porque Lima no es Marte', error: 'RV36', siFuera: 'Es cierto que el experimento no se hizo en Marte, pero se armó para parecerse a él en lo que importa: la tierra seca y salada, el aire y el frío.' },
       ],
-      porque: 'El caso nuevo es Marte. El experimento cumplió varias de sus condiciones, no todas: permite decir «podría», no «seguro».',
+      porque: 'El caso nuevo es Marte. El experimento cumplió varias de sus condiciones, no todas: permite decir «es posible», no «seguro».',
     },
     fuente: 'Centro Internacional de la Papa (CIP), «Indicators show potatoes can grow on Mars», 8 de marzo de 2017.',
   };
@@ -685,14 +687,6 @@
     ]), 'E'],
   ];
   const AHORA_2 = [
-    Q(T('Lluvia en el recreo', ['mural', 'Mural del patio', 'el auxiliar', 'los alumnos'], [
-      'Si llueve en el recreo, los alumnos se quedan en el coliseo.', 'El recreo empieza a las diez y media.',
-    ]), 'Hoy llueve fuerte a la hora del recreo.', 'Hoy los alumnos pasan el recreo en el coliseo.',
-    'llueve en el recreo: la condición se cumple, y el mural dice qué pasa entonces.', [
-      ['nada', 'No se sabe dónde pasan el recreo.', 'llueve en el recreo: la condición se cumple.'],
-      ['ext', 'Hoy el recreo empieza a las diez.', 'el mural dice que empieza a las diez y media, con lluvia o sin ella.'],
-      ['choca', 'Hoy salen al patio como cualquier día.', 'con lluvia, el mural los manda al coliseo.'],
-    ]),
     Q(T('Combi a la feria', ['cartel', 'Paradero de Cabanillas', 'los choferes', 'los pasajeros'], [
       'Si la combi se llena, sale antes de las siete.', 'A las siete en punto sale con los que estén.',
     ]), 'A las seis y media, la combi tiene tres pasajeros.', 'Sale a las siete, si no se llena.',
@@ -732,6 +726,14 @@
       ['choca', 'Lucía paga ocho soles de envío.', 'ocho soles es para las compras que no pasan de cien.'],
       ['ext', 'A Lucía no le hacen ningún descuento.', 'el folleto no habla de descuentos.'],
       ['nada', 'No se sabe cuánto paga de envío.', 'ciento veinte pasa de cien: el envío es gratis.'],
+    ]),
+    Q(T('Lluvia en el recreo', ['mural', 'Mural del patio', 'el auxiliar', 'los alumnos'], [
+      'Si llueve en el recreo, los alumnos se quedan en el coliseo.', 'El recreo empieza a las diez y media.',
+    ]), 'Hoy llueve fuerte a la hora del recreo.', 'Hoy los alumnos pasan el recreo en el coliseo.',
+    'llueve en el recreo: la condición se cumple, y el mural dice qué pasa entonces.', [
+      ['nada', 'No se sabe dónde pasan el recreo.', 'llueve en el recreo: la condición se cumple.'],
+      ['ext', 'Hoy el recreo empieza a las diez.', 'el mural dice que empieza a las diez y media, con lluvia o sin ella.'],
+      ['choca', 'Hoy salen al patio como cualquier día.', 'con lluvia, el mural los manda al coliseo.'],
     ]),
   ];
 
@@ -784,8 +786,8 @@
     ]),
     Q(T('Paseo al mirador', ['mural', 'Mural del aula de 5.º B', 'la tutora', 'los alumnos'], [
       'El paseo al mirador sale solo si se inscriben veinte alumnos.', 'Además, hace falta el permiso de la dirección.',
-    ]), 'Ya se inscribieron veintidós alumnos.', 'Saldrá si también hay permiso de la dirección.',
-    'los inscritos son un requisito, y está cumplido; el mural pide otro más, el permiso.', [
+    ]), 'Ya se inscribieron veintidós alumnos.', 'Para salir, aún necesita el permiso de la dirección.',
+    'el requisito de los inscritos ya se cumplió; el mural pide otro más: el permiso de la dirección.', [
       ['basta', 'El paseo al mirador sale: ya se inscribieron veintidós.', 'los inscritos son un requisito; falta el permiso de la dirección.'],
       ['choca', 'El paseo se cancela por falta de inscritos.', 'hay veintidós inscritos, y se pedían veinte.'],
     ]),
@@ -838,7 +840,7 @@
     'el cartel da dos motivos para la sirena, y el caso no dice cuál es.', [
       ['inv', 'Hay un amago de incendio en algún puesto del mercado.', 'la sirena también suena por prueba: no señala una sola causa.'],
       ['cer', 'Seguro es la prueba de los lunes.', 'el caso no dice que hoy sea primer lunes.'],
-      ['ext', 'Quizá los bomberos lleguen en cinco minutos.', 'el cartel no habla de bomberos.'],
+      ['ext', 'Todos deben salir del mercado de inmediato.', 'el cartel no dice qué hacer cuando suena.'],
       ['abs', 'Siempre que suena la sirena, hay un amago.', 'los primeros lunes suena por prueba.'],
     ]),
     Q(T('Luz verde del horno', ['cartel', 'Panadería del barrio', 'el panadero', 'los ayudantes'], [
@@ -929,7 +931,7 @@
   const I3 = {
     id: 'mundos-posibles', etq: 'Cambio', etq1: 'Conclusión', preg: 'Con ese cambio, ¿qué se puede decir?',
     juzga: 'Con ese cambio, ¿vale esta conclusión? ¿Por qué?',
-    si: 'es lo que queda en pie con ese cambio', vozAhora: 'Otro texto y un cambio. ¿Qué dependía de eso?',
+    si: 'es lo que se puede decir con ese cambio', vozAhora: 'Otro texto y un cambio. ¿Qué dependía de eso?',
     pide: 'Piden imaginar un solo cambio en lo que cuenta el texto y decir qué pasa con lo demás.',
     reglaCorta: 'Se cambia una sola cosa. Lo que el cambio niega, cambia; lo que dependía solo de eso se queda sin apoyo (o vuelve a lo de antes, si el texto lo cuenta); lo que no depende, o tiene otra razón, sigue igual.',
     datos: ['Mundo posible: situación imaginada en la que cambia una cosa del texto.', 'Una oración depende de otra cuando el texto la explica con ella: «por eso», «gracias a», «desde que».'],
@@ -982,7 +984,7 @@
   const P3 = Q(DOMINGOS, 'El pasaje no subió.', 'Igual podrían haber llegado menos compradores a la feria.',
     'el cambio quita una de las dos razones; la lluvia de los domingos queda en el texto.', [
       ['neg', 'Habrían llegado los mismos compradores de antes.', 'el pasaje era una de dos razones; la lluvia sigue en el texto.'],
-      ['mas', 'Tampoco habría llovido los domingos.', 'el cambio toca el pasaje; la lluvia queda como está.'],
+      ['mas', 'Quizá tampoco habría llovido los domingos.', 'el cambio toca el pasaje; la lluvia queda como está.'],
       ['ext', 'No habría faltado ni un comprador.', 'el cuaderno no permite decir cuántos habrían llegado.'],
     ]);
 
@@ -1173,7 +1175,7 @@
       ['ext', 'Quizá habría pedido el préstamo en otro banco.', 'el cuaderno no dice qué habría hecho.'],
     ]),
     Q(T('El timbre malogrado', ['mural', 'Periódico mural del colegio', 'un alumno de 3.º', 'los alumnos'], [
-      'El timbre automático se malogró el lunes.', 'Por eso, esa semana el auxiliar tocó la campana a mano.', 'Los recreos duraron lo mismo que cualquier semana.',
+      'El timbre automático se malogró el lunes.', 'Por eso, esa semana el auxiliar tocó a mano la campana, que las otras semanas no se usa.', 'Los recreos duraron lo mismo que cualquier semana.',
     ]), 'El timbre no se malogró.', 'El auxiliar no habría tocado la campana.',
     'tocó la campana porque el timbre no servía; con timbre, esa razón no está.', [
       ['mas', 'Los recreos habrían durado más.', 'duraron lo mismo que cualquier semana: no dependían del timbre.'],
@@ -1250,9 +1252,9 @@
       ],
     },
     regla: {
-      texto: 'Un mundo posible cambia una sola cosa y deja lo demás igual. Luego se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de eso queda sin apoyo: vuelve lo de antes, si el texto lo cuenta; si no, no se afirma ni lo contrario. La que no depende, o tiene otra razón, sigue en pie.',
+      texto: 'Un mundo posible cambia una sola cosa y deja lo demás igual. Luego se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de eso pierde su apoyo: si el texto cuenta cómo era antes, vuelve eso; si no, ni se afirma ni se niega. La que no depende, o tiene otra razón, sigue en pie.',
       ecuacion: [prop('un cambio'), ' →\u00a0', 'cada oración', ' →\u00a0', justo('cambia, sin apoyo o sigue')],
-      voz: 'Sin su única razón, vuelve lo de antes, si el texto lo cuenta.',
+      voz: '¿El texto cuenta cómo era antes? Entonces vuelve eso.',
       condicion: 'cambia solo lo que la pregunta dice, y el texto muestra de qué depende cada oración con «por eso», «gracias a» o «desde que».',
       dibujo: fig(figTx(DOMINGOS, 's', casoDe(I3, P3)), { marcas: { s1: 'o', s2: 'i', s3: 'i', frase: 'f' }, fondo: true }),
     },
@@ -1266,11 +1268,11 @@
   // más lejos (prohibirlo todo), ni al revés, ni cambiada por otra del mismo tema, ni por la opinión de quien lee.
   const I4 = {
     id: 'criterio-del-autor', etq: 'Caso nuevo', etq1: 'Respuesta', preg: '¿Qué diría quien escribe, según su texto?',
-    juzga: '¿Quien escribe respondería así? ¿Por qué?',
+    juzga: '¿La persona que escribe respondería así? ¿Por qué?',
     si: 'sale de la razón que da quien escribe', vozAhora: 'Otro texto y otro caso. ¿Cuál es su razón, y hasta dónde llega?',
     pide: 'Piden lo que diría quien escribe sobre un caso del que su texto no habla.',
     reglaCorta: 'Primero se saca el principio de quien escribe: su razón, con sus límites. Después se lleva al caso nuevo sin agregarle ni quitarle fuerza.',
-    datos: ['Principio: la razón general con la que alguien decide qué apoya y qué rechaza.', 'Propuesta extrema: la que va más lejos de lo que el texto pide.'],
+    datos: ['Principio: la razón general con la que alguien decide qué apoya y qué rechaza.', 'Propuesta extrema: la que va más lejos de lo que el texto pide.', 'Repetir un «siempre» o un «nunca» que el texto mismo pone no es ir más lejos.'],
   };
 
   // El juego: la opinión de una alumna sobre los celulares y cuatro propuestas que se prueban contra ella.
@@ -1298,7 +1300,7 @@
       bien: 'La B: el celular se usa para algo que sirve y porque la profesora lo pide.' },
     voz: 'Ella no está a favor ni en contra del celular: pone una condición.',
     leyenda: [{ s: cubre('turquesa'), t: 'la oración que apoya la propuesta' }, { s: prop('naranja'), t: 'lo que choca o no pasa' }, { s: justo('violeta'), t: 'la propuesta que aprobaría' }],
-    controles: [{ id: 'k', etiqueta: 'Propuesta', opciones: ['A', 'B', 'C', 'D'].map(x => ({ valor: x, texto: x })), inicio: 'D' }],
+    controles: [{ id: 'k', etiqueta: 'Propuesta', opciones: [['A', 'A: prohibir'], ['B', 'B: un mapa'], ['C', 'C: cuando quiera'], ['D', 'D: enchufes']].map(([valor, texto]) => ({ valor, texto })), inicio: 'D' }],
     dibujo: val => {
       const [ids, c, cf] = EST_4[val.k];
       return { datos: figTx(CELU, 's', { etiqueta: `Propuesta ${val.k}`, t: PROP_4[val.k] }), estado: { marcas: Object.assign(Object.fromEntries(ids.map(i => [i, c])), { frase: cf }), fondo: true } };
@@ -1308,12 +1310,12 @@
   };
 
   // La predicción: llevar la razón a un curso que el texto no nombra. El juego probó propuestas sobre el mismo asunto.
-  const TAREAS = T('Las tareas', ['mural', 'Periódico mural del colegio', 'un profesor de Matemática', 'los padres'], [
+  const TAREAS = T('Las tareas', ['mural', 'Periódico mural del colegio', 'un profesor de Matemática', 'los alumnos'], [
     'Una tarea corta ayuda a repasar lo que se vio en clase.',
     'Cuando pasa de una hora, el alumno llega cansado al día siguiente.',
     'Por eso dejo tareas breves.',
   ]);
-  const P4 = Q(TAREAS, 'El colegio abre un curso de Robótica y le pregunta por las tareas.', 'Que en Robótica también se dejen tareas cortas.',
+  const P4 = Q(TAREAS, 'El colegio abre un curso de Robótica y le pregunta por las tareas.', 'Que en Robótica la tarea tome poco rato.',
     'su razón vale igual para el curso nuevo: la tarea corta ayuda a repasar, y la larga cansa.', [
       ['abs', 'Que en Robótica nunca se deje tarea.', 'el profesor defiende la tarea corta: no pide quitarla.'],
       ['choca', 'Que Robótica deje tareas largas, de varias horas.', 'para él, la tarea de más de una hora cansa.'],
@@ -1359,9 +1361,9 @@
     ]), 'D'],
   ];
   const AHORA_4 = [
-    Q(T('Luz prendida', ['mural', 'Mural del aula de 2.º A', 'la brigada de ahorro', 'los alumnos'], [
+    Q(T('Luz prendida', ['mural', 'Mural del aula de 5.º A', 'la brigada de ahorro', 'los alumnos'], [
       'Un foco prendido en un aula vacía gasta por gusto.', 'Con las ventanas abiertas, de día alcanza la luz del sol.', 'El último que sale apaga.',
-    ]), 'El ventilador de la sala de cómputo queda prendido cuando la sala está vacía.', 'Que el último en salir lo apague.',
+    ]), 'El ventilador de la sala de cómputo queda prendido cuando la sala está vacía.', 'Que alguien lo apague antes de irse.',
     'es la misma razón del foco: lo que queda prendido en una sala vacía gasta por gusto.', [
       ['abs', 'Que nunca se use el ventilador.', 'la brigada no pide dejar de usar: pide no gastar por gusto.'],
       ['tema', 'Que abran las ventanas de la sala.', 'las ventanas eran para la luz; aquí el gasto es el ventilador prendido.'],
@@ -1508,11 +1510,11 @@
     ]),
     Q(T('Plantas nativas', ['folleto', 'Folleto del vivero municipal', 'el encargado del vivero', 'los vecinos'], [
       'La queñua y el colle son de aquí: aguantan la helada y piden poca agua.', 'Los pinos se secan o les quitan el agua a las otras plantas.', 'Para el altiplano, recomiendo plantas nativas.',
-    ]), 'Un colegio de Juliaca quiere árboles para su patio.', 'Que plante queñuas o colles.',
+    ]), 'Un colegio de Juliaca, en el altiplano, quiere árboles para su patio.', 'Que plante queñuas o colles.',
     'Juliaca está en el altiplano, y para el altiplano él recomienda las plantas nativas.', [
       ['choca', 'Que plante una fila de pinos.', 'para él, los pinos se secan o quitan agua.'],
       ['abs', 'Que nunca plante nada en el patio.', 'él recomienda plantar: plantas nativas.'],
-      ['tema', 'Que ponga una pileta en el patio.', 'su folleto habla de qué árboles plantar.'],
+      ['tema', 'Que plante los árboles que crezcan más rápido.', 'él no elige por la rapidez, sino por aguantar la helada y pedir poca agua.'],
       ['ext', 'Que el vivero le regalará cien queñuas.', 'el folleto recomienda; no ofrece regalar.'],
     ]),
     Q(T('La propina', ['cuaderno', 'Cuaderno de Emprendimiento', 'Dayana, alumna de 5.º', 'su profesora'], [
@@ -1534,7 +1536,7 @@
     hecho: 'Una regla de 1993 y un correo que no nombra',
     parrafos: [
       'La Constitución del Perú, de 1993, dice que toda persona tiene derecho «al secreto y a la inviolabilidad de sus comunicaciones y documentos privados». Habla así, en general: no nombra el correo electrónico ni los chats.',
-      'En 2004, el Tribunal Constitucional tuvo que decidir si esa protección alcanzaba al correo electrónico de un trabajador. Dijo que sí: es una comunicación privada, y abrirla necesita la orden de un juez.',
+      'En 2004, el Tribunal Constitucional tuvo que decidir si esa protección alcanzaba al correo electrónico de un trabajador. Dijo que sí: el correo también queda protegido, y abrirlo necesita la orden de un juez.',
     ],
     pregunta: {
       texto: '¿Por qué se pudo llevar esa regla de 1993 al correo electrónico?',
@@ -1645,7 +1647,7 @@
       formas: ['principio', 'principios'], ver: ['extremo'] },
     { termino: 'extremo', def: 'Dicho de una propuesta: que va más lejos de lo que pide la razón de la que sale.',
       simple: 'Que se pasa de lo que hacía falta.',
-      ejemplos: ['Si el problema es el ruido de noche, prohibir toda música es extremo.', 'Una propuesta extrema suele traer «todo», «nunca» o «prohibir».', 'Lo extremo se parece a la razón del texto, pero la exagera.'],
+      ejemplos: ['Si el problema es el ruido de noche, prohibir toda música es extremo.', 'Una propuesta extrema suele traer un «todo», un «nunca» o un «prohibir» que el texto no pone.', 'Lo extremo se parece a la razón del texto, pero la exagera.'],
       formas: ['extremo', 'extrema', 'extremos', 'extremas'], ver: ['principio'] },
   ];
 

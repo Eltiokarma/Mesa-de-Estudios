@@ -66,7 +66,7 @@ const CLAVE = {
   "Si el taller está en uso, el f": "^El taller no está", // Foco del taller
   "Si llegan más de veinte pacien": "Hoy se", // Segundo consultorio
   "Si el agua está a menos de vei": "sabe", // Clase de natación
-  "El paseo al mirador sale solo ": "permiso", // Paseo al mirador
+  "El paseo al mirador sale solo ": "aún necesita", // Paseo al mirador
   "Si hay simulacro, el timbre su": "Puede", // Timbre del patio
   "Si hay viento fuerte, izamos l": "no es", // Bandera del muelle
   "Si hay tormenta eléctrica, la ": "sabe", // Corte de luz
@@ -110,7 +110,7 @@ const CLAVE = {
   "Desde mayo tenemos profesor nu": "misma", // ahora 3
   "En marzo pusieron un semáforo ": "niños no", // ahora 4
   "El paseo era el 15 de julio.": "para", // ahora 5
-  "Una tarea corta ayuda a repasa": "cortas", // Predice
+  "Una tarea corta ayuda a repasa": "poco rato", // Predice
   "Las gaseosas del quiosco tiene": "demasiada azúcar", // Quiosco saludable (nivel 1, Sí)
   "Los árboles dan sombra y bajan": "raíz pequeña", // Árboles en la avenida
   "Los perros necesitan correr, y": "basta la correa", // Perros en el parque
@@ -130,7 +130,7 @@ const CLAVE = {
   "Algunos profesores dicen que u": "tras", // hoja 17
   "Una caída sin casco puede ser ": "en ese", // hoja 18
   "En el trueque no hace falta pl": "entre", // hoja 19
-  "Un foco prendido en un aula va": "salir", // ahora 0
+  "Un foco prendido en un aula va": "antes de irse", // ahora 0
   "A la salida, los carritos de c": "ponga", // ahora 1
   "Mi primo dice que los cuentos ": "debería", // ahora 2
   "Fuera del sendero, las pisadas": "unos", // ahora 3
@@ -370,7 +370,7 @@ test('idea 1: el juego marca cada condición según el caso (laguna baja: las do
 // Auditoría (cierre delegado, 10 dic).
 test('auditoría: la regla de la idea 3 dice qué pasa con lo de antes, como las claves («seguiría sin señal», «tres al día»)', () => {
   const i3 = IDEAS[2];
-  assert.ok(/lo de antes/.test(i3.regla.texto), i3.regla.texto);
+  assert.ok(/cómo era antes/.test(i3.regla.texto), i3.regla.texto);
   assert.ok(!/tampoco se podría asegurar lo contrario/.test(i3.mira.pasos.map(p => p.texto).join(' ')));
 });
 test('auditoría: «En el mundo» dice lo que dicen sus fuentes (papa en la caja, texto de la Constitución)', () => {
