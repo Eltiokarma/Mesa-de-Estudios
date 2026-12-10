@@ -212,8 +212,7 @@ repaso). `identidades-trig` (escena de tres unidades) va a «Más mesas del tema
 
 - **Pruebas:** la propia de la unidad (18, con cinco nuevas del cierre), la práctica `trig-compuestos`, las de
   `identidades-trig` y `trig-angulos-verticales`, `nucleo/repaso-tipos.test.js`, las piezas `trig-ct` y `trig-pos`, y la
-  parte de trigonometría de `teoria.test.js`, `pruebas.test.js`, `avance.test.js` y `catalogo.test.js`, en verde. Las
-  fallas que quedan en las compartidas son de otras unidades en obra (química, geometría y razonamiento matemático).
+  compartidas `teoria.test.js`, `pruebas.test.js`, `avance.test.js` y `catalogo.test.js`: 473 pruebas en verde.
 - **Validador con `calidad: 2` simulada:** 0 problemas en 200 semillas. Regla del papel con la marca simulada: 0 fallas.
 - **Cuentas rehechas aparte:** 1 000 «Ahora tú» y 1 000 «Así se resuelve» (200 por idea), 300 problemas de la práctica
   (20 por tipo), los 75 ejemplos (los 25 de nivel 3 con cada distractor a mano), las 5 predicciones, los 5 «En el mundo»,

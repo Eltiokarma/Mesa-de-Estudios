@@ -162,3 +162,8 @@ Se anotan al final del trabajo, en el mensaje de entrega.
 4. **Juegos:** en la idea 3 la separación empieza en 1 (antes 0,5, con P y P″ encimadas). En la idea 4 la canica empieza a altura 2 (antes 1, con P, H, P′ y las dos manijas amontonados), y los
    tramos PH y HP′ llevan marcas de igual en vez de su número.
 
+5. **«Ahora tú» sin las fórmulas en Datos** (lector en frío: con la fórmula del eje o del plano en el recuadro, la
+   respuesta salía copiando). Quedan la definición del simétrico y las herramientas (punto medio, distancia); las
+   fórmulas siguen en La regla y en «Así se resuelve». Descarté dejar todas las fórmulas juntas: el alumno solo elige
+   la línea.
+6. **El banderín lleva palo y el chinche, cabeza** (ideas 2 y 3), sin pieza nueva y siempre como dibujo de prueba.

@@ -272,6 +272,7 @@
     ejemplo({ nivel: 1, titulo: 'Una tasa mensual',
       enunciado: 'Un amigo presta S/ 500 al 2 % mensual de interés simple. ¿Cuánto interés recibe en 4 meses?',
       datos: [D_SIMPLE],
+      figura: libreta({ titulo: 'Préstamo', lineas: [d_('Capital: S/ 500', 'dato'), d_('Tasa: 2 % mensual', 'factor'), 'Tiempo: 4 meses'], pie: [{ t: 'Interés', monto: '?' }] }),
       solucion: [{ texto: 'La tasa es mensual y el tiempo está en meses: ya van en la misma unidad.', ecuacion: [O('500'), ' × ', fr(I('2'), '100'), ' × 4 = ', F('40')] }],
       respuesta: [F('S/ 40')] }),
     ejemplo({ nivel: 1, titulo: 'Lo que gana cada año',
@@ -299,6 +300,7 @@
     ejemplo({ nivel: 2, titulo: 'Hallar la tasa',
       enunciado: 'Un capital de S/ 4000 ganó S/ 480 de interés simple en 2 años. ¿Cuál fue la tasa anual?',
       datos: [D_SIMPLE],
+      figura: libreta({ lineas: [d_('Capital: S/ 4000', 'dato'), 'Tasa: ? anual', 'Tiempo: 2 años'], pie: [{ t: 'Interés', monto: 'S/ 480' }] }),
       solucion: [{ texto: 'En el interés simple cada año gana lo mismo: la mitad de 480.', ecuacion: ['480 ÷ 2 = 240'] },
         { texto: 'La tasa anual es ese interés comparado con el capital, por 100.', ecuacion: ['240 ÷ ', O('4000'), ' × 100 = ', F('6')] }],
       respuesta: [F('6 % anual')] }),
@@ -349,8 +351,9 @@
       datos: [D_SIMPLE, D_MONTO, '1 año = 12 meses'],
       alternativas: ['8 años', '12 años y 6 meses', '25 años', '6 años y 3 meses', '12 años'], correcta: '12 años y 6 meses',
       errores: { A: 8, C: 200 / 8, D: 50 / 8, E: 12 },
+      figura: libreta({ lineas: [d_('Capital: C', 'dato'), d_('Tasa: 8 % anual', 'factor'), 'Tiempo: ?'], pie: [{ t: 'Monto', monto: 'el doble de C' }] }),
       solucion: [{ texto: 'Duplicarse es que el interés iguale al capital: ganar el 100 % de C, a 8 % por año.', ecuacion: ['100 ÷ ', I('8'), ' = 12,5'] },
-        { texto: 'La mitad de un año son 6 meses.', ecuacion: ['0,5 × 12 = 6'] }],
+        { texto: 'Son 12,5 años: 12 años enteros y medio año más. La mitad de un año son 6 meses.', ecuacion: ['0,5 × 12 = 6'] }],
       explica: ['**A** toma el número de la tasa como años; **C** busca ganar el 200 %, que es triplicar; **D** busca ganar solo el 50 %: 50 ÷ 8 = 6,25.',
         '**E** corta los decimales: a los 12 años el interés es el 96 % del capital, todavía no el 100 %.'],
       respuesta: [{ negrita: 'B' }, ', ', F('12 años y 6 meses')] }),
@@ -643,6 +646,7 @@
     ejemplo({ nivel: 1, titulo: 'El interés del segundo año',
       enunciado: 'Se depositan S/ 5000 al 10 % anual de interés compuesto. ¿Cuánto interés gana solo en el segundo año?',
       datos: ['En el interés compuesto, cada año gana el r % del saldo con que empieza ese año.'],
+      figura: fig({ escena: 'libreta', titulo: 'Depósito a plazo fijo', lineas: [d_('Capital: S/ 5000', 'dato'), d_('Tasa: 10 % anual', 'factor')], columnas: ['Año', 'Interés', 'Saldo'], filas: [['1', '?', '?'], ['2', '?', '?']] }),
       solucion: [{ texto: 'El primer año gana 500 y el saldo sube a 5500. El segundo año gana el 10 % de ese saldo.', ecuacion: ['5500 × ', fr(I('10'), '100'), ' = ', F('550')] }],
       respuesta: [F('S/ 550')] }),
     ejemplo({ nivel: 1, titulo: 'Dos años al 5 %',
@@ -670,6 +674,7 @@
     ejemplo({ nivel: 2, titulo: 'Hallar la tasa',
       enunciado: 'Una deuda de S/ 1000 con interés compuesto subió a S/ 1440 en 2 años, sin pagos. ¿Cuál fue la tasa anual?',
       datos: [D_COMP, D_POT],
+      figura: fig({ escena: 'libreta', titulo: 'Préstamo', lineas: [d_('Capital: S/ 1000', 'dato'), 'Tasa: ? anual'], columnas: ['Año', 'Interés', 'Saldo'], filas: [['1', '?', '?'], ['2', '?', 'S/ 1440']] }),
       solucion: [{ texto: 'La deuda quedó multiplicada por 1,44 en dos años.', ecuacion: ['1440 ÷ ', O('1000'), ' = 1,44'] },
         { texto: 'El factor de un año, multiplicado por sí mismo, da 1,44: es 1,2. Cada año subió 20 %.', ecuacion: ['1,2 × 1,2 = 1,44'] }],
       respuesta: [F('20 % anual')] }),
@@ -720,6 +725,7 @@
       datos: [D_COMP, D_POT],
       alternativas: ['S/ 5590,20', 'S/ 5821,79', 'S/ 6143,08', 'S/ 7260', 'S/ 6000'], correcta: 'S/ 6000',
       errores: { A: 7986 * 0.7, B: 7986 * 0.9 * 0.9 * 0.9, C: 7986 / 1.3, D: 7986 / 1.1 },
+      figura: fig({ escena: 'libreta', titulo: 'Depósito a plazo fijo', lineas: ['Capital: ?', d_('Tasa: 10 % anual', 'factor')], columnas: ['Año', 'Interés', 'Saldo'], filas: [['1', '?', '?'], ['2', '?', '?'], ['3', '?', 'S/ 7986']] }),
       solucion: [{ texto: 'El depósito de hoy, multiplicado por 1,1 tres veces, tiene que dar 7986.', ecuacion: [O('C'), ' × 1,331 = 7986'] },
         { texto: 'Se divide el monto entre el factor.', ecuacion: ['7986 ÷ 1,331 = ', F('6000')] }],
       explica: ['**A** le quita 30 % al monto y **B** le baja 10 % tres veces: bajar un porcentaje no deshace una subida.',
@@ -766,7 +772,7 @@
       leyenda: [
         { s: C_, t: 'el capital: lo que se depositó' },
         { s: I('r %'), t: 'la tasa de cada año' },
-        { s: 'n', t: 'cuántos años pasan' },
+        { s: 'n', t: 'cuántos periodos pasan: aquí, años' },
         { s: 'M', t: 'el monto: el saldo final' },
       ],
       controles: [
@@ -819,7 +825,7 @@
       hecho: 'El regalo de Franklin creció durante 200 años',
       parrafos: [
         'Benjamin Franklin murió en 1790 y dejó 1000 libras a la ciudad de Boston y 1000 a Filadelfia. Pidió que ese dinero se prestara con interés a jóvenes artesanos y que nadie lo retirara antes de 200 años.',
-        'Los intereses que pagaban los artesanos volvían al fondo y se prestaban otra vez, de modo que también ganaban interés. En 1990, los dos fondos juntos valían unos 6,5 millones de dólares.',
+        'Los intereses que pagaban los artesanos volvían al fondo y se prestaban otra vez, de modo que también ganaban interés. En 1990, contados ya en la moneda de Estados Unidos, los dos fondos juntos valían unos 6,5 millones de dólares.',
       ],
       pregunta: {
         texto: 'Un fondo con interés compuesto se duplica cada 15 años. ¿Por cuánto queda multiplicado en 60 años?',
@@ -1012,6 +1018,7 @@
     ejemplo({ nivel: 1, titulo: 'Un solo semestre',
       enunciado: 'Se prestan S/ 1000 al 12 % anual capitalizable cada semestre. ¿Cuánto se debe al terminar el primer semestre?',
       datos: [D_NOM, '1 año = 2 semestres'],
+      figura: fig(avisoEsc(12, 'semestral')),
       solucion: [{ texto: 'Al semestre le toca la mitad de la tasa nominal: 6 %. El saldo se multiplica por 1,06.', ecuacion: [O('1000'), ' × ', I('1,06'), ' = ', F('1060')] }],
       respuesta: [F('S/ 1060')] }),
     ejemplo({ nivel: 1, titulo: 'Un año, dos semestres',
@@ -1039,6 +1046,7 @@
     ejemplo({ nivel: 2, titulo: 'Dos ofertas',
       enunciado: 'Una caja ofrece 10 % anual capitalizable cada semestre; otra, 10,2 % anual capitalizable cada año. ¿Cuál hace crecer más un depósito en un año?',
       datos: [D_NOM, D_POT3],
+      figura: fig({ escenas: [{ escena: 'aviso', lineas: ['Caja A', d_('10 % anual', 'factor'), 'capitalizable cada semestre'] }, { escena: 'aviso', lineas: ['Caja B', d_('10,2 % anual', 'factor'), 'capitalizable cada año'] }] }),
       solucion: [{ texto: 'La primera gana 5 % por semestre: su factor del año es 1,05 al cuadrado.', ecuacion: [{ sup: [I('1,05'), '2'] }, ' = 1,1025'] },
         { texto: 'Crece 10,25 % al año, y la segunda, 10,2 %: gana la primera por poco.', ecuacion: ['10,25 % > 10,2 %'] }],
       respuesta: [F('La primera'), ': crece 10,25 % al año'] }),
@@ -1089,6 +1097,7 @@
       datos: [D_NOM, 'Cada periodo gana su tasa sobre el saldo con que empieza.'],
       alternativas: ['S/ 400', 'S/ 800', 'S/ 441', 'S/ 420', 'S/ 820'], correcta: 'S/ 420',
       errores: { A: 400, B: 800, C: 441, E: 820 },
+      figura: fig(avisoEsc(20, 'trimestral')),
       solucion: [{ texto: 'A cada trimestre le toca 5 %. El primero gana 400 y deja un saldo de 8400.', ecuacion: [O('8000'), ' × ', I('0,05'), ' = 400'] },
         { texto: 'El segundo trimestre gana el 5 % de ese saldo.', ecuacion: ['8400 × ', I('0,05'), ' = ', F('420')] }],
       explica: ['**A** repite el interés del primer trimestre; **B** aplica la mitad del 20 %, como si capitalizara cada semestre.',
@@ -1273,14 +1282,16 @@
   const letraEsc = (V, lineas) => ({ escena: 'letra', monto: d_(sol(V), 'dato'), lineas });
   const D_DC = [Dc, ' = ', Vn, ' × ', R100, ' × t, con t: lo que falta para el vencimiento'];
   const D_VA = [Va, ' = ', Vn, ' − ', Dc];
-  const figLetraJuego = (V, tasa, t) => { const D = V * tasa / 100 * t / 12; return fig({ escenas: [letraEsc(V, [`Vence en ${mesesT(t)}`, d_(`Tasa de descuento: ${tasa} % anual`, 'factor')]),
-    { escena: 'tiempo', titulo: 'Meses desde hoy', min: 0, max: 6, marcas: [{ x: 0, t: 'hoy', t2: `recibe ${sol(V - D)}` }, { x: t, t: 'vence', t2: sol(V), papel: 'dato' }], tramo: { de: 0, a: t, t: `${t === 1 ? 'falta 1 mes' : `faltan ${t} meses`}: descuento ${sol(D)}` } }] }); };
+  // Lector en frío (10 dic): la tasa de descuento la pone el banco, no viene escrita en la letra.
+  const bancoEsc = tasa => ({ escena: 'aviso', lineas: ['El banco descuenta', d_(tasa, 'factor')] });
+  const figLetraJuego = (V, tasa, t) => { const D = V * tasa / 100 * t / 12; return fig({ escenas: [letraEsc(V, [`Vence en ${mesesT(t)}`]), bancoEsc(`${tasa} % anual`),
+    { escena: 'tiempo', titulo: 'Meses desde hoy', min: 0, max: 6, marcas: [{ x: 0, t: 'hoy' }, { x: t, t: 'vence', t2: sol(V), papel: 'dato' }], tramo: { de: 0, a: t, t: `${t === 1 ? 'falta 1 mes' : `faltan ${t} meses`}: descuento ${sol(D)}` } }] }); };
   // --- Tipo «actual»: lo que se recibe hoy, con la tasa en un periodo y el tiempo que falta en meses.
   const CTX_A = {
     tienda: q => `Una tienda tiene una letra de ${sol(q.V)} y la lleva al banco cuando faltan ${mesesT(q.m)} para su vencimiento. El banco descuenta el ${f2(q.tasa)} % ${q.per}. ¿Cuánto recibe la tienda?`,
     taller: q => `Un taller cobra por adelantado una letra de ${sol(q.V)} a la que le faltan ${mesesT(q.m)} para vencer, con descuento comercial del ${f2(q.tasa)} % ${q.per}. ¿Cuánto recibe?`,
     ferreteria: q => `A una letra de ${sol(q.V)} le faltan ${mesesT(q.m)} para vencer. Una ferretería la descuenta en el banco al ${f2(q.tasa)} % ${q.per}. ¿Cuál es su valor actual?`,
-    libreria: q => `Una librería descuenta una letra de ${sol(q.V)} cuando faltan ${mesesT(q.m)} para el vencimiento, al ${f2(q.tasa)} % ${q.per}. ¿Cuánto le entrega el banco?`,
+    libreria: q => `Una librería lleva al banco una letra de ${sol(q.V)} cuando faltan ${mesesT(q.m)} para el vencimiento, y el banco se la descuenta al ${f2(q.tasa)} % ${q.per}. ¿Cuánto le entrega el banco?`,
   };
   const TASAS_A = { anual: [12, 15, 18, 24], trimestral: [3, 4.5, 6], mensual: [1, 1.5, 2] };
   function casoA(r, ids) {
@@ -1373,6 +1384,7 @@
     ejemplo({ nivel: 1, titulo: 'Una tasa mensual',
       enunciado: 'El banco descuenta al 1 % mensual una letra de S/ 4000 a la que le faltan 3 meses. ¿Cuánto es el descuento?',
       datos: [D_DC],
+      figura: fig({ escenas: [letraEsc(4000, ['Vence en 3 meses']), bancoEsc('1 % mensual')] }),
       solucion: [{ texto: 'La tasa es mensual y el tiempo que falta está en meses.', ecuacion: [O('4000'), ' × ', fr(I('1'), '100'), ' × 3 = ', F('120')] }],
       respuesta: [F('S/ 120')] }),
     ejemplo({ nivel: 1, titulo: 'El tiempo que cuenta',
@@ -1401,6 +1413,7 @@
     ejemplo({ nivel: 2, titulo: 'Hallar la tasa anual',
       enunciado: 'Por una letra de S/ 5000 a la que le faltaban 3 meses, el banco entregó S/ 4850. ¿Cuál fue la tasa anual de descuento?',
       datos: [D_DC, D_VA, '1 año = 12 meses'],
+      figura: fig({ escenas: [letraEsc(5000, ['Vence en 3 meses']), { escena: 'tiempo', titulo: 'Meses desde hoy', min: 0, max: 4, marcas: [{ x: 0, t: 'hoy', t2: 'recibe S/ 4850' }, { x: 3, t: 'vence', t2: 'S/ 5000', papel: 'dato' }] }] }),
       solucion: [{ texto: 'El descuento fue de 150 en 3 meses: 50 por mes, que es el 1 % del nominal.', ecuacion: ['150 ÷ ', O('5000'), ' × 100 = 3', SEP, '3 ÷ 3 = 1'] },
         { texto: 'Una tasa de 1 % mensual es 12 % anual.', ecuacion: ['1 % × 12 = ', F('12 %')] }],
       respuesta: [F('12 % anual')] }),
@@ -1451,6 +1464,7 @@
       datos: [D_DC, D_VA, D_PERIODOS],
       alternativas: ['S/ 11 440', 'S/ 11 200', 'S/ 11 280', 'S/ 240', 'S/ 11 760'], correcta: 'S/ 11 760',
       errores: { A: 11440, B: 11200, C: 11280, D: 240 },
+      figura: fig({ escena: 'tiempo', titulo: 'Meses desde la firma', min: 0, max: 10, marcas: [{ x: 0, t: 'firma' }, { x: 7, t: 'paga' }, { x: 10, t: 'vence', papel: 'dato' }] }),
       solucion: [{ texto: 'Cuando paga faltan 3 meses para el vencimiento: 1 trimestre.', ecuacion: ['10 − 7 = 3'] },
         { texto: 'El descuento es el 2 % del nominal, una sola vez.', ecuacion: [O('12 000'), ' × ', fr(I('2'), '100'), ' × 1 = 240', SEP, O('12 000'), ' − 240 = ', F('11 760')] }],
       explica: ['**A** descuenta por los 7 meses que ya pasaron y **B**, por los 10 meses completos: solo cuenta lo que falta.',
@@ -1468,7 +1482,7 @@
       respuesta: [{ negrita: 'B' }, ', ', F('S/ 1500')] }),
   ];
 
-  const PRED4 = { letra: letraEsc(3000, ['Firmada: 1 de marzo', 'Vence: 1 de septiembre', d_('Descuento: 1 % mensual', 'factor')]),
+  const PRED4 = { letra: letraEsc(3000, ['Firmada: 1 de marzo', 'Vence: 1 de septiembre']), banco: bancoEsc('1 % mensual'),
     tiempo: (desde) => ({ escena: 'tiempo', min: 0, max: 6, ticks: [{ x: 0, t: '1 mar' }, { x: 4, t: '1 jul' }, { x: 6, t: '1 sep' }], marcas: [{ x: 0, t: 'se firma' }, { x: 4, t: 'va al banco' }, { x: 6, t: 'vence', papel: 'dato' }], tramo: { de: 4, a: 6, t: 'faltan 2 meses', desde } }) };
   const descuento = {
     id: 'descuento',
@@ -1504,7 +1518,7 @@
         { s: Va, t: 'el valor actual: lo que se recibe hoy' },
       ],
       controles: [
-        { id: 'r', etiqueta: 'Tasa anual (r)', color: 'c-i', min: 12, max: 24, paso: 6, inicio: 18, unidad: '%', decimales: 0 },
+        { id: 'r', etiqueta: 'Tasa anual (r)', color: 'c-i', min: 12, max: 24, paso: 6, inicio: 12, unidad: '%', decimales: 0 },
         { id: 't', etiqueta: 'Meses que faltan (t)', min: 1, max: 6, paso: 1, inicio: 2, unidad: '', decimales: 0 },
       ],
       dibujo: v => figLetraJuego(2400, v.r, v.t),
@@ -1521,14 +1535,14 @@
         { id: 'todo', texto: 'S/ 2820', error: 'ID-ANT', siFuera: 'Descontar 1 % por mes tiene sentido, pero por los 6 meses de la letra da 2820. El banco no adelantó nada durante los meses que ya pasaron.' },
         { id: 'desc', texto: 'S/ 60', error: 'ID-CAP', siFuera: 'Ese es el descuento: lo que se queda el banco. Lo que entrega es el valor de la letra menos ese descuento.' },
       ],
-      dibujo: fig({ escenas: [PRED4.letra, PRED4.tiempo(9)], nota: ['El banco entrega: ?'] }),
-      revelar: fig({ escenas: [PRED4.letra, PRED4.tiempo(0)], nota: [d_('El banco entrega: S/ 2940', 'seguro')] }),
+      dibujo: fig({ escenas: [PRED4.letra, PRED4.banco, PRED4.tiempo(9)], nota: ['El banco entrega: ?'] }),
+      revelar: fig({ escenas: [PRED4.letra, PRED4.banco, PRED4.tiempo(0)], nota: [d_('El banco entrega: S/ 2940', 'seguro')] }),
       coincide: 'Coincide: el banco adelanta el dinero solo por los 2 meses que faltan.',
       noCoincide: 'Revisemos: ¿durante cuántos meses el banco se queda esperando para cobrar la letra?',
     },
     mira: {
       pieza: PZ,
-      datos: { escenas: [PRED4.letra, PRED4.tiempo(0)], nota: [d_('Descuento: S/ 60', null, 2), d_('El banco entrega: S/ 2940', 'seguro', 3)] },
+      datos: { escenas: [PRED4.letra, PRED4.banco, PRED4.tiempo(0)], nota: [d_('Descuento: S/ 60', null, 2), d_('El banco entrega: S/ 2940', 'seguro', 3)] },
       voz: 'Cuenta solo el tiempo que falta.',
       pasos: [
         { estado: { corte: 0 }, texto: 'El banco entrega el dinero el 1 de julio y recién lo cobra el 1 de septiembre: espera 2 meses. Lo que pasó antes no le costó nada.', ecuacion: ['t = 2 meses'] },
@@ -1655,10 +1669,11 @@
     throw new Error('casoQ');
   }
   const plazoQ = q => (q.m === 12 ? '1 año' : mesesT(q.m));
+  const faltan = q => (q.m === 12 ? 'falta 1 año' : `faltan ${mesesT(q.m)}`);   // concordancia (lector en frío, 10 dic)
   const ecFactor = q => ['1 + ', fr(I(f2(q.tasa)), '100'), ' × ', tiempoEc(q.m, q.P), ` = ${fx(1 + q.x)}`];
   const CTX_Q = {
-    a: q => `Una letra de ${sol(q.V)} se descuenta con descuento racional al ${f2(q.tasa)} % ${q.per}, cuando faltan ${plazoQ(q)} para su vencimiento. ¿Cuánto se recibe?`,
-    b: q => `A una letra de ${sol(q.V)} le faltan ${plazoQ(q)} para vencer. ¿Cuál es su valor actual con descuento racional al ${f2(q.tasa)} % ${q.per}?`,
+    a: q => `Una letra de ${sol(q.V)} se descuenta con descuento racional al ${f2(q.tasa)} % ${q.per}, cuando ${faltan(q)} para su vencimiento. ¿Cuánto se recibe?`,
+    b: q => `A una letra de ${sol(q.V)} le ${faltan(q)} para vencer. ¿Cuál es su valor actual con descuento racional al ${f2(q.tasa)} % ${q.per}?`,
     c: q => `Un prestamista compra una letra de ${sol(q.V)} que vence en ${plazoQ(q)}, con descuento racional al ${f2(q.tasa)} % ${q.per}. ¿Cuánto paga por ella?`,
     d: q => `Una letra de ${sol(q.V)} vence en ${plazoQ(q)}. Se negocia hoy con descuento racional al ${f2(q.tasa)} % ${q.per}. ¿Cuál es su valor actual racional?`,
   };
@@ -1671,8 +1686,8 @@
     q.P < 12 && { id: 'anual', valor: q.V / (1 + q.tasa / 100 * q.m / 12), error: 'ID-PER', siFuera: v => `Dividir está bien, pero pasar ${mesesT(q.m)} a años da ${v}: la tasa es ${q.per}, no anual.` },
   ], sol);
   const CTX_X = {
-    a: q => `El descuento racional de una letra es ${sol(q.Dr)}, al ${f2(q.tasa)} % ${q.per}, y faltan ${plazoQ(q)} para su vencimiento. ¿Cuánto sería su descuento comercial, con la misma tasa?`,
-    b: q => `A una letra le faltan ${plazoQ(q)} y su descuento racional, al ${f2(q.tasa)} % ${q.per}, es ${sol(q.Dr)}. Con la misma tasa y el mismo plazo, ¿cuánto es su descuento comercial?`,
+    a: q => `El descuento racional de una letra es ${sol(q.Dr)}, al ${f2(q.tasa)} % ${q.per}, y ${faltan(q)} para su vencimiento. ¿Cuánto sería su descuento comercial, con la misma tasa?`,
+    b: q => `A una letra le ${faltan(q)} y su descuento racional, al ${f2(q.tasa)} % ${q.per}, es ${sol(q.Dr)}. Con la misma tasa y el mismo plazo, ¿cuánto es su descuento comercial?`,
     c: q => `Un banco calcula ${sol(q.Dr)} de descuento racional para una letra que vence en ${plazoQ(q)}, al ${f2(q.tasa)} % ${q.per}. ¿Cuánto descontaría con descuento comercial?`,
     d: q => `Con ${f2(q.tasa)} % ${q.per} y ${plazoQ(q)} de plazo, el descuento racional de una letra es ${sol(q.Dr)}. ¿Cuál es el descuento comercial de esa misma letra?`,
   };
@@ -1718,9 +1733,10 @@
       solucion: [{ texto: 'El descuento es lo que falta desde el valor actual hasta el nominal.', ecuacion: [O('2400'), ' − 2000 = ', F('400')] }],
       respuesta: [F('S/ 400')] }),
     ejemplo({ nivel: 1, titulo: 'Hacia adelante',
-      enunciado: 'S/ 5000 prestados al 20 % anual de interés simple llegan a S/ 6000 en un año. ¿Cuál es el valor actual racional de una letra de S/ 6000 a un año, a esa tasa?',
-      datos: ['Valor actual racional: el dinero que, a interés simple, llega al valor nominal en la fecha.'],
-      solucion: [{ texto: 'Es justo la cantidad que crece hasta el nominal: los 5000 que llegan a 6000.', ecuacion: ['5000 × 1,2 = ', O('6000')] }],
+      enunciado: 'Una letra de S/ 6000 vence en un año. ¿Cuál es su valor actual racional al 20 % anual? Comprueba hacia adelante.',
+      datos: ['Valor actual racional: el dinero que, a interés simple, llega al valor nominal en la fecha.'], figura: fig(letraEsc(6000, ['Vence en 1 año'])),
+      solucion: [{ texto: 'Se busca el dinero de hoy que, con 20 % de interés en un año, llegue a 6000: se divide entre 1,2.', ecuacion: [O('6000'), ' ÷ ', I('1,2'), ' = ', F('5000')] },
+        { texto: 'Hacia adelante: 5000 con su 20 % llegan justo al valor nominal.', ecuacion: ['5000 × 1,2 = ', O('6000')] }],
       respuesta: [F('S/ 5000')] }),
     ejemplo({ nivel: 1, titulo: 'El interés del valor actual',
       enunciado: 'El valor actual racional de una letra es S/ 3000, a 2 % mensual, y faltan 5 meses. ¿Cuánto es el descuento racional?',
@@ -1796,6 +1812,7 @@
       datos: [D_REL, D_VAR],
       alternativas: ['S/ 3000', 'S/ 600', 'S/ 4320', 'S/ 2500', 'S/ 1636,36'], correcta: 'S/ 3000',
       errores: { B: 600, C: 4320, D: 2500, E: 3600 * 5 / 11 },
+      figura: fig(letraEsc(3600, ['Racional : comercial = 5 : 6'])),
       solucion: [{ texto: 'El comercial es el racional por 1 más la tasa por el tiempo: ese número es 6/5. Es el mismo que lleva del valor actual al nominal.', ecuacion: [fr('6', '5'), ' = 1,2'] },
         { texto: 'El valor actual racional es el nominal entre 1,2.', ecuacion: [O('3600'), ' ÷ 1,2 = ', F('3000')] }],
       explica: ['**B** da el descuento racional; **C** multiplica por 6/5 en vez de dividir; **D** aplica los 5/6 dos veces.',
@@ -1846,8 +1863,8 @@
         { s: Dr, t: 'el descuento racional' },
       ],
       controles: [
-        { id: 'r', etiqueta: 'Tasa anual (r)', color: 'c-i', min: 12, max: 36, paso: 12, inicio: 12, unidad: '%', decimales: 0 },
-        { id: 't', etiqueta: 'Meses que faltan (t)', min: 2, max: 12, paso: 2, inicio: 6, unidad: '', decimales: 0 },
+        { id: 'r', etiqueta: 'Tasa anual (r)', color: 'c-i', min: 12, max: 36, paso: 12, inicio: 36, unidad: '%', decimales: 0 },
+        { id: 't', etiqueta: 'Meses que faltan (t)', min: 2, max: 12, paso: 2, inicio: 12, unidad: '', decimales: 0 },
       ],
       dibujo: v => fig({ escenas: [letraEsc(1200, [`Vence en ${mesesT(v.t)}`, d_(`Tasa: ${v.r} % anual`, 'factor')]), dosBarras(1200, v.r / 100 * v.t / 12)] }),
       lectura: v => { const x = v.r / 100 * v.t / 12, a = 1200 / (1 + x); return [Dr, ` ${entero(a * 100) ? '=' : '≈'} ${sol(1200 - a)}, menos que `, Dc, ` = ${sol(1200 * x)}`]; },
@@ -1919,7 +1936,7 @@
           return { enunciado: CTX_X[q.id](q), datos: [D_REL, D_PERIODOS],
             pasos: [
               { tipo: 'pide', texto: 'Piden el descuento comercial de la misma letra, con la misma tasa y el mismo plazo.' },
-              { tipo: 'datos', texto: [`El descuento racional es ${sol(q.Dr)}, la tasa es `, I(`${f2(q.tasa)} %`), ` ${q.per} y faltan ${plazoQ(q)}. No dan el valor nominal.`] },
+              { tipo: 'datos', texto: [`El descuento racional es ${sol(q.Dr)}, la tasa es `, I(`${f2(q.tasa)} %`), ` ${q.per} y ${faltan(q)}. No dan el valor nominal.`] },
               { tipo: 'regla', texto: 'El racional es el interés del valor actual, y el comercial, el interés del nominal. Como el nominal es el valor actual por 1 más la tasa por el tiempo, los descuentos guardan esa misma relación.', ecuacion: [Dc, ' = ', Dr, ' × ', par(['1 + ', R100, ' × t'])] },
               { tipo: 'cuentas', texto: `Con el tiempo en la unidad de la tasa, la tasa por el tiempo da ${fx(q.x * 100)} %.`, ecuacion: ecFactor(q).concat([SEP, `${f0(q.Dr)} × ${fx(1 + q.x)} = `, F(f0(q.Dc))]) },
               { tipo: 'sentido', texto: `El comercial sale mayor que el racional, como debe ser. La letra vale ${sol(q.V)}: el ${fx(q.x * 100)} % de eso es ${f0(q.Dc)}.` },
@@ -1942,7 +1959,7 @@
         return { enunciado: CTX_Q[q.id](q), datos: [D_VAR, D_PERIODOS],
           pasos: [
             { tipo: 'pide', texto: 'Piden el valor actual racional: el dinero de hoy que, con su interés simple, llega al valor nominal.' },
-            { tipo: 'datos', texto: ['El valor nominal es ', O(sol(q.V)), ', la tasa es ', I(`${f2(q.tasa)} %`), ` ${q.per} y faltan ${plazoQ(q)}.`] },
+            { tipo: 'datos', texto: ['El valor nominal es ', O(sol(q.V)), ', la tasa es ', I(`${f2(q.tasa)} %`), ` ${q.per} y ${faltan(q)}.`] },
             { tipo: 'regla', texto: 'El valor actual por 1 más la tasa por el tiempo da el nominal. Para volver al valor actual, el nominal se divide entre ese número.', ecuacion: [Va, ' = ', Vn, ' ÷ ', par(['1 + ', R100, ' × t'])] },
             { tipo: 'cuentas', texto: `Con el tiempo en la unidad de la tasa, la tasa por el tiempo da ${fx(q.x * 100)} %.`, ecuacion: ecFactor(q).concat([SEP, `${f0(q.V)} ÷ ${fx(1 + q.x)} = `, F(f0(q.A))]) },
             { tipo: 'sentido', texto: `Comprueba hacia adelante: ${f0(q.A)} más su ${fx(q.x * 100)} %, que es ${f0(q.Dr)}, da ${f0(q.V)}. El comercial habría dejado menos: ${sol(q.V - q.Dc)}.` },
@@ -2074,10 +2091,11 @@
       solucion: [{ texto: 'La letra de 3000 pesa el triple: la fecha queda más cerca de los 7 meses.', ecuacion: [fr('1000 × 3 + 3000 × 7', '4000'), ' = ', F('6')] }],
       respuesta: [F('6 meses')] }),
     ejemplo({ nivel: 1, titulo: 'El valor de la letra única',
-      enunciado: 'Dos letras, de S/ 1500 y S/ 2500, se cambian por una sola con vencimiento común. ¿Cuál es el valor nominal de la letra única?',
-      datos: ['En el vencimiento común, la letra única vale la suma de los valores nominales.'],
-      solucion: [{ texto: 'La letra única reemplaza a las dos: vale la suma de sus valores nominales.', ecuacion: [O('1500'), ' + ', O('2500'), ' = ', F('4000')] }],
-      respuesta: [F('S/ 4000')] }),
+      enunciado: 'Dos letras, de S/ 1500 a 2 meses y S/ 2500 a 6 meses, se cambian por una sola con vencimiento común. ¿Cuánto vale la letra única y cuándo vence?',
+      datos: [D_VC], figura: fig(lineaLetras([{ V: 1500, t: 2 }, { V: 2500, t: 6 }], { max: 8 })),
+      solucion: [{ texto: 'La letra única reemplaza a las dos: vale la suma de sus valores nominales.', ecuacion: [O('1500'), ' + ', O('2500'), ' = ', F('4000')] },
+        { texto: 'Su plazo es el promedio de los plazos, pesado por el valor de cada letra.', ecuacion: [fr('1500 × 2 + 2500 × 6', '4000'), ' = ', F('4,5')] }],
+      respuesta: [F('S/ 4000'), ', a los ', F('4,5 meses')] }),
     ejemplo({ nivel: 1, titulo: 'Cuál pesa más',
       enunciado: 'Una letra de S/ 3000 vence a los 2 meses y otra de S/ 1000, a los 8 meses. ¿La fecha común queda más cerca de los 2 meses o de los 8?',
       datos: [D_VC],
@@ -2091,7 +2109,7 @@
     ejemplo({ nivel: 2, titulo: 'Tres letras',
       enunciado: 'Tres letras, de S/ 1000 a 2 meses, S/ 2000 a 5 meses y S/ 2000 a 9 meses, se cambian por una de S/ 5000. ¿Cuándo vence?',
       datos: [D_VC],
-      solucion: [{ texto: 'Con tres letras es igual: cada plazo por su valor, sumados, y esa suma entre el valor total.', ecuacion: [fr('1000 × 2 + 2000 × 5 + 2000 × 9', '5000'), ' = ', fr('30 000', '5000'), ' = ', F('6')] }],
+      solucion: [{ texto: 'Con tres letras es igual: cada plazo por su valor, sumados, y esa suma entre el valor total.', ecuacion: [fr('1000 × 2 + 2000 × 5 + 2000 × 9', '5000'), ' = ', F('6')] }],
       respuesta: [F('A los 6 meses')] }),
     ejemplo({ nivel: 2, titulo: 'Con fechas del calendario',
       enunciado: 'Hoy es 10 de enero. Una letra de S/ 3000 vence el 10 de marzo y otra de S/ 1000, el 10 de julio. ¿En qué fecha vence la letra única?',
@@ -2102,8 +2120,9 @@
     ejemplo({ nivel: 2, titulo: 'Nadie pierde',
       enunciado: 'Letras de S/ 1000 a 3 meses y S/ 3000 a 7 meses se cambian por una de S/ 4000 a 6 meses. Al 1 % mensual, ¿cuánto es el descuento comercial total antes y después del cambio?',
       datos: [D_DC0],
-      solucion: [{ texto: 'Antes: se suman los descuentos de las dos letras.', ecuacion: ['1000 × 0,01 × 3 = 30', SEP, '3000 × 0,01 × 7 = 210', SEP, '30 + 210 = 240'] },
-        { texto: 'Después: el descuento de la letra única es el mismo. Por eso esa fecha es justa.', ecuacion: ['4000 × 0,01 × 6 = ', F('240')] }],
+      figura: fig(lineaLetras([{ V: 1000, t: 3 }, { V: 3000, t: 7 }], { max: 8, unica: { V: 4000, t: 6 } })),
+      solucion: [{ texto: 'Antes: se suman los descuentos de las dos letras.', ecuacion: [O('1000'), ' × ', fr(I('1'), '100'), ' × 3 = 30', SEP, O('3000'), ' × ', fr(I('1'), '100'), ' × 7 = 210', SEP, '30 + 210 = 240'] },
+        { texto: 'Después: el descuento de la letra única es el mismo. Por eso esa fecha es justa.', ecuacion: [O('4000'), ' × ', fr(I('1'), '100'), ' × 6 = ', F('240')] }],
       respuesta: [F('S/ 240'), ' en los dos casos'] }),
     ejemplo({ nivel: 2, titulo: 'El plazo que falta',
       enunciado: 'Una letra de S/ 2000 a 3 meses y otra de S/ 3000 se cambian por una de S/ 5000 a 6 meses. ¿A cuántos meses vencía la segunda?',
@@ -2142,8 +2161,8 @@
       datos: [D_VC, D_PERIODOS, '1 mes comercial = 30 días'],
       alternativas: ['3 meses y 10 días', '2 meses y 15 días', '1 mes', '4 meses y 5 días', '10 meses'], correcta: '2 meses y 15 días',
       errores: { A: 10 / 3, C: 1, D: 50000 / 12000, E: 10 },
-      solucion: [{ texto: 'Todos los plazos van a meses: 1, 3 y 6. Los aportes, valor por plazo, suman 30 000.', ecuacion: [fr('6000 × 1 + 4000 × 3 + 2000 × 6', '12 000'), ' = ', fr('30 000', '12 000')] },
-        { texto: 'Salen 2,5 meses: 2 meses y medio.', ecuacion: [fr('30 000', '12 000'), ' = ', F('2,5')] }],
+      solucion: [{ texto: 'Todos los plazos van a meses: 1, 3 y 6. Los aportes, valor por plazo, suman 30 000.', ecuacion: [fr('6000 × 1 + 4000 × 3 + 2000 × 6', '12 000'), ' = ', F('2,5')] },
+        { texto: 'Salen 2,5 meses: 2 meses y medio, es decir, 2 meses y 15 días.' }],
       explica: ['**A** promedia 1, 3 y 6 sin mirar los valores; **C** no convierte: promedia «1, 1 y 1»; **E** suma los plazos.',
         '**D** cruza los pesos: le da el plazo más largo a la letra que vale más.'],
       respuesta: [{ negrita: 'B' }, ', ', F('2 meses y 15 días')] }),
@@ -2237,7 +2256,7 @@
       ],
     },
     regla: {
-      texto: 'Varias letras se cambian por una sola, que vale la suma de sus valores nominales, sin cambiar el descuento comercial total. Su plazo es el promedio de los plazos, pesado por el valor de cada letra: la fecha queda más cerca de la que vale más. Si la letra nueva no vale la suma, se igualan los valores actuales.',
+      texto: 'Varias letras se cambian por una sola que vale la suma de sus nominales, sin cambiar el descuento comercial total. Su plazo es el promedio de los plazos, pesado por el valor de cada letra. Para cambiar una letra por otra de distinto valor y fecha, se igualan sus valores actuales',
       ecuacion: ['t = ', fr([V1, ' × t₁ + ', V2, ' × t₂'], [V1, ' + ', V2]), SEP, '6 = ', fr([O('1000'), ' × 2 + ', O('2000'), ' × 8'], '3000')],
       condicion: 'todas las letras se descuentan con descuento comercial y a la misma tasa, y los plazos van en la misma unidad; con otra clase de descuento, el promedio ya no da la fecha justa.',
       voz: 'Valor por plazo, sumado, entre el valor total.',

@@ -110,3 +110,6 @@ con el valor de e⁰·¹ en los Datos.
 7. **Práctica en una sola plantilla (`interes-descuento`) con tres tipos por idea**, como `porcentajes`. Los
    distractores se barajan y se eligen 3 o 4 con un reparto al azar de cuántos quedan debajo de la correcta, para que
    la correcta no quede siempre en medio. Lo mismo se hizo en «Ahora tú» de la teoría.
+8. **Los factores (1,1; 1,06; 1 + r/100) siguen en turquesa, el color de la tasa.** El lector en frío lo marcó («no son
+   r»). Se deja porque la unidad pinta «la tasa y su factor» como un solo papel desde la cabecera y la prueba de
+   colores lo exige así; cambiarlo toca casi todas las ecuaciones. Descartado: factores en tinta. Gerson decide.

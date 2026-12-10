@@ -127,3 +127,26 @@ Ninguna de las 18 tarjetas trae dibujo: solo enunciado, Datos, Resuelto y respue
 - Tarjetas 13 y 16: el enunciado o el Datos regalan la respuesta.
 - Tarjeta 17: usa 0,01 en vez de 1/100 y deja sin color los valores nominales.
 - Tarjetas 01–18: ninguna trae dibujo.
+
+## Correcciones de la ronda 1 (10 dic)
+
+| Lo que trabó | Qué se hizo |
+| --- | --- |
+| Tarjeta 13 (racional, 3): el enunciado decía que 5000 llegan a 6000. | Ahora pide el valor actual de una letra de S/ 6000 a un año al 20 % y comprobar hacia adelante; con dibujo de la letra. |
+| Tarjeta 16 (vencimiento, 3): los Datos decían la respuesta. | Pide el valor y la fecha de la letra única (S/ 4000, a los 4,5 meses); Datos: la fórmula; dibujo de las dos letras. |
+| Así se resuelve del descuento: «una librería descuenta…». | «Una librería lleva al banco una letra…, y el banco se la descuenta al r %». |
+| Predice y Mira del descuento: la tasa impresa en la letra. | La letra solo trae fechas y valor; la tasa va en un cartel aparte, «El banco descuenta 1 % mensual» (también en el juego). |
+| Juego del descuento: «recibe S/ 2328» pegado a «S/ 2400»; con 18 % la misión no salía con meses enteros. | «Hoy» sin rótulo largo (lo que se recibe está en la lectura); el juego arranca en 12 %. |
+| Vencimiento común: «letra 2» lejos de su punto; «pesos» como moneda. | La línea del tiempo pone los rótulos en dos filas cuando uno quedaría lejos de su punto; «pesos» (valor × plazo) se llama ahora «aportes». Además, el ejemplo 4 decía que la letra de S/ 1000 «pesa más» que la de S/ 3000: estaba mal y se rehízo. |
+| Regla del vencimiento común: «se igualan los valores actuales» suelto. | Dicho entero: para cambiar una letra por otra de distinto valor y fecha, se igualan sus valores actuales. |
+| Tasas: n son periodos; en la idea 2, «años». | Leyenda de la idea 2: «n: cuántos periodos pasan; aquí, años». |
+| Factores 1,1 y 1,06 en el color de r. | Se dejan: la unidad pinta «la tasa y su factor» en turquesa (decisión anotada para Gerson). |
+| Racional, juego: barras de 1128 y 1132,08 iguales a la vista. | Arranca en 36 % y 12 meses (768 contra 882,35). |
+| «cuando faltan 1 año». | «cuando falta 1 año» (concordancia en lo generado). |
+| Franklin: libras y dólares. | «En 1990, contados ya en la moneda de Estados Unidos…». |
+| Tarjeta 03: de 12,5 a «la mitad de un año». | «Son 12,5 años: 12 años enteros y medio año más». |
+| Tarjeta 17: 0,01 en vez de r/100; nominales sin color. | 1/100 en fracción, en el color de la tasa, y los nominales en naranja. |
+| Tarjetas sin dibujo. | Dibujo de la pieza en 16 de las 18 tarjetas (libreta, aviso, letra o línea del tiempo, sin la respuesta). |
+
+Pruebas: la propia de la unidad (29), la pieza, la práctica (11), el validador con `calidad: 2` simulada (0) y
+`ecuaciones-ancho` en verde después de los cambios.
