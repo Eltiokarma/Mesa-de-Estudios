@@ -1201,6 +1201,14 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // ge-01 y ge-02 (10 dic, etapa 16, Rectas y planos en el espacio; reserva). geo-rectas-planos es un generador sin motor:
+  // aquí se calcula aparte, con coordenadas. ge-01: se recorre la recta del borde y se toma el punto más cercano al foco.
+  // ge-02: el ángulo de la diagonal (a, b, h) con el plano de la base, por su componente vertical, redondeado al grado.
+  'ge-01': d => { const r2 = x => Math.round(x * 100) / 100; let min = Infinity;
+    for (let t = -50; t <= 50; t += 0.001) min = Math.min(min, Math.hypot(d.d, t, d.h));
+    return { correcta: Math.round(min * 1e6) / 1e6, errores: { 'GE-ESP5': d.h, 'GE-ESP6': d.h + d.d, 'GE-ESP6-resta': r2(Math.sqrt(Math.abs(d.h * d.h - d.d * d.d))) } }; },
+  'ge-02': d => { const g = x => Math.round(x * 180 / Math.PI), largo = Math.hypot(d.a, d.b, d.h);
+    return { correcta: g(Math.asin(d.h / largo)), errores: { 'GE-ESP3-arista': g(Math.atan2(d.h, d.a)), 'GE-ESP2': g(Math.atan2(d.b, d.a)), 'GE-ESP2-otro': g(Math.atan2(d.a, d.b)) } }; },
   // sim-01 y sim-02: geometria.simetria (etapa 15, reserva). sim-01: el recorrido mínimo de A a B tocando el eje x, por
   // búsqueda numérica del punto de contacto (sin reflejar). sim-02: los planos de simetría de un prisma recto de base
   // regular, contados con nucleo/solidos3d.js.
@@ -1316,6 +1324,16 @@ const V = {
     const p = ps[0];
     return { correcta: p, errores: { 'TRID-SIGNO-DOBLE-signo-del-termino-doble': -p, 'TRID-MITAD-no-divide-entre-2': 2 * p,
       'TRID-SIN-UNO-olvida-el-uno': signo * d.s * d.s / 2 } }; },
+  // am-01 y am-02 (reserva, 10 dic, etapa 16: «Ángulo doble, mitad y triple»). Cuentas aparte, con Math: am-01 halla el ángulo agudo
+  // de tangente t con Math.atan y calcula la tangente y el seno de su doble; am-02 busca con un barrido de 0,001° el giro del cuadrante q
+  // con coseno c y calcula el seno de su mitad. Los errores rehacen la cuenta con el paso que se salta.
+  'am-01': d => { const x = Math.atan(d.t), ok = Math.tan(2 * x);
+    return { correcta: ok, errores: { 'TRAM-LINEAL-duplica-la-tangente': 2 * Math.tan(x), 'TRAM-DENOMINADOR-uno-mas-el-cuadrado': Math.sin(2 * x), 'TRAM-SIN-DOS-olvida-el-dos': ok / 2 } }; },
+  'am-02': d => { const R = g => g * Math.PI / 180;
+    let x = null, e = Infinity; for (let i = 1; i < 90000; i++) { const g = (d.q - 1) * 90 + i / 1000, y = Math.cos(R(g)); if (Math.abs(y - d.c) < e) { e = Math.abs(y - d.c); x = g; } }
+    if (e > 1e-4) throw new Error('el coseno no cabe en ese cuadrante');
+    const ok = Math.sin(R(x / 2));
+    return { correcta: ok, errores: { 'TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x': -ok, 'TRAM-SIN-RAIZ-da-el-cuadrado': ok * ok, 'TRAM-LINEAL-mitad-del-coseno': d.c / 2 } }; },
   // aco-01 y aco-02 (reserva, 10 dic, etapa 15: «Suma y diferencia de ángulos»). Cuentas aparte, con Math: aco-01 toma los dos ángulos
   // agudos con Math.asin y halla el seno de su suma; aco-02 resta los arcos tangentes de las dos visuales. Los errores rehacen la cuenta
   // con el paso que se salta.
@@ -1394,6 +1412,12 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // ab-01 y ab-02 (reserva, 10 dic, etapa 16: «Ácidos y bases»; las formas ya tienen 10 pares). El pH de la mezcla y el
+  // volumen de la equivalencia los da el motor de la escena (acidos-bases: mezclar, volumenEquivalencia).
+  'ab-01': d => { const m = motor('acidos-bases').mezclar({ acido: { C: d.Ca, mL: d.Va }, base: { C: d.Cb, mL: d.Vb } });
+    return { correcta: m.pH, errores: { AB9: 7, E16: Math.round(m.errores.sinSumarVolumenes * 100) / 100, AB7: m.pOH } }; },
+  'ab-02': d => { const r = motor('acidos-bases').volumenEquivalencia({ C: d.Ca, mL: d.Va, theta: d.ta }, { C: d.Cb, theta: d.tb });
+    return { correcta: r.mL, errores: { 'QM-SIN-THETA': r.errores.sinTheta, 'QM-THETA-REVES': d.Ca * d.Va * d.tb / (d.Cb * d.ta), E11: d.Va } }; },
   // eqq-01 y eqq-02 (reserva, 10 dic, etapa 15: «Equilibrio químico»). El motor de la escena de equilibrio da el cociente
   // (cociente y constante); aquí se despeja la concentración pedida y se arman los errores: sin la raíz, la mitad en vez
   // de la raíz y la constante al revés; con moles en vez de concentraciones, sin exponentes y al revés.

@@ -3421,6 +3421,30 @@
     "GE-SIM5-dos-horizontales": {
      "respaldo": "hipotesis",
      "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"
+    },
+    "GE-ESP5": {
+     "respaldo": "hipotesis",
+     "describe": "Da la distancia al plano, o la del pie, cuando se pide la distancia a una recta"
+    },
+    "GE-ESP6": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los largos en vez de sus cuadrados"
+    },
+    "GE-ESP6-resta": {
+     "respaldo": "hipotesis",
+     "describe": "Resta los cuadrados cuando lo pedido es la hipotenusa"
+    },
+    "GE-ESP3-arista": {
+     "respaldo": "hipotesis",
+     "describe": "Toma una arista de la base como proyección de la diagonal de la caja"
+    },
+    "GE-ESP2": {
+     "respaldo": "hipotesis",
+     "describe": "Lee el ángulo en la base como si fuera el ángulo del espacio"
+    },
+    "GE-ESP2-otro": {
+     "respaldo": "hipotesis",
+     "describe": "Da el otro ángulo agudo de la base rectangular"
     }
    },
    "pares": [
@@ -4214,6 +4238,30 @@
     "QM-K-INV": {
      "respaldo": "hipotesis",
      "describe": "Arma la constante o el cociente con los reactivos arriba"
+    },
+    "AB9": {
+     "respaldo": "parcial",
+     "describe": "Cree que toda mezcla de un ácido y una base queda neutra"
+    },
+    "E16": {
+     "respaldo": "parcial",
+     "describe": "Divide lo que sobra entre el volumen inicial del ácido y no entre el volumen total"
+    },
+    "AB7": {
+     "respaldo": "parcial",
+     "describe": "Da el pOH donde se pide el pH, o al revés"
+    },
+    "QM-SIN-THETA": {
+     "respaldo": "hipotesis",
+     "describe": "No cuenta los H⁺ o los OH⁻ que entrega cada fórmula"
+    },
+    "QM-THETA-REVES": {
+     "respaldo": "hipotesis",
+     "describe": "Pone el θ en la sustancia equivocada"
+    },
+    "E11": {
+     "respaldo": "parcial",
+     "describe": "Cree que volúmenes iguales de ácido y base se neutralizan siempre"
     }
    },
    "pares": [
@@ -5912,6 +5960,30 @@
     "COMP-INVIERTE-divide-al-reves": {
      "respaldo": "hipotesis",
      "describe": "Divide el denominador entre el numerador en la tangente de una diferencia"
+    },
+    "TRAM-LINEAL-duplica-la-tangente": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la tangente del doble es el doble de la tangente"
+    },
+    "TRAM-DENOMINADOR-uno-mas-el-cuadrado": {
+     "respaldo": "hipotesis",
+     "describe": "Pone 1 + tan²x en el denominador: obtiene el seno del doble"
+    },
+    "TRAM-SIN-DOS-olvida-el-dos": {
+     "respaldo": "hipotesis",
+     "describe": "Olvida el 2 del numerador de la tangente del doble"
+    },
+    "TRAM-CUADRANTE-ENTERO-signo-del-cuadrante-de-x": {
+     "respaldo": "hipotesis",
+     "describe": "Pone al seno de la mitad el signo que el seno tiene en el cuadrante de x"
+    },
+    "TRAM-SIN-RAIZ-da-el-cuadrado": {
+     "respaldo": "hipotesis",
+     "describe": "Da el cuadrado del seno de la mitad, sin sacar la raíz"
+    },
+    "TRAM-LINEAL-mitad-del-coseno": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la mitad del ángulo da la mitad del coseno"
     }
    },
    "pares": [

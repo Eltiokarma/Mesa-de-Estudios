@@ -1454,7 +1454,7 @@
        "configuracion-iones": "Configuración de los iones",
        "desapareados-isoelectronicos": "Hund y el último electrón"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/estructura-atomica.js"
     },
@@ -1504,7 +1504,7 @@
        "bloques-transicion": "Bloques y metales de transición",
        "metales-no-metales": "Metales, no metales y semimetales"
       },
-      "terminos": 44
+      "terminos": 45
      },
      "apertura": "/contenido/aperturas/quimica/tabla-periodica.js"
     },
@@ -1551,7 +1551,7 @@
        "energia-ionizacion": "Energía de ionización y afinidad electrónica",
        "electronegatividad": "Electronegatividad y carácter metálico"
       },
-      "terminos": 49
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/quimica/propiedades-periodicas.js"
     },
@@ -1607,7 +1607,7 @@
        "dativo-excepciones": "Enlace dativo y excepciones al octeto",
        "resonancia": "Resonancia"
       },
-      "terminos": 55
+      "terminos": 57
      },
      "apertura": "/contenido/aperturas/quimica/enlace-quimico.js"
     },
@@ -1715,7 +1715,7 @@
        "sales": "Sales haloideas y oxisales",
        "sales-acidas-basicas-hidratadas": "Sales ácidas, básicas e hidratadas"
       },
-      "terminos": 40
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/quimica/nomenclatura-inorganica.js"
     },
@@ -1774,7 +1774,7 @@
        "formula-empirica-molecular": "Fórmula empírica y molecular",
        "leyes-ponderales": "Leyes ponderales"
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/quimica/mol-y-composicion.js"
     },
@@ -1830,7 +1830,7 @@
        "cambio-eo": "Electrones perdidos, electrones ganados",
        "ion-electron": "Ion-electrón: ácido y básico"
       },
-      "terminos": 52
+      "terminos": 53
      },
      "apertura": "/contenido/aperturas/quimica/reacciones-y-balance.js"
     },
@@ -2207,25 +2207,33 @@
       "algebra.exponenciales-y-logaritmos"
      ],
      "plantillas": [
+      "acidos-bases-practica",
       "acidos-bases",
       "quimica-conceptos"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/quimica/acidos-y-bases.js",
       "requiere": [
+       "/nucleo/elementos.js",
+       "/plantillas/acidos-bases/motor.js",
+       "/plantillas/acidos-bases-practica/motor.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/recta.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/nucleo/kit/piezas/quim-acidos.js",
+       "/nucleo/kit/piezas/quim-soluciones.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
-       "acido-da-proton": "El ácido da, la base recibe",
+       "acido-da-proton": "Quién da el protón",
        "fuerte-no-es-concentrado": "Fuerte no es concentrado",
-       "ph-al-diluir": "El pH al diluir",
-       "neutralizacion": "Neutralizar no siempre da 7"
+       "ph-al-diluir": "La escala de pH",
+       "constante-de-acidez": "La constante de acidez",
+       "neutralizacion": "Neutralizar es contar moles",
+       "titulacion": "La titulación"
       },
-      "terminos": 33
+      "terminos": 59
      }
     },
     {
@@ -2277,7 +2285,7 @@
        "electrolisis-faraday": "La carga decide la masa",
        "pourbaix": "Potencial y pH en un mapa"
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {
@@ -4901,7 +4909,7 @@
        "mediana-hipotenusa": "Mediana relativa a la hipotenusa",
        "notables": "Triángulos rectángulos notables"
       },
-      "terminos": 69
+      "terminos": 70
      },
      "apertura": "/contenido/aperturas/geometria/congruencia.js"
     },
@@ -5397,6 +5405,7 @@
       "geometria.relaciones-metricas"
      ],
      "plantillas": [
+      "geo-rectas-planos",
       "geometria-espacio",
       "geo-proporcionalidad"
      ],
@@ -5409,14 +5418,14 @@
       ],
       "ideas": 6,
       "titulos": {
-       "recta-perpendicular": "Perpendicular a todo el plano",
-       "proyeccion-y-angulo": "La sombra que mide el ángulo",
-       "tres-perpendiculares": "Tres perpendiculares",
-       "diedro": "El diedro se mide de canto",
-       "rectas-cruzadas": "Rectas que se cruzan sin tocarse",
-       "triedro": "Tres caras que cierran"
+       "recta-perpendicular": "Recta perpendicular a un plano",
+       "proyeccion-y-angulo": "Proyección y ángulo con el plano",
+       "tres-perpendiculares": "Teorema de las tres perpendiculares",
+       "diedro": "Ángulo diedro",
+       "rectas-cruzadas": "Rectas cruzadas: ángulo y distancia",
+       "triedro": "Ángulo triedro"
       },
-      "terminos": 43
+      "terminos": 72
      }
     },
     {
@@ -5519,7 +5528,7 @@
        "tronco-de-prisma": "Corte oblicuo: el promedio",
        "semejanza-de-solidos": "Escala al cubo"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -5821,7 +5830,7 @@
        "vueltas-rueda": "Número de vueltas de una rueda",
        "faja-y-eje": "Ruedas unidas: faja y eje"
       },
-      "terminos": 43
+      "terminos": 44
      },
      "apertura": "/contenido/aperturas/trigonometria/longitud-de-arco-y-sector.js"
     },
@@ -6254,6 +6263,7 @@
       "trigonometria.arcos-compuestos"
      ],
      "plantillas": [
+      "trig-multiples",
       "identidades-trig",
       "trig-identidades"
      ],
@@ -6261,16 +6271,18 @@
       "archivo": "/contenido/teoria/trigonometria/arcos-multiples.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/nucleo/kit/piezas/trig-ct.js"
       ],
-      "ideas": 4,
+      "ideas": 5,
       "titulos": {
        "angulo-doble": "El doble del ángulo",
+       "tangente-doble": "La tangente del doble",
        "degradacion": "Bajar la potencia",
        "angulo-mitad": "El signo de la mitad",
        "angulo-triple": "El triple y su cubo"
       },
-      "terminos": 30
+      "terminos": 50
      }
     },
     {
@@ -6525,7 +6537,7 @@
        "proyecciones-tangentes": "La base, suma de dos sombras",
        "rumbos": "Rumbo: desde norte o sur"
       },
-      "terminos": 38
+      "terminos": 37
      }
     },
     {
@@ -6573,7 +6585,7 @@
        "cevianas": "El largo de una ceviana",
        "area-cuadrilatero": "Un cuadrilátero, dos diagonales"
       },
-      "terminos": 38
+      "terminos": 39
      }
     },
     {
@@ -8398,6 +8410,31 @@
     "/plantillas/acidos-bases/index.html",
     "/plantillas/acidos-bases/motor.js",
     "/plantillas/acidos-bases/papel.json"
+   ],
+   "rehacer": true
+  },
+  "acidos-bases-practica": {
+   "id": "acidos-bases-practica",
+   "titulo": "Ácidos y bases",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "quimica.acidos-y-bases"
+   ],
+   "url": "#/practica/acidos-bases-practica",
+   "ideas": [
+    "acido-da-proton",
+    "fuerte-no-es-concentrado",
+    "ph-al-diluir",
+    "constante-de-acidez",
+    "neutralizacion",
+    "titulacion"
+   ],
+   "papel": "/plantillas/acidos-bases-practica/papel.json",
+   "archivos": [
+    "/plantillas/acidos-bases-practica/generador.js",
+    "/plantillas/acidos-bases-practica/papel.json"
    ]
   },
   "ampliadora": {
@@ -10865,6 +10902,30 @@
     "/plantillas/geo-razona-figuras/papel.json"
    ]
   },
+  "geo-rectas-planos": {
+   "id": "geo-rectas-planos",
+   "titulo": "Rectas y planos en el espacio",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "geometria.geometria-del-espacio"
+   ],
+   "url": "#/practica/geo-rectas-planos",
+   "ideas": [
+    "recta-perpendicular",
+    "proyeccion-y-angulo",
+    "tres-perpendiculares",
+    "diedro",
+    "rectas-cruzadas",
+    "triedro"
+   ],
+   "papel": "/plantillas/geo-rectas-planos/papel.json",
+   "archivos": [
+    "/plantillas/geo-rectas-planos/generador.js",
+    "/plantillas/geo-rectas-planos/papel.json"
+   ]
+  },
   "geo-relaciones-metricas": {
    "id": "geo-relaciones-metricas",
    "titulo": "Relaciones métricas",
@@ -11061,6 +11122,9 @@
     "/plantillas/geometria-espacio/index.html",
     "/plantillas/geometria-espacio/motor.js",
     "/plantillas/geometria-espacio/papel.json"
+   ],
+   "rehacer": [
+    "geometria.geometria-del-espacio"
    ]
   },
   "geometria-fuerzas": {
@@ -11164,7 +11228,8 @@
    ],
    "rehacer": [
     "trigonometria.identidades-fundamentales",
-    "trigonometria.arcos-compuestos"
+    "trigonometria.arcos-compuestos",
+    "trigonometria.arcos-multiples"
    ]
   },
   "impulso-grafica": {
@@ -14411,6 +14476,9 @@
    "archivos": [
     "/plantillas/trig-identidades/generador.js",
     "/plantillas/trig-identidades/papel.json"
+   ],
+   "rehacer": [
+    "trigonometria.arcos-multiples"
    ]
   },
   "trig-inversas": {
@@ -14435,6 +14503,29 @@
    "archivos": [
     "/plantillas/trig-inversas/generador.js",
     "/plantillas/trig-inversas/papel.json"
+   ]
+  },
+  "trig-multiples": {
+   "id": "trig-multiples",
+   "titulo": "Ángulo doble, mitad y triple: doble, tangente del doble, degradación, mitad y triple",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "trigonometria.arcos-multiples"
+   ],
+   "url": "#/practica/trig-multiples",
+   "ideas": [
+    "angulo-doble",
+    "tangente-doble",
+    "degradacion",
+    "angulo-mitad",
+    "angulo-triple"
+   ],
+   "papel": "/plantillas/trig-multiples/papel.json",
+   "archivos": [
+    "/plantillas/trig-multiples/generador.js",
+    "/plantillas/trig-multiples/papel.json"
    ]
   },
   "trig-oblicuangulos": {

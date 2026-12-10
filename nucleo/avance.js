@@ -534,6 +534,24 @@
     { u: 'algebra.numeros-complejos', p: 'prediccionNC', e: 'estudiadaNC',
       cambian: ['forma-binomica', 'por-i-gira', 'conjugado-modulo', 'polar', 'raices', 'regiones'],
       antes: ['por-i-gira', 'forma-binomica', 'conjugado-modulo', 'polar', 'raices', 'regiones'] },
+    // Etapa 16 (10 dic): Rectas y planos en el espacio conservó sus seis ids, los seis con otra Predice
+    // (docs/etapa16/propuesta-geometria.md, decisión 2). No sumó ni quitó ideas: quien terminó las seis conserva
+    // «Ya la estudié».
+    { u: 'geometria.geometria-del-espacio', p: 'prediccionGE', e: 'estudiadaGE',
+      cambian: ['recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro', 'rectas-cruzadas', 'triedro'],
+      antes: ['recta-perpendicular', 'proyeccion-y-angulo', 'tres-perpendiculares', 'diedro', 'rectas-cruzadas', 'triedro'] },
+    // Etapa 16 (10 dic): Ácidos y bases conservó acido-da-proton, fuerte-no-es-concentrado, ph-al-diluir y neutralizacion;
+    // acido-da-proton, ph-al-diluir y neutralizacion tienen otra Predice (fuerte-no-es-concentrado conserva la suya, con
+    // los mismos ids de opción), y sumó constante-de-acidez y titulacion (docs/etapa16/propuesta-quimica.md). Quien
+    // terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'quimica.acidos-y-bases', p: 'prediccionAB', e: 'estudiadaAB',
+      cambian: ['acido-da-proton', 'ph-al-diluir', 'neutralizacion'],
+      antes: ['acido-da-proton', 'fuerte-no-es-concentrado', 'ph-al-diluir', 'neutralizacion'] },
+    // Etapa 16 (10 dic): Ángulo doble, mitad y triple conservó sus cuatro ids (angulo-doble, degradacion, angulo-mitad y
+    // angulo-triple), los cuatro con otra Predice, y sumó tangente-doble (docs/etapa16/propuesta-trigonometria.md).
+    // Quien terminó las cuatro de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.arcos-multiples', p: 'prediccionAM', e: 'estudiadaAM',
+      cambian: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'], antes: ['angulo-doble', 'degradacion', 'angulo-mitad', 'angulo-triple'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
