@@ -1,0 +1,96 @@
+{
+  "titulo": "Mezclas y aleaciones: precio medio, concentración, aspa, retirar y reponer, venta y quilates: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Armado con el generador del módulo, en el formato de herramientas/papel-generador.js, con semillas elegidas para que haya un problema de cada idea y la letra correcta quede repartida (auditor, 10 dic 2026).",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "A 20 L de emoliente al 50 % de extracto se le agregan 5 L de agua. ¿Qué concentración de extracto tiene ahora? Datos: Parte pura = concentración ÷ 100 × total de la mezcla. Concentración (%) = parte pura ÷ total de la mezcla × 100. El agua no trae parte pura: está al 0 %. Alternativas: A) 45 %   B) 40 %   C) 25 %   D) 50 %   E) 37,5 %",
+      "respuesta": "B) 40 %",
+      "pasos": [
+        "Parte pura: 0,5 × 20 = 10.",
+        "En el total nuevo: 10 ÷ 25 × 100 = 40.",
+        "Respuesta: 40 %."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un molino mezcla 6 kg de cebada de S/ 4 el kilo con 10 kg de cañihua de S/ 12 el kilo. ¿A cuánto le sale el kilo de la mezcla? Datos: Costo de un ingrediente = su cantidad × su precio por unidad. Precio medio = costo total ÷ cantidad total. Alternativas: A) S/ 7   B) S/ 12   C) S/ 16   D) S/ 9   E) S/ 8",
+      "respuesta": "D) S/ 9",
+      "pasos": [
+        "Costo total: 6 × 4 + 10 × 12 = 144.",
+        "Entre los 16 kg: 144 ÷ 16 = 9.",
+        "Respuesta: S/ 9."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "En un taller se funden 24 g de oro de 15 quilates con 6 g de oro de 24 quilates. ¿De cuántos quilates es la aleación que sale? Datos: Quilates = 24 × ley del oro. El oro puro es de 24 quilates. Al fundir se suman los pesos de metal fino y se suman los pesos totales. Alternativas: A) 16,8 quilates   B) 24 quilates   C) 19,5 quilates   D) 15 quilates   E) 22,2 quilates",
+      "respuesta": "A) 16,8 quilates",
+      "pasos": [
+        "Cada peso por sus quilates: 24 × 15 + 6 × 24 = 504.",
+        "Entre los 30 g: 504 ÷ 30 = 16,8.",
+        "Respuesta: 16,8 quilates."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una tostaduría de Sandia tiene 12 kg de café de segunda de S/ 25 el kilo y los mezcla con café de exportación de S/ 45, para que salga a S/ 39 el kilo. ¿Cuántos kilos de café de exportación necesita? Datos: Balance: lo que le falta a un ingrediente para la meta lo compensa lo que le sobra al otro. Aspa: las cantidades van en razón inversa a las distancias de cada valor a la meta. Alternativas: A) 12 kg   B) 14 kg   C) 28 kg   D) 6 kg",
+      "respuesta": "C) 28 kg",
+      "pasos": [
+        "Distancias a la meta: 39 − 25 = 14 y 45 − 39 = 6.",
+        "Razón inversa: 12 × 14 ÷ 6 = 28.",
+        "Respuesta: 28 kg."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "De un depósito con 10 L de emoliente al 30 % de extracto se sacan 4 L y se completa con agua. Se remueve y se hace lo mismo otra vez. ¿Qué concentración queda? Datos: En una mezcla bien removida, al sacar una fracción de ella sale esa misma fracción de la parte pura. El agua no trae parte pura: está al 0 %. Concentración (%) = parte pura ÷ total de la mezcla × 100. Alternativas: A) 18 %   B) 6 %   C) 9 %   D) 30 %   E) 10,8 %",
+      "respuesta": "E) 10,8 %",
+      "pasos": [
+        "Cada vez queda la fracción (10 − 4)/10 de la parte pura.",
+        "Primera vez: 30 × 6 ÷ 10 = 18.",
+        "Segunda vez: 18 × 6 ÷ 10 = 10,8.",
+        "Respuesta: 10,8 %."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Una bodega de Puno mezcla 4 kg de lentejas corrientes de S/ 6 el kilo con 8 kg de lentejas de primera de S/ 9 el kilo. Quiere ganar el 10 % del costo. ¿A cuánto debe vender el kilo? Datos: Costo de un ingrediente = su cantidad × su precio por unidad. Precio medio = costo total ÷ cantidad total. Con ganancia del p % del costo: precio de venta = costo × (1 + p/100). Alternativas: A) S/ 18   B) S/ 8,80   C) S/ 8,25   D) S/ 8",
+      "respuesta": "B) S/ 8,80",
+      "pasos": [
+        "Costo de cada kilo: 96 ÷ 12 = 8.",
+        "Con la ganancia: 8 × 1,1 = 8,8.",
+        "Respuesta: S/ 8,80."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un molino tiene 5 kg de cebada de S/ 5 el kilo y los mezcla con cañihua de S/ 13, para que salga a S/ 11 el kilo. ¿Cuántos kilos de cañihua necesita? Datos: Balance: lo que le falta a un ingrediente para la meta lo compensa lo que le sobra al otro. Aspa: las cantidades van en razón inversa a las distancias de cada valor a la meta. Alternativas: A) 6 kg   B) 2 kg   C) 5 kg   D) 15 kg",
+      "respuesta": "D) 15 kg",
+      "pasos": [
+        "Distancias a la meta: 11 − 5 = 6 y 13 − 11 = 2.",
+        "Razón inversa: 5 × 6 ÷ 2 = 15.",
+        "Respuesta: 15 kg."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una tostaduría de Sandia mezcla 40 kg de café de segunda de S/ 25 el kilo con 10 kg de café de exportación de S/ 45 el kilo. Quiere ganar el 40 % del costo. ¿A cuánto debe vender el kilo? Datos: Costo de un ingrediente = su cantidad × su precio por unidad. Precio medio = costo total ÷ cantidad total. Con ganancia del p % del costo: precio de venta = costo × (1 + p/100). Alternativas: A) S/ 40,60   B) S/ 29   C) S/ 49   D) S/ 69",
+      "respuesta": "A) S/ 40,60",
+      "pasos": [
+        "Costo de cada kilo: 1450 ÷ 50 = 29.",
+        "Con la ganancia: 29 × 1,4 = 40,6.",
+        "Respuesta: S/ 40,60."
+      ]
+    }
+  ]
+}

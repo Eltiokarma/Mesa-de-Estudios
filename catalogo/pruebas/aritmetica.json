@@ -213,7 +213,7 @@
     },
     "aspa-al-reves": {
       "respaldo": "hipotesis",
-      "describe": "Aplica la regla del aspa al revés: cruza mal las distancias"
+      "describe": "Pone la razón del aspa al revés: más del que está más lejos de la meta (MZ-ASPA)"
     },
     "resta-grados-como-litros": {
       "respaldo": "hipotesis",
@@ -538,6 +538,26 @@
     "solo-el-grupo-grande": {
       "respaldo": "hipotesis",
       "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
+    },
+    "concentracion-no-cambia": {
+      "respaldo": "hipotesis",
+      "describe": "Cree que la concentración no cambia al evaporarse el agua (MZ-IGUAL)"
+    },
+    "baja-como-el-peso": {
+      "respaldo": "hipotesis",
+      "describe": "Baja la concentración en la misma proporción que el peso (MZ-PROP)"
+    },
+    "suma-el-porcentaje-perdido": {
+      "respaldo": "hipotesis",
+      "describe": "Suma a la concentración el porcentaje de peso que se perdió (MZ-SUMA)"
+    },
+    "AR15-mitad-y-mitad": {
+      "respaldo": "parcial",
+      "describe": "Reparte mitad y mitad sin mirar dónde está la meta (AR15)"
+    },
+    "distancia-como-kilos": {
+      "respaldo": "hipotesis",
+      "describe": "Lee la distancia de un precio a la meta como si fueran kilos (MZ-DIST)"
     }
   },
   "pares": [
@@ -3545,6 +3565,142 @@
             "texto": "90 %",
             "valor": 90,
             "error": "suma-los-porcentajes-de-los-grupos"
+          }
+        ]
+      }
+    },
+    {
+      "par": "mz-01",
+      "plantilla": "mezclas-y-aleaciones",
+      "unidad": "aritmetica.mezclas-y-aleaciones",
+      "nombreUnidad": "Mezclas y aleaciones",
+      "mide": "Al evaporarse el agua, la parte pura no cambia y la concentración sube",
+      "A": {
+        "enunciado": "Una olla con 40 kg de almíbar al 18 % de azúcar hierve hasta que quedan 30 kg; solo se evapora agua. ¿Qué concentración de azúcar tiene ahora?",
+        "datos": {
+          "T0": 40,
+          "p0": 18,
+          "T1": 30
+        },
+        "opciones": [
+          {
+            "texto": "18 %",
+            "valor": 18,
+            "error": "concentracion-no-cambia"
+          },
+          {
+            "texto": "13,5 %",
+            "valor": 13.5,
+            "error": "baja-como-el-peso"
+          },
+          {
+            "texto": "24 %",
+            "valor": 24,
+            "correcta": true
+          },
+          {
+            "texto": "43 %",
+            "valor": 43,
+            "error": "suma-el-porcentaje-perdido"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una olla con 50 kg de salmuera al 12 % de sal hierve hasta que quedan 30 kg; solo se evapora agua. ¿Qué concentración de sal tiene ahora?",
+        "datos": {
+          "T0": 50,
+          "p0": 12,
+          "T1": 30
+        },
+        "opciones": [
+          {
+            "texto": "20 %",
+            "valor": 20,
+            "correcta": true
+          },
+          {
+            "texto": "7,2 %",
+            "valor": 7.2,
+            "error": "baja-como-el-peso"
+          },
+          {
+            "texto": "52 %",
+            "valor": 52,
+            "error": "suma-el-porcentaje-perdido"
+          },
+          {
+            "texto": "12 %",
+            "valor": 12,
+            "error": "concentracion-no-cambia"
+          }
+        ]
+      }
+    },
+    {
+      "par": "mz-02",
+      "plantilla": "mezclas-y-aleaciones",
+      "unidad": "aritmetica.mezclas-y-aleaciones",
+      "nombreUnidad": "Mezclas y aleaciones",
+      "mide": "Diseñar una mezcla desde su meta: más cantidad del ingrediente que está más cerca de la meta",
+      "A": {
+        "enunciado": "Se quiere 36 kg de mezcla que salga a S/ 6 el kilo, con arroz de S/ 4 el kilo y arroz de S/ 7 el kilo. ¿Cuántos kilos van del arroz de S/ 4?",
+        "datos": {
+          "T": 36,
+          "p1": 4,
+          "p2": 7,
+          "m": 6
+        },
+        "opciones": [
+          {
+            "texto": "24 kg",
+            "valor": 24,
+            "error": "aspa-al-reves"
+          },
+          {
+            "texto": "12 kg",
+            "valor": 12,
+            "correcta": true
+          },
+          {
+            "texto": "18 kg",
+            "valor": 18,
+            "error": "AR15-mitad-y-mitad"
+          },
+          {
+            "texto": "2 kg",
+            "valor": 2,
+            "error": "distancia-como-kilos"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se quiere 50 kg de mezcla que salga a S/ 7 el kilo, con cebada de S/ 4 el kilo y cebada de S/ 9 el kilo. ¿Cuántos kilos van de la cebada de S/ 4?",
+        "datos": {
+          "T": 50,
+          "p1": 4,
+          "p2": 9,
+          "m": 7
+        },
+        "opciones": [
+          {
+            "texto": "3 kg",
+            "valor": 3,
+            "error": "distancia-como-kilos"
+          },
+          {
+            "texto": "25 kg",
+            "valor": 25,
+            "error": "AR15-mitad-y-mitad"
+          },
+          {
+            "texto": "30 kg",
+            "valor": 30,
+            "error": "aspa-al-reves"
+          },
+          {
+            "texto": "20 kg",
+            "valor": 20,
+            "correcta": true
           }
         ]
       }
