@@ -971,17 +971,17 @@
   const focoJ = t => tres(H3, D3, { t, B: false, alt: `Un foco P a 4 m de altura, con su pie A a 3 m del borde ℓ de la pista; X es un punto del borde y PX mide ${f(largoPX(t))} m.` });
   // Ejemplo 14: dos rectas del plano que forman 60° en O y el punto P sobre esa abertura, con su pie A. OA lleva «?».
   function dosRectas60() {
-    const e = 0.2, O = [-2.6, 0, 0], u1 = [Math.cos(U.rad(30)), 0, Math.sin(U.rad(30))], u2 = [Math.cos(U.rad(30)), 0, -Math.sin(U.rad(30))];
-    const A = sum(O, [12 * e, 0, 0]), P = sum(A, [0, 8 * e, 0]), B1 = sum(O, por(u1, 6 * Math.sqrt(3) * e)), B2 = sum(O, por(u2, 6 * Math.sqrt(3) * e));
-    const ar = arco3(O, u1, u2, 0.8);
+    const e = 0.24, O = [-2.9, 0, 0], u1 = [Math.cos(U.rad(30)), 0, Math.sin(U.rad(30))], u2 = [Math.cos(U.rad(30)), 0, -Math.sin(U.rad(30))];
+    const A = sum(O, [12 * e, 0, 0]), P = sum(A, [0, 8 * e, 0]), B1 = sum(O, por(u1, 6 * Math.sqrt(3) * e));
+    const ar = arco3(O, u1, u2, 1.0);
     return acomodar({
       alt: 'Dos rectas del plano se cortan en O y forman 60°. P está sobre esa abertura, a 8 cm del plano, y a 10 cm de cada recta; A es su pie. OA lleva «?».',
-      alto: 230, tresD: TD, vista: { x: [-3.4, 3.4], y: [-2.0, 2.6] },
-      puntos: [pt('O', O, { rotulo: 'O', lado: 180 }), pt('A', A, { rotulo: 'A', lado: -40 }), pt('P', P, { rotulo: 'P', lado: 90 }),
-        pt('r1', sum(O, por(u1, 5.6)), { sinPunto: true }), pt('r2', sum(O, por(u2, 5.6)), { sinPunto: true }), pt('B1', B1, { sinPunto: true }), pt('B2', B2, { sinPunto: true })],
-      regiones: [plano(3.4, -2.2, 2.2), escuadra(A, [0, 1, 0], [-1, 0, 0], 0.26)],
+      alto: 240, tresD: { giro: -18, alza: 34 }, vista: { x: [-3.7, 3.7], y: [-2.3, 2.7] },
+      puntos: [pt('O', O, { rotulo: 'O', lado: 180 }), pt('A', A, { rotulo: 'A', lado: -20 }), pt('P', P, { rotulo: 'P', lado: 90 }),
+        pt('r1', sum(O, por(u1, 6.2)), { sinPunto: true }), pt('r2', sum(O, por(u2, 6.2)), { sinPunto: true }), pt('B1', B1, { sinPunto: true })],
+      regiones: [plano(3.5, -3.3, 3.3), escuadra(A, [0, 1, 0], [-1, 0, 0], 0.26)],
       segmentos: [{ de: 'O', a: 'r1', grosor: 'contorno' }, { de: 'O', a: 'r2', grosor: 'contorno' }, { de: 'P', a: 'A', color: 'i', grosor: 'variable', texto: '8 cm', lado: 1 },
-        { de: 'P', a: 'B1', color: 'o', grosor: 'variable', texto: '10 cm' }, { de: 'P', a: 'B2', color: 'o', grosor: 'variable', discontinua: true },
+        { de: 'P', a: 'B1', color: 'o', grosor: 'variable', texto: '10 cm', lado: 1 },
         { de: 'O', a: 'A', grosor: 'contorno', discontinua: true, texto: '?', lado: -1 }],
       curvas: [{ puntos: ar.puntos, color: 'h' }], rotulos: [palabra(ar.rotulo, '60°', { color: 'h' })],
     });
@@ -1093,7 +1093,7 @@
     hecho: 'El agua de un techo baja derecho a la canaleta',
     parrafos: [
       'En un techo de calamina inclinado, la lluvia no baja en diagonal: cada gota corre por la línea de mayor pendiente y llega a la canaleta del borde formando un ángulo recto con ella. Por eso las ondas de la calamina se colocan en esa misma dirección.',
-      'Es el teorema de las tres perpendiculares, con la canaleta en el papel de recta horizontal del techo. Si desde la gota se baja una perpendicular al plano horizontal que pasa por la canaleta, y desde ese pie otra perpendicular a la canaleta, el camino de la gota es la tercera: el más corto y el más empinado.',
+      'Aquí aparecen las tres perpendiculares del teorema, con la canaleta en el papel de recta horizontal del techo. Si desde la gota se baja una perpendicular al plano horizontal que pasa por la canaleta, y desde ese pie otra perpendicular a la canaleta, el camino de la gota es la tercera: el más corto y el más empinado.',
     ],
     pregunta: {
       texto: 'En la ladera plana de un cerro, un sendero va horizontal. ¿Por dónde baja el agua de lluvia que cae más arriba hasta llegar al sendero?',

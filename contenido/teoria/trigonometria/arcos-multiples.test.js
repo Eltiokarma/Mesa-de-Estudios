@@ -187,6 +187,7 @@ test('«En el mundo»: fuente, una correcta, y ningún distractor numérico a me
   assert.ok(cerca(t2(1 / 5), 5 / 12)); assert.ok(cerca(t2(t2(1 / 5)), 120 / 119));
   assert.ok(cerca(sen(40), sen(140))); assert.ok(cerca(sen(30), sen(150)));
   assert.ok(cerca((1 - 0.98) / 2, 0.01)); assert.ok(cerca(4 * cos(20) ** 3 - 3 * cos(20), 0.5));
+  assert.ok(cerca(4 * cos(50) ** 3 - 3 * cos(50), -Math.sqrt(3) / 2));
 });
 
 test('prueba del curso: am-01 y am-02 no aparecen en la unidad', () => {
@@ -204,4 +205,57 @@ test('avance: las marcas de la Etapa 16 están en nucleo/avance.js', () => {
   const A = require('../../../nucleo/avance.js'), est = {};
   A.migrar(est);
   assert.equal(est.prediccionAM, 1); assert.equal(est.estudiadaAM, 1);
+});
+
+// ---------- Auditoría (10 dic): cada prueba falla con la versión anterior ----------
+test('auditoría: los Datos no traen las soluciones de una ecuación ni el paso del seno de 18°', () => {
+  for (const idea of def.ideas) for (const e of idea.ejemplos) for (const d of e.datos || []) {
+    assert.ok(!/Las soluciones de/.test(plano(d)), `${idea.id} «${plano(e.titulo)}»: ${plano(d)}`);
+    assert.ok(!/sen 2x = cos 3x/.test(plano(d)), `${idea.id} «${plano(e.titulo)}»: ${plano(d)}`);
+  }
+});
+
+test('auditoría: «a» es un número (tabla de letras), nunca un ángulo', () => {
+  const G = require('../../../plantillas/trig-multiples/generador.js');
+  const textos = def.ideas.flatMap(i => i.ejemplos.flatMap(e => e.datos || []).concat(Array.from({ length: 60 }, (_, s) => i.ahoraTu.generar(s).datos).flat()));
+  for (let s = 0; s < 200; s++) textos.push(...G.generar(s).datos);
+  for (const t of textos) assert.ok(!/ángulo a\b|(sen|cos|tan)²?\s?2?a\b/.test(plano(t)), plano(t));
+});
+
+test('auditoría: «En el mundo» no escribe en el párrafo la igualdad que su pregunta pide', () => {
+  for (const idea of def.ideas) {
+    const lineas = idea.mundo.parrafos.flat().filter(x => x && x.linea).map(x => plano(x.linea));
+    const q = plano(idea.mundo.pregunta.texto);
+    for (const l of lineas) { const izq = l.split('=')[0].trim(); assert.ok(!(izq.length > 3 && q.includes(izq)), `${idea.id}: «${l}» responde «${q}»`); }
+  }
+});
+
+test('auditoría: ningún distractor a menos del 3 % de la correcta («Ahora tú» y práctica)', () => {
+  const G = require('../../../plantillas/trig-multiples/generador.js');
+  const num = t => { try { const v = valor(plano(t)); return Number.isFinite(v) ? v : null; } catch (e) { return null; } };
+  const mira = (ops, donde) => { const c = ops.find(o => o.correcta), vc = num(c.texto); if (vc === null || vc === 0) return;
+    for (const o of ops) if (!o.correcta && num(o.texto) !== null) assert.ok(Math.abs(num(o.texto) - vc) > 0.03 * Math.abs(vc), `${donde}: ${plano(o.texto)} contra ${plano(c.texto)}`); };
+  for (const idea of def.ideas) for (let s = 0; s < 400; s++) mira(idea.ahoraTu.generar(s).opciones, `${idea.id} ${s}`);
+  for (const t of G.TIPOS) for (let s = 0; s < 200; s++) mira(G.generar(s, { tipo: t }).alternativas, `${t} ${s}`);
+});
+
+test('auditoría: concordancia de «positiva» y «negativa» con tangente, cotangente y razón', () => {
+  const G = require('../../../plantillas/trig-multiples/generador.js');
+  const mal = /(tangente|razón) es (positivo|negativo)\b|cotangente son (positivos|negativos)/;
+  for (const idea of def.ideas) for (let s = 0; s < 400; s++) for (const o of idea.ahoraTu.generar(s).opciones) assert.ok(!mal.test(plano(o.siFuera || '')), plano(o.siFuera));
+  for (const t of G.TIPOS) for (let s = 0; s < 200; s++) for (const a of G.generar(s, { tipo: t }).alternativas) assert.ok(!mal.test((a.error || {}).explicacion || ''), (a.error || {}).explicacion);
+});
+
+test('auditoría: los ejemplos de nivel 2 y 3 con cuadrante traen figura, sin la canastilla en su sitio', () => {
+  for (const idea of def.ideas) for (const e of idea.ejemplos) {
+    if (e.nivel < 2 || !/cuadrante|° < x </.test(plano(e.enunciado))) continue;
+    assert.ok(e.figura, `${idea.id} «${plano(e.titulo)}» sin figura`);
+  }
+  const conFig = def.ideas.flatMap(i => i.ejemplos).filter(e => e.figura).length;
+  assert.ok(conFig >= 12, `${conFig} ejemplos con figura`);
+});
+
+test('auditoría: lo que la regla de la tangente del doble dice del seno y el coseno se ve antes en «Mira»', () => {
+  const t = plano(def.ideas[1].mira.pasos.map(p => p.ecuacion || ''));
+  assert.ok(/1 \+ tan²x/.test(t), t);
 });
