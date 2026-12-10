@@ -1930,7 +1930,7 @@
   const D_K = 'Quilates = 24 × ley del oro. El oro puro es de 24 quilates.';
   const D_CU = 'El cobre no tiene oro: entra con ley 0 (0 quilates).';
   const D_FUND = 'Al fundir se suman los pesos de metal fino y se suman los pesos totales.';
-  const qt = v => `${f2(v)} quilates`;
+  const qt = v => `${f2(v)} ${Math.abs(v - 1) < 1e-9 ? 'quilate' : 'quilates'}`;
   const joyaFig = (oro, cu) => fig(fila([it('lingote', 'Oro puro', [gr(oro)], { tam: 0.6 + 0.01 * oro }), it('lingote', 'Cobre', [gr(cu)], { tam: 0.6 + 0.01 * cu }), it('anillo', 'Aleación', [D(gr(oro + cu)), V(qt(24 * oro / (oro + cu)))])], ['+', '=']));
   const KS = [10, 12, 14, 15, 16, 18, 20, 21, 22], WS = [4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 36, 40, 48];
   function casoConv(r, modo, idea = 'quilates') {
@@ -1983,7 +1983,7 @@
     for (let i = 0; i < 1500; i++) {
       const K1 = r.elegir(KS), K2 = r.elegir(KS), W = r.elegir(WS), modo = K2 < K1 ? 'cobre' : 'oro';
       const x = modo === 'cobre' ? W * K1 / K2 - W : W * (K2 - K1) / (24 - K2);
-      if (K1 === K2 || !entero(x) || x <= 0 || x > 60 || usado(idea, `ag|${W}|${K1}|${K2}`)) continue;
+      if (K1 === K2 || Math.abs(K1 - K2) === 1 || 24 - K2 === 1 || !entero(x) || x <= 0 || x > 60 || usado(idea, `ag|${W}|${K1}|${K2}`)) continue;
       return { modo, K1, K2, W, x, Tf: W + x, d: Math.abs(K1 - K2) };
     }
     throw new Error('casoAgr');

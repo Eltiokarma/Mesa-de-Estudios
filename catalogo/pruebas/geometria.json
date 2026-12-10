@@ -2842,29 +2842,29 @@
       "unidad": "geometria.geometria-del-espacio",
       "mide": "La distancia de un punto en alto a una recta del piso sale de las tres perpendiculares: la hipotenusa de la altura y la distancia del pie a la recta; ni la altura, ni la suma, ni la resta de cuadrados",
       "A": {
-        "enunciado": "Una lámpara está en la punta de un poste vertical de 8 m. El pie del poste está a 15 m del borde recto de una cancha, medidos en perpendicular al borde. ¿A qué distancia está la lámpara del borde?",
+        "enunciado": "Una lámpara cuelga 8 dm por debajo de un techo plano. El gancho del techo que la sostiene está a 15 dm de la arista donde el techo se une con una pared. ¿Cuánto hay de la lámpara a esa arista?",
         "datos": {
           "h": 8,
           "d": 15
         },
         "opciones": [
           {
-            "texto": "23 m",
+            "texto": "23 dm",
             "valor": 23,
             "error": "GE-ESP6"
           },
           {
-            "texto": "17 m",
+            "texto": "17 dm",
             "valor": 17,
             "correcta": true
           },
           {
-            "texto": "8 m",
+            "texto": "8 dm",
             "valor": 8,
             "error": "GE-ESP5"
           },
           {
-            "texto": "12,69 m",
+            "texto": "12,69 dm",
             "valor": 12.69,
             "error": "GE-ESP6-resta"
           }

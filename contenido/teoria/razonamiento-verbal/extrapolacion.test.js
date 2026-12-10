@@ -13,8 +13,7 @@
 //   Fugas: ni la más larga, ni la más corta (en palabras y en letras), ni la que más repite el texto, ni la que trae
 //   conector, ni las reglas de forma propias de esta unidad (la que duda, la que dice «no se sabe» o «nada», la que
 //   niega, la que trae coma o dos puntos, la que dice «igual», la que trae «si») aciertan más que el azar más 10 puntos
-//   ni menos que el azar menos 10. PENDIENTE del cierre: «la que menos repite el texto» queda en 11 a 15 % (azar 25 %):
-//   se exige azar − 15.
+//   ni menos que el azar menos 10.
 //   Motores: la tabla del condicional (idea 2) y las dependencias (idea 3) se recalculan aquí por otro camino.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -42,7 +41,7 @@ const CLAVE = {
   "Un panel solar rinde bien cuan": "bien", // Paneles solares
   "La trucha engorda bien en agua": "igual", // Truchas de criadero
   "En el turno mañana juntaron mi": "algo", // Reciclaje de botellas
-  "En los últimos tres años, el l": "vuelva", // El nivel del lago
+  "En los últimos tres años, el l": "bajar", // El nivel del lago
   "En mi aula se lee bien sin pre": "esas", // Aula con ventanas
   "En las pozas, el agua salada s": "casi", // Pozas de sal
   "En 4.º A, las notas de Matemát": "C no", // Tutoría entre compañeros
@@ -215,7 +214,7 @@ test('fugas: la correcta no se adivina por ser la más larga, la más corta, la 
       if (process.env.FUGAS) console.log(`FUGA ${nombre} | ${r} | ${(100 * ac).toFixed(0)} | azar ${(100 * azar).toFixed(0)}`);
       assert.ok(ac <= azar + 0.1, `${nombre}: ${r} acierta ${(100 * ac).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %)`);
       // Al revés también es fuga (auditoría del 3 dic): si una regla casi nunca acierta, descartar esa opción ayuda sin leer.
-      assert.ok(ac >= azar - (r === 'la que menos repite' ? 0.15 : 0.1), `${nombre}: ${r} acierta solo ${(100 * ac).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %): descartarla ayuda sin leer`);
+      assert.ok(ac >= azar - 0.1, `${nombre}: ${r} acierta solo ${(100 * ac).toFixed(0)} % (azar ${(100 * azar).toFixed(0)} %): descartarla ayuda sin leer`);
     }
   }
 });

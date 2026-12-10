@@ -132,6 +132,11 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 16 (10 dic): Mezclas y aleaciones conservó precio-medio, aspa y quilates, los tres con otra Predice; quitó
+    // alcohol y sumó concentracion, retirar-reponer y venta (docs/etapa16/propuesta-aritmetica.md, decisión 5). Quien
+    // terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'aritmetica.mezclas-y-aleaciones', p: 'prediccionMZ', e: 'estudiadaMZ',
+      cambian: ['precio-medio', 'aspa', 'quilates'], antes: ['precio-medio', 'aspa', 'alcohol', 'quilates'] },
     // Etapa 16 (10 dic): Corriente eléctrica y circuitos conservó sus seis ids, los seis con otra Predice y en otro orden
     // (serie-paralelo pasa antes de fem-y-medidores), sin sumar ideas (docs/etapa16/propuesta-fisica.md): «Ya la estudié»
     // no se toca.

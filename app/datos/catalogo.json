@@ -993,6 +993,7 @@
       "fisica.electrostatica"
      ],
      "plantillas": [
+      "fis-circuitos",
       "circuitos-cc",
       "circuitos-mallas",
       "circuitos-joule"
@@ -3364,6 +3365,7 @@
       "trigonometria.razones-trigonometricas-agudas"
      ],
      "plantillas": [
+      "complejos-practica",
       "numeros-complejos",
       "ecuaciones-polinomiales"
      ],
@@ -4011,6 +4013,7 @@
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "mezclas-y-aleaciones",
       "mezclas",
       "porcentajes-planteo"
      ],
@@ -9708,7 +9711,8 @@
     "/plantillas/ecuaciones-polinomiales/papel.json"
    ],
    "rehacer": [
-    "algebra.ecuaciones-polinomiales"
+    "algebra.ecuaciones-polinomiales",
+    "algebra.numeros-complejos"
    ]
   },
   "ecuaciones-polinomiales-practica": {
@@ -10076,6 +10080,30 @@
    "archivos": [
     "/plantillas/fis-calor/generador.js",
     "/plantillas/fis-calor/papel.json"
+   ]
+  },
+  "fis-circuitos": {
+   "id": "fis-circuitos",
+   "titulo": "Corriente eléctrica y circuitos",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "fisica.corriente-y-circuitos"
+   ],
+   "url": "#/practica/fis-circuitos",
+   "ideas": [
+    "no-se-gasta",
+    "ohm-resistividad",
+    "serie-paralelo",
+    "fem-y-medidores",
+    "kirchhoff",
+    "potencia-joule"
+   ],
+   "papel": "/plantillas/fis-circuitos/papel.json",
+   "archivos": [
+    "/plantillas/fis-circuitos/generador.js",
+    "/plantillas/fis-circuitos/papel.json"
    ]
   },
   "fis-dinamica": {
@@ -11638,7 +11666,8 @@
     "/plantillas/mezclas/index.html",
     "/plantillas/mezclas/motor.js",
     "/plantillas/mezclas/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "mezclas-y-aleaciones": {
    "id": "mezclas-y-aleaciones",
@@ -11895,6 +11924,9 @@
     "/plantillas/numeros-complejos/index.html",
     "/plantillas/numeros-complejos/motor.js",
     "/plantillas/numeros-complejos/papel.json"
+   ],
+   "rehacer": [
+    "algebra.numeros-complejos"
    ]
   },
   "numeros-reales": {
@@ -12255,7 +12287,8 @@
     "/plantillas/porcentajes-planteo/papel.json"
    ],
    "rehacer": [
-    "aritmetica.porcentajes"
+    "aritmetica.porcentajes",
+    "aritmetica.mezclas-y-aleaciones"
    ]
   },
   "porcentajes-sucesivos": {

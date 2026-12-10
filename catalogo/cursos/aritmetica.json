@@ -209,7 +209,7 @@
       "potencial_visual": "medio",
       "grado": 4,
       "requiere": ["aritmetica.porcentajes"],
-      "plantillas": ["mezclas", "porcentajes-planteo"],
+      "plantillas": ["mezclas-y-aleaciones", "mezclas", "porcentajes-planteo"],
       "investigacion": "docs/investigacion/aritmetica-razonamiento-ideas-erroneas.md"
     },
     {

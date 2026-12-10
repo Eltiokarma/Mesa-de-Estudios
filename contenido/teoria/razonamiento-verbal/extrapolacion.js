@@ -327,7 +327,7 @@
     'el abono se repite; del riego, que también estuvo, el caso no dice nada.', [
       ['falta', 'Darán el doble: tendrán el mismo abono.', 'el abono es una parte; falta saber si las regarán dos veces por semana.'],
       ['cer', 'Darán el doble con toda seguridad.', 'el mural cuenta lo que pasó una vez con abono y riego: no promete nada seguro.'],
-      ['no', 'No darán nada: son otras habas.', 'que sean otras habas no impide llevar la idea con sus condiciones.'],
+      ['no', 'Quizá no den nada: son otras habas.', 'que sean otras habas no impide llevar la idea con sus condiciones.'],
       ['mun', 'Las lombrices se compran en la feria.', 'el mural no dice de dónde salen las lombrices.'],
     ]), 'E'],
     [Q(T('Pasajeros del bus', ['cuaderno', 'Cuaderno del cobrador', 'don Hugo, cobrador', ''], [
@@ -337,7 +337,7 @@
       ['falta', 'Seguirán aumentando, porque la carretera sigue asfaltada.', 'la carretera sigue, y cambia el pasaje, que era la otra condición.'],
       ['cer', 'Ningún pasajero volverá a subir al bus.', 'el cuaderno no permite asegurar tanto: deja de apoyar el aumento, nada más.'],
       ['lit', 'Desde que asfaltaron la carretera, cada mes hay más pasajeros.', 'eso pasó con el pasaje de antes; la pregunta es por el pasaje al doble.'],
-      ['ext', 'Don Hugo comprará un bus más grande.', 'el cuaderno no habla de comprar buses.'],
+      ['ext', 'Don Hugo podría comprar un bus más grande.', 'el cuaderno no habla de comprar buses.'],
     ]), 'B'],
   ];
   const AHORA_1 = [
@@ -450,7 +450,7 @@
     ]), 'El próximo año, si vuelve a llover poco.', 'Probablemente el lago vuelva a bajar.',
     'tres años de poca lluvia y de bajada apoyan que, con poca lluvia otra vez, vuelva a bajar.', [
       ['cer', 'El lago bajará veinte centímetros exactos, sin duda.', 'tres años apoyan lo probable, no una cifra exacta ni segura.'],
-      ['mun', 'El lago podría subir, porque después de bajar toca que suba.', 'el cartel no dice que después de bajar toque subir.'],
+      ['mun', 'El lago podría subir en el próximo año.', 'el cartel cuenta tres años de bajada con poca lluvia: nada apoya una subida.'],
     ]),
     Q(T('Aula con ventanas', ['mural', 'Periódico mural del colegio', 'una alumna de 5.º', 'los alumnos'], [
       'En mi aula se lee bien sin prender focos, porque tiene ventanas grandes al este.', 'Nuestras clases son en la mañana.',
@@ -477,7 +477,7 @@
       ['falta', 'Las notas subirán igual, porque también habrá tutoría.', 'hay tutoría, y falta que el tutor haya aprobado el curso.'],
       ['cer', 'Las notas de 4.º C bajarán con toda seguridad.', 'el mural no permite asegurar una baja: quita el apoyo para esperar la mejora.'],
       ['lit', 'En 4.º A, las notas subieron con la tutoría.', 'eso es lo que pasó en 4.º A; la pregunta es por 4.º C.'],
-      ['mun', 'Los alumnos de 4.º C estudian menos que los de 4.º A.', 'el mural no compara cuánto estudia cada aula.'],
+      ['mun', 'En 4.º C quizá estudian menos que en 4.º A.', 'el mural no compara cuánto estudia cada aula.'],
     ]),
     Q(T('Cuyes de la asociación', ['folleto', 'Folleto de la asociación de criadores de Azángaro', 'la asociación', 'los socios'], [
       'Nuestros cuyes ganan peso rápido con alfalfa fresca todos los días.', 'También necesitan un galpón seco, sin corrientes de aire.',
@@ -640,8 +640,8 @@
   const P2 = Q(PUENTE, 'Hoy el puente está abierto.', 'Hoy el río no ha crecido.',
     'con el río crecido, el puente estaría cerrado. Está abierto: entonces el río no creció.', [
       ['nada', 'No se sabe si el río creció.', 'sí se sabe: con el río crecido, el puente estaría cerrado.'],
-      ['choca', 'El río creció, y abrieron el puente igual.', 'el cartel dice que, si el río crece, el puente se cierra.'],
-      ['ext', 'El río no crecerá en lo que queda del día.', 'el cartel no dice cuándo va a crecer el río.'],
+      ['choca', 'El río creció, y el puente sigue abierto.', 'el cartel dice que, si el río crece, el puente se cierra.'],
+      ['ext', 'El río crecerá hoy, y cerrarán el puente.', 'el cartel no dice cuándo va a crecer el río.'],
     ]);
 
   const RES_2 = [
@@ -704,8 +704,8 @@
     ]), 'Un cliente vuelve a los dos días, sin la boleta.', 'No le cambian el producto.',
     '«solo si» hace de la boleta un requisito: sin ella, no hay cambio, aunque esté dentro del plazo.', [
       ['basta', 'Se lo cambian: volvió dentro de los siete días.', 'el plazo se cumple, y falta la boleta, que es requisito.'],
-      ['nada', 'No se sabe si se lo cambian.', '«solo si» hace de la boleta un requisito: sin ella no hay cambio.'],
-      ['ext', 'Le devuelven su dinero.', 'el cartel habla de cambio, no de devolver dinero.'],
+      ['nada', 'No se sabe si hay cambio.', '«solo si» hace de la boleta un requisito: sin ella no hay cambio.'],
+      ['ext', 'Le devuelven su dinero dentro de los siete días.', 'el cartel habla de cambio, no de devolver dinero.'],
     ]),
     Q(T('Atención de la posta', ['puerta', 'Puerta de la posta de Atuncolla', 'la posta', 'los pacientes'], [
       'Si falta el doctor, la posta atiende solo emergencias.', 'Los domingos también atiende solo emergencias.',
@@ -799,7 +799,7 @@
     ]), 'Esta mañana no hay bandera roja.', 'El viento de hoy no es fuerte.',
     'con viento fuerte habría bandera roja. No la hay: entonces no hay viento fuerte.', [
       ['nada', 'No se sabe cómo está el viento.', 'con viento fuerte habría bandera roja, y no la hay.'],
-      ['ext', 'Las lanchas de hoy no saldrán llenas.', 'el cartel no dice cuánta gente viaja.'],
+      ['choca', 'Con bandera roja, las lanchas salen con viento.', 'el cartel dice que con bandera roja las lanchas no salen.'],
     ]),
   ];
   const L3_2 = [
@@ -1061,13 +1061,13 @@
     'la tranquilidad llegó con el semáforo; sin él, no hay en el texto de dónde sacarla.', [
       ['con', 'Los niños cruzarían igual de tranquilos.', 'la tranquilidad llegó con el semáforo.'],
       ['mas', 'El colegio entraría a otra hora.', 'la hora de entrada no depende del semáforo.'],
-      ['abs', 'Ningún niño podría cruzar la calle.', 'antes del semáforo también se cruzaba; el texto dice que ahora es más tranquilo.'],
+      ['abs', 'Ningún niño podría cruzar sin ayuda.', 'antes del semáforo también se cruzaba; el texto dice que ahora es más tranquilo.'],
     ]),
     Q(T('El frío de julio', ['mensaje', 'Grupo de la promoción', 'la tutora', ''], [
       'El paseo era el 15 de julio.', 'Lo pasamos a setiembre por el frío.', 'El lugar sigue siendo Sillustani.',
     ]), 'En julio no hace frío.', 'No habría esa razón para cambiar la fecha.',
     'la fecha se cambió por el frío; sin frío, ese cambio se queda sin su razón.', [
-      ['mas', 'El paseo habría sido en otro lugar.', 'el lugar no depende del frío: sigue siendo Sillustani.'],
+      ['mas', 'El paseo no habría sido en Sillustani.', 'el lugar no depende del frío: sigue siendo Sillustani.'],
       ['con', 'Igual lo habrían pasado a setiembre por el frío.', 'el cambio quita justo el frío.'],
       ['ext', 'El paseo quizá habría durado dos días.', 'el mensaje no dice cuánto dura.'],
     ]),
@@ -1132,7 +1132,7 @@
     ]), 'No pusieron la antena.', 'El pueblo seguiría sin señal.',
     'la señal llegó con la antena; sin ella, queda lo de antes: un pueblo sin señal.', [
       ['con', 'Igual habría señal de celular en el pueblo.', 'la señal llegó con la antena; el cuaderno no da otra fuente.'],
-      ['mas', 'La radio dejaría de escucharse.', 'la radio se oye «igual que antes»: no depende de la antena.'],
+      ['mas', 'La radio ya no se escucharía.', 'la radio se oye «igual que antes»: no depende de la antena.'],
     ]),
     Q(T('El vaso de leche', ['mural', 'Mural del comedor', 'las madres del comedor', 'las familias'], [
       'Desde marzo, el comedor da un vaso de leche a las siete.', 'Desde entonces, más niños llegan temprano.', 'El almuerzo se sigue sirviendo a la una.',
@@ -1150,7 +1150,7 @@
       ['con', 'Igual se cosecha dos veces al año.', 'la segunda cosecha llegó con el riego de la represa.'],
       ['mas', 'La helada de junio dejaría de dañar los cultivos.', 'la helada no depende de la represa: sigue igual.'],
       ['ext', 'Los agricultores se habrían ido a la ciudad.', 'el folleto no dice nada de irse.'],
-      ['abs', 'Nunca habría ninguna cosecha.', 'el folleto habla de dos cosechas con represa; sin ella, no dice que no haya ninguna.'],
+      ['abs', 'No habría nunca ninguna cosecha.', 'el folleto habla de dos cosechas con represa; sin ella, no dice que no haya ninguna.'],
     ]),
     Q(T('Menos truchas', ['mural', 'Mural de la asociación de pescadores', 'la asociación', 'los socios'], [
       'Este año entró menos agua a la laguna.', 'Además, se pescó en los meses de veda.', 'Por ambas razones hay menos truchas.',
@@ -1363,7 +1363,7 @@
     'es la misma razón del foco: lo que queda prendido en una sala vacía gasta por gusto.', [
       ['abs', 'Que nunca se use el ventilador.', 'la brigada no pide dejar de usar: pide no gastar por gusto.'],
       ['tema', 'Que abran las ventanas de la sala.', 'las ventanas eran para la luz; aquí el gasto es el ventilador prendido.'],
-      ['choca', 'Que da igual dejarlo prendido.', 'para la brigada, lo que queda prendido en una sala vacía gasta por gusto.'],
+      ['choca', 'Que da igual dejar prendido el ventilador.', 'para la brigada, lo que queda prendido en una sala vacía gasta por gusto.'],
     ]),
     Q(T('Vender en la puerta', ['mural', 'Mural de la dirección', 'la directora', 'los padres'], [
       'A la salida, los carritos de comida tapan la puerta del colegio.', 'Los alumnos salen a la pista para esquivarlos.', 'Pido que vendan en la vereda del frente.',

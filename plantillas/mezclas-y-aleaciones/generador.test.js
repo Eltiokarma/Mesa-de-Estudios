@@ -32,12 +32,12 @@ test('tipos por idea: cada idea da solo sus dos tipos, en 300 semillas, y el rec
   }
 });
 
-test('cuatro alternativas, una correcta; cada distractor a más del 2 % y su explicación dice su valor', () => {
+test('cuatro o cinco alternativas, una correcta; cada distractor a más del 2 % y su explicación dice su valor', () => {
   for (const idea of IDEAS) for (let s = 0; s < 300; s++) {
     const p = gen.generar(s, { idea }), c = p.alternativas.filter(a => a.correcta);
-    assert.equal(p.alternativas.length, 4, `${idea} ${s}`);
+    assert.ok(p.alternativas.length === 4 || p.alternativas.length === 5, `${idea} ${s}`);
     assert.equal(c.length, 1);
-    assert.equal(new Set(p.alternativas.map(a => a.texto)).size, 4, `${idea} ${s}: textos repetidos`);
+    assert.equal(new Set(p.alternativas.map(a => a.texto)).size, p.alternativas.length, `${idea} ${s}: textos repetidos`);
     for (const a of p.alternativas.filter(x => !x.correcta)) {
       assert.ok(Math.abs(a.valor - c[0].valor) >= 0.02 * Math.abs(c[0].valor), `${idea} ${s}: ${a.texto} pegado a ${c[0].texto}`);
       assert.ok(plano(a.explicacion).includes(a.texto), `${idea} ${s}: la explicación de ${a.texto} no dice su valor: ${plano(a.explicacion)}`);

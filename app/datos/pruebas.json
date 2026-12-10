@@ -1082,7 +1082,7 @@
     },
     "aspa-al-reves": {
      "respaldo": "hipotesis",
-     "describe": "Aplica la regla del aspa al revés: cruza mal las distancias"
+     "describe": "Pone la razón del aspa al revés: más del que está más lejos de la meta (MZ-ASPA)"
     },
     "resta-grados-como-litros": {
      "respaldo": "hipotesis",
@@ -1407,6 +1407,26 @@
     "solo-el-grupo-grande": {
      "respaldo": "hipotesis",
      "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
+    },
+    "concentracion-no-cambia": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que la concentración no cambia al evaporarse el agua (MZ-IGUAL)"
+    },
+    "baja-como-el-peso": {
+     "respaldo": "hipotesis",
+     "describe": "Baja la concentración en la misma proporción que el peso (MZ-PROP)"
+    },
+    "suma-el-porcentaje-perdido": {
+     "respaldo": "hipotesis",
+     "describe": "Suma a la concentración el porcentaje de peso que se perdió (MZ-SUMA)"
+    },
+    "AR15-mitad-y-mitad": {
+     "respaldo": "parcial",
+     "describe": "Reparte mitad y mitad sin mirar dónde está la meta (AR15)"
+    },
+    "distancia-como-kilos": {
+     "respaldo": "hipotesis",
+     "describe": "Lee la distancia de un precio a la meta como si fueran kilos (MZ-DIST)"
     }
    },
    "pares": [
@@ -4054,6 +4074,30 @@
     "QM-VREAC": {
      "respaldo": "hipotesis",
      "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "AB9": {
+     "respaldo": "parcial",
+     "describe": "Cree que toda mezcla de un ácido y una base queda neutra"
+    },
+    "E16": {
+     "respaldo": "parcial",
+     "describe": "Divide lo que sobra entre el volumen inicial del ácido y no entre el volumen total"
+    },
+    "AB7": {
+     "respaldo": "parcial",
+     "describe": "Da el pOH donde se pide el pH, o al revés"
+    },
+    "QM-SIN-THETA": {
+     "respaldo": "hipotesis",
+     "describe": "No cuenta los H⁺ o los OH⁻ que entrega cada fórmula"
+    },
+    "QM-THETA-REVES": {
+     "respaldo": "hipotesis",
+     "describe": "Pone el θ en la sustancia equivocada"
+    },
+    "E11": {
+     "respaldo": "parcial",
+     "describe": "Cree que volúmenes iguales de ácido y base se neutralizan siempre"
     }
    },
    "pares": [

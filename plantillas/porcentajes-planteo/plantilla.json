@@ -7,7 +7,7 @@
     "aritmetica.mezclas-y-aleaciones",
     "aritmetica.conjuntos"
   ],
-  "rehacer": ["aritmetica.porcentajes"],
+  "rehacer": ["aritmetica.porcentajes", "aritmetica.mezclas-y-aleaciones"],
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

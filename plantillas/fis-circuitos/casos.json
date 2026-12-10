@@ -1,0 +1,271 @@
+{
+ "plantilla": "fis-circuitos",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta; texto: lo que ve el alumno.",
+ "verificacion": "Script aparte (10 dic 2026, python3, fuera del repo), que no usa el generador ni el núcleo: fórmulas cerradas escritas a mano y su propio formato de número.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "serieCalor",
+    "nivel": 3,
+    "a": 2,
+    "b": 6,
+    "V": 12
+   },
+   "esperado": {
+    "respuesta": 13.5,
+    "texto": "13,5 W"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "kirchhoff",
+    "tipo": "nudoTres",
+    "nivel": 1,
+    "a": 3,
+    "b": 0.5
+   },
+   "esperado": {
+    "respuesta": 2.5,
+    "texto": "2,5 A"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "serieCalor",
+    "nivel": 3,
+    "a": 4,
+    "b": 6,
+    "V": 36
+   },
+   "esperado": {
+    "respuesta": 77.76,
+    "texto": "77,76 W"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "tresSerie",
+    "nivel": 1,
+    "a": 2,
+    "b": 5,
+    "c": 3,
+    "V": 36
+   },
+   "esperado": {
+    "respuesta": 3.6,
+    "texto": "3,6 A"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "kirchhoff",
+    "tipo": "cargador",
+    "nivel": 3,
+    "E": 18,
+    "R": 2
+   },
+   "esperado": {
+    "respuesta": 3.0,
+    "texto": "3 A"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "ohm-resistividad",
+    "tipo": "alambreMetro",
+    "nivel": 2,
+    "k": 2,
+    "L": 1.5,
+    "V": 30
+   },
+   "esperado": {
+    "respuesta": 10.0,
+    "texto": "10 A"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "kirchhoff",
+    "tipo": "nudoTres",
+    "nivel": 1,
+    "a": 5,
+    "b": 1.5
+   },
+   "esperado": {
+    "respuesta": 3.5,
+    "texto": "3,5 A"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "serieCalor",
+    "nivel": 3,
+    "a": 4,
+    "b": 12,
+    "V": 24
+   },
+   "esperado": {
+    "respuesta": 27.0,
+    "texto": "27 W"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "potenciaVI",
+    "nivel": 1,
+    "V": 220,
+    "I": 2.5
+   },
+   "esperado": {
+    "respuesta": 550.0,
+    "texto": "550 W"
+   }
+  },
+  {
+   "semilla": 9,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "potenciaVI",
+    "nivel": 1,
+    "V": 6,
+    "I": 1.5
+   },
+   "esperado": {
+    "respuesta": 9.0,
+    "texto": "9 W"
+   }
+  },
+  {
+   "semilla": 10,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "serieCalor",
+    "nivel": 3,
+    "a": 3,
+    "b": 12,
+    "V": 12
+   },
+   "esperado": {
+    "respuesta": 7.68,
+    "texto": "7,68 W"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "igualesParalelo",
+    "nivel": 2,
+    "n": 2,
+    "R": 24,
+    "V": 6
+   },
+   "esperado": {
+    "respuesta": 0.5,
+    "texto": "0,5 A"
+   }
+  },
+  {
+   "semilla": 12,
+   "entrada": {
+    "idea": "ohm-resistividad",
+    "tipo": "caliente",
+    "nivel": 3,
+    "R0": 50,
+    "a": 0.005,
+    "dT": 50
+   },
+   "esperado": {
+    "respuesta": 62.5,
+    "texto": "62,5 Ω"
+   }
+  },
+  {
+   "semilla": 13,
+   "entrada": {
+    "idea": "potencia-joule",
+    "tipo": "potenciaVI",
+    "nivel": 1,
+    "V": 220,
+    "I": 2
+   },
+   "esperado": {
+    "respuesta": 440,
+    "texto": "440 W"
+   }
+  },
+  {
+   "semilla": 14,
+   "entrada": {
+    "idea": "no-se-gasta",
+    "tipo": "bateriaDura",
+    "nivel": 2,
+    "mAh": 5000,
+    "mA": 400
+   },
+   "esperado": {
+    "respuesta": 12.5,
+    "texto": "12,5 h"
+   }
+  },
+  {
+   "semilla": 15,
+   "entrada": {
+    "idea": "kirchhoff",
+    "tipo": "pilasInternas",
+    "nivel": 2,
+    "n": 4,
+    "r": 0.5,
+    "R": 6
+   },
+   "esperado": {
+    "respuesta": 0.75,
+    "texto": "0,75 A"
+   }
+  },
+  {
+   "semilla": 16,
+   "entrada": {
+    "idea": "kirchhoff",
+    "tipo": "pilasInternas",
+    "nivel": 2,
+    "n": 4,
+    "r": 0.5,
+    "R": 2
+   },
+   "esperado": {
+    "respuesta": 1.5,
+    "texto": "1,5 A"
+   }
+  },
+  {
+   "semilla": 17,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "igualesParalelo",
+    "nivel": 2,
+    "n": 5,
+    "R": 24,
+    "V": 6
+   },
+   "esperado": {
+    "respuesta": 1.25,
+    "texto": "1,25 A"
+   }
+  }
+ ]
+}

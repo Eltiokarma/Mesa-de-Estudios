@@ -1,0 +1,23 @@
+{
+  "id": "fis-circuitos",
+  "titulo": "Corriente eléctrica y circuitos",
+  "formato": "predicciones",
+  "unidades": [
+    "fisica.corriente-y-circuitos"
+  ],
+  "temas": [
+    "Intensidad y densidad de corriente",
+    "Resistencia, resistividad y ley de Ohm",
+    "Fuerza electromotriz",
+    "Resistencias en serie y en paralelo",
+    "Leyes de Kirchhoff",
+    "Potencia y efecto Joule",
+    "Amperímetro y voltímetro"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

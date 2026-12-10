@@ -896,6 +896,17 @@ const V = {
     const si = d.n1 * d.p1 / 100 + d.n2 * d.p2 / 100, todos = d.n1 + d.n2;
     return { correcta: si / todos * 100, errores: { 'AR15-promedio-simple': (d.p1 + d.p2) / 2, 'suma-los-porcentajes-de-los-grupos': d.p1 + d.p2, 'solo-el-grupo-grande': d.n1 > d.n2 ? d.p1 : d.p2 } };
   },
+  // mz-01 y mz-02 (10 dic, etapa 16: «Mezclas y aleaciones»; reserva: las formas ya tienen 10 pares). Verificados aquí sin
+  // el generador: el azúcar en gramos antes y después de hervir, y los kilos del aspa por fuerza bruta sobre el balance.
+  'mz-01': d => {
+    const puro = d.T0 * 1000 * d.p0 / 100, perdido = (d.T0 - d.T1) / d.T0 * 100;
+    return { correcta: puro / (d.T1 * 1000) * 100, errores: { 'concentracion-no-cambia': d.p0, 'baja-como-el-peso': d.p0 * d.T1 / d.T0, 'suma-el-porcentaje-perdido': d.p0 + perdido } };
+  },
+  'mz-02': d => {
+    const xs = []; for (let c = 0; c <= d.T; c++) if (c * d.p1 + (d.T - c) * d.p2 === d.m * d.T) xs.push(c);
+    if (xs.length !== 1) return null;
+    return { correcta: xs[0], errores: { 'aspa-al-reves': d.T - xs[0], 'AR15-mitad-y-mitad': d.T / 2, 'distancia-como-kilos': d.m - d.p1 } };
+  },
   'ari-19': d => { const r = motor('potenciacion').menorMultiplicador(d.N, 3), e = r.errores;
     return { correcta: r.m, errores: { 'lo-hace-cuadrado-no-cubo': e.loHaceCuadrado, 'multiplica-por-lo-que-sobra': e.copiaExponente, 'multiplica-por-todos-los-primos': e.todosLosPrimos } }; },
   'ari-20': d => { const r = motor('potenciacion').cuadradosEntre(d.a, d.b), e = r.errores;
@@ -1059,6 +1070,14 @@ const V = {
     return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
   'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
     return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
+  // nc-01 y nc-02 (reserva, 10 dic, etapa 16 de álgebra: «Números complejos»). La plantilla complejos-practica no tiene
+  // motor: se rehace aquí. nc-01: z · z̄ multiplicando (a + bi)(a − bi) término por término. nc-02: el mayor |z| del disco
+  // |z − (a + bi)| ≤ R, recorriendo su borde grado por grado.
+  'nc-01': d => { const re = d.a * d.a - d.b * (-d.b), im = d.a * (-d.b) + d.b * d.a; if (im !== 0) throw new Error('nc-01: z · z̄ no salió real');
+    return { correcta: re, errores: { 'C04-resta-los-cuadrados': d.a * d.a - d.b * d.b, 'TAL-SUMA-PARTES-suma-las-partes': Math.abs(d.a) + Math.abs(d.b), 'TAL-DOBLE-dobla-en-vez-de-elevar': 2 * Math.abs(d.a) + 2 * Math.abs(d.b) } }; },
+  'nc-02': d => { let mayor = 0, menor = Infinity; for (let g = 0; g < 3600; g++) { const t = g * Math.PI / 1800, m = Math.hypot(d.a + d.R * Math.cos(t), d.b + d.R * Math.sin(t)); mayor = Math.max(mayor, m); menor = Math.min(menor, m); }
+    const h = Math.hypot(d.a, d.b); if (Math.abs(mayor - (h + d.R)) > 1e-3) throw new Error('nc-02: el mayor no es centro más radio');
+    return { correcta: Math.round(mayor), errores: { 'TAL-SOLO-CENTRO-modulo-del-centro': h, 'TAL-PIDE-OTRA-da-el-menor': Math.round(menor), 'TAL-SUMA-PARTES-suma-las-partes-del-centro': Math.abs(d.a) + Math.abs(d.b) + d.R } }; },
 
   // ---------------- Reserva de geometría (rutina de matemática C) ----------------
   // cg-01 a si-02: congruencia, segmentos-angulos y simetria (en "reserva": las formas de geometría ya tienen 10 pares;
@@ -1363,6 +1382,12 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // ab-01 y ab-02 (reserva, 10 dic, etapa 16: «Ácidos y bases»; las formas ya tienen 10 pares). El pH de la mezcla y el
+  // volumen de la equivalencia los da el motor de la escena (acidos-bases: mezclar, volumenEquivalencia).
+  'ab-01': d => { const m = motor('acidos-bases').mezclar({ acido: { C: d.Ca, mL: d.Va }, base: { C: d.Cb, mL: d.Vb } });
+    return { correcta: m.pH, errores: { AB9: 7, E16: Math.round(m.errores.sinSumarVolumenes * 100) / 100, AB7: m.pOH } }; },
+  'ab-02': d => { const r = motor('acidos-bases').volumenEquivalencia({ C: d.Ca, mL: d.Va, theta: d.ta }, { C: d.Cb, theta: d.tb });
+    return { correcta: r.mL, errores: { 'QM-SIN-THETA': r.errores.sinTheta, 'QM-THETA-REVES': d.Ca * d.Va * d.tb / (d.Cb * d.ta), E11: d.Va } }; },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 

@@ -3183,6 +3183,144 @@
           }
         ]
       }
+    },
+    {
+      "par": "nc-01",
+      "plantilla": "complejos-practica",
+      "unidad": "algebra.numeros-complejos",
+      "mide": "Producto de un complejo por su conjugado: z · z̄ = a² + b², un número real (San Marcos 2026-I, conjugado y módulo)",
+      "A": {
+        "enunciado": "Si z = 5 + 2i y z̄ es su conjugado, ¿cuánto vale z · z̄?",
+        "datos": {
+          "modelo": {
+            "a": 5,
+            "b": 2
+          }
+        },
+        "opciones": [
+          {
+            "texto": "21",
+            "valor": 21,
+            "error": "C04-resta-los-cuadrados"
+          },
+          {
+            "texto": "29",
+            "valor": 29,
+            "correcta": true
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "TAL-SUMA-PARTES-suma-las-partes"
+          },
+          {
+            "texto": "14",
+            "valor": 14,
+            "error": "TAL-DOBLE-dobla-en-vez-de-elevar"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Si z = 6 − 3i y z̄ es su conjugado, ¿cuánto vale z · z̄?",
+        "datos": {
+          "modelo": {
+            "a": 6,
+            "b": -3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "9",
+            "valor": 9,
+            "error": "TAL-SUMA-PARTES-suma-las-partes"
+          },
+          {
+            "texto": "18",
+            "valor": 18,
+            "error": "TAL-DOBLE-dobla-en-vez-de-elevar"
+          },
+          {
+            "texto": "27",
+            "valor": 27,
+            "error": "C04-resta-los-cuadrados"
+          },
+          {
+            "texto": "45",
+            "valor": 45,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "nc-02",
+      "plantilla": "complejos-practica",
+      "unidad": "algebra.numeros-complejos",
+      "mide": "El mayor módulo en un disco: la distancia del centro al origen más el radio (UNI, regiones en el plano complejo)",
+      "A": {
+        "enunciado": "Entre los complejos del disco |z − (6 + 8i)| ≤ 3, ¿cuál es el mayor valor de |z|?",
+        "datos": {
+          "modelo": {
+            "a": 6,
+            "b": 8,
+            "R": 3
+          }
+        },
+        "opciones": [
+          {
+            "texto": "10",
+            "valor": 10,
+            "error": "TAL-SOLO-CENTRO-modulo-del-centro"
+          },
+          {
+            "texto": "17",
+            "valor": 17,
+            "error": "TAL-SUMA-PARTES-suma-las-partes-del-centro"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "correcta": true
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "TAL-PIDE-OTRA-da-el-menor"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Entre los complejos del disco |z − (−5 + 12i)| ≤ 4, ¿cuál es el mayor valor de |z|?",
+        "datos": {
+          "modelo": {
+            "a": -5,
+            "b": 12,
+            "R": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "17",
+            "valor": 17,
+            "correcta": true
+          },
+          {
+            "texto": "9",
+            "valor": 9,
+            "error": "TAL-PIDE-OTRA-da-el-menor"
+          },
+          {
+            "texto": "21",
+            "valor": 21,
+            "error": "TAL-SUMA-PARTES-suma-las-partes-del-centro"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "TAL-SOLO-CENTRO-modulo-del-centro"
+          }
+        ]
+      }
     }
   ]
 }

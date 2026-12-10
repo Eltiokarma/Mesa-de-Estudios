@@ -164,14 +164,34 @@ idea) e `identidades-trig` (escena de tres unidades) van a «Más mesas del tema
 4. **Objetos:** la rueda de la fortuna con una segunda canastilla (D, M o R) y la lámpara con un segundo haz. Son los
    objetos de la unidad anterior de la rama; si Gerson quiere uno propio, la bicicleta (pedal y rueda) es el reemplazo.
 5. **La tangente de la mitad entra sin raíz**, como (1 − cos x)/sen x; la forma con ± se menciona solo en un ejemplo.
-6. **Práctica:** `trig-multiples` nueva; `trig-identidades` e `identidades-trig` pasan a «Más mesas del tema».
+6. **Práctica:** `trig-multiples` nueva; `trig-identidades` e `identidades-trig` pasan a «Más mesas del tema». El papel
+   de `trig-identidades` (compartida con arcos compuestos) pasa a ser papel propio: cada problema dice su unidad.
 7. **Errores:** TR12 (signo por cuadrante, de `docs/investigacion/trigonometria-ideas-erroneas.md`); los TRAM-* son
    hipótesis (E01, E02, E07, E08 y E09 de la investigación de la etapa, que tampoco los mide).
 8. **Prueba del curso, a la reserva:** `am-01` (tan 2x desde tan x) y `am-02` (sen(x/2) con el cuadrante de x/2). El
    par `id-01` que ya está en las formas (cos 2x desde sen x) no se toca.
-9. **Historia:** se cambia a al-Kashi y el seno de 1° (ecuación del ángulo triple), con fuente MacTutor.
+9. **Historia:** se queda la de al-Kashi y el seno de 1° (ecuación del ángulo triple), con fuente MacTutor.
 10. **Avance:** los cuatro ids conservados cambian su Predice (marca `prediccionAM`); entra una idea, así que quien
     terminó las cuatro de antes conserva «Ya la estudié» (marca `estudiadaAM`).
 11. **«En el mundo» sin volver a abrir las fuentes:** los cinco hechos son de fuentes conocidas y se citan por su
     título; no se pudieron abrir en esta sesión. Están dichos con cautela («en el modelo más simple», «sin aire»). El
     cierre debe verificarlos antes de publicar.
+
+## 10. Estado al cierre del constructor (10 dic)
+
+- Unidad rehecha en `contenido/teoria/trigonometria/arcos-multiples.js` (0.2.0, sin marca de calidad: se pone al
+  integrar). Cinco ideas completas, con 15 ejemplos cada una, «En el mundo», «Así se resuelve» y «Ahora tú» (3 o 4 tipos
+  por idea). El validador con `calidad: 2` simulada y 200 semillas no da ningún aviso.
+- Cada respuesta se recalcula con un intérprete aparte (`plantillas/trig-multiples/juez.js`), que lee el texto que ve el
+  alumno: los 75 ejemplos (8 de ellos con una cuenta escrita en la prueba, tabla `EXPLICITOS`), «Ahora tú» en 400 semillas
+  por idea, «Así se resuelve» y la práctica (600 problemas). 16 ejemplos de nivel 3 tienen sus distractores recalculados
+  desde su error (tabla `DISTRACTORES`). Las identidades de las reglas se evalúan en 720 ángulos.
+- Letra correcta de nivel 3: cinco veces cada letra, de A a E.
+- Práctica: `trig-multiples` (15 tipos, tres por idea), 30 casos, papel de 8 problemas con datos.
+- Prueba del curso: `am-01` y `am-02` en la reserva, con sus verificadores y seis códigos TRAM-* (hipótesis).
+- Avance: `prediccionAM` y `estudiadaAM` en `nucleo/avance.js`, con su prueba.
+- Notas de la sesión sobre la idea 1, aplicadas: el rótulo «0,87» de la Predice va a la izquierda de la altura, lejos de
+  la cabina; el control del juego llega solo a 45° (D en 90°), así que el caso de la Predice (60° y 120°) no se ve; una
+  prueba lo exige en las cuatro ideas con rueda.
+- Sin hacer por el constructor: el lector en frío y el auditor (cierre delegado); verificar en su fuente los cinco
+  hechos de «En el mundo» (decisión 11); la apertura PISA de la unidad no se tocó.

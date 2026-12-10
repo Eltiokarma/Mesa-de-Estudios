@@ -263,8 +263,8 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["algebra.ecuaciones-lineales-y-cuadraticas", "trigonometria.razones-trigonometricas-agudas"],
-      "plantillas": ["numeros-complejos", "ecuaciones-polinomiales"],
-      "investigacion": "docs/investigacion/algebra-funciones-ideas-erroneas.md"
+      "plantillas": ["complejos-practica", "numeros-complejos", "ecuaciones-polinomiales"],
+      "investigacion": "docs/investigacion/etapa16/algebra.numeros-complejos.md"
     },
     {
       "id": "algebra.matrices-y-determinantes",
