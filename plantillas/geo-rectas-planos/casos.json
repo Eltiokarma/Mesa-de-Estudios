@@ -1,0 +1,206 @@
+{
+  "plantilla": "geo-rectas-planos",
+  "tolerancia": 1e-09,
+  "nota": "Un caso por tipo.",
+  "verificacion": "Calculados con un script de Python aparte (no usa el generador): lee cada enunciado y rehace la respuesta con coordenadas (distancia punto-recta, distancia y ángulo entre rectas con el producto vectorial), con el seno del ángulo en los triángulos notables y por fuerza bruta sobre los enteros en los triedros.",
+  "casos": [
+    {
+      "semilla": "caso-cable",
+      "opciones": {
+        "tipo": "cable"
+      },
+      "enunciado": "Un mástil vertical de 12 m tiene un cable que va de su punta a una estaca del piso, a 16 m de su pie. ¿Cuánto mide el cable?",
+      "esperado": {
+        "valor": 20,
+        "texto": "20 m"
+      }
+    },
+    {
+      "semilla": "caso-altura",
+      "opciones": {
+        "tipo": "altura"
+      },
+      "enunciado": "Un cable de 25 m une la punta de una antena vertical con un punto del techo plano donde está parada, a 24 m de su pie. ¿Cuánto mide la antena?",
+      "esperado": {
+        "valor": 7,
+        "texto": "7 m"
+      }
+    },
+    {
+      "semilla": "caso-iguales",
+      "opciones": {
+        "tipo": "iguales"
+      },
+      "enunciado": "Un punto P está a 65 cm de cada vértice de un triángulo rectángulo de catetos 30 cm y 40 cm. ¿A qué distancia está P del plano del triángulo?",
+      "esperado": {
+        "valor": 60,
+        "texto": "60 cm"
+      }
+    },
+    {
+      "semilla": "caso-sombra",
+      "opciones": {
+        "tipo": "sombra"
+      },
+      "enunciado": "Una viga de 5 m se apoya en el piso por un extremo; el otro extremo queda a 4 m de altura. ¿Cuánto mide la proyección de la viga sobre el piso?",
+      "esperado": {
+        "valor": 3,
+        "texto": "3 m"
+      }
+    },
+    {
+      "semilla": "caso-alto",
+      "opciones": {
+        "tipo": "alto"
+      },
+      "enunciado": "Una rampa recta de 6 m forma 30° con el piso. ¿A qué altura llega su extremo alto?",
+      "esperado": {
+        "valor": 3,
+        "texto": "3 m"
+      }
+    },
+    {
+      "semilla": "caso-tramo",
+      "opciones": {
+        "tipo": "tramo"
+      },
+      "enunciado": "Un cable recto de 20 m une dos puntos que están a 5 m y a 17 m de altura sobre el piso. ¿Cuánto mide la proyección del cable sobre el piso?",
+      "esperado": {
+        "valor": 16,
+        "texto": "16 m"
+      }
+    },
+    {
+      "semilla": "caso-borde",
+      "opciones": {
+        "tipo": "borde"
+      },
+      "enunciado": "Un foco está en la punta de un poste vertical de 24 m. El pie del poste está a 7 m del borde recto de una pista, medidos en perpendicular al borde. ¿A qué distancia está el foco del borde?",
+      "esperado": {
+        "valor": 25,
+        "texto": "25 m"
+      }
+    },
+    {
+      "semilla": "caso-pie",
+      "opciones": {
+        "tipo": "pie"
+      },
+      "enunciado": "Un punto P está a 25 cm de una recta ℓ de un plano y a 15 cm del plano. ¿A qué distancia de ℓ está el pie de la perpendicular trazada desde P al plano?",
+      "esperado": {
+        "valor": 20,
+        "texto": "20 cm"
+      }
+    },
+    {
+      "semilla": "caso-hip",
+      "opciones": {
+        "tipo": "hip"
+      },
+      "enunciado": "ABC es un triángulo rectángulo en A con catetos de 6 cm y 8 cm. PA es perpendicular a su plano y mide 3,6 cm. ¿Qué distancia hay de P a la hipotenusa BC?",
+      "esperado": {
+        "valor": 6,
+        "texto": "6 cm"
+      }
+    },
+    {
+      "semilla": "caso-tapa",
+      "opciones": {
+        "tipo": "tapa"
+      },
+      "enunciado": "La tapa de una caja está abierta 53°. Un punto P de su borde libre está a 50 cm de la bisagra. ¿A qué distancia está P del plano de la boca de la caja?",
+      "esperado": {
+        "valor": 40,
+        "texto": "40 cm"
+      }
+    },
+    {
+      "semilla": "caso-arista",
+      "opciones": {
+        "tipo": "arista"
+      },
+      "enunciado": "Dos paredes forman un diedro de 90°. Un punto P del piso está a 12 dm de una pared y a 16 dm de la otra. ¿A qué distancia está P de la arista donde se juntan las paredes?",
+      "esperado": {
+        "valor": 20,
+        "texto": "20 dm"
+      }
+    },
+    {
+      "semilla": "caso-plano",
+      "opciones": {
+        "tipo": "plano"
+      },
+      "enunciado": "Un punto de una cara de un diedro agudo está a 45 cm de la arista y a 27 cm de la otra cara. ¿Cuánto mide el diedro?",
+      "esperado": {
+        "valor": 37,
+        "texto": "37°"
+      }
+    },
+    {
+      "semilla": "caso-dist",
+      "opciones": {
+        "tipo": "dist"
+      },
+      "enunciado": "Un cable recto y horizontal pasa a 10 m del piso. Otro, también horizontal, pasa a 6 m y lo cruza por debajo a 50°, visto desde arriba. ¿Qué distancia hay entre los dos cables?",
+      "esperado": {
+        "valor": 4,
+        "texto": "4 m"
+      }
+    },
+    {
+      "semilla": "caso-angulo",
+      "opciones": {
+        "tipo": "angulo"
+      },
+      "enunciado": "En un cubo ABCD-EFGH de 9 cm de arista, la cara EFGH está encima de la base ABCD, con E sobre A, F sobre B, G sobre C y H sobre D. ¿Qué ángulo forman las rectas cruzadas AC y BG?",
+      "esperado": {
+        "valor": 60,
+        "texto": "60°"
+      }
+    },
+    {
+      "semilla": "caso-caja",
+      "opciones": {
+        "tipo": "caja"
+      },
+      "enunciado": "Una caja ABCD-EFGH tiene base rectangular ABCD, con AB = 4 cm y AD = 3 cm, y aristas verticales de 30 cm (E está sobre A). ¿Qué distancia hay entre la arista AE y la diagonal BD de la base?",
+      "esperado": {
+        "valor": 2.4,
+        "texto": "2,4 cm"
+      }
+    },
+    {
+      "semilla": "caso-mayor",
+      "opciones": {
+        "tipo": "mayor"
+      },
+      "enunciado": "Dos caras de un triedro miden 110° y 90°. La tercera mide un número entero de grados. ¿Cuál es su mayor valor?",
+      "esperado": {
+        "valor": 159,
+        "texto": "159°"
+      }
+    },
+    {
+      "semilla": "caso-cuenta",
+      "opciones": {
+        "tipo": "cuenta"
+      },
+      "enunciado": "Dos caras de un triedro miden 140° y 70°. ¿Cuántos valores enteros, en grados, puede tomar la tercera cara?",
+      "esperado": {
+        "valor": 79,
+        "texto": "79"
+      }
+    },
+    {
+      "semilla": "caso-mult",
+      "opciones": {
+        "tipo": "mult"
+      },
+      "enunciado": "Las caras de un triedro miden 2x, 2x y 3x, con x un número entero de grados. ¿Cuál es el mayor valor de la cara de 3x?",
+      "esperado": {
+        "valor": 153,
+        "texto": "153°"
+      }
+    }
+  ]
+}

@@ -87,6 +87,11 @@
       "unidades": ["geometria.geometria-del-espacio"],
       "nivel": "avanzado",
       "enunciado": "En un patio hay tres estacas A, B y C con AB = 10 m, AC = 15 m y BC = 20 m. En el punto D de BC al que llega la bisectriz del ángulo A se para un poste vertical de 6 m. ¿Qué distancia hay de la punta del poste a la estaca B?",
+      "datos": [
+        "Teorema de la bisectriz: la bisectriz del ángulo A corta a BC en D con BD ÷ DC = AB ÷ AC.",
+        "Una recta perpendicular a un plano forma 90° con toda recta del plano que pasa por su pie.",
+        "Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto²."
+      ],
       "respuesta": "10 m.",
       "pasos": [
         "Teorema de la bisectriz en el suelo: BD/DC = 10/15, así que BD = 20 · 10/25 = 8 m.",

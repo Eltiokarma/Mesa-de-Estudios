@@ -590,3 +590,26 @@ hasta la medición del piloto. Junto a ellos se usan GE4 y GE13 (documentados) y
 | GE-RCF10 | Cuenta cada pareja dos veces (en los dos órdenes) o usa p · p | Ideas 4 y 5 |
 | GE-RCF11 | Multiplica o suma líneas en vez de parejas de líneas | Ideas 4 y 5 |
 | GE-RCF12 | En el cubo pintado quita una sola capa (n − 1), da otra clase de cubitos o cuenta una pila como cubo o como fila | Idea 6 |
+
+## Rectas y planos en el espacio (etapa 16, 10 dic 2026)
+
+Códigos de `contenido/teoria/geometria/geometria-del-espacio.js` y de la práctica `geo-rectas-planos`
+(`docs/etapa16/propuesta-geometria.md`). Son **hipótesis** (sílabo CEPRE-UNI, preguntas de San Marcos clasificadas en la
+unidad y el informe de `docs/investigacion/etapa16/geometria.geometria-del-espacio.md`, sin verificar) hasta la medición
+del piloto. Reemplazan a los ocho GE-ESP de la versión 0.2.0 de la unidad.
+
+| Código | Hipótesis (lo que hace el alumno) | Dónde aparece |
+| --- | --- | --- |
+| GE-ESP1 | Da por perpendicular al plano una recta que forma 90° con una sola recta del plano, o duda de lo que dos rectas ya fijan | Idea 1 |
+| GE-ESP2 | Lee un ángulo en el piso o en el dibujo en perspectiva como si fuera el ángulo del espacio | Ideas 1 y 5 |
+| GE-ESP3 | Cree que la proyección mide lo mismo que el segmento, o más | Idea 2 |
+| GE-ESP4 | Toma el ángulo con la perpendicular como ángulo con el plano, o cambia el cateto opuesto por el contiguo | Idea 2 |
+| GE-ESP5 | Da la distancia al plano (o la del pie) cuando se pide la distancia a una recta o a otro punto | Ideas 1, 3 y 5 |
+| GE-ESP6 | Suma o resta los largos en vez de sus cuadrados, o suma cuando toca restar | Ideas 1 a 4 |
+| GE-ESP7 | En la sección de un diedro cambia de cateto o reparte la altura en proporción al ángulo | Idea 4 |
+| GE-ESP8 | Toma la distancia a la arista como distancia a la otra cara | Idea 4 |
+| GE-ESP9 | Cree que dos rectas no paralelas siempre se cortan, o que las rectas de caras perpendiculares son perpendiculares | Idea 5 |
+| GE-ESP10 | Toma como distancia un segmento que une las dos rectas pero es perpendicular a una sola (o a ninguna) | Ideas 3 y 5 |
+| GE-ESP11 | En un triedro revisa una sola condición: olvida que las caras suman menos de 360° | Idea 6 |
+| GE-ESP12 | Acepta la igualdad en las condiciones del triedro, o se corre en el conteo de valores enteros | Idea 6 |
+

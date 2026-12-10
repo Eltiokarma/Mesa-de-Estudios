@@ -1,0 +1,87 @@
+{
+  "titulo": "Rectas y planos en el espacio: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "Un mástil vertical de 12 m tiene un cable que va de su punta a una estaca del piso, a 16 m de su pie. ¿Cuánto mide el cable? Datos: Una recta perpendicular a un plano forma 90° con toda recta del plano que pasa por su pie. Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto². Alternativas: A) 14 m   B) 20 m   C) 28 m   D) 10,58 m   E) 16 m",
+      "respuesta": "B) 20 m",
+      "pasos": [
+        "El mástil forma 90° con el piso: el cable es la hipotenusa.",
+        "√(12² + 16²) = 20 m."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Una viga de 25 m se apoya en el piso por un extremo; el otro extremo queda a 15 m de altura. ¿Cuánto mide la proyección de la viga sobre el piso? Datos: La proyección de un punto sobre un plano es el pie de la perpendicular que baja desde él. Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto². Alternativas: A) 15 m   B) 25 m   C) 20 m   D) 29,15 m   E) 10 m",
+      "respuesta": "C) 20 m",
+      "pasos": [
+        "Viga, altura y proyección arman un triángulo rectángulo.",
+        "√(25² − 15²) = 20 m."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un foco está en la punta de un poste vertical de 21 m. El pie del poste está a 20 m del borde recto de una pista, medidos en perpendicular al borde. ¿A qué distancia está el foco del borde? Datos: Tres perpendiculares: si PA ⊥ plano y AB ⊥ ℓ, con ℓ en el plano y B en ℓ, entonces PB ⊥ ℓ. La distancia de un punto a una recta se mide por la perpendicular. Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto². Alternativas: A) 20 m   B) 6,4 m   C) 41 m   D) 21 m   E) 29 m",
+      "respuesta": "E) 29 m",
+      "pasos": [
+        "Por las tres perpendiculares, la distancia es la hipotenusa.",
+        "√(21² + 20²) = 29 m."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La tapa de una caja está abierta 30°. Un punto P de su borde libre está a 16 cm de la bisagra. ¿A qué distancia está P del plano de la boca de la caja? Datos: Un diedro se mide con su ángulo plano: dos rayos perpendiculares a la arista, uno en cada cara, desde un mismo punto. La distancia de un punto a un plano se mide por la perpendicular al plano. Triángulo rectángulo de 30° y 60°: sus lados miden k, k√3 y 2k (k frente a 30°). Alternativas: A) 13,86 cm   B) 8 cm   C) 16 cm   D) 5,33 cm",
+      "respuesta": "B) 8 cm",
+      "pasos": [
+        "En la sección perpendicular a la bisagra, P está frente al ángulo de 30°.",
+        "8 cm."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un cable recto y horizontal pasa a 11 m del piso. Otro, también horizontal, pasa a 5 m y lo cruza por debajo a 50°, visto desde arriba. ¿Qué distancia hay entre los dos cables? Datos: Distancia entre dos rectas cruzadas: el largo del segmento perpendicular a las dos. Una recta perpendicular a un plano forma 90° con toda recta del plano que pasa por su pie. Alternativas: A) 3 m   B) 5 m   C) 16 m   D) 11 m   E) 6 m",
+      "respuesta": "E) 6 m",
+      "pasos": [
+        "La vertical en el cruce es perpendicular a los dos cables.",
+        "11 − 5 = 6 m."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Dos caras de un triedro miden 70° y 130°. La tercera mide un número entero de grados. ¿Cuál es su mayor valor? Datos: En un triedro, cada cara es menor que la suma de las otras dos. En un triedro, las tres caras suman menos de 360°. Alternativas: A) 199°   B) 159°   C) 61°   D) 200°",
+      "respuesta": "B) 159°",
+      "pasos": [
+        "La tercera cara cumple 60° < x < 160°.",
+        "159°."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "ABC es un triángulo rectángulo en A con catetos de 15 cm y 20 cm. PA es perpendicular a su plano y mide 9 cm. ¿Qué distancia hay de P a la hipotenusa BC? Datos: Tres perpendiculares: si PA ⊥ plano y AB ⊥ ℓ, con ℓ en el plano y B en ℓ, entonces PB ⊥ ℓ. La distancia de un punto a una recta se mide por la perpendicular. Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto². En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa. Alternativas: A) 21,93 cm   B) 21 cm   C) 12 cm   D) 17,49 cm   E) 15 cm",
+      "respuesta": "E) 15 cm",
+      "pasos": [
+        "Desde A, la perpendicular a BC mide 15 · 20 ÷ 25 = 12 cm.",
+        "√(9² + 12²) = 15 cm."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Una caja ABCD-EFGH tiene base rectangular ABCD, con AB = 9 cm y AD = 12 cm, y aristas verticales de 18 cm (E está sobre A). ¿Qué distancia hay entre la arista AE y la diagonal BD de la base? Datos: Distancia entre dos rectas cruzadas: el largo del segmento perpendicular a las dos. Una recta perpendicular a un plano forma 90° con toda recta del plano que pasa por su pie. En un triángulo rectángulo, la altura sobre la hipotenusa mide cateto · cateto ÷ hipotenusa. Alternativas: A) 9 cm   B) 7,5 cm   C) 18 cm   D) 7,2 cm   E) 15 cm",
+      "respuesta": "D) 7,2 cm",
+      "pasos": [
+        "La perpendicular común sale de A y es la altura del triángulo ABD: BD = 15 cm.",
+        "9 · 12 ÷ 15 = 7,2 cm."
+      ]
+    }
+  ]
+}

@@ -229,7 +229,7 @@
       "potencial_visual": "alto",
       "grado": 5,
       "requiere": ["geometria.relaciones-metricas"],
-      "plantillas": ["geometria-espacio", "geo-proporcionalidad"],
+      "plantillas": ["geo-rectas-planos", "geometria-espacio", "geo-proporcionalidad"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {

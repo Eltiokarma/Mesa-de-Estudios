@@ -291,7 +291,13 @@
     "GE-SIM-directo-suma": {"respaldo": "hipotesis", "describe": "En el recorrido que debe tocar una recta, suma lo que se avanza a lo ancho y a lo alto, sin raíz"},
     "GE-SIM5-sin-horizontal": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta los planos verticales, uno por cada eje de la base, y olvida el horizontal a media altura"},
     "GE-SIM-doble": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta dos veces cada plano vertical"},
-    "GE-SIM5-dos-horizontales": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"}
+    "GE-SIM5-dos-horizontales": {"respaldo": "hipotesis", "describe": "En un prisma recto cuenta dos planos horizontales, uno junto a cada base"},
+    "GE-ESP5": {"respaldo": "hipotesis", "describe": "Da la distancia al plano, o la del pie, cuando se pide la distancia a una recta"},
+    "GE-ESP6": {"respaldo": "hipotesis", "describe": "Suma los largos en vez de sus cuadrados"},
+    "GE-ESP6-resta": {"respaldo": "hipotesis", "describe": "Resta los cuadrados cuando lo pedido es la hipotenusa"},
+    "GE-ESP3-arista": {"respaldo": "hipotesis", "describe": "Toma una arista de la base como proyección de la diagonal de la caja"},
+    "GE-ESP2": {"respaldo": "hipotesis", "describe": "Lee el ángulo en la base como si fuera el ángulo del espacio"},
+    "GE-ESP2-otro": {"respaldo": "hipotesis", "describe": "Da el otro ángulo agudo de la base rectangular"}
   },
   "pares": [
     {
@@ -2966,6 +2972,136 @@
             "texto": "5 planos",
             "valor": 5,
             "error": "GE-SIM5-dos-horizontales"
+          }
+        ]
+      }
+    },
+    {
+      "par": "ge-01",
+      "plantilla": "geo-rectas-planos",
+      "unidad": "geometria.geometria-del-espacio",
+      "mide": "La distancia de un punto en alto a una recta del piso sale de las tres perpendiculares: la hipotenusa de la altura y la distancia del pie a la recta; ni la altura, ni la suma, ni la resta de cuadrados",
+      "A": {
+        "enunciado": "Una lámpara cuelga 8 dm por debajo de un techo plano. El gancho del techo que la sostiene está a 15 dm de la arista donde el techo se une con una pared. ¿Cuánto hay de la lámpara a esa arista?",
+        "datos": {
+          "h": 8,
+          "d": 15
+        },
+        "opciones": [
+          {
+            "texto": "23 dm",
+            "valor": 23,
+            "error": "GE-ESP6"
+          },
+          {
+            "texto": "17 dm",
+            "valor": 17,
+            "correcta": true
+          },
+          {
+            "texto": "8 dm",
+            "valor": 8,
+            "error": "GE-ESP5"
+          },
+          {
+            "texto": "≈ 12,69 dm",
+            "valor": 12.69,
+            "error": "GE-ESP6-resta"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un dron está quieto a 24 m de altura. El punto del suelo que tiene justo debajo está a 7 m de una carretera recta, medidos en perpendicular a ella. ¿A qué distancia está el dron de la carretera?",
+        "datos": {
+          "h": 24,
+          "d": 7
+        },
+        "opciones": [
+          {
+            "texto": "24 m",
+            "valor": 24,
+            "error": "GE-ESP5"
+          },
+          {
+            "texto": "≈ 22,96 m",
+            "valor": 22.96,
+            "error": "GE-ESP6-resta"
+          },
+          {
+            "texto": "31 m",
+            "valor": 31,
+            "error": "GE-ESP6"
+          },
+          {
+            "texto": "25 m",
+            "valor": 25,
+            "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "ge-02",
+      "plantilla": "geo-rectas-planos",
+      "unidad": "geometria.geometria-del-espacio",
+      "mide": "El ángulo de la diagonal de una caja con su base se mide contra su proyección, la diagonal de la base; ni contra una arista, ni con los ángulos de la base",
+      "A": {
+        "enunciado": "Una caja tiene base rectangular de 6 cm por 8 cm y 10 cm de altura. ¿Qué ángulo forma una diagonal de la caja con la base? Los ángulos están redondeados al grado.",
+        "datos": {
+          "a": 6,
+          "b": 8,
+          "h": 10
+        },
+        "opciones": [
+          {
+            "texto": "45°",
+            "valor": 45,
+            "correcta": true
+          },
+          {
+            "texto": "59°",
+            "valor": 59,
+            "error": "GE-ESP3-arista"
+          },
+          {
+            "texto": "53°",
+            "valor": 53,
+            "error": "GE-ESP2"
+          },
+          {
+            "texto": "37°",
+            "valor": 37,
+            "error": "GE-ESP2-otro"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una caja tiene base rectangular de 9 cm por 12 cm y 15 cm de altura. ¿Qué ángulo forma una diagonal de la caja con la base? Los ángulos están redondeados al grado.",
+        "datos": {
+          "a": 9,
+          "b": 12,
+          "h": 15
+        },
+        "opciones": [
+          {
+            "texto": "53°",
+            "valor": 53,
+            "error": "GE-ESP2"
+          },
+          {
+            "texto": "37°",
+            "valor": 37,
+            "error": "GE-ESP2-otro"
+          },
+          {
+            "texto": "45°",
+            "valor": 45,
+            "correcta": true
+          },
+          {
+            "texto": "59°",
+            "valor": 59,
+            "error": "GE-ESP3-arista"
           }
         ]
       }
