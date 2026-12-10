@@ -183,7 +183,7 @@ test('la regla y su dibujo son del mismo caso: los números grandes de la ecuaci
 
 test('las Predice tienen la correcta que dice su cuenta', () => {
   const C = { 'interes-simple': 1200 * 8 / 100 * 6 / 12, 'simple-compuesto': 2880 / 1.2 / 1.2, tasas: 5000 * 1.2 ** 4, descuento: 3000 - 3000 * 0.01 * 2, 'descuento-racional': 1200 / (1 + 0.5 * 2), 'vencimiento-comun': (1000 * 2 + 1000 * 4 + 2000 * 8) / 4000 };
-  const ERR = { 'interes-simple': [1200 * 0.08 * 6, 96, 1248], 'simple-compuesto': [2880 * 0.6, 2880 * 0.64, r2(2880 / 1.4)], tasas: [5000 * 1.4 ** 2, 5000 * 1.8, 5000 * 1.44], descuento: [3000 - 120, 3000 - 180, 60], 'descuento-racional': [0, 1200 / 1.5, r2(1200 / 2.25)], 'vencimiento-comun': [r2(14 / 3), 14, 8] };
+  const ERR = { 'interes-simple': [1200 * 0.08 * 6, 96, 1248], 'simple-compuesto': [2880 * 0.6, 2880 * 0.64, r2(2880 / 1.4)], tasas: [5000 * 1.4 ** 2, 5000 * 1.8, 5000 * 1.44], descuento: [3000 - 120, 3000 - 180, 60], 'descuento-racional': [0, 1200 / 1.25, r2(1200 / 1.25 ** 4)], 'vencimiento-comun': [r2(14 / 3), 14, 8] };
   for (const i of def.ideas) {
     const ops = i.predice.opciones, ok = ops.filter(o => o.correcta);
     assert.equal(ok.length, 1, i.id);

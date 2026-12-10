@@ -167,3 +167,17 @@ glosario del curso (parábola): aquí va como término local de la idea 2.
 8. **Ítems de la prueba:** dos a la reserva (`pln-01`, el vértice que no lo es: un cruce fuera de la región; `pln-02`,
    mínimo de Z en una región sin tope), verificados aparte en `catalogo/pruebas/verificar.js`.
 9. **Puntos sin nombre de letra** en las figuras: así las alternativas de los ejemplos de examen van con A–E.
+10. **Ítems `pln-01` y `pln-02` rehechos en la auditoría (10 dic; decidido por la sesión, Gerson revisa después).**
+    `pln-01` pasa a una región con una restricción que sobra (x + y ≤ s con m + n < s): 4 vértices en las dos formas, y
+    contar una esquina por restricción da 5, que es el error que mide. *Descartado:* el pentágono del constructor, que
+    traía la respuesta («5») escrita en el enunciado, tenía A pentágono y B rectángulo (formas no paralelas) y repetía el
+    ejemplo 11 de la idea 2. `pln-02` queda con p > q en las dos formas (el mínimo en el mismo vértice, (0; s)) y números
+    nuevos. *Descartado:* la forma A del constructor, igual al ejemplo 8 de la idea 5.
+11. **Dos ejemplos de nivel 3 sin dibujo** («La cantidad óptima» y «Máximo y mínimo sin tope»): el lector en frío pidió
+    la región, pero a escala sobre la cuadrícula el cruce se lee y regala la respuesta. En su lugar, el paso dice en
+    palabras qué ecuación se resta de cuál. El de nivel 2 «Costo mínimo» sí lleva su región (lo pedido es Z, que no se
+    lee en el dibujo). *Descartado:* el dibujo con «El dibujo no está a escala», que en una cuadrícula no se cree.
+12. **Mochila al 10 %:** verificado en las notas de prensa de EsSalud. Alguna nota da «10 % o 15 %»; el texto usa el 10 %,
+    la cifra más repetida. **Fútbol:** el año 1994 sale del Museo de la FIFA; 1995 solo de resúmenes, así que la fuente
+    ya no dice «en todas sus competiciones». **Alimento balanceado:** el texto dice que la receta «suele calcularse» con
+    programación lineal (práctica corriente de la industria, sin una fuente peruana que lo afirme para Puno).

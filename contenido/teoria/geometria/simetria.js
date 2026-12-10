@@ -166,13 +166,16 @@
     const autoPts = new Set(), autoRots = new Set();
     const puntos = pts.map(([id, p, rot, color, lado, mas]) => { const q = Object.assign(pt(id, p, { rotulo: rot === undefined ? id : rot || undefined, color, lado: lado === undefined ? 90 : lado }), mas || {}); autoPts.add(q); return q; });
     const segmentos = (o.segs || []).map(([de, a, x]) => Object.assign({ de, a }, x)), rotulos = (o.rots || []).slice();
-    const eje = (id, a, b, texto, rx, ry, ancla) => {
+    const eje = (id, a, b, texto, rx, ry, ancla, color = 'i') => {
       puntos.push(pt(`~${id}a`, a, { sinPunto: true }), pt(`~${id}b`, b, { sinPunto: true }));
-      segmentos.unshift({ de: `~${id}a`, a: `~${id}b`, color: 'i', grosor: 'variable' });
-      if (texto) { const r = { x: rx, y: ry, texto, color: 'i', ancla }; if (Array.isArray(rx)) { r.opciones = rx.map(([x, y, an]) => ({ x, y, ancla: an })); Object.assign(r, r.opciones[0]); autoRots.add(r); } rotulos.push(r); }
+      segmentos.unshift({ de: `~${id}a`, a: `~${id}b`, color, grosor: 'variable' });
+      if (texto) { const r = { x: rx, y: ry, texto, color, ancla }; if (Array.isArray(rx)) { r.opciones = rx.map(([x, y, an]) => ({ x, y, ancla: an })); Object.assign(r, r.opciones[0]); autoRots.add(r); } rotulos.push(r); }
     };
     if (o.ejeV !== undefined) eje('v', [o.ejeV, v.y[0]], [o.ejeV, v.y[1]], o.rotV === undefined ? `x = ${f(o.ejeV)}` : o.rotV, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV + 0.25, y, 'start'], [o.ejeV - 0.25, y, 'end']]));
     if (o.ejeH !== undefined) eje('h', [v.x[0], o.ejeH], [v.x[1], o.ejeH], o.rotH === undefined ? `y = ${f(o.ejeH)}` : o.rotH, [-0.8, 0.8, -1.3, 1.3].flatMap(dy => [[v.x[0] + 0.15, o.ejeH + dy, 'start'], [v.x[1] - 0.15, o.ejeH + dy, 'end'], ...[0.5, 0.25, 0.75].map(t => [v.x[0] + (v.x[1] - v.x[0]) * t, o.ejeH + dy, 'middle'])]));
+    // Un segundo eje (idea 3), en tinta: ejeV2 o ejeH2 (cierre, 10 dic: el ejemplo 6 nombraba x = 4 y no la dibujaba).
+    if (o.ejeV2 !== undefined) eje('w', [o.ejeV2, v.y[0]], [o.ejeV2, v.y[1]], `x = ${f(o.ejeV2)}`, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV2 + 0.25, y, 'start'], [o.ejeV2 - 0.25, y, 'end']]), undefined, undefined, null);
+    if (o.ejeH2 !== undefined) eje('g', [v.x[0], o.ejeH2], [v.x[1], o.ejeH2], `y = ${f(o.ejeH2)}`, [-0.8, 0.8, -1.3, 1.3].flatMap(dy => [[v.x[0] + 0.15, o.ejeH2 + dy, 'start'], [v.x[1] - 0.15, o.ejeH2 + dy, 'end'], ...[0.5, 0.25, 0.75].map(t => [v.x[0] + (v.x[1] - v.x[0]) * t, o.ejeH2 + dy, 'middle'])]), undefined, undefined, null);
     if (o.diag) { const a = Math.max(v.x[0], v.y[0]), b = Math.min(v.x[1], v.y[1]); eje('d', [a, a], [b, b], 'y = x', b - 0.2, b - 1.1, 'start'); }
     return acomoda({ alt: o.alt, vista: v, cuadricula: { paso: 1 }, ejes: o.coord !== false, alto: o.alto, puntos, segmentos, regiones: o.regs, angulos: o.angs, circulos: o.circs, rotulos }, autoPts, autoRots);
   }
@@ -995,7 +998,7 @@
       [['La traslación es el doble de la separación: la separación es la mitad.', ['14 ÷ 2 = ', dF('7 cm')]]],
       ['Están separados ', dF('7 cm')]),
     ej(2, 'Dos rectas verticales', 'El punto P(2; 3) se refleja en la recta x = 1, y su imagen, en la recta x = 4. Halla el punto final P″.', [D.xh, D.orden],
-      fig2({ alt: 'El punto P(2; 3) y las rectas verticales x = 1 y x = 4', pts: [['P', [2, 3], pc('P', [2, 3]), 'o']], ejeV: 1, segs: [['~s1', '~s2', { grosor: 'variable' }]], rots: [{ x: 4.25, y: 4.3, texto: 'x = 4', ancla: 'start' }], vista: { x: [-1.6, 9.6], y: [-1.6, 4.8] } }),
+      fig2({ alt: 'El punto P(2; 3) y las rectas verticales x = 1 y x = 4', pts: [['P', [2, 3], pc('P', [2, 3]), 'o']], ejeV: 1, ejeV2: 4, vista: { x: [-1.6, 9.6], y: [-1.6, 4.8] } }),
       [['Primer reflejo, con h = 1:', ['2 · 1 − 2 = 0', FL, 'P′(0; 3)']],
         ['Segundo reflejo, con h = 4, sobre P′ y no sobre P:', ['2 · 4 − 0 = 8', FL, dF('P″(8; 3)')]],
         ['P avanzó 6 a la derecha: el doble de la separación de las rectas, que es 3.']],
