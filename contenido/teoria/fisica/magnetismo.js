@@ -1356,8 +1356,10 @@
   const sentidoF = (signo, v, B) => M.fuerzaCarga(signo, VEC3[v], VEC3[B]).sentido;
   function cargaFig(signo, v, B, o = {}) {
     const Fs = sentidoF(signo, v, B), plano = B === 'entra' || B === 'sale';
-    const fl = [{ de: [0.7 * VEC3[v].x, 0.7 * VEC3[v].y], ang: ANG[v], largo: 2.8, color: 'o', texto: 'v⃗' }];
-    if (o.F && ANG[Fs] !== undefined) fl.push({ de: [0.7 * VEC3[Fs].x, 0.7 * VEC3[Fs].y], ang: ANG[Fs], largo: 2.8, color: 'h', texto: 'F⃗' });
+    // Una flecha vertical lleva su rótulo al costado de la punta: encima o debajo se montaba sobre el borde de la zona.
+    const rot = a => (a === 90 ? { dx: 10, dy: 8, ancla: 'start' } : a === 270 ? { dx: 10, dy: -2, ancla: 'start' } : {});
+    const fl = [Object.assign({ de: [0.7 * VEC3[v].x, 0.7 * VEC3[v].y], ang: ANG[v], largo: 2.8, color: 'o', texto: 'v⃗' }, rot(ANG[v]))];
+    if (o.F && ANG[Fs] !== undefined) fl.push(Object.assign({ de: [0.7 * VEC3[Fs].x, 0.7 * VEC3[Fs].y], ang: ANG[Fs], largo: 2.8, color: 'h', texto: 'F⃗' }, rot(ANG[Fs])));
     // Marcas en x = ±1,5 y ±4,5, y = ±2: ninguna cae sobre la carga ni sobre sus flechas.
     return FIG({ vista: VT, zonas: [{ x0: -6, x1: 6, y0: -4, y1: 4, sentido: B, paso: 3 }],
       puntos: [{ x: 0, y: 0, r: 8, signo: signo > 0 ? '+' : '−' }], flechas: fl,

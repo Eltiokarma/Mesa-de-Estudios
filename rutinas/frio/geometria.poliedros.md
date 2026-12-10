@@ -87,3 +87,32 @@ Ronda: lector delegado (alumno de 5.º, Juliaca), 10 dic 2026. Miré solo captur
 - medidas, Lee: la varilla punteada del fondo se confunde con el borde del frente.
 - tarjeta 07: los Datos regalan la respuesta (solo un regular tiene caras cuadradas). Tarjeta 11: los Datos traen la racionalización ya hecha.
 - elementos, Ahora tú: «frasco de vidrio macizo» me hizo dudar (un frasco es hueco). medidas: la pecera y el florero de 5 cm son demasiado chicos para ser reales.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada una con su prueba en `contenido/teoria/geometria/poliedros.test.js` (bloque «Correcciones del auditor y del lector
+en frío»), que falla con la versión anterior. Figuras revisadas en grilla y a 390 px.
+
+- **Diagonal del cubo que parecía dos diagonales de cara (medidas: Mira, regla, revelar, ejemplos, «Así se resuelve»):**
+  D va ahora de un vértice de arriba a la izquierda al vértice opuesto de abajo, al fondo; ningún vértice le queda cerca.
+  La arista a pasa a la izquierda; la «D» y el «?» ya no pisan una arista.
+- **Tetraedro como triángulo plano (regla de medidas, tarjeta 10, Mira):** base girada; se ven dos caras y la altura
+  discontinua por dentro.
+- **Aristas de atrás continuas (elementos, Mira y regla):** las 5 de atrás van violetas y discontinuas.
+- **Varilla del fondo confundible (medidas, Lee):** con la nueva vista se separa del borde del frente y lleva su rótulo
+  «varilla».
+- **Datos que regalan:** tarjeta 07 (regulares 3) trae ahora los nombres por número de caras, y el resuelto razona la
+  esquina de una caja; tarjeta 11 (medidas 8) trae la regla general (√2 · √2 = 2), no el paso hecho.
+- **Sin dibujo:** tarjeta 06 (cubo con puntas: dibujo de prueba con las pirámides de arriba y del frente sombreadas, y
+  «que la cubre entera»); tarjeta 12 (los dos centros unidos por el punto medio de la arista común, la distancia con
+  «?»; los Datos y el resuelto dicen que dos caras vecinas son perpendiculares); «En el mundo» del balón (un balón de
+  pentágonos oscuros y hexágonos claros, solo los parches de adelante, así que las costuras no se cuentan en el dibujo).
+- **Dodecaedro e icosaedro enredados (regla de regulares):** sin aristas de atrás. El icosaedro de «En el mundo», con otra
+  vista (antes tenía una cara de canto).
+- **Hueco sin marcar y pieza más clara (regulares, Lee y Juega):** todas las piezas iguales, con borde, y el hueco
+  rotulado «hueco» en carmín.
+- **Objetos poco creíbles:** «frasco de vidrio macizo» → «bloque de vidrio»; la pecera y el florero → «caja de cartón» y
+  «cubo de madera».
+
+Queda: el cubo con puntas es dibujo de prueba (anotado para Gerson en la propuesta); las capturas de la app no se volvieron a sacar
+enteras, solo las figuras en grilla.

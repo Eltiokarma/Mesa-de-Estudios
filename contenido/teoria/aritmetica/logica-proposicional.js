@@ -481,7 +481,7 @@
   // ---------- Ejemplos resueltos de «Los conectivos “y” y “o”» ----------
   // Cada valor lo calcula val() al cargar; aparte, en scratchpad aritmetica/ejemplos.py.
   // 1 → F · 2 → V · 3 → V · 4 → F · 5 → no pasa · 6 → F · 7 → p ∧ ~q · 8 → ~p ∧ ~q · 9 → F · 10 → p = F, q = V ·
-  // 11 → F, V, F (B) · 12 → (p ∨ q) ∧ ~r (D) · 13 → A, C y D (A) · 14 → V, F, V (E) · 15 → p Δ q, y vale F (C).
+  // 11 → F, V, F (B) · 12 → (p ∨ q) ∧ ~r (D) · 13 → cajas 1, 3 y 4 (A) · 14 → V, F, V (E) · 15 → p Δ q, y vale F (C).
   comprobar('ejemplos de la idea 2', [[val('p ∧ q', 'VF'), 'F'], [val('p ∨ q', 'FV'), 'V'], [val('p ∨ q', 'VV'), 'V'], [val('p Δ q', 'VV'), 'F'], [val('~p ∨ q', 'VF'), 'F'],
     [[val('p ∧ q', 'VF'), val('p ∨ ~q', 'VF'), val('~p Δ q', 'VF')].join(', '), 'F, V, F'], [['VV', 'FV', 'VF', 'FF'].map(s => val('p ∨ ~q', s)).join(''), 'VFVV'],
     [M.filas(['p', 'q', 'r']).filter(v => val('(p ∧ ~q) ∧ r', v) === 'V').map(v => `${VF(v.p)}${VF(v.q)}${VF(v.r)}`).join(), 'VFV'],
@@ -561,12 +561,12 @@
     ejemplo({ nivel: 3, titulo: 'Qué cajas pasan',
       enunciado: 'El cartel dice: «Pasa la caja que tiene etiqueta o no tiene sello». ¿Cuáles de las cuatro cajas pasan?',
       datos: [D_O, D_NEG],
-      figura: fig({ escenas: [cartel('Pasa la caja que tiene', 'etiqueta o no tiene sello'), cajasE([{ nombre: 'A', etiqueta: true, sello: true }, { nombre: 'B', etiqueta: false, sello: true }, { nombre: 'C', etiqueta: true, sello: false }, { nombre: 'D', etiqueta: false, sello: false }])] }),
-      alternativas: ['A, C y D', 'A y C', 'Solo C', 'B y D', 'C y D'], correcta: 'A, C y D',
+      figura: fig({ escenas: [cartel('Pasa la caja que tiene', 'etiqueta o no tiene sello'), cajasE([{ nombre: '1', etiqueta: true, sello: true }, { nombre: '2', etiqueta: false, sello: true }, { nombre: '3', etiqueta: true, sello: false }, { nombre: '4', etiqueta: false, sello: false }])] }),
+      alternativas: ['1, 3 y 4', '1 y 3', 'Solo la 3', '2 y 4', '3 y 4'], correcta: '1, 3 y 4',
       solucion: [{ texto: ['El cartel es ', ...fx('p ∨ ~q'), ', con ', P, ': «tiene etiqueta» y ', Q, ': «tiene sello». Solo es F si las dos partes son F: sin etiqueta y con sello.'] },
-        { texto: 'Esa es la caja B. Las otras tres cumplen alguna de las dos partes.', ecuacion: [`A: ${cuenta('p ∨ ~q', 'VV')} = ${val('p ∨ ~q', 'VV')}`, SEP, `B: ${cuenta('p ∨ ~q', 'FV')} = ${val('p ∨ ~q', 'FV')}`, SEP, `C: ${cuenta('p ∨ ~q', 'VF')} = ${val('p ∨ ~q', 'VF')}`, SEP, `D: ${cuenta('p ∨ ~q', 'FF')} = ${val('p ∨ ~q', 'FF')}`] }],
-      explica: '**B** olvida la caja D, que pasa por no tener sello; **C** lee «etiqueta y sin sello», una conjunción; **D** lleva el «no» a la etiqueta: solo pasan las cajas sin etiqueta; **E** solo mira el sello y deja fuera la caja A, que tiene etiqueta.',
-      respuesta: [{ negrita: 'A' }, ', ', F('A, C y D')] }),
+        { texto: 'Esa es la caja 2. Las otras tres cumplen alguna de las dos partes.', ecuacion: [`1: ${cuenta('p ∨ ~q', 'VV')} = ${val('p ∨ ~q', 'VV')}`, SEP, `2: ${cuenta('p ∨ ~q', 'FV')} = ${val('p ∨ ~q', 'FV')}`, SEP, `3: ${cuenta('p ∨ ~q', 'VF')} = ${val('p ∨ ~q', 'VF')}`, SEP, `4: ${cuenta('p ∨ ~q', 'FF')} = ${val('p ∨ ~q', 'FF')}`] }],
+      explica: '**B** olvida la caja 4, que pasa por no tener sello; **C** lee «etiqueta y sin sello», una conjunción; **D** lleva el «no» a la etiqueta: solo pasan las cajas sin etiqueta; **E** solo mira el sello y deja fuera la caja 1, que tiene etiqueta.',
+      respuesta: [{ negrita: 'A' }, ', ', F('cajas 1, 3 y 4')] }),
     ejemplo({ nivel: 3, titulo: 'Tres valores de una conjunción',
       enunciado: ['Se sabe que ', ...fx('(p ∧ ~q) ∧ r'), ' es V. Halla los valores de ', P, ', ', Q, ' y r, en ese orden.'],
       datos: [D_Y, D_NEG],

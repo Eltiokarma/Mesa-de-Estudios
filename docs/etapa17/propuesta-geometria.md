@@ -163,6 +163,21 @@ Quien cierre la unidad debería abrir las cuatro.
     la altura quedan como estaban.
 13. **Concordancia:** «un palito de anticucho recta» de «Ahora tú» (idea 4) pasó a «recto».
 
+### Decisiones del cierre (auditor, 10 dic; Gerson revisa después)
+
+14. **`pol-02` cambia de tarea:** la distancia de un vértice de un cubo al centro de una cara que no lo contiene (a√6/2),
+    porque la del octaedro repetía el ejemplo 10 de la idea 4 y la del vértice al centro del cubo es el ejemplo 13 y un
+    tipo de «Ahora tú». Descartado: dejar la del octaedro.
+15. **«En el mundo» sin lo que no se pudo comprobar** (las cuatro fuentes dieron 403 también al auditor): fuera las
+    «capas planas» del diamante (es el grafito), los talladores que cuentan caras, «noviembre» y el peso de las botellas
+    de Tetra Pak, «cosidos a mano» y el número NBK de Baron. Quedan los cuatro hechos conocidos, atribuidos a su fuente.
+    Si Gerson puede abrir las páginas, que lo confirme.
+16. **Dibujos de prueba nuevos:** el balón (icosaedro truncado con los pentágonos oscuros), el cubo con puntas (euler,
+    ejemplo 14) y los centros de dos caras vecinas (medidas, ejemplo 14). El cubo con puntas es el más flojo: se
+    reconoce con el texto; si Gerson quiere, se reemplaza por un vector.
+17. **Vista de las medidas:** la diagonal del cubo va de P3 a P4 (arista a a la izquierda) y el tetraedro con la base
+    girada 80°, para que se vea como sólido. D y h siguen los dos en violeta (§6): son de sólidos distintos.
+
 ## Estado al parar (WIP, 10 dic 2026, segunda sesión, cerca de las 23:00 UTC)
 
 Fases 1 a 5 terminadas. Nada está en commit. La unidad **no** lleva `calidad: 2`; simulada, el validador da 0 (200

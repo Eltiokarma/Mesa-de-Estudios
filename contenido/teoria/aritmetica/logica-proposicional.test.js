@@ -149,7 +149,7 @@ const N3 = {
   conectivos: [
     () => { const v = { p: true, q: false }; return ['p ∧ q', 'p ∨ ~q', '~p Δ q'].map(f => VF(leerF(f)(v))).join(', '); },
     () => '(p ∨ q) ∧ ~r',
-    () => { const cajas = { A: { p: true, q: true }, B: { p: false, q: true }, C: { p: true, q: false }, D: { p: false, q: false } };
+    () => { const cajas = { 1: { p: true, q: true }, 2: { p: false, q: true }, 3: { p: true, q: false }, 4: { p: false, q: false } };
       return Object.keys(cajas).filter(k => leerF('p ∨ ~q')(cajas[k])).join(', ').replace(/, ([^,]*)$/, ' y $1'); },
     () => { const s = filas(['p', 'q', 'r']).filter(leerF('(p ∧ ~q) ∧ r')); assert.equal(s.length, 1); return ['p', 'q', 'r'].map(l => VF(s[0][l])).join(', '); },
     () => `p Δ q, y vale ${VF(leerF('p Δ q')({ p: true, q: true }))}`,
@@ -303,4 +303,12 @@ test('auditoría: «En el mundo» de la idea 1 no repite el Collatz de Diagramas
 
 test('auditoría: en «contar», el numeral V y el valor V no van en la misma frase', () => {
   casos(idea('proposicion'), 'ahoraTu').forEach((c, s) => c.opciones.forEach(o => assert.ok(!/enunciado V no afirma nada que sea V o F/.test(txt(o.siFuera)), `semilla ${s}: ${txt(o.siFuera)}`)));
+});
+
+test('auditoría: un ejemplo con alternativas A–E no nombra cajas con letras (docs/etapa3/decisiones.md)', () => {
+  const nombres = x => (Array.isArray(x) ? x.flatMap(nombres) : x && typeof x === 'object' ? [...(x.nombre !== undefined ? [String(x.nombre)] : []), ...Object.values(x).flatMap(nombres)] : []);
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
+    if (!e.alternativas || !e.figura) return;
+    assert.ok(!nombres(e.figura).some(n => /^[A-E]$/.test(n)), `${i.id} ejemplo ${k + 1}: cajas con letras junto a alternativas A–E`);
+  });
 });

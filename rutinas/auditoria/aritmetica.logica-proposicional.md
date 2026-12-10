@@ -48,6 +48,7 @@ Ninguna: ninguna respuesta es falsa y ningún ejercicio queda sin poder resolver
 | M4 | 13 (Datos completos) | motor, tipos `clasificar`, `cuales` y `equivalente` | Los Datos iban fijos (∧, ∨, → o ≡, →, ~): en 12 de 67 «cuales» aparecen Δ y ↔ sin definir, en 29 de 67 «clasificar» falta ~, y en «equivalente» faltan ∧, ∨, Δ y ↔ (p Δ q ≡ ~(p ↔ q) sin definir ninguno de los dos) | Los Datos definen cada conectivo que aparece en el enunciado o en una alternativa (Δ y ↔ en una línea si no caben seis) |
 | M5 | Lección 3 (nada antes de presentarlo) | condicional, regla; de-morgan, regla | La regla de la idea 3 dice «q, si p» y «q, ya que p»; la de la idea 5, «el condicional equivale a «no p, o q»» y «para simplificar…». Ninguna de las dos cosas estaba en Lee ni en Mira | Un paso más de Mira en cada idea |
 | M6 | Lección 19 («sin repetir hechos de otras unidades») | proposicion, «En el mundo» | La conjetura de Collatz (Barina) ya es el «En el mundo» de `razonamiento-matematico.diagramas-de-flujo` (misma etapa) | Otro hecho con valor de verdad desconocido: los números perfectos impares (Ochem y Rao 2012: si existe uno, pasa de 10¹⁵⁰⁰) |
+| M7 | Letras de alternativas (decisión de Gerson, `docs/etapa3/decisiones.md`) | conectivos, ejemplo 13 (visto en la captura) | Las cajas se llaman A, B, C, D y las alternativas van de A a E: «**D** lleva el «no» a la etiqueta» y «olvida la caja D» en la misma línea; «Respuesta: A, A, C y D» | Cajas 1, 2, 3 y 4 |
 
 ### Bajas
 
@@ -89,8 +90,8 @@ Ninguna: ninguna respuesta es falsa y ningún ejercicio queda sin poder resolver
 
 ## Correcciones (10 dic)
 
-Cada corrección con su prueba en `contenido/teoria/aritmetica/logica-proposicional.test.js` (bloque «auditoría», 8
-pruebas nuevas). Las 8 fallan con la versión de la rama antes de corregir (comprobado con copias de `HEAD` en el
+Cada corrección con su prueba en `contenido/teoria/aritmetica/logica-proposicional.test.js` (bloque «auditoría», 9
+pruebas nuevas). Las 9 fallan con la versión de la rama antes de corregir (comprobado con copias de `HEAD` en el
 scratchpad) y pasan ahora. Validador con `calidad: 2` simulada, 200 semillas: 0.
 
 | Hallazgo | Qué se hizo |
@@ -101,6 +102,7 @@ scratchpad) y pasan ahora. Validador con `calidad: 2` simulada, 200 semillas: 0.
 | M4 | Motor: `datosDeTabla` arma los Datos de `clasificar`, `cuales` y `equivalente` con la definición de cada conectivo que aparece en el enunciado, la versión de «Así se resuelve» o una alternativa; con Δ y ↔ a la vez, y si no caben seis líneas, las dos van en una. `papel.json` regenerado con `herramientas/papel-generador.js` (cambió un paso). `casos.json` no cambia: las respuestas son las mismas. |
 | M5 | Mira de la idea 3: un paso nuevo, «El antecedente es lo que va después de «si» o de «ya que», aunque la frase lo diga al final: «tiene sello, si tiene etiqueta» es el mismo cartel». Mira de la idea 5: un paso nuevo con las columnas de p → q y de ~p ∨ q (V, F, V, V las dos) y «una parte de una fórmula se puede cambiar por otra equivalente». |
 | M6 | «En el mundo» de la idea 1: los números perfectos impares (6 y 28 son perfectos; si existe uno impar, tiene más de 1500 cifras: Ochem y Rao, Mathematics of Computation 81, 2012). El distractor de L-MUE pasa a «proposición falsa: nadie ha hallado ninguno». Hecho de memoria con cita exacta, no releído en la web: va con cautela («se sabe que, si existe…»). |
+| M7 | Ejemplo 13 de conectivos: cajas 1, 2, 3 y 4; alternativas «1, 3 y 4», «1 y 3», «Solo la 3», «2 y 4», «3 y 4»; respuesta «A, cajas 1, 3 y 4». Prueba nueva: ningún ejemplo con alternativas A–E nombra cajas con letras. |
 | B1, B2 | `negarCuant` escribe ~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x); el paso de cuentas de `negar` y `negarCuant` dice «En símbolos:» y ya no repite la regla. |
 | B5 | `contar`: «no afirma nada que sea verdadero o falso» (antes «… que sea V o F» junto al enunciado V). |
 | B3, B4, B6, B7, B8, B9 | Quedan anotados (variedad de `deducir`, códigos de error del motor, dos distractores flojos, un ejemplo del glosario, la ecuación de Mira 3). |

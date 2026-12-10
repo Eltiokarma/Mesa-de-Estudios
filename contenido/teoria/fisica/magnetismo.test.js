@@ -483,3 +483,19 @@ test('«Ahora tú»: la solución da el valor decimal de una respuesta con π', 
     assert.ok(Math.abs(+m[1].replace(/\s/g, '').replace(',', '.') - k * Math.PI) <= 0.006 * k * Math.PI + 0.005, `${id}/${s}: ${t}`);
   }
 });
+
+// Lector en frío (10 dic): en «Ahora tú» de la fuerza sobre una carga, la «v» de una velocidad vertical quedaba montada
+// sobre el borde punteado de la zona del campo. El rótulo queda dentro de la zona, lejos de su borde.
+test('el rótulo de v⃗ y de F⃗ no se monta sobre el borde de la zona del campo', () => {
+  const idea = def.ideas.find(i => i.id === 'fuerza-carga');
+  for (let s = 0; s < 120; s++) {
+    const a = idea.ahoraTu.generar(s); if (!a.dibujo || !a.dibujo.datos.zonas) continue;
+    const d = a.dibujo.datos, g = P.geometria(d), z = d.zonas[0], svg = P.dibujar(d);
+    const zy = [g.Y(z.y1), g.Y(z.y0)], zx = [g.X(z.x0), g.X(z.x1)];
+    for (const m of svg.matchAll(/<text[^>]*x="([\d.]+)" y="([\d.]+)"[^>]*fill="var\(--(?:c-o|c-h)[^"]*"[^>]*>([vF])</g)) {
+      const x = +m[1], y = +m[2];
+      for (const b of zy) assert.ok(y + 3 < b - 3 || y - 10 > b + 3, `semilla ${s}: «${m[3]}» sobre el borde (y ${y}, borde ${b})`);
+      for (const b of zx) assert.ok(Math.abs(x - b) > 8, `semilla ${s}: «${m[3]}» sobre el borde (x ${x}, borde ${b})`);
+    }
+  }
+});
