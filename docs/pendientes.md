@@ -24,22 +24,17 @@ Las lecciones que se repetían están en `docs/metodo/unidad/lecciones-e10-e11.m
   2. Los pendientes de la app que no son de una unidad (en el índice).
   3. Etapa 15 con las 60 unidades que faltan.
 
-## Al 10 dic: etapas 15, 16 y 17 a medias, en sus ramas
+## Al 10 dic: etapas 15, 16 y 17 cerradas
 
-Se lanzaron tres sesiones en paralelo, una por etapa, con el mismo método. Los créditos se acabaron antes de que terminaran, y cada una guardó su trabajo a medias (WIP) en su rama, **no en `main`**:
+Las tres etapas se terminaron en paralelo, una sesión por etapa, con el mismo método, y se integraron a `main` con la suite entera en verde (16 220 pruebas). App v328. **122 de 158 unidades con `calidad: 2`** (120 con la línea `calidad: 2,` más gravitación e impulso y choques).
 
-| Etapa | Rama | Unidades |
-|---|---|---|
-| 15 | `claude/etapa-15` | programación lineal, interés y descuento, electrostática, simetría, equilibrio químico, frecuencia de sucesos, compatibilidad y arcos compuestos |
-| 16 | `claude/etapa-16` | números complejos, mezclas y aleaciones, corriente y circuitos, geometría del espacio, ácidos y bases, tablas y gráficos, extrapolación y arcos múltiples |
-| 17 | `claude/etapa-17` | lógica y conjuntos, lógica proposicional, magnetismo, poliedros, electroquímica, diagramas de flujo, textos discontinuos y transformaciones trigonométricas |
-
-**Para retomar:**
-1. Lee `docs/etapaN/decisiones.md` en cada rama: dice en qué fase quedó cada unidad y qué le falta.
-2. Termina el cierre de cada unidad: auditor, lector en frío y correcciones.
-3. Integra a `main` con la suite entera en verde.
-
-Las marcas de avance y los prefijos de los ítems ya están repartidos para que no choquen. Están en el encargo de cada sesión y en sus propuestas.
+- **Etapa 15:** programación lineal, interés y descuento, electrostática, simetría, equilibrio químico, frecuencia de sucesos, compatibilidad y arcos compuestos. Pendientes para Gerson: `docs/etapa15/decisiones.md` («Tercer tramo»).
+- **Etapa 16:** números complejos, mezclas y aleaciones, corriente y circuitos, rectas y planos en el espacio, ácidos y bases, tablas gráficos y suficiencia, extrapolación, y ángulo doble, mitad y triple. Pendientes: `docs/etapa16/decisiones.md` («Segundo tramo»).
+- **Etapa 17:** lógica y conjuntos, lógica proposicional, magnetismo, poliedros, electroquímica, diagramas de flujo, textos discontinuos y transformaciones trigonométricas. Pendientes: `docs/etapa17/decisiones.md`. Ojo: los «En el mundo» de las 8 no tienen fuente primaria (la red no abría esos sitios); notación «;»/P(x) frente a «,»/p(x) entre las dos de lógica; decidir si verbal tiene prueba del curso.
+- **Regla nueva del validador** (`nucleo/teoria.js`, prueba `nucleo/teoria-regla-texto.test.js`): `regla.texto` y `regla.condicion` deben ser texto plano en toda unidad; las letras van en `regla.ecuacion`. Salió porque Corriente y circuitos mostraba «[object Object]».
+- **Lección de integración en paralelo:** los JSON de `catalogo/pruebas/` chocan en git al juntar etapas; se resuelven por estructura y los bloques de avance y verificador se reinsertan con `herramientas/integracion/` sobre la versión de `main`.
+- **Pendiente de la app:** «mol/L» se parte cuando «mol» es término del glosario.
+- **Siguiente:** la revisión de Gerson (`docs/revision-14-etapas.md`, más los decisiones de las etapas 15 a 17) y la Etapa 18 (filas en `docs/investigacion/etapas-17-20/`).
 
 ## Cómo arrancar una sesión nueva
 
