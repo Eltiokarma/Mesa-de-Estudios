@@ -2587,11 +2587,7 @@
       simple: 'Pulgar: lo que se mueve. Dedos: el campo. Palma: la fuerza.',
       ejemplos: ['Pulgar a la derecha y dedos hacia adentro: la palma mira hacia arriba.', 'Para un electrón, la fuerza va al revés de la palma.', 'En un cable, el pulgar va con la corriente.'],
       ver: ['fuerza magnética', 'mano derecha'] },
-    { termino: 'campo uniforme', formas: ['campo uniforme', 'campos uniformes', 'campo magnético uniforme'],
-      def: 'Campo que mide lo mismo y apunta igual en todos los puntos de una región.',
-      simple: 'Un campo parejo: igual en todos lados de una zona.',
-      ejemplos: ['El de adentro de un solenoide largo.', 'El de entre los polos de un imán grande.', 'El de entre las dos bobinas de una ampolla de laboratorio.'],
-      ver: ['campo magnético'] },
+    // «campo uniforme» ya lo define fisica.electrostatica (mismo curso): el lector lo marca solo (integración, 10 dic).
     { termino: 'radio de giro', simbolo: 'r', medida: 'm', formas: ['radio de giro', 'radio del giro', 'radios de giro'],
       def: 'Radio del círculo que describe una carga dentro de un campo magnético uniforme.',
       simple: 'Qué tan abierta es la curva que hace una carga en el campo.',
