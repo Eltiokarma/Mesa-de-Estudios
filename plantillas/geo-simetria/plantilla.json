@@ -1,0 +1,20 @@
+{
+  "id": "geo-simetria",
+  "titulo": "Simetría",
+  "formato": "predicciones",
+  "unidades": [
+    "geometria.simetria"
+  ],
+  "temas": [
+    "Simetría respecto de una recta",
+    "Simetría respecto de un punto",
+    "Composición de dos reflexiones",
+    "Simetría respecto de un plano"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

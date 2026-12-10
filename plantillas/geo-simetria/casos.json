@@ -1,0 +1,184 @@
+{
+  "plantilla": "geo-simetria",
+  "tolerancia": 1e-06,
+  "nota": "enunciado = lo que lee el alumno (enunciado y pregunta, con espacios normales); esperado.valor es el número y esperado.texto, la alternativa correcta que ve el alumno.",
+  "verificacion": "Script aparte (10 dic 2026, python3 -I, en el scratchpad de la sesión, fuera del repo: geometria/, dentro de este mismo encargo), que no usa el generador: lee cada enunciado y lo resuelve con cuentas propias (distancia al eje sumada del otro lado, Pitágoras con el punto reflejado, tabla propia de planos de simetría). Los 16 dieron lo mismo que el generador.",
+  "casos": [
+    {
+      "semilla": 200,
+      "opciones": {
+        "tipo": "absc"
+      },
+      "enunciado": "El punto P(−3; −2) se refleja en la recta x = 2. ¿Cuál es la abscisa (la x) de su simétrico P′?",
+      "esperado": {
+        "valor": 7.0,
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 201,
+      "opciones": {
+        "tipo": "distPP"
+      },
+      "enunciado": "El punto P(3; −1) se refleja en la recta y = 1. ¿Qué distancia hay entre P y su simétrico P′?",
+      "esperado": {
+        "valor": 4.0,
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 202,
+      "opciones": {
+        "tipo": "rio"
+      },
+      "enunciado": "Un canal recto corre por el eje x. Hay que ir de A(4; 1) al canal y después a B(16; 8). Las coordenadas están en kilómetros. ¿Cuánto mide el camino más corto?",
+      "esperado": {
+        "valor": 15.0,
+        "texto": "15 km"
+      }
+    },
+    {
+      "semilla": 203,
+      "opciones": {
+        "tipo": "ordC"
+      },
+      "enunciado": "El punto P(8; −1) tiene su simétrico P′ respecto del punto O(3; 3). ¿Cuál es la ordenada (la y) de P′?",
+      "esperado": {
+        "valor": 7.0,
+        "texto": "7"
+      }
+    },
+    {
+      "semilla": 204,
+      "opciones": {
+        "tipo": "distC"
+      },
+      "enunciado": "P′ es el simétrico de P(−2; 1) respecto del punto O(6; 7). ¿Cuánto mide el segmento PP′?",
+      "esperado": {
+        "valor": 20.0,
+        "texto": "20"
+      }
+    },
+    {
+      "semilla": 205,
+      "opciones": {
+        "tipo": "paral"
+      },
+      "enunciado": "En el paralelogramo ABCD, A(3; 1), B(9; 3), y las diagonales AC y BD se cortan en O(6; 4). ¿Cuánto suman las dos coordenadas del vértice D?",
+      "esperado": {
+        "valor": 8.0,
+        "texto": "8"
+      }
+    },
+    {
+      "semilla": 206,
+      "opciones": {
+        "tipo": "tras"
+      },
+      "enunciado": "Dos espejos paralelos están separados 18 cm. Una figura se refleja en uno, y esa imagen, en el otro. ¿Cuánto quedó trasladada la figura?",
+      "esperado": {
+        "valor": 36.0,
+        "texto": "36 cm"
+      }
+    },
+    {
+      "semilla": 207,
+      "opciones": {
+        "tipo": "ang"
+      },
+      "enunciado": "Una figura se reflejó en un eje, y su imagen, en otro eje que corta al primero en O. En total giró 80° alrededor de O. ¿Qué ángulo forman los dos ejes?",
+      "esperado": {
+        "valor": 40.0,
+        "texto": "40°"
+      }
+    },
+    {
+      "semilla": 208,
+      "opciones": {
+        "tipo": "final"
+      },
+      "enunciado": "El punto P(5; 3) se refleja en la recta x = 2, y su imagen, en la recta x = 6. ¿Cuál es la abscisa (la x) del punto final?",
+      "esperado": {
+        "valor": 13.0,
+        "texto": "13"
+      }
+    },
+    {
+      "semilla": 209,
+      "opciones": {
+        "tipo": "cota"
+      },
+      "enunciado": "El punto P(2; 2; 3) se refleja en el plano horizontal z = 4. ¿Cuál es la altura (la z) de su simétrico P′?",
+      "esperado": {
+        "valor": 5.0,
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 210,
+      "opciones": {
+        "tipo": "planos"
+      },
+      "enunciado": "Piensa en un prisma recto cuya base es un triángulo equilátero. ¿Cuántos planos de simetría tiene?",
+      "esperado": {
+        "valor": 4,
+        "texto": "4 planos"
+      }
+    },
+    {
+      "semilla": 211,
+      "opciones": {
+        "tipo": "cable"
+      },
+      "enunciado": "En un cuarto, el piso es el plano xy y las coordenadas están en metros. Un cable va de A(0; 0; 1) a un punto del piso y de ahí a B(1; 4; 7). ¿Cuánto mide el cable, como mínimo?",
+      "esperado": {
+        "valor": 9.0,
+        "texto": "9 m"
+      }
+    },
+    {
+      "semilla": 212,
+      "opciones": {
+        "tipo": "rio"
+      },
+      "enunciado": "Un canal recto corre por el eje x. Hay que ir de A(3; 1) al canal y después a B(8; 11). Las coordenadas están en kilómetros. ¿Cuánto mide el camino más corto?",
+      "esperado": {
+        "valor": 13.0,
+        "texto": "13 km"
+      }
+    },
+    {
+      "semilla": 213,
+      "opciones": {
+        "tipo": "paral"
+      },
+      "enunciado": "En el paralelogramo ABCD, A(3; 2), B(7; 2), y las diagonales AC y BD se cortan en O(6; 4). ¿Cuánto suman las dos coordenadas del vértice D?",
+      "esperado": {
+        "valor": 11.0,
+        "texto": "11"
+      }
+    },
+    {
+      "semilla": 214,
+      "opciones": {
+        "tipo": "final"
+      },
+      "enunciado": "El punto P(5; −6) se refleja en la recta x = 2, y su imagen, en la recta x = 5. ¿Cuál es la abscisa (la x) del punto final?",
+      "esperado": {
+        "valor": 11.0,
+        "texto": "11"
+      }
+    },
+    {
+      "semilla": 215,
+      "opciones": {
+        "tipo": "cable"
+      },
+      "enunciado": "En un cuarto, el piso es el plano xy y las coordenadas están en metros. Un cable va de A(0; 0; 6) a un punto del piso y de ahí a B(6; 2; 3). ¿Cuánto mide el cable, como mínimo?",
+      "esperado": {
+        "valor": 11.0,
+        "texto": "11 m"
+      }
+    }
+  ]
+}

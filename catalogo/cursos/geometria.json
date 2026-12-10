@@ -171,12 +171,12 @@
     {
       "id": "geometria.simetria",
       "nombre": "Simetría en el plano y en el espacio",
-      "temas": ["Simetría respecto de un punto", "Simetría respecto de una recta", "Simetría respecto de un plano"],
+      "temas": ["Simetría respecto de una recta", "Simetría respecto de un punto", "Composición de dos reflexiones", "Simetría respecto de un plano"],
       "universidades": {"uni": {"semanas": [9, 15]}},
       "potencial_visual": "alto",
       "grado": 4,
       "requiere": ["geometria.congruencia"],
-      "plantillas": ["simetria"],
+      "plantillas": ["geo-simetria", "simetria"],
       "investigacion": "docs/investigacion/geometria-ideas-erroneas.md"
     },
     {
