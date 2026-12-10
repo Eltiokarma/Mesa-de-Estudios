@@ -7,17 +7,51 @@ ninguna tiene `calidad: 2` y nada se integró a `main`.** Todo está en la rama 
 Lo que dice cada sección sale del reporte final de cada constructor. La sesión solo miró las capturas de Juega,
 Predice y La regla de la idea 1 de siete unidades (falta química), en su primera versión. **La suite entera no se corrió.**
 
-## Tercer tramo (10 dic, tarde): terminar y auditar
+## Tercer tramo (10 dic, tarde): cerrada e integrada
 
 Una sesión nueva retomó la etapa. Al arrancar, `npm run catalogo` y las cuatro pruebas compartidas dieron 10 fallas,
-todas de unidades en obra: `pruebas.test.js` en física (formas paralelas, `est-01`/`est-02` repiten el generador, atajo
-distinto en A y B), geometría (formas, distractores fuera del motor, `sim-01` repite el generador), RM (formas, errores
-`FS-E08`/`FS-E10` fuera del diccionario, `fs-01`/`fs-02` repiten el generador) y álgebra (`pln-01A` trae la respuesta en
-el enunciado); `teoria.test.js` en química (9 títulos de ejemplo de 7 palabras). Avance y catálogo, en verde.
+todas de unidades en obra (ítems de prueba de física, geometría, RM y álgebra; títulos largos de química).
 
-Se lanzó un agente por unidad que termina el «Falta» de su sección y después audita (no escribió la unidad), con el
-encargo común en el scratchpad de la sesión (copia del método: `cierre-delegado.md` + `5-auditor.md`). Luego van el
-lector en frío y las correcciones. Si este tramo se corta, lo que haya quedado está en el commit WIP más reciente.
+Por unidad, un agente terminó el «Falta» de su sección y la auditó (no la había escrito; informe en
+`rutinas/auditoria/<unidad>.md`). Después, un lector en frío por unidad miró solo las capturas
+(`rutinas/frio/<unidad>.md`) y el mismo agente corrigió lo que señaló («Correcciones de la ronda 1»). Las ocho
+cerraron con «Listo para integrar: sí», 0 problemas del validador con `calidad: 2`, 0 fallas de la regla del papel y
+ninguna prueba que hubiera que invertir.
+
+Lo grave que salió y se corrigió, en una línea por unidad:
+- **Álgebra:** `pln-01` traía la respuesta en el enunciado y sus formas no eran paralelas; los Datos de la Predice 3
+  regalaban el 36; rótulos sobre rectas (prueba nueva que lo mide).
+- **Aritmética:** se hizo toda la fase que faltaba (propuesta, práctica `interes-descuento` con 18 tipos, `ids-01` e
+  `ids-02` a la reserva, errores ID-*); un ejemplo afirmaba algo falso del vencimiento común («pesa más»); tasas de
+  depósito hasta 10 % anual; fuga de forma en «Ahora tú»; tarjetas 13 y 16 que regalaban la respuesta.
+- **Física:** distractores calculados con el atajo nC·cm cuyo valor explicado era falso; «En el mundo» de la pantalla
+  táctil falso (el dedo baja la capacidad); `est-01`/`est-02` reescritos; figura de un ejemplo con una carga ajena al
+  enunciado; flecha que adelantaba la Predice del campo; `condensadores` y `cargas-sistema` a `rehacer`.
+- **Geometría:** `sim-01`/`sim-02` rehechos en otros contextos; 143 rótulos sobre trazos (ahora se acomodan solos, con
+  prueba); Datos de «Ahora tú» que traían la fórmula; la cita de la NTS 051-MINSA salió (solo se halló en resúmenes);
+  Brewster patentó el caleidoscopio en 1817, no el periscopio.
+- **Química:** los ejemplos salían del banco de «Ahora tú»; ahora tienen banco propio (90 casos) sin cruces; fugas de
+  forma en «despejar» y «afirmacion»; tres Mira con dibujo y texto de casos distintos; la cita de Oates salió.
+- **RM:** `fs-01`/`fs-02` reescritos (repetían el generador; errores fuera del diccionario); «Ahora tú» repetía «Así se
+  resuelve» (ahora reparten los casos); colores de luces y etapas que contradecían (etapas en tinta).
+- **Verbal:** tres textos con dos respuestas posibles (hora sin «de la mañana»); fuga en la práctica (la correcta era
+  la más larga 49 %) y en la idea 4 (la única opinión contraria); clave de los 104 textos releída a mano.
+- **Trigonometría:** el panel de «En el mundo» de espaldas al Sol (daba α + β); Datos que regalaban el resultado; 34
+  figuras con rótulos sobre trazos (prueba nueva); ropero «de fondo» imposible; siete casos con tan C = 1.
+
+Las decisiones para Gerson de cada unidad están al final de su propuesta (`docs/etapa15/propuesta-<curso>.md`).
+Pendientes que quedan para Gerson o para la app:
+- «En el mundo»: varios se comprobaron solo con buscadores, porque la red de la sesión no abría las páginas (SBS,
+  OpenStax, USGS, IKEA, EsSalud en parte). Cada informe de auditoría dice cuáles.
+- Dibujos de prueba que piden encargo: la esferita que flota (física), el naipe, las manos y los planos del cubo
+  (geometría), el foco de luces (RM).
+- App: el deslizador escribe la unidad detrás del número («3 S/»); la burbuja de la idea 1 se corta en el carrusel.
+- Verbal sigue sin prueba de curso (`cmp-01`/`cmp-02` sin usar).
+- La herramienta de capturas a veces guarda «Cargando…» con la máquina cargada, y el md5 no lo detecta.
+
+Integración: dos lotes sobre `origin/main` (Compatibilidad sola; luego las otras siete), un commit por unidad y uno de
+lo compartido; `npm run catalogo`, las pruebas de las unidades y las compartidas, y la suite entera en verde antes del
+push.
 
 ## Segundo tramo, cortado a los pocos minutos (léelo primero)
 
