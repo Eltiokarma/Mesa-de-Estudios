@@ -138,7 +138,7 @@ test('las misiones se logran en el giro que dice la propuesta, y no al abrir', (
 });
 
 test('el juego no muestra el caso de su Predice (el control no llega a ese giro)', () => {
-  const pred = { 'angulo-doble': 60, 'tangente-doble': 60, 'angulo-mitad': 400, 'angulo-triple': 60 };
+  const pred = { 'angulo-doble': 60, 'tangente-doble': 60, 'angulo-mitad': 360, 'angulo-triple': 60 };   // mitad: con 360° P volvería a su sitio y M quedaría opuesta, que es la Predice
   for (const idea of def.ideas) if (pred[idea.id]) assert.ok(idea.juega.controles[0].max < pred[idea.id], idea.id);
 });
 

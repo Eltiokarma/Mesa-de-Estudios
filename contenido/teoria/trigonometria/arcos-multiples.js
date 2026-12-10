@@ -326,8 +326,10 @@
     const [ss, sc] = SG[q], sen = daSen ? R(ss * a, c) : R(ss * b, c), cos = daSen ? R(sc * b, c) : R(sc * a, c);
     const fd = daSen ? 'sen' : 'cos', fo = daSen ? 'cos' : 'sen', dato = daSen ? sen : cos, otro = daSen ? cos : sen, so = daSen ? sc : ss;
     const ok = rM(R(2), rM(sen, cos)), g = Math.atan2(rV(sen), rV(cos)) * 180 / PI;
-    const fig = (rot) => figR(RUEDA({ arcos: [giro(g, { r: 0.14 })], segmentos: [radio(g), altura(g), avance(g)], puntos: [pt(g, 'P')],
-      rotulos: [{ x: C(g) + (C(g) >= 0 ? 0.08 : -0.08), y: S(g) / 2, texto: rot[0], color: 'o', ancla: C(g) >= 0 ? 'start' : 'end' }, { x: C(g) / 2, y: S(g) >= 0 ? -0.17 : 0.2, texto: rot[1], color: 'i' }],
+    // El rótulo de la altura va a su lado, afuera del aro: adentro chocaba con el radio, el aro o una cabina (10 dic).
+    const yb = S(g) / 2 - 0.07, xa = Math.sqrt(1 - Math.min(Math.abs(yb), Math.abs(yb + 0.15)) ** 2) + 0.06;
+    const fig = (rot) => figR(RUEDA({ ventana: { x: [-1.75, 1.75], y: VR.y }, arcos: [giro(g, { r: 0.14 })], segmentos: [radio(g), altura(g), avance(g)], puntos: [pt(g, 'P')],
+      rotulos: [{ x: C(g) >= 0 ? xa : -xa, y: yb, texto: rot[0], color: 'o', ancla: C(g) >= 0 ? 'start' : 'end' }, { x: C(g) / 2, y: S(g) >= 0 ? -0.17 : 0.2, texto: rot[1], color: 'i' }],
       alt: `La canastilla P en el cuadrante ${ROM[q]}: la altura es ${rot[0] === '?' ? 'lo que falta' : rot[0]} y el avance, ${rot[1] === '?' ? 'lo que falta' : rot[1]}` }));
     return {
       enunciado: [`Si ${fd} `, X, ` = ${rT(dato)} y `, X, ` está en el cuadrante ${ROM[q]}, ¿cuánto vale sen `, X2, '?'],
@@ -790,7 +792,7 @@
     },
     regla: {
       texto: 'La tangente del doble es dos veces la tangente, dividida entre 1 menos su cuadrado. No es el doble de la tangente. Con la tangente también se escriben el seno y el coseno del doble; en ellos el denominador es 1 más el cuadrado.',
-      ecuacion: ['tan ', X2, ' = ', { frac: [['2 ', dO('tan '), X], ['1 − ', dO('tan²'), X]] }, SEP, 'sen ', X2, ' = ', { frac: [['2 ', dO('tan '), X], ['1 + ', dO('tan²'), X]] }, SEP, 'cos ', X2, ' = ', { frac: [['1 − ', dO('tan²'), X], ['1 + ', dO('tan²'), X]] }, SEP, 'tan 120° = 2√3 ÷ (1 − 3) = ', dF('−√3')],
+      ecuacion: ['tan ', X2, ' = ', { frac: [['2 ', dO('tan '), X], ['1 − ', dO('tan²'), X]] }, SEP, 'sen ', X2, ' = ', { frac: [['2 ', dO('tan '), X], ['1 + ', dO('tan²'), X]] }, SEP, 'cos ', X2, ' = ', { frac: [['1 − ', dO('tan²'), X], ['1 + ', dO('tan²'), X]] }, SEP, 'tan 60° = (2√3/3) ÷ (1 − 1/3) = ', dF('√3')],
       condicion: 'tan x existe y tan²x ≠ 1. Si tan²x = 1, el ángulo doble cae en 90° o en 270° y su tangente no existe.',
       voz: 'Arriba, dos veces la tangente; abajo, 1 menos su cuadrado.',
       dibujo: { pieza: 'trig-ct', datos: lamp2(30, { rotulos: [{ x: 1.25, y: tanE(30) - 0.02, texto: 'tan x', color: 'o', ancla: 'start' }, { x: 1.25, y: tanE(60) - 0.02, texto: 'tan 2x', color: 'o', ancla: 'start' }],
@@ -923,7 +925,7 @@
   const MUNDO3 = {
     hecho: 'Dos pleamares en un solo día',
     parrafos: [
-      'En casi todas las costas hay dos mareas altas, o pleamares, en poco más de un día: una cada 12 horas y 25 minutos, más o menos. Sin embargo, la Luna, que es la que más jala el agua del mar, pasa una sola vez sobre cada lugar en ese tiempo.',
+      'En casi todas las costas hay dos mareas altas, o pleamares, en poco más de un día. Sin embargo, la Luna, que es la que más jala el agua del mar, pasa una sola vez sobre cada lugar en ese tiempo.',
       ['En el modelo más simple, la altura de la marea depende del cuadrado del coseno de x, el ángulo entre el lugar y el punto que tiene la Luna encima. Al bajar esa potencia aparece el coseno del ángulo doble:',
         { linea: [dI('cos²'), X, ' = (1 + ', dI('cos '), X2, ') ÷ 2'] },
         'Mientras la Tierra da una vuelta, el ángulo 2x recorre dos: por eso llegan dos pleamares.'],
@@ -1089,7 +1091,7 @@
       condicion: 'x es cualquier ángulo. La fórmula sirve con otro ángulo en lugar de x, siempre que al otro lado vaya su doble.',
       voz: 'El exponente se va y el ángulo se duplica.',
       dibujo: { pieza: 'trig-pos', datos: RUEDA({ segmentos: [radio(30), altura(30), radio(60), avance(60)], puntos: [pt(30, 'P: 30°', { lado: 'e' }), pt(60, 'D: 60°')],
-        rotulos: [{ x: 0.25, y: -0.2, texto: 'cos 2x', color: 'i' }, { x: C(30) - 0.07, y: 0.24, texto: 'sen x', color: 'o', ancla: 'end' }],
+        rotulos: [{ x: 0.06, y: -0.22, texto: 'cos 2x', color: 'i', ancla: 'start' }, { x: 1.06, y: 0.1, texto: 'sen x', color: 'o', ancla: 'start' }],
         alt: 'P en 30°, con su altura sen x, y D en 60°, con su avance cos 2x' }), estado: {} },
     },
     mundo: MUNDO3,
@@ -1221,7 +1223,7 @@
     alt: 'P en 400°, en el mismo sitio que en 40°, y M en 200°, en el punto opuesto al que tenía antes, 20°; después P en 120°, con avance −1/2, y M en 60°, con avance 1/2',
   });
   const MUNDO4 = {
-    hecho: 'Tu celular mide distancias con medio ángulo',
+    hecho: 'Distancias en el mapa con medio ángulo',
     parrafos: [
       'Para saber cuántos kilómetros hay entre dos puntos del mapa, muchos programas usan la fórmula del semiverseno. El semiverseno de un ángulo x es el cuadrado del seno de su mitad, y los navegantes ya lo traían en sus tablas en el siglo XIX.',
       ['Por la regla de esta idea, ese cuadrado es lo mismo que una resta dividida entre 2:',
@@ -1350,7 +1352,7 @@
         { s: XM, t: 'el giro de M, la mitad' },
         { s: dI('cos'), t: 'el avance de cada canastilla' },
       ],
-      controles: [{ id: 'x', etiqueta: 'giro x', color: 'c-h', min: 0, max: 360, paso: 20, inicio: 40, unidad: '°', decimales: 0 }],
+      controles: [{ id: 'x', etiqueta: 'giro x', color: 'c-h', min: 0, max: 340, paso: 20, inicio: 40, unidad: '°', decimales: 0 }],
       dibujo: val => ({ datos: rueda4(val.x), estado: {} }),
       lectura: val => ['2 ', dI('cos²'), '(', XM, `) ≈ ${fx(2 * C(val.x / 2) ** 2)}`, SEP, dI('cos '), X, ` ≈ ${fx(C(val.x))}`],
       minimo: 3,
@@ -1384,11 +1386,11 @@
     },
     regla: {
       texto: 'Los cuadrados del seno y del coseno de la mitad salen del coseno del ángulo entero. Al sacar la raíz hay dos signos: elige el cuadrante donde cae x/2, no el de x. La tangente de la mitad se escribe sin raíz.',
-      ecuacion: ['sen(', XM, ') = ±', { raiz: [{ frac: [['1 − ', dI('cos '), X], '2'] }] }, SEP, 'cos(', XM, ') = ±', { raiz: [{ frac: [['1 + ', dI('cos '), X], '2'] }] }, SEP, 'tan(', XM, ') = ', { frac: [['1 − ', dI('cos '), X], [dO('sen '), X]] }, SEP, 'cos²60° = (1 − 1/2) ÷ 2 = 1/4', SEP, 'cos 60° = ', dF('1/2')],
-      condicion: 'Para el seno y el coseno, x es cualquier ángulo, con todas sus vueltas. Para la tangente, sen x ≠ 0.',
+      ecuacion: ['sen(', XM, ') = ±', { raiz: [{ frac: [['1 − ', dI('cos '), X], '2'] }] }, SEP, 'cos(', XM, ') = ±', { raiz: [{ frac: [['1 + ', dI('cos '), X], '2'] }] }, SEP, 'tan(', XM, ') = ', { frac: [['1 − ', dI('cos '), X], [dO('sen '), X]] }, SEP, 'cos²60° = (1 + (−1/2)) ÷ 2 = 1/4', SEP, 'cos 60° = ', dF('1/2')],
+      condicion: 'x es cualquier ángulo, con todas sus vueltas, en el seno y el coseno de la mitad; en la tangente de la mitad, además, sen x ≠ 0.',
       voz: 'Primero divide el ángulo; después mira su cuadrante.',
       dibujo: { pieza: 'trig-pos', datos: RUEDA({ segmentos: [radio(120), radio(60), avance(120), { de: [0, -0.07], a: [C(60), -0.07], color: 'i' }, { de: [C(60), 0], a: [C(60), S(60)], grosor: 'contorno', discontinua: true }],
-        puntos: [pt(120, 'P: 120°'), pt(60, 'M: 60°')], rotulos: [{ x: -0.3, y: 0.14, texto: 'cos x', color: 'i' }, { x: 0.3, y: -0.26, texto: 'cos(x/2)', color: 'i' }],
+        puntos: [pt(120, 'P: 120°'), pt(60, 'M: 60°')], rotulos: [{ x: -0.06, y: -0.26, texto: 'cos x', color: 'i', ancla: 'end' }, { x: 0.06, y: -0.26, texto: 'cos(x/2)', color: 'i', ancla: 'start' }],
         alt: 'P en 120°, con su avance cos x hacia la izquierda, y M en 60°, con su avance cos(x/2) hacia la derecha' }), estado: {} },
     },
     mundo: MUNDO4,

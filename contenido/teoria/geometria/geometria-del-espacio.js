@@ -1210,7 +1210,7 @@
     },
     regla: {
       texto: 'Si desde un punto P baja la perpendicular PA a un plano, y desde su pie A se traza AB perpendicular a una recta ℓ del plano, con B en ℓ, entonces PB también es perpendicular a ℓ. Por eso PB es la distancia de P a ℓ, y se calcula en el triángulo PAB, rectángulo en A.',
-      ecuacion: [junto([dI('PA'), ' ⊥ plano', Y, 'AB ⊥ ℓ', FL, dO('PB'), ' ⊥ ℓ']), RL, junto([dO('PB'), '² = ', dI('PA'), '² + AB²'])],
+      ecuacion: [junto([dI('PA'), ' ⊥ plano', Y, 'AB ⊥ ℓ']), RL, junto(['→ ', dO('PB'), ' ⊥ ℓ']), RL, junto([dO('PB'), '² = ', dI('PA'), '² + AB²'])],
       condicion: 'PA es perpendicular al plano y AB a la recta, con B en ella; si AB llega a la recta inclinado, PB tampoco la cruza a 90° y no es la distancia.',
       voz: 'Perpendicular al plano, perpendicular a la recta: PB también.',
       dibujo: fig(tres(4, 3, { alt: 'PA perpendicular al plano, AB perpendicular a la recta ℓ y PB perpendicular a ℓ.' })),
@@ -1886,7 +1886,7 @@
       pasos: [
         { tipo: 'pide', texto: 'Piden cuántos valores enteros puede tener la tercera cara, en grados.' },
         { tipo: 'datos', texto: `Dos caras miden ${a}° y ${b}°. La tercera, x, es un número entero de grados.` },
-        { tipo: 'regla', texto: 'En un triedro, cada cara es menor que la suma de las otras dos, y las tres suman menos de 360°. De ahí salen un límite por abajo y uno por arriba.', ecuacion: junto(['cara mayor < suma de las otras dos', Y, 'suma de las tres < 360°']) },
+        { tipo: 'regla', texto: 'En un triedro, cada cara es menor que la suma de las otras dos, y las tres suman menos de 360°. De ahí salen un límite por abajo y uno por arriba.', ecuacion: junto(['cara mayor < las otras dos', Y, 'suma de las tres < 360°']) },
         { tipo: 'cuentas', texto: `Por abajo, x pasa de la diferencia: ${Math.max(a, b)}° menos ${Math.min(a, b)}° da ${lo}°. Por arriba hay dos topes, la suma, ${a + b}°, y lo que le falta para 360°, ${360 - a - b}°: manda el menor. Los enteros entre los dos límites se cuentan así:`, ecuacion: junto([`${lo}° < x < ${hi}°`, FL, `${hi - 1} − ${lo + 1} + 1 = `, dF(`${n}`)]) },
         { tipo: 'sentido', texto: `Los extremos no valen: con ${lo}° las dos caras menores quedan pegadas sobre la mayor, y con ${hi}° ${porSuma ? 'las tres suman 360° y quedan planas' : 'la tercera iguala a las otras dos juntas'}.` },
       ],
@@ -1996,7 +1996,7 @@
     },
     regla: {
       texto: 'Un triedro es el rincón que forman tres planos que pasan por un mismo punto, su vértice. Sus caras son tres ángulos. Para que el rincón cierre en punta, cada cara tiene que ser menor que la suma de las otras dos, y las tres juntas tienen que sumar menos de 360°.',
-      ecuacion: [junto(['cara mayor < suma de las otras dos']), RL, junto(['suma de las tres caras < 360°'])],
+      ecuacion: [junto(['cara mayor < las otras dos']), RL, junto(['suma de las tres < 360°'])],
       condicion: 'se cumplen las dos condiciones a la vez; si las caras suman 360° quedan planas, y si la mayor iguala a las otras dos juntas quedan pegadas sobre ella.',
       voz: 'La mayor, menor que las otras dos; la suma, menor que 360°.',
       dibujo: fig(triDes(110, 90, 70, { alt: 'Las tres caras de un triedro, de 110°, 90° y 70°, abiertas alrededor del vértice O: suman 270°.' })),

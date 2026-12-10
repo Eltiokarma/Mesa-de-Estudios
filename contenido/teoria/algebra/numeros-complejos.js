@@ -514,7 +514,7 @@
       leyenda: [{ s: Z, t: 'el complejo que mueves: a + bi' }, { s: Wt, t: 'el complejo fijo, 1 + 2i' }, { s: MR('z + w'), t: 'la suma: del origen al final' }],
       controles: [
         { id: 'a', etiqueta: 'a, parte real de z', min: -1, max: 4, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
-        { id: 'b', etiqueta: 'b, parte imaginaria de z', min: -3, max: 2, paso: 1, inicio: -2, decimales: 0, color: 'c-o' },
+        { id: 'b', etiqueta: 'b, parte imaginaria de z', min: -3, max: 2, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
       ],
       dibujo: v => ({ datos: dibujoSuma(v).datos, estado: {} }),
       lectura: v => [Z, ' + ', Wt, ` = (${f(v.a)} + 1) + (${f(v.b)} + 2)i = `, MR(fz(sum([v.a, v.b], W1)))],

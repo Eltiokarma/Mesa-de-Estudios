@@ -132,7 +132,7 @@
       atomos: [{ id: 'a', t: P.a, x: 0, y: 0 }, { id: 'h', t: 'H', x: 1.15, y: 0 }, { id: 'b', t: P.b, x: 3.4, y: 0 },
         { id: 'a2', t: P.ac, x: 0.1, y: 1.9, desde: 2 }, { id: 'h2', t: 'H', x: 2.5, y: 1.9, desde: 2 }, { id: 'b2', t: P.bc, x: 3.6, y: 1.9, desde: 2 }],
       enlaces: [{ a: 'a', b: 'h' }, { a: 'h2', b: 'b2', desde: 2 }],
-      textos: [{ x: 2.3, y: 0, t: '+' }, { x: 1.85, y: 1.9, t: '+', desde: 2 }, { x: 1.95, y: 0.95, t: '↓', desde: 1 }],
+      textos: [{ x: 1.85, y: 0, t: '+' }, { x: 1.85, y: 1.9, t: '+', desde: 2 }],
       flechas: [{ de: [1.3, -0.5], a: [3.1, -0.5], desde: 1 }],
       resaltos: pares ? [{ atomos: ['a', 'h', 'a2'], texto: 'par 1', desde: 3 }, { atomos: ['b', 'h2', 'b2'], texto: 'par 2', desde: 4 }] : [],
       alt: `${P.n} + ${P.b}: arriba, el ${P.n} con su H unido y, al lado, ${P.b}${corte >= 2 ? `; abajo, lo que queda: ${P.ac} y ${P.cj}, con el H ya unido al ${P.b}` : corte === 1 ? '; una flecha lleva el H de uno al otro' : ''}.` }, estado: { corte } };
@@ -217,7 +217,7 @@
     ] }, { pieza: 'quim-molecula', datos: parDibujo('nh3', 4, true).datos }),
     regla: {
       texto: 'Arrhenius: en agua, un ácido libera H⁺ y una base libera OH⁻. Brønsted-Lowry: el ácido da un H⁺ y la base lo recibe; lo que queda del ácido es su base conjugada, y lo que se forma de la base, su ácido conjugado. Lewis: el ácido acepta un par de electrones y la base lo da.',
-      ecuacion: [{ llave: ['HA'], nota: 'ácido' }, ' + ', { llave: ['B'], nota: 'base' }, ' ⇌ ', { llave: ['A⁻'], nota: 'conjugada' }, ' + ', { llave: ['HB⁺'], nota: 'conjugado' }],
+      ecuacion: [{ llave: ['HA'], nota: 'ácido' }, ' + ', { llave: ['B'], nota: 'base' }, ' ⇌ A⁻ + HB⁺'],
       condicion: 'cada par conjugado se diferencia en un solo H⁺ y en una carga. El papel depende de la reacción: el agua hace de base con el HF y de ácido con el NH₃.',
       voz: 'El ácido da el protón; la base lo recibe.',
       dibujo: parDibujo('nh3', 4, true),

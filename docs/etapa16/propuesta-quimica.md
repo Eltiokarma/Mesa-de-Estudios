@@ -129,7 +129,9 @@ Soluciones; el θ se presenta aquí.
 - (Constructor de cierre) Ca(OH)₂ solo hasta 0,02 mol/L (su solubilidad a 25 °C ronda 0,02 mol/L): los casos de 0,025 a
   0,1 mol/L pasaron a Ba(OH)₂, con el mismo θ y los mismos números, en la teoría y en la práctica.
 - (Constructor de cierre) La figura de Predice de la idea 1 ya no dibuja el agua como HO—H con el H aparte (delataba
-  quién da el protón); ahora muestra NH₃ + H₂O. En la regla, «par 2» encierra también el H que gana el NH₃.
+  quién da el protón); ahora muestra NH₃ + H₂O. En la regla, «par 2» encierra también el H que gana el NH₃, los «+»
+  quedan fuera de los recuadros, y la ecuación lleva llave solo en el ácido y la base (HA + B ⇌ A⁻ + HB⁺), porque con
+  cuatro llaves se partía a 390 px.
 - (Constructor de cierre) Ejemplo 8 de `ph-al-diluir`: ya no es gaseosa pH 3 contra agua pH 7 (era la forma B del ítem
   qui-07) ni limón contra café (está en «Ahora tú»); ahora es jugo de tomate pH 4 contra agua de mar pH 8.
 - (Constructor de cierre) Cinco explicaciones de distractores reescritas para que nombren un error real con su valor
@@ -158,5 +160,9 @@ Soluciones; el θ se presenta aquí.
   Mira, regla, Predice, «En el mundo» y 400 semillas de «Así se resuelve» y «Ahora tú»: 0 fallas. Los 90 ejemplos se
   rehicieron a mano (respuesta y valor de cada distractor). `verif/casos.py` rehace los 42 casos de la práctica: 42 bien.
   La prueba de la práctica rehace aparte 400 semillas por idea.
-- **Falta (auditor y lector):** comprobar las fuentes de «En el mundo» en la fuente primaria; mirar las capturas de los
-  ejemplos (solo se tomaron los momentos); lector en frío.
+- **Capturas:** los 48 momentos de las seis ideas (Lee a «Ahora tú») en `scratchpad/quimica/capt`, sin pantallas
+  repetidas ni errores; la de la regla 1 es anterior al último ajuste de su ecuación. `ecuaciones-ancho`: todo cabe.
+- **Falta (auditor y lector):** mirar las capturas de los ejemplos (no se tomaron, por la carga de la máquina); en la
+  lupa de la idea 4 las moléculas de la fila de abajo quedan apretadas, y «mol/L» de su consigna se parte en «mol /L»
+  (el «mol» es un término tocable); comprobar las fuentes de «En el mundo» en la fuente primaria;
+  lector en frío.

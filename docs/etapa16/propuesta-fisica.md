@@ -34,26 +34,38 @@ Utilización); 4 resistencia interna de la pila AA (hoja de datos Energizer E91)
 3. P pasa de verde a violeta. «Watt» y «kilowatt hora», como en Trabajo y energía.
 4. Las tres plantillas viejas (`circuitos-cc`, `circuitos-joule`, `circuitos-mallas`) quedan con `rehacer: true`.
 5. El laboratorio viejo (tres mesas sobre `fis-circuito`) se quitó: falta rehacerlo con la pieza nueva.
+6. (Constructor de cierre, 10 dic) La práctica nueva `plantillas/fis-circuitos/` (18 tipos, 3 por idea, `TIPOS_POR_IDEA`)
+   va primera en la ficha; su papel sale de `herramientas/papel-generador.js` (8 problemas con Datos). Se cambiaron tres
+   distractores: «V − R» daba una corriente negativa (ahora «copia el voltaje como corriente»), y en `corrienteReal` y
+   `femOculta` la correcta quedaba siempre en un extremo (ahora «invierte la ley de Ohm» y «halla la corriente con la
+   resistencia interna», que da el doble del voltaje medido). Decidido por la sesión, Gerson revisa después.
+7. (Ídem) Ítems `cir-01` (resistencia interna con dos lecturas del voltímetro) y `cir-02` (dos baterías con los positivos en
+   un mismo nudo) a la reserva de `catalogo/pruebas/fisica.json`, con códigos nuevos `CIR-*` como hipótesis. Las formas ya
+   tienen 10 pares.
+8. (Ídem) Laboratorio: sí lleva mesa. Una sola, «Focos en serie o en paralelo» (focos de 6 Ω, 1 a 4 pilas, tres retos), de
+   las ideas 3 y 6; las ideas 1, 2, 4 y 5 aportan su juego. Como toda mesa, es exploración libre y deja ver que en paralelo
+   la batería entrega más (la Predice 3), igual que en las demás unidades.
+9. (Ídem) La linterna: se dibuja, arriba a la izquierda, una linterna cerrada (cuerpo, cabeza, vidrio y botón; con haz
+   violeta si el foco brilla) y el foco pasa a foco de rosca (postes, filamento y rosca) en todos los dibujos de objetos.
+   Siguen siendo dibujos de prueba.
+10. (Ídem) «En el mundo»: sin red para la fuente primaria. Se dejó como aproximado lo que no se pudo confirmar: la resistencia
+   interna de la pila AA («unas décimas de ohmio, más o menos entre 0,15 y 0,3 Ω») y el precio del kWh («más o menos un sol
+   o algo menos»). Los 30 000 A de NOAA, el Pt100 (IEC 60751) y los 220 V del Perú son datos de referencia conocidos.
+11. (Ídem) Ocho ecuaciones se partían después de «=» a 390 px: se acortaron (fracción apilada ρ·L/A, sin el paso
+   intermedio) o se partieron en dos pasos.
+12. (Ídem) El bloque del avance usa solo `prediccionCIR`: no hay ideas nuevas, así que «Ya la estudié» no se toca y no hace
+   falta `estudiadaCIR` (como en otros bloques sin ideas nuevas).
 
-## Estado al parar (10 dic)
+## Estado al cerrar el constructor (10 dic)
 
-- **Fase alcanzada:** fases 1 a 4 de la teoría. Las seis ideas están completas (Lee, Juega con misión, Predice, Mira, regla,
-  «En el mundo», «Así se resuelve», «Ahora tú») y **cada una con sus 15 ejemplos**; glosario de 21 términos, `letras`,
-  historia. La unidad carga, está en `estado: 'completa'`, sin `calidad: 2`, y el validador simulando `calidad: 2` da 0
-  problemas (60 y 200 semillas). `npm run catalogo` pasa.
-- **Pruebas que pasaron antes de parar:** `corriente-y-circuitos.test.js` (8 de 8: las 90 respuestas rehechas aparte, letras
-  de nivel 3 seis veces cada una, distractores de «Ahora tú» rehechos en 400 semillas, colores, figuras sin choques, misiones).
-  **Sin confirmar** (la corrida quedó en marcha al parar): `nucleo/kit/piezas/fis-electrico.test.js`, la prueba nueva de
-  `nucleo/avance.test.js` y `contenido/teoria/teoria.test.js` (fallará «glosario al día» si otro agente cambió algo; vuelve
-  a correr `npm run catalogo`).
-- **Hecho en compartidos:** bloque `prediccionCIR` en `REHECHAS_E6` (`nucleo/avance.js`) y su prueba al final de
-  `nucleo/avance.test.js`.
-- **Falta:** práctica nueva por idea (`plantillas/fis-circuitos` con `TIPOS_POR_IDEA`, casos y papel) y ponerla en la ficha
-  de `catalogo/cursos/fisica.json`; ítems `cir-01` y `cir-02` (`catalogo/pruebas/fisica.json` y `verificar.js`); laboratorio;
-  `node herramientas/ecuaciones-ancho.js`; mirar las capturas de las ideas 2 a 6 (solo se miraron Juega y Predice de la 1);
-  redactor, lector en frío y auditor; verificar las fuentes de «En el mundo».
-- **Nota de la sesión, ya aplicada:** el título «La corriente no se gasta» delataba la Predice 1; ahora es «Corriente antes y
-  después del foco» (una prueba lo exige). Revisar que la ficha o el mapa no muestren el título viejo.
-- **Cómo retomar:** las partes de trabajo están en el scratchpad de la sesión (pueden perderse); la fuente es
-  `contenido/teoria/fisica/corriente-y-circuitos.js`. Simular la marca: `Teoria.problemas(def)` con `def.calidad = 2` y la
-  pieza `fis-electrico` cargada. Con la práctica nueva y el cierre hechos, se puede marcar `calidad: 2`.
+- **Fase:** fases 1 a 5 hechas. Seis ideas con 15 ejemplos cada una, práctica por idea, papel, ficha, ítems, avance,
+  laboratorio y prueba propia. Sin `calidad: 2` (la pone la sesión al integrar). Listo para el auditor y el lector en frío.
+- **Validador simulando `calidad: 2`:** 0 problemas con 200 semillas (antes, la mesa nueva pedía `laboratorioIdeas`, un
+  reto de 20 palabras y dos fuentes de más de 140 caracteres: corregido). Regla del papel: sin fallas.
+- **Pruebas:** `corriente-y-circuitos.test.js` (9, con la mesa en toda su grilla y su lectura rehecha por otro camino),
+  `fis-electrico.test.js`, `plantillas/fis-circuitos/generador.test.js` (casos.json y 600 problemas recalculados por
+  bisección y sumas), `nucleo/avance.test.js`, `catalogo/pruebas/pruebas.test.js` (cir-01 y cir-02 con su verificador). Ver
+  el mensaje final para el estado de `teoria.test.js` (sus fallas son de otras unidades).
+- **Cuentas aparte:** `casos.json` rehecho con un script Python propio (18 de 18); ítems rehechos a mano y por bisección.
+- **Capturas miradas:** Juega, Predice y La regla de varias ideas; la linterna nueva en Juega y Predice de la idea 1.
+- **Falta (cierre):** auditor y lector en frío; Gerson: la linterna y el foco (dibujos de prueba).
