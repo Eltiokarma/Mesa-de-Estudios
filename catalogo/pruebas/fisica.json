@@ -3643,7 +3643,7 @@
       "nombreUnidad": "Campo y fuerza magnética",
       "mide": "Campo en el punto medio entre dos corrientes del mismo sentido: los dos campos apuntan a lados contrarios y se restan, cada uno con la mitad de la separación",
       "A": {
-        "enunciado": "En un taller, dos cables rectos y muy largos van paralelos, a 10 cm uno del otro, y llevan 30 A y 10 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos?",
+        "enunciado": "En un taller, dos cables rectos y muy largos van paralelos, a 10 cm uno del otro, y llevan 30 A y 10 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos? Datos: B = μ₀·I/(2π·d) para un cable recto y largo, con d en metros; 1 cm = 0,01 m; 1 T = 1 000 000 µT.",
         "datos": {
           "dcm": 10,
           "I1": 30,
@@ -3673,7 +3673,7 @@
         ]
       },
       "B": {
-        "enunciado": "En una obra, dos cables rectos y muy largos van paralelos, a 12 cm uno del otro, y llevan 24 A y 6 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos?",
+        "enunciado": "En una obra, dos cables rectos y muy largos van paralelos, a 12 cm uno del otro, y llevan 24 A y 6 A en el mismo sentido. Con μ₀/(2π) = 2 × 10⁻⁷ T·m/A, ¿qué intensidad tiene el campo magnético justo en el punto medio entre ellos? Datos: B = μ₀·I/(2π·d) para un cable recto y largo, con d en metros; 1 cm = 0,01 m; 1 T = 1 000 000 µT.",
         "datos": {
           "dcm": 12,
           "I1": 24,

@@ -121,7 +121,7 @@ const CLAVE = {
   'Mascotas en casa': 'Entre los 20 encuestados',
   'Horas de sueño': '^Más de la mitad',
   'Tardanzas': 'bajaron todos los meses',
-  'Encuesta del recreo': '^El fútbol fue el juego más nombrado',
+  'Encuesta del recreo': '^Ningún juego',
   'Peso de las mochilas': '^En 5.º hubo más',
   'Uso de la losa': '^Esa semana',
   'Encuesta sobre el celular': 'Lo más común fue',
@@ -422,4 +422,26 @@ test('el comienzo de cada «siFuera» y de cada «La trampa» calza con su opci�
 test('el glosario no dice que una conclusión no agrega causas (la Predice de la idea 4)', () => {
   const g = JSON.stringify(def.glosario);
   assert.ok(!/causa[^"]*nadie midió|nadie midió[^"]*causa/.test(g), 'el glosario adelanta la Predice de la idea 4');
+});
+
+// Lector en frío, ronda 1 (10 dic): colores que no calzan con la leyenda o con el dibujo, un «Vale si» que pedía
+// «cuándo» a casos que no lo dicen, un «Ahora tú» con dos respuestas defendibles y «En el mundo» sin figura.
+test('ronda 1 del lector: colores, «Vale si» de la idea 4, el cine y las figuras de «En el mundo»', () => {
+  const [I1, I2, I3, I4] = IDEAS;
+  // Juego 1: solo la fila va en turquesa (la leyenda no le da color a la columna).
+  for (const f of [1, 2, 3, 4]) for (const c of ['hora', 'costo']) {
+    const l = I1.juega.lectura({ f, c });
+    assert.ok(!l.some(x => x && x.v === 'c-i' && /^(Hora|Costo)$/.test(x.t)), `columna en turquesa: ${plano(l)}`);
+  }
+  // Mira 4, paso 1: «42 sacos» violeta y «30 sacos» turquesa, como sus barras.
+  const p0 = I4.mira.pasos[0];
+  assert.deepEqual(p0.estado.marcas, { sb1: 'i', sb2: 'f' });
+  assert.equal(p0.ecuacion.find(x => x.t === '30 sacos').v, 'c-i');
+  // El «Vale si» de la idea 4 no pide «cuándo» (la encuesta del juego y la de lonchera no lo dicen).
+  assert.ok(!/cuándo/.test(I4.regla.condicion), I4.regla.condicion);
+  // «Cine del barrio»: el cartel dice qué días hay funciones.
+  const cine = Array.from({ length: 12 }, (_, s) => I1.ahoraTu.generar(s)).find(a => /Cine del barrio/.test(a.pregunta));
+  assert.ok(/todos los días/.test(textoDoc(cine.dibujo.datos)));
+  // Playfair y el SENAMHI describen un gráfico y un mapa: llevan su esquema, marcado como dibujo de prueba.
+  for (const I of [I2, I3]) assert.ok(I.mundo.figura && /data-prueba/.test(I.mundo.figura.svg) && I.mundo.figura.alt, I.id);
 });

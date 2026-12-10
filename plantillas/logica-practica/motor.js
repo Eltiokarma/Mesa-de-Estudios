@@ -255,7 +255,7 @@
       correcta: n(k), clave: k,
       errores: [nF ? err('L-FAL', n(nV), `Buscar las que afirman algo está bien, pero dejaste fuera ${nF > 1 ? 'las falsas' : 'la falsa'}, ${losE(['F'])}: así sale ${nV}. Una proposición falsa también cuenta.`, nV) : null,
         err('LP-ABIERTO', n(k + nA), `Contar las afirmaciones está bien, pero sumaste ${losE(['A'])}, que no ${nA > 1 ? 'dicen' : 'dice'} de qué o de quién ${nA > 1 ? 'hablan' : 'habla'}: así sale ${k + nA}.`, k + nA),
-        err('LP-ORACION', '5', `Todas son oraciones con sentido, pero así sale 5. ${may(losE(['A', 'O']))} no ${5 - k > 1 ? 'afirman' : 'afirma'} nada que sea V o F.`, 5),
+        err('LP-ORACION', '5', `Todas son oraciones con sentido, pero así sale 5. ${may(losE(['A', 'O']))} no ${5 - k > 1 ? 'afirman' : 'afirma'} nada que sea verdadero o falso.`, 5),
         err('LP-NO', n(5 - k), `Separar los enunciados está bien, pero contaste los que no son proposiciones, ${losE(['A', 'O'])}: así sale ${5 - k}.`, 5 - k)],
       pasos: [paso('pide', 'Piden cuántos de los cinco enunciados son proposiciones.'), paso('datos', 'Se revisa cada enunciado: ¿afirma algo que sea verdadero o falso?'),
         paso('regla', 'Una proposición afirma algo que es V o F. No lo son las preguntas, las órdenes, los deseos ni las frases que no dicen de qué hablan.'),
@@ -546,7 +546,7 @@
       errores: malas.map(([id, g]) => { const v = filas(['p', 'q']).find(w => ev(g, w) === ev(f, w)); return err(id, fr(g), `${id === 'LP-SOLO-CONECTIVO' ? 'Cambiar el conectivo' : 'Poner un «no»'} va por buen camino. Pero en el caso «${caso(v)}», la frase y esta opción son las dos ${ev(f, v) ? 'verdaderas' : 'falsas'}: una negación da el valor contrario.`); }),
       pasos: [paso('pide', 'Piden la frase que es verdadera justo cuando la frase dada es falsa.'), paso('datos', `La frase une dos partes con «${esY ? 'y' : 'o'}»: «${cx.a[0]}» (p) y «${cx.a[1]}» (q).`),
         paso('regla', `Ley de De Morgan: al negar un «${esY ? 'y' : 'o'}», se niega cada parte y el conectivo cambia a «${esY ? 'o' : 'y'}».`),
-        paso('cuentas', 'Se niega cada parte y se cambia el conectivo.', [...fx(txt(N(f))), ' ≡ ', R(txt(neg))]),
+        paso('cuentas', 'En símbolos:', [...fx(txt(N(f))), ' ≡ ', R(txt(neg))]),
         paso('sentido', esY ? 'La frase con «y» es falsa apenas falla una parte: por eso su negación dice que falla una o la otra.' : 'La frase con «o» solo es falsa cuando fallan las dos partes: por eso su negación dice que falla una y también la otra.')],
       respuesta: [R(`${corr}.`)],
       _datos: { frase, formula: txt(f) },
@@ -659,6 +659,9 @@
     { todos: 'Todos los puestos venden queso', c: 'Algún puesto no vende queso', ninguno: 'Ningún puesto vende queso', alguno: 'Algún puesto vende queso', uno: 'Solo un puesto no vende queso' },
   ];
   const D_NEGQ = 'La negación de una frase es verdadera justo cuando la frase es falsa.';
+  // Un hecho de los números, no el paso: antes los Datos decían «la negación de “x > 7” es “x ≤ 7”» y descartaban solos
+  // las alternativas con «<» (auditoría del 10 dic).
+  const D_TRICO = 'Dos números cumplen una sola de estas: el primero es menor, igual o mayor que el segundo.';
   function negarCuant(rng, banco) {
     if (rng.sig() < 0.5) {
       const b = rng.elegir(del(VERBAL, banco)), deAlguno = rng.moneda();
@@ -674,7 +677,7 @@
         enunciado: [`«${frase}.»`], pregunta: ['¿Cuál es la negación de esta frase?'], datos: [D_NEGQ], correcta: corr, clave: corr, errores,
         pasos: [paso('pide', 'Piden la frase que es verdadera justo cuando la frase dada es falsa.'), paso('datos', `La frase habla de ${deAlguno ? 'al menos uno' : 'todos'}: «${frase}».`),
           paso('regla', deAlguno ? '«Algún» es falso solo cuando ninguno cumple. Al negar, «existe» se cambia por «para todo» y se niega lo que se dice.' : '«Todos» es falso apenas uno no cumple. Al negar, «para todo» se cambia por «existe» y se niega lo que se dice.'),
-          paso('cuentas', 'Se cambia el cuantificador y se niega la propiedad.', deAlguno ? ['~[∃x: P(x)] ≡ ∀x: ~P(x)'] : ['~[∀x: P(x)] ≡ ∃x: ~P(x)']),
+          paso('cuentas', 'En símbolos, con A el conjunto del que habla la frase:', deAlguno ? ['~[∃x ∈ A: P(x)] ≡ ∀x ∈ A: ~P(x)'] : ['~[∀x ∈ A: P(x)] ≡ ∃x ∈ A: ~P(x)']),
           paso('sentido', deAlguno ? 'Decir que ninguno cumple es decir que todos no cumplen: es lo único que hace falsa a «algún».' : 'No hace falta que fallen todos: con uno que no cumpla, «todos» ya es falsa.')],
         respuesta: [R(`${corr}.`)],
         _datos: { frase, verbal: true },
@@ -684,7 +687,7 @@
     const [iz, op, de] = pr.t.match(/^(.*) ([<>]) (.*)$/).slice(1), [, opNo] = pr.no.match(/^(.*) ([≤≥]) (.*)$/).slice(1), opMal = opNo === '≤' ? '<' : '>';
     const fr = (c, oper) => `${c}x ∈ A: ${iz} ${oper} ${de}`, frase = fr(q, op), corr = fr(o, opNo);
     return {
-      enunciado: [`«${frase}»`], pregunta: ['¿Cuál es la negación de esta proposición?'], datos: [D_TODO, D_EXISTE, `La negación de «${iz} ${op} ${de}» es «${iz} ${opNo} ${de}».`], correcta: corr, clave: corr,
+      enunciado: [`«${frase}»`], pregunta: ['¿Cuál es la negación de esta proposición?'], datos: [D_TODO, D_EXISTE, D_TRICO], correcta: corr, clave: corr,
       errores: [err('L-CUAN', fr(q, opNo), `Negar la propiedad está bien, pero dejaste el mismo cuantificador: así sale «${fr(q, opNo)}». Al negar, ${q} se cambia por ${o}.`),
         err('L-CUAN', fr(o, op), `Cambiar ${q} por ${o} está bien, pero falta negar la propiedad: así sale «${fr(o, op)}», que puede ser verdadera junto con la original.`),
         err('LP-NEG-DESIG', fr(o, opMal), `Cambiar el cuantificador está bien, pero lo contrario de «${op}» es «${opNo}», con el igual: con «${opMal}» queda fuera el caso en que los dos lados son iguales.`),
@@ -724,6 +727,20 @@
     tautologia: ['filas', 'clasificar', 'cuales'], 'de-morgan': ['negar', 'equivalente', 'simplificar'], cuantificadores: ['contraejemplo', 'negar-cuant', 'valores'] };
   const NIVEL = {}, IDEA_DE = {};
   for (const [idea, ts] of Object.entries(TIPOS_POR_IDEA)) ts.forEach((t, i) => { NIVEL[t] = i + 1; IDEA_DE[t] = idea; });
+  // Datos de los tipos que se resuelven con la tabla (auditoría del 10 dic): la definición de cada conectivo que aparece en
+  // el enunciado o en una alternativa, y solo de esos (antes iban fijos ∧, ∨ y →, y faltaban ~, Δ y ↔).
+  const CON_TABLA = ['clasificar', 'cuales', 'equivalente'];
+  const DEF_OP = [['∧', D_Y], ['∨', D_O], ['Δ', D_X], ['→', D_SI], ['↔', D_SII], ['~', D_NEG]];
+  const D_XSII = 'Disyunción exclusiva (Δ): V solo con valores distintos. Bicondicional (↔): V solo con valores iguales.';
+  function datosDeTabla(o) {
+    const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t || '') : String(x || ''));
+    const todo = [o.enunciado, o.enunciadoR, o.correcta, ...o.errores.map(e => e.texto)].map(plano).join(' ');
+    const fijas = o.datos.filter(d => !DEF_OP.some(([, t]) => t === d));
+    let defs = DEF_OP.filter(([op]) => todo.includes(op)).map(([, t]) => t);
+    // Seis líneas como máximo (nucleo/teoria.js): con Δ y ↔ a la vez, las dos van en una.
+    if (defs.length + fijas.length > 6 && defs.includes(D_X) && defs.includes(D_SII)) defs = defs.filter(t => t !== D_SII).map(t => (t === D_X ? D_XSII : t));
+    return [...fijas.filter(d => d === D_EQ), ...defs, ...fijas.filter(d => d !== D_EQ)];
+  }
   // construir: el caso con sus errores ya elegidos (de 3 a 4, sin repetir ni fuga).
   function construir(tipo, rng, banco = 'ahoraTu') {
     for (let i = 0; i < 300; i++) {
@@ -734,6 +751,7 @@
       const subc = elegirSinFuga(o.correcta, pool);
       if (!subc) continue;
       o.errores = subc; o._datos = Object.assign({ idea: IDEA_DE[tipo], tipo, nivel: NIVEL[tipo] }, o._datos);
+      if (CON_TABLA.includes(tipo)) o.datos = datosDeTabla(o);
       return o;
     }
     throw new Error(`${ID}: no se pudo construir un problema de ${tipo}`);

@@ -145,6 +145,9 @@
   const D_EXISTE = '∃x ∈ A: «existe al menos un elemento x del conjunto A».';
   const D_CONTRA = 'Contraejemplo de «para todo»: un elemento de A que no cumple la propiedad.';
   const D_NEGQ = 'Al negar, ∀ y ∃ se intercambian y se niega la propiedad.';
+  // Un hecho de los números, no el paso (auditoría del 10 dic: «la negación de “x + 2 > 7” es “x + 2 ≤ 7”» descartaba solo
+  // las alternativas con «<»).
+  const D_TRICO = 'Dos números cumplen una sola de estas: el primero es menor, igual o mayor que el segundo.';
 
   // ====================================================================================================================
   // ---------- Idea 1: qué es una proposición ----------
@@ -233,25 +236,26 @@
       voz: 'Primero: ¿afirma algo que se pueda revisar?',
       dibujo: fig({ escenas: [nota('p: La caja tiene etiqueta.'), cajasE([{ etiqueta: true, marca: 'p = V, ~p = F' }, { etiqueta: false, marca: 'p = F, ~p = V' }])] }),
     },
-    // En el mundo (docs/teoria.md, 4k): la conjetura de Collatz. Búsqueda web (10 dic): D. Barina, «Improved verification
-    // limit for the convergence of the Collatz conjecture», The Journal of Supercomputing (2025), lleva la comprobación a
-    // todo número menor que 2⁷¹ (su trabajo de 2021 llegó a 2⁶⁸). 2⁷¹ = 2 361 183 241 434 822 606 848: 22 cifras.
+    // En el mundo (docs/teoria.md, 4k): los números perfectos impares. Auditoría del 10 dic: Collatz se cambió porque ya es
+    // el «En el mundo» de razonamiento-matematico.diagramas-de-flujo (lección 19: sin repetir hechos de otras unidades).
+    // Fuente: P. Ochem y M. Rao, «Odd perfect numbers are greater than 10^1500», Mathematics of Computation 81 (2012),
+    // 1869–1877: un perfecto impar, si existe, pasa de 10¹⁵⁰⁰ (más de 1500 cifras). 6 = 1 + 2 + 3; 28 = 1 + 2 + 4 + 7 + 14.
     mundo: {
       hecho: 'Una afirmación que nadie ha podido decidir',
       parrafos: [
-        'Toma un número entero positivo: si es par, divídelo entre 2, y si es impar, multiplícalo por 3 y súmale 1. Si repites eso con cada resultado, la conjetura de Collatz afirma que siempre llegarás al número 1.',
-        'Las computadoras ya probaron todos los números menores que 2⁷¹, que tiene 22 cifras, y todos llegaron al 1. Aun así, nadie ha demostrado que pase con todos los números, ni ha encontrado uno que falle.',
+        'Un número es perfecto si es igual a la suma de sus divisores menores que él. El 6 lo es, porque sus divisores 1, 2 y 3 suman 6, y también el 28. Todos los números perfectos que se conocen hasta hoy son pares.',
+        'La frase «existe un número perfecto impar» espera respuesta desde hace siglos. Se sabe que, si existe uno, tiene más de 1500 cifras. Nadie lo ha encontrado, y nadie ha demostrado que no exista.',
       ],
       pregunta: {
-        texto: 'Mañana alguien podría demostrar la conjetura, o hallar un número que nunca llegue al 1. ¿Qué es hoy la conjetura de Collatz?',
+        texto: 'Mañana alguien podría hallar un perfecto impar, o demostrar que no hay ninguno. ¿Qué es hoy la frase «existe un número perfecto impar»?',
         opciones: [
           { id: 'c', texto: 'Una proposición: tiene valor de verdad, aún desconocido', correcta: true },
-          { id: 'no', texto: 'Todavía no es una proposición: le falta la prueba', error: 'L-IGN', siFuera: 'Es cierto que falta la prueba. Pero la conjetura afirma algo de todos los números, y eso se cumple o no se cumple, lo sepamos o no.' },
-          { id: 'v', texto: 'Una proposición verdadera: ningún número ha fallado', error: 'L-MUE', siFuera: 'Es cierto que ninguno ha fallado hasta ahora. Pero solo se probaron los menores que 2⁷¹, y la conjetura habla de todos: podría fallar uno más grande.' },
+          { id: 'no', texto: 'Todavía no es una proposición: le falta la prueba', error: 'L-IGN', siFuera: 'Es cierto que falta la prueba. Pero la frase afirma algo de los números, y eso se cumple o no se cumple, lo sepamos o no.' },
+          { id: 'f', texto: 'Una proposición falsa: nadie ha hallado ninguno', error: 'L-MUE', siFuera: 'Es cierto que nadie ha hallado uno. Pero solo se descartaron los de 1500 cifras o menos, y la frase habla de todos los números: podría existir uno más grande.' },
         ],
-        porque: 'Afirma algo de todos los números, y eso se cumple o no se cumple: es una proposición. Que falte la prueba es algo que no sabemos; no le quita su valor de verdad.',
+        porque: 'Afirma algo de los números, y eso se cumple o no se cumple: es una proposición. Que falte la prueba es algo que no sabemos; no le quita su valor de verdad.',
       },
-      fuente: 'D. Barina, The Journal of Supercomputing (2025): la conjetura de Collatz, comprobada para todo número menor que 2⁷¹.',
+      fuente: 'P. Ochem y M. Rao, «Odd perfect numbers are greater than 10¹⁵⁰⁰», Mathematics of Computation 81 (2012).',
     },
     ejemplos: null,
     resuelve: resuelveDe('proposicion'),
@@ -654,6 +658,7 @@
         { estado: { corte: 1 }, texto: 'Con etiqueta y con sello, la caja A cumple el cartel. Con etiqueta y sin sello, la caja B lo incumple: ahí p → q es F.', ecuacion: [`V → V = ${val('p → q', 'VV')}`, SEP, `V → F = ${val('p → q', 'VF')}`] },
         { estado: { corte: 2 }, texto: 'Sin etiqueta, la condición no se da: una caja así no puede incumplir el cartel, tenga sello o no. En esos dos casos p → q es V.', ecuacion: ['F → V = ', F(val('p → q', 'FV')), SEP, 'F → F = ', F(val('p → q', 'FF'))] },
         { estado: { corte: 3 }, texto: 'p es el antecedente y q, el consecuente. Si cambian de lugar sale otro cartel, q → p, la recíproca, que falla en otra fila: en la de la caja C.', ecuacion: [`F → V = ${val('p → q', 'FV')}`, SEP, `V → F = ${val('q → p', 'FV')}`] },
+        { estado: { corte: 3 }, texto: 'El antecedente es lo que va después de «si» o de «ya que», aunque la frase lo diga al final: «tiene sello, si tiene etiqueta» es el mismo cartel.', ecuacion: [...fx('p → q')] },
         { estado: { corte: 4 }, texto: '«p si y solo si q» se escribe p ↔ q: es el bicondicional, y pide los dos sentidos a la vez. Es V cuando p y q tienen el mismo valor.', ecuacion: [`V ↔ V = ${val('p ↔ q', 'VV')}`, SEP, `F ↔ F = ${val('p ↔ q', 'FF')}`] },
       ],
     },
@@ -1101,6 +1106,7 @@
         { estado: { corte: 2 }, texto: 'La nota «no tiene etiqueta y no tiene sello» es ~p ∧ ~q. Para esa misma caja es F, porque sí tiene etiqueta: no dice lo mismo que la primera.', ecuacion: [`${cuenta('~p ∧ ~q', 'VF')} = ${val('~p ∧ ~q', 'VF')}`] },
         { estado: { corte: 3 }, texto: 'La nota «no tiene etiqueta o no tiene sello» es ~p ∨ ~q. Coincide con la primera en las cuatro filas: son fórmulas equivalentes, y se escribe con ≡.', ecuacion: [...fx('~(p ∧ q) ≡ ~p ∨ ~q')] },
         { estado: { corte: 3 }, texto: 'Es una ley de De Morgan: al negar un «y», se niega cada parte y el «y» cambia a «o». Al negar un «o» pasa lo mismo, al revés.', ecuacion: [...fx('~(p ∨ q) ≡ ~p ∧ ~q')] },
+        { estado: { corte: 3 }, texto: 'Con la tabla se halla otra equivalencia que sirve para simplificar: el condicional tiene la misma columna que «no p, o q». Una parte de una fórmula se puede cambiar por otra equivalente.', ecuacion: [...fx('p → q'), `: ${colu('p → q').join(', ')}`, SEP, ...fx('~p ∨ q'), `: ${colu('~p ∨ q').join(', ')}`] },
       ],
     },
     regla: {
@@ -1143,7 +1149,7 @@
   // 7 → p ∧ ~q · 8 → V, F, V, V las dos · 9 → p ∨ ~q · 10 → «No llueve o llevo paraguas» · 11 → D · 12 → q (B) ·
   // 13 → q → p (C) · 14 → «Hay sol y no hace calor» (A) · 15 → p ∧ q (E).
   const igual = (a, b) => colu(a).join('') === colu(b).join('');
-  comprobar('ejemplos de la idea 5', [[igual('~(p ∨ q)', '~p ∧ ~q'), true], [igual('p → q', '~p ∨ q'), true], [colu('p → q').join(', '), 'V, F, V, V'], [igual('~(p → q)', 'p ∧ ~q'), true],
+  comprobar('ejemplos de la idea 5', [[M.filas(['q', 'r']).every(v => val('~(q ∨ r)', v) === val('~q ∧ ~r', v)), true], [igual('p → q', '~p ∨ q'), true], [colu('p → q').join(', '), 'V, F, V, V'], [igual('~(p → q)', 'p ∧ ~q'), true],
     [igual('p → q', '~q → ~p'), true], [igual('~(~p ∧ q)', 'p ∨ ~q'), true], [igual('~(~p ∨ q)', 'p ∧ ~q'), true], [igual('(p → q) ∧ (~p → q)', 'q'), true], [igual('~p → q', 'p ∨ q'), true],
     [igual('p → q', 'q → p'), false], [igual('p → q', '~(p ∧ ~q)'), true], [igual('p → q', 'q ∨ ~p'), true], [igual('~[~p ∨ (p ∧ ~q)]', 'p ∧ q'), true], [igual('~p ∨ (p ∧ ~q)', '~p ∨ ~q'), true],
     [igual('~(p ∧ q)', '~p ∧ ~q'), false], [igual('~(p → q)', '~p → ~q'), false], [igual('~(p → q)', 'p → ~q'), false]]);
@@ -1159,10 +1165,10 @@
       solucion: [{ texto: 'Al negar un «o», se niega cada parte y el conectivo cambia a «y»: no puede cumplirse ninguna de las dos.', ecuacion: [...fx('~(p ∨ q) ≡ ~p ∧ ~q')] }],
       respuesta: [F('«El taxi no es amarillo y no es blanco»')] }),
     ejemplo({ nivel: 1, titulo: 'De Morgan con símbolos',
-      enunciado: ['¿A qué fórmula sin paréntesis equivale ', ...fx('~(p ∨ q)'), '?'],
+      enunciado: ['¿A qué fórmula sin paréntesis equivale ', ...fx('~(q ∨ r)'), '?'],
       datos: [D_DM],
-      solucion: [{ texto: 'Se niega cada parte de la disyunción y el ∨ cambia a ∧.', ecuacion: [...fx('~(p ∨ q) ≡ '), F('~p ∧ ~q')] }],
-      respuesta: [F('~p ∧ ~q')] }),
+      solucion: [{ texto: ['La ley vale con cualquier par de proposiciones: aquí las partes son ', Q, ' y r. Se niega cada una y el ∨ cambia a ∧.'], ecuacion: [...fx('~(q ∨ r) ≡ '), F('~q ∧ ~r')] }],
+      respuesta: [F('~q ∧ ~r')] }),
     ejemplo({ nivel: 1, titulo: 'Comparar dos columnas',
       enunciado: 'En la misma tabla, la columna de una fórmula es V, F, V, V y la de otra es V, F, V, V. ¿Son equivalentes?',
       datos: [D_EQ],
@@ -1403,7 +1409,7 @@
       respuesta: [F('«Ninguna lancha del muelle sale hoy»')] }),
     ejemplo({ nivel: 2, titulo: 'Negar con símbolos',
       enunciado: 'Escribe la negación de «∀x ∈ A: x² > 10».',
-      datos: [D_NEGQ, 'La negación de «x² > 10» es «x² ≤ 10».'],
+      datos: [D_NEGQ, D_TRICO],
       solucion: [{ texto: 'El cuantificador ∀ cambia a ∃, y la propiedad se niega: lo contrario de «mayor que 10» es «menor o igual que 10».', ecuacion: [F('∃x ∈ A: x² ≤ 10')] }],
       respuesta: [F('∃x ∈ A: x² ≤ 10')] }),
     ejemplo({ nivel: 2, titulo: 'Una ecuación en un conjunto',
@@ -1429,7 +1435,7 @@
       respuesta: [{ negrita: 'C' }, ', ', F('F, V, F')] }),
     ejemplo({ nivel: 3, titulo: 'La negación de un «existe»',
       enunciado: '¿Cuál es la negación de «∃x ∈ A: x + 2 > 7»?',
-      datos: [D_NEGQ, 'La negación de «x + 2 > 7» es «x + 2 ≤ 7».'],
+      datos: [D_NEGQ, D_TRICO],
       alternativas: ['∃x ∈ A: x + 2 ≤ 7', '∀x ∈ A: x + 2 > 7', '∀x ∈ A: x + 2 < 7', '∃x ∈ A: x + 2 < 7', '∀x ∈ A: x + 2 ≤ 7'], correcta: '∀x ∈ A: x + 2 ≤ 7',
       solucion: [{ texto: '«Existe» es falsa solo cuando ningún elemento cumple: todos cumplen lo contrario. ∃ cambia a ∀ y «>» cambia a «≤».', ecuacion: [F('∀x ∈ A: x + 2 ≤ 7')] }],
       explica: '**A** niega la propiedad y deja el ∃; **B** cambia el cuantificador y no niega la propiedad; **C** cambia las dos cosas, pero con «<» deja fuera el caso en que la suma es justo 7; **D** junta los errores de **A** y de **C**.',
@@ -1506,11 +1512,11 @@
       simple: 'Una frase con «si y solo si»: vale en los dos sentidos.',
       ejemplos: ['V ↔ V da V.', 'F ↔ F da V.', 'V ↔ F da F.'] },
     { termino: 'recíproca', formas: ['recíprocas', 'recíproca'], def: 'El condicional con sus partes cambiadas de lugar: de p → q se pasa a q → p.',
-      ejemplos: ['De «si llueve, me mojo», «si me mojo, llueve».', 'Con p = F y q = V: p → q es V y q → p es F.', 'No es equivalente al condicional.'] },
+      ejemplos: ['De «si llueve, me mojo», «si me mojo, llueve».', 'Con p = V y q = F: p → q es F y q → p es V.', 'No es equivalente al condicional.'] },
     // Idea 4
     { termino: 'tabla de verdad', formas: ['tablas de verdad', 'tabla de verdad'], def: 'La lista de todos los casos de una fórmula, uno por fila, con su valor en cada uno.',
       simple: 'La lista de todos los casos posibles, con su resultado.',
-      ejemplos: ['Con p y q tiene 4 filas.', 'Con p, q y r tiene 8 filas.', 'Sus filas van en orden: V V, V F, F V, F F.'] },
+      ejemplos: ['Con p sola tiene 2 filas.', 'Con p y q tiene 4 filas.', 'Sus filas van en orden: V V, V F, F V, F F.'] },
     { termino: 'tautología', formas: ['tautologías', 'tautología'], def: 'Fórmula que es V en todas las filas de su tabla.',
       simple: 'Una frase que se cumple pase lo que pase.',
       ejemplos: ['p ∨ ~p.', '«Llueve o no llueve».', '(p ∧ q) → p.'] },
@@ -1536,7 +1542,7 @@
       ejemplos: ['«Todos los buses salen a su hora».', '«Algún bus sale a su hora».', '«Ningún» es «todos… no».'] },
     { termino: 'contraejemplo', local: true, formas: ['contraejemplos', 'contraejemplo'], def: 'Un elemento que no cumple la propiedad: basta uno para que una proposición con «para todo» sea falsa.',
       simple: 'Un caso que muestra que «todos» no se cumple.',
-      ejemplos: ['El 9, para «todo impar es primo».', 'Una caja sin etiqueta, para «todas tienen etiqueta».', 'Tiene que ser un elemento del conjunto.'] },
+      ejemplos: ['El 15, para «todo impar es primo».', 'El 2, para «todo primo es impar».', 'Tiene que ser un elemento del conjunto.'] },
     { termino: 'elemento', formas: ['elementos', 'elemento'], def: 'Cada cosa que forma un conjunto; x ∈ A dice que x es una de las de A.',
       simple: 'Cada cosa de un grupo.',
       ejemplos: ['El 3 lo es de {1; 2; 3}.', 'Cada caja lo es del estante.', '5 no lo es de {1; 2; 3}.'] },

@@ -231,3 +231,16 @@ Fases 1 a 5 terminadas; falta el cierre (auditor y lector en frío). **Lista par
 - **Práctica:** `plantillas/fis-magnetismo/` (18 tipos, 18 casos, papel de 8); `"rehacer": true` en `magnetismo`; Datos
   en el papel de `carga-en-campo`; ficha del catálogo con las tres plantillas.
 - **Para Gerson:** «En el mundo» sigue sin fuente primaria abierta (§7); el ícono no se tocó (pasa `icono-respuesta`).
+
+## Decisiones para Gerson (cierre del auditor, 10 dic)
+
+Tomadas por la sesión con la opción recomendada; Gerson revisa después. Detalle en `rutinas/auditoria/fisica.magnetismo.md`.
+
+1. **La idea del cable ya no nombra la espira** (orden): el distractor «usa la fórmula de la espira» de los ejemplos 14 y
+   15 y de «Ahora tú» se cambió por «divide entre la distancia al cuadrado». En la práctica `fis-magnetismo` queda el
+   error MG-ESPIRA en los tipos del cable (cambiarlo mueve `casos.json`); menor.
+2. **«En el mundo» con su alcance:** Huancayo cita a J. K. Ishitsuka (2015); las líneas de alta tensión «pueden llegar a
+   unos 20 μT»; el resonador va sin nombre de hospital (las notas sobre el del Cayetano Heredia se contradicen). Ninguna
+   fuente primaria se pudo abrir desde la sesión (who.int, igp.gob.pe, sungeosphere.org y noaa.gov no resuelven).
+3. **Se quedan, para mirar:** la gotita de miligramos con microculombios (idea 4, ejemplo 14 y práctica «gota»), clásico
+   de academia pero imposible; el halo del rótulo «norte»; dos mesas de laboratorio en lugar de tres.

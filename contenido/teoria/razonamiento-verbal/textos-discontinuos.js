@@ -1462,7 +1462,7 @@
     ]), 'c'],
     [Q(D('Estantes nuevos', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'los alumnos'], {
       o: ['En 2025, la biblioteca estrenó estantes nuevos.'],
-      barras: { t: 'Libros prestados en el año', items: [['2024', 300], ['2025', 360]], max: 400, min: 0, nota: 'Datos de un caso ficticio.' },
+      barras: { t: 'Préstamos por año (libros)', items: [['2024', 300], ['2025', 360]], max: 400, min: 0, nota: 'Datos de un caso ficticio.' },
     }), null, 'Los préstamos subieron de 2024 a 2025.', 'las barras dicen 300 libros en 2024 y 360 en 2025.', [
       ['cau', 'Los estantes nuevos hicieron subir los préstamos.', 'el mural pone juntos los estantes y los préstamos; no mide que una cosa cause la otra.'],
     ]), 'cau'],
@@ -1499,7 +1499,7 @@
     Q(D('Encuesta del recreo', ['mural', 'Mural de primaria', 'los alumnos de 6.º', 'todo el colegio'], {
       o: ['Preguntamos a 50 alumnos de primaria qué juegan en el recreo.'],
       barras: { t: 'Alumnos de primaria', items: [['Fútbol', 20], ['Vóley', 12], ['Ligas', 18]], max: 20, min: 0 },
-    }), null, 'El fútbol fue el juego más nombrado',
+    }), null, 'Ningún juego fue más nombrado que el fútbol',
     'la barra del fútbol dice 20 alumnos; las otras dos, 12 y 18.', [
       ['ext', 'En secundaria también se prefiere el fútbol', 'la encuesta se hizo solo en primaria.'],
       ['con', 'El vóley fue el juego más nombrado', 'la barra del vóley dice 12, el número más bajo.'],

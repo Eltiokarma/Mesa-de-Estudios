@@ -239,3 +239,68 @@ test('«En el mundo»: las cuentas del braille y de Fermat', () => {
   assert.ok([3, 5, 17, 257, 65537].every(PRIMO));
   assert.ok(txt(idea('tautologia').mundo.pregunta.opciones.find(o => o.correcta).texto) === '64');
 });
+
+// ---------- Auditoría del 10 dic (rutinas/auditoria/aritmetica.logica-proposicional.md) ----------
+const casos = (i, mom, n = 200) => Array.from({ length: n }, (_, s) => i[mom].generar(s));
+const lineasDe = d => (d || []).map(txt);
+
+test('auditoría: ningún Dato escribe la negación de la propiedad («la negación de “x > 7” es “x ≤ 7”»)', () => {
+  const malo = /La negación de «[^»]*[<>≤≥][^»]*» es «/;
+  for (const i of def.ideas) {
+    i.ejemplos.forEach((e, k) => assert.ok(!lineasDe(e.datos).some(l => malo.test(l)), `${i.id} ejemplo ${k + 1}: los Datos dan el paso`));
+    for (const mom of ['ahoraTu', 'resuelve']) casos(i, mom).forEach((c, s) => assert.ok(!lineasDe(c.datos).some(l => malo.test(l)), `${i.id} ${mom} ${s}: los Datos dan el paso`));
+  }
+});
+
+test('auditoría: los Datos de un ejemplo no traen «lo que se pregunta ≡ la respuesta»', () => {
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
+    const pide = txt(e.enunciado), resp = txt(e.respuesta);
+    for (const l of lineasDe(e.datos)) for (const tramo of l.replace(/^[^:]*:\s*/, '').split('·')) {
+      const [iz, de] = tramo.split('≡').map(x => (x || '').trim());
+      if (iz && de) assert.ok(!(pide.includes(iz) && resp.includes(de)), `${i.id} ejemplo ${k + 1}: los Datos dicen ${iz} ≡ ${de}`);
+    }
+  });
+});
+
+test('auditoría: el glosario no responde ninguna Predice (las de una cifra no las ve el validador)', () => {
+  const g = def.glosario.map(t => [t.def, t.simple, ...(t.ejemplos || [])].map(txt).join(' | ')).join(' || ');
+  assert.ok(!/p, q y r tiene 8/.test(g), 'tabla de verdad: «con p, q y r tiene 8 filas» responde la Predice de la idea 4');
+  assert.ok(!/p = F y q = V: p → q es V/.test(g), 'recíproca: F → V = V responde la Predice de la idea 3');
+  assert.ok(!/todas tienen etiqueta/.test(g), 'contraejemplo: la caja sin etiqueta responde la Predice de la idea 6');
+});
+
+test('auditoría: los Datos de las tablas definen cada conectivo que aparece en el enunciado o en las alternativas', () => {
+  const NOMBRE = { '∧': 'Conjunción', '∨': 'Disyunción (∨', 'Δ': 'Disyunción exclusiva', '→': 'Condicional', '↔': 'Bicondicional', '~': 'Negación' };
+  const tipos = { tautologia: [1, 2], 'de-morgan': [1] };
+  for (const [id, ts] of Object.entries(tipos)) for (const mom of ['ahoraTu', 'resuelve']) casos(idea(id), mom).forEach((c, s) => {
+    if (!ts.includes(s % 3)) return;
+    const visto = txt(c.pregunta || c.enunciado) + ' ' + (c.opciones || []).map(o => txt(o.texto)).join(' '), dat = lineasDe(c.datos).join(' ');
+    for (const [op, nom] of Object.entries(NOMBRE)) if (visto.includes(op)) assert.ok(dat.includes(nom) || dat.includes(`(${op})`), `${id} ${mom} ${s}: falta definir ${op}`);
+  });
+});
+
+test('auditoría: lo que usa la regla se vio antes en Lee o en Mira', () => {
+  const antes = i => [...i.lee.tarjetas.map(t => txt(t.texto)), ...i.mira.pasos.map(p => txt(p.texto) + ' ' + txt(p.ecuacion))].join(' ');
+  assert.match(antes(idea('condicional')), /ya que/, 'condicional: la regla dice «q, ya que p» y nadie lo presentó');
+  assert.match(antes(idea('condicional')), /si tiene etiqueta»/, 'condicional: la regla dice «q, si p» y nadie lo presentó');
+  assert.match(antes(idea('de-morgan')), /~p ∨ q/, 'de-morgan: la regla dice p → q ≡ ~p ∨ q y nadie lo presentó');
+});
+
+test('auditoría: ∀ y ∃ siempre con «x ∈ A», y la solución de «Ahora tú» no repite la regla', () => {
+  for (const id of ['cuantificadores', 'de-morgan']) for (const mom of ['ahoraTu', 'resuelve']) casos(idea(id), mom).forEach((c, s) => {
+    const todo = mom === 'ahoraTu' ? txt(c.solucion.texto) + ' ' + txt(c.solucion.ecuacion) : c.pasos.map(p => txt(p.texto) + ' ' + txt(p.ecuacion)).join(' ');
+    assert.ok(!/[∀∃]x:/.test(todo), `${id} ${mom} ${s}: ∀ o ∃ sin «∈ A»`);
+    if (mom === 'ahoraTu') assert.ok((todo.match(/se niega/g) || []).length <= 1, `${id} ${s}: la solución dice dos veces lo mismo: ${todo}`);
+  });
+});
+
+test('auditoría: «En el mundo» de la idea 1 no repite el Collatz de Diagramas de flujo, y sus perfectos lo son', () => {
+  const m = idea('proposicion').mundo, todo = [m.hecho, ...m.parrafos, m.fuente].map(txt).join(' ');
+  assert.ok(!/Collatz/.test(todo), 'Collatz ya es «En el mundo» de razonamiento-matematico.diagramas-de-flujo');
+  const suma = n => Array.from({ length: n - 1 }, (_, k) => k + 1).filter(d => n % d === 0).reduce((a, b) => a + b, 0);
+  assert.equal(suma(6), 6); assert.equal(suma(28), 28);
+});
+
+test('auditoría: en «contar», el numeral V y el valor V no van en la misma frase', () => {
+  casos(idea('proposicion'), 'ahoraTu').forEach((c, s) => c.opciones.forEach(o => assert.ok(!/enunciado V no afirma nada que sea V o F/.test(txt(o.siFuera)), `semilla ${s}: ${txt(o.siFuera)}`)));
+});

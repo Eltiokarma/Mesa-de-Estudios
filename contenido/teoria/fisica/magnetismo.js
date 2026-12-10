@@ -292,7 +292,8 @@
       alternativas: ['11 mT', '5 mT', '7 mT', '3 mT', '1 mT'],
       datos: [D.suma, D.colineal, D.recto],
       solucion: [
-        { texto: 'Primero, los que van en la misma recta: 5 − 2 = 3 mT hacia el este. Queda un ángulo recto con los 4 mT al norte.', ecuacion: [sub(BB, 'total'), ' = ', { raiz: ['3² + 4²'] }, ' = ', pB('5 mT')] },
+        { texto: 'Primero, los que van en la misma recta: los 5 mT al este y los 2 mT al oeste se restan, y queda el este.', ecuacion: ['5 − 2 = 3 mT'] },
+        { texto: 'Queda un ángulo recto con los 4 mT al norte.', ecuacion: [sub(BB, 'total'), ' = ', { raiz: ['3² + 4²'] }, ' = ', pB('5 mT')] },
         { texto: '11 mT suma los tres tamaños; 7 mT suma 3 y 4 sin la raíz; 3 mT olvida el del norte; 1 mT resta todo: 5 − 2 − 4, sin signo.' },
       ],
       respuesta: [neg('B'), ', ', pB('5 mT')] },
@@ -431,7 +432,7 @@
         ],
         porque: 'La aguja se acomoda a lo largo de la línea de campo. Junto a los extremos de un imán, las líneas entran o salen de frente: cerca de un polo de la Tierra, eso es casi vertical.',
       },
-      fuente: 'Rosales y otros, «93 years of geomagnetic data acquisition at the Huancayo Observatory», repositorio del IGP.',
+      fuente: 'J. K. Ishitsuka (IGP), «93 years of geomagnetic data acquisition at the Huancayo Observatory», Sun and Geosphere 10 (2), 173–176, 2015.',
     },
     resuelve: {
       pieza: 'fis-iman',
@@ -816,7 +817,7 @@
     mundo: {
       hecho: 'Bajo un cable de alta tensión',
       parrafos: [
-        'Las líneas de alta tensión llevan cientos de amperios a muchos metros sobre el suelo. Según la Organización Mundial de la Salud, justo debajo de ellas el campo magnético es de unos 20 μT. Es menos que el campo de la Tierra, que va de 25 μT a 65 μT según el lugar.',
+        'Las líneas de alta tensión llevan cientos de amperios a muchos metros sobre el suelo. Según la Organización Mundial de la Salud, justo debajo de ellas el campo magnético puede llegar a unos 20 μT. Es menos que el campo de la Tierra, que va de 25 μT a 65 μT según el lugar.',
         ['La razón está en la distancia: el campo de un cable baja a medida que uno se aleja de él.',
           { linea: [BB, ' = ', frac('μ₀ · I', '2π · d')] },
           'Con el cable tan alto, la distancia es grande y al suelo llega poco campo, aunque la corriente sea enorme.'],
@@ -1045,7 +1046,7 @@
       datos: [D.espira, D.cable, D.mu, D.ohm],
       solucion: [
         { texto: 'Primero, la corriente que hace falta, con R = 0,1 m:', ecuacion: ['I = ', frac(['2R · ', BB], 'μ₀'), ' = ', frac(['2 · 0,1 · 2π × ', pot(-5)], ['4π × ', pot(-7)]), ' = 10 A'] },
-        { texto: 'Por la ley de Ohm, el voltaje es la corriente por la resistencia: 10 · 2 = 20 V.' },
+        { texto: 'Por la ley de Ohm, el voltaje es la corriente por la resistencia:', ecuacion: ['voltaje = 10 · 2 = 20 V'] },
         { texto: '5 V divide la corriente entre la resistencia; 10 V da la corriente y no el voltaje; unos 62,8 V usa la fórmula del cable recto; 40 V usa el diámetro.' },
       ],
       respuesta: [neg('E'), ', 20 V'] },
@@ -1198,7 +1199,7 @@
     mundo: {
       hecho: 'El imán de un resonador es un solenoide',
       parrafos: [
-        'En un resonador magnético de hospital, el paciente entra acostado a un túnel. Alrededor del túnel hay un solenoide: miles de vueltas de alambre con corriente. Los resonadores de 1,5 teslas que usan hospitales de Lima, como el Cayetano Heredia, dan un campo decenas de miles de veces mayor que el de la Tierra.',
+        'En un resonador magnético de hospital, el paciente entra acostado a un túnel. Alrededor del túnel hay un solenoide: miles de vueltas de alambre con corriente. Muchos resonadores de hospital, también en el Perú, trabajan con 1,5 teslas: un campo decenas de miles de veces mayor que el de la Tierra.',
         ['Para llegar a tanto campo hacen falta muchísimas vueltas por metro y una corriente grande.',
           { linea: [BB, ' = μ₀ · n · I'] },
           'Por eso el alambre se enrolla en muchas capas, una encima de otra, hasta juntar miles de vueltas en cada metro.'],
@@ -1214,7 +1215,7 @@
         ],
         porque: 'Se despeja la corriente: el campo entre μ₀ y entre n. Es 1,5 entre 4π × 10⁻⁷ y entre 10 000: unos 119 A, más de lo que aguanta un cable de casa.',
       },
-      fuente: 'Andina y Ministerio de Salud del Perú: resonadores de 1,5 teslas en los hospitales Cayetano Heredia y María Auxiliadora.',
+      fuente: 'Andina, «Minsa empezó pruebas de resonadores adquiridos…» (resonadores de 1,5 teslas en hospitales de Lima).',
     },
     resuelve: {
       pieza: 'fis-iman',
@@ -1768,7 +1769,7 @@
       enunciado: ['Un ion de 3,2 × 10⁻²⁶ kg y carga 1,6 × 10⁻¹⁹ C gira en un campo uniforme de 0,1 T. ¿Cuánto tarda en dar una vuelta?'],
       datos: [D.periodo],
       solucion: [{ texto: 'No hace falta la rapidez: el período no depende de ella.', ecuacion: ['T = ', frac(['2π · 3,2 × ', pot(-26)], ['1,6 × ', pot(-19), ' · 0,1']), ' = ', neg('4π × 10⁻⁶ s')] },
-        { texto: 'Con π ≈ 3,14, son unos 12,6 millonésimas de segundo.' }],
+        { texto: 'Con π ≈ 3,14, son unas 12,6 millonésimas de segundo.' }],
       respuesta: ['T = ', neg('4π × 10⁻⁶ s'), ' ≈ 12,6 μs'] },
     { nivel: 1, titulo: 'Vueltas por segundo',
       enunciado: ['Una partícula tarda 2 × 10⁻⁶ s en dar cada vuelta dentro de un campo. ¿Cuántas vueltas da en un segundo?'],
@@ -2394,7 +2395,7 @@
               { tipo: 'pide', texto: 'Piden la corriente I con la que la fuerza magnética iguala al peso.' },
               { tipo: 'datos', texto: `La masa, ${f(q.mg)} g, que son ${f(q.mg / 1000, 3)} kg; el largo, ${f(q.L / 100, 2)} m; el campo, ${f(q.B)} T, a 90° del alambre.` },
               { tipo: 'regla', texto: 'Para sostenerlo, la fuerza magnética apunta hacia arriba y mide lo mismo que el peso. A 90°, el seno vale 1.', ecuacion: ['I · L · ', BB, ' = m · g  →  I = ', frac('m · g', ['L · ', BB])] },
-              { tipo: 'cuentas', texto: `El peso es ${f(q.mg / 1000, 3)} · 10 = ${f(q.peso, 2)} N. Se divide entre el largo por el campo:`, ecuacion: ['I = ', frac(f(q.peso, 2), `${f(q.L / 100, 2)} · ${f(q.B)}`), ' = ', neg(amp(q.bien))] },
+              { tipo: 'cuentas', texto: 'El peso es la masa en kilogramos por g, y se divide entre el largo por el campo:', ecuacion: ['I = ', frac(`${f(q.mg / 1000, 3)} · 10`, `${f(q.L / 100, 2)} · ${f(q.B)}`), ' = ', neg(amp(q.bien))] },
               { tipo: 'sentido', texto: 'Con menos corriente, el alambre cuelga de sus hilos; con más, la fuerza magnética lo levanta.' },
             ],
             respuesta: ['I = ', neg(amp(q.bien))],
@@ -2540,7 +2541,7 @@
     { termino: 'mano derecha', formas: ['regla de la mano derecha', 'mano derecha', 'pulgar derecho'],
       def: 'Da el sentido del campo de un cable: pulgar con la corriente; los demás dedos giran como el campo.',
       simple: 'El pulgar marca la corriente; los otros dedos, el giro del campo.',
-      ejemplos: ['Corriente hacia arriba: visto desde arriba, el campo gira en sentido antihorario.', 'Corriente hacia ti: el campo gira en sentido antihorario.', 'Corriente que se aleja de ti: el campo gira en sentido horario.'],
+      ejemplos: ['Corriente hacia arriba: visto desde arriba, el campo gira en sentido antihorario.', 'Corriente hacia ti: el campo gira en sentido antihorario.', 'Un cable vertical con corriente hacia arriba: al norte del cable, el campo apunta al oeste.'],
       ver: ['campo magnético'] },
     { termino: 'permeabilidad del vacío', simbolo: 'μ₀', medida: 'T·m/A', formas: ['permeabilidad del vacío', 'μ₀'],
       def: 'Constante que dice cuánto campo magnético crea una corriente en el vacío o el aire: unos 4π × 10⁻⁷ T·m/A.',

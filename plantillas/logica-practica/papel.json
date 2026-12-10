@@ -57,7 +57,7 @@
       "respuesta": "E) Carmen no lleva paraguas o no lleva casaca",
       "pasos": [
         "Ley de De Morgan: al negar un «y», se niega cada parte y el conectivo cambia a «o».",
-        "Se niega cada parte y se cambia el conectivo.",
+        "En símbolos:",
         "~(p ∧ q) ≡ ~p ∨ ~q",
         "La frase con «y» es falsa apenas falla una parte: por eso su negación dice que falla una o la otra."
       ]

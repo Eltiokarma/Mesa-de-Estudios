@@ -53,3 +53,13 @@ partes de `docs/etapa17/wip-aritmetica/` quedaron viejas (la idea 6 y los arregl
   `ecuaciones-ancho` sin hallazgos en mira, regla, resuelve y ejemplos; capturas de los ocho momentos de las seis ideas
   miradas; `teoria.test.js`, avance, pruebas del curso, práctica, escena vieja y pieza en verde. Listo para el cierre
   (lector en frío y auditor). No se marcó `calidad: 2`; el validador simulado da 0 en 200 semillas.
+
+## Decisiones para Gerson (auditoría del cierre, 10 dic; `rutinas/auditoria/aritmetica.logica-proposicional.md`)
+
+1. «En el mundo» de la idea 1: Collatz ya era el de Diagramas de flujo (Razonamiento matemático). Va en su lugar «existe
+   un número perfecto impar» (Ochem y Rao, Mathematics of Computation 81, 2012: si existe, pasa de 10¹⁵⁰⁰).
+2. Datos de la negación con cuantificador: en vez de «la negación de “x > 7” es “x ≤ 7”» (el paso hecho), el hecho
+   «dos números cumplen una sola de estas: el primero es menor, igual o mayor que el segundo».
+3. Datos de las tablas: cada conectivo que aparece se define; con Δ y ↔ a la vez, en una sola línea si no caben seis.
+4. Pendiente con Álgebra (Lógica y conjuntos, no se tocó): conjuntos con punto y coma aquí y con comas allá; P(x) aquí
+   y p(x) allá. Se recomienda punto y coma (coma decimal) y P(x) mayúscula (p ya es una proposición).

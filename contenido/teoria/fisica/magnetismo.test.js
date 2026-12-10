@@ -385,8 +385,42 @@ test('el glosario define «tesla» (Inducción electromagnética manda a verlo d
 // (ni en Datos ni en las alternativas de sus ejemplos y de «Ahora tú»).
 test('la idea del cable recto no usa la espira antes de presentarla', () => {
   const i = def.ideas.find(x => x.id === 'oersted');
-  const textos = [...i.ejemplos.map(e => plano([e.enunciado, e.datos, e.solucion, e.respuesta])),
+  const textos = [...i.ejemplos.map(e => plano([e.enunciado, e.datos, e.alternativas, e.solucion.map(x => [x.texto, x.ecuacion]), e.respuesta])),
     ...Array.from({ length: 60 }, (_, s) => { const a = i.ahoraTu.generar(s), r = i.resuelve.generar(s);
-      return plano([a.pregunta, a.datos, a.opciones.map(o => [o.texto, o.siFuera]), a.solucion, r.enunciado, r.datos, r.pasos.map(x => [x.texto, x.ecuacion])]); })];
+      return plano([a.pregunta, a.datos, a.opciones.map(o => [o.texto, o.siFuera]), a.solucion.texto, a.solucion.ecuacion, r.enunciado, r.datos, r.pasos.map(x => [x.texto, x.ecuacion])]); })];
   for (const t of textos) assert.ok(!/espira/i.test(t), `nombra la espira: ${t.slice(0, 120)}`);
+});
+
+// Auditoría (10 dic): la Predice de oersted pregunta qué pasa con el campo al invertir la corriente. El glosario, que se
+// puede abrir antes de predecir, no trae un par de ejemplos con la corriente invertida y el giro al revés.
+test('el glosario de «mano derecha» no adelanta la Predice de oersted (corriente invertida, campo al revés)', () => {
+  const g = def.glosario.find(x => x.termino === 'mano derecha');
+  const t = [g.def, g.simple, ...g.ejemplos].map(plano).join(' ');
+  assert.ok(!(/horario/.test(t.replace(/antihorario/g, '')) && /antihorario/.test(t)), `trae los dos giros: ${t}`);
+  assert.ok(!/se aleja de ti|entra en la pantalla|al revés|se invierte/.test(t), t);
+});
+
+// Auditoría (10 dic): «En el mundo» dice solo lo que su fuente respalda. El artículo de Huancayo es de J. K. Ishitsuka
+// (Sun and Geosphere, 2015); la OMS da unos 20 μT como valor alto bajo las líneas, no como el de siempre; las notas del
+// Minsa sobre el resonador de un hospital puntual se contradicen (instalado o no), así que no se nombra el hospital.
+test('«En el mundo»: fuentes bien citadas y hechos con su alcance', () => {
+  const m = id => def.ideas.find(i => i.id === id).mundo, txt = x => x.parrafos.map(plano).join(' ');
+  assert.match(m('iman-brujula').fuente, /Ishitsuka/);
+  assert.match(txt(m('oersted')), /puede llegar a unos 20 μT/);
+  assert.ok(!/Cayetano|María Auxiliadora/.test(txt(m('espira-solenoide'))));
+});
+
+// Auditoría (10 dic): concordancia «unas … millonésimas», no «unos».
+test('concordancia de «unas» con las fracciones femeninas', () => {
+  const t = def.ideas.flatMap(i => i.ejemplos.map(e => plano([e.enunciado, e.solucion.map(x => [x.texto, x.ecuacion]), e.respuesta]))).join(' ');
+  assert.ok(!/\bunos [\d,]+ (millonésimas|milésimas|milmillonésimas)/.test(t));
+});
+
+// Auditoría (10 dic, lección 1): ninguna cuenta con «=» dentro de la prosa de un resuelto: va en su ecuación.
+test('las cuentas de los resueltos van en la ecuación, no en el texto', () => {
+  const cuenta = /\d\s*[·×+−]\s*\d[^.;:]*=\s*\d/;
+  for (const i of def.ideas) {
+    i.ejemplos.forEach((e, k) => e.solucion.forEach(s => assert.ok(!cuenta.test(plano(s.texto)), `${i.id} ejemplo ${k + 1}: ${plano(s.texto)}`)));
+    for (let s = 0; s < 60; s++) for (const p of i.resuelve.generar(s).pasos) assert.ok(!cuenta.test(plano(p.texto)), `${i.id} resuelve ${s}: ${plano(p.texto)}`);
+  }
 });

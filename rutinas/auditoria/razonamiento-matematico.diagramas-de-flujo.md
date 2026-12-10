@@ -56,6 +56,7 @@ simuladas: 0 fallas.
 | M6 | 3 (nada antes de presentarlo) | idea 1, Lee, tarjeta 4 | El texto presenta «La caja inclinada «mostrar x»», pero el dibujo de esa tarjeta no tiene ninguna caja inclinada. Los ejemplos la usan desde el 5. | Agregar la caja «mostrar x» al dibujo de la tarjeta. |
 | M7 | 10 y lección 19 («En el mundo» no regala su pregunta) | idea 6, «En el mundo» | El título dice «Piedra, papel o tijera no tiene neutro» y el párrafo cierra «no existe un gesto que «no haga nada»»; la pregunta es «¿Cuál de los tres gestos es el elemento neutro?». | Título «… es una tabla de operación»; el párrafo deja solo la fila de la piedra, y el alumno prueba los otros dos. |
 | M8 | 10 y lección 19 (hechos con fuente primaria) | ideas 1 y 2, «En el mundo» | Sin red a las fuentes primarias (fourmilab.ch tampoco resuelve en esta sesión). La forma de la tabla de Lovelace y «donde el sol cae más fuerte por la altura» quedaron sin confirmar en la fuente. | Lovelace con cautela («según las copias que se conservan»); la sierra, con lo que dice la OMS en general (a más altura, más radiación UV). |
+| M9 | lección 4 (palabra de doble sentido) | idea 5, Lee y juego; idea 1, voz; idea 3, ejemplo 12 | «recibe» es el término del glosario para «←» (guarda y borra el anterior), y se usa con otro sentido: «La segunda recibe las mismas tarjetas», «Esta máquina recibe dos tarjetas», «recibe S/ 7 en cada vuelta». En la consigna sale subrayado y su ficha dice otra cosa. | «A la segunda entran…», «suma S/ 7…», «Mira qué valor usa la segunda caja». |
 
 ### Baja
 
@@ -68,6 +69,7 @@ simuladas: 0 fallas.
 | B5 | lección 12 | idea 1, ejemplo 15 | Datos: «Deshacer una caja: aplicar la operación contraria…». Da el método. | Dejar: es el nivel 3 que estrena la idea de deshacer y la práctica no la da. Anotado. |
 | B6 | lección 1 | idea 5, ejemplo 11 | «1 ∗ 2 = 4 y 4 ∗ 3 = 11» dentro del texto del paso. | Dejar: dos igualdades cortas; la cuenta final va en la ecuación. |
 | B7 | 10 | idea 5, «En el mundo» | «Por eso un reglamento de notas dice exactamente cómo se calcula el promedio final» es una generalización sin fuente. | Dejar; es de sentido común y no es un dato. |
+| B8 | 4 y lección 11 (un color por variable) | pieza `rm-flujo`, cajas del diagrama | La leyenda dice «x (naranja)» y la tabla de vueltas pinta x de naranja, pero en las cajas («x ← x + 5», «¿x < 20?») la x va en tinta. | Decisión de la pieza (texto de caja en un solo color, legible en rombos chicos). Se deja y se anota para Gerson. |
 
 ## Lo que está bien y hay que copiar al molde
 
@@ -118,4 +120,5 @@ Todas con su prueba, que falla con la versión anterior (comprobado poniendo el 
   menos aire que frene esa radiación». Decidido por la sesión, Gerson revisa después: los cuatro hechos se quedan
   (Collatz «hasta 20 cifras» queda por debajo de 2⁶⁸; la patente de Luhn y el umbral 3 de la OMS son conocidos), y se
   verifican en la fuente primaria cuando haya red.
-- **B3:** regla de la idea 1. B4 a B7 se dejan, con su razón arriba.
+- **M9:** cinco textos cambiados; la prueba nueva rechaza «recibe» con el otro sentido en Lee, juego y ejemplos.
+- **B3:** regla de la idea 1. B4 a B8 se dejan, con su razón arriba; B8 queda para Gerson.
