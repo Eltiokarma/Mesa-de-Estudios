@@ -1,0 +1,294 @@
+/*
+ * Teoría de «Diagramas de flujo y operadores» (razonamiento-matematico.diagramas-de-flujo). Molde: docs/teoria.md y
+ * docs/molde-unidad.md. Etapa 17 del plan de calidad (docs/plan-calidad.md §7), rama «Tiempo y datos» de razonamiento
+ * matemático. Propuesta: docs/etapa17/propuesta-razonamiento-matematico.md (Gerson delegó el criterio y revisa después).
+ * Seis ideas, con un hilo: una regla escrita se cumple al pie de la letra, en su orden y con el valor de ese momento.
+ *   1. paso-a-paso «Cada paso cambia el valor» (la pizarra del puesto de jugos) · 2. condicion «La condición elige un
+ *   camino» (la balanza de la agencia) · 3. seguir-un-bucle «Repetir mientras se cumpla» (el frasco de las monedas) ·
+ *   4. contador-y-acumulador «Contar no es sumar» (la libreta de ahorro) · 5. operadores «El operador trae su regla» (la
+ *   máquina de las dos tarjetas) · 6. tabla-de-operacion «La tabla, el neutro y el inverso» (la perilla del ventilador).
+ * seguir-un-bucle, contador-y-acumulador y operadores conservan su id con otra Predice; paso-a-paso, condicion y
+ * tabla-de-operacion son nuevas. Avance: REHECHAS_E6 en nucleo/avance.js (prediccionDF, estudiadaDF).
+ * Público: 5.º de secundaria y preuniversitario.
+ *
+ * Colores (molde §5b, un color fijo por letra; la pieza rm-flujo fija sus papeles y la prueba de la unidad lo comprueba):
+ *   o naranja ... x, el valor que cambia; a, el primer dato de un operador.
+ *   i turquesa .. y, el segundo registro; S, el acumulador; b, el segundo dato de un operador.
+ *   f violeta ... lo pedido, ya hallado. En las figuras, solo al resolver.
+ *   tinta ....... C (el contador), e (el neutro), n (un dato desconocido), las condiciones y los números de todos los
+ *                 días. Sin verde ni carmín.
+ * Letras (letras): x, y, C, S, a, b, e, n. «←» se lee «recibe»; «∗» y «#» son operadores definidos en cada problema.
+ * Errores: DF-01 a DF-13 de la investigación (docs/investigacion/etapas-17-20/…, de segunda mano o hipótesis) y DF-14
+ * (nuevo, hipótesis): responder el contador por el acumulador, o al revés.
+ * Todo número lo calcula el motor de la unidad (correr, evaluar y las tablas): nada escrito a mano sin su «espera».
+ * Historia: los diagramas de Goldstine y von Neumann (1947). Compañero: Faro (zorro).
+ *
+ * Ficha de tarea (diseno-y-animacion), idea 1:
+ *   Promesa: seguir un diagrama caja por caja y decir qué valor queda.
+ *   Persona y condiciones: postulante de 5.º o preuniversitario, celular de gama baja, sin conexión en el aula.
+ *   Resultado observable: halla el valor final, el valor mostrado o el número de vueltas de un diagrama.
+ *   Orden de atención: 1.º el diagrama · 2.º la tabla de valores · acción: cambiar el inicio o el orden.
+ *   Estados: juego sin tocar · misión cumplida · predicción respondida · paso de Mira · caso nuevo resuelto o «No sé».
+ *   Duda que resuelve: «¿la segunda caja usa el valor del inicio o el que dejó la primera?».
+ */
+(function (root, fabrica) {
+  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  if (typeof module === 'object' && module.exports) module.exports = def;
+  else root.Teoria.unidad(def);
+})(typeof self !== 'undefined' ? self : this, function (Kit) {
+  'use strict';
+  const PZ = 'rm-flujo';
+  const num = v => String(Math.round(v * 1000) / 1000).replace('-', '−').replace('.', ',');
+  // Las letras, cada una con el color de su papel (molde §5b).
+  const X = { v: 'c-o', t: 'x' }, Y = { v: 'c-i', t: 'y' }, S = { v: 'c-i', t: 'S' }, C = 'C';
+  const A = { v: 'c-o', t: 'a' }, B = { v: 'c-i', t: 'b' };
+  const LETRA = { x: X, y: Y, S, C };
+  const PAPEL = { x: 'dato', y: 'factor', S: 'factor' };
+  const F = t => ({ v: 'c-f', t: String(t) });   // lo que se busca, ya hallado: violeta
+  function azar(s) {
+    let q = (s * 2654435761 + 12345) >>> 0;
+    const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+    r.ent = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    r.elegir = xs => xs[Math.floor(r() * xs.length)];
+    return r;
+  }
+  const entero = v => Number.isFinite(v) && Math.abs(v - Math.round(v)) < 1e-9;
+  const lista = xs => (xs.length < 2 ? xs.map(num).join('') : `${xs.slice(0, -1).map(num).join(', ')} y ${num(xs[xs.length - 1])}`);
+  const vueltasTxt = k => (k === 0 ? 'ninguna vuelta' : k === 1 ? '1 vuelta' : `${k} vueltas`);
+  const Mayus = t => t[0].toUpperCase() + t.slice(1);
+  // Casos ya usados por idea (el juego, la predicción y los 15 ejemplos): «Ahora tú» y «Así se resuelve» no los repiten.
+  const CLAVES = {};
+  const usado = (idea, clave) => !!(CLAVES[idea] && CLAVES[idea].has(clave));
+  const juntar = (idea, ejemplos, extra) => { CLAVES[idea] = new Set(extra.concat(ejemplos.map(e => e._caso).filter(Boolean))); };
+  // Opciones de texto: la correcta y los errores con un texto distinto (hasta cuatro).
+  function opcionesTexto(correcta, distractores, max = 4) {
+    const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }];
+    for (const d of distractores) {
+      if (!d || d.texto === undefined || /NaN|undefined|Infinity/.test(d.texto) || vistos.has(d.texto) || ops.length >= max) continue;
+      vistos.add(d.texto); ops.push({ id: d.id, texto: d.texto, error: d.error, siFuera: d.siFuera });
+    }
+    return ops;
+  }
+  function conOpciones(caso, opciones, min = 4) {
+    let c, ops;
+    for (let k = 0; k < 300; k++) { c = caso(); if (!c) continue; ops = opciones(c); if (ops.length >= min) return { c, ops }; }
+    throw new Error('conOpciones: sin caso');
+  }
+  const fig = (datos, estado = {}) => ({ pieza: PZ, datos, estado });
+
+  // ====================================================================================================================
+  // ---------- El motor: instrucciones, condiciones y recorrido ----------
+  // Una instrucción: { v (la variable que cambia), lee (la que lee), t (el texto de la caja), f(e) → valor nuevo,
+  // cu(e) → la cuenta escrita con los valores de ese momento, dice (en palabras) }. mostrar: { sal: true, v, t }.
+  const sg = k => (k < 0 ? '−' : '+');
+  const OPS = {
+    mas: (v, k) => ({ v, lee: v, t: `${v} ← ${v} ${sg(k)} ${Math.abs(k)}`, f: e => e[v] + k, cu: e => `${num(e[v])} ${sg(k)} ${Math.abs(k)}`, dice: k < 0 ? `le resta ${-k}` : `le suma ${k}` }),
+    por: (v, k) => ({ v, lee: v, t: `${v} ← ${k}${v}`, f: e => e[v] * k, cu: e => `${k} × ${num(e[v])}`, dice: k === 2 ? 'lo duplica' : k === 3 ? 'lo triplica' : `lo multiplica por ${k}` }),
+    entre: (v, k) => ({ v, lee: v, t: `${v} ← ${v} ÷ ${k}`, f: e => e[v] / k, cu: e => `${num(e[v])} ÷ ${k}`, dice: `lo divide entre ${k}` }),
+    lin: (v, k, c) => ({ v, lee: v, t: `${v} ← ${k}${v} ${sg(c)} ${Math.abs(c)}`, f: e => e[v] * k + c, cu: e => `${k} × ${num(e[v])} ${sg(c)} ${Math.abs(c)}`, dice: `lo multiplica por ${k} y ${c < 0 ? `le resta ${-c}` : `le suma ${c}`}` }),
+    suma: (v, w) => ({ v, lee: w, t: `${v} ← ${v} + ${w}`, f: e => e[v] + e[w], cu: e => `${num(e[v])} + ${num(e[w])}`, dice: `le suma el valor de ${w}` }),
+    mostrar: v => ({ sal: true, v, t: `mostrar ${v}` }),
+  };
+  const CMP = { '<': (p, q) => p < q, '>': (p, q) => p > q, '≤': (p, q) => p <= q, '≥': (p, q) => p >= q };
+  const PALABRA = { '<': 'menor que', '>': 'mayor que', '≤': 'menor o igual que', '≥': 'mayor o igual que' };
+  // Una condición: cond('x', '<', 20), cond('x', '<', 'y') o cond('x', 'par').
+  function cond(v, s, k) {
+    if (s === 'par') return { v, s, t: `¿${v} es par?`, c: e => e[v] % 2 === 0, frase: e => `${num(e[v])} ${e[v] % 2 === 0 ? 'es par' : 'no es par'}` };
+    const der = e => (typeof k === 'string' ? e[k] : k);
+    return { v, s, k, t: `¿${v} ${s} ${k}?`, c: e => CMP[s](e[v], der(e)), frase: e => `${num(e[v])} ${CMP[s](e[v], der(e)) ? 'es' : 'no es'} ${PALABRA[s]} ${num(der(e))}` };
+  }
+  // Un programa: { ini: { x: 4 }, caja: 'texto de la caja de inicio' (opcional), items: [instrucción | { dec: condición,
+  // si: [..], no: [..] } | { mientras: condición, cuerpo: [..] }] }.
+  // correr(p, modo) lo recorre. modo cambia el recorrido como lo haría un error: orden (las dos últimas cajas al
+  // revés), falta (sin la última caja), viejo (la última caja lee el valor del inicio), flip: k (el rombo k sale por la
+  // otra rama), ambas (las dos ramas), viejoCond (el rombo pregunta por el valor del inicio), ninguna (ninguna rama),
+  // menos y mas (una vuelta menos o una más), post (el cuerpo va antes de la primera pregunta), ordenCuerpo (las dos
+  // primeras cajas del cuerpo al revés).
+  function correr(p, m = {}) {
+    const e = Object.assign({}, p.ini), out = [], pasos = [], ramas = [], filas = [];
+    let vueltas = 0, nd = 0;
+    const hacer = (op, viejo) => {
+      const antes = Object.assign({}, e);
+      if (op.sal) { out.push(e[op.v]); pasos.push({ op, antes, sale: e[op.v] }); return; }
+      e[op.v] = op.f(viejo ? Object.assign({}, e, { [op.lee]: p.ini[op.lee] }) : e);
+      pasos.push({ op, antes, queda: e[op.v] });
+    };
+    let items = p.items.slice();
+    const planos = items.map((it, i) => (it.dec || it.mientras || it.sal ? -1 : i)).filter(i => i >= 0);
+    if (m.orden && planos.length >= 2) { const [i, j] = planos.slice(-2); [items[i], items[j]] = [items[j], items[i]]; }
+    if (m.falta && planos.length) items = items.filter((_, i) => i !== planos[planos.length - 1]);
+    const ultimo = planos[planos.length - 1];
+    items.forEach((it, i) => {
+      if (it.dec) {
+        let r = it.dec.c(m.viejoCond ? p.ini : e);
+        if (m.flip === nd) r = !r;
+        nd++; ramas.push({ r, e: Object.assign({}, e), dec: it.dec });
+        if (m.ninguna) return;
+        if (m.ambas) { (it.si || []).forEach(o => hacer(o)); (it.no || []).forEach(o => hacer(o)); } else ((r ? it.si : it.no) || []).forEach(o => hacer(o));
+      } else if (it.mientras) {
+        let cuerpo = it.cuerpo.slice();
+        if (m.ordenCuerpo) [cuerpo[0], cuerpo[1]] = [cuerpo[1], cuerpo[0]];
+        // Las vueltas que de verdad da: con una copia.
+        let normal = 0;
+        { const c = Object.assign({}, e); while (it.mientras.c(c)) { for (const o of it.cuerpo) if (!o.sal) c[o.v] = o.f(c); if (++normal > 40) throw new Error('el bucle no termina'); } }
+        let quiere = normal + (m.mas ? 1 : 0) - (m.menos ? 1 : 0);
+        if (m.post) { quiere = 0; const c = Object.assign({}, e); do { for (const o of it.cuerpo) if (!o.sal) c[o.v] = o.f(c); quiere++; } while (it.mientras.c(c) && quiere < 40); }
+        if (quiere < 0) { vueltas = NaN; return; }
+        for (let k = 0; k < quiere; k++) { const n0 = out.length; cuerpo.forEach(o => hacer(o)); filas.push({ e: Object.assign({}, e), sale: out.slice(n0) }); }
+        vueltas = quiere;
+      } else hacer(it, m.viejo && i === ultimo);
+    });
+    return { e, out, pasos, ramas, filas, vueltas };
+  }
+  // Lo que se pide: una variable ('x', 'y', 'S', 'C'), 'mostrado' (lo que escribe la primera caja «mostrar»), 'ultimo'
+  // (lo último mostrado), 'suma' (la suma de lo mostrado), 'cuenta' (cuántos valores se muestran) o 'vueltas'.
+  function valor(run, pide) {
+    if (pide === 'mostrado') return run.out[0];
+    if (pide === 'ultimo') return run.out[run.out.length - 1];
+    if (pide === 'suma') return run.out.reduce((s, v) => s + v, 0);
+    if (pide === 'cuenta') return run.out.length;
+    if (pide === 'vueltas') return run.vueltas;
+    return run.e[pide];
+  }
+  const resolver = (p, pide, m) => { try { const v = valor(correr(p, m), pide); return Number.isFinite(v) ? v : undefined; } catch (err) { return undefined; } };
+  const clave = (p, pide) => `${JSON.stringify(p.ini)}|${p.items.map(it => (it.dec ? `${it.dec.t}${(it.si || []).map(o => o.t)}/${(it.no || []).map(o => o.t)}` : it.mientras ? `${it.mientras.t}${it.cuerpo.map(o => o.t)}` : it.t)).join(';')}|${pide}`;
+  // El diagrama de un programa, para la pieza. o.pregunta: la variable del inicio que va con «?»; o.extra: lo demás.
+  function diag(p, o = {}) {
+    const nodos = [], saltos = [];
+    if (p.caja) { nodos.push({ k: 'ini', t: 'Inicio' }); nodos.push({ k: 'pro', t: p.caja }); }
+    else nodos.push({ k: 'ini', t: `Inicio: ${Object.keys(p.ini).map(k => `${k} = ${o.pregunta === k ? '?' : num(p.ini[k])}`).join(', ')}` });
+    const cajas = ops => { const r = []; for (const op of ops) { if (r.length && r[r.length - 1].junta) { r[r.length - 1].t += `, ${op.t}`; r[r.length - 1].junta = op.junta; } else r.push({ k: op.sal ? 'sal' : 'pro', t: op.t, junta: op.junta }); } return r.map(c => ({ k: c.k, t: c.t })); };
+    for (const it of p.items) {
+      if (it.dec) {
+        const d = nodos.length; nodos.push({ k: 'dec', t: it.dec.t });
+        nodos.push(...cajas(it.si));
+        if ((it.no || []).length) {
+          const a = nodos.length - 1; nodos[a].sigue = false; nodos.push(...cajas(it.no));
+          saltos.push({ de: d, a: a + 1, lado: 'der', rot: 'no' }); saltos.push({ de: a, a: nodos.length, lado: 'izq' });
+        } else saltos.push({ de: d, a: nodos.length, lado: 'der', rot: 'no' });
+      } else if (it.mientras) {
+        const d = nodos.length; nodos.push({ k: 'dec', t: it.mientras.t }); nodos.push(...cajas(it.cuerpo));
+        nodos[nodos.length - 1].sigue = false;
+        saltos.push({ de: nodos.length - 1, a: d, lado: 'izq' }); saltos.push({ de: d, a: nodos.length, lado: 'der', rot: 'no' });
+      } else nodos.push(...cajas([it]));
+    }
+    nodos.push({ k: 'fin', t: 'Fin' });
+    return Object.assign({ escena: 'flujo', nodos, saltos }, o.extra);
+  }
+  const figP = (p, o) => fig(diag(p, o));
+  // La cuenta de una caja, como ecuación: «x ← 2 × 4 = 8».
+  const cuentaDe = ps => [LETRA[ps.op.v] || ps.op.v, ` ← ${ps.op.cu(ps.antes)} = ${num(ps.queda)}`];
+  const cadena = (v, vals, fin) => [LETRA[v] || v, `: ${vals.slice(0, fin ? -1 : undefined).map(num).join(' → ')}`].concat(fin ? [vals.length > 1 ? ' → ' : '', F(num(vals[vals.length - 1]))] : []);
+  // El resuelto de un programa, de 2 a 4 pasos con su porqué (ejemplos y «Así se resuelve»).
+  function resuelto(p, run, pide) {
+    const pasos = [], v = Object.keys(p.ini)[0], val = valor(run, pide);
+    const bucle = p.items.find(it => it.mientras), decs = p.items.filter(it => it.dec);
+    const muestra = ps => ({ texto: `La caja «${ps.op.t}» escribe el valor que ${ps.op.v} tiene en ese momento, ${num(ps.sale)}, y no lo cambia.` });
+    const caja = ps => (ps.op.sal ? muestra(ps) : { texto: `La caja «${ps.op.t}» toma el valor que ${ps.op.lee} tiene en ese momento${ps.op.lee === ps.op.v ? `, ${num(ps.antes[ps.op.v])},` : ''} y ${ps.op.dice}. El valor anterior de ${ps.op.v} se pierde.`, ecuacion: cuentaDe(ps) });
+    if (bucle) {
+      const c = bucle.mientras, n = run.vueltas, ult = run.filas.length ? run.filas[n - 1].e : run.e;
+      pasos.push({ texto: `El rombo «${c.t}» se revisa antes de cada vuelta, con el valor de ese momento. El cuerpo se repite mientras la respuesta sea sí.` });
+      if (n === 0) pasos.push({ texto: `En la primera visita, ${c.frase(p.ini)}: la respuesta es no, y el cuerpo no se ejecuta ninguna vez.`, ecuacion: [LETRA[c.v] || c.v, ` = ${num(p.ini[c.v])}:  0 vueltas`] });
+      else pasos.push({ texto: `Se anota una fila por vuelta, con el valor de ${c.v} al terminarla. Son ${vueltasTxt(n)}.`, ecuacion: cadena(c.v, [p.ini[c.v]].concat(run.filas.map(f => f.e[c.v]))) });
+      if (n > 0) pasos.push({ texto: `Después de la vuelta ${n}, ${c.frase(ult)}: la respuesta es no y se sale del bucle.` });
+      if (pide === 'suma') pasos.push({ texto: `Se mostraron ${lista(run.out)}. La pregunta pide sumarlos, no contarlos.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] });
+      else if (pide === 'cuenta') pasos.push({ texto: `Se mostraron ${lista(run.out)}. La pregunta pide cuántos son, no cuánto suman.`, ecuacion: [F(num(val)), val === 1 ? ' valor' : ' valores'] });
+      else if (pide === 'ultimo') pasos.push({ texto: `Se mostraron ${lista(run.out)}. El último en salir es el de la vuelta ${n}.`, ecuacion: [F(num(val))] });
+      else if (pide === 'vueltas') pasos.push({ texto: 'Las vueltas son las veces que se ejecutó el cuerpo; la visita en que el rombo dice no, no cuenta.', ecuacion: [F(vueltasTxt(n))] });
+      else if (pide === 'S') { const sum = run.filas.map((f, i) => f.e.S - (i ? run.filas[i - 1].e.S : p.ini.S)); pasos.push({ texto: `En cada vuelta, S recibe el valor que x tiene en ese momento: ${lista(sum)}. El acumulador los va sumando.`, ecuacion: [S, ` = ${sum.map(num).join(' + ')} = `, F(num(val))] }); }
+      else if (pide === 'C') pasos.push({ texto: `El contador sube 1 en cada vuelta, valga lo que valga x: después de ${vueltasTxt(n)}, C vale ${n}.`, ecuacion: ['C = ', F(num(val))] });
+      else pasos.push({ texto: `Al salir, ${pide} conserva el valor que le dejó la última vuelta.`, ecuacion: [LETRA[pide] || pide, ' = ', F(num(val))] });
+      return pasos.slice(0, 4);
+    }
+    if (decs.length) {
+      let k = 0;
+      const previos = run.pasos.filter(ps => !p.items.some(it => it.dec && ((it.si || []).includes(ps.op) || (it.no || []).includes(ps.op))));
+      if (previos.length && !p.items[0].dec) pasos.push({ texto: `Antes del rombo, la caja «${previos[0].op.t}» cambia el valor: ${previos[0].op.dice}.`, ecuacion: cuentaDe(previos[0]) });
+      for (const it of decs) {
+        const rm = run.ramas[k++], ops = (rm.r ? it.si : it.no) || [], hechos = run.pasos.filter(ps => ops.includes(ps.op));
+        const sigue = hechos.length ? `se sigue solo la flecha «${rm.r ? 'sí' : 'no'}», que lleva a «${hechos[0].op.t}»` : 'la flecha «no» se salta la caja de la otra rama';
+        pasos.push({ texto: `Al rombo «${it.dec.t}» se llega con ${it.dec.v} = ${num(rm.e[it.dec.v])}. Como ${it.dec.frase(rm.e)}, ${sigue}.`, ecuacion: hechos.length ? cuentaDe(hechos[0]) : [LETRA[it.dec.v], ` sigue en ${num(rm.e[it.dec.v])}`] });
+      }
+      pasos.push({ texto: `La otra rama no se recorre en esta visita. Al llegar a «Fin», ${pide} vale ${num(val)}.`, ecuacion: [LETRA[pide] || pide, ' = ', F(num(val))] });
+      return pasos.slice(-4);
+    }
+    // Una secuencia: una caja por paso si son pocas; si no, el recorrido entero y lo que se pide.
+    if (run.pasos.length <= 3) run.pasos.forEach(ps => pasos.push(caja(ps)));
+    else {
+      const vars = Object.keys(p.ini);
+      pasos.push({ texto: `Se sigue caja por caja, cada una con ${vars.length > 1 ? 'los valores' : 'el valor'} que dejó la anterior.`, ecuacion: run.pasos.filter(ps => !ps.op.sal).slice(0, 2).flatMap((ps, i) => (i ? [';  '] : []).concat(cuentaDe(ps))) });
+      pasos.push({ texto: 'Las cajas que siguen leen esos valores nuevos, no los del inicio.', ecuacion: run.pasos.filter(ps => !ps.op.sal).slice(2).flatMap((ps, i) => (i ? [';  '] : []).concat(cuentaDe(ps))) });
+    }
+    if (pide === 'suma') pasos.push({ texto: `Se mostraron ${lista(run.out)}: cada «mostrar» escribió el valor de su momento.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] });
+    else if (pide === 'mostrado' && run.pasos.length > 3) pasos.push({ texto: `«mostrar ${v}» escribe el valor de ese momento; las cajas de después ya no cambian lo mostrado.`, ecuacion: [F(num(val))] });
+    else if (run.pasos.length > 3 || pide !== v) pasos.push({ texto: `Al llegar a «Fin», ${pide.length === 1 ? pide : v} vale ${num(val)}.`, ecuacion: [LETRA[pide] || LETRA[v], ' = ', F(num(val))] });
+    return pasos.slice(0, 4);
+  }
+  // El resumen de un programa en un solo paso (la solución de «Ahora tú»).
+  function resumen(p, run, pide) {
+    const val = valor(run, pide), bucle = p.items.find(it => it.mientras), decs = p.items.filter(it => it.dec), v = Object.keys(p.ini)[0];
+    if (bucle) {
+      const c = bucle.mientras, n = run.vueltas, vals = [p.ini[c.v]].concat(run.filas.map(f => f.e[c.v]));
+      const fin = n === 0 ? `En la primera visita al rombo, ${c.frase(p.ini)}: no se da ninguna vuelta.` : `El rombo se revisa antes de cada vuelta. Tras ${vueltasTxt(n)}, ${c.frase(run.filas[n - 1].e)}, y se sale.`;
+      if (pide === 'suma') return { texto: `${fin} Se mostraron ${lista(run.out)}.`, ecuacion: [`${run.out.map(num).join(' + ')} = `, F(num(val))] };
+      if (pide === 'cuenta') return { texto: `${fin} Se mostraron ${lista(run.out)}: se cuentan, no se suman.`, ecuacion: [F(num(val)), val === 1 ? ' valor' : ' valores'] };
+      if (pide === 'vueltas') return { texto: fin, ecuacion: cadena(c.v, vals).concat(['  →  ', F(Mayus(vueltasTxt(n)))]) };
+      return { texto: fin, ecuacion: pide === c.v ? cadena(c.v, vals, true) : cadena(c.v, vals).concat([';  ', LETRA[pide] || pide, ' = ', F(num(val))]) };
+    }
+    if (decs.length) {
+      const rm = run.ramas[run.ramas.length - 1], n = run.ramas.length;
+      return { texto: `${n > 1 ? `Al primer rombo se llega con ${v} = ${num(run.ramas[0].e[v])}: ${run.ramas[0].dec.frase(run.ramas[0].e)}. Al segundo` : 'Al rombo'} se llega con ${v} = ${num(rm.e[v])}: ${rm.dec.frase(rm.e)}, y se sigue solo la flecha «${rm.r ? 'sí' : 'no'}».`,
+        ecuacion: cadena(v, [p.ini[v]].concat(run.pasos.map(ps => ps.queda)), true) };
+    }
+    if (pide === 'mostrado') return { texto: `«mostrar ${v}» escribe el valor que ${v} tiene cuando el recorrido pasa por esa caja; lo que viene después no lo cambia.`, ecuacion: cadena(v, [p.ini[v]].concat(run.pasos.filter(ps => !ps.op.sal && run.pasos.indexOf(ps) < run.pasos.findIndex(q => q.op.sal)).map(ps => ps.queda)), true) };
+    if (Object.keys(p.ini).length > 1) return { texto: 'Cada caja lee los valores que hay en ese momento y cambia solo la variable de la izquierda de la flecha.', ecuacion: run.pasos.flatMap((ps, i) => (i ? [';  '] : []).concat([LETRA[ps.op.v], ` = ${num(ps.queda)}`])).concat(['  →  ', F(num(val))]) };
+    return { texto: 'Cada caja usa el valor que dejó la anterior, no el del inicio.', ecuacion: cadena(v, [p.ini[v]].concat(run.pasos.map(ps => ps.queda)), true) };
+  }
+
+  // ---------- Los ejemplos de las ideas 1 a 4 ----------
+  // ej(o): o.p el programa, o.pide lo pedido, o.espera lo que debe dar (se comprueba al cargar), o.alts (nivel 3): una
+  // función (R, alt) → [[valor, motivo], …, [valor correcto]], donde R.<error> es el valor que da ese error en el motor
+  // y alt(m) el de otro recorrido. o.sol: un resuelto escrito a mano (casos que el motor no recorre).
+  const D_ASIG = 'x ← …: x recibe el resultado de la cuenta de la derecha, hecha con los valores de ese momento.';
+  const D_MOSTRAR = 'mostrar x: escribe el valor que x tiene en ese momento, sin cambiarlo.';
+  const D_ROMBO = 'Rombo: una pregunta; se sigue la flecha «sí» si se cumple y la flecha «no» si no.';
+  const D_SIGNOS = '> mayor que; < menor que; ≥ mayor o igual que; ≤ menor o igual que.';
+  const D_PAR = 'Par: que se divide entre 2 sin que sobre nada.';
+  const D_BUCLE = 'La flecha que regresa al rombo repite las cajas mientras la respuesta sea «sí».';
+  const D_CS = 'C ← C + 1: C sube en 1.  S ← S + x: S sube lo que vale x.';
+  const ERRORES = ['orden', 'falta', 'viejo', 'ambas', 'viejoCond', 'ninguna', 'menos', 'mas', 'post', 'ordenCuerpo'];
+  const palabras = t => (String(t).match(/[\p{L}\d]+/gu) || []).length;
+  function armarEjemplo(o, val, figura, sol, casoId) {
+    const un = o.un || '', txtDe = v => (typeof v === 'string' ? v : `${num(v)}${un}`), resp = txtDe(o.resp !== undefined ? o.resp : val);
+    const e = { nivel: o.nivel, titulo: o.titulo, enunciado: o.enun, datos: o.datos, figura, solucion: sol, respuesta: [F(resp)], _caso: casoId };
+    if (!figura) delete e.figura;
+    if (o.espera !== undefined && o.espera !== val) throw new Error(`ejemplo «${o.titulo}»: la cuenta da ${val}, no ${o.espera}`);
+    if (o.alts) {
+      const filas = o.alts, alts = filas.map(f => txtDe(f[0]));
+      if (filas.some(f => f[0] === undefined) || new Set(alts).size !== alts.length) throw new Error(`ejemplo «${o.titulo}»: alternativas repetidas o sin valor: ${alts}`);
+      const ic = filas.findIndex(f => f.length === 1);
+      if (alts[ic] !== resp) throw new Error(`ejemplo «${o.titulo}»: la correcta no es ${alts[ic]} sino ${resp}`);
+      if ('ABCDE'[ic] !== o.letra) throw new Error(`ejemplo «${o.titulo}»: la correcta está en ${'ABCDE'[ic]}, no en ${o.letra}`);
+      e.alternativas = alts;
+      const motivos = filas.filter(f => f.length > 1).map(f => `${txtDe(f[0])} ${f[1]}`);
+      const una = `${Mayus(motivos.join('; '))}.`, mitad = Math.ceil(motivos.length / 2);
+      const lineas = palabras(una) <= 48 ? [una] : [motivos.slice(0, mitad), motivos.slice(mitad)].map(l => `${Mayus(l.join('; '))}.`);
+      e.solucion = sol.concat(lineas.map(texto => ({ texto })));
+      e.respuesta = [{ negrita: o.letra }, ', ', F(resp)];
+    }
+    if (e.solucion.length > 4) throw new Error(`ejemplo «${o.titulo}»: ${e.solucion.length} líneas de resuelto (el tope es 4)`);
+    return e;
+  }
+  // El resuelto de un ejemplo con alternativas: el recorrido en un paso y, si hace falta, lo que se pide en otro (las
+  // dos líneas que quedan explican las alternativas).
+  function corto(p, run, pide) {
+    const r = resumen(p, run, pide), largo = resuelto(p, run, pide);
+    return ['suma', 'cuenta', 'ultimo'].includes(pide) && p.items.some(it => it.mientras) ? [largo[1], largo[largo.length - 1]] : [r];
+  }
+  function ej(o) {
+    const run = correr(o.p), val = valor(run, o.pide), R = {};
+    for (const k of ERRORES) R[k] = resolver(o.p, o.pide, { [k]: true });
+    R.otra = resolver(o.p, o.pide, { flip: 0 }); R.otra2 = resolver(o.p, o.pide, { flip: 1 });
+    const alt = (m, pide) => resolver(m.p || o.p, pide || o.pide, m);
+    return armarEjemplo(Object.assign({}, o, { alts: o.alts ? o.alts(R, alt, run) : null }), val, o.figura === null ? null : o.figura || figP(o.p), (o.sol || (o.alts ? corto(o.p, run, o.pide) : resuelto(o.p, run, o.pide).slice(o.recorta || 0))).concat(o.mas || []), clave(o.p, o.pide));
+  }

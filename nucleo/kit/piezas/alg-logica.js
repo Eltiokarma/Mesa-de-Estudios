@@ -29,7 +29,8 @@
  *              pie: 'texto' | { t, color, desde }, marco: 'f' | 'punteado' | { color, desde }, tenue: true, desde,
  *              toque: 'id de control' (zona para tocar) }],
  *   columnas: n,                               fichas por renglón (si no, hasta 4; focos y botellas, hasta 6)
- *   lista: { titulo, items: ['{M, K}' | { t, color, desde }], columnas: n },   papelitos (los pedidos, los subconjuntos)
+ *   lista: { titulo, items: ['{M, K}' | { t, color, desde, fuera: n }], columnas: n, filas: n },   papelitos (los pedidos, los
+ *            subconjuntos, los órdenes); fuera: tachado desde el corte n; filas: renglones que se reservan
  *   nota: 'texto' | [{ t, color, desde, fuerte }], notas: n     líneas al final (se reservan aunque no se vean)
  * }
  * estado = { corte: 0..n }: se ve lo que tiene desde ≤ corte. El alto no cambia con el estado.
@@ -133,10 +134,10 @@
     const estilo = si ? ` fill="${col(c)}" fill-opacity="0.22" stroke="${trazo}" stroke-width="2"` : ` fill="none" stroke="${trazo}" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.6"`;
     let s = '';
     if (ins.forma === 'libro') {
-      s += `<rect${CAJA} x="${n(cx - 9)}" y="${n(cy - 7)}" width="18" height="14" rx="2"${estilo}/>`;
-      if (si) s += `<line${CAJA} x1="${n(cx)}" y1="${n(cy - 7)}" x2="${n(cx)}" y2="${n(cy + 7)}" stroke="${trazo}" stroke-width="1.5"/>`;
+      s += `<rect${CAJA} x="${n(cx - 11)}" y="${n(cy - 8)}" width="22" height="16" rx="2"${estilo}/>`;
+      if (si) s += `<line${CAJA} x1="${n(cx)}" y1="${n(cy - 8)}" x2="${n(cx)}" y2="${n(cy + 8)}" stroke="${trazo}" stroke-width="1.5"/>`;
     } else if (ins.forma === 'carne') {
-      s += `<rect${CAJA} x="${n(cx - 9)}" y="${n(cy - 7)}" width="18" height="14" rx="3"${estilo}/>`;
+      s += `<rect${CAJA} x="${n(cx - 11)}" y="${n(cy - 8)}" width="22" height="16" rx="3"${estilo}/>`;
       if (si) s += `<circle${CAJA} cx="${n(cx - 4)}" cy="${n(cy - 1)}" r="2.5" fill="${trazo}"/><line${CAJA} x1="${n(cx + 1)}" y1="${n(cy + 3)}" x2="${n(cx + 6)}" y2="${n(cy + 3)}" stroke="${trazo}" stroke-width="1.5"/>`;
     } else {
       s += `<circle${CAJA} cx="${n(cx)}" cy="${n(cy)}" r="9.5"${estilo}/>`;
@@ -162,7 +163,7 @@
     yy += r.hDib;
     if (r.hayNombre) { if (f.t !== undefined && f.t !== '') s += T.rotulo(cx, yy + 15, String(f.t), { ancla: 'middle', tam: TAM, peso: 600, min: x + 1, max: x + r.cw - 1 }); yy += 19; }
     if (r.hayIns) {
-      const ins = f.insignias || [], paso = 24, x1 = cx - (ins.length - 1) * paso / 2;
+      const ins = f.insignias || [], paso = 28, x1 = cx - (ins.length - 1) * paso / 2;
       ins.forEach((q, i) => { s += insignia(q, x1 + i * paso, yy + 12, corte); });
       yy += 24;
     }
@@ -183,8 +184,10 @@
     L.items.forEach((it, k) => {
       if (!ve(it, corte)) return;
       const cx = M + (k % L.cols) * paso + paso / 2, yy = y + Math.floor(k / L.cols) * 28, c = tok(it.color);
-      s += `<g class="kit-aparece" data-papel="${c || 'tinta'}"><rect${CAJA} x="${n(cx - L.w / 2)}" y="${n(yy + 1)}" width="${n(L.w)}" height="24" rx="4" fill="${c ? col(c) : 'var(--card)'}"${c ? ' fill-opacity="0.1"' : ''} stroke="${col(c)}" stroke-width="${c ? 2 : 1.5}"/>`
-        + T.rotulo(cx, yy + 18, String(it.t), { ancla: 'middle', tam: TAM, color: c, peso: c ? 700 : 400 }) + '</g>';
+      const fuera = it.fuera !== undefined && it.fuera !== false && (it.fuera === true ? 0 : it.fuera) <= corte;
+      s += `<g class="kit-aparece" data-papel="${fuera ? 'fuera' : c || 'tinta'}"${fuera ? ' opacity="0.5"' : ''}><rect${CAJA} x="${n(cx - L.w / 2)}" y="${n(yy + 1)}" width="${n(L.w)}" height="24" rx="4" fill="${c ? col(c) : 'var(--card)'}"${c ? ' fill-opacity="0.1"' : ''} stroke="${col(c)}" stroke-width="${c ? 2 : 1.5}"/>`
+        + T.rotulo(cx, yy + 18, String(it.t), { ancla: 'middle', tam: TAM, color: c, peso: c ? 700 : 400 })
+        + (fuera ? `<line data-tacha="si"${CAJA} x1="${n(cx - L.w / 2 + 3)}" y1="${n(yy + 13)}" x2="${n(cx + L.w / 2 - 3)}" y2="${n(yy + 13)}" stroke="currentColor" stroke-width="1.5"/>` : '') + '</g>';
     });
     return s;
   }

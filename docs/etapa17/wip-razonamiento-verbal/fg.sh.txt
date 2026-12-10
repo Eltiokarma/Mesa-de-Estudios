@@ -1,0 +1,1 @@
+cd /home/user/mesa-de-estudios/plantillas/tablas-y-graficos && FUGAS=1 node --test generador.test.js 2>&1 | grep "FUGA" | awk -F'|' '{split($4,a," ");d=$3-a[2]; if(d>10||d<-10)print "!!",$0}'

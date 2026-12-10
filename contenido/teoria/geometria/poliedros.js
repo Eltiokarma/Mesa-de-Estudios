@@ -266,7 +266,7 @@
   EJ1.push({ nivel: 2, titulo: 'La misma base, dos sólidos',
     enunciado: 'Un prisma y una pirámide tienen bases de 7 lados. ¿Cuántas aristas más tiene el prisma?',
     datos: [D_PRISMA, D_PIR, D_CVA],
-    solucion: [{ texto: 'Cada uno con su cuenta, con n = 7:', ecuacion: junto(['prisma: 3 · 7 = 21', SEP, 'pirámide: 2 · 7 = 14']) },
+    solucion: [{ texto: 'El prisma, con n = 7:', ecuacion: junto('3 · 7 = 21') }, { texto: 'La pirámide, con la misma base:', ecuacion: junto('2 · 7 = 14') },
       { texto: 'El prisma tiene una base más que la pirámide: le lleva las 7 aristas de esa base.', ecuacion: junto(['21 − 14 = ', dF('7')]) }],
     respuesta: [dF('7 aristas más')] });
   EJ1.push({ nivel: 3, titulo: 'La suma de todo',
@@ -1060,7 +1060,7 @@
   EJ3.push({ nivel: 3, titulo: 'La cara con más lados',
     enunciado: '¿Cuál es el mayor número de lados que puede tener cada cara de un poliedro regular?',
     datos: [D_INT, D_VERT, 'En un vértice de un poliedro se juntan 3 caras o más.'],
-    solucion: [{ texto: 'Con el mínimo, 3 caras por vértice, se prueba cada polígono regular:', ecuacion: junto(['pentágono: 3 · 108° = 324°', SEP, 'hexágono: 3 · 120° = 360°']) },
+    solucion: [{ texto: 'Con el mínimo, 3 caras por vértice, se prueba el pentágono regular:', ecuacion: junto('3 · 108° = 324°') }, { texto: 'Y el hexágono regular:', ecuacion: junto('3 · 120° = 360°') },
       { texto: 'El pentágono todavía deja hueco. Con hexágonos ya se llega a 360°, y con más lados el ángulo es mayor todavía.' }],
     respuesta: [dO('5 lados')] });
   EJ3.push({ nivel: 3, titulo: 'Treinta aristas',
@@ -1672,7 +1672,7 @@
     },
     regla: {
       texto: 'Un segmento que cruza un sólido por dentro se mide con un triángulo rectángulo que lo tenga de lado y con Pitágoras. En un cubo de arista a, la diagonal de una cara es d y la diagonal del cubo, D. En un tetraedro regular de arista a, la altura h cae en el centro de la cara opuesta.',
-      ecuacion: [junto([dI('d'), ' = ', dO('a'), '√2']), SEP, junto([dF('D'), ' = ', dO('a'), '√3']), SEP, junto([dF('h'), ' = ', dO('a'), '√6/3'])],
+      ecuacion: [{ llave: junto([dI('d'), ' = ', dO('a'), '√2;  ', dF('D'), ' = ', dO('a'), '√3']), nota: 'cubo' }, '   ', { llave: junto([dF('h'), ' = ', dO('a'), '√6/3']), nota: 'tetraedro regular' }],
       condicion: 'el sólido es un cubo o un tetraedro regular: todas sus aristas miden a. En una caja que no es un cubo, cada diagonal se calcula con sus propias medidas.',
       voz: 'Busca el triángulo rectángulo que esconde el sólido.',
       dibujo: fig(reglaMed),

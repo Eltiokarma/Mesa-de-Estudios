@@ -1,0 +1,33 @@
+// Hoja de figuras de una idea: juego en varios valores, predice, revelar, mira por cortes, ejemplos con figura, mundo.
+const path = require('path'), fs = require('fs');
+const R = '/home/user/mesa-de-estudios';
+const Kit = require(R + '/nucleo/kit/kit.js');
+for (const f of fs.readdirSync(R + '/nucleo/kit/piezas')) if (/^(trig-|ejes|alg-baldosas)/.test(f) && !/test|3d/.test(f) && f.endsWith('.js')) require(R + '/nucleo/kit/piezas/' + f);
+delete require.cache[require.resolve(R + '/contenido/teoria/trigonometria/transformaciones-trigonometricas.js')];
+const def = require(R + '/contenido/teoria/trigonometria/transformaciones-trigonometricas.js');
+const n = +process.argv[2] - 1, idea = def.ideas[n], out = process.argv[3];
+const pz = id => Kit.piezas[id || idea.pieza];
+const cel = (t, svg) => `<div class="c"><b>${t}</b>${svg}</div>`;
+let h = '';
+const dib = (t, f, pieza) => { if (!f) return; const d = f.datos || f, e = f.estado || {}; if (f.svg) { h += cel(t, f.svg); return; } h += cel(t, pz(f.pieza || pieza).dibujar(d, e)); };
+if (idea.lee) idea.lee.tarjetas.forEach((t, i) => t.dibujo && dib('lee ' + (i + 1), t.dibujo, t.pieza));
+const cs = idea.juega.controles;
+const vals = [];
+const ini = Object.fromEntries(cs.map(c => [c.id, c.inicio]));
+vals.push(ini);
+for (const c of cs) { const xs = c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max, c.min + c.paso * Math.round((c.max - c.min) / c.paso / 2), c.min + c.paso]; for (const x of xs) vals.push(Object.assign({}, ini, { [c.id]: x })); }
+for (const v of vals) { const r = idea.juega.dibujo(v); h += cel('juega ' + JSON.stringify(v) + '<br>' + Kit.plano(idea.juega.lectura(v)), pz(idea.juega.pieza).dibujar(r.datos, r.estado)); }
+dib('predice', idea.predice.dibujo, idea.predice.pieza); dib('revelar', idea.predice.revelar, idea.predice.pieza);
+idea.mira.pasos.forEach((p, i) => { h += cel('mira ' + (i + 1), pz(idea.mira.pieza).dibujar(p.datos || idea.mira.datos, p.estado)); });
+if (idea.regla.dibujo) dib('regla', idea.regla.dibujo, idea.regla.pieza);
+if (idea.mundo && idea.mundo.figura) dib('mundo', idea.mundo.figura);
+(idea.ejemplos || []).forEach((e, i) => e.figura && dib('ej ' + (i + 1), e.figura));
+if (idea.resuelve) { const r = idea.resuelve.generar(0); if (r.dibujo) dib('resuelve', r.dibujo, idea.resuelve.pieza); }
+for (const m of (def.laboratorio || [])) if (process.argv[4] === 'lab') { const v = Object.fromEntries(m.controles.map(c => [c.id, c.inicio])); const r = m.dibujo(v); h += cel('lab ' + m.id, Kit.piezas[m.pieza].dibujar(r.datos, r.estado)); }
+const css = fs.readFileSync(R + '/app/estilos.css', 'utf8');
+fs.writeFileSync(out + '.html', `<!doctype html><meta charset="utf-8"><style>${css}</style><style>body{background:#fffaf5;margin:8px;font:12px sans-serif;display:flex;flex-wrap:wrap;gap:8px}.c{width:330px;border:1px solid #ccc;padding:4px}.c svg{width:320px;height:auto;display:block}</style><body>${h}`);
+(async () => {
+  let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  await p.goto('file://' + path.resolve(out + '.html')); await p.screenshot({ path: out + '.png', fullPage: true }); await b.close();
+})();

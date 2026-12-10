@@ -1,0 +1,192 @@
+
+  // ======================= Laboratorio: juego libre, sin preguntas =======================
+  // Mesa de las familias, más rica que el juego de la idea 2: bases de hasta 12 lados. La cuenta sale del casco
+  // convexo de los mismos puntos que se dibujan y se guarda por (familia, n), porque los retos la piden en toda la grilla.
+  const memo = new Map();
+  const cuentaFam = v => { const k = `${v.tipo},${v.n}`; if (!memo.has(k)) memo.set(k, casco(SOLIDOS[v.tipo](v.n))); return memo.get(k); };
+  const MAX_CARAS = Math.max(...Object.keys(FAM).flatMap(tipo => Array.from({ length: 10 }, (_, k) => cuentaFam({ tipo, n: k + 3 }).C)));
+  const mesaFamilias = {
+    id: 'familias', titulo: 'Tres familias, hasta 12 lados', pieza: GF,
+    consigna: 'Elige la familia y los lados de la base. Gira el sólido desde un vértice. ¿Cambia C + V − A?',
+    controles: [
+      { id: 'tipo', etiqueta: 'familia', opciones: Object.entries(FAM).map(([valor, texto]) => ({ valor, texto })) },
+      { id: 'n', etiqueta: 'lados de la base', min: 3, max: 12, paso: 1, inicio: 6, unidad: '', decimales: 0 },
+      camara,
+    ],
+    dibujo: v => ({ datos: famFig(v), estado: {} }),
+    arrastres: [giraArrastre(famP, famFig)],
+    lectura: v => { const h = cuentaFam(v); return [junto([dO(`C = ${h.C}`), ', ', dI(`V = ${h.V}`), ', ', dF(`A = ${h.A}`)]), SEP, junto(`C + V − A = ${h.C + h.V - h.A}`)]; },
+    invitaciones: [
+      { texto: 'Arma un sólido con exactamente 20 aristas.',
+        logrado: v => cuentaFam(v).A === 20,
+        bien: 'Pirámide de 10 lados: 2 · 10 = 20. ¿Algún prisma llega justo a 20?' },
+      { texto: 'Busca el sólido con más caras de esta mesa.',
+        logrado: v => cuentaFam(v).C === MAX_CARAS,
+        bien: 'La bipirámide de 12 lados: 24 caras triangulares, y Euler sigue cumpliéndose.' },
+      { texto: 'Encuentra un sólido con tantas caras como vértices.',
+        logrado: v => cuentaFam(v).C === cuentaFam(v).V,
+        bien: 'En toda pirámide C = V = n + 1. ¿Pasa en otra familia?' },
+      { texto: 'Guarda dos sólidos de familias distintas con el mismo número de aristas.',
+        logrado: (v, guardados) => guardados.some(g => g.tipo !== v.tipo && cuentaFam(g).A === cuentaFam(v).A)
+          && guardados.some(g => g.tipo === v.tipo && g.n === v.n),
+        bien: 'Mismas aristas, otras caras y vértices; aun así C + V = A + 2.' },
+    ],
+  };
+  // Mesa del vértice: el juego de la idea 3 con sus retos. Los cuenta la misma suma m · ángulo interior que se dibuja.
+  const LADOS_MAX = Math.max(...[3, 4, 5, 6].filter(n => 3 * INT(n) < 360));
+  const mesaVertice = {
+    id: 'vertice', titulo: 'Polígonos en un vértice', pieza: GF,
+    consigna: regIdea.juega.consigna, controles: regIdea.juega.controles, dibujo: regIdea.juega.dibujo, lectura: regIdea.juega.lectura,
+    invitaciones: [
+      { texto: 'Junta polígonos que cubran justo los 360°, sin hueco.',
+        logrado: v => v.m * INT(+v.n) === 360,
+        bien: 'Sin hueco se cubre el piso: plano, sin punta. No hay poliedro.' },
+      { texto: 'Busca el polígono con más lados que todavía forme punta.',
+        logrado: v => v.m * INT(+v.n) < 360 && +v.n === LADOS_MAX,
+        bien: 'Pentágonos, tres por vértice: el dodecaedro. Con hexágonos ya no cabe.' },
+      { texto: 'Consigue una punta con el mayor número posible de triángulos.',
+        logrado: v => +v.n === 3 && v.m * INT(3) < 360 && (v.m + 1) * INT(3) >= 360,
+        bien: 'Cinco triángulos: el icosaedro. Con seis, ya suman 360°.' },
+      { texto: 'Guarda dos casos con el mismo polígono que formen punta.',
+        logrado: (v, guardados) => v.m * INT(+v.n) < 360 && guardados.some(g => +g.n === +v.n && g.m !== v.m && g.m * INT(+g.n) < 360)
+          && guardados.some(g => +g.n === +v.n && g.m === v.m),
+        bien: 'El triángulo arma tres regulares distintos: cambia cuántos van por vértice.' },
+    ],
+  };
+  // Mesa de los cinco regulares armados, con n y m en vivo.
+  const cuentaReg = v => { const k = `reg,${v.so}`; if (!memo.has(k)) memo.set(k, casco(SOLIDOS[SOL_REG[v.so]]())); return memo.get(k); };
+  const MAX_VERT = Math.max(...NOMS.map(so => cuentaReg({ so }).V));
+  const platonFig = v => solidoFig(SOLIDOS[SOL_REG[v.so]](), `${v.so} regular con sus vértices marcados`, { vertices: true, tresD: tdGiro(v.giro) });
+  const mesaPlaton = {
+    id: 'cinco-regulares', titulo: 'Los cinco regulares', pieza: GF,
+    consigna: 'Elige un poliedro regular y gíralo. Cuenta los lados por cara (n) y las caras por vértice (m).',
+    controles: [{ id: 'so', etiqueta: 'poliedro', opciones: NOMS.map(valor => ({ valor, texto: valor })) }, camara],
+    dibujo: v => ({ datos: platonFig(v), estado: {} }),
+    arrastres: [giraArrastre(v => SOLIDOS[SOL_REG[v.so]](), platonFig)],
+    lectura: v => { const h = cuentaReg(v), n = 2 * h.A / h.C, m = 2 * h.A / h.V; return [junto(`2A = ${2 * h.A} = ${n} · ${h.C} caras = ${m} · ${h.V} vértices`)]; },
+    invitaciones: [
+      { texto: 'Encuentra el regular donde se juntan 4 caras en cada vértice.',
+        logrado: v => { const h = cuentaReg(v); return 2 * h.A / h.V === 4; },
+        bien: 'El octaedro: 4 triángulos por vértice suman 240°, menos de 360°.' },
+      { texto: 'Busca el regular con más vértices.',
+        logrado: v => cuentaReg(v).V === MAX_VERT,
+        bien: 'El dodecaedro: 12 pentágonos y 20 vértices. ¿Cuál tiene más caras?' },
+      { texto: 'Guarda dos regulares que intercambien sus números de caras y de vértices.',
+        logrado: (v, guardados) => guardados.some(g => g.so !== v.so && cuentaReg(g).C === cuentaReg(v).V && cuentaReg(g).V === cuentaReg(v).C)
+          && guardados.some(g => g.so === v.so),
+        bien: 'Caras y vértices cambiados, mismas aristas: son conjugados.' },
+    ],
+  };
+  // ---------- El desarrollo que se pliega (laboratorio 3D: exploración libre, sin predicciones) ----------
+  // El pliegue y el conteo los calcula nucleo/solidos3d.js (desarrollo, conteo) a través de la pieza geo-poliedro-3d:
+  // los retos cuentan lo mismo que se dibuja (regla 1). El pliegue es un control (t), no una animación.
+  const S3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/solidos3d.js') : self.Solidos3D);
+  const SOL = [['cubo', 'Cubo'], ['tetraedro', 'Tetraedro'], ['octaedro', 'Octaedro'], ['dodecaedro', 'Dodecaedro'], ['icosaedro', 'Icosaedro'],
+    ['prisma-3', 'Prisma triangular'], ['prisma-6', 'Prisma hexagonal'], ['piramide-4', 'Pirámide cuadrada'], ['piramide-5', 'Pirámide pentagonal']];
+  const cuenta3 = id => S3().conteo(S3().poliedro(id));
+  const MAX_A = Math.max(...SOL.map(([id]) => cuenta3(id).A));
+  const mesaPliegue3d = {
+    id: 'desarrollo-3d', titulo: 'El desarrollo que se pliega', pieza: 'geo-poliedro-3d',
+    consigna: 'Elige un sólido y súbele el pliegue: el desarrollo plano se cierra. Gíralo con el dedo y cuenta.',
+    controles: [
+      { id: 'solido', etiqueta: 'Sólido', opciones: SOL.map(([valor, texto]) => ({ valor, texto })) },
+      { id: 't', etiqueta: 'pliegue', min: 0, max: 100, paso: 10, inicio: 0, unidad: '%', decimales: 0 },
+    ],
+    dibujo: v => ({ datos: { solido: v.solido, t: v.t / 100 }, estado: {} }),
+    lectura: v => { const { C, V, A } = cuenta3(v.solido); return [dO(`${C} caras`), ' + ', dI(`${V} vértices`), ' = ', dF(`${A} aristas`), ' + 2']; },
+    invitaciones: [
+      { texto: 'Pliega del todo el desarrollo del octaedro.',
+        logrado: v => v.solido === 'octaedro' && v.t === 100,
+        bien: 'Ocho triángulos cierran el sólido. Al plegar, los vértices sueltos se juntan de a cuatro.',
+        pista: 'Elige el octaedro y sube el pliegue hasta el final.' },
+      { texto: 'Busca un sólido con tantas caras como vértices.',
+        logrado: v => { const c = cuenta3(v.solido); return c.C === c.V; },
+        bien: 'Pasa en las pirámides: C = V = n + 1. Euler explica por qué.',
+        pista: 'Mira las que tienen punta.' },
+      { texto: 'Encuentra un sólido con la mayor cantidad de aristas.',
+        logrado: v => cuenta3(v.solido).A === MAX_A,
+        bien: 'Dodecaedro e icosaedro empatan con 30. ¿Ves que se intercambian C y V?' },
+      { texto: 'Abre del todo el dodecaedro y cuenta sus pentágonos.',
+        logrado: v => v.solido === 'dodecaedro' && v.t === 0,
+        bien: '12 pentágonos dan 60 lados; cada arista junta dos: 30 aristas.' },
+      { texto: 'Guarda dos sólidos con igual número de aristas y distinto de caras.',
+        logrado: (v, guardados) => guardados.some(g => cuenta3(g.solido).A === cuenta3(v.solido).A && cuenta3(g.solido).C !== cuenta3(v.solido).C),
+        bien: 'Cambian C y V, pero C + V sigue siendo A + 2.' },
+    ],
+  };
+
+  return {
+    unidad: 'geometria.poliedros',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-poliedro-3d.js'],
+    historia: {
+      texto: 'En una carta de 1750, Leonhard Euler anotó una relación entre las caras, los vértices y las aristas de los sólidos que estudiaba. En 1813, Simon Lhuilier examinó sólidos con agujeros y mostró que allí la cuenta falla. La relación necesitaba condiciones: no bastaba comprobarla en unos cuantos ejemplos.',
+      pregunta: '¿Una regla que se cumple en muchos ejemplos vale para todos?',
+      fuente: { titulo: 'J. J. O’Connor y E. F. Robertson, «A history of Topology», MacTutor', url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/' },
+    },
+    // Tabla de letras (propuesta §5): cada letra con un solo significado en la unidad.
+    letras: { C: 'el número de caras', V: 'el número de vértices', A: 'el número de aristas', n: 'el número de lados de la base (prisma o pirámide) o de cada cara (poliedro regular)', m: 'el número de caras que se juntan en cada vértice de un poliedro regular',
+      a: 'la arista de un cubo o de un poliedro regular (su longitud)', d: 'la diagonal de una cara del cubo', D: 'la diagonal del cubo, de un vértice al opuesto', h: 'la altura del tetraedro regular' },
+    // Glosario (docs/teoria.md, 4d): lo que este tema estrena. «Cara», «arista» y «sólido» vienen de «Simetría»;
+    // «vértice» y «diagonal», de la geometría plana. Ningún ejemplo trae la respuesta de una predicción.
+    glosario: [
+      { termino: 'poliedro', formas: ['poliedro', 'poliedros'], def: 'Sólido cerrado limitado solo por caras planas, que son polígonos.',
+        simple: 'Un cuerpo cerrado de puras caras planas, como una caja.',
+        ejemplos: ['Una caja de zapatos cerrada es un poliedro.', 'Un dado es un poliedro de 6 caras.', 'Una pelota no es un poliedro: no tiene caras planas.'] },
+      { termino: 'prisma', formas: ['prisma', 'prismas'], def: 'Poliedro con dos bases iguales, una frente a la otra, unidas por caras laterales.',
+        simple: 'Un sólido con la misma figura arriba y abajo, como una caja.',
+        ejemplos: ['Una caja de zapatos es un prisma de base rectangular.', 'Un lápiz sin punta es un prisma de base hexagonal.', 'Un prisma de base triangular tiene 5 caras.'] },
+      { termino: 'pirámide', formas: ['pirámide', 'pirámides'], def: 'Poliedro con una base poligonal y caras triangulares que suben hasta un mismo punto: la punta.',
+        simple: 'Un sólido con una base y una punta.',
+        ejemplos: ['Una pirámide de base cuadrada tiene 5 vértices.', 'El techo de algunos quioscos es una pirámide.', 'En una pirámide, todas las caras laterales son triángulos.'] },
+      { termino: 'cara lateral', formas: ['cara lateral', 'caras laterales'], def: 'Cada cara de un prisma o de una pirámide que no es base.',
+        simple: 'Una cara del costado, no la de arriba ni la de abajo.',
+        ejemplos: ['Una caja de zapatos tiene 4 caras laterales.', 'En una pirámide, las caras laterales son triángulos.', 'Un prisma de base pentagonal tiene 5 caras laterales.'] },
+      { termino: 'arista lateral', formas: ['arista lateral', 'aristas laterales'], def: 'La que une las dos bases de un prisma, o la base con la punta de una pirámide.',
+        ejemplos: ['Una caja de zapatos tiene 4 aristas laterales.', 'En una pirámide, todas las aristas laterales llegan a la punta.', 'Un prisma de base pentagonal tiene 5 aristas laterales.'] },
+      { termino: 'poliedro convexo', formas: ['poliedro convexo', 'poliedros convexos', 'convexo', 'convexos'], def: 'Sólido de caras planas sin huecos ni partes hundidas: se apoya entero sobre cualquiera de sus caras.',
+        simple: 'Un sólido de caras planas sin huecos ni partes hundidas.',
+        ejemplos: ['Un cubo es convexo.', 'Una pirámide es convexa.', 'Un marco de fotos, con su hueco en el medio, no es convexo.'] },
+      { termino: 'teorema de Euler', formas: ['teorema de Euler', 'Euler'], simbolo: 'C + V = A + 2', def: 'En todo poliedro convexo, el número de caras más el de vértices es igual al de aristas más dos.',
+        simple: 'La igualdad que une las tres cuentas de un sólido.',
+        ejemplos: ['Cubo: 6 caras + 8 vértices = 12 aristas + 2.', 'Pirámide de base cuadrada: 5 + 5 = 8 + 2.', 'Si un conteo no la cumple, alguna cuenta está mal.'] },
+      { termino: 'bipirámide', formas: ['bipirámide', 'bipirámides'], def: 'Dos pirámides iguales pegadas por su base, una hacia arriba y otra hacia abajo.',
+        simple: 'Dos pirámides pegadas por la base.',
+        ejemplos: ['Una bipirámide de base cuadrada tiene 8 caras triangulares.', 'En una bipirámide, la base pegada queda adentro.', 'Una bipirámide tiene dos puntas.'] },
+      { termino: 'poliedro regular', formas: ['poliedro regular', 'poliedros regulares'], def: 'Poliedro de caras regulares iguales, con el mismo número de caras en cada vértice.',
+        simple: 'Un sólido igual por todas partes: en sus caras y en sus esquinas.',
+        ejemplos: ['El cubo es un poliedro regular.', 'Solo hay cinco poliedros regulares.', 'Una caja de zapatos no es un poliedro regular: sus caras no son todas iguales.'] },
+      { termino: 'tetraedro', formas: ['tetraedro', 'tetraedros'], def: 'Poliedro de 4 caras triangulares. Si es regular, sus caras son triángulos equiláteros y en cada vértice se juntan 3.',
+        simple: 'Una pirámide de base triangular: 4 caras en total.',
+        ejemplos: ['Un tetraedro tiene 4 vértices y 6 aristas.', 'En un tetraedro regular, las 6 aristas miden lo mismo.', 'Cualquier cara de un tetraedro puede hacer de base.'] },
+      { termino: 'hexaedro', formas: ['hexaedro', 'hexaedros'], def: 'Poliedro de 6 caras. El regular tiene caras cuadradas y es el cubo.',
+        ejemplos: ['Un dado común es un hexaedro regular.', 'El hexaedro regular tiene 8 vértices.', 'El nombre dice 6 caras, no caras de 6 lados.'] },
+      { termino: 'octaedro', formas: ['octaedro', 'octaedros'], def: 'Poliedro de 8 caras. Si es regular, son triángulos equiláteros y en cada vértice se juntan 4.',
+        simple: 'Dos pirámides de base cuadrada pegadas por la base: 8 caras.',
+        ejemplos: ['Un octaedro regular tiene 6 vértices.', 'Las 8 caras de un octaedro regular son triángulos equiláteros.', 'El octaedro regular tiene las mismas aristas que el cubo.'] },
+      { termino: 'dodecaedro', formas: ['dodecaedro', 'dodecaedros'], def: 'Poliedro de 12 caras. Si es regular, son pentágonos regulares y en cada vértice se juntan 3.',
+        ejemplos: ['Un dodecaedro regular tiene 12 caras pentagonales.', 'Algunos calendarios de escritorio son dodecaedros: una cara por mes.', 'En el dodecaedro regular se juntan 3 pentágonos por vértice.'] },
+      { termino: 'icosaedro', formas: ['icosaedro', 'icosaedros'], def: 'Poliedro de 20 caras. Si es regular, son triángulos equiláteros y en cada vértice se juntan 5.',
+        ejemplos: ['El dado de 20 caras es un icosaedro regular.', 'Las caras de un icosaedro regular son triángulos equiláteros.', 'Es el poliedro regular con más caras.'] },
+      { termino: 'conjugados', formas: ['conjugados', 'conjugado'], def: 'Dos poliedros regulares en los que cada uno tiene tantas caras como vértices tiene el otro.',
+        simple: 'Dos sólidos regulares que intercambian caras por vértices.',
+        ejemplos: ['El cubo y el octaedro son conjugados.', 'El tetraedro es conjugado de sí mismo.', 'Dos poliedros conjugados tienen el mismo número de aristas.'] },
+      { termino: 'diagonal del cubo', formas: ['diagonal del cubo', 'diagonal de un cubo'], simbolo: 'D', def: 'Segmento que une dos vértices opuestos de un cubo, cruzándolo por dentro.',
+        simple: 'El segmento que cruza un cubo por dentro, de esquina a esquina.',
+        ejemplos: ['Un cubo tiene 4 diagonales que lo cruzan por dentro.', 'En un cubo de arista a, la diagonal del cubo mide a√3.', 'La diagonal del cubo pasa por su centro.'] },
+      { termino: 'diagonal de una cara', formas: ['diagonal de una cara', 'diagonal de una de sus caras', 'diagonal de esa cara', 'diagonal del fondo', 'diagonal de cara'], simbolo: 'd', def: 'En un cubo, segmento que une dos esquinas opuestas de una misma cara cuadrada.',
+        simple: 'La línea que cruza una cara cuadrada de esquina a esquina.',
+        ejemplos: ['Cada cara de un cubo tiene 2 diagonales.', 'En un cubo de arista a, la diagonal de una cara mide a√2.', 'Una varilla echada sobre el fondo de una caja, de esquina a esquina, sigue esa diagonal.'] },
+    ],
+    // Laboratorio: cada mesa dice a qué idea pertenece (Gerson, 16 nov).
+    laboratorio: [mesaPliegue3d, mesaFamilias, mesaVertice, mesaPlaton],
+    laboratorioIdeas: {
+      'desarrollo-3d': ['elementos'],
+      familias: ['euler'],
+      vertice: ['regulares'],
+      'cinco-regulares': ['regulares'],
+    },
+    ideas: [elemIdea, eulerIdea, regIdea, medIdea],
+  };
+});

@@ -1,0 +1,293 @@
+
+  // ======================= Idea 3: cocientes y factor común =======================
+  // Cambia: los ángulos α (de 50° a 80°) y β (de 0° a 20°) de dos canastillas. · Permanece: la rueda y el reflector del centro.
+  // · Progresa: el haz que pasa por M; su inclinación es la suma de alturas entre la suma de avances. · Se reserva: dos
+  // canastillas opuestas (la predicción): M cae en el centro y el cociente es cero entre cero. · Debe verse: que el
+  // cociente es la tangente de la semisuma, pero solo donde el factor que se cancela no vale cero.
+  function conHaz(a, b, o = {}) {
+    const [mx, my] = medio(a, b), enCentro = Math.hypot(mx, my) < 1e-9, s = (a + b) / 2;
+    return RUEDA('rueda', {
+      rayos: enCentro || o.haz === false ? [] : [{ ang: s, largo: 1.25, grosor: 'contorno', discontinua: true, punta: false }],
+      segmentos: [
+        { de: [C(a), S(a)], a: [C(b), S(b)], grosor: 'contorno' },
+        ...(o.triangulo === false || enCentro ? [] : [{ de: [0, 0], a: [mx, 0], color: 'i' }, { de: [mx, 0], a: [mx, my], color: 'o' }]),
+      ],
+      puntos: [enAro(a, o.p || 'P'), enAro(b, o.q || 'Q'),
+        ...(o.m === false ? [] : [{ x: mx, y: my, rotulo: 'M', lado: enCentro ? 'se' : 'e' }])],
+      alt: o.alt || `Rueda de la fortuna con las canastillas P en ${a}° y Q en ${b}°; el haz del reflector sale del centro y pasa por su punto medio M, con una inclinación de ${fx(Math.tan(rad(s)))}`,
+    });
+  }
+  const juego3 = val => conHaz(val.a, val.b);
+  function lectura3(a, b) {
+    const s = (a + b) / 2, q = Math.tan(rad(s));
+    return [`alturas ÷ avances ${igu(q)} ${fx(q)}`, SEP, `tan ${fx(s, 1)}° ${igu(q)} ${fx(q)}`];
+  }
+  const D3 = {
+    ct: '(sen α + sen β) / (cos α + cos β) = tan((α + β)/2), si cos α + cos β ≠ 0.',
+    cd: '(sen α − sen β) / (cos α + cos β) = tan((α − β)/2), si cos α + cos β ≠ 0.',
+    tan: 'tan x = sen x / cos x y cot x = cos x / sen x.',
+    tn: 'tan 30° = √3/3, tan 45° = 1 y tan 60° = √3.',
+  };
+  const TANX = { 30: '√3/3', 45: '1', 60: '√3', 120: '−√3', 135: '−1', 150: '−√3/3' };
+  const EJEMPLOS_3 = [
+    { nivel: 1, titulo: 'Cociente de sumas', enunciado: 'Simplifica E = (sen 70° + sen 30°) / (cos 70° + cos 30°).',
+      datos: [D3.ct],
+      solucion: [{ texto: 'El denominador no vale cero, porque los dos cosenos son positivos. El cociente es la tangente de la semisuma, que es 50°:', ecuacion: ['E = tan 50°'] }],
+      respuesta: ['E = ', dF('tan 50°')] },
+    { nivel: 1, titulo: 'Con una letra', enunciado: 'Simplifica E = (sen 5x + sen x) / (cos 5x + cos x).',
+      datos: [D3.ct],
+      solucion: [{ texto: 'La semisuma de 5x y x es 3x. Donde el denominador no vale cero, queda su tangente:', ecuacion: ['E = tan 3x'] }],
+      respuesta: ['E = ', dF('tan 3x')] },
+    { nivel: 1, titulo: 'Una resta arriba', enunciado: 'Simplifica E = (sen 7x − sen 3x) / (cos 7x + cos 3x).',
+      datos: [D3.cd],
+      solucion: [{ texto: 'Con una resta de senos arriba queda la tangente de la semidiferencia, que es 2x:', ecuacion: ['E = tan 2x'] }],
+      respuesta: ['E = ', dF('tan 2x')] },
+    { nivel: 1, titulo: 'Un valor notable', enunciado: 'Calcula E = (sen 80° + sen 40°) / (cos 80° + cos 40°).',
+      datos: [D3.ct, D3.tn],
+      solucion: [{ texto: 'La semisuma de 80° y 40° es 60°, y su tangente es notable:', ecuacion: ['E = tan 60° = √3'] }],
+      respuesta: ['E = ', dF('√3')] },
+    { nivel: 1, titulo: '¿Existe el cociente?', enunciado: '¿Existe E = (sen 3x + sen x) / (cos 3x + cos x) cuando x = 90°?',
+      datos: ['Un cociente existe solo si su denominador no vale cero.', 'cos 270° = 0 y cos 90° = 0.'],
+      solucion: [{ texto: 'Se reemplaza x por 90° en el denominador. Da cero, y no se puede dividir entre cero:', ecuacion: ['cos 270° + cos 90° = 0 + 0 = 0'] }],
+      respuesta: [neg('No existe'), ': el denominador vale 0'] },
+    { nivel: 2, titulo: 'Transformar y cancelar', enunciado: 'Simplifica E = (sen 5x + sen 3x) / (cos 5x + cos 3x).',
+      datos: [D1.sp, D1.cp, D3.tan],
+      solucion: [{ texto: 'Se transforman las dos sumas, con semisuma 4x y semidiferencia x:', ecuacion: ['E = ', { frac: ['2 sen 4x cos x', '2 cos 4x cos x'] }] },
+        { texto: 'El factor 2 cos x está arriba y abajo. Donde no vale cero, se cancela, y queda seno entre coseno:', ecuacion: ['E = ', { frac: ['sen 4x', 'cos 4x'] }, ' = tan 4x'] }],
+      respuesta: ['E = ', dF('tan 4x'), ', si cos x ≠ 0'] },
+    { nivel: 2, titulo: 'Sale una cotangente', enunciado: 'Simplifica E = (cos 3x + cos x) / (sen 3x − sen x).',
+      datos: [D1.cp, D2.rs, D3.tan],
+      solucion: [{ texto: 'Arriba, una suma de cosenos; abajo, una resta de senos. Las dos con semisuma 2x y semidiferencia x:', ecuacion: ['E = ', { frac: ['2 cos 2x cos x', '2 cos 2x sen x'] }] },
+        { texto: 'Se cancela 2 cos 2x, donde no vale cero. Queda coseno entre seno:', ecuacion: ['E = ', { frac: ['cos x', 'sen x'] }, ' = cot x'] }],
+      respuesta: ['E = ', dF('cot x'), ', si cos 2x ≠ 0'] },
+    { nivel: 2, titulo: 'Resta de cosenos arriba', enunciado: 'Simplifica E = (cos x − cos 5x) / (sen 5x + sen x).',
+      datos: [D2.rc, D1.sp, DN.par, D3.tan],
+      solucion: [{ texto: 'Arriba la semidiferencia sale negativa, −2x, y los dos menos se van. Abajo, la suma de senos:', ecuacion: ['E = ', { frac: ['2 sen 3x sen 2x', '2 sen 3x cos 2x'] }] },
+        { texto: 'Se cancela 2 sen 3x, donde no vale cero:', ecuacion: ['E = ', { frac: ['sen 2x', 'cos 2x'] }, ' = tan 2x'] }],
+      respuesta: ['E = ', dF('tan 2x'), ', si sen 3x ≠ 0'] },
+    { nivel: 2, titulo: 'Tres términos arriba y abajo', enunciado: 'Simplifica E = (sen x + sen 3x + sen 5x) / (cos x + cos 3x + cos 5x).',
+      datos: [D1.sp, D1.cp, D1.fc, D3.tan],
+      solucion: [{ texto: 'En cada suma se juntan los extremos y se saca factor común:', ecuacion: ['E = ', { frac: ['sen 3x (1 + 2 cos 2x)', 'cos 3x (1 + 2 cos 2x)'] }] },
+        { texto: 'Se cancela el paréntesis, donde no vale cero:', ecuacion: ['E = ', { frac: ['sen 3x', 'cos 3x'] }, ' = tan 3x'] }],
+      respuesta: ['E = ', dF('tan 3x'), ', si 1 + 2 cos 2x ≠ 0'] },
+    { nivel: 2, titulo: 'Con ángulos notables', enunciado: 'Calcula E = (sen 75° − sen 15°) / (cos 75° + cos 15°).',
+      datos: [D2.rs, D1.cp, D3.tan, D3.tn],
+      solucion: [{ texto: 'La semisuma es 45° y la semidiferencia, 30°:', ecuacion: ['E = ', { frac: ['2 cos 45° sen 30°', '2 cos 45° cos 30°'] }] },
+        { texto: 'Se cancela 2 cos 45°, que no vale cero, y queda la tangente de 30°:', ecuacion: ['E = tan 30° = √3/3'] }],
+      respuesta: ['E = ', dF('√3/3')] },
+    { nivel: 3, titulo: 'Un ángulo agudo', enunciado: '¿Qué ángulo agudo x cumple tan x = (sen 50° + sen 10°) / (cos 50° + cos 10°)?',
+      alternativas: ['60°', '20°', '30°', '40°'],
+      datos: [D1.sp, D1.cp, D3.tan],
+      solucion: [{ texto: 'Arriba y abajo, semisuma 30° y semidiferencia 20°. Se cancela 2 cos 20°, que no vale cero:', ecuacion: ['tan x = ', { frac: ['2 sen 30° cos 20°', '2 cos 30° cos 20°'] }, ' = tan 30°'] },
+        { texto: 'El único ángulo agudo con esa tangente es 30°.' },
+        { texto: [neg('A'), ' suma los dos ángulos. ', neg('B'), ' se queda con la semidiferencia, que es el factor que se cancela. ', neg('D'), ' resta los ángulos.'] }],
+      respuesta: [neg('C'), ': ', dH('30°')] },
+    { nivel: 3, titulo: 'Con resta de cosenos', enunciado: 'Simplifica E = (sen 8x + sen 2x) / (cos 8x − cos 2x).',
+      alternativas: ['cot 3x', 'tan 3x', '−tan 5x', '−cot 3x'],
+      datos: [D1.sp, D2.rc, D3.tan],
+      solucion: [{ texto: 'Semisuma 5x y semidiferencia 3x. La resta de cosenos trae su menos:', ecuacion: ['E = ', { frac: ['2 sen 5x cos 3x', '−2 sen 5x sen 3x'] }] },
+        { texto: 'Se cancela 2 sen 5x, donde no vale cero. Queda coseno entre seno, con el menos:', ecuacion: ['E = −', { frac: ['cos 3x', 'sen 3x'] }, ' = −cot 3x'] },
+        { texto: [neg('A'), ' pierde el menos de la resta de cosenos. ', neg('B'), ' además invierte la fracción. ', neg('C'), ' cancela el factor de 3x y deja el de 5x.'] }],
+      respuesta: [neg('D'), ': ', 'E = ', dF('−cot 3x')] },
+    { nivel: 3, titulo: 'Dónde no existe', enunciado: 'E = (sen 5x + sen x) / (cos 5x + cos x) se simplifica a tan 3x. ¿En cuál de estos ángulos tan 3x existe, pero E no?',
+      alternativas: ['30°', '15°', '60°', '20°', '45°'],
+      datos: [D1.cp, 'cos 90° = 0 y tan 135° = −1.'],
+      solucion: [{ texto: 'El denominador de E, transformado, tiene dos factores con coseno. E no existe donde cualquiera de los dos vale cero:', ecuacion: ['cos 5x + cos x = 2 cos 3x cos 2x'] },
+        { texto: 'En 45°, cos 2x es cos 90°, que vale cero: E es cero entre cero. Pero tan 3x es tan 135°, que sí existe.' },
+        { texto: [neg('A'), ': en 30° tampoco existe tan 3x, porque es tan 90°. En ', neg('B'), ', ', neg('C'), ' y ', neg('D'), ' el denominador no vale cero, y E existe.'] }],
+      respuesta: [neg('E'), ': ', dH('45°')] },
+    { nivel: 3, titulo: 'Con la suma de los ángulos', enunciado: 'Si α + β = 120°, ¿cuánto vale (sen α + sen β) / (cos α + cos β)?',
+      alternativas: ['√3', '√3/3', '−√3', '1'],
+      datos: [D1.sp, D1.cp, D3.tan, D3.tn, 'tan 120° = −√3.'],
+      solucion: [{ texto: 'No hace falta conocer α ni β: al transformar se cancela el coseno de la semidiferencia y queda la tangente de la semisuma, que es 60°.', ecuacion: ['tan 60° = √3'] },
+        { texto: [neg('B'), ' saca la mitad dos veces y responde tan 30°. ', neg('C'), ' no saca la mitad: tan 120°. ', neg('D'), ' supone que arriba y abajo valen lo mismo.'] }],
+      respuesta: [neg('A'), ': ', dF('√3')] },
+    { nivel: 3, titulo: 'Un número escondido', enunciado: 'Si (cos x − cos 3x) / (sen 3x − sen x) = tan nx en todos los ángulos donde existe, ¿cuánto vale n?',
+      alternativas: ['1', '2', '4', '3'],
+      datos: [D2.rc, D2.rs, DN.par, D3.tan],
+      solucion: [{ texto: 'Arriba, la semidiferencia es −x y los dos menos se van. Abajo, semisuma 2x y semidiferencia x:', ecuacion: [{ frac: ['2 sen 2x sen x', '2 cos 2x sen x'] }, ' = tan 2x'] },
+        { texto: 'Se canceló 2 sen x. Queda la tangente de 2x: n vale 2.' },
+        { texto: [neg('A'), ' se queda con la semidiferencia, que es la que se cancela. ', neg('C'), ' suma los ángulos sin sacar la mitad. ', neg('D'), ' toma el ángulo mayor.'] }],
+      respuesta: [neg('B'), ': n = ', dF('2')] },
+  ];
+  const MUNDO3 = {
+    hecho: 'Cada espejo mira a medio camino',
+    parrafos: [
+      'En el desierto de Atacama, la planta solar Cerro Dominador tiene unos 10 600 espejos que siguen al Sol durante todo el día. Cada uno debe mandar su reflejo a lo alto de una torre, y para lograrlo tiene que mirar hacia un lugar muy preciso.',
+      ['Un espejo refleja la luz con el mismo ángulo con que le llega. Por eso debe mirar justo a la mitad entre el Sol y la torre, que es la semisuma de sus dos direcciones. La regla dice lo mismo:',
+        { linea: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMIS] },
+        'Al sumar las alturas y los avances de las dos direcciones, el cociente da la inclinación de la dirección media.'],
+    ],
+    pregunta: {
+      texto: 'Desde un espejo, el Sol se ve a 70° sobre el suelo y lo alto de la torre, a 10°, los dos hacia el mismo lado. ¿Hacia qué ángulo debe mirar el espejo?',
+      opciones: [
+        { id: 'c', texto: 'A 40°: la semisuma', correcta: true },
+        { id: 'suma', texto: 'A 80°: la suma', error: 'TR16', siFuera: 'Las dos direcciones sí se combinan, pero no se suman: a 80° el espejo miraría más arriba que el propio Sol. Va la mitad de la suma.' },
+        { id: 'semi', texto: 'A 30°: la mitad de la resta', error: 'TRF-CRUCE', siFuera: 'Esa es la semidiferencia: dice cuánto se aparta cada dirección de la del medio. El espejo mira a la del medio, que es la semisuma.' },
+        { id: 'resta', texto: 'A 60°: la resta', error: 'TRF-SIN-MITAD', siFuera: 'La resta dice cuánto hay entre el Sol y la torre. El espejo no mira a esa separación, sino al medio de las dos direcciones.' },
+      ],
+      porque: 'La dirección media entre 70° y 10° es su semisuma. Así la luz llega y sale con el mismo ángulo: la dirección del Sol y la de la torre quedan a 30° de la del espejo, una a cada lado.',
+    },
+    fuente: 'Acciona, ficha de la planta termosolar Cerro Dominador, Chile (10 600 heliostatos); ley de la reflexión.',
+  };
+  // ---------- «Así se resuelve» de la idea 3: un cociente con ángulos que no son notables ----------
+  function resuelve3(sg, a, b) {
+    const s = (a + b) / 2, d = (a - b) / 2, mas = sg === '+', t = mas ? s : d, comun = mas ? `2 cos ${d}°` : `2 cos ${s}°`;
+    const num = mas ? `2 sen ${s}° cos ${d}°` : `2 cos ${s}° sen ${d}°`, den = `2 cos ${s}° cos ${d}°`;
+    const E = `(sen ${a}° ${sg} sen ${b}°) / (cos ${a}° + cos ${b}°)`, v = (S(a) + (mas ? 1 : -1) * S(b)) / (C(a) + C(b));
+    return {
+      enunciado: [`Calcula E = ${E}.`],
+      datos: [mas ? D1.sp : D2.rs, D1.cp, D3.tan, D3.tn, 'tan(180° − x) = −tan x.'],
+      pasos: [
+        { tipo: 'pide', texto: ['Piden el valor exacto de un cociente. Arriba hay una ', mas ? 'suma' : 'resta', ' de senos y abajo, una suma de cosenos.'] },
+        { tipo: 'datos', texto: ['Arriba y abajo están los mismos ángulos. Su semisuma y su semidiferencia son:'], ecuacion: [{ frac: [`${a}° + ${b}°`, '2'] }, ` = ${s}°`, SEP, { frac: [`${a}° − ${b}°`, '2'] }, ` = ${d}°`] },
+        { tipo: 'regla', texto: ['Se transforman el numerador y el denominador en productos, para buscar un factor común.'], ecuacion: ['E = ', { frac: [num, den] }] },
+        { tipo: 'cuentas', texto: [`El factor ${comun} está arriba y abajo, y no vale cero: se cancela. Queda seno entre coseno de ${t}°, que es su tangente.`], ecuacion: [`E = tan ${t}° = ${TANX[t]}`] },
+        { tipo: 'sentido', texto: [`Con calculadora, el numerador es unos ${fx(S(a) + (mas ? 1 : -1) * S(b))} y el denominador, unos ${fx(C(a) + C(b))}: su cociente es unos ${fx(v)}, igual que ${TANX[t]}.`] },
+      ],
+      respuesta: ['E = ', dF(TANX[t])],
+    };
+  }
+  const RES3 = [['+', 105, 15], ['−', 105, 15], ['+', 165, 75], ['+', 45, 15], ['−', 135, 15], ['+', 75, 15]];
+  // ---------- «Ahora tú» de la idea 3 ----------
+  // A (nivel 1): suma de senos entre suma de cosenos. Los ítems tt-02 de la prueba del curso, (11, 5) y (9, 5), no están
+  // en la lista. Errores: TRF-SIN-MITAD, TRF-CRUCE, TRF-INVIERTE, TRID-REPARTE.
+  const PQ3 = [[5, 1], [5, 3], [7, 1], [7, 3], [7, 5], [9, 1], [9, 3], [9, 7], [6, 2], [6, 4], [8, 2], [8, 4], [8, 6], [3, 1], [4, 2], [10, 2]];
+  function casoTan3(rr) {
+    const [p, q] = rr.uno(PQ3), s = (p + q) / 2, d = (p - q) / 2, ok = `tan ${nx(s)}`;
+    return {
+      pregunta: [`Simplifica E = (sen ${nx(p)} + sen ${nx(q)}) / (cos ${nx(p)} + cos ${nx(q)}).`], datos: [D1.sp, D1.cp, D3.tan],
+      opciones: opcionesTR(ok, [
+        ['sinmitad', `tan ${nx(p + q)}`, 'TRF-SIN-MITAD', `Sumaste los ángulos: ${nx(p)} + ${nx(q)} = ${nx(p + q)}. Falta sacar la mitad: la que queda es la semisuma, ${nx(s)}.`],
+        ['semidif', `tan ${nx(d)}`, 'TRF-CRUCE', `La semidiferencia, ${nx(d)}, sí aparece: está en el factor cos ${nx(d)}, arriba y abajo. Pero ese es el factor que se cancela; queda la semisuma.`],
+        ['invierte', `cot ${nx(s)}`, 'TRF-INVIERTE', `El ángulo está bien. Pero arriba queda sen ${nx(s)} y abajo, cos ${nx(s)}: seno entre coseno es tangente.`],
+        ['reparte', `tan ${nx(p)} + tan ${nx(q)}`, 'TRID-REPARTE', 'Dividiste cada seno entre su coseno. Una fracción de sumas no se reparte así: primero se transforma cada suma en producto.'],
+      ]),
+      solucion: { texto: `Arriba queda 2 sen ${nx(s)} cos ${nx(d)} y abajo, 2 cos ${nx(s)} cos ${nx(d)}. Se cancela 2 cos ${nx(d)}, donde no vale cero.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+  // B (nivel 2): restas y sumas mezcladas. Los ítems trf-02 de la prueba del curso, (9, 3) y (11, 3) con resta de senos
+  // arriba, no salen. Errores: TRF-INVIERTE, TRF-CRUCE, TRF-SIGNO, TRF-SIN-MITAD.
+  function casoMixto3(rr) {
+    const [p, q] = rr.uno(PQ3.concat([[11, 3], [11, 7]])), s = (p + q) / 2, d = (p - q) / 2, f = rr.ent(1, 4);
+    if (f === 1 && q === 3 && (p === 9 || p === 11)) return null;
+    const P = nx(p), Q = nx(q);
+    const F = {
+      1: [`(sen ${P} − sen ${Q}) / (cos ${P} + cos ${Q})`, 'tan', `2 cos ${nx(s)} sen ${nx(d)}`, `2 cos ${nx(s)} cos ${nx(d)}`, `2 cos ${nx(s)}`, [D2.rs, D1.cp]],
+      2: [`(cos ${Q} − cos ${P}) / (sen ${P} + sen ${Q})`, 'tan', `2 sen ${nx(s)} sen ${nx(d)}`, `2 sen ${nx(s)} cos ${nx(d)}`, `2 sen ${nx(s)}`, [D2.rc, D1.sp, DN.par]],
+      3: [`(cos ${P} + cos ${Q}) / (sen ${P} − sen ${Q})`, 'cot', `2 cos ${nx(s)} cos ${nx(d)}`, `2 cos ${nx(s)} sen ${nx(d)}`, `2 cos ${nx(s)}`, [D1.cp, D2.rs]],
+      4: [`(sen ${P} + sen ${Q}) / (cos ${Q} − cos ${P})`, 'cot', `2 sen ${nx(s)} cos ${nx(d)}`, `2 sen ${nx(s)} sen ${nx(d)}`, `2 sen ${nx(s)}`, [D1.sp, D2.rc, DN.par]],
+    }[f];
+    const [E, fn, num, den, comun, datos] = F, ok = `${fn} ${nx(d)}`, inv = fn === 'tan' ? 'cot' : 'tan';
+    return {
+      pregunta: [`Simplifica E = ${E}.`], datos: datos.concat([D3.tan]),
+      opciones: opcionesTR(ok, [
+        ['invierte', `${inv} ${nx(d)}`, 'TRF-INVIERTE', `El ángulo está bien. Pero después de cancelar queda ${fn === 'tan' ? 'seno entre coseno, que es tangente' : 'coseno entre seno, que es cotangente'}.`],
+        ['semisuma', `${fn} ${nx(s)}`, 'TRF-CRUCE', `La semisuma, ${nx(s)}, sí aparece, pero en el factor ${comun}, que está arriba y abajo y se cancela. Queda la semidiferencia.`],
+        ['signo', `−${ok}`, 'TRF-SIGNO', f === 2 || f === 4
+          ? `Bien que la resta de cosenos lleva un menos. Pero aquí está escrita con el ángulo menor adelante: la semidiferencia es negativa y los dos menos se van.`
+          : 'Las razones y el ángulo están bien. Pero aquí no hay ningún menos: la resta de senos no lo lleva.'],
+        ['sinmitad', `${fn} ${nx(p - q)}`, 'TRF-SIN-MITAD', `Restaste los ángulos: ${P} − ${Q} = ${nx(p - q)}. Falta sacar la mitad: la semidiferencia es ${nx(d)}.`],
+      ]),
+      solucion: { texto: `Arriba queda ${num} y abajo, ${den}. Se cancela ${comun}, donde no vale cero.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+  // C (nivel 3): dónde no existe el cociente. Errores: TRF-CERO-ARRIBA, TRF-DOMINIO.
+  function casoDominio3(rr) {
+    const [p, q] = rr.uno([[5, 1], [7, 3], [9, 5], [6, 2], [8, 4], [7, 1], [9, 3], [10, 2], [8, 2], [4, 2], [3, 1]]), s = (p + q) / 2, d = (p - q) / 2;
+    if (90 % d) return null;
+    const ok = 90 / d, den = g => C(p * g) + C(q * g), num = g => S(p * g) + S(q * g);
+    const cands = [[0, 'TRF-CERO-ARRIBA'], [180 / s, 'TRF-CERO-ARRIBA'], [ok / 2, 'TRF-DOMINIO'], [2 * ok / 3, 'TRF-DOMINIO'], [ok + 15, 'TRF-DOMINIO'], [ok - 15, 'TRF-DOMINIO'], [10, 'TRF-DOMINIO']]
+      .filter(([g]) => Number.isInteger(g) && g >= 0 && g <= 180 && g !== ok && Math.abs(den(g)) > 1e-6);
+    return {
+      pregunta: [`¿En cuál de estos ángulos no existe E = (sen ${nx(p)} + sen ${nx(q)}) / (cos ${nx(p)} + cos ${nx(q)})?`],
+      datos: [D1.cp, 'Un cociente existe solo si su denominador no vale cero.', 'cos 90° = 0.'],
+      opciones: opcionesTR(`${ok}°`, cands.map(([g, cod], i) => [`g${i}`, `${g}°`, cod, Math.abs(num(g)) < 1e-9
+        ? `En ${g}° el numerador sí vale cero, pero el denominador no: vale ${fx(den(g))}. Cero entre un número que no es cero da 0, y E existe.`
+        : `En ${g}° el denominador vale unos ${fx(den(g))}, que no es cero: E existe. Hay que buscar dónde se anula cos ${nx(s)} o cos ${nx(d)}.`])),
+      solucion: { texto: `El denominador es 2 cos ${nx(s)} cos ${nx(d)}. En ${ok}°, cos ${nx(d)} es cos 90°, que vale cero: ahí E no existe.`, ecuacion: ['x = ', dH(`${ok}°`)] },
+    };
+  }
+
+  const cocientes = {
+    id: 'cocientes',
+    titulo: 'Cocientes y factor común',
+    pregunta: '¿Qué queda al dividir dos sumas ya transformadas?',
+    temas: ['Suma a producto'],
+    pieza: 'trig-pos',
+    aprendizaje: 'Al transformar arriba y abajo aparece un factor común; se cancela solo donde no vale cero, y queda una tangente.',
+    actividad: 'Apuntar un reflector al punto medio de dos canastillas y leer su inclinación.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Un reflector en el centro', texto: 'De noche, un reflector en el centro O de la rueda de la fortuna apunta siempre a M, el punto medio entre las canastillas P y Q. La inclinación de su haz es la altura de M dividida entre el avance de M.',
+          pieza: 'trig-pos', dibujo: { datos: conHaz(60, 20), estado: {} } },
+        { titulo: 'Dividir dos sumas', texto: ['La altura de M es la mitad de la suma de las alturas de P y Q, y su avance, la mitad de la suma de los avances. Al dividir, las dos mitades se van. La inclinación del haz es una suma de senos entre una suma de cosenos:'],
+          ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }] },
+        { titulo: 'Antes de dividir', texto: 'Una división existe solo si lo de abajo no vale cero. Y un factor que está arriba y abajo se quita solo si no vale cero, porque quitarlo es dividir arriba y abajo entre él.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Mueve P y Q por el primer cuarto de vuelta. Compara la división de las dos sumas con la tangente que aparece a su lado, y mira hacia dónde apunta el haz.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_3,
+    juega: {
+      consigna: 'Un reflector en el centro de la rueda apunta al punto medio M de dos canastillas. Mueve P y Q.',
+      mision: {
+        texto: 'Mueve P y Q hasta que la división valga exactamente 1.',
+        logrado: val => Math.abs(Math.tan(rad((val.a + val.b) / 2)) - 1) < 1e-9,
+        bien: 'Listo: el haz apunta a 45°, a medio camino entre arriba y la derecha.',
+      },
+      voz: '¿De qué ángulo es la tangente que aparece?',
+      leyenda: [
+        { s: 'M', t: 'el punto medio entre P y Q' },
+        { s: dO('tramo naranja'), t: 'la altura de M' },
+        { s: dI('tramo turquesa'), t: 'el avance de M' },
+        { s: 'línea punteada', t: 'el haz del reflector' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'ángulo α de P', color: 'c-h', min: 50, max: 80, paso: 10, inicio: 50, unidad: '°', decimales: 0 },
+        { id: 'b', etiqueta: 'ángulo β de Q', color: 'c-h', min: 0, max: 20, paso: 10, inicio: 20, unidad: '°', decimales: 0 },
+      ],
+      dibujo: val => ({ datos: juego3(val), estado: {} }),
+      lectura: val => lectura3(val.a, val.b),
+      minimo: 3,
+      arrastres: [manija('can-p', 'canastilla P', juego3, 'a'), manija('can-q', 'canastilla Q', juego3, 'b')],
+    },
+    predice: {
+      pregunta: 'Ahora P está en 20° y Q justo al frente, en 200°. ¿Cuánto vale la suma de sus alturas dividida entre la suma de sus avances?',
+      datos: ['sen 200° = −sen 20° y cos 200° = −cos 20°.', 'La semisuma de 20° y 200° es 110°.'],
+      voz: 'Piensa dónde queda M esta vez.',
+      opciones: [
+        { id: 'c', texto: 'No existe: es cero entre cero', correcta: true },
+        { id: 'tan', texto: 'tan 110°, la tangente de la semisuma', error: 'TRF-DOMINIO', siFuera: 'En el juego la división sí dio la tangente de la semisuma. Pero ahí las sumas no valían cero; aquí M cae en el centro y el haz no tiene adónde apuntar.' },
+        { id: 'cero', texto: '0, porque las alturas suman 0', error: 'TRF-CERO-ARRIBA', siFuera: 'Las alturas sí suman 0. Pero los avances también suman 0, y cero entre cero no es cero: entre cero no se puede dividir.' },
+        { id: 'uno', texto: '1, porque arriba y abajo valen lo mismo', error: 'TRF-CERO-CERO', siFuera: 'Arriba y abajo valen lo mismo, es cierto. Pero un número entre sí mismo da 1 solo cuando no es cero; entre cero no se divide.' },
+      ],
+      dibujo: { datos: conHaz(20, 200, { m: false, p: 'P: 20°', q: 'Q: 200°', alt: 'La rueda con la canastilla P en 20° y la Q al frente, en 200°, unidas por una línea que pasa por el centro' }), estado: {} },
+      revelar: { datos: conHaz(20, 200, { p: 'P: 20°', q: 'Q: 200°', alt: 'Con P en 20° y Q en 200°, el punto medio M cae justo en el centro de la rueda: el haz no tiene adónde apuntar' }), estado: {} },
+      coincide: 'Coincide: las dos sumas valen cero, y cero entre cero no existe.',
+      noCoincide: 'Revisemos: M cae en el centro. Las alturas suman 0 y los avances también: es cero entre cero, y no existe.',
+    },
+    mira: {
+      datos: conHaz(20, 200, { p: 'P: 20°', q: 'Q: 200°', alt: 'Con P en 20° y Q en 200°, el punto medio M cae justo en el centro de la rueda' }),
+      voz: 'Antes de cancelar, mira cuánto vale el factor.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'Las canastillas están opuestas. Lo que una sube, la otra lo baja, y lo que una avanza, la otra lo retrocede: las dos sumas valen cero.', ecuacion: ['sen 20° + sen 200° = 0', SEP, 'cos 20° + cos 200° = 0'] },
+        { estado: { corte: 2 }, texto: 'Para ver qué pasó, se transforman las dos sumas. Arriba y abajo aparece el mismo factor: el doble del coseno de la semidiferencia.', ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = ', { frac: [['2 sen ', SEMIS, ' cos ', SEMID], ['2 cos ', SEMIS, ' cos ', SEMID]] }] },
+        { estado: { corte: 3 }, texto: 'Si ese factor no vale cero, se cancela. Queda el seno entre el coseno de la semisuma, que es su tangente: lo que marcaba el juego.', ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMIS] },
+        { estado: { corte: 4 }, texto: 'Aquí la semidiferencia es −90°, y su coseno vale cero. El factor que se quería cancelar es cero: el cociente no existe, aunque tan 110° sí sea un número.', ecuacion: [{ frac: ['20° − 200°', '2'] }, ' = −90°', SEP, 'cos(−90°) = 0'] },
+        { estado: { corte: 5 }, texto: 'Con una resta de senos arriba pasa algo parecido: se cancela el coseno de la semisuma y queda la tangente de la semidiferencia.', ecuacion: [{ frac: [['sen ', AL, ' − sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMID] },
+      ],
+    },
+    regla: {
+      texto: 'Para simplificar un cociente de sumas o restas, se transforman el numerador y el denominador en productos y se cancela el factor común. Cancelar es dividir, y solo se puede donde ese factor no vale cero. Esos ángulos quedan excluidos: ahí el cociente es cero entre cero y no existe.',
+      ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMIS, SEP, { frac: [['sen ', AL, ' − sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMID],
+      condicion: 'el denominador, cos α + cos β, no vale cero: ni el coseno de la semisuma ni el de la semidiferencia se anulan; donde alguno vale cero, el cociente no existe.',
+      voz: 'Transforma, cancela y anota dónde no existe.',
+      dibujo: fig(conHaz(70, 10, { alt: 'Rueda de la fortuna con P en 70° y Q en 10°: el haz pasa por M y apunta a 40°, la semisuma' })),
+    },
+    mundo: MUNDO3,
+    resuelve: { generar: sem => resuelve3(...ciclo(RES3, sem)) },
+    ahoraTu: {
+      voz: 'Transforma arriba y abajo antes de cancelar.',
+      generar(sem) { return sinRepetir(ciclo([casoTan3, casoMixto3, casoDominio3], sem), sem, cocientes); },
+    },
+  };

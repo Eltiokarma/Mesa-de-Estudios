@@ -1,0 +1,8 @@
+import sys,json
+# uso: rep.py archivo <<< JSON [[viejo,nuevo],...]
+p=sys.argv[1]; s=open(p,encoding='utf8').read()
+for a,b in json.load(sys.stdin):
+    if a not in s: print('NO ESTÁ:',a[:70]); continue
+    if s.count(a)>1: print('REPETIDO:',a[:70])
+    s=s.replace(a,b)
+open(p,'w',encoding='utf8').write(s)

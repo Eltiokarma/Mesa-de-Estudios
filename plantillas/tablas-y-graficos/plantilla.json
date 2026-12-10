@@ -1,0 +1,20 @@
+{
+  "id": "tablas-y-graficos",
+  "titulo": "Tablas y gráficos: fila, columna y nota; la clave del gráfico; texto y figura; lo que los datos permiten decir",
+  "formato": "predicciones",
+  "unidades": [
+    "razonamiento-verbal.textos-discontinuos"
+  ],
+  "temas": [
+    "Tablas y cuadros",
+    "Gráficos",
+    "Textos mixtos",
+    "Infografías"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

@@ -1,0 +1,352 @@
+
+  // ---------- Idea 4: lo que los datos permiten decir (nueva, etapa 17) ----------
+  // De una tabla o un gráfico se sostiene lo que sus datos muestran, dicho tal como se midió. Va más lejos lo que
+  // agrega una causa a dos hechos que solo aparecen juntos, lo que pasa del grupo medido a todos y lo que anuncia lo
+  // que vendrá; choca lo que dice lo contrario de un dato. A veces lo que se sostiene es que los datos no alcanzan.
+  const I4 = {
+    id: 'conclusion', preg: '¿Qué conclusión se sostiene con los datos?', juzga: '¿esta conclusión se sostiene con los datos? ¿Por qué?', etq: 'Conclusión',
+    si: 'se sostiene con los datos', vozAhora: 'Otros datos. ¿Qué se midió, a quiénes y cuándo?',
+    pide: 'Piden la conclusión que los datos sostienen: la que no agrega una causa, no pasa del grupo medido a todos y no habla de lo que nadie midió.',
+    reglaCorta: 'Se sostiene lo que los datos muestran, tal como se midió. Va más lejos lo que agrega una causa, pasa del grupo medido a todos o anuncia lo que vendrá.',
+    datos: ['Se sostiene: los datos lo muestran tal como está dicho.', 'Va más lejos: agrega una causa, pasa del grupo medido a todos o habla de lo que no se midió.', 'Choca: dice lo contrario de un dato.'],
+  };
+
+  // El juego: la encuesta de 5.º A, con cuatro conclusiones que se prueban contra ella.
+  const ENCUESTA = D('Cómo llegamos al colegio', ['mural', 'Mural de 5.º A', 'los alumnos de 5.º A', 'todo el colegio'], {
+    o: ['Preguntamos a los 40 alumnos de 5.º A cómo llegan al colegio.'],
+    barras: { t: 'Alumnos de 5.º A', items: [['A pie', 22], ['Combi', 12], ['Bicicleta', 6]], max: 25, min: 0 },
+  });
+  const CON4 = {
+    A: 'En 5.º A, más de la mitad llega a pie.',
+    B: 'En el colegio, más de la mitad llega a pie.',
+    C: 'Los que llegan en bicicleta viven cerca del colegio.',
+    D: 'En 5.º A, la combi es lo más usado.',
+  };
+  const EST4 = {
+    A: [{ sb1: 'f' }, 'f', [justo('Se sostiene'), ': 22 de 40 son más de la mitad.']],
+    B: [{ s1: 'o' }, 'o', [prop('Va más lejos'), ': solo se preguntó a 5.º A.']],
+    C: [{}, 'o', [prop('Va más lejos'), ': nadie midió dónde viven.']],
+    D: [{ sb1: 'o', sb2: 'o' }, 'o', [prop('Choca'), ': a pie llegan 22 y en combi, 12.']],
+  };
+  const JUEGO_4 = {
+    consigna: 'Los alumnos de 5.º A pegaron su encuesta en el mural. Elige una conclusión y compárala con lo que se midió.',
+    mision: { texto: 'Busca la conclusión que los datos sostienen sin agregar nada.', logrado: val => val.c === 'A',
+      bien: 'La A: habla solo de 5.º A y dice lo que muestran las barras.' },
+    voz: '¿A quiénes se preguntó, y qué se les preguntó?',
+    leyenda: [{ s: justo('violeta'), t: 'la conclusión que se sostiene' }, { s: prop('naranja'), t: 'lo que va más lejos o choca' }],
+    controles: [{ id: 'c', etiqueta: 'Conclusión', opciones: ['A', 'B', 'C', 'D'].map(x => ({ valor: x, texto: x })), inicio: 'B' }],
+    dibujo: val => {
+      const [marcas, cf] = EST4[val.c];
+      return { datos: figDoc(ENCUESTA, 's', { etiqueta: `Conclusión ${val.c}`, t: CON4[val.c] }), estado: { marcas: Object.assign({ frase: cf }, marcas), fondo: true } };
+    },
+    lectura: val => EST4[val.c][2],
+    minimo: 3,
+  };
+
+  // La predicción: dos hechos del mismo año y una cosecha mayor. El juego mostró lo que pasa de un grupo a todos, lo
+  // que nadie midió y lo que choca; la causa aparece aquí por primera vez.
+  const RIEGO = D('Noticias de la cooperativa', ['mural', 'Mural de la cooperativa de Ácora', 'la directiva', 'los socios'], {
+    o: ['En 2025 estrenamos el riego por goteo en la parcela de habas.', 'Ese año también llovió más que el anterior.'],
+    barras: { t: 'Habas cosechadas en la parcela (sacos)', items: [['2024', 30], ['2025', 42]], max: 45, min: 0, nota: 'Datos de un caso ficticio.' },
+  });
+  const P4 = Q(RIEGO, null, 'La cosecha de habas subió en un año',
+    'las barras dicen 42 sacos en 2025 y 30 en 2024: eso es lo que se midió.', [
+      ['cau', 'El riego por goteo hizo crecer la cosecha', 'ese año también llovió más: con dos cambios a la vez, nadie midió cuál hizo crecer la cosecha.'],
+      ['abs', 'Todas las parcelas de la cooperativa cosecharon más', 'los datos son de una sola parcela, la de habas.'],
+      ['ext', 'En 2026 la cosecha de habas será todavía mayor', 'el gráfico llega hasta 2025: de lo que vendrá no dice nada.'],
+    ]);
+
+  const RES_4 = [
+    [Q(D('Encuesta de deporte', ['mural', 'Mural del barrio Bellavista', 'la junta vecinal', 'los vecinos'], {
+      o: ['Encuestamos a 80 vecinos del barrio Bellavista.'],
+      barras: { t: 'Deporte que practican (vecinos)', items: [['Fútbol', 36], ['Vóley', 28], ['Ninguno', 16]], max: 40, min: 0 },
+    }), null, 'Menos de la mitad de los encuestados practica fútbol',
+    'practican fútbol 36 de los 80 encuestados, y la mitad serían 40.', [
+      ['con', 'Más de la mitad de los encuestados practica fútbol', 'el fútbol es lo más nombrado, pero 36 de 80 no llega a la mitad, que son 40.'],
+      ['abs', 'En Puno, el fútbol es el deporte de todos', 'se encuestó a 80 vecinos de un barrio, y 44 de ellos no lo practican.'],
+      ['cau', 'Practican fútbol porque en el barrio hay más canchas', 'la encuesta preguntó qué deporte practican, no por qué.'],
+      ['ext', 'Los vecinos que no practican deporte son los mayores', 'la encuesta no preguntó la edad de nadie.'],
+    ]), 'B'],
+    [Q(D('Ventas del quiosco', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
+      o: ['El lunes empezó la campaña «Recreo saludable».'],
+      tabla: { cols: ['Producto', 'Lunes', 'Viernes'], filas: [['Fruta', '20', '35'], ['Galletas', '50', '30']], nota: 'Unidades vendidas en el día.' },
+    }), null, 'El viernes se vendió más fruta que el lunes',
+    'en la fila «Fruta», el lunes dice 20 y el viernes, 35.', [
+      ['cau', 'La campaña hizo que se vendiera más fruta', 'la campaña y la subida aparecen juntas, pero dos días no bastan para saber qué causó el cambio.'],
+      ['abs', 'Ya nadie compra galletas en el quiosco', 'el viernes se vendieron 30 galletas.'],
+      ['ext', 'La próxima semana se venderá más fruta todavía', 'la tabla trae dos días: de la próxima semana no dice nada.'],
+      ['inv', 'El viernes se vendieron más galletas que el lunes', 'es al revés: las galletas bajaron de 50 a 30.'],
+    ]), 'E'],
+    [Q(D('Consumo de agua', ['mural', 'Mural de la dirección', 'la dirección', 'las familias'], {
+      o: ['En mayo arreglamos tres caños que goteaban.', 'El consumo va en metros cúbicos (m³).'],
+      tabla: { cols: ['Mes', 'Consumo'], filas: [['Abril', '150 m³'], ['Mayo', '120 m³'], ['Junio', '118 m³']] },
+    }), null, 'En junio se consumió menos agua que en abril',
+    'la tabla dice 118 m³ en junio y 150 m³ en abril.', [
+      ['cau', 'Arreglar los caños hizo bajar el consumo', 'es posible, pero la tabla solo muestra que bajó: no mide cuánta agua perdían los caños.'],
+      ['abs', 'El consumo de agua seguirá bajando todos los meses', 'la tabla tiene tres meses, y de mayo a junio casi no cambió.'],
+      ['con', 'En mayo se consumió más agua que en abril', 'mayo dice 120 m³, menos que los 150 m³ de abril.'],
+      ['nada', 'No se puede comparar ningún mes', 'los tres meses están medidos en la misma unidad.'],
+    ]), 'D'],
+    [Q(D('Simulacro de noviembre', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
+      o: ['Rindieron el simulacro 10 alumnos del turno mañana y 40 del turno tarde.'],
+      barras: { t: 'Aprobaron el simulacro (alumnos)', items: [['Mañana', 8], ['Tarde', 20]], max: 20, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'En la mañana aprobó una parte mayor de su turno',
+    'en la mañana aprobaron 8 de 10, y en la tarde 20 de 40, que es solo la mitad.', [
+      ['base', 'El turno tarde rindió mejor: tuvo más aprobados', 'tuvo más aprobados porque es más grande: 20 de 40 es una parte menor que 8 de 10.'],
+      ['abs', 'En la mañana aprobaron todos los alumnos', 'aprobaron 8 de los 10 que rindieron.'],
+      ['cau', 'En la mañana se aprueba más porque hay menos cansancio', 'el mural no midió el cansancio de nadie.'],
+      ['ext', 'En el examen de admisión pasará lo mismo', 'los datos son de un simulacro: del examen no dicen nada.'],
+    ]), 'A'],
+  ];
+  const AHORA_4 = [
+    Q(D('Encuesta de lonchera', ['mural', 'Mural de 2.º A', 'los alumnos de 2.º A', 'todo el colegio'], {
+      o: ['Preguntamos a 30 alumnos de 2.º A qué traen de lonchera.'],
+      barras: { t: 'Alumnos de 2.º A', items: [['Fruta', 12], ['Pan', 15], ['Nada', 3]], max: 15, min: 0 },
+    }), null, 'Entre los encuestados, el pan fue lo más común',
+    'la barra del pan dice 15 alumnos, el número más alto de la encuesta.', [
+      ['abs', 'En el colegio, todos los alumnos traen pan', 'se preguntó solo a 30 alumnos de 2.º A, y 15 no traen pan.'],
+      ['cau', 'Traen pan porque la fruta es más cara', 'la encuesta preguntó qué traen, no por qué.'],
+      ['con', 'La fruta fue lo más común', 'la barra de la fruta dice 12, menos que los 15 del pan.'],
+    ]),
+    Q(D('Club de ajedrez', ['mural', 'Mural del patio', 'el club de ajedrez', 'los alumnos'], {
+      o: ['En abril, el club de ajedrez cambió de aula.'],
+      tabla: { cols: ['Mes', 'Asistentes'], filas: [['Marzo', '18'], ['Abril', '22'], ['Mayo', '27']] },
+    }), null, 'La asistencia subió de marzo a mayo',
+    'la tabla dice 18 asistentes en marzo, 22 en abril y 27 en mayo.', [
+      ['cau', 'El cambio de aula hizo subir la asistencia', 'el cambio y la subida aparecen juntos, pero nadie midió que uno cause lo otro.'],
+      ['ext', 'En junio irán más de 30 personas', 'la tabla llega hasta mayo.'],
+      ['con', 'En abril fue menos gente que en marzo', 'abril dice 22, más que los 18 de marzo.'],
+    ]),
+    Q(D('Talleres de la tarde', ['mural', 'Mural de la casa de la cultura', 'la casa de la cultura', 'los vecinos'], {
+      tabla: { cols: ['Taller', 'Inscritos', 'Terminaron'], filas: [['Danza', '40', '30'], ['Teatro', '10', '9']] },
+    }), null, 'En teatro terminó una parte mayor de los inscritos',
+    'en teatro terminaron 9 de 10; en danza, 30 de 40, que son 3 de cada 4.', [
+      ['base', 'En danza terminó una parte mayor: fueron 30', '30 es la cantidad; como parte, 30 de 40 es menos que 9 de 10.'],
+      ['abs', 'En teatro terminaron todos los inscritos', 'terminaron 9 de los 10 inscritos.'],
+      ['ext', 'El taller de teatro es el más divertido', 'la tabla cuenta inscritos y los que terminaron, no qué tan divertido es.'],
+    ]),
+    Q(D('Carné de biblioteca', ['mural', 'Mural de 5.º C', 'la tutoría de 5.º C', 'los alumnos'], {
+      o: ['Revisamos a los 28 alumnos de 5.º C.'],
+      barras: { t: 'Tienen carné de biblioteca (alumnos)', items: [['Sí', 28], ['No', 0]], max: 28, min: 0 },
+    }), null, 'Todos los alumnos de 5.º C tienen carné',
+    'se revisó a los 28 alumnos del aula, y los 28 lo tienen.', [
+      ['abs', 'Todos los alumnos del colegio tienen carné', 'se revisó solo a 5.º C.'],
+      ['cau', 'Tienen carné porque les gusta leer', 'la revisión contó carnés, no por qué los sacaron.'],
+      ['con', 'En 5.º C, algunos alumnos no tienen carné', 'la barra «No» dice 0.'],
+    ]),
+    Q(D('Simulacro por aulas', ['mural', 'Mural de 5.º de secundaria', 'la tutoría', 'los alumnos de 5.º'], {
+      o: ['Resultados del simulacro de noviembre.'],
+      tabla: { cols: ['Aula', 'Aprobados'], filas: [['5.º A', '18'], ['5.º B', '15']] },
+    }), '¿En qué aula aprobó una parte mayor de los alumnos?', 'Faltan datos: no se sabe el tamaño de las aulas',
+    'la tabla da los aprobados, pero no cuántos alumnos tiene cada aula; sin eso no hay parte que comparar.', [
+      ['base', 'En 5.º A: aprobaron 18, más que en 5.º B', '18 es una cantidad; para saber la parte falta el total de cada aula.'],
+      ['ext', 'En 5.º B: es el aula más chica de las dos', 'la tabla no dice el tamaño de ninguna aula.'],
+      ['con', 'En las dos fue la misma parte', 'sin el tamaño de las aulas no se puede decir que la parte sea la misma.'],
+    ]),
+    Q(D('Árboles del colegio', ['mural', 'Mural del comité ambiental', 'el comité ambiental', 'todo el colegio'], {
+      o: ['El comité ambiental planta árboles cada año.', 'En 2024 se sumaron los alumnos de primaria.'],
+      barras: { t: 'Árboles plantados', items: [['2023', 25], ['2024', 60]], max: 60, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'El segundo año se plantaron más árboles',
+    'las barras dicen 25 árboles en 2023 y 60 en 2024.', [
+      ['cau', 'Se plantó más porque ayudaron los alumnos de primaria', 'las dos cosas pasaron el mismo año, pero nadie contó cuántos plantó cada grupo.'],
+      ['ext', 'En 2025 se plantarán más de cien árboles nuevos', 'el gráfico llega hasta 2024.'],
+      ['abs', 'Todos los alumnos del colegio plantaron un árbol cada uno', 'el gráfico cuenta árboles, no quiénes los plantaron.'],
+    ]),
+  ];
+
+  const L1_4 = [
+    [Q(D('Encuesta de desayuno', ['mural', 'Mural de 4.º B', 'los alumnos de 4.º B', 'todo el colegio'], {
+      o: ['Preguntamos a los 30 alumnos de 4.º B si desayunaron hoy.'],
+      barras: { t: 'Alumnos de 4.º B', items: [['Sí', 24], ['No', 6]], max: 30, min: 0 },
+    }), null, 'En 4.º B, más de la mitad desayunó hoy.', '24 de los 30 alumnos dijeron que sí, y la mitad serían 15.', [
+      ['abs', 'En el colegio, la mayoría desayuna siempre.', 'se preguntó solo a 4.º B, y solo por el día de hoy.'],
+    ]), 'abs'],
+    [Q(D('Venta de helados', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
+      o: ['El quiosco anotó cuántos helados vendió en tres meses.'],
+      tabla: { cols: ['Mes', 'Helados'], filas: [['Junio', '40'], ['Agosto', '55'], ['Octubre', '120']] },
+    }), null, 'En octubre se vendieron más helados que en junio.', 'la tabla dice 120 helados en octubre y 40 en junio.', [
+      ['cau', 'En octubre se vendió más porque hizo más calor.', 'la tabla da las ventas, no la temperatura ni el motivo.'],
+    ]), 'c'],
+    [Q(D('Estantes nuevos', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'los alumnos'], {
+      o: ['En 2025, la biblioteca estrenó estantes nuevos.'],
+      barras: { t: 'Libros prestados en el año', items: [['2024', 300], ['2025', 360]], max: 400, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'Los préstamos subieron de 2024 a 2025.', 'las barras dicen 300 libros en 2024 y 360 en 2025.', [
+      ['cau', 'Los estantes nuevos hicieron subir los préstamos.', 'el mural pone juntos los estantes y los préstamos, pero no mide que una cosa cause la otra.'],
+    ]), 'cau'],
+    [Q(D('Torneo de vóley', ['mural', 'Mural del patio', 'el área de Educación Física', 'los alumnos'], {
+      o: ['Así va el torneo después de seis fechas.'],
+      tabla: { cols: ['Aula', 'Ganados'], filas: [['5.º A', '3'], ['5.º B', '5'], ['5.º C', '2']] },
+    }), null, 'Hasta ahora, 5.º B es el aula con más partidos ganados.', 'la fila de 5.º B dice 5, el número más alto de la columna «Ganados».', [
+      ['ext', 'El aula de 5.º B será la campeona del torneo.', 'va primera después de seis fechas, pero la tabla no dice cómo terminará el torneo.'],
+    ]), 'ext'],
+    [Q(D('Mascotas en casa', ['mural', 'Mural de 3.º A', 'los alumnos de 3.º A', 'todo el colegio'], {
+      o: ['Preguntamos a 20 alumnos de 3.º A qué mascota tienen.'],
+      barras: { t: 'Alumnos de 3.º A', items: [['Perro', 11], ['Gato', 5], ['Ninguna', 4]], max: 12, min: 0 },
+    }), null, 'Entre los 20 encuestados, el perro es la mascota más común.', 'la barra del perro dice 11, el número más alto de la encuesta.', [
+      ['abs', 'Todos los alumnos de 3.º A tienen mascota.', 'la barra «Ninguna» dice 4 alumnos.'],
+    ]), 'c'],
+  ];
+  const L2_4 = [
+    Q(D('Horas de sueño', ['mural', 'Mural de 5.º B', 'los alumnos de 5.º B', 'todo el colegio'], {
+      o: ['Preguntamos a 25 alumnos de 5.º B cuántas horas durmieron anoche.'],
+      barras: { t: 'Alumnos de 5.º B', items: [['Hasta 6', 5], ['7 u 8', 14], ['9 o más', 6]], max: 15, min: 0 },
+    }), null, 'Más de la mitad durmió 7 u 8 horas',
+    'durmieron 7 u 8 horas 14 de los 25 encuestados, y la mitad serían 12 o 13.', [
+      ['abs', 'Todos los alumnos del colegio duermen 7 u 8 horas', 'se preguntó a 25 alumnos de un aula, y 11 de ellos durmieron otra cantidad.'],
+      ['mun', 'Los que durmieron poco se quedaron con el celular', 'la encuesta preguntó las horas de sueño, no el motivo.'],
+    ]),
+    Q(D('Tardanzas', ['mural', 'Mural de la dirección', 'la dirección', 'las familias'], {
+      o: ['En mayo, el colegio cambió la hora de entrada.'],
+      tabla: { cols: ['Mes', 'Tardanzas'], filas: [['Abril', '48'], ['Mayo', '30'], ['Junio', '21']] },
+    }), null, 'Las tardanzas bajaron todos los meses, de abril a junio',
+    'la tabla dice 48 tardanzas en abril, 30 en mayo y 21 en junio.', [
+      ['cau', 'El cambio de hora hizo bajar las tardanzas', 'el cambio y la baja aparecen juntos, pero la tabla no mide que uno cause lo otro.'],
+      ['ext', 'En julio habrá menos de 21 tardanzas', 'la tabla llega hasta junio: de julio no dice nada.'],
+    ]),
+    Q(D('Encuesta del recreo', ['mural', 'Mural de primaria', 'los alumnos de 6.º', 'todo el colegio'], {
+      o: ['Preguntamos a 50 alumnos de primaria qué juegan en el recreo.'],
+      barras: { t: 'Alumnos de primaria', items: [['Fútbol', 20], ['Vóley', 12], ['Ligas', 18]], max: 20, min: 0 },
+    }), null, 'Ningún juego fue más nombrado que el fútbol',
+    'la barra del fútbol dice 20 alumnos; las otras dos, 12 y 18.', [
+      ['ext', 'En secundaria también se prefiere el fútbol', 'la encuesta se hizo solo en primaria.'],
+      ['con', 'El vóley fue el juego más nombrado', 'la barra del vóley dice 12, el número más bajo.'],
+    ]),
+    Q(D('Peso de las mochilas', ['mural', 'Mural del club de Ciencias', 'el club de Ciencias', 'los alumnos'], {
+      o: ['Pesamos las mochilas de 10 alumnos de cada grado.'],
+      tabla: { cols: ['Grado', 'Más de 5 kg'], filas: [['1.º', '2 mochilas'], ['3.º', '4 mochilas'], ['5.º', '7 mochilas']] },
+    }), null, 'En 5.º hubo más mochilas de más de 5 kg',
+    'en 5.º pasaron de 5 kg 7 de las 10 mochilas; en 3.º, 4, y en 1.º, 2.', [
+      ['cau', 'En 5.º pesan más porque llevan más cursos', 'la tabla cuenta mochilas, no cuántos cursos lleva cada grado.'],
+      ['abs', 'Todas las mochilas de 5.º pasan de 5 kg', 'pasaron 7 de las 10 que se pesaron.'],
+    ]),
+    Q(D('Uso de la losa', ['mural', 'Losa deportiva del barrio', 'la junta vecinal', 'los vecinos'], {
+      o: ['Contamos a las personas que usaron la losa en una semana de julio.'],
+      tabla: { cols: ['Día', 'Personas'], filas: [['Lunes', '35'], ['Miércoles', '28'], ['Sábado', '90']] },
+    }), null, 'Esa semana, el sábado fue el día con más gente',
+    'la fila «Sábado» dice 90 personas, el número más alto de los tres días contados.', [
+      ['abs', 'La losa se llena todos los sábados del año', 'se contó una sola semana de julio.'],
+      ['cau', 'El sábado fue más gente porque ese día no hay clases', 'la junta contó personas, no por qué fueron.'],
+    ]),
+  ];
+  const L3_4 = [
+    Q(D('Encuesta sobre el celular', ['mural', 'Mural de 5.º de secundaria', 'la tutoría', 'los alumnos de 5.º'], {
+      o: ['Encuestamos a 60 alumnos de 5.º de un colegio de Juliaca.'],
+      barras: { t: 'Horas al día con el celular (alumnos)', items: [['Hasta 2', 15], ['3 o 4', 27], ['5 o más', 18]], max: 30, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿Qué conclusión se sostiene con la encuesta?', 'Lo más común fue usarlo 3 o 4 horas',
+    'la barra «3 o 4» dice 27 alumnos, el número más alto de las tres.', [
+      ['abs', 'Todos los jóvenes de Juliaca usan el celular 3 horas', 'se encuestó a 60 alumnos de un solo colegio.'],
+      ['ext', 'Los que lo usan 5 horas o más rinden menos', 'la encuesta no midió cómo rinde nadie.'],
+      ['con', 'Más de la mitad lo usa 5 horas o más', 'la barra «5 o más» dice 18 de 60, menos de la tercera parte.'],
+      ['cau', 'Usan tanto el celular porque no tienen otra distracción', 'la encuesta preguntó cuántas horas, no por qué.'],
+    ]),
+    Q(D('Dos sedes', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
+      o: ['Resultados del último examen en las dos sedes de la academia.'],
+      tabla: { cols: ['Sede', 'Postularon', 'Ingresaron'], filas: [['Puno', '80', '20'], ['Juliaca', '200', '40']], nota: 'Datos de un caso ficticio.' },
+    }), null, 'Juliaca tuvo más ingresantes; Puno, una parte mayor',
+    'ingresaron 40 de Juliaca y 20 de Puno; como parte, 20 de 80 es uno de cada cuatro, y 40 de 200, uno de cada cinco.', [
+      ['base', 'Juliaca prepara mejor, porque tuvo más ingresantes', 'tuvo más ingresantes porque tuvo más postulantes: como parte, 40 de 200 es menos que 20 de 80.'],
+      ['abs', 'En Puno siempre ingresa uno de cada cuatro postulantes', 'la tabla trae un solo examen.'],
+      ['ext', 'En el próximo examen ingresarán más alumnos de Puno', 'la tabla habla del último examen: del próximo no dice nada.'],
+      ['con', 'En la sede Puno ingresó la mitad de los postulantes', 'en Puno ingresaron 20 de 80, que es la cuarta parte.'],
+    ]),
+    Q(D('Lluvia y cosecha', ['mural', 'Local de la comunidad', 'la directiva', 'los comuneros'], {
+      o: ['Anotamos la lluvia del año y la papa cosechada en la parcela comunal.', 'La lluvia va en milímetros (mm).'],
+      tabla: { cols: ['Año', 'Lluvia', 'Papa'], filas: [['2022', '600 mm', '80 sacos'], ['2023', '450 mm', '60 sacos'], ['2024', '700 mm', '95 sacos']], nota: 'Datos de un caso ficticio.' },
+    }), '¿Qué conclusión se sostiene con la tabla?', 'En esos tres años, a más lluvia hubo más cosecha',
+    'el año de menos lluvia, 2023, dio menos papa, y el de más lluvia, 2024, dio más.', [
+      ['cau', 'La lluvia es la causa de una buena cosecha', 'la tabla muestra que las dos subieron juntas en esa parcela; no midió el abono, la semilla ni el riego.'],
+      ['abs', 'Siempre que llueve más, se cosecha más papa', 'la tabla trae tres años de una sola parcela.'],
+      ['ext', 'En 2025 se cosecharán más de 95 sacos', 'la tabla llega hasta 2024.'],
+      ['con', 'El año de menos lluvia fue el de mayor cosecha de papa', 'el año de menos lluvia, 2023, dio 60 sacos, el número más bajo.'],
+    ]),
+    Q(D('Libros leídos', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'los alumnos'], {
+      o: ['Contamos los libros que cada aula leyó en el semestre.'],
+      tabla: { cols: ['Aula', 'Libros'], filas: [['5.º A', '60'], ['5.º B', '45']] },
+    }), '¿En qué aula leyó más libros cada alumno?', 'No se puede saber: falta el tamaño de las aulas',
+    'la tabla da los libros de cada aula entera; para saber cuántos tocan a cada alumno falta el tamaño de las aulas.', [
+      ['base', 'En 5.º A, porque el aula leyó 60 libros en el semestre', '60 es el total del aula; si tiene muchos más alumnos, a cada uno le tocan menos.'],
+      ['inv', 'En 5.º B, porque el aula leyó menos', 'leer menos libros en total no dice cuántos leyó cada alumno.'],
+      ['con', 'En las dos por igual', 'la tabla da 60 y 45 libros, y sin el tamaño de las aulas no se sabe cuánto tocó a cada alumno.'],
+      ['ext', 'En 5.º A, porque tiene mejores lectores', 'la tabla cuenta libros, no qué tan buenos lectores son.'],
+    ]),
+    Q(D('Biblioteca de los sábados', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'las familias'], {
+      o: ['Desde agosto, la biblioteca abre también los sábados.', 'En agosto empezó además el plan lector del colegio.'],
+      barras: { t: 'Visitas por mes', items: [['Julio', 200], ['Agosto', 320]], max: 350, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), 'Según el documento, ¿qué se infiere?', 'Las visitas subieron junto con dos cambios',
+    'agosto dice 320 visitas contra 200 de julio, y en agosto empezaron el sábado abierto y el plan lector.', [
+      ['cau', 'Las visitas subieron solo por abrir los sábados', 'ese mes empezó también el plan lector: con dos cambios a la vez, no se sabe cuánto pesó cada uno.'],
+      ['ext', 'En septiembre las visitas pasarán de 400', 'el gráfico llega hasta agosto.'],
+      ['con', 'En agosto hubo menos visitas que en julio', 'agosto dice 320, más que las 200 de julio.'],
+      ['mun', 'En agosto se lee más porque hace frío', 'el documento no habla del clima ni de por qué se lee.'],
+    ]),
+  ];
+
+  // «En el mundo» de la idea 4. Verificado (10 dic, búsqueda web: Wiley, DOI 10.1111/1467-9639.00013, y copias del
+  // artículo): R. Matthews, «Storks Deliver Babies (p = 0.008)», Teaching Statistics 22(2), 2000, pp. 36-38: 17 países
+  // de Europa, parejas de cigüeñas y nacimientos por año; la correlación da p = 0,008. Teaching Statistics es una
+  // revista para profesores de estadística. La explicación por el tamaño del país se da como «una explicación más
+  // simple», no como resultado del artículo (el artículo propone una variable de confusión como la superficie).
+  const MUNDO_4 = {
+    hecho: 'Las cigüeñas y los bebés de Europa',
+    parrafos: [
+      'En el año 2000, el investigador inglés Robert Matthews armó una tabla con diecisiete países de Europa. En una columna puso cuántas parejas de cigüeñas anidan en cada país; en otra, cuántos bebés nacen allí cada año.',
+      'Los dos números iban juntos: los países con más cigüeñas tenían más nacimientos. Matthews publicó la tabla con un título en broma, «Las cigüeñas traen a los bebés», en una revista para profesores de estadística. Hay una explicación más simple: un país grande tiene más campo para los nidos y también más gente.',
+    ],
+    pregunta: {
+      texto: '¿Qué conclusión se sostiene con la tabla de Matthews?',
+      opciones: [
+        { id: 'c', texto: 'Los países con más cigüeñas tenían más nacimientos', correcta: true },
+        { id: 'e1', texto: 'Las cigüeñas hacen que nazcan más bebés', error: 'RV47', siFuera: 'Es cierto que las dos cosas aparecen juntas, pero la tabla solo las pone lado a lado: nadie midió que una cause la otra, y el tamaño del país puede explicar las dos.' },
+        { id: 'e2', texto: 'En todo el mundo, donde hay cigüeñas nacen más bebés', error: 'RV11', siFuera: 'Bien que buscaste apoyo en el documento, pero la tabla trae diecisiete países de Europa: pasar de ellos a todo el mundo va más lejos que los datos.' },
+      ],
+      porque: 'La tabla muestra que los dos números van juntos en esos diecisiete países. Poner una causa entre ellos ya es ir más lejos.',
+    },
+    fuente: 'R. Matthews, «Storks Deliver Babies», Teaching Statistics, vol. 22, n.º 2 (2000), pp. 36-38.',
+  };
+
+  const P_4 = piezas(I4, L1_4, L2_4, L3_4, ['B', 'A', 'C', 'A', 'B'], ['C', 'D', 'E', 'A', 'B'], 30, RES_4, AHORA_4);
+  const conclusion = {
+    id: 'conclusion',
+    titulo: 'Lo que los datos permiten decir',
+    pregunta: '¿Hasta dónde llega una conclusión sacada de una tabla o un gráfico?',
+    temas: ['Infografías', 'Tablas y cuadros', 'Gráficos'],
+    pieza: 'rv-soporte',
+    lee: {
+      tarjetas: [
+        { titulo: 'La encuesta de 5.º A', texto: 'Los alumnos de 5.º A hicieron una encuesta en su aula y pegaron el resultado en su mural, para que lo vea todo el colegio. Arriba dice a quiénes preguntaron; abajo, las barras cuentan las respuestas.',
+          pieza: 'rv-soporte', dibujo: { datos: figDoc(ENCUESTA), estado: {} } },
+        { titulo: 'De los datos a una conclusión', texto: 'Con una tabla o un gráfico delante, uno saca conclusiones: frases que dicen qué muestran los datos. Algunas dicen justo lo que se midió. Otras dicen un poco más, y ese poco más ya no está en los datos.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Elige una conclusión con el control y compárala con el mural. Fíjate en dos cosas: a quiénes se preguntó y qué se les preguntó. La lectura dirá si la conclusión se queda ahí o sigue de largo.' },
+      ],
+    },
+    actividad: 'Probar cuatro conclusiones contra la encuesta que 5.º A pegó en su mural.',
+    aprendizaje: 'De unos datos se sostiene lo que se midió; agregar una causa, pasar del grupo a todos o anunciar lo que vendrá va más lejos.',
+    ejemplos: P_4.ejemplos,
+    juega: JUEGO_4,
+    predice: prediceDe(P4, 'La directiva de la cooperativa pegó este mural. ¿Qué conclusión se sostiene con sus datos?', 'Elige antes de ver: después lo comprobamos.',
+      { marcas: { cb1: 'f', cb2: 'f', c1: 'o', c2: 'o' }, fondo: true }, 'Coincide: lo medido es la cosecha de los dos años; la causa nadie la midió.'),
+    mira: {
+      datos: figDoc(RIEGO),
+      voz: 'Juntos no quiere decir que uno cause lo otro.',
+      pasos: [
+        { estado: marcar(['sb1', 'sb2'], 'f', { nuevo: ['sb1', 'sb2'] }), texto: 'Las barras dicen 30 sacos en 2024 y 42 en 2025. Eso es lo que se midió, y alcanza para una conclusión: en 2025 se cosechó más.',
+          ecuacion: [justo('42 sacos'), ' es más que ', cubre('30 sacos')] },
+        { estado: marcar(['s1'], 'o', { nuevo: ['s1'] }), texto: 'El párrafo cuenta que en 2025 se estrenó el riego por goteo. Riego nuevo y más cosecha aparecen juntos, y es fácil pensar que uno causó lo otro.',
+          ecuacion: [prop('riego nuevo'), ' junto a ', prop('más cosecha')] },
+        { estado: marcar(['s1', 's2'], 'o', { nuevo: ['s2'] }), texto: 'Pero el mismo párrafo dice que ese año también llovió más. Con dos cambios a la vez, los datos no dicen cuál hizo crecer la cosecha: quizá uno, quizá los dos.',
+          ecuacion: [prop('dos cambios juntos'), ' → ', prop('la causa no se sabe')] },
+        { estado: marcar(['sb1', 'sb2'], 'f'), texto: 'Tampoco se sostiene hablar de todas las parcelas, porque se midió una sola, ni de 2026, porque el gráfico termina en 2025. Los datos llegan hasta donde se midió.',
+          ecuacion: [cubre('una parcela, dos años'), ' → ', justo('hasta ahí llegan')] },
+      ],
+    },
+    regla: {
+      texto: 'De una tabla o un gráfico se sostiene lo que sus datos muestran, dicho tal como se midió. Una conclusión va más lejos cuando agrega una causa a dos hechos que solo aparecen juntos, cuando pasa del grupo medido a todos o cuando anuncia lo que vendrá. Y choca cuando dice lo contrario de un dato.',
+      ecuacion: [cubre('lo medido, tal como se midió'), ' → ', justo('se sostiene')],
+      voz: '¿Qué se midió, a quiénes y cuándo?',
+      condicion: 'el documento dice a quiénes se midió y cuándo; si no lo dice, ni la conclusión más prudente tiene dónde apoyarse.',
+      dibujo: fig(figDoc(RIEGO), marcar(['sb1', 'sb2'], 'f')),
+    },
+    mundo: MUNDO_4,
+    resuelve: P_4.resuelve,
+    ahoraTu: P_4.ahoraTu,
+  };

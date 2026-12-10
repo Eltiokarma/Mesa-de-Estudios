@@ -1,0 +1,163 @@
+
+  // ---------- Glosario: cada idea estrena sus términos, con `simple` y tres ejemplos ----------
+  // Ningún ejemplo trae la respuesta de una predicción (ni el bus de las 8:30, ni la sección que aprobó una parte
+  // mayor, ni los visitantes de la feria, ni la cosecha de habas).
+  const G_1 = [
+    { termino: 'texto discontinuo', def: 'Texto que da su información en tablas, gráficos, listas o mapas, y no en párrafos seguidos.',
+      simple: 'Un texto que no se lee de corrido: se busca en él.',
+      ejemplos: ['El horario de clases es un texto discontinuo.', 'Una boleta de pago se lee por casillas, no por párrafos.', 'Un cuento es lo contrario: un texto continuo, que se lee de corrido.'],
+      formas: ['texto discontinuo', 'textos discontinuos'], ver: ['tabla'] },
+    { termino: 'tabla', def: 'Cuadro de filas y columnas: cada dato está en el cruce de una fila con una columna.',
+      simple: 'Un cuadro con casillas para buscar datos.',
+      ejemplos: ['La lista de precios de una pollería es una tabla.', 'En la tabla de posiciones de un campeonato, cada fila es un equipo.', 'Una tabla sin encabezados no se puede leer.'],
+      formas: ['tabla', 'tablas'], ver: ['encabezado', 'nota al pie'] },
+    { termino: 'encabezado', def: 'Primera casilla de una columna o de una fila: dice qué datos hay en ella y en qué unidad.',
+      simple: 'El nombre que lleva cada columna arriba.',
+      ejemplos: ['El encabezado «Costo» avisa que debajo hay precios.', 'En «Peso (kg)», el encabezado da también la unidad: kilos.', 'Dos columnas de números se distinguen por su encabezado.'],
+      formas: ['encabezado', 'encabezados'], ver: ['tabla'] },
+    { termino: 'nota al pie', def: 'Aclaración escrita debajo de una tabla o de un gráfico; un asterisco (*) señala a qué dato se refiere.',
+      simple: 'La letra chica de abajo, que cambia o limita un dato.',
+      ejemplos: ['«* Solo con carné» es una nota al pie.', 'Un precio con asterisco manda a leer la nota al pie.', 'Una nota al pie también puede decir de dónde salen los datos.'],
+      formas: ['nota al pie', 'notas al pie'], ver: ['tabla'] },
+  ];
+  const G_2 = [
+    { termino: 'gráfico de barras', def: 'Dibujo en que cada dato es una barra; su largo es fiel al dato si el eje sale de cero.',
+      simple: 'Un dibujo que muestra cantidades con barras.',
+      ejemplos: ['Un gráfico de barras puede mostrar los goles de cada equipo.', 'En un gráfico de barras, la barra más larga es el dato mayor, si el eje sale de cero.', 'Los noticieros usan gráficos de barras para comparar precios.'],
+      formas: ['gráfico de barras', 'gráficos de barras', 'gráfico', 'gráficos'], ver: ['eje', 'porcentaje'] },
+    { termino: 'eje', def: 'Línea con números de la que salen las barras de un gráfico; dice desde qué número se dibujan.',
+      simple: 'La línea con números de un gráfico.',
+      ejemplos: ['Si el eje sale de cero, una barra de 40 mide el doble que una de 20.', 'Un eje que sale de 50 deja muy corta la barra de 52.', 'Antes de comparar barras, se mira el primer número del eje.'],
+      formas: ['eje', 'ejes'], ver: ['gráfico de barras'] },
+    { termino: 'porcentaje', def: 'Parte de un grupo, dicha como cuántos de cada 100; se escribe con el signo %.',
+      simple: 'Cuántos de cada cien.',
+      ejemplos: ['Si 10 de 20 alumnos usan lentes, el porcentaje es 50 %.', 'Un 25 % es uno de cada cuatro.', 'Un porcentaje sin su grupo no dice cuántos son: 50 % de 4 alumnos son 2.'],
+      formas: ['porcentaje', 'porcentajes'], ver: ['gráfico de barras'] },
+  ];
+  const G_3 = [
+    { termino: 'texto mixto', def: 'Texto que junta un párrafo con una tabla o un gráfico; las dos partes se completan.',
+      simple: 'Un párrafo y una figura que se leen juntos.',
+      ejemplos: ['Un afiche con una explicación y una tabla de horarios es un texto mixto.', 'En un texto mixto, la cifra suele estar en la figura.', 'El recibo de luz es un texto mixto: trae frases y un gráfico del consumo.'],
+      formas: ['texto mixto', 'textos mixtos'], ver: ['infografía', 'texto discontinuo'] },
+    { termino: 'infografía', def: 'Texto mixto que explica un tema con título, textos breves, cifras, gráficos y dibujos.',
+      simple: 'Una lámina que explica algo con poco texto y muchas figuras.',
+      ejemplos: ['Una infografía del ciclo del agua trae flechas, dibujos y frases cortas.', 'Los periódicos usan infografías para explicar un partido o un censo.', 'En una infografía, el título dice el tema, y las cifras, el detalle.'],
+      formas: ['infografía', 'infografías'], ver: ['texto mixto'] },
+  ];
+  const G_4 = [
+    { termino: 'conclusión', def: 'Frase que dice qué muestran unos datos; se sostiene si no dice más de lo que se midió.',
+      simple: 'Lo que se saca en limpio de unos datos.',
+      ejemplos: ['De «12 de 20 prefieren vóley» sale una conclusión: más de la mitad lo prefiere.', 'Una conclusión no agrega causas que nadie midió.', 'Dos personas pueden sacar conclusiones distintas de un gráfico; solo vale la que los datos sostienen.'],
+      formas: ['conclusión', 'conclusiones'], ver: ['encuesta'] },
+    { termino: 'encuesta', def: 'Conjunto de preguntas que se hace a un grupo de personas para contar sus respuestas.',
+      simple: 'Preguntarle lo mismo a muchas personas y contar qué responden.',
+      ejemplos: ['Una encuesta a 30 alumnos dice qué piensan esos 30, no todo el colegio.', 'Antes de leer una encuesta, se mira a quiénes se preguntó.', 'Los censos son encuestas que intentan llegar a toda la población.'],
+      formas: ['encuesta', 'encuestas', 'encuestados', 'encuestadas'], ver: ['conclusión'] },
+  ];
+
+  // La historia. Verificado (10 dic, búsqueda web: marcos de lectura de PISA en oecd.org y la guía del Minedu): desde
+  // PISA 2000, el marco de lectura separa los textos por su formato en continuos (prosa en párrafos) y discontinuos
+  // (tablas, gráficos, formularios, horarios), y después agregó los mixtos.
+  const HISTORIA = {
+    texto: 'En el año 2000, la prueba internacional PISA empezó a medir cómo leen los jóvenes de quince años. Separó los textos en continuos, que van en párrafos, y discontinuos, como las tablas, los gráficos y los horarios. Leer una tabla también es leer.',
+    pregunta: '¿Leer un horario cuenta como leer?',
+    fuente: { titulo: 'Minedu, Guía informativa PISA 2022: Lectura (formatos de texto)', url: 'https://infopisa.sistemasumc.com/lectura.html' },
+  };
+
+  // ---------- Laboratorio: una mesa por idea, con el juego sin la misión y sus retos, más «El eje libre» ----------
+  const guarda = (val, g, fn) => [val, ...g].some(fn);
+  const mesaTabla = Object.assign({ id: 'tabla', titulo: 'La tabla de talleres', pieza: 'rv-soporte' }, sinMision(JUEGO_1), {
+    invitaciones: [
+      { texto: 'Busca a qué hora empieza el taller que no cuesta nada.', logrado: val => val.f === 3 && val.c === 'hora', bien: 'Ajedrez es el gratuito, y su fila dice 15:00.' },
+      { texto: 'Busca el costo del último taller del día.', logrado: val => val.f === 4 && val.c === 'costo', bien: 'El de las 17:00 es Dibujo: S/ 12.' },
+      { texto: 'Guarda la hora y el costo de un mismo taller.', logrado: (val, g) => g.some(x => x.f === val.f && x.c !== val.c),
+        bien: 'Una misma fila, dos columnas: dos datos distintos del mismo taller.' },
+    ] });
+  const mesaClave = Object.assign({ id: 'clave', titulo: 'El gráfico de la cooperativa', pieza: 'rv-soporte' }, sinMision(JUEGO_2), {
+    invitaciones: [
+      { texto: 'Haz que la barra de Juliaca mida cuatro veces la de Puno.', logrado: val => val.min === 80, bien: 'Con el eje desde 80 t: los números siguen en 88 t y 82 t.' },
+      { texto: 'Deja el eje a medio camino: que exagere, pero menos.', logrado: val => val.min === 60, bien: 'Con el eje desde 60 t, los largos ya exageran un poco.' },
+      { texto: 'Guarda el mismo gráfico con dos ejes distintos.', logrado: (val, g) => g.some(x => x.min !== val.min),
+        bien: 'Mismos números, dos imágenes: solo cambió desde dónde sale el eje.' },
+    ] });
+  // «El eje libre» (de la versión anterior, con la paleta de lectura): el eje empieza donde quieras (de 0 a 80, de 2 en
+  // 2) y también cambia lo que vendió Juliaca. Se agarran las dos puntas: la de Puno (82 t, fija) mueve el inicio del
+  // eje; la de Juliaca, su valor. Cuentas: cuánto más larga se ve (seVeL) y cuánto más es (pct), con los números de val.
+  const RB = () => Kit.piezas['rv-barras'];
+  const pct = (a, b) => (100 * a) / b;
+  const seVeL = (a, b, min) => (b - min) / (a - min);
+  const minPara = (d, v, x) => { const L = RB().disponer(d), r = (x - L.x0) / (L.x1 - L.x0); return r >= 0.999 ? d.max : (v - r * d.max) / (1 - r); };
+  const DENTRO = 10;
+  const punta = (d, id) => { const p = RB().extremo(d, id); return { x: p.x - DENTRO, y: p.y }; };
+  const libre = (min, j) => ({ titulo: 'Quinua vendida en 2025', barras: [{ id: 'p', nombre: 'Puno', valor: 82 }, { id: 'j', nombre: 'Juliaca', valor: j }], min, max: 100, unidad: ' t', fuente: 'Datos de un caso ficticio' });
+  const mesaEje = {
+    id: 'eje-libre', titulo: 'El eje libre', pieza: 'rv-barras',
+    consigna: 'La punta de Puno mueve el inicio del eje; la de Juliaca, su venta. Compara lo que se ve con lo que es.',
+    voz: 'Mira el número donde empieza el eje.',
+    controles: [
+      { id: 'min', etiqueta: 'Eje desde', color: 'c-o', min: 0, max: 80, paso: 2, inicio: 0, unidad: 't', decimales: 0 },
+      { id: 'j', etiqueta: 'Juliaca', color: 'c-i', min: 83, max: 100, paso: 1, inicio: 88, unidad: 't', decimales: 0 },
+    ],
+    dibujo: val => ({ datos: libre(val.min, val.j), estado: { marcas: { j: 'i', p: 'i' } } }),
+    lectura: val => ['Eje desde ', prop(`${f(val.min)} t`), ': se ve ', prop(`${f(seVeL(82, val.j, val.min), 2)} veces`), '; es ', cubre(`${f(pct(val.j - 82, 82), 1)} %`), ' más'],
+    arrastres: [
+      { id: 'puno', etiqueta: 'punta de la barra de Puno (mueve el inicio del eje)', color: 'c-o',
+        donde: val => punta(libre(val.min, val.j), 'p'),
+        mover: (pt, val) => ({ min: minPara(libre(val.min, val.j), 82, pt.x + DENTRO) }) },
+      { id: 'juliaca', etiqueta: 'punta de la barra de Juliaca', color: 'c-i',
+        donde: val => punta(libre(val.min, val.j), 'j'),
+        mover: (pt, val) => ({ j: RB().valorEn(libre(val.min, val.j), pt.x + DENTRO) }) },
+    ],
+    invitaciones: [
+      { texto: 'Haz que Juliaca se vea al menos tres veces más larga que Puno.',
+        logrado: val => seVeL(82, val.j, val.min) >= 3,
+        bien: 'Se ve el triple, pero los números escritos siguen diciendo cuánto es de verdad.' },
+      { texto: 'Haz que Juliaca se vea justo el doble de larga que Puno.',
+        logrado: val => Math.abs(seVeL(82, val.j, val.min) - 2) < 1e-9,
+        bien: 'El doble a la vista, aunque Juliaca vende apenas un poco más. Revisa el eje.' },
+      { texto: 'Pon Juliaca en 100 t y deja la imagen fiel a los datos.',
+        logrado: val => val.j === 100 && val.min === 0,
+        bien: 'Con el eje en cero, el largo de cada barra dice lo mismo que su número.' },
+      { texto: 'Guarda dos casos con la misma venta de Juliaca que se vean muy distintos.',
+        logrado: (val, guardados) => guardados.some(g => g.j === val.j && g.min !== val.min && Math.abs(seVeL(82, g.j, g.min) - seVeL(82, val.j, val.min)) >= 0.5),
+        bien: 'Mismos datos, dos imágenes. Lo único que cambió fue dónde empieza el eje.' },
+    ],
+  };
+  const mesaBoletin = Object.assign({ id: 'texto-y-grafico', titulo: 'El boletín de la biblioteca', pieza: 'rv-soporte' }, sinMision(JUEGO_3), {
+    invitaciones: [
+      { texto: 'Busca la afirmación que sostiene el párrafo sin ayuda del gráfico.', logrado: val => val.a === 'B', bien: 'La B: que abrió por las tardes lo dice la oración 1.' },
+      { texto: 'Busca la afirmación que ninguna parte del boletín sostiene.', logrado: val => val.a === 'D', bien: 'La D: el párrafo nombra a 5.º, pero nadie da su cifra.' },
+      { texto: 'Guarda una afirmación del párrafo y otra del gráfico.', logrado: (val, g) => guarda(val, g, x => x.a === 'A') && guarda(val, g, x => x.a === 'B'),
+        bien: 'La B cuenta un hecho; la A da una cifra. Cada parte trae lo suyo.' },
+    ] });
+  const mesaEncuesta = Object.assign({ id: 'conclusion', titulo: 'La encuesta de 5.º A', pieza: 'rv-soporte' }, sinMision(JUEGO_4), {
+    invitaciones: [
+      { texto: 'Busca la conclusión que habla de algo que nadie midió.', logrado: val => val.c === 'C', bien: 'La C: la encuesta no preguntó dónde vive nadie.' },
+      { texto: 'Busca la conclusión que choca con una barra.', logrado: val => val.c === 'D', bien: 'La D: a pie llegan 22 alumnos, y en combi, 12.' },
+      { texto: 'Guarda la conclusión que se sostiene y la que pasa a todo el colegio.', logrado: (val, g) => guarda(val, g, x => x.c === 'A') && guarda(val, g, x => x.c === 'B'),
+        bien: 'La A se queda en 5.º A; la B pasa a todo el colegio.' },
+    ] });
+
+  return {
+    unidad: 'razonamiento-verbal.textos-discontinuos',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js'],
+    // La unidad no usa letras de fórmula: las filas, las barras y las oraciones se nombran con palabras, y los signos
+    // «*» y «%» se dicen en la idea que los estrena (nota al pie y porcentaje, en el glosario).
+    letras: {},
+    historia: HISTORIA,
+    glosario: [...G_1, ...G_2, ...G_3, ...G_4],
+    laboratorio: [mesaTabla, mesaClave, mesaEje, mesaBoletin, mesaEncuesta],
+    // A qué idea pertenece cada mesa. «tabla», «texto-y-grafico» y «eje-libre» conservan su id (la primera y la segunda,
+    // con el juego nuevo de su idea); «clave» y «conclusion» son nuevas.
+    laboratorioIdeas: {
+      tabla: ['tabla'],
+      clave: ['escala'],
+      'eje-libre': ['escala'],
+      'texto-y-grafico': ['texto-y-grafico'],
+      conclusion: ['conclusion'],
+    },
+    ideas: [tablaIdea, escala, mixtos, conclusion],
+  };
+});

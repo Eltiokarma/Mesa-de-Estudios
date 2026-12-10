@@ -1,0 +1,7 @@
+const Teoria = require('/home/user/mesa-de-estudios/nucleo/teoria.js');
+const def = require('/home/user/mesa-de-estudios/contenido/teoria/trigonometria/transformaciones-trigonometricas.js');
+const c = require('/home/user/mesa-de-estudios/catalogo/cursos/trigonometria.json');
+const u = c.unidades.find(u => u.id === def.unidad);
+const sem = +(process.argv[2] || 60);
+const p = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: process.argv[3] ? undefined : u.temas, semillas: sem });
+console.log(p.length, 'problemas'); for (const m of p.slice(0, 60)) console.log(' -', m.slice(0, 400));

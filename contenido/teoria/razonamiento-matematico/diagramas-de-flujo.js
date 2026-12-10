@@ -367,7 +367,7 @@
     lee: {
       tarjetas: [
         { titulo: 'La pizarra del puesto', texto: 'En un puesto de jugos del mercado, una pizarra dice cuántos vasos faltan preparar. Ese número cambia todo el tiempo: llegan pedidos y se entregan vasos.',
-          pieza: PZ, dibujo: fig({ escena: 'flujo', nodos: [{ k: 'ini', t: 'Inicio: x = 6' }, { k: 'pro', t: 'x ← x + 4' }, { k: 'fin', t: 'Fin' }], objeto: { tipo: 'pizarra', dentro: 'x = 6', t: 'vasos por preparar' } }) },
+          pieza: PZ, dibujo: fig({ escena: 'flujo', nodos: [{ k: 'ini', t: 'Inicio: x = 6' }, { k: 'pro', t: 'x ← x + 4' }, { k: 'fin', t: 'Fin' }], objeto: { tipo: 'pizarra', dentro: '6', t: 'vasos por preparar' } }) },
         { titulo: 'El nombre y el valor', texto: ['Llamaremos ', X, ' al número que la pizarra muestra en este momento. El nombre ', X, ' no cambia; su valor sí. La pizarra guarda un solo valor: cuando se escribe uno nuevo, el anterior se borra.'] },
         { titulo: 'La flecha ←', texto: ['La instrucción de abajo se lee «', X, ' recibe ', X, ' más 4»: se hace la cuenta de la derecha con el valor de ahora y el resultado se guarda en ', X, '. No es una ecuación: es una orden que se cumple una vez.'], ecuacion: [X, ' ← ', X, ' + 4'] },
         { titulo: 'El diagrama de flujo', texto: 'Un diagrama de flujo dibuja las instrucciones en cajas unidas por flechas. Se empieza en «Inicio», se sigue cada flecha y se termina en «Fin». La caja inclinada «mostrar x» escribe el valor de ese momento y no lo cambia. Al jugar, mira qué valor usa cada caja.' },

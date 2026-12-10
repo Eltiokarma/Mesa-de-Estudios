@@ -1,0 +1,9 @@
+import sys,json
+p='/home/user/mesa-de-estudios/'+sys.argv[1]
+s=open(p).read()
+pares=json.load(open(sys.argv[2]))
+for a,b in pares:
+    if s.count(a)!=1:
+        print('NO ÚNICO (%d): %s'%(s.count(a),a[:90])); continue
+    s=s.replace(a,b)
+open(p,'w').write(s)

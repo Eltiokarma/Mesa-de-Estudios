@@ -1,0 +1,959 @@
+/*
+ * Teoría de «Textos discontinuos e infografías» (razonamiento-verbal.textos-discontinuos). Molde: docs/teoria.md y
+ * docs/molde-unidad.md. Se rehace por el contrato «se entiende sin profesor» (etapa 17, docs/plan-calidad.md §7), con
+ * docs/etapa17/propuesta-razonamiento-verbal.md como guion (Gerson delegó el criterio y revisa después):
+ *   1. tabla            «Fila, columna y nota»              rehecha (conserva su id)
+ *   2. escala           «La clave del gráfico»              rehecha (conserva su id)
+ *   3. texto-y-grafico  «Texto y gráfico se completan»      rehecha (conserva su id)
+ *   4. conclusion       «Lo que los datos permiten decir»   nueva
+ * Pide «Inferencias» (usa «se infiere» sin volver a explicarlo). No usa como términos «compatible», «incompatible» ni
+ * «extrapolar»: dice «se sostiene», «va más lejos» y «choca».
+ * Objeto de la primera pantalla en verbal: el documento en su soporte, con quién lo publica y para quién (rv-soporte).
+ * Documentos propios (regla 5): ninguno copia un examen ni un manual, y sus datos son de casos ficticios (lo dice la
+ * nota de cada gráfico o el contexto). Los datos reales están solo en «En el mundo», con su fuente. San Marcos pregunta
+ * «¿qué se infiere de la infografía?», «¿qué es incompatible con el cuadro?» y «¿qué función cumple el gráfico?»; los
+ * niveles 3 siguen esa forma.
+ *
+ * Ficha de tarea (diseno-y-animacion):
+ *   Promesa: leer un dato de una tabla con su fila, su columna y su nota; leer la clave de un gráfico antes de comparar
+ *   barras; decir qué parte de un texto mixto trae cada dato, y separar lo que los datos sostienen de lo que va más lejos.
+ *   Persona y condiciones: postulante de 5.º o preuniversitario, celular de gama baja, sin audio, sin profesor.
+ *   Resultado observable: elige fila y columna y ve el cruce; mueve el inicio del eje y ve cambiar los largos sin que
+ *   cambien los números; elige una afirmación y ve qué parte la sostiene; elige una conclusión y ve si va más lejos.
+ *   Orden de atención: 1.º el documento en su soporte · 2.º la fila, la barra o la parte marcada · 3.º la lectura.
+ *   Estados: lo que sostiene (turquesa) · lo que engaña, choca o va más lejos (naranja) · la respuesta (violeta).
+ *
+ * Colores (regla 4; paleta de lectura con papel fijo en todo verbal): la evidencia, i (turquesa); lo que engaña, choca
+ * o va más lejos, o (naranja); el dato pedido o la conclusión que se sostiene, f (violeta). Las marcas van como fondo
+ * de la fila, la barra o la oración entera (estado.fondo de rv-soporte). Sin verde ni carmín (la versión anterior los
+ * usaba). Lo comprueba textos-discontinuos.test.js.
+ * Códigos (contenido/razonamiento-verbal/codigos.json): RV45, RV46, RV47, RV48, RV68, RVR1, RVR3, RV7, RV8, RV9, RV11
+ * y RV34. Ninguno nuevo: la hipótesis RVG1 de la versión anterior (el largo de la barra con el eje cortado) no estaba
+ * en el catálogo y pasa a RV68 (explicar el gráfico por su aspecto).
+ * Regla 1 en verbal: cada pregunta trae su respuesta y sus trampas, y cada trampa es de una familia de error (FAM) con
+ * su código. El código comprueba lo que se puede comprobar sin leer: que una trampa que generaliza trae una palabra
+ * absoluta que el documento no tiene, que dos trampas de una pregunta no comparten familia, que cada celda y cada
+ * rótulo caben en su papel, y los topes. Las cuentas de la idea 2 (porcentajes y largos) las hace este archivo con los
+ * números del documento. La clave de cada pregunta se revisó aparte, en la prueba de la unidad, con un juez escrito
+ * leyendo los documentos (no usa estas funciones).
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  // La medida del kit (Kit.trazo.ancho) comprueba aquí que cada celda y cada rótulo caben; en la app ya está cargada.
+  if (nodo) require('../../../nucleo/kit/trazo.js');
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  if (nodo) module.exports = def;
+  else root.Teoria.unidad(def);
+})(typeof self !== 'undefined' ? self : this, function (Kit) {
+  'use strict';
+  // ---------- Ayudantes de color y de examen (los de Inferencias) ----------
+  const pinto = v => t => (String(t).length > 14 ? { v, t, largo: true } : { v, t });
+  const cubre = pinto('c-i'), prop = pinto('c-o'), justo = pinto('c-f');
+  // La letra de una alternativa, en negrita: la descartada en naranja y la correcta en violeta. El U+2060 (invisible)
+  // evita que la letra sola salga en cursiva, como una variable (nucleo/ecuacion.js, LETRA).
+  const mala = L => ({ v: 'c-o', t: `${L}⁠` }), buena = L => ({ v: 'c-f', t: `${L}⁠` });
+  const sinMision = j => Object.fromEntries(Object.entries(j).filter(([k]) => k !== 'mision'));
+  const LETRAS = 'ABCDE';
+  const falla = m => { throw new Error(`textos-discontinuos: ${m}`); };
+  const may = s => s.replace(/^./, c => c.toUpperCase());
+  const min1 = s => s.replace(/^./, c => c.toLowerCase());
+  const palabras = s => Kit.palabras(s);
+  const ancho = (t, tam, peso) => Kit.trazo.ancho(String(t), tam, peso);
+  const fig = (datos, estado) => ({ pieza: 'rv-soporte', datos, estado: estado || {} });
+  const marcar = (ids, c, extra) => Object.assign({ marcas: Object.fromEntries(ids.map(i => [i, c])), fondo: true }, extra || {});
+  const f = (n, d = 0) => Kit.formatear(n, d);
+
+  // ---------- Los documentos: un papel en su soporte, con oraciones, una tabla o un gráfico de barras ----------
+  // D(nombre, [soporte, lugar, de, para], { o: [oraciones], tabla: { t, cols, filas, nota }, barras: { t, u, items, max,
+  // min, nota } }). Con `min` (aunque sea 0) el gráfico dibuja su eje; sin `min`, las barras salen de cero y sin eje.
+  // Ancho útil del papel de cada soporte (rv-soporte, PAPEL menos sus márgenes): una celda o un rótulo que no cabe ahí
+  // ni en la hoja del simulacro es un error de este archivo, no de la pantalla.
+  const UTIL = { mural: 268, puerta: 236, cartel: 272, folleto: 266, cuaderno: 276, mensaje: 234, simulacro: 280 };
+  function D(nombre, meta, c) {
+    const [soporte, lugar, de, para] = meta;
+    const doc = { nombre, soporte, lugar, de, para, o: c.o || [], tabla: c.tabla || null, barras: c.barras || null };
+    if (!UTIL[soporte]) falla(`«${nombre}»: soporte ${soporte}`);
+    const tw = Math.min(UTIL[soporte], UTIL.simulacro);
+    if (doc.tabla) {
+      const cw = tw / doc.tabla.cols.length;
+      doc.tabla.cols.forEach(t => { if (ancho(t, 14, 700) > cw - 8) falla(`«${nombre}»: el encabezado «${t}» no cabe (${Math.round(ancho(t, 14, 700))} de ${Math.round(cw - 8)})`); });
+      for (const fila of doc.tabla.filas) {
+        if (fila.length !== doc.tabla.cols.length) falla(`«${nombre}»: una fila con ${fila.length} celdas`);
+        fila.forEach(t => { if (ancho(t, 15) > cw - 8) falla(`«${nombre}»: la celda «${t}» no cabe (${Math.round(ancho(t, 15))} de ${Math.round(cw - 8)})`); });
+      }
+    }
+    if (doc.barras) {
+      const b = doc.barras;
+      if (!(b.max > 0)) falla(`«${nombre}»: el gráfico sin max`);
+      for (const [t, v] of b.items) {
+        if (ancho(t, 14) > 66) falla(`«${nombre}»: el rótulo «${t}» no cabe junto a su barra (${Math.round(ancho(t, 14))} de 66)`);
+        if (ancho(`${v}${b.u || ''}`, 15, 700) > 44) falla(`«${nombre}»: el valor «${v}${b.u || ''}» no cabe al final de su barra`);
+        if (v > b.max || v < (b.min || 0)) falla(`«${nombre}»: ${v} fuera del eje`);
+      }
+    }
+    return doc;
+  }
+  // Todo lo que el documento escribe (para saber qué palabras trae).
+  const todoDoc = d => [d.nombre, ...d.o, ...(d.tabla ? [d.tabla.t || '', ...d.tabla.cols, ...d.tabla.filas.flat(), d.tabla.nota || ''] : []),
+    ...(d.barras ? [d.barras.t || '', ...d.barras.items.map(i => `${i[0]} ${i[1]}${d.barras.u || ''}`), d.barras.nota || ''] : [])].join(' ');
+  // La hoja de rv-soporte. Ids: oraciones `${pre}1…`, filas `${pre}f1…`, barras `${pre}b1…`.
+  function hojaDe(doc, pre, extra) {
+    const h = Object.assign({ id: `${pre}k`, oraciones: doc.o.map((t, k) => ({ id: `${pre}${k + 1}`, t })) }, extra || {});
+    if (doc.tabla) h.tabla = Object.assign({ cols: doc.tabla.cols, filas: doc.tabla.filas.map((celdas, k) => ({ id: `${pre}f${k + 1}`, celdas })) },
+      doc.tabla.t ? { titulo: doc.tabla.t } : {}, doc.tabla.nota ? { nota: doc.tabla.nota } : {});
+    if (doc.barras) h.barras = Object.assign({ max: doc.barras.max, unidad: doc.barras.u || '', items: doc.barras.items.map(([t, v], k) => ({ id: `${pre}b${k + 1}`, t, v })) },
+      doc.barras.t ? { titulo: doc.barras.t } : {}, doc.barras.nota ? { nota: doc.barras.nota } : {}, Number.isFinite(doc.barras.min) ? { eje: { min: doc.barras.min } } : {});
+    return h;
+  }
+  // El documento en su soporte. Un chat no lleva título ni «Para»: el nombre del chat ya dice con quién se habla.
+  function figDoc(doc, pre = 's', frase) {
+    const chat = doc.soporte === 'mensaje';
+    const h = hojaDe(doc, pre, Object.assign({}, chat ? {} : { titulo: doc.nombre }, doc.de ? { de: doc.de } : {}, doc.para && !chat ? { para: doc.para } : {}));
+    return Object.assign({ soporte: doc.soporte, lugar: doc.lugar, hojas: [h] }, frase ? { frase } : {});
+  }
+  // La hoja del simulacro: el documento (su lugar y su firma arriba) y las alternativas al pie.
+  function simDoc(numero, doc, alts, pregunta) {
+    const h = hojaDe(doc, 'h', Object.assign({ titulo: `${doc.lugar} · ${doc.nombre}` }, doc.de ? { de: doc.de } : {}, doc.para ? { para: doc.para } : {}));
+    return { soporte: 'simulacro', numero, hojas: [h], pregunta: alts ? pregunta : null, alternativas: (alts || []).map((t, k) => ({ id: LETRAS[k], t })) };
+  }
+
+  // ---------- Las trampas: trece familias de error, cada una con su código ----------
+  // abre: lo que pensó bien quien la elige (el `siFuera` empieza por ahí; vale para toda pregunta de la familia).
+  // trampa: por qué tienta (la «La trampa» de un ejemplo de nivel 2, después de la letra).
+  const FAM = {
+    vec: { cod: 'RV45', abre: 'Bien que fuiste a buscar el dato al documento', trampa: 'trae un dato que sí está en el documento; pero es el de la fila o la barra de al lado.' },
+    col: { cod: 'RV45', abre: 'Bien que hallaste la fila del dato', trampa: 'sale de la fila que se pide; pero lee la columna de al lado.' },
+    nota: { cod: 'RVR1', abre: 'Es cierto que ese dato está escrito', trampa: 'copia el dato tal como está escrito; pero deja fuera la nota o la condición que lo cambia.' },
+    abs: { cod: 'RV11', abre: 'Bien que buscaste apoyo en el documento', trampa: 'se apoya en algo del documento; pero lo estira a todos, a siempre o a ninguno.' },
+    nada: { cod: 'RV34', abre: 'Bien que no quisiste inventar un dato', trampa: 'parece prudente; pero el documento sí trae lo que se pide.' },
+    base: { cod: 'RV46', abre: 'Es cierto que ese número está en el documento', trampa: 'usa un número que sí está; pero confunde una cantidad con una parte de su grupo.' },
+    asp: { cod: 'RV68', abre: 'Es cierto que así se ve el gráfico', trampa: 'describe lo que se ve a simple vista; pero el largo de una barra no siempre es su dato.' },
+    tit: { cod: 'RV48', abre: 'Es cierto que eso está en el documento', trampa: 'es verdad en el documento; pero lo dice otra parte, no la que se pregunta.' },
+    cau: { cod: 'RV47', abre: 'Es cierto que las dos cosas aparecen juntas', trampa: 'junta dos hechos que sí están; pero pone entre ellos una causa que nadie midió.' },
+    ext: { cod: 'RV7', abre: 'Es cierto que podría ser', trampa: 'suena lógica; pero el documento no la muestra.' },
+    con: { cod: 'RV9', abre: 'Es cierto que habla de lo mismo que el documento', trampa: 'nombra lo mismo que el documento; pero choca con uno de sus datos.' },
+    mun: { cod: 'RV8', abre: 'Es cierto que eso suele pasar', trampa: 'suena a algo que uno sabe de la vida; pero el documento no lo dice.' },
+    inv: { cod: 'RVR3', abre: 'Bien que comparaste los datos que se piden', trampa: 'compara los datos correctos; pero los lee al revés.' },
+  };
+  // Palabras que fijan el alcance: una trampa que generaliza trae una que el documento no tiene.
+  const ABS = ['todo', 'toda', 'todos', 'todas', 'siempre', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'nadie', 'cualquier', 'cualquiera', 'único', 'única', 'únicamente'];
+  const palabrasDe = s => new Set(String(s).toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean));
+  const absNuevas = (frase, doc) => { const p = palabrasDe(frase), t = palabrasDe(todoDoc(doc)); return ABS.filter(w => p.has(w) && !t.has(w)); };
+
+  // Q(doc, preg, bien, porque, malas): una pregunta. preg: la pregunta propia (null: la de su idea). malas = [[familia,
+  // texto, por]]: `por` dice, contra el documento, por qué esa lectura falla (empieza en minúscula y termina en punto).
+  function Q(doc, preg, bien, porque, malas) {
+    const dd = `«${doc.nombre}»`;
+    const todas = [bien, ...malas.map(m => m[1])];
+    todas.forEach(t => { if (palabras(t) > 14) falla(`${dd}: «${t}» pasa de 14 palabras`); });
+    if (new Set(todas).size !== todas.length) falla(`${dd}: dos lecturas iguales`);
+    if (preg && (palabras(preg) > 36 || !/\?$/.test(preg))) falla(`${dd}: la pregunta «${preg}»`);
+    const fams = malas.map(m => m[0]);
+    if (new Set(fams).size !== fams.length) falla(`${dd}: dos trampas de la misma familia`);
+    const inicio = /^([a-z«áéíóúñ\d−]|S\/ |Biomédicas |Norte |Sur |Juliaca |Puno |Ayaviri |Lampa |Juli |Taquile |Capachica |Azángaro |Chucuito |Ácora |Sillustani |Sociales |Letras |Ciencias |Matemática )/;
+    for (const [fam, t, por] of malas) {
+      if (!FAM[fam]) falla(`${dd}: familia ${fam}`);
+      if (!inicio.test(por) || !/\.$/.test(por)) falla(`${dd}: el porqué de «${t}» empieza en minúscula y termina en punto`);
+      if (palabras(`${FAM[fam].abre}, pero ${por}`) > 40) falla(`${dd}: el porqué de «${t}» pasa de 40 palabras con su comienzo`);
+      if (fam === 'abs' && !absNuevas(t, doc).length) falla(`${dd}: «${t}» (abs) sin una palabra absoluta que el documento no tenga`);
+    }
+    if (!inicio.test(porque) || !/\.$/.test(porque)) falla(`${dd}: el porqué de la buena`);
+    if (palabras(porque) > 38) falla(`${dd}: el porqué de la buena pasa de 38 palabras`);
+    return { tx: doc, preg, bien, porque, malas: malas.map(([fam, t, por]) => ({ f: fam, t, por, cod: FAM[fam].cod })) };
+  }
+  const siFueraDe = m => `${FAM[m.f].abre}, pero ${m.por}`;
+  // Las opciones de Predice y de «Ahora tú»: la buena y las n primeras trampas.
+  const opcionesDe = (q, n) => [{ id: 'c', texto: q.bien, correcta: true },
+    ...q.malas.slice(0, n).map(m => ({ id: `e-${m.f}`, texto: m.t, error: m.cod, siFuera: siFueraDe(m) }))];
+  // Las alternativas A–E (o A–C) de una hoja, con la buena en la letra L y las trampas en su orden.
+  function alternativas(q, n, L) {
+    const k = LETRAS.indexOf(L), ms = q.malas.slice(0, n - 1);
+    if (ms.length !== n - 1) falla(`«${q.tx.nombre}»: faltan trampas para ${n} alternativas`);
+    if (k < 0 || k >= n) falla(`«${q.tx.nombre}»: letra ${L}`);
+    const out = ms.map(m => ({ t: m.t, m }));
+    out.splice(k, 0, { t: q.bien, bien: true });
+    return out.map((a, j) => Object.assign(a, { L: LETRAS[j] }));
+  }
+  // Los descartes de las incorrectas, por su letra, en una o dos líneas.
+  function descartes(alts) {
+    const ms = alts.filter(a => !a.bien).map(a => [mala(a.L), `: ${a.m.por}`]);
+    const junta = xs => xs.flatMap((x, i) => (i ? [' ', ...x] : x));
+    return ms.length > 2 ? [junta(ms.slice(0, 2)), junta(ms.slice(2))] : [junta(ms)];
+  }
+
+  // ---------- Los ejemplos y las hojas, iguales en las cuatro ideas ----------
+  // I = { id, preg: la pregunta del examen, juzga: la de nivel 1, etq: la tarjeta de nivel 1, si: lo que dice la
+  // respuesta de la buena, datos: las líneas de Datos }.
+  const pregDe = (I, q) => q.preg || I.preg;
+  function ejemplo1(I, q, ver) {
+    const m = ver === 'c' ? null : q.malas.find(x => x.f === ver);
+    if (ver !== 'c' && !m) falla(`«${q.tx.nombre}»: no hay trampa ${ver}`);
+    const t = m ? m.t : q.bien;
+    return {
+      nivel: 1, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `«${q.tx.nombre}»: ${I.juzga}`,
+      figura: fig(figDoc(q.tx, 's', { etiqueta: I.etq, t }), {}),
+      solucion: [{ texto: m ? [justo('No'), `. ${may(m.por)}`] : [justo('Sí'), `. ${may(q.porque)}`] }],
+      respuesta: [justo(m ? 'No' : 'Sí')],
+    };
+  }
+  function ejemplo2(I, q, L) {
+    const alts = alternativas(q, 3, L), primera = alts.find(a => !a.bien);
+    return {
+      nivel: 2, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `«${q.tx.nombre}». ${pregDe(I, q)}`,
+      alternativas: alts.map(a => a.t),
+      figura: fig(figDoc(q.tx), {}),
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      respuesta: [buena(L), ': ', justo(I.si)],
+    };
+  }
+  function ejemplo3(I, q, L, num) {
+    const alts = alternativas(q, 5, L);
+    return {
+      nivel: 3, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `Pregunta ${num} del simulacro. ${pregDe(I, q)}`,
+      alternativas: alts.map(a => a.t),
+      figura: fig(simDoc(num, q.tx), {}),
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      respuesta: [buena(L), ': ', justo(I.si)],
+    };
+  }
+  // «Así se resuelve»: la hoja del simulacro, paso a paso.
+  function resuelveDe(I, R) {
+    const q = R.q, alts = alternativas(q, 5, R.L), ds = descartes(alts), sop = simDoc(R.n, q.tx, alts.map(a => a.t), pregDe(I, q));
+    const quien = `Lo publica ${q.tx.de}${q.tx.para ? `, para ${q.tx.para}` : ''}.`;
+    return {
+      enunciado: `Pregunta ${R.n} del simulacro. ${pregDe(I, q)}`, datos: I.datos, dibujo: { datos: sop, estado: {} },
+      respuesta: [buena(R.L), ': ', I.si],
+      pasos: [
+        { tipo: 'pide', texto: I.pide },
+        { tipo: 'datos', texto: `«${q.tx.nombre}»: ${min1(q.tx.lugar)}. ${quien}` },
+        { tipo: 'regla', texto: I.reglaCorta },
+        { tipo: 'aplica', texto: ds[0] },
+        { tipo: 'aplica', texto: ds[1] },
+        { tipo: 'sentido', texto: [buena(R.L), `: ${may(q.porque)}`],
+          dibujo: { datos: sop, estado: { marcas: { [R.L]: 'f' }, tachar: alts.filter(a => !a.bien).map(a => a.L), fondo: true } } },
+      ],
+    };
+  }
+  // «Ahora tú»: el documento en su soporte, la buena y tres trampas.
+  function ahoraDe(I, q, s) {
+    const ops = opcionesDe(q, 3);
+    return {
+      pregunta: `«${q.tx.nombre}». ${pregDe(I, q)}`, datos: I.datos, dibujo: { datos: figDoc(q.tx), estado: {} },
+      opciones: s % 2 ? ops.slice().reverse() : ops,
+      solucion: { texto: may(q.porque), ecuacion: [justo(I.si)] },
+    };
+  }
+  // Las piezas de una idea a partir de sus listas: 5 + 5 + 5 ejemplos, 4 hojas y 6 casos de «Ahora tú».
+  function piezas(I, L1, L2, L3, letras2, letras3, base, RES, AHO) {
+    if (L1.length !== 5 || L2.length !== 5 || L3.length !== 5 || RES.length !== 4 || AHO.length !== 6) falla(`${I.id}: listas incompletas`);
+    const ejemplos = [
+      ...L1.map(([q, ver]) => ejemplo1(I, q, ver)),
+      ...L2.map((q, k) => ejemplo2(I, q, letras2[k])),
+      ...L3.map((q, k) => ejemplo3(I, q, letras3[k], base + k + 1)),
+    ];
+    const res = RES.map(([q, L], k) => ({ q, L, n: base + 6 + k }));
+    return {
+      ejemplos,
+      resuelve: { pieza: 'rv-soporte', generar(s) { return resuelveDe(I, res[s % res.length]); } },
+      ahoraTu: { pieza: 'rv-soporte', voz: I.vozAhora, generar(s) { return ahoraDe(I, AHO[s % AHO.length], s); } },
+    };
+  }
+  // La Predice de una idea (sin Datos): la buena y tres trampas, con el documento en su soporte.
+  function prediceDe(q, pregunta, voz, revelar, coincide) {
+    return { pregunta, voz, opciones: opcionesDe(q, 3), dibujo: fig(figDoc(q.tx, 'c')), revelar: fig(figDoc(q.tx, 'c'), revelar), coincide };
+  }
+
+  // ---------- Idea 1: fila, columna y nota (rehecha, etapa 17) ----------
+  // Un dato de una tabla es el cruce de una fila y una columna; el encabezado dice qué es y en qué unidad, y la nota
+  // al pie (con *) lo cambia o lo limita.
+  const I1 = {
+    id: 'tabla', preg: '¿Qué dice la tabla?', juzga: '¿esto es lo que dice la tabla? ¿Por qué?', etq: 'Lectura',
+    si: 'es lo que dice la tabla', vozAhora: 'Otra tabla. Fila, columna y nota: en ese orden.',
+    pide: 'Piden un dato de la tabla: hay que hallar su fila y su columna, y mirar si una nota al pie lo cambia.',
+    reglaCorta: 'El dato está en el cruce de su fila y su columna. El encabezado dice qué es y en qué unidad; la nota al pie, cuándo vale.',
+    datos: ['Fila: los datos de un mismo caso, de izquierda a derecha.', 'Columna: datos del mismo tipo; su encabezado dice cuáles son y en qué unidad.', 'Nota al pie: aclaración que cambia o limita el dato marcado con *.'],
+  };
+
+  // El juego: la tabla de talleres, con una fila y una columna que se eligen.
+  const TALLERES = D('Talleres de vacaciones', ['mural', 'Mural de la casa de la cultura de Juliaca', 'la casa de la cultura', 'niños y jóvenes'], {
+    o: ['Los talleres empiezan el lunes 4 de enero.'],
+    tabla: { cols: ['Taller', 'Hora', 'Costo'], filas: [['Cerámica', '9:00', 'S/ 15'], ['Quena', '11:00', 'S/ 10'], ['Ajedrez', '15:00', 'gratis'], ['Dibujo', '17:00', 'S/ 12']] },
+  });
+  const COLS_1 = { hora: 1, costo: 2 };
+  const JUEGO_1 = {
+    consigna: 'La casa de la cultura pegó esta tabla en su mural. Elige una fila y una columna, y lee el dato donde se cruzan.',
+    mision: { texto: 'Averigua cuánto cuesta el taller que empieza a las 11:00.', logrado: val => val.f === 2 && val.c === 'costo',
+      bien: 'Entraste por «Hora», hallaste la fila de Quena y saliste por «Costo»: S/ 10.' },
+    voz: 'Primero la fila; después, la columna.',
+    leyenda: [{ s: cubre('turquesa'), t: 'la fila que elegiste' }, { s: justo('violeta'), t: 'el dato del cruce' }],
+    controles: [
+      { id: 'f', etiqueta: 'Fila', opciones: TALLERES.tabla.filas.map((x, k) => ({ valor: k + 1, texto: x[0] })), inicio: 1 },
+      { id: 'c', etiqueta: 'Columna', opciones: [{ valor: 'hora', texto: 'Hora' }, { valor: 'costo', texto: 'Costo' }], inicio: 'hora' },
+    ],
+    dibujo: val => ({ datos: figDoc(TALLERES), estado: marcar([`sf${val.f}`], 'i') }),
+    lectura: val => { const fila = TALLERES.tabla.filas[val.f - 1]; return [cubre(fila[0]), ' y ', cubre(val.c === 'hora' ? 'Hora' : 'Costo'), ' se cruzan en ', justo(fila[COLS_1[val.c]])]; },
+    minimo: 3,
+  };
+
+  // La predicción: una nota al pie que quita una fila. El juego no tenía nota.
+  const BUSES = D('Buses a Arequipa', ['cartel', 'Terminal terrestre de Juliaca', 'la empresa de buses', 'los pasajeros'], {
+    tabla: { cols: ['Salida', 'Pasaje'], filas: [['6:00*', 'S/ 25'], ['8:30', 'S/ 30'], ['13:00', 'S/ 30'], ['21:00', 'S/ 35']], nota: '* No sale los domingos.' },
+  });
+  const P1 = Q(BUSES, null, 'El de las 8:30',
+    'la fila de las 6:00 lleva un asterisco, y la nota al pie dice que ese bus no sale los domingos. La fila que sigue, sin asterisco, es la de las 8:30.', [
+      ['nota', 'El de las 6:00', 'esa fila lleva un asterisco, y la nota al pie dice que ese bus no sale los domingos.'],
+      ['abs', 'Ninguno: los domingos no hay buses', 'la nota solo toca a la fila marcada con asterisco; las otras tres salidas no lo llevan.'],
+      ['vec', 'El de las 13:00', 'antes de esa fila hay otra sin asterisco, la de las 8:30, que sale más temprano.'],
+    ]);
+
+  // «Así se resuelve» y «Ahora tú» (idea 1): tablas distintas de los ejemplos, del juego y de la predicción.
+  const RES_1 = [
+    [Q(D('Sala de cómputo', ['mural', 'Mural del colegio', 'la subdirección', 'los alumnos de 5.º'], {
+      tabla: { cols: ['Día', 'Sección', 'Hora'], filas: [['Lunes', '5.º A', '8:00'], ['Martes', '5.º B', '8:00'], ['Jueves*', '5.º A', '11:00']], nota: '* Ese día se entra con audífonos propios.' },
+    }), '¿Qué necesita 5.º A para su segundo turno de la semana?', 'Llevar audífonos propios',
+    'el segundo turno de 5.º A es el del jueves; esa fila lleva un asterisco, y la nota pide audífonos propios.', [
+      ['vec', 'Llegar a las 8:00', 'las 8:00 son la hora de su primer turno, el del lunes; el segundo es el jueves a las 11:00.'],
+      ['abs', 'Audífonos, en todos sus turnos', 'el asterisco está solo en la fila del jueves; el lunes no lo lleva.'],
+      ['nada', 'La tabla no dice qué necesita', 'lo dice la nota al pie, que el asterisco une a la fila del jueves.'],
+      ['ext', 'Pedir permiso al profesor de cómputo', 'la tabla y su nota no hablan de permisos.'],
+    ]), 'C'],
+    [Q(D('Botes del muelle', ['cartel', 'Muelle de Puno', 'la asociación de boteros', 'los visitantes'], {
+      tabla: { cols: ['Bote', '30 min', '1 hora'], filas: [['Pedal', 'S/ 10', 'S/ 15'], ['Remo', 'S/ 7', 'S/ 11'], ['Totora*', 'S/ 12', 'S/ 20']], nota: '* Incluye guía.' },
+    }), '¿Cuánto cuesta una hora en el bote que incluye guía?', 'S/ 20',
+    'la nota dice que el bote con guía es el de totora, y en esa fila la columna «1 hora» dice S/ 20.', [
+      ['col', 'S/ 12', 'ese es el precio de la columna «30 min» en la fila del bote de totora.'],
+      ['vec', 'S/ 15', 'ese es el precio de una hora en el bote de pedal, que no lleva asterisco.'],
+      ['nada', 'La tabla no dice cuál lleva guía', 'lo dice la nota al pie: el asterisco está en la fila «Totora».'],
+      ['ext', 'S/ 20, más el pago al guía', 'la nota dice que el precio ya incluye al guía.'],
+    ]), 'A'],
+    [Q(D('Feria de comidas', ['cartel', 'Plaza de Lampa', 'la municipalidad', 'los visitantes'], {
+      tabla: { cols: ['Plato', 'Precio'], filas: [['Trucha frita', 'S/ 14'], ['Chairo', 'S/ 9'], ['Queso frito*', 'S/ 7']], nota: '* Solo hasta el mediodía.' },
+    }), 'Son las 3 de la tarde y tienes S/ 10. ¿Qué plato puedes comprar?', 'El chairo',
+    'cuesta S/ 9 y su fila no lleva asterisco: se vende toda la tarde y alcanza con S/ 10.', [
+      ['nota', 'El queso frito', 'el precio alcanza, pero la fila lleva un asterisco: se vende solo hasta el mediodía.'],
+      ['con', 'La trucha frita', 'su fila dice S/ 14, y solo hay S/ 10.'],
+      ['abs', 'Cualquiera de los tres platos', 'la trucha pasa de S/ 10 y el queso frito ya no se vende a las 3.'],
+      ['nada', 'La tabla no permite saberlo', 'da el precio de cada plato y la nota dice hasta qué hora se vende uno.'],
+    ]), 'E'],
+    [Q(D('Rutas de combi', ['cartel', 'Paradero del mercado de Juliaca', 'la empresa de combis', 'los pasajeros'], {
+      tabla: { cols: ['Ruta', 'Sale de', 'Pasa cada'], filas: [['12', 'Terminal', '10 min'], ['18', 'Mercado', '15 min'], ['31*', 'Óvalo', '20 min']], nota: '* Los domingos pasa cada 40 min.' },
+    }), 'Es domingo. ¿Cada cuánto pasa la ruta que sale del óvalo?', 'Cada 40 minutos',
+    'la ruta que sale del óvalo es la 31; lleva un asterisco, y la nota dice que los domingos pasa cada 40 minutos.', [
+      ['nota', 'Cada 20 minutos', 'eso dice la celda, pero el asterisco manda a la nota: los domingos cambia.'],
+      ['vec', 'Cada 15 minutos', 'esa es la ruta 18, la que sale del mercado.'],
+      ['abs', 'Los domingos nunca pasa', 'la nota no dice que no pase: dice que pasa cada 40 minutos.'],
+      ['nada', 'La tabla no habla de los domingos', 'la nota al pie sí habla de ellos.'],
+    ]), 'B'],
+  ];
+  const AHORA_1 = [
+    Q(D('Cine del barrio', ['cartel', 'Puerta del salón comunal', 'el comité del barrio', 'los vecinos'], {
+      tabla: { cols: ['Película', 'Hora', 'Sala'], filas: [['El cóndor', '16:00', '1'], ['La laguna', '18:30', '2'], ['Sikuri*', '20:00', '1']], nota: '* Solo viernes y sábado.' },
+    }), 'Es miércoles. ¿Cuál es la última función del día?', 'La de las 18:30',
+    'la función de las 20:00 lleva un asterisco: solo va viernes y sábado. Un miércoles, la última es la de las 18:30.', [
+      ['nota', 'La de las 20:00', 'esa fila lleva un asterisco, y la nota dice que solo va viernes y sábado.'],
+      ['vec', 'La de las 16:00', 'después de esa función hay otra sin asterisco, la de las 18:30.'],
+      ['abs', 'Ninguna: los miércoles no hay cine', 'la nota solo limita la fila con asterisco; las otras dos van todos los días.'],
+    ]),
+    Q(D('Granja escolar', ['mural', 'Mural del colegio agropecuario', 'los alumnos de 4.º', 'las familias'], {
+      tabla: { cols: ['Semana', 'Huevos', 'Leche (L)'], filas: [['1', '84', '35'], ['2', '91', '32'], ['3', '77', '38']] },
+    }), '¿Cuántos litros de leche dio la granja en la semana 2?', '32 litros',
+    'en la fila de la semana 2, la columna «Leche (L)» dice 32; la L del encabezado quiere decir litros.', [
+      ['col', '91 litros', '91 está en la columna «Huevos» de esa fila: son huevos, no litros.'],
+      ['vec', '35 litros', '35 es la leche de la semana 1, la fila de arriba.'],
+      ['nada', 'La tabla no dice la unidad', 'la dice el encabezado: «Leche (L)», en litros.'],
+    ]),
+    Q(D('Trámites', ['mural', 'Entrada de la municipalidad de Ayaviri', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Trámite', 'Ventanilla', 'Costo'], filas: [['Partida', '2', 'S/ 12'], ['Licencia', '4', 'S/ 35'], ['Reclamo', '1', 'gratis']] },
+    }), '¿En qué ventanilla se pide una licencia?', 'En la 4',
+    'en la fila «Licencia», la columna «Ventanilla» dice 4.', [
+      ['vec', 'En la 2', 'la 2 es la ventanilla de la fila «Partida», la de arriba.'],
+      ['col', 'En la 35', '35 está en la columna «Costo»: son los soles que cuesta la licencia.'],
+      ['ext', 'En cualquiera, pagando S/ 35', 'la tabla le da a cada trámite una ventanilla: a la licencia, la 4.'],
+    ]),
+    Q(D('Taller de danza', ['mural', 'Mural de la casa de la cultura de Juli', 'la profesora de danza', 'las familias'], {
+      tabla: { cols: ['Pago', 'Monto'], filas: [['Matrícula', 'S/ 20'], ['Mensualidad*', 'S/ 30'], ['Vestuario', 'S/ 45']], nota: '* Los hermanos pagan la mitad cada uno.' },
+    }), 'Dos hermanas llevan el taller. ¿Cuánto paga cada una de mensualidad?', 'S/ 15',
+    'la mensualidad lleva un asterisco, y la nota dice que los hermanos pagan la mitad: la mitad de S/ 30.', [
+      ['nota', 'S/ 30', 'ese es el monto de la celda, pero el asterisco manda a la nota: los hermanos pagan la mitad.'],
+      ['vec', 'S/ 20', 'ese es el monto de la matrícula, la fila de arriba.'],
+      ['abs', 'Nada: los hermanos nunca pagan', 'la nota dice que pagan la mitad, no que no paguen.'],
+    ]),
+    Q(D('Temperatura de la semana', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      o: ['Medimos la temperatura del aire en grados Celsius (°C).'],
+      tabla: { cols: ['Día', 'Mínima', 'Máxima'], filas: [['Lunes', '−2 °C', '17 °C'], ['Martes', '−4 °C', '16 °C'], ['Miércoles', '0 °C', '18 °C']] },
+    }), '¿Qué día tuvo la temperatura mínima más baja?', 'El martes',
+    'en la columna «Mínima», el martes marca −4 °C, que está más abajo del cero que −2 °C.', [
+      ['inv', 'El miércoles', '0 °C es la mínima más alta de las tres: −4 °C es más frío que 0 °C.'],
+      ['col', 'El martes, con 16 °C', '16 °C está en la columna «Máxima»; la mínima del martes es −4 °C.'],
+      ['vec', 'El lunes', 'la mínima del lunes es −2 °C, y la del martes baja más: −4 °C.'],
+    ]),
+    Q(D('Campaña de reciclaje', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
+      tabla: { cols: ['Aula', 'Botellas', 'Papel (kg)'], filas: [['5.º A', '120', '14'], ['5.º B', '95', '21'], ['5.º C', '140', '9']] },
+    }), '¿Qué aula juntó más papel?', '5.º B',
+    'en la columna «Papel (kg)», el número más alto es 21, y está en la fila de 5.º B.', [
+      ['col', '5.º C', '5.º C tiene el número más alto, 140, pero en la columna «Botellas»; en papel juntó 9 kg.'],
+      ['vec', '5.º A', '5.º A juntó 14 kg de papel, menos que los 21 kg de 5.º B.'],
+      ['nada', 'No se puede saber: son unidades distintas', 'para el papel basta su columna, y toda está en kilos.'],
+    ]),
+  ];
+
+  // Ejemplos de la idea 1: nivel 1, juzgar una lectura; nivel 2, tres alternativas; nivel 3, la hoja del simulacro.
+  const L1_1 = [
+    [Q(D('Menú de la semana', ['mural', 'Comedor del colegio', 'el comité del comedor', 'los alumnos'], {
+      tabla: { cols: ['Día', 'Segundo', 'Refresco'], filas: [['Lunes', 'Saltado', 'Chicha'], ['Martes', 'Trucha', 'Cebada'], ['Miércoles', 'Tallarín', 'Maracuyá']] },
+    }), null, 'El martes sirven trucha.', 'en la fila «Martes», la columna «Segundo» dice trucha.', [
+      ['vec', 'El martes sirven saltado.', 'saltado está en la fila del lunes, la de arriba; la fila «Martes» dice trucha.'],
+    ]), 'c'],
+    [Q(D('Horario de la biblioteca', ['mural', 'Entrada de la biblioteca municipal', 'la biblioteca', 'los lectores'], {
+      tabla: { cols: ['Día', 'Abre', 'Cierra'], filas: [['Lun a vie', '8:00', '18:00'], ['Sábado', '9:00', '13:00'], ['Domingo', 'cerrado', '—']] },
+    }), null, 'El sábado la biblioteca cierra a las 13:00.', 'en la fila «Sábado», la columna «Cierra» dice 13:00.', [
+      ['vec', 'El sábado la biblioteca cierra a las 18:00.', 'las 18:00 son el cierre de lunes a viernes; la fila «Sábado» dice 13:00.'],
+    ]), 'vec'],
+    [Q(D('Lanchas a Taquile', ['cartel', 'Muelle de Puno', 'la asociación de lancheros', 'los pasajeros'], {
+      tabla: { cols: ['Sale', 'Vuelve', 'Pasaje'], filas: [['7:30', '14:00', 'S/ 25'], ['8:15', '15:30', 'S/ 25'], ['9:00', '16:00', 'S/ 30']] },
+    }), null, 'La lancha que sale a las 8:15 vuelve a las 15:30.', 'en la fila de las 8:15, la columna «Vuelve» dice 15:30.', [
+      ['vec', 'La lancha que sale a las 8:15 vuelve a las 14:00.', 'las 14:00 son la vuelta de la lancha de las 7:30, la fila de arriba.'],
+    ]), 'c'],
+    [Q(D('Tienda escolar', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
+      tabla: { cols: ['Producto', 'Precio'], filas: [['Cuaderno', 'S/ 4,50'], ['Lapiceros*', 'S/ 10'], ['Regla', 'S/ 2']], nota: '* Precio por docena.' },
+    }), null, 'Una docena de lapiceros cuesta S/ 10.', 'la celda dice S/ 10, y la nota del asterisco aclara que ese precio es por docena.', [
+      ['nota', 'Un lapicero cuesta S/ 10.', 'el producto lleva un asterisco, y la nota dice que S/ 10 es el precio de una docena.'],
+    ]), 'nota'],
+    [Q(D('Campeonato de fulbito', ['mural', 'Mural del patio', 'el profesor de Educación Física', 'los alumnos'], {
+      tabla: { cols: ['Equipo', 'Partidos', 'Puntos'], filas: [['5.º A', '4', '7'], ['5.º B', '4', '9'], ['5.º C', '3', '4']] },
+    }), null, '5.º B tiene 9 puntos.', 'en la fila de 5.º B, la columna «Puntos» dice 9.', [
+      ['col', '5.º B tiene 4 puntos.', '4 está en la columna «Partidos» de esa fila; la columna «Puntos» dice 9.'],
+    ]), 'col'],
+  ];
+  const L2_1 = [
+    Q(D('Vacunación de mascotas', ['mural', 'Mural de la municipalidad de Puno', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Barrio', 'Día', 'Hora'], filas: [['Bellavista', 'sábado 5', '9:00'], ['Laykakota', 'sábado 5', '14:00'], ['Huáscar', 'domingo 6', '9:00']] },
+    }), '¿Cuándo vacunan a las mascotas en el barrio Huáscar?', 'El domingo 6, a las 9:00',
+    'en la fila «Huáscar», la columna «Día» dice domingo 6 y la columna «Hora», 9:00.', [
+      ['vec', 'El sábado 5, a las 9:00', 'ese día y esa hora son de la fila «Bellavista», la primera.'],
+      ['ext', 'El domingo 6, hasta la noche', 'la tabla da la hora en que empieza, las 9:00, y no dice hasta cuándo.'],
+    ]),
+    Q(D('Colectivos desde Juliaca', ['cartel', 'Paradero de colectivos', 'la asociación de transportistas', 'los pasajeros'], {
+      tabla: { cols: ['Destino', 'Pasaje', 'Demora'], filas: [['Lampa', 'S/ 4', '40 min'], ['Ayaviri', 'S/ 9', '1 h 30'], ['Azángaro', 'S/ 7', '1 h 10']] },
+    }), '¿Cuánto demora el colectivo a Azángaro?', 'Una hora y diez minutos',
+    'en la fila «Azángaro», la columna «Demora» dice 1 h 10.', [
+      ['vec', 'Una hora y media', 'esa demora es la de la fila «Ayaviri», la de arriba.'],
+      ['nada', 'El cartel solo da los pasajes', 'también trae la columna «Demora», con el tiempo de cada viaje.'],
+    ]),
+    Q(D('Entradas al museo', ['cartel', 'Museo municipal de Puno', 'el museo', 'los visitantes'], {
+      tabla: { cols: ['Visitante', 'Entrada'], filas: [['Niño*', 'gratis'], ['Menor de 18', 'S/ 4'], ['Adulto', 'S/ 8']], nota: '* Hasta los 6 años.' },
+    }), 'Una niña de 9 años va al museo con su papá. ¿Cuánto paga ella?', 'S/ 4',
+    'la fila «Niño» lleva un asterisco: vale hasta los 6 años. Con 9 años, le toca la fila «Menor de 18».', [
+      ['nota', 'Nada: entra gratis', 'la entrada gratis lleva un asterisco, y la nota la limita a los 6 años; ella tiene 9.'],
+      ['vec', 'S/ 8', 'S/ 8 es la fila «Adulto»: eso paga su papá, no ella.'],
+    ]),
+    Q(D('Cosecha de papa', ['mural', 'Local de la cooperativa de Capachica', 'la cooperativa', 'los socios'], {
+      tabla: { cols: ['Parcela', 'Sacos', 'Peso (kg)'], filas: [['Norte', '12', '600'], ['Sur', '9', '450'], ['Lago', '15', '750']] },
+    }), '¿Cuántos kilos de papa dio la parcela Norte?', '600 kg',
+    'en la fila «Norte», la columna «Peso (kg)» dice 600; el encabezado da la unidad, kilos.', [
+      ['col', '12 kg', '12 está en la columna «Sacos» de esa fila: son sacos, no kilos.'],
+      ['ext', '12 600 kg', 'junta dos celdas de la fila como si fueran un solo número: 12 son los sacos y 600, los kilos.'],
+    ]),
+    Q(D('Préstamo de libros', ['mural', 'Biblioteca del barrio', 'la biblioteca', 'los vecinos'], {
+      tabla: { cols: ['Libro', 'Plazo'], filas: [['Cuento', '7 días'], ['Novela', '14 días'], ['Revista*', '3 días']], nota: '* Solo para socios con carné.' },
+    }), 'Una vecina sin carné quiere llevarse una revista. ¿Qué le dice la tabla?', 'Que no puede llevársela sin carné',
+    'la fila «Revista» lleva un asterisco, y la nota dice que ese préstamo es solo para socios con carné.', [
+      ['nota', 'Que se la prestan por 3 días', 'ese plazo está en la celda, pero el asterisco manda a la nota: es solo para socios con carné.'],
+      ['vec', 'Que se la prestan por 7 días', 'ese es el plazo de la fila «Cuento», y además la revista pide carné.'],
+    ]),
+  ];
+  const L3_1 = [
+    Q(D('Simulacros de marzo', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
+      tabla: { cols: ['Fecha', 'Área', 'Hora'], filas: [['Sáb 7', 'Ingeniería', '8:00'], ['Sáb 14', 'Biomédicas', '8:00'], ['Dom 15', 'Sociales', '9:00']] },
+    }), '¿Qué simulacro se rinde en domingo y a qué hora?', 'El de Sociales, a las 9:00',
+    'la única fila con «Dom» en la columna «Fecha» es la del 15; su área es Sociales y su hora, 9:00.', [
+      ['vec', 'El de Biomédicas, a las 8:00', 'Biomédicas está en la fila del sábado 14, la de arriba.'],
+      ['con', 'El de Sociales, a las 8:00', 'la fila de Sociales dice 9:00; las 8:00 son de las otras dos filas.'],
+      ['abs', 'Ninguno: todos son en sábado', 'la tercera fila dice «Dom 15».'],
+      ['nada', 'La tabla no dice los días', 'la columna «Fecha» trae el día de cada simulacro: sábado o domingo.'],
+    ]),
+    Q(D('Recojo de basura', ['mural', 'Mural de la municipalidad de Azángaro', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Zona', 'Días'], filas: [['Centro', 'lun, mié, vie'], ['Norte', 'mar y jue'], ['Sur*', 'mar y sáb']], nota: '* En feriados no hay recojo en la zona Sur.' },
+    }), 'Este martes es feriado. ¿En qué zonas pasa el camión?', 'En la zona Norte',
+    'el martes pasan Norte y Sur, pero Sur lleva un asterisco: en feriados no hay recojo ahí. Queda Norte.', [
+      ['nota', 'En las zonas Norte y Sur', 'esas son las dos filas con martes, pero la nota quita a la zona Sur en los feriados.'],
+      ['vec', 'En la zona Centro', 'la fila «Centro» dice lunes, miércoles y viernes: el martes no pasa.'],
+      ['abs', 'En ninguna: es feriado', 'la nota solo habla de la zona Sur; la fila «Norte» no lleva asterisco.'],
+      ['nada', 'La tabla no habla de feriados', 'la nota al pie sí habla de ellos.'],
+    ]),
+    Q(D('Lluvia del verano', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      o: ['La lluvia se mide en milímetros (mm).'],
+      tabla: { cols: ['Mes', 'Lluvia', 'Días'], filas: [['Enero', '130 mm', '18'], ['Febrero', '120 mm', '16'], ['Marzo', '95 mm', '14']], nota: 'Días: días del mes en que llovió.' },
+    }), '¿Cuántos días llovió en el mes en que cayó más lluvia?', '18 días',
+    'en la columna «Lluvia», el número más alto es 130 mm, en enero; en esa fila, la columna «Días» dice 18.', [
+      ['col', '130 días', '130 está en la columna «Lluvia»: son milímetros, no días.'],
+      ['vec', '16 días', '16 son los días de febrero, donde cayó menos lluvia que en enero.'],
+      ['abs', 'Todos los días de enero', 'la columna «Días» dice 18 para enero, no el mes entero.'],
+      ['nada', 'La tabla no cuenta los días', 'la columna «Días» los cuenta, y la nota dice qué son.'],
+    ]),
+    Q(D('Taller de inglés', ['mural', 'Mural del centro de idiomas', 'el centro de idiomas', 'los alumnos'], {
+      tabla: { cols: ['Nivel', 'Hora', 'Vacantes'], filas: [['Básico', '8:00', '0'], ['Intermedio', '10:00', '6'], ['Avanzado*', '10:00', '4']], nota: '* Pide haber aprobado el nivel intermedio.' },
+    }), 'Una alumna que nunca llevó el taller quiere estudiar a las 10:00. ¿Dónde puede matricularse?', 'En Intermedio',
+    'a las 10:00 hay dos niveles; el avanzado lleva un asterisco y pide haber aprobado el intermedio. Queda Intermedio, con 6 vacantes.', [
+      ['nota', 'En Avanzado', 'es a las 10:00 y tiene vacantes, pero la nota pide haber aprobado el intermedio.'],
+      ['vec', 'En Básico', 'la fila «Básico» dice 8:00 y 0 vacantes.'],
+      ['abs', 'En cualquiera de los tres niveles', 'el básico no tiene vacantes y el avanzado pide un nivel aprobado.'],
+      ['nada', 'En ningún nivel: no quedan vacantes', 'la fila «Intermedio» dice 6 vacantes.'],
+    ]),
+    Q(D('Recibo del agua', ['folleto', 'Recibo de la junta de agua', 'la junta de agua', 'cada familia'], {
+      o: ['El consumo se mide en metros cúbicos (m³).'],
+      tabla: { cols: ['Mes', 'Consumo', 'Pago'], filas: [['Abril', '12 m³', 'S/ 18'], ['Mayo', '15 m³', 'S/ 22,50'], ['Junio', '9 m³', 'S/ 13,50']] },
+    }), '¿Cuánto se pagó en el mes de menor consumo?', 'S/ 13,50',
+    'en la columna «Consumo», el número más bajo es 9 m³, en junio; en esa fila, la columna «Pago» dice S/ 13,50.', [
+      ['col', 'S/ 9', '9 está en la columna «Consumo»: son metros cúbicos, no soles.'],
+      ['inv', 'S/ 22,50', 'ese es el pago de mayo, el mes de mayor consumo; se pide el de menor.'],
+      ['vec', 'S/ 18', 'ese es el pago de abril, con 12 m³; junio consumió menos.'],
+      ['nada', 'El recibo no dice cuánto se pagó', 'la columna «Pago» lo dice, mes por mes.'],
+    ]),
+  ];
+
+  // «En el mundo» de la idea 1. Verificado (10 dic, búsqueda web sobre inei.gob.pe: nota de prensa 155-2018 y Perfil
+  // Sociodemográfico del Perú, Lib1539): el censo del 22 de octubre de 2017 censó a 29 381 884 personas; la población
+  // total, 31 237 385, incluye la omitida, que se estimó con una encuesta poscensal. 29 381 884 + 1 855 501 = 31 237 385.
+  const MUNDO_1 = {
+    hecho: 'Dos totales para un mismo censo',
+    parrafos: [
+      'El censo del 22 de octubre de 2017 contó, casa por casa, a 29 381 884 personas en el Perú. Como ningún censo llega a todas las casas, el INEI calculó después, con una encuesta, a cuántas personas no había alcanzado a contar.',
+      'Sus cuadros traen las dos cifras, cada una en su fila: la «Población censada» es de 29 381 884 personas, y la «Población total», de 31 237 385, porque suma a las no contadas. Ninguna de las dos cifras está mal: cada una responde a su encabezado.',
+    ],
+    pregunta: {
+      texto: '¿A cuántas personas contó el censo de 2017, casa por casa?',
+      opciones: [
+        { id: 'c', texto: 'A 29 381 884: la fila «Población censada»', correcta: true },
+        { id: 'e1', texto: 'A 31 237 385: la fila «Población total»', error: 'RV45', siFuera: 'Bien que fuiste a buscar el dato al cuadro, pero esa es la fila de al lado: «Población total» suma a las personas que el censo no llegó a contar. Lo contado casa por casa es la «Población censada».' },
+        { id: 'e2', texto: 'No se puede saber: el cuadro da dos cifras', error: 'RV34', siFuera: 'Bien que notaste las dos cifras, pero no se contradicen: cada fila tiene su encabezado, y la pregunta pide lo contado, que es la «Población censada».' },
+      ],
+      porque: 'La pregunta pide lo contado casa por casa: esa es la fila «Población censada». La otra fila agrega a quienes el censo no alcanzó.',
+    },
+    fuente: 'INEI, Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas (resultados de 2018).',
+  };
+
+  const P_1 = piezas(I1, L1_1, L2_1, L3_1, ['B', 'C', 'A', 'B', 'C'], ['D', 'E', 'A', 'B', 'C'], 0, RES_1, AHORA_1);
+  const tablaIdea = {
+    id: 'tabla',
+    titulo: 'Fila, columna y nota',
+    pregunta: '¿Cómo se lee un dato de una tabla sin equivocarse de casilla?',
+    temas: ['Tablas y cuadros'],
+    pieza: 'rv-soporte',
+    lee: {
+      tarjetas: [
+        { titulo: 'La tabla del mural', texto: 'La casa de la cultura de Juliaca pegó esta tabla en su mural, para los niños y jóvenes que buscan un taller en vacaciones. No se lee de corrido, como un cuento: se busca en ella.',
+          pieza: 'rv-soporte', dibujo: JUEGO_1.dibujo({ f: 1, c: 'hora' }) },
+        { titulo: 'Filas y columnas', texto: 'Una tabla es un texto discontinuo: no va en párrafos, sino en casillas. Cada fila, de izquierda a derecha, es un taller. Cada columna, de arriba abajo, es un tipo de dato, y su primera casilla, el encabezado, le pone nombre.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Elige una fila y una columna con los controles. Abajo verás qué dato hay en ese cruce. Fíjate por cuál columna entras a la tabla y por cuál sales.' },
+      ],
+    },
+    actividad: 'Elegir una fila y una columna de la tabla de talleres y leer su cruce.',
+    aprendizaje: 'El dato de una tabla está en el cruce de fila y columna; el encabezado dice qué es y la nota al pie lo limita.',
+    ejemplos: P_1.ejemplos,
+    juega: JUEGO_1,
+    predice: prediceDe(P1, 'Este cartel está en el terminal de Juliaca. Es domingo y llegas a las 5:30 de la mañana. ¿Cuál es el primer bus que puedes tomar?', 'Elige antes de ver: después lo comprobamos.',
+      { marcas: { cf1: 'o', cf2: 'f' }, fondo: true }, 'Coincide: la nota al pie saca al bus de las 6:00 los domingos.'),
+    mira: {
+      datos: figDoc(BUSES),
+      voz: 'El asterisco manda a leer abajo.',
+      pasos: [
+        { estado: marcar(['sf1'], 'o', { nuevo: ['sf1'] }), texto: 'La primera fila dice 6:00, la salida más temprana. Pero esa casilla lleva un asterisco: la marca avisa que el dato tiene una nota al pie.',
+          ecuacion: [prop('6:00*'), ': mira la nota al pie'] },
+        { estado: marcar(['sf1'], 'o'), texto: 'La nota al pie dice que ese bus no sale los domingos. Hoy es domingo, así que la fila de las 6:00 no cuenta.',
+          ecuacion: [prop('*'), ' No sale los domingos'] },
+        { estado: marcar(['sf2'], 'f', { marcas: { sf1: 'o', sf2: 'f' }, nuevo: ['sf2'] }), texto: 'La fila que sigue es la de las 8:30 y no lleva asterisco: ese es el primer bus del domingo. En su fila, la columna «Pasaje» dice cuánto cuesta.',
+          ecuacion: [cubre('fila 8:30'), ' + ', cubre('columna Pasaje'), ' → ', justo('S/ 30')] },
+      ],
+    },
+    regla: {
+      texto: 'Una tabla ordena sus datos en filas y columnas. Cada fila es un caso, como un taller o un bus. Cada columna es un tipo de dato, y su encabezado dice cuál es y en qué unidad. El dato que buscas está en el cruce; si lleva un asterisco, la nota al pie lo cambia o lo limita.',
+      ecuacion: [cubre('fila'), ' + ', cubre('columna'), ' + ', prop('nota al pie'), ' → ', justo('dato')],
+      voz: 'Un número suelto no dice nada: su casilla sí.',
+      condicion: 'lees también el encabezado y la nota al pie; sin ellos, un número de la tabla no dice qué cuenta ni cuándo vale.',
+      dibujo: fig(figDoc(BUSES), marcar(['sf2'], 'f', { marcas: { sf1: 'o', sf2: 'f' } })),
+    },
+    mundo: MUNDO_1,
+    resuelve: P_1.resuelve,
+    ahoraTu: P_1.ahoraTu,
+  };
+
+  // ===== PROVISIONAL (fase 2): ideas 2 y 3 de la versión anterior, hasta rehacerlas =====
+  const corto = (fn, t) => {
+    // El trozo de color no se parte: con 14 letras o menos cabe en la miniatura de un caso guardado del laboratorio.
+    if (t.length <= 14) return fn(t);
+    const k = [t.indexOf(': '), t.indexOf(', ')].filter(i => i > 0).sort((a, b) => a - b)[0];
+    if (k && k <= 14) return [fn(t.slice(0, k)), t.slice(k)];
+    const ps = t.split(' '); let n = 1;
+    while (n < ps.length && ps.slice(0, n + 1).join(' ').length <= 14) n++;
+    return [fn(ps.slice(0, n).join(' ')), ' ' + ps.slice(n).join(' ')];
+  };
+  const dato = t => ({ v: 'c-i', t }), prueba = t => ({ v: 'c-o', t }), total = t => ({ v: 'c-d', t }), engana = t => ({ v: 'c-h', t });
+  const pct = (a, b) => (100 * a) / b;
+  function azar(s) {
+    let q = (s * 2654435761 + 12345) >>> 0;
+    const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+    r.ent = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    return r;
+  }
+  // Opciones sin repetidos: la correcta primero; un distractor que coincide en texto se descarta.
+  function opciones(correcta, malas) {
+    const vistos = new Set([correcta]);
+    const out = [{ id: 'c', texto: correcta, correcta: true }];
+    for (const [texto, error, siFuera] of malas) { if (vistos.has(texto)) continue; vistos.add(texto); out.push({ id: `e${out.length}`, texto, error, siFuera }); }
+    return out;
+  }
+
+  // Gesto directo (docs/teoria.md §4b). En la tabla, el marcador se arrastra de fila en fila (rv-texto.ancla y
+  // cercana). En el gráfico, se agarra la punta de una barra: rv-barras.extremo da dónde está y valorEn, la inversa
+  // de la escala, convierte la x del dedo en el valor que quedaría ahí.
+  const RV = () => Kit.piezas['rv-texto'], RB = () => Kit.piezas['rv-barras'];
+  // Si la barra de valor v debe terminar en x (los datos fijos), el eje tiene que empezar en m: v − m = r (max − m),
+  // con r la fracción del ancho que ocupa; se despeja m = (v − r·max) / (1 − r).
+  const minPara = (d, v, x) => {
+    const L = RB().disponer(d), r = (x - L.x0) / (L.x1 - L.x0);
+    return r >= 0.999 ? d.max : (v - r * d.max) / (1 - r);
+  };
+  // La manija va 10 px dentro de la punta, para no tapar la cifra escrita al lado; mover lo compensa.
+  const DENTRO = 10;
+  const punta = (d, id) => { const p = RB().extremo(d, id); return { x: p.x - DENTRO, y: p.y }; };
+  const masCercano = (lista, v) => lista.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+  // ---------- Idea 2: la escala del gráfico ----------
+  // Cambia: dónde empieza el eje. Permanece: los datos (82 t y 88 t). Progresa: cuánto más larga «se ve» la barra.
+  // Se reserva: leer un gráfico ya truncado (predicción). Debe verse: el corte rojo del eje y la razón calculada.
+  const FER = { titulo: 'Venta de quinua en 2025', barras: [{ id: 'p', nombre: 'Puno', valor: 82 }, { id: 'j', nombre: 'Juliaca', valor: 88 }], max: 90, unidad: ' t', fuente: 'Datos inventados' };
+  const grafico = min => Object.assign({}, FER, { min });
+  const seVe = (a, b, min) => (b - min) / (a - min);
+  // «Así se resuelve»: otros gráficos de dos barras, con las mismas cuentas de «Ahora tú» (pct y seVe).
+  const CTX_BARRAS = [
+    { titulo: 'Visitantes de dos museos', a: 'Museo A', b: 'Museo B' },
+    { titulo: 'Votos de dos listas', a: 'Lista A', b: 'Lista B' },
+    { titulo: 'Pasajeros de dos rutas', a: 'Ruta A', b: 'Ruta B' },
+    { titulo: 'Socios de dos clubes', a: 'Club A', b: 'Club B' },
+  ];
+  const escala = {
+    id: 'escala',
+    titulo: 'La escala cambia la imagen',
+    temas: ['Gráficos'],
+    pieza: 'rv-barras',
+    // Lee (fase 2): qué es un gráfico de barras y su eje, sin decir cómo se compara cuando el eje está cortado.
+    lee: {
+      tarjetas: [
+        { titulo: 'Gráficos por todas partes', texto: 'En los noticieros, en los afiches de la municipalidad y en los libros del colegio aparecen gráficos de barras. Cada barra representa un dato: ventas, votos, asistentes o lo que se esté contando.' },
+        { titulo: 'El eje y su escala', texto: 'El eje es la línea con números que acompaña a las barras. La escala dice qué valor corresponde a cada marca. Cada marca del eje lleva su número escrito.' },
+        { titulo: 'Qué mirar al jugar', texto: 'En el juego, las ventas de Puno y Juliaca no cambian: tú eliges dónde empieza el eje. Mira cómo cambia el largo de las barras y qué dice la lectura de abajo.' },
+      ],
+    },
+    juega: {
+      consigna: 'Cambia dónde empieza el eje del gráfico. Los datos no cambian; mira cuánto más larga se ve la barra de Juliaca.',
+      voz: 'Mira primero el número donde empieza el eje.',
+      controles: [{ id: 'min', etiqueta: 'El eje empieza en', opciones: [{ valor: 0, texto: '0 t' }, { valor: 60, texto: '60 t' }, { valor: 80, texto: '80 t' }] }],
+      dibujo: val => ({ datos: grafico(val.min), estado: { marcas: { j: 'o' } } }),
+      lectura: val => ['Se ve ', engana(`${f(seVe(82, 88, val.min), 1)} veces`), ' · es ', dato(`${f(pct(88 - 82, 82), 1)} %`), ' más'],
+      minimo: 3,
+      // Estira la barra de Juliaca: los datos no cambian, así que para que se vea más larga el eje tiene que empezar
+      // más arriba. Suelta en el inicio de eje más cercano de los tres.
+      arrastres: [{ id: 'juliaca', etiqueta: 'punta de la barra de Juliaca', color: 'c-o',
+        donde: val => punta(grafico(val.min), 'j'),
+        mover: (pt, val) => ({ min: masCercano([0, 60, 80], minPara(grafico(val.min), 88, pt.x + DENTRO)) }) }],
+    },
+    predice: {
+      pregunta: 'En este gráfico, ¿cuánto más vendió la feria B que la feria A?',
+      voz: 'Antes de comparar largos, mira dónde empieza el eje.',
+      opciones: opciones(`Cerca de ${f(pct(95 - 90, 90))} % más`, [
+        [`Unas ${f(seVe(90, 95, 88))} veces más`, 'RVG1', 'Es lo que parece por el largo, pero el eje empieza en 88: las barras exageran.'],
+        ['El doble', 'RVG1', 'La barra de B se ve mucho más larga solo porque el eje no empieza en cero.'],
+        ['No se puede saber sin el texto', 'RV34', 'Los valores están escritos junto a cada barra: se puede calcular.'],
+      ]),
+      dibujo: { datos: { titulo: 'Ventas de dos ferias', barras: [{ id: 'a', nombre: 'Feria A', valor: 90 }, { id: 'b', nombre: 'Feria B', valor: 95 }], min: 88, max: 96, unidad: ' t', fuente: 'Datos inventados' }, estado: {} },
+      revelar: { datos: { titulo: 'Ventas de dos ferias', barras: [{ id: 'a', nombre: 'Feria A', valor: 90 }, { id: 'b', nombre: 'Feria B', valor: 95 }], min: 0, max: 96, unidad: ' t', fuente: 'Datos inventados' }, estado: { marcas: { a: 'i', b: 'i' } } },
+      coincide: `Coincide: 5 t más sobre 90 t es cerca del ${f(pct(5, 90))} %; con el eje en cero se ve.`,
+    },
+    mira: {
+      datos: grafico(80),
+      pasos: [
+        { estado: { marcas: { j: 'h', p: 'h' } }, texto: `Con el eje en 80, Juliaca se ve ${f(seVe(82, 88, 80))} veces más larga.`, ecuacion: [engana('88 − 80'), ' frente a ', engana('82 − 80')] },
+        { estado: { marcas: { j: 'o', p: 'i' } }, texto: 'Los valores escritos son 88 t y 82 t: la diferencia es 6 t.', ecuacion: [prueba('88'), ' − ', dato('82'), ' = 6 t'] },
+        { estado: { marcas: { j: 'o', p: 'i' } }, texto: `6 t sobre 82 t es solo un ${f(pct(6, 82), 1)} % más.`, ecuacion: [{ frac: ['6', dato('82')] }, ` × 100 = ${f(pct(6, 82), 1)} %`] },
+      ],
+    },
+    regla: {
+      texto: 'En un gráfico de barras, el largo es fiel al dato solo si el eje empieza en cero. Si no, se comparan los valores escritos, no los largos.',
+      ecuacion: [{ frac: [[prueba('B'), ' − ', dato('A')], { llave: [dato('A')], nota: 'la base', color: 'c-i' }] }, ' × 100'],
+      condicion: 'se mira primero el número donde empieza el eje; un corte en el eje avisa que no es cero.',
+    },
+    // Así se resuelve (fase 2): el mismo problema de «Ahora tú», con azar(s + 900) y las mismas cuentas.
+    resuelve: {
+      pieza: 'rv-barras',
+      generar(s) {
+        const r = azar(s + 900), x = CTX_BARRAS[r.ent(0, CTX_BARRAS.length - 1)];
+        const a = r.ent(40, 90), b = a + r.ent(2, 8), min = a - r.ent(2, 5);
+        const real = pct(b - a, a), parece = seVe(a, b, min);
+        const datos = desde => ({ titulo: x.titulo, barras: [{ id: 'a', nombre: x.a, valor: a }, { id: 'b', nombre: x.b, valor: b }], min: desde, max: b + 2, unidad: '', fuente: 'Datos inventados' });
+        return {
+          enunciado: `En el gráfico «${x.titulo}», ¿cuánto más es el valor de ${x.b} que el de ${x.a}?`,
+          dibujo: { datos: datos(min), estado: {} },
+          pasos: [
+            { tipo: 'pide', texto: `Piden cuánto más es ${x.b} que ${x.a}, en porcentaje: la diferencia comparada con ${x.a}.` },
+            { tipo: 'datos', texto: `El eje empieza en ${f(min)}, no en cero. Los valores escritos son ${f(a)} para ${x.a} y ${f(b)} para ${x.b}.`,
+              dibujo: { datos: datos(min), estado: { marcas: { a: 'i', b: 'o' } } } },
+            { tipo: 'regla', texto: 'Si el eje no arranca en cero, el largo de las barras engaña. Uso los números escritos: la diferencia entre la base, por 100.',
+              ecuacion: [{ frac: [[prueba('B'), ' − ', dato('A')], dato('A')] }, ' × 100'] },
+            { tipo: 'aplica', texto: `Resto ${f(b)} − ${f(a)} = ${f(b - a)} y lo divido entre ${f(a)}, el valor de ${x.a}.`,
+              ecuacion: [{ frac: [[prueba(f(b)), ' − ', dato(f(a))], dato(f(a))] }, ` × 100 ≈ ${f(real)} %`],
+              dibujo: { datos: datos(0), estado: { marcas: { a: 'i', b: 'o' } } } },
+            { tipo: 'sentido', texto: `Con el eje en ${f(min)}, ${x.b} parece unas ${f(parece, 1)} veces ${x.a}. Con el eje en cero, la diferencia se ve de su tamaño real: ${f(real)} % es creíble.` },
+          ],
+          respuesta: `Cerca de ${f(real)} % más`,
+        };
+      },
+    },
+    ahoraTu: {
+      generar(s) {
+        const r = azar(s), a = r.ent(40, 90), b = a + r.ent(2, 8), min = a - r.ent(2, 5);
+        const real = pct(b - a, a), parece = seVe(a, b, min);
+        return {
+          pregunta: '¿Cuánto más es el valor de B que el de A?',
+          dibujo: { datos: { titulo: 'Asistentes a dos talleres', barras: [{ id: 'a', nombre: 'Taller A', valor: a }, { id: 'b', nombre: 'Taller B', valor: b }], min, max: b + 2, unidad: '', fuente: 'Datos inventados' }, estado: {} },
+          opciones: opciones(`Cerca de ${f(real)} % más`, [
+            [`Unas ${f(parece, 1)} veces más`, 'RVG1', 'Es lo que parece por el largo; el eje no empieza en cero.'],
+            [`${f(b - a)} % más`, 'RV46', `${f(b - a)} es la diferencia en asistentes, no en porcentaje.`],
+            ['No se puede saber', 'RV34', 'Los valores están escritos: se puede calcular.'],
+          ]),
+          solucion: { texto: `Se usan los valores escritos: ${f(b - a)} sobre ${f(a)}.`, ecuacion: [{ frac: [`${f(b)} − ${f(a)}`, dato(f(a))] }, ` × 100 ≈ ${f(real)} %`], dibujo: { datos: { titulo: 'Asistentes a dos talleres', barras: [{ id: 'a', nombre: 'Taller A', valor: a }, { id: 'b', nombre: 'Taller B', valor: b }], min: 0, max: b + 2, unidad: '', fuente: 'Datos inventados' }, estado: { marcas: { a: 'i', b: 'o' } } } },
+        };
+      },
+    },
+  };
+
+  // ---------- Idea 3: texto y gráfico juntos (textos mixtos e infografías) ----------
+  // Cambia: la afirmación que se pone a prueba. Permanece: la infografía (título, texto y barras de dos años).
+  // Progresa: qué parte la respalda: el gráfico, el texto, los dos, o ninguno. Se reserva: calcular un crecimiento
+  // (predicción). Debe verse: que aparecer juntos (precio y ventas) no prueba que uno cause lo otro.
+  const INFO = {
+    titulo: 'Ferias de quinua: 2024 y 2025',
+    texto: 'En 2025 subió el precio de la quinua. Las dos ferias vendieron más que el año anterior.',
+    barras: [{ id: 'p24', nombre: 'Puno 24', valor: 70 }, { id: 'p25', nombre: 'Puno 25', valor: 82 }, { id: 'j24', nombre: 'Juliaca 24', valor: 75 }, { id: 'j25', nombre: 'Juliaca 25', valor: 88 }],
+    min: 0, max: 100, unidad: ' t', fuente: 'Datos inventados',
+  };
+  // «Así se resuelve»: otras ciudades y productos, con las mismas cuentas de «Ahora tú» (una resta de dos barras).
+  const CTX_MIXTO = [
+    { c: ['Ayaviri', 'Lampa'], prod: 'queso' }, { c: ['Yunguyo', 'Pomata'], prod: 'papa' },
+    { c: ['Chucuito', 'Acora'], prod: 'lana' }, { c: ['Putina', 'Moho'], prod: 'quinua' },
+  ];  // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»)
+  const AFIRMA = {
+    juliaca: { texto: 'Juliaca vendió más en 2025', estado: { marcas: { j25: 'i', p25: 'd' } }, dice: 'Lo respalda el gráfico: 88 > 82', ok: true },
+    ambas: { texto: 'Las dos ferias crecieron', estado: { texto: 'i', marcas: { p24: 'd', p25: 'i', j24: 'd', j25: 'i' } }, dice: 'Lo respaldan el texto y el gráfico', ok: true },
+    precio: { texto: 'El precio hizo subir las ventas', estado: { texto: 'h', titulo: 'h' }, dice: 'No: solo aparecen juntos, no dice la causa', ok: false },
+  };
+  // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14 (Minedu, 2019, ECE 2018 de 2.º de secundaria: el 16,8 % explicó
+  // un mapa por su parecido con una cabeza). Tipo 4 de «Ahora tú»: qué información trae el gráfico que el texto no da.
+  function queAporta(s) {
+    // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»).
+    const r = azar(s + 700), ciudades = [['Chucuito', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][Math.floor(s / 4) % 3];
+    const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
+    const datos = { titulo: `Venta de lana: ${ciudades[0]} y ${ciudades[1]}`, texto: 'En 2025 hubo más ferias en la región. Las dos ciudades vendieron más lana que en 2024.', barras: [{ id: 'a1', nombre: `${ciudades[0]} 24`, valor: a1 }, { id: 'a2', nombre: `${ciudades[0]} 25`, valor: a2 }, { id: 'b1', nombre: `${ciudades[1]} 24`, valor: b1 }, { id: 'b2', nombre: `${ciudades[1]} 25`, valor: b2 }], min: 0, max: 90, unidad: ' t', fuente: 'Datos inventados' };
+    return {
+      pregunta: 'En esta infografía, ¿qué información trae el gráfico que el texto no da?',
+      dibujo: { datos, estado: {} },
+      opciones: opciones('Las toneladas de lana de cada ciudad en cada año', [
+        ['Un dibujo que adorna la infografía y la hace vistosa', 'RV68', 'Es cierto que el gráfico hace más vistosa la infografía, pero se lee por los datos que trae: aquí, las toneladas de cada ciudad y cada año, que el texto no da.'],
+        ['Lo mismo que el título: qué se vendió y cuándo', 'RV48', 'Es cierto que el título dice qué se vendió y cuándo, pero no dice cuánto. Las toneladas de cada ciudad y cada año solo están en las barras.'],
+        ['La prueba de que las ferias hicieron vender más lana', 'RV47', 'Es cierto que hubo más ferias y más ventas, pero que aparezcan juntas no prueba que una cause la otra. El gráfico solo da las toneladas.'],
+      ]),
+      solucion: {
+        texto: 'El texto dice que las dos ciudades vendieron más, pero sin cifras. El gráfico completa ese dato con las toneladas de cada ciudad en cada año.',
+        ecuacion: [dato('texto'), ' = hechos', '   ·   ', dato('gráfico'), ' = cifras'],
+        dibujo: { datos, estado: { texto: 'd', marcas: { a1: 'i', a2: 'i', b1: 'i', b2: 'i' } } },
+      },
+    };
+  }
+  const mixtos = {
+    id: 'texto-y-grafico',
+    titulo: 'Texto y gráfico se leen juntos',
+    temas: ['Textos mixtos', 'Infografías'],
+    pieza: 'rv-barras',
+    // Lee (fase 2): qué es un texto mixto y una infografía, sin decir qué parte trae la cifra que pide la predicción.
+    lee: {
+      tarjetas: [
+        { titulo: 'Texto con gráfico', texto: 'Un afiche de la posta sobre la anemia trae un título, unas frases y un gráfico. Es un texto mixto: una parte va en párrafo y otra se muestra en barras o en una tabla.' },
+        { titulo: 'La infografía', texto: 'Una infografía junta título, texto breve, cifras y dibujos para explicar un tema de un vistazo. Se usan mucho en periódicos, campañas de salud y libros escolares.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Verás una infografía de las ferias de quinua. Elige cada afirmación y mira qué se marca: el título, el texto, unas barras o nada. El color dice si la respalda.' },
+      ],
+    },
+    juega: {
+      consigna: 'Pon a prueba cada afirmación con la infografía. Mira qué parte la respalda: el texto, el gráfico, los dos o ninguno.',
+      voz: 'Que dos cosas aparezcan juntas no dice que una cause la otra.',
+      controles: [{ id: 'a', etiqueta: 'Afirmación', opciones: Object.entries(AFIRMA).map(([valor, x]) => ({ valor, texto: x.texto })) }],
+      dibujo: val => ({ datos: INFO, estado: AFIRMA[val.a].estado }),
+      lectura: val => [corto(AFIRMA[val.a].ok ? dato : engana, AFIRMA[val.a].dice)],
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Según la infografía, ¿cuántas toneladas más vendió Juliaca en 2025 que en 2024?',
+      opciones: opciones(`${f(88 - 75)} toneladas`, [
+        [`${f(88)} toneladas`, 'RV45', '88 t es lo que vendió en 2025; falta restar lo de 2024.'],
+        [`${f(88 - 82)} toneladas`, 'RV45', 'Eso compara Juliaca con Puno en 2025, no Juliaca en dos años.'],
+        ['El texto no lo dice', 'RV48', 'El texto no da cifras, pero el gráfico sí: hay que leer los dos.'],
+      ]),
+      dibujo: { datos: INFO, estado: {} },
+      revelar: { datos: INFO, estado: { marcas: { j24: 'd', j25: 'i' } } },
+      coincide: `Coincide: 88 − 75 = ${f(88 - 75)} t, leído en las dos barras de Juliaca.`,
+    },
+    mira: {
+      datos: INFO,
+      pasos: [
+        { estado: { titulo: 'd' }, texto: 'El título dice qué y cuándo: ferias de quinua, dos años.', ecuacion: [total('título'), ' = qué + cuándo'] },
+        { estado: { titulo: 'd', texto: 'i' }, texto: 'El texto da hechos sin cifras: subió el precio y crecieron las ventas.', ecuacion: [dato('texto'), ' = hechos'] },
+        { estado: { marcas: { p24: 'd', p25: 'i', j24: 'd', j25: 'i' } }, texto: 'El gráfico da las cifras: Puno +12 t y Juliaca +13 t.', ecuacion: [dato('82 − 70'), '   ·   ', dato('88 − 75')] },
+        { estado: { texto: 'h' }, texto: 'Precio y ventas suben juntos, pero nada dice que uno cause lo otro.', ecuacion: [engana('juntos'), ' ≠ ', engana('causa')] },
+      ],
+    },
+    regla: {
+      texto: 'En un texto mixto o una infografía, texto, título y gráfico se completan: cada afirmación se respalda con la parte que la dice o con ambas.',
+      ecuacion: [{ llave: [total('título')], nota: 'qué y cuándo', color: 'c-d' }, ' + ', { llave: [dato('datos')], nota: 'texto y gráfico', color: 'c-i' }],
+      condicion: 'se responde con los datos y no solo con el título; dos datos que suben juntos no prueban una causa.',
+    },
+    // Así se resuelve (fase 2): el mismo problema de «Ahora tú», con azar(s + 900) y las mismas cuentas.
+    resuelve: {
+      pieza: 'rv-barras',
+      generar(s) {
+        const r = azar(s + 900), x = CTX_MIXTO[r.ent(0, CTX_MIXTO.length - 1)], ciudades = x.c;
+        const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
+        const cual = r.ent(0, 1), [x1, x2, nom] = cual ? [b1, b2, ciudades[1]] : [a1, a2, ciudades[0]];
+        const otraC = ciudades[1 - cual], ids = cual ? ['b1', 'b2'] : ['a1', 'a2'];
+        const datos = { titulo: `Venta de ${x.prod}: ${ciudades[0]} y ${ciudades[1]}`, texto: `En 2025 hubo más ferias en la región. Las dos ciudades vendieron más ${x.prod} que en 2024.`, barras: [{ id: 'a1', nombre: `${ciudades[0]} 24`, valor: a1 }, { id: 'a2', nombre: `${ciudades[0]} 25`, valor: a2 }, { id: 'b1', nombre: `${ciudades[1]} 24`, valor: b1 }, { id: 'b2', nombre: `${ciudades[1]} 25`, valor: b2 }], min: 0, max: 90, unidad: ' t', fuente: 'Datos inventados' };
+        return {
+          enunciado: `Mira la infografía. ¿Cuántas toneladas más de ${x.prod} vendió ${nom} en 2025 que en 2024?`,
+          dibujo: { datos, estado: {} },
+          pasos: [
+            { tipo: 'pide', texto: `Piden cuánto creció la venta de ${nom}: la diferencia entre sus dos años, en toneladas.` },
+            { tipo: 'datos', texto: 'El texto dice que las dos ciudades vendieron más, pero no da cifras. El título dice qué y cuándo; las cifras están en las barras.',
+              dibujo: { datos, estado: { titulo: 'd', texto: 'i' } } },
+            { tipo: 'regla', texto: 'En una infografía, título, texto y gráfico se completan. Busco qué parte trae el dato que piden y lo leo ahí.' },
+            { tipo: 'aplica', texto: `Leo las dos barras de ${nom}: ${f(x2)} t en 2025 y ${f(x1)} t en 2024. Las resto.`,
+              ecuacion: [prueba(f(x2)), ' − ', dato(f(x1)), ` = ${f(x2 - x1)} t`],
+              dibujo: { datos, estado: { marcas: { [ids[0]]: 'i', [ids[1]]: 'o' } } } },
+            { tipo: 'sentido', texto: `No son ${f(x2)} t: eso es solo lo de 2025. Tampoco sirve comparar con ${otraC}. El crecimiento de ${nom} es ${f(x2 - x1)} t.` },
+          ],
+          respuesta: `${f(x2 - x1)} toneladas más`,
+        };
+      },
+    },
+    ahoraTu: {
+      generar(s) {
+        if (s % 4 === 3) return queAporta(s);   // Errores reales (1 dic, mesa er-nuevas): RV68 · BV14
+        // Mesa (1 dic, er-nuevas-revisar): Ilave pasó a Chucuito (la I se lee como l: «llave»).
+        const r = azar(s), ciudades = [['Chucuito', 'Ayaviri'], ['Lampa', 'Azángaro'], ['Juli', 'Huancané']][s % 3];
+        const a1 = r.ent(40, 70), a2 = a1 + r.ent(5, 15), b1 = r.ent(40, 70), b2 = b1 + r.ent(5, 15);
+        const cual = s % 2, [x1, x2, nom] = cual ? [b1, b2, ciudades[1]] : [a1, a2, ciudades[0]];
+        const otro = cual ? a2 : b2;
+        const datos = { titulo: `Venta de lana: ${ciudades[0]} y ${ciudades[1]}`, texto: 'En 2025 hubo más ferias en la región. Las dos ciudades vendieron más lana que en 2024.', barras: [{ id: 'a1', nombre: `${ciudades[0]} 24`, valor: a1 }, { id: 'a2', nombre: `${ciudades[0]} 25`, valor: a2 }, { id: 'b1', nombre: `${ciudades[1]} 24`, valor: b1 }, { id: 'b2', nombre: `${ciudades[1]} 25`, valor: b2 }], min: 0, max: 90, unidad: ' t', fuente: 'Datos inventados' };
+        return {
+          pregunta: `¿Cuántas toneladas más vendió ${nom} en 2025 que en 2024?`,
+          dibujo: { datos, estado: {} },
+          opciones: opciones(`${f(x2 - x1)} toneladas`, [
+            [`${f(x2)} toneladas`, 'RV45', `${f(x2)} t es lo de 2025; falta restar lo de 2024.`],
+            [`${f(Math.abs(x2 - otro))} toneladas`, 'RV45', 'Eso compara las dos ciudades en 2025.'],
+            ['El texto no lo dice', 'RV48', 'Las cifras están en el gráfico.'],
+          ]),
+          solucion: { texto: `Se leen las dos barras de ${nom} y se restan.`, ecuacion: [prueba(f(x2)), ' − ', dato(f(x1)), ` = ${f(x2 - x1)} t`], dibujo: { datos, estado: { marcas: cual ? { b1: 'd', b2: 'i' } : { a1: 'd', a2: 'i' } } } },
+        };
+      },
+    },
+  };
+
+  // ---------- Laboratorio: el eje libre ----------
+  // Más rica que la idea 2: el eje empieza donde quieras (de 0 a 80, de 2 en 2) y también cambia lo que vendió
+  // Juliaca. Se agarran las dos puntas: la de Puno (82 t, fija) mueve el inicio del eje; la de Juliaca, su valor.
+  // La lectura escribe el inicio del eje, cuánto más se ve y cuánto más es: un caso guardado se lee solo.
+  const libre = (min, j) => ({ titulo: 'Venta de quinua en 2025', barras: [{ id: 'p', nombre: 'Puno', valor: 82 }, { id: 'j', nombre: 'Juliaca', valor: j }], min, max: 100, unidad: ' t', fuente: 'Datos inventados' });
+  const mesaEje = {
+    id: 'eje-libre', titulo: 'El eje libre', pieza: 'rv-barras',
+    consigna: 'La punta de Puno mueve el inicio del eje; la de Juliaca, su venta. Compara lo que se ve con lo que es.',
+    voz: 'Mira el número donde empieza el eje.',
+    controles: [
+      { id: 'min', etiqueta: 'Eje desde', color: 'c-h', min: 0, max: 80, paso: 2, inicio: 0, unidad: 't', decimales: 0 },
+      { id: 'j', etiqueta: 'Juliaca', color: 'c-o', min: 82, max: 100, paso: 1, inicio: 88, unidad: 't', decimales: 0 },
+    ],
+    dibujo: val => ({ datos: libre(val.min, val.j), estado: { marcas: { j: 'o', p: 'i' } } }),
+    lectura: val => ['Eje desde ', engana(`${f(val.min)} t`), ' · se ve ', engana(`${f(seVe(82, val.j, val.min), 1)} veces`), ' · es ', dato(`${f(pct(val.j - 82, 82), 1)} %`), ' más'],
+    arrastres: [
+      { id: 'puno', etiqueta: 'punta de la barra de Puno (mueve el inicio del eje)', color: 'c-h',
+        donde: val => punta(libre(val.min, val.j), 'p'),
+        mover: (pt, val) => ({ min: minPara(libre(val.min, val.j), 82, pt.x + DENTRO) }) },
+      { id: 'juliaca', etiqueta: 'punta de la barra de Juliaca', color: 'c-o',
+        donde: val => punta(libre(val.min, val.j), 'j'),
+        mover: (pt, val) => ({ j: RB().valorEn(libre(val.min, val.j), pt.x + DENTRO) }) },
+    ],
+    // Retos: cada logrado usa seVe y pct, las mismas cuentas que escribe la lectura.
+    invitaciones: [
+      { texto: 'Haz que Juliaca se vea al menos tres veces más larga que Puno.',
+        logrado: val => seVe(82, val.j, val.min) >= 3,
+        bien: 'Se ve el triple, pero los números escritos siguen diciendo cuánto es de verdad.' },
+      { texto: 'Haz que Juliaca se vea justo el doble de larga que Puno.',
+        logrado: val => Math.abs(seVe(82, val.j, val.min) - 2) < 1e-9,
+        bien: 'El doble a la vista, aunque Juliaca vende apenas un poco más. Revisa el eje.' },
+      { texto: 'Pon Juliaca en 100 t y deja la imagen fiel a los datos.',
+        logrado: val => val.j === 100 && Math.abs(seVe(82, val.j, val.min) - val.j / 82) < 1e-9,
+        bien: 'Con el eje en cero, el largo de cada barra dice lo mismo que su número.' },
+      { texto: 'Guarda dos casos con la misma venta de Juliaca que se vean muy distintos.',
+        logrado: (val, guardados) => guardados.some(g => g.j === val.j && g.min !== val.min && Math.abs(seVe(82, g.j, g.min) - seVe(82, val.j, val.min)) >= 0.5),
+        bien: 'Mismos datos, dos imágenes. Lo único que cambió fue dónde empieza el eje.' },
+    ],
+  };
+
+  const G_1 = [
+    { termino: 'texto discontinuo', def: 'Texto que da su información en tablas, gráficos, listas o mapas, y no en párrafos seguidos.',
+      simple: 'Un texto que no se lee de corrido: se busca en él.',
+      ejemplos: ['El horario de clases es un texto discontinuo.', 'Una boleta de pago se lee por casillas, no por párrafos.', 'Un cuento es lo contrario: un texto continuo, que se lee de corrido.'],
+      formas: ['texto discontinuo', 'textos discontinuos'], ver: ['tabla'] },
+    { termino: 'tabla', def: 'Cuadro de filas y columnas: cada dato está en el cruce de una fila con una columna.',
+      simple: 'Un cuadro con casillas para buscar datos.',
+      ejemplos: ['La lista de precios de una pollería es una tabla.', 'En la tabla de posiciones de un campeonato, cada fila es un equipo.', 'Una tabla sin encabezados no se puede leer.'],
+      formas: ['tabla', 'tablas'], ver: ['encabezado', 'nota al pie'] },
+    { termino: 'encabezado', def: 'Primera casilla de una columna o de una fila: dice qué datos hay en ella y en qué unidad.',
+      simple: 'El nombre que lleva cada columna arriba.',
+      ejemplos: ['El encabezado «Costo» avisa que debajo hay precios.', 'En «Peso (kg)», el encabezado da también la unidad: kilos.', 'Dos columnas de números se distinguen por su encabezado.'],
+      formas: ['encabezado', 'encabezados'], ver: ['tabla'] },
+    { termino: 'nota al pie', def: 'Aclaración escrita debajo de una tabla o de un gráfico; un asterisco (*) señala a qué dato se refiere.',
+      simple: 'La letra chica de abajo, que cambia o limita un dato.',
+      ejemplos: ['«* Solo con carné» es una nota al pie.', 'Un precio con asterisco manda a leer la nota al pie.', 'Una nota al pie también puede decir de dónde salen los datos.'],
+      formas: ['nota al pie', 'notas al pie'], ver: ['tabla'] },
+  ];
+  const G_VIEJO = [
+    { termino: 'gráfico', def: 'Dibujo que muestra datos con barras, líneas o sectores para compararlos de un vistazo.', formas: ['gráfico', 'gráficos'], ver: ['gráfico de barras', 'eje'] },
+    { termino: 'gráfico de barras', def: 'Dibujo en que cada dato es una barra; su largo es fiel al valor si el eje empieza en cero.', formas: ['gráfico de barras'], ver: ['eje', 'escala'] },
+    { termino: 'infografía', def: 'Pieza que junta título, texto breve, cifras y dibujos para explicar un tema.', formas: ['infografía', 'infografías'], ver: ['texto mixto'] },
+    { termino: 'texto mixto', def: 'Texto que combina párrafos con una tabla o un gráfico; las dos partes se completan.', formas: ['texto mixto', 'textos mixtos'], ver: ['infografía', 'texto discontinuo'] },
+    { termino: 'eje', def: 'Línea con números que da la escala de un gráfico; primero se mira dónde empieza.', formas: ['eje', 'ejes'], ver: ['escala'] },
+    { termino: 'escala', def: 'Cómo se reparten los valores a lo largo del eje: qué número corresponde a cada marca.', ver: ['eje'] },
+  ];
+  const guarda = (val, g, fn) => [val, ...g].some(fn);
+  const mesaTabla = Object.assign({ id: 'tabla', titulo: 'La tabla de talleres', pieza: 'rv-soporte' }, sinMision(JUEGO_1), {
+    invitaciones: [
+      { texto: 'Busca a qué hora empieza el taller que no cuesta nada.', logrado: val => val.f === 3 && val.c === 'hora', bien: 'Ajedrez es el gratuito, y su fila dice 15:00.' },
+      { texto: 'Busca el costo del último taller del día.', logrado: val => val.f === 4 && val.c === 'costo', bien: 'El de las 17:00 es Dibujo: S/ 12.' },
+      { texto: 'Guarda la hora y el costo de un mismo taller.', logrado: (val, g) => g.some(x => x.f === val.f && x.c !== val.c),
+        bien: 'Una misma fila, dos columnas: dos datos distintos del mismo taller.' },
+    ] });
+  return {
+    unidad: 'razonamiento-verbal.textos-discontinuos',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js', '/nucleo/kit/piezas/rv-texto.js'],
+    letras: {},
+    historia: {
+      texto: 'En el año 2000, la prueba internacional PISA separó los textos en dos formatos: continuos, que van en párrafos, y discontinuos, como las tablas, los gráficos y los horarios. Desde entonces, leer una tabla también cuenta como leer.',
+      pregunta: '¿Leer una tabla es leer?',
+      fuente: { titulo: 'Minedu, Guía informativa PISA 2022: Lectura', url: 'https://infopisa.sistemasumc.com/lectura.html' },
+    },
+    glosario: [...G_1, ...G_VIEJO],
+    laboratorio: [mesaTabla, mesaEje],
+    laboratorioIdeas: { tabla: ['tabla'], 'eje-libre': ['escala'] },
+    ideas: [tablaIdea, escala, mixtos],
+  };
+});

@@ -1,0 +1,91 @@
+
+  // ---------- Glosario ----------
+  // Las palabras que esta unidad estrena en el curso, de 2 a 4 por idea, con «simple» y tres ejemplos que no traen la
+  // respuesta de ninguna predicción.
+  const GLOSARIO = [
+    { termino: 'diagrama de flujo', def: 'Dibujo de un procedimiento con cajas unidas por flechas: dice qué hacer y en qué orden.',
+      formas: ['diagrama de flujo', 'diagramas de flujo'], simple: 'Las instrucciones dibujadas en cajas y flechas.',
+      ejemplos: ['Un diagrama de flujo empieza en «Inicio» y termina en «Fin».', 'En un diagrama de flujo, las flechas dicen qué caja sigue.', 'Una receta se puede dibujar como un diagrama de flujo.'] },
+    { termino: 'instrucción', def: 'Orden de un solo paso, que se cumple tal como está escrita.',
+      formas: ['instrucción', 'instrucciones'], simple: 'Una orden de un solo paso.',
+      ejemplos: ['«Suma 4» es una instrucción.', 'Cada caja de un diagrama trae una instrucción.', 'Una instrucción no se interpreta: se cumple al pie de la letra.'] },
+    { termino: 'recibe', simbolo: '←', def: 'La flecha ← guarda en la variable de la izquierda el resultado de la cuenta de la derecha, y borra el valor que tenía.',
+      formas: ['recibe', 'reciben'], simple: 'Guarda un valor nuevo y borra el anterior.',
+      ejemplos: ['Con x = 5, la caja x ← x + 1 deja x en 6.', 'En x ← 9, x recibe 9, valga lo que valga antes.', 'Con x = 6, la caja x ← x ÷ 3 deja x en 2.'] },
+  ];
+  GLOSARIO.push(
+    { termino: 'condición', def: 'Pregunta que se responde con sí o con no, según el valor de ese momento; en un diagrama va dentro de un rombo.',
+      formas: ['condición', 'condiciones'], simple: 'Una pregunta de sí o no.',
+      ejemplos: ['«¿x > 5?» es una condición.', 'Con x = 7, la condición «¿x > 5?» se cumple.', 'Con x = 2, la condición «¿x > 5?» no se cumple.'] },
+    { termino: 'rama', def: 'Cada uno de los dos caminos que salen de un rombo: el de la flecha «sí» y el de la flecha «no».',
+      formas: ['rama', 'ramas'], simple: 'Uno de los dos caminos que salen de un rombo.',
+      ejemplos: ['Si la condición se cumple, se sigue la rama «sí».', 'Las cajas de la rama «no» no se ejecutan cuando la respuesta es sí.', 'Dos ramas pueden volver a juntarse más abajo.'] },
+  );
+  GLOSARIO.push(
+    { termino: 'bucle', def: 'Parte de un diagrama que se repite: una flecha regresa a un rombo, y las cajas se ejecutan otra vez mientras la condición se cumpla.',
+      formas: ['bucle', 'bucles'], simple: 'Unas cajas que se repiten varias veces.',
+      ejemplos: ['Echar una moneda cada semana hasta juntar S/ 30 es un bucle.', 'Un bucle termina cuando su condición deja de cumplirse.', 'Lavar los platos de uno en uno, mientras queden platos, es un bucle.'] },
+    { termino: 'vuelta', def: 'Cada pasada completa por las cajas que un bucle repite.',
+      formas: ['vuelta', 'vueltas'], simple: 'Una pasada completa por las cajas que se repiten.',
+      ejemplos: ['Si x pasa de 0 a 5 y de 5 a 10, el bucle dio 2 vueltas.', 'En cada vuelta se ejecutan todas las cajas del cuerpo.', 'La visita en que el rombo dice no, no es una vuelta.'] },
+    { termino: 'cuerpo del bucle', def: 'Las cajas que un bucle repite en cada vuelta.',
+      formas: ['cuerpo del bucle', 'cuerpo'], simple: 'Las cajas que se repiten.',
+      ejemplos: ['Si el bucle repite «x ← x + 5», esa caja es su cuerpo.', 'El cuerpo puede tener una caja o varias.', 'Si la condición falla, el cuerpo no se ejecuta.'] },
+  );
+  GLOSARIO.push(
+    { termino: 'contador', simbolo: 'C', def: 'Variable que empieza en 0 y sube de 1 en 1 cada vez que algo ocurre: sirve para contar.',
+      formas: ['contador', 'contadores'], simple: 'Lleva la cuenta de cuántas veces pasó algo.',
+      ejemplos: ['Tres depósitos, de S/ 2, S/ 7 y S/ 9: el contador termina en 3.', 'El marcador de goles de un partido es un contador.', 'Un contador no mira cuánto vale cada cosa: solo cuántas son.'] },
+    { termino: 'acumulador', simbolo: 'S', def: 'Variable que empieza en 0 y a la que cada vez se le suma un valor: sirve para llevar un total.',
+      formas: ['acumulador', 'acumuladores'], simple: 'Lleva el total de lo que se va sumando.',
+      ejemplos: ['Tres depósitos, de S/ 2, S/ 7 y S/ 9: el acumulador termina en 18.', 'El total de una boleta es un acumulador de precios.', 'Los puntos de un partido de vóley se acumulan set por set.'] },
+  );
+  GLOSARIO.push(
+    { termino: 'operador', def: 'Símbolo, como ∗ o #, que pide una cuenta con dos datos según una regla que da el problema.',
+      formas: ['operador', 'operadores'], simple: 'Un símbolo que manda hacer una cuenta inventada.',
+      ejemplos: ['Si a ∗ b = a + 2b, entonces 4 ∗ 1 = 6.', 'El símbolo + es el operador de la suma.', 'Un mismo símbolo puede ser otro operador en otro problema.'] },
+    { termino: 'definición', def: 'La igualdad que dice qué cuenta hace un operador con sus datos.',
+      formas: ['definición', 'definiciones'], simple: 'La regla escrita de una operación nueva.',
+      ejemplos: ['a ∗ b = a + 2b es una definición.', 'Sin su definición, un símbolo nuevo no se puede calcular.', 'En la definición, a es el primer dato y b, el segundo.'] },
+  );
+  GLOSARIO.push(
+    { termino: 'tabla de operación', def: 'Cuadro que da el resultado de una operación para cada par de datos: el primero elige la fila y el segundo, la columna.',
+      formas: ['tabla de operación', 'tablas de operación'], simple: 'Un cuadro con todos los resultados de una operación.',
+      ejemplos: ['La tabla de multiplicar es una tabla de operación.', 'En una tabla de operación, 2 ∗ 3 se lee en la fila del 2 y la columna del 3.', 'Una tabla de operación con 4 elementos tiene 16 casillas.'] },
+    { termino: 'elemento neutro', simbolo: 'e', def: 'El elemento que, operado con cualquier otro, lo deja igual, vaya primero o segundo.',
+      formas: ['elemento neutro', 'neutro', 'neutros'], simple: 'El que no cambia a ningún otro.',
+      ejemplos: ['En la suma, el neutro es el 0: 7 + 0 = 7.', 'En la multiplicación, el neutro es el 1: 7 × 1 = 7.', 'Una operación puede no tener elemento neutro.'] },
+    { termino: 'inverso', def: 'El inverso de un elemento es el que, operado con él en los dos órdenes, da el elemento neutro.',
+      formas: ['inverso', 'inversos'], simple: 'El compañero que lo devuelve al neutro.',
+      ejemplos: ['En la suma, el inverso de 7 es −7, porque 7 + (−7) = 0.', 'En la multiplicación, el inverso de 2 es 1/2, porque 2 × 1/2 = 1.', 'El inverso depende de la operación: no siempre es 1 entre el número.'] },
+  );
+  const IDEAS = [pasoAPaso, condicion, bucle, contadores, operadores, tablaOp];
+
+  // ====================================================================================================================
+  return {
+    unidad: 'razonamiento-matematico.diagramas-de-flujo',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/rm-flujo.js'],
+    // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
+    letras: {
+      x: 'el valor que guarda el registro principal de un diagrama',
+      y: 'el valor de un segundo registro',
+      C: 'el contador: cuántas veces pasó algo',
+      S: 'el acumulador: la suma de los valores de cada vuelta',
+      a: 'el primer dato de un operador (en una tabla, elige la fila)',
+      b: 'el segundo dato de un operador (en una tabla, elige la columna)',
+      e: 'el elemento neutro de una operación',
+      n: 'un dato desconocido de un operador',
+    },
+    glosario: GLOSARIO,
+    historia: {
+      texto: 'En 1947, Herman Goldstine y John von Neumann describieron con diagramas los procedimientos para las primeras computadoras electrónicas. Los algoritmos son mucho más antiguos, pero esos informes hicieron visibles las decisiones, las repeticiones y los cambios de valor. Un diagrama se entiende ejecutándolo con un dato concreto.',
+      pregunta: '¿Qué cambia si dos instrucciones se cambian de lugar?',
+      fuente: { titulo: 'The Electronic Computer Project · archivo del Institute for Advanced Study', url: 'https://www.ias.edu/ideas/electronic-computer-project' },
+    },
+    ideas: IDEAS,
+    // Para las pruebas de la unidad y de la pieza (no lo usa la app).
+    _motor: { correr, valor, resolver, evaluar, DEF, tablas: { TP, T6, TB, TC, TD, TE }, tab, neutro, inverso },
+  };
+});

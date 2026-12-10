@@ -1,0 +1,144 @@
+/*
+ * Teoría de «Transformaciones y series trigonométricas» (trigonometria.transformaciones-trigonometricas), para 5.º de
+ * secundaria y preuniversitario. Fuente del contenido: la propuesta docs/etapa17/propuesta-trigonometria.md (Etapa 17,
+ * 10 dic 2026; Gerson delegó el criterio: sus decisiones están en la sección 9). Compañera: Mara (coneja), cercana y
+ * rigurosa: transformar es cambiar la forma de una expresión sin cambiar su valor ni dónde existe.
+ *
+ * Seis ideas: `flechas-rombo` (suma de dos senos o de dos cosenos a producto: el doble de la razón de la semisuma por el
+ * coseno de la semidiferencia), `restas-producto` (la resta de senos cruza las razones; la de cosenos lleva dos senos y un
+ * menos), `cocientes` (al transformar arriba y abajo aparece un factor común, que se cancela solo donde no vale cero),
+ * `producto-suma` (el doble de un producto es la suma o la resta de las razones del ángulo suma y del ángulo diferencia),
+ * `cadena-flechas` (n senos o cosenos con paso constante) y `doblar-y-doblar` (un producto de cosenos con ángulos que se
+ * doblan se reduce con un seno de ayuda).
+ * Objeto de cada primera pantalla (pieza trig-pos, sin cambios; dibujos de prueba): la rueda de la fortuna de radio 1 con
+ * dos canastillas P y Q y su punto medio M (ideas 1 y 3), la rueda de una bicicleta volteada con dos reflectores (ideas 2
+ * y 4), la rueda de la fortuna con n canastillas (idea 5) y con tres focos (idea 6).
+ *
+ * REGLA DE COLORES DE LA UNIDAD (propuesta §6; la de la rama, «colores por dirección»):
+ *   - carmín (h): los ángulos: α, β, x, sus arcos, la semisuma, la semidiferencia y los puntos P y Q que los marcan;
+ *   - naranja (o): lo vertical: la altura de una canastilla (un seno);
+ *   - turquesa (i): lo horizontal: el avance de una canastilla (un coseno);
+ *   - violeta (f): lo que se pide (la respuesta);
+ *   - tinta: M, O, la línea PQ, el rayo OM, n, r, E, ejes y objetos.
+ *   Verde: no se usa. Lo comprueba transformaciones-trigonometricas.test.js.
+ * Letras (propuesta §5, campo `letras`): α el primer ángulo (en una lista, el primero); β el segundo (en una lista, el
+ * último); x el ángulo de una expresión con una sola letra; P y Q las canastillas o los reflectores; M su punto medio; O
+ * el centro; n cuántos términos o factores; r el paso constante; E la expresión.
+ * Lo que no entra: resolver ecuaciones, a sen x + b cos x, arco mitad y triple, series infinitas, ley de senos.
+ * Lo que se da por sabido y va en Datos cada vez: sen(α ± β), cos(α ± β) y sen 2x = 2 sen x cos x (sus unidades todavía
+ * no pasaron el contrato).
+ * Errores: TR16 (parcial, docs/investigacion/trigonometria-ideas-erroneas.md); PROD-EXACTO es TT-01 de Weber (2005),
+ * parcial (docs/investigacion/etapas-17-20/trigonometria.transformaciones-trigonometricas.md, por verificar); los demás
+ * TRF-*, PS-*, SUM-* y PROD-* son hipótesis de aula (propuesta, decisión 8).
+ *
+ * Ficha de tarea (diseno-y-animacion):
+ *   Promesa: una suma de senos o cosenos se vuelve producto (y al revés) leyendo dos ángulos: la semisuma y la semidiferencia.
+ *   Persona y condiciones: postulante de 5.º o de academia, celular de 360 px de gama baja, con o sin conexión.
+ *   Resultado observable: transforma sumas y restas en productos, simplifica cocientes diciendo dónde existen, abre
+ *     productos, suma una lista con paso constante y reduce un producto de cosenos que se doblan.
+ *   Orden de atención: 1.º el objeto (la rueda con P y Q) · 2.º el punto medio M · acción: mover una canastilla.
+ *   Estados: juego sin tocar · probando · predicción pendiente · coincide / no coincide · paso de «Mira» · caso nuevo.
+ *   Duda que resuelve: ¿por qué sen α + sen β no es sen(α + β), y de dónde salen el 2, la semisuma y la semidiferencia?
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/trig-pos.js'))
+    : fabrica(root.Kit, root.Kit.piezas['trig-pos']);
+  if (nodo) module.exports = def;
+  else root.Teoria.unidad(def);
+})(typeof self !== 'undefined' ? self : this, function (Kit, TPOS) {
+  'use strict';
+
+  // ======================= Ayudas (Etapa 17) =======================
+  const SEP = '   ·   ';
+  const PI = Math.PI;
+  const rad = g => g * PI / 180;
+  const S = g => Math.sin(rad(g)), C = g => Math.cos(rad(g));
+  const fx = (v, d = 2) => Kit.formatear(Math.abs(v) < 5e-10 ? 0 : v, d);
+  const dH = t => ({ v: 'c-h', t }), dO = t => ({ v: 'c-o', t }), dI = t => ({ v: 'c-i', t }), dF = t => ({ v: 'c-f', t });
+  const neg = t => ({ negrita: [t] });
+  const AL = dH('α'), BE = dH('β'), X = dH('x');
+  // «=» si el número se ve entero con dos decimales; si no, «≈».
+  const igu = v => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? '=' : '≈');
+  const mcd = (a, b) => (b ? mcd(b, a % b) : Math.abs(a));
+  const par = t => (String(t).startsWith('−') ? `(${t})` : String(t));
+  // La semisuma y la semidiferencia, como fracciones de la ecuación.
+  const SEMIS = { frac: [[AL, ' + ', BE], '2'] }, SEMID = { frac: [[AL, ' − ', BE], '2'] };
+  // Números exactos (n/d)·√r, con r sin cuadrados: los valores notables y sus productos.
+  function EX(n, d = 1, r = 1) {
+    if (n === 0) return { n: 0, d: 1, r: 1 };
+    let k = 1;
+    for (let p = 2; p * p <= r; p++) while (r % (p * p) === 0) { r /= p * p; k *= p; }
+    n *= k; if (d < 0) { n = -n; d = -d; }
+    const m = mcd(n, d);
+    return { n: n / m, d: d / m, r };
+  }
+  const exM = (...xs) => xs.reduce((a, b) => EX(a.n * b.n, a.d * b.d, a.r * b.r));
+  const exV = a => a.n / a.d * Math.sqrt(a.r);
+  const exT = a => (a.n === 0 ? '0' : `${a.n < 0 ? '−' : ''}${Math.abs(a.n) === 1 && a.r > 1 ? '' : Math.abs(a.n)}${a.r > 1 ? '√' + a.r : ''}${a.d > 1 ? '/' + a.d : ''}`);
+  const exN = a => EX(-a.n, a.d, a.r);
+  // El valor exacto de sen o cos en un ángulo notable (múltiplo de 30° o de 45°); null si no lo es.
+  function NOT(fn, g) {
+    const v = (fn === 'sen' ? S : C)(g), s = v < 0 ? -1 : 1, a = Math.abs(v), es = w => Math.abs(a - w) < 1e-9;
+    return es(0) ? EX(0) : es(0.5) ? EX(s, 2) : es(Math.SQRT2 / 2) ? EX(s, 2, 2) : es(Math.sqrt(3) / 2) ? EX(s, 2, 3) : es(1) ? EX(s) : null;
+  }
+  const otra = fn => (fn === 'sen' ? 'cos' : 'sen');
+  const nx = k => (k === 1 ? 'x' : `${k}x`);
+  function azar(sem) {
+    let q = (sem * 2654435761 + 1717171) >>> 0;
+    const rr = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+    rr.ent = (lo, hi) => lo + Math.floor(rr() * (hi - lo + 1));
+    rr.uno = xs => xs[Math.floor(rr() * xs.length)];
+    return rr;
+  }
+  // Opciones de «Ahora tú»: la correcta y los distractores sin repetir texto (la app las baraja). Cada distractor es
+  // [id, texto, código de error, explicación].
+  function opcionesTR(correcta, distractores) {
+    const vistos = new Set([correcta]), ops = [{ id: 'c', texto: correcta, correcta: true }];
+    for (const d of distractores) {
+      if (!d || d[1] === null || d[1] === undefined || vistos.has(d[1])) continue;
+      vistos.add(d[1]);
+      ops.push({ id: d[0], texto: d[1], error: d[2], siFuera: d[3] });
+    }
+    return ops.slice(0, 5);
+  }
+  // Un caso de «Ahora tú» que no repite un ejemplo, la predicción ni «Así se resuelve» de su idea.
+  const firma = x => Kit.plano(x).replace(/\s+/g, ' ').trim();
+  // La expresión de una pregunta, sin su envoltura: «Escribe sen 70° + sen 30° como producto.» y «¿Qué producto es igual a
+  // sen 70° + sen 30°?» son el mismo caso.
+  const nucleoE = x => firma(x).replace(/^(?:Escribe |Calcula (?:E = )?|Simplifica E = |¿Qué (?:producto|suma|resta|tangente) es igual a |¿Cuánto vale (?:E = )?|¿A qué es igual )/, '').replace(/(?: como (?:producto|suma))?[.?]$/, '');
+  function sinRepetir(caso, sem, idea) {
+    const previos = new Set((idea.ejemplos || []).map(e => nucleoE(e.enunciado)).concat([nucleoE(idea.predice.pregunta)]));
+    if (idea.resuelve) for (let s = 0; s < 12; s++) previos.add(nucleoE(idea.resuelve.generar(s).enunciado));
+    for (let i = 0; i < 300; i++) {
+      const c = caso(azar(sem * 7 + 17 + i * 7919));
+      if (c && c.opciones.length >= 4 && !previos.has(nucleoE(c.pregunta))) return c;
+    }
+    throw new Error(`${caso.name}: no salió un caso distinto de los ejemplos`);
+  }
+  const ciclo = (xs, sem) => xs[((sem % xs.length) + xs.length) % xs.length];
+
+  // ---------- Figuras: una rueda de radio 1 con puntos en su aro (pieza trig-pos) ----------
+  const VR = { x: [-1.6, 1.6], y: [-1.45, 1.35] };
+  const ladoDe = g => (C(g) >= -1e-9 ? (S(g) >= -1e-9 ? 'ne' : 'se') : (S(g) >= -1e-9 ? 'no' : 'so'));
+  const enAro = (g, rotulo, extra = {}) => Object.assign({ x: C(g), y: S(g), color: 'h', rotulo, lado: ladoDe(g) }, extra);
+  const giro = (de, a, r, rotulo, extra = {}) => Object.assign({ de, a, r, espiral: 0, flecha: false, color: 'h', rotulo }, extra);
+  // La altura de un punto: del diámetro horizontal al punto (naranja). El avance: del diámetro vertical al punto (turquesa).
+  const altura = (x, y, extra = {}) => (Math.abs(y) < 1e-9 ? [] : [Object.assign({ de: [x, 0], a: [x, y], color: 'o' }, extra)]);
+  const avance = (x, y, extra = {}) => (Math.abs(x) < 1e-9 ? [] : [Object.assign({ de: [0, y], a: [x, y], color: 'i' }, extra)]);
+  const medio = (a, b) => [(C(a) + C(b)) / 2, (S(a) + S(b)) / 2];
+  const RUEDA = (tipo, extra = {}) => Object.assign({ ventana: VR, nombres: ['', ''], numeros: 0, objeto: { tipo, r: 1 } }, extra);
+  const fig = datos => ({ pieza: 'trig-pos', datos, estado: {} });
+  // Las manijas del juego: un punto del aro que gira (geometría de trig-plano, que trig-pos reexporta).
+  const manija = (id, etiqueta, datosDe, clave) => ({ id, etiqueta, color: 'c-h',
+    donde: val => TPOS.enPx(datosDe(val), C(val[clave]), S(val[clave])),
+    mover: (pt, val) => ({ [clave]: TPOS.anguloDe(datosDe(val), pt, { cerca: val[clave] }) }) });
+  // Valores notables que van en Datos.
+  const DN = {
+    not: 'sen 30° = cos 60° = 1/2; sen 45° = cos 45° = √2/2; sen 60° = cos 30° = √3/2.',
+    ejes: 'sen 90° = 1, cos 90° = 0, sen 180° = 0 y cos 180° = −1.',
+    par: 'cos(−x) = cos x y sen(−x) = −sen x.',
+    sup: 'sen(180° − x) = sen x y cos(180° − x) = −cos x.',
+    cof: 'cos x = sen(90° − x) y sen x = cos(90° − x).',
+    semis: 'Semisuma: la mitad de la suma de dos ángulos. Semidiferencia: la mitad de su resta.',
+  };

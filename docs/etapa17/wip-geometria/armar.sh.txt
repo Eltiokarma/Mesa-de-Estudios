@@ -1,0 +1,6 @@
+#!/bin/bash
+# Arma la unidad desde sus partes y deja una copia que carga desde el scratch (rutas absolutas).
+D=/tmp/claude-0/s/270121874815/scratchpad/geometria
+cat $D/partes/p*.js > $D/poliedros.js
+sed "s#'\.\./\.\./\.\./nucleo#'/home/user/mesa-de-estudios/nucleo#g" $D/poliedros.js > $D/poliedros.prueba.js
+node -e "require('$D/poliedros.prueba.js')" && echo carga

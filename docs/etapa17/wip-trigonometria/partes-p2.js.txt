@@ -1,0 +1,312 @@
+
+  // ======================= Idea 2: resta a producto =======================
+  // Cambia: los ángulos α y β de dos reflectores, los dos en el primer cuarto de vuelta, con P siempre más arriba.
+  // · Permanece: la rueda de bicicleta de radio 1. · Progresa: la cuerda PQ con su parte vertical (la resta de alturas) y
+  // su parte horizontal (la resta de avances). · Se reserva: una semisuma mayor que 90° (la predicción): P queda más
+  // abajo. · Debe verse: que la resta de alturas depende de dónde están los dos, no solo de su separación.
+  function dosRef(a, b, o = {}) {
+    const K = [C(a), S(b)];   // la esquina del triángulo de la cuerda: debajo (o encima) de P, a la altura de Q
+    return RUEDA('bici', {
+      arcos: o.arcos === false ? [] : [giro(0, b, 0.3, 'β'), giro(0, a, 0.62, 'α')].filter(x => Math.abs(x.a - x.de) > 1e-9),
+      rayos: o.rayos || [],
+      segmentos: [
+        { de: [C(b), S(b)], a: [C(a), S(a)], grosor: 'contorno' },
+        ...(o.catetos === false ? [] : [
+          ...(Math.abs(K[0] - C(b)) < 1e-9 ? [] : [{ de: [C(b), S(b)], a: K, color: 'i' }]),
+          ...(Math.abs(K[1] - S(a)) < 1e-9 ? [] : [{ de: K, a: [C(a), S(a)], color: 'o' }])]),
+        ...(o.segmentos || []),
+      ],
+      puntos: [enAro(a, o.p || 'P'), enAro(b, o.q || 'Q', o.ladoQ ? { lado: o.ladoQ } : {}), ...(o.puntos || [])],
+      rotulos: o.rotulos || [],
+      alt: o.alt || `Rueda de bicicleta de radio 1 con el reflector P en ${a}° y el reflector Q en ${b}°, unidos por una cuerda; P está ${fx(Math.abs(S(a) - S(b)))} más ${S(a) >= S(b) ? 'arriba' : 'abajo'} que Q`,
+    });
+  }
+  const juego2 = val => dosRef(val.a, val.b, { arcos: false });
+  function lectura2(a, b) {
+    const d = S(a) - S(b);
+    return ['sen ', AL, ' − sen ', BE, ` ${igu(d)} ${fx(d)}`, SEP, `P está ${fx(d)} más arriba que Q`];
+  }
+  const D2 = {
+    rs: 'sen α − sen β = 2 cos((α + β)/2) sen((α − β)/2).',
+    rc: 'cos α − cos β = −2 sen((α + β)/2) sen((α − β)/2).',
+  };
+  const fD2 = fn => (fn === 'sen' ? D2.rs : D2.rc);
+  // Ejemplos de la idea 2 (cuentas rehechas aparte en la prueba propia, con el juez de plantillas/trig-transformaciones).
+  const EJEMPLOS_2 = [
+    { nivel: 1, titulo: 'Resta de senos', enunciado: 'Escribe sen 70° − sen 30° como producto.',
+      datos: [D2.rs],
+      solucion: [{ texto: 'La semisuma es 50° y la semidiferencia, 20°. En la resta de senos las razones se cruzan: coseno de la semisuma y seno de la semidiferencia.', ecuacion: ['sen 70° − sen 30° = 2 cos 50° sen 20°'] }],
+      respuesta: [dF('2 cos 50° sen 20°')] },
+    { nivel: 1, titulo: 'Resta de cosenos', enunciado: 'Escribe cos 70° − cos 30° como producto.',
+      datos: [D2.rc],
+      solucion: [{ texto: 'Con la misma semisuma y la misma semidiferencia, la resta de cosenos lleva dos senos y un menos delante:', ecuacion: ['cos 70° − cos 30° = −2 sen 50° sen 20°'] }],
+      respuesta: [dF('−2 sen 50° sen 20°')] },
+    { nivel: 1, titulo: 'Con una letra', enunciado: 'Escribe sen 7x − sen 3x como producto.',
+      datos: [D2.rs],
+      solucion: [{ texto: 'La semisuma de 7x y 3x es 5x, y la semidiferencia, 2x:', ecuacion: ['sen 7x − sen 3x = 2 cos 5x sen 2x'] }],
+      respuesta: [dF('2 cos 5x sen 2x')] },
+    { nivel: 1, titulo: 'El menos de los cosenos', enunciado: 'Escribe cos 6x − cos 2x como producto.',
+      datos: [D2.rc],
+      solucion: [{ texto: 'La semisuma es 4x y la semidiferencia, 2x. El menos de adelante no se pierde:', ecuacion: ['cos 6x − cos 2x = −2 sen 4x sen 2x'] }],
+      respuesta: [dF('−2 sen 4x sen 2x')] },
+    { nivel: 1, titulo: '¿Positiva o negativa?', enunciado: 'Sin calcular los senos, ¿qué signo tiene sen 130° − sen 70°?',
+      datos: [D2.rs, 'El coseno es negativo entre 90° y 180°.'],
+      solucion: [{ texto: 'La semisuma es 100° y la semidiferencia, 30°. El seno de 30° es positivo, pero el coseno de 100° es negativo: el producto es negativo.', ecuacion: ['sen 130° − sen 70° = 2 cos 100° sen 30°'] }],
+      respuesta: [neg('Negativa'), ': 130° está más lejos de 90° que 70°'] },
+    { nivel: 2, titulo: 'Valor exacto con senos', enunciado: 'Calcula sen 75° − sen 15°.',
+      datos: [D2.rs, DN.not],
+      solucion: [{ texto: 'La semisuma es 45° y la semidiferencia, 30°: las dos son notables.', ecuacion: ['sen 75° − sen 15° = 2 cos 45° sen 30°'] },
+        { texto: 'Se reemplazan los valores:', ecuacion: ['2 · √2/2 · 1/2 = √2/2'] }],
+      respuesta: [dF('√2/2')] },
+    { nivel: 2, titulo: 'Valor exacto con cosenos', enunciado: 'Calcula cos 75° − cos 15°.',
+      datos: [D2.rc, DN.not],
+      solucion: [{ texto: 'Con semisuma 45° y semidiferencia 30°:', ecuacion: ['cos 75° − cos 15° = −2 sen 45° sen 30°'] },
+        { texto: 'Sale negativa, como debe: el coseno de 75° es menor que el de 15°.', ecuacion: ['−2 · √2/2 · 1/2 = −√2/2'] }],
+      respuesta: [dF('−√2/2')] },
+    { nivel: 2, titulo: 'El orden al revés', enunciado: 'Escribe cos 2x − cos 6x como producto.',
+      datos: [D2.rc, DN.par],
+      solucion: [{ texto: 'La semisuma es 4x. La semidiferencia se resta en el orden escrito y sale negativa, −2x:', ecuacion: ['cos 2x − cos 6x = −2 sen 4x sen(−2x)'] },
+        { texto: 'El seno de un ángulo opuesto es el opuesto del seno, así que los dos menos se van:', ecuacion: ['−2 sen 4x · (−sen 2x) = 2 sen 4x sen 2x'] }],
+      respuesta: [dF('2 sen 4x sen 2x')] },
+    { nivel: 2, titulo: 'Dos reflectores', enunciado: 'En una rueda de bicicleta de 35 cm de radio, un reflector está a 80° y otro a 20°, medidos desde la derecha. ¿Cuánto más arriba está el primero?',
+      datos: [D2.rs, 'La altura sobre el eje es el radio por el seno del ángulo.', 'sen 30° = 1/2 y cos 50° ≈ 0,643.'],
+      figura: fig(dosRef(80, 20, { arcos: false, catetos: false, p: '80°', q: '20°', alt: 'Rueda de bicicleta con un reflector a 80° y otro a 20°, unidos por una cuerda' })),
+      solucion: [{ texto: 'Cada altura es 35 cm por el seno de su ángulo. Se saca el 35 y se transforma la resta, con semisuma 50° y semidiferencia 30°:', ecuacion: ['35 · (sen 80° − sen 20°) = 35 · 2 cos 50° sen 30°'] },
+        { texto: 'Como sen 30° vale 1/2, el 2 se va:', ecuacion: ['35 · 2 · 0,643 · 1/2 ≈ 22,5 cm'] }],
+      respuesta: ['Unos ', dF('22,5 cm')] },
+    { nivel: 2, titulo: 'Queda un solo seno', enunciado: 'Simplifica E = sen 80° − sen 40°.',
+      datos: [D2.rs, 'cos 60° = 1/2.'],
+      solucion: [{ texto: 'La semisuma es 60° y la semidiferencia, 20°:', ecuacion: ['E = 2 cos 60° sen 20°'] },
+        { texto: 'Como cos 60° vale 1/2, queda un solo seno:', ecuacion: ['E = 2 · 1/2 · sen 20° = sen 20°'] }],
+      respuesta: ['E = ', dF('sen 20°')] },
+    { nivel: 3, titulo: 'Un coseno menos un seno', enunciado: 'Simplifica E = cos 10° − sen 40°.',
+      alternativas: ['−sen 20°', 'sen 20°', '2 sen 20°', '√3 sen 20°'],
+      datos: [D2.rc, DN.cof, DN.par, 'sen 30° = 1/2 y cos 30° = √3/2.'],
+      solucion: [{ texto: 'La fórmula pide dos cosenos. El seno de 40° es el coseno de su complemento, 50°:', ecuacion: ['E = cos 10° − cos 50°'] },
+        { texto: 'La semisuma es 30° y la semidiferencia, −20°. Los dos menos se van:', ecuacion: ['E = −2 sen 30° sen(−20°) = 2 · 1/2 · sen 20° = sen 20°'] },
+        { texto: [neg('A'), ' olvida que sen(−20°) es negativo. ', neg('C'), ' no reemplaza sen 30° por 1/2. ', neg('D'), ' pone cos 30° donde va sen 30°.'] }],
+      respuesta: [neg('B'), ': ', 'E = ', dF('sen 20°')] },
+    { nivel: 3, titulo: 'Tres senos', enunciado: 'Calcula E = sen 70° − sen 50° − sen 10°.',
+      alternativas: ['sen 10°', '2 sen 10°', '0', '(√3 − 1) sen 10°'],
+      datos: [D2.rs, 'cos 60° = 1/2 y sen 60° = √3/2.'],
+      solucion: [{ texto: 'Los dos primeros tienen semisuma 60° y semidiferencia 10°:', ecuacion: ['sen 70° − sen 50° = 2 cos 60° sen 10° = sen 10°'] },
+        { texto: 'Al restar el tercero, todo se cancela:', ecuacion: ['E = sen 10° − sen 10° = 0'] },
+        { texto: [neg('A'), ' se detiene antes de restar sen 10°. ', neg('B'), ' lo suma en vez de restarlo. ', neg('D'), ' usa sen 60° donde va cos 60°: √3 sen 10° − sen 10°.'] }],
+      respuesta: [neg('C'), ': ', 'E = ', dF('0')] },
+    { nivel: 3, titulo: 'Resta de cuadrados', enunciado: 'Simplifica E = sen²5x − sen²3x.',
+      alternativas: ['sen²2x', '4 sen 8x sen 2x', 'sen 8x', 'sen 8x sen 2x'],
+      datos: ['a² − b² = (a + b)(a − b).', D1.sp, D2.rs, 'sen 2x = 2 sen x cos x.'],
+      solucion: [{ texto: 'Es una diferencia de cuadrados: una suma por una resta, y cada una se transforma.', ecuacion: ['E = (sen 5x + sen 3x)(sen 5x − sen 3x)', SEP, 'E = (2 sen 4x cos x)(2 cos 4x sen x)'] },
+        { texto: 'Se reordena para armar dos ángulos dobles:', ecuacion: ['E = (2 sen 4x cos 4x)(2 sen x cos x) = sen 8x sen 2x'] },
+        { texto: [neg('A'), ' resta los ángulos dentro del cuadrado. ', neg('B'), ' arma los ángulos dobles y deja además el 4. ', neg('C'), ' suma los ángulos y pierde el otro factor.'] }],
+      respuesta: [neg('D'), ': ', 'E = ', dF('sen 8x sen 2x')] },
+    { nivel: 3, titulo: 'Ángulos que suman 180°', enunciado: 'Si α + β = 180°, ¿a qué es igual cos α − cos β?',
+      alternativas: ['0', '2 sen((α − β)/2)', '−2 cos((α − β)/2)', '2 cos β', '−2 sen((α − β)/2)'],
+      datos: [D2.rc, 'sen 90° = 1.'],
+      solucion: [{ texto: 'La semisuma es 90°, y su seno vale 1:', ecuacion: ['cos α − cos β = −2 sen 90° sen((α − β)/2) = −2 sen((α − β)/2)'] },
+        { texto: [neg('A'), ' es lo que vale la suma cos α + cos β, no la resta. ', neg('B'), ' pierde el menos. ', neg('C'), ' pone coseno donde va seno. ', neg('D'), ' tiene el signo al revés: la resta es 2 cos α, y cos α es el opuesto de cos β.'] }],
+      respuesta: [neg('E'), ': ', dF('−2 sen((α − β)/2)')] },
+    { nivel: 3, titulo: 'Cuatro cosenos', enunciado: 'Simplifica E = cos x − cos 3x + cos 5x − cos 7x.',
+      alternativas: ['4 sen x cos 2x sen 4x', '−4 sen x cos 2x sen 4x', '2 sen x cos 2x sen 4x', '4 sen x sen 2x sen 4x'],
+      datos: [D2.rc, D2.rs, DN.par],
+      solucion: [{ texto: 'Se agrupa en dos restas con la misma semisuma, 4x: el primero con el último y los dos del medio.', ecuacion: ['cos x − cos 7x = 2 sen 4x sen 3x', SEP, 'cos 5x − cos 3x = −2 sen 4x sen x'] },
+        { texto: 'Se saca 2 sen 4x y queda una resta de senos, con semisuma 2x y semidiferencia x:', ecuacion: ['E = 2 sen 4x (sen 3x − sen x) = 2 sen 4x · 2 cos 2x sen x'] },
+        { texto: [neg('B'), ' pierde un signo al transformar cos x − cos 7x. ', neg('C'), ' pierde el 2 de la última transformación. ', neg('D'), ' no cruza las razones en la resta de senos.'] }],
+      respuesta: [neg('A'), ': ', 'E = ', dF('4 sen x cos 2x sen 4x')] },
+  ];
+  const MUNDO2 = {
+    hecho: 'En el solsticio, el Sol casi no se mueve',
+    parrafos: [
+      'A lo largo del año, el Sol del mediodía se ve cada día un poco más alto o un poco más bajo. Ese cambio sigue a un seno: unos 23,4° por el seno de un ángulo x que avanza cerca de 1° por día, desde 0° en marzo hasta 90° en junio.',
+      ['Lo que cambia en diez días es una resta de senos, y la regla la convierte en producto:',
+        { linea: ['sen 10° − sen 0° = 2 cos 5° sen 5°', SEP, 'sen 90° − sen 80° = 2 cos 85° sen 5°'] },
+        'La semidiferencia es la misma, pero el coseno de 5° es casi 1 y el de 85° es casi 0. Por eso en marzo el Sol cambia unos 4° en diez días y en junio casi nada: solsticio quiere decir «Sol quieto».'],
+    ],
+    pregunta: {
+      texto: '¿En cuáles diez días cambia más la altura del Sol del mediodía: cuando x pasa de 40° a 50°, o cuando pasa de 60° a 70°?',
+      opciones: [
+        { id: 'c', texto: 'De 40° a 50°: su semisuma es menor', correcta: true },
+        { id: 'mayor', texto: 'De 60° a 70°: sus senos son más grandes', error: 'TRF-ORDEN', siFuera: 'Los senos sí son más grandes cerca de 70°. Pero el cambio es su resta, y la resta lleva el coseno de la semisuma, que se achica al acercarse a 90°.' },
+        { id: 'igual', texto: 'Igual en los dos: son diez días', error: 'TRF-SOLO-SEPARACION', siFuera: 'La semidiferencia sí es la misma, 5°. Pero el producto lleva además el coseno de la semisuma, que es 45° en un caso y 65° en el otro.' },
+      ],
+      porque: 'La resta de senos es el doble del coseno de la semisuma por el seno de la semidiferencia. La semidiferencia es 5° las dos veces, y el coseno de 45° es mayor que el de 65°.',
+    },
+    fuente: 'Merriam-Webster, «solstice» (del latín sol y sistere, detenerse); ritmo de la declinación del Sol, almanaque náutico.',
+  };
+  // ---------- «Así se resuelve» de la idea 2: el valor exacto de una resta ----------
+  function resuelve2(fn, a, b) {
+    const s = (a + b) / 2, d = (a - b) / 2, f1 = NOT(otra(fn), s), sd = NOT('sen', d), k = fn === 'sen' ? EX(2) : EX(-2), ok = exM(k, f1, sd);
+    const va = (fn === 'sen' ? S : C)(a), vb = (fn === 'sen' ? S : C)(b), prod = `${fn === 'sen' ? '2' : '−2'} ${otra(fn)} ${s}° sen ${d}°`;
+    return {
+      enunciado: [`Calcula ${fn} ${a}° − ${fn} ${b}°.`],
+      datos: [fD2(fn), DN.not, DN.sup],
+      dibujo: fig(dosRef(a, b, { arcos: false, p: `P: ${a}°`, q: `Q: ${b}°`, alt: `Rueda de bicicleta con el reflector P en ${a}° y el Q en ${b}°, unidos por una cuerda, con su parte vertical y su parte horizontal` })),
+      pasos: [
+        { tipo: 'pide', texto: ['Piden el valor exacto de una resta de dos ', NOMS[fn], `: cuánto más ${fn === 'sen' ? 'arriba' : 'a la derecha'} está P que Q.`] },
+        { tipo: 'datos', texto: ['Los ángulos no son notables, pero su semisuma y su semidiferencia sí. La semidiferencia se resta en el orden escrito:'], ecuacion: [{ frac: [`${a}° + ${b}°`, '2'] }, ` = ${s}°`, SEP, { frac: [`${a}° − ${b}°`, '2'] }, ` = ${d}°`] },
+        { tipo: 'regla', texto: [fn === 'sen' ? 'En la resta de senos las razones se cruzan: el doble del coseno de la semisuma por el seno de la semidiferencia.' : 'La resta de cosenos lleva dos senos y un menos delante: menos el doble del seno de la semisuma por el seno de la semidiferencia.'],
+          ecuacion: [`${fn} `, AL, ` − ${fn} `, BE, ` = ${fn === 'sen' ? '2' : '−2'} ${otra(fn)} `, SEMIS, ' sen ', SEMID] },
+        { tipo: 'cuentas', texto: [`Se reemplazan ${s}° y ${d}°, y después sus valores notables${s > 90 || d > 90 ? ', con el signo de su cuadrante' : ''}:`], ecuacion: [prod, SEP, `${fn === 'sen' ? '2' : '−2'} · ${par(exT(f1))} · ${par(exT(sd))} = ${exT(ok)}`] },
+        { tipo: 'sentido', texto: [`Con calculadora, ${fn} ${a}° ≈ ${fx(va)} y ${fn} ${b}° ≈ ${fx(vb)}: su resta es unos ${fx(va - vb)}, y ${exT(ok)} ≈ ${fx(exV(ok))}. El signo dice que P quedó más ${fn === 'sen' ? (ok.n > 0 ? 'arriba' : 'abajo') : (ok.n > 0 ? 'a la derecha' : 'a la izquierda')} que Q.`] },
+      ],
+      respuesta: [dF(exT(ok))],
+    };
+  }
+  const RES2 = [['sen', 105, 15], ['cos', 165, 75], ['sen', 195, 75], ['cos', 105, 15], ['sen', 165, 105], ['cos', 195, 105]];
+  // ---------- «Ahora tú» de la idea 2 ----------
+  // A (nivel 1): qué producto es. Errores: TR16, TRF-CRUCE, TRF-SIGNO, TRF-SIN-MITAD.
+  function casoForma2(rr) {
+    const fn = rr.uno(['sen', 'cos']), s = 10 * rr.ent(3, 8), d = 10 * rr.ent(1, 3);
+    if (s === d || s === 90) return null;
+    const a = s + d, b = s - d, ok = fn === 'sen' ? `2 cos ${s}° sen ${d}°` : `−2 sen ${s}° sen ${d}°`;
+    return {
+      pregunta: [`¿Qué producto es igual a ${fn} ${a}° − ${fn} ${b}°?`], datos: [fD2(fn)],
+      opciones: opcionesTR(ok, [
+        ['lineal', `${fn} ${a - b}°`, 'TR16', `Restaste los ángulos: ${a}° − ${b}° = ${a - b}°. Eso serviría si el ${NOM[fn]} de una resta fuera la resta de los ${NOMS[fn]}, y no lo es.`],
+        ['cruce', fn === 'sen' ? `2 sen ${s}° cos ${d}°` : `2 cos ${s}° cos ${d}°`, 'TRF-CRUCE', fn === 'sen'
+          ? 'La semisuma y la semidiferencia están bien. Pero ese producto es el de la suma de senos; en la resta las razones se cruzan.'
+          : 'La semisuma y la semidiferencia están bien. Pero ese producto es el de la suma de cosenos; en la resta salen dos senos y un menos.'],
+        ['signo', fn === 'sen' ? `−2 cos ${s}° sen ${d}°` : `2 sen ${s}° sen ${d}°`, 'TRF-SIGNO', fn === 'sen'
+          ? 'Las razones y los ángulos están bien. Pero el menos de adelante es de la resta de cosenos; la de senos no lo lleva.'
+          : `Las razones y los ángulos están bien. Falta el menos de adelante: el coseno baja cuando el ángulo crece, y cos ${a}° es menor que cos ${b}°.`],
+        ['sinmitad', fn === 'sen' ? `2 cos ${a + b}° sen ${a - b}°` : `−2 sen ${a + b}° sen ${a - b}°`, 'TRF-SIN-MITAD', `Las razones y el signo están bien. Falta sacar la mitad: van la semisuma, ${s}°, y la semidiferencia, ${d}°.`],
+      ]),
+      solucion: { texto: 'Se sacan la semisuma y la semidiferencia, en el orden de la resta, y se ponen en la fórmula.', ecuacion: [{ frac: [`${a}° + ${b}°`, '2'] }, ` = ${s}°`, SEP, { frac: [`${a}° − ${b}°`, '2'] }, ` = ${d}°`, SEP, `${fn} ${a}° − ${fn} ${b}° = `, dF(ok)] },
+    };
+  }
+  // B (nivel 2): el valor exacto. Los ítems trf-01 de la prueba del curso no salen. Errores: TRF-SIN-DOS, TRF-CRUCE, TRF-SIGNO, TR16.
+  const FUERA2 = new Set(['cos 255° − cos 15°', 'cos 285° − cos 15°']);
+  function casoValor2(rr) {
+    const [a, b] = rr.uno(PARES_N), fn = rr.uno(['sen', 'cos']), s = (a + b) / 2, d = (a - b) / 2, E = `${fn} ${a}° − ${fn} ${b}°`;
+    if (FUERA2.has(E)) return null;
+    const f1 = NOT(otra(fn), s), sd = NOT('sen', d), k = fn === 'sen' ? EX(2) : EX(-2), ok = exM(k, f1, sd);
+    const sinDos = exM(fn === 'sen' ? EX(1) : EX(-1), f1, sd), cruce = exM(EX(2), NOT(fn, s), NOT('cos', d)), lineal = NOT(fn, a - b);
+    return {
+      pregunta: [`¿Cuánto vale ${E}?`], datos: [fD2(fn), DN.not, DN.sup],
+      opciones: opcionesTR(exT(ok), [
+        ['sindos', exT(sinDos), 'TRF-SIN-DOS', `Los valores notables y el signo están bien: sin el 2, el producto da ${exT(sinDos)}. Falta el 2 de la fórmula.`],
+        ['cruce', exT(cruce), 'TRF-CRUCE', `La semisuma, ${s}°, y la semidiferencia, ${d}°, están bien. Pero usaste el producto de la suma: 2 ${fn} ${s}° cos ${d}° da ${exT(cruce)}.`],
+        ['signo', exT(exN(ok)), 'TRF-SIGNO', fn === 'sen'
+          ? `El tamaño está bien. Revisa los signos: cos ${s}° es ${sgn(f1)} y sen ${d}° es ${sgn(sd)}; su producto es ${sgn(exM(f1, sd))}.`
+          : `El tamaño está bien. Revisa los signos: sen ${s}° es ${sgn(f1)}, sen ${d}° es ${sgn(sd)} y la fórmula lleva un menos delante.`],
+        ['lineal', exT(lineal), 'TR16', `Restaste los ángulos: ${fn} ${a - b}° = ${exT(lineal)}. Una resta de ${NOMS[fn]} no es el ${NOM[fn]} de la resta de los ángulos.`],
+      ]),
+      solucion: { texto: `La semisuma es ${s}° y la semidiferencia, ${d}°. Se reemplazan sus valores notables.`, ecuacion: [`${fn === 'sen' ? '2' : '−2'} ${otra(fn)} ${s}° sen ${d}° = ${fn === 'sen' ? '2' : '−2'} · ${par(exT(f1))} · ${par(exT(sd))} = `, dF(exT(ok))] },
+    };
+  }
+  // C (nivel 3): la resta con el ángulo menor adelante. Errores: TRF-ORDEN, TRF-CRUCE, TRF-SIN-MITAD, TR16.
+  const PARES_X = [[1, 3], [1, 5], [2, 4], [2, 6], [2, 8], [3, 5], [3, 7], [1, 7], [3, 9], [4, 6], [4, 10]];
+  function casoOrden2(rr) {
+    const [p, q] = rr.uno(PARES_X), fn = rr.uno(['sen', 'cos']), s = (p + q) / 2, d = (q - p) / 2;
+    const ok = fn === 'sen' ? `−2 cos ${nx(s)} sen ${nx(d)}` : `2 sen ${nx(s)} sen ${nx(d)}`;
+    return {
+      pregunta: [`¿Qué producto es igual a ${fn} ${nx(p)} − ${fn} ${nx(q)}?`], datos: [fD2(fn), DN.par],
+      opciones: opcionesTR(ok, [
+        ['orden', fn === 'sen' ? `2 cos ${nx(s)} sen ${nx(d)}` : `−2 sen ${nx(s)} sen ${nx(d)}`, 'TRF-ORDEN', `Los ángulos y las razones están bien. Pero restaste al revés: la semidiferencia de ${nx(p)} y ${nx(q)}, en ese orden, es −${nx(d)}, y su seno cambia el signo.`],
+        ['cruce', fn === 'sen' ? `−2 sen ${nx(s)} cos ${nx(d)}` : `2 cos ${nx(s)} cos ${nx(d)}`, 'TRF-CRUCE', fn === 'sen'
+          ? 'El signo está bien. Pero en la resta de senos van el coseno de la semisuma y el seno de la semidiferencia.'
+          : 'Ese producto es el de la suma de cosenos. En la resta van dos senos.'],
+        ['sinmitad', fn === 'sen' ? `−2 cos ${nx(p + q)} sen ${nx(q - p)}` : `2 sen ${nx(p + q)} sen ${nx(q - p)}`, 'TRF-SIN-MITAD', `El signo y las razones están bien. Falta sacar la mitad: la semisuma es ${nx(s)}, no ${nx(p + q)}.`],
+        ['lineal', `−${fn} ${nx(q - p)}`, 'TR16', `Restaste los ángulos: ${nx(p)} − ${nx(q)} = −${nx(q - p)}. Pero una resta de ${NOMS[fn]} no es el ${NOM[fn]} de la resta de los ángulos.`],
+      ]),
+      solucion: { texto: `La semisuma es ${nx(s)} y la semidiferencia, en el orden escrito, −${nx(d)}. El seno de un ángulo opuesto cambia el signo del producto.`, ecuacion: [`${fn} ${nx(p)} − ${fn} ${nx(q)} = `, dF(ok)] },
+    };
+  }
+
+  const MIRA2 = (() => {
+    const [mx, my] = medio(120, 80), K = [C(120), S(80)];
+    return RUEDA('bici', {
+      ventana: { x: [-1.25, 0.85], y: [-0.22, 1.32] },
+      arcos: [giro(0, 100, 0.3, '100°', { desde: 2 }), giro(100, 120, 0.75, '20°', { desde: 2 })],
+      rayos: [{ ang: 100, largo: 1.22, grosor: 'contorno', discontinua: true, punta: false, desde: 2 }],
+      segmentos: [
+        { de: [C(80), S(80)], a: [C(120), S(120)], grosor: 'contorno' },
+        { de: K, a: [C(120), S(120)], color: 'o' },
+        { de: [C(80), S(80)], a: K, color: 'i', desde: 5 },
+        { de: [0, 0], a: [C(120), S(120)], grosor: 'contorno', desde: 2 },
+      ],
+      puntos: [enAro(120, 'P'), enAro(80, 'Q', { lado: 'ne' }), { x: mx, y: my, rotulo: 'M', lado: 'n', desde: 2 }, { x: 0, y: 0, rotulo: 'O', lado: 'so' }],
+      alt: 'Rueda de bicicleta con P en 120° y Q en 80°: la cuerda PQ es perpendicular a OM, que apunta a 100°; P queda un poco más abajo y más a la izquierda que Q',
+    });
+  })();
+  const restaProducto = {
+    id: 'restas-producto',
+    titulo: 'Resta a producto',
+    pregunta: '¿Qué producto da la resta de dos senos o de dos cosenos?',
+    temas: ['Suma a producto'],
+    pieza: 'trig-pos',
+    aprendizaje: 'En la resta de senos las razones se cruzan; en la de cosenos salen dos senos y un menos. El orden fija el signo.',
+    actividad: 'Mover dos reflectores de una rueda de bicicleta y medir cuánto más arriba queda uno.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Dos reflectores', texto: ['Una bicicleta está volteada en el taller y su rueda, de radio 1, gira libre. En el aro hay dos reflectores: P, que giró un ángulo ', AL, ' desde la derecha, y Q, que giró un ángulo ', BE, '. Sus alturas sobre el eje de la rueda son los senos de esos ángulos.'],
+          pieza: 'trig-pos', dibujo: { datos: dosRef(60, 20), estado: {} } },
+        { titulo: 'Restar alturas', texto: 'La resta del seno de α menos el seno de β dice cuánto más arriba está P que Q. Si sale negativa, P está más abajo. El orden importa: al restar al revés sale el mismo número con el signo cambiado.' },
+        { titulo: 'La cuerda PQ', texto: 'La línea recta que une P con Q se llama cuerda. Para ir de Q a P por la cuerda se sube la resta de alturas, que en el dibujo es el tramo naranja, y se avanza hacia un lado la resta de avances, que es el tramo turquesa.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Mueve los dos reflectores en el primer cuarto de vuelta. Mira cuánto más arriba queda P que Q, y cómo cambia esa resta cuando los dos suben por la rueda sin cambiar su separación.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_2,
+    juega: {
+      consigna: 'La rueda de una bicicleta volteada tiene dos reflectores, P y Q. Muévelos y mira cuánto más arriba queda P.',
+      mision: {
+        texto: 'Haz que P quede exactamente 0,5 más arriba que Q.',
+        logrado: val => Math.abs(S(val.a) - S(val.b) - 0.5) < 1e-9,
+        bien: 'Listo: con P en lo más alto, que es 1, y Q a media altura.',
+      },
+      voz: '¿La resta depende solo de la separación?',
+      leyenda: [
+        { s: AL, t: 'el ángulo del reflector P' },
+        { s: BE, t: 'el ángulo del reflector Q' },
+        { s: dO('tramo naranja'), t: 'la resta de alturas' },
+        { s: dI('tramo turquesa'), t: 'la resta de avances' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'ángulo α de P', color: 'c-h', min: 40, max: 90, paso: 10, inicio: 60, unidad: '°', decimales: 0 },
+        { id: 'b', etiqueta: 'ángulo β de Q', color: 'c-h', min: 0, max: 30, paso: 10, inicio: 10, unidad: '°', decimales: 0 },
+      ],
+      dibujo: val => ({ datos: juego2(val), estado: {} }),
+      lectura: val => lectura2(val.a, val.b),
+      minimo: 3,
+      arrastres: [manija('ref-p', 'reflector P', juego2, 'a'), manija('ref-q', 'reflector Q', juego2, 'b')],
+    },
+    predice: {
+      pregunta: 'Con P en 50° y Q en 10°, P está unos 0,59 más arriba que Q. La rueda gira 70° más: P queda en 120° y Q en 80°. ¿Cómo queda P?',
+      datos: ['Las alturas se miden desde el eje de la rueda, que tiene radio 1.', 'Los dos reflectores siguen separados 40°.'],
+      voz: 'Mira por dónde pasa cada reflector.',
+      opciones: [
+        { id: 'c', texto: 'Más abajo que Q', correcta: true },
+        { id: 'igual', texto: 'Unos 0,59 más arriba: siguen igual de separados', error: 'TRF-SOLO-SEPARACION', siFuera: 'La separación sí es la misma. Pero la resta de alturas también depende de dónde están los dos: cerca de lo más alto, el aro casi no sube, y después baja.' },
+        { id: 'menos', texto: 'Más arriba que Q, pero menos de 0,59', error: 'TRF-ORDEN', siFuera: 'Bien visto que la resta se achica al subir por la rueda. Pero P ya pasó lo más alto, que está en 90°, y viene bajando: quedó más lejos de 90° que Q.' },
+        { id: 'misma', texto: 'A la misma altura que Q', error: 'TRF-SIMETRIA', siFuera: 'Estarían a la misma altura si quedaran a igual distancia de lo más alto, como 100° y 80°. Pero P quedó a 30° de los 90° y Q, a solo 10°.' },
+      ],
+      dibujo: { datos: dosRef(50, 10, { arcos: false, catetos: false, p: 'P: 50°', q: 'Q: 10°', alt: 'La rueda de bicicleta con el reflector P en 50° y el Q en 10°, unidos por una cuerda' }), estado: {} },
+      revelar: { datos: dosRef(120, 80, { arcos: false, p: 'P: 120°', q: 'Q: 80°', ladoQ: 'ne',
+        alt: 'Con P en 120° y Q en 80°, la cuerda baja de Q a P: P queda un poco más abajo que Q' }), estado: {} },
+      coincide: 'Coincide: P pasó lo más alto y quedó más abajo que Q.',
+      noCoincide: 'Revisemos: P ya pasó lo más alto de la rueda y viene bajando. Queda un poco más abajo que Q.',
+    },
+    mira: {
+      datos: MIRA2,
+      voz: 'La cuerda cruza a la línea del medio.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'Para ir de Q a P por la cuerda se sube la resta de alturas. Aquí sale negativa, así que en realidad se baja un poco.', ecuacion: ['sen 120° − sen 80° = subida de Q a P'] },
+        { estado: { corte: 2 }, texto: 'Como en la suma, el punto medio M está en la dirección de la semisuma. Media cuerda, de M a P, mide el seno de la semidiferencia, porque OP mide 1.', ecuacion: [{ frac: ['120° + 80°', '2'] }, ' = 100°', SEP, { frac: ['120° − 80°', '2'] }, ' = 20°', SEP, 'PQ = 2 sen 20°'] },
+        { estado: { corte: 3 }, texto: 'La cuerda es perpendicular a OM, que apunta a 100°. Una línea perpendicular cambia los papeles: su parte vertical lleva el coseno de 100°, y no el seno.', ecuacion: ['sen 120° − sen 80° = 2 cos 100° sen 20°'] },
+        { estado: { corte: 4 }, texto: 'El coseno de 100° es negativo, porque 100° ya pasó de 90°. Por eso la resta sale negativa y P queda más abajo que Q.', ecuacion: ['2 cos 100° sen 20° ≈ −0,12'] },
+        { estado: { corte: 5 }, texto: 'La parte horizontal de la cuerda lleva el seno de 100° y un menos delante: por arriba de la rueda, al girar se avanza hacia la izquierda.', ecuacion: ['cos 120° − cos 80° = −2 sen 100° sen 20°'] },
+      ],
+    },
+    regla: {
+      texto: 'Una resta de dos senos también es un producto, pero las razones se cruzan: el doble del coseno de la semisuma por el seno de la semidiferencia. Una resta de cosenos es menos el doble del seno de la semisuma por el seno de la semidiferencia. La semidiferencia se resta en el mismo orden que la expresión.',
+      ecuacion: ['sen ', AL, ' − sen ', BE, ' = 2 cos ', SEMIS, ' sen ', SEMID, SEP, 'cos ', AL, ' − cos ', BE, ' = −2 sen ', SEMIS, ' sen ', SEMID],
+      condicion: 'α y β están en la misma unidad y la semidiferencia respeta el orden de la resta; si se resta al revés, el resultado cambia de signo, porque el seno de un ángulo opuesto es el opuesto del seno.',
+      voz: 'En la resta, las razones se cruzan.',
+    },
+    mundo: MUNDO2,
+    resuelve: { generar: sem => resuelve2(...ciclo(RES2, sem)) },
+    ahoraTu: {
+      voz: 'Cuida el orden de la resta y el signo.',
+      generar(sem) { return sinRepetir(ciclo([casoForma2, casoValor2, casoOrden2], sem), sem, restaProducto); },
+    },
+  };

@@ -1,0 +1,543 @@
+/*
+ * Teoría de «Poliedros» (geometria.poliedros). Molde: docs/teoria.md. Propuesta: docs/etapa17/propuesta-geometria.md
+ * (etapa 17, 10 dic 2026; criterio delegado). Fuentes: docs/investigacion/etapas-17-20/geometria.poliedros.md (por
+ * verificar) y docs/investigacion/geometria-ideas-erroneas.md; Euclides, Elementos XIII; Euler (1750) y Lhuilier (1813).
+ * Compañera: Neri (nutria). Pieza: geo-figura en 3D; los sólidos se arman con su casco convexo (caras calculadas).
+ *
+ * Ficha de tarea
+ *   Promesa: contar caras, vértices y aristas sin olvidar lo oculto ni contar dos veces; usar C + V = A + 2 y el doble
+ *     conteo de las aristas; saber qué pide «regular» y por qué solo hay cinco; medir por dentro de un cubo y de un
+ *     tetraedro regular con un triángulo rectángulo.
+ *   Persona y condiciones: postulante de 5.º de secundaria, celular a 360 px, sin audio, quizás sin conexión.
+ *   Resultado observable: cuenta C, V y A de prismas, pirámides y sólidos pegados o cortados; halla el que falta con
+ *     Euler; cuenta aristas con los lados de las caras; reconoce los cinco regulares por n y m; calcula a√2, a√3 y a√6/3.
+ *   Orden de atención: 1.º la figura y su lectura · 2.º la pregunta · acción: «Comprobar» · fondo: Neri.
+ *   Duda que resuelve: «¿cuento lo que no se ve?», «¿cómo sé que no conté dos veces?» y «¿qué es lo más largo que cabe
+ *     en un cubo?».
+ *
+ * Notación (propuesta §5; es la del examen peruano): C caras, V vértices, A aristas; n los lados de la base (prisma o
+ * pirámide) o de cada cara (regular); m las caras que se juntan en cada vértice de un regular; a la arista (longitud);
+ * d la diagonal de una cara del cubo; D la diagonal del cubo; h la altura del tetraedro regular. Como A y C son
+ * magnitudes, ninguna figura lleva puntos con letras y ningún resuelto nombra una alternativa por su letra.
+ * Colores (propuesta §6): caras naranja (c-o); vértices turquesa (c-i); aristas violeta (c-f); ángulos carmín (c-h).
+ * En la idea 4: a naranja, d turquesa, D y h violeta. Sin verde (iba junto al naranja). El sólido va en tinta; el color
+ * aparece solo en lo que se está contando. En las figuras, lo pedido va con «?» o no va.
+ * Códigos: GE13 y GE11 documentados; GE-POLI1 a GE-POLI10, hipótesis (docs/investigacion/geometria-ideas-erroneas.md).
+ * Cuentas: contenido/teoria/geometria/poliedros.test.js rehace cada conteo con el casco convexo de un sólido armado
+ * aparte y cada longitud con coordenadas.
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../nucleo/kit/piezas/geo-figura.js'))
+    : fabrica(root.Kit, root.Kit.piezas['geo-figura']);
+  if (nodo) module.exports = def;
+  else root.Teoria.unidad(def);
+})(typeof self !== 'undefined' ? self : this, function (Kit, G) {
+  'use strict';
+  const U = G.util;
+  const GF = 'geo-figura';
+  const fig = (datos, estado = {}) => ({ pieza: GF, datos, estado });
+  const f = (x, d = 2) => Kit.formatear(x, d);
+  const dO = t => ({ v: 'c-o', t }), dI = t => ({ v: 'c-i', t }), dF = t => ({ v: 'c-f', t }), dH = t => ({ v: 'c-h', t });
+  const Y = '   y   ', FL = '   →   ', SEP = ';   ';
+  // Una relación que no se parte en dos líneas: sus espacios pasan a espacios duros (U+00A0); los separadores no
+  // (contenido/teoria/geometria/junto.test.js).
+  const junto = x => (typeof x === 'string' ? (x === Y || x === FL || x === SEP ? x : x.replace(/(?<! ) (?! )/g, ' ')) : Array.isArray(x) ? x.map(junto) : x && x.t ? Object.assign({}, x, { t: junto(x.t) }) : x);
+  function azar(s) {
+    let q = (s * 2654435761 + 12345) >>> 0;
+    const r = () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+    r.ent = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    r.de = l => l[Math.floor(r() * l.length)];
+    return r;
+  }
+  // Las opciones: la correcta y los errores que dan un valor distinto; siempre 4 si se puede. Con valor numérico, un
+  // distractor a menos del 2 % de la correcta se deja fuera. Con texto, se compara el texto.
+  function ops(correcta, distractores, fmt = x => `${x}`, n = 4) {
+    const cv = typeof correcta === 'object' ? correcta : { valor: correcta, texto: fmt(correcta) };
+    const vistos = new Set([cv.texto]);
+    const out = [{ id: 'c', texto: cv.texto, correcta: true }];
+    for (const d of distractores) {
+      if (d.valor !== undefined && cv.valor !== undefined) {
+        if (!Number.isFinite(d.valor) || d.valor <= 0) continue;
+        if (Math.abs(d.valor - cv.valor) < 0.02 * Math.abs(cv.valor) || d.valor === cv.valor) continue;
+      }
+      const txt = d.texto || fmt(d.valor);
+      if (vistos.has(txt)) continue;
+      vistos.add(txt);
+      out.push({ id: d.id, texto: txt, error: d.error, siFuera: d.siFuera });
+    }
+    return out.slice(0, n);
+  }
+  // «Ahora tú» no repite un ejemplo de su idea ni la predicción: firma de números y pregunta.
+  const firmaDe = t => { const q = Kit.plano(t); return `${(q.match(/\d+(?:,\d+)?/g) || []).join(' ')}|${((q.match(/¿[^?]*\?/g) || []).pop() || '').replace(/\d+(?:,\d+)?/g, '#')}`; };
+  const firmasDe = (ejs, mas = []) => new Set(ejs.map(e => firmaDe(e.enunciado)).concat(mas.map(firmaDe)));
+  function conCuatro(caso, r, vetadas) {
+    for (let i = 0; i < 400; i++) { const c = caso(r); if (c && c.opciones.length >= 4 && !(vetadas && vetadas.has(firmaDe(c.pregunta)))) return c; }
+    throw new Error(`${caso.name}: no salieron cuatro opciones distintas`);
+  }
+  const pt = (id, p, o = {}) => Object.assign({ id, x: p[0], y: p[1], z: p[2] }, o);
+
+  // ---------- Casco convexo: caras calculadas y orientadas hacia fuera ----------
+  const res = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const pto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const uni = v => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+  function casco(P) {
+    const caras = [], vistas = new Set(), n = P.length;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) {
+      const c = cruz(res(P[j], P[i]), res(P[k], P[i]));
+      if (Math.hypot(...c) < 1e-9) continue;
+      let nr = uni(c), d = pto(nr, P[i]);
+      const lados = P.map(p => pto(nr, p) - d);
+      if (lados.every(x => x >= -1e-7)) { nr = nr.map(x => -x); d = -d; } else if (!lados.every(x => x <= 1e-7)) continue;
+      const cop = P.map((p, m) => m).filter(m => Math.abs(pto(nr, P[m]) - d) < 1e-7), clave = cop.join(',');
+      if (vistas.has(clave)) continue;
+      vistas.add(clave);
+      const cen = cop.reduce((s, m) => [s[0] + P[m][0] / cop.length, s[1] + P[m][1] / cop.length, s[2] + P[m][2] / cop.length], [0, 0, 0]);
+      const u = uni(res(P[cop[0]], cen)), w = cruz(nr, u);
+      caras.push(cop.sort((a, b) => Math.atan2(pto(res(P[a], cen), w), pto(res(P[a], cen), u)) - Math.atan2(pto(res(P[b], cen), w), pto(res(P[b], cen), u))));
+    }
+    const aristas = new Set();
+    for (const c of caras) c.forEach((a, m) => { const b = c[(m + 1) % c.length]; aristas.add(a < b ? `${a}-${b}` : `${b}-${a}`); });
+    return { caras, aristas: [...aristas].map(k => k.split('-').map(Number)), V: n, A: aristas.size, C: caras.length };
+  }
+  const TD = { giro: -28, alza: 22 }, ALZA = 22;
+  const VISTA = { x: [-2.4, 2.4], y: [-2.3, 2.3] };
+  // Gesto directo (docs/teoria.md §4b): se agarra un vértice y se gira el sólido alrededor del eje vertical, para ver
+  // lo que estaba detrás. enPlano invierte la proyección en el plano horizontal del vértice.
+  const enPantalla = (datos, p) => G.aPantalla(datos, p);
+  const enPlano = (datos, O, e1, e2, p) => {
+    const g = G.geometria(datos), a = g.S(O), b = g.S([O[0] + e1[0], O[1] + e1[1], O[2] + e1[2]]), c = g.S([O[0] + e2[0], O[1] + e2[1], O[2] + e2[2]]);
+    const m = [b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]], x = p.x - a[0], y = p.y - a[1], det = m[0] * m[3] - m[2] * m[1];
+    return [(x * m[3] - m[2] * y) / det, (m[0] * y - x * m[1]) / det];
+  };
+  const agarre = P => P.find(p => Math.hypot(p[0], p[2]) > 0.5);
+  const camara = { id: 'giro', etiqueta: 'girar el sólido', min: -90, max: 90, paso: 15, inicio: -30, unidad: '°', decimales: 0 };
+  const giraArrastre = (puntos, figura) => ({
+    id: 'girar', etiqueta: 'vértice para girar el sólido',
+    donde: v => enPantalla(figura(v), agarre(puntos(v))),
+    mover: (p, v) => {
+      const q = agarre(puntos(v)), [u, w] = enPlano(figura(v), [0, q[1], 0], [1, 0, 0], [0, 0, 1], p);
+      const g = U.grados(Math.atan2(q[2], q[0])) - U.grados(Math.atan2(w, u)) + v.giro;
+      return { giro: ((g + 180) % 360 + 360) % 360 - 180 };
+    },
+  });
+  const tdGiro = g => ({ giro: g, alza: ALZA });
+  const regular = (n, R, y, g0 = 90) => Array.from({ length: n }, (_, k) => { const t = U.rad(g0 + 360 * k / n); return [R * Math.cos(t), y, R * Math.sin(t)]; });
+  const SOLIDOS = {
+    prisma: n => [...regular(n, 1.5, -1.1), ...regular(n, 1.5, 1.1)],
+    piramide: n => [...regular(n, 1.6, -1.1), [0, 1.5, 0]],
+    bipiramide: n => [...regular(n, 1.6, 0), [0, 1.7, 0], [0, -1.7, 0]],
+    caja: (w = 1.7, h = 1, p = 1.2) => [-1, 1].flatMap(y => [[-w, y * h, -p], [w, y * h, -p], [w, y * h, p], [-w, y * h, p]]),
+    tetraedro: () => [...regular(3, 1.6, -0.8, 60), [0, -0.8 + 1.6 * Math.sqrt(2), 0]],
+    cubo: () => [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * 1.1, y * 1.1, z * 1.1]))),
+    octaedro: () => [[1.7, 0, 0], [-1.7, 0, 0], [0, 1.7, 0], [0, -1.7, 0], [0, 0, 1.7], [0, 0, -1.7]],
+    dodecaedro: () => { const p = (1 + Math.sqrt(5)) / 2, q = 1 / p, e = 0.95; return [...[-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z]))), ...[-1, 1].flatMap(a => [-1, 1].flatMap(b => [[0, a * q, b * p], [a * q, b * p, 0], [a * p, 0, b * q]]))].map(v => v.map(x => x * e)); },
+    icosaedro: () => { const p = (1 + Math.sqrt(5)) / 2, e = 0.95; return [-1, 1].flatMap(a => [-1, 1].flatMap(b => [[0, a, b * p], [a, b * p, 0], [b * p, 0, a]])).map(v => v.map(x => x * e)); },
+    // Dos tetraedros regulares iguales pegados por una cara (arista 2,6).
+    dosTetraedros: () => { const L = 2.6, R = L / Math.sqrt(3), h = L * Math.sqrt(6) / 3; return [...regular(3, R, 0, 60), [0, h, 0], [0, -h, 0]]; },
+    // Un prisma con una pirámide de la misma base encima (una «torre con techo»).
+    torre: n => [...regular(n, 1.4, -1.5), ...regular(n, 1.4, 0.3), [0, 1.7, 0]],
+  };
+  // Caras que miran hacia quien ve el dibujo (la misma cuenta de la pieza: área de pantalla con signo).
+  const alFrente = (d, P, caras) => { const g = G.geometria(d); return caras.filter(c => U.area(c.map(i => { const s = g.S(P[i]); return [s[0], -s[1]]; })) > 1e-9); };
+  // solidoFig(P, alt, o): o.vertices: los vértices como puntos turquesa; o.opaco: solo lo que se ve desde afuera (sin
+  // aristas discontinuas); o.tresD, o.vista, o.alto; o.mas: más capas (regiones, segmentos, rótulos).
+  function solidoFig(P, alt, o = {}) {
+    const h = casco(P);
+    const d = { alt, tresD: o.tresD || TD, vista: o.vista || VISTA, puntos: P.map((p, i) => pt('P' + i, p, { color: 'i', sinPunto: !o.vertices })) };
+    if (o.alto) d.alto = o.alto;
+    let caras = h.caras;
+    if (o.opaco) {
+      caras = alFrente(d, P, caras);
+      const ve = new Set(caras.flat());
+      d.puntos.forEach((q, i) => { if (!ve.has(i)) q.sinPunto = true; });
+    }
+    d.solidos = [{ caras: caras.map(c => c.map(i => 'P' + i)) }];
+    for (const [k, l] of Object.entries(o.mas || {})) d[k] = (d[k] || []).concat(l);
+    return d;
+  }
+  // Lo que se ve de un sólido cerrado y opaco: caras, aristas y vértices a la vista (lo cuenta la misma proyección).
+  function aLaVista(P, tresD = TD) {
+    const h = casco(P), fr = alFrente({ tresD, vista: VISTA, puntos: [] }, P, h.caras), ar = new Set();
+    for (const c of fr) c.forEach((a, m) => { const b = c[(m + 1) % c.length]; ar.add(a < b ? `${a}-${b}` : `${b}-${a}`); });
+    return { C: fr.length, A: ar.size, V: new Set(fr.flat()).size };
+  }
+  const baseDe = n => ({ 3: 'de base triangular', 4: 'de base cuadrada', 5: 'de base pentagonal', 6: 'de base hexagonal' })[n] || `con base de ${n} lados`;
+  const NOMBRE = { C: 'caras', V: 'vértices', A: 'aristas' };
+  const colorDe = { C: dO, V: dI, A: dF };
+  const ART = { C: 'las', V: 'los', A: 'las' };
+  // Las cuentas de cada familia con base de n lados.
+  const CUENTA = {
+    prisma: n => ({ C: n + 2, V: 2 * n, A: 3 * n }),
+    piramide: n => ({ C: n + 1, V: n + 1, A: 2 * n }),
+    bipiramide: n => ({ C: 2 * n, V: n + 2, A: 3 * n }),
+    torre: n => ({ C: 2 * n + 1, V: 2 * n + 1, A: 4 * n }),
+  };
+
+  // Datos (contrato, punto 13): definiciones y fórmulas, nunca el paso hecho.
+  const D_ELEM = 'Cara: cada polígono plano del sólido. Arista: borde donde se juntan dos caras. Vértice: punto donde terminan las aristas.';
+  const D_PRISMA_DEF = 'Prisma: dos bases iguales, una frente a la otra, y una cara lateral por cada lado de la base.';
+  const D_PIR_DEF = 'Pirámide: una base y una cara lateral triangular por cada lado de la base; todas llegan a la punta.';
+  const D_PRISMA = 'Prisma con base de n lados: C = n + 2, V = 2n, A = 3n.';
+  const D_PIR = 'Pirámide con base de n lados: C = n + 1, V = n + 1, A = 2n.';
+  const D_CVA = 'C: el número de caras. V: el de vértices. A: el de aristas.';
+
+  // ======================= Idea 1: caras, aristas y vértices =======================
+  // Cambia: el sólido (prisma o pirámide) y los lados de su base · Permanece: la manera de contar · Progresa: C, V y
+  // A crecen con n · Se reserva: el prisma de base hexagonal (el juego llega a 5 lados) · Debe verse: lo de atrás
+  // también se cuenta, y cada arista una sola vez.
+  const elemP = v => SOLIDOS[v.tipo](v.n);
+  const elemFig = v => solidoFig(elemP(v), `${v.tipo === 'prisma' ? 'Prisma' : 'Pirámide'} ${baseDe(v.n)}, con sus vértices marcados; las aristas de atrás van con línea discontinua.`, { vertices: true, tresD: tdGiro(v.giro) });
+  // La caja de encomienda: opaca, con su cinta de embalaje sobre la tapa (objeto de prueba).
+  const CAJA = SOLIDOS.caja();
+  const cajaFig = (alt, o = {}) => solidoFig(CAJA, alt, Object.assign({ opaco: true, mas: { regiones: [{ puntos: [[-0.22, 1, -1.2], [0.22, 1, -1.2], [0.22, 1, 1.2], [-0.22, 1, 1.2]], color: 'o', opacidad: 0.3 }] } }, o));
+  const HEX = SOLIDOS.prisma(6), HEX_C = casco(HEX), VIS_HEX = aLaVista(HEX);
+  const PRED1 = 'Una caja de bombones tiene forma de prisma de base hexagonal y está cerrada. ¿Cuántas aristas tiene en total?';
+  // «Mira»: la misma caja, ahora transparente; cada paso pinta lo que cuenta.
+  const miraHex = (() => {
+    const id = i => 'P' + i, tapa = HEX_C.caras.find(c => c.every(i => i >= 6)), fondo = HEX_C.caras.find(c => c.every(i => i < 6));
+    const d = solidoFig(HEX, 'La caja de base hexagonal vista por dentro: la tapa y el fondo en naranja, los 12 vértices en turquesa y las 18 aristas en violeta, también las de atrás.', { mas: {
+      regiones: [{ puntos: tapa.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 1, hasta: 1 }, { puntos: fondo.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 1, hasta: 1 }],
+      segmentos: HEX_C.aristas.map(([a, b]) => ({ de: id(a), a: id(b), color: 'f', grosor: 'variable', desde: 3 })),
+    } });
+    d.puntos.forEach(q => { q.sinPunto = false; q.desde = 2; });
+    return d;
+  })();
+
+  // Ejemplos de la idea 1. Cuentas rehechas en poliedros.test.js: cada sólido se arma con sus puntos y se cuentan las
+  // caras, las aristas y los vértices de su casco convexo; las inversas se resuelven probando n de 3 a 40.
+  const EJ1 = [];
+  EJ1.push({ nivel: 1, titulo: 'Una caja de zapatos',
+    figura: fig(cajaFig('Una caja de zapatos cerrada, vista desde una esquina: se ven la tapa y dos caras laterales.', { mas: {} })),
+    enunciado: 'Una caja de zapatos cerrada tiene tapa, fondo y cuatro caras laterales. ¿Cuántas aristas tiene?',
+    datos: [D_ELEM],
+    solucion: [{ texto: 'Se cuenta por partes, también lo de atrás: 4 aristas bordean la tapa, 4 el fondo y 4 bajan por los lados.', ecuacion: junto(['4 + 4 + 4 = ', dF('12')]) }],
+    respuesta: [dF('12 aristas')] });
+  EJ1.push({ nivel: 1, titulo: 'Una carpa con piso',
+    figura: fig(solidoFig([[-1.8, -0.9, -1], [1.8, -0.9, -1], [1.8, -0.9, 1], [-1.8, -0.9, 1], [-1.8, 0.9, 0], [1.8, 0.9, 0]], 'Una carpa de dos aguas con piso, cerrada: se ven un frente triangular y un lado del techo.', { opaco: true, tresD: { giro: -58, alza: 16 } })),
+    enunciado: 'Una carpa de dos aguas cerrada, con piso, tiene dos frentes triangulares. ¿Cuántas caras tiene?',
+    datos: [D_ELEM],
+    solucion: [{ texto: 'Los dos frentes son triángulos. Las otras caras son rectángulos: los dos lados del techo y el piso.', ecuacion: junto(['2 + 3 = ', dO('5')]) }],
+    respuesta: [dO('5 caras')] });
+  EJ1.push({ nivel: 1, titulo: 'Un pisapapeles en punta',
+    figura: fig(solidoFig(SOLIDOS.piramide(4), 'Un pisapapeles con forma de pirámide de base cuadrada; la arista de atrás va con línea discontinua.')),
+    enunciado: 'Un pisapapeles de vidrio tiene forma de pirámide de base cuadrada. ¿Cuántos vértices tiene?',
+    datos: [D_ELEM, D_PIR_DEF],
+    solucion: [{ texto: 'La base cuadrada tiene 4 esquinas; arriba está la punta, donde se juntan las caras laterales.', ecuacion: junto(['4 + 1 = ', dI('5')]) }],
+    respuesta: [dI('5 vértices')] });
+  EJ1.push({ nivel: 1, titulo: 'Una vela de cinco lados',
+    figura: fig(solidoFig(SOLIDOS.prisma(5), 'Una vela con forma de prisma de base pentagonal; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Una vela tiene forma de prisma de base pentagonal. ¿Cuántas caras tiene?',
+    datos: [D_ELEM, D_PRISMA_DEF],
+    solucion: [{ texto: 'Las dos bases son pentágonos. Por cada lado del pentágono hay una cara lateral.', ecuacion: junto(['2 + 5 = ', dO('7')]) }],
+    respuesta: [dO('7 caras')] });
+  EJ1.push({ nivel: 1, titulo: 'La lata y la caja',
+    enunciado: 'En la despensa hay una lata de leche y una caja de avena cerrada. ¿Cuál de las dos tiene forma de poliedro?',
+    datos: ['Poliedro: sólido cerrado cuyas caras son todas planas.'],
+    solucion: [{ texto: 'La caja tiene 6 caras planas: es un poliedro. La lata tiene dos tapas planas, pero su costado es curvo: no lo es.' }],
+    respuesta: 'La caja de avena.' });
+  EJ1.push({ nivel: 2, titulo: 'Un quiosco de ocho lados',
+    enunciado: 'El cuerpo de un quiosco tiene forma de prisma con base de 8 lados. ¿Cuántas aristas y cuántos vértices tiene ese prisma?',
+    datos: [D_PRISMA, D_CVA],
+    solucion: [{ texto: 'La base tiene n = 8 lados. Aristas: 8 arriba, 8 abajo y 8 laterales.', ecuacion: junto([dF('A'), ' = 3 · 8 = ', dF('24')]) },
+      { texto: 'Vértices: las 8 esquinas de cada base.', ecuacion: junto([dI('V'), ' = 2 · 8 = ', dI('16')]) }],
+    respuesta: [dF('24 aristas'), ' y ', dI('16 vértices')] });
+  EJ1.push({ nivel: 2, titulo: 'De las aristas a las caras',
+    enunciado: 'Una pirámide tiene 10 aristas. ¿Cuántas caras tiene?',
+    datos: [D_PIR, D_CVA],
+    solucion: [{ texto: 'Primero la base. Una pirámide tiene 2 aristas por cada lado de la base: una en la base y una lateral.', ecuacion: junto(['2n = 10', FL, 'n = 5']) },
+      { texto: 'Con base de 5 lados hay 5 caras laterales y la base.', ecuacion: junto([dO('C'), ' = 5 + 1 = ', dO('6')]) }],
+    respuesta: [dO('6 caras')] });
+  EJ1.push({ nivel: 2, titulo: 'De las caras a los vértices',
+    enunciado: 'Un prisma tiene 9 caras. ¿Cuántos vértices tiene?',
+    datos: [D_PRISMA, D_CVA],
+    solucion: [{ texto: 'Dos de las caras son las bases; las demás son laterales, una por cada lado de la base.', ecuacion: junto(['n + 2 = 9', FL, 'n = 7']) },
+      { texto: 'Cada base tiene 7 esquinas.', ecuacion: junto([dI('V'), ' = 2 · 7 = ', dI('14')]) }],
+    respuesta: [dI('14 vértices')] });
+  const VIS_CAJA = aLaVista(CAJA);
+  EJ1.push({ nivel: 2, titulo: 'Las aristas escondidas',
+    figura: fig(cajaFig('Una caja de cartón cerrada vista desde una esquina: se ven la tapa y dos caras laterales.')),
+    enunciado: `En el dibujo de esta caja cerrada se ven ${VIS_CAJA.A} aristas. ¿Cuántas aristas de la caja no se ven?`,
+    datos: [D_ELEM, 'La caja tiene tapa, fondo y cuatro caras laterales.'],
+    solucion: [{ texto: 'La caja entera tiene 4 aristas en la tapa, 4 en el fondo y 4 laterales.', ecuacion: junto('4 + 4 + 4 = 12') },
+      { texto: 'Se quitan las que se ven: las que faltan están detrás y debajo.', ecuacion: junto([`12 − ${VIS_CAJA.A} = `, dF(`${12 - VIS_CAJA.A}`)]) }],
+    respuesta: [dF(`${12 - VIS_CAJA.A} aristas`)] });
+  EJ1.push({ nivel: 2, titulo: 'La misma base, dos sólidos',
+    enunciado: 'Un prisma y una pirámide tienen bases de 7 lados. ¿Cuántas aristas más tiene el prisma?',
+    datos: [D_PRISMA, D_PIR, D_CVA],
+    solucion: [{ texto: 'El prisma, con n = 7:', ecuacion: junto('3 · 7 = 21') }, { texto: 'La pirámide, con la misma base:', ecuacion: junto('2 · 7 = 14') },
+      { texto: 'El prisma tiene una base más que la pirámide: le lleva las 7 aristas de esa base.', ecuacion: junto(['21 − 14 = ', dF('7')]) }],
+    respuesta: [dF('7 aristas más')] });
+  EJ1.push({ nivel: 3, titulo: 'La suma de todo',
+    enunciado: 'En un prisma, el número de caras, el de vértices y el de aristas suman 50. ¿Cuántas caras tiene?',
+    datos: [D_PRISMA, D_CVA],
+    alternativas: ['8', '10', '16', '24', '12'],
+    solucion: [{ texto: 'Se suman las tres cuentas con la base de n lados:', ecuacion: junto(['(n + 2) + 2n + 3n = 50', FL, '6n + 2 = 50', FL, 'n = 8']) },
+      { texto: 'Con n = 8:', ecuacion: junto([dO('C'), ' = 8 + 2 = ', dO('10')]) },
+      { texto: '8 son los lados de la base; 16, los vértices; 24, las aristas. 12 sale de olvidar el 2 al despejar: 6n = 60, n = 10 y 10 + 2 = 12.' }],
+    respuesta: [dO('10 caras')] });
+  EJ1.push({ nivel: 3, titulo: 'Un prisma y una pirámide',
+    enunciado: 'Un prisma y una pirámide tienen la misma base. Entre los dos suman 30 aristas. ¿Cuántos vértices tiene la pirámide?',
+    datos: [D_PRISMA, D_PIR, D_CVA],
+    solucion: [{ texto: 'Con base de n lados, el prisma tiene 3n aristas y la pirámide, 2n.', ecuacion: junto(['3n + 2n = 30', FL, 'n = 6']) },
+      { texto: 'La pirámide tiene las 6 esquinas de la base y la punta.', ecuacion: junto([dI('V'), ' = 6 + 1 = ', dI('7')]) }],
+    respuesta: [dI('7 vértices')] });
+  EJ1.push({ nivel: 3, titulo: 'Una casita de madera',
+    figura: fig(solidoFig(SOLIDOS.torre(4), 'Una casita de madera: un bloque de base cuadrada con un techo en forma de pirámide, pegado sobre toda la cara de arriba.', { opaco: true })),
+    enunciado: 'A un cubo de madera se le pega encima una pirámide cuya base coincide con la cara de arriba. ¿Cuántas aristas tiene la casita?',
+    datos: [D_PRISMA, D_PIR, D_CVA],
+    alternativas: ['20', '12', '9', '16', '24'],
+    solucion: [{ texto: 'El cubo es un prisma de base cuadrada: 3 · 4 = 12 aristas. La pirámide tiene 2 · 4 = 8, pero las 4 de su base ya son las de arriba del cubo.', ecuacion: junto(['12 + 8 − 4 = ', dF('16')]) },
+      { texto: '20 cuenta dos veces esas 4 aristas; 12 son las del cubo solo; 9 son las caras de la casita; 24 suma además los 4 lados del cuadrado pegado.' }],
+    respuesta: [dF('16 aristas')] });
+  EJ1.push({ nivel: 3, titulo: 'Dos pirámides pegadas',
+    figura: fig(solidoFig(SOLIDOS.bipiramide(5), 'Un adorno: dos pirámides iguales de base pentagonal pegadas por la base, una hacia arriba y otra hacia abajo.')),
+    enunciado: 'Un adorno se arma pegando por la base dos pirámides iguales de base pentagonal. ¿Cuántas caras tiene el adorno?',
+    datos: [D_PIR, D_CVA],
+    solucion: [{ texto: 'Cada pirámide tiene 5 + 1 = 6 caras. Al pegarlas, las dos bases quedan adentro: ya no son caras del adorno.', ecuacion: junto(['6 + 6 − 2 = ', dO('10')]) },
+      { texto: 'Se comprueba mirando solo lo de afuera: 5 triángulos arriba y 5 abajo.' }],
+    respuesta: [dO('10 caras')] });
+  EJ1.push({ nivel: 3, titulo: 'El sólido que no existe',
+    enunciado: 'Cuatro de estos sólidos existen. ¿Cuál no puede existir?',
+    datos: [D_PRISMA, D_PIR, D_CVA],
+    alternativas: ['Un prisma de 10 vértices', 'Un prisma de 15 aristas', 'Una pirámide de 15 vértices', 'Una pirámide de 14 aristas', 'Un prisma de 15 vértices'],
+    solucion: [{ texto: 'En un prisma, V = 2n: siempre es par. Con 15 vértices, n sería 7,5 y una base no tiene medio lado.', ecuacion: junto(['2n = 15', FL, 'n = 7,5']) },
+      { texto: 'Los demás existen: el prisma de 10 vértices y el de 15 aristas tienen n = 5; la pirámide de 15 vértices, n = 14; la de 14 aristas, n = 7.' }],
+    respuesta: 'Un prisma de 15 vértices.' });
+
+  // «Ahora tú» y «Así se resuelve» de la idea 1. Los objetos son macizos o cerrados: todas sus caras cuentan.
+  const OBJ_PRISMA = ['Un bloque de madera', 'Una vela', 'Un jabón artesanal', 'Una caja de regalo cerrada', 'Un frasco de vidrio macizo'];
+  const OBJ_PIR = ['Un pisapapeles de vidrio', 'Un adorno de madera', 'Una vela', 'Un bloque de yeso'];
+  const cuentaTxt = (tipo, n, e) => (tipo === 'prisma'
+    ? { C: `2 + ${n}`, V: `${n} + ${n}`, A: `${n} + ${n} + ${n}` }
+    : { C: `${n} + 1`, V: `${n} + 1`, A: `${n} + ${n}` })[e];
+  const partesTxt = (tipo, e) => (tipo === 'prisma'
+    ? { C: 'Las 2 bases y una cara lateral por cada lado de la base:', V: 'Las esquinas de una base y las de la otra:', A: 'Las aristas de una base, las de la otra y las laterales:' }
+    : { C: 'Una cara lateral por cada lado de la base, y la base:', V: 'Las esquinas de la base y la punta:', A: 'Las aristas de la base y las laterales, que suben a la punta:' })[e];
+  // Los errores de una cuenta directa: cada uno con el valor que produce.
+  function malosDirecto(tipo, n, e) {
+    const c = CUENTA[tipo](n), otro = { C: 'V', V: 'A', A: 'C' }[e];
+    const l = [];
+    if (tipo === 'prisma') {
+      if (e === 'A') l.push({ id: 'bases', valor: 2 * n, error: 'GE-POLI1', siFuera: `Contaste bien las aristas de las dos bases: ${n} + ${n} = ${2 * n}. Faltan las ${n} laterales, que unen una base con la otra.` },
+        { id: 'doble', valor: 6 * n, error: 'GE-POLI3', siFuera: `Sumaste bien los lados de todas las caras, ${6 * n}. Pero cada arista es lado de dos caras: quedó contada dos veces.` });
+      if (e === 'V') l.push({ id: 'una', valor: n, error: 'GE-POLI1', siFuera: `Contaste bien las ${n} esquinas de una base. La otra base tiene otras ${n}.` });
+      if (e === 'C') l.push({ id: 'lat', valor: n, error: 'GE-POLI1', siFuera: `Contaste bien las ${n} caras laterales. Las 2 bases también son caras.` },
+        { id: 'una', valor: n + 1, error: 'GE13', siFuera: `Contaste bien las laterales y una base: ${n + 1}. La base de abajo no se ve, pero también es una cara.` });
+    } else {
+      if (e === 'A') l.push({ id: 'base', valor: n, error: 'GE-POLI1', siFuera: `Contaste bien las ${n} aristas de la base. Faltan las ${n} laterales, que suben a la punta.` },
+        { id: 'doble', valor: 4 * n, error: 'GE-POLI3', siFuera: `Sumaste bien los lados de todas las caras, ${4 * n}. Pero cada arista es lado de dos caras: quedó contada dos veces.` });
+      if (e === 'V') l.push({ id: 'base', valor: n, error: 'GE-POLI1', siFuera: `Contaste bien las ${n} esquinas de la base. Falta la punta, que también es un vértice.` },
+        { id: 'prisma', valor: 2 * n, error: 'GE-POLI1', siFuera: `${2 * n} serían los de un prisma, con dos bases. La pirámide tiene una sola base y una punta.` });
+      if (e === 'C') l.push({ id: 'lat', valor: n, error: 'GE13', siFuera: `Contaste bien las ${n} caras laterales. La base, aunque quede abajo, también es una cara.` },
+        { id: 'prisma', valor: n + 2, error: 'GE-POLI1', siFuera: `${n + 2} serían las de un prisma, con dos bases. La pirámide tiene una sola.` });
+    }
+    l.push({ id: 'otro', valor: c[otro], error: 'GE-POLI1', siFuera: `${c[otro]} es el número de ${NOMBRE[otro]}. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` });
+    l.push({ id: 'otro2', valor: c[{ C: 'A', V: 'C', A: 'V' }[e]], error: 'GE-POLI1', siFuera: `Ese es el número de ${NOMBRE[{ C: 'A', V: 'C', A: 'V' }[e]]}. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` });
+    return l;
+  }
+  const cuant = e => (e === 'V' ? '¿Cuántos vértices' : `¿Cuántas ${NOMBRE[e]}`);
+  function casoDirecto1(r) {
+    const tipo = r.de(['prisma', 'piramide']), n = r.ent(7, 15), e = r.de(['C', 'V', 'A']), c = CUENTA[tipo](n);
+    const obj = r.de(tipo === 'prisma' ? OBJ_PRISMA : OBJ_PIR);
+    return { pregunta: `${obj} tiene forma de ${tipo === 'prisma' ? 'prisma' : 'pirámide'} ${baseDe(n)}. ${cuant(e)} tiene?`,
+      datos: [tipo === 'prisma' ? D_PRISMA_DEF : D_PIR_DEF, D_ELEM],
+      opciones: ops(c[e], malosDirecto(tipo, n, e)),
+      solucion: { texto: partesTxt(tipo, e), ecuacion: junto([`${cuentaTxt(tipo, n, e)} = `, colorDe[e](`${c[e]}`)]) } };
+  }
+  function casoInverso1(r) {
+    const tipo = r.de(['prisma', 'piramide']), n = r.ent(5, 14), c = CUENTA[tipo](n);
+    const [dato, e] = r.de(tipo === 'prisma' ? [['A', 'V'], ['A', 'C'], ['V', 'C'], ['C', 'A'], ['V', 'A']] : [['A', 'C'], ['A', 'V'], ['C', 'A'], ['V', 'A']]);
+    const despeje = tipo === 'prisma' ? { A: `3n = ${c.A}`, V: `2n = ${c.V}`, C: `n + 2 = ${c.C}` }[dato] : { A: `2n = ${c.A}`, V: `n + 1 = ${c.V}`, C: `n + 1 = ${c.C}` }[dato];
+    const formula = tipo === 'prisma' ? { A: `3 · ${n}`, V: `2 · ${n}`, C: `${n} + 2` }[e] : { A: `2 · ${n}`, V: `${n} + 1`, C: `${n} + 1` }[e];
+    const crudo = tipo === 'prisma' ? { A: 3 * c[dato], V: 2 * c[dato], C: c[dato] + 2 }[e] : { A: 2 * c[dato], V: c[dato] + 1, C: c[dato] + 1 }[e];
+    const otra = CUENTA[tipo === 'prisma' ? 'piramide' : 'prisma'](n)[e];
+    return { pregunta: `${tipo === 'prisma' ? 'Un prisma' : 'Una pirámide'} tiene ${c[dato]} ${NOMBRE[dato]}. ${cuant(e)} tiene?`,
+      datos: [tipo === 'prisma' ? D_PRISMA : D_PIR, D_CVA],
+      opciones: ops(c[e], [
+        { id: 'n', valor: n, error: 'GE-POLI1', siFuera: `Hallaste bien la base: n = ${n}. Pero eso son sus lados; falta pasar a ${ART[e]} ${NOMBRE[e]}: ${formula} = ${c[e]}.` },
+        { id: 'crudo', valor: crudo, error: 'GE-POLI1', siFuera: `Usaste la fórmula correcta, pero con ${c[dato]} en el lugar de n. ${c[dato]} son ${ART[dato]} ${NOMBRE[dato]}; primero se halla n = ${n}.` },
+        { id: 'otra', valor: otra, error: 'GE-POLI1', siFuera: `Hallaste bien n = ${n}, pero ${otra} es la cuenta de ${tipo === 'prisma' ? 'una pirámide' : 'un prisma'} con esa base.` },
+        { id: 'dato', valor: c[dato] + (tipo === 'prisma' ? 2 : 1), error: 'GE-POLI1', siFuera: `Le sumaste a ${c[dato]} sin hallar la base. Primero se despeja n = ${n} y después se usa la fórmula de lo que piden.` },
+      ]),
+      solucion: { texto: `Primero la base y después lo que piden:`, ecuacion: junto([despeje, FL, `n = ${n}`, FL, `${formula} = `, colorDe[e](`${c[e]}`)]) } };
+  }
+  function casoPegados1(r) {
+    const bi = r() < 0.5, n = bi ? r.ent(3, 10) : r.ent(3, 9), e = r.de(['C', 'V', 'A']);
+    const c = CUENTA[bi ? 'bipiramide' : 'torre'](n), pi = CUENTA.piramide(n), pr = CUENTA.prisma(n);
+    const suma = bi ? 2 * pi[e] : pr[e] + pi[e];
+    const quita = { C: 2, V: n, A: n }[e];
+    const que = { C: 'las dos caras pegadas quedan adentro y ya no son caras', V: `los ${n} vértices de la base pegada son los mismos en los dos`, A: `las ${n} aristas de la base pegada son las mismas en los dos` }[e];
+    return { pregunta: bi ? `Se pegan por la base dos pirámides iguales ${baseDe(n)}. ${cuant(e)} tiene el sólido que resulta?`
+      : `Sobre un prisma ${baseDe(n)} se pega una pirámide con la misma base, que tapa toda la cara de arriba. ${cuant(e)} tiene el sólido que resulta?`,
+      datos: bi ? [D_PIR, D_CVA] : [D_PRISMA, D_PIR, D_CVA],
+      dibujo: fig(solidoFig(SOLIDOS[bi ? 'bipiramide' : 'torre'](n), bi ? `Dos pirámides iguales ${baseDe(n)} pegadas por la base.` : `Un prisma ${baseDe(n)} con una pirámide pegada encima.`, { opaco: true, tresD: { giro: -18, alza: 14 } })),
+      opciones: ops(c[e], [
+        { id: 'suma', valor: suma, error: 'GE-POLI5', siFuera: `Sumaste bien las cuentas de los dos sólidos sueltos: ${suma}. Pero al pegarlos, ${que}.` },
+        ...(e === 'C' ? [{ id: 'media', valor: suma - 1, error: 'GE-POLI5', siFuera: 'Quitaste una sola cara. Son dos las que quedan adentro: una de cada sólido.' }] : []),
+        { id: 'uno', valor: bi ? pi[e] : pr[e], error: 'GE-POLI1', siFuera: `${bi ? pi[e] : pr[e]} es la cuenta de uno solo de los dos sólidos. Falta lo que agrega el otro.` },
+        ...(e === 'V' ? [{ id: 'sinpunta', valor: bi ? n : 2 * n, error: 'GE-POLI1', siFuera: `Contaste bien los vértices de ${bi ? 'la base del medio' : 'las dos bases del prisma'}: ${bi ? n : 2 * n}. ${bi ? 'Faltan las dos puntas' : 'Falta la punta'}.` }] : []),
+        ...(e === 'A' ? [{ id: 'parte', valor: 2 * n, error: 'GE-POLI1', siFuera: bi ? `Contaste bien las ${2 * n} aristas que van a las dos puntas. Faltan las ${n} de la base del medio.` : `${2 * n} son las aristas de la pirámide sola. Faltan las del prisma.` }] : []),
+        { id: 'otro', valor: c[{ C: 'A', V: 'A', A: 'C' }[e]], error: 'GE-POLI1', siFuera: `Ese es el número de ${NOMBRE[{ C: 'A', V: 'A', A: 'C' }[e]]} del sólido. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` },
+      ]),
+      solucion: { texto: `Se suman los dos sólidos y se quita lo que se repite: ${que}.`, ecuacion: junto([`${bi ? pi[e] : pr[e]} + ${pi[e]} − ${quita} = `, colorDe[e](`${c[e]}`)]) } };
+  }
+  function casoSuma1(r) {
+    const tipo = r.de(['prisma', 'piramide']), n = r.ent(5, 12), c = CUENTA[tipo](n), S = c.C + c.V + c.A, e = r.de(['A', 'C', 'V']);
+    const ec = tipo === 'prisma' ? `(n + 2) + 2n + 3n = ${S}` : `(n + 1) + (n + 1) + 2n = ${S}`;
+    const formula = tipo === 'prisma' ? { A: `3 · ${n}`, V: `2 · ${n}`, C: `${n} + 2` }[e] : { A: `2 · ${n}`, V: `${n} + 1`, C: `${n} + 1` }[e];
+    const o1 = { C: 'A', V: 'C', A: 'V' }[e], o2 = { C: 'V', V: 'A', A: 'C' }[e];
+    return { pregunta: `En ${tipo === 'prisma' ? 'un prisma' : 'una pirámide'}, el número de caras, el de vértices y el de aristas suman ${S}. ${cuant(e)} tiene?`,
+      datos: [tipo === 'prisma' ? D_PRISMA : D_PIR, D_CVA],
+      opciones: ops(c[e], [
+        { id: 'n', valor: n, error: 'GE-POLI1', siFuera: `Hallaste bien la base: n = ${n}. Falta pasar a lo que piden: ${formula} = ${c[e]}.` },
+        { id: 'o1', valor: c[o1], error: 'GE-POLI1', siFuera: `Hallaste bien n = ${n}, pero ${c[o1]} es el número de ${NOMBRE[o1]}. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` },
+        { id: 'o2', valor: c[o2], error: 'GE-POLI1', siFuera: `Hallaste bien n = ${n}, pero ${c[o2]} es el número de ${NOMBRE[o2]}. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` },
+        { id: 'sin2', valor: S - 2, error: 'GE-POLI1', siFuera: `Le quitaste el 2 a la suma y te quedaste ahí. Falta repartir: ${tipo === 'prisma' ? '6n' : '4n'} = ${S - 2}, n = ${n}.` },
+      ]),
+      solucion: { texto: 'Se suman las tres cuentas, se despeja n y se halla lo pedido:', ecuacion: junto([ec, FL, `n = ${n}`, FL, `${formula} = `, colorDe[e](`${c[e]}`)]) } };
+  }
+  function resuelveElem(s) {
+    const r = azar(s + 900);
+    if (s % 2 === 0) {
+      const tipo = s % 4 === 0 ? 'prisma' : 'piramide', n = r.ent(7, 13), e = r.de(['A', 'C', 'V']), c = CUENTA[tipo](n);
+      const obj = tipo === 'prisma' ? r.de(['Una columna de piedra', 'Un banco de cemento']) : r.de(['El remate de un monumento', 'Un adorno de piedra']);
+      return {
+        enunciado: `${obj} tiene forma de ${tipo === 'prisma' ? 'prisma' : 'pirámide'} ${baseDe(n)}. ${cuant(e)} tiene?`,
+        datos: [tipo === 'prisma' ? D_PRISMA_DEF : D_PIR_DEF, D_ELEM],
+        dibujo: null,
+        pasos: [
+          { tipo: 'pide', texto: `Piden ${ART[e]} ${NOMBRE[e]} del sólido entero, también ${ART[e]} que no se verían en un dibujo.` },
+          { tipo: 'datos', texto: `Es ${tipo === 'prisma' ? 'un prisma' : 'una pirámide'} y su base tiene ${n} lados.` },
+          { tipo: 'regla', texto: 'Se cuenta por partes, y cada parte una sola vez.' },
+          { tipo: 'cuentas', texto: partesTxt(tipo, e), ecuacion: junto([`${cuentaTxt(tipo, n, e)} = `, colorDe[e](`${c[e]}`)]) },
+          { tipo: 'sentido', texto: tipo === 'prisma' ? `Con la fórmula sale lo mismo: C = n + 2 = ${c.C}, V = 2n = ${c.V} y A = 3n = ${c.A}.` : `Con la fórmula sale lo mismo: C = n + 1 = ${c.C}, V = n + 1 = ${c.V} y A = 2n = ${c.A}.` },
+        ],
+        respuesta: [colorDe[e](`${c[e]} ${NOMBRE[e]}`)],
+      };
+    }
+    const tipo = s % 4 === 1 ? 'piramide' : 'prisma', n = r.ent(6, 12), c = CUENTA[tipo](n);
+    const [dato, e] = tipo === 'prisma' ? r.de([['C', 'V'], ['V', 'A'], ['A', 'C']]) : r.de([['V', 'A'], ['A', 'C'], ['C', 'A']]);
+    const despeje = tipo === 'prisma' ? { A: `3n = ${c.A}`, V: `2n = ${c.V}`, C: `n + 2 = ${c.C}` }[dato] : { A: `2n = ${c.A}`, V: `n + 1 = ${c.V}`, C: `n + 1 = ${c.C}` }[dato];
+    const formula = tipo === 'prisma' ? { A: `3 · ${n}`, V: `2 · ${n}`, C: `${n} + 2` }[e] : { A: `2 · ${n}`, V: `${n} + 1`, C: `${n} + 1` }[e];
+    return {
+      enunciado: `De ${tipo === 'prisma' ? 'un prisma' : 'una pirámide'} se sabe que tiene ${c[dato]} ${NOMBRE[dato]}. ${cuant(e)} tiene?`,
+      datos: [tipo === 'prisma' ? D_PRISMA : D_PIR, D_CVA],
+      dibujo: null,
+      pasos: [
+        { tipo: 'pide', texto: `Piden ${ART[e]} ${NOMBRE[e]}.` },
+        { tipo: 'datos', texto: `Es ${tipo === 'prisma' ? 'un prisma' : 'una pirámide'} con ${c[dato]} ${NOMBRE[dato]}. No dicen cuántos lados tiene la base.` },
+        { tipo: 'regla', texto: 'Las tres cuentas dependen de los lados de la base, n. Primero se halla n y después lo que piden.' },
+        { tipo: 'cuentas', texto: 'La base y, con ella, lo pedido:', ecuacion: junto([despeje, FL, `n = ${n}`, FL, `${formula} = `, colorDe[e](`${c[e]}`)]) },
+        { tipo: 'sentido', texto: `Una base de ${n} lados existe: el sólido es ${tipo === 'prisma' ? 'un prisma' : 'una pirámide'} ${baseDe(n)}.` },
+      ],
+      respuesta: [colorDe[e](`${c[e]} ${NOMBRE[e]}`)],
+    };
+  }
+
+  // En el mundo (idea 1). GIA, Gem Encyclopedia, «Diamond»: «The most common shape for rough gem quality diamond is the
+  // octahedron, which looks like two pyramids back to back» (comprobado con el buscador el 10 dic 2026).
+  const MUNDO_ELEM = {
+    hecho: 'El diamante en bruto parece dos pirámides pegadas',
+    parrafos: [
+      'Un diamante recién sacado de la mina no tiene el brillo ni la forma de los que se ven en una joyería. Según el Instituto Gemológico de América, lo más común es que el cristal en bruto parezca dos pirámides de base cuadrada unidas por la base.',
+      'Esa forma no la talla nadie: sale sola, porque los átomos de carbono se acomodan en capas planas mientras el cristal crece. Los talladores cuentan sus caras y sus aristas antes de decidir por dónde partirlo.',
+    ],
+    figura: fig(solidoFig(SOLIDOS.bipiramide(4), 'Un cristal con forma de dos pirámides de base cuadrada unidas por la base.', { opaco: true, tresD: { giro: -18, alza: 14 } })),
+    pregunta: {
+      texto: 'Un cristal así es como dos pirámides de base cuadrada pegadas por la base. ¿Cuántas aristas tiene?',
+      opciones: [
+        { id: 'c', texto: '12', correcta: true },
+        { id: 'doble', texto: '16', error: 'GE-POLI5', siFuera: 'Sumaste bien las de dos pirámides sueltas: 8 + 8 = 16. Pero las 4 aristas de la base pegada son las mismas en las dos.' },
+        { id: 'caras', texto: '8', error: 'GE-POLI1', siFuera: '8 son las caras del cristal, 4 arriba y 4 abajo. Las aristas son los bordes entre ellas.' },
+        { id: 'lados', texto: '24', error: 'GE-POLI3', siFuera: 'Sumaste bien los lados de sus 8 caras triangulares, 24. Pero cada arista es lado de dos caras: quedó contada dos veces.' },
+      ],
+      porque: 'Se cuenta por partes: 4 aristas suben a una punta, 4 bajan a la otra y 4 forman el cuadrado del medio.',
+    },
+    fuente: 'Gemological Institute of America (GIA), Gem Encyclopedia, «Diamond».',
+  };
+
+  const elemIdea = {
+    id: 'elementos',
+    titulo: 'Caras, aristas y vértices',
+    pregunta: '¿Cuántas caras, aristas y vértices tiene un sólido que no veo entero?',
+    temas: ['Elementos y clasificación'],
+    pieza: GF,
+    aprendizaje: 'Un poliedro se cuenta entero: todas sus caras, aristas y vértices, también los de atrás, y cada uno una sola vez.',
+    actividad: 'Girar una caja y otros sólidos para contar sus caras, aristas y vértices.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Una caja de encomienda', texto: 'Una caja de cartón cerrada tiene partes planas: la tapa, el fondo y los costados. Cada parte plana es una cara. Desde una esquina, como en el dibujo, no se ven todas.',
+          pieza: GF, dibujo: fig(cajaFig('Una caja de cartón cerrada, con su cinta de embalaje, vista desde una esquina.')) },
+        { titulo: 'Aristas y vértices', texto: 'Dos caras vecinas se juntan en un borde recto: una arista. Las aristas terminan en las esquinas de la caja, que se llaman vértices. A un sólido cerrado que solo tiene caras planas se le llama poliedro.' },
+        { titulo: 'Prisma y pirámide', texto: 'Un prisma tiene dos bases iguales, una frente a la otra, como la tapa y el fondo de la caja. Una pirámide tiene una sola base y termina en punta. Las caras que no son bases se llaman caras laterales, y las aristas que no están en una base, aristas laterales.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a girar la caja y a cambiarla por otros sólidos. Una línea discontinua es una arista que queda detrás. Mira cómo cambian las cuentas cuando la base gana un lado.' },
+      ],
+    },
+    ejemplos: EJ1,
+    juega: {
+      pieza: GF,
+      consigna: 'Una caja de encomienda, ahora transparente. Gírala, cámbiala por otros sólidos y cuenta lo que tiene cada uno.',
+      mision: { texto: 'Arma el sólido que tiene 6 caras y 6 vértices.', logrado: v => { const c = CUENTA[v.tipo](v.n); return c.C === 6 && c.V === 6; },
+        bien: 'Listo: una pirámide de base pentagonal. La base y la punta también cuentan.' },
+      voz: 'Gira el sólido y cuenta también lo de atrás.',
+      leyenda: [
+        { s: dO('C'), t: 'el número de caras' },
+        { s: dI('V'), t: 'el número de vértices, los puntos' },
+        { s: dF('A'), t: 'el número de aristas' },
+        { s: '- - -', t: 'una arista que queda detrás' },
+      ],
+      controles: [
+        { id: 'tipo', etiqueta: 'sólido', opciones: [{ valor: 'prisma', texto: 'prisma' }, { valor: 'piramide', texto: 'pirámide' }] },
+        { id: 'n', etiqueta: 'lados de la base', min: 3, max: 5, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+        camara,
+      ],
+      dibujo: v => ({ datos: elemFig(v), estado: {} }),
+      arrastres: [giraArrastre(elemP, elemFig)],
+      lectura: v => { const c = CUENTA[v.tipo](v.n); return [junto(dO(`C = ${c.C}`)), SEP, junto(dI(`V = ${c.V}`)), SEP, junto(dF(`A = ${c.A}`))]; },
+      minimo: 4,
+    },
+    predice: {
+      pregunta: PRED1,
+      datos: ['Las dos bases son hexágonos iguales: la tapa y el fondo.', 'La caja es de cartón: no se ve a través de ella.'],
+      voz: 'En el juego llegaste a bases de 5 lados. Esta tiene 6.',
+      opciones: [
+        { id: 'c', texto: '18', correcta: true },
+        { id: 'vistas', texto: `${VIS_HEX.A}`, error: 'GE13', siFuera: `Contaste bien las ${VIS_HEX.A} que se ven en el dibujo. Detrás y debajo quedan ${18 - VIS_HEX.A} más, que también son aristas.` },
+        { id: 'bases', texto: '12', error: 'GE-POLI1', siFuera: 'Contaste bien las de la tapa y las del fondo: 6 + 6 = 12. Faltan las 6 laterales, que unen la tapa con el fondo.' },
+        { id: 'doble', texto: '36', error: 'GE-POLI3', siFuera: 'Sumaste bien los lados de todas las caras: 12 de las bases y 24 de las laterales. Pero cada arista es lado de dos caras: quedó contada dos veces.' },
+      ],
+      dibujo: fig(solidoFig(HEX, 'Una caja de bombones cerrada, con forma de prisma de base hexagonal, vista desde una esquina: se ven la tapa y tres caras laterales.', { opaco: true })),
+      revelar: fig(solidoFig(HEX, 'La misma caja vista por dentro: 6 aristas en la tapa, 6 en el fondo y 6 laterales; las de atrás van con línea discontinua.', { vertices: true })),
+      coincide: 'Coincide: 6 aristas en la tapa, 6 en el fondo y 6 laterales. Son 18.',
+      noCoincide: 'Revisemos: 6 aristas bordean la tapa, 6 el fondo y 6 las unen. Son 18, aunque no todas se vean.',
+    },
+    mira: {
+      pieza: GF,
+      datos: miraHex,
+      voz: 'Por partes: la tapa, el fondo y los lados.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Ahora la caja se ve por dentro. Las líneas discontinuas son las aristas que el cartón tapaba.' },
+        { estado: { corte: 1 }, texto: 'Las caras: la tapa, el fondo y una cara lateral por cada lado del hexágono.', ecuacion: junto([dO('C'), ' = 2 + 6 = 8']) },
+        { estado: { corte: 2 }, texto: 'Los vértices: las 6 esquinas de la tapa y las 6 del fondo.', ecuacion: junto([dI('V'), ' = 6 + 6 = 12']) },
+        { estado: { corte: 3 }, texto: 'Las aristas: 6 bordean la tapa, 6 el fondo y 6 bajan por los lados.', ecuacion: junto([dF('A'), ' = 6 + 6 + 6 = 18']) },
+        { estado: { corte: 4 }, texto: `Con la caja cerrada se veían ${VIS_HEX.A} aristas. Las otras ${18 - VIS_HEX.A} quedan detrás y debajo, pero son aristas igual.`, ecuacion: junto(`${VIS_HEX.A} + ${18 - VIS_HEX.A} = 18`) },
+        { estado: { corte: 5 }, texto: 'En cualquier prisma pasa lo mismo: si la base tiene n lados, hay n aristas arriba, n abajo y n laterales.', ecuacion: junto([dF('A'), ' = n + n + n = 3n']) },
+      ],
+    },
+    regla: {
+      texto: 'Un poliedro es un sólido cerrado por caras planas. Dos caras vecinas se juntan en una arista, y las aristas terminan en los vértices. Se cuentan todos, también los de atrás, y cada uno una sola vez. Si la base tiene n lados, las cuentas son estas:',
+      ecuacion: [{ llave: junto([dO('C'), ' = n + 2;  ', dI('V'), ' = 2n;  ', dF('A'), ' = 3n']), nota: 'prisma' }, '   ',
+        { llave: junto([dO('C'), ' = n + 1;  ', dI('V'), ' = n + 1;  ', dF('A'), ' = 2n']), nota: 'pirámide' }],
+      condicion: 'el sólido está cerrado y todas sus caras son planas. Las bases también son caras, y la punta de una pirámide también es un vértice.',
+      voz: 'Arriba, abajo y a los lados: así no se escapa nada.',
+    },
+    mundo: MUNDO_ELEM,
+    resuelve: { pieza: GF, generar: resuelveElem },
+    ahoraTu: {
+      pieza: GF,
+      voz: 'Cuenta por partes, y cada parte una sola vez.',
+      generar(s) { return conCuatro([casoDirecto1, casoInverso1, casoPegados1, casoSuma1][s % 4], azar(s + 7), firmasDe(EJ1, [PRED1])); },
+    },
+  };

@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /tmp/claude-0/s/270121874815/scratchpad/razonamiento-verbal
+./armar.sh "p0.js p1.js p2.js p3.js p4.js pz.js" td-nuevo.js && node validar.js "$@" 2>&1 | grep -v "^    at\|^$\|Node.js" | head -${LINEAS:-50}

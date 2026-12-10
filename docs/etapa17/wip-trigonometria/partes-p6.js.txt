@@ -1,0 +1,300 @@
+
+  // ======================= Idea 6: productos que se doblan =======================
+  // Cambia: el ángulo x del primer foco (15°, 25°, 30°, 35° o 45°) y cuántos focos hay. · Permanece: la rueda de radio 1.
+  // · Progresa: el producto de los avances, comparado con sen 2ⁿx entre 2ⁿ sen x. · Se reserva: x = 20° con tres focos
+  // (la predicción), donde el último doble queda a la altura del primero; el control no pasa por 20°, 40° ni 60°.
+  // · Debe verse: que el producto es el seno del último doble entre 2ⁿ veces el seno del primero.
+  const dobles = (x, n) => Array.from({ length: n }, (_, k) => x * 2 ** k);
+  const prodCos = (x, n) => dobles(x, n).reduce((p, g) => p * C(g), 1);
+  const cadenaTxt = (gs, f = g => `cos ${g}°`) => gs.map(f).join(' · ');
+  function focos(x, n, o = {}) {
+    const gs = dobles(x, n);
+    return RUEDA('rueda', {
+      segmentos: [...gs.flatMap(g => avance(C(g), S(g))), ...(o.segmentos || [])],
+      puntos: [...gs.map((g, k) => enAro(g, o.grados ? `${g}°` : ['x', '2x', '4x', '8x', '16x'][k])), ...(o.puntos || [])],
+      alt: o.alt || `Rueda de la fortuna con ${n} foco${n === 1 ? '' : 's'} en su aro: en ${gs.join('°, ')}°, cada uno al doble del ángulo del anterior, con su avance desde la línea vertical del centro`,
+    });
+  }
+  const igu3 = v => (Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9 ? '=' : '≈');
+  function lectura6(x, n) {
+    const p = prodCos(x, n), d = 2 ** n;
+    return [`producto de avances ${igu3(p)} ${fx(p, 3)}`, SEP, `sen ${d * x}° ÷ (${d} sen ${x}°) ${igu3(p)} ${fx(p, 3)}`];
+  }
+  const D6 = {
+    dbl: 'sen 2x = 2 sen x cos x.',
+    2: 'cos x · cos 2x = sen 4x / (4 sen x), si sen x ≠ 0.',
+    3: 'cos x · cos 2x · cos 4x = sen 8x / (8 sen x), si sen x ≠ 0.',
+    4: 'cos x · cos 2x · cos 4x · cos 8x = sen 16x / (16 sen x), si sen x ≠ 0.',
+    red: 'sen(180° − x) = sen x; sen(180° + x) = −sen x; sen(360° − x) = −sen x.',
+    vuelta: 'Una vuelta entera no cambia el seno: sen(360° + x) = sen x.',
+  };
+  const EJEMPLOS_6 = [
+    { nivel: 1, titulo: 'Dos factores', enunciado: 'Simplifica E = cos x · cos 2x.',
+      datos: [D6[2]],
+      solucion: [{ texto: 'El segundo ángulo es el doble del primero. Con 2 factores, arriba va el seno de 4x y abajo, 4 por el seno de x:', ecuacion: ['E = ', { frac: ['sen 4x', '4 sen x'] }] }],
+      respuesta: ['E = ', dF('sen 4x / (4 sen x)')] },
+    { nivel: 1, titulo: 'Tres factores', enunciado: 'Simplifica E = cos x · cos 2x · cos 4x.',
+      datos: [D6[3]],
+      solucion: [{ texto: 'Cada ángulo es el doble del anterior. Con 3 factores, el último doble es 8x, y abajo quedan tres doses multiplicados:', ecuacion: ['E = ', { frac: ['sen 8x', '8 sen x'] }] }],
+      respuesta: ['E = ', dF('sen 8x / (8 sen x)')] },
+    { nivel: 1, titulo: 'Un seno y un coseno', enunciado: 'Simplifica E = sen 20° · cos 20°.',
+      datos: [D6.dbl],
+      solucion: [{ texto: 'El seno por el coseno de un mismo ángulo es la mitad del seno del ángulo doble:', ecuacion: ['E = ', { frac: ['sen 40°', '2'] }] }],
+      respuesta: ['E = ', dF('sen 40° / 2')] },
+    { nivel: 1, titulo: 'Con números', enunciado: 'Simplifica E = cos 10° · cos 20°.',
+      datos: [D6[2]],
+      solucion: [{ texto: 'El primer ángulo es 10° y hay 2 factores. El último doble es 40°:', ecuacion: ['E = ', { frac: ['sen 40°', '4 sen 10°'] }] }],
+      respuesta: ['E = ', dF('sen 40° / (4 sen 10°)')] },
+    { nivel: 1, titulo: '¿Cuántos doses?', enunciado: 'Al reducir cos x · cos 2x · cos 4x · cos 8x, ¿qué número queda abajo, multiplicando a sen x?',
+      datos: [D6.dbl],
+      solucion: [{ texto: 'Cada vez que un seno se junta con un coseno aparece un 2 abajo. Son 4 factores, así que quedan cuatro doses multiplicados:', ecuacion: ['2 · 2 · 2 · 2 = 16'] }],
+      respuesta: [dF('16')] },
+    { nivel: 2, titulo: 'Un valor exacto', enunciado: 'Calcula E = cos 36° · cos 72°.',
+      datos: [D6[2], D6.red],
+      solucion: [{ texto: 'El primer ángulo es 36° y hay 2 factores:', ecuacion: ['E = ', { frac: ['sen 144°', '4 sen 36°'] }] },
+        { texto: 'Como 144° es lo que le falta a 36° para 180°, sus senos son iguales y se cancelan:', ecuacion: ['E = ', { frac: ['sen 36°', '4 sen 36°'] }, ' = 1/4'] }],
+      respuesta: ['E = ', dF('1/4')] },
+    { nivel: 2, titulo: 'Con un coseno negativo', enunciado: 'Calcula E = cos 40° · cos 80° · cos 160°.',
+      datos: [D6[3], D6.red],
+      solucion: [{ texto: 'El primer ángulo es 40° y hay 3 factores. El último doble es 320°:', ecuacion: ['E = ', { frac: ['sen 320°', '8 sen 40°'] }] },
+        { texto: 'El seno de 320° es el opuesto del seno de 40°, porque juntos completan la vuelta:', ecuacion: ['E = ', { frac: ['−sen 40°', '8 sen 40°'] }, ' = −1/8'] }],
+      respuesta: ['E = ', dF('−1/8')] },
+    { nivel: 2, titulo: 'El seno ya está', enunciado: 'Simplifica E = sen 10° · cos 10° · cos 20° · cos 40°.',
+      datos: [D6.dbl],
+      solucion: [{ texto: 'No hace falta poner un seno de ayuda: ya está. Se junta con cada coseno, y cada vez queda un 2 abajo.', ecuacion: ['E = ', { frac: ['sen 20° cos 20° cos 40°', '2'] }, ' = ', { frac: ['sen 40° cos 40°', '4'] }] },
+        { texto: 'Una vez más, con el seno y el coseno de 40°:', ecuacion: ['E = ', { frac: ['sen 80°', '8'] }] }],
+      respuesta: ['E = ', dF('sen 80° / 8')] },
+    { nivel: 2, titulo: 'Cuatro factores', enunciado: 'Calcula E = cos 12° · cos 24° · cos 48° · cos 96°.',
+      datos: [D6[4], D6.red],
+      solucion: [{ texto: 'El primer ángulo es 12° y hay 4 factores. El último doble es 192°:', ecuacion: ['E = ', { frac: ['sen 192°', '16 sen 12°'] }] },
+        { texto: 'El seno de 192° es el opuesto del seno de 12°, porque 192° pasa 12° de la media vuelta:', ecuacion: ['E = ', { frac: ['−sen 12°', '16 sen 12°'] }, ' = −1/16'] }],
+      respuesta: ['E = ', dF('−1/16')] },
+    { nivel: 2, titulo: 'Con el 8 delante', enunciado: 'Simplifica E = 8 sen x · cos x · cos 2x · cos 4x.',
+      datos: [D6.dbl],
+      solucion: [{ texto: 'El 8 es 2 · 2 · 2: alcanza un 2 para cada vez que un seno se junta con su coseno.', ecuacion: ['E = 4 sen 2x · cos 2x · cos 4x = 2 sen 4x · cos 4x'] },
+        { texto: 'Con el último 2 se arma el último ángulo doble:', ecuacion: ['E = sen 8x'] }],
+      respuesta: ['E = ', dF('sen 8x')] },
+    { nivel: 3, titulo: 'Senos de complementarios', enunciado: 'Calcula E = sen 18° · sen 54°.',
+      alternativas: ['1/4', '1/2', '−1/4', '1/8'],
+      datos: [DN.cof, D6[2], D6.red],
+      solucion: [{ texto: 'Cada seno es el coseno de su complemento, y los ángulos que quedan sí se doblan: 36° y 72°.', ecuacion: ['E = cos 72° · cos 36°'] },
+        { texto: 'Con primer ángulo 36° y 2 factores, y como sen 144° es igual a sen 36°:', ecuacion: ['E = ', { frac: ['sen 144°', '4 sen 36°'] }, ' = 1/4'] },
+        { texto: [neg('B'), ' pone un solo 2 abajo. ', neg('C'), ' toma sen 144° como el opuesto de sen 36°. ', neg('D'), ' cuenta un factor de más.'] }],
+      respuesta: [neg('A'), ': ', 'E = ', dF('1/4')] },
+    { nivel: 3, titulo: 'En radianes', enunciado: 'Calcula E = cos π/7 · cos 2π/7 · cos 4π/7.',
+      alternativas: ['1/8', '−1/8', '−1/6', '−1'],
+      datos: [D6[3], 'π rad = 180°.', 'sen(π + x) = −sen x.'],
+      solucion: [{ texto: 'El primer ángulo es π/7 y hay 3 factores. El último doble es 8π/7:', ecuacion: ['E = ', { frac: ['sen 8π/7', '8 sen π/7'] }] },
+        { texto: 'Como 8π/7 es π más π/7, su seno es el opuesto del seno de π/7:', ecuacion: ['E = ', { frac: ['−sen π/7', '8 sen π/7'] }, ' = −1/8'] },
+        { texto: [neg('A'), ' pierde el signo de sen 8π/7. ', neg('C'), ' pone abajo 2 · 3 en vez de 2 · 2 · 2. ', neg('D'), ' suma los tres ángulos y responde cos π.'] }],
+      respuesta: [neg('B'), ': ', 'E = ', dF('−1/8')] },
+    { nivel: 3, titulo: 'Cuatro senos', enunciado: 'Calcula E = sen 6° · sen 42° · sen 66° · sen 78°.',
+      alternativas: ['−1/16', '1/8', '1/16', '1/32'],
+      datos: [DN.cof, D6[4], D6.red, 'cos(180° − x) = −cos x.'],
+      solucion: [{ texto: 'Cada seno es el coseno de su complemento: 84°, 48°, 24° y 12°. Los tres últimos se doblan, y el que sigue sería 96°, cuyo coseno es el opuesto de cos 84°.', ecuacion: ['E = −cos 12° · cos 24° · cos 48° · cos 96°'] },
+        { texto: 'Con primer ángulo 12° y 4 factores, y como sen 192° es el opuesto de sen 12°:', ecuacion: ['E = −', { frac: ['sen 192°', '16 sen 12°'] }, ' = 1/16'] },
+        { texto: [neg('A'), ' olvida el menos de cambiar cos 84° por cos 96°. ', neg('B'), ' cuenta solo tres factores. ', neg('D'), ' cuenta un factor de más.'] }],
+      respuesta: [neg('C'), ': ', 'E = ', dF('1/16')] },
+    { nivel: 3, titulo: 'Con el seno al final', enunciado: 'Simplifica E = cos 5° · cos 10° · cos 20° · cos 40° · sen 5°.',
+      alternativas: ['sen 80° / 8', 'sen 40° / 16', 'sen 80° / 32', 'sen 80° / 16'],
+      datos: [D6.dbl],
+      solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5° y después con cada coseno que sigue: son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }, ' = ', { frac: ['sen 80°', '16'] }] },
+        { texto: [neg('A'), ' cuenta tres doses en vez de cuatro. ', neg('B'), ' no usa el último coseno. ', neg('C'), ' cuenta un 2 de más.'] }],
+      respuesta: [neg('D'), ': ', 'E = ', dF('sen 80° / 16')] },
+    { nivel: 3, titulo: 'El último factor, disfrazado', enunciado: 'Calcula E = cos 24° · cos 48° · cos 96° · cos 168°.',
+      alternativas: ['−1/16', '1/8', '−1/8', '1/32', '1/16'],
+      datos: [D6[4], 'cos(360° − x) = cos x.', D6.vuelta],
+      solucion: [{ texto: 'Los tres primeros ángulos se doblan; el siguiente doble sería 192°. El coseno de 168° es igual al de 192°, porque juntos completan la vuelta.', ecuacion: ['E = cos 24° · cos 48° · cos 96° · cos 192°'] },
+        { texto: 'Con primer ángulo 24° y 4 factores, el último doble es 384°, una vuelta más 24°:', ecuacion: ['E = ', { frac: ['sen 384°', '16 sen 24°'] }, ' = ', { frac: ['sen 24°', '16 sen 24°'] }, ' = 1/16'] },
+        { texto: [neg('A'), ' toma sen 384° como el opuesto de sen 24°. ', neg('B'), ' cuenta tres factores. ', neg('C'), ' junta los dos errores. ', neg('D'), ' cuenta un factor de más.'] }],
+      respuesta: [neg('E'), ': ', 'E = ', dF('1/16')] },
+  ];
+  const MUNDO6 = {
+    hecho: 'La primera fórmula exacta de π',
+    parrafos: [
+      'Durante siglos, el número π se calculó con polígonos de muchísimos lados, y cada cifra nueva costaba años de cuentas. En 1593, el francés François Viète encontró otra cosa: una fórmula exacta, la primera que se conoce, hecha con un producto que no termina nunca.',
+      ['Su fórmula sale de la regla de esta idea: si se parte de 45° y se va sacando la mitad, queda un producto de cosenos cuyos ángulos, leídos desde el más chico, se doblan:',
+        { linea: [{ frac: ['2', 'π'] }, ' = cos 45° · cos 22,5° · cos 11,25° ⋯'] },
+        'Cada factor nuevo acerca el producto a su valor, y el seno de ayuda los va juntando de a uno, igual que en la rueda.'],
+    ],
+    pregunta: {
+      texto: 'Con solo los tres primeros factores, cos 45° · cos 22,5° · cos 11,25°, ¿qué da la regla?',
+      opciones: [
+        { id: 'c', texto: '1 / (8 sen 11,25°)', correcta: true },
+        { id: 'primero', texto: '1 / (8 sen 45°)', error: 'PROD-ULTIMO', siFuera: 'El 8 está bien, porque son tres factores. Pero el seno de ayuda es el del ángulo más chico, 11,25°: ese es el que se dobla hasta llegar a 90°.' },
+        { id: 'pot', texto: '1 / (6 sen 11,25°)', error: 'PROD-POTENCIA', siFuera: 'El seno de abajo está bien. Pero cada factor deja un 2 que se multiplica con los demás: tres doses multiplicados dan 8, no 6.' },
+        { id: 'sindos', texto: '1 / sen 11,25°', error: 'PROD-SIN-DOS', siFuera: 'Arriba sí queda sen 90°, que vale 1, y abajo el seno de 11,25°. Faltan los doses: uno por cada vez que se usa el ángulo doble.' },
+      ],
+      porque: 'El ángulo más chico es 11,25°, y al doblarlo tres veces se llega a 90°, cuyo seno vale 1. Abajo quedan tres doses multiplicados, que dan 8, por el seno de 11,25°.',
+    },
+    fuente: 'J. J. O’Connor y E. F. Robertson, «François Viète», MacTutor, University of St Andrews.',
+  };
+  // ---------- «Así se resuelve» de la idea 6: el valor exacto de un producto que se dobla ----------
+  const quebrado = (s, d) => `${s < 0 ? '−' : ''}1/${d}`;
+  function resuelve6(x, n) {
+    const gs = dobles(x, n), d = 2 ** n, ult = d * x, sg = Math.round(S(ult) / S(x)), v = prodCos(x, n), ok = quebrado(sg, d);
+    return {
+      enunciado: [`Calcula E = ${cadenaTxt(gs)}.`],
+      datos: [D6[n], D6.red, ...(ult > 360 ? [D6.vuelta] : [])],
+      dibujo: fig(focos(x, n, { grados: true, alt: `Rueda de la fortuna con focos en ${gs.join('°, ')}°: cada uno al doble del ángulo del anterior` })),
+      pasos: [
+        { tipo: 'pide', texto: [`Piden el valor exacto de un producto de ${n} cosenos. Ninguno de sus ángulos es notable.`] },
+        { tipo: 'datos', texto: [`Cada ángulo es el doble del anterior. El primero es ${x}° y hay ${n} factores, así que el último doble es ${d} por ${x}°:`], ecuacion: [`${d} · ${x}° = ${ult}°`] },
+        { tipo: 'regla', texto: ['Con un seno de ayuda, el del primer ángulo, cada coseno arma un ángulo doble y deja un 2 abajo.'], ecuacion: ['E = ', { frac: [`sen ${ult}°`, `${d} sen ${x}°`] }] },
+        { tipo: 'cuentas', texto: [`El seno de ${ult}° es ${sg > 0 ? 'igual al' : 'el opuesto del'} seno de ${x}°, así que arriba y abajo se cancelan:`], ecuacion: ['E = ', { frac: [`${sg < 0 ? '−' : ''}sen ${x}°`, `${d} sen ${x}°`] }, ` = ${ok}`] },
+        { tipo: 'sentido', texto: [`Con calculadora, el producto da ${fx(v, 4)}, lo mismo que ${ok}. ${sg < 0 ? 'Es negativo porque un número impar de sus cosenos lo es.' : 'Es positivo, como el producto de sus cosenos.'}`] },
+      ],
+      respuesta: ['E = ', dF(ok)],
+    };
+  }
+  const RES6 = [[72, 2], [80, 3], [24, 4]];
+  // ---------- «Ahora tú» de la idea 6 ----------
+  // A (nivel 1): la forma reducida. Errores: PROD-SUMA, PROD-POTENCIA, PROD-ULTIMO, PROD-SIN-AYUDA.
+  function casoForma6(rr) {
+    const k = rr.uno([1, 2, 3, 5]), n = rr.uno([2, 3]), d = 2 ** n, ks = dobles(k, n);
+    const E = ks.map(q => `cos ${nx(q)}`).join(' · '), ok = `sen ${nx(d * k)} / (${d} sen ${nx(k)})`;
+    return {
+      pregunta: [`Simplifica E = ${E}.`], datos: [D6[n]],
+      opciones: opcionesTR(ok, [
+        ['suma', `cos ${nx((d - 1) * k)}`, 'PROD-SUMA', `Sumaste los ángulos: ${ks.map(nx).join(' + ')} = ${nx((d - 1) * k)}. Un producto de cosenos no es el coseno de la suma de sus ángulos.`],
+        ['pot', n === 2 ? null : `sen ${nx(d * k)} / (${2 * n} sen ${nx(k)})`, 'PROD-POTENCIA', `Los senos están bien. Pero los doses de abajo se multiplican: con ${n} factores quedan ${d}, no ${2 * n}.`],
+        ['ultimo', `sen ${nx(d * k / 2)} / (${d} sen ${nx(k)})`, 'PROD-ULTIMO', `Lo de abajo está bien. Pero arriba va el doble del último ángulo: el seno de ${nx(d * k)}.`],
+        ['sinayuda', `sen ${nx(d * k)} / ${d}`, 'PROD-SIN-AYUDA', `El seno de arriba y el ${d} están bien. Falta dividir entre el seno de ayuda, sen ${nx(k)}, que se puso para empezar.`],
+        ['unomas', `sen ${nx(d * k)} / (${2 * d} sen ${nx(k)})`, 'PROD-POTENCIA', `Los senos están bien. Pero hay un 2 por cada factor: con ${n} factores quedan ${d}, no ${2 * d}.`],
+      ]),
+      solucion: { texto: `Cada ángulo es el doble del anterior, y hay ${n} factores: el último doble es ${nx(d * k)}, y abajo quedan ${n} doses multiplicados.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+  // B (nivel 2): el valor exacto, en grados. Errores: PROD-SIGNO, PROD-POTENCIA.
+  const CADENAS = [[108, 2], [144, 2], [36, 4], [60, 3], [72, 2], [80, 3], [36, 2], [40, 3], [12, 4], [24, 4]];
+  function opcionesValor6(sg, n, ult, x) {
+    const d = 2 ** n;
+    return [
+      ['signo', quebrado(-sg, d), 'PROD-SIGNO', `El ${d} está bien. Revisa el signo: el seno del último doble, ${ult}, es ${sg > 0 ? 'igual al' : 'el opuesto del'} seno de ${x}.`],
+      ['menos', quebrado(sg, d / 2), 'PROD-POTENCIA', `El signo está bien. Pero hay un 2 por cada factor: con ${n} factores, abajo quedan ${d}.`],
+      ['mas', quebrado(sg, 2 * d), 'PROD-POTENCIA', `El signo está bien. Pero son ${n} factores, no ${n + 1}: abajo quedan ${d}.`],
+      ['lineal', n === 2 ? null : quebrado(sg, 2 * n), 'PROD-POTENCIA', `El signo está bien. Pero los doses de abajo se multiplican: con ${n} factores quedan ${d}, no ${2 * n}.`],
+    ];
+  }
+  function casoValor6(rr) {
+    const [x, n] = rr.uno(CADENAS), gs = dobles(x, n), d = 2 ** n, ult = d * x, sg = Math.round(S(ult) / S(x)), ok = quebrado(sg, d);
+    return {
+      pregunta: [`¿Cuánto vale ${cadenaTxt(gs)}?`], datos: [D6[n], D6.red, ...(ult > 360 ? [D6.vuelta] : [])],
+      opciones: opcionesTR(ok, opcionesValor6(sg, n, `${ult}°`, `${x}°`)),
+      solucion: { texto: `El primer ángulo es ${x}° y hay ${n} factores. El seno del último doble, ${ult}°, es ${sg > 0 ? 'igual al' : 'el opuesto del'} seno de ${x}°.`, ecuacion: [{ frac: [`sen ${ult}°`, `${d} sen ${x}°`] }, ' = ', dF(ok)] },
+    };
+  }
+  // C (nivel 3): en radianes, o con el seno de ayuda ya puesto. Errores: PROD-SIGNO, PROD-POTENCIA, PROD-ULTIMO, PROD-SIN-DOS.
+  const piTxt = (p, q) => { const m = mcd(p, q), a = p / m, b = q / m; return `${a === 1 ? '' : a}π${b === 1 ? '' : '/' + b}`; };
+  const RADIANES = [[2, 7, 3], [1, 5, 2], [2, 5, 2], [1, 15, 4], [1, 17, 4], [2, 9, 3], [1, 7, 3], [2, 17, 4]];
+  function casoExamen6(rr) {
+    if (rr.uno([true, false])) {
+      const [p, q, n] = rr.uno(RADIANES), d = 2 ** n, x = 180 * p / q, sg = Math.round(S(d * x) / S(x)), ok = quebrado(sg, d);
+      const E = dobles(p, n).map(k => `cos ${piTxt(k, q)}`).join(' · ');
+      return {
+        pregunta: [`¿Cuánto vale ${E}?`], datos: [D6[n], 'π rad = 180°.', 'sen(π − x) = sen x; sen(π + x) = −sen x; sen(2π + x) = sen x; sen(2π − x) = −sen x.'],
+        opciones: opcionesTR(ok, opcionesValor6(sg, n, piTxt(d * p, q), piTxt(p, q))),
+        solucion: { texto: `El primer ángulo es ${piTxt(p, q)} y hay ${n} factores. El seno del último doble, ${piTxt(d * p, q)}, es ${sg > 0 ? 'igual al' : 'el opuesto del'} seno de ${piTxt(p, q)}.`, ecuacion: [{ frac: [`sen ${piTxt(d * p, q)}`, `${d} sen ${piTxt(p, q)}`] }, ' = ', dF(ok)] },
+      };
+    }
+    const x = rr.uno([5, 10, 15, 25, 35]), n = rr.uno([2, 3, 4]), d = 2 ** n, c = rr.uno([1, d, d / 2]), ult = d * x;
+    const forma = (g, q) => (q === 1 ? `sen ${g}°` : `sen ${g}° / ${q}`), ok = forma(ult, d / c);
+    const E = `${c === 1 ? '' : c + ' '}sen ${x}° · ${cadenaTxt(dobles(x, n))}`;
+    return {
+      pregunta: [`Simplifica E = ${E}.`], datos: [D6.dbl],
+      opciones: opcionesTR(ok, [
+        ['ultimo', forma(ult / 2, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el último coseno también se junta con el seno: arriba queda el seno de ${ult}°.`],
+        ['demas', forma(2 * ult, d / c), 'PROD-ULTIMO', `El número de abajo está bien. Pero el ángulo se dobla una vez por cada coseno: son ${n}, y se llega a ${ult}°.`],
+        ['sindos', c === d ? forma(ult, d) : forma(ult, 1), 'PROD-SIN-DOS', c === d
+          ? `El seno está bien. Pero el ${c} de adelante se usa entero: da un 2 para cada ángulo doble, y no queda nada abajo.`
+          : `El seno está bien. Falta contar los doses: cada ángulo doble deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante solo quita ${n - 1}`}.`],
+        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : forma(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
+        ['unomas', forma(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
+      ]),
+      solucion: { texto: `El seno de ${x}° ya está: se junta con cada coseno, ${n} veces, y llega a ${ult}°. Cada vez deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante quita ${c === d ? 'todos' : 'todos menos uno'}`}.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+
+  const X6 = [15, 25, 30, 35, 45];
+  const productoria = {
+    id: 'doblar-y-doblar',
+    titulo: 'Productos que se doblan',
+    pregunta: '¿Cómo se reduce un producto de cosenos con ángulos que se doblan?',
+    temas: ['Productorias trigonométricas'],
+    pieza: 'trig-pos',
+    aprendizaje: 'Un producto de cosenos con ángulos que se doblan es el seno del último doble entre 2ⁿ por el seno del primero.',
+    actividad: 'Prender focos en una rueda, cada uno al doble del ángulo del anterior.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Tres focos', texto: ['En el aro de la rueda de la fortuna, de radio 1, se prenden tres focos. El primero está en el ángulo ', X, '; el segundo, en el doble, 2x; y el tercero, en el doble del segundo, 4x. El avance de cada uno, a la derecha o a la izquierda del centro, es el coseno de su ángulo.'],
+          pieza: 'trig-pos', dibujo: { datos: focos(25, 3), estado: {} } },
+        { titulo: 'Una multiplicación larga', texto: 'Una productoria es un producto de varios factores que siguen una misma regla. Aquí se multiplican los avances de los focos, y el ángulo de cada factor es el doble del anterior:',
+          ecuacion: ['cos ', X, ' · cos 2', X, ' · cos 4', X] },
+        { titulo: 'El ángulo doble, de vuelta', texto: 'El seno del doble de un ángulo es el doble del seno por el coseno de ese ángulo. Leída al revés, esa igualdad junta un seno y un coseno del mismo ángulo en un solo seno, el del ángulo doble.',
+          ecuacion: ['sen 2', X, ' = 2 sen ', X, ' cos ', X] },
+        { titulo: 'Qué mirar al jugar', texto: 'Cambia x y la cantidad de focos. Compara el producto de los avances con el cociente que aparece a su lado, y fíjate en qué ángulos lleva arriba y abajo.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_6,
+    juega: {
+      consigna: 'En el aro de una rueda de radio 1 hay focos en x, 2x y 4x. Cambia x y cuántos focos se prenden.',
+      mision: {
+        texto: 'Haz que el producto de los avances valga 0.',
+        logrado: val => Math.abs(prodCos(val.x, val.n)) < 1e-9,
+        bien: 'Listo: el foco de 90° no avanza nada, y un factor cero anula el producto.',
+      },
+      voz: '¿Qué ángulo lleva el seno de arriba?',
+      leyenda: [
+        { s: X, t: 'el ángulo del primer foco' },
+        { s: dI('avance'), t: 'el coseno del ángulo de cada foco' },
+        { s: '2x, 4x', t: 'el doble y el doble del doble' },
+      ],
+      controles: [
+        { id: 'x', etiqueta: 'ángulo x', opciones: X6.map(v => ({ valor: v, texto: `${v}°` })), inicio: 25 },
+        { id: 'n', etiqueta: 'focos', min: 1, max: 3, paso: 1, inicio: 2, decimales: 0 },
+      ],
+      dibujo: val => ({ datos: focos(val.x, val.n), estado: {} }),
+      lectura: val => lectura6(val.x, val.n),
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'En el juego, el producto de tres avances fue sen 8x entre 8 sen x. Con x = 20°, ¿cuánto vale cos 20° · cos 40° · cos 80°?',
+      datos: ['Dos focos a la misma altura tienen el mismo seno.', 'El foco de 160° y el de 20° están a la misma altura.'],
+      voz: 'Busca el último doble y mira su altura.',
+      opciones: [
+        { id: 'c', texto: '1/8', correcta: true },
+        { id: 'suma', texto: 'cos 140°, unos −0,77', error: 'PROD-SUMA', siFuera: 'Sumaste los ángulos: 20° + 40° + 80° = 140°. Pero un producto de cosenos no es el coseno de la suma de sus ángulos, y aquí los tres factores son positivos.' },
+        { id: 'pot', texto: '1/6', error: 'PROD-POTENCIA', siFuera: 'Bien que arriba y abajo quedan senos iguales, que se cancelan. Pero abajo hay un 2 por cada foco, y se multiplican: tres doses dan 8, no 6.' },
+        { id: 'exacto', texto: 'No tiene un valor exacto: ningún ángulo es notable', error: 'PROD-EXACTO', siFuera: 'Cada coseno por separado no tiene un valor sencillo, es cierto. Pero el producto sí: en el cociente del juego, el seno de arriba y el de abajo valen lo mismo.' },
+      ],
+      dibujo: { datos: focos(20, 3, { grados: true, alt: 'La rueda de la fortuna con tres focos, en 20°, 40° y 80°, cada uno con su avance' }), estado: {} },
+      revelar: { datos: focos(20, 3, { grados: true, puntos: [enAro(160, '160°', { abierto: true })], segmentos: [...altura(C(20), S(20), { grosor: 'contorno' }), ...altura(C(160), S(160), { grosor: 'contorno' })],
+        alt: 'Los focos de 20°, 40° y 80°, y un punto hueco en 160°, el último doble: está a la misma altura que el foco de 20°' }), estado: {} },
+      coincide: 'Coincide: sen 160° y sen 20° se cancelan, y queda 1 entre 8.',
+      noCoincide: 'Revisemos: el último doble es 160°, a la misma altura que 20°. Los senos se cancelan y queda 1 entre 8.',
+    },
+    mira: {
+      datos: focos(20, 3, { grados: true, puntos: [enAro(160, '160°', { abierto: true, desde: 3 })], segmentos: [...altura(C(20), S(20), { grosor: 'contorno', desde: 1 }), ...altura(C(160), S(160), { grosor: 'contorno', desde: 3 })],
+        alt: 'Los focos de 20°, 40° y 80°, y un punto hueco en 160°, el último doble: está a la misma altura que el foco de 20°' }),
+      voz: 'Un seno de ayuda, y el ángulo doble una y otra vez.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'El producto no trae ningún seno. Se le pone uno de ayuda: se multiplica y se divide entre sen 20°, que no vale cero.', ecuacion: ['E = ', { frac: ['sen 20° cos 20° cos 40° cos 80°', 'sen 20°'] }] },
+        { estado: { corte: 2 }, texto: 'El seno por el coseno de 20° es la mitad del seno de 40°. Aparece un 2 abajo.', ecuacion: ['E = ', { frac: ['sen 40° cos 40° cos 80°', '2 sen 20°'] }] },
+        { estado: { corte: 3 }, texto: 'Lo mismo con 40° y con 80°. Cada foco deja un 2 abajo y dobla el ángulo del seno de arriba.', ecuacion: ['E = ', { frac: ['sen 80° cos 80°', '4 sen 20°'] }, ' = ', { frac: ['sen 160°', '8 sen 20°'] }] },
+        { estado: { corte: 4 }, texto: 'El punto de 160° y el foco de 20° están a la misma altura: sus senos son iguales y se cancelan.', ecuacion: ['E = ', { frac: ['sen 20°', '8 sen 20°'] }, ' = 1/8'] },
+        { estado: { corte: 5 }, texto: 'Con cualquier ángulo pasa igual: arriba queda el seno del último doble, y abajo, un 2 por cada factor, multiplicados.', ecuacion: ['cos ', X, ' · cos 2', X, ' · cos 4', X, ' = ', { frac: [['sen 8', X], ['8 sen ', X]] }] },
+      ],
+    },
+    regla: {
+      texto: 'Un producto de cosenos donde cada ángulo dobla al anterior se reduce con un seno de ayuda: se multiplica y se divide entre el seno del primer ángulo, y se usa el ángulo doble una vez por factor. Con n factores, arriba queda el seno del último doble; abajo, 2 elevado a n por el seno del primero.',
+      ecuacion: ['cos ', X, ' · cos 2', X, ' ⋯ cos ', { sup: ['2', 'n − 1'] }, X, ' = ', { frac: [['sen ', { sup: ['2', 'n'] }, X], [{ sup: ['2', 'n'] }, ' sen ', X]] }],
+      condicion: 'sen x no vale cero; si vale cero, el cociente sería cero entre cero, y el producto se calcula directamente, factor por factor.',
+      voz: 'Un seno de ayuda y un 2 por cada factor.',
+    },
+    mundo: MUNDO6,
+    resuelve: { generar: sem => resuelve6(...ciclo(RES6, sem)) },
+    ahoraTu: {
+      voz: 'Cuenta los factores y busca el último doble.',
+      generar(sem) { return sinRepetir(ciclo([casoForma6, casoValor6, casoExamen6], sem), sem, productoria); },
+    },
+  };

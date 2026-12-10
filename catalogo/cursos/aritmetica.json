@@ -31,8 +31,8 @@
       "potencial_visual": "bajo",
       "grado": 3,
       "requiere": [],
-      "plantillas": ["logica"],
-      "investigacion": null
+      "plantillas": ["logica-practica", "logica"],
+      "investigacion": "docs/investigacion/etapas-17-20/aritmetica.logica-proposicional.md"
     },
     {
       "id": "aritmetica.conjuntos",

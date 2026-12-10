@@ -59,7 +59,7 @@
   const ln = (x1, y1, x2, y2, o = {}) => `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${o.c || 'currentColor'}" stroke-width="${o.g || 2}" stroke-linecap="round"${o.dash ? ' stroke-dasharray="4 4"' : ''}/>`;
 
   // ---------- El diagrama de flujo ----------
-  const ALTO = { ini: 24, fin: 24, pro: 28, sal: 28, dec: 44 }, GAP = 24, BW = 156, PW = 150, RIEL = 12;
+  const ALTO = { ini: 24, fin: 24, pro: 28, sal: 28, dec: 44 }, GAP = 24, BW = 156, PW = 150, RIEL = 10;
   const ROMBO_UTIL = BW * (1 - 8 / (ALTO.dec / 2));   // ancho libre del rombo a la altura del texto
   const derecha = d => !!(d.objeto || d.tabla);
   function geoFlujo(d, y0) {

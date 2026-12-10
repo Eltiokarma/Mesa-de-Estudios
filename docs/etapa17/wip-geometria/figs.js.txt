@@ -1,0 +1,37 @@
+// figs.js <salida.png> <lista>: dibuja en una grilla las figuras pedidas de la unidad instalada (para mirarlas juntas).
+// lista: nombres separados por coma, de la tabla de abajo.
+const R = '/home/user/mesa-de-estudios/';
+const fs = require('fs');
+require(R + 'nucleo/kit/piezas/geo-poliedro-3d.js');
+const G = require(R + 'nucleo/kit/piezas/geo-figura.js');
+const def = require(R + 'contenido/teoria/geometria/poliedros.js');
+const I = Object.fromEntries(def.ideas.map(i => [i.id, i]));
+const dib = (f, corte) => G.dibujar(f.datos, corte !== undefined ? { corte } : (f.estado || {}));
+const T = {};
+for (const i of def.ideas) {
+  (i.lee.tarjetas || []).forEach((t, k) => { if (t.dibujo) T[`${i.id}.lee${k}`] = () => dib(t.dibujo); });
+  T[`${i.id}.pred`] = () => dib(i.predice.dibujo); T[`${i.id}.rev`] = () => dib(i.predice.revelar);
+  i.mira.pasos.forEach((p, k) => { T[`${i.id}.mira${k}`] = () => G.dibujar(i.mira.datos, p.estado); });
+  if (i.regla.dibujo) T[`${i.id}.regla`] = () => dib(i.regla.dibujo);
+  if (i.mundo.figura) T[`${i.id}.mundo`] = () => dib(i.mundo.figura);
+  i.ejemplos.forEach((e, k) => { if (e.figura) T[`${i.id}.ej${k + 1}`] = () => dib(e.figura); });
+  for (let s = 0; s < 12; s++) {
+    T[`${i.id}.res${s}`] = () => { const c = i.resuelve.generar(s); return c.dibujo ? dib(c.dibujo) : null; };
+    T[`${i.id}.at${s}`] = () => { const c = i.ahoraTu.generar(s); return c.dibujo ? dib(c.dibujo) : null; };
+  }
+  const j = i.juega, v0 = Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio]));
+  T[`${i.id}.juega`] = () => dib(j.dibujo(v0));
+  T[`${i.id}.juegaMax`] = () => dib(j.dibujo(Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[c.opciones.length - 1].valor : c.max]))));
+}
+(async () => {
+  const pedir = process.argv[3] === 'todo' ? Object.keys(T) : process.argv[3].split(',').flatMap(p => Object.keys(T).filter(k => k === p || (p.endsWith('*') && k.startsWith(p.slice(0, -1)))));
+  let html = `<html><head><link rel="stylesheet" href="http://localhost:4703/app/estilos.css"><link rel="stylesheet" href="http://localhost:4703/nucleo/kit/kit.css"></head><body style="margin:0;padding:8px;background:var(--card,#fff)"><div style="display:grid;grid-template-columns:repeat(4,330px);gap:6px">`;
+  for (const k of pedir) { const s = T[k](); if (s) html += `<div style="border:1px solid #ccc"><div style="font:11px sans-serif">${k}</div><div class="te-figura">${s}</div></div>`; }
+  html += '</div></body></html>';
+  let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+  const nav = await chromium.launch(fs.existsSync('/usr/bin/google-chrome') ? { executablePath: '/usr/bin/google-chrome' } : {});
+  const pg = await nav.newPage({ viewport: { width: 1370, height: 900 } });
+  await pg.setContent(html, { waitUntil: 'networkidle' });
+  await pg.screenshot({ path: process.argv[2], fullPage: true });
+  await nav.close();
+})();

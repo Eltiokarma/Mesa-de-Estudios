@@ -1,0 +1,315 @@
+
+  // ---------- Idea 2: la clave del gráfico (rehecha, etapa 17) ----------
+  // Antes de comparar barras se lee su clave: qué mide cada una (título y unidad: una cantidad o una parte de un grupo)
+  // y desde qué número sale el eje. Si no sale de cero, los largos exageran y se comparan los números escritos.
+  // Cuentas: las razones de largos con el eje cortado y los porcentajes pasados a cantidades se escriben aquí a mano y
+  // la prueba de la unidad las rehace desde los números de cada documento (CUENTAS, en textos-discontinuos.test.js).
+  const I2 = {
+    id: 'escala', preg: '¿Qué muestra el gráfico?', juzga: '¿esto es lo que muestra el gráfico? ¿Por qué?', etq: 'Lectura',
+    si: 'es lo que muestra el gráfico', vozAhora: 'Otro gráfico. Primero la clave; después, las barras.',
+    pide: 'Piden leer el gráfico: antes de comparar barras hay que mirar qué mide cada una y desde qué número sale el eje.',
+    reglaCorta: 'El título y la unidad dicen qué mide cada barra. Si el eje sale de cero, el largo es fiel al dato; si no, se comparan los números escritos.',
+    datos: ['Título y unidad: dicen qué mide cada barra (kilos, personas o una parte de un grupo).', 'Eje: la línea con números desde la que salen las barras.', 'Porcentaje (%): cuántos de cada 100 del grupo que se nombra.'],
+  };
+
+  // El juego: el gráfico de la cooperativa, con el eje que sale de 0, de 60 o de 80.
+  const quinua = min => D('Quinua vendida en 2025', ['mural', 'Mural de la cooperativa de Cabana', 'la cooperativa', 'los socios'], {
+    o: ['Vendimos quinua en dos ferias. Las cifras van en toneladas (t).'],
+    barras: { u: ' t', items: [['Puno', 82], ['Juliaca', 88]], max: 90, min, nota: 'Datos de un caso ficticio.' },
+  });
+  const seVe = min => (88 - min) / (82 - min);
+  const JUEGO_2 = {
+    consigna: 'La cooperativa pegó este gráfico en su mural. Cambia el número desde el que sale el eje y compara las dos barras.',
+    mision: { texto: 'Haz que la barra de Juliaca mida cuatro veces el largo de la de Puno.', logrado: val => Math.abs(seVe(val.min) - 4) < 1e-9,
+      bien: 'Con el eje desde 80 t, se ve cuatro veces más larga. Los números no cambiaron.' },
+    voz: 'Mira el largo, y después el número escrito.',
+    leyenda: [{ s: cubre('turquesa'), t: 'barras que salen de cero' }, { s: prop('naranja'), t: 'barras con el eje cortado' }, { s: 't', t: 'toneladas' }],
+    controles: [{ id: 'min', etiqueta: 'El eje sale de', opciones: [0, 60, 80].map(v => ({ valor: v, texto: `${v} t` })), inicio: 0 }],
+    dibujo: val => ({ datos: figDoc(quinua(val.min)), estado: marcar(['sb1', 'sb2'], val.min > 0 ? 'o' : 'i') }),
+    lectura: val => ['Largo: ', (val.min > 0 ? prop : cubre)(`${f(seVe(val.min), seVe(val.min) % 1 ? 2 : 0)} veces`), ' el de Puno. Números: ', cubre('88 t y 82 t')],
+    minimo: 3,
+  };
+
+  // La predicción: barras que miden una parte de cada sección, no una cantidad. El juego movió el eje; aquí la clave
+  // es la unidad. Aprobados: 60 % de 20 son 12; 45 % de 40 son 18.
+  const APROB = D('Aprobados en el simulacro', ['mural', 'Mural de 5.º de secundaria', 'la tutoría', 'los alumnos de 5.º'], {
+    barras: { t: 'Aprobados de cada sección (%)', u: ' %', items: [['5.º A', 60], ['5.º B', 45]], max: 100, min: 0, nota: '5.º A tiene 20 alumnos; 5.º B tiene 40.' },
+  });
+  const P2 = Q(APROB, null, 'En 5.º A aprobó una parte mayor de la sección',
+    'el título dice que las barras son porcentajes de cada sección: 60 de cada 100 en 5.º A y 45 de cada 100 en 5.º B.', [
+      ['base', 'En 5.º A aprobaron más alumnos que en 5.º B', 'las barras son partes de cada sección, no alumnos: con la nota, en 5.º A aprobaron 12 y en 5.º B, 18.'],
+      ['con', 'En 5.º B aprobó una parte mayor de la sección', 'la barra de 5.º B dice 45 %, menos que el 60 % de 5.º A.'],
+      ['nada', 'No se pueden comparar: 5.º A y 5.º B tienen distinto tamaño', 'para comparar grupos de distinto tamaño sirve justamente el porcentaje: cuántos de cada 100.'],
+    ]);
+
+  const RES_2 = [
+    [Q(D('Agua del reservorio', ['mural', 'Local de la junta de regantes', 'la junta de regantes', 'los regantes'], {
+      o: ['El agua se mide en metros cúbicos (m³).'],
+      barras: { t: 'Agua en el reservorio (m³)', items: [['Marzo', 950], ['Abril', 920]], max: 960, min: 900, nota: 'Datos de un caso ficticio.' },
+    }), '¿Cuánta agua menos había en abril que en marzo?', '30 m³ menos',
+    'el eje sale de 900, así que se comparan los números: marzo dice 950 m³ y abril, 920 m³.', [
+      ['asp', 'Menos de la mitad', 'así se ven las barras, pero el eje sale de 900: los números dicen 920 y 950, casi lo mismo.'],
+      ['con', '50 m³ menos', '50 es lo que la barra de marzo se aleja de 900, el inicio del eje; entre los dos meses hay 30.'],
+      ['inv', '30 m³ más', 'abril dice 920, que es menos que los 950 de marzo.'],
+      ['ext', '30 m³ menos cada mes', 'el gráfico trae solo dos meses: no dice qué pasa cada mes.'],
+    ]), 'D'],
+    [Q(D('Familias con huerto', ['mural', 'Mural de la municipalidad de Capachica', 'la oficina agraria', 'las comunidades'], {
+      barras: { t: 'Familias con huerto (% de cada comunidad)', u: ' %', items: [['Ccotos', 70], ['Llachón', 40]], max: 100, min: 0, nota: 'Ccotos tiene 30 familias; Llachón tiene 100. Datos de un caso ficticio.' },
+    }), '¿En qué comunidad hay más familias con huerto?', 'En Llachón: 40 familias',
+    'las barras son partes de cada comunidad. Con la nota, el 40 % de 100 familias son 40, y el 70 % de 30 son 21.', [
+      ['base', 'En Ccotos: 70 familias', '70 es un porcentaje, no familias: el 70 % de las 30 familias de Ccotos son 21.'],
+      ['con', 'En las dos hay las mismas', 'con la nota salen 40 familias en Llachón y 21 en Ccotos.'],
+      ['nada', 'No se puede saber: son porcentajes', 'la nota da el tamaño de cada comunidad, y con él se pasa de la parte a la cantidad.'],
+      ['abs', 'En Ccotos: casi todas las familias', 'la barra de Ccotos dice 70 %, y la pregunta pide cuántas familias, no qué parte.'],
+    ]), 'B'],
+    [Q(D('Venta de chompas', ['mural', 'Local de las tejedoras de Lampa', 'la asociación de tejedoras', 'las socias'], {
+      barras: { t: 'Chompas vendidas por mes', items: [['Junio', 40], ['Julio', 80], ['Agosto', 60]], max: 80, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), 'Según el gráfico, ¿qué se puede afirmar?', 'En julio se vendió el doble que en junio',
+    'las barras cuentan chompas y el eje sale de cero: julio dice 80 y junio, 40.', [
+      ['vec', 'En agosto se vendió el doble que en junio', 'agosto dice 60, que es una vez y media los 40 de junio; el doble es julio.'],
+      ['inv', 'En junio se vendió el doble que en julio', 'es al revés: junio dice 40 y julio, 80.'],
+      ['abs', 'Las ventas subieron todos los meses', 'de julio a agosto bajaron de 80 a 60.'],
+      ['ext', 'En septiembre se venderán 40 chompas', 'el gráfico llega hasta agosto: de septiembre no dice nada.'],
+    ]), 'A'],
+    [Q(D('Lectura en vacaciones', ['mural', 'Mural de la biblioteca del colegio', 'la biblioteca', 'los alumnos'], {
+      barras: { t: 'Leyeron un libro en vacaciones (% de cada grado)', u: ' %', items: [['4.º', 50], ['5.º', 25]], max: 100, min: 0, nota: 'Respondieron 40 alumnos de 4.º y 80 de 5.º.' },
+    }), '¿Qué se puede afirmar con el gráfico y su nota?', 'En los dos grados leyó la misma cantidad de alumnos',
+    'el 50 % de 40 alumnos son 20, y el 25 % de 80 alumnos también son 20.', [
+      ['base', 'En 4.º leyeron el doble de alumnos que en 5.º', 'el doble es la parte, 50 % contra 25 %; en alumnos son 20 y 20.'],
+      ['inv', 'En 5.º leyó una parte mayor del grado', 'la barra de 5.º dice 25 %, la mitad del 50 % de 4.º.'],
+      ['abs', 'En 4.º todos leyeron un libro', 'la barra de 4.º dice 50 %: la mitad del grado.'],
+      ['nada', 'No se puede saber cuántos alumnos leyeron', 'la nota dice cuántos respondieron en cada grado.'],
+    ]), 'C'],
+  ];
+  const AHORA_2 = [
+    Q(D('Reciclaje de botellas', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
+      barras: { t: 'Botellas juntadas (kg)', items: [['5.º A', 32], ['5.º B', 36]], max: 38, min: 30, nota: 'Datos de un caso ficticio.' },
+    }), '¿Cuánto más juntó 5.º B?', '4 kg más que 5.º A',
+    'el eje sale de 30, así que se comparan los números: 36 kg contra 32 kg.', [
+      ['asp', 'El triple que 5.º A', 'así se ven las barras, pero el eje sale de 30 kg: los números dicen 36 y 32.'],
+      ['con', '6 kg más que 5.º A', '6 es lo que la barra de 5.º B se aleja de 30, el inicio del eje; contra 5.º A son 4.'],
+      ['nada', 'No se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
+    ]),
+    Q(D('Taller de quena', ['mural', 'Mural de la casa de la cultura', 'el profesor de música', 'las familias'], {
+      barras: { t: 'Aprobaron el taller (% de cada turno)', u: ' %', items: [['Mañana', 90], ['Tarde', 60]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿En qué turno aprobaron más alumnos?', 'No se puede saber: falta el tamaño de cada turno',
+    'las barras son partes de cada turno; sin saber cuántos alumnos tiene cada uno, no se pasa de la parte a la cantidad.', [
+      ['base', 'En la mañana: 90 alumnos', '90 es un porcentaje, 90 de cada 100; el gráfico no dice cuántos alumnos son.'],
+      ['abs', 'En la mañana: casi todos aprobaron', 'eso dice su porcentaje, pero un turno chico con 90 % puede tener menos aprobados que uno grande con 60 %.'],
+      ['ext', 'En la tarde, que es el turno más grande', 'el gráfico no dice el tamaño de ningún turno.'],
+    ]),
+    Q(D('Visitantes del mirador', ['cartel', 'Mirador de Puno', 'la oficina de turismo', 'los visitantes'], {
+      barras: { t: 'Visitantes por día (personas)', items: [['Viernes', 150], ['Sábado', 300], ['Domingo', 250]], max: 300, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿Qué día hubo el doble de visitantes que el viernes?', 'El sábado',
+    'el eje sale de cero: el viernes dice 150 personas y el sábado, 300, justo el doble.', [
+      ['vec', 'El domingo', 'el domingo dice 250, que no llega al doble de 150.'],
+      ['abs', 'Ningún día llegó al doble', 'el sábado dice 300, el doble de los 150 del viernes.'],
+      ['con', 'El sábado y el domingo por igual', 'el sábado dice 300 y el domingo, 250: no son iguales.'],
+    ]),
+    Q(D('Cosecha de habas', ['mural', 'Local de la comunidad', 'la directiva', 'los comuneros'], {
+      barras: { t: 'Habas cosechadas (sacos de 50 kg)', items: [['Parcela 1', 8], ['Parcela 2', 12]], max: 12, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿Cuántos kilos de habas dio la parcela 2?', '600 kg',
+    'el título dice que cada barra cuenta sacos de 50 kg: 12 sacos de 50 kg son 600 kg.', [
+      ['nota', '12 kg', '12 es lo que dice la barra, pero el título avisa que son sacos, y cada saco trae 50 kg.'],
+      ['vec', '400 kg', 'esos son los kilos de la parcela 1: 8 sacos de 50 kg.'],
+      ['nada', 'El gráfico no da los kilos', 'el título dice cuántos kilos trae cada saco.'],
+    ]),
+    Q(D('Pasajeros de la lancha', ['cartel', 'Muelle de Capachica', 'la asociación de lancheros', 'los socios'], {
+      barras: { t: 'Pasajeros por semana', items: [['Semana 1', 210], ['Semana 2', 240]], max: 250, min: 200, nota: 'Datos de un caso ficticio.' },
+    }), null, 'En la semana 2 hubo 30 pasajeros más',
+    'el eje sale de 200, así que se comparan los números: 240 contra 210.', [
+      ['asp', 'En la semana 2 hubo el cuádruple de pasajeros', 'así se ven las barras, pero el eje sale de 200: los números dicen 240 y 210.'],
+      ['con', 'En la semana 2 hubo 40 pasajeros más', '40 es lo que la barra de la semana 2 se aleja de 200, el inicio del eje.'],
+      ['inv', 'En la semana 1 hubo 30 pasajeros más', 'la semana 1 dice 210, menos que los 240 de la semana 2.'],
+    ]),
+    Q(D('Almuerzos del comedor', ['mural', 'Comedor del colegio', 'el comité del comedor', 'los alumnos'], {
+      barras: { t: 'Plato que pidieron (% de 200 alumnos)', u: ' %', items: [['Trucha', 40], ['Pollo', 35], ['Quinua', 25]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿Cuántos alumnos pidieron pollo?', '70 alumnos',
+    'la barra de pollo dice 35 %, y el título dice de quiénes: el 35 % de 200 alumnos son 70.', [
+      ['base', '35 alumnos', '35 es el porcentaje: 35 de cada 100. Como son 200 alumnos, son 70.'],
+      ['vec', '80 alumnos', 'esos son los de la barra de trucha: el 40 % de 200.'],
+      ['nada', 'El gráfico no dice cuántos alumnos son', 'lo dice el título: los porcentajes son de 200 alumnos.'],
+    ]),
+  ];
+
+  const L1_2 = [
+    [Q(D('Visitas a la biblioteca', ['mural', 'Entrada de la biblioteca municipal', 'la biblioteca', 'los lectores'], {
+      barras: { t: 'Visitas por mes (personas)', items: [['Abril', 240], ['Mayo', 300], ['Junio', 270]], max: 300, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'En mayo hubo más visitas que en junio.', 'la barra de mayo dice 300 personas y la de junio, 270; el eje sale de cero.', [
+      ['vec', 'En junio hubo 300 visitas.', '300 es el número de la barra de mayo; la de junio dice 270.'],
+    ]), 'c'],
+    [Q(D('Lluvia de enero', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      barras: { t: 'Lluvia por semana, en milímetros (mm)', items: [['Semana 1', 20], ['Semana 2', 35], ['Semana 3', 30]], max: 40, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'En la semana 3 cayeron 30 mm de lluvia.', 'la barra de la semana 3 dice 30, y el título da la unidad: milímetros.', [
+      ['vec', 'En la semana 3 cayeron 35 mm de lluvia.', '35 es el número de la barra de la semana 2; la de la semana 3 dice 30.'],
+    ]), 'vec'],
+    [Q(D('Peso de las truchas', ['mural', 'Criadero de Chucuito', 'la asociación de criadores', 'los socios'], {
+      barras: { t: 'Peso de una trucha, en gramos (g)', items: [['Poza 1', 410], ['Poza 2', 430]], max: 440, min: 400, nota: 'Datos de un caso ficticio.' },
+    }), null, 'Las truchas de la poza 2 pesan 20 g más.', 'el eje sale de 400, así que se comparan los números: 430 g contra 410 g.', [
+      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'así se ven las barras, pero el eje sale de 400 g: los números dicen 430 g y 410 g.'],
+    ]), 'asp'],
+    [Q(D('Alumnos con bicicleta', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
+      barras: { t: 'Van al colegio en bicicleta (% de cada grado)', u: ' %', items: [['3.º', 10], ['4.º', 25], ['5.º', 20]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'En 4.º, uno de cada cuatro alumnos va en bicicleta.', 'la barra de 4.º dice 25 %: 25 de cada 100, que es uno de cada cuatro.', [
+      ['base', 'En 4.º van 25 alumnos en bicicleta.', '25 % no son 25 alumnos: es una parte del grado, 25 de cada 100.'],
+    ]), 'c'],
+    [Q(D('Leche acopiada', ['mural', 'Planta quesera de Ayaviri', 'la asociación de ganaderos', 'los socios'], {
+      barras: { t: 'Leche acopiada por día (litros)', items: [['Lunes', 900], ['Martes', 950]], max: 1000, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), null, 'El martes se acopió más leche que el lunes.', 'la barra del martes dice 950 litros y la del lunes, 900.', [
+      ['con', 'El lunes se acopió más leche que el martes.', 'la barra del lunes dice 900 litros, menos que los 950 del martes.'],
+    ]), 'con'],
+  ];
+  const L2_2 = [
+    Q(D('Papa vendida', ['mural', 'Local de la cooperativa de Capachica', 'la cooperativa', 'los socios'], {
+      barras: { t: 'Papa vendida por feria (sacos)', items: [['Sábado', 52], ['Domingo', 56]], max: 58, min: 50, nota: 'Datos de un caso ficticio.' },
+    }), '¿Cuánto más se vendió el domingo que el sábado?', '4 sacos más',
+    'el eje sale de 50, así que se comparan los números: 56 sacos contra 52.', [
+      ['asp', 'El triple de sacos', 'así se ven las barras, pero el eje sale de 50: los números dicen 56 y 52.'],
+      ['con', '6 sacos más', '6 es lo que la barra del domingo se aleja de 50, el inicio del eje; contra el sábado son 4.'],
+    ]),
+    Q(D('Cuotas del club', ['mural', 'Mural del club deportivo', 'la tesorería', 'los socios'], {
+      barras: { t: 'Pagaron su cuota (% de cada grupo)', u: ' %', items: [['Vóley', 80], ['Fútbol', 50]], max: 100, min: 0, nota: 'Vóley tiene 10 socios; fútbol tiene 40.' },
+    }), '¿En qué grupo pagaron más personas?', 'En fútbol: 20 personas',
+    'las barras son partes de cada grupo. Con la nota, el 50 % de 40 socios son 20, y el 80 % de 10 son 8.', [
+      ['base', 'En vóley: 80 personas', '80 es un porcentaje, no personas: el 80 % de los 10 socios de vóley son 8.'],
+      ['inv', 'En vóley: 8 personas', '8 personas pagaron en vóley, sí, pero en fútbol pagaron 20: son más.'],
+    ]),
+    Q(D('Asistencia al taller', ['mural', 'Mural de la casa de la cultura', 'la casa de la cultura', 'los vecinos'], {
+      barras: { t: 'Asistentes por día (personas)', items: [['Lunes', 18], ['Miércoles', 24], ['Viernes', 12]], max: 30, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), '¿Qué día fue el triple de gente que el viernes?', 'Ningún día llegó al triple',
+    'el viernes dice 12 personas, y el triple serían 36; las otras barras dicen 18 y 24.', [
+      ['vec', 'El miércoles', 'el miércoles dice 24, que es el doble de los 12 del viernes, no el triple.'],
+      ['con', 'El lunes', 'el lunes dice 18, que es una vez y media los 12 del viernes.'],
+    ]),
+    Q(D('Temperatura al mediodía', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      barras: { t: 'Temperatura al mediodía, en grados Celsius (°C)', items: [['Ayer', 16], ['Hoy', 18]], max: 20, min: 14, nota: 'Datos de un caso ficticio.' },
+    }), null, 'Hoy hizo 2 °C más que ayer',
+    'el eje sale de 14, así que se comparan los números: 18 °C contra 16 °C.', [
+      ['asp', 'Hoy hizo el doble de calor que ayer', 'así se ven las barras, pero el eje sale de 14 °C: los números dicen 18 y 16.'],
+      ['con', 'Hoy hizo 4 °C más que ayer', '4 es lo que la barra de hoy se aleja de 14, el inicio del eje; contra ayer son 2.'],
+    ]),
+    Q(D('Refrescos del quiosco', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
+      barras: { t: 'Refresco preferido (% de los que respondieron)', u: ' %', items: [['Chicha', 45], ['Maracuyá', 35], ['Cebada', 20]], max: 100, min: 0, nota: 'Respondieron 60 alumnos de 5.º.' },
+    }), '¿Cuántos alumnos prefieren la chicha?', '27 alumnos',
+    'la barra de chicha dice 45 %, y la nota dice de cuántos: el 45 % de 60 alumnos son 27.', [
+      ['base', '45 alumnos', '45 es el porcentaje: 45 de cada 100. Como respondieron 60, son 27.'],
+      ['vec', '21 alumnos', 'esos son los de la barra de maracuyá: el 35 % de 60.'],
+    ]),
+  ];
+  const L3_2 = [
+    Q(D('Matrícula del colegio', ['mural', 'Mural de la dirección', 'la dirección', 'las familias'], {
+      barras: { t: 'Alumnos matriculados', items: [['2023', 480], ['2024', 500], ['2025', 540]], max: 560, min: 460, nota: 'Datos de un caso ficticio.' },
+    }), 'Según el gráfico, ¿qué se puede afirmar?', 'De 2023 a 2025, la matrícula subió en 60 alumnos',
+    'el eje sale de 460, así que se comparan los números: 540 contra 480.', [
+      ['asp', 'En 2025 hubo el cuádruple de alumnos que en 2023', 'así se ven las barras, pero el eje sale de 460: los números dicen 540 y 480.'],
+      ['con', 'La matrícula bajó de 2024 a 2025', 'la barra de 2024 dice 500 y la de 2025, 540: subió.'],
+      ['abs', 'La matrícula sube todos los años en 20 alumnos', 'de 2023 a 2024 subió 20, pero de 2024 a 2025 subió 40.'],
+      ['nada', 'No se puede comparar: el eje no sale de cero', 'los números están escritos al final de cada barra, y con ellos se compara.'],
+    ]),
+    Q(D('Ingresantes de la academia', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
+      barras: { t: 'Ingresaron (% de los postulantes de cada sede)', u: ' %', items: [['Puno', 30], ['Juliaca', 20]], max: 100, min: 0, nota: 'Postularon 50 alumnos de la sede Puno y 200 de la sede Juliaca. Datos de un caso ficticio.' },
+    }), '¿Qué se puede afirmar con el gráfico y su nota?', 'En Juliaca ingresaron más alumnos, aunque una parte menor',
+    'con la nota, el 20 % de 200 son 40 ingresantes en Juliaca, y el 30 % de 50 son 15 en Puno.', [
+      ['base', 'En Puno ingresaron más alumnos que en Juliaca', 'la barra de Puno es más larga porque mide la parte: en alumnos son 15 contra 40.'],
+      ['inv', 'En Juliaca ingresó una parte mayor de sus postulantes', 'la barra de Juliaca dice 20 %, menos que el 30 % de Puno.'],
+      ['abs', 'En Puno ingresaron todos los que postularon', 'la barra de Puno dice 30 %: 30 de cada 100 postulantes.'],
+      ['nada', 'Nada: dos porcentajes no se pueden comparar', 'se comparan como partes, y con la nota también como cantidades.'],
+    ]),
+    Q(D('Producción de queso', ['mural', 'Planta quesera de Ayaviri', 'la asociación de ganaderos', 'los socios'], {
+      barras: { t: 'Queso producido por mes (kg)', items: [['Marzo', 300], ['Abril', 450], ['Mayo', 600]], max: 600, min: 0, nota: 'Datos de un caso ficticio.' },
+    }), 'Según el gráfico, ¿qué se puede afirmar?', 'En mayo se produjo el doble de queso que en marzo',
+    'las barras cuentan kilos y el eje sale de cero: mayo dice 600 y marzo, 300.', [
+      ['vec', 'En abril se produjo el doble de queso que en marzo', 'abril dice 450, que es una vez y media los 300 de marzo.'],
+      ['inv', 'En marzo se produjo el doble de queso que en mayo', 'es al revés: marzo dice 300 y mayo, 600.'],
+      ['abs', 'Ningún mes pasó de 500 kg de queso', 'la barra de mayo dice 600 kg.'],
+      ['nada', 'No se puede saber: falta el total del año', 'para comparar dos meses bastan sus dos barras.'],
+    ]),
+    Q(D('Uso del celular', ['mural', 'Mural de 5.º de secundaria', 'la tutoría', 'los alumnos de 5.º'], {
+      barras: { t: 'Para qué usan más el celular (% de 5.º)', u: ' %', items: [['Estudiar', 30], ['Jugar', 25], ['Redes', 45]], max: 100, min: 0, nota: 'Respondieron los 80 alumnos de 5.º; cada uno eligió una sola opción.' },
+    }), '¿Cuántos alumnos más eligieron «redes» que «estudiar»?', '12 alumnos más',
+    'con la nota, el 45 % de 80 son 36 alumnos y el 30 % de 80 son 24: la diferencia es 12.', [
+      ['base', '15 alumnos más', '15 es la diferencia entre los porcentajes, 45 y 30; en alumnos son 36 y 24.'],
+      ['vec', '16 alumnos más', 'eso sale de comparar «redes» con «jugar»: 36 alumnos contra 20.'],
+      ['abs', 'Ninguno: «estudiar» tuvo más', 'la barra de «estudiar» dice 30 %, menos que el 45 % de «redes».'],
+      ['nada', 'El gráfico no lo dice', 'la nota dice que respondieron los 80 alumnos de 5.º, y con eso se calcula.'],
+    ]),
+    Q(D('Precio del balón de gas', ['mural', 'Mural de la junta vecinal', 'la junta vecinal', 'los vecinos'], {
+      barras: { t: 'Precio del balón de gas, en soles (S/)', items: [['Enero', 48], ['Julio', 52]], max: 54, min: 46, nota: 'Datos de un caso ficticio.' },
+    }), 'Un vecino dice: «El gas cuesta ahora el triple». ¿Qué responde el gráfico?', 'Que subió S/ 4: de S/ 48 a S/ 52',
+    'el eje sale de 46, así que se comparan los números: S/ 52 en julio contra S/ 48 en enero.', [
+      ['asp', 'Que tiene razón: la barra de julio mide el triple', 'así se ven las barras, pero el eje sale de S/ 46: los números dicen 52 y 48.'],
+      ['con', 'Que subió S/ 6, lo que mide la barra', '6 es lo que la barra de julio se aleja de 46, el inicio del eje; contra enero son 4.'],
+      ['inv', 'Que bajó S/ 4 de enero a julio', 'enero dice 48 y julio, 52: subió.'],
+      ['nada', 'Que no se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
+    ]),
+  ];
+
+  // «En el mundo» de la idea 2. Verificado (10 dic, búsqueda web: Library of Congress, historyofinformation.com,
+  // Friendly y Wainer, y la entrada de Playfair en Wikipedia): The Commercial and Political Atlas (Londres, 1786) trae
+  // 44 gráficos, todos de series de tiempo menos uno: «Exports and Imports of Scotland to and from different parts for
+  // one Year from Christmas 1780 to Christmas 1781», con 17 lugares y dos barras por lugar (lo exportado y lo
+  // importado). Playfair lo dibujó así porque de Escocia solo tenía los datos de un año.
+  const MUNDO_2 = {
+    hecho: 'El primer gráfico de barras, de 1786',
+    parrafos: [
+      'En 1786, el escocés William Playfair publicó en Londres un atlas sin mapas: traía más de cuarenta gráficos sobre el comercio de Inglaterra. Casi todos eran líneas que subían y bajaban con el paso de los años.',
+      'De Escocia solo consiguió los datos de un año, y con un solo año no hay línea que trazar. Entonces dibujó diecisiete lugares, uno debajo del otro, y para cada lugar dos barras: una con lo que Escocia le vendió y otra con lo que le compró: así nació el gráfico de barras.',
+    ],
+    pregunta: {
+      texto: 'En ese gráfico, cada lugar tiene dos barras. ¿Qué hay que leer antes de comparar la barra de un lugar con la de otro?',
+      opciones: [
+        { id: 'c', texto: 'Qué mide cada barra: lo vendido o lo comprado', correcta: true },
+        { id: 'e1', texto: 'Cuál de todas las barras es la más larga', error: 'RV68', siFuera: 'Es cierto que así se ve el gráfico, pero una barra de ventas y una de compras miden cosas distintas: sus largos no se comparan sin saber antes qué mide cada una.' },
+        { id: 'e2', texto: 'En qué orden están escritos los diecisiete lugares', error: 'RV45', siFuera: 'Bien que fuiste a buscar el dato al documento, pero el orden solo ayuda a ubicar cada lugar. Sin saber si una barra es lo vendido o lo comprado, comparar largos no dice nada.' },
+      ],
+      porque: 'Dos barras se comparan solo si miden lo mismo. La clave del gráfico dice cuál es la de lo vendido y cuál la de lo comprado.',
+    },
+    fuente: 'W. Playfair, The Commercial and Political Atlas (Londres, 1786), lámina «Exports and Imports of Scotland».',
+  };
+
+  const P_2 = piezas(I2, L1_2, L2_2, L3_2, ['A', 'C', 'B', 'A', 'B'], ['B', 'C', 'D', 'E', 'A'], 10, RES_2, AHORA_2);
+  const escala = {
+    id: 'escala',
+    titulo: 'La clave del gráfico',
+    pregunta: '¿Qué hay que leer en un gráfico antes de comparar sus barras?',
+    temas: ['Gráficos'],
+    pieza: 'rv-soporte',
+    lee: {
+      tarjetas: [
+        { titulo: 'El gráfico de la cooperativa', texto: 'La cooperativa de Cabana pegó este gráfico en su mural, para contar a los socios cuánta quinua vendió en dos ferias. Cada barra es una feria, y su largo quiere mostrar cuánto se vendió.',
+          pieza: 'rv-soporte', dibujo: JUEGO_2.dibujo({ min: 0 }) },
+        { titulo: 'La clave para leerlo', texto: 'Un gráfico de barras trae una clave: el título dice qué se cuenta, la unidad dice en qué se mide, y el eje, la línea con números que va debajo, dice desde qué número salen las barras.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Con el control, cambia el número desde el que sale el eje. Mira qué pasa con el largo de las barras y qué pasa con los números escritos al final de cada una.' },
+      ],
+    },
+    actividad: 'Cambiar el número desde el que sale el eje de un gráfico y comparar sus barras.',
+    aprendizaje: 'Antes de comparar barras leo qué mide cada una y desde dónde sale el eje; si no sale de cero, comparo los números.',
+    ejemplos: P_2.ejemplos,
+    juega: JUEGO_2,
+    predice: prediceDe(P2, 'La tutoría pegó este gráfico en el mural de 5.º. Mira su título, sus barras y su nota. ¿Qué muestra?', 'Elige antes de ver: después lo comprobamos.',
+      { marcas: { cb1: 'f' }, fondo: true }, 'Coincide: las barras miden la parte de cada sección, no la cantidad de alumnos.'),
+    mira: {
+      datos: figDoc(APROB),
+      voz: 'El signo % cambia lo que mide la barra.',
+      pasos: [
+        { estado: {}, texto: 'El título dice «Aprobados de cada sección (%)». El signo % avisa que cada barra no cuenta alumnos: dice cuántos aprobaron de cada 100 de su sección.',
+          ecuacion: [cubre('%'), ': de cada 100 de su sección'] },
+        { estado: marcar(['sb1'], 'f', { nuevo: ['sb1'] }), texto: 'La barra de 5.º A dice 60 % y la de 5.º B, 45 %. Como el eje sale de cero, el largo es fiel: en 5.º A aprobó una parte mayor.',
+          ecuacion: [justo('60 %'), ' es más que ', cubre('45 %')] },
+        { estado: marcar(['sb1'], 'i', { nuevo: ['sb1'] }), texto: 'La nota al pie da el tamaño de cada sección, y con ella se pasa de la parte a la cantidad. En 5.º A, el 60 % de sus 20 alumnos son 12 aprobados.',
+          ecuacion: [{ frac: ['60', '100'] }, ' × 20 = 12 alumnos'] },
+        { estado: marcar(['sb2'], 'i', { nuevo: ['sb2'] }), texto: 'En 5.º B, el 45 % de sus 40 alumnos son 18 aprobados: más alumnos que en 5.º A, aunque su barra es más corta. La barra mide la parte, no la cantidad.',
+          ecuacion: [{ frac: ['45', '100'] }, ' × 40 = 18 alumnos'] },
+      ],
+    },
+    regla: {
+      texto: 'Antes de comparar barras, lee la clave del gráfico. El título y la unidad dicen qué mide cada barra: una cantidad, como kilos, o una parte de un grupo, como un porcentaje. El eje dice desde qué número salen: si no es cero, los largos exageran, y se comparan los números escritos.',
+      ecuacion: [cubre('título y unidad'), ' + ', cubre('eje'), ' → ', justo('qué dice cada barra')],
+      voz: 'Primero la clave; las barras, después.',
+      condicion: 'el gráfico trae su clave completa; si falta la unidad o no se ve desde qué número sale el eje, las barras solas no dicen cuánto.',
+      dibujo: fig(figDoc(APROB), marcar(['sb1'], 'f')),
+    },
+    mundo: MUNDO_2,
+    resuelve: P_2.resuelve,
+    ahoraTu: P_2.ahoraTu,
+  };

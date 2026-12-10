@@ -1,0 +1,533 @@
+
+  // ====================================================================================================================
+  // ---------- Idea 5: el operador trae su regla ----------
+  // Objeto de la primera pantalla: la máquina de las dos tarjetas (escena «maquina»). Cambia: a y b. · Permanece: la
+  // ficha a ∗ b = 2a + b. · Progresa: a ∗ b contra b ∗ a. · Se reserva: un paréntesis dentro de la cuenta (Predice). ·
+  // Debe verse: el símbolo vale solo lo que dice su definición, y el orden de los datos importa.
+  // Una definición: { sim, t (como se escribe), f(a, b), cu(a, b) → la cuenta con los números puestos }.
+  const DEF = {
+    dmas: { sim: '∗', t: 'a ∗ b = 2a + b', f: (a, b) => 2 * a + b, cu: (a, b) => `2 × ${num(a)} + ${num(b)}` },
+    tmenos: { sim: '∗', t: 'a ∗ b = 3a − b', f: (a, b) => 3 * a - b, cu: (a, b) => `3 × ${num(a)} − ${num(b)}` },
+    pmas: { sim: '∗', t: 'a ∗ b = ab + a', f: (a, b) => a * b + a, cu: (a, b) => `${num(a)} × ${num(b)} + ${num(a)}` },
+    cuad: { sim: '∗', t: 'a ∗ b = a² − b', f: (a, b) => a * a - b, cu: (a, b) => `${num(a)}² − ${num(b)}` },
+    a2b: { sim: '∗', t: 'a ∗ b = a + 2b', f: (a, b) => a + 2 * b, cu: (a, b) => `${num(a)} + 2 × ${num(b)}` },
+    sp: { sim: '∗', t: 'a ∗ b = a + b + ab', f: (a, b) => a + b + a * b, cu: (a, b) => `${num(a)} + ${num(b)} + ${num(a)} × ${num(b)}` },
+    gato: { sim: '#', t: 'a # b = ab − b', f: (a, b) => a * b - b, cu: (a, b) => `${num(a)} × ${num(b)} − ${num(b)}` },
+  };
+  // Una expresión: un número o [símbolo, izquierda, derecha]; '+' y '−' son la suma y la resta de siempre.
+  const esHoja = x => typeof x === 'number';
+  const textoEx = (x, raiz = true) => (esHoja(x) ? num(x) : `${raiz ? '' : '('}${textoEx(x[1], false)} ${x[0]} ${textoEx(x[2], false)}${raiz ? '' : ')'}`);
+  // evaluar(x, defs, modo) → { v, pasos: [{ t, cu, v, def }] } de adentro hacia afuera. modo cambia la cuenta como lo
+  // haría un error: orden (cada operador con sus datos al revés), mult (el operador leído como multiplicación), suma
+  // (leído como suma), mismo (todos los operadores con la primera definición).
+  function evaluar(x, defs, m = {}) {
+    const pasos = [];
+    const rec = y => {
+      if (esHoja(y)) return y;
+      const a = rec(y[1]), b = rec(y[2]);
+      if (y[0] === '+' || y[0] === '−') { const v = y[0] === '+' ? a + b : a - b; pasos.push({ t: `${num(a)} ${y[0]} ${num(b)}`, cu: null, v }); return v; }
+      const d = m.mismo ? defs[0] : defs.find(q => q.sim === y[0]);
+      const v = m.mult ? a * b : m.suma ? a + b : m.orden ? d.f(b, a) : d.f(a, b);
+      pasos.push({ t: `${num(a)} ${y[0]} ${num(b)}`, cu: d.cu(a, b), v, def: d, a, b });
+      return v;
+    };
+    return { v: rec(x), pasos };
+  }
+  // Otra agrupación de tres datos: (a ∗ b) ∗ c ↔ a ∗ (b ∗ c); y el resultado del paréntesis en el otro lugar.
+  const reagrupa = x => (!esHoja(x[1]) && esHoja(x[2]) ? [x[0], x[1][1], [x[1][0], x[1][2], x[2]]] : esHoja(x[1]) && !esHoja(x[2]) ? [x[0], [x[2][0], x[1], x[2][1]], x[2][2]] : null);
+  const gira = x => (esHoja(x) ? null : [x[0], x[2], x[1]]);
+  const valEx = (x, defs, m) => (x ? evaluar(x, defs, m).v : undefined);
+  const claveEx = (x, defs) => `${defs.map(d => d.t).join(';')}|${textoEx(x)}`;
+  const mq = (a, b, sale, rot, sim) => ({ a: { t: String(a), papel: 'dato' }, b: { t: String(b), papel: 'factor' }, sale: typeof sale === 'object' ? sale : { t: String(sale) }, rot, simbolo: sim || '∗' });
+  // La ficha va arriba si es una; si son dos, una por línea, debajo de las máquinas.
+  const figMq = (def, maquinas, o = {}) => fig(Object.assign({ escena: 'maquina', maquinas }, Array.isArray(def) && def.length > 1 ? { nota: def.map(t => `Ficha: ${t}`) } : { meta: `Ficha: ${Array.isArray(def) ? def[0] : def}` }, o));
+  // La figura de una expresión: una máquina por operador (las dos primeras cuentas), con «?» en lo que falta calcular.
+  function figEx(x, defs) {
+    const nodos = [];
+    const rec = y => { if (esHoja(y)) return; rec(y[1]); rec(y[2]); if (y[0] !== '+' && y[0] !== '−') nodos.push(y); };
+    rec(x);
+    const hoja = (y, lado) => ({ t: esHoja(y) ? num(y) : '?', papel: lado });
+    return figMq(defs.map(d => d.t), nodos.slice(0, 2).map((y, k) => ({ a: hoja(y[1], 'dato'), b: hoja(y[2], 'factor'), sale: { t: '?' }, simbolo: y[0], rot: nodos.length > 1 ? (k === 0 ? 'primero' : 'después') : textoEx(y) })));
+  }
+  const DAB = 'ab: el producto de a por b.';
+  const DOP = 'a: el número que va primero; b: el que va segundo.';
+  const DPAR = 'Los paréntesis encierran una cuenta que da un solo número.';
+  const J5 = DEF.dmas;
+  const SOL_J5 = []; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (J5.f(a, b) === 9 && J5.f(b, a) === 12) SOL_J5.push(`${a},${b}`);
+  if (SOL_J5.join() !== '2,5') throw new Error(`juego de la idea 5: ${SOL_J5}`);
+  const X5 = ['∗', 3, ['∗', 1, 2]];   // la predicción: 3 ∗ (1 ∗ 2) = 3 ∗ 4 = 10
+  if (valEx(X5, [J5]) !== 10 || valEx(reagrupa(X5), [J5]) !== 16 || valEx(gira(X5), [J5]) !== 11 || valEx(X5, [J5], { mult: true }) !== 6) throw new Error('predicción de la idea 5');
+  // Los casos: directo (un operador y dos datos), anidado (tres datos y un paréntesis) y dos (dos operadores).
+  const DEFS_AHORA = [DEF.tmenos, DEF.pmas, DEF.cuad, DEF.a2b, DEF.sp];
+  function casoOp(r, tipo, cual) {
+    const base = cual === 'ahora' ? 0 : 1;
+    for (let i = 0; i < 400; i++) {
+      const d = r.elegir(DEFS_AHORA), a = r.ent(2, 5) + base, b = r.ent(1, 4) + base, c = r.ent(1, 4) + base;
+      let x, defs = [d];
+      if (tipo === 'directo') x = ['∗', a + 1, b];
+      else if (tipo === 'anidado') x = r.ent(0, 1) ? ['∗', ['∗', a, b], c] : ['∗', a, ['∗', b, c]];
+      else { defs = [r.elegir([DEF.dmas, DEF.tmenos, DEF.a2b]), DEF.gato]; x = r.ent(0, 1) ? ['#', ['∗', a, b], c + 1] : ['∗', ['#', a, b + 1], c]; }
+      const ev = evaluar(x, defs);
+      if (!ev.pasos.every(ps => entero(ps.v) && ps.v > 0 && ps.v < 200) || a === b || usado('operadores', claveEx(x, defs))) continue;
+      return { x, defs, ev, val: ev.v, tipo };
+    }
+    throw new Error('casoOp');
+  }
+  const enunOp = c => `Se define ${c.defs.map(d => d.t).join(' y ')}. ¿Cuánto vale ${textoEx(c.x)}?`;
+  const conAb = defs => (defs.some(d => /ab/.test(d.t)) ? [DAB] : []);
+  const datosOp = c => (c.tipo === 'directo' ? [DOP] : [DOP, DPAR]).concat(conAb(c.defs));
+  function opcionesOp(c) {
+    const { x, defs, ev } = c, ds = [], V = m => valEx(x, defs, m), p0 = ev.pasos[0];
+    const o = V({ orden: true }), mu = V({ mult: true }), su = V({ suma: true });
+    if (c.tipo === 'directo') {
+      ds.push({ id: 'orden', texto: num(o), error: 'DF-10', siFuera: `Bien la definición. Pero pusiste el ${num(p0.b)} en el lugar de a y el ${num(p0.a)} en el de b: en ${textoEx(x)}, el ${num(p0.a)} va primero. Al revés sale ${num(o)}.` });
+      ds.push({ id: 'mult', texto: num(mu), error: 'DF-08', siFuera: `Ese resultado sale de multiplicar ${num(p0.a)} por ${num(p0.b)}. Pero aquí el símbolo ∗ no es la multiplicación: vale lo que dice su definición, ${defs[0].t}.` });
+      ds.push({ id: 'suma', texto: num(su), error: 'DF-08', siFuera: `Ese resultado sale de sumar ${num(p0.a)} y ${num(p0.b)}. Pero el símbolo ∗ no es la suma: hay que reemplazar a y b en ${defs[0].t}.` });
+    } else {
+      const re = valEx(reagrupa(x), defs), gi = valEx(gira(x), defs), mi = c.tipo === 'dos' ? V({ mismo: true }) : undefined;
+      ds.push({ id: 'agrupa', texto: num(re), error: 'DF-12', siFuera: `Bien cada cuenta por separado. Pero no respetaste el paréntesis: primero va ${p0.t}, que es lo que está dentro. Agrupando de la otra manera sale ${num(re)}.` });
+      if (mi !== undefined) ds.push({ id: 'mismo', texto: num(mi), error: 'DF-08', siFuera: `Bien el paréntesis. Pero usaste la misma definición las dos veces, y ∗ y # tienen cada uno la suya. Así sale ${num(mi)}.` });
+      ds.push({ id: 'gira', texto: num(gi), error: 'DF-10', siFuera: `Bien el paréntesis: ${p0.t} = ${num(p0.v)}. Pero ese ${num(p0.v)} ocupa el lugar del paréntesis, y lo pusiste en el otro lugar. Así sale ${num(gi)}.` });
+      ds.push({ id: 'mult', texto: num(mu), error: 'DF-08', siFuera: 'Ese resultado sale de multiplicar los tres números. Pero aquí los símbolos no son la multiplicación: cada uno vale lo que dice su definición.' });
+      ds.push({ id: 'paren', texto: num(p0.v), error: 'DF-02', siFuera: `Bien el paréntesis: ${p0.t} = ${num(p0.v)}. Pero falta la segunda cuenta, la de afuera, que usa ese ${num(p0.v)} como dato.` });
+    }
+    return opcionesTexto(num(c.val), ds.filter(d => d.texto !== 'undefined' && !/−/.test(d.texto)));
+  }
+  // El resuelto de una expresión: una línea por operador, de adentro hacia afuera.
+  const pasoEx = (ps, fin) => [`${ps.t} = `].concat(ps.cu ? [`${ps.cu} = `] : []).concat([fin ? F(num(ps.v)) : num(ps.v)]);
+  function resueltoEx(x, defs) {
+    const { pasos } = evaluar(x, defs), n = pasos.length;
+    return pasos.map((ps, k) => ({
+      texto: !ps.def ? `Con los dos resultados se hace la ${ps.t.includes('+') ? 'suma' : 'resta'} de siempre.`
+        : n === 1 ? `En ${ps.t}, el ${num(ps.a)} va primero: ocupa el lugar de a. El ${num(ps.b)} va segundo: ocupa el lugar de b. Se reemplazan en la definición.`
+          : k === 0 ? `Primero lo que está dentro del paréntesis: en ${ps.t}, a vale ${num(ps.a)} y b vale ${num(ps.b)}.`
+            : `Ese resultado ocupa el lugar de su paréntesis. Ahora la cuenta es ${ps.t}: a vale ${num(ps.a)} y b vale ${num(ps.b)}${ps.def !== pasos[0].def && pasos[0].def ? `, con la definición de ${ps.def.sim}` : ''}.`,
+      ecuacion: pasoEx(ps, k === n - 1),
+    }));
+  }
+  function ejOp(o) {
+    const defs = o.defs, ev = evaluar(o.x, defs), R = { orden: valEx(o.x, defs, { orden: true }), mult: valEx(o.x, defs, { mult: true }), suma: valEx(o.x, defs, { suma: true }), mismo: valEx(o.x, defs, { mismo: true }), agrupa: valEx(reagrupa(o.x), defs), gira: valEx(gira(o.x), defs), paren: ev.pasos[0].v };
+    let sol = o.sol || resueltoEx(o.x, defs);
+    if (o.alts && !o.sol && sol.length > 2) sol = [{ texto: `De adentro hacia afuera, sin cambiar de lugar ningún dato: ${ev.pasos.slice(0, -1).map(ps => `${ps.t} = ${num(ps.v)}`).join(' y ')}.`, ecuacion: pasoEx(ev.pasos[ev.pasos.length - 1], true) }];
+    return armarEjemplo(Object.assign({ datos: (ev.pasos.length > 1 ? [DOP, DPAR] : [DOP]).concat(conAb(defs)) }, o, { alts: o.alts ? o.alts(R) : null }), ev.v, o.figura === null ? null : o.figura || figEx(o.x, defs), sol, claveEx(o.x, defs));
+  }
+  const operadores = {
+    id: 'operadores',
+    titulo: 'El operador trae su regla',
+    pregunta: '¿Cómo se calcula una operación que el problema acaba de inventar?',
+    temas: ['Operadores definidos por una regla'],
+    pieza: PZ,
+    aprendizaje: 'Un operador se calcula reemplazando cada letra de su definición por el dato de ese lugar; primero el paréntesis y sin cambiar el orden.',
+    actividad: 'Meter dos tarjetas en una máquina con su ficha a la vista y probar los dos órdenes.',
+    // Lee: la máquina, el símbolo ∗ y las letras a y b. No dice qué pasa con un paréntesis ni con el orden (Predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'Una máquina con su ficha', texto: 'Esta máquina recibe dos tarjetas con números y entrega una tercera. No adivina nada: hace siempre la cuenta que dice la ficha pegada en su frente.',
+          pieza: PZ, dibujo: figMq(J5.t, [mq(1, 3, '?', '1 ∗ 3')]) },
+        { titulo: 'Un símbolo nuevo', texto: ['Para no escribir la cuenta cada vez, se inventa un símbolo. Aquí se usa ∗, y se lee «', A, ' operado con ', B, '»: ', A, ' es el número que entra primero y ', B, ', el que entra segundo. Un símbolo así se llama operador.'], ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B] },
+        { titulo: 'La definición', texto: 'La igualdad de la ficha es la definición del operador: dice qué cuenta hay que hacer con los dos datos. El símbolo ∗ no es ninguna operación conocida, y su definición puede cambiar de un problema a otro.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Hay dos máquinas iguales. La de la izquierda recibe los datos en un orden y la de la derecha, en el otro. Cambia los números y compara lo que entrega cada una.' },
+      ],
+    },
+    juega: {
+      pieza: PZ,
+      consigna: 'Las dos máquinas tienen la misma ficha. La segunda recibe las mismas tarjetas, pero en el otro orden. Cambia los números.',
+      mision: {
+        texto: 'Busca dos números para que a ∗ b dé 9 y b ∗ a dé 12.',
+        logrado: v => `${v.a},${v.b}` === SOL_J5[0],
+        bien: ['Listo: 2 ∗ 5 = 9 y 5 ∗ 2 = 12. Los mismos números en otro orden dan otro resultado.'],
+      },
+      voz: 'Mira qué número entra primero en cada máquina.',
+      leyenda: [
+        { s: A, t: 'el número que entra primero (naranja)' },
+        { s: B, t: 'el número que entra segundo (turquesa)' },
+        { s: '∗', t: 'el operador: la cuenta de la ficha' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'a', min: 1, max: 6, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+        { id: 'b', etiqueta: 'b', min: 1, max: 6, paso: 1, inicio: 3, decimales: 0, color: 'c-i' },
+      ],
+      dibujo: v => figMq(J5.t, [mq(v.a, v.b, J5.f(v.a, v.b), 'a ∗ b'), { a: { t: String(v.b), papel: 'factor' }, b: { t: String(v.a), papel: 'dato' }, sale: { t: String(J5.f(v.b, v.a)) }, rot: 'b ∗ a' }]),
+      lectura: v => (v.a === v.b ? [`${v.a} ∗ ${v.b} = ${J5.f(v.a, v.b)}: con dos datos iguales no hay otro orden`] : [`${v.a} ∗ ${v.b} = ${J5.f(v.a, v.b)} y ${v.b} ∗ ${v.a} = ${J5.f(v.b, v.a)}: el orden cambia el resultado`]),
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Con la misma ficha, a ∗ b = 2a + b, ¿cuánto vale 3 ∗ (1 ∗ 2)?',
+      datos: [DOP],
+      voz: 'Decide qué cuenta va primero.',
+      opciones: [
+        { id: 'agrupa', texto: '16', error: 'DF-12', siFuera: 'Bien cada cuenta con la ficha. Pero fuiste de izquierda a derecha, 3 ∗ 1 y después con el 2, y el paréntesis encierra a 1 ∗ 2: esa cuenta va primero.' },
+        { id: 'c', texto: '10', correcta: true },
+        { id: 'gira', texto: '11', error: 'DF-10', siFuera: 'Bien el paréntesis: 1 ∗ 2 da 4. Pero después metiste el 4 primero y el 3 segundo, y en 3 ∗ (1 ∗ 2) el 3 va primero.' },
+        { id: 'mult', texto: '6', error: 'DF-08', siFuera: 'Ese resultado sale de multiplicar 3 por 1 por 2. Pero el símbolo ∗ no es la multiplicación: vale lo que dice la ficha de la máquina.' },
+      ],
+      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '?' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '?', papel: 'factor' }, sale: { t: '?' }, rot: '3 ∗ (1 ∗ 2)' }]),
+      revelar: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }]),
+      coincide: 'Coincide: el paréntesis da 4, y con el 3 primero y el 4 segundo sale 10.',
+      noCoincide: 'Revisemos qué cuenta va primero y en qué lugar entra su resultado.',
+    },
+    mira: {
+      pieza: PZ,
+      datos: { escena: 'maquina', meta: `Ficha: ${J5.t}`, maquinas: [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4', desde: 0 }, rot: '1 ∗ 2' },
+        { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor', desde: 1 }, sale: { t: '10', papel: 'seguro', desde: 1 }, rot: '3 ∗ (1 ∗ 2)' }] },
+      voz: 'Primero la máquina del paréntesis.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'El paréntesis encierra una cuenta completa, y va primero. En 1 ∗ 2, el 1 entra primero y el 2, segundo.', ecuacion: ['1 ∗ 2 = 2 × 1 + 2 = 4'] },
+        { estado: { corte: 1 }, texto: 'Ese 4 ocupa el lugar del paréntesis. Ahora la cuenta es 3 ∗ 4: el 3 sigue entrando primero.', ecuacion: ['3 ∗ 4 = 2 × 3 + 4 = ', F('10')] },
+        { estado: { corte: 1 }, texto: 'Si el 4 entrara primero y el 3 segundo, la máquina entregaría otro número: en este operador no se pueden cambiar de lugar los datos.', ecuacion: ['4 ∗ 3 = 2 × 4 + 3 = 11'] },
+      ],
+    },
+    regla: {
+      texto: ['Un operador es un símbolo con una definición propia, que da el problema. Para calcular ', A, ' ∗ ', B, ' se reemplaza ', A, ' por el primer dato y ', B, ' por el segundo, sin cambiarlos de lugar. Si hay paréntesis, primero se calcula lo de adentro y su resultado ocupa ese lugar. No se le suponen propiedades de la suma ni de la multiplicación.'],
+      ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B, '   ·   3 ∗ (1 ∗ 2) = 3 ∗ 4 = ', F('10')],
+      dibujo: figMq(J5.t, [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4' }, rot: '1 ∗ 2' }, { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '10', papel: 'seguro' }, rot: '3 ∗ (1 ∗ 2)' }]),
+      condicion: 'los datos son números que la definición permite; si la definición divide, el divisor no puede ser 0, y el símbolo no vale fuera de su problema.',
+      voz: 'La definición manda; el parecido, no.',
+    },
+    // En el mundo (docs/teoria.md, 4k). Cuenta propia: el promedio de dos números como operador. (12 ∗ 16) ∗ 20 = 17,
+    // 12 ∗ (16 ∗ 20) = 15 y el promedio de los tres es 16. La pregunta: (4 ∗ 8) ∗ 12 = 6 ∗ 12 = 9.
+    mundo: {
+      hecho: 'Promediar de dos en dos cambia la nota final',
+      parrafos: [
+        'El promedio de dos notas es un operador: a ∗ b es la suma de las dos notas dividida entre 2. Parece inofensivo, pero con tres notas no da lo mismo agrupar de una manera que de otra.',
+        'Con las notas 12, 16 y 20, promediar las dos primeras y después ese resultado con la tercera da 17. Promediar primero las dos últimas da 15, y el promedio de las tres notas juntas es 16. Por eso un reglamento de notas dice exactamente cómo se calcula el promedio final.',
+      ],
+      pregunta: {
+        texto: 'Con a ∗ b = (a + b) ÷ 2, ¿cuánto vale (4 ∗ 8) ∗ 12?',
+        opciones: [
+          { id: 'c', texto: '9', correcta: true },
+          { id: 'tres', texto: '8', error: 'DF-12', siFuera: 'Ese es el promedio de los tres números juntos. Pero la cuenta pide otra cosa: primero el paréntesis, 4 ∗ 8, y después su resultado con el 12.' },
+          { id: 'agrupa', texto: '7', error: 'DF-12', siFuera: 'Bien cada promedio. Pero empezaste por 8 ∗ 12, y el paréntesis encierra a 4 ∗ 8: esa cuenta va primero.' },
+        ],
+        porque: 'El paréntesis manda: 4 ∗ 8 es 6, y 6 ∗ 12 es 9. El promedio de los tres números juntos sería 8, y agrupando al revés saldría 7: tres cuentas distintas con los mismos datos.',
+      },
+      fuente: 'Cuenta propia con la definición del promedio de dos números.',
+    },
+    ejemplos: null,
+    resuelve: {
+      pieza: PZ,
+      generar(s) {
+        const c = casoOp(azar(s + 900), ['directo', 'anidado', 'dos'][s % 3], 'resuelve'), sol = resueltoEx(c.x, c.defs);
+        return {
+          enunciado: enunOp(c), datos: datosOp(c), dibujo: figEx(c.x, c.defs),
+          pasos: [
+            { tipo: 'pide', texto: `Piden el valor de ${textoEx(c.x)}: un solo número.` },
+            { tipo: 'datos', texto: `${c.defs.length > 1 ? 'Las dos definiciones' : 'La definición'}: ${c.defs.map(d => d.t).join(' y ')}. En cada una, a es el dato que va primero y b, el que va segundo.` },
+            { tipo: 'regla', texto: 'Se reemplaza cada letra por el dato de su lugar, sin cambiar el orden. Si hay paréntesis, primero lo de adentro, y su resultado ocupa ese lugar.' },
+          ].concat(sol.map(x => ({ tipo: 'cuentas', texto: x.texto, ecuacion: x.ecuacion }))),
+          respuesta: [F(num(c.val))],
+        };
+      },
+    },
+    // Ahora tú, por tipos (semilla % 3): 0 un operador y dos datos · 1 tres datos y un paréntesis · 2 dos operadores
+    // distintos. Cada distractor da el valor de su error.
+    ahoraTu: {
+      pieza: PZ,
+      voz: 'Primero el paréntesis; cada dato, en su lugar.',
+      generar(s) {
+        const r = azar(s), tipo = ['directo', 'anidado', 'dos'][s % 3];
+        const { c, ops } = conOpciones(() => casoOp(r, tipo, 'ahora'), opcionesOp);
+        const ps = c.ev.pasos;
+        return { pregunta: enunOp(c), datos: datosOp(c), dibujo: figEx(c.x, c.defs), opciones: ops,
+          solucion: ps.length === 1 ? { texto: `El ${num(ps[0].a)} ocupa el lugar de a y el ${num(ps[0].b)}, el de b.`, ecuacion: pasoEx(ps[0], true) }
+            : { texto: `Primero el paréntesis: ${ps[0].t} = ${ps[0].cu} = ${num(ps[0].v)}. Ese resultado ocupa su lugar en la cuenta de afuera.`, ecuacion: pasoEx(ps[1], true) } };
+      },
+    },
+  };
+
+  // ---------- Ejemplos resueltos de «El operador trae su regla» ----------
+  // 1 → 12 · 2 → 7 · 3 → 5 · 4 → 15 · 5 → 14 · 6 → 11 · 7 → 5 · 8 → 6 · 9 → 24 · 10 → 21 · 11 → 24 (E) · 12 → 28 (C) ·
+  // 13 → n = 5 (A) · 14 → 9 (D) · 15 → 23 (B). Aparte, en el scratchpad (cuentas.py).
+  const op = (a, b, s) => [s || '∗', a, b];
+  const EJEMPLOS_OP = [
+    ejOp({ nivel: 1, titulo: 'Reemplazar las letras', defs: [DEF.dmas], x: op(5, 2), espera: 12, enun: 'Se define a ∗ b = 2a + b. ¿Cuánto vale 5 ∗ 2?' }),
+    ejOp({ nivel: 1, titulo: 'Tres veces el primero', defs: [DEF.tmenos], x: op(4, 5), espera: 7, enun: 'Se define a ∗ b = 3a − b. ¿Cuánto vale 4 ∗ 5?' }),
+    ejOp({ nivel: 1, titulo: 'Un cuadrado en la definición', defs: [DEF.cuad], x: op(3, 4), espera: 5, enun: 'Se define a ∗ b = a² − b. ¿Cuánto vale 3 ∗ 4?' }),
+    ejOp({ nivel: 1, titulo: 'Producto y suma', defs: [DEF.pmas], x: op(3, 4), espera: 15, enun: 'Se define a ∗ b = ab + a. ¿Cuánto vale 3 ∗ 4?' }),
+    ejOp({ nivel: 1, titulo: 'El segundo dato vale doble', defs: [DEF.a2b], x: op(8, 3), espera: 14, enun: 'Se define a ∗ b = a + 2b. ¿Cuánto vale 8 ∗ 3?' }),
+    ejOp({ nivel: 2, titulo: 'Primero el paréntesis', defs: [DEF.tmenos], x: op(op(2, 1), 4), espera: 11, enun: 'Se define a ∗ b = 3a − b. ¿Cuánto vale (2 ∗ 1) ∗ 4?' }),
+    ejOp({ nivel: 2, titulo: 'El paréntesis a la derecha', defs: [DEF.tmenos], x: op(4, op(3, 2)), espera: 5, enun: 'Se define a ∗ b = 3a − b. ¿Cuánto vale 4 ∗ (3 ∗ 2)?' }),
+    ejOp({ nivel: 2, titulo: 'Los dos órdenes, restados', defs: [DEF.cuad], x: ['−', op(3, 2), op(2, 3)], espera: 6, enun: 'Se define a ∗ b = a² − b. ¿Cuánto vale (3 ∗ 2) − (2 ∗ 3)?' }),
+    ejOp({ nivel: 2, titulo: 'Dos veces el mismo operador', defs: [DEF.pmas], x: op(op(2, 3), 2), espera: 24, enun: 'Se define a ∗ b = ab + a. ¿Cuánto vale (2 ∗ 3) ∗ 2?' }),
+    ejOp({ nivel: 2, titulo: 'Sumar dos resultados', defs: [DEF.a2b], x: ['+', op(2, 5), op(5, 2)], espera: 21, enun: 'Se define a ∗ b = a + 2b. ¿Cuánto vale (2 ∗ 5) + (5 ∗ 2)?' }),
+    ejOp({ nivel: 3, titulo: 'Paréntesis dentro de paréntesis', letra: 'E', defs: [DEF.dmas], x: op(op(op(1, 2), 3), 2), espera: 24, enun: 'Se define a ∗ b = 2a + b. ¿Cuánto vale ((1 ∗ 2) ∗ 3) ∗ 2?',
+      alts: R => [[R.mult, 'multiplica los cuatro números, como si ∗ fuera «por»'], [valEx(op(1, op(2, op(3, 2))), [DEF.dmas]), 'empieza por la derecha, 3 ∗ 2, sin mirar los paréntesis'], [R.orden, 'mete cada resultado en el lugar de b y no en el de a'], [R.suma, 'suma los cuatro números'], [24]] }),
+    ejOp({ nivel: 3, titulo: 'Dos operadores', letra: 'C', defs: [DEF.dmas, DEF.gato], x: op(op(3, 2), 4, '#'), espera: 28, enun: 'Se define a ∗ b = 2a + b y a # b = ab − b. ¿Cuánto vale (3 ∗ 2) # 4?',
+      alts: R => [[R.mismo, 'usa la definición de ∗ también para el #'], [DEF.gato.f(4, 8), 'calcula 4 # 8: pone el resultado del paréntesis en el lugar de b'], [28], [8 * 4, 'en el # multiplica y olvida restar b']] }),
+    armarEjemplo({ nivel: 3, titulo: 'Hallar el dato que falta', letra: 'A', datos: [DOP, 'n: un número que no se conoce.'], enun: 'Se define a ∗ b = 3a − b. Si n ∗ 4 = 11, ¿cuánto vale n?', un: '',
+      alts: [[5], [DEF.tmenos.f(11, 4), 'calcula 11 ∗ 4, como si el 11 fuera un dato y no el resultado'], [1, 'pone n en el lugar de b: 3 × 4 − 1 da 11, pero n va primero'], [15, 'se queda en 3n = 15 y no divide entre 3']] },
+    5, figMq(DEF.tmenos.t, [{ a: { t: 'n', papel: 'dato' }, b: { t: '4', papel: 'factor' }, sale: { t: '11' }, rot: 'n ∗ 4 = 11' }]), [
+      { texto: 'En n ∗ 4, el número desconocido va primero: ocupa el lugar de a, y el 4 ocupa el de b. Se reemplazan en la definición y se iguala al resultado.', ecuacion: ['3n − 4 = 11'] },
+      { texto: 'Se despeja n: el triple de n vale 15. Comprobación: 5 ∗ 4 es el triple de 5, menos 4.', ecuacion: ['3n = 15;  n = ', F('5')] }], 'incognita|tmenos|4|11'),
+    ejOp({ nivel: 3, titulo: 'Un cuadrado y un paréntesis', letra: 'D', defs: [DEF.cuad], x: op(4, op(3, 2)), espera: 9, enun: 'Se define a ∗ b = a² − b. ¿Cuánto vale 4 ∗ (3 ∗ 2)?',
+      alts: R => [[R.agrupa, 'va de izquierda a derecha: calcula 4 ∗ 3 y después con el 2'], [R.gira, 'calcula 7 ∗ 4: pone el resultado del paréntesis en el lugar de a'], [R.mult, 'multiplica los tres números'], [9]] }),
+    ejOp({ nivel: 3, titulo: 'Sumas y un producto', letra: 'B', defs: [DEF.sp], x: op(op(2, 3), 1), espera: 23, enun: 'Se define a ∗ b = a + b + ab. ¿Cuánto vale (2 ∗ 3) ∗ 1?',
+      alts: R => [[R.mult, 'multiplica los tres números'], [23], [11 + 1, 'en la segunda cuenta suma 11 y 1 y olvida el producto'], [R.paren, 'se queda en el resultado del paréntesis']] }),
+  ];
+  if (DEF.tmenos.f(5, 4) !== 11) throw new Error('ejemplo 13 de la idea 5');
+  operadores.ejemplos = EJEMPLOS_OP;
+  juntar('operadores', EJEMPLOS_OP, [claveEx(X5, [J5]), claveEx(op(2, 5), [J5]), claveEx(op(5, 2), [J5])]);
+
+  // ====================================================================================================================
+  // ---------- Idea 6: la tabla, el neutro y el inverso ----------
+  // Objeto de la primera pantalla: la perilla de un ventilador de cuatro posiciones (escena «tabla» con perilla). Cambia:
+  // de dónde parte y cuántos clics gira. · Permanece: la tabla de la perilla. · Progresa: la casilla que se enciende. · Se
+  // reserva: una tabla que no sale de ninguna perilla y su elemento neutro (Predice). · Debe verse: el primer dato elige
+  // la fila y el segundo, la columna.
+  // Una tabla: { el: [elementos], c: [[casillas]] }. tab(T, a, b) lee la casilla de la fila a y la columna b.
+  const ciclo = (el, e) => { const n = el.length, i0 = el.indexOf(e); return { el, c: el.map((_, i) => el.map((__, j) => el[(((i - i0) + (j - i0)) % n + n + i0) % n])) }; };
+  const TP = { el: [0, 1, 2, 3], c: [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => (i + j) % 4)) };   // la perilla
+  const T6 = ciclo([1, 2, 3, 4], 3);    // la predicción: neutro 3
+  const TB = ciclo([1, 2, 3, 4], 2);    // neutro 2
+  const TD = ciclo([1, 2, 3, 4, 5], 4); // neutro 4
+  const TC = { el: [1, 2, 3, 4], c: [[3, 1, 4, 2], [4, 2, 1, 3], [1, 3, 2, 4], [2, 4, 3, 1]] };   // sin neutro; el orden importa
+  const TE = { el: [1, 2, 3], c: [[2, 3, 1], [1, 2, 3], [3, 1, 2]] };   // el 2 deja igual solo si va primero
+  const tab = (T, a, b) => T.c[T.el.indexOf(a)][T.el.indexOf(b)];
+  const neutro = T => T.el.find(e => T.el.every(a => tab(T, e, a) === a && tab(T, a, e) === a));
+  const inverso = (T, a) => { const e = neutro(T); return e === undefined ? undefined : T.el.find(b => tab(T, a, b) === e && tab(T, b, a) === e); };
+  if (neutro(T6) !== 3 || neutro(TB) !== 2 || neutro(TD) !== 4 || neutro(TC) !== undefined || neutro(TE) !== undefined || neutro(TP) !== 0) throw new Error('tablas de la idea 6');
+  if (T6.c.map(f => f.join('')).join(' ') !== '3412 4123 1234 2341') throw new Error(`tabla de la predicción: ${T6.c}`);
+  const figT = (T, o = {}) => fig(Object.assign({ escena: 'tabla', elems: T.el.map(String), celdas: T.c.map(f => f.map(String)) }, o));
+  // Una expresión con la tabla: número, ['∗', izq, der] o ['inv', x] (el inverso de x). evalT(x, T, modo): modo.gira lee
+  // columna y fila al revés; modo.sinInv no invierte.
+  function evalT(x, T, m = {}) {
+    const pasos = [];
+    const rec = y => {
+      if (esHoja(y)) return y;
+      if (y[0] === 'inv') { const a = rec(y[1]), v = m.sinInv ? a : inverso(T, a); pasos.push({ inv: true, a, v }); return v; }
+      const a = rec(y[1]), b = rec(y[2]), v = m.gira ? tab(T, b, a) : tab(T, a, b);
+      pasos.push({ a, b, v }); return v;
+    };
+    return { v: rec(x), pasos };
+  }
+  const textoT = (x, raiz = true) => (esHoja(x) ? num(x) : x[0] === 'inv' ? `(inverso de ${textoT(x[1], false)})` : `${raiz ? '' : '('}${textoT(x[1], false)} ∗ ${textoT(x[2], false)}${raiz ? '' : ')'}`);
+  const DT = 'En a ∗ b, el primer dato (a) elige la fila y el segundo (b), la columna.';
+  const DN = 'Elemento neutro, e: el que deja igual a cualquier otro, vaya primero o segundo.';
+  const DI = 'Inverso de a: el elemento que, operado con a en los dos órdenes, da el neutro.';
+  function resueltoT(x, T) {
+    const { pasos } = evalT(x, T), e = neutro(T), invs = pasos.filter(ps => ps.inv), cas = pasos.filter(ps => !ps.inv), out = [];
+    if (invs.length) {
+      out.push({ texto: `Primero el neutro: la fila y la columna del ${num(e)} repiten los encabezados, así que e es ${num(e)}.` });
+      out.push({ texto: `${invs.length > 1 ? `Los inversos: el de ${invs.map(ps => `${num(ps.a)} es ${num(ps.v)}`).join(' y el de ')}` : `El inverso de ${num(invs[0].a)} es ${num(invs[0].v)}`}, porque operados en los dos órdenes dan el neutro, ${num(e)}.`,
+        ecuacion: invs.flatMap((ps, k) => (k ? [';  '] : []).concat([`${num(ps.a)} ∗ `, cas.length ? num(ps.v) : F(num(ps.v)), ` = ${num(e)}`])) });
+    }
+    cas.forEach((ps, k) => out.push({ texto: `${k === 0 ? (invs.length ? 'Con eso se' : 'Se') : 'Con ese resultado se'} busca la fila del ${num(ps.a)} y la columna del ${num(ps.b)}: el resultado está en la casilla donde se cruzan.`, ecuacion: [`${num(ps.a)} ∗ ${num(ps.b)} = `, k === cas.length - 1 ? F(num(ps.v)) : num(ps.v)] }));
+    return out;
+  }
+  function ejT(o) {
+    const T = o.T, ev = evalT(o.x, T), R = { gira: evalT(o.x, T, { gira: true }).v, sinInv: evalT(o.x, T, { sinInv: true }).v, primera: ev.pasos[0].v };
+    let sol = o.sol || resueltoT(o.x, T);
+    return armarEjemplo(Object.assign({ datos: /inv/.test(JSON.stringify(o.x)) ? [DT, DN, DI] : [DT] }, o, { alts: o.alts ? o.alts(R) : null }), ev.v, figT(T), sol, `${T.c}|${textoT(o.x)}`);
+  }
+  // Los casos: casillas (tres datos y un paréntesis en una tabla donde el orden importa), inverso (hallar el inverso de
+  // un elemento) y expresion (una casilla con un inverso dentro).
+  const TABLAS_ORDEN = [TC, { el: [1, 2, 3, 4], c: [[2, 4, 1, 3], [3, 1, 4, 2], [4, 2, 3, 1], [1, 3, 2, 4]] }, { el: [1, 2, 3, 4], c: [[4, 3, 2, 1], [2, 1, 4, 3], [1, 2, 3, 4], [3, 4, 1, 2]] }];
+  function casoTabla(r, tipo, cual) {
+    const ahora = cual === 'ahora';
+    for (let i = 0; i < 400; i++) {
+      let T, x;
+      if (tipo === 'casillas') {
+        T = ahora ? r.elegir(TABLAS_ORDEN.slice(0, 2)) : TABLAS_ORDEN[2];
+        const [a, b, c] = [r.elegir(T.el), r.elegir(T.el), r.elegir(T.el)];
+        if (a === b || b === c) continue;
+        x = r.ent(0, 1) ? ['∗', ['∗', a, b], c] : ['∗', a, ['∗', b, c]];
+      } else {
+        // «Ahora tú» toma el neutro de la primera mitad de los elementos y «Así se resuelve», de la segunda.
+        const n = r.elegir([4, 5]), el = Array.from({ length: n }, (_, k) => k + 1), mitad = Math.floor(n / 2);
+        T = ciclo(el, r.elegir(ahora ? el.slice(0, mitad) : el.slice(mitad)));
+        const a = r.elegir(el.filter(q => q !== neutro(T) && inverso(T, q) !== q));
+        x = tipo === 'inverso' ? ['inv', a] : ['∗', ['inv', a], r.elegir(el.filter(q => q !== a && q !== neutro(T)))];
+      }
+      if (usado('tabla-de-operacion', `${T.c}|${textoT(x)}`)) continue;
+      const ev = evalT(x, T);
+      return { T, x, ev, val: ev.v, tipo };
+    }
+    throw new Error('casoTabla');
+  }
+  const enunT = c => (c.tipo === 'inverso' ? `La tabla define la operación ∗. ¿Cuál es el inverso de ${num(c.x[1])}?` : `La tabla define la operación ∗. ¿Cuánto vale ${textoT(c.x)}?`);
+  const datosT = c => (c.tipo === 'casillas' ? [DT, DPAR] : [DT, DN, DI]);
+  function opcionesT(c) {
+    const { T, x, ev } = c, e = neutro(T), ds = [];
+    if (c.tipo === 'casillas') {
+      const gi = evalT(x, T, { gira: true }).v, re = evalT(reagrupa(x), T).v, p0 = ev.pasos[0];
+      ds.push({ id: 'gira', texto: num(gi), error: 'DF-10', siFuera: `Bien el paréntesis primero. Pero leíste la tabla al revés: en ${num(p0.a)} ∗ ${num(p0.b)}, el ${num(p0.a)} elige la fila y el ${num(p0.b)}, la columna. Cruzando columna con fila sale ${num(gi)}.` });
+      ds.push({ id: 'agrupa', texto: num(re), error: 'DF-12', siFuera: `Bien la lectura de fila y columna. Pero no respetaste el paréntesis: primero va ${num(p0.a)} ∗ ${num(p0.b)}. Agrupando de la otra manera sale ${num(re)}.` });
+      ds.push({ id: 'paren', texto: num(p0.v), error: 'DF-02', siFuera: `Bien el paréntesis: ${num(p0.a)} ∗ ${num(p0.b)} = ${num(p0.v)}. Pero falta la segunda casilla, la de afuera, que usa ese ${num(p0.v)} como dato.` });
+      for (const q of T.el) ds.push({ id: `otro-${q}`, texto: num(q), error: 'DF-10', siFuera: `Ese no es el valor de la casilla. Primero ${num(p0.a)} ∗ ${num(p0.b)} = ${num(p0.v)}, en la fila del ${num(p0.a)} y la columna del ${num(p0.b)}; después se lee la segunda casilla con ese resultado.` });
+    } else if (c.tipo === 'inverso') {
+      const a = x[1];
+      ds.push({ id: 'neutro', texto: num(e), error: 'DF-11', siFuera: `El ${num(e)} es el neutro de la tabla: deja al ${num(a)} igual, ${num(a)} ∗ ${num(e)} = ${num(a)}. El inverso es otro: el que con ${num(a)} da ${num(e)}.` });
+      ds.push({ id: 'mismo', texto: num(a), error: 'DF-11', siFuera: `Bien que buscas en la fila del ${num(a)}. Pero ${num(a)} ∗ ${num(a)} = ${num(tab(T, a, a))}, que no es el neutro, ${num(e)}.` });
+      for (const q of T.el) ds.push({ id: `otro-${q}`, texto: num(q), error: 'DF-11', siFuera: `Bien que buscas en la fila del ${num(a)}. Pero ${num(a)} ∗ ${num(q)} = ${num(tab(T, a, q))}, que no es el neutro, ${num(e)}.` });
+    } else {
+      const a = x[1][1], b = x[2], ia = inverso(T, a), sin = tab(T, a, b), invRes = inverso(T, tab(T, a, b));
+      ds.push({ id: 'sin-inv', texto: num(sin), error: 'DF-02', siFuera: `Bien la lectura de la tabla. Pero operaste ${num(a)} ∗ ${num(b)} sin cambiar antes el ${num(a)} por su inverso, que es ${num(ia)}. Así sale ${num(sin)}.` });
+      ds.push({ id: 'solo-inv', texto: num(ia), error: 'DF-02', siFuera: `Bien el inverso de ${num(a)}: es ${num(ia)}. Pero falta operarlo con el ${num(b)}: fila del ${num(ia)}, columna del ${num(b)}.` });
+      ds.push({ id: 'inv-res', texto: num(invRes), error: 'DF-11', siFuera: `Bien que usas un inverso. Pero invertiste el resultado de ${num(a)} ∗ ${num(b)} y no el ${num(a)}: el paréntesis dice «inverso de ${num(a)}».` });
+      ds.push({ id: 'neutro', texto: num(e), error: 'DF-11', siFuera: `El ${num(e)} es el neutro de la tabla. Saldría si el inverso de ${num(a)} se operara con el propio ${num(a)}, pero aquí se opera con el ${num(b)}.` });
+    }
+    return opcionesTexto(num(c.val), ds);
+  }
+  const tablaOp = {
+    id: 'tabla-de-operacion',
+    titulo: 'La tabla, el neutro y el inverso',
+    pregunta: '¿Cómo se lee una operación dada por una tabla, y qué son su neutro y sus inversos?',
+    temas: ['Operaciones por tabla: neutro e inverso'],
+    pieza: PZ,
+    aprendizaje: 'El primer dato elige la fila y el segundo la columna; el neutro deja igual a todos y el inverso de un elemento lo lleva al neutro.',
+    actividad: 'Girar la perilla de un ventilador y leer en una tabla a qué posición llega.',
+    // Lee: la perilla, la operación «partir de a y girar b clics» y cómo se lee la tabla. No habla de dejar igual.
+    lee: {
+      tarjetas: [
+        { titulo: 'La perilla del ventilador', texto: 'La perilla de este ventilador tiene cuatro posiciones: 0 es apagado, y 1, 2 y 3 son las velocidades. Gira en un solo sentido, de clic en clic, y después del 3 vuelve al 0.',
+          pieza: PZ, dibujo: figT(TP, { perilla: { pos: 1, rot: 'está en 1' } }) },
+        { titulo: 'Una operación con la perilla', texto: ['Llamaremos ', A, ' ∗ ', B, ' a la posición donde queda la perilla si parte de ', A, ' y gira ', B, ' clics. Como solo hay cuatro posiciones, todos los resultados caben en una tabla.'] },
+        { titulo: 'Cómo se lee la tabla', texto: ['El primer dato, ', A, ', se busca en la columna de la izquierda: elige la fila. El segundo dato, ', B, ', se busca arriba: elige la columna. El resultado está en la casilla donde se cruzan.'] },
+        { titulo: 'Qué mirar al jugar', texto: 'Elige de qué posición parte la perilla y cuántos clics gira. Mira la fila, la columna y la casilla que se encienden en la tabla.' },
+      ],
+    },
+    juega: {
+      pieza: PZ,
+      consigna: 'La perilla parte de una posición y gira unos clics. La tabla dice dónde queda. Cambia la partida y los clics.',
+      mision: {
+        texto: 'Parte de la posición 3 y deja el ventilador apagado, girando al menos un clic.',
+        logrado: v => v.a === 3 && v.b === 1,
+        bien: ['Listo: 3 ∗ 1 = 0. Desde la posición 3, un clic más da la vuelta y apaga el ventilador.'],
+      },
+      voz: 'Fila del primer dato, columna del segundo.',
+      leyenda: [
+        { s: A, t: 'de dónde parte la perilla: la fila' },
+        { s: B, t: 'cuántos clics gira: la columna' },
+        { s: '∗', t: 'partir de a y girar b clics' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'Parte de', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0, color: 'c-o' },
+        { id: 'b', etiqueta: 'Clics', min: 0, max: 3, paso: 1, inicio: 1, decimales: 0, color: 'c-i' },
+      ],
+      dibujo: v => figT(TP, { perilla: { desde: v.a, pos: tab(TP, v.a, v.b), rot: `queda en ${tab(TP, v.a, v.b)}` }, marcas: [{ fila: v.a }, { col: v.b }, { celda: [v.a, v.b] }] }),
+      lectura: v => [`${v.a} ∗ ${v.b} = ${tab(TP, v.a, v.b)}: desde ${v.a}, ${v.b === 1 ? '1 clic lleva' : `${v.b} clics llevan`} a ${tab(TP, v.a, v.b)}`],
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Esta otra tabla no sale de ninguna perilla. ¿Qué número deja igual a cualquier otro, vaya primero o segundo en la operación?',
+      datos: [DT],
+      voz: 'Prueba cada número con todos los demás.',
+      opciones: [
+        { id: 'uno', texto: '1', error: 'DF-11', siFuera: 'Es cierto que al multiplicar, el 1 deja igual a todos. Pero aquí manda la tabla: 1 ∗ 2 da 4, y el 2 no quedó igual.' },
+        { id: 'dos', texto: '2', error: 'DF-10', siFuera: 'Bien que miraste la casilla 2 ∗ 3, que da 2. Pero ahí el que dejó igual al otro fue el 3, no el 2: el 2 es el que quedó igual.' },
+        { id: 'c', texto: '3', correcta: true },
+        { id: 'cuatro', texto: '4', error: 'DF-12', siFuera: 'Bien que 4 ∗ 3 da 4. Pero ahí el 4 es el que quedó igual; en su fila, 4 ∗ 1 da 2 y 4 ∗ 2 da 3: al 1 y al 2 los cambia.' },
+      ],
+      dibujo: figT(T6),
+      revelar: figT(T6, { marcas: [{ fila: 2 }, { col: 2 }, { celda: [2, 2], papel: 'seguro' }] }),
+      coincide: 'Coincide: la fila y la columna del 3 repiten los encabezados 1, 2, 3 y 4.',
+      noCoincide: 'Revisemos una fila entera y una columna entera, no una sola casilla.',
+    },
+    mira: {
+      pieza: PZ,
+      datos: Object.assign(figT(T6).datos, { marcas: [{ fila: 2, desde: 0 }, { col: 2, desde: 1 }, { celda: [2, 2], papel: 'seguro', desde: 2 }, { celda: [0, 1], desde: 3 }] }),
+      voz: 'Una fila entera y una columna entera.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Se prueba cada número con todos los demás. La fila del 3 dice 1, 2, 3 y 4: repite los encabezados de arriba. Con el 3 primero, el otro dato queda igual.' },
+        { estado: { corte: 1 }, texto: 'La columna del 3 también repite los encabezados de la izquierda: 1, 2, 3 y 4. Con el 3 segundo, el otro dato también queda igual.' },
+        { estado: { corte: 2 }, texto: ['El 3 deja igual a cualquier otro por los dos lados: es el elemento neutro de esta tabla, y se le llama e.'], ecuacion: [A, ' ∗ 3 = ', A, '   ·   3 ∗ ', A, ' = ', A] },
+        { estado: { corte: 3 }, texto: 'El 1 no lo es, aunque lo sea al multiplicar: en esta tabla, 1 ∗ 2 da 4, y el 2 no quedó igual. Cada tabla tiene su propio neutro, o no tiene ninguno.' },
+      ],
+    },
+    regla: {
+      texto: ['En una tabla de operación, el primer dato elige la fila y el segundo, la columna. El elemento neutro, e, deja igual a cualquier otro por los dos lados: su fila y su columna repiten los encabezados. El inverso de ', A, ' es el elemento que, operado con ', A, ' en los dos órdenes, da el neutro. Hay tablas sin neutro.'],
+      ecuacion: [A, ' ∗ e = ', A, '   ·   e ∗ ', A, ' = ', A, '   ·   ', A, ' ∗ (inverso de ', A, ') = e'],
+      dibujo: figT(T6, { marcas: [{ fila: 2 }, { col: 2 }, { celda: [2, 2], papel: 'seguro' }] }),
+      condicion: 'la tabla trae todas sus casillas y se comprueban los dos órdenes; si la fila de un elemento repite los encabezados pero su columna no, ese elemento no es neutro.',
+      voz: 'El neutro deja igual; el inverso lleva al neutro.',
+    },
+    // En el mundo (docs/teoria.md, 4k). Cuenta propia con las reglas de piedra, papel o tijera: a ∗ b es el gesto que
+    // gana (o el mismo, si empatan). Fila de la piedra: piedra, papel, piedra. Ningún gesto deja igual a los otros dos.
+    mundo: {
+      hecho: 'Piedra, papel o tijera no tiene neutro',
+      parrafos: [
+        'En piedra, papel o tijera, cada par de gestos tiene un ganador, y dos gestos iguales empatan. Eso es una tabla de operación: a ∗ b es el gesto que gana, o el mismo gesto si los dos son iguales.',
+        'En esa tabla, la fila de la piedra dice piedra, papel y piedra: a la tijera no la deja igual, porque le gana. A los otros dos gestos les pasa lo mismo con el gesto al que vencen. Por eso en este juego no existe un gesto que «no haga nada».',
+      ],
+      pregunta: {
+        texto: '¿Cuál de los tres gestos es el elemento neutro de esa tabla?',
+        opciones: [
+          { id: 'c', texto: 'Ninguno de los tres', correcta: true },
+          { id: 'piedra', texto: 'La piedra', error: 'DF-12', siFuera: 'Es cierto que piedra ∗ papel da papel: al papel lo deja igual. Pero piedra ∗ tijera da piedra, y un neutro tiene que dejar igual a todos los demás.' },
+          { id: 'todos', texto: 'Los tres', error: 'DF-11', siFuera: 'Es cierto que cada gesto operado consigo mismo queda igual. Pero el neutro se prueba con los demás, y cada gesto le gana a otro: a ese no lo deja igual.' },
+        ],
+        porque: 'El neutro deja igual a cualquier otro, por los dos lados. Cada gesto vence a alguno, y al vencerlo el resultado es el vencedor y no el vencido: ninguno de los tres cumple.',
+      },
+      fuente: 'Cuenta propia con las reglas del juego de piedra, papel o tijera.',
+    },
+    ejemplos: null,
+    resuelve: {
+      pieza: PZ,
+      generar(s) {
+        const c = casoTabla(azar(s + 900), ['casillas', 'inverso', 'expresion'][s % 3], 'resuelve'), sol = resueltoT(c.x, c.T), e = neutro(c.T);
+        return {
+          enunciado: enunT(c), datos: datosT(c), dibujo: figT(c.T),
+          pasos: [
+            { tipo: 'pide', texto: c.tipo === 'inverso' ? `Piden el inverso de ${num(c.x[1])}: un elemento de la tabla.` : `Piden el valor de ${textoT(c.x)}: un elemento de la tabla.` },
+            { tipo: 'regla', texto: c.tipo === 'casillas' ? 'El primer dato elige la fila y el segundo, la columna. Con paréntesis, primero la casilla de adentro; su resultado es un dato de la casilla de afuera.' : 'El neutro es el elemento cuya fila y cuya columna repiten los encabezados. El inverso de un elemento es el que con él da el neutro, en los dos órdenes.' },
+          ].concat(sol.map(x => ({ tipo: 'cuentas', texto: x.texto, ecuacion: x.ecuacion })))
+            .concat([{ tipo: 'sentido', texto: c.tipo === 'casillas' ? 'Comprobación: en cada casilla, el primer dato se buscó a la izquierda y el segundo, arriba.' : `Comprobación: el neutro es ${num(e)}, y el inverso se probó en los dos órdenes.`, ecuacion: [F(num(c.val))] }]),
+          respuesta: [F(num(c.val))],
+        };
+      },
+    },
+    // Ahora tú, por tipos (semilla % 3): 0 tres datos y un paréntesis en una tabla donde el orden importa · 1 el inverso
+    // de un elemento · 2 una casilla con un inverso dentro. Cada distractor da el valor de su error.
+    ahoraTu: {
+      pieza: PZ,
+      voz: 'Fila del primero, columna del segundo.',
+      generar(s) {
+        const r = azar(s), tipo = ['casillas', 'inverso', 'expresion'][s % 3];
+        const { c, ops } = conOpciones(() => casoTabla(r, tipo, 'ahora'), opcionesT);
+        const ps = c.ev.pasos, e = neutro(c.T);
+        const sol = c.tipo === 'casillas' ? { texto: `Primero el paréntesis: ${num(ps[0].a)} ∗ ${num(ps[0].b)} = ${num(ps[0].v)}, en la fila del ${num(ps[0].a)} y la columna del ${num(ps[0].b)}. Ese resultado es un dato de la segunda casilla.`, ecuacion: [`${num(ps[1].a)} ∗ ${num(ps[1].b)} = `, F(num(ps[1].v))] }
+          : c.tipo === 'inverso' ? { texto: `El neutro es ${num(e)}: su fila y su columna repiten los encabezados. El inverso de ${num(ps[0].a)} es el que con él da ${num(e)}, en los dos órdenes.`, ecuacion: [`${num(ps[0].a)} ∗ `, F(num(ps[0].v)), ` = ${num(e)}`] }
+            : { texto: `El neutro es ${num(e)}, y el inverso de ${num(ps[0].a)} es ${num(ps[0].v)}, porque ${num(ps[0].a)} ∗ ${num(ps[0].v)} = ${num(e)}. Con él se lee la casilla.`, ecuacion: [`${num(ps[1].a)} ∗ ${num(ps[1].b)} = `, F(num(ps[1].v))] };
+        return { pregunta: enunT(c), datos: datosT(c), dibujo: figT(c.T), opciones: ops, solucion: sol };
+      },
+    },
+  };
+
+  // ---------- Ejemplos resueltos de «La tabla, el neutro y el inverso» ----------
+  // 1 → 1 · 2 → 4 · 3 → 1 · 4 → 1 · 5 → 3 · 6 → 4 · 7 → neutro 2 · 8 → inverso 3 · 9 → 2 · 10 → inverso 5 · 11 → 1 (C) ·
+  // 12 → no tiene neutro (E) · 13 → 3 (B) · 14 → n = 3 (A) · 15 → 1 (D). Aparte, en el scratchpad (cuentas.py).
+  const o2 = (a, b) => ['∗', a, b];
+  const ENT = 'La tabla define la operación ∗.';
+  const EJEMPLOS_TAB = [
+    ejT({ nivel: 1, titulo: 'Fila y columna', T: TC, x: o2(1, 2), espera: 1, enun: `${ENT} ¿Cuánto vale 1 ∗ 2?` }),
+    ejT({ nivel: 1, titulo: 'Los mismos datos, al revés', T: TC, x: o2(2, 1), espera: 4, enun: `${ENT} ¿Cuánto vale 2 ∗ 1?` }),
+    ejT({ nivel: 1, titulo: 'Una casilla de otra tabla', T: TB, x: o2(3, 4), espera: 1, enun: `${ENT} ¿Cuánto vale 3 ∗ 4?` }),
+    ejT({ nivel: 1, titulo: 'Un dato consigo mismo', T: TC, x: o2(4, 4), espera: 1, enun: `${ENT} ¿Cuánto vale 4 ∗ 4?` }),
+    ejT({ nivel: 1, titulo: 'Una tabla de cinco', T: TD, x: o2(5, 2), espera: 3, enun: `${ENT} ¿Cuánto vale 5 ∗ 2?` }),
+    ejT({ nivel: 2, titulo: 'Dos casillas seguidas', T: TC, x: o2(o2(1, 3), 2), espera: 4, datos: [DT, DPAR], enun: `${ENT} ¿Cuánto vale (1 ∗ 3) ∗ 2?` }),
+    armarEjemplo({ nivel: 2, titulo: 'El neutro de una tabla', datos: [DT, DN], enun: `${ENT} ¿Cuál es su elemento neutro?` }, neutro(TB), figT(TB), [
+      { texto: 'Se busca una fila que repita los encabezados de arriba: la del 2 dice 1, 2, 3 y 4.' },
+      { texto: 'Falta el otro orden: la columna del 2 también dice 1, 2, 3 y 4. El 2 deja igual a todos por los dos lados.', ecuacion: ['e = ', F('2')] }], 'neutro|TB'),
+    ejT({ nivel: 2, titulo: 'El inverso de un elemento', T: TB, x: ['inv', 1], espera: 3, enun: `${ENT} ¿Cuál es el inverso de 1?` }),
+    ejT({ nivel: 2, titulo: 'El paréntesis a la derecha', T: TC, x: o2(3, o2(2, 4)), espera: 2, datos: [DT, DPAR], enun: `${ENT} ¿Cuánto vale 3 ∗ (2 ∗ 4)?` }),
+    ejT({ nivel: 2, titulo: 'Un inverso en la tabla de cinco', T: TD, x: ['inv', 3], espera: 5, enun: `${ENT} ¿Cuál es el inverso de 3?` }),
+    ejT({ nivel: 3, titulo: 'Un inverso y una casilla', letra: 'C', T: TD, x: o2(['inv', 1], 3), espera: 1, enun: `${ENT} ¿Cuánto vale (inverso de 1) ∗ 3?`,
+      alts: R => [[R.sinInv, 'opera 1 ∗ 3 sin cambiar el 1 por su inverso'], [inverso(TD, 1), 'se queda en el inverso de 1 y no lo opera con el 3'], [1], [tab(TD, neutro(TD), 3), 'toma el neutro, 4, como si fuera el inverso de 1']] }),
+    armarEjemplo({ nivel: 3, titulo: 'Neutro por un solo lado', letra: 'E', datos: [DT, DN], enun: `${ENT} ¿Cuál es su elemento neutro?`,
+      alts: [['El 1', 'falla porque 1 ∗ 1 da 2: su fila no repite los encabezados'], ['El 2', 'cumple si va primero, pero 1 ∗ 2 da 3: su columna no repite los encabezados'], ['El 3', 'falla porque 3 ∗ 1 da 3 y 1 ∗ 3 da 1: no deja igual al 1'], ['El 1 y el 2', 'falla por lo mismo: ninguno de los dos cumple en los dos órdenes'], ['No tiene']] },
+    'No tiene', figT(TE), [
+      { texto: 'La fila del 2 repite los encabezados: 1, 2 y 3. Con el 2 primero, el otro dato queda igual.' },
+      { texto: 'Pero la columna del 2 dice 3, 2 y 1: con el 2 segundo, el 1 y el 3 cambian. Ningún elemento cumple por los dos lados.', ecuacion: [F('No tiene neutro')] }], 'neutro|TE'),
+    ejT({ nivel: 3, titulo: 'Dos paréntesis en la tabla', letra: 'B', T: TC, x: o2(o2(1, 3), o2(2, 4)), espera: 3, datos: [DT, DPAR], enun: `${ENT} ¿Cuánto vale (1 ∗ 3) ∗ (2 ∗ 4)?`,
+      sol: [{ texto: 'Primero los dos paréntesis, cada uno con su fila y su columna: 1 ∗ 3 da 4 y 2 ∗ 4 da 3.', ecuacion: ['1 ∗ 3 = 4;  2 ∗ 4 = 3'] }, { texto: 'Con esos dos resultados, en el mismo orden: fila del 4, columna del 3.', ecuacion: ['4 ∗ 3 = ', F('3')] }],
+      alts: R => [[R.gira, 'lee cada casilla al revés, con el primer dato en la columna'], [3], [tab(TC, tab(TC, tab(TC, 1, 3), 2), 4), 'va de izquierda a derecha, sin mirar el segundo paréntesis'], [R.primera, 'se queda en el primer paréntesis']] }),
+    armarEjemplo({ nivel: 3, titulo: 'El dato que falta en la tabla', letra: 'A', datos: [DT, 'n: un elemento de la tabla que no se conoce.'], enun: `${ENT} Si n ∗ 2 = 3, ¿cuánto vale n?`,
+      alts: [[3], [TC.el.find(q => tab(TC, 2, q) === 3), 'busca el 3 en la fila del 2, como si la cuenta fuera 2 ∗ n'], [tab(TC, 2, 3), 'calcula 2 ∗ 3, como si el 3 fuera un dato'], [2, 'responde el dato del enunciado']] },
+    TC.el.find(q => tab(TC, q, 2) === 3), figT(TC), [
+      { texto: 'En n ∗ 2, el dato desconocido va primero: elige la fila. El 2 va segundo: elige la columna. Se baja por la columna del 2 hasta encontrar el resultado, 3.' },
+      { texto: 'El 3 de esa columna está en la fila del 3. Comprobación: fila del 3, columna del 2.', ecuacion: ['3 ∗ 2 = 3;  n = ', F('3')] }], 'incognita|TC|2|3'),
+    ejT({ nivel: 3, titulo: 'Dos inversos y una casilla', letra: 'D', T: TD, x: o2(['inv', 1], ['inv', 5]), espera: 1, enun: `${ENT} ¿Cuánto vale (inverso de 1) ∗ (inverso de 5)?`,
+      alts: R => [[R.sinInv, 'opera 1 ∗ 5 sin invertir ninguno de los dos'], [tab(TD, inverso(TD, 1), 5), 'invierte solo el 1 y deja el 5 como está'], [tab(TD, 1, inverso(TD, 5)), 'invierte solo el 5 y deja el 1 como está'], [1]] }),
+  ];
+  tablaOp.ejemplos = EJEMPLOS_TAB;
+  juntar('tabla-de-operacion', EJEMPLOS_TAB, [`${T6.c}|neutro`]);

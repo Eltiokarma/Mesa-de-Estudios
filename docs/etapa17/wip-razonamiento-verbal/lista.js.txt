@@ -1,0 +1,8 @@
+const R = '/home/user/mesa-de-estudios';
+const Kit = require(R + '/nucleo/kit/kit.js');
+const { deUnidad } = require('./fugas.js');
+const def = require(process.argv[3] || (R + '/contenido/teoria/razonamiento-verbal/textos-discontinuos.js'));
+const pi = deUnidad(def);
+for (const id of (process.argv[2] || '').split(',')) for (const q of pi[id] || []) {
+  console.log(q.ops.map((o, i) => `${i === q.ok ? '*' : ' '}${Kit.palabras(o)}/${o.length} ${o}`).join(' | '));
+}

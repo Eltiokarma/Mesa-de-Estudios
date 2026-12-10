@@ -1,0 +1,361 @@
+
+  // ======================= Idea 2: el teorema de Euler =======================
+  // Cambia: la familia del sólido y los lados de su base · Permanece: C + V le lleva 2 a A · Progresa: de comparar las
+  // cuentas a usar la igualdad y el doble conteo de las aristas · Se reserva: el cubo con una esquina cortada · Debe
+  // verse: cortar quita un vértice y crea una cara, tres vértices y tres aristas; la igualdad se mantiene.
+  const D_EULER = 'Teorema de Euler, en un poliedro convexo: C + V = A + 2.';
+  const D_LADOS = 'Cada arista es lado de dos caras: los lados de todas las caras suman 2A.';
+  const FAM = { prisma: 'prisma', piramide: 'pirámide', bipiramide: 'bipirámide' };
+  const NOM_FAM = { prisma: 'Prisma', piramide: 'Pirámide', bipiramide: 'Bipirámide (dos pirámides pegadas por la base)' };
+  const famP = v => SOLIDOS[v.tipo](v.n);
+  const famFig = v => solidoFig(famP(v), `${NOM_FAM[v.tipo]} ${baseDe(v.n)}, con sus vértices marcados.`, { vertices: v.n <= 8, tresD: tdGiro(v.giro) });
+  const CUBO = SOLIDOS.cubo();
+  // La esquina que se corta: la que queda al frente y arriba. Las marcas van a 0,8 del vértice sobre sus tres aristas.
+  const ESQ = [1.1, 1.1, 1.1], MARCAS = [[0.3, 1.1, 1.1], [1.1, 0.3, 1.1], [1.1, 1.1, 0.3]];
+  const TRUNC = CUBO.filter(p => !(p[0] > 0 && p[1] > 0 && p[2] > 0)).concat(MARCAS), TRUNC_C = casco(TRUNC);
+  const PRED2 = 'A un jabón con forma de cubo se le corta una esquina de un solo tajo plano, cerca del vértice. ¿Cómo queda el jabón?';
+  const predFig2 = solidoFig(CUBO, 'Un jabón con forma de cubo. Cerca de una esquina hay tres marcas, una sobre cada arista que llega a ella: por ahí pasará el tajo.', {
+    mas: { puntos: MARCAS.map((p, i) => pt('M' + i, p, { hueco: true })) } });
+  const truncFig = (alt, capas) => {
+    const id = i => 'P' + i, tri = TRUNC_C.caras.find(c => c.every(i => i >= 7));
+    const d = solidoFig(TRUNC, alt, { mas: capas ? {
+      regiones: [{ puntos: tri.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 1, hasta: 1 }, { puntos: tri.map(id), color: 'o', opacidad: 0.3, sinBorde: true, desde: 5 }],
+      segmentos: tri.map((a, k) => ({ de: id(a), a: id(tri[(k + 1) % 3]), color: 'f', grosor: 'variable', desde: 3, hasta: 4 })),
+    } : { regiones: [{ puntos: tri.map(id), color: 'o', opacidad: 0.3, sinBorde: true }] } });
+    if (capas) d.puntos.forEach((q, i) => { if (i >= 7) { q.sinPunto = false; q.desde = 2; q.hasta = 4; } });
+    return d;
+  };
+
+  // Poliedros convexos con caras de dos clases (o de una): [nombre para el alt, [[cuántas, lados], …]]. Sus aristas y
+  // vértices salen de las caras con el doble conteo y Euler; poliedros.test.js los compara con una tabla aparte.
+  const POLIG = { 3: ['triángulo', 'triángulos'], 4: ['cuadrilátero', 'cuadriláteros'], 5: ['pentágono', 'pentágonos'], 6: ['hexágono', 'hexágonos'], 8: ['octógono', 'octógonos'] };
+  const MIXTOS = [
+    [[8, 3], [6, 4]], [[4, 3], [4, 6]], [[6, 4], [8, 6]], [[8, 3], [6, 8]], [[20, 3], [12, 5]], [[8, 3], [18, 4]],
+    [[2, 4], [8, 3]], [[2, 5], [10, 3]], [[2, 6], [12, 3]], [[2, 5], [5, 4]], [[2, 6], [6, 4]], [[2, 8], [8, 4]],
+    [[1, 5], [5, 3]], [[1, 6], [6, 3]], [[1, 8], [8, 3]], [[1, 4], [4, 3]],
+  ];
+  const carasTxt = cs => cs.map(([k, p]) => `${k} ${POLIG[p][k === 1 ? 0 : 1]}`).join(' y ');
+  const ladosTxt = cs => cs.map(([k, p]) => `${k} · ${p}`).join(' + ');
+  const mixto = cs => { const C = cs.reduce((s, c) => s + c[0], 0), L = cs.reduce((s, c) => s + c[0] * c[1], 0), A = L / 2; return { C, L, A, V: A + 2 - C }; };
+  const OBJ_CONVEXO = ['Una lámpara de papel', 'Un adorno de cartulina', 'Un dado de un juego de mesa', 'Una pieza de madera', 'Una piedra tallada'];
+
+  // Ejemplos de la idea 2. Cuentas rehechas en poliedros.test.js: los sólidos con nombre se arman con sus puntos y se
+  // cuentan con el casco convexo; los de caras mixtas, con la tabla de sólidos conocidos escrita en la prueba.
+  const EJ2 = [];
+  EJ2.push({ nivel: 1, titulo: 'Falta un número',
+    enunciado: 'Un adorno con forma de poliedro convexo tiene 8 caras y 6 vértices. ¿Cuántas aristas tiene?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'Se reemplaza lo que se conoce y se despeja A:', ecuacion: junto(['8 + 6 = ', dF('A'), ' + 2', FL, dF('A'), ' = 14 − 2 = ', dF('12')]) }],
+    respuesta: [dF('12 aristas')] });
+  EJ2.push({ nivel: 1, titulo: 'Los vértices de un cristal',
+    enunciado: 'Un cristal con forma de poliedro convexo tiene 12 caras y 30 aristas. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'Se reemplaza y se despeja V:', ecuacion: junto(['12 + ', dI('V'), ' = 30 + 2', FL, dI('V'), ' = 32 − 12 = ', dI('20')]) }],
+    respuesta: [dI('20 vértices')] });
+  EJ2.push({ nivel: 1, titulo: 'Un dado de muchas caras',
+    enunciado: 'Un dado de un juego de mesa es un poliedro convexo con 12 vértices y 30 aristas. ¿Cuántas caras tiene?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'Se reemplaza y se despeja C:', ecuacion: junto([dO('C'), ' + 12 = 30 + 2', FL, dO('C'), ' = 32 − 12 = ', dO('20')]) }],
+    respuesta: [dO('20 caras')] });
+  EJ2.push({ nivel: 1, titulo: 'Comprobar una pirámide',
+    figura: fig(solidoFig(SOLIDOS.piramide(6), 'Una pirámide de base hexagonal; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Una pirámide de base hexagonal tiene 7 caras, 7 vértices y 12 aristas. ¿Cumple el teorema de Euler?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'Se calcula cada lado de la igualdad por separado:', ecuacion: junto(['C + V = 7 + 7 = 14', SEP, 'A + 2 = 12 + 2 = 14']) },
+      { texto: 'Los dos lados dan lo mismo.' }],
+    respuesta: 'Sí: los dos lados dan 14.' });
+  EJ2.push({ nivel: 1, titulo: 'Ocho triángulos',
+    enunciado: 'Un poliedro tiene 8 caras y todas son triángulos. ¿Cuántas aristas tiene?',
+    datos: [D_LADOS, D_CVA],
+    solucion: [{ texto: 'Las 8 caras tienen 8 · 3 = 24 lados. Cada arista es lado de dos caras, así que salió contada dos veces.', ecuacion: junto(['2', dF('A'), ' = 24', FL, dF('A'), ' = ', dF('12')]) }],
+    respuesta: [dF('12 aristas')] });
+  EJ2.push({ nivel: 2, titulo: 'Triángulos y cuadrados',
+    enunciado: 'Una lámpara de papel es un poliedro convexo con 8 caras triangulares y 6 cuadradas. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    solucion: [{ texto: 'Primero las aristas, con los lados de todas las caras:', ecuacion: junto(['8 · 3 + 6 · 4 = 48', FL, dF('A'), ' = 48 ÷ 2 = 24']) },
+      { texto: 'Hay 8 + 6 = 14 caras. Ahora el teorema de Euler:', ecuacion: junto(['14 + ', dI('V'), ' = 24 + 2', FL, dI('V'), ' = ', dI('12')]) }],
+    respuesta: [dI('12 vértices')] });
+  EJ2.push({ nivel: 2, titulo: '¿Puede existir?',
+    enunciado: 'Un compañero dice que armó un poliedro convexo con 10 caras, 7 vértices y 16 aristas. ¿Puede ser?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'Si existiera, cumpliría el teorema de Euler. Se calcula cada lado:', ecuacion: junto(['C + V = 10 + 7 = 17', SEP, 'A + 2 = 16 + 2 = 18']) },
+      { texto: 'Los lados no coinciden: alguna de las tres cuentas está mal hecha.' }],
+    respuesta: 'No: 17 no es igual a 18.' });
+  EJ2.push({ nivel: 2, titulo: 'Doce pentágonos',
+    enunciado: 'Un dado es un poliedro convexo con 12 caras, todas pentágonos. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    solucion: [{ texto: 'Las aristas, con los lados de las caras:', ecuacion: junto(['12 · 5 = 60', FL, dF('A'), ' = 60 ÷ 2 = 30']) },
+      { texto: 'Y los vértices, con Euler:', ecuacion: junto(['12 + ', dI('V'), ' = 30 + 2', FL, dI('V'), ' = ', dI('20')]) }],
+    respuesta: [dI('20 vértices')] });
+  const TRI3 = SOLIDOS.prisma(3);
+  EJ2.push({ nivel: 2, titulo: 'Una esquina menos',
+    figura: fig(solidoFig(TRI3, 'Un prisma de base triangular. Cerca de una esquina de arriba hay tres marcas, una sobre cada arista que llega a ella.', {
+      tresD: { giro: 12, alza: 24 }, mas: { puntos: [TRI3[4], TRI3[5], TRI3[0]].map((q, i) => pt('M' + i, U.mezcla(TRI3[3], q, 0.3), { hueco: true })) } })),
+    enunciado: 'Un prisma de base triangular tiene 5 caras, 6 vértices y 9 aristas. Se le corta una esquina por las tres marcas. ¿Cuántas aristas quedan?',
+    datos: [D_EULER, D_CVA],
+    solucion: [{ texto: 'El corte deja una cara nueva, un triángulo. Sus 3 lados son aristas nuevas; las 9 de antes siguen, tres de ellas más cortas.', ecuacion: junto(['9 + 3 = ', dF('12')]) },
+      { texto: 'Se comprueba con Euler: ahora hay 6 caras y 6 − 1 + 3 = 8 vértices.', ecuacion: junto('6 + 8 = 12 + 2') }],
+    respuesta: [dF('12 aristas')] });
+  EJ2.push({ nivel: 2, titulo: 'Tres aristas por vértice',
+    enunciado: 'En un poliedro convexo de 20 vértices, a cada vértice llegan 3 aristas. ¿Cuántas caras tiene?',
+    datos: [D_EULER, 'Cada arista une 2 vértices.', D_CVA],
+    solucion: [{ texto: 'Contando por vértices salen 20 · 3 = 60 puntas de arista. Cada arista tiene dos puntas:', ecuacion: junto([dF('A'), ' = 60 ÷ 2 = 30']) },
+      { texto: 'Con Euler:', ecuacion: junto([dO('C'), ' + 20 = 30 + 2', FL, dO('C'), ' = ', dO('12')]) }],
+    respuesta: [dO('12 caras')] });
+  EJ2.push({ nivel: 3, titulo: 'Cuadrados y hexágonos',
+    enunciado: 'Un poliedro convexo tiene 6 caras cuadradas y 8 hexagonales. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    alternativas: ['36', '60', '24', '22', '50'],
+    solucion: [{ texto: 'Las aristas, con los lados de todas las caras:', ecuacion: junto(['6 · 4 + 8 · 6 = 72', FL, dF('A'), ' = 72 ÷ 2 = 36']) },
+      { texto: 'Hay 14 caras. Con Euler:', ecuacion: junto(['14 + ', dI('V'), ' = 36 + 2', FL, dI('V'), ' = ', dI('24')]) },
+      { texto: '36 son las aristas. 60 sale de no dividir los 72 lados entre 2. 22 olvida el 2 de Euler y 50 suma caras y aristas.' }],
+    respuesta: [dI('24 vértices')] });
+  EJ2.push({ nivel: 3, titulo: 'Solo triángulos',
+    enunciado: 'Todas las caras de un poliedro convexo son triángulos, y tiene 9 aristas. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    solucion: [{ texto: 'Cada cara tiene 3 lados y los lados de todas suman el doble de las aristas:', ecuacion: junto(['3', dO('C'), ' = 2 · 9', FL, dO('C'), ' = 6']) },
+      { texto: 'Con Euler:', ecuacion: junto(['6 + ', dI('V'), ' = 9 + 2', FL, dI('V'), ' = ', dI('5')]) }],
+    respuesta: [dI('5 vértices')] });
+  EJ2.push({ nivel: 3, titulo: 'Los ángulos de todas las caras',
+    figura: fig(solidoFig(SOLIDOS.prisma(5), 'Un prisma de base pentagonal; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Halla la suma de los ángulos interiores de todas las caras de un prisma de base pentagonal.',
+    datos: ['Suma de los ángulos interiores de un polígono de n lados: 180° · (n − 2).', D_PRISMA_DEF],
+    alternativas: ['1800°', '2520°', '900°', '2880°', '3780°'],
+    solucion: [{ texto: 'Las 2 bases son pentágonos y las 5 caras laterales, cuadriláteros. Cada pentágono suma 180° · 3 = 540° y cada cuadrilátero, 360°.', ecuacion: junto(['2 · 540° + 5 · 360° = ', dH('2880°')]) },
+      { texto: '1800° olvida las bases; 2520° toma las 7 caras como cuadriláteros y 3780°, como pentágonos; 900° suma una base y una sola cara lateral.' }],
+    respuesta: [dH('2880°')] });
+  EJ2.push({ nivel: 3, titulo: 'Un cubo con puntas',
+    enunciado: 'Sobre cada cara de un cubo se pega una pirámide baja de base cuadrada, que la tapa entera. El sólido queda convexo. ¿Cuántas aristas tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    solucion: [{ texto: 'Las caras del cubo quedan tapadas. Afuera se ven 4 triángulos por cada una de las 6 pirámides: 24 caras triangulares.', ecuacion: junto(['24 · 3 = 72', FL, dF('A'), ' = 72 ÷ 2 = ', dF('36')]) },
+      { texto: 'Se comprueba con Euler: los vértices son los 8 del cubo y las 6 puntas.', ecuacion: junto('24 + 14 = 36 + 2') }],
+    respuesta: [dF('36 aristas')] });
+  EJ2.push({ nivel: 3, titulo: 'Cuántos cuadriláteros',
+    enunciado: 'Un poliedro convexo tiene 9 vértices. Sus caras son 4 triángulos y varios cuadriláteros. ¿Cuántos cuadriláteros tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    alternativas: ['7', '9', '5', '16'],
+    solucion: [{ texto: 'Si hay x cuadriláteros, las caras son 4 + x y sus lados suman 12 + 4x.', ecuacion: junto([dF('A'), ' = (12 + 4x) ÷ 2 = 6 + 2x']) },
+      { texto: 'Con Euler:', ecuacion: junto(['(4 + x) + 9 = (6 + 2x) + 2', FL, 'x = 5']) },
+      { texto: '7 sale de olvidar el 2 de Euler; 9 es el total de caras y 16, el de aristas.' }],
+    respuesta: [dO('5 cuadriláteros')] });
+
+  // «Ahora tú» de la idea 2. Tipos: el que falta con Euler, las aristas por los lados de las caras, los vértices con
+  // los dos pasos (examen), el sólido después de un corte y el conteo que sí puede ser.
+  const convexoDe = r => { const tipo = r.de(['prisma', 'piramide', 'bipiramide', 'torre']), n = r.ent(tipo === 'torre' ? 3 : 5, tipo === 'torre' ? 8 : 12); return CUENTA[tipo](n); };
+  function casoFalta2(r) {
+    const c = convexoDe(r), e = r.de(['A', 'V', 'C']), obj = r.de(OBJ_CONVEXO);
+    const [d1, d2] = { A: ['C', 'V'], V: ['C', 'A'], C: ['V', 'A'] }[e];
+    const malos = e === 'A' ? [
+      { id: 'sin2', valor: c.C + c.V, error: 'GE-POLI2', siFuera: `Sumaste bien caras y vértices: ${c.C} + ${c.V} = ${c.C + c.V}. Pero esa suma le lleva 2 a las aristas: falta restar 2.` },
+      { id: 'mas2', valor: c.C + c.V + 2, error: 'GE-POLI2', siFuera: `Sumaste bien caras y vértices, ${c.C + c.V}. Pero el 2 va del lado de las aristas: A + 2 = ${c.C + c.V}, así que se resta.` },
+      { id: 'resta', valor: Math.abs(c.C - c.V) + 2, error: 'GE-POLI2', siFuera: 'En el teorema, las caras y los vértices se suman; no se restan.' },
+      { id: 'menos1', valor: c.C + c.V - 1, error: 'GE-POLI2', siFuera: `Sumaste bien, ${c.C + c.V}, pero se restan 2, no 1.` },
+    ] : [
+      { id: 'sin2', valor: c.A - c[d1], error: 'GE-POLI2', siFuera: `Restaste bien ${c.A} − ${c[d1]} = ${c.A - c[d1]}. Pero falta el 2: del otro lado está A + 2 = ${c.A + 2}.` },
+      { id: 'menos2', valor: c.A - c[d1] - 2, error: 'GE-POLI2', siFuera: `Restaste el 2 en vez de sumarlo. Del lado de las aristas va A + 2 = ${c.A + 2}; de ahí se quitan ${ART[d1]} ${c[d1]} ${NOMBRE[d1]}.` },
+      { id: 'suma', valor: c.A + c[d1], error: 'GE-POLI2', siFuera: `Sumaste ${c.A} + ${c[d1]}. En el teorema, las aristas van de un lado y ${NOMBRE[d1]} y ${NOMBRE[e]} del otro: se despeja restando.` },
+      { id: 'otro', valor: c.A + 2, error: 'GE-POLI2', siFuera: `${c.A + 2} es A + 2, un lado entero de la igualdad. Falta quitarle ${ART[d1]} ${c[d1]} ${NOMBRE[d1]}.` },
+    ];
+    return { pregunta: `${obj} tiene forma de poliedro convexo, con ${c[d1]} ${NOMBRE[d1]} y ${c[d2]} ${NOMBRE[d2]}. ${cuant(e)} tiene?`,
+      datos: [D_EULER, D_CVA],
+      opciones: ops(c[e], malos),
+      solucion: { texto: 'Se reemplaza en el teorema de Euler y se despeja:', ecuacion: junto(e === 'A' ? [`${c.C} + ${c.V} = `, dF('A'), ' + 2', FL, dF('A'), ` = ${c.C + c.V} − 2 = `, dF(`${c.A}`)]
+        : [e === 'V' ? `${c.C} + ` : '', colorDe[e](e), e === 'C' ? ` + ${c.V}` : '', ` = ${c.A} + 2`, FL, colorDe[e](e), ` = ${c.A + 2} − ${c[d1]} = `, colorDe[e](`${c[e]}`)]) } };
+  }
+  function casoLados2(r) {
+    const cs = r.de(MIXTOS), m = mixto(cs);
+    return { pregunta: `${r.de(OBJ_CONVEXO)} tiene forma de poliedro convexo. Sus caras son ${carasTxt(cs)}. ¿Cuántas aristas tiene?`,
+      datos: [D_LADOS, D_CVA],
+      opciones: ops(m.A, [
+        { id: 'doble', valor: m.L, error: 'GE-POLI3', siFuera: `Sumaste bien los lados de todas las caras: ${m.L}. Pero cada arista es lado de dos caras: falta dividir entre 2.` },
+        { id: 'caras', valor: m.C, error: 'GE-POLI1', siFuera: `${m.C} es el número de caras. Las aristas salen de sus lados: ${m.L} lados, y cada arista lleva dos.` },
+        { id: 'cuarto', valor: m.L / 4, error: 'GE-POLI3', siFuera: `Dividiste dos veces entre 2. Los ${m.L} lados se dividen entre 2 una sola vez.` },
+        { id: 'mas2', valor: m.A + 2, error: 'GE-POLI2', siFuera: `Hallaste bien la mitad de los lados, ${m.A}: esas ya son las aristas. El 2 es del teorema de Euler, que aquí no hace falta.` },
+        { id: 'vert', valor: m.V, error: 'GE-POLI1', siFuera: `${m.V} es el número de vértices. Las aristas son la mitad de los ${m.L} lados de las caras.` },
+      ].filter(d => Number.isInteger(d.valor))),
+      solucion: { texto: 'Se suman los lados de todas las caras y se divide entre 2:', ecuacion: junto([`${ladosTxt(cs)} = ${m.L}`, FL, dF('A'), ` = ${m.L} ÷ 2 = `, dF(`${m.A}`)]) } };
+  }
+  function casoVert2(r) {
+    const cs = r.de(MIXTOS), m = mixto(cs);
+    return { pregunta: `Las caras de un poliedro convexo son ${carasTxt(cs)}. ¿Cuántos vértices tiene?`,
+      datos: [D_EULER, D_LADOS, D_CVA],
+      opciones: ops(m.V, [
+        { id: 'aristas', valor: m.A, error: 'GE-POLI1', siFuera: `Hallaste bien las aristas: ${m.L} ÷ 2 = ${m.A}. Falta el segundo paso: con Euler, V = ${m.A} + 2 − ${m.C}.` },
+        { id: 'doble', valor: m.L + 2 - m.C, error: 'GE-POLI3', siFuera: `Usaste bien Euler, pero con ${m.L} como aristas. Esos son los lados de las caras: las aristas son la mitad, ${m.A}.` },
+        { id: 'sin2', valor: m.A - m.C, error: 'GE-POLI2', siFuera: `Hallaste bien las ${m.A} aristas y restaste las ${m.C} caras. Falta el 2: C + V = A + 2.` },
+        { id: 'suma', valor: m.A + m.C, error: 'GE-POLI2', siFuera: `Hallaste bien las ${m.A} aristas. Pero en Euler las caras van con los vértices: se restan de A + 2, no se suman.` },
+      ]),
+      solucion: { texto: `Primero las aristas y después Euler, con ${m.C} caras:`, ecuacion: junto([dF('A'), ` = (${ladosTxt(cs)}) ÷ 2 = ${m.A}`, FL, dI('V'), ` = ${m.A} + 2 − ${m.C} = `, dI(`${m.V}`)]) } };
+  }
+  function casoCorte2(r) {
+    const punta = r() < 0.35, tipo = punta ? 'piramide' : r.de(['prisma', 'piramide']), n = punta ? r.ent(4, 9) : r.ent(tipo === 'prisma' ? 5 : 4, 10);
+    const c = CUENTA[tipo](n), k = punta ? n : 3, e = r.de(['V', 'A', 'C']);
+    const nuevo = { C: c.C + 1, V: c.V - 1 + k, A: c.A + k };
+    const malos = { C: [
+      { id: 'igual', valor: c.C, error: 'GE-POLI5', siFuera: `${c.C} son las caras de antes. El tajo deja una cara nueva, donde estaba la esquina.` },
+      { id: 'menos', valor: c.C - 1, error: 'GE-POLI5', siFuera: 'Cortar una esquina no quita caras: las de antes siguen, recortadas, y aparece una nueva.' },
+      { id: 'k', valor: c.C + k, error: 'GE-POLI5', siFuera: `${k} son los vértices nuevos. Cara nueva hay una sola: la que deja el tajo.` },
+      { id: 'dos', valor: c.C + 2, error: 'GE-POLI5', siFuera: 'El tajo es uno solo y plano: deja una sola cara nueva.' },
+    ], V: [
+      { id: 'quita', valor: c.V - 1, error: 'GE-POLI5', siFuera: `Bien: el vértice de la esquina se va. Pero el tajo deja ${k} vértices nuevos, uno en cada arista que cruza.` },
+      { id: 'pone', valor: c.V + k, error: 'GE-POLI5', siFuera: `Bien los ${k} vértices nuevos. Pero el de la esquina se fue con el pedazo cortado: hay que restarlo.` },
+      { id: 'igual', valor: c.V, error: 'GE-POLI5', siFuera: `${c.V} son los vértices de antes. Se va 1 y aparecen ${k}.` },
+      { id: 'mas1', valor: c.V + 1, error: 'GE-POLI5', siFuera: `Lo que aumenta en 1 son las caras. En los vértices se va 1 y aparecen ${k}.` },
+    ], A: [
+      { id: 'igual', valor: c.A, error: 'GE-POLI5', siFuera: `${c.A} son las aristas de antes, y siguen todas. Pero la cara nueva trae ${k} más: sus lados.` },
+      { id: 'quita', valor: c.A - k, error: 'GE-POLI5', siFuera: `Las ${k} aristas que cruza el tajo no desaparecen: quedan más cortas. Y la cara nueva agrega ${k}.` },
+      { id: 'mas1', valor: c.A + 1, error: 'GE-POLI5', siFuera: `Lo que aumenta en 1 son las caras. La cara nueva tiene ${k} lados, y cada uno es una arista nueva.` },
+      { id: 'doble', valor: c.A + 2 * k, error: 'GE-POLI5', siFuera: `Bien las ${k} aristas de la cara nueva. Las ${k} aristas cortadas no cuentan otra vez: siguen siendo las mismas, más cortas.` },
+    ] }[e];
+    const cuenta = { C: `${c.C} + 1`, V: `${c.V} − 1 + ${k}`, A: `${c.A} + ${k}` }[e];
+    return { pregunta: `${tipo === 'prisma' ? 'A un prisma' : 'A una pirámide'} ${baseDe(n)} se le corta ${punta ? 'la punta' : 'una esquina de la base'} con un tajo plano, que cruza solo las ${k} aristas que llegan a ese vértice. ${cuant(e)} tiene ahora?`,
+      datos: [tipo === 'prisma' ? D_PRISMA : D_PIR, D_CVA],
+      opciones: ops(nuevo[e], malos),
+      solucion: { texto: `Antes: ${c.C} caras, ${c.V} vértices y ${c.A} aristas. El tajo deja una cara de ${k} lados: se va 1 vértice y aparecen ${k} vértices y ${k} aristas.`, ecuacion: junto([`${cuenta} = `, colorDe[e](`${nuevo[e]}`)]) } };
+  }
+  function casoPosible2(r) {
+    const c = convexoDe(r), t = (C, V, A) => `C = ${C}, V = ${V}, A = ${A}`;
+    const lado = (C, V, A) => `${C} + ${V} = ${C + V}, y ${A} + 2 = ${A + 2}`;
+    const malos = [[c.C, c.V, c.A + 2, 'Así C + V sería igual a A, sin el 2'], [c.C, c.V + 2, c.A, 'Así C + V le llevaría 4 a A'], [c.C + 1, c.V, c.A, 'Así C + V le llevaría 3 a A'], [c.C, c.V - 1, c.A, 'Así C + V le llevaría solo 1 a A']];
+    return { pregunta: 'Solo uno de estos conteos puede ser el de un poliedro convexo. ¿Cuál?',
+      datos: [D_EULER, D_CVA],
+      opciones: ops({ texto: t(c.C, c.V, c.A) }, r.de([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]]).map(i => ({ id: `m${i}`, texto: t(malos[i][0], malos[i][1], malos[i][2]), error: 'GE-POLI2', siFuera: `${malos[i][3]}: ${lado(malos[i][0], malos[i][1], malos[i][2])}. Los dos lados tienen que dar lo mismo.` }))),
+      solucion: { texto: 'En cada conteo se comparan C + V y A + 2. Solo en uno coinciden:', ecuacion: junto(`${c.C} + ${c.V} = ${c.A} + 2`) } };
+  }
+  function resuelveEuler(s) {
+    const r = azar(s + 900);
+    if (s % 2 === 0) {
+      const cs = MIXTOS[(s / 2 + r.ent(0, 2)) % MIXTOS.length], m = mixto(cs), obj = r.de(['Un farol de vidrio', 'Una maqueta de cartón', 'Un pisapapeles tallado']);
+      return {
+        enunciado: `${obj} es un poliedro convexo. Sus caras son ${carasTxt(cs)}. ¿Cuántos vértices tiene?`,
+        datos: [D_EULER, D_LADOS, D_CVA],
+        dibujo: null,
+        pasos: [
+          { tipo: 'pide', texto: 'Piden los vértices. No hay dibujo para contarlos: hay que llegar a ellos desde las caras.' },
+          { tipo: 'datos', texto: `Las caras son ${carasTxt(cs)}: en total, ${m.C} caras.` },
+          { tipo: 'regla', texto: 'Dos herramientas: los lados de todas las caras suman el doble de las aristas, y el teorema de Euler une las tres cuentas.', ecuacion: junto([dO('C'), ' + ', dI('V'), ' = ', dF('A'), ' + 2']) },
+          { tipo: 'cuentas', texto: 'Primero las aristas; con ellas, los vértices:', ecuacion: junto([`${ladosTxt(cs)} = ${m.L}`, FL, dF('A'), ` = ${m.L} ÷ 2 = ${m.A}`, FL, dI('V'), ` = ${m.A} + 2 − ${m.C} = `, dI(`${m.V}`)]) },
+          { tipo: 'sentido', texto: `Se comprueba: ${m.C} + ${m.V} = ${m.C + m.V}, y ${m.A} + 2 = ${m.A + 2}. Los dos lados coinciden.` },
+        ],
+        respuesta: [dI(`${m.V} vértices`)],
+      };
+    }
+    const tipo = r.de(['prisma', 'piramide', 'bipiramide']), n = r.ent(6, 13), c = CUENTA[tipo](n), e = s % 4 === 1 ? 'A' : 'C', d1 = e === 'A' ? 'C' : 'V', d2 = e === 'A' ? 'V' : 'A';
+    return {
+      enunciado: `De un poliedro convexo se sabe que tiene ${c[d1]} ${NOMBRE[d1]} y ${c[d2]} ${NOMBRE[d2]}. ${cuant(e)} tiene?`,
+      datos: [D_EULER, D_CVA],
+      dibujo: null,
+      pasos: [
+        { tipo: 'pide', texto: `Piden ${ART[e]} ${NOMBRE[e]}.` },
+        { tipo: 'datos', texto: `Es convexo, con ${c[d1]} ${NOMBRE[d1]} y ${c[d2]} ${NOMBRE[d2]}.` },
+        { tipo: 'regla', texto: 'Por ser convexo, vale el teorema de Euler:', ecuacion: junto([dO('C'), ' + ', dI('V'), ' = ', dF('A'), ' + 2']) },
+        { tipo: 'cuentas', texto: 'Se reemplaza y se despeja:', ecuacion: junto(e === 'A' ? [`${c.C} + ${c.V} = `, dF('A'), ' + 2', FL, dF('A'), ` = ${c.C + c.V} − 2 = `, dF(`${c.A}`)]
+          : [dO('C'), ` + ${c.V} = ${c.A} + 2`, FL, dO('C'), ` = ${c.A + 2} − ${c.V} = `, dO(`${c.C}`)]) },
+        { tipo: 'sentido', texto: `Se comprueba: ${c.C} + ${c.V} = ${c.C + c.V}, y ${c.A} + 2 = ${c.A + 2}.` },
+      ],
+      respuesta: [colorDe[e](`${c[e]} ${NOMBRE[e]}`)],
+    };
+  }
+
+  // En el mundo (idea 2). FIFA, «The adidas Telstar begins ball chain»; Smithsonian (National Museum of American
+  // History), «Soccer Ball»: 32 parches cosidos a mano, 12 pentágonos negros y 20 hexágonos blancos (comprobado con el
+  // buscador el 10 dic 2026). El balón inflado es curvo: se habla de los parches planos, antes de inflarlo.
+  const MUNDO_EULER = {
+    hecho: 'El balón clásico se cose con 32 parches',
+    parrafos: [
+      'El balón blanco y negro que casi todos dibujan es el Telstar, que se usó en el Mundial de México 1970. Estaba hecho de 32 parches de cuero cosidos a mano: 12 pentágonos negros y 20 hexágonos blancos.',
+      'Antes de inflarlo, cada parche es plano, como la cara de un poliedro. Cada costura une un lado de un parche con un lado de otro, igual que una arista junta dos caras. Por eso se puede saber cuántas costuras lleva el balón sin contarlas una por una.',
+    ],
+    pregunta: {
+      texto: 'Si cada costura une un lado de un parche con un lado de otro, ¿cuántas costuras tiene ese balón?',
+      opciones: [
+        { id: 'c', texto: '90', correcta: true },
+        { id: 'doble', texto: '180', error: 'GE-POLI3', siFuera: 'Sumaste bien los lados de todos los parches: 60 + 120 = 180. Pero cada costura junta dos lados: falta dividir entre 2.' },
+        { id: 'caras', texto: '32', error: 'GE-POLI1', siFuera: '32 son los parches. Las costuras son los bordes donde se juntan dos parches, y hay muchas más.' },
+        { id: 'pent', texto: '60', error: 'GE-POLI1', siFuera: 'Contaste bien los lados de los 12 pentágonos, 60. Faltan los 120 lados de los hexágonos, y después dividir entre 2.' },
+      ],
+      porque: 'Los parches tienen 12 · 5 + 20 · 6 = 180 lados. Cada costura junta dos lados: son 180 ÷ 2 = 90.',
+    },
+    fuente: 'FIFA, «The adidas Telstar begins ball chain»; Smithsonian, National Museum of American History, «Soccer Ball».',
+  };
+
+  const eulerIdea = {
+    id: 'euler',
+    titulo: 'El teorema de Euler',
+    pregunta: '¿Qué relación hay entre las caras, los vértices y las aristas?',
+    temas: ['Teorema de Euler'],
+    pieza: GF,
+    aprendizaje: 'En un poliedro convexo, caras más vértices da aristas más 2; y los lados de todas las caras suman el doble de las aristas.',
+    actividad: 'Cambiar un jabón por otros sólidos y comparar sus tres cuentas.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Un jabón de lavar', texto: 'Un jabón de lavar nuevo tiene forma de cubo: 6 caras, 8 vértices y 12 aristas. Son tres cuentas distintas, y hasta ahora cada una se hizo por su lado.',
+          pieza: GF, dibujo: fig(solidoFig(CUBO, 'Un jabón de lavar con forma de cubo, visto desde una esquina.', { opaco: true })) },
+        { titulo: 'Convexo', texto: 'Un poliedro es convexo si no tiene huecos ni partes hundidas: se puede apoyar sobre cualquiera de sus caras y la cara entera toca la mesa. Un cubo es un poliedro convexo. Un marco de fotos, con su hueco en el medio, no.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a cambiar el jabón por prismas, pirámides y bipirámides, que son dos pirámides pegadas por la base. Todos son convexos. Compara la suma de caras y vértices con el número de aristas.' },
+      ],
+    },
+    ejemplos: EJ2,
+    juega: {
+      pieza: GF,
+      consigna: 'Un jabón de lavar con forma de cubo. Cámbialo por otros sólidos y compara caras más vértices con aristas.',
+      mision: { texto: 'Encuentra un sólido en el que caras más vértices sumen 20.', logrado: v => { const c = CUENTA[v.tipo](v.n); return c.C + c.V === 20; },
+        bien: 'Listo: caras más vértices dan 20. Mira cuántas aristas tiene.' },
+      voz: 'Compara la suma con las aristas en cada sólido.',
+      leyenda: [
+        { s: dO('C'), t: 'el número de caras' },
+        { s: dI('V'), t: 'el número de vértices, los puntos' },
+        { s: dF('A'), t: 'el número de aristas' },
+      ],
+      controles: [
+        { id: 'tipo', etiqueta: 'familia', opciones: Object.entries(FAM).map(([valor, texto]) => ({ valor, texto })) },
+        { id: 'n', etiqueta: 'lados de la base', min: 3, max: 9, paso: 1, inicio: 4, unidad: '', decimales: 0 },
+        camara,
+      ],
+      dibujo: v => ({ datos: famFig(v), estado: {} }),
+      arrastres: [giraArrastre(famP, famFig)],
+      lectura: v => { const c = CUENTA[v.tipo](v.n); return [junto([dO('C'), ' + ', dI('V'), ` = ${c.C} + ${c.V} = ${c.C + c.V}`]), SEP, junto([dF('A'), ` = ${c.A}`])]; },
+      minimo: 4,
+    },
+    predice: {
+      pregunta: PRED2,
+      datos: ['El cubo entero tiene 6 caras, 8 vértices y 12 aristas.', 'El tajo cruza las 3 aristas que llegan a esa esquina y ninguna otra.'],
+      voz: 'Piensa qué se va con el pedazo y qué aparece.',
+      opciones: [
+        { id: 'c', texto: '7 caras, 10 vértices y 15 aristas', correcta: true },
+        { id: 'quita', texto: '7 caras, 7 vértices y 12 aristas', error: 'GE-POLI5', siFuera: 'Bien: aparece una cara y se va un vértice. Pero el tajo deja 3 vértices nuevos, uno en cada arista que cruza, y los 3 lados de la cara nueva son aristas.' },
+        { id: 'pone', texto: '7 caras, 11 vértices y 15 aristas', error: 'GE-POLI5', siFuera: 'Bien la cara nueva, sus 3 vértices y sus 3 aristas. Pero el vértice de la esquina se fue con el pedazo cortado: quedan 8 − 1 + 3.' },
+        { id: 'menos', texto: '6 caras, 7 vértices y 9 aristas', error: 'GE-POLI5', siFuera: 'Es cierto que se pierde un vértice. Pero cortar también crea: una cara triangular, con sus 3 vértices y sus 3 lados. Y las 3 aristas cortadas siguen ahí, más cortas.' },
+      ],
+      dibujo: fig(predFig2),
+      revelar: fig(truncFig('El jabón con la esquina cortada: donde estaba el vértice hay una cara triangular, en naranja, con 3 vértices y 3 aristas nuevas.')),
+      coincide: 'Coincide: una cara nueva, 3 vértices en lugar de 1 y 3 aristas más.',
+      noCoincide: 'Revisemos: el tajo deja una cara triangular. Sus 3 esquinas son vértices nuevos y sus 3 lados, aristas nuevas; se fue 1 vértice.',
+    },
+    mira: {
+      pieza: GF,
+      datos: truncFig('El jabón con la esquina cortada: la cara triangular nueva en naranja, sus 3 vértices en turquesa y sus 3 aristas en violeta.', true),
+      voz: 'Lo que se va y lo que aparece.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Antes del corte, el cubo cumplía una igualdad: caras más vértices daba 2 más que las aristas.', ecuacion: junto(['6 + 8 = 14', SEP, '12 + 2 = 14']) },
+        { estado: { corte: 1 }, texto: 'El tajo deja una cara nueva, un triángulo, donde estaba la esquina.', ecuacion: junto([dO('C'), ' = 6 + 1 = 7']) },
+        { estado: { corte: 2 }, texto: 'Se va 1 vértice con el pedazo y aparecen 3, uno en cada arista que cruzó el tajo.', ecuacion: junto([dI('V'), ' = 8 − 1 + 3 = 10']) },
+        { estado: { corte: 3 }, texto: 'Las 12 aristas siguen ahí, tres de ellas más cortas. Los 3 lados del triángulo son aristas nuevas.', ecuacion: junto([dF('A'), ' = 12 + 3 = 15']) },
+        { estado: { corte: 4 }, texto: 'La igualdad se mantiene. En todo poliedro convexo pasa lo mismo: es el teorema de Euler.', ecuacion: junto(['7 + 10 = 17', SEP, '15 + 2 = 17']) },
+        { estado: { corte: 5 }, texto: 'Otra manera de hallar las aristas: sumar los lados de todas las caras, 3 pentágonos, 3 cuadrados y 1 triángulo. Cada arista sale dos veces, una por cada cara que la toca.', ecuacion: junto(['3 · 5 + 3 · 4 + 3 = 30', FL, '30 ÷ 2 = 15']) },
+      ],
+    },
+    regla: {
+      texto: 'En todo poliedro convexo, el número de caras más el de vértices es igual al de aristas más 2: es el teorema de Euler. Además, cada arista es lado de dos caras: si se suman los lados de todas las caras, cada arista queda contada dos veces.',
+      ecuacion: [junto([dO('C'), ' + ', dI('V'), ' = ', dF('A'), ' + 2']), SEP, junto(['lados de todas las caras = 2', dF('A')])],
+      condicion: 'el poliedro es convexo: sin huecos ni partes hundidas. En un sólido con un agujero de lado a lado, como un marco de fotos, la primera igualdad no se cumple.',
+      voz: 'Caras más vértices: siempre 2 más que las aristas.',
+    },
+    mundo: MUNDO_EULER,
+    resuelve: { pieza: GF, generar: resuelveEuler },
+    ahoraTu: {
+      pieza: GF,
+      voz: 'Primero decide cuál de las dos igualdades te sirve.',
+      generar(s) { return conCuatro([casoFalta2, casoLados2, casoVert2, casoCorte2, casoPosible2][s % 5], azar(s + 7), firmasDe(EJ2, [PRED2])); },
+    },
+  };

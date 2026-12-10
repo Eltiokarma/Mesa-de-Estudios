@@ -1,0 +1,52 @@
+
+  const G_1 = [
+    { termino: 'texto discontinuo', def: 'Texto que da su información en tablas, gráficos, listas o mapas, y no en párrafos seguidos.',
+      simple: 'Un texto que no se lee de corrido: se busca en él.',
+      ejemplos: ['El horario de clases es un texto discontinuo.', 'Una boleta de pago se lee por casillas, no por párrafos.', 'Un cuento es lo contrario: un texto continuo, que se lee de corrido.'],
+      formas: ['texto discontinuo', 'textos discontinuos'], ver: ['tabla'] },
+    { termino: 'tabla', def: 'Cuadro de filas y columnas: cada dato está en el cruce de una fila con una columna.',
+      simple: 'Un cuadro con casillas para buscar datos.',
+      ejemplos: ['La lista de precios de una pollería es una tabla.', 'En la tabla de posiciones de un campeonato, cada fila es un equipo.', 'Una tabla sin encabezados no se puede leer.'],
+      formas: ['tabla', 'tablas'], ver: ['encabezado', 'nota al pie'] },
+    { termino: 'encabezado', def: 'Primera casilla de una columna o de una fila: dice qué datos hay en ella y en qué unidad.',
+      simple: 'El nombre que lleva cada columna arriba.',
+      ejemplos: ['El encabezado «Costo» avisa que debajo hay precios.', 'En «Peso (kg)», el encabezado da también la unidad: kilos.', 'Dos columnas de números se distinguen por su encabezado.'],
+      formas: ['encabezado', 'encabezados'], ver: ['tabla'] },
+    { termino: 'nota al pie', def: 'Aclaración escrita debajo de una tabla o de un gráfico; un asterisco (*) señala a qué dato se refiere.',
+      simple: 'La letra chica de abajo, que cambia o limita un dato.',
+      ejemplos: ['«* Solo con carné» es una nota al pie.', 'Un precio con asterisco manda a leer la nota al pie.', 'Una nota al pie también puede decir de dónde salen los datos.'],
+      formas: ['nota al pie', 'notas al pie'], ver: ['tabla'] },
+  ];
+  const G_VIEJO = [
+    { termino: 'gráfico', def: 'Dibujo que muestra datos con barras, líneas o sectores para compararlos de un vistazo.', formas: ['gráfico', 'gráficos'], ver: ['gráfico de barras', 'eje'] },
+    { termino: 'gráfico de barras', def: 'Dibujo en que cada dato es una barra; su largo es fiel al valor si el eje empieza en cero.', formas: ['gráfico de barras'], ver: ['eje', 'escala'] },
+    { termino: 'infografía', def: 'Pieza que junta título, texto breve, cifras y dibujos para explicar un tema.', formas: ['infografía', 'infografías'], ver: ['texto mixto'] },
+    { termino: 'texto mixto', def: 'Texto que combina párrafos con una tabla o un gráfico; las dos partes se completan.', formas: ['texto mixto', 'textos mixtos'], ver: ['infografía', 'texto discontinuo'] },
+    { termino: 'eje', def: 'Línea con números que da la escala de un gráfico; primero se mira dónde empieza.', formas: ['eje', 'ejes'], ver: ['escala'] },
+    { termino: 'escala', def: 'Cómo se reparten los valores a lo largo del eje: qué número corresponde a cada marca.', ver: ['eje'] },
+  ];
+  const guarda = (val, g, fn) => [val, ...g].some(fn);
+  const mesaTabla = Object.assign({ id: 'tabla', titulo: 'La tabla de talleres', pieza: 'rv-soporte' }, sinMision(JUEGO_1), {
+    invitaciones: [
+      { texto: 'Busca a qué hora empieza el taller que no cuesta nada.', logrado: val => val.f === 3 && val.c === 'hora', bien: 'Ajedrez es el gratuito, y su fila dice 15:00.' },
+      { texto: 'Busca el costo del último taller del día.', logrado: val => val.f === 4 && val.c === 'costo', bien: 'El de las 17:00 es Dibujo: S/ 12.' },
+      { texto: 'Guarda la hora y el costo de un mismo taller.', logrado: (val, g) => g.some(x => x.f === val.f && x.c !== val.c),
+        bien: 'Una misma fila, dos columnas: dos datos distintos del mismo taller.' },
+    ] });
+  return {
+    unidad: 'razonamiento-verbal.textos-discontinuos',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js', '/nucleo/kit/piezas/rv-texto.js'],
+    letras: {},
+    historia: {
+      texto: 'En el año 2000, la prueba internacional PISA separó los textos en dos formatos: continuos, que van en párrafos, y discontinuos, como las tablas, los gráficos y los horarios. Desde entonces, leer una tabla también cuenta como leer.',
+      pregunta: '¿Leer una tabla es leer?',
+      fuente: { titulo: 'Minedu, Guía informativa PISA 2022: Lectura', url: 'https://infopisa.sistemasumc.com/lectura.html' },
+    },
+    glosario: [...G_1, ...G_VIEJO],
+    laboratorio: [mesaTabla, mesaEje],
+    laboratorioIdeas: { tabla: ['tabla'], 'eje-libre': ['escala'] },
+    ideas: [tablaIdea, escala, mixtos],
+  };
+});

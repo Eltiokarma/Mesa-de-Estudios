@@ -1,0 +1,267 @@
+/*
+ * Teoría de «Textos discontinuos e infografías» (razonamiento-verbal.textos-discontinuos). Molde: docs/teoria.md y
+ * docs/molde-unidad.md. Se rehace por el contrato «se entiende sin profesor» (etapa 17, docs/plan-calidad.md §7), con
+ * docs/etapa17/propuesta-razonamiento-verbal.md como guion (Gerson delegó el criterio y revisa después):
+ *   1. tabla            «Fila, columna y nota»              rehecha (conserva su id)
+ *   2. escala           «La clave del gráfico»              rehecha (conserva su id)
+ *   3. texto-y-grafico  «Texto y gráfico se completan»      rehecha (conserva su id)
+ *   4. conclusion       «Lo que los datos permiten decir»   nueva
+ * Pide «Inferencias» (usa «se infiere» sin volver a explicarlo). No usa como términos «compatible», «incompatible» ni
+ * «extrapolar»: dice «se sostiene», «va más lejos» y «choca».
+ * Objeto de la primera pantalla en verbal: el documento en su soporte, con quién lo publica y para quién (rv-soporte).
+ * Documentos propios (regla 5): ninguno copia un examen ni un manual, y sus datos son de casos ficticios (lo dice la
+ * nota de cada gráfico o el contexto). Los datos reales están solo en «En el mundo», con su fuente. San Marcos pregunta
+ * «¿qué se infiere de la infografía?», «¿qué es incompatible con el cuadro?» y «¿qué función cumple el gráfico?»; los
+ * niveles 3 siguen esa forma.
+ *
+ * Ficha de tarea (diseno-y-animacion):
+ *   Promesa: leer un dato de una tabla con su fila, su columna y su nota; leer la clave de un gráfico antes de comparar
+ *   barras; decir qué parte de un texto mixto trae cada dato, y separar lo que los datos sostienen de lo que va más lejos.
+ *   Persona y condiciones: postulante de 5.º o preuniversitario, celular de gama baja, sin audio, sin profesor.
+ *   Resultado observable: elige fila y columna y ve el cruce; mueve el inicio del eje y ve cambiar los largos sin que
+ *   cambien los números; elige una afirmación y ve qué parte la sostiene; elige una conclusión y ve si va más lejos.
+ *   Orden de atención: 1.º el documento en su soporte · 2.º la fila, la barra o la parte marcada · 3.º la lectura.
+ *   Estados: lo que sostiene (turquesa) · lo que engaña, choca o va más lejos (naranja) · la respuesta (violeta).
+ *
+ * Colores (regla 4; paleta de lectura con papel fijo en todo verbal): la evidencia, i (turquesa); lo que engaña, choca
+ * o va más lejos, o (naranja); el dato pedido o la conclusión que se sostiene, f (violeta). Las marcas van como fondo
+ * de la fila, la barra o la oración entera (estado.fondo de rv-soporte). Sin verde ni carmín (la versión anterior los
+ * usaba). Lo comprueba textos-discontinuos.test.js.
+ * Códigos (contenido/razonamiento-verbal/codigos.json): RV45, RV46, RV47, RV48, RV68, RVR1, RVR3, RV7, RV8, RV9, RV11
+ * y RV34. Ninguno nuevo: la hipótesis RVG1 de la versión anterior (el largo de la barra con el eje cortado) no estaba
+ * en el catálogo y pasa a RV68 (explicar el gráfico por su aspecto).
+ * Regla 1 en verbal: cada pregunta trae su respuesta y sus trampas, y cada trampa es de una familia de error (FAM) con
+ * su código. El código comprueba lo que se puede comprobar sin leer: que una trampa que generaliza trae una palabra
+ * absoluta que el documento no tiene, que dos trampas de una pregunta no comparten familia, que cada celda y cada
+ * rótulo caben en su papel, y los topes. Las cuentas de la idea 2 (porcentajes y largos) las hace este archivo con los
+ * números del documento. La clave de cada pregunta se revisó aparte, en la prueba de la unidad, con un juez escrito
+ * leyendo los documentos (no usa estas funciones).
+ */
+(function (root, fabrica) {
+  const nodo = typeof module === 'object' && module.exports;
+  // La medida del kit (Kit.trazo.ancho) comprueba aquí que cada celda y cada rótulo caben; en la app ya está cargada.
+  if (nodo) require('../../../nucleo/kit/trazo.js');
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  if (nodo) module.exports = def;
+  else root.Teoria.unidad(def);
+})(typeof self !== 'undefined' ? self : this, function (Kit) {
+  'use strict';
+  // ---------- Ayudantes de color y de examen (los de Inferencias) ----------
+  const pinto = v => t => (String(t).length > 14 ? { v, t, largo: true } : { v, t });
+  const cubre = pinto('c-i'), prop = pinto('c-o'), justo = pinto('c-f');
+  // La letra de una alternativa, en negrita: la descartada en naranja y la correcta en violeta. El U+2060 (invisible)
+  // evita que la letra sola salga en cursiva, como una variable (nucleo/ecuacion.js, LETRA).
+  const mala = L => ({ v: 'c-o', t: `${L}⁠` }), buena = L => ({ v: 'c-f', t: `${L}⁠` });
+  const sinMision = j => Object.fromEntries(Object.entries(j).filter(([k]) => k !== 'mision'));
+  const LETRAS = 'ABCDE';
+  const falla = m => { throw new Error(`textos-discontinuos: ${m}`); };
+  const may = s => s.replace(/^./, c => c.toUpperCase());
+  const min1 = s => s.replace(/^./, c => c.toLowerCase());
+  const palabras = s => Kit.palabras(s);
+  const ancho = (t, tam, peso) => Kit.trazo.ancho(String(t), tam, peso);
+  const fig = (datos, estado) => ({ pieza: 'rv-soporte', datos, estado: estado || {} });
+  const marcar = (ids, c, extra) => Object.assign({ marcas: Object.fromEntries(ids.map(i => [i, c])), fondo: true }, extra || {});
+  const f = (n, d = 0) => Kit.formatear(n, d);
+
+  // ---------- Los documentos: un papel en su soporte, con oraciones, una tabla o un gráfico de barras ----------
+  // D(nombre, [soporte, lugar, de, para], { o: [oraciones], tabla: { t, cols, filas, nota }, barras: { t, u, items, max,
+  // min, nota } }). Con `min` (aunque sea 0) el gráfico dibuja su eje; sin `min`, las barras salen de cero y sin eje.
+  // Ancho útil del papel de cada soporte (rv-soporte, PAPEL menos sus márgenes): una celda o un rótulo que no cabe ahí
+  // ni en la hoja del simulacro es un error de este archivo, no de la pantalla.
+  const UTIL = { mural: 268, puerta: 236, cartel: 272, folleto: 266, cuaderno: 276, mensaje: 234, simulacro: 280 };
+  function D(nombre, meta, c) {
+    const [soporte, lugar, de, para] = meta;
+    const doc = { nombre, soporte, lugar, de, para, o: c.o || [], tabla: c.tabla || null, barras: c.barras || null };
+    if (!UTIL[soporte]) falla(`«${nombre}»: soporte ${soporte}`);
+    const tw = Math.min(UTIL[soporte], UTIL.simulacro);
+    if (doc.tabla) {
+      const cw = tw / doc.tabla.cols.length;
+      doc.tabla.cols.forEach(t => { if (ancho(t, 14, 700) > cw - 8) falla(`«${nombre}»: el encabezado «${t}» no cabe (${Math.round(ancho(t, 14, 700))} de ${Math.round(cw - 8)})`); });
+      for (const fila of doc.tabla.filas) {
+        if (fila.length !== doc.tabla.cols.length) falla(`«${nombre}»: una fila con ${fila.length} celdas`);
+        fila.forEach(t => { if (ancho(t, 15) > cw - 8) falla(`«${nombre}»: la celda «${t}» no cabe (${Math.round(ancho(t, 15))} de ${Math.round(cw - 8)})`); });
+      }
+    }
+    if (doc.barras) {
+      const b = doc.barras;
+      if (!(b.max > 0)) falla(`«${nombre}»: el gráfico sin max`);
+      for (const [t, v] of b.items) {
+        if (ancho(t, 14) > 66) falla(`«${nombre}»: el rótulo «${t}» no cabe junto a su barra (${Math.round(ancho(t, 14))} de 66)`);
+        if (ancho(`${v}${b.u || ''}`, 15, 700) > 44) falla(`«${nombre}»: el valor «${v}${b.u || ''}» no cabe al final de su barra`);
+        if (v > b.max || v < (b.min || 0)) falla(`«${nombre}»: ${v} fuera del eje`);
+      }
+    }
+    return doc;
+  }
+  // Todo lo que el documento escribe (para saber qué palabras trae).
+  const todoDoc = d => [d.nombre, ...d.o, ...(d.tabla ? [d.tabla.t || '', ...d.tabla.cols, ...d.tabla.filas.flat(), d.tabla.nota || ''] : []),
+    ...(d.barras ? [d.barras.t || '', ...d.barras.items.map(i => `${i[0]} ${i[1]}${d.barras.u || ''}`), d.barras.nota || ''] : [])].join(' ');
+  // La hoja de rv-soporte. Ids: oraciones `${pre}1…`, filas `${pre}f1…`, barras `${pre}b1…`.
+  function hojaDe(doc, pre, extra) {
+    const h = Object.assign({ id: `${pre}k`, oraciones: doc.o.map((t, k) => ({ id: `${pre}${k + 1}`, t })) }, extra || {});
+    if (doc.tabla) h.tabla = Object.assign({ cols: doc.tabla.cols, filas: doc.tabla.filas.map((celdas, k) => ({ id: `${pre}f${k + 1}`, celdas })) },
+      doc.tabla.t ? { titulo: doc.tabla.t } : {}, doc.tabla.nota ? { nota: doc.tabla.nota } : {});
+    if (doc.barras) h.barras = Object.assign({ max: doc.barras.max, unidad: doc.barras.u || '', items: doc.barras.items.map(([t, v], k) => ({ id: `${pre}b${k + 1}`, t, v })) },
+      doc.barras.t ? { titulo: doc.barras.t } : {}, doc.barras.nota ? { nota: doc.barras.nota } : {}, Number.isFinite(doc.barras.min) ? { eje: { min: doc.barras.min } } : {});
+    return h;
+  }
+  // El documento en su soporte. Un chat no lleva título ni «Para»: el nombre del chat ya dice con quién se habla.
+  function figDoc(doc, pre = 's', frase) {
+    const chat = doc.soporte === 'mensaje';
+    const h = hojaDe(doc, pre, Object.assign({}, chat ? {} : { titulo: doc.nombre }, doc.de ? { de: doc.de } : {}, doc.para && !chat ? { para: doc.para } : {}));
+    return Object.assign({ soporte: doc.soporte, lugar: doc.lugar, hojas: [h] }, frase ? { frase } : {});
+  }
+  // La hoja del simulacro: el documento (su lugar y su firma arriba) y las alternativas al pie.
+  function simDoc(numero, doc, alts, pregunta) {
+    const h = hojaDe(doc, 'h', Object.assign({ titulo: `${doc.lugar} · ${doc.nombre}` }, doc.de ? { de: doc.de } : {}, doc.para ? { para: doc.para } : {}));
+    return { soporte: 'simulacro', numero, hojas: [h], pregunta: alts ? pregunta : null, alternativas: (alts || []).map((t, k) => ({ id: LETRAS[k], t })) };
+  }
+
+  // ---------- Las trampas: trece familias de error, cada una con su código ----------
+  // abre: lo que pensó bien quien la elige (el `siFuera` empieza por ahí; vale para toda pregunta de la familia).
+  // trampa: por qué tienta (la «La trampa» de un ejemplo de nivel 2, después de la letra).
+  const FAM = {
+    vec: { cod: 'RV45', abre: 'Bien que fuiste a buscar el dato al documento', trampa: 'trae un dato que sí está en el documento; pero es el de la fila o la barra de al lado.' },
+    col: { cod: 'RV45', abre: 'Bien que hallaste la fila del dato', trampa: 'sale de la fila que se pide; pero lee la columna de al lado.' },
+    nota: { cod: 'RVR1', abre: 'Es cierto que ese dato está escrito', trampa: 'copia el dato tal como está escrito; pero deja fuera la nota o la condición que lo cambia.' },
+    abs: { cod: 'RV11', abre: 'Bien que buscaste apoyo en el documento', trampa: 'se apoya en algo del documento; pero lo estira a todos, a siempre o a ninguno.' },
+    nada: { cod: 'RV34', abre: 'Bien que no quisiste inventar un dato', trampa: 'parece prudente; pero el documento sí trae lo que se pide.' },
+    base: { cod: 'RV46', abre: 'Es cierto que ese número está en el documento', trampa: 'usa un número que sí está; pero confunde una cantidad con una parte de su grupo.' },
+    asp: { cod: 'RV68', abre: 'Es cierto que así se ve el gráfico', trampa: 'describe lo que se ve a simple vista; pero el largo de una barra no siempre es su dato.' },
+    tit: { cod: 'RV48', abre: 'Es cierto que eso está en el documento', trampa: 'es verdad en el documento; pero lo dice otra parte, no la que se pregunta.' },
+    cau: { cod: 'RV47', abre: 'Es cierto que las dos cosas aparecen juntas', trampa: 'junta dos hechos que sí están; pero pone entre ellos una causa que nadie midió.' },
+    ext: { cod: 'RV7', abre: 'Es cierto que podría ser', trampa: 'suena lógica; pero el documento no la muestra.' },
+    con: { cod: 'RV9', abre: 'Es cierto que habla de lo mismo que el documento', trampa: 'nombra lo mismo que el documento; pero choca con uno de sus datos.' },
+    mun: { cod: 'RV8', abre: 'Es cierto que eso suele pasar', trampa: 'suena a algo que uno sabe de la vida; pero el documento no lo dice.' },
+    inv: { cod: 'RVR3', abre: 'Bien que comparaste los datos que se piden', trampa: 'compara los datos correctos; pero los lee al revés.' },
+  };
+  // Palabras que fijan el alcance: una trampa que generaliza trae una que el documento no tiene.
+  const ABS = ['todo', 'toda', 'todos', 'todas', 'siempre', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'nadie', 'cualquier', 'cualquiera', 'único', 'única', 'únicamente'];
+  const palabrasDe = s => new Set(String(s).toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean));
+  const absNuevas = (frase, doc) => { const p = palabrasDe(frase), t = palabrasDe(todoDoc(doc)); return ABS.filter(w => p.has(w) && !t.has(w)); };
+
+  // Q(doc, preg, bien, porque, malas): una pregunta. preg: la pregunta propia (null: la de su idea). malas = [[familia,
+  // texto, por]]: `por` dice, contra el documento, por qué esa lectura falla (empieza en minúscula y termina en punto).
+  function Q(doc, preg, bien, porque, malas) {
+    const dd = `«${doc.nombre}»`;
+    const todas = [bien, ...malas.map(m => m[1])];
+    todas.forEach(t => { if (palabras(t) > 14) falla(`${dd}: «${t}» pasa de 14 palabras`); });
+    if (new Set(todas).size !== todas.length) falla(`${dd}: dos lecturas iguales`);
+    if (preg && (palabras(preg) > 36 || !/\?$/.test(preg))) falla(`${dd}: la pregunta «${preg}»`);
+    const fams = malas.map(m => m[0]);
+    if (new Set(fams).size !== fams.length) falla(`${dd}: dos trampas de la misma familia`);
+    const inicio = /^([a-z«áéíóúñ\d−]|S\/ |Biomédicas |Norte |Sur |Juliaca |Puno |Ayaviri |Lampa |Juli |Taquile |Capachica |Azángaro |Chucuito |Ácora |Sillustani |Sociales |Letras |Ciencias |Matemática )/;
+    for (const [fam, t, por] of malas) {
+      if (!FAM[fam]) falla(`${dd}: familia ${fam}`);
+      if (!inicio.test(por) || !/\.$/.test(por)) falla(`${dd}: el porqué de «${t}» empieza en minúscula y termina en punto`);
+      if (palabras(`${FAM[fam].abre}, pero ${por}`) > 40) falla(`${dd}: el porqué de «${t}» pasa de 40 palabras con su comienzo`);
+      if (fam === 'abs' && !absNuevas(t, doc).length) falla(`${dd}: «${t}» (abs) sin una palabra absoluta que el documento no tenga`);
+    }
+    if (!inicio.test(porque) || !/\.$/.test(porque)) falla(`${dd}: el porqué de la buena`);
+    if (palabras(porque) > 38) falla(`${dd}: el porqué de la buena pasa de 38 palabras`);
+    return { tx: doc, preg, bien, porque, malas: malas.map(([fam, t, por]) => ({ f: fam, t, por, cod: FAM[fam].cod })) };
+  }
+  const siFueraDe = m => `${FAM[m.f].abre}, pero ${m.por}`;
+  // Las opciones de Predice y de «Ahora tú»: la buena y las n primeras trampas.
+  const opcionesDe = (q, n) => [{ id: 'c', texto: q.bien, correcta: true },
+    ...q.malas.slice(0, n).map(m => ({ id: `e-${m.f}`, texto: m.t, error: m.cod, siFuera: siFueraDe(m) }))];
+  // Las alternativas A–E (o A–C) de una hoja, con la buena en la letra L y las trampas en su orden.
+  function alternativas(q, n, L) {
+    const k = LETRAS.indexOf(L), ms = q.malas.slice(0, n - 1);
+    if (ms.length !== n - 1) falla(`«${q.tx.nombre}»: faltan trampas para ${n} alternativas`);
+    if (k < 0 || k >= n) falla(`«${q.tx.nombre}»: letra ${L}`);
+    const out = ms.map(m => ({ t: m.t, m }));
+    out.splice(k, 0, { t: q.bien, bien: true });
+    return out.map((a, j) => Object.assign(a, { L: LETRAS[j] }));
+  }
+  // Los descartes de las incorrectas, por su letra, en una o dos líneas.
+  function descartes(alts) {
+    const ms = alts.filter(a => !a.bien).map(a => [mala(a.L), `: ${a.m.por}`]);
+    const junta = xs => xs.flatMap((x, i) => (i ? [' ', ...x] : x));
+    return ms.length > 2 ? [junta(ms.slice(0, 2)), junta(ms.slice(2))] : [junta(ms)];
+  }
+
+  // ---------- Los ejemplos y las hojas, iguales en las cuatro ideas ----------
+  // I = { id, preg: la pregunta del examen, juzga: la de nivel 1, etq: la tarjeta de nivel 1, si: lo que dice la
+  // respuesta de la buena, datos: las líneas de Datos }.
+  const pregDe = (I, q) => q.preg || I.preg;
+  function ejemplo1(I, q, ver) {
+    const m = ver === 'c' ? null : q.malas.find(x => x.f === ver);
+    if (ver !== 'c' && !m) falla(`«${q.tx.nombre}»: no hay trampa ${ver}`);
+    const t = m ? m.t : q.bien;
+    return {
+      nivel: 1, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `«${q.tx.nombre}»: ${I.juzga}`,
+      figura: fig(figDoc(q.tx, 's', { etiqueta: I.etq, t }), {}),
+      solucion: [{ texto: m ? [justo('No'), `. ${may(m.por)}`] : [justo('Sí'), `. ${may(q.porque)}`] }],
+      respuesta: [justo(m ? 'No' : 'Sí')],
+    };
+  }
+  function ejemplo2(I, q, L) {
+    const alts = alternativas(q, 3, L), primera = alts.find(a => !a.bien);
+    return {
+      nivel: 2, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `«${q.tx.nombre}». ${pregDe(I, q)}`,
+      alternativas: alts.map(a => a.t),
+      figura: fig(figDoc(q.tx), {}),
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      respuesta: [buena(L), ': ', justo(I.si)],
+    };
+  }
+  function ejemplo3(I, q, L, num) {
+    const alts = alternativas(q, 5, L);
+    return {
+      nivel: 3, titulo: q.tx.nombre, datos: I.datos,
+      enunciado: `Pregunta ${num} del simulacro. ${pregDe(I, q)}`,
+      alternativas: alts.map(a => a.t),
+      figura: fig(simDoc(num, q.tx), {}),
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      respuesta: [buena(L), ': ', justo(I.si)],
+    };
+  }
+  // «Así se resuelve»: la hoja del simulacro, paso a paso.
+  function resuelveDe(I, R) {
+    const q = R.q, alts = alternativas(q, 5, R.L), ds = descartes(alts), sop = simDoc(R.n, q.tx, alts.map(a => a.t), pregDe(I, q));
+    const quien = `Lo publica ${q.tx.de}${q.tx.para ? `, para ${q.tx.para}` : ''}.`;
+    return {
+      enunciado: `Pregunta ${R.n} del simulacro. ${pregDe(I, q)}`, datos: I.datos, dibujo: { datos: sop, estado: {} },
+      respuesta: [buena(R.L), ': ', I.si],
+      pasos: [
+        { tipo: 'pide', texto: I.pide },
+        { tipo: 'datos', texto: `«${q.tx.nombre}»: ${min1(q.tx.lugar)}. ${quien}` },
+        { tipo: 'regla', texto: I.reglaCorta },
+        { tipo: 'aplica', texto: ds[0] },
+        { tipo: 'aplica', texto: ds[1] },
+        { tipo: 'sentido', texto: [buena(R.L), `: ${may(q.porque)}`],
+          dibujo: { datos: sop, estado: { marcas: { [R.L]: 'f' }, tachar: alts.filter(a => !a.bien).map(a => a.L), fondo: true } } },
+      ],
+    };
+  }
+  // «Ahora tú»: el documento en su soporte, la buena y tres trampas.
+  function ahoraDe(I, q, s) {
+    const ops = opcionesDe(q, 3);
+    return {
+      pregunta: `«${q.tx.nombre}». ${pregDe(I, q)}`, datos: I.datos, dibujo: { datos: figDoc(q.tx), estado: {} },
+      opciones: s % 2 ? ops.slice().reverse() : ops,
+      solucion: { texto: may(q.porque), ecuacion: [justo(I.si)] },
+    };
+  }
+  // Las piezas de una idea a partir de sus listas: 5 + 5 + 5 ejemplos, 4 hojas y 6 casos de «Ahora tú».
+  function piezas(I, L1, L2, L3, letras2, letras3, base, RES, AHO) {
+    if (L1.length !== 5 || L2.length !== 5 || L3.length !== 5 || RES.length !== 4 || AHO.length !== 6) falla(`${I.id}: listas incompletas`);
+    const ejemplos = [
+      ...L1.map(([q, ver]) => ejemplo1(I, q, ver)),
+      ...L2.map((q, k) => ejemplo2(I, q, letras2[k])),
+      ...L3.map((q, k) => ejemplo3(I, q, letras3[k], base + k + 1)),
+    ];
+    const res = RES.map(([q, L], k) => ({ q, L, n: base + 6 + k }));
+    return {
+      ejemplos,
+      resuelve: { pieza: 'rv-soporte', generar(s) { return resuelveDe(I, res[s % res.length]); } },
+      ahoraTu: { pieza: 'rv-soporte', voz: I.vozAhora, generar(s) { return ahoraDe(I, AHO[s % AHO.length], s); } },
+    };
+  }
+  // La Predice de una idea (sin Datos): la buena y tres trampas, con el documento en su soporte.
+  function prediceDe(q, pregunta, voz, revelar, coincide) {
+    return { pregunta, voz, opciones: opcionesDe(q, 3), dibujo: fig(figDoc(q.tx, 'c')), revelar: fig(figDoc(q.tx, 'c'), revelar), coincide };
+  }

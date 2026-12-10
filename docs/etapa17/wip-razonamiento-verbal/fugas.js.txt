@@ -1,0 +1,58 @@
+// Mide reglas que no leen sobre todas las preguntas con alternativas de la unidad (teoría) o de un generador.
+const R = '/home/user/mesa-de-estudios';
+const Kit = require(R + '/nucleo/kit/kit.js');
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x == null ? '' : typeof x === 'object' ? plano(x.t !== undefined ? x.t : x.negrita !== undefined ? x.negrita : x.texto !== undefined ? x.texto : '') : String(x));
+const ABS = /\b(tod[oa]s?|siempre|nunca|jamás|ning[úu]n[oa]?|nadie|cualquiera?|únic[oa]|únicamente|solo)\b/i;
+const REGLAS = {
+  'más larga (palabras)': (ops) => arg(ops, o => Kit.palabras(o)),
+  'más corta (palabras)': (ops) => arg(ops, o => -Kit.palabras(o)),
+  'más larga (letras)': (ops) => arg(ops, o => o.length),
+  'más corta (letras)': (ops) => arg(ops, o => -o.length),
+  'repite más el título': (ops, q) => arg(ops, o => comunes(o, q.titulo)),
+  'repite menos el título': (ops, q) => arg(ops, o => -comunes(o, q.titulo)),
+  'trae un número': (ops) => unica(ops, o => /\d/.test(o)),
+  'no trae número': (ops) => unica(ops, o => !/\d/.test(o)),
+  'dice «no»/«ningún»/«nada»': (ops) => unica(ops, o => /\b(no|nada|ning[uú]n[oa]?)\b/i.test(o)),
+  'sin palabra absoluta': (ops) => unica(ops, o => !ABS.test(o)),
+  'con palabra absoluta': (ops) => unica(ops, o => ABS.test(o)),
+  'sin «porque» ni futuro': (ops) => unica(ops, o => !/porque|rán\b|rá\b/i.test(o)),
+  'trae «:» o «;»': (ops) => unica(ops, o => /[:;]/.test(o)),
+  'trae coma': (ops) => unica(ops, o => /,/.test(o)),
+};
+const pal = s => new Set(String(s).toLowerCase().split(/[^\p{L}\d]+/u).filter(w => w.length > 3));
+const comunes = (a, b) => { const A = pal(a), B = pal(b); return [...A].filter(w => B.has(w)).length; };
+// arg: índices con el máximo (empate: se reparte); unica: índices que cumplen (se reparte entre los que cumplen)
+const arg = (ops, fn) => { const v = ops.map(fn), m = Math.max(...v); return v.map((x, i) => (x === m ? i : -1)).filter(i => i >= 0); };
+const unica = (ops, fn) => { const k = ops.map((o, i) => (fn(o) ? i : -1)).filter(i => i >= 0); return k.length ? k : ops.map((_, i) => i); };
+function medir(pregs, etiqueta) {
+  const azar = pregs.reduce((s, q) => s + 1 / q.ops.length, 0) / pregs.length;
+  const out = [];
+  for (const [nombre, regla] of Object.entries(REGLAS)) {
+    let ac = 0;
+    for (const q of pregs) { const pick = regla(q.ops, q); ac += pick.includes(q.ok) ? 1 / pick.length : 0; }
+    out.push([nombre, ac / pregs.length]);
+  }
+  console.log(`\n${etiqueta}: ${pregs.length} preguntas, azar ${(100 * azar).toFixed(0)} %`);
+  for (const [n, v] of out) { const d = 100 * (v - azar); console.log(`  ${Math.abs(d) > 10 ? '!!' : '  '} ${n.padEnd(28)} ${(100 * v).toFixed(0)} % (${d >= 0 ? '+' : ''}${d.toFixed(0)})`); }
+  return { azar, out };
+}
+function deUnidad(def) {
+  const porIdea = {};
+  for (const idea of def.ideas) {
+    const ps = [];
+    const add = (ops, ok, titulo) => ps.push({ ops: ops.map(plano), ok, titulo });
+    add(idea.predice.opciones.map(o => o.texto), idea.predice.opciones.findIndex(o => o.correcta), idea.predice.pregunta);
+    for (const e of idea.ejemplos) if (e.alternativas) { const L = plano(e.respuesta).replace(/⁠/g, '')[0]; add(e.alternativas, 'ABCDE'.indexOf(L), e.titulo); }
+    for (let s = 0; s < 4; s++) { const r = idea.resuelve.generar(s); const L = plano(r.respuesta).replace(/⁠/g, '')[0]; add(r.dibujo.datos.alternativas.map(a => a.t), 'ABCDE'.indexOf(L), r.dibujo.datos.hojas[0].titulo); }
+    for (let s = 0; s < 6; s++) { const a = idea.ahoraTu.generar(s); add(a.opciones.map(o => o.texto), a.opciones.findIndex(o => o.correcta), a.pregunta); }
+    porIdea[idea.id] = ps;
+  }
+  return porIdea;
+}
+module.exports = { medir, deUnidad, REGLAS, plano };
+if (require.main === module) {
+  const def = require(R + '/contenido/teoria/razonamiento-verbal/textos-discontinuos.js');
+  const pi = deUnidad(def);
+  medir(Object.values(pi).flat(), 'UNIDAD');
+  for (const [id, ps] of Object.entries(pi)) medir(ps, id);
+}

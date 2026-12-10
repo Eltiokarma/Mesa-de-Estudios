@@ -1,0 +1,8 @@
+const path=require('path'),R='/home/user/mesa-de-estudios';
+const Teoria=require(R+'/nucleo/teoria.js');
+const def=require(R+'/contenido/teoria/razonamiento-matematico/diagramas-de-flujo.js');
+for(const r of def.requiere) require(path.join(R,r));
+const c=require(R+'/catalogo/cursos/razonamiento-matematico.json').unidades.find(u=>u.id===def.unidad);
+const n=+process.argv[2]||60;
+const p=Teoria.problemas(Object.assign({},def,{calidad:2}),{temas:c.temas,semillas:n});
+console.log(p.length+' hallazgos');console.log(p.slice(0,+process.argv[3]||40).join('\n'));

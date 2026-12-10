@@ -1,0 +1,315 @@
+
+  // ---------- Idea 1: fila, columna y nota (rehecha, etapa 17) ----------
+  // Un dato de una tabla es el cruce de una fila y una columna; el encabezado dice qué es y en qué unidad, y la nota
+  // al pie (con *) lo cambia o lo limita.
+  const I1 = {
+    id: 'tabla', preg: '¿Qué dice la tabla?', juzga: '¿esto es lo que dice la tabla? ¿Por qué?', etq: 'Lectura',
+    si: 'es lo que dice la tabla', vozAhora: 'Otra tabla. Fila, columna y nota: en ese orden.',
+    pide: 'Piden un dato de la tabla: hay que hallar su fila y su columna, y mirar si una nota al pie lo cambia.',
+    reglaCorta: 'El dato está en el cruce de su fila y su columna. El encabezado dice qué es y en qué unidad; la nota al pie, cuándo vale.',
+    datos: ['Fila: los datos de un mismo caso, de izquierda a derecha.', 'Columna: datos del mismo tipo; su encabezado dice cuáles son y en qué unidad.', 'Nota al pie: aclaración que cambia o limita el dato marcado con *.'],
+  };
+
+  // El juego: la tabla de talleres, con una fila y una columna que se eligen.
+  const TALLERES = D('Talleres de vacaciones', ['mural', 'Mural de la casa de la cultura de Juliaca', 'la casa de la cultura', 'niños y jóvenes'], {
+    o: ['Los talleres empiezan el lunes 4 de enero.'],
+    tabla: { cols: ['Taller', 'Hora', 'Costo'], filas: [['Cerámica', '9:00', 'S/ 15'], ['Quena', '11:00', 'S/ 10'], ['Ajedrez', '15:00', 'gratis'], ['Dibujo', '17:00', 'S/ 12']] },
+  });
+  const COLS_1 = { hora: 1, costo: 2 };
+  const JUEGO_1 = {
+    consigna: 'La casa de la cultura pegó esta tabla en su mural. Elige una fila y una columna, y lee el dato donde se cruzan.',
+    mision: { texto: 'Averigua cuánto cuesta el taller que empieza a las 11:00.', logrado: val => val.f === 2 && val.c === 'costo',
+      bien: 'Entraste por «Hora», hallaste la fila de Quena y saliste por «Costo»: S/ 10.' },
+    voz: 'Primero la fila; después, la columna.',
+    leyenda: [{ s: cubre('turquesa'), t: 'la fila que elegiste' }, { s: justo('violeta'), t: 'el dato del cruce' }],
+    controles: [
+      { id: 'f', etiqueta: 'Fila', opciones: TALLERES.tabla.filas.map((x, k) => ({ valor: k + 1, texto: x[0] })), inicio: 1 },
+      { id: 'c', etiqueta: 'Columna', opciones: [{ valor: 'hora', texto: 'Hora' }, { valor: 'costo', texto: 'Costo' }], inicio: 'hora' },
+    ],
+    dibujo: val => ({ datos: figDoc(TALLERES), estado: marcar([`sf${val.f}`], 'i') }),
+    lectura: val => { const fila = TALLERES.tabla.filas[val.f - 1]; return [cubre(fila[0]), ' y ', cubre(val.c === 'hora' ? 'Hora' : 'Costo'), ' se cruzan en ', justo(fila[COLS_1[val.c]])]; },
+    minimo: 3,
+  };
+
+  // La predicción: una nota al pie que quita una fila. El juego no tenía nota.
+  const BUSES = D('Buses a Arequipa', ['cartel', 'Terminal terrestre de Juliaca', 'la empresa de buses', 'los pasajeros'], {
+    tabla: { cols: ['Salida', 'Pasaje'], filas: [['6:00*', 'S/ 25'], ['8:30', 'S/ 30'], ['13:00', 'S/ 30'], ['21:00', 'S/ 35']], nota: '* No sale los domingos.' },
+  });
+  const P1 = Q(BUSES, null, 'El de las 8:30',
+    'la fila de las 6:00 lleva un asterisco, y la nota al pie dice que ese bus no sale los domingos. La fila que sigue, sin asterisco, es la de las 8:30.', [
+      ['nota', 'El de las 6:00', 'esa fila lleva un asterisco, y la nota al pie dice que ese bus no sale los domingos.'],
+      ['abs', 'Ninguno, por ser domingo', 'la nota solo toca a la fila marcada con asterisco; las otras tres salidas no lo llevan.'],
+      ['vec', 'El de las 13:00', 'antes de esa fila hay otra sin asterisco, la de las 8:30, que sale más temprano.'],
+    ]);
+
+  // «Así se resuelve» y «Ahora tú» (idea 1): tablas distintas de los ejemplos, del juego y de la predicción.
+  const RES_1 = [
+    [Q(D('Sala de cómputo', ['mural', 'Mural del colegio', 'la subdirección', 'los alumnos de 5.º'], {
+      tabla: { cols: ['Día', 'Sección', 'Hora'], filas: [['Lunes', '5.º A', '8:00'], ['Martes', '5.º B', '8:00'], ['Jueves*', '5.º A', '11:00']], nota: '* Ese día se entra con audífonos propios.' },
+    }), '¿Qué necesita 5.º A para su segundo turno de la semana?', 'Llevar audífonos propios',
+    'el segundo turno de 5.º A es el del jueves; esa fila lleva un asterisco, y la nota pide audífonos propios.', [
+      ['vec', 'Llegar a las 8:00', 'las 8:00 son la hora de su primer turno, el del lunes; el segundo es el jueves a las 11:00.'],
+      ['abs', 'Audífonos, en todos sus turnos', 'el asterisco está solo en la fila del jueves; el lunes no lo lleva.'],
+      ['nada', 'La tabla no dice qué necesita', 'lo dice la nota al pie, que el asterisco une a la fila del jueves.'],
+      ['ext', 'Pedir permiso al profesor de cómputo', 'la tabla y su nota no hablan de permisos.'],
+    ]), 'C'],
+    [Q(D('Botes del muelle', ['cartel', 'Muelle de Puno', 'la asociación de boteros', 'los visitantes'], {
+      tabla: { cols: ['Bote', '30 min', '1 hora'], filas: [['Pedal', 'S/ 10', 'S/ 15'], ['Remo', 'S/ 7', 'S/ 11'], ['Totora*', 'S/ 12', 'S/ 20']], nota: '* Incluye guía.' },
+    }), '¿Cuánto cuesta una hora en el bote que incluye guía?', 'S/ 20, con el guía incluido',
+    'la nota dice que el bote con guía es el de totora, y en esa fila la columna «1 hora» dice S/ 20.', [
+      ['col', 'S/ 12', 'ese es el precio de la columna «30 min» en la fila del bote de totora.'],
+      ['vec', 'S/ 15', 'ese es el precio de una hora en el bote de pedal, que no lleva asterisco.'],
+      ['nada', 'La tabla no dice cuál es', 'lo dice la nota al pie: el asterisco está en la fila «Totora».'],
+      ['ext', 'S/ 20, más el pago al guía', 'la nota dice que el precio ya incluye al guía.'],
+    ]), 'A'],
+    [Q(D('Feria de comidas', ['cartel', 'Plaza de Lampa', 'la municipalidad', 'los visitantes'], {
+      tabla: { cols: ['Plato', 'Precio'], filas: [['Trucha frita', 'S/ 14'], ['Chairo', 'S/ 9'], ['Queso frito*', 'S/ 7']], nota: '* Solo hasta el mediodía.' },
+    }), 'Son las 3 de la tarde y tienes S/ 10. ¿Qué plato puedes comprar?', 'El chairo, que cuesta S/ 9',
+    'cuesta S/ 9 y su fila no lleva asterisco: se vende toda la tarde y alcanza con S/ 10.', [
+      ['nota', 'El queso frito', 'el precio alcanza, pero la fila lleva un asterisco: se vende solo hasta el mediodía.'],
+      ['con', 'La trucha frita', 'su fila dice S/ 14, y solo hay S/ 10.'],
+      ['abs', 'Cualquiera de los tres platos', 'la trucha pasa de S/ 10 y el queso frito ya no se vende a las 3.'],
+      ['nada', 'La tabla no permite saberlo', 'da el precio de cada plato y la nota dice hasta qué hora se vende uno.'],
+    ]), 'E'],
+    [Q(D('Rutas de combi', ['cartel', 'Paradero del mercado de Juliaca', 'la empresa de combis', 'los pasajeros'], {
+      tabla: { cols: ['Ruta', 'Sale de', 'Pasa cada'], filas: [['12', 'Terminal', '10 min'], ['18', 'Mercado', '15 min'], ['31*', 'Óvalo', '20 min']], nota: '* Los domingos pasa cada 40 min.' },
+    }), 'Es domingo. ¿Cada cuánto pasa la ruta que sale del óvalo?', 'Cada 40 minutos',
+    'la ruta que sale del óvalo es la 31; lleva un asterisco, y la nota dice que los domingos pasa cada 40 minutos.', [
+      ['nota', 'Cada 20 minutos', 'eso dice la celda, pero el asterisco manda a la nota: los domingos cambia.'],
+      ['vec', 'Cada 15 minutos', 'esa es la ruta 18, la que sale del mercado.'],
+      ['abs', 'Los domingos nunca pasa', 'la nota no dice que no pase: dice que pasa cada 40 minutos.'],
+      ['nada', 'La tabla no habla de los domingos', 'la nota al pie sí habla de ellos.'],
+    ]), 'B'],
+  ];
+  const AHORA_1 = [
+    Q(D('Cine del barrio', ['cartel', 'Puerta del salón comunal', 'el comité del barrio', 'los vecinos'], {
+      tabla: { cols: ['Película', 'Hora', 'Sala'], filas: [['El cóndor', '16:00', '1'], ['La laguna', '18:30', '2'], ['Sikuri*', '20:00', '1']], nota: '* Solo viernes y sábado.' },
+    }), 'Es sábado. ¿Qué funciones hay ese día?', 'Todas las de la tabla',
+    'las dos primeras filas no llevan asterisco, y la tercera va viernes y sábado: el sábado se dan las tres.', [
+      ['nota', 'La de las 16:00 y la de las 18:30', 'a esas dos se suma el sábado la fila del asterisco: la nota dice que va viernes y sábado.'],
+      ['inv', 'Solo la de las 20:00', 'la nota limita esa función a viernes y sábado; no dice que esos días sea la única.'],
+      ['nada', 'La tabla no dice qué días hay cine', 'las filas sin asterisco no tienen límite de días, y la nota da los de la tercera.'],
+    ]),
+    Q(D('Granja escolar', ['mural', 'Mural del colegio agropecuario', 'los alumnos de 4.º', 'las familias'], {
+      tabla: { cols: ['Semana', 'Huevos', 'Leche (L)'], filas: [['1', '84', '35'], ['2', '91', '32'], ['3', '77', '38']] },
+    }), '¿Cuántos litros de leche dio la granja en la semana 2?', '32 litros',
+    'en la fila de la semana 2, la columna «Leche (L)» dice 32; la L del encabezado quiere decir litros.', [
+      ['col', '91 litros', '91 está en la columna «Huevos» de esa fila: son huevos, no litros.'],
+      ['vec', '35 litros', '35 es la leche de la semana 1, la fila de arriba.'],
+      ['ext', '32 huevos', 'el número está bien leído, pero su encabezado dice «Leche (L)»: son litros, no huevos.'],
+    ]),
+    Q(D('Trámites', ['mural', 'Entrada de la municipalidad de Ayaviri', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Trámite', 'Ventanilla', 'Costo'], filas: [['Partida', '2', 'S/ 12'], ['Licencia', '4', 'S/ 35'], ['Reclamo', '1', 'gratis']] },
+    }), '¿En qué ventanilla se pide una licencia?', 'En la 4',
+    'en la fila «Licencia», la columna «Ventanilla» dice 4.', [
+      ['vec', 'En la 2', 'la 2 es la ventanilla de la fila «Partida», la de arriba.'],
+      ['col', 'En la 35', '35 está en la columna «Costo»: son los soles que cuesta la licencia.'],
+      ['con', 'En la 1', 'la 1 es la ventanilla de la fila «Reclamo»; la fila «Licencia» dice 4.'],
+    ]),
+    Q(D('Taller de danza', ['mural', 'Mural de la casa de la cultura de Juli', 'la profesora de danza', 'las familias'], {
+      tabla: { cols: ['Pago', 'Monto'], filas: [['Matrícula', 'S/ 20'], ['Mensualidad*', 'S/ 30'], ['Vestuario', 'S/ 45']], nota: '* Los hermanos pagan la mitad cada uno.' },
+    }), 'Dos hermanas llevan el taller. ¿Cuánto paga cada una de mensualidad?', 'S/ 15',
+    'la mensualidad lleva un asterisco, y la nota dice que los hermanos pagan la mitad: la mitad de S/ 30.', [
+      ['nota', 'S/ 30', 'ese es el monto de la celda, pero el asterisco manda a la nota: los hermanos pagan la mitad.'],
+      ['vec', 'S/ 20', 'ese es el monto de la matrícula, la fila de arriba.'],
+      ['ext', 'S/ 10', 'la mitad se saca de la mensualidad, que es S/ 30, no de la matrícula.'],
+    ]),
+    Q(D('Temperatura de la semana', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      o: ['Medimos la temperatura del aire en grados Celsius (°C).'],
+      tabla: { cols: ['Día', 'Mínima', 'Máxima'], filas: [['Lunes', '−2 °C', '17 °C'], ['Martes', '−4 °C', '16 °C'], ['Miércoles', '0 °C', '18 °C']] },
+    }), '¿Qué día tuvo la temperatura mínima más baja?', 'El martes, con −4 °C',
+    'en la columna «Mínima», el martes marca −4 °C, que está más abajo del cero que −2 °C.', [
+      ['inv', 'El miércoles, con 0 °C', '0 °C es la mínima más alta de las tres: −4 °C es más frío que 0 °C.'],
+      ['col', 'El martes, con 16 °C', '16 °C está en la columna «Máxima»; la mínima del martes es −4 °C.'],
+      ['vec', 'El lunes, con −2 °C', 'la mínima del lunes es −2 °C, y la del martes baja más: −4 °C.'],
+    ]),
+    Q(D('Campaña de reciclaje', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
+      tabla: { cols: ['Aula', 'Botellas', 'Papel (kg)'], filas: [['5.º A', '120', '14'], ['5.º B', '95', '21'], ['5.º C', '140', '9']] },
+    }), '¿Qué aula juntó más kilos, sumando botellas y papel?', 'No se puede saber: las botellas no están en kilos',
+    'el encabezado «Papel (kg)» da kilos, pero «Botellas» cuenta unidades: no se pueden sumar.', [
+      ['ext', '5.º C, con 149 kilos', '149 sale de sumar 140 botellas con 9 kilos de papel: son unidades distintas.'],
+      ['vec', '5.º B, con 21 kilos', '21 kg es solo su papel, y la pregunta suma también las botellas.'],
+      ['col', '5.º A, con 120 kilos', '120 está en la columna «Botellas»: son botellas, no kilos.'],
+    ]),
+  ];
+
+  // Ejemplos de la idea 1: nivel 1, juzgar una lectura; nivel 2, tres alternativas; nivel 3, la hoja del simulacro.
+  const L1_1 = [
+    [Q(D('Menú de la semana', ['mural', 'Comedor del colegio', 'el comité del comedor', 'los alumnos'], {
+      tabla: { cols: ['Día', 'Segundo', 'Refresco'], filas: [['Lunes', 'Saltado', 'Chicha'], ['Martes', 'Trucha', 'Cebada'], ['Miércoles', 'Tallarín', 'Maracuyá']] },
+    }), null, 'El martes sirven trucha.', 'en la fila «Martes», la columna «Segundo» dice trucha.', [
+      ['vec', 'El martes sirven saltado.', 'saltado está en la fila del lunes, la de arriba; la fila «Martes» dice trucha.'],
+    ]), 'c'],
+    [Q(D('Horario de la biblioteca', ['mural', 'Entrada de la biblioteca municipal', 'la biblioteca', 'los lectores'], {
+      tabla: { cols: ['Día', 'Abre', 'Cierra'], filas: [['Lun a vie', '8:00', '18:00'], ['Sábado', '9:00', '13:00'], ['Domingo', 'cerrado', '—']] },
+    }), null, 'El sábado la biblioteca cierra a las 13:00.', 'en la fila «Sábado», la columna «Cierra» dice 13:00.', [
+      ['vec', 'El sábado la biblioteca cierra a las 18:00.', 'las 18:00 son el cierre de lunes a viernes; la fila «Sábado» dice 13:00.'],
+    ]), 'vec'],
+    [Q(D('Lanchas a Taquile', ['cartel', 'Muelle de Puno', 'la asociación de lancheros', 'los pasajeros'], {
+      tabla: { cols: ['Sale', 'Vuelve', 'Pasaje'], filas: [['7:30', '14:00', 'S/ 25'], ['8:15', '15:30', 'S/ 25'], ['9:00', '16:00', 'S/ 30']] },
+    }), null, 'La lancha que sale a las 8:15 vuelve a las 15:30.', 'en la fila de las 8:15, la columna «Vuelve» dice 15:30.', [
+      ['vec', 'La lancha que sale a las 8:15 vuelve a las 14:00.', 'las 14:00 son la vuelta de la lancha de las 7:30, la fila de arriba.'],
+    ]), 'c'],
+    [Q(D('Tienda escolar', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
+      tabla: { cols: ['Producto', 'Precio'], filas: [['Cuaderno', 'S/ 4,50'], ['Lapiceros*', 'S/ 10'], ['Regla', 'S/ 2']], nota: '* Precio por docena.' },
+    }), null, 'Una docena de lapiceros cuesta S/ 10.', 'la celda dice S/ 10, y la nota del asterisco aclara que ese precio es por docena.', [
+      ['nota', 'Un lapicero cuesta S/ 10.', 'el producto lleva un asterisco, y la nota dice que S/ 10 es el precio de una docena.'],
+    ]), 'nota'],
+    [Q(D('Campeonato de fulbito', ['mural', 'Mural del patio', 'el profesor de Educación Física', 'los alumnos'], {
+      tabla: { cols: ['Equipo', 'Partidos', 'Puntos'], filas: [['5.º A', '4', '7'], ['5.º B', '4', '9'], ['5.º C', '3', '4']] },
+    }), null, '5.º B tiene 9 puntos.', 'en la fila de 5.º B, la columna «Puntos» dice 9.', [
+      ['col', '5.º B tiene 4 puntos.', '4 está en la columna «Partidos» de esa fila; la columna «Puntos» dice 9.'],
+    ]), 'col'],
+  ];
+  const L2_1 = [
+    Q(D('Vacunación de mascotas', ['mural', 'Mural de la municipalidad de Puno', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Barrio', 'Día', 'Hora'], filas: [['Bellavista', 'sábado 5', '9:00'], ['Laykakota', 'sábado 5', '14:00'], ['Huáscar', 'domingo 6', '9:00']] },
+    }), '¿Cuándo vacunan a las mascotas en el barrio Huáscar?', 'El domingo 6, a las 9:00',
+    'en la fila «Huáscar», la columna «Día» dice domingo 6 y la columna «Hora», 9:00.', [
+      ['vec', 'El sábado 5, a las 9:00', 'ese día y esa hora son de la fila «Bellavista», la primera.'],
+      ['ext', 'El domingo 6, hasta la noche', 'la tabla da la hora en que empieza, las 9:00, y no dice hasta cuándo.'],
+    ]),
+    Q(D('Colectivos desde Juliaca', ['cartel', 'Paradero de colectivos', 'la asociación de transportistas', 'los pasajeros'], {
+      tabla: { cols: ['Destino', 'Pasaje', 'Demora'], filas: [['Lampa', 'S/ 4', '40 min'], ['Ayaviri', 'S/ 9', '1 h 30'], ['Azángaro', 'S/ 7', '1 h 10']] },
+    }), '¿A qué hora sale el primer colectivo a Lampa?', 'El cartel no dice a qué hora salen',
+    'las columnas son «Destino», «Pasaje» y «Demora»: ninguna trae horas de salida.', [
+      ['col', 'A las 4:00', 'el 4 de la fila «Lampa» está en la columna «Pasaje»: son S/ 4, no una hora.'],
+      ['vec', 'Cada 40 minutos', '40 min está en la columna «Demora»: es lo que tarda el viaje, no cada cuánto sale.'],
+    ]),
+    Q(D('Entradas al museo', ['cartel', 'Museo municipal de Puno', 'el museo', 'los visitantes'], {
+      tabla: { cols: ['Visitante', 'Entrada'], filas: [['Niño*', 'gratis'], ['Menor de 18', 'S/ 4'], ['Adulto', 'S/ 8']], nota: '* Hasta los 6 años.' },
+    }), 'Una niña de 9 años va al museo con su papá. ¿Cuánto paga ella?', 'S/ 4',
+    'la fila «Niño» lleva un asterisco: vale hasta los 6 años. Con 9 años, le toca la fila «Menor de 18».', [
+      ['nota', 'Entra gratis', 'la entrada gratis lleva un asterisco, y la nota la limita a los 6 años; ella tiene 9.'],
+      ['vec', 'S/ 8', 'S/ 8 es la fila «Adulto»: eso paga su papá, no ella.'],
+    ]),
+    Q(D('Cosecha de papa', ['mural', 'Local de la cooperativa de Capachica', 'la cooperativa', 'los socios'], {
+      tabla: { cols: ['Parcela', 'Sacos', 'Peso (kg)'], filas: [['Norte', '12', '600'], ['Sur', '9', '450'], ['Lago', '15', '750']] },
+    }), '¿Cuántos kilos de papa dio la parcela Norte?', '600 kg',
+    'en la fila «Norte», la columna «Peso (kg)» dice 600; el encabezado da la unidad, kilos.', [
+      ['col', '12 kg', '12 está en la columna «Sacos» de esa fila: son sacos, no kilos.'],
+      ['ext', '12 600 kg', 'junta dos celdas de la fila como si fueran un solo número: 12 son los sacos y 600, los kilos.'],
+    ]),
+    Q(D('Préstamo de libros', ['mural', 'Biblioteca del barrio', 'la biblioteca', 'los vecinos'], {
+      tabla: { cols: ['Libro', 'Plazo'], filas: [['Cuento', '7 días'], ['Novela', '14 días'], ['Revista*', '3 días']], nota: '* Solo para socios con carné.' },
+    }), 'Una vecina sin carné quiere llevarse una revista. ¿Qué le dice la tabla?', 'Que no puede llevársela sin carné',
+    'la fila «Revista» lleva un asterisco, y la nota dice que ese préstamo es solo para socios con carné.', [
+      ['nota', 'Que se la prestan por 3 días', 'ese plazo está en la celda, pero el asterisco manda a la nota: es solo para socios con carné.'],
+      ['vec', 'Que se la prestan por 7 días', 'ese es el plazo de la fila «Cuento», y además la revista pide carné.'],
+    ]),
+  ];
+  const L3_1 = [
+    Q(D('Simulacros de marzo', ['mural', 'Mural de la academia', 'la academia', 'los postulantes'], {
+      tabla: { cols: ['Fecha', 'Área', 'Hora'], filas: [['Sáb 7', 'Ingeniería', '8:00'], ['Sáb 14', 'Biomédicas', '8:00'], ['Dom 15', 'Sociales', '9:00']] },
+    }), '¿Qué simulacro se rinde en domingo y a qué hora?', 'El de Sociales, a las 9:00',
+    'la única fila con «Dom» en la columna «Fecha» es la del 15; su área es Sociales y su hora, 9:00.', [
+      ['vec', 'El de Biomédicas, a las 8:00', 'Biomédicas está en la fila del sábado 14, la de arriba.'],
+      ['con', 'El de Sociales, a las 8:00', 'la fila de Sociales dice 9:00; las 8:00 son de las otras dos filas.'],
+      ['abs', 'Ninguno: todos son en sábado', 'la tercera fila dice «Dom 15».'],
+      ['nada', 'La tabla no dice los días', 'la columna «Fecha» trae el día de cada simulacro: sábado o domingo.'],
+    ]),
+    Q(D('Recojo de basura', ['mural', 'Mural de la municipalidad de Azángaro', 'la municipalidad', 'los vecinos'], {
+      tabla: { cols: ['Zona', 'Días'], filas: [['Centro', 'lun, mié, vie'], ['Norte', 'mar y jue'], ['Sur*', 'mar y sáb']], nota: '* En feriados no hay recojo en la zona Sur.' },
+    }), 'Este martes es feriado. ¿En qué zonas pasa el camión?', 'En la zona Norte',
+    'el martes pasan Norte y Sur, pero Sur lleva un asterisco: en feriados no hay recojo ahí. Queda Norte.', [
+      ['nota', 'En las zonas Norte y Sur', 'esas son las dos filas con martes, pero la nota quita a la zona Sur en los feriados.'],
+      ['vec', 'En la zona Centro', 'la fila «Centro» dice lunes, miércoles y viernes: el martes no pasa.'],
+      ['abs', 'En ninguna: es feriado', 'la nota solo habla de la zona Sur; la fila «Norte» no lleva asterisco.'],
+      ['nada', 'La tabla no habla de feriados', 'la nota al pie sí habla de ellos.'],
+    ]),
+    Q(D('Lluvia del verano', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
+      o: ['La lluvia se mide en milímetros (mm).'],
+      tabla: { cols: ['Mes', 'Lluvia', 'Días'], filas: [['Enero', '130 mm', '18'], ['Febrero', '120 mm', '16'], ['Marzo', '95 mm', '14']], nota: 'Días: días del mes en que llovió.' },
+    }), '¿Cuántos días llovió en el mes en que cayó más lluvia?', '18 días',
+    'en la columna «Lluvia», el número más alto es 130 mm, en enero; en esa fila, la columna «Días» dice 18.', [
+      ['col', '130 días', '130 está en la columna «Lluvia»: son milímetros, no días.'],
+      ['vec', '16 días', '16 son los días de febrero, donde cayó menos lluvia que en enero.'],
+      ['abs', 'Todos los días de enero', 'la columna «Días» dice 18 para enero, no el mes entero.'],
+      ['inv', '14 días', '14 son los días de marzo, el mes en que cayó menos lluvia.'],
+    ]),
+    Q(D('Taller de inglés', ['mural', 'Mural del centro de idiomas', 'el centro de idiomas', 'los alumnos'], {
+      tabla: { cols: ['Nivel', 'Hora', 'Vacantes'], filas: [['Básico', '8:00', '0'], ['Intermedio', '10:00', '6'], ['Avanzado*', '10:00', '4']], nota: '* Pide haber aprobado el nivel intermedio.' },
+    }), 'Una alumna que nunca llevó el taller quiere estudiar a las 10:00. ¿Dónde puede matricularse?', 'En Intermedio, que tiene 6 vacantes',
+    'a las 10:00 hay dos niveles; el avanzado lleva un asterisco y pide haber aprobado el intermedio. Queda Intermedio, con 6 vacantes.', [
+      ['nota', 'En Avanzado, que tiene 4 vacantes', 'es a las 10:00 y tiene vacantes, pero la nota pide haber aprobado el intermedio.'],
+      ['vec', 'En Básico, a las 8:00', 'la fila «Básico» dice 8:00 y 0 vacantes.'],
+      ['abs', 'En cualquiera de los tres niveles', 'el básico no tiene vacantes y el avanzado pide un nivel aprobado.'],
+      ['nada', 'En ningún nivel: no quedan vacantes', 'la fila «Intermedio» dice 6 vacantes.'],
+    ]),
+    Q(D('Recibo del agua', ['folleto', 'Recibo de la junta de agua', 'la junta de agua', 'cada familia'], {
+      o: ['El consumo se mide en metros cúbicos (m³).'],
+      tabla: { cols: ['Mes', 'Consumo', 'Pago'], filas: [['Abril', '12 m³', 'S/ 18'], ['Mayo', '15 m³', 'S/ 22,50'], ['Junio', '9 m³', 'S/ 13,50']] },
+    }), '¿Cuánto se pagó en el mes de menor consumo?', 'S/ 13,50',
+    'en la columna «Consumo», el número más bajo es 9 m³, en junio; en esa fila, la columna «Pago» dice S/ 13,50.', [
+      ['col', 'S/ 9', '9 está en la columna «Consumo»: son metros cúbicos, no soles.'],
+      ['inv', 'S/ 22,50', 'ese es el pago de mayo, el mes de mayor consumo; se pide el de menor.'],
+      ['vec', 'S/ 18', 'ese es el pago de abril, con 12 m³; junio consumió menos.'],
+      ['nada', 'El recibo no lo dice', 'la columna «Pago» lo dice, mes por mes.'],
+    ]),
+  ];
+
+  // «En el mundo» de la idea 1. Verificado (10 dic, búsqueda web sobre inei.gob.pe: nota de prensa 155-2018 y Perfil
+  // Sociodemográfico del Perú, Lib1539): el censo del 22 de octubre de 2017 censó a 29 381 884 personas; la población
+  // total, 31 237 385, incluye la omitida, que se estimó con una encuesta poscensal. 29 381 884 + 1 855 501 = 31 237 385.
+  const MUNDO_1 = {
+    hecho: 'Dos totales para un mismo censo',
+    parrafos: [
+      'El censo del 22 de octubre de 2017 contó, casa por casa, a 29 381 884 personas en el Perú. Como ningún censo llega a todas las casas, el INEI calculó después, con un estudio aparte, a cuántas personas no había alcanzado a contar.',
+      'Sus cuadros traen las dos cifras, cada una en su fila: la «Población censada» es de 29 381 884 personas, y la «Población total», de 31 237 385, porque suma a las no contadas. Ninguna de las dos cifras está mal: cada una responde a su encabezado.',
+    ],
+    pregunta: {
+      texto: '¿A cuántas personas contó el censo de 2017, casa por casa?',
+      opciones: [
+        { id: 'c', texto: 'A 29 381 884: la fila «Población censada»', correcta: true },
+        { id: 'e1', texto: 'A 31 237 385: la fila «Población total»', error: 'RV45', siFuera: 'Bien que fuiste a buscar el dato al cuadro, pero esa es la fila de al lado: «Población total» suma a las personas que el censo no llegó a contar. Lo contado casa por casa es la «Población censada».' },
+        { id: 'e2', texto: 'No se puede saber: el cuadro da dos cifras', error: 'RV34', siFuera: 'Bien que notaste las dos cifras, pero no se contradicen: cada fila tiene su encabezado, y la pregunta pide lo contado, que es la «Población censada».' },
+      ],
+      porque: 'La pregunta pide lo contado casa por casa: esa es la fila «Población censada». La otra fila agrega a quienes el censo no alcanzó.',
+    },
+    fuente: 'INEI, Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas (resultados de 2018).',
+  };
+
+  const P_1 = piezas(I1, L1_1, L2_1, L3_1, ['B', 'C', 'A', 'B', 'C'], ['D', 'E', 'A', 'B', 'C'], 0, RES_1, AHORA_1);
+  const tablaIdea = {
+    id: 'tabla',
+    titulo: 'Fila, columna y nota',
+    pregunta: '¿Cómo se lee un dato de una tabla sin equivocarse de casilla?',
+    temas: ['Tablas y cuadros'],
+    pieza: 'rv-soporte',
+    lee: {
+      tarjetas: [
+        { titulo: 'La tabla del mural', texto: 'La casa de la cultura de Juliaca pegó esta tabla en su mural, para los niños y jóvenes que buscan un taller en vacaciones. No se lee de corrido, como un cuento: se busca en ella.',
+          pieza: 'rv-soporte', dibujo: JUEGO_1.dibujo({ f: 1, c: 'hora' }) },
+        { titulo: 'Filas y columnas', texto: 'Una tabla es un texto discontinuo: no va en párrafos, sino en casillas. Cada fila, de izquierda a derecha, es un taller. Cada columna, de arriba abajo, es un tipo de dato, y su primera casilla, el encabezado, le pone nombre.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Elige una fila y una columna con los controles. Abajo verás qué dato hay en ese cruce. Fíjate por cuál columna entras a la tabla y por cuál sales.' },
+      ],
+    },
+    actividad: 'Elegir una fila y una columna de la tabla de talleres y leer su cruce.',
+    aprendizaje: 'El dato de una tabla está en el cruce de fila y columna; el encabezado dice qué es y la nota al pie lo limita.',
+    ejemplos: P_1.ejemplos,
+    juega: JUEGO_1,
+    predice: prediceDe(P1, 'Este cartel está en el terminal de Juliaca. Es domingo y llegas a las 5:30 de la mañana. ¿Cuál es el primer bus que puedes tomar?', 'Elige antes de ver: después lo comprobamos.',
+      { marcas: { cf1: 'o', cf2: 'f' }, fondo: true }, 'Coincide: la nota al pie saca al bus de las 6:00 los domingos.'),
+    mira: {
+      datos: figDoc(BUSES),
+      voz: 'El asterisco manda a leer abajo.',
+      pasos: [
+        { estado: marcar(['sf1'], 'o', { nuevo: ['sf1'] }), texto: 'La primera fila dice 6:00, la salida más temprana. Pero esa casilla lleva un asterisco: la marca avisa que el dato tiene una nota al pie.',
+          ecuacion: [prop('6:00*'), ': mira la nota al pie'] },
+        { estado: marcar(['sf1'], 'o'), texto: 'La nota al pie dice que ese bus no sale los domingos. Hoy es domingo, así que la fila de las 6:00 no cuenta.',
+          ecuacion: [prop('*'), ' No sale los domingos'] },
+        { estado: marcar(['sf2'], 'f', { marcas: { sf1: 'o', sf2: 'f' }, nuevo: ['sf2'] }), texto: 'La fila que sigue es la de las 8:30 y no lleva asterisco: ese es el primer bus del domingo. En su fila, la columna «Pasaje» dice cuánto cuesta.',
+          ecuacion: [cubre('fila 8:30'), ' + ', cubre('columna Pasaje'), ' → ', justo('S/ 30')] },
+      ],
+    },
+    regla: {
+      texto: 'Una tabla ordena sus datos en filas y columnas. Cada fila es un caso, como un taller o un bus. Cada columna es un tipo de dato, y su encabezado dice cuál es y en qué unidad. El dato que buscas está en el cruce; si lleva un asterisco, la nota al pie lo cambia o lo limita.',
+      ecuacion: [cubre('fila'), ' + ', cubre('columna'), ' + ', prop('nota al pie'), ' → ', justo('dato')],
+      voz: 'Un número suelto no dice nada: su casilla sí.',
+      condicion: 'lees también el encabezado y la nota al pie; sin ellos, un número de la tabla no dice qué cuenta ni cuándo vale.',
+      dibujo: fig(figDoc(BUSES), marcar(['sf2'], 'f', { marcas: { sf1: 'o', sf2: 'f' } })),
+    },
+    mundo: MUNDO_1,
+    resuelve: P_1.resuelve,
+    ahoraTu: P_1.ahoraTu,
+  };

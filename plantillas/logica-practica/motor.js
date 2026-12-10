@@ -410,8 +410,9 @@
   // «Se sabe que (p ∧ ~q) → r es falsa»: los tres valores quedan fijos.
   const lit = rng => l => (rng.moneda() ? l : N(l));
   function falso(rng, banco) {
-    const li = lit(rng), forma = banco === 'resuelve' ? 1 : rng.elegir([0, 0, 1]);
-    const f = forma === 0 ? SI(Y(li('p'), li('q')), li('r')) : SI(li('p'), O(li('q'), li('r')));
+    // «Así se resuelve» usa p → (q ∨ r); «Ahora tú» y la práctica, (p ∧ q) → r y q → (p ∨ r): no repiten caso.
+    const li = lit(rng), forma = banco === 'resuelve' ? 1 : rng.elegir([0, 0, 2]);
+    const f = forma === 0 ? SI(Y(li('p'), li('q')), li('r')) : forma === 1 ? SI(li('p'), O(li('q'), li('r'))) : SI(li('q'), O(li('p'), li('r')));
     if (!usaOp(f, '~')) return null;
     const L = ['p', 'q', 'r'], todas = filas(L), sol = todas.filter(v => !ev(f, v));
     if (sol.length !== 1) return null;

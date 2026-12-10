@@ -1,0 +1,387 @@
+
+  // ======================= Idea 3: los cinco poliedros regulares =======================
+  // Cambia: el polígono y cuántos se juntan en un vértice · Permanece: el vértice · Progresa: la suma de los ángulos ·
+  // Se reserva: los dos tetraedros pegados (caras iguales, vértices distintos) · Debe verse: regular pide lo mismo en
+  // cada vértice, y con 360° o más no hay punta; quedan cinco casos.
+  const INT = n => 180 - 360 / n;
+  const NOMP = { 3: 'triángulos equiláteros', 4: 'cuadrados', 5: 'pentágonos regulares', 6: 'hexágonos regulares', 8: 'octógonos regulares' };
+  // Los cinco: caras, aristas, vértices, lados por cara (n) y caras por vértice (m). poliedros.test.js los compara con
+  // el casco convexo de cada uno.
+  const REG = {
+    tetraedro: { C: 4, A: 6, V: 4, n: 3, m: 3, art: 'el', de: 'del' },
+    hexaedro: { C: 6, A: 12, V: 8, n: 4, m: 3, art: 'el', de: 'del' },
+    octaedro: { C: 8, A: 12, V: 6, n: 3, m: 4, art: 'el', de: 'del' },
+    dodecaedro: { C: 12, A: 30, V: 20, n: 5, m: 3, art: 'el', de: 'del' },
+    icosaedro: { C: 20, A: 30, V: 12, n: 3, m: 5, art: 'el', de: 'del' },
+  };
+  const NOMS = Object.keys(REG);
+  const SOL_REG = { tetraedro: 'tetraedro', hexaedro: 'cubo', octaedro: 'octaedro', dodecaedro: 'dodecaedro', icosaedro: 'icosaedro' };
+  const D_REG = 'Poliedro regular: caras regulares iguales y el mismo número de caras en cada vértice.';
+  const D_TABLA = 'Caras: tetraedro, 4 triángulos; hexaedro, 6 cuadrados; octaedro, 8 triángulos; dodecaedro, 12 pentágonos; icosaedro, 20 triángulos.';
+  const D_INT = 'Ángulo interior de un polígono regular de n lados: 180° · (n − 2) ÷ n.';
+  const D_VERT = 'En un vértice de un poliedro, los ángulos de las caras que se juntan suman menos de 360°.';
+  const D_PUNTAS = 'Cada arista une 2 vértices: si a cada vértice llegan m aristas, m · V = 2A.';
+  const D_NM = 'n: los lados de cada cara. m: las caras que se juntan en cada vértice, tantas como aristas llegan a él.';
+  const D_CONJ = 'Dos poliedros regulares son conjugados si cada uno tiene tantas caras como vértices tiene el otro.';
+  const vertFig = (n, q, alt) => {
+    const L = { 3: 2.7, 4: 2.4, 5: 2, 6: 1.75 }[n], ins = INT(n), regs = [];
+    for (let k = 0; k < q; k++) {
+      let p = [0, 0], dir = -90 + k * ins;
+      const v = [p];
+      for (let m = 0; m < n - 1; m++) { p = U.polar(p, L, dir); v.push(p); dir += 360 / n; }
+      regs.push({ puntos: v, color: 'o', opacidad: k % 2 ? 0.12 : 0.26 });
+    }
+    const suma = q * ins;
+    return {
+      alt: alt || `${q} ${NOMP[n]} planos alrededor de un vértice: sus ángulos suman ${suma}°; ${suma < 360 ? `queda un hueco de ${360 - suma}° y se pueden doblar en punta` : suma === 360 ? 'no queda hueco: cubren la mesa y no forman punta' : 'se montan unos sobre otros: no caben'}.`,
+      vista: { x: [-3.7, 3.7], y: [-3.7, 3.7] },
+      puntos: [pt('O', [0, 0, 0], { color: 'i' }), pt('E0', U.polar([0, 0], L, -90), { sinPunto: true }), pt('E1', U.polar([0, 0], L, -90 + suma), { sinPunto: true })],
+      regiones: regs,
+      segmentos: [{ de: 'O', a: 'E0', color: 'h', grosor: 'variable' }, { de: 'O', a: 'E1', color: 'h', grosor: 'variable' }],
+    };
+  };
+  const DOS = SOLIDOS.dosTetraedros();
+  const PRED3 = 'Dos pirámides iguales, hechas cada una con 4 triángulos equiláteros, se pegan por una cara. ¿El sólido que resulta es un poliedro regular?';
+  const dosFig = (alt, capas) => {
+    const d = solidoFig(DOS, alt, { vertices: !capas });
+    if (capas) {
+      d.puntos.forEach((q, i) => { q.sinPunto = false; q.desde = i >= 3 ? 1 : 2; if (i < 3) q.color = 'h'; });
+      d.rotulos = [{ x: 0.5, y: DOS[3][1] + 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 }, { x: 0.5, y: DOS[4][1] - 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 },
+        { x: -1.8, y: -0.55, z: 0, texto: '4 caras', color: 'h', ancla: 'end', desde: 2 }];
+    }
+    return d;
+  };
+  // Los cinco regulares en una sola figura (el dibujo de la regla): tres arriba y dos abajo, cada uno con su nombre.
+  const cincoFig = (() => {
+    const g = U.rad(TD.giro), lugar = [[-2.75, 1.35], [0, 1.35], [2.75, 1.35], [-1.45, -1.75], [1.45, -1.75]], esc = { tetraedro: 0.62, hexaedro: 0.68, octaedro: 0.6, dodecaedro: 0.62, icosaedro: 0.62 };
+    const d = { alt: 'Los cinco poliedros regulares: tetraedro, hexaedro o cubo, octaedro, dodecaedro e icosaedro.', tresD: TD, vista: { x: [-4.1, 4.1], y: [-3.4, 2.7] }, alto: 270, puntos: [], solidos: [], rotulos: [] };
+    NOMS.forEach((nom, k) => {
+      const [dx, dy] = lugar[k], des = [dx * Math.cos(g), dy / Math.cos(U.rad(TD.alza)), dx * Math.sin(g)];
+      const P = SOLIDOS[SOL_REG[nom]]().map(p => p.map((x, i) => x * esc[nom] + des[i]));
+      P.forEach((p, i) => d.puntos.push(pt(`${nom[0]}${i}`, p, { sinPunto: true })));
+      d.solidos.push({ caras: casco(P).caras.map(c => c.map(i => `${nom[0]}${i}`)) });
+      d.rotulos.push({ x: des[0], y: des[1] - 1.42 / Math.cos(U.rad(TD.alza)), z: des[2], texto: nom });
+    });
+    return d;
+  })();
+
+  // Ejemplos de la idea 3. Cuentas rehechas en poliedros.test.js con el casco convexo de cada regular y con la suma
+  // de sus ángulos calculada con coordenadas.
+  const EJ3 = [];
+  EJ3.push({ nivel: 1, titulo: 'Las aristas del octaedro',
+    figura: fig(solidoFig(SOLIDOS.octaedro(), 'Un octaedro regular; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Un adorno tiene forma de octaedro regular. ¿Cuántas aristas tiene?',
+    datos: [D_TABLA, D_LADOS],
+    solucion: [{ texto: 'El octaedro tiene 8 caras triangulares: entre todas, 8 · 3 = 24 lados. Cada arista es lado de dos caras.', ecuacion: junto([dF('A'), ' = 24 ÷ 2 = ', dF('12')]) }],
+    respuesta: [dF('12 aristas')] });
+  EJ3.push({ nivel: 1, titulo: 'Un vértice del icosaedro',
+    enunciado: 'En cada vértice de un icosaedro regular se juntan 5 triángulos equiláteros. ¿Cuánto suman los ángulos que se juntan en un vértice?',
+    datos: ['Cada ángulo de un triángulo equilátero mide 60°.'],
+    solucion: [{ texto: 'Son 5 ángulos de 60°:', ecuacion: junto(['5 · 60° = ', dH('300°')]) },
+      { texto: 'Suman menos de 360°, y por eso las cinco caras pueden cerrar una punta.' }],
+    respuesta: [dH('300°')] });
+  EJ3.push({ nivel: 1, titulo: 'Cuadrados de tres en tres',
+    enunciado: 'Las caras de un poliedro regular son cuadrados, y en cada vértice se juntan 3. ¿Cuál de los cinco es?',
+    datos: [D_TABLA],
+    solucion: [{ texto: 'De los cinco poliedros regulares, solo uno tiene caras cuadradas: el hexaedro, que es el cubo. En cada esquina de un cubo se juntan 3 caras.' }],
+    respuesta: 'El hexaedro regular, o cubo.' });
+  EJ3.push({ nivel: 1, titulo: 'Un vértice del dodecaedro',
+    enunciado: 'En cada vértice de un dodecaedro regular se juntan 3 pentágonos regulares. ¿Cuánto suman los ángulos que se juntan en un vértice?',
+    datos: ['El ángulo interior de un pentágono regular mide 108°.'],
+    solucion: [{ texto: 'Son 3 ángulos de 108°:', ecuacion: junto(['3 · 108° = ', dH('324°')]) }],
+    respuesta: [dH('324°')] });
+  EJ3.push({ nivel: 1, titulo: 'Una pirámide muy pareja',
+    figura: fig(solidoFig([...regular(4, 1.6, -0.9, 45), [0, -0.9 + 1.6, 0]], 'Una pirámide de base cuadrada cuyas caras laterales son triángulos equiláteros.')),
+    enunciado: 'Una pirámide tiene base cuadrada y sus 4 caras laterales son triángulos equiláteros. ¿Es un poliedro regular?',
+    datos: [D_REG],
+    solucion: [{ texto: 'Sus caras no son todas iguales: una es un cuadrado y las otras cuatro, triángulos. Además, en la punta se juntan 4 caras y en las esquinas de la base, 3.' }],
+    respuesta: 'No: tiene caras de dos clases.' });
+  EJ3.push({ nivel: 2, titulo: 'El icosaedro entero',
+    figura: fig(solidoFig(SOLIDOS.icosaedro(), 'Un icosaedro regular; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Un dado de 20 caras tiene forma de icosaedro regular. ¿Cuántas aristas y cuántos vértices tiene?',
+    datos: [D_TABLA, D_LADOS, D_EULER],
+    solucion: [{ texto: 'Las 20 caras son triángulos: 20 · 3 = 60 lados, y cada arista lleva dos.', ecuacion: junto([dF('A'), ' = 60 ÷ 2 = ', dF('30')]) },
+      { texto: 'Los vértices, con el teorema de Euler:', ecuacion: junto(['20 + ', dI('V'), ' = 30 + 2', FL, dI('V'), ' = ', dI('12')]) }],
+    respuesta: [dF('30 aristas'), ' y ', dI('12 vértices')] });
+  EJ3.push({ nivel: 2, titulo: 'Seis triángulos en un vértice',
+    figura: fig(vertFig(3, 6)),
+    enunciado: 'Se quiere armar un sólido juntando 6 triángulos equiláteros en cada vértice. ¿Se puede?',
+    datos: ['Cada ángulo de un triángulo equilátero mide 60°.', D_VERT],
+    solucion: [{ texto: 'Se suman los ángulos que se juntarían en un vértice:', ecuacion: junto('6 · 60° = 360°') },
+      { texto: 'Con 360° los seis triángulos dan la vuelta entera sin dejar hueco: quedan planos sobre la mesa y no se pueden doblar en punta.' }],
+    respuesta: 'No: suman 360° y quedan planos.' });
+  EJ3.push({ nivel: 2, titulo: 'Pentágonos en un vértice',
+    enunciado: '¿Cuántos pentágonos regulares, como máximo, pueden juntarse en un vértice de un poliedro?',
+    datos: [D_INT, D_VERT],
+    solucion: [{ texto: 'El ángulo interior del pentágono regular:', ecuacion: junto('180° · (5 − 2) ÷ 5 = 108°') },
+      { texto: 'Se prueba cuántos caben sin llegar a 360°:', ecuacion: junto(['3 · 108° = 324°', SEP, '4 · 108° = 432°']) },
+      { texto: 'Con 4 ya se pasan.' }],
+    respuesta: [dI('3 pentágonos')] });
+  EJ3.push({ nivel: 2, titulo: 'Los vértices del dodecaedro',
+    figura: fig(solidoFig(SOLIDOS.dodecaedro(), 'Un dodecaedro regular; las aristas de atrás van con línea discontinua.')),
+    enunciado: 'Un dodecaedro regular tiene 12 caras pentagonales, y a cada vértice llegan 3 aristas. ¿Cuántos vértices tiene?',
+    datos: [D_LADOS, D_PUNTAS],
+    solucion: [{ texto: 'Las aristas, con los lados de las caras:', ecuacion: junto(['12 · 5 = 60', FL, dF('A'), ' = 30']) },
+      { texto: 'Cada arista une 2 vértices, y a cada vértice llegan 3:', ecuacion: junto(['3 · ', dI('V'), ' = 2 · 30', FL, dI('V'), ' = ', dI('20')]) }],
+    respuesta: [dI('20 vértices')] });
+  EJ3.push({ nivel: 2, titulo: 'El conjugado del cubo',
+    enunciado: '¿Cuál es el poliedro regular conjugado del cubo?',
+    datos: [D_CONJ, D_TABLA],
+    solucion: [{ texto: 'El cubo tiene 8 vértices: su conjugado tiene 8 caras. De los cinco regulares, el de 8 caras es el octaedro.' },
+      { texto: 'Se comprueba al revés: el octaedro tiene 6 vértices y el cubo, 6 caras.' }],
+    respuesta: 'El octaedro regular.' });
+  EJ3.push({ nivel: 3, titulo: 'Cuatro triángulos por vértice',
+    enunciado: 'Las caras de un poliedro regular son triángulos, y en cada vértice se juntan 4. Sin usar la tabla, ¿cuántas caras tiene?',
+    datos: [D_EULER, D_LADOS, D_PUNTAS, D_CVA],
+    alternativas: ['6', '12', '20', '4', '8'],
+    solucion: [{ texto: 'Las caras y los vértices se escriben con las aristas:', ecuacion: junto(['3', dO('C'), ' = 2', dF('A'), SEP, '4', dI('V'), ' = 2', dF('A')]) },
+      { texto: 'Se reemplaza en Euler y sale A:', ecuacion: junto([{ frac: ['2A', '3'] }, ' + ', { frac: ['A', '2'] }, ' = A + 2', FL, dF('A'), ' = 12']) },
+      { texto: 'Con A = 12:', ecuacion: junto([dO('C'), ' = 2 · 12 ÷ 3 = ', dO('8')]) },
+      { texto: '6 son los vértices y 12, las aristas. 20 y 4 son las caras del icosaedro y del tetraedro, con 5 y 3 por vértice.' }],
+    respuesta: [dO('8 caras')] });
+  EJ3.push({ nivel: 3, titulo: 'Todos los ángulos del dodecaedro',
+    enunciado: 'Halla la suma de los ángulos interiores de todas las caras de un dodecaedro regular.',
+    datos: [D_TABLA, 'Suma de los ángulos interiores de un polígono de n lados: 180° · (n − 2).'],
+    solucion: [{ texto: 'Cada cara es un pentágono:', ecuacion: junto('180° · (5 − 2) = 540°') },
+      { texto: 'Son 12 caras:', ecuacion: junto(['12 · 540° = ', dH('6480°')]) }],
+    respuesta: [dH('6480°')] });
+  EJ3.push({ nivel: 3, titulo: 'Un icosaedro de alambre',
+    enunciado: 'Se arma un icosaedro regular con trozos de alambre, uno por arista. Cada arista mide 5 cm. ¿Cuánto alambre se usa?',
+    datos: [D_TABLA, D_LADOS],
+    alternativas: ['100 cm', '150 cm', '300 cm', '60 cm'],
+    solucion: [{ texto: 'Primero las aristas: 20 caras triangulares tienen 60 lados.', ecuacion: junto([dF('A'), ' = 60 ÷ 2 = 30']) },
+      { texto: 'Cada una mide 5 cm:', ecuacion: junto(['30 · 5 = ', dF('150 cm')]) },
+      { texto: '100 cm multiplica por las 20 caras; 300 cm, por los 60 lados sin dividir entre 2; 60 cm, por los 12 vértices.' }],
+    respuesta: [dF('150 cm')] });
+  EJ3.push({ nivel: 3, titulo: 'La cara con más lados',
+    enunciado: '¿Cuál es el mayor número de lados que puede tener cada cara de un poliedro regular?',
+    datos: [D_INT, D_VERT, 'En un vértice de un poliedro se juntan 3 caras o más.'],
+    solucion: [{ texto: 'Con el mínimo, 3 caras por vértice, se prueba el pentágono regular:', ecuacion: junto('3 · 108° = 324°') }, { texto: 'Y el hexágono regular:', ecuacion: junto('3 · 120° = 360°') },
+      { texto: 'El pentágono todavía deja hueco. Con hexágonos ya se llega a 360°, y con más lados el ángulo es mayor todavía.' }],
+    respuesta: [dO('5 lados')] });
+  EJ3.push({ nivel: 3, titulo: 'Treinta aristas',
+    enunciado: 'Un poliedro regular tiene 30 aristas y sus caras son triángulos. ¿Cuántos vértices tiene?',
+    datos: [D_EULER, D_LADOS, D_CVA],
+    alternativas: ['20', '10', '12', '30', '32'],
+    solucion: [{ texto: 'Las caras, con sus lados:', ecuacion: junto(['3', dO('C'), ' = 2 · 30', FL, dO('C'), ' = 20']) },
+      { texto: 'Con Euler:', ecuacion: junto(['20 + ', dI('V'), ' = 30 + 2', FL, dI('V'), ' = ', dI('12')]) },
+      { texto: '20 son las caras; 10 olvida el 2 de Euler; 30 son las aristas y 32, las aristas más 2.' }],
+    respuesta: [dI('12 vértices')] });
+
+  // «Ahora tú» de la idea 3. Tipos: aristas o vértices de un regular con nombre, la suma en un vértice, si un vértice
+  // se puede armar, el regular que sale de n y m (examen) y el conjugado.
+  function casoNombre3(r) {
+    // No repite los ejemplos: aristas del octaedro, el icosaedro entero ni los vértices del dodecaedro.
+    const [nom, e] = r.de([['tetraedro', 'A'], ['tetraedro', 'V'], ['hexaedro', 'A'], ['hexaedro', 'V'], ['octaedro', 'V'], ['dodecaedro', 'A']]), g = REG[nom], L = g.n * g.C;
+    const obj = r.de(['Un adorno', 'Un dado', 'Una lámpara', 'Un llavero']);
+    return { pregunta: `${obj} tiene forma de ${nom} regular. ${cuant(e)} tiene?`,
+      datos: e === 'A' ? [D_TABLA, D_LADOS] : [D_TABLA, D_LADOS, D_EULER],
+      opciones: ops(g[e], e === 'A' ? [
+        { id: 'doble', valor: L, error: 'GE-POLI3', siFuera: `Sumaste bien los lados de las ${g.C} caras: ${L}. Pero cada arista es lado de dos caras: falta dividir entre 2.` },
+        { id: 'caras', valor: g.C, error: 'GE-POLI1', siFuera: `${g.C} son las caras. Las aristas salen de sus lados: ${L} lados, y cada arista lleva dos.` },
+        { id: 'nombre', valor: g.C * g.C / 2, error: 'GE-POLI4', siFuera: `El nombre dice cuántas caras tiene, ${g.C}, no cuántos lados tiene cada cara. Cada cara tiene ${g.n} lados.` },
+        { id: 'vert', valor: g.V, error: 'GE-POLI8', siFuera: `${g.V} son los vértices. Las aristas son la mitad de los ${L} lados de las caras.` },
+        { id: 'mas2', valor: g.A + 2, error: 'GE-POLI2', siFuera: `Hallaste bien la mitad de los lados, ${g.A}: esas ya son las aristas. El 2 de Euler aquí no hace falta.` },
+      ] : [
+        { id: 'aristas', valor: g.A, error: 'GE-POLI1', siFuera: `Hallaste bien las aristas: ${L} ÷ 2 = ${g.A}. Falta el segundo paso, con Euler: V = ${g.A} + 2 − ${g.C}.` },
+        { id: 'caras', valor: g.C, error: 'GE-POLI8', siFuera: `${g.C} son las caras, lo que dice el nombre. Los vértices salen de Euler: ${g.A} + 2 − ${g.C}.` },
+        { id: 'sin2', valor: g.A - g.C, error: 'GE-POLI2', siFuera: `Hallaste bien las ${g.A} aristas y restaste las ${g.C} caras. Falta el 2: C + V = A + 2.` },
+        { id: 'doble', valor: L + 2 - g.C, error: 'GE-POLI3', siFuera: `Usaste bien Euler, pero con ${L} como aristas. Esos son los lados de las caras: las aristas son la mitad, ${g.A}.` },
+        { id: 'lados', valor: L, error: 'GE-POLI3', siFuera: `${L} son los lados de todas las caras. De ahí salen las aristas, ${g.A}, y con Euler los vértices.` },
+      ]),
+      solucion: e === 'A' ? { texto: `Las ${g.C} caras tienen ${g.n} lados cada una, y cada arista es lado de dos:`, ecuacion: junto([`${g.C} · ${g.n} = ${L}`, FL, dF('A'), ` = ${L} ÷ 2 = `, dF(`${g.A}`)]) }
+        : { texto: 'Primero las aristas y después Euler:', ecuacion: junto([dF('A'), ` = ${g.C} · ${g.n} ÷ 2 = ${g.A}`, FL, dI('V'), ` = ${g.A} + 2 − ${g.C} = `, dI(`${g.V}`)]) } };
+  }
+  function casoSuma3(r) {
+    // No repite los ejemplos (la suma en el icosaedro y en el dodecaedro): aquí se pide el hueco, o la suma en los otros.
+    const nom = r.de(NOMS), g = REG[nom], b = INT(g.n), s = g.m * b, hueco = nom === 'icosaedro' || nom === 'dodecaedro' || r() < 0.5, x = hueco ? 360 - s : s;
+    return { pregunta: `En cada vértice de un ${nom} regular se juntan ${g.m} ${NOMP[g.n]}. ${hueco ? '¿Cuánto les falta a los ángulos que se juntan en un vértice para sumar 360°?' : '¿Cuánto suman los ángulos que se juntan en un vértice?'}`,
+      datos: [D_INT],
+      opciones: ops(x, [
+        { id: 'otro', valor: hueco ? s : 360 - s, error: 'GE-POLI7', siFuera: hueco ? `Hallaste bien la suma: ${g.m} · ${b}° = ${s}°. Pero se pide lo que le falta para 360°.` : `${360 - s}° es lo que le falta a la suma para llegar a 360°. Se pide la suma: ${g.m} · ${b}°.` },
+        { id: 'cara', valor: hueco ? 360 - 180 * (g.n - 2) : 180 * (g.n - 2), error: 'GE-POLI7', siFuera: `Usaste ${180 * (g.n - 2)}°, la suma de los ángulos de una cara entera. En el vértice se junta un solo ángulo de cada cara, ${b}°, y son ${g.m} caras.` },
+        { id: 'sesenta', valor: hueco ? 360 - 60 * g.m : 60 * g.m, error: 'GE-POLI7', siFuera: `Usaste 60° para cada ángulo. Eso vale en el triángulo equilátero; aquí cada ángulo mide ${b}°.` },
+        { id: 'uno', valor: hueco ? 360 - b : b, error: 'GE-POLI7', siFuera: `Usaste un solo ángulo de ${b}°. En el vértice se juntan ${g.m}.` },
+        { id: 'exterior', valor: hueco ? 360 - g.m * 360 / g.n : g.m * 360 / g.n, error: 'GE-POLI7', siFuera: `Usaste ${360 / g.n}°, que es 360° ÷ ${g.n}: el ángulo exterior. El interior mide ${b}°.` },
+      ].filter(d => d.valor > 0 && Number.isInteger(d.valor)), v => `${v}°`),
+      solucion: { texto: `Cada ángulo interior mide 180° · (${g.n} − 2) ÷ ${g.n} = ${b}°, y se juntan ${g.m}:`, ecuacion: junto(hueco ? [`${g.m} · ${b}° = ${s}°`, FL, `360° − ${s}° = `, dH(`${x}°`)] : [`${g.m} · ${b}° = `, dH(`${x}°`)]) } };
+  }
+  function casoCabe3(r) {
+    // No repite el ejemplo de 6 triángulos ni la misión (3 pentágonos).
+    const [n, m] = r.de([[3, 4], [3, 5], [4, 3], [4, 4], [5, 4], [6, 3], [8, 3], [3, 3], [4, 5], [6, 4]]), b = INT(n), s = m * b;
+    const dice = (x, mal) => (mal ? (x < 360 ? `No: suman ${x}° y tendrían que llegar a 360°` : `Sí: suman ${x}°, y con llegar a 360° alcanza`) : x < 360 ? `Sí: suman ${x}°, menos de 360°` : x === 360 ? 'No: suman 360° y quedan planos' : `No: suman ${x}°, más de 360°`);
+    const total = m * 180 * (n - 2), ext = m * 360 / n;
+    return { pregunta: `Se quiere armar un sólido en el que se junten ${m} ${NOMP[n]} en cada vértice. ¿Se puede formar ese vértice?`,
+      datos: [D_INT, D_VERT],
+      opciones: ops({ texto: dice(s) }, [
+        { id: 'alreves', texto: dice(s, true), error: 'GE-POLI7', siFuera: s < 360 ? `Hallaste bien la suma, ${s}°. Pero justo hace falta que sea menor que 360°: el hueco es lo que deja doblar las caras en punta.` : `Hallaste bien la suma, ${s}°. Pero con 360° o más no queda hueco para doblar: las caras quedan planas o se montan.` },
+        { id: 'ext', texto: dice(ext), error: 'GE-POLI7', siFuera: `Usaste ${360 / n}°, que es 360° ÷ ${n}: el ángulo exterior. El ángulo interior mide ${b}°, y ${m} · ${b}° = ${s}°.` },
+        ...(n !== 3 ? [{ id: 'sesenta', texto: dice(60 * m), error: 'GE-POLI7', siFuera: `Usaste 60° para cada ángulo. Eso vale en el triángulo equilátero; aquí cada ángulo mide ${b}°, y ${m} · ${b}° = ${s}°.` }] : []),
+        { id: 'total', texto: dice(total), error: 'GE-POLI7', siFuera: `Usaste ${180 * (n - 2)}°, la suma de los ángulos de un polígono entero. En el vértice se junta un solo ángulo de cada uno: ${b}°.` },
+      ]),
+      solucion: { texto: `Cada ángulo interior mide ${b}°. Se suman los ${m} que se juntan y se compara con 360°:`, ecuacion: junto([`${m} · ${b}° = ${s}°`, FL, s < 360 ? `${s}° < 360°` : s === 360 ? `${s}° = 360°` : `${s}° > 360°`]) } };
+  }
+  function casoNM3(r) {
+    const nom = r.de(['tetraedro', 'hexaedro', 'dodecaedro', 'icosaedro']), g = REG[nom], e = r.de(['A', 'C', 'V']);
+    const conA = { C: `2 · ${g.A} ÷ ${g.n}`, V: `2 · ${g.A} ÷ ${g.m}` }[e];
+    const o1 = { A: 'C', C: 'V', V: 'C' }[e], o2 = { A: 'V', C: 'A', V: 'A' }[e];
+    return { pregunta: `En un poliedro regular, cada cara tiene ${g.n} lados y en cada vértice se juntan ${g.m} caras. Sin usar la tabla, ${cuant(e).replace('¿C', '¿c')} tiene?`,
+      datos: [D_EULER, D_LADOS, D_PUNTAS, D_CVA],
+      opciones: ops(g[e], [
+        { id: 'o1', valor: g[o1], error: 'GE-POLI8', siFuera: `${g[o1]} es el número de ${NOMBRE[o1]} de ese poliedro. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` },
+        { id: 'o2', valor: g[o2], error: 'GE-POLI8', siFuera: `${g[o2]} es el número de ${NOMBRE[o2]} de ese poliedro. Aquí se piden ${ART[e]} ${NOMBRE[e]}.` },
+        { id: 'prod', valor: g.n * g.m, error: 'GE-POLI1', siFuera: `Multiplicaste ${g.n} · ${g.m}. Esos números dicen cómo es cada cara y cada vértice; el total sale de juntarlos con Euler.` },
+        { id: 'sin2', valor: e === 'A' ? g.A + 2 : g[e] + 2, error: 'GE-POLI2', siFuera: 'El 2 de Euler ya está usado al despejar las aristas. No se suma otra vez al final.' },
+      ]),
+      solucion: { texto: `Con ${g.n}C = 2A y ${g.m}V = 2A, Euler queda solo con A. Después sale lo demás:`,
+        ecuacion: junto([{ frac: ['2A', `${g.n}`] }, ' + ', { frac: ['2A', `${g.m}`] }, ' = A + 2', FL, dF('A'), ` = ${g.A}`, ...(e === 'A' ? [] : [FL, colorDe[e](e), ` = ${conA} = `, colorDe[e](`${g[e]}`)])]) } };
+  }
+  function casoConj3(r) {
+    const nom = r.de(['octaedro', 'dodecaedro', 'icosaedro', 'tetraedro']), g = REG[nom];
+    return { pregunta: `¿Cuántas caras tiene el poliedro regular conjugado ${g.de} ${nom}?`,
+      datos: [D_CONJ, D_TABLA, D_LADOS, D_EULER],
+      opciones: ops(g.V, [
+        { id: 'mismas', valor: g.C, error: 'GE-POLI8', siFuera: `${g.C} son las caras ${g.de} ${nom}. Su conjugado tiene tantas caras como vértices tiene él.` },
+        { id: 'aristas', valor: g.A, error: 'GE-POLI8', siFuera: `Hallaste bien las ${g.A} aristas ${g.de} ${nom}. Su conjugado tiene esas mismas aristas, pero sus caras son tantas como los vértices ${g.de} ${nom}.` },
+        { id: 'sin2', valor: g.A - g.C, error: 'GE-POLI2', siFuera: `Hallaste bien las ${g.A} aristas y restaste las ${g.C} caras. Falta el 2 de Euler para llegar a los vértices.` },
+        { id: 'lados', valor: g.n * g.C, error: 'GE-POLI3', siFuera: `${g.n * g.C} son los lados de todas las caras ${g.de} ${nom}. De ahí salen sus aristas y, con Euler, sus vértices.` },
+        { id: 'mas2', valor: g.A + 2, error: 'GE-POLI2', siFuera: `${g.A + 2} es A + 2. Para los vértices ${g.de} ${nom} falta restarle sus ${g.C} caras.` },
+      ]),
+      solucion: { texto: `Se cuentan los vértices ${g.de} ${nom}: su conjugado tiene ese número de caras.`, ecuacion: junto([dF('A'), ` = ${g.C} · ${g.n} ÷ 2 = ${g.A}`, FL, dI('V'), ` = ${g.A} + 2 − ${g.C} = ${g.V}`, FL, dO(`${g.V} caras`)]) } };
+  }
+  function resuelveReg(s) {
+    const r = azar(s + 900);
+    if (s % 2 === 0) {
+      const nom = ['dodecaedro', 'octaedro', 'tetraedro', 'hexaedro'][(s / 2) % 4], g = REG[nom], L = g.C * g.n, obj = r.de(['Una piedra tallada', 'Un farol de papel', 'Una pieza de un juego']);
+      return {
+        enunciado: `${obj} tiene forma de ${nom} regular. ¿Cuántas aristas y cuántos vértices tiene?`,
+        datos: [D_TABLA, D_LADOS, D_EULER],
+        dibujo: fig(solidoFig(SOLIDOS[SOL_REG[nom]](), `Un ${nom} regular; las aristas de atrás van con línea discontinua.`)),
+        pasos: [
+          { tipo: 'pide', texto: 'Piden dos cuentas: las aristas y los vértices.' },
+          { tipo: 'datos', texto: `El nombre dice las caras: el ${nom} tiene ${g.C}, y cada una tiene ${g.n} lados.` },
+          { tipo: 'regla', texto: 'Los lados de todas las caras suman el doble de las aristas. Con caras y aristas, el teorema de Euler da los vértices.', ecuacion: junto([dO('C'), ' + ', dI('V'), ' = ', dF('A'), ' + 2']) },
+          { tipo: 'cuentas', texto: 'Las aristas y, con ellas, los vértices:', ecuacion: junto([`${g.C} · ${g.n} = ${L}`, FL, dF('A'), ` = ${L} ÷ 2 = `, dF(`${g.A}`), FL, dI('V'), ` = ${g.A} + 2 − ${g.C} = `, dI(`${g.V}`)]) },
+          { tipo: 'sentido', texto: `En cada vértice se juntan ${g.m} caras: contando así, ${g.C} · ${g.n} ÷ ${g.m} = ${g.V} vértices. Coincide.` },
+        ],
+        respuesta: [dF(`${g.A} aristas`), ' y ', dI(`${g.V} vértices`)],
+      };
+    }
+    const [n, m] = [[3, 5], [4, 4], [5, 4], [3, 6], [6, 3], [4, 3]][((s - 1) / 2) % 6], b = INT(n), su = m * b;
+    return {
+      enunciado: `Para una manualidad se quieren juntar ${m} ${NOMP[n]} de cartulina en cada vértice de un sólido. ¿Se puede formar ese vértice?`,
+      datos: [D_INT, D_VERT],
+      dibujo: n <= 6 && m <= 6 ? fig(vertFig(n, m, `${m} ${NOMP[n]} de cartulina, planos sobre la mesa, alrededor de un mismo vértice.`)) : null,
+      pasos: [
+        { tipo: 'pide', texto: 'Piden decidir si esas piezas pueden cerrar una punta alrededor de un vértice.' },
+        { tipo: 'datos', texto: `Son ${m} ${NOMP[n]}: todos sus ángulos interiores miden lo mismo.` },
+        { tipo: 'regla', texto: 'Los ángulos que se juntan en un vértice suman menos de 360°. Primero hace falta el ángulo interior:', ecuacion: junto(`180° · (${n} − 2) ÷ ${n} = ${b}°`) },
+        { tipo: 'cuentas', texto: 'Se suman los que se juntan y se compara con 360°:', ecuacion: junto([`${m} · ${b}° = ${su}°`, FL, su < 360 ? `${su}° < 360°` : su === 360 ? `${su}° = 360°` : `${su}° > 360°`]) },
+        { tipo: 'sentido', texto: su < 360 ? `Queda un hueco de ${360 - su}°: al doblar, el hueco se cierra y se forma la punta.` : su === 360 ? 'No queda hueco: las piezas cubren la mesa, como las losetas de un piso, y no se pueden doblar.' : `Se pasan por ${su - 360}°: las piezas se montan unas sobre otras.` },
+      ],
+      respuesta: su < 360 ? `Sí: suman ${su}°, menos de 360°.` : su === 360 ? 'No: suman 360° y quedan planos.' : `No: suman ${su}°, más de 360°.`,
+    };
+  }
+
+  // En el mundo (idea 3). «Adenoviruses», en S. Baron (ed.), Medical Microbiology, 4.ª ed. (NCBI Bookshelf, NBK8503):
+  // «The icosahedral capsid (70 to 100 nm) is made up of 252 capsomeres: 240 hexons forming the faces and 12 pentons at
+  // the vertices. Each penton bears a slender fiber» (comprobado con el buscador el 10 dic 2026).
+  const MUNDO_REG = {
+    hecho: 'Muchos virus tienen forma de icosaedro',
+    parrafos: [
+      'Visto con un microscopio electrónico, el adenovirus, uno de los virus que causan resfríos, no es una bolita: su cáscara es un icosaedro regular. Está armada con piezas de proteína que se repiten muchas veces.',
+      'La cáscara usa dos clases de piezas: las más comunes cubren las caras y las otras, llamadas pentones, van una en cada vértice. De cada pentón sale una fibra delgada, que el virus usa para engancharse a una célula.',
+    ],
+    figura: fig(solidoFig(SOLIDOS.icosaedro(), 'Un icosaedro regular, la forma de la cáscara del adenovirus.', { opaco: true })),
+    pregunta: {
+      texto: 'Si hay un pentón en cada vértice del icosaedro, ¿cuántos pentones tiene la cáscara de un adenovirus?',
+      opciones: [
+        { id: 'c', texto: '12', correcta: true },
+        { id: 'caras', texto: '20', error: 'GE-POLI8', siFuera: '20 son las caras del icosaedro. Los pentones van en los vértices, que son menos: en cada uno se juntan 5 caras.' },
+        { id: 'aristas', texto: '30', error: 'GE-POLI1', siFuera: 'Hallaste bien las aristas: 20 · 3 ÷ 2 = 30. Pero los pentones van en los vértices: con Euler, 30 + 2 − 20.' },
+        { id: 'sin5', texto: '60', error: 'GE-POLI3', siFuera: 'Contaste bien las esquinas de las 20 caras: 20 · 3 = 60. Pero en cada vértice se juntan 5 caras: cada vértice quedó contado 5 veces.' },
+      ],
+      porque: 'Hay un pentón por vértice. Las 20 caras triangulares tienen 60 esquinas y en cada vértice se juntan 5: 60 ÷ 5 = 12.',
+    },
+    fuente: '«Adenoviruses», en S. Baron (ed.), Medical Microbiology, 4.ª ed. (NCBI Bookshelf, NBK8503).',
+  };
+
+  const regIdea = {
+    id: 'regulares',
+    titulo: 'Los cinco poliedros regulares',
+    pregunta: '¿Qué hace regular a un poliedro, y por qué hay solo cinco?',
+    temas: ['Poliedros regulares'],
+    pieza: GF,
+    aprendizaje: 'Regular pide caras regulares iguales y el mismo número en cada vértice; como los ángulos de un vértice suman menos de 360°, hay cinco.',
+    actividad: 'Juntar polígonos iguales alrededor de un vértice y ver cuándo cierran en punta.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Adornos de cartulina', texto: 'Para armar un adorno se recortan polígonos regulares iguales de cartulina: triángulos equiláteros, cuadrados o pentágonos. Se pegan lado con lado alrededor de una esquina y se doblan hasta cerrar una punta.',
+          pieza: GF, dibujo: fig(vertFig(4, 3, 'Tres cuadrados de cartulina pegados lado con lado alrededor de una esquina, todavía planos sobre la mesa; entre el primero y el último queda un hueco.')) },
+        { titulo: 'El ángulo de cada pieza', texto: 'En un polígono regular, todos los ángulos interiores miden lo mismo: 60° en el triángulo equilátero, 90° en el cuadrado, 108° en el pentágono y 120° en el hexágono.' },
+        { titulo: '¿Y un sólido regular?', texto: 'Un polígono es regular cuando tiene todos sus lados iguales y todos sus ángulos iguales. De un sólido también se dice que es regular cuando es igual por todas partes. Después de jugar vas a decidir qué hay que pedirle.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a juntar piezas iguales alrededor de un vértice, planas sobre la mesa. Mira el hueco que queda entre la primera y la última: al doblar las piezas, ese hueco se cierra y se forma la punta.' },
+      ],
+    },
+    ejemplos: EJ3,
+    juega: {
+      pieza: GF,
+      consigna: 'Piezas de cartulina iguales alrededor de un vértice, planas sobre la mesa. Cambia la pieza y cuántas se juntan.',
+      mision: { texto: 'Deja un hueco de exactamente 36° alrededor del vértice.', logrado: v => 360 - v.m * INT(+v.n) === 36,
+        bien: 'Listo: tres pentágonos suman 324° y dejan 36° para doblar.' },
+      voz: 'Mira cuánto suman los ángulos alrededor del vértice.',
+      leyenda: [
+        { s: dI('m'), t: 'cuántas piezas se juntan en el vértice' },
+        { s: dH('—'), t: 'los dos bordes que se unen al doblar' },
+      ],
+      controles: [
+        { id: 'n', etiqueta: 'pieza', opciones: [{ valor: 3, texto: 'triángulo' }, { valor: 4, texto: 'cuadrado' }, { valor: 5, texto: 'pentágono' }, { valor: 6, texto: 'hexágono' }] },
+        { id: 'm', etiqueta: 'm, piezas en el vértice', min: 3, max: 6, paso: 1, inicio: 3, unidad: '', decimales: 0, color: 'c-i' },
+      ],
+      dibujo: v => ({ datos: vertFig(+v.n, v.m), estado: {} }),
+      lectura: v => { const b = INT(+v.n), s = v.m * b; return [junto([dI(`${v.m}`), ` · ${b}° = `, dH(`${s}°`)]), SEP, s < 360 ? junto(`hueco de ${360 - s}°`) : s === 360 ? 'sin hueco' : junto(`se pasan por ${s - 360}°`)]; },
+      minimo: 5,
+    },
+    predice: {
+      pregunta: PRED3,
+      datos: ['Por fuera quedan 6 caras: todas son triángulos equiláteros iguales.', 'El sólido que resulta no tiene huecos ni partes hundidas.'],
+      voz: 'Mira las caras, y mira también los vértices.',
+      opciones: [
+        { id: 'c', texto: 'No: en unos vértices se juntan 3 caras y en otros, 4', correcta: true },
+        { id: 'caras', texto: 'Sí: todas sus caras son triángulos equiláteros iguales', error: 'GE-POLI6', siFuera: 'Es cierto: las 6 caras son iguales y regulares. Pero regular también pide lo mismo en cada vértice, y aquí en dos vértices se juntan 3 caras y en los otros tres, 4.' },
+        { id: 'convexo', texto: 'Sí: es convexo y todas sus aristas miden lo mismo', error: 'GE-POLI6', siFuera: 'Es cierto que es convexo y que sus aristas son iguales. Pero eso no basta: en dos vértices se juntan 3 caras y en los otros tres, 4.' },
+        { id: 'union', texto: 'No: un sólido armado pegando otros dos nunca es regular', error: 'GE-POLI6', siFuera: 'Acertaste en que no es regular, pero no por estar pegado: dos pirámides de base cuadrada con caras equiláteras arman uno que sí lo es. Falla porque sus vértices no son todos iguales.' },
+      ],
+      dibujo: fig(dosFig('Dos pirámides de caras triangulares iguales pegadas por una cara: el sólido tiene 5 vértices, una punta arriba, otra abajo y tres en el medio.')),
+      revelar: fig(dosFig('El mismo sólido: en la punta de arriba y en la de abajo se juntan 3 caras; en cada uno de los tres vértices del medio, 4.', true), { corte: 2 }),
+      coincide: 'Coincide: en las dos puntas se juntan 3 caras y en los vértices del medio, 4.',
+      noCoincide: 'Revisemos: en las dos puntas se juntan 3 caras; en los tres vértices del medio, 4. No pasa lo mismo en todos.',
+    },
+    mira: {
+      pieza: GF,
+      datos: dosFig('El sólido de las dos pirámides pegadas: las puntas, en turquesa, juntan 3 caras; los tres vértices del medio, en carmín, juntan 4.', true),
+      voz: 'Vértice por vértice.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Sus 6 caras son triángulos equiláteros iguales, y es convexo. Hasta ahí, todo parejo.' },
+        { estado: { corte: 1 }, texto: 'En la punta de arriba y en la de abajo se juntan 3 caras.' },
+        { estado: { corte: 2 }, texto: 'En cada uno de los tres vértices del medio se juntan 4 caras. No pasa lo mismo en todos los vértices: el sólido no es regular.' },
+        { estado: { corte: 2 }, texto: 'Un poliedro regular pide caras regulares iguales y el mismo número de caras en cada vértice. Además, los ángulos de un vértice suman menos de 360°: si no, no queda hueco para doblar.' },
+        { estado: { corte: 2 }, texto: 'Con triángulos equiláteros pueden juntarse 3, 4 o 5 en cada vértice. Con 6 ya suman 360°.', ecuacion: junto(['3 · 60° = 180°', SEP, '4 · 60° = 240°', SEP, '5 · 60° = 300°']) },
+        { estado: { corte: 2 }, texto: 'Con cuadrados o con pentágonos solo pueden juntarse 3. Tres hexágonos ya suman 360°. Quedan cinco casos, y los cinco se pueden armar.', ecuacion: junto(['3 · 90° = 270°', SEP, '3 · 108° = 324°', SEP, '3 · 120° = 360°']) },
+      ],
+    },
+    regla: {
+      texto: 'Un poliedro regular tiene por caras polígonos regulares iguales, y en cada vértice se junta el mismo número de caras. Los ángulos que se juntan en un vértice suman menos de 360°. Por eso hay solo cinco. Aquí n es el número de lados de cada cara y m, el de caras por vértice.',
+      ecuacion: NOMS.flatMap((nom, k) => [...(k ? ['   '] : []), { llave: junto(['n = ', `${REG[nom].n}`, ', ', dI('m'), ` = ${REG[nom].m}`]), nota: `${nom === 'hexaedro' ? 'hexaedro o cubo' : nom}: ${REG[nom].C} caras` }]),
+      condicion: 'las caras son polígonos regulares iguales y en todos los vértices se junta el mismo número de caras. Con caras iguales y vértices distintos, como al pegar dos tetraedros, no es regular.',
+      voz: 'Caras iguales y vértices iguales: las dos cosas.',
+      dibujo: fig(cincoFig),
+    },
+    mundo: MUNDO_REG,
+    resuelve: { pieza: GF, generar: resuelveReg },
+    ahoraTu: {
+      pieza: GF,
+      voz: 'El nombre te dice las caras; lo demás se calcula.',
+      generar(s) { return conCuatro([casoNombre3, casoSuma3, casoCabe3, casoNM3, casoConj3][s % 5], azar(s + 7), firmasDe(EJ3, [PRED3])); },
+    },
+  };

@@ -1,0 +1,315 @@
+
+  // ======================= Idea 1: suma a producto =======================
+  // Cambia: el ángulo β de la canastilla Q (P queda en 30°). · Permanece: la rueda de radio 1 y la canastilla P.
+  // · Progresa: el punto medio M, que se mete en la rueda cuando Q se aleja de P. · Se reserva: dos pares con la misma
+  // semisuma (la predicción): P no se mueve, así que el juego no los deja comparar. · Debe verse: que la suma de las dos
+  // alturas es el doble de la altura de M.
+  const NOM = { sen: 'seno', cos: 'coseno' }, NOMS = { sen: 'senos', cos: 'cosenos' };
+  function dosCan(a, b, o = {}) {
+    const [mx, my] = medio(a, b), s = (a + b) / 2, enCentro = Math.hypot(mx, my) < 1e-9;
+    return RUEDA(o.objeto || 'rueda', {
+      arcos: o.arcos === false ? [] : [giro(0, a, 0.22, 'α'), giro(0, b, 0.4, 'β')],
+      rayos: o.rayos || [],
+      segmentos: [
+        ...(o.pq === false ? [] : [{ de: [C(a), S(a)], a: [C(b), S(b)], grosor: 'contorno' }]),
+        ...altura(C(a), S(a), { grosor: 'contorno' }), ...altura(C(b), S(b), { grosor: 'contorno' }),
+        ...(o.m === false ? [] : altura(mx, my)),
+        ...(o.segmentos || []),
+      ],
+      puntos: [enAro(a, o.p || 'P'), enAro(b, o.q || 'Q'),
+        ...(o.m === false ? [] : [{ x: mx, y: my, rotulo: 'M', lado: o.ladoM ? o.ladoM : enCentro ? 'se' : C(s) * mx + S(s) * my >= 0 ? ladoDe(s) : ladoDe(s + 180) }]),
+        ...(o.puntos || [])],
+      rotulos: o.rotulos || [],
+      alt: o.alt || `Rueda de la fortuna de radio 1 con la canastilla P en ${a}° y la canastilla Q en ${b}°; su punto medio M está a una altura de ${fx(my)} sobre el centro, la mitad de la suma de las dos alturas`,
+    });
+  }
+  const juego1 = val => dosCan(30, val.b);
+  function lectura1(b) {
+    const suma = S(30) + S(b);
+    return [`altura de M ${igu(suma / 2)} ${fx(suma / 2)}`, SEP, 'sen ', AL, ' + sen ', BE, ` ${igu(suma)} ${fx(suma)}: el doble`];
+  }
+  const D1 = {
+    sp: 'sen α + sen β = 2 sen((α + β)/2) cos((α − β)/2).',
+    cp: 'cos α + cos β = 2 cos((α + β)/2) cos((α − β)/2).',
+    fc: 'Factor común: ab + a = a(b + 1).',
+  };
+  const fD1 = fn => (fn === 'sen' ? D1.sp : D1.cp);
+  // Ejemplos de la idea 1. Cuentas rehechas aparte en transformaciones-trigonometricas.test.js con el juez de
+  // plantillas/trig-transformaciones/juez.js (evalúa el texto del enunciado y el de la respuesta con Math.sin y Math.cos);
+  // cada alternativa incorrecta de nivel 3, desde su error (tabla DISTRACTORES de la prueba).
+  const EJEMPLOS_1 = [
+    { nivel: 1, titulo: 'Semisuma y semidiferencia', enunciado: 'Halla la semisuma y la semidiferencia de 70° y 30°.',
+      datos: [DN.semis],
+      solucion: [{ texto: 'La semisuma es la mitad de la suma y la semidiferencia, la mitad de la resta:', ecuacion: [{ frac: ['70° + 30°', '2'] }, ' = 50°', SEP, { frac: ['70° − 30°', '2'] }, ' = 20°'] }],
+      respuesta: ['Semisuma ', dH('50°'), ' y semidiferencia ', dH('20°')] },
+    { nivel: 1, titulo: 'Dos senos a producto', enunciado: 'Escribe sen 70° + sen 30° como producto.',
+      datos: [D1.sp],
+      solucion: [{ texto: 'La semisuma es 50° y la semidiferencia, 20°. En la suma de senos, el seno lleva la semisuma y el coseno, la semidiferencia:', ecuacion: ['sen 70° + sen 30° = 2 sen 50° cos 20°'] }],
+      respuesta: [dF('2 sen 50° cos 20°')] },
+    { nivel: 1, titulo: 'Dos cosenos a producto', enunciado: 'Escribe cos 80° + cos 20° como producto.',
+      datos: [D1.cp],
+      solucion: [{ texto: 'La semisuma es 50° y la semidiferencia, 30°. En la suma de cosenos los dos factores son cosenos:', ecuacion: ['cos 80° + cos 20° = 2 cos 50° cos 30°'] }],
+      respuesta: [dF('2 cos 50° cos 30°')] },
+    { nivel: 1, titulo: 'Con una letra', enunciado: 'Escribe sen 5x + sen 3x como producto.',
+      datos: [D1.sp],
+      solucion: [{ texto: 'Los ángulos son 5x y 3x. Su semisuma es 4x y su semidiferencia, x:', ecuacion: [{ frac: ['5x + 3x', '2'] }, ' = 4x', SEP, { frac: ['5x − 3x', '2'] }, ' = x', SEP, 'sen 5x + sen 3x = 2 sen 4x cos x'] }],
+      respuesta: [dF('2 sen 4x cos x')] },
+    { nivel: 1, titulo: 'Semidiferencia negativa', enunciado: 'Escribe cos 2x + cos 8x como producto.',
+      datos: [D1.cp, DN.par],
+      solucion: [{ texto: 'La semisuma es 5x. La semidiferencia sale negativa, −3x, pero el coseno de un ángulo y el de su opuesto valen lo mismo:', ecuacion: ['cos 2x + cos 8x = 2 cos 5x cos(−3x) = 2 cos 5x cos 3x'] }],
+      respuesta: [dF('2 cos 5x cos 3x')] },
+    { nivel: 2, titulo: 'Valor exacto con senos', enunciado: 'Calcula sen 75° + sen 15°.',
+      datos: [D1.sp, DN.not],
+      solucion: [{ texto: 'Ni 75° ni 15° son notables, pero su semisuma, 45°, y su semidiferencia, 30°, sí:', ecuacion: ['sen 75° + sen 15° = 2 sen 45° cos 30°'] },
+        { texto: 'Se reemplazan los valores notables:', ecuacion: ['2 · √2/2 · √3/2 = √6/2'] }],
+      respuesta: [dF('√6/2')] },
+    { nivel: 2, titulo: 'Valor exacto con cosenos', enunciado: 'Calcula cos 105° + cos 15°.',
+      datos: [D1.cp, DN.not],
+      solucion: [{ texto: 'La semisuma es 60° y la semidiferencia, 45°:', ecuacion: ['cos 105° + cos 15° = 2 cos 60° cos 45°'] },
+        { texto: 'Con los valores notables, el 2 se va con el 1/2:', ecuacion: ['2 · 1/2 · √2/2 = √2/2'] }],
+      respuesta: [dF('√2/2')] },
+    { nivel: 2, titulo: 'Un seno y un coseno', enunciado: 'Escribe sen 50° + cos 20° como producto.',
+      datos: [D1.sp, DN.cof, 'sen 60° = √3/2.'],
+      solucion: [{ texto: 'La fórmula pide dos senos. El coseno de 20° es el seno de su complemento, 70°:', ecuacion: ['sen 50° + cos 20° = sen 50° + sen 70°'] },
+        { texto: 'Ahora la semisuma es 60° y la semidiferencia, −10°, cuyo coseno es el de 10°:', ecuacion: ['2 sen 60° cos 10° = √3 cos 10°'] }],
+      respuesta: [dF('√3 cos 10°')] },
+    { nivel: 2, titulo: 'Dos canastillas', enunciado: 'En una rueda de la fortuna de 10 m de radio, una canastilla está a 80° y otra a 40°, medidos desde la derecha. ¿Cuánto suman sus alturas sobre el centro?',
+      datos: [D1.sp, 'La altura sobre el centro es el radio por el seno del ángulo.', 'sen 60° ≈ 0,866 y cos 20° ≈ 0,940.'],
+      figura: fig(dosCan(80, 40, { arcos: false, m: false, pq: false, p: '80°', q: '40°', alt: 'Rueda de la fortuna con una canastilla a 80° y otra a 40°, cada una con su altura sobre el centro' })),
+      solucion: [{ texto: 'Cada altura es 10 m por el seno de su ángulo. Se saca el 10 y se transforma la suma, con semisuma 60° y semidiferencia 20°:', ecuacion: ['10 · (sen 80° + sen 40°) = 10 · 2 sen 60° cos 20°'] },
+        { texto: 'Se reemplazan los valores aproximados:', ecuacion: ['10 · 2 · 0,866 · 0,940 ≈ 16,3 m'] }],
+      respuesta: ['Unos ', dF('16,3 m')] },
+    { nivel: 2, titulo: 'Queda un solo coseno', enunciado: 'Simplifica E = cos 80° + cos 40°.',
+      datos: [D1.cp, 'cos 60° = 1/2.'],
+      solucion: [{ texto: 'La semisuma es 60° y la semidiferencia, 20°:', ecuacion: ['E = 2 cos 60° cos 20°'] },
+        { texto: 'Como cos 60° vale 1/2, el 2 desaparece y queda un solo coseno:', ecuacion: ['E = 2 · 1/2 · cos 20° = cos 20°'] }],
+      respuesta: ['E = ', dF('cos 20°')] },
+    { nivel: 3, titulo: 'Tres términos', enunciado: 'Simplifica E = sen x + sen 3x + sen 5x.',
+      alternativas: ['sen 3x (1 + 2 cos 2x)', 'sen 9x', '3 sen 3x', '2 sen 3x cos 2x', 'sen 3x (1 + cos 2x)'],
+      datos: [D1.sp, D1.fc],
+      solucion: [{ texto: 'Se juntan los extremos, que tienen como semisuma el ángulo del medio, 3x:', ecuacion: ['sen x + sen 5x = 2 sen 3x cos 2x'] },
+        { texto: 'Se suma el término del medio y se saca sen 3x como factor común:', ecuacion: ['E = 2 sen 3x cos 2x + sen 3x = sen 3x (1 + 2 cos 2x)'] },
+        { texto: [neg('B'), ' suma los tres ángulos. ', neg('C'), ' cuenta los tres términos como si valieran sen 3x. ', neg('D'), ' olvida sumar el término del medio. ', neg('E'), ' pierde el 2 de la fórmula.'] }],
+      respuesta: [neg('A'), ': ', 'E = ', dF('sen 3x (1 + 2 cos 2x)')] },
+    { nivel: 3, titulo: 'Cuatro senos', enunciado: 'Simplifica E = sen 10° + sen 30° + sen 50° + sen 70°.',
+      alternativas: ['2 sen 40° cos 20° cos 10°', '4 sen 40° cos 20° cos 10°', 'sen 160°', '4 sen 40° cos 30° cos 10°', '2 sen 40° cos 20°'],
+      datos: [D1.sp, D1.cp],
+      solucion: [{ texto: 'Se agrupa de a dos, cada par con semisuma 40°: el primero con el último y los dos del medio.', ecuacion: ['sen 10° + sen 70° = 2 sen 40° cos 30°', SEP, 'sen 30° + sen 50° = 2 sen 40° cos 10°'] },
+        { texto: 'Se saca 2 sen 40° y queda una suma de cosenos, que también se transforma:', ecuacion: ['E = 2 sen 40° (cos 30° + cos 10°)', SEP, 'E = 2 sen 40° · 2 cos 20° cos 10°'] },
+        { texto: [neg('A'), ' pierde el 2 de la segunda transformación. ', neg('C'), ' suma los cuatro ángulos. ', neg('D'), ' multiplica cos 30° por cos 10° en vez de sumarlos. ', neg('E'), ' pierde además un coseno.'] }],
+      respuesta: [neg('B'), ': ', 'E = ', dF('4 sen 40° cos 20° cos 10°')] },
+    { nivel: 3, titulo: 'Tres cosenos', enunciado: 'Calcula E = cos 20° + cos 100° + cos 140°.',
+      alternativas: ['cos 260°', 'cos 40°', '0', '2 cos 40°'],
+      datos: [D1.cp, 'cos 60° = 1/2.', DN.sup],
+      solucion: [{ texto: 'Los dos primeros tienen semisuma 60° y semidiferencia −40°:', ecuacion: ['cos 20° + cos 100° = 2 cos 60° cos 40° = cos 40°'] },
+        { texto: 'El tercero se reduce al primer cuadrante: es el opuesto de cos 40°, y se cancela con lo anterior.', ecuacion: ['cos 140° = −cos 40°', SEP, 'E = cos 40° − cos 40° = 0'] },
+        { texto: [neg('A'), ' suma los tres ángulos. ', neg('B'), ' se detiene antes de sumar cos 140°. ', neg('D'), ' toma cos 140° igual a cos 40°, sin el signo.'] }],
+      respuesta: [neg('C'), ': ', 'E = ', dF('0')] },
+    { nivel: 3, titulo: 'Con dos condiciones', enunciado: 'Si α + β = 120° y cos((α − β)/2) = 3/4, ¿cuánto vale sen α + sen β?',
+      alternativas: ['3/4', '√3/2', '3√3/8', '3√3/4'],
+      datos: [D1.sp, 'sen 60° = √3/2 y cos 60° = 1/2.'],
+      solucion: [{ texto: 'No hace falta hallar α ni β: la fórmula solo pide la semisuma, que es 60°, y el coseno de la semidiferencia, que es dato.', ecuacion: ['sen α + sen β = 2 sen 60° · 3/4'] },
+        { texto: 'Se reemplaza el valor notable:', ecuacion: ['2 · √3/2 · 3/4 = 3√3/4'] },
+        { texto: [neg('A'), ' usa cos 60° en vez de sen 60°: 2 · 1/2 · 3/4. ', neg('B'), ' responde sen 120°, el seno de la suma. ', neg('C'), ' olvida el 2.'] }],
+      respuesta: [neg('D'), ': ', dF('3√3/4')] },
+    { nivel: 3, titulo: 'La mayor suma', enunciado: 'Dos ángulos α y β suman 90°. ¿Cuál es el mayor valor que puede tomar sen α + sen β?',
+      alternativas: ['1', '2', '√2/2', '(1 + √3)/2', '√2'],
+      datos: [D1.sp, 'sen 45° = √2/2.', 'El mayor valor de un coseno es 1, cuando su ángulo es 0°.'],
+      solucion: [{ texto: 'La semisuma es fija, 45°. Lo único que cambia es el coseno de la semidiferencia:', ecuacion: ['sen α + sen β = 2 sen 45° cos((α − β)/2) = √2 cos((α − β)/2)'] },
+        { texto: 'Ese coseno vale 1 como máximo, cuando α y β son iguales. La mayor suma es √2.' },
+        { texto: [neg('A'), ' responde sen 90°. ', neg('B'), ' supone que los dos senos llegan a 1 a la vez. ', neg('C'), ' olvida el 2. ', neg('D'), ' prueba solo con 60° y 30°.'] }],
+      respuesta: [neg('E'), ': ', dF('√2')] },
+  ];
+  const MUNDO1 = {
+    hecho: 'Dos notas casi iguales suenan como una',
+    parrafos: [
+      'Para afinar una guitarra se hacen sonar a la vez dos notas que deberían ser iguales. Si una vibra unas 440 veces por segundo y la otra unas 444, no se oyen dos notas: se oye una sola, y su volumen sube y baja varias veces por segundo.',
+      ['Cada nota mueve el aire como un seno, y al oído llega la suma de los dos. La regla convierte esa suma en un producto de dos factores:',
+        { linea: ['sen ', AL, ' + sen ', BE, ' = 2 sen ', SEMIS, ' cos ', SEMID] },
+        'El seno de la semisuma es la nota que se oye, la del promedio. El coseno de la semidiferencia cambia mucho más despacio y hace de volumen: por eso el sonido late.'],
+    ],
+    pregunta: {
+      texto: 'Dos notas vibran unas 330 y unas 334 veces por segundo. Según la regla, ¿cuántas veces por segundo vibra la nota que se oye?',
+      opciones: [
+        { id: 'c', texto: 'Unas 332: el promedio de las dos', correcta: true },
+        { id: 'suma', texto: 'Unas 664: la suma de las dos', error: 'TR16', siFuera: 'Los números de adentro sí se suman, pero la regla pide la semisuma: la mitad. Con 664, la nota sonaría el doble de aguda que cada una.' },
+        { id: 'resta', texto: 'Unas 4: la resta de las dos', error: 'TRF-CRUCE', siFuera: 'La resta sí aparece en la regla, pero dentro del coseno, que es el factor del volumen. La nota que se oye sale del seno de la semisuma.' },
+        { id: 'semi', texto: 'Unas 2: la mitad de la resta', error: 'TRF-CRUCE', siFuera: 'Esa es la semidiferencia, y va dentro del coseno: marca cómo sube y baja el volumen. La nota que se oye sale de la semisuma.' },
+      ],
+      porque: 'El factor rápido es el seno de la semisuma, y la semisuma de 330 y 334 es 332. El otro factor, el coseno de la semidiferencia, solo sube y baja el volumen.',
+    },
+    fuente: 'OpenStax, «University Physics», volumen 1, sección 17.6, «Beats» (pulsaciones).',
+  };
+  // ---------- «Así se resuelve» de la idea 1: el valor exacto de una suma con ángulos que no son notables ----------
+  function resuelve1(fn, a, b) {
+    const s = (a + b) / 2, d = (a - b) / 2, fs = NOT(fn, s), cd = NOT('cos', d), ok = exM(EX(2), fs, cd);
+    const va = (fn === 'sen' ? S : C)(a), vb = (fn === 'sen' ? S : C)(b);
+    return {
+      enunciado: [`Calcula ${fn} ${a}° + ${fn} ${b}°.`],
+      datos: [fD1(fn), DN.not, DN.sup],
+      pasos: [
+        { tipo: 'pide', texto: ['Piden el valor exacto de una suma de dos ', NOMS[fn], ', sin calculadora.'] },
+        { tipo: 'datos', texto: [`Ni ${a}° ni ${b}° son ángulos notables. Pero su semisuma y su semidiferencia sí lo son:`], ecuacion: [{ frac: [`${a}° + ${b}°`, '2'] }, ` = ${s}°`, SEP, { frac: [`${a}° − ${b}°`, '2'] }, ` = ${d}°`] },
+        { tipo: 'regla', texto: [`Una suma de ${NOMS[fn]} es el doble del ${NOM[fn]} de la semisuma por el coseno de la semidiferencia.`], ecuacion: [`${fn} `, AL, ` + ${fn} `, BE, ` = 2 ${fn} `, SEMIS, ' cos ', SEMID] },
+        { tipo: 'cuentas', texto: [`Se reemplazan ${s}° y ${d}°, y después sus valores notables${s > 90 || d > 90 ? ', con el signo de su cuadrante' : ''}:`], ecuacion: [`2 ${fn} ${s}° cos ${d}°`, SEP, `2 · ${par(exT(fs))} · ${par(exT(cd))} = ${exT(ok)}`] },
+        { tipo: 'sentido', texto: [`Con calculadora, ${fn} ${a}° ≈ ${fx(va)} y ${fn} ${b}° ≈ ${fx(vb)}: su suma es unos ${fx(va + vb)}, y ${exT(ok)} ≈ ${fx(exV(ok))}. Coinciden.`] },
+      ],
+      respuesta: [dF(exT(ok))],
+    };
+  }
+  const RES1 = [['sen', 105, 15], ['cos', 165, 75], ['cos', 195, 75], ['sen', 255, 15], ['cos', 75, 15], ['sen', 165, 75]];
+  // ---------- «Ahora tú» de la idea 1 ----------
+  // A (nivel 1): qué producto es. Errores: TR16, TRF-CRUCE, TRF-SIN-DOS, TRF-SIN-MITAD.
+  function casoForma1(rr) {
+    const fn = rr.uno(['sen', 'cos']), s = 10 * rr.ent(3, 8), d = 10 * rr.ent(1, 3);
+    if (s === d || s + d === 90 || s === 90) return null;   // con esos ángulos dos opciones valdrían lo mismo
+    const a = s + d, b = s - d, ok = `2 ${fn} ${s}° cos ${d}°`;
+    return {
+      pregunta: [`¿Qué producto es igual a ${fn} ${a}° + ${fn} ${b}°?`], datos: [fD1(fn)],
+      opciones: opcionesTR(ok, [
+        ['lineal', `${fn} ${a + b}°`, 'TR16', `Sumaste los ángulos: ${a}° + ${b}° = ${a + b}°. Eso serviría si el ${NOM[fn]} de una suma fuera la suma de los ${NOMS[fn]}, y no lo es: faltan el 2 y el segundo factor.`],
+        ['cruce', fn === 'sen' ? `2 cos ${s}° sen ${d}°` : `2 sen ${s}° sen ${d}°`, 'TRF-CRUCE', fn === 'sen'
+          ? 'La semisuma y la semidiferencia están bien. Pero en una suma de senos, el seno lleva la semisuma y el coseno, la semidiferencia.'
+          : 'La semisuma y la semidiferencia están bien. Pero en una suma de cosenos los dos factores son cosenos; dos senos salen de una resta.'],
+        ['sindos', `${fn} ${s}° cos ${d}°`, 'TRF-SIN-DOS', `Los ángulos y las razones están bien. Falta el 2: la suma de dos ${fn === 'sen' ? 'alturas' : 'avances'} es el doble de ${fn === 'sen' ? 'la altura' : 'el avance'} del punto medio.`],
+        ['sinmitad', `2 ${fn} ${a + b}° cos ${a - b}°`, 'TRF-SIN-MITAD', `Las razones y el 2 están bien. Falta sacar la mitad: van la semisuma, ${s}°, y la semidiferencia, ${d}°, no la suma ni la resta enteras.`],
+      ]),
+      solucion: { texto: 'Se sacan la semisuma y la semidiferencia, y se ponen en la fórmula.', ecuacion: [{ frac: [`${a}° + ${b}°`, '2'] }, ` = ${s}°`, SEP, { frac: [`${a}° − ${b}°`, '2'] }, ` = ${d}°`, SEP, `${fn} ${a}° + ${fn} ${b}° = `, dF(ok)] },
+    };
+  }
+  // B (nivel 2): el valor exacto. Los ítems tt-01 de la prueba del curso no salen. Errores: TRF-SIN-DOS, TRF-CRUCE, TR16, TRF-SIGNO.
+  const PARES_N = [[105, 15], [75, 15], [165, 75], [165, 105], [195, 75], [195, 105], [255, 15], [285, 15]];
+  const FUERA1 = new Set(['sen 165° + sen 105°', 'sen 195° + sen 105°']);
+  const sgn = e => (e.n > 0 ? 'positivo' : 'negativo');
+  function casoValor1(rr) {
+    const [a, b] = rr.uno(PARES_N), fn = rr.uno(['sen', 'cos']), s = (a + b) / 2, d = (a - b) / 2, E = `${fn} ${a}° + ${fn} ${b}°`;
+    if (FUERA1.has(E)) return null;
+    const fs = NOT(fn, s), cd = NOT('cos', d), ok = exM(EX(2), fs, cd);
+    const sinDos = exM(fs, cd), cruce = exM(EX(2), NOT(otra(fn), s), NOT('sen', d)), lineal = NOT(fn, a + b);
+    return {
+      pregunta: [`¿Cuánto vale ${E}?`], datos: [fD1(fn), DN.not, DN.sup],
+      opciones: opcionesTR(exT(ok), [
+        ['sindos', exT(sinDos), 'TRF-SIN-DOS', `Los valores notables están bien: ${fn} ${s}° · cos ${d}° da ${exT(sinDos)}. Falta el 2 de la fórmula.`],
+        ['cruce', exT(cruce), 'TRF-CRUCE', `La semisuma, ${s}°, y la semidiferencia, ${d}°, están bien. Pero cruzaste las razones: 2 ${otra(fn)} ${s}° sen ${d}° da ${exT(cruce)}.`],
+        ['lineal', exT(lineal), 'TR16', `Sumaste los ángulos: ${fn} ${a + b}° = ${exT(lineal)}. Una suma de ${NOMS[fn]} no es el ${NOM[fn]} de la suma de los ángulos.`],
+        ['signo', exT(exN(ok)), 'TRF-SIGNO', `El tamaño está bien. Revisa los signos: ${fn} ${s}° es ${sgn(fs)} y cos ${d}° es ${sgn(cd)}; su producto es ${sgn(ok)}.`],
+      ]),
+      solucion: { texto: `La semisuma es ${s}° y la semidiferencia, ${d}°. Se reemplazan sus valores notables.`, ecuacion: [`2 ${fn} ${s}° cos ${d}° = 2 · ${par(exT(fs))} · ${par(exT(cd))} = `, dF(exT(ok))] },
+    };
+  }
+  // C (nivel 3): tres términos con factor común. Errores: TR16, TRF-PROMEDIO, TRF-OLVIDA, TRF-SIN-DOS.
+  const TRIOS = [[1, 3, 5], [2, 4, 6], [1, 4, 7], [2, 5, 8], [3, 5, 7], [1, 5, 9], [2, 6, 10], [3, 6, 9]];
+  function casoFactor1(rr) {
+    const [p, q, r] = rr.uno(TRIOS), fn = rr.uno(['sen', 'cos']), k = (r - p) / 2;
+    const E = `${fn} ${nx(p)} + ${fn} ${nx(q)} + ${fn} ${nx(r)}`, ext = `2 ${fn} ${nx(q)} cos ${nx(k)}`, ok = `${fn} ${nx(q)} (1 + 2 cos ${nx(k)})`;
+    return {
+      pregunta: [`Simplifica E = ${E}.`], datos: [fD1(fn), D1.fc],
+      opciones: opcionesTR(ok, [
+        ['lineal', `${fn} ${nx(p + q + r)}`, 'TR16', `Sumaste los tres ángulos: ${nx(p)} + ${nx(q)} + ${nx(r)} = ${nx(p + q + r)}. Pero una suma de ${NOMS[fn]} no es el ${NOM[fn]} de la suma de los ángulos.`],
+        ['iguales', `3 ${fn} ${nx(q)}`, 'TRF-PROMEDIO', `${nx(q)} sí es el ángulo del medio. Pero los tres términos no valen lo mismo: los dos de los extremos juntos dan ${ext}.`],
+        ['olvida', ext, 'TRF-OLVIDA', `Los extremos están bien transformados. Falta sumar el término del medio, ${fn} ${nx(q)}, y sacar factor común.`],
+        ['sindos', `${fn} ${nx(q)} (1 + cos ${nx(k)})`, 'TRF-SIN-DOS', `El factor común, ${fn} ${nx(q)}, está bien. Falta el 2 que deja la transformación de los extremos: ${ext}.`],
+      ]),
+      solucion: { texto: `Los extremos tienen semisuma ${nx(q)} y semidiferencia ${nx(k)}: dan ${ext}. Se suma el término del medio y se saca factor común.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+
+  const sumaProducto = {
+    id: 'flechas-rombo',
+    titulo: 'Suma a producto',
+    pregunta: '¿Cómo se vuelve producto una suma de dos senos?',
+    temas: ['Suma a producto'],
+    pieza: 'trig-pos',
+    aprendizaje: 'Una suma de dos senos o de dos cosenos es el doble de la razón de la semisuma por el coseno de la semidiferencia.',
+    actividad: 'Mover una canastilla de una rueda de la fortuna y seguir el punto medio entre dos.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Dos canastillas', texto: ['La rueda de la fortuna mide 1 de radio y su centro es O. La canastilla P giró un ángulo ', AL, ' desde la derecha, y la canastilla Q, un ángulo ', BE, '. La altura de cada una sobre el centro es el seno de su ángulo. Su avance, a la derecha o a la izquierda del centro, es el coseno.'],
+          pieza: 'trig-pos', dibujo: { datos: dosCan(30, 90), estado: {} } },
+        { titulo: 'El punto medio M', texto: 'M es el punto que queda justo a la mitad de la línea que une P con Q. Su altura es el promedio de las dos alturas, o sea, la mitad de su suma. Por eso, si conoces la altura de M, su doble es la suma de las alturas de P y de Q.' },
+        { titulo: 'Semisuma y semidiferencia', texto: 'La semisuma de dos ángulos es la mitad de su suma: el ángulo que queda en medio de los dos. La semidiferencia es la mitad de su resta: lo que cada uno se aparta de ese ángulo del medio. Por ejemplo, con 70° y 30°:',
+          ecuacion: [{ frac: ['70° + 30°', '2'] }, ' = 50°', SEP, { frac: ['70° − 30°', '2'] }, ' = 20°'] },
+        { titulo: 'Qué mirar al jugar', texto: 'P se queda quieta y tú mueves Q por el aro. Mira por dónde va M cuando Q se aleja de P, y compara la altura de M con la suma de las dos alturas.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_1,
+    juega: {
+      consigna: 'En una rueda de la fortuna de radio 1, la canastilla P está quieta en 30°. Mueve la canastilla Q por el aro.',
+      mision: {
+        texto: 'Mueve Q hasta que M quede justo en el centro de la rueda.',
+        logrado: val => Math.hypot(...medio(30, val.b)) < 1e-9,
+        bien: 'Listo: Q quedó opuesta a P, y las dos alturas suman 0.',
+      },
+      voz: '¿Por dónde va M cuando Q se aleja de P?',
+      leyenda: [
+        { s: AL, t: 'el ángulo de la canastilla P' },
+        { s: BE, t: 'el ángulo de la canastilla Q' },
+        { s: 'M', t: 'el punto medio entre P y Q' },
+        { s: dO('altura'), t: 'lo que sube sobre el centro: el seno' },
+      ],
+      controles: [{ id: 'b', etiqueta: 'ángulo β de Q', color: 'c-h', min: 60, max: 330, paso: 30, inicio: 90, unidad: '°', decimales: 0 }],
+      dibujo: val => ({ datos: juego1(val), estado: {} }),
+      lectura: val => lectura1(val.b),
+      minimo: 3,
+      arrastres: [manija('can-q', 'canastilla Q', juego1, 'b')],
+    },
+    predice: {
+      pregunta: 'Ahora P está en 100° y Q en 20°. Si las dos canastillas se juntan en el ángulo del medio, 60°, ¿qué pasa con la suma de sus alturas?',
+      datos: ['Las alturas se miden desde el centro de la rueda, que tiene radio 1.', 'El ángulo del medio de 100° y 20° es su semisuma.'],
+      voz: 'Piensa dónde queda M en cada caso.',
+      opciones: [
+        { id: 'c', texto: 'Sube: juntas en 60° suman más', correcta: true },
+        { id: 'igual', texto: 'No cambia: el ángulo del medio es el mismo', error: 'TRF-PROMEDIO', siFuera: 'El ángulo del medio sí es el mismo. Pero con las canastillas separadas, su punto medio M queda dentro de la rueda, más abajo que el aro, y la suma es el doble de la altura de M.' },
+        { id: 'baja', texto: 'Baja: P pierde altura al ir a 60°', error: 'TRF-EXTREMO', siFuera: 'Es cierto que P baja un poco al ir de 100° a 60°. Pero Q sube mucho más al ir de 20° a 60°: cerca de lo más alto la altura casi no cambia.' },
+        { id: 'lineal', texto: 'No cambia: las dos veces da sen 120°', error: 'TR16', siFuera: 'Los ángulos suman 120° las dos veces, es cierto. Pero la suma de dos alturas no es la altura de la suma de los ángulos: dos canastillas en 60° suman dos veces sen 60°.' },
+      ],
+      dibujo: { datos: dosCan(100, 20, { arcos: false, m: false, pq: false, p: 'P: 100°', q: 'Q: 20°', puntos: [enAro(60, '60°', { abierto: true })],
+        alt: 'La rueda con la canastilla P en 100° y la Q en 20°, cada una con su altura; un punto hueco marca el aro en 60°' }), estado: {} },
+      revelar: { datos: dosCan(100, 20, { arcos: false, ladoM: 'o', puntos: [enAro(60, '60°', { abierto: true })],
+        segmentos: altura(C(60), S(60), { discontinua: true }),
+        alt: 'Con P en 100° y Q en 20°, el punto medio M queda dentro de la rueda, más abajo que el aro en 60°: la altura de M es menor que sen 60°' }), estado: {} },
+      coincide: 'Coincide: separadas, M queda dentro de la rueda y la suma es menor.',
+      noCoincide: 'Revisemos: separadas, M queda dentro de la rueda, más abajo que el aro en 60°. Juntas suman más.',
+    },
+    mira: {
+      datos: (() => {
+        const [mx, my] = medio(100, 20);
+        return RUEDA('rueda', {
+          arcos: [giro(0, 60, 0.3, '60°', { desde: 2 }), giro(60, 100, 0.75, '40°', { desde: 3 })],
+          rayos: [{ ang: 60, largo: 1.22, grosor: 'contorno', discontinua: true, punta: false, desde: 2 }],
+          segmentos: [
+            { de: [C(100), S(100)], a: [C(20), S(20)], grosor: 'contorno' },
+            ...altura(C(100), S(100), { grosor: 'contorno' }), ...altura(C(20), S(20), { grosor: 'contorno' }),
+            ...altura(mx, my),
+            { de: [0, 0], a: [C(100), S(100)], grosor: 'contorno', desde: 3 },
+            { de: [0, 0], a: [mx, my], desde: 3 },
+            ...avance(mx, my, { desde: 6 }),
+          ],
+          puntos: [enAro(100, 'P'), enAro(20, 'Q'), { x: mx, y: my, rotulo: 'M', lado: 'e' }, { x: 0, y: 0, rotulo: 'O', lado: 'so' }],
+          rotulos: [{ x: -0.2, y: 0.55, texto: '1', ancla: 'end', desde: 3 }],
+          alt: 'P en 100° y Q en 20°: el punto medio M está sobre la línea de 60°, a una distancia cos 40° del centro; su altura es sen 60° por cos 40°',
+        });
+      })(),
+      voz: 'Todo sale del punto medio M.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'La altura de M es el promedio de las alturas de P y Q. Entonces la suma de las dos alturas es el doble de la altura de M.', ecuacion: ['sen 100° + sen 20° = 2 · (altura de M)'] },
+        { estado: { corte: 2 }, texto: 'M queda sobre la línea que parte en dos el ángulo entre P y Q. Esa línea apunta al ángulo del medio, que es la semisuma.', ecuacion: [{ frac: ['100° + 20°', '2'] }, ' = 60°'] },
+        { estado: { corte: 3 }, texto: 'El triángulo OMP es rectángulo en M, y OP mide 1. Su ángulo en O es lo que P se aparta del medio: la semidiferencia. Por eso OM mide su coseno.', ecuacion: [{ frac: ['100° − 20°', '2'] }, ' = 40°', SEP, 'OM = cos 40°'] },
+        { estado: { corte: 4 }, texto: 'M está a cos 40° del centro, en la dirección de 60°. Su altura es esa distancia por sen 60°.', ecuacion: ['altura de M = sen 60° · cos 40°'] },
+        { estado: { corte: 5 }, texto: 'El doble de la altura de M es la suma, ya escrita como producto. Juntas en 60° sumarían 2 sen 60°; el factor cos 40° la achica.', ecuacion: ['sen 100° + sen 20° = 2 sen 60° cos 40°'] },
+        { estado: { corte: 6 }, texto: 'Con los avances pasa lo mismo, porque el avance de M es cos 40° por cos 60°.', ecuacion: ['cos 100° + cos 20° = 2 cos 60° cos 40°'] },
+      ],
+    },
+    regla: {
+      texto: 'Una suma de dos senos se transforma en producto: el doble del seno de la semisuma por el coseno de la semidiferencia. Con dos cosenos, el primer factor es el coseno de la semisuma. El 2 aparece porque la suma es el doble del promedio; el coseno de la semidiferencia, porque M se mete en la rueda.',
+      ecuacion: ['sen ', AL, ' + sen ', BE, ' = 2 sen ', SEMIS, ' cos ', SEMID, SEP, 'cos ', AL, ' + cos ', BE, ' = 2 cos ', SEMIS, ' cos ', SEMID],
+      condicion: 'α y β están en la misma unidad; sirve para cualquier par de ángulos. Si la semidiferencia sale negativa no cambia nada, porque el coseno de un ángulo y el de su opuesto valen lo mismo.',
+      voz: 'Un 2, la semisuma y el coseno de la semidiferencia.',
+    },
+    mundo: MUNDO1,
+    resuelve: { generar: sem => resuelve1(...ciclo(RES1, sem)) },
+    ahoraTu: {
+      voz: 'Primero la semisuma y la semidiferencia.',
+      generar(sem) { return sinRepetir(ciclo([casoForma1, casoValor1, casoFactor1], sem), sem, sumaProducto); },
+    },
+  };

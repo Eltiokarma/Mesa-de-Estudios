@@ -1,0 +1,227 @@
+
+  // ====================================================================================================================
+  // ---------- Idea 2: la condición elige un camino ----------
+  // Objeto de la primera pantalla: la balanza de una agencia de encomiendas (objeto «balanza»). Cambia: el paquete. ·
+  // Permanece: el diagrama (1 kg de embalaje y el rombo «¿x > 4?»). · Progresa: la rama que se enciende. · Se reserva: el
+  // paquete que llega justo a 4 kg (Predice). · Debe verse: el rombo pregunta con el valor de ese momento.
+  const AG = { ini: { x: 1 }, items: [OPS.mas('x', 1), { dec: cond('x', '>', 4), si: [{ sal: true, v: 'x', t: 'cobrar S/ 12' }], no: [{ sal: true, v: 'x', t: 'cobrar S/ 8' }] }] };
+  const progJ2 = m => Object.assign({}, AG, { ini: { x: m } });
+  // Los nodos del diagrama de la agencia: 0 inicio, 1 embalaje, 2 rombo, 3 «cobrar S/ 12», 4 «cobrar S/ 8», 5 fin.
+  function dibujoAgencia(m, o = {}) {
+    const d = diag(progJ2(m), { pregunta: o.sinInicio ? 'x' : null });
+    const pesado = m + 1 > 4;
+    return fig(Object.assign(d, { objeto: { tipo: 'balanza', dentro: `${num(m)} kg`, t: 'sin embalaje' } },
+      o.plano ? {} : { apagados: pesado ? [4, 'salto-2'] : [3] }, o.extra || {}));
+  }
+  const MASAS_J2 = [1, 2, 4, 5];
+  if (resolver(progJ2(3), 'x') !== 4 || AG.items[1].dec.c({ x: 4 })) throw new Error('predicción de la idea 2');
+  // Los casos: rama (una caja y un rombo con dos ramas), frontera (el valor llega justo al número del rombo) y dos (dos
+  // rombos seguidos, cada uno con una sola caja).
+  function casoSi(r, tipo, cual) {
+    const base = cual === 'ahora' ? 0 : 10;
+    for (let i = 0; i < 400; i++) {
+      let p;
+      if (tipo === 'dos') {
+        const k = r.elegir([6, 8, 10]), c = r.ent(2, 5);
+        p = { ini: { x: base + r.ent(6, 24) }, items: [{ dec: cond('x', 'par'), si: [OPS.entre('x', 2)] }, { dec: cond('x', r.elegir(['>', '≥']), k), si: [OPS.mas('x', -c)] }] };
+      } else {
+        const x0 = base + r.ent(3, 12), d = r.ent(2, 6), s = r.elegir(['>', '<', '≥', '≤']);
+        const k = tipo === 'frontera' ? x0 + d : x0 + d + r.elegir([-2, -1, 1, 2]);
+        p = { ini: { x: x0 }, items: [OPS.mas('x', d), { dec: cond('x', s, k), si: [r.elegir([OPS.por('x', 2), OPS.mas('x', -r.ent(2, 5))])], no: [r.elegir([OPS.mas('x', r.ent(6, 9)), OPS.por('x', 3)])] }] };
+      }
+      const run = correr(p);
+      if (!run.pasos.every(ps => entero(ps.queda) && ps.queda > 0) || usado('condicion', clave(p, 'x'))) continue;
+      return { p, pide: 'x', run, val: run.e.x, tipo };
+    }
+    throw new Error('casoSi');
+  }
+  const enunSi = c => (c.tipo === 'dos' ? `El diagrama empieza con x = ${num(c.p.ini.x)} y tiene dos rombos seguidos. ¿Con qué valor termina x?` : `El diagrama empieza con x = ${num(c.p.ini.x)}. ¿Con qué valor termina x?`);
+  const datosSi = c => (c.tipo === 'dos' ? [D_ASIG, D_ROMBO, D_SIGNOS, D_PAR] : [D_ASIG, D_ROMBO, D_SIGNOS]);
+  function opcionesSi(c) {
+    const { p, run } = c, ds = [], R = m => resolver(p, 'x', m);
+    if (c.tipo === 'dos') {
+      const r0 = run.ramas[0], r1 = run.ramas[1], o0 = R({ flip: 0 }), o1 = R({ flip: 1 }), amb = R({ flip: 0, viejoCond: false, ninguna: true });
+      ds.push({ id: 'otra-2', texto: num(o1), error: 'DF-06', siFuera: `Bien el primer rombo. Pero al segundo se llega con x = ${num(r1.e.x)}, y ${r1.dec.frase(r1.e)}: se sigue la flecha «${r1.r ? 'sí' : 'no'}». Por la otra sale ${num(o1)}.` });
+      ds.push({ id: 'otra-1', texto: num(o0), error: 'DF-05', siFuera: `Bien el segundo rombo. Pero en el primero, ${r0.dec.frase(r0.e)}: se sigue la flecha «${r0.r ? 'sí' : 'no'}». Por la otra sale ${num(o0)}.` });
+      ds.push({ id: 'ninguna', texto: num(amb), error: 'DF-02', siFuera: `Ese es el valor del inicio. Pero cada rombo se responde, y la flecha «sí» pasa por una caja que cambia x.` });
+      const v2 = R({ viejoCond: true });
+      ds.push({ id: 'viejo', texto: num(v2), error: 'DF-06', siFuera: `Bien las cajas. Pero el segundo rombo pregunta por el valor de ese momento, ${num(r1.e.x)}, no por el ${num(p.ini.x)} del inicio: así sale ${num(v2)}.` });
+    } else {
+      const rm = run.ramas[0], otra = R({ flip: 0 }), amb = R({ ambas: true }), nin = R({ ninguna: true }), viejo = R({ viejoCond: true });
+      const justo = rm.e.x === rm.dec.k, incluye = rm.dec.s === '≥' || rm.dec.s === '≤';
+      if (viejo !== c.val) ds.push({ id: 'viejo', texto: num(viejo), error: 'DF-06', siFuera: `Bien la cuenta de cada caja. Pero el rombo pregunta por el valor de ese momento, ${num(rm.e.x)}, no por el ${num(p.ini.x)} del inicio: con el ${num(p.ini.x)} se sale por la otra rama y da ${num(viejo)}.` });
+      ds.push({ id: 'otra', texto: num(otra), error: 'DF-06', siFuera: `Bien la cuenta hasta el rombo: x = ${num(rm.e.x)}. Pero ${rm.dec.frase(rm.e)}${justo ? `: «${PALABRA[rm.dec.s]}» ${incluye ? 'incluye' : 'no incluye'} al igual` : ''}. Por la otra rama sale ${num(otra)}.` });
+      ds.push({ id: 'ambas', texto: num(amb), error: 'DF-05', siFuera: `Bien la cuenta hasta el rombo. Pero de un rombo se sigue una sola flecha; recorrer las dos ramas, una tras otra, da ${num(amb)}.` });
+      ds.push({ id: 'ninguna', texto: num(nin), error: 'DF-02', siFuera: `Bien hasta el rombo: x = ${num(nin)}. Pero falta la caja de la rama que toca, que vuelve a cambiar x.` });
+    }
+    return opcionesTexto(num(c.val), ds.filter(d => d.texto !== 'undefined'));
+  }
+  const condicion = {
+    id: 'condicion',
+    titulo: 'La condición elige un camino',
+    pregunta: '¿Por cuál de las dos flechas de un rombo sigue el recorrido?',
+    temas: ['Rombos: condiciones y ramas'],
+    pieza: PZ,
+    aprendizaje: 'En un rombo se responde la condición con el valor de ese momento y se sigue una sola flecha; «mayor que» no incluye al igual.',
+    actividad: 'Pesar paquetes en una agencia y ver por qué rama del diagrama sale cada uno.',
+    // Lee: la balanza, el rombo y los signos > y <. No dice qué pasa cuando el valor llega justo al número (Predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'La balanza de la agencia', texto: 'En una agencia de encomiendas de Juliaca pesan cada paquete antes de cobrar el envío. Los paquetes livianos pagan un precio y los pesados, otro más alto.',
+          pieza: PZ, dibujo: dibujoAgencia(2, { plano: true }) },
+        { titulo: 'El rombo', texto: 'En un diagrama, una pregunta que se responde con sí o con no va dentro de un rombo. Esa pregunta es una condición. Del rombo salen dos flechas, una marcada «sí» y otra marcada «no», y cada una lleva a una rama distinta del diagrama.' },
+        { titulo: 'Los signos de comparar', texto: 'El signo > se lee «mayor que» y el signo < se lee «menor que». Dentro del rombo se comparan dos cosas: el valor que x tiene al llegar y el número escrito.', ecuacion: ['¿', X, ' > 4?'] },
+        { titulo: 'Qué mirar al jugar', texto: 'Antes del rombo hay una caja que suma 1 kg: es el embalaje que pone la agencia. Elige un paquete y mira con qué valor se responde la pregunta y qué rama queda encendida.' },
+      ],
+    },
+    juega: {
+      pieza: PZ,
+      consigna: 'La agencia embala cada paquete, que así pesa 1 kg más, y cobra según el rombo. Elige un paquete del mostrador.',
+      mision: {
+        texto: 'Busca el paquete más pesado del mostrador que sale por la flecha «no».',
+        logrado: v => v.m === 2,
+        bien: ['Listo: con el embalaje llega a 3 kg, y 3 no es mayor que 4. Los de 4 kg y 5 kg salen por «sí».'],
+      },
+      voz: 'Mira con qué valor se llega al rombo.',
+      leyenda: [
+        { s: X, t: 'la masa del paquete, en kilogramos (naranja)' },
+        { s: '>', t: 'mayor que' },
+      ],
+      controles: [{ id: 'm', etiqueta: 'Paquete', opciones: MASAS_J2.map(m => ({ valor: m, texto: `${m} kg` })) }],
+      dibujo: v => dibujoAgencia(v.m),
+      lectura: v => { const x = v.m + 1; return ['Con embalaje, ', X, ` = ${x}: ${x} ${x > 4 ? 'es' : 'no es'} mayor que 4`]; },
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Llega a la misma agencia un paquete de 3 kg. Después de sumarle el embalaje, ¿qué hace el diagrama?',
+      datos: ['Paquete: 3 kg.', 'Embalaje: 1 kg.'],
+      voz: 'Haz la cuenta antes de responder el rombo.',
+      opciones: [
+        { id: 'si', texto: 'Cobra S/ 12', error: 'DF-06', siFuera: 'Bien la cuenta: con el embalaje, el paquete llega a 4 kg. Pero el rombo pregunta si x es mayor que 4, y 4 no es mayor que 4: hace falta pasarse.' },
+        { id: 'c', texto: 'Cobra S/ 8', correcta: true },
+        { id: 'ambas', texto: 'Cobra las dos veces: S/ 20', error: 'DF-05', siFuera: 'Es cierto que del rombo salen dos flechas. Pero en cada visita se sigue una sola, la de la respuesta; la otra rama no se recorre.' },
+        { id: 'nada', texto: 'No cobra: el diagrama no dice qué hacer con 4', error: 'DF-04', siFuera: 'Es cierto que 4 es justo el número del rombo. Pero la pregunta «¿x > 4?» siempre tiene respuesta, sí o no, y cada respuesta tiene su flecha.' },
+      ],
+      dibujo: dibujoAgencia(3, { plano: true }),
+      revelar: dibujoAgencia(3, { extra: { nodos: diag(progJ2(3)).nodos.map((n, k) => (k === 4 ? Object.assign({}, n, { papel: 'seguro' }) : n)) } }),
+      coincide: 'Coincide: 3 más 1 es 4, y 4 no es mayor que 4. Se sale por «no».',
+      noCoincide: 'Revisemos con qué valor se llega al rombo y qué pregunta exactamente.',
+    },
+    mira: {
+      pieza: PZ,
+      datos: Object.assign(dibujoAgencia(3, { plano: true }).datos, { activo: [1, 2, 2, 4], apagados: [[], [], [], [3]] }),
+      voz: 'Primero la caja; después, la pregunta.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'El paquete pesa 3 kg. Antes del rombo hay una caja, y se ejecuta primero: suma el kilogramo del embalaje.', ecuacion: [X, ' ← 3 + 1 = 4'] },
+        { estado: { corte: 1 }, texto: 'El rombo pregunta con el valor de ese momento, 4, y no con los 3 kg del inicio.', ecuacion: ['¿4 > 4?'] },
+        { estado: { corte: 2 }, texto: '«Mayor que 4» pide pasarse de 4. Con 4 justo no se pasa: la respuesta es no. Si el rombo dijera ≥, «mayor o igual», la respuesta sería sí.' },
+        { estado: { corte: 3 }, texto: 'Se sigue solo la flecha «no», que lleva a cobrar S/ 8. La rama de S/ 12 no se recorre en esta visita.', ecuacion: [F('cobrar S/ 8')] },
+      ],
+    },
+    regla: {
+      texto: ['En un rombo se responde la condición con el valor que ', X, ' tiene al llegar, y se sigue una sola flecha: «sí» si se cumple y «no» si no. Los signos > y < no incluyen al igual; ≥ («mayor o igual») y ≤ («menor o igual») sí. Después de una rama se continúa por su flecha, sin volver a la otra.'],
+      ecuacion: ['4 > 4: no   ·   4 ≥ 4: sí'],
+      dibujo: dibujoAgencia(3, { extra: { nodos: diag(progJ2(3)).nodos.map((n, k) => (k === 4 ? Object.assign({}, n, { papel: 'seguro' }) : n)) } }),
+      condicion: 'la condición se responde donde está el rombo, después de las cajas anteriores; si la respondes con el valor del inicio, puedes salir por la rama equivocada.',
+      voz: 'Una sola flecha por visita.',
+    },
+    // En el mundo (docs/teoria.md, 4k). La recomendación de la OMS: protegerse del sol con índice UV de 3 o más. Es
+    // un rombo con «≥»: la pregunta usa la regla en el caso del igual, con otra comparación que la de la Predice.
+    mundo: {
+      hecho: 'Con índice UV de 3 o más, toca protegerse',
+      parrafos: [
+        'El índice UV dice con un número qué tan fuerte llega la radiación del sol que quema la piel. En la sierra del Perú, donde el sol cae más fuerte por la altura, conviene mirarlo antes de salir.',
+        ['La Organización Mundial de la Salud recomienda protegerse del sol cuando el índice es 3 o más. Esa frase es el rombo de un diagrama:', { linea: ['¿índice UV ≥ 3?'] }, 'Por la flecha «sí» se sale con sombrero y bloqueador, y por la flecha «no» se sale sin protección especial.'],
+      ],
+      pregunta: {
+        texto: 'Un día el índice UV es exactamente 3. Según ese rombo, ¿por qué flecha se sale?',
+        opciones: [
+          { id: 'c', texto: 'Por «sí»: 3 o más incluye al 3', correcta: true },
+          { id: 'estricta', texto: 'Por «no»: 3 no pasa de 3', error: 'DF-06', siFuera: 'Es cierto que 3 no pasa de 3. Pero el rombo no pide pasarse: dice «3 o más», que es mayor o igual, y el igual también cumple.' },
+          { id: 'ambas', texto: 'Por las dos flechas', error: 'DF-05', siFuera: 'Es cierto que el 3 está justo en el límite. Pero un rombo siempre tiene una sola respuesta para cada valor, y se sigue una sola flecha.' },
+        ],
+        porque: '«3 o más» es la comparación mayor o igual, que incluye al igual: con 3 justo, la condición se cumple. Si dijera «más de 3», ese mismo día se saldría por «no».',
+      },
+      fuente: 'Organización Mundial de la Salud, nota descriptiva «Radiación ultravioleta»: protección con índice UV de 3 o más.',
+    },
+    ejemplos: null,
+    resuelve: {
+      pieza: PZ,
+      generar(s) {
+        const c = casoSi(azar(s + 900), ['rama', 'frontera', 'dos'][s % 3], 'resuelve'), sol = resuelto(c.p, c.run, 'x');
+        return {
+          enunciado: enunSi(c), datos: datosSi(c), dibujo: figP(c.p),
+          pasos: [
+            { tipo: 'pide', texto: 'Piden el valor de x al llegar a «Fin». Hay que saber por qué rama pasa el recorrido.' },
+            { tipo: 'regla', texto: 'Un rombo se responde con el valor de ese momento y se sigue una sola flecha. Los signos > y < no incluyen al igual; ≥ y ≤ sí lo incluyen.' },
+          ].concat(sol.slice(0, -1).map(x => ({ tipo: 'cuentas', texto: x.texto, ecuacion: x.ecuacion })))
+            .concat([{ tipo: 'sentido', texto: `Comprobación: se pasó por ${c.run.ramas.length === 1 ? 'una sola rama del rombo' : 'una sola salida de cada rombo'} y cada caja usó el valor que dejó la anterior.`, ecuacion: sol[sol.length - 1].ecuacion }]),
+          respuesta: [F(num(c.val))],
+        };
+      },
+    },
+    // Ahora tú, por tipos (semilla % 3): 0 una caja y un rombo con dos ramas · 1 el valor llega justo al número del rombo
+    // (>, <, ≥ o ≤) · 2 dos rombos seguidos. Cada distractor da el valor de su error.
+    ahoraTu: {
+      pieza: PZ,
+      voz: 'Primero las cajas; después, el rombo.',
+      generar(s) {
+        const r = azar(s), tipo = ['rama', 'frontera', 'dos'][s % 3];
+        const { c, ops } = conOpciones(() => casoSi(r, tipo, 'ahora'), opcionesSi);
+        return { pregunta: enunSi(c), datos: datosSi(c), dibujo: figP(c.p), opciones: ops, solucion: resumen(c.p, c.run, 'x') };
+      },
+    },
+  };
+
+  // ---------- Ejemplos resueltos de «La condición elige un camino» ----------
+  // 1 → 2 · 2 → 8 · 3 → 5 · 4 → 8 · 5 → 10 · 6 → 14 · 7 → 4 · 8 → 16 · 9 → 28 · 10 → 4 · 11 → 1 (A) · 12 → 27 (D) ·
+  // 13 → 20 (B) · 14 → con 16 o con 6 (E) · 15 → 7 (C). Aparte, en el scratchpad (cuentas.py).
+  const si1 = (x0, pre, c, si, no) => ({ ini: { x: x0 }, items: (pre ? [pre] : []).concat([{ dec: c, si: [si], no: no ? [no] : [] }]) });
+  const DS = [D_ASIG, D_ROMBO, D_SIGNOS];
+  const P14 = si1(16, null, cond('x', '>', 10), OPS.mas('x', -4), OPS.por('x', 2));
+  // El ejemplo 14, resuelto probando todos los inicios de 1 a 40: solo 6 y 16 terminan en 12.
+  const SOL14 = []; for (let x0 = 1; x0 <= 40; x0++) if (resolver(Object.assign({}, P14, { ini: { x: x0 } }), 'x') === 12) SOL14.push(x0);
+  if (SOL14.join() !== '6,16') throw new Error(`ejemplo 14 de la idea 2: ${SOL14}`);
+  const EJEMPLOS_SI = [
+    ej({ nivel: 1, titulo: 'Un rombo, dos ramas', p: si1(7, null, cond('x', '>', 5), OPS.mas('x', -5), OPS.mas('x', 5)), pide: 'x', espera: 2, datos: DS,
+      enun: 'El diagrama empieza con x = 7. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Por la otra flecha', p: si1(3, null, cond('x', '>', 5), OPS.mas('x', -5), OPS.mas('x', 5)), pide: 'x', espera: 8, datos: DS,
+      enun: 'El diagrama empieza con x = 3. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Preguntar si es par', p: si1(10, null, cond('x', 'par'), OPS.entre('x', 2), OPS.mas('x', 1)), pide: 'x', espera: 5, datos: [D_ASIG, D_ROMBO, D_PAR],
+      enun: 'El diagrama empieza con x = 10. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Menor que seis', p: si1(4, null, cond('x', '<', 6), OPS.por('x', 2), OPS.mas('x', -6)), pide: 'x', espera: 8, datos: DS,
+      enun: 'El diagrama empieza con x = 4. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Justo en el número', p: si1(5, null, cond('x', '>', 5), OPS.mas('x', -5), OPS.mas('x', 5)), pide: 'x', espera: 10, datos: DS,
+      enun: 'El diagrama empieza con x = 5, justo el número del rombo. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Primero la caja, después el rombo', p: si1(4, OPS.mas('x', 3), cond('x', '>', 6), OPS.por('x', 2), OPS.mas('x', 1)), pide: 'x', espera: 14, datos: DS,
+      enun: 'El diagrama empieza con x = 4 y tiene una caja antes del rombo. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Mayor o igual', p: si1(8, null, cond('x', '≥', 8), OPS.entre('x', 2), OPS.mas('x', 2)), pide: 'x', espera: 4, datos: DS,
+      enun: 'El diagrama empieza con x = 8, y su rombo usa el signo ≥. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Los puntos de un juego', p: si1(12, OPS.mas('x', -4), cond('x', '<', 8), OPS.mas('x', 10), OPS.por('x', 2)), pide: 'x', espera: 16, datos: DS,
+      enun: 'En un juego, Killa tiene x = 12 puntos y pierde 4. Después, el diagrama decide su premio. ¿Con cuántos puntos termina?' }),
+    ej({ nivel: 2, titulo: 'Un número impar', p: si1(9, null, cond('x', 'par'), OPS.entre('x', 2), OPS.lin('x', 3, 1)), pide: 'x', espera: 28, datos: [D_ASIG, D_ROMBO, D_PAR],
+      enun: 'El diagrama empieza con x = 9. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Menor o igual', p: si1(6, OPS.por('x', 2), cond('x', '≤', 12), OPS.entre('x', 3), OPS.mas('x', -3)), pide: 'x', espera: 4, datos: DS,
+      enun: 'El diagrama empieza con x = 6 y lo duplica antes del rombo, que usa el signo ≤. ¿Con qué valor termina x?' }),
+    ej({ nivel: 3, titulo: 'Dos rombos seguidos', letra: 'A', p: { ini: { x: 14 }, items: [{ dec: cond('x', 'par'), si: [OPS.entre('x', 2)] }, { dec: cond('x', '>', 6), si: [OPS.mas('x', -6)] }] }, pide: 'x', espera: 1, datos: [D_ASIG, D_ROMBO, D_SIGNOS, D_PAR],
+      enun: 'El diagrama empieza con x = 14 y tiene dos rombos seguidos. ¿Con qué valor termina x?',
+      alts: R => [[1], [R.otra2, 'no ejecuta la caja del segundo rombo, aunque 7 sí es mayor que 6'], [R.otra, 'se salta la caja del primer rombo y le resta 6 al 14'], [(14 - 6) / 2, 'resta 6 antes de dividir entre 2: cambia el orden de los rombos']] }),
+    ej({ nivel: 3, titulo: 'El límite después de sumar', letra: 'D', p: si1(5, OPS.mas('x', 4), cond('x', '>', 9), OPS.mas('x', -9), OPS.por('x', 3)), pide: 'x', espera: 27, datos: DS,
+      enun: 'El diagrama empieza con x = 5 y le suma 4 antes del rombo. ¿Con qué valor termina x?',
+      alts: R => [[R.otra, 'cree que 9 es mayor que 9 y sale por «sí»'], [3 * 5, 'triplica el 5 del inicio y olvida la caja que suma 4'], [R.ninguna, 'llega al rombo y no ejecuta ninguna rama'], [27]] }),
+    ej({ nivel: 3, titulo: 'Una caja y un rombo de paridad', letra: 'B', p: si1(6, OPS.mas('x', 5), cond('x', 'par'), OPS.entre('x', 2), OPS.mas('x', 9)), pide: 'x', espera: 20, datos: [D_ASIG, D_ROMBO, D_PAR],
+      enun: 'El diagrama empieza con x = 6 y le suma 5 antes de preguntar si es par. ¿Con qué valor termina x?',
+      alts: R => [[6 / 2, 'responde el rombo con el 6 del inicio, que es par, y lo divide entre 2'], [20], [R.ninguna, 'llega al rombo y no ejecuta ninguna rama'], [6 + 9, 'le suma 9 al 6 del inicio y olvida la primera caja']] }),
+    armarEjemplo({ nivel: 3, titulo: 'Hallar el inicio con un rombo', letra: 'E', datos: DS, resp: 'Con 16 o con 6',
+      enun: 'Este diagrama termina con x = 12. ¿Con cuáles valores pudo empezar?',
+      alts: [['Solo con 16', 'olvida probar la rama «no»: 6 no es mayor que 10, y su doble es 12'], ['Solo con 6', 'olvida probar la rama «sí»: 16 es mayor que 10, y 16 − 4 es 12'],
+        ['Con 8 o con 6', 'deshace la rama «sí» restando 4 en vez de sumarlo'], ['Con 16 o con 24', 'deshace la rama «no» duplicando en vez de sacar la mitad'], ['Con 16 o con 6']] },
+    'Con 16 o con 6', figP(P14, { pregunta: 'x' }), [
+      { texto: 'No se sabe por qué rama pasó: se prueba cada una. Por «sí», la caja restó 4: antes, x valía 12 más 4. El 16 sirve, porque 16 es mayor que 10 y sale por «sí».', ecuacion: ['12 + 4 = 16'] },
+      { texto: 'Por «no», la caja duplicó: antes, x valía la mitad de 12. El 6 sirve, porque 6 no es mayor que 10 y sale por «no».', ecuacion: ['12 ÷ 2 = 6  →  ', F('16'), ' o ', F('6')] }], 'inicio|16|6'),
+    ej({ nivel: 3, titulo: 'Dos rombos y un límite', letra: 'C', p: { ini: { x: 10 }, items: [{ dec: cond('x', '≥', 10), si: [OPS.mas('x', -3)] }, { dec: cond('x', '<', 7), si: [OPS.por('x', 2)] }] }, pide: 'x', espera: 7, datos: DS,
+      enun: 'El diagrama empieza con x = 10 y tiene dos rombos seguidos. ¿Con qué valor termina x?',
+      alts: R => [[R.otra2, 'cree que 7 es menor que 7 y duplica'], [R.otra, 'cree que 10 no cumple «mayor o igual que 10» y no resta'], [7], [2 * 10, 'se salta el primer rombo y duplica el 10 sin responder el segundo']] }),
+  ];
+  condicion.ejemplos = EJEMPLOS_SI;
+  juntar('condicion', EJEMPLOS_SI, [clave(progJ2(3), 'x')].concat(MASAS_J2.map(m => clave(progJ2(m), 'x'))));

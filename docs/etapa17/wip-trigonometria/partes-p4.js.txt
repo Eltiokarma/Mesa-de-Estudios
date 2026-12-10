@@ -1,0 +1,325 @@
+
+  // ======================= Idea 4: producto a suma =======================
+  // Cambia: el ángulo α de la válvula y lo que se aparta cada reflector, β. · Permanece: la rueda de bicicleta de radio 1.
+  // · Progresa: los reflectores P (en α + β) y Q (en α − β) y su punto medio M, sobre la línea de la válvula. · Se
+  // reserva: el producto de dos cosenos (la predicción): la lectura solo abre seno por coseno. · Debe verse: que el doble
+  // de un producto es la suma de las razones del ángulo suma y del ángulo diferencia.
+  function conValvula(a, b, o = {}) {
+    const p = a + b, q = a - b, [mx, my] = medio(p, q), av = o.avances;
+    return RUEDA('bici', {
+      objeto: { tipo: 'bici', r: 1, valvula: a },
+      arcos: o.arcos === false ? [] : [giro(0, a, 0.26, 'α'), giro(a, p, 0.5, 'β')],
+      segmentos: [
+        { de: [0, 0], a: [C(a), S(a)], grosor: 'contorno', discontinua: true },
+        { de: [C(p), S(p)], a: [C(q), S(q)], grosor: 'contorno' },
+        ...(av ? [...avance(C(p), S(p), { grosor: 'contorno' }), ...avance(C(q), S(q), { grosor: 'contorno' }), ...(o.m === false ? [] : avance(mx, my))]
+          : [...altura(C(p), S(p), { grosor: 'contorno' }), ...altura(C(q), S(q), { grosor: 'contorno' }), ...(o.m === false ? [] : altura(mx, my))]),
+      ],
+      puntos: [enAro(p, o.p || 'P'), enAro(q, o.q || 'Q', q <= 0 ? { lado: 'se' } : {}), ...(o.m === false ? [] : [{ x: mx, y: my, rotulo: 'M', lado: av ? 's' : 'e' }])],
+      alt: o.alt || `Rueda de bicicleta con la válvula en ${a}° y un reflector a ${b}° de cada lado: P en ${p}° y Q en ${q}°; su punto medio M está sobre la línea de la válvula`,
+    });
+  }
+  const juego4 = val => conValvula(val.a, val.b);
+  function lectura4(a, b) {
+    const v = 2 * S(a) * C(b);
+    return ['2 sen ', AL, ' cos ', BE, ` ${igu(v)} ${fx(v)}`, SEP, `sen ${a + b}° + sen ${a - b}° ${igu(v)} ${fx(v)}`];
+  }
+  const D4 = {
+    sc: '2 sen α cos β = sen(α + β) + sen(α − β).',
+    cc: '2 cos α cos β = cos(α + β) + cos(α − β).',
+    ss: '2 sen α sen β = cos(α − β) − cos(α + β).',
+  };
+  // La suma de dos números exactos, escrita: «(2 + √3)/2», «1/4», «(√6 − √2)/4».
+  function exSuma(a, b) {
+    if (a.n === 0) return { t: exT(b), v: exV(b) };
+    if (b.n === 0) return { t: exT(a), v: exV(a) };
+    if (a.r === b.r) { const c = EX(a.n * b.d + b.n * a.d, a.d * b.d, a.r); return { t: exT(c), v: exV(c) }; }
+    const L = a.d * b.d / mcd(a.d, b.d), na = a.n * L / a.d, nb = b.n * L / b.d, g = mcd(mcd(na, nb), L);
+    const u = na / g, w = nb / g, den = L / g, ter = (k, r) => `${Math.abs(k) === 1 && r > 1 ? '' : Math.abs(k)}${r > 1 ? '√' + r : ''}`;
+    const dentro = `${u < 0 ? '−' : ''}${ter(u, a.r)} ${w < 0 ? '−' : '+'} ${ter(w, b.r)}`;
+    return { t: den === 1 ? dentro : `(${dentro})/${den}`, v: exV(a) + exV(b) };
+  }
+  const exMitad = a => EX(a.n, a.d * 2, a.r);
+  // Los tres productos: [razón del primero, razón del segundo, razón del resultado, signo entre los dos términos, dato].
+  const PROD = {
+    sc: { f: 'sen', g: 'cos', h: 'sen', op: '+', dato: D4.sc, da: 'Seno por coseno da senos, y se suman' },
+    cc: { f: 'cos', g: 'cos', h: 'cos', op: '+', dato: D4.cc, da: 'Coseno por coseno da cosenos, y se suman' },
+    ss: { f: 'sen', g: 'sen', h: 'cos', op: '−', dato: D4.ss, da: 'Seno por seno da cosenos que se restan: primero el del ángulo diferencia' },
+  };
+  // El producto 2·f(a)·g(b) abierto con ángulos en grados: sus dos términos exactos (el segundo ya con su signo).
+  function abrir(tipo, a, b) {
+    const T = PROD[tipo], s = a + b, d = a - b;
+    return tipo === 'ss' ? { T, s, d, t1: NOT('cos', d), t2: exN(NOT('cos', s)), txt: `cos ${par(d + '°')} − cos ${s}°` }
+      : { T, s, d, t1: NOT(T.h, s), t2: NOT(T.h, d), txt: `${T.h} ${s}° + ${T.h} ${par(d + '°')}` };
+  }
+  const EJEMPLOS_4 = [
+    { nivel: 1, titulo: 'Seno por coseno', enunciado: 'Escribe 2 sen 50° cos 20° como suma.',
+      datos: [D4.sc],
+      solucion: [{ texto: 'El ángulo suma es 70° y el ángulo diferencia, 30°. Seno por coseno da una suma de senos:', ecuacion: ['2 sen 50° cos 20° = sen 70° + sen 30°'] }],
+      respuesta: [dF('sen 70° + sen 30°')] },
+    { nivel: 1, titulo: 'Coseno por coseno', enunciado: 'Escribe 2 cos 40° cos 10° como suma.',
+      datos: [D4.cc],
+      solucion: [{ texto: 'El ángulo suma es 50° y el ángulo diferencia, 30°. Coseno por coseno da una suma de cosenos:', ecuacion: ['2 cos 40° cos 10° = cos 50° + cos 30°'] }],
+      respuesta: [dF('cos 50° + cos 30°')] },
+    { nivel: 1, titulo: 'Seno por seno', enunciado: 'Escribe 2 sen 40° sen 10° como resta.',
+      datos: [D4.ss],
+      solucion: [{ texto: 'Seno por seno da cosenos que se restan. Va primero el del ángulo diferencia, 30°, y después el del ángulo suma, 50°:', ecuacion: ['2 sen 40° sen 10° = cos 30° − cos 50°'] }],
+      respuesta: [dF('cos 30° − cos 50°')] },
+    { nivel: 1, titulo: 'Con una letra', enunciado: 'Escribe 2 sen 5x cos 2x como suma.',
+      datos: [D4.sc],
+      solucion: [{ texto: 'El ángulo suma es 7x y el ángulo diferencia, 3x:', ecuacion: ['2 sen 5x cos 2x = sen 7x + sen 3x'] }],
+      respuesta: [dF('sen 7x + sen 3x')] },
+    { nivel: 1, titulo: 'Sin el 2 delante', enunciado: 'Escribe cos 3x cos x como suma.',
+      datos: [D4.cc],
+      solucion: [{ texto: 'La fórmula es del doble del producto. Como aquí falta el 2, el resultado se divide entre 2:', ecuacion: ['cos 3x cos x = ', { frac: ['cos 4x + cos 2x', '2'] }] }],
+      respuesta: [dF('(cos 4x + cos 2x)/2')] },
+    { nivel: 2, titulo: 'Valor exacto', enunciado: 'Calcula 2 sen 75° cos 15°.',
+      datos: [D4.sc, 'sen 90° = 1 y sen 60° = √3/2.'],
+      solucion: [{ texto: 'Ni 75° ni 15° son notables, pero el ángulo suma, 90°, y el ángulo diferencia, 60°, sí:', ecuacion: ['2 sen 75° cos 15° = sen 90° + sen 60°'] },
+        { texto: 'Se reemplazan los valores:', ecuacion: ['1 + √3/2 = (2 + √3)/2'] }],
+      respuesta: [dF('(2 + √3)/2')] },
+    { nivel: 2, titulo: 'Dos cosenos sin el 2', enunciado: 'Calcula cos 75° cos 15°.',
+      datos: [D4.cc, 'cos 90° = 0 y cos 60° = 1/2.'],
+      solucion: [{ texto: 'El doble del producto es una suma de cosenos, del ángulo suma y del ángulo diferencia:', ecuacion: ['2 cos 75° cos 15° = cos 90° + cos 60° = 1/2'] },
+        { texto: 'Como el producto no trae el 2, se divide entre 2:', ecuacion: ['cos 75° cos 15° = 1/4'] }],
+      respuesta: [dF('1/4')] },
+    { nivel: 2, titulo: 'Dos senos sin el 2', enunciado: 'Calcula sen 105° sen 15°.',
+      datos: [D4.ss, 'cos 90° = 0 y cos 120° = −1/2.'],
+      solucion: [{ texto: 'El doble del producto es una resta de cosenos: el del ángulo diferencia, 90°, menos el del ángulo suma, 120°.', ecuacion: ['2 sen 105° sen 15° = cos 90° − cos 120° = 0 + 1/2'] },
+        { texto: 'Se divide entre 2:', ecuacion: ['sen 105° sen 15° = 1/4'] }],
+      respuesta: [dF('1/4')] },
+    { nivel: 2, titulo: 'El primer ángulo es el menor', enunciado: 'Escribe 2 sen 10° cos 40° como suma.',
+      datos: [D4.sc, DN.par, 'sen 30° = 1/2.'],
+      solucion: [{ texto: 'El ángulo suma es 50°. El ángulo diferencia sale negativo, −30°, y su seno es el opuesto del seno de 30°:', ecuacion: ['2 sen 10° cos 40° = sen 50° + sen(−30°) = sen 50° − 1/2'] }],
+      respuesta: [dF('sen 50° − 1/2')] },
+    { nivel: 2, titulo: 'Abrir y cancelar', enunciado: 'Simplifica E = 2 sen 3x cos x − sen 4x.',
+      datos: [D4.sc],
+      solucion: [{ texto: 'Se abre el producto: el ángulo suma es 4x y el ángulo diferencia, 2x.', ecuacion: ['E = sen 4x + sen 2x − sen 4x'] },
+        { texto: 'Los dos términos con 4x se cancelan:', ecuacion: ['E = sen 2x'] }],
+      respuesta: ['E = ', dF('sen 2x')] },
+    { nivel: 3, titulo: 'Dos productos', enunciado: 'Simplifica E = 2 cos 5x cos x − 2 cos 4x cos 2x.',
+      alternativas: ['cos 4x + cos 2x', '0', '2 cos 6x', 'cos 4x − cos 2x', 'cos 2x − cos 4x'],
+      datos: [D4.cc],
+      solucion: [{ texto: 'Se abre cada producto. Los dos tienen el mismo ángulo suma, 6x:', ecuacion: ['2 cos 5x cos x = cos 6x + cos 4x', SEP, '2 cos 4x cos 2x = cos 6x + cos 2x'] },
+        { texto: 'Al restar, los términos con 6x se cancelan:', ecuacion: ['E = cos 4x − cos 2x'] },
+        { texto: [neg('A'), ' no reparte el menos al segundo producto. ', neg('B'), ' supone que los dos productos valen lo mismo. ', neg('C'), ' suma los términos con 6x en vez de cancelarlos. ', neg('E'), ' resta al revés.'] }],
+      respuesta: [neg('D'), ': ', 'E = ', dF('cos 4x − cos 2x')] },
+    { nivel: 3, titulo: 'Con dos condiciones', enunciado: 'Si cos(α + β) = 1/5 y cos(α − β) = 3/5, ¿cuánto vale cos α cos β?',
+      alternativas: ['4/5', '1/5', '3/25', '−1/5', '2/5'],
+      datos: [D4.cc],
+      solucion: [{ texto: 'No hace falta hallar α ni β. El doble del producto es la suma de los dos datos:', ecuacion: ['2 cos α cos β = 1/5 + 3/5 = 4/5'] },
+        { texto: 'Se divide entre 2:', ecuacion: ['cos α cos β = 2/5'] },
+        { texto: [neg('A'), ' olvida dividir entre 2. ', neg('B'), ' resta los datos: eso da sen α sen β. ', neg('C'), ' multiplica los datos. ', neg('D'), ' los resta al revés.'] }],
+      respuesta: [neg('E'), ': ', dF('2/5')] },
+    { nivel: 3, titulo: 'Tres senos', enunciado: 'Calcula E = 4 sen 20° sen 40° sen 80°.',
+      alternativas: ['√3/2', '1/2', '√3/4', '√3'],
+      datos: [D4.ss, D4.sc, 'cos 60° = 1/2 y sen 60° = √3/2.', DN.sup],
+      solucion: [{ texto: 'Se abre el producto de los dos primeros senos, y lo que sale se multiplica por 2 sen 80°:', ecuacion: ['2 sen 20° sen 40° = cos 20° − 1/2', SEP, 'E = 2 sen 80° cos 20° − sen 80°'] },
+        { texto: 'Se abre el producto que queda. Como sen 100° es igual a sen 80°, se cancelan:', ecuacion: ['E = sen 100° + sen 60° − sen 80° = sen 60° = √3/2'] },
+        { texto: [neg('B'), ' termina en cos 60° en vez de sen 60°. ', neg('C'), ' pierde un 2 al abrir el segundo producto. ', neg('D'), ' cuenta dos veces un 2.'] }],
+      respuesta: [neg('A'), ': ', 'E = ', dF('√3/2')] },
+    { nivel: 3, titulo: 'Cociente de productos', enunciado: 'Simplifica E = (2 sen 4x cos x − sen 3x) / (2 cos 4x cos x − cos 3x).',
+      alternativas: ['tan 3x', 'tan 5x', 'tan 4x', 'cot 5x'],
+      datos: [D4.sc, D4.cc, D3.tan],
+      solucion: [{ texto: 'Se abren los dos productos. Su ángulo suma es 5x y su ángulo diferencia, 3x:', ecuacion: ['E = ', { frac: ['sen 5x + sen 3x − sen 3x', 'cos 5x + cos 3x − cos 3x'] }] },
+        { texto: 'Arriba y abajo se cancelan los términos con 3x:', ecuacion: ['E = ', { frac: ['sen 5x', 'cos 5x'] }, ' = tan 5x'] },
+        { texto: [neg('A'), ' se queda con el ángulo que se cancela. ', neg('C'), ' divide los productos sin abrirlos y olvida lo que se resta. ', neg('D'), ' invierte la fracción.'] }],
+      respuesta: [neg('B'), ': ', 'E = ', dF('tan 5x')] },
+    { nivel: 3, titulo: 'Dos productos con notables', enunciado: 'Calcula E = cos 20° cos 40° − sen 5° sen 25°.',
+      alternativas: ['(1 − √3)/4', '(1 + √3)/2', '(1 + √3)/4', '1/4', '√3/4'],
+      datos: [D4.cc, D4.ss, 'cos 60° = 1/2 y cos 30° = √3/2.', DN.par],
+      solucion: [{ texto: 'Se abre cada producto y se divide entre 2, porque vienen sin el 2:', ecuacion: ['cos 20° cos 40° = ', { frac: ['cos 60° + cos 20°', '2'] }, SEP, 'sen 5° sen 25° = ', { frac: ['cos 20° − cos 30°', '2'] }] },
+        { texto: 'Al restar, los términos con cos 20° se cancelan, y cos 30° queda sumando:', ecuacion: ['E = ', { frac: ['cos 60° + cos 30°', '2'] }, ' = (1 + √3)/4'] },
+        { texto: [neg('A'), ' no cambia el signo de cos 30° al restar. ', neg('B'), ' olvida dividir entre 2. ', neg('D'), ' pierde cos 30°. ', neg('E'), ' pierde cos 60°.'] }],
+      respuesta: [neg('C'), ': ', 'E = ', dF('(1 + √3)/4')] },
+  ];
+  const MUNDO4 = {
+    hecho: 'Las radios AM van de 10 en 10',
+    parrafos: [
+      'En el dial de AM, las emisoras de América están separadas 10 kHz, es decir, diez mil vibraciones por segundo: 540, 550, 560 y así hasta 1700. No pueden ir más juntas, porque cada emisora ocupa un poco más que la frecuencia que anuncia.',
+      ['Para mandar un sonido, la emisora multiplica su onda, que es muy rápida, por la onda del sonido, que es lenta. La regla abre ese producto en una suma:',
+        { linea: ['2 cos ', AL, ' cos ', BE, ' = cos(', AL, ' + ', BE, ') + cos(', AL, ' − ', BE, ')'] },
+        'Salen dos ondas nuevas: una con la suma de las frecuencias y otra con la resta. Por eso la emisora ocupa una franja a los dos lados de su número.'],
+    ],
+    pregunta: {
+      texto: 'Una emisora de 1000 kHz transmite un silbido de 3 kHz. Según la regla, ¿en qué frecuencias aparecen las dos ondas nuevas?',
+      opciones: [
+        { id: 'c', texto: 'En 1003 kHz y en 997 kHz', correcta: true },
+        { id: 'copia', texto: 'En 1000 kHz y en 3 kHz', error: 'PS-COPIA', siFuera: 'Esas son las dos ondas que se multiplican. Pero un producto no es la suma de sus factores: al abrirlo salen el ángulo suma y el ángulo diferencia.' },
+        { id: 'prod', texto: 'En 3000 kHz', error: 'PS-PRODUCTO', siFuera: 'Multiplicaste las frecuencias: 1000 · 3 = 3000. Pero al multiplicar dos ondas, lo de adentro se suma y se resta; no se multiplica.' },
+        { id: 'doble', texto: 'En 2000 kHz y en 6 kHz', error: 'PS-DOBLE', siFuera: 'El 2 de la fórmula multiplica al producto entero, no a lo de adentro. Las frecuencias se suman y se restan entre sí.' },
+      ],
+      porque: 'El producto de dos cosenos es la suma de dos: el del ángulo suma y el del ángulo diferencia. Las frecuencias nuevas quedan 3 kHz arriba y 3 kHz abajo de la emisora.',
+    },
+    fuente: 'FCC, reglas de la radio AM (47 CFR 73.14): portadoras cada 10 kHz, de 540 a 1700 kHz.',
+  };
+  // ---------- «Así se resuelve» de la idea 4: el valor exacto de un producto ----------
+  function resuelve4(tipo, a, b, con2) {
+    const { T, s, d, t1, t2, txt } = abrir(tipo, a, b), dos = exSuma(t1, t2), ok = con2 ? dos : exSuma(exMitad(t1), exMitad(t2));
+    const P = `${con2 ? '2 ' : ''}${T.f} ${a}° ${T.g} ${b}°`, v = (con2 ? 2 : 1) * (T.f === 'sen' ? S : C)(a) * (T.g === 'sen' ? S : C)(b);
+    return {
+      enunciado: [`Calcula ${P}.`],
+      datos: [T.dato, DN.not, DN.ejes, DN.sup],
+      pasos: [
+        { tipo: 'pide', texto: [`Piden el valor exacto de un producto de ${T.f === T.g ? 'dos ' + NOMS[T.f] : 'un seno por un coseno'}, sin calculadora.`] },
+        { tipo: 'datos', texto: [`Ni ${a}° ni ${b}° son notables. Pero su ángulo suma y su ángulo diferencia sí lo son:`], ecuacion: [`${a}° + ${b}° = ${s}°`, SEP, `${a}° − ${b}° = ${d}°`] },
+        { tipo: 'regla', texto: [`${T.da}.`], ecuacion: [T.dato.replace(/\.$/, '')] },
+        { tipo: 'cuentas', texto: [`Se reemplazan los ángulos y sus valores notables${con2 ? '' : '. Como el producto viene sin el 2, al final se divide entre 2'}:`],
+          ecuacion: [`2 ${T.f} ${a}° ${T.g} ${b}° = ${txt}`, SEP, `${par(exT(t1))} ${t2.n < 0 ? '−' : '+'} ${exT(t2.n < 0 ? exN(t2) : t2)} = ${dos.t}`, ...(con2 ? [] : [SEP, `${T.f} ${a}° ${T.g} ${b}° = ${ok.t}`])] },
+        { tipo: 'sentido', texto: [`Con calculadora, el producto da unos ${fx(v)}, y ${ok.t} ≈ ${fx(ok.v)}. Coinciden.`] },
+      ],
+      respuesta: [dF(ok.t)],
+    };
+  }
+  const RES4 = [['sc', 105, 15, true], ['cc', 105, 15, false], ['ss', 75, 15, true], ['sc', 75, 45, false], ['cc', 45, 15, true], ['ss', 105, 75, false]];
+  // ---------- «Ahora tú» de la idea 4 ----------
+  // A (nivel 1): qué suma es. Errores: PS-COPIA, PS-SIGNO, PS-CRUCE, PS-MITAD.
+  function casoForma4(rr) {
+    const tipo = rr.uno(['sc', 'cc', 'ss']), T = PROD[tipo], a = 10 * rr.ent(4, 8), b = 10 * rr.ent(1, 3), s = a + b, d = a - b;
+    if (s === 90 || d === 90 || s + d === 180) return null;   // con cos 90° = 0 o ángulos suplementarios, dos opciones valdrían lo mismo
+    const ok = tipo === 'ss' ? `cos ${d}° − cos ${s}°` : `${T.h} ${s}° + ${T.h} ${d}°`;
+    return {
+      pregunta: [`¿Qué ${tipo === 'ss' ? 'resta' : 'suma'} es igual a 2 ${T.f} ${a}° ${T.g} ${b}°?`], datos: [T.dato],
+      opciones: opcionesTR(ok, [
+        ['copia', `${T.f} ${a}° ${tipo === 'ss' ? '−' : '+'} ${T.g} ${b}°`, 'PS-COPIA', `Los ángulos ${a}° y ${b}° son los del producto. Pero un producto no es la suma de sus factores: van el ángulo suma, ${s}°, y el ángulo diferencia, ${d}°.`],
+        ['signo', tipo === 'ss' ? `cos ${s}° − cos ${d}°` : `${T.h} ${s}° − ${T.h} ${d}°`, 'PS-SIGNO', tipo === 'ss'
+          ? 'Los ángulos y la razón están bien. Pero el orden va al revés: primero el coseno del ángulo diferencia.'
+          : `Los ángulos y la razón están bien. Pero aquí los dos términos se suman; la resta es de seno por seno.`],
+        ['cruce', tipo === 'sc' ? `cos ${s}° + cos ${d}°` : tipo === 'cc' ? `sen ${s}° + sen ${d}°` : `cos ${d}° + cos ${s}°`, 'PS-CRUCE', tipo === 'sc'
+          ? 'Los ángulos están bien. Pero seno por coseno da senos; los cosenos salen de coseno por coseno.'
+          : tipo === 'cc' ? 'Los ángulos están bien. Pero coseno por coseno da cosenos; los senos salen de seno por coseno.'
+            : 'Los ángulos y la razón están bien. Pero esa suma es la de coseno por coseno; con dos senos, los cosenos se restan.'],
+        ['mitad', tipo === 'ss' ? `(cos ${d}° − cos ${s}°)/2` : `(${T.h} ${s}° + ${T.h} ${d}°)/2`, 'PS-MITAD', 'Los términos están bien. Pero el producto ya trae su 2: no hay que dividir entre 2.'],
+      ]),
+      solucion: { texto: `El ángulo suma es ${s}° y el ángulo diferencia, ${d}°. ${T.da}.`, ecuacion: [`2 ${T.f} ${a}° ${T.g} ${b}° = `, dF(ok)] },
+    };
+  }
+  // B (nivel 2): el valor exacto. Errores: PS-MITAD, PS-SIGNO, PS-CRUCE.
+  const PARES_P = [[75, 15], [105, 15], [105, 75], [45, 15], [75, 45], [15, 75], [15, 45], [165, 15], [135, 15]];
+  function casoValor4(rr) {
+    const [a, b] = rr.uno(PARES_P), tipo = rr.uno(['sc', 'cc', 'ss']), con2 = rr.uno([true, false]);
+    const { T, s, d, t1, t2 } = abrir(tipo, a, b), mit = x => (con2 ? x : exMitad(x)), ok = exSuma(mit(t1), mit(t2));
+    const otro = con2 ? exSuma(exMitad(t1), exMitad(t2)) : exSuma(t1, t2);
+    const signo = exSuma(mit(t1), mit(exN(t2)));
+    const c1 = tipo === 'ss' ? NOT('sen', d) : NOT(otra(T.h), s), c2 = tipo === 'ss' ? exN(NOT('sen', s)) : NOT(otra(T.h), d), cruce = exSuma(mit(c1), mit(c2));
+    if (Math.abs(ok.v) < 1e-9) return null;
+    const P = `${con2 ? '2 ' : ''}${T.f} ${a}° ${T.g} ${b}°`;
+    return {
+      pregunta: [`¿Cuánto vale ${P}?`], datos: [T.dato, DN.not, DN.ejes, DN.sup],
+      opciones: opcionesTR(ok.t, [
+        ['mitad', otro.t, 'PS-MITAD', con2
+          ? `Los términos están bien. Pero dividiste entre 2 de más: así sale ${otro.t}, y este producto ya trae su 2.`
+          : `Los términos están bien: su suma da ${otro.t}. Falta dividir entre 2, porque el producto viene sin el 2.`],
+        ['signo', signo.t, 'PS-SIGNO', `Los ángulos ${s}° y ${d}° están bien. Revisa el signo entre los dos términos: ${T.da.toLowerCase()}.`],
+        ['cruce', cruce.t, 'PS-CRUCE', `Los ángulos están bien. Pero cambiaste la razón de los términos: ${T.da.toLowerCase()}.`],
+        ['opuesto', exSuma(mit(exN(t1)), mit(exN(t2))).t, 'PS-SIGNO', 'El tamaño está bien. Revisa el signo de cada término con su cuadrante.'],
+      ]),
+      solucion: { texto: `El ángulo suma es ${s}° y el ángulo diferencia, ${d}°. ${T.da}${con2 ? '' : ', y se divide entre 2'}.`, ecuacion: [`${P} = `, dF(ok.t)] },
+    };
+  }
+  // C (nivel 3): abrir un producto y cancelar. Errores: PS-CONFUNDE, PS-SIGNO, PS-DOBLE, TR16.
+  function casoReduce4(rr) {
+    const [p, q] = rr.uno([[3, 1], [4, 1], [5, 2], [5, 1], [6, 2], [5, 3], [7, 2], [6, 1], [4, 2], [7, 3]]), s = p + q, d = p - q, v = rr.ent(1, 4);
+    const P = nx(p), Q = nx(q), Sx = nx(s), Dx = nx(d);
+    const V = {
+      1: [`2 sen ${P} cos ${Q} − sen ${Sx}`, 'sen', Dx, Sx, D4.sc, `sen ${Sx} + sen ${Dx}`],
+      2: [`2 cos ${P} cos ${Q} − cos ${Dx}`, 'cos', Sx, Dx, D4.cc, `cos ${Sx} + cos ${Dx}`],
+      3: [`2 sen ${P} sen ${Q} + cos ${Sx}`, 'cos', Dx, Sx, D4.ss, `cos ${Dx} − cos ${Sx}`],
+      4: [`2 sen ${P} cos ${Q} − sen ${Dx}`, 'sen', Sx, Dx, D4.sc, `sen ${Sx} + sen ${Dx}`],
+    }[v];
+    const [E, fn, queda, sale, dato, abierto] = V, ok = `${fn} ${queda}`;
+    return {
+      pregunta: [`Simplifica E = ${E}.`], datos: [dato],
+      opciones: opcionesTR(ok, [
+        ['confunde', `${fn} ${sale}`, 'PS-CONFUNDE', `Abriste bien el producto: ${abierto}. Pero el término que se cancela es ${fn} ${sale}; queda el otro.`],
+        ['signo', `−${fn} ${queda}`, 'PS-SIGNO', `El término que queda está bien. Revisa su signo: al abrir el producto, ${fn} ${queda} queda sumando.`],
+        ['doble', `2 ${fn} ${queda}`, 'PS-DOBLE', `El término está bien. Pero el 2 del producto ya se usó al abrirlo: ${abierto}. No queda ningún 2.`],
+        ['cero', v === 3 ? `cos ${Dx} + 2 cos ${Sx}` : '0', v === 3 ? 'PS-SIGNO' : 'TR16', v === 3
+          ? `Abriste seno por seno como una suma. Con dos senos los cosenos se restan: ${abierto}.`
+          : `El producto no es una sola razón de ${v === 2 ? Dx : v === 1 ? Sx : Dx}: al abrirlo salen dos términos, ${abierto}, y solo uno se cancela.`],
+      ]),
+      solucion: { texto: `El producto se abre en ${abierto}. Con lo que sigue en E, se cancela el término con ${sale}.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+
+  const productoSuma = {
+    id: 'producto-suma',
+    titulo: 'Producto a suma',
+    pregunta: '¿Cómo se abre un producto de senos y cosenos en una suma?',
+    temas: ['Producto a suma'],
+    pieza: 'trig-pos',
+    aprendizaje: 'El doble de un producto de senos y cosenos es la suma o la resta de las razones del ángulo suma y del ángulo diferencia.',
+    actividad: 'Mover la válvula de una rueda y abrir dos reflectores a sus lados.',
+    lee: {
+      tarjetas: [
+        { titulo: 'La válvula y dos reflectores', texto: ['En la rueda de la bicicleta, de radio 1, la válvula giró un ángulo ', AL, ' desde la derecha. A cada lado de la válvula, a un ángulo ', BE, ' de ella, hay un reflector. P quedó en el ángulo suma, α + β, y Q en el ángulo diferencia, α − β.'],
+          pieza: 'trig-pos', dibujo: { datos: conValvula(60, 30), estado: {} } },
+        { titulo: 'Al revés que antes', texto: 'Antes tenías dos ángulos y buscabas su semisuma y su semidiferencia. Ahora es al revés: conoces el ángulo del medio, α, y lo que cada reflector se aparta de él, β. El punto medio M de P y Q cae sobre la línea de la válvula.' },
+        { titulo: 'Un producto', texto: ['M está a una distancia cos β del eje, en la dirección de α. Por eso su altura es un producto: el seno de α por el coseno de β. El doble de esa altura es el doble de ese producto:'],
+          ecuacion: ['2 sen ', AL, ' cos ', BE] },
+        { titulo: 'Qué mirar al jugar', texto: 'Mueve la válvula y abre o cierra los reflectores. Compara el doble del producto con la suma de las alturas de P y Q, y fíjate en qué ángulos quedan.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_4,
+    juega: {
+      consigna: 'La válvula de la rueda está en α, y hay un reflector a β grados de cada lado. Mueve los dos ángulos.',
+      mision: {
+        texto: 'Haz que el producto 2 sen α cos β valga exactamente 1,5.',
+        logrado: val => Math.abs(2 * S(val.a) * C(val.b) - 1.5) < 1e-9,
+        bien: 'Listo: los reflectores quedan en 90° y 30°, con alturas 1 y 0,5.',
+      },
+      voz: '¿Qué suma da lo mismo que el producto?',
+      leyenda: [
+        { s: AL, t: 'el ángulo de la válvula' },
+        { s: BE, t: 'lo que se aparta cada reflector' },
+        { s: 'M', t: 'el punto medio entre P y Q' },
+        { s: dO('altura'), t: 'el seno del ángulo de cada punto' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'ángulo α', color: 'c-h', min: 45, max: 90, paso: 15, inicio: 45, unidad: '°', decimales: 0 },
+        { id: 'b', etiqueta: 'ángulo β', color: 'c-h', min: 30, max: 45, paso: 15, inicio: 45, unidad: '°', decimales: 0 },
+      ],
+      dibujo: val => ({ datos: juego4(val), estado: {} }),
+      lectura: val => lectura4(val.a, val.b),
+      minimo: 3,
+      arrastres: [manija('valvula', 'válvula', juego4, 'a')],
+    },
+    predice: {
+      pregunta: 'En el juego, el doble de un seno por un coseno fue una suma de dos senos: los del ángulo suma y del ángulo diferencia. ¿A qué es igual 2 cos 45° cos 30°?',
+      datos: ['El ángulo suma de 45° y 30° es 75°; su ángulo diferencia, 15°.', 'El avance de un punto del aro es el coseno de su ángulo.'],
+      voz: 'Ahora se suman avances, no alturas.',
+      opciones: [
+        { id: 'c', texto: 'cos 75° + cos 15°', correcta: true },
+        { id: 'copia', texto: 'cos 45° + cos 30°', error: 'PS-COPIA', siFuera: 'Los ángulos 45° y 30° son los del producto. Pero un producto no es la suma de sus factores: en la suma van el ángulo suma y el ángulo diferencia.' },
+        { id: 'cruce', texto: 'sen 75° + sen 15°', error: 'PS-CRUCE', siFuera: 'Los ángulos están bien. Pero esa es la suma del juego, la de seno por coseno. Con dos cosenos se suman avances, no alturas: van cosenos.' },
+        { id: 'signo', texto: 'cos 75° − cos 15°', error: 'PS-SIGNO', siFuera: 'Los ángulos y la razón están bien. Pero los dos reflectores quedan a la derecha del eje y sus avances se suman; esa resta saldría negativa, y el producto es positivo.' },
+      ],
+      dibujo: { datos: conValvula(45, 30, { avances: true, m: false, arcos: false, p: 'P: 75°', q: 'Q: 15°', alt: 'La rueda con la válvula en 45° y los reflectores P en 75° y Q en 15°, cada uno con su avance desde la línea vertical del eje' }), estado: {} },
+      revelar: { datos: conValvula(45, 30, { avances: true, arcos: false, p: 'P: 75°', q: 'Q: 15°', alt: 'Con la válvula en 45° y los reflectores en 75° y 15°, el avance de M es el promedio de los dos avances: cos 45° por cos 30°' }), estado: {} },
+      coincide: 'Coincide: el doble del avance de M es la suma de los dos avances.',
+      noCoincide: 'Revisemos: el doble del avance de M es la suma de los avances de P y Q, que son cos 75° y cos 15°.',
+    },
+    mira: {
+      datos: conValvula(45, 30, { arcos: false, p: 'P: 75°', q: 'Q: 15°', alt: 'La rueda con la válvula en 45° y los reflectores P en 75° y Q en 15°; M está sobre la línea de la válvula, a cos 30° del eje' }),
+      voz: 'El mismo dibujo de la suma, leído al revés.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'La altura de M es el seno de 45° por la distancia OM, que es cos 30°. Y las alturas de P y Q suman el doble de la altura de M.', ecuacion: ['2 sen 45° cos 30° = sen 75° + sen 15°'] },
+        { estado: { corte: 2 }, texto: 'Con los avances es igual: el avance de M es cos 45° por cos 30°, y los avances de P y Q suman el doble.', ecuacion: ['2 cos 45° cos 30° = cos 75° + cos 15°'] },
+        { estado: { corte: 3 }, texto: 'También sale de las fórmulas del coseno de una suma y de una resta de ángulos. Al sumarlas, los productos de senos se cancelan.', ecuacion: ['cos(', AL, ' + ', BE, ') = cos ', AL, ' cos ', BE, ' − sen ', AL, ' sen ', BE, SEP, 'cos(', AL, ' − ', BE, ') = cos ', AL, ' cos ', BE, ' + sen ', AL, ' sen ', BE] },
+        { estado: { corte: 4 }, texto: 'Si en vez de sumarlas se restan, se cancelan los productos de cosenos. Queda el doble de un producto de dos senos, escrito como resta de cosenos.', ecuacion: ['cos(', AL, ' − ', BE, ') − cos(', AL, ' + ', BE, ') = 2 sen ', AL, ' sen ', BE] },
+        { estado: { corte: 5 }, texto: 'Si el producto viene sin el 2 delante, se abre igual y el resultado se divide entre 2.', ecuacion: ['sen ', AL, ' cos ', BE, ' = ', { frac: [['sen(', AL, ' + ', BE, ') + sen(', AL, ' − ', BE, ')'], '2'] }] },
+      ],
+    },
+    regla: {
+      texto: 'El doble de un producto de senos y cosenos se abre en una suma o una resta de dos razones: la del ángulo suma y la del ángulo diferencia. Seno por coseno da senos; coseno por coseno da cosenos; seno por seno da cosenos que se restan, primero el del ángulo diferencia.',
+      ecuacion: ['2 sen ', AL, ' cos ', BE, ' = sen(', AL, ' + ', BE, ') + sen(', AL, ' − ', BE, ')', SEP, '2 cos ', AL, ' cos ', BE, ' = cos(', AL, ' + ', BE, ') + cos(', AL, ' − ', BE, ')', SEP, '2 sen ', AL, ' sen ', BE, ' = cos(', AL, ' − ', BE, ') − cos(', AL, ' + ', BE, ')'],
+      condicion: 'α y β están en la misma unidad; sirve para cualquier par de ángulos. Si el producto no trae el 2 delante, el resultado se divide entre 2.',
+      voz: 'Ángulo suma y ángulo diferencia.',
+    },
+    mundo: MUNDO4,
+    resuelve: { generar: sem => resuelve4(...ciclo(RES4, sem)) },
+    ahoraTu: {
+      voz: 'Saca primero el ángulo suma y el ángulo diferencia.',
+      generar(sem) { return sinRepetir(ciclo([casoForma4, casoValor4, casoReduce4], sem), sem, productoSuma); },
+    },
+  };

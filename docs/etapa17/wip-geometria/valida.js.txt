@@ -1,0 +1,8 @@
+const R='/home/user/mesa-de-estudios/';
+const Teoria=require(R+'nucleo/teoria.js');
+const def=require('./poliedros.prueba.js');
+const C=require(R+'catalogo/cursos/geometria.json');
+const temas=C.unidades.find(u=>u.id===def.unidad).temas;
+const n=+process.argv[2]||60;
+const p=Teoria.problemas(Object.assign({},def,{calidad:2}),{temas,semillas:n});
+console.log(p.length+' problemas'); for(const x of p.slice(0,+process.argv[3]||60)) console.log('-',x);

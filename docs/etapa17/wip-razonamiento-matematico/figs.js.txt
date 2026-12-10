@@ -1,0 +1,22 @@
+// Lámina de figuras de la unidad, para mirarlas juntas: node figs.js <idea 1..6> <salida.png> [modo]
+const path=require('path'),fs=require('fs'),R='/home/user/mesa-de-estudios';
+const Teoria=require(R+'/nucleo/teoria.js');const Kit=require(R+'/nucleo/kit/kit.js');
+const def=require(R+'/contenido/teoria/razonamiento-matematico/diagramas-de-flujo.js');
+for(const r of def.requiere) require(path.join(R,r));
+const P=require(R+'/nucleo/kit/piezas/rm-flujo.js');
+const idea=def.ideas[+process.argv[2]-1],modo=process.argv[4]||'momentos',fs_=[];
+const add=(t,d,e)=>{ if(d&&d.datos) fs_.push([t,P.dibujar(d.datos,e||d.estado||{})]); };
+if(modo==='momentos'){
+  (idea.lee.tarjetas||[]).forEach((t,i)=>add('lee '+(i+1),t.dibujo));
+  const j=idea.juega,base=Teoria.inicio(j);add('juega inicio',j.dibujo(base));
+  const g=Teoria.grilla(j.controles);[Math.floor(g.length/3),g.length-1].forEach(k=>add('juega '+JSON.stringify(g[k]),j.dibujo(Object.assign({},base,g[k]))));
+  add('predice',idea.predice.dibujo);add('revelar',idea.predice.revelar);
+  idea.mira.pasos.forEach((p,i)=>add('mira '+(i+1),{datos:idea.mira.datos},p.estado));
+  add('regla',Teoria.figuraRegla(idea));
+  for(let s=0;s<6;s++){add('ahora '+s,idea.ahoraTu.generar(s).dibujo);}
+  for(let s=0;s<3;s++){add('resuelve '+s,idea.resuelve.generar(s).dibujo);}
+} else idea.ejemplos.forEach((e,i)=>add('ej '+(i+1)+' '+e.titulo,e.figura));
+const html=`<html><body style="margin:8px;font-family:system-ui;background:#fff8f0;color:#2b2240;--c-o:#a95300;--c-i:#07746e;--c-h:#c02a5c;--c-d:#3d6b0c;--c-f:#6b3dbd"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start">${fs_.map(([t,s])=>`<div style="width:320px;border:1px solid #ccc"><div style="font-size:11px;background:#eee">${t}</div>${s}</div>`).join('')}</div></body></html>`;
+(async()=>{let chromium;try{({chromium}=require('playwright'));}catch(e){({chromium}=require('/opt/node22/lib/node_modules/playwright'));}
+const b=await chromium.launch(fs.existsSync('/usr/bin/google-chrome')?{executablePath:'/usr/bin/google-chrome'}:{});const pg=await b.newPage({viewport:{width:1340,height:900}});
+await pg.setContent(html);await pg.screenshot({path:process.argv[3],fullPage:true});await b.close();})();

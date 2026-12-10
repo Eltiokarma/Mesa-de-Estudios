@@ -1,0 +1,7 @@
+#!/bin/sh
+# Arma la unidad con las partes que haya y la deja en una copia; solo si carga, la mueve al repo.
+D=/tmp/claude-0/s/270121874815/scratchpad/trigonometria/partes
+OUT=/home/user/mesa-de-estudios/contenido/teoria/trigonometria/transformaciones-trigonometricas.js
+cat $D/p0.js $(ls $D/p[1-8].js 2>/dev/null) $D/p9.js > $D/unidad.js
+cp $D/unidad.js /home/user/mesa-de-estudios/contenido/teoria/trigonometria/.tt-prueba.tmp
+cd /home/user/mesa-de-estudios && node -e "const d=require('./contenido/teoria/trigonometria/.tt-prueba.tmp');console.log('carga:',d.ideas.length,'ideas')" && mv contenido/teoria/trigonometria/.tt-prueba.tmp $OUT && echo movida || { rm -f contenido/teoria/trigonometria/.tt-prueba.tmp; echo NO CARGA; }

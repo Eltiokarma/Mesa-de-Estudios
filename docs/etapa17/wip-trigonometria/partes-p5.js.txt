@@ -1,0 +1,320 @@
+
+  // ======================= Idea 5: sumas con paso constante =======================
+  // Cambia: el ángulo α de la primera canastilla, el paso r y cuántas son, n. · Permanece: la rueda de radio 1.
+  // · Progresa: la suma de las alturas, que crece cuando el ángulo medio se acerca a 90°. · Se reserva: la rueda llena
+  // (la predicción): en el juego n · r no llega a 360°. · Debe verse: que la suma depende de n, de r y del ángulo medio.
+  const R_ = dH('r');
+  const angulos = (a, r, n) => Array.from({ length: n }, (_, k) => a + k * r);
+  const sumaDe = (fn, a, r, n) => angulos(a, r, n).reduce((t, g) => t + (fn === 'sen' ? S : C)(g), 0);
+  function lista(a, r, n, o = {}) {
+    const gs = angulos(a, r, n);
+    return RUEDA('rueda', {
+      arcos: o.arcos === false ? [] : [giro(a, a + r, 0.6, 'r')],
+      segmentos: o.alturas === false ? [] : gs.flatMap(g => altura(C(g), S(g), { grosor: 'contorno' })),
+      puntos: gs.map((g, k) => enAro(g, o.rotulos ? o.rotulos[k] : k === 0 && o.arcos !== false ? '1.ª' : undefined)),
+      alt: o.alt || `Rueda de la fortuna con ${n} canastillas ocupadas, la primera en ${a}° y cada una ${r}° más adelante que la anterior; sus alturas suman ${fx(sumaDe('sen', a, r, n))}`,
+    });
+  }
+  const juego5 = val => lista(val.a, val.r, val.n);
+  function lectura5(a, r, n) {
+    const t = sumaDe('sen', a, r, n), med = a + (n - 1) * r / 2;
+    return [`${n} alturas suman ${igu(t)} ${fx(t)}`, SEP, `ángulo medio: ${fx(med, 1)}°`];
+  }
+  const MAX5 = (() => { let m = -Infinity; for (let a = 0; a <= 90; a += 10) for (let r = 20; r <= 40; r += 10) m = Math.max(m, sumaDe('sen', a, r, 5)); return m; })();
+  const D5 = {
+    su: 'sen α + sen(α + r) + … + sen β = sen(nr/2) / sen(r/2) · sen((α + β)/2).',
+    cu: 'cos α + cos(α + r) + … + cos β = sen(nr/2) / sen(r/2) · cos((α + β)/2).',
+    n: 'n = (β − α)/r + 1: el número de términos, con paso r.',
+    med: 'El ángulo medio es la semisuma del primero y el último.',
+    doble: 'sen 2x = 2 sen x cos x.',
+  };
+  const fD5 = fn => (fn === 'sen' ? D5.su : D5.cu);
+  // La lista escrita: entera si tiene hasta cuatro términos; si no, los dos primeros, puntos suspensivos y el último.
+  function listaTxt(fn, a, r, n) {
+    const gs = angulos(a, r, n), t = g => `${fn} ${g}°`;
+    return n <= 4 ? gs.map(t).join(' + ') : `${t(gs[0])} + ${t(gs[1])} + … + ${t(gs[n - 1])}`;
+  }
+  const EJEMPLOS_5 = [
+    { nivel: 1, titulo: 'Contar los términos', enunciado: '¿Cuántos términos tiene sen 10° + sen 30° + … + sen 170°?',
+      datos: [D5.n],
+      solucion: [{ texto: 'El paso es 20°, lo que hay del primer ángulo al segundo. Del primero al último hay 8 saltos, y un término más que saltos:', ecuacion: [{ frac: ['170° − 10°', '20°'] }, ' + 1 = 9'] }],
+      respuesta: [dF('9'), ' términos'] },
+    { nivel: 1, titulo: 'El ángulo medio', enunciado: '¿Cuál es el ángulo medio de cos 20° + cos 50° + … + cos 140°?',
+      datos: [D5.med],
+      solucion: [{ texto: 'Solo hacen falta el primer ángulo y el último:', ecuacion: [{ frac: ['20° + 140°', '2'] }, ' = 80°'] }],
+      respuesta: [dH('80°')] },
+    { nivel: 1, titulo: 'La lista entera', enunciado: 'Escribe todos los términos de sen 15° + sen 40° + … + sen 115°.',
+      datos: ['Los puntos suspensivos dicen que los ángulos siguen con el mismo paso.'],
+      solucion: [{ texto: 'El paso es 25°, lo que va de 15° a 40°. Se sigue sumando 25° hasta llegar a 115°:', ecuacion: ['sen 15° + sen 40° + sen 65° + sen 90° + sen 115°'] }],
+      respuesta: [dF('sen 15° + sen 40° + sen 65° + sen 90° + sen 115°')] },
+    { nivel: 1, titulo: 'Tres senos', enunciado: 'Simplifica E = sen 20° + sen 40° + sen 60°.',
+      datos: [D5.su],
+      solucion: [{ texto: 'Son 3 términos con paso 20°, y el ángulo medio es 40°. En la fórmula van la mitad de 3 por 20° y la mitad del paso:', ecuacion: ['E = ', { frac: ['sen 30°', 'sen 10°'] }, ' · sen 40°'] }],
+      respuesta: ['E = ', dF('sen 30° sen 40° / sen 10°')] },
+    { nivel: 1, titulo: 'Cuatro cosenos', enunciado: 'Simplifica E = cos 10° + cos 30° + cos 50° + cos 70°.',
+      datos: [D5.cu],
+      solucion: [{ texto: 'Son 4 términos con paso 20°, y el ángulo medio es 40°. Con cosenos, el último factor es un coseno:', ecuacion: ['E = ', { frac: ['sen 40°', 'sen 10°'] }, ' · cos 40°'] }],
+      respuesta: ['E = ', dF('sen 40° cos 40° / sen 10°')] },
+    { nivel: 2, titulo: 'Contar y aplicar', enunciado: 'Simplifica E = sen 10° + sen 30° + … + sen 170°.',
+      datos: [D5.su, D5.n, 'sen 90° = 1.'],
+      solucion: [{ texto: 'Primero se cuentan los términos y se saca el ángulo medio:', ecuacion: ['n = ', { frac: ['170° − 10°', '20°'] }, ' + 1 = 9', SEP, { frac: ['10° + 170°', '2'] }, ' = 90°'] },
+        { texto: 'La mitad de 9 por 20° es 90°, y la mitad del paso, 10°:', ecuacion: ['E = ', { frac: ['sen 90°', 'sen 10°'] }, ' · sen 90° = ', { frac: ['1', 'sen 10°'] }] }],
+      respuesta: ['E = ', dF('1 / sen 10°')] },
+    { nivel: 2, titulo: 'Una suma que da cero', enunciado: 'Calcula E = cos 20° + cos 60° + … + cos 340°.',
+      datos: [D5.cu, D5.n, 'sen 180° = 0.'],
+      solucion: [{ texto: 'El paso es 40° y hay 9 términos:', ecuacion: ['n = ', { frac: ['340° − 20°', '40°'] }, ' + 1 = 9'] },
+        { texto: 'La mitad de 9 por 40° es 180°, y su seno vale cero. Ese factor anula toda la suma:', ecuacion: ['E = ', { frac: ['sen 180°', 'sen 20°'] }, ' · cos 180° = 0'] }],
+      respuesta: ['E = ', dF('0')] },
+    { nivel: 2, titulo: 'Con una letra', enunciado: 'Simplifica E = sen x + sen 3x + sen 5x + sen 7x.',
+      datos: [D5.su],
+      solucion: [{ texto: 'Son 4 términos con paso 2x. El ángulo medio es la semisuma de x y 7x, que es 4x:', ecuacion: ['E = ', { frac: ['sen 4x', 'sen x'] }, ' · sen 4x'] },
+        { texto: 'Los dos senos de 4x se juntan en un cuadrado:', ecuacion: ['E = ', { frac: ['sen²4x', 'sen x'] }] }],
+      respuesta: ['E = ', dF('sen²4x / sen x')] },
+    { nivel: 2, titulo: 'Cinco canastillas', enunciado: 'Una rueda de la fortuna de 8 m de radio lleva 5 canastillas ocupadas, a 30°, 60°, 90°, 120° y 150°. ¿Cuánto suman sus alturas sobre el centro?',
+      datos: [D5.su, 'La altura sobre el centro es el radio por el seno del ángulo.', 'sen 75° ≈ 0,9659, sen 15° ≈ 0,2588 y sen 90° = 1.'],
+      figura: fig(lista(30, 30, 5, { arcos: false, alt: 'Rueda de la fortuna con cinco canastillas ocupadas, a 30°, 60°, 90°, 120° y 150°, cada una con su altura sobre el centro' })),
+      solucion: [{ texto: 'Se saca el radio como factor. Quedan 5 senos con paso 30° y ángulo medio 90°:', ecuacion: ['8 · ', { frac: ['sen 75°', 'sen 15°'] }, ' · sen 90°'] },
+        { texto: 'Se reemplazan los valores aproximados:', ecuacion: ['8 · 0,9659 / 0,2588 · 1 ≈ 29,9 m'] }],
+      respuesta: ['Unos ', dF('29,9 m')] },
+    { nivel: 2, titulo: 'Senos entre cosenos', enunciado: 'Simplifica E = (sen 20° + sen 40° + sen 60°) / (cos 20° + cos 40° + cos 60°).',
+      datos: [D5.su, D5.cu, D3.tan],
+      solucion: [{ texto: 'Arriba y abajo hay 3 términos con paso 20° y ángulo medio 40°. El primer factor es el mismo en las dos sumas:', ecuacion: ['E = ', { frac: ['(sen 30° / sen 10°) · sen 40°', '(sen 30° / sen 10°) · cos 40°'] }] },
+        { texto: 'Ese factor no vale cero y se cancela:', ecuacion: ['E = tan 40°'] }],
+      respuesta: ['E = ', dF('tan 40°')] },
+    { nivel: 3, titulo: 'Una suma que vale un medio', enunciado: 'Calcula E = cos 20° + cos 60° + cos 100° + cos 140°.',
+      alternativas: ['0', '1', '−1/2', '2', '1/2'],
+      datos: [D5.cu, D5.doble, DN.sup],
+      solucion: [{ texto: 'Son 4 términos con paso 40° y ángulo medio 80°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 20°'] }, ' · cos 80°'] },
+        { texto: 'Arriba queda la mitad de un ángulo doble, y sen 160° es igual a sen 20°:', ecuacion: ['E = ', { frac: ['sen 160°', '2 sen 20°'] }, ' = ', { frac: ['sen 20°', '2 sen 20°'] }, ' = 1/2'] },
+        { texto: [neg('A'), ' supone que los cosenos positivos y negativos se anulan. ', neg('B'), ' olvida el 2 del ángulo doble. ', neg('C'), ' cambia el signo. ', neg('D'), ' multiplica por 2 en vez de dividir.'] }],
+      respuesta: [neg('E'), ': ', 'E = ', dF('1/2')] },
+    { nivel: 3, titulo: 'Cuatro cosenos de ángulos pares', enunciado: 'Calcula E = cos 40° + cos 80° + cos 120° + cos 160°.',
+      alternativas: ['−1/2', '1/2', '0', '−1'],
+      datos: [D5.cu, D5.doble, DN.sup],
+      solucion: [{ texto: 'Son 4 términos con paso 40° y ángulo medio 100°, cuyo coseno es el opuesto de cos 80°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 20°'] }, ' · cos 100° = −', { frac: ['sen 80° cos 80°', 'sen 20°'] }] },
+        { texto: 'Con el ángulo doble, y como sen 160° es igual a sen 20°:', ecuacion: ['E = −', { frac: ['sen 160°', '2 sen 20°'] }, ' = −1/2'] },
+        { texto: [neg('B'), ' pierde el signo de cos 100°. ', neg('C'), ' supone que los términos se anulan. ', neg('D'), ' olvida el 2 del ángulo doble.'] }],
+      respuesta: [neg('A'), ': ', 'E = ', dF('−1/2')] },
+    { nivel: 3, titulo: 'Media vuelta de senos', enunciado: 'Calcula E = sen 20° + sen 40° + … + sen 160°.',
+      alternativas: ['tan 10°', 'cot 10°', '0', '8', '1 / sen 10°'],
+      datos: [D5.su, D5.n, DN.cof, D3.tan, 'sen 90° = 1.'],
+      solucion: [{ texto: 'Hay 8 términos con paso 20°, y el ángulo medio es 90°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 10°'] }, ' · sen 90°'] },
+        { texto: 'El seno de 80° es el coseno de 10°, y coseno entre seno es cotangente:', ecuacion: ['E = ', { frac: ['cos 10°', 'sen 10°'] }, ' = cot 10°'] },
+        { texto: [neg('A'), ' invierte la fracción. ', neg('C'), ' supone que los términos se anulan, pero todos son positivos. ', neg('D'), ' cuenta 8 veces sen 90°. ', neg('E'), ' toma sen 80° como si fuera 1.'] }],
+      respuesta: [neg('B'), ': ', 'E = ', dF('cot 10°')] },
+    { nivel: 3, titulo: 'El último ángulo', enunciado: 'La suma sen 5° + sen 15° + … + sen β tiene 12 términos y paso 10°. ¿Cuánto vale β, y cuál es el ángulo medio?',
+      alternativas: ['β = 125°; medio, 65°', 'β = 120°; medio, 62,5°', 'β = 115°; medio, 60°', 'β = 115°; medio, 55°'],
+      datos: [D5.n, D5.med],
+      solucion: [{ texto: 'Con 12 términos hay 11 saltos de 10° desde el primero:', ecuacion: ['β = 5° + 11 · 10° = 115°'] },
+        { texto: 'El ángulo medio es la semisuma del primero y el último:', ecuacion: [{ frac: ['5° + 115°', '2'] }, ' = 60°'] },
+        { texto: [neg('A'), ' cuenta 12 saltos en vez de 11. ', neg('B'), ' olvida que la lista empieza en 5°: 12 · 10°. ', neg('D'), ' resta los extremos en vez de sumarlos.'] }],
+      respuesta: [neg('C'), ': β = ', dH('115°'), '; medio, ', dH('60°')] },
+    { nivel: 3, titulo: 'Dos sumas al cuadrado', enunciado: 'Calcula E = (sen 10° + sen 30° + sen 50°)² + (cos 10° + cos 30° + cos 50°)².',
+      alternativas: ['3', '1', '1 / (2 sen 10°)', '1 / (4 sen²10°)', '4 sen²10°'],
+      datos: [D5.su, D5.cu, 'sen²x + cos²x = 1.', 'sen 30° = 1/2.'],
+      solucion: [{ texto: 'Las dos sumas tienen 3 términos, paso 20° y ángulo medio 30°. Comparten el primer factor:', ecuacion: ['E = ', { par: [{ frac: ['sen 30°', 'sen 10°'] }] }, '² · (sen²30° + cos²30°)'] },
+        { texto: 'El paréntesis vale 1. Queda el cuadrado del factor, con sen 30° igual a 1/2:', ecuacion: ['E = ', { frac: ['1', '4 sen²10°'] }] },
+        { texto: [neg('A'), ' suma un 1 por cada pareja de seno y coseno. ', neg('B'), ' pierde el factor común. ', neg('C'), ' no eleva el factor al cuadrado. ', neg('E'), ' invierte la fracción.'] }],
+      respuesta: [neg('D'), ': ', 'E = ', dF('1 / (4 sen²10°)')] },
+  ];
+  const MUNDO5 = {
+    hecho: 'Tres corrientes que juntas suman cero',
+    parrafos: [
+      'Las torres de alta tensión llevan sus cables de tres en tres. Por cada cable va una corriente que sube y baja como un seno, y las tres van desfasadas: cuando una está en un ángulo x, las otras están en x más 120° y en x más 240°.',
+      ['En cada instante, las tres juntas son una suma de senos con paso constante de 120°. La regla da su valor:',
+        { linea: [{ frac: ['sen 180°', 'sen 60°'] }, ' · sen(x + 120°)'] },
+        'El seno de 180° vale cero, y anula todo el producto: las tres corrientes suman cero en todo momento. Por eso la línea no necesita un cuarto cable igual de grueso para el regreso.'],
+    ],
+    pregunta: {
+      texto: 'Si las corrientes fueran seis, con un paso de 60° entre una y la siguiente, ¿cuánto sumarían en cada instante?',
+      opciones: [
+        { id: 'c', texto: 'Cero, igual que con tres', correcta: true },
+        { id: 'doble', texto: 'El doble que con tres', error: 'SUM-MULT', siFuera: 'Más términos no siempre suman más. El primer factor lleva arriba el seno de la mitad de 6 por 60°, que es el seno de 180°, y vale cero.' },
+        { id: 'depende', texto: 'Depende del instante', error: 'SUM-DEPENDE', siFuera: 'Cada corriente sí cambia con el instante. Pero el instante solo entra en el último factor; el primero vale cero siempre y anula todo el producto.' },
+      ],
+      porque: 'Con seis términos y paso 60°, el primer factor lleva arriba el seno de 180°, que vale cero. El producto entero es cero, sea cual sea el ángulo medio.',
+    },
+    fuente: 'Fluke, «Electrical Power Explained», parte 3, «Balanced three-phase AC power» (las tres corrientes suman cero).',
+  };
+  // ---------- «Así se resuelve» de la idea 5: una suma con paso constante ----------
+  function resuelve5(fn, a, r, n) {
+    const u = a + (n - 1) * r, med = (a + u) / 2, nr2 = n * r / 2, r2 = r / 2, L = listaTxt(fn, a, r, n);
+    const directa = sumaDe(fn, a, r, n), ok = `sen ${nr2}° ${fn} ${fx(med, 1)}° / sen ${r2}°`;
+    return {
+      enunciado: [`Simplifica E = ${L}.`],
+      datos: [fD5(fn), D5.n],
+      dibujo: fig(lista(a, r, n, { arcos: false, alturas: fn === 'sen', alt: `Rueda de la fortuna con ${n} canastillas ocupadas, de ${a}° a ${u}°, una cada ${r}°` })),
+      pasos: [
+        { tipo: 'pide', texto: [`Piden escribir una suma de ${NOMS[fn]} como un solo producto, sin sumar término por término.`] },
+        { tipo: 'datos', texto: [`Los ángulos avanzan con paso constante de ${r}°, desde ${a}° hasta ${u}°. Se cuentan los términos y se saca el ángulo medio:`],
+          ecuacion: ['n = ', { frac: [`${u}° − ${a}°`, `${r}°`] }, ` + 1 = ${n}`, SEP, { frac: [`${a}° + ${u}°`, '2'] }, ` = ${fx(med, 1)}°`] },
+        { tipo: 'regla', texto: [`La suma es un cociente de senos por el ${NOM[fn]} del ángulo medio. Arriba va la mitad de n por el paso; abajo, la mitad del paso.`],
+          ecuacion: [{ frac: [['sen ', { frac: [['n', R_], '2'] }], ['sen ', { frac: [[R_], '2'] }]] }, ` · ${fn} `, SEMIS] },
+        { tipo: 'cuentas', texto: [`La mitad de ${n} por ${r}° es ${nr2}°, y la mitad del paso, ${r2}°:`], ecuacion: ['E = ', { frac: [`sen ${nr2}°`, `sen ${r2}°`] }, ` · ${fn} ${fx(med, 1)}°`] },
+        { tipo: 'sentido', texto: [`Con calculadora, sumando término por término salen unos ${fx(directa)}, y con la fórmula también. Coinciden.`] },
+      ],
+      respuesta: ['E = ', dF(ok)],
+    };
+  }
+  const RES5 = [['sen', 20, 20, 5], ['cos', 15, 30, 4], ['sen', 10, 40, 3], ['cos', 20, 20, 6], ['sen', 15, 30, 5], ['cos', 30, 40, 3]];
+  // ---------- «Ahora tú» de la idea 5 ----------
+  // A (nivel 1): contar los términos o hallar el ángulo medio. Errores: SUM-SALTOS, SUM-ULTIMO, SUM-RESTA, SUM-SIN-MITAD.
+  function casoCuenta5(rr) {
+    const fn = rr.uno(['sen', 'cos']), a = 5 * rr.ent(1, 6), r = rr.uno([10, 15, 20, 25, 30, 40]), n = rr.ent(5, 12), u = a + (n - 1) * r;
+    if (u > 360) return null;
+    const L = listaTxt(fn, a, r, n), med = (a + u) / 2;
+    if (rr.uno([true, false])) return {
+      pregunta: [`¿Cuántos términos tiene ${L}?`], datos: [D5.n],
+      opciones: opcionesTR(`${n}`, [
+        ['saltos', `${n - 1}`, 'SUM-SALTOS', `La división está bien: (${u}° − ${a}°) ÷ ${r}° da ${n - 1}. Pero esos son los saltos; siempre hay un término más que saltos.`],
+        ['ultimo', Number.isInteger(u / r) ? `${u / r}` : null, 'SUM-ULTIMO', `Dividiste el último ángulo entre el paso: ${u}° ÷ ${r}° = ${u / r}. Eso serviría si la lista empezara en ${r}°; aquí empieza en ${a}°.`],
+        ['demas', `${n + 1}`, 'SUM-SALTOS', `Hay ${n - 1} saltos de ${r}° entre el primero y el último. Se suma 1, no 2: un término más que saltos.`],
+        ['doble', `${2 * (n - 1)}`, 'SUM-SIN-MITAD', `Contaste saltos de ${r / 2}°, la mitad del paso. El paso es ${r}°: lo que va del primer ángulo al segundo.`],
+      ]),
+      solucion: { texto: `Del primero al último hay ${n - 1} saltos de ${r}°, y un término más que saltos.`, ecuacion: [{ frac: [`${u}° − ${a}°`, `${r}°`] }, ' + 1 = ', dF(`${n}`)] },
+    };
+    return {
+      pregunta: [`¿Cuál es el ángulo medio de ${L}?`], datos: [D5.med],
+      opciones: opcionesTR(`${fx(med, 1)}°`, [
+        ['resta', `${fx((u - a) / 2, 1)}°`, 'SUM-RESTA', `Restaste los extremos: (${u}° − ${a}°) ÷ 2 = ${fx((u - a) / 2, 1)}°. El ángulo medio es la semisuma: se suman.`],
+        ['sinmitad', `${a + u}°`, 'SUM-SIN-MITAD', `Sumaste bien los extremos: ${a}° + ${u}° = ${a + u}°. Falta sacar la mitad.`],
+        ['ultimo', `${fx(u / 2, 1)}°`, 'SUM-ULTIMO', `Sacaste la mitad del último ángulo, ${u}°. Falta contar el primero: la lista no empieza en 0°.`],
+        ['segundo', `${fx((a + r + u) / 2, 1)}°`, 'SUM-SALTOS', `Usaste el segundo ángulo, ${a + r}°, en vez del primero. El ángulo medio es la semisuma de los dos extremos.`],
+      ]),
+      solucion: { texto: 'Es la semisuma del primer ángulo y el último.', ecuacion: [{ frac: [`${a}° + ${u}°`, '2'] }, ' = ', dH(`${fx(med, 1)}°`)] },
+    };
+  }
+  // B (nivel 2): la suma con la fórmula. Errores: SUM-MITAD, SUM-SIN-DIV, SUM-MULT, SUM-SALTOS.
+  function casoFormula5(rr) {
+    const fn = rr.uno(['sen', 'cos']), a = 5 * rr.ent(1, 6), r = rr.uno([10, 20, 30, 40]), n = rr.ent(4, 9), u = a + (n - 1) * r;
+    if (u >= 360 || (n * r) % 360 === 0) return null;
+    const med = (a + u) / 2, nr2 = n * r / 2, r2 = r / 2, f = fn === 'sen' ? S : C, M = `${fn} ${fx(med, 1)}°`;
+    const ok = `sen ${nr2}° ${M} / sen ${r2}°`, v = S(nr2) * f(med) / S(r2);
+    const distinto = w => Math.abs(w - v) > 1e-6;   // un distractor que da el mismo número no entra
+    return {
+      pregunta: [`Simplifica E = ${listaTxt(fn, a, r, n)}.`], datos: [fD5(fn), D5.n],
+      opciones: opcionesTR(ok, [
+        ['mitad', distinto(S(n * r) * f(med) / S(r)) ? `sen ${n * r}° ${M} / sen ${r}°` : null, 'SUM-MITAD', `El ángulo medio y la forma están bien. Pero en el cociente van las mitades: ${nr2}° arriba y ${r2}° abajo.`],
+        ['sindiv', distinto(S(nr2) * f(med)) ? `sen ${nr2}° ${M}` : null, 'SUM-SIN-DIV', `El numerador está bien. Falta dividir entre el seno de medio paso, sen ${r2}°.`],
+        ['mult', distinto(n * f(med)) ? `${n} ${M}` : null, 'SUM-MULT', `${n} veces el término del medio serviría si los ${n} términos valieran lo mismo. Como sus ángulos avanzan, el factor es un cociente de senos.`],
+        ['saltos', distinto(S((n - 1) * r / 2) * f(med) / S(r2)) ? `sen ${(n - 1) * r / 2}° ${M} / sen ${r2}°` : null, 'SUM-SALTOS', `Usaste ${n - 1}, que son los saltos. Los términos son ${n}: arriba va la mitad de ${n} por ${r}°, que es ${nr2}°.`],
+      ]),
+      solucion: { texto: `Hay ${n} términos con paso ${r}°, y el ángulo medio es ${fx(med, 1)}°. Arriba va la mitad de ${n} por ${r}°; abajo, la mitad del paso.`, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+  // C (nivel 3): sumas con valor exacto. Errores: SUM-SIGNO, SUM-SIN-DIV, SUM-MULT, SUM-INVIERTE.
+  const VAL5 = [
+    // [lista, respuesta, distractores [texto, código, explicación], solución]
+    ['cos 36° + cos 108°', '1/2', [['0', 'SUM-SIGNO', 'Hay un coseno positivo y uno negativo, pero no son opuestos: cos 108° es el opuesto de cos 72°, no de cos 36°.'], ['1', 'SUM-SIN-DIV', 'Llegaste a sen 72° cos 72° entre sen 36°. Arriba queda la mitad de sen 144°: falta ese 2.'], ['−1/2', 'SUM-SIGNO', 'El tamaño está bien. El ángulo medio es 72°, y su coseno es positivo.']],
+      'Son 2 términos con paso 72° y ángulo medio 72°: sen 72° cos 72° entre sen 36°. Arriba queda la mitad de sen 144°, que es igual a sen 36°.'],
+    ['cos 12° + cos 36° + … + cos 156°', '1/2', [['0', 'SUM-SIGNO', 'Hay cosenos positivos y negativos, pero no se anulan de a dos: el ángulo medio es 84°, no 90°.'], ['1', 'SUM-SIN-DIV', 'Llegaste a sen 84° cos 84° entre sen 12°. Arriba queda la mitad de sen 168°: falta ese 2.'], ['7/2', 'SUM-MULT', 'Multiplicaste los 7 términos por un medio. Los términos no valen lo mismo: se usa la fórmula con n = 7.']],
+      'Son 7 términos con paso 24° y ángulo medio 84°: sen 84° cos 84° entre sen 12°. Arriba queda la mitad de sen 168°, que es igual a sen 12°.'],
+    ['cos 72° + cos 144°', '−1/2', [['1/2', 'SUM-SIGNO', 'El tamaño está bien. El ángulo medio es 108°, y su coseno es negativo.'], ['0', 'SUM-SIGNO', 'Hay un coseno positivo y uno negativo, pero no son opuestos: el opuesto de cos 72° es cos 108°.'], ['−1', 'SUM-SIN-DIV', 'Llegaste a sen 72° cos 108° entre sen 36°. Falta el 2 del ángulo doble.']],
+      'Son 2 términos con paso 72° y ángulo medio 108°, cuyo coseno es el opuesto de cos 72°. Queda menos la mitad de sen 144° entre sen 36°.'],
+    ['cos 24° + cos 48° + … + cos 168°', '−1/2', [['1/2', 'SUM-SIGNO', 'El tamaño está bien. El ángulo medio es 96°, y su coseno es negativo.'], ['0', 'SUM-SIGNO', 'Los cosenos no se anulan de a dos: el ángulo medio es 96°, no 90°.'], ['−1', 'SUM-SIN-DIV', 'Llegaste a sen 84° cos 96° entre sen 12°. Falta el 2 del ángulo doble.']],
+      'Son 7 términos con paso 24° y ángulo medio 96°, cuyo coseno es el opuesto de cos 84°. Queda menos la mitad de sen 168° entre sen 12°.'],
+    ['sen 10° + sen 82° + … + sen 298°', '0', [['5 sen 154°', 'SUM-MULT', 'Cinco veces el término del medio serviría si los cinco valieran lo mismo. El primer factor de la fórmula es sen 180° entre sen 36°.'], ['sen 154°', 'SUM-SIN-DIV', 'El ángulo medio, 154°, está bien. Falta el primer factor: sen 180° entre sen 36°, que vale cero.'], ['1', 'SUM-SIGNO', 'El primer factor no vale 1: arriba lleva sen 180°, que es cero.']],
+      'Son 5 términos con paso 72°: la mitad de 5 por 72° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
+    ['cos 20° + cos 80° + … + cos 320°', '0', [['6 cos 170°', 'SUM-MULT', 'Seis veces el término del medio serviría si los seis valieran lo mismo. El primer factor de la fórmula es sen 180° entre sen 30°.'], ['cos 170°', 'SUM-SIN-DIV', 'El ángulo medio, 170°, está bien. Falta el primer factor: sen 180° entre sen 30°, que vale cero.'], ['2', 'SUM-SIGNO', 'El primer factor no es 1 entre sen 30°: arriba lleva sen 180°, que es cero.']],
+      'Son 6 términos con paso 60°: la mitad de 6 por 60° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
+    ['sen 30° + sen 60° + … + sen 150°', 'cot 15°', [['tan 15°', 'SUM-INVIERTE', 'Llegaste a sen 75° entre sen 15°. El seno de 75° es el coseno de 15°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['5', 'SUM-MULT', 'Contaste 5 veces sen 90°. Los cinco términos no valen 1: solo el del medio.'], ['1 / sen 15°', 'SUM-SIN-DIV', 'Tomaste sen 75° como si fuera 1. Es el coseno de 15°.']],
+      'Son 5 términos con paso 30° y ángulo medio 90°: sen 75° entre sen 15°. Como sen 75° es cos 15°, queda una cotangente.'],
+    ['sen 15° + sen 30° + … + sen 165°', 'cot 7,5°', [['tan 7,5°', 'SUM-INVIERTE', 'Llegaste a sen 82,5° entre sen 7,5°. El seno de 82,5° es el coseno de 7,5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['11', 'SUM-MULT', 'Contaste 11 veces sen 90°. Los once términos no valen 1: solo el del medio.'], ['1 / sen 7,5°', 'SUM-SIN-DIV', 'Tomaste sen 82,5° como si fuera 1. Es el coseno de 7,5°.']],
+      'Son 11 términos con paso 15° y ángulo medio 90°: sen 82,5° entre sen 7,5°. Como sen 82,5° es cos 7,5°, queda una cotangente.'],
+    ['sen 10° + sen 20° + … + sen 170°', 'cot 5°', [['tan 5°', 'SUM-INVIERTE', 'Llegaste a sen 85° entre sen 5°. El seno de 85° es el coseno de 5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['17', 'SUM-MULT', 'Contaste 17 veces sen 90°. Los términos no valen 1: solo el del medio.'], ['1 / sen 5°', 'SUM-SIN-DIV', 'Tomaste sen 85° como si fuera 1. Es el coseno de 5°.']],
+      'Son 17 términos con paso 10° y ángulo medio 90°: sen 85° entre sen 5°. Como sen 85° es cos 5°, queda una cotangente.'],
+    ['cos 10° + cos 130° + cos 250°', '0', [['3 cos 130°', 'SUM-MULT', 'Tres veces el término del medio serviría si los tres valieran lo mismo. El primer factor es sen 180° entre sen 60°.'], ['cos 130°', 'SUM-SIN-DIV', 'El ángulo medio, 130°, está bien. Falta el primer factor: sen 180° entre sen 60°, que vale cero.'], ['cos 390°', 'TR16', 'Sumaste los tres ángulos: 10° + 130° + 250° = 390°. Una suma de cosenos no es el coseno de la suma de los ángulos.']],
+      'Son 3 términos con paso 120°: la mitad de 3 por 120° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
+  ];
+  function casoValor5(rr) {
+    const [L, ok, ds, sol] = rr.uno(VAL5), fn = L.slice(0, 3);
+    return {
+      pregunta: [`¿Cuánto vale ${L}?`], datos: [fD5(fn), D5.n, D5.doble, DN.sup, DN.cof],
+      opciones: opcionesTR(ok, ds.map((d, i) => [`d${i}`, d[0], d[1], d[2]])),
+      solucion: { texto: sol, ecuacion: ['E = ', dF(ok)] },
+    };
+  }
+
+  const sumatoria = {
+    id: 'cadena-flechas',
+    titulo: 'Sumas con paso constante',
+    pregunta: '¿Cuánto suman muchos senos cuyos ángulos avanzan igual?',
+    temas: ['Sumatorias de senos y cosenos'],
+    pieza: 'trig-pos',
+    aprendizaje: 'n senos o cosenos con paso constante r suman un cociente de senos por la razón del ángulo medio.',
+    actividad: 'Llenar canastillas seguidas de una rueda de la fortuna y sumar sus alturas.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Canastillas seguidas', texto: ['En la rueda de la fortuna, de radio 1, subieron pasajeros a n canastillas seguidas. La primera está en el ángulo ', AL, ', y cada una de las siguientes queda ', R_, ' grados más adelante que la anterior. Ese avance fijo se llama paso constante.'],
+          pieza: 'trig-pos', dibujo: { datos: lista(20, 30, 4), estado: {} } },
+        { titulo: 'Una suma larga', texto: 'La suma de todas las alturas es una suma de senos cuyos ángulos avanzan de r en r. Una suma así, de muchos términos que siguen una regla, se llama sumatoria. Para no escribirla entera se usan puntos suspensivos:',
+          ecuacion: ['sen 10° + sen 30° + sen 50° + … + sen 170°'] },
+        { titulo: 'Contar los términos', texto: 'De 10° a 170° con paso 20° hay 8 saltos, pero 9 términos: siempre hay un término más que saltos. El ángulo medio de la lista es la semisuma del primer ángulo y el último.',
+          ecuacion: [{ frac: ['170° − 10°', '20°'] }, ' + 1 = 9', SEP, { frac: ['10° + 170°', '2'] }, ' = 90°'] },
+        { titulo: 'Qué mirar al jugar', texto: 'Cambia la primera canastilla, el paso y cuántas van ocupadas. Mira cuándo la suma de las alturas es grande, y dónde queda entonces el ángulo medio.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_5,
+    juega: {
+      consigna: 'En una rueda de la fortuna de radio 1 van n canastillas seguidas, una cada r grados. Cambia las tres cosas.',
+      mision: {
+        texto: 'Con 5 canastillas, busca la mayor suma de alturas.',
+        logrado: val => val.n === 5 && sumaDe('sen', val.a, val.r, val.n) > MAX5 - 1e-9,
+        bien: 'Listo: quedaron juntas y repartidas a los dos lados de lo más alto.',
+      },
+      voz: '¿Dónde conviene que quede el ángulo medio?',
+      leyenda: [
+        { s: '1.ª', t: 'la primera canastilla, en el ángulo α' },
+        { s: R_, t: 'el paso: lo que avanza cada una' },
+        { s: 'n', t: 'cuántas canastillas van ocupadas' },
+        { s: dO('altura'), t: 'el seno del ángulo de cada una' },
+      ],
+      controles: [
+        { id: 'a', etiqueta: 'primera, α', color: 'c-h', min: 0, max: 90, paso: 10, inicio: 10, unidad: '°', decimales: 0 },
+        { id: 'r', etiqueta: 'paso r', color: 'c-h', min: 20, max: 40, paso: 10, inicio: 30, unidad: '°', decimales: 0 },
+        { id: 'n', etiqueta: 'cuántas, n', min: 2, max: 5, paso: 1, inicio: 3, decimales: 0 },
+      ],
+      dibujo: val => ({ datos: juego5(val), estado: {} }),
+      lectura: val => lectura5(val.a, val.r, val.n),
+      minimo: 3,
+      arrastres: [manija('primera', 'primera canastilla', juego5, 'a')],
+    },
+    predice: {
+      pregunta: 'La rueda tiene 8 canastillas, una cada 45°, y ahora van todas ocupadas. La primera está en 10°. ¿Cuánto suman las ocho alturas?',
+      datos: ['Las alturas se miden desde el centro: las de abajo son negativas.', 'Los ángulos son 10°, 55°, 100°, 145°, 190°, 235°, 280° y 325°.'],
+      voz: 'Mira qué canastilla queda al frente de cada una.',
+      opciones: [
+        { id: 'c', texto: '0', correcta: true },
+        { id: 'mult', texto: 'Unos 1,39: ocho veces la altura de la primera', error: 'SUM-MULT', siFuera: 'Ocho veces la primera altura serviría si las ocho estuvieran en 10°. Pero cada una está en otro ángulo, y la mitad queda debajo del centro, con altura negativa.' },
+        { id: 'arriba', texto: 'Unos 2,55: lo que suman las de arriba', error: 'SUM-SIGNO', siFuera: 'Las cuatro de arriba sí suman unos 2,55. Pero las cuatro de abajo tienen alturas negativas del mismo tamaño, y también cuentan.' },
+        { id: 'depende', texto: 'Depende de dónde esté la primera', error: 'SUM-DEPENDE', siFuera: 'Cada altura sí cambia cuando la rueda gira. Pero cada canastilla tiene otra justo al frente, con la altura opuesta: de a dos se anulan, esté donde esté la primera.' },
+      ],
+      dibujo: { datos: lista(10, 45, 8, { arcos: false, alturas: false, rotulos: ['10°'], alt: 'La rueda de la fortuna con sus ocho canastillas ocupadas, una cada 45°; la primera está en 10°' }), estado: {} },
+      revelar: { datos: lista(10, 45, 8, { arcos: false, rotulos: ['10°'], alt: 'Las ocho canastillas con sus alturas: las cuatro de arriba suben lo mismo que bajan las cuatro de abajo, cada una con la que tiene al frente' }), estado: {} },
+      coincide: 'Coincide: cada canastilla se anula con la que tiene al frente.',
+      noCoincide: 'Revisemos: cada canastilla tiene otra al frente, con la altura opuesta. De a dos se anulan, y la suma es 0.',
+    },
+    mira: {
+      datos: lista(40, 20, 3, { arcos: false, rotulos: ['40°', '60°', '80°'], alt: 'La rueda de la fortuna con tres canastillas ocupadas, en 40°, 60° y 80°, cada una con su altura' }),
+      voz: 'Un factor de más hace que casi todo se cancele.',
+      pasos: [
+        { estado: { corte: 1 }, texto: 'Tres alturas con paso 20°. Para sumarlas sin calcular cada una, se multiplica toda la suma por 2 sen 10°: el doble del seno de medio paso.', ecuacion: ['2 sen 10° · (sen 40° + sen 60° + sen 80°)'] },
+        { estado: { corte: 1 }, texto: 'Cada producto de dos senos se abre con producto a suma, y da una resta de cosenos. Los ángulos de esos cosenos van de 20° en 20°.', ecuacion: ['2 sen 40° sen 10° = cos 30° − cos 50°', SEP, '2 sen 60° sen 10° = cos 50° − cos 70°', SEP, '2 sen 80° sen 10° = cos 70° − cos 90°'] },
+        { estado: { corte: 1 }, texto: 'Al sumar las tres líneas, los cosenos de en medio aparecen una vez con más y otra con menos, y se cancelan. Solo quedan el primero y el último.', ecuacion: ['cos 30° − cos 90°'] },
+        { estado: { corte: 1 }, texto: 'Esa resta de cosenos se transforma en producto. Su semisuma, 60°, es el ángulo medio de la lista; su semidiferencia tiene tamaño 30°, tres veces medio paso.', ecuacion: ['cos 30° − cos 90° = 2 sen 60° sen 30°'] },
+        { estado: { corte: 1 }, texto: 'Se divide entre 2 sen 10°, que no vale cero. La suma queda como un cociente de senos por el seno del ángulo medio.', ecuacion: ['sen 40° + sen 60° + sen 80° = ', { frac: ['sen 30°', 'sen 10°'] }, ' · sen 60°'] },
+      ],
+    },
+    regla: {
+      texto: 'Si los ángulos de una suma de senos avanzan con paso constante r, la suma de sus n términos es un cociente de senos por el seno del ángulo medio. El ángulo medio es la semisuma del primero, α, y el último, β. Con cosenos, el último factor es el coseno del ángulo medio.',
+      ecuacion: ['sen ', AL, ' + sen(', AL, ' + ', R_, ') + … + sen ', BE, ' = ', { frac: [['sen ', { frac: [['n', R_], '2'] }], ['sen ', { frac: [[R_], '2'] }]] }, ' · sen ', SEMIS, SEP, 'n = ', { frac: [[BE, ' − ', AL], [R_]] }, ' + 1'],
+      condicion: 'el seno de medio paso no vale cero, es decir, r no es un múltiplo de 360°; si lo fuera, todos los términos serían iguales y la suma sería n veces el primero.',
+      voz: 'Cuenta los términos y busca el ángulo medio.',
+    },
+    mundo: MUNDO5,
+    resuelve: { generar: sem => resuelve5(...ciclo(RES5, sem)) },
+    ahoraTu: {
+      voz: 'Primero: paso, número de términos y ángulo medio.',
+      generar(sem) { return sinRepetir(ciclo([casoCuenta5, casoFormula5, casoValor5], sem), sem, sumatoria); },
+    },
+  };

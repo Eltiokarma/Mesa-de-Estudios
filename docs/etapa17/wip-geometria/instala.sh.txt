@@ -1,0 +1,9 @@
+#!/bin/bash
+# Arma, valida con calidad 2 simulada y, si carga, instala en el repo y rehace el catálogo.
+D=/tmp/claude-0/s/270121874815/scratchpad/geometria
+cd $D && ./armar.sh || exit 1
+cp $D/poliedros.js /home/user/mesa-de-estudios/contenido/teoria/geometria/poliedros.js
+cd /home/user/mesa-de-estudios && node -e "
+const Teoria=require('./nucleo/teoria.js');require('./nucleo/kit/piezas/geo-poliedro-3d.js');const def=require('./contenido/teoria/geometria/poliedros.js');
+const C=require('./catalogo/cursos/geometria.json');const temas=C.unidades.find(u=>u.id===def.unidad).temas;
+const p=Teoria.problemas(Object.assign({},def,{calidad:2}),{temas,semillas:${1:-60}});console.log(p.length+' problemas');p.slice(0,40).forEach(x=>console.log('-',x));" && npm run -s catalogo 2>&1 | tail -1

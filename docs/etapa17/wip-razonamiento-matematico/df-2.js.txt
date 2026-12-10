@@ -1,0 +1,240 @@
+
+  // ====================================================================================================================
+  // ---------- Idea 1: cada paso cambia el valor ----------
+  // Objeto de la primera pantalla: la pizarra del puesto de jugos (rm-flujo, objeto «pizarra»). Cambia: el inicio y el
+  // orden de dos tarjetas. · Permanece: las dos tarjetas (sumar 4, sacar la mitad). · Progresa: la tabla de valores. · Se
+  // reserva: duplicar y después sumar (Predice). · Debe verse: la segunda caja usa el valor que dejó la primera.
+  const J1_OPS = { suma: OPS.mas('x', 4), mitad: OPS.entre('x', 2) };
+  const progJ1 = v => ({ ini: { x: v.x0 }, items: v.orden === 'sm' ? [J1_OPS.suma, J1_OPS.mitad] : [J1_OPS.mitad, J1_OPS.suma] });
+  const tablaX = (vals, o = {}) => ({ cols: ['paso', { t: 'x', papel: 'dato' }], reserva: o.reserva || vals.length,
+    filas: vals.map((v, k) => ({ c: [k === 0 ? 'inicio' : String(k), { t: num(v), papel: o.fin && k === vals.length - 1 ? 'seguro' : 'dato' }], desde: o.pasoAPaso ? k : 0 })) });
+  function dibujoJ1(v) {
+    const p = progJ1(v), run = correr(p), vals = [v.x0].concat(run.pasos.map(ps => ps.queda));
+    return fig(diag(p, { extra: { objeto: { tipo: 'pizarra', dentro: `x = ${num(run.e.x)}`, t: 'vasos por preparar' }, tabla: tablaX(vals) } }));
+  }
+  const SOL_J1 = [];
+  for (const orden of ['sm', 'ms']) for (let x0 = 2; x0 <= 10; x0 += 2) if (correr(progJ1({ x0, orden })).e.x === 7) SOL_J1.push(`${orden}${x0}`);
+  if (SOL_J1.join() !== 'sm10,ms6') throw new Error(`juego de la idea 1: ${SOL_J1}`);
+  const P1 = { ini: { x: 4 }, items: [OPS.por('x', 2), OPS.mas('x', 3)] };   // la predicción: 4 → 8 → 11
+  if (valor(correr(P1), 'x') !== 11 || resolver(P1, 'x', { orden: true }) !== 14 || resolver(P1, 'x', { viejo: true }) !== 7 || resolver(P1, 'x', { falta: true }) !== 8) throw new Error('predicción de la idea 1');
+  // Los casos de «Así se resuelve» y «Ahora tú»: final (tres cajas), mostrado (una caja «mostrar» en medio) y dos (dos
+  // registros que se leen entre sí).
+  function casoSec(r, tipo, cual) {
+    const base = cual === 'ahora' ? 0 : 9;   // «Así se resuelve» parte de otros valores
+    for (let i = 0; i < 300; i++) {
+      let p, pide;
+      if (tipo === 'final') {
+        p = { ini: { x: base + r.ent(2, 9) }, items: [r.elegir([OPS.por('x', 2), OPS.por('x', 3), OPS.mas('x', r.ent(2, 6))]), OPS.mas('x', r.elegir([-3, -2, 4, 5, 7])), r.elegir([OPS.por('x', 2), OPS.por('x', 3)])] };
+        pide = 'x';
+      } else if (tipo === 'mostrado') {
+        p = { ini: { x: base + r.ent(3, 9) }, items: [OPS.por('x', r.elegir([2, 3])), OPS.mas('x', r.ent(2, 8)), OPS.mostrar('x'), r.elegir([OPS.por('x', 2), OPS.mas('x', -r.ent(1, 3))])] };
+        pide = 'mostrado';
+      } else {
+        p = { ini: { x: base + r.ent(2, 6), y: r.ent(1, 9) }, items: [OPS.suma('y', 'x'), OPS.por('x', r.elegir([2, 3])), OPS.suma('y', 'x')] };
+        pide = 'y';
+      }
+      const run = correr(p);
+      if (!run.pasos.every(ps => ps.op.sal || (entero(ps.queda) && ps.queda > 0)) || usado('paso-a-paso', clave(p, pide))) continue;
+      return { p, pide, run, val: valor(run, pide), tipo };
+    }
+    throw new Error('casoSec');
+  }
+  const enunSec = c => (c.tipo === 'mostrado' ? `El diagrama empieza con x = ${num(c.p.ini.x)}. ¿Qué valor escribe la caja «mostrar x»?`
+    : c.tipo === 'dos' ? `El diagrama empieza con x = ${num(c.p.ini.x)} e y = ${num(c.p.ini.y)}. ¿Con qué valor termina y?`
+      : `El diagrama empieza con x = ${num(c.p.ini.x)}. ¿Con qué valor termina x?`);
+  const datosSec = c => (c.tipo === 'mostrado' ? [D_ASIG, D_MOSTRAR] : c.tipo === 'dos' ? ['x ← …, y ← …: la variable de la izquierda recibe el resultado de la cuenta, hecha con los valores de ese momento.'] : [D_ASIG]);
+  function opcionesSec(c) {
+    const { p, pide, run } = c, ops = p.items.filter(o => !o.sal), ult = ops[ops.length - 1], pen = ops[ops.length - 2], ds = [];
+    const R = k => resolver(p, pide, { [k]: true });
+    if (c.tipo === 'mostrado') {
+      ds.push({ id: 'final', texto: num(run.e.x), error: 'DF-07', siFuera: `Ese es el valor con que x termina. Pero «mostrar x» escribe el valor de ese momento, antes de la caja «${ult.t}».` });
+      ds.push({ id: 'inicio', texto: num(p.ini.x), error: 'DF-01', siFuera: 'Ese es el valor del inicio. Cuando el recorrido llega a «mostrar x», las dos cajas anteriores ya lo cambiaron.' });
+      ds.push({ id: 'una-caja', texto: num(run.pasos[0].queda), error: 'DF-02', siFuera: `Bien la primera caja, que deja ${num(run.pasos[0].queda)}. Pero antes de «mostrar x» hay otra caja más, «${p.items[1].t}».` });
+    } else {
+      const v = R('viejo'), o = R('orden'), f = R('falta'), lee = ult.lee;
+      ds.push({ id: 'viejo', texto: num(v), error: 'DF-01', siFuera: `Bien las primeras cajas. Pero en «${ult.t}» se usó el valor que ${lee} tenía al inicio, ${num(p.ini[lee])}, y no el de ese momento: así sale ${num(v)}.` });
+      ds.push({ id: 'orden', texto: num(o), error: 'DF-02', siFuera: `Bien las cuentas, pero en otro orden: «${ult.t}» se hizo antes que «${pen.t}», y las flechas mandan al revés. Así sale ${num(o)}.` });
+      ds.push({ id: 'falta', texto: num(f), error: 'DF-02', siFuera: `Bien hasta la penúltima caja. Falta ejecutar «${ult.t}»: sin ella, ${pide} se queda en ${num(f)}.` });
+    }
+    return opcionesTexto(num(c.val), ds.filter(d => d.texto !== 'undefined'));
+  }
+  const pasoAPaso = {
+    id: 'paso-a-paso',
+    titulo: 'Cada paso cambia el valor',
+    pregunta: '¿Qué valor queda después de seguir todas las cajas de un diagrama?',
+    temas: ['Seguir un diagrama caja por caja'],
+    pieza: PZ,
+    aprendizaje: 'Cada caja reemplaza el valor de x por uno nuevo y la siguiente usa ese valor nuevo; por eso el orden de las cajas importa.',
+    actividad: 'Ordenar dos tarjetas de la pizarra de un puesto y seguir cómo cambia el número.',
+    // Lee: la pizarra, el nombre x, la flecha ← y el diagrama. No dice qué pasa al duplicar y después sumar (Predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'La pizarra del puesto', texto: 'En un puesto de jugos del mercado, una pizarra dice cuántos vasos faltan preparar. Ese número cambia todo el tiempo: llegan pedidos y se entregan vasos.',
+          pieza: PZ, dibujo: fig({ escena: 'flujo', nodos: [{ k: 'ini', t: 'Inicio: x = 6' }, { k: 'pro', t: 'x ← x + 4' }, { k: 'fin', t: 'Fin' }], objeto: { tipo: 'pizarra', dentro: 'x = 6', t: 'vasos por preparar' } }) },
+        { titulo: 'El nombre y el valor', texto: ['Llamaremos ', X, ' al número que la pizarra muestra en este momento. El nombre ', X, ' no cambia; su valor sí. La pizarra guarda un solo valor: cuando se escribe uno nuevo, el anterior se borra.'] },
+        { titulo: 'La flecha ←', texto: ['La instrucción de abajo se lee «', X, ' recibe ', X, ' más 4»: se hace la cuenta de la derecha con el valor de ahora y el resultado se guarda en ', X, '. No es una ecuación: es una orden que se cumple una vez.'], ecuacion: [X, ' ← ', X, ' + 4'] },
+        { titulo: 'El diagrama de flujo', texto: 'Un diagrama de flujo dibuja las instrucciones en cajas unidas por flechas. Se empieza en «Inicio», se sigue cada flecha y se termina en «Fin». La caja inclinada «mostrar x» escribe el valor de ese momento y no lo cambia. Al jugar, mira qué valor usa cada caja.' },
+      ],
+    },
+    juega: {
+      pieza: PZ,
+      consigna: 'La pizarra del puesto pasa por dos tarjetas: llegan 4 pedidos y se entrega la mitad de los vasos. Elige el inicio y el orden.',
+      mision: {
+        texto: 'Haz que la pizarra termine con exactamente 7 vasos por preparar.',
+        logrado: v => correr(progJ1(v)).e.x === 7,
+        bien: ['Listo: termina en 7. Con las tarjetas en el otro orden, hay otro inicio que también llega a 7.'],
+      },
+      voz: 'Mira qué valor recibe la segunda caja.',
+      leyenda: [
+        { s: X, t: 'los vasos que faltan preparar (naranja)' },
+        { s: '←', t: 'recibe: guarda el resultado en x' },
+      ],
+      controles: [
+        { id: 'x0', etiqueta: 'Inicio', min: 2, max: 10, paso: 2, inicio: 6, decimales: 0, color: 'c-o' },
+        { id: 'orden', etiqueta: 'Orden', opciones: [{ valor: 'sm', texto: 'Llegan 4 y se entrega la mitad' }, { valor: 'ms', texto: 'Se entrega la mitad y llegan 4' }] },
+      ],
+      dibujo: v => dibujoJ1(v),
+      lectura: v => { const run = correr(progJ1(v)); return [X, `: ${num(v.x0)} → ${num(run.pasos[0].queda)} → ${num(run.e.x)}; la segunda caja usa el ${num(run.pasos[0].queda)}`]; },
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Otro día la pizarra empieza con x = 4. Primero se duplica el valor y después llegan 3 pedidos. ¿Qué valor queda en la pizarra?',
+      datos: ['Inicio: x = 4.', 'Duplicar: multiplicar por 2.'],
+      voz: 'Piensa qué valor lee la segunda caja.',
+      opciones: [
+        { id: 'orden', texto: '14', error: 'DF-02', siFuera: 'Bien las dos cuentas, pero en otro orden: sumaste los 3 pedidos antes de duplicar. El diagrama duplica primero.' },
+        { id: 'c', texto: '11', correcta: true },
+        { id: 'viejo', texto: '7', error: 'DF-01', siFuera: 'Bien que sumas los 3 pedidos. Pero los sumaste al 4 del inicio, y cuando llegan los pedidos la pizarra ya no dice 4: la primera caja lo cambió.' },
+        { id: 'falta', texto: '8', error: 'DF-02', siFuera: 'Bien la primera caja: el doble de 4. Pero falta la segunda: después de duplicar llegan 3 pedidos más.' },
+      ],
+      dibujo: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = ?', t: 'vasos por preparar' }, tabla: Object.assign(tablaX([4]), { reserva: 3 }) } })),
+      revelar: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }, tabla: tablaX([4, 8, 11], { fin: true }) } })),
+      coincide: 'Coincide: la primera caja deja 8 y la segunda le suma 3 a ese 8.',
+      noCoincide: 'Revisemos qué valor tiene la pizarra cuando llega cada caja.',
+    },
+    mira: {
+      pieza: PZ,
+      datos: diag(P1, { extra: { activo: [0, 1, 2, 2], objeto: [{ tipo: 'pizarra', dentro: 'x = 4', t: 'vasos por preparar' }, { tipo: 'pizarra', dentro: 'x = 8', t: 'vasos por preparar' }, { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }],
+        tabla: tablaX([4, 8, 11], { fin: true, pasoAPaso: true }) } }),
+      voz: 'Una caja a la vez, con el valor de ese momento.',
+      pasos: [
+        { estado: { corte: 0 }, texto: ['Al empezar, la pizarra guarda un solo valor: ', X, ' = 4. Ninguna caja se ha ejecutado todavía.'] },
+        { estado: { corte: 1 }, texto: 'La primera caja duplica el valor de ese momento, que es 4. El 4 se borra y en la pizarra queda 8.', ecuacion: [X, ' ← 2 × 4 = 8'] },
+        { estado: { corte: 2 }, texto: 'La segunda caja no ve el 4 del inicio: lee lo que la pizarra dice ahora, 8, y le suma los 3 pedidos.', ecuacion: [X, ' ← 8 + 3 = ', F('11')] },
+        { estado: { corte: 3 }, texto: 'Con las mismas cajas en el otro orden saldría otro número, porque la suma se haría antes de duplicar. El orden es parte del diagrama.', ecuacion: ['2 × (4 + 3) = 14'] },
+      ],
+    },
+    regla: {
+      texto: ['Un diagrama se sigue caja por caja, desde «Inicio» y en el orden de las flechas. Una caja como la de abajo calcula su lado derecho con el valor que ', X, ' tiene en ese momento y guarda el resultado en ', X, ': el valor anterior se pierde. La caja siguiente usa el valor nuevo; por eso otro orden da otro resultado.'],
+      ecuacion: [X, ' ← 2', X, '   ·   ', X, ' ← ', X, ' + 3'],
+      dibujo: fig(diag(P1, { extra: { objeto: { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }, tabla: tablaX([4, 8, 11], { fin: true }) } })),
+      condicion: 'cada caja se ejecuta una sola vez y en el orden de las flechas; si te saltas una caja o usas un valor que ya se borró, sale otro resultado.',
+      voz: 'El valor de ahora, no el del inicio.',
+    },
+    // En el mundo (docs/teoria.md, 4k). La tabla de la nota G de Ada Lovelace (1843): una fila por operación y una
+    // columna por variable. La pregunta usa la regla con otros números: 6 → 12 → 7.
+    mundo: {
+      hecho: 'En 1843 ya se escribía un programa en una tabla',
+      parrafos: [
+        'En 1843, Ada Lovelace publicó las instrucciones para que una máquina de calcular, que todavía no se había construido, obtuviera unos números difíciles llamados números de Bernoulli.',
+        'Las escribió en una tabla: cada fila es una operación y las columnas son las variables de la máquina, con el valor que cada una va tomando. Seguir esa tabla es lo mismo que seguir un diagrama: cada operación usa los valores que dejó la anterior.',
+      ],
+      pregunta: {
+        texto: 'En una tabla así, una variable guarda 6. La fila siguiente manda duplicarla y la que sigue, restarle 5. ¿Qué valor queda?',
+        opciones: [
+          { id: 'c', texto: '7', correcta: true },
+          { id: 'orden', texto: '2', error: 'DF-02', siFuera: 'Bien las dos cuentas, pero en otro orden: restaste 5 antes de duplicar. La tabla manda duplicar primero.' },
+          { id: 'viejo', texto: '1', error: 'DF-01', siFuera: 'Bien que restas 5. Pero se lo restaste al 6 del inicio, y cuando llega esa fila la variable ya guarda otro valor: el doble.' },
+          { id: 'falta', texto: '12', error: 'DF-02', siFuera: 'Bien la primera fila: el doble de 6. Pero falta la fila que sigue, la que resta 5.' },
+        ],
+        porque: 'La segunda operación usa el valor que dejó la primera: 6 pasa a 12 y, recién entonces, 12 pasa a 7. El 6 ya no está cuando llega la resta.',
+      },
+      fuente: 'A. A. Lovelace, notas a «Sketch of the Analytical Engine», Scientific Memoirs, vol. 3 (1843), nota G.',
+    },
+    ejemplos: null,
+    resuelve: {
+      pieza: PZ,
+      generar(s) {
+        const c = casoSec(azar(s + 900), ['final', 'mostrado', 'dos'][s % 3], 'resuelve'), ops = c.run.pasos.filter(ps => !ps.op.sal);
+        const pideTxt = c.tipo === 'mostrado' ? 'Piden el valor que escribe la caja «mostrar x», no el valor con que x termina.' : c.tipo === 'dos' ? 'Piden el valor de y al llegar a «Fin». Hay dos registros, x e y, y cada caja cambia solo uno.' : 'Piden el valor de x al llegar a «Fin».';
+        return {
+          enunciado: enunSec(c), datos: datosSec(c), dibujo: figP(c.p),
+          pasos: [
+            { tipo: 'pide', texto: pideTxt },
+            { tipo: 'datos', texto: `El inicio (${Object.keys(c.p.ini).map(k => `${k} = ${num(c.p.ini[k])}`).join(', ')}) y ${c.p.items.length} cajas, que se ejecutan una sola vez y en el orden de las flechas.` },
+            { tipo: 'regla', texto: 'Cada caja hace su cuenta con los valores de ese momento y guarda el resultado en la variable de la izquierda de la flecha; la caja siguiente ya usa el valor nuevo.' },
+            { tipo: 'cuentas', texto: `Primero «${ops[0].op.t}» y después «${ops[1].op.t}», que ya lee el valor nuevo.`, ecuacion: cuentaDe(ops[0]).concat([';  ']).concat(cuentaDe(ops[1])) },
+            c.tipo === 'mostrado' ? { tipo: 'aplica', texto: `«mostrar x» escribe el valor de ese momento, ${num(c.val)}. La caja «${ops[2].op.t}» viene después y ya no cambia lo que se mostró.`, ecuacion: [F(num(c.val))] }
+              : { tipo: 'cuentas', texto: `La última caja, «${ops[2].op.t}», parte de lo que dejaron las anteriores, no de los valores del inicio.`, ecuacion: [LETRA[ops[2].op.v], ` ← ${ops[2].op.cu(ops[2].antes)} = `, F(num(ops[2].queda))] },
+          ],
+          respuesta: [F(num(c.val))],
+        };
+      },
+    },
+    // Ahora tú, por tipos (semilla % 3): 0 tres cajas y el valor final · 1 el valor que escribe «mostrar x» · 2 dos
+    // registros que se leen entre sí. Cada distractor da el valor de su error (motor: correr con ese modo).
+    ahoraTu: {
+      pieza: PZ,
+      voz: 'Caja por caja, con el valor de ese momento.',
+      generar(s) {
+        const r = azar(s), tipo = ['final', 'mostrado', 'dos'][s % 3];
+        const { c, ops } = conOpciones(() => casoSec(r, tipo, 'ahora'), opcionesSec);
+        return { pregunta: enunSec(c), datos: datosSec(c), dibujo: figP(c.p), opciones: ops, solucion: resumen(c.p, c.run, c.pide) };
+      },
+    },
+  };
+
+  // ---------- Ejemplos resueltos de «Cada paso cambia el valor» ----------
+  // Cada ejemplo trae su programa y lo que debe dar (espera): ej() lo recorre con el motor y lo comprueba al cargar.
+  // Aparte, en el scratchpad (razonamiento-matematico/cuentas.py). 1 → 7 · 2 → 13 · 3 → 16 · 4 → 7 · 5 → 5 · 6 → 16 ·
+  // 7 → 12 · 8 → 7 · 9 → 12 · 10 → 3 · 11 → 25 (C) · 12 → 11 (A) · 13 → 17 (E) · 14 → 16 (B) · 15 → 7 (D).
+  const sec = (x0, ...items) => ({ ini: typeof x0 === 'object' ? x0 : { x: x0 }, items });
+  const P15 = sec(7, OPS.por('x', 2), OPS.mas('x', 6), OPS.entre('x', 4));
+  const EJEMPLOS_SEC = [
+    ej({ nivel: 1, titulo: 'Llegan pedidos y se entregan', p: sec(6, OPS.mas('x', 4), OPS.mas('x', -3)), pide: 'x', espera: 7, datos: [D_ASIG],
+      enun: 'La pizarra de un puesto de jugos empieza con x = 6 vasos por preparar. Llegan 4 pedidos y después se entregan 3 vasos. ¿Qué valor queda en x?' }),
+    ej({ nivel: 1, titulo: 'El doble y tres más', p: sec(5, OPS.por('x', 2), OPS.mas('x', 3)), pide: 'x', espera: 13, datos: [D_ASIG],
+      enun: 'Un diagrama empieza con x = 5, lo duplica y después le suma 3. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Tres más y el doble', p: sec(5, OPS.mas('x', 3), OPS.por('x', 2)), pide: 'x', espera: 16, datos: [D_ASIG],
+      enun: 'Un diagrama empieza con x = 5, le suma 3 y después lo duplica. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'La mitad y uno más', p: sec(12, OPS.entre('x', 2), OPS.mas('x', 1)), pide: 'x', espera: 7, datos: [D_ASIG],
+      enun: 'Un diagrama empieza con x = 12, lo divide entre 2 y después le suma 1. ¿Con qué valor termina x?' }),
+    ej({ nivel: 1, titulo: 'Una caja que muestra', p: sec(9, OPS.mas('x', -4), OPS.mostrar('x')), pide: 'mostrado', espera: 5, datos: [D_ASIG, D_MOSTRAR],
+      enun: 'Un diagrama empieza con x = 9, le resta 4 y después muestra x. ¿Qué valor se muestra?' }),
+    ej({ nivel: 2, titulo: 'Tres cajas seguidas', p: sec(3, OPS.por('x', 3), OPS.mas('x', -1), OPS.por('x', 2)), pide: 'x', espera: 16, datos: [D_ASIG],
+      enun: 'El diagrama empieza con x = 3 y tiene tres cajas. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Mostrar antes de cambiar', p: sec(7, OPS.mas('x', 5), OPS.mostrar('x'), OPS.por('x', 2)), pide: 'mostrado', espera: 12, datos: [D_ASIG, D_MOSTRAR],
+      enun: 'El diagrama empieza con x = 7. Después de «mostrar x» todavía hay una caja más. ¿Qué valor se muestra?' }),
+    ej({ nivel: 2, titulo: 'Dos registros', p: sec({ x: 4, y: 1 }, OPS.suma('x', 'y'), OPS.por('y', 2), OPS.suma('x', 'y')), pide: 'x', espera: 7,
+      datos: ['x ← …, y ← …: la variable de la izquierda recibe el resultado de la cuenta, hecha con los valores de ese momento.'],
+      enun: 'El diagrama guarda dos valores, x e y. Empieza con x = 4 e y = 1. ¿Con qué valor termina x?' }),
+    ej({ nivel: 2, titulo: 'Se muestra dos veces', p: sec(2, OPS.mostrar('x'), OPS.por('x', 5), OPS.mostrar('x')), pide: 'suma', espera: 12, datos: [D_ASIG, D_MOSTRAR],
+      enun: 'El diagrama empieza con x = 2 y muestra x dos veces. ¿Cuánto suman los dos valores mostrados?' }),
+    ej({ nivel: 2, titulo: 'Sube, se parte y baja', p: sec(10, OPS.mas('x', 6), OPS.entre('x', 4), OPS.mas('x', -1)), pide: 'x', espera: 3, datos: [D_ASIG],
+      enun: 'El diagrama empieza con x = 10 y tiene tres cajas. ¿Con qué valor termina x?' }),
+    ej({ nivel: 3, titulo: 'El orden de las cajas', letra: 'C', p: sec(4, OPS.mas('x', 6), OPS.por('x', 3), OPS.mas('x', -5)), pide: 'x', espera: 25, datos: [D_ASIG],
+      enun: 'El diagrama empieza con x = 4 y tiene tres cajas. ¿Con qué valor termina x?',
+      alts: (R, alt) => [[R.orden, 'resta 5 antes de triplicar, al revés de lo que mandan las flechas'], [R.falta, 'se queda una caja antes del final'], [25],
+        [alt({ p: sec(4, OPS.por('x', 3), OPS.mas('x', -5)) }), 'se salta la primera caja y triplica el 4 del inicio']] }),
+    ej({ nivel: 3, titulo: 'El valor que se muestra', letra: 'A', p: sec(8, OPS.entre('x', 2), OPS.mas('x', 7), OPS.mostrar('x'), OPS.por('x', 3)), pide: 'mostrado', espera: 11, datos: [D_ASIG, D_MOSTRAR],
+      enun: 'El diagrama empieza con x = 8. ¿Qué valor escribe la caja «mostrar x»?',
+      alts: (R, alt) => [[11], [alt({}, 'x'), 'es el valor con que x termina, después de la caja que triplica'], [8, 'es el valor del inicio, antes de las dos primeras cajas'],
+        [alt({ p: sec(8, OPS.entre('x', 2), OPS.mostrar('x')) }), 'muestra una caja antes: le falta sumar 7']] }),
+    ej({ nivel: 3, titulo: 'Dos registros que se cruzan', letra: 'E', p: sec({ x: 3, y: 2 }, OPS.suma('y', 'x'), OPS.por('x', 2), OPS.suma('y', 'x'), OPS.suma('x', 'y')), pide: 'x', espera: 17,
+      datos: ['x ← …, y ← …: la variable de la izquierda recibe el resultado de la cuenta, hecha con los valores de ese momento.'],
+      enun: 'El diagrama guarda dos valores. Empieza con x = 3 e y = 2. ¿Con qué valor termina x?',
+      alts: (R, alt) => [[R.viejo, 'suma en la última caja el y del inicio, 2'], [alt({ p: sec({ x: 3, y: 2 }, OPS.suma('y', 'x'), OPS.por('x', 2), OPS.mas('y', 3), OPS.suma('x', 'y')) }), 'usa en la tercera caja el x del inicio, 3'],
+        [R.falta, 'se queda sin la última caja'], [alt({}, 'y'), 'responde el valor de y'], [17]] }),
+    ej({ nivel: 3, titulo: 'Suma de lo mostrado', letra: 'B', p: sec(1, OPS.mostrar('x'), OPS.mas('x', 4), OPS.mostrar('x'), OPS.por('x', 2), OPS.mostrar('x')), pide: 'suma', espera: 16, datos: [D_ASIG, D_MOSTRAR],
+      enun: 'El diagrama empieza con x = 1 y muestra x tres veces. ¿Cuánto suman los valores mostrados?',
+      alts: (R, alt) => [[alt({}, 'ultimo'), 'da solo el último valor mostrado'], [16], [alt({}, 'cuenta'), 'cuenta los valores mostrados en vez de sumarlos'], [1 + 5, 'olvida el último valor mostrado']] }),
+    ej({ nivel: 3, titulo: 'Hallar el inicio', letra: 'D', p: P15, pide: 'x', espera: 5, resp: 7, figura: figP(P15, { pregunta: 'x' }),
+      datos: [D_ASIG, 'Deshacer una caja: aplicar la operación contraria (la de sumar es restar; la de duplicar, sacar la mitad).'],
+      enun: 'Este diagrama termina con x = 5. ¿Con qué valor empezó x?',
+      sol: [{ texto: 'Se conoce el final y se pide el inicio: se deshacen las cajas de la última a la primera, cada una con su operación contraria.' },
+        { texto: 'La última caja dividió entre 4: antes de ella, x valía 5 por 4. La anterior sumó 6: antes valía 6 menos.', ecuacion: ['5 × 4 = 20;  20 − 6 = 14'] },
+        { texto: 'La primera caja duplicó: el inicio es la mitad de 14. Comprobación hacia adelante: 7, 14, 20 y 5.', ecuacion: ['14 ÷ 2 = ', F('7')] }],
+      alts: () => [[4, 'aplica las cajas hacia adelante al 5, como si fuera el inicio'], [20, 'deshace solo la última caja'], [14, 'deshace dos cajas y olvida la primera'], [7]] }),
+  ];
+  pasoAPaso.ejemplos = EJEMPLOS_SEC;
+  juntar('paso-a-paso', EJEMPLOS_SEC, [clave(P1, 'x')]);

@@ -1,0 +1,8 @@
+const R='/home/user/mesa-de-estudios';
+const def=require('/tmp/claude-0/s/270121874815/scratchpad/razonamiento-verbal/td-check.js');
+for(const r of def.requiere)require(R+r);
+const Teoria=require(R+'/nucleo/teoria.js');
+const c2=process.argv.includes('--c2');
+const d=c2?Object.assign({},def,{calidad:2}):def;
+const ps=Teoria.problemas(d,{semillas:Number(process.argv.find(a=>/^\d+$/.test(a))||60)});
+console.log((c2?'calidad 2: ':'')+ps.length+' problemas');console.log(ps.slice(0,60).join('\n'));

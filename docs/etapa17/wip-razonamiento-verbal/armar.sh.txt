@@ -1,0 +1,3 @@
+#!/bin/bash
+S=/tmp/claude-0/s/270121874815/scratchpad/razonamiento-verbal
+cd $S/partes && cat $1 > $S/$2 && sed -e "s#'../../../nucleo/#'/home/user/mesa-de-estudios/nucleo/#g" -e 's#const falla = m => { throw new Error(`textos-discontinuos: ${m}`); };#const falla = m => { console.log("FALLA " + m); };#' $S/$2 > $S/td-check.js

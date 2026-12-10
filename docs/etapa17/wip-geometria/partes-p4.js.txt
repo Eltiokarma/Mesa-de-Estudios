@@ -1,0 +1,396 @@
+
+  // ======================= Idea 4: diagonales y alturas =======================
+  // Cambia: la arista de la caja · Permanece: la varilla sobre la diagonal del fondo, 1,41 veces la arista · Progresa:
+  // de la diagonal de una cara a la del cubo y a la altura del tetraedro · Se reserva: la diagonal del cubo (el juego
+  // solo muestra la de una cara) · Debe verse: el triángulo rectángulo que el sólido esconde.
+  const R2 = Math.SQRT2, R3 = Math.sqrt(3), R6 = Math.sqrt(6);
+  const rz = (k, n) => (k === 1 ? `√${n}` : `${f(k)}√${n}`);   // 6√3, √6 (nunca «1√6»)
+  const D_PIT = 'Teorema de Pitágoras: en un triángulo rectángulo, hipotenusa² = cateto² + cateto².';
+  const D_CUBO4 = 'Cubo de arista a: diagonal de una cara, d = a√2; diagonal del cubo, D = a√3.';
+  const D_TETRA = 'Tetraedro regular de arista a: altura, h = a√6/3.';
+  const D_RAICES = '√2 ≈ 1,41 y √3 ≈ 1,73.';
+  const D_CENTRO = 'El centro de un cubo es el punto medio de cada una de sus diagonales.';
+  // El cubo con sus medidas. Vértices: P1 abajo al frente, P4 abajo al fondo, P6 arriba al fondo (P1–P4: diagonal del
+  // fondo; P4–P6: una arista vertical; P1–P6: la diagonal del cubo). o.a, o.d, o.D: el rótulo de cada trazo (o nada).
+  function cuboMed(alt, o = {}) {
+    const k = o.k || 1, P = CUBO.map(p => p.map(x => x * k)), seg = [], rot = [];
+    const R = (p, texto, color, desde, ancla) => rot.push({ x: p[0] * k, y: p[1] * k, z: p[2] * k, texto, color, desde, ancla });
+    if (o.a !== undefined) { seg.push({ de: 'P4', a: 'P6', color: 'o', grosor: 'variable', desde: o.desdeA }); if (o.a) R([1.42, 0, -1.42], o.a, 'o', o.desdeA, 'start'); }
+    if (o.d !== undefined) { seg.push({ de: 'P1', a: 'P4', color: 'i', grosor: 'variable', discontinua: true, desde: o.desdeD }); if (o.d) R([0, -0.7, 0], o.d, 'i', o.desdeD); }
+    if (o.D !== undefined) { seg.push({ de: 'P1', a: 'P6', color: 'f', grosor: 'variable', discontinua: true, desde: o.desdeD2 }); if (o.D) R(o.D.length > 3 ? [-0.3, 2.05, 0] : [-0.5, 0.5, 0.1], o.D, 'f', o.desdeD2); }
+    return solidoFig(P, alt, { opaco: true, vista: o.vista, mas: { segmentos: seg, rotulos: rot } });
+  }
+  // El tetraedro regular con su altura. P2: un vértice de la base, a la derecha; P3: la punta; G: el centro de la base.
+  // La base va girada para que ninguna arista tape la altura. Va opaco: la altura y el tramo del centro al vértice,
+  // que quedan adentro, van con línea discontinua.
+  const TET_L = 2.7, TET = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, 100), [0, y0 + TET_L * R6 / 3, 0]]; })();
+  function tetraMed(alt, o = {}) {
+    const G0 = [0, TET[0][1], 0], B = TET[2], T3 = TET[3], g = U.rad(TD.giro), der = k => [k * Math.cos(g), 0, k * Math.sin(g)];
+    const d = solidoFig(TET, alt, { opaco: true, mas: { puntos: [pt('G', G0, { color: 'i', hueco: true })], segmentos: [], rotulos: [] } });
+    const R = (p, texto, color, ancla) => d.rotulos.push({ x: p[0], y: p[1], z: p[2], texto, color, ancla });
+    const mas = (p, q) => p.map((x, i) => x + q[i]);
+    if (o.a !== undefined) { d.segmentos.push({ de: 'P2', a: 'P3', color: 'o', grosor: 'variable' }); if (o.a) R(mas(mas(U.medio(B, T3), der(0.22)), [0, 0.12, 0]), o.a, 'o', 'start'); }
+    if (o.r !== undefined) { d.segmentos.push({ de: 'G', a: 'P2', color: 'i', grosor: 'variable', discontinua: true }); if (o.r) R(mas(U.medio(G0, B), [0, -0.62, 0]), o.r, 'i'); }
+    if (o.h !== undefined) { d.segmentos.push({ de: 'G', a: 'P3', color: 'f', grosor: 'variable', discontinua: true }); if (o.h) R(mas(mas(U.medio(G0, T3), der(0.16)), [0, -0.2, 0]), o.h, 'f', 'start'); }
+    if (o.sinCentro) d.puntos = d.puntos.filter(q => q.id !== 'G');
+    return d;
+  }
+  const cajaJuego = v => cuboMed(`Una caja con forma de cubo de ${v.a} cm de arista; una varilla va por el fondo, de una esquina a la opuesta.`, { k: v.a / 12 * 1.2, a: 'a', d: 'd', vista: { x: [-2, 2], y: [-1.95, 1.95] } });
+  const PRED4 = 'Una caja con forma de cubo mide 10 cm de arista por dentro. ¿Cabe dentro, sin doblarse, una varilla recta de 17 cm?';
+  // «Mira»: el cubo de la predicción (hasta el paso 4) y, en el último paso, el tetraedro regular.
+  const miraMed = (() => {
+    const d = cuboMed('La caja de 10 cm de arista: la diagonal del cubo, D, en violeta; debajo, la diagonal del fondo, d, en turquesa; y una arista vertical, en naranja. En el último paso, un tetraedro regular con su altura h.', { a: '10 cm', d: 'd', D: 'D', desdeA: 1, desdeD: 1 });
+    for (const k of ['puntos', 'solidos', 'segmentos', 'rotulos']) d[k].forEach(e => { e.hasta = 4; });
+    const t = tetraMed('', { a: 'a', r: 'a√3/3', h: 'h' });
+    t.puntos.forEach(q => d.puntos.push(Object.assign({}, q, { id: 'T' + q.id, desde: 5 })));
+    t.solidos.forEach(s => d.solidos.push({ caras: s.caras.map(c => c.map(i => 'T' + i)), desde: 5 }));
+    t.segmentos.forEach(s => d.segmentos.push(Object.assign({}, s, { de: 'T' + s.de, a: 'T' + s.a, desde: 5 })));
+    t.rotulos.forEach(s => d.rotulos.push(Object.assign({}, s, { desde: 5 })));
+    return d;
+  })();
+  // El dibujo de la regla: el cubo con d y D, y el tetraedro con h, lado a lado.
+  const reglaMed = (() => {
+    const g = U.rad(TD.giro), mover = (P, dx, k) => P.map(p => [p[0] * k + dx * Math.cos(g), p[1] * k, p[2] * k + dx * Math.sin(g)]);
+    const kc = 0.85, kt = 0.8, xc = -1.85, xt = 1.9;
+    const c = cuboMed('', { a: 'a', d: 'd', D: 'D' }), t = tetraMed('', { a: 'a', h: 'h' });
+    const d = { alt: 'A la izquierda, un cubo con una arista a, la diagonal de una cara d y la diagonal del cubo D. A la derecha, un tetraedro regular de arista a con su altura h.',
+      tresD: TD, vista: { x: [-3.6, 3.6], y: [-1.9, 1.9] }, puntos: [], solidos: [], segmentos: [], rotulos: [] };
+    for (const [f0, pre, k, dx] of [[c, 'K', kc, xc], [t, 'T', kt, xt]]) {
+      f0.puntos.forEach(q => { const [x, y, z] = mover([[q.x, q.y, q.z]], dx, k)[0]; d.puntos.push(Object.assign({}, q, { id: pre + q.id, x, y, z })); });
+      f0.solidos.forEach(s => d.solidos.push({ caras: s.caras.map(ca => ca.map(i => pre + i)) }));
+      f0.segmentos.forEach(s => d.segmentos.push(Object.assign({}, s, { de: pre + s.de, a: pre + s.a })));
+      f0.rotulos.forEach(s => { const [x, y, z] = mover([[s.x, s.y, s.z]], dx, k)[0]; d.rotulos.push(Object.assign({}, s, { x, y, z })); });
+    }
+    return d;
+  })();
+
+  // Ejemplos de la idea 4. Cuentas rehechas en poliedros.test.js con coordenadas: cada longitud es la distancia entre
+  // dos puntos de un cubo o de un tetraedro regular armado aparte.
+  const EJ4 = [];
+  EJ4.push({ nivel: 1, titulo: 'La diagonal de una cara',
+    figura: fig(cuboMed('Un dado con forma de cubo: una arista de 2 cm y, en la cara de abajo, su diagonal marcada con un signo de pregunta.', { a: '2 cm', d: '?' })),
+    enunciado: 'Un dado tiene forma de cubo de 2 cm de arista. ¿Cuánto mide la diagonal de una de sus caras?',
+    datos: [D_CUBO4],
+    solucion: [{ texto: 'Se pide la diagonal de una cara, d, con a = 2 cm:', ecuacion: junto([dI('d'), ' = ', dO('2'), '√2 ≈ ', dI('2,83 cm')]) }],
+    respuesta: [dI('2√2 cm'), ', unos 2,83 cm'] });
+  EJ4.push({ nivel: 1, titulo: 'De un vértice al opuesto',
+    figura: fig(cuboMed('Una caja con forma de cubo: una arista de 6 cm y la diagonal del cubo, de un vértice al opuesto, marcada con un signo de pregunta.', { a: '6 cm', D: '?' })),
+    enunciado: 'Una caja tiene forma de cubo de 6 cm de arista. ¿Cuánto mide la diagonal del cubo?',
+    datos: [D_CUBO4],
+    solucion: [{ texto: 'Se pide la diagonal del cubo, D, con a = 6 cm:', ecuacion: junto([dF('D'), ' = ', dO('6'), '√3 ≈ ', dF('10,39 cm')]) }],
+    respuesta: [dF('6√3 cm'), ', unos 10,39 cm'] });
+  EJ4.push({ nivel: 1, titulo: 'La altura de un tetraedro',
+    figura: fig(tetraMed('Un tetraedro regular: una arista de 3 cm y su altura, de la punta al centro de la base, marcada con un signo de pregunta.', { a: '3 cm', h: '?' })),
+    enunciado: 'Un adorno tiene forma de tetraedro regular de 3 cm de arista. ¿Cuánto mide su altura?',
+    datos: [D_TETRA],
+    solucion: [{ texto: 'Con a = 3 cm:', ecuacion: junto([dF('h'), ' = ', { frac: [[dO('3'), '√6'], '3'] }, ' = ', dF('√6 cm')]) },
+      { texto: 'Son unos 2,45 cm: menos que la arista, porque las aristas suben inclinadas.' }],
+    respuesta: [dF('√6 cm'), ', unos 2,45 cm'] });
+  EJ4.push({ nivel: 1, titulo: 'Tres largos en un cubo',
+    enunciado: 'En un cubo de 5 cm de arista, ¿cuál es mayor: la arista, la diagonal de una cara o la diagonal del cubo?',
+    datos: [D_CUBO4, D_RAICES],
+    solucion: [{ texto: 'Los tres con a = 5 cm:', ecuacion: junto(['a = 5 cm', SEP, 'd = 5√2 ≈ 7,07 cm', SEP, 'D = 5√3 ≈ 8,66 cm']) },
+      { texto: 'Como √3 es mayor que √2, y √2 es mayor que 1, la diagonal del cubo es siempre la más larga.' }],
+    respuesta: 'La diagonal del cubo.' });
+  EJ4.push({ nivel: 1, titulo: 'Con el teorema de Pitágoras',
+    figura: fig(cuboMed('Un cubo de 4 cm de arista con la diagonal de su cara de abajo marcada con un signo de pregunta.', { a: '4 cm', d: '?' })),
+    enunciado: 'Sin usar la fórmula, halla la diagonal de una cara de un cubo de 4 cm de arista.',
+    datos: [D_PIT],
+    solucion: [{ texto: 'La diagonal parte la cara cuadrada en dos triángulos rectángulos. Sus catetos son dos aristas de 4 cm y la diagonal es la hipotenusa.', ecuacion: junto(['d² = 4² + 4² = 32', FL, dI('d'), ' = √32 = ', dI('4√2 cm')]) }],
+    respuesta: [dI('4√2 cm'), ', unos 5,66 cm'] });
+  EJ4.push({ nivel: 2, titulo: 'De una diagonal a la otra',
+    enunciado: 'La diagonal de un cubo mide 5√3 cm. ¿Cuánto mide la diagonal de una de sus caras?',
+    datos: [D_CUBO4],
+    solucion: [{ texto: 'Primero la arista, con la diagonal del cubo:', ecuacion: junto(['a√3 = 5√3', FL, dO('a'), ' = 5 cm']) },
+      { texto: 'Con la arista, la diagonal de una cara:', ecuacion: junto([dI('d'), ' = ', dO('5'), '√2 cm']) }],
+    respuesta: [dI('5√2 cm'), ', unos 7,07 cm'] });
+  EJ4.push({ nivel: 2, titulo: 'Una caja para el pincel',
+    enunciado: 'Una caja con forma de cubo mide 12 cm de arista por dentro. ¿Cabe en ella, sin doblarse, un pincel de 20 cm?',
+    datos: [D_CUBO4, D_RAICES],
+    solucion: [{ texto: 'El lugar más largo de la caja es la diagonal del cubo:', ecuacion: junto([dF('D'), ' = ', dO('12'), '√3 ≈ 12 · 1,73 ≈ ', dF('20,8 cm')]) },
+      { texto: 'Como 20,8 cm es más que 20 cm, el pincel cabe de un vértice al vértice opuesto. Sobre el fondo no cabría: su diagonal mide unos 16,9 cm.' }],
+    respuesta: 'Sí: la diagonal del cubo mide unos 20,8 cm.' });
+  EJ4.push({ nivel: 2, titulo: 'Una diagonal sin raíz',
+    enunciado: 'La diagonal de una cara de un cubo mide 8 cm. ¿Cuánto mide la diagonal del cubo?',
+    datos: [D_CUBO4, 'Para quitar la raíz de un denominador: 8/√2 = 8√2/2.'],
+    solucion: [{ texto: 'Primero la arista:', ecuacion: junto(['a√2 = 8', FL, dO('a'), ' = ', { frac: ['8', '√2'] }, ' = ', { frac: ['8√2', '2'] }, ' = 4√2 cm']) },
+      { texto: 'Después la diagonal del cubo; las dos raíces se multiplican entre sí:', ecuacion: junto([dF('D'), ' = 4√2 · √3 = ', dF('4√6 cm')]) }],
+    respuesta: [dF('4√6 cm'), ', unos 9,8 cm'] });
+  EJ4.push({ nivel: 2, titulo: 'La altura, paso a paso',
+    figura: fig(tetraMed('Un tetraedro regular de 6 cm de arista: la altura va de la punta al centro de la base; del centro a un vértice de la base hay 2√3 cm.', { a: '6 cm', r: '2√3 cm', h: '?' })),
+    enunciado: 'Sin usar la fórmula de la altura, halla la altura de un tetraedro regular de 6 cm de arista.',
+    datos: [D_PIT, 'En un triángulo equilátero de lado a, el centro está a una distancia a√3/3 de cada vértice.'],
+    solucion: [{ texto: 'La altura cae en el centro de la base, que está a 6√3/3 = 2√3 cm de cada vértice de la base.' },
+      { texto: 'La altura, ese tramo y una arista forman un triángulo rectángulo; la arista es la hipotenusa.', ecuacion: junto(['h² = 6² − (2√3)² = 36 − 12 = 24', FL, dF('h'), ' = √24 = ', dF('2√6 cm')]) }],
+    respuesta: [dF('2√6 cm'), ', unos 4,9 cm'] });
+  EJ4.push({ nivel: 2, titulo: 'El octaedro por dentro',
+    figura: fig(solidoFig(SOLIDOS.octaedro(), 'Un octaedro regular: cuatro de sus vértices forman un cuadrado en el medio; los otros dos son las puntas.', { vertices: true })),
+    enunciado: 'En un octaedro regular de 5 cm de arista, ¿qué distancia hay entre dos vértices opuestos?',
+    datos: ['En un octaedro regular, cuatro vértices forman un cuadrado, y sus lados son aristas.', 'Diagonal de un cuadrado de lado a: a√2.'],
+    solucion: [{ texto: 'Dos vértices opuestos del octaedro son esquinas opuestas de un cuadrado de 5 cm de lado: su distancia es la diagonal de ese cuadrado.', ecuacion: junto(['5√2 ≈ ', dF('7,07 cm')]) }],
+    respuesta: [dF('5√2 cm'), ', unos 7,07 cm'] });
+  EJ4.push({ nivel: 3, titulo: 'De la diagonal al área',
+    enunciado: 'La diagonal de un cubo mide 6 cm. ¿Cuál es el área de una de sus caras?',
+    datos: [D_CUBO4, 'Área de un cuadrado de lado a: a².'],
+    alternativas: ['36 cm²', '18 cm²', '12 cm²', '72 cm²'],
+    solucion: [{ texto: 'De la diagonal del cubo sale la arista, elevando al cuadrado:', ecuacion: junto(['a√3 = 6', FL, '3a² = 36', FL, 'a² = ', dO('12 cm²')]) },
+      { texto: 'a² ya es el área de una cara. 36 cm² toma los 6 cm como arista; 18 cm² usa la fórmula de la diagonal de una cara; 72 cm² es el área de las 6 caras.' }],
+    respuesta: [dO('12 cm²')] });
+  EJ4.push({ nivel: 3, titulo: 'De la altura a las aristas',
+    enunciado: 'La altura de un tetraedro regular mide 2√6 cm. ¿Cuánto suman las longitudes de todas sus aristas?',
+    datos: [D_TETRA, 'Un tetraedro tiene 6 aristas.'],
+    solucion: [{ texto: 'Primero la arista:', ecuacion: junto([{ frac: ['a√6', '3'] }, ' = 2√6', FL, dO('a'), ' = 6 cm']) },
+      { texto: 'Las 6 aristas miden lo mismo:', ecuacion: junto(['6 · 6 = ', dO('36 cm')]) }],
+    respuesta: [dO('36 cm')] });
+  EJ4.push({ nivel: 3, titulo: 'El centro del cubo',
+    enunciado: 'En un cubo de 4 cm de arista, ¿qué distancia hay de un vértice al centro del cubo?',
+    datos: [D_CUBO4, D_CENTRO],
+    alternativas: ['2 cm', '2√2 cm', '4√3 cm', '2√3 cm', '4 cm'],
+    solucion: [{ texto: 'El centro está en la mitad de la diagonal del cubo:', ecuacion: junto([dF('D'), ' = 4√3 cm', FL, '4√3 ÷ 2 = ', dF('2√3 cm')]) },
+      { texto: '2 cm es media arista; 2√2 cm, la distancia al centro de una cara; 4√3 cm, la diagonal entera; 4 cm, la arista.' }],
+    respuesta: [dF('2√3 cm'), ', unos 3,46 cm'] });
+  EJ4.push({ nivel: 3, titulo: 'Entre dos caras vecinas',
+    enunciado: 'En un cubo de 6 cm de arista, ¿qué distancia hay entre los centros de dos caras vecinas?',
+    datos: [D_PIT, 'El centro de una cara cuadrada está a media arista de cada uno de sus lados.'],
+    solucion: [{ texto: 'Desde el punto medio de la arista que comparten las dos caras, cada centro está a 3 cm, y esos dos tramos forman un ángulo recto.', ecuacion: junto(['3² + 3² = 18', FL, '√18 = ', dF('3√2 cm')]) }],
+    respuesta: [dF('3√2 cm'), ', unos 4,24 cm'] });
+  EJ4.push({ nivel: 3, titulo: 'Un tetraedro dentro del cubo',
+    enunciado: 'Cuatro vértices de un cubo de 3 cm de arista, tomados salteados, son los vértices de un tetraedro regular. ¿Cuánto mide la altura de ese tetraedro?',
+    datos: [D_CUBO4, D_TETRA],
+    alternativas: ['2√3 cm', '√6 cm', '3√2 cm', '3√3 cm'],
+    solucion: [{ texto: 'Cada arista del tetraedro une dos vértices opuestos de una cara del cubo: es una diagonal de cara.', ecuacion: junto('3√2 cm') },
+      { texto: 'Con esa arista, la altura; las raíces se multiplican y el resultado se simplifica:', ecuacion: junto([dF('h'), ' = 3√2 · √6 ÷ 3 = √12 = ', dF('2√3 cm')]) },
+      { texto: '√6 cm usa los 3 cm del cubo como arista del tetraedro; 3√2 cm es esa arista y 3√3 cm, la diagonal del cubo.' }],
+    respuesta: [dF('2√3 cm'), ', unos 3,46 cm'] });
+
+  // «Ahora tú» de la idea 4. Tipos: una diagonal desde la arista, de una medida a otra, la altura del tetraedro, la
+  // varilla más larga que cabe (examen) y la distancia al centro.
+  const cm = t => `${t} cm`;
+  function casoDiag4(r) {
+    const a = r.de([3, 5, 7, 8, 9, 11, 13, 15]), e = r.de(['d', 'D']), obj = r.de(['Una caja', 'Un dado', 'Una pecera', 'Un bloque de madera']);
+    const malos = e === 'D' ? [
+      { id: 'cara', valor: a * R2, texto: cm(rz(a, 2)), error: 'GE-POLI9', siFuera: `${rz(a, 2)} cm es la diagonal de una cara. La del cubo cruza por dentro, de un vértice al opuesto, y es más larga.` },
+      { id: 'suma', valor: 2 * a, texto: cm(2 * a), error: 'GE11', siFuera: `Sumaste dos aristas: ${a} + ${a} = ${2 * a}. Una diagonal es una hipotenusa: se suman los cuadrados, no los lados.` },
+      { id: 'tres', valor: 3 * a, texto: cm(3 * a), error: 'GE11', siFuera: `Multiplicaste la arista por 3. Bajo la raíz hay un 3, pero la diagonal es ${a}√3, no ${a} · 3.` },
+      { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI9', siFuera: `${a} cm es la arista. La diagonal del cubo es más larga: la arista por √3.` },
+    ] : [
+      { id: 'cubo', valor: a * R3, texto: cm(rz(a, 3)), error: 'GE-POLI9', siFuera: `${rz(a, 3)} cm es la diagonal del cubo, la que cruza por dentro. La de una cara es más corta.` },
+      { id: 'suma', valor: 2 * a, texto: cm(2 * a), error: 'GE11', siFuera: `Sumaste dos aristas: ${a} + ${a} = ${2 * a}. Una diagonal es una hipotenusa: se suman los cuadrados, no los lados.` },
+      { id: 'sinraiz', valor: 2 * a * a, texto: cm(2 * a * a), error: 'GE11', siFuera: `Hallaste bien d² = ${2 * a * a}. Falta sacar la raíz cuadrada.` },
+      { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI9', siFuera: `${a} cm es la arista. La diagonal de una cara es más larga: la arista por √2.` },
+    ];
+    return { pregunta: `${obj} tiene forma de cubo de ${a} cm de arista. ¿Cuánto mide ${e === 'D' ? 'la diagonal del cubo' : 'la diagonal de una de sus caras'}?`,
+      datos: [D_CUBO4],
+      opciones: ops({ valor: e === 'D' ? a * R3 : a * R2, texto: cm(rz(a, e === 'D' ? 3 : 2)) }, malos),
+      solucion: { texto: e === 'D' ? 'Se pide la diagonal que cruza el cubo por dentro:' : 'Se pide la diagonal de una cara cuadrada:', ecuacion: junto([e === 'D' ? dF('D') : dI('d'), ' = ', dO(`${a}`), e === 'D' ? '√3 cm' : '√2 cm']) } };
+  }
+  function casoInv4(r) {
+    const k = r.de([2, 3, 4, 6, 7, 9, 10, 12]), t = r.de(['Dd', 'dD', 'Da', 'ds']);
+    const P = {
+      Dd: { q: `La diagonal de un cubo mide ${rz(k, 3)} cm. ¿Cuánto mide la diagonal de una de sus caras?`, c: { valor: k * R2, texto: cm(rz(k, 2)) }, ec: [`a√3 = ${rz(k, 3)}`, FL, dO('a'), ` = ${k} cm`, FL, dI('d'), ' = ', dI(`${rz(k, 2)} cm`)],
+        m: [{ id: 'arista', valor: k, texto: cm(k), error: 'GE-POLI9', siFuera: `Hallaste bien la arista, ${k} cm. Falta el segundo paso: la diagonal de una cara es la arista por √2.` },
+          { id: 'seis', valor: k * R6, texto: cm(rz(k, 6)), error: 'GE-POLI9', siFuera: `Multiplicaste ${rz(k, 3)} por √2, como si ${rz(k, 3)} fuera la arista. Primero se halla la arista: ${k} cm.` },
+          { id: 'igual', valor: k * R3, texto: cm(rz(k, 3)), error: 'GE-POLI9', siFuera: 'Las dos diagonales no miden lo mismo: la del cubo cruza por dentro y es más larga que la de una cara.' },
+          { id: 'doble', valor: 2 * k, texto: cm(2 * k), error: 'GE11', siFuera: `Hallaste bien la arista, ${k} cm, pero sumaste dos aristas. La diagonal de una cara es una hipotenusa: ${k}√2.` }] },
+      dD: { q: `La diagonal de una cara de un cubo mide ${rz(k, 2)} cm. ¿Cuánto mide la diagonal del cubo?`, c: { valor: k * R3, texto: cm(rz(k, 3)) }, ec: [`a√2 = ${rz(k, 2)}`, FL, dO('a'), ` = ${k} cm`, FL, dF('D'), ' = ', dF(`${rz(k, 3)} cm`)],
+        m: [{ id: 'arista', valor: k, texto: cm(k), error: 'GE-POLI9', siFuera: `Hallaste bien la arista, ${k} cm. Falta el segundo paso: la diagonal del cubo es la arista por √3.` },
+          { id: 'seis', valor: k * R6, texto: cm(rz(k, 6)), error: 'GE-POLI9', siFuera: `Multiplicaste ${rz(k, 2)} por √3, como si ${rz(k, 2)} fuera la arista. Primero se halla la arista: ${k} cm.` },
+          { id: 'igual', valor: k * R2, texto: cm(rz(k, 2)), error: 'GE-POLI9', siFuera: 'Las dos diagonales no miden lo mismo: la del cubo cruza por dentro y es más larga que la de una cara.' },
+          { id: 'triple', valor: 3 * k, texto: cm(3 * k), error: 'GE11', siFuera: `Hallaste bien la arista, ${k} cm, pero la multiplicaste por 3. La diagonal del cubo es ${k}√3.` }] },
+      Da: { q: `La diagonal de un cubo mide ${rz(k, 3)} cm. ¿Cuánto suman las longitudes de sus 12 aristas?`, c: { valor: 12 * k, texto: cm(12 * k) }, ec: [`a√3 = ${rz(k, 3)}`, FL, dO('a'), ` = ${k} cm`, FL, `12 · ${k} = `, dO(`${12 * k} cm`)],
+        m: [{ id: 'arista', valor: k, texto: cm(k), error: 'GE-POLI1', siFuera: `Hallaste bien la arista, ${k} cm. Falta sumar las 12.` },
+          { id: 'seis', valor: 6 * k, texto: cm(6 * k), error: 'GE-POLI1', siFuera: `Multiplicaste por 6, el número de caras. El cubo tiene 12 aristas: 12 · ${k}.` },
+          { id: 'ocho', valor: 8 * k, texto: cm(8 * k), error: 'GE-POLI1', siFuera: `Multiplicaste por 8, el número de vértices. El cubo tiene 12 aristas: 12 · ${k}.` },
+          { id: 'raiz', valor: 12 * k * R3, texto: cm(rz(12 * k, 3)), error: 'GE-POLI9', siFuera: `Multiplicaste por 12 la diagonal, no la arista. Primero se halla la arista: ${k} cm.` }] },
+      ds: { q: `La diagonal de una cara de un cubo mide ${rz(k, 2)} cm. ¿Cuánto suman las longitudes de sus 12 aristas?`, c: { valor: 12 * k, texto: cm(12 * k) }, ec: [`a√2 = ${rz(k, 2)}`, FL, dO('a'), ` = ${k} cm`, FL, `12 · ${k} = `, dO(`${12 * k} cm`)],
+        m: [{ id: 'arista', valor: k, texto: cm(k), error: 'GE-POLI1', siFuera: `Hallaste bien la arista, ${k} cm. Falta sumar las 12.` },
+          { id: 'seis', valor: 6 * k, texto: cm(6 * k), error: 'GE-POLI1', siFuera: `Multiplicaste por 6, el número de caras. El cubo tiene 12 aristas: 12 · ${k}.` },
+          { id: 'ocho', valor: 8 * k, texto: cm(8 * k), error: 'GE-POLI1', siFuera: `Multiplicaste por 8, el número de vértices. El cubo tiene 12 aristas: 12 · ${k}.` },
+          { id: 'raiz', valor: 12 * k * R2, texto: cm(rz(12 * k, 2)), error: 'GE-POLI9', siFuera: `Multiplicaste por 12 la diagonal, no la arista. Primero se halla la arista: ${k} cm.` }] },
+    }[t];
+    return { pregunta: P.q, datos: [D_CUBO4], opciones: ops(P.c, P.m), solucion: { texto: 'Primero la arista y, con ella, lo que piden:', ecuacion: junto(P.ec) } };
+  }
+  function casoTetra4(r) {
+    // No repite los ejemplos (3 cm y 6 cm) ni el envase de «En el mundo» (9 cm).
+    const k = r.de([4, 5, 7, 8, 10]), a = 3 * k, inv = r() < 0.4;
+    if (inv) return { pregunta: `La altura de un tetraedro regular mide ${rz(k, 6)} cm. ¿Cuánto mide su arista?`,
+      datos: [D_TETRA],
+      opciones: ops({ valor: a, texto: cm(a) }, [
+        { id: 'igual', valor: k * R6, texto: cm(rz(k, 6)), error: 'GE-POLI10', siFuera: 'La altura y la arista no miden lo mismo: la arista sube inclinada y es más larga.' },
+        { id: 'k', valor: k, texto: cm(k), error: 'GE-POLI10', siFuera: `Quitaste bien el √6, pero falta el 3 que divide: a ÷ 3 = ${k}, así que a = ${a}.` },
+        { id: 'entre3', valor: k * R6 / 3, texto: cm(`${rz(k, 6)}/3`), error: 'GE-POLI10', siFuera: 'Aplicaste la fórmula otra vez sobre la altura. Aquí la altura es el dato: se despeja la arista.' },
+        { id: 'doble', valor: 2 * k, texto: cm(2 * k), error: 'GE-POLI10', siFuera: `En la fórmula, la arista se divide entre 3, no entre 2: a ÷ 3 = ${k}.` },
+      ]),
+      solucion: { texto: 'Se iguala la fórmula con el dato y se despeja a:', ecuacion: junto([{ frac: ['a√6', '3'] }, ` = ${rz(k, 6)}`, FL, dO('a'), ` = 3 · ${k} = `, dO(`${a} cm`)]) } };
+    return { pregunta: `${r.de(['Un adorno', 'Una lámpara', 'Un envase de cartón'])} tiene forma de tetraedro regular de ${a} cm de arista. ¿Cuánto mide su altura?`,
+      datos: [D_TETRA],
+      opciones: ops({ valor: k * R6, texto: cm(rz(k, 6)) }, [
+        { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI10', siFuera: `${a} cm es la arista, que sube inclinada. La altura baja recta al centro de la base y es más corta.` },
+        { id: 'cara', valor: a * R3 / 2, texto: cm(rz(a / 2, 3)), error: 'GE-POLI10', siFuera: `${rz(a / 2, 3)} cm es la altura de una cara, un triángulo equilátero. La del tetraedro va de la punta al centro de la base.` },
+        { id: 'sin3', valor: a * R6, texto: cm(rz(a, 6)), error: 'GE-POLI10', siFuera: `Multiplicaste bien por √6, pero falta dividir entre 3: ${a} ÷ 3 = ${k}.` },
+        { id: 'cubo', valor: a * R2, texto: cm(rz(a, 2)), error: 'GE-POLI9', siFuera: `${rz(a, 2)} cm sale de a√2, la diagonal de una cara de un cubo. Para la altura del tetraedro se usa a√6/3.` },
+      ]),
+      solucion: { texto: `Con a = ${a} cm:`, ecuacion: junto([dF('h'), ' = ', { frac: [[dO(`${a}`), '√6'], '3'] }, ' = ', dF(`${rz(k, 6)} cm`)]) } };
+  }
+  // La varilla entera más larga que cabe: solo aristas donde 1,73 y √3 dan el mismo entero, lejos del borde.
+  const ARISTAS_VARILLA = [6, 7, 8, 9, 11, 13, 14, 16, 18, 20].filter(a => Math.floor(a * 1.73) === Math.floor(a * R3) && a * R3 - Math.floor(a * R3) > 0.08 && Math.floor(a * 1.41) === Math.floor(a * R2));
+  function casoVarilla4(r) {
+    const a = r.de(ARISTAS_VARILLA), x = Math.floor(a * R3), obj = r.de(['una varilla', 'un palito de anticucho', 'una aguja de tejer']);
+    return { pregunta: `Una caja con forma de cubo mide ${a} cm de arista por dentro. ¿Cuál es el mayor número entero de centímetros que puede medir ${obj} recta para caber en ella?`,
+      datos: [D_CUBO4, D_RAICES],
+      opciones: ops({ valor: x, texto: cm(x) }, [
+        { id: 'cara', valor: Math.floor(a * R2), texto: cm(Math.floor(a * R2)), error: 'GE-POLI9', siFuera: `Usaste la diagonal de una cara, unos ${f(a * 1.41)} cm. De un vértice al opuesto, por dentro, cabe más: ${a}√3.` },
+        { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI9', siFuera: `${a} cm es lo que cabe a lo largo de una arista. Inclinada, de un vértice al opuesto, cabe más.` },
+        { id: 'arriba', valor: x + 1, texto: cm(x + 1), error: 'GE-POLI9', siFuera: `Hallaste bien la diagonal, unos ${f(a * 1.73)} cm, pero redondeaste hacia arriba: una varilla de ${x + 1} cm ya no entra.` },
+        { id: 'suma', valor: 2 * a, texto: cm(2 * a), error: 'GE11', siFuera: `Sumaste dos aristas: ${a} + ${a} = ${2 * a}. Una diagonal es una hipotenusa, más corta que esa suma.` },
+        { id: 'tres', valor: 3 * a, texto: cm(3 * a), error: 'GE11', siFuera: `Multiplicaste la arista por 3. La diagonal del cubo es ${a}√3, y √3 ≈ 1,73.` },
+      ]),
+      solucion: { texto: `Lo más largo de la caja es la diagonal del cubo. Cabe una varilla que no la pase:`, ecuacion: junto([dF('D'), ` = ${a}√3 ≈ ${f(a * 1.73)} cm`, FL, dF(`${x} cm`)]) } };
+  }
+  function casoCentro4(r) {
+    // No repite el ejemplo del cubo de 4 cm.
+    const k = r.de([3, 4, 5, 6, 7, 9]), a = 2 * k, cara = r() < 0.4;
+    const c = cara ? { valor: k * R2, texto: cm(rz(k, 2)) } : { valor: k * R3, texto: cm(rz(k, 3)) };
+    return { pregunta: `En un cubo de ${a} cm de arista, ¿qué distancia hay de un vértice al centro ${cara ? 'de una cara que lo contiene' : 'del cubo'}?`,
+      datos: [D_CUBO4, cara ? 'El centro de una cara cuadrada es el punto medio de sus diagonales.' : D_CENTRO],
+      opciones: ops(c, [
+        cara ? { id: 'cubo', valor: k * R3, texto: cm(rz(k, 3)), error: 'GE-POLI9', siFuera: `${rz(k, 3)} cm es la distancia al centro del cubo. El centro de la cara está sobre la diagonal de esa cara: ${a}√2 ÷ 2.` }
+          : { id: 'cara', valor: k * R2, texto: cm(rz(k, 2)), error: 'GE-POLI9', siFuera: `${rz(k, 2)} cm es la distancia al centro de una cara. El centro del cubo está sobre la diagonal del cubo: ${a}√3 ÷ 2.` },
+        { id: 'entera', valor: cara ? a * R2 : a * R3, texto: cm(rz(a, cara ? 2 : 3)), error: 'GE-POLI9', siFuera: `Hallaste bien la diagonal entera, ${rz(a, cara ? 2 : 3)} cm. El centro está en su punto medio: falta dividir entre 2.` },
+        { id: 'media', valor: k, texto: cm(k), error: 'GE-POLI9', siFuera: `${k} cm es media arista. El centro no está sobre una arista: está en la mitad de una diagonal.` },
+        { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI9', siFuera: `${a} cm es la arista entera. La distancia al centro es la mitad de una diagonal.` },
+      ]),
+      solucion: { texto: `El centro es el punto medio de la diagonal ${cara ? 'de la cara' : 'del cubo'}:`, ecuacion: junto([`${rz(a, cara ? 2 : 3)} ÷ 2 = `, dF(c.texto)]) } };
+  }
+  function resuelveMed(s) {
+    const r = azar(s + 900);
+    if (s % 2 === 0) {
+      const a = [5, 7, 9, 11, 3, 13][(s / 2) % 6], obj = r.de(['Una caja de regalo', 'Un florero de vidrio', 'Una pecera']);
+      return {
+        enunciado: `${obj} tiene forma de cubo de ${a} cm de arista. Sin usar la fórmula, halla la diagonal del cubo.`,
+        datos: [D_PIT],
+        dibujo: fig(cuboMed(`Un cubo de ${a} cm de arista con la diagonal de la cara de abajo y la diagonal del cubo, marcada con un signo de pregunta.`, { a: `${a} cm`, d: 'd', D: '?' })),
+        pasos: [
+          { tipo: 'pide', texto: 'Piden la diagonal del cubo: el segmento que va de un vértice al vértice opuesto, por dentro.' },
+          { tipo: 'datos', texto: `Todas las aristas miden ${a} cm y se juntan en ángulo recto.` },
+          { tipo: 'regla', texto: 'Se buscan dos triángulos rectángulos: uno en la cara de abajo, con la diagonal de esa cara, y otro por dentro, con esa diagonal y una arista vertical.', ecuacion: junto('hipotenusa² = cateto² + cateto²') },
+          { tipo: 'cuentas', texto: 'Primero la diagonal de la cara y después la del cubo:', ecuacion: junto([`d² = ${a}² + ${a}² = ${2 * a * a}`, FL, `D² = ${2 * a * a} + ${a}² = ${3 * a * a}`, FL, dF('D'), ' = ', dF(`${rz(a, 3)} cm`)]) },
+          { tipo: 'sentido', texto: `Son unos ${f(a * R3, 1)} cm: más que la arista y más que la diagonal de una cara, que mide unos ${f(a * R2, 1)} cm.` },
+        ],
+        respuesta: [dF(`${rz(a, 3)} cm`)],
+      };
+    }
+    const k = [4, 5, 7, 2, 8, 10][((s - 1) / 2) % 6], a = 3 * k;
+    return {
+      enunciado: `Un adorno de vidrio tiene forma de tetraedro regular de ${a} cm de arista. Sin usar la fórmula de la altura, halla su altura.`,
+      datos: [D_PIT, 'En un triángulo equilátero de lado a, el centro está a una distancia a√3/3 de cada vértice.'],
+      dibujo: fig(tetraMed(`Un tetraedro regular de ${a} cm de arista: su altura va de la punta al centro de la base y está marcada con un signo de pregunta.`, { a: `${a} cm`, r: '', h: '?' })),
+      pasos: [
+        { tipo: 'pide', texto: 'Piden la altura: el segmento que baja recto desde la punta hasta la base.' },
+        { tipo: 'datos', texto: `Las 6 aristas miden ${a} cm, y la base es un triángulo equilátero.` },
+        { tipo: 'regla', texto: 'La altura cae en el centro de la base. Con el tramo del centro a un vértice y una arista, forma un triángulo rectángulo; la arista es la hipotenusa.', ecuacion: junto('hipotenusa² = cateto² + cateto²') },
+        { tipo: 'cuentas', texto: `El centro está a ${a}√3/3 = ${rz(k, 3)} cm de cada vértice de la base. Entonces:`, ecuacion: junto([`h² = ${a}² − (${rz(k, 3)})² = ${a * a} − ${3 * k * k} = ${6 * k * k}`, FL, dF('h'), ' = ', dF(`${rz(k, 6)} cm`)]) },
+        { tipo: 'sentido', texto: `Son unos ${f(k * R6, 1)} cm, menos que los ${a} cm de la arista: la arista sube inclinada y la altura, recta.` },
+      ],
+      respuesta: [dF(`${rz(k, 6)} cm`)],
+    };
+  }
+
+  // En el mundo (idea 4). Tetra Pak, «Our trademark and brand» y su historia: «TETRA comes from tetrahedron, the shape
+  // of our first liquid food carton»; en noviembre de 1952 la lechería de Lund empezó a vender crema en envases con
+  // forma de tetraedro, como alternativa a las botellas de vidrio (comprobado con el buscador el 10 dic 2026).
+  const MUNDO_MED = {
+    hecho: 'El primer envase de Tetra Pak era un tetraedro',
+    parrafos: [
+      'En noviembre de 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Reemplazaba a las botellas de vidrio, que pesaban mucho más.',
+      'De esa forma viene el nombre de la empresa que lo fabricó: «Tetra» sale de «tetraedro». Como el envase se apoya sobre una de sus caras, su alto no es el largo de una arista, sino la altura del tetraedro, que es menor.',
+    ],
+    figura: fig(tetraMed('Un envase de cartón con forma de tetraedro, apoyado sobre una de sus caras.', { sinCentro: true })),
+    pregunta: {
+      texto: 'Un envase con forma de tetraedro regular tiene aristas de 9 cm. Apoyado sobre una cara, ¿qué alto tiene?',
+      opciones: [
+        { id: 'c', texto: '3√6 cm', correcta: true },
+        { id: 'arista', texto: '9 cm', error: 'GE-POLI10', siFuera: '9 cm mide la arista, que sube inclinada. El alto se mide recto, de la punta al centro de la cara de abajo.' },
+        { id: 'cara', texto: '4,5√3 cm', error: 'GE-POLI10', siFuera: '4,5√3 cm es la altura de una cara, un triángulo equilátero. El alto del envase va de la punta al centro de la base.' },
+        { id: 'sin3', texto: '9√6 cm', error: 'GE-POLI10', siFuera: 'Multiplicaste bien por √6, pero falta dividir entre 3. Además, 9√6 cm son unos 22 cm: más que la arista.' },
+      ],
+      porque: 'El alto es la altura del tetraedro: 9√6 ÷ 3 = 3√6 cm, unos 7,3 cm. Es menor que la arista.',
+    },
+    fuente: 'Tetra Pak, «Our trademark and brand» y la historia de la empresa (tetrapak.com).',
+  };
+
+  const medIdea = {
+    id: 'medidas',
+    titulo: 'Diagonales y alturas',
+    pregunta: '¿Cómo se mide un segmento que cruza un sólido por dentro?',
+    temas: ['Medidas del cubo y del tetraedro'],
+    pieza: GF,
+    aprendizaje: 'Lo que cruza un sólido se mide en un triángulo rectángulo: así salen la diagonal del cubo y la altura del tetraedro regular.',
+    actividad: 'Cambiar la arista de una caja y medir la varilla que va en diagonal.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Una caja y una varilla', texto: 'En una caja con forma de cubo, todas las aristas miden lo mismo. Una varilla recta apoyada en el fondo, de una esquina a la esquina opuesta, queda sobre la diagonal de esa cara.',
+          pieza: GF, dibujo: fig(cuboMed('Una caja con forma de cubo; una varilla va por el fondo, de una esquina a la esquina opuesta.', { d: '' })) },
+        { titulo: 'Un triángulo rectángulo', texto: 'La diagonal parte la cara cuadrada en dos triángulos rectángulos. Los catetos son dos aristas y la diagonal es la hipotenusa: ahí vale el teorema de Pitágoras.', ecuacion: junto('hipotenusa² = cateto² + cateto²') },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a cambiar la arista de la caja. Mira cuánto mide la varilla y compárala con la arista: fíjate en cuántas veces cabe la arista en la varilla.' },
+      ],
+    },
+    ejemplos: EJ4,
+    juega: {
+      pieza: GF,
+      consigna: 'Una caja con forma de cubo y una varilla en diagonal sobre el fondo. Cambia la arista y mira la varilla.',
+      mision: { texto: 'Halla la arista más corta con la que la varilla pasa de 10 cm.', logrado: v => v.a === 8,
+        bien: 'Listo: con 8 cm mide unos 11,3 cm; con 7 cm no llega.' },
+      voz: 'Compara siempre la varilla con la arista.',
+      leyenda: [
+        { s: dO('a'), t: 'la arista de la caja' },
+        { s: dI('d'), t: 'la varilla: diagonal de una cara' },
+      ],
+      controles: [{ id: 'a', etiqueta: 'arista', min: 6, max: 12, paso: 1, inicio: 6, unidad: 'cm', decimales: 0, color: 'c-o' }],
+      dibujo: v => ({ datos: cajaJuego(v), estado: {} }),
+      lectura: v => [junto([dO('a'), ` = ${v.a} cm`]), SEP, junto([dI('d'), ` ≈ ${f(v.a * R2)} cm`]), SEP, junto([dI('d'), ' ÷ ', dO('a'), ' ≈ 1,41'])],
+      minimo: 4,
+    },
+    predice: {
+      pregunta: PRED4,
+      datos: ['La diagonal de una cara de la caja mide unos 14,1 cm.', 'La varilla es delgada y recta, y la caja se cierra con su tapa.'],
+      voz: 'En el juego la varilla iba echada en el fondo. ¿Y si se inclina?',
+      opciones: [
+        { id: 'c', texto: 'Sí: de un vértice al vértice opuesto, por dentro, hay más de 17 cm', correcta: true },
+        { id: 'cara', texto: 'No: lo más largo que cabe es la diagonal de una cara', error: 'GE-POLI9', siFuera: 'Bien pensado que en diagonal cabe más que a lo largo de una arista. Pero hay una diagonal más larga: la que cruza la caja por dentro, de un vértice al vértice opuesto.' },
+        { id: 'arista', texto: 'No: en un cubo no cabe nada más largo que su arista', error: 'GE-POLI9', siFuera: 'Es cierto para una varilla paralela a una arista. Inclinada cabe más: ya sobre el fondo, en diagonal, entran unos 14,1 cm.' },
+        { id: 'suma', texto: 'Sí: echada en diagonal sobre el fondo, donde hay 20 cm', error: 'GE11', siFuera: 'Acertaste en que cabe, pero no ahí. La diagonal del fondo no mide 10 + 10 = 20 cm: es una hipotenusa, de unos 14,1 cm. La varilla solo entra de un vértice al opuesto.' },
+      ],
+      dibujo: fig(cuboMed('Una caja con forma de cubo de 10 cm de arista, vista por dentro.', { a: '10 cm' })),
+      revelar: fig(cuboMed('La caja con la varilla de un vértice al vértice opuesto, por dentro: ahí hay unos 17,3 cm. Debajo, la diagonal del fondo.', { a: '10 cm', d: '', D: '≈ 17,3 cm' })),
+      coincide: 'Coincide: de un vértice al opuesto hay unos 17,3 cm.',
+      noCoincide: 'Revisemos: la diagonal que cruza la caja por dentro mide unos 17,3 cm. La varilla de 17 cm cabe, apenas.',
+    },
+    mira: {
+      pieza: GF,
+      datos: miraMed,
+      voz: 'Dos triángulos rectángulos, uno tras otro.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'El lugar más largo de la caja va de un vértice al vértice opuesto, cruzando por dentro: es la diagonal del cubo, D.' },
+        { estado: { corte: 1 }, texto: 'Debajo de D está la diagonal del fondo, d. Con una arista vertical forman un triángulo rectángulo, porque la arista es perpendicular al fondo.' },
+        { estado: { corte: 2 }, texto: 'Primero la diagonal del fondo: sus catetos son dos aristas de 10 cm.', ecuacion: junto(['d² = 10² + 10² = 200']) },
+        { estado: { corte: 3 }, texto: 'Después la diagonal del cubo: sus catetos son d y la arista vertical.', ecuacion: junto(['D² = 200 + 10² = 300', FL, dF('D'), ' = √300 ≈ 17,32 cm']) },
+        { estado: { corte: 4 }, texto: 'Con cualquier arista a salen las mismas cuentas: d² es 2a² y D² es 3a².', ecuacion: junto([dI('d'), ' = ', dO('a'), '√2', SEP, dF('D'), ' = ', dO('a'), '√3']) },
+        { estado: { corte: 5 }, texto: 'En un tetraedro regular, la altura h cae en el centro de la base, a a√3/3 de cada vértice. La arista es la hipotenusa.', ecuacion: junto(['h² = a² − ', { frac: ['a²', '3'] }, ' = ', { frac: ['2a²', '3'] }, FL, dF('h'), ' = ', { frac: [[dO('a'), '√6'], '3'] }]) },
+      ],
+    },
+    regla: {
+      texto: 'Un segmento que cruza un sólido por dentro se mide con un triángulo rectángulo que lo tenga de lado y con Pitágoras. En un cubo de arista a, la diagonal de una cara es d y la diagonal del cubo, D. En un tetraedro regular de arista a, la altura h cae en el centro de la cara opuesta.',
+      ecuacion: [{ llave: junto([dI('d'), ' = ', dO('a'), '√2;  ', dF('D'), ' = ', dO('a'), '√3']), nota: 'cubo' }, '   ', { llave: junto([dF('h'), ' = ', dO('a'), '√6/3']), nota: 'tetraedro regular' }],
+      condicion: 'el sólido es un cubo o un tetraedro regular: todas sus aristas miden a. En una caja que no es un cubo, cada diagonal se calcula con sus propias medidas.',
+      voz: 'Busca el triángulo rectángulo que esconde el sólido.',
+      dibujo: fig(reglaMed),
+    },
+    mundo: MUNDO_MED,
+    resuelve: { pieza: GF, generar: resuelveMed },
+    ahoraTu: {
+      pieza: GF,
+      voz: 'Mira bien cuál de las diagonales te piden.',
+      generar(s) { return conCuatro([casoDiag4, casoInv4, casoTetra4, casoVarilla4, casoCentro4][s % 5], azar(s + 7), firmasDe(EJ4, [PRED4])); },
+    },
+  };

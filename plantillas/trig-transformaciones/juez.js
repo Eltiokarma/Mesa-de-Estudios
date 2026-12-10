@@ -162,6 +162,14 @@ function valorBajo(conds, objetivo) {
 // ---------- El juez: lee la pregunta y devuelve una función que dice si un texto la responde ----------
 function juez(pregunta) {
   const p = String(pregunta).trim(); let m;
+  if ((m = /^Si (.*), ¿a qué es igual (.*)\?$/.exec(p))) {
+    const ps = parejas(m[1].split(' y ')), f = expresion(m[2]);
+    return t => { const g = expresion(t); let n = 0; for (const e of ps) { const u = f(e), v = g(e); if (!def_(u) || !def_(v)) continue; n++; if (!cerca(u, v, 1e-6)) return false; } return n > 10; };
+  }
+  if ((m = /^¿Qué ángulo agudo x cumple tan x = (.*)\?$/.exec(p))) { const v = constante(m[1]); return t => { const g = grados(t); return g > 0 && g < 90 && cerca(F.tan(g), v, 1e-6); }; }
+  if ((m = /^Escribe todos los términos de (.*)\.$/.exec(p))) { const e = terminos(m[1]); assert.ok(e); return t => !String(t).includes('…') && String(t).trim() === e.texto; }
+  if ((m = /^Escribe (.*) como (?:producto|suma|resta)\.$/.exec(p))) { const e = m[1]; return t => equivalentes(e, t); }
+  if ((m = /^Calcula (?:E = )?(.*)\.$/.exec(p))) { const v = constante(m[1]); return t => cerca(valor(t), v); }
   if ((m = /^Si (.*), ¿cuánto vale (.*)\?$/.exec(p))) { const v = valorBajo(m[1].split(' y '), m[2]); return t => cerca(valor(t), v, 1e-6); }
   if ((m = /^¿Cuántos términos tiene (.*)\?$/.exec(p))) { const e = terminos(m[1]); assert.ok(e, `no es una suma con puntos: «${m[1]}»`); return t => String(t).trim() === String(e.lista.length); }
   if ((m = /^¿Cuál es el ángulo medio de (.*)\?$/.exec(p))) { const e = terminos(m[1]); assert.ok(e && e.unidad === '°'); const med = (e.lista[0] + e.lista[e.lista.length - 1]) / 2; return t => cerca(grados(t), med); }

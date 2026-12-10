@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 48
+      "terminos": 49
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -1064,7 +1064,7 @@
        "orbita": "Carga que gira en el campo",
        "fuerza-cable": "Fuerza sobre un cable"
       },
-      "terminos": 46
+      "terminos": 47
      }
     },
     {
@@ -3711,23 +3711,25 @@
      "grado": 3,
      "requiere": [],
      "plantillas": [
+      "logica-practica",
       "logica"
      ],
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/logica-proposicional.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-tabla.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/plantillas/logica-practica/motor.js",
+       "/nucleo/kit/piezas/arit-encomienda.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "conectivos": "Cada conectivo tiene su tabla",
-       "condicional": "El condicional solo falla una vez",
-       "tautologia": "Verdadera en todas las filas",
-       "de-morgan": "Equivalente es misma tabla",
-       "cuantificadores": "Para todo y existe"
+       "proposicion": "Qué es una proposición",
+       "conectivos": "Los conectivos «y» y «o»",
+       "condicional": "El condicional",
+       "tautologia": "Tablas de verdad",
+       "de-morgan": "Equivalencias y leyes lógicas",
+       "cuantificadores": "Todos y alguno"
       },
-      "terminos": 24
+      "terminos": 43
      }
     },
     {
@@ -3823,7 +3825,7 @@
        "medias": "Proporción continua y medias",
        "cambios": "Cuando las cantidades cambian"
       },
-      "terminos": 35
+      "terminos": 36
      }
     },
     {
@@ -4127,7 +4129,7 @@
        "repeticion": "Letras iguales, palabras iguales",
        "combinaciones": "Elegir no es ordenar"
       },
-      "terminos": 19
+      "terminos": 20
      }
     },
     {
@@ -4181,7 +4183,7 @@
        "bayes": "De dónde viene un fallado",
        "esperanza": "El promedio a la larga"
       },
-      "terminos": 30
+      "terminos": 29
      }
     },
     {
@@ -4410,7 +4412,7 @@
        "euler": "Función de Euler: los PESI",
        "fermat-wilson": "Fermat y Wilson con un primo"
       },
-      "terminos": 51
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-primos-y-divisores.js"
     },
@@ -4468,7 +4470,7 @@
        "multiplos-tramo": "Múltiplos de uno o de otro",
        "euclides": "Euclides y la fracción continua"
       },
-      "terminos": 37
+      "terminos": 36
      },
      "apertura": "/contenido/aperturas/aritmetica/mcd-y-mcm.js"
     },
@@ -4528,7 +4530,7 @@
        "generatriz": "La fracción generatriz",
        "otras-bases": "Fracciones en otras bases"
       },
-      "terminos": 52
+      "terminos": 50
      },
      "apertura": "/contenido/aperturas/aritmetica/numeros-racionales.js"
     },
@@ -4582,7 +4584,7 @@
        "contar": "Contar cuadrados en un tramo",
        "aproximadas": "Aproximar una raíz por décimas"
       },
-      "terminos": 42
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/aritmetica/potenciacion-y-radicacion.js"
     },
@@ -4635,7 +4637,7 @@
        "progresion-geometrica": "Cada término multiplica por r",
        "suma-infinita": "Sumar sin fin sin pasarse"
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {
@@ -6288,15 +6290,16 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
        "flechas-rombo": "Suma a producto",
        "restas-producto": "Resta a producto",
        "cocientes": "Cocientes y factor común",
        "producto-suma": "Producto a suma",
-       "cadena-flechas": "Sumas con paso constante"
+       "cadena-flechas": "Sumas con paso constante",
+       "doblar-y-doblar": "Productos que se doblan"
       },
-      "terminos": 54
+      "terminos": 61
      }
     },
     {
@@ -13566,6 +13569,28 @@
     "/plantillas/tablas-graficos/index.html",
     "/plantillas/tablas-graficos/motor.js",
     "/plantillas/tablas-graficos/papel.json"
+   ]
+  },
+  "tablas-y-graficos": {
+   "id": "tablas-y-graficos",
+   "titulo": "Tablas y gráficos: fila, columna y nota; la clave del gráfico; texto y figura; lo que los datos permiten decir",
+   "formato": "predicciones",
+   "estado": "borrador",
+   "version": "0.1.0",
+   "unidades": [
+    "razonamiento-verbal.textos-discontinuos"
+   ],
+   "url": "#/practica/tablas-y-graficos",
+   "ideas": [
+    "tabla",
+    "escala",
+    "texto-y-grafico",
+    "conclusion"
+   ],
+   "papel": "/plantillas/tablas-y-graficos/papel.json",
+   "archivos": [
+    "/plantillas/tablas-y-graficos/generador.js",
+    "/plantillas/tablas-y-graficos/papel.json"
    ]
   },
   "tema-idea-principal": {
