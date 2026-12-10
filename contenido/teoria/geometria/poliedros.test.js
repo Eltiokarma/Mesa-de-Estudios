@@ -548,7 +548,7 @@ test('dibujos que pedía el lector: el balón de «En el mundo», el cubo con pu
 });
 
 test('regulares: el hueco se rotula, las piezas son iguales; el dodecaedro y el icosaedro de la regla sin aristas de atrás', () => {
-  const j = idea('regulares').juega, v0 = Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio])), d = j.dibujo(v0);
+  const j = idea('regulares').juega, v0 = Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio])), d = j.dibujo(v0).datos;
   assert.equal(new Set(d.regiones.map(r => r.opacidad)).size, 1, 'una pieza más clara parece un hueco');
   assert.ok(d.rotulos.some(r => r.texto === 'hueco'));
   const regla = idea('regulares').regla.dibujo.datos;

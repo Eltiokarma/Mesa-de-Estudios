@@ -526,7 +526,7 @@
       // (la caja sin etiqueta y con sello). Esta pregunta va del otro lado: q falsa y la regla cumplida, ¿qué se sabe de p?
       pregunta: 'Al cerrar, el encargado anota: «Hoy nadie rompió la regla del cartel». En la caja no está el carné de Eva, que también salió de la biblioteca. ¿Qué se puede asegurar de Eva?',
       datos: ['q: «dejó su carné». En Eva, q es falsa', 'Hoy nadie rompió la regla del cartel'],
-      voz: '¿Qué le habría pasado a Eva con un libro en la mano?',
+      voz: 'Piensa en los dos casos posibles de Eva: con libro y sin libro.',
       opciones: [
         { id: 'c', texto: 'Que no se llevó ningún libro', correcta: true },
         { id: 'nose', texto: 'Nada: el cartel solo habla de quien se lleva un libro', error: 'LGC-INAC', siFuera: 'Bien: el cartel solo le pide algo a quien se lleva un libro. Pero si Eva se hubiera llevado uno sin dejar su carné, habría roto la regla, y hoy nadie la rompió.' },
@@ -2112,8 +2112,8 @@
         { id: 'fuera', texto: 'Pedro', error: 'TAL-FUERA-DOMINIO', siFuera: 'Bien buscar a alguien que llegó temprano. Pero Pedro llegó a pie, y la frase solo habla de los que llegaron en bus: con él no se rompe.' },
         { id: 'varios', texto: 'Ninguno: un solo alumno no basta', error: 'TAL-TODOS-PARA-NEGAR', siFuera: 'Bien ser cuidadoso. Pero como con los focos, un «todos» cae con un solo caso que falle, si ese caso es de los que habla la frase.' },
       ],
-      dibujo: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: '¿Quién basta para que sea falsa?' }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los que llegaron en bus llegaron tarde». Debajo: ¿quién basta para que sea falsa? Dibujo de prueba.' }),
-      revelar: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: 'La vuelve falsa:' }, { t: 'Rosa, que llegó en bus y temprano.', color: 'f', fuerte: true }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los que llegaron en bus llegaron tarde». Debajo: la vuelve falsa Rosa, que llegó en bus y temprano. Dibujo de prueba.' }),
+      dibujo: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: '¿Quién basta para que sea falsa?' }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los alumnos que llegaron en bus llegaron tarde». Debajo: ¿quién basta para que sea falsa? Dibujo de prueba.' }),
+      revelar: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos que llegaron', 'en bus llegaron tarde».'], rotulo: 'El auxiliar anota:' }], nota: [{ t: 'La vuelve falsa:' }, { t: 'Rosa, que llegó en bus y temprano.', color: 'f', fuerte: true }], notas: 2, alt: 'Un cartel con la frase del auxiliar: «Todos los alumnos que llegaron en bus llegaron tarde». Debajo: la vuelve falsa Rosa, que llegó en bus y temprano. Dibujo de prueba.' }),
       coincide: 'Coincide: Rosa es de las que llegaron en bus y no llegó tarde. Con ella sola, la frase es falsa.',
       noCoincide: 'Revisemos: la frase habla solo de los que llegaron en bus. Rosa llegó en bus y temprano: con ella sola, la frase es falsa.',
     },
