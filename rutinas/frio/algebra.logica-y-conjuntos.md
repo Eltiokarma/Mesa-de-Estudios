@@ -201,3 +201,35 @@ tres órdenes, y en todos Rosa va primera) y los distractores. Lo raro:
 - tarjeta 18 (certezas 14): «tío abuelo» no se deduce de los datos
 - tarjetas 02, 05 y 15: las fórmulas se parten a media expresión («de ~ / (p ∨ q)», «~p ∧ / ~q», «∀x ∈ / A»)
 - ej-operaciones-11: el 3 del centro y el 3 de banda y coro se confunden en el resuelto
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+| Lo que trabó | Qué se hizo | Prueba |
+| --- | --- | --- |
+| «La regla» con `[object Object]` en condicional, operaciones, potencia y cuantificadores (grave) | `regla.texto` pasa a texto plano en las cuatro ideas (la app lo pinta con `esc()`). Con eso ~, ∧, ∨, ⊂, P(A), ∀ y ∃ vuelven a leerse en su regla. | Nueva en `logica-y-conjuntos.test.js`: todo lo que la app pinta como texto plano (regla, condición, títulos, fuentes, controles, glosario) es un texto y no trae «[object Object]». Falla con la versión anterior. |
+| Regla de certezas: «peor caso», «meta», «parentescos» sin presentar | La regla los dice en palabras: «la certeza sale del peor caso: la suerte que más tarda en dar lo pedido»; «en una familia, alguien puede ser hijo y padre a la vez». | Validador (tope de 60 palabras). |
+| «Así se resuelve» y «Ahora tú» casi iguales (potencia: el mismo ejercicio con 16; condicional: cuatro personas las dos) | Con la misma semilla, «Así se resuelve» sale de otro tipo (corrido dos lugares). | Nueva: en las seis ideas y 40 semillas, los dos son de tipos distintos. Oráculo propio: 0 diferencias en 200 semillas. |
+| Tarjeta 18 (certezas 14): «tío abuelo» no sale de los datos | Datos: «Tío: hermano de tu padre. Tío abuelo: hermano de tu abuelo. Bisabuelo: padre de tu abuelo». | Lectura. |
+| Tarjeta 06 (equivalencias 14): salta la doble negación | El resuelto lo dice («negar una negación la quita») y va en Datos: ~(~p) ≡ p. | Lectura. |
+| Tarjeta 08 (operaciones 8): el 14 con dos sentidos; Datos con una fórmula que no se usa | Gato pasa a 15 (solo gato 9, respuesta 23); Datos: «los 6 están contados entre los 20 y entre los 15». | Rehecho: 14 + 9 = 23. |
+| ej-operaciones-11: el 3 del centro y el 3 de banda y coro | Cruces 7, 9 y 5: zonas 9, 11, 7, 4, 6, 2 y 3 (ninguna repite el 3); la respuesta (8) y los distractores (11, 14, 29, 42) quedan, rehechos. | Script: 50 − 42 = 8; 50 − 39 = 11; 50 − 36 = 14; 50 − 21 = 29. |
+| ej-operaciones-07: la respuesta 5 coincide con el dato 5 | Total 32: responde 7. | Rehecho. |
+| ej-equivalencias-07: la respuesta da una fila como si fuera la única | Pregunta por las filas: son dos (V F y F V). | Rehecho. |
+| ej-cuantificadores-15: «3 y 5 toman por contraejemplos a los negativos» | «3 cuenta además al −1, que sí cumple: 1 > −1. 5 cuenta los cinco elementos». | Rehecho. |
+| Predice de equivalencias, opción C «como los otros dos carteles» | «como los dos carteles del juego». | Lectura. |
+| Regla de equivalencias: De Morgan en las fórmulas, no en el texto | «Las leyes de De Morgan niegan un «y» o un «o»». | Validador. |
+| Tarjetas 02, 05 y 15: fórmulas partidas | Espacios que no se parten dentro de ~(p ∨ q) → q, ~p ∧ ~q y ∀x ∈ A. | Validador; `ecuaciones-ancho` (antes: todo cabe). |
+| El foco encendido gris se ve apagado | La pieza rellena el foco encendido con naranja, el color de p(x) «x está encendido»; el apagado queda hueco. | Nueva en `alg-logica.test.js`. |
+| «En el mundo» de operaciones: la fuente se sale de la tarjeta | La dirección larga pasa a «artículo 2466433 de la ayuda». | Lectura. |
+| «nunca.El juego» | Un solo párrafo con su espacio. | Validador. |
+| Nox de operaciones («Primero el cruce») | «Ubica cada elemento en su zona». | — |
+
+Quedan, para Gerson o para otra pieza (no son de esta unidad o son dibujos de prueba):
+- Las tres botellas de crema iguales y grises (dibujo de prueba de `alg-logica`, M4): pintarlas por crema chocaría con
+  los colores de variable; Gerson decide el dibujo.
+- «Pista 1/Pista 2» bajo el quiosco, el hueco blanco bajo las figuras de Predice (notas reservadas), los números sobre
+  puntitos del diagrama de dos aros (`alg-venn`), los títulos de columna justos en la tabla de equivalencias
+  (`alg-tabla`, no se cortan a 390 px) y la letra con serifa de la lectura del juego (estilo de `app/`).
+- «Contingencia» sin subrayar y la leyenda {m, k} que sale después de agregar el kétchup: menores.
+- En «Ahora tú» de parentescos, los nombres de parentesco de las opciones (nieto, sobrino nieto, bisnieto) no van en
+  Datos; el resuelto los explica por generaciones. Queda anotado.

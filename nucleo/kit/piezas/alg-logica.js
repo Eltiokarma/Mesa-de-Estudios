@@ -111,7 +111,9 @@
       + `<path${CAJA} d="M${n(cx - 13)} ${n(y + 31)}A13 14 0 0 1 ${n(cx + 13)} ${n(y + 31)}Z" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"${dash}/>`;
   }
   function foco(cx, y, on) {
-    let s = `<circle${CAJA} cx="${n(cx)}" cy="${n(y + 15)}" r="9" fill="${on ? 'currentColor' : 'none'}"${on ? ' fill-opacity="0.3"' : ''} stroke="currentColor" stroke-width="2"/>`;
+    // Lector en frío (10 dic): el foco encendido en gris se veía apagado. Encendido va relleno de naranja, el color de p(x),
+    // «x está encendido», en la idea de los focos; el apagado, hueco.
+    let s = `<circle${CAJA} cx="${n(cx)}" cy="${n(y + 15)}" r="9" fill="${on ? 'var(--c-o)' : 'none'}"${on ? ' fill-opacity="0.55"' : ''} data-luz="${on ? 'si' : 'no'}" stroke="currentColor" stroke-width="2"/>`;
     s += `<rect${CAJA} x="${n(cx - 4)}" y="${n(y + 25)}" width="8" height="6" rx="1" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.5"/>`;
     if (on) for (const [dx, dy] of [[0, -1], [-0.8, -0.6], [0.8, -0.6]]) s += `<line${CAJA} x1="${n(cx + dx * 12)}" y1="${n(y + 15 + dy * 12)}" x2="${n(cx + dx * 15.5)}" y2="${n(y + 15 + dy * 15.5)}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
     return s;

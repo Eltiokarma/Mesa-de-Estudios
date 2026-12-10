@@ -138,7 +138,8 @@
     return { pregunta: c.pregunta, datos: c.datos, dibujo: c.dibujoAhora, opciones: c.opciones, solucion: c.solucion, _v: c._v };
   }
   function resolverCaso(TIPOS, s) {
-    const c = conOpciones(TIPOS[s % TIPOS.length], azar(s + 900));
+    // Lector en frío (10 dic): con la misma semilla, «Así se resuelve» y «Ahora tú» salían del mismo tipo; va corrido dos.
+    const c = conOpciones(TIPOS[(s + 2) % TIPOS.length], azar(s + 900));
     return { enunciado: c.pregunta, datos: c.datos, dibujo: c.dibujo, pasos: c.pasos, respuesta: c.respuesta, _v: c._v };
   }
 
@@ -387,7 +388,7 @@
         { texto: 'Después el condicional, con la primera parte falsa:', ecuacion: ['F → V da V'] }],
       respuesta: [MR('Verdadera')] },
     { nivel: 2, titulo: 'Negación de un paréntesis',
-      enunciado: ['Si ', P, ' es V y ', Q, ' es F, ¿cuál es el valor de ~(', P, ' ∨ ', Q, ') → ', Q, '?'], datos: [DD.cond, DD.o, DD.no],
+      enunciado: ['Si ', P, ' es V y ', Q, ' es F, ¿cuál es el valor de', NB, '~(', P, `${NB}∨${NB}`, Q, `)${NB}→${NB}`, Q, '?'], datos: [DD.cond, DD.o, DD.no],
       solucion: [{ texto: 'El paréntesis y su negación:', ecuacion: ['V ∨ F da V', SEP, '~V da F'] },
         { texto: 'Queda un condicional con la primera parte falsa:', ecuacion: ['F → F da V'] }],
       respuesta: [MR('Verdadera')] },
@@ -800,14 +801,14 @@
         { texto: 'La de ~p ∨ q, fila por fila:', ecuacion: ['F ∨ V da V', SEP, 'F ∨ F da F', SEP, 'V ∨ V da V', SEP, 'V ∨ F da V'] }],
       respuesta: [MR('Sí: las dos columnas son V, F, V, V')] },
     { nivel: 2, titulo: 'La recíproca falla',
-      enunciado: ['Halla una fila donde ', P, ' → ', Q, ' y su recíproca, ', Q, ' → ', P, ', tengan valores distintos.'], datos: [DD.cond],
-      solucion: [{ texto: 'Se prueba la fila con p falsa y q verdadera:', ecuacion: [P, ' → ', Q, ': F → V da V', SEP, Q, ' → ', P, ': V → F da F'] },
-        { texto: 'Con una fila distinta basta: no son equivalentes.' }],
-      respuesta: [P, ' F, ', Q, ' V: ', MR('una da V y la otra, F')] },
+      enunciado: ['¿En qué filas ', P, ' → ', Q, ' y su recíproca, ', Q, ' → ', P, ', tienen valores distintos?'], datos: [DD.cond],
+      solucion: [{ texto: 'Se prueban las cuatro filas. Difieren dos: la de p verdadera y q falsa, y la de p falsa y q verdadera.', ecuacion: ['V → F da F, y F → V da V', SEP, 'F → V da V, y V → F da F'] },
+        { texto: 'Con una sola fila distinta ya bastaría: no son equivalentes.' }],
+      respuesta: [MR('En dos filas'), ': ', P, ' V y ', Q, ' F; ', P, ' F y ', Q, ' V'] },
     { nivel: 2, titulo: 'Negar una frase con «o»',
       enunciado: ['¿Cuál es la negación de «Compro pan o compro queso»?'], datos: [DD.morgan, DD.negCond],
       solucion: [{ texto: 'p: «compro pan». q: «compro queso». La frase es p ∨ q.' },
-        { texto: 'Por De Morgan, su negación es ~p ∧ ~q: las dos partes negadas, unidas con «y».' }],
+        { texto: `Por De Morgan, su negación es ~p${NB}∧${NB}~q: las dos partes negadas, unidas con «y».` }],
       respuesta: [MR('«No compro pan y no compro queso»')] },
     { nivel: 2, titulo: 'Negar un condicional',
       enunciado: ['¿Cuál es la negación de «Si estudio, entonces apruebo»?'], datos: [DD.morgan, DD.negCond],
@@ -852,9 +853,9 @@
     { nivel: 3, titulo: 'Otra forma de decirlo',
       enunciado: ['«Si no llueve, voy al estadio» equivale a…'],
       alternativas: ['Si voy al estadio, no llueve', 'Si llueve, no voy al estadio', 'No llueve y voy al estadio', 'Llueve y no voy al estadio', 'Llueve o voy al estadio'],
-      datos: [DD.contra, DD.equiv],
+      datos: [DD.contra, DD.equiv, 'Negar una negación la quita: ~(~p) ≡ p'],
       solucion: [
-        { texto: 'p: «llueve». q: «voy al estadio». La frase es ~p → q. Al pasar a «o» se niega la primera parte: p ∨ q.' },
+        { texto: 'p: «llueve». q: «voy al estadio». La frase es ~p → q. Al pasar a «o» se niega la primera parte, ~p, y negar una negación la quita: queda p ∨ q.' },
         { texto: '«Si voy al estadio, no llueve» es la recíproca. «Si llueve, no voy al estadio» niega sin voltear.' },
         { texto: '«No llueve y voy al estadio» y «Llueve y no voy al estadio» afirman hechos; el condicional no afirma que llueva ni que no llueva.' },
       ],
@@ -948,7 +949,7 @@
       voz: 'Revisa a los cuatro, uno por uno.',
       opciones: [
         { id: 'c', texto: 'Con ninguno: marca a los mismos alumnos que el original', correcta: true },
-        { id: 'uno', texto: 'Con uno: con Dana, como los otros dos carteles', error: 'LGC-CONV', siFuera: 'Bien revisar a Dana, que delató a los otros carteles. Pero Dana sí dejó su carné: este cartel no le pide nada, y lo cumple igual que el original.' },
+        { id: 'uno', texto: 'Con uno: con Dana, como los dos carteles del juego', error: 'LGC-CONV', siFuera: 'Bien revisar a Dana, que delató a los otros carteles. Pero Dana sí dejó su carné: este cartel no le pide nada, y lo cumple igual que el original.' },
         { id: 'dos', texto: 'Con dos: con Beto y con Dana', error: 'TAL-DOS-CASOS', siFuera: 'Bien revisar caso por caso. Pero Beto rompe los dos carteles y Dana cumple los dos: con ninguno de ellos dan distinto.' },
         { id: 'todos', texto: 'Con los cuatro: al negar, dice lo contrario', error: 'TAL-NEG-OPUESTO', siFuera: 'Bien notar las dos negaciones. Pero negar las partes y voltearlas no niega el cartel: lo dice desde el otro lado, y marca a los mismos.' },
       ],
@@ -973,7 +974,7 @@
       ],
     },
     regla: {
-      texto: 'Dos proposiciones son equivalentes (≡) si tienen el mismo valor en todas las filas de la tabla de verdad. Una tautología es verdadera en todas las filas; una contradicción, falsa en todas; una contingencia tiene V y F. La contrarrecíproca equivale al condicional; la recíproca, no.',
+      texto: 'Dos proposiciones son equivalentes (≡) si tienen el mismo valor en todas las filas de la tabla de verdad. Una tautología es verdadera en todas las filas; una contradicción, falsa en todas; una contingencia tiene V y F. La contrarrecíproca equivale al condicional; la recíproca, no. Las leyes de De Morgan niegan un «y» o un «o».',
       ecuacion: [P, ' → ', Q, ' ≡ ~', Q, ' → ~', P, SEP, P, ' → ', Q, ' ≡ ~', P, ' ∨ ', Q, SEP, '~(', P, ' ∧ ', Q, ') ≡ ~', P, ' ∨ ~', Q, SEP, '~(', P, ' ∨ ', Q, ') ≡ ~', P, ' ∧ ~', Q],
       condicion: 'las dos proposiciones tienen las mismas letras y se comparan en todas las filas: con dos letras, 4 filas; con tres letras, 8.',
       voz: 'Misma columna, misma proposición.',
@@ -1229,17 +1230,17 @@
       solucion: [{ texto: 'Al sumar los dos conjuntos, los 4 elementos comunes se cuentan dos veces: se restan una vez.', ecuacion: ['15 + 10 − 4 = 21'] }],
       respuesta: ['n(', A, ' ∪ ', B, ') = ', MR('21')] },
     { nivel: 2, titulo: 'Ni fútbol ni vóley',
-      enunciado: ['De 30 alumnos, 18 juegan fútbol, 12 juegan vóley y 5 juegan los dos deportes. ¿Cuántos no juegan ninguno de los dos?'],
+      enunciado: ['De 32 alumnos, 18 juegan fútbol, 12 juegan vóley y 5 juegan los dos deportes. ¿Cuántos no juegan ninguno de los dos?'],
       datos: [DD.nUnion, 'A: los que juegan fútbol. B: los que juegan vóley'],
       solucion: [{ texto: 'Juegan al menos uno:', ecuacion: ['18 + 12 − 5 = 25'] },
-        { texto: 'Los demás no juegan ninguno:', ecuacion: ['30 − 25 = 5'] }],
-      respuesta: [MR('5 alumnos')] },
+        { texto: 'Los demás no juegan ninguno:', ecuacion: ['32 − 25 = 7'] }],
+      respuesta: [MR('7 alumnos')] },
     { nivel: 2, titulo: 'Una sola mascota',
-      enunciado: ['En una cuadra, 20 vecinos tienen perro, 14 tienen gato y 6 tienen perro y gato. ¿Cuántos tienen exactamente una de las dos mascotas?'],
-      datos: [DD.nUnion, 'A: los que tienen perro. B: los que tienen gato'],
-      solucion: [{ texto: 'A cada grupo se le quitan los 6 que tienen las dos:', ecuacion: ['20 − 6 = 14', SEP, '14 − 6 = 8'] },
-        { texto: 'Se suman los dos restos:', ecuacion: ['14 + 8 = 22'] }],
-      respuesta: [MR('22 vecinos')] },
+      enunciado: ['En una cuadra, 20 vecinos tienen perro, 15 tienen gato y 6 tienen perro y gato. ¿Cuántos tienen exactamente una de las dos mascotas?'],
+      datos: ['Los 6 que tienen perro y gato están contados entre los 20 y también entre los 15'],
+      solucion: [{ texto: 'Solo perro y solo gato: a cada grupo se le quitan los 6 que tienen las dos.', ecuacion: ['20 − 6 = 14', SEP, '15 − 6 = 9'] },
+        { texto: 'Se suman los dos restos:', ecuacion: ['14 + 9 = 23'] }],
+      respuesta: [MR('23 vecinos')] },
     { nivel: 2, titulo: 'Hallar el cruce',
       enunciado: ['Si n(', A, ') = 12, n(', B, ') = 9 y n(', A, ' ∪ ', B, ') = 17, ¿cuánto vale n(', A, ' ∩ ', B, ')?'], datos: [DD.nUnion],
       solucion: [{ texto: 'La suma de los dos conjuntos pasa a la unión justo en lo que se contó dos veces:', ecuacion: ['12 + 9 = 21', SEP, '21 − 17 = 4'] }],
@@ -1250,13 +1251,13 @@
         { texto: 'Su complemento son los elementos de U que quedaron fuera.' }],
       respuesta: [MR('{6, 7, 8}')] },
     { nivel: 3, titulo: 'Tres talleres',
-      enunciado: ['De 50 alumnos, 22 van a ajedrez, 20 a banda y 18 a coro; 8 a ajedrez y banda, 7 a ajedrez y coro, 6 a banda y coro, y 3 a los tres. ¿Cuántos no van a ninguno?'],
+      enunciado: ['De 50 alumnos, 22 van a ajedrez, 20 a banda y 18 a coro; 7 a ajedrez y banda, 9 a ajedrez y coro, 5 a banda y coro, y 3 a los tres. ¿Cuántos no van a ninguno?'],
       alternativas: ['8', '11', '14', '29', '42'],
       datos: ['A: ajedrez; B: banda; C: coro', '«Ajedrez y banda» cuenta también a los que van a los tres talleres'],
       figura: { pieza: 'alg-venn', datos: { conjuntos: [{ t: 'A', color: 'o' }, { t: 'B', color: 'i' }, { t: 'C' }], universo: 'U', regiones: { '111': { t: '3' }, '000': { t: '?' } }, alt: 'Diagrama de tres conjuntos: A, ajedrez; B, banda; C, coro. En el centro hay 3; fuera de los tres, un signo de pregunta.' }, estado: {} },
       solucion: [
-        { texto: 'Desde el centro: cada cruce de dos, sin los 3 del centro, deja 5, 4 y 3. Solo en cada taller:', ecuacion: ['22 − 5 − 4 − 3 = 10', SEP, '20 − 5 − 3 − 3 = 9', SEP, '18 − 4 − 3 − 3 = 8'] },
-        { texto: 'Las siete zonas, y lo que falta para 50:', ecuacion: ['10 + 9 + 8 + 5 + 4 + 3 + 3 = 42', SEP, '50 − 42 = 8'] },
+        { texto: 'Desde el centro: sin los 3 de los tres talleres, quedan 4 solo en ajedrez y banda, 6 solo en ajedrez y coro, y 2 solo en banda y coro. Solo en un taller:', ecuacion: ['22 − 4 − 6 − 3 = 9', SEP, '20 − 4 − 2 − 3 = 11', SEP, '18 − 6 − 2 − 3 = 7'] },
+        { texto: 'Las siete zonas, y lo que falta para 50:', ecuacion: ['9 + 11 + 7 + 4 + 6 + 2 + 3 = 42', SEP, '50 − 42 = 8'] },
         { texto: '11 no vuelve a sumar a los 3 del centro, y 14 los resta otra vez. 29 resta solo los cruces. 42 son los que van a algún taller.' },
       ],
       respuesta: [MR('8')] },
@@ -1321,7 +1322,7 @@
       ],
       porque: 'Es la diferencia A − B: de las 80 páginas de «quena» salen las 30 que también dicen «curso», y quedan 50.',
     },
-    fuente: 'Ayuda de Búsqueda de Google, «Definir mejor las búsquedas en Google» (support.google.com/websearch/answer/2466433).',
+    fuente: 'Ayuda de Búsqueda de Google, «Definir mejor las búsquedas en Google» (artículo 2466433 de la ayuda).',
     voz: 'Esto pasa de verdad: buscar es operar conjuntos.',
   };
 
@@ -1399,7 +1400,7 @@
     },
     mundo: MUNDO_3,
     resuelve: { generar: s => resolverCaso(TIPOS3, s) },
-    ahoraTu: { voz: 'Primero el cruce.', generar: s => ahoraCaso(TIPOS3, s) },
+    ahoraTu: { voz: 'Ubica cada elemento en su zona.', generar: s => ahoraCaso(TIPOS3, s) },
   };
 
   // ---------- Idea 4: subconjuntos y conjunto potencia (las cremas del carrito de salchipapas) ----------
@@ -2020,7 +2021,7 @@
       ],
       respuesta: [MR('Alguno estudia y no aprueba')] },
     { nivel: 3, titulo: 'El elemento que estorba',
-      enunciado: ['¿Qué número hay que quitar de ', A, ' = {2, 3, 5, 9, 11} para que sea verdadera ∀x ∈ ', A, ': x es primo?'],
+      enunciado: ['¿Qué número hay que quitar de ', A, ' = {2, 3, 5, 9, 11} para que sea verdadera', NB, `∀x${NB}∈${NB}`, A, `:${NB}x es primo?`],
       alternativas: ['9', '2', '11', '3', 'Ninguno: ya es verdadera'],
       datos: [DD.todo, 'Número primo: tiene exactamente dos divisores, 1 y él mismo'],
       solucion: [
@@ -2036,7 +2037,7 @@
       solucion: [
         { texto: 'Se prueba cada elemento. Los negativos y el 2 cumplen: su cuadrado es 4, 1 y 4.' },
         { texto: 'Fallan el 0 y el 1, porque su cuadrado es igual al número:', ecuacion: ['0² = 0', SEP, '1² = 1'] },
-        { texto: '0 no prueba los casos chicos. 1 olvida el 0 o el 1. 3 y 5 toman por contraejemplos a los negativos.' },
+        { texto: '0 no prueba los casos chicos. 1 olvida el 0 o el 1. 3 cuenta además al −1, que sí cumple: 1 > −1. 5 cuenta los cinco elementos.' },
       ],
       respuesta: [MR('2')] },
   ];
@@ -2452,7 +2453,9 @@
     { nivel: 3, titulo: 'Tres pasos hacia arriba',
       enunciado: ['¿Qué es de ti el hermano del padre de tu padre?'],
       alternativas: ['Tu tío abuelo', 'Tu abuelo', 'Tu tío', 'Tu primo', 'Tu bisabuelo'],
-      datos: ['Todas las personas de la cadena son hombres', 'Hermano: otro hijo de tus mismos padres'],
+      // Lector en frío (10 dic): los nombres de parentesco van en Datos; lo que se practica es leer la cadena.
+      datos: ['Todas las personas de la cadena son hombres', 'Hermano: otro hijo de tus mismos padres',
+        'Tío: hermano de tu padre. Tío abuelo: hermano de tu abuelo. Bisabuelo: padre de tu abuelo'],
       solucion: [
         { texto: 'De atrás hacia adelante: el padre de tu padre es tu abuelo.' },
         { texto: 'El hermano de tu abuelo es tu tío abuelo.' },
@@ -2480,8 +2483,7 @@
   const MUNDO_6 = {
     hecho: 'Las damas: un empate demostrado',
     parrafos: [
-      ['En 2007, un equipo de la Universidad de Alberta, en Canadá, dirigido por Jonathan Schaeffer, publicó que las damas inglesas, de 8 × 8 casillas, terminan en empate si los dos jugadores no se equivocan nunca.',
-        'El juego tiene cerca de 5 × 10²⁰ posiciones posibles.'],
+      ['En 2007, un equipo de la Universidad de Alberta, en Canadá, dirigido por Jonathan Schaeffer, publicó que las damas inglesas, de 8 × 8 casillas, terminan en empate si los dos jugadores no se equivocan nunca. En su tablero caben cerca de 5 × 10²⁰ posiciones posibles.'],
       ['No bastaba con que su programa ganara o empatara muchas partidas. Para decirlo con certeza, sus computadoras trabajaron casi 18 años y probaron que, responda lo que responda el rival, ninguno de los dos puede forzar la victoria.'],
     ],
     pregunta: {
@@ -2567,7 +2569,7 @@
       ],
     },
     regla: {
-      texto: 'Una afirmación es segura si pasa en todos los casos que cumplen las pistas; posible, si pasa en alguno; e imposible, si no pasa en ninguno. Para tener algo con certeza se cuenta el peor caso y se suma lo que pide la meta. En los parentescos, una misma persona puede tener varios papeles.',
+      texto: 'Algo es seguro si pasa en todos los casos que cumplen las pistas; posible, si pasa en alguno; imposible, si en ninguno. Al sacar sin mirar, la certeza sale del peor caso: la suerte que más tarda en dar lo pedido. En una familia, alguien puede ser hijo y padre a la vez.',
       condicion: 'se usan solo las pistas que se dan: «antes que» no pide «justo antes», y nada se supone sin que lo digan.',
       voz: 'Seguro es en todos los casos, no en uno.',
       dibujo: LOG({ escena: 'cola', carteles: [CARTEL_P], lista: { titulo: 'Los 6 órdenes', items: papeles(0) },

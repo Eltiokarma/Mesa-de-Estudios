@@ -69,3 +69,11 @@ test('las cinco escenas se dibujan y tienen texto alternativo con lo que se ve',
   assert.match(P.alt(MUESTRAS[0]), /Beto \(libro: sí, carné: no\)/);
   assert.match(P.alt(MUESTRAS[3]), /foco 3 apagado/);
 });
+
+// Lector en frío (10 dic): el foco encendido se pintaba gris y se veía apagado. Encendido: relleno naranja (p); apagado: hueco.
+test('focos: el encendido tiene luz y el apagado no', () => {
+  const s = P.dibujar(MUESTRAS[3], {});
+  assert.equal((s.match(/data-luz="si"/g) || []).length, 3);
+  assert.equal((s.match(/data-luz="no"/g) || []).length, 2);
+  assert.match(s, /fill="var\(--c-o\)"[^>]*data-luz="si"/);
+});

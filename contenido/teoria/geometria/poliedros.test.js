@@ -524,11 +524,16 @@ test('medidas: la diagonal del cubo cruza por dentro (ningún vértice del cubo 
   }
 });
 
-test('medidas: el tetraedro se ve como sólido (dos caras a la vista o más), en la regla, en Mira y en los ejemplos', () => {
-  const t = idea('medidas').regla.dibujo.datos.solidos.find(s => s.caras.some(c => c[0].startsWith('T')));
-  assert.ok(t.caras.length >= 2, 'el tetraedro de la regla es un triángulo plano');
-  assert.ok(idea('medidas').mira.datos.solidos.find(s => s.desde === 5).caras.length >= 2);
-  for (const k of [2, 8]) assert.ok(idea('medidas').ejemplos[k].figura.datos.solidos[0].caras.length >= 2, `ejemplo ${k + 1}`);
+test('medidas: el tetraedro se ve como sólido (dos caras a la vista, ninguna de canto), en la regla, en Mira y en los ejemplos', () => {
+  const area = q => Math.abs(q.reduce((s, p, k) => { const r = q[(k + 1) % q.length]; return s + p[0] * r[1] - r[0] * p[1]; }, 0)) / 2;
+  const revisa = (d, sol, nombre) => {
+    const { pos } = enPantalla(d), A = sol.caras.map(c => area(c.map(i => pos[i])));
+    assert.ok(A.length >= 2 && Math.min(...A) > 0.2 * Math.max(...A), `${nombre}: el tetraedro se ve como un triángulo plano (caras de ${A.map(x => x.toFixed(0)).join(', ')})`);
+  };
+  const regla = idea('medidas').regla.dibujo.datos, mira = idea('medidas').mira.datos;
+  revisa(regla, regla.solidos.find(s => s.caras.some(c => c[0].startsWith('T'))), 'regla');
+  revisa(mira, mira.solidos.find(s => s.desde === 5), 'Mira');
+  for (const k of [2, 8]) { const d = idea('medidas').ejemplos[k].figura.datos; revisa(d, d.solidos[0], `ejemplo ${k + 1}`); }
 });
 
 test('elementos: en Mira y la regla, las aristas de atrás van con línea discontinua también en violeta', () => {

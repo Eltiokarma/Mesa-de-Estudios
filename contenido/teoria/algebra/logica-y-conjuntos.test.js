@@ -323,3 +323,11 @@ test('los textos que la app pinta como texto plano son textos (sin «[object Obj
     assert.doesNotMatch(String(t), /\[object Object\]/, donde);
   }
 });
+
+// Lector en frío (10 dic): con la misma semilla, «Así se resuelve» y «Ahora tú» eran el mismo tipo de ejercicio (en
+// potencia, el mismo con el mismo resultado). Ahora son de tipos distintos.
+test('«Así se resuelve» y «Ahora tú» de la misma semilla son de tipos distintos', () => {
+  for (const i of def.ideas) for (let s = 0; s < 40; s++) {
+    assert.notEqual(i.resuelve.generar(s)._v.tipo, i.ahoraTu.generar(s)._v.tipo, `${i.id}, semilla ${s}`);
+  }
+});
