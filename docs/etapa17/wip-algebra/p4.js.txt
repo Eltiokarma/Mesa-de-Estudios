@@ -1,0 +1,355 @@
+
+  // ---------- Idea 4: subconjuntos y conjunto potencia (las cremas del carrito de salchipapas) ----------
+  // Objeto: el carrito de salchipapas con sus cremas; cada pedido lleva cada crema o no la lleva. Cambia: cuántas cremas
+  // hay en el carrito (1, 2 o 3). · Permanece: los pedidos que ya estaban. · Progresa: la lista de pedidos distintos (2, 4,
+  // 8). · Se reserva: la cuarta crema (la predicción: 16). · Debe verse: cada crema duplica la lista; ∅ y el de todas cuentan.
+  // Errores: LGC-PER (pertenencia e inclusión como lo mismo) · LGC-TRA (abre los conjuntos de adentro) · LGC-VAC (toma ∅ por
+  // elemento) · LGC-SUB (deja fuera a ∅ o al mismo conjunto) —los cuatro documentados: Zazkis y Gunn 1997— · LGC-DUP (cuenta
+  // un elemento repetido) · LGC-DOB (no descuenta el cruce) · TAL-SUMA-UNO, TAL-SUMA-N y TAL-POR-N (la lista crece sumando 1,
+  // sumando n o multiplicando por n) · TAL-2N (2 · n) · TAL-CUADRADO (n²) · TAL-PROPIO (cuenta al mismo conjunto) ·
+  // TAL-POT-SUMA y TAL-POT-FORMULA (opera con los cardinales de las potencias) · TAL-PIDE-OTRA. Hipótesis.
+  const CREMAS = [['m', 'mayonesa'], ['k', 'kétchup'], ['t', 'tártara'], ['g', 'golf']];
+  // Subconjuntos de las n primeras cremas, en el orden en que aparecen: los de antes y, después, cada uno con la nueva.
+  const pedidos = n => { let l = [[]]; for (let k = 0; k < n; k++) l = [...l, ...l.map(s => [...s, CREMAS[k][0]])]; return l; };
+  const ped = s => (s.length ? `{${s.join(', ')}}` : '∅');
+  const botellas = (n, total) => CREMAS.slice(0, total).map(([l, nombre], k) => ({ tipo: 'botella', t: nombre, numero: l, on: k < n }));
+  const carrito = (n, o = {}) => LOG(Object.assign({ escena: 'cremas', fichas: botellas(n, o.total || 3), columnas: o.total || 3,
+    lista: { titulo: o.titulo || 'Pedidos distintos', columnas: 3, filas: o.filas || 3, items: o.items || pedidos(n).map(ped) } }, o.nota ? { nota: o.nota } : {}), o.estado || {});
+  const DOS = (e) => 2 ** e;
+
+  // «¿Cuántos subconjuntos tiene A?» (un paso; a veces con un elemento repetido).
+  function casoCuantos(r) {
+    const k = r.ent(3, 5), base = r.mezclar([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, k);
+    const rep = r() < 0.55 ? r.mezclar(base).slice(0, r.ent(1, 2)) : [];
+    const escritos = r.mezclar([...base, ...rep]), largo = escritos.length;
+    const c = DOS(k);
+    return {
+      pregunta: ['¿Cuántos subconjuntos tiene ', A, ` = {${escritos.join(', ')}}?`],
+      datos: [DD.nPot, DD.nA, 'En un conjunto, un elemento escrito dos veces es un solo elemento'],
+      opciones: distintas([
+        { id: 'c', texto: f(c), correcta: true },
+        ...(rep.length ? [{ id: 'dup', texto: f(DOS(largo)), error: 'LGC-DUP', siFuera: `Bien elevar 2 al número de elementos. Pero ${lista(rep.slice().sort((x, y) => x - y).map(f))} ${rep.length === 1 ? 'está escrito' : 'están escritos'} dos veces: A tiene ${f(k)} elementos, no ${f(largo)}. Con ${f(largo)} sale ${f(DOS(largo))}.` }] : []),
+        { id: '2n', texto: f(2 * k), error: 'TAL-2N', siFuera: `Bien contar ${f(k)} elementos y dos decisiones por cada uno. Pero las decisiones se multiplican, no se suman: 2 · ${f(k)} = ${f(2 * k)} se queda corto.` },
+        { id: 'n2', texto: f(k * k), error: 'TAL-CUADRADO', siFuera: `Bien usar una potencia. Pero la base es el 2 y el exponente, el número de elementos: calculaste ${f(k)}² = ${f(k * k)}.` },
+        { id: 'sv', texto: f(c - 1), error: 'LGC-SUB', siFuera: `Bien elevar 2 a ${f(k)}. Pero el conjunto vacío también es un subconjunto: quitándolo sale ${f(c - 1)}.` },
+        { id: 'sv2', texto: f(c - 2), error: 'LGC-SUB', siFuera: `Bien elevar 2 a ${f(k)}. Pero el vacío y el mismo A también son subconjuntos: quitándolos sale ${f(c - 2)}.` },
+      ]),
+      solucion: { texto: `A tiene ${f(k)} elementos distintos. Cada uno entra o no entra en un subconjunto.`, ecuacion: [pot(2, k), ` = ${f(c)}`] },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden cuántos subconjuntos tiene A, contando el vacío y el mismo A.' },
+        { tipo: 'datos', texto: rep.length ? `En la lista hay ${f(largo)} números, pero ${lista(rep.slice().sort((x, y) => x - y).map(f))} ${rep.length === 1 ? 'se repite' : 'se repiten'}: A tiene ${f(k)} elementos distintos.` : `A tiene ${f(k)} elementos, todos distintos.` },
+        { tipo: 'regla', texto: 'Un conjunto con n(A) elementos tiene 2 elevado a n(A) subconjuntos: por cada elemento hay dos decisiones, entra o no entra.' },
+        { tipo: 'cuentas', texto: `El 2 se multiplica ${f(k)} veces:`, ecuacion: [pot(2, k), ` = ${f(c)}`] },
+        { tipo: 'sentido', texto: `Entre esos ${f(c)} están el conjunto vacío, que no toma ninguno, y el mismo A, que los toma todos.` },
+      ],
+      respuesta: [MR(`${f(c)} subconjuntos`)],
+      _v: { tipo: 'cuantos', escritos, correcta: c },
+    };
+  }
+  // «¿Cuántos subconjuntos propios…?» (dos pasos): primero se cuenta n(A).
+  const DESCRITOS = [
+    { desc: 'los divisores positivos de 12', el: ['1', '2', '3', '4', '6', '12'], otro: 4, porque: 'Bien buscar los divisores de 12. Pero 1 y 12 también lo son: sin ellos quedan solo 4 elementos' },
+    { desc: 'los divisores positivos de 10', el: ['1', '2', '5', '10'], otro: 2, porque: 'Bien buscar los divisores de 10. Pero 1 y 10 también lo son: sin ellos quedan solo 2 elementos' },
+    { desc: 'los divisores positivos de 16', el: ['1', '2', '4', '8', '16'], otro: 3, porque: 'Bien buscar los divisores de 16. Pero 1 y 16 también lo son: sin ellos quedan solo 3 elementos' },
+    { desc: 'las letras de la palabra «papaya»', el: ['p', 'a', 'y'], otro: 6, porque: 'Bien contar las letras. Pero las repetidas son un solo elemento: «papaya» tiene 6 letras y solo 3 distintas' },
+    { desc: 'las letras de la palabra «cocona»', el: ['c', 'o', 'n', 'a'], otro: 6, porque: 'Bien contar las letras. Pero las repetidas son un solo elemento: «cocona» tiene 6 letras y solo 4 distintas' },
+    { desc: 'las letras de la palabra «lúcuma»', el: ['l', 'ú', 'c', 'u', 'm', 'a'], otro: 5, porque: 'Bien contar las letras. Pero la u con tilde y la u sin tilde se escribieron distinto: aquí se cuentan 6' , sinDup: true },
+    { desc: 'los números primos menores que 12', el: ['2', '3', '5', '7', '11'], otro: 6, porque: 'Bien buscar los primos. Pero el 1 no es primo: con él se cuentan 6 elementos' },
+    { desc: 'los múltiplos de 3 mayores que 1 y menores que 16', el: ['3', '6', '9', '12', '15'], otro: 4, porque: 'Bien buscar los múltiplos de 3. Pero 15 es menor que 16 y también entra: sin él quedan 4' },
+  ].filter(d => !d.sinDup);
+  function casoPropios(r) {
+    const D = r.uno(DESCRITOS), k = D.el.length, todo = DOS(k);
+    const pide = r.uno(['propios', 'noVacios', 'ambos']);
+    const que = pide === 'propios' ? 'subconjuntos propios' : pide === 'noVacios' ? 'subconjuntos con al menos un elemento' : 'subconjuntos propios con al menos un elemento';
+    const quita = pide === 'ambos' ? 2 : 1, corr = todo - quita, otroTodo = DOS(D.otro);
+    const fuera = pide === 'propios' ? 'el mismo A' : pide === 'noVacios' ? 'el conjunto vacío' : 'el conjunto vacío y el mismo A';
+    return {
+      pregunta: [A, ` es el conjunto de ${D.desc}. ¿Cuántos ${que} tiene `, A, '?'],
+      datos: [DD.nPot, DD.propio, 'El conjunto vacío, ∅, no tiene elementos'],
+      opciones: distintas([
+        { id: 'c', texto: f(corr), correcta: true },
+        { id: 'todo', texto: f(todo), error: 'TAL-PROPIO', siFuera: `Bien: ${potTxt(2, k)} = ${f(todo)} son todos los subconjuntos. Pero entre ellos está ${fuera}, que aquí no se ${quita === 1 ? 'cuenta' : 'cuentan'}.` },
+        { id: 'otra', texto: f(todo - (quita === 1 ? 2 : 1)), error: 'LGC-SUB', siFuera: `Bien partir de los ${f(todo)} subconjuntos. Pero aquí ${quita === 1 ? 'se quita uno solo' : 'se quitan dos'}: ${fuera}. Quitando ${quita === 1 ? 'dos' : 'uno'} sale ${f(todo - (quita === 1 ? 2 : 1))}.` },
+        { id: 'cont', texto: f(otroTodo - quita), error: 'LGC-DUP', siFuera: `${D.porque}. Con ${f(D.otro)} sale ${f(otroTodo - quita)}.` },
+        { id: '2n', texto: f(2 * k - quita), error: 'TAL-2N', siFuera: `Bien contar ${f(k)} elementos. Pero los subconjuntos son 2 elevado a ${f(k)}, no 2 · ${f(k)}: con esa cuenta sale ${f(2 * k - quita)}.` },
+      ]),
+      solucion: { texto: `A = {${D.el.join(', ')}} tiene ${f(k)} elementos. De todos sus subconjuntos se quita ${fuera}.`, ecuacion: [pot(2, k), ` − ${quita} = ${f(todo)} − ${quita} = ${f(corr)}`] },
+      pasos: [
+        { tipo: 'pide', texto: `Piden cuántos ${que} tiene A.` },
+        { tipo: 'datos', texto: [`Se escribe el conjunto: `, A, ` = {${D.el.join(', ')}}. Tiene ${f(k)} elementos.`] },
+        { tipo: 'regla', texto: 'Un conjunto con n(A) elementos tiene 2 elevado a n(A) subconjuntos. Son propios todos menos el mismo A; tienen al menos un elemento todos menos el vacío.' },
+        { tipo: 'cuentas', texto: 'Todos los subconjuntos:', ecuacion: [pot(2, k), ` = ${f(todo)}`] },
+        { tipo: 'cuentas', texto: `Se ${quita === 1 ? 'quita' : 'quitan'} ${fuera}:`, ecuacion: [`${f(todo)} − ${quita} = ${f(corr)}`] },
+      ],
+      respuesta: [MR(f(corr))],
+      _v: { tipo: 'propios', el: D.el, pide, correcta: corr },
+    };
+  }
+  // «n[P(A)] = 32, n[P(B)] = 8…» (de examen): de las potencias a los conjuntos, la unión y otra vez la potencia.
+  function casoUnionPot(r) {
+    const a = r.ent(3, 5), b = r.ent(2, 4), c = r.ent(0, Math.min(a, b) - 1), u = a + b - c;
+    if (a === b) return null;
+    const corr = DOS(u), comun = c === 0 ? ['A y B no tienen elementos comunes'] : null;
+    const base = c === 0 ? ['Si n[P(', A, `)] = ${f(DOS(a))} y n[P(`, B, `)] = ${f(DOS(b))}, y `, A, ' y ', B, ' no tienen elementos comunes, ¿cuántos elementos tiene P(', A, ' ∪ ', B, ')?']
+      : ['Si n[P(', A, `)] = ${f(DOS(a))}, n[P(`, B, `)] = ${f(DOS(b))} y n(`, A, ' ∩ ', B, `) = ${f(c)}, ¿cuántos elementos tiene P(`, A, ' ∪ ', B, ')?'];
+    return {
+      pregunta: base,
+      datos: [DD.nPot, DD.nUnion],
+      opciones: distintas([
+        { id: 'c', texto: f(corr), correcta: true },
+        { id: 'suma', texto: f(DOS(a) + DOS(b)), error: 'TAL-POT-SUMA', siFuera: `Bien juntar los dos conjuntos. Pero los subconjuntos no se suman: sumaste ${f(DOS(a))} + ${f(DOS(b))} = ${f(DOS(a) + DOS(b))}. Primero hay que hallar n(A ∪ B).` },
+        ...(c > 0 ? [{ id: 'dob', texto: f(DOS(a + b)), error: 'LGC-DOB', siFuera: `Bien hallar n(A) = ${f(a)} y n(B) = ${f(b)}. Pero ${c === 1 ? 'el elemento común se cuenta' : `los ${f(c)} elementos comunes se cuentan`} una vez: con ${f(a + b)} elementos sale ${f(DOS(a + b))}.` },
+          { id: 'formula', texto: f(DOS(a) + DOS(b) - DOS(c)), error: 'TAL-POT-FORMULA', siFuera: `Bien recordar que el cruce se resta. Pero esa cuenta vale para los elementos, no para los subconjuntos: así sale ${f(DOS(a) + DOS(b) - DOS(c))}.` }] : []),
+        { id: 'n', texto: f(u), error: 'TAL-PIDE-OTRA', siFuera: `Bien: n(A ∪ B) = ${f(u)}. Pero piden cuántos elementos tiene su conjunto potencia: falta elevar 2 a ${f(u)}.` },
+        { id: '2n', texto: f(2 * u), error: 'TAL-2N', siFuera: `Bien: n(A ∪ B) = ${f(u)}. Pero su potencia tiene 2 elevado a ${f(u)} elementos, no 2 · ${f(u)} = ${f(2 * u)}.` },
+      ]),
+      solucion: { texto: 'De cada potencia sale el número de elementos; después, la unión y su potencia.', ecuacion: [`${f(DOS(a))} = `, pot(2, a), SEP, `${f(DOS(b))} = `, pot(2, b), SEP, `${f(a)} + ${f(b)} − ${f(c)} = ${f(u)}`, SEP, pot(2, u), ` = ${f(corr)}`] },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden cuántos elementos tiene el conjunto potencia de A ∪ B, o sea, cuántos subconjuntos tiene A ∪ B.' },
+        { tipo: 'regla', texto: 'El conjunto potencia de un conjunto con n elementos tiene 2 elevado a n elementos. Y al contar una unión, los elementos comunes se restan una vez.' },
+        { tipo: 'cuentas', texto: 'Se escribe cada dato como potencia de 2 para leer cuántos elementos tiene cada conjunto:', ecuacion: [`${f(DOS(a))} = `, pot(2, a), `: n(A) = ${f(a)}`, SEP, `${f(DOS(b))} = `, pot(2, b), `: n(B) = ${f(b)}`] },
+        { tipo: 'cuentas', texto: c === 0 ? 'Sin elementos comunes, la unión tiene todos los de A y todos los de B:' : 'La unión, sin contar dos veces los comunes:', ecuacion: [`${f(a)} + ${f(b)} − ${f(c)} = ${f(u)}`] },
+        { tipo: 'cuentas', texto: 'Y su potencia:', ecuacion: [pot(2, u), ` = ${f(corr)}`] },
+      ],
+      respuesta: ['n[P(', A, ' ∪ ', B, ')] = ', MR(f(corr))],
+      _v: { tipo: 'unionPot', a, b, c, correcta: corr },
+    };
+  }
+  // «{2} ∈ A, {2} ⊂ A…» (de examen): un conjunto que tiene conjuntos como elementos.
+  function casoAfirma(r) {
+    const [a, b, z] = r.mezclar([1, 2, 3, 4, 5, 6, 7]).slice(0, 3);
+    const par = [b, z].sort((x, y) => x - y);
+    const Atxt = `{${a}, ${b}, {${a}}, {${par.join(', ')}}}`;
+    // Cada afirmación: texto, valor, y el error que la da vuelta (con lo que ese error piensa bien).
+    const s1 = r.uno([
+      { t: `{${par.join(', ')}} ⊂ A`, v: false, error: 'LGC-PER', mal: `Bien: {${par.join(', ')}} está escrito en A, es un elemento. Pero para ser subconjunto, ${f(z)} tendría que ser elemento de A, y no lo es`, porque: `${f(z)} no es elemento de A` },
+      { t: `{${b}} ∈ A`, v: false, error: 'LGC-PER', mal: `Bien: ${f(b)} ∈ A, así que {${b}} ⊂ A. Pero {${b}} no figura como elemento: A tiene a {${a}}, no a {${b}}`, porque: `{${b}} no es uno de los cuatro elementos de A` },
+    ]);
+    const s2 = r.uno([
+      { t: `${z} ∈ A`, v: false, error: 'LGC-TRA', mal: `Bien: ${f(z)} está dentro de {${par.join(', ')}}, que es elemento de A. Pero eso no lo hace elemento de A: los elementos de A son cuatro, y ${f(z)} no es ninguno`, porque: `${f(z)} solo está dentro de {${par.join(', ')}}` },
+      { t: `{${z}} ⊂ A`, v: false, error: 'LGC-TRA', mal: `Bien: ${f(z)} aparece dentro de {${par.join(', ')}}. Pero {${z}} ⊂ A pide que ${f(z)} sea elemento de A, y no lo es`, porque: `${f(z)} no es elemento de A` },
+    ]);
+    const s3 = r.uno([
+      { t: '∅ ⊂ A', v: true, error: 'LGC-SUB', mal: 'Bien notar que ∅ no está escrito en A. Pero ser subconjunto no pide estar escrito: el vacío es subconjunto de todo conjunto', porque: 'el vacío es subconjunto de todo conjunto' },
+      { t: '∅ ∈ A', v: false, error: 'LGC-VAC', mal: 'Bien: ∅ ⊂ A vale siempre. Pero ∅ ∈ A pide que el vacío figure como elemento de A, y no figura', porque: '∅ no figura entre los elementos de A' },
+    ]);
+    const orden = r.mezclar([s1, s2, s3]);
+    const cad = (vuelta) => orden.map(s => VF(s === vuelta ? !s.v : s.v)).join('');
+    return {
+      pregunta: ['Sea ', A, ` = ${Atxt}. ¿Qué valores de verdad tienen, en ese orden, ${orden[0].t.replace(/ A$/, ' ')}`, A, `, ${orden[1].t.replace(/ A$/, ' ')}`, A, ` y ${orden[2].t.replace(/ A$/, ' ')}`, A, '?'],
+      datos: [DD.pert, DD.sub],
+      opciones: distintas([
+        { id: 'c', texto: cad(null), correcta: true },
+        ...orden.map((s, k) => ({ id: `m${k}`, texto: cad(s), error: s.error, siFuera: `${s.mal}. Así, ${s.t} es ${VF(s.v)}.` })),
+      ]),
+      solucion: { texto: `A tiene cuatro elementos: ${f(a)}, ${f(b)}, {${a}} y {${par.join(', ')}}. ${mayus(orden[0].porque)}; ${orden[1].porque}; ${orden[2].porque}.`, ecuacion: orden.map(s => `${s.t}: ${VF(s.v)}`).reduce((x, y) => (x.length ? [...x, SEP, y] : [y]), []) },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden decir si cada una de las tres afirmaciones es verdadera o falsa.' },
+        { tipo: 'datos', texto: [A, ` tiene cuatro elementos: ${f(a)}, ${f(b)}, {${a}} y {${par.join(', ')}}. Dos de ellos son conjuntos.`] },
+        { tipo: 'regla', texto: '∈ pregunta si algo es uno de esos cuatro elementos. ⊂ pregunta si todos los elementos de un conjunto están entre esos cuatro.' },
+        { tipo: 'aplica', texto: `${orden[0].t} es ${VF(orden[0].v)}: ${orden[0].porque}.` },
+        { tipo: 'aplica', texto: `${orden[1].t} es ${VF(orden[1].v)}: ${orden[1].porque}.` },
+        { tipo: 'aplica', texto: `${orden[2].t} es ${VF(orden[2].v)}: ${orden[2].porque}.` },
+      ],
+      respuesta: [MR(cad(null))],
+      _v: { tipo: 'afirma', a, b, z, afirmaciones: orden.map(s => s.t), correcta: cad(null) },
+    };
+  }
+  const TIPOS4 = [casoCuantos, casoPropios, casoUnionPot, casoAfirma];
+
+  // Ejemplos de la idea 4. Cuentas rehechas aparte (cuentas-ejemplos.js: los subconjuntos se listan uno por uno y se
+  // cuentan). Correctas de nivel 3 en E, D, B, C, A.
+  const EJEMPLOS_4 = [
+    { nivel: 1, titulo: 'Listar los subconjuntos',
+      enunciado: ['Escribe todos los subconjuntos de ', A, ' = {2, 5}. ¿Cuántos son?'], datos: [DD.sub],
+      solucion: [{ texto: 'Sin elementos, con uno y con los dos:', ecuacion: ['∅', SEP, '{2}', SEP, '{5}', SEP, '{2, 5}'] }],
+      respuesta: [MR('4 subconjuntos')] },
+    { nivel: 1, titulo: 'Contar sin listar',
+      enunciado: ['¿Cuántos subconjuntos tiene ', A, ' = {1, 3, 5}?'], datos: [DD.nPot],
+      solucion: [{ texto: 'A tiene 3 elementos, y cada uno entra o no entra:', ecuacion: [pot(2, 3), ' = 8'] }],
+      respuesta: [MR('8 subconjuntos')] },
+    { nivel: 1, titulo: '¿Es subconjunto?',
+      enunciado: ['¿Es {2, 7} un subconjunto de ', A, ' = {1, 2, 3, 5}?'], datos: [DD.sub],
+      solucion: [{ texto: 'El 2 está en A, pero el 7 no. Con un solo elemento que falte, ya no es subconjunto.' }],
+      respuesta: [MR('No: 7 ∉ A')] },
+    { nivel: 1, titulo: 'Un elemento repetido',
+      enunciado: ['¿Cuántos subconjuntos tiene ', A, ' = {3, 3, 7}?'], datos: [DD.nPot, 'En un conjunto, un elemento escrito dos veces es un solo elemento'],
+      solucion: [{ texto: 'El 3 escrito dos veces es un solo elemento: A = {3, 7} tiene 2 elementos.', ecuacion: [pot(2, 2), ' = 4'] }],
+      respuesta: [MR('4 subconjuntos')] },
+    { nivel: 1, titulo: 'Subconjuntos de un elemento',
+      enunciado: ['¿Cuáles son los subconjuntos de ', A, ' = {9}?'], datos: [DD.sub],
+      solucion: [{ texto: 'El 9 entra o no entra: salen el mismo A y el conjunto vacío.', ecuacion: [pot(2, 1), ' = 2'] }],
+      respuesta: [MR('∅ y {9}')] },
+    { nivel: 2, titulo: 'Subconjuntos propios',
+      enunciado: ['¿Cuántos subconjuntos propios tiene ', A, ' = {1, 2, 3, 4}?'], datos: [DD.nPot, DD.propio],
+      solucion: [{ texto: 'Todos los subconjuntos:', ecuacion: [pot(2, 4), ' = 16'] },
+        { texto: 'Propios son todos menos el mismo A:', ecuacion: ['16 − 1 = 15'] }],
+      respuesta: [MR('15')] },
+    { nivel: 2, titulo: 'De la potencia al conjunto',
+      enunciado: ['El conjunto potencia de ', A, ' tiene 32 elementos. ¿Cuántos elementos tiene ', A, '?'], datos: [DD.nPot],
+      solucion: [{ texto: 'Se busca a qué exponente hay que elevar 2 para llegar a 32:', ecuacion: ['2 · 2 · 2 · 2 · 2 = 32'] },
+        { texto: 'El 2 se multiplicó 5 veces.' }],
+      respuesta: ['n(', A, ') = ', MR('5')] },
+    { nivel: 2, titulo: 'Las letras de una palabra',
+      enunciado: [A, ' es el conjunto de las letras de la palabra «papaya». ¿Cuántos subconjuntos tiene?'], datos: [DD.nPot],
+      solucion: [{ texto: 'Las letras repetidas son un solo elemento: A = {p, a, y}.' },
+        { texto: 'Con 3 elementos:', ecuacion: [pot(2, 3), ' = 8'] }],
+      respuesta: [MR('8 subconjuntos')] },
+    { nivel: 2, titulo: 'Con al menos una crema',
+      enunciado: ['Otro carrito tiene 5 cremas. ¿Cuántos pedidos distintos llevan al menos una crema?'], datos: [DD.nPot, 'Un pedido es un subconjunto del conjunto de cremas'],
+      solucion: [{ texto: 'Todos los pedidos posibles:', ecuacion: [pot(2, 5), ' = 32'] },
+        { texto: 'Solo uno no lleva ninguna crema, el vacío:', ecuacion: ['32 − 1 = 31'] }],
+      respuesta: [MR('31 pedidos')] },
+    { nivel: 2, titulo: 'Subconjuntos de dos elementos',
+      enunciado: ['¿Cuántos subconjuntos de ', A, ' = {1, 2, 3, 4} tienen exactamente dos elementos?'], datos: [DD.sub, 'El orden no cambia un conjunto: {1, 2} y {2, 1} son el mismo'],
+      solucion: [{ texto: 'Se listan con orden, para no repetir: primero los que tienen al 1, después los que faltan con el 2, y así.', ecuacion: ['{1, 2}, {1, 3}, {1, 4}', SEP, '{2, 3}, {2, 4}', SEP, '{3, 4}'] }],
+      respuesta: [MR('6')] },
+    { nivel: 3, titulo: 'La potencia de una unión',
+      enunciado: ['Si n[P(', A, ')] = 16, n[P(', B, ')] = 8 y n(', A, ' ∩ ', B, ') = 2, ¿cuántos elementos tiene P(', A, ' ∪ ', B, ')?'],
+      alternativas: ['24', '128', '10', '5', '32'],
+      datos: [DD.nPot, DD.nUnion],
+      solucion: [
+        { texto: 'De cada potencia sale el número de elementos: 16 es 2 elevado a 4 y 8 es 2 elevado a 3. La unión:', ecuacion: ['4 + 3 − 2 = 5'] },
+        { texto: 'Y su potencia:', ecuacion: [pot(2, 5), ' = 32'] },
+        { texto: '24 suma las potencias, 16 + 8. 128 no descuenta los 2 comunes. 5 es n(A ∪ B), y 10 es su doble.' },
+      ],
+      respuesta: [MR('32')] },
+    { nivel: 3, titulo: 'Pertenece o está incluido',
+      enunciado: ['Sea ', A, ' = {1, {2}, {1, 2}}. ¿Qué valores de verdad tienen, en ese orden, {2} ∈ ', A, ', {1} ⊂ ', A, ' y 2 ∈ ', A, '?'],
+      alternativas: ['VVV', 'VFF', 'FVV', 'VVF', 'FFV'],
+      datos: [DD.pert, DD.sub],
+      solucion: [
+        { texto: 'A tiene tres elementos: 1, {2} y {1, 2}. Entonces {2} ∈ A es V. Y {1} ⊂ A es V, porque 1 es elemento de A.' },
+        { texto: '2 ∈ A es F: el 2 solo está dentro de {2} y de {1, 2}, no es uno de los tres elementos.' },
+        { texto: 'VVV y FVV abren los conjuntos de adentro y dan al 2 por elemento. VFF y FFV confunden ∈ con ⊂.' },
+      ],
+      respuesta: [MR('VVF')] },
+    { nivel: 3, titulo: 'Propios y con elementos',
+      enunciado: [A, ' tiene 62 subconjuntos propios con al menos un elemento. ¿Cuántos elementos tiene ', A, '?'],
+      alternativas: ['5', '6', '31', '7', '64'],
+      datos: [DD.nPot, DD.propio],
+      solucion: [
+        { texto: 'A todos los subconjuntos se les quitó el vacío y el mismo A:', ecuacion: ['62 + 2 = 64'] },
+        { texto: 'Y 64 es 2 multiplicado 6 veces: A tiene 6 elementos.' },
+        { texto: '64 es el número de subconjuntos, no de elementos. 31 parte 62 en dos. 5 y 7 salen de no devolver bien los dos que se quitaron.' },
+      ],
+      respuesta: ['n(', A, ') = ', MR('6')] },
+    { nivel: 3, titulo: 'Un elemento más',
+      enunciado: ['Al agregarle un elemento nuevo al conjunto ', B, ', su número de subconjuntos aumenta en 16. ¿Cuántos elementos tenía ', B, '?'],
+      alternativas: ['16', '5', '4', '8', '3'],
+      datos: [DD.nPot],
+      solucion: [
+        { texto: 'Un elemento nuevo duplica los subconjuntos: el aumento es igual a los que había antes. B tenía 16 subconjuntos.' },
+        { texto: '16 es 2 multiplicado 4 veces: B tenía 4 elementos.' },
+        { texto: '16 son los subconjuntos, no los elementos. 5 son los elementos después de agregar. 8 parte 16 en dos, y 3 sale de tomar 8 subconjuntos.' },
+      ],
+      respuesta: [MR('4')] },
+    { nivel: 3, titulo: 'El vacío como elemento',
+      enunciado: ['¿Cuántos subconjuntos tiene ', A, ' = {∅, 1, {1}}?'],
+      alternativas: ['8', '4', '2', '16', '7'],
+      datos: [DD.nPot, DD.pert],
+      solucion: [
+        { texto: 'Aquí ∅ está escrito entre las llaves: es un elemento más. A tiene 3 elementos: ∅, 1 y {1}.', ecuacion: [pot(2, 3), ' = 8'] },
+        { texto: '4 no cuenta a ∅ como elemento, y 2 tampoco cuenta a {1}. 16 cuenta un elemento de más. 7 olvida un subconjunto.' },
+      ],
+      respuesta: [MR('8')] },
+  ];
+
+  // «En el mundo» de la idea 4. Un visualizador de siete segmentos tiene 7 segmentos (a–g), cada uno encendido o apagado:
+  // 2⁷ = 128 dibujos posibles; las diez cifras usan diez. Fuente: hoja de datos de Texas Instruments SN7447A,
+  // «BCD-to-Seven-Segment Decoders/Drivers» (SDLS111, marzo de 1974, revisada en marzo de 1988), que trae la figura
+  // «Segment identification and resultant displays» (comprobada su existencia y título con el buscador, 10 dic 2026).
+  const MUNDO_4 = {
+    hecho: 'Siete rayitas bastan para todos los números',
+    parrafos: [
+      'Los números del microondas, de la calculadora y del tablero de precios del grifo se forman con siete rayitas de luz, llamadas segmentos. Cada segmento está encendido o apagado, así que cada dibujo posible es un subconjunto de los siete segmentos.',
+      ['El 8 enciende los siete segmentos, que forman el conjunto completo, y la pantalla apagada es el conjunto vacío. Los dibujos posibles son tantos como los subconjuntos de esos siete segmentos:', { linea: [pot(2, 7), ' = 128'] }, 'Las diez cifras usan solo diez de ellos; por eso sobran dibujos para algunas letras y signos.'],
+    ],
+    pregunta: {
+      texto: 'Una pantalla más simple tiene solo cinco segmentos. ¿Cuántos dibujos distintos puede mostrar, contando la pantalla apagada?',
+      opciones: [
+        { id: 'c', texto: '32', correcta: true },
+        { id: '2n', texto: '10', error: 'TAL-2N', siFuera: 'Bien contar dos estados por segmento. Pero los estados se multiplican, no se suman: calculaste 2 · 5 = 10.' },
+        { id: 'sv', texto: '31', error: 'LGC-SUB', siFuera: 'Bien elevar 2 a 5. Pero la pantalla apagada también cuenta, como el conjunto vacío: quitándola sale 31.' },
+      ],
+      porque: 'Cada segmento se enciende o no: son los subconjuntos de un conjunto de 5 elementos, 2 elevado a 5, que da 32.',
+    },
+    fuente: 'Texas Instruments, hoja de datos SN7447A, «BCD-to-Seven-Segment Decoders/Drivers» (SDLS111, 1974, rev. 1988).',
+    voz: 'Esto pasa de verdad: cada dibujo es un subconjunto.',
+  };
+
+  const N16 = pedidos(4);
+  const potenciaIdea = {
+    id: 'potencia',
+    titulo: 'Subconjuntos y conjunto potencia',
+    pregunta: '¿Cuántos grupos distintos se pueden armar con los elementos de un conjunto?',
+    temas: ['Conjunto potencia y cardinalidad'],
+    pieza: 'alg-logica',
+    aprendizaje: 'Un subconjunto se arma decidiendo si cada elemento entra o no; por eso un conjunto de n elementos tiene 2 elevado a n subconjuntos.',
+    actividad: 'Agregar cremas al carrito de salchipapas y contar los pedidos distintos.',
+    // Lee: el carrito, pedido como subconjunto, el vacío y qué mirar; no dice cuántos pedidos hay (el juego y la Predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'El carrito de salchipapas', texto: 'A la salida del colegio, el carrito de salchipapas ofrece tres cremas: mayonesa, kétchup y tártara. Cada cliente pide su porción con las cremas que quiere: todas, algunas o ninguna.',
+          pieza: 'alg-logica', dibujo: LOG({ escena: 'cremas', fichas: botellas(3, 3), columnas: 3 }) },
+        { titulo: 'Un pedido es un subconjunto', texto: ['Las cremas forman el conjunto ', A, ', con una letra por crema: m, k y t. Un pedido toma algunas cremas de ', A, ': es un subconjunto de ', A, ', y eso se escribe con el signo ⊂. Todos los elementos del pedido están en ', A, '.'],
+          ecuacion: [A, ' = {m, k, t}', SEP, '{m, t} ⊂ ', A] },
+        { titulo: 'Sin cremas y con todas', texto: ['Pedir sin cremas también es un pedido: el conjunto que no tiene elementos, o conjunto vacío, que se escribe ∅. Y pedir con todas es el mismo conjunto ', A, '. Los dos cuentan como subconjuntos de ', A, '.'],
+          ecuacion: ['∅ ⊂ ', A, SEP, A, ' ⊂ ', A] },
+        { titulo: 'Qué mirar al jugar', texto: 'El orden no cambia un pedido: mayonesa y kétchup es lo mismo que kétchup y mayonesa. Empieza con una sola crema en el carrito y agrega las demás una por una. Mira cómo crece la lista de pedidos distintos.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_4,
+    juega: {
+      consigna: 'El carrito empieza con una sola crema, la mayonesa. Agrega las otras y mira la lista de pedidos distintos.',
+      mision: {
+        texto: 'Agrega cremas hasta tener 8 pedidos distintos.',
+        logrado: v => v.n === 3,
+        bien: 'Listo: con 3 cremas hay 8 pedidos, contando el vacío y el de las tres.',
+      },
+      voz: 'Cada pedido lleva cada crema o no la lleva.',
+      leyenda: [{ s: '∅', t: 'el pedido sin cremas' }, { s: '{m, k}', t: 'el pedido con mayonesa y kétchup' }],
+      controles: [{ id: 'n', etiqueta: 'cremas en el carrito', min: 1, max: 3, paso: 1, inicio: 1, decimales: 0 }],
+      dibujo: v => carrito(v.n),
+      lectura: v => { const ps = pedidos(v.n); return [`${cuenta(v.n, 'crema', 'cremas')}: ${f(ps.length)} pedidos distintos, ${v.n === 1 ? '∅ y {m}' : `de ∅ a ${ped(ps[ps.length - 1])}`}`]; },
+      resumen: { n: 2 },
+      minimo: 2,
+    },
+    predice: {
+      pregunta: 'El carrito suma una cuarta crema: la salsa golf, g. Con 3 cremas había 8 pedidos distintos. ¿Cuántos pedidos distintos hay con las 4 cremas?',
+      datos: ['Cremas: m, k, t y g', 'El pedido sin cremas, ∅, y el pedido con todas también se cuentan', 'Con 3 cremas: 8 pedidos distintos'],
+      voz: '¿Qué pasa con los pedidos de antes?',
+      opciones: [
+        { id: 'c', texto: '16', correcta: true },
+        { id: 'uno', texto: '9', error: 'TAL-SUMA-UNO', siFuera: 'Bien: aparecen pedidos nuevos. Pero no es uno solo: la salsa golf se le puede agregar a cada pedido de antes. Sumaste 8 + 1 = 9.' },
+        { id: 'ene', texto: '12', error: 'TAL-SUMA-N', siFuera: 'Bien pensar en las 4 cremas. Pero cada pedido de antes da uno nuevo con golf, no solo cuatro de ellos: sumaste 8 + 4 = 12.' },
+        { id: 'por', texto: '24', error: 'TAL-POR-N', siFuera: 'Bien notar que la lista crece multiplicando. Pero se multiplica por 2, con golf o sin golf, no por las 3 cremas de antes: calculaste 8 · 3 = 24.' },
+      ],
+      dibujo: carrito(4, { total: 4, titulo: 'Pedidos distintos: ¿cuántos?', items: [], filas: 6 }),
+      revelar: carrito(4, { total: 4, titulo: 'Pedidos distintos: 16', items: N16.map((s, k) => (k < 8 ? ped(s) : { t: ped(s), color: 'f' })), filas: 6 }),
+      coincide: 'Coincide: los 8 pedidos de antes siguen ahí, y cada uno tiene su copia con golf. Son 16.',
+      noCoincide: 'Revisemos: los 8 pedidos de antes siguen valiendo, sin golf. A cada uno se le puede agregar golf: 8 más. Son 16.',
+    },
+    mira: {
+      pieza: 'alg-logica',
+      datos: carrito(4, { total: 4, items: N16.map((s, k) => (k < 8 ? ped(s) : { t: ped(s), color: 'f', desde: 1 })), filas: 6 }).datos,
+      voz: 'Los de antes, y cada uno con la crema nueva.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Los 8 pedidos de antes siguen valiendo: son los que no llevan salsa golf.' },
+        { estado: { corte: 1 }, texto: 'A cada uno se le puede agregar golf: salen 8 pedidos nuevos. Con golf o sin golf: la lista se duplica.', ecuacion: ['8 · 2 = 16'] },
+        { estado: { corte: 1 }, texto: 'Cada crema duplica la lista, porque cada pedido la lleva o no la lleva. Con 4 cremas, el 2 se multiplica 4 veces.', ecuacion: ['2 · 2 · 2 · 2 = ', pot(2, 4), ' = 16'] },
+        { estado: { corte: 1 }, texto: ['El conjunto de todos los subconjuntos de ', A, ' se llama conjunto potencia y se escribe P(', A, '). Sus elementos son conjuntos: el vacío y {m} son elementos de P(', A, ').'], ecuacion: ['∅ ∈ P(', A, ')', SEP, '{m} ∈ P(', A, ')'] },
+        { estado: { corte: 1, final: true }, texto: ['Con n(', A, ') elementos, el 2 se multiplica n(', A, ') veces. Los subconjuntos propios son todos menos el mismo ', A, ': uno menos.'], ecuacion: ['n[P(', A, ')] = ', { sup: ['2', ['n(', A, ')']] }] },
+      ],
+    },
+    regla: {
+      texto: [A, ' ⊂ ', B, ' significa que todo elemento de A está en B. El vacío, ∅, y el mismo conjunto son subconjuntos de cualquier conjunto. El conjunto potencia P(', A, ') reúne todos los subconjuntos de A: si A tiene n(', A, ') elementos, P(', A, ') tiene 2 elevado a n(', A, '). El signo ∈ une un elemento con su conjunto; ⊂ une dos conjuntos.'],
+      ecuacion: ['n[P(', A, ')] = ', { sup: ['2', ['n(', A, ')']] }, SEP, 'con 3 cremas: ', pot(2, 3), ' = 8'],
+      condicion: 'un elemento repetido se cuenta una sola vez y el orden no importa. Subconjuntos propios de A: todos menos el mismo A.',
+      voz: 'Cada elemento entra o no entra.',
+      dibujo: carrito(3),
+    },
+    mundo: MUNDO_4,
+    resuelve: { generar: s => resolverCaso(TIPOS4, s) },
+    ahoraTu: { voz: 'Cuenta primero los elementos distintos.', generar: s => ahoraCaso(TIPOS4, s) },
+  };

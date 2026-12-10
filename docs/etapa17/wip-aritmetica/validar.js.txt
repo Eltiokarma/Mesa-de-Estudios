@@ -1,0 +1,13 @@
+// Valida la copia de trabajo de la unidad como lo hará contenido/teoria/teoria.test.js, con calidad 2 simulada.
+//   node validar.js [semillas] [--sin2]     (por defecto 60 semillas, con la marca)
+const path = require('path'), RAIZ = '/home/user/mesa-de-estudios';
+const Teoria = require(RAIZ + '/nucleo/teoria.js');
+const archivo = process.argv.includes('--real') ? RAIZ + '/contenido/teoria/aritmetica/logica-proposicional.js' : __dirname + '/u/prueba.js';
+const def = require(archivo);
+for (const r of def.requiere) require(path.join(RAIZ, r));
+const u = require(RAIZ + '/catalogo/cursos/aritmetica.json').unidades.find(x => x.id === def.unidad);
+if (!process.argv.includes('--sin2')) def.calidad = 2;
+const sem = +(process.argv.find(a => /^\d+$/.test(a)) || 60);
+const p = Teoria.problemas(def, { temas: u.temas, semillas: sem });
+console.log(p.join('\n'));
+console.log(`\n${p.length} problemas (calidad ${def.calidad || '—'}, ${sem} semillas, ${def.ideas.length} ideas)`);

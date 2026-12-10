@@ -1,0 +1,10 @@
+// Vuelca problemas del generador (texto y _datos) para verificarlos aparte en Python (verificar.py).
+const g = require('/home/user/mesa-de-estudios/plantillas/logica-practica/generador.js');
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const out = [], N = +(process.argv[2] || 200);
+for (const [idea, ts] of Object.entries(g.TIPOS_POR_IDEA)) for (const tipo of ts) for (let s = 0; s < N; s++) {
+  const p = g.generar(s, { idea, tipo });
+  out.push({ semilla: s, idea, tipo, enunciado: plano(p.enunciado), pregunta: plano(p.pregunta), datos: p.datos, alternativas: p.alternativas.map(a => ({ texto: a.texto, correcta: !!a.correcta, error: a.error && a.error.id, explicacion: a.error && a.error.explicacion })), solucion: p.solucion.map(plano), _datos: p._datos });
+}
+require('fs').writeFileSync(__dirname + '/volcado.json', JSON.stringify(out));
+console.log(out.length);

@@ -169,7 +169,7 @@
        "resultante": "Suma de vectores",
        "productos": "Productos"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/vectores.js"
     },
@@ -223,7 +223,7 @@
        "encuentro": "Encuentros y alcances",
        "velocidad-relativa": "Velocidad relativa"
       },
-      "terminos": 30
+      "terminos": 31
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-rectilineo.js"
     },
@@ -277,7 +277,7 @@
        "caida-reposo": "Caída libre desde el reposo",
        "caida-libre": "Lanzamiento vertical"
       },
-      "terminos": 41
+      "terminos": 42
      },
      "apertura": "/contenido/aperturas/fisica/mruv-y-caida-libre.js"
     },
@@ -327,7 +327,7 @@
        "altura-y-alcance": "Altura máxima y alcance",
        "ecuaciones-en-el-plano": "Ecuaciones del movimiento en el plano"
       },
-      "terminos": 40
+      "terminos": 41
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-parabolico-y-circular.js"
     },
@@ -385,7 +385,7 @@
        "mcuv": "MCUV: el giro que acelera",
        "dos-aceleraciones": "Aceleración tangencial y total"
       },
-      "terminos": 36
+      "terminos": 37
      },
      "apertura": "/contenido/aperturas/fisica/movimiento-circular.js"
     },
@@ -438,7 +438,7 @@
        "torque-y-brazo": "Torque: fuerza por brazo",
        "cuerpo-rigido": "Equilibrio del cuerpo rígido"
       },
-      "terminos": 47
+      "terminos": 48
      },
      "apertura": "/contenido/aperturas/fisica/estatica.js"
     },
@@ -491,7 +491,7 @@
        "ascensor-y-marcos": "Peso aparente en el ascensor",
        "centripeta-es-resultante": "Dinámica circular"
       },
-      "terminos": 57
+      "terminos": 59
      },
      "apertura": "/contenido/aperturas/fisica/dinamica.js"
     },
@@ -546,7 +546,7 @@
        "leyes-de-kepler": "Leyes de Kepler",
        "escape": "Rapidez de escape"
       },
-      "terminos": 67
+      "terminos": 69
      },
      "apertura": "/contenido/aperturas/fisica/gravitacion.js"
     },
@@ -597,7 +597,7 @@
        "energia-y-rozamiento": "Energía con rozamiento",
        "potencia-y-eficiencia": "Potencia y eficiencia"
       },
-      "terminos": 64
+      "terminos": 65
      },
      "apertura": "/contenido/aperturas/fisica/trabajo-y-energia.js"
     },
@@ -650,7 +650,7 @@
        "restitucion": "Coeficiente de restitución",
        "centro-masa": "Centro de masa"
       },
-      "terminos": 57
+      "terminos": 58
      },
      "apertura": "/contenido/aperturas/fisica/impulso-y-choques.js"
     },
@@ -703,7 +703,7 @@
        "pendulo": "Péndulo simple",
        "energia-mas": "Energía en el MAS"
       },
-      "terminos": 60
+      "terminos": 62
      }
     },
     {
@@ -751,7 +751,7 @@
        "ondas-estacionarias": "Solo caben medias ondas",
        "intensidad-decibeles": "Los decibeles no se suman"
       },
-      "terminos": 32
+      "terminos": 33
      }
     },
     {
@@ -801,7 +801,7 @@
        "empuje": "Principio de Arquímedes",
        "bernoulli": "Caudal y Bernoulli"
       },
-      "terminos": 48
+      "terminos": 49
      }
     },
     {
@@ -853,7 +853,7 @@
        "equilibrio-mezcla": "Calorimetría: el balance",
        "transferencia": "Conducción, convección y radiación"
       },
-      "terminos": 43
+      "terminos": 44
      }
     },
     {
@@ -900,7 +900,7 @@
        "ciclo": "Ciclos y eficiencia",
        "maquina-termica": "Carnot y la segunda ley"
       },
-      "terminos": 44
+      "terminos": 45
      }
     },
     {
@@ -958,7 +958,7 @@
        "serie-paralelo": "En serie, la misma carga",
        "energia-condensador": "Conectado o aislado cambia todo"
       },
-      "terminos": 30
+      "terminos": 31
      }
     },
     {
@@ -1012,7 +1012,7 @@
        "kirchhoff": "Lo que entra al nudo sale",
        "potencia-joule": "Qué foco brilla más"
       },
-      "terminos": 42
+      "terminos": 43
      }
     },
     {
@@ -1050,20 +1050,21 @@
      "teoria": {
       "archivo": "/contenido/teoria/fisica/magnetismo.js",
       "requiere": [
-       "/nucleo/kit/piezas/fis-lienzo.js",
+       "/nucleo/kit/piezas/fis-iman.js",
        "/plantillas/magnetismo/motor.js",
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js"
       ],
-      "ideas": 5,
+      "ideas": 6,
       "titulos": {
-       "oersted": "La corriente hace girar la brújula",
-       "espira-solenoide": "Vueltas por metro deciden B",
-       "fuerza-carga": "La fuerza va de costado",
-       "fuerza-cable": "Solo empuja lo perpendicular",
-       "cables-paralelos": "Mismo sentido, se atraen"
+       "iman-brujula": "El imán y su campo",
+       "oersted": "Campo de un cable recto",
+       "espira-solenoide": "Espira y solenoide",
+       "fuerza-carga": "Fuerza sobre una carga",
+       "orbita": "Carga que gira en el campo",
+       "fuerza-cable": "Fuerza sobre un cable"
       },
-      "terminos": 31
+      "terminos": 46
      }
     },
     {
@@ -1117,7 +1118,7 @@
        "generador": "Alterna: pico y eficaz",
        "transformador": "Las vueltas fijan el voltaje"
       },
-      "terminos": 37
+      "terminos": 36
      }
     },
     {
@@ -1167,7 +1168,7 @@
        "espectro": "El espectro es una regla",
        "cambio-de-medio": "Al entrar, f se queda"
       },
-      "terminos": 28
+      "terminos": 29
      }
     },
     {
@@ -1219,7 +1220,7 @@
        "lente-delgada": "Lentes: todos llegan juntos",
        "fabricante": "Curvatura, índice y dioptrías"
       },
-      "terminos": 25
+      "terminos": 26
      }
     },
     {
@@ -1272,7 +1273,7 @@
        "relatividad": "Cada reloj mide su tiempo",
        "incertidumbre": "Ubicar más es saber menos"
       },
-      "terminos": 39
+      "terminos": 40
      }
     }
    ]

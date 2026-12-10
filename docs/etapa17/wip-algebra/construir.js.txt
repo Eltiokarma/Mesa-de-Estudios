@@ -1,0 +1,19 @@
+// Junta las partes en unidad.js (scratch). node construir.js [n ideas] ; con --instalar copia al repo si carga.
+const fs = require('fs'), path = require('path');
+const REPO = '/home/user/mesa-de-estudios', DEST = path.join(REPO, 'contenido/teoria/algebra/logica-y-conjuntos.js');
+const NOMBRES = ['condicional', 'equivalenciasIdea', 'operacionesIdea', 'potenciaIdea', 'cuantificadoresIdea', 'certezasIdea'];
+const hay = NOMBRES.filter((_, k) => fs.existsSync(path.join(__dirname, 'partes', `p${k + 1}.js`)));
+const partes = [fs.readFileSync(path.join(__dirname, 'partes/p0.js'), 'utf8')];
+hay.forEach((_, k) => partes.push(fs.readFileSync(path.join(__dirname, 'partes', `p${k + 1}.js`), 'utf8')));
+partes.push(`\n  const IDEAS = [${hay.join(', ')}];\n`);
+partes.push(fs.readFileSync(path.join(__dirname, 'partes/p9.js'), 'utf8'));
+const src = partes.join('');
+fs.writeFileSync(path.join(__dirname, 'unidad.js'), src);
+// Copia de prueba dentro del repo no: se carga con el require cambiado a ruta absoluta.
+fs.writeFileSync(path.join(__dirname, 'unidad-abs.js'), src.replace("require('../../../nucleo/kit/kit.js')", `require('${REPO}/nucleo/kit/kit.js')`));
+console.log('unidad.js', src.length, 'bytes,', hay.length, 'ideas');
+if (process.argv.includes('--instalar')) {
+  const def = require('./unidad-abs.js');
+  if (def.ideas.length !== 6) throw new Error('faltan ideas');
+  fs.writeFileSync(DEST, src); console.log('instalada en', DEST);
+}

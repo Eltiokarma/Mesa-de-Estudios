@@ -1,0 +1,12 @@
+// Muestra casos de una idea: node muestra.js <idea> [n]
+const path = require('path'); const REPO = '/home/user/mesa-de-estudios';
+const def = require('./unidad-abs.js'); for (const r of def.requiere) require(path.join(REPO, r));
+const pl = t => t == null ? '' : Array.isArray(t) ? t.map(pl).join('') : typeof t !== 'object' ? String(t) : t.sup ? pl(t.sup[0]) + '^' + pl(t.sup[1]) : t.linea ? pl(t.linea) : t.t !== undefined ? String(t.t) : '';
+const I = def.ideas.find(i => i.id === process.argv[2]); const n = +(process.argv[3] || 4), desde = +(process.argv[4] || 0);
+for (let s = desde; s < desde + n; s++) {
+  const a = I.ahoraTu.generar(s);
+  console.log(`\n[${s}] ${pl(a.pregunta)}\n   Datos: ${(a.datos || []).map(pl).join(' | ')}`);
+  for (const o of a.opciones) console.log(`   ${o.correcta ? '*' : '-'} ${pl(o.texto)}${o.siFuera ? '  [' + o.error + '] ' + pl(o.siFuera) : ''}`);
+  console.log(`   Sol: ${pl(a.solucion.texto)} ${pl(a.solucion.ecuacion || '')}`);
+  if (process.argv[5]) { const r = I.resuelve.generar(s); console.log(`   R: ${pl(r.enunciado)}`); for (const p of r.pasos) console.log(`     (${p.tipo}) ${pl(p.texto)} ${pl(p.ecuacion || '')}`); console.log(`     => ${pl(r.respuesta)}`); }
+}

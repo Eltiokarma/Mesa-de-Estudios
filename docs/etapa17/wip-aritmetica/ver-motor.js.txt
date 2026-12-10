@@ -1,0 +1,8 @@
+const M = require('/home/user/mesa-de-estudios/plantillas/logica-practica/motor.js');
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const tipos = process.argv[2] ? process.argv[2].split(',') : Object.keys(M.CONSTRUIR), banco = process.argv[3] || 'ahoraTu', n = +(process.argv[4] || 1);
+for (const tipo of tipos) for (let s = 0; s < n; s++) { const o = M.construir(tipo, M.crear(`${tipo}|${s + 7}`), banco);
+  console.log(`\n=== ${tipo} · ${plano(banco === 'resuelve' && o.enunciadoR ? o.enunciadoR : [o.enunciado, ' ', o.pregunta])}\n  datos: ${o.datos.join(' | ')}\n  C: ${o.correcta}`);
+  for (const e of o.errores) console.log(`  E ${e.id} «${e.texto}» ${e.explicacion}`);
+  for (const p of o.pasos) console.log(`  · ${p.tipo}: ${plano(p.texto)}${p.ecuacion ? '  [' + plano(p.ecuacion) + ']' : ''}`);
+  console.log('  R:', plano(o.respuesta)); }

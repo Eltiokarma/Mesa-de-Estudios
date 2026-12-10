@@ -203,3 +203,26 @@ Esta unidad no menciona el flujo ni la corriente inducida; el parlante de la ide
    conservan id; quien terminó las cinco de antes conserva «Ya la estudié» y las dos nuevas le quedan por hacer.
 10. **La mesa 3D «La mano derecha en 3D»** del laboratorio se conserva tal cual (usa el motor y `nucleo/fisica3d.js`);
     las otras tres mesas de `fis-lienzo` se reemplazan por dos mesas con los objetos nuevos.
+
+## Estado al parar (WIP, 10 dic 2026)
+
+La sesión se cortó por créditos a mitad de la fase 3. **No está lista para integrar.**
+
+- **Fase alcanzada:** propuesta escrita (fase 1); las seis ideas escritas con todos sus momentos, 15 ejemplos cada una,
+  glosario, letras y dos mesas (fases 2 a 4 en borrador). `contenido/teoria/fisica/magnetismo.js` carga con `require` y
+  genera «Así se resuelve» y «Ahora tú» en 12 semillas sin fallar. **Nada más se comprobó:** no corrió el validador
+  (`contenido/teoria/teoria.test.js`), ni `npm run catalogo`, ni capturas, ni `ecuaciones-ancho`.
+- **Hecho:** `nucleo/kit/piezas/fis-iman.js` (pieza nueva, sin su `.test.js`); la unidad; esta propuesta. Copia de las seis
+  partes en `docs/etapa17/wip-fisica/` (se puede borrar: la unidad ya las tiene juntas).
+- **Falta:** (1) correr el validador y arreglar topes de palabras, `glosario-predice`, `letras-datos`, `leyenda-visible`
+  e `igualdad-falsa`; (2) `fis-iman.test.js` (encuadre y choques de rótulos) y mirar capturas: ningún dibujo se vio
+  todavía; (3) `magnetismo.test.js` con las cuentas de los 90 ejemplos rehechas aparte y la prueba de colores;
+  (4) plantilla `fis-magnetismo` (generador con `TIPOS_POR_IDEA`, casos, papel), `"rehacer": true` en `magnetismo`,
+  Datos en el papel de `carga-en-campo`, ficha del catálogo; (5) bloque `prediccionMG` / `estudiadaMG` en
+  `nucleo/avance.js` con su prueba; (6) `mg-01` y `mg-02` en `catalogo/pruebas/fisica.json` y `verificar.js`;
+  (7) revisar el ícono (`icono-respuesta`); (8) abrir las fuentes de «En el mundo» (la red no dejó: §7).
+- **Cómo retomar:** `node herramientas/mapa-unidad.js fisica.magnetismo`, luego
+  `npm run -s test:corto -- contenido/teoria/teoria.test.js` y seguir la lista de arriba en orden. La §9, decisión 10,
+  quedó así: se conserva la mesa 3D (con la fuerza recoloreada a carmín) y hay una sola mesa nueva, `dos-cables`.
+- **Ojo:** en «En el mundo» de la idea 3 quedó la frase «lleva más de cien amperios», sin fuente: quitarla o verificarla.
+  Ningún archivo compartido se tocó.

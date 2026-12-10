@@ -1,0 +1,15 @@
+// Carga la unidad de scratch y corre el validador con calidad 2 simulada. node check.js [filtro]
+const path = require('path');
+const REPO = '/home/user/mesa-de-estudios';
+const Teoria = require(REPO + '/nucleo/teoria.js');
+const def = require('./unidad-abs.js');
+for (const r of def.requiere) require(path.join(REPO, r));
+const cat = require(REPO + '/catalogo/cursos/algebra.json');
+const u = cat.unidades.find(x => x.id === def.unidad);
+const probs = Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas: u.temas, semillas: +(process.env.SEM || 60) });
+const filtro = process.argv[2];
+const ver = probs.filter(p => !filtro || p.includes(filtro));
+console.log(ver.join('\n'));
+console.log(`\n${ver.length} problemas (${probs.length} en total)`);
+const G = require(REPO + '/nucleo/glosario.js');
+console.log(G.porIdea(def).map((es, k) => `${def.ideas[k].id}: ${es.map(e => e.termino + (e.simple ? '*' : '')).join(', ')}`).join('\n'));

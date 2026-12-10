@@ -1,0 +1,6 @@
+#!/bin/bash
+# Junta las partes en una copia de trabajo (con rutas absolutas) y, con «instalar», en su sitio.
+D=/tmp/claude-0/s/270121874815/scratchpad/aritmetica
+cat $D/u/parte0.js $D/u/parte[1-6].js $D/u/parte9.js > $D/u/unidad.js 2>/dev/null
+sed "s#require('../../../#require('/home/user/mesa-de-estudios/#g" $D/u/unidad.js > $D/u/prueba.js
+if [ "$1" = "instalar" ]; then node -e "require('$D/u/prueba.js')" && cp $D/u/unidad.js /home/user/mesa-de-estudios/contenido/teoria/aritmetica/logica-proposicional.js && echo instalada; fi

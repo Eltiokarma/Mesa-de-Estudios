@@ -1,0 +1,385 @@
+
+  // ---------- Idea 5: cuantificadores y contraejemplo (los focos del aula) ----------
+  // Objeto: los cinco focos del aula y las dos frases que el conserje anota («todos…», «algún…»). Cambia: qué focos están
+  // encendidos. · Permanece: las dos frases. · Progresa: cuándo cada frase pasa de verdadera a falsa. · Se reserva: la
+  // frase que niega exactamente a un «todos» (la predicción, con alumnos y notas, no con focos). · Debe verse: un solo
+  // caso tumba un «todos»; un «algún» solo cae cuando no queda ninguno.
+  // Errores: LGC-CUAN (niega «todos» con «ninguno», o al revés) · TAL-NIEGA-CUANT (cambia el cuantificador y no niega lo
+  // que se dice) · TAL-NIEGA-MAL (niega lo que se dice y no cambia el cuantificador) · TAL-UNO-SOLO («alguno» como
+  // «exactamente uno») · TAL-CASI-TODOS (da por verdadero un «todos» con un solo contraejemplo) · TAL-EXISTE-SIN-CASO ·
+  // TAL-TODOS-PARA-NEGAR (cree que negar un «todos» pide revisarlos todos) · LGC-CONV, LGC-INAC y TAL-LEE-AL-REVES al elegir
+  // el contraejemplo de un condicional. Hipótesis, salvo LGC-CONV y LGC-INAC.
+  const FOCOS = ['f1', 'f2', 'f3', 'f4', 'f5'];
+  const encendidos = v => FOCOS.filter(k => v[k] === 'on').length;
+  const focos = (on, o = {}) => LOG(Object.assign({ escena: 'focos', columnas: 5, fichas: on.map((x, k) => Object.assign({ tipo: 'foco', t: String(k + 1), on: x }, o.toques ? { toque: FOCOS[k] } : {}, o.marcos && o.marcos[k] ? { marco: o.marcos[k] } : {})) },
+    o.nota ? { nota: o.nota, notas: o.notas || o.nota.length } : {}), o.estado || {});
+
+  // Condiciones sobre un número x (con su texto) y conjuntos chicos para probarlas.
+  function condicionX(r) {
+    const k = r.ent(0, 6);
+    if (k === 0) { const a = r.ent(1, 4), b = r.ent(4, 9); return { t: `x + ${a} < ${b}`, f: x => x + a < b }; }
+    if (k === 1) { const c = r.uno([0, 1, 3, 4, 8]); return { t: `x² > ${c}`, f: x => x * x > c }; }
+    if (k === 2) { const c = r.uno([2, 4, 6]); return { t: `2x > ${c}`, f: x => 2 * x > c }; }
+    if (k === 3) return r.uno([{ t: 'x² > x', f: x => x * x > x }, { t: 'x² ≥ x', f: x => x * x >= x }]);
+    if (k === 4) return r.uno([{ t: 'x es par', f: x => x % 2 === 0 }, { t: 'x es impar', f: x => Math.abs(x % 2) === 1 }]);
+    if (k === 5) { const c = r.ent(0, 5); return r.uno([{ t: `x > ${c}`, f: x => x > c }, { t: `x < ${c}`, f: x => x < c }]); }
+    const c = r.uno([1, 4, 9]); return { t: `x² = ${c}`, f: x => x * x === c };
+  }
+  const DOMINIOS = [[1, 2, 3, 4], [0, 1, 2, 3], [-1, 0, 1, 2], [2, 3, 5, 7], [1, 3, 5, 7], [-2, -1, 1, 2], [2, 4, 6, 8], [0, 2, 3, 5]];
+  const conj = D => `{${D.map(x => f(x)).join(', ')}}`;
+  // Busca una condición que cumpla lo pedido sobre D (cuántos elementos la cumplen).
+  function busca(r, D, vale, usadas) {
+    for (let i = 0; i < 200; i++) { const c = condicionX(r), n = D.filter(c.f).length; if (vale(n) && !usadas.includes(c.t)) { usadas.push(c.t); return Object.assign(c, { n, si: D.filter(c.f), no: D.filter(x => !c.f(x)) }); } }
+    return null;
+  }
+  // «¿Cuál es verdadera?» (un paso): cuatro proposiciones con ∀ y ∃ sobre un conjunto chico.
+  function casoValorCuant(r) {
+    const D = r.uno(DOMINIOS), usadas = [], N = D.length;
+    const conExiste = r() < 0.5;
+    const c = conExiste ? busca(r, D, n => n >= 1 && n <= 2, usadas) : busca(r, D, n => n === N, usadas);
+    const d1 = busca(r, D, n => n === N - 1, usadas), d2 = busca(r, D, n => n === 0, usadas), d3 = busca(r, D, n => n === N - 1 || n === N - 2, usadas);
+    if (!c || !d1 || !d2 || !d3) return null;
+    const cTxt = `${conExiste ? '∃' : '∀'}x ∈ A: ${c.t}`;
+    return {
+      pregunta: ['Sea ', A, ` = ${conj(D)}. ¿Cuál de estas proposiciones es verdadera?`],
+      datos: [DD.todo, DD.existe],
+      opciones: distintas([
+        { id: 'c', texto: cTxt, correcta: true },
+        { id: 'casi', texto: `∀x ∈ A: ${d1.t}`, error: 'TAL-CASI-TODOS', siFuera: `Bien: casi todos los elementos cumplen. Pero ${f(d1.no[0])} no cumple ${d1.t}, y con un solo contraejemplo el «para todo» es falso.` },
+        { id: 'sin', texto: `∃x ∈ A: ${d2.t}`, error: 'TAL-EXISTE-SIN-CASO', siFuera: `Bien buscar un caso. Pero ningún elemento de A cumple ${d2.t}: sin un caso que mostrar, el «existe» es falso.` },
+        { id: 'casi2', texto: `∀x ∈ A: ${d3.t}`, error: 'TAL-CASI-TODOS', siFuera: `Bien revisar los elementos. Pero ${f(d3.no[0])} no cumple ${d3.t}: el «para todo» pide que cumplan todos, sin dejar ninguno.` },
+      ]),
+      solucion: { texto: conExiste ? `Para un «existe» basta un caso: ${f(c.si[0])} cumple ${c.t}.` : `Los ${f(N)} elementos cumplen ${c.t}: el «para todo» es verdadero.` },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden la única proposición verdadera de las cuatro.' },
+        { tipo: 'regla', texto: 'Un «para todo» (∀) es verdadero si cumplen todos los elementos; con un contraejemplo, es falso. Un «existe» (∃) es verdadero si cumple al menos uno.' },
+        { tipo: 'aplica', texto: conExiste ? `En ${cTxt} basta un caso, y lo hay: ${f(c.si[0])} cumple ${c.t}.` : `En ${cTxt} se revisan los ${f(N)} elementos, y todos cumplen ${c.t}.` },
+        { tipo: 'sentido', texto: `Las otras fallan. Por ejemplo, en ∀x ∈ A: ${d1.t}, el elemento ${f(d1.no[0])} no cumple.` },
+      ],
+      respuesta: [MR(cTxt)],
+      _v: { tipo: 'valorCuant', D, opciones: [cTxt, `∀x ∈ A: ${d1.t}`, `∃x ∈ A: ${d2.t}`, `∀x ∈ A: ${d3.t}`], correcta: cTxt },
+    };
+  }
+  // «¿Cuál es la negación?» (dos pasos): cambia el cuantificador y se niega lo que se dice.
+  const CUANT = [
+    { todos: 'Todos los focos del pasillo encienden', alguno: 'Al menos un foco del pasillo enciende', ninguno: 'Ningún foco del pasillo enciende', algunoNo: 'Al menos un foco del pasillo no enciende', unoNo: 'Exactamente un foco del pasillo no enciende' },
+    { todos: 'Todos los alumnos del salón trajeron su cuaderno', alguno: 'Al menos un alumno del salón trajo su cuaderno', ninguno: 'Ningún alumno del salón trajo su cuaderno', algunoNo: 'Al menos un alumno del salón no trajo su cuaderno', unoNo: 'Exactamente un alumno del salón no trajo su cuaderno' },
+    { todos: 'Todas las combis de la ruta pasan por la plaza', alguno: 'Al menos una combi de la ruta pasa por la plaza', ninguno: 'Ninguna combi de la ruta pasa por la plaza', algunoNo: 'Al menos una combi de la ruta no pasa por la plaza', unoNo: 'Exactamente una combi de la ruta no pasa por la plaza' },
+    { todos: 'Todos los números de la lista son pares', alguno: 'Al menos un número de la lista es par', ninguno: 'Ningún número de la lista es par', algunoNo: 'Al menos un número de la lista no es par', unoNo: 'Exactamente un número de la lista no es par' },
+    { todos: 'Todas las tiendas de la cuadra abren el domingo', alguno: 'Al menos una tienda de la cuadra abre el domingo', ninguno: 'Ninguna tienda de la cuadra abre el domingo', algunoNo: 'Al menos una tienda de la cuadra no abre el domingo', unoNo: 'Exactamente una tienda de la cuadra no abre el domingo' },
+    { todos: 'Todos los jugadores del equipo anotaron', alguno: 'Al menos un jugador del equipo anotó', ninguno: 'Ningún jugador del equipo anotó', algunoNo: 'Al menos un jugador del equipo no anotó', unoNo: 'Exactamente un jugador del equipo no anotó' },
+  ];
+  const NEG_CUANT = { todos: 'algunoNo', alguno: 'ninguno', ninguno: 'alguno', algunoNo: 'todos' };
+  // Por qué cada forma no es la negación de la original: [código, explicación].
+  const MAL_CUANT = {
+    todos: {
+      ninguno: ['LGC-CUAN', 'Bien: si ninguno cumple, la frase es falsa. Pero también es falsa si falla uno solo y los demás cumplen: la negación tiene que cubrir ese caso.'],
+      alguno: ['TAL-NIEGA-CUANT', 'Bien cambiar «todos» por «al menos uno». Pero falta negar lo que se dice de ellos: si todos cumplen, la frase y esta opción son verdaderas a la vez.'],
+      unoNo: ['TAL-UNO-SOLO', 'Bien: con uno que falle, la frase ya es falsa. Pero también lo es si fallan dos o más, y «exactamente uno» deja fuera esos casos.'],
+    },
+    alguno: {
+      algunoNo: ['TAL-NIEGA-MAL', 'Bien negar lo que se dice. Pero el cuantificador también cambia: si unos cumplen y otros no, la frase y esta opción son verdaderas a la vez.'],
+      todos: ['TAL-NIEGA-CUANT', 'Bien cambiar el cuantificador. Pero falta negar lo que se dice: si todos cumplen, la frase y esta opción son verdaderas a la vez.'],
+      unoNo: ['TAL-UNO-SOLO', 'Bien negar lo que se dice. Pero «al menos uno» solo es falsa cuando no cumple ninguno, no cuando falla exactamente uno.'],
+    },
+    ninguno: {
+      todos: ['LGC-CUAN', 'Bien pensar en lo opuesto. Pero la frase ya es falsa con uno solo que cumpla: no hace falta que cumplan todos.'],
+      algunoNo: ['TAL-NIEGA-MAL', 'Bien cambiar el cuantificador. Pero si ninguno cumple, la frase y esta opción son verdaderas a la vez.'],
+      unoNo: ['TAL-UNO-SOLO', 'Bien pensar en un caso suelto. Pero la frase es falsa justo cuando al menos uno cumple; que uno no cumpla no dice eso.'],
+    },
+    algunoNo: {
+      ninguno: ['LGC-CUAN', 'Bien cambiar el cuantificador. Pero si ninguno cumple, la frase y esta opción son verdaderas a la vez.'],
+      alguno: ['TAL-NIEGA-CUANT', 'Bien quitar el «no». Pero si unos cumplen y otros no, la frase y esta opción son verdaderas a la vez.'],
+      unoNo: ['TAL-UNO-SOLO', 'Bien fijarte en los que no cumplen. Pero si exactamente uno no cumple, la frase y esta opción son verdaderas a la vez.'],
+    },
+  };
+  function casoNiegaCuant(r) {
+    const C = r.uno(CUANT), forma = r.uno(['todos', 'alguno', 'ninguno', 'algunoNo']), neg = NEG_CUANT[forma];
+    const esTodo = forma === 'todos' || forma === 'ninguno';
+    return {
+      pregunta: [`¿Cuál es la negación de «${C[forma]}»?`],
+      datos: [DD.negTodo, DD.negExiste],
+      opciones: distintas([
+        { id: 'c', texto: C[neg], correcta: true },
+        ...Object.keys(MAL_CUANT[forma]).map(k => ({ id: k, texto: C[k], error: MAL_CUANT[forma][k][0], siFuera: MAL_CUANT[forma][k][1] })),
+      ]),
+      solucion: { texto: `${esTodo ? 'La frase habla de todos: se niega con «al menos uno»' : 'La frase habla de «al menos uno»: se niega con todos'}, y lo que se dice de ellos pasa a lo contrario.` },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden la frase que es verdadera justo cuando la original es falsa.' },
+        { tipo: 'datos', texto: forma === 'ninguno' ? 'La frase dice que ninguno cumple: es lo mismo que «todos no cumplen».' : forma === 'algunoNo' ? 'La frase dice que al menos uno no cumple.' : forma === 'todos' ? 'La frase dice que todos cumplen.' : 'La frase dice que al menos uno cumple.' },
+        { tipo: 'regla', texto: 'Al negar, el cuantificador cambia: «todos» pasa a «al menos uno», y «al menos uno», a «todos». Y lo que se dice de ellos se niega.' },
+        { tipo: 'aplica', texto: `Queda: «${C[neg]}».` },
+        { tipo: 'sentido', texto: esTodo ? 'Un «todos» es falso apenas hay un caso que lo rompe: por eso su negación empieza con «al menos uno».' : 'Un «al menos uno» solo es falso cuando no queda ningún caso: por eso su negación habla de todos.' },
+      ],
+      respuesta: [MR(`«${C[neg]}»`)],
+      _v: { tipo: 'niegaCuant', forma, original: C[forma], correcta: C[neg] },
+    };
+  }
+  // «¿Qué elemento es un contraejemplo?» (dos pasos): cumple la primera parte y no la segunda.
+  const HIP = [{ t: 'es múltiplo de 3', f: n => n % 3 === 0 }, { t: 'es par', f: n => n % 2 === 0 }, { t: 'es mayor que 10', f: n => n > 10 }, { t: 'termina en 5', f: n => n % 10 === 5 }, { t: 'es múltiplo de 4', f: n => n % 4 === 0 }];
+  const CON = [{ t: 'es impar', f: n => n % 2 === 1 }, { t: 'es múltiplo de 4', f: n => n % 4 === 0 }, { t: 'es menor que 20', f: n => n < 20 }, { t: 'es múltiplo de 6', f: n => n % 6 === 0 }, { t: 'es par', f: n => n % 2 === 0 }, { t: 'es mayor que 6', f: n => n > 6 }, { t: 'es múltiplo de 5', f: n => n % 5 === 0 }];
+  function casoContraejemplo(r) {
+    const H = r.uno(HIP), Cq = r.uno(CON);
+    if (H.t === Cq.t) return null;
+    const nums = r.mezclar(Array.from({ length: 29 }, (_, k) => k + 2));
+    const de = (h, c) => nums.find(n => H.f(n) === h && Cq.f(n) === c);
+    const ce = de(true, false), vv = de(true, true), ff = de(false, false), fv = de(false, true);
+    if ([ce, vv, ff, fv].some(x => x === undefined)) return null;
+    const D = [ce, vv, ff, fv].sort((x, y) => x - y);
+    return {
+      pregunta: ['Sea ', A, ` = ${conj(D)}. Afirmación: «Para todo n de `, A, `: si n ${H.t}, entonces n ${Cq.t}». ¿Qué elemento de `, A, ' es un contraejemplo?'],
+      datos: [DD.contraej, DD.todo],
+      opciones: distintas([
+        { id: 'c', texto: f(ce), correcta: true },
+        { id: 'vv', texto: f(vv), error: 'TAL-LEE-AL-REVES', siFuera: `Bien: ${f(vv)} ${H.t}, así que la afirmación le toca. Pero también ${Cq.t}: la cumple, no la rompe.` },
+        { id: 'ff', texto: f(ff), error: 'LGC-INAC', siFuera: `Bien: ${f(ff)} no ${Cq.t}. Pero tampoco ${H.t}: la afirmación no dice nada de él.` },
+        { id: 'fv', texto: f(fv), error: 'LGC-CONV', siFuera: `Bien: ${f(fv)} ${Cq.t}. Pero no ${H.t}: la afirmación va en un solo sentido y a ese número no le pide nada.` },
+      ]),
+      solucion: { texto: `Un contraejemplo cumple la primera parte y no la segunda: ${f(ce)} ${H.t} y no ${Cq.t}.` },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden el elemento de A que muestra que la afirmación es falsa.' },
+        { tipo: 'regla', texto: 'La afirmación es un condicional para cada n. Un condicional solo falla con la primera parte verdadera y la segunda falsa: eso es un contraejemplo.' },
+        { tipo: 'aplica', texto: `Primero, los que cumplen «${H.t}»: ${f(Math.min(ce, vv))} y ${f(Math.max(ce, vv))}. A los otros dos la afirmación no les pide nada.` },
+        { tipo: 'aplica', texto: `De esos dos, ${f(vv)} ${Cq.t} y ${f(ce)} no. El contraejemplo es ${f(ce)}.` },
+        { tipo: 'sentido', texto: 'Con ese solo caso, el «para todo» ya es falso, aunque los demás elementos cumplan.' },
+      ],
+      respuesta: [MR(f(ce)), ' es el contraejemplo'],
+      _v: { tipo: 'contraejemplo', D, H: H.t, C: Cq.t, correcta: ce },
+    };
+  }
+  // «I, II y III» (de examen): tres proposiciones con cuantificadores sobre el mismo conjunto.
+  function casoCadena(r) {
+    const D = r.uno(DOMINIOS), usadas = [], N = D.length;
+    const c1 = busca(r, D, n => n === N - 1, usadas), c2 = busca(r, D, n => n >= 2 && n < N, usadas);
+    const todoV = r() < 0.5, c3 = todoV ? busca(r, D, n => n === N, usadas) : busca(r, D, n => n === 0, usadas);
+    if (!c1 || !c2 || !c3) return null;
+    const S = r.mezclar([
+      { t: `∀x: ${c1.t}`, v: false, k: 1, porque: `${f(c1.no[0])} no cumple ${c1.t}: hay un contraejemplo` },
+      { t: `∃x: ${c2.t}`, v: true, k: 2, porque: `${f(c2.si[0])} cumple ${c2.t}: basta ese caso` },
+      { t: todoV ? `∀x: ${c3.t}` : `∃x: ${c3.t}`, v: todoV, k: 3, porque: todoV ? `los ${f(N)} elementos cumplen ${c3.t}` : `ningún elemento cumple ${c3.t}` },
+    ]);
+    const ROM = ['I', 'II', 'III'], rom = k => ROM[S.findIndex(s => s.k === k)];
+    const cad = vueltas => S.map(s => VF(vueltas.includes(s.k) ? !s.v : s.v)).join('');
+    return {
+      pregunta: ['En ', A, ` = ${conj(D)}: I. ${S[0].t}. II. ${S[1].t}. III. ${S[2].t}. ¿Qué valores de verdad tienen I, II y III, en ese orden?`],
+      datos: [DD.todo, DD.existe, 'En las tres, x es un elemento de A'],
+      opciones: distintas([
+        { id: 'c', texto: cad([]), correcta: true },
+        { id: 'casi', texto: cad([1]), error: 'TAL-CASI-TODOS', siFuera: `Bien: casi todos los elementos cumplen ${c1.t}. Pero ${f(c1.no[0])} no cumple, y con un contraejemplo basta: ${rom(1)} es F.` },
+        { id: 'uno', texto: cad([2]), error: 'TAL-UNO-SOLO', siFuera: `Bien hallar más de un caso para ${rom(2)}. Pero «existe» pide al menos uno, no exactamente uno: con ${f(c2.n)} casos sigue siendo V.` },
+        { id: 'dos', texto: cad([1, 2]), error: 'TAL-CASI-TODOS', siFuera: `Bien revisar elemento por elemento. Pero ${rom(1)} tiene un contraejemplo, ${f(c1.no[0])}, y ${rom(2)} tiene al menos un caso, ${f(c2.si[0])}.` },
+      ]),
+      solucion: { texto: `${mayus(S[0].porque)}. ${mayus(S[1].porque)}. ${mayus(S[2].porque)}.`, ecuacion: S.map((s, k) => `${ROM[k]}: ${VF(s.v)}`).reduce((x, y) => (x.length ? [...x, SEP, y] : [y]), []) },
+      pasos: [
+        { tipo: 'pide', texto: 'Piden decir si cada proposición es verdadera o falsa, probando con los elementos de A.' },
+        { tipo: 'regla', texto: 'Un «para todo» (∀) cae con un solo contraejemplo. Un «existe» (∃) vale con un solo caso, y también si hay más.' },
+        { tipo: 'aplica', texto: `I. ${S[0].t}. Es ${VF(S[0].v)}: ${S[0].porque}.` },
+        { tipo: 'aplica', texto: `II. ${S[1].t}. Es ${VF(S[1].v)}: ${S[1].porque}.` },
+        { tipo: 'aplica', texto: `III. ${S[2].t}. Es ${VF(S[2].v)}: ${S[2].porque}.` },
+      ],
+      respuesta: [MR(cad([]))],
+      _v: { tipo: 'cadena', D, afirmaciones: S.map(s => s.t), correcta: cad([]) },
+    };
+  }
+  const TIPOS5 = [casoValorCuant, casoNiegaCuant, casoContraejemplo, casoCadena];
+
+  // Ejemplos de la idea 5. Cada «para todo» y cada «existe» se probó aparte, elemento por elemento
+  // (cuentas-ejemplos.js). Correctas de nivel 3 en B, E, C, A, D.
+  const EJEMPLOS_5 = [
+    { nivel: 1, titulo: 'Un «para todo» verdadero',
+      enunciado: ['Si ', A, ' = {2, 4, 6}, ¿es verdadera la proposición ∀x ∈ ', A, ': x es par?'], datos: [DD.todo],
+      solucion: [{ texto: 'Se revisan los tres elementos: 2, 4 y 6 son pares. Ninguno falla.' }],
+      respuesta: [MR('Sí, es verdadera')] },
+    { nivel: 1, titulo: 'Un «existe» verdadero',
+      enunciado: ['Si ', A, ' = {1, 3, 8}, ¿es verdadera la proposición ∃x ∈ ', A, ': x > 5?'], datos: [DD.existe],
+      solucion: [{ texto: 'Basta un caso, y lo hay: el 8 es mayor que 5.' }],
+      respuesta: [MR('Sí, es verdadera')] },
+    { nivel: 1, titulo: 'Un contraejemplo famoso',
+      enunciado: ['Alguien dice: «Todos los números primos son impares». ¿Qué número muestra que la frase es falsa?'], datos: ['Número primo: tiene exactamente dos divisores, 1 y él mismo'],
+      solucion: [{ texto: 'El 2 es primo, porque sus únicos divisores son 1 y 2, y es par. Con ese solo caso, la frase cae.' }],
+      respuesta: [MR('El 2')] },
+    { nivel: 1, titulo: 'Leer los símbolos',
+      enunciado: ['Escribe en palabras la proposición ∃x ∈ ', A, ': x < 0.'], datos: ['∃ se lee «existe al menos un»; ∈ se lee «que pertenece a»'],
+      solucion: [{ texto: 'Se lee de izquierda a derecha: el cuantificador, el elemento, su conjunto y lo que se dice de él.' }],
+      respuesta: [MR('«Existe al menos un elemento de A menor que 0»')] },
+    { nivel: 1, titulo: 'Un «existe» falso',
+      enunciado: ['Si ', A, ' = {1, 3, 5}, ¿es verdadera la proposición ∃x ∈ ', A, ': x es par?'], datos: [DD.existe],
+      solucion: [{ texto: 'Se busca un caso y no hay: 1, 3 y 5 son impares. Sin un caso que mostrar, el «existe» es falso.' }],
+      respuesta: [MR('No, es falsa')] },
+    { nivel: 2, titulo: 'Negar un «todos»',
+      enunciado: ['¿Cuál es la negación de «Todos los alumnos llegaron temprano»?'], datos: [DD.negTodo],
+      solucion: [{ texto: 'La frase es falsa apenas un alumno no llega temprano.' },
+        { texto: 'Cambia el cuantificador, de «todos» a «al menos uno», y se niega lo que se dice.' }],
+      respuesta: [MR('«Al menos un alumno no llegó temprano»')] },
+    { nivel: 2, titulo: 'Negar un «algún»',
+      enunciado: ['¿Cuál es la negación de «Algún día de esta semana llovió»?'], datos: [DD.negExiste],
+      solucion: [{ texto: 'La frase solo es falsa si no llovió ningún día.' },
+        { texto: 'Cambia el cuantificador, de «algún» a «todos», y se niega: todos los días no llovió.' }],
+      respuesta: [MR('«Ningún día de esta semana llovió»')] },
+    { nivel: 2, titulo: 'Negar con símbolos',
+      enunciado: ['Escribe la negación de ∀x ∈ ', A, ': x > 3.'], datos: ['~[∀x ∈ A: p(x)] ≡ ∃x ∈ A: ~p(x)', 'Negar x > 3 da x ≤ 3'],
+      solucion: [{ texto: 'El ∀ pasa a ∃ y la condición se niega.', ecuacion: ['~[∀x ∈ ', A, ': x > 3] ≡ ∃x ∈ ', A, ': x ≤ 3'] }],
+      respuesta: [MR('∃x ∈ A: x ≤ 3')] },
+    { nivel: 2, titulo: 'Buscar el contraejemplo',
+      enunciado: ['Sea ', A, ' = {4, 9, 12, 15}. Afirmación: «Para todo n de ', A, ': si n es múltiplo de 3, entonces n es impar». ¿Cuál es el contraejemplo?'], datos: [DD.contraej],
+      solucion: [{ texto: 'Son múltiplos de 3: 9, 12 y 15. Al 4 la afirmación no le pide nada.' },
+        { texto: 'De los tres, 9 y 15 son impares. El 12 es múltiplo de 3 y no es impar.' }],
+      respuesta: [MR('12')] },
+    { nivel: 2, titulo: '«Ninguno» con un «para todo»',
+      enunciado: ['Si ', A, ' = {1, 3, 5}, escribe con ∀ la frase «Ningún elemento de ', A, ' es par» y di si es verdadera.'], datos: [DD.todo],
+      solucion: [{ texto: '«Ninguno es par» dice de todos lo contrario: todos son «no par».', ecuacion: ['∀x ∈ ', A, ': x no es par'] },
+        { texto: '1, 3 y 5 son impares: los tres cumplen.' }],
+      respuesta: [MR('∀x ∈ A: x no es par; es verdadera')] },
+    { nivel: 3, titulo: 'Tres proposiciones',
+      enunciado: ['En ', A, ' = {1, 2, 3, 4}: I. ∀x: x² > x. II. ∃x: x + 2 < 5. III. ∀x: 2x ≥ 2. ¿Qué valores de verdad tienen I, II y III, en ese orden?'],
+      alternativas: ['VVV', 'FVV', 'FFV', 'VFV', 'FVF'],
+      datos: [DD.todo, DD.existe, 'En las tres, x es un elemento de A'],
+      solucion: [
+        { texto: 'I es F: con x = 1, el cuadrado no supera al número.', ecuacion: ['1² = 1'] },
+        { texto: 'II es V: basta x = 1.', ecuacion: ['1 + 2 = 3'] },
+        { texto: 'III es V: el menor doble es 2 · 1 = 2. VVV y VFV pasan por alto el contraejemplo de I; FFV y VFV piden un solo caso en II; FVF niega III.' },
+      ],
+      respuesta: [MR('FVV')] },
+    { nivel: 3, titulo: 'Negar un «algún» con «no»',
+      enunciado: ['«No es cierto que algún alumno del salón faltó» equivale a…'],
+      alternativas: ['Algún alumno del salón no faltó', 'Todos los alumnos del salón faltaron', 'Solo un alumno del salón faltó', 'No todos los alumnos del salón faltaron', 'Ningún alumno del salón faltó'],
+      datos: [DD.negExiste],
+      solucion: [
+        { texto: 'Negar «al menos uno faltó» es decir que no faltó ninguno.' },
+        { texto: '«Algún alumno no faltó» no cambia el cuantificador. «Todos faltaron» lo cambia y no niega.' },
+        { texto: '«Solo uno faltó» y «no todos faltaron» dejan abierta la posibilidad de que alguien haya faltado.' },
+      ],
+      respuesta: [MR('Ningún alumno del salón faltó')] },
+    { nivel: 3, titulo: 'Negar «todos los que…»',
+      enunciado: ['¿Cuál es la negación de «Todos los que estudian aprueban»?'],
+      alternativas: ['Ninguno de los que estudian aprueba', 'Todos los que no estudian desaprueban', 'Alguno estudia y no aprueba', 'Alguno aprueba sin estudiar', 'Todos los que aprueban estudian'],
+      datos: [DD.negTodo, DD.negCond],
+      solucion: [
+        { texto: 'La frase dice, de cada persona: si estudia, aprueba. Su negación pide un contraejemplo: alguien que estudia y no aprueba.' },
+        { texto: '«Ninguno aprueba» cambia «todos» por «ninguno». «Alguno aprueba sin estudiar» niega la recíproca.' },
+        { texto: 'Las otras dos son otros condicionales con «todos»: no niegan nada.' },
+      ],
+      respuesta: [MR('Alguno estudia y no aprueba')] },
+    { nivel: 3, titulo: 'El elemento que estorba',
+      enunciado: ['¿Qué número hay que quitar de ', A, ' = {2, 3, 5, 9, 11} para que sea verdadera ∀x ∈ ', A, ': x es primo?'],
+      alternativas: ['9', '2', '11', '3', 'Ninguno: ya es verdadera'],
+      datos: [DD.todo, 'Número primo: tiene exactamente dos divisores, 1 y él mismo'],
+      solucion: [
+        { texto: 'Se busca el contraejemplo: el 9 no es primo, porque también se divide entre 3.' },
+        { texto: '2, 3, 5 y 11 son primos: sin el 9, todos cumplen.' },
+        { texto: 'Quitar el 2, el 3 o el 11 deja al 9 adentro. «Ya es verdadera» no revisó el 9.' },
+      ],
+      respuesta: [MR('9')] },
+    { nivel: 3, titulo: 'Contar los contraejemplos',
+      enunciado: ['En ', A, ' = {−2, −1, 0, 1, 2}, ¿cuántos contraejemplos tiene la proposición ∀x ∈ ', A, ': x² > x?'],
+      alternativas: ['0', '1', '3', '2', '5'],
+      datos: [DD.todo, DD.contraej],
+      solucion: [
+        { texto: 'Se prueba cada elemento. Los negativos y el 2 cumplen: su cuadrado es 4, 1 y 4.' },
+        { texto: 'Fallan el 0 y el 1, porque su cuadrado es igual al número:', ecuacion: ['0² = 0', SEP, '1² = 1'] },
+        { texto: '0 no prueba los casos chicos. 1 olvida el 0 o el 1. 3 y 5 toman por contraejemplos a los negativos.' },
+      ],
+      respuesta: [MR('2')] },
+  ];
+
+  // «En el mundo» de la idea 5. Fermat creyó (carta a Frénicle, 1640) que todos los números 2^(2ⁿ) + 1 son primos; Euler
+  // mostró en 1732 que el sexto, 2³² + 1 = 4 294 967 297, es divisible entre 641 (L. Euler, «Observationes de theoremate
+  // quodam Fermatiano aliisque ad numeros primos spectantibus», Commentarii Academiae Scientiarum Petropolitanae 6
+  // (1732/33), 1738, pp. 103–107; Euler Archive, E26). Comprobado con el buscador (10 dic 2026: notas de K. Conrad y
+  // The Prime Pages citan el artículo). Las cuentas las hace el código: 641 · 6 700 417 = 4 294 967 297.
+  const F5 = 2 ** 32 + 1;
+  const MUNDO_5 = {
+    hecho: 'Un solo número tumbó una idea de Fermat',
+    parrafos: [
+      ['En 1640, el matemático francés Pierre de Fermat se fijó en los números que salen de elevar 2 a una potencia de 2 y sumar 1:',
+        { linea: [pot(2, 2), ' + 1 = 5'] }, { linea: [pot(2, 4), ' + 1 = 17'] }, { linea: [pot(2, 8), ' + 1 = 257'] },
+        'Los cinco primeros números de esa lista son primos, y Fermat creyó que todos los de la lista lo serían: una afirmación con «para todo».'],
+      ['Casi cien años después, en 1732, Leonhard Euler revisó el sexto número de la lista, que pasa de cuatro mil millones, y halló que se puede dividir entre 641:',
+        { linea: [pot(2, 32), ` + 1 = ${f(F5)} = 641 · ${f(F5 / 641)}`] },
+        'Ese único contraejemplo bastó para que la afirmación de Fermat quedara falsa.'],
+    ],
+    pregunta: {
+      texto: 'Alguien afirma: «Todos los números impares mayores que 1 son primos». ¿Qué hace falta para mostrar que la afirmación es falsa?',
+      opciones: [
+        { id: 'c', texto: 'Un solo impar mayor que 1 que no sea primo, como el 9', correcta: true },
+        { id: 'todos', texto: 'Revisar todos los impares, uno por uno', error: 'TAL-TODOS-PARA-NEGAR', siFuera: 'Bien querer revisar con cuidado. Pero revisar todos hace falta para probar un «para todo», no para negarlo: un caso que falla ya alcanza.' },
+        { id: 'ninguno', texto: 'Mostrar que ningún impar es primo', error: 'LGC-CUAN', siFuera: 'Bien buscar impares que no sean primos. Pero negar «todos son primos» no es «ninguno lo es»: el 3 y el 5 son primos, y la afirmación igual es falsa.' },
+      ],
+      porque: 'Un «para todo» se niega con un contraejemplo. El 9 es impar, es mayor que 1 y se divide entre 3: con él basta.',
+    },
+    fuente: 'L. Euler (1738), «Observationes de theoremate quodam Fermatiano…», Commentarii Acad. Sci. Petropolitanae 6, 103–107 (E26).',
+    voz: 'Esto pasa de verdad: un contraejemplo basta.',
+  };
+
+  const cuantificadoresIdea = {
+    id: 'cuantificadores',
+    titulo: 'Cuantificadores y contraejemplo',
+    pregunta: '¿Cuántos casos hacen falta para que un «todos» sea falso?',
+    temas: ['Cuantificadores'],
+    pieza: 'alg-logica',
+    aprendizaje: 'Un «para todo» cae con un solo contraejemplo; negar «todos cumplen» es «al menos uno no cumple», y negar «alguno cumple» es «ninguno cumple».',
+    actividad: 'Prender y apagar los focos del aula y ver qué frases del conserje siguen siendo verdaderas.',
+    // Lee: los focos, «todos» y «algún», los símbolos y qué mirar; no escribe la negación de ninguna frase (la Predice).
+    lee: {
+      tarjetas: [
+        { titulo: 'Los focos del aula', texto: 'El aula tiene cinco focos. Antes de irse, el conserje los revisa y anota dos frases en su cuaderno: «Todos los focos están encendidos» y «Algún foco está encendido». Cada frase es verdadera o es falsa.',
+          pieza: 'alg-logica', dibujo: focos([true, true, false, true, false]) },
+        { titulo: 'Todos y algún', texto: '«Todos» habla de cada foco, sin dejar ninguno. «Algún» pide al menos uno: pueden ser uno, varios o los cinco. Estas palabras se llaman cuantificadores, porque dicen a cuántos alcanza la frase.' },
+        { titulo: 'Con símbolos', texto: ['El signo ∀ se lee «para todo» y el signo ∃, «existe al menos un». Si ', A, ' es el conjunto de los focos del aula, x es un foco cualquiera y ', P, '(x) dice «x está encendido», las dos frases del conserje se escriben así.'],
+          ecuacion: ['∀x ∈ ', A, ': ', P, '(x)', SEP, '∃x ∈ ', A, ': ', P, '(x)'] },
+        { titulo: 'Qué mirar al jugar', texto: 'Prende y apaga los focos tocándolos. Debajo verás si cada frase del conserje es verdadera o falsa. Fíjate en cuántos focos hay que cambiar para que una frase pase de verdadera a falsa.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_5,
+    juega: {
+      consigna: 'Los cinco focos del aula empiezan encendidos. Prende y apaga, y mira qué pasa con las dos frases del conserje.',
+      mision: {
+        texto: 'Deja falsa la frase «todos» y verdadera la frase «algún».',
+        logrado: v => encendidos(v) < 5 && encendidos(v) > 0,
+        bien: 'Listo: «todos» cae con un foco apagado; «algún» sigue con uno encendido.',
+      },
+      voz: 'Toca un foco para prenderlo o apagarlo.',
+      leyenda: [{ s: 'V', t: 'la frase es verdadera' }, { s: 'F', t: 'la frase es falsa' }],
+      controles: FOCOS.map((id, k) => ({ id, etiqueta: `foco ${k + 1}`, opciones: [{ valor: 'on', texto: 'encendido' }, { valor: 'off', texto: 'apagado' }] })),
+      dibujo: v => { const n = encendidos(v); return focos(FOCOS.map(k => v[k] === 'on'), { toques: true, nota: [{ t: `«Todos los focos están encendidos»: ${VF(n === 5)}` }, { t: `«Algún foco está encendido»: ${VF(n > 0)}` }] }); },
+      lectura: v => { const n = encendidos(v); return [`Encendidos: ${f(n)} de 5. «Todos» es ${VF(n === 5)}; «algún» es ${VF(n > 0)}`]; },
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'El profesor dice: «Todos los alumnos del salón aprobaron». ¿Qué frase dice exactamente que eso es falso, ni más ni menos?',
+      datos: ['Negar una frase: decir justo los casos en que la frase es falsa'],
+      voz: '¿Con cuántos desaprobados ya es falsa?',
+      opciones: [
+        { id: 'c', texto: 'Al menos un alumno del salón no aprobó', correcta: true },
+        { id: 'ninguno', texto: 'Ningún alumno del salón aprobó', error: 'LGC-CUAN', siFuera: 'Bien: si ninguno aprobó, la frase del profesor es falsa. Pero también es falsa si desaprobó uno solo, y esta frase no cubre ese caso.' },
+        { id: 'uno', texto: 'Exactamente un alumno del salón no aprobó', error: 'TAL-UNO-SOLO', siFuera: 'Bien: con un desaprobado, la frase del profesor ya es falsa. Pero también lo es con dos o con diez, y «exactamente uno» deja fuera esos casos.' },
+        { id: 'alguno', texto: 'Al menos un alumno del salón aprobó', error: 'TAL-NIEGA-CUANT', siFuera: 'Bien cambiar «todos» por «al menos uno». Pero falta negar «aprobó»: si aprobaron todos, la frase del profesor y esta son verdaderas a la vez.' },
+      ],
+      dibujo: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos', 'del salón aprobaron».'], rotulo: 'El profesor dice:' }], nota: [{ t: 'Su negación: ¿cuál es?' }], notas: 2, alt: 'Un cartel con la frase del profesor: «Todos los alumnos del salón aprobaron». Debajo: su negación, ¿cuál es? Dibujo de prueba.' }),
+      revelar: LOG({ escena: 'focos', carteles: [{ t: ['«Todos los alumnos', 'del salón aprobaron».'], rotulo: 'El profesor dice:' }], nota: [{ t: 'Su negación:' }, { t: '«Al menos un alumno no aprobó».', color: 'f', fuerte: true }], notas: 2, alt: 'Un cartel con la frase del profesor: «Todos los alumnos del salón aprobaron». Debajo, su negación: «Al menos un alumno no aprobó». Dibujo de prueba.' }),
+      coincide: 'Coincide: la frase del profesor es falsa apenas hay un alumno que no aprobó, sean uno o varios.',
+      noCoincide: 'Revisemos: como con los focos, un «todos» cae con un solo caso. Es falsa si hay al menos un alumno que no aprobó.',
+    },
+    mira: {
+      pieza: 'alg-logica',
+      datos: focos([true, true, true, false, true], { marcos: { 3: { color: 'f', desde: 1 } }, nota: [{ t: '«Todos están encendidos»: F', desde: 1 }, { t: 'Negación: «al menos uno está apagado»', desde: 2, color: 'f', fuerte: true }, { t: '«Algún foco está encendido»: V', desde: 3 }], notas: 3 }).datos,
+      voz: 'Un solo foco apagado cambia la frase.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'Cuatro focos están encendidos y uno, el cuarto, está apagado.' },
+        { estado: { corte: 1 }, texto: 'Ese solo foco hace falsa la frase «todos los focos están encendidos». Un caso que rompe un «todos» se llama contraejemplo, y con uno basta.' },
+        { estado: { corte: 2 }, texto: 'Entonces, negar «todos están encendidos» es decir «al menos uno está apagado». No hace falta que los cinco estén apagados.', ecuacion: ['~[∀x ∈ ', A, ': ', P, '(x)] ≡ ∃x ∈ ', A, ': ~', P, '(x)'] },
+        { estado: { corte: 3 }, texto: 'Al revés: «algún foco está encendido» solo es falsa si ninguno lo está. Negar «alguno cumple» es «ninguno cumple», o sea, «todos no cumplen».', ecuacion: ['~[∃x ∈ ', A, ': ', P, '(x)] ≡ ∀x ∈ ', A, ': ~', P, '(x)'] },
+        { estado: { corte: 3, final: true }, texto: 'Para probar un «para todo» hay que revisar todos los casos; para negarlo basta un contraejemplo. Para probar un «existe» basta mostrar un caso.' },
+      ],
+    },
+    regla: {
+      texto: ['∀x ∈ ', A, ': ', P, '(x) dice que todos los elementos de A cumplen la condición p; es falsa si hay un contraejemplo, un elemento que no la cumple. ∃x ∈ ', A, ': ', P, '(x) dice que al menos uno la cumple; es falsa solo si ninguno la cumple. Al negar, el cuantificador cambia y la condición se niega.'],
+      ecuacion: ['~[∀x ∈ ', A, ': ', P, '(x)] ≡ ∃x ∈ ', A, ': ~', P, '(x)', SEP, '~[∃x ∈ ', A, ': ', P, '(x)] ≡ ∀x ∈ ', A, ': ~', P, '(x)'],
+      condicion: 'x recorre solo los elementos de A, y «algún» significa al menos uno, no exactamente uno.',
+      voz: 'Todos cae con uno; algún vive con uno.',
+      dibujo: focos([true, true, true, false, true], { marcos: { 3: 'f' }, nota: [{ t: '«Todos están encendidos»: F' }, { t: '«Algún foco está encendido»: V' }] }),
+    },
+    mundo: MUNDO_5,
+    resuelve: { generar: s => resolverCaso(TIPOS5, s) },
+    ahoraTu: { voz: 'Busca el caso que falla.', generar: s => ahoraCaso(TIPOS5, s) },
+  };

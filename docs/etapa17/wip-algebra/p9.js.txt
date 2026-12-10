@@ -1,0 +1,289 @@
+
+  // ---------- Laboratorio (mesas sin misión, con retos; ids de mesas y controles de antes: est.coleccion) ----------
+  // Mesa 1 (idea 2): dos fórmulas lado a lado, fila por fila, con la fila que se arrastra.
+  const pL = L('p'), qL = L('q');
+  const LAB_F = {
+    'p → q': SI(pL, qL), 'q → p': SI(qL, pL), '~q → ~p': SI(NO(qL), NO(pL)), '~p → ~q': SI(NO(pL), NO(qL)), '~p ∨ q': O(NO(pL), qL),
+    'p ↔ q': SII(pL, qL), 'p ∧ q': Y(pL, qL), 'p ∨ q': O(pL, qL), '~(p ∧ q)': NO(Y(pL, qL)), '~p ∨ ~q': O(NO(pL), NO(qL)), 'p ∧ ~q': Y(pL, NO(qL)),
+  };
+  const LISTA2 = Object.keys(LAB_F);
+  const valorLab = (t, a, b) => ev(LAB_F[t], { p: a, q: b });
+  const FILAS = FILAS2.map(e => [e.p, e.q]);
+  const filaPQ = val => FILAS.findIndex(([a, b]) => VF(a) === val.p && VF(b) === val.q);
+  const tablaDos = val => tablaVerdad([LAB_F[val.f1], LAB_F[val.f2]], { resaltes: [{ f: filaPQ(val), c: 0, ancho: 4, color: 'f' }] });
+  const filaDe = (g, py, n) => Math.max(0, Math.min(n - 1, Math.round((py - g.cy(0)) / (g.cy(1) - g.cy(0)))));
+  const manijaFila = (datosDe, etiqueta) => ({
+    id: 'fila', etiqueta, color: 'c-f',
+    donde: val => { const g = TABLA().geometria(datosDe(val)); return { x: g.xs[0], y: g.cy(filaPQ(val)) }; },
+    mover: (pt, val) => { const [a, b] = FILAS[filaDe(TABLA().geometria(datosDe(val)), pt.y, 4)]; return { p: VF(a), q: VF(b) }; },
+  });
+  // Mesa 2 (idea 3): tres conjuntos en U = {1, …, 12} y la ficha de un número que se lleva de región en región.
+  const U12 = Array.from({ length: 12 }, (_, k) => k + 1);
+  const en3 = n => [n % 2 === 0, n % 3 === 0, n > 6];
+  const OPS3 = {
+    'A ∩ B ∩ C': (a, b, c) => a && b && c, 'A ∪ B ∪ C': (a, b, c) => a || b || c, '(A ∪ B) ∩ C': (a, b, c) => (a || b) && c,
+    'A ∩ (B ∪ C)': (a, b, c) => a && (b || c), 'A − (B ∪ C)': (a, b, c) => a && !(b || c), '(A ∩ B)′ ∩ C': (a, b, c) => !(a && b) && c,
+  };
+  const COD3 = ['000', '100', '010', '001', '110', '101', '011', '111'];
+  const codigoDe = l => l.map(b => (b ? '1' : '0')).join('');
+  const venn3 = () => ({
+    conjuntos: [{ t: 'A', color: 'o' }, { t: 'B', color: 'i' }, { t: 'C' }], universo: 'U',
+    regiones: Object.fromEntries(COD3.map(c => [c, { t: U12.filter(n => codigoDe(en3(n)) === c).join(', ') }])),
+    alt: 'U = {1, …, 12}: A los pares, B los múltiplos de 3 y C los mayores que 6',
+  });
+  const fichaVenn = (datos, U, pertenece) => ({
+    id: 'ficha', etiqueta: 'ficha del número n', color: 'c-f',
+    donde: val => VENN().ficha(datos, codigoDe(pertenece(val.n))),
+    mover: (pt, val) => {
+      const cod = VENN().codigo(datos, pt.x, pt.y);
+      if (cod === codigoDe(pertenece(val.n))) return { n: val.n };
+      const ahi = U.filter(m => codigoDe(pertenece(m)) === cod).sort((u, w) => Math.abs(u - val.n) - Math.abs(w - val.n));
+      return { n: ahi.length ? ahi[0] : val.n };
+    },
+  });
+  // Mesa 3 (idea 5): el testigo x sobre la recta; los que cumplen van llenos y los que no, huecos (sin verde ni rojo).
+  const PRED = {
+    'x > 0': x => x > 0, 'x es par': x => x % 2 === 0, 'x² ≥ x': x => x * x >= x, 'x + 1 > x': () => true,
+    'x² > 0': x => x * x > 0, 'x < 4': x => x < 4, '2x > x': x => 2 * x > x, 'x² ≠ 4': x => x * x !== 4,
+  };
+  const DOMS3 = { '{−3, …, 6}': [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6], '{2, 4, 6}': [2, 4, 6], '{−2, …, 3}': [-2, -1, 0, 1, 2, 3], '{1, …, 5}': [1, 2, 3, 4, 5] };
+  const estadoTestigo = (val, doms) => (!doms[val.dom].includes(val.t) ? 'fuera' : PRED[val.pr](val.t) ? 'cumple' : 'falla');
+  const rectaTestigo = (val, doms, rango) => {
+    const D = doms[val.dom], e = estadoTestigo(val, doms);
+    return {
+      min: rango.min, max: rango.max, paso: 1, decimales: 0, variable: 'x', filas: 1,
+      elementos: [...D.map(v => ({ tipo: 'punto', x: v, abierto: !PRED[val.pr](v) })),
+        { tipo: 'punto', x: val.t, fila: 1, color: 'f', abierto: e !== 'cumple', rotulo: e === 'fuera' ? 'fuera del dominio' : e }],
+      alt: `Dominio ${D.join(', ')}: cumplen ${val.pr}: ${D.filter(PRED[val.pr]).join(', ') || 'ninguno'}; testigo x = ${val.t}`,
+    };
+  };
+  const lecturaTestigo = (val, doms) => {
+    const D = doms[val.dom], k = D.filter(PRED[val.pr]).length, e = estadoTestigo(val, doms);
+    return [`Cumplen ${k} de ${D.length}: ∀${NB}${k === D.length ? 'V' : 'F'}; ∃${NB}${k ? 'V' : 'F'}; con x${NB}=${NB}${f(val.t)}:${NB}${e}`];
+  };
+  const manijaTestigo = (doms, rango) => ({
+    id: 'testigo', etiqueta: 'testigo x', color: 'c-f',
+    donde: val => { const g = RECTA().geometria(rectaTestigo(val, doms, rango)); return { x: g.x(val.t), y: g.filaY(1) }; },
+    mover: (pt, val) => ({ t: RECTA().geometria(rectaTestigo(val, doms, rango)).v(pt.x) }),
+  });
+  const LABORATORIO = [
+    {
+      id: 'dos-formulas', titulo: 'Dos fórmulas, fila por fila', pieza: 'alg-tabla',
+      consigna: 'Elige dos fórmulas y arrastra la fila marcada. Busca dos que coincidan en las cuatro filas y dos que solo coincidan en algunas.',
+      controles: [
+        { id: 'f1', etiqueta: 'Fórmula 1', opciones: LISTA2.map(t => ({ valor: t, texto: t })) },
+        { id: 'f2', etiqueta: 'Fórmula 2', opciones: ['~q → ~p', ...LISTA2.filter(t => t !== '~q → ~p')].map(t => ({ valor: t, texto: t })) },
+        { id: 'p', etiqueta: 'p', opciones: [{ valor: 'V', texto: 'V' }, { valor: 'F', texto: 'F' }] },
+        { id: 'q', etiqueta: 'q', opciones: [{ valor: 'V', texto: 'V' }, { valor: 'F', texto: 'F' }] },
+      ],
+      dibujo: val => ({ datos: tablaDos(val), estado: {} }),
+      lectura: val => {
+        const a = val.p === 'V', b = val.q === 'V', igual = FILAS.filter(([u, w]) => valorLab(val.f1, u, w) === valorLab(val.f2, u, w)).length;
+        return [`Fila ${val.p}, ${val.q}: ${VF(valorLab(val.f1, a, b))} y ${VF(valorLab(val.f2, a, b))}; coinciden en ${igual} de 4`];
+      },
+      arrastres: [manijaFila(tablaDos, 'fila marcada: valores de p y q')],
+      // Retos comprobados (docs/teoria.md §4d): cuentan con ev(), la misma tabla que pinta la pieza.
+      invitaciones: [
+        { texto: 'Marca la única fila donde p → q es falsa.',
+          logrado: val => [val.f1, val.f2].includes('p → q') && !valorLab('p → q', val.p === 'V', val.q === 'V'),
+          bien: 'Solo falla si la primera parte es verdadera y la segunda, falsa.' },
+        { texto: 'Junta p → q y q → p, y marca una fila donde dan distinto.',
+          logrado: val => [val.f1, val.f2].sort().join() === ['p → q', 'q → p'].sort().join()
+            && valorLab(val.f1, val.p === 'V', val.q === 'V') !== valorLab(val.f2, val.p === 'V', val.q === 'V'),
+          bien: 'La recíproca no dice lo mismo. ¿Y la contrarrecíproca, falla alguna vez?' },
+        { texto: 'Busca dos fórmulas que no coincidan en ninguna fila.',
+          logrado: val => FILAS.every(([a, b]) => valorLab(val.f1, a, b) !== valorLab(val.f2, a, b)),
+          bien: 'Una es la negación de la otra: donde una dice V, la otra dice F.' },
+        { texto: 'Junta dos fórmulas distintas, iguales en las cuatro filas, sin ninguna flecha.',
+          logrado: val => val.f1 !== val.f2 && !/→|↔/.test(val.f1 + val.f2)
+            && FILAS.every(([a, b]) => valorLab(val.f1, a, b) === valorLab(val.f2, a, b)),
+          bien: 'Negar un «y» da un «o» de negaciones: eso es De Morgan.' },
+      ],
+    },
+    {
+      id: 'tres-conjuntos', titulo: 'Tres conjuntos y una ficha', pieza: 'alg-venn',
+      consigna: 'U = {1, …, 12}: A pares, B múltiplos de 3 y C mayores que 6. Elige una operación y lleva la ficha por las regiones.',
+      controles: [
+        { id: 'op', etiqueta: 'Operación', opciones: Object.keys(OPS3).map(t => ({ valor: t, texto: t })) },
+        { id: 'n', etiqueta: 'Número de la ficha', min: 1, max: 12, paso: 1, inicio: 6, decimales: 0, color: 'c-f' },
+      ],
+      dibujo: val => ({ datos: venn3(), estado: { sombra: COD3.filter(c => OPS3[val.op](...c.split('').map(d => d === '1'))) } }),
+      lectura: val => {
+        const S = U12.filter(n => OPS3[val.op](...en3(n)));
+        return [`${val.op}: ${cuenta(S.length, 'elemento', 'elementos')}; el ${val.n} ${S.includes(val.n) ? 'entra' : 'no entra'}`];
+      },
+      arrastres: [fichaVenn(venn3(), U12, en3)],
+      invitaciones: [
+        { texto: 'Pon la ficha en el único número que está en los tres conjuntos.',
+          logrado: val => en3(val.n).every(Boolean),
+          bien: 'El 12: par, múltiplo de 3 y mayor que 6 a la vez.' },
+        { texto: 'Elige A − (B ∪ C) y deja la ficha dentro de la región sombreada.',
+          logrado: val => val.op === 'A − (B ∪ C)' && OPS3[val.op](...en3(val.n)),
+          bien: 'Pares que no son múltiplos de 3 ni pasan de 6. ¿Cuántos quedan?' },
+        { texto: 'Busca la operación con más elementos y una ficha que quede fuera.',
+          logrado: val => {
+            const cuantos = op => U12.filter(n => OPS3[op](...en3(n))).length;
+            return cuantos(val.op) === Math.max(...Object.keys(OPS3).map(cuantos)) && !OPS3[val.op](...en3(val.n));
+          },
+          bien: 'Ni par, ni múltiplo de 3, ni mayor que 6: queda fuera de todo.' },
+        { texto: 'Guarda dos casos con la misma ficha: dentro con una operación, fuera con otra.',
+          logrado: (val, guardados) => guardados.some(g => g.n === val.n && g.op !== val.op && OPS3[g.op](...en3(g.n)) !== OPS3[val.op](...en3(val.n)))
+            && guardados.some(g => g.n === val.n && g.op === val.op),
+          bien: 'El número no cambia de lugar; cambia qué región pinta la operación.' },
+      ],
+    },
+    {
+      id: 'contraejemplo', titulo: 'Busca el contraejemplo', pieza: 'recta',
+      consigna: 'Elige una propiedad y un dominio, y arrastra el testigo x hasta encontrar un número que la rompa, si existe.',
+      controles: [
+        { id: 'pr', etiqueta: 'Propiedad', opciones: Object.keys(PRED).map(t => ({ valor: t, texto: t })) },
+        { id: 'dom', etiqueta: 'Dominio', opciones: Object.keys(DOMS3).map(t => ({ valor: t, texto: t })) },
+        { id: 't', etiqueta: 'Testigo x', color: 'c-f', min: -3, max: 6, paso: 1, inicio: 0, decimales: 0 },
+      ],
+      dibujo: val => ({ datos: rectaTestigo(val, DOMS3, { min: -4, max: 7 }), estado: {} }),
+      lectura: val => lecturaTestigo(val, DOMS3),
+      arrastres: [manijaTestigo(DOMS3, { min: -4, max: 7 })],
+      invitaciones: [
+        { texto: 'Rompe «2x > x» con un testigo del dominio.',
+          logrado: val => val.pr === '2x > x' && estadoTestigo(val, DOMS3) === 'falla',
+          bien: 'Con x ≤ 0 el doble no supera. Un caso basta para negar el «todo».' },
+        { texto: 'Rompe «x² ≠ 4» con un testigo del dominio.',
+          logrado: val => val.pr === 'x² ≠ 4' && estadoTestigo(val, DOMS3) === 'falla',
+          bien: '¿Encontraste el 2 o el −2? El cuadrado esconde el signo.' },
+        { texto: 'En {1, …, 5}, pon el menor testigo que rompe «x < 4».',
+          logrado: val => val.pr === 'x < 4' && val.dom === '{1, …, 5}' && estadoTestigo(val, DOMS3) === 'falla'
+            && val.t === Math.min(...DOMS3[val.dom].filter(v => !PRED[val.pr](v))),
+          bien: 'Desde el 4 ya no se cumple. ¿Y en {−2, …, 3}?' },
+        { texto: 'Halla una propiedad y un dominio donde ningún número falle, sin usar «x + 1 > x».',
+          logrado: val => val.pr !== 'x + 1 > x' && DOMS3[val.dom].every(PRED[val.pr]),
+          bien: 'Ahí el «para todo» es verdadero. Cambia el dominio y puede caer.' },
+      ],
+    },
+  ];
+
+  // ---------- Glosario (una definición por curso; `simple` en las 2 a 4 palabras que cada idea estrena) ----------
+  const GLOSARIO = [
+    // Idea 1
+    { termino: 'proposición', formas: ['proposición', 'proposiciones'], def: 'Afirmación que es verdadera o es falsa, nunca las dos cosas a la vez.',
+      simple: 'Una frase de la que se puede decir «cierto» o «falso».',
+      ejemplos: ['«7 es primo» es verdadera.', '«Lima queda en Chile» es falsa.', '«¿Qué hora es?» no lo es: no afirma nada.'], ver: ['condicional', 'negación'] },
+    { termino: 'condicional', simbolo: 'p → q', formas: ['condicional', 'condicionales'], def: 'La unión de dos afirmaciones con «si…, entonces…». Solo es falsa con la primera verdadera y la segunda falsa.',
+      simple: 'Una regla del tipo «si pasa esto, entonces pasa aquello».',
+      ejemplos: ['«Si llueve, la cancha se moja».', '«Si es múltiplo de 4, es par».', 'Con p verdadera y q verdadera, p → q es verdadera.'], ver: ['recíproca', 'contrarrecíproca'] },
+    { termino: 'condición suficiente', formas: ['condición suficiente', 'suficiente'], def: 'Lo que, si ocurre, ya asegura otra cosa. En p → q, que ocurra p basta para q.',
+      simple: 'Lo que alcanza para que pase otra cosa.',
+      ejemplos: ['Ser múltiplo de 10 alcanza para ser par.', 'Nacer en Cusco alcanza para ser peruano.', 'Sacar 20 alcanza para aprobar.'], ver: ['condición necesaria'] },
+    { termino: 'condición necesaria', formas: ['condición necesaria', 'necesaria'], def: 'Lo que tiene que ocurrir para que ocurra otra cosa. En p → q, sin q no hay p.',
+      simple: 'Lo que no puede faltar para que pase otra cosa.',
+      ejemplos: ['Ser par no puede faltar para ser múltiplo de 10.', 'Tener DNI no puede faltar para votar.', 'Inscribirse no puede faltar para dar el examen.'], ver: ['condición suficiente'] },
+    { termino: 'negación', simbolo: '~p', formas: ['negación', 'negaciones'], def: 'Lo que cambia el valor de una afirmación: de verdadera a falsa y de falsa a verdadera.',
+      ejemplos: ['De «8 es par» sale «8 no es par».', '~V da F.', 'Negar dos veces deja todo como estaba.'], ver: ['proposición'] },
+    // Idea 2
+    { termino: 'tabla de verdad', formas: ['tabla de verdad', 'tablas de verdad'], def: 'Lista de todos los casos de V y F de las letras, con el valor de la fórmula en cada uno.'.replace('Lista de todos', 'Todos'),
+      simple: 'La lista de todos los casos posibles, uno por fila.',
+      ejemplos: ['Con p y q hay 4 filas: VV, VF, FV y FF.', 'Con tres letras hay 8 filas.', 'La columna de p ∧ q tiene una sola V.'], ver: ['tautología', 'equivalencia'] },
+    { termino: 'equivalencia', simbolo: '≡', formas: ['equivalencia', 'equivalencias', 'equivalente', 'equivalentes'], def: 'Relación entre dos fórmulas que tienen el mismo valor en cada fila de la tabla.',
+      simple: 'Dos maneras distintas de decir exactamente lo mismo.',
+      ejemplos: ['~(~p) ≡ p.', 'p ∧ q ≡ q ∧ p.', '«No es cierto que no llueve» y «llueve».'], ver: ['contrarrecíproca', 'tabla de verdad'] },
+    { termino: 'tautología', formas: ['tautología', 'tautologías'], def: 'Fórmula que da verdadero en todas las filas de su tabla, valgan lo que valgan las letras.',
+      simple: 'Una frase que nunca puede ser falsa.',
+      ejemplos: ['p ∨ ~p: llueve o no llueve.', 'p → p.', '(p ∧ q) → p.'], ver: ['contradicción', 'tabla de verdad'] },
+    { termino: 'contrarrecíproca', formas: ['contrarrecíproca', 'contrarrecíprocas'], def: 'El condicional con sus dos partes cambiadas de lugar y negadas: de p → q a ~q → ~p.',
+      simple: 'La misma regla, dicha desde el otro lado.',
+      ejemplos: ['De «si llueve, me mojo»: «si no me mojo, no llueve».', 'De «si es múltiplo de 4, es par»: «si no es par, no es múltiplo de 4».', 'De r → s: ~s → ~r.'], ver: ['recíproca', 'equivalencia'] },
+    { termino: 'recíproca', formas: ['recíproca', 'recíprocas'], def: 'El condicional con sus dos partes cambiadas de lugar: de p → q a q → p.',
+      ejemplos: ['De «si llueve, me mojo»: «si me mojo, llueve».', 'De «si es múltiplo de 4, es par»: «si es par, es múltiplo de 4».', 'De r → s: s → r.'], ver: ['contrarrecíproca'] },
+    { termino: 'contradicción', formas: ['contradicción', 'contradicciones'], def: 'Fórmula que da falso en todas las filas de su tabla, valgan lo que valgan las letras.',
+      ejemplos: ['p ∧ ~p: llueve y no llueve a la vez.', '~(p ∨ ~p).', '«Es par y es impar».'], ver: ['tautología'] },
+    // Idea 3
+    { termino: 'conjunto', formas: ['conjunto', 'conjuntos'], def: 'Colección bien definida de objetos: de cada objeto se sabe si está o no está en ella.',
+      simple: 'Un grupo donde está claro quién entra y quién no.',
+      ejemplos: ['Los inscritos en el taller de ajedrez.', 'Las vocales: {a, e, i, o, u}.', 'Los números pares menores que 10: {2, 4, 6, 8}.'], ver: ['subconjunto', 'cardinal'] },
+    { termino: 'unión', simbolo: 'A ∪ B', formas: ['unión', 'uniones'], def: 'Los elementos que están en un grupo, en el otro o en ambos, contados una sola vez.',
+      simple: 'Juntar dos listas sin repetir a nadie.',
+      ejemplos: ['{1, 2} ∪ {2, 3} = {1, 2, 3}.', 'Los que juegan fútbol o vóley.', '{a} ∪ {b} = {a, b}.'], ver: ['intersección'] },
+    { termino: 'intersección', simbolo: 'A ∩ B', formas: ['intersección', 'intersecciones'], def: 'Los elementos que están en los dos grupos a la vez.',
+      simple: 'Lo que dos listas tienen en común.',
+      ejemplos: ['{1, 2, 3} ∩ {2, 3, 4} = {2, 3}.', 'Los que juegan fútbol y también vóley.', '{1, 2} ∩ {3, 4} no tiene elementos.'], ver: ['unión'] },
+    { termino: 'complemento', simbolo: 'A′', formas: ['complemento', 'complementos'], def: 'Lo que está en el universo y no está en el grupo dado.',
+      simple: 'Los que quedaron fuera de la lista.',
+      ejemplos: ['U = {1, …, 6} y A = {1, 2}: A′ = {3, 4, 5, 6}.', 'Los alumnos del salón que no juegan fútbol.', 'El complemento de los pares, entre los enteros: los impares.'], ver: ['conjunto'] },
+    { termino: 'cardinal', simbolo: 'n(A)', formas: ['cardinal', 'cardinales'], def: 'El número de elementos distintos que tiene un grupo.',
+      ejemplos: ['n({2, 3, 3, 5}) = 3: el 3 repetido se cuenta una vez.', 'n({a, e, i, o, u}) = 5.', 'Un taller con 9 inscritos tiene cardinal 9.'], ver: ['conjunto potencia'] },
+    // Idea 4
+    { termino: 'subconjunto', simbolo: 'A ⊂ B', formas: ['subconjunto', 'subconjuntos'], def: 'Grupo cuyos elementos están todos dentro de otro. El que no tiene elementos y el mismo grupo también cuentan.',
+      simple: 'Una selección hecha con elementos de otro grupo.',
+      ejemplos: ['{2, 5} ⊂ {2, 3, 5}.', 'Las vocales son parte de las letras.', '{7} no es parte de {2, 3, 5}: el 7 no está.'], ver: ['conjunto potencia'] },
+    { termino: 'conjunto vacío', simbolo: '∅', formas: ['conjunto vacío', 'vacío'], def: 'El que no tiene ningún elemento. Se escribe ∅ o { }.',
+      simple: 'Una lista sin nadie anotado.',
+      ejemplos: ['Los meses de 35 días.', 'Los números pares que terminan en 7.', 'n(∅) = 0.'], ver: ['subconjunto'] },
+    { termino: 'conjunto potencia', simbolo: 'P(A)', formas: ['conjunto potencia'], def: 'El que reúne todas las selecciones posibles de elementos de A, desde ninguna hasta todas.',
+      simple: 'La lista de todas las selecciones que se pueden hacer.',
+      ejemplos: ['A = {2, 5}: P(A) = {∅, {2}, {5}, {2, 5}}.', 'A = {7}: P(A) = {∅, {7}}.', 'Los elementos de P(A) son grupos, no números.'], ver: ['subconjunto', 'cardinal'] },
+    // Idea 5
+    { termino: 'cuantificador', simbolo: '∀, ∃', formas: ['cuantificador', 'cuantificadores'], def: 'Expresión que dice a cuántos elementos alcanza una afirmación: «para todo» (∀) o «existe al menos uno» (∃).',
+      simple: 'La palabra que dice a cuántos les toca: todos o alguno.',
+      ejemplos: ['«Todos los días tienen 24 horas».', '«Algún mes tiene 28 días».', '∃x ∈ {1, 2, 3}: x > 2.'], ver: ['contraejemplo', 'dominio'] },
+    { termino: 'contraejemplo', formas: ['contraejemplo', 'contraejemplos'], def: 'Un caso que no cumple lo que se afirma de todos. Uno solo hace falsa la afirmación.',
+      simple: 'El caso que muestra que una regla no vale siempre.',
+      ejemplos: ['El 2 es primo y par: tumba «todo primo es impar».', 'El 0 tumba «todo número al cuadrado es mayor que 0».', 'Febrero tumba «todos los meses tienen 30 días o más».'], ver: ['cuantificador'] },
+    { termino: 'dominio', def: 'El grupo de valores que puede tomar la variable.',
+      ejemplos: ['Dominio {1, …, 5}: x solo vale 1, 2, 3, 4 o 5.', 'En «todo alumno del salón», el salón.', 'En ∀x ∈ A, es A.'] },
+    // Idea 6
+    { termino: 'certeza', formas: ['certeza', 'certezas'], def: 'Seguridad de que algo se cumple pase lo que pase, sin depender de la suerte.',
+      simple: 'Estar seguro del todo, salga lo que salga.',
+      ejemplos: ['Con 13 personas, dos cumplen años el mismo mes.', 'Con 3 medias de dos colores, hay un par del mismo color.', 'Con 8 días, dos caen el mismo día de la semana.'], ver: ['peor caso'] },
+    { termino: 'peor caso', formas: ['peor caso', 'peores casos'], def: 'La suerte más desfavorable: todo lo que puede salir sin que se logre la meta.',
+      simple: 'Cuando todo sale al revés de lo que quieres.',
+      ejemplos: ['Querer una media blanca y sacar primero todas las negras.', 'Querer un as y voltear antes todas las demás cartas.', 'Probar la llave correcta al final.'], ver: ['certeza'] },
+  ];
+
+  // ---------- Unidad ----------
+  const LETRAS = {
+    p: 'la primera proposición', q: 'la segunda proposición', r: 'una tercera proposición', s: 'una cuarta proposición',
+    V: 'verdadero', F: 'falso',
+    A: 'el primer conjunto', B: 'el segundo conjunto', C: 'un tercer conjunto', U: 'el universo: el conjunto de todo lo que se considera',
+    P: 'P(A): el conjunto potencia de A', n: 'n(A): el número de elementos de A; o un entero cualquiera, si se dice',
+    x: 'un elemento cualquiera del conjunto',
+    m: 'la mayonesa (idea 4)', k: 'el kétchup (idea 4)', t: 'la salsa tártara (idea 4)', g: 'la salsa golf (idea 4)',
+    I: 'la primera afirmación de una lista (I, II, III)',
+  };
+  const HISTORIA = {
+    texto: 'En 1854, George Boole publicó «Las leyes del pensamiento»: trató las afirmaciones con un álgebra, con reglas para combinarlas. Las letras, los signos y las tablas que usamos hoy son una presentación moderna. La idea de fondo sigue igual: revisar todos los casos posibles antes de aceptar una conclusión.',
+    pregunta: '¿Cómo sabrías que una conclusión vale siempre?',
+    fuente: { titulo: 'O’Connor y Robertson, George Boole — MacTutor, Universidad de St Andrews', url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Boole/' },
+  };
+  // «Ahora tú» y «Así se resuelve» no repiten el enunciado de un ejemplo, de la predicción ni de la misión de su idea, y
+  // los cuatro primeros casos de «Así se resuelve» no son ninguno de los doce primeros de «Ahora tú» (regla
+  // resuelve-repite). Si sale uno de esos, se prueba otra semilla del mismo tipo (+ 1260 · j: el resto entre 4 no cambia).
+  const normal = t => plano(t).replace(/\s+/g, ' ').replace(/[.?]$/, '').trim();
+  for (const idea of IDEAS) {
+    const vetados = new Set([...idea.ejemplos.map(e => normal(e.enunciado)), normal(idea.predice.pregunta), normal(idea.juega.mision.texto)]);
+    const baseA = idea.ahoraTu.generar, baseR = idea.resuelve.generar;
+    idea.ahoraTu.generar = s => { for (let j = 0; j < 60; j++) { const c = baseA(s + 1260 * j); if (!vetados.has(normal(c.pregunta))) return c; } throw new Error(`${idea.id}: sin caso nuevo`); };
+    let primeros = null;
+    idea.resuelve.generar = s => {
+      if (!primeros) { primeros = new Set(); for (let q = 0; q < 12; q++) primeros.add(normal(idea.ahoraTu.generar(q).pregunta)); }
+      for (let j = 0; j < 60; j++) { const c = baseR(s + 1260 * j); const t = normal(c.enunciado); if (!vetados.has(t) && !primeros.has(t)) return c; }
+      throw new Error(`${idea.id}: sin ejemplo resuelto nuevo`);
+    };
+  }
+  return {
+    unidad: 'algebra.logica-y-conjuntos',
+    version: '0.3.0',
+    estado: 'completa',
+    requiere: ['/nucleo/kit/piezas/alg-logica.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-venn.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/rm-certeza.js'],
+    colores: COLORES,
+    letras: LETRAS,
+    historia: HISTORIA,
+    laboratorio: LABORATORIO,
+    glosario: GLOSARIO,
+    // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov: el laboratorio se agrupa por idea).
+    laboratorioIdeas: {
+      'dos-formulas': ['equivalencias'],
+      'tres-conjuntos': ['operaciones'],
+      'contraejemplo': ['cuantificadores'],
+    },
+    ideas: IDEAS,
+  };
+});

@@ -1,0 +1,177 @@
+# Verificación aparte de la práctica «logica-practica» (etapa 17). No usa el generador ni el motor: lee el volcado
+# (texto del problema y _datos) y rehace cada respuesta con un analizador propio de fórmulas y tablas de verdad.
+# Además comprueba, por fuerza bruta, que cada problema tiene una sola alternativa correcta.
+#   python3 verificar.py            revisa volcado.json
+#   python3 verificar.py --casos    escribe casos.json (dos semillas por tipo) con la respuesta calculada aquí
+import json, re, sys, itertools, os
+AQUI = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(AQUI, 'volcado.json'), encoding='utf8'))
+
+# ---------- Analizador de fórmulas (texto → función) ----------
+OPS = {'∧': lambda a, b: a and b, '∨': lambda a, b: a or b, 'Δ': lambda a, b: a != b, '→': lambda a, b: (not a) or b, '↔': lambda a, b: a == b}
+def tokens(t):
+    return re.findall(r'[pqrs]|~|[∧∨Δ→↔]|[()\[\]{}]', t)
+def parse(t):
+    tk = tokens(t); pos = [0]
+    def atom():
+        x = tk[pos[0]]; pos[0] += 1
+        if x == '~':
+            a = atom(); return lambda v: not a(v)
+        if x in '([{':
+            e = expr(); pos[0] += 1; return e
+        return lambda v, x=x: v[x]
+    def expr():
+        a = atom()
+        if pos[0] < len(tk) and tk[pos[0]] in OPS:
+            op = OPS[tk[pos[0]]]; pos[0] += 1; b = atom()
+            assert pos[0] >= len(tk) or tk[pos[0]] in ')]}', 'dos conectivos sin paréntesis: ' + t
+            return lambda v: op(a(v), b(v))
+        return a
+    e = expr(); assert pos[0] == len(tk), t
+    return e
+def letras(t): return sorted(set(re.findall(r'[pqrs]', t)))
+def filas(ls): return [dict(zip(ls, [not b for b in bits])) for bits in itertools.product([0, 1], repeat=len(ls))]
+def col(t, ls=None): f = parse(t); return tuple(bool(f(v)) for v in filas(ls or letras(t)))
+VF = lambda b: 'V' if b else 'F'
+lista = lambda bs: ', '.join(VF(b) for b in bs)
+
+# ---------- Cada tipo ----------
+IMPER = ('Cierra', 'Pega', 'Lleva', 'Anota', 'Guarda', 'Espera')
+def es_prop(t):
+    if t[0] in '¿¡' or t.startswith('Ojalá') or t.startswith(IMPER): return False
+    if re.match(r'^(x |Él |Ella |Ese número )', t): return False
+    return True
+HECHOS_V = {'Puno queda junto al Titicaca.', '7 es un número primo.', '12 es múltiplo de 4.', 'Un triángulo tiene tres lados.', 'Arequipa es una ciudad peruana.', '9 es mayor que 5.', 'La semana tiene siete días.', '20 es un número par.'}
+PROP_F = {'x es par': lambda x: x % 2 == 0, 'x es impar': lambda x: x % 2 == 1, 'x es múltiplo de 3': lambda x: x % 3 == 0,
+          'x es primo': lambda x: x > 1 and all(x % d for d in range(2, x)), 'x > 4': lambda x: x > 4, 'x < 10': lambda x: x < 10,
+          'x + 3 > 8': lambda x: x + 3 > 8, 'x² < 50': lambda x: x * x < 50, '2x > 9': lambda x: 2 * x > 9, 'x − 2 < 6': lambda x: x - 2 < 6}
+def defs(en):
+    return dict(re.findall(r'([pqr]): «([^»]*)»', en))
+def frase_a_formula(fr, d):
+    """Una frase con «y», «o», «no» sobre dos predicados → fórmula en texto (para negar y simbolizar)."""
+    a, b = d['p'], d['q']
+    def lit(l, pred, trozo): return ('~' if re.search(r'\bno ' + re.escape(pred), trozo) else '') + l
+    if 'pero no las dos' in fr: return 'p Δ q'
+    if fr.startswith('No es cierto que'): return '~(p ∧ q)'
+    if re.search(r' ni .* ni ', fr): return '~p ∧ ~q'
+    i = fr.index(a); j = fr.index(b)
+    medio = fr[i + len(a):j]
+    con = '∨' if re.search(r'\bo\b', medio) else '∧'
+    return f"{lit('p', a, fr[:i + len(a)])} {con} {lit('q', b, fr[i + len(a):])}"
+def esperado(p):
+    t, d, en = p['tipo'], p['_datos'], p['enunciado']
+    alts = [a['texto'] for a in p['alternativas']]
+    if t == 'reconocer':
+        ok = [a for a in alts if es_prop(a) != d['neg']]
+        assert len(ok) == 1, (alts, ok); return ok[0]
+    if t == 'negacion':
+        return lista([(not x) if n else x for x, n in zip(d['vals'], d['neg'])])
+    if t == 'contar':
+        items = re.findall(r'(?:I|II|III|IV|V)\. (.*?)(?= (?:II|III|IV|V)\. |$)', en)
+        assert len(items) == 5, items
+        return str(sum(1 for x in items if es_prop(x)))
+    if t in ('terna', 'cumple'):
+        v = dict(zip('pq', d['vals'])); return lista([parse(f)(v) for f in d['formulas']])
+    if t == 'deducir':
+        f = parse(d['formula']); sol = [v for v in filas(['p', 'q']) if bool(f(v)) == d['es']]
+        assert len(sol) == 1; return f"p = {VF(sol[0]['p'])} y q = {VF(sol[0]['q'])}"
+    if t == 'simbolizar':
+        dd = defs(en); fr = d['frase']
+        if ', aunque ' in fr: f = '~p ∧ q'
+        elif ', o las dos cosas' in fr: f = 'p ∨ q'
+        elif ', pero no ' in fr and 'las dos' not in fr: f = 'p ∧ ~q'
+        else: f = frase_a_formula(fr, dd)
+        ok = [a for a in alts if col(a, ['p', 'q']) == col(f, ['p', 'q'])]
+        assert len(ok) == 1, (fr, f, alts); return ok[0]
+    if t == 'traducir':
+        dd = defs(en); fr = d['frase'].rstrip('.')
+        def letra(c):
+            c = c.strip().rstrip('.'); c0 = c[0].lower() + c[1:]
+            for l in 'pq':
+                x = dd[l]
+                if c0 == x or c == x: return l
+            for l in 'pq':   # negada: el «no» va tras el sujeto
+                x = dd[l]
+                if re.sub(r'\bno ', '', c0, count=1) == x or re.sub(r'\bno ', '', c, count=1) == x: return '~' + l
+            raise Exception('no reconozco: ' + c + ' / ' + str(dd))
+        if ' si y solo si ' in fr: a, b = fr.split(' si y solo si '); f = f'{letra(a)} ↔ {letra(b)}'
+        elif fr.startswith('Si '): a, b = fr[3:].split(', entonces '); f = f'{letra(a)} → {letra(b)}'
+        else:
+            m = re.match(r'^(.*), (?:si|ya que|puesto que) (.*)$', fr); f = f'{letra(m.group(2))} → {letra(m.group(1))}'
+        ok = [a for a in alts if col(a, ['p', 'q']) == col(f, ['p', 'q'])]
+        assert len(ok) == 1, (fr, f, alts); return ok[0]
+    if t == 'falso':
+        f = parse(d['formula']); sol = [v for v in filas(['p', 'q', 'r']) if not f(v)]
+        assert len(sol) == 1; return ', '.join(f"{l} = {VF(sol[0][l])}" for l in 'pqr')
+    if t == 'filas':
+        return f"{2 ** len(letras(d['formula']))} filas"
+    if t == 'clasificar':
+        c = col(d['formula'], ['p', 'q']); k = sum(c)
+        return f"V en {k} de 4: {'tautología' if k == 4 else 'contradicción' if k == 0 else 'contingencia'}"
+    if t == 'cuales':
+        es = [all(col(f, ['p', 'q'])) for f in d['formulas']]; c = [r for r, e in zip(['I', 'II', 'III'], es) if e]
+        return 'Ninguna' if not c else 'Las tres' if len(c) == 3 else f'Solo {c[0]}' if len(c) == 1 else f'{c[0]} y {c[1]}'
+    if t == 'negar':
+        fr = d['frase']; m = re.match(r'^(\S+(?: \S+)?) (.*) (y|o) (.*)$', fr)
+        # sujeto: la primera palabra o las dos primeras si empieza con artículo
+        suj = fr.split(' ')[0] if fr.split(' ')[0] not in ('El', 'La') else ' '.join(fr.split(' ')[:2])
+        resto = fr[len(suj) + 1:]; con = ' y ' if d['formula'] == 'p ∧ q' else ' o '
+        a, b = resto.split(con, 1); dd = {'p': a, 'q': b}
+        f0 = col(d['formula'], ['p', 'q'])
+        ok = [x for x in alts if col(frase_a_formula(x[len(suj) + 1:], dd), ['p', 'q']) == tuple(not y for y in f0)]
+        assert len(ok) == 1, (fr, alts, ok); return ok[0]
+    if t in ('equivalente', 'simplificar'):
+        c = col(d['formula'], ['p', 'q']); ok = [a for a in alts if col(a, ['p', 'q']) == c]
+        assert len(ok) == 1, (d['formula'], alts); return ok[0]
+    if t == 'contraejemplo':
+        A = [int(x) for x in re.search(r'A = \{([^}]*)\}', en).group(1).split('; ')]; pr = PROP_F[re.search(r'∀x ∈ A: ([^»]*)»', en).group(1)]
+        ok = [a for a in alts if int(a) in A and not pr(int(a))]
+        assert len(ok) == 1 and len([x for x in A if not pr(x)]) == 1, (A, alts); return ok[0]
+    if t == 'negar-cuant':
+        fr = d['frase']
+        if d['verbal']:
+            m = re.match(r'^(Todos los|Todas las) (\S+) (.*)$', fr)
+            if m:   # todos → alguno no
+                return [a for a in alts if re.match(r'^Alg[úu]na? \S+ no ', a)][0]
+            return [a for a in alts if re.match(r'^Ning[úu]na? ', a)][0]
+        q, cuerpo = fr[0], fr[1:]; o = '∃' if q == '∀' else '∀'
+        op = re.search(r' ([<>]) ', cuerpo).group(1)
+        return o + cuerpo.replace(f' {op} ', ' ≥ ' if op == '<' else ' ≤ ')
+    if t == 'valores':
+        A = d['A']; return lista([(all if q == '∀' else any)(PROP_F[pr](x) for x in A) for q, pr in zip(d['cuant'], d['props'])])
+    raise Exception('tipo sin verificar: ' + t)
+
+mal = 0; por = {}
+for p in D:
+    try: e = esperado(p)
+    except Exception as ex:
+        mal += 1; print('ERROR', p['tipo'], p['semilla'], repr(ex)[:300]); continue
+    c = [a['texto'] for a in p['alternativas'] if a['correcta']]
+    if len(c) != 1 or c[0] != e:
+        mal += 1; print('DISTINTO', p['tipo'], p['semilla'], 'aquí:', e, '· generador:', c, '·', p['enunciado'][:120])
+    por[p['tipo']] = por.get(p['tipo'], 0) + 1
+    # Una sola correcta, por fuerza bruta: en los tipos con fórmulas, ninguna incorrecta equivale a la correcta.
+    if p['tipo'] in ('simbolizar', 'traducir', 'equivalente', 'simplificar'):
+        cc = col(c[0], ['p', 'q'])
+        for a in p['alternativas']:
+            if not a['correcta'] and col(a['texto'], ['p', 'q']) == cc: mal += 1; print('DOS CORRECTAS', p['tipo'], p['semilla'], a['texto'])
+    # Lo que la explicación dice que «da» una lectura errada con «así sale X»: X es el texto de su alternativa.
+    for a in p['alternativas']:
+        if a['explicacion']:
+            m = re.search(r'así sale(?:n)? (?:V en )?([^.:]*?)(?: filas?)?[.:]', a['explicacion'])
+            if m and p['tipo'] in ('negacion', 'terna', 'cumple', 'valores', 'contar', 'filas', 'simplificar'):
+                x = m.group(1).split(', los valores')[0].strip()
+                if x not in a['texto'] and a['texto'].replace(' filas', '') != x: mal += 1; print('EXPLICA OTRO VALOR', p['tipo'], p['semilla'], a['texto'], '·', a['explicacion'])
+print('revisados', len(D), por, 'fallas', mal)
+
+if '--casos' in sys.argv:
+    casos = []
+    for p in D:
+        if p['semilla'] in (3, 7):
+            casos.append({'semilla': p['semilla'], 'entrada': {'idea': p['idea'], 'tipo': p['tipo']}, 'esperado': {'respuesta': esperado(p)}})
+    out = {'plantilla': 'logica-practica', 'nota': 'Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.',
+           'verificacion': 'Script aparte (10 dic 2026, scratchpad aritmetica/verificar.py): de cada caso se toman solo el texto del problema y sus _datos, y la respuesta se calcula con un analizador propio de fórmulas y tablas de verdad, sin el generador ni el motor: valores de cada fórmula, filas 2ⁿ, clases por conteo de V, equivalencias por columnas iguales, traducciones por las palabras de la frase y cuantificadores probando cada elemento.',
+           'casos': casos}
+    json.dump(out, open('/home/user/mesa-de-estudios/plantillas/logica-practica/casos.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print('casos.json:', len(casos))
+sys.exit(1 if mal else 0)

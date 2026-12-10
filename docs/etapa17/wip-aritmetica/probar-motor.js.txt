@@ -1,0 +1,19 @@
+const M = require('/home/user/mesa-de-estudios/plantillas/logica-practica/motor.js');
+const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+const pal = t => (plano(t).match(/[\p{L}\p{N}]+(?:[.,]\p{N}+)*/gu) || []).length;
+const ver = process.argv[2];
+for (const tipo of Object.keys(M.CONSTRUIR)) for (const banco of ['ahoraTu', 'resuelve']) {
+  let maxP = 0, maxS = 0, maxO = 0, maxPaso = 0, nerr = {}, corr = {};
+  for (let s = 0; s < 300; s++) {
+    let o; try { o = M.construir(tipo, M.crear(`${tipo}|${s}`), banco); } catch (e) { console.log('FALLA', tipo, banco, s, e.message); break; }
+    const preg = pal(o.enunciadoR && banco === 'resuelve' ? o.enunciadoR : [o.enunciado, ' ', o.pregunta]);
+    maxP = Math.max(maxP, preg);
+    for (const e of o.errores) { maxS = Math.max(maxS, pal(e.explicacion)); maxO = Math.max(maxO, pal(e.texto)); if (/undefined|NaN|null/.test(e.explicacion + e.texto)) console.log('MAL', tipo, s, e); }
+    maxO = Math.max(maxO, pal(o.correcta));
+    for (const p of o.pasos) maxPaso = Math.max(maxPaso, pal(p.texto));
+    nerr[o.errores.length] = (nerr[o.errores.length] || 0) + 1; corr[o.correcta] = (corr[o.correcta] || 0) + 1;
+    if (ver === tipo && s < 3) { console.log('---', banco, plano(o.enunciadoR && banco === 'resuelve' ? o.enunciadoR : o.enunciado), '|', plano(o.pregunta), '\n  datos:', o.datos.join(' | '), '\n  C:', o.correcta); for (const e of o.errores) console.log('  E', e.id, '«' + e.texto + '»', e.explicacion); for (const p of o.pasos) console.log('  ·', p.tipo, plano(p.texto), p.ecuacion ? '  [' + plano(p.ecuacion) + ']' : ''); console.log('  R:', plano(o.respuesta)); }
+  }
+  const cs = Object.entries(corr).sort((a, b) => b[1] - a[1]);
+  if (!ver) console.log(tipo.padEnd(14), banco.padEnd(8), 'preg', maxP, 'siFuera', maxS, 'opc', maxO, 'paso', maxPaso, 'nerr', JSON.stringify(nerr), 'distintas', cs.length, 'top', cs[0][0].slice(0, 28), cs[0][1]);
+}
