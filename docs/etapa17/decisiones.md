@@ -3,6 +3,11 @@
 Actualizado el 10 dic 2026, 19:35 UTC. La etapa pasa a una sesión nueva. Todo está en la rama `claude/etapa-17`;
 **nada de esta etapa está en `main`** y ninguna unidad tiene `calidad: 2`.
 
+## Retoma (10 dic, sesión nueva)
+
+- Se relanzaron los ocho constructores con el encargo común (cada uno sigue desde la fila de su unidad y anota
+  su avance en «Estado al parar (WIP)» de su propuesta). Después vienen auditor, lector en frío e integración.
+
 ## Qué pasó
 
 - 05:10 UTC: ocho constructores en paralelo (`docs/metodo/unidad/etapa-delegada.md`), uno por unidad.
