@@ -1,0 +1,456 @@
+{
+ "origen": "Respuestas calculadas aparte (scratchpad quimica/verif/casos.py), sin el generador ni los motores: tabla propia de potenciales y masas molares, F = 96 500 C/mol, 22,4 L/mol y el diagrama del zinc con Kps = 3e-17.",
+ "casos": [
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "partes-pila"
+   },
+   "problema": "En una pila de plata y magnesio ocurren estas semirreacciones: Mg → Mg²⁺ + 2 e⁻ y Ag⁺ + e⁻ → Ag. ¿Cuál es el cátodo y qué polo de la pila es?",
+   "esperado": {
+    "respuesta": "El de plata, polo positivo"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "partes-pila"
+   },
+   "problema": "En una pila de magnesio y plata ocurren estas semirreacciones: Mg → Mg²⁺ + 2 e⁻ y Ag⁺ + e⁻ → Ag. ¿Cuál es el cátodo y qué polo de la pila es?",
+   "esperado": {
+    "respuesta": "El de plata, polo positivo"
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "partes-pila"
+   },
+   "problema": "En una pila de níquel y plata ocurren estas semirreacciones: Ag⁺ + e⁻ → Ag y Ni → Ni²⁺ + 2 e⁻. ¿Qué electrodo pierde masa mientras la pila funciona?",
+   "esperado": {
+    "respuesta": "El de níquel: sus átomos pasan a la disolución"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "notacion-celda"
+   },
+   "problema": "En una pila ocurre esta reacción: Mg + 2 Ag⁺ → Mg²⁺ + 2 Ag. ¿Cuál es la notación de la pila?",
+   "esperado": {
+    "respuesta": "Mg │ Mg²⁺ ║ Ag⁺ │ Ag"
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "notacion-celda"
+   },
+   "problema": "En una pila ocurre esta reacción: Ni + 2 Ag⁺ → Ni²⁺ + 2 Ag. ¿Cuál es la notación de la pila?",
+   "esperado": {
+    "respuesta": "Ni │ Ni²⁺ ║ Ag⁺ │ Ag"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "afirmaciones-pila"
+   },
+   "problema": "Pila: Mg │ Mg²⁺ ║ Ag⁺ │ Ag. I. Los electrones van hacia la plata. II. El electrodo de plata pierde masa. III. Los aniones van al vaso del magnesio. ¿Qué secuencia de V y F es correcta?",
+   "esperado": {
+    "respuesta": "VFV"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "pila-galvanica",
+    "tipo": "afirmaciones-pila"
+   },
+   "problema": "Pila: Mg │ Mg²⁺ ║ Ag⁺ │ Ag. I. La plata es el polo positivo. II. Los electrones van hacia la plata. III. El electrodo de magnesio pierde masa. ¿Qué secuencia de V y F es correcta?",
+   "esperado": {
+    "respuesta": "VVV"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "fem-pila"
+   },
+   "problema": "Se arma una pila con un electrodo de plata en Ag⁺ y otro de níquel en Ni²⁺, a 1 mol/L y 25 °C. ¿Cuál es su fem estándar?",
+   "esperado": {
+    "respuesta": "1,05 V"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "fem-pila"
+   },
+   "problema": "Se arma una pila con un electrodo de níquel en Ni²⁺ y otro de plata en Ag⁺, a 1 mol/L y 25 °C. ¿Cuál es su fem estándar?",
+   "esperado": {
+    "respuesta": "1,05 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "potencial-faltante"
+   },
+   "problema": "Una pila tiene un ánodo de magnesio y un cátodo de otro metal, M. Su fem estándar es 3,17 V. ¿Cuál es el potencial de reducción del par de M?",
+   "esperado": {
+    "respuesta": "+0,80 V"
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "potencial-faltante"
+   },
+   "problema": "Una pila tiene un cátodo de plata y un ánodo de otro metal, M. Su fem estándar es 1,05 V. ¿Cuál es el potencial de reducción del par de M?",
+   "esperado": {
+    "respuesta": "−0,25 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "fem-notacion"
+   },
+   "problema": "Se arma una pila con electrodos de plata y de níquel, cada uno en una disolución 1 mol/L de su ion. ¿Cuál es su notación y cuál es su fem estándar?",
+   "esperado": {
+    "respuesta": "Ni │ Ni²⁺ ║ Ag⁺ │ Ag; 1,05 V"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "potencial-fem",
+    "tipo": "fem-notacion"
+   },
+   "problema": "Se arma una pila con electrodos de níquel y de plata, cada uno en una disolución 1 mol/L de su ion. ¿Cuál es su notación y cuál es su fem estándar?",
+   "esperado": {
+    "respuesta": "Ni │ Ni²⁺ ║ Ag⁺ │ Ag; 1,05 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "ocurre-sola"
+   },
+   "problema": "Se sumerge una lámina de hierro en una disolución 1 mol/L de Mg²⁺. ¿Ocurre sola una reacción? ¿Cuánto vale su E°?",
+   "esperado": {
+    "respuesta": "No: E° = −1,93 V"
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "ocurre-sola"
+   },
+   "problema": "Se sumerge una lámina de cobre en una disolución 1 mol/L de Fe²⁺. ¿Ocurre sola una reacción? ¿Cuánto vale su E°?",
+   "esperado": {
+    "respuesta": "No: E° = −0,78 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "recipiente"
+   },
+   "problema": "Se quiere guardar una disolución de Pb(NO₃)₂, que tiene iones Pb²⁺, sin que el recipiente se gaste. ¿De cuál de estos metales puede ser el recipiente?",
+   "esperado": {
+    "respuesta": "De cobre"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "recipiente"
+   },
+   "problema": "Se quiere guardar una disolución de NiSO₄, que tiene iones Ni²⁺, sin que el recipiente se gaste. ¿De cuál de estos metales puede ser el recipiente?",
+   "esperado": {
+    "respuesta": "De plomo"
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "recipiente"
+   },
+   "problema": "Se quiere guardar una disolución de FeSO₄, que tiene iones Fe²⁺, sin que el recipiente se gaste. ¿De cuál de estos metales puede ser el recipiente?",
+   "esperado": {
+    "respuesta": "De plata"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "mejor-agente"
+   },
+   "problema": "Se comparan tres pares: Ni²⁺/Ni, Ag⁺/Ag y Al³⁺/Al. ¿Cuál es el agente oxidante más fuerte, y qué E° da al reaccionar con el reductor más fuerte?",
+   "esperado": {
+    "respuesta": "Ag⁺; +2,46 V"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "espontaneidad",
+    "tipo": "mejor-agente"
+   },
+   "problema": "Se comparan tres pares: Ag⁺/Ag, Al³⁺/Al y Ni²⁺/Ni. ¿Cuál es el agente reductor más fuerte, y qué E° da al reaccionar con el oxidante más fuerte?",
+   "esperado": {
+    "respuesta": "Al; +2,46 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "producto-fundido"
+   },
+   "problema": "Se electroliza MgCl₂ fundido con electrodos de grafito. ¿Qué se obtiene en el ánodo y a qué polo de la fuente está unido?",
+   "esperado": {
+    "respuesta": "Cl₂, en el polo positivo"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "producto-fundido"
+   },
+   "problema": "Se electroliza MgCl₂ fundido con electrodos de grafito. ¿Qué se obtiene en el cátodo y a qué polo de la fuente está unido?",
+   "esperado": {
+    "respuesta": "Mg, en el polo negativo"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "producto-acuosa"
+   },
+   "problema": "Se electroliza una disolución acuosa de CuSO₄ con electrodos de grafito. ¿Qué se obtiene en cada electrodo?",
+   "esperado": {
+    "respuesta": "Cu en el cátodo y O₂ en el ánodo"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "producto-acuosa"
+   },
+   "problema": "Se electroliza una disolución acuosa de KNO₃ con electrodos de grafito. ¿Qué se obtiene en cada electrodo?",
+   "esperado": {
+    "respuesta": "H₂ en el cátodo y O₂ en el ánodo"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "afirmaciones-electrolisis"
+   },
+   "problema": "Se electroliza MgCl₂ fundido. I. En el cátodo se obtiene magnesio. II. En el cátodo ocurre la oxidación. III. Los iones Mg²⁺ van hacia el cátodo. ¿Qué secuencia de V y F es correcta?",
+   "esperado": {
+    "respuesta": "VFV"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "celda-electrolitica",
+    "tipo": "afirmaciones-electrolisis"
+   },
+   "problema": "Se electroliza MgCl₂ fundido. I. Los iones Mg²⁺ van hacia el cátodo. II. En el ánodo se obtiene Cl₂. III. El cátodo es el polo negativo. ¿Qué secuencia de V y F es correcta?",
+   "esperado": {
+    "respuesta": "VVV"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "masa-faraday"
+   },
+   "problema": "Por Al₂O₃ fundida pasa una corriente de 10 A durante 1930 s. ¿Qué masa de aluminio se deposita en el cátodo?",
+   "esperado": {
+    "respuesta": "1,8 g"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "masa-faraday"
+   },
+   "problema": "Por MgCl₂ fundido pasa una corriente de 5 A durante 1930 s. ¿Qué masa de magnesio se deposita en el cátodo?",
+   "esperado": {
+    "respuesta": "1,2 g"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "tiempo-faraday"
+   },
+   "problema": "Se quiere depositar 19,44 g de plata a partir de una disolución de AgNO₃, con una corriente de 9,65 A. ¿Cuántos minutos debe pasar la corriente?",
+   "esperado": {
+    "respuesta": "30 min"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "tiempo-faraday"
+   },
+   "problema": "Se quiere depositar 6,48 g de plata a partir de una disolución de AgNO₃, con una corriente de 9,65 A. ¿Cuántos minutos debe pasar la corriente?",
+   "esperado": {
+    "respuesta": "10 min"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "celdas-serie"
+   },
+   "problema": "Dos celdas electrolíticas están conectadas en serie: una con NiSO₄ y otra con AgNO₃. En la primera se depositan 2,935 g de níquel. ¿Qué masa de plata se deposita en la segunda?",
+   "esperado": {
+    "respuesta": "10,8 g"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "celdas-serie"
+   },
+   "problema": "Dos celdas electrolíticas están conectadas en serie: una con AgNO₃ y otra con NiSO₄. En la primera se depositan 21,6 g de plata. ¿Qué masa de níquel se deposita en la segunda?",
+   "esperado": {
+    "respuesta": "5,87 g"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "gases-agua"
+   },
+   "problema": "Se electroliza agua acidulada con una corriente de 19,3 A durante 2000 s. ¿Qué volumen total de gases, a 0 °C y 1 atm, se recoge entre los dos electrodos?",
+   "esperado": {
+    "respuesta": "6,72 L"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "gases-agua"
+   },
+   "problema": "Se electroliza agua acidulada con una corriente de 19,3 A durante 2000 s. ¿Qué volumen de H₂, a 0 °C y 1 atm, se recoge en el cátodo?",
+   "esperado": {
+    "respuesta": "4,48 L"
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "entrada": {
+    "idea": "electrolisis-faraday",
+    "tipo": "gases-agua"
+   },
+   "problema": "Se electroliza agua acidulada con una corriente de 9,65 A durante 1000 s. ¿Qué volumen de O₂, a 0 °C y 1 atm, se recoge en el ánodo?",
+   "esperado": {
+    "respuesta": "0,56 L"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "zona-estable"
+   },
+   "problema": "El diagrama de Pourbaix del zinc tiene tres zonas: Zn²⁺, Zn(OH)₂ y Zn. ¿En cuál de estos puntos es estable el zinc metálico?",
+   "esperado": {
+    "respuesta": "pH 12 y −1,30 V"
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "zona-estable"
+   },
+   "problema": "El diagrama de Pourbaix del zinc tiene tres zonas: Zn²⁺, Zn(OH)₂ y Zn. ¿En cuál de estos puntos es estable el Zn(OH)₂, sólido?",
+   "esperado": {
+    "respuesta": "pH 8 y −0,70 V"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "linea-tipo"
+   },
+   "problema": "Una línea de un diagrama de Pourbaix separa el Cu²⁺ del Cu. El cambio es Cu²⁺ + 2 e⁻ → Cu. ¿Cómo es la línea y de qué depende el cambio?",
+   "esperado": {
+    "respuesta": "Horizontal: depende solo del potencial"
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "linea-tipo"
+   },
+   "problema": "Una línea de un diagrama de Pourbaix separa el Fe³⁺ del Fe(OH)₃. El cambio es Fe³⁺ + 3 OH⁻ → Fe(OH)₃. ¿Cómo es la línea y de qué depende el cambio?",
+   "esperado": {
+    "respuesta": "Vertical: depende solo del pH"
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "ph-desde-h"
+   },
+   "problema": "Una lámina de zinc está en agua con [H⁺] = 10⁻⁴ mol/L, a +0,20 V. Según el diagrama del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
+   "esperado": {
+    "respuesta": "pH 4; se disuelve como Zn²⁺"
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "entrada": {
+    "idea": "pourbaix",
+    "tipo": "ph-desde-h"
+   },
+   "problema": "Una lámina de zinc está en agua con [H⁺] = 10⁻² mol/L, a −1,00 V. Según el diagrama del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
+   "esperado": {
+    "respuesta": "pH 2; queda como zinc metálico"
+   }
+  }
+ ]
+}

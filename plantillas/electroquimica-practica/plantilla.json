@@ -1,0 +1,22 @@
+{
+  "id": "electroquimica-practica",
+  "titulo": "Electroquímica",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.electroquimica"
+  ],
+  "temas": [
+    "Semirreacciones y potenciales de reducción",
+    "Celdas galvánicas y fem",
+    "Espontaneidad redox",
+    "Electrólisis",
+    "Leyes de Faraday",
+    "Diagrama de Pourbaix (solo San Marcos)"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
