@@ -18,7 +18,9 @@
  *   texto-y-grafico   mixto (2) · mixto-examen (3)             (qué parte trae el dato: el párrafo o la figura)
  *   conclusion        conclusion (2) · conclusion-examen (3)   (qué conclusión sostienen los datos)
  * Nivel 2: la respuesta y tres de sus cuatro trampas (elegidas al azar). Examen: la respuesta y las cuatro.
- * Errores (contenido/razonamiento-verbal/codigos.json): RV45, RV46, RV47, RV48, RV68, RVR1, RVR3, RV7, RV9, RV11 y RV34.
+ * Errores (contenido/razonamiento-verbal/codigos.json): RV45, RV46, RV47, RV48, RV68, RVR1, RVR3, RV7, RV8, RV9, RV11 y RV34.
+ * Una trampa puede traer su propio comienzo del `siFuera` (cuarto elemento, { abre }) cuando el de su familia no calza con
+ * ella (auditoría del 10 dic: «Es cierto que podría ser» delante de «S/ 7, por todos los días»).
  * Datos (contrato, punto 13): las mismas líneas que la teoría; nunca la respuesta.
  * _datos: { idea, tipo, nivel, item, codigos }.
  */
@@ -57,8 +59,9 @@
     ext: { cod: 'RV7', abre: 'Es cierto que podría ser' },
     con: { cod: 'RV9', abre: 'Es cierto que habla de lo mismo que el documento' },
     inv: { cod: 'RVR3', abre: 'Bien que comparaste los datos que se piden' },
+    mun: { cod: 'RV8', abre: 'Es cierto que eso suele pasar' },
   };
-  const RESPALDO = { RV9: 'parcial', RV11: 'parcial', RV68: 'parcial' };
+  const RESPALDO = { RV8: 'parcial', RV9: 'parcial', RV11: 'parcial', RV68: 'parcial' };
   const ABS = ['todo', 'toda', 'todos', 'todas', 'siempre', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'nadie', 'cualquier', 'cualquiera', 'único', 'única', 'únicamente'];
 
   // R(idea, id, nombre, lugar, de, cuerpo, pregunta, bien, porque, malas): un documento con su pregunta. cuerpo: las
@@ -73,13 +76,13 @@
     if (new Set(malas.map(m => m[0])).size !== 4) falla(`${id}: dos trampas de la misma familia`);
     if (new Set(malas.map(m => FAM[m[0]] && FAM[m[0]].cod)).size !== 4) falla(`${id}: dos trampas con el mismo código`);
     if (!/\?$/.test(pregunta) || palabras(pregunta) > 30) falla(`${id}: la pregunta`);
-    for (const [f, t, por] of malas) {
+    for (const [f, t, por, propio] of malas) {
       if (!FAM[f]) falla(`${id}: familia ${f}`);
-      if (!/\.$/.test(por) || palabras(`${FAM[f].abre}, pero ${por}`) > 40) falla(`${id}: el porqué de «${t}»`);
+      if (!/\.$/.test(por) || palabras(`${(propio && propio.abre) || FAM[f].abre}, pero ${por}`) > 40) falla(`${id}: el porqué de «${t}»`);
       if (f === 'abs' && !absNuevas(t).length) falla(`${id}: «${t}» (abs) sin palabra absoluta nueva`);
     }
     if (!/\.$/.test(porque)) falla(`${id}: el porqué de la respuesta`);
-    return { idea, id, nombre, lugar, de, cuerpo, pregunta, bien, porque, malas: malas.map(([f, t, por]) => ({ f, t, por, cod: FAM[f].cod })) };
+    return { idea, id, nombre, lugar, de, cuerpo, pregunta, bien, porque, malas: malas.map(([f, t, por, propio]) => Object.assign({ f, t, por, cod: FAM[f].cod }, propio || {})) };
   }
 
   // ---------------- El banco: cuatro documentos por idea (ninguno de la teoría) ----------------
@@ -98,7 +101,7 @@
         ['Tabla (Sector, Día, Horas de riego): Alto, lunes, 4; Medio*, miércoles, 6; Bajo, viernes, 4.', 'Nota: * En época de lluvia baja a 3 horas.'],
         'Es época de lluvia. ¿Cuántas horas riega el sector Medio?', 'Solo 3 horas',
         'la fila «Medio» dice 6 horas, pero lleva un asterisco, y la nota dice que en época de lluvia baja a 3.', [
-          ['nota', '6 horas, como dice su fila', 'eso dice la celda, pero el asterisco manda a la nota: con lluvia baja a 3 horas.'],
+          ['nota', '6 horas, como dice su fila', 'el asterisco de esa fila manda a la nota: con lluvia baja a 3 horas.'],
           ['vec', '4 horas, como los otros sectores', '4 horas son las de los sectores Alto y Bajo, las filas de al lado.'],
           ['abs', 'Ninguna hora', 'la nota no quita el riego: lo baja a 3 horas, y solo en el sector Medio.'],
           ['nada', 'La tabla no habla de la lluvia', 'la nota al pie sí habla de ella.'],
@@ -136,7 +139,7 @@
         ['Gráfico de barras «Leche vendida por día (litros)». El eje sale de 500, no de cero.', 'Lunes: 520. Martes: 560.'],
         '¿Cuánto más se vendió el martes que el lunes?', '40 litros más',
         'el eje sale de 500, así que se comparan los números: 560 litros contra 520.', [
-          ['asp', 'El triple de litros', 'así se ven las barras, pero el eje sale de 500: los números dicen 560 y 520.'],
+          ['asp', 'El triple de litros', 'el eje sale de 500, y los números dicen 560 y 520.'],
           ['con', '60 litros más que el lunes', '60 es lo que la barra del martes se aleja de 500, el inicio del eje; contra el lunes son 40.'],
           ['inv', '40 litros menos', 'el martes dice 560, más que los 520 del lunes.'],
           ['nada', 'No se sabe: el eje está cortado', 'los números están escritos junto a cada barra.'],
@@ -155,7 +158,7 @@
         '¿En qué cuadra separan su basura más familias?', 'En la cuadra 2: 20 familias',
         'las barras son partes de cada cuadra. Con la nota, el 25 % de 80 familias son 20, y el 50 % de 20 son 10.', [
           ['base', 'En la cuadra 1: separan 50 familias', '50 es un porcentaje, no familias: el 50 % de las 20 familias de la cuadra 1 son 10.'],
-          ['inv', 'En la cuadra 1: 10 familias', '10 familias separan en la cuadra 1, sí, pero en la cuadra 2 son 20: son más.'],
+          ['inv', 'En la cuadra 1: 10 familias', 'en la cuadra 1 separan 10 familias, y en la cuadra 2 son 20: son más.'],
           ['abs', 'En todas igual', 'con la nota salen 10 familias en una cuadra y 20 en la otra.'],
           ['nada', 'No se puede saber: son porcentajes', 'la nota da el tamaño de cada cuadra, y con él se pasa de la parte a la cantidad.'],
         ]),
@@ -177,7 +180,7 @@
           ['vec', 'S/ 2', 'eso se paga por el cuento, la fila de arriba: 2 días de atraso.'],
           ['tit', 'S/ 1, por un solo día', 'eso cuesta un solo día, según el párrafo; la tabla dice que son 5 días.'],
           ['nada', 'No se sabe: la tabla no trae soles', 'el costo de cada día está en el párrafo.'],
-          ['ext', 'S/ 7, por todos los días', 'eso suma los atrasos del cuento y de la novela; se pide solo la novela.'],
+          ['ext', 'S/ 7, por todos los días', 'eso suma los atrasos del cuento y de la novela; se pide solo la novela.', { abre: 'Bien que juntaste la tabla con el párrafo' }],
         ]),
       R('texto-y-grafico', 'club', 'Club de Ciencias', 'Mural del laboratorio del colegio', 'el club de Ciencias',
         ['Párrafo: El club se reúne los sábados en el laboratorio. Este trimestre construimos un pluviómetro.', 'Gráfico de barras «Asistentes por mes». El eje sale de cero. Abril: 9. Mayo: 12. Junio: 16.'],
@@ -205,7 +208,7 @@
         'la tabla da cuántos devolvieron tarde, pero no cuántos socios hay en cada biblioteca; sin eso no hay parte que comparar.', [
           ['base', 'En Centro: fueron 20', '20 es una cantidad; para saber la parte falta el total de socios de cada biblioteca.'],
           ['inv', 'En Norte: fueron menos', 'que sean menos no dice qué parte son: depende de cuántos socios tiene Norte.'],
-          ['cau', 'En Centro, porque no hay buses', 'la tabla cuenta devoluciones, no por qué se atrasan.'],
+          ['mun', 'En Centro, porque no hay buses', 'la tabla cuenta devoluciones, no por qué se atrasan.'],
           ['abs', 'En Centro: todos devolvieron tarde', 'la tabla dice 20 socios, y no cuántos socios hay en total.'],
         ]),
       R('conclusion', 'panaderia', 'Noticias de la panadería', 'Pizarra de la panadería del barrio', 'la panadería',
@@ -222,7 +225,7 @@
         '¿Qué conclusión se sostiene con los datos?', 'Ningún alumno de 2.º B faltó en marzo',
         'se revisó a los 30 alumnos del aula, y los 30 están en la barra «Sin faltas».', [
           ['abs', 'En todo el colegio, nadie faltó en el mes de marzo', 'se revisó solo a 2.º B.'],
-          ['cau', 'No faltaron porque les gusta el colegio', 'se contaron las faltas, no por qué no las hubo.'],
+          ['mun', 'No faltaron porque les gusta el colegio', 'se contaron las faltas, no por qué no las hubo.'],
           ['con', 'En 2.º B, algunos faltaron en marzo', 'la barra «Con faltas» dice 0.'],
           ['ext', 'En abril no habrá faltas en 2.º B', 'los datos son de marzo: de abril no dicen nada.'],
         ]),
@@ -231,7 +234,7 @@
         '¿Qué conclusión se sostiene con los datos?', 'En 1.º A, menos de la mitad tiene bicicleta',
         'tienen bicicleta 10 de los 25 alumnos, y 10 no llega a la mitad de 25.', [
           ['abs', 'En el colegio, nadie va en bicicleta', 'se preguntó solo a 1.º A, y 10 alumnos sí tienen bicicleta.'],
-          ['cau', 'No tienen bicicleta porque viven cerca', 'la encuesta preguntó si tienen bicicleta, no por qué.'],
+          ['mun', 'No tienen bicicleta porque viven cerca', 'la encuesta preguntó si tienen bicicleta, no por qué.'],
           ['con', 'En 1.º A, más de la mitad tiene bicicleta', 'la barra «Sí» dice 10 de 25, menos de la mitad.'],
           ['ext', 'El próximo año habrá más bicicletas en el aula de 1.º A', 'la encuesta es de hoy: del próximo año no dice nada.'],
         ]),
@@ -262,7 +265,7 @@
     const tipo = pap ? pap[0] : rng.elegir(TIPOS_POR_IDEA[TIPOS_POR_IDEA[o.idea] ? o.idea : rng.elegir(IDEAS)]);
     const idea = IDEA_DE[tipo], examen = NIVEL_T[tipo] === 3, it = pap ? BANCO[idea].find(x => x.id === pap[1]) : rng.elegir(BANCO[idea]);
     const malas = examen ? it.malas : rng.barajar(it.malas.slice()).slice(0, 3);
-    const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
+    const errores = malas.map(m => ({ clave: m.f, texto: m.t, id: m.cod, explicacion: `${m.abre || FAM[m.f].abre}, pero ${m.por}`, respaldo: RESPALDO[m.cod] || 'hipotesis', fuente: FUENTE }));
     const alternativas = P.armarTexto({ correcta: { clave: 'bien', texto: it.bien }, errores, rng });
     return {
       id: `${ID}#${semilla}`, variables: {},

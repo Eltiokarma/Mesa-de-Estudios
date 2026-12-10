@@ -136,3 +136,23 @@ test('por idea, ninguna regla de forma acierta más que el azar + 10 ni menos qu
     }
   }
 });
+
+// Auditoría del 10 dic: el comienzo de cada explicación tiene que ser verdad para su opción y no repetirse
+// («así se ve el gráfico, pero así se ven las barras, pero…», «las dos cosas aparecen juntas» delante de una causa que
+// el documento no nombra, «podría ser» delante de una suma de la tabla).
+test('cada explicación lleva un solo «pero» y su comienzo calza con la opción', () => {
+  const palabras5 = s => (s.toLowerCase().match(/[\p{L}]{5,}/gu) || []);
+  for (let s = 0; s < 600; s++) {
+    const p = gen.generar(s), it = items.find(x => x.id === p._datos.item), doc = [it.nombre, ...it.cuerpo].join(' ').toLowerCase();
+    for (const a of p.alternativas.filter(x => !x.correcta)) {
+      const t = a.error.explicacion, op = a.texto;
+      assert.ok(!/(^|[^\p{L}])pero([^\p{L}].*[^\p{L}])pero([^\p{L}]|$)/u.test(t), t);
+      assert.ok(!/así se ve.*así se ven/.test(t), t);
+      if (t.startsWith('Es cierto que podría ser')) assert.ok(!/^(S\/ )?\d/.test(op), `«${op}»: ${t}`);
+      if (t.startsWith('Es cierto que las dos cosas aparecen juntas')) {
+        const c = op.match(/porque (.*)$/i);
+        if (c) { const ws = palabras5(c[1]); assert.ok(ws.filter(w => doc.includes(w)).length * 2 > ws.length, `«${op}»: ${t}`); }
+      }
+    }
+  }
+});

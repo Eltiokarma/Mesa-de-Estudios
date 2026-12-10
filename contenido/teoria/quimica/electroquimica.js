@@ -545,7 +545,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'En la escala, el par Zn²⁺/Zn está en −0,76 V y el par Ag⁺/Ag en +0,80 V. La plata está más arriba.' },
         { estado: { corte: 1 }, texto: 'Se reduce el par de mayor potencial: el ion Ag⁺ gana electrones y la plata es el cátodo. El zinc se oxida: es el ánodo.', ecuacion: conv(`${C2.oxidacion.texto}${SEP}${C2.reduccion.texto}`) },
-        { estado: { corte: 2 }, texto: 'La fem es la distancia entre los dos pares: el potencial del cátodo menos el del ánodo.', ecuacion: [Ecel, ' = ', volt(0.8), ' − ', Po('(−0,76 V)'), ' = ', femV(C2.E)] },
+        { estado: { corte: 2 }, texto: 'La fem es la distancia entre los dos pares: el potencial del cátodo menos el del ánodo.', ecuacion: [Ecel, ' = ', Po('0,80'), ' − ', Po('(−0,76)'), ' = ', femV(C2.E)] },
         { estado: { corte: 2 }, texto: 'Para igualar los electrones, la semirreacción de la plata se multiplica por 2. Su potencial no cambia: dice cuánto empuja cada electrón, no cuántos pasan.', ecuacion: ['2 Ag⁺ + 2 ', e_, ' → 2 Ag', SEP, E_, ' = ', volt(0.8)] },
         { estado: { corte: 2 }, texto: 'En el juego pasaba lo mismo: cada pila marcaba la distancia entre sus dos pares, sin importar el lado de cada metal.' },
       ],
@@ -1004,7 +1004,7 @@
         { v: 'FVF', por: 'descarta la I sin hacer la cuenta' }, { v: 'FFF', por: 'divide la corriente entre el tiempo' }], 'E');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Un baño de CuSO₄ recibe 2 A durante 1 930 s; Cu²⁺ + 2 e⁻ → Cu. I. La carga es 3 860 C. II. Pasan 0,04 mol de electrones. III. Se depositan 2,54 g de cobre. ¿Qué secuencia es correcta?',
         datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'I: 2 · 1 930 = 3 860 C, verdadera. II: 3 860 / 96 500 = 0,04 mol, verdadera. III: con z = 2 son 0,02 mol de cobre, 1,27 g; falsa.' }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'I y II son verdaderas:', ecuacion: [Q_, ' = 2 A · 1 930 s = ', coul(3860), SEP, ne_, ' = ', coul(3860), ' / 96 500 C/mol = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', moles(0.02), ' · 63,5 g/mol = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
     }
     return E;
   })();

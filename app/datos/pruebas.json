@@ -4118,6 +4118,18 @@
     "QM-VREAC": {
      "respaldo": "hipotesis",
      "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "EQ-12": {
+     "respaldo": "parcial",
+     "describe": "Cree que la misma carga deposita la misma masa en celdas en serie"
+    },
+    "QM-Z-IGUAL": {
+     "respaldo": "hipotesis",
+     "describe": "Da a los dos metales los mismos electrones por átomo: iguala los moles de metal"
+    },
+    "QM-SIN-MOLES": {
+     "respaldo": "hipotesis",
+     "describe": "Multiplica la masa por la razón de electrones sin pasar a moles"
     }
    },
    "pares": [

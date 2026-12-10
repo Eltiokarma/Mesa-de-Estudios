@@ -112,8 +112,8 @@
       voz: 'Mira qué eje cambia a lo largo de la línea.',
       opciones: [
         { id: 'potencial', texto: 'Depende solo del potencial', error: 'QM-PB-EJES', siFuera: 'Bien que la línea dice de qué depende el cambio. Pero a lo largo de una línea vertical cambia el potencial y el pH queda fijo: el cambio ocurre en un pH, sea cual sea el potencial.' },
-        { id: 'rapida', texto: 'Es una redox muy rápida', error: 'QM-PB-RAPIDEZ', siFuera: 'Bien que la línea marca un cambio. Pero el diagrama no dice nada de rapidez, y este cambio no es una redox: no tiene electrones.' },
-        { id: 'c', texto: 'Depende solo del pH: no tiene electrones', correcta: true },
+        { id: 'rapida', texto: 'Es una redox rápida', error: 'QM-PB-RAPIDEZ', siFuera: 'Bien que la línea marca un cambio. Pero el diagrama no dice nada de rapidez, y este cambio no es una redox: no tiene electrones.' },
+        { id: 'c', texto: 'Depende solo del pH', correcta: true },
         { id: 'todo', texto: 'Ocurre a cualquier pH', error: 'QM-PB-TODO-PH', siFuera: 'Bien que la línea cruza todo el eje vertical. Pero está en un solo pH, cerca de 5,7: a la izquierda hay Zn²⁺ y a la derecha Zn(OH)₂.' },
       ],
       dibujo: MAPA(null, { resalta: 'v' }),

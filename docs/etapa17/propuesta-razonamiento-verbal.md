@@ -164,6 +164,14 @@ La letra correcta se reparte.
    resúmenes. Hay que verlos en su fuente primaria antes de `calidad: 2`.
 10. **«No se puede saber» (o «la tabla no lo dice») es correcta en varios ejercicios de la teoría y en cuatro
     documentos de la práctica**, y trampa en otros: la regla «la que dice no» queda dentro del azar.
+11. **(Auditor, 10 dic) Comienzo propio del `siFuera` cuando el de la familia no calza.** Una trampa puede traer
+    `{ abre, trampa }` en la teoría y `{ abre }` en la práctica; las causas que el documento no nombra pasan de RV47 a
+    RV8 («eso suele pasar»). Descartado: cambiar el código de cada trampa para que calce el comienzo (el error del alumno
+    es el mismo; lo que fallaba era la frase). Decidido por la sesión, Gerson revisa después
+    (`rutinas/auditoria/razonamiento-verbal.textos-discontinuos.md`, M1 a M6).
+12. **(Auditor, 10 dic) «En el mundo» con cautela.** Se quitó «que nunca pasan de cuatro días» (SENAMHI, sin fuente),
+    Playfair queda como «el gráfico de barras más antiguo que se conoce» y la correcta de Matthews dice «en general».
+    El cotejo en la fuente primaria sigue pendiente (decisión 9).
 
 ## Estado al parar (10 dic 2026, retoma de la tarde)
 

@@ -383,3 +383,43 @@ test('los documentos de casos ficticios lo dicen, y ningún aviso público lleva
   // Los gráficos de barras de la idea 2 (donde se comparan cifras) traen la nota del caso ficticio o la del tamaño de cada grupo.
   for (const x of TODOS.filter(y => y.k === 1)) { const b = x.d.hojas[0].barras; if (b) assert.ok(b.nota, `«${x.firma}»: sin nota`); }
 });
+
+// Auditoría del 10 dic: el `siFuera` empieza por lo que pensó bien quien eligió la opción, y ese comienzo tiene que ser
+// verdad para esa opción («Es cierto que podría ser» delante de «32 huevos», «ese número» delante de una opción sin
+// números, «las dos cosas aparecen juntas» cuando una no está en el documento) y no repetirse en lo que sigue.
+test('el comienzo de cada «siFuera» y de cada «La trampa» calza con su opción y no se repite', () => {
+  const palabras5 = s => (s.toLowerCase().match(/[\p{L}]{5,}/gu) || []);
+  const causaEnDoc = (op, doc) => {
+    const m = op.match(/porque (.*)$/i);
+    if (!m) return true;
+    const ws = palabras5(m[1]), d = doc.toLowerCase();
+    return ws.filter(w => d.includes(w)).length * 2 > ws.length;
+  };
+  const casos = [];
+  for (const i of IDEAS) {
+    const pd = textoDoc(i.predice.dibujo.datos);
+    for (const o of i.predice.opciones) casos.push([o, pd, `${i.id} Predice`]);
+    for (let s = 0; s < 12; s++) { const a = i.ahoraTu.generar(s); for (const o of a.opciones) casos.push([o, textoDoc(a.dibujo.datos), `${i.id} «Ahora tú» ${s}`]); }
+  }
+  for (const [o, doc, d] of casos.filter(c => !c[0].correcta)) {
+    const t = o.siFuera;
+    if (t.startsWith('Es cierto que ese número')) assert.ok(/\d/.test(o.texto), `${d}: «${o.texto}» no trae número: ${t}`);
+    if (t.startsWith('Es cierto que podría ser')) assert.ok(!/^(S\/ )?\d+( |$)|con \d/.test(o.texto), `${d}: «${o.texto}» es una lectura de la tabla, no algo que podría ser: ${t}`);
+    if (t.startsWith('Es cierto que las dos cosas aparecen juntas')) assert.ok(causaEnDoc(o.texto, doc), `${d}: la causa de «${o.texto}» no está en el documento: ${t}`);
+    assert.ok(!/así se ve.*así se ven|aparecen junt.*aparecen junt|las dos cosas.*las dos cosas/.test(t), `${d}: ${t}`);
+  }
+  // «La trampa» de los ejemplos de nivel 2: la de una causa, con una causa que está en el documento; la del dato de al lado,
+  // con un dato que es de otra fila o barra (no el doble cuando se pide el triple).
+  for (const i of IDEAS) for (const e of i.ejemplos.filter(x => x.nivel === 2)) {
+    const tr = plano(e.solucion[1].texto), L = tr.match(/: ([A-E]) /)[1], op = e.alternativas[LETRAS.indexOf(L)];
+    if (/junta dos hechos que sí están/.test(tr)) assert.ok(causaEnDoc(op, textoDoc(e.figura.datos)), `${i.id} «${e.titulo}»: ${tr}`);
+    if (/la fila o la barra de al lado/.test(tr)) assert.ok(!/el doble|una vez y media/.test(plano(e.solucion.slice(2).map(p => p.texto))), `${i.id} «${e.titulo}»: ${tr}`);
+  }
+});
+
+// Auditoría del 10 dic: «Una conclusión no agrega causas que nadie midió» (glosario, que se lee antes de jugar) era la
+// respuesta de la Predice de la idea 4 (el riego y la cosecha).
+test('el glosario no dice que una conclusión no agrega causas (la Predice de la idea 4)', () => {
+  const g = JSON.stringify(def.glosario);
+  assert.ok(!/causa[^"]*nadie midió|nadie midió[^"]*causa/.test(g), 'el glosario adelanta la Predice de la idea 4');
+});

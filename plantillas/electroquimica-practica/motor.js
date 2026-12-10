@@ -345,7 +345,7 @@
         paso('datos', 'Los potenciales de reducción de los dos pares.', [`${datoE(x)}   ·   ${datoE(y)}`]),
         paso('regla', 'Se reduce el par de mayor potencial: es el cátodo y va a la derecha. La fem es cátodo menos ánodo, sin multiplicar por los coeficientes.', ['E°celda = E°cátodo − E°ánodo']),
         paso('cuentas', `El cátodo es ${art(k.id)} y el ánodo, ${art(a.id)}.`, [`E°celda = ${sv(k.E)} − ${sv(a.E)} = `, v('f', fFem(c.E))]),
-        paso('sentido', distintos ? `La reacción es ${c.reaccion.texto}. Sus coeficientes igualan electrones, pero no cambian el potencial.` : 'La fem salió positiva y el ánodo quedó a la izquierda: las dos partes de la respuesta dicen lo mismo.', [c.notacion])],
+        paso('sentido', distintos ? 'Los coeficientes de la reacción igualan electrones, pero no cambian el potencial.' : 'La fem salió positiva y el ánodo quedó a la izquierda: las dos partes de la respuesta dicen lo mismo.', distintos ? [c.reaccion.texto] : [c.notacion])],
       respuesta: [c.notacion, '; ', v('f', fFem(c.E))] };
   }
 
@@ -444,7 +444,7 @@
   const D4 = {
     ac: 'Cátodo: el electrodo donde ocurre la reducción. Ánodo: donde ocurre la oxidación',
     agua: 'Agua en el cátodo: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻, a −0,83 V',
-    aguaAn: 'Agua en el ánodo: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻',
+    aguaAn: 'Ánodo: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻',
     cat: 'En el cátodo se reduce la especie de mayor potencial de reducción',
   };
   // Sales fundidas: catión que se reduce a metal y anión que se oxida a halógeno.
@@ -586,7 +586,7 @@
         solucion: [[`La carga es corriente por tiempo. Entre F da los moles de electrones, y cada mol de ${nom(x)} pide ${z === 1 ? '1 mol' : `${z} mol`} de electrones.`],
           [`Q = ${fmt(I)} · ${fmt(s, 0)} = `, v('h', cou(r.Q)), `   ·   m = ${fmt(P.M, 1)} · ${fmt(r.Q, 0)} / (${z} · ${fF}) = `, v('o', correcta)]],
         pasos: [paso('pide', `Piden la masa de ${nom(x)} que se deposita en el cátodo.`),
-          paso('datos', `La corriente, el tiempo en segundos, la masa molar y la semirreacción: cada ion ${P.ox} gana ${e1}.`, [`I = ${fmt(I)} A   ·   t = ${seg(s)}   ·   M = ${fmt(P.M, 1)} g/mol   ·   z = ${z}`]),
+          paso('datos', `La corriente y el tiempo en segundos; M = ${fmt(P.M, 1)} g/mol, y cada ion ${P.ox} gana ${e1}: z = ${z}.`, [`I = ${fmt(I)} A   ·   t = ${seg(s)}`]),
           paso('regla', `La carga es corriente por tiempo. Cada ${fF} C es un mol de electrones, y cada mol de metal pide z moles de electrones.`, ['m = M · Q / (z · F)']),
           paso('cuentas', 'Primero la carga, después los moles de electrones y al final la masa.', [`Q = ${fmt(I)} · ${fmt(s, 0)} = `, v('h', cou(r.Q)), `;   nₑ = ${fmt(r.Q, 0)} / ${fF} = `, v('i', mol(r.molE)), `;   m = ${fmt(r.molE, 4)} / ${z} · ${fmt(P.M, 1)} = `, v('o', correcta)]),
           paso('sentido', 'Unos pocos amperios durante minutos depositan gramos, no kilos.')],
@@ -617,7 +617,7 @@
         solucion: [[`Los moles de ${nom(x)}, por ${z === 1 ? '1' : z}, dan los moles de electrones; por F, la carga. La carga entre la corriente da el tiempo en segundos.`],
           [`Q = ${fmt(r.molE, 4)} · ${fF} = `, v('h', cou(r.Q)), `   ·   t = ${fmt(r.Q, 0)} / ${fmt(I)} = ${fmt(r.s, 0)} s = ${correcta}`]],
         pasos: [paso('pide', 'Piden el tiempo, en minutos, para depositar esa masa.'),
-          paso('datos', `La masa, la corriente, la masa molar y la semirreacción: cada mol de ${nom(x)} pide ${z === 1 ? '1 mol' : `${z} mol`} de electrones.`, ['m = ', v('o', g(m)), `   ·   I = ${fmt(I)} A   ·   M = ${fmt(P.M, 1)} g/mol   ·   z = ${z}`]),
+          paso('datos', `La masa y la corriente; M = ${fmt(P.M, 1)} g/mol, y cada mol de ${nom(x)} pide ${z === 1 ? '1 mol' : `${z} mol`} de electrones: z = ${z}.`, ['m = ', v('o', g(m)), `   ·   I = ${fmt(I)} A`]),
           paso('regla', `Se va de la masa a los moles, de los moles a los electrones y de ahí a la carga: cada mol de electrones lleva ${fF} C. El tiempo es la carga entre la corriente.`, ['t = Q / I']),
           paso('cuentas', 'Moles de metal, moles de electrones, carga y tiempo.', [`n = ${fmt(m, 3)} / ${fmt(P.M, 1)} = ${mol(r.mol)};   nₑ = ${fmt(r.mol, 4)} · ${z} = `, v('i', mol(r.molE)), `;   Q = ${fmt(r.molE, 4)} · ${fF} = `, v('h', cou(r.Q)), `;   t = ${fmt(r.Q, 0)} / ${fmt(I)} = ${fmt(r.s, 0)} s`]),
           paso('sentido', `${fmt(r.s, 0)} s entre 60 son ${correcta}: un baño de taller dura de minutos a horas.`)],
@@ -774,11 +774,11 @@
         err(otras[1] === 'i' ? 'QM-PB-LOS-DOS' : 'QM-PB-SOLO-PH', txt(otras[1], otras[1]), `Bien que relacionas la forma de la línea con lo que cambia. Pero en esta semirreacción ${hay}.`),
         cruz ? err('QM-PB-EJES-2', txt(k, cruz), `Bien la forma de la línea. Pero una línea ${FORMA[k].toLowerCase()} quiere decir que el cambio ${DEP[k]}, no ${DEP[cruz].replace('depende ', '')}.`) : err('QM-PB-EJES-2', txt('i', 'v'), 'Bien la forma: inclinada. Pero no depende solo del pH: en la semirreacción también hay electrones, y por eso cambia con el potencial.'),
       ],
-      solucion: [[`En la semirreacción ${hay}.`], [`${ec}   →   ${FORMA[k].toLowerCase()}`]],
+      solucion: [[`En la semirreacción ${hay}.`], [`${ec}   ·   línea ${FORMA[k].toLowerCase()}`]],
       pasos: [paso('pide', 'Piden la forma de la línea que separa las dos zonas y de qué depende ese cambio.'),
         paso('datos', 'La semirreacción que lleva de una especie a la otra.', [ec]),
         paso('regla', 'Si el cambio tiene electrones, depende del potencial. Si tiene H⁺ u OH⁻, depende del pH. Solo pH: vertical. Solo potencial: horizontal. Los dos: inclinada.'),
-        paso('aplica', `En esta semirreacción ${hay}.`, [`${ec}   →   ${FORMA[k].toLowerCase()}`]),
+        paso('aplica', `En esta semirreacción ${hay}. La línea es ${FORMA[k].toLowerCase()}.`, [ec]),
         paso('sentido', k === 'v' ? 'El metal tiene el mismo estado de oxidación a los dos lados: no es una redox.' : k === 'h' ? 'Es una redox que no gasta ni produce H⁺: da igual que el agua sea ácida o básica.' : 'Al subir el pH hay menos H⁺, y el potencial al que ocurre el cambio baja: por eso la línea se inclina.')],
       respuesta: [correcta] };
   }

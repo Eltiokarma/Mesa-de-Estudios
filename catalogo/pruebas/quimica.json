@@ -2267,32 +2267,32 @@
       "nombreUnidad": "Electroquímica",
       "mide": "La fem de una pila con coeficientes: cátodo menos ánodo, sin multiplicar el potencial",
       "A": {
-        "enunciado": "Una pila se anota Al │ Al³⁺ ║ Cu²⁺ │ Cu; en ella ocurre 2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu. Los potenciales de reducción son E°(Al³⁺/Al) = −1,66 V y E°(Cu²⁺/Cu) = +0,34 V. ¿Cuál es la fem estándar de la pila?",
+        "enunciado": "Una pila se anota Al │ Al³⁺ ║ Ni²⁺ │ Ni; en ella ocurre 2 Al + 3 Ni²⁺ → 2 Al³⁺ + 3 Ni. Los potenciales de reducción son E°(Al³⁺/Al) = −1,66 V y E°(Ni²⁺/Ni) = −0,25 V. ¿Cuál es la fem estándar de la pila?",
         "datos": {
           "anodo": "Al",
-          "catodo": "Cu",
+          "catodo": "Ni",
           "Eanodo": -1.66,
-          "Ecatodo": 0.34
+          "Ecatodo": -0.25
         },
         "opciones": [
           {
-            "texto": "4,34 V",
-            "valor": 4.34,
+            "texto": "2,57 V",
+            "valor": 2.57,
             "error": "fem-multiplica-coeficientes"
           },
           {
-            "texto": "−1,32 V",
-            "valor": -1.32,
+            "texto": "−1,91 V",
+            "valor": -1.91,
             "error": "fem-suma-sin-cambiar-signo"
           },
           {
-            "texto": "2,00 V",
-            "valor": 2.0,
+            "texto": "1,41 V",
+            "valor": 1.41,
             "correcta": true
           },
           {
-            "texto": "−2,00 V",
-            "valor": -2.0,
+            "texto": "−1,41 V",
+            "valor": -1.41,
             "error": "fem-resta-al-reves"
           }
         ]
@@ -2336,7 +2336,7 @@
       "nombreUnidad": "Electroquímica",
       "mide": "Celdas en serie: la misma carga da los mismos moles de electrones, no la misma masa",
       "A": {
-        "enunciado": "Dos celdas electrolíticas están en serie: una con AgNO₃ y otra con CuSO₄. En la primera se depositan 10,8 g de plata (Ag⁺ + e⁻ → Ag; 108 g/mol). En la segunda ocurre Cu²⁺ + 2 e⁻ → Cu (63,5 g/mol). ¿Qué masa de cobre se deposita en ella?",
+        "enunciado": "Un mismo cable une un baño de AgNO₃ con uno de CuSO₄, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 10,8 g de plata (Ag⁺ + e⁻ → Ag; 108 g/mol), ¿cuánto cobre ganó la del segundo (Cu²⁺ + 2 e⁻ → Cu; 63,5 g/mol)?",
         "datos": {
           "primero": "Ag",
           "segundo": "Cu",
@@ -2366,7 +2366,7 @@
         ]
       },
       "B": {
-        "enunciado": "Dos celdas electrolíticas están en serie: una con ZnSO₄ y otra con AgNO₃. En la primera se depositan 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol). En la segunda ocurre Ag⁺ + e⁻ → Ag (108 g/mol). ¿Qué masa de plata se deposita en ella?",
+        "enunciado": "Un mismo cable une un baño de ZnSO₄ con uno de AgNO₃, y la corriente atraviesa los dos. Cuando la pieza del primero ha ganado 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol), ¿cuánto plata ganó la del segundo (Ag⁺ + e⁻ → Ag; 108 g/mol)?",
         "datos": {
           "primero": "Zn",
           "segundo": "Ag",

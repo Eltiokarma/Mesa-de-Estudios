@@ -119,4 +119,9 @@ la forma de la tabla de Lovelace (filas = operaciones, columnas = variables) y l
 - Reserva: `df-01` (bucle «mientras», valor al salir) y `df-02` (operador con paréntesis) en
   `catalogo/pruebas/razonamiento-matematico.json` y `verificar.js`, con seis códigos de error `DF-…` nuevos.
 - Validador con `calidad: 2` simulada, 200 semillas: 0 hallazgos. Regla del papel simulada: 0 fallas.
+- **Arreglo visto en captura (21:30 UTC):** el texto de «La regla» salía con «[object Object]» en las ideas con letras
+  de color (el lector lo pinta como texto plano, `reglaHTML` en `app/teoria.js`); la unidad lo pasa a texto plano al
+  armarse. El validador no lo detecta: conviene una regla que exija `regla.texto` en texto.
+- Segunda corrida de `ecuaciones-ancho`: 43 pantallas sin hallazgos, con dos avisos de tiempo (máquina cargada); la
+  primera corrida, completa, solo dio los dos renglones ya corregidos.
 

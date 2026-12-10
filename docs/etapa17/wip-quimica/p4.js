@@ -170,7 +170,7 @@
       pregunta: {
         texto: '¿Por qué las planchas de cobre puro se llaman cátodos?',
         opciones: [
-          { id: 'c', texto: 'En ellas el Cu²⁺ se reduce y se deposita', correcta: true },
+          { id: 'c', texto: 'En ellas se reduce el Cu²⁺', correcta: true },
           { id: 'positivo', texto: 'Van unidas al polo positivo', error: 'EC3', siFuera: 'Bien que el polo decide. Pero en una electrólisis el cátodo va al polo negativo: el positivo es el de las planchas impuras, que se oxidan.' },
           { id: 'oxida', texto: 'En ellas el cobre se oxida', error: 'QM-PAPEL-REVES', siFuera: 'Bien que en las planchas hay una redox. Pero ahí el Cu²⁺ gana electrones: se reduce, y el electrodo donde ocurre la reducción es el cátodo.' },
         ],

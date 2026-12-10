@@ -219,12 +219,15 @@ Esta unidad no menciona el flujo ni la corriente inducida; el parlante de la ide
     diccionario, todos hipótesis.
 15. **Papel de `carga-en-campo`**: cada problema trae ahora sus Datos (campo `datos`), sin tocar el resto del papel.
 
-## Estado al parar (WIP, 10 dic 2026, retoma 19:52 UTC)
+## Estado al parar (WIP, 10 dic 2026, 20:55 UTC)
 
-- **Hecho en la retoma:** validador simulado con `calidad: 2` en 0 (400 semillas); «tesla» en el glosario (reemplaza a
-  «microtesla» y arregla el aviso de Inducción); todas las figuras miradas y corregidas (rótulos encimados, marcas de
-  campo sobre cargas y flechas, la brújula fuera de la tarjeta con d = 10 cm, los cables paralelos a menos de 5 cm);
-  `nucleo/kit/piezas/fis-iman.test.js` (con `huecos` nuevos en la zona de campo); `contenido/teoria/fisica/magnetismo.test.js`
-  (90 ejemplos, alternativas, «Ahora tú» en 400 semillas, colores, figuras), en verde.
-- **Falta:** práctica `fis-magnetismo`, ficha, bloque `MG`, `mg-01`/`mg-02`, ícono, ecuaciones-ancho, papel, capturas.
+Fases 1 a 5 terminadas; falta el cierre (auditor y lector en frío). **Lista para integrar.**
 
+- **Teoría:** validador simulado con `calidad: 2` en 0 (400 semillas); `teoria.test.js` en verde; `ecuaciones-ancho` sin
+  hallazgos (tres barridos que se completan entre sí; ninguno pudo abrir todas las pantallas por la carga de la máquina).
+  Todas las figuras miradas en hojas propias (`fis-iman`, 300+ figuras) y en la app.
+- **Pruebas nuevas:** `contenido/teoria/fisica/magnetismo.test.js`, `nucleo/kit/piezas/fis-iman.test.js`,
+  `plantillas/fis-magnetismo/generador.test.js`; bloque `MG` en `nucleo/avance.test.js`; `mg-01`/`mg-02` en la reserva.
+- **Práctica:** `plantillas/fis-magnetismo/` (18 tipos, 18 casos, papel de 8); `"rehacer": true` en `magnetismo`; Datos
+  en el papel de `carga-en-campo`; ficha del catálogo con las tres plantillas.
+- **Para Gerson:** «En el mundo» sigue sin fuente primaria abierta (§7); el ícono no se tocó (pasa `icono-respuesta`).

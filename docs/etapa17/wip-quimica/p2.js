@@ -153,7 +153,7 @@
       pasos: [
         { estado: { corte: 0 }, texto: 'En la escala, el par Zn²⁺/Zn está en −0,76 V y el par Ag⁺/Ag en +0,80 V. La plata está más arriba.' },
         { estado: { corte: 1 }, texto: 'Se reduce el par de mayor potencial: el ion Ag⁺ gana electrones y la plata es el cátodo. El zinc se oxida: es el ánodo.', ecuacion: conv(`${C2.oxidacion.texto}${SEP}${C2.reduccion.texto}`) },
-        { estado: { corte: 2 }, texto: 'La fem es la distancia entre los dos pares: el potencial del cátodo menos el del ánodo.', ecuacion: [Ecel, ' = ', volt(0.8), ' − ', Po('(−0,76 V)'), ' = ', femV(C2.E)] },
+        { estado: { corte: 2 }, texto: 'La fem es la distancia entre los dos pares: el potencial del cátodo menos el del ánodo.', ecuacion: [Ecel, ' = ', Po('0,80'), ' − ', Po('(−0,76)'), ' = ', femV(C2.E)] },
         { estado: { corte: 2 }, texto: 'Para igualar los electrones, la semirreacción de la plata se multiplica por 2. Su potencial no cambia: dice cuánto empuja cada electrón, no cuántos pasan.', ecuacion: ['2 Ag⁺ + 2 ', e_, ' → 2 Ag', SEP, E_, ' = ', volt(0.8)] },
         { estado: { corte: 2 }, texto: 'En el juego pasaba lo mismo: cada pila marcaba la distancia entre sus dos pares, sin importar el lado de cada metal.' },
       ],
@@ -174,7 +174,7 @@
       pregunta: {
         texto: '¿Por qué una pila de litio da más voltios que una de zinc?',
         opciones: [
-          { id: 'c', texto: 'Su ánodo está más abajo en la escala de potenciales', correcta: true },
+          { id: 'c', texto: 'Su ánodo está más abajo en la escala', correcta: true },
           { id: 'cantidad', texto: 'Tiene más metal dentro que una de zinc', error: 'QM-FEM-CANTIDAD', siFuera: 'Bien que la pila depende de su metal. Pero los voltios no dependen de cuánto metal hay: una pila grande y una chica del mismo tipo marcan lo mismo. Lo que cuenta es la distancia entre los dos pares.' },
           { id: 'catodo', texto: 'El litio se reduce en el cátodo', error: 'QM-PAPEL-REVES', siFuera: 'Bien que el litio es la clave. Pero su par es el de menor potencial: el litio se oxida, así que es el ánodo, y la fem es la distancia hasta el par del cátodo.' },
         ],

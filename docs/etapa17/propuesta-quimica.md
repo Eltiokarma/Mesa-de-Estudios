@@ -229,14 +229,25 @@ Ca²⁺/Ca −2,87, Na⁺/Na −2,71 y agua −0,83 V (CRC); Kps del Zn(OH)₂, 
 9. **«En el mundo» de la idea 5 sin cifras de energía**: la carga por kilo la calcula el motor con Faraday. Descartada:
    citar los kWh por kilo de aluminio, que cambian según la fuente.
 
-## Estado al parar (WIP, retoma del 10 dic 2026)
+10. **La escala de potenciales rotula cada par con el símbolo del metal** («Zn», «Cu», «H₂») y no con el par entero
+    («Zn²⁺/Zn»): con seis u ocho pares, los rótulos largos se encimaban. El par completo va en el texto, en los Datos y
+    en el `alt`. Descartada: menos pares en la escala.
+11. **Idea 4, Lee:** se dice que el NaCl se funde «a unos 800 °C» (CRC: 801 °C). Descartada: no dar la temperatura.
+12. **«En el mundo» de la idea 2** (pilas de botón de litio de 3 V) y de la 4 (Ilo, cátodos de 99,99 %): cotejados solo con
+    el buscador; la idea 6 (agua ácida de mina) habla en general, sin un río peruano con nombre, porque no se pudo
+    verificar uno. Gerson revisa las fuentes primarias.
+13. **Textos del motor de la práctica acortados** (Pourbaix: `linea-tipo`, `ph-desde-h`, `zona-estable`) para entrar en
+    los topes de 40 palabras; `casos.json` (solo el texto) y `papel.json` regenerados.
+14. **`quim-celda`:** el nombre de la disolución de la celda electrolítica baja a 14 px para no pisar las barras.
+15. **`quimica-conceptos`, problema p6 de papel** (de esta unidad): se le agregan sus Datos (regla `papel-datos`).
 
-Retomado por un constructor nuevo. Partes de trabajo en el scratchpad de la sesión (copia de `docs/etapa17/wip-quimica/`,
-con `p2.js`… y `pglos2.js`… nuevos); al terminar cada idea se copian de vuelta a `docs/etapa17/wip-quimica/`.
+## Estado al parar (WIP, retoma del 10 dic 2026, ~22:30 UTC)
 
-- Idea 2 (`potencial-fem`) escrita y validada (0 problemas en 200 semillas), capturas miradas. La escala de potenciales
-  ahora rotula cada par con el símbolo del metal y reparte los rótulos en filas sin choques (también en la mesa).
-- Ideas 3 (`espontaneidad`) y 4 (`celda-electrolitica`) escritas y validadas (0 en 200 semillas), capturas miradas.
-  `quim-celda`: el rótulo de la disolución de la celda electrolítica baja a 14 px para no pisar las barras.
-- Instalada en `contenido/teoria/quimica/electroquimica.js`: ideas 1 a 4, `estado: 'borrador'`.
-- Falta: ideas 5 y 6, mesa del mapa, prueba propia, ficha, `EQM`, `eqm-01/02`, repaso-tipos, ícono.
+- Las seis ideas escritas, con 15 ejemplos cada una, glosario (dos términos nuevos por idea), «En el mundo» y tres
+  mesas (la nueva: `mapa-libre`, el diagrama del zinc). Instalada en `contenido/teoria/quimica/electroquimica.js`
+  (0.3.0, `estado: 'completa'`, sin `calidad: 2`). Validador con `calidad: 2` simulada: 0 problemas en 200 semillas.
+- `electroquimica.test.js` (9 pruebas, verde); bloque `EQM` en `nucleo/avance.js` con su prueba; `eqm-01` y `eqm-02` en
+  la reserva de `catalogo/pruebas/quimica.json` con su verificador; ficha con `electroquimica-practica` y `"rehacer"` en
+  `celda-galvanica`; Datos en el p6 de papel de `quimica-conceptos`. `repaso-tipos`: no hace falta (la práctica es de
+  una sola unidad). Ícono: sin cambios (no escribe ninguna respuesta).
+- Partes en `docs/etapa17/wip-quimica/` (`node build.js 1,2,3,4,5,6 <destino>` arma la unidad). Se borran al cerrar.

@@ -75,7 +75,7 @@
         { v: 'FVF', por: 'descarta la I sin hacer la cuenta' }, { v: 'FFF', por: 'divide la corriente entre el tiempo' }], 'E');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Un baño de CuSO₄ recibe 2 A durante 1 930 s; Cu²⁺ + 2 e⁻ → Cu. I. La carga es 3 860 C. II. Pasan 0,04 mol de electrones. III. Se depositan 2,54 g de cobre. ¿Qué secuencia es correcta?',
         datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
-        solucion: [{ texto: 'I: 2 · 1 930 = 3 860 C, verdadera. II: 3 860 / 96 500 = 0,04 mol, verdadera. III: con z = 2 son 0,02 mol de cobre, 1,27 g; falsa.' }, al.explica], respuesta: al.respuesta });
+        solucion: [{ texto: 'I y II son verdaderas:', ecuacion: [Q_, ' = 2 A · 1 930 s = ', coul(3860), SEP, ne_, ' = ', coul(3860), ' / 96 500 C/mol = ', molE(0.04)] }, { texto: 'III es falsa: con z = 2 son 0,02 mol de cobre.', ecuacion: [m_, ' = ', moles(0.02), ' · 63,5 g/mol = ', gram(1.27)] }, al.explica], respuesta: al.respuesta });
     }
     return E;
   })();
@@ -157,7 +157,7 @@
       pregunta: {
         texto: '¿Por qué un kilo de aluminio pide tanta carga?',
         opciones: [
-          { id: 'c', texto: 'Cada ion pide tres electrones y sus átomos son livianos', correcta: true },
+          { id: 'c', texto: 'Sus átomos son livianos y piden tres electrones', correcta: true },
           { id: 'voltaje', texto: 'Su potencial de reducción es muy bajo', error: 'QM-VOLTAJE-CARGA', siFuera: 'Bien que el aluminio pide una fuente de muchos voltios. Pero la carga no depende del potencial: depende de los moles de electrones, z = 3 por átomo, y de cuántos átomos hay en un kilo.' },
           { id: 'pesado', texto: 'Sus átomos pesan más que los del cobre', error: 'QM-MASA-MOLAR', siFuera: 'Bien que la masa molar cuenta. Pero el aluminio tiene 27 g/mol y el cobre 63,5 g/mol: en un kilo de aluminio hay más átomos, y cada uno pide tres electrones.' },
         ],

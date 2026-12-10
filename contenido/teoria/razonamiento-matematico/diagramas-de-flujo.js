@@ -1818,6 +1818,10 @@
       ejemplos: ['En la suma, el inverso de 7 es −7, porque 7 + (−7) = 0.', 'En la multiplicación, el inverso de 2 es 1/2, porque 2 × 1/2 = 1.', 'El inverso depende de la operación: no siempre es 1 entre el número.'] },
   );
   const IDEAS = [pasoAPaso, condicion, bucle, contadores, operadores, tablaOp];
+  // El lector pinta el texto de la regla como texto plano (app/teoria.js, reglaHTML): las letras con color se escriben
+  // aquí sin él; en la ecuación de la regla sí llevan su color.
+  const plano = x => (Array.isArray(x) ? x.map(plano).join('') : x && typeof x === 'object' ? String(x.t) : String(x));
+  for (const i of IDEAS) if (Array.isArray(i.regla.texto)) i.regla.texto = plano(i.regla.texto);
 
   // ====================================================================================================================
   return {

@@ -141,7 +141,9 @@
   const absNuevas = (frase, doc) => { const p = palabrasDe(frase), t = palabrasDe(todoDoc(doc)); return ABS.filter(w => p.has(w) && !t.has(w)); };
 
   // Q(doc, preg, bien, porque, malas): una pregunta. preg: la pregunta propia (null: la de su idea). malas = [[familia,
-  // texto, por]]: `por` dice, contra el documento, por qué esa lectura falla (empieza en minúscula y termina en punto).
+  // texto, por, propio]]: `por` dice, contra el documento, por qué esa lectura falla (empieza en minúscula y termina en
+  // punto). `propio` (opcional) = { abre, trampa }: el comienzo del `siFuera` o la frase de «La trampa» cuando el de la
+  // familia no calza con esa opción (auditoría del 10 dic: «Es cierto que podría ser» delante de «32 huevos»).
   function Q(doc, preg, bien, porque, malas) {
     const dd = `«${doc.nombre}»`;
     const todas = [bien, ...malas.map(m => m[1])];
@@ -151,17 +153,17 @@
     const fams = malas.map(m => m[0]);
     if (new Set(fams).size !== fams.length) falla(`${dd}: dos trampas de la misma familia`);
     const inicio = /^([a-z«áéíóúñ\d−]|S\/ |Biomédicas |Norte |Sur |Juliaca |Puno |Ayaviri |Lampa |Juli |Taquile |Capachica |Azángaro |Chucuito |Ácora |Sillustani |Sociales |Letras |Ciencias |Matemática )/;
-    for (const [fam, t, por] of malas) {
+    for (const [fam, t, por, propio] of malas) {
       if (!FAM[fam]) falla(`${dd}: familia ${fam}`);
       if (!inicio.test(por) || !/\.$/.test(por)) falla(`${dd}: el porqué de «${t}» empieza en minúscula y termina en punto`);
-      if (palabras(`${FAM[fam].abre}, pero ${por}`) > 40) falla(`${dd}: el porqué de «${t}» pasa de 40 palabras con su comienzo`);
+      if (palabras(`${(propio && propio.abre) || FAM[fam].abre}, pero ${por}`) > 40) falla(`${dd}: el porqué de «${t}» pasa de 40 palabras con su comienzo`);
       if (fam === 'abs' && !absNuevas(t, doc).length) falla(`${dd}: «${t}» (abs) sin una palabra absoluta que el documento no tenga`);
     }
     if (!inicio.test(porque) || !/\.$/.test(porque)) falla(`${dd}: el porqué de la buena`);
     if (palabras(porque) > 38) falla(`${dd}: el porqué de la buena pasa de 38 palabras`);
-    return { tx: doc, preg, bien, porque, malas: malas.map(([fam, t, por]) => ({ f: fam, t, por, cod: FAM[fam].cod })) };
+    return { tx: doc, preg, bien, porque, malas: malas.map(([fam, t, por, propio]) => Object.assign({ f: fam, t, por, cod: FAM[fam].cod }, propio || {})) };
   }
-  const siFueraDe = m => `${FAM[m.f].abre}, pero ${m.por}`;
+  const siFueraDe = m => `${m.abre || FAM[m.f].abre}, pero ${m.por}`;
   // Las opciones de Predice y de «Ahora tú»: la buena y las n primeras trampas.
   const opcionesDe = (q, n) => [{ id: 'c', texto: q.bien, correcta: true },
     ...q.malas.slice(0, n).map(m => ({ id: `e-${m.f}`, texto: m.t, error: m.cod, siFuera: siFueraDe(m) }))];
@@ -204,7 +206,7 @@
       enunciado: `«${q.tx.nombre}». ${pregDe(I, q)}`,
       alternativas: alts.map(a => a.t),
       figura: fig(figDoc(q.tx), {}),
-      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
+      solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, { texto: [cubre('La trampa'), ': ', mala(primera.L), ` ${primera.m.trampa || FAM[primera.m.f].trampa}`] }, ...descartes(alts).map(texto => ({ texto }))],
       respuesta: [buena(L), ': ', justo(I.si)],
     };
   }
@@ -363,7 +365,7 @@
     'en la fila de la semana 2, la columna «Leche (L)» dice 32; la L del encabezado quiere decir litros.', [
       ['col', '91 litros', '91 está en la columna «Huevos» de esa fila: son huevos, no litros.'],
       ['nada', 'La tabla no da litros', 'el encabezado «Leche (L)» dice que esa columna va en litros.'],
-      ['ext', '32 huevos', 'el número está bien leído; su encabezado dice «Leche (L)»: son litros, no huevos.'],
+      ['ext', '32 huevos', 'su encabezado dice «Leche (L)»: son litros, no huevos.', { abre: 'Bien que leíste el número de la semana 2' }],
     ]),
     Q(D('Trámites', ['mural', 'Entrada de la municipalidad de Ayaviri', 'la municipalidad', 'los vecinos'], {
       tabla: { cols: ['Trámite', 'Ventanilla', 'Costo'], filas: [['Partida', '2', 'S/ 12'], ['Licencia', '4', 'S/ 35'], ['Reclamo', '1', 'gratis']] },
@@ -379,7 +381,7 @@
     'la mensualidad lleva un asterisco, y la nota dice que los hermanos pagan la mitad: la mitad de S/ 30.', [
       ['nota', 'S/ 30', 'ese es el monto de la celda; el asterisco manda a la nota: los hermanos pagan la mitad.'],
       ['vec', 'S/ 20', 'ese es el monto de la matrícula, la fila de arriba.'],
-      ['ext', 'S/ 10', 'la mitad se saca de la mensualidad, que es S/ 30, no de la matrícula.'],
+      ['ext', 'S/ 10', 'la mitad se saca de la mensualidad, que es S/ 30, no de la matrícula.', { abre: 'Bien que sacaste la mitad, como dice la nota' }],
     ]),
     Q(D('Temperatura de la semana', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
       o: ['Medimos la temperatura del aire en grados Celsius (°C).'],
@@ -394,7 +396,7 @@
       tabla: { cols: ['Aula', 'Botellas', 'Papel (kg)'], filas: [['5.º A', '120', '14'], ['5.º B', '95', '21'], ['5.º C', '140', '9']] },
     }), '¿Qué aula juntó más kilos, sumando botellas y papel?', 'No se puede saber: las botellas no están en kilos',
     'el encabezado «Papel (kg)» da kilos, pero «Botellas» cuenta unidades: no se pueden sumar.', [
-      ['ext', '5.º C, con 149 kilos', '149 sale de sumar 140 botellas con 9 kilos de papel: son unidades distintas.'],
+      ['ext', '5.º C, con 149 kilos', '149 sale de sumar 140 botellas con 9 kilos de papel: son unidades distintas.', { abre: 'Bien que sumaste las dos columnas, como pide la pregunta' }],
       ['mun', '5.º A, porque es el aula más grande', 'la tabla no dice el tamaño de las aulas, y las botellas no están en kilos.'],
       ['col', '5.º A, con 120 kilos', '120 está en la columna «Botellas»: son botellas, no kilos.'],
     ]),
@@ -619,7 +621,8 @@
   });
   const P2 = Q(APROB, null, 'En 5.º A aprobó una parte mayor de la sección',
     'el título dice que las barras son porcentajes de cada sección: 60 de cada 100 en 5.º A y 45 de cada 100 en 5.º B.', [
-      ['base', 'En 5.º A aprobaron más alumnos que en 5.º B', 'las barras son partes de cada sección, no alumnos: con la nota, en 5.º A aprobaron 12 y en 5.º B, 18.'],
+      ['base', 'En 5.º A aprobaron más alumnos que en 5.º B', 'las barras son partes de cada sección, no alumnos: con la nota, en 5.º A aprobaron 12 y en 5.º B, 18.',
+        { abre: 'Es cierto que la barra de 5.º A es la más larga' }],
       ['con', 'En 5.º B aprobó una parte mayor de la sección', 'la barra de 5.º B dice 45 %, menos que el 60 % de 5.º A.'],
       ['nada', 'No se pueden comparar: 5.º A y 5.º B tienen distinto tamaño', 'para comparar grupos de distinto tamaño sirve justamente el porcentaje: cuántos de cada 100.'],
     ]);
@@ -630,7 +633,7 @@
       barras: { t: 'Agua en el reservorio (m³)', items: [['Marzo', 950], ['Abril', 920]], max: 960, min: 900, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánta agua menos había en abril que en marzo?', '30 m³ menos',
     'el eje sale de 900, así que se comparan los números: marzo dice 950 m³ y abril, 920 m³.', [
-      ['asp', 'Menos de la mitad', 'así se ven las barras; el eje sale de 900: los números dicen 920 y 950, casi lo mismo.'],
+      ['asp', 'Menos de la mitad', 'el eje sale de 900, y los números dicen 920 y 950, casi lo mismo.'],
       ['con', '50 m³ menos', '50 es lo que la barra de marzo se aleja de 900, el inicio del eje; entre los dos meses hay 30.'],
       ['inv', '30 m³ más', 'abril dice 920, que es menos que los 950 de marzo.'],
       ['ext', '30 m³ menos cada mes', 'el gráfico trae solo dos meses: no dice qué pasa cada mes.'],
@@ -668,7 +671,7 @@
       barras: { t: 'Botellas juntadas (kg)', items: [['5.º A', 32], ['5.º B', 36]], max: 38, min: 30, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánto más juntó 5.º B?', '4 kg más que 5.º A',
     'el eje sale de 30, así que se comparan los números: 36 kg contra 32 kg.', [
-      ['asp', 'El triple que 5.º A', 'así se ven las barras; el eje sale de 30 kg: los números dicen 36 y 32.'],
+      ['asp', 'El triple que 5.º A', 'el eje sale de 30 kg, y los números dicen 36 y 32.'],
       ['con', '6 kg más que 5.º A', '6 es lo que la barra de 5.º B se aleja de 30, el inicio del eje; contra 5.º A son 4.'],
       ['nada', 'No se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
     ]),
@@ -700,7 +703,7 @@
       barras: { t: 'Pasajeros por semana', items: [['Semana 1', 210], ['Semana 2', 240]], max: 250, min: 200, nota: 'Datos de un caso ficticio.' },
     }), null, 'En la semana 2 hubo 30 pasajeros más',
     'el eje sale de 200, así que se comparan los números: 240 contra 210.', [
-      ['asp', 'En la semana 2 hubo el cuádruple de pasajeros', 'así se ven las barras; el eje sale de 200: los números dicen 240 y 210.'],
+      ['asp', 'En la semana 2 hubo el cuádruple de pasajeros', 'el eje sale de 200, y los números dicen 240 y 210.'],
       ['con', 'En la semana 2 hubo 40 pasajeros más', '40 es lo que la barra de la semana 2 se aleja de 200, el inicio del eje.'],
       ['inv', 'En la semana 1 hubo 30 pasajeros más', 'la semana 1 dice 210, menos que los 240 de la semana 2.'],
     ]),
@@ -728,7 +731,7 @@
     [Q(D('Peso de las truchas', ['mural', 'Criadero de Chucuito', 'la asociación de criadores', 'los socios'], {
       barras: { t: 'Peso de una trucha, en gramos (g)', items: [['Poza 1', 410], ['Poza 2', 430]], max: 440, min: 400, nota: 'Datos de un caso ficticio.' },
     }), null, 'Las truchas de la poza 2 pesan 20 g más.', 'el eje sale de 400, así que se comparan los números: 430 g contra 410 g.', [
-      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'así se ven las barras; el eje sale de 400 g: los números dicen 430 g y 410 g.'],
+      ['asp', 'Las truchas de la poza 2 pesan el triple.', 'el eje sale de 400 g, y los números dicen 430 g y 410 g.'],
     ]), 'asp'],
     [Q(D('Alumnos con bicicleta', ['mural', 'Mural del patio', 'el municipio escolar', 'los alumnos'], {
       barras: { t: 'Van al colegio en bicicleta (% de cada grado)', u: ' %', items: [['3.º', 10], ['4.º', 25], ['5.º', 20]], max: 100, min: 0, nota: 'Datos de un caso ficticio.' },
@@ -746,7 +749,7 @@
       barras: { t: 'Papa vendida por feria (sacos)', items: [['Sábado', 52], ['Domingo', 56]], max: 58, min: 50, nota: 'Datos de un caso ficticio.' },
     }), '¿Cuánto más se vendió el domingo que el sábado?', '4 sacos más',
     'el eje sale de 50, así que se comparan los números: 56 sacos contra 52.', [
-      ['asp', 'El triple de sacos', 'así se ven las barras; el eje sale de 50: los números dicen 56 y 52.'],
+      ['asp', 'El triple de sacos', 'el eje sale de 50, y los números dicen 56 y 52.'],
       ['con', '6 sacos más', '6 es lo que la barra del domingo se aleja de 50, el inicio del eje; contra el sábado son 4.'],
     ]),
     Q(D('Cuotas del club', ['mural', 'Mural del club deportivo', 'la tesorería', 'los socios'], {
@@ -760,14 +763,15 @@
       barras: { t: 'Asistentes por día (personas)', items: [['Lunes', 18], ['Miércoles', 24], ['Viernes', 12]], max: 30, min: 0, nota: 'Datos de un caso ficticio.' },
     }), '¿Qué día fue el triple de gente que el viernes?', 'Ningún día llegó al triple',
     'el viernes dice 12 personas, y el triple serían 36; las otras barras dicen 18 y 24.', [
-      ['vec', 'El miércoles', 'el miércoles dice 24, que es el doble de los 12 del viernes, no el triple.'],
+      ['vec', 'El miércoles', 'el miércoles dice 24, que es el doble de los 12 del viernes, no el triple.',
+        { trampa: 'elige la barra más larga; pero esa no llega al triple del viernes.' }],
       ['con', 'El lunes', 'el lunes dice 18, que es una vez y media los 12 del viernes.'],
     ]),
     Q(D('Temperatura al mediodía', ['mural', 'Estación del colegio', 'el club de Ciencias', 'los alumnos'], {
       barras: { t: 'Temperatura al mediodía, en grados Celsius (°C)', items: [['Ayer', 16], ['Hoy', 18]], max: 20, min: 14, nota: 'Datos de un caso ficticio.' },
     }), null, 'Hoy hizo 2 °C más que ayer',
     'el eje sale de 14, así que se comparan los números: 18 °C contra 16 °C.', [
-      ['asp', 'Hoy hizo el doble de calor que ayer', 'así se ven las barras; el eje sale de 14 °C: los números dicen 18 y 16.'],
+      ['asp', 'Hoy hizo el doble de calor que ayer', 'el eje sale de 14 °C, y los números dicen 18 y 16.'],
       ['con', 'Hoy hizo 4 °C más que ayer', '4 es lo que la barra de hoy se aleja de 14, el inicio del eje; contra ayer son 2.'],
     ]),
     Q(D('Refrescos del quiosco', ['mural', 'Quiosco del colegio', 'la cooperativa escolar', 'los alumnos'], {
@@ -783,7 +787,7 @@
       barras: { t: 'Alumnos matriculados', items: [['2023', 480], ['2024', 500], ['2025', 540]], max: 560, min: 460, nota: 'Datos de un caso ficticio.' },
     }), 'Según el gráfico, ¿qué se puede afirmar?', 'De 2023 a 2025, la matrícula subió en 60 alumnos',
     'el eje sale de 460, así que se comparan los números: 540 contra 480.', [
-      ['asp', 'En 2025 hubo el cuádruple de alumnos que en 2023', 'así se ven las barras; el eje sale de 460: los números dicen 540 y 480.'],
+      ['asp', 'En 2025 hubo el cuádruple de alumnos que en 2023', 'el eje sale de 460, y los números dicen 540 y 480.'],
       ['con', 'La matrícula bajó de 2024 a 2025', 'la barra de 2024 dice 500 y la de 2025, 540: subió.'],
       ['abs', 'La matrícula sube todos los años en 20 alumnos', 'de 2023 a 2024 subió 20; de 2024 a 2025 subió 40.'],
       ['nada', 'No se puede comparar: el eje no sale de cero', 'los números están escritos al final de cada barra, y con ellos se compara.'],
@@ -819,7 +823,7 @@
       barras: { t: 'Precio del balón de gas, en soles (S/)', items: [['Enero', 48], ['Julio', 52]], max: 54, min: 46, nota: 'Datos de un caso ficticio.' },
     }), 'Un vecino dice: «El gas cuesta ahora el triple». ¿Qué responde el gráfico?', 'Que subió S/ 4: de S/ 48 a S/ 52',
     'el eje sale de 46, así que se comparan los números: S/ 52 en julio contra S/ 48 en enero.', [
-      ['asp', 'Que tiene razón: la barra de julio mide el triple', 'así se ven las barras; el eje sale de S/ 46: los números dicen 52 y 48.'],
+      ['asp', 'Que tiene razón: la barra de julio mide el triple', 'el eje sale de S/ 46, y los números dicen 52 y 48.'],
       ['con', 'Que subió S/ 6, lo que mide la barra', '6 es lo que la barra de julio se aleja de 46, el inicio del eje; contra enero son 4.'],
       ['inv', 'Que bajó S/ 4 de enero a julio', 'enero dice 48 y julio, 52: subió.'],
       ['nada', 'Que no se sabe: el eje está cortado', 'los números están escritos al final de cada barra.'],
@@ -835,14 +839,14 @@
     hecho: 'El primer gráfico de barras, de 1786',
     parrafos: [
       'En 1786, el escocés William Playfair publicó en Londres un atlas sin mapas: traía más de cuarenta gráficos sobre el comercio de Inglaterra. Casi todos eran líneas que subían y bajaban con el paso de los años.',
-      'De Escocia solo consiguió los datos de un año, y con un solo año no hay línea que trazar. Entonces dibujó diecisiete lugares, uno debajo del otro, y para cada lugar dos barras: una con lo que Escocia le vendió y otra con lo que le compró: así nació el gráfico de barras.',
+      'De Escocia solo consiguió los datos de un año, y con un solo año no hay línea que trazar. Entonces dibujó diecisiete lugares, uno debajo del otro, y para cada lugar dos barras: una con lo que Escocia le vendió y otra con lo que le compró. Es el gráfico de barras más antiguo que se conoce.',
     ],
     pregunta: {
       texto: 'En ese gráfico, cada lugar tiene dos barras. ¿Qué hay que leer antes de comparar la barra de un lugar con la de otro?',
       opciones: [
         { id: 'c', texto: 'Qué mide cada barra: lo vendido o lo comprado', correcta: true },
         { id: 'e1', texto: 'Cuál de todas las barras es la más larga', error: 'RV68', siFuera: 'Es cierto que así se ve el gráfico, pero una barra de ventas y una de compras miden cosas distintas: sus largos no se comparan sin saber antes qué mide cada una.' },
-        { id: 'e2', texto: 'En qué orden están escritos los diecisiete lugares', error: 'RV45', siFuera: 'Bien que fuiste a buscar el dato al documento, pero el orden solo ayuda a ubicar cada lugar. Sin saber si una barra es lo vendido o lo comprado, comparar largos no dice nada.' },
+        { id: 'e2', texto: 'En qué orden están escritos los diecisiete lugares', error: 'RV45', siFuera: 'Bien que fuiste a buscar el dato al documento, pero el orden de los lugares no dice qué mide cada barra. Sin saber si una barra es lo vendido o lo comprado, comparar largos no dice nada.' },
       ],
       porque: 'Dos barras se comparan solo si miden lo mismo. La clave del gráfico dice cuál es la de lo vendido y cuál la de lo comprado.',
     },
@@ -1139,10 +1143,10 @@
       ['ext', 'El escritor regaló ochenta libros a la biblioteca', 'las barras cuentan libros prestados, y ninguna parte habla de regalos.'],
     ]),
     Q(D('Campaña de abrigo', ['mural', 'Mural de 5.º de secundaria', 'los alumnos de 5.º', 'todo el colegio'], {
-      o: ['Juntamos ropa de abrigo para la comunidad de Mañazo.', 'La entregaremos el sábado 12 de julio.'],
+      o: ['Juntamos ropa de abrigo para la comunidad de Mañazo.', 'La entregaremos el sábado 11 de julio.'],
       tabla: { cols: ['Prenda', 'Cantidad'], filas: [['Frazadas', '25'], ['Chompas', '60'], ['Gorros', '40']] },
     }), '¿Qué dato hay que tomar del párrafo, porque la tabla no lo trae?', 'Qué día se entregará la ropa',
-    'la oración 2 dice que será el sábado 12 de julio; la tabla solo trae prendas y cantidades.', [
+    'la oración 2 dice que será el sábado 11 de julio; la tabla solo trae prendas y cantidades.', [
       ['tit', 'Cuántas chompas se juntaron en total', 'ese dato está en la tabla: la fila «Chompas» dice 60.'],
       ['ext', 'Cuántas familias recibirán la ropa de abrigo', 'ninguna de las dos partes da esa cifra.'],
       ['abs', 'Ninguno: la tabla ya lo dice todo', 'la tabla no dice para quién es la ropa ni cuándo se entrega.'],
@@ -1188,7 +1192,7 @@
     hecho: 'El aviso del SENAMHI: mapa y texto',
     parrafos: [
       'Cuando se acerca una helada, una nevada o una lluvia fuerte, el SENAMHI, el servicio que estudia el tiempo en el Perú, publica un aviso. Cada aviso trae un mapa pintado por zonas y un texto corto.',
-      'El mapa dice dónde y qué tan grave: amarillo es un peligro común en la zona; naranja, un fenómeno peligroso; rojo, uno de gran magnitud. El texto dice lo que un color no puede pintar: qué fenómeno es y entre qué fechas se espera, que nunca pasan de cuatro días.',
+      'El mapa dice dónde y qué tan grave: amarillo es un peligro común en la zona; naranja, un fenómeno peligroso; rojo, uno de gran magnitud. El texto dice lo que un color no puede pintar: qué fenómeno es y entre qué fechas se espera.',
     ],
     pregunta: {
       texto: 'El mapa de un aviso pinta Puno de naranja. ¿Qué tienes que leer en el texto para saber cuándo abrigarte?',
@@ -1355,7 +1359,7 @@
     }), null, 'Entre los encuestados, el pan fue lo más común',
     'la barra del pan dice 15 alumnos, el número más alto de la encuesta.', [
       ['abs', 'En el colegio, todos los alumnos traen pan', 'se preguntó solo a 30 alumnos de 2.º A, y 15 no traen pan.'],
-      ['cau', 'Traen pan porque la fruta es más cara en el mercado', 'la encuesta preguntó qué traen, no por qué.'],
+      ['mun', 'Traen pan porque la fruta es más cara en el mercado', 'la encuesta preguntó qué traen, no por qué.'],
       ['con', 'La fruta fue lo más común', 'la barra de la fruta dice 12, menos que los 15 del pan.'],
     ]),
     Q(D('Club de ajedrez', ['mural', 'Mural del patio', 'el club de ajedrez', 'los alumnos'], {
@@ -1363,7 +1367,7 @@
       tabla: { cols: ['Mes', 'Asistentes'], filas: [['Marzo', '18'], ['Abril', '22'], ['Mayo', '27']] },
     }), null, 'La asistencia fue subiendo de marzo a mayo',
     'la tabla dice 18 asistentes en marzo, 22 en abril y 27 en mayo.', [
-      ['cau', 'El cambio de aula hizo subir la asistencia', 'el cambio y la subida aparecen juntos; nadie midió que uno cause lo otro.'],
+      ['cau', 'El cambio de aula hizo subir la asistencia', 'nadie midió que el cambio de aula causara la subida.'],
       ['ext', 'En junio irán más de 30 personas', 'la tabla llega hasta mayo.'],
       ['con', 'En abril fue menos gente que en marzo', 'abril dice 22, más que los 18 de marzo.'],
     ]),
@@ -1381,7 +1385,7 @@
     }), null, 'Todos los alumnos de 5.º C tienen carné',
     'se revisó a los 28 alumnos del aula, y los 28 lo tienen.', [
       ['abs', 'Todos los alumnos del colegio tienen carné', 'se revisó solo a 5.º C.'],
-      ['cau', 'Tienen carné porque les gusta leer', 'la revisión contó carnés, no por qué los sacaron.'],
+      ['mun', 'Tienen carné porque les gusta leer', 'la revisión contó carnés, no por qué los sacaron.'],
       ['con', 'En 5.º C, algunos alumnos no tienen carné', 'la barra «No» dice 0.'],
     ]),
     Q(D('Simulacro por aulas', ['mural', 'Mural de 5.º de secundaria', 'la tutoría', 'los alumnos de 5.º'], {
@@ -1398,7 +1402,7 @@
       barras: { t: 'Árboles plantados', items: [['2023', 25], ['2024', 60]], max: 60, min: 0, nota: 'Datos de un caso ficticio.' },
     }), null, 'El segundo año se plantaron más árboles',
     'las barras dicen 25 árboles en 2023 y 60 en 2024.', [
-      ['cau', 'Se plantó más porque ayudaron los alumnos de primaria', 'las dos cosas pasaron el mismo año; nadie contó cuántos plantó cada grupo.'],
+      ['cau', 'Se plantó más porque ayudaron los alumnos de primaria', 'nadie contó cuántos árboles plantó cada grupo.'],
       ['ext', 'En 2025 se plantarán más de cien árboles nuevos', 'el gráfico llega hasta 2024.'],
       ['abs', 'Todos los alumnos del colegio plantaron un árbol cada uno', 'el gráfico cuenta árboles, no quiénes los plantaron.'],
     ]),
@@ -1441,7 +1445,7 @@
       o: ['Preguntamos a 25 alumnos de 5.º B cuántas horas durmieron anoche.'],
       barras: { t: 'Alumnos de 5.º B', items: [['Hasta 6', 5], ['7 u 8', 14], ['9 o más', 6]], max: 15, min: 0 },
     }), null, 'Más de la mitad durmió 7 u 8 horas',
-    'durmieron 7 u 8 horas 14 de los 25 encuestados, y la mitad serían 12 o 13.', [
+    'durmieron 7 u 8 horas 14 de los 25 encuestados, y la mitad de 25 es 12,5.', [
       ['abs', 'Todos los alumnos del colegio duermen 7 u 8 horas', 'se preguntó a 25 alumnos de un aula, y 11 de ellos durmieron otra cantidad.'],
       ['mun', 'Los que durmieron poco se quedaron con el celular', 'la encuesta preguntó las horas de sueño, no el motivo.'],
     ]),
@@ -1466,7 +1470,7 @@
       tabla: { cols: ['Grado', 'Más de 5 kg'], filas: [['1.º', '2 mochilas'], ['3.º', '4 mochilas'], ['5.º', '7 mochilas']] },
     }), null, 'En 5.º hubo más mochilas de más de 5 kg',
     'en 5.º pasaron de 5 kg 7 de las 10 mochilas; en 3.º, 4, y en 1.º, 2.', [
-      ['cau', 'En 5.º pesan más porque llevan más cursos', 'la tabla cuenta mochilas, no cuántos cursos lleva cada grado.'],
+      ['mun', 'En 5.º pesan más porque llevan más cursos', 'la tabla cuenta mochilas, no cuántos cursos lleva cada grado.'],
       ['abs', 'Todas las mochilas de 5.º pasan de 5 kg', 'pasaron 7 de las 10 que se pesaron.'],
     ]),
     Q(D('Uso de la losa', ['mural', 'Losa deportiva del barrio', 'la junta vecinal', 'los vecinos'], {
@@ -1504,7 +1508,7 @@
       tabla: { cols: ['Año', 'Lluvia', 'Papa'], filas: [['2022', '600 mm', '80 sacos'], ['2023', '450 mm', '60 sacos'], ['2024', '700 mm', '95 sacos']], nota: 'Datos de un caso ficticio.' },
     }), '¿Qué conclusión se sostiene con la tabla?', 'En esos tres años, a más lluvia hubo más cosecha',
     'el año de menos lluvia, 2023, dio menos papa, y el de más lluvia, 2024, dio más.', [
-      ['cau', 'La lluvia es la causa de una buena cosecha', 'la tabla muestra que las dos subieron juntas en esa parcela; no midió el abono, la semilla ni el riego.'],
+      ['cau', 'La lluvia es la causa de una buena cosecha', 'la tabla muestra que las dos subieron y bajaron juntas en esa parcela; no midió el abono, la semilla ni el riego.'],
       ['abs', 'Siempre que llueve más, se cosecha más papa', 'la tabla trae tres años de una sola parcela.'],
       ['ext', 'En 2025 se cosecharán más de 95 sacos', 'la tabla llega hasta 2024.'],
       ['con', 'El año de menos lluvia fue el de mayor cosecha de papa', 'el año de menos lluvia, 2023, dio 60 sacos, el número más bajo.'],
@@ -1540,12 +1544,12 @@
     hecho: 'Las cigüeñas y los bebés de Europa',
     parrafos: [
       'En el año 2000, el investigador inglés Robert Matthews armó una tabla con diecisiete países de Europa. En una columna puso cuántas parejas de cigüeñas anidan en cada país; en otra, cuántos bebés nacen allí cada año.',
-      'Los dos números iban juntos: los países con más cigüeñas tenían más nacimientos. Matthews publicó la tabla con un título en broma, «Las cigüeñas traen a los bebés», en una revista para profesores de estadística. Hay una explicación más simple: un país grande tiene más campo para los nidos y también más gente.',
+      'Los dos números iban juntos: en general, los países con más cigüeñas tenían más nacimientos. Matthews publicó la tabla con un título en broma, «Las cigüeñas traen a los bebés», en una revista para profesores de estadística. Hay una explicación más simple: un país grande tiene más campo para los nidos y también más gente.',
     ],
     pregunta: {
       texto: '¿Qué conclusión se sostiene con la tabla de Matthews?',
       opciones: [
-        { id: 'c', texto: 'Los países con más cigüeñas tenían más nacimientos', correcta: true },
+        { id: 'c', texto: 'En general, los países con más cigüeñas tenían más nacimientos', correcta: true },
         { id: 'e1', texto: 'Las cigüeñas hacen que nazcan más bebés', error: 'RV47', siFuera: 'Es cierto que las dos cosas aparecen juntas, pero la tabla solo las pone lado a lado: nadie midió que una cause la otra, y el tamaño del país puede explicar las dos.' },
         { id: 'e2', texto: 'En todo el mundo, donde hay cigüeñas nacen más bebés', error: 'RV11', siFuera: 'Bien que buscaste apoyo en el documento, pero la tabla trae diecisiete países de Europa: pasar de ellos a todo el mundo va más lejos que los datos.' },
       ],
@@ -1649,7 +1653,7 @@
   const G_4 = [
     { termino: 'conclusión', def: 'Frase que dice qué muestran unos datos; se sostiene si no dice más de lo que se midió.',
       simple: 'Lo que se saca en limpio de unos datos.',
-      ejemplos: ['De «12 de 20 prefieren vóley» sale una conclusión: más de la mitad lo prefiere.', 'Una conclusión no agrega causas que nadie midió.', 'Dos personas pueden sacar conclusiones distintas de un gráfico; solo vale la que los datos sostienen.'],
+      ejemplos: ['De «12 de 20 prefieren vóley» sale una conclusión: más de la mitad lo prefiere.', 'Una conclusión se escribe como una frase corta, que otro puede comparar con los datos.', 'Dos personas pueden sacar conclusiones distintas de un gráfico; solo vale la que los datos sostienen.'],
       formas: ['conclusión', 'conclusiones'], ver: ['encuesta'] },
     { termino: 'encuesta', def: 'Conjunto de preguntas que se hace a un grupo de personas para contar sus respuestas.',
       simple: 'Preguntarle lo mismo a muchas personas y contar qué responden.',
