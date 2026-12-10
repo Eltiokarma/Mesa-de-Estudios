@@ -1,0 +1,157 @@
+{
+  "plantilla": "complejos-practica",
+  "nota": "Un caso por tipo (15 tipos, seis ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "10 dic 2026: tomados del generador y comprobados con el camino propio de generador.test.js (lee cada alternativa de su texto y la compara con complejos calculados como pares de decimales). Además, recalculados a mano con la aritmética compleja de Python, leyendo los números del enunciado (script del constructor, 10 dic): los 15 cumplen.",
+  "casos": [
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "forma-binomica",
+        "tipo": "suma"
+      },
+      "esperado": {
+        "texto": "−11 − 5i"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "forma-binomica",
+        "tipo": "igualdad"
+      },
+      "esperado": {
+        "texto": "15"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "por-i-gira",
+        "tipo": "potencia-i"
+      },
+      "esperado": {
+        "texto": "i"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "por-i-gira",
+        "tipo": "producto"
+      },
+      "esperado": {
+        "texto": "9 + 15i"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "por-i-gira",
+        "tipo": "binomio"
+      },
+      "esperado": {
+        "texto": "32i"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "conjugado-modulo",
+        "tipo": "modulo"
+      },
+      "esperado": {
+        "texto": "√29"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "conjugado-modulo",
+        "tipo": "division"
+      },
+      "esperado": {
+        "texto": "2 − 2i"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "conjugado-modulo",
+        "tipo": "condicion"
+      },
+      "esperado": {
+        "texto": "24i"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "polar",
+        "tipo": "operar-polar"
+      },
+      "esperado": {
+        "texto": "3 cis 75°"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "polar",
+        "tipo": "a-binomica"
+      },
+      "esperado": {
+        "texto": "−3 + 3√3 i"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "raices",
+        "tipo": "potencia-polar"
+      },
+      "esperado": {
+        "texto": "16 cis 160°"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "raices",
+        "tipo": "raiz"
+      },
+      "esperado": {
+        "texto": "3 cis 175°"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "regiones",
+        "tipo": "centro-radio"
+      },
+      "esperado": {
+        "texto": "Centro −4 − 2i y radio 4"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "regiones",
+        "tipo": "distancia"
+      },
+      "esperado": {
+        "texto": "√106"
+      }
+    },
+    {
+      "semilla": 3,
+      "entrada": {
+        "idea": "regiones",
+        "tipo": "extremo"
+      },
+      "esperado": {
+        "texto": "11"
+      }
+    }
+  ]
+}

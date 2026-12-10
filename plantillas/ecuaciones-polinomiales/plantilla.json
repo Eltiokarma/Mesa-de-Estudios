@@ -8,7 +8,8 @@
   ],
   "estado": "borrador",
   "rehacer": [
-    "algebra.ecuaciones-polinomiales"
+    "algebra.ecuaciones-polinomiales",
+    "algebra.numeros-complejos"
   ],
   "version": "0.1.0",
   "generador": "generador.js",
