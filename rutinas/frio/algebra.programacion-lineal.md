@@ -107,3 +107,29 @@ Las tarjetas van numeradas 3, 8 y 14 en cada idea (fácil, media y difícil). To
 - Tarjeta 12 y tarjeta 15: salto «2x = 18 − 8» y «2y = 6 − 4» sin decir que se restan las ecuaciones.
 - Tarjetas 11, 12 y 15: sin dibujo de la región, cuando más falta hace.
 - Tarjeta 02: «2·3 = 6» no dice que y = 0 queda al lado izquierdo.
+
+## Correcciones de la ronda 1 (10 dic)
+
+Las hizo el agente que terminó y auditó la unidad (`rutinas/auditoria/algebra.programacion-lineal.md`).
+
+- **Idea 2 · Juega:** la lectura dice ahora los minutos, como la consigna: «Litros: 5 ≤ 10. Hornilla: 80 min ≤ 140 min».
+  El «Revisemos» de la Predice dice «gasta 120 minutos de hornilla».
+- **Idea 2 · Predice:** se volvió a sacar (con más espera): carga bien. Ahí se presenta x ≤ 8 («Doña Rosa cambia el
+  termo de emoliente por uno de 8 litros»), antes de Mira y de la regla: por eso la regla no cambió en eso.
+- **Idea 2 · La regla:** «(8; 0)», «(8; 2)» y «(6; 4)» se movieron fuera de las rectas (medido con una prueba nueva); la
+  ecuación suma el renglón «x ≥ 0, y ≥ 0», que el «Vale si» pide contar.
+- **Idea 2 · Ahora tú:** Nox dice «Cada punto o cruce, contra todas las restricciones» (sirve para los cuatro tipos).
+- **Idea 3 · Predice (grave):** el dato «El plan (12; 0) deja 36 soles» salió; ahora dice «Un plan (x; y) es x litros de
+  emoliente e y litros de quinua».
+- **Idea 3 · La regla:** la recta Z = 36 termina un poco antes del eje y ya no tapa la flecha (lo mismo en la idea 5).
+- **Idea 4 · La regla:** «Z = 44» sale una sola vez (en el punto); la tabla y Mira traen «(0; 0): 0» y el dibujo, «Z = 0»
+  en el origen; «Z = 40» ya no lo cruza la recta.
+- **Idea 5 · La regla:** «Z = 18» se movió sobre su recta, lejos del eje y.
+- **Idea 5 · Así se resuelve:** el caso de máximo único es a propósito (el tipo «empate» a veces no empata, para que se
+  compare); su último paso ya dice «no empatan. El máximo está solo en …». Sin cambio.
+- **Idea 5 · Juega:** el deslizador ya no dice «3 S/»: la etiqueta es «p: soles por litro de emoliente», sin unidad. Que
+  la app escriba «S/» delante del número queda como pendiente de `app/teoria.js` (no se tocó).
+- **Tarjetas 12 y 15:** el paso dice qué ecuación se resta de cuál («se resta la segunda de la primera y se va y»).
+- **Tarjeta 11 («Costo mínimo»):** lleva su región. **Tarjetas 12 y 15:** sin dibujo, a propósito: a escala sobre la
+  cuadrícula el cruce se lee y regala la respuesta (propuesta, decisión 11).
+- **Tarjeta 02:** «Se prueba (3; 0), con x = 3 e y = 0. A la izquierda queda y, que vale 0», y la cuenta, «0 ≤ 2·3».

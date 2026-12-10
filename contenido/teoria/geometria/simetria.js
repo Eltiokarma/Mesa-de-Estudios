@@ -160,6 +160,8 @@
     for (const p of pts) { xs.push(p[1][0]); ys.push(p[1][1]); }
     if (o.ejeV !== undefined) xs.push(o.ejeV);
     if (o.ejeH !== undefined) ys.push(o.ejeH);
+    if (o.ejeV2 !== undefined) xs.push(o.ejeV2);
+    if (o.ejeH2 !== undefined) ys.push(o.ejeH2);
     if (o.coord !== false) { xs.push(0); ys.push(0); }
     const m = o.margen === undefined ? 1.6 : o.margen;
     const v = o.vista || { x: [Math.min(...xs) - m, Math.max(...xs) + m], y: [Math.min(...ys) - m, Math.max(...ys) + m] };
@@ -1074,6 +1076,7 @@
       return {
         enunciado: `El punto P${par(P)} se refleja en la recta y = ${f(k1)}, y su imagen, en la recta y = ${f(k2)}. ¿Cuál es el punto final P″?`,
         datos: [D.yk, D.orden, D.dpar],
+        dibujo: FG(fig2({ alt: `El punto P${par(P)}, la primera recta y = ${f(k1)}, en turquesa, y la segunda, y = ${f(k2)}`, pts: [['P', P, pc('P', P), 'o']], ejeH: k1, ejeH2: k2, margen: 2.2, alto: 300 })),
         pasos: [
           { tipo: 'pide', texto: 'Piden el punto final, P″: la imagen de la imagen de P.' },
           { tipo: 'datos', texto: `P${par(P)} y dos ejes horizontales, en este orden: primero y = ${f(k1)}, después y = ${f(k2)}.` },
@@ -1120,6 +1123,7 @@
   function casoParalelas(r) {
     const h1 = r.ent(-3, 3), sp = r.ent(1, 4) * r.de([-1, 1]), h2 = h1 + sp, P = [r.ent(-5, 5), r.ent(1, 5) * r.de([-1, 1])], Q = refV(P, h1), R = refV(Q, h2);
     return { pregunta: `El punto P${par(P)} se refleja en la recta x = ${f(h1)}, y su imagen, en la recta x = ${f(h2)}. ¿Cuál es el punto final P″?`, datos: [D.orden, D.per],
+      dibujo: FG(fig2({ alt: `El punto P${par(P)}, la primera recta x = ${f(h1)}, en turquesa, y la segunda, x = ${f(h2)}`, pts: [['P', P, pc('P', P), 'o']], ejeV: h1, ejeV2: h2, margen: 1.4, alto: 260 })),
       opciones: opsT(par(R), [
         { id: 'inicial', texto: par(refV(P, h2)), error: 'GE-SIM-inicial', siFuera: `La fórmula está bien usada, pero sobre P. El segundo reflejo se aplica a la imagen del primero, P′${par(Q)}, no al punto inicial.` },
         { id: 'orden', texto: par([P[0] - 2 * sp, P[1]]), error: 'GE-SIM-orden', siFuera: 'El tamaño de la traslación está bien: el doble de la separación. Pero va del primer eje hacia el segundo, y aquí quedó en sentido contrario.' },

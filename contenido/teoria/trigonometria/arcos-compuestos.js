@@ -708,7 +708,7 @@
     },
     regla: {
       texto: 'El coseno de una suma junta coseno con coseno y seno con seno, y lleva el signo contrario al de la operación: la suma lleva menos y la resta lleva más. El seno de una resta conserva el menos. Estas fórmulas también se leen de derecha a izquierda.',
-      ecuacion: ['cos(', AL, ' ± ', BE, ') = ', dI('cos '), AL, dI(' cos '), BE, ' ∓ ', dO('sen '), AL, dO(' sen '), BE, SEP, 'sen(', AL, ' − ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' − ', dI('cos '), AL, dO(' sen '), BE, SEP, 'cos 105° = cos(60° + 45°)', SEP, 'cos 105° = ', dF('(√2 − √6)/4')],
+      ecuacion: ['cos(', AL, ' ± ', BE, ') =', SEP, dI('cos '), AL, dI(' cos '), BE, ' ∓ ', dO('sen '), AL, dO(' sen '), BE, SEP, 'sen(', AL, ' − ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' − ', dI('cos '), AL, dO(' sen '), BE, SEP, 'cos 105° = cos(60° + 45°)', SEP, 'cos 105° = ', dF('(√2 − √6)/4')],
       condicion: 'α y β son dos ángulos cualesquiera. En «±» y «∓» se lee arriba con arriba: con la suma va el menos.',
       voz: 'En el coseno, el signo va al revés.',
       dibujo: { pieza: 'trig-pos', datos: MIRA2, estado: { corte: 4 } },
@@ -1270,7 +1270,7 @@
     },
     regla: {
       texto: 'Si tres ángulos suman 180°, como los de un triángulo, la suma de sus tangentes es igual a su producto. Si suman 90°, los productos de sus tangentes, tomadas de a dos, suman 1. Las dos igualdades salen de la tangente de una suma, y valen solo con su condición.',
-      ecuacion: ['tan ', dH('A'), ' + tan ', dH('B'), ' + tan ', dH('C'), ' = tan ', dH('A'), ' · tan ', dH('B'), ' · tan ', dH('C'), SEP, '2 + 3 + 1 = 2 · 3 · 1 = ', dF('6'), SEP, 'tan A tan B + tan B tan C', SEP, '+ tan C tan A = 1'],
+      ecuacion: ['tan ', dH('A'), ' + tan ', dH('B'), ' + tan ', dH('C'), SEP, '= tan ', dH('A'), ' · tan ', dH('B'), ' · tan ', dH('C'), SEP, '2 + 3 + 1 = 2 · 3 · 1 = ', dF('6'), SEP, 'tan ', dH('A'), ' tan ', dH('B'), ' + tan ', dH('B'), ' tan ', dH('C'), SEP, '+ tan ', dH('C'), ' tan ', dH('A'), ' = 1'],
       condicion: 'A + B + C = 180° y ninguno mide 90°, para la primera igualdad; A + B + C = 90°, para la segunda.',
       voz: 'Primero mira cuánto suman los tres ángulos.',
       dibujo: { pieza: 'trig-pos', datos: MIRA4, estado: {} },

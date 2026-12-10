@@ -1718,7 +1718,7 @@
       solucion: [{ texto: 'El descuento es lo que falta desde el valor actual hasta el nominal.', ecuacion: [O('2400'), ' − 2000 = ', F('400')] }],
       respuesta: [F('S/ 400')] }),
     ejemplo({ nivel: 1, titulo: 'Hacia adelante',
-      enunciado: 'S/ 5000 puestos al 20 % anual de interés simple llegan a S/ 6000 en un año. ¿Cuál es el valor actual racional de una letra de S/ 6000 a un año, a esa tasa?',
+      enunciado: 'S/ 5000 prestados al 20 % anual de interés simple llegan a S/ 6000 en un año. ¿Cuál es el valor actual racional de una letra de S/ 6000 a un año, a esa tasa?',
       datos: ['Valor actual racional: el dinero que, a interés simple, llega al valor nominal en la fecha.'],
       solucion: [{ texto: 'Es justo la cantidad que crece hasta el nominal: los 5000 que llegan a 6000.', ecuacion: ['5000 × 1,2 = ', O('6000')] }],
       respuesta: [F('S/ 5000')] }),

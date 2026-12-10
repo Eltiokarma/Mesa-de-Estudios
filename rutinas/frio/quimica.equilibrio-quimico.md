@@ -134,3 +134,28 @@ Ninguna tarjeta tiene dibujo, así que no puedo opinar si ayuda o regala la resp
 - Tarjeta 06: la explicación de la alternativa C (0,04) no calza con el error.
 - Tarjeta 15: el Resuelto no escribe las presiones parciales (2, 1 y 1 atm) antes de la cuenta.
 - Tarjeta 18: la viñeta del gas inerte sobra, y «más HI» es ambiguo al aumentar el volumen.
+
+## Correcciones de la ronda 1 (11 dic 2026, auditor del cierre)
+
+| Lo que trabó | Qué se hizo |
+| --- | --- |
+| Equilibrio dinámico, Predice: moléculas sin leyenda | Datos: «En el dibujo, N₂O₄ tiene seis bolitas y NO₂, tres». |
+| Equilibrio dinámico, Mira: 0,36 · 0,25 sin decir qué es, y 0,36 = Kc | Constantes de velocidad nuevas, 0,18 y 0,5 (su cociente sigue siendo Kc = 0,36); cada paso dice qué es cada número: 0,18 · 0,25 = 0,5 · 0,3² = 0,045. |
+| Equilibrio dinámico, Lee: «pardo» y el tubo gris | El texto dice que en el dibujo el pardo es el gris (más oscuro, más NO₂): los objetos van en tinta (dibujo de prueba, Gerson decide). |
+| Kc, Predice: sin horno ni sólido; caja vacía | Las dos cajas traen el CaCO₃ sólido (bloques en el fondo: uno antes, dos después) y el dato que lo nombra; el gas de la segunda sigue con «?». Las incorrectas ahora también dicen un valor (antes solo la correcta traía número). |
+| Kc, Juega: «tubo 3» y «tubo 2» encimados | Los puntos se rotulan 1, 2 y 3; la consigna lo dice y la lectura da los tres valores. |
+| Tabla y α, Mira: dibujo de otro caso | El dibujo es el de los pasos: 5 N₂O₄ y 2 NO₂ → 4 N₂O₄ y 4 NO₂, cada molécula 0,1 mol/L (lo dice el primer paso). |
+| Kp, Predice: «Con argón» solo con argón | La caja se llama «Argón que entra», con «+2 atm de argón». |
+| Kp, Mira: «del juego» con el dibujo del argón | El primer paso habla del tanque dibujado (2 atm de cada gas) y recién después lo compara con el juego. |
+| Kp, La regla: Kp = Kc·(RT)^Δn sin verlo antes | Ya estaba en el último paso de Mira; ahora ese paso calcula también el Δn del hilo (2 − 1 = 1). |
+| Le Chatelier, Mira: dibujo de calentar, texto de comprimir | La recta sigue a los pasos: primero Q = 0,72 al comprimir y su vuelta a Kc = 0,36; después Kc ≈ 0,92 a 120 °C. |
+| Le Chatelier, Predice: rótulo cortado | Rótulo corto «Q = Kc = 0,36». |
+| Cociente Q: «tubo con llave» y el dibujo es un balón | «Un balón con llave» en Lee y «El balón» en la consigna. |
+| Tarjeta 03: «Nada cambia» | Ahora: «Las cantidades no cambian: las dos van al mismo ritmo». |
+| Tarjeta 06: la C (0,04) no calza | Con la ecuación solo invertida ya no se ofrece el error «multiplicar por el factor» (daba el mismo 0,04 que «no invertir»); queda «no invertir», con su explicación. |
+| Tarjeta 15: faltan las presiones parciales | El resuelto las escribe antes de la cuenta («2 atm de PCl₅, 4 atm de PCl₃ y 2 atm de Cl₂»). |
+| Tarjeta 18: viñeta de gas inerte sobrante; «más HI» ambiguo | Los Datos traen solo las reglas de los cambios del caso; la pregunta dice «¿Cuáles terminan con más moles de HI?». |
+| Ninguna tarjeta trae dibujo | Los ejemplos de tabla, recipiente cerrado, recipiente con llave, tanque, jeringa (empujada si se comprime) y mezcla a volumen fijo llevan el objeto de la pieza `quim-equilibrio`, sin números. |
+
+Todo se recalculó aparte (`resolver.py`, 5 997 problemas, 0 diferencias) y las pruebas propias y compartidas están en
+verde. Las capturas nuevas están en el scratchpad de la sesión (`quimica/lector2`).

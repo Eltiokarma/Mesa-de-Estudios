@@ -170,3 +170,13 @@ Cada uno se verifica en su fuente antes de entregar; lo que no se pueda verifica
    la fórmula general (la investigación lo dejaba a decisión del dueño).
 8. **Objetos de prueba** en la pieza nueva `quim-equilibrio`; Gerson decide cuáles reemplaza.
 9. **La hemoglobina sale del Lee** y la altura entra en «En el mundo» de la idea 5 con la presión parcial del O₂.
+10. **Ejemplos con banco propio** (decidido en el cierre, 11 dic; Gerson revisa después): los 90 ejemplos salen del
+    motor de la práctica, pero de un banco «ejemplo» que no comparte casos con «Ahora tú» ni con «Así se resuelve», con un
+    título escrito para cada uno. Descartado: escribirlos a mano fuera del motor (la regla 1 pide que las cuentas salgan
+    del motor).
+11. **Los objetos de la pieza `quim-equilibrio` van en tinta** (decidido en el cierre): el gas pardo se dibuja en gris y
+    Lee lo dice. Descartado: un pardo de verdad, que se confunde con el naranja de la concentración. Si Gerson reemplaza
+    los dibujos de prueba, puede pedir el color real del NO₂.
+12. **Constantes de velocidad del juego de la idea 1: 0,18 y 0,5** (decidido en el cierre, por el lector en frío): su
+    cociente sigue siendo Kc = 0,36, y la velocidad directa ya no repite el número de la constante. Descartado: dejar
+    0,36 y 1.
