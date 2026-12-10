@@ -504,6 +504,30 @@
     "TAL-PIDE-OTRA-da-el-menor": {
      "respaldo": "hipotesis",
      "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
+    },
+    "LGC-DOB-suma-sin-restar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los dos cardinales sin restar los elementos comunes, que quedan contados dos veces"
+    },
+    "TAL-RESTA-DOBLE-resta-dos-veces": {
+     "respaldo": "hipotesis",
+     "describe": "Resta los elementos comunes dos veces, como si hubiera que quitarlos de los dos conjuntos"
+    },
+    "TAL-SUMA-INTER-suma-los-comunes": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los elementos comunes en vez de restarlos"
+    },
+    "LGC-DUP-cuenta-el-repetido": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta dos veces un elemento escrito dos veces en la lista del conjunto"
+    },
+    "LGC-SUB-sin-el-vacio": {
+     "respaldo": "parcial",
+     "describe": "Deja fuera el conjunto vacío al contar los subconjuntos (Zazkis y Gunn 1997, por verificar en el original)"
+    },
+    "TAL-DOBLE-suma-en-vez-de-multiplicar": {
+     "respaldo": "hipotesis",
+     "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
     }
    },
    "pares": [
@@ -1499,6 +1523,26 @@
     "distancia-como-kilos": {
      "respaldo": "hipotesis",
      "describe": "Lee la distancia de un precio a la meta como si fueran kilos (MZ-DIST)"
+    },
+    "LP-cuenta-las-verdaderas": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta las filas en que la fórmula es verdadera cuando se piden las falsas"
+    },
+    "LP-o-como-y": {
+     "respaldo": "parcial",
+     "describe": "Lee el «o» como «y»: exige las dos partes (L-YO, investigación de Lógica proposicional, por verificar)"
+    },
+    "LP-olvida-que-1-no-es-primo": {
+     "respaldo": "hipotesis",
+     "describe": "Toma el 1 por primo y no lo cuenta como contraejemplo"
+    },
+    "LP-antecedente-falso-tambien-falla": {
+     "respaldo": "parcial",
+     "describe": "Cuenta como contraejemplo de un «si…, entonces…» a un elemento que no cumple la condición (L-ANT, por verificar)"
+    },
+    "LP-cuenta-los-que-cumplen": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
     }
    },
    "pares": [
@@ -2524,6 +2568,26 @@
     "CIR-RESTA-FEM": {
      "respaldo": "hipotesis",
      "describe": "Hipótesis: resta las fem de dos baterías que empujan hacia el mismo nudo, como si estuvieran en serie una contra otra."
+    },
+    "MG-mismo-sentido-se-suman": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los campos de dos corrientes del mismo sentido en el punto medio, cuando ahí apuntan a lados contrarios y se restan"
+    },
+    "MG-solo-el-cable-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "Cuenta solo el campo del cable con más corriente y olvida el del otro"
+    },
+    "MG-periodo-crece-con-v": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que con más rapidez la vuelta dura más, porque el círculo es más grande (el período no depende de v)"
+    },
+    "MG-periodo-baja-con-v": {
+     "respaldo": "hipotesis",
+     "describe": "Cree que con más rapidez la vuelta dura menos, como si el radio no cambiara"
+    },
+    "MG-periodo-sin-2pi": {
+     "respaldo": "hipotesis",
+     "describe": "Divide la masa entre la carga y el campo y olvida el 2π del período"
     }
    },
    "pares": [
@@ -3445,6 +3509,30 @@
     "GE-ESP2-otro": {
      "respaldo": "hipotesis",
      "describe": "Da el otro ángulo agudo de la base rectangular"
+    },
+    "GE-POLI5-una-por-esquina": {
+     "respaldo": "hipotesis",
+     "describe": "Al cortar las esquinas de un sólido, suma una arista nueva por esquina en vez de una por cada arista que llegaba a ella"
+    },
+    "GE-POLI5-tres-por-esquina": {
+     "respaldo": "hipotesis",
+     "describe": "Al cortar las esquinas, suma tres aristas nuevas por esquina, como si a todas llegaran tres"
+    },
+    "GE-POLI3": {
+     "respaldo": "hipotesis",
+     "describe": "Toma los lados de todas las caras como aristas: cada arista queda contada dos veces"
+    },
+    "GE-POLI9": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la diagonal del cubo, a√3, para otro segmento que cruza un sólido"
+    },
+    "GE-POLI9-diagonal-cara": {
+     "respaldo": "hipotesis",
+     "describe": "Mide en la cara un segmento que cruza el sólido por dentro: usa la diagonal de una cara, a√2"
+    },
+    "GE-POLI9-centro-cara-propia": {
+     "respaldo": "hipotesis",
+     "describe": "Confunde la cara que contiene al vértice con la que no lo contiene: da la mitad de la diagonal de una cara, a√2/2"
     }
    },
    "pares": [

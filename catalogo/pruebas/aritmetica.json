@@ -582,6 +582,26 @@
     "distancia-como-kilos": {
       "respaldo": "hipotesis",
       "describe": "Lee la distancia de un precio a la meta como si fueran kilos (MZ-DIST)"
+    },
+    "LP-cuenta-las-verdaderas": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta las filas en que la fórmula es verdadera cuando se piden las falsas"
+    },
+    "LP-o-como-y": {
+      "respaldo": "parcial",
+      "describe": "Lee el «o» como «y»: exige las dos partes (L-YO, investigación de Lógica proposicional, por verificar)"
+    },
+    "LP-olvida-que-1-no-es-primo": {
+      "respaldo": "hipotesis",
+      "describe": "Toma el 1 por primo y no lo cuenta como contraejemplo"
+    },
+    "LP-antecedente-falso-tambien-falla": {
+      "respaldo": "parcial",
+      "describe": "Cuenta como contraejemplo de un «si…, entonces…» a un elemento que no cumple la condición (L-ANT, por verificar)"
+    },
+    "LP-cuenta-los-que-cumplen": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta los elementos que cumplen la propiedad en vez de los que no la cumplen"
     }
   },
   "pares": [
@@ -3861,6 +3881,134 @@
             "texto": "20 kg",
             "valor": 20,
             "correcta": true
+          }
+        ]
+      }
+    },
+    {
+      "par": "lp-01",
+      "plantilla": "logica-practica",
+      "unidad": "aritmetica.logica-proposicional",
+      "nombreUnidad": "Lógica proposicional",
+      "mide": "Un condicional es falso solo con el antecedente verdadero y el consecuente falso: contar esas filas en una tabla de 8",
+      "A": {
+        "enunciado": "Se arma la tabla de verdad de (p ∨ q) → r, con sus 8 filas. ¿En cuántas filas es falsa la fórmula?",
+        "datos": {
+          "formula": "(p ∨ q) → r"
+        },
+        "opciones": [
+          {
+            "texto": "5 filas",
+            "valor": 5,
+            "error": "LP-cuenta-las-verdaderas"
+          },
+          {
+            "texto": "3 filas",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "4 filas",
+            "valor": 4,
+            "error": "condicional-como-bicondicional"
+          },
+          {
+            "texto": "1 fila",
+            "valor": 1,
+            "error": "LP-o-como-y"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se arma la tabla de verdad de (p ∨ r) → ~q, con sus 8 filas. ¿En cuántas filas es falsa la fórmula?",
+        "datos": {
+          "formula": "(p ∨ r) → ~q"
+        },
+        "opciones": [
+          {
+            "texto": "1 fila",
+            "valor": 1,
+            "error": "LP-o-como-y"
+          },
+          {
+            "texto": "4 filas",
+            "valor": 4,
+            "error": "condicional-como-bicondicional"
+          },
+          {
+            "texto": "3 filas",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "5 filas",
+            "valor": 5,
+            "error": "LP-cuenta-las-verdaderas"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lp-02",
+      "plantilla": "logica-practica",
+      "unidad": "aritmetica.logica-proposicional",
+      "nombreUnidad": "Lógica proposicional",
+      "mide": "Contraejemplos de un «para todo» con condicional: solo cuentan los elementos que cumplen el «si» y no el «entonces»",
+      "A": {
+        "enunciado": "Sea A el conjunto de los números naturales del 1 al 15. ¿Cuántos elementos de A son contraejemplos de «∀x ∈ A: si x es impar, entonces x es primo»?",
+        "datos": {
+          "desde": 1,
+          "hasta": 15
+        },
+        "opciones": [
+          {
+            "texto": "2 elementos",
+            "valor": 2,
+            "error": "LP-olvida-que-1-no-es-primo"
+          },
+          {
+            "texto": "12 elementos",
+            "valor": 12,
+            "error": "LP-cuenta-los-que-cumplen"
+          },
+          {
+            "texto": "3 elementos",
+            "valor": 3,
+            "correcta": true
+          },
+          {
+            "texto": "10 elementos",
+            "valor": 10,
+            "error": "LP-antecedente-falso-tambien-falla"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Sea A el conjunto de los números naturales del 1 al 21. ¿Cuántos elementos de A son contraejemplos de «∀x ∈ A: si x es impar, entonces x es primo»?",
+        "datos": {
+          "desde": 1,
+          "hasta": 21
+        },
+        "opciones": [
+          {
+            "texto": "14 elementos",
+            "valor": 14,
+            "error": "LP-antecedente-falso-tambien-falla"
+          },
+          {
+            "texto": "4 elementos",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "3 elementos",
+            "valor": 3,
+            "error": "LP-olvida-que-1-no-es-primo"
+          },
+          {
+            "texto": "17 elementos",
+            "valor": 17,
+            "error": "LP-cuenta-los-que-cumplen"
           }
         ]
       }

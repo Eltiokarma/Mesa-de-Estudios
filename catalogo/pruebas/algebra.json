@@ -511,6 +511,30 @@
     "TAL-PIDE-OTRA-da-el-menor": {
       "respaldo": "hipotesis",
       "describe": "Resta el radio al módulo del centro: da el menor |z| del disco, no el mayor que se pide"
+    },
+    "LGC-DOB-suma-sin-restar": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los dos cardinales sin restar los elementos comunes, que quedan contados dos veces"
+    },
+    "TAL-RESTA-DOBLE-resta-dos-veces": {
+      "respaldo": "hipotesis",
+      "describe": "Resta los elementos comunes dos veces, como si hubiera que quitarlos de los dos conjuntos"
+    },
+    "TAL-SUMA-INTER-suma-los-comunes": {
+      "respaldo": "hipotesis",
+      "describe": "Suma los elementos comunes en vez de restarlos"
+    },
+    "LGC-DUP-cuenta-el-repetido": {
+      "respaldo": "hipotesis",
+      "describe": "Cuenta dos veces un elemento escrito dos veces en la lista del conjunto"
+    },
+    "LGC-SUB-sin-el-vacio": {
+      "respaldo": "parcial",
+      "describe": "Deja fuera el conjunto vacío al contar los subconjuntos (Zazkis y Gunn 1997, por verificar en el original)"
+    },
+    "TAL-DOBLE-suma-en-vez-de-multiplicar": {
+      "respaldo": "hipotesis",
+      "describe": "Suma dos casos por elemento (2n) en vez de multiplicarlos (2 elevado a n)"
     }
   },
   "pares": [
@@ -3526,6 +3550,150 @@
             "texto": "13",
             "valor": 13,
             "error": "TAL-SOLO-CENTRO-modulo-del-centro"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lgc-01",
+      "plantilla": "logica-conjuntos-practica",
+      "unidad": "algebra.logica-y-conjuntos",
+      "mide": "Cardinal de la unión de dos conjuntos que comparten elementos (UNI y San Marcos, conjuntos y operaciones)",
+      "A": {
+        "enunciado": "En un salón, 18 alumnos juegan fútbol y 14 juegan vóley; 6 de ellos juegan los dos. ¿Cuántos alumnos juegan al menos uno de los dos deportes?",
+        "datos": {
+          "a": 18,
+          "b": 14,
+          "c": 6
+        },
+        "opciones": [
+          {
+            "texto": "32",
+            "valor": 32,
+            "error": "LGC-DOB-suma-sin-restar"
+          },
+          {
+            "texto": "26",
+            "valor": 26,
+            "correcta": true
+          },
+          {
+            "texto": "38",
+            "valor": 38,
+            "error": "TAL-SUMA-INTER-suma-los-comunes"
+          },
+          {
+            "texto": "20",
+            "valor": 20,
+            "error": "TAL-RESTA-DOBLE-resta-dos-veces"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "En una academia, 15 alumnos llevan inglés y 11 llevan quechua; 4 de ellos llevan los dos. ¿Cuántos alumnos llevan al menos uno de los dos idiomas?",
+        "datos": {
+          "a": 15,
+          "b": 11,
+          "c": 4
+        },
+        "opciones": [
+          {
+            "texto": "18",
+            "valor": 18,
+            "error": "TAL-RESTA-DOBLE-resta-dos-veces"
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "error": "TAL-SUMA-INTER-suma-los-comunes"
+          },
+          {
+            "texto": "22",
+            "valor": 22,
+            "correcta": true
+          },
+          {
+            "texto": "26",
+            "valor": 26,
+            "error": "LGC-DOB-suma-sin-restar"
+          }
+        ]
+      }
+    },
+    {
+      "par": "lgc-02",
+      "plantilla": "logica-conjuntos-practica",
+      "unidad": "algebra.logica-y-conjuntos",
+      "mide": "Número de subconjuntos de un conjunto escrito con un elemento repetido (UNI y San Marcos, conjunto potencia)",
+      "A": {
+        "enunciado": "A = {1, 3, 3, 5, 7, 9}. ¿Cuántos subconjuntos tiene A?",
+        "datos": {
+          "modelo": {
+            "lista": [
+              1,
+              3,
+              3,
+              5,
+              7,
+              9
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "31",
+            "valor": 31,
+            "error": "LGC-SUB-sin-el-vacio"
+          },
+          {
+            "texto": "64",
+            "valor": 64,
+            "error": "LGC-DUP-cuenta-el-repetido"
+          },
+          {
+            "texto": "10",
+            "valor": 10,
+            "error": "TAL-DOBLE-suma-en-vez-de-multiplicar"
+          },
+          {
+            "texto": "32",
+            "valor": 32,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "A = {1, 5, 5, 9}. ¿Cuántos subconjuntos tiene A?",
+        "datos": {
+          "modelo": {
+            "lista": [
+              1,
+              5,
+              5,
+              9
+            ]
+          }
+        },
+        "opciones": [
+          {
+            "texto": "8",
+            "valor": 8,
+            "correcta": true
+          },
+          {
+            "texto": "6",
+            "valor": 6,
+            "error": "TAL-DOBLE-suma-en-vez-de-multiplicar"
+          },
+          {
+            "texto": "16",
+            "valor": 16,
+            "error": "LGC-DUP-cuenta-el-repetido"
+          },
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "LGC-SUB-sin-el-vacio"
           }
         ]
       }

@@ -573,6 +573,27 @@
     // Quien terminó las cuatro de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
     { u: 'quimica.electroquimica', p: 'prediccionEQM', e: 'estudiadaEQM',
       cambian: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'], antes: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'] },
+    // Etapa 17 (10 dic): Poliedros conservó elementos, euler y regulares, los tres con otra Predice, y sumó medidas
+    // (docs/etapa17/propuesta-geometria.md, decisión 2). Quien terminó las tres de antes conserva «Ya la estudié»; la
+    // nueva le queda por hacer.
+    { u: 'geometria.poliedros', p: 'prediccionPOL', e: 'estudiadaPOL',
+      cambian: ['elementos', 'euler', 'regulares'], antes: ['elementos', 'euler', 'regulares'] },
+    // Etapa 17 (10 dic): Campo y fuerza magnética conservó oersted, espira-solenoide, fuerza-carga y fuerza-cable, los
+    // cuatro con otra Predice; sumó iman-brujula y orbita, y cables-paralelos pasó a fuerza-cable
+    // (docs/etapa17/propuesta-fisica.md, decisiones 1 y 9). Quien terminó las cinco de antes conserva «Ya la estudié»;
+    // las dos nuevas le quedan por hacer.
+    { u: 'fisica.magnetismo', p: 'prediccionMG', e: 'estudiadaMG',
+      cambian: ['oersted', 'espira-solenoide', 'fuerza-carga', 'fuerza-cable'], antes: ['oersted', 'espira-solenoide', 'fuerza-carga', 'fuerza-cable', 'cables-paralelos'] },
+    // Etapa 17 (10 dic): Lógica, conjuntos y juegos lógicos conservó sus seis ids, los seis con otra Predice, sin sumar
+    // ideas (docs/etapa17/propuesta-algebra.md). Las predicciones viejas sin huella se vuelven a preguntar, una vez;
+    // quien terminó las seis conserva «Ya la estudié».
+    { u: 'algebra.logica-y-conjuntos', p: 'prediccionLGC', e: 'estudiadaLGC',
+      cambian: ['condicional', 'equivalencias', 'operaciones', 'potencia', 'cuantificadores', 'certezas'], antes: ['condicional', 'equivalencias', 'operaciones', 'potencia', 'cuantificadores', 'certezas'] },
+    // Etapa 17 (10 dic): Lógica proposicional conservó sus cinco ids, los cinco con otra Predice, y sumó proposicion
+    // (docs/etapa17/propuesta-aritmetica.md, decisión 1). Quien terminó las cinco de antes conserva «Ya la estudié»;
+    // la nueva le queda por hacer.
+    { u: 'aritmetica.logica-proposicional', p: 'prediccionLP', e: 'estudiadaLP',
+      cambian: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'], antes: ['conectivos', 'condicional', 'tautologia', 'de-morgan', 'cuantificadores'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.

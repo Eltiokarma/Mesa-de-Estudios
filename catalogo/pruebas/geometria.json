@@ -297,7 +297,31 @@
     "GE-ESP6-resta": {"respaldo": "hipotesis", "describe": "Resta los cuadrados cuando lo pedido es la hipotenusa"},
     "GE-ESP3-arista": {"respaldo": "hipotesis", "describe": "Toma una arista de la base como proyección de la diagonal de la caja"},
     "GE-ESP2": {"respaldo": "hipotesis", "describe": "Lee el ángulo en la base como si fuera el ángulo del espacio"},
-    "GE-ESP2-otro": {"respaldo": "hipotesis", "describe": "Da el otro ángulo agudo de la base rectangular"}
+    "GE-ESP2-otro": {"respaldo": "hipotesis", "describe": "Da el otro ángulo agudo de la base rectangular"},
+    "GE-POLI5-una-por-esquina": {
+      "respaldo": "hipotesis",
+      "describe": "Al cortar las esquinas de un sólido, suma una arista nueva por esquina en vez de una por cada arista que llegaba a ella"
+    },
+    "GE-POLI5-tres-por-esquina": {
+      "respaldo": "hipotesis",
+      "describe": "Al cortar las esquinas, suma tres aristas nuevas por esquina, como si a todas llegaran tres"
+    },
+    "GE-POLI3": {
+      "respaldo": "hipotesis",
+      "describe": "Toma los lados de todas las caras como aristas: cada arista queda contada dos veces"
+    },
+    "GE-POLI9": {
+      "respaldo": "hipotesis",
+      "describe": "Usa la diagonal del cubo, a√3, para otro segmento que cruza un sólido"
+    },
+    "GE-POLI9-diagonal-cara": {
+      "respaldo": "hipotesis",
+      "describe": "Mide en la cara un segmento que cruza el sólido por dentro: usa la diagonal de una cara, a√2"
+    },
+    "GE-POLI9-centro-cara-propia": {
+      "respaldo": "hipotesis",
+      "describe": "Confunde la cara que contiene al vértice con la que no lo contiene: da la mitad de la diagonal de una cara, a√2/2"
+    }
   },
   "pares": [
     {
@@ -3102,6 +3126,134 @@
             "texto": "59°",
             "valor": 59,
             "error": "GE-ESP3-arista"
+          }
+        ]
+      }
+    },
+    {
+      "par": "pol-01",
+      "plantilla": "geo-poliedros",
+      "unidad": "geometria.poliedros",
+      "mide": "Al cortar las esquinas de un sólido, cada esquina deja tantas aristas nuevas como aristas llegaban a ella: se suman a las de antes; ni una ni tres por esquina, ni los lados de todas las caras",
+      "A": {
+        "enunciado": "Un adorno de madera tiene forma de pirámide de base pentagonal. Con un corte plano y pequeño se le quita cada una de sus esquinas, también la punta, y en lugar de cada esquina queda una cara chica. ¿Cuántas aristas tiene el adorno ahora?",
+        "datos": {
+          "modelo": {
+            "n": 5
+          }
+        },
+        "opciones": [
+          {
+            "texto": "16",
+            "valor": 16,
+            "error": "GE-POLI5-una-por-esquina"
+          },
+          {
+            "texto": "28",
+            "valor": 28,
+            "error": "GE-POLI5-tres-por-esquina"
+          },
+          {
+            "texto": "60",
+            "valor": 60,
+            "error": "GE-POLI3"
+          },
+          {
+            "texto": "30",
+            "valor": 30,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un pisapapeles de vidrio tiene forma de pirámide de base cuadrada. Con un corte plano y pequeño se le quita cada una de sus esquinas, también la punta, y en lugar de cada esquina queda una cara chica. ¿Cuántas aristas tiene el pisapapeles ahora?",
+        "datos": {
+          "modelo": {
+            "n": 4
+          }
+        },
+        "opciones": [
+          {
+            "texto": "24",
+            "valor": 24,
+            "correcta": true
+          },
+          {
+            "texto": "48",
+            "valor": 48,
+            "error": "GE-POLI3"
+          },
+          {
+            "texto": "13",
+            "valor": 13,
+            "error": "GE-POLI5-una-por-esquina"
+          },
+          {
+            "texto": "23",
+            "valor": 23,
+            "error": "GE-POLI5-tres-por-esquina"
+          }
+        ]
+      }
+    },
+    {
+      "par": "pol-02",
+      "plantilla": "geo-poliedros",
+      "unidad": "geometria.poliedros",
+      "mide": "La distancia de un vértice de un cubo al centro de una cara que no lo contiene es la hipotenusa de un triángulo rectángulo de catetos a y a√2/2: a√6/2; ni la diagonal de una cara, ni la del cubo, ni la distancia al centro de una cara que sí lo contiene",
+      "A": {
+        "enunciado": "Un dado grande tiene forma de cubo de 8 cm de arista. ¿Qué distancia hay, por dentro, de uno de sus vértices al centro de una cara que no lo contiene? Usa √2 ≈ 1,41, √3 ≈ 1,73 y √6 ≈ 2,45.",
+        "datos": {
+          "a": 8
+        },
+        "opciones": [
+          {
+            "texto": "11,3 cm",
+            "valor": 11.3,
+            "error": "GE-POLI9-diagonal-cara"
+          },
+          {
+            "texto": "9,8 cm",
+            "valor": 9.8,
+            "correcta": true
+          },
+          {
+            "texto": "5,6 cm",
+            "valor": 5.6,
+            "error": "GE-POLI9-centro-cara-propia"
+          },
+          {
+            "texto": "13,8 cm",
+            "valor": 13.8,
+            "error": "GE-POLI9"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una caja de cartón tiene forma de cubo de 12 cm de arista. ¿Qué distancia hay, por dentro, de una de sus esquinas al centro de una cara que no la contiene? Usa √2 ≈ 1,41, √3 ≈ 1,73 y √6 ≈ 2,45.",
+        "datos": {
+          "a": 12
+        },
+        "opciones": [
+          {
+            "texto": "20,8 cm",
+            "valor": 20.8,
+            "error": "GE-POLI9"
+          },
+          {
+            "texto": "8,5 cm",
+            "valor": 8.5,
+            "error": "GE-POLI9-centro-cara-propia"
+          },
+          {
+            "texto": "16,9 cm",
+            "valor": 16.9,
+            "error": "GE-POLI9-diagonal-cara"
+          },
+          {
+            "texto": "14,7 cm",
+            "valor": 14.7,
+            "correcta": true
           }
         ]
       }

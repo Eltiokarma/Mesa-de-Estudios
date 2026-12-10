@@ -1080,6 +1080,15 @@ const V = {
     return { correcta: diag.reduce((t, x) => t * x, 1), errores: { 'MT4-lineal': d.k * d.d0, 'MT24-por-elemento': d.k ** (d.n * d.n) * d.d0, 'TAL-K-CUADRADO-una-fila-de-menos': d.k ** (d.n - 1) * d.d0 } }; },
   'md-02': d => { const el = (X, Y, i, j) => X[i - 1].reduce((t, x, k) => t + x * Y[k][j - 1], 0);
     return { correcta: el(d.A, d.B, d.i, d.j), errores: { 'TAL-ELEMENTO-IJ-fila-y-columna-cambiadas': el(d.A, d.B, d.j, d.i), 'MT1-lugar-por-lugar': d.A[d.i - 1][d.j - 1] * d.B[d.i - 1][d.j - 1], 'MT2-calcula-BA': el(d.B, d.A, d.i, d.j) } }; },
+  // lgc-01 y lgc-02 (reserva, 10 dic, etapa 17 de álgebra: «Lógica, conjuntos y juegos lógicos»). La plantilla
+  // logica-conjuntos-practica no tiene motor: se rehace aquí, contando elementos. lgc-01: n(A ∪ B) armando los dos
+  // conjuntos con a, b y c elementos (los c comunes) y contando la unión; los errores no restan, restan dos veces o suman
+  // los comunes. lgc-02: los subconjuntos se cuentan uno por uno (máscaras de bits) sobre los elementos distintos de la
+  // lista escrita; los errores cuentan el repetido, quitan el vacío o suman en vez de multiplicar.
+  'lgc-01': d => { const A = Array.from({ length: d.a }, (_, i) => i), B = Array.from({ length: d.b }, (_, i) => i + d.a - d.c);
+    return { correcta: new Set([...A, ...B]).size, errores: { 'LGC-DOB-suma-sin-restar': d.a + d.b, 'TAL-RESTA-DOBLE-resta-dos-veces': d.a + d.b - 2 * d.c, 'TAL-SUMA-INTER-suma-los-comunes': d.a + d.b + d.c } }; },
+  'lgc-02': d => { const sub = n => { let k = 0; for (let m = 0; m < 2 ** n; m++) k++; return k; }, n = new Set(d.lista).size;
+    return { correcta: sub(n), errores: { 'LGC-DUP-cuenta-el-repetido': sub(d.lista.length), 'LGC-SUB-sin-el-vacio': sub(n) - 1, 'TAL-DOBLE-suma-en-vez-de-multiplicar': 2 * n } }; },
   // nc-01 y nc-02 (reserva, 10 dic, etapa 16 de álgebra: «Números complejos»). La plantilla complejos-practica no tiene
   // motor: se rehace aquí. nc-01: z · z̄ multiplicando (a + bi)(a − bi) término por término. nc-02: el mayor |z| del disco
   // |z − (a + bi)| ≤ R, recorriendo su borde grado por grado.
@@ -1211,6 +1220,21 @@ const V = {
       if (x === 0 || y === 0 || z === 0) menosUno++; // quitar un interior de n − 1: una sola capa por arista
     }
     return { correcta: alguna, errores: { 'GE13-cuenta-caras': caras, 'GE-RCF12': menosUno, 'GE-RCF12-los-de-adentro': adentro } }; },
+  // pol-01 y pol-02 (10 dic, etapa 17, Poliedros; reserva). geo-poliedros es un generador sin motor: aquí se cuenta
+  // aparte. pol-01: se arma la pirámide arista por arista; al cortar una esquina, cada arista que llegaba a ella deja una
+  // arista nueva (el borde de la cara chica). pol-02 (cambiado por el auditor, 10 dic: el del octaedro repetía el
+  // ejemplo 10 de la idea 4): el cubo de arista 1 por coordenadas, del vértice (0, 0, 0) al centro de la cara x = 1;
+  // los factores se redondean a 1,41, 1,73 y 2,45 como pide el enunciado.
+  'pol-01': d => { const aristas = []; for (let i = 0; i < d.n; i++) aristas.push([i, (i + 1) % d.n], [i, d.n]);
+    const grado = Array(d.n + 1).fill(0); for (const [i, j] of aristas) { grado[i]++; grado[j]++; }
+    const nuevas = grado.reduce((s, g) => s + g, 0), V = d.n + 1, A = aristas.length, despues = A + nuevas;
+    return { correcta: despues, errores: { 'GE-POLI5-una-por-esquina': A + V, 'GE-POLI5-tres-por-esquina': A + 3 * V, 'GE-POLI3': 2 * despues } }; },
+  'pol-02': d => { const P = [0, 1].flatMap(x => [0, 1].flatMap(y => [0, 1].map(z => [x, y, z])));
+    const dd = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), v = P[0], lejos = [1, 0.5, 0.5], cerca = [0, 0.5, 0.5];
+    const r1 = x => Math.round(x * 10) / 10, f = x => Math.round(x * 100) / 100;
+    // El centro de la cara x = 1 (no contiene al vértice) queda a √1,5 = √6/2 de la arista; se redondea con √6 ≈ 2,45.
+    if (Math.abs(dd(v, lejos) - Math.sqrt(6) / 2) > 1e-12) throw new Error('la distancia al centro lejano no es √6/2');
+    return { correcta: r1(d.a * f(Math.sqrt(6)) / 2), errores: { 'GE-POLI9-diagonal-cara': r1(d.a * f(dd(v, P[3]))), 'GE-POLI9': r1(d.a * f(dd(v, P[7]))), 'GE-POLI9-centro-cara-propia': r1(d.a * f(Math.SQRT2) / 2) } }; },
   // ge-01 y ge-02 (10 dic, etapa 16, Rectas y planos en el espacio; reserva). geo-rectas-planos es un generador sin motor:
   // aquí se calcula aparte, con coordenadas. ge-01: se recorre la recta del borde y se toma el punto más cercano al foco.
   // ge-02: el ángulo de la diagonal (a, b, h) con el plano de la base, por su componente vertical, redondeado al grado.
@@ -1368,6 +1392,30 @@ const V = {
     const E = (Math.sin(R(d.p)) - Math.sin(R(d.q))) / (Math.cos(R(d.p)) + Math.cos(R(d.q)));
     if (Math.abs(E - Math.tan(R(h))) > 1e-9) throw new Error('el cociente no es la tangente de la semidiferencia');
     return { correcta: `tan ${h}°`, errores: { 'TT2-semidiferencia-por-semisuma': `tan ${(d.p + d.q) / 2}°`, 'TT4-no-divide-entre-2': `tan ${d.p - d.q}°`, 'TT3-cot-por-tan': `cot ${h}°` } }; },
+
+  // lp-01 y lp-02 (reserva, 10 dic, Etapa 17: «Lógica proposicional»; las formas ya tienen 10 pares). Ítems de la práctica
+  // logica-practica, verificados aquí sin su motor: lp-01 lee la fórmula con un analizador propio y recorre las 8 filas;
+  // lp-02 prueba el condicional en cada número del tramo.
+  'lp-01': d => {
+    const OP = { '∧': (a, b) => a && b, '∨': (a, b) => a || b, '→': (a, b) => !a || b, '↔': (a, b) => a === b };
+    const leer = t => { const tk = t.match(/[pqrs]|~|[∧∨→↔]|[()]/g); let i = 0;
+      const atomo = () => { const x = tk[i++]; if (x === '~') { const a = atomo(); return v => !a(v); } if (x === '(') { const e = expr(); i++; return e; } return v => v[x]; };
+      const expr = () => { const a = atomo(); if (OP[tk[i]]) { const op = OP[tk[i++]], b = atomo(); return v => op(a(v), b(v)); } return a; };
+      const e = expr(); if (i !== tk.length) throw new Error(`no leo ${t}`); return e; };
+    const falsas = t => { const f = leer(t); let n = 0; for (let k = 0; k < 8; k++) if (!f({ p: !(k & 4), q: !(k & 2), r: !(k & 1) })) n++; return n; };
+    const c = falsas(d.formula);
+    return { correcta: c, errores: { 'LP-cuenta-las-verdaderas': 8 - c, 'LP-o-como-y': falsas(d.formula.replace('∨', '∧')), 'condicional-como-bicondicional': falsas(d.formula.replace('→', '↔')) } };
+  },
+  'lp-02': d => {
+    const primo = n => n > 1 && [...Array(n).keys()].slice(2).every(k => n % k);
+    let contra = 0, uno = 0, pares = 0, cumplen = 0;
+    for (let x = d.desde; x <= d.hasta; x++) {
+      const impar = x % 2 === 1;
+      if (impar && !primo(x)) { contra++; if (x !== 1) uno++; } else cumplen++;
+      if (!impar) pares++;
+    }
+    return { correcta: contra, errores: { 'LP-olvida-que-1-no-es-primo': uno, 'LP-antecedente-falso-tambien-falla': contra + pares, 'LP-cuenta-los-que-cumplen': cumplen } };
+  },
 
   // cp-01 y cp-02: coordenadas-polares (reserva).
   'cp-01': d => { const r = motor('coordenadas-polares').aPolares({ x: d.x, y: d.y }), e = r.errores;
@@ -1600,6 +1648,21 @@ const V = {
   'td-02': d => {
     const Q = -d.cede, W = -d.comprime;
     return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
+  },
+
+  // mg-01 y mg-02 (reserva, 10 dic, etapa 17: «Campo y fuerza magnética»). El motor de la escena magnetismo da el campo
+  // en el punto medio de dos cables del mismo sentido (puntoMedio, en T) y el período del giro (movimientoCircular).
+  'mg-01': d => {
+    const r = motor('magnetismo').puntoMedio(d.I1, d.I2, d.dcm / 100), uT = x => x * 1e6;
+    if (r.seSuman) throw new Error('mg-01: las corrientes deben ir en el mismo sentido');
+    return { correcta: uT(r.B), errores: { 'MG-mismo-sentido-se-suman': uT(r.errores.alReves),
+      'MG-usa-la-distancia-entre-cables': uT(r.errores.distanciaEntreCables), 'MG-solo-el-cable-mayor': uT(Math.max(r.B1, r.B2)) } };
+  },
+  'mg-02': d => {
+    const M = motor('magnetismo'), uno = M.movimientoCircular(M.E_CARGA, d.m * 1e-26, d.v * 1e5, d.B), otro = M.movimientoCircular(M.E_CARGA, d.m * 1e-26, d.k * d.v * 1e5, d.B);
+    if (Math.abs(uno.T - otro.T) > 1e-15) throw new Error('mg-02: el período no debería cambiar con la rapidez');
+    const T = otro.T * 1e6;
+    return { correcta: T, errores: { 'MG-periodo-crece-con-v': T * d.k, 'MG-periodo-baja-con-v': T / d.k, 'MG-periodo-sin-2pi': T / (2 * Math.PI) } };
   },
   // cir-01 y cir-02 (reserva, 10 dic, etapa 16: «Corriente eléctrica y circuitos»). Sin motor: la resistencia interna se
   // busca por bisección hasta que la fem menos su caída dé el voltaje medido; en cir-02, el voltaje del nudo se busca por
