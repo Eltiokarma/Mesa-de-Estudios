@@ -182,7 +182,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["trigonometria.arcos-compuestos"],
-      "plantillas": ["identidades-trig", "trig-identidades"],
+      "plantillas": ["trig-multiples", "identidades-trig", "trig-identidades"],
       "investigacion": "docs/investigacion/trigonometria-ideas-erroneas.md"
     },
     {

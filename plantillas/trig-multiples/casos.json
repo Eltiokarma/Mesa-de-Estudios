@@ -1,0 +1,457 @@
+{
+ "plantilla": "trig-multiples",
+ "nota": "Entrada = _datos del generador (con la pregunta tal como la ve el alumno); esperado.texto es la alternativa que el juez propio (juez.js) da por correcta.",
+ "verificacion": "juez.js (10 dic 2026): no usa el generador; cada condición se resuelve por barrido de 0,05° y bisección y la expresión pedida se evalúa en todos los ángulos que cumplen. La alternativa esperada es la única que el juez acepta.",
+ "casos": [
+  {
+   "semilla": "caso-sen-doble-0",
+   "opciones": {
+    "tipo": "sen-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "sen-doble",
+    "nivel": 1,
+    "pregunta": "Si sen x = 15/17 y cos x = −8/17, ¿cuánto vale sen 2x?"
+   },
+   "esperado": {
+    "texto": "−240/289"
+   }
+  },
+  {
+   "semilla": "caso-sen-doble-1",
+   "opciones": {
+    "tipo": "sen-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "sen-doble",
+    "nivel": 1,
+    "pregunta": "Si sen x = 21/29 y cos x = 20/29, ¿cuánto vale sen 2x?"
+   },
+   "esperado": {
+    "texto": "840/841"
+   }
+  },
+  {
+   "semilla": "caso-cos-doble-0",
+   "opciones": {
+    "tipo": "cos-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "cos-doble",
+    "nivel": 2,
+    "pregunta": "Si cos x = −3/4, ¿cuánto vale cos 2x?"
+   },
+   "esperado": {
+    "texto": "1/8"
+   }
+  },
+  {
+   "semilla": "caso-cos-doble-1",
+   "opciones": {
+    "tipo": "cos-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "cos-doble",
+    "nivel": 2,
+    "pregunta": "Si cos x = 4/5, ¿cuánto vale cos 2x?"
+   },
+   "esperado": {
+    "texto": "7/25"
+   }
+  },
+  {
+   "semilla": "caso-suma-doble-0",
+   "opciones": {
+    "tipo": "suma-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "suma-doble",
+    "nivel": 3,
+    "pregunta": "Si sen x − cos x = 1/3, ¿cuánto vale sen 2x?"
+   },
+   "esperado": {
+    "texto": "8/9"
+   }
+  },
+  {
+   "semilla": "caso-suma-doble-1",
+   "opciones": {
+    "tipo": "suma-doble"
+   },
+   "entrada": {
+    "idea": "angulo-doble",
+    "tipo": "suma-doble",
+    "nivel": 3,
+    "pregunta": "Si sen x − cos x = 2/5, ¿cuánto vale sen 2x?"
+   },
+   "esperado": {
+    "texto": "21/25"
+   }
+  },
+  {
+   "semilla": "caso-tan-doble-0",
+   "opciones": {
+    "tipo": "tan-doble"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "tan-doble",
+    "nivel": 1,
+    "pregunta": "Si tan x = 5/2, ¿cuánto vale tan 2x?"
+   },
+   "esperado": {
+    "texto": "−20/21"
+   }
+  },
+  {
+   "semilla": "caso-tan-doble-1",
+   "opciones": {
+    "tipo": "tan-doble"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "tan-doble",
+    "nivel": 1,
+    "pregunta": "Si tan x = 4/3, ¿cuánto vale tan 2x?"
+   },
+   "esperado": {
+    "texto": "−24/7"
+   }
+  },
+  {
+   "semilla": "caso-doble-con-tan-0",
+   "opciones": {
+    "tipo": "doble-con-tan"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "doble-con-tan",
+    "nivel": 2,
+    "pregunta": "Si tan x = 4, ¿cuánto vale cos 2x?"
+   },
+   "esperado": {
+    "texto": "−15/17"
+   }
+  },
+  {
+   "semilla": "caso-doble-con-tan-1",
+   "opciones": {
+    "tipo": "doble-con-tan"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "doble-con-tan",
+    "nivel": 2,
+    "pregunta": "Si tan x = 1/4, ¿cuánto vale cos 2x?"
+   },
+   "esperado": {
+    "texto": "15/17"
+   }
+  },
+  {
+   "semilla": "caso-tan-cuadruple-0",
+   "opciones": {
+    "tipo": "tan-cuadruple"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "tan-cuadruple",
+    "nivel": 3,
+    "pregunta": "Si tan x = −1/3, ¿cuánto vale tan 4x?"
+   },
+   "esperado": {
+    "texto": "−24/7"
+   }
+  },
+  {
+   "semilla": "caso-tan-cuadruple-1",
+   "opciones": {
+    "tipo": "tan-cuadruple"
+   },
+   "entrada": {
+    "idea": "tangente-doble",
+    "tipo": "tan-cuadruple",
+    "nivel": 3,
+    "pregunta": "Si tan x = 1/2, ¿cuánto vale tan 4x?"
+   },
+   "esperado": {
+    "texto": "−24/7"
+   }
+  },
+  {
+   "semilla": "caso-cuadrado-doble-0",
+   "opciones": {
+    "tipo": "cuadrado-doble"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "cuadrado-doble",
+    "nivel": 1,
+    "pregunta": "Si cos 2x = 1/4, ¿cuánto vale sen²x?"
+   },
+   "esperado": {
+    "texto": "3/8"
+   }
+  },
+  {
+   "semilla": "caso-cuadrado-doble-1",
+   "opciones": {
+    "tipo": "cuadrado-doble"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "cuadrado-doble",
+    "nivel": 1,
+    "pregunta": "Si cos 2x = 4/5, ¿cuánto vale sen²x?"
+   },
+   "esperado": {
+    "texto": "1/10"
+   }
+  },
+  {
+   "semilla": "caso-degrada-combo-0",
+   "opciones": {
+    "tipo": "degrada-combo"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "degrada-combo",
+    "nivel": 2,
+    "pregunta": "Si cos 2x = −1/3, ¿cuánto vale E = 6 sen²x + 3 cos²x?"
+   },
+   "esperado": {
+    "texto": "5"
+   }
+  },
+  {
+   "semilla": "caso-degrada-combo-1",
+   "opciones": {
+    "tipo": "degrada-combo"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "degrada-combo",
+    "nivel": 2,
+    "pregunta": "Si cos 2x = 1/3, ¿cuánto vale E = 2 sen²x + cos²x?"
+   },
+   "esperado": {
+    "texto": "4/3"
+   }
+  },
+  {
+   "semilla": "caso-cuarto-0",
+   "opciones": {
+    "tipo": "cuarto"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "cuarto",
+    "nivel": 3,
+    "pregunta": "Si cos 4x = −1/5, ¿cuánto vale E = 16 sen²x cos²x?"
+   },
+   "esperado": {
+    "texto": "12/5"
+   }
+  },
+  {
+   "semilla": "caso-cuarto-1",
+   "opciones": {
+    "tipo": "cuarto"
+   },
+   "entrada": {
+    "idea": "degradacion",
+    "tipo": "cuarto",
+    "nivel": 3,
+    "pregunta": "Si cos 4x = 3/5, ¿cuánto vale E = 16 sen²x cos²x?"
+   },
+   "esperado": {
+    "texto": "4/5"
+   }
+  },
+  {
+   "semilla": "caso-mitad-cuadrado-0",
+   "opciones": {
+    "tipo": "mitad-cuadrado"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-cuadrado",
+    "nivel": 1,
+    "pregunta": "Si cos x = −1/2, ¿cuánto vale sen²(x/2)?"
+   },
+   "esperado": {
+    "texto": "3/4"
+   }
+  },
+  {
+   "semilla": "caso-mitad-cuadrado-1",
+   "opciones": {
+    "tipo": "mitad-cuadrado"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-cuadrado",
+    "nivel": 1,
+    "pregunta": "Si cos x = −1/9, ¿cuánto vale sen²(x/2)?"
+   },
+   "esperado": {
+    "texto": "5/9"
+   }
+  },
+  {
+   "semilla": "caso-mitad-signo-0",
+   "opciones": {
+    "tipo": "mitad-signo"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-signo",
+    "nivel": 2,
+    "pregunta": "Si cos x = −7/9 y 180° < x < 270°, ¿cuánto vale cos(x/2)?"
+   },
+   "esperado": {
+    "texto": "−1/3"
+   }
+  },
+  {
+   "semilla": "caso-mitad-signo-1",
+   "opciones": {
+    "tipo": "mitad-signo"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-signo",
+    "nivel": 2,
+    "pregunta": "Si cos x = −1/9 y 180° < x < 270°, ¿cuánto vale cos(x/2)?"
+   },
+   "esperado": {
+    "texto": "−2/3"
+   }
+  },
+  {
+   "semilla": "caso-mitad-vuelta-0",
+   "opciones": {
+    "tipo": "mitad-vuelta"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-vuelta",
+    "nivel": 3,
+    "pregunta": "Si cos x = −17/25 y 540° < x < 630°, ¿cuánto vale cos(x/2)?"
+   },
+   "esperado": {
+    "texto": "2/5"
+   }
+  },
+  {
+   "semilla": "caso-mitad-vuelta-1",
+   "opciones": {
+    "tipo": "mitad-vuelta"
+   },
+   "entrada": {
+    "idea": "angulo-mitad",
+    "tipo": "mitad-vuelta",
+    "nivel": 3,
+    "pregunta": "Si cos x = 7/9 y 360° < x < 450°, ¿cuánto vale sen(x/2)?"
+   },
+   "esperado": {
+    "texto": "−1/3"
+   }
+  },
+  {
+   "semilla": "caso-triple-0",
+   "opciones": {
+    "tipo": "triple"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "triple",
+    "nivel": 1,
+    "pregunta": "Si cos x = −4/5, ¿cuánto vale cos 3x?"
+   },
+   "esperado": {
+    "texto": "44/125"
+   }
+  },
+  {
+   "semilla": "caso-triple-1",
+   "opciones": {
+    "tipo": "triple"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "triple",
+    "nivel": 1,
+    "pregunta": "Si sen x = 3/4, ¿cuánto vale sen 3x?"
+   },
+   "esperado": {
+    "texto": "9/16"
+   }
+  },
+  {
+   "semilla": "caso-triple-cuadrante-0",
+   "opciones": {
+    "tipo": "triple-cuadrante"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "triple-cuadrante",
+    "nivel": 2,
+    "pregunta": "Si cos x = 3/5 y x está en el cuadrante IV, ¿cuánto vale sen 3x?"
+   },
+   "esperado": {
+    "texto": "−44/125"
+   }
+  },
+  {
+   "semilla": "caso-triple-cuadrante-1",
+   "opciones": {
+    "tipo": "triple-cuadrante"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "triple-cuadrante",
+    "nivel": 2,
+    "pregunta": "Si cos x = 3/5 y x está en el cuadrante IV, ¿cuánto vale sen 3x?"
+   },
+   "esperado": {
+    "texto": "−44/125"
+   }
+  },
+  {
+   "semilla": "caso-cociente-triple-0",
+   "opciones": {
+    "tipo": "cociente-triple"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "cociente-triple",
+    "nivel": 3,
+    "pregunta": "Si cos 2x = −1/3, ¿cuánto vale sen 3x ÷ sen x?"
+   },
+   "esperado": {
+    "texto": "1/3"
+   }
+  },
+  {
+   "semilla": "caso-cociente-triple-1",
+   "opciones": {
+    "tipo": "cociente-triple"
+   },
+   "entrada": {
+    "idea": "angulo-triple",
+    "tipo": "cociente-triple",
+    "nivel": 3,
+    "pregunta": "Si cos 2x = 7/25, ¿cuánto vale cos 3x ÷ cos x?"
+   },
+   "esperado": {
+    "texto": "−11/25"
+   }
+  }
+ ]
+}

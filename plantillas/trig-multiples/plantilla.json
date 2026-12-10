@@ -1,0 +1,20 @@
+{
+  "id": "trig-multiples",
+  "titulo": "Ángulo doble, mitad y triple: doble, tangente del doble, degradación, mitad y triple",
+  "formato": "predicciones",
+  "unidades": [
+    "trigonometria.arcos-multiples"
+  ],
+  "temas": [
+    "Identidades del ángulo doble",
+    "Degradación de potencias",
+    "Ángulo mitad",
+    "Ángulo triple"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

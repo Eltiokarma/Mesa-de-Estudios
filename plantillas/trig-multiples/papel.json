@@ -1,0 +1,85 @@
+{
+  "titulo": "Ángulo doble, mitad y triple: doble, tangente del doble, degradación, mitad y triple: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "La canastilla P de una rueda de radio 1 giró un ángulo x; otra canastilla giró el doble. Si sen x = −4/5 y cos x = −3/5, ¿cuánto vale sen 2x? Datos: sen 2x = 2 sen x cos x. Alternativas: A) 12/25   B) −8/5   C) −24/25   D) 24/25   E) 16/25",
+      "respuesta": "D) 24/25",
+      "pasos": [
+        "sen 2x = 2 · (−4/5) · (−3/5) = 24/25"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El haz de una lámpara giró un ángulo x frente a una pared; otro haz giró el doble. Si tan x = 3/5, ¿cuánto vale tan 2x? Datos: tan 2x = 2 tan x ÷ (1 − tan²x), si tan²x ≠ 1. Alternativas: A) −15/8   B) 15/16   C) 15/8   D) 3   E) 6/5",
+      "respuesta": "C) 15/8",
+      "pasos": [
+        "Numerador: 2 · 3/5 = 6/5. Denominador: 1 − 9/25 = 16/25.",
+        "tan 2x = 6/5 ÷ 16/25 = 15/8"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble. Si cos 2x = 2/5, ¿cuánto vale cos²x? Datos: sen²x = (1 − cos 2x) ÷ 2. cos²x = (1 + cos 2x) ÷ 2. Alternativas: A) 3/5   B) 7/5   C) 3/10   D) 1/5   E) 7/10",
+      "respuesta": "E) 7/10",
+      "pasos": [
+        "cos²x = (1 + 2/5) ÷ 2 = 7/10"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "La canastilla P de una rueda gira un ángulo x, y la canastilla R, el triple. Si cos x = 3/4, ¿cuánto vale cos 3x? Datos: cos 3x = 4 cos³x − 3 cos x. Alternativas: A) 27/64   B) −9/16   C) 9/16   D) 9/4   E) −117/64",
+      "respuesta": "B) −9/16",
+      "pasos": [
+        "El cubo del dato es 27/64.",
+        "cos 3x = 27/16 − 9/4 = −9/16"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "La canastilla P de una rueda giró un ángulo x; otra canastilla giró el doble. Si sen x = 3/7, ¿cuánto vale cos 2x? Datos: cos 2x = cos²x − sen²x = 1 − 2 sen²x = 2 cos²x − 1. Alternativas: A) 6/7   B) 1/7   C) 31/49   D) 40/49   E) −31/49",
+      "respuesta": "C) 31/49",
+      "pasos": [
+        "sen²x = 9/49.",
+        "cos 2x = 1 − 2 · 9/49 = 31/49"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "La canastilla P de una rueda gira un ángulo x, y la canastilla M, la mitad. Si cos x = −7/9 y 90° < x < 180°, ¿cuánto vale cos(x/2)? Datos: cos²(x/2) = (1 + cos x) ÷ 2. Cuadrante I: sen y cos positivos. II: solo sen positivo. III: ninguno. IV: solo cos positivo. Alternativas: A) 1/9   B) −1/3   C) −7/18   D) 1/3   E) 2/9",
+      "respuesta": "D) 1/3",
+      "pasos": [
+        "cos²(x/2) = (1 + (−7/9)) ÷ 2 = 1/9.",
+        "x/2 está entre 45° y 90°, en el cuadrante I: cos(x/2) = 1/3"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un problema de examen sobre el ángulo x. Si sen x + cos x = 1/3, ¿cuánto vale sen 2x? Datos: sen 2x = 2 sen x cos x. sen²x + cos²x = 1. (a + b)² = a² + 2ab + b² y (a − b)² = a² − 2ab + b². Alternativas: A) −4/9   B) 2/3   C) 8/9   D) −8/9   E) 1/9",
+      "respuesta": "D) −8/9",
+      "pasos": [
+        "Al elevar al cuadrado: 1 + sen 2x = 1/9.",
+        "sen 2x = −8/9"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un problema de examen sobre el ángulo x y su triple. Si cos 2x = 5/13, ¿cuánto vale cos 3x ÷ cos x? Datos: cos 3x = 4 cos³x − 3 cos x. cos²x = (1 + cos 2x) ÷ 2. Alternativas: A) −3/13   B) 23/13   C) −19/13   D) 3   E) 10/13",
+      "respuesta": "A) −3/13",
+      "pasos": [
+        "Al dividir queda 4 cos²x − 3 = 2 cos 2x − 1.",
+        "2 · 5/13 − 1 = −3/13"
+      ]
+    }
+  ]
+}

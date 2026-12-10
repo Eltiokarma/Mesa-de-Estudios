@@ -65,12 +65,12 @@ D.registrar('trigonometria', {
       + P.p(P.arco(30, 96, 40, 0, 24), 'd') + P.ac(P.arco(30, 96, 58, 24, 58))
       + P.t(82, 88, 'α', 17) + P.t(76, 46, 'β', 17) + P.c(30, 96, 5, 'tn');
   },
-  // Ángulo doble: el mismo giro θ dos veces.
+  // Ángulo doble: el mismo giro x dos veces.
   'trigonometria.arcos-multiples': P => {
     const [x1, y1] = sobre(30, 98, 106, 28), [x2, y2] = sobre(30, 98, 106, 56);
     return P.l([[30, 98], [148, 98]], 'd') + P.l([[30, 98], [x1, y1]], 'g') + P.l([[30, 98], [x2, y2]])
       + P.p(P.arco(30, 98, 44, 0, 28), 'd') + P.p(P.arco(30, 98, 44, 28, 56), 'd') + P.ac(P.arco(30, 98, 70, 0, 56))
-      + P.t(84, 90, 'θ', 16) + P.t(70, 64, 'θ', 16) + P.t(112, 40, '2θ', 18);
+      + P.t(84, 90, 'x', 16) + P.t(70, 64, 'x', 16) + P.t(112, 40, '2x', 18);
   },
   // Suma a producto: dos flechas iguales en la circunferencia suman un rombo.
   'trigonometria.transformaciones-trigonometricas': P => {

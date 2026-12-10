@@ -5,6 +5,9 @@
   "unidades": [
     "trigonometria.arcos-multiples"
   ],
+  "rehacer": [
+    "trigonometria.arcos-multiples"
+  ],
   "estado": "borrador",
   "version": "0.1.0",
   "generador": "generador.js",

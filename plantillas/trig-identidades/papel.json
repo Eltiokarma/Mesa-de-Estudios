@@ -12,7 +12,23 @@
         "cot 30° = √3, así que E = 2√3.",
         "Control: tan 15° = 2 − √3 y cot 15° = 2 + √3; la resta da 2√3."
       ],
-      "verificar": [{ "fn": "cadena", "args": [{ "n": 1, "x": 15 }], "espera": { "valor": 3.4641016151377544 } }]
+      "verificar": [
+        {
+          "fn": "cadena",
+          "args": [
+            {
+              "n": 1,
+              "x": 15
+            }
+          ],
+          "espera": {
+            "valor": 3.4641016151377544
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p2",
@@ -24,7 +40,25 @@
         "(sen x − cos x)² = 1 − 2 sen x cos x = 1 + 120/169 = 289/169, así que sen x − cos x = ±17/13.",
         "En el II cuadrante sen x > 0 y cos x < 0: sen x − cos x es positivo. Se descarta −17/13 y queda 17/13."
       ],
-      "verificar": [{ "fn": "sumaK", "args": [{ "k": 0.5384615384615384, "dato": "suma", "cuadrante": 2 }], "espera": { "producto": -0.35502958579881655, "otra": 1.3076923076923077 } }]
+      "verificar": [
+        {
+          "fn": "sumaK",
+          "args": [
+            {
+              "k": 0.5384615384615384,
+              "dato": "suma",
+              "cuadrante": 2
+            }
+          ],
+          "espera": {
+            "producto": -0.35502958579881655,
+            "otra": 1.3076923076923077
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p3",
@@ -36,7 +70,23 @@
         "3 + 1/2 + tan C = (3/2)·tan C → (3/2 − 1)·tan C = 7/2 → tan C = 7.",
         "Control: tan(A + B) = (7/2)/(1 − 3/2) = −7 y tan C = −tan(A + B) = 7."
       ],
-      "verificar": [{ "fn": "condicional180", "args": [{ "tanA": 3, "tanB": 0.5 }], "espera": { "tanC": 7 } }]
+      "verificar": [
+        {
+          "fn": "condicional180",
+          "args": [
+            {
+              "tanA": 3,
+              "tanB": 0.5
+            }
+          ],
+          "espera": {
+            "tanC": 7
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p4",
@@ -48,7 +98,26 @@
         "5 sen 2x − 12 cos 2x llega como mucho a √(5² + 12²) = 13 (no a 17: el seno y el coseno no son extremos a la vez).",
         "Altura máxima: 13 + 9 = 22 cm. La menor es −13 + 9 = −4 cm."
       ],
-      "verificar": [{ "fn": "maximo", "args": [{ "m": 10, "n": 24, "c": -3, "cuadrado": "sen" }], "espera": { "max": 22, "min": -4 } }]
+      "verificar": [
+        {
+          "fn": "maximo",
+          "args": [
+            {
+              "m": 10,
+              "n": 24,
+              "c": -3,
+              "cuadrado": "sen"
+            }
+          ],
+          "espera": {
+            "max": 22,
+            "min": -4
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p5",
@@ -60,7 +129,24 @@
         "E = 2·[4 sen 20° sen 40° sen 80°] = 2 sen 60°.",
         "E = 2·(√3/2) = √3."
       ],
-      "verificar": [{ "fn": "tripleProducto", "args": [{ "F": "sen", "x": 20, "k": 8 }], "espera": { "valor": 1.7320508075688772 } }]
+      "verificar": [
+        {
+          "fn": "tripleProducto",
+          "args": [
+            {
+              "F": "sen",
+              "x": 20,
+              "k": 8
+            }
+          ],
+          "espera": {
+            "valor": 1.7320508075688772
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p6",
@@ -73,7 +159,24 @@
         "Las raíces son 1/3 y −9; B es agudo, así que tan B = 1/3 (se descarta −9).",
         "tan C = tan 2B = (2/3)/(1 − 1/9) = 3/4."
       ],
-      "verificar": [{ "fn": "trianguloDoble", "args": [{ "h": 6, "a": 26 }], "espera": { "tanB": 0.3333333333333333, "tanC": 0.75 } }]
+      "verificar": [
+        {
+          "fn": "trianguloDoble",
+          "args": [
+            {
+              "h": 6,
+              "a": 26
+            }
+          ],
+          "espera": {
+            "tanB": 0.3333333333333333,
+            "tanC": 0.75
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p7",
@@ -85,7 +188,27 @@
         "Como 0 ≤ sen²2x ≤ 1: 1/4 ≤ sen⁶x + cos⁶x ≤ 1.",
         "E va de 8·(1/4) − 1 = 1 a 8 − 1 = 7. La diferencia es 6."
       ],
-      "verificar": [{ "fn": "acotar", "args": [{ "modo": "cuartas", "a": 8, "c": -1, "pot": 6 }], "espera": { "max": 7, "min": 1, "dif": 6 } }]
+      "verificar": [
+        {
+          "fn": "acotar",
+          "args": [
+            {
+              "modo": "cuartas",
+              "a": 8,
+              "c": -1,
+              "pot": 6
+            }
+          ],
+          "espera": {
+            "max": 7,
+            "min": 1,
+            "dif": 6
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p8",
@@ -97,7 +220,26 @@
         "6 sen x + 8 cos x = 10 sen(x + 53°), porque √(6² + 8²) = 10, cos 53° = 3/5 y sen 53° = 4/5.",
         "sen(x + 53°) = 1 → x + 53° = 90° → x = 37°."
       ],
-      "verificar": [{ "fn": "terreno", "args": [{ "AB": 6, "AD": 8, "AC": 10, "S": 50 }], "espera": { "x": 37, "phi": 53 } }]
+      "verificar": [
+        {
+          "fn": "terreno",
+          "args": [
+            {
+              "AB": 6,
+              "AD": 8,
+              "AC": 10,
+              "S": 50
+            }
+          ],
+          "espera": {
+            "x": 37,
+            "phi": 53
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     },
     {
       "id": "p9",
@@ -109,7 +251,24 @@
         "csc 405° = csc 45° = √2 (I cuadrante, positivo).",
         "E = 2√2. Control: 202°30′ está en el III cuadrante, donde la tangente es positiva."
       ],
-      "verificar": [{ "fn": "reduccionDoble", "args": [{ "theta": 202.5, "op": "suma" }], "espera": { "valor": 2.8284271247461903 } }]
+      "verificar": [
+        {
+          "fn": "reduccionDoble",
+          "args": [
+            {
+              "theta": 202.5,
+              "op": "suma"
+            }
+          ],
+          "espera": {
+            "valor": 2.8284271247461903
+          }
+        }
+      ],
+      "unidades": [
+        "trigonometria.arcos-multiples"
+      ]
     }
-  ]
+  ],
+  "origen": "Tomado de herramientas/papel-generador.js (10 dic 2026) y completado a mano: cada problema dice de qué unidad es."
 }
