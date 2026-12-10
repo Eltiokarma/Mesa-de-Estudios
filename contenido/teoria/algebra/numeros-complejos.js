@@ -459,7 +459,7 @@
       ['En una de las modalidades del wifi, cada parte puede tomar cuatro valores. Como las dos partes se eligen por separado, salen 16 puntos distintos del plano, y cada punto vale por un grupo de cuatro ceros o unos. El receptor mira en qué punto cayó el pulso y así recupera esos cuatro datos:',
         { linea: ['4 · 4 = 16 puntos'] }],
     ],
-    figura: PL({ ventana: [-4, -4, 4, 4], puntos: QAM.flatMap(a => QAM.map(b => pt([a, b], a === 3 && b === 1 ? 'o' : null, a === 3 && b === 1 ? '3 + i' : ''))),
+    figura: PL({ ventana: [-4, -4, 4, 4], cada: 2, puntos: QAM.flatMap(a => QAM.map(b => pt([a, b], a === 3 && b === 1 ? 'o' : null, a === 3 && b === 1 ? '3 + i' : ''))),
       alt: 'Plano complejo con 16 puntos en cuadrícula: las partes real e imaginaria toman los valores −3, −1, 1 y 3. Está resaltado el punto 3 + i.' }),
     pregunta: {
       texto: 'Una modalidad más rápida deja que cada parte tome 8 valores distintos. ¿Cuántos puntos distintos del plano se pueden enviar?',
@@ -752,10 +752,12 @@
   const MUNDO_2 = {
     hecho: 'Un fractal famoso sale de multiplicar complejos',
     parrafos: [
-      'Las imágenes del conjunto de Mandelbrot, con espirales que se repiten cada vez que uno se acerca, salen de una cuenta muy corta. Se parte de 0 y se repite siempre lo mismo: elevar al cuadrado el complejo que se tiene y sumarle un complejo fijo, que se llama c.',
+      'El conjunto de Mandelbrot es una figura famosa, con espirales que se repiten cada vez que uno se acerca, y sale de una cuenta muy corta. Se parte de 0 y se repite siempre lo mismo: elevar al cuadrado el complejo que se tiene y sumarle un complejo fijo, que se llama c.',
       ['Si los resultados nunca se alejan del origen, el punto c se pinta de negro, y si se escapan, de otro color. Cada cuadrado se calcula distribuyendo y cambiando i² por −1, millones de veces por imagen. Con c = 1 + i, los dos primeros pasos son estos:',
         { linea: ['0² + (1 + i) = 1 + i'] }, { linea: ['(1 + i)² + (1 + i) = 1 + 3i'] }],
     ],
+    figura: PL({ ventana: [-1, -1, 3, 4], flechas: [fl([1, 1], 'o', '1 + i'), fl([1, 3], null, '', { de: [1, 1], discontinua: true })], puntos: [pt([0, 0], null, '0', { hacia: [-1, -1] }), pt([1, 3], null, '1 + 3i', { hacia: [1, 0] })],
+      alt: 'Plano complejo con los dos primeros pasos para c = 1 + i: de 0 se salta a 1 + i y de ahí a 1 + 3i, cada vez más lejos del origen.' }),
     pregunta: {
       texto: 'Con c = i, el primer paso da i. ¿Qué complejo da el segundo paso, que es i² + i?',
       opciones: [
@@ -867,6 +869,8 @@
   function casoModulo(r) {
     const z = [r.noCero(-7, 8), r.noCero(-7, 8)], [a, b] = z, n = norma(z);
     if (Math.abs(a) === Math.abs(b)) return null;
+    // Restar los cuadrados no puede dar casi lo mismo que la correcta (√63 junto a √65; distractor a menos del 2 %).
+    if (Math.sqrt(Math.abs(a * a - b * b)) > 0.98 * Math.sqrt(n)) return null;
     return {
       pregunta: ['¿Cuánto vale el módulo de ', Z, `${ig(fz(z))}?`],
       datos: [DD.mod],
@@ -1454,7 +1458,7 @@
       ],
     },
     regla: {
-      texto: 'Todo complejo distinto de 0 se puede dar con su módulo r y su argumento θ: es la forma polar, z = r cis θ. Al multiplicar, los módulos se multiplican y los argumentos se suman; al dividir, se dividen y se restan. Hay una tercera escritura, la forma exponencial, r·eⁱᶿ: dice lo mismo que r cis θ, con el ángulo en radianes, otra unidad de ángulo en la que π rad = 180°.',
+      texto: 'Todo complejo distinto de 0 se puede dar con su módulo r y su argumento θ: es la forma polar, z = r cis θ. Al multiplicar, los módulos se multiplican y los argumentos se suman; al dividir, se dividen y se restan. La forma exponencial, r·eⁱᶿ, dice lo mismo con θ en radianes, otra unidad: π rad = 180°.',
       ecuacion: ['r cis ', TH, ' = r(cos ', TH, ' + i sen ', TH, ')', SEP, 'a = r cos ', TH, ' ; b = r sen ', TH, SEP, Z, `${ig('6 cis 150°')} ; `, Wt, `${ig('2 cis 30°')}`, SEP, Z, ' ÷ ', Wt, ' = ', MR(cis(3, 120))],
       condicion: 'el complejo no es 0, que no tiene argumento. El argumento se elige según el cuadrante del punto: si solo se mira el triángulo, sale un ángulo del primer cuadrante, que puede ser otro número.',
       voz: 'Al dividir, los largos se dividen y los ángulos se restan.',
@@ -1763,7 +1767,7 @@
     regla: {
       texto: 'Fórmula de De Moivre: al elevar a la n, el módulo se eleva a la n y el argumento se multiplica por n. Al revés, todo complejo distinto de 0 tiene n raíces n-ésimas: todas con el mismo módulo, la raíz n-ésima de r, y con argumentos separados 360° ÷ n. Son los vértices de un polígono regular.',
       ecuacion: ['(r cis ', TH, ')ⁿ = rⁿ cis (n·', TH, ')', SEP, 'argumentos de las raíces: (', TH, ' + 360°·k) ÷ n', SEP, 'u⁴ = 1: ', MR('1, i, −1 y −i')],
-      condicion: 'n es un entero positivo y, en las raíces, r y θ son el módulo y el argumento del número al que se le sacan, y k recorre 0, 1, …, n − 1. Con k = n el argumento ya repite al de k = 0: seguir contando no da raíces nuevas.',
+      condicion: 'n es un entero positivo; en las raíces, r y θ son los del número de partida y k va de 0 a n − 1. Con k = n el argumento ya repite al de k = 0: seguir contando no da raíces nuevas.',
       voz: 'n raíces, repartidas por igual en la vuelta.',
       dibujo: PL(Object.assign({}, CIRC1, { poligonos: [{ puntos: cuadrado, color: 'f' }], puntos: [pt([1, 0], 'f', '1'), pt([0, 1], 'f', 'i'), pt([-1, 0], 'f', '−1'), pt([0, -1], 'f', '−i')] })),
     },
@@ -1809,6 +1813,8 @@
   function casoDistancia(r) {
     const z = [r.noCero(-6, 7), r.noCero(-6, 7)], w = [r.noCero(-6, 7), r.noCero(-6, 7)], d = res(z, w), n = norma(d), s = sum(z, w);
     if (d[0] === 0 || d[1] === 0 || Math.abs(d[0]) === Math.abs(d[1])) return null;
+    // La suma en vez de la resta no puede dar casi lo mismo que la correcta (10 junto a √104).
+    if (Math.abs(Math.sqrt(norma([z[0] + w[0], z[1] + w[1]])) - Math.sqrt(n)) < 0.02 * Math.sqrt(n)) return null;
     return {
       pregunta: ['¿Qué distancia hay entre los puntos ', Z, `${ig(fz(z))} y `, Wt, `${ig(fz(w))} del plano complejo?`],
       datos: [DD.dist, DD.mod],
@@ -1984,7 +1990,7 @@
       ],
       porque: 'La distancia al cráter es el módulo de 9 + 8i. Como 81 + 64 = 145 y 12 · 12 = 144, el mirador queda fuera por muy poco.',
     },
-    fuente: 'Instituto Geofísico del Perú (IGP), Centro Vulcanológico Nacional, reportes vulcanológicos diarios del Sabancaya (por ejemplo, 18 sep 2023 y 19 abr 2024): no acercarse a menos de 12 km del cráter.',
+    fuente: 'IGP, Centro Vulcanológico Nacional: reportes diarios del Sabancaya (18 sep 2023, 19 abr 2024), no acercarse a menos de 12 km.',
     voz: 'Esto pasa de verdad: una región con centro y radio.',
   };
 

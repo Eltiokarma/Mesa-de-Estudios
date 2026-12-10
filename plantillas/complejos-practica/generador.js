@@ -211,6 +211,8 @@
   function modulo(rng) {
     const z = [noCero(rng, -7, 8), noCero(rng, -7, 8)], [a, b] = z, n = norma(z);
     if (Math.abs(a) === Math.abs(b)) return null;
+    // Restar los cuadrados no puede dar casi lo mismo que la correcta (√63 junto a √65; distractor a menos del 2 %).
+    if (Math.sqrt(Math.abs(a * a - b * b)) > 0.98 * Math.sqrt(n)) return null;
     return {
       enunciado: [TZ(), ` = ${fz(z)}.`], pregunta: ['¿Cuánto vale |z|?'],
       datos: [D.mod], correcta: raiz(n),
@@ -352,6 +354,8 @@
   function distancia(rng) {
     const z = [noCero(rng, -6, 7), noCero(rng, -6, 7)], w = [noCero(rng, -6, 7), noCero(rng, -6, 7)], d = [z[0] - w[0], z[1] - w[1]], n = norma(d);
     if (d[0] === 0 || d[1] === 0 || Math.abs(d[0]) === Math.abs(d[1])) return null;
+    // La suma en vez de la resta no puede dar casi lo mismo que la correcta (10 junto a √104).
+    if (Math.abs(Math.sqrt(norma([z[0] + w[0], z[1] + w[1]])) - Math.sqrt(n)) < 0.02 * Math.sqrt(n)) return null;
     return {
       enunciado: [TZ(), ` = ${fz(z)} y `, TW(), ` = ${fz(w)} son dos puntos del plano complejo.`], pregunta: ['¿Qué distancia hay entre ellos?'],
       datos: [D.dist, D.mod], correcta: raiz(n),

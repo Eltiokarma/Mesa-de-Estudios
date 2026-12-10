@@ -117,3 +117,45 @@ test('la lectura de cada juego dice lo que el motor calcula, y la misión se pue
     assert.ok(logra >= 1, `${i.id}: nadie puede cumplir la misión`);
   }
 });
+
+// Auditoría y lector en frío (10 dic 2026; rutinas/auditoria/algebra.numeros-complejos.md y rutinas/frio/): cada prueba
+// falla con la versión del constructor.
+const figuras = x => JSON.stringify(x);
+test('Lee no resuelve la misión: sus ejemplos de módulo y de distancia usan otros números', () => {
+  const lee = id => JSON.stringify(def.ideas.find(i => i.id === id).lee);
+  assert.ok(!/3 \+ 4i/.test(lee('conjugado-modulo')), 'idea 3: |3 + 4i| = 5 es la misión');
+  assert.ok(!/3 \+ 4i/.test(lee('regiones')), 'idea 6: (4 + 3i) − (1 − i) es la misión');
+});
+test('el conjugado z̄ va en violeta en todas las figuras de la idea 3', () => {
+  const i = def.ideas.find(x => x.id === 'conjugado-modulo');
+  const txt = figuras([i.predice.dibujo, i.predice.revelar, i.mira, i.regla.dibujo]);
+  for (const m of txt.matchAll(/"color":"(\w)","rotulo":"z̄"/g)) assert.equal(m[1], 'f');
+  assert.ok(/"rotulo":"z̄"/.test(txt));
+});
+test('Datos sin el paso hecho: la potencia de potencia no trae el exponente de la pregunta; u² no es «lo que se busca»', () => {
+  for (const i of def.ideas) for (const e of i.ejemplos) {
+    const exp = plano(e.enunciado).match(/\)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?/), dato = (e.datos || []).map(plano).find(d => /potencia de potencia/.test(d));
+    if (exp && dato) assert.ok(!dato.includes(`x${exp[1]}`), `${i.id}: ${dato}`);
+    assert.ok(!(e.datos || []).map(plano).includes('u es el complejo que se busca') || !/u²/.test(plano(e.enunciado)), `${i.id}: ${plano(e.enunciado)}`);
+  }
+});
+test('«En el mundo»: 60 Hz son 60 idas y vueltas por segundo, no 60 cambios de sentido; el Sabancaya con sus reportes fechados', () => {
+  const m3 = JSON.stringify(def.ideas[2].mundo), m6 = JSON.stringify(def.ideas[5].mundo);
+  assert.ok(!/cambia de sentido 60 veces/.test(m3));
+  assert.ok(/2023/.test(m6) && /2024/.test(m6));
+});
+test('la voz de «Ahora tú» sirve para todos sus tipos', () => {
+  assert.ok(!/Distribuye/.test(def.ideas[1].ahoraTu.voz), 'idea 2: también hay potencias de i');
+  assert.ok(!/lo que se resta a z/.test(def.ideas[5].ahoraTu.voz), 'idea 6: lleva al signo cambiado');
+  assert.ok(!/conjugado solo/.test(def.ideas[2].ahoraTu.voz), 'idea 3: también hay módulos y cocientes');
+});
+test('ningún distractor de «Ahora tú» queda a menos del 2 % de la correcta (200 semillas)', () => {
+  for (const i of def.ideas) for (let s = 0; s < 200; s++) {
+    const c = i.ahoraTu.generar(s), ok = c.opciones.find(o => o.correcta), v = leer(ok.texto);
+    if (!v.every(Number.isFinite) || /cis|Centro/.test(ok.texto)) continue;
+    for (const o of c.opciones.filter(x => !x.correcta)) {
+      const w = leer(o.texto); if (!w.every(Number.isFinite)) continue;
+      assert.ok(Math.hypot(w[0] - v[0], w[1] - v[1]) >= 0.02 * Math.hypot(v[0], v[1]), `${i.id} semilla ${s}: ${o.texto} junto a ${ok.texto}`);
+    }
+  }
+});

@@ -108,3 +108,22 @@ test('papel: 8 problemas de las seis ideas, cada uno con sus datos', () => {
   const ideas = new Set(Array.from({ length: 8 }, (_, k) => gen.generar(`papel-${k + 1}`)._datos.idea));
   assert.equal(ideas.size, 6);
 });
+
+// Auditoría (10 dic 2026, rutinas/auditoria/algebra.numeros-complejos.md): fallan con la versión del constructor.
+test('el enunciado no da el método: ni «se repiten cada cuatro» ni «el cuadrado es un imaginario puro»', () => {
+  for (const idea of Object.keys(gen.TIPOS_POR_IDEA)) for (let s = 0; s < 400; s++) {
+    const t = plano(gen.generar(s, { idea }).enunciado);
+    assert.ok(!/se repiten cada cuatro|imaginario puro/.test(t), `${idea} semilla ${s}: ${t}`);
+  }
+});
+test('ningún distractor queda a menos del 2 % de la correcta (400 semillas por idea)', () => {
+  for (const idea of Object.keys(gen.TIPOS_POR_IDEA)) for (let s = 0; s < 400; s++) {
+    const p = gen.generar(s, { idea }), ok = p.alternativas.find(a => a.correcta);
+    if (/cis|Centro/.test(ok.texto)) continue;
+    const v = leer(ok.texto); if (!v.every(Number.isFinite)) continue;
+    for (const a of p.alternativas.filter(x => !x.correcta)) {
+      const w = leer(a.texto); if (!w.every(Number.isFinite)) continue;
+      assert.ok(Math.hypot(w[0] - v[0], w[1] - v[1]) >= 0.02 * Math.hypot(v[0], v[1]), `${idea} semilla ${s}: ${a.texto} junto a ${ok.texto}`);
+    }
+  }
+});
