@@ -266,6 +266,26 @@
     "QM-VREAC": {
       "respaldo": "hipotesis",
       "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "QM-SIN-RAIZ": {
+      "respaldo": "hipotesis",
+      "describe": "Despeja el cuadrado de la concentración y no saca la raíz"
+    },
+    "QM-MITAD": {
+      "respaldo": "hipotesis",
+      "describe": "Quita el cuadrado dividiendo entre 2 en vez de sacar la raíz"
+    },
+    "QM-EXP": {
+      "respaldo": "hipotesis",
+      "describe": "Arma la constante o el cociente sin elevar cada concentración a su coeficiente"
+    },
+    "CON": {
+      "respaldo": "parcial",
+      "describe": "Usa los moles como si fueran concentraciones, sin dividir entre el volumen"
+    },
+    "QM-K-INV": {
+      "respaldo": "hipotesis",
+      "describe": "Arma la constante o el cociente con los reactivos arriba"
     }
   },
   "pares": [
@@ -2247,6 +2267,153 @@
           }
         ]
       }
-    }
+    },
+      {
+        "par": "eqq-01",
+        "plantilla": "equilibrio-practica",
+        "unidad": "quimica.equilibrio-quimico",
+        "nombreUnidad": "Equilibrio químico",
+        "mide": "Despejar una concentración de equilibrio con Kc: el coeficiente va de exponente y al final se saca la raíz",
+        "A": {
+          "enunciado": "Para H₂(g) + I₂(g) ⇌ 2 HI(g), Kc = 25. En el equilibrio, [H₂] = 0,25 mol/L e [I₂] = 0,25 mol/L. ¿Cuánto vale [HI]?",
+          "datos": {
+            "ec": "H2(g) + I2(g) = 2 HI(g)",
+            "K": 25,
+            "val": {
+              "H2": 0.25,
+              "I2": 0.25
+            },
+            "sp": "HI"
+          },
+          "opciones": [
+            {
+              "texto": "1,56 mol/L",
+              "valor": 1.5625,
+              "error": "QM-SIN-RAIZ"
+            },
+            {
+              "texto": "1,25 mol/L",
+              "valor": 1.25,
+              "correcta": true
+            },
+            {
+              "texto": "0,781 mol/L",
+              "valor": 0.78125,
+              "error": "QM-MITAD"
+            },
+            {
+              "texto": "0,05 mol/L",
+              "valor": 0.05,
+              "error": "QM-K-INV"
+            }
+          ]
+        },
+        "B": {
+          "enunciado": "Para N₂O₄(g) ⇌ 2 NO₂(g), Kc = 0,09. En el equilibrio, [N₂O₄] = 0,25 mol/L. ¿Cuánto vale [NO₂]?",
+          "datos": {
+            "ec": "N2O4(g) = 2 NO2(g)",
+            "K": 0.09,
+            "val": {
+              "N2O4": 0.25
+            },
+            "sp": "NO2"
+          },
+          "opciones": [
+            {
+              "texto": "0,15 mol/L",
+              "valor": 0.15,
+              "correcta": true
+            },
+            {
+              "texto": "0,0225 mol/L",
+              "valor": 0.0225,
+              "error": "QM-SIN-RAIZ"
+            },
+            {
+              "texto": "1,67 mol/L",
+              "valor": 1.6666666666666667,
+              "error": "QM-K-INV"
+            },
+            {
+              "texto": "0,0113 mol/L",
+              "valor": 0.01125,
+              "error": "QM-MITAD"
+            }
+          ]
+        }
+      },
+      {
+        "par": "eqq-02",
+        "plantilla": "equilibrio-practica",
+        "unidad": "quimica.equilibrio-quimico",
+        "nombreUnidad": "Equilibrio químico",
+        "mide": "El cociente Q se arma con concentraciones: los moles se dividen antes entre el volumen",
+        "A": {
+          "enunciado": "En un recipiente de 2 L hay 1 mol de N₂O₄ y 1,2 mol de NO₂, que reaccionan según N₂O₄(g) ⇌ 2 NO₂(g). ¿Cuánto vale el cociente de reacción Q?",
+          "datos": {
+            "ec": "N2O4(g) = 2 NO2(g)",
+            "V": 2,
+            "mol": {
+              "N2O4": 1,
+              "NO2": 1.2
+            }
+          },
+          "opciones": [
+            {
+              "texto": "1,44",
+              "valor": 1.44,
+              "error": "CON"
+            },
+            {
+              "texto": "1,2",
+              "valor": 1.2,
+              "error": "QM-EXP"
+            },
+            {
+              "texto": "0,72",
+              "valor": 0.72,
+              "correcta": true
+            },
+            {
+              "texto": "1,39",
+              "valor": 1.39,
+              "error": "QM-K-INV"
+            }
+          ]
+        },
+        "B": {
+          "enunciado": "En un recipiente de 5 L hay 1 mol de N₂O₄ y 1,5 mol de NO₂, que reaccionan según N₂O₄(g) ⇌ 2 NO₂(g). ¿Cuánto vale el cociente de reacción Q?",
+          "datos": {
+            "ec": "N2O4(g) = 2 NO2(g)",
+            "V": 5,
+            "mol": {
+              "N2O4": 1,
+              "NO2": 1.5
+            }
+          },
+          "opciones": [
+            {
+              "texto": "0,45",
+              "valor": 0.45,
+              "correcta": true
+            },
+            {
+              "texto": "1,5",
+              "valor": 1.5,
+              "error": "QM-EXP"
+            },
+            {
+              "texto": "2,25",
+              "valor": 2.25,
+              "error": "CON"
+            },
+            {
+              "texto": "2,22",
+              "valor": 2.22,
+              "error": "QM-K-INV"
+            }
+          ]
+        }
+      }
   ]
 }
