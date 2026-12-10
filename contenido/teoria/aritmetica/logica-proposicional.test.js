@@ -313,3 +313,39 @@ test('auditoría: un ejemplo con alternativas A–E no nombra cajas con letras (
     assert.ok(!nombres(e.figura).some(n => /^[A-E]$/.test(n)), `${i.id} ejemplo ${k + 1}: cajas con letras junto a alternativas A–E`);
   });
 });
+
+// ---------- Lector en frío, ronda 1 (rutinas/frio/aritmetica.logica-proposicional.md) ----------
+test('frío: «Ahora tú» no repite las fórmulas de «Así se resuelve» en las ternas (conectivos y condicional)', () => {
+  for (const id of ['conectivos', 'condicional']) {
+    const formulas = c => (txt(c.pregunta || c.enunciado).match(/¿Cuánto valen (.+), en ese orden\?/) || [])[1];
+    const res = new Set(casos(idea(id), 'resuelve').filter((_, s) => s % 3 === 0).map(formulas));
+    casos(idea(id), 'ahoraTu').forEach((c, s) => { if (s % 3 === 0) assert.ok(!res.has(formulas(c)), `${id} ${s}: mismas fórmulas que «Así se resuelve»: ${formulas(c)}`); });
+  }
+});
+
+test('frío: en Mira, cada columna aparece con su paso (Δ no se ve antes de presentarse)', () => {
+  const Pz = require('../../../nucleo/kit/piezas/arit-encomienda.js');
+  const m = idea('conectivos').mira, corte0 = m.pasos[0].estado.corte;
+  const svg = (Pz.dibujar ? Pz : Pz.default || Object.values(Pz).find(x => x && x.dibujar)).dibujar(m.datos, { corte: corte0 });
+  assert.ok(!/Δ/.test(svg.replace(/aria-label="[^"]*"/, '')), 'la columna p Δ q se ve en el paso 1');
+});
+
+test('frío: Mira recuerda qué son p y q, y la regla de cuantificadores dice qué son A y P(x)', () => {
+  for (const id of ['condicional', 'de-morgan']) assert.match(txt(idea(id).mira.pasos[0].texto), /«tiene etiqueta»/, `${id}: Mira no dice qué es p`);
+  assert.match(txt(idea('cuantificadores').regla.texto), /A un conjunto y P\(x\)/);
+});
+
+test('frío: las columnas escritas sin tabla traen el orden de las filas, y De Morgan no se parte en Datos', () => {
+  for (const i of def.ideas) i.ejemplos.forEach((e, k) => {
+    const sol = JSON.stringify(e.solucion), tabla = e.figura && /"tabla"/.test(JSON.stringify(e.figura));
+    if (/[VF], [VF], [VF], [VF]/.test(sol) && !tabla) assert.ok(lineasDe(e.datos).some(l => /Orden de las filas/.test(l)), `${i.id} ejemplo ${k + 1}: sin el orden de las filas`);
+    for (const l of (e.datos || []).map(String)) if (/^De.Morgan/.test(l)) assert.ok(!/\(p [∧∨]/.test(l), `${i.id} ejemplo ${k + 1}: «~(p ∧ q)» se puede partir`);
+  });
+  casos(idea('de-morgan'), 'ahoraTu').forEach((c, s) => (c.datos || []).map(String).forEach(l => { if (/^De.Morgan/.test(l)) assert.ok(!/\(p [∧∨]/.test(l), `de-morgan ${s}: De Morgan se puede partir`); }));
+});
+
+test('frío: en las fórmulas del resuelto, p y q conservan su color (la flecha no va en violeta)', () => {
+  for (const id of ['conectivos', 'condicional']) idea(id).ejemplos.forEach((e, k) => (e.solucion || []).forEach(z => {
+    for (const x of [].concat(z.ecuacion || [])) if (x && x.v === 'c-f') assert.ok(!/[pq].*[∧∨→↔Δ]/.test(x.t), `${id} ejemplo ${k + 1}: «${x.t}» entera en violeta`);
+  }));
+});

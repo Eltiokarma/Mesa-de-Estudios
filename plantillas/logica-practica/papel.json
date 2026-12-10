@@ -17,13 +17,13 @@
     {
       "id": "p2",
       "nivel": "básico",
-      "enunciado": "Sean p: «tiene etiqueta» y q: «tiene sello». La caja tiene etiqueta, pero no tiene sello. ¿Cuánto valen p ∨ q, ~p ∧ q y p Δ ~q, en ese orden? Datos: Conjunción (∧, «y»): es V solo si sus dos partes son V. Disyunción (∨, «o»): es F solo si sus dos partes son F. Disyunción exclusiva (Δ, «o… o…»): es V solo si sus dos partes tienen valores distintos. Negación (~, «no»): da el valor contrario. Alternativas: A) V, F, F   B) V, F, V   C) F, V, V   D) V, V, V",
-      "respuesta": "A) V, F, F",
+      "enunciado": "Sean p: «tiene etiqueta» y q: «tiene sello». La caja tiene etiqueta, pero no tiene sello. ¿Cuánto valen p ∧ q, ~p ∨ q y p Δ q, en ese orden? Datos: Conjunción (∧, «y»): es V solo si sus dos partes son V. Disyunción (∨, «o»): es F solo si sus dos partes son F. Disyunción exclusiva (Δ, «o… o…»): es V solo si sus dos partes tienen valores distintos. Negación (~, «no»): da el valor contrario. Alternativas: A) F, F, V   B) F, V, V   C) V, F, V   D) V, V, F   E) V, V, V",
+      "respuesta": "A) F, F, V",
       "pasos": [
         "p ∧ q es V solo si las dos son V. p ∨ q es F solo si las dos son F. p Δ q es V solo si tienen valores distintos. El ~ da el valor contrario.",
         "Se reemplaza cada letra por su valor; primero las negaciones, después el conectivo.",
-        "p ∨ q = V ∨ F = V   ·   ~p ∧ q = F ∧ F = F   ·   p Δ ~q = V Δ V = F",
-        "Con los mismos valores de p y q, cada conectivo da lo suyo: ∧ pide las dos, ∨ pide al menos una y Δ pide solo una. La respuesta va en el orden en que las piden: V, F, F."
+        "p ∧ q = V ∧ F = F   ·   ~p ∨ q = F ∨ F = F   ·   p Δ q = V Δ F = V",
+        "Con los mismos valores de p y q, cada conectivo da lo suyo: ∧ pide las dos, ∨ pide al menos una y Δ pide solo una. La respuesta va en el orden en que las piden: F, F, V."
       ]
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "p5",
       "nivel": "intermedio",
-      "enunciado": "«Carmen lleva paraguas y lleva casaca.» ¿Cuál es la negación de esta frase? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Alternativas: A) Carmen no lleva paraguas o lleva casaca   B) Carmen lleva paraguas o lleva casaca   C) Carmen no lleva paraguas y no lleva casaca   D) Carmen lleva paraguas o no lleva casaca   E) Carmen no lleva paraguas o no lleva casaca",
+      "enunciado": "«Carmen lleva paraguas y lleva casaca.» ¿Cuál es la negación de esta frase? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Alternativas: A) Carmen no lleva paraguas o lleva casaca   B) Carmen lleva paraguas o lleva casaca   C) Carmen no lleva paraguas y no lleva casaca   D) Carmen lleva paraguas o no lleva casaca   E) Carmen no lleva paraguas o no lleva casaca",
       "respuesta": "E) Carmen no lleva paraguas o no lleva casaca",
       "pasos": [
         "Ley de De Morgan: al negar un «y», se niega cada parte y el conectivo cambia a «o».",
@@ -89,7 +89,7 @@
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "Se quiere simplificar ~(~q → p). ¿A cuál de estas fórmulas es equivalente? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Condicional: p → q ≡ ~p ∨ q. Distributiva: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)   ·   p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r). p ∨ ~p ≡ V   ·   p ∧ ~p ≡ F   ·   p ∧ V ≡ p   ·   p ∨ F ≡ p. Alternativas: A) ~p ∨ ~q   B) ~p ∨ q   C) p ∧ q   D) p ∨ ~q   E) ~p ∧ ~q",
+      "enunciado": "Se quiere simplificar ~(~q → p). ¿A cuál de estas fórmulas es equivalente? Datos: De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q   ·   ~(p ∨ q) ≡ ~p ∧ ~q. Condicional: p → q ≡ ~p ∨ q. Distributiva: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)   ·   p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r). p ∨ ~p ≡ V   ·   p ∧ ~p ≡ F   ·   p ∧ V ≡ p   ·   p ∨ F ≡ p. Alternativas: A) ~p ∨ ~q   B) ~p ∨ q   C) p ∧ q   D) p ∨ ~q   E) ~p ∧ ~q",
       "respuesta": "E) ~p ∧ ~q",
       "pasos": [
         "Simplificar es reemplazar una parte por otra equivalente. La tabla lo comprueba: la fórmula corta tiene la misma columna.",

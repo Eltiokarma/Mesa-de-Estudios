@@ -117,3 +117,34 @@ Ninguna de las 18 tarjetas trae dibujo: solo enunciado, «Datos», «Resuelto» 
 - proposicion, Juega (y los demás Juega): «Volver al inicio» está entre las opciones, como si fuera una nota más.
 - conectivos (Shannon) y condicional (Wason), En el mundo: no hay dibujo del circuito ni de las cuatro cartas.
 - las 18 tarjetas de ejemplos: ninguna trae dibujo.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Cada una con su prueba en `contenido/teoria/aritmetica/logica-proposicional.test.js` (bloque «frío», 5 pruebas que fallan
+con la versión anterior) o en `nucleo/kit/piezas/arit-encomienda.test.js`. Validador con `calidad: 2` simulada, 200
+semillas: 0. Respuestas rehechas aparte otra vez (2400 casos, 0 diferencias).
+
+| Lo que trabó | Qué se hizo |
+| --- | --- |
+| condicional (y conectivos): «Ahora tú» repetía las fórmulas de «Así se resuelve» | El motor saca las ternas de listas distintas para cada banco (`del(ternas, banco)`). `casos.json`: los 4 casos de terna y cumple que cambiaron se rehicieron a mano con su texto. |
+| conectivos, Mira: Δ sin explicar en el paso 1; «cada caja es un caso» sin cajas | La cabecera de cada columna aparece con su primera celda (`tablaE` y la pieza, columna con `desde`): Δ se ve recién en el paso 4. El paso 1 dice «Cada fila de la tabla es una clase de caja». |
+| condicional y de-morgan, Mira: no se recuerda qué son p y q | El paso 1 de cada una lo dice: p es «tiene etiqueta» y q, «tiene sello». |
+| cuantificadores, regla: A y P(x) sin decir | La regla empieza «Con A un conjunto y P(x) una propiedad de sus elementos x…». |
+| Fórmulas partidas (De Morgan en Datos; negación de la regla de cuantificadores; I, II, III de la tarjeta 12) | Espacios duros dentro de cada fórmula (`NB` en la unidad; en el motor, D_DM y los enunciados de «cuales» y «valores»). Se parte solo en «≡», en «·» o entre I, II y III. |
+| Tarjetas 11–12: el orden de las filas se da por sabido | Los ejemplos que escriben columnas sin tabla dibujada traen en Datos «Orden de las filas, con p y q: V V, V F, F V, F F» (8 ejemplos de las ideas 4 y 5). |
+| Tarjeta 05 (y 04, 08, 09): p y q pierden su color; la flecha sale chica en la fórmula violeta | Las fórmulas de los pasos del resuelto van con p naranja y q turquesa (`fx`); la respuesta sigue en violeta. Son 8 ecuaciones de las ideas 2 y 3. |
+| Tarjeta 15: salta De Morgan | Dos pasos: el condicional como disyunción, y después De Morgan con ~(~p) = p. |
+| Tarjeta 14: «comprueba con la tabla» sin tabla | Lleva la tabla de p → q y ~q → ~p con «?». |
+| tautologia: la cinta no se reconoce | Mira 2 y los Datos de Predice dicen «la banda oscura que cruza la tapa». Sigue siendo dibujo de prueba (`data-prueba`): Gerson decide. |
+
+**No se cambió, con motivo:**
+- r y s en tinta (Así se resuelve, Ahora tú, tarjetas 06, 09, 13): es la regla de colores de la unidad (cabecera y
+  propuesta: naranja y turquesa solo para p y q; r y s sin color seguro). Decisión anotada para Gerson.
+- El «~» solo al final de la línea en la tarjeta 13 y el texto que toca el borde (03, 06, 18): lo arma la app con las fichas
+  de color (`nucleo/ecuacion.js`, `app/teoria.js`); `herramientas/ecuaciones-ancho.js` corrida entera (86 pantallas, todos
+  los momentos y las 6 ideas, Juega de la idea 4 incluido) no encuentra cortes. Para la app.
+- I, II, III, IV en un solo párrafo (12, 18): el enunciado no admite saltos de línea; ahora no se parte dentro de una
+  fórmula. Para la app (un formato de lista en el enunciado).
+- «Volver al inicio» entre las opciones de Juega, tarjetas sin dibujo, sin dibujo del circuito ni de las cartas: de la app
+  o para Gerson (vectores). «En el mundo» de Wason, Shannon y Fermat lo revisa el auditor de Álgebra (repetidos allá).
+- Datos de 08 y 09 («el antecedente va después de “ya que”»): es la definición que se enseña; se deja.

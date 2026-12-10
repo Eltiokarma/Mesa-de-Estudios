@@ -73,8 +73,9 @@
     partes.push(esc(resto));
     const col = T.color(o.color);
     // Sin halo dentro de un relleno (las mitades del imán): sobre el gris, el halo claro se leía como letra con borde.
+    // kit.css pone el halo a todo .kit-txt: el estilo en línea lo quita.
     const halo = o.sinHalo ? '' : ' stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
-    let out = `<text class="kit-txt" x="${n(xx)}" y="${n(y)}" fill="${col}"${halo} font-size="${tam}"${peso !== 400 ? ` font-weight="${peso}"` : ''}${ancla !== 'start' ? ` text-anchor="${ancla}"` : ''} style="font-variant-numeric:tabular-nums">${partes.join('')}</text>`;
+    let out = `<text class="kit-txt" x="${n(xx)}" y="${n(y)}" fill="${col}"${halo} font-size="${tam}"${peso !== 400 ? ` font-weight="${peso}"` : ''}${ancla !== 'start' ? ` text-anchor="${ancla}"` : ''} style="font-variant-numeric:tabular-nums${o.sinHalo ? ';stroke:none' : ''}">${partes.join('')}</text>`;
     if (conVec) {
       // La flechita va sobre la letra que lleva el signo de vector (la anterior a él).
       const antes = crudo.slice(0, crudo.indexOf(VEC)), letra = antes.slice(-1);

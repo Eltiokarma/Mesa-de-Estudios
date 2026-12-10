@@ -108,6 +108,6 @@ test('fis-iman: los rótulos de un pedazo de imán van dentro de su mitad y sin 
     assert.ok(m, t);
     const x = +m[1], y = +m[2];
     assert.ok(x > caja[0] && x < caja[0] + caja[2] && y > caja[1] && y < caja[1] + caja[3], `${t} fuera del pedazo`);
-    assert.ok(!/stroke=/.test(m[3]), `${t} con halo`);
+    assert.ok(!/stroke=/.test(m[3]) && /stroke:none/.test(m[3]), `${t} con halo (kit.css lo pone si no se quita en línea)`);
   }
 });

@@ -556,7 +556,7 @@
       { puntos: [[0.5, -5.2], [-4.9, -5.2]], grosor: 1.6 }, { puntos: [[0.5, 6.3], [-8.9, 6.3], [-8.9, -5.2], [-7.9, -5.2]], grosor: 1.6 }],
     brujulas: [{ x: 4.3, y: 0.2, ang: 45, r: 12 }], pilas: [{ x: -6.3, y: -5.2, mas: 'der' }],
     flechas: [{ de: [1.7, 3], ang: 90, largo: 2.2, texto: 'I', dx: 8, dy: 12 }],
-    textos: [{ x: -4, y: -1.2, t: 'cartón' }, { x: 2.3, y: 5.6, t: 'cable', ancla: 'start' }, { x: 4.3, y: -1.35, t: 'brújula' }, { x: -6.3, y: -3.9, t: 'pila' }],
+    textos: [{ x: -4, y: -1.2, t: 'cartón' }, { x: 2.3, y: 5.6, t: 'cable', ancla: 'start' }, { x: 2.4, y: -1.15, t: 'brújula' }, { x: -6.3, y: -3.9, t: 'pila' }],
     alt: 'Un cable vertical atraviesa un cartón horizontal y está conectado a una pila; sobre el cartón, junto al cable, hay una brújula.' });
   const PUNTA_Y_COLA = FIG({ vista: V2, cables: [{ x: -3.5, y: 1, sale: true, r: 13 }, { x: 3.5, y: 1, sale: false, r: 13 }],
     textos: [{ x: -3.5, y: -1.1, t: 'sale: viene hacia ti', peso: 600 }, { x: 3.5, y: -1.1, t: 'entra: se aleja de ti', peso: 600 }, { x: -3.5, y: -2.2, t: 'ves la punta de la flecha' }, { x: 3.5, y: -2.2, t: 'ves sus plumas en cruz' }],
@@ -2102,7 +2102,7 @@
         ...(o.sinFuerzas ? [] : [{ de: [-4 / 3, 0.85], ang: 270, largo: ESC * PESO_AL, texto: 'peso' },
           { de: [4 / 3, arriba ? 1.15 : 0.85], ang: arriba ? 90 : 270, largo: ESC * F.modulo, color: 'h', texto: 'F⃗' }])],
       cotas: [{ de: [-4, -3.6], a: [4, -3.6], texto: 'L = 20 cm', lado: -1 }],
-      textos: [{ x: -1.7, y: 2.1, t: `I = ${f(I, 1)} A`, peso: 600 }, { x: -9.6, y: -5.5, t: 'campo B⃗ de 0,5 T: entra', color: 'i', peso: 600, ancla: 'start' }, { x: 4.6, y: 4, t: 'hilo', ancla: 'start' }, { x: 2.6, y: 7, t: 'pila', ancla: 'start' }],
+      textos: [{ x: -1.7, y: 2.1, t: `I = ${f(I, 1)} A`, peso: 600 }, { x: -9.6, y: -5.5, t: 'campo B⃗ de 0,5 T: entra', color: 'i', peso: 600, ancla: 'start' }, { x: 4.6, y: 4, t: 'hilo', ancla: 'start' }, { x: -4.5, y: 6.75, t: 'pila', ancla: 'end' }],
       alt: `Un alambre horizontal cuelga de dos hilos conectados a una pila, dentro de un campo que entra en la pantalla. La corriente de ${f(I, 1)} A va hacia la ${s > 0 ? 'derecha' : 'izquierda'}${o.sinFuerzas ? '' : ` y la fuerza magnética apunta hacia ${F.sentido}`}.` });
   }
   // Dos cables de punta, a escala desde 5 cm; más cerca se dibujan a 5 cm (si no, sus flechas se pisan) y el dibujo

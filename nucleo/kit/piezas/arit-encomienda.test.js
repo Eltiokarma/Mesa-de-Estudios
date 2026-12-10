@@ -90,3 +90,10 @@ test('la tabla de verdad escribe cada celda una vez y respeta el corte', () => {
   const celdas = c => [...P.dibujar(d, { corte: c }).matchAll(/<text[^>]*>([VF])</g)].length;
   assert.deepEqual([celdas(0), celdas(1), celdas(2)], [4, 5, 6]);
 });
+
+test('tabla: una columna con desde no se dibuja antes de su paso (lector en frío, 10 dic)', () => {
+  const d = { escena: 'tabla', columnas: [{ t: 'p' }, { t: 'p Δ q', desde: 2 }], filas: [['V', { t: 'F', desde: 2 }]] };
+  const visible = c => P.dibujar(d, { corte: c }).replace(/aria-label="[^"]*"/, '');
+  assert.ok(!/Δ/.test(visible(1)));
+  assert.ok(/Δ/.test(visible(2)));
+});

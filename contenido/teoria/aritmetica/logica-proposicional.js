@@ -675,7 +675,7 @@
       ],
     },
     regla: {
-      texto: 'El condicional p → q («si p, entonces q») solo es F cuando el antecedente p es V y el consecuente q es F. Su recíproca, q → p, es otra proposición. «q, si p» y «q, ya que p» son p → q. El bicondicional p ↔ q («p si y solo si q») es V cuando p y q valen lo mismo.',
+      texto: 'El condicional p → q («si p, entonces q») solo es F con el antecedente p V y el consecuente q F. Su recíproca, q → p, es otra proposición. «q, si p» y «q, ya que p» son p → q. El bicondicional p ↔ q («p si y solo si q») es V cuando p y q valen lo mismo.',
       ecuacion: [`V → F = ${val('p → q', 'VF')}`, SEP, `F → V = ${val('p → q', 'FV')}`, SEP, `F → F = ${val('p → q', 'FF')}`, SEP, `F ↔ F = ${val('p ↔ q', 'FF')}`],
       condicion: 'p y q son proposiciones. El condicional no dice que p cause q ni que pase antes: solo descarta el caso de p verdadera con q falsa.',
       voz: 'Busca el caso que el condicional descarta.',
@@ -871,7 +871,7 @@
     },
     predice: {
       pregunta: 'Un cartel nuevo habla de tres cosas: etiqueta, sello y cinta. ¿Cuántas cajas distintas hay que poner sobre la mesa para probarlo en todos los casos?',
-      datos: ['Cada caja tiene o no tiene etiqueta, tiene o no tiene sello, y tiene o no tiene cinta.', 'Con etiqueta y sello había 4 cajas posibles.'],
+      datos: ['Cada caja tiene o no tiene etiqueta, tiene o no tiene sello, y tiene o no tiene cinta.', 'Con etiqueta y sello había 4 cajas posibles.', 'La cinta es la banda oscura que cruza la tapa de la caja.'],
       voz: 'En el juego había dos cosas. Ahora son tres.',
       opciones: [
         { id: 'c', texto: '8 cajas', correcta: true },

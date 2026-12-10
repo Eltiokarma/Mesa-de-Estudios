@@ -1392,7 +1392,7 @@
     },
     regla: {
       // Texto plano: app/teoria.js lo pinta con esc() (con letras de color salía «[object Object]», lector en frío 10 dic).
-      texto: 'La unión A ∪ B reúne a los que están en A, en B o en ambos. La intersección A ∩ B, los que están en los dos. La diferencia A − B, los de A que no están en B. El complemento A′, los de U que no están en A. Al contar la unión, el cruce se resta una vez.',
+      texto: 'La unión A ∪ B junta los elementos de A y los de B. La intersección A ∩ B, los que están en los dos. La diferencia A − B, los de A que no están en B. El complemento A′, los de U que no están en A. Al contar la unión, el cruce se resta una vez.',
       ecuacion: ['n(', A, `${NB}∪${NB}`, B, ') = n(', A, ') + n(', B, ') − n(', A, `${NB}∩${NB}`, B, ')', SEP, '12 + 9 − 5 = 16'],
       condicion: 'A y B son conjuntos de un mismo universo U, y cada elemento se cuenta una sola vez. Con tres conjuntos, las zonas se llenan desde el centro.',
       voz: 'El cruce se cuenta una sola vez.',
