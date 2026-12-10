@@ -1555,7 +1555,7 @@
   // =====================================================================================================================
   const PILA = 12, C2J = 6;
   const cSerie = (a, b) => a * b / (a + b);
-  const elC = (nombre, C, o = {}) => ({ tipo: 'C', rotulo: `${nombre} = ${f(C)} μF`, lectura: o.q || '', color: 'o', voltimetro: o.v || null, desde: o.desde });
+  const elC = (nombre, C, o = {}) => ({ tipo: 'C', rotulo: `${nombre} = ${f(C)} μF`, lectura: o.q || '', voltimetro: o.v || null, desde: o.desde });
   const circuito = (modo, a, b, o = {}) => {
     const ceq = modo === 'serie' ? cSerie(a, b) : a + b, Qs = ceq * (o.pila || PILA);
     const qa = modo === 'serie' ? Qs : a * (o.pila || PILA), qb = modo === 'serie' ? Qs : b * (o.pila || PILA);

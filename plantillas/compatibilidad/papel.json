@@ -6,7 +6,7 @@
     {
       "id": "p1",
       "nivel": "básico",
-      "enunciado": "Horario de la botica. Puerta de la botica de Ilave. De: la boticaria. La botica atiende de lunes a sábado, de 8 a 8. Las recetas se atienden por la ventanilla. Las inyecciones se ponen solo por la mañana. ¿Qué afirmación es incompatible con el texto? Datos: Compatible: el texto la respalda (la dice, con esas u otras palabras, o la obliga). Incompatible: choca con algo que el texto dice. Sin decidir: el texto no habla de eso; no la respalda ni choca con ella. Alternativas: A) Después del mediodía no se aplican inyecciones.   B) La botica atiende también los días domingo.   C) Quien trae receta se acerca a la ventanilla.   D) La botica vende también útiles escolares.",
+      "enunciado": "Horario de la botica. Puerta de la botica de Juli. De: la boticaria. La botica atiende de lunes a sábado, de 8 a 8. Las recetas se atienden por la ventanilla. Las inyecciones se ponen solo por la mañana. ¿Qué afirmación es incompatible con el texto? Datos: Compatible: el texto la respalda (la dice, con esas u otras palabras, o la obliga). Incompatible: choca con algo que el texto dice. Sin decidir: el texto no habla de eso; no la respalda ni choca con ella. Alternativas: A) Después del mediodía no se aplican inyecciones.   B) La botica atiende también los días domingo.   C) Quien trae receta se acerca a la ventanilla.   D) La botica vende también útiles escolares.",
       "respuesta": "B) La botica atiende también los días domingo.",
       "pasos": [
         "La oración 1 dice que atiende de lunes a sábado."
@@ -27,7 +27,7 @@
       "enunciado": "Kioscos del parque. Cartel del parque de Ayaviri. De: la municipalidad. No todos los kioscos del parque venden comida. Todos cierran a las 9 de la noche. Ninguno abre los lunes. ¿Qué afirmación es compatible con el texto? Datos: Todos (siempre): sin excepción. Algunos, «al menos uno» (a veces): uno o más, sin decir si son todos. Ninguno (nunca): ni uno solo. No todos: niega «todos», nada más. Alternativas: A) Todos los kioscos del parque venden comida y también bebidas.   B) Al menos un kiosco del parque no vende comida.   C) Algunos kioscos del parque abren los lunes.   D) Los kioscos del parque son de madera.",
       "respuesta": "B) Al menos un kiosco del parque no vende comida.",
       "pasos": [
-        "«no todos venden» asegura que al menos uno no vende: la oración 1 lo obliga."
+        "La oración 1 dice que no todos venden comida: al menos uno no la vende."
       ]
     },
     {
@@ -60,8 +60,8 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Pregunta del simulacro. Colectivos a Ilave. Cartel del paradero de Puno. De: la asociación de choferes. Todos los colectivos a Ilave salen llenos. Algunos llevan encomiendas. Ninguno sale después de las 8 de la noche. ¿Qué afirmación es incompatible con el texto? Datos: Todos (siempre): sin excepción. Algunos, «al menos uno» (a veces): uno o más, sin decir si son todos. Ninguno (nunca): ni uno solo. No todos: niega «todos», nada más. Alternativas: A) Un colectivo a Ilave salió a las 10 de la noche.   B) El primer colectivo de la mañana sale lleno.   C) El pasaje a Ilave cuesta cinco soles.   D) Hay colectivos que llevan encomiendas.   E) Después de las 8 de la noche no sale ninguno.",
-      "respuesta": "A) Un colectivo a Ilave salió a las 10 de la noche.",
+      "enunciado": "Pregunta del simulacro. Colectivos a Juli. Cartel del paradero de Puno. De: la asociación de choferes. Todos los colectivos a Juli salen llenos. Algunos llevan encomiendas. Ninguno sale después de las 8 de la noche. ¿Qué afirmación es incompatible con el texto? Datos: Todos (siempre): sin excepción. Algunos, «al menos uno» (a veces): uno o más, sin decir si son todos. Ninguno (nunca): ni uno solo. No todos: niega «todos», nada más. Alternativas: A) Un colectivo a Juli salió a las 10 de la noche.   B) El primer colectivo de la mañana sale lleno.   C) El pasaje a Juli cuesta cinco soles.   D) Hay colectivos que llevan encomiendas.   E) Después de las 8 de la noche no sale ninguno.",
+      "respuesta": "A) Un colectivo a Juli salió a las 10 de la noche.",
       "pasos": [
         "La oración 3 dice que ninguno sale después de las 8 de la noche."
       ]

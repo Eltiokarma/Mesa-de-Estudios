@@ -1544,6 +1544,20 @@ const V = {
     return { correcta: d.P * f, errores: { 'suma-descuentos': d.P * (1 - (d.a + d.b) / 100), 'monto-descuento': d.P * (1 - f), 'un-solo-descuento': d.P * (1 - Math.max(d.a, d.b) / 100) } }; },
   'ari-04': d => { const f = (1 + d.a / 100) * (1 - d.a / 100);
     return { correcta: d.P * f, errores: { 'se-compensan': d.P, 'solo-aumento': d.P * (1 + d.a / 100), 'monto-variacion': d.P - d.P * f } }; },
+
+  // ids-01 e ids-02 (reserva, 10 dic, etapa 15: «Interés y descuento»; las formas ya tienen 10 pares). Sin motor: el
+  // capital se busca sol por sol, haciendo crecer cada candidato año por año hasta el monto; el vencimiento común se
+  // busca día por día (mes de 30 días) como la fecha en que lo que una letra adelanta y la otra atrasa se compensan.
+  'ids-01': d => {
+    let C = null;
+    for (let c = 1; c <= d.M && C === null; c++) { let s = c * 100; for (let k = 0; k < d.n; k++) s += s * d.r / 100; if (Math.abs(s - d.M * 100) < 1e-6) C = c; }
+    return { correcta: C, errores: { 'resta-el-porcentaje-al-monto': d.M - d.M * d.n * d.r / 100, 'baja-el-porcentaje-cada-anio': d.M * (1 - d.r / 100) ** d.n, 'divide-entre-el-factor-simple': d.M / (1 + d.n * d.r / 100) } };
+  },
+  'ids-02': d => {
+    let x = null;
+    for (let dia = 0; dia <= 30 * 24 && x === null; dia++) if (d.V1 * (d.t1 * 30 - dia) + d.V2 * (d.t2 * 30 - dia) === 0) x = dia / 30;
+    return { correcta: x, errores: { 'promedia-los-plazos': (d.t1 + d.t2) / 2, 'suma-los-plazos': d.t1 + d.t2, 'plazo-de-la-letra-mayor': d.V1 > d.V2 ? d.t1 : d.t2 } };
+  },
 };
 
 module.exports = { verificadores: V, num };

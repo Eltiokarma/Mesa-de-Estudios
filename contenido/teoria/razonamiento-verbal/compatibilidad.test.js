@@ -107,12 +107,12 @@ const CLAVE = {
   "No todos los puestos del merca": "Algún puesto sigue sin balanza nueva.",
   "Todos los alumnos de 5.º B ent": "No todos los alumnos entregaron su ficha.",
   "Todas las postas del distrito ": "La vacuna es gratis en cualquier posta del distrito.",
-  "Es cierto que pedalear cansa e": "Ir al colegio en bicicleta trae más problemas que ventajas.",
-  "Las manos llevan microbios a l": "=Sí",
-  "El taller de teatro empezó en ": "=No",
-  "Caminar al colegio toma más ti": "=No",
-  "El recibo de luz del colegio s": "=Sí",
-  "Una mochila muy pesada daña la": "=No",
+  "Es cierto que pedalear cansa e": "La bicicleta trae más problemas que ventajas.",
+  "Las manos llevan microbios a l": "=Sí, niega la idea principal",
+  "El taller de teatro empezó en ": "=No, no niega la idea principal",
+  "Caminar al colegio toma más ti": "=No, no niega la idea principal",
+  "El recibo de luz del colegio s": "=Sí, niega la idea principal",
+  "Una mochila muy pesada daña la": "=No, no niega la idea principal",
   "Un huerto pequeño cabe en cual": "Un huerto en casa no sirve.",
   "Aquí vienen muchos a estudiar ": "En la sala se puede conversar.",
   "El cerro perdió sus queñuas en": "El cerro está bien así, sin árboles nuevos.",
@@ -178,7 +178,7 @@ test('juez aparte: la respuesta de cada ejercicio es la de la clave (104 textos 
 
 test('nivel 1: los tres veredictos salen en las ideas 1 a 3, y en la idea 4 hay «Sí» y «No»', () => {
   for (const k of [0, 1, 2]) assert.deepEqual([...new Set(TODOS.filter(x => x.k === k && x.veredicto).map(x => x.veredicto))].sort(), ['Compatible', 'Incompatible', 'Sin decidir']);
-  assert.deepEqual([...new Set(TODOS.filter(x => x.k === 3 && x.veredicto).map(x => x.veredicto))].sort(), ['No', 'Sí']);
+  assert.deepEqual([...new Set(TODOS.filter(x => x.k === 3 && x.veredicto).map(x => x.veredicto))].sort(), ['No, no niega la idea principal', 'Sí, niega la idea principal']);
 });
 
 // Fugas de forma (auditorías de verbal): se mide en palabras y en letras, en la unidad y por idea.

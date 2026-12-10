@@ -90,3 +90,35 @@ Alumno de 5.º de Juliaca, sin conocer la app. Miré 32 pantallas de momentos (4
 - Tarjeta 08: «La trampa: A se parece a una oración del texto; pero le pone o le quita un "no"» no se entiende.
 - Tarjeta 09: «Ilave» se lee «llave».
 - Tarjeta 10: la respuesta «No» queda suelta.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+- **Idea 4, se adivina sin leer (grave).** En la predicción, los ejemplos 6 a 15 y los «Ahora tú», cada juego de
+  alternativas trae ahora otra afirmación con tono en contra que no niega la idea principal (una trampa «sin decidir»
+  que opina sobre algo que el texto no trata: «En Puno, las ciclovías son una mala inversión», «Hervir el agua del pozo
+  gasta mucho gas», «Las semillas del mercado salen caras», «Los chalecos de las lanchas son incómodos», etc., o un
+  detalle que choca: «El cerro nunca tuvo queñuas»), y en la predicción una a favor con otras palabras («Ir al colegio
+  pedaleando es una buena idea»). La buena de la predicción se acortó («La bicicleta trae más problemas que ventajas»):
+  ya no es la más larga. Fugas medidas con la prueba de la unidad: idea 4 entre 17 % y 27 % con azar 25 %.
+- **Alcance, «Así se resuelve» (Lanchas):** la trampa «De noche no sale ninguna lancha» era la contraria de la buena;
+  ahora es «Por la mañana no salen lanchas a otro lugar que Taquile».
+- **Alcance, Predice:** la pregunta recuerda qué es compatible sin dar la respuesta: «¿Qué afirmación es compatible con
+  él, es decir, cuál respalda el folleto?».
+- **Choque implícito, Lee:** el juego abre con las oraciones 1 y 3 (no 2 y 3); la pareja buena, 1 y 2, no queda
+  marcada al abrir.
+- **Cuatro casillas, Juega:** la misión dice «Busca la afirmación que repite casi igual una oración del aviso y, aun
+  así, choca».
+- **Alcance, Lee/Juega:** las cuatro afirmaciones dicen «de julio».
+- **Alcance, La regla y Mira:** «al menos uno no» va con espacios que no se cortan.
+- **Así se resuelve y nivel 3:** «Pregunta N del simulacro de esta unidad».
+- **Tarjeta 05 (Uniforme de gala):** la actuación empieza a las 10, y la B dice «La actuación del lunes 9 es por el
+  aniversario».
+- **Tarjeta 08:** «La trampa» de las negaciones dice «se parece a una oración del texto, pero cambia lo que esa oración
+  niega o afirma»; en todas las trampas, «; pero» pasó a «, pero».
+- **Tarjeta 09:** «Ilave» se cambió por «Juli» en toda la unidad y en la práctica.
+- **Tarjeta 10:** la respuesta de nivel 1 de la idea 4 dice «Sí, niega la idea principal» o «No, no niega la idea
+  principal».
+- **Sin cambiar:** la burbuja de la idea 1 cortada a la izquierda es el carrusel de ideas de la app (`app/`), no de la
+  unidad. La regla de la idea 4 dice «Primero se dice en una línea qué sostiene el texto» como consejo para el alumno;
+  la app no pide escribirla (queda para Gerson si se quiere un campo).
+- Pruebas: `compatibilidad.test.js` (39) y `plantillas/compatibilidad/generador.test.js` (30) en verde.

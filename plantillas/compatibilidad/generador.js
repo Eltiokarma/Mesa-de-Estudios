@@ -87,7 +87,7 @@
   // ---------------- El banco: tres textos por idea (ninguno de la teoría) ----------------
   const BANCO = {
     'cuatro-casillas': [
-      R('cuatro-casillas', 'botica', 'i', 'Horario de la botica', 'Puerta de la botica de Ilave', 'la boticaria', [
+      R('cuatro-casillas', 'botica', 'i', 'Horario de la botica', 'Puerta de la botica de Juli', 'la boticaria', [
         'La botica atiende de lunes a sábado, de 8 a 8.', 'Las recetas se atienden por la ventanilla.', 'Las inyecciones se ponen solo por la mañana.'],
       'La botica atiende también los días domingo.', 'la oración 1 dice que atiende de lunes a sábado.', [
         ['dic', 'Quien trae receta se acerca a la ventanilla.', 'la oración 2 dice lo mismo con otras palabras.'],
@@ -147,13 +147,13 @@
         ['abs', 'Todos los kioscos del parque venden comida y también bebidas.', 'la oración 1 dice justo que no todos venden comida.'],
         ['ext', 'Los kioscos del parque son de madera.', 'el cartel no dice de qué son.'],
       ]),
-      R('alcance', 'colectivos', 'i', 'Colectivos a Ilave', 'Cartel del paradero de Puno', 'la asociación de choferes', [
-        'Todos los colectivos a Ilave salen llenos.', 'Algunos llevan encomiendas.', 'Ninguno sale después de las 8 de la noche.'],
-      'Un colectivo a Ilave salió a las 10 de la noche.', 'la oración 3 dice que ninguno sale después de las 8 de la noche.', [
+      R('alcance', 'colectivos', 'i', 'Colectivos a Juli', 'Cartel del paradero de Puno', 'la asociación de choferes', [
+        'Todos los colectivos a Juli salen llenos.', 'Algunos llevan encomiendas.', 'Ninguno sale después de las 8 de la noche.'],
+      'Un colectivo a Juli salió a las 10 de la noche.', 'la oración 3 dice que ninguno sale después de las 8 de la noche.', [
         ['lej', 'El primer colectivo de la mañana sale lleno.', 'todos salen llenos, también el primero: la oración 1 la obliga.'],
         ['dic', 'Hay colectivos que llevan encomiendas.', 'es lo que dice la oración 2.'],
         ['nen', 'Después de las 8 de la noche no sale ninguno.', 'es lo que dice la oración 3.'],
-        ['aus', 'El pasaje a Ilave cuesta cinco soles.', 'el cartel no dice cuánto cuesta el pasaje.'],
+        ['aus', 'El pasaje a Juli cuesta cinco soles.', 'el cartel no dice cuánto cuesta el pasaje.'],
       ]),
       R('alcance', 'lectores', 'i', 'Lectores del mes', 'Mural de la biblioteca de Azángaro', 'la bibliotecaria', [
         'Todos los lectores del mes recibieron un libro.', 'No todos son escolares.', 'Ninguno había ganado antes.'],

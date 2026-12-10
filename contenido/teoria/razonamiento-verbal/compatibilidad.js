@@ -95,21 +95,21 @@
   // trampa: por qué tienta (la «La trampa» de un ejemplo de nivel 2, después de la letra).
   const FAM = {
     // Cuando piden la compatible, tientan las que no lo son.
-    cho: { en: ['c'], cas: 'I', cod: 'RV5', abre: 'Es cierto que usa las palabras del texto', trampa: 'copia casi todo el texto, y por eso parece segura; pero le cambia un dato.' },
-    imp: { en: ['c'], cas: 'I', cod: 'RV9', abre: 'Es cierto que ninguna oración la niega sola', trampa: 'ninguna oración la niega sola; pero choca con lo que dos obligan juntas.' },
-    ext: { en: ['c'], cas: 'N', cod: 'RV7', abre: 'Es cierto que podría pasar', trampa: 'suena lógica y el texto no la impide; pero tampoco la respalda.' },
-    mun: { en: ['c'], cas: 'N', cod: 'RV8', abre: 'Es cierto que eso suele pasar en la vida', trampa: 'suena a algo que uno sabe del mundo; pero el texto no lo dice.' },
-    abs: { en: ['c'], cas: 'N', cod: 'RV11', abre: 'Bien que partiste de algo que el texto dice', trampa: 'parte de algo que el texto dice; pero lo estira a todos o a siempre.' },
-    neg: { en: ['c'], cas: 'I', cod: 'RV10', abre: 'Es cierto que se parece a una oración del texto', trampa: 'se parece a una oración del texto; pero le pone o le quita un «no».' },
-    inv: { en: ['c'], cas: 'I', cod: 'RVR3', abre: 'Es cierto que nombra lo mismo que el texto', trampa: 'nombra lo mismo que el texto; pero da vuelta quién hace qué.' },
+    cho: { en: ['c'], cas: 'I', cod: 'RV5', abre: 'Es cierto que usa las palabras del texto', trampa: 'copia casi todo el texto, y por eso parece segura, pero le cambia un dato.' },
+    imp: { en: ['c'], cas: 'I', cod: 'RV9', abre: 'Es cierto que ninguna oración la niega sola', trampa: 'ninguna oración la niega sola, pero choca con lo que dos obligan juntas.' },
+    ext: { en: ['c'], cas: 'N', cod: 'RV7', abre: 'Es cierto que podría pasar', trampa: 'suena lógica y el texto no la impide, pero tampoco la respalda.' },
+    mun: { en: ['c'], cas: 'N', cod: 'RV8', abre: 'Es cierto que eso suele pasar en la vida', trampa: 'suena a algo que uno sabe del mundo, pero el texto no lo dice.' },
+    abs: { en: ['c'], cas: 'N', cod: 'RV11', abre: 'Bien que partiste de algo que el texto dice', trampa: 'parte de algo que el texto dice, pero lo estira a todos o a siempre.' },
+    neg: { en: ['c'], cas: 'I', cod: 'RV10', abre: 'Es cierto que se parece a una oración del texto', trampa: 'se parece a una oración del texto, pero cambia lo que esa oración niega o afirma.' },
+    inv: { en: ['c'], cas: 'I', cod: 'RVR3', abre: 'Es cierto que nombra lo mismo que el texto', trampa: 'nombra lo mismo que el texto, pero da vuelta quién hace qué.' },
     // Cuando piden la incompatible, tientan las que no chocan.
-    dic: { en: ['i', 'ip'], cas: 'C', cod: 'RV5', abre: 'Es cierto que no copia las palabras del texto', trampa: 'cambia las palabras, y por eso parece que choca; pero dice lo mismo que el texto.' },
-    lej: { en: ['i', 'ip'], cas: 'C', cod: 'RV34', abre: 'Es cierto que el texto no lo escribe así', trampa: 'no está escrita en el texto, y por eso parece ajena; pero el texto la obliga.' },
-    aus: { en: ['i', 'ip'], cas: 'N', cod: 'RV36', abre: 'Es cierto que el texto no lo menciona', trampa: 'habla de algo que el texto no menciona; pero callar no es negar.' },
-    nen: { en: ['i', 'ip'], cas: 'C', cod: 'RV10', abre: 'Es cierto que trae un «no»', trampa: 'trae un «no», y por eso parece que choca; pero dice lo mismo que el texto.' },
+    dic: { en: ['i', 'ip'], cas: 'C', cod: 'RV5', abre: 'Es cierto que no copia las palabras del texto', trampa: 'cambia las palabras, y por eso parece que choca, pero dice lo mismo que el texto.' },
+    lej: { en: ['i', 'ip'], cas: 'C', cod: 'RV34', abre: 'Es cierto que el texto no lo escribe así', trampa: 'no está escrita en el texto, y por eso parece ajena, pero el texto la obliga.' },
+    aus: { en: ['i', 'ip'], cas: 'N', cod: 'RV36', abre: 'Es cierto que el texto no lo menciona', trampa: 'habla de algo que el texto no menciona, pero callar no es negar.' },
+    nen: { en: ['i', 'ip'], cas: 'C', cod: 'RV10', abre: 'Es cierto que trae un «no»', trampa: 'trae un «no», y por eso parece que choca, pero dice lo mismo que el texto.' },
     // Cuando piden la incompatible con la idea principal, tientan además estas dos.
-    det: { en: ['ip'], cas: 'I', cod: 'RV1', abre: 'Es cierto que choca con una oración del texto', trampa: 'choca con un dato del texto; pero lo que el texto entero sostiene sigue en pie.' },
-    adm: { en: ['ip'], cas: 'C', cod: 'RV53', abre: 'Es cierto que va en contra de lo que el texto defiende', trampa: 'parece ir en contra del texto; pero el texto mismo lo admite.' },
+    det: { en: ['ip'], cas: 'I', cod: 'RV1', abre: 'Es cierto que choca con una oración del texto', trampa: 'choca con un dato del texto, pero lo que el texto entero sostiene sigue en pie.' },
+    adm: { en: ['ip'], cas: 'C', cod: 'RV53', abre: 'Es cierto que va en contra de lo que el texto defiende', trampa: 'parece ir en contra del texto, pero el texto mismo lo admite.' },
   };
   const ABS = ['todo', 'toda', 'todos', 'todas', 'siempre', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'nadie'];
   const NEG = ['no', 'ni', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'nadie', 'nada', 'sin', 'tampoco'];
@@ -192,7 +192,7 @@
     const alts = alternativas(q, 5, L);
     return {
       nivel: 3, titulo: q.tx.nombre, datos: I.datos,
-      enunciado: `Pregunta ${num} del simulacro. ${PREG[q.pide]}`,
+      enunciado: `Pregunta ${num} del simulacro de esta unidad. ${PREG[q.pide]}`,
       alternativas: alts.map(a => a.t),
       figura: fig(simTx(num, q.tx), {}),
       solucion: [{ texto: [buena(L), `: ${may(q.porque)}`] }, ...descartes(alts).map(texto => ({ texto }))],
@@ -204,7 +204,7 @@
     const q = R.q, alts = alternativas(q, 5, R.L), ds = descartes(alts), sop = simTx(R.n, q.tx, alts.map(a => a.t), PREG[q.pide]);
     const h = q.tx.hojas[0], quien = `Lo escribe ${h.de}${h.para ? `, para ${h.para}` : ''}.`;
     return {
-      enunciado: `Pregunta ${R.n} del simulacro. ${PREG[q.pide]}`, datos: I.datos, dibujo: { datos: sop, estado: {} },
+      enunciado: `Pregunta ${R.n} del simulacro de esta unidad. ${PREG[q.pide]}`, datos: I.datos, dibujo: { datos: sop, estado: {} },
       respuesta: [buena(R.L), ': ', SI[q.pide]],
       pasos: [
         { tipo: 'pide', texto: PIDE[q.pide] },
@@ -277,7 +277,7 @@
   };
   const JUEGO_1 = {
     consigna: 'La Dirección pegó este aviso en el mural. Elige una afirmación y compárala con la oración que habla de lo mismo.',
-    mision: { texto: 'Busca la afirmación que copia casi todo el aviso y, aun así, choca con él.', logrado: val => val.c === 'B',
+    mision: { texto: 'Busca la afirmación que repite casi igual una oración del aviso y, aun así, choca.', logrado: val => val.c === 'B',
       bien: 'La B: copia la oración 1, pero cambia viernes por sábado.' },
     voz: '¿Dice lo mismo, o cambia algo?',
     leyenda: [{ s: cubre('turquesa'), t: 'la oración que la respalda' }, { s: prop('naranja'), t: 'la oración con la que choca' }],
@@ -337,7 +337,7 @@
       ['nen', 'La final no se juega fuera del colegio.', 'se juega en la losa del colegio: es lo que dice la oración 4.'],
       ['lej', 'El campeonato comienza antes del fin de semana.', 'empieza el viernes, y el viernes va antes del sábado: la oración 1 la obliga.'],
     ]), 'E'],
-    [Q(T('Biblioteca de Ilave', ['puerta', 'Puerta de la biblioteca de Ilave', 'la bibliotecaria', 'los lectores'], [
+    [Q(T('Biblioteca de Juli', ['puerta', 'Puerta de la biblioteca de Juli', 'la bibliotecaria', 'los lectores'], [
       'La biblioteca atiende de 9 a 5, de martes a sábado.', 'La sala de niños está en el primer piso.', 'Para sacar un libro hay que mostrar el DNI.', 'Las computadoras se usan por turnos de media hora.',
     ]), 'c', 'Cada turno en las computadoras dura treinta minutos.', 'media hora son treinta minutos: la oración 4 lo dice con otras palabras.', [
       ['cho', 'La sala de niños está en el segundo piso.', 'la oración 2 dice que está en el primer piso.'],
@@ -592,7 +592,7 @@
     leyenda: [{ s: cubre('turquesa'), t: 'las oraciones que juntas la respaldan' }, { s: prop('naranja'), t: 'las oraciones con las que choca' }],
     controles: [
       { id: 'a', etiqueta: 'Afirmación', opciones: ['A', 'B', 'C'].map(x => ({ valor: x, texto: x })), inicio: 'A' },
-      { id: 'p', etiqueta: 'Oraciones', opciones: [{ valor: '12', texto: '1 y 2' }, { valor: '13', texto: '1 y 3' }, { valor: '23', texto: '2 y 3' }], inicio: '23' },
+      { id: 'p', etiqueta: 'Oraciones', opciones: [{ valor: '12', texto: '1 y 2' }, { valor: '13', texto: '1 y 3' }, { valor: '23', texto: '2 y 3' }], inicio: '13' },
     ],
     dibujo: val => {
       const c = val.a === 'A' ? 'o' : 'i', ids = PAR2[val.p];
@@ -736,12 +736,12 @@
       ['ext', 'En el almuerzo del sábado se servirá trucha.', 'el mensaje no dice qué se servirá.'],
     ]),
     Q(T('Uniforme de gala', ['mural', 'Mural del colegio', 'la Dirección', 'los alumnos'], [
-      'Los días de actuación se viene con uniforme de gala.', 'El lunes 9 hay actuación por el aniversario.', 'La actuación empieza a las 9.',
+      'Los días de actuación se viene con uniforme de gala.', 'El lunes 9 hay actuación por el aniversario.', 'La actuación empieza a las 10.',
     ]), 'i', 'El lunes 9 se viene con buzo.', 'el lunes 9 hay actuación, y esos días se viene de gala: las oraciones 1 y 2 juntas chocan con el buzo.', [
-      ['dic', 'El lunes 9 se celebra el aniversario.', 'la oración 2 dice que la actuación es por el aniversario.'],
+      ['dic', 'La actuación del lunes 9 es por el aniversario.', 'la oración 2 dice que la actuación es por el aniversario.'],
       ['aus', 'El lunes 9 bailará el salón de 5.º A.', 'el mural no dice quién bailará.'],
     ]),
-    Q(T('Cupos del taller', ['puerta', 'Casa de la juventud de Ilave', 'la coordinadora', 'los jóvenes'], [
+    Q(T('Cupos del taller', ['puerta', 'Casa de la juventud de Juli', 'la coordinadora', 'los jóvenes'], [
       'El taller de radio tiene veinte cupos.', 'Ayer se inscribió el último que cabía.', 'Las clases empiezan el lunes.',
     ]), 'i', 'En el taller de radio quedan cupos.', 'había veinte cupos, y ayer se inscribió el último que cabía: las oraciones 1 y 2 juntas dicen que ya no quedan.', [
       ['lej', 'El taller de radio ya tiene veinte inscritos.', 'veinte cupos y ninguno libre: las oraciones 1 y 2 la obligan.'],
@@ -884,7 +884,7 @@
     return t === a ? 'dice' : si === pos.length ? 'obliga' : si === 0 ? 'choca' : 'nodecide';
   }
   const FOLLETO = { todos: 'Todos los talleres de julio piden materiales.', alguno: 'Al menos un taller de julio pide materiales.', ninguno: 'Ningún taller de julio pide materiales.' };
-  const AF3 = { todos: 'Todos los talleres piden materiales.', alguno: 'Al menos un taller pide materiales.', algunoNo: 'Al menos un taller no pide materiales.', ninguno: 'Ningún taller pide materiales.' };
+  const AF3 = { todos: 'Todos los talleres de julio piden materiales.', alguno: 'Al menos un taller de julio pide materiales.', algunoNo: 'Al menos un taller de julio no pide materiales.', ninguno: 'Ningún taller de julio pide materiales.' };
   const julio = t => T('Talleres de julio', ['folleto', 'Casa de la cultura de Puno', 'la coordinación', 'los vecinos'], [FOLLETO[t], 'La inscripción es en la casa de la cultura.']);
   const LEC3 = {
     dice: [cubre('Compatible'), ': el folleto lo dice.'],
@@ -928,7 +928,7 @@
       'Todas las lanchas de la mañana van a Taquile.', 'Algunas lanchas de la tarde van a Amantaní.', 'Ninguna lancha sale de noche.', 'Los boletos se compran en el muelle.',
     ]), 'i', 'Una lancha sale de noche.', 'la oración 3 dice que ninguna sale de noche: ni una sola.', [
       ['lej', 'Al menos una lancha de la mañana va a Taquile.', 'si van todas, va al menos una: la oración 1 la obliga.'],
-      ['nen', 'De noche no sale ninguna lancha.', 'es lo que dice la oración 3.'],
+      ['nen', 'Por la mañana no salen lanchas a otro lugar que Taquile.', 'todas las de la mañana van a Taquile: es la oración 1.'],
       ['aus', 'Las lanchas de la mañana salen llenas.', 'el cartel no dice cuánta gente viaja.'],
       ['dic', 'En el muelle se venden los boletos.', 'es lo que dice la oración 4.'],
     ]), 'A'],
@@ -940,7 +940,7 @@
       ['neg', 'No todas las aulas del pabellón tienen proyector.', 'la oración 1 dice que todas lo tienen.'],
       ['ext', 'El pabellón nuevo tiene dos pisos.', 'el aviso no dice cuántos pisos tiene.'],
     ]), 'D'],
-    [Q(T('Ferias de la semana', ['cartel', 'Plaza de Ilave', 'la municipalidad', 'los vecinos'], [
+    [Q(T('Ferias de la semana', ['cartel', 'Plaza de Juli', 'la municipalidad', 'los vecinos'], [
       'Todos los domingos hay feria de ganado.', 'Algunos jueves hay feria de ropa.', 'La feria de ganado nunca se hace en la plaza.', 'La de ropa siempre termina al mediodía.',
     ]), 'i', 'Ayer hubo feria de ganado en la plaza.', 'la oración 3 dice que nunca se hace en la plaza: tampoco ayer.', [
       ['dic', 'Hay jueves con feria de ropa.', 'es lo que dice la oración 2: algunos jueves.'],
@@ -1082,7 +1082,7 @@
       ['nen', 'Ningún pozo es más hondo que el de la escuela.', 'el de la escuela es el más hondo: es la oración 4.'],
       ['aus', 'El agua de los pozos se hierve antes de tomarla.', 'el cuaderno no dice qué se hace con el agua.'],
     ]),
-    Q(T('Equipos del campeonato', ['mural', 'Mural del coliseo de Ilave', 'los organizadores', 'los equipos'], [
+    Q(T('Equipos del campeonato', ['mural', 'Mural del coliseo de Juli', 'los organizadores', 'los equipos'], [
       'Todos los equipos del campeonato pagaron su inscripción.', 'No todos presentaron su lista de jugadores.', 'Ningún equipo puede jugar sin lista.', 'El campeonato empieza el sábado.',
     ]), 'c', 'Al menos un equipo no puede jugar.', 'al menos uno no presentó su lista, y sin lista ningún equipo juega: las oraciones 2 y 3 juntas lo obligan.', [
       ['cho', 'Algunos equipos todavía deben su inscripción.', 'la oración 1 dice que todos la pagaron.'],
@@ -1140,7 +1140,7 @@
     aprendizaje: 'Al comparar se conserva el alcance: «todos» respalda «al menos uno», pero no al revés, y «no todos» solo niega «todos».',
     ejemplos: P_3.ejemplos,
     juega: JUEGO_3,
-    predice: prediceDe(P3, 'El folleto de agosto trae una negación que el juego no tenía. ¿Qué afirmación es compatible con él?', 'Elige antes de ver: después lo comprobamos.',
+    predice: prediceDe(P3, 'El folleto de agosto trae una negación que el juego no tenía. ¿Qué afirmación es compatible con él, es decir, cuál respalda el folleto?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1'], 'i'), 'Coincide: «no todos» asegura que al menos uno no; de los demás no dice nada.'),
     mira: {
       datos: figTx(AGOSTO, 's', AF_AGO),
@@ -1149,7 +1149,7 @@
         { estado: marcar(['s1'], 'i', { nuevo: ['s1'] }), texto: '«No todos» niega «todos»: no es cierto que todos los talleres de agosto pidan materiales.',
           ecuacion: [cubre('no todos'), ': niega «todos»'] },
         { estado: { marcas: { s1: 'i', frase: 'f' }, fondo: true }, texto: 'Si no son todos, hay por lo menos un taller que no pide materiales. Eso sí queda respaldado.',
-          ecuacion: [cubre('no todos'), ' → ', justo('al menos uno no')] },
+          ecuacion: [cubre('no todos'), ' → ', justo('al menos uno no')] },
         { estado: marcar(['s1'], 'i'), texto: '¿Cuántos no piden? El folleto no lo dice: puede ser uno, pueden ser varios, pueden ser todos. Por eso «ningún taller pide» y «la mayoría pide» quedan sin decidir.',
           ecuacion: [prop('ninguno'), ' · ', prop('la mayoría'), ': sin decidir'] },
         { estado: marcar(['s1'], 'o'), texto: '«Todos los talleres piden materiales» sí choca: es justo lo que el folleto niega.',
@@ -1158,7 +1158,7 @@
     },
     regla: {
       texto: 'Las palabras de alcance dicen a cuántos casos llega una afirmación: todos, al menos uno (o «algunos»), no todos, ninguno; y lo mismo con los días: siempre, a veces, nunca. Al comparar, el alcance se conserva: «todos» respalda «al menos uno», pero «al menos uno» no respalda «todos»; «no todos» solo niega «todos»; y «ninguno» choca con «al menos uno».',
-      ecuacion: [cubre('no todos'), ' → ', justo('al menos uno no')],
+      ecuacion: [cubre('no todos'), ' → ', justo('al menos uno no')],
       voz: 'Subraya la palabra de alcance antes de comparar.',
       condicion: 'las dos frases hablan del mismo grupo y de lo mismo; si cambia el grupo, las palabras de alcance ya no se comparan.',
       dibujo: fig(figTx(AGOSTO, 's', AF_AGO), { marcas: { s1: 'i', frase: 'f' }, fondo: true }),
@@ -1172,7 +1172,7 @@
   // Es incompatible con la idea principal lo que niega lo que el texto entero sostiene. Chocar con un detalle (una
   // fecha, una cifra, un lugar) no alcanza, y repetir lo que el texto admite tampoco.
   const I4 = {
-    id: 'idea-principal', juzga: '¿la afirmación es incompatible con la idea principal del texto? ¿Por qué?', veredicto: (q, m) => (m ? 'No' : 'Sí'),
+    id: 'idea-principal', juzga: '¿la afirmación es incompatible con la idea principal del texto? ¿Por qué?', veredicto: (q, m) => (m ? 'No, no niega la idea principal' : 'Sí, niega la idea principal'),
     vozAhora: 'Otro texto. Di primero, en una línea, qué sostiene.',
     reglaCorta: 'Incompatible con la idea principal es lo que niega lo que el texto entero sostiene. Chocar con un detalle no alcanza; repetir lo que el texto admite, tampoco.',
     datos: ['Idea principal: lo que el texto entero sostiene sobre su tema.', 'Detalle: un dato del texto (una fecha, un lugar, una cifra) que no cambia lo que sostiene.', 'Incompatible con la idea principal: niega lo que el texto entero sostiene.'],
@@ -1219,11 +1219,11 @@
     'Pero la bicicleta no gasta pasaje ni combustible.',
     'Además, quien pedalea llega despierto a clases.',
   ]);
-  const P4 = Q(BICI, 'ip', 'Ir al colegio en bicicleta trae más problemas que ventajas.',
+  const P4 = Q(BICI, 'ip', 'La bicicleta trae más problemas que ventajas.',
     'las tres oraciones juntas sostienen que conviene ir al colegio en bicicleta, aunque canse; esa afirmación niega justo eso.', [
       ['adm', 'Pedalear en las subidas de Puno cansa.', 'eso lo admite la oración 1, y el texto defiende la bicicleta de todos modos.'],
-      ['aus', 'En Puno hacen falta más ciclovías.', 'el texto no habla de ciclovías: no la respalda ni choca con ella.'],
-      ['dic', 'Quien va en bicicleta se ahorra el pasaje.', 'es la razón de la oración 2, con otras palabras.'],
+      ['aus', 'En Puno, las ciclovías son una mala inversión.', 'el texto no habla de ciclovías: no la respalda ni choca con ella.'],
+      ['dic', 'Ir al colegio pedaleando es una buena idea.', 'es lo que el texto sostiene, con otras palabras.'],
     ]);
   const AF_BICI = afirma(P4.bien);
 
@@ -1266,7 +1266,7 @@
       'El agua del pozo puede traer microbios que no se ven.', 'Hervirla los elimina.', 'Tome siempre agua hervida.',
     ]), 'ip', 'Da lo mismo tomar el agua hervida o sin hervir.', 'el folleto entero sostiene que hay que tomarla hervida.', [
       ['dic', 'El agua del pozo puede tener microbios.', 'es lo que dice la oración 1: una razón del folleto.'],
-      ['aus', 'El pozo de Coata tiene veinte metros.', 'el folleto no dice cuánto mide el pozo.'],
+      ['aus', 'Hervir el agua del pozo gasta mucho gas.', 'el folleto no habla del gas.'],
       ['nen', 'Los microbios del agua no se ven a simple vista.', 'la oración 1 dice que no se ven.'],
     ]),
     Q(T('Cuadernos forrados', ['mensaje', 'Grupo de padres de 1.º A', 'la profesora Carmen', ''], [
@@ -1281,7 +1281,7 @@
     ]), 'ip', 'Plantar árboles ahí no sirve de nada.', 'el aviso entero convoca a plantarlos y dice para qué sirven.', [
       ['dic', 'Los árboles protegen del viento.', 'es una razón de la oración 2.'],
       ['det', 'Los plantones los vende el vivero municipal.', 'choca con la oración 3, que dice que los regala; la convocatoria sigue en pie.'],
-      ['aus', 'La junta vecinal se reúne los domingos.', 'el aviso no dice cuándo se reúne la junta.'],
+      ['aus', 'Regar los plantones será un trabajo pesado.', 'el aviso no habla del riego.'],
     ]),
     Q(T('Tareas en grupo', ['mural', 'Periódico mural de 3.º C', 'Lucero, de 3.º C', 'sus compañeros'], [
       'En una tarea en grupo, cada uno explica lo que sabe.', 'Quien explica aprende dos veces.', 'A veces uno trabaja más que otro, es verdad.', 'Con todo, se aprende más en grupo que a solas.',
@@ -1294,7 +1294,7 @@
       'En junio, las mañanas de Juliaca bajan de cero grados.', 'Varios niños llegan solo con camisa.', 'Por favor, envíenlos con chompa y casaca.',
     ]), 'ip', 'En junio basta con ropa ligera.', 'el mensaje entero pide abrigarlos por el frío.', [
       ['dic', 'Hay niños que llegan sin abrigo.', 'es lo que cuenta la oración 2.'],
-      ['aus', 'La casaca debe ser del color del colegio.', 'el mensaje no dice de qué color.'],
+      ['aus', 'En junio, una chompa y una casaca cuestan caro.', 'el mensaje no habla de precios.'],
       ['nen', 'No es bueno mandar a los niños solo con camisa.', 'es lo que el mensaje sostiene, con otras palabras.'],
     ]),
     Q(T('Biblioteca por la tarde', ['mural', 'Mural de la biblioteca del colegio', 'la bibliotecaria', 'los profesores'], [
@@ -1330,11 +1330,11 @@
     ]), 'aus'],
   ];
   const L2_4 = [
-    Q(T('Huerto en casa', ['folleto', 'Agencia agraria de Ilave', 'la agencia agraria', 'las familias'], [
+    Q(T('Huerto en casa', ['folleto', 'Agencia agraria de Juli', 'la agencia agraria', 'las familias'], [
       'Un huerto pequeño cabe en cualquier patio.', 'Da verduras frescas sin gastar en el mercado.', 'Anímese a sembrar el suyo.',
     ]), 'ip', 'Un huerto en casa no sirve.', 'el folleto entero anima a sembrar uno y dice qué se gana.', [
       ['dic', 'Con un huerto se ahorra en verduras.', 'es la razón de la oración 2.'],
-      ['aus', 'La agencia agraria regala semillas de lechuga.', 'el folleto no dice que regale semillas.'],
+      ['aus', 'Las semillas del mercado salen caras.', 'el folleto no habla de semillas.'],
     ]),
     Q(T('Silencio en la sala', ['puerta', 'Puerta de la biblioteca de Juliaca', 'la bibliotecaria', 'los lectores'], [
       'Aquí vienen muchos a estudiar para sus exámenes.', 'El ruido corta la concentración.', 'Sabemos que conversar bajito parece poca cosa.', 'Aun así, pedimos guardar silencio en la sala.',
@@ -1345,14 +1345,14 @@
     Q(T('Reforestar el cerro', ['mural', 'Mural de la comunidad de Pomata', 'la directiva', 'los comuneros'], [
       'El cerro perdió sus queñuas en los últimos años.', 'Sin árboles, la lluvia se lleva la tierra.', 'La faena de plantación es el domingo 15.', 'Necesitamos que todos vengan a plantar.',
     ]), 'ip', 'El cerro está bien así, sin árboles nuevos.', 'el aviso entero convoca a plantar y explica por qué hace falta.', [
-      ['det', 'La faena de plantación es el sábado 14.', 'choca con la fecha de la oración 3; la convocatoria sigue en pie.'],
+      ['det', 'El cerro nunca tuvo queñuas.', 'choca con la oración 1, que dice que las perdió; la convocatoria sigue en pie.'],
       ['dic', 'Los árboles cuidan la tierra de la lluvia.', 'es la razón de la oración 2, con otras palabras.'],
     ]),
     Q(T('Desayuno antes de clases', ['mensaje', 'Grupo de padres de 4.º C', 'la tutora', ''], [
       'El cerebro necesita energía para atender.', 'Quien no desayuna se duerme en la segunda hora.', 'Que ningún niño venga sin desayunar.',
     ]), 'ip', 'El desayuno importa poco.', 'el mensaje entero sostiene que sin desayuno no se atiende.', [
       ['nen', 'Sin desayuno, no se rinde igual en clase.', 'es lo que el mensaje sostiene.'],
-      ['aus', 'El colegio vende desayunos en el kiosco.', 'el mensaje no habla del kiosco.'],
+      ['aus', 'Los desayunos del kiosco no alimentan bien.', 'el mensaje no habla del kiosco.'],
     ]),
     Q(T('Ajedrez en el recreo', ['mural', 'Periódico mural del colegio', 'el club de ajedrez', 'los alumnos'], [
       'El ajedrez enseña a pensar antes de actuar.', 'Una partida rápida cabe en un recreo.', 'El club tiene diez tableros.', 'Ven a jugar: te va a servir.',
@@ -1375,7 +1375,7 @@
     ]), 'ip', 'En la lancha, el chaleco está de más.', 'el cartel entero pide ponérselo y explica por qué hace falta.', [
       ['det', 'Las lanchas llevan chalecos de una sola talla.', 'choca con la oración 3, que dice tres tallas; el pedido sigue en pie.'],
       ['dic', 'El chaleco mantiene a flote a quien no nada.', 'es la razón de la oración 2.'],
-      ['aus', 'Los chalecos de las lanchas son anaranjados.', 'el cartel no dice de qué color son.'],
+      ['aus', 'Los chalecos de las lanchas son incómodos.', 'el cartel no dice cómo son los chalecos.'],
       ['nen', 'El lago no siempre está tranquilo.', 'la oración 1 dice que puede levantar olas.'],
     ]),
     Q(T('Periódico mural', ['mural', 'Mural del municipio escolar', 'el municipio escolar', 'los alumnos'], [

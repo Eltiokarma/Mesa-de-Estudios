@@ -1431,6 +1431,30 @@
     "solo-el-grupo-grande": {
      "respaldo": "hipotesis",
      "describe": "Da el porcentaje del grupo más grande y olvida el otro (PC-UNO)"
+    },
+    "resta-el-porcentaje-al-monto": {
+     "respaldo": "documentado",
+     "describe": "Para volver al capital, le quita al monto los porcentajes sumados de todos los años (ID-INV, Pournara 2013)"
+    },
+    "baja-el-porcentaje-cada-anio": {
+     "respaldo": "documentado",
+     "describe": "Deshace cada año bajando el mismo porcentaje, en vez de dividir entre el factor (ID-INV, Pournara 2013)"
+    },
+    "divide-entre-el-factor-simple": {
+     "respaldo": "parcial",
+     "describe": "Divide el monto entre el factor del interés simple, 1 + n·r/100 (AR16)"
+    },
+    "promedia-los-plazos": {
+     "respaldo": "hipotesis",
+     "describe": "Promedia los plazos de las letras sin pesarlos por su valor nominal (ID-PROM)"
+    },
+    "suma-los-plazos": {
+     "respaldo": "hipotesis",
+     "describe": "Suma los plazos de las letras: la fecha común cae después de la última (ID-FEC)"
+    },
+    "plazo-de-la-letra-mayor": {
+     "respaldo": "hipotesis",
+     "describe": "Da el plazo de la letra que vale más, como si las demás no pesaran (ID-PROM)"
     }
    },
    "pares": [

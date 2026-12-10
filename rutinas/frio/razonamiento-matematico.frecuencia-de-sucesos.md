@@ -90,3 +90,27 @@ De Lee, Mira y «Así se resuelve» solo veo la primera tarjeta o el primer paso
 - Idea 2, La regla: el texto habla del caso no exacto («solo intervalos completos»), pero la fórmula N = T ÷ t + 1 no lo muestra.
 - Idea 1 y 3, Así se resuelve (y tarjeta 08): el faro, los letreros y las luces se dibujan como soles; sin el texto no los reconozco.
 - Idea 3, Predice: el dibujo dice «Ofertas» y «Sorteo», nombres que no aparecen en el enunciado (detalle).
+
+## Correcciones de la ronda 1 (10 dic 2026)
+
+- **Idea 2, «Ahora tú» igual a «Así se resuelve».** Cada caso (sus números) es ahora de uno solo de los dos
+  (`lado(clave, cual)` en los cuatro generadores de la unidad, más ritmos de mitades distintas en la idea 3). En 400
+  semillas de «Así se resuelve» y 600 de «Ahora tú», 0 casos repetidos en las cuatro ideas. Lo comprueba la prueba de la
+  unidad (los resolvedores aparte siguen en verde, 1600 casos).
+- **Semáforo, canciones y r en turquesa (idea 4, tarjetas 11 y 12).** Las etapas de un ciclo ya no toman el color de
+  una variable: van en tinta, de más clara a más oscura (cinco tonos distintos), con su nombre en la leyenda
+  (`nucleo/kit/piezas/rm-sucesos.js`, `TONO_ETAPA`). Así el verde no se pinta de naranja, la 3.ª y la 4.ª canción se
+  distinguen, y el turquesa queda solo para r (y el intervalo, como en toda la unidad).
+- **Luces «roja, azul y blanca» (tarjeta 08 y la práctica de la idea 3).** Las luces ya no dicen un color: «una luz
+  parpadea cada 8 s y otra cada 12»; rótulos «Luz 1», «Luz 2», «Luz 3». El color naranja y turquesa es el de a y b.
+- **Soles.** El icono de luz es ahora un foco con su rosca y tres rayitos arriba (faro, letreros y luces).
+- **Idea 2, Predice: «2 pastillas por toma» sobre la llave de 0 a 72 h.** La llave pregunta «¿cuántas pastillas?» y
+  arriba de la tira dice «Cada dibujo es una toma de 2 pastillas» (igual en el ejemplo 13, en «Así se resuelve», en
+  «Ahora tú» y en los de duración con 2 o 3 pastillas por toma).
+- **Idea 3, Mira: eje con 9:00, 24 y 48 min.** Ahora todo en hora de reloj: 9:00, 9:24 y 9:48.
+- **Idea 2, La regla: el caso no exacto.** Sale del texto y pasa a la condición «Vale si»: «… y T ÷ t es exacto; si no
+  lo es, se cuentan solo los intervalos completos, sin lo que sobra, y se suma 1».
+- **Idea 3, Predice: «Ofertas» y «Sorteo».** El enunciado los nombra: «el altavoz de las ofertas suena cada 6 minutos y
+  el del sorteo, cada 8»; la pregunta se acortó para no pasar de 40 palabras.
+- Sin cambio: el subrayado de «doble» en el título de la tarjeta 02 es el término tocable del glosario; las líneas de
+  distractores de la tarjeta 03 siguen el formato de todas las unidades.

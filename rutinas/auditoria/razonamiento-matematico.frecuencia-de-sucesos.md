@@ -39,7 +39,7 @@ uno, múltiplos comunes probando cada número, el ciclo recorrido etapa por etap
 | M1 | 15 (no repetir) | idea 3, «Así se resuelve» y «Ahora tú» | En la app, «Así se resuelve» abre con la semilla 0 (MCM de 9 y 15, letreros) y el primer «Ahora tú» (semilla 500) pide otra vez el MCM de 9 y 15 (combis). 9 de 200 semillas repetían números. | Cada uno toma los ritmos de una mitad distinta de la lista (`mitad(PARES3)`, `mitad(TRIOS3)`); 0 coincidencias en 600 semillas. |
 | M2 | 15 (no repetir) | `rm-sucesos-ideas/papel.json` p1 contra el ejemplo 6 de la idea 2 | El papel (semillas fijas) pide 2 pastillas cada 12 h durante 2 días, el mismo caso que el ejemplo resuelto 6 (respuesta 10). | El ejemplo 6 pasa a 4 días (18 pastillas); el papel no se edita a mano. |
 | M3 | 13 (datos) | Datos de «ciclo» (unidad y generador) con la fuente de la plaza | Los Datos dicen «las etapas van … sin pausas» y una de las etapas se llama «pausa» (papel p3 y p7, «Ahora tú» de la idea 4). | «… en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera». Papel regenerado. |
-| M4 | 5b (colores) | figuras de semáforo (idea 4, ej. 1, 4, 8, 12, 15 y «Ahora tú») | La etapa «verde» se pinta con el naranja de los datos y «rojo» en gris, por el color de su papel. Un alumno puede dudar al ver la luz verde en naranja. La leyenda lo aclara. | Para Gerson (decisión 1 abajo); no se cambió: es la regla de colores por papel. |
+| M4 | 5b (colores) | figuras de semáforo (idea 4, ej. 1, 4, 8, 12, 15 y «Ahora tú») | La etapa «verde» se pinta con el naranja de los datos y «rojo» en gris, por el color de su papel. Un alumno puede dudar al ver la luz verde en naranja. La leyenda lo aclara. | Las etapas de un ciclo van en tinta, de clara a oscura (no son variables); ver Correcciones. |
 
 ### Baja (estilo)
 
@@ -89,3 +89,31 @@ uno, múltiplos comunes probando cada número, el ciclo recorrido etapa por etap
 | El primer «Así se resuelve» (semilla 0) y los primeros «Ahora tú» que da la app (semillas 500 en adelante) no tienen los mismos números. | Sí: comparar los números de los enunciados en esas semillas. |
 | El papel de semillas fijas no repite el caso de un ejemplo resuelto. | Sí: comparar números y tipo del papel con los ejemplos. |
 | Los Datos no contradicen el nombre de una etapa o un objeto del enunciado. | No (lector). |
+
+## Correcciones (10 dic)
+
+- **A1.** `fs-01` y `fs-02` reescritos: `fs-01` A «el bombo de la banda suena 5 veces en 8 segundos… ¿cuánto dura una
+  tanda de 11 golpes?» (20 s; 17,6 / 16 / 22) y B «el tren silba 4 veces en 9 segundos… 10 silbidos» (27 s; 22,5 /
+  20,25 / 30); `fs-02` A «una máquina sella una caja cada 8 s y otra pega una etiqueta cada 12 s… en 144 s» (7; 6 / 2 /
+  19) y B «la montaña rusa arranca cada 6 min y la rueda grande cada 10 min… en 120 min» (5; 4 / 3 / 21). Seis entradas
+  nuevas en el diccionario (`FS-E01-regla-de-tres`, `RMP1-por-toque`, `RMP1-entre-toques`, `FS-E08-sin-primera`,
+  `FS-E10-producto`, `FS-E14-uno-solo`). Cuentas rehechas aparte. `pruebas.test.js` de RM en verde, sin parecidos ni
+  avisos de papel (`node catalogo/pruebas/parecidos.js`).
+- **M1.** Además de partir los ritmos de la idea 3, una regla común a las cuatro ideas: `lado(clave, cual)` reparte cada
+  caso entre «Así se resuelve» y «Ahora tú» (nunca de los dos). En 400 semillas de uno y 600 del otro, 0 casos repetidos
+  en las cuatro ideas. (El lector en frío vio la repetición en la idea 2: ver `rutinas/frio/`.)
+- **M2.** Ejemplo 6 de la idea 2: 2 pastillas cada 12 h durante 4 días, 18 pastillas.
+- **M3.** Datos del ciclo: «las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve
+  la primera» (unidad y generador); `papel.json` regenerado con `herramientas/papel-generador.js`.
+- **M4.** Resuelto con lo del lector en frío: las etapas de un ciclo ya no llevan color de variable (ver `rutinas/frio/`).
+- **B1, B2.** Hechas. En la Predice 3 el enunciado nombra ahora los dos altavoces («el de las ofertas», «el del
+  sorteo»), como el dibujo.
+- **Ecuaciones a 390 px** (`herramientas/ecuaciones-ancho.js`): 0 que no caben y 3 partidas después de «→» (Mira 4 de la
+  idea 4; ejemplos 9 y 12 de la idea 2). En las 11 ecuaciones con «→» de la unidad, el espacio después de la flecha es
+  ahora irrompible: si el renglón se parte, la flecha baja con el resultado. El barrido no pudo abrir «Así se resuelve»
+  de la idea 2 (tiempo agotado con la máquina cargada); sus ecuaciones con «→» llevan el mismo arreglo.
+- **Regla del papel** simulando `calidad: 2` (punto 18): 0 fallas en las plantillas de la ficha.
+
+### Pendiente
+
+- Pruebas que habría que invertir al poner `calidad: 2`: ninguna encontrada que exija que la unidad no la tenga.

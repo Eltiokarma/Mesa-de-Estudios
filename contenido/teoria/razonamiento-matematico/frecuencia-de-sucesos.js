@@ -502,7 +502,7 @@
     const w = palabras2(c);
     if (c.tipo === 'tomas' || c.tipo === 'pastillas') return fig({ filas: [{ icono: w.icono, n: c.N, cada: c.t, corta: true,
       bajo: [{ x: 0, t: '0 h' }, { x: c.t, t: `${c.t} h` }, { x: c.T, t: `${c.T} h` }], rotulo: c.tipo === 'pastillas' ? `Cada dibujo es una toma de ${c.k} pastillas` : undefined, total: c.tipo === 'pastillas' ? '¿cuántas pastillas?' : `¿cuánt${w.uno === 'riego' ? 'os' : 'as'} ${w.varios}?` }] });
-    if (c.tipo === 'duracion') return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '?' }] });
+    if (c.tipo === 'duracion') return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, rotulo: c.k > 1 ? `Cada dibujo es una toma de ${c.k} pastillas` : undefined, total: '?' }] });
     return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '¿cuándo es la última?' }] });
   }
   function opciones2(c) {
@@ -927,7 +927,7 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'En una feria, el altavoz de las ofertas suena cada 6 minutos y el del sorteo, cada 8. A las 9:00 suenan juntos. ¿Cuántas veces suenan juntos hasta las 11:00, contando la de las 9:00 y la de las 11:00?',
+      pregunta: 'En una feria, el altavoz de las ofertas suena cada 6 minutos y el del sorteo, cada 8. A las 9:00 suenan juntos. ¿Cuántas veces suenan juntos de 9:00 a 11:00, con esas dos horas incluidas?',
       datos: ['De 9:00 a 11:00 pasan 120 minutos.', D3_MULT],
       voz: 'Primero, cada cuánto coinciden.',
       opciones: [
