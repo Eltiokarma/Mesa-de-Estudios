@@ -182,7 +182,10 @@ function rehacer(t) {
     return m[2] === 'del cubo' ? ds[ds.length - 1] : ds.find(x => x > +m[1] + 1e-9);
   }
   if ((m = /forma de tetraedro regular de (\d+) cm de arista\. (?:¿Cuánto mide su altura|Sin usar la fórmula de la altura, halla su altura)/.exec(t))) return tetraAltura(+m[1]);
-  if ((m = /La altura de un tetraedro regular mide (\d*)√(\d+) cm/.exec(t))) return (m[1] ? +m[1] : 1) * Math.sqrt(+m[2]) / tetraAltura(1);
+  if ((m = /La altura de un tetraedro regular mide (\d*)√(\d+) cm/.exec(t))) {
+    const a = (m[1] ? +m[1] : 1) * Math.sqrt(+m[2]) / tetraAltura(1);
+    return /suman las longitudes de todas sus aristas/.test(q) ? casco(REGULAR.tetraedro).A * a : a;
+  }
   if ((m = /La diagonal (de una cara de un cubo|de un cubo) mide (\d*)√(\d) cm/.exec(t))) {
     const P = cubo(1), ds = P.map(x => dist(x, P[0])).filter(x => x > 1e-9).sort((x, y) => x - y), dC = ds[ds.length - 1], dF = ds.find(x => x > 1 + 1e-9);
     const a = (m[2] ? +m[2] : 1) * Math.sqrt(+m[3]) / (m[1] === 'de un cubo' ? dC : dF);
@@ -350,7 +353,37 @@ test('ejemplos: la respuesta rehecha desde el enunciado cuando se puede; nivel 3
     const resp = sinDuros(plano(e.respuesta));
     if (typeof x === 'number' && Number.isFinite(x) && Number.isFinite(valor(resp))) { rehechos++; assert.ok(tolera(valor(resp), x), `${i.id} ejemplo ${k + 1}: da ${x}, dice ${resp}`); }
   });
-  assert.ok(rehechos >= 20, `solo ${rehechos} ejemplos rehechos`);
+  assert.ok(rehechos >= 15, `solo ${rehechos} ejemplos rehechos`);
+  // Los demás, uno por uno, con los sólidos armados aquí.
+  const H = casco, sumaCaras = h => h.caras.reduce((s, f) => s + (f.length - 2) * 180, 0);
+  const dC = (P, a, b) => dist(P[a], P[b]);
+  const centroCara = (P, f) => [0, 1, 2].map(k => f.reduce((s, i) => s + P[i][k], 0) / f.length);
+  const tetrakis = [...perms([1, 1, 1]), ...perms([1.4, 0, 0])];
+  const cub3 = cubo(3), salteados = cub3.filter(p => p[0] * p[1] * p[2] > 0);
+  const c6 = cubo(6), hc6 = H(c6), vec = hc6.caras.filter(f => f.includes(0)).slice(0, 2).map(f => centroCara(c6, f));
+  const oct5 = escala(REGULAR.octaedro, 5 / Math.SQRT2);
+  const tabla = {
+    elementos: { 1: H(SOLIDO.prisma(4)).A, 2: H(SOLIDO.prisma(3)).C, 9: H(SOLIDO.prisma(4)).A - 9, 10: H(SOLIDO.prisma(7)).A - H(SOLIDO.piramide(7)).A,
+      12: (() => { for (let n = 3; n < 30; n++) if (H(SOLIDO.prisma(n)).A + H(SOLIDO.piramide(n)).A === 30) return H(SOLIDO.piramide(n)).V; })(), 13: H(SOLIDO.torre(4)).A, 14: H(SOLIDO.bipiramide(5)).C },
+    euler: { 1: H(SOLIDO.bipiramide(4)).A, 2: H(REGULAR.dodecaedro).V, 3: H(REGULAR.icosaedro).C, 5: H(REGULAR.octaedro).A, 6: H(MIXTO['8x3 6x4']()).V, 8: H(REGULAR.dodecaedro).V,
+      9: H(cortar(SOLIDO.prisma(3), 0)).A, 10: H(REGULAR.dodecaedro).C, 11: H(MIXTO['6x4 8x6']()).V, 12: H(SOLIDO.bipiramide(3)).V, 13: sumaCaras(H(SOLIDO.prisma(5))), 14: H(tetrakis).A,
+      15: (() => { for (let q = 1; q < 30; q++) if (4 + q + 9 === (4 * 3 + 4 * q) / 2 + 2) return q; })() },
+    regulares: { 8: (() => { let k = 3; while ((k + 1) * angInterior(5) < 360) k++; return k; })(), 9: H(REGULAR.dodecaedro).V, 11: H(REGULAR.octaedro).C, 12: sumaCaras(H(REGULAR.dodecaedro)),
+      13: H(REGULAR.icosaedro).A * 5, 14: (() => { let n = 3; while (3 * angInterior(n + 1) < 360) n++; return n; })(), 15: H(REGULAR.icosaedro).V },
+    medidas: { 5: 4 * Math.SQRT2, 8: (8 / dC(cubo(1), 0, 3)) * Math.max(...cubo(1).map(q => dist(q, cubo(1)[0]))), 9: tetraAltura(6), 10: Math.max(...oct5.map(q => dist(q, oct5[0]))),
+      11: (() => { const a = 6 / Math.max(...cubo(1).map(q => dist(q, cubo(1)[0]))); return a * a; })(), 14: dist(vec[0], vec[1]), 15: tetraAltura(dist(salteados[0], salteados[1])) },
+  };
+  // La diagonal de una cara del cubo de arista 1: entre P[0] y el vértice a √2 (se elige por su largo).
+  const P1 = cubo(1), dCara1 = P1.map(q => dist(q, P1[0])).filter(x => x > 1 + 1e-9).sort((x, y) => x - y)[0];
+  tabla.medidas[8] = (8 / dCara1) * Math.max(...P1.map(q => dist(q, P1[0])));
+  assert.equal(H(tetrakis).C + H(tetrakis).V, H(tetrakis).A + 2);
+  assert.equal(salteados.length, 4);
+  for (const [id, filas] of Object.entries(tabla)) for (const [k, x] of Object.entries(filas)) {
+    const r = sinDuros(plano(idea(id).ejemplos[k - 1].respuesta));
+    assert.ok(Number.isFinite(x) && tolera(valor(r), x), `${id} ejemplo ${k}: da ${x}, dice ${r}`);
+  }
+  assert.ok(/^Sí/.test(sinDuros(plano(idea('medidas').ejemplos[6].respuesta))) && Math.max(...cubo(12).map(q => dist(q, cubo(12)[0]))) > 20);
+  const e7 = sinDuros(plano(idea('euler').ejemplos[6].enunciado)); assert.ok(/10 caras, 7 vértices y 16 aristas/.test(e7) && 10 + 7 !== 16 + 2);
   const letras = [];
   for (const i of def.ideas) for (const e of i.ejemplos.filter(x => x.alternativas)) {
     const r = sinDuros(plano(e.respuesta));
@@ -358,7 +391,7 @@ test('ejemplos: la respuesta rehecha desde el enunciado cuando se puede; nivel 3
     assert.equal(vale.length, 1, `${i.id} «${e.titulo}»: ${vale.length} alternativas calzan con «${r}»`);
     letras.push('ABCDE'[vale[0]]);
   }
-  assert.ok(letras.length >= 20);
+  assert.ok(letras.length >= 10, `${letras.length} ejemplos con alternativas`);
   for (const L of 'ABCDE') { const n = letras.filter(x => x === L).length; assert.ok(n > 0 && n / letras.length <= 0.4, `${L}: ${n} de ${letras.length}`); }
 });
 

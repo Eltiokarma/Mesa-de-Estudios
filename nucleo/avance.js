@@ -168,6 +168,11 @@
     // estudié»; las nuevas le quedan por hacer.
     { u: 'razonamiento-matematico.diagramas-de-flujo', p: 'prediccionDF', e: 'estudiadaDF',
       cambian: ['seguir-un-bucle', 'contador-y-acumulador', 'operadores'], antes: ['seguir-un-bucle', 'contador-y-acumulador', 'operadores'] },
+    // Etapa 17 (10 dic): Electroquímica conservó pila-galvanica, espontaneidad, electrolisis-faraday y pourbaix, los
+    // cuatro con otra Predice, y sumó potencial-fem y celda-electrolitica (docs/etapa17/propuesta-quimica.md, decisión 1).
+    // Quien terminó las cuatro de antes conserva «Ya la estudié»; las dos nuevas le quedan por hacer.
+    { u: 'quimica.electroquimica', p: 'prediccionEQM', e: 'estudiadaEQM',
+      cambian: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'], antes: ['pila-galvanica', 'espontaneidad', 'electrolisis-faraday', 'pourbaix'] },
     // Etapa 14 (3 dic): Razonamiento con figuras conservó cinco ids con otra Predice, perdió rutas (el tema lo cubre
     // Razonamiento matemático) y sumó conteo-de-cuadrilateros (docs/etapa14/propuesta-geometria.md, decisión 2). Quien
     // terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.

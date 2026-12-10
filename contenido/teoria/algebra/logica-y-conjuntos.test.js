@@ -64,7 +64,7 @@ const PROPN = {
   'es múltiplo de 3': n => n % 3 === 0, 'es par': n => n % 2 === 0, 'es mayor que 10': n => n > 10, 'termina en 5': n => n % 10 === 5, 'es múltiplo de 4': n => n % 4 === 0,
   'es impar': n => n % 2 === 1, 'es menor que 20': n => n < 20, 'es múltiplo de 6': n => n % 6 === 0, 'es mayor que 6': n => n > 6, 'es múltiplo de 5': n => n % 5 === 0,
 };
-const multiplo = t => { const m = t.match(/múltiplo de (\d+)/); return n => n % +m[1] === 0; };
+const multiplo = t => { const ks = [...t.matchAll(/(\d+)/g)].map(m => +m[1]); assert.ok(/^múltiplo de \d+( y de \d+)?$/.test(t), t); return n => ks.every(k => n % k === 0); };
 // Cola: pistas y afirmaciones leídas de su texto.
 const GENTE = ['Lía', 'Mario', 'Nico', 'Olga'], ORDS = ['primer', 'segund', 'tercer', 'cuart'];
 const perms = l => (l.length <= 1 ? [l] : l.flatMap((y, i) => perms([...l.slice(0, i), ...l.slice(i + 1)]).map(z => [y, ...z])));
@@ -94,7 +94,7 @@ function verdad(v) {
     }
     case 'valores': { const F = analizar(v.formula), ls = ['p', 'q', 'r'].filter(n => v.formula.includes(n)); const falsas = filas(ls).filter(e => !F(e)); return o => falsas.length === 1 && liso(o) === ls.map(n => VF(falsas[0][n])).join(''); }
     case 'tauto': return o => { const t = liso(o), F = analizar(t), fs = filas(letrasDe(t)); return v.pide === 'tautologia' ? fs.every(F) : fs.every(e => !F(e)); };
-    case 'equivalente': { const X = analizar(v.X); return o => { const F = analizar(liso(o)); return filas(['p', 'q', 'r'].filter(n => (v.X + liso(o)).includes(n))).every(e => F(e) === X(e)); }; }
+    case 'equivalente': { const X = analizar(v.X); return o => { const F = analizar(liso(o)); return filas(letrasDe(v.X + liso(o))).every(e => F(e) === X(e)); }; }
     case 'cuentaV': { const F = analizar(v.formula); return o => num(o) === filas(letrasDe(v.formula)).filter(F).length; }
     case 'opera': {
       const R = v.op === 'A ∪ B' ? [...new Set([...v.A, ...v.B])] : v.op === 'A ∩ B' ? v.A.filter(x => v.B.includes(x)) : v.op === 'A − B' ? v.A.filter(x => !v.B.includes(x)) : v.B.filter(x => !v.A.includes(x));
@@ -103,14 +103,15 @@ function verdad(v) {
     case 'cuenta2': {
       // Se arma el salón: c en los dos, nA − c solo en A, nB − c solo en B, y el resto en ninguno.
       const gente = [...Array(v.c).fill('AB'), ...Array(v.nA - v.c).fill('A'), ...Array(v.nB - v.c).fill('B'), ...Array(Math.max(0, v.N - v.nA - v.nB + v.c)).fill('-')];
-      const cuenta = { alMenos: g => g !== '-', soloUno: g => g === 'A' || g === 'B', ninguno: g => g === '-', soloA: g => g === 'A', soloB: g => g === 'B' }[v.pide];
+      const cuenta = { alMenos: g => g !== '-', uno: g => g === 'A' || g === 'B', ninguno: g => g === '-', soloX: g => g === 'A' }[v.pide];
+      assert.ok(cuenta, `cuenta2: pide ${v.pide}`);
       return o => num(o) === gente.filter(cuenta).length;
     }
     case 'traduce': return o => liso(o) === v.correcta;
     case 'cuenta3': {
       const soloA = v.nA - v.nAB - v.nAC + v.n3, soloB = v.nB - v.nAB - v.nBC + v.n3, soloC = v.nC - v.nAC - v.nBC + v.n3;
       const dos = v.nAB + v.nAC + v.nBC - 3 * v.n3, alguno = soloA + soloB + soloC + dos + v.n3;
-      const R = { soloA, soloB, soloC, soloUno: soloA + soloB + soloC, ninguno: v.N - alguno, alMenos: alguno, exactoDos: dos }[v.pide];
+      const R = { soloA, ninguno: v.N - alguno, dos }[v.pide];
       assert.ok(R !== undefined, `cuenta3: pide ${v.pide}`);
       return o => num(o) === R;
     }
@@ -208,7 +209,7 @@ test('«Así se resuelve» en 400 semillas: la respuesta es la que se rehace; de
     assert.ok(c.pasos.length >= 3 && c.pasos.length <= 6, `${I.id} ${s}: ${c.pasos.length} pasos`);
     if (!REHECHOS.has(v.tipo)) continue;
     const ok = verdad(v), r = liso(c.respuesta).replace(/«|»/g, '');
-    const partes = [r, r.replace(/ (ocupa|es el|caramelos|es el contraejemplo).*$/, ''), r.replace(/ ocupa .*$/, '')];
+    const partes = [r, r.split(': ').pop(), r.split('= ').pop(), r.replace(/ (ocupa|es el|caramelos|es el contraejemplo|rompe|es la falsa|es la verdadera|es la tautología|es la contradicción).*$/, ''), r.replace(/ ocupa .*$/, '')];
     assert.ok(partes.some(x => { try { return ok(x); } catch (e) { return false; } }), `${I.id} ${s}: respuesta «${r}» ${JSON.stringify(v)}`);
   }
 });

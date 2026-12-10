@@ -268,14 +268,14 @@
       datos: [D1.sp, D1.fc],
       solucion: [{ texto: 'Se juntan los extremos, que tienen como semisuma el ángulo del medio, 3x:', ecuacion: ['sen x + sen 5x = 2 sen 3x cos 2x'] },
         { texto: 'Se suma el término del medio y se saca sen 3x como factor común:', ecuacion: ['E = 2 sen 3x cos 2x + sen 3x = sen 3x (1 + 2 cos 2x)'] },
-        { texto: [neg('B'), ' suma los tres ángulos. ', neg('C'), ' cuenta los tres términos como si valieran sen 3x. ', neg('D'), ' olvida sumar el término del medio. ', neg('E'), ' pierde el 2 de la fórmula.'] }],
+        { texto: [neg('B'), ' suma los tres ángulos. ', neg('C'), ' cuenta los tres términos como si valieran sen 3x. ', neg('D'), ' olvida sumar el término del medio. La alternativa ', neg('E'), ' pierde el 2 de la fórmula.'] }],
       respuesta: [neg('A'), ': ', 'E = ', dF('sen 3x (1 + 2 cos 2x)')] },
     { nivel: 3, titulo: 'Cuatro senos', enunciado: 'Simplifica E = sen 10° + sen 30° + sen 50° + sen 70°.',
       alternativas: ['2 sen 40° cos 20° cos 10°', '4 sen 40° cos 20° cos 10°', 'sen 160°', '4 sen 40° cos 30° cos 10°', '2 sen 40° cos 20°'],
       datos: [D1.sp, D1.cp],
       solucion: [{ texto: 'Se agrupa de a dos, cada par con semisuma 40°: el primero con el último y los dos del medio.', ecuacion: ['sen 10° + sen 70° = 2 sen 40° cos 30°', SEP, 'sen 30° + sen 50° = 2 sen 40° cos 10°'] },
         { texto: 'Se saca 2 sen 40° y queda una suma de cosenos, que también se transforma:', ecuacion: ['E = 2 sen 40° (cos 30° + cos 10°)', SEP, 'E = 2 sen 40° · 2 cos 20° cos 10°'] },
-        { texto: [neg('A'), ' pierde el 2 de la segunda transformación. ', neg('C'), ' suma los cuatro ángulos. ', neg('D'), ' multiplica cos 30° por cos 10° en vez de sumarlos. ', neg('E'), ' pierde además un coseno.'] }],
+        { texto: [neg('A'), ' pierde el 2 de la segunda transformación. ', neg('C'), ' suma los cuatro ángulos. ', neg('D'), ' escribe cos 30° + cos 10° como 2 cos 30° cos 10°, sin sacar la semisuma ni la semidiferencia. La alternativa ', neg('E'), ' pierde además un coseno.'] }],
       respuesta: [neg('B'), ': ', 'E = ', dF('4 sen 40° cos 20° cos 10°')] },
     { nivel: 3, titulo: 'Tres cosenos', enunciado: 'Calcula E = cos 20° + cos 100° + cos 140°.',
       alternativas: ['cos 260°', 'cos 40°', '0', '2 cos 40°'],
@@ -578,7 +578,7 @@
       datos: [D2.rc, DN.cof, DN.par, 'sen 30° = 1/2 y cos 30° = √3/2.'],
       solucion: [{ texto: 'La fórmula pide dos cosenos. El seno de 40° es el coseno de su complemento, 50°:', ecuacion: ['E = cos 10° − cos 50°'] },
         { texto: 'La semisuma es 30° y la semidiferencia, −20°. Los dos menos se van:', ecuacion: ['E = −2 sen 30° sen(−20°) = 2 · 1/2 · sen 20° = sen 20°'] },
-        { texto: [neg('A'), ' olvida que sen(−20°) es negativo. ', neg('C'), ' no reemplaza sen 30° por 1/2. ', neg('D'), ' pone cos 30° donde va sen 30°.'] }],
+        { texto: [neg('A'), ' olvida que sen(−20°) es negativo. ', neg('C'), ' toma sen 30° como si valiera 1. ', neg('D'), ' pone cos 30° donde va sen 30°.'] }],
       respuesta: [neg('B'), ': ', 'E = ', dF('sen 20°')] },
     { nivel: 3, titulo: 'Tres senos', enunciado: 'Calcula E = sen 70° − sen 50° − sen 10°.',
       alternativas: ['sen 10°', '2 sen 10°', '0', '(√3 − 1) sen 10°'],
@@ -605,7 +605,7 @@
       datos: [D2.rc, D2.rs, DN.par],
       solucion: [{ texto: 'Se agrupa en dos restas con la misma semisuma, 4x: el primero con el último y los dos del medio.', ecuacion: ['cos x − cos 7x = 2 sen 4x sen 3x', SEP, 'cos 5x − cos 3x = −2 sen 4x sen x'] },
         { texto: 'Se saca 2 sen 4x y queda una resta de senos, con semisuma 2x y semidiferencia x:', ecuacion: ['E = 2 sen 4x (sen 3x − sen x) = 2 sen 4x · 2 cos 2x sen x'] },
-        { texto: [neg('B'), ' pierde un signo al transformar cos x − cos 7x. ', neg('C'), ' pierde el 2 de la última transformación. ', neg('D'), ' no cruza las razones en la resta de senos.'] }],
+        { texto: [neg('B'), ' olvida el menos de la fórmula en las dos restas de cosenos. ', neg('C'), ' pierde el 2 de la última transformación. ', neg('D'), ' no cruza las razones en la resta de senos.'] }],
       respuesta: [neg('A'), ': ', 'E = ', dF('4 sen x cos 2x sen 4x')] },
   ];
   const MUNDO2 = {
@@ -889,11 +889,11 @@
         { texto: [neg('A'), ' suma los dos ángulos. ', neg('B'), ' se queda con la semidiferencia, que es el factor que se cancela. ', neg('D'), ' resta los ángulos.'] }],
       respuesta: [neg('C'), ': ', dH('30°')] },
     { nivel: 3, titulo: 'Con resta de cosenos', enunciado: 'Simplifica E = (sen 8x + sen 2x) / (cos 8x − cos 2x).',
-      alternativas: ['cot 3x', 'tan 3x', '−tan 5x', '−cot 3x'],
+      alternativas: ['cot 3x', 'tan 3x', '−tan 3x', '−cot 3x'],
       datos: [D1.sp, D2.rc, D3.tan],
       solucion: [{ texto: 'Semisuma 5x y semidiferencia 3x. La resta de cosenos trae su menos:', ecuacion: ['E = ', { frac: ['2 sen 5x cos 3x', '−2 sen 5x sen 3x'] }] },
         { texto: 'Se cancela 2 sen 5x, donde no vale cero. Queda coseno entre seno, con el menos:', ecuacion: ['E = −', { frac: ['cos 3x', 'sen 3x'] }, ' = −cot 3x'] },
-        { texto: [neg('A'), ' pierde el menos de la resta de cosenos. ', neg('B'), ' además invierte la fracción. ', neg('C'), ' cancela el factor de 3x y deja el de 5x.'] }],
+        { texto: [neg('A'), ' pierde el menos de la resta de cosenos. ', neg('B'), ' además invierte la fracción. ', neg('C'), ' conserva el menos, pero invierte la fracción.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('−cot 3x')] },
     { nivel: 3, titulo: 'Dónde no existe', enunciado: 'E = (sen 5x + sen x) / (cos 5x + cos x) se simplifica a tan 3x. ¿En cuál de estos ángulos tan 3x existe, pero E no?',
       alternativas: ['30°', '15°', '60°', '20°', '45°'],
@@ -1077,7 +1077,7 @@
       voz: 'Antes de cancelar, mira cuánto vale el factor.',
       pasos: [
         { estado: { corte: 1 }, texto: 'Las canastillas están opuestas. Lo que una sube, la otra lo baja, y lo que una avanza, la otra lo retrocede: las dos sumas valen cero.', ecuacion: ['sen 20° + sen 200° = 0', SEP, 'cos 20° + cos 200° = 0'] },
-        { estado: { corte: 2 }, texto: 'Para ver qué pasó, se transforman las dos sumas. Arriba y abajo aparece el mismo factor: el doble del coseno de la semidiferencia.', ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = ', { frac: [['2 sen ', SEMIS, ' cos ', SEMID], ['2 cos ', SEMIS, ' cos ', SEMID]] }] },
+        { estado: { corte: 2 }, texto: 'Para ver qué pasó, se transforman las dos sumas en productos. El cociente queda así, con el mismo factor arriba y abajo: el doble del coseno de la semidiferencia.', ecuacion: [{ frac: [['2 sen ', SEMIS, ' cos ', SEMID], ['2 cos ', SEMIS, ' cos ', SEMID]] }] },
         { estado: { corte: 3 }, texto: 'Si ese factor no vale cero, se cancela. Queda el seno entre el coseno de la semisuma, que es su tangente: lo que marcaba el juego.', ecuacion: [{ frac: [['sen ', AL, ' + sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMIS] },
         { estado: { corte: 4 }, texto: 'Aquí la semidiferencia es −90°, y su coseno vale cero. El factor que se quería cancelar es cero: el cociente no existe, aunque tan 110° sí sea un número.', ecuacion: [{ frac: ['20° − 200°', '2'] }, ' = −90°', SEP, 'cos(−90°) = 0'] },
         { estado: { corte: 5 }, texto: 'Con una resta de senos arriba pasa algo parecido: se cancela el coseno de la semisuma y queda la tangente de la semidiferencia.', ecuacion: [{ frac: [['sen ', AL, ' − sen ', BE], ['cos ', AL, ' + cos ', BE]] }, ' = tan ', SEMID] },
@@ -1197,11 +1197,11 @@
         { texto: 'Los dos términos con 4x se cancelan:', ecuacion: ['E = sen 2x'] }],
       respuesta: ['E = ', dF('sen 2x')] },
     { nivel: 3, titulo: 'Dos productos', enunciado: 'Simplifica E = 2 cos 5x cos x − 2 cos 4x cos 2x.',
-      alternativas: ['cos 4x + cos 2x', '0', '2 cos 6x', 'cos 4x − cos 2x', 'cos 2x − cos 4x'],
+      alternativas: ['cos 4x + cos 2x', '0', '2 cos 6x + cos 4x + cos 2x', 'cos 4x − cos 2x', 'cos 2x − cos 4x'],
       datos: [D4.cc],
       solucion: [{ texto: 'Se abre cada producto. Los dos tienen el mismo ángulo suma, 6x:', ecuacion: ['2 cos 5x cos x = cos 6x + cos 4x', SEP, '2 cos 4x cos 2x = cos 6x + cos 2x'] },
         { texto: 'Al restar, los términos con 6x se cancelan:', ecuacion: ['E = cos 4x − cos 2x'] },
-        { texto: [neg('A'), ' no reparte el menos al segundo producto. ', neg('B'), ' supone que los dos productos valen lo mismo. ', neg('C'), ' suma los términos con 6x en vez de cancelarlos. ', neg('E'), ' resta al revés.'] }],
+        { texto: [neg('A'), ' no reparte el menos al segundo producto. ', neg('B'), ' supone que los dos productos valen lo mismo. ', neg('C'), ' suma los dos productos en vez de restarlos. La alternativa ', neg('E'), ' resta al revés.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('cos 4x − cos 2x')] },
     { nivel: 3, titulo: 'Con dos condiciones', enunciado: 'Si cos(α + β) = 1/5 y cos(α − β) = 3/5, ¿cuánto vale cos α cos β?',
       alternativas: ['4/5', '1/5', '3/25', '−1/5', '2/5'],
@@ -1229,7 +1229,7 @@
       datos: [D4.cc, D4.ss, 'cos 60° = 1/2 y cos 30° = √3/2.', DN.par],
       solucion: [{ texto: 'Se abre cada producto y se divide entre 2, porque vienen sin el 2:', ecuacion: ['cos 20° cos 40° = ', { frac: ['cos 60° + cos 20°', '2'] }, SEP, 'sen 5° sen 25° = ', { frac: ['cos 20° − cos 30°', '2'] }] },
         { texto: 'Al restar, los términos con cos 20° se cancelan, y cos 30° queda sumando:', ecuacion: ['E = ', { frac: ['cos 60° + cos 30°', '2'] }, ' = (1 + √3)/4'] },
-        { texto: [neg('A'), ' no cambia el signo de cos 30° al restar. ', neg('B'), ' olvida dividir entre 2. ', neg('D'), ' pierde cos 30°. ', neg('E'), ' pierde cos 60°.'] }],
+        { texto: [neg('A'), ' no cambia el signo de cos 30° al restar. ', neg('B'), ' olvida dividir entre 2. ', neg('D'), ' pierde cos 30°. La alternativa ', neg('E'), ' pierde cos 60°.'] }],
       respuesta: [neg('C'), ': ', 'E = ', dF('(1 + √3)/4')] },
   ];
   const MUNDO4 = {
@@ -1392,7 +1392,7 @@
     predice: {
       pregunta: 'En el juego, el doble de un seno por un coseno fue una suma de dos senos: los del ángulo suma y del ángulo diferencia. ¿A qué es igual 2 cos 45° cos 30°?',
       datos: ['El ángulo suma de 45° y 30° es 75°; su ángulo diferencia, 15°.', 'El avance de un punto del aro es el coseno de su ángulo.'],
-      voz: 'Ahora se suman avances, no alturas.',
+      voz: '¿Qué cambia si los dos factores son cosenos?',
       opciones: [
         { id: 'c', texto: 'cos 75° + cos 15°', correcta: true },
         { id: 'copia', texto: 'cos 45° + cos 30°', error: 'PS-COPIA', siFuera: 'Los ángulos 45° y 30° son los del producto. Pero un producto no es la suma de sus factores: en la suma van el ángulo suma y el ángulo diferencia.' },
@@ -1517,7 +1517,7 @@
       solucion: [{ texto: 'Son 4 términos con paso 40° y ángulo medio 80°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 20°'] }, ' · cos 80°'] },
         { texto: 'Arriba queda la mitad de un ángulo doble, y sen 160° es igual a sen 20°:', ecuacion: ['E = ', { frac: ['sen 160°', '2 sen 20°'] }, ' = ', { frac: ['sen 20°', '2 sen 20°'] }, ' = 1/2'] },
         { texto: [neg('A'), ' supone que los cosenos positivos y negativos se anulan. ', neg('B'), ' olvida el 2 del ángulo doble. ', neg('C'), ' cambia el signo. ', neg('D'), ' multiplica por 2 en vez de dividir.'] }],
-      respuesta: [neg('E'), ': ', 'E = ', dF('1/2')] },
+      respuesta: [neg('E'), ': ', dF('1/2')] },
     { nivel: 3, titulo: 'Cuatro cosenos de ángulos pares', enunciado: 'Calcula E = cos 40° + cos 80° + cos 120° + cos 160°.',
       alternativas: ['−1/2', '1/2', '0', '−1'],
       datos: [D5.cu, D5.doble, DN.sup],
@@ -1530,7 +1530,7 @@
       datos: [D5.su, D5.n, DN.cof, D3.tan, 'sen 90° = 1.'],
       solucion: [{ texto: 'Hay 8 términos con paso 20°, y el ángulo medio es 90°:', ecuacion: ['E = ', { frac: ['sen 80°', 'sen 10°'] }, ' · sen 90°'] },
         { texto: 'El seno de 80° es el coseno de 10°, y coseno entre seno es cotangente:', ecuacion: ['E = ', { frac: ['cos 10°', 'sen 10°'] }, ' = cot 10°'] },
-        { texto: [neg('A'), ' invierte la fracción. ', neg('C'), ' supone que los términos se anulan, pero todos son positivos. ', neg('D'), ' cuenta 8 veces sen 90°. ', neg('E'), ' toma sen 80° como si fuera 1.'] }],
+        { texto: [neg('A'), ' invierte la fracción. ', neg('C'), ' supone que los términos se anulan, pero todos son positivos. ', neg('D'), ' cuenta 8 veces sen 90°. La alternativa ', neg('E'), ' toma sen 80° como si fuera 1.'] }],
       respuesta: [neg('B'), ': ', 'E = ', dF('cot 10°')] },
     { nivel: 3, titulo: 'El último ángulo', enunciado: 'La suma sen 5° + sen 15° + … + sen β tiene 12 términos y paso 10°. ¿Cuánto vale β, y cuál es el ángulo medio?',
       alternativas: ['β = 125°; medio, 65°', 'β = 120°; medio, 62,5°', 'β = 115°; medio, 60°', 'β = 115°; medio, 55°'],
@@ -1544,7 +1544,7 @@
       datos: [D5.su, D5.cu, 'sen²x + cos²x = 1.', 'sen 30° = 1/2.'],
       solucion: [{ texto: 'Las dos sumas tienen 3 términos, paso 20° y ángulo medio 30°. Comparten el primer factor:', ecuacion: ['E = ', { par: [{ frac: ['sen 30°', 'sen 10°'] }] }, '² · (sen²30° + cos²30°)'] },
         { texto: 'El paréntesis vale 1. Queda el cuadrado del factor, con sen 30° igual a 1/2:', ecuacion: ['E = ', { frac: ['1', '4 sen²10°'] }] },
-        { texto: [neg('A'), ' suma un 1 por cada pareja de seno y coseno. ', neg('B'), ' pierde el factor común. ', neg('C'), ' no eleva el factor al cuadrado. ', neg('E'), ' invierte la fracción.'] }],
+        { texto: [neg('A'), ' suma un 1 por cada pareja de seno y coseno. ', neg('B'), ' pierde el factor común. ', neg('C'), ' no eleva el factor al cuadrado. La alternativa ', neg('E'), ' invierte la fracción.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('1 / (4 sen²10°)')] },
   ];
   const MUNDO5 = {
@@ -1620,7 +1620,7 @@
     if (u >= 360 || (n * r) % 360 === 0) return null;
     const med = (a + u) / 2, nr2 = n * r / 2, r2 = r / 2, f = fn === 'sen' ? S : C, M = `${fn} ${fx(med, 1)}°`;
     const ok = `sen ${nr2}° ${M} / sen ${r2}°`, v = S(nr2) * f(med) / S(r2);
-    const distinto = w => Math.abs(w - v) > 1e-6;   // un distractor que da el mismo número no entra
+    const distinto = w => Math.abs(w - v) > 0.02 * Math.max(Math.abs(v), Math.abs(w), 0.05);   // un distractor que da el mismo número, o a menos del 2 %, no entra (auditoría, 10 dic)
     return {
       pregunta: [`Simplifica E = ${listaTxt(fn, a, r, n)}.`], datos: [fD5(fn), D5.n],
       opciones: opcionesTR(ok, [
@@ -1649,9 +1649,9 @@
       'Son 6 términos con paso 60°: la mitad de 6 por 60° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
     ['sen 30° + sen 60° + … + sen 150°', 'cot 15°', [['tan 15°', 'SUM-INVIERTE', 'Llegaste a sen 75° entre sen 15°. El seno de 75° es el coseno de 15°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['5', 'SUM-MULT', 'Contaste 5 veces sen 90°. Los cinco términos no valen 1: solo el del medio.'], ['1 / sen 15°', 'SUM-SIN-DIV', 'Tomaste sen 75° como si fuera 1. Es el coseno de 15°.']],
       'Son 5 términos con paso 30° y ángulo medio 90°: sen 75° entre sen 15°. Como sen 75° es cos 15°, queda una cotangente.'],
-    ['sen 15° + sen 30° + … + sen 165°', 'cot 7,5°', [['tan 7,5°', 'SUM-INVIERTE', 'Llegaste a sen 82,5° entre sen 7,5°. El seno de 82,5° es el coseno de 7,5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['11', 'SUM-MULT', 'Contaste 11 veces sen 90°. Los once términos no valen 1: solo el del medio.'], ['1 / sen 7,5°', 'SUM-SIN-DIV', 'Tomaste sen 82,5° como si fuera 1. Es el coseno de 7,5°.']],
+    ['sen 15° + sen 30° + … + sen 165°', 'cot 7,5°', [['tan 7,5°', 'SUM-INVIERTE', 'Llegaste a sen 82,5° entre sen 7,5°. El seno de 82,5° es el coseno de 7,5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['11', 'SUM-MULT', 'Contaste 11 veces sen 90°. Los once términos no valen 1: solo el del medio.'], ['sen 82,5° / sen 15°', 'SUM-MITAD', 'Arriba está bien, sen 82,5°. Pero abajo va el seno de medio paso, sen 7,5°, no el del paso entero.']],
       'Son 11 términos con paso 15° y ángulo medio 90°: sen 82,5° entre sen 7,5°. Como sen 82,5° es cos 7,5°, queda una cotangente.'],
-    ['sen 10° + sen 20° + … + sen 170°', 'cot 5°', [['tan 5°', 'SUM-INVIERTE', 'Llegaste a sen 85° entre sen 5°. El seno de 85° es el coseno de 5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['17', 'SUM-MULT', 'Contaste 17 veces sen 90°. Los términos no valen 1: solo el del medio.'], ['1 / sen 5°', 'SUM-SIN-DIV', 'Tomaste sen 85° como si fuera 1. Es el coseno de 5°.']],
+    ['sen 10° + sen 20° + … + sen 170°', 'cot 5°', [['tan 5°', 'SUM-INVIERTE', 'Llegaste a sen 85° entre sen 5°. El seno de 85° es el coseno de 5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['17', 'SUM-MULT', 'Contaste 17 veces sen 90°. Los términos no valen 1: solo el del medio.'], ['sen 85° / sen 10°', 'SUM-MITAD', 'Arriba está bien, sen 85°. Pero abajo va el seno de medio paso, sen 5°, no el del paso entero.']],
       'Son 17 términos con paso 10° y ángulo medio 90°: sen 85° entre sen 5°. Como sen 85° es cos 5°, queda una cotangente.'],
     ['cos 10° + cos 130° + cos 250°', '0', [['3 cos 130°', 'SUM-MULT', 'Tres veces el término del medio serviría si los tres valieran lo mismo. El primer factor es sen 180° entre sen 60°.'], ['cos 130°', 'SUM-SIN-DIV', 'El ángulo medio, 130°, está bien. Falta el primer factor: sen 180° entre sen 60°, que vale cero.'], ['cos 390°', 'TR16', 'Sumaste los tres ángulos: 10° + 130° + 250° = 390°. Una suma de cosenos no es el coseno de la suma de los ángulos.']],
       'Son 3 términos con paso 120°: la mitad de 3 por 120° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
@@ -1780,12 +1780,18 @@
   };
   const EJEMPLOS_6 = [
     { nivel: 1, titulo: 'Dos factores', enunciado: 'Simplifica E = cos x · cos 2x.',
-      datos: [D6[2]],
-      solucion: [{ texto: 'El segundo ángulo es el doble del primero. Con 2 factores, arriba va el seno de 4x y abajo, 4 por el seno de x:', ecuacion: ['E = ', { frac: ['sen 4x', '4 sen x'] }] }],
+      datos: [D6.dbl],
+      solucion: [
+        { texto: 'No hay ningún seno. Se pone uno de ayuda: se multiplica y se divide entre sen x, donde no vale cero.', ecuacion: ['E = ', { frac: ['sen x cos x cos 2x', 'sen x'] }] },
+        { texto: 'El seno por el coseno de x es la mitad de sen 2x, y el seno por el coseno de 2x es la mitad de sen 4x:', ecuacion: ['E = ', { frac: ['sen 2x cos 2x', '2 sen x'] }, ' = ', { frac: ['sen 4x', '4 sen x'] }] },
+      ],
       respuesta: ['E = ', dF('sen 4x / (4 sen x)')] },
     { nivel: 1, titulo: 'Tres factores', enunciado: 'Simplifica E = cos x · cos 2x · cos 4x.',
-      datos: [D6[3]],
-      solucion: [{ texto: 'Cada ángulo es el doble del anterior. Con 3 factores, el último doble es 8x, y abajo quedan tres doses multiplicados:', ecuacion: ['E = ', { frac: ['sen 8x', '8 sen x'] }] }],
+      datos: [D6[2], D6.dbl],
+      solucion: [
+        { texto: 'Los dos primeros factores ya tienen su forma en los Datos. Queda multiplicarla por cos 4x:', ecuacion: ['E = ', { frac: ['sen 4x cos 4x', '4 sen x'] }] },
+        { texto: 'El seno por el coseno de 4x es la mitad de sen 8x: aparece otro 2 abajo.', ecuacion: ['E = ', { frac: ['sen 8x', '8 sen x'] }] },
+      ],
       respuesta: ['E = ', dF('sen 8x / (8 sen x)')] },
     { nivel: 1, titulo: 'Un seno y un coseno', enunciado: 'Simplifica E = sen 20° · cos 20°.',
       datos: [D6.dbl],
@@ -1846,10 +1852,10 @@
         { texto: [neg('A'), ' olvida el menos de cambiar cos 84° por cos 96°. ', neg('B'), ' cuenta solo tres factores. ', neg('D'), ' cuenta un factor de más.'] }],
       respuesta: [neg('C'), ': ', 'E = ', dF('1/16')] },
     { nivel: 3, titulo: 'Con el seno al final', enunciado: 'Simplifica E = cos 5° · cos 10° · cos 20° · cos 40° · sen 5°.',
-      alternativas: ['sen 80° / 8', 'sen 40° / 16', 'sen 80° / 32', 'sen 80° / 16'],
+      alternativas: ['sen 80° / 8', 'sen 40° / 8', 'sen 80° / 32', 'sen 80° / 16'],
       datos: [D6.dbl],
       solucion: [{ texto: 'El seno de ayuda ya está, al final. Se junta con el coseno de 5° y después con cada coseno que sigue: son 4 veces, y 4 doses abajo.', ecuacion: ['E = ', { frac: ['sen 10° cos 10° cos 20° cos 40°', '2'] }, SEP, 'E = ', { frac: ['sen 80°', '16'] }] },
-        { texto: [neg('A'), ' cuenta tres doses en vez de cuatro. ', neg('B'), ' no usa el último coseno. ', neg('C'), ' cuenta un 2 de más.'] }],
+        { texto: [neg('A'), ' cuenta tres doses en vez de cuatro. ', neg('B'), ' no junta el último coseno con el seno. ', neg('C'), ' cuenta un 2 de más.'] }],
       respuesta: [neg('D'), ': ', 'E = ', dF('sen 80° / 16')] },
     { nivel: 3, titulo: 'El último factor, disfrazado', enunciado: 'Calcula E = cos 24° · cos 48° · cos 96° · cos 168°.',
       alternativas: ['−1/16', '1/8', '−1/8', '1/32', '1/16'],
@@ -1857,12 +1863,12 @@
       solucion: [{ texto: 'Los tres primeros ángulos se doblan; el siguiente doble sería 192°. El coseno de 168° es igual al de 192°, porque juntos completan la vuelta.', ecuacion: ['E = cos 24° · cos 48° · cos 96° · cos 192°'] },
         { texto: 'Con primer ángulo 24° y 4 factores, el último doble es 384°, una vuelta más 24°:', ecuacion: ['E = ', { frac: ['sen 384°', '16 sen 24°'] }, ' = ', { frac: ['sen 24°', '16 sen 24°'] }, ' = 1/16'] },
         { texto: [neg('A'), ' toma sen 384° como el opuesto de sen 24°. ', neg('B'), ' cuenta tres factores. ', neg('C'), ' junta los dos errores. ', neg('D'), ' cuenta un factor de más.'] }],
-      respuesta: [neg('E'), ': ', 'E = ', dF('1/16')] },
+      respuesta: [neg('E'), ': ', dF('1/16')] },
   ];
   const MUNDO6 = {
-    hecho: 'La primera fórmula exacta de π',
+    hecho: 'Un producto sin fin que da π',
     parrafos: [
-      'Durante siglos, el número π se calculó con polígonos de muchísimos lados, y cada cifra nueva costaba años de cuentas. En 1593, el francés François Viète encontró otra cosa: una fórmula exacta, la primera que se conoce, hecha con un producto que no termina nunca.',
+      'Durante siglos, el número π se calculó con polígonos de muchísimos lados, y cada cifra nueva costaba un trabajo enorme. En 1593, el francés François Viète encontró otra cosa: escribió π con un producto que no termina nunca. Según los historiadores de la Universidad de St Andrews, es la forma infinita de escribir π más antigua que se conoce.',
       ['Su fórmula sale de la regla de esta idea: si se parte de 45° y se va sacando la mitad, queda un producto de cosenos cuyos ángulos, leídos desde el más chico, se doblan:',
         { linea: [{ frac: ['2', 'π'] }, ' = cos 45° · cos 22,5° · cos 11,25° ⋯'] },
         'Cada factor nuevo acerca el producto a su valor, y el seno de ayuda los va juntando de a uno, igual que en la rueda.'],
@@ -1950,7 +1956,7 @@
     const x = rr.uno([5, 10, 15, 25, 35]), n = rr.uno([2, 3, 4]), d = 2 ** n, c = rr.uno([1, d, d / 2]), ult = d * x;
     const forma = (g, q) => (q === 1 ? `sen ${g}°` : `sen ${g}° / ${q}`), ok = forma(ult, d / c);
     // Un distractor que vale lo mismo que la correcta u otro anterior (sen 120° = sen 60°) no entra.
-    const usados = [S(ult) / (d / c)], nv = (g, q) => { const v = S(g) / q; if (usados.some(u => Math.abs(u - v) < 1e-9)) return null; usados.push(v); return forma(g, q); };
+    const usados = [S(ult) / (d / c)], nv = (g, q) => { const v = S(g) / q; if (usados.some(u => Math.abs(u - v) < 0.02 * Math.max(Math.abs(u), Math.abs(v)))) return null; usados.push(v); return forma(g, q); };
     const E = `${c === 1 ? '' : c + ' '}sen ${x}° · ${cadenaTxt(dobles(x, n))}`;
     return {
       pregunta: [`Simplifica E = ${E}.`], datos: [D6.dbl],
@@ -1960,8 +1966,8 @@
         ['sindos', c === d ? nv(ult, d) : nv(ult, 1), 'PROD-SIN-DOS', c === d
           ? `El seno está bien. Pero el ${c} de adelante se usa entero: da un 2 para cada ángulo doble, y no queda nada abajo.`
           : `El seno está bien. Falta contar los doses: cada ángulo doble deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante solo quita ${n - 1}`}.`],
-        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
-        ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
+        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}${c === 1 ? '' : `; con el ${c} de adelante, abajo quedan ${d / c}, no ${2 * n / c}`}.`],
+        ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}${c === 1 ? '' : `; con el ${c} de adelante, abajo quedan ${d / c}, no ${2 * d / c}`}.`],
         ['dos', d / c === 1 ? nv(ult / 2, 2) : nv(ult / 2, 1), 'PROD-ULTIMO', d / c === 1
           ? `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y el ${c} de adelante alcanza para todos los doses, así que abajo no queda nada.`
           : `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y los doses que no pone el número de adelante quedan abajo: ${d / c}.`],
@@ -2013,7 +2019,7 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'En el juego, el producto de tres avances fue sen 8x entre 8 sen x. Con x = 20°, ¿cuánto vale cos 20° · cos 40° · cos 80°?',
+      pregunta: 'En el juego, el producto de los avances de tres focos fue un cociente de dos senos. Con x = 20°, ¿cuánto vale cos 20° · cos 40° · cos 80°?',
       datos: ['Dos focos a la misma altura tienen el mismo seno.', 'El foco de 160° y el de 20° están a la misma altura.'],
       voz: 'Busca el último doble y mira su altura.',
       opciones: [
@@ -2042,7 +2048,7 @@
     },
     regla: {
       texto: 'Un producto de cosenos donde cada ángulo dobla al anterior se reduce con un seno de ayuda: se multiplica y se divide entre el seno del primer ángulo, y se usa el ángulo doble una vez por factor. Con n factores, arriba queda el seno del último doble; abajo, 2 elevado a n por el seno del primero.',
-      ecuacion: ['cos ', X, ' · cos 2', X, ' ⋯ cos ', { sup: ['2', 'n − 1'] }, X, ' = ', { frac: [['sen ', { sup: ['2', 'n'] }, X], [{ sup: ['2', 'n'] }, ' sen ', X]] }],
+      ecuacion: ['E = cos ', X, ' · cos 2', X, ' ⋯ cos ', { sup: ['2', 'n − 1'] }, X, SEP, 'E = ', { frac: [['sen ', { sup: ['2', 'n'] }, X], [{ sup: ['2', 'n'] }, ' sen ', X]] }],
       condicion: 'sen x no vale cero; si vale cero, el cociente sería cero entre cero, y el producto se calcula directamente, factor por factor.',
       voz: 'Un seno de ayuda y un 2 por cada factor.',
     },
@@ -2093,7 +2099,7 @@
     { termino: 'cero entre cero', formas: ['cero entre cero'],
       def: 'Lo que queda cuando el numerador y el denominador de un cociente valen cero: no es ningún número.',
       simple: 'Una división que no se puede hacer.',
-      ejemplos: ['Con P en 20° y Q en 200°, las dos sumas valen cero.', 'No vale 0 ni vale 1: no existe.', 'Aparece donde se anula el factor que se quería cancelar.'],
+      ejemplos: ['(sen 3x + sen x) / (cos 3x + cos x) en x = 90°.', '(sen 5x + sen x) / (cos 5x + cos x) en x = 45°.', 'Aparece donde se anula el factor que se quería cancelar.'],
       ver: ['ángulo excluido'] },
     { termino: 'ángulo excluido', formas: ['ángulo excluido', 'ángulos excluidos', 'excluido', 'excluidos'],
       def: 'Ángulo en el que una expresión no existe, porque ahí su denominador vale cero.',

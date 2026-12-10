@@ -745,7 +745,7 @@
     return { correcta, clave: correcta, _datos: { pide, punto: bien, malos: [m1, m2, m3] }, figura: { svg: mapaSVG(), alt: altMapa() },
       enunciado: ['El diagrama de Pourbaix del zinc tiene tres zonas: Zn²⁺, Zn(OH)₂ y Zn.'], pregunta: [`¿En cuál de estos puntos es estable ${ZONAS[pide].nombre}?`], datos: [D6.mapa, D6.zona],
       errores: [m1, m2, m3].filter(Boolean).map((m, i) => err(i === 2 ? 'QM-PB-ZONA' : ids[zona(m[0], m[1])], txt(m), `Bien que ubicas el punto con sus dos datos. Pero a pH ${fpH(m[0])} y ${fE(m[1])} el punto ${descZona(zona(m[0], m[1]))}.`)),
-      solucion: [[`Se ubica cada punto: el pH en el eje horizontal y el potencial en el vertical. El de pH ${fpH(bien[0])} y ${fE(bien[1])} ${descZona(pide)}.`], [`pH ${fpH(bien[0])}; E = `, v('f', fE(bien[1])), ` → ${ZONAS[pide].t}`]],
+      solucion: [[`El punto de pH ${fpH(bien[0])} y ${fE(bien[1])} ${descZona(pide)}.`], [`pH ${fpH(bien[0])}; E = `, v('f', fE(bien[1])), ` → ${ZONAS[pide].t}`]],
       pasos: [paso('pide', `Piden el punto que cae en la zona donde es estable ${ZONAS[pide].nombre}.`),
         paso('datos', 'El diagrama, con sus tres zonas y sus tres líneas, y cuatro puntos para probar.'),
         paso('regla', 'Cada punto del mapa es un pH y un potencial. La zona donde cae dice qué especie del zinc es estable ahí.'),
@@ -766,7 +766,7 @@
     const hay = { h: 'hay electrones y no hay H⁺ ni OH⁻: el cambio depende solo del potencial y la línea es horizontal', v: 'no hay electrones y sí OH⁻: el cambio depende solo del pH y la línea es vertical', i: 'hay electrones y también H⁺: el cambio depende de los dos y la línea es inclinada' }[k];
     const otras = ['h', 'v', 'i'].filter(x => x !== k), cruz = k === 'h' ? 'v' : k === 'v' ? 'h' : null;
     return { correcta, clave: correcta, _datos: { ec, forma: k },
-      enunciado: [`En un diagrama de Pourbaix, una línea separa la zona del ${A} de la del ${B}. El cambio entre las dos especies es ${ec}.`], pregunta: ['¿Cómo es esa línea y de qué depende el cambio?'],
+      enunciado: [`Una línea de un diagrama de Pourbaix separa el ${A} del ${B}. El cambio es ${ec}.`], pregunta: ['¿Cómo es la línea y de qué depende el cambio?'],
       datos: ['Eje horizontal: el pH. Eje vertical: el potencial E', 'Un cambio con electrones depende del potencial; uno con H⁺ o con OH⁻ depende del pH'],
       errores: [
         cruz ? err('QM-PB-EJES', txt(cruz, k), `Bien de qué depende: ${DEP[k].replace('depende ', '')}. Pero ${k === 'h' ? 'el potencial va en el eje vertical: un potencial fijo es una línea horizontal' : 'el pH va en el eje horizontal: un pH fijo es una línea vertical'}.`) : err('QM-PB-EJES', txt('i', 'h'), 'Bien la forma: inclinada. Pero no depende solo del potencial: en la semirreacción también hay H⁺, y por eso cambia con el pH.'),
@@ -790,7 +790,7 @@
       const otras = ['ion', 'hidroxido', 'metal'].filter(x => x !== z), arriba = z === 'metal' ? (n < PB.pH0 ? 'ion' : 'hidroxido') : 'metal', lado = otras.find(x => x !== arriba);
       const ej = n === 5 ? 6 : 5;
       return { correcta, clave: correcta, _datos: { n, E, zona: z }, figura: { svg: mapaSVG(), alt: altMapa() },
-        enunciado: [`Una lámina de zinc está en un agua con [H⁺] = 10⁻${sup(n)} mol/L, a un potencial de `, v('f', fE(E)), '.'], pregunta: ['Según el diagrama de Pourbaix del zinc, ¿cuál es el pH y qué le pasa a la lámina?'],
+        enunciado: [`Una lámina de zinc está en agua con [H⁺] = 10⁻${sup(n)} mol/L, a `, v('f', fE(E)), '.'], pregunta: ['Según el diagrama del zinc, ¿cuál es el pH y qué le pasa a la lámina?'],
         datos: [D6.mapa, D6.ph(ej), 'Zn²⁺ es un ion disuelto; Zn(OH)₂ es un sólido que queda sobre el metal'],
         errores: [
           err('QM-PH-POH', txt(n2, z2), `Bien que el pH sale del exponente. Pero es ese exponente con el signo cambiado, ${n}; ${n2} sale de restarlo de 14, y es otra cosa.`),
@@ -798,7 +798,7 @@
           err('QM-PB-LADO', txt(n, lado), `Bien el pH, ${n}. Pero a ese pH y a ${fE(E)} el punto ${descZona(z)}.`),
           z2 !== z ? null : err('QM-PH-POH-2', txt(n2, arriba), `Bien que usas el exponente. Pero el pH es ${n}, no ${n2}, y a ${fE(E)} el punto ${descZona(z)}.`),
         ],
-        solucion: [[`El pH es el exponente con el signo cambiado: ${n}. En el mapa, el punto de pH ${n} y ${fE(E)} ${descZona(z)}.`], [`[H⁺] = 10⁻${sup(n)} mol/L → pH ${n};   E = `, v('f', fE(E)), ` → ${ZONAS[z].t}`]],
+        solucion: [[`El pH es el exponente con el signo cambiado: ${n}. El punto ${descZona(z)}.`], [`[H⁺] = 10⁻${sup(n)} mol/L → pH ${n};   E = `, v('f', fE(E)), ` → ${ZONAS[z].t}`]],
         pasos: [paso('pide', 'Piden el pH de esa agua y lo que le pasa al zinc, leyendo el diagrama.'),
           paso('datos', 'La concentración de H⁺, el potencial y el diagrama del zinc.', [`[H⁺] = 10⁻${sup(n)} mol/L   ·   E = `, v('f', fE(E))]),
           paso('regla', 'El pH es el exponente de [H⁺] con el signo cambiado. Con el pH y el potencial se ubica el punto, y su zona dice qué especie es estable.'),

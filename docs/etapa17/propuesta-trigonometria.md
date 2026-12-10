@@ -238,6 +238,13 @@ estos ni `tt-01` y `tt-02` salen en la práctica.
     (sen 110° − sen 30°)/(cos 110° + cos 30°) = tan 40°, con los errores TT2, TT3 y TT4 que ya tenía `tt-02`. A la reserva.
     Tres códigos nuevos en `catalogo/pruebas/trigonometria.json` (TRF-SIGNO-…, TRF-CRUCE-…, TR16-resta-de-cosenos-lineal).
 
+15. **La alternativa E y la expresión E (auditoría, 10 dic).** E es la expresión en toda la unidad y también la quinta
+    alternativa. Los resueltos dicen «La alternativa **E** …» y la respuesta no repite «E =». Descartado: cambiar la letra de
+    la expresión (la usan todos los generadores y la práctica).
+16. **«En el mundo» sin fuente abierta (auditoría, 10 dic).** El de Viète se cotejó en MacTutor y se corrigió («la forma
+    infinita de escribir π más antigua que se conoce», no «la primera fórmula exacta»). Los otros cinco siguen sin abrirse en
+    su fuente (la red no llega); son hechos de libro o van con «unos». Verificar cuando haya red.
+
 ## Estado al parar (WIP)
 
 10 Dec 2026, 19:52 UTC (retoma). Hecho: la prueba propia en verde (16 pruebas, con el validador simulado con

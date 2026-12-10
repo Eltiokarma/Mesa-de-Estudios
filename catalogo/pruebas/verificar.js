@@ -1400,6 +1400,19 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // eqm-01 y eqm-02 (reserva, 10 dic, etapa 17: «Electroquímica»; las formas ya tienen 10 pares). eqm-01 la resuelve el
+  // motor de la escena (celda: cátodo menos ánodo, con sus errores); eqm-02, faraday y serie del mismo motor: la carga de
+  // la primera celda pasa entera por la segunda.
+  'eqm-01': d => {
+    const c = motor('celda-galvanica').celda({ anodo: d.anodo, catodo: d.catodo });
+    if (Math.abs(c.Eanodo - d.Eanodo) > 1e-9 || Math.abs(c.Ecatodo - d.Ecatodo) > 1e-9) throw new Error('los potenciales del enunciado no son los del motor');
+    return { correcta: c.E, errores: { 'fem-multiplica-coeficientes': c.errores.multiplicaCoeficientes, 'fem-suma-sin-cambiar-signo': c.errores.sumaSinCambiarSigno, 'fem-resta-al-reves': c.errores.restaAlReves } };
+  },
+  'eqm-02': d => {
+    const C = motor('celda-galvanica'), p1 = C.par(d.primero), p2 = C.par(d.segundo);
+    const Q = C.tiempoFaraday({ especie: d.primero, g: d.m, I: 1 }).Q, [, b] = C.serie(Q, [d.primero, d.segundo]);
+    return { correcta: b.g, errores: { 'EQ-12': d.m, 'QM-Z-IGUAL': d.m / p1.M * p2.M, 'QM-SIN-MOLES': d.m * p1.n / p2.n } };
+  },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 

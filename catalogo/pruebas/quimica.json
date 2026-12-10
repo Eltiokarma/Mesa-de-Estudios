@@ -266,6 +266,18 @@
     "QM-VREAC": {
       "respaldo": "hipotesis",
       "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "EQ-12": {
+      "respaldo": "parcial",
+      "describe": "Cree que la misma carga deposita la misma masa en celdas en serie"
+    },
+    "QM-Z-IGUAL": {
+      "respaldo": "hipotesis",
+      "describe": "Da a los dos metales los mismos electrones por átomo: iguala los moles de metal"
+    },
+    "QM-SIN-MOLES": {
+      "respaldo": "hipotesis",
+      "describe": "Multiplica la masa por la razón de electrones sin pasar a moles"
     }
   },
   "pares": [
@@ -2244,6 +2256,142 @@
             "texto": "0,1 mol/(L·s)",
             "valor": 0.1,
             "error": "QM-VREAC"
+          }
+        ]
+      }
+    },
+    {
+      "par": "eqm-01",
+      "plantilla": "electroquimica-practica",
+      "unidad": "quimica.electroquimica",
+      "nombreUnidad": "Electroquímica",
+      "mide": "La fem de una pila con coeficientes: cátodo menos ánodo, sin multiplicar el potencial",
+      "A": {
+        "enunciado": "Una pila se anota Al │ Al³⁺ ║ Cu²⁺ │ Cu; en ella ocurre 2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu. Los potenciales de reducción son E°(Al³⁺/Al) = −1,66 V y E°(Cu²⁺/Cu) = +0,34 V. ¿Cuál es la fem estándar de la pila?",
+        "datos": {
+          "anodo": "Al",
+          "catodo": "Cu",
+          "Eanodo": -1.66,
+          "Ecatodo": 0.34
+        },
+        "opciones": [
+          {
+            "texto": "4,34 V",
+            "valor": 4.34,
+            "error": "fem-multiplica-coeficientes"
+          },
+          {
+            "texto": "−1,32 V",
+            "valor": -1.32,
+            "error": "fem-suma-sin-cambiar-signo"
+          },
+          {
+            "texto": "2,00 V",
+            "valor": 2.0,
+            "correcta": true
+          },
+          {
+            "texto": "−2,00 V",
+            "valor": -2.0,
+            "error": "fem-resta-al-reves"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Una pila se anota Mg │ Mg²⁺ ║ Ag⁺ │ Ag; en ella ocurre Mg + 2 Ag⁺ → Mg²⁺ + 2 Ag. Los potenciales de reducción son E°(Mg²⁺/Mg) = −2,37 V y E°(Ag⁺/Ag) = +0,80 V. ¿Cuál es la fem estándar de la pila?",
+        "datos": {
+          "anodo": "Mg",
+          "catodo": "Ag",
+          "Eanodo": -2.37,
+          "Ecatodo": 0.8
+        },
+        "opciones": [
+          {
+            "texto": "3,17 V",
+            "valor": 3.17,
+            "correcta": true
+          },
+          {
+            "texto": "3,97 V",
+            "valor": 3.97,
+            "error": "fem-multiplica-coeficientes"
+          },
+          {
+            "texto": "−1,57 V",
+            "valor": -1.57,
+            "error": "fem-suma-sin-cambiar-signo"
+          },
+          {
+            "texto": "−3,17 V",
+            "valor": -3.17,
+            "error": "fem-resta-al-reves"
+          }
+        ]
+      }
+    },
+    {
+      "par": "eqm-02",
+      "plantilla": "electroquimica-practica",
+      "unidad": "quimica.electroquimica",
+      "nombreUnidad": "Electroquímica",
+      "mide": "Celdas en serie: la misma carga da los mismos moles de electrones, no la misma masa",
+      "A": {
+        "enunciado": "Dos celdas electrolíticas están en serie: una con AgNO₃ y otra con CuSO₄. En la primera se depositan 10,8 g de plata (Ag⁺ + e⁻ → Ag; 108 g/mol). En la segunda ocurre Cu²⁺ + 2 e⁻ → Cu (63,5 g/mol). ¿Qué masa de cobre se deposita en ella?",
+        "datos": {
+          "primero": "Ag",
+          "segundo": "Cu",
+          "m": 10.8
+        },
+        "opciones": [
+          {
+            "texto": "10,8 g",
+            "valor": 10.8,
+            "error": "EQ-12"
+          },
+          {
+            "texto": "6,35 g",
+            "valor": 6.35,
+            "error": "QM-Z-IGUAL"
+          },
+          {
+            "texto": "5,4 g",
+            "valor": 5.4,
+            "error": "QM-SIN-MOLES"
+          },
+          {
+            "texto": "3,175 g",
+            "valor": 3.175,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Dos celdas electrolíticas están en serie: una con ZnSO₄ y otra con AgNO₃. En la primera se depositan 6,5 g de zinc (Zn²⁺ + 2 e⁻ → Zn; 65 g/mol). En la segunda ocurre Ag⁺ + e⁻ → Ag (108 g/mol). ¿Qué masa de plata se deposita en ella?",
+        "datos": {
+          "primero": "Zn",
+          "segundo": "Ag",
+          "m": 6.5
+        },
+        "opciones": [
+          {
+            "texto": "6,5 g",
+            "valor": 6.5,
+            "error": "EQ-12"
+          },
+          {
+            "texto": "21,6 g",
+            "valor": 21.6,
+            "correcta": true
+          },
+          {
+            "texto": "10,8 g",
+            "valor": 10.8,
+            "error": "QM-Z-IGUAL"
+          },
+          {
+            "texto": "13 g",
+            "valor": 13.0,
+            "error": "QM-SIN-MOLES"
           }
         ]
       }

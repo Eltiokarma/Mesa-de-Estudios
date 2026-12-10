@@ -24,6 +24,21 @@ Práctica: `plantillas/logica-practica/` (motor compartido con la teoría), tres
 4. Sin laboratorio propio; la escena vieja `logica` iría a «Más mesas del tema» con `"rehacer"` (no se tocó: la comparte Álgebra).
 5. Los errores que la investigación da por documentados van como `parcial` (investigación por verificar).
 6. Collatz, braille y NAND reemplazan a Goldbach, IPv4 y los cisnes negros, que ya están en otras unidades.
+7. Glosario (retoma, 10 dic): «antecedente», «consecuente» y «contraejemplo» van con `local: true`. En Razones y proporciones
+   los dos primeros son los términos de una razón (otro significado); «contraejemplo» dice lo mismo en MCD y MCM, pero allá
+   se define para cualquier regla y aquí para un «para todo»: así no se toca otra unidad. Descartado: borrar la definición
+   de MCD y MCM para que el lector marque la de aquí.
+8. Práctica `logica-practica`: dentro de una fórmula, los espacios de un paréntesis y el que sigue a un conectivo no se
+   parten (para el celular); se quitó el distractor «Todos los alumnos trajeron su cuaderno» («habla de otra cosa»), que
+   no sale de un error real; los pasos de «reconocer» y «traducir» ya no hablan de I, II, III en «Ahora tú» ni de
+   «condicional» ante un «si y solo si»; en «contar», la prosa dice «el enunciado V» para no confundir el numeral con V.
+9. «En el mundo»: Wason pasa a «solo cerca de una de cada diez personas» (cautela: la cifra sale de resúmenes); Fermat y
+   Euler (641 × 6 700 417, comprobado al cargar) se dejan como hecho de manual sin haber abierto E26.
+10. Prueba del curso: `lp-01` (filas falsas de (p ∨ q) → r) y `lp-02` (contraejemplos de «si x es impar, x es primo» en un
+    tramo) a la reserva, con verificador propio; la forma ya tiene diez pares. Ari-25 y ari-26 (escena vieja) siguen igual.
+11. El ícono de la unidad (dos interruptores) se queda: no muestra ninguna respuesta; dibujar la caja queda para Gerson.
+12. `plantillas/logica` (compartida con Álgebra): `"rehacer": ["aritmetica.logica-proposicional"]` y `unidades` con las dos
+    unidades en sus diez problemas de papel.
 
 ## Estado al parar (WIP)
 

@@ -236,5 +236,7 @@ con `p2.js`… y `pglos2.js`… nuevos); al terminar cada idea se copian de vuel
 
 - Idea 2 (`potencial-fem`) escrita y validada (0 problemas en 200 semillas), capturas miradas. La escala de potenciales
   ahora rotula cada par con el símbolo del metal y reparte los rótulos en filas sin choques (también en la mesa).
-- Instalada en `contenido/teoria/quimica/electroquimica.js`: ideas 1 y 2, `estado: 'borrador'`.
-- Falta: ideas 3 a 6, mesa del mapa, prueba propia, ficha, `EQM`, `eqm-01/02`, repaso-tipos, ícono.
+- Ideas 3 (`espontaneidad`) y 4 (`celda-electrolitica`) escritas y validadas (0 en 200 semillas), capturas miradas.
+  `quim-celda`: el rótulo de la disolución de la celda electrolítica baja a 14 px para no pisar las barras.
+- Instalada en `contenido/teoria/quimica/electroquimica.js`: ideas 1 a 4, `estado: 'borrador'`.
+- Falta: ideas 5 y 6, mesa del mapa, prueba propia, ficha, `EQM`, `eqm-01/02`, repaso-tipos, ícono.

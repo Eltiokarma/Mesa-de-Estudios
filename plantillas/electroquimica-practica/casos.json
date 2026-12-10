@@ -414,7 +414,7 @@
     "idea": "pourbaix",
     "tipo": "linea-tipo"
    },
-   "problema": "En un diagrama de Pourbaix, una línea separa la zona del Cu²⁺ de la del Cu. El cambio entre las dos especies es Cu²⁺ + 2 e⁻ → Cu. ¿Cómo es esa línea y de qué depende el cambio?",
+   "problema": "Una línea de un diagrama de Pourbaix separa el Cu²⁺ del Cu. El cambio es Cu²⁺ + 2 e⁻ → Cu. ¿Cómo es la línea y de qué depende el cambio?",
    "esperado": {
     "respuesta": "Horizontal: depende solo del potencial"
    }
@@ -425,7 +425,7 @@
     "idea": "pourbaix",
     "tipo": "linea-tipo"
    },
-   "problema": "En un diagrama de Pourbaix, una línea separa la zona del Fe³⁺ de la del Fe(OH)₃. El cambio entre las dos especies es Fe³⁺ + 3 OH⁻ → Fe(OH)₃. ¿Cómo es esa línea y de qué depende el cambio?",
+   "problema": "Una línea de un diagrama de Pourbaix separa el Fe³⁺ del Fe(OH)₃. El cambio es Fe³⁺ + 3 OH⁻ → Fe(OH)₃. ¿Cómo es la línea y de qué depende el cambio?",
    "esperado": {
     "respuesta": "Vertical: depende solo del pH"
    }
@@ -436,7 +436,7 @@
     "idea": "pourbaix",
     "tipo": "ph-desde-h"
    },
-   "problema": "Una lámina de zinc está en un agua con [H⁺] = 10⁻⁴ mol/L, a un potencial de +0,20 V. Según el diagrama de Pourbaix del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
+   "problema": "Una lámina de zinc está en agua con [H⁺] = 10⁻⁴ mol/L, a +0,20 V. Según el diagrama del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
    "esperado": {
     "respuesta": "pH 4; se disuelve como Zn²⁺"
    }
@@ -447,7 +447,7 @@
     "idea": "pourbaix",
     "tipo": "ph-desde-h"
    },
-   "problema": "Una lámina de zinc está en un agua con [H⁺] = 10⁻² mol/L, a un potencial de −1,00 V. Según el diagrama de Pourbaix del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
+   "problema": "Una lámina de zinc está en agua con [H⁺] = 10⁻² mol/L, a −1,00 V. Según el diagrama del zinc, ¿cuál es el pH y qué le pasa a la lámina?",
    "esperado": {
     "respuesta": "pH 2; queda como zinc metálico"
    }

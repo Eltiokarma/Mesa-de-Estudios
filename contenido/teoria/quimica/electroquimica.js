@@ -566,7 +566,7 @@
       pregunta: {
         texto: '¿Por qué una pila de litio da más voltios que una de zinc?',
         opciones: [
-          { id: 'c', texto: 'Su ánodo está más abajo en la escala de potenciales', correcta: true },
+          { id: 'c', texto: 'Su ánodo está más abajo en la escala', correcta: true },
           { id: 'cantidad', texto: 'Tiene más metal dentro que una de zinc', error: 'QM-FEM-CANTIDAD', siFuera: 'Bien que la pila depende de su metal. Pero los voltios no dependen de cuánto metal hay: una pila grande y una chica del mismo tipo marcan lo mismo. Lo que cuenta es la distancia entre los dos pares.' },
           { id: 'catodo', texto: 'El litio se reduce en el cátodo', error: 'QM-PAPEL-REVES', siFuera: 'Bien que el litio es la clave. Pero su par es el de menor potencial: el litio se oxida, así que es el ánodo, y la fem es la distancia hasta el par del cátodo.' },
         ],
@@ -916,7 +916,7 @@
       pregunta: {
         texto: '¿Por qué las planchas de cobre puro se llaman cátodos?',
         opciones: [
-          { id: 'c', texto: 'En ellas el Cu²⁺ se reduce y se deposita', correcta: true },
+          { id: 'c', texto: 'En ellas se reduce el Cu²⁺', correcta: true },
           { id: 'positivo', texto: 'Van unidas al polo positivo', error: 'EC3', siFuera: 'Bien que el polo decide. Pero en una electrólisis el cátodo va al polo negativo: el positivo es el de las planchas impuras, que se oxidan.' },
           { id: 'oxida', texto: 'En ellas el cobre se oxida', error: 'QM-PAPEL-REVES', siFuera: 'Bien que en las planchas hay una redox. Pero ahí el Cu²⁺ gana electrones: se reduce, y el electrodo donde ocurre la reducción es el cátodo.' },
         ],
@@ -928,7 +928,339 @@
     ahoraTu: { pieza: 'quim-celda', voz: 'Primero mira si hay agua.', generar: s => desdeGenerador(TIPOS4, s) },
   };
 
-  const IDEAS = [ideaPila, ideaFem, ideaEsp, ideaElec];
+  // =====================================================================================================================
+  // ---------- Idea 5: la carga decide la masa (otra Predice: dos celdas en serie) ----------
+  // Objeto: un baño de cobre con una cuchara, la fuente, el cronómetro y la balanza (quim-electro). Juego: la corriente y
+  // el tiempo del baño de cobre. Cambia: I y t · Permanece: el cobre · Debe verse: la masa sigue a la carga, corriente por
+  // tiempo, no a la corriente sola. Se reserva: otro metal con la misma carga (la Predice, celdas en serie: sin plata en el
+  // juego). Errores: EQ-12 (igual carga, igual masa), QM-Z-IGUAL, QM-DOBLE-ATOMOS.
+  const dep5 = v => MC.faraday({ especie: 'Cu', I: v.i, s: v.t });
+  const bano5 = (v, nombre) => { const r = dep5(v); return { pieza: 'quim-electro', datos: { vista: 'objeto', objeto: 'bano', nombre, I: `${v.i} A`, t: `${fmt(v.t, 0)} s`, m: `${fmt(r.g, 3)} g`, capa: Math.min(1, r.g / 20),
+    alt: `Baño de cobre: la fuente marca ${v.i} A, el cronómetro ${fmt(v.t, 0)} s y la balanza ${fmt(r.g, 3)} g de cobre sobre la cuchara.` }, estado: {} }; };
+  const BANO = (I, t, m, nombre, capa) => OBJ('bano', nombre, { I, t, m, capa, alt: `Un baño electrolítico: la fuente marca ${I}, el cronómetro ${t} y la balanza ${m}.` });
+  const S5 = MC.serie(9650, ['Cu', 'Ag']);
+
+  // Ejemplos de la idea 5. Las masas salen de MC.faraday y MC.tiempoFaraday; revisadas aparte. Letras de nivel 3: A, B, C, D, E.
+  const EJEMPLOS_FAR = (() => {
+    const E = [], fa = (especie, o) => MC.faraday(Object.assign({ especie }, o));
+    E.push({ nivel: 1, titulo: 'La carga', enunciado: 'Una corriente de 2 A pasa durante 10 min por una celda. ¿Qué carga pasó?', datos: dat(D.q, D.min),
+      solucion: [{ texto: 'Primero el tiempo en segundos: 10 min son 600 s. Después, corriente por tiempo.', ecuacion: [Q_, ' = 2 A · 600 s = ', coul(1200)] }], respuesta: [coul(1200)] });
+    E.push({ nivel: 1, titulo: 'Moles de electrones', enunciado: 'Por una celda pasan 19 300 C. ¿Cuántos moles de electrones son?', datos: dat(D.F, D.ne),
+      solucion: [{ texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', coul(19300), ' / 96 500 C/mol = ', molE(0.2)] }], respuesta: [molE(0.2)] });
+    E.push({ nivel: 1, titulo: 'Cuántos pide el aluminio', enunciado: 'En el cátodo ocurre Al³⁺ + 3 e⁻ → Al. ¿Cuántos moles de electrones hacen falta para 0,5 mol de aluminio?', datos: dat(D.z),
+      solucion: [{ texto: 'Cada ion Al³⁺ pide tres electrones: z = 3.', ecuacion: [ne_, ' = 3 · ', moles(0.5), ' = ', molE(1.5)] }], respuesta: [molE(1.5)] });
+    E.push({ nivel: 1, titulo: 'Masa de plata', enunciado: 'En un baño de plata, Ag⁺ + e⁻ → Ag, pasan 0,05 mol de electrones. ¿Qué masa de plata se deposita?', datos: dat('Ag: 108 g/mol', D.nm),
+      solucion: [{ texto: 'Un electrón por átomo: 0,05 mol de electrones dan 0,05 mol de plata.', ecuacion: [m_, ' = ', moles(0.05), ' · 108 g/mol = ', gram(5.4)] }], respuesta: [gram(5.4)] });
+    { const r = fa('Zn', { Q: 19300 });
+      E.push({ nivel: 1, titulo: 'Masa de zinc', enunciado: 'Por un baño de ZnSO₄ pasan 19 300 C, y en el cátodo ocurre Zn²⁺ + 2 e⁻ → Zn. ¿Qué masa de zinc se deposita?', datos: dat('Zn: 65 g/mol', D.F, D.m),
+        solucion: [{ texto: 'Son 0,2 mol de electrones, y cada átomo de zinc pide dos: 0,1 mol de zinc.', ecuacion: [m_, ' = 65 g/mol · ', coul(19300), ' / (2 · 96 500 C/mol) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+    { const r = fa('Ni', { I: 5, s: 3860 });
+      E.push({ nivel: 2, titulo: 'Con corriente y tiempo', enunciado: 'Una corriente de 5 A pasa 3 860 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.q, D.F, D.m),
+        solucion: [{ texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 3 860 s = ', coul(r.Q)] }, { texto: 'Con z = 2:', ecuacion: [m_, ' = 58,7 · ', coul(r.Q), ' / (2 · 96 500) = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+    { const r = MC.tiempoFaraday({ especie: 'Ag', g: 2.16, I: 2 });
+      E.push({ nivel: 2, titulo: 'Cuánto tiempo', enunciado: 'Se quiere depositar 2,16 g de plata con una corriente de 2 A; en el cátodo, Ag⁺ + e⁻ → Ag. ¿Cuántos segundos debe pasar la corriente?', datos: dat('Ag: 108 g/mol', D.nm, D.F, D.q),
+        solucion: [{ texto: 'Son 0,02 mol de plata, y cada uno pide un mol de electrones: la carga es 0,02 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.02), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'El tiempo es carga entre corriente.', ecuacion: ['t = ', coul(r.Q), ' / 2 A = ', `${fmt(r.s, 0)} s`] }],
+        respuesta: [`${fmt(r.s, 0)} s`] }); }
+    { const r = fa('Ni', { I: 2, s: 4825 });
+      E.push({ nivel: 2, titulo: 'Primero, los segundos', enunciado: 'Una corriente de 2 A pasa 80 min con 25 s por un baño de NiSO₄; en el cátodo, Ni²⁺ + 2 e⁻ → Ni. ¿Qué masa de níquel se deposita?', datos: dat('Ni: 58,7 g/mol', D.min, D.q, D.F, D.m),
+        solucion: [{ texto: '80 min con 25 s son 4 825 s.', ecuacion: [Q_, ' = 2 A · 4 825 s = ', coul(r.Q)] }, { texto: 'Es 0,1 mol de electrones; con z = 2, 0,05 mol de níquel.', ecuacion: [m_, ' = ', moles(0.05), ' · 58,7 g/mol = ', gram(r.g)] }], respuesta: [gram(r.g)] }); }
+    { const r = MC.tiempoFaraday({ especie: 'Al', g: 5.4, I: 1 }), I = r.Q / 9650;
+      E.push({ nivel: 2, titulo: 'La corriente que hace falta', enunciado: 'Se quiere obtener 5,4 g de aluminio en 9 650 s; en el cátodo, Al³⁺ + 3 e⁻ → Al. ¿Qué corriente hace falta?', datos: dat('Al: 27 g/mol', D.nm, D.F, D.q),
+        solucion: [{ texto: 'Son 0,2 mol de aluminio; con z = 3, 0,6 mol de electrones.', ecuacion: [Q_, ' = ', molE(0.6), ' · 96 500 C/mol = ', coul(r.Q)] }, { texto: 'La corriente es carga entre tiempo.', ecuacion: ['I = ', coul(r.Q), ' / 9 650 s = ', `${fmt(I, 2)} A`] }],
+        respuesta: [`${fmt(I, 2)} A`] }); }
+    E.push({ nivel: 2, titulo: 'Hidrógeno del agua', enunciado: 'Se electroliza agua y por la celda pasan 19 300 C. En el cátodo, 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. ¿Qué volumen de H₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm),
+      solucion: [{ texto: 'Son 0,2 mol de electrones, y cada H₂ pide dos: 0,1 mol de H₂.', ecuacion: [n_, ' = ', molE(0.2), ' / 2 = ', moles(0.1)] }, { texto: 'Cada mol de gas ocupa 22,4 L.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }], respuesta: ['2,24 L'] });
+    // Nivel 3
+    {
+      const r = fa('Cu', { I: 4, s: 4825 }), gL = x => `${fmt(x, 3)} g`;
+      const al = alternativas(r.g, [{ v: r.errores.sinCarga, por: 'no divide entre z = 2: 0,2 · 63,5 = {v}' }, { v: r.errores.multiplicaCarga, por: 'multiplica por 2 en vez de dividir: 0,4 · 63,5 = {v}' },
+        { v: red(r.mol), por: 'da los moles de cobre como si fueran gramos' }, { v: red(r.g / 2), por: 'divide entre 2 dos veces' }], 'A', gL, gram);
+      E.push({ nivel: 3, titulo: 'Un baño de cobre', enunciado: 'Una corriente de 4 A pasa 4 825 s por un baño de CuSO₄; en el cátodo, Cu²⁺ + 2 e⁻ → Cu. ¿Qué masa de cobre se deposita?', datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
+        solucion: [{ texto: 'La carga es 19 300 C: 0,2 mol de electrones, que dan 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(r.g)] }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const r = MC.tiempoFaraday({ especie: 'Al', g: 2.7, I: 10 }), sL = x => `${fmt(x, 2)} s`;
+      const al = alternativas(r.s, [{ v: r.errores.sinCarga, por: 'olvida los tres electrones del Al³⁺: {v}' }, { v: red(2 * r.s / 3), por: 'usa dos electrones, como el cobre: {v}' },
+        { v: r.Q, por: 'da la carga, sin dividir entre la corriente' }, { v: red(r.s / 60), por: 'divide entre 60 sin que haga falta' }], 'B', sL, x => x);
+      E.push({ nivel: 3, titulo: 'Tiempo para el aluminio', enunciado: 'Se quiere obtener 2,7 g de aluminio con una corriente de 10 A; en el cátodo, Al³⁺ + 3 e⁻ → Al. ¿Cuántos segundos hacen falta?', datos: dat('Al: 27 g/mol', D.nm, D.F, D.q), alternativas: al.alternativas,
+        solucion: [{ texto: 'Son 0,1 mol de aluminio y 0,3 mol de electrones: 28 950 C.', ecuacion: ['t = ', coul(r.Q), ' / 10 A = ', sL(r.s)] }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const [ag, cu] = MC.serie(19300, ['Ag', 'Cu']), gL = x => `${fmt(x, 3)} g`;
+      const al = alternativas(cu.g, [{ v: ag.g, por: 'cree que igual carga deposita igual masa' }, { v: red(2 * cu.g), por: 'usa un electrón por átomo de cobre: 0,2 · 63,5 = {v}' },
+        { v: red(cu.g / 2), por: 'divide entre 2 dos veces: 0,05 · 63,5 = {v}' }, { v: red(ag.g / 2), por: 'divide la masa de la plata entre 2' }], 'C', gL, gram);
+      E.push({ nivel: 3, titulo: 'Plata y cobre en serie', enunciado: 'Dos celdas en serie: una con AgNO₃ y otra con CuSO₄. En la primera se depositan 21,6 g de plata. ¿Qué masa de cobre se deposita en la segunda?', datos: dat('Ag⁺ + e⁻ → Ag; Ag: 108 g/mol', 'Cu²⁺ + 2 e⁻ → Cu; Cu: 63,5 g/mol', D.serie, D.nm), alternativas: al.alternativas,
+        solucion: [{ texto: '21,6 g de plata son 0,2 mol, y pidieron 0,2 mol de electrones. Los mismos pasan por la de cobre: 0,1 mol de cobre.', ecuacion: [m_, ' = ', moles(0.1), ' · 63,5 g/mol = ', gram(cu.g)] }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const lL = x => `${fmt(x, 2)} L`;
+      const al = alternativas(2.24, [{ v: 4.48, por: 'usa dos electrones, como el H₂: 0,2 · 22,4 = {v}' }, { v: 8.96, por: 'toma los electrones como gas: 0,4 · 22,4 = {v}' },
+        { v: 3.2, por: 'da los gramos: 0,1 · 32 = 3,2' }, { v: 6.72, por: 'suma los dos gases' }], 'D', lL, x => x);
+      E.push({ nivel: 3, titulo: 'El oxígeno del ánodo', enunciado: 'Se electroliza agua y pasan 38 600 C. En el ánodo, 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. ¿Qué volumen de O₂ se recoge, a 0 °C y 1 atm?', datos: dat(D.F, D.ne, D.vm, 'O₂: 32 g/mol'), alternativas: al.alternativas,
+        solucion: [{ texto: 'Son 0,4 mol de electrones, y cada O₂ pide cuatro: 0,1 mol de O₂.', ecuacion: ['V = ', moles(0.1), ' · 22,4 L/mol = 2,24 L'] }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('VVF', [{ v: 'VVV', por: 'no divide entre z = 2: 0,04 · 63,5 = 2,54 g' }, { v: 'VFF', por: 'confunde los moles de electrones con los de cobre' },
+        { v: 'FVF', por: 'descarta la I sin hacer la cuenta' }, { v: 'FFF', por: 'divide la corriente entre el tiempo' }], 'E');
+      E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Un baño de CuSO₄ recibe 2 A durante 1 930 s; Cu²⁺ + 2 e⁻ → Cu. I. La carga es 3 860 C. II. Pasan 0,04 mol de electrones. III. Se depositan 2,54 g de cobre. ¿Qué secuencia es correcta?',
+        datos: dat('Cu: 63,5 g/mol', D.q, D.F, D.m), alternativas: al.alternativas,
+        solucion: [{ texto: 'I: 2 · 1 930 = 3 860 C, verdadera. II: 3 860 / 96 500 = 0,04 mol, verdadera. III: con z = 2 son 0,02 mol de cobre, 1,27 g; falsa.' }, al.explica], respuesta: al.respuesta });
+    }
+    return E;
+  })();
+
+  const TIPOS5 = MP.TIPOS_POR_IDEA['electrolisis-faraday'];
+  const ideaFar = {
+    id: 'electrolisis-faraday',
+    titulo: 'La carga decide la masa',
+    pregunta: '¿Cuánto metal deposita una corriente?',
+    temas: ['Leyes de Faraday'],
+    pieza: 'quim-electro',
+    aprendizaje: 'La carga es corriente por tiempo. Cada 96 500 C es un mol de electrones, y la semirreacción dice cuántos pide cada mol de producto.',
+    actividad: 'Elegir la corriente y el tiempo de un baño de cobre y pesar lo depositado.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Cubrir una cuchara', texto: 'En un baño electrolítico, una cuchara colgada en el cátodo se cubre de metal: en un baño de cobre, los iones Cu²⁺ ganan electrones y quedan pegados a ella. Así se cubren de cobre, níquel o plata muchas piezas.',
+          pieza: 'quim-electro', dibujo: BANO('2 A', '1 930 s', '1,27 g', 'Un baño de cobre', 0.2) },
+        { titulo: 'Corriente, tiempo y carga', texto: 'La fuente marca la corriente, I, en amperios (A). La carga que pasa, Q, se mide en coulomb (C): una corriente de 1 A durante 1 s lleva 1 C. Mientras más corriente y más tiempo, más carga.' },
+        { titulo: 'La balanza', texto: 'La balanza pesa el cobre que se pegó a la cuchara. Cambia la corriente y el tiempo, y mira qué hace la masa.' },
+      ],
+    },
+    ejemplos: EJEMPLOS_FAR,
+    juega: {
+      pieza: 'quim-electro',
+      consigna: 'Un baño de cobre. Elige la corriente de la fuente y el tiempo, y mira la balanza.',
+      mision: { texto: 'Deposita exactamente 6,35 g de cobre.', logrado: v => Math.abs(dep5(v).g - 6.35) < 1e-9,
+        bien: 'Justo 6,35 g: hay varias maneras de lograrlo.',
+        pista: 'Mira también la carga que pasa.' },
+      voz: 'Duplica el tiempo y mira la balanza.',
+      leyenda: [{ s: m_, t: 'masa de cobre en la balanza' }, { s: Q_, t: 'carga que pasó' }],
+      controles: [
+        { id: 'i', etiqueta: 'I', min: 1, max: 10, paso: 1, inicio: 2, unidad: 'A', decimales: 0 },
+        { id: 't', etiqueta: 't', min: 965, max: 9650, paso: 965, inicio: 1930, unidad: 's', decimales: 0 },
+      ],
+      dibujo: v => bano5(v, 'Un baño de cobre'),
+      lectura: v => { const r = dep5(v); return [Q_, ' = ', coul(r.Q), '; ', m_, ' = ', gram(r.g)]; },
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'Dos celdas en serie: una con CuSO₄ y otra con AgNO₃. Pasan 9 650 C, y en la de cobre se depositan 3,175 g. ¿Qué masa de plata se deposita en la otra?',
+      datos: ['Cu²⁺ + 2 e⁻ → Cu; Cu: 63,5 g/mol', 'Ag⁺ + e⁻ → Ag; Ag: 108 g/mol', D.serie, D.F].map(conv),
+      voz: 'Piensa cuántos electrones pide cada átomo.',
+      opciones: [
+        { id: 'igual', texto: '3,175 g, igual que el cobre', error: 'EQ-12', siFuera: 'Bien que pasa la misma carga por las dos. Pero la misma carga son los mismos moles de electrones, no la misma masa: cada átomo de plata pide uno y pesa 108 g/mol.' },
+        { id: 'dos', texto: '5,4 g', error: 'QM-Z-IGUAL', siFuera: 'Bien los 0,1 mol de electrones. Pero la plata pide uno por átomo, no dos: con dos, 0,1 / 2 · 108 = 5,4 g.' },
+        { id: 'doble', texto: '6,35 g', error: 'QM-DOBLE-ATOMOS', siFuera: 'Bien que se forman el doble de átomos que de cobre. Pero cada átomo de plata pesa 108 g/mol, no 63,5: duplicar la masa del cobre da 2 · 3,175 = 6,35 g.' },
+        { id: 'c', texto: '10,8 g', correcta: true },
+      ],
+      dibujo: BANO('5 A', '1 930 s', '3,175 g', 'La celda de cobre', 0.3),
+      revelar: BANO('5 A', '1 930 s', '10,8 g', 'La celda de plata, en serie', 0.6),
+      coincide: 'Coincide: 10,8 g. Los mismos 0,1 mol de electrones dan 0,1 mol de plata.',
+      noCoincide: 'Se depositan 10,8 g: los mismos 0,1 mol de electrones, y un electrón por átomo de plata.',
+    },
+    mira: {
+      pieza: 'quim-electro',
+      datos: { vista: 'objeto', objeto: 'bano', nombre: 'La celda de cobre', I: '5 A', t: '1 930 s', m: '3,175 g', capa: 0.3, alt: 'Baño de cobre: la fuente marca 5 A, el cronómetro 1 930 s y la balanza 3,175 g.' },
+      voz: 'Sigamos la carga hasta la balanza.',
+      pasos: [
+        { estado: {}, texto: 'La carga es corriente por tiempo.', ecuacion: [Q_, ' = 5 A · 1 930 s = ', coul(9650)] },
+        { estado: {}, texto: 'Cada 96 500 C es un mol de electrones.', ecuacion: [ne_, ' = ', coul(9650), ' / 96 500 C/mol = ', molE(0.1)] },
+        { estado: {}, texto: 'En el cobre, cada ion Cu²⁺ pide dos electrones: z = 2. Se forma la mitad de moles de cobre.', ecuacion: [n_, ' = ', molE(0.1), ' / 2 = ', moles(0.05), SEP, m_, ' = ', moles(0.05), ' · 63,5 g/mol = ', gram(3.175)] },
+        { estado: {}, texto: 'En serie, por la celda de plata pasan los mismos 0,1 mol de electrones. La plata pide uno por ion: z = 1.', ecuacion: [n_, ' = ', moles(0.1), SEP, m_, ' = ', moles(0.1), ' · 108 g/mol = ', gram(S5[1].g)] },
+        { estado: {}, texto: 'Todo junto: la masa es la masa molar por la carga, dividida entre z y entre la constante de Faraday.', ecuacion: [m_, ' = ', { frac: [['M · ', Q_], ['z · F']] }] },
+      ],
+    },
+    regla: {
+      texto: 'La carga que pasa por una celda es la corriente por el tiempo. Cada 96 500 C es un mol de electrones, y la semirreacción dice cuántos moles de electrones, z, pide cada mol de producto. En celdas en serie pasa la misma carga: los mismos moles de electrones, no la misma masa.',
+      ecuacion: [m_, ' = ', { frac: [['M · ', Q_], ['z · F']] }, SEP, Q_, ' = I · t'],
+      condicion: 'toda la corriente se usa en la reacción del electrodo y el tiempo está en segundos.',
+      voz: 'Primero la carga; después, cuántos electrones pide cada átomo.',
+      dibujo: BANO('5 A', '1 930 s', '3,175 g', 'La celda de cobre', 0.3),
+    },
+    mundo: {
+      hecho: 'El aluminio pide mucha carga por kilo',
+      parrafos: [
+        'El aluminio se obtiene por electrólisis de su óxido fundido, en celdas por las que pasan corrientes enormes durante todo el día. Por eso las plantas de aluminio se instalan donde la electricidad es barata.',
+        'Con las leyes de Faraday se ve por qué: para depositar un kilo de aluminio hace falta más carga que para depositar tres kilos de cobre.',
+      ],
+      pregunta: {
+        texto: '¿Por qué un kilo de aluminio pide tanta carga?',
+        opciones: [
+          { id: 'c', texto: 'Sus átomos son livianos y piden tres electrones', correcta: true },
+          { id: 'voltaje', texto: 'Su potencial de reducción es muy bajo', error: 'QM-VOLTAJE-CARGA', siFuera: 'Bien que el aluminio pide una fuente de muchos voltios. Pero la carga no depende del potencial: depende de los moles de electrones, z = 3 por átomo, y de cuántos átomos hay en un kilo.' },
+          { id: 'pesado', texto: 'Sus átomos pesan más que los del cobre', error: 'QM-MASA-MOLAR', siFuera: 'Bien que la masa molar cuenta. Pero el aluminio tiene 27 g/mol y el cobre 63,5 g/mol: en un kilo de aluminio hay más átomos, y cada uno pide tres electrones.' },
+        ],
+        porque: 'En un kilo de aluminio hay muchos átomos, porque cada uno pesa poco, y cada ion Al³⁺ pide tres electrones.',
+      },
+      fuente: 'International Aluminium Institute: producción de aluminio por electrólisis (proceso Hall-Héroult).',
+    },
+    resuelve: { pieza: 'quim-electro', generar: s => resolverDesde(TIPOS5, s) },
+    ahoraTu: { pieza: 'quim-electro', voz: 'Primero la carga, en coulomb.', generar: s => desdeGenerador(TIPOS5, s) },
+  };
+
+  // =====================================================================================================================
+  // ---------- Idea 6: el diagrama de Pourbaix (otra Predice: qué significa una línea vertical) ----------
+  // Objeto: una casa con techo de calamina bajo la lluvia (quim-electro). Juego: un punto que se mueve por el diagrama del
+  // zinc con el pH y el potencial. Cambia: el pH y E · Permanece: las tres zonas y sus fronteras · Debe verse: cada zona
+  // lleva una especie y el punto cambia de zona al cruzar una línea. Se reserva: qué significa la forma de cada línea (la
+  // Predice). Errores: QM-PB-EJES (ejes cruzados), QM-PB-RAPIDEZ, QM-PB-TODO-PH.
+  const zona6 = v => MP.zona(v.ph, v.e);
+  const NOMZ = { ion: 'Zn²⁺ disuelto', hidroxido: 'Zn(OH)₂ sólido', metal: 'zinc metálico' };
+  const lectura6 = v => [`pH ${fmt(v.ph, 1)}; `, Em_, ' = ', volt(v.e), `: ${NOMZ[zona6(v)]}.`];
+  const DAT_PH = 'pH: el exponente de [H⁺] con el signo cambiado; con [H⁺] = 10⁻⁵ mol/L, el pH es 5';
+  const zonaEn = (ph, e) => ({ ion: 'Zn²⁺', hidroxido: 'Zn(OH)₂', metal: 'Zn' })[MP.zona(ph, e)];
+
+  // Ejemplos de la idea 6. Las zonas salen de MP.zona (el diagrama del motor); revisadas aparte. Letras de nivel 3: D, A, B, E, C.
+  const EJEMPLOS_POU = (() => {
+    const E = [], fig = (x, y) => MAPA(x === undefined ? null : { x, y });
+    E.push({ nivel: 1, titulo: 'Leer una zona', enunciado: 'Según el diagrama del zinc, ¿qué especie es estable a pH 2 y a un potencial de 0,00 V?', datos: dat(D.mapa, D.zona), figura: fig(),
+      solucion: [{ texto: 'El punto queda arriba de la línea de −0,76 V y a la izquierda de la vertical: es la zona del Zn²⁺. El zinc se disuelve.' }], respuesta: ['Zn²⁺, disuelto'] });
+    E.push({ nivel: 1, titulo: 'Abajo, el metal', enunciado: 'Según el diagrama del zinc, ¿qué especie es estable a pH 6 y a −1,20 V?', datos: dat(D.mapa, D.zona), figura: fig(),
+      solucion: [{ texto: 'A pH 6, la frontera de abajo está cerca de −0,78 V. El punto queda por debajo: es la zona del zinc metálico.' }], respuesta: ['Zn, el metal'] });
+    E.push({ nivel: 1, titulo: 'Qué es el pH', enunciado: 'Un agua tiene [H⁺] = 10⁻³ mol/L. ¿Cuál es su pH?', datos: dat(DAT_PH),
+      solucion: [{ texto: 'El exponente es −3; con el signo cambiado, 3.' }], respuesta: ['pH 3'] });
+    E.push({ nivel: 1, titulo: 'Una línea horizontal', enunciado: 'En el diagrama del hierro, una línea separa el Fe²⁺ del Fe, y el cambio es Fe²⁺ + 2 e⁻ → Fe. ¿Cómo es esa línea?', datos: dat(D.lineas),
+      solucion: [{ texto: 'Hay electrones y no hay H⁺ ni OH⁻: el cambio depende solo del potencial. La línea es horizontal.' }], respuesta: ['Horizontal'] });
+    E.push({ nivel: 1, titulo: 'Más ácida', enunciado: '¿Qué agua es más ácida: una de pH 3 o una de pH 9?', datos: dat(DAT_PH, 'pH 7: agua neutra; menos de 7, ácida; más de 7, básica'),
+      solucion: [{ texto: 'Mientras menor es el pH, más iones H⁺ tiene el agua: la de pH 3 es la más ácida.' }], respuesta: ['La de pH 3'] });
+    E.push({ nivel: 2, titulo: 'Subir el pH', enunciado: 'Un trozo de zinc está a pH 3 y −0,30 V. Sin cambiar el potencial, el pH sube hasta 9. ¿Qué le pasa?', datos: dat(D.mapa, D.zona, 'Zn(OH)₂ es un sólido que queda sobre el metal'), figura: fig(3, -0.3),
+      solucion: [{ texto: 'A pH 3 está en la zona del Zn²⁺: se disuelve. Al subir el pH, el punto avanza en horizontal y cruza la línea vertical.' }, { texto: 'A pH 9 está en la zona del Zn(OH)₂: el zinc se cubre de un sólido.' }],
+      respuesta: ['Pasa de disolverse a cubrirse de Zn(OH)₂'] });
+    E.push({ nivel: 2, titulo: 'Bajar el potencial', enunciado: 'Un trozo de zinc está a pH 2 y 0,00 V. Sin cambiar el pH, el potencial baja hasta −1,00 V. ¿Qué le pasa?', datos: dat(D.mapa, D.zona), figura: fig(2, 0),
+      solucion: [{ texto: 'El punto baja en vertical y cruza la línea de −0,76 V.' }, { texto: 'Abajo es la zona del zinc metálico: el zinc deja de disolverse.' }], respuesta: ['Deja de disolverse: queda como metal'] });
+    E.push({ nivel: 2, titulo: 'Del [H⁺] a la zona', enunciado: 'Una lámina de zinc está en un agua con [H⁺] = 10⁻¹² mol/L, a −0,40 V. ¿Qué le pasa?', datos: dat(D.mapa, DAT_PH, 'Zn(OH)₂ es un sólido que queda sobre el metal'), figura: fig(),
+      solucion: [{ texto: 'El pH es 12.' }, { texto: 'A pH 12, el punto de −0,40 V queda a la derecha de la vertical y arriba de la inclinada: zona del Zn(OH)₂.' }], respuesta: ['pH 12; se cubre de Zn(OH)₂'] });
+    E.push({ nivel: 2, titulo: 'Una línea inclinada', enunciado: 'La línea entre el Zn(OH)₂ y el Zn corresponde a Zn(OH)₂ + 2 H⁺ + 2 e⁻ → Zn + 2 H₂O. ¿Por qué es inclinada?', datos: dat(D.lineas),
+      solucion: [{ texto: 'El cambio tiene electrones, así que depende del potencial, y tiene H⁺, así que depende del pH.' }, { texto: 'Depende de los dos: la línea es inclinada.' }], respuesta: ['Tiene electrones y H⁺'] });
+    E.push({ nivel: 2, titulo: 'Lluvia sobre la calamina', enunciado: 'Una gota de lluvia de pH 5 queda sobre el zinc de una calamina, a +0,20 V. ¿Qué le pasa al zinc bajo la gota?', datos: dat(D.mapa, D.zona), figura: fig(),
+      solucion: [{ texto: 'pH 5 está a la izquierda de la vertical, que está en 5,7, y +0,20 V queda arriba de −0,76 V: zona del Zn²⁺.' }, { texto: 'El zinc se disuelve de a poco.' }], respuesta: ['Se disuelve como Zn²⁺'] });
+    // Nivel 3
+    {
+      const al = alternativas('Zn(OH)₂', [{ v: 'Zn', por: 'alarga la línea de −0,76 V hasta pH 14' }, { v: 'Zn²⁺', por: 'no mira la línea vertical' },
+        { v: 'Zn y Zn(OH)₂ a la vez', por: 'cree que el punto está sobre la línea' }, { v: 'Ninguna: el zinc no existe a ese pH', por: 'cree que una zona vacía de metal no tiene especie' }], 'D');
+      E.push({ nivel: 3, titulo: 'Debajo de −0,76 V', enunciado: `Según el diagrama del zinc, ¿qué especie es estable a pH 12 y a −1,00 V?`, datos: dat(D.mapa, D.zona), figura: fig(), alternativas: al.alternativas,
+        solucion: [{ texto: `A pH 12, la línea inclinada está cerca de ${fV(PB.linea(12))}. El punto de −1,00 V queda arriba de ella y a la derecha de la vertical.` }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('Vertical: depende solo del pH', [{ v: 'Horizontal: depende solo del potencial', por: 've OH⁻ y piensa en electrones' }, { v: 'Inclinada: depende de los dos', por: 'cree que todo cambio tiene electrones' },
+        { v: 'Vertical: depende solo del potencial', por: 'cruza los ejes' }, { v: 'Horizontal: depende solo del pH', por: 'cruza los ejes y la forma' }], 'A');
+      E.push({ nivel: 3, titulo: 'La frontera del plomo', enunciado: 'En el diagrama del plomo, una línea separa el Pb²⁺ del Pb(OH)₂, y el cambio es Pb²⁺ + 2 OH⁻ → Pb(OH)₂. ¿Cómo es esa línea y de qué depende?', datos: dat('Eje horizontal: el pH. Eje vertical: el potencial E', D.lineas), alternativas: al.alternativas,
+        solucion: [{ texto: 'No hay electrones: el plomo sigue con estado +2. Hay OH⁻: depende solo del pH, y la línea es vertical.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('pH 7; Zn(OH)₂', [{ v: 'pH −7; Zn²⁺', por: 'no cambia el signo del exponente' }, { v: 'pH 7; Zn²⁺', por: 'pone la vertical en 7, el pH neutro' },
+        { v: 'pH 7; Zn', por: 'alarga la línea de −0,76 V' }, { v: 'pH 10⁻⁷; Zn²⁺', por: 'copia la concentración como pH' }], 'B');
+      E.push({ nivel: 3, titulo: 'Agua neutra', enunciado: 'Una lámina de zinc está en agua con [H⁺] = 10⁻⁷ mol/L, a −0,20 V. ¿Cuál es el pH y qué especie es estable?', datos: dat(D.mapa, DAT_PH, D.zona), figura: fig(), alternativas: al.alternativas,
+        solucion: [{ texto: 'El pH es 7, a la derecha de la vertical, en 5,7. A −0,20 V el punto queda arriba de la inclinada: zona del Zn(OH)₂.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('VVF', [{ v: 'VVV', por: 'cree que el Zn²⁺ sigue estable a cualquier pH' }, { v: 'VFF', por: 'cree que la línea de abajo es horizontal en todo el diagrama' },
+        { v: 'FVF', por: 'lee el diagrama al revés: el metal arriba' }, { v: 'FFV', por: 'cambia las tres respuestas' }], 'E');
+      E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: 'Diagrama del zinc. I. A pH 3 y −1,00 V, metal. II. La línea Zn–Zn(OH)₂ baja al subir el pH. III. A pH 12 y 0,00 V, Zn²⁺. ¿Qué secuencia es correcta?',
+        datos: dat(D.mapa, D.zona), figura: fig(), alternativas: al.alternativas,
+        solucion: [{ texto: 'I: −1,00 V está debajo de −0,76 V, verdadera. II: la línea inclinada baja hacia la derecha, verdadera. III: a pH 12 y 0,00 V es la zona del Zn(OH)₂, falsa.' }, al.explica], respuesta: al.respuesta });
+    }
+    {
+      const al = alternativas('Por debajo de −0,76 V', [{ v: 'Por encima de −0,76 V', por: 'lee el diagrama al revés' }, { v: 'Por debajo de 0,00 V', por: 'toma el cero como frontera' },
+        { v: 'Por debajo de −1,25 V', por: 'usa el valor de la línea a pH 14' }, { v: 'A cualquier potencial', por: 'cree que solo el pH decide' }], 'C');
+      E.push({ nivel: 3, titulo: 'Proteger el zinc', enunciado: 'Un trozo de zinc está en agua de pH 4. ¿A qué potencial hay que mantenerlo para que no se disuelva?', datos: dat(D.mapa, D.zona), figura: fig(), alternativas: al.alternativas,
+        solucion: [{ texto: 'A pH 4 la frontera entre Zn²⁺ y Zn es la línea horizontal de −0,76 V. Debajo de ella el zinc es estable como metal.' }, al.explica], respuesta: al.respuesta });
+    }
+    return E;
+  })();
+
+  const TIPOS6 = MP.TIPOS_POR_IDEA.pourbaix;
+  const ideaPou = {
+    id: 'pourbaix',
+    titulo: 'El diagrama de Pourbaix',
+    pregunta: '¿Qué le pasa a un metal según el pH y el potencial?',
+    temas: ['Diagrama de Pourbaix (solo San Marcos)'],
+    pieza: 'quim-electro',
+    aprendizaje: 'Cada zona lleva la especie estable. Una línea vertical depende solo del pH; una horizontal, solo del potencial; una inclinada, de los dos.',
+    actividad: 'Mover un punto por el diagrama del zinc y ver en qué zona cae.',
+    lee: {
+      tarjetas: [
+        { titulo: 'Un techo bajo la lluvia', texto: 'Una calamina es una plancha de acero cubierta de zinc. Bajo la lluvia, el zinc a veces se disuelve, a veces se cubre de un polvo blanco y a veces queda igual. Depende del agua que la moja.',
+          pieza: 'quim-electro', dibujo: OBJ('calamina', 'Un techo de calamina bajo la lluvia') },
+        { titulo: 'El pH', texto: 'El pH dice qué tan ácida es el agua, de 0 a 14: 7 es neutra, menos de 7 es ácida y más de 7 es básica. Se lee en el exponente de los iones H⁺: con [H⁺] = 10⁻⁴ mol/L, el pH es 4.' },
+        { titulo: 'El potencial del medio', texto: 'El agua también tiene un potencial, E, en voltios. Un medio de potencial alto tiende a quitarle electrones al metal; uno de potencial bajo, a dárselos.' },
+        { titulo: 'El mapa del zinc', texto: 'El diagrama de Pourbaix pone el pH en el eje horizontal y E en el vertical. Cada zona lleva el nombre de la especie estable: Zn²⁺ disuelto, Zn(OH)₂ sólido o zinc metálico. Mueve el punto por el mapa.',
+          pieza: 'quim-electro', dibujo: MAPA(null) },
+      ],
+    },
+    ejemplos: EJEMPLOS_POU,
+    juega: {
+      pieza: 'quim-electro',
+      consigna: 'El diagrama del zinc. Mueve el punto con el pH y el potencial, y mira en qué zona cae.',
+      mision: { texto: 'Lleva el punto a la zona del Zn(OH)₂.', logrado: v => zona6(v) === 'hidroxido',
+        bien: 'Ahí el zinc se cubre de Zn(OH)₂ sólido.',
+        pista: 'El Zn(OH)₂ está a la derecha del mapa.' },
+      voz: 'Cruza cada línea y mira qué cambia.',
+      leyenda: [{ s: Em_, t: 'potencial del medio, en V' }, { s: 'pH', t: 'acidez del agua, de 0 a 14' }],
+      controles: [
+        { id: 'ph', etiqueta: 'pH', min: 0, max: 14, paso: 0.5, inicio: 2, decimales: 1 },
+        { id: 'e', etiqueta: 'E', min: -1.4, max: 0.4, paso: 0.1, inicio: 0, unidad: 'V', decimales: 1 },
+      ],
+      dibujo: v => MAPA({ x: v.ph, y: v.e }),
+      lectura: lectura6,
+      minimo: 3,
+    },
+    predice: {
+      pregunta: 'En el diagrama, la frontera entre la zona del Zn²⁺ y la del Zn(OH)₂ es una línea vertical. El cambio entre las dos es Zn²⁺ + 2 OH⁻ → Zn(OH)₂. ¿Qué dice la línea vertical de ese cambio?',
+      datos: ['Eje horizontal: el pH. Eje vertical: el potencial E, en V', D.mapa].map(conv),
+      voz: 'Mira qué eje cambia a lo largo de la línea.',
+      opciones: [
+        { id: 'potencial', texto: 'Depende solo del potencial', error: 'QM-PB-EJES', siFuera: 'Bien que la línea dice de qué depende el cambio. Pero a lo largo de una línea vertical cambia el potencial y el pH queda fijo: el cambio ocurre en un pH, sea cual sea el potencial.' },
+        { id: 'rapida', texto: 'Es una redox rápida', error: 'QM-PB-RAPIDEZ', siFuera: 'Bien que la línea marca un cambio. Pero el diagrama no dice nada de rapidez, y este cambio no es una redox: no tiene electrones.' },
+        { id: 'c', texto: 'Depende solo del pH', correcta: true },
+        { id: 'todo', texto: 'Ocurre a cualquier pH', error: 'QM-PB-TODO-PH', siFuera: 'Bien que la línea cruza todo el eje vertical. Pero está en un solo pH, cerca de 5,7: a la izquierda hay Zn²⁺ y a la derecha Zn(OH)₂.' },
+      ],
+      dibujo: MAPA(null, { resalta: 'v' }),
+      revelar: MAPA(null, { resalta: 'v', notas: { v: { rotulo: 'sin e⁻', en: [PH0 + 0.4, 0.1] } } }),
+      coincide: 'Coincide: depende solo del pH. Ese cambio no tiene electrones, así que el potencial no lo mueve.',
+      noCoincide: 'Una línea vertical marca un cambio que depende solo del pH: no tiene electrones.',
+    },
+    mira: {
+      pieza: 'quim-electro',
+      datos: (() => { const d = mapaDatos(null); d.lineas = d.lineas.map((l, k) => Object.assign({}, l, { desde: k + 1 })); return d; })(),
+      voz: 'Leamos las tres líneas, una por una.',
+      pasos: [
+        { estado: { corte: 0 }, texto: 'El diagrama tiene tres zonas: Zn²⁺ arriba a la izquierda, Zn(OH)₂ arriba a la derecha y zinc metálico abajo.' },
+        { estado: { corte: 1 }, texto: 'La línea horizontal separa Zn²⁺ de Zn. El cambio tiene electrones y no tiene H⁺ ni OH⁻: depende solo del potencial.', ecuacion: ['Zn²⁺ + 2 ', e_, ' → Zn', SEP, Em_, ' = ', volt(PB.E0)] },
+        { estado: { corte: 2 }, texto: 'La línea vertical separa Zn²⁺ de Zn(OH)₂. El cambio no tiene electrones: el zinc sigue con estado +2. Depende solo del pH.', ecuacion: ['Zn²⁺ + 2 OH⁻ → Zn(OH)₂', SEP, `pH ${fmt(PH0, 1)}`] },
+        { estado: { corte: 3 }, texto: 'La línea inclinada separa Zn(OH)₂ de Zn. El cambio tiene electrones y H⁺: depende de los dos, y baja cuando sube el pH.', ecuacion: ['Zn(OH)₂ + 2 H⁺ + 2 ', e_, ' → Zn + 2 H₂O'] },
+        { estado: { corte: 3 }, texto: 'Para leer un punto, se ve en qué zona cae. A pH 9 y −0,30 V queda arriba de la inclinada y a la derecha de la vertical: Zn(OH)₂.' },
+      ],
+    },
+    regla: {
+      texto: 'En un diagrama de Pourbaix, cada zona lleva la especie estable a ese pH y a ese potencial. Una línea vertical separa especies que cambian sin electrones: depende solo del pH. Una horizontal, un cambio con electrones y sin H⁺ ni OH⁻: solo del potencial. Una inclinada, uno con los dos.',
+      ecuacion: [{ llave: ['vertical'], nota: 'solo pH' }, SEP, { llave: ['horizontal'], nota: 'solo E' }, SEP, { llave: ['inclinada'], nota: 'pH y E' }],
+      condicion: 'el diagrama es del metal, la temperatura y la concentración de su título: aquí, zinc en agua a 25 °C, con sus iones a 1 mol/L. Dice qué especie es estable, no qué tan rápido se llega a ella.',
+      voz: 'Primero ubica el punto; después, la zona.',
+      dibujo: MAPA(null),
+    },
+    mundo: {
+      hecho: 'Agua de mina que deja barro naranja',
+      parrafos: [
+        'En algunas minas, el agua que sale de los túneles es muy ácida y lleva hierro disuelto. Cuando esa agua llega a un río, se mezcla con agua menos ácida y su pH sube.',
+        'Entonces el hierro disuelto pasa a un hidróxido sólido, de color naranja, que se asienta en el fondo y cubre las piedras del cauce. Es una señal de que el río recibe aguas ácidas de mina.',
+      ],
+      pregunta: {
+        texto: 'En el diagrama del hierro, ¿qué mueve el punto del agua de mina cuando aparece el barro naranja?',
+        opciones: [
+          { id: 'c', texto: 'Sube el pH: el punto pasa a la zona del hidróxido', correcta: true },
+          { id: 'baja', texto: 'Baja el potencial: el punto pasa a la zona del metal', error: 'QM-PB-ARRIBA', siFuera: 'Bien que el punto cambia de zona. Pero el barro es un hidróxido, no hierro metálico: lo que cambió al mezclarse fue la acidez del agua.' },
+          { id: 'acido', texto: 'Baja el pH: el hierro se disuelve más', error: 'QM-PH-REVES', siFuera: 'Bien que la acidez decide. Pero al mezclarse con el río el agua queda menos ácida, con pH más alto, y el hierro deja de estar disuelto.' },
+        ],
+        porque: 'Al mezclarse con el río, el agua queda menos ácida: el pH sube y el punto cruza hacia la zona del hidróxido de hierro, que es sólido.',
+      },
+      fuente: 'USGS, Water Science School, «Mining and water quality» (drenaje ácido de mina y sedimento naranja).',
+    },
+    resuelve: { pieza: 'quim-electro', generar: s => resolverDesde(TIPOS6, s) },
+    ahoraTu: { pieza: 'quim-electro', voz: 'Ubica primero el punto en el mapa.', generar: s => desdeGenerador(TIPOS6, s) },
+  };
+
+  const IDEAS = [ideaPila, ideaFem, ideaEsp, ideaElec, ideaFar, ideaPou];
 
   // =====================================================================================================================
   // ---------- Glosario (docs/teoria.md §4d): las palabras que la unidad estrena en el curso ----------
@@ -975,6 +1307,24 @@
       simple: 'El recipiente con dos electrodos y una fuente donde ocurre una electrólisis.',
       def: 'Celda en que una fuente fuerza la reacción. Su cátodo va al polo negativo y su ánodo, al positivo.',
       ejemplos: ['Un vaso con agua y dos barras de grafito unidas a una fuente.', 'Las piscinas de una refinería de cobre.', 'Un baño para cubrir metales.'], ver: ['electrólisis', 'cátodo'] },
+    // Idea 5
+    { idea: 'electrolisis-faraday', termino: 'coulomb', simbolo: 'C', formas: ['coulomb', 'culombio', 'culombios'],
+      simple: 'La unidad de la carga eléctrica: la que lleva 1 A en 1 s.',
+      def: 'Unidad de carga eléctrica: la carga que lleva una corriente de 1 A durante 1 s.',
+      ejemplos: ['2 A durante 10 s llevan 20 C.', 'Un mol de electrones lleva 96 500 C.', '5 A durante 1 min llevan 300 C.'], ver: ['constante de Faraday'] },
+    { idea: 'electrolisis-faraday', termino: 'constante de Faraday', simbolo: 'F', formas: ['constante de Faraday', 'Faraday'],
+      simple: 'La carga de un mol de electrones: 96 500 C.',
+      def: 'Carga de un mol de electrones, F = 96 500 C/mol. Sirve para pasar de coulomb a moles de electrones.',
+      ejemplos: ['19 300 C son 0,2 mol de electrones.', '48 250 C son medio mol de electrones.', '193 000 C son 2 mol de electrones.'], ver: ['coulomb', 'electrólisis'] },
+    // Idea 6
+    { idea: 'pourbaix', termino: 'diagrama de Pourbaix', formas: ['diagrama de Pourbaix', 'diagramas de Pourbaix', 'Pourbaix'],
+      simple: 'Un mapa: qué forma de un metal es estable según pH y potencial.',
+      def: 'Gráfico con el pH en el eje horizontal y el potencial en el vertical; cada zona lleva la especie estable.',
+      ejemplos: ['El del zinc, con zonas de Zn²⁺, Zn(OH)₂ y Zn.', 'El del hierro, que muestra dónde se forma herrumbre.', 'El del cobre, que dice cuándo un tubo se disuelve.'], ver: ['potencial estándar de reducción'] },
+    { idea: 'pourbaix', termino: 'calamina', formas: ['calamina', 'calaminas'],
+      simple: 'Una plancha ondulada de acero cubierta de zinc, para techos.',
+      def: 'Plancha de acero galvanizado, ondulada, que se usa en techos y cercos.',
+      ejemplos: ['El techo de muchas casas de la sierra.', 'El cerco de una obra.', 'El techo de un corral.'], ver: ['galvanizado'] },
   ];
 
   // Letras de la unidad (regla letras-datos): toda letra que aparece en datos o enunciados se explica aquí.
@@ -1041,8 +1391,25 @@
         { texto: 'Busca el metal que menos masa deposita con la misma carga.', logrado: v => LAB_BANO.every(x => depLab(v).g <= depLab(Object.assign({}, v, { x })).g + 1e-12), bien: 'El níquel: dos electrones por átomo y la masa molar más baja de los cuatro.' },
       ],
     },
+    {
+      id: 'mapa-libre', titulo: 'El mapa del zinc, sin meta', pieza: 'quim-electro',
+      consigna: 'Mueve el punto por el diagrama del zinc. Guarda los puntos que quieras comparar.',
+      controles: [
+        { id: 'ph', etiqueta: 'pH', min: 0, max: 14, paso: 0.5, inicio: 7, decimales: 1 },
+        { id: 'e', etiqueta: 'E', min: -1.4, max: 0.4, paso: 0.1, inicio: -0.5, unidad: 'V', decimales: 1 },
+      ],
+      dibujo: v => MAPA({ x: v.ph, y: v.e }),
+      lectura: v => [`pH ${fmt(v.ph, 1)}; `, Em_, ' = ', volt(v.e), `: ${({ ion: 'Zn²⁺ disuelto', hidroxido: 'Zn(OH)₂ sólido', metal: 'zinc metálico' })[MP.zona(v.ph, v.e)]}.`],
+      invitaciones: [
+        { texto: 'Encuentra un punto de pH 13 donde el zinc quede metálico.', logrado: v => v.ph === 13 && MP.zona(v.ph, v.e) === 'metal', bien: 'A pH 13 hay que bajar más que a pH 3: la línea inclinada baja.' },
+        { texto: 'Guarda dos puntos con el mismo potencial: uno de Zn²⁺ y otro de Zn(OH)₂.',
+          logrado: (v, guardados) => guardados.some(g => Math.abs(g.e - v.e) < 1e-9 && MP.zona(g.ph, g.e) !== MP.zona(v.ph, v.e) && ['ion', 'hidroxido'].includes(MP.zona(g.ph, g.e)) && ['ion', 'hidroxido'].includes(MP.zona(v.ph, v.e))) && guardados.some(g => g.ph === v.ph && g.e === v.e),
+          bien: 'Solo cambiaste el pH y cruzaste la línea vertical.' },
+        { texto: 'A 0,4 V, busca el pH más alto con el zinc disuelto.', logrado: v => Math.abs(v.e - 0.4) < 1e-9 && v.ph === 5.5, bien: 'Medio punto más de pH y ya cruzas la vertical, cerca de 5,7.' },
+      ],
+    },
   ];
-  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['pila-galvanica'] };
+  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['electrolisis-faraday'], 'mapa-libre': ['pourbaix'] };
   const PROBAR = { C1, PB, PH0, pintar, conv, escala, mapaDatos, pilaDatos, LAB_PARES };
 
   // =====================================================================================================================
@@ -1051,7 +1418,7 @@
   return {
     unidad: 'quimica.electroquimica',
     version: '0.3.0',
-    estado: 'borrador',
+    estado: 'completa',
     requiere: ['/plantillas/celda-galvanica/motor.js', '/plantillas/electroquimica-practica/motor.js', '/nucleo/kit/piezas/quim-celda.js', '/nucleo/kit/piezas/quim-electro.js', '/nucleo/kit/piezas/recta.js'],
     letras: LETRAS_U,
     historia: HISTORIA,

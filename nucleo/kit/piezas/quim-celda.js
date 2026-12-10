@@ -79,7 +79,7 @@
       if (e.electrodo) s += rot(x + fuera * (6 + w / 2), YV - 6, e.electrodo, { ancla: k ? 'start' : 'end', peso: 700 });
       if (galv && e.disolucion) s += rot(k ? 240 : 80, YV + HV - 12, e.disolucion, { ancla: 'middle', peso: 600 });
     });
-    if (!galv && (d.disolucion || L.disolucion || R.disolucion)) s += rot(160, YV + HV - 10, d.disolucion || L.disolucion || R.disolucion, { ancla: 'middle', peso: 600 });
+    if (!galv && (d.disolucion || L.disolucion || R.disolucion)) s += rot(160, YV + HV - 10, d.disolucion || L.disolucion || R.disolucion, { ancla: 'middle', tam: 14, peso: 600 });
     // Alambre y medidor (voltímetro o fuente).
     const sinAlambre = galv && d.alambre === false, sinPuente = galv && d.puente === false;
     s += `<path class="kit-alambre" d="M${ex[0]} ${YA + 22}L${ex[0]} ${YA}L${ex[1]} ${YA}L${ex[1]} ${YA + 22}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"${sinAlambre ? ' stroke-dasharray="3 6" stroke-opacity="0.45"' : ''}/>`;

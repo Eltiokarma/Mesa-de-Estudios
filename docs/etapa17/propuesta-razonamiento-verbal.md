@@ -106,9 +106,10 @@ La letra correcta se reparte.
 
 ## 8. Práctica, códigos y datos del mundo
 
-- **Plantilla nueva `plantillas/tablas-y-graficos/`** (formato predicciones). Doce documentos (tres por idea, ninguno
-  de la teoría), dos tipos por idea, cuatro trampas por documento con su familia y su código. Papel de 8 problemas con
-  `datos`. La plantilla vieja `textos-discontinuos` (lectura) sigue en la ficha y pasa a «Más mesas del tema».
+- **Plantilla nueva `plantillas/tablas-y-graficos/`** (formato predicciones). Dieciséis documentos (cuatro por idea,
+  ninguno de la teoría), dos tipos por idea (nivel 2 y examen), cuatro trampas por documento con su familia y su código.
+  Papel de 8 problemas con `datos`, ocho documentos distintos. La plantilla vieja `textos-discontinuos` (lectura) sigue
+  en la ficha y pasa a «Más mesas del tema» (`"rehacer": true`).
 - **Juez aparte:** `CLAVE` en `generador.test.js`, escrita leyendo cada documento. `casos.json` sale de ese juez.
 - **Fugas medidas** en la teoría y en la práctica, en palabras y en letras: la más larga, la más corta, la primera, la
   última, la que más repite el título, la que trae un número, la que dice «no». Todas entre el azar − 10 y el azar + 10.
@@ -118,7 +119,8 @@ La letra correcta se reparte.
 - **Historia:** PISA 2000 separa los textos en continuos y discontinuos (OCDE; guía del Minedu).
 - **Laboratorio:** cuatro mesas, una por idea, con el juego sin la misión y tres retos; más «El eje libre» de la
   versión anterior (`rv-barras`), que se conserva en la idea 2.
-- **Prueba del curso:** `txd-01` y `txd-02` van a la reserva de `catalogo/pruebas/razonamiento-verbal.json`.
+- **Prueba del curso:** razonamiento verbal no tiene prueba en `catalogo/pruebas/` (igual que en la etapa 14): no se
+  crean `txd-01` ni `txd-02` (decisión 8).
 
 ## 9. Lo que se corrigió en las unidades verbales anteriores y aquí se evita desde el principio
 
@@ -131,35 +133,53 @@ La letra correcta se reparte.
 
 ## 10. Decisiones tomadas (Gerson revisa después)
 
-Se completa al terminar la construcción (ver abajo).
+1. **Cuatro ideas, una nueva (`conclusion`).** Las tres de antes conservan su id con otra Predice; se suma «Lo que los
+   datos permiten decir», porque es lo que más pregunta San Marcos (qué se infiere o se sostiene de la infografía). El
+   avance va en `REHECHAS_E6` (bloque `TXD` de `nucleo/avance.js`): quien terminó las tres de antes conserva «Ya la
+   estudié». Descartado: dejar tres ideas y meter las conclusiones en la idea 3 (la idea 3 ya pide decir qué parte trae
+   el dato; juntarlas mezclaba dos preguntas).
+2. **Las predicciones dejan de ser cuentas.** Las de la versión anterior (una proporción, un porcentaje de aumento)
+   hacían de la unidad aritmética. Ahora piden leer: la nota, la unidad del gráfico, la parte que se pide y la causa
+   que nadie midió. Las cuentas quedan en ejemplos de la idea 2, con su cuenta en la `ecuacion` del paso.
+3. **Sin códigos nuevos.** La hipótesis RVG1 (el largo de la barra con el eje cortado) no estaba en `codigos.json` y
+   pasa a RV68 (explicar el gráfico por su aspecto).
+4. **Historia: PISA 2000 en vez de Nightingale** (la versión anterior hablaba de la guerra de Crimea, fuera por regla).
+5. **Eje con mínimo en `rv-soporte`** (`barras.eje.min`, bloque «Etapa 17» con su prueba) y el corte del eje de
+   `rv-barras` en tinta (antes carmín). `rv-barras` solo lo usa esta unidad; `rv-soporte` lo usan las unidades verbales,
+   y sin `eje` dibuja igual que antes.
+6. **Plantilla nueva `tablas-y-graficos`** (16 documentos, dos tipos por idea) en vez de rehacer el banco de lectura;
+   la plantilla vieja `textos-discontinuos` queda con `"rehacer": true`. Su juez (`CLAVE` en `generador.test.js`) y
+   `casos.json` salen de leer cada documento; el papel fija sus ocho documentos para que no se repitan.
+7. **Fugas medidas con el documento entero.** La regla «la que más (o menos) repite» se mide contra todo lo que
+   escribe el documento (oraciones, tabla, gráfico y notas), no solo sus oraciones, porque en esta unidad el dato
+   vive en la tabla o el gráfico. Para dejar cada regla entre azar − 10 y azar + 10 en las cuatro ideas se cambiaron
+   unas veinte alternativas de la práctica y siete de la teoría (largo o palabras, sin cambiar lo que dicen), y en
+   cuatro «Ahora tú» de la idea 1 se cambió una trampa de RV45 por otra familia (RV34 o RV8) para que dos incorrectas
+   no compartan código.
+8. **Sin ítems para la prueba del curso.** Razonamiento verbal no tiene `catalogo/pruebas/razonamiento-verbal.json`
+   (la etapa 14 hizo lo mismo con Inferencias); crearlo es decisión de Gerson, con sus diez pares por forma.
+9. **«En el mundo» verificado solo por búsqueda.** El proxy de la sesión no abre inei.gob.pe, senamhi.gob.pe ni las
+   revistas: los cuatro hechos (los dos totales del censo de 2017 del INEI, el gráfico de barras de Playfair de 1786,
+   los niveles de aviso del SENAMHI y el artículo de Matthews de 2000 sobre cigüeñas y nacimientos) se cotejaron con
+   resúmenes. Hay que verlos en su fuente primaria antes de `calidad: 2`.
+10. **«No se puede saber» (o «la tabla no lo dice») es correcta en varios ejercicios de la teoría y en cuatro
+    documentos de la práctica**, y trampa en otros: la regla «la que dice no» queda dentro del azar.
 
-## Estado al parar (WIP, 10 dic 2026)
+## Estado al parar (10 dic 2026, retoma de la tarde)
 
-La sesión se detuvo por créditos. **No está lista para integrar.**
+**Fases 1 a 5 terminadas; falta el cierre (auditor y lector en frío).** Lo hecho en la retoma:
 
-- **Fase alcanzada:** fases 1 a 4 (propuesta, las cuatro ideas con sus momentos, 15 ejemplos por idea, glosario, «En el
-  mundo», historia y laboratorio). El archivo de la unidad carga y pasó `Teoria.problemas` con 0 problemas, también
-  simulando `calidad: 2` con 200 semillas (medido antes del último ajuste de fugas; el último armado dio 0 y 0).
-- **Ideas completas:** `tabla`, `escala`, `texto-y-grafico` y `conclusion` (nueva). Fugas de forma medidas en palabras y
-  en letras (14 reglas, unidad y por idea): todas dentro de azar ± 10 en la última medición.
-- **Hecho además:** `barras.eje` en `rv-soporte` (con prueba, 37 en verde); corte del eje de `rv-barras` en tinta;
-  bloque TXD en `nucleo/avance.js` con su prueba (pasa); `npm run catalogo` corrido una vez con la unidad nueva.
-- **Falta:**
-  1. La prueba propia `contenido/teoria/razonamiento-verbal/textos-discontinuos.test.js` (juez aparte `CLAVE`, `CUENTAS`
-     de la idea 2, paleta i/o/f, glosario sin respuestas de Predice, fugas). El medidor está en
-     `SCRATCH/fugas.js` y `SCRATCH/lista.js` y sirve de base.
-  2. La práctica: `plantillas/tablas-y-graficos/` (generador con `TIPOS_POR_IDEA`, casos, papel, pruebas), modelo
-     `plantillas/inferencias/`. No se empezó.
-  3. La ficha en `catalogo/cursos/razonamiento-verbal.json` (`requiere: inferencias`, plantilla nueva, la vieja a
-     «rehacer») y los ítems de reserva `txd-01` y `txd-02` (`catalogo/pruebas/razonamiento-verbal.json` no existe aún).
-  4. Capturas miradas de las ideas 2 a 4 y de los ejemplos (solo se miraron Juega, Predice y La regla de la idea 1),
-     `herramientas/ecuaciones-ancho.js`, la regla del papel y releer las opciones que cambiaron al equilibrar las fugas.
-  5. La sección 10 (decisiones) de esta propuesta, y `npm run catalogo` otra vez (el glosario cambió después).
-- **Cómo retomar:** las partes de la unidad están en `SCRATCH/partes/` (p0 a p4 y pz) y se arman con
-  `SCRATCH/build.sh` (valida fuera del árbol; `--c2 200` simula la marca); el archivo del árbol es la copia armada, así
-  que también se puede seguir editándolo directo. `SCRATCH` es
-  `/tmp/claude-0/s/270121874815/scratchpad/razonamiento-verbal` (se puede perder: lo que importa ya está en el árbol).
-- **Decisiones ya tomadas, para Gerson:** cuatro ideas con una nueva (`conclusion`); las cuentas de la versión anterior
-  salen de las predicciones; sin códigos nuevos (RVG1 pasa a RV68); historia de PISA 2000 en vez de Nightingale (guerra);
-  hechos de «En el mundo» verificados solo por búsqueda web (el proxy no abre inei.gob.pe, wikipedia ni gwern);
-  «No se puede saber» es correcta en cuatro ejercicios.
+- Práctica `plantillas/tablas-y-graficos/` terminada: banco afinado (fugas por idea dentro de azar ± 10, medidas en
+  letras y en palabras), juez con `limpio` en los dos lados, `casos.json` (16 casos, uno por documento, sacados del
+  juez), `papel.json` (8 problemas con Datos, ocho documentos fijos) y la regla del papel sin hallazgos. 26 pruebas en
+  verde.
+- Prueba propia `contenido/teoria/razonamiento-verbal/textos-discontinuos.test.js` (45 pruebas): juez aparte por
+  documento, cuentas de la idea 2 rehechas, fugas por idea, paleta, M7, R2, R5, misión única, códigos, Datos, glosario
+  sin respuestas, «En el mundo» y numeración del simulacro. En verde, con el validador simulado con `calidad: 2` (200
+  semillas) en 0.
+- Teoría: siete alternativas cambiadas por las fugas, cuatro trampas de «Ahora tú» (idea 1) cambiadas por códigos
+  repetidos, y 28 porqués sin el segundo «pero».
+- Ficha del catálogo: `requiere: inferencias`, plantillas `tablas-y-graficos` y `textos-discontinuos` (esta con
+  `"rehacer": true`). `npm run catalogo` corrido.
+- `herramientas/ecuaciones-ancho.js`: todo cabe (35 pantallas). Capturas de las cuatro ideas en el scratchpad.
+- Sin ítems de la prueba del curso (decisión 8).

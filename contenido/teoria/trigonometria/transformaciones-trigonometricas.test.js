@@ -102,7 +102,7 @@ test('ejemplos de nivel 3: cada alternativa numérica incorrecta es el valor de 
     'doblar-y-doblar#11': { '1/2': S(144) / (2 * S(36)), '−1/4': -S(36) / (4 * S(36)), '1/8': 1 / 8 },
     'doblar-y-doblar#12': { '1/8': 1 / 8, '−1/6': -1 / 6, '−1': C(180) },
     'doblar-y-doblar#13': { '−1/16': S(192) / (16 * S(12)), '1/8': 1 / 8, '1/32': 1 / 32 },
-    'doblar-y-doblar#14': { 'sen 80° / 8': S(80) / 8, 'sen 40° / 16': S(40) / 16, 'sen 80° / 32': S(80) / 32 },
+    'doblar-y-doblar#14': { 'sen 80° / 8': S(80) / 8, 'sen 40° / 8': S(40) / 8, 'sen 80° / 32': S(80) / 32 },
     'doblar-y-doblar#15': { '−1/16': -1 / 16, '1/8': 1 / 8, '−1/8': -1 / 8, '1/32': 1 / 32 },
   };
   for (const [clave, tabla] of Object.entries(T)) {
@@ -337,4 +337,60 @@ test('«Ahora tú»: la correcta no es la central en más del 40 % de los casos 
     }
     assert.ok(c / n <= 0.4, `${idea.id} nivel ${k + 1}: central ${Math.round(100 * c / n)} %`);
   }
+});
+
+// Auditoría (10 dic): la explicación de cada alternativa incorrecta de estos ejemplos dice el error que de verdad da su
+// valor (antes, «multiplica cos 30° por cos 10°» daba 2 sen 40° cos 30° cos 10° y no la alternativa D; «pierde un signo»,
+// «cancela el factor de 3x» y «suma los términos con 6x» no llevaban a su alternativa).
+test('ejemplos de nivel 3: cada error explicado da su alternativa (auditoría)', () => {
+  const ej = (id, n) => def.ideas.find(x => x.id === id).ejemplos[n - 1];
+  const sol = e => e.solucion.map(p => plano(p.texto)).join(' ');
+  // flechas-rombo 12, D: cos 30° + cos 10° escrito como 2 cos 30° cos 10°.
+  let e = ej('flechas-rombo', 12);
+  assert.ok(cerca(valor(e.alternativas[3]), 2 * S(40) * (2 * C(30) * C(10)), 1e-9));
+  assert.match(sol(e), /D escribe cos 30° \+ cos 10° como 2 cos 30° cos 10°/);
+  // restas-producto 15, B: el menos olvidado en las dos restas de cosenos.
+  e = ej('restas-producto', 15);
+  assert.ok(equivalentes('2 sen(4x) sen(−3x) + 2 sen 4x sen x', e.alternativas[1]));
+  assert.match(sol(e), /B olvida el menos de la fórmula en las dos restas de cosenos/);
+  // restas-producto 11, C: sen 30° tomado como 1.
+  e = ej('restas-producto', 11);
+  assert.ok(cerca(valor(e.alternativas[2]), -2 * 1 * S(-20), 1e-9));
+  // cocientes 12, C: conserva el menos e invierte la fracción.
+  e = ej('cocientes', 12);
+  assert.ok(equivalentes('−(sen 3x) / (cos 3x)', e.alternativas[2]));
+  // producto-suma 11, C: suma los dos productos.
+  e = ej('producto-suma', 11);
+  assert.ok(equivalentes('2 cos 5x cos x + 2 cos 4x cos 2x', e.alternativas[2]));
+  assert.match(sol(e), /C suma los dos productos en vez de restarlos/);
+  // doblar-y-doblar 14, B: el último coseno sin juntar.
+  e = ej('doblar-y-doblar', 14);
+  assert.ok(cerca(valor(e.alternativas[1]), S(5) * C(5) * C(10) * C(20), 1e-9));
+});
+
+// Auditoría (10 dic): los Datos de los dos primeros ejemplos de la idea 6 eran la respuesta («cos x · cos 2x =
+// sen 4x / (4 sen x)» para simplificar cos x · cos 2x), y el glosario de «cero entre cero» traía el caso de la Predice
+// de la idea 3 (P en 20° y Q en 200°) con su respuesta («no existe»).
+test('ni los Datos de un ejemplo ni el glosario traen la respuesta (auditoría)', () => {
+  for (const id of ['flechas-rombo', 'restas-producto', 'cocientes', 'producto-suma', 'cadena-flechas', 'doblar-y-doblar']) {
+    def.ideas.find(x => x.id === id).ejemplos.forEach((e, k) => {
+      const r = plano(e.respuesta).replace(/^E = /, '').replace(/\s/g, '');
+      for (const d of e.datos || []) {
+        const lados = plano(d).replace(/,? si .*$/, '').replace(/\.$/, '').split(' = ');
+        if (lados.length === 2 && r.length > 3) assert.notEqual(lados[1].replace(/\s/g, ''), r, `${id} ejemplo ${k + 1}: el dato «${plano(d)}» es la respuesta`);
+      }
+    });
+  }
+  const g = def.glosario.find(t => t.termino === 'cero entre cero');
+  assert.ok(!g.ejemplos.some(t => /20° y Q en 200°|200°/.test(t)), 'el glosario trae el caso de la Predice de la idea 3');
+});
+
+// Auditoría (10 dic): E es también la expresión (tabla de letras); la alternativa E se nombra como «la alternativa E»,
+// y la respuesta no dice «E: E = …».
+test('la alternativa E no se confunde con la expresión E (auditoría)', () => {
+  for (const idea of def.ideas) idea.ejemplos.forEach((e, k) => {
+    const t = e.solucion.map(p => plano(p.texto)).join(' ');
+    assert.ok(!/(^|\. )E (?!=|no existe|existe|es )/.test(t), `${idea.id} ejemplo ${k + 1}: «E …» sin decir que es la alternativa`);
+    assert.ok(!/^E: E =/.test(plano(e.respuesta)), `${idea.id} ejemplo ${k + 1}: «E: E =»`);
+  });
 });

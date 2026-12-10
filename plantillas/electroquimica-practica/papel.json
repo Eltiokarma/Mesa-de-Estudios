@@ -57,7 +57,7 @@
     {
       "id": "p6",
       "nivel": "intermedio",
-      "enunciado": "En un diagrama de Pourbaix, una línea separa la zona del Ni²⁺ de la del Ni. El cambio entre las dos especies es Ni²⁺ + 2 e⁻ → Ni. ¿Cómo es esa línea y de qué depende el cambio? Datos: Eje horizontal: el pH. Eje vertical: el potencial E. Un cambio con electrones depende del potencial; uno con H⁺ o con OH⁻ depende del pH. Alternativas: A) Horizontal: depende solo del pH   B) Horizontal: depende solo del potencial   C) Inclinada: depende del pH y del potencial   D) Vertical: depende solo del pH   E) Vertical: depende solo del potencial",
+      "enunciado": "Una línea de un diagrama de Pourbaix separa el Ni²⁺ del Ni. El cambio es Ni²⁺ + 2 e⁻ → Ni. ¿Cómo es la línea y de qué depende el cambio? Datos: Eje horizontal: el pH. Eje vertical: el potencial E. Un cambio con electrones depende del potencial; uno con H⁺ o con OH⁻ depende del pH. Alternativas: A) Horizontal: depende solo del pH   B) Horizontal: depende solo del potencial   C) Inclinada: depende del pH y del potencial   D) Vertical: depende solo del pH   E) Vertical: depende solo del potencial",
       "respuesta": "B) Horizontal: depende solo del potencial",
       "pasos": [
         "En la semirreacción hay electrones y no hay H⁺ ni OH⁻: el cambio depende solo del potencial y la línea es horizontal.",

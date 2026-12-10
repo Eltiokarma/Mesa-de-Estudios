@@ -204,6 +204,21 @@ Esta unidad no menciona el flujo ni la corriente inducida; el parlante de la ide
 10. **La mesa 3D «La mano derecha en 3D»** del laboratorio se conserva tal cual (usa el motor y `nucleo/fisica3d.js`);
     las otras tres mesas de `fis-lienzo` se reemplazan por dos mesas con los objetos nuevos.
 
+11. **«tesla» en el glosario, en lugar de «microtesla»** (retoma). Un solo término con sus formas (militesla, microtesla):
+    Inducción electromagnética manda a ver «tesla» desde «weber» y el catálogo avisaba que no existía. Descartado: sumar
+    «tesla» como término aparte (la idea 1 ya estrena cuatro y el validador permite hasta cuatro).
+12. **La práctica `fis-magnetismo` calcula con sus propias fórmulas y no carga el motor** de `plantillas/magnetismo/`
+    (la app solo baja el archivo del generador, como en `fis-gravitacion`); el oráculo de su prueba las rehace aparte.
+    Son 18 tipos (tres por idea), papel de 8 problemas. Se descartó un tipo de selector de velocidades (sus errores
+    salían fuera de escala); queda en los ejemplos de nivel 3.
+13. **Figuras**: la zona de campo de `fis-iman` acepta `huecos` (marcas que no se dibujan donde va un rótulo o una carga);
+    un cable a más de 6 cm y dos cables a menos de 5 cm se dibujan fuera de escala, con el aviso «el dibujo no está a
+    escala». La brújula del juego de la idea 1 es más grande (17 px de radio).
+14. **Ítems `mg-01` y `mg-02`** van a la reserva con la plantilla `magnetismo` (su motor los verifica): campo en el punto
+    medio de dos corrientes del mismo sentido, y el período que no cambia con la rapidez. Cinco códigos nuevos en el
+    diccionario, todos hipótesis.
+15. **Papel de `carga-en-campo`**: cada problema trae ahora sus Datos (campo `datos`), sin tocar el resto del papel.
+
 ## Estado al parar (WIP, 10 dic 2026, retoma 19:52 UTC)
 
 - **Hecho en la retoma:** validador simulado con `calidad: 2` en 0 (400 semillas); «tesla» en el glosario (reemplaza a

@@ -3,7 +3,7 @@
 10 dic 2026 · Etapa 17 del plan de calidad, rama «Tiempo y datos» de razonamiento matemático · encargo con criterio
 delegado (`docs/metodo/unidad/etapa-delegada.md`, lecciones de `lecciones-e10-e11.md`, §4 de
 `docs/revision-14-etapas.md`). Gerson delegó el criterio: la propuesta ya está aplicada en la unidad. **No hay ningún
-conflicto crítico.** **El trabajo se detuvo antes de terminar: ver «Estado al parar (WIP)» al final.**
+conflicto crítico.** El estado está en «Estado al parar (WIP)», al final.
 
 Leído: `CLAUDE.md`, `docs/plan-calidad.md` §3, `docs/molde-unidad.md`, `docs/teoria.md` (4e a 4k y §5),
 `docs/metodo/unidad/`, la propuesta y la unidad modelo de la etapa 14 (Relojes y calendarios, pieza `rm-cronos`), la
@@ -56,7 +56,13 @@ tablas de operación.
 
 - Teoría: «Así se resuelve» y «Ahora tú» con tres tipos por idea; 15 ejemplos por idea (5 de nivel 3 con letras A a E
   repartidas). Todo número sale del motor de la unidad (`correr`, `evaluar`, tablas) y cada ejemplo trae su `espera`.
-- **Falta** la plantilla nueva `rm-flujo-ideas` y pasar `rm-diagramas-flujo` a «Más mesas del tema» (`rehacer`).
+- Práctica nueva `plantillas/rm-flujo-ideas/` (18 tipos, `TIPOS_POR_IDEA`): paso-a-paso `final`, `mostrado`, `inicio` ·
+  condicion `rama`, `frontera`, `antes` · seguir-un-bucle `vueltas`, `final-bucle`, `cero` · contador-y-acumulador
+  `contar`, `sumar`, `registros` · operadores `directo`, `anidado`, `incognita` · tabla-de-operacion `casilla`, `neutro`,
+  `inverso`. Dibuja su propio diagrama o tabla en SVG, con la descripción completa en pasos como `alt` (la prueba la lee y
+  la ejecuta con un intérprete aparte). En el papel (semillas «papel-…») el diagrama va escrito en pasos; las tablas no
+  van al papel. 18 casos verificados aparte en Python.
+- `rm-diagramas-flujo` (los tipos de examen) queda con `"rehacer": true`: pasa a «Más mesas del tema».
 
 ## 8. «En el mundo»
 
@@ -88,38 +94,29 @@ la forma de la tabla de Lovelace (filas = operaciones, columnas = variables) y l
 4. **C en tinta** (no hay color seguro junto al naranja y al turquesa).
 5. **Hechos de «En el mundo» sin fuente primaria abierta** (ver §8): revisar antes de publicar.
 6. **Precios y masas de la agencia y del frasco** son datos del ejercicio, no tarifas reales.
+7. **La práctica dibuja sus propias figuras** (diagrama y tabla en SVG dentro del generador) en vez de usar la pieza
+   `rm-flujo`, porque la pantalla de práctica solo carga el generador. Mismo aspecto (rombo, «sí» abajo, «no» a la
+   derecha, vuelta por la izquierda). Descartado: cargar la pieza desde la práctica (tocaría `app/practica.js`).
+8. **Ítems de reserva `df-01` y `df-02` escritos en palabras** (la prueba del curso no lleva figuras): un bucle
+   «mientras» contado en una frase y un operador con paréntesis.
 
 ## Estado al parar (WIP)
 
-Se detuvo por falta de créditos, en la **fase 3** (después de escribir las seis ideas y antes de la práctica).
+**10 dic 2026, 20:45 UTC (retoma, otro constructor).** Fases 1 a 5 hechas; falta solo el cierre (auditor y lector).
 
-**Hecho y en el árbol:**
-- `contenido/teoria/razonamiento-matematico/diagramas-de-flujo.js`: las seis ideas completas (Lee, Juega con misión,
-  Predice, Mira, regla, «En el mundo», «Así se resuelve», «Ahora tú», 15 ejemplos cada una), glosario, letras e historia.
-  El archivo carga. El validador con `calidad: 2` simulada y 200 semillas dio **0 hallazgos** (última corrida, antes del
-  cambio de las flechas de la pieza, que no toca textos).
-- `nucleo/kit/piezas/rm-flujo.js`: la pieza. Miradas en lámina las figuras de las ideas 1, 2 y 3 (limpias; en la 3 se
-  ve el último cambio: la punta de flecha va a media altura del riel).
-- `catalogo/cursos/razonamiento-matematico.json`: los seis temas de la ficha (solo ese bloque). `npm run catalogo` corrido.
+- Pruebas: `rm-flujo.test.js` y `diagramas-de-flujo.test.js` corridas y en verde (se ajustó una expresión de la prueba
+  de concordancia que marcaba «x = 20:  0 vueltas» al final de una ecuación).
+- Figuras miradas en lámina: ideas 4 a 6 (momentos) y los 90 ejemplos; capturas a 390 px de las seis ideas.
+- Lee de la idea 1: la tarjeta 1 ya no escribe «Inicio: x = 6» ni «x ← x + 4» antes de presentar x y «←»: muestra solo la
+  pizarra; el diagrama pasa a la tarjeta 4 («El diagrama de flujo»). La pieza acepta un dibujo sin cajas (aria-label
+  «Dibujo: …»).
+- `ecuaciones-ancho`: dos renglones partidos en mal sitio, corregidos (la regla de operadores deja solo la definición:
+  el ejemplo ya está en el dibujo; el resumen de un bucle que pide C o S escribe el recorrido en el texto y deja la
+  ecuación «C = 5»). Segunda corrida: ver el mensaje final.
+- Práctica `rm-flujo-ideas` (generador, casos, prueba, papel) y `rehacer` en `rm-diagramas-flujo`; la ficha lista
+  `["rm-flujo-ideas", "rm-diagramas-flujo"]` e `investigacion` apunta a la de etapas 17-20.
+- Avance: bloque `prediccionDF`/`estudiadaDF` en `REHECHAS_E6` (`nucleo/avance.js`) con su prueba.
+- Reserva: `df-01` (bucle «mientras», valor al salir) y `df-02` (operador con paréntesis) en
+  `catalogo/pruebas/razonamiento-matematico.json` y `verificar.js`, con seis códigos de error `DF-…` nuevos.
+- Validador con `calidad: 2` simulada, 200 semillas: 0 hallazgos. Regla del papel simulada: 0 fallas.
 
-**Falta (en este orden):**
-1. Mirar las láminas de las ideas 4, 5 y 6 y de los ejemplos
-   (`node <SCRATCH>/figs.js <idea> <salida.png> [ejemplos]`), y las capturas a 390 px con `--entera`.
-2. `nucleo/kit/piezas/rm-flujo.test.js` (encuadre, rótulos que no se pisan, texto dentro de cajas y rombos con
-   `ROMBO_UTIL`, `CAJA_UTIL`, `PILDORA_UTIL`; modelo: `rm-cronos.test.js`). **Sin escribir.**
-3. `contenido/teoria/razonamiento-matematico/diagramas-de-flujo.test.js` (resolvedores aparte, misiones, predicciones,
-   400 semillas, `_`/`^`, validador simulado). **Sin escribir.** Las cuentas aparte (`cuentas.py`) tampoco: hoy solo
-   las comprueba el propio motor al cargar (`espera`).
-4. Práctica: `plantillas/rm-flujo-ideas/` (generador con `TIPOS_POR_IDEA`, casos, prueba, papel), `rehacer` en
-   `rm-diagramas-flujo`, y sumarla a la ficha.
-5. Avance: entrada en `REHECHAS_E6` de `nucleo/avance.js` (`prediccionDF`, `estudiadaDF`; cambian y antes:
-   `seguir-un-bucle`, `contador-y-acumulador`, `operadores`) y su prueba en `nucleo/avance.test.js`. **Sin tocar.**
-6. Reserva: `df-01` y `df-02` en `catalogo/pruebas/razonamiento-matematico.json` y `verificar.js`. **Sin tocar.**
-7. `node herramientas/ecuaciones-ancho.js`, la regla del papel simulada, `teoria.test.js` y el ícono
-   (`app/dibujos/`, no tiene texto: no debería cambiar).
-8. Pendientes de contenido vistos: la tarjeta 1 de Lee de la idea 1 escribe «x = 6» en la pizarra antes de presentar x
-   (cambiar a «6»); el campo `_motor` de la unidad es solo para pruebas; redacción (pase del Escribidor) sin hacer.
-
-**Cómo retomar:** `PORT=4705 node herramientas/servidor.js &`; validar con
-`node /tmp/claude-0/s/270121874815/scratchpad/razonamiento-matematico/val.js 200` (si el scratchpad ya no existe: es
-`Teoria.problemas(Object.assign({}, def, { calidad: 2 }), { temas, semillas: 200 })`); seguir la lista de arriba.

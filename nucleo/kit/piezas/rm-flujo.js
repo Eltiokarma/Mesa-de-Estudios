@@ -114,7 +114,8 @@
     }
     // A la derecha: el objeto y la tabla de estados.
     const ob = elige(d.objeto, corte);
-    if (ob) s += OBJ[ob.tipo] ? OBJ[ob.tipo](ob, G.y0 + 4) : '';
+    // Sin cajas (la primera tarjeta de Lee), el objeto va solo y centrado.
+    if (ob && OBJ[ob.tipo]) s += (d.nodos || []).length ? OBJ[ob.tipo](ob, G.y0 + 4) : `<g transform="translate(${160 - OX} 0)">${OBJ[ob.tipo](ob, G.y0 + 4)}</g>`;
     if (d.tabla) s += tablaEstados(d.tabla, G.yTabla, corte);
     return s;
   }

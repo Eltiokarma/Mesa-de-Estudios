@@ -63,7 +63,7 @@
     {
       const p = MC.celda({ anodo: 'Al', catodo: 'Ni' });
       const al = alternativas('FVV', [{ v: 'VFF', por: 'lee la notación al revés y cambia las tres' }, { v: 'FFV', por: 'manda los electrones del cátodo al ánodo' },
-        { v: 'FVF', por: 'pone el polo positivo en el ánodo, como en una electrólisis' }, { v: 'VVV', por: 'toma el primer metal de la notación como cátodo' }], 'C');
+        { v: 'FVF', por: 'pone el polo positivo en el ánodo' }, { v: 'VVV', por: 'toma el primer metal de la notación como cátodo' }], 'C');
       E.push({ nivel: 3, titulo: 'Tres afirmaciones', enunciado: `Pila: ${p.notacion}. I. El aluminio es el cátodo. II. Los electrones van del aluminio al níquel. III. El níquel es el polo positivo. ¿Cuál es la secuencia correcta?`,
         datos: dat(D.nota, D.an, D.polo), alternativas: al.alternativas,
         solucion: [{ texto: 'El aluminio va a la izquierda: es el ánodo y I es falsa. Del ánodo salen los electrones hacia el níquel, y II es verdadera. El cátodo de una pila es el polo positivo: III es verdadera.' }, al.explica], respuesta: al.respuesta });
@@ -169,7 +169,7 @@
     regla: {
       texto: 'En toda celda, el ánodo es el electrodo donde ocurre la oxidación y el cátodo, donde ocurre la reducción. En una pila, el ánodo es el polo negativo y el cátodo, el positivo: los electrones van del ánodo al cátodo por el alambre. Por el puente salino van iones: los aniones al ánodo y los cationes al cátodo.',
       ecuacion: [{ llave: ['Zn │ Zn²⁺'], nota: 'ánodo (−): se oxida' }, ' ║ ', { llave: ['Cu²⁺ │ Cu'], nota: 'cátodo (+): se reduce' }],
-      condicion: 'la reacción ocurre sola, que es lo que pasa en una pila, también llamada celda galvánica. En una celda electrolítica, que llega en la idea 4, los signos de los polos se invierten; los nombres de los electrodos, no.',
+      condicion: 'la reacción ocurre sola, que es lo que pasa en una pila, también llamada celda galvánica. Cuando una fuente obliga a ocurrir la reacción, en la idea 4, los signos de los polos se invierten; los nombres de los electrodos, no.',
       voz: 'Primero busca dónde ocurre la oxidación: ese es el ánodo.',
       dibujo: pilaFig('Zn', 'Cu', { roles: true, electrones: true, medidor: true, iones: true }),
     },

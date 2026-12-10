@@ -21,7 +21,7 @@
   // Ejemplos de la idea 2. Las fem salen de MC.celda; revisadas aparte (electroquimica.test.js). Letras de nivel 3: D, E, B, C, A.
   const EJEMPLOS_FEM = (() => {
     const E = [], cel = (a, c) => MC.celda({ anodo: a, catodo: c });
-    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', volt(c.Eanodo).t.startsWith('−') ? Po(`(${fV(c.Eanodo)})`) : volt(c.Eanodo), ' = ', femV(c.E)];
+    const cuenta = c => [Ecel, ' = ', volt(c.Ecatodo), ' − ', c.Eanodo < 0 ? Po(`(${fV(c.Eanodo)})`) : Po(`${f2(c.Eanodo)} V`), ' = ', femV(c.E)];
     E.push({ nivel: 1, titulo: 'Quién se reduce', enunciado: 'Una pila usa los pares Fe²⁺/Fe y Pb²⁺/Pb, con sus iones a 1 mol/L. ¿Qué electrodo es el cátodo?', datos: dat(datoE('Fe'), datoE('Pb'), D.ca),
       solucion: [{ texto: 'El par del plomo tiene el potencial más alto, −0,13 V contra −0,44 V: su ion es el que más tiende a ganar electrones. Se reduce el Pb²⁺, y el plomo es el cátodo.', ecuacion: conv(semiRed('Pb')) }],
       respuesta: ['El de plomo'] });
@@ -100,7 +100,7 @@
     id: 'potencial-fem',
     titulo: 'La fem de una pila',
     pregunta: '¿Cuántos voltios da una pila de dos metales?',
-    temas: ['Celdas galvánicas y fem'],
+    temas: ['Semirreacciones y potenciales de reducción', 'Celdas galvánicas y fem'],
     pieza: 'recta',
     aprendizaje: 'La fem es el potencial del cátodo menos el del ánodo. Se reduce el par de mayor potencial, y el potencial no se multiplica.',
     actividad: 'Elegir dos metales sobre la escala de potenciales y leer el voltímetro.',

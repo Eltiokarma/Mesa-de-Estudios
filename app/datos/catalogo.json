@@ -2268,14 +2268,16 @@
        "/nucleo/kit/piezas/quim-electro.js",
        "/nucleo/kit/piezas/recta.js"
       ],
-      "ideas": 4,
+      "ideas": 6,
       "titulos": {
        "pila-galvanica": "Cómo funciona una pila",
        "potencial-fem": "La fem de una pila",
        "espontaneidad": "Reacciones que ocurren solas",
-       "celda-electrolitica": "La electrólisis"
+       "celda-electrolitica": "La electrólisis",
+       "electrolisis-faraday": "La carga decide la masa",
+       "pourbaix": "El diagrama de Pourbaix"
       },
-      "terminos": 44
+      "terminos": 51
      }
     },
     {
@@ -2551,7 +2553,7 @@
        "polimeros-adicion": "No toda unión suelta agua",
        "superficie-nano-corrosion": "Más pedazos, más superficie"
       },
-      "terminos": 47
+      "terminos": 48
      }
     }
    ]
@@ -8751,6 +8753,9 @@
     "/plantillas/celda-galvanica/index.html",
     "/plantillas/celda-galvanica/motor.js",
     "/plantillas/celda-galvanica/papel.json"
+   ],
+   "rehacer": [
+    "quimica.electroquimica"
    ]
   },
   "choques": {

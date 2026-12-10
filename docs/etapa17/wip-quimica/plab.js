@@ -53,6 +53,23 @@
         { texto: 'Busca el metal que menos masa deposita con la misma carga.', logrado: v => LAB_BANO.every(x => depLab(v).g <= depLab(Object.assign({}, v, { x })).g + 1e-12), bien: 'El níquel: dos electrones por átomo y la masa molar más baja de los cuatro.' },
       ],
     },
+    {
+      id: 'mapa-libre', titulo: 'El mapa del zinc, sin meta', pieza: 'quim-electro',
+      consigna: 'Mueve el punto por el diagrama del zinc. Guarda los puntos que quieras comparar.',
+      controles: [
+        { id: 'ph', etiqueta: 'pH', min: 0, max: 14, paso: 0.5, inicio: 7, decimales: 1 },
+        { id: 'e', etiqueta: 'E', min: -1.4, max: 0.4, paso: 0.1, inicio: -0.5, unidad: 'V', decimales: 1 },
+      ],
+      dibujo: v => MAPA({ x: v.ph, y: v.e }),
+      lectura: v => [`pH ${fmt(v.ph, 1)}; `, Em_, ' = ', volt(v.e), `: ${({ ion: 'Zn²⁺ disuelto', hidroxido: 'Zn(OH)₂ sólido', metal: 'zinc metálico' })[MP.zona(v.ph, v.e)]}.`],
+      invitaciones: [
+        { texto: 'Encuentra un punto de pH 13 donde el zinc quede metálico.', logrado: v => v.ph === 13 && MP.zona(v.ph, v.e) === 'metal', bien: 'A pH 13 hay que bajar más que a pH 3: la línea inclinada baja.' },
+        { texto: 'Guarda dos puntos con el mismo potencial: uno de Zn²⁺ y otro de Zn(OH)₂.',
+          logrado: (v, guardados) => guardados.some(g => Math.abs(g.e - v.e) < 1e-9 && MP.zona(g.ph, g.e) !== MP.zona(v.ph, v.e) && ['ion', 'hidroxido'].includes(MP.zona(g.ph, g.e)) && ['ion', 'hidroxido'].includes(MP.zona(v.ph, v.e))) && guardados.some(g => g.ph === v.ph && g.e === v.e),
+          bien: 'Solo cambiaste el pH y cruzaste la línea vertical.' },
+        { texto: 'A 0,4 V, busca el pH más alto con el zinc disuelto.', logrado: v => Math.abs(v.e - 0.4) < 1e-9 && v.ph === 5.5, bien: 'Medio punto más de pH y ya cruzas la vertical, cerca de 5,7.' },
+      ],
+    },
   ];
-  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['electrolisis-faraday'] };
+  const LAB_IDEAS = { 'escala-completa': ['espontaneidad'], 'bano-libre': ['electrolisis-faraday'], 'mapa-libre': ['pourbaix'] };
   const PROBAR = { C1, PB, PH0, pintar, conv, escala, mapaDatos, pilaDatos, LAB_PARES };

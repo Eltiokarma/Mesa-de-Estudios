@@ -473,7 +473,7 @@
     if (u >= 360 || (n * r) % 360 === 0) return null;
     const med = (a + u) / 2, nr2 = n * r / 2, r2 = r / 2, f = fn === 'sen' ? S : C, M = `${fn} ${fx(med, 1)}°`;
     const ok = `sen ${nr2}° ${M} / sen ${r2}°`, v = S(nr2) * f(med) / S(r2);
-    const distinto = w => Math.abs(w - v) > 1e-6;   // un distractor que da el mismo número no entra
+    const distinto = w => Math.abs(w - v) > 0.02 * Math.max(Math.abs(v), Math.abs(w), 0.05);   // un distractor que da el mismo número, o a menos del 2 %, no entra (auditoría, 10 dic)
     return {
       pregunta: [`Simplifica E = ${listaTxt(fn, a, r, n)}.`], datos: [fD5(fn), D5.n],
       opciones: opcionesTR(ok, [
@@ -502,9 +502,9 @@
       'Son 6 términos con paso 60°: la mitad de 6 por 60° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
     ['sen 30° + sen 60° + … + sen 150°', 'cot 15°', [['tan 15°', 'SUM-INVIERTE', 'Llegaste a sen 75° entre sen 15°. El seno de 75° es el coseno de 15°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['5', 'SUM-MULT', 'Contaste 5 veces sen 90°. Los cinco términos no valen 1: solo el del medio.'], ['1 / sen 15°', 'SUM-SIN-DIV', 'Tomaste sen 75° como si fuera 1. Es el coseno de 15°.']],
       'Son 5 términos con paso 30° y ángulo medio 90°: sen 75° entre sen 15°. Como sen 75° es cos 15°, queda una cotangente.'],
-    ['sen 15° + sen 30° + … + sen 165°', 'cot 7,5°', [['tan 7,5°', 'SUM-INVIERTE', 'Llegaste a sen 82,5° entre sen 7,5°. El seno de 82,5° es el coseno de 7,5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['11', 'SUM-MULT', 'Contaste 11 veces sen 90°. Los once términos no valen 1: solo el del medio.'], ['1 / sen 7,5°', 'SUM-SIN-DIV', 'Tomaste sen 82,5° como si fuera 1. Es el coseno de 7,5°.']],
+    ['sen 15° + sen 30° + … + sen 165°', 'cot 7,5°', [['tan 7,5°', 'SUM-INVIERTE', 'Llegaste a sen 82,5° entre sen 7,5°. El seno de 82,5° es el coseno de 7,5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['11', 'SUM-MULT', 'Contaste 11 veces sen 90°. Los once términos no valen 1: solo el del medio.'], ['sen 82,5° / sen 15°', 'SUM-MITAD', 'Arriba está bien, sen 82,5°. Pero abajo va el seno de medio paso, sen 7,5°, no el del paso entero.']],
       'Son 11 términos con paso 15° y ángulo medio 90°: sen 82,5° entre sen 7,5°. Como sen 82,5° es cos 7,5°, queda una cotangente.'],
-    ['sen 10° + sen 20° + … + sen 170°', 'cot 5°', [['tan 5°', 'SUM-INVIERTE', 'Llegaste a sen 85° entre sen 5°. El seno de 85° es el coseno de 5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['17', 'SUM-MULT', 'Contaste 17 veces sen 90°. Los términos no valen 1: solo el del medio.'], ['1 / sen 5°', 'SUM-SIN-DIV', 'Tomaste sen 85° como si fuera 1. Es el coseno de 5°.']],
+    ['sen 10° + sen 20° + … + sen 170°', 'cot 5°', [['tan 5°', 'SUM-INVIERTE', 'Llegaste a sen 85° entre sen 5°. El seno de 85° es el coseno de 5°: coseno entre seno es cotangente.'], ['0', 'SUM-SIGNO', 'Todos los senos de la lista son positivos: no pueden anularse.'], ['17', 'SUM-MULT', 'Contaste 17 veces sen 90°. Los términos no valen 1: solo el del medio.'], ['sen 85° / sen 10°', 'SUM-MITAD', 'Arriba está bien, sen 85°. Pero abajo va el seno de medio paso, sen 5°, no el del paso entero.']],
       'Son 17 términos con paso 10° y ángulo medio 90°: sen 85° entre sen 5°. Como sen 85° es cos 5°, queda una cotangente.'],
     ['cos 10° + cos 130° + cos 250°', '0', [['3 cos 130°', 'SUM-MULT', 'Tres veces el término del medio serviría si los tres valieran lo mismo. El primer factor es sen 180° entre sen 60°.'], ['cos 130°', 'SUM-SIN-DIV', 'El ángulo medio, 130°, está bien. Falta el primer factor: sen 180° entre sen 60°, que vale cero.'], ['cos 390°', 'TR16', 'Sumaste los tres ángulos: 10° + 130° + 250° = 390°. Una suma de cosenos no es el coseno de la suma de los ángulos.']],
       'Son 3 términos con paso 120°: la mitad de 3 por 120° es 180°, y sen 180° vale cero. Ese factor anula la suma.'],
@@ -586,7 +586,7 @@
     const x = rr.uno([5, 10, 15, 25, 35]), n = rr.uno([2, 3, 4]), d = 2 ** n, c = rr.uno([1, d, d / 2]), ult = d * x;
     const forma = (g, q) => (q === 1 ? `sen ${g}°` : `sen ${g}° / ${q}`), ok = forma(ult, d / c);
     // Un distractor que vale lo mismo que la correcta u otro anterior (sen 120° = sen 60°) no entra.
-    const usados = [S(ult) / (d / c)], nv = (g, q) => { const v = S(g) / q; if (usados.some(u => Math.abs(u - v) < 1e-9)) return null; usados.push(v); return forma(g, q); };
+    const usados = [S(ult) / (d / c)], nv = (g, q) => { const v = S(g) / q; if (usados.some(u => Math.abs(u - v) < 0.02 * Math.max(Math.abs(u), Math.abs(v)))) return null; usados.push(v); return forma(g, q); };
     const E = `${c === 1 ? '' : c + ' '}sen ${x}° · ${cadenaTxt(dobles(x, n))}`;
     return {
       pregunta: [`Simplifica E = ${E}.`], datos: [D6.dbl],
@@ -596,8 +596,8 @@
         ['sindos', c === d ? nv(ult, d) : nv(ult, 1), 'PROD-SIN-DOS', c === d
           ? `El seno está bien. Pero el ${c} de adelante se usa entero: da un 2 para cada ángulo doble, y no queda nada abajo.`
           : `El seno está bien. Falta contar los doses: cada ángulo doble deja un 2 abajo${c === 1 ? '' : `, y el ${c} de adelante solo quita ${n - 1}`}.`],
-        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}.`],
-        ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}.`],
+        ['pot', 2 * n / c === d / c || !Number.isInteger(2 * n / c) ? null : nv(ult, 2 * n / c), 'PROD-POTENCIA', `El seno está bien. Pero los doses se multiplican: con ${n} cosenos son ${d}, no ${2 * n}${c === 1 ? '' : `; con el ${c} de adelante, abajo quedan ${d / c}, no ${2 * n / c}`}.`],
+        ['unomas', nv(ult, 2 * d / c), 'PROD-POTENCIA', `El seno está bien. Pero hay un 2 por cada coseno: con ${n} cosenos son ${d}, no ${2 * d}${c === 1 ? '' : `; con el ${c} de adelante, abajo quedan ${d / c}, no ${2 * d / c}`}.`],
         ['dos', d / c === 1 ? nv(ult / 2, 2) : nv(ult / 2, 1), 'PROD-ULTIMO', d / c === 1
           ? `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y el ${c} de adelante alcanza para todos los doses, así que abajo no queda nada.`
           : `Faltan dos cosas: el último coseno también se junta con el seno, y arriba queda el seno de ${ult}°; y los doses que no pone el número de adelante quedan abajo: ${d / c}.`],

@@ -949,9 +949,9 @@
   const dosFig = (alt, capas) => {
     const d = solidoFig(DOS, alt, { vertices: !capas });
     if (capas) {
-      d.puntos.forEach((q, i) => { q.sinPunto = false; q.desde = i >= 3 ? 1 : 2; if (i < 3) q.color = 'h'; });
+      d.puntos.forEach((q, i) => { q.sinPunto = false; q.desde = i >= 3 ? 1 : 2; if (i < 3) delete q.color; }); // los de 4 caras, en tinta (el carmín es de los ángulos)
       d.rotulos = [{ x: 0.5, y: DOS[3][1] + 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 }, { x: 0.5, y: DOS[4][1] - 0.1, z: 0, texto: '3 caras', color: 'i', ancla: 'start', desde: 1 },
-        { x: -1.8, y: -0.55, z: 0, texto: '4 caras', color: 'h', ancla: 'end', desde: 2 }];
+        { x: -1.8, y: -0.55, z: 0, texto: '4 caras', ancla: 'end', desde: 2 }];
     }
     return d;
   };
@@ -1263,7 +1263,7 @@
     },
     mira: {
       pieza: GF,
-      datos: dosFig('El sólido de las dos pirámides pegadas: las puntas, en turquesa, juntan 3 caras; los tres vértices del medio, en carmín, juntan 4.', true),
+      datos: dosFig('El sólido de las dos pirámides pegadas: las puntas, en turquesa, juntan 3 caras; los tres vértices del medio, con un punto sin color, juntan 4.', true),
       voz: 'Vértice por vértice.',
       pasos: [
         { estado: { corte: 0 }, texto: 'Sus 6 caras son triángulos equiláteros iguales, y es convexo. Hasta ahí, todo parejo.' },
@@ -1315,6 +1315,9 @@
   // La base va girada para que ninguna arista tape la altura. Va opaco: la altura y el tramo del centro al vértice,
   // que quedan adentro, van con línea discontinua.
   const TET_L = 2.7, TET = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, 100), [0, y0 + TET_L * R6 / 3, 0]]; })();
+  // El envase de «En el mundo» no lleva la altura: se gira para que se vean dos caras (con el giro de los otros dibujos,
+  // elegido para que la arista de adelante no tape la altura, parecía un triángulo plano).
+  const GIRO_MUNDO = 57, TET_MUNDO = (() => { const R = TET_L / R3, y0 = -1.1; return [...regular(3, R, y0, GIRO_MUNDO), [0, y0 + TET_L * R6 / 3, 0]]; })();
   function tetraMed(alt, o = {}) {
     const G0 = [0, TET[0][1], 0], B = TET[2], T3 = TET[3], g = U.rad(TD.giro), der = k => [k * Math.cos(g), 0, k * Math.sin(g)];
     const d = solidoFig(TET, alt, { opaco: true, mas: { puntos: [pt('G', G0, { hueco: true })], segmentos: [], rotulos: [] } });
@@ -1596,7 +1599,7 @@
       'En noviembre de 1952, una lechería de Lund, en Suecia, empezó a vender crema en un envase de cartón que nadie había visto: tenía forma de tetraedro. Reemplazaba a las botellas de vidrio, que pesaban mucho más.',
       'De esa forma viene el nombre de la empresa que lo fabricó: «Tetra» sale de «tetraedro». Como el envase se apoya sobre una de sus caras, su alto no es el largo de una arista, sino la altura del tetraedro, que es menor.',
     ],
-    figura: fig(tetraMed('Un envase de cartón con forma de tetraedro, apoyado sobre una de sus caras.', { sinCentro: true })),
+    figura: fig(solidoFig(TET_MUNDO, 'Un envase de cartón con forma de tetraedro, apoyado sobre una de sus caras.', { opaco: true })),
     pregunta: {
       texto: 'Un envase con forma de tetraedro regular tiene aristas de 9 cm. Apoyado sobre una cara, ¿qué alto tiene?',
       opciones: [
