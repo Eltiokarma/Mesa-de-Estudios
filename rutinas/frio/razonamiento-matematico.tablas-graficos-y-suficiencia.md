@@ -125,3 +125,62 @@ En todas las pantallas sale la mascota Faro, un zorrito con chompa azul. Lo reco
 - Tarjeta 14: el 9 (suma de GF) va en turquesa, el color de GC.
 - Tarjeta 16 y 17: se adivinan sin resolver, y la 17 (nivel 8) es más fácil que la 16 (nivel 3).
 - Tarjeta 18: el resuelto dice «II solo: siempre da 5» sin mostrar el caso (3, 2), y la explicación de los distractores está vacía.
+
+## Correcciones de la ronda 1 (10 dic, auditor)
+
+Las tarjetas del lector, por su número: 03 = ejemplo 14 de la idea 1, 05 = ejemplo 8 de la idea 2, 09 = ejemplo 14 de la
+idea 3, 12 = ejemplo 14 de la idea 4, 14 = ejemplo 8 de la idea 5, 16, 17 y 18 = ejemplos 3, 8 y 14 de la idea 6.
+
+**Suficiencia que se adivinaba.**
+- Predice: Faro ya no delata («Prueba dos casos que cumplan el dato I»). Ahora hay dos opciones «Sí» con S/ 32: la correcta
+  («Sí: S/ 32 con cualquier caso que cumpla I») y «Sí: S/ 32, pero solo si el cuaderno cuesta S/ 4», con su `siFuera`
+  rehecho (el caso S/ 2 y S/ 5 también da S/ 32). La correcta no es ni la más larga ni la más corta. Que la compra sea el
+  doble de la del dato es lo que la idea enseña; eso no se esconde.
+- «En el mundo»: la pregunta cambió a «¿cuántos lugares posibles quedan?» (dos, uno o todo un círculo), y ningún párrafo
+  dice que con dos estaciones quedan dos lugares. Hay que pensar en dos círculos que se cortan.
+- «Ahora tú» de un dato: nuevo distractor «copia el número del dato» (T03, «Sí alcanza: la respuesta es 44» cuando la
+  respuesta es 22). Ya no hay una sola opción «Sí» con número. En 600 semillas ninguna opción fija es la correcta más de
+  34 de cada 100 veces.
+- Tarjeta 17: el ejemplo 8 ya no es «Hay 6 triciclos» para «¿cuántos triciclos?». Ahora es «El total, duplicado»
+  (I: «si se duplicaran, serían 20», que alcanza para el total; II: la diferencia, que no alcanza). La 16 (nivel 1) se
+  deja: que con un solo dato de patas no alcanza es el paso de entrada.
+- «Así se resuelve» de dos datos muestra siempre el caso que pide juntarlos, y ya no usa un dato que diga la respuesta
+  tal cual («Hay 3 triciclos»).
+- Tarjeta 18 y los demás de nivel 3: el resuelto muestra el caso («II solo: solo (3, 2) lo cumple, y da 5; alcanza»;
+  con varios casos, dos de ellos), y cada alternativa incorrecta dice por qué falla («**A** dice que solo I alcanza, pero
+  II también alcanza solo»), en vez de «no dicen lo que salió».
+
+**Idea 6, regla y juego.** La regla dice «primero se prueba cada uno por su cuenta, sin mirar el otro; si ninguno alcanza
+así, se prueban juntos», y el «Vale si» quedó en «hay al menos un caso que cumple los datos que se prueban»: ya no
+choca. La leyenda dice qué es la ✓ y qué es la ✗.
+
+**Idea 2, «Ahora tú».** Fuera el total de 360 en el sector (los sacos salían iguales a los grados), también en la práctica.
+
+**Idea 4.** «Ahora tú» y «Así se resuelve» ya no piden 6 equipos a una vuelta (la misión del juego). El juego dice «cada
+marca ●» en vez de «cada punto», y la lectura muestra la cuenta («6 equipos, cada partido con dos: 6 × 5 ÷ 2 = 15
+partidos»). Las siglas PJ, PG, PE y PP se explican en la segunda tarjeta de Lee, que el lector no veía (solo ve la
+primera); no se cambió.
+
+**Idea 5, Lee.** «…así que hay tres partidos. En esta pizarra ya se jugaron dos; falta el de Pumas contra Vicuñas.»
+
+**Idea 3.** El naranja es la parte en toda la idea: en el juego, los aprobados de cada aula van en naranja y el
+porcentaje en tinta (leyenda, tabla y lectura); los controles ya no son naranja. Nueva tarjeta de Lee, «La base puede
+cambiar», presenta «de ellos» y la base de un aumento antes de la regla (no toca la Predice). En «Así se resuelve», la
+biblioteca de los porcentajes es «la biblioteca municipal», para no chocar con la del colegio de la idea 2.
+
+**Lo demás.**
+- «chacra de Ilave» se leía «de llave»: ahora es Acora (teoría y práctica).
+- Tarjeta 03: los distractores dicen su cuenta («34 es 54 − 20: a la fila «Cuentos» le quita una casilla de la fila
+  «Novelas»; 28 es 90 − 62, el total de la columna «Tarde»»).
+- Tarjeta 05: el dato dice «Cuántas veces cabe un valor en otro: se divide el otro entre el que cabe». Los colores
+  (naranja la parte, turquesa la base) son los de toda la unidad; no se cambiaron.
+- Tarjeta 09: la pieza corre el eje cuando sus números son anchos; prueba nueva en `rm-datos.test.js` (ningún número
+  del eje empieza a menos de 6 del borde del soporte; antes «1 500» empezaba en 12,7).
+- Tarjeta 12: el resuelto dice «Sin los 4 perdidos, quedan los que ganó o empató. Como empates, darían 6 puntos» y
+  «Tiene 10: le sobran 4. Cada victoria da 2 puntos más que un empate», con (10 − 6) ÷ 2 = 2.
+- Tarjeta 14: el total de goles y los goles de los partidos de X van en tinta (el turquesa es de GC); en la casilla que
+  falta, cada suma lleva el color de su columna.
+
+Pruebas en verde después: la de la unidad (11, con el validador en `calidad: 2` simulada y 200 semillas), la pieza
+(10), la práctica (8) y su papel regenerado. Sin capturas nuevas de lo cambiado (la máquina tarda unos 40 minutos por
+corrida); quedan para la galería de Gerson.
