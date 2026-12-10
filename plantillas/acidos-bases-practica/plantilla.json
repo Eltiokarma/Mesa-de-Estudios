@@ -1,0 +1,21 @@
+{
+  "id": "acidos-bases-practica",
+  "titulo": "Ácidos y bases",
+  "formato": "predicciones",
+  "unidades": [
+    "quimica.acidos-y-bases"
+  ],
+  "temas": [
+    "Teorías de Arrhenius, Brønsted-Lowry y Lewis",
+    "Pares conjugados y fuerza relativa",
+    "Ka, Kb y Kw",
+    "pH y pOH",
+    "Neutralización y titulación"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}

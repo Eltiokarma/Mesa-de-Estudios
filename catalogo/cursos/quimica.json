@@ -489,7 +489,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["quimica.equilibrio-quimico", "algebra.exponenciales-y-logaritmos"],
-      "plantillas": ["acidos-bases", "quimica-conceptos"],
+      "plantillas": ["acidos-bases-practica", "acidos-bases", "quimica-conceptos"],
       "investigacion": "docs/investigacion/equilibrio-acidos-electroquimica-ideas-erroneas.md"
     },
     {

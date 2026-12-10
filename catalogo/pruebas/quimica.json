@@ -286,6 +286,30 @@
     "QM-K-INV": {
       "respaldo": "hipotesis",
       "describe": "Arma la constante o el cociente con los reactivos arriba"
+    },
+    "AB9": {
+      "respaldo": "parcial",
+      "describe": "Cree que toda mezcla de un ácido y una base queda neutra"
+    },
+    "E16": {
+      "respaldo": "parcial",
+      "describe": "Divide lo que sobra entre el volumen inicial del ácido y no entre el volumen total"
+    },
+    "AB7": {
+      "respaldo": "parcial",
+      "describe": "Da el pOH donde se pide el pH, o al revés"
+    },
+    "QM-SIN-THETA": {
+      "respaldo": "hipotesis",
+      "describe": "No cuenta los H⁺ o los OH⁻ que entrega cada fórmula"
+    },
+    "QM-THETA-REVES": {
+      "respaldo": "hipotesis",
+      "describe": "Pone el θ en la sustancia equivocada"
+    },
+    "E11": {
+      "respaldo": "parcial",
+      "describe": "Cree que volúmenes iguales de ácido y base se neutralizan siempre"
     }
   },
   "pares": [
@@ -2414,6 +2438,146 @@
             }
           ]
         }
+      },
+    {
+      "par": "ab-01",
+      "plantilla": "acidos-bases-practica",
+      "unidad": "quimica.acidos-y-bases",
+      "nombreUnidad": "Ácidos y bases",
+      "mide": "Neutralización: se cuentan moles y lo que sobra se divide entre el volumen total",
+      "A": {
+        "enunciado": "Se mezclan 150 mL de HCl de 0,2 mol/L con 50 mL de NaOH de 0,2 mol/L, los dos fuertes. ¿Cuál es el pH de la mezcla, a 25 °C?",
+        "datos": {
+          "Ca": 0.2,
+          "Va": 150,
+          "Cb": 0.2,
+          "Vb": 50
+        },
+        "opciones": [
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "AB9"
+          },
+          {
+            "texto": "1",
+            "valor": 1.0,
+            "correcta": true
+          },
+          {
+            "texto": "0,88",
+            "valor": 0.88,
+            "error": "E16"
+          },
+          {
+            "texto": "13",
+            "valor": 13.0,
+            "error": "AB7"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se mezclan 300 mL de HCl de 0,02 mol/L con 200 mL de NaOH de 0,005 mol/L, los dos fuertes. ¿Cuál es el pH de la mezcla, a 25 °C?",
+        "datos": {
+          "Ca": 0.02,
+          "Va": 300,
+          "Cb": 0.005,
+          "Vb": 200
+        },
+        "opciones": [
+          {
+            "texto": "7",
+            "valor": 7,
+            "error": "AB9"
+          },
+          {
+            "texto": "2",
+            "valor": 2.0,
+            "correcta": true
+          },
+          {
+            "texto": "1,78",
+            "valor": 1.78,
+            "error": "E16"
+          },
+          {
+            "texto": "12",
+            "valor": 12.0,
+            "error": "AB7"
+          }
+        ]
       }
+    },
+    {
+      "par": "ab-02",
+      "plantilla": "acidos-bases-practica",
+      "unidad": "quimica.acidos-y-bases",
+      "nombreUnidad": "Ácidos y bases",
+      "mide": "Punto de equivalencia: los moles de OH⁻ igualan a los de H⁺, con el θ de cada fórmula",
+      "A": {
+        "enunciado": "Se titulan 20 mL de H₂SO₄ de 0,15 mol/L con NaOH de 0,2 mol/L. Cada H₂SO₄ entrega 2 H⁺ y cada NaOH, 1 OH⁻. ¿Qué volumen de base se gasta hasta el punto de equivalencia?",
+        "datos": {
+          "ta": 2,
+          "Ca": 0.15,
+          "Va": 20,
+          "tb": 1,
+          "Cb": 0.2
+        },
+        "opciones": [
+          {
+            "texto": "15 mL",
+            "valor": 15.0,
+            "error": "QM-SIN-THETA"
+          },
+          {
+            "texto": "30 mL",
+            "valor": 30.0,
+            "correcta": true
+          },
+          {
+            "texto": "7,5 mL",
+            "valor": 7.5,
+            "error": "QM-THETA-REVES"
+          },
+          {
+            "texto": "20 mL",
+            "valor": 20,
+            "error": "E11"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Se titulan 40 mL de HNO₃ de 0,3 mol/L con Ba(OH)₂ de 0,1 mol/L. Cada HNO₃ entrega 1 H⁺ y cada Ba(OH)₂, 2 OH⁻. ¿Qué volumen de base se gasta hasta el punto de equivalencia?",
+        "datos": {
+          "ta": 1,
+          "Ca": 0.3,
+          "Va": 40,
+          "tb": 2,
+          "Cb": 0.1
+        },
+        "opciones": [
+          {
+            "texto": "40 mL",
+            "valor": 40,
+            "error": "E11"
+          },
+          {
+            "texto": "60 mL",
+            "valor": 60.0,
+            "correcta": true
+          },
+          {
+            "texto": "120 mL",
+            "valor": 120.0,
+            "error": "QM-SIN-THETA"
+          },
+          {
+            "texto": "240 mL",
+            "valor": 240.0,
+            "error": "QM-THETA-REVES"
+          }
+        ]
+      }
+    }
   ]
 }
