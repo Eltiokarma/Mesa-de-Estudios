@@ -501,3 +501,71 @@ test('notación: la tabla de letras de la propuesta; ningún resuelto nombra una
     assert.ok(!/\*\*[A-E]\*\*|(^|[^\w])[A-E]\) /.test(t), `${i.id} «${e.titulo}»: nombra una alternativa por su letra`);
   }
 });
+
+// ---------- Correcciones del auditor y del lector en frío (10 dic 2026; rutinas/auditoria y rutinas/frio) ----------
+// Cada prueba falla con la versión anterior a la auditoría.
+const enPantalla = d => { const g = G.geometria(d), pos = {}; for (const p of d.puntos) pos[p.id] = g.S([p.x, p.y, p.z]); return { g, pos }; };
+const distSeg = (p, a, b) => { const vx = b[0] - a[0], vy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (vx * vx + vy * vy))); return Math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy); };
+
+test('medidas: la diagonal del cubo cruza por dentro (ningún vértice del cubo cerca de ella) y su rótulo no pisa una arista', () => {
+  const figs = [idea('medidas').mira.datos, idea('medidas').regla.dibujo.datos, idea('medidas').predice.revelar.datos, idea('medidas').ejemplos[1].figura.datos];
+  for (const d of figs) {
+    const { g, pos } = enPantalla(d), D = d.segmentos.find(s => s.color === 'f' && s.discontinua && /^(K?)P\d$/.test(s.de));
+    const pre = D.de.startsWith('K') ? 'K' : '', A = pos[D.de], B = pos[D.a], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    const otros = Object.keys(pos).filter(k => new RegExp(`^${pre}P[0-7]$`).test(k) && k !== D.de && k !== D.a);
+    assert.equal(otros.length, 6);
+    for (const k of otros) assert.ok(distSeg(pos[k], A, B) > 0.15 * L, `${d.alt.slice(0, 30)}: el vértice ${k} queda sobre la diagonal del cubo`);
+    // El rótulo corto de D (una letra o «?») lejos de las aristas que se ven.
+    const r = d.rotulos.find(x => x.color === 'f' && x.texto.length <= 2 && (x.hasta === undefined || x.hasta >= 2));
+    if (!r) continue;
+    const q = g.S([r.x, r.y, r.z]);
+    const caras = d.solidos[0].caras;
+    for (const c of caras) c.forEach((a, m) => { const b = c[(m + 1) % c.length]; assert.ok(distSeg(q, pos[a], pos[b]) > 7, `${d.alt.slice(0, 30)}: el rótulo «${r.texto}» pisa la arista ${a}–${b}`); });
+  }
+});
+
+test('medidas: el tetraedro se ve como sólido (dos caras a la vista o más), en la regla, en Mira y en los ejemplos', () => {
+  const t = idea('medidas').regla.dibujo.datos.solidos.find(s => s.caras.some(c => c[0].startsWith('T')));
+  assert.ok(t.caras.length >= 2, 'el tetraedro de la regla es un triángulo plano');
+  assert.ok(idea('medidas').mira.datos.solidos.find(s => s.desde === 5).caras.length >= 2);
+  for (const k of [2, 8]) assert.ok(idea('medidas').ejemplos[k].figura.datos.solidos[0].caras.length >= 2, `ejemplo ${k + 1}`);
+});
+
+test('elementos: en Mira y la regla, las aristas de atrás van con línea discontinua también en violeta', () => {
+  const segs = idea('elementos').mira.datos.segmentos.filter(s => s.color === 'f');
+  assert.equal(segs.length, 18);
+  assert.equal(segs.filter(s => s.discontinua).length, 5); // 13 se ven con la caja cerrada (la Predice)
+});
+
+test('dibujos que pedía el lector: el balón de «En el mundo», el cubo con puntas y los centros de dos caras vecinas', () => {
+  const b = idea('euler').mundo.figura;
+  assert.ok(b && b.datos.regiones.length >= 3, 'el balón no tiene dibujo o no muestra pentágonos');
+  assert.ok(idea('euler').ejemplos[13].figura, 'el cubo con puntas sin figura');
+  const e = idea('medidas').ejemplos[13];
+  assert.ok(e.figura, 'los centros de caras vecinas sin figura');
+  assert.ok(e.datos.some(x => /perpendiculares/.test(x)) && /perpendiculares/.test(plano(e.solucion[0].texto)), 'no dice por qué el ángulo es recto');
+  assert.ok(!/la tapa entera/.test(idea('euler').ejemplos[13].enunciado));
+});
+
+test('regulares: el hueco se rotula, las piezas son iguales; el dodecaedro y el icosaedro de la regla sin aristas de atrás', () => {
+  const j = idea('regulares').juega, v0 = Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio])), d = j.dibujo(v0);
+  assert.equal(new Set(d.regiones.map(r => r.opacidad)).size, 1, 'una pieza más clara parece un hueco');
+  assert.ok(d.rotulos.some(r => r.texto === 'hueco'));
+  const regla = idea('regulares').regla.dibujo.datos;
+  assert.ok(regla.solidos[3].caras.length < 12 && regla.solidos[4].caras.length < 20, 'dodecaedro e icosaedro con todas sus caras: enredados');
+});
+
+test('Datos que no regalan y objetos creíbles', () => {
+  const r3 = idea('regulares').ejemplos[2];
+  assert.ok(!r3.datos.some(x => /cuadrad/.test(x)), 'los Datos dicen cuál tiene caras cuadradas');
+  assert.ok(!idea('medidas').ejemplos[7].datos.some(x => /8√2/.test(x)), 'la racionalización viene hecha');
+  for (const i of [idea('elementos'), idea('medidas')]) for (let s = 0; s < 200; s++) for (const c of [i.ahoraTu.generar(s), i.resuelve.generar(s)])
+    assert.ok(!/frasco|pecera|florero/.test(plano(c.pregunta || c.enunciado)), `${i.id} ${s}: objeto poco creíble`);
+  assert.ok(!/16,9/.test(plano(idea('medidas').ejemplos[6].solucion.map(p => p.texto).join(' '))), '12√2 ≈ 16,97 se redondea a 17');
+  assert.ok(!/olvidar el 2/.test(plano(idea('elementos').ejemplos[10].solucion.map(p => p.texto).join(' '))));
+});
+
+test('«En el mundo»: sin datos que no se pudieron comprobar', () => {
+  const t = def.ideas.map(i => i.mundo.parrafos.join(' ') + ' ' + i.mundo.fuente).join(' ');
+  assert.ok(!/capas planas|talladores cuentan|noviembre de 1952|pesaban mucho más|NBK|a mano/.test(t));
+});

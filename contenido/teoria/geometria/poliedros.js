@@ -1605,7 +1605,7 @@
         { id: 'media', valor: k, texto: cm(k), error: 'GE-POLI9', siFuera: `${k} cm es media arista. El centro no está sobre una arista: está en la mitad de una diagonal.` },
         { id: 'arista', valor: a, texto: cm(a), error: 'GE-POLI9', siFuera: `${a} cm es la arista entera. La distancia al centro es la mitad de una diagonal.` },
       ]),
-      solucion: { texto: `El centro es el punto medio de la diagonal ${cara ? 'de la cara' : 'del cubo'}:`, ecuacion: junto([`${rz(a, cara ? 2 : 3)} ÷ 2 = `, dF(c.texto)]) } };
+      solucion: { texto: `El centro es el punto medio de la diagonal ${cara ? 'de la cara' : 'del cubo'}:`, ecuacion: junto([`${rz(a, cara ? 2 : 3)} ÷ 2 = `, (cara ? dI : dF)(c.texto)]) } }; // el color de la diagonal de la que sale
   }
   function resuelveMed(s) {
     const r = azar(s + 900);
