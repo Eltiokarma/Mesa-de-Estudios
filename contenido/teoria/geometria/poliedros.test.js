@@ -568,6 +568,8 @@ test('Datos que no regalan y objetos creíbles', () => {
     assert.ok(!/frasco|pecera|florero/.test(plano(c.pregunta || c.enunciado)), `${i.id} ${s}: objeto poco creíble`);
   assert.ok(!/16,9/.test(plano(idea('medidas').ejemplos[6].solucion.map(p => p.texto).join(' '))), '12√2 ≈ 16,97 se redondea a 17');
   assert.ok(!/olvidar el 2/.test(plano(idea('elementos').ejemplos[10].solucion.map(p => p.texto).join(' '))));
+  // 12 caras y 30 aristas no obligan a que sea el dodecaedro regular (hay otros con 20 vértices).
+  assert.ok(!/es el dodecaedro/.test(require('../../../plantillas/solidos/papel.json').problemas.find(p => p.id === 'p9').respuesta));
 });
 
 test('«En el mundo»: sin datos que no se pudieron comprobar', () => {

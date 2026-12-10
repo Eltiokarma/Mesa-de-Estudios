@@ -961,7 +961,7 @@
       "unidades": ["geometria.poliedros"],
       "nivel": "básico",
       "enunciado": "Un poliedro convexo tiene 12 caras y 30 aristas. ¿Cuántos vértices tiene?",
-      "respuesta": "20 vértices (es el dodecaedro regular).",
+      "respuesta": "20 vértices (los tiene, por ejemplo, el dodecaedro regular).",
       "pasos": [
         "Teorema de Euler: C + V = A + 2.",
         "12 + V = 30 + 2, así que V = 20.",
