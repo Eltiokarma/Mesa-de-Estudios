@@ -109,7 +109,7 @@ Alumno de 5.º de Juliaca, sin conocer la app. Miré 32 pantallas de momentos (4
 - **Cuatro casillas, Juega:** la misión dice «Busca la afirmación que repite casi igual una oración del aviso y, aun
   así, choca».
 - **Alcance, Lee/Juega:** las cuatro afirmaciones dicen «de julio».
-- **Alcance, La regla y Mira:** «al menos uno no» va con espacios que no se cortan.
+- **Alcance, La regla y Mira:** «no todos» y «al menos uno no» van con espacios que no se cortan (la ecuación queda en una línea a 390 px).
 - **Así se resuelve y nivel 3:** «Pregunta N del simulacro de esta unidad».
 - **Tarjeta 05 (Uniforme de gala):** la actuación empieza a las 10, y la B dice «La actuación del lunes 9 es por el
   aniversario».

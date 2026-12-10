@@ -48,8 +48,8 @@
   const sinEsp = (v, t) => (Math.abs(v) < 10000 ? t.replace(/\s/g, '') : duro(t));
   const f0 = v => sinEsp(v, Kit.formatear(v, 0));
   const f2 = v => sinEsp(v, Kit.formatear(v, 2));
-  // Un factor, con todos sus decimales (1,1025; 0,0025): hasta seis.
-  const fx = v => String(+(+v).toFixed(6)).replace('.', ',');
+  // Un factor, con todos sus decimales (1,1025; 1,08243216): hasta ocho, los que piden las tasas de la unidad.
+  const fx = v => String(+(+v).toFixed(8)).replace('.', ',');
   const entero = v => Number.isFinite(v) && Math.abs(v - Math.round(v)) < 1e-7;
   const r2 = v => Math.round(v * 100 + 1e-7) / 100;
   // Soles: entero sin decimales («S/ 20»), si no, con dos («S/ 10,50»). El «S/» no se separa de su número.
@@ -554,6 +554,11 @@
   };
   const D_COMP = ['M = ', C_, ' × ', { sup: [par(['1 + ', R100]), 'n'] }, ', con n periodos'];
   const D_POT = 'Potencias: 1,05² = 1,1025; 1,1² = 1,21; 1,1³ = 1,331; 1,2² = 1,44; 1,2³ = 1,728.';
+  // Las potencias del factor de un caso (Ahora tú y Así se resuelve): la tabla trae varias, no solo la que se usa.
+  const potencias = (fa, ns = [2, 3]) => 'Potencias: ' + ns.map(n => `${fx(fa)}${'⁰¹²³⁴⁵'[n]} = ${fx(Math.pow(fa, n))}`).join('; ') + '.';
+  // Tasas creíbles del Perú (nota de la sesión, 10 dic): un depósito gana hasta 10 % al año; lo que pasa de eso es una
+  // deuda o un préstamo, y el texto lo dice así.
+  const DEUDA_C = { deuda: 1 }, TASAS_C = { ahorro: [5, 8, 10], deuda: [12, 15, 20] };
   const fac = tasa => 1 + tasa / 100;
   const CTX_C = {
     plazo: q => `Se depositan ${sol(q.C)} a plazo fijo, al ${q.tasa} % anual de interés compuesto, durante ${aniosT(q.n)}.`,
@@ -563,10 +568,10 @@
   };
   function casoC(r, ids) {
     for (let i = 0; i < 600; i++) {
-      const C = r.elegir([1000, 2000, 4000, 5000, 8000, 10000]), tasa = r.elegir([5, 10, 20]), n = r.elegir([2, 3]), M = C * Math.pow(fac(tasa), n);
+      const id = r.elegir(ids), C = r.elegir([1000, 2000, 4000, 5000, 8000, 10000]), tasa = r.elegir(DEUDA_C[id] ? TASAS_C.deuda : TASAS_C.ahorro), n = r.elegir([2, 3]), M = C * Math.pow(fac(tasa), n);
       // No repite la misión (1000 al 10 %, 2 años), la Predice (2000 al 20 %, 2 años) ni los ejemplos.
       if (!entero(M * 100) || (C === 1000 && tasa === 10) || (C === 2000 && tasa === 20 && n === 2) || (C === 2000 && tasa === 5 && n === 2) || (C === 4000 && tasa === 10 && n === 2) || (C === 5000 && tasa === 20 && n === 2)) continue;
-      return { id: r.elegir(ids), C, tasa, n, f: fac(tasa), M: r2(M) };
+      return { id, C, tasa, n, f: fac(tasa), M: r2(M) };
     }
     throw new Error('casoC');
   }
@@ -601,9 +606,10 @@
   };
   function casoF(r, ids) {
     for (let i = 0; i < 400; i++) {
-      const C = r.elegir([2000, 3000, 4000, 6000, 8000, 10000, 12000]), tasa = r.elegir([5, 10, 20]), D = C * tasa * tasa / 10000;
-      if (!entero(D) || (C === 5000 && tasa === 10)) continue;
-      return { id: r.elegir(ids), C, tasa, D };
+      // Solo «b» no dice que es un depósito: ahí la tasa puede ser de un préstamo.
+      const id = r.elegir(ids), C = r.elegir([2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 20000, 25000]), tasa = r.elegir(id === 'b' ? [10, 15, 20] : [5, 8, 10]), D = C * tasa * tasa / 10000;
+      if (!entero(D) || D < 10 || (C === 5000 && tasa === 10)) continue;
+      return { id, C, tasa, D };
     }
     throw new Error('casoF');
   }
@@ -833,7 +839,7 @@
         const r = azar(s + 900), tipo = s % 3;
         if (tipo === 1) {
           const q = casoC(r, ['viaje', 'moto']), fn = Math.pow(q.f, q.n);
-          return { enunciado: CTX_K[q.id](q), datos: [D_COMP, D_POT],
+          return { enunciado: CTX_K[q.id](q), datos: [D_COMP, potencias(q.f)],
             pasos: [
               { tipo: 'pide', texto: 'Piden el capital: lo que hay que depositar hoy para llegar a ese monto.' },
               { tipo: 'datos', texto: ['El monto es ', sol(q.M), ', la tasa es ', I(`${q.tasa} %`), ` anual y pasan ${aniosT(q.n)}. El interés se capitaliza cada año.`] },
@@ -857,7 +863,7 @@
         }
         const q = casoC(r, ['fondo', 'premio']);
         const saldos = Array.from({ length: q.n + 1 }, (_, k) => f2(q.C * Math.pow(q.f, k)));
-        return { enunciado: `${CTX_C[q.id](q)} ${pideMonto}`, datos: [D_COMP],
+        return { enunciado: `${CTX_C[q.id](q)} ${pideMonto}`, datos: [D_COMP, potencias(q.f)],
           pasos: [
             { tipo: 'pide', texto: 'Piden el monto: todo lo que hay al final, el capital con sus intereses.' },
             { tipo: 'datos', texto: ['El capital es ', O(sol(q.C)), ', la tasa es ', I(`${q.tasa} %`), ` anual y pasan ${aniosT(q.n)}. El interés es compuesto: se suma al saldo cada año.`] },
@@ -877,7 +883,7 @@
         const r = azar(s), tipo = s % 3;
         if (tipo === 1) {
           const { c: q, ops } = conOpciones(() => casoC(r, ['meta', 'deuda']), opcionesK), fn = Math.pow(q.f, q.n);
-          return { pregunta: CTX_K[q.id](q), datos: [D_COMP, D_POT], opciones: ops,
+          return { pregunta: CTX_K[q.id](q), datos: [D_COMP, potencias(q.f)], opciones: ops,
             solucion: { texto: `En ${aniosT(q.n)} el capital quedó multiplicado por ${f2(q.f)} una vez por año: por ${fx(fn)}. Para volver se divide el monto entre ese factor.`, ecuacion: [`${f2(q.M)} ÷ ${fx(fn)} = `, F(sol(q.C))] } };
         }
         if (tipo === 2) {
@@ -886,7 +892,7 @@
             solucion: { texto: `El factor compuesto de 2 años es ${fx((1 + t) * (1 + t))} y el simple, ${f2(1 + 2 * t)}: la diferencia es ${fx(t * t)} del capital.`, ecuacion: [`${f0(q.D)} ÷ ${fx(t * t)} = `, F(sol(q.C))] } };
         }
         const { c: q, ops } = conOpciones(() => casoC(r, ['plazo', 'coop']), opcionesC);
-        return { pregunta: `${CTX_C[q.id](q)} ${pideMonto}`, datos: [D_COMP, D_POT], opciones: ops,
+        return { pregunta: `${CTX_C[q.id](q)} ${pideMonto}`, datos: [D_COMP, potencias(q.f)], opciones: ops,
           solucion: { texto: `Cada año el saldo se multiplica por ${f2(q.f)}, porque gana sobre todo lo que ya hay. En ${aniosT(q.n)}, ${q.n} veces.`, ecuacion: [O(f0(q.C)), ' × ', { sup: [I(f2(q.f)), String(q.n)] }, ' = ', F(sol(q.M))] } };
       },
     },
@@ -907,7 +913,13 @@
   };
   const D_NOM = 'Tasa de cada periodo = tasa nominal anual ÷ m, con m capitalizaciones al año.';
   const D_POT3 = 'Potencias: 1,05² = 1,1025; 1,1² = 1,21; 1,1³ = 1,331; 1,1⁴ = 1,4641; 1,2² = 1,44; 1,2³ = 1,728.';
-  const CAPS = [{ r: 20, per: 'semestral', f: 1.1 }, { r: 40, per: 'trimestral', f: 1.1 }, { r: 40, per: 'semestral', f: 1.2 }, { r: 10, per: 'semestral', f: 1.05 }, { r: 30, per: 'cuatrimestral', f: 1.1 }];
+  const D_CUAD = 'Potencias: 1,03² = 1,0609; 1,04² = 1,0816; 1,05² = 1,1025.';
+  const potN = q => (q.id === 'b' ? D_POT3 : D_CUAD);
+  // «=» si la cuenta es exacta; «≈» si se redondeó (1,02⁴ − 1 = 0,08243216 → 8,24 %).
+  const igual = (a, b) => (Math.abs(a - b) < 1e-9 ? ' = ' : ' ≈ ');
+  // Tasas creíbles (nota del 10 dic): los depósitos, hasta 10 % nominal; las tasas altas, solo en deudas y préstamos.
+  const CAPS_AH = [{ r: 10, per: 'semestral', f: 1.05 }, { r: 8, per: 'semestral', f: 1.04 }, { r: 6, per: 'semestral', f: 1.03 }, { r: 8, per: 'trimestral', f: 1.02 }];
+  const CAPS_DE = [{ r: 20, per: 'semestral', f: 1.1 }, { r: 40, per: 'trimestral', f: 1.1 }, { r: 40, per: 'semestral', f: 1.2 }, { r: 30, per: 'cuatrimestral', f: 1.1 }];
   const CTX_P = {
     plazo: q => `Se depositan ${sol(q.C)} al ${q.r} % anual capitalizable ${PER[q.per].cada}, durante ${aniosMeses(q.meses / 12)}.`,
     caja: q => `Una caja paga ${q.r} % anual capitalizable ${PER[q.per].cada}. Elena deposita ${sol(q.C)} por ${aniosMeses(q.meses / 12)}.`,
@@ -916,11 +928,11 @@
   };
   function casoP(r, ids) {
     for (let i = 0; i < 600; i++) {
-      const k = r.elegir(CAPS), n = r.elegir(k.f === 1.1 ? [2, 3, 4] : k.f === 1.2 ? [2, 3] : [2]), C = r.elegir([1000, 2000, 4000, 5000, 8000, 10000]);
+      const id = r.elegir(ids), k = r.elegir(id === 'deuda' ? CAPS_DE : CAPS_AH), n = r.elegir(k.f === 1.1 ? [2, 3, 4] : [2, 3]), C = r.elegir([1000, 2000, 4000, 5000, 8000, 10000]);
       const P = PER[k.per].meses, m = 12 / P, M = C * Math.pow(k.f, n);
       // No repite la misión (1000 al 20 % semestral, un año) ni los ejemplos 4, 6, 9 y 12.
       if (!entero(M * 100) || (C === 1000 && k.r === 20) || (C === 2000 && k.r === 40 && k.per === 'trimestral' && n === 3) || (C === 10000 && k.r === 20 && n === 4)) continue;
-      return { id: r.elegir(ids), C, r: k.r, per: k.per, f: k.f, n, m, P, meses: n * P, tp: k.r / m, M: r2(M) };
+      return { id, C, r: k.r, per: k.per, f: k.f, n, m, P, meses: n * P, tp: k.r / m, M: r2(M) };
     }
     throw new Error('casoP');
   }
@@ -932,7 +944,8 @@
     { id: 'veces', valor: q.C * Math.pow(q.f, q.n * q.m), error: 'ID-PER', siFuera: v => `Usar ${f2(q.tp)} % por periodo está bien, pero contar ${q.n * q.m} periodos da ${v}: en ${tiempo} hay ${q.n} ${p.pl}.` },
     { id: 'dos', valor: q.C + q.M, error: 'ID-CAP', siFuera: v => `El saldo final, ${sol(q.M)}, está bien hallado, pero sumarle otra vez el capital da ${v}: el saldo ya lo trae.` },
   ], sol); };
-  const TEAS = [[40, 'semestral'], [10, 'semestral'], [30, 'cuatrimestral'], [12, 'semestral'], [24, 'semestral'], [60, 'cuatrimestral']];
+  const TEAS_AH = [[10, 'semestral'], [8, 'semestral'], [6, 'semestral'], [8, 'trimestral']];
+  const TEAS_DE = [[40, 'semestral'], [30, 'cuatrimestral'], [24, 'semestral'], [60, 'cuatrimestral'], [24, 'trimestral']];
   const CTX_T = {
     coop: q => `Una cooperativa anuncia ${q.r} % anual capitalizable ${PER[q.per].cada}. ¿Cuál es su tasa efectiva anual?`,
     banco: q => `Un préstamo cobra ${q.r} % anual capitalizable ${PER[q.per].cada}. ¿Qué tasa efectiva anual cobra en realidad?`,
@@ -940,8 +953,8 @@
     caja: q => `Una caja ofrece ${q.r} % anual capitalizable ${PER[q.per].cada}. ¿A qué tasa efectiva anual equivale?`,
   };
   function casoT(r, ids) {
-    const [rr, per] = r.elegir(TEAS), m = 12 / PER[per].meses, f = 1 + rr / m / 100;
-    return { id: r.elegir(ids), r: rr, per, m, f, tp: rr / m, fa: Math.pow(f, m), tea: r2((Math.pow(f, m) - 1) * 100) };
+    const id = r.elegir(ids), [rr, per] = r.elegir(id === 'banco' ? TEAS_DE : TEAS_AH), m = 12 / PER[per].meses, f = 1 + rr / m / 100;
+    return { id, r: rr, per, m, f, tp: rr / m, fa: Math.pow(f, m), tea: r2((Math.pow(f, m) - 1) * 100) };
   }
   const opcionesT = q => { const p = PER[q.per]; return opciones(q.tea, [
     { id: 'doble', valor: q.r + q.tp * q.tp / 100 * q.m, error: 'ID-NOM', siFuera: v => `Sumarle a la nominal el interés que gana el interés está bien, pero contarlo ${q.m} veces da ${v}. Mejor multiplica el factor ${fx(q.f)} por sí mismo, ${q.m} veces.` },
@@ -960,9 +973,10 @@
   };
   function casoN(r, ids) {
     for (let i = 0; i < 400; i++) {
-      const [per, f] = r.elegir([['semestral', 1.05], ['semestral', 1.1], ['semestral', 1.2], ['cuatrimestral', 1.1]]), m = 12 / PER[per].meses, C = r.elegir([1000, 2000, 3000, 5000, 6000, 8000]), M = C * Math.pow(f, m);
+      const id = r.elegir(ids), [per, f] = r.elegir(id === 'b' ? [['semestral', 1.1], ['semestral', 1.2], ['cuatrimestral', 1.1]] : [['semestral', 1.03], ['semestral', 1.04], ['semestral', 1.05]]);
+      const m = 12 / PER[per].meses, C = r.elegir([1000, 2000, 3000, 5000, 6000, 8000]), M = C * Math.pow(f, m);
       if (!entero(M * 100) || (C === 4000 && f === 1.1) || (C === 1000 && f === 1.1 && m === 2)) continue;
-      return { id: r.elegir(ids), per, m, f, C, M: r2(M), fa: Math.pow(f, m), tp: r2((f - 1) * 100), r: r2((f - 1) * 100 * m), tea: r2((Math.pow(f, m) - 1) * 100) };
+      return { id, per, m, f, C, M: r2(M), fa: Math.pow(f, m), tp: r2((f - 1) * 100), r: r2((f - 1) * 100 * m), tea: r2((Math.pow(f, m) - 1) * 100) };
     }
     throw new Error('casoN');
   }
@@ -1190,7 +1204,7 @@
         const r = azar(s + 900), tipo = s % 3;
         if (tipo === 1) {
           const q = casoT(r, ['aviso', 'caja']), p = PER[q.per];
-          return { enunciado: CTX_T[q.id](q), datos: [D_NOM, D_COMP],
+          return { enunciado: CTX_T[q.id](q), datos: [D_NOM, D_COMP, potencias(q.f, [2, 3, 4])],
             pasos: [
               { tipo: 'pide', texto: 'Piden la tasa efectiva anual: cuánto crece de verdad el saldo en un año.' },
               { tipo: 'datos', texto: ['La tasa nominal es ', I(`${q.r} %`), ` anual y se capitaliza ${p.cada}: ${q.m} veces al año.`] },
@@ -1202,7 +1216,7 @@
         }
         if (tipo === 2) {
           const q = casoN(r, ['c', 'd']), p = PER[q.per];
-          return { enunciado: CTX_N[q.id](q), datos: [D_NOM, D_COMP, D_POT3],
+          return { enunciado: CTX_N[q.id](q), datos: [D_NOM, D_COMP, potN(q)],
             pasos: [
               { tipo: 'pide', texto: 'Piden la tasa nominal anual: la que anuncia el aviso, no lo que creció el saldo.' },
               { tipo: 'datos', texto: ['El depósito es ', O(sol(q.C)), `, al año hay ${sol(q.M)} y se capitaliza ${p.cada}: ${q.m} veces al año.`] },
@@ -1213,7 +1227,7 @@
             respuesta: [F(pct(q.r))] };
         }
         const q = casoP(r, ['deuda', 'socio']), p = PER[q.per];
-        return { enunciado: `${CTX_P[q.id](q)} ${pideMonto}`, datos: [D_NOM, D_COMP, D_POT3],
+        return { enunciado: `${CTX_P[q.id](q)} ${pideMonto}`, datos: [D_NOM, D_COMP, potencias(q.f, [2, 3, 4])],
           pasos: [
             { tipo: 'pide', texto: 'Piden el monto: lo que hay al final, con los intereses ya sumados.' },
             { tipo: 'datos', texto: ['El capital es ', O(sol(q.C)), ', la tasa nominal es ', I(`${q.r} %`), ` anual, se capitaliza ${p.cada} y pasan ${aniosMeses(q.meses / 12)}.`] },
@@ -1233,16 +1247,16 @@
         const r = azar(s), tipo = s % 3;
         if (tipo === 1) {
           const { c: q, ops } = conOpciones(() => casoT(r, ['coop', 'banco']), opcionesT), p = PER[q.per];
-          return { pregunta: CTX_T[q.id](q), datos: [D_NOM, D_COMP], opciones: ops,
-            solucion: { texto: `A cada ${p.uno} le toca ${f2(q.tp)} %. Su factor, ${fx(q.f)}, se aplica ${q.m} veces en el año, y lo que crece el saldo es la tasa efectiva.`, ecuacion: [{ sup: [I(fx(q.f)), String(q.m)] }, ` = ${fx(q.fa)}`, SEP, `${fx(q.fa)} − 1 = ${fx(q.fa - 1)}`, SEP, `${fx(q.fa - 1)} × 100 = `, F(pct(q.tea))] } };
+          return { pregunta: CTX_T[q.id](q), datos: [D_NOM, D_COMP, potencias(q.f, [2, 3, 4])], opciones: ops,
+            solucion: { texto: `A cada ${p.uno} le toca ${f2(q.tp)} %. Su factor, ${fx(q.f)}, se aplica ${q.m} veces en el año, y lo que crece el saldo es la tasa efectiva.`, ecuacion: [{ sup: [I(fx(q.f)), String(q.m)] }, ` = ${fx(q.fa)}`, SEP, `${fx(q.fa)} − 1 = ${fx(q.fa - 1)}`, SEP, `${fx(q.fa - 1)} × 100`, igual((q.fa - 1) * 100, q.tea), F(pct(q.tea))] } };
         }
         if (tipo === 2) {
           const { c: q, ops } = conOpciones(() => casoN(r, ['a', 'b']), opcionesN), p = PER[q.per];
-          return { pregunta: CTX_N[q.id](q), datos: [D_NOM, D_COMP, D_POT3], opciones: ops,
+          return { pregunta: CTX_N[q.id](q), datos: [D_NOM, D_COMP, potN(q)], opciones: ops,
             solucion: { texto: `El saldo quedó multiplicado por ${fx(q.fa)}, que es ${fx(q.f)} repetido ${q.m} veces: cada ${p.uno} gana ${f2(q.tp)} %. La nominal junta los ${q.m} ${p.pl}.`, ecuacion: [`${f2(q.tp)} % × ${q.m} = `, F(pct(q.r))] } };
         }
         const { c: q, ops } = conOpciones(() => casoP(r, ['plazo', 'caja']), opcionesP), p = PER[q.per];
-        return { pregunta: `${CTX_P[q.id](q)} ${pideMonto}`, datos: [D_NOM, D_COMP, D_POT3], opciones: ops,
+        return { pregunta: `${CTX_P[q.id](q)} ${pideMonto}`, datos: [D_NOM, D_COMP, potencias(q.f, [2, 3, 4])], opciones: ops,
           solucion: { texto: `A cada ${p.uno} le toca ${f2(q.tp)} %, y en ${aniosMeses(q.meses / 12)} hay ${q.n} ${p.pl}. El saldo se multiplica por ${fx(q.f)} una vez por ${p.uno}.`, ecuacion: [O(f0(q.C)), ' × ', { sup: [I(fx(q.f)), String(q.n)] }, ' = ', F(sol(q.M))] } };
       },
     },
@@ -1280,6 +1294,9 @@
     { id: 'desc', valor: q.D, error: 'ID-CAP', siFuera: v => `La cuenta del descuento está bien, pero ${v} es lo que se queda el banco. Lo que se recibe es el valor nominal menos ese descuento.` },
     { id: 'uno', valor: q.V * (1 - q.tasa / 100), error: 'ID-PER', siFuera: v => `Descontar el ${f2(q.tasa)} % entero da ${v}: así faltaría ${p.un} completo. Faltan ${mesesT(q.m)}, y la tasa es ${q.per}.` },
     { id: 'suma', valor: q.V + q.D, error: 'ID-CAP', siFuera: v => `La cuenta del descuento está bien, pero sumarlo da ${v}: por cobrar antes se recibe menos que el valor nominal, no más.` },
+    q.P > 1 && { id: 'meses', valor: q.V * (1 - q.tasa / 100 * q.m), error: 'ID-PER', siFuera: v => `Restar el descuento está bien, pero tomar ${f2(q.tasa)} % por cada mes da ${v}: la tasa es ${q.per}, y faltan ${mesesT(q.m)}.` },
+    { id: 'racional', valor: q.V / (1 + q.tasa / 100 * q.m / q.P), error: 'ID-DES', siFuera: v => `Usar la tasa por el tiempo está bien, pero dividir el nominal entre ${fx(1 + q.tasa / 100 * q.m / q.P)} da ${v}: eso es el descuento racional. El comercial resta el porcentaje del nominal.` },
+    { id: 'nominal', valor: q.V, error: 'ID-CAP', siFuera: v => `${v} es el valor nominal: lo que la letra paga cuando vence. Si se cobra antes, el banco descuenta.` },
   ], sol); };
   // --- Tipo «tasa»: la tasa de descuento en un periodo distinto del que da el plazo (San Marcos 2025-I).
   const CTX_R = {
@@ -1301,6 +1318,8 @@
     { id: 'mes', valor: q.rm, error: 'ID-PER', siFuera: v => `Repartir el descuento entre los ${q.m} meses está bien: ${v} es la tasa de un mes. Piden la tasa ${q.pq}: ${PER[q.pq].un} tiene ${mesesT(q.Pq)}.` },
     { id: 'total', valor: q.D / q.V * 100, error: 'ID-PER', siFuera: v => `Comparar el descuento con el valor nominal está bien, y da ${v}: ese es el descuento de los ${q.m} meses juntos. Falta llevarlo a ${PER[q.pq].un}.` },
     { id: 'actual', valor: q.D / q.A * 100 / q.m * q.Pq, error: 'ID-BAS', siFuera: v => `Llevar el descuento a ${PER[q.pq].un} está bien, pero compararlo con lo recibido da ${v}: el descuento comercial se toma del valor nominal, ${f0(q.V)}.` },
+    q.pq !== 'anual' && { id: 'anual', valor: q.rm * 12, error: 'ID-PER', siFuera: v => `Hallar la tasa de un mes, ${f2(q.rm)} %, está bien, pero por 12 da ${v}: esa es la anual. Piden la ${q.pq}.` },
+    { id: 'divide', valor: q.D / q.V * 100 / q.Pq, error: 'ID-PER', siFuera: v => `Comparar el descuento con el valor nominal está bien, pero dividir entre ${q.Pq} da ${v}: los meses que faltaban son ${q.m}.` },
   ], pctA);
   // --- Tipo «letras»: una deuda pagada con dos letras iguales (San Marcos 2025-II y 2027-I: nivel examen).
   const CTX_L = {
@@ -1322,6 +1341,9 @@
     { id: 'mitad', valor: q.S / 2, error: 'ID-FEC', siFuera: v => `Partir la deuda en dos da ${v}, pero eso es dinero de hoy. Cada letra se cobra después y hoy vale menos que su nominal: el nominal tiene que ser mayor.` },
     { id: 'sinconv', valor: q.S / (2 - q.r3 * (q.t1 + q.t2) / 100), error: 'ID-PER', siFuera: v => `Plantear que los dos valores actuales suman la deuda está bien, pero usar ${f2(q.r3)} % por mes da ${v}: esa tasa es trimestral. Por mes es ${f2(q.rm)} %.` },
     { id: 'una', valor: q.S / (2 - 2 * q.rm * q.t2 / 100), error: 'ID-FEC', siFuera: v => `Plantear los valores actuales está bien, pero descontar las dos letras por ${q.t2} meses da ${v}: la primera vence antes, a los ${q.t1}.` },
+    { id: 'primera', valor: q.S / (2 - 2 * q.rm * q.t1 / 100), error: 'ID-FEC', siFuera: v => `Plantear los valores actuales está bien, pero descontar las dos letras por ${mesesT(q.t1)} da ${v}: la segunda vence a los ${q.t2}.` },
+    { id: 'plazos', valor: q.S / (2 - 2 * q.rm * (q.t1 + q.t2) / 100), error: 'ID-FEC', siFuera: v => `Plantear los valores actuales está bien, pero descontar cada letra por ${q.t1 + q.t2} meses, la suma de los plazos, da ${v}: cada una se descuenta por su propio plazo.` },
+    { id: 'mitad-d', valor: q.S / 2 * (1 - q.rm * (q.t1 + q.t2) / 200), error: 'ID-CAP', siFuera: v => `Usar el descuento está bien, pero restárselo a la mitad de la deuda da ${v}: la mitad es dinero de hoy. El descuento se toma del nominal de cada letra.` },
   ], sol);
 
   // ---------- Ejemplos resueltos de «Descuento comercial» ----------
@@ -1642,6 +1664,8 @@
     { id: 'suma', valor: q.V * (1 + q.x), error: 'ID-INV', siFuera: v => `Multiplicar por ${fx(1 + q.x)} da ${v}: eso lleva el dinero hacia adelante. Para traer la letra a hoy se divide entre ${fx(1 + q.x)}.` },
     { id: 'desc', valor: q.Dr, error: 'ID-CAP', siFuera: v => `La división está bien hecha, pero ${v} es el descuento racional: lo que se rebaja. Piden lo que se recibe, el valor actual.` },
     { id: 'uno', valor: q.V / (1 + q.tasa / 100), error: 'ID-PER', siFuera: v => `Dividir está bien, pero entre ${fx(1 + q.tasa / 100)} da ${v}: así faltaría ${PER[q.per].un} justo. Faltan ${plazoQ(q)}, y la tasa es ${q.per}.` },
+    q.P > 1 && { id: 'meses', valor: q.V / (1 + q.tasa / 100 * q.m), error: 'ID-PER', siFuera: v => `Dividir está bien, pero tomar ${f2(q.tasa)} % por cada uno de los ${q.m} meses da ${v}: la tasa es ${q.per}.` },
+    q.P < 12 && { id: 'anual', valor: q.V / (1 + q.tasa / 100 * q.m / 12), error: 'ID-PER', siFuera: v => `Dividir está bien, pero pasar ${mesesT(q.m)} a años da ${v}: la tasa es ${q.per}, no anual.` },
   ], sol);
   const CTX_X = {
     a: q => `El descuento racional de una letra es ${sol(q.Dr)}, al ${f2(q.tasa)} % ${q.per}, y faltan ${plazoQ(q)} para su vencimiento. ¿Cuánto sería su descuento comercial, con la misma tasa?`,
@@ -1654,6 +1678,7 @@
     { id: 'actual', valor: q.A, error: 'ID-CAP', siFuera: v => `Hallar que tasa por tiempo es ${fx(q.x * 100)} % está bien, pero ${f0(q.Dr)} ÷ ${fx(q.x)} da ${v}: ese es el valor actual racional, no un descuento.` },
     { id: 'inverso', valor: q.Dr / (1 + q.x), error: 'ID-INV', siFuera: v => `Usar el número ${fx(1 + q.x)} está bien, pero dividir entre él da ${v}: el comercial es el mayor de los dos descuentos. Se multiplica.` },
     { id: 'nominal', valor: q.V, error: 'ID-CAP', siFuera: v => `Llegar al valor nominal, ${v}, está bien encaminado. Falta tomar de él el ${fx(q.x * 100)} %: ese es el descuento comercial.` },
+    { id: 'tasa', valor: q.Dr * q.x, error: 'ID-BAS', siFuera: v => `Tomar el ${fx(q.x * 100)} % está bien, pero tomarlo del descuento racional da ${v}: el comercial es ese porcentaje del valor nominal.` },
   ], sol);
   const CTX_Z = {
     a: q => `Los descuentos comercial y racional de una letra, con la misma tasa y el mismo plazo, son ${sol(q.Dc)} y ${sol(q.Dr)}. ¿Cuál es el valor nominal de la letra?`,
@@ -1666,6 +1691,7 @@
     { id: 'demas', valor: q.V * (1 + q.x), error: 'ID-INV', siFuera: v => `Hallar el nominal con ${f0(q.Dc)} ÷ ${fx(q.x)} está bien, pero multiplicarlo además por ${fx(1 + q.x)} da ${v}: eso lo lleva más allá de su fecha.` },
     { id: 'suma', valor: q.Dc + q.Dr, error: 'ID-CAP', siFuera: v => `Sumar los dos descuentos da ${v}, pero son dos maneras de rebajar la misma letra, no dos partes de ella.` },
     { id: 'prod', valor: q.Dc * q.Dr / (q.Dc + q.Dr), error: 'ID-BAS', siFuera: v => `Multiplicar los dos descuentos tiene sentido, pero dividir entre su suma da ${v}. El comercial entre el racional da ${fx(1 + q.x)}: la tasa por el tiempo es ${fx(q.x * 100)} %.` },
+    { id: 'sumax', valor: (q.Dc + q.Dr) / q.x, error: 'ID-CAP', siFuera: v => `Hallar que la tasa por el tiempo es ${fx(q.x * 100)} % está bien, pero dividir la suma de los descuentos entre ${fx(q.x)} da ${v}: se divide solo el comercial.` },
   ], sol);
 
   // ---------- Ejemplos resueltos de «Descuento racional» ----------
@@ -1981,6 +2007,8 @@
     { id: 'mayor', valor: mayor.t, error: 'ID-PROM', siFuera: v => `La letra que vale más vence a los ${v}, y sí jala la fecha hacia allá. Pero las otras también pesan: la fecha común queda entre los plazos.` },
     { id: 'suma', valor: ts.reduce((a, b) => a + b, 0), error: 'ID-FEC', siFuera: v => `Sumar los plazos da ${v}: más tarde que la última letra. La fecha común es un promedio y queda entre el primer plazo y el último.` },
     { id: 'extremos', valor: (ts[0] + ts[n - 1]) / 2, error: 'ID-PROM', siFuera: v => `El punto medio entre el primer plazo y el último da ${v}, pero no mira cuánto vale cada letra. Cada plazo se multiplica por su valor nominal.` },
+    { id: 'primera', valor: Math.min(...ts), error: 'ID-FEC', siFuera: v => `La primera letra vence a los ${v}, pero las demás se pagan después: la fecha común queda entre el primer plazo y el último.` },
+    n === 2 && { id: 'cruzado', valor: (q.ls[1].V * ts[0] + q.ls[0].V * ts[1]) / q.S, error: 'ID-PROM', siFuera: v => `Pesar cada plazo está bien, pero con el valor de la otra letra da ${v}: cada plazo va con su propio valor nominal.` },
   ], mesesF); };
   const CTX_W = {
     a: q => `Tres letras, de ${listaL(q.ls)}, se cambian por una sola de ${sol(q.S)}. ¿A los cuántos meses vence?`,
@@ -2019,6 +2047,7 @@
     { id: 'suma', valor: q.V * (1 + q.rm * (q.t2 - q.t1) / 100), error: 'ID-INV', siFuera: v => `Cobrar por los ${q.t2 - q.t1} meses de más tiene sentido, pero sumar ese porcentaje al nominal da ${v}. Se igualan los valores actuales: ${fx(q.f1)} del primero y ${fx(q.f2)} del nuevo.` },
     { id: 'actual', valor: q.A, error: 'ID-CAP', siFuera: v => `Traer la primera letra a hoy está bien: vale ${v}. Falta hallar el nominal de la nueva letra, que hoy debe valer eso mismo.` },
     { id: 'inverso', valor: q.V * q.f2 / q.f1, error: 'ID-INV', siFuera: v => `Usar los dos factores está bien, pero al revés da ${v}: una letra que se paga más tarde tiene que valer más, no menos.` },
+    { id: 'todo', valor: q.V * (1 + q.rm * q.t2 / 100), error: 'ID-INV', siFuera: v => `Cobrar por el tiempo tiene sentido, pero sumar ${f2(q.rm * q.t2)} %, el de los ${q.t2} meses, da ${v}. Se igualan los valores actuales de las dos letras.` },
   ], sol);
 
   // ---------- Ejemplos resueltos de «Vencimiento común» ----------

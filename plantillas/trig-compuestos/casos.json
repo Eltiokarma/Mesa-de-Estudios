@@ -432,7 +432,7 @@
     "idea": "una-sola-onda",
     "tipo": "ropero",
     "nivel": 3,
-    "pregunta": "Un ropero de 1,2 m de alto y 1,6 m de fondo está echado. Al pararlo girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
+    "pregunta": "Una vitrina de 1,2 m de alto y 1,6 m de ancho está echada de costado. Al pararla girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
    },
    "esperado": {
     "texto": "2,0 m"
@@ -447,7 +447,7 @@
     "idea": "una-sola-onda",
     "tipo": "ropero",
     "nivel": 3,
-    "pregunta": "Una refrigeradora de 1,8 m de alto y 2,4 m de fondo está echada. Al pararla girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
+    "pregunta": "Una vitrina de 1,8 m de alto y 2,4 m de ancho está echada de costado. Al pararla girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
    },
    "esperado": {
     "texto": "3,0 m"

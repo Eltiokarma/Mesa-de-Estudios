@@ -85,3 +85,18 @@ figura. Los 60 ejemplos: tarjetas completas, ninguna pantalla de error ni repeti
 ## Pruebas que hay que invertir al poner `calidad: 2`
 
 Ninguna prueba de la unidad exige que no tenga `calidad: 2` (`simetria.test.js` simula la marca y da 0 problemas).
+
+## Correcciones (10 dic)
+
+| Hallazgo | Qué se hizo | Prueba que lo cuida |
+| --- | --- | --- |
+| A1 | `sim-01` y `sim-02` rehechos (contextos, números y errores nuevos; seis códigos al diccionario; `lados` en `modelo`); el verificador de `sim-01` calcula «el segmento AB» en vez de «el doble del ancho». Los borradores de `docs/etapa15/borradores/` se borraron (ya no hacen falta). | `catalogo/pruebas/pruebas.test.js` en verde para geometría (fallaba en formas, distractores y parecido con el generador). |
+| A2 | Función `acomoda` en la unidad: los rótulos de `fig2` (ejemplos, «Así se resuelve», «Ahora tú») prueban lugares y eligen el primero libre; los de las figuras fijas (Predice 1 y su revelación, Mira 1, juego de la idea 2, mesa de la idea 3, ejemplo 5 de la idea 1) se movieron a mano. De 143 rótulos sobre trazos a 0, en 258 figuras (con todos los estados de los juegos). | Prueba nueva en `simetria.test.js`: «rótulos: ninguno pisa un eje de coordenadas ni un segmento de la figura» (con la versión anterior falla). |
+| M1 | Regla 1 sin «recta» delante de cada eje; reglas 2 y 4 con el nombre de la referencia en un renglón y la fórmula en otro. Además, cinco resueltos que `ecuaciones-ancho` partía en mal sitio (ejemplos 13 de la idea 1; 3, 7 y 9 de la idea 2; 15 de la idea 4): el paso se parte en dos o la cuenta se acorta. | `node herramientas/ecuaciones-ancho.js geometria.simetria`: de 7 a 0. |
+| M2 | Quinto paso de Mira en la idea 2 (rectángulo, rombo, cuadrado y polígono regular, con las mismas dos pruebas). | El validador con `calidad: 2` simulada (tope de palabras por paso). |
+| M3 | Canica a altura 2 al abrir; tramos con marcas de igual. | `simetria.test.js` (misiones no cumplidas al abrir; validador: ningún reto del laboratorio cumplido al abrir). |
+| M4 | Fuente de la idea 1 sin la norma dudosa. | — |
+| M5, B1 a B3 | Hechos. | — |
+| B4 a B7 | Sin cambio (anotados). | — |
+
+Al cerrar: `simetria.test.js` (11), las pruebas de `geo-simetria`, `pruebas.test.js` (geometría en verde; la falla que queda es de aritmética), `avance.test.js` y `catalogo.test.js` en verde; `teoria.test.js` con dos fallas de otras unidades (trigonometría y el glosario de razonamiento matemático). Validador con `calidad: 2` simulada: 0 problemas. Regla del papel simulando la marca: 0 fallas. Cuentas aparte (1600 casos), otra vez bien.

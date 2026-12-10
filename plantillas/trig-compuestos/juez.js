@@ -97,7 +97,7 @@ function juez(pregunta) {
     const r = barrido(g => +m[1] * Math.sin(R(g)) + +m[2] * Math.cos(R(g)), 0, 360);
     return t => { const ns = String(t).split(' y ').map(num); return ns.length === 2 && Math.abs(ns[0] - r.mn) < 1e-6 && Math.abs(ns[1] - r.mx) < 1e-6; };
   }
-  if ((m = /de ([\d,]+) m de alto y ([\d,]+) m de fondo está echad[oa]\. Al pararl[oa] girando sobre una esquina, ¿hasta qué altura sube su esquina más alta\?$/.exec(p))) {
+  if ((m = /de ([\d,]+) m de alto y ([\d,]+) m de (?:fondo|ancho) está echad[oa](?: de costado)?\. Al pararl[oa] girando sobre una esquina, ¿hasta qué altura sube su esquina más alta\?$/.exec(p))) {
     const a = num(m[1]), b = num(m[2]);
     return igual(barrido(g => a * Math.sin(R(g)) + b * Math.cos(R(g)), 0, 90).mx);
   }

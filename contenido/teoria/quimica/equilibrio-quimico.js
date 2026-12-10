@@ -123,13 +123,21 @@
     const lista = BANCO_EJ[tipo], r = MP.crear(`equilibrio-ejemplo|${tipo}|${i}`);
     return Object.assign({}, r, { elegir: l => (l === lista ? l[i] : r.elegir(l)) });
   }
+  // Figura de cada ejemplo (lector en frío, 11 dic): el objeto de la pieza quim-equilibrio que corresponde a la situación,
+  // sin ningún número; donde no hay un objeto que ayude (cuentas con una ecuación sola), el ejemplo va sin figura.
+  const FIG_EJ = { meseta: () => ['cuaderno', 'Las mediciones, en una tabla'], afirmacion: () => ['tubo', 'Un recipiente cerrado'],
+    'q-moles': () => ['llave', 'Un recipiente de volumen conocido'], 'tabla-avance': () => ['cuaderno', 'La tabla de inicio y equilibrio'],
+    'alfa-tabla': () => ['cuaderno', 'La tabla de inicio y equilibrio'], 'kp-directa': () => ['tanque', 'Tanque con manómetro'],
+    'parcial-total': () => ['tanque', 'Tanque con manómetro'], volumen: i => ['jeringa', 'Jeringa sellada', { empujado: BANCO_EJ.volumen[i][1] }],
+    temperatura: () => ['tubo', 'Mezcla a volumen fijo'] };
   function ejemplosDe(idea) {
     const E = [], porNivel = { 1: 0, 2: 0, 3: 0 };
     EJ_VISTOS[idea] = new Set();
     for (const [tipo, i, titulo] of EJ_PLAN[idea]) {
       const nivel = MP.NIVEL[tipo], k = porNivel[nivel]++, o = MP.construir(tipo, rngEjemplo(tipo, i), 'ejemplo');
       EJ_VISTOS[idea].add(`${planoG(o.enunciado)}|${o.correcta}`);
-      const ej = { nivel, titulo, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)),
+      const fig = FIG_EJ[tipo] && FIG_EJ[tipo](i);
+      const ej = { nivel, titulo, enunciado: [...conv(o.enunciado), ' ', ...conv(o.pregunta)], datos: o.datos.map(l => conv(l)), ...(fig ? { figura: OBJ(fig[0], fig[1], fig[2]) } : {}),
         solucion: [{ texto: o.solucion.slice(0, -1).map(planoG).join(' '), ecuacion: conv(o.solucion[o.solucion.length - 1]) }], respuesta: conv(o.respuesta) };
       if (nivel === 3) {
         const L = idx(k + IDEAS_ORDEN.indexOf(idea), 4), lista = o.errores.slice(0, 3).map(e => ({ t: e.texto, por: e.explicacion }));
@@ -187,7 +195,7 @@
     aprendizaje: 'En el equilibrio las dos reacciones siguen con la misma velocidad: las concentraciones quedan constantes, no iguales.',
     actividad: 'Seguir las concentraciones de un tubo cerrado hasta que dejan de cambiar.',
     lee: { tarjetas: [
-      { titulo: 'Un gas pardo en un tubo', texto: 'En el laboratorio, un tubo de vidrio sellado guarda dos gases: N₂O₄, sin color, y NO₂, pardo. El tubo está en agua a 100 °C. Nadie lo abre: el NO₂ es tóxico y aquí solo se mira.',
+      { titulo: 'Un gas pardo en un tubo', texto: 'En el laboratorio, un tubo de vidrio sellado guarda dos gases: N₂O₄, sin color, y NO₂, pardo (en el dibujo, el gris: más oscuro, más NO₂). El tubo está en agua a 100 °C. Nadie lo abre: el NO₂ es tóxico y aquí solo se mira.',
         pieza: 'quim-equilibrio', dibujo: OBJ('tubo', 'Tubo sellado, en agua a 100 °C') },
       { titulo: 'Ida y vuelta', texto: 'Una molécula de N₂O₄ da dos de NO₂ al romperse, y dos de NO₂ dan una de N₂O₄ al unirse. Una reacción así es reversible y se escribe con dos flechas. La que va hacia la derecha es la reacción directa; la otra, la inversa.', ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g)'] },
       { titulo: 'Qué mirar', texto: ['Entre corchetes va la concentración en mol/L, como en Cinética: ', cc('NO₂'), '. En el juego eliges con qué empieza el tubo y avanzas el tiempo ', t_, '. Mira dónde terminan las dos curvas.'] },
@@ -226,7 +234,7 @@
       voz: 'Las dos reacciones siguen, con la misma velocidad.',
       pasos: [
         { estado: {}, texto: `En cada minuto, algunas N₂O₄ se parten: es la reacción directa. Su velocidad es su constante de velocidad, ${f(MP.KD, 2)} por minuto en este tubo, por la concentración de N₂O₄.`, ecuacion: [vd, ` = ${f(MP.KD, 2)} · ${f(EQ0.N2O4, 2)} = `, Ve(`${f(VEQ, 3)} mol/(L·min)`)] },
-        { estado: {}, texto: `En ese mismo minuto, otras NO₂ se unen de dos en dos: es la reacción inversa. Su constante de velocidad es ${f(MP.KI, 1)}, y va por la concentración de NO₂ al cuadrado: con las del tubo, va igual de rápido.`, ecuacion: [vi, ` = ${f(MP.KI, 1)} · ${f(EQ0.NO2, 2)}² = `, Ve(`${f(VEQ, 3)} mol/(L·min)`)] },
+        { estado: {}, texto: `En ese mismo minuto, otras NO₂ se unen de dos en dos: es la reacción inversa. Su velocidad es ${f(MP.KI, 1)} por la concentración de NO₂ al cuadrado: va igual de rápido.`, ecuacion: [vi, ` = ${f(MP.KI, 1)} · ${f(EQ0.NO2, 2)}² = `, Ve(`${f(VEQ, 3)} mol/(L·min)`)] },
         { estado: {}, texto: 'Lo que se parte se vuelve a formar: por eso las concentraciones no cambian. Eso es el equilibrio químico, y es dinámico porque nada se detiene.', ecuacion: [vd, ' = ', vi] },
         { estado: {}, texto: 'Las concentraciones quedan constantes, pero no iguales: 0,25 de una y 0,30 de la otra. Y se llega a las mismas empezando con N₂O₄ o con NO₂.' },
       ],
@@ -290,7 +298,7 @@
     ] },
     ejemplos: ejemplosDe('kc-kp'),
     juega: {
-      consigna: 'Tres tubos en equilibrio a 100 °C, con N₂O₄ ⇌ 2 NO₂. Elige una cuenta: en la recta, los puntos 1, 2 y 3 dicen cuánto da en cada tubo.',
+      consigna: 'Tres tubos en equilibrio a 100 °C, con N₂O₄ ⇌ 2 NO₂. Elige una cuenta: los puntos 1, 2 y 3 son los tubos.',
       mision: { texto: 'Encuentra la cuenta que da lo mismo en los tres tubos.', logrado: val => juntos(val.c), bien: 'Listo: esa cuenta da lo mismo en los tres tubos.' },
       voz: 'Cambia de cuenta y mira si los puntos se juntan.',
       leyenda: [{ s: cc('NO₂'), t: 'concentración de NO₂, en mol/L' }, { s: cc('N₂O₄'), t: 'concentración de N₂O₄, en mol/L' }],
@@ -327,7 +335,7 @@
     },
     regla: {
       texto: 'La constante de equilibrio Kc se arma con las concentraciones de equilibrio: productos arriba y reactivos abajo, cada una elevada a su coeficiente. Los sólidos y los líquidos puros no entran. Solo cambia con la temperatura. Si la ecuación se invierte, la constante es 1 entre Kc; si los coeficientes se multiplican por un número, Kc se eleva a él.',
-      ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g):   ', Kc, ' = ', { frac: [{ sup: [cc('NO₂'), '2'] }, cc('N₂O₄')] }],
+      ecuacion: ['Para N₂O₄ ⇌ 2 NO₂:  ', Kc, '\u00a0=\u00a0', { frac: [{ sup: [cc('NO₂'), '2'] }, cc('N₂O₄')] }],
       condicion: 'las concentraciones son las del equilibrio, en mol/L, y la ecuación está balanceada.',
       voz: 'Los coeficientes suben de exponente.',
     },
@@ -375,7 +383,7 @@
     ] },
     ejemplos: ejemplosDe('cociente-q'),
     juega: {
-      consigna: 'El tubo está en equilibrio a 100 °C, con Kc = 0,36. Elige un cambio y mira Q justo después; luego espera.',
+      consigna: 'El balón está en equilibrio a 100 °C, con Kc = 0,36. Elige un cambio y mira Q justo después; luego espera.',
       mision: { texto: 'Elige un cambio que deje Q mayor que Kc y espera el nuevo equilibrio.', logrado: val => val.m === 'nuevo' && MQ.perturbar(EC, { moles: EQ0, V: 1, K: K0 }, { agregar: CAMBIOS[val.c][1] || {}, quitar: CAMBIOS[val.c][2] || {} }).instante.Q > K0,
         bien: 'Listo: parte del NO₂ se unió en N₂O₄, y Q bajó hasta Kc.' },
       voz: 'Mira de qué lado de Kc cae Q.',
@@ -488,10 +496,11 @@
     },
     mira: {
       pieza: 'quim-particulas',
-      datos: cajas4(0.6).datos,
+      // 11 dic (lector en frío): el dibujo es el caso de los pasos, con cada molécula por 0,1 mol/L.
+      datos: lupa([{ titulo: 'Inicio', forma: 'caja', particulas: [{ e: 'N2O4', n: 5 }, { e: 'NO2', n: 2 }], rotulo: '5 N₂O₄ y 2 NO₂' }, { titulo: 'Equilibrio', forma: 'caja', particulas: [{ e: 'N2O4', n: 4 }, { e: 'NO2', n: 4 }], rotulo: '4 N₂O₄ y 4 NO₂' }], { flechas: true, alt: 'Cada molécula dibujada vale 0,1 mol/L. Inicio: 5 N₂O₄ y 2 NO₂; se parte 1 N₂O₄; equilibrio: 4 N₂O₄ y 4 NO₂.' }).datos,
       voz: 'Inicio, cambio y equilibrio, columna por columna.',
       pasos: [
-        { estado: {}, texto: 'Fila de inicio de la predicción: lo que había de cada sustancia antes de reaccionar.', ecuacion: ['N₂O₄: 0,50', '   ·   ', 'NO₂: 0,20'] },
+        { estado: {}, texto: 'Fila de inicio de la predicción, en mol/L: lo que había antes de reaccionar. En el dibujo, cada molécula vale 0,1 mol/L.', ecuacion: ['N₂O₄: 0,50', '   ·   ', 'NO₂: 0,20'] },
         { estado: {}, texto: 'Fila de cambio: el reactivo baja y el producto sube, en la proporción de los coeficientes. Por cada N₂O₄ salen dos NO₂.', ecuacion: ['N₂O₄: −0,10', '   ·   ', 'NO₂: +0,20'] },
         { estado: {}, texto: 'Fila de equilibrio: el inicio más el cambio, columna por columna.', ecuacion: ['N₂O₄: 0,40', '   ·   ', 'NO₂: 0,40'] },
         { estado: {}, texto: 'El grado de reacción α compara lo que reaccionó con lo que había del reactivo. En el juego, 6 de 10: α = 0,6. Aquí reaccionó la quinta parte.', ecuacion: ['α = 0,10 / 0,50 = 0,2'] },
@@ -575,10 +584,10 @@
       datos: lupa([tanque(2, [], 'total: 4 atm'), tanque(2, [{ e: 'Ar', n: 4 }], 'total: 6 atm')], { flechas: true, alt: 'Antes y después de añadir argón: las mismas 4 NO₂ y 4 N₂O₄; se suman 4 átomos de argón.' }).datos,
       voz: 'Cuenta la presión de cada gas, no la total.',
       pasos: [
-        { estado: {}, texto: 'En las tres mezclas del juego, la presión parcial del NO₂ al cuadrado entre la del N₂O₄ dio 2. Es la constante con presiones, Kp.', ecuacion: [Kp, ' = ', { frac: [{ sup: [pp('NO₂'), '2'] }, pp('N₂O₄')] }, ' = 2² / 2 = ', Kf('2')] },
+        { estado: {}, texto: 'En el tanque hay 2 atm de NO₂ y 2 de N₂O₄. La presión parcial del NO₂ al cuadrado entre la del N₂O₄ da 2, como en el juego: es la constante con presiones, Kp.', ecuacion: [Kp, ' = ', { frac: [{ sup: [pp('NO₂'), '2'] }, pp('N₂O₄')] }, ' = 2² / 2 = ', Kf('2')] },
         { estado: {}, texto: 'El argón no cambia el volumen ni la cantidad de los otros gases: sus presiones parciales siguen en 2 atm, la cuenta sigue dando Kp y nada se desplaza.' },
         { estado: {}, texto: 'La presión parcial de un gas es su fracción de los moles por la presión total. Con el argón: 4 de 12 moléculas, por 6 atm.', ecuacion: [pp('NO₂'), ' = 4/12 · 6 = ', Pr('2 atm')] },
-        { estado: {}, texto: 'Kp y Kc son del mismo equilibrio. Se pasa de una a otra con R · T elevado a Δn, los moles de gas de los productos menos los de los reactivos.', ecuacion: [Kp, ' = ', Kc, ' · ', { sup: ['(R · T)', 'Δn'] }] },
+        { estado: {}, texto: 'Kp y Kc son del mismo equilibrio. Se pasa de una a otra con R · T elevado a Δn, los moles de gas de los productos menos los de los reactivos.', ecuacion: [Kp, ' = ', Kc, ' · ', { sup: ['(R · T)', 'Δn'] }, ';   N₂O₄ ⇌ 2 NO₂:  Δn = 2 − 1 = 1'] },
       ],
     },
     regla: {

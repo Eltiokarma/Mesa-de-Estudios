@@ -113,7 +113,7 @@
   // «a, b y c» con trozos (texto o partes con color).
   const enumera = items => { const out = []; items.forEach((it, i) => out.push(i === 0 ? '' : i === items.length - 1 ? ' y ' : ', ', ...[].concat(it))); return out; };
   // «[A] = 0,2, [B] = 0,2 y [C] = 1,4 mol/L»: la unidad va una vez, al final.
-  const valores = (e, val, etiqueta, unidad, clave = 'o') => { const xs = [...e.reactivos, ...e.productos].filter(entra); return xs.map((x, i) => [`${etiqueta(x.sp)} = `, v(clave, `${fmtS(val[x.sp])}${i === xs.length - 1 ? ` ${unidad}` : ''}`)]); };
+  const valores = (e, val, etiqueta, unidad, clave = 'o') => { const xs = [...e.reactivos, ...e.productos].filter(entra); return xs.map((x, i) => [`${etiqueta(x.sp)}\u00a0=\u00a0`, v(clave, `${fmtS(val[x.sp])}${i === xs.length - 1 ? ` ${unidad}` : ''}`)]); };
   const listaVal = (e, val, etiqueta, unidad, clave = 'o') => enumera(valores(e, val, etiqueta, unidad, clave));
   // El final de una cuenta de K: «= 0,3² / 0,25 = 0,36», sin repetir el número si la cuenta ya es el resultado.
   const fin = (c, K) => (c === fmtS(K) ? [` = `, v('f', fmtS(K))] : [` = ${c}`, ig(K, fmtS(K)), v('f', fmtS(K))]);
@@ -338,7 +338,7 @@
       enunciado: ['A cierta temperatura, ', v('f', `Kc = ${fmtS(K)}`), ` para ${mostrar(ec)}.`],
       pregunta: [`¿Cuánto vale Kc, a esa temperatura, para ${mostrar(e2)}?`], datos: [D.inv, D.pot],
       errores: [E('QM-K-IGUAL', 1, 'Bien que la temperatura es la misma. Pero Kc es de la ecuación tal como está escrita: si la ecuación cambia, ya no vale'),
-        errN('QM-POR-FACTOR', K * Math.abs(f), '', t => `Bien que la ecuación cambió. Pero Kc no se multiplica por el factor de los coeficientes: eso da ${t}; se eleva a ese factor.`),
+        Math.abs(f) === 1 ? null : errN('QM-POR-FACTOR', K * Math.abs(f), '', t => `Bien que la ecuación cambió. Pero Kc no se multiplica por el factor de los coeficientes: eso da ${t}; se eleva a ese factor.`),
         f < 0 ? E('QM-SIN-INVERTIR', -f, 'Bien la potencia. Pero la ecuación también está al revés y falta invertir: sin eso sale') : E('QM-INVIERTE', -f, 'Bien la potencia. Pero la ecuación no está al revés: invirtiendo de más sale'),
         f < -1 || (f < 0 && f > -1) ? E('QM-SIN-POTENCIA', -1, 'Bien invertida. Pero los coeficientes también cambiaron y falta la potencia: sin ella sale') : null,
         Math.abs(f) !== 1 ? E('QM-POT-INV', 1 / f, 'Bien que hay una potencia. Pero va al revés, raíz por cuadrado o cuadrado por raíz: así sale') : E('QM-CUADRADO', -2, 'Bien invertida. Pero los coeficientes no cambiaron: elevando además al cuadrado sale'),
@@ -439,11 +439,11 @@
         errN('QM-TODO', c0 * b / a, 'mol/L', t => `Bien la proporción de los coeficientes. Pero la aplicas a todo lo que había y sale ${t}: solo reaccionaron ${fmtS(gasto)} mol/L.`),
         errN('QM-RESTA-PROD', Math.abs(c0 - x) > 1e-9 ? Math.abs(c0 - x) : NaN, 'mol/L', t => `Bien lo que se formó. Pero lo restaste del inicio y sale ${t}: el producto empezó en cero y solo sube.`),
         a === b ? errN('QM-DOBLE', gasto * 2, 'mol/L', t => `Bien lo que reaccionó. Pero lo duplicas y sale ${t}: aquí ${S(Rx.sp)} y ${S(sp)} tienen el mismo coeficiente.`) : null],
-      solucion: [[`Reaccionó lo que falta de ${S(Rx.sp)}, y el producto sube en la proporción de los coeficientes: ${b} de ${S(sp)} por cada ${a} de ${S(Rx.sp)}.`], [`(${fmtS(c0)} − ${fmtS(c)})${frac(b, a)} = ${fmtS(gasto)}${frac(b, a)} = `, v('o', molL(x))]],
+      solucion: [[`Reaccionó lo que falta de ${S(Rx.sp)}, y el producto sube en la proporción de los coeficientes: ${b} de ${S(sp)} por cada ${a} de ${S(Rx.sp)}.`], [a === b ? `${fmtS(c0)} − ${fmtS(c)} = ` : `(${fmtS(c0)} − ${fmtS(c)})${frac(b, a)} = `, v('o', molL(x))]],
       pasos: [paso('pide', `Piden la concentración de ${S(sp)} cuando la mezcla llega al equilibrio.`),
         paso('datos', ['Fila de inicio: ', v('o', molL(c0)), ` de ${S(Rx.sp)} y cero de productos. Fila de equilibrio: quedan `, v('o', molL(c)), '.']),
         paso('regla', `Fila de cambio: lo que baja el reactivo y lo que suben los productos van como los coeficientes, ${a} de ${S(Rx.sp)} por ${b} de ${S(sp)}.`),
-        paso('cuentas', 'Primero lo que reaccionó; después, la proporción.', [`${fmtS(c0)} − ${fmtS(c)} = ${fmtS(gasto)} mol/L;   ${fmtS(gasto)}${frac(b, a) || ' · 1'} = `, v('o', molL(x))]),
+        paso('cuentas', 'Primero lo que reaccionó; después, la proporción.', [`${fmtS(c0)} − ${fmtS(c)} = ${fmtS(gasto)};   ${fmtS(gasto)}${frac(b, a) || ' · 1'} = `, v('o', molL(x))]),
         paso('sentido', `El producto empezó en cero y solo puede subir; el reactivo no se acabó: quedan ${fmtS(c)} mol/L.`)],
       respuesta: [`${conc(sp)} = `, v('o', molL(x))] };
   }
@@ -552,7 +552,7 @@
         errN('QM-TOTAL', MQ.cociente(ec, todoP), '', t => `Bien la forma de Kp. Pero pusiste la presión total en lugar de la de cada gas y sale ${t}: las parciales se reparten los ${fmtS(P)} atm.`),
         errN('QM-EXP', sinExp(ec, p), '', t => `Bien las presiones parciales. Pero en Kp faltan los exponentes: sin ellos sale ${t}.`),
         errN('QM-INV', 1 / K, '', t => `Bien las presiones parciales. Pero armaste Kp con los reactivos arriba: así sale ${t}.`)],
-      solucion: [[`En total hay ${fmtS(nt)} mol de gas. La presión parcial de cada uno es su fracción de esos moles por los ${fmtS(P)} atm; con ellas se arma Kp.`], [`Kp = ${cuenta(ec, p)}`, ig(K, fmtS(K)), v('f', fmtS(K))]],
+      solucion: [[`Hay ${fmtS(nt)} mol de gas; la presión parcial de cada uno es su fracción por ${fmtS(P)} atm: ${enumera(xs.map(y => `${fmtS(p[y.sp])} atm de ${S(y.sp)}`)).join('')}. Con ellas, Kp.`], [`Kp = ${cuenta(ec, p)}`, ig(K, fmtS(K)), v('f', fmtS(K))]],
       pasos: [paso('pide', 'Piden Kp. Dan moles y la presión total: faltan las presiones parciales.'),
         paso('regla', 'La presión total se reparte según los moles: la presión parcial de un gas es su fracción de los moles por la presión total.', ['presión parcial = fracción de los moles · presión total']),
         paso('datos', `Moles de gas en total: ${fmtS(nt)}.`, [parc]),
@@ -639,24 +639,27 @@
       { id: 'inerte', t: 'Añadir argón, a volumen fijo', mas: false, por: 'el argón no cambia ninguna concentración, y Q sigue igual a Kc', cod: 'EQ14' },
     ];
   }
+  // Datos de «varios-cambios»: solo los de los cambios que trae el caso (lector en frío, 11 dic).
+  const DATO_CAMBIO = { comprimir: 'vol', expandir: 'vol', calentar: 'calor', enfriar: 'calor', catalizador: 'cat', reactivo: 'q', inerte: 'inerte' };
+  const DATOS_CAMBIO = { vol: [D.vol], calor: [D.calor, D.dH], cat: [D.cat], q: [D.qk], inerte: [D.inerte] };
   const nomSub = s => (s.length === 0 ? 'Ninguno' : s.length === 1 ? `Solo ${ROM[s[0]]}` : s.length === 2 ? `${ROM[s[0]]} y ${ROM[s[1]]}` : 'I, II y III');
   function variosCambios(rng, banco = 'ahoraTu') {
     const [ec, prod, reac] = rng.elegir(SISTEMAS[banco] || SISTEMAS.ahoraTu), todos = cambiosDe(ec, prod, reac);
     const tres = rng.barajar(todos).slice(0, 3), ids = tres.map(c => c.id), n = tres.filter(c => c.mas).length;
     if (n < 1 || n > 2 || (ids.includes('comprimir') && ids.includes('expandir')) || (ids.includes('calentar') && ids.includes('enfriar'))) return null;
     const S0 = tres.map((c, i) => (c.mas ? i : -1)).filter(i => i >= 0), volt = i => (S0.includes(i) ? S0.filter(j => j !== i) : [...S0, i].sort());
-    const por = c => `${c.t.toLowerCase()} ${c.mas ? 'sí' : 'no'} deja más ${S(prod)}: ${c.por}`;
+    const por = c => `${c.t.toLowerCase()} ${c.mas ? 'sí' : 'no'} deja más moles de ${S(prod)}: ${c.por}`;
     return { correcta: nomSub(S0), clave: nomSub(S0), _datos: { ec, prod, cambios: tres.map(c => c.id), si: S0 },
       enunciado: [`${banco === 'ejemplo' ? 'En un reactor cerrado con' : 'En'} ${mostrar(ec)}, ΔH = ${signo(DH[ec])} kJ/mol. Se hace, por separado: ${tres.map((c, i) => `${ROM[i]}. ${c.t}.`).join(' ')}`],
-      pregunta: [`¿Cuáles dejan más ${S(prod)} en el nuevo equilibrio?`], datos: [D.vol, D.calor, D.dH, D.cat, D.inerte],
+      pregunta: [`¿Cuáles terminan con más moles de ${S(prod)}?`], datos: [...new Set(tres.map(c => DATO_CAMBIO[c.id]))].flatMap(k => DATOS_CAMBIO[k]),
       errores: [...tres.map((c, i) => err(c.cod, nomSub(volt(i)), `Bien los otros dos. Pero ${ROM[i]} ${c.mas ? 'sí' : 'no'}: ${c.por}.`)),
         S0.length !== 3 ? err('EQ14', 'I, II y III', `Bien que miras los tres. Pero ${por(tres.find(c => !c.mas))}.`) : null,
         S0.length !== 0 && S0.length !== 3 ? err('QM-NINGUNO', 'Ninguno', `Bien que desconfías. Pero ${por(tres.find(c => c.mas))}.`) : null],
-      solucion: [[`Uno por uno: ${tres.map((c, i) => `${ROM[i]} ${c.mas ? 'sí' : 'no'}`).join(', ')}. Solo dejan más ${S(prod)} los cambios que llevan la mezcla hacia los productos; llegar antes al equilibrio no cuenta.`], [nomSub(S0)]],
-      pasos: [paso('pide', `Piden qué cambios terminan con más ${S(prod)} que antes, cada uno por separado.`),
+      solucion: [[`Uno por uno: ${tres.map((c, i) => `${ROM[i]} ${c.mas ? 'sí' : 'no'}`).join(', ')}. Solo dejan más moles de ${S(prod)} los cambios que llevan la mezcla hacia los productos; llegar antes al equilibrio no cuenta.`], [nomSub(S0)]],
+      pasos: [paso('pide', `Piden qué cambios terminan con más moles de ${S(prod)} que antes, cada uno por separado.`),
         paso('regla', 'Concentración: se compara Q con Kc. Volumen: se cuentan los moles de gas. Temperatura: manda el signo de ΔH. Catalizador y gas inerte a volumen fijo: no desplazan.'),
         ...tres.map((c, i) => paso('aplica', `${ROM[i]}. ${c.t}: ${c.mas ? 'sí' : 'no'}. ${c.por[0].toUpperCase()}${c.por.slice(1)}.`)),
-        paso('sentido', `Dejar más ${S(prod)} es desplazar hacia los productos; llegar antes al equilibrio no es lo mismo.`)],
+        paso('sentido', `Dejar más moles de ${S(prod)} es desplazar hacia los productos; llegar antes al equilibrio no es lo mismo.`)],
       respuesta: [nomSub(S0)] };
   }
 
@@ -667,7 +670,7 @@
     { A: [2, 1.4, 1, 0.8, 0.8, 0.8], paso: 3 }, { A: [0.3, 0.2, 0.15, 0.12, 0.1, 0.1], paso: 8 }];
   VEL.ejemplo = [[0.3, 0.6, 0.5], [0.12, 0.48, 2], [0.6, 0.3, 0.05], [0.8, 0.4, 0.25], [0.05, 0.2, 3]];
   AFIRMA.ejemplo = { si: ['El NO₂ se sigue formando tan rápido como desaparece', 'Cada N₂O₄ que se parte puede volver a formarse', 'Cada segundo se parten tantos N₂O₄ como se forman',
-    'Nada cambia: las dos reacciones van igual de rápido', 'Quedan N₂O₄ y NO₂ mezclados, y ninguno se acaba'],
+    'Las cantidades no cambian: las dos van al mismo ritmo', 'Quedan N₂O₄ y NO₂ mezclados, y ninguno se acaba'],
   no: [['EQ3', 'Las moléculas ya no chocan ni reaccionan entre sí', 'Bien que a simple vista nada cambia. Pero las moléculas siguen chocando y reaccionando en los dos sentidos, al mismo ritmo.'],
     ['EQ1', 'Ya hay tantos moles de N₂O₄ como moles de NO₂', 'Bien que algo se iguala. Pero son las dos velocidades: las cantidades solo quedan fijas, y casi nunca son iguales.'],
     ['EQ2', 'Ahora solo se forma N₂O₄, y luego le tocará al NO₂', 'Bien que hay ida y vuelta. Pero las dos reacciones van a la vez, no por turnos.'],

@@ -256,7 +256,7 @@
     return RUEDA({ objeto: { tipo: 'rueda', r: 1, cabina: g }, arcos: [arco(0, g, 0.3, o.arco === undefined ? `${g}°` : (o.arco || undefined))],
       segmentos: [{ de: [0, 0], a: [C(g), S(g)], grosor: 'contorno' }, { de: [C(g), 0], a: [C(g), S(g)], color: 'o' }].concat(o.segmentos || []),
       rotulos: (o.altura ? [{ x: C(g) + (C(g) >= 0 ? 0.08 : -0.08), y: S(g) / 2, texto: o.altura, color: 'o', ancla: C(g) >= 0 ? 'start' : 'end' }] : []).concat(o.rotulos || []),
-      puntos: [{ x: C(g), y: S(g), color: 'h', rotulo: 'P', lado: ladoDe(g) }].concat(o.puntos || []),
+      puntos: [{ x: C(g), y: S(g), color: 'h', rotulo: 'P', lado: ladoDe(g) }, { x: 0, y: 0, rotulo: 'O', lado: 'so' }].concat(o.puntos || []),
       alt: o.alt || `Rueda de la fortuna de radio 1 con la canastilla P girada ${g}°; su altura sobre el centro va en naranja` });
   }
   // Los dos tramos de la altura (Mira): Q es el pie de la perpendicular que baja de P al primer rayo. Se ve desde el
@@ -846,7 +846,7 @@
     figura: FIG_M3,
     parrafos: [
       'En 1471, el astrónomo Regiomontano preguntó desde qué distancia se ve más grande una vara colgada en lo alto. La pregunta vale para un mural, una pantalla o un arco de fútbol visto desde la banda: muy lejos se ve chico, y pegado a la pared, también.',
-      ['La visual al borde de arriba sube un ángulo α y la del borde de abajo, un ángulo β. El cuadro se ve con el ángulo que queda entre las dos, θ = α − β, y su tangente sale de la fórmula de la resta:',
+      ['La visual al borde de arriba sube un ángulo α y la del borde de abajo, β. El cuadro se ve con el ángulo entre las dos, θ = α − β, y su tangente sale de la fórmula de la resta:',
         { linea: ['tan ', TH, ' = ', { frac: [[dO('tan '), AL, ' − ', dO('tan '), BE], ['1 + ', dO('tan '), AL, ' ', dO('tan '), BE]] }] },
         'Al acercarse, las dos tangentes crecen, pero su producto, que está en el denominador, crece más rápido que su resta.'],
     ],
@@ -1117,21 +1117,21 @@
       respuesta: [neg('D'), ': ', 'E = ', dF('20/3')] },
   ];
   const MUNDO4 = {
-    hecho: 'Doscientas cifras de π con tres giros pequeños',
+    hecho: 'Doscientas cifras de π con tres ángulos pequeños',
     parrafos: [
-      'En 1844, el calculista alemán Zacharias Dase obtuvo las primeras 200 cifras decimales de π sin ninguna máquina, en unos dos meses de trabajo. Usó una fórmula que parte un giro de 45° en tres giros más pequeños, cuyas tangentes son 1/2, 1/5 y 1/8.',
-      ['Que esos tres giros juntos dan 45° exactos se comprueba con la herramienta de esta idea: se agrupan dos, se halla la tangente de su suma, y después se suma el tercero.',
-        { linea: ['tan(', dH('A'), ' + ', dH('B'), ') = (1/2 + 1/5) / (1 − 1/2 · 1/5) = 7/9'] },
-        'Cada giro pequeño se podía calcular a mano con muchas cifras, y por eso la fórmula servía.'],
+      'En 1844, el calculista alemán Zacharias Dase obtuvo las primeras 200 cifras decimales de π sin ninguna máquina, en unos dos meses de trabajo. Usó tres ángulos pequeños, A, B y C, con tangentes 1/2, 1/5 y 1/8, que suman 45° exactos.',
+      ['Es lo mismo que en el banderín: tres ángulos con una suma conocida, que aquí es 45° y no 180°. La suma se comprueba con la tangente de una suma: primero se juntan A y B, y después se agrega C.',
+        { linea: ['tan(', dH('A'), ' + ', dH('B'), ') = ', { frac: ['1/2 + 1/5', '1 − 1/2 · 1/5'] }, ' = 7/9'] },
+        'Cada ángulo pequeño se podía calcular a mano con muchas cifras, y por eso la fórmula le servía.'],
     ],
     pregunta: {
-      texto: 'Los dos primeros giros, juntos, tienen tangente 7/9. Al sumarles el tercero, de tangente 1/8, ¿cuánto vale la tangente del total?',
+      texto: 'A y B, juntos, tienen tangente 7/9. Al agregarles C, de tangente 1/8, ¿cuánto vale tan(A + B + C)?',
       opciones: [
         { id: 'c', texto: '1', correcta: true },
         { id: 'suma', texto: '65/72', error: 'TR16', siFuera: 'Sumaste las dos tangentes: 7/9 + 1/8 = 65/72. Falta dividir entre el denominador, que también vale 65/72.' },
         { id: 'prod', texto: '7/72', error: 'COMP-PROD', siFuera: 'Multiplicaste las dos tangentes. Ese producto va en el denominador: 1 − 7/72.' },
       ],
-      porque: 'El numerador es 7/9 + 1/8 = 65/72 y el denominador, 1 − 7/72 = 65/72. La tangente del total es 1: los tres giros suman 45°.',
+      porque: 'El numerador es 7/9 + 1/8 = 65/72 y el denominador, 1 − 7/72 = 65/72. La tangente de A + B + C es 1: los tres ángulos suman 45°.',
     },
     fuente: 'Z. Dase, «Der Kreis-Umfang für den Durchmesser 1…», Journal für die reine und angewandte Mathematik 27 (1844).',
   };
@@ -1270,7 +1270,7 @@
     },
     regla: {
       texto: 'Si tres ángulos suman 180°, como los de un triángulo, la suma de sus tangentes es igual a su producto. Si suman 90°, los productos de sus tangentes, tomadas de a dos, suman 1. Las dos igualdades salen de la tangente de una suma, y valen solo con su condición.',
-      ecuacion: ['tan ', dH('A'), ' + tan ', dH('B'), ' + tan ', dH('C'), ' = tan ', dH('A'), ' · tan ', dH('B'), ' · tan ', dH('C'), SEP, '2 + 3 + 1 = 2 · 3 · 1 = ', dF('6')],
+      ecuacion: ['tan ', dH('A'), ' + tan ', dH('B'), ' + tan ', dH('C'), ' = tan ', dH('A'), ' · tan ', dH('B'), ' · tan ', dH('C'), SEP, '2 + 3 + 1 = 2 · 3 · 1 = ', dF('6'), SEP, 'tan A tan B + tan B tan C', SEP, '+ tan C tan A = 1'],
       condicion: 'A + B + C = 180° y ninguno mide 90°, para la primera igualdad; A + B + C = 90°, para la segunda.',
       voz: 'Primero mira cuánto suman los tres ángulos.',
       dibujo: { pieza: 'trig-pos', datos: MIRA4, estado: {} },
@@ -1395,7 +1395,7 @@
     hecho: 'Un ropero armado en el piso pide techo alto',
     figura: figT(ropero(40, { a: 2.36, b: 0.58, diagonal: true, alt: 'Un ropero alto y angosto a medio parar: su diagonal, R, va de la esquina de apoyo O a la esquina más alta, P' })),
     parrafos: [
-      'Los roperos altos que se venden desarmados se arman echados en el piso y después se paran. Hay instrucciones de armado que avisan: para un ropero de 236 cm de alto y 58 cm de fondo, el techo de la habitación debe estar a 244 cm o más.',
+      'Los roperos altos que se venden desarmados se arman echados en el piso y después se paran. Un fabricante avisa que, para armar echado un ropero de 236 cm de alto y 58 cm de fondo, el techo de la habitación debe estar a unos 244 cm o más.',
       ['Mientras se para, la altura de su esquina más alta es la suma de dos aportes, el del alto y el del fondo, y llega hasta la diagonal:',
         { linea: [dF('R'), ' = √(236² + 58²) ≈ 243 cm'] },
         'Son 7 cm más que el ropero ya parado: en una habitación de 240 cm cabría de pie, pero no se podría parar.'],
@@ -1409,7 +1409,7 @@
       ],
       porque: 'La esquina sube hasta la diagonal: √(200² + 60²) = √43 600, cerca de 209 cm. Es más que el alto y menos que la suma de los dos lados.',
     },
-    fuente: 'Instrucciones de armado de roperos de 236 cm (por ejemplo, IKEA, serie PAX: techo mínimo de 244 cm). La cuenta de la diagonal es propia.',
+    fuente: 'IKEA, atención al cliente: techo mínimo para armar echado un ropero PAX de 236 cm (244 cm). La cuenta de la diagonal es propia.',
   };
   // «Ahora tú» de la idea 5.
   const TER5 = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [6, 8, 10], [9, 12, 15], [12, 16, 20]];

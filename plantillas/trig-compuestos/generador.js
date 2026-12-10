@@ -232,15 +232,16 @@
         err('COMP-OMITE-2', nS(-g * r + c), `Piden el ${mayor ? 'mayor' : 'menor'} valor, no el ${mayor ? 'menor' : 'mayor'}.`)],
       solucion: [[`La parte con seno y coseno va de −${r} a ${r}; el número suelto se ${c < 0 ? 'resta' : 'suma'} después.`], [`${mayor ? 'Mayor' : 'Menor'} valor: `, v('r', nS(ok))]], _datos: { pregunta: preg } });
   }
-  const ROP = [[2.4, 1, 2.6], [2.4, 0.7, 2.5], [2.1, 2, 2.9], [1.5, 0.8, 1.7], [2, 1.5, 2.5], [1.2, 0.5, 1.3], [1.6, 1.2, 2], [1.8, 2.4, 3], [0.9, 1.2, 1.5], [1.2, 1.6, 2]];
-  const COSAS = ['Un ropero', 'Una refrigeradora', 'Un estante', 'Una vitrina'];
+  // Cada medida con un objeto que la tiene de verdad (auditoría, 10 dic: salían refrigeradoras de 2,4 m de fondo).
+  const ROP = [[2.4, 1, 2.6, 'Un ropero'], [2.4, 0.7, 2.5, 'Un estante'], [2.1, 2, 2.9, 'Un ropero'], [1.5, 0.8, 1.7, 'Una refrigeradora'], [2, 1.5, 2.5, 'Un ropero'],
+    [1.2, 0.5, 1.3, 'Un estante'], [1.6, 1.2, 2, 'Una vitrina'], [1.8, 2.4, 3, 'Una vitrina'], [0.9, 1.2, 1.5, 'Una cómoda'], [1.2, 1.6, 2, 'Una vitrina']];
   const met = x => `${coma(x, Math.round(x * 100) % 10 ? 2 : 1)} m`;
   function roperoT(rng) {
-    const [a, b, r] = rng.elegir(ROP), cosa = rng.elegir(COSAS), fem = cosa.startsWith('Una');
-    const preg = `${cosa} de ${met(a)} de alto y ${met(b)} de fondo está ${fem ? 'echada' : 'echado'}. Al ${fem ? 'pararla' : 'pararlo'} girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?`;
-    return RES(met(r), { enunciado: ['Mientras gira un ángulo ', v('ang', 'x'), ', la altura de la esquina es la suma de dos aportes: el del alto y el del fondo.'], pregunta: [preg],
-      datos: [D.diag, `${coma(a, 1)}² = ${coma(a * a, 2)}, ${coma(b, 1)}² = ${coma(b * b, 2)} y √${coma(r * r, 2)} = ${coma(r, 1)}.`],
-      errores: [err('COMP-SUMA-AB', met(a + b), 'El alto y el fondo no aportan todo a la vez: la esquina llega hasta la diagonal, no a la suma.'),
+    const [a, b, r, cosa] = rng.elegir(ROP), fem = cosa.startsWith('Una');
+    const preg = `${cosa} de ${met(a)} de alto y ${met(b)} de ancho está ${fem ? 'echada' : 'echado'} de costado. Al ${fem ? 'pararla' : 'pararlo'} girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?`;
+    return RES(met(r), { enunciado: ['Mientras gira un ángulo ', v('ang', 'x'), ', la altura de la esquina es la suma de dos aportes: el del alto y el del ancho.'], pregunta: [preg],
+      datos: [D.diag, `${coma(a, 1)}² = ${coma(a * a, 2)} y ${coma(b, 1)}² = ${coma(b * b, 2)}.`],
+      errores: [err('COMP-SUMA-AB', met(a + b), 'El alto y el ancho no aportan todo a la vez: la esquina llega hasta la diagonal, no a la suma.'),
         err('COMP-EXTREMOS', met(Math.max(a, b)), 'Ese es el lado más largo. A medio giro la esquina sube más: hasta la diagonal.'),
         err('COMP-SIN-RAIZ', met(a * a + b * b), 'Esa es la suma de los cuadrados de los lados. Falta sacar la raíz cuadrada.')],
       solucion: [[`La esquina sube hasta la diagonal: √(${coma(a * a, 2)} + ${coma(b * b, 2)}) = √${coma(r * r, 2)}.`], ['Sube hasta ', v('r', met(r))]], _datos: { pregunta: preg } });
