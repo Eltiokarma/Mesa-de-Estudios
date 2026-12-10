@@ -197,6 +197,15 @@ test('papel.json: de 5 a 10 problemas propios, completos y verificados', () => {
   }
 });
 
+// Auditoría de fisica.magnetismo (10 dic): la notación del papel es la de la teoría. μ₀ con su letra griega y su
+// subíndice, con «≈»; R es el radio de una espira y nunca la resistencia (la ley de Ohm va en palabras).
+test('papel.json: notación de la teoría (μ₀ ≈, R solo para el radio)', () => {
+  const todo = [papel.indicacion, ...papel.problemas.flatMap(x => [x.enunciado, x.respuesta, ...(x.datos || []), ...x.pasos])].join('\n');
+  assert.ok(!/µ|μ0/.test(todo), 'μ₀ escrito con el signo de micro o sin subíndice');
+  assert.ok(!/μ₀ = 4π/.test(todo), 'μ₀ va con «≈»');
+  assert.ok(!/I\s*=\s*V\s*\/\s*R|V\s*=\s*I\s*·\s*R/.test(todo), 'la ley de Ohm con R (R es el radio de la espira)');
+});
+
 // ---------- Forma de las alternativas ----------
 // Sin distractores absurdos (de 1/20 a 20 veces la correcta), la correcta no se reconoce por ser la
 // única «redonda» (la de menos cifras significativas), y el generador no se queda sin problema.

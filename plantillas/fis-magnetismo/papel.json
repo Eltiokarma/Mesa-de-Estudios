@@ -1,0 +1,82 @@
+{
+  "titulo": "Campo y fuerza magnética: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En un punto, un imán da un campo de 2 mT hacia el norte y otro imán, uno de 1,5 mT hacia el este. ¿Cuánto mide el campo total en ese punto? Datos: En un punto, los campos de dos imanes se suman como vectores. Campos en ángulo recto: B_total² = B_1² + B_2². Alternativas: A) 0,5 mT   B) 2,5 mT   C) 3,5 mT   D) 2 mT   E) 6,25 mT",
+      "respuesta": "B) 2,5 mT",
+      "pasos": [
+        "B_total = √(2² + 1,5²) = 2,5 mT"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "Un cable recto y largo lleva 3 A. ¿Cuánto mide su campo magnético a 5 cm del cable? Datos: Cable recto y largo: B = μ₀·I/(2π·d), con la distancia d en metros. μ₀ ≈ 4π × 10⁻⁷ T·m/A. 1 m = 100 cm; 1 T = 1 000 000 μT. Alternativas: A) ≈ 75,4 μT   B) 0,12 μT   C) ≈ 37,7 μT   D) 12 μT",
+      "respuesta": "D) 12 μT",
+      "pasos": [
+        "B = 4π × 10⁻⁷ · 3 / (2π · 0,05) = 1,2 × 10⁻⁵ T = 12 μT"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Un solenoide largo de 200 cm tiene 600 vueltas y lleva 2 A. ¿Cuánto mide el campo en su interior? Datos: Dentro de un solenoide largo: B = μ₀·n·I. Vueltas por metro: n = N/ℓ, con el largo ℓ en metros. μ₀ ≈ 4π × 10⁻⁷ T·m/A. π ≈ 3,14. 1 m = 100 cm; 1 T = 1000 mT. Alternativas: A) ≈ 0,754 mT   B) ≈ 3,016 mT   C) ≈ 0,00754 mT   D) ≈ 1,508 mT",
+      "respuesta": "A) ≈ 0,754 mT",
+      "pasos": [
+        "n = 600 / 2 = 300 vueltas por metro.",
+        "B = 4π × 10⁻⁷ · 300 · 2 ≈ 7,54 × 10⁻⁴ T ≈ 0,754 mT"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "Una partícula con carga de −2 μC se mueve a 20 000 m/s y forma 53° con un campo de 0,1 T. ¿Cuánto mide la fuerza magnética sobre ella? Datos: Fuerza magnética: F = |q|·v·B·sen θ; θ: ángulo entre la velocidad y el campo. sen 53° = 4/5; cos 53° = 3/5. 1 μC = 10⁻⁶ C; 1 N = 1000 mN. Alternativas: A) 4 mN   B) −3,2 mN   C) 3,2 mN   D) 5 mN   E) 2,4 mN",
+      "respuesta": "C) 3,2 mN",
+      "pasos": [
+        "F = 2 × 10⁻⁶ · 20 000 · 0,1 · sen 53° = 0,0032 N = 3,2 mN"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "Un ion de 4,8 × 10⁻²⁶ kg y carga 3,2 × 10⁻¹⁹ C entra a 10⁵ m/s, perpendicular a un campo uniforme de 0,25 T. ¿Con qué radio gira, en centímetros? Datos: Radio del giro: r = m·v/(|q|·B). 1 m = 100 cm. Alternativas: A) ≈ 37,7 cm   B) 6 cm   C) 12 cm   D) 0,06 cm",
+      "respuesta": "B) 6 cm",
+      "pasos": [
+        "r = 4,8 × 10⁻²⁶ · 10⁵ / (3,2 × 10⁻¹⁹ · 0,25) = 0,06 m = 6 cm"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Un alambre horizontal de 20 cm y 30 g cruza a 90° un campo horizontal de 0,4 T. ¿Qué corriente debe llevar para que la fuerza magnética sostenga justo su peso? Datos: Fuerza sobre un tramo de cable: F = I·L·B·sen θ; θ: ángulo entre el cable y el campo. Peso = m·g, con g = 10 m/s² y la masa en kilogramos. 1 kg = 1000 g; 1 m = 100 cm. Alternativas: A) 3,75 A   B) 0,375 A   C) 3 750 A   D) 0,0375 A",
+      "respuesta": "A) 3,75 A",
+      "pasos": [
+        "I · L · B = m · g",
+        "I = 0,03 · 10 / (0,2 · 0,4) = 3,75 A"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Dos cables rectos, largos y paralelos están separados 16 cm. Llevan 12 A y 6 A en sentidos opuestos. ¿Cuánto mide el campo total en el punto medio P? Datos: Cable recto y largo: B = μ₀·I/(2π·d), con la distancia d en metros. μ₀ ≈ 4π × 10⁻⁷ T·m/A. P está en el punto medio, entre los dos cables. Mano derecha: pulgar con la corriente; los dedos, al cerrarse, giran como el campo. 1 m = 100 cm; 1 T = 1 000 000 μT. Alternativas: A) 30 μT   B) 22,5 μT   C) 15 μT   D) 45 μT",
+      "respuesta": "D) 45 μT",
+      "pasos": [
+        "Cada cable está a 8 cm de P: 30 μT y 15 μT.",
+        "Con corrientes opuestas, en el medio los campos van al mismo lado: B = 30 + 15 = 45 μT"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "Un ion de 3,2 × 10⁻²⁶ kg y carga 1,6 × 10⁻¹⁹ C entra a 4 × 10⁵ m/s, perpendicular a un campo uniforme de 0,1 T. ¿Cuánto tarda en dar una vuelta completa, en microsegundos? Datos: Período del giro: T = 2π·m/(|q|·B). Radio del giro: r = m·v/(|q|·B). π ≈ 3,14. 1 s = 1 000 000 μs. Alternativas: A) ≈ 12,57 μs   B) ≈ 6,283 μs   C) 2 μs   D) ≈ 25,13 μs",
+      "respuesta": "A) ≈ 12,57 μs",
+      "pasos": [
+        "T = 2π · 3,2 × 10⁻²⁶ / (1,6 × 10⁻¹⁹ · 0,1) ≈ 1,257 × 10⁻⁵ s ≈ 12,57 μs: no depende de la rapidez."
+      ]
+    }
+  ]
+}
