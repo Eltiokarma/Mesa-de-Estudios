@@ -568,7 +568,9 @@
   }
   const TIPOS1 = [casoCumple, casoTraducir, casoLado, casoContar];
 
-  // Ejemplos de la idea 1. Cuentas rehechas aparte (scratchpad e15/algebra/cuentas-ejemplos.js). Correctas de nivel 3 en
+  // Ejemplos de la idea 1. Cuentas rehechas aparte: cada igualdad y comparación escrita en los 75 ejemplos la rehace la
+  // prueba «las cuentas escritas en los 75 ejemplos» (programacion-lineal.test.js); las 25 de nivel 3, también a mano en
+  // la auditoría (rutinas/auditoria/algebra.programacion-lineal.md). Correctas de nivel 3 en
   // las posiciones B, D, A, E, C.
   const ej = (nivel, titulo, enunciado, datos, solucion, respuesta, o = {}) => Object.assign({ nivel, titulo, enunciado: Array.isArray(enunciado) ? enunciado : [enunciado], datos, solucion, respuesta }, o);
   const FIG_E6 = PLN({ rectas: [recta([2, 1, 8], { rotulo: '2x + y = 8', en: [1, 6], pos: 'ne' })], puntos: [{ x: 0, y: 0, hueco: true, rotulo: '(0; 0)', pos: 'ne' }], alt: 'La recta 2x + y = 8 y el origen, sin sombrear' }, [0, 0, 8, 8]);
@@ -590,7 +592,7 @@
       [{ texto: 'Se prueba cada punto:', ecuacion: ['(0; 0): 0 − 2·0 = 0', SEP, '0 ≥ 4: falso', SEP, '(8; 0): 8 − 2·0 = 8', SEP, '8 ≥ 4: verdadero'] }, { texto: 'El punto (8; 0) está debajo de la recta: aquí el signo ≥ no deja el lado de arriba.' }],
       [MR('El lado de (8; 0)')]),
     ej(2, 'El origen sobre la recta', ['¿De qué lado de la recta y = 2x están las soluciones de ', Yn, ' ≤ 2', Xn, ': del lado de (3; 0) o del lado de (0; 3)?'], [DD.prueba],
-      [{ texto: 'El origen está sobre la recta, porque 0 = 2·0: no sirve de prueba. Se prueba (3; 0):', ecuacion: ['2·3 = 6', SEP, '0 ≤ 6: verdadero'] }],
+      [{ texto: 'El origen está sobre la recta, porque 0 = 2·0: no sirve de prueba. Se prueba (3; 0), con x = 3 e y = 0. A la izquierda queda y, que vale 0:', ecuacion: ['0 ≤ 2·3', SEP, '0 ≤ 6: verdadero'] }],
       [MR('El lado de (3; 0)')]),
     ej(2, 'Un pedido con precios', ['Un cuaderno cuesta S/ 4 y un lapicero, S/ 2. Con S/ 20 como máximo, ¿se pueden comprar 3 cuadernos y 5 lapiceros?'], [DD.frases, 'x: número de cuadernos; y: número de lapiceros'],
       [{ texto: 'La condición del gasto:', ecuacion: inP([4, 2, 20]) }, { texto: 'Con el pedido (3; 5):', ecuacion: ['4·3 + 2·5 = 22', SEP, '22 ≤ 20: falso'] }],
@@ -622,7 +624,8 @@
   ];
 
   // «En el mundo» de la idea 1. EsSalud recomienda cada inicio de año escolar que la mochila no pase del 10 % del peso
-  // del escolar (por verificar en la nota de prensa: propuesta, decisión 6). La cuenta de la pregunta: 0,1 · 50 = 5.
+  // del escolar (verificado el 10 dic en las notas de prensa de essalud.gob.pe, «Mochila escolar no debe superar el 10 % del
+  // peso del alumno»; alguna nota da 10 % a 15 %: el texto usa el 10 %, la cifra más citada). La cuenta: 0,1 · 50 = 5.
   const MUNDO_1 = {
     hecho: 'Tu mochila tiene un límite que depende de ti',
     parrafos: [
@@ -640,7 +643,7 @@
       ],
       porque: 'Se reemplaza el punto (50; 6): la décima parte de 50 es 5, y 6 ≤ 5 es falso. El punto queda del lado que no cumple.',
     },
-    fuente: 'EsSalud, recomendaciones de inicio del año escolar: la mochila no debe pasar del 10 % del peso del escolar.',
+    fuente: 'EsSalud, notas de prensa de inicio del año escolar: «Mochila escolar no debe superar el 10 % del peso del alumno».',
     voz: 'Una inecuación con dos variables, en tu espalda.',
   };
 
@@ -903,7 +906,8 @@
 
   // «En el mundo» de la idea 2. Manual de Advertencias Publicitarias (D. S. 012-2018-SA) de la Ley 30021: parámetros de
   // la segunda etapa, vigentes desde el 17 de setiembre de 2021, para alimentos sólidos, por 100 g: azúcar total ≥ 10 g,
-  // sodio ≥ 400 mg, grasas saturadas ≥ 4 g llevan octógono.
+  // sodio ≥ 400 mg, grasas saturadas ≥ 4 g llevan octógono. Verificado el 10 dic: nota de Indecopi sobre la segunda columna
+  // del artículo 4 del Manual (adhesivos permitidos hasta el 17 de marzo de 2022) y tabla de la notificación a la OMC.
   const MUNDO_2 = {
     hecho: 'Un alimento sin octógonos cumple varias condiciones a la vez',
     parrafos: [
@@ -987,15 +991,15 @@
         { id: 'dos', texto: 'Los dos: todo cruce de bordes es esquina', error: 'VER', siFuera: 'Es cierto que una esquina siempre es un cruce de dos bordes. Pero el cruce además debe cumplir las otras restricciones, y (8; 3) suma 11 litros.' },
         { id: 'ninguno', texto: 'Ninguno: la región no cambia', error: 'PL23', siFuera: 'Sería cierto si la restricción nueva no recortara nada. Pero antes valían planes como (10; 0), que ahora no cumplen x ≤ 8.' },
       ],
-      dibujo: region2({ tres: true, puntos: [{ x: 8, y: 2, hueco: true, rotulo: '(8; 2)', pos: 'e' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne' }], alt: 'Las rectas x + y = 10, x + 2y = 14 y x = 8, con los cruces (8; 2) y (8; 3), sin sombrear' }),
-      revelar: region2({ tres: true, region: true, puntos: [{ x: 8, y: 2, rotulo: '(8; 2)', pos: 'e' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3) fuera', pos: 'ne' }], alt: 'La región factible sombreada: (8; 2) es una de sus esquinas y (8; 3) queda fuera' }),
+      dibujo: region2({ tres: true, puntos: [{ x: 8, y: 2, hueco: true, rotulo: '(8; 2)', pos: 'sw' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne' }], alt: 'Las rectas x + y = 10, x + 2y = 14 y x = 8, con los cruces (8; 2) y (8; 3), sin sombrear' }),
+      revelar: region2({ tres: true, region: true, puntos: [{ x: 8, y: 2, rotulo: '(8; 2)', pos: 'sw' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3) fuera', pos: 'ne' }], alt: 'La región factible sombreada: (8; 2) es una de sus esquinas y (8; 3) queda fuera' }),
       coincide: 'Coincide: (8; 2) cumple todo y (8; 3) suma 11 litros, más de 10.',
       noCoincide: 'Revisemos: (8; 2) suma 10 litros y gasta 120 minutos de hornilla: cumple. (8; 3) suma 11 litros: no cumple.',
     },
     mira: {
       pieza: 'alg-region',
       datos: region2({ tres: true, region: true, d1: 1, d2: 2, d3: 3, desdeRegion: 4, alt: 'La región factible del carrito con sus cinco vértices',
-        puntos: [{ x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne', desde: 3 }, { x: 8, y: 2, rotulo: '(8; 2)', pos: 'e', desde: 3 }, { x: 6, y: 4, rotulo: '(6; 4)', pos: 'ne', desde: 5 }, { x: 0, y: 7, rotulo: '(0; 7)', pos: 'ne', desde: 5 }, { x: 8, y: 0, rotulo: '(8; 0)', pos: 'ne', desde: 5 }, { x: 0, y: 0, desde: 5 }] }).datos,
+        puntos: [{ x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne', desde: 3 }, { x: 8, y: 2, rotulo: '(8; 2)', pos: 'sw', desde: 3 }, { x: 6, y: 4, rotulo: '(6; 4)', pos: 'sw', desde: 5 }, { x: 0, y: 7, rotulo: '(0; 7)', pos: 'e', desde: 5 }, { x: 8, y: 0, rotulo: '(8; 0)', pos: 'nw', desde: 5 }, { x: 0, y: 0, desde: 5 }] }).datos,
       voz: 'Cada restricción recorta un poco más.',
       pasos: [
         { estado: { corte: 1 }, texto: 'La carga: valen los planes del lado del origen de la recta x + y = 10.', ecuacion: inP(R_CARGA) },
@@ -1007,15 +1011,15 @@
     },
     regla: {
       texto: 'Un sistema de inecuaciones pide cumplir todas sus restricciones a la vez. Los puntos que lo logran forman la región factible. Un vértice es el cruce de dos bordes que además cumple las demás restricciones: se halla resolviendo el sistema de las dos rectas y comprobando el punto en las otras.',
-      ecuacion: [...inP(R_CARGA), SEP, ...inP(R_GAS), SEP, Xn, ' ≤ 8', SEP, 'vértices: (0; 0), (8; 0), (8; 2), (6; 4), (0; 7)'],
+      ecuacion: [Xn, ' ≥ 0, ', Yn, ' ≥ 0', SEP, ...inP(R_CARGA), SEP, ...inP(R_GAS), SEP, Xn, ' ≤ 8', SEP, 'vértices: (0; 0), (8; 0), (8; 2), (6; 4), (0; 7)'],
       condicion: 'se cuentan todas las restricciones, también las que el enunciado da por obvias, como x ≥ 0 e y ≥ 0 cuando las cantidades no pueden ser negativas.',
       voz: 'Cruce de bordes que cumple lo demás: vértice.',
       dibujo: region2({ tres: true, region: true, alt: 'La región factible del carrito con sus cinco vértices marcados',
-        puntos: [{ x: 8, y: 2, rotulo: '(8; 2)', pos: 'e' }, { x: 6, y: 4, rotulo: '(6; 4)', pos: 'ne' }, { x: 0, y: 7, rotulo: '(0; 7)', pos: 'ne' }, { x: 8, y: 0, rotulo: '(8; 0)', pos: 'ne' }, { x: 0, y: 0 }] }),
+        puntos: [{ x: 8, y: 2, rotulo: '(8; 2)', pos: 'sw' }, { x: 6, y: 4, rotulo: '(6; 4)', pos: 'sw' }, { x: 0, y: 7, rotulo: '(0; 7)', pos: 'e' }, { x: 8, y: 0, rotulo: '(8; 0)', pos: 'nw' }, { x: 0, y: 0 }] }),
     },
     mundo: MUNDO_2,
     resuelve: { pieza: 'alg-region', generar: s => resolverCaso(TIPOS2, s) },
-    ahoraTu: { pieza: 'alg-region', voz: 'Un cruce solo es vértice si cumple todo.', generar: s => ahoraCaso(TIPOS2, s) },
+    ahoraTu: { pieza: 'alg-region', voz: 'Cada punto o cruce, contra todas las restricciones.', generar: s => ahoraCaso(TIPOS2, s) },
   };
 
   // ---------- Idea 3: posible no es lo mejor (la ganancia de cada plan) ----------
@@ -1183,7 +1187,8 @@
   ];
 
   // «En el mundo» de la idea 3. El Mundial de 1994 fue el primero con 3 puntos por victoria; la FIFA lo hizo regla para
-  // todas las competiciones en 1995. Antes la victoria valía 2. Cuentas: 2·1 + 0 = 2 = 2·0 + 2; 3·1 + 0 = 3.
+  // todas las competiciones en 1995. Antes la victoria valía 2. Verificado el 10 dic en el Museo de la FIFA (1994); el año
+  // 1995 sale de resúmenes, por eso la fuente dice «adoptó el sistema» y no «en todas sus competiciones». Cuentas: 2·1 + 0 = 2 = 2·0 + 2; 3·1 + 0 = 3.
   const MUNDO_3 = {
     hecho: 'El fútbol cambió su función objetivo en 1994',
     parrafos: [
@@ -1201,7 +1206,7 @@
       ],
       porque: 'Dos victorias daban 2·2 + 0 = 4. Una victoria y dos empates, 2·1 + 2 = 4: las dos campañas estaban en la recta de nivel Z = 4.',
     },
-    fuente: 'FIFA: tres puntos por victoria desde la Copa Mundial de 1994, y en todas sus competiciones desde 1995.',
+    fuente: 'Museo de la FIFA, «USA 94: A World Cup of firsts»: el primer Mundial con tres puntos por victoria. La FIFA adoptó el sistema en 1995.',
     voz: 'Cambia Z y cambian los empates de puntaje.',
   };
 
@@ -1212,10 +1217,11 @@
       puntos: [{ x: v.x, y: v.y, hueco: !ok, grande: true, guias: true, color: ok ? 'f' : undefined }],
       alt: `La región de planes posibles y el plan (${f(v.x)}; ${f(v.y)}), ${ok ? `con Z = ${f(Zc(p))}` : 'que queda fuera'}` }, estado: {} };
   };
-  const nivel3 = (k, o = {}) => recta([ZP, ZQ, k], Object.assign({ color: 'f', rotulo: `Z = ${f(k)}` }, o));
+  // La recta de 36 llega a (12; 0), en la punta de la flecha del eje x: se corta un poco antes (y ≥ 0,4) para no taparla.
+  const nivel3 = (k, o = {}, v) => recta([ZP, ZQ, k], Object.assign({ color: 'f', rotulo: `Z = ${f(k)}` }, o), v);
   const fig3 = (o = {}) => PLN({
     regiones: [{ puntos: V_CARRO, suave: true }],
-    rectas: [o.doce ? nivel3(12, { en: [2, 1.5], pos: 'ne', desde: 1 }) : null, nivel3(24, { en: [2, 4.5], pos: 'ne', desde: o.d24 }), o.tres ? nivel3(36, { en: [2, 7.5], pos: 'ne', discontinua: !o.mira, desde: o.d36 }) : null],
+    rectas: [o.doce ? nivel3(12, { en: [2, 1.5], pos: 'ne', desde: 1 }) : null, nivel3(24, { en: [2, 4.5], pos: 'ne', desde: o.d24 }), o.tres ? nivel3(36, { en: [2, 7.5], pos: 'ne', discontinua: !o.mira, desde: o.d36 }, [0, 0.4, 12, 10]) : null],
     puntos: [{ x: 4, y: 3, rotulo: '(4; 3)', pos: 'ne', desde: o.d24 }, { x: 0, y: 6, rotulo: '(0; 6)', pos: 'ne', desde: o.d24 }, { x: 8, y: 0, desde: o.d24 }],
     alt: o.tres ? 'Las rectas de nivel Z = 24 y Z = 36: paralelas, la segunda más lejos del origen' : 'La recta de nivel Z = 24, que pasa por (8; 0), (4; 3) y (0; 6)',
   });
@@ -1259,7 +1265,7 @@
     },
     predice: {
       pregunta: ['Los planes (8; 0), (4; 3) y (0; 6) dejan ', Zn, ' = 24 y están sobre una misma recta. Si marcas todos los planes que dejan ', Zn, ' = 36, ¿dónde quedan?'],
-      datos: ['Z: la ganancia del plan, con 3 soles por litro de emoliente y 4 por litro de quinua', 'El plan (12; 0) deja 36 soles'],
+      datos: ['Z: la ganancia del plan, con 3 soles por litro de emoliente y 4 por litro de quinua', 'Un plan (x; y) es x litros de emoliente e y litros de quinua'],
       voz: 'Piensa en otro plan que deje 36.',
       opciones: [
         { id: 'c', texto: 'En otra recta, paralela y más lejos del origen', correcta: true },
@@ -1440,7 +1446,8 @@
       [{ texto: 'El cruce de los dos bordes:', ecuacion: ['2y = 18 − 8 = 10', SEP, 'y = 5', SEP, 'x = 8 − 5 = 3'] }, { texto: 'Z en los vértices:', ecuacion: ['(8; 0): 24', SEP, '(3; 5): 9 + 20 = 29', SEP, '(0; 6): 24'] }], ['En ', MR('(3; 5), con Z = 29')],
       { figura: PLN({ rectas: [recta([1, 1, 8]), recta([1, 3, 18])], alt: 'Las rectas x + y = 8 y x + 3y = 18, sin sombrear' }) }),
     ej(2, 'Costo mínimo', ['¿Cuál es el mínimo de ', ...zP(5, 3), ' con x + y ≥ 6, x ≤ 5 e y ≤ 4?'], [DD.metodo, DD.vertice],
-      [{ texto: 'La región es un triángulo: x + y = 6 con y = 4 da (2; 4); con x = 5 da (5; 1); y la esquina (5; 4).' }, { texto: 'Z en cada vértice:', ecuacion: ['(2; 4): 10 + 12 = 22', SEP, '(5; 1): 25 + 3 = 28', SEP, '(5; 4): 25 + 12 = 37'] }], ['Z mínimo = ', MR('22')]),
+      [{ texto: 'La región es un triángulo: x + y = 6 con y = 4 da (2; 4); con x = 5 da (5; 1); y la esquina (5; 4).' }, { texto: 'Z en cada vértice:', ecuacion: ['(2; 4): 10 + 12 = 22', SEP, '(5; 1): 25 + 3 = 28', SEP, '(5; 4): 25 + 12 = 37'] }], ['Z mínimo = ', MR('22')],
+      { figura: PLN({ regiones: [{ puntos: poli([[-1, -1, -6], [1, 0, 5], [0, 1, 4]], [0, 0, 8, 8]) }], rectas: [recta([1, 1, 6], {}, [0, 0, 8, 8]), recta([1, 0, 5], {}, [0, 0, 8, 8]), recta([0, 1, 4], {}, [0, 0, 8, 8])], alt: 'La región: el triángulo entre las rectas x + y = 6, x = 5 e y = 4' }, [0, 0, 8, 8]) }),
     ej(2, 'Máximo y mínimo a la vez', ['Una región tiene vértices (1; 1), (7; 1), (5; 4) y (1; 6). ¿Cuánto vale el máximo de ', ...zP(2, 3), ' menos su mínimo?'], [DD.metodo, DD.valor],
       [{ texto: 'Z en cada vértice:', ecuacion: ['(1; 1): 5', SEP, '(7; 1): 17', SEP, '(5; 4): 22', SEP, '(1; 6): 20'] }, { texto: 'La diferencia:', ecuacion: ['22 − 5 = 17'] }], [MR('17')]),
     ej(2, 'El emoliente rinde más', ['En la región del carrito, de vértices (0; 0), (8; 0), (8; 2), (6; 4) y (0; 7), ¿cuál es el máximo de ', ...zP(4, 1), '?'], [DD.metodo, DD.valor],
@@ -1460,10 +1467,11 @@
         { texto: [letra('A'), ' usa el punto (5; 4), que no cumple x + y ≤ 7. ', letra('B'), ' toma el vértice (5; 2). ', letra('C'), ' toma (0; 4), y ', letra('D'), ', (5; 0).'] }],
       [letra('E'), ', ', MR('18')], { alternativas: ['22', '16', '12', '10', '18'] }),
     ej(3, 'La cantidad óptima', ['Una panadería gana S/ 50 por torta y S/ 30 por queque. Una torta usa 3 tazas de harina y 1 h de horno; un queque, 1 taza y 1 h. ¿Cuántas tortas hace el plan de ganancia máxima?'], ['Hay 18 tazas de harina y 8 h de horno', 'x: número de tortas; y: número de queques', DD.metodo],
-      [{ texto: 'Restricciones y cruce:', ecuacion: ['3x + y ≤ 18', SEP, 'x + y ≤ 8', SEP, '2x = 18 − 8 = 10', SEP, 'x = 5', SEP, 'y = 3'] },
+      [{ texto: 'Las restricciones. Para el cruce de sus bordes, 3x + y = 18 y x + y = 8, se resta la segunda de la primera y se va y:', ecuacion: ['3x + y ≤ 18', SEP, 'x + y ≤ 8', SEP, '2x = 18 − 8 = 10', SEP, 'x = 5', SEP, 'y = 3'] },
         { texto: 'Z = 50x + 30y:', ecuacion: ['(6; 0): 300', SEP, '(5; 3): 250 + 90 = 340', SEP, '(0; 8): 240'] },
         { texto: [letra('A'), ' da los queques del plan. ', letra('B'), ' da el tope de tortas con toda la harina. ', letra('C'), ' da el tope de queques, y ', letra('E'), ', cero tortas, del vértice (0; 8).'] }],
-      [letra('D'), ', ', MR('5 tortas')], { alternativas: ['3', '6', '8', '5', '0'] }),
+      [letra('D'), ', ', MR('5 tortas')], { alternativas: ['3', '6', '8', '5', '0'],
+        figura: PLN({ regiones: [{ puntos: poli([[3, 1, 18], [1, 1, 8], ...NONEG], [0, 0, 10, 10]) }], rectas: [recta([3, 1, 18], {}, [0, 0, 10, 10]), recta([1, 1, 8], {}, [0, 0, 10, 10])], alt: 'La región bajo las rectas 3x + y = 18 y x + y = 8, sin marcar sus vértices' }, [0, 0, 10, 10]) }),
     ej(3, 'Ganancia en miles', ['Una fábrica gana, en miles de soles, ', ...zP(2, 3), ' en la región de vértices (0; 0), (9; 0), (6; 4) y (0; 6). ¿Cuál es su ganancia máxima, en soles?'], [DD.metodo, DD.valor, '1 millar de soles: S/ 1000'],
       [{ texto: 'Z en cada vértice, en miles:', ecuacion: ['(9; 0): 18', SEP, '(6; 4): 12 + 12 = 24', SEP, '(0; 6): 18'] }, { texto: 'En soles:', ecuacion: ['24·1000 = 24 000'] },
         { texto: [letra('A'), ' deja la respuesta en miles. ', letra('C'), ' evalúa solo los vértices de los ejes. ', letra('D'), ' usa el punto (9; 6), que no es de la región, y ', letra('E'), ' cruza los coeficientes en (6; 4): 3·6 + 2·4 = 26.'] }],
@@ -1501,8 +1509,8 @@
   const ZB = Zde(5, 2);
   const fig4 = (o = {}) => PLN({
     regiones: [{ puntos: V_CARRO }],
-    rectas: [o.recta ? recta([5, 2, 44], { color: 'f', rotulo: 'Z = 44', en: [6.4, 6], pos: 'ne', desde: o.dRecta }) : null],
-    puntos: [{ x: 0, y: 0 }, { x: 8, y: 0, rotulo: o.valores ? 'Z = 40' : '(8; 0)', pos: 'ne', desde: o.d1 }, { x: 8, y: 2, rotulo: o.valores ? 'Z = 44' : '(8; 2)', pos: 'e', desde: o.d2, color: o.valores ? 'f' : undefined },
+    rectas: [o.recta ? recta([5, 2, 44], { color: 'f', rotulo: o.valores ? undefined : 'Z = 44', en: [6.4, 6], pos: 'ne', desde: o.dRecta }) : null],
+    puntos: [{ x: 0, y: 0, rotulo: o.valores ? 'Z = 0' : undefined, pos: 'ne', desde: o.d4 }, { x: 8, y: 0, rotulo: o.valores ? 'Z = 40' : '(8; 0)', pos: o.valores ? 'nw' : 'ne', desde: o.d1 }, { x: 8, y: 2, rotulo: o.valores ? 'Z = 44' : '(8; 2)', pos: 'e', desde: o.d2, color: o.valores ? 'f' : undefined },
       { x: 6, y: 4, rotulo: o.valores ? 'Z = 38' : '(6; 4)', pos: o.recta ? 'sw' : 'ne', desde: o.d3 }, { x: 0, y: 7, rotulo: o.valores ? 'Z = 14' : '(0; 7)', pos: 'ne', desde: o.d4 }],
     alt: o.valores ? 'La región del carrito con el valor de Z = 5x + 2y en cada vértice: el mayor, 44, en (8; 2)' : 'La región del carrito con sus vértices (0; 0), (8; 0), (8; 2), (6; 4) y (0; 7)',
   });
@@ -1561,14 +1569,14 @@
       pasos: [
         { estado: { corte: 1 }, texto: 'Con Z = 5x + 2y se evalúa cada vértice. En (8; 0), solo emoliente:', ecuacion: ['5·8 + 2·0 = 40'] },
         { estado: { corte: 2 }, texto: 'En (8; 2), los mismos 8 litros de emoliente y 2 de quinua:', ecuacion: ['5·8 + 2·2 = 44'] },
-        { estado: { corte: 3 }, texto: 'En (6; 4) y en (0; 7) hay más quinua, que ahora deja poco:', ecuacion: ['5·6 + 2·4 = 38', SEP, '5·0 + 2·7 = 14'] },
+        { estado: { corte: 3 }, texto: 'En (6; 4) y en (0; 7) hay más quinua, que ahora deja poco. En (0; 0) no hay nada:', ecuacion: ['5·6 + 2·4 = 38', SEP, '5·0 + 2·7 = 14', SEP, '5·0 + 2·0 = 0'] },
         { estado: { corte: 4 }, texto: 'El mayor es 44. La recta de nivel Z = 44 toca la región solo en la esquina (8; 2): un poco más lejos, ya no toca nada.', ecuacion: [Zn, ' máximo = ', MR('44'), ' en (8; 2)'] },
         { estado: { corte: 4, final: true }, texto: 'Por eso basta mirar los vértices: una recta que se desliza sale de un polígono por una esquina. El mínimo, 0, también está en un vértice: el origen.' },
       ],
     },
     regla: {
       texto: 'Método de los vértices. Primero se hallan los vértices de la región factible. Después se evalúa Z en cada uno. El mayor valor es el máximo de Z y el menor, el mínimo. La solución óptima es el vértice; el valor óptimo, su Z. No basta mirar los vértices de los ejes ni el de mayor x.',
-      ecuacion: [...zP(5, 2), SEP, '(8; 0): 40', SEP, '(8; 2): 44', SEP, '(6; 4): 38', SEP, '(0; 7): 14'],
+      ecuacion: [...zP(5, 2), SEP, '(0; 0): 0', SEP, '(8; 0): 40', SEP, '(8; 2): 44', SEP, '(6; 4): 38', SEP, '(0; 7): 14'],
       condicion: 'la región es cerrada, es decir, sus bordes entran; es acotada, es decir, es un polígono que no sigue sin fin hacia ningún lado; y no es vacía.',
       voz: 'Todos los vértices, y se compara.',
       dibujo: fig4({ valores: true, recta: true }),
@@ -1760,9 +1768,10 @@
         { texto: [letra('A'), ' redondea el cruce a (3; 3). ', letra('C'), ' baja el cruce a (2; 2) y no compara. ', letra('D'), ' deja el valor del cruce, 16/3, y ', letra('E'), ' usa (4; 4), que no cumple.'] }],
       [letra('B'), ', ', MR('5')], { alternativas: ['6', '5', '4', '16/3', '8'] }),
     ej(3, 'Máximo y mínimo sin tope', ['En la región de x ≥ 0, y ≥ 0, x + y ≥ 4 y x + 3y ≥ 6, ¿qué valores extremos tiene ', ...zP(2, 3), '?'], [DD.sinTope, DD.vertice, DD.cruce],
-      [{ texto: 'Vértices: (0; 4), el cruce de los dos bordes y (6; 0).', ecuacion: ['2y = 6 − 4 = 2', SEP, 'y = 1', SEP, 'x = 4 − 1 = 3'] }, { texto: 'Z en cada uno:', ecuacion: ['(0; 4): 12', SEP, '(3; 1): 6 + 3 = 9', SEP, '(6; 0): 12'] },
+      [{ texto: 'Vértices: (0; 4), el cruce de los dos bordes y (6; 0). Para el cruce, a x + 3y = 6 se le resta x + y = 4 y se va x:', ecuacion: ['2y = 6 − 4 = 2', SEP, 'y = 1', SEP, 'x = 4 − 1 = 3'] }, { texto: 'Z en cada uno:', ecuacion: ['(0; 4): 12', SEP, '(3; 1): 6 + 3 = 9', SEP, '(6; 0): 12'] },
         { texto: [letra('B'), ' toma un vértice de los ejes. ', letra('C'), ' cambia mínimo por máximo. ', letra('D'), ' cree que sin tope no hay mínimo, y ', letra('E'), ' usa el origen, que no es de la región.'] }],
-      [letra('A'), ', ', MR('mínimo 9, sin máximo')], { alternativas: ['Mínimo 9, sin máximo', 'Mínimo 12, sin máximo', 'Máximo 9, sin mínimo', 'Ni máximo ni mínimo', 'Mínimo 0, sin máximo'] }),
+      [letra('A'), ', ', MR('mínimo 9, sin máximo')], { alternativas: ['Mínimo 9, sin máximo', 'Mínimo 12, sin máximo', 'Máximo 9, sin mínimo', 'Ni máximo ni mínimo', 'Mínimo 0, sin máximo'],
+        figura: PLN({ regiones: [{ puntos: poli([[-1, -1, -4], [-1, -3, -6], ...NONEG], [0, 0, 8, 8]) }], rectas: [recta([1, 1, 4], {}, [0, 0, 8, 8]), recta([1, 3, 6], {}, [0, 0, 8, 8])], alt: 'La región sobre las rectas x + y = 4 y x + 3y = 6, que sigue sin fin hacia arriba y a la derecha' }, [0, 0, 8, 8]) }),
     ej(3, 'El valor de k', ['En una región, los vértices vecinos (6; 2) y (3; 5) son los de mayor valor. ¿Para qué valor de k la función ', Zn, ' = k', Xn, ' + 3', Yn, ' es máxima en todo ese lado?'], [DD.empate, DD.valor, 'k: lo que aporta a Z cada unidad de x'],
       [{ texto: 'Los dos vértices deben empatar:', ecuacion: ['6k + 3·2 = 3k + 3·5', SEP, '6k + 6 = 3k + 15', SEP, '3k = 9', SEP, 'k = 3'] },
         { texto: [letra('A'), ' pasa el 6 sin cambiarle el signo: 3k = 21. ', letra('B'), ' iguala solo los términos con k. ', letra('C'), ' olvida multiplicar por 3 la y: 6k + 2 = 3k + 5. ', letra('E'), ' divide 9 entre 1.'] }],
@@ -1775,7 +1784,7 @@
   const MUNDO_5 = {
     hecho: 'El alimento de las truchas se formula al costo mínimo',
     parrafos: [
-      'Las fábricas de alimento balanceado, como las que abastecen a los criaderos de trucha del lago Titicaca, mezclan harinas, granos y aceites. Cada mezcla debe llegar, por lo menos, a ciertos mínimos de proteína, grasa y energía. La receta se calcula con programación lineal para que salga lo más barata posible.',
+      'Las fábricas de alimento balanceado, como las que abastecen a los criaderos de trucha del lago Titicaca, mezclan harinas, granos y aceites. Cada mezcla debe llegar, por lo menos, a ciertos mínimos de proteína, grasa y energía. La receta suele calcularse con programación lineal para que salga lo más barata posible.',
       'Como las restricciones son mínimos, la región factible no tiene techo: siempre se puede echar más de todo y seguir cumpliendo, y por eso el costo no tiene máximo. Pero hacia abajo la región sí termina en vértices, y en uno de ellos está la mezcla más barata.',
     ],
     pregunta: {
@@ -1792,7 +1801,7 @@
   };
 
   // El juego: Z = px + 4y sobre la región del carrito. Cada vértice muestra su Z; la recta de nivel va por el mayor.
-  const POS5 = ['ne', 'e', 'ne', 'ne'];
+  const POS5 = ['nw', 'sw', 'sw', 'ne'];
   const dibujo5 = v => {
     const Z = Zde(v.p, 4), W = V_CARRO.slice(1), max = Math.max(...W.map(Z));
     return { datos: { ejes: EJN(), regiones: [{ puntos: V_CARRO }],
@@ -1805,7 +1814,7 @@
   const fig5 = (o = {}) => PLN({
     regiones: [{ puntos: REG5, desde: o.dReg }],
     rectas: [recta([1, 1, 6], { desde: o.dReg }),
-      o.niveles ? recta([3, 4, 18], { color: 'f', rotulo: 'Z = 18', en: [2, 3], pos: 'sw', desde: o.d18 }) : null,
+      o.niveles ? recta([3, 4, 18], { color: 'f', rotulo: 'Z = 18', en: [4, 1.5], pos: 'sw', desde: o.d18 }) : null,
       o.niveles ? recta([3, 4, 36], { color: 'f', discontinua: true, rotulo: 'Z = 36', en: [8, 3], pos: 'ne', desde: o.d36 }) : null,
       o.niveles ? recta([3, 4, 60], { color: 'f', discontinua: true, rotulo: 'Z = 60', en: [9.6, 7.8], pos: 'ne', desde: o.d36 }) : null],
     puntos: [{ x: 6, y: 0, rotulo: '(6; 0)', pos: 'ne', desde: o.dReg }, { x: 0, y: 6, rotulo: '(0; 6)', pos: 'ne', desde: o.dReg }],
@@ -1840,7 +1849,7 @@
       },
       voz: 'La región no cambia; la mejor esquina, sí.',
       leyenda: [{ s: 'p', t: 'la ganancia por litro de emoliente' }, { s: FZ('números'), t: 'el valor de Z en cada vértice' }, { s: FZ('recta'), t: 'la recta de nivel del mayor valor' }],
-      controles: [{ id: 'p', etiqueta: 'p: ganancia del emoliente', min: 1, max: 6, paso: 1, inicio: 3, unidad: 'S/', decimales: 0 }],
+      controles: [{ id: 'p', etiqueta: 'p: soles por litro de emoliente', min: 1, max: 6, paso: 1, inicio: 3, unidad: '', decimales: 0 }],
       dibujo: dibujo5,
       lectura: v => { const t = tope5(v.p); return [Zn, ` máximo = ${f(t.max)}, ${t.cuales.length > 1 ? `empate entre ${pt(t.cuales[0])} y ${pt(t.cuales[1])}` : `solo en ${pt(t.cuales[0])}`}`]; },
       minimo: 3,

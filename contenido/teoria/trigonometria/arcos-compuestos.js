@@ -124,7 +124,7 @@
   // ---------- Figuras ----------
   const figP = datos => ({ pieza: 'trig-pos', datos, estado: {} });
   const figC = datos => ({ pieza: 'trig-ct', datos, estado: {} });
-  const figT = datos => ({ pieza: 'trig-plano', datos, estado: {} });
+  const figT = datos => ({ pieza: 'trig-pos', datos, estado: {} });
   const ladoDe = g => (C(g) >= -1e-9 ? (S(g) >= -1e-9 ? 'ne' : 'se') : (S(g) >= -1e-9 ? 'no' : 'so'));
   const arco = (de, a, r, rotulo, extra = {}) => Object.assign({ de, a, r, espiral: 0, flecha: false, color: 'h', rotulo }, extra);
   // La rueda de la fortuna (trig-pos, rueda) de radio 1, sin los nombres de los ejes. A la derecha queda sitio para la
@@ -242,7 +242,7 @@
   function rueda1(a, b) {
     const s = a + b, sa = S(a), sb = S(b), xT = 1.55, tic = y => ({ de: [xT - 0.07, y], a: [xT + 0.07, y], grosor: 'contorno' });
     return RUEDA({ ventana: VR, objeto: { tipo: 'rueda', r: 1, cabina: s },
-      arcos: [arco(0, a, 0.3, 'α'), arco(a, s, 0.46, 'β')],
+      arcos: [arco(0, a, 0.5, 'α'), arco(a, s, 0.78, 'β')],
       segmentos: [{ de: [0, 0], a: [C(a), S(a)], grosor: 'contorno', discontinua: true }, { de: [0, 0], a: [C(s), S(s)], grosor: 'contorno' },
         { de: [C(s), 0], a: [C(s), S(s)], color: 'o' },
         { de: [xT, 0], a: [xT, sa + sb], grosor: 'contorno' }, tic(0), tic(sa), tic(sa + sb)],
@@ -262,7 +262,7 @@
   // Los dos tramos de la altura (Mira): Q es el pie de la perpendicular que baja de P al primer rayo. Se ve desde el
   // paso c0; t1 y t2 son los rótulos de los tramos.
   const VM = { x: [-0.85, 1.45], y: [-0.3, 1.25] };
-  function tramos(a, b, c0, hasta, t1, t2, vert = true) {
+  function tramos(a, b, c0, hasta, t1, t2, vert = true, ladoP) {
     const s = a + b, P = [C(s), S(s)], Q = [C(b) * C(a), C(b) * S(a)], h = hasta === undefined ? {} : { hasta };
     const e = (o, d) => Object.assign(o, { desde: c0 + d }, h);
     const col = vert ? 'o' : 'i';
@@ -274,15 +274,15 @@
         e({ de: [0, 0], a: Q, grosor: 'contorno' }, 1), e({ de: Q, a: P, grosor: 'contorno' }, 1),
         e({ de: pie, a: Q, color: col }, 2),
         e({ de: Q, a: esq, grosor: 'contorno', discontinua: true }, 3), e({ de: esq, a: P, color: col }, 3)],
-      puntos: [e({ x: P[0], y: P[1], color: 'h', rotulo: 'P', lado: s > 90 ? 'no' : 'ne' }, 0), e({ x: Q[0], y: Q[1], rotulo: 'Q', lado: 'se' }, 1), e({ x: 0, y: 0, rotulo: 'O', lado: 'so' }, 0)],
-      rotulos: [e(Object.assign({ texto: t1.texto, color: col }, t1.en), 2), e(Object.assign({ texto: t2.texto, color: col }, t2.en), 3)],
+      puntos: [e({ x: P[0], y: P[1], color: 'h', rotulo: 'P', lado: ladoP || (s > 90 ? 'no' : 'ne') }, 0), e({ x: Q[0], y: Q[1], rotulo: 'Q', lado: 'se' }, 1), e({ x: 0, y: 0, rotulo: 'O', lado: 'so' }, 0)],
+      rotulos: [e(Object.assign({ texto: t1.texto }, t1.en), 2), e(Object.assign({ texto: t2.texto }, t2.en), 3)],
     };
   }
   function juntar(...ts) { const r = { arcos: [], segmentos: [], puntos: [], rotulos: [] }; for (const t of ts) for (const k of Object.keys(r)) r[k].push(...t[k]); return r; }
   const MIRA1 = (Object.assign({ ventana: VM, nombres: ['', ''],
     alt: 'La altura de la canastilla P a 75° se parte en dos tramos: la altura de Q, sen α cos β, y la subida de Q a P, cos α sen β. Al final, el caso de 60° y 60°, con dos tramos iguales' },
-  juntar(tramos(45, 30, 1, 5, { texto: 'sen α cos β', en: { x: 0.66, y: 0.3, ancla: 'start' } }, { texto: 'cos α sen β', en: { x: 0.16, y: 0.8, ancla: 'end' } }),
-    tramos(60, 60, 6, undefined, { texto: '√3/4', en: { x: 0.31, y: 0.2, ancla: 'start' } }, { texto: '√3/4', en: { x: -0.56, y: 0.65, ancla: 'end' } }))));
+  juntar(tramos(45, 30, 1, 5, { texto: 'sen α cos β', en: { x: 0.66, y: 0.3, ancla: 'start' } }, { texto: 'cos α sen β', en: { x: 0.32, y: 1.07, ancla: 'start' } }, true, 'no'),
+    tramos(60, 60, 6, undefined, { texto: '√3/4', en: { x: 0.31, y: 0.1, ancla: 'start' } }, { texto: '√3/4', en: { x: -0.56, y: 0.65, ancla: 'end' } }))));
   // tramos(60, 60, 6, …) nace en el paso 6: sus pasos 7, 8 y 9 no existen; se adelantan todos al 6.
   for (const k of ['arcos', 'segmentos', 'puntos', 'rotulos']) for (const x of MIRA1[k]) if (x.desde > 6) x.desde = 6;
   MIRA1.segmentos = MIRA1.segmentos.filter(x => !(x.desde === 6 && x.hasta === 6));
@@ -467,7 +467,7 @@
       noCoincide: 'Revisemos: con 120° la canastilla ya pasó por arriba y baja. Queda a 0,87, como en 60°.',
     },
     mira: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       datos: MIRA1,
       voz: 'La altura real se arma con dos tramos. Mira de dónde sale cada uno.',
       pasos: [
@@ -484,7 +484,7 @@
       ecuacion: ['sen(', AL, ' + ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' + ', dI('cos '), AL, dO(' sen '), BE, SEP, 'sen 75° = sen 45° cos 30° + cos 45° sen 30°', SEP, 'sen 75° = ', dF('(√6 + √2)/4')],
       condicion: 'α y β son dos ángulos cualesquiera, medidos en la misma unidad.',
       voz: 'Cada seno, con el coseno del otro.',
-      dibujo: { pieza: 'trig-plano', datos: MIRA1, estado: { corte: 5 } },
+      dibujo: { pieza: 'trig-pos', datos: MIRA1, estado: { corte: 5 } },
     },
     mundo: MUNDO1,
     resuelve: { pieza: 'trig-pos', generar: sem => resuelveAgudos('sen', '+', ...ciclo(RES1, sem)) },
@@ -502,7 +502,7 @@
   function rueda2(a, b, sentido) {
     const g = sentido === 'regresa' ? -1 : 1, s = a + g * b;
     return RUEDA({ objeto: { tipo: 'rueda', r: 1, cabina: s },
-      arcos: [arco(0, a, 0.3, 'α'), arco(a, s, 0.46, 'β', { flecha: true })],
+      arcos: [arco(0, a, 0.5, 'α'), arco(a, s, 0.78, 'β', { flecha: true })],
       segmentos: [{ de: [0, 0], a: [C(a), S(a)], grosor: 'contorno', discontinua: true }, { de: [0, 0], a: [C(s), S(s)], grosor: 'contorno' },
         ...(Math.abs(C(s)) > 1e-9 ? [{ de: [0, 0], a: [C(s), 0], color: 'i' }] : []), { de: [C(s), 0], a: [C(s), S(s)], grosor: 'contorno', discontinua: true }],
       puntos: [{ x: C(s), y: S(s), color: 'h', rotulo: 'P', lado: ladoDe(s) }],
@@ -514,7 +514,7 @@
   }
   const MIRA2 = (Object.assign({ ventana: { x: [-0.95, 1.2], y: [-0.3, 1.25] }, nombres: ['', ''],
     alt: 'El avance de la canastilla P a 105° se arma con dos tramos horizontales: el avance de Q, cos α cos β, menos el regreso de Q a P, sen α sen β' },
-  tramos(60, 45, 1, undefined, { texto: 'cos α cos β', en: { x: 0.2, y: 0.25, ancla: 'start' } }, { texto: 'sen α sen β', en: { x: 0.05, y: 1.08, ancla: 'middle' } }, false)));
+  tramos(60, 45, 1, undefined, { texto: 'cos α cos β', en: { x: 0.5, y: 0.66, ancla: 'start' } }, { texto: 'sen α sen β', en: { x: 0.08, y: 1.1, ancla: 'start' } }, false)));
   const EJEMPLOS_2 = [
     { nivel: 1, titulo: 'El coseno de la suma', enunciado: 'Si sen α = 3/5, cos α = 4/5, sen β = 5/13 y cos β = 12/13, ¿cuánto vale cos(α + β)?',
       datos: [D.cosS],
@@ -602,11 +602,13 @@
   const linM = (x1, y1, x2, y2, o = {}) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" style="stroke:${o.c ? `var(--c-${o.c})` : 'currentColor'}" stroke-width="${o.w || 3}" stroke-linecap="round"${o.d ? ' stroke-dasharray="7 6"' : ''}/>`;
   // El panel solar: inclinado β sobre el techo, con el Sol a α de la vertical.
   const FIG_M2 = (() => {
+    // El Sol llega por la izquierda y el panel sube hacia la derecha: mira al Sol, y los rayos le llegan con α − β (lector
+    // en frío, 10 dic: con los rayos por la derecha, el panel le daba la espalda al Sol y el ángulo era α + β).
     const x0 = 60, y0 = 190, L = 150, b = 15, x1 = x0 + L * C(b), y1 = y0 - L * S(b), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, a = 39;
-    const rayo = k => linM(mx + k * 40 * C(b) + 150 * S(a), my - k * 40 * S(b) - 150 * C(a), mx + k * 40 * C(b), my - k * 40 * S(b), { d: true, w: 2 });
+    const rayo = k => linM(mx + k * 40 * C(b) - 150 * S(a), my - k * 40 * S(b) - 150 * C(a), mx + k * 40 * C(b), my - k * 40 * S(b), { d: true, w: 2 });
     return { svg: svgM('0 0 340 230', `${linM(20, y0, 320, y0, { w: 2 })}${linM(x0, y0, x1, y1, { c: 'i', w: 7 })}${linM(x1, y1, x1, y0, { w: 3 })}
       ${rayo(-1)}${rayo(0)}${rayo(1)}${linM(mx, my, mx, my - 120, { w: 1.5 })}
-      ${txtM(mx + 20, my - 96, 'α', { c: 'h', a: 'start' })}${txtM(x0 + 50, y0 - 2, 'β', { c: 'h' })}${txtM(250, 40, 'rayos del Sol', { fs: 14 })}${txtM(x1 + 10, y0 - 14, 'panel', { c: 'i', a: 'start' })}`),
+      ${txtM(mx - 22, my - 96, 'α', { c: 'h', a: 'end' })}${txtM(x0 + 50, y0 - 2, 'β', { c: 'h' })}${txtM(210, 40, 'rayos del Sol', { fs: 14, a: 'start' })}${txtM(x1 + 10, y0 - 14, 'panel', { c: 'i', a: 'start' })}`),
       alt: 'Un panel solar inclinado un ángulo β sobre un techo plano; los rayos del Sol llegan formando un ángulo α con la vertical' };
   })();
   const MUNDO2 = {
@@ -692,7 +694,7 @@
       noCoincide: 'Revisemos: los productos cos 60° cos 30° y sen 60° sen 30° valen √3/4 cada uno; restados dan 0.',
     },
     mira: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       datos: MIRA2,
       voz: 'El avance también tiene dos tramos, pero uno va de regreso.',
       pasos: [
@@ -708,7 +710,7 @@
       ecuacion: ['cos(', AL, ' ± ', BE, ') = ', dI('cos '), AL, dI(' cos '), BE, ' ∓ ', dO('sen '), AL, dO(' sen '), BE, SEP, 'sen(', AL, ' − ', BE, ') = ', dO('sen '), AL, dI(' cos '), BE, ' − ', dI('cos '), AL, dO(' sen '), BE, SEP, 'cos 105° = cos 60° cos 45° − sen 60° sen 45° = ', dF('(√2 − √6)/4')],
       condicion: 'α y β son dos ángulos cualesquiera. En «±» y «∓» se lee arriba con arriba: con la suma va el menos.',
       voz: 'En el coseno, el signo va al revés.',
-      dibujo: { pieza: 'trig-plano', datos: MIRA2, estado: { corte: 4 } },
+      dibujo: { pieza: 'trig-pos', datos: MIRA2, estado: { corte: 4 } },
     },
     mundo: MUNDO2,
     resuelve: { pieza: 'trig-pos', generar: sem => resuelveAgudos(...ciclo(RES2, sem)) },
@@ -727,14 +729,14 @@
   function lampara(a, b, o = {}) {
     const s = a + b, ta = TG(a), tb = TG(b), ts = TG(s), xT = 1.42, tic = y => ({ de: [xT - 0.06, y], a: [xT + 0.06, y], grosor: 'contorno' });
     const hay = s < 89.9 && ts < 1.95;
-    return { ventana: o.ventana || VL, nombres: ['', ''], objeto: { tipo: 'pared', paredes: ['x'], lampara: s },
-      arcos: b ? [arco(0, a, 0.3, o.ra === undefined ? 'α' : o.ra), arco(a, s, 0.46, o.rb === undefined ? 'β' : o.rb)] : [arco(0, a, 0.3, o.ra === undefined ? 'α' : o.ra)],
+    return { ventana: o.ventana || VL, nombres: ['', ''], objeto: { tipo: 'pared', paredes: ['x'], lampara: s, foco: true },
+      arcos: b ? [arco(0, a, 0.45, o.ra === undefined ? 'α' : o.ra), arco(a, s, 0.7, o.rb === undefined ? 'β' : o.rb)] : [arco(0, a, 0.45, o.ra === undefined ? 'α' : o.ra)],
       segmentos: [{ de: [0, 0], a: [1, 0], grosor: 'contorno' },
         ...(b ? [{ de: [0, 0], a: [1, ta], grosor: 'contorno', discontinua: true }] : []),
         hay ? { de: [0, 0], a: [1, ts], grosor: 'contorno' } : { de: [0, 0], a: [1.9 * C(s), 1.9 * S(s)], grosor: 'contorno' },
         ...(hay ? [{ de: [1, 0], a: [1, ts], color: 'o' }] : []),
         ...(o.torre ? [{ de: [xT, 0], a: [xT, ta + tb], grosor: 'contorno' }, tic(0), tic(ta), tic(ta + tb)] : [])].concat(o.segmentos || []),
-      rotulos: [{ x: 0.5, y: -0.14, texto: '1 m' }, { x: -0.12, y: -0.14, texto: 'O' },
+      rotulos: [{ x: 0.5, y: -0.14, texto: '1 m' }, { x: -0.07, y: -0.12, texto: 'O', ancla: 'end' },
         ...(o.torre ? [{ x: xT + 0.1, y: ta / 2, texto: 'tan α', ancla: 'start' }, { x: xT + 0.1, y: ta + tb / 2, texto: 'tan β', ancla: 'start' }] : [])].concat(o.rotulos || []),
       puntos: (hay ? [{ x: 1, y: ts, color: 'o', rotulo: o.rT === undefined ? 'T' : o.rT, lado: 'no' }] : []).concat(o.puntos || []),
       alt: o.alt || `Una lámpara en O frente a una pared a 1 m: el haz giró ${a}° y después ${b}°; la mancha T queda a ${fx(ts)} m de altura y la suma de las dos alturas sueltas es ${fx(ta + tb)} m` };
@@ -999,10 +1001,14 @@
   const VB = { x: [-0.55, 2.55], y: [-0.5, 2.45] };
   function banderin(A, B, o = {}) {
     const c = 2, tA = TG(A), tB = TG(B), x0 = c * tB / (tA + tB), y0 = x0 * tA, k = Math.min(1, 2 / y0), ox = (2 - c * k) / 2;
-    const pA = [ox, 0], pB = [ox + c * k, 0], pC = [ox + x0 * k, y0 * k], r = o.r || ['A', 'B', 'C'];
+    // Cuelga de un cordel (lector en frío, 10 dic: con un palito abajo se leía como un eje): A y B arriba, en el cordel,
+    // y C abajo; a los lados, dos banderines vecinos cortados.
+    const H = 2, pA = [ox, H], pB = [ox + c * k, H], pC = [ox + x0 * k, H - y0 * k], r = o.r || ['A', 'B', 'C'];
+    const vecino = (x1, x2) => [{ de: [x1, H], a: [(x1 + x2) / 2, H - 0.6], grosor: 'contorno' }, { de: [(x1 + x2) / 2, H - 0.6], a: [x2, H], grosor: 'contorno' }];
     return { ventana: VB, ejes: false, nombres: ['', ''], numeros: 0,
-      segmentos: [{ de: pA, a: pB }, { de: pB, a: pC }, { de: pC, a: pA }, { de: [pA[0], -0.42], a: [pA[0], 0], grosor: 'contorno' }],
-      arcos: [arco(0, A, 0.3, r[0], { cx: pA[0], cy: pA[1] }), arco(180 - B, 180, 0.3, r[1], { cx: pB[0], cy: pB[1] }), arco(180 + A, 360 - B, 0.26, r[2], { cx: pC[0], cy: pC[1] })],
+      segmentos: [{ de: [-0.55, H], a: [2.55, H], grosor: 'contorno' }, ...vecino(-0.75, -0.2), ...vecino(2.2, 2.75),
+        { de: pA, a: pB }, { de: pB, a: pC }, { de: pC, a: pA }],
+      arcos: [arco(-A, 0, 0.3, r[0], { cx: pA[0], cy: pA[1] }), arco(180, 180 + B, 0.3, r[1], { cx: pB[0], cy: pB[1] }), arco(B, 180 - A, 0.26, r[2], { cx: pC[0], cy: pC[1] })],
       alt: o.alt || `Un banderín triangular con ángulos A = ${fx(A, 0)}°, B = ${fx(B, 0)}° y C = ${fx(180 - A - B, 0)}°` };
   }
   function lectura4(A, B) {
@@ -1187,13 +1193,13 @@
     titulo: 'Tres ángulos que suman 180°',
     pregunta: '¿Qué tienen de especial las tangentes de los ángulos de un triángulo?',
     temas: ['Suma de tres ángulos', 'Identidades condicionales'],
-    pieza: 'trig-plano',
+    pieza: 'trig-pos',
     aprendizaje: 'Si A + B + C = 180°, la suma de las tres tangentes es su producto; si suman 90°, los productos de a dos suman 1.',
     actividad: 'Cambiar los ángulos de un banderín triangular y comparar dos cuentas con sus tangentes.',
     lee: {
       tarjetas: [
         { titulo: 'Un banderín', texto: 'El banderín del dibujo es un triángulo de cartulina. Sus tres ángulos se llaman A, B y C. Como en todo triángulo, suman 180°: si conoces dos, el tercero ya está decidido.',
-          pieza: 'trig-plano', dibujo: { datos: banderin(50, 70), estado: {} } },
+          pieza: 'trig-pos', dibujo: { datos: banderin(50, 70), estado: {} } },
         { titulo: 'Una condición', texto: 'Una igualdad que vale solo cuando los ángulos cumplen un requisito, como sumar 180°, es una identidad condicional. Fuera de esa condición puede fallar.' },
         { titulo: 'Qué mirar al jugar', texto: 'La lectura hace dos cuentas con las tangentes de los tres ángulos: su suma y su producto. Cambia el banderín y compáralas.' },
       ],
@@ -1236,7 +1242,7 @@
       noCoincide: 'Revisemos: la suma y el producto coinciden solo con 1. Ahí, 2 + 3 + 1 = 6 y 2 · 3 · 1 = 6.',
     },
     mira: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       datos: MIRA4,
       voz: 'La igualdad sale de la tangente de una suma.',
       pasos: [
@@ -1252,12 +1258,12 @@
       ecuacion: ['tan ', dH('A'), ' + tan ', dH('B'), ' + tan ', dH('C'), ' = tan ', dH('A'), ' · tan ', dH('B'), ' · tan ', dH('C'), SEP, '2 + 3 + 1 = 2 · 3 · 1 = ', dF('6')],
       condicion: 'A + B + C = 180° y ninguno mide 90°, para la primera igualdad; A + B + C = 90°, para la segunda.',
       voz: 'Primero mira cuánto suman los tres ángulos.',
-      dibujo: { pieza: 'trig-plano', datos: MIRA4, estado: {} },
+      dibujo: { pieza: 'trig-pos', datos: MIRA4, estado: {} },
     },
     mundo: MUNDO4,
-    resuelve: { pieza: 'trig-plano', generar: sem => resuelveTri(...ciclo(RES4, sem)) },
+    resuelve: { pieza: 'trig-pos', generar: sem => resuelveTri(...ciclo(RES4, sem)) },
     ahoraTu: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       voz: 'Llama t a la tangente que falta y despeja.',
       generar(sem) { return sinRepetir(ciclo([casoTri, casoSumaTri, caso90], sem), sem, tresAngulos); },
     },
@@ -1274,14 +1280,15 @@
     const rot = [];
     if (o.aportes && x > 0) {
       seg.push({ de: [U[0], 0], a: U, color: 'o' }, { de: U, a: [P[0], U[1]], grosor: 'contorno', discontinua: true }, { de: [P[0], U[1]], a: P, color: 'i' });
-      rot.push({ x: U[0] + 0.08, y: U[1] / 2, texto: 'a sen x', color: 'o', ancla: 'start' }, { x: Math.max(P[0], U[0]) + 0.5, y: U[1] + (P[1] - U[1]) / 2 + 0.2, texto: 'b cos x', color: 'i', ancla: 'start' });
+      const yL = P[1] - 0.12, xL = P[0] + (U[0] - P[0]) * (P[1] - yL) / (P[1] - U[1]) + 0.12;
+      rot.push({ x: U[0] + 0.08, y: Math.max(U[1] / 2, 0.2), texto: 'a sen x', color: 'o', ancla: 'start' }, { x: xL, y: yL, texto: 'b cos x', color: 'i', ancla: 'start' });
     }
-    if (o.diagonal) { seg.push({ de: [0, 0], a: P, color: 'f' }); rot.push({ x: P[0] / 2 - 0.12, y: P[1] / 2 + 0.1, texto: 'R', color: 'f', ancla: 'end' }); }
+    if (o.diagonal) { seg.push({ de: [0, 0], a: P, color: 'f' }); rot.push({ x: P[0] * 0.3 - 0.1, y: P[1] * 0.3 + 0.05, texto: 'R', color: 'f', ancla: 'end' }); }
     return { ventana: o.ventana || VRo, nombres: ['', ''], numeros: 0,
       segmentos: seg, rotulos: rot.concat(o.rotulos || []),
       arcos: (x > 0 ? [arco(0, x, 0.45, 'x')] : []).concat(o.diagonal ? [arco(x, x + Math.atan2(b, a) * 180 / PI, 0.75, 'φ')] : []),
       rectas: o.techo ? [{ y: o.techo, rotulo: 'techo' }] : [],
-      puntos: [{ x: P[0], y: P[1], color: 'h', rotulo: 'P', lado: 'n' }, { x: 0, y: 0, rotulo: 'O', lado: 'so' }],
+      puntos: [{ x: P[0], y: P[1], color: 'h', rotulo: 'P', lado: o.ladoP || 'n' }, { x: 0, y: 0, rotulo: 'O', lado: 'so' }],
       alt: o.alt || `Un ropero de ${fx(a, 1)} m por ${fx(b, 1)} m inclinado ${fx(x, 0)}° sobre su esquina O: su esquina más alta, P, está a ${fx(P[1])} m del piso` };
   }
   const lectura5 = x => ['altura de P ≈ ', dO(fx(2 * S(x))), ' + ', dI(fx(1.5 * C(x))), ` ≈ ${fx(2 * S(x) + 1.5 * C(x))} m`];
@@ -1458,13 +1465,13 @@
     titulo: 'Dos aportes, una sola diagonal',
     pregunta: '¿Cuál es el mayor valor de a sen x + b cos x?',
     temas: ['Identidades auxiliares', 'Mayor y menor valor de a sen x + b cos x'],
-    pieza: 'trig-plano',
+    pieza: 'trig-pos',
     aprendizaje: 'a sen x + b cos x = R sen(x + φ), con R = √(a² + b²): va de −R a R, no hasta a + b.',
     actividad: 'Parar un ropero echado y seguir la altura de su esquina.',
     lee: {
       tarjetas: [
         { titulo: 'El ropero echado', texto: 'Un ropero de 2 m de largo y 1,5 m de fondo está echado en el piso. Para pararlo, se gira sobre su esquina O. Mientras gira, su esquina más alta es P.',
-          pieza: 'trig-plano', dibujo: { datos: ropero(20), estado: {} } },
+          pieza: 'trig-pos', dibujo: { datos: ropero(20), estado: {} } },
         { titulo: 'Dos aportes', texto: ['Cuando el ropero está inclinado un ángulo ', X, ', la altura de P tiene dos partes. El largo, a, sube a sen x. El fondo, b, que es perpendicular al largo, sube b cos x.'], ecuacion: ['altura de P = ', dO('a sen '), X, ' + ', dI('b cos '), X] },
         { titulo: 'Qué mirar al jugar', texto: 'Inclina el ropero poco a poco y sigue los dos aportes. Uno crece y el otro se achica.' },
       ],
@@ -1499,12 +1506,12 @@
         { id: 'suma', texto: 'No: en el giro, su esquina llega a 3,5 m', error: 'COMP-SUMA-AB', siFuera: 'No pasa, es cierto. Pero sumar los dos lados da 3,5 m, y el largo y el fondo nunca están los dos verticales a la vez.' },
       ],
       dibujo: { datos: ropero(0, { techo: 2.4, alt: 'El ropero de 2 m por 1,5 m echado en el piso; el techo está a 2,4 m' }), estado: {} },
-      revelar: { datos: ropero(53.13, { techo: 2.4, diagonal: true, alt: 'A medio giro, la diagonal del ropero queda vertical y su esquina P llega a 2,5 m: pasa del techo, que está a 2,4 m' }), estado: {} },
+      revelar: { datos: ropero(53.13, { techo: 2.4, diagonal: true, ladoP: 'no', alt: 'A medio giro, la diagonal del ropero queda vertical y su esquina P llega a 2,5 m: pasa del techo, que está a 2,4 m' }), estado: {} },
       coincide: 'Coincide: la esquina sube hasta la diagonal del ropero, 2,5 m, y choca con el techo.',
       noCoincide: 'Revisemos: a medio giro la diagonal queda vertical. Mide 2,5 m, más que el techo.',
     },
     mira: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       datos: MIRA5,
       voz: 'Los dos aportes son, juntos, la altura de una sola diagonal.',
       pasos: [
@@ -1520,12 +1527,12 @@
       ecuacion: [dO('a sen '), X, ' + ', dI('b cos '), X, ' = ', dF('R'), ' sen(', X, ' + ', FI, ')', SEP, dF('R'), ' = √(a² + b²)', SEP, 'cos ', FI, ' = a/R', SEP, 'sen ', FI, ' = b/R', SEP, '2 sen x + 1,5 cos x = 2,5 sen(x + φ)'],
       condicion: 'a y b son números fijos, no los dos cero, y x recorre todos los ángulos; si x está limitado a un tramo, hay que ver si x + φ llega a 90°.',
       voz: 'El tope es la diagonal, no la suma.',
-      dibujo: { pieza: 'trig-plano', datos: MIRA5, estado: {} },
+      dibujo: { pieza: 'trig-pos', datos: MIRA5, estado: {} },
     },
     mundo: MUNDO5,
-    resuelve: { pieza: 'trig-plano', generar: sem => resuelveAux(...ciclo(RES5, sem)) },
+    resuelve: { pieza: 'trig-pos', generar: sem => resuelveAux(...ciclo(RES5, sem)) },
     ahoraTu: {
-      pieza: 'trig-plano',
+      pieza: 'trig-pos',
       voz: 'Halla primero R; después mira qué te piden.',
       generar(sem) { return sinRepetir(ciclo([casoMax, casoDesp, casoRopero], sem), sem, unaSolaOnda); },
     },
@@ -1617,7 +1624,7 @@
         { texto: 'Deja la mancha a 1 m con el primer giro de 30°.', logrado: v => v.a === 30 && v.b === 15, bien: '30° + 15° = 45°. Las dos tangentes sueltas suman solo unos 0,85.' },
         { texto: 'Deja la mancha a 1,73 m de altura.', logrado: v => v.a + v.b === 60, bien: 'Con 60° en total, la tangente es √3, cerca de 1,73.' },
       ] },
-    { id: 'ondas-libres', titulo: 'El ropero, hasta quedar parado', pieza: 'trig-plano',
+    { id: 'ondas-libres', titulo: 'El ropero, hasta quedar parado', pieza: 'trig-pos',
       consigna: 'Para el ropero del todo y sigue la altura de su esquina P durante el giro.',
       controles: [{ id: 'x', etiqueta: 'inclinación x', color: 'c-h', min: 0, max: 90, paso: 5, inicio: 10, unidad: '°', decimales: 0 }],
       dibujo: v => ({ datos: ropero(v.x, { aportes: true }), estado: {} }),

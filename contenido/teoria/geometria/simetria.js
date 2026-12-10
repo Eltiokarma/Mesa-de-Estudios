@@ -110,6 +110,41 @@
   //   pts: [[id, [x, y], rótulo (sin él, el id; null: sin letra), color, lado en grados, más props]] · ejeV: h (la recta
   //   x = h, en turquesa) · ejeH: k · diag: la recta y = x · segs: [[de, a, props]] · rots, regs, angs, circs: tal cual.
   //   La vista sale de los puntos y de los ejes, con margen; coord: false quita los ejes de coordenadas.
+  // Acomoda los rótulos que no traen lugar fijo (cierre, 10 dic: en las figuras generadas, «P(−1; 5)» caía sobre el eje y,
+  // y «y = 1», sobre los ejes de coordenadas). Prueba lugares alrededor de cada punto, y los dos extremos de cada eje
+  // turquesa, y se queda con el primero que no pisa un trazo, otro rótulo, un punto ni el borde. Ancho como Kit.trazo.
+  const anchoTxt = t => { let w = 0; for (const ch of String(t)) w += /\s/.test(ch) ? 0.28 : /[0-9]/.test(ch) ? 0.56 : /[ilI.,:;'|!]/.test(ch) ? 0.28 : /[mwMW%]/.test(ch) ? 0.82 : 0.55; return w * 16 * 1.05; };
+  function acomoda(d, autoPts, autoRots) {
+    const g = G.geometria(d), trazos = [], cajas = [];
+    if (d.ejes) {
+      trazos.push([[g.X(g.x0), g.Y(0)], [g.X(g.x1) + 8, g.Y(0)]], [[g.X(0), g.Y(g.y0)], [g.X(0), g.Y(g.y1) - 8]]);
+      cajas.push({ x0: g.X(g.x1) - 10, x1: g.X(g.x1) + 4, y0: g.Y(0) - 20, y1: g.Y(0) - 6 }, { x0: g.X(0) + 6, x1: g.X(0) + 20, y0: g.Y(g.y1) - 10, y1: g.Y(g.y1) + 8 });
+    }
+    for (const sg of d.segmentos || []) { const a = g.S(sg.de), b = g.S(sg.a); if (a && b) trazos.push([a, b]); }
+    const pts = (d.puntos || []).filter(q => !q.sinPunto).map(q => [q.id, g.S(q.id)]);
+    const libre = c => c.x0 >= 2 && c.x1 <= 318 && c.y0 >= 2 && c.y1 <= g.alto - 2
+      && !cajas.some(b => !(c.x1 + 2 < b.x0 || b.x1 + 2 < c.x0 || c.y1 + 2 < b.y0 || b.y1 + 2 < c.y0))
+      && !pts.some(([id, p]) => id !== c.id && p && p[0] > c.x0 - 4 && p[0] < c.x1 + 4 && p[1] > c.y0 - 4 && p[1] < c.y1 + 4)
+      && !trazos.some(([a, b]) => { for (let t = 0; t <= 1; t += 0.01) { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; if (x > c.x0 - 2 && x < c.x1 + 2 && y > c.y0 - 2 && y < c.y1 + 2) return true; } return false; });
+    const cajaR = r => { const p = g.S([r.x, r.y, 0]), w = anchoTxt(r.texto), x0 = r.ancla === 'start' ? p[0] : r.ancla === 'end' ? p[0] - w : p[0] - w / 2; return { x0, x1: x0 + w, y0: p[1] - 8, y1: p[1] + 7 }; };
+    for (const r of d.rotulos || []) {
+      const ops = autoRots.has(r) ? r.opciones : [r];
+      const bien = ops.find(x => libre(cajaR(Object.assign({}, r, x)))) || ops[0];
+      Object.assign(r, { x: bien.x, y: bien.y, ancla: bien.ancla }); delete r.opciones;
+      cajas.push(cajaR(r));
+    }
+    const cajaP = (q, lado, lejos) => { const [x, y] = g.S(q.id), a = lado * Math.PI / 180, dl = 15 + lejos, w = anchoTxt(q.rotulo), cx = x + Math.cos(a) * dl, cy = y - Math.sin(a) * dl; return { id: q.id, x0: cx - w / 2, x1: cx + w / 2, y0: cy - 8, y1: cy + 7 }; };
+    const orden = (d.puntos || []).filter(q => q.rotulo).sort((a, b) => autoPts.has(a) - autoPts.has(b));
+    for (const q of orden) {
+      if (autoPts.has(q)) {
+        const w = anchoTxt(q.rotulo), lados = [[q.lado === undefined ? 90 : q.lado, +q.lejos || 0], [90, 0], [-90, 0], [45, 0], [135, 0], [-45, 0], [-135, 0], [0, w / 2 - 8], [180, w / 2 - 8], [90, 12], [-90, 12], [45, 14], [135, 14], [-45, 14], [-135, 14], [0, w / 2 + 6], [180, w / 2 + 6], [90, 26], [-90, 26], [45, 30], [135, 30], [-45, 30], [-135, 30], [0, w / 2 + 22], [180, w / 2 + 22]];
+        const bien = lados.find(([l, j]) => libre(cajaP(q, l, j))) || lados[0];
+        q.lado = bien[0]; if (bien[1]) q.lejos = Math.round(bien[1]); else delete q.lejos;
+      }
+      cajas.push(cajaP(q, q.lado === undefined ? 90 : q.lado, +q.lejos || 0));
+    }
+    return d;
+  }
   function fig2(o) {
     const pts = o.pts || [], xs = [], ys = [];
     for (const p of pts) { xs.push(p[1][0]); ys.push(p[1][1]); }
@@ -118,17 +153,18 @@
     if (o.coord !== false) { xs.push(0); ys.push(0); }
     const m = o.margen === undefined ? 1.6 : o.margen;
     const v = o.vista || { x: [Math.min(...xs) - m, Math.max(...xs) + m], y: [Math.min(...ys) - m, Math.max(...ys) + m] };
-    const puntos = pts.map(([id, p, rot, color, lado, mas]) => Object.assign(pt(id, p, { rotulo: rot === undefined ? id : rot || undefined, color, lado: lado === undefined ? 90 : lado }), mas || {}));
+    const autoPts = new Set(), autoRots = new Set();
+    const puntos = pts.map(([id, p, rot, color, lado, mas]) => { const q = Object.assign(pt(id, p, { rotulo: rot === undefined ? id : rot || undefined, color, lado: lado === undefined ? 90 : lado }), mas || {}); autoPts.add(q); return q; });
     const segmentos = (o.segs || []).map(([de, a, x]) => Object.assign({ de, a }, x)), rotulos = (o.rots || []).slice();
     const eje = (id, a, b, texto, rx, ry, ancla) => {
       puntos.push(pt(`~${id}a`, a, { sinPunto: true }), pt(`~${id}b`, b, { sinPunto: true }));
       segmentos.unshift({ de: `~${id}a`, a: `~${id}b`, color: 'i', grosor: 'variable' });
-      if (texto) rotulos.push({ x: rx, y: ry, texto, color: 'i', ancla });
+      if (texto) { const r = { x: rx, y: ry, texto, color: 'i', ancla }; if (Array.isArray(rx)) { r.opciones = rx.map(([x, y, an]) => ({ x, y, ancla: an })); Object.assign(r, r.opciones[0]); autoRots.add(r); } rotulos.push(r); }
     };
-    if (o.ejeV !== undefined) eje('v', [o.ejeV, v.y[0]], [o.ejeV, v.y[1]], o.rotV === undefined ? `x = ${f(o.ejeV)}` : o.rotV, o.ejeV + 0.25, v.y[1] - 0.5, 'start');
-    if (o.ejeH !== undefined) eje('h', [v.x[0], o.ejeH], [v.x[1], o.ejeH], o.rotH === undefined ? `y = ${f(o.ejeH)}` : o.rotH, v.x[0] + 0.15, o.ejeH - 0.8, 'start');
+    if (o.ejeV !== undefined) eje('v', [o.ejeV, v.y[0]], [o.ejeV, v.y[1]], o.rotV === undefined ? `x = ${f(o.ejeV)}` : o.rotV, [v.y[1] - 0.5, v.y[0] + 0.5, v.y[1] - 1.5, v.y[0] + 1.5, (v.y[0] + v.y[1]) / 2].flatMap(y => [[o.ejeV + 0.25, y, 'start'], [o.ejeV - 0.25, y, 'end']]));
+    if (o.ejeH !== undefined) eje('h', [v.x[0], o.ejeH], [v.x[1], o.ejeH], o.rotH === undefined ? `y = ${f(o.ejeH)}` : o.rotH, [-0.8, 0.8, -1.3, 1.3].flatMap(dy => [[v.x[0] + 0.15, o.ejeH + dy, 'start'], [v.x[1] - 0.15, o.ejeH + dy, 'end'], ...[0.5, 0.25, 0.75].map(t => [v.x[0] + (v.x[1] - v.x[0]) * t, o.ejeH + dy, 'middle'])]));
     if (o.diag) { const a = Math.max(v.x[0], v.y[0]), b = Math.min(v.x[1], v.y[1]); eje('d', [a, a], [b, b], 'y = x', b - 0.2, b - 1.1, 'start'); }
-    return { alt: o.alt, vista: v, cuadricula: { paso: 1 }, ejes: o.coord !== false, alto: o.alto, puntos, segmentos, regiones: o.regs, angulos: o.angs, circulos: o.circs, rotulos };
+    return acomoda({ alt: o.alt, vista: v, cuadricula: { paso: 1 }, ejes: o.coord !== false, alto: o.alto, puntos, segmentos, regiones: o.regs, angulos: o.angs, circulos: o.circs, rotulos }, autoPts, autoRots);
   }
   const pc = (id, p) => `${id}${par(p)}`;
   // El banderín (una marca que no tiene ninguna simetría): con él se ve si la imagen quedó volteada o solo girada. Su
@@ -196,8 +232,8 @@
     return {
       alt: o.alt || 'Una hoja cuadriculada con un doblez inclinado que pasa por (0; 0) y por (4; 4), y el punto P en (5; 1)',
       vista: { x: [-1.6, 7.2], y: [-1.6, 6.8] }, cuadricula: { paso: 1 }, ejes: true, alto: 290,
-      puntos: [pt('P', P, { rotulo: 'P(5; 1)', color: 'o', lado: 90 }), pt('e1', [-1.2, -1.2], { sinPunto: true }), pt('e2', [6.4, 6.4], { sinPunto: true }),
-        ...(o.sol ? [pt('M', M, { rotulo: 'M(3; 3)', lado: 180, lejos: 22, desde: k.m || 0 }), pt('Q', Q, { rotulo: 'P′(1; 5)', color: 'f', lado: 90, desde: k.q || 0 })] : [])],
+      puntos: [pt('P', P, { rotulo: 'P(5; 1)', color: 'o', lado: -90 }), pt('e1', [-1.2, -1.2], { sinPunto: true }), pt('e2', [6.4, 6.4], { sinPunto: true }),
+        ...(o.sol ? [pt('M', M, { rotulo: 'M(3; 3)', lado: 180, lejos: 22, desde: k.m || 0 }), pt('Q', Q, { rotulo: 'P′(1; 5)', color: 'f', lado: 45, desde: k.q || 0 })] : [])],
       segmentos: [{ de: 'e1', a: 'e2', color: 'i', grosor: 'variable' },
         ...(o.sol ? [{ de: 'P', a: 'M', discontinua: true, marcas: 1, desde: k.m || 0 }, { de: 'M', a: 'Q', discontinua: true, marcas: 1, desde: k.q || 0 }] : [])],
       angulos: o.sol ? [{ en: 'M', de: 'e2', a: 'P', color: 'h', desde: k.m || 0 }] : [],
@@ -236,7 +272,7 @@
         ['P estaba 4 arriba de la recta; su simétrico queda 4 abajo.', ['(2; 5) → ', dF('(2; −3)')]]],
       ['P′ = ', dF('(2; −3)')]),
     ej(1, 'Un punto sobre el eje', 'El punto P(−2; 6) se refleja en la recta x = −2. ¿Dónde queda su simétrico?', [D.per, D.xh],
-      fig2({ alt: 'El punto P(−2; 6), que está sobre la recta vertical x = −2', pts: [['P', [-2, 6], pc('P', [-2, 6]), 'o', 0, { lejos: 26 }]], ejeV: -2, rotV: null, rots: [{ x: -1.75, y: 0.9, texto: 'x = −2', color: 'i', ancla: 'start' }], vista: { x: [-5.6, 3.6], y: [-1.6, 7.6] } }),
+      fig2({ alt: 'El punto P(−2; 6), que está sobre la recta vertical x = −2', pts: [['P', [-2, 6], pc('P', [-2, 6]), 'o', 0, { lejos: 26 }]], ejeV: -2, rotV: null, rots: [{ x: -2.25, y: 0.9, texto: 'x = −2', color: 'i', ancla: 'end' }], vista: { x: [-5.6, 3.6], y: [-1.6, 7.6] } }),
       [['P tiene x = −2: está sobre el eje, a distancia cero. Su simétrico queda a distancia cero del otro lado: es el mismo punto.', ['2 · (−2) − (−2) = −2']]],
       ['P′ = ', dF('(−2; 6)'), ', el mismo punto']),
     ej(2, 'El eje inclinado y = x', 'Halla el simétrico de P(6; 2) respecto de la recta y = x, con la perpendicular y el punto medio.', [D.per, D.med, D.pm],
@@ -526,7 +562,7 @@
     return {
       alt: `Un banderín de cartulina y su copia girada media vuelta alrededor del chinche O${par(O)}: O queda en la mitad entre la punta P y su imagen P′, a ${f(d)} de cada una`,
       vista: { x: [-4.8, 8.4], y: [-3.6, 7.4] }, cuadricula: { paso: 1 }, alto: 290,
-      puntos: [pt('O', O, { rotulo: 'O', color: 'i', lado: -45, lejos: 4 }), pt('P', P2, { rotulo: 'P', color: 'o', lado: 90 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: -90 })],
+      puntos: [pt('O', O, { rotulo: 'O', color: 'i', lado: -45, lejos: 4 }), pt('P', P2, { rotulo: 'P', color: 'o', lado: 90 }), pt('Q', Pp, { rotulo: 'P′', color: 'f', lado: Math.round(Math.atan2(Pp[1] - O[1], Pp[0] - O[0]) * 180 / Math.PI) })],
       regiones: [{ puntos: [[-4.7, -3.5], [8.3, -3.5], [8.3, 7.3], [-4.7, 7.3]], opacidad: 0.04, sinBorde: false },
         { puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: img, color: 'f', opacidad: 0.3, sinBorde: false }],
       circulos: [{ centro: META2, r: 0.5, discontinua: true }],
@@ -886,7 +922,7 @@
     return {
       alt: o.alt || `Una mesa vista desde arriba con dos espejos paralelos separados ${f(d)}: el banderín se refleja en el primero y esa imagen, en el segundo; el banderín final queda ${f(2 * d)} a la derecha del original, sin voltear`,
       vista: { x: [-4.6, 4.8], y: [-2.4, 2.6] }, cuadricula: { paso: 1 }, alto: 200,
-      puntos: [pt('P', P3, { rotulo: 'P', color: 'o', lado: 90 }), pt('P1', refV(P3, 0), { rotulo: 'P′', hueco: true, lado: 90 }), pt('P2', refV(refV(P3, 0), d), { rotulo: 'P″', color: 'f', lado: -60, lejos: 4 }),
+      puntos: [pt('P', P3, { rotulo: 'P', color: 'o', lado: 90 }), pt('P1', refV(P3, 0), { rotulo: 'P′', hueco: true, lado: d === 2 ? 0 : 90 }), pt('P2', refV(refV(P3, 0), d), { rotulo: 'P″', color: 'f', lado: d < 2 ? 120 : 30, lejos: 4 }),
         pt('r1', [0, -2.4], { sinPunto: true }), pt('r2', [0, 2.6], { sinPunto: true }), pt('s1', [d, -2.4], { sinPunto: true }), pt('s2', [d, 2.6], { sinPunto: true })],
       regiones: [{ puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: r1, opacidad: 0.04, discontinua: true }, { puntos: r2, color: 'f', opacidad: 0.3, sinBorde: false }],
       segmentos: [{ de: 'r1', a: 'r2', color: 'i', grosor: 'variable' }, { de: 's1', a: 's2', grosor: 'variable' }],

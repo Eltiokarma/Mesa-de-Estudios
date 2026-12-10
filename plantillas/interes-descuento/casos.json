@@ -1,0 +1,318 @@
+{
+  "plantilla": "interes-descuento",
+  "tolerancia": 0.000001,
+  "nota": "Un caso por tipo (18), con la idea de la teoría a la que sirve.",
+  "verificacion": "Etapa 15 (10 dic 2026): los 18 casos se resolvieron aparte desde su entrada, sin el generador (scratchpad de la etapa, aritmetica/casos.py: Python con fracciones exactas, periodo por periodo y por búsqueda donde se puede). 18/18 coinciden.",
+  "casos": [
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "interes-simple"
+      },
+      "entrada": {
+        "idea": "interes-simple",
+        "tipo": "tiempo",
+        "C": 2000,
+        "M": 2240,
+        "r": 8
+      },
+      "esperado": {
+        "respuesta": 18
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "interes-simple"
+      },
+      "entrada": {
+        "idea": "interes-simple",
+        "tipo": "interes",
+        "C": 1200,
+        "r": 4,
+        "per": "semestral",
+        "m": 20
+      },
+      "esperado": {
+        "respuesta": 160
+      }
+    },
+    {
+      "semilla": 4,
+      "opciones": {
+        "idea": "interes-simple"
+      },
+      "entrada": {
+        "idea": "interes-simple",
+        "tipo": "capital",
+        "M": 2400,
+        "r": 4,
+        "t": 5
+      },
+      "esperado": {
+        "respuesta": 2000
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "simple-compuesto"
+      },
+      "entrada": {
+        "idea": "simple-compuesto",
+        "tipo": "capital-c",
+        "M": 6272,
+        "r": 12,
+        "n": 2
+      },
+      "esperado": {
+        "respuesta": 5000
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "simple-compuesto"
+      },
+      "entrada": {
+        "idea": "simple-compuesto",
+        "tipo": "diferencia",
+        "D": 180,
+        "r": 15
+      },
+      "esperado": {
+        "respuesta": 8000
+      }
+    },
+    {
+      "semilla": 6,
+      "opciones": {
+        "idea": "simple-compuesto"
+      },
+      "entrada": {
+        "idea": "simple-compuesto",
+        "tipo": "monto",
+        "C": 2000,
+        "r": 5,
+        "n": 2
+      },
+      "esperado": {
+        "respuesta": 2205
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "tasas"
+      },
+      "entrada": {
+        "idea": "tasas",
+        "tipo": "tea",
+        "j": 10,
+        "per": "semestral"
+      },
+      "esperado": {
+        "respuesta": 10.25
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "tasas"
+      },
+      "entrada": {
+        "idea": "tasas",
+        "tipo": "nominal",
+        "C": 4000,
+        "M": 4840
+      },
+      "esperado": {
+        "respuesta": 20
+      }
+    },
+    {
+      "semilla": 11,
+      "opciones": {
+        "idea": "tasas"
+      },
+      "entrada": {
+        "idea": "tasas",
+        "tipo": "periodos",
+        "C": 10000,
+        "j": 10,
+        "per": "semestral",
+        "n": 2
+      },
+      "esperado": {
+        "respuesta": 11025
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "descuento"
+      },
+      "entrada": {
+        "idea": "descuento",
+        "tipo": "letras",
+        "S": 9100,
+        "r3": 6,
+        "t1": 3,
+        "t2": 6
+      },
+      "esperado": {
+        "respuesta": 5000
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "descuento"
+      },
+      "entrada": {
+        "idea": "descuento",
+        "tipo": "tasa",
+        "V": 5000,
+        "A": 4700,
+        "m": 6,
+        "pq": "trimestral"
+      },
+      "esperado": {
+        "respuesta": 3
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "descuento"
+      },
+      "entrada": {
+        "idea": "descuento",
+        "tipo": "actual",
+        "V": 8000,
+        "r": 12,
+        "per": "anual",
+        "m": 9
+      },
+      "esperado": {
+        "respuesta": 7280
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "descuento-racional"
+      },
+      "entrada": {
+        "idea": "descuento-racional",
+        "tipo": "comercial",
+        "Dr": 450,
+        "r": 3,
+        "per": "trimestral",
+        "m": 9
+      },
+      "esperado": {
+        "respuesta": 490.5
+      }
+    },
+    {
+      "semilla": 2,
+      "opciones": {
+        "idea": "descuento-racional"
+      },
+      "entrada": {
+        "idea": "descuento-racional",
+        "tipo": "nominal-r",
+        "Dc": 110,
+        "Dr": 100
+      },
+      "esperado": {
+        "respuesta": 1100
+      }
+    },
+    {
+      "semilla": 3,
+      "opciones": {
+        "idea": "descuento-racional"
+      },
+      "entrada": {
+        "idea": "descuento-racional",
+        "tipo": "actual-r",
+        "V": 2650,
+        "r": 1.5,
+        "per": "mensual",
+        "m": 4
+      },
+      "esperado": {
+        "respuesta": 2500
+      }
+    },
+    {
+      "semilla": 0,
+      "opciones": {
+        "idea": "vencimiento-comun"
+      },
+      "entrada": {
+        "idea": "vencimiento-comun",
+        "tipo": "cambio",
+        "V": 6000,
+        "rm": 1,
+        "t1": 4,
+        "t2": 10
+      },
+      "esperado": {
+        "respuesta": 6400
+      }
+    },
+    {
+      "semilla": 1,
+      "opciones": {
+        "idea": "vencimiento-comun"
+      },
+      "entrada": {
+        "idea": "vencimiento-comun",
+        "tipo": "dos",
+        "ls": [
+          {
+            "V": 3000,
+            "t": 5
+          },
+          {
+            "V": 1500,
+            "t": 11
+          }
+        ]
+      },
+      "esperado": {
+        "respuesta": 7
+      }
+    },
+    {
+      "semilla": 5,
+      "opciones": {
+        "idea": "vencimiento-comun"
+      },
+      "entrada": {
+        "idea": "vencimiento-comun",
+        "tipo": "tres",
+        "ls": [
+          {
+            "V": 1000,
+            "t": 2
+          },
+          {
+            "V": 1500,
+            "t": 6
+          },
+          {
+            "V": 4000,
+            "t": 7
+          }
+        ]
+      },
+      "esperado": {
+        "respuesta": 6
+      }
+    }
+  ]
+}

@@ -52,10 +52,13 @@
     for (const d of distractores) {
       if (!d || (d.texto === undefined && !Number.isFinite(d.valor))) continue;
       const t0 = d.texto !== undefined ? d.texto : fmt(d.valor), m = String(t0).replace(/\s/g, '').replace('−', '-').match(/-?\d+(?:,\d+)?/);
-      const t = d.texto === undefined && m && Math.abs(Math.abs(+m[0].replace(',', '.')) - Math.abs(d.valor)) > 1e-9 * Math.max(1, Math.abs(d.valor)) ? `unos ${t0}` : t0;
+      // Un valor redondeado se muestra sin «unos» en la opción (si no, «unos» delataría a las incorrectas: Etapa 15),
+      // y con «unos» en la explicación.
+      const aprox = d.texto === undefined && m && Math.abs(Math.abs(+m[0].replace(',', '.')) - Math.abs(d.valor)) > 1e-9 * Math.max(1, Math.abs(d.valor));
+      const t = t0;
       if (vistos.has(t)) continue;
       vistos.add(t);
-      ops.push({ id: d.id, texto: t, error: d.error, valor: d.valor, siFuera: typeof d.siFuera === 'function' ? d.siFuera(t) : d.siFuera });
+      ops.push({ id: d.id, texto: t, error: d.error, valor: d.valor, siFuera: typeof d.siFuera === 'function' ? d.siFuera(aprox ? `unos ${t0}` : t0) : d.siFuera });
     }
     return ops.slice(0, 4);
   }
@@ -239,7 +242,7 @@
     { nivel: 3, titulo: 'Dos contactos seguidos',
       figura: esferas([20, -4, 0], ['A', 'B', 'C']),
       enunciado: ['Tres esferas metálicas iguales tienen A = +20 nC, B = −4 nC y C = 0 nC. A toca a B y se separan; después, B toca a C. ¿Con qué carga queda C?'],
-      alternativas: ['+8 nC', 'unos +5,33 nC', '+4 nC', '+6 nC', '+16 nC'],
+      alternativas: ['+8 nC', '+5,33 nC', '+4 nC', '+6 nC', '+16 nC'],
       datos: [D.mitad, D.conserva],
       solucion: [
         { texto: 'A con B: se reparten 20 − 4 = 16 nC.', ecuacion: [frac('20 + (−4)', '2'), ' = 8 nC cada una'] },
@@ -389,7 +392,7 @@
     mundo: {
       hecho: 'El polen salta al abejorro antes de que lo toque',
       parrafos: [
-        'Al volar, un abejorro roza el aire y pierde electrones: llega a la flor con una pequeña carga positiva, de unas decenas de billonésimas de coulomb. La flor, que está unida al suelo, suele tener una pequeña carga negativa. Los granos de polen, que son livianos, saltan de la flor al cuerpo del insecto.',
+        'Al volar, un abejorro roza el aire y pierde electrones: llega a la flor con una pequeña carga positiva, de unas decenas a unos cientos de billonésimas de coulomb. La flor, que está unida al suelo, suele tener una pequeña carga negativa. Los granos de polen, que son livianos, pueden saltar de la flor al cuerpo del insecto.',
         ['El abejorro no fabricó esa carga: los electrones que le faltan se quedaron en el aire. Y se cuentan igual que en el globo:',
           { linea: ['n = ', frac(['|', qq, '|'], 'e')] },
           'Unos investigadores de la Universidad de Bristol mostraron además que los abejorros sienten esa electricidad de las flores.'],
@@ -405,7 +408,7 @@
         ],
         porque: 'Su carga es positiva porque le faltan electrones. Se divide 3,2 × 10⁻¹¹ C entre 1,6 × 10⁻¹⁹ C: salen 2 × 10⁸, doscientos millones.',
       },
-      fuente: 'Clarke, Whitney, Sutton y Robert, «Detection and Learning of Floral Electric Fields by Bumblebees», Science 340 (2013).',
+      fuente: 'Clarke, Whitney, Sutton y Robert, «Detection and Learning of Floral Electric Fields by Bumblebees», Science 340 (2013); Universidad de Bristol (2021): unos 120 pC por abejorro.',
     },
     resuelve: {
       pieza: 'fis-electro',
@@ -595,19 +598,19 @@
     { nivel: 3, titulo: 'Fuerza neta en línea',
       figura: lineaFig([[0, 8], [3, 4], [6, 2]], { cotas: [{ de: 0, a: 3, texto: '3 cm' }] }),
       enunciado: ['Tres cargas positivas están en línea: 8 nC, 4 nC y 2 nC, cada 3 cm, con la de 4 nC en el medio. ¿Qué fuerza total actúa sobre la del medio?'],
-      alternativas: ['400 μN', '240 μN', '320 μN', '80 μN', '720 μN'],
+      alternativas: ['400 μN', '240 μN', '320 μN', '80 μN', '7,2 μN'],
       datos: [D.coulomb, D.k, D.flechas, D.nC, D.cm, D.muN],
       solucion: [
-        { texto: 'La de 8 nC la empuja hacia un lado:', ecuacion: ['9 × 10⁹ · ', frac('8 × 10⁻⁹ · 4 × 10⁻⁹', '0,03²'), ' = 3,2 × 10⁻⁴ N'] },
-        { texto: 'La de 2 nC la empuja hacia el otro:', ecuacion: ['9 × 10⁹ · ', frac('2 × 10⁻⁹ · 4 × 10⁻⁹', '0,03²'), ' = 8 × 10⁻⁵ N'] },
+        { texto: 'La de 8 nC la empuja hacia un lado:', ecuacion: ['9 × 10⁹ · ', frac('8 × 10⁻⁹ · 4 × 10⁻⁹', '0,03²'), ' = 3,2 × 10⁻⁴ N = 320 μN'] },
+        { texto: 'La de 2 nC la empuja hacia el otro:', ecuacion: ['9 × 10⁹ · ', frac('2 × 10⁻⁹ · 4 × 10⁻⁹', '0,03²'), ' = 8 × 10⁻⁵ N = 80 μN'] },
         { texto: 'Van en contra: se restan.', ecuacion: ['320 − 80 = ', pF('240 μN')] },
-        { texto: '400 μN suma las dos fuerzas aunque son opuestas; 320 μN y 80 μN cuentan una sola; 720 μN divide entre la distancia sin elevarla al cuadrado.' },
+        { texto: '400 μN suma las dos fuerzas aunque son opuestas; 320 μN y 80 μN cuentan una sola; 7,2 μN divide entre la distancia sin elevarla al cuadrado.' },
       ],
       respuesta: [neg('B'), ', ', pF('240 μN'), ', hacia la carga de 2 nC'] },
     { nivel: 3, titulo: 'Dónde queda en equilibrio',
       figura: lineaFig([[1, 9], [11, 4]], { cotas: [{ de: 1, a: 11, texto: '10 cm' }] }),
       enunciado: ['Dos cargas fijas de +9 nC y +4 nC están a 10 cm. Entre ellas se pone una tercera carga. ¿A qué distancia de la de 9 nC queda en equilibrio?'],
-      alternativas: ['5 cm', 'unos 6,92 cm', '4 cm', '6 cm', 'unos 3,08 cm'],
+      alternativas: ['5 cm', '6,92 cm', '4 cm', '6 cm', '3,08 cm'],
       datos: [D.coulomb, D.flechas],
       solucion: [
         { texto: ['Las dos fuerzas sobre la tercera deben medir lo mismo. Con x la distancia a la de 9 nC, y simplificando lo que se repite:'], ecuacion: [frac('9', 'x²'), ' = ', frac('4', '(10 − x)²')] },
@@ -626,12 +629,12 @@
       respuesta: [neg('A'), ', ', pF('250 μN')] },
     { nivel: 3, titulo: 'Una esferita que flota',
       enunciado: ['Una esferita de 9 mg flota quieta 3 cm arriba de otra, fija, que tiene su misma carga. ¿Qué carga tiene cada una?'],
-      alternativas: ['9 nC', 'unos 1,73 nC', '300 nC', 'unos 94,9 nC', '3 nC'],
+      alternativas: ['9 nC', '17,3 nC', '300 nC', '94,9 nC', '3 nC'],
       datos: [D.coulomb, D.k, D.peso, '1 mg = 10⁻⁶ kg', D.cm, D.nC],
       solucion: [
         { texto: 'Está quieta: la fuerza eléctrica iguala a su peso.', ecuacion: [FF, ' = 9 × 10⁻⁶ · 10 = 9 × 10⁻⁵ N'] },
         { texto: 'Se despeja la carga:', ecuacion: [cuad(qq), ' = ', frac('9 × 10⁻⁵ · 0,03²', '9 × 10⁹'), ' = 9 × 10⁻¹⁸ C²', SEP, qq, ' = ', pq('3 nC')] },
-        { texto: '9 nC no saca la raíz; unos 1,73 nC no eleva la distancia al cuadrado; 300 nC deja la distancia en centímetros; unos 94,9 nC toma los 9 mg como 9 × 10⁻³ kg.' },
+        { texto: '9 nC no saca la raíz; unos 17,3 nC no eleva la distancia al cuadrado; 300 nC deja la distancia en centímetros; unos 94,9 nC toma los 9 mg como 9 × 10⁻³ kg.' },
       ],
       respuesta: [neg('E'), ', ', pq('3 nC')] },
     { nivel: 3, titulo: 'Cambian dos cosas',
@@ -648,7 +651,7 @@
   function casoCoulomb(tipo, r, resuelto) {
     if (tipo === 0) {
       const [a, b, d] = r.de(resuelto ? [[3, 4, 6], [2, 8, 4], [6, 5, 3]] : [[2, 5, 3], [4, 5, 3], [4, 9, 6], [3, 6, 9], [5, 8, 6], [2, 9, 3], [8, 9, 6]]);
-      return { tipo, a, b, d, bien: Fmu(a, b, d), err: [90 * a * b / d, 90 * (a + b) / (d * d), Fmu(a, b, d) / 1e4] };
+      return { tipo, a, b, d, bien: Fmu(a, b, d), err: [Fmu(a, b, d) * d / 100, 90 * (a + b) / (d * d), Fmu(a, b, d) / 1e4] };
     }
     if (tipo === 1) return elegir(() => {
       const F0 = r.de(resuelto ? [20, 45] : [8, 12, 18, 36, 72]), k = r.de(resuelto ? [2, 3, 0.5] : [2, 3, 0.5, 1 / 3]);
@@ -656,7 +659,7 @@
       return exacto(bien, 2) && exacto(err[0], 2) && { tipo, F0, k, bien, err, dice: k === 2 ? 'al doble' : k === 3 ? 'al triple' : k === 0.5 ? 'a la mitad' : 'a la tercera parte' };
     });
     const [F, d, q] = r.de(resuelto ? [[360, 3, 6], [62.5, 6, 5], [10, 9, 3]] : [[40, 6, 4], [90, 6, 6], [160, 3, 4], [250, 3, 5], [90, 3, 3]]);
-    return { tipo, F, d, bien: q, err: [q * q, Math.sqrt(F * d / 90), q * q / 2] };
+    return { tipo, F, d, bien: q, err: [q * q, Math.sqrt(F * d / 0.9), q * q / 2] };
   }
 
   const coulomb = {
@@ -817,7 +820,7 @@
             dibujo: parFig(q.a, q.b, q.d, { F: '?' }),
             datos: [D.coulomb, D.k, D.nC, D.cm, D.muN],
             opciones: opciones(q.bien, [
-              { id: 'sin-cuadrado', valor: q.err[0], error: 'EL-R2', siFuera: x => `Multiplicar las cargas está bien, pero la distancia va al cuadrado. Dividiendo entre ${f(q.d)} y no entre ${f(q.d)}² sale ${x}.` },
+              { id: 'sin-cuadrado', valor: q.err[0], error: 'EL-R2', siFuera: x => `Multiplicar las cargas está bien, pero la distancia va al cuadrado. Dividiendo entre ${f(q.d / 100)} m y no entre ${f(q.d / 100)}² sale ${x}.` },
               { id: 'suma', valor: q.err[1], error: 'EL-SUMA-Q', siFuera: x => `Elevar la distancia al cuadrado está bien, pero las cargas se multiplican, no se suman. Sumándolas sale ${x}.` },
               { id: 'cm', valor: q.err[2], error: 'EL-UNID', siFuera: x => `La fórmula está bien, pero k pide la distancia en metros: ${f(q.d)} cm son ${f(q.d / 100)} m. Con centímetros sale ${x}.` },
             ], mN),
@@ -957,7 +960,7 @@
       respuesta: [neg('C'), ', 100 m/s², contra el campo'] },
     { nivel: 3, titulo: 'Dos campos en ángulo recto',
       enunciado: ['Una carga de +3 nC está 3 cm a la izquierda del punto P. Otra, de +4 nC, está 3 cm debajo de P. ¿Cuánto vale el campo en P?'],
-      alternativas: ['70 kN/C', '50 kN/C', '10 kN/C', '35 kN/C', 'unos 26,5 kN/C'],
+      alternativas: ['70 kN/C', '50 kN/C', '10 kN/C', '35 kN/C', '26,5 kN/C'],
       datos: [D.campoQ, D.k, D.nC, D.cm, D.kNC, 'Dos flechas perpendiculares se suman con el teorema de Pitágoras'],
       solucion: [
         { texto: 'Cada carga pone su campo en P:', ecuacion: ['9 × 10⁹ · ', frac('3 × 10⁻⁹', '0,03²'), ' = 30 000 N/C', SEP, '9 × 10⁹ · ', frac('4 × 10⁻⁹', '0,03²'), ' = 40 000 N/C'] },
@@ -992,7 +995,7 @@
   function casoCampo(tipo, r, resuelto) {
     if (tipo === 0) {
       const [Q, d] = r.de(resuelto ? [[6, 3], [2, 6], [8, 4]] : [[4, 6], [4, 3], [8, 6], [5, 3], [6, 6], [9, 9], [3, 3]]);
-      return { tipo, Q, d, bien: EkN(Q, d), err: [90 * Q / d, EkN(Q, d) / 1e4, 90 * Q / (2 * d)] };
+      return { tipo, Q, d, bien: EkN(Q, d), err: [EkN(Q, d) * d / 100, EkN(Q, d) / 1e4, 90 * Q / (2 * d)] };
     }
     if (tipo === 1) return elegir(() => {
       const q = r.de(resuelto ? [2, 5] : [2, 3, 4, 5]) * r.de([1, -1]), E = r.de(resuelto ? [6, 20] : [8, 12, 15, 20]), lado = r.de(LADOS), inv = r() < 0.5;
@@ -1002,7 +1005,7 @@
     return elegir(() => {
       const a = r.de(resuelto ? [2, 6] : [2, 4, 6, 8]), b = r.de(resuelto ? [4, 8] : [2, 4, 6, 8]) * r.de([1, -1]), x = r.de([3, 6]), y = r.de([3, 6]);
       const E1 = EkN(a, x), E2 = EkN(Math.abs(b), y), bien = b > 0 ? Math.abs(E1 - E2) : E1 + E2, otra = b > 0 ? E1 + E2 : Math.abs(E1 - E2);
-      const err = [otra, E1, b > 0 ? Math.abs(90 * a / x - 90 * b / y) : 90 * a / x + 90 * -b / y];
+      const err = [otra, E1, b > 0 ? Math.abs(E1 * x - E2 * y) / 100 : (E1 * x + E2 * y) / 100];
       return bien > 0 && lejos(bien, v => `${f(v)} kN/C`, ...err) && { tipo, a, b, x, y, E1, E2, bien, err, hacia: b < 0 ? 'la carga negativa' : E1 > E2 ? 'la segunda carga' : 'la primera carga' };
     });
   }
@@ -1298,7 +1301,7 @@
       respuesta: [neg('A'), ', ', pV('3600 V')] },
     { nivel: 3, titulo: 'La rapidez al cruzar',
       enunciado: ['Una esferita de 1 mg con +4 nC parte del reposo y cruza una diferencia de potencial de 2000 V, empujada solo por el campo. ¿Con qué rapidez llega?'],
-      alternativas: ['unos 2,83 m/s', '16 m/s', '8 m/s', 'unos 0,13 m/s', '4 m/s'],
+      alternativas: ['2,83 m/s', '16 m/s', '8 m/s', '0,13 m/s', '4 m/s'],
       datos: [D.trabajo, D.cinetica, '1 mg = 10⁻⁶ kg', D.nC],
       solucion: [
         { texto: 'El trabajo del campo se vuelve energía cinética:', ecuacion: ['W = 4 × 10⁻⁹ · 2000 = 8 × 10⁻⁶ J'] },
@@ -1328,7 +1331,7 @@
     { nivel: 3, titulo: 'Un electrón entre placas',
       figura: placasFig({ d: 2, fuente: '300 V', cota: 'd = 2 cm', particula: { en: 0.88, signo: '−' } }),
       enunciado: ['Entre dos placas paralelas, a 2 cm una de otra, hay 300 V. Un electrón parte del reposo junto a la placa negativa. ¿Con qué energía cinética llega a la positiva?'],
-      alternativas: ['2,4 × 10⁻¹⁷ J', '4,8 × 10⁻¹⁷ J', '9,6 × 10⁻¹⁹ J', '2,4 × 10⁻¹⁵ J', 'unos 5,33 × 10⁻²² J'],
+      alternativas: ['2,4 × 10⁻¹⁷ J', '4,8 × 10⁻¹⁷ J', '9,6 × 10⁻¹⁹ J', '2,4 × 10⁻¹⁵ J', '5,33 × 10⁻²² J'],
       datos: [D.trabajo, D.e, D.uniforme, D.cm],
       solucion: [
         { texto: 'El trabajo del campo se vuelve energía cinética. La carga del electrón por los 300 V que cruza:', ecuacion: ['W = 1,6 × 10⁻¹⁹ · 300 = ', neg('4,8 × 10⁻¹⁷ J')] },
@@ -1401,7 +1404,7 @@
       pregunta: 'Dos esferas con +2 nC cada una están a 12 cm. En el punto medio, P, sus campos se anulan: el campo es cero. ¿Cuánto marca allí la sonda de potencial?',
       datos: ['Sola, cada esfera pone 300 V a 6 cm de su centro', D.lejos],
       opciones: [
-        { id: 'c', texto: '600 V', correcta: true },
+        { id: 'c', texto: '600 V: lo de cada esfera se suma', correcta: true },
         { id: 'cero', texto: '0 V, porque el campo es cero', error: 'EL-E0V',
           siFuera: 'Es cierto que los campos se anulan: son flechas iguales y opuestas. Pero el potencial no es una flecha: es un número, y dos números positivos no se anulan.' },
         { id: 'una', texto: '300 V, lo mismo que con una sola', error: 'EL-UNA',
@@ -1441,12 +1444,12 @@
       hecho: 'Una chispa de miles de voltios que casi no duele',
       parrafos: [
         'Al caminar con zapatillas sobre una alfombra en un día seco, tu cuerpo junta carga y puede quedar a varios miles de voltios respecto de una manija de metal, y al tocarla salta una chispa. Suena a mucho, pero un tomacorriente de 220 V es bastante más peligroso.',
-        ['El voltaje es energía por cada coulomb, y en tu cuerpo hay muy poca carga: menos de una millonésima de coulomb. La energía de la chispa es esa carga por la caída de potencial:',
+        ['El voltaje es energía por cada coulomb, y en tu cuerpo hay muy poca carga: alrededor de una millonésima de coulomb, o menos. La energía de la chispa es, como mucho, esa carga por la caída de potencial (en realidad algo menos, porque el voltaje baja mientras la carga se va):',
           { linea: ['W = ', qq, ' · (', VA, ' − ', VB, ')'] },
           'Con tan poca carga, miles de voltios dan apenas milésimas de joule.'],
       ],
       pregunta: {
-        texto: 'En una chispa pasan 2 × 10⁻⁷ C entre tu dedo y una manija, con 5000 V de diferencia. ¿Cuánta energía entrega?',
+        texto: 'En una chispa pasan 2 × 10⁻⁷ C entre tu dedo y una manija, con 5000 V de diferencia. ¿Cuánta energía entrega, como mucho?',
         opciones: [
           { id: 'c', texto: '10⁻³ J', correcta: true },
           { id: 'voltios', texto: '5000 J', error: 'EL-VJ',
@@ -1454,7 +1457,7 @@
           { id: 'divide', texto: '2,5 × 10¹⁰ J', error: 'EL-DIV',
             siFuera: 'Es cierto que hay que usar la carga y el voltaje. Pero se multiplican: dividir el voltaje entre la carga da un número enorme que no es una energía.' },
         ],
-        porque: 'El trabajo es la carga por la diferencia de potencial: 2 × 10⁻⁷ por 5000 da 10⁻³ J, una milésima de joule.',
+        porque: 'Como mucho, la carga por la diferencia de potencial: 2 × 10⁻⁷ por 5000 da 10⁻³ J, una milésima de joule.',
       },
       fuente: 'EOS/ESD Association, «Fundamentals of Electrostatic Discharge», parte 1: voltajes típicos al caminar sobre una alfombra.',
     },
@@ -1637,7 +1640,7 @@
     { nivel: 3, titulo: 'Una asociación mixta',
       figura: mixto(2, 4, 3),
       enunciado: ['Dos condensadores, de 2 μF y 4 μF, están en paralelo entre sí. Ese grupo está en serie con uno de 3 μF. ¿Cuál es la capacidad equivalente?'],
-      alternativas: ['9 μF', 'unos 0,92 μF', 'unos 4,33 μF', '2 μF', '4,5 μF'],
+      alternativas: ['9 μF', '0,92 μF', '4,33 μF', '2 μF', '4,5 μF'],
       datos: [D.serie, D.paralelo],
       solucion: [
         { texto: 'Primero, el grupo en paralelo: 2 + 4 = 6 μF.' },
@@ -1676,7 +1679,7 @@
       respuesta: [neg('A'), ', 3 μF'] },
     { nivel: 3, titulo: 'Tres en serie',
       enunciado: ['Tres condensadores, de 2 μF, 3 μF y 6 μF, están en serie con una fuente de 36 V. ¿Qué voltaje tiene el de 2 μF?'],
-      alternativas: ['12 V', '6 V', 'unos 6,55 V', '36 V', '18 V'],
+      alternativas: ['12 V', '6 V', '6,55 V', '36 V', '18 V'],
       datos: [D.cap, D.serie3, D.muF],
       solucion: [
         { texto: 'La capacidad equivalente:', ecuacion: [frac('1', Ceq), ' = ', frac('1', '2'), ' + ', frac('1', '3'), ' + ', frac('1', '6'), ' = 1', SEP, Ceq, ' = 1 μF'] },
@@ -1744,7 +1747,7 @@
       pregunta: 'Un condensador de 2 μF y uno de 6 μF están en serie con la pila de 12 V. Cada uno guarda 18 μC. ¿Cuál tiene más voltaje entre sus láminas?',
       datos: ['Capacidad: los microcoulombs que guarda por cada voltio', D.muF],
       opciones: [
-        { id: 'c', texto: 'El de 2 μF', correcta: true },
+        { id: 'c', texto: 'El de 2 μF, el de menos capacidad', correcta: true },
         { id: 'grande', texto: 'El de 6 μF, porque tiene más capacidad', error: 'EL-CV',
           siFuera: 'Es cierto que el de 6 μF puede guardar más. Pero los dos guardan los mismos 18 μC: al de más capacidad le basta con menos voltaje para guardarlos.' },
         { id: 'igual', texto: 'Los dos tienen 6 V', error: 'EL-REPARTO',
@@ -1777,22 +1780,22 @@
       hecho: 'La pantalla del celular siente tu dedo como una capacidad',
       parrafos: [
         'Debajo del vidrio de un celular hay una rejilla de líneas conductoras transparentes. Cada cruce de la rejilla es un condensador pequeñísimo, y un circuito mide su capacidad muchas veces por segundo. La pantalla no nota que la aprietas: nota que tocas.',
-        ['Tu cuerpo conduce la electricidad: cuando acercas el dedo, este hace de lámina de un condensador más, conectado junto al del cruce, y la capacidad que mide el circuito cambia:',
+        ['Tu cuerpo conduce la electricidad: cuando acercas el dedo, este se lleva parte del campo que había entre las dos líneas del cruce, y la capacidad que mide el circuito baja un poco:',
           { linea: ['C = ', frac(QQ, DV)] },
           'El celular ubica en qué cruces cambió y así sabe dónde está tu dedo. Por eso no responde a un lápiz de madera ni a un guante grueso.'],
       ],
       pregunta: {
-        texto: 'Un cruce de la pantalla guarda 6 × 10⁻¹² C con 3 V. Con el dedo encima, guarda 9 × 10⁻¹² C con los mismos 3 V. ¿Cuánto cambió su capacidad?',
+        texto: 'Sin el dedo, un cruce de la pantalla guarda 3 × 10⁻¹² C con 3 V. Con el dedo encima, guarda 2,7 × 10⁻¹² C con los mismos 3 V. ¿Cuánto cambió su capacidad?',
         opciones: [
-          { id: 'c', texto: 'Subió de 2 × 10⁻¹² F a 3 × 10⁻¹² F', correcta: true },
+          { id: 'c', texto: 'Bajó de 10⁻¹² F a 9 × 10⁻¹³ F', correcta: true },
           { id: 'igual', texto: 'No cambió: el voltaje es el mismo', error: 'CAP',
-            siFuera: 'Es cierto que el voltaje no cambió. Pero la capacidad es la carga por cada voltio, y con los mismos voltios ahora guarda más carga.' },
-          { id: 'producto', texto: 'Subió de 1,8 × 10⁻¹¹ F a 2,7 × 10⁻¹¹ F', error: 'EL-MULT',
-            siFuera: 'Es cierto que la capacidad sube. Pero es la carga entre el voltaje, no la carga por el voltaje.' },
+            siFuera: 'Es cierto que el voltaje no cambió. Pero la capacidad es la carga por cada voltio, y con los mismos voltios ahora guarda menos carga.' },
+          { id: 'producto', texto: 'Bajó de 9 × 10⁻¹² F a 8,1 × 10⁻¹² F', error: 'EL-MULT',
+            siFuera: 'Es cierto que la capacidad baja. Pero es la carga entre el voltaje, no la carga por el voltaje.' },
         ],
-        porque: 'La capacidad es la carga entre el voltaje: 6 × 10⁻¹² entre 3 da 2 × 10⁻¹² F, y 9 × 10⁻¹² entre 3 da 3 × 10⁻¹² F.',
+        porque: 'La capacidad es la carga entre el voltaje: 3 × 10⁻¹² entre 3 da 10⁻¹² F, y 2,7 × 10⁻¹² entre 3 da 9 × 10⁻¹³ F.',
       },
-      fuente: 'Principio de las pantallas táctiles capacitivas (notas de los fabricantes); las cifras de la pregunta son de ejemplo.',
+      fuente: 'Pantallas capacitivas de capacidad mutua: el dedo baja la capacidad del cruce (patentes de los fabricantes; del orden de 1 pF y un cambio de una décima). Las cifras de la pregunta son de ejemplo.',
     },
     resuelve: {
       pieza: 'fis-circuito',
@@ -1970,7 +1973,7 @@
       respuesta: ['U = ', neg('1000 μJ'), ', un milijoule'] },
     { nivel: 3, titulo: 'Aislado, se separan las placas',
       enunciado: ['Un condensador de placas paralelas guarda 30 μJ. Se desconecta de la fuente y después sus placas se separan al triple de distancia. ¿Cuánta energía guarda ahora?'],
-      alternativas: ['10 μJ', '30 μJ', '90 μJ', '270 μJ', 'unos 3,33 μJ'],
+      alternativas: ['10 μJ', '30 μJ', '90 μJ', '270 μJ', '3,33 μJ'],
       datos: [D.plano, D.uQC, D.conectado],
       solucion: [
         { texto: 'Aislado, la carga no cambia. La capacidad baja a la tercera parte, y está abajo en la fórmula de la energía con la carga: la energía se triplica.', ecuacion: ['U = 30 · 3 = ', neg('90 μJ')] },
@@ -1997,7 +2000,7 @@
       respuesta: [neg('A'), ', 40 μJ'] },
     { nivel: 3, titulo: 'La misma energía con otro condensador',
       enunciado: ['Un condensador de 2 μF está cargado a 60 V. ¿A qué voltaje guarda la misma energía un condensador de 8 μF?'],
-      alternativas: ['15 V', '240 V', '120 V', '30 V', 'unos 42,4 V'],
+      alternativas: ['15 V', '240 V', '120 V', '30 V', '42,4 V'],
       datos: [D.uC, D.muF],
       solucion: [
         { texto: 'La energía del primero:', ecuacion: ['U = ', MEDIO, ' · 2 · 60² = 3600 μJ'] },

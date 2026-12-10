@@ -28,7 +28,7 @@
     {
       "id": "p3",
       "nivel": "básico",
-      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 9 min, chorro bajo 5 min y pausa 3 min. Arranca con el chorro alto. ¿A los cuántos minutos de arrancar empieza la pausa por cuarta vez? Datos: Ciclo: las etapas van siempre en el mismo orden y sin pausas, y al terminar la última vuelve la primera. Alternativas: A) 56 min   B) 82 min   C) 51 min   D) 65 min   E) 68 min",
+      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 9 min, chorro bajo 5 min y pausa 3 min. Arranca con el chorro alto. ¿A los cuántos minutos de arrancar empieza la pausa por cuarta vez? Datos: Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera. Alternativas: A) 56 min   B) 82 min   C) 51 min   D) 65 min   E) 68 min",
       "respuesta": "D) 65 min",
       "pasos": [
         "Una vuelta dura 9 + 5 + 3 = 17 min, y en cada vuelta la pausa llega a los 14 min.",
@@ -72,7 +72,7 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 11 min, chorro bajo 6 min y pausa 4 min. Arranca con el chorro alto. A los 182 minutos de arrancar, ¿cuánto lleva la vuelta que corre? Datos: Ciclo: las etapas van siempre en el mismo orden y sin pausas, y al terminar la última vuelve la primera. Alternativas: A) 35 min   B) 8 min   C) 7 min   D) 161 min   E) 14 min",
+      "enunciado": "Una fuente de la plaza repite este ciclo: chorro alto 11 min, chorro bajo 6 min y pausa 4 min. Arranca con el chorro alto. A los 182 minutos de arrancar, ¿cuánto lleva la vuelta que corre? Datos: Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera. Alternativas: A) 35 min   B) 8 min   C) 7 min   D) 161 min   E) 14 min",
       "respuesta": "E) 14 min",
       "pasos": [
         "Una vuelta dura 11 + 6 + 4 = 21 min.",

@@ -166,7 +166,7 @@
       enunciado: ['Dos esferitas con ', v('q', `+${f(a)} nC`), ' y ', v('q', `+${f(b)} nC`), ' están a ', v('r', `${f(r)} cm`), ' una de otra.'],
       pregunta: ['¿Con qué fuerza se repelen, en micronewtons?'], datos: [D.coulomb, D.k, D.nC, D.cm], correcta: bien, fmt: u('μN', 3), unidad: 'μN',
       errores: [
-        e('EL-R2', 90 * a * b / r, x => `Multiplicar las cargas está bien, pero la distancia va al cuadrado. Sin elevarla sale ${x}.`),
+        e('EL-R2', bien * r / 100, x => `Multiplicar las cargas está bien, pero la distancia va al cuadrado. Sin elevarla sale ${x}.`),
         e('EL-SUMA-Q', 90 * (a + b) / (r * r), x => `Elevar la distancia al cuadrado está bien, pero las cargas se multiplican, no se suman. Sumándolas sale ${x}.`),
         e('EL-UNID', bien / 1e4, x => `La fórmula está bien, pero la distancia va en metros: ${f(r)} cm son ${f(r / 100)} m. Con centímetros sale ${x}.`),
       ],
@@ -200,9 +200,9 @@
       enunciado: ['Una esfera pequeña tiene una carga de ', v('q', `+${f(Q)} nC`), '. Un punto está a ', v('r', `${f(r)} cm`), ' de su centro.'],
       pregunta: ['¿Cuánto vale el campo eléctrico en ese punto, en kN/C?'], datos: [D.campo, D.k, D.nC, D.kNC], correcta: bien, fmt: u('kN/C', 3), unidad: 'kN/C',
       errores: [
-        e('EL-R2', 90 * Q / r, x => `Usar la carga de la esfera está bien, pero la distancia va al cuadrado. Sin elevarla sale ${x}.`),
+        e('EL-R2', bien * r / 100, x => `Usar la carga de la esfera está bien, pero la distancia va al cuadrado. Sin elevarla sale ${x}.`),
         e('EL-DOBLE', 90 * Q / (2 * r), x => `Usar la carga de la esfera está bien, pero elevar al cuadrado no es multiplicar por 2. Con 2 · r sale ${x}.`),
-        e('EL-R2V', 900 * Q / r, x => `Esa cuenta, sin el cuadrado y en voltios, da el potencial. Como campo sale ${x}, que no es.`, ),
+        e('EL-R2V', 900 * Q / r, x => `Esa cuenta, sin el cuadrado, da el potencial en voltios: ${f(900 * Q / r)} V. El campo es otra magnitud: ${x} no es.`),
       ],
       solucion: [[`E = 9 × 10⁹ · ${f(Q)} × 10⁻⁹ / ${f(r / 100)}² = ${f(bien * 1000)} N/C.`], [`Son ${f(bien, 3)} kN/C, alejándose de la esfera.`]],
       _datos: { Q, r },
@@ -218,7 +218,7 @@
       errores: [
         e('ESC', b > 0 ? E1 + E2 : Math.abs(E1 - E2), z => `Los dos campos están bien calculados, pero en P ${b > 0 ? 'van en contra y se restan' : 'apuntan para el mismo lado y se suman'}. Con la otra operación sale ${z}.`),
         e('EL-UNA', E1, z => `El campo de la primera carga está bien: ${z}. Pero la segunda también pone el suyo en P.`),
-        e('EL-R2', b > 0 ? Math.abs(90 * a / x - 90 * b / y) : 90 * a / x - 90 * b / y, z => `Ver hacia dónde apunta cada campo está bien, pero las distancias van al cuadrado. Sin elevarlas sale ${z}.`),
+        e('EL-R2', b > 0 ? Math.abs(E1 * x - E2 * y) / 100 : (E1 * x + E2 * y) / 100, z => `Ver hacia dónde apunta cada campo está bien, pero las distancias van al cuadrado. Sin elevarlas sale ${z}.`),
         e('EL-UNA', E2, z => `El campo de la segunda carga está bien: ${z}. Pero la primera también pone el suyo en P.`),
       ],
       solucion: [[`Campos en P: ${f(E1)} kN/C y ${f(E2)} kN/C.`], [b > 0 ? `Van en contra: ${f(Math.max(E1, E2))} − ${f(Math.min(E1, E2))} = ${f(bien)} kN/C.` : `Los dos apuntan hacia la negativa: ${f(E1)} + ${f(E2)} = ${f(bien)} kN/C.`]],

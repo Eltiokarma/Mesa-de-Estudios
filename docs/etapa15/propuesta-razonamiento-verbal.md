@@ -109,3 +109,9 @@ compatibilidad en 2019-I a 2027-I, `docs/clasificacion-unmsm-admision.md`). Text
 7. **Códigos reutilizados:** RV5 (se juzga por las palabras y no por el sentido) sirve para las dos caras: aceptar lo que
    copia con un dato cambiado y rechazar lo que dice lo mismo con otras palabras. RV34 para quien solo acepta lo escrito.
 8. **Marcas de avance** `prediccionCMP` y `estudiadaCMP` (las dos ideas viejas conservan su id con otra Predice).
+9. **Fugas de la práctica, en total y no por idea** (tercer tramo, 10 dic; decidido por la sesión, Gerson revisa
+   después). Con tres textos por idea, cada texto pesa unos 33 puntos dentro de su idea, así que «azar ± 10» por idea no
+   se puede cumplir en todas las reglas a la vez. La prueba del generador exige ± 10 en total (antes ± 15) y las
+   medidas por idea quedan anotadas en `rutinas/auditoria/razonamiento-verbal.compatibilidad.md`. La salida es subir a
+   cuatro o cinco textos por idea si Gerson quiere el ± 10 también por idea. Descartado: forzar el largo de cada
+   afirmación hasta cuadrar cada idea, porque deja frases artificiales.

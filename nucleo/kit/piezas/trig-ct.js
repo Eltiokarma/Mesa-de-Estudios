@@ -14,7 +14,8 @@
  *     carrete     un carrete de hilo visto de frente: el tambor de radio r (el hilo se enrolla sobre él) y su ala
  *     pedal       el plato de una bicicleta (radio 0,55 r, con dientes), la biela hasta el ángulo pedal (grados) y el pedal
  *     pared       paredes largas, vistas desde arriba: paredes: ['x'] (la recta x = r) y/o 'y' (la recta y = r), con su
- *                 rayado del lado de afuera, y la lámpara de dos haces en el origen
+ *                 rayado del lado de afuera, y la lámpara de dos haces en el origen. Con foco: true (vista de lado,
+ *                 «Suma y diferencia de ángulos», 10 dic): un foco de un solo haz sobre su pie, en vez de la lámpara de dos haces
  *     pileta      el cruce de dos calles (bandas sobre los ejes) con una pileta redonda de radio r en el centro
  *     molino      un aerogenerador: la torre que baja del eje, la góndola y tres aspas de largo r, la primera en aspa (grados)
  *     ventana     una ventana redonda de radio r, con su marco
@@ -87,6 +88,13 @@
     const a = rad(o.lampara || 0), ux = Math.cos(a), uy = -Math.sin(a), px = -uy, py = ux;
     const cono = sg => { const L = R * 1.05, w0 = 8, w1 = R * 0.2;
       return `<path d="M${n(X0 + sg * ux * 15 + px * w0)} ${n(Y0 + sg * uy * 15 + py * w0)}L${n(X0 + sg * ux * L + px * w1)} ${n(Y0 + sg * uy * L + py * w1)}L${n(X0 + sg * ux * L - px * w1)} ${n(Y0 + sg * uy * L - py * w1)}L${n(X0 + sg * ux * 15 - px * w0)} ${n(Y0 + sg * uy * 15 - py * w0)}Z" fill="currentColor" fill-opacity="0.09" stroke="none"/>`; };
+    if (o.foco) {   // un foco de pie, visto de lado: la cabeza abierta hacia el haz, el pie y su base
+      const q = (f, w) => `${n(X0 + ux * f + px * w)} ${n(Y0 + uy * f + py * w)}`;
+      s += cono(1) + `<line x1="${n(X0)}" y1="${n(Y0)}" x2="${n(X0)}" y2="${n(Y0 + 22)}" stroke="currentColor" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<line x1="${n(X0 - 11)}" y1="${n(Y0 + 22)}" x2="${n(X0 + 11)}" y2="${n(Y0 + 22)}" stroke="currentColor" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<path d="M${q(-9, 5)}L${q(14, 10)}L${q(14, -10)}L${q(-9, -5)}Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>`;
+      return s;
+    }
     s += cono(1) + cono(-1);
     const boca = sg => `<path d="M${n(X0 + sg * ux * 6 + px * 5)} ${n(Y0 + sg * uy * 6 + py * 5)}L${n(X0 + sg * ux * 15 + px * 8)} ${n(Y0 + sg * uy * 15 + py * 8)}L${n(X0 + sg * ux * 15 - px * 8)} ${n(Y0 + sg * uy * 15 - py * 8)}L${n(X0 + sg * ux * 6 - px * 5)} ${n(Y0 + sg * uy * 6 - py * 5)}Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2"/>`;
     s += boca(1) + boca(-1) + `<circle cx="${n(X0)}" cy="${n(Y0)}" r="7" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2"/>`;
