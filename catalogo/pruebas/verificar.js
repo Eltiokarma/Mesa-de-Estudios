@@ -1265,6 +1265,15 @@ const V = {
     const p = ps[0];
     return { correcta: p, errores: { 'TRID-SIGNO-DOBLE-signo-del-termino-doble': -p, 'TRID-MITAD-no-divide-entre-2': 2 * p,
       'TRID-SIN-UNO-olvida-el-uno': signo * d.s * d.s / 2 } }; },
+  // aco-01 y aco-02 (reserva, 10 dic, etapa 15: «Suma y diferencia de ángulos»). Cuentas aparte, con Math: aco-01 toma los dos ángulos
+  // agudos con Math.asin y halla el seno de su suma; aco-02 resta los arcos tangentes de las dos visuales. Los errores rehacen la cuenta
+  // con el paso que se salta.
+  'aco-01': d => { const a = Math.asin(d.sa), b = Math.asin(d.sb);
+    return { correcta: Math.sin(a + b), errores: { 'TR16-suma-de-senos-lineal': d.sa + d.sb, 'COMP-SIGNO-resta-los-productos': Math.sin(a - b),
+      'COMP-CRUCE-junta-seno-con-seno': Math.cos(a - b) } }; },
+  'aco-02': d => { const arriba = Math.atan((d.h + d.e) / d.d), abajo = Math.atan(d.h / d.d), t = Math.tan(arriba - abajo);
+    return { correcta: t, errores: { 'TR16-resta-las-tangentes': Math.tan(arriba) - Math.tan(abajo), 'COMP-RAZON-objeto-entre-altura-total': d.e / (d.h + d.e),
+      'COMP-INVIERTE-divide-al-reves': 1 / t } }; },
   'tt-01': d => { const r = motor('transformaciones-trig').sumaAProducto({ fn: 'sen', op: '+', A: d.A, B: d.B }), e = r.errores;
     if (!r.exacto) throw new Error('la suma debe salir exacta');
     return { correcta: r.valor, errores: { 'TR16-suma-de-senos-lineal': e.lineal.valor, 'TT2-semidiferencia-por-semisuma': e.intercambia.valor, 'TT1-olvida-el-2': e.sinDos.valor } }; },
@@ -1334,6 +1343,13 @@ const V = {
   'qui-30': d => { const r = motor('cinetica').perfil({ Ea: d.C - d.R, dH: d.P - d.R });
     return { correcta: r.EaVuelta, errores: { CI5: d.C - d.R, CI12: d.C, 'QM-DH': Math.abs(d.P - d.R) } }; },
   'qui-31': d => ({ correcta: d.v * d.b / d.a, errores: { 'C-E03': d.v, 'QM-COEF-INV': d.v * d.a / d.b, 'QM-VREAC': d.v / d.a } }),
+  // eqq-01 y eqq-02 (reserva, 10 dic, etapa 15: «Equilibrio químico»). El motor de la escena de equilibrio da el cociente
+  // (cociente y constante); aquí se despeja la concentración pedida y se arman los errores: sin la raíz, la mitad en vez
+  // de la raíz y la constante al revés; con moles en vez de concentraciones, sin exponentes y al revés.
+  'eqq-01': d => { const M = motor('equilibrio-quimico'), resto = M.cociente(d.ec, Object.assign({}, d.val, { [d.sp]: 1 })), x2 = d.K / resto;
+    return { correcta: Math.sqrt(x2), errores: { 'QM-SIN-RAIZ': x2, 'QM-MITAD': x2 / 2, 'QM-K-INV': Math.sqrt(1 / (d.K * resto)) } }; },
+  'eqq-02': d => { const M = motor('equilibrio-quimico'), r = M.constante(d.ec, { moles: d.mol, V: d.V }), e = M.leer(d.ec);
+    return { correcta: r.valor, errores: { CON: r.conMoles, 'QM-EXP': r.conc[e.productos[0].sp] / r.conc[e.reactivos[0].sp], 'QM-K-INV': 1 / r.valor } }; },
   'qui-26': d => { const r = motor('gases').dalton(d.mezcla.map(([gas, masa]) => ({ gas, masa })), d.Pt), [a, b] = d.mezcla.map(x => x[0]), mt = d.mezcla[0][1] + d.mezcla[1][1];
     return { correcta: r.gases[a].P, errores: { 'GQ10-fraccion-en-masa': d.mezcla[0][1] / mt * d.Pt, 'QM-DALTON-OTRO': r.gases[b].P, 'QM-DALTON-MITAD': d.Pt / 2 } }; },
 
@@ -1476,6 +1492,30 @@ const V = {
   'td-02': d => {
     const Q = -d.cede, W = -d.comprime;
     return { correcta: Q - W, errores: { T9: Q + W, 'TD-SIGNO': W - Q, T8: Q } };
+  },
+  // est-01 y est-02 (reserva, 10 dic, etapa 15: «Electrostática»). Sin motor: el contacto reparte el total moviendo
+  // carga de a poco hasta igualar; el voltaje en la serie sale de la carga común (Q = C_eq · ΔV; ΔV₁ = Q / C₁).
+  'est-01': d => {
+    let a = d.a, b = d.b;
+    for (let k = 0; k < 200; k++) { const paso = (a - b) / 4; a -= paso; b += paso; }   // dos esferas iguales: se igualan
+    return { correcta: a, errores: { 'EL-SUMA': d.a + d.b, 'EL-SIGNO': (Math.abs(d.a) + Math.abs(d.b)) / 2, EL8: d.a / 2 } };
+  },
+  'est-02': d => {
+    const Q = d.V / (1 / d.C1 + 1 / d.C2);
+    return { correcta: Q / d.C1, errores: { 'EL-CV': Q / d.C2, 'EL-REPARTO': d.V / 2, 'EL-PARALELO': d.V } };
+  },
+
+  // ---------------- Frecuencia de sucesos (etapa 15, 10 dic 2026): se simulan los sucesos uno por uno ----------------
+  'fs-01': d => {
+    // El intervalo, buscado: el paso que hace que N toques tarden T.
+    let paso = 0; for (let x = 0.25; x <= 60 && !paso; x += 0.25) if (Math.abs(x * (d.N - 1) - d.T) < 1e-9) paso = x;
+    let t2 = 0; for (let k = 1; k < d.N2; k++) t2 += paso;
+    return { correcta: t2, errores: { 'FS-E01-regla-de-tres': d.T * d.N2 / d.N, 'RMP1-por-toque': d.N2 * paso, 'RMP1-entre-toques': d.T / d.N * (d.N2 - 1) } };
+  },
+  'fs-02': d => {
+    const veces = f => { let k = 0; for (let y = 0; y <= d.T; y++) if (f(y)) k++; return k; };
+    const juntas = veces(y => y % d.a === 0 && y % d.b === 0);
+    return { correcta: juntas, errores: { 'FS-E08-sin-primera': juntas - 1, 'FS-E10-producto': veces(y => y % (d.a * d.b) === 0), 'FS-E14-uno-solo': veces(y => y % d.a === 0) } };
   },
 
   // ---------------- Aritmética (cuentas exactas, ver arriba) ----------------

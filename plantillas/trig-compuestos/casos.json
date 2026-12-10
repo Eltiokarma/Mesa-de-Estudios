@@ -1,0 +1,457 @@
+{
+ "plantilla": "trig-compuestos",
+ "nota": "Entrada = _datos del generador (con la pregunta tal como la ve el alumno); esperado.texto es la alternativa que el juez propio (juez.js) da por correcta.",
+ "verificacion": "juez.js (10 dic 2026): no usa el generador; lee la pregunta, halla los ángulos con arcos (Math.asin, Math.acos, Math.atan), los máximos y mínimos por barrido de 0,005° y compara cada alternativa con ese valor. La alternativa esperada es la única que el juez acepta.",
+ "casos": [
+  {
+   "semilla": "caso-cuatro-0",
+   "opciones": {
+    "tipo": "cuatro"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "cuatro",
+    "nivel": 1,
+    "pregunta": "Si sen α = 15/17, cos α = 8/17, sen β = 7/25 y cos β = 24/25, ¿cuánto vale sen(α + β)?"
+   },
+   "esperado": {
+    "texto": "416/425"
+   }
+  },
+  {
+   "semilla": "caso-cuatro-1",
+   "opciones": {
+    "tipo": "cuatro"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "cuatro",
+    "nivel": 1,
+    "pregunta": "Si sen α = 21/29, cos α = 20/29, sen β = 15/17 y cos β = 8/17, ¿cuánto vale sen(α + β)?"
+   },
+   "esperado": {
+    "texto": "468/493"
+   }
+  },
+  {
+   "semilla": "caso-reves-0",
+   "opciones": {
+    "tipo": "reves"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "reves",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale sen 95° cos 25° + cos 95° sen 25°?"
+   },
+   "esperado": {
+    "texto": "√3/2"
+   }
+  },
+  {
+   "semilla": "caso-reves-1",
+   "opciones": {
+    "tipo": "reves"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "reves",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale sen 35° cos 25° + cos 35° sen 25°?"
+   },
+   "esperado": {
+    "texto": "√3/2"
+   }
+  },
+  {
+   "semilla": "caso-cuadrante-0",
+   "opciones": {
+    "tipo": "cuadrante"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "cuadrante",
+    "nivel": 3,
+    "pregunta": "Si cos α = −7/25, con α en el cuadrante II, y sen β = 4/5, con β en el cuadrante I, ¿cuánto vale sen(α + β)?"
+   },
+   "esperado": {
+    "texto": "44/125"
+   }
+  },
+  {
+   "semilla": "caso-cuadrante-1",
+   "opciones": {
+    "tipo": "cuadrante"
+   },
+   "entrada": {
+    "idea": "seno-suma",
+    "tipo": "cuadrante",
+    "nivel": 3,
+    "pregunta": "Si cos α = −15/17, con α en el cuadrante II, y sen β = −24/25, con β en el cuadrante IV, ¿cuánto vale sen(α + β)?"
+   },
+   "esperado": {
+    "texto": "416/425"
+   }
+  },
+  {
+   "semilla": "caso-cuatro-cos-0",
+   "opciones": {
+    "tipo": "cuatro-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "cuatro-cos",
+    "nivel": 1,
+    "pregunta": "Si sen α = 21/29, cos α = 20/29, sen β = 8/17 y cos β = 15/17, ¿cuánto vale cos(α + β)?"
+   },
+   "esperado": {
+    "texto": "132/493"
+   }
+  },
+  {
+   "semilla": "caso-cuatro-cos-1",
+   "opciones": {
+    "tipo": "cuatro-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "cuatro-cos",
+    "nivel": 1,
+    "pregunta": "Si sen α = 24/25, cos α = 7/25, sen β = 12/13 y cos β = 5/13, ¿cuánto vale cos(α − β)?"
+   },
+   "esperado": {
+    "texto": "323/325"
+   }
+  },
+  {
+   "semilla": "caso-reves-cos-0",
+   "opciones": {
+    "tipo": "reves-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "reves-cos",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale cos 100° cos 20° − sen 100° sen 20°?"
+   },
+   "esperado": {
+    "texto": "−1/2"
+   }
+  },
+  {
+   "semilla": "caso-reves-cos-1",
+   "opciones": {
+    "tipo": "reves-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "reves-cos",
+    "nivel": 2,
+    "pregunta": "¿Cuánto vale cos 75° cos 45° + sen 75° sen 45°?"
+   },
+   "esperado": {
+    "texto": "√3/2"
+   }
+  },
+  {
+   "semilla": "caso-cuadrante-cos-0",
+   "opciones": {
+    "tipo": "cuadrante-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "cuadrante-cos",
+    "nivel": 3,
+    "pregunta": "Si sen α = 15/17, con α en el cuadrante II, y sen β = 12/13, con β en el cuadrante II, ¿cuánto vale cos(α − β)?"
+   },
+   "esperado": {
+    "texto": "220/221"
+   }
+  },
+  {
+   "semilla": "caso-cuadrante-cos-1",
+   "opciones": {
+    "tipo": "cuadrante-cos"
+   },
+   "entrada": {
+    "idea": "coseno-diferencia",
+    "tipo": "cuadrante-cos",
+    "nivel": 3,
+    "pregunta": "Si sen α = −4/5, con α en el cuadrante III, y sen β = 8/17, con β en el cuadrante II, ¿cuánto vale sen(α − β)?"
+   },
+   "esperado": {
+    "texto": "84/85"
+   }
+  },
+  {
+   "semilla": "caso-tan-0",
+   "opciones": {
+    "tipo": "tan"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "tan",
+    "nivel": 1,
+    "pregunta": "Si tan α = 2 y tan β = 5/2, ¿cuánto vale tan(α + β)?"
+   },
+   "esperado": {
+    "texto": "−9/8"
+   }
+  },
+  {
+   "semilla": "caso-tan-1",
+   "opciones": {
+    "tipo": "tan"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "tan",
+    "nivel": 1,
+    "pregunta": "Si tan α = 4 y tan β = 5/2, ¿cuánto vale tan(α + β)?"
+   },
+   "esperado": {
+    "texto": "−13/18"
+   }
+  },
+  {
+   "semilla": "caso-tan-inv-0",
+   "opciones": {
+    "tipo": "tan-inv"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "tan-inv",
+    "nivel": 2,
+    "pregunta": "Si tan α = 1/5 y tan(α + β) = 4, ¿cuánto vale tan β?"
+   },
+   "esperado": {
+    "texto": "19/9"
+   }
+  },
+  {
+   "semilla": "caso-tan-inv-1",
+   "opciones": {
+    "tipo": "tan-inv"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "tan-inv",
+    "nivel": 2,
+    "pregunta": "Si tan α = 3/4 y tan(α + β) = 5/2, ¿cuánto vale tan β?"
+   },
+   "esperado": {
+    "texto": "14/23"
+   }
+  },
+  {
+   "semilla": "caso-vista-0",
+   "opciones": {
+    "tipo": "vista"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "vista",
+    "nivel": 3,
+    "pregunta": "Sobre un poste de 6 m hay un panel de 4 m de alto. Desde un punto del suelo, a 6 m, ¿cuánto vale la tangente del ángulo θ con que se ve el panel?"
+   },
+   "esperado": {
+    "texto": "1/4"
+   }
+  },
+  {
+   "semilla": "caso-vista-1",
+   "opciones": {
+    "tipo": "vista"
+   },
+   "entrada": {
+    "idea": "tangente-suma",
+    "tipo": "vista",
+    "nivel": 3,
+    "pregunta": "Sobre un muro de 10 m hay un letrero de 2 m de alto. Desde un punto del suelo, a 5 m, ¿cuánto vale la tangente del ángulo θ con que se ve el letrero?"
+   },
+   "esperado": {
+    "texto": "2/29"
+   }
+  },
+  {
+   "semilla": "caso-tercera-0",
+   "opciones": {
+    "tipo": "tercera"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "tercera",
+    "nivel": 1,
+    "pregunta": "En un triángulo ABC, tan A = 2 y tan B = 5/2. ¿Cuánto vale tan C?"
+   },
+   "esperado": {
+    "texto": "9/8"
+   }
+  },
+  {
+   "semilla": "caso-tercera-1",
+   "opciones": {
+    "tipo": "tercera"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "tercera",
+    "nivel": 1,
+    "pregunta": "En un triángulo ABC, tan A = 5/2 y tan B = 2. ¿Cuánto vale tan C?"
+   },
+   "esperado": {
+    "texto": "9/8"
+   }
+  },
+  {
+   "semilla": "caso-suma-tri-0",
+   "opciones": {
+    "tipo": "suma-tri"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "suma-tri",
+    "nivel": 2,
+    "pregunta": "En un triángulo ABC, tan A = 4 y tan B = 3. ¿Cuánto vale tan A + tan B + tan C?"
+   },
+   "esperado": {
+    "texto": "84/11"
+   }
+  },
+  {
+   "semilla": "caso-suma-tri-1",
+   "opciones": {
+    "tipo": "suma-tri"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "suma-tri",
+    "nivel": 2,
+    "pregunta": "En un triángulo ABC, tan A = 5 y tan B = 3/4. ¿Cuánto vale tan A + tan B + tan C?"
+   },
+   "esperado": {
+    "texto": "345/44"
+   }
+  },
+  {
+   "semilla": "caso-noventa-0",
+   "opciones": {
+    "tipo": "noventa"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "noventa",
+    "nivel": 3,
+    "pregunta": "Si A + B + C = 90°, tan A = 1/4 y tan B = 2/3, ¿cuánto vale tan C?"
+   },
+   "esperado": {
+    "texto": "10/11"
+   }
+  },
+  {
+   "semilla": "caso-noventa-1",
+   "opciones": {
+    "tipo": "noventa"
+   },
+   "entrada": {
+    "idea": "tres-angulos",
+    "tipo": "noventa",
+    "nivel": 3,
+    "pregunta": "Si A + B + C = 90°, tan A = 3/4 y tan B = 2/7, ¿cuánto vale tan C?"
+   },
+   "esperado": {
+    "texto": "22/29"
+   }
+  },
+  {
+   "semilla": "caso-maximo-0",
+   "opciones": {
+    "tipo": "maximo"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "maximo",
+    "nivel": 1,
+    "pregunta": "¿Cuál es el menor valor de E = 12 sen x + 9 cos x, cuando x recorre todos los ángulos?"
+   },
+   "esperado": {
+    "texto": "−15"
+   }
+  },
+  {
+   "semilla": "caso-maximo-1",
+   "opciones": {
+    "tipo": "maximo"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "maximo",
+    "nivel": 1,
+    "pregunta": "¿Cuál es el menor valor de E = 15 sen x − 8 cos x, cuando x recorre todos los ángulos?"
+   },
+   "esperado": {
+    "texto": "−17"
+   }
+  },
+  {
+   "semilla": "caso-desplazado-0",
+   "opciones": {
+    "tipo": "desplazado"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "desplazado",
+    "nivel": 2,
+    "pregunta": "¿Cuál es el menor valor de E = 20 sen x + 21 cos x + 3?"
+   },
+   "esperado": {
+    "texto": "−26"
+   }
+  },
+  {
+   "semilla": "caso-desplazado-1",
+   "opciones": {
+    "tipo": "desplazado"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "desplazado",
+    "nivel": 2,
+    "pregunta": "¿Cuál es el mayor valor de E = 21 sen x + 20 cos x + 6?"
+   },
+   "esperado": {
+    "texto": "35"
+   }
+  },
+  {
+   "semilla": "caso-ropero-0",
+   "opciones": {
+    "tipo": "ropero"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "ropero",
+    "nivel": 3,
+    "pregunta": "Un ropero de 1,2 m de alto y 1,6 m de fondo está echado. Al pararlo girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
+   },
+   "esperado": {
+    "texto": "2,0 m"
+   }
+  },
+  {
+   "semilla": "caso-ropero-1",
+   "opciones": {
+    "tipo": "ropero"
+   },
+   "entrada": {
+    "idea": "una-sola-onda",
+    "tipo": "ropero",
+    "nivel": 3,
+    "pregunta": "Una refrigeradora de 1,8 m de alto y 2,4 m de fondo está echada. Al pararla girando sobre una esquina, ¿hasta qué altura sube su esquina más alta?"
+   },
+   "esperado": {
+    "texto": "3,0 m"
+   }
+  }
+ ]
+}

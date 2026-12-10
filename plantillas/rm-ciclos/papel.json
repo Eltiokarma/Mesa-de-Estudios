@@ -5,6 +5,7 @@
     {
       "id": "p1",
       "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
+      "datos": ["La lista se repite sin pausas y siempre en el mismo orden.", "1 h = 60 min."],
       "nivel": "básico",
       "enunciado": "En una fiesta de Puno suena sin pausas esta lista, que se repite: Huaino (5 min), Saya (3 min), Morenada (4 min), Tondero (6 min) y Cumbia (2 min). A las 9:00 p. m. el Tondero lleva 2 min sonando. ¿Qué canción suena a las 2:00 a. m.?",
       "respuesta": "El Tondero.",
@@ -19,6 +20,7 @@
     {
       "id": "p2",
       "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
+      "datos": ["Marcas equidistantes: hay la misma distancia entre dos marcas vecinas.", "Sentido antihorario: al revés de como giran las agujas del reloj."],
       "nivel": "básico",
       "enunciado": "Una pista circular tiene 16 marcas equidistantes, numeradas del 1 al 16 en sentido horario, con 25 m entre marcas vecinas. Una ciclista parte de la marca 13 y recorre 3025 m en sentido antihorario. ¿En qué marca termina?",
       "respuesta": "En la marca 4.",
@@ -32,6 +34,7 @@
     {
       "id": "p3",
       "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
+      "datos": ["Sentido horario: como giran las agujas del reloj.", "Después de la última casilla sigue la casilla 1."],
       "nivel": "intermedio",
       "enunciado": "Un tablero circular tiene 20 casillas numeradas del 1 al 20 en sentido horario. La ficha A está en la casilla 3 y la ficha B en la 15. En cada jugada, A avanza 7 casillas y B avanza 3, las dos en sentido horario. ¿Al final de qué jugada coinciden por primera vez?",
       "respuesta": "Al final de la jugada 3.",
@@ -120,6 +123,7 @@
     {
       "id": "p9",
       "unidades": ["razonamiento-matematico.frecuencia-de-sucesos"],
+      "datos": ["Cada día sube primero; si no llegó arriba, de noche resbala."],
       "nivel": "básico",
       "enunciado": "Una lagartija sube por una pared de 30 m. De día sube 7 m y de noche resbala 4 m. Si empieza el día 1 por la mañana desde el suelo, ¿qué día llega arriba?",
       "respuesta": "El día 9.",

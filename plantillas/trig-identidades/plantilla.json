@@ -3,8 +3,7 @@
   "titulo": "Ángulo doble, triple y condiciones entre ángulos",
   "formato": "predicciones",
   "unidades": [
-    "trigonometria.arcos-multiples",
-    "trigonometria.arcos-compuestos"
+    "trigonometria.arcos-multiples"
   ],
   "estado": "borrador",
   "version": "0.1.0",

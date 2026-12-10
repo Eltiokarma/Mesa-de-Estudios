@@ -3615,6 +3615,138 @@
           }
         ]
       }
+    },
+    {
+      "par": "est-01",
+      "plantilla": "fis-electro",
+      "unidad": "fisica.electrostatica",
+      "nombreUnidad": "Electrostática",
+      "mide": "Dos esferas metálicas iguales que se tocan se reparten por mitades la suma de sus cargas, contada con signos",
+      "A": {
+        "enunciado": "Dos esferas metálicas iguales, sobre soportes de plástico, tienen +14 nC y −6 nC. Se tocan y se separan. ¿Con qué carga queda cada una? Datos: dos esferas metálicas iguales que se tocan quedan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
+        "datos": {
+          "a": 14,
+          "b": -6
+        },
+        "opciones": [
+          {
+            "texto": "+8 nC",
+            "valor": 8,
+            "error": "EL-SUMA"
+          },
+          {
+            "texto": "+4 nC",
+            "valor": 4,
+            "correcta": true
+          },
+          {
+            "texto": "+10 nC",
+            "valor": 10,
+            "error": "EL-SIGNO"
+          },
+          {
+            "texto": "+7 nC",
+            "valor": 7,
+            "error": "EL8"
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Dos esferas metálicas iguales, sobre soportes de plástico, tienen −10 nC y +4 nC. Se tocan y se separan. ¿Con qué carga queda cada una? Datos: dos esferas metálicas iguales que se tocan quedan con la misma carga; en un sistema aislado, la suma de las cargas no cambia.",
+        "datos": {
+          "a": -10,
+          "b": 4
+        },
+        "opciones": [
+          {
+            "texto": "−5 nC",
+            "valor": -5,
+            "error": "EL8"
+          },
+          {
+            "texto": "+7 nC",
+            "valor": 7,
+            "error": "EL-SIGNO"
+          },
+          {
+            "texto": "−3 nC",
+            "valor": -3,
+            "correcta": true
+          },
+          {
+            "texto": "−6 nC",
+            "valor": -6,
+            "error": "EL-SUMA"
+          }
+        ]
+      }
+    },
+    {
+      "par": "est-02",
+      "plantilla": "fis-electro",
+      "unidad": "fisica.electrostatica",
+      "nombreUnidad": "Electrostática",
+      "mide": "En una serie de condensadores la carga es la misma y el voltaje se reparte al revés que la capacidad: el de menos capacidad se lleva más",
+      "A": {
+        "enunciado": "Un condensador de 3 μF y uno de 9 μF, sin carga, se conectan en serie a una fuente de 36 V. ¿Qué voltaje queda en el de 3 μF? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
+        "datos": {
+          "C1": 3,
+          "C2": 9,
+          "V": 36
+        },
+        "opciones": [
+          {
+            "texto": "9 V",
+            "valor": 9,
+            "error": "EL-CV"
+          },
+          {
+            "texto": "18 V",
+            "valor": 18,
+            "error": "EL-REPARTO"
+          },
+          {
+            "texto": "36 V",
+            "valor": 36,
+            "error": "EL-PARALELO"
+          },
+          {
+            "texto": "27 V",
+            "valor": 27,
+            "correcta": true
+          }
+        ]
+      },
+      "B": {
+        "enunciado": "Un condensador de 8 μF y uno de 24 μF, sin carga, se conectan en serie a una fuente de 40 V. ¿Qué voltaje queda en el de 8 μF? Datos: capacidad C = Q / ΔV; en serie, 1 / C_eq = 1 / C₁ + 1 / C₂ y todos guardan la misma carga.",
+        "datos": {
+          "C1": 8,
+          "C2": 24,
+          "V": 40
+        },
+        "opciones": [
+          {
+            "texto": "30 V",
+            "valor": 30,
+            "correcta": true
+          },
+          {
+            "texto": "40 V",
+            "valor": 40,
+            "error": "EL-PARALELO"
+          },
+          {
+            "texto": "10 V",
+            "valor": 10,
+            "error": "EL-CV"
+          },
+          {
+            "texto": "20 V",
+            "valor": 20,
+            "error": "EL-REPARTO"
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,387 @@
+{
+ "plantilla": "equilibrio-practica",
+ "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
+ "verificacion": "Script aparte (10 dic 2026, scratchpad quimica/verif/casos.js con esperado.js): de cada caso se toman solo las entradas (_datos y el texto del problema) y la respuesta se calcula sin el generador ni los motores: la ecuación se lee como texto, Kc, Kp y Q se arman con sus exponentes dejando fuera lo que no es gas, Δn se cuenta, y el sentido sale de comparar Q con Kc, de Δn o del signo de ΔH. En «afirmacion» la correcta se leyó contra la regla de la idea 1.",
+ "casos": [
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "meseta"
+   },
+   "esperado": {
+    "respuesta": "Desde el minuto 6"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "meseta"
+   },
+   "esperado": {
+    "respuesta": "Desde el minuto 12"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "velocidad-inversa"
+   },
+   "esperado": {
+    "respuesta": "0,06 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "velocidad-inversa"
+   },
+   "esperado": {
+    "respuesta": "0,04 mol/(L·min)"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "afirmacion"
+   },
+   "esperado": {
+    "respuesta": "Las dos reacciones siguen, con la misma velocidad"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "equilibrio-dinamico",
+    "tipo": "afirmacion"
+   },
+   "esperado": {
+    "respuesta": "Unas moléculas de N₂O₄ se parten mientras otras se vuelven a formar"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "kc-directa"
+   },
+   "esperado": {
+    "respuesta": "0,36"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "kc-directa"
+   },
+   "esperado": {
+    "respuesta": "0,08"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "heterogeneo"
+   },
+   "esperado": {
+    "respuesta": "1,6"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "heterogeneo"
+   },
+   "esperado": {
+    "respuesta": "1,6"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "despejar"
+   },
+   "esperado": {
+    "respuesta": "0,3 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "despejar"
+   },
+   "esperado": {
+    "respuesta": "1 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "ecuacion-derivada"
+   },
+   "esperado": {
+    "respuesta": "2,78"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "ecuacion-derivada"
+   },
+   "esperado": {
+    "respuesta": "5"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "sentido"
+   },
+   "esperado": {
+    "respuesta": "Q = 0,09; hacia los productos"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "sentido"
+   },
+   "esperado": {
+    "respuesta": "Q = 10; hacia los productos"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "tras-agregar"
+   },
+   "esperado": {
+    "respuesta": "Q = 1,44; hacia los reactivos"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "tras-agregar"
+   },
+   "esperado": {
+    "respuesta": "Q = 1; hacia los productos"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "q-moles"
+   },
+   "esperado": {
+    "respuesta": "Q = 0,72; hacia los reactivos"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "cociente-q",
+    "tipo": "q-moles"
+   },
+   "esperado": {
+    "respuesta": "Q = 0,08; hacia los productos"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "tabla-avance"
+   },
+   "esperado": {
+    "respuesta": "0,4 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "tabla-avance"
+   },
+   "esperado": {
+    "respuesta": "0,15 mol/L"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "alfa-tabla"
+   },
+   "esperado": {
+    "respuesta": "α = 0,4"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "alfa-tabla"
+   },
+   "esperado": {
+    "respuesta": "α = 0,5"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "kc-alfa"
+   },
+   "esperado": {
+    "respuesta": "0,1"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "grado-reaccion",
+    "tipo": "kc-alfa"
+   },
+   "esperado": {
+    "respuesta": "0,36"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "kp-directa"
+   },
+   "esperado": {
+    "respuesta": "1,6"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "kp-directa"
+   },
+   "esperado": {
+    "respuesta": "0,9"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "kp-de-kc"
+   },
+   "esperado": {
+    "respuesta": "16,4"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "kp-de-kc"
+   },
+   "esperado": {
+    "respuesta": "3,36"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "parcial-total"
+   },
+   "esperado": {
+    "respuesta": "2"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "presiones-kp",
+    "tipo": "parcial-total"
+   },
+   "esperado": {
+    "respuesta": "8"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "volumen"
+   },
+   "esperado": {
+    "respuesta": "Hacia los productos; Kc no cambia"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "volumen"
+   },
+   "esperado": {
+    "respuesta": "No se desplaza; Kc no cambia"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "temperatura"
+   },
+   "esperado": {
+    "respuesta": "Kc aumenta; hacia los productos"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "temperatura"
+   },
+   "esperado": {
+    "respuesta": "Kc disminuye; hacia los reactivos"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "varios-cambios"
+   },
+   "esperado": {
+    "respuesta": "Solo III"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "le-chatelier",
+    "tipo": "varios-cambios"
+   },
+   "esperado": {
+    "respuesta": "I y III"
+   }
+  }
+ ]
+}

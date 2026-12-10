@@ -1,0 +1,181 @@
+{
+ "descripcion": "Casos de plantillas/compatibilidad (etapa 15, 10 dic). La entrada (tipo e ítem) la da el generador con esa semilla; la respuesta esperada sale de la clave escrita aparte leyendo cada texto del banco (CLAVE en generador.test.js), no de la marca del generador.",
+ "casos": [
+  {
+   "semilla": "caso-0",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "gimnasio"
+   },
+   "esperado": {
+    "texto": "Un niño de 10 años necesita ir acompañado."
+   }
+  },
+  {
+   "semilla": "caso-1",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "botica"
+   },
+   "esperado": {
+    "texto": "La botica atiende también los domingos."
+   }
+  },
+  {
+   "semilla": "caso-2",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "gimnasio"
+   },
+   "esperado": {
+    "texto": "Un niño de 10 años necesita ir acompañado."
+   }
+  },
+  {
+   "semilla": "caso-3",
+   "idea": "cuatro-casillas",
+   "entrada": {
+    "tipo": "casillas-examen",
+    "item": "botica"
+   },
+   "esperado": {
+    "texto": "La botica atiende también los domingos."
+   }
+  },
+  {
+   "semilla": "caso-4",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "guardia"
+   },
+   "esperado": {
+    "texto": "El miércoles, Mario descansa."
+   }
+  },
+  {
+   "semilla": "caso-5",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "guardia"
+   },
+   "esperado": {
+    "texto": "El miércoles, Mario descansa."
+   }
+  },
+  {
+   "semilla": "caso-6",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito-examen",
+    "item": "guardia"
+   },
+   "esperado": {
+    "texto": "El miércoles, Mario descansa."
+   }
+  },
+  {
+   "semilla": "caso-7",
+   "idea": "choque-implicito",
+   "entrada": {
+    "tipo": "implicito",
+    "item": "guardia"
+   },
+   "esperado": {
+    "texto": "El miércoles, Mario descansa."
+   }
+  },
+  {
+   "semilla": "caso-8",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-9",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-10",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance-examen",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-11",
+   "idea": "alcance",
+   "entrada": {
+    "tipo": "alcance",
+    "item": "colectivos"
+   },
+   "esperado": {
+    "texto": "Un colectivo a Ilave salió a las 10 de la noche."
+   }
+  },
+  {
+   "semilla": "caso-12",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-13",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal-examen",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-14",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  },
+  {
+   "semilla": "caso-15",
+   "idea": "idea-principal",
+   "entrada": {
+    "tipo": "principal",
+    "item": "pilas"
+   },
+   "esperado": {
+    "texto": "Las pilas usadas pueden ir al tacho de siempre."
+   }
+  }
+ ]
+}

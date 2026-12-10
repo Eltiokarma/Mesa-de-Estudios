@@ -1,0 +1,87 @@
+{
+  "titulo": "Simetría: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "El punto P(−3; −6) se refleja en la recta x = 4. ¿Cuál es la abscisa (la x) de su simétrico P′? Datos: Simétrico respecto de una recta: P′ está en la perpendicular al eje por P, a igual distancia y del otro lado. Respecto de la recta x = h: (x; y) → (2h − x; y). Respecto de la recta y = k: (x; y) → (x; 2k − y). Alternativas: A) 11   B) 14   C) 7   D) 3   E) 4",
+      "respuesta": "A) 11",
+      "pasos": [
+        "El eje es vertical: la y no cambia y la x pasa al otro lado, a la misma distancia.",
+        "2 · 4 − (−3) = 11."
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "El punto P(1; −2) tiene su simétrico P′ respecto del punto O(−3; 2). ¿Cuál es la ordenada (la y) de P′? Datos: Simétrico respecto de un punto O: O es el punto medio de PP′. Respecto del punto O(h; k): (x; y) → (2h − x; 2k − y). Alternativas: A) 10   B) 14   C) 2   D) 6   E) 4",
+      "respuesta": "D) 6",
+      "pasos": [
+        "O queda en la mitad de PP′: la y de P′ es dos veces la de O menos la de P.",
+        "2 · 2 − (−2) = 6."
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Dos espejos paralelos están separados 60 cm. Una figura se refleja en uno, y esa imagen, en el otro. ¿Cuánto quedó trasladada la figura? Datos: Dos reflejos en ejes paralelos separados d: una traslación de 2d, del primer eje hacia el segundo. Dos reflejos en ejes que se cortan en O con ángulo θ: un giro de 2θ alrededor de O. Alternativas: A) 120 cm   B) 60 cm   C) 30 cm   D) 180 cm   E) 240 cm",
+      "respuesta": "A) 120 cm",
+      "pasos": [
+        "Ejes paralelos: los dos reflejos son una traslación del doble de la separación.",
+        "2 · 60 = 120 cm."
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "El punto P(−3; 1; −4) se refleja en el plano horizontal z = 5. ¿Cuál es la altura (la z) de su simétrico P′? Datos: Coordenadas en el espacio: (x; y; z); el piso es el plano xy y z es la altura. Simétrico respecto de un plano: P′ está en la perpendicular al plano por P, a igual distancia y del otro lado. Respecto del plano xy: (x; y; z) → (x; y; −z). Respecto del plano horizontal z = c: (x; y; z) → (x; y; 2c − z). Alternativas: A) 14   B) 9   C) 10   D) 4   E) 5",
+      "respuesta": "A) 14",
+      "pasos": [
+        "El plano es horizontal: x e y no cambian, y la z pasa al otro lado, a la misma distancia.",
+        "2 · 5 − (−4) = 14."
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "P′ es el simétrico de P(−3; 2) respecto del punto O(3; −6). ¿Cuánto mide el segmento PP′? Datos: Simétrico respecto de un punto O: O es el punto medio de PP′. Distancia entre (x₁; y₁) y (x₂; y₂): √((x₂ − x₁)² + (y₂ − y₁)²). Alternativas: A) 20   B) 40   C) 14   D) 10   E) 28",
+      "respuesta": "A) 20",
+      "pasos": [
+        "PO = √(6² + 8²) = 10.",
+        "PP′ = 2 · 10 = 20."
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "Piensa en un prisma recto de base cuadrada, más alto que ancho. ¿Cuántos planos de simetría tiene? Datos: Un sólido tiene un plano de simetría si, al reflejarlo en ese plano, cae sobre sí mismo. Una figura tiene un eje de simetría si, al reflejarla en esa recta, cae sobre sí misma. Alternativas: A) 6 planos   B) 5 planos   C) 4 planos   D) 3 planos   E) 9 planos",
+      "respuesta": "B) 5 planos",
+      "pasos": [
+        "Se cuentan por clases: 4 planos verticales, uno por cada eje del cuadrado de la base, y 1 horizontal a media altura.",
+        "En total, 5 planos."
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Un canal recto corre por el eje x. Hay que ir de A(0; 3) al canal y después a B(15; 5). Las coordenadas están en kilómetros. ¿Cuánto mide el camino más corto? Datos: Respecto del eje x: (x; y) → (x; −y). Una reflexión conserva las distancias: un segmento y su imagen miden lo mismo. El camino más corto entre dos puntos es el segmento que los une. Distancia entre (x₁; y₁) y (x₂; y₂): √((x₂ − x₁)² + (y₂ − y₁)²). Alternativas: A) 15 km   B) ≈ 15,13 km   C) 17 km   D) 23 km",
+      "respuesta": "C) 17 km",
+      "pasos": [
+        "Se refleja A en el canal: A′(0; −3). El camino A–Q–B mide lo mismo que A′–Q–B.",
+        "A′B = √(15² + 8²) = 17 km."
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "El punto P(4; −6) se refleja en la recta x = 2, y su imagen, en la recta x = 5. ¿Cuál es la abscisa (la x) del punto final? Datos: Respecto de la recta x = h: (x; y) → (2h − x; y). Primero se refleja en la primera recta; después, lo que salió se refleja en la segunda. Dos reflejos en ejes paralelos separados d: una traslación de 2d, del primer eje hacia el segundo. Alternativas: A) 10   B) 7   C) 2   D) 16   E) 6",
+      "respuesta": "A) 10",
+      "pasos": [
+        "Primer reflejo: 2 · 2 − 4 = 0.",
+        "Segundo reflejo, sobre esa imagen: 2 · 5 − 0 = 10."
+      ]
+    }
+  ]
+}

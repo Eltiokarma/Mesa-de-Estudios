@@ -1,0 +1,87 @@
+{
+  "titulo": "Equilibrio químico: problemas para lápiz y papel",
+  "indicacion": "Resuélvelos en tu cuaderno antes de mirar las alternativas, con unos 3 minutos por problema. Después compara con la respuesta y la solución.",
+  "origen": "Generado por herramientas/papel-generador.js desde el generador del módulo; no se edita a mano.",
+  "problemas": [
+    {
+      "id": "p1",
+      "nivel": "básico",
+      "enunciado": "En A ⇌ B se midió cada 4 min, desde el minuto 0. [A]: 0,9; 0,6; 0,45; 0,3; 0,3; 0,3 mol/L. [B]: 0; 0,3; 0,45; 0,6; 0,6; 0,6 mol/L. ¿Desde qué minuto hay equilibrio? Datos: En el equilibrio, la velocidad directa y la inversa son iguales, y las concentraciones ya no cambian. Alternativas: A) Nunca: la reacción no se detiene   B) Desde el minuto 12   C) Desde el minuto 20   D) Desde el minuto 8   E) Desde el minuto 0",
+      "respuesta": "B) Desde el minuto 12",
+      "pasos": [
+        "Hay equilibrio desde que las dos concentraciones se repiten: [A] queda en 0,3 y [B] en 0,6 mol/L desde el minuto 12. No hace falta que sean iguales.",
+        "Minuto 12: [A] = 0,3 y [B] = 0,6 mol/L, y ya no cambian"
+      ]
+    },
+    {
+      "id": "p2",
+      "nivel": "básico",
+      "enunciado": "En N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g) hay equilibrio con [N₂] = 0,5, [H₂] = 1 y [NH₃] = 0,2 mol/L. ¿Cuánto vale Kc? Datos: Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,08   B) 0,267   C) 0,16   D) 0,133   E) 0,4",
+      "respuesta": "A) 0,08",
+      "pasos": [
+        "Arriba los productos, abajo los reactivos, cada uno elevado a su coeficiente.",
+        "Kc = [NH₃]² / ([N₂] · [H₂]³) = 0,2² / (0,5 · 1³) = 0,08"
+      ]
+    },
+    {
+      "id": "p3",
+      "nivel": "básico",
+      "enunciado": "Para 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g), Kc = 40. En un recipiente hay ahora [SO₂] = 0,5, [O₂] = 0,1 y [SO₃] = 0,5 mol/L. ¿Cuánto vale Q y hacia dónde avanza la mezcla? Datos: Cociente Q: la misma cuenta de Kc, con las concentraciones de este momento. Si Q es menor que Kc, la mezcla avanza hacia los productos; si es mayor, hacia los reactivos. Alternativas: A) Q = 10; hacia los productos   B) Q = 10; hacia los reactivos   C) Q = 0,1; hacia los productos   D) Q = 10; ya está en equilibrio",
+      "respuesta": "A) Q = 10; hacia los productos",
+      "pasos": [
+        "Q se arma como Kc, con lo que hay ahora, y se compara con Kc = 40.",
+        "Q = 0,5² / (0,5² · 0,1) = 10 < 40: hacia los productos"
+      ]
+    },
+    {
+      "id": "p4",
+      "nivel": "intermedio",
+      "enunciado": "N₂O₄(g) ⇌ 2 NO₂(g) empieza con 0,8 mol/L de N₂O₄ y nada de productos. En el equilibrio quedan 0,65 mol/L de N₂O₄. ¿Cuánto vale [NO₂] en el equilibrio? Datos: Los cambios de concentración van en la misma proporción que los coeficientes. Alternativas: A) 0,3 mol/L   B) 1,6 mol/L   C) 0,075 mol/L   D) 0,65 mol/L   E) 0,15 mol/L",
+      "respuesta": "A) 0,3 mol/L",
+      "pasos": [
+        "Reaccionó lo que falta de N₂O₄, y el producto sube en la proporción de los coeficientes: 2 de NO₂ por cada 1 de N₂O₄.",
+        "(0,8 − 0,65) · 2 = 0,15 · 2 = 0,3 mol/L"
+      ]
+    },
+    {
+      "id": "p5",
+      "nivel": "intermedio",
+      "enunciado": "En N₂O₄(g) ⇌ 2 NO₂(g) hay equilibrio con p(N₂O₄) = 1,5 y p(NO₂) = 3 atm. ¿Cuánto vale Kp? Datos: Kp: presiones parciales de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 2   B) 6   C) 0,5   D) 4",
+      "respuesta": "B) 6",
+      "pasos": [
+        "Arriba los productos, abajo los reactivos, cada uno elevado a su coeficiente.",
+        "Kp = p(NO₂)² / p(N₂O₄) = 3² / 1,5 = 6"
+      ]
+    },
+    {
+      "id": "p6",
+      "nivel": "intermedio",
+      "enunciado": "PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) está en equilibrio en una jeringa cerrada. Se reduce el volumen a la mitad, sin cambiar la temperatura. ¿Hacia dónde se desplaza el equilibrio y qué pasa con Kc? Datos: Al comprimir, la mezcla va hacia el lado con menos moles de gas; al expandir, hacia el lado con más. Kc solo cambia con la temperatura. Alternativas: A) No se desplaza; Kc no cambia   B) Hacia los reactivos; Kc no cambia   C) Hacia los productos; Kc disminuye   D) Hacia los productos; Kc no cambia   E) Hacia los reactivos; Kc aumenta",
+      "respuesta": "B) Hacia los reactivos; Kc no cambia",
+      "pasos": [
+        "Hay 1 mol de gas en los reactivos y 2 en los productos. Al comprimir, la mezcla va hacia el lado con menos moles de gas; Kc no cambia.",
+        "Hacia los reactivos; Kc no cambia"
+      ]
+    },
+    {
+      "id": "p7",
+      "nivel": "avanzado",
+      "enunciado": "Para H₂(g) + I₂(g) ⇌ 2 HI(g), Kc = 16. En el equilibrio, [H₂] = 0,1 mol/L y [I₂] = 0,4 mol/L. ¿Cuánto vale [HI]? Datos: Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,64 mol/L   B) 0,8 mol/L   C) 0,05 mol/L   D) 0,32 mol/L",
+      "respuesta": "B) 0,8 mol/L",
+      "pasos": [
+        "Se escribe Kc con x en el lugar de [HI] y se despeja; como va al cuadrado, al final se saca la raíz.",
+        "16 = x² / (0,1 · 0,4)   →   x² = 0,64   →   x = 0,8 mol/L"
+      ]
+    },
+    {
+      "id": "p8",
+      "nivel": "avanzado",
+      "enunciado": "N₂O₄(g) ⇌ 2 NO₂(g) empieza con 0,25 mol/L de N₂O₄ y nada de productos. En el equilibrio, su grado de reacción es α = 0,2. ¿Cuánto vale Kc? Datos: Grado de reacción α: lo que reaccionó del reactivo entre lo que había al inicio. Los cambios de concentración van en la misma proporción que los coeficientes. Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,2   B) 0,04   C) 0,05   D) 0,5   E) 0,0125",
+      "respuesta": "C) 0,05",
+      "pasos": [
+        "Reacciona 0,25 · 0,2 = 0,05 mol/L de N₂O₄; con los coeficientes sale la fila de equilibrio, y con ella, Kc.",
+        "Kc = 0,1² / 0,2 = 0,05"
+      ]
+    }
+  ]
+}

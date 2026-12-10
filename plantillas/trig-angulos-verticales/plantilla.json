@@ -5,6 +5,7 @@
   "unidades": [
     "trigonometria.arcos-compuestos"
   ],
+  "rehacer": true,
   "estado": "borrador",
   "version": "0.2.0",
   "generador": "generador.js",

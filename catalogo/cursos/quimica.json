@@ -461,7 +461,7 @@
       "potencial_visual": "medio",
       "grado": 5,
       "requiere": ["quimica.cinetica-quimica", "quimica.soluciones"],
-      "plantillas": ["equilibrio-quimico", "quimica-conceptos"],
+      "plantillas": ["equilibrio-practica", "equilibrio-quimico", "quimica-conceptos"],
       "investigacion": "docs/investigacion/equilibrio-acidos-electroquimica-ideas-erroneas.md"
     },
     {

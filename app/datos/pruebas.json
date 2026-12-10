@@ -4030,6 +4030,26 @@
     "QM-VREAC": {
      "respaldo": "hipotesis",
      "describe": "Da la velocidad de la reacción, dividida entre el coeficiente, donde se pide la de una especie"
+    },
+    "QM-SIN-RAIZ": {
+     "respaldo": "hipotesis",
+     "describe": "Despeja el cuadrado de la concentración y no saca la raíz"
+    },
+    "QM-MITAD": {
+     "respaldo": "hipotesis",
+     "describe": "Quita el cuadrado dividiendo entre 2 en vez de sacar la raíz"
+    },
+    "QM-EXP": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la constante o el cociente sin elevar cada concentración a su coeficiente"
+    },
+    "CON": {
+     "respaldo": "parcial",
+     "describe": "Usa los moles como si fueran concentraciones, sin dividir entre el volumen"
+    },
+    "QM-K-INV": {
+     "respaldo": "hipotesis",
+     "describe": "Arma la constante o el cociente con los reactivos arriba"
     }
    },
    "pares": [
@@ -5660,6 +5680,26 @@
     "TRID-SIN-UNO-olvida-el-uno": {
      "respaldo": "hipotesis",
      "describe": "Eleva al cuadrado sin escribir el 1 que dan sen²x + cos²x"
+    },
+    "COMP-SIGNO-resta-los-productos": {
+     "respaldo": "hipotesis",
+     "describe": "En el seno de la suma resta los dos productos en vez de sumarlos"
+    },
+    "COMP-CRUCE-junta-seno-con-seno": {
+     "respaldo": "hipotesis",
+     "describe": "Usa la forma del coseno (coseno por coseno y seno por seno) para el seno de la suma"
+    },
+    "TR16-resta-las-tangentes": {
+     "respaldo": "hipotesis",
+     "describe": "Resta las dos tangentes y olvida el denominador de la tangente de una diferencia"
+    },
+    "COMP-RAZON-objeto-entre-altura-total": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el alto del objeto entre la altura total en vez de usar las dos visuales"
+    },
+    "COMP-INVIERTE-divide-al-reves": {
+     "respaldo": "hipotesis",
+     "describe": "Divide el denominador entre el numerador en la tangente de una diferencia"
     }
    },
    "pares": [

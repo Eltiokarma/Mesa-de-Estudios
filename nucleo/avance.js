@@ -132,11 +132,34 @@
     return cambio;
   }
   const REHECHAS_E6 = [
+    // Etapa 15 (10 dic): Interés y descuento conservó simple-compuesto, tasas, descuento y vencimiento-comun, los cuatro
+    // con otra Predice; quitó presente-futuro (su contenido pasó a las ideas 1, 2 y 5) y sumó interes-simple y
+    // descuento-racional (docs/etapa15/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva «Ya la
+    // estudié»; las nuevas le quedan por hacer.
+    { u: 'aritmetica.interes-y-descuento', p: 'prediccionIDS', e: 'estudiadaIDS',
+      cambian: ['simple-compuesto', 'tasas', 'descuento', 'vencimiento-comun'],
+      antes: ['simple-compuesto', 'tasas', 'presente-futuro', 'descuento', 'vencimiento-comun'] },
+    // Etapa 15 (10 dic): Suma y diferencia de ángulos conservó sus cuatro ids (seno-suma, tangente-suma, una-sola-onda y
+    // tres-angulos), los cuatro con otra Predice, y sumó coseno-diferencia (docs/etapa15/propuesta-trigonometria.md,
+    // decisión 10). Quien terminó las cuatro de antes conserva «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'trigonometria.arcos-compuestos', p: 'prediccionACO', e: 'estudiadaACO',
+      cambian: ['seno-suma', 'tangente-suma', 'tres-angulos', 'una-sola-onda'], antes: ['seno-suma', 'tangente-suma', 'una-sola-onda', 'tres-angulos'] },
+    // Etapa 15 (10 dic): Frecuencia de sucesos conservó tomas-cada-t y turnos-mcm, los dos con otra Predice; quitó
+    // campanadas-del-dia (era una suma de sucesiones) y sumó toques-e-intervalos y ciclos-y-residuo
+    // (docs/etapa15/propuesta-razonamiento-matematico.md, decisiones 1 y 2). Quien terminó las tres de antes conserva
+    // «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-matematico.frecuencia-de-sucesos', p: 'prediccionFS', e: 'estudiadaFS',
+      cambian: ['tomas-cada-t', 'turnos-mcm'], antes: ['tomas-cada-t', 'turnos-mcm', 'campanadas-del-dia'] },
     // Etapa 14 (3 dic): Inferencias conservó necesaria-probable, implicito e intencion-global, los tres con otra
     // Predice, y sumó dicho-o-inferido (docs/etapa14/propuesta-razonamiento-verbal.md, decisión 1). Quien terminó las
     // tres de antes conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'razonamiento-verbal.inferencias', p: 'prediccionINF', e: 'estudiadaINF',
       cambian: ['necesaria-probable', 'implicito', 'intencion-global'], antes: ['necesaria-probable', 'implicito', 'intencion-global'] },
+    // Etapa 15 (10 dic): Compatibilidad conservó cuatro-casillas e idea-principal, las dos con otra Predice, y sumó
+    // choque-implicito y alcance (docs/etapa15/propuesta-razonamiento-verbal.md). Quien terminó las dos de antes
+    // conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'razonamiento-verbal.compatibilidad', p: 'prediccionCMP', e: 'estudiadaCMP',
+      cambian: ['cuatro-casillas', 'idea-principal'], antes: ['cuatro-casillas', 'idea-principal'] },
     // Etapa 14 (3 dic): Razonamiento con figuras conservó cinco ids con otra Predice, perdió rutas (el tema lo cubre
     // Razonamiento matemático) y sumó conteo-de-cuadrilateros (docs/etapa14/propuesta-geometria.md, decisión 2). Quien
     // terminó las seis de antes conserva «Ya la estudié»; la nueva le queda por hacer.
@@ -150,6 +173,12 @@
     { u: 'razonamiento-matematico.cronometria-y-calendarios', p: 'prediccionCC', e: 'estudiadaCC',
       cambian: ['angulo-agujas', 'adelantos', 'dia-de-la-semana', 'bisiestos'],
       antes: ['angulo-agujas', 'adelantos', 'campanadas', 'bisiestos', 'dia-de-la-semana'] },
+    // Etapa 15 (10 dic): Programación lineal conservó sus cuatro ids, los cuatro con otra Predice, y sumó funcion-objetivo
+    // (docs/etapa15/propuesta-algebra.md, decisión 4). Quien terminó las cuatro de antes conserva «Ya la estudié»; la
+    // nueva le queda por hacer.
+    { u: 'algebra.programacion-lineal', p: 'prediccionPLN', e: 'estudiadaPLN',
+      cambian: ['semiplano', 'region-factible', 'recta-de-nivel', 'casos-especiales'],
+      antes: ['semiplano', 'region-factible', 'recta-de-nivel', 'casos-especiales'] },
     // Etapa 14 (3 dic): Matrices y determinantes conservó sus cinco ids, los cinco con otra Predice, y sumó casillas
     // (elementos y orden; docs/etapa14/propuesta-algebra.md). Quien terminó las cinco de antes conserva «Ya la estudié»;
     // la nueva le queda por hacer.
@@ -169,11 +198,23 @@
     { u: 'fisica.termodinamica', p: 'prediccionTD', e: 'estudiadaTD',
       cambian: ['gas-ideal', 'trabajo-area', 'maquina-termica'],
       antes: ['gas-ideal', 'primera-ley', 'trabajo-area', 'cuatro-procesos', 'cp-cv', 'maquina-termica'] },
+    // Etapa 15 (10 dic): Electrostática conservó electrizacion, coulomb, campo-potencial, serie-paralelo y
+    // energia-condensador, las cinco con otra Predice; quitó campo-uniforme (pasó a campo y a campo-potencial) y sumó
+    // campo (docs/etapa15/propuesta-fisica.md). Quien terminó las seis de antes conserva «Ya la estudié»; la nueva le
+    // queda por hacer.
+    { u: 'fisica.electrostatica', p: 'prediccionEST', e: 'estudiadaEST',
+      cambian: ['electrizacion', 'coulomb', 'campo-potencial', 'serie-paralelo', 'energia-condensador'],
+      antes: ['electrizacion', 'coulomb', 'campo-potencial', 'campo-uniforme', 'serie-paralelo', 'energia-condensador'] },
     // Etapa 14 (3 dic): Cinética química conservó sus cinco ids, los cinco con otra Predice, y sumó catalizador-mecanismo
     // (docs/etapa14/propuesta-quimica.md). Quien terminó las cinco de antes conserva «Ya la estudié»; la nueva le queda por hacer.
     { u: 'quimica.cinetica-quimica', p: 'prediccionCQ', e: 'estudiadaCQ',
       cambian: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'],
       antes: ['rapidez-pendiente', 'perfil-energia', 'factores-velocidad', 'orden-reaccion', 'vida-media'] },
+    // Etapa 15 (10 dic): Equilibrio químico conservó sus cuatro ids (equilibrio-dinamico, kc-kp, grado-reaccion y
+    // le-chatelier), los cuatro con otra Predice, y sumó cociente-q y presiones-kp (docs/etapa15/propuesta-quimica.md,
+    // decisión 5). Quien terminó las cuatro de antes conserva «Ya la estudié»; las nuevas le quedan por hacer.
+    { u: 'quimica.equilibrio-quimico', p: 'prediccionEQQ', e: 'estudiadaEQQ',
+      cambian: ['equilibrio-dinamico', 'kc-kp', 'grado-reaccion', 'le-chatelier'], antes: ['equilibrio-dinamico', 'kc-kp', 'grado-reaccion', 'le-chatelier'] },
     // Etapa 14 (3 dic): Tanto por ciento conservó sus cinco ids (base, variacion, sucesivos, costo-venta, igv), los cinco
     // con otra Predice, y sumó grupos (docs/etapa14/propuesta-aritmetica.md). Quien terminó las cinco de antes conserva
     // «Ya la estudié»; la nueva le queda por hacer.
@@ -463,6 +504,11 @@
     { u: 'trigonometria.funciones-trigonometricas', p: 'prediccionFT', e: 'estudiadaFT',
       cambian: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'],
       antes: ['altura-desenrollada', 'amplitud-periodo', 'tangente-ramas', 'secante-copas', 'periodo-general'] },
+    // Etapa 15 (10 dic): Simetría conservó simetria-axial, simetria-central y simetria-plano, los tres con otra Predice,
+    // y sumó dos-reflejos (docs/etapa15/propuesta-geometria.md, decisión 2). Quien terminó las tres de antes conserva
+    // «Ya la estudié»; la nueva le queda por hacer.
+    { u: 'geometria.simetria', p: 'prediccionSIM', e: 'estudiadaSIM',
+      cambian: ['simetria-axial', 'simetria-central', 'simetria-plano'], antes: ['simetria-axial', 'simetria-central', 'simetria-plano'] },
   ];
   // Borra, una sola vez (su marca), las predicciones guardadas sin huella de las ideas que se rehicieron con otra
   // predicción y conservaron su id. Las que traen huella (prediccionDe) las revisa la app al abrir la idea.
