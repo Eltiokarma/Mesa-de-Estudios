@@ -3968,6 +3968,7 @@
       "aritmetica.porcentajes"
      ],
      "plantillas": [
+      "interes-descuento",
       "interes"
      ],
      "teoria": {
@@ -7183,7 +7184,7 @@
        "turnos-mcm": "Volver a coincidir",
        "ciclos-y-residuo": "Vueltas completas y lo que sobra"
       },
-      "terminos": 26
+      "terminos": 25
      }
     },
     {
@@ -11219,7 +11220,8 @@
     "/plantillas/interes/index.html",
     "/plantillas/interes/motor.js",
     "/plantillas/interes/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "interes-descuento": {
    "id": "interes-descuento",

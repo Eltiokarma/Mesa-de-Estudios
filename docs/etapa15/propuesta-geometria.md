@@ -136,8 +136,29 @@ Decidido por la sesión; Gerson revisa después.
 6. **Ejemplos de nivel 3 sin alternativas A–E.** Las figuras llevan puntos con letras y el resuelto no puede nombrar
    alternativas por letra; van como problema abierto de examen. «Ahora tú» sí lleva cuatro opciones con su error.
 7. **«En el mundo» de la idea 1 (AMBULANCIA al revés):** el hecho es conocido, pero la cita exacta de la norma del MINSA
-   queda por verificar en su fuente primaria; el texto lo dice con cautela («en muchas ambulancias»).
+   no se pudo leer en su texto oficial (cierre, 10 dic: la NTS 051-MINSA/OGDN-V.01, R. M. 953-2006/MINSA, solo aparece
+   en resúmenes y diapositivas que sí dicen «Ambulancia» escrita en reversa en el frente). La fuente ya no cita la norma:
+   dice que es el rotulado habitual que se ve en el Perú y en otros países. Si Gerson consigue el PDF oficial, se puede
+   volver a citar.
 
 ### Decisiones chicas al escribir (fases 2 a 5)
 
 Se anotan al final del trabajo, en el mensaje de entrega.
+
+### Decisiones del cierre (10 dic, tercer tramo; decidido por la sesión, Gerson revisa después)
+
+1. **Ítems `sim-01` y `sim-02` rehechos en otros contextos.** `sim-01` (recorrido mínimo que toca una recta) deja el
+   canal del generador por una niña que lleva agua de la orilla de una laguna a la huerta (A) y un vigilante que va de
+   la caseta a la reja del parque y a la pileta (B), con números que el generador no da. Sus errores: el segmento AB que
+   no toca la recta, bajar recto y seguirla, y sumar avances (ninguno copia un número del enunciado). `sim-02` cuenta
+   los planos de un prisma pentagonal (A, pisapapeles) y de uno triangular (B, carpa); los dos de base impar, para que
+   las formas sean paralelas. El prisma triangular también sale en la práctica: es el único otro de base impar que trae
+   `nucleo/solidos3d.js` (descarté agregar uno al núcleo compartido).
+2. **«En el mundo» de la idea 2:** el gesto de girar la carta que delata una figura se dice con cautela («se cuenta
+   que»): las fuentes lo dan como la razón que se suele contar, no como un hecho medido.
+3. **Rótulos que se acomodan solos.** En las figuras generadas y en los ejemplos, cada rótulo prueba lugares alrededor
+   de su punto (y los extremos del eje turquesa) y se queda con el primero que no pisa un trazo, otro rótulo ni el borde.
+   La prueba de la unidad lo mide.
+4. **Juego de la idea 4:** la canica empieza a altura 2 (antes 1, con P, H, P′ y las dos manijas amontonados), y los
+   tramos PH y HP′ llevan marcas de igual en vez de su número.
+

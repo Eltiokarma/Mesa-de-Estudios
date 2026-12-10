@@ -501,7 +501,7 @@
   function fig2(c) {
     const w = palabras2(c);
     if (c.tipo === 'tomas' || c.tipo === 'pastillas') return fig({ filas: [{ icono: w.icono, n: c.N, cada: c.t, corta: true,
-      bajo: [{ x: 0, t: '0 h' }, { x: c.t, t: `${c.t} h` }, { x: c.T, t: `${c.T} h` }], rotulo: c.tipo === 'pastillas' ? `${c.k} pastillas por toma` : undefined, total: c.tipo === 'pastillas' ? '¿cuántas pastillas?' : `¿cuánt${w.uno === 'riego' ? 'os' : 'as'} ${w.varios}?` }] });
+      bajo: [{ x: 0, t: '0 h' }, { x: c.t, t: `${c.t} h` }, { x: c.T, t: `${c.T} h` }], rotulo: c.tipo === 'pastillas' ? `Cada dibujo es una toma de ${c.k} pastillas` : undefined, total: c.tipo === 'pastillas' ? '¿cuántas pastillas?' : `¿cuánt${w.uno === 'riego' ? 'os' : 'as'} ${w.varios}?` }] });
     if (c.tipo === 'duracion') return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '?' }] });
     return fig({ filas: [{ icono: 'pastilla', n: c.N, cada: c.t, corta: c.N > 9, arcos: true, numeros: true, rotArco: `${c.t} h`, total: '¿cuándo es la última?' }] });
   }
@@ -541,7 +541,7 @@
     if (c.tipo === 'pastillas') return { texto: `En ${c.T} h caben ${q} intervalos de ${c.t} h, así que hay ${c.N} tomas, con la de la hora 0. En cada una van ${c.k} pastillas.`, ecuacion: [`${c.k} × (${c.T} ÷ ${c.t} + 1) = ${c.k} × ${c.N} = `, F(num(c.valor))] };
     if (c.tipo === 'duracion') return { texto: `${c.k === 1 ? `Son ${c.N} tomas` : `Las ${c.P} pastillas, de ${c.k} en ${c.k}, son ${c.N} tomas`}. Entre ${c.N} tomas hay ${c.N - 1} intervalos de ${c.t} h.`, ecuacion: [TT, ` = ${c.N - 1} × ${c.t} = `, F(`${c.T} h`)] };
     const dd = Math.floor(c.T / 24), hh = c.T % 24;
-    return { texto: `Entre ${c.N} tomas hay ${c.N - 1} intervalos de ${c.t} h: ${c.T} horas, que son ${dd ? pl(dd, 'día', 'días') : ''}${dd && hh ? ' y ' : ''}${hh ? pl(hh, 'hora', 'horas') : ''} después de la primera toma.`, ecuacion: [TT, ` = ${c.N - 1} × ${c.t} = ${c.T} h  →  `, F(cuando(c.valor))] };
+    return { texto: `Entre ${c.N} tomas hay ${c.N - 1} intervalos de ${c.t} h: ${c.T} horas, que son ${dd ? pl(dd, 'día', 'días') : ''}${dd && hh ? ' y ' : ''}${hh ? pl(hh, 'hora', 'horas') : ''} después de la primera toma.`, ecuacion: [TT, ` = ${c.N - 1} × ${c.t} = ${c.T} h  →\u00a0`, F(cuando(c.valor))] };
   }
   function pasos2(c) {
     const w = palabras2(c), q = c.T / c.t, fem = w.uno !== 'riego';
@@ -566,7 +566,7 @@
       { tipo: 'pide', texto: 'Piden el día y la hora de la última toma.' },
       { tipo: 'datos', texto: `Son ${c.N} tomas, una cada ${c.t} h, y la primera es el ${cuando(c.d0 * 24 + c.h0)}.` }, regla,
       { tipo: 'cuentas', texto: `Entre ${c.N} tomas hay ${c.N - 1} intervalos de ${c.t} h.`, ecuacion: [TT, ` = ${c.N - 1} × ${c.t} = ${c.T} h`] },
-      { tipo: 'cuentas', texto: `Esas horas se cuentan desde el ${cuando(c.d0 * 24 + c.h0)}: cada 24 h es un día más.`, ecuacion: [`${c.T} = 24 × ${Math.floor(c.T / 24)} + ${c.T % 24}  →  `, F(cuando(c.valor))] },
+      { tipo: 'cuentas', texto: `Esas horas se cuentan desde el ${cuando(c.d0 * 24 + c.h0)}: cada 24 h es un día más.`, ecuacion: [`${c.T} = 24 × ${Math.floor(c.T / 24)} + ${c.T % 24}  →\u00a0`, F(cuando(c.valor))] },
       { tipo: 'sentido', texto: `Comprobación: con ${c.N} intervalos, uno por pastilla, la cuenta se pasaría ${c.t} h.` }];
   }
   const resp2 = c => (c.tipo === 'fin' ? [F(cuando(c.valor))] : c.tipo === 'duracion' ? [F(`${num(c.valor)} h`)] : c.tipo === 'pastillas' ? [F(`${num(c.valor)} pastillas`)] : [F(`${num(c.valor)} ${otro2(c) ? palabras2(c).varios : 'pastillas'}`)]);
@@ -619,7 +619,7 @@
         { id: 'c', texto: '20', correcta: true },
         { id: 'suma-una', texto: '19', error: 'FS-E08', siFuera: 'Bien las 18 pastillas de 9 tomas. Pero por la primera toma agregaste 1 pastilla: 18 + 1 = 19; esa toma también trae 2.' },
       ],
-      dibujo: fig({ filas: [{ icono: 'pastilla', n: 10, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 72, t: '72 h' }], rotulo: '2 pastillas por toma', total: '¿cuántas pastillas?' }] }),
+      dibujo: fig({ filas: [{ icono: 'pastilla', n: 10, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 72, t: '72 h' }], rotulo: 'Cada dibujo es una toma de 2 pastillas', total: '¿cuántas pastillas?' }] }),
       revelar: fig({ filas: tira72({ arcos: true, numeros: false, total: { t: '10 tomas: 20 pastillas', papel: 'seguro' } }) }),
       coincide: 'Coincide: en 72 horas hay 9 intervalos de 8 horas y 10 tomas, y cada toma trae 2 pastillas.',
       noCoincide: 'Revisemos cuántas tomas hay, empezando por la de la hora 0.',
@@ -641,10 +641,10 @@
       ],
     },
     regla: {
-      texto: 'Si hay un suceso al empezar y otro al terminar un tiempo T, y entre dos seguidos pasa t, los intervalos son T ÷ t y los sucesos, uno más. Si en cada suceso van k unidades, el total es k por el número de sucesos, con el primero incluido. Si T ÷ t no es exacto, solo cuentan los intervalos completos.',
+      texto: 'Si hay un suceso al empezar y otro al terminar un tiempo T, y entre dos seguidos pasa t, los intervalos son T ÷ t y los sucesos, uno más. Si en cada suceso van k unidades, el total es k por el número de sucesos, con el primero incluido.',
       ecuacion: [NN, ' = ', TT, ' ÷ ', TI, ' + 1'],
       dibujo: fig({ filas: tira72({ arcos: true, rotArco: 't', total: 'T: 9 intervalos, 10 tomas' }) }),
-      condicion: 'hay un suceso justo al empezar y todos los intervalos duran lo mismo.',
+      condicion: 'hay un suceso justo al empezar, todos los intervalos duran lo mismo y T ÷ t es exacto; si no lo es, se cuentan solo los intervalos completos, sin lo que sobra, y se suma 1.',
       voz: 'Los intervalos, y uno más.',
     },
     // En el mundo. Comité Olímpico Internacional: Atenas 1896, Juegos de la I Olimpiada; París 2024, de la XXXIII; Los
@@ -714,7 +714,7 @@
       datos: [D2_TOMA, D2_DIA], figura: fig({ max: 48, filas: [{ icono: 'pastilla', n: 9, cada: 6, corta: true, rotulo: 'A: cada 6 h' }, { icono: 'pastilla', n: 7, cada: 8, corta: true, papel: 'factor', rotulo: 'B: cada 8 h' }] }),
       alternativas: ['14', '16', '15', '18'], correcta: '16',
       solucion: [{ texto: 'Dos días son 48 horas. De la pastilla A hay 8 intervalos y una toma más.', ecuacion: ['48 ÷ 6 + 1 = 9'] },
-        { texto: 'De la pastilla B hay 6 intervalos y una toma más. Después se suman las dos cuentas.', ecuacion: ['48 ÷ 8 + 1 = 7  →  9 + 7 = ', F('16')] }],
+        { texto: 'De la pastilla B hay 6 intervalos y una toma más. Después se suman las dos cuentas.', ecuacion: ['48 ÷ 8 + 1 = 7  →\u00a09 + 7 = ', F('16')] }],
       explica: ['14 olvida la primera toma de cada pastilla (8 + 6); 15 la suma solo una vez.', '18 le suma 2 a cada cuenta, una por cada punta.'],
       respuesta: [{ negrita: 'B' }, ', ', F('16 pastillas')] }),
     ejemplo({ nivel: 3, titulo: 'Día y hora del final', caso: 'fin|0|8|0|12|6', letra: 'C', valor: cuando(6 + 11 * 8), espera: 'jueves a las 22:00',
@@ -722,12 +722,12 @@
       datos: [D2_TOMA, D2_DIA, D2_SEM], figura: fig({ filas: [{ icono: 'pastilla', n: 12, cada: 8, corta: true, arcos: true, numeros: true, rotArco: '8 h', total: '¿cuándo es la última?' }] }),
       alternativas: ['viernes a las 6:00', 'jueves a las 14:00', 'jueves a las 22:00', 'viernes a las 14:00'], correcta: 'jueves a las 22:00',
       solucion: [{ texto: 'Entre 12 tomas hay 11 intervalos de 8 horas.', ecuacion: [TT, ' = 11 × 8 = 88 h'] },
-        { texto: 'Son 3 días y 16 horas después del lunes a las 6:00: tres días llevan al jueves a las 6:00, y 16 horas más, a las 22:00.', ecuacion: ['88 = 24 × 3 + 16  →  ', F('jueves a las 22:00')] }],
+        { texto: 'Son 3 días y 16 horas después del lunes a las 6:00: tres días llevan al jueves a las 6:00, y 16 horas más, a las 22:00.', ecuacion: ['88 = 24 × 3 + 16  →\u00a0', F('jueves a las 22:00')] }],
       explica: ['«Viernes a las 6:00» avanza 12 intervalos, uno por pastilla (96 h); «viernes a las 14:00» avanza 13.', '«Jueves a las 14:00» avanza solo 10 intervalos.'],
       respuesta: [{ negrita: 'C' }, ', ', F('jueves a las 22:00')] }),
     ejemplo({ nivel: 3, titulo: 'Lo que cuesta el tratamiento', caso: 'costo|48|8|3', letra: 'D', valor: 3 * (48 / 8 + 1) * 2, espera: 42,
       enunciado: 'A Paola le recetaron 3 pastillas cada 8 horas durante 2 días completos, con una toma al empezar y otra justo al terminar. Cada pastilla cuesta S/ 2. ¿Cuánto gasta en pastillas?',
-      datos: [D2_TOMA, D2_DIA], figura: fig({ filas: [{ icono: 'pastilla', n: 7, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 48, t: '48 h' }], rotulo: '3 pastillas por toma', total: '¿cuántas pastillas?' }] }),
+      datos: [D2_TOMA, D2_DIA], figura: fig({ filas: [{ icono: 'pastilla', n: 7, cada: 8, corta: true, bajo: [{ x: 0, t: '0 h' }, { x: 8, t: '8 h' }, { x: 48, t: '48 h' }], rotulo: 'Cada dibujo es una toma de 3 pastillas', total: '¿cuántas pastillas?' }] }),
       alternativas: ['S/ 36', 'S/ 14', 'S/ 48', 'S/ 42'], correcta: 'S/ 42',
       solucion: [{ texto: 'En 48 horas hay 6 intervalos de 8 horas y 7 tomas, de 3 pastillas cada una.', ecuacion: ['3 × (48 ÷ 8 + 1) = 21 pastillas'] },
         { texto: 'Cada pastilla cuesta S/ 2.', ecuacion: ['21 × 2 = ', F('S/ 42')] }],
@@ -768,8 +768,8 @@
   const CTX3 = {
     combis: { u: 'min', uno: 'minuto', varios: 'minutos', icono: 'combi', A: 'la ruta A', B: 'la ruta B', C: 'la ruta C', rot: ['Ruta A', 'Ruta B', 'Ruta C'],
       intro: (a, b) => `En un paradero, la ruta A sale cada ${a} minutos y la ruta B, cada ${b}.`, ahora: 'Ahora salen a la vez.', verbo: 'salir a la vez', ver3: 'salen a la vez' },
-    luces: { u: 's', uno: 'segundo', varios: 'segundos', icono: 'foco', A: 'la luz roja', B: 'la luz azul', C: 'la luz blanca', rot: ['Roja', 'Azul', 'Blanca'],
-      intro: (a, b, c) => `En una vitrina, una luz roja parpadea cada ${a} segundos${c ? `, una azul cada ${b} y una blanca cada ${c}` : ` y una azul cada ${b}`}.`, ahora: 'Ahora parpadean a la vez.', verbo: 'parpadear a la vez', ver3: 'parpadean a la vez' },
+    luces: { u: 's', uno: 'segundo', varios: 'segundos', icono: 'foco', A: 'la primera luz', B: 'la segunda luz', C: 'la tercera luz', rot: ['Luz 1', 'Luz 2', 'Luz 3'],
+      intro: (a, b, c) => `En una vitrina, una luz parpadea cada ${a} segundos${c ? `, otra cada ${b} y otra cada ${c}` : ` y otra cada ${b}`}.`, ahora: 'Ahora parpadean a la vez.', verbo: 'parpadear a la vez', ver3: 'parpadean a la vez' },
     alarmas: { u: 'min', uno: 'minuto', varios: 'minutos', icono: 'altavoz', A: 'la primera alarma', B: 'la segunda alarma', C: 'la tercera alarma', rot: ['Alarma 1', 'Alarma 2', 'Alarma 3'],
       intro: (a, b, c) => `En un taller, una alarma suena cada ${a} minutos${c ? `, otra cada ${b} y otra cada ${c}` : ` y otra cada ${b}`}.`, ahora: 'Ahora suenan a la vez.', verbo: 'sonar a la vez', ver3: 'suenan a la vez' },
     buses: { u: 'min', uno: 'minuto', varios: 'minutos', icono: 'combi', A: 'el bus a Puno', B: 'el bus a Cusco', C: 'el bus a Arequipa', rot: ['A Puno', 'A Cusco', 'A Arequipa'],
@@ -780,7 +780,7 @@
       intro: (a, b, c) => `En una fábrica, un timbre suena cada ${a} minutos${c ? `, otro cada ${b} y otro cada ${c}` : ` y otro cada ${b}`}.`, ahora: 'Ahora suenan a la vez.', verbo: 'sonar a la vez', ver3: 'suenan a la vez' },
   };
   CTX3.combis.tres = (a, b, c) => `De un paradero salen combis de tres rutas, A, B y C: cada ${a}, cada ${b} y cada ${c} minutos.`;
-  CTX3.luces.tres = (a, b, c) => `En una vitrina parpadean tres luces, roja, azul y blanca: cada ${a}, cada ${b} y cada ${c} segundos.`;
+  CTX3.luces.tres = (a, b, c) => `En una vitrina parpadean tres luces: una cada ${a}, otra cada ${b} y otra cada ${c} segundos.`;
   CTX3.alarmas.tres = (a, b, c) => `En un taller suenan tres alarmas: cada ${a}, cada ${b} y cada ${c} minutos.`;
   CTX3.buses.tres = (a, b, c) => `Del terminal de Juliaca salen buses a Puno, a Cusco y a Arequipa: cada ${a}, cada ${b} y cada ${c} minutos.`;
   CTX3.semaforos.tres = (a, b, c) => `En una avenida se encienden tres letreros: cada ${a}, cada ${b} y cada ${c} segundos.`;
@@ -854,7 +854,7 @@
     const x = CTX3[c.ctx], a = c.a, b = c.b, m = c.m, u = x.u;
     const listas = `Múltiplos de ${a}: ${multiplos(a, m)}. Múltiplos de ${b}: ${multiplos(b, m)}. El primero que está en las dos listas es ${m}.`;
     if (c.tipo === 'proxima') return { texto: listas, ecuacion: ['MCM(', O(a), ', ', I(b), ') = ', F(`${m} ${u}`)] };
-    if (c.tipo === 'hora') return { texto: `${listas} Son ${m} minutos después de las ${c.H}:00.`, ecuacion: [`${c.H}:00 + ${m} min  →  `, F(hm(c.valor))] };
+    if (c.tipo === 'hora') return { texto: `${listas} Son ${m} minutos después de las ${c.H}:00.`, ecuacion: [`${c.H}:00 + ${m} min  →\u00a0`, F(hm(c.valor))] };
     if (c.tipo === 'cuantas') return { texto: `Coinciden cada ${m} ${u}: el menor múltiplo de ${a} y de ${b} a la vez. Los ${c.T} ${u} se parten en intervalos de ${m}, y las veces son una más.`, ecuacion: [`${c.T} ÷ ${m} + 1 = `, F(num(c.valor))] };
     const may = Math.max(a, b, c.c);
     return { texto: `Se busca el menor múltiplo de los tres. Múltiplos de ${may}: ${multiplos(may, m)}. El primero que también es múltiplo de los otros dos es ${m}.`, ecuacion: [`MCM(${a}, ${b}, ${c.c}) = `, F(`${m} ${u}`)] };
@@ -875,7 +875,7 @@
       { tipo: 'pide', texto: c.tipo === 'cuantas' ? `Piden cuántas veces ${x.ver3} en ${c.T} ${u}, con las dos puntas.` : c.tipo === 'hora' ? `Piden la hora en que vuelven a ${x.verbo}.` : `Piden en cuántos ${x.varios} vuelven a ${x.verbo}.` },
       { tipo: 'datos', texto: `${May(x.A)} va cada ${a} ${u} y ${x.B}, cada ${b}; ${c.tipo === 'hora' ? `a las ${c.H}:00` : 'ahora'} coinciden.` }, regla,
       { tipo: 'cuentas', texto: `Múltiplos de ${a}: ${multiplos(a, m)}. Múltiplos de ${b}: ${multiplos(b, m)}.`, ecuacion: ['MCM(', O(a), ', ', I(b), ') = ', c.tipo === 'proxima' ? F(`${m} ${u}`) : `${m} ${u}`] }];
-    if (c.tipo === 'hora') ps.push({ tipo: 'cuentas', texto: `Esos ${m} minutos se cuentan desde las ${c.H}:00.`, ecuacion: [`${c.H}:00 + ${m} min  →  `, F(hm(c.valor))] });
+    if (c.tipo === 'hora') ps.push({ tipo: 'cuentas', texto: `Esos ${m} minutos se cuentan desde las ${c.H}:00.`, ecuacion: [`${c.H}:00 + ${m} min  →\u00a0`, F(hm(c.valor))] });
     if (c.tipo === 'cuantas') ps.push({ tipo: 'cuentas', texto: `Los ${c.T} ${u} se parten en intervalos de ${m}, y las veces son una más: la de ahora.`, ecuacion: [`${c.T} ÷ ${m} + 1 = `, F(num(c.valor))] });
     ps.push({ tipo: 'sentido', texto: `Comprobación: ${m} es ${a} × ${m / a} y también ${b} × ${m / b}; ningún número menor es múltiplo de los dos.` });
     return ps;
@@ -889,7 +889,7 @@
       bajo: [{ x: 0, t: '0' }, { x: 40, t: '40 min' }] }] });
   const alt68 = (o = {}) => [
     Object.assign({ icono: 'altavoz', n: 9, cada: 6, rotulo: 'Ofertas: cada 6 min' }, o),
-    Object.assign({ icono: 'altavoz', papel: 'factor', n: 7, cada: 8, rotulo: 'Sorteo: cada 8 min', bajo: [{ x: 0, t: '9:00' }, { x: 24, t: '24' }, { x: 48, t: '48 min' }] }, o)];
+    Object.assign({ icono: 'altavoz', papel: 'factor', n: 7, cada: 8, rotulo: 'Sorteo: cada 8 min', bajo: [{ x: 0, t: '9:00' }, { x: 24, t: '9:24' }, { x: 48, t: '9:48' }] }, o)];
   const turnos = {
     id: 'turnos-mcm',
     titulo: 'Volver a coincidir',
@@ -927,14 +927,14 @@
       minimo: 3,
     },
     predice: {
-      pregunta: 'En una feria, un altavoz suena cada 6 minutos y otro cada 8. A las 9:00 suenan juntos. ¿Cuántas veces suenan juntos hasta las 11:00, contando la de las 9:00 y la de las 11:00?',
+      pregunta: 'En una feria, el altavoz de las ofertas suena cada 6 minutos y el del sorteo, cada 8. A las 9:00 suenan juntos. ¿Cuántas veces suenan juntos hasta las 11:00, contando la de las 9:00 y la de las 11:00?',
       datos: ['De 9:00 a 11:00 pasan 120 minutos.', D3_MULT],
       voz: 'Primero, cada cuánto coinciden.',
       opciones: [
         { id: 'sin-primera', texto: '5', error: 'FS-E08', siFuera: 'Bien: suenan juntos cada 24 minutos, y en 120 minutos hay 5 intervalos de 24. Pero las veces son una más que los intervalos: la de las 9:00 también cuenta.' },
         { id: 'producto', texto: '3', error: 'FS-E10', siFuera: 'Bien contar también la vez de las 9:00. Pero contaste una coincidencia cada 48 minutos, el producto de 6 por 8; suenan juntos antes, cada 24.' },
         { id: 'c', texto: '6', correcta: true },
-        { id: 'uno-solo', texto: '16', error: 'FS-E14', siFuera: 'Bien contar también la vez de las 9:00. Pero dividiste los 120 minutos entre 8: esas son todas las veces del altavoz que suena cada 8 minutos, y solo algunas son a la vez con el otro.' },
+        { id: 'uno-solo', texto: '16', error: 'FS-E14', siFuera: 'Bien contar también la vez de las 9:00. Pero dividiste los 120 minutos entre 8: esas son todas las veces del altavoz del sorteo, y solo algunas son a la vez con el otro.' },
       ],
       dibujo: fig({ max: 22, filas: [{ icono: 'altavoz', tiempos: [0, 6, 12, 18], rotulo: 'Ofertas: cada 6 min', sigue: true }, { icono: 'altavoz', papel: 'factor', tiempos: [0, 8, 16], rotulo: 'Sorteo: cada 8 min', sigue: true, bajo: [{ x: 0, t: '9:00' }] }] }),
       revelar: fig({ max: 48, filas: alt68({ resalta: [0, 24, 48] }), nota: [{ t: 'Cada 24 min: 120 ÷ 24 + 1 = 6 veces', papel: 'seguro' }] }),
@@ -1032,7 +1032,7 @@
       datos: [D3_MULT, D3_JUNTOS, D3_HORA],
       alternativas: ['6:30', '7:30', '7:00', '6:31'], correcta: '7:00',
       solucion: [{ texto: 'Múltiplos de 15: 15, 30. El 30 también es múltiplo de 6 y de 10: las tres coinciden cada 30 minutos.', ecuacion: ['MCM(6, 10, 15) = 30 min'] },
-        { texto: 'La primera vez es a las 6:00; hasta la tercera pasan 2 intervalos de 30 minutos.', ecuacion: ['6:00 + 2 × 30 min  →  ', F('7:00')] }],
+        { texto: 'La primera vez es a las 6:00; hasta la tercera pasan 2 intervalos de 30 minutos.', ecuacion: ['6:00 + 2 × 30 min  →\u00a0', F('7:00')] }],
       explica: ['6:30 es la segunda vez; 7:30 cuenta 3 intervalos, como si las 6:00 no fuera la primera.', '6:31 suma los tres ritmos (6 + 10 + 15).'],
       respuesta: [{ negrita: 'C' }, ', ', F('7:00')] }),
     ejemplo({ nivel: 3, titulo: 'Cuando no empiezan juntas', caso: 'desfase|12|18|6', letra: 'D', valor: hm([0, 12, 24, 36, 48, 60].find(t => (t - 6) % 18 === 0 && t >= 6) + 360), espera: '6:24',
@@ -1061,12 +1061,12 @@
       explica: ['4 y 6 son las vueltas de los otros dos (36 ÷ 9 y 36 ÷ 6).', '36 son los minutos que pasan, no las vueltas.'],
       respuesta: [{ negrita: 'A' }, ', ', F('9 vueltas')] }),
     ejemplo({ nivel: 3, titulo: 'Solo una de las dos', caso: 'solo|8|12|120', letra: 'B', valor: (120 / 8 + 1) + (120 / 12 + 1) - 2 * (120 / 24 + 1), espera: 15,
-      enunciado: 'Una luz roja parpadea cada 8 segundos y una azul cada 12, y parpadean a la vez en el segundo 0. Del segundo 0 al 120, con los dos incluidos, ¿cuántas veces parpadea una sola de las dos?',
+      enunciado: 'En una vitrina, una luz parpadea cada 8 segundos y otra cada 12, y parpadean a la vez en el segundo 0. Del segundo 0 al 120, con los dos incluidos, ¿cuántas veces parpadea una sola de las dos?',
       datos: [D3_MULT, D3_JUNTOS],
       alternativas: ['21', '15', '27', '16'], correcta: '15',
-      solucion: [{ texto: 'La roja parpadea 120 ÷ 8 + 1 = 16 veces y la azul, 120 ÷ 12 + 1 = 11. A la vez parpadean cada 24 segundos: 120 ÷ 24 + 1 = 6 veces.' },
+      solucion: [{ texto: 'La primera parpadea 120 ÷ 8 + 1 = 16 veces y la segunda, 120 ÷ 12 + 1 = 11. A la vez parpadean cada 24 segundos: 120 ÷ 24 + 1 = 6 veces.' },
         { texto: 'A cada luz se le quitan las 6 veces en que no parpadea sola.', ecuacion: ['(16 − 6) + (11 − 6) = ', F('15')] }],
-      explica: ['27 suma todas las veces de las dos luces; 21 quita las 6 veces dobles una sola vez, y siguen contadas en la otra luz.', '16 son solo las veces de la luz roja.'],
+      explica: ['27 suma todas las veces de las dos luces; 21 quita las 6 veces dobles una sola vez, y siguen contadas en la otra luz.', '16 son solo las veces de la primera luz.'],
       respuesta: [{ negrita: 'B' }, ', ', F('15 veces')] }),
   ];
   turnos.ejemplos = EJEMPLOS_COI;
@@ -1176,7 +1176,7 @@
     const x = CTX4[c.ctx], d = c.d, C = c.C, u = x.u;
     if (c.tipo === 'empieza') return { texto: `Una vuelta dura ${C} ${u}. Antes de la ${ORD[c.n]} vez hay ${pl(c.n - 1, 'vuelta completa', 'vueltas completas')}, y dentro de la vuelta ${x.e[c.k].emp} a los ${inicios(d)[c.k]} ${u}.`, ecuacion: [`${c.n - 1} × ${C} + ${inicios(d)[c.k]} = `, F(`${c.valor} ${u}`)] };
     const pre = c.tipo === 'hora' ? `Desde las ${c.H}:00 pasan ${c.T} minutos. ` : c.tipo === 'desplazado' ? `El cronómetro arranca a los ${inicios(d)[1]} ${u} de la vuelta: el ciclo lleva ${c.T0}. ` : '';
-    return { texto: `${pre}Una vuelta dura ${C} ${u}: caben ${pl(c.q, 'vuelta completa', 'vueltas completas')} y sobran ${c.r} ${u}. Ahí ${x.e[c.et].esta}, que va ${rango4(x, d, c.et).replace(' de cada vuelta', '')}.`, ecuacion: [`${c.T0} = ${C} × ${c.q} + `, I(c.r), '  →  ', F(x.e[c.et].n)] };
+    return { texto: `${pre}Una vuelta dura ${C} ${u}: caben ${pl(c.q, 'vuelta completa', 'vueltas completas')} y sobran ${c.r} ${u}. Ahí ${x.e[c.et].esta}, que va ${rango4(x, d, c.et).replace(' de cada vuelta', '')}.`, ecuacion: [`${c.T0} = ${C} × ${c.q} + `, I(c.r), '  →\u00a0', F(x.e[c.et].n)] };
   }
   function pasos4(c) {
     const x = CTX4[c.ctx], d = c.d, C = c.C, u = x.u;
@@ -1192,7 +1192,7 @@
       { tipo: 'datos', texto: `El ciclo: ${lista4(x, d)}.${c.tipo === 'hora' ? ` Arranca a las ${c.H}:00.` : c.tipo === 'desplazado' ? ` El cronómetro arranca cuando ${x.e[1].emp}.` : ''}` }, regla, suma];
     if (c.tipo === 'hora') ps.push({ tipo: 'cuentas', texto: `De ${c.H}:00 a ${hm(c.H * 60 + c.T)} pasan ${pl(c.h, 'hora', 'horas')} y ${c.mm} minutos.`, ecuacion: [TT, ` = ${c.h} × 60 + ${c.mm} = ${c.T} min`] });
     if (c.tipo === 'desplazado') ps.push({ tipo: 'cuentas', texto: `Cuando arranca el cronómetro, la vuelta ya lleva ${inicios(d)[1]} ${u}: se suman para contar desde el arranque del ciclo.`, ecuacion: [TT, ` = ${inicios(d)[1]} + ${c.T} = ${c.T0} ${u}`] });
-    ps.push({ tipo: 'cuentas', texto: `Caben ${pl(c.q, 'vuelta completa', 'vueltas completas')} y sobran ${c.r} ${u}: ahí ${x.e[c.et].esta}, que va ${rango4(x, d, c.et)}.`, ecuacion: [`${c.T0} = ${C} × ${c.q} + `, I(c.r), '  →  ', F(x.e[c.et].n)] });
+    ps.push({ tipo: 'cuentas', texto: `Caben ${pl(c.q, 'vuelta completa', 'vueltas completas')} y sobran ${c.r} ${u}: ahí ${x.e[c.et].esta}, que va ${rango4(x, d, c.et)}.`, ecuacion: [`${c.T0} = ${C} × ${c.q} + `, I(c.r), '  →\u00a0', F(x.e[c.et].n)] });
     return ps;
   }
   const resp4 = c => (c.tipo === 'empieza' ? [F(`${c.valor} ${CTX4[c.ctx].u}`)] : [F(CTX4[c.ctx].e[c.et].con)]);
@@ -1258,7 +1258,7 @@
         { estado: { corte: 0 }, texto: 'Una vuelta completa de la radio dura lo que suman sus tres etapas.', ecuacion: [CC, ' = 10 + 3 + 5 = 18 min'] },
         { estado: { corte: 1 }, texto: 'De 8:00 a 10:14 pasan 2 horas y 14 minutos.', ecuacion: [TT, ' = 2 × 60 + 14 = 134 min'] },
         { estado: { corte: 2 }, texto: 'En 134 minutos caben 7 vueltas completas, que dejan la radio igual que al arrancar, y sobran 8 minutos.', ecuacion: ['134 = 18 × 7 + ', I('8')] },
-        { estado: { corte: 3 }, texto: 'Esos 8 minutos son de una vuelta nueva. La música va del minuto 0 al 10, así que todavía suena.', ecuacion: [RR, ' = 8  →  ', F('la música, desde hace 8 min')] },
+        { estado: { corte: 3 }, texto: 'Esos 8 minutos son de una vuelta nueva. La música va del minuto 0 al 10, así que todavía suena.', ecuacion: [RR, ' = 8  →\u00a0', F('la música, desde hace 8 min')] },
       ],
     },
     regla: {
@@ -1372,7 +1372,7 @@
       figura: fig({ escena: 'ciclo', etapas: [{ t: 'Ana', dur: 10, papel: 'dato' }, { t: 'Beto', dur: 10, papel: 'factor' }, { t: 'Caro', dur: 10 }], vueltas: 2, unidad: 'h', sigue: true }),
       alternativas: ['Caro', 'Ana', 'Beto', 'Ninguno: es descanso'], correcta: 'Caro',
       solucion: [{ texto: 'Del lunes a las 0:00 al jueves a las 9:00 pasan 3 días y 9 horas.', ecuacion: [TT, ' = 3 × 24 + 9 = 81 h'] },
-        { texto: 'Una vuelta dura 30 h: caben 2 vueltas completas y sobran 21 h. El turno de Caro va de la hora 20 a la 30.', ecuacion: ['81 = 30 × 2 + ', I('21'), '  →  ', F('Caro')] }],
+        { texto: 'Una vuelta dura 30 h: caben 2 vueltas completas y sobran 21 h. El turno de Caro va de la hora 20 a la 30.', ecuacion: ['81 = 30 × 2 + ', I('21'), '  →\u00a0', F('Caro')] }],
       explica: ['«Ana» usa solo las 9 horas del jueves y olvida los 3 días; «Beto» cuenta 8 turnos completos y toma el segundo, pero el que corre es el noveno.', '«Ninguno: es descanso» olvida que el ciclo no tiene pausas.'],
       respuesta: [{ negrita: 'A' }, ', ', F('Caro')] }),
     ejemplo({ nivel: 3, titulo: 'La canción que suena', caso: 'lista|3-4-2-5|80', letra: 'B', valor: etapaEn([3, 4, 2, 5], 80 % 14) + 1, espera: 4,
