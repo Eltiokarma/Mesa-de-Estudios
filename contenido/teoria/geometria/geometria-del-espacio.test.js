@@ -287,7 +287,7 @@ test('las misiones: sin cumplir al abrir; en su grilla se cumplen justo donde di
   // 1: la varilla a 90° de m y de n (vector de la varilla contra las dos rectas del piso).
   assert.deepEqual(sale('recta-perpendicular'), cuenta('recta-perpendicular', v => { const L = [Math.sin(v.fi * R), Math.cos(v.fi * R), 0]; return cerca(angulo(L, [1, 0, 0]), 90) && cerca(angulo(L, [0, 0, 1]), 90); }));
   // 2: la sombra de la viga de 10 m mide 5 m.
-  assert.deepEqual(sale('proyeccion-y-angulo').map(v => v.th).sort(), cuenta('proyeccion-y-angulo', v => cerca(10 * Math.cos(v.th * R), 5)).map(v => v.th).sort());
+  assert.deepEqual(sale('proyeccion-y-angulo').map(v => v.th).sort(), cuenta('proyeccion-y-angulo', v => cerca(8 * Math.cos(v.th * R), 4)).map(v => v.th).sort());
   // 3: X en el punto del borde más cercano al foco (mínimo de PX por coordenadas).
   const px = t => lar(res([0, 4, 0], [3, 0, t]));
   const min = Math.min(...grilla(idea('tres-perpendiculares').juega).map(v => px(v.t)));
@@ -306,7 +306,7 @@ test('las misiones: sin cumplir al abrir; en su grilla se cumplen justo donde di
 test('las lecturas del juego y de las mesas dicen valores verdaderos en toda su grilla, con «≈» si se redondeó', () => {
   const L = (j, v) => plano(j.lectura(v));
   const exacto = (t, x) => (/≈/.test(t) ? cerca(primero(t.replace(/^[^≈]*≈/, '')), x) : Math.abs(primero(t.replace(/^[^=]*=/, '')) - x) < 1e-9);
-  for (const v of grilla(idea('proyeccion-y-angulo').juega)) { const [s, h] = L(idea('proyeccion-y-angulo').juega, v).split(';'); assert.ok(exacto(s, 10 * Math.cos(v.th * R)) && exacto(h, 10 * Math.sin(v.th * R)), s + h); }
+  for (const v of grilla(idea('proyeccion-y-angulo').juega)) { const [s, h] = L(idea('proyeccion-y-angulo').juega, v).split(';'); assert.ok(exacto(s, 8 * Math.cos(v.th * R)) && exacto(h, 8 * Math.sin(v.th * R)), s + h); }
   for (const v of grilla(idea('tres-perpendiculares').juega)) {
     const [d, a] = L(idea('tres-perpendiculares').juega, v).split(';'), X = [3, 0, v.t], P = [0, 4, 0];
     assert.ok(exacto(d, lar(res(P, X))), d);
@@ -467,4 +467,12 @@ test('«En el mundo»: una pregunta con una sola correcta y su fuente; las cuent
   assert.ok(cerca(primero(plano(idea('diedro').mundo.pregunta.opciones.find(o => o.id === 'prop').texto)), 2 * 37 / 90));
   assert.ok(cerca(primero(plano(idea('proyeccion-y-angulo').mundo.pregunta.opciones.find(o => o.correcta).texto)), 6 * Math.cos(60 * R)));
   assert.ok(2 * 120 + 108 === 348 && 3 * 135 === 405 && !cierra(135, 135, 135) && cierra(120, 120, 108));
+});
+
+// Auditoría (10 dic): el juego de la idea 2 no muestra la respuesta de su Predice (la sombra de la viga de 10 m a 30°,
+// ≈ 8,66 m). Con la viga de 10 m del juego, la lectura inicial (30°) decía «AB′ ≈ 8,66 m».
+test('el juego de la proyección no muestra el valor que pide la Predice', () => {
+  const j = idea('proyeccion-y-angulo').juega;
+  for (const v of grilla(j)) assert.ok(!/8,66/.test(plano(j.lectura(v))) && !/8,66/.test(JSON.stringify(j.dibujo(v))), String(v.th));
+  assert.ok(!/8,66/.test(plano(j.consigna) + plano(j.mision.bien)));
 });

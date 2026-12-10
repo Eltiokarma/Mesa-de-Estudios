@@ -177,21 +177,47 @@ idea) e `identidades-trig` (escena de tres unidades) van a «Más mesas del tema
     título; no se pudieron abrir en esta sesión. Están dichos con cautela («en el modelo más simple», «sin aire»). El
     cierre debe verificarlos antes de publicar.
 
-## 10. Estado al cierre del constructor (10 dic)
+12. **El caso de la Predice de la mitad tampoco se ve en el juego** (decidido por la sesión del cierre del
+    constructor, Gerson revisa después): el control de la idea 4 llega a 340° y no a 360°. Con 360°, P volvía a su
+    sitio y M quedaba en el punto opuesto, que es justo lo que pregunta la Predice. La tarjeta «Qué mirar al jugar» dice
+    «casi una vuelta entera». Descartado: dejar 360° (el juego respondía la predicción).
+13. **Los rótulos de una altura van afuera del aro cuando adentro no caben** (misma sesión): en «Así se resuelve» de la
+    idea 1, en el ejemplo 6 y en la regla de la idea 3, el rótulo de la altura chocaba con el radio, el aro o una
+    cabina; ahora va a su lado, afuera de la rueda. En las Predice de las ideas 1 y 5, «0,87» va junto al pie de la
+    altura, y el punto A se quitó de esas dos figuras (no hacía falta y se encimaba con el rótulo).
+14. **La regla de la tangente del doble usa el caso del dibujo** (misma sesión): x = 30°, tan 60° = (2√3/3) ÷ (1 − 1/3) = √3.
+    Antes la cuenta era la de 120° con un dibujo de 30°.
+15. **Sin consejos de método en la práctica y el papel** (misma sesión): las frases de entrada de `trig-multiples`
+    («la fórmula se usa dos veces», «el signo lo decide el cuadrante de x/2», «no hace falta hallar x»…) se cambiaron
+    por el objeto (la rueda, la lámpara) o por «Un problema de examen sobre el ángulo x».
+16. **«En el mundo»:** la marea ya no da en el párrafo la respuesta de su pregunta (12 h 25 min); el título del
+    semiverseno pasa a «Distancias en el mapa con medio ángulo» (no consta que el celular use esa fórmula). Los cinco
+    hechos siguen sin abrir en su fuente desde aquí (decisión 11): Galileo, Machin, NOAA, Sinnott y Wantzel son
+    citas conocidas y los datos que se usan coinciden con ellas; el cierre debe confirmarlos.
+
+## 10. Estado al cerrar el constructor (10 dic)
+
+El primer constructor se cortó sin reporte final; una segunda sesión hizo el inventario completo y cerró la fase.
 
 - Unidad rehecha en `contenido/teoria/trigonometria/arcos-multiples.js` (0.2.0, sin marca de calidad: se pone al
-  integrar). Cinco ideas completas, con 15 ejemplos cada una, «En el mundo», «Así se resuelve» y «Ahora tú» (3 o 4 tipos
-  por idea). El validador con `calidad: 2` simulada y 200 semillas no da ningún aviso.
-- Cada respuesta se recalcula con un intérprete aparte (`plantillas/trig-multiples/juez.js`), que lee el texto que ve el
-  alumno: los 75 ejemplos (8 de ellos con una cuenta escrita en la prueba, tabla `EXPLICITOS`), «Ahora tú» en 400 semillas
-  por idea, «Así se resuelve» y la práctica (600 problemas). 16 ejemplos de nivel 3 tienen sus distractores recalculados
-  desde su error (tabla `DISTRACTORES`). Las identidades de las reglas se evalúan en 720 ángulos.
-- Letra correcta de nivel 3: cinco veces cada letra, de A a E.
-- Práctica: `trig-multiples` (15 tipos, tres por idea), 30 casos, papel de 8 problemas con datos.
-- Prueba del curso: `am-01` y `am-02` en la reserva, con sus verificadores y seis códigos TRAM-* (hipótesis).
-- Avance: `prediccionAM` y `estudiadaAM` en `nucleo/avance.js`, con su prueba.
-- Notas de la sesión sobre la idea 1, aplicadas: el rótulo «0,87» de la Predice va a la izquierda de la altura, lejos de
-  la cabina; el control del juego llega solo a 45° (D en 90°), así que el caso de la Predice (60° y 120°) no se ve; una
-  prueba lo exige en las cuatro ideas con rueda.
-- Sin hacer por el constructor: el lector en frío y el auditor (cierre delegado); verificar en su fuente los cinco
-  hechos de «En el mundo» (decisión 11); la apertura PISA de la unidad no se tocó.
+  integrar). Cinco ideas completas, con 15 ejemplos cada una, «En el mundo», «Así se resuelve» y «Ahora tú». El
+  validador con `calidad: 2` simulada y 200 semillas no da ningún aviso.
+- Cuentas recalculadas dos veces: con el juez de la plantilla (prueba de la unidad) y con un traductor propio en el
+  scratchpad que no usa ni la unidad ni el juez (lee el texto, busca por barrido los ángulos que cumplen y evalúa con
+  Math): 59 ejemplos, «Ahora tú» en 400 semillas por idea, «Así se resuelve» en 40, 600 problemas de práctica y los 8 de
+  papel; los 16 ejemplos que el traductor no lee se rehicieron a mano. Todas las respuestas cuadran; ningún distractor
+  queda a menos del 2 % de la correcta.
+- Ecuaciones a 390 px (`herramientas/ecuaciones-ancho.js`): todo cabe y nada se parte mal (había 15 renglones partidos
+  después de «=» o dentro de un paréntesis; se pasaron a dos líneas). Las cuentas que iban en la prosa de las soluciones
+  de «Ahora tú» pasaron a su ecuación.
+- Capturas miradas: Juega, Predice y La regla de las cinco ideas, «Así se resuelve», «En el mundo» y ejemplos de muestra.
+  Se corrigieron rótulos encimados (decisión 13), la regla de la tangente (14), el juego de la mitad (12) y el «Vale si»
+  de la mitad, que ahora empieza por la condición.
+- Práctica: `trig-multiples` (15 tipos, tres por idea), 30 casos, papel de 8 problemas con datos y sin consejos de
+  método (decisión 15). Regla del papel sin fallas en toda la ficha.
+- Prueba del curso: `am-01` y `am-02` en la reserva, con sus verificadores y los TRAM-* (hipótesis).
+- Avance: `prediccionAM` y `estudiadaAM` en `nucleo/avance.js` (bloque `REHECHAS_E6`), con su prueba.
+- Solo un ejemplo de 75 trae figura (el 6 de la idea 1); los demás son cuentas con datos. El lector en frío dirá si
+  hacen falta más.
+- Sin hacer: el lector en frío y el auditor (cierre delegado); verificar en su fuente los cinco hechos de «En el mundo»
+  (decisiones 11 y 16); la apertura PISA de la unidad no se tocó.

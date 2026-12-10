@@ -239,7 +239,7 @@
       alto: 230, tresD: TD, vista: { x: [-3.6, 3.6], y: [-2.2, 3.5] },
       puntos: [pt('O', O, { rotulo: 'O', lado: 225 }), pt('T', T, { rotulo: 'L', color: 'o', lado: 30 }), pt('m0', [-3.2, 0, 0], { sinPunto: true }), pt('m1', [3.2, 0, 0], { sinPunto: true, rotulo: 'm', lado: 0 }),
         pt('n0', [0, 0, -2.4], { sinPunto: true }), pt('n1', [0, 0, 2.4], { sinPunto: true, rotulo: 'n', lado: 250 })],
-      regiones: [plano(), escuadra(O, T, [0, 0, 1], 0.5, { desde: k.n || 0 }), ...(fi === 0 ? [escuadra(O, T, [1, 0, 0], 0.5, { desde: k.m || 0 })] : [])],
+      regiones: [plano(), ...(o.sinEsc ? [] : [escuadra(O, T, [0, 0, 1], 0.5, { desde: k.n || 0 })]), ...(fi === 0 && !o.sinEsc ? [escuadra(O, T, [1, 0, 0], 0.5, { desde: k.m || 0 })] : [])],
       segmentos: [{ de: 'm0', a: 'm1', grosor: 'contorno' }, { de: 'n0', a: 'n1', grosor: 'contorno' }, { de: 'O', a: 'T', color: 'o', grosor: 'variable' }],
       curvas: conM ? [{ puntos: conM.puntos, color: 'h', desde: k.m || 0 }] : [],
       rotulos: conM ? [palabra(conM.rotulo, `${90 - fi}°`, { color: 'h', desde: k.m || 0 })] : [],
@@ -667,7 +667,7 @@
         { id: 'menos', texto: 'Un poco menos de 90°', error: 'GE-ESP1', siFuera: 'Para formar menos de 90° con c, la varilla tendría que inclinarse hacia c. Pero entonces se acercaría a m o a n, y con las dos sigue formando 90°.' },
         { id: 'nose', texto: 'No se puede saber sin medirlo', error: 'GE-ESP1', siFuera: 'Es prudente no confiar en una sola medida. Pero aquí hay dos, con rectas que se cortan: a 90° de m y de n, a la varilla no le queda hacia dónde inclinarse.' },
       ],
-      dibujo: fig(varilla(0, { c: '?', alt: 'La varilla L forma 90° con las rectas m y n del piso. Una tercera recta c pasa por O; el ángulo de la varilla con c lleva «?».' })),
+      dibujo: fig(varilla(0, { c: '?', sinEsc: true, alt: 'La varilla L clavada en O, con las rectas m y n del piso. Una tercera recta c pasa por O; el ángulo de la varilla con c lleva «?». Sin marcas de ángulo recto: los 90° con m y con n los dice el texto.' })),
       revelar: fig(varilla(0, { c: true, alt: 'La varilla L forma 90° con m, con n y también con la recta c.' })),
       coincide: 'Coincide: la varilla forma 90° con c, como con cualquier recta del piso que pase por O.',
       noCoincide: 'Revisemos: para inclinarse hacia c, la varilla tendría que acercarse a m o a n. Como forma 90° con las dos, también forma 90° con c.',
@@ -698,10 +698,10 @@
   };
 
   // ---------- Idea 2: proyección ortogonal y ángulo de una recta con un plano ----------
-  // Cambia: el ángulo de la viga · Permanece: su largo, 10 m · Progresa: la sombra y la altura ·
+  // Cambia: el ángulo de la viga · Permanece: su largo, 8 m (no los 10 m de Predice, para que el juego no muestre su sombra) · Progresa: la sombra y la altura ·
   // Se reserva: el ángulo dado con la vertical (Predice) · Debe verse: viga, sombra y altura arman un triángulo rectángulo.
-  const viga = (th, giro) => proy(th, { fija: true, giro, lA: 'A', lB: 'B', alt: `Una viga AB de 10 m apoyada en el piso por A, a ${th}° del piso; su sombra AB′ y la altura BB′ de su punta.` });
-  const sombraDe = th => 10 * Math.cos(U.rad(th)), altoDe = th => 10 * Math.sin(U.rad(th));
+  const viga = (th, giro) => proy(th, { fija: true, giro, lA: 'A', lB: 'B', alt: `Una viga AB de 8 m apoyada en el piso por A, a ${th}° del piso; su sombra AB′ y la altura BB′ de su punta.` });
+  const sombraDe = th => 8 * Math.cos(U.rad(th)), altoDe = th => 8 * Math.sin(U.rad(th));
   const ap2 = x => `${casi(Math.round(x * 100) / 100, x, 1e-7) ? '=' : '≈'} ${f(x)} m`;
   // Ejemplos de la idea 2. Cuentas rehechas aparte en geometria-del-espacio.test.js (coordenadas y fuerza bruta): triángulos 30-60 (k, k√3, 2k), 45-45 (k, k, k√2) y
   // 37-53 (3k, 4k, 5k); 13-12-5, 25-24-7, 17-15-8, 10-8-6 y 20-16-12.
@@ -898,17 +898,17 @@
         { titulo: 'La sombra del mediodía', texto: 'Una viga está apoyada en el piso por un extremo. Cuando el sol está justo encima, sus rayos caen perpendiculares al piso y cada punto de la viga marca su sombra justo debajo de él.',
           pieza: GF, dibujo: fig(proy(35, { ang: null, lA: null, lB: null, lBp: null, palabras: [[[-0.9, 2.15, -0.1], 'viga'], [[0.2, -0.75, 0.9], 'sombra']], alt: 'Una viga apoyada en el piso por un extremo y, debajo, su sombra con el sol justo encima.' })) },
         { titulo: 'Proyección ortogonal', texto: 'Esa sombra tiene nombre: proyección ortogonal. La proyección de un punto sobre un plano es el pie de la perpendicular que baja desde él. La de un segmento une las proyecciones de sus dos extremos.' },
-        { titulo: 'Qué mirar al jugar', texto: 'La viga AB mide 10 m y se apoya en A. B′ es la proyección de B: el segmento AB′ es la sombra y BB′, la altura de la punta. Cambia la inclinación y compara los tres largos.' },
+        { titulo: 'Qué mirar al jugar', texto: 'La viga AB mide 8 m y se apoya en A. B′ es la proyección de B: el segmento AB′ es la sombra y BB′, la altura de la punta. Cambia la inclinación y compara los tres largos.' },
       ],
     },
     ejemplos: EJ2,
     juega: {
-      consigna: 'La viga AB mide 10 m y se apoya en el piso por A. El sol está justo encima: AB′ es su sombra.',
+      consigna: 'La viga AB mide 8 m y se apoya en el piso por A. El sol está justo encima: AB′ es su sombra.',
       mision: { texto: 'Levanta la viga hasta que su sombra mida la mitad de la viga.', logrado: v => v.th === 60,
-        bien: 'Listo: a 60° del piso, la sombra mide 5 m, la mitad de la viga.' },
+        bien: 'Listo: a 60° del piso, la sombra mide 4 m, la mitad de la viga.' },
       voz: 'Sube y baja la punta B. Mira la sombra.',
       leyenda: [
-        { s: { v: 'c-o', t: 'AB' }, t: 'la viga, de 10 m' },
+        { s: { v: 'c-o', t: 'AB' }, t: 'la viga, de 8 m' },
         { s: 'AB′', t: 'la sombra: la proyección de la viga' },
         { s: { v: 'c-i', t: 'BB′' }, t: 'la altura de la punta B' },
       ],
@@ -918,7 +918,7 @@
       arrastres: [{ id: 'punta-b', etiqueta: 'punta B de la viga', color: 'c-o',
         donde: v => enPantalla(viga(v.th, v.giro), puntaB(v.th)),
         mover: (q, v) => { const [u, w] = enPlano(viga(v.th, v.giro), A2, DIR, [0, 1, 0], q); return { th: U.grados(Math.atan2(w, u)) }; } }],
-      lectura: v => [junto(`AB′ ${ap2(sombraDe(v.th))}`), SEP, junto(`BB′ ${ap2(altoDe(v.th))}`), SEP, junto('AB = 10 m')],
+      lectura: v => [junto(`AB′ ${ap2(sombraDe(v.th))}`), SEP, junto(`BB′ ${ap2(altoDe(v.th))}`), SEP, junto('AB = 8 m')],
       minimo: 3,
     },
     predice: {
@@ -927,7 +927,7 @@
       voz: 'Ojo con cuál ángulo te dan.',
       opciones: [
         { id: 'c', texto: '≈ 8,66 m', correcta: true },
-        { id: 'normal', texto: '5 m', error: 'GE-ESP4', siFuera: 'Recordar que a 60° la sombra mide 5 m está bien, pero esos 60° eran con el piso. Aquí son con la vertical: con el piso quedan 30°.' },
+        { id: 'normal', texto: '5 m', error: 'GE-ESP4', siFuera: 'Recordar que a 60° la sombra mide la mitad de la viga está bien, pero esos 60° eran con el piso. Aquí son con la vertical: con el piso quedan 30°.' },
         { id: 'igual', texto: '10 m', error: 'GE-ESP3', siFuera: 'La proyección mediría 10 m solo con la viga echada en el piso. Inclinada, su sombra es un cateto y siempre es más corta que la viga.' },
         { id: 'larga', texto: '≈ 11,55 m', error: 'GE-ESP3', siFuera: 'Con el sol justo encima, la sombra nunca es más larga que la viga: es un cateto del triángulo y la viga es la hipotenusa.' },
       ],
@@ -1052,12 +1052,12 @@
         p('3√3 cm es solo la altura; 3√5 cm usa el lado en vez de la altura; 9 cm suma PA y el lado, 3 cm y 6 cm; 3√2 cm resta los cuadrados.')],
       respuesta: ['PM = ', dF('6 cm')] },
     { nivel: 3, titulo: 'Distancias iguales a dos rectas',
-      enunciado: 'Dos rectas de un plano se cortan en O y forman 60°. Un punto P está a 10 cm de cada recta y a 8 cm del plano. ¿Cuánto mide OA, si A es el pie de P?',
+      enunciado: 'Dos rectas de un plano se cortan en O y forman 60°. Un punto P, sobre la abertura de 60°, está a 10 cm de cada recta y a 8 cm del plano. ¿Cuánto mide OA, si A es el pie de P?',
       alternativas: ['12 cm', '6 cm', '6√3 cm', '4√3 cm', '3 cm'],
       datos: [D_3P, D_DREC, D_PIT, D_30],
-      solucion: [p('El pie A está a la misma distancia de las dos rectas:', [rq('10² − 8²'), ' = 6 cm']),
-        p('Por eso A está en la bisectriz: OA forma 30° con cada recta. En ese triángulo de 30° y 60°, los 6 cm están frente a 30°:', ['OA = 2 · 6 = ', dF('12 cm')]),
-        p('6 cm es la distancia de A a cada recta; 6√3 cm es el otro cateto del triángulo notable; 4√3 cm pone los 6 cm frente a 60°; 3 cm divide en vez de duplicar.')],
+      solucion: [p('Por las tres perpendiculares, desde el pie A la distancia a cada recta forma con PA un triángulo rectángulo de hipotenusa 10 cm. Las dos dan lo mismo:', [rq('10² − 8²'), ' = 6 cm']),
+        p('A está a 6 cm de las dos rectas y dentro de la abertura de 60°: está en su bisectriz, que la parte en dos ángulos de 30°. En ese triángulo de 30° y 60°, los 6 cm están frente a 30°:', ['OA = 2 · 6 = ', dF('12 cm')]),
+        p('6 cm es la distancia de A a cada recta; 6√3 cm es el otro cateto del triángulo notable; 4√3 cm pone los 6 cm frente a 60°, como si P estuviera sobre la abertura de 120°; 3 cm divide en vez de duplicar.')],
       respuesta: ['OA = ', dF('12 cm')] },
     { nivel: 3, titulo: 'El ángulo con el plano',
       enunciado: 'PA es perpendicular a un plano. AB es perpendicular a la recta ℓ del plano y mide 5 cm, y la distancia de P a ℓ es 10 cm. ¿Qué ángulo forma PB con el plano?',
@@ -1186,7 +1186,7 @@
     },
     predice: {
       pregunta: PRED3,
-      datos: ['El poste es perpendicular al piso.', 'Cuadrados: 5² = 25, 12² = 144, 13² = 169 y 17² = 289.'],
+      datos: ['El poste es perpendicular al piso.', D_PIT],
       voz: 'Otro poste, más alto. Piensa en el punto más cercano.',
       opciones: [
         { id: 'c', texto: '13 m', correcta: true },
@@ -1248,7 +1248,7 @@
     { nivel: 1, titulo: '¿Cómo se mide?',
       enunciado: 'Para medir la abertura de un libro, Rosa apoya el transportador en dos renglones cualesquiera, uno de cada hoja, que salen del lomo. ¿Mide bien el diedro?',
       datos: [D_DIE],
-      solucion: [p('Solo si los dos renglones son perpendiculares al lomo. Con dos trazos inclinados respecto del lomo, el ángulo que marcan es menor que la abertura del libro.')],
+      solucion: [p('Solo si los dos renglones son perpendiculares al lomo. Con trazos inclinados respecto del lomo, el ángulo que marcan es otro: si los dos se inclinan hacia el mismo lado, es menor que la abertura del libro.')],
       respuesta: [dF('Solo'), ' si los dos son perpendiculares al lomo'] },
     { nivel: 1, titulo: 'Diedro de 45°',
       enunciado: 'Dos planos forman un diedro de 45°. Un punto P de uno de ellos está a 6√2 cm de la arista. ¿A qué distancia está del otro plano?',
@@ -1334,7 +1334,7 @@
   ];
   // La laptop de la predicción, a 30°, se ve chata: una vista más cerrada la agranda y deja sitio a los rótulos.
   const V30 = { x: [-1.4, 3.6], y: [-1.5, 2.2] };
-  const PRED4 = 'Una laptop está abierta 30°: ese es el diedro entre su pantalla y su teclado. El borde alto de la pantalla está a 24 cm de la bisagra. ¿A qué altura queda ese borde sobre el teclado?';
+  const PRED4 = 'Una laptop está abierta 30°: ese es el diedro entre su pantalla y su teclado. El borde alto de la pantalla está a 24 cm de la bisagra. ¿A qué altura queda ese borde sobre el teclado? El dibujo no está a escala.';
   const MUNDO4 = {
     hecho: 'Los paneles solares se inclinan según la latitud',
     parrafos: [
@@ -1414,14 +1414,14 @@
     pregunta: '¿Cómo se mide la abertura de una laptop?',
     temas: ['Ángulo diedro'],
     pieza: GF,
-    aprendizaje: 'Un diedro se mide con dos rayos perpendiculares a la arista, uno en cada cara; con trazos inclinados sale un ángulo menor.',
+    aprendizaje: 'Un diedro se mide con dos rayos perpendiculares a la arista, uno en cada cara; con trazos inclinados sale otro ángulo, que no es el diedro.',
     actividad: 'Abrir una laptop y girar dos trazos, uno en el teclado y otro en la pantalla.',
     lee: {
       tarjetas: [
         { titulo: 'Una laptop abierta', texto: 'El teclado y la pantalla de una laptop son dos caras planas unidas por la bisagra. Al abrirla, la pantalla gira alrededor de la bisagra y se separa del teclado.',
           pieza: GF, dibujo: fig(diedro(110, { H: false, ang: null, lO: null, lP: null, esc: false, palabras: [[[2.2, 0.35, 1.2], 'teclado'], [[-0.9, 2.9, -0.4], 'pantalla'], [[-0.55, -0.45, 1.6], 'bisagra']], alt: 'Una laptop abierta: el teclado, la pantalla y la bisagra que los une.' })) },
         { titulo: 'Diedro y arista', texto: 'Dos caras planas que comparten una recta forman un diedro. La recta común se llama arista: en la laptop es la bisagra. La medida del diedro dice cuánto se abrieron las caras.' },
-        { titulo: 'Qué mirar al jugar', texto: 'Desde un punto O de la bisagra salen dos trazos, uno por el teclado y otro por la pantalla. Puedes abrir la laptop y también girar los dos trazos. Compara el ángulo entre los trazos con la abertura.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Desde un punto O de la bisagra salen dos trazos, uno por el teclado y otro por la pantalla. Puedes abrir la laptop y también inclinar los dos trazos hacia el mismo lado: con 0°, los dos son perpendiculares a la bisagra. Compara el ángulo entre los trazos con la abertura.' },
       ],
     },
     ejemplos: EJ4,
@@ -1430,16 +1430,16 @@
       mision: { texto: 'Gira los trazos hasta que marquen la abertura completa de la laptop.', logrado: v => v.s === 0,
         bien: 'Listo: perpendiculares a la bisagra, los trazos marcan toda la abertura.' },
       voz: 'Gira los trazos y compara con la abertura.',
-      leyenda: [{ s: 'O', t: 'un punto de la bisagra' }, { s: { v: 'c-o', t: 'trazo naranja' }, t: 'el que va por la pantalla' }],
+      leyenda: [{ s: 'O', t: 'un punto de la bisagra' }, { s: { v: 'c-o', t: 'trazo naranja' }, t: 'el que va por la pantalla' }, { s: 'trazo negro', t: 'el que va por el teclado' }, { s: 'inclinación', t: 'cuánto se apartan los dos trazos de la perpendicular a la bisagra (0°: perpendiculares)' }],
       controles: [{ id: 'al', etiqueta: 'abertura de la laptop', min: 60, max: 120, paso: 30, inicio: 90, unidad: '°', decimales: 0, color: 'c-h' },
-        { id: 's', etiqueta: 'giro de los trazos', min: 0, max: 60, paso: 15, inicio: 45, unidad: '°', decimales: 0 }],
+        { id: 's', etiqueta: 'inclinación de los trazos', min: 0, max: 60, paso: 15, inicio: 45, unidad: '°', decimales: 0 }],
       dibujo: v => ({ datos: laptop(v.al, v.s), estado: {} }),
       lectura: v => [junto(`abertura: ${v.al}°`), SEP, junto(`entre los trazos: ${v.s === 0 || casi(entreTrazos(v.al, v.s), Math.round(entreTrazos(v.al, v.s)), 1e-6) ? '' : '≈ '}${f(entreTrazos(v.al, v.s), 0)}°`)],
       minimo: 3,
     },
     predice: {
       pregunta: PRED4,
-      datos: ['En un triángulo rectángulo de 30° y 60°, el cateto frente a 30° mide la mitad de la hipotenusa.', 'La mitad de 24 cm por √3 es 12√3 cm ≈ 20,78 cm.'],
+      datos: [D_30, '√3 ≈ 1,732'],
       voz: 'La altura se mide en perpendicular al teclado.',
       opciones: [
         { id: 'c', texto: '12 cm', correcta: true },
@@ -1447,7 +1447,7 @@
         { id: 'arista', texto: '24 cm', error: 'GE-ESP8', siFuera: '24 cm es la distancia del borde a la bisagra, medida sobre la pantalla. La altura baja en perpendicular al teclado y es menor.' },
         { id: 'prop', texto: '8 cm', error: 'GE-ESP7', siFuera: 'Es cierto que 30° es la tercera parte de 90°, pero la altura no se reparte así: 8 cm sale de una regla de tres que aquí no vale.' },
       ],
-      dibujo: fig(diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '?', lO: null, lH: null, lP: null, alt: 'Una laptop abierta 30°: el borde alto de la pantalla está a 24 cm de la bisagra; su altura sobre el teclado lleva «?».' })),
+      dibujo: fig(diedro(50, { ang: '30°', r: 2.6, OP: '24 cm', PH: '?', lO: null, lH: null, lP: null, alt: 'Una laptop abierta 30°, dibujada más abierta (no a escala): el borde alto de la pantalla está a 24 cm de la bisagra; su altura sobre el teclado lleva «?».' })),
       revelar: fig(diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '12 cm', alt: 'La altura del borde de la pantalla mide 12 cm: es el cateto frente a 30° de un triángulo de hipotenusa 24 cm.' })),
       coincide: 'Coincide: la altura es el cateto frente a 30°, la mitad de 24 cm.',
       noCoincide: 'Revisemos: en la sección perpendicular a la bisagra hay un triángulo rectángulo con 30° en la bisagra e hipotenusa de 24 cm. La altura está frente a 30°: 12 cm.',
@@ -1465,7 +1465,7 @@
     regla: {
       texto: 'Un diedro son dos caras planas que comparten una recta, su arista. Se mide con su ángulo plano: desde un punto O de la arista, un rayo en cada cara, los dos perpendiculares a ella. Si OP es uno de esos rayos y H es el pie de P en la otra cara, el triángulo OHP es rectángulo en H.',
       ecuacion: [junto([dH('α'), ' = ángulo entre ', dO('OP'), ' y OH']), RL, junto([dO('OP'), '² = OH² + ', dI('PH'), '²'])],
-      condicion: 'los dos rayos son perpendiculares a la arista; con trazos inclinados sale un ángulo menor que el diedro. Si el diedro pasa de 90°, H cae en la prolongación de la otra cara.',
+      condicion: 'los dos rayos son perpendiculares a la arista; con trazos inclinados sale otro ángulo: menor que el diedro si los dos se inclinan hacia el mismo lado, como en el juego. Si el diedro pasa de 90°, H cae en la prolongación de la otra cara.',
       voz: 'Dos rayos perpendiculares a la arista.',
       dibujo: fig(diedro(50, { ang: 'α', alt: 'Un diedro de medida α: OP y OH son perpendiculares a la arista, y PH es perpendicular a la otra cara.', OH: '' })),
     },
@@ -1854,7 +1854,7 @@
         p('36° da 362°, más de 360°; 110° repite un dato; 16° y 15° salen de la otra condición, que da el menor valor de x.')],
       respuesta: ['x = ', dF('35°')] },
   ];
-  const PRED6 = 'Dos caras de un triedro miden 150° y 130°. ¿Cuál de estas medidas puede tener la tercera cara?';
+  const PRED6 = 'Dos caras de un triedro miden 150° y 130°. ¿Cuál de estas medidas puede tener la tercera cara? El dibujo no está a escala.';
   const MUNDO6 = {
     hecho: 'El balón clásico: dos hexágonos y un pentágono',
     parrafos: [
@@ -1982,7 +1982,7 @@
         { id: 'aplastado', texto: '20°', error: 'GE-ESP12', siFuera: 'La suma total alcanza, pero 130° y 20° juntas dan 150°: las dos caras menores juntas miden lo mismo que la mayor y quedan pegadas sobre ella, sin levantar punta.' },
         { id: 'pasa', texto: '100°', error: 'GE-ESP11', siFuera: 'Cada cara es menor que las otras dos juntas, pero las tres suman 380°. Sobra cartulina: no caben alrededor de un punto.' },
       ],
-      dibujo: fig(triDes(150, 130, 45, { ts: ['150°', '130°', '?'], alt: 'Dos caras de 150° y 130° abiertas sobre la mesa y una tercera, que lleva «?».' })),
+      dibujo: fig(triDes(125, 105, 55, { ts: ['150°', '130°', '?'], alt: 'Dos caras de 150° y 130° abiertas sobre la mesa y una tercera, que lleva «?». No está a escala: las caras se dibujan con otras medidas.' })),
       revelar: fig(triDes(150, 130, 70, { alt: 'Caras de 150°, 130° y 70°: suman 350° y cierran en punta.' })),
       coincide: 'Coincide: con 70°, las caras suman 350° y la mayor es menor que las otras dos juntas.',
       noCoincide: 'Revisemos: la tercera tiene que pasar de la diferencia, 20°, y quedar por debajo de lo que les falta a 150° y 130° para 360°, 80°. De las cuatro, solo 70° está entre 20° y 80°.',
