@@ -1,0 +1,207 @@
+{
+  "plantilla": "programacion-lineal-practica",
+  "nota": "Un caso por tipo (20 tipos, cinco ideas). entrada: la idea y el tipo que da generar(semilla, { idea }); esperado.texto: el texto de la alternativa que cumple.",
+  "verificacion": "Script aparte (10 dic 2026, scratchpad de la sesión, e15/algebra/casos.js): con los números del problema halla los vértices cruzando las rectas de dos en dos y quedándose con los cruces que cumplen todas las restricciones, evalúa Z en ellos, cuenta y optimiza los enteros por fuerza bruta y calcula el área con la fórmula del polígono; se queda con la única alternativa que cumple. No mira cuál marcó el generador.",
+  "casos": [
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "semiplano",
+        "tipo": "cumple"
+      },
+      "esperado": {
+        "texto": "(1; 2)"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "semiplano",
+        "tipo": "traducir"
+      },
+      "esperado": {
+        "texto": "7x + 4y ≤ 60"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "semiplano",
+        "tipo": "lado"
+      },
+      "esperado": {
+        "texto": "El lado contrario al origen, con la recta"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "semiplano",
+        "tipo": "contar-enteros"
+      },
+      "esperado": {
+        "texto": "9"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "region-factible",
+        "tipo": "pertenece"
+      },
+      "esperado": {
+        "texto": "(2; 2)"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "region-factible",
+        "tipo": "cruce"
+      },
+      "esperado": {
+        "texto": "(8; 3)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "region-factible",
+        "tipo": "cuantos-vertices"
+      },
+      "esperado": {
+        "texto": "5"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "region-factible",
+        "tipo": "area"
+      },
+      "esperado": {
+        "texto": "16 u²"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "funcion-objetivo",
+        "tipo": "evaluar"
+      },
+      "esperado": {
+        "texto": "56"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "funcion-objetivo",
+        "tipo": "mismo-nivel"
+      },
+      "esperado": {
+        "texto": "(8; 5)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "funcion-objetivo",
+        "tipo": "mejor-plan"
+      },
+      "esperado": {
+        "texto": "(6; 6)"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "funcion-objetivo",
+        "tipo": "corte-nivel"
+      },
+      "esperado": {
+        "texto": "4"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "recta-de-nivel",
+        "tipo": "max-vertices"
+      },
+      "esperado": {
+        "texto": "45"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "recta-de-nivel",
+        "tipo": "max-restricciones"
+      },
+      "esperado": {
+        "texto": "(9; 2)"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "recta-de-nivel",
+        "tipo": "minimo"
+      },
+      "esperado": {
+        "texto": "39"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "recta-de-nivel",
+        "tipo": "taller"
+      },
+      "esperado": {
+        "texto": "S/ 220"
+      }
+    },
+    {
+      "semilla": 0,
+      "entrada": {
+        "idea": "casos-especiales",
+        "tipo": "empate"
+      },
+      "esperado": {
+        "texto": "Solo en (4; 6)"
+      }
+    },
+    {
+      "semilla": 5,
+      "entrada": {
+        "idea": "casos-especiales",
+        "tipo": "sin-tope"
+      },
+      "esperado": {
+        "texto": "Mínimo 36, sin máximo"
+      }
+    },
+    {
+      "semilla": 2,
+      "entrada": {
+        "idea": "casos-especiales",
+        "tipo": "vacia"
+      },
+      "esperado": {
+        "texto": "16"
+      }
+    },
+    {
+      "semilla": 1,
+      "entrada": {
+        "idea": "casos-especiales",
+        "tipo": "enteros"
+      },
+      "esperado": {
+        "texto": "25"
+      }
+    }
+  ]
+}
