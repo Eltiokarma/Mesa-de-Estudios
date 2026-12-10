@@ -259,3 +259,24 @@ test('nivel 3: las cinco alternativas de cada ejemplo, rehechas aparte desde el 
     });
   });
 });
+
+// Auditoría (10 dic): lo que el lector ve antes de la regla y los textos generados.
+test('auditoría: J, n, R₀, α y ΔT se presentan en Mira; el voltímetro en serie se dibuja como voltímetro; Datos sin el paso', () => {
+  const mira = id => plano(idea(id).mira.pasos.map(p => p.texto));
+  assert.match(mira('no-se-gasta'), /densidad de corriente, J/);
+  assert.match(mira('no-se-gasta'), /n electrones libres/);
+  assert.match(mira('ohm-resistividad'), /coeficiente de temperatura/);
+  assert.ok(!/se pierde la corriente/.test(mira('fem-y-medidores')), 'la corriente no se pierde en la pila (C2)');
+  const ej14 = idea('fem-y-medidores').ejemplos[13];
+  assert.deepEqual(ej14.figura.datos.serie.map(x => x.tipo), ['V', 'foco']);
+  assert.match(P.dibujar(ej14.figura.datos), /un voltímetro/);
+  for (const [id, k] of [['serie-paralelo', 12], ['kirchhoff', 8]])
+    assert.ok(!idea(id).ejemplos[k].datos.some(d => /se lleva toda la corriente|se suma a la fem/.test(plano(d))), `${id} ejemplo ${k + 1}`);
+});
+test('auditoría: «Ahora tú» con «unos» queda a menos del 2 % de su valor, y nada dice «salen 1 A» ni «se pierden 1 V» (400 semillas)', () => {
+  for (const id of IDS) for (let sm = 0; sm < 400; sm++) {
+    const c = idea(id).ahoraTu.generar(sm), r = idea(id).resuelve.generar(sm), todo = plano(JSON.stringify([c, r]));
+    assert.ok(!/(salen|pierden|los) 1 [AV]\b(?! y la que)/.test(todo), `${id} semilla ${sm}`);
+    for (const o of c.opciones) if (/^unos /.test(o.texto)) assert.ok(cerca(numero(o.texto), o.valor, 0.02), `${id} semilla ${sm}: «${o.texto}» por ${o.valor}`);
+  }
+});

@@ -200,3 +200,20 @@ test('suficiencia sin fugas de forma (400 semillas de «Ahora tú»): ninguna op
   for (const t in sale) assert.ok((acierta[t] || 0) / sale[t] <= 0.4, `«${t}»: correcta ${acierta[t]} de ${sale[t]} veces`);
   assert.ok(larga / 400 <= 0.35 && corta / 400 <= 0.35, `más larga ${larga}, más corta ${corta}`);
 });
+
+// Auditoría (10 dic): la correcta de un ejercicio numérico no se adivina por su valor. Antes, en «Ahora tú», la casilla de
+// la tabla de goles era la menor en 52 de cada 100, el partido en 91, el porcentaje de una barra en todos y el porcentaje
+// «de ellos» en todos.
+test('«Ahora tú» numérico (600 semillas): en cada tipo, la correcta no es la menor ni la mayor más de 4 de cada 10 veces', () => {
+  const valor = t => { const m = String(t).replace(/(\d) (\d)/g, '$1$2').match(/\d+(,\d+)?/g); return m && m.length === 1 ? +m[0].replace(',', '.') : null; };
+  for (const i of def.ideas) {
+    const cuenta = {};
+    for (let s = 0; s < 600; s++) {
+      const op = i.ahoraTu.generar(s).opciones, xs = op.map(o => valor(o.texto));
+      if (xs.some(x => x === null)) continue;
+      const c = xs[op.findIndex(o => o.correcta)], k = cuenta[s % 3] = cuenta[s % 3] || { n: 0, min: 0, max: 0 };
+      k.n++; if (c === Math.min(...xs)) k.min++; if (c === Math.max(...xs)) k.max++;
+    }
+    for (const [t, k] of Object.entries(cuenta)) if (k.n >= 50) { assert.ok(k.min / k.n <= 0.4, `${i.id} tipo ${t}: la menor ${k.min} de ${k.n}`); assert.ok(k.max / k.n <= 0.4, `${i.id} tipo ${t}: la mayor ${k.max} de ${k.n}`); }
+  }
+});

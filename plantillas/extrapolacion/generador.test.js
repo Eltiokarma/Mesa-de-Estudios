@@ -105,7 +105,7 @@ test('por idea, ninguna regla de forma acierta más que el azar + 10 puntos ni m
   const CON = /(^|[^\p{L}])(aunque|porque|como|pero|pese|sin embargo|aun así|por eso|salvo|si|luego|después|primero|tras|mientras|cuando)($|[^\p{L}])/iu;
   const MARCAS = {
     conector: CON,
-    'que duda': /podr|probab|quiz|tal vez|no se sabe|no se puede|depende|puede ser|pudo/i,
+    'que duda': /podr|probab|quiz|tal vez|no se sabe|no se puede|depende|puede ser|pudo|pudieron/i,
     '«no se sabe» o «nada»': /no se sabe|no se puede|(^|[^\p{L}])nada($|[^\p{L}])/iu,
     'que niega': /(^|[^\p{L}])(no|ni|sin|tampoco)($|[^\p{L}])/iu,
     'que trae coma o dos puntos': /[:,;]/,

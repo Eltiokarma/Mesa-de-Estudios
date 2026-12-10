@@ -314,7 +314,7 @@
     ]), 'C'],
     [Q(T('Taller de ajedrez', ['puerta', 'Puerta de la casa de la juventud', 'el profesor de ajedrez', 'los vecinos'], [
       'El taller de ajedrez recibe a chicos de diez a quince años.', 'Solo pide llegar puntual, a las cuatro.',
-    ]), 'Mateo tiene doce años y siempre llega antes de las cuatro.', 'A Mateo lo reciben en el taller de ajedrez.',
+    ]), 'Mateo tiene doce años y siempre llega antes de las cuatro.', 'A Mateo lo reciben en el taller.',
     'tiene la edad y llega puntual: cumple todo lo que pide el aviso.', [
       ['nada', 'No se sabe si Mateo puede entrar.', 'se sabe: tiene la edad y llega puntual, que es todo lo que pide el aviso.'],
       ['ext', 'Mateo quizá gane el torneo del taller.', 'el aviso no habla de ningún torneo.'],
@@ -351,7 +351,7 @@
     ]),
     Q(T('Carné de lector', ['puerta', 'Puerta de la biblioteca de Juli', 'la biblioteca', 'los lectores'], [
       'Con carné, cada lector se lleva dos libros por una semana.', 'El carné se saca con el DNI.',
-    ]), 'Flor tiene carné y quiere llevarse dos cuentos.', 'Flor se lleva los dos cuentos por una semana.',
+    ]), 'Flor tiene carné y quiere llevarse dos cuentos.', 'Flor se lleva los dos cuentos.',
     'Flor tiene carné, y dos cuentos son dos libros: se cumple lo que pide el aviso.', [
       ['nada', 'No se sabe, porque el aviso no habla de cuentos.', 'un cuento es un libro, y Flor tiene carné.'],
       ['ext', 'Flor podría llevarse también tres revistas.', 'el aviso habla de dos libros; de revistas no dice nada.'],
@@ -484,7 +484,7 @@
     ]), 'Una familia de Putina les dará alfalfa fresca a diario; no se dice cómo es su galpón.', 'Ganarán peso rápido si el galpón también es seco y sin corrientes.',
     'la alfalfa se cumple; del galpón, que también se pide, el caso no dice nada.', [
       ['falta', 'Ganarán peso rápido con alfalfa fresca todos los días.', 'la alfalfa es una condición; falta saber cómo es el galpón.'],
-      ['no', 'No engordarán, porque el folleto es de Azángaro y no de Putina.', 'el lugar no es una de las condiciones del folleto.'],
+      ['no', 'No engordarán: el folleto es de Azángaro, no de Putina.', 'el lugar no es una de las condiciones del folleto.'],
       ['abs', 'Todo cuy engorda rápido con cualquier pasto.', 'el folleto pide alfalfa fresca y un galpón seco, no cualquier pasto.'],
       ['ext', 'En Putina, los cuyes podrían venderse a mejor precio.', 'el folleto no habla de precios.'],
     ]),
@@ -519,7 +519,7 @@
     hecho: 'Papas peruanas en un «Marte» armado en Lima',
     parrafos: [
       'En 2016, el Centro Internacional de la Papa, que tiene su sede en Lima, trajo tierra de las Pampas de La Joya, en Arequipa: un desierto muy seco y salado. En febrero de 2017 sembró una papa en esa tierra, dentro de una caja cerrada que imitaba el aire y el frío de Marte.',
-      'La planta brotó y creció dentro de la caja. El centro lo anunció en marzo de 2017 con cuidado: habló de indicios de que la papa podría crecer en Marte, no de una prueba. La caja cumplía varias condiciones de ese planeta, no todas.',
+      'La planta brotó y siguió creciendo dentro de la caja cerrada. El centro lo anunció en marzo de 2017 con cuidado: habló de indicios de que la papa podría crecer en Marte, no de una prueba. La caja cumplía varias condiciones de ese planeta, no todas.',
     ],
     pregunta: {
       texto: 'Con ese experimento, ¿qué se puede decir de sembrar papas en Marte?',
@@ -979,7 +979,7 @@
     'Además, llovió casi todos los domingos.',
     'Por las dos cosas, llegaron menos compradores.',
   ]);
-  const P3 = Q(DOMINGOS, 'El pasaje no subió.', 'Igual podrían haber llegado menos compradores.',
+  const P3 = Q(DOMINGOS, 'El pasaje no subió.', 'Igual podrían haber llegado menos compradores a la feria.',
     'el cambio quita una de las dos razones; la lluvia de los domingos queda en el texto.', [
       ['neg', 'Habrían llegado los mismos compradores de antes.', 'el pasaje era una de dos razones; la lluvia sigue en el texto.'],
       ['mas', 'Tampoco habría llovido los domingos.', 'el cambio toca el pasaje; la lluvia queda como está.'],
@@ -1156,7 +1156,7 @@
     ]),
     Q(T('Menos truchas', ['mural', 'Mural de la asociación de pescadores', 'la asociación', 'los socios'], [
       'Este año entró menos agua a la laguna.', 'Además, se pescó en los meses de veda.', 'Por ambas razones hay menos truchas.',
-    ]), 'Se respetó la veda.', 'Por la falta de agua, podría haber menos truchas.',
+    ]), 'Se respetó la veda.', 'Por la falta de agua, igual podría haber menos truchas.',
     'el cambio quita una de las dos razones; queda la otra: entró menos agua.', [
       ['neg', 'Habría tantas truchas como en años pasados.', 'queda la otra razón: entró menos agua a la laguna.'],
       ['mas', 'Este año habría entrado más agua a la laguna.', 'el agua no depende de la veda.'],
@@ -1165,7 +1165,7 @@
     ]),
     Q(T('El taller de costura', ['cuaderno', 'Cuaderno de Emprendimiento', 'Luz, alumna de 5.º', 'su profesora'], [
       'Mi mamá compró una máquina de coser con un préstamo.', 'Con la máquina, cose diez mochilas al día en vez de tres.', 'Las vende en la feria de los lunes.',
-    ]), 'Le negaron el préstamo y no compró la máquina.', 'Seguiría cosiendo tres al día.',
+    ]), 'Le negaron el préstamo y no compró la máquina.', 'Cosería tres al día.',
     'las diez mochilas llegaron con la máquina; sin ella, queda lo de antes: tres al día.', [
       ['con', 'Igual cosería diez mochilas al día.', 'las diez mochilas llegaron con la máquina.'],
       ['mas', 'Ya no habría feria los lunes.', 'la feria no depende del préstamo.'],
@@ -1250,7 +1250,7 @@
       ],
     },
     regla: {
-      texto: 'Un mundo posible cambia una sola cosa del texto y deja lo demás como está. Después se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de lo que cambió se queda sin apoyo: ya no se puede afirmar. Si el texto cuenta o deja ver cómo era antes, vuelve lo de antes; si no, tampoco se puede afirmar lo contrario. La que no depende del cambio, o tiene otra razón, sigue en pie.',
+      texto: 'Un mundo posible cambia una sola cosa y deja lo demás igual. Luego se revisa cada oración. La que el cambio niega, cambia. La que dependía solo de eso queda sin apoyo: vuelve lo de antes, si el texto lo cuenta; si no, no se afirma ni lo contrario. La que no depende, o tiene otra razón, sigue en pie.',
       ecuacion: [prop('un cambio'), ' →\u00a0', 'cada oración', ' →\u00a0', justo('cambia, sin apoyo o sigue')],
       voz: 'Sin su única razón, vuelve lo de antes, si el texto lo cuenta.',
       condicion: 'cambia solo lo que la pregunta dice, y el texto muestra de qué depende cada oración con «por eso», «gracias a» o «desde que».',

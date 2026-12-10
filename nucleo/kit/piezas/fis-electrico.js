@@ -397,7 +397,7 @@
   function dibujar(d, e) { const c = construir(d, e); return T.svg(W, ALTO, c.s, { alt: alt(c.d) }); }
   function cajas(d, e) { return construir(d, e).ctx; }
 
-  const NOMBRE = { foco: 'un foco', R: 'una resistencia', alambre: 'un alambre sobre una regla', A: 'un amperímetro', pila: 'una pila', int: 'un interruptor' };
+  const NOMBRE = { foco: 'un foco', R: 'una resistencia', alambre: 'un alambre sobre una regla', A: 'un amperímetro', V: 'un voltímetro', pila: 'una pila', int: 'un interruptor' };
   function alt(d) {
     d = elegido(d || {}, {}) || {};
     if (d.alt) return d.alt;

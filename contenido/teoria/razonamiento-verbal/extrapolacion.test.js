@@ -46,18 +46,18 @@ const CLAVE = {
   "En las pozas, el agua salada s": "casi", // Pozas de sal
   "En 4.º A, las notas de Matemát": "C no", // Tutoría entre compañeros
   "Nuestros cuyes ganan peso rápi": "seco", // Cuyes de la asociación
-  "Los domingos se prestan bicicl": "pueden", // Bicicletas prestadas
+  "Los domingos se prestan bicicl": "Camila le", // Bicicletas prestadas
   "Desde que abrimos los sábados,": "pasen", // Lectores de la biblioteca
   "Estas papas nativas se dan sob": "Allí", // hoja 16
-  "El taller de ajedrez recibe a ": "ajedrez", // hoja 17
+  "El taller de ajedrez recibe a ": "reciben", // hoja 17
   "Con abono de lombriz, las haba": "igual", // hoja 18
   "Desde que asfaltaron la carret": "puede", // hoja 19
   "El café se seca bien en tres d": "bien", // ahora 0
-  "Con carné, cada lector se llev": "puede", // ahora 1
+  "Con carné, cada lector se llev": "se lleva", // ahora 1
   "Hay descuento para quien lleve": "hora", // ahora 2
   "Cada agosto, el pozo baja y el": "solo", // ahora 3
   "Las clases por radio funcionar": "Allí", // ahora 4
-  "Esta pintura protege las calam": "puede", // ahora 5
+  "Esta pintura protege las calam": "protegerá", // ahora 5
   "Si el río crece, el puente col": "no ha", // Predice
   "Si suena la sirena, todos sale": "en fila", // Simulacro de sismo (nivel 1, Sí)
   "Si llueve el viernes, la feria": "no asegura", // Feria de platos
@@ -66,7 +66,7 @@ const CLAVE = {
   "Si el taller está en uso, el f": "^El taller no está", // Foco del taller
   "Si llegan más de veinte pacien": "Hoy se", // Segundo consultorio
   "Si el agua está a menos de vei": "sabe", // Clase de natación
-  "El paseo al mirador sale solo ": "Todavía", // Paseo al mirador
+  "El paseo al mirador sale solo ": "permiso", // Paseo al mirador
   "Si hay simulacro, el timbre su": "Puede", // Timbre del patio
   "Si hay viento fuerte, izamos l": "no es", // Bandera del muelle
   "Si hay tormenta eléctrica, la ": "sabe", // Corte de luz
@@ -96,7 +96,7 @@ const CLAVE = {
   "En abril pusieron una antena e": "seguiría", // La antena
   "Desde marzo, el comedor da un ": "para", // El vaso de leche
   "Desde que se construyó la repr": "riego", // La represa
-  "Este año entró menos agua a la": "Igual", // Menos truchas
+  "Este año entró menos agua a la": "falta de agua", // Menos truchas
   "Mi mamá compró una máquina de ": "tres", // El taller de costura
   "El timbre automático se malogr": "no habría", // El timbre malogrado
   "Desde que hay ciclovía en la a": "a ir", // La ciclovía
@@ -198,7 +198,7 @@ test('fugas: la correcta no se adivina por ser la más larga, la más corta, la 
     'la que más repite': x => { const t = new Set(norm(texto(x))); return regla(x, o => { const w = norm(o); return w.filter(y => t.has(y)).length / Math.max(1, w.length); }, true); },
     'la que menos repite': x => { const t = new Set(norm(texto(x))); return regla(x, o => { const w = norm(o); return w.filter(y => t.has(y)).length / Math.max(1, w.length); }, false); },
     // La que trae un conector, entre las que lo traen (si todas o ninguna lo traen, es el azar).
-    'la que duda': x => grupo(x, /podr|probable|quiz|tal vez|no se sabe|no se puede|depende|no asegura|puede ser|pudo/i),
+    'la que duda': x => grupo(x, /podr|probable|quiz|tal vez|no se sabe|no se puede|depende|no asegura|puede ser|pudo|pudieron|podrían/i),
     'la que dice «no se sabe» o «nada»': x => grupo(x, /no se sabe|no se puede|(^|[^\p{L}])nada($|[^\p{L}])/iu),
     'la que niega': x => grupo(x, /(^|[^\p{L}])(no|ni|sin|tampoco)($|[^\p{L}])/iu),
     'la que trae coma o dos puntos': x => grupo(x, /[:,;]/),
@@ -365,4 +365,20 @@ test('idea 3: cada cambio deja las oraciones como en la tabla escrita a mano (i 
 test('idea 1: el juego marca cada condición según el caso (laguna baja: las dos; río: falla la 3; laguna honda: falla la 2)', () => {
   const j = IDEAS[0].juega, m = k => j.dibujo({ k }).estado.marcas;
   assert.deepEqual([m('laguna').s2, m('laguna').s3, m('rio').s2, m('rio').s3, m('honda').s2, m('honda').s3], ['i', 'i', 'i', 'o', 'o', 'i']);
+});
+
+// Auditoría (cierre delegado, 10 dic).
+test('auditoría: la regla de la idea 3 dice qué pasa con lo de antes, como las claves («seguiría sin señal», «tres al día»)', () => {
+  const i3 = IDEAS[2];
+  assert.ok(/lo de antes/.test(i3.regla.texto), i3.regla.texto);
+  assert.ok(!/tampoco se podría asegurar lo contrario/.test(i3.mira.pasos.map(p => p.texto).join(' ')));
+});
+test('auditoría: «En el mundo» dice lo que dicen sus fuentes (papa en la caja, texto de la Constitución)', () => {
+  const m1 = IDEAS[0].mundo.parrafos.join(' '), m4 = IDEAS[3].mundo.parrafos.join(' ');
+  assert.ok(!/tubérculos dentro de la caja/.test(m1), 'ninguna fuente da tubérculos dentro de la caja');
+  assert.ok(/«al secreto y a la inviolabilidad de sus comunicaciones y documentos privados»/.test(m4), 'la cita del artículo 2, inciso 10, va literal');
+});
+test('auditoría: en las cuatro Predice, la correcta es la más corta (en letras) a lo más una vez', () => {
+  const cortas = IDEAS.filter(i => { const L = i.predice.opciones.map(o => o.texto.length), b = i.predice.opciones.findIndex(o => o.correcta); return L[b] === Math.min(...L); });
+  assert.ok(cortas.length <= 1, cortas.map(i => i.id).join(', '));
 });

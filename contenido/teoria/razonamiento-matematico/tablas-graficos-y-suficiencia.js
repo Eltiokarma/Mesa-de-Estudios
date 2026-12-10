@@ -94,7 +94,10 @@
     for (let k = 0; k < 400; k++) { c = armar(); if (c && !usado(idea, c.clave) && distintos(ordenado(c), 3).length === 3) return c; }
     throw new Error(`casoNuevo ${idea}: sin caso`);
   }
-  const respuestaDe = c => [F(c.unidad && c.valor !== 1 ? `${c.txt(c.valor)} ${c.unidad}` : c.txt(c.valor))];
+  // Con 1, la unidad en singular («1 gol», no «1» suelto; auditoría, 10 dic).
+  const SING = { goles: 'gol', empates: 'empate', mujeres: 'mujer', varones: 'varón', visitantes: 'visitante' };
+  const singular = u => u.replace(/^(\S+)/, w => SING[w] || (/s$/.test(w) ? w.slice(0, -1) : w));
+  const respuestaDe = c => [F(c.unidad ? `${c.txt(c.valor)} ${c.valor === 1 ? singular(c.unidad) : c.unidad}` : c.txt(c.valor))];
   // Un ejemplo: en el nivel 3 lleva alternativas (la correcta, en la letra pedida) y el resuelto nombra cada incorrecta
   // por su valor, con el error del que sale.
   function ej(nivel, titulo, c, letra) {
@@ -961,8 +964,8 @@
         { texto: 'Los puntos que pasan de esa cuenta son 2 por cada victoria.', ecuacion: ['(', O(num(S)), ' − ', I(num(nd)), ') ÷ 2 = ', F(num(g))] }],
       valor: g, txt: num, unidad: 'partidos',
       errores: [
-        h('empatados', e, 'T01', `Ese es el número de partidos que empató. Se pregunta por los que ganó.`, 'son los partidos empatados'),
-        h('todo-victorias', Math.floor(S / 3), 'T20', `Repartiste los ${S} puntos de 3 en 3, como si todos vinieran de victorias. Pero también hay empates, que dan 1 punto.`, 'cree que todos los puntos son de victorias'),
+        h('empatados', e, 'T01', `Ese es el número de partidos que empató. Se pregunta por los que ganó.`, 'es el número de partidos empatados'),
+        h('todo-victorias', Math.floor(S / 3), 'T20', `Repartiste los ${S} puntos de 3 en 3, como si todos vinieran de victorias: caben ${Math.floor(S / 3)} victorias${S % 3 ? ` y sobra${S % 3 === 1 ? ' 1 punto' : 'n 2 puntos'}` : ''}. Pero también hay empates, que dan 1 punto.`, S % 3 ? `cuenta cuántas veces caben 3 puntos en ${S}, como si todos fueran de victorias` : 'cree que todos los puntos son de victorias'),
         h('no-perdidos', nd, 'T20', `Bien: ${J} − ${p} = ${nd} son los partidos que no perdió. Pero ahí están juntos los ganados y los empatados.`, 'son los ganados y los empatados juntos'),
         h('sin-derrotas', (S - J) % 2 === 0 ? (S - J) / 2 : NaN, 'T01', `Bien la idea de quitar 1 punto por partido. Pero los partidos perdidos no dieron puntos: se quita 1 solo por cada partido no perdido.`, 'no descuenta los partidos perdidos'),
         h('sin-dividir', S - nd, 'T20', `Bien: ${S} − ${nd} = ${S - nd} son los puntos de más. Pero cada victoria aporta 2 de esos puntos: falta dividir entre 2.`, 'no divide entre 2 los puntos de más'),
@@ -1118,9 +1121,10 @@
         h('parcial', sumaOtros, 'T20', `Esa es la suma de las otras dos casillas de la columna ${col}. La casilla es lo que falta para llegar a ${sumGF}.`, 'es la suma de las otras dos casillas'),
         h('todo', sumGF + sumaOtros, 'T21', `Sumaste la columna completa con las dos casillas conocidas. Las dos columnas deben sumar igual: se resta.`, 'suma en vez de restar'),
         h('vecina', otros[0], 'T02', `Copiaste otra casilla de la columna ${col}. Nada dice que dos equipos anoten o reciban lo mismo: la casilla sale de la suma de la otra columna.`, `copia otra casilla de la columna ${col}`),
+        h('vecina-2', otros[1], 'T02', `Copiaste otra casilla de la columna ${col}. Nada dice que dos equipos anoten o reciban lo mismo: la casilla sale de la suma de la otra columna.`, `copia otra casilla de la columna ${col}`),
       ],
       // «Ahora tú»: «vecina» puede quedar por debajo de la correcta (antes la correcta era la menor en 52 de cada 100).
-      ordenAhora: ['fila', 'vecina', 'parcial', 'suma', 'todo'],
+      ordenAhora: ['fila', 'vecina', 'vecina-2', 'parcial', 'suma', 'todo'],
       pide: `Piden la casilla ${col} de ${eqs[f]}.`, tengo: `La columna ${otra} completa, que suma ${sumGF}, y las otras dos casillas de la columna ${col}.`,
       regla: 'Cada gol se anota dos veces, a favor de uno y en contra de otro: las dos columnas de la tabla suman lo mismo.',
       sentido: { texto: `Comprobación: con esa casilla, la columna ${col} suma lo mismo que la columna ${otra}.`, ecuacion: [`${otros[0]} + ${otros[1]} + ${v} = ${sumGF}`] } };
@@ -1312,7 +1316,7 @@
       : d.k === 'dif' ? `Hay ${d.n} ${ctx.X} más que ${ctx.Y}.` : d.k === 'mult' ? `El número de ${ctx.X} es ${VECES6[d.n]} del número de ${ctx.Y}.` : d.k === 'dbl' ? `Si las dos cantidades se duplicaran, en total serían ${d.n}.` : `Hay ${d.n} ${ctx.Y}.`);
   // La pregunta: 'x', 'y', 'suma' (cuántos en total) o 'dif' (cuántos más).
   const PREG6 = { x: (x, y) => x, y: (x, y) => y, suma: (x, y) => x + y, dif: (x, y) => x - y };
-  const textoPreg = (q, ctx) => (q === 'x' ? `¿Cuántos ${ctx.X} hay?` : q === 'y' ? `¿Cuántos ${ctx.Y} hay?` : q === 'suma' ? '¿Cuántos hay en total, entre los dos?' : `¿Cuántos ${ctx.X} más que ${ctx.Y} hay?`).replace('¿Cuántos monedas', '¿Cuántas monedas').replace('¿Cuántos gallinas', '¿Cuántas gallinas').replace('¿Cuántos bicicletas', '¿Cuántas bicicletas');
+  const textoPreg = (q, ctx) => (q === 'x' ? `¿Cuántos ${ctx.X} hay?` : q === 'y' ? `¿Cuántos ${ctx.Y} hay?` : q === 'suma' ? { libreria: '¿Cuántos útiles hay en total?', granja: '¿Cuántos animales hay en total?', alcancia: '¿Cuántas monedas hay en total?', taller: '¿Cuántos vehículos hay en total?' }[ctx.id] : `¿Cuántos ${ctx.X} más que ${ctx.Y} hay?`).replace('¿Cuántos monedas', '¿Cuántas monedas').replace('¿Cuántos gallinas', '¿Cuántas gallinas').replace('¿Cuántos bicicletas', '¿Cuántas bicicletas');
   // Los casos compatibles con unos datos y las respuestas distintas que dan.
   function analiza(ctx, q, datos) {
     const fs = datos.map(d => cumple(d, ctx)), casos = [];
@@ -1324,13 +1328,16 @@
   const par6 = ctx => (ctx.id === 'alcancia' ? 'monedas de 2 y de 5' : `${ctx.X} y ${ctx.Y}`);
   const tema6 = (d, ctx) => ({ suma: 'el total', lin: ctx.id === 'libreria' ? 'lo que gastó' : ctx.id === 'alcancia' ? 'el dinero' : `las ${ctx.lin}`, dif: 'la diferencia', mult: 'cuántas veces', val: `los ${ctx.Y}`.replace('los monedas', 'las monedas'), dbl: 'el total duplicado' }[d.k]);
   // Dos casos compatibles con respuestas distintas (para mostrar que un dato no alcanza).
-  const dosCasos = a => { const p = a.casos[0], s = a.casos.find(c => c[2] !== p[2]); return [p, s]; };
+  // Si la pregunta es «cuántos más», se muestran casos con respuesta positiva (auditoría, 10 dic: salía «(1, 12) da -11»).
+  // «Cuántos más» con una respuesta de cero o negativa no tiene sentido para el alumno: esos casos no se usan.
+  const malo6 = (q, a) => q === 'dif' && (a.alcanza ? a.resp[0] <= 0 : dosCasos(a).some(c => c[2] <= 0));
+  const dosCasos = a => { const pos = a.casos.filter(c => c[2] > 0), cs = new Set(pos.map(c => c[2])).size > 1 ? pos : a.casos, p = cs[0], s = cs.find(c => c[2] !== p[2]); return [p, s]; };
   const CAT6 = ['El dato I alcanza solo; el II, no', 'El dato II alcanza solo; el I, no', 'Hacen falta los dos datos juntos', 'Cada dato alcanza por separado', 'Ni con los dos datos juntos alcanza'];
   const tarj = (ctx, q, infos, extra = {}) => Object.assign({ escena: 'tarjetas', soporte: 'cuaderno', pregunta: textoPreg(q, ctx), infos }, extra);
   // Tipo «una» (nivel 1): una pregunta y un solo dato. ¿Alcanza?
   function tUna(o) {
     const { ctx, q, d } = o, a = analiza(ctx, q, [d]);
-    if (!a.casos.length || (!a.alcanza && a.casos.length < 2)) return null;
+    if (!a.casos.length || (!a.alcanza && a.casos.length < 2) || malo6(q, a)) return null;
     const SI = n => `Sí alcanza: la respuesta es ${n}`, NO = 'No alcanza: hay más de una respuesta', [c1, c2] = a.alcanza ? [a.casos[0], a.casos[1] || a.casos[0]] : dosCasos(a);
     const otroValor = a.alcanza ? (a.casos[0][0] !== a.resp[0] ? a.casos[0][0] : a.casos[0][1]) : null;
     return { clave: `una|${ctx.id}|${q}|${d.k}${d.n}`, cat: a.alcanza ? 0 : 1,
@@ -1356,7 +1363,7 @@
   // Tipo «dos» (niveles 2 y 3): una pregunta y dos datos, I y II. Se prueba cada uno solo y, si hace falta, los dos juntos.
   function tDos(o) {
     const { ctx, q, d1, d2 } = o, a1 = analiza(ctx, q, [d1]), a2 = analiza(ctx, q, [d2]), a12 = analiza(ctx, q, [d1, d2]);
-    if (!a12.casos.length) return null;
+    if (!a12.casos.length || [a1, a2, a12].some(a => a.casos.length && malo6(q, a))) return null;
     const cat = a1.alcanza && a2.alcanza ? 3 : a1.alcanza ? 0 : a2.alcanza ? 1 : a12.alcanza ? 2 : 4;
     const juicio = (a, n) => { if (a.alcanza) return `${n}: siempre da ${a.resp[0]}; alcanza.`; const [p, s] = dosCasos(a); return `${n}: ${casoTxt(ctx, p)} da ${p[2]}; ${casoTxt(ctx, s)}, ${s[2]}. No alcanza.`; };
     const tres = !a1.alcanza && !a2.alcanza;
@@ -1491,7 +1498,7 @@
       hecho: 'Un sismo se ubica con tres estaciones',
       parrafos: [
         'Cuando la tierra tiembla, cada estación sísmica puede calcular a qué distancia ocurrió el sismo, pero no en qué dirección. Con una sola estación, el epicentro puede estar en cualquier punto de un círculo trazado a esa distancia.',
-        'Con dos estaciones, los dos círculos se cruzan en dos puntos, y todavía quedan dos lugares posibles. Recién con la tercera estación queda un solo punto en el que se cruzan los tres círculos.',
+        'Cada estación nueva traza su propio círculo, y el epicentro tiene que estar en todos a la vez. Por eso los sismólogos esperan la tercera estación: con ella queda un solo punto, el único en el que se cruzan los tres círculos.',
       ],
       pregunta: {
         texto: 'Dos estaciones ya dieron su distancia al sismo. ¿Alcanzan esos dos datos para decir dónde fue el epicentro?',

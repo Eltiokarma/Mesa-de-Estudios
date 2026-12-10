@@ -370,7 +370,7 @@
         { estado: { paso: 2 }, texto: 'Así se dibuja en los exámenes. Por acuerdo, la corriente se dibuja saliendo del polo positivo de la pila. Los electrones, que son negativos, avanzan al revés.' },
         { estado: { paso: 3 }, texto: 'Una corriente de 0,6 A son 0,6 C cada segundo. En 30 s, la carga que pasa es la corriente por el tiempo.', ecuacion: ['Q = ', II, ' · t = 0,6 · 30 = 18 C'] },
         { estado: { paso: 4 }, texto: 'Cada electrón lleva una carga muy chica, e, de 1,6 × 10⁻¹⁹ C. Para juntar 18 C hacen falta muchísimos.', ecuacion: ['N = ', frac('Q', 'e'), ' = ', frac('18', ['1,6 × ', diez('−19')]), ' ≈ 1,1 × ', diez('20'), ' electrones'] },
-        { estado: { paso: 5 }, texto: 'La corriente repartida en el área del corte, A, es la densidad de corriente, J. Hay n electrones libres en cada metro cúbico de cobre: son tantos que avanzan lentísimo, con su rapidez de deriva. El foco enciende al instante porque todos arrancan a la vez.', ecuacion: ['J = ', frac(II, 'A'), SEP, VD, ' = ', frac(II, 'n · e · A'), ' ≈ 0,044 mm/s'] },
+        { estado: { paso: 5 }, texto: 'La corriente entre el área del corte, A, es la densidad de corriente, J. El cobre tiene n electrones libres por metro cúbico: tantos que avanzan lentísimo, con su rapidez de deriva.', ecuacion: ['J = ', frac(II, 'A'), SEP, VD, ' = ', frac(II, 'n · e · A'), ' ≈ 0,044 mm/s'] },
       ],
     },
     regla: {
@@ -625,7 +625,7 @@
 
   // «Así se resuelve» y «Ahora tú» de la idea 2: 0 la resistencia con miliamperes; 1 la resistencia de un alambre de
   // nicromo; 2 otro alambre con otro largo y otro diámetro.
-  const fO = v => valor(v, 'Ω', 3);
+  const fO = v => valor(v, 'Ω', Math.abs(v) < 0.1 ? 4 : 3);
   function casoOhm(tipo, r, resuelto) {
     if (tipo === 0) return elegir(() => {
       const mA = r.de(resuelto ? [20, 50] : [25, 40, 60, 75, 120]), V = r.de(resuelto ? [3, 12] : [1.5, 4.5, 6, 9]);
@@ -717,7 +717,7 @@
         { estado: { paso: 2 }, texto: 'Con el doble de largo, los electrones tienen el doble de camino con choques. La resistencia se duplica y pasa la mitad de corriente.', ecuacion: [RR, ' = ', frac('6', '1'), ' = 6 Ω'] },
         { estado: { paso: 3 }, texto: 'Con el doble de área, caben el doble de electrones avanzando a la vez. Pasa el doble de corriente: la resistencia baja a la mitad.', ecuacion: [RR, ' = ', frac('6', '4'), ' = 1,5 Ω'] },
         { estado: { paso: 4 }, texto: 'Las dos cosas van en una fórmula. La resistividad, ρ, es propia de cada material: la del nicromo es 1,1 × 10⁻⁶ Ω·m. El área va en metros cuadrados.', ecuacion: [RR, ' = ', frac('ρ · L', 'A'), ' = ', frac(['1,1 × ', diez('−6'), ' · 0,75'], ['2,75 × ', diez('−7')]), ' = 3 Ω'] },
-        { estado: { paso: 5 }, texto: 'Si el metal se calienta, sus átomos vibran más y los electrones chocan más seguido: la resistencia sube. R₀ es la de antes de calentar, ΔT lo que sube la temperatura y α, el coeficiente de temperatura: 0,004 por grado en el cobre.', ecuacion: [RR, ' = ', R0, ' · (1 + α · ΔT) = 10 · (1 + 0,004 · 50) = 12 Ω'] },
+        { estado: { paso: 5 }, texto: 'Al calentarse, el metal frena más: la resistencia sube. R₀ es la de antes de calentar; ΔT, lo que sube la temperatura, y α, el coeficiente de temperatura: 0,004 por grado en el cobre.', ecuacion: [RR, ' = ', R0, ' · (1 + α · ΔT) = 10 · (1 + 0,004 · 50) = 12 Ω'] },
       ],
     },
     regla: {
@@ -1775,7 +1775,7 @@
       ] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Al recorrer la malla de la linterna, dos pilas empujan a favor y una en contra. Los voltajes se suman con su signo: queda el de una sola pila.', ecuacion: ['1,5 + 1,5 − 1,5 = 1,5 V', SEP, II, ' = 0,3 A'] },
-        { estado: { paso: 1 }, texto: 'Es la regla de mallas: en un camino cerrado, las fem suman lo mismo que los productos de cada corriente por su resistencia. En este otro circuito, una batería de 9 V empuja contra una de 3 V.', ecuacion: ['9 − 3 = ', II, ' · (2 + 1)', SEP, II, ' = 2 A'] },
+        { estado: { paso: 1 }, texto: 'Es la regla de mallas: en un camino cerrado, las fem suman lo mismo que los productos de cada corriente por su resistencia. En otro circuito, 9 V empujan contra 3 V.', ecuacion: ['9 − 3 = ', II, ' · (2 + 1)', SEP, II, ' = 2 A'] },
         { estado: { paso: 2 }, texto: 'La regla de nudos es la del juego: la carga no se acumula en un nudo. Las corrientes que entran suman lo mismo que las que salen.', ecuacion: ['2,4 = 1,8 + 0,6'] },
         { estado: { paso: 3 }, texto: 'Con dos baterías en ramas distintas se usan las dos reglas. Se dibujan las corrientes de las baterías hacia el nudo de arriba, y la de la resistencia de 4 Ω saliendo.', ecuacion: [I1, ' + ', I2, ' = ', I3, SEP, '12 = 2 · ', I1, ' + 4 · ', I3, SEP, '6 = 2 · ', I2, ' + 4 · ', I3] },
         { estado: { paso: 4 }, texto: 'Al resolver, la corriente de la batería de 6 V sale negativa: va al revés de su flecha. Entra por su positivo: la batería grande la está cargando.', ecuacion: [I3, ' = 1,8 A', SEP, I1, ' = 2,4 A', SEP, I2, ' = −0,6 A'] },
@@ -2156,7 +2156,7 @@
         ],
         porque: 'En 30 días funciona 60 horas: 1,5 · 60 = 90 kWh. A S/ 0,80 cada uno, 90 · 0,80 = 72 soles.',
       },
-      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B, en soles por kWh). Precio aproximado, no comprobado en el pliego vigente; S/ 0,80 es un supuesto del ejercicio.',
+      fuente: 'Osinergmin, pliegos tarifarios (tarifa residencial BT5B). Precio aproximado, sin comprobar el vigente; S/ 0,80 es un supuesto.',
     },
     resuelve: {
       pieza: 'fis-electrico',
