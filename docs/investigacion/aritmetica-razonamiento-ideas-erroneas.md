@@ -856,3 +856,31 @@ y la del generador lo rehacen desde el error.
 Prueba del curso: ari-48 (lo que queda tras dos gastos, el segundo sobre lo que quedó) y ari-49 (porcentaje de dos
 grupos juntos) a la reserva, con los errores `segundo-porcentaje-del-total`, `olvida-el-segundo-gasto`, `da-lo-gastado`,
 `suma-los-porcentajes-de-los-grupos` y `solo-el-grupo-grande` (hipótesis) y `AR15-promedio-simple` (parcial).
+
+## Interés y descuento (10 dic)
+
+Códigos de `contenido/teoria/aritmetica/interes-y-descuento.js` y de la práctica `plantillas/interes-descuento/`
+(propuesta: `docs/etapa15/propuesta-aritmetica.md`; investigación previa, por verificar:
+`docs/investigacion/etapa15/aritmetica.interes-y-descuento.md`, §3). Se usa AR16 cuando es el mismo error y ID-* los
+demás. Cada explicación de un distractor dice el valor que da su error; la prueba de la unidad y la del generador lo
+rehacen desde el texto.
+
+| Código | Qué hace el alumno | Respaldo | Fuente o nota |
+| --- | --- | --- | --- |
+| `AR16` | Calcula el compuesto como simple (o divide entre el factor del simple para volver al capital) | parcial | Ver arriba (OECD/INFE, en adultos) |
+| `ID-LIN` | Cree que periodos iguales dan siempre el mismo interés: multiplica el factor por los años, duplica la diferencia compuesto-simple | documentado | Pournara (2013), «periodos múltiples y pensamiento lineal», según la investigación de la etapa 15; la sesión no releyó el artículo |
+| `ID-INV` | Deshace un aumento restando el mismo porcentaje al valor aumentado (al monto, año por año o de una vez), o multiplica donde va dividir | documentado | Pournara (2013), «operaciones reversibles», misma reserva |
+| `ID-PER` | Mezcla la unidad de la tasa con la del tiempo (meses como periodos, un solo periodo, uno de más o de menos) | hipótesis | — |
+| `ID-CAP` | Da otra cantidad del problema: el interés por el monto, el descuento por lo que se recibe, el monto otra vez sumado al capital | hipótesis | Es AT-CUAL llevado a dinero |
+| `ID-BAS` | Toma el porcentaje de otra base: del monto en vez del capital, de lo recibido en vez del nominal, del descuento racional | hipótesis | — |
+| `ID-NOM` | Confunde tasa nominal, tasa del periodo y tasa efectiva (divide o multiplica entre m donde no va) | hipótesis | — |
+| `ID-ANT` | Descuenta por el tiempo desde la firma de la letra y no por el que falta | hipótesis | La Predice de la idea 4 lo pone a prueba |
+| `ID-DES` | Cree que el descuento comercial y el racional dan lo mismo con la misma tasa, o usa uno por otro | hipótesis | — |
+| `ID-FEC` | Suma o compara dinero de fechas distintas como si fuera de hoy (parte la deuda en letras iguales sin descontar) | hipótesis | — |
+| `ID-PROM` | Promedia plazos o montos sin pesar cada uno por su valor | hipótesis | Es AR15 llevado a letras |
+| `ID-DESP` | Despeja al revés: divide lo de un año entre el interés | hipótesis | Solo en la práctica (tipo «tiempo») |
+
+Prueba del curso: ids-01 (del monto al capital con interés compuesto) e ids-02 (vencimiento común de dos letras), a la
+reserva, con los errores `resta-el-porcentaje-al-monto` y `baja-el-porcentaje-cada-anio` (ID-INV, documentado),
+`divide-entre-el-factor-simple` (AR16, parcial), `promedia-los-plazos`, `suma-los-plazos` y `plazo-de-la-letra-mayor`
+(hipótesis).

@@ -1,0 +1,22 @@
+{
+  "id": "interes-descuento",
+  "titulo": "Interés y descuento: simple, compuesto, tasas, descuento comercial y racional, vencimiento común",
+  "formato": "predicciones",
+  "unidades": [
+    "aritmetica.interes-y-descuento"
+  ],
+  "temas": [
+    "Interés simple",
+    "Interés compuesto y continuo",
+    "Tasas nominal, efectiva y equivalentes",
+    "Valor presente y futuro",
+    "Descuento comercial y racional",
+    "Letras de cambio y vencimiento común"
+  ],
+  "estado": "borrador",
+  "version": "0.1.0",
+  "generador": "generador.js",
+  "casos": "casos.json",
+  "pruebas": "generador.test.js",
+  "papel": "papel.json"
+}
