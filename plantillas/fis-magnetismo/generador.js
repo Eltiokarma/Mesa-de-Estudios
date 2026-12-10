@@ -206,7 +206,7 @@
       enunciado = [`Un solenoide largo de ${f(c.l)} cm tiene ${f(c.N)} vueltas y lleva ${f(c.I)} A.`]; pregunta = ['¿Cuánto mide el campo en su interior?'];
       unidad = 'mT'; datos.push(D.solenoide, D.n, D.mu, D.pi, D.mT);
       correcta = MU * n * c.I * 1000;
-      paso(`n = ${f(c.N)} / ${f(c.l / 100)} = ${f(n)} vueltas por metro.`);
+      paso(`n = ${f(c.N)} / ${f(c.l / 100)}${igual(n)}${f(n)} vueltas por metro.`);
       paso(P.v('B', 'B'), ` = 4π × 10⁻⁷ · ${f(n)} · ${f(c.I)}${igual(correcta * 1e-3)}${numero(correcta * 1e-3)} T${igual(correcta)}`, B(correcta, 'mT'));
       error('MG-TOTAL', MU * c.N * c.I * 1000, 'Bien multiplicados μ₀ y la corriente, pero n son las vueltas por metro, no todas las vueltas.');
       error('U2-CM', MU * (c.N / c.l) * c.I * 1000, `Bien dividido el número de vueltas entre el largo, pero el largo va en metros: ${f(c.l)} cm son ${f(c.l / 100)} m.`);
@@ -216,7 +216,7 @@
       enunciado = [`Un solenoide largo de ${f(c.N)} vueltas y ${f(c.l)} cm de largo debe dar `, P.v('B', `${c.k === 1 ? '' : f(c.k)}π mT`), ' en su interior.'];
       pregunta = ['¿Qué corriente necesita?']; unidad = 'A'; datos.push(D.solenoide, D.n, D.mu, '1 T = 1000 mT.');
       correcta = c.k * 1e-3 / (4e-7 * n);
-      paso(`n = ${f(c.N)} / ${f(c.l / 100)} = ${f(n)} vueltas por metro.`);
+      paso(`n = ${f(c.N)} / ${f(c.l / 100)}${igual(n)}${f(n)} vueltas por metro.`);
       paso('I = ', P.v('B', 'B'), ` / (μ₀ · n) = ${c.k === 1 ? '' : f(c.k)}π × 10⁻³ / (4π × 10⁻⁷ · ${f(n)})${igual(correcta)}${f(correcta)} A`);
       error('MG-TOTAL', c.k * 1e-3 / (4e-7 * c.N), 'Bien despejada la corriente, pero n son las vueltas por metro, no todas las vueltas.');
       error('U2-CM', c.k * 1e-3 / (4e-7 * c.N / c.l), `Bien despejada la corriente, pero el largo va en metros: ${f(c.l)} cm son ${f(c.l / 100)} m.`);

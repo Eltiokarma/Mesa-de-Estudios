@@ -394,7 +394,7 @@
         logrado: v => correr(progJ1(v)).e.x === 7,
         bien: ['Listo: termina en 7. Con las tarjetas al revés, otro inicio también llega a 7.'],
       },
-      voz: 'Mira qué valor recibe la segunda caja.',
+      voz: 'Mira qué valor usa la segunda caja.',
       leyenda: [
         { s: X, t: 'los vasos que faltan preparar (naranja)' },
         { s: '←', t: 'recibe: guarda el resultado en x' },
@@ -990,7 +990,7 @@
       enun: 'El diagrama empieza con x = 4. ¿Con qué valor sale x del bucle?',
       alts: R => [[R.menos, 'sale una vuelta antes, aunque 28 todavía es menor que 50'], [82], [50, 'responde el número del rombo, pero x nunca vale 50'], [R.mas, 'da una vuelta de más, aunque 82 ya no es menor que 50']] }),
     ej({ nivel: 3, titulo: 'Las vueltas de un ahorro', letra: 'D', p: mientras(8, cond('x', '<', 40), OPS.mas('x', 7)), pide: 'vueltas', espera: 5, datos: DB,
-      enun: 'Un frasco empieza con x = 8 soles y recibe S/ 7 en cada vuelta, mientras tenga menos de S/ 40. ¿Cuántas vueltas da el bucle?',
+      enun: 'Un frasco empieza con x = 8 soles y suma S/ 7 en cada vuelta, mientras tenga menos de S/ 40. ¿Cuántas vueltas da el bucle?',
       alts: (R, alt) => [[R.menos, 'no cuenta la última vuelta, la que lleva de 36 a 43'], [R.mas, 'cuenta como vuelta la visita en que el rombo dice no'], [alt({}, 'x'), 'responde el valor con que sale x, no las vueltas'], [5]] }),
     ej({ nivel: 3, titulo: 'Dos registros que se persiguen', letra: 'A', p: mientras({ x: 2, y: 30 }, cond('x', '<', 'y'), OPS.por('x', 3), OPS.mas('y', -4)), pide: 'x', espera: 54, datos: DB2,
       enun: 'El diagrama empieza con x = 2 e y = 30. En cada vuelta, x se triplica y a y se le resta 4. ¿Con qué valor termina x?',
@@ -1360,16 +1360,16 @@
     // Lee: la máquina, el símbolo ∗ y las letras a y b. No dice qué pasa con un paréntesis ni con el orden (Predice).
     lee: {
       tarjetas: [
-        { titulo: 'Una máquina con su ficha', texto: 'Esta máquina recibe dos tarjetas con números y entrega una tercera. No adivina nada: hace siempre la cuenta que dice la ficha pegada en su frente.',
+        { titulo: 'Una máquina con su ficha', texto: 'A esta máquina entran dos tarjetas con números y sale una tercera. No adivina nada: hace siempre la cuenta que dice la ficha pegada en su frente.',
           pieza: PZ, dibujo: figMq(J5.t, [mq(1, 3, '?', '1 ∗ 3')]) },
         { titulo: 'Un símbolo nuevo', texto: ['Para no escribir la cuenta cada vez, se inventa un símbolo. Aquí se usa ∗, y se lee «', A, ' operado con ', B, '»: ', A, ' es el número que entra primero y ', B, ', el que entra segundo. Un símbolo así se llama operador.'], ecuacion: [A, ' ∗ ', B, ' = 2', A, ' + ', B] },
         { titulo: 'La definición', texto: 'La igualdad de la ficha es la definición del operador: dice qué cuenta hay que hacer con los dos datos. El símbolo ∗ no es ninguna operación conocida, y su definición puede cambiar de un problema a otro.' },
-        { titulo: 'Qué mirar al jugar', texto: 'Hay dos máquinas iguales. La de la izquierda recibe los datos en un orden y la de la derecha, en el otro. Cambia los números y compara lo que entrega cada una.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Hay dos máquinas iguales. A la de la izquierda entran los datos en un orden y a la de la derecha, en el otro. Cambia los números y compara lo que entrega cada una.' },
       ],
     },
     juega: {
       pieza: PZ,
-      consigna: 'Las dos máquinas tienen la misma ficha. La segunda recibe las mismas tarjetas, pero en el otro orden. Cambia los números.',
+      consigna: 'Las dos máquinas tienen la misma ficha. A la segunda entran las mismas tarjetas, pero en el otro orden. Cambia los números.',
       mision: {
         texto: 'Busca dos números para que a ∗ b dé 9 y b ∗ a dé 12.',
         logrado: v => `${v.a},${v.b}` === SOL_J5[0],

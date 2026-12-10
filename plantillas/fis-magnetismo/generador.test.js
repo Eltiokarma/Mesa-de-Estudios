@@ -113,6 +113,18 @@ test('fis-magnetismo: 400 semillas por tipo: Datos cortos y sin la respuesta, er
   }
 });
 
+// Auditoría (10 dic): «n = 400 / 1,2 = 333,3» decía «=» con un resultado redondeado.
+test('fis-magnetismo: la cuenta de las vueltas por metro usa «=» solo si es exacta', () => {
+  const num = s => +s.replace(/\s/g, '').replace(',', '.');
+  for (const tipo of ['solenoide', 'solenoide-corriente']) for (let s = 0; s < 400; s++) {
+    const t = plano(G.generar(s, { tipo }).solucion);
+    const m = /n = ([\d ]+(?:,\d+)?) \/ ([\d,]+) (=|≈) ([\d ]+(?:,\d+)?) vueltas/.exec(t);
+    assert.ok(m, `${tipo}/${s}: sin la cuenta de n: ${t.slice(0, 60)}`);
+    const exacto = Math.abs(num(m[1]) / num(m[2]) - num(m[4])) < 1e-9;
+    assert.equal(m[3] === '=', exacto, `${tipo}/${s}: ${m[0]}`);
+  }
+});
+
 test('fis-magnetismo: el papel está al día y cubre seis tipos distintos', () => {
   const papel = JSON.parse(fs.readFileSync(path.join(__dirname, 'papel.json'), 'utf8'));
   assert.deepEqual(papel, require('../../herramientas/papel-generador.js').armar(G.id));

@@ -1238,7 +1238,7 @@
     },
     regla: {
       texto: 'En un diagrama de Pourbaix, cada zona lleva la especie estable a ese pH y a ese potencial. Una línea vertical separa especies que cambian sin electrones: depende solo del pH. Una horizontal, un cambio con electrones y sin H⁺ ni OH⁻: solo del potencial. Una inclinada, uno con los dos.',
-      ecuacion: [{ llave: ['vertical'], nota: 'solo pH' }, SEP, { llave: ['horizontal'], nota: 'solo E' }, SEP, { llave: ['inclinada'], nota: 'pH y E' }],
+      ecuacion: [{ llave: ['│'], nota: 'solo pH' }, SEP, { llave: ['─'], nota: 'solo E' }, SEP, { llave: ['╲'], nota: 'pH y E' }],
       condicion: 'el diagrama es del metal, la temperatura y la concentración de su título: aquí, zinc en agua a 25 °C, con sus iones a 1 mol/L. Dice qué especie es estable, no qué tan rápido se llega a ella.',
       voz: 'Primero ubica el punto; después, la zona.',
       dibujo: MAPA(null),

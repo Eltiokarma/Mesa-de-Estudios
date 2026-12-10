@@ -1,6 +1,6 @@
 {
   "titulo": "La carga que gira en el imán: problemas para lápiz y papel",
-  "indicacion": "Resuélvelos sin la escena, con unos 2 a 3 minutos por problema. Usa: protón, masa 1,6 × 10⁻²⁷ kg y carga 1,6 × 10⁻¹⁹ C; deuterón, masa 3,2 × 10⁻²⁷ kg y la misma carga; partícula alfa, masa 6,4 × 10⁻²⁷ kg y carga 3,2 × 10⁻¹⁹ C; µ0 = 4π × 10⁻⁷ T·m/A; sen 37° = 3/5 y sen 53° = 4/5. Antes de reemplazar, pasa todo a unidades del SI (mT a T, cm a m).",
+  "indicacion": "Resuélvelos sin la escena, con unos 2 a 3 minutos por problema. Usa: protón, masa 1,6 × 10⁻²⁷ kg y carga 1,6 × 10⁻¹⁹ C; deuterón, masa 3,2 × 10⁻²⁷ kg y la misma carga; partícula alfa, masa 6,4 × 10⁻²⁷ kg y carga 3,2 × 10⁻¹⁹ C; μ₀ ≈ 4π × 10⁻⁷ T·m/A; sen 37° = 3/5 y sen 53° = 4/5. Antes de reemplazar, pasa todo a unidades del SI (mT a T, cm a m).",
   "problemas": [
     {
       "id": "p1",
@@ -84,7 +84,7 @@
       "id": "p7",
       "nivel": "básico",
       "enunciado": "Una barra metálica descansa sobre dos rieles horizontales separados 50 cm, unidos por una batería de 12 V. La resistencia total del circuito es 3 Ω y hay un campo magnético vertical de 0,4 T. ¿Qué fuerza hay que hacer para que la barra no se mueva?",
-      "datos": ["Ley de Ohm: I = V/R", "Fuerza sobre un tramo de cable: F = I·L·B", "1 m = 100 cm"],
+      "datos": ["Ley de Ohm: corriente = voltaje / resistencia", "Fuerza sobre un tramo de cable: F = I·L·B", "1 m = 100 cm"],
       "respuesta": "0,8 N",
       "pasos": [
         "Primero la corriente, con la ley de Ohm: I = 12/3 = 4 A (no se usa el voltaje directamente).",
@@ -97,13 +97,13 @@
       "id": "p8",
       "nivel": "avanzado",
       "enunciado": "Una espira circular de 10 cm de radio está hecha con un alambre de 2 Ω. ¿Qué voltaje hay que aplicarle para que el campo en su centro sea 2π × 10⁻⁵ T? ¿Qué saldría si usaras, por error, la fórmula del hilo recto?",
-      "datos": ["Centro de una espira de radio R: B = μ₀·I/(2R)", "Cable recto: B = μ₀·I/(2π·d)", "μ₀ = 4π × 10⁻⁷ T·m/A; ley de Ohm: V = I·R"],
+      "datos": ["Centro de una espira de radio R: B = μ₀·I/(2R)", "Cable recto: B = μ₀·I/(2π·d)", "μ₀ ≈ 4π × 10⁻⁷ T·m/A; ley de Ohm: voltaje = corriente · resistencia"],
       "respuesta": "20 V; con la fórmula del hilo saldría 20π V, unos 63 V",
       "pasos": [
-        "En el centro de una espira, B = µ0·I/(2R), sin π en el denominador.",
-        "I = 2R·B/µ0 = 2 · 0,1 · 2π × 10⁻⁵ / (4π × 10⁻⁷) = 10 A.",
-        "V = I·R = 10 · 2 = 20 V.",
-        "Con la del hilo, µ0·I/(2π·R), la corriente saldría π veces mayor: 20π V. Esa fórmula es para un hilo recto largo."
+        "En el centro de una espira, B = μ₀·I/(2R), sin π en el denominador.",
+        "I = 2R·B/μ₀ = 2 · 0,1 · 2π × 10⁻⁵ / (4π × 10⁻⁷) = 10 A.",
+        "Voltaje = corriente · resistencia = 10 · 2 = 20 V.",
+        "Con la del hilo, μ₀·I/(2π·d) con d = 0,1 m, la corriente saldría π veces mayor: 20π V. Esa fórmula es para un hilo recto largo."
       ],
       "verificar": [ { "tipo": "espira", "args": [0.1, 2, 6.283185307179586e-5], "espera": 20 } ]
     }

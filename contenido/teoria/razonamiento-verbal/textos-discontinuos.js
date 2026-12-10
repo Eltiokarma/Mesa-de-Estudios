@@ -296,7 +296,7 @@
       { id: 'c', etiqueta: 'Columna', opciones: [{ valor: 'hora', texto: 'Hora' }, { valor: 'costo', texto: 'Costo' }], inicio: 'hora' },
     ],
     dibujo: val => ({ datos: figDoc(TALLERES), estado: marcar([`sf${val.f}`], 'i') }),
-    lectura: val => { const fila = TALLERES.tabla.filas[val.f - 1]; return [cubre(fila[0]), ' y ', cubre(val.c === 'hora' ? 'Hora' : 'Costo'), ' se cruzan en ', justo(fila[COLS_1[val.c]])]; },
+    lectura: val => { const fila = TALLERES.tabla.filas[val.f - 1]; return [cubre(fila[0]), ` y la columna «${val.c === 'hora' ? 'Hora' : 'Costo'}» se cruzan en `, justo(fila[COLS_1[val.c]])]; },
     minimo: 3,
   };
 
@@ -352,12 +352,13 @@
   ];
   const AHORA_1 = [
     Q(D('Cine del barrio', ['cartel', 'Puerta del salón comunal', 'el comité del barrio', 'los vecinos'], {
+      o: ['Hay funciones todos los días.'],
       tabla: { cols: ['Película', 'Hora', 'Sala'], filas: [['El cóndor', '16:00', '1'], ['La laguna', '18:30', '2'], ['Sikuri*', '20:00', '1']], nota: '* Solo viernes y sábado.' },
     }), 'Es sábado. ¿Qué funciones hay ese día?', 'Todas las de la tabla',
-    'las dos primeras filas no llevan asterisco, y la tercera va viernes y sábado: el sábado se dan las tres.', [
+    'hay funciones todos los días; la tercera fila, con asterisco, va viernes y sábado: el sábado se dan las tres.', [
       ['nota', 'La de las 16:00 y la de las 18:30', 'a esas dos se suma el sábado la fila del asterisco: la nota dice que va viernes y sábado.'],
       ['inv', 'Solo la de las 20:00', 'la nota limita esa función a viernes y sábado; no dice que esos días sea la única.'],
-      ['nada', 'La tabla no dice qué días hay cine', 'las filas sin asterisco no tienen límite de días, y la nota da los de la tercera.'],
+      ['nada', 'La tabla no dice qué días hay cine', 'el cartel dice que hay funciones todos los días, y la nota da los días de la tercera.'],
     ]),
     Q(D('Granja escolar', ['mural', 'Mural del colegio agropecuario', 'los alumnos de 4.º', 'las familias'], {
       tabla: { cols: ['Semana', 'Huevos', 'Leche (L)'], filas: [['1', '84', '35'], ['2', '91', '32'], ['3', '77', '38']] },
@@ -1259,7 +1260,7 @@
   // que vendrá; choca lo que dice lo contrario de un dato. A veces lo que se sostiene es que los datos no alcanzan.
   const I4 = {
     id: 'conclusion', preg: '¿Qué conclusión se sostiene con los datos?', juzga: '¿esta conclusión se sostiene con los datos? ¿Por qué?', etq: 'Conclusión',
-    si: 'se sostiene con los datos', vozAhora: 'Otros datos. ¿Qué se midió, a quiénes y cuándo?',
+    si: 'se sostiene con los datos', vozAhora: 'Otros datos. ¿Qué se midió, y a quiénes?',
     pide: 'Piden la conclusión que los datos sostienen: la que no agrega una causa, no pasa del grupo medido a todos y no habla de lo que nadie midió.',
     reglaCorta: 'Se sostiene lo que los datos muestran, tal como se midió. Va más lejos lo que agrega una causa, pasa del grupo medido a todos o anuncia lo que vendrá.',
     datos: ['Se sostiene: los datos lo muestran tal como está dicho.', 'Va más lejos: agrega una causa, pasa del grupo medido a todos o habla de lo que no se midió.', 'Choca: dice lo contrario de un dato.'],
@@ -1583,7 +1584,7 @@
       datos: figDoc(RIEGO),
       voz: 'Juntos no quiere decir que uno cause lo otro.',
       pasos: [
-        { estado: marcar(['sb1', 'sb2'], 'f', { nuevo: ['sb1', 'sb2'] }), texto: 'Las barras dicen 30 sacos en 2024 y 42 en 2025. Eso es lo que se midió, y alcanza para una conclusión: en 2025 se cosechó más.',
+        { estado: { marcas: { sb1: 'i', sb2: 'f' }, fondo: true, nuevo: ['sb1', 'sb2'] }, texto: 'Las barras dicen 30 sacos en 2024 y 42 en 2025. Eso es lo que se midió, y alcanza para una conclusión: en 2025 se cosechó más.',
           ecuacion: [justo('42 sacos'), ' es más que ', cubre('30 sacos')] },
         { estado: marcar(['s1'], 'o', { nuevo: ['s1'] }), texto: 'El párrafo cuenta que en 2025 se estrenó el riego por goteo. Riego nuevo y más cosecha aparecen juntos, y es fácil pensar que uno causó lo otro.',
           ecuacion: [prop('riego nuevo'), ' junto a ', prop('más cosecha')] },
@@ -1596,8 +1597,8 @@
     regla: {
       texto: 'De una tabla o un gráfico se sostiene lo que sus datos muestran, dicho tal como se midió. Una conclusión va más lejos cuando agrega una causa a dos hechos que solo aparecen juntos, cuando pasa del grupo medido a todos o cuando anuncia lo que vendrá. Y choca cuando dice lo contrario de un dato.',
       ecuacion: [cubre('lo medido, tal como se midió'), ' → ', justo('se sostiene')],
-      voz: '¿Qué se midió, a quiénes y cuándo?',
-      condicion: 'el documento dice a quiénes se midió y cuándo; si no lo dice, ni la conclusión más prudente tiene dónde apoyarse.',
+      voz: '¿Qué se midió, y a quiénes?',
+      condicion: 'el documento dice qué se midió y a quiénes; si no lo dice, ni la conclusión más prudente tiene dónde apoyarse.',
       dibujo: fig(figDoc(RIEGO), marcar(['sb1', 'sb2'], 'f')),
     },
     mundo: MUNDO_4,

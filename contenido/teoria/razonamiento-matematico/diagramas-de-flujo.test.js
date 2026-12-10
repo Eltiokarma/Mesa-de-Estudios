@@ -265,6 +265,11 @@ test('los resueltos dicen lo que de verdad pasa: valor al llegar a «Fin», caja
     assert.ok(!/\bSon 1 /.test(txt), `concordancia: ${txt}`);
     if (/\) [+−] \(/.test(t)) assert.ok(!/Ese resultado ocupa/.test(txt), `${t}: ${txt}`);
   }
+  // «recibe» es el término del glosario para «←»: no se usa con otro sentido (tarjetas que entran, un frasco que se llena).
+  for (const i of def.ideas) {
+    const t = plano([i.lee.tarjetas.map(x => x.texto), i.juega.consigna, i.juega.voz, i.ejemplos.map(e => e.enunciado)].flat(3));
+    assert.ok(!/\brecibe (la segunda|las mismas|los datos|dos tarjetas|S\/)/.test(t), `${i.id}: «recibe» con otro sentido`);
+  }
   const m6 = idea('tabla-de-operacion').mundo;
   assert.ok(!/no tiene neutro|no existe|ninguno/i.test(m6.hecho + plano(m6.parrafos)), '«En el mundo» de la idea 6 regala su pregunta');
 });
