@@ -187,7 +187,7 @@
         { puntos: orig, color: 'o', opacidad: 0.3, sinBorde: false }, { puntos: img, color: 'f', opacidad: 0.3, sinBorde: false }],
       circulos: [{ centro: META1, r: 0.5, discontinua: true }],
       segmentos: [{ de: 'e1', a: 'e2', color: 'i', grosor: 'variable' }, { de: 'P', a: 'M', discontinua: true, grosor: 'fino', marcas: 1 }, { de: 'M', a: 'Q', discontinua: true, grosor: 'fino', marcas: 1 }],
-      rotulos: [{ x: k + 0.25, y: -2.15, texto: 'doblez', color: 'i', ancla: 'start' }],
+      rotulos: [{ x: k + 0.25, y: -1.7, texto: 'doblez', color: 'i', ancla: 'start' }],
     };
   };
   const PRED1 = 'Ahora el doblez es inclinado: pasa por (0; 0) y por (4; 4). La esquina P de la marca está en (5; 1). Al doblar la hoja, ¿dónde cae su imagen P′?';
@@ -502,7 +502,7 @@
     },
     regla: {
       texto: 'El simétrico de un punto P respecto de una recta, el eje, es el punto P′ que está en la perpendicular al eje por P, a la misma distancia y del otro lado. Por eso el eje es la mediatriz de PP′. Un punto del eje es su propio simétrico. La figura reflejada conserva sus medidas, pero queda volteada.',
-      ecuacion: [junto(['recta x = ', dI('h'), ':   (x; y) → (2', dI('h'), ' − x; y)']), RL, junto(['recta y = ', dI('k'), ':   (x; y) → (x; 2', dI('k'), ' − y)']), RL, junto('recta y = x:   (x; y) → (y; x)')],
+      ecuacion: [junto(['x = ', dI('h'), ':   (x; y) → (2', dI('h'), ' − x; y)']), RL, junto(['y = ', dI('k'), ':   (x; y) → (x; 2', dI('k'), ' − y)']), RL, junto('y = x:   (x; y) → (y; x)')],
       condicion: 'la distancia al eje se mide por la perpendicular, no en horizontal ni en vertical, salvo que el eje sea vertical u horizontal. El eje y es la recta x = 0, y el eje x, la recta y = 0.',
       voz: 'Primero mira cómo es el eje; después cruza por la perpendicular.',
       dibujo: { pieza: PZ, datos: reglaAxial(), estado: {} },
@@ -541,7 +541,7 @@
       alt: o.alt || 'Un romboide ABCD de cartulina, con sus dos diagonales, que se cortan en el punto O',
       vista: { x: [-1.4, 8.4], y: [-1.4, 5] }, alto: 240,
       puntos: [pt('A', ROMB.A, { rotulo: 'A', lado: -135 }), pt('B', ROMB.B, { rotulo: 'B', lado: -45 }), pt('C', ROMB.C, { rotulo: 'C', lado: 45 }), pt('D', ROMB.D, { rotulo: 'D', lado: 135 }),
-        pt('O', O, { rotulo: 'O', color: 'i', lado: -90 }),
+        pt('O', O, { rotulo: 'O', color: 'i', lado: -100, lejos: 10 }),
         ...(o.sol ? [pt('Bp', Bp, { rotulo: 'B′', hueco: true, color: 'f', lado: 90, desde: k.b || 0 })] : [])],
       regiones: [{ puntos: ['A', 'B', 'C', 'D'], color: 'o', opacidad: 0.2, sinBorde: false }],
       segmentos: [{ de: 'A', a: 'C', grosor: 'fino', discontinua: true, marcas: o.sol ? undefined : 0 }, { de: 'B', a: 'D', grosor: 'fino', discontinua: true },
@@ -684,7 +684,7 @@
       ],
       porque: 'Poner la carta de cabeza es girarla media vuelta en torno a su centro. Se ve igual solo si ese centro queda en la mitad entre cada punto del dibujo y otro punto igual: un centro de simetría.',
     },
-    fuente: 'International Playing-Card Society (i-p-c-s.org), historia de los naipes: con el dibujo de dos cabezas ya no hace falta girar la figura para verla bien. Encyclopaedia Britannica, «Playing card»: las figuras de dos cabezas son un invento del siglo XIX.',
+    fuente: 'International Playing-Card Society (i-p-c-s.org) y Encyclopaedia Britannica, «Playing card»: figuras de dos cabezas, siglo XIX.',
   };
 
   function resuelve2(s) {
@@ -856,13 +856,14 @@
         { estado: { corte: 1 }, texto: 'En un paralelogramo, las diagonales se cortan en su punto medio: O está a la misma distancia de A que de C, y de B que de D.', ecuacion: junto(['OA = OC', Y, 'OB = OD']) },
         { estado: { corte: 2 }, texto: 'Con media vuelta alrededor de O, A cae donde estaba C, y B donde estaba D. Los vértices se intercambian, pero el romboide ocupa el mismo hueco: O es su centro de simetría.' },
         { estado: { corte: 3 }, texto: 'Al voltearlo sobre AC, A y C no se mueven, y B pasa a B′, que no es D. Para que cayera en D, BD tendría que ser perpendicular a AC, y no lo es.' },
-        { estado: { corte: 3 }, texto: 'El romboide tiene centro de simetría, pero ningún eje. Son dos pruebas distintas, y cada una se hace con la figura entera. Con las mismas pruebas, el rectángulo y el rombo tienen centro y 2 ejes; el cuadrado, centro y 4 ejes. Un polígono regular de n lados tiene n ejes, y centro solo si n es par.' },
+        { estado: { corte: 3 }, texto: 'El romboide tiene centro de simetría, pero ningún eje. Son dos pruebas distintas, y cada una se hace con la figura entera.' },
+        { estado: { corte: 3 }, texto: 'Con esas pruebas, el rectángulo y el rombo tienen centro y 2 ejes; el cuadrado, centro y 4 ejes. Un polígono regular de n lados tiene n ejes, y centro si n es par.' },
       ],
     },
     regla: {
       texto: 'El simétrico de P respecto de un punto O es el punto P′ que deja a O en la mitad de PP′: media vuelta alrededor de O. La figura queda girada, no volteada. Una figura tiene centro de simetría si con esa media vuelta cae sobre sí misma, y tiene un eje si cae sobre sí misma al reflejarla.',
       ecuacion: [junto(['centro O(', dI('h'), '; ', dI('k'), '):   (x; y) → (2', dI('h'), ' − x; 2', dI('k'), ' − y)']), RL, junto('origen:   (x; y) → (−x; −y)')],
-      condicion: 'O está en la recta PP′, justo en su mitad, y la figura entera cae sobre sí misma, no solo una parte. Todo paralelogramo tiene centro, el cruce de sus diagonales; ejes, solo el rectángulo y el rombo (2) y el cuadrado (4). Un polígono regular de n lados tiene n ejes, y centro solo si n es par.',
+      condicion: 'O está en la recta PP′, en su mitad. Todo paralelogramo tiene centro, el cruce de sus diagonales; ejes, solo el rectángulo y el rombo (2) y el cuadrado (4). Un polígono regular de n lados tiene n ejes, y centro si n es par.',
       voz: 'El centro siempre al medio. Y cada prueba, con la figura entera.',
       dibujo: { pieza: PZ, datos: reglaCentral(), estado: {} },
     },
@@ -998,7 +999,7 @@
       ],
       porque: 'Dos reflejos en ejes que se cortan dan un giro del doble de su ángulo alrededor del cruce: 2 · 60° = 120°. Y un número par de reflejos no voltea.',
     },
-    fuente: 'Óptica elemental del espejo plano (por ejemplo, Hecht, Óptica, cap. 5). El caleidoscopio lo patentó David Brewster en Gran Bretaña en 1817 (patente n.º 4136).',
+    fuente: 'Óptica del espejo plano (Hecht, Óptica, cap. 5). Caleidoscopio: patente británica n.º 4136 de David Brewster, 1817.',
   };
 
   function resuelve3(s) {

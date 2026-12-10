@@ -66,21 +66,21 @@
     {
       "id": "p7",
       "nivel": "avanzado",
-      "enunciado": "Para H₂(g) + I₂(g) ⇌ 2 HI(g), Kc = 16. En el equilibrio, [H₂] = 0,1 mol/L y [I₂] = 0,4 mol/L. ¿Cuánto vale [HI]? Datos: Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,64 mol/L   B) 0,8 mol/L   C) 0,05 mol/L   D) 0,32 mol/L",
-      "respuesta": "B) 0,8 mol/L",
+      "enunciado": "Para N₂O₄(g) ⇌ 2 NO₂(g), Kc = 0,09. En el equilibrio, [N₂O₄] = 0,64 mol/L. ¿Cuánto vale [NO₂]? Datos: Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,0576 mol/L   B) 2,67 mol/L   C) 0,0288 mol/L   D) 0,24 mol/L",
+      "respuesta": "D) 0,24 mol/L",
       "pasos": [
-        "Se escribe Kc con x en el lugar de [HI] y se despeja; como va al cuadrado, al final se saca la raíz.",
-        "16 = x² / (0,1 · 0,4)   →   x² = 0,64   →   x = 0,8 mol/L"
+        "Se escribe Kc con x en el lugar de [NO₂] y se despeja; como va al cuadrado, al final se saca la raíz.",
+        "0,09 = x² / 0,64   →   x² = 0,0576   →   x = 0,24 mol/L"
       ]
     },
     {
       "id": "p8",
       "nivel": "avanzado",
-      "enunciado": "N₂O₄(g) ⇌ 2 NO₂(g) empieza con 0,25 mol/L de N₂O₄ y nada de productos. En el equilibrio, su grado de reacción es α = 0,2. ¿Cuánto vale Kc? Datos: Grado de reacción α: lo que reaccionó del reactivo entre lo que había al inicio. Los cambios de concentración van en la misma proporción que los coeficientes. Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,2   B) 0,04   C) 0,05   D) 0,5   E) 0,0125",
-      "respuesta": "C) 0,05",
+      "enunciado": "2 NOCl(g) ⇌ 2 NO(g) + Cl₂(g) empieza con 1 mol/L de NOCl y nada de productos. En el equilibrio, su grado de reacción es α = 0,3. ¿Cuánto vale Kc? Datos: Grado de reacción α: lo que reaccionó del reactivo entre lo que había al inicio. Los cambios de concentración van en la misma proporción que los coeficientes. Kc: concentraciones de equilibrio de los productos entre las de los reactivos, cada una elevada a su coeficiente. Alternativas: A) 0,0276   B) 0,0551   C) 0,0135   D) 0,0643",
+      "respuesta": "A) 0,0276",
       "pasos": [
-        "Reacciona 0,25 · 0,2 = 0,05 mol/L de N₂O₄; con los coeficientes sale la fila de equilibrio, y con ella, Kc.",
-        "Kc = 0,1² / 0,2 = 0,05"
+        "Reacciona 1 · 0,3 = 0,3 mol/L de NOCl; con los coeficientes sale la fila de equilibrio, y con ella, Kc.",
+        "Kc = 0,3² · 0,15 / 0,7² ≈ 0,0276"
       ]
     }
   ]

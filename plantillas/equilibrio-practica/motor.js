@@ -206,7 +206,7 @@
       respuesta: [v('w', `${fmtS(x)} ${u}`)] };
   }
   const AFIRMA = {
-    ahoraTu: { si: ['Las dos reacciones siguen, con la misma velocidad', 'Las concentraciones quedan fijas, aunque distintas', 'Unas moléculas de N₂O₄ se parten y otras se forman', 'Las dos velocidades son iguales y ninguna es cero'],
+    ahoraTu: { si: ['Las dos reacciones siguen, con la misma velocidad', 'Las concentraciones quedan fijas, aunque no sean iguales', 'Unas moléculas de N₂O₄ se parten y otras se forman', 'Las dos velocidades son iguales y ninguna es cero'],
       no: [['EQ3', 'La reacción ya terminó: por eso el color no cambia', 'Bien que el color ya no cambia. Pero no porque la reacción termine: sigue en los dos sentidos, con la misma velocidad.'],
         ['EQ1', 'Ya hay la misma concentración de N₂O₄ que de NO₂', 'Bien que algo se iguala. Pero son las velocidades, no las concentraciones: estas quedan constantes y casi siempre distintas.'],
         ['EQ2', 'Primero se parte todo el N₂O₄ y después se vuelve a formar', 'Bien que hay ida y vuelta. Pero ocurren a la vez, no por turnos: por eso nunca se acaba ninguna de las dos sustancias.'],
@@ -372,7 +372,7 @@
         paso('sentido', q < K ? 'Q tiene que subir hasta Kc: se forman más productos y se gastan reactivos.' : 'Q tiene que bajar hasta Kc: parte de los productos vuelve a ser reactivos.')] };
   };
   const SENT = {
-    ahoraTu: [[R.n2o4, 0.36, { N2O4: 0.4, NO2: 0.5 }], [R.n2o4, 0.36, { N2O4: 1, NO2: 0.3 }], [R.n2o4, 0.36, { N2O4: 0.2, NO2: 0.4 }], [R.hi, 49, { H2: 0.5, I2: 0.5, HI: 2 }], [R.hi, 49, { H2: 0.1, I2: 0.1, HI: 1 }],
+    ahoraTu: [[R.hi, 49, { H2: 0.4, I2: 0.25, HI: 2 }], [R.n2o4, 0.36, { N2O4: 1, NO2: 0.3 }], [R.n2o4, 0.36, { N2O4: 0.2, NO2: 0.4 }], [R.hi, 49, { H2: 0.5, I2: 0.5, HI: 2 }], [R.hi, 49, { H2: 0.1, I2: 0.1, HI: 1 }],
       [R.so3, 40, { SO2: 0.5, O2: 0.1, SO3: 0.5 }], [R.so3, 40, { SO2: 0.1, O2: 0.2, SO3: 0.4 }], [R.pcl5, 0.1, { PCl5: 0.5, PCl3: 0.1, Cl2: 0.1 }], [R.hi, 49, { H2: 0.2, I2: 0.3, HI: 2.4 }]],
     resuelve: [[R.n2o4, 0.36, { N2O4: 0.8, NO2: 0.4 }], [R.hi, 4, { H2: 0.2, I2: 0.4, HI: 0.8 }], [R.nocl, 0.016, { NOCl: 0.4, NO: 0.2, Cl2: 0.2 }]],
   };
@@ -665,8 +665,8 @@
   TABLAS.ejemplo = [{ A: [0.4, 0.3, 0.2, 0.15, 0.15, 0.15], paso: 6 }, { A: [1.6, 1.2, 0.8, 0.6, 0.5, 0.5], paso: 5 }, { A: [0.7, 0.5, 0.35, 0.25, 0.25, 0.25], paso: 4 },
     { A: [2, 1.4, 1, 0.8, 0.8, 0.8], paso: 3 }, { A: [0.3, 0.2, 0.15, 0.12, 0.1, 0.1], paso: 8 }];
   VEL.ejemplo = [[0.3, 0.6, 0.5], [0.12, 0.48, 2], [0.6, 0.3, 0.05], [0.8, 0.4, 0.25], [0.05, 0.2, 3]];
-  AFIRMA.ejemplo = { si: ['El NO₂ se forma tan rápido como desaparece', 'Un N₂O₄ que se parte puede volver a formarse', 'Cada segundo se parten tantos N₂O₄ como se forman',
-    'Nada cambia porque las dos reacciones van igual', 'Quedan N₂O₄ y NO₂ mezclados, y ninguno se acaba'],
+  AFIRMA.ejemplo = { si: ['El NO₂ se sigue formando tan rápido como desaparece', 'Cada N₂O₄ que se parte puede volver a formarse', 'Cada segundo se parten tantos N₂O₄ como se forman',
+    'Nada cambia: las dos reacciones van igual de rápido', 'Quedan N₂O₄ y NO₂ mezclados, y ninguno se acaba'],
   no: [['EQ3', 'Las moléculas ya no chocan ni reaccionan entre sí', 'Bien que a simple vista nada cambia. Pero las moléculas siguen chocando y reaccionando en los dos sentidos, al mismo ritmo.'],
     ['EQ1', 'Ya hay tantos moles de N₂O₄ como moles de NO₂', 'Bien que algo se iguala. Pero son las dos velocidades: las cantidades solo quedan fijas, y casi nunca son iguales.'],
     ['EQ2', 'Ahora solo se forma N₂O₄, y luego le tocará al NO₂', 'Bien que hay ida y vuelta. Pero las dos reacciones van a la vez, no por turnos.'],
@@ -674,7 +674,7 @@
     ['SEP', 'El gas pardo quedó arriba y el incoloro abajo', 'Bien que hay dos gases. Pero están mezclados en todo el recipiente, no en capas.']] };
   EQS.ejemplo = [[R.hi, { H2: 0.3, I2: 0.3, HI: 1.2 }], [R.nocl, { NOCl: 0.2, NO: 0.4, Cl2: 0.1 }], [R.nh3, { N2: 0.4, H2: 0.2, NH3: 0.08 }], [R.metanol, { CO: 0.5, H2: 0.4, CH3OH: 0.2 }],
     [R.no, { N2: 0.5, O2: 0.2, NO: 0.1 }]];
-  HET.ejemplo = [[R.carbon, { C: 3, CO2: 0.25, CO: 0.5 }], [R.fe, { Fe: 1, H2O: 0.4, Fe3O4: 0.5, H2: 0.2 }], [R.agua, { CO2: 0.2, H2: 0.5, CO: 0.4, H2O: 3 }]];
+  HET.ejemplo = [[R.carbon, { C: 3, CO2: 0.25, CO: 0.5 }], [R.fe, { Fe: 1, H2O: 0.4, Fe3O4: 0.5, H2: 0.2 }], [R.agua, { CO2: 0.5, H2: 0.4, CO: 0.6, H2O: 3 }]];
   DESP.ejemplo = [[R.so3, { SO2: 0.4, O2: 0.25, SO3: 1.25 }, 'SO3'], [R.n2o4, { N2O4: 0.375, NO2: 0.3 }, 'N2O4']];
   BASES.ejemplo = [[R.hi, 16, 'invMitad'], [R.n2o4, 1.5, 'doble'], [R.so3, 6.25, 'mitad'], [R.nocl, 0.04, 'inv'], [R.nh3, 0.5, 'invDoble']];
   SENT.ejemplo = [[R.n2o4, 0.36, { N2O4: 0.1, NO2: 0.3 }], [R.hi, 16, { H2: 0.2, I2: 0.3, HI: 0.6 }], [R.so3, 4, { SO2: 0.2, O2: 0.5, SO3: 0.4 }], [R.pcl5, 0.5, { PCl5: 0.3, PCl3: 0.2, Cl2: 0.6 }],
@@ -688,7 +688,7 @@
   KALFA.ejemplo = [[R.n2o4, 0.8, 0.25], [R.so3d, 0.5, 0.4], [R.hid, 0.5, 0.4], [R.nocl, 0.8, 0.5], [R.n2o4, 0.3, 0.5]];
   PRES.ejemplo = [[R.n2o4, { N2O4: 0.9, NO2: 0.6 }], [R.so3, { SO2: 0.4, O2: 0.5, SO3: 0.8 }], [R.nh3, { N2: 2, H2: 1, NH3: 0.5 }], [R.hi, { H2: 0.4, I2: 0.25, HI: 0.5 }], [R.metanol, { CO: 1, H2: 2, CH3OH: 0.4 }]];
   KPKC.ejemplo = [[R.n2o4, 0.1, 327], [R.pcl5, 0.02, 427], [R.nh3, 0.5, 327], [R.so3, 10, 527], [R.nocl, 0.01, 727]];
-  PTOT.ejemplo = [[R.n2o4, { N2O4: 1, NO2: 3 }, 4], [R.pcl5, { PCl5: 1, PCl3: 2, Cl2: 1 }, 8], [R.so3, { SO2: 2, O2: 1, SO3: 1 }, 4], [R.nh3, { N2: 1, H2: 3, NH3: 1 }, 10],
+  PTOT.ejemplo = [[R.n2o4, { N2O4: 1, NO2: 3 }, 4], [R.pcl5, { PCl5: 1, PCl3: 2, Cl2: 1 }, 8], [R.so3, { SO2: 2, O2: 1, SO3: 3 }, 6], [R.nocl, { NOCl: 2, NO: 1, Cl2: 1 }, 4],
     [R.hi, { H2: 1, I2: 1, HI: 2 }, 4]];
   VOLS.ejemplo = [[R.pcl5, false], [R.metanol, true], [R.cal, true], [R.nocl, false], [R.agua, true]];
   TEMPS.ejemplo = [[R.hi, true], [R.nh3d, false], [R.so3d, true], [R.cal, false], [R.so3d, false]];

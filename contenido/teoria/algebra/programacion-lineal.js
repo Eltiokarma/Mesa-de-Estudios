@@ -974,7 +974,7 @@
         { id: 'y', etiqueta: 'y: quinua', min: 0, max: 10, paso: 1, inicio: 3, unidad: 'L', decimales: 0, color: 'c-i' },
       ],
       dibujo: dibujo2,
-      lectura: v => { const a = v.x + v.y, b = v.x + 2 * v.y; return [`Litros: ${f(a)} ${a <= 10 ? '≤' : '>'} 10. Hornilla: ${f(b)} ${b <= 14 ? '≤' : '>'} 14`]; },
+      lectura: v => { const a = v.x + v.y, b = v.x + 2 * v.y; return [`Litros: ${f(a)} ${a <= 10 ? '≤' : '>'} 10. Hornilla: ${f(10 * b)} min ${b <= 14 ? '≤' : '>'} 140 min`]; },
       minimo: 4,
     },
     predice: {
@@ -990,7 +990,7 @@
       dibujo: region2({ tres: true, puntos: [{ x: 8, y: 2, hueco: true, rotulo: '(8; 2)', pos: 'e' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne' }], alt: 'Las rectas x + y = 10, x + 2y = 14 y x = 8, con los cruces (8; 2) y (8; 3), sin sombrear' }),
       revelar: region2({ tres: true, region: true, puntos: [{ x: 8, y: 2, rotulo: '(8; 2)', pos: 'e' }, { x: 8, y: 3, hueco: true, rotulo: '(8; 3) fuera', pos: 'ne' }], alt: 'La región factible sombreada: (8; 2) es una de sus esquinas y (8; 3) queda fuera' }),
       coincide: 'Coincide: (8; 2) cumple todo y (8; 3) suma 11 litros, más de 10.',
-      noCoincide: 'Revisemos: (8; 2) suma 10 litros y gasta 12 de hornilla: cumple. (8; 3) suma 11 litros: no cumple.',
+      noCoincide: 'Revisemos: (8; 2) suma 10 litros y gasta 120 minutos de hornilla: cumple. (8; 3) suma 11 litros: no cumple.',
     },
     mira: {
       pieza: 'alg-region',
@@ -1544,7 +1544,7 @@
       datos: ['Los vértices de la región: (0; 0), (8; 0), (8; 2), (6; 4) y (0; 7)', 'x: litros de emoliente; y: litros de quinua'],
       voz: '¿La mejor esquina depende de Z?',
       opciones: [
-        { id: 'c', texto: 'En (8; 2)', correcta: true },
+        { id: 'c', texto: 'En (8; 2), en el borde de la derecha', correcta: true },
         { id: 'antes', texto: 'En (6; 4), el cruce de los dos bordes inclinados', error: 'TAL-MISMO-VERTICE', siFuera: 'Es cierto que ese cruce suele ser el mejor plan. Pero el óptimo depende de Z: ahí 5·6 + 2·4 = 38, y en (8; 2) Z vale 44.' },
         { id: 'x', texto: 'En (8; 0), porque el emoliente deja más', error: 'PL7', siFuera: 'Es cierto que conviene mucho emoliente. Pero en (8; 2) hay los mismos 8 litros y además 2 de quinua: 40 + 4 = 44 es más que 40.' },
         { id: 'y', texto: 'En (0; 7), el vértice más alto', error: 'PL7', siFuera: 'Es cierto que es el vértice con más quinua. Pero la quinua ahora deja poco: ahí Z vale 2·7 = 14, y en (8; 2) vale 44.' },

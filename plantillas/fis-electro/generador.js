@@ -15,7 +15,7 @@
  * Unidades de la unidad: cargas en nC y distancias en cm (fuerzas en μN, campos en kN/C); condensadores en μF, V y μJ.
  * Colores: q y Q naranja (o), r y d turquesa (i), F carmín (h), V y ΔV violeta (f); E, C, U y W en tinta.
  * Datos (contrato, punto 13): las fórmulas y las equivalencias; nunca la respuesta.
- * Errores: EL1, EL2 y EL8 documentados (docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md); los demás son
+ * Errores: EL1 y EL2 documentados (docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md); los demás son
  * hipótesis de diseño (docs/investigacion/etapa15/fisica.electrostatica.md §3). La práctica no repite ninguna Predice ni
  * misión de la unidad (2 nC y 8 nC a 6 cm; 4 nC y 4 nC a 6 cm; la sonda de 2 nC a 6 cm de 4 nC; dos esferas de 2 nC a
  * 12 cm; 2 μF y 6 μF con 12 V; 3 μF y 6 μF con 12 V; 20 V y 1 mm).
@@ -151,7 +151,7 @@
       errores: [
         e('EL-SUMA', a + b, x => `Sumar las cargas con su signo está bien, pero ${x} es el total: falta repartirlo entre las dos.`),
         e('EL-SIGNO', (Math.abs(a) + Math.abs(b)) / 2, x => `Repartir entre dos está bien, pero las cargas se suman con su signo. Sin los signos sale ${x}.`),
-        doc('EL8', a / 2, x => `Repartir por mitades está bien, pero se reparte la suma de las dos, no solo la primera. Con una sola sale ${x}.`),
+        e('EL-UNA', a / 2, x => `Repartir por mitades está bien, pero se reparte la suma de las dos, no solo la primera. Con una sola sale ${x}.`),
       ],
       solucion: [[`Total: ${par(a)} + ${par(b)} = ${f(a + b)} nC.`], ['Cada una: ', v('q', `${f(a + b)} / 2 = ${sg(bien, 'nC')}`), '.']],
       _datos: { a, b },

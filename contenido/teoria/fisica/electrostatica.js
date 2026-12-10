@@ -26,7 +26,7 @@
  * Unidades: cargas en nC y distancias en cm, que dan fuerzas de μN, campos de kN/C y potenciales de cientos de voltios
  *   (creíbles para un globo frotado o una esferita: el campo en su superficie no pasa del que aguanta el aire). Con
  *   ellas, F[μN] = 90 · q₁ · q₂ / r², E[kN/C] = 90 · Q / r² y V[V] = 900 · Q / r. Condensadores en μF, V, μC y μJ.
- * Errores: EL1, EL2 y EL8 con respaldo (docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md; EL1 es el ACT de
+ * Errores: EL1 y EL2 con respaldo (docs/investigacion/electromagnetismo-moderna-ideas-erroneas.md; EL1 es el ACT de
  *   Maloney y otros 2001); los demás EL-* son hipótesis de diseño (docs/investigacion/etapa15/fisica.electrostatica.md §3).
  */
 (function (root, fabrica) {
@@ -481,7 +481,7 @@
             opciones: opciones(q.bien, [
               { id: 'suma', valor: q.err[0], error: 'EL-SUMA', siFuera: x => `Sumar las cargas con su signo está bien, pero ${x} es el total: falta repartirlo entre las dos esferas.` },
               { id: 'sin-signo', valor: q.err[1], error: 'EL-SIGNO', siFuera: x => `Repartir entre dos está bien, pero las cargas se suman con su signo: una es negativa y anula parte de la otra. Sin los signos sale ${x}.` },
-              { id: 'una', valor: q.err[2], error: 'EL8', siFuera: x => `Repartir por mitades está bien, pero se reparte la suma de las dos cargas, no solo la primera. Con una sola sale ${x}.` },
+              { id: 'una', valor: q.err[2], error: 'EL-UNA', siFuera: x => `Repartir por mitades está bien, pero se reparte la suma de las dos cargas, no solo la primera. Con una sola sale ${x}.` },
             ], nC),
             solucion: { texto: 'La mitad de la suma, con signos:', ecuacion: [qq, ' = ', frac(`${entre(q.a)} + ${entre(q.b)}`, '2'), ' = ', pq(nC(q.bien))],
               dibujo: antesDespues([q.a, q.b], [q.bien, q.bien]) },
@@ -493,7 +493,7 @@
           datos: [D.mitad, D.conserva],
           opciones: opciones(q.bien, [
             { id: 'tercio', valor: q.err[0], error: 'EL-TERCIO', siFuera: x => `Usar la carga total está bien, pero repartirla entre tres vale solo si las tres se tocan a la vez. Así sale ${x}.` },
-            { id: 'un-contacto', valor: q.err[1], error: 'EL8', siFuera: x => `El primer contacto está bien: B queda con ${x}. Pero falta el segundo: B reparte esa carga con C.` },
+            { id: 'un-contacto', valor: q.err[1], error: 'EL-UN-CONTACTO', siFuera: x => `El primer contacto está bien: B queda con ${x}. Pero falta el segundo: B reparte esa carga con C.` },
             { id: 'sin-repartir', valor: q.err[2], error: 'EL-SUMA', siFuera: x => `El primer contacto está bien, pero ${x} es la suma de B y C: falta repartirla entre las dos.` },
           ], nC),
           solucion: { texto: `A con B: cada una queda con ${nC(q.ab)}. Después, B con C:`, ecuacion: [frac(`${entre(q.ab)} + ${entre(q.c)}`, '2'), ' = ', pq(nC(q.bien))] },

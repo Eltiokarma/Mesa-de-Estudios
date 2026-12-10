@@ -793,7 +793,9 @@
   function caso3(r, tipo, cual) {
     for (let i = 0; i < 400; i++) {
       const c = { tipo, ctx: r.elegir(LISTA3[cual]) };
-      if (tipo === 'tres') [c.a, c.b, c.c] = r.elegir(TRIOS3); else [c.a, c.b] = r.elegir(PARES3);
+      // «Así se resuelve» y «Ahora tú» toman ritmos de mitades distintas de la lista: el caso resuelto no se repite al practicar.
+      const mitad = l => l.filter((_, k) => (k % 2 === 0) === (cual === 'resuelve'));
+      if (tipo === 'tres') [c.a, c.b, c.c] = r.elegir(mitad(TRIOS3)); else [c.a, c.b] = r.elegir(mitad(PARES3));
       if (tipo === 'hora') { c.H = r.ent(6, 9); if (CTX3[c.ctx].u !== 'min') continue; }
       if (tipo === 'cuantas') c.T = mcm(c.a, c.b) * r.ent(3, 8);
       const clave = `${tipo}|${c.a}|${c.b}|${c.c || 0}|${c.T || 0}`;
@@ -1072,7 +1074,7 @@
   // Objeto de la primera pantalla: la radio del colegio, que repite música, avisos y noticias. Cambia: el minuto que se
   // mira. · Permanece: el ciclo de 18 min. · Progresa: las vueltas completas y lo que sobra. · Se reserva: una hora que
   // queda fuera de la tira (Predice). · Debe verse: las vueltas completas no cambian nada; manda el residuo.
-  const D4_CICLO = 'Ciclo: las etapas van siempre en el mismo orden y sin pausas, y al terminar la última vuelve la primera.';
+  const D4_CICLO = 'Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera.';
   // Los ciclos: e = etapas (nombre, con artículo, verbo de estar en curso, verbo de empezar); u = unidad.
   const E = (n, con, esta, emp) => ({ n, con, esta, emp });
   const CTX4 = {

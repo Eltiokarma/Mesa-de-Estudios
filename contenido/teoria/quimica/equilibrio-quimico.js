@@ -113,7 +113,7 @@
       ...cinco('kc-alfa', ['Kc del N₂O₄ con α', 'Kc del SO₃ con α', 'Kc del HI con α', 'Kc del NOCl con α', 'Kc con la mitad partida'])],
     'presiones-kp': [...cinco('kp-directa', ['Kp del N₂O₄', 'Kp del SO₃', 'Kp del amoníaco', 'Kp del HI', 'Kp del metanol']),
       ...cinco('kp-de-kc', ['N₂O₄ a 327 °C', 'PCl₅ a 427 °C', 'Amoníaco a 327 °C', 'SO₃ a 527 °C', 'NOCl a 727 °C']),
-      ...cinco('parcial-total', ['N₂O₄ y NO₂ a 4 atm', 'Mezcla de PCl₅ a 8 atm', 'Mezcla de SO₃ a 4 atm', 'Mezcla de amoníaco a 10 atm', 'Mezcla de HI a 4 atm'])],
+      ...cinco('parcial-total', ['N₂O₄ y NO₂ a 4 atm', 'Mezcla de PCl₅ a 8 atm', 'Mezcla de SO₃ a 6 atm', 'Mezcla de NOCl a 4 atm', 'Mezcla de HI a 4 atm'])],
     'le-chatelier': [...cinco('volumen', ['Expandir el PCl₅', 'Comprimir el metanol', 'Comprimir el horno de cal', 'Expandir el NOCl', 'Comprimir con agua líquida']),
       ...cinco('temperatura', ['Calentar el HI', 'Enfriar el amoníaco', 'Calentar el SO₃', 'Enfriar la caliza', 'Enfriar el SO₃']),
       ...cinco('varios-cambios', ['Tres cambios al NH₃', 'Tres cambios al SO₃', 'Tres cambios al NO', 'Tres cambios al HI', 'Tres cambios al metanol'])],

@@ -1,7 +1,7 @@
 {
  "plantilla": "equilibrio-practica",
  "nota": "Dos semillas por tipo; generar(semilla, { idea, tipo }). respuesta: el texto de la alternativa correcta.",
- "verificacion": "Segundo camino (11 dic 2026, auditoría de cierre; scratchpad quimica/verif/resolver.py): un script en Python, sin los motores ni el generador, lee el TEXTO de cada problema tal como lo ve el alumno (ecuación con sus estados, valores, Kc, volumen, temperatura), lo resuelve con fracciones exactas (Kc, Kp y Q con sus exponentes y sin sólidos ni líquidos puros, Δn de los gases, T + 273, fracciones molares, tabla de cambio, sentido por Q contra Kc, por Δn o por el signo de ΔH) y compara con «esperado». Los 38 casos coinciden; el mismo script rehízo 5997 problemas de la unidad (práctica, «Ahora tú», «Así se resuelve», ejemplos y papel) sin diferencias. La correcta de «afirmacion» se leyó a mano contra la regla de la idea 1. Antes (10 dic) se armó con el mismo recálculo de generador.test.js.",
+ "verificacion": "Segundo camino (11 dic 2026, auditoría de cierre; scripts resolver.py y casos.py en el scratchpad de la sesión, carpeta quimica/verif): un script en Python, sin los motores ni el generador, lee el TEXTO de cada problema tal como lo ve el alumno (ecuación con sus estados, valores, Kc, volumen, temperatura), lo resuelve con fracciones exactas (Kc, Kp y Q con sus exponentes y sin sólidos ni líquidos puros, Δn de los gases, T + 273, fracciones molares, tabla de cambio, sentido por Q contra Kc, por Δn o por el signo de ΔH) y escribe aquí la respuesta con su propio formato (tres cifras significativas, coma decimal). La correcta de «afirmacion» se leyó a mano contra la regla de la idea 1. El mismo script rehízo 5997 problemas de la unidad (práctica, «Ahora tú», «Así se resuelve», ejemplos y papel) sin diferencias.",
  "casos": [
   {
    "semilla": 3,
@@ -60,7 +60,7 @@
     "tipo": "afirmacion"
    },
    "esperado": {
-    "respuesta": "Unas moléculas de N₂O₄ se parten mientras otras se vuelven a formar"
+    "respuesta": "Unas moléculas de N₂O₄ se parten y otras se forman"
    }
   },
   {
@@ -80,7 +80,7 @@
     "tipo": "kc-directa"
    },
    "esperado": {
-    "respuesta": "0,08"
+    "respuesta": "0,8"
    }
   },
   {
@@ -100,27 +100,27 @@
     "tipo": "heterogeneo"
    },
    "esperado": {
-    "respuesta": "1,6"
+    "respuesta": "0,0625"
    }
   },
   {
    "semilla": 3,
-   "entrada": {
-    "idea": "kc-kp",
-    "tipo": "despejar"
-   },
-   "esperado": {
-    "respuesta": "0,3 mol/L"
-   }
-  },
-  {
-   "semilla": 7,
    "entrada": {
     "idea": "kc-kp",
     "tipo": "despejar"
    },
    "esperado": {
     "respuesta": "1 mol/L"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "kc-kp",
+    "tipo": "despejar"
+   },
+   "esperado": {
+    "respuesta": "0,24 mol/L"
    }
   },
   {
@@ -150,7 +150,7 @@
     "tipo": "sentido"
    },
    "esperado": {
-    "respuesta": "Q = 0,09; hacia los productos"
+    "respuesta": "Q = 40; hacia los productos"
    }
   },
   {
@@ -260,7 +260,7 @@
     "tipo": "kc-alfa"
    },
    "esperado": {
-    "respuesta": "0,36"
+    "respuesta": "0,0276"
    }
   },
   {

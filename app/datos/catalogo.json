@@ -8717,7 +8717,8 @@
    "archivos": [
     "/plantillas/cargas-sistema/generador.js",
     "/plantillas/cargas-sistema/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "caso-ambiguo": {
    "id": "caso-ambiguo",
@@ -9188,7 +9189,8 @@
    "archivos": [
     "/plantillas/condensadores/generador.js",
     "/plantillas/condensadores/papel.json"
-   ]
+   ],
+   "rehacer": true
   },
   "conectores": {
    "id": "conectores",

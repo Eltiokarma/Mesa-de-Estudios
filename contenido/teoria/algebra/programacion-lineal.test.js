@@ -180,7 +180,7 @@ test('las Predice: la correcta es la que da la cuenta, rehecha aparte', () => {
   // 4: Z = 5x + 2y es máxima en (8; 2), con 44; la misión del juego es el máximo de 3x + 4y, 34.
   const top = extremo(V, Z(5, 2));
   assert.deepEqual(top, [8, 2]); assert.equal(Z(5, 2)(top), 44);
-  assert.equal(pred('recta-de-nivel'), 'En (8; 2)');
+  assert.equal(pred('recta-de-nivel'), 'En (8; 2), en el borde de la derecha');
   assert.equal(Math.max(...V.map(Z(3, 4))), 34);
   assert.ok(idea('recta-de-nivel').juega.mision.logrado({ k: 34 }) && !idea('recta-de-nivel').juega.mision.logrado({ k: 36 }));
   // 5: con x + y ≥ 6, el mínimo de 3x + 4y es 18 en (6; 0), y crece sin tope.
@@ -208,4 +208,30 @@ test('los ejemplos de examen reparten la letra correcta y explican las otras cua
 test('laboratorio: las cuatro mesas de antes, con sus ids, y cada una en su idea', () => {
   assert.deepEqual(def.laboratorio.map(m => m.id), ['techo-z', 'nivel-libre', 'region-movil', 'semiplano-libre']);
   for (const m of def.laboratorio) assert.ok(def.laboratorioIdeas[m.id].every(id => IDS.includes(id)));
+});
+
+// Las cuentas de los 75 ejemplos (10 dic, auditoría): cada igualdad y cada comparación escrita en `ecuacion` se rehace
+// con aritmética propia (no con el código de la unidad). En un tramo se quita el rótulo «(a; b):» y se parte por «, »;
+// los lados de cada «=» que son solo números tienen que valer lo mismo, y «a ≤ b: verdadero» tiene que serlo. En los de
+// nivel 3, la alternativa de la letra marcada es el valor que dice la respuesta.
+const cuentaDe = s => { const t = s.replace(/(\d) (\d{3})\b/g, '$1$2').replace(/−/g, '-').replace(/·/g, '*').replace(/,(\d)/g, '.$1');
+  return /^[\d\s+\-*/().]+$/.test(t) && /\d/.test(t) ? Function(`return (${t})`)() : null; };
+test('las cuentas escritas en los 75 ejemplos son verdaderas', () => {
+  let vistas = 0;
+  for (const I of def.ideas) I.ejemplos.forEach((e, k) => {
+    for (const paso of e.solucion) if (paso.ecuacion) for (const tramo of liso(paso.ecuacion).split(/\s+;\s+/)) {
+      for (const parte of tramo.replace(/^\(−?[\d,/]+; −?[\d,/]+\):\s*/, '').split(/,\s+/)) {
+        const dic = parte.match(/^(.+?)\s*([≤≥<>])\s*(.+?):\s*(verdadero|falso)$/);
+        if (dic) { const a = cuentaDe(dic[1]), b = cuentaDe(dic[3]);
+          assert.ok(a !== null && b !== null, `${I.id} ej. ${k + 1}: «${parte}»`);
+          assert.equal(CMP[dic[2]](a, b), dic[4] === 'verdadero', `${I.id} ej. ${k + 1}: «${parte}»`); vistas++; continue; }
+        const lados = parte.split(/\s*=\s*/).map(cuentaDe).filter(x => x !== null);
+        for (const x of lados.slice(1)) { assert.ok(igual(x, lados[0]), `${I.id} ej. ${k + 1}: «${parte}»`); vistas++; }
+      }
+    }
+    if (e.nivel === 3) { const L = liso(e.respuesta)[0], alt = e.alternativas['ABCDE'.indexOf(L)];
+      const n = numeros(liso(e.respuesta).slice(1)), m = numeros(alt);
+      if (n.length && m.length) assert.ok(igual(n[0], m[0]), `${I.id} ej. ${k + 1}: ${L} es «${alt}» y la respuesta, «${liso(e.respuesta)}»`); }
+  });
+  assert.ok(vistas >= 100, `solo se revisaron ${vistas} cuentas`);
 });

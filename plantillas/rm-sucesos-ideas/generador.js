@@ -46,7 +46,7 @@
     dia: '1 día = 24 horas.',
     mult: 'Múltiplos de un número: lo que da al multiplicarlo por 1, 2, 3 y así.',
     juntos: 'Los sucesos empiezan a la vez y cada uno mantiene su ritmo.',
-    ciclo: 'Ciclo: las etapas van siempre en el mismo orden y sin pausas, y al terminar la última vuelve la primera.',
+    ciclo: 'Ciclo: las etapas van siempre en el mismo orden, una detrás de otra, y al terminar la última vuelve la primera.',
   };
   const DATOS = {
     total: [D.int, D.cron], otra: [D.int, D.cron], pastillas: [D.toma, D.dia], duracion: [D.toma, D.int],
