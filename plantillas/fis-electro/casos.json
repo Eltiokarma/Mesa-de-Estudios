@@ -1,0 +1,266 @@
+{
+ "plantilla": "fis-electro",
+ "nota": "entrada es _datos del generador. respuesta: el valor de la alternativa correcta; texto: lo que ve el alumno.",
+ "verificacion": "Script aparte (10 dic 2026, python3, fuera del repo: scratchpad e15/fisica), que no usa el generador ni el núcleo: fórmulas en SI escritas a mano (k = 9e9, e = 1,6e-19) y su propio formato de número.",
+ "casos": [
+  {
+   "semilla": 0,
+   "entrada": {
+    "idea": "campo",
+    "tipo": "campoPunto",
+    "nivel": 1,
+    "Q": 8,
+    "r": 12
+   },
+   "esperado": {
+    "respuesta": 5.0,
+    "texto": "5 kN/C"
+   }
+  },
+  {
+   "semilla": 1,
+   "entrada": {
+    "idea": "coulomb",
+    "tipo": "proporcion",
+    "nivel": 2,
+    "F0": 108,
+    "kq": 3,
+    "kr": 3
+   },
+   "esperado": {
+    "respuesta": 36.0,
+    "texto": "36 μN"
+   }
+  },
+  {
+   "semilla": 2,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "serieEq",
+    "nivel": 1,
+    "a": 5,
+    "b": 20
+   },
+   "esperado": {
+    "respuesta": 4.0,
+    "texto": "4 μF"
+   }
+  },
+  {
+   "semilla": 3,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "serieEq",
+    "nivel": 1,
+    "a": 10,
+    "b": 15
+   },
+   "esperado": {
+    "respuesta": 6.0,
+    "texto": "6 μF"
+   }
+  },
+  {
+   "semilla": 4,
+   "entrada": {
+    "idea": "campo",
+    "tipo": "dosFuentes",
+    "nivel": 2,
+    "a": 2,
+    "b": 2,
+    "x": 6,
+    "y": 3
+   },
+   "esperado": {
+    "respuesta": 15.0,
+    "texto": "15 kN/C"
+   }
+  },
+  {
+   "semilla": 5,
+   "entrada": {
+    "idea": "campo-potencial",
+    "tipo": "trabajo",
+    "nivel": 2,
+    "q": 3,
+    "Va": 850,
+    "Vb": 750
+   },
+   "esperado": {
+    "respuesta": 300.0,
+    "texto": "+300 nJ"
+   }
+  },
+  {
+   "semilla": 6,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "electrones",
+    "nivel": 1,
+    "q": 8
+   },
+   "esperado": {
+    "respuesta": 5.0,
+    "texto": "5 × 10¹⁰ electrones"
+   }
+  },
+  {
+   "semilla": 7,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "electrones",
+    "nivel": 1,
+    "q": 9.600000000000001
+   },
+   "esperado": {
+    "respuesta": 6.0,
+    "texto": "6 × 10¹⁰ electrones"
+   }
+  },
+  {
+   "semilla": 8,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "voltajeSerie",
+    "nivel": 2,
+    "a": 12,
+    "b": 36,
+    "V": 20
+   },
+   "esperado": {
+    "respuesta": 15.0,
+    "texto": "15 V"
+   }
+  },
+  {
+   "semilla": 9,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "voltajeSerie",
+    "nivel": 2,
+    "a": 12,
+    "b": 36,
+    "V": 20
+   },
+   "esperado": {
+    "respuesta": 15.0,
+    "texto": "15 V"
+   }
+  },
+  {
+   "semilla": 10,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "contacto",
+    "nivel": 2,
+    "a": 6,
+    "b": -16
+   },
+   "esperado": {
+    "respuesta": -5.0,
+    "texto": "−5 nC"
+   }
+  },
+  {
+   "semilla": 11,
+   "entrada": {
+    "idea": "coulomb",
+    "tipo": "fuerza",
+    "nivel": 1,
+    "a": 5,
+    "b": 6,
+    "r": 3
+   },
+   "esperado": {
+    "respuesta": 300.0,
+    "texto": "300 μN"
+   }
+  },
+  {
+   "semilla": 12,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "contacto",
+    "nivel": 2,
+    "a": 24,
+    "b": -10
+   },
+   "esperado": {
+    "respuesta": 7.0,
+    "texto": "+7 nC"
+   }
+  },
+  {
+   "semilla": 13,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "contacto",
+    "nivel": 2,
+    "a": -18,
+    "b": 8
+   },
+   "esperado": {
+    "respuesta": -5.0,
+    "texto": "−5 nC"
+   }
+  },
+  {
+   "semilla": 14,
+   "entrada": {
+    "idea": "energia-condensador",
+    "tipo": "energia",
+    "nivel": 1,
+    "C": 6,
+    "V": 12
+   },
+   "esperado": {
+    "respuesta": 432.0,
+    "texto": "432 μJ"
+   }
+  },
+  {
+   "semilla": 15,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "voltajeSerie",
+    "nivel": 2,
+    "a": 4,
+    "b": 20,
+    "V": 30
+   },
+   "esperado": {
+    "respuesta": 25.0,
+    "texto": "25 V"
+   }
+  },
+  {
+   "semilla": 16,
+   "entrada": {
+    "idea": "serie-paralelo",
+    "tipo": "voltajeSerie",
+    "nivel": 2,
+    "a": 15,
+    "b": 30,
+    "V": 90
+   },
+   "esperado": {
+    "respuesta": 60.0,
+    "texto": "60 V"
+   }
+  },
+  {
+   "semilla": 17,
+   "entrada": {
+    "idea": "electrizacion",
+    "tipo": "contacto",
+    "nivel": 2,
+    "a": -20,
+    "b": 6
+   },
+   "esperado": {
+    "respuesta": -7.0,
+    "texto": "−7 nC"
+   }
+  }
+ ]
+}
