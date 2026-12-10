@@ -374,7 +374,7 @@
       ],
     },
     regla: {
-      texto: 'La corriente es la carga que pasa cada segundo por un punto del cable; sin desvíos, es la misma en todo el camino: el foco gasta energía, no carga. J es la densidad de corriente; A, el área del corte (no el ampere); n, los electrones libres por m³; e, la carga de uno, y la v con subíndice d, su rapidez de deriva.',
+      texto: 'La corriente es la carga que cruza un punto cada segundo; es la misma en todo el camino: el foco gasta energía, no carga. J es la densidad de corriente; A, el área del corte (no el ampere); n, los electrones libres por m³; e, la carga de uno, y la v con subíndice d, su rapidez de deriva.',
       ecuacion: [II, ' = ', frac('Q', 't'), SEP, 'J = ', frac(II, 'A'), SEP, II, ' = n · e · A · ', VD],
       condicion: 'la corriente no cambia durante ese tiempo y el camino no tiene desvíos; si el cable se divide en dos caminos, la corriente se reparte entre ellos.',
       voz: 'El foco gasta energía, no corriente.',
