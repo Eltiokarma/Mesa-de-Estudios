@@ -111,16 +111,18 @@ test('el camino: 101 cuadros, la energía no sube y termina en la forma final, d
   const ang = (u, v) => Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))) / deg;
   for (const [n, m] of VALIDOS) {
     const eq = T.equilibrio(n, m);
-    for (const [desde, cual] of [['juntas', 0], ['par', 0], ['par', 2], ['atomo', 0], ['atomo', 1], ['atomo', 5]]) {
+    for (const [desde, cual] of [['papel', 0], ['juntas', 0], ['par', 0], ['par', 2], ['atomo', 0], ['atomo', 1], ['atomo', 5]]) {
       const c = T.camino(n, m, desde, cual), d = `AX${n}E${m} ${desde} ${cual}`;
       assert.equal(c.cuadros.length, 101, d);
       const E = c.cuadros.map(x => T.energia(x, m));
       for (let i = 1; i < E.length; i++) assert.ok(E[i] <= E[i - 1] * (1 + 1e-6) + 1e-12, `${d}: la energía subió en el cuadro ${i}`);
       cerca(E[100], eq.energia, 1e-7, `${d}: energía final`);
+      assert.deepEqual(T.angulosEnlace(c.cuadros[100], m).map(x => Math.round(x * 10)), eq.angulos.map(x => Math.round(x * 10)), `${d}: ángulos finales`);
       // Cada región termina en un lugar de la forma final de su tipo (pueden quedar dos intercambiadas).
-      c.cuadros[100].forEach((u, q) => assert.ok(Math.min(...eq.dirs.filter((_, w) => (w < m) === (q < m)).map(e => ang(u, e))) < 0.05, `${d}: región ${q}`));
+      if (desde !== 'papel') c.cuadros[100].forEach((u, q) => assert.ok(Math.min(...eq.dirs.filter((_, w) => (w < m) === (q < m)).map(e => ang(u, e))) < 0.05, `${d}: región ${q}`));
       assert.ok(T.estado({ n, m, desde, cual, t: 100 }).quieto, d);
-      assert.equal(T.estado({ n, m, desde, cual, t: 0 }).quieto, false, `${d}: al empezar no está quieta`);
+      // Al empezar no está quieta (salvo AX₂ en el papel: la línea ya es su forma).
+      if (!(desde === 'papel' && n === 2 && m === 0)) assert.equal(T.estado({ n, m, desde, cual, t: 0 }).quieto, false, `${d}: al empezar no está quieta`);
     }
   }
 });
@@ -139,6 +141,13 @@ test('los arranques: «juntas» cabe en un casquete; «corrida» acerca una regi
   // Lineal: la vecina está enfrente, así que se corre 60° hacia un costado.
   const l = T.camino(2, 0, 'atomo', 0).cuadros[0];
   cerca(ang(l[0], l[1]), 120, 1e-6, 'corrida en AX₂');
+});
+
+test('«papel»: empieza con los ángulos del dibujo de Lewis (la cruz de 90° del AX₄) y sale al espacio', () => {
+  const c = T.camino(4, 0, 'papel', 0).cuadros, z0 = Math.max(...c[0].map(u => Math.abs(u[2])));
+  assert.ok(z0 < 0.07);                                                   // casi en la hoja
+  assert.ok(Math.abs(T.estado({ n: 4, m: 0, desde: 'papel', t: 0 }).menor.grados - 90) < 1);
+  cerca(T.estado({ n: 4, m: 0, desde: 'papel', t: 100 }).menor.grados, Math.acos(-1 / 3) / deg, 1e-4, 'tetraedro al final');
 });
 
 test('estado: interpola entre cuadros, lee el menor ángulo entre enlaces y respeta el recorte', () => {

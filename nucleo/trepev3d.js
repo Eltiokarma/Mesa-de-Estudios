@@ -26,7 +26,8 @@
  *   equilibrio(n, m) → { dirs, angulos, menor, ideal }   la forma final, orientada como las posiciones del motor de
  *                                  enlace; angulos: los distintos entre dos enlaces (de menor a mayor); ideal: el menor
  *                                  ángulo ideal (sin el empuje extra de los pares libres)
- *   camino(n, m, desde, cual) → [101 cuadros]   desde 'juntas' (todas apretadas en un casquete, como un paraguas
+ *   camino(n, m, desde, cual) → [101 cuadros]   desde 'papel' (como en el dibujo de Lewis, todas en el plano de la
+ *                                  hoja, con un empujón mínimo hacia afuera), 'juntas' (todas apretadas en un casquete, como un paraguas
  *                                  cerrado), 'par' (el par libre número cual, corrido hacia su vecino) o 'atomo' (el enlace
  *                                  número cual, corrido); termina en equilibrio(n, m). Sin pares libres, 'par' es 'atomo'.
  *   estado({ n, m, desde, cual, t }) → todo lo que dibuja la pieza y lee la mesa, con t de 0 a 100 (% del reacomodo):
@@ -162,6 +163,13 @@
                                        // cada combinación llega a su forma de menor energía (de otros polos, algunas se traban)
   function arranque(eq, desde, cual) {
     const { dirs, m, n } = eq;
+    if (desde === 'papel') {
+      // Como en el dibujo de Lewis (posicionesPlano del motor de enlace), con un empujón mínimo fuera del papel: el plano
+      // es un equilibrio inestable (idea tomada del intento anterior de esta unidad, nucleo/molecula3d.js de la rama
+      // claude/v1-geometria-molecular). El empujón es fijo; las pruebas comprueban que de ahí todas llegan a su forma.
+      const q = motorEnlace().posicionesPlano({ n, m });
+      return { dirs: [...q.pares, ...q.ligandos].map((u, i) => norm([u[0], u[1], 0.06 * Math.sin(2 * Math.atan2(u[1], u[0]) + 1.7 + 0.37 * i)])), empujada: -1 };
+    }
     if (desde === 'juntas') return { dirs: dirs.map(u => norm([u[0] + 2.5 * POLO[0], u[1] + 2.5 * POLO[1], u[2] + 2.5 * POLO[2]])), empujada: -1 };
     const k = desde === 'par' && m > 0 ? ((cual || 0) % m + m) % m : m + ((cual || 0) % n + n) % n;
     let v = -1, gv = Infinity;
@@ -178,6 +186,7 @@
   // diminutos) y con salida rápida y llegada suave: el cuadro t toma el recorrido 1 − (1 − t)².
   const memoCam = new Map();
   function claveDesde(n, m, desde, cual) {
+    if (desde === 'papel') return { desde, cual: 0 };
     if (desde !== 'par' && desde !== 'atomo') return { desde: 'juntas', cual: 0 };
     if (desde === 'par' && m === 0) desde = 'atomo';
     const tot = desde === 'par' ? m : n;
@@ -187,7 +196,9 @@
     const eq = equilibrio(n, m), c = claveDesde(n, m, desde, cual), k = `${n},${m},${c.desde},${c.cual}`;
     if (memoCam.has(k)) return memoCam.get(k);
     const a = arranque(eq, c.desde, c.cual), r = relajar(a.dirs, m);
-    const R = alinear(r.cuadros[r.cuadros.length - 1], eq.dirs, m);
+    // Se gira todo el camino para que termine orientado como la forma final de referencia (la cámara no salta entre un
+    // caso y otro). Desde el papel no: ahí lo que importa es que el dibujo empiece de frente, en la hoja.
+    const R = c.desde === 'papel' ? [[1, 0, 0], [0, 1, 0], [0, 0, 1]] : alinear(r.cuadros[r.cuadros.length - 1], eq.dirs, m);
     const raw = r.cuadros.map(fr => fr.map(u => aplicar(R, u)));
     const s = [0];
     for (let i = 1; i < raw.length; i++) s.push(s[i - 1] + raw[i].reduce((x, u, q) => x + Math.hypot(...resta(u, raw[i - 1][q])), 0));
@@ -211,13 +222,12 @@
     const t = Math.max(0, Math.min(CUADROS, +o.t || 0)), i = Math.min(CUADROS - 1, Math.floor(t)), f = t - i;
     const A = cam.cuadros[i], B = cam.cuadros[i + 1];
     const dirs = A.map((u, q) => norm([u[0] + f * (B[q][0] - u[0]), u[1] + f * (B[q][1] - u[1]), u[2] + f * (B[q][2] - u[2])]));
-    // Quieta: cada región a menos de 0,5° de algún lugar de la forma final de su tipo (el camino puede terminar con dos
-    // regiones del mismo tipo intercambiadas: la forma es la misma).
-    const mov = Math.max(...dirs.map((u, q) => Math.min(...eq.dirs.filter((_, w) => (w < m) === (q < m)).map(e => grados(u, e)))));
+    // Quieta: cada región a menos de 0,5° de donde termina su camino.
+    const fin = cam.cuadros[CUADROS], mov = Math.max(...dirs.map((u, q) => grados(u, fin[q])));
     return { n, m, recorte: aj.recorte, t, pares: dirs.slice(0, m), enlaces: dirs.slice(m), menor: menorAngulo(dirs, m),
       final: eq.menor, ideal: eq.ideal, angulos: eq.angulos, regiones: eq.regiones, forma: eq.forma, AXE: eq.AXE, dominios: eq.dominios,
       quieto: mov < 0.5, empujada: cam.empujada, desde: cam.desde, cual: cam.cual };
   }
 
-  return { K, W, valido, ajustar, energia, relajar, equilibrio, camino, estado, grados, N_MIN, N_MAX, M_MAX, CUADROS };
+  return { K, W, valido, ajustar, energia, relajar, equilibrio, camino, estado, grados, angulosEnlace, N_MIN, N_MAX, M_MAX, CUADROS };
 });
