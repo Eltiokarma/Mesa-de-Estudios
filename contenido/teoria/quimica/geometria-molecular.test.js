@@ -149,7 +149,8 @@ test('primera pantalla con objeto; misión no cumplida al abrir; el juego no mue
   for (const v of Teoria.grilla(I2.juega.controles)) assert.ok(I2.juega.dibujo(v).datos.enlaces.every(e => e.orden < 3), 'sin triple en el juego de la idea 2');
   assert.ok(!I3.juega.controles[0].opciones.some(o => o.valor === 'CH2Cl2'), 'sin CH₂Cl₂ en el juego de la idea 3');
   assert.ok(!I4.juega.controles[0].opciones.some(o => /H₂S/.test(o.texto)), 'sin H₂S en el juego de la idea 4');
-  assert.deepEqual(Teoria.grilla(I1.juega.controles).filter(v => I1.juega.mision.logrado(v)), [{ n: 3 }]);
+  // 15 dic (versión 1.0): con el control «Se empujan», la misión se cumple con 3 regiones en cualquier momento.
+  assert.deepEqual([...new Set(Teoria.grilla(I1.juega.controles).filter(v => I1.juega.mision.logrado(v)).map(v => v.n))], [3]);
 });
 
 test('Ahora tú: una correcta, la respuesta de una tabla aparte y ninguna otra también correcta (400 semillas)', () => {

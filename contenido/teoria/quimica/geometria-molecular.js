@@ -26,11 +26,11 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'))
-    : fabrica(root.Kit, root.MotorEnlace);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'), require('../../../nucleo/molecula3d.js'))
+    : fabrica(root.Kit, root.MotorEnlace, root.Molecula3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, M) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, M, G) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   function azar(s) {
@@ -101,6 +101,23 @@
   // QM-FORMA-DOMINIOS (nombra la forma de las regiones), QM-FORMA-LIGANDOS (cuenta solo los átomos unidos),
   // QM-ANGULO-PLANO (ángulos del papel), QM-REGION-DOBLE (un doble cuenta como dos regiones).
   const JUEGO_N = { 2: 'BeCl2', 3: 'BF3', 4: 'CH4', 5: 'PCl5', 6: 'SF6' };
+  // Versión 1.0 (15 dic 2026): las regiones empiezan como en el papel (cruz, T, círculo) y se empujan hasta quedar lo
+  // más lejos posible en el espacio; el ángulo entre dos vecinas se mide en vivo (nucleo/molecula3d.js, relajar).
+  // El control «Se empujan» corre solo; la vista es fija para que la cámara no salte en cada cuadro.
+  const VISTA_R = { giro: 35, inclinacion: 24 };
+  function regiones3d(n, t) {
+    const r = G.relajar(n, t / 100), x = M.molecula(JUEGO_N[n]), [i, j] = r.marca;
+    const atomos = [{ id: 'c', t: x.central, pos: [0, 0, 0] }, ...r.dirs.map((d, k) => ({ id: `l${k}`, t: x.ligandos[k], pos: d }))];
+    return { pieza: 'quim-molecula-3d', datos: { atomos, enlaces: r.dirs.map((_, k) => ({ a: 'c', b: `l${k}`, orden: 1 })), pares: [], total: null, simbolos: true, vista: VISTA_R,
+      angulos: [{ en: 'c', de: r.dirs[i], a: r.dirs[j], texto: grad(r.anguloMarcado), color: 'i', radio: 0.42 }],
+      alt: `${n} regiones alrededor del ${x.central}${r.quieta ? `, ya quietas: forma ${FORMA(JUEGO_N[n])}` : t === 0 ? ', dibujadas como en el papel' : ', alejándose'}; dos vecinas forman ${grad(r.anguloMarcado)}.` },
+    estado: { dipolos: false, pares: false } };
+  }
+  const lecturaRegiones = v => {
+    const r = G.relajar(v.n, v.t / 100);
+    if (r.quieta) return [`${v.n} regiones: ${FORMA(JUEGO_N[v.n])}, `, An(angTxt(JUEGO_N[v.n])), ' entre enlaces'];
+    return [`${v.n} regiones ${v.t === 0 ? 'en el papel' : 'alejándose'}: `, An(grad(r.anguloMarcado)), ' entre vecinas'];
+  };
   const angTxt = k => M.vsepr(k).angulos.filter(a => a < 179.9).map(grad).join(' y ') || '180°';
   const D1 = { region: 'Región de electrones: cada enlace (simple, doble o triple) o par libre del átomo central',
     formas: 'Con 2 regiones, lineal; con 3, trigonal plana; con 4, tetraédrica (las regiones; la forma se nombra por los átomos)',
@@ -367,7 +384,7 @@
     ejemplos: EJEMPLOS_FORMA,
     juega: {
       pieza: 'quim-molecula-3d',
-      consigna: 'Cada enlace es una región de electrones del átomo central. Cambia cuántas hay y gira la molécula con el dedo.',
+      consigna: 'Cada enlace es una región del átomo central. Empiezan como en el papel y se empujan: mira el ángulo. Cambia cuántas hay y gira.',
       mision: {
         texto: 'Arma la forma en que todos los enlaces quedan a 120° entre sí.',
         logrado: v => v.n === 3,
@@ -376,12 +393,13 @@
       voz: 'Mira cómo se alejan los enlaces al sumar uno.',
       leyenda: [
         { s: 'región', t: 'un enlace; un par libre también lo es' },
-        { s: An('109,5°'), t: 'ángulo entre dos enlaces vecinos' },
+        { s: An('90°'), t: 'ángulo entre dos enlaces vecinos' },
         { s: 'esfera', t: 'un átomo, con el color de su elemento' },
       ],
-      controles: [{ id: 'n', etiqueta: 'Regiones', opciones: [2, 3, 4, 5, 6].map(n => ({ valor: n, texto: String(n) })), inicio: 4 }],
-      dibujo: v => mol3d(JUEGO_N[v.n]),
-      lectura: v => [`${v.n} regiones: ${FORMA(JUEGO_N[v.n])}, `, An(angTxt(JUEGO_N[v.n])), ' entre enlaces'],
+      controles: [{ id: 'n', etiqueta: 'Regiones', opciones: [2, 3, 4, 5, 6].map(n => ({ valor: n, texto: String(n) })), inicio: 4 },
+        { id: 't', etiqueta: 'Se empujan', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'repite' } }],
+      dibujo: v => regiones3d(v.n, v.t),
+      lectura: lecturaRegiones,
       minimo: 4,
     },
     predice: {
@@ -477,6 +495,33 @@
   const hcDib = (k, o = {}) => ({ pieza: 'quim-molecula', datos: Object.assign({ atomos: HC[k].atomos, enlaces: HC[k].enlaces, pares: HC[k].pares, escala: 56, alto: 170,
     alt: `Estructura del ${HC[k].t}: ${sigma(k)} enlaces sigma y ${pi(k)} pi.` }, o), estado: {} });
   const JUEGO_H = ['CH4', 'C2H6', 'C2H4', 'CH2O', 'CO2'];
+  // Versión 1.0 (15 dic 2026): la molécula en 3D con los orbitales de sus carbonos (nucleo/molecula3d.js). Con «Mezcla»
+  // en 0, cada C muestra su s y sus tres p, a 90°: en violeta los que se van a mezclar, en gris los que sobran. Al
+  // mezclar, aparecen los híbridos (uno hacia cada enlace: los sigma) y el ángulo entre dos de ellos sale del motor
+  // (cos θ = −s/(1 − s)). Los p grises que sobran quedan paralelos al del vecino: lado a lado, son el enlace pi.
+  const VISTA_H = { giro: 32, inclinacion: 26 };
+  const PERFIL = { s: G.perfilLobulo(1, 16), p: G.perfilLobulo(0, 16) };
+  const perfilHib = c => G.perfilLobulo(c.s, 16);
+  function hibridos3d(k, mz) {
+    const mol = G.HIBRIDOS[k], o = G.orbitales(mol), w = mz >= 100 ? 1 : mz <= 0 ? 0 : (x => x * x * (3 - 2 * x))(mz / 100);
+    const lobulos = [];
+    for (const c of o.carbonos) {
+      lobulos.push({ en: c.en, dir: [0, 1, 0], perfil: PERFIL.s, largo: 0.42, color: 'f', escala: 1 - w, opacidad: 0.32 });
+      c.ejes.forEach(dir => lobulos.push({ en: c.en, dir, perfil: PERFIL.p, largo: 0.78, color: 'f', escala: 1 - w, opacidad: 0.38 }));
+      c.hibridos.forEach(dir => lobulos.push({ en: c.en, dir, perfil: perfilHib(c), largo: 0.85, color: 'f', escala: w, opacidad: 0.42 }));
+      c.sobrantes.forEach(dir => lobulos.push({ en: c.en, dir, perfil: PERFIL.p, largo: 0.72, color: null, escala: 1, opacidad: 0.22 }));
+    }
+    // El O de un doble también pone su p, paralelo al del carbono: con él forma el pi.
+    for (const p of o.pi) for (const id of [p.a, p.b]) if (!o.carbonos.some(c => c.en === id)) lobulos.push({ en: id, dir: p.dir, perfil: PERFIL.p, largo: 0.72, color: null, escala: 1, opacidad: 0.22 });
+    const pos = new Map(mol.atomos.map(a => [a.id, a.pos])), c0 = o.carbonos[0], mezclado = w >= 0.5;
+    const par = mezclado ? [c0.hibridos[0], c0.hibridos[1]] : [c0.ejes[0], c0.ejes[1] || c0.sobrantes[0]];
+    const ang = mezclado ? c0.angulo : G.angulo(par[0], par[1]);
+    const etiquetas = o.pi.map(p => { const A = pos.get(p.a), B = pos.get(p.b); return { pos: A.map((x, i) => (x + B[i]) / 2 + p.dir[i] * 0.95), texto: 'π' }; });
+    return { pieza: 'quim-molecula-3d', ang, mezclado, datos: { atomos: mol.atomos, enlaces: mol.enlaces, pares: [], total: null, simbolos: true, vista: VISTA_H, lobulos, etiquetas,
+      angulos: [{ en: c0.en, de: par[0], a: par[1], texto: grad(ang), color: 'i', radio: 0.55 }],
+      alt: `${HC[k].t} en 3D con los orbitales de ${o.carbonos.length > 1 ? 'cada carbono' : 'su carbono'}: ${mezclado ? `${c0.regiones} híbridos ${hTxt(c0.nombre)} a ${grad(c0.angulo)}, uno hacia cada enlace sigma` : 'el s y los p sin mezclar, a 90°'}${o.pi.length ? `; ${o.pi.length} enlace${o.pi.length > 1 ? 's' : ''} pi con dos p lado a lado` : ''}.` },
+    estado: { dipolos: false, pares: false } };
+  }
   const MAX_PI = Math.max(...JUEGO_H.map(pi));
   const D2 = { hib: 'Hibridación por regiones del átomo: 2, sp; 3, sp²; 4, sp³; 5, sp³d; 6, sp³d²', sp: 'Enlace simple: 1 sigma (σ); doble: 1 σ y 1 pi (π); triple: 1 σ y 2 π',
     epi: 'Cada enlace pi tiene 2 electrones',
@@ -737,8 +782,8 @@
     },
     ejemplos: EJEMPLOS_HIB,
     juega: {
-      pieza: 'quim-molecula',
-      consigna: 'Recorre las cinco moléculas. Cuenta las regiones de cada carbono y los enlaces sigma y pi de toda la molécula.',
+      pieza: 'quim-molecula-3d',
+      consigna: 'Mira cómo el s y los p de cada carbono se mezclan en orbitales iguales. Recorre las cinco moléculas y cuenta enlaces sigma y pi.',
       mision: {
         texto: 'Encuentra la molécula que tiene dos enlaces pi.',
         logrado: v => pi(v.k) === MAX_PI,
@@ -746,13 +791,15 @@
       },
       voz: 'Todo enlace trae un sigma; el doble trae además un pi.',
       leyenda: [
-        { s: 'σ', t: 'enlace sigma: hay uno en todo enlace' },
-        { s: 'π', t: 'enlace pi: extra del doble y del triple' },
+        { s: 'σ', t: 'sigma: un lóbulo violeta hacia cada enlace' },
+        { s: 'π', t: 'pi: dos p grises, lado a lado' },
         { s: 'sp³', t: 'hibridación: orbitales mezclados del átomo' },
       ],
-      controles: [{ id: 'k', etiqueta: 'Molécula', opciones: JUEGO_H.map(k => ({ valor: k, texto: HC[k].t })), inicio: 'CH4' }],
-      dibujo: v => hcDib(v.k),
-      lectura: v => [`${HC[v.k].t}: ${sigma(v.k)} σ y ${pi(v.k)} π; ${v.k === 'CH2O' || v.k === 'CO2' || v.k === 'CH4' ? 'el C' : 'cada C'}, ${hTxt(HC[v.k].hib)}`],
+      controles: [{ id: 'k', etiqueta: 'Molécula', opciones: JUEGO_H.map(k => ({ valor: k, texto: HC[k].t })), inicio: 'CH4' },
+        { id: 'mz', etiqueta: 'Mezcla', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } }],
+      dibujo: v => hibridos3d(v.k, v.mz),
+      lectura: v => { const x = hibridos3d(v.k, v.mz), cada = v.k === 'CH2O' || v.k === 'CO2' || v.k === 'CH4' ? 'el C' : 'cada C';
+        return [`${HC[v.k].t}: ${sigma(v.k)} σ y ${pi(v.k)} π; `, x.mezclado ? `${cada} ${hTxt(HC[v.k].hib)}: ` : 's y p sueltos: ', An(grad(x.ang))]; },
       minimo: 4,
     },
     predice: {
@@ -832,6 +879,20 @@
   // libres no cuentan para la forma).
   const JUEGO_P = ['H2O', 'NH3', 'CO2', 'BF3', 'CH4', 'CCl4', 'CHCl3', 'HCN'];
   const polar = k => M.polaridad(k).polar;
+  // Versión 1.0 (15 dic 2026): con «Suma», las flechas de cada enlace polar viajan de su enlace a ponerse punta con
+  // cola desde el átomo central (nucleo/molecula3d.js, cadena); donde termina la última, la flecha gruesa es la suma. Si
+  // la cadena vuelve al centro, la suma es cero. Las flechas se ven aunque pasen por dentro de un átomo.
+  function suma3d(k, sm) {
+    const d = mol3d(k, { conPolar: true }), c = G.cadena(k, sm / 100), flechas = c.flechas.map(x => ({ de: x.de, a: x.a, color: 'o', encima: true }));
+    const etiquetas = [];
+    if (c.aparece > 0) {
+      if (c.polar) {
+        flechas.push({ de: [0, 0, 0], a: c.suma.map(x => x * c.aparece), color: 'o', grueso: true, encima: true });
+        if (c.aparece >= 1) etiquetas.push({ pos: c.suma.map(x => x * (1 + 0.32 / c.modulo)), texto: 'μ total', color: 'o' });
+      } else if (c.aparece >= 1) etiquetas.push({ pos: [0, -1.45, 0], texto: c.n ? 'μ total = 0' : 'sin flechas', color: 'o' });
+    }
+    return { pieza: 'quim-molecula-3d', datos: Object.assign({}, d.datos, { total: null, flechas, etiquetas }), estado: { dipolos: false, pares: true } };
+  }
   const D3 = { dipolo: 'Dipolo de enlace: flecha hacia el átomo de mayor electronegatividad', suma: 'Molécula polar: sus dipolos de enlace, sumados en 3D, no dan cero',
     en: 'EN: H 2,20; C 2,55; N 3,04; O 3,44; F 3,98; Cl 3,16; B 2,04; S 2,58; P 2,19; Be 1,57' };
   const POL_A = ['SO2', 'BCl3', 'PCl3', 'CH3Cl', 'BeCl2', 'H2S', 'NF3', 'SF6', 'XeF4', 'COCl2', 'SCl2', 'SO3'], POL_R = ['CCl4', 'CHCl3', 'H2O', 'BF3'];
@@ -1053,7 +1114,7 @@
     ejemplos: EJEMPLOS_POL,
     juega: {
       pieza: 'quim-molecula-3d',
-      consigna: 'Cada flecha delgada es un enlace polar; la gruesa, la suma de todas. Gira las moléculas y compara.',
+      consigna: 'Cada flecha delgada es un enlace polar. Mira cómo se ponen punta con cola: la gruesa es la suma. Gira las moléculas y compara.',
       mision: {
         texto: 'Encuentra una molécula con enlaces polares que en total sea apolar.',
         logrado: v => enlacesPolares(v.k) && !polar(v.k),
@@ -1065,8 +1126,9 @@
         { s: 'flecha gruesa', t: 'la suma: dipolo de la molécula' },
         { s: 'nube', t: 'un par libre del átomo central' },
       ],
-      controles: [{ id: 'k', etiqueta: 'Molécula', opciones: JUEGO_P.map(k => ({ valor: k, texto: M.molecula(k).formula })), inicio: 'H2O' }],
-      dibujo: v => mol3d(v.k, { dipolos: true, conPolar: true }),
+      controles: [{ id: 'k', etiqueta: 'Molécula', opciones: JUEGO_P.map(k => ({ valor: k, texto: M.molecula(k).formula })), inicio: 'H2O' },
+        { id: 'sm', etiqueta: 'Suma', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 10, modo: 'rebota' } }],
+      dibujo: v => suma3d(v.k, v.sm),
       lectura: v => [`${M.molecula(v.k).formula}: ${FORMA(v.k)}; `, polar(v.k) ? 'queda una flecha total: polar' : 'las flechas se anulan: apolar'],
       minimo: 4,
     },
@@ -1175,6 +1237,17 @@
     dd.textos = [{ x: 0.2, y: 0.9, t: 'se separan enteras' }];
     dd.alt = `${dd.alt} Ya pasó su temperatura de ebullición: se separaron enteras.`;
     return { pieza: 'quim-molecula', datos: dd, estado: d.estado };
+  }
+  // Versión 1.0 (15 dic 2026): cinco moléculas vecinas en 3D (nucleo/molecula3d.js, fuerzas), cada una con su forma.
+  // Bajo su ebullición vibran unidas por la atracción (a trazos), más mientras más calor; al pasarla se separan enteras
+  // y vagan girando: ningún enlace de adentro cambia. El control «Tiempo» corre solo (cámara lenta).
+  const NOMBRE_F = { puente: 'puente de H', dipolo: 'dipolo-dipolo', london: 'London' };
+  function fuerzas3d(k, T, t) {
+    const x = G.fuerzas(k, T, t), pos = new Map(x.atomos.map(a => [a.id, a.pos])), at = x.enlaces.find(e => e.discontinuo);
+    const etiquetas = at ? [{ pos: pos.get(at.a).map((c, i) => (c + pos.get(at.b)[i]) / 2 + (i === 1 ? 0.55 : 0)), texto: NOMBRE_F[x.fuerza] }] : [];
+    return { pieza: 'quim-molecula-3d', datos: { atomos: x.atomos, enlaces: x.enlaces.map(e => ({ a: e.a, b: e.b, orden: 1, discontinuo: e.discontinuo })), pares: [], total: null,
+      escala: 0.6, distancia: 11, vista: { giro: 18, inclinacion: 30 }, etiquetas,
+      alt: `Cinco moléculas de ${SUST[k].t} a ${tC(T)}: ${x.unidas ? `unidas por ${SUST[k].f}, la línea a trazos, y vibrando` : 'separadas, cada una entera, vagando lejos de las otras'}.` }, estado: { dipolos: false, pares: false } };
   }
   const HIDRUROS = [[2, 100, 'H₂O'], [3, -60, 'H₂S'], [4, -41, 'H₂Se'], [5, -2, 'H₂Te']];
   const ejesEb = (extra = {}) => ({ pieza: 'ejes', datos: Object.assign({
@@ -1435,8 +1508,8 @@
     },
     ejemplos: EJEMPLOS_FZ,
     juega: {
-      pieza: 'quim-molecula',
-      consigna: 'Elige una sustancia y sube la temperatura. La línea punteada es la atracción entre dos moléculas vecinas, no un enlace.',
+      pieza: 'quim-molecula-3d',
+      consigna: 'Elige una sustancia y sube la temperatura. La línea a trazos es la atracción entre dos moléculas vecinas, no un enlace.',
       mision: {
         texto: 'Haz hervir el metanol: sube la temperatura hasta que sus moléculas se separen.',
         logrado: v => v.k === 'metanol' && v.T >= SUST.metanol.eb,
@@ -1444,13 +1517,14 @@
       },
       voz: 'Lo que se rompe es la línea punteada, no los enlaces.',
       leyenda: [
-        { s: '- - -', t: 'atracción entre moléculas' },
+        { s: '- - -', t: 'atracción entre moléculas (a trazos)' },
         { s: '—', t: 'enlace dentro de una molécula' },
         { s: Te('T'), t: 'temperatura de la sustancia, en °C' },
       ],
       controles: [{ id: 'k', etiqueta: 'Sustancia', opciones: Object.keys(SUST).map(k => ({ valor: k, texto: SUST[k].t })), inicio: 'hcl' },
-        { id: 'T', etiqueta: 'T', color: 'c-h', min: -180, max: 120, paso: 5, inicio: -120, unidad: '°C', decimales: 0 }],
-      dibujo: v => vecinasT(v.k, v.T),
+        { id: 'T', etiqueta: 'T', color: 'c-h', min: -180, max: 120, paso: 5, inicio: -120, unidad: '°C', decimales: 0 },
+        { id: 't', etiqueta: 'Tiempo', min: 0, max: 12, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } }],
+      dibujo: v => fuerzas3d(v.k, v.T, v.t),
       lectura: v => { const P = SUST[v.k]; return [`${P.t} a `, Te(tC(v.T)), v.T < P.eb ? `: siguen unidas (${P.f})` : `: ya pasó ${tC(P.eb)}, se separan`]; },
       minimo: 4,
     },
@@ -1552,7 +1626,7 @@
     calidad: 2,  // 19 nov: correcciones de la auditoría y del lector en frío (rutinas/auditoria/quimica.geometria-molecular.md)
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-molecula-3d.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js'],
+    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-molecula-3d.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js', '/nucleo/molecula3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos). En AXₙEₘ, A es el átomo central (no el número de masa).
     letras: { A: 'átomo central (en AXₙEₘ)', X: 'átomo unido al central (en AXₙEₘ)', E: 'par libre del central (en AXₙEₘ)', 'σ': 'enlace sigma', 'π': 'enlace pi', 'μ': 'dipolo', T: 'temperatura', 'δ': 'carga parcial', e: 'electrón' },
     historia: {
