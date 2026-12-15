@@ -1545,7 +1545,7 @@
     return { datos, estado: {} };
   }
   // Mesa 1.0 (15 dic 2026): «Arma la molécula». El alumno suma o quita átomos unidos (x) y pares libres (e); las regiones
-  // salen juntas, o con una corrida (la que el alumno toca en la figura: cual), y bajan por la energía de repulsión del
+  // salen como en el dibujo de Lewis (en la hoja), juntas, o con una corrida (la que el alumno toca en la figura: cual), y bajan por la energía de repulsión del
   // modelo de nucleo/trepev3d.js hasta la forma de menor repulsión. El control t es el avance de ese reacomodo (se mueve
   // solo). Los retos miran la forma final (equilibrio), que no depende de t ni del arranque.
   const regionesDe = v => R3.estado({ n: v.x, m: v.e, desde: v.desde, cual: v.cual || 0, t: v.t });
@@ -1659,11 +1659,11 @@
       {
         // Mesa 1.0 (15 dic 2026): exploración libre, sin predicciones. La forma la calcula nucleo/trepev3d.js.
         id: 'arma-molecula', titulo: 'Arma la molécula', pieza: 'quim-regiones-3d',
-        consigna: 'Suma o quita átomos y pares libres, y mira cómo se reacomodan. Toca una región para correrla; gira con el dedo.',
+        consigna: 'Empiezan como en el papel. Suma o quita átomos y pares libres, y mira cómo se acomodan. Toca una región para correrla; gira.',
         controles: [
           { id: 'x', etiqueta: 'Átomos unidos', min: 2, max: 6, paso: 1, inicio: 4, decimales: 0 },
           { id: 'e', etiqueta: 'Pares libres', color: 'c-f', min: 0, max: 3, paso: 1, inicio: 0, decimales: 0 },
-          { id: 'desde', etiqueta: 'Empiezan', opciones: [{ valor: 'juntas', texto: 'Todas juntas' }, { valor: 'par', texto: 'Un par corrido' }, { valor: 'atomo', texto: 'Un átomo corrido' }] },
+          { id: 'desde', etiqueta: 'Empiezan', opciones: [{ valor: 'papel', texto: 'Como en el papel' }, { valor: 'juntas', texto: 'Todas juntas' }, { valor: 'par', texto: 'Un par corrido' }, { valor: 'atomo', texto: 'Un átomo corrido' }] },
           { id: 't', etiqueta: 'Reacomodo', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25 } },
         ],
         dibujo: v => {

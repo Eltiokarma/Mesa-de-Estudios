@@ -141,7 +141,7 @@
       ubicar(T, u, d, h);
       return true;
     },
-    distancia: 7.6, distMin: 4, distMax: 12,
+    distancia: 6.2, distMin: 3.6, distMax: 11,
     tocar: o => (o && o.userData && o.userData.tipo === 'par' ? 'Corriste un par libre: mira cómo vuelve a su lugar.'
       : o && o.userData && o.userData.tipo === 'atomo' ? 'Corriste un átomo: mira cómo vuelve a su lugar.' : ''),
     construir(T, grupo, d, e, h) {
