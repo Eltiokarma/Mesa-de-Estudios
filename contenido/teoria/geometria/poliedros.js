@@ -36,6 +36,10 @@
   'use strict';
   const U = G.util;
   const GF = 'geo-figura';
+  // Los juegos van en 3D (Mesa v1, 15 dic 2026): el sólido se gira con el dedo, se cuenta resaltando y se abre en su
+  // desarrollo plano. Las posiciones las calcula nucleo/solidos3d.js; geo-figura queda en los demás momentos.
+  const P3 = 'geo-poliedro-3d';
+  const S3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/solidos3d.js') : self.Solidos3D);
   const fig = (datos, estado = {}) => ({ pieza: GF, datos, estado });
   const f = (x, d = 2) => Kit.formatear(x, d);
   const dO = t => ({ v: 'c-o', t }), dI = t => ({ v: 'c-i', t }), dF = t => ({ v: 'c-f', t }), dH = t => ({ v: 'c-h', t });
@@ -187,8 +191,12 @@
   // Cambia: el sólido (prisma o pirámide) y los lados de su base · Permanece: la manera de contar · Progresa: C, V y
   // A crecen con n · Se reserva: el prisma de base hexagonal (el juego llega a 5 lados) · Debe verse: lo de atrás
   // también se cuenta, y cada arista una sola vez.
-  const elemP = v => SOLIDOS[v.tipo](v.n);
-  const elemFig = v => solidoFig(elemP(v), `${v.tipo === 'prisma' ? 'Prisma' : 'Pirámide'} ${baseDe(v.n)}, con sus vértices marcados; las aristas de atrás van con línea discontinua.`, { vertices: true, tresD: tdGiro(v.giro) });
+  // El juego en 3D: el sólido transparente se gira con el dedo; «contar» pinta y numera las caras, los vértices o las
+  // aristas, y «abrir» lo despliega en su desarrollo plano (0 %: cerrado; 100 %: plano). Al abrir, un vértice o una
+  // arista quedan en varias copias con el mismo número: siguen siendo uno solo.
+  const VER = [{ valor: 'C', texto: 'caras' }, { valor: 'V', texto: 'vértices' }, { valor: 'A', texto: 'aristas' }];
+  const VISTA3D = { giro: 28, inclinacion: 26 };
+  const elem3d = v => ({ pieza: P3, datos: { familia: { tipo: v.tipo, n: v.n }, t: 1 - v.abrir / 100, resaltar: v.ver, numeros: true, vista: VISTA3D }, estado: {} });
   // La caja de encomienda: opaca, con su cinta de embalaje sobre la tapa (objeto de prueba).
   const CAJA = SOLIDOS.caja();
   const cajaFig = (alt, o = {}) => solidoFig(CAJA, alt, Object.assign({ opaco: true, mas: { regiones: [{ puntos: [[-0.22, 1, -1.2], [0.22, 1, -1.2], [0.22, 1, 1.2], [-0.22, 1, 1.2]], color: 'o', opacidad: 0.3 }] } }, o));
@@ -474,13 +482,13 @@
           pieza: GF, dibujo: fig(cajaFig('Una caja de cartón cerrada, con su cinta de embalaje, vista desde una esquina.')) },
         { titulo: 'Aristas y vértices', texto: 'Dos caras vecinas se juntan en un borde recto: una arista. Las aristas terminan en las esquinas de la caja, que se llaman vértices. A un sólido cerrado que solo tiene caras planas se le llama poliedro.' },
         { titulo: 'Prisma y pirámide', texto: 'Un prisma tiene dos bases iguales, una frente a la otra, como la tapa y el fondo de la caja. Una pirámide tiene una sola base y termina en punta. Las caras que no son bases se llaman caras laterales, y las aristas que no están en una base, aristas laterales.' },
-        { titulo: 'Qué mirar al jugar', texto: 'Vas a girar la caja y a cambiarla por otros sólidos. Una línea discontinua es una arista que queda detrás. Mira cómo cambian las cuentas cuando la base gana un lado.' },
+        { titulo: 'Qué mirar al jugar', texto: 'Vas a girar la caja con el dedo, pintar lo que cuentas y abrirla en su desarrollo plano. Mira cómo cambian las cuentas cuando la base gana un lado.' },
       ],
     },
     ejemplos: EJ1,
     juega: {
-      pieza: GF,
-      consigna: 'Una caja de encomienda, ahora transparente. Gírala, cámbiala por otros sólidos y cuenta lo que tiene cada uno.',
+      pieza: P3,
+      consigna: 'Una caja de encomienda, ahora transparente. Gírala con el dedo, elige qué contar y ábrela. Cámbiala por otros sólidos.',
       mision: { texto: 'Arma el sólido que tiene 6 caras y 6 vértices.', logrado: v => { const c = CUENTA[v.tipo](v.n); return c.C === 6 && c.V === 6; },
         bien: 'Listo: una pirámide de base pentagonal. La base y la punta también cuentan.' },
       voz: 'Gira el sólido y cuenta también lo de atrás.',
@@ -488,15 +496,15 @@
         { s: dO('C'), t: 'el número de caras' },
         { s: dI('V'), t: 'el número de vértices, los puntos' },
         { s: dF('A'), t: 'el número de aristas' },
-        { s: '- - -', t: 'una arista que queda detrás' },
+        { s: '1 2 3', t: 'cada una con su número, una sola vez' },
       ],
       controles: [
         { id: 'tipo', etiqueta: 'sólido', opciones: [{ valor: 'prisma', texto: 'prisma' }, { valor: 'piramide', texto: 'pirámide' }] },
         { id: 'n', etiqueta: 'lados de la base', min: 3, max: 5, paso: 1, inicio: 4, unidad: '', decimales: 0 },
-        camara,
+        { id: 'ver', etiqueta: 'contar', opciones: VER },
+        { id: 'abrir', etiqueta: 'abrir', min: 0, max: 100, paso: 25, inicio: 0, unidad: '%', decimales: 0 },
       ],
-      dibujo: v => ({ datos: elemFig(v), estado: {} }),
-      arrastres: [giraArrastre(elemP, elemFig)],
+      dibujo: elem3d,
       lectura: v => { const c = CUENTA[v.tipo](v.n); return [junto(dO(`C = ${c.C}`)), SEP, junto(dI(`V = ${c.V}`)), SEP, junto(dF(`A = ${c.A}`))]; },
       minimo: 4,
     },
@@ -869,8 +877,8 @@
     },
     ejemplos: EJ2,
     juega: {
-      pieza: GF,
-      consigna: 'Un jabón de lavar con forma de cubo. Cámbialo por otros sólidos y compara caras más vértices con aristas.',
+      pieza: P3,
+      consigna: 'Un jabón de lavar con forma de cubo. Gíralo con el dedo, cámbialo por otros sólidos y compara caras más vértices con aristas.',
       mision: { texto: 'Encuentra un sólido en el que caras más vértices sumen 20.', logrado: v => { const c = CUENTA[v.tipo](v.n); return c.C + c.V === 20; },
         bien: 'Listo: caras más vértices dan 20. Mira cuántas aristas tiene.' },
       voz: 'Compara la suma con las aristas en cada sólido.',
@@ -882,10 +890,10 @@
       controles: [
         { id: 'tipo', etiqueta: 'familia', opciones: Object.entries(FAM).map(([valor, texto]) => ({ valor, texto })) },
         { id: 'n', etiqueta: 'lados de la base', min: 3, max: 9, paso: 1, inicio: 4, unidad: '', decimales: 0 },
-        camara,
+        { id: 'ver', etiqueta: 'en color', opciones: [{ valor: 'todo', texto: 'las tres' }, ...VER] },
       ],
-      dibujo: v => ({ datos: famFig(v), estado: {} }),
-      arrastres: [giraArrastre(famP, famFig)],
+      // Armado y sin apoyar en una cara: la bipirámide queda de pie, con una punta arriba y otra abajo.
+      dibujo: v => ({ pieza: P3, datos: { familia: { tipo: v.tipo, n: v.n }, resaltar: v.ver, vista: VISTA3D }, estado: {} }),
       lectura: v => { const c = CUENTA[v.tipo](v.n); return [junto([dO('C'), ' + ', dI('V'), ` = ${c.C} + ${c.V} = ${c.C + c.V}`]), SEP, junto([dF('A'), ` = ${c.A}`])]; },
       minimo: 4,
     },
@@ -977,6 +985,43 @@
       segmentos: [{ de: 'O', a: 'E0', color: 'h', grosor: 'variable' }, { de: 'O', a: 'E1', color: 'h', grosor: 'variable' }],
       rotulos: rotH,
     };
+  };
+  // El juego en 3D: las m piezas alrededor del vértice se doblan (nucleo/solidos3d.js, vertice). Con el hueco cerrado
+  // aparece, tenue, el poliedro regular que esas piezas arman en cada vértice (solidoDeVertice): sus caras del ápice son
+  // las piezas. Con 360° o más no se doblan; si se pasan, cada pieza va un poco más arriba para que se vea que se montan.
+  const NOM_SOL = { tetraedro: 'tetraedro', cubo: 'hexaedro o cubo', octaedro: 'octaedro', dodecaedro: 'dodecaedro', icosaedro: 'icosaedro' };
+  const vert3d = v => {
+    const n = +v.n, m = v.m, S = S3(), V = S.vertice(n, m, v.doblar / 100), fin = S.vertice(n, m, 1);
+    const sol = V.cerrado ? S.solidoDeVertice(n, m) : null, solFin = fin.cierra ? S.solidoDeVertice(n, m) : null;
+    const Rp = Math.max(...S.vertice(n, m, 0).piezas.flat().map(p => Math.hypot(p[0], p[2])));
+    const hondoFin = solFin ? -Math.min(...solFin.vertices.map(p => p[1])) : 0;
+    const L = Math.min(2.2 / Rp, solFin ? 4.4 / hondoFin : 9);
+    const hondo = sol ? hondoFin : -Math.min(...V.piezas.flat().map(p => p[1]));
+    const sube = V.suma > 360 + 1e-9 ? 0.05 : 0, y0 = L * hondo / 2;
+    const P = (p, k = 0) => [p[0] * L, p[1] * L + y0 + k * sube, p[2] * L];
+    const caras = V.piezas.map((f, k) => ({ p: f.map(q => P(q, k)), color: 'c-o', opacidad: 0.45 }));
+    const aristas = [], rotulos = [];
+    V.piezas.forEach((f, k) => f.forEach((q, i) => {
+      const r = f[(i + 1) % n], hueco = (k === 0 && i === 0) || (k === m - 1 && i === n - 1);
+      aristas.push({ de: P(q, k), a: P(r, k), color: hueco ? 'c-h' : null, grueso: hueco });
+    }));
+    V.piezas.forEach((f, k) => { const c = [0, 1, 2].map(j => f.reduce((t, q) => t + q[j], 0) / n); rotulos.push({ p: P(c, k), texto: `${k + 1}`, color: 'c-i' }); });
+    if (V.cierra && !V.cerrado && V.hueco >= 15) {
+      const a = V.rayos[0], b = V.rayos[m], h = [0, 1, 2].map(j => (a[j] + b[j]) * 0.42);
+      rotulos.push({ p: P(h), texto: 'hueco', color: 'c-h' });
+    }
+    if (sol) {
+      const W = sol.vertices, ar = S.aristas(sol);
+      sol.caras.filter(f => !f.includes(sol.apice)).forEach(f => caras.push({ p: f.map(i => P(W[i])), opacidad: 0.16 }));
+      ar.filter(([a, b]) => a !== sol.apice && b !== sol.apice).forEach(([a, b]) => aristas.push({ de: P(W[a]), a: P(W[b]) }));
+      rotulos.push({ p: P([0, -hondoFin - 0.12, 0]), texto: NOM_SOL[sol.id] });
+    }
+    const estado = V.cerrado ? 'doblados hasta cerrar el hueco' : V.cierra && v.doblar > 0 ? `doblados al ${v.doblar} %` : 'planos sobre la mesa';
+    const queda = V.suma < 360 - 1e-9 ? (V.cerrado ? `forman la punta de un ${sol.id === 'cubo' ? 'cubo' : `${sol.id} regular`}, que se ve tenue alrededor` : `les falta ${Math.round(360 - V.suma)}° para cubrir la vuelta, y ese hueco se cierra al doblar`)
+      : V.suma > 360 + 1e-9 ? 'se montan unos sobre otros: no caben' : 'no queda hueco: cubren la mesa y no forman punta';
+    return { pieza: P3, estado: {}, datos: { clave: 'vertice', vista: { giro: 0, inclinacion: 32 },
+      alt: `${m} ${NOMP[n]} alrededor de un vértice, ${estado}. Sus ángulos suman ${Math.round(V.suma)}°; ${queda}.`,
+      escena: { caras, aristas, puntos: [{ p: P([0, 0, 0]) }], rotulos } } };
   };
   const DOS = SOLIDOS.dosTetraedros();
   const PRED3 = 'Dos pirámides iguales, hechas cada una con 4 triángulos equiláteros, se pegan por una cara. ¿El sólido que resulta es un poliedro regular?';
@@ -1266,8 +1311,8 @@
     },
     ejemplos: EJ3,
     juega: {
-      pieza: GF,
-      consigna: 'Piezas de cartulina iguales alrededor de un vértice, planas sobre la mesa. Cambia la pieza y cuántas se juntan.',
+      pieza: P3,
+      consigna: 'Piezas de cartulina iguales alrededor de un vértice, planas sobre la mesa. Cambia la pieza y cuántas se juntan, y dóblalas.',
       mision: { texto: 'Deja un hueco de exactamente 36° alrededor del vértice.', logrado: v => 360 - v.m * INT(+v.n) === 36,
         bien: 'Listo: tres pentágonos suman 324° y dejan 36° para doblar.' },
       voz: 'Mira cuánto suman los ángulos alrededor del vértice.',
@@ -1278,8 +1323,9 @@
       controles: [
         { id: 'n', etiqueta: 'pieza', opciones: [{ valor: 3, texto: 'triángulo' }, { valor: 4, texto: 'cuadrado' }, { valor: 5, texto: 'pentágono' }, { valor: 6, texto: 'hexágono' }] },
         { id: 'm', etiqueta: 'm, piezas en el vértice', min: 3, max: 6, paso: 1, inicio: 3, unidad: '', decimales: 0, color: 'c-i' },
+        { id: 'doblar', etiqueta: 'doblar', min: 0, max: 100, paso: 25, inicio: 0, unidad: '%', decimales: 0 },
       ],
-      dibujo: v => ({ datos: vertFig(+v.n, v.m), estado: {} }),
+      dibujo: vert3d,
       lectura: v => { const b = INT(+v.n), s = v.m * b; return [junto([dI(`${v.m}`), ` · ${b}° = `, dH(`${s}°`)]), SEP, s < 360 ? junto(`hueco de ${360 - s}°`) : s === 360 ? 'sin hueco' : junto(`se pasan por ${s - 360}°`)]; },
       minimo: 5,
     },
@@ -1370,7 +1416,30 @@
     if (o.sinCentro) d.puntos = d.puntos.filter(q => q.id !== 'G');
     return d;
   }
-  const cajaJuego = v => cuboMed(`Una caja con forma de cubo de ${v.a} cm de arista; una varilla va por el fondo, de una esquina a la opuesta.`, { k: v.a / 12 * 1.2, a: 'a', d: 'd', vista: { x: [-2, 2], y: [-1.95, 1.95] } });
+  // El juego en 3D: la caja transparente que crece con la arista; sobre el fondo, la varilla (d, turquesa) y las dos
+  // aristas (a, naranja) que forman con ella el triángulo rectángulo, con su ángulo recto marcado. La diagonal del cubo
+  // no aparece: es la de la Predice.
+  const caja3d = v => {
+    const h = v.a * 0.11, F = (x, y, z) => [x * h, y * h, z * h];
+    const P = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => F(x, y, z))));
+    const id = (x, y, z) => ((x + 1) / 2) * 4 + ((y + 1) / 2) * 2 + (z + 1) / 2;
+    const FL = id(-1, -1, 1), FR = id(1, -1, 1), BR = id(1, -1, -1);
+    const caras = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]].map(f => ({ p: f.map(i => P[i]), opacidad: 0.12 }));
+    caras.push({ p: [P[FL], P[FR], P[BR]].map(q => [q[0], q[1] + 0.004, q[2]]), opacidad: 0.32 });
+    const cat = new Set([`${FL}-${FR}`, `${FR}-${BR}`, `${BR}-${FR}`, `${FR}-${FL}`]);
+    const aristas = [];
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if ([0, 1, 2].filter(k => P[i][k] !== P[j][k]).length === 1)
+      aristas.push(cat.has(`${i}-${j}`) ? { de: P[i], a: P[j], color: 'c-o', grueso: true } : { de: P[i], a: P[j] });
+    aristas.push({ de: P[FL], a: P[BR], color: 'c-i', grueso: true });
+    const e = 0.2, r = P[FR];
+    aristas.push({ de: [r[0] - e, r[1], r[2]], a: [r[0] - e, r[1], r[2] - e] }, { de: [r[0] - e, r[1], r[2] - e], a: [r[0], r[1], r[2] - e] });
+    const mas = (p, q) => p.map((x, k) => x + q[k]), medio = (p, q) => p.map((x, k) => (x + q[k]) / 2);
+    const rotulos = [{ p: mas(medio(P[FL], P[FR]), [0, -0.05, 0.32]), texto: 'a', color: 'c-o' }, { p: mas(medio(P[FR], P[BR]), [0.32, -0.05, 0]), texto: 'a', color: 'c-o' },
+      { p: mas(medio(P[FL], P[BR]), [-0.15, 0.22, -0.15]), texto: 'd', color: 'c-i' }];
+    return { pieza: P3, estado: {}, datos: { clave: 'caja', vista: { giro: 30, inclinacion: 28 },
+      alt: `Una caja transparente con forma de cubo de ${v.a} cm de arista. Sobre el fondo, una varilla va de una esquina a la opuesta: es la diagonal d de esa cara, y con dos aristas a forma un triángulo rectángulo.`,
+      escena: { caras, aristas, puntos: [], rotulos } } };
+  };
   const PRED4 = 'Una caja con forma de cubo mide 10 cm de arista por dentro. ¿Cabe dentro, sin doblarse, una varilla recta de 17 cm?';
   // «Mira»: el cubo de la predicción (hasta el paso 4) y, en el último paso, el tetraedro regular.
   const miraMed = (() => {
@@ -1682,8 +1751,8 @@
     },
     ejemplos: EJ4,
     juega: {
-      pieza: GF,
-      consigna: 'Una caja con forma de cubo y una varilla en diagonal sobre el fondo. Cambia la arista y mira la varilla.',
+      pieza: P3,
+      consigna: 'Una caja con forma de cubo y una varilla en diagonal sobre el fondo. Gírala con el dedo, cambia la arista y mira la varilla.',
       mision: { texto: 'Halla la arista más corta con la que la varilla pasa de 10 cm.', logrado: v => v.a === 8,
         bien: 'Listo: con 8 cm mide unos 11,3 cm; con 7 cm no llega.' },
       voz: 'Compara siempre la varilla con la arista.',
@@ -1692,7 +1761,7 @@
         { s: dI('d'), t: 'la varilla: diagonal de una cara' },
       ],
       controles: [{ id: 'a', etiqueta: 'arista', min: 6, max: 12, paso: 1, inicio: 6, unidad: 'cm', decimales: 0, color: 'c-o' }],
-      dibujo: v => ({ datos: cajaJuego(v), estado: {} }),
+      dibujo: caja3d,
       lectura: v => [junto([dO('a'), ` = ${v.a} cm`]), SEP, junto([dI('d'), ` ≈ ${f(v.a * R2)} cm`]), SEP, junto([dI('d'), ' ÷ ', dO('a'), ' ≈ 1,41'])],
       minimo: 4,
     },
@@ -1776,7 +1845,7 @@
   // Mesa del vértice: el juego de la idea 3 con sus retos. Los cuenta la misma suma m · ángulo interior que se dibuja.
   const LADOS_MAX = Math.max(...[3, 4, 5, 6].filter(n => 3 * INT(n) < 360));
   const mesaVertice = {
-    id: 'vertice', titulo: 'Polígonos en un vértice', pieza: GF,
+    id: 'vertice', titulo: 'Polígonos en un vértice', pieza: P3,
     consigna: regIdea.juega.consigna, controles: regIdea.juega.controles, dibujo: regIdea.juega.dibujo, lectura: regIdea.juega.lectura,
     invitaciones: [
       { texto: 'Junta polígonos que cubran justo los 360°, sin hueco.',
@@ -1797,13 +1866,13 @@
   // Mesa de los cinco regulares armados, con n y m en vivo.
   const cuentaReg = v => { const k = `reg,${v.so}`; if (!memo.has(k)) memo.set(k, casco(SOLIDOS[SOL_REG[v.so]]())); return memo.get(k); };
   const MAX_VERT = Math.max(...NOMS.map(so => cuentaReg({ so }).V));
-  const platonFig = v => solidoFig(SOLIDOS[SOL_REG[v.so]](), `${v.so} regular con sus vértices marcados`, { vertices: true, tresD: tdGiro(v.giro) });
+  // En 3D (15 dic): el regular se gira con el dedo y se pinta lo que se cuenta (nucleo/solidos3d.js, geo-poliedro-3d).
   const mesaPlaton = {
-    id: 'cinco-regulares', titulo: 'Los cinco regulares', pieza: GF,
-    consigna: 'Elige un poliedro regular y gíralo. Cuenta los lados por cara (n) y las caras por vértice (m).',
-    controles: [{ id: 'so', etiqueta: 'poliedro', opciones: NOMS.map(valor => ({ valor, texto: valor })) }, camara],
-    dibujo: v => ({ datos: platonFig(v), estado: {} }),
-    arrastres: [giraArrastre(v => SOLIDOS[SOL_REG[v.so]](), platonFig)],
+    id: 'cinco-regulares', titulo: 'Los cinco regulares', pieza: P3,
+    consigna: 'Elige un poliedro regular y gíralo con el dedo. Cuenta los lados por cara (n) y las caras por vértice (m).',
+    controles: [{ id: 'so', etiqueta: 'poliedro', opciones: NOMS.map(valor => ({ valor, texto: valor })) },
+      { id: 'ver', etiqueta: 'en color', opciones: [{ valor: 'todo', texto: 'las tres' }, ...VER] }],
+    dibujo: v => ({ pieza: P3, datos: { solido: SOL_REG[v.so], resaltar: v.ver, vista: VISTA3D }, estado: {} }),
     lectura: v => { const h = cuentaReg(v), n = 2 * h.A / h.C, m = 2 * h.A / h.V; return [junto(`2A = ${2 * h.A} = ${n} · ${h.C} caras = ${m} · ${h.V} vértices`)]; },
     invitaciones: [
       { texto: 'Encuentra el regular donde se juntan 4 caras en cada vértice.',
@@ -1821,7 +1890,6 @@
   // ---------- El desarrollo que se pliega (laboratorio 3D: exploración libre, sin predicciones) ----------
   // El pliegue y el conteo los calcula nucleo/solidos3d.js (desarrollo, conteo) a través de la pieza geo-poliedro-3d:
   // los retos cuentan lo mismo que se dibuja (regla 1). El pliegue es un control (t), no una animación.
-  const S3 = () => (typeof module === 'object' && module.exports ? require('../../../nucleo/solidos3d.js') : self.Solidos3D);
   const SOL = [['cubo', 'Cubo'], ['tetraedro', 'Tetraedro'], ['octaedro', 'Octaedro'], ['dodecaedro', 'Dodecaedro'], ['icosaedro', 'Icosaedro'],
     ['prisma-3', 'Prisma triangular'], ['prisma-6', 'Prisma hexagonal'], ['piramide-4', 'Pirámide cuadrada'], ['piramide-5', 'Pirámide pentagonal']];
   const cuenta3 = id => S3().conteo(S3().poliedro(id));

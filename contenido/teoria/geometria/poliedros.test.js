@@ -9,8 +9,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Teoria = require('../../../nucleo/teoria.js');
-require('../../../nucleo/kit/piezas/geo-poliedro-3d.js');
+const P3 = require('../../../nucleo/kit/piezas/geo-poliedro-3d.js');
 const G = require('../../../nucleo/kit/piezas/geo-figura.js');
+const S3 = require('../../../nucleo/solidos3d.js');
 const def = require('./poliedros.js');
 
 const SEMILLAS = 400;
@@ -458,7 +459,6 @@ test('todas las figuras: sin NaN, dentro del lienzo, rótulos sin encimarse; sin
   const toma = (f, donde, est) => { if (f && f.datos) figs.push([f.datos, donde, f.estado || est || {}]); };
   for (const i of def.ideas) {
     (i.lee.tarjetas || []).forEach((t, k) => toma(t.dibujo, `${i.id} lee ${k}`));
-    for (const v of grilla(i.juega)) toma(i.juega.dibujo(v), `${i.id} juega ${JSON.stringify(v)}`);
     toma(i.predice.dibujo, `${i.id} predice`); toma(i.predice.revelar, `${i.id} revelar`);
     i.mira.pasos.forEach((p, k) => figs.push([i.mira.datos, `${i.id} mira ${k}`, p.estado || {}]));
     toma(i.regla.dibujo, `${i.id} regla`); toma(i.mundo.figura, `${i.id} mundo`);
@@ -554,8 +554,8 @@ test('dibujos que pedía el lector: el balón de «En el mundo», el cubo con pu
 
 test('regulares: el hueco se rotula, las piezas son iguales; el dodecaedro y el icosaedro de la regla sin aristas de atrás', () => {
   const j = idea('regulares').juega, v0 = Object.fromEntries(j.controles.map(c => [c.id, c.opciones ? c.opciones[0].valor : c.inicio])), d = j.dibujo(v0).datos;
-  assert.equal(new Set(d.regiones.map(r => r.opacidad)).size, 1, 'una pieza más clara parece un hueco');
-  assert.ok(d.rotulos.some(r => r.texto === 'hueco'));
+  assert.equal(new Set(d.escena.caras.map(r => `${r.color}|${r.opacidad}`)).size, 1, 'una pieza más clara parece un hueco');
+  assert.ok(d.escena.rotulos.some(r => r.texto === 'hueco'));
   const regla = idea('regulares').regla.dibujo.datos;
   assert.ok(regla.solidos[3].caras.length < 12 && regla.solidos[4].caras.length < 20, 'dodecaedro e icosaedro con todas sus caras: enredados');
 });
@@ -575,4 +575,95 @@ test('Datos que no regalan y objetos creíbles', () => {
 test('«En el mundo»: sin datos que no se pudieron comprobar', () => {
   const t = def.ideas.map(i => i.mundo.parrafos.join(' ') + ' ' + i.mundo.fuente).join(' ');
   assert.ok(!/capas planas|talladores cuentan|noviembre de 1952|pesaban mucho más|NBK|a mano/.test(t));
+});
+
+// ---------- Los juegos en 3D (Mesa v1, 15 dic 2026) ----------
+// El respaldo plano de cada juego: sin NaN, dentro del lienzo y sin verde, en toda la grilla. Los números del respaldo
+// pueden caer cerca unos de otros (en vivo se separan al girar); por eso aquí no se revisa que no se encimen.
+test('juegos en 3D: todos con geo-poliedro-3d; el respaldo plano sano en toda la grilla, sin verde', () => {
+  const mal = [];
+  for (const i of def.ideas) {
+    assert.equal(i.juega.pieza, 'geo-poliedro-3d', i.id);
+    for (const v of grilla(i.juega)) {
+      const d = i.juega.dibujo(v), svg = P3.dibujar(d.datos, d.estado || {}), donde = `${i.id} ${JSON.stringify(v)}`;
+      if ((d.pieza || i.juega.pieza) !== 'geo-poliedro-3d') mal.push(`${donde}: otra pieza`);
+      if (/NaN|undefined|Infinity/.test(svg)) mal.push(`${donde}: NaN`);
+      if (/c-d/.test(svg) || /"color":"(d|c-d)"/.test(JSON.stringify(d.datos))) mal.push(`${donde}: verde`);
+      for (const [, x, y] of svg.matchAll(/(?:cx|x1|x2|x)="(-?[\d.]+)" (?:cy|y1|y2|y)="(-?[\d.]+)"/g)) if (+x < 0 || +x > 320 || +y < 0 || +y > 260) mal.push(`${donde}: sale (${x}, ${y})`);
+      for (const [, pts] of svg.matchAll(/points="([^"]*)"/g)) for (const q of pts.split(' ')) { const [x, y] = q.split(',').map(Number); if (x < 0 || x > 320 || y < 0 || y > 260) mal.push(`${donde}: cara sale`); }
+      if (P3.alt(d.datos).length < 40) mal.push(`${donde}: alt corto`);
+    }
+  }
+  assert.deepEqual(mal.slice(0, 5), []);
+  for (const m of def.laboratorio.filter(x => x.pieza === 'geo-poliedro-3d')) for (const v of grilla(m)) assert.ok(!/NaN/.test(P3.dibujar(m.dibujo(v).datos)), m.id);
+});
+
+test('elementos en 3D: lo que se cuenta va en su color, numerado del 1 al total contado con el casco; abrir no cambia la cuenta', () => {
+  const j = idea('elementos').juega, color = { C: 'c-o', V: 'c-i', A: 'c-f' };
+  for (const v of grilla(j)) {
+    const d = j.dibujo(v).datos, e = P3.escena(d), h = casco(SOLIDO[v.tipo](v.n)), total = h[v.ver];
+    const nums = e.rotulos.map(r => +r.texto);
+    assert.ok(e.rotulos.every(r => r.color === color[v.ver]), JSON.stringify(v));
+    assert.deepEqual([...new Set(nums)].sort((a, b) => a - b), Array.from({ length: total }, (_, k) => k + 1), JSON.stringify(v));
+    if (v.abrir === 0) assert.equal(nums.length, total, `${JSON.stringify(v)}: cerrado, cada uno una vez`);
+    const c = S3.conteo(S3.familia(v.tipo, v.n));
+    assert.deepEqual([c.C, c.V, c.A], [h.C, h.V, h.A]);
+    assert.match(P3.alt(d), new RegExp(`${h.C} caras, ${h.V} vértices y ${h.A} aristas`));
+  }
+  // Abierto del todo, el desarrollo queda plano: todos sus puntos a una misma altura.
+  const plano0 = P3.escena(j.dibujo({ tipo: 'prisma', n: 5, ver: 'C', abrir: 100 }).datos).caras.flatMap(c => c.p.map(p => p[1]));
+  assert.ok(Math.max(...plano0) - Math.min(...plano0) < 1e-6);
+});
+
+test('euler en 3D: el mismo sólido que cuenta la lectura, de pie y armado', () => {
+  const j = idea('euler').juega;
+  for (const v of grilla(j)) {
+    const d = j.dibujo(v).datos, h = casco(SOLIDO[v.tipo](v.n));
+    assert.equal(d.t, undefined, 'armado, sin abrir');
+    assert.match(P3.alt(d), new RegExp(`${h.C} caras, ${h.V} vértices y ${h.A} aristas\\. ${h.C} \\+ ${h.V} = ${h.A} \\+ 2`), JSON.stringify(v));
+  }
+  // La bipirámide queda de pie: una punta arriba y otra abajo, sobre el eje.
+  const e = P3.escena(j.dibujo({ tipo: 'bipiramide', n: 6, ver: 'V' }).datos), ys = e.puntos.map(p => p.p[1]);
+  assert.ok(e.puntos.some(p => Math.abs(p.p[0]) < 1e-9 && Math.abs(p.p[2]) < 1e-9 && p.p[1] === Math.max(...ys)));
+});
+
+test('regulares en 3D: las piezas son polígonos regulares iguales; doblar cierra el hueco solo en los cinco y muestra su sólido', () => {
+  const j = idea('regulares').juega, solidos = new Set();
+  for (const v of grilla(j)) {
+    const e = j.dibujo(v).datos.escena, n = +v.n, piezas = e.caras.filter(c => c.color === 'c-o');
+    assert.equal(piezas.length, v.m, JSON.stringify(v));
+    const lado = dist(piezas[0].p[0], piezas[0].p[1]);
+    for (const c of piezas) { assert.equal(c.p.length, n); c.p.forEach((p, k) => assert.ok(Math.abs(dist(p, c.p[(k + 1) % n]) - lado) < 1e-9, 'lados iguales')); }
+    // Las piezas se cuentan con números del 1 a m, en turquesa (la m de la leyenda).
+    assert.deepEqual(e.rotulos.filter(r => r.color === 'c-i').map(r => +r.texto), Array.from({ length: v.m }, (_, k) => k + 1));
+    // Los dos bordes del hueco van en carmín.
+    assert.equal(e.aristas.filter(a => a.color === 'c-h').length, 2);
+    const s = v.m * angInterior(n), nombre = e.rotulos.find(r => !r.color);
+    if (v.doblar === 100 && s < 360 - 1e-9) {
+      assert.ok(nombre, `${JSON.stringify(v)}: sin el nombre del sólido`);
+      solidos.add(nombre.texto);
+      // Cerrado: los dos bordes del hueco se juntan en uno.
+      const [a, b] = e.aristas.filter(x => x.color === 'c-h');
+      assert.ok(dist(a.de, b.de) < 1e-9 && dist(a.a, b.a) < 1e-9 || dist(a.de, b.a) < 1e-9 && dist(a.a, b.de) < 1e-9, `${JSON.stringify(v)}: el hueco no cierra`);
+      // El sólido tenue completa las caras que cuenta el casco del regular de la prueba.
+      const nom = { 'hexaedro o cubo': 'hexaedro' }[nombre.texto] || nombre.texto;
+      assert.equal(e.caras.length, casco(REGULAR[nom]).C, nom);
+    } else assert.ok(!nombre, `${JSON.stringify(v)}: un sólido que no se cierra`);
+  }
+  assert.deepEqual([...solidos].sort(), ['dodecaedro', 'hexaedro o cubo', 'icosaedro', 'octaedro', 'tetraedro']);
+});
+
+test('medidas en 3D: la varilla mide la diagonal de una cara (a√2 en la escala de la caja); nada cruza la caja por dentro', () => {
+  const j = idea('medidas').juega;
+  for (const v of grilla(j)) {
+    const e = j.dibujo(v).datos.escena, ar = e.aristas.filter(x => x.color === 'c-o'), d = e.aristas.filter(x => x.color === 'c-i');
+    assert.equal(ar.length, 2); assert.equal(d.length, 1);
+    const L = dist(ar[0].de, ar[0].a);
+    assert.ok(Math.abs(dist(ar[1].de, ar[1].a) - L) < 1e-9);
+    assert.ok(Math.abs(dist(d[0].de, d[0].a) - L * Math.SQRT2) < 1e-9, 'la varilla no es a√2');
+    // Ningún trazo más largo que la diagonal de una cara (la del cubo es de la Predice).
+    for (const x of e.aristas) assert.ok(dist(x.de, x.a) <= L * Math.SQRT2 + 1e-9);
+    // La caja crece con la arista.
+    assert.ok(Math.abs(L / v.a - dist(j.dibujo({ a: 6 }).datos.escena.aristas.find(x => x.color === 'c-o').de, j.dibujo({ a: 6 }).datos.escena.aristas.find(x => x.color === 'c-o').a) / 6) < 1e-9);
+  }
 });
