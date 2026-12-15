@@ -44,10 +44,11 @@ const SIN_ANIMAR = new Set(['estructura-atomica/nucleo-identidad', 'estructura-a
   // Su primera mesa (isótopos) sí se anima.
   'mol-y-composicion/masa-atomica-promedio', 'mol-y-composicion/mol-masa-molar', 'mol-y-composicion/relaciones-en-formula',
   'mol-y-composicion/composicion-formula-empirica', 'mol-y-composicion/formula-empirica-molecular', 'mol-y-composicion/leyes-ponderales',
-  // Estequiometría (1 dic, etapa 10): las misiones de las ideas 1, 2, 4 y 5 piden un valor justo (3 mol de O₂, 100 g de
-  // MgO, 8 g de azufre que sobran, 28 g de CaO); con un control que se mueve solo, se cumplirían sin el alumno. Las ideas 3
-  // y 6 (la reacción paquete por paquete y las fichas que se van) y la primera mesa sí se animan.
-  'estequiometria/razon-molar', 'estequiometria/via-de-los-moles', 'estequiometria/exceso', 'estequiometria/pureza-rendimiento',
+  // Estequiometría (1 dic, etapa 10): las misiones de las ideas 2 y 5 piden un valor justo (100 g de MgO, 28 g de CaO);
+  // con un control que se mueve solo, se cumplirían sin el alumno. Las ideas 1, 3 y 4 (el matraz donde la reacción ocurre
+  // paquete por paquete, escena 1.0 del 15 dic: lo que se mueve es el tiempo, no lo que pide la misión), la 6 (las fichas
+  // que se van) y la primera mesa sí se animan.
+  'estequiometria/via-de-los-moles', 'estequiometria/pureza-rendimiento',
   // Estado gaseoso (2 dic, etapa 11): sus misiones piden un valor justo (2 atm de manómetro, el doble de presión, 22,4 L
   // por mol, 0,2 atm de O₂, el doble de rapidez, 2,24 L de CO₂); con un control que se mueve solo, se cumplirían sin el alumno.
   'gases/gas-de-reaccion', 'gases/graham', 'gases/presiones-parciales', 'gases/ecuacion-estado', 'gases/una-condicion', 'gases/presion-temperatura',

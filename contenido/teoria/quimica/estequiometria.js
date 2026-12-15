@@ -32,11 +32,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/balance-reacciones/motor.js'), require('../../../plantillas/mol-composicion/motor.js'))
-    : fabrica(root.Kit, root.MotorBalance, root.MotorMol);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/balance-reacciones/motor.js'), require('../../../plantillas/mol-composicion/motor.js'),
+    require('../../../plantillas/limitante-particulas/motor.js'))
+    : fabrica(root.Kit, root.MotorBalance, root.MotorMol, root.MotorReaccion);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MB, MM) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MB, MM, MR) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -134,6 +135,19 @@
   // La cuenta va de a dos por renglón; con NH₃ (cuatro bolitas), de a una: «NH₃: 4» pisaba a «N₂: 1» (lector en frío, 1 dic).
   const anchas = cajas => cajas.some(c => (c.cuenta || []).some(q => q.e === 'NH3'));
   const lupa = (cajas, extra = {}) => ({ pieza: 'quim-particulas', datos: Object.assign({ atomos: AT, especies: ESP, alto: 150, separacion: 22, flechas: cajas.length > 1, cuentaPorFila: anchas(cajas) ? 1 : 2, cajas }, extra), estado: {} });
+  // El matraz cerrado sobre la balanza (escena 1.0, 15 dic; pieza quim-recipiente-3d): el juego de las ideas 1, 3 y 4. Cuántos
+  // paquetes ocurren, qué hay dentro en cada instante y qué marca la balanza salen del motor de Reactivo limitante con
+  // partículas (MR: porParticulas, avance y masa); la pieza solo los dibuja. `avance` cuenta paquetes: el paquete j (desde 0)
+  // se forma en avance = j + 1. `cada` es cuántos mol vale una bolita (para la balanza en gramos); sin él, la balanza
+  // pesa moléculas, en u.
+  const matraz = (ec, ini, avance, t, o = {}) => {
+    const r = MR.reaccion(ec), veces = MR.porParticulas(r, ini).veces, k = Math.min(veces, Math.floor(avance + 1e-9));
+    const masa = o.cada ? `${f(MR.masa(r, ini) * o.cada)} g` : `${f(MR.masa(r, ini))} u`;
+    return { pieza: 'quim-recipiente-3d', datos: Object.assign({ reactivos: r.reactivos.map(([c, x]) => ({ f: x, c, n: ini[x] })), productos: r.productos.map(([c, x]) => ({ f: x, c })),
+      veces, avance: Math.min(avance, veces + 0.5), t, cuentas: MR.avance(r, ini, k), masa }, o.extra || {}), estado: {} };
+  };
+  // Paquetes ya formados en el instante t de un juego que forma uno cada `dura` segundos (el mismo de la figura).
+  const formados = (veces, t, dura) => (t === undefined ? veces : Math.min(veces, Math.floor(t / dura + 1e-9)));
   const OBJ = (objeto, nombre, extra = {}) => ({ pieza: 'quim-estequio', datos: Object.assign({ vista: 'objeto', objeto, nombre }, extra), estado: {} });
   // Cadena de una columna; `titulo` va arriba (la ecuación balanceada que usa la cadena).
   const cadena = (nodos, extra = {}, titulo) => ({ pieza: 'quim-cadena', datos: Object.assign({ columnas: [Object.assign({ nodos }, titulo ? { titulo } : {})] }, extra), estado: {} });
@@ -145,10 +159,10 @@
   // que los moles de antes y de después no suman lo mismo. Errores: ES8 (los coeficientes son las cantidades presentes),
   // ES14 (los moles se conservan), QM-RAZON-INV (razón al revés, hipótesis).
   const AGUA = R('H2O -> H2 + O2');
-  const agua = k => lupa([
-    { titulo: `${k} mol de H₂O`, forma: 'caja', particulas: [{ e: 'H2O', n: k }], cuenta: [{ e: 'H2O', texto: `H₂O: ${k}` }] },
-    { titulo: 'Gases que salen', forma: 'caja', particulas: [{ e: 'H2', n: k }, { e: 'O2', n: k / 2 }], cuenta: [{ e: 'H2', texto: `H₂: ${k}` }, { e: 'O2', texto: `O₂: ${k / 2}` }] },
-  ], { alt: `Lupa (un modelo): ${k} moléculas de agua, una por mol, se descomponen en ${k} de hidrógeno y ${k / 2} de oxígeno.` });
+  // Juego (escena 1.0): el agua se descompone dentro del matraz cerrado, con sus dos electrodos, sobre la balanza
+  // (quim-recipiente-3d). Cada molécula es 1 mol: la balanza pesa en gramos. Un paquete (2 H₂O) cada 1,2 s.
+  const ELEC_EC = { reactivos: [[2, 'H2O']], productos: [[2, 'H2'], [1, 'O2']] }, DURA_RM = 1.2;
+  const aguaT = (k, t) => matraz(ELEC_EC, { H2O: k }, t === undefined ? k / 2 : t / DURA_RM, t || 0, { cada: 1, extra: { electrodos: true } });
   const OST = R('NH3 + O2 -> NO + H2O');   // 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O
   const P1 = { nNH3: 8 };
   // La figura de Predice y de Mira: la ecuación balanceada, con los coeficientes que se usan en violeta (son moles), y una
@@ -259,14 +273,22 @@
     },
     ejemplos: EJEMPLOS_RM,
     juega: {
-      consigna: 'En el aparato de electrólisis, la corriente descompone el agua según 2 H₂O → 2 H₂ + O₂. Elige cuántos moles de agua se descomponen.',
+      pieza: 'quim-recipiente-3d',
+      consigna: 'En el matraz cerrado, la corriente descompone el agua según 2 H₂O → 2 H₂ + O₂. Elige cuántos moles de agua hay y mira la balanza.',
       mision: { texto: 'Descompón agua hasta tener 3 mol de O₂.', logrado: v => Math.round(v.k) === 6,
         bien: 'Listo: 6 mol de agua dan 6 de H₂ y 3 de O₂.' },
       voz: 'Compara los moles de H₂ con los de O₂.',
-      leyenda: [{ s: 'H₂O', t: 'agua: un O y dos H' }, { s: 'H₂ y O₂', t: 'los dos gases que salen' }, { s: 'molécula', t: 'cada grupito de bolitas pegadas: 1 mol' }],
-      controles: [{ id: 'k', etiqueta: 'agua', color: 'c-f', min: 2, max: 8, paso: 2, inicio: 2, unidad: 'mol', decimales: 0 }],
-      dibujo: v => agua(Math.round(v.k)),
-      lectura: v => { const k = Math.round(v.k); return [mo(k), ` de H₂O dan ${k} de H₂ y ${k / 2} de O₂`]; },
+      leyenda: [{ s: 'H₂O', t: 'agua: un O y dos H' }, { s: 'H₂ y O₂', t: 'los dos gases que salen' }, { s: 'molécula', t: 'cada grupito de bolitas pegadas: 1 mol' },
+        { s: 'balanza', t: 'pesa todo lo del matraz' }],
+      controles: [{ id: 'k', etiqueta: 'agua', color: 'c-f', min: 2, max: 8, paso: 2, inicio: 2, unidad: 'mol', decimales: 0 },
+        { id: 't', etiqueta: 'tiempo', min: 0, max: 6, paso: 0.1, inicio: 6, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],
+      dibujo: v => aguaT(Math.round(v.k), v.t),
+      lectura: v => {
+        const k = Math.round(v.k), p = formados(k / 2, v.t, DURA_RM);
+        if (p === 0) return [`Todavía no se descompone: `, mo(k), ' de H₂O'];
+        if (p < k / 2) return ['Van ', mo(2 * p), ` de H₂ y ${p} de O₂; quedan ${k - 2 * p} de H₂O`];
+        return [mo(k), ` de H₂O dan ${k} de H₂ y ${k / 2} de O₂`];
+      },
       minimo: 3,
     },
     predice: {
@@ -634,21 +656,11 @@
     return { veces, agua: aguaN, sobraH: h - aguaN, sobraO: o - veces, lim: h / 2 < o ? 'H₂' : o < h / 2 ? 'O₂' : 'ninguno' };
   }
   const caja = (titulo, ps, cnt) => ({ titulo, forma: 'caja', particulas: ps, cuenta: cnt });
-  const limitanteFig = (h, o) => {
-    const L = limitante(h, o);
-    return lupa([caja('Antes', [{ e: 'H2', n: h }, { e: 'O2', n: o }], [{ e: 'H2', texto: `H₂: ${h}` }, { e: 'O2', texto: `O₂: ${o}` }]),
-      caja('Después', [{ e: 'H2O', n: L.agua }, { e: 'H2', n: L.sobraH, resalta: true }, { e: 'O2', n: L.sobraO, resalta: true }], [{ e: 'H2O', texto: `H₂O: ${L.agua}` }, ...(L.sobraH ? [{ e: 'H2', texto: `H₂: ${L.sobraH}` }] : []), ...(L.sobraO ? [{ e: 'O2', texto: `O₂: ${L.sobraO}` }] : [])])],
-    { alt: `Lupa (un modelo): ${h} H₂ y ${o} O₂ forman ${L.agua} H₂O; sobran ${L.sobraH} H₂ y ${L.sobraO} O₂, con aro.` });
-  };
+  // Juego (escena 1.0): el matraz cerrado con H₂ y O₂ (quim-recipiente-3d); un paquete cada 1,2 s de la animación.
+  const AGUA_EC = { reactivos: [[2, 'H2'], [1, 'O2']], productos: [[2, 'H2O']] }, DURA_LI = 1.2;
   const paquetes = (h, o) => limitante(h, o).veces;
-  const hechos = (h, o, t) => Math.min(paquetes(h, o), Math.floor(t / 0.9));
-  function limitanteT(h, o, t) {
-    const P = paquetes(h, o), p = hechos(h, o, t);
-    if (p === P) return limitanteFig(h, o);
-    return lupa([caja('Antes', [{ e: 'H2', n: h }, { e: 'O2', n: o }], [{ e: 'H2', texto: `H₂: ${h}` }, { e: 'O2', texto: `O₂: ${o}` }]),
-      caja('Reaccionando', [{ e: 'H2O', n: 2 * p }, { e: 'H2', n: h - 2 * p }, { e: 'O2', n: o - p }], [{ e: 'H2O', texto: `H₂O: ${2 * p}` }])],
-    { alt: `Lupa (un modelo): de ${h} H₂ y ${o} O₂ ya se formaron ${2 * p} H₂O; quedan ${h - 2 * p} H₂ y ${o - p} O₂.` });
-  }
+  const hechos = (h, o, t) => formados(paquetes(h, o), t, DURA_LI);
+  const limitanteT = (h, o, t) => matraz(AGUA_EC, { H2: h, O2: o }, t === undefined ? paquetes(h, o) : t / DURA_LI, t || 0);
   const NH3 = R('N2 + H2 -> NH3');
   const cajaNH3 = (titulo, nN, nH, nP, extra = {}) => caja(titulo, [{ e: 'NH3', n: nP }, { e: 'N2', n: nN, resalta: !!extra.aro }, { e: 'H2', n: nH, resalta: !!extra.aro }],
     [...(nP ? [{ e: 'NH3', texto: `NH₃: ${nP}` }] : []), ...(nN ? [{ e: 'N2', texto: `N₂: ${nN}` }] : []), ...(nH ? [{ e: 'H2', texto: `H₂: ${nH}` }] : [])]);
@@ -755,11 +767,12 @@
     },
     ejemplos: EJEMPLOS_LI,
     juega: {
-      consigna: 'Elige cuántas moléculas de H₂ y de O₂ hay. La ecuación 2 H₂ + O₂ → 2 H₂O ocurre sola, paquete por paquete; lo sobrante lleva aro.',
+      pieza: 'quim-recipiente-3d',
+      consigna: 'Elige cuántas moléculas de H₂ y O₂ hay en el matraz. Reaccionan solas, paquete por paquete: 2 H₂ + O₂ → 2 H₂O. Lo sobrante lleva aro.',
       mision: { texto: 'Haz que se acabe primero el reactivo del que hay más moléculas.', logrado: v => { const h = Math.round(v.h), o = Math.round(v.o); return h > o && h / 2 < o; },
         bien: 'Listo: hay más H₂, pero la ecuación pide 2 por cada O₂.' },
       voz: 'Arma paquetes de la ecuación hasta que algo se acabe.',
-      leyenda: [{ s: 'H₂', t: 'hidrógeno: dos H' }, { s: 'O₂', t: 'oxígeno: dos O' }, { s: 'aro', t: 'lo que sobra, sin reaccionar' }],
+      leyenda: [{ s: 'H₂', t: 'hidrógeno: dos H' }, { s: 'O₂', t: 'oxígeno: dos O' }, { s: 'aro', t: 'lo que sobra, sin reaccionar' }, { s: 'u', t: 'la masa de las moléculas, en la balanza' }],
       controles: [
         { id: 'h', etiqueta: 'H₂', min: 2, max: 10, paso: 1, inicio: 4, unidad: 'moléculas', decimales: 0 },
         { id: 'o', etiqueta: 'O₂', min: 1, max: 6, paso: 1, inicio: 4, unidad: 'moléculas', decimales: 0 },
@@ -768,6 +781,7 @@
       dibujo: v => limitanteT(Math.round(v.h), Math.round(v.o), v.t),
       lectura: v => {
         const h = Math.round(v.h), o = Math.round(v.o), L = limitante(h, o), P = paquetes(h, o), p = hechos(h, o, v.t);
+        if (p === 0) return [`Todavía nada reacciona: ${h} H₂ y ${o} O₂`];
         if (p < P) return [`Paquete ${p} de ${P}: ${2 * p} H₂O; quedan ${h - 2 * p} H₂ y ${o - p} O₂`];
         return [L.lim === 'ninguno' ? 'Se acaban los dos a la vez' : `Se acaba el ${L.lim}; sobran ${L.lim === 'H₂' ? `${L.sobraO} O₂` : `${L.sobraH} H₂`}`];
       },
@@ -928,6 +942,14 @@
     if (h.sobraS > 1e-9) despues.push({ t: 'S', m: h.sobraS, sobra: true });
     return { pieza: 'quim-estequio', datos: Object.assign({ vista: 'balanza', escala: 112 + 64, filas: [{ titulo: 'Antes', tramos: [{ t: 'Fe', m: mFe }, { t: 'S', m: mS }] }, { titulo: 'Después', tramos: despues }] }, extra), estado: {} };
   };
+  // Juego (escena 1.0): Fe y S en el matraz cerrado, sobre la balanza (quim-recipiente-3d). Cada bolita es ¼ de mol: una de
+  // Fe pesa 14 g y una de S, 8 g, así que todas las masas del juego son bolitas enteras. Un paquete por segundo.
+  const FES_EC = { reactivos: [[1, 'Fe'], [1, 'S']], productos: [[1, 'FeS']] }, BOLITA = 0.25, DURA_EX = 1;
+  const bolitas = (mFe, mS) => ({ Fe: Math.round(mFe / (MR.masaMolar('Fe') * BOLITA)), S: Math.round(mS / (MR.masaMolar('S') * BOLITA)) });
+  const hierroT = (mFe, mS, t) => {
+    const b = bolitas(mFe, mS), veces = Math.min(b.Fe, b.S);
+    return matraz(FES_EC, b, t === undefined ? veces : t / DURA_EX, t || 0, { cada: BOLITA });
+  };
   const P4 = (() => { const c = { mH: 10, mO: 64 }, nH = c.mH / 2, nO = c.mO / 32, v = Math.min(nH / 2, nO); return Object.assign(c, { nH, nO, v, mA: 2 * v * 18, sobraH: c.mH - 2 * v * 2 }); })();
   const balanzaP4 = (despues, extra = {}) => ({ pieza: 'quim-estequio', datos: Object.assign({ vista: 'balanza', filas: [{ titulo: 'Antes', tramos: [{ t: 'H₂', m: P4.mH }, { t: 'O₂', m: P4.mO }] }, ...(despues ? [{ titulo: 'Después', tramos: [{ t: 'H₂O', m: P4.mA, desde: despues }, { t: 'H₂', m: P4.sobraH, sobra: true, desde: despues + 1 }], desde: despues }] : [])] }, extra), estado: {} });
   function masaLim(ec, mA, mB) {
@@ -1009,17 +1031,24 @@
     },
     ejemplos: EJEMPLOS_EX,
     juega: {
-      consigna: ['El hierro y el azufre forman sulfuro de hierro: Fe + S → FeS. Elige la masa, ', m_, ', de cada uno y compara las barras.'],
+      pieza: 'quim-recipiente-3d',
+      consigna: ['Fe + S → FeS: el hierro y el azufre forman sulfuro de hierro. Elige la masa, ', m_, ', de cada uno y mira la balanza.'],
       mision: { texto: 'Haz que sobren justo 8 g de azufre.', logrado: v => Math.abs(hierro(v.fe, v.s).sobraS - 8) < 1e-9,
-        bien: 'Listo: sobran 8 g de azufre, y las dos barras miden lo mismo.' },
+        bien: 'Listo: sobran 8 g de azufre, y la balanza marca lo mismo antes y después.' },
       voz: '56 g de hierro y 32 g de azufre son 1 mol cada uno.',
-      leyenda: [{ s: m_, t: 'masa, en gramos' }, { s: 'punteado', t: 'lo que sobra, sin reaccionar' }, { s: 'FeS', t: 'sulfuro de hierro, el producto' }],
+      leyenda: [{ s: m_, t: 'masa, en gramos' }, { s: 'bolita', t: '¼ mol: Fe 14 g, S 8 g' }, { s: 'aro', t: 'lo que sobra, sin reaccionar' }, { s: 'FeS', t: 'sulfuro de hierro, el producto' }],
       controles: [
         { id: 'fe', etiqueta: 'Fe', color: 'c-o', min: 28, max: 112, paso: 28, inicio: 56, unidad: 'g', decimales: 0 },
         { id: 's', etiqueta: 'S', color: 'c-o', min: 16, max: 64, paso: 8, inicio: 32, unidad: 'g', decimales: 0 },
+        { id: 't', etiqueta: 'tiempo', min: 0, max: 9, paso: 0.1, inicio: 9, unidad: 's', decimales: 1, auto: { velocidad: 1 } },
       ],
-      dibujo: v => balanzaFe(v.fe, v.s),
-      lectura: v => { const h = hierro(v.fe, v.s); return h.lim ? [`Se acaba el ${h.lim === 'Fe' ? 'hierro' : 'azufre'}: `, Ms(`${f(h.mP)} g`), ` de FeS y sobran `, Ms(`${f(h.lim === 'Fe' ? h.sobraS : h.sobraFe)} g`)] : ['No sobra nada: ', Ms(`${f(h.mP)} g`), ' de FeS']; },
+      dibujo: v => hierroT(v.fe, v.s, v.t),
+      lectura: v => {
+        const h = hierro(v.fe, v.s), b = bolitas(v.fe, v.s), P = Math.min(b.Fe, b.S), p = formados(P, v.t, DURA_EX);
+        if (p === 0) return ['Todavía nada reacciona: ', Ms(`${f(v.fe + v.s)} g`), ' en el matraz'];
+        if (p < P) { const mP = p * BOLITA * M_FES; return ['Ya hay ', Ms(`${f(mP)} g`), ' de FeS y ', Ms(`${f(v.fe + v.s - mP)} g`), ' sin reaccionar']; }
+        return h.lim ? [`Se acaba el ${h.lim === 'Fe' ? 'hierro' : 'azufre'}: `, Ms(`${f(h.mP)} g`), ` de FeS y sobran `, Ms(`${f(h.lim === 'Fe' ? h.sobraS : h.sobraFe)} g`)] : ['No sobra nada: ', Ms(`${f(h.mP)} g`), ' de FeS'];
+      },
       minimo: 3,
     },
     predice: {
@@ -1672,7 +1701,8 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
+    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/plantillas/limitante-particulas/motor.js', '/nucleo/elementos.js',
+      '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-recipiente-3d.js',
       '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js'],
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa, en g', M: 'masa molar, en g/mol', 
       V: 'volumen de un gas', P: 'presión', T: 'temperatura', 'θ': 'lo que intercambia una unidad de la sustancia en la reacción', M_eq: 'masa equivalente, en g',

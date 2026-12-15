@@ -47,13 +47,42 @@ test('colores fijos por magnitud y verde nunca junto a naranja', () => {
   }
   // Las lupas: solo paleta de elementos, y sin dos elementos de colores cercanos.
   const lupas = []; const buscar = x => { if (Array.isArray(x)) x.forEach(buscar); else if (x && typeof x === 'object') { if (x.atomos && x.cajas) lupas.push(x); Object.values(x).forEach(buscar); } };
-  buscar(def.ideas.map(i => [i.lee, i.predice, i.mira])); buscar([def.ideas[0].juega.dibujo({ k: 8 }), def.ideas[2].juega.dibujo({ h: 6, o: 3, t: 9 })]);
-  assert.ok(lupas.length >= 4);
+  buscar(def.ideas.map(i => [i.lee, i.predice, i.mira]));
+  assert.ok(lupas.length >= 3);   // las de Predice y Mira de la idea 3 (los juegos 1 y 3 pasaron al matraz 3D)
   for (const l of lupas) {
     for (const a of Object.values(l.atomos)) { assert.ok(a.el, 'átomo sin paleta de elemento'); assert.equal(a.color, undefined); }
     const els = Object.values(l.atomos).map(a => a.el);
     for (const [a, b] of Elementos.CERCANOS) assert.ok(!(els.includes(a) && els.includes(b)), `${a} y ${b} juntos`);
   }
+});
+
+// El matraz de los juegos 1, 3 y 4 (escena 1.0, quim-recipiente-3d): lo que hay dentro y la balanza, rehechos aparte.
+test('el matraz cerrado: dentro, lo que queda tras los paquetes formados; la balanza no cambia', () => {
+  const I = id => def.ideas.find(i => i.id === id);
+  const M = { H: 1, O: 16, Fe: 56, S: 32 };
+  const mezclas = [
+    ['razon-molar', [2, 4, 6, 8].map(k => ({ k })), v => ({ H2O: v.k }), [[2, 'H2O']], [[2, 'H2'], [1, 'O2']], 1, 'g', 6],
+    ['reactivo-limitante', [[2, 1], [4, 4], [10, 6], [7, 2], [3, 6]].map(([h, o]) => ({ h, o })), v => ({ H2: v.h, O2: v.o }), [[2, 'H2'], [1, 'O2']], [[2, 'H2O']], null, 'u', 7],
+    ['exceso', [[28, 16], [56, 40], [112, 64], [84, 24]].map(([fe, s]) => ({ fe, s })), v => ({ Fe: v.fe / 14, S: v.s / 8 }), [[1, 'Fe'], [1, 'S']], [[1, 'FeS']], 0.25, 'g', 9],
+  ];
+  const masa = f => { let x = 0; for (const m of f.matchAll(/([A-Z][a-z]?)(\d*)/g)) x += M[m[1]] * (m[2] ? +m[2] : 1); return x; };
+  for (const [id, casosJ, ini, reac, prod, cada, und, tmax] of mezclas) {
+    const j = I(id).juega;
+    for (const v0 of casosJ) for (let t = 0; t <= tmax; t += 0.3) {
+      const v = Object.assign({}, v0, { t }), d = j.dibujo(v).datos, n0 = ini(v0);
+      const veces = Math.floor(Math.min(...reac.map(([c, f]) => n0[f] / c)) + 1e-9);
+      assert.equal(d.veces, veces, `${id} ${JSON.stringify(v0)}`);
+      const k = Math.min(veces, Math.floor(d.avance + 1e-9)), quedan = {};
+      for (const [c, f] of reac) quedan[f] = n0[f] - c * k;
+      for (const [c, f] of prod) quedan[f] = c * k;
+      assert.deepEqual(d.cuentas, quedan, `${id} ${JSON.stringify(v)}`);
+      const total = reac.reduce((s, [, f]) => s + n0[f] * masa(f), 0) * (cada || 1);
+      assert.equal(d.masa, `${String(total).replace('.', ',')} ${und}`, `${id}: la balanza`);
+      for (const r of d.reactivos.concat(d.productos)) for (const e of r.f.match(/[A-Z][a-z]?/g)) assert.ok(Elementos.COLORES[e], e);
+    }
+  }
+  // Sin la animación (t sin dar), la figura muestra el final: la reacción terminada.
+  assert.equal(I('reactivo-limitante').juega.dibujo({ h: 4, o: 4 }).datos.avance, 2);
 });
 
 // ---- Cuentas aparte, con masas atómicas propias ----
