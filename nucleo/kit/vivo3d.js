@@ -21,7 +21,8 @@
  *   }
  *   op = { alTocar?(objeto) }
  *   h  = { SEG, ahorro, oscuro, varCss(n, porDefecto), material(color, extra), barra(de, a, r, color), flecha(de, a, r, color),
- *          etiqueta(pos, texto, { color?, letra? }) → el rótulo; h.moverEtiqueta(el, pos, texto?) lo mueve en mover }
+ *          etiqueta(pos, texto, { color?, letra? }) → el rótulo; h.moverEtiqueta(el, pos, texto?) lo mueve en mover,
+ *          pedir() → pide un cuadro: para la transición propia de una pieza (geo-esquinas-3d anima cada corte) }
  *        etiqueta: un rótulo HTML que sigue a un punto de la escena (Vector3 en coordenadas del grupo). Es texto real, legible
  *        y del color de su variable (regla 4): color 'c-o' le pone la clase «var c-o» de la app; letra: true, en cursiva.
  *
@@ -167,7 +168,7 @@
       return el;
     };
     const moverEtiqueta = (el, pos, texto) => { const e = etiquetas.find(x => x.el === el); if (!e) return; e.pos.copy(pos); if (texto !== undefined && el.textContent !== texto) el.textContent = texto; };
-    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta };
+    const h = { SEG, ahorro: ah, oscuro, varCss, material, barra, flecha, etiqueta, moverEtiqueta, pedir };
     function limpiar() {
       escena.remove(grupo);
       grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
