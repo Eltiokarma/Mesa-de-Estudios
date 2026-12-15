@@ -1651,7 +1651,9 @@
        "/nucleo/kit/piezas/quim-molecula-3d.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-enlace.js",
-       "/plantillas/enlace/motor.js"
+       "/plantillas/enlace/motor.js",
+       "/nucleo/trepev3d.js",
+       "/nucleo/kit/piezas/quim-regiones-3d.js"
       ],
       "ideas": 4,
       "titulos": {

@@ -26,11 +26,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'))
-    : fabrica(root.Kit, root.MotorEnlace);
+  // nucleo/trepev3d.js calcula cómo se acomodan las regiones en la mesa 3D «Arma la molécula» (Mesa 1.0, 15 dic).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/enlace/motor.js'), require('../../../nucleo/trepev3d.js'))
+    : fabrica(root.Kit, root.MotorEnlace, root.Trepev3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, M) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, M, R3) {
   'use strict';
   const f = (x, d = 2) => Kit.formatear(x, d);
   function azar(s) {
@@ -1543,6 +1544,44 @@
     if (mt > 0.005) datos.flechas = [{ de: [0, -0.5], a: [0, -0.5 - ESC_MU * mt], dipolo: true, color: 'o' }];
     return { datos, estado: {} };
   }
+  // Mesa 1.0 (15 dic 2026): «Arma la molécula». El alumno suma o quita átomos unidos (x) y pares libres (e); las regiones
+  // salen juntas, o con una corrida (la que el alumno toca en la figura: cual), y bajan por la energía de repulsión del
+  // modelo de nucleo/trepev3d.js hasta la forma de menor repulsión. El control t es el avance de ese reacomodo (se mueve
+  // solo). Los retos miran la forma final (equilibrio), que no depende de t ni del arranque.
+  const regionesDe = v => R3.estado({ n: v.x, m: v.e, desde: v.desde, cual: v.cual || 0, t: v.t });
+  const finalDe = v => { const a = R3.ajustar(v.x, v.e); return R3.equilibrio(a.n, a.m); };
+  const gradosTxt = g => `${f(g, 1)}°`;
+  // Lo que la mesa hace en la página (j.montar de app/teoria.js): al cambiar átomos, pares o el arranque (con − y +,
+  // «Muéstrame» o un caso guardado) el reacomodo vuelve a empezar y la animación sigue; si la combinación no cabe (más
+  // de 6 regiones, o AX₃E₃), los pares bajan a lo que cabe. Tocar una región en la figura la corre (evento kit3d:toca
+  // de la pieza). Con movimiento reducido, se muestra la forma final.
+  function montarArma(controles, o) {
+    const raiz = controles && controles.closest && controles.closest('.te-labo, .te-idea');
+    if (!raiz || typeof window === 'undefined') return;
+    const v = o.valores, quieto = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let clave = `${v.x},${v.e},${v.desde}`;
+    const empezar = extra => {
+      o.pintar(Object.assign({ t: quieto() ? 100 : 0 }, extra));
+      const seguir = controles.querySelector('.te-play[aria-pressed="true"]');
+      if (seguir && !quieto()) seguir.click();
+    };
+    const revisar = () => {
+      if (!controles.isConnected) { soltar(); return; }
+      const a = R3.ajustar(v.x, v.e), k = `${v.x},${a.m},${v.desde}`;
+      if (k !== clave || a.m !== v.e) { clave = k; empezar(a.m !== v.e ? { e: a.m } : {}); }
+    };
+    const alCambiar = () => setTimeout(revisar, 0);
+    const alTocar = ev => {
+      if (!controles.isConnected) { soltar(); return; }
+      const d = ev.detail || {};
+      if (d.tipo !== 'par' && d.tipo !== 'atomo') return;
+      clave = `${v.x},${v.e},${d.tipo}`;
+      empezar({ desde: d.tipo, cual: d.cual || 0 });
+    };
+    function soltar() { raiz.removeEventListener('click', alCambiar); raiz.removeEventListener('input', alCambiar); raiz.removeEventListener('kit3d:toca', alTocar); }
+    raiz.addEventListener('click', alCambiar); raiz.addEventListener('input', alCambiar); raiz.addEventListener('kit3d:toca', alTocar);
+    if (quieto()) o.pintar({ t: 100 });
+  }
   const manijaH = v => { const g = QM().encuadre(dosDipolos(v).datos), h = v.th / 2 * Math.PI / 180; return { x: g.X(1.15 * Math.sin(h)), y: g.Y(1.15 * Math.cos(h)) }; };
   const anguloEn = (pt, v) => { const g = QM().encuadre(dosDipolos(v).datos); return 2 * Math.atan2(pt.x - g.X(0), pt.y - g.Y(0)) * 180 / Math.PI; };
 
@@ -1552,7 +1591,8 @@
     calidad: 2,  // 19 nov: correcciones de la auditoría y del lector en frío (rutinas/auditoria/quimica.geometria-molecular.md)
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-molecula-3d.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js'],
+    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-molecula-3d.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js',
+      '/nucleo/trepev3d.js', '/nucleo/kit/piezas/quim-regiones-3d.js'],
     // Tabla de letras (propuesta §7; regla letras-datos). En AXₙEₘ, A es el átomo central (no el número de masa).
     letras: { A: 'átomo central (en AXₙEₘ)', X: 'átomo unido al central (en AXₙEₘ)', E: 'par libre del central (en AXₙEₘ)', 'σ': 'enlace sigma', 'π': 'enlace pi', 'μ': 'dipolo', T: 'temperatura', 'δ': 'carga parcial', e: 'electrón' },
     historia: {
@@ -1617,6 +1657,37 @@
     ],
     laboratorio: [
       {
+        // Mesa 1.0 (15 dic 2026): exploración libre, sin predicciones. La forma la calcula nucleo/trepev3d.js.
+        id: 'arma-molecula', titulo: 'Arma la molécula', pieza: 'quim-regiones-3d',
+        consigna: 'Suma o quita átomos y pares libres, y mira cómo se reacomodan. Toca una región para correrla; gira con el dedo.',
+        controles: [
+          { id: 'x', etiqueta: 'Átomos unidos', min: 2, max: 6, paso: 1, inicio: 4, decimales: 0 },
+          { id: 'e', etiqueta: 'Pares libres', color: 'c-f', min: 0, max: 3, paso: 1, inicio: 0, decimales: 0 },
+          { id: 'desde', etiqueta: 'Empiezan', opciones: [{ valor: 'juntas', texto: 'Todas juntas' }, { valor: 'par', texto: 'Un par corrido' }, { valor: 'atomo', texto: 'Un átomo corrido' }] },
+          { id: 't', etiqueta: 'Reacomodo', min: 0, max: 100, paso: 5, inicio: 0, unidad: '%', decimales: 0, auto: { velocidad: 25 } },
+        ],
+        dibujo: v => {
+          const s = regionesDe(v);
+          return { datos: { pares: s.pares, enlaces: s.enlaces, menor: s.menor, texto: gradosTxt(s.menor.grados), empujada: s.empujada,
+            alt: `${s.n} átomos unidos y ${s.m === 1 ? '1 par libre' : `${s.m} pares libres`} alrededor del átomo central: ${s.dominios} regiones (${s.regiones}); forma ${s.forma}. El ángulo menor entre dos enlaces mide ${gradosTxt(s.menor.grados)}${s.quieto ? '' : ' mientras se acomodan'}.` }, estado: {} };
+        },
+        lectura: v => { const s = regionesDe(v); return [`Regiones: ${s.regiones}. Forma: ${s.forma}. Ángulo `, An(gradosTxt(s.menor.grados))]; },
+        montar: montarArma,
+        invitaciones: [
+          { texto: 'Arma una molécula angular, doblada en V.', logrado: v => finalDe(v).forma === 'angular',
+            bien: 'Los pares libres también ocupan lugar: empujan a los dos átomos y los doblan en V.', pista: 'Deja 2 átomos unidos y suma pares libres.' },
+          { texto: 'Arma una molécula piramidal trigonal.', logrado: v => finalDe(v).forma === 'piramidal trigonal',
+            bien: 'El par libre empuja hacia abajo a los tres átomos: unos 107°, como en el NH₃.', pista: 'Con cuatro regiones, cambia un átomo por un par libre.' },
+          { texto: 'Con cuatro regiones, haz que los átomos terminen lo más juntos posible.', logrado: v => { const q = finalDe(v); return q.dominios === 4 && q.m === 2; },
+            bien: 'Dos pares libres empujan más que uno: en el modelo, unos 105°. El agua mide 104,5°.', pista: 'Cambia átomos por pares libres sin pasar de cuatro regiones.' },
+          { texto: 'Corre un par libre y mira cómo vuelve a su lugar.', logrado: v => v.desde === 'par' && R3.ajustar(v.x, v.e).m > 0,
+            bien: 'Vuelve solo: ahí la repulsión es la menor. Por eso la forma no se deshace.', pista: 'Suma un par libre y tócalo en la figura, sin arrastrar.' },
+          { texto: 'Guarda dos casos con las mismas regiones y distinta forma.',
+            logrado: (v, g) => g.some(a => g.some(b => finalDe(a).regiones === finalDe(b).regiones && finalDe(a).forma !== finalDe(b).forma)),
+            bien: 'Las regiones se ordenan igual; la forma se nombra solo por los átomos.', pista: 'Guarda 4 átomos sin pares; después, 3 átomos y 1 par.' },
+        ],
+      },
+      {
         // Exploración libre en 3D (decisión de Gerson, 15 nov: sin predicciones; los retos son invitaciones).
         id: 'molecula-gira', titulo: 'La molécula que gira', pieza: 'quim-molecula-3d',
         consigna: 'La molécula gira sola: su forma no cambia. Pausa, gírala con el dedo y toca un átomo. Cambia de molécula y enciende los dipolos.',
@@ -1658,7 +1729,7 @@
         ],
       },
     ],
-    laboratorioIdeas: { 'molecula-gira': ['forma-repulsion', 'forma-polaridad'], 'dos-dipolos': ['forma-polaridad'] },
+    laboratorioIdeas: { 'arma-molecula': ['forma-repulsion'], 'molecula-gira': ['forma-repulsion', 'forma-polaridad'], 'dos-dipolos': ['forma-polaridad'] },
     ideas: [formaIdea, hibridacion, polaridad, fuerzas],
   };
 });
