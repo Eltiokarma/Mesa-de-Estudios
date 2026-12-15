@@ -320,3 +320,41 @@ test('predicciones del modo Fuerza variable: cuatro valores distintos y uno solo
   cerca(a.Ec, b.Ec, 'misma Ec'); assert.ok(a.v > b.v);
   assert.ok(motor.recorridoFuerza({ puntos: [[0, 10], [4, 40]], m: 8 }).tiempo > motor.recorridoFuerza({ puntos: [[0, 10], [4, 40]], m: 2 }).tiempo);
 });
+
+// 7. La pista (Mesa 1.0, 15 dic 2026): rampa lisa, tramo áspero y rampa lisa.
+test('pista: Ep + Ec + Q = m·g·h en todo instante, y la posición no salta entre tramos', () => {
+  for (const mu of [0, 0.1, 0.2, 0.3, 0.5]) for (const h of [1, 2.4, 5]) for (const m of [1, 4]) {
+    const p = motor.pista({ m, h, mu }), fin = Number.isFinite(p.duracion) ? p.duracion + 1 : 20;
+    let antes = p.en(0);
+    assert.equal(antes.y, h); assert.equal(antes.v, 0);
+    for (let t = 0.01; t <= fin; t += 0.01) {
+      const e = p.en(t);
+      cerca(e.Ep + e.Ec + e.Q, p.E, `μ ${mu}, h ${h}, t ${t}: suma`, 1e-9);
+      assert.ok(Math.hypot(e.x - antes.x, e.y - antes.y) < 0.15, `μ ${mu}, h ${h}, t ${t}: salto de posición`);
+      assert.ok(e.y >= 0 && e.y <= h + 1e-9 && e.Q >= -1e-12, `μ ${mu}, h ${h}: fuera de la pista`);
+      antes = e;
+    }
+  }
+});
+test('pista: se detiene en el tramo áspero tras recorrer h/μ, en el mismo lugar con cualquier masa', () => {
+  for (const mu of [0.1, 0.2, 0.3, 0.4, 0.5]) for (let h = 1; h <= 5.0001; h += 0.2) {
+    const p = motor.pista({ m: 1, h, mu }), q = motor.pista({ m: 5, h, mu });
+    assert.ok(p.para, `μ ${mu}, h ${h}: debía detenerse`);
+    cerca(p.sTotal, h / mu, 'sTotal'); cerca(p.xPara, q.xPara, 'misma parada con otra masa'); cerca(p.duracion, q.duracion, 'mismo tiempo');
+    assert.ok(Math.abs(p.xPara) <= 2 + 1e-9, 'la parada cae en el tramo áspero');
+    const e = p.en(p.duracion + 5);
+    assert.equal(e.fase, 'detenido'); cerca(e.Q, p.E, 'al final todo es calor'); cerca(e.x, p.xPara, 'queda donde paró');
+    if (p.hDer !== null) cerca(p.hDer, h - mu * 4, 'sube del otro lado a h − μD');
+  }
+});
+test('pista: sin rozamiento va y viene hasta la misma altura y no se detiene', () => {
+  const p = motor.pista({ m: 2, h: 3.2, mu: 0, hasta: 30 });
+  assert.equal(p.para, false); cerca(p.vAbajo, 8, 'v = √(2gh)');
+  for (const a of p.alturas) cerca(a, 3.2, 'misma altura');
+  assert.ok(p.alturas.length > 5);
+});
+test('pista: rechaza una altura que no cabe en la rampa, o nula', () => {
+  assert.throws(() => motor.pista({ m: 1, h: 6, mu: 0 }), /no cabe/);
+  assert.throws(() => motor.pista({ m: 1, h: 0, mu: 0 }), /mayor que cero/);
+  assert.throws(() => motor.pista({ m: 1, h: 2, mu: -0.1 }), /inválido/);
+});

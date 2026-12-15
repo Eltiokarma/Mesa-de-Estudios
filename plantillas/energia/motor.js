@@ -28,6 +28,8 @@
  *                                v2 es v² (no la rapidez v). Si el carrito se detiene, W es el trabajo hasta detenerse.
  *   recorridoFuerza({ puntos, m, v0, n })  lo mismo, instante a instante, para animarlo
  *   resorteArea(k, x1, x2)       trabajo para llevar un resorte de x1 a x2 como resta de dos triángulos, con sus errores
+ *   pista({ m, h, mu, D, H })     bloque que va y viene entre dos rampas lisas con un tramo plano áspero en medio,
+ *                                hasta detenerse: alturas de vuelta, dónde para, y en(t) con Ep, Ec y el calor (Mesa 1.0)
  *
  * Gráficas F–x: puntos [x, F] unidos con rectas; un salto vertical se escribe con dos puntos de la misma x.
  * Cada tramo se integra con sus propios extremos (un trapecio es exacto en un tramo recto), así que un salto
@@ -419,6 +421,77 @@
     return { E, perfil: p, L, piso, X0, d: para ? sPara : d, para, xmax, vAbajo: v1, vResorte: v2, tiempos: T, duracion: T[3], en };
   }
 
+  // ---------- La pista: rampa, tramo áspero y rampa (Mesa 1.0, 15 dic 2026) ----------
+  // Bloque de masa m que se suelta desde el reposo a la altura h en la rampa izquierda. Las dos rampas son lisas, de
+  // altura H e inclinación `angulo` (53° por defecto: sen 4/5); entre ellas, un tramo plano de largo D con rozamiento μ.
+  // El bloque va y viene hasta detenerse en el tramo áspero (con μ = 0 va y viene sin parar: se calcula hasta `hasta` s).
+  // Coordenadas: x horizontal con el 0 en el centro del tramo plano (bordes en ±D/2); y, la altura.
+  // Devuelve E = m·g·h, vAbajo = √(2gh), hDer (la altura que alcanza en la rampa derecha la primera vez; null si se
+  // detiene antes), alturas (cada altura donde da la vuelta), sTotal = h/μ (lo que recorre sobre el tramo áspero hasta
+  // detenerse), cruces (veces que cruza el tramo entero), para, xPara, duracion y en(t) → { fase, x, y, v, sentido, s,
+  // Ep, Ec, Q }, con Ep + Ec + Q = E en todo instante (Q: el calor del rozamiento, μ·m·g·s).
+  function pista(o) {
+    const g = o.g || G, m = positivo(o.m, 'masa'), h = positivo(o.h, 'altura'), mu = positivo(o.mu || 0, 'coeficiente de roce');
+    const D = o.D === undefined ? 4 : positivo(o.D, 'largo del tramo áspero'), H = o.H === undefined ? 5 : positivo(o.H, 'altura de las rampas');
+    if (!(h > 0)) throw new Error('la altura de partida debe ser mayor que cero');
+    if (h > H + EPS) throw new Error('la altura de partida no cabe en la rampa');
+    const inc = inclinacionDe({ angulo: o.angulo || 53 }), aR = g * inc.sen, tg = inc.sen / inc.cos, aP = mu * g;
+    const E = m * g * h, hasta = o.hasta === undefined ? 60 : o.hasta;
+    const tramos = [];
+    let t = 0, s = 0, lado = -1, vb = Math.sqrt(2 * g * h), para = false, xPara = null;
+    // 1. Baja por la rampa izquierda desde el reposo.
+    tramos.push({ tipo: 'baja', t0: 0, t1: Math.sqrt(2 * h / inc.sen / aR), y0: h, lado: -1 });
+    t = tramos[0].t1;
+    const alturas = [h];
+    let cruces = 0;
+    while (t < hasta && tramos.length < 2000) {
+      // 2. Cruza el tramo plano hacia el otro lado (sentido = −lado), o se detiene en él.
+      const sentido = -lado;
+      if (aP > 0 && vb * vb <= 2 * aP * D + EPS) {
+        const dist = vb * vb / (2 * aP), dur = vb / aP;
+        tramos.push({ tipo: 'plano', t0: t, t1: t + dur, vb, sentido, s0: s, x0: lado * D / 2 });
+        s += dist; t += dur; para = true; xPara = lado * D / 2 + sentido * dist;
+        if (dist >= D - 1e-9) cruces++;                     // se detiene justo en el borde: lo cruzó entero
+        break;
+      }
+      const vf = aP > 0 ? Math.sqrt(vb * vb - 2 * aP * D) : vb, dur = aP > 0 ? (vb - vf) / aP : D / vb;
+      tramos.push({ tipo: 'plano', t0: t, t1: t + dur, vb, sentido, s0: s, x0: lado * D / 2 });
+      s += D; t += dur; cruces++; lado = sentido; vb = vf;
+      // 3. Sube por la rampa de ese lado hasta v²/2g y vuelve a bajar con la misma rapidez (rampas lisas).
+      const sube = vb * vb / (2 * g), dr = 2 * vb / aR;
+      alturas.push(sube);
+      if (vb < EPS) { para = true; xPara = lado * D / 2; break; }
+      tramos.push({ tipo: 'rampa', t0: t, t1: t + dr, vb, lado, s0: s });
+      t += dr;
+    }
+    const sTotal = mu > 0 ? h / mu : Infinity;
+    const duracion = para ? t : Infinity;
+    const estado = (fase, x, y, v, sentido, sr) => ({ fase, x, y, v, sentido, s: sr, Ep: m * g * y, Ec: 0.5 * m * v * v, Q: aP * m * sr });
+    function en(tt) {
+      tt = Math.max(0, tt);
+      let k = 0;
+      while (k < tramos.length - 1 && tt > tramos[k].t1) k++;
+      const q = tramos[k];
+      if (tt > q.t1) {                                    // después del último tramo calculado
+        if (para) return estado('detenido', xPara, 0, 0, 0, sTotal);
+        tt = q.t1;
+      }
+      const r = tt - q.t0;
+      if (q.tipo === 'baja') {
+        const y = Math.max(0, q.y0 - 0.5 * aR * r * r * inc.sen), v = aR * r;
+        return estado('rampa', -D / 2 - y / tg, y, v, 1, 0);
+      }
+      if (q.tipo === 'plano') {
+        const d = q.vb * r - 0.5 * aP * r * r, v = Math.max(0, q.vb - aP * r);
+        return estado('plano', q.x0 + q.sentido * d, 0, v, v > 0 ? q.sentido : 0, q.s0 + d);
+      }
+      const sl = q.vb * r - 0.5 * aR * r * r, y = Math.max(0, sl * inc.sen), v = Math.abs(q.vb - aR * r);
+      return estado('rampa', q.lado * (D / 2 + y / tg), y, v, q.vb - aR * r >= 0 ? q.lado : -q.lado, q.s0);
+    }
+    const hDer = alturas.length > 1 ? alturas[1] : null;
+    return { E, vAbajo: Math.sqrt(2 * g * h), hDer, alturas, sTotal, cruces, para, xPara, duracion, D, H, tangente: tg, en };
+  }
+
   return { G, notable, perfil, rapidez, recorrido, rampaResorte, movimiento, energias, trabajos, trabajoArea, trabajoResorte, potencia, lanzamiento,
-    validarGrafica, fuerzaEn, areaPartes, trabajoHasta, fuerzaVariable, recorridoFuerza, resorteArea };
+    validarGrafica, fuerzaEn, areaPartes, trabajoHasta, fuerzaVariable, recorridoFuerza, resorteArea, pista };
 });
