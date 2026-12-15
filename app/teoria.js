@@ -1410,6 +1410,16 @@
         if (aplicar({ [c.id]: c.opciones[(k + 1) % c.opciones.length].valor })) { tocar(); pintarJ(true); }
       };
       f.addEventListener('click', enToque);
+      // Arrastre dentro de una pieza 3D (Mesa 1.0, 15 dic 2026; nucleo/kit/vivo3d.js, spec.arrastrar): la pieza dice qué
+      // valores pide el dedo y aquí se aplican como los de una manija. Si el gesto tomó lo animado, al soltar sigue solo.
+      const en3d = e => {
+        const d = e.detail || {}, tomo = !!(anim && d.cambio && anim.ids.some(k => k in d.cambio));
+        tocar();
+        if (d.cambio && aplicar(d.cambio)) pintarJ(false);
+        if (tomo) en3d.tomo = true;
+        if (d.fin) { pintarJ(true); if (en3d.tomo && anim) anim.seguir(); en3d.tomo = false; }
+      };
+      f.addEventListener('kit3d:arrastre', en3d);
       // ---------- Animación (decisión de Gerson, 15 nov: física y química se mueven solas) ----------
       // Un control con `auto: { velocidad, modo }` (el tiempo t, un ángulo que gira…) avanza solo apenas se abre la
       // pantalla, sin apretar nada. La figura, la gráfica y los números de la lectura se mueven con él. Se pausa con su
@@ -1487,6 +1497,7 @@
         f.addEventListener('kit3d:gira', alGirar);
         rotulo(); arrancar();
         anim = { ids: autos.map(c => c.id), id: autos[0].id, pausar,
+          seguir() { if (!corriendo && !reducido()) { corriendo = true; rotulo(); arrancar(); } },
           destruir() { corriendo = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener('visibilitychange', alVolver); f.removeEventListener('kit3d:gira', alGirar); } };
       }
       const enInput = e => {
@@ -1518,7 +1529,7 @@
           if (misEl && misEl.parentNode !== z) misEl.remove();
           f.removeEventListener('pointerdown', abajo); f.removeEventListener('pointermove', mueve);
           f.removeEventListener('pointerup', arriba); f.removeEventListener('pointercancel', arriba);
-          f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.classList.remove('con-manijas', 'arrastrando');
+          f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.removeEventListener('kit3d:arrastre', en3d); f.classList.remove('con-manijas', 'arrastrando');
           z.removeEventListener('input', enInput); z.removeEventListener('click', enClick);
         },
       };
