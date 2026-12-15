@@ -189,6 +189,10 @@
     if (!(def.laboratorio && def.laboratorio.length)) return def.ideas.map(i => Object.assign(juegoComoMesa(i, i.id), { titulo: i.titulo }));
     const mapa = def.laboratorioIdeas || {};
     const mesas = def.laboratorio.map(m => Object.assign({}, m, { ideas: mapa[m.id] || [] }));
+    // laboratorioJuegos: 'id-de-idea' (Mesa 1.0, 15 dic 2026): la unidad no tenía laboratorio y sus juegos ya se guardaron
+    // en la colección y en los retos con el id de la idea. Cada idea sigue aportando su juego con ese id, aunque una mesa
+    // nueva también la practique: así nada de lo guardado se pierde.
+    if (def.laboratorioJuegos === 'id-de-idea') { for (const i of def.ideas) mesas.push(juegoComoMesa(i, i.id)); return mesas; }
     for (const i of def.ideas) if (!mesas.some(m => m.ideas.includes(i.id))) mesas.push(juegoComoMesa(i, `juego-${i.id}`));
     return mesas;
   };
@@ -1410,6 +1414,17 @@
         if (aplicar({ [c.id]: c.opciones[(k + 1) % c.opciones.length].valor })) { tocar(); pintarJ(true); }
       };
       f.addEventListener('click', enToque);
+      // Arrastre dentro de una pieza 3D (Mesa 1.0, 15 dic 2026): la pieza avisa dónde quedó el dedo sobre el plano de su
+      // manija (kit3d:arrastra, nucleo/kit/vivo3d.js) y la mesa dice qué controles cambian (arrastres3d: { id, etiqueta,
+      // mover(punto, valores) }), con su motor. Como una manija SVG: pausa lo animado y cuenta el caso al soltar.
+      const arr3 = j.arrastres3d || [];
+      const en3d = e => {
+        const d = e.detail || {}, a = arr3.find(x => x.id === d.id); if (!a) return;
+        tocar();
+        if (d.punto) { let c = null; try { c = a.mover(d.punto, Object.assign({}, vals)); } catch (err) { c = null; } if (aplicar(c)) pintarJ(false); }
+        if (d.fin) pintarJ(true);
+      };
+      if (arr3.length) f.addEventListener('kit3d:arrastra', en3d);
       // ---------- Animación (decisión de Gerson, 15 nov: física y química se mueven solas) ----------
       // Un control con `auto: { velocidad, modo }` (el tiempo t, un ángulo que gira…) avanza solo apenas se abre la
       // pantalla, sin apretar nada. La figura, la gráfica y los números de la lectura se mueven con él. Se pausa con su
@@ -1516,6 +1531,7 @@
           if (roFig) roFig.disconnect();
           if (slotC) { slotC.hidden = true; slotC.textContent = ''; }
           if (misEl && misEl.parentNode !== z) misEl.remove();
+          f.removeEventListener('kit3d:arrastra', en3d);
           f.removeEventListener('pointerdown', abajo); f.removeEventListener('pointermove', mueve);
           f.removeEventListener('pointerup', arriba); f.removeEventListener('pointercancel', arriba);
           f.removeEventListener('touchstart', sinScroll); f.removeEventListener('click', enToque); f.classList.remove('con-manijas', 'arrastrando');
