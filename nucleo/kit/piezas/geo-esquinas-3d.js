@@ -91,6 +91,7 @@
     u.tubos.count = ar.length; u.tubos.instanceMatrix.needsUpdate = true;
     V.forEach((p, k) => { M.makeTranslation(p[0], p[1], p[2]); u.bolas.setMatrixAt(k, M); });
     u.bolas.count = V.length; u.bolas.instanceMatrix.needsUpdate = true;
+    u.tubos.boundingSphere = u.bolas.boundingSphere = null;             // el rayo de los rótulos la recalcula
     cuerpo.add(u.tubos, u.bolas);
     // El cuchillo: el plano de cada corte que está entrando, tenue (solo durante la transición).
     for (const pl of conCuchillo ? r.planos.filter(x => conCuchillo.has(x.vertice)) : []) {
@@ -99,15 +100,16 @@
       m.position.set(...c); m.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...pl.n));
       cuerpo.add(m);
     }
-    // El rótulo va sobre la cara nueva del último corte (la que acaba de salir), un poco afuera del sólido.
-    const ult = u.orden.filter(i => (prof[i] || 0) > 1e-9).pop();
+    // El rótulo va sobre la cara nueva del primer corte: la esquina de adelante y arriba, que en la vista de partida se
+    // ve siempre (la del último corte puede quedar atrás).
+    const ult = (prof[u.orden[0]] || 0) > 1e-9 ? u.orden[0] : undefined;
     const k = ult === undefined ? -1 : r.caras.findIndex((f, j) => r.nuevas[j] && r.planos.some(pl => pl.vertice === ult
       && Math.abs(punto(pl.n, centro(f.map(i => V[i]))) - pl.d) < 1e-6));
     if (u.etq) {
       if (k < 0) u.etq.style.visibility = 'hidden';
       else {
         const c = centro(r.caras[k].map(i => V[i])), pl = r.planos.find(x => x.vertice === ult);
-        h.moverEtiqueta(u.etq, new T.Vector3(...suma(c, por(pl.n, 0.32))), 'cara nueva');
+        h.moverEtiqueta(u.etq, new T.Vector3(...suma(suma(c, por(pl.n, 0.3)), [0, 0.5, 0])), 'cara nueva');
         u.etq.style.visibility = '';
       }
     }
@@ -117,7 +119,8 @@
     plano: d => dibujar(d),
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.solido, d.vista || null]),
-    distancia: 7, distMin: 3.5, distMax: 12,
+    // El encuadre sigue al tamaño del sólido sin cortar (el tetraedro es más chico que el cubo).
+    distancia: d => 3.7 * Math.max(...S.poliedro(d.solido).vertices.map(p => Math.hypot(...p))),
     forma: d => d.solido,
     construir(T, grupo, d, e, h) {
       const u = grupo.userData, nar = h.varCss('--c-o', '#a95300'), tur = h.varCss('--c-i', '#0f8a8a'), vio = h.varCss('--c-f', '#6b3fb3');
@@ -128,7 +131,8 @@
       u.hoja = new T.PlaneGeometry(1.5, 1.5);
       u.tubos = new T.InstancedMesh(new T.CylinderGeometry(0.028, 0.028, 1, Math.max(6, h.SEG / 3)), h.material(vio), 64);
       u.bolas = new T.InstancedMesh(new T.SphereGeometry(0.065, h.SEG / 2, h.SEG / 4), h.material(tur), 40);
-      for (const o of [u.tubos, u.bolas]) o.userData.fija = true;
+      // Sus instancias cambian en cada corte: sin recorte por cámara (la esfera que las envuelve se calcula una vez).
+      for (const o of [u.tubos, u.bolas]) { o.userData.fija = true; o.frustumCulled = false; }
       // Lo que se reusa se libera cuando la base limpia el grupo (recorre sus hijos): cuelga, invisible, de un grupo propio.
       const fijo = new T.Group(); fijo.visible = false; grupo.add(fijo);
       for (const m of [u.matCara, u.matNueva, u.matHoja]) { const x = new T.Mesh(u.hoja, m); x.layers.set(1); fijo.add(x); }   // capa 1: ningún rayo la toca
