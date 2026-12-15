@@ -42,10 +42,12 @@
  * Molde: docs/teoria.md y docs/molde-unidad.md. Fuente: docs/teoria/matriz/fisica.json (unidad 7) y la propuesta.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de la pista (mesa «La pista», Mesa 1.0) se pide al usarlo: en la app llega por `requiere` (window.MotorEnergia).
+  const def = fabrica(nodo ? require('../../../nucleo/kit/kit.js') : root.Kit, () => (nodo ? require('../../../plantillas/energia/motor.js') : root.MotorEnergia));
   if (typeof module === 'object' && module.exports) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, motorEnergia) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10;
@@ -2917,7 +2919,75 @@
   // Motores de las mesas del laboratorio (los mismos que dibujan y leen). `guardado` dice si el caso actual ya se guardó.
   const trabajoAsa = val => val.F * 5 * COS[val.ang];
   const guardado = (val, gs, claves) => gs.some(gg => claves.every(c => gg[c] === val[c]));
+  // Mesa «La pista» (Mesa 1.0, 15 dic 2026): la caja va y viene sola entre dos lomas lisas con un tramo áspero de 4 m en
+  // medio (pieza fis-pista-3d). Todo sale de MotorEnergia.pista (plantillas/energia/motor.js, con sus casos): dónde está
+  // la caja en cada t, su rapidez y las tres energías. Las barras miden cada energía en metros de altura (E / m · g), así
+  // la de E_PG sube y baja con la caja y las tres suman h. t corre en cámara lenta (velocidad 0,5: dos segundos de pantalla
+  // por cada segundo de la caja). Arrastrar la caja elige la altura de partida y vuelve a soltarla desde ahí.
+  const pistaDe = val => {
+    const M = motorEnergia(), p = M.pista({ m: val.m, h: val.h, mu: val.mu, hasta: 14 }), e = p.en(val.t);
+    return { p, e, lado: e.x < -p.D / 2 - 1e-9 ? -1 : e.x > p.D / 2 + 1e-9 ? 1 : 0 };
+  };
+  // Joules enteros en los rótulos de las barras, repartidos para que sumen el total redondeado (mayor resto primero).
+  const enteros = (xs, total) => {
+    const base = xs.map(Math.floor), falta = Math.round(total) - base.reduce((a, b) => a + b, 0);
+    xs.map((x, i) => [x - base[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, falta)).forEach(([, i]) => { base[i]++; });
+    return base;
+  };
+  const PISTA_TESTIGO = { h: 4, mu: 0.2, m: 2, t: 0 };
+  const mesaPista = {
+    id: 'pista', titulo: 'La pista', pieza: 'fis-pista-3d',
+    consigna: 'La caja corre sola, en cámara lenta. Arrástrala por la loma para elegir la altura; cambia el rozamiento y la masa. Gira la escena.',
+    controles: [
+      { id: 'h', etiqueta: 'Altura de partida, h', min: 1, max: 5, paso: 0.2, inicio: 4, unidad: 'm', decimales: 1 },
+      { id: 'mu', etiqueta: 'Rozamiento del plano, μk', min: 0, max: 0.5, paso: 0.1, inicio: 0.2, unidad: '', decimales: 1 },
+      { id: 'm', etiqueta: 'Masa, m', min: 1, max: 5, paso: 1, inicio: 2, unidad: 'kg', decimales: 0 },
+      { id: 't', etiqueta: 't', min: 0, max: 12, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 0.5, modo: 'repite' } },
+    ],
+    dibujo: val => {
+      const { p, e, lado } = pistaDe(val), mg = val.m * G, [jP, jC, jQ] = enteros([e.Ep, e.Ec, e.Q], p.E);
+      return { datos: {
+        escena: 'pista', vista: { giro: 12, inclinacion: 24 }, escala: 0.4, D: p.D, H: p.H, tg: p.tangente,
+        aspero: val.mu / 0.5, rotuloAspero: val.mu > 0 ? `μₖ = ${f(val.mu, 1)}` : 'liso', h0: val.h, rotuloH: `h = ${f(val.h, 1)} m`,
+        caja: { x: e.x, y: e.y, lado, tam: 0.55 * Math.cbrt(val.m / 2) },
+        barras: [
+          { alto: e.Ep / mg, color: 'c-h', nombre: 'E', sub: 'PG', valor: `${jP} J` },
+          { alto: e.Ec / mg, nombre: 'E', sub: 'C', valor: `${jC} J` },
+          { alto: e.Q / mg, color: 'c-i', nombre: 'Calor', valor: `${jQ} J` },
+        ],
+        arrastre: { control: 'h', ademas: { t: 0 }, min: 1, max: 5 },
+        alt: `Pista de energía: una caja de ${val.m} kg se suelta a ${f(val.h, 1)} m; a los ${f(val.t, 1)} s va a ${MS(e.v)} y está a ${M_(e.y)} de altura. `
+          + `Energía potencial ${J_(e.Ep)}, cinética ${J_(e.Ec)} y calor ${J_(e.Q)}: suman ${J_(p.E)}.`,
+      } };
+    },
+    lectura: val => { const { p, e } = pistaDe(val); return [`v = ${MS(e.v)} · altura ${M_(e.y)} · total ${J_(p.E)}`]; },
+    invitaciones: [
+      { texto: 'Sin rozamiento, haz que la caja cruce el plano a 8 m/s.',
+        logrado: val => val.mu === 0 && Math.abs(pistaDe(val).p.vAbajo - 8) < 1e-9,
+        bien: 'v = √(2 · 10 · 3,2) = 8 m/s. Con cualquier masa: la masa no cambia la rapidez.',
+        pista: 'Sin rozamiento, abajo toda la energía es cinética: ½ · v² = g · h.',
+        testigo: [Object.assign({}, PISTA_TESTIGO, { h: 3.2, mu: 0 })] },
+      { texto: 'Con rozamiento, haz que suba del otro lado justo hasta 3 m.',
+        logrado: val => val.mu > 0 && pistaDe(val).p.hDer !== null && Math.abs(pistaDe(val).p.hDer - 3) < 1e-9,
+        bien: 'La altura que no recupera, μ · 4 m, se volvió calor. ¿Hallaste otra manera?',
+        pista: 'Cada cruce del plano le quita μ · 4 m de altura.',
+        testigo: [Object.assign({}, PISTA_TESTIGO, { h: 3.8, mu: 0.2 })] },
+      { texto: 'Haz que la caja se detenga justo en el centro del plano áspero.',
+        logrado: val => { const p = pistaDe(val).p; return p.para && Math.abs(p.xPara) < 1e-9; },
+        bien: 'Sobre el plano recorre h / μ en total: aquí, unos cruces enteros y medio más.',
+        pista: 'Hasta detenerse, recorre h / μ metros sobre el plano, que mide 4 m.',
+        testigo: [Object.assign({}, PISTA_TESTIGO, { h: 3, mu: 0.5 })] },
+      { texto: 'Guarda la misma altura y masa con dos rozamientos distintos, sin liso.',
+        logrado: (val, gs) => val.mu > 0 && guardado(val, gs, ['h', 'mu', 'm']) && gs.some(gg => gg.h === val.h && gg.m === val.m && gg.mu > 0 && gg.mu !== val.mu),
+        bien: 'Al detenerse, los dos volvieron calor todo m · g · h: igual calor, en distinto camino.',
+        testigo: [Object.assign({}, PISTA_TESTIGO, { mu: 0.3 }), Object.assign({}, PISTA_TESTIGO, { mu: 0.5 })] },
+      { texto: 'Guarda dos masas distintas con la misma altura y el mismo rozamiento.',
+        logrado: (val, gs) => guardado(val, gs, ['h', 'mu', 'm']) && gs.some(gg => gg.h === val.h && gg.mu === val.mu && gg.m !== val.m),
+        bien: 'Se detienen en el mismo sitio: la masa cambia los joules, no el camino.',
+        testigo: [Object.assign({}, PISTA_TESTIGO, { m: 1 }), Object.assign({}, PISTA_TESTIGO, { m: 4 })] },
+    ] };
   const laboratorio = [
+    mesaPista,
     { id: 'cuerda-libre', titulo: 'La maleta y su asa', pieza: 'fis-estatica',
       consigna: 'La maleta avanza 5 m hacia la derecha. Jala el asa con la fuerza y hacia el lado que quieras.',
       controles: [
@@ -3089,11 +3159,11 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas y la velocidad son vectores: llevan flecha (F⃗, v⃗) cuando se habla de la flecha; el trabajo, la energía y la potencia son números con signo, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/energia/motor.js', '/nucleo/kit/piezas/fis-pista-3d.js'],
     glosario: GLOSARIO,
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
-    laboratorioIdeas: { 'cuerda-libre': ['trabajo-y-angulo'], rampa: ['conservacion-energia', 'energia-y-rozamiento'], empujon: ['trabajo-energia-cinetica'] },
+    laboratorioIdeas: { pista: ['conservacion-energia', 'energia-y-rozamiento'], 'cuerda-libre': ['trabajo-y-angulo'], rampa: ['conservacion-energia', 'energia-y-rozamiento'], empujon: ['trabajo-energia-cinetica'] },
     historia: {
       texto: 'Comparar máquinas obligó a preguntar cuánto efecto útil daban y adónde iba lo que parecía perderse. En la década de 1840, Joule agitó agua con paletas movidas por pesas que bajaban y midió cómo subía su temperatura: el trabajo mecánico se volvía calor. Así se armó la idea de una energía que cambia de forma.',
       pregunta: '¿Adónde se va la energía que «se pierde» por rozamiento?',

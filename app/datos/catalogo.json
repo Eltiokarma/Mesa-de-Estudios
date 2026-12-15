@@ -586,7 +586,9 @@
       "archivo": "/contenido/teoria/fisica/trabajo-y-energia.js",
       "requiere": [
        "/nucleo/kit/piezas/fis-estatica.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/plantillas/energia/motor.js",
+       "/nucleo/kit/piezas/fis-pista-3d.js"
       ],
       "ideas": 6,
       "titulos": {
