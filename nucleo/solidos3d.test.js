@@ -154,3 +154,54 @@ test('tres pirámides llenan la caja: cada una abc/3, aunque tengan formas disti
   const t = S.poliedro('tetraedro'), a = largo(resta(t.vertices[0], t.vertices[1]));
   assert.ok(casi(S.volumen(t), a ** 3 / (6 * Math.SQRT2), 1e-9));
 });
+
+// ---------- Cortar esquinas (Mesa 1.0). Conteos hechos a mano: cada corte que no toca a otro quita 1 vértice de grado g
+// y pone g vértices, g aristas y 1 cara; con q = 1/2 los cortes vecinos se tocan en la mitad de la arista, que desaparece.
+test('cortar esquinas: conteos verificados a mano', () => {
+  const casos = [
+    ['cubo', 1, 0.3, [7, 10, 15]],         // 6 + 1 caras; 8 − 1 + 3 vértices; 12 + 3 aristas
+    ['cubo', 8, 0.3, [14, 24, 36]],        // cubo truncado: 6 octógonos y 8 triángulos
+    ['cubo', 8, 0.5, [14, 12, 24]],        // cuboctaedro: un vértice en la mitad de cada arista del cubo
+    ['cubo', 2, 0.5, [8, 11, 17]],         // dos esquinas vecinas que se tocan: la arista entre ellas desaparece
+    ['tetraedro', 4, 0.3, [8, 12, 18]],    // tetraedro truncado
+    ['tetraedro', 4, 0.5, [8, 6, 12]],     // del todo: queda un octaedro
+    ['octaedro', 6, 0.3, [14, 24, 36]],    // octaedro truncado: 8 hexágonos y 6 cuadrados
+    ['octaedro', 6, 0.5, [14, 12, 24]],    // del todo: también un cuboctaedro
+    ['octaedro', 3, 0.3, [11, 15, 24]],    // cada corte de un vértice de grado 4: +1 cara, +3 vértices, +4 aristas
+    ['piramide-4', 1, 0.3, [6, 8, 12]],    // sin la punta: tronco de pirámide
+    ['prisma-3', 6, 0.3, [11, 18, 27]],
+    ['cubo', 0, 0.3, [6, 8, 12]],
+  ];
+  for (const [id, k, q, [C, V, A]] of casos) {
+    const r = S.recortar(id, k, q), c = r.conteo;
+    assert.deepEqual([c.C, c.V, c.A], [C, V, A], `${id} k=${k} q=${q}`);
+    assert.equal(c.C + c.V, c.A + 2, `${id}: Euler`);
+    assert.equal(r.nuevas.filter(Boolean).length, Math.min(k, S.poliedro(id).vertices.length), `${id}: caras nuevas`);
+  }
+});
+
+test('cortar una esquina del cubo: triángulo equilátero y el volumen que se va (a mano)', () => {
+  // Cubo de arista 2; el corte a la fracción q deja un triángulo equilátero de lado 2q·√2 y quita una pirámide de
+  // volumen (2q)³ / 6.
+  for (const q of [0.1, 0.3, 0.5]) {
+    const r = S.recortar('cubo', 1, q), k = r.nuevas.indexOf(true), f = r.caras[k];
+    assert.equal(f.length, 3);
+    for (let j = 0; j < 3; j++) assert.ok(casi(largo(resta(r.vertices[f[j]], r.vertices[f[(j + 1) % 3]])), 2 * q * Math.SQRT2, 1e-9));
+    assert.ok(casi(S.volumen(r), 8 - (2 * q) ** 3 / 6, 1e-9), `q = ${q}`);
+  }
+});
+
+test('el tetraedro truncado del todo es un octaedro regular de arista la mitad', () => {
+  const T = S.poliedro('tetraedro'), a = largo(resta(T.vertices[0], T.vertices[1]));
+  const r = S.recortar('tetraedro', 4, 0.5), L = S.aristas(r).map(([i, j]) => largo(resta(r.vertices[i], r.vertices[j])));
+  assert.ok(L.every(x => casi(x, a / 2, 1e-9)));
+  assert.ok(r.caras.every(f => f.length === 3));
+});
+
+test('el orden de las esquinas: primero la de adelante y arriba; recortar no corta más de las que hay', () => {
+  const P = S.poliedro('cubo'), o = S.ordenEsquinas(P);
+  assert.deepEqual(P.vertices[o[0]], [1, 1, 1]);
+  assert.equal(new Set(o).size, 8);
+  assert.deepEqual(S.recortar('tetraedro', 8, 0.3).conteo, S.recortar('tetraedro', 4, 0.3).conteo);
+  assert.equal(S.recortar('piramide-4', 1, 0.3).caras.length, 6);   // la primera es la punta
+});

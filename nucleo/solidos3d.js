@@ -21,6 +21,11 @@
  *   varilla(a, L, giro) → A, B, H, sombra, altura (la varilla AB apoyada en el piso, su sombra AH y su ángulo a)
  *   diedro(phi, p) → P en una cara, su pie H en el plano de la otra, PH y si H cae dentro de la cara
  *   proyectar(p, vista) → [x, y, profundidad]   para los respaldos planos (SVG) de las piezas
+ *   cortar(poli, cortes) → { vertices, caras, nuevas: [bool por cara], planos }   (Mesa 1.0, dic 2026)
+ *                  cortes = { [vértice]: q }: rebana ese vértice con el plano que pasa por los puntos de sus aristas a la
+ *                  fracción q (0 < q ≤ 1/2) de su largo, medida desde el vértice; con q = 1/2 los cortes vecinos se tocan
+ *   ordenEsquinas(poli) → [vértices]          en qué orden se cortan (los de adelante y arriba primero, en la vista 3D)
+ *   recortar(id, k, q) → el poliedro id con sus k primeras esquinas cortadas a la fracción q, con su conteo
  */
 (function (root, fabrica) {
   const api = fabrica();
@@ -260,6 +265,66 @@
     return { u, P, H, O: [0, 0, 0], PH: P[1], aArista: p, dentro: H[2] >= -1e-9, angulo: phi };
   }
 
+  // ---------- Cortar esquinas (Mesa 1.0, dic 2026) ----------
+  // Cada corte es un semiespacio n·p ≤ d. El sólido cortado es la intersección: se recorta el sólido plano por plano
+  // (se quedan los vértices de adentro y se suman los puntos donde una arista cruza el plano) y se rehace el casco.
+  // Los puntos que caen en medio de una arista o de una cara (con q = 1/2 dos cortes se tocan) no son vértices: un
+  // vértice de verdad está en 3 caras o más.
+  function sinRepetir(ps) {
+    const r = [];
+    for (const p of ps) if (!r.some(q => largo(resta(p, q)) < 1e-7)) r.push(p);
+    return r;
+  }
+  function solidoDe(ps) {
+    let V = sinRepetir(ps), F = casco(V);
+    for (;;) {
+      const usa = V.map((p, k) => F.filter(f => f.includes(k)).length);
+      if (usa.every(n => n >= 3)) break;
+      V = V.filter((p, k) => usa[k] >= 3); F = casco(V);
+    }
+    return { vertices: V, caras: F };
+  }
+  // Plano del corte del vértice i: por los puntos de sus aristas a la fracción q (Newell, con los puntos en orden
+  // alrededor del vértice). La normal mira hacia el vértice, que queda afuera.
+  function planoCorte(poli, i, q) {
+    const V = poli.vertices, vec = aristas(poli).filter(e => e.includes(i)).map(e => (e[0] === i ? e[1] : e[0]));
+    const pts = vec.map(j => suma(V[i], por(resta(V[j], V[i]), q))), c = centro(pts), eje = unit(resta(V[i], c));
+    const u = unit(resta(pts[0], c)), w = cruz(eje, u), ang = p => Math.atan2(punto(resta(p, c), w), punto(resta(p, c), u));
+    pts.sort((a, b) => ang(a) - ang(b));
+    let n = [0, 0, 0];
+    for (let k = 0; k < pts.length; k++) { const a = pts[k], b = pts[(k + 1) % pts.length]; n = suma(n, cruz(a, b)); }
+    n = unit(n);
+    if (punto(n, eje) < 0) n = por(n, -1);
+    return { n, d: punto(n, c), vertice: i, q };
+  }
+  function cortar(poli, cortes) {
+    const planos = Object.entries(cortes || {}).filter(([, q]) => q > 1e-9).map(([i, q]) => planoCorte(poli, +i, Math.min(0.5, q)));
+    let S = { vertices: poli.vertices, caras: poli.caras };
+    for (const pl of planos) {
+      const s = S.vertices.map(p => punto(pl.n, p) - pl.d), ps = S.vertices.filter((p, k) => s[k] <= 1e-9);
+      for (const [a, b] of aristas(S)) if ((s[a] > 1e-9 && s[b] < -1e-9) || (s[a] < -1e-9 && s[b] > 1e-9)) {
+        const t = s[a] / (s[a] - s[b]);
+        ps.push(suma(S.vertices[a], por(resta(S.vertices[b], S.vertices[a]), t)));
+      }
+      S = solidoDe(ps);
+    }
+    const V = S.vertices.map(p => p.map(limpio));
+    // Una cara es nueva si está en uno de los planos de corte.
+    const nuevas = S.caras.map(f => { const c = centro(f.map(k => V[k])), n = normalCara(V, f);
+      return planos.some(pl => punto(n, pl.n) > 1 - 1e-6 && Math.abs(punto(pl.n, c) - pl.d) < 1e-6); });
+    return { vertices: V, caras: S.caras, nuevas, planos };
+  }
+  // Orden de los cortes: primero los vértices que miran a la cámara en la vista de partida (adelante, arriba y a la
+  // derecha); así el primer corte se ve. Empates, por índice.
+  const HACIA = unit([0.45, 0.62, 0.85]);
+  const ordenEsquinas = poli => poli.vertices.map((p, k) => k).sort((a, b) => (punto(poli.vertices[b], HACIA) - punto(poli.vertices[a], HACIA)) || a - b);
+  function recortar(id, k, q) {
+    const P = poliedro(id), orden = ordenEsquinas(P), cortes = {};
+    for (const i of orden.slice(0, Math.max(0, Math.min(k, orden.length)))) cortes[i] = q;
+    const R = cortar(P, cortes);
+    return Object.assign({ id, nombre: P.nombre, original: P, cortadas: Object.keys(cortes).length, q }, R, { conteo: conteo(R) });
+  }
+
   // ---------- Proyección para los respaldos planos ----------
   // Gira y inclina como la base 3D (nucleo/kit/vivo3d.js): giro alrededor del eje y, después inclinación en x.
   function proyectar(p, vista) {
@@ -274,6 +339,7 @@
     desarrollo, apoyar, rotar,
     region, revolucion, REGIONES: Object.keys(REGIONES),
     cubitos, porClase, varilla, diedro, proyectar, volumen, tresPiramides,
+    cortar, ordenEsquinas, recortar,
     util: { resta, suma, por, punto, cruz, largo, unit, centro },
   };
 });
