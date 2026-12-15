@@ -15,6 +15,13 @@
  *     mover?(T, grupo, datos, estado, h)   la animación) mueve lo que ya está armado en vez de rearmar la escena
  *                                          (devuelve false para pedir que se rearme). Toda pieza animada lo necesita:
  *                                          rearmar 30 veces por segundo gasta memoria y batería.
+ *     arrastrar?(objeto, rayo, datos, T) → { control: valor } | null
+ *                                          arrastre directo (Mesa 1.0, 15 dic 2026): si el dedo baja sobre un tocable con
+ *                                          userData.arrastre, mover el dedo no gira la escena; la pieza recibe el rayo del
+ *                                          dedo en coordenadas del grupo (T.Ray) y dice qué valores de los controles pide
+ *                                          el gesto. La base los avisa con el evento «kit3d:arrastre» (detail.cambio; al
+ *                                          soltar, detail.fin), que el lector de la app (montarJuego) aplica como un
+ *                                          arrastre de manija. La pieza no calcula física: solo lee el punto del dedo.
  *     distancia?: 7.2 | (datos) → número   distancia de la cámara; como función, el encuadre sigue a los datos (un
  *                                          desarrollo abierto ocupa más que el sólido cerrado). distMin y distMax, en
  *     distMin?, distMax?                   proporción a ella si no se dan.
@@ -104,7 +111,7 @@
     escena.add(new T.HemisphereLight(0xffffff, 0xd9cfc6, 1.7));
     const sol = new T.DirectionalLight(0xffffff, 1.3); sol.position.set(3, 5, 6); escena.add(sol);
     let grupo = new T.Group(); escena.add(grupo);
-    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], formaActual = null;
+    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], formaActual = null, datosActual = null;
     const SEG = ah ? 12 : 24;
 
     let pend = false;
@@ -200,15 +207,38 @@
     }, { passive: false });
 
     // Girar con un dedo, acercar con dos; tocar sin arrastrar dice qué es (spec.tocar).
-    const dedos = new Map(); let pellizco = null, abajo = null;
+    const dedos = new Map(); let pellizco = null, abajo = null, llevar = null;
     const ray = new T.Raycaster(), ptr = new T.Vector2();
+    // El objeto tocable bajo el dedo (o null), con la escena en su giro actual.
+    const bajoDedo = ev => {
+      const r = cv.getBoundingClientRect();
+      ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); grupo.updateMatrixWorld(true);
+      ray.setFromCamera(ptr, camara);
+      const hit = tocables.length ? ray.intersectObjects(tocables, true)[0] : null;
+      if (!hit) return null;
+      let o = hit.object; while (o && !tocables.includes(o)) o = o.parent;
+      return o || hit.object;
+    };
+    const avisar = detail => caja.dispatchEvent(new CustomEvent('kit3d:arrastre', { bubbles: true, detail }));
+    const arrastrarA = ev => {
+      bajoDedo(ev);
+      const local = ray.ray.clone().applyMatrix4(new T.Matrix4().copy(grupo.matrixWorld).invert());
+      const cambio = spec.arrastrar(llevar.obj, local, datosActual, T);
+      if (cambio) avisar({ cambio });
+    };
     cv.addEventListener('pointerdown', ev => {
       dedos.set(ev.pointerId, ev); cv.setPointerCapture(ev.pointerId);
-      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; return; }
+      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; if (llevar) { llevar = null; avisar({ fin: true }); } return; }
+      if (spec.arrastrar && datosActual) {
+        const o = bajoDedo(ev);
+        if (o && o.userData && o.userData.arrastre) { llevar = { obj: o, id: ev.pointerId }; abajo = null; cv.classList.add('arrastrando'); arrastrarA(ev); return; }
+      }
       abajo = { x: ev.clientX, y: ev.clientY, g: giro, i: inc, movio: false };
     });
     cv.addEventListener('pointermove', ev => {
       if (dedos.has(ev.pointerId)) dedos.set(ev.pointerId, ev);
+      if (llevar && ev.pointerId === llevar.id) { arrastrarA(ev); return; }
       if (pellizco && dedos.size === 2) {
         const [a, b] = [...dedos.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         if (pellizco.d > 0) { dist = Math.max(DMIN, Math.min(DMAX, pellizco.dist * pellizco.d / Math.max(1, d))); pedir(); }
@@ -222,24 +252,21 @@
     });
     const soltarDedo = ev => {
       dedos.delete(ev.pointerId); if (dedos.size < 2) pellizco = null;
+      if (llevar && ev.pointerId === llevar.id) { llevar = null; cv.classList.remove('arrastrando'); avisar({ fin: true }); return; }
       const fue = abajo; abajo = null;
       if (!fue || fue.movio || ev.type === 'pointercancel' || !tocables.length) return;
-      const r = cv.getBoundingClientRect();
-      ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-      grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); grupo.updateMatrixWorld(true);
-      ray.setFromCamera(ptr, camara);
-      const hit = ray.intersectObjects(tocables, true)[0];
-      if (!hit) return;
-      let o = hit.object; while (o && !tocables.includes(o)) o = o.parent;
-      const dice = spec.tocar ? spec.tocar(o || hit.object) : '';
+      const o = bajoDedo(ev);
+      if (!o) return;
+      const dice = spec.tocar ? spec.tocar(o) : '';
       if (dice) nota.textContent = dice;
-      if (op && op.alTocar) op.alTocar(o || hit.object);
+      if (op && op.alTocar) op.alTocar(o);
     };
     cv.addEventListener('pointerup', soltarDedo);
     cv.addEventListener('pointercancel', soltarDedo);
 
     return {
       poner(d, e, nuevaVista) {
+        datosActual = d;
         if (nuevaVista) { fijarD0(d); vista = spec.vista(d); giro = vista.giro; inc = vista.inclinacion; dist = D0; nota.textContent = ''; }
         // Ruta rápida de la animación: misma forma → mover lo armado (sin rearmar ni liberar memoria en cada cuadro).
         const f = spec.forma && spec.mover ? spec.forma(d, e || {}) : null;
