@@ -259,6 +259,22 @@
           }
         }
       }
+      // Arrastres 3D (Mesa 1.0): la pieza viva manda el punto del dedo sobre el plano de su manija; mover da controles.
+      for (const ar of j.arrastres3d || []) {
+        const da = `${d} arrastre 3D ${ar && ar.id}`;
+        if (!ar || !/^[a-z0-9-]+$/i.test(ar.id || '') || typeof ar.mover !== 'function') { mal(da, 'necesita id y mover(punto, valores)'); continue; }
+        if (!ar.etiqueta) mal(da, 'sin etiqueta (la lee el lector de pantalla)');
+        for (const v of casos) for (const [x, y] of [[0, 1], [1, 0], [0, -1], [-1, 0], [0.6, -0.8], [0, 0]]) {
+          let cambio;
+          try { cambio = ar.mover({ x, y, z: 0 }, Object.assign({}, v)); } catch (err) { mal(da, `mover falló: ${err.message}`); break; }
+          if (!cambio || typeof cambio !== 'object') { mal(da, 'mover debe devolver un objeto { control: valor }'); break; }
+          for (const [k, val] of Object.entries(cambio)) {
+            const c = ctr.find(q => q.id === k);
+            if (!c) mal(da, `mover cambia «${k}», que no es un control (todo arrastre necesita su alternativa con − y +)`);
+            else if (!c.opciones && !Number.isFinite(val)) mal(da, `mover da ${k} = ${val}`);
+          }
+        }
+      }
       if (conMinimo && !(j.minimo >= 1)) mal(d, 'minimo: cuántos casos distintos prueba el alumno antes de seguir (1 o más)');
     }
 
@@ -401,6 +417,9 @@
     if (def.laboratorio !== undefined) {
       if (!Array.isArray(def.laboratorio) || !def.laboratorio.length || def.laboratorio.length > 5) mal(def.unidad, 'laboratorio: de 1 a 5 mesas (una puede ser la mesa 3D)');
       const mids = new Set();
+      // laboratorioJuegos: 'id-de-idea': los juegos de las ideas son mesas con el id de su idea (app/teoria.js, mesasDe).
+      if (def.laboratorioJuegos !== undefined && def.laboratorioJuegos !== 'id-de-idea') mal(def.unidad, "laboratorioJuegos: solo 'id-de-idea'");
+      if (def.laboratorioJuegos === 'id-de-idea') for (const i of def.ideas || []) if (i && i.id) mids.add(i.id);
       for (const [k, mesa] of (Array.isArray(def.laboratorio) ? def.laboratorio : []).entries()) {
         const dm = `laboratorio ${k + 1} (${mesa && mesa.id})`;
         if (!mesa || !/^[a-z0-9-]+$/.test(mesa.id || '') || mids.has(mesa.id)) { mal(dm, 'id inválido o repetido'); continue; }
