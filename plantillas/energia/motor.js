@@ -30,6 +30,8 @@
  *   resorteArea(k, x1, x2)       trabajo para llevar un resorte de x1 a x2 como resta de dos triángulos, con sus errores
  *   pista({ m, h, mu, D, H })     bloque que va y viene entre dos rampas lisas con un tramo plano áspero en medio,
  *                                hasta detenerse: alturas de vuelta, dónde para, y en(t) con Ep, Ec y el calor (Mesa 1.0)
+ *   jalon, empujon, deslizar, rampaRoce, subida   escenas que se mueven (teoría, 15 dic 2026): lo fijo y en(t) o en(x),
+ *                                el estado de cada instante con sus energías, para dibujarlo cuadro a cuadro
  *
  * Gráficas F–x: puntos [x, F] unidos con rectas; un salto vertical se escribe con dos puntos de la misma x.
  * Cada tramo se integra con sus propios extremos (un trapecio es exacto en un tramo recto), así que un salto
@@ -492,6 +494,81 @@
     return { E, vAbajo: Math.sqrt(2 * g * h), hDer, alturas, sTotal, cruces, para, xPara, duracion, D, H, tangente: tg, en };
   }
 
+  // ---------- Escenas que se mueven (teoría de Trabajo y energía, escena 1.0, 15 dic 2026) ----------
+  // Cada una devuelve lo que no cambia y en(t) (o en(x)): el estado en un instante, con sus energías, para que la escena
+  // 3D lo dibuje cuadro a cuadro. Antes de empezar, en(t < 0) da la partida; después del final, el estado del final.
+
+  // Jalón por un asa o una cuerda con el ángulo θ sobre el piso, a lo largo de d metros: solo la parte a lo largo del
+  // piso (F · cos θ) trabaja. en(x): el trabajo hecho hasta haber avanzado x.
+  function jalon(o) {
+    const F = positivo(o.F, 'fuerza'), d = positivo(o.d, 'distancia'), { sen, cos } = notable(o.angulo || 0);
+    const Fpar = F * cos, Fperp = F * sen;
+    return { F, d, Fpar, Fperp, W: Fpar * d, en: x => { x = Math.max(0, Math.min(d, x)); return { x, W: Fpar * x }; } };
+  }
+
+  // Empujón desde el reposo en un piso sin roce: la fuerza F empuja a lo largo de d metros y después el cuerpo sigue solo
+  // a rapidez constante hasta el final del piso (largo `piso`, d por defecto). en(t): posición, rapidez, trabajo de F y Ec.
+  function empujon(o) {
+    const m = positivo(o.m, 'masa'), F = positivo(o.F, 'fuerza'), d = positivo(o.d, 'distancia');
+    const piso = o.piso === undefined ? d : positivo(o.piso, 'largo del piso');
+    if (!(m > 0) || !(F > 0) || !(d > 0)) throw new Error('masa, fuerza y distancia deben ser mayores que cero');
+    if (piso < d - EPS) throw new Error('el empujón no cabe en el piso');
+    const a = F / m, t1 = Math.sqrt(2 * d / a), v = a * t1, t2 = t1 + (piso - d) / v;
+    const estado = (x, vv, emp) => ({ x, v: vv, W: F * Math.min(x, d), Ec: 0.5 * m * vv * vv, empuja: emp });
+    function en(t) {
+      if (t <= 0) return estado(0, 0, true);
+      if (t <= t1) return estado(a * t * t / 2, a * t, true);
+      return estado(Math.min(piso, d + v * (t - t1)), v, false);
+    }
+    return { a, W: F * d, v, Ec: F * d, tSuelta: t1, duracion: t2, en };
+  }
+
+  // Tobogán sin roce: baja por el perfil (forma, altura h, largo horizontal L) desde el reposo y sigue por un piso de largo
+  // `piso` a la rapidez de abajo. en(t): X (desde lo alto), y, rapidez, inclinación del camino (grados, bajando) y Ep, Ec.
+  function deslizar(o) {
+    const g = o.g || G, m = positivo(o.m, 'masa'), h = positivo(o.h, 'altura'), L = o.L || 3, piso = positivo(o.piso || 0, 'largo del piso');
+    const p = perfil(o.forma || 'curva', h, L), rec = recorrido(p, o.n || 600, g);
+    if (!rec.llega) throw new Error('el cuerpo no pasa el tobogán');
+    const pts = rec.puntos, t1 = rec.tiempo, v1 = rec.vFinal, dur = t1 + (piso > 0 ? piso / v1 : 0), dx = L / 2000;
+    const incl = X => Math.atan2(p.y(Math.max(0, X - dx)) - p.y(Math.min(L, X + dx)), Math.min(L, X + dx) - Math.max(0, X - dx)) * 180 / Math.PI;
+    const estado = (X, y, v, ang, fase) => ({ X, y, v, ang, Ep: m * g * y, Ec: 0.5 * m * v * v, fase });
+    function en(t) {
+      t = Math.max(0, Math.min(dur, t));
+      if (t <= t1) {
+        let lo = 0, hi = pts.length - 1;
+        while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid].t <= t) lo = mid; else hi = mid; }
+        const A = pts[lo], B = pts[hi], f = B.t > A.t ? (t - A.t) / (B.t - A.t) : 0;
+        const X = A.x + (B.x - A.x) * f, y = p.y(X);
+        return estado(X, y, rapidez(h, y, 0, g), incl(X), 'baja');
+      }
+      return estado(L + v1 * (t - t1), 0, v1, 0, 'piso');
+    }
+    return { E: m * g * h, perfil: p, L, piso, tAbajo: t1, vAbajo: v1, duracion: dur, en };
+  }
+
+  // Bajada por una rampa recta (ángulo o inclinacion, altura h) con roce μ, desde el reposo: aceleración pareja
+  // a = g · (sen θ − μ · cos θ). Si a ≤ 0, el cuerpo no arranca. en(t): lo recorrido s, la posición (X horizontal desde lo
+  // alto, y), la rapidez, Ep, Ec y el calor Q = f · s.
+  function rampaRoce(o) {
+    const g = o.g || G, m = positivo(o.m, 'masa'), h = positivo(o.h, 'altura'), mu = positivo(o.mu || 0, 'coeficiente de roce');
+    const { sen, cos } = inclinacionDe(o);
+    if (!(sen > 0)) throw new Error('la rampa debe estar inclinada');
+    const Lr = h / sen, N = m * g * cos, f = mu * N, a = g * (sen - mu * cos), E = m * g * h;
+    const desliza = a > EPS, tAbajo = desliza ? Math.sqrt(2 * Lr / a) : Infinity;
+    const estado = s => { const v = desliza ? Math.sqrt(2 * a * s) : 0, y = h - s * sen;
+      return { s, X: s * cos, y, v, Ep: m * g * y, Ec: 0.5 * m * v * v, Q: f * s, fase: s >= Lr - EPS ? 'abajo' : 'baja' }; };
+    const en = t => (desliza ? estado(Math.min(Lr, a * Math.max(0, t) ** 2 / 2)) : estado(0));
+    return { L: Lr, N, f, a, E, Qt: desliza ? f * Lr : 0, EcAbajo: desliza ? E - f * Lr : 0, vAbajo: desliza ? Math.sqrt(2 * a * Lr) : 0, desliza, tAbajo, en };
+  }
+
+  // El montacargas de potencia(), instante a instante: la carga sube a rapidez constante y se queda arriba al llegar.
+  // en(s): altura de la carga y trabajo hecho hasta el segundo s.
+  function subida(o) {
+    const r = potencia(o), g = o.g || G;
+    return Object.assign(r, { en: s => { const y = Math.min(o.h, r.v * Math.max(0, s)); return { y, W: o.m * g * y, llego: s >= o.t - EPS }; } });
+  }
+
   return { G, notable, perfil, rapidez, recorrido, rampaResorte, movimiento, energias, trabajos, trabajoArea, trabajoResorte, potencia, lanzamiento,
-    validarGrafica, fuerzaEn, areaPartes, trabajoHasta, fuerzaVariable, recorridoFuerza, resorteArea, pista };
+    validarGrafica, fuerzaEn, areaPartes, trabajoHasta, fuerzaVariable, recorridoFuerza, resorteArea,
+    jalon, empujon, deslizar, rampaRoce, subida, pista };
 });

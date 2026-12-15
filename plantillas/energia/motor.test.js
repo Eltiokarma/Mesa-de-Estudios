@@ -358,3 +358,57 @@ test('pista: rechaza una altura que no cabe en la rampa, o nula', () => {
   assert.throws(() => motor.pista({ m: 1, h: 0, mu: 0 }), /mayor que cero/);
   assert.throws(() => motor.pista({ m: 1, h: 2, mu: -0.1 }), /inválido/);
 });
+
+// 8. Escenas que se mueven (escena 1.0 de la teoría, 15 dic 2026): cada cuadro conserva lo que debe conservar.
+test('rampaRoce: en cada instante Ep + Ec + calor = m·g·h, y abajo llega E − μ·N·L', () => {
+  for (const [h, mu, ang] of [[2, 0, 37], [3, 0.15, 37], [5, 0.3, 37], [4, 0.45, 37], [3, 0.3, 53]]) {
+    const r = motor.rampaRoce({ m: 2, h, mu, angulo: ang });
+    assert.ok(r.desliza);
+    for (let j = 0; j <= 100; j++) {
+      const e = r.en(r.tAbajo * j / 100);
+      cerca(e.Ep + e.Ec + e.Q, r.E, `h = ${h}, μ = ${mu}: energía en t`, 1e-9);
+    }
+    const fin = r.en(r.tAbajo + 5);
+    cerca(fin.y, 0, 'termina abajo'); cerca(fin.Ec, r.EcAbajo, 'Ec abajo'); cerca(fin.Q, r.Qt, 'calor total');
+    cerca(r.Qt, mu * 2 * motor.G * motor.notable(ang).cos * h / motor.notable(ang).sen, 'calor = μ·m·g·cos θ · h/sen θ');
+    assert.equal(fin.fase, 'abajo');
+  }
+  // Demasiado áspera: no arranca y no inventa movimiento.
+  const q = motor.rampaRoce({ m: 2, h: 3, mu: 0.8, angulo: 37 });
+  assert.equal(q.desliza, false); cerca(q.en(3).s, 0, 'no se mueve');
+});
+
+test('deslizar: sin roce, Ep + Ec = m·g·h en todo el tobogán y el piso; la rapidez abajo no depende de la forma', () => {
+  for (const forma of ['recta', 'curva']) for (const h of [1.25, 1.8, 3.2, 5]) {
+    const r = motor.deslizar({ m: 30, h, L: 1.2 * h + 1.5, piso: 2, forma });
+    for (let j = 0; j <= 120; j++) { const e = r.en(r.duracion * j / 120); cerca(e.Ep + e.Ec, 30 * motor.G * h, `${forma}, h = ${h}`, 1e-6); }
+    cerca(r.vAbajo ** 2, 2 * motor.G * h, `${forma}: v² abajo`);
+    const fin = r.en(r.duracion);
+    cerca(fin.X, r.L + 2, 'llega al final del piso', 1e-9); assert.equal(fin.fase, 'piso');
+    // la inclinación del camino es la de la pendiente: arriba, la más empinada de la curva; en el piso, cero
+    assert.ok(r.en(0).ang > 0); cerca(fin.ang, 0, 'piso plano');
+  }
+});
+
+test('empujon: el trabajo de F es la Ec en cada instante (W6) y después de soltar no cambia', () => {
+  for (const [F, d] of [[10, 1], [30, 3], [40, 4], [20, 2]]) {
+    const r = motor.empujon({ m: 20, F, d, piso: 6 });
+    for (let j = 0; j <= 100; j++) { const e = r.en(r.duracion * j / 100); cerca(e.W, e.Ec, `F = ${F}, d = ${d}`, 1e-9); }
+    cerca(r.en(r.tSuelta).x, d, 'suelta al recorrer d', 1e-9);
+    cerca(r.en(r.duracion).x, 6, 'llega al final', 1e-9);
+    cerca(r.v, Math.sqrt(2 * F * d / 20), 'v = √(2W/m)');
+    assert.equal(r.en(r.tSuelta + 0.01).empuja, false);
+  }
+});
+
+test('jalon y subida: el trabajo crece en proporción a lo avanzado y llega al total', () => {
+  const j = motor.jalon({ F: 50, angulo: 53, d: 5 });
+  cerca(j.W, 150, 'W = 50 · 5 · 0,6'); cerca(j.en(2).W, 60, 'W hasta 2 m'); cerca(j.en(9).W, 150, 'no pasa de d');
+  cerca(motor.jalon({ F: 30, angulo: 90, d: 5 }).W, 0, 'de lado no trabaja');
+  for (const t of [10, 20, 25, 40, 50]) {
+    const s = motor.subida({ m: 50, h: 10, t });
+    cerca(s.en(t / 2).W, 2500, `t = ${t}: a la mitad del tiempo, la mitad del trabajo`);
+    cerca(s.en(t + 3).y, 10, 'se queda arriba'); assert.equal(s.en(t).llego, true); assert.equal(s.en(t / 2).llego, false);
+    cerca(s.Putil, 5000 / t, 'P = W / t');
+  }
+});
