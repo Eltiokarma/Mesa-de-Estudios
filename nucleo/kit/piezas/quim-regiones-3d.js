@@ -9,7 +9,8 @@
  * datos = {
  *   pares:    [[x, y, z]],                 // direcciones unitarias de los pares libres (ejes del motor de enlace)
  *   enlaces:  [[x, y, z]],                 // direcciones unitarias de los enlaces (cada uno con su átomo)
- *   menor:    { i, j, grados } | null,     // el menor ángulo entre dos enlaces (índices en enlaces): el arco turquesa
+ *   menor:    { i, j, grados, empates } | null,  // el menor ángulo entre dos enlaces (índices en enlaces): el arco
+ *                                          // turquesa; empates: las parejas que miden lo mismo (se marca la que mejor se ve)
  *   texto:    '107,1°',                    // el rótulo del arco (opcional; sin él, los grados con un decimal)
  *   empujada: k,                           // opcional: la región corrida al empezar (índice en [pares…, enlaces…])
  *   vista:    { giro, inclinacion },       // opcional (25°, 15°)
@@ -56,6 +57,21 @@
     return Array.from({ length: k + 1 }, (_, q) => { const s = th * q / k; return [0, 1, 2].map(i => r * (Math.cos(s) * a[i] + Math.sin(s) * e[i])); });
   }
 
+  // La pareja del arco: entre las que miden lo mismo (menor.empates), la que en la vista de partida se ve más de frente
+  // y más adelante (así el arco no queda de canto ni detrás del átomo central).
+  function parDe(d) {
+    const m = d.menor;
+    if (!m) return null;
+    const v = vistaDe(d), cand = (m.empates && m.empates.length ? m.empates : [[m.i, m.j]]).filter(([i, j]) => d.enlaces[i] && d.enlaces[j]);
+    let mejor = null, nota = -Infinity;
+    for (const [i, j] of cand) {
+      const a = d.enlaces[i], b = d.enlaces[j], n = girar(norm(cruz(a, b)), v.giro, v.inclinacion), c = girar(norm([a[0] + b[0], a[1] + b[1], a[2] + b[2]]), v.giro, v.inclinacion);
+      const x = Math.abs(n[2]) + 0.3 * c[2];
+      if (x > nota + 1e-9) { nota = x; mejor = [i, j]; }
+    }
+    return mejor;
+  }
+
   function alt(d) {
     if (d.alt) return d.alt;
     const n = d.enlaces.length, m = d.pares.length;
@@ -72,8 +88,9 @@
     cosas.push({ z: 0, tipo: 'central', a: p2([0, 0, 0]) });
     cosas.sort((x, y) => x.z - y.z);
     let arcoP = null;
-    if (d.menor && d.enlaces[d.menor.i] && d.enlaces[d.menor.j]) {
-      const pts = arco(d.enlaces[d.menor.i], d.enlaces[d.menor.j], R_ARCO).map(p2), mid = pts[Math.floor(pts.length / 2)];
+    const par = parDe(d);
+    if (par) {
+      const pts = arco(d.enlaces[par[0]], d.enlaces[par[1]], R_ARCO).map(p2), mid = pts[Math.floor(pts.length / 2)];
       const c = p2([0, 0, 0]), dx = mid[0] - c[0], dy = mid[1] - c[1], l = Math.hypot(dx, dy) || 1;
       arcoP = { pts, rot: [mid[0] + dx / l * 22, mid[1] + dy / l * 22] };
     }
@@ -115,7 +132,7 @@
       p.e1.position.copy(w).multiplyScalar(R_PAR + 0.08).add(lado); p.e2.position.copy(w).multiplyScalar(R_PAR + 0.08).sub(lado);
     });
     if (u.arco && d.menor) {
-      const a = d.enlaces[d.menor.i], b = d.enlaces[d.menor.j], pts = arco(a, b, R_ARCO), th = rad(d.menor.grados);
+      const [pi, pj] = parDe(d), a = d.enlaces[pi], b = d.enlaces[pj], pts = arco(a, b, R_ARCO), th = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
       // Un toro con su arco: se rehace solo la geometría (pocos vértices), no la escena.
       if (Math.abs(u.arco.userData.th - th) > 1e-4) {
         u.arco.geometry.dispose();

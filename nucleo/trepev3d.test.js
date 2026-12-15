@@ -159,9 +159,15 @@ test('estado: interpola entre cuadros, lee el menor ángulo entre enlaces y resp
   const fin = T.estado({ n: 3, m: 1, t: 100 });
   cerca(fin.menor.grados, fin.final, 1e-4, 'al final, el ángulo de la forma final');
   assert.equal(fin.regiones, 'tetraédrica');
+  assert.equal(fin.menor.empates.length, 3);                               // las tres parejas H–N–H miden lo mismo
+  assert.equal(T.estado({ n: 6, m: 0, t: 100 }).menor.empates.length, 12);  // las doce de 90° del octaedro
   assert.equal(fin.forma, 'piramidal trigonal');
   // Al empezar juntas, el ángulo es mucho menor que el final: se ve abrirse.
   assert.ok(T.estado({ n: 4, m: 0, t: 0 }).menor.grados < 40);
+  // Del 75 % en adelante ya están quietas: la forma final se alcanza a ver antes de que la animación vuelva a empezar.
+  assert.deepEqual(T.camino(2, 2, 'juntas', 0).cuadros[75], T.camino(2, 2, 'juntas', 0).cuadros[100]);
+  assert.ok(T.estado({ n: 2, m: 2, t: 75 }).quieto);
+  assert.equal(T.estado({ n: 2, m: 2, t: 40 }).quieto, false);
   const r = T.estado({ n: 6, m: 2, t: 100 });
   assert.equal(r.m, 0);
   assert.equal(r.recorte, true);

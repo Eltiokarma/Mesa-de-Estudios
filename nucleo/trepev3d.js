@@ -30,8 +30,8 @@
  *                                  hoja, con un empujón mínimo hacia afuera), 'juntas' (todas apretadas en un casquete, como un paraguas
  *                                  cerrado), 'par' (el par libre número cual, corrido hacia su vecino) o 'atomo' (el enlace
  *                                  número cual, corrido); termina en equilibrio(n, m). Sin pares libres, 'par' es 'atomo'.
- *   estado({ n, m, desde, cual, t }) → todo lo que dibuja la pieza y lee la mesa, con t de 0 a 100 (% del reacomodo):
- *                                  { n, m, recorte, pares, enlaces, menor: { i, j, grados }, final, regiones, forma, AXE,
+ *   estado({ n, m, desde, cual, t }) → todo lo que dibuja la pieza y lee la mesa, con t de 0 a 100 (% del reacomodo; del 75 al 100, ya quietas):
+ *                                  { n, m, recorte, pares, enlaces, menor: { i, j, grados, empates }, final, regiones, forma, AXE,
  *                                  dominios, quieto, empujada }
  * Ejes: los del motor de enlace (y hacia arriba, z hacia quien mira).
  */
@@ -140,6 +140,11 @@
       const g = grados(dirs[i], dirs[j]);
       if (!r || g < r.grados - 1e-9) r = { i: i - m, j: j - m, grados: g };
     }
+    // empates: las parejas que miden lo mismo (a 0,5°), para que la pieza marque la que mejor se ve.
+    if (r) {
+      r.empates = [];
+      for (let i = m; i < dirs.length; i++) for (let j = i + 1; j < dirs.length; j++) if (grados(dirs[i], dirs[j]) < r.grados + 0.5) r.empates.push([i - m, j - m]);
+    }
     return r;
   }
 
@@ -183,8 +188,9 @@
   }
 
   // El camino, en 101 cuadros. Se reparte por lo que recorren las regiones (no por pasos de la bajada, que al final son
-  // diminutos) y con salida rápida y llegada suave: el cuadro t toma el recorrido 1 − (1 − t)².
-  const memoCam = new Map();
+  // diminutos) y con salida rápida y llegada suave: el cuadro t toma el recorrido 1 − (1 − t/75)². Del 75 al 100 % ya
+  // están quietas, para que la forma final se alcance a ver antes de que la animación vuelva a empezar.
+  const LLEGA = 75, memoCam = new Map();
   function claveDesde(n, m, desde, cual) {
     if (desde === 'papel') return { desde, cual: 0 };
     if (desde !== 'par' && desde !== 'atomo') return { desde: 'juntas', cual: 0 };
@@ -205,12 +211,12 @@
     const S = s[s.length - 1] || 1, cuadros = [];
     let j = 0;
     for (let t = 0; t <= CUADROS; t++) {
-      const meta = S * (1 - (1 - t / CUADROS) ** 2);
+      const meta = S * (1 - (1 - Math.min(1, t / LLEGA)) ** 2);
       while (j < raw.length - 2 && s[j + 1] < meta) j++;
       const f = s[j + 1] > s[j] ? Math.max(0, Math.min(1, (meta - s[j]) / (s[j + 1] - s[j]))) : 1;
       cuadros.push(raw[j].map((u, q) => norm([u[0] + f * (raw[j + 1][q][0] - u[0]), u[1] + f * (raw[j + 1][q][1] - u[1]), u[2] + f * (raw[j + 1][q][2] - u[2])])));
     }
-    cuadros[CUADROS] = raw[raw.length - 1];
+    for (let t = LLEGA; t <= CUADROS; t++) cuadros[t] = raw[raw.length - 1];
     const out = { cuadros, empujada: a.empujada, desde: c.desde, cual: c.cual, pasos: r.pasos };
     memoCam.set(k, out);
     return out;
