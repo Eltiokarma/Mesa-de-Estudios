@@ -8,8 +8,15 @@
  *     plano(datos, estado) → SVG          respaldo: mientras carga, sin WebGL 2, si el equipo corta el 3D
  *     vista(datos) → { giro, inclinacion } vista de partida, en grados (la de «Vista inicial»)
  *     clave(datos) → texto                 si cambia, se vuelve a la vista de partida (otra molécula, otro sólido)
- *     construir(T, grupo, datos, estado, h) → { tocables?: [Object3D], aria?: texto }
- *                                          arma la escena dentro de `grupo` (se limpia sola antes de cada cambio)
+ *     construir(T, grupo, datos, estado, h) → { tocables?: [Object3D], manijas?: [Object3D], aria?: texto }
+ *                                          arma la escena dentro de `grupo` (se limpia sola antes de cada cambio).
+ *                                          manijas (Mesa 1.0, 15 dic 2026): objetos que se arrastran en vez de girar la
+ *                                          figura; cada uno con userData.arrastre = '<id>'. Al arrastrar, el dedo se
+ *                                          sigue sobre el plano de la manija (normal +z del grupo, o userData.normal) y
+ *                                          el elemento donde se montó la pieza recibe el evento «kit3d:arrastra» con
+ *                                          detail { id, punto: { x, y, z } (coordenadas del grupo), fin }. El juego
+ *                                          (app/teoria.js) lo pasa a mover(punto, valores) del arrastre 3D de la mesa
+ *                                          (arrastres3d), que da los controles nuevos: la pieza no calcula nada.
  *     tocar?(objeto) → texto               qué decir cuando el alumno toca un objeto sin arrastrar
  *     forma?(datos, estado) → texto        con mover: mientras la forma no cambie, cada cambio de datos (un cuadro de
  *     mover?(T, grupo, datos, estado, h)   la animación) mueve lo que ya está armado en vez de rearmar la escena
@@ -73,7 +80,7 @@
   };
   const varCss = (n, porDefecto) => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim() || porDefecto;
 
-  function vivo(caja, spec, op, perdido) {
+  function vivo(caja, spec, op, perdido, destino) {
     const T = root.THREE, ah = ahorro();
     const cv = document.createElement('canvas');
     cv.className = 'kit-3d-lienzo';
@@ -107,7 +114,7 @@
     escena.add(new T.HemisphereLight(0xffffff, 0xd9cfc6, 1.7));
     const sol = new T.DirectionalLight(0xffffff, 1.3); sol.position.set(3, 5, 6); escena.add(sol);
     let grupo = new T.Group(); escena.add(grupo);
-    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], formaActual = null;
+    let vista = { giro: 30, inclinacion: 20 }, giro = 30, inc = 20, tocables = [], manijas = [], formaActual = null;
     const SEG = ah ? 12 : 24;
 
     let pend = false;
@@ -180,13 +187,13 @@
     function limpiar() {
       escena.remove(grupo);
       grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-      grupo = new T.Group(); escena.add(grupo); tocables = [];
+      grupo = new T.Group(); escena.add(grupo); tocables = []; manijas = [];
       capaEtq.innerHTML = ''; etiquetas = [];
     }
     function poner(d, e) {
       limpiar();
       const r = spec.construir(T, grupo, d, e || {}, h) || {};
-      tocables = r.tocables || [];
+      tocables = r.tocables || []; manijas = r.manijas || [];
       cv.setAttribute('aria-label', `${r.aria || ''} Gírala con el dedo o con las flechas del teclado; con + y − se acerca.`.trim());
       pedir();
     }
@@ -209,15 +216,44 @@
     }, { passive: false });
 
     // Girar con un dedo, acercar con dos; tocar sin arrastrar dice qué es (spec.tocar).
-    const dedos = new Map(); let pellizco = null, abajo = null;
+    const dedos = new Map(); let pellizco = null, abajo = null, agarre = null;
     const ray = new T.Raycaster(), ptr = new T.Vector2();
+    // Rayo de la cámara por el punto del dedo, con la figura en su giro actual.
+    const rayoDe = ev => {
+      const r = cv.getBoundingClientRect();
+      ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      grupo.rotation.set(rad(inc), rad(giro), 0, 'XYZ'); grupo.updateMatrixWorld(true);
+      ray.setFromCamera(ptr, camara);
+      return ray;
+    };
+    // Manijas 3D: el dedo sobre una manija la arrastra por su plano (en coordenadas del grupo) en vez de girar.
+    const avisar = (id, punto, fin) => (destino || caja).dispatchEvent(new CustomEvent('kit3d:arrastra', { bubbles: true, detail: { id, punto, fin } }));
+    const enPlano = ev => {
+      if (!agarre) return null;
+      const r = rayoDe(ev).ray.clone().applyMatrix4(grupo.matrixWorld.clone().invert());
+      const p = r.intersectPlane(agarre.plano, new T.Vector3());
+      return p ? { x: p.x, y: p.y, z: p.z } : null;
+    };
     cv.addEventListener('pointerdown', ev => {
       dedos.set(ev.pointerId, ev); cv.setPointerCapture(ev.pointerId);
-      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; return; }
+      if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), dist }; abajo = null; agarre = null; return; }
+      if (manijas.length) {
+        const hit = rayoDe(ev).intersectObjects(manijas, true)[0];
+        let o = hit && hit.object; while (o && !manijas.includes(o)) o = o.parent;
+        if (o && o.userData.arrastre) {
+          const n = new T.Vector3(...(o.userData.normal || [0, 0, 1])).normalize();
+          const local = grupo.worldToLocal(hit.point.clone());
+          agarre = { id: ev.pointerId, que: o.userData.arrastre, plano: new T.Plane().setFromNormalAndCoplanarPoint(n, local) };
+          abajo = null; cv.classList.add('arrastrando');
+          const p = enPlano(ev); if (p) avisar(agarre.que, p, false);
+          return;
+        }
+      }
       abajo = { x: ev.clientX, y: ev.clientY, g: giro, i: inc, movio: false };
     });
     cv.addEventListener('pointermove', ev => {
       if (dedos.has(ev.pointerId)) dedos.set(ev.pointerId, ev);
+      if (agarre && ev.pointerId === agarre.id) { const p = enPlano(ev); if (p) avisar(agarre.que, p, false); return; }
       if (pellizco && dedos.size === 2) {
         const [a, b] = [...dedos.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         if (pellizco.d > 0) { dist = Math.max(DMIN, Math.min(DMAX, pellizco.dist * pellizco.d / Math.max(1, d))); pedir(); }
@@ -231,6 +267,7 @@
     });
     const soltarDedo = ev => {
       dedos.delete(ev.pointerId); if (dedos.size < 2) pellizco = null;
+      if (agarre && ev.pointerId === agarre.id) { const que = agarre.que; agarre = null; cv.classList.remove('arrastrando'); avisar(que, null, true); return; }
       const fue = abajo; abajo = null;
       if (!fue || fue.movio || ev.type === 'pointercancel' || !tocables.length) return;
       const r = cv.getBoundingClientRect();
@@ -276,7 +313,7 @@
         + (cortado ? '<button type="button" class="btn borde kit-3d-volver">Volver al 3D</button>' : '');
     };
     const armar = () => {
-      try { v = vivo(caja, spec, op, perdido); cortado = false; aviso = ''; if (datos) v.poner(datos, estado, true); return true; }
+      try { v = vivo(caja, spec, op, perdido, el); cortado = false; aviso = ''; if (datos) v.poner(datos, estado, true); return true; }
       catch (e) { v = null; return false; }
     };
     function perdido() {
