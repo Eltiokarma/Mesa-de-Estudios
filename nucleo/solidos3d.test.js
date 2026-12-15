@@ -154,3 +154,64 @@ test('tres pirámides llenan la caja: cada una abc/3, aunque tengan formas disti
   const t = S.poliedro('tetraedro'), a = largo(resta(t.vertices[0], t.vertices[1]));
   assert.ok(casi(S.volumen(t), a ** 3 / (6 * Math.SQRT2), 1e-9));
 });
+
+test('familias con base de n lados: las cuentas de libro y Euler, de 3 a 12 lados', () => {
+  const libro = { prisma: n => [n + 2, 2 * n, 3 * n], piramide: n => [n + 1, n + 1, 2 * n], bipiramide: n => [2 * n, n + 2, 3 * n] };
+  for (const [tipo, f] of Object.entries(libro)) for (let n = 3; n <= 12; n++) {
+    const P = S.familia(tipo, n), c = S.conteo(P);
+    assert.deepEqual([c.C, c.V, c.A], f(n), `${tipo} ${n}`);
+    assert.ok(largo(centro(P.vertices)) < 1e-9, `${tipo} ${n}: centrado`);
+  }
+  assert.match(S.familia('prisma', 5).nombre, /^prisma de base pentagonal$/);
+  assert.match(S.familia('bipiramide', 11).nombre, /^bipirámide con base de 11 lados$/);
+  assert.throws(() => S.familia('prisma', 2));
+  // Desarrollo del prisma de la familia: plano en t = 0 y armado en t = 1.
+  const P = S.apoyar(S.familia('prisma', 5)), d0 = S.desarrollo(P, 0), y0 = d0.caras[d0.raiz][0][1];
+  for (const f of d0.caras) for (const p of f) assert.ok(Math.abs(p[1] - y0) < 1e-7);
+});
+
+test('polígonos en un vértice: lado 1, ángulo interior en el vértice, hueco 360° − m·α y cierre exacto', () => {
+  const interior = n => 180 * (n - 2) / n;
+  for (const n of [3, 4, 5, 6]) for (let m = 3; m <= 6; m++) for (const s of [0, 0.4, 1]) {
+    const v = S.vertice(n, m, s), dos = (a, b) => largo(resta(a, b));
+    assert.equal(v.piezas.length, m);
+    assert.ok(casi(v.suma, m * interior(n), 1e-9));
+    for (const [k, f] of v.piezas.entries()) {
+      assert.equal(f.length, n);
+      f.forEach((p, i) => assert.ok(casi(dos(p, f[(i + 1) % n]), 1, 1e-9), `${n},${m}: lado`));
+      // Su ángulo en O es el interior, y sus dos lados en O van por los rayos k y k + 1.
+      const a = unit(f[1]), b = unit(f[n - 1]);
+      assert.ok(casi(Math.acos(punto(a, b)) * 180 / Math.PI, interior(n), 1e-7), `${n},${m}: ángulo en O`);
+      assert.ok(dos(f[1], v.rayos[k]) < 1e-9 && dos(f[n - 1], v.rayos[k + 1]) < 1e-9, `${n},${m}: rayos`);
+      // Cada pieza es plana.
+      const nr = unit(cruz(f[1], f[n - 1]));
+      for (const p of f) assert.ok(Math.abs(punto(nr, p)) < 1e-9, `${n},${m}: pieza plana`);
+    }
+    if (v.cierra) {
+      if (s === 0) assert.ok(casi(v.hueco, 360 - m * interior(n), 1e-7), `${n},${m}: hueco plano`);
+      if (s === 1) assert.ok(dos(v.rayos[0], v.rayos[m]) < 1e-9, `${n},${m}: el hueco no se cierra`);
+      else assert.ok(dos(v.rayos[0], v.rayos[m]) > 1e-3, `${n},${m}: cerrado antes de tiempo`);
+    } else {
+      assert.ok(m * interior(n) >= 360 - 1e-9 && v.hueco === 0 && v.solido === null);
+      for (const f of v.piezas) for (const p of f) assert.ok(Math.abs(p[1]) < 1e-9, `${n},${m}: con 360° o más queda plano`);
+    }
+  }
+  // Solo cinco cierran: los cinco poliedros regulares.
+  const cierran = [];
+  for (const n of [3, 4, 5, 6]) for (let m = 3; m <= 6; m++) if (S.vertice(n, m, 1).cierra) cierran.push(`${n},${m}:${S.vertice(n, m, 1).solido}`);
+  assert.deepEqual(cierran.sort(), ['3,3:tetraedro', '3,4:octaedro', '3,5:icosaedro', '4,3:cubo', '5,3:dodecaedro']);
+});
+
+test('el vértice cerrado es un vértice del poliedro regular: sus piezas son las caras que llegan al ápice', () => {
+  for (const [n, m] of [[3, 3], [4, 3], [3, 4], [5, 3], [3, 5]]) {
+    const v = S.vertice(n, m, 1), P = S.solidoDeVertice(n, m), W = P.vertices;
+    assert.equal(P.id, v.solido);
+    assert.ok(largo(W[P.apice]) < 1e-9);
+    assert.ok(W.every((p, i) => i === P.apice || p[1] < 0), `${P.id}: el resto queda abajo`);
+    S.aristas(P).forEach(([a, b]) => assert.ok(casi(largo(resta(W[a], W[b])), 1, 1e-9), `${P.id}: arista 1`));
+    const delApice = P.caras.filter(f => f.includes(P.apice)).map(f => f.map(i => W[i]));
+    assert.equal(delApice.length, m);
+    for (const f of v.piezas) assert.ok(delApice.some(g => f.every(p => g.some(q => largo(resta(p, q)) < 1e-7))), `${P.id}: pieza sin cara`);
+  }
+  assert.equal(S.solidoDeVertice(6, 3), null);
+});
