@@ -83,6 +83,12 @@
  *                               r = diasMes − 28.
  *   agujas(minutos)             el reloj a 'minutos' desde las 12:00 (se toma mod 720): { H (0 a 11), M, horario, minutero,
  *                               menor, formula } (para dibujar y arrastrar el minutero).
+ *   minutosAlArrastrar({ antes, x, y })  el minutero arrastrado (Mesa 1.0, 15 dic 2026): (x, y) es el punto de la esfera
+ *                               donde está el dedo (centro en 0, el 12 hacia +y, el 3 hacia +x). El minutero apunta ahí:
+ *                               { grados (desde el 12, en sentido horario, 0 a 360), M (0 a 60), minutos }; minutos (0 a
+ *                               720) es la hora con ese minutero más cercana a 'antes' (minutos desde las 12:00): al pasar
+ *                               el 12 hacia adelante, la hora sube; hacia atrás, baja. El horario lo sigue solo (agujas).
+ *                               En el centro (x = y = 0) no hay dirección: devuelve 'antes'.
  *   sumarDias(f, n)             la fecha { a, m, d } que cae n días después de f (n negativo: antes).
  *   reloj12(minutos)            { h (1 a 12), m (0 a 59, entero o con fracción), sufijo: 'a. m.' | 'p. m.' } de una hora
  *                               del día en minutos (se toma mod 1440).
@@ -364,6 +370,18 @@
     const P = posiciones({ H, M }), A = angulo({ H, M });
     return { H, M, horario: P.horario, minutero: P.minutero, menor: A.menor, formula: A.formula };
   }
+  // El minutero sigue al dedo; la hora es la más cercana a la de antes, en el ciclo de 12 h (720 min).
+  function minutosAlArrastrar(o) {
+    const antes = mod(numero(o.antes, 'los minutos de antes'), 720), x = numero(o.x, 'x'), y = numero(o.y, 'y');
+    if (Math.hypot(x, y) < EPS) return { grados: limpio(mod(6 * mod(antes, 60), 360)), M: limpio(mod(antes, 60)), minutos: limpio(antes) };
+    const grados = limpio(mod(Math.atan2(x, y) * 180 / Math.PI, 360)), M = limpio(grados / 6);
+    let mejor = null, dist = Infinity;
+    for (let h = 0; h < 12; h++) {
+      const t = 60 * h + M, d = Math.min(mod(t - antes, 720), mod(antes - t, 720));
+      if (d < dist - EPS) { mejor = t; dist = d; }
+    }
+    return { grados, M, minutos: limpio(mejor) };
+  }
   // Inversa de ordinal (algoritmo de días civiles).
   function sumarDias(f, n) {
     fecha(f, 'la fecha'); numero(n, 'los días', { entero: true });
@@ -382,5 +400,5 @@
   }
 
   return { DIAS, fraccion, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
-    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, sumarDias, reloj12 };
+    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, minutosAlArrastrar, sumarDias, reloj12 };
 });

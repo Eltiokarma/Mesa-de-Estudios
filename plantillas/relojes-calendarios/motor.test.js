@@ -256,3 +256,33 @@ test('papel.json: entre 5 y 10 problemas, con respuesta, pasos y verificación',
 for (const p of (papel && papel.problemas) || []) test(`papel ${p.id}: la respuesta coincide con el motor`, () => {
   for (const v of p.verificar) comprobar(v.fn, v.args, v.espera, p.id);
 });
+
+// ---------- Mesa «El reloj de pared» (Mesa 1.0, 15 dic 2026) ----------
+// Casos verificados a mano (y con Fraction de python3): ángulo menor = mín(|30H − 5,5M|, 360 − |30H − 5,5M|).
+test('mesa del reloj de pared: las agujas de cuatro horas conocidas (verificadas a mano)', () => {
+  comprobar('agujas', [180], { H: 3, M: 0, horario: 90, minutero: 0, menor: 90 }, '3:00');
+  comprobar('agujas', [610], { H: 10, M: 10, horario: 305, minutero: 60, menor: 115 }, '10:10');
+  comprobar('agujas', [150], { H: 2, M: 30, horario: 75, minutero: 180, menor: 105 }, '2:30 (no 120°)');
+  comprobar('agujas', [720], { H: 0, M: 0, menor: 0 }, '12:00 al final de la vuelta');
+  // Entre las 2 y las 3 se superponen a las 2:10 10/11 = 1440/11 min (5,5·t = 720).
+  comprobar('coincidencias', [{ horas: 12, tipo: 'superpuestas' }], { veces: 11, 'instantes.2': 1440 / 11 }, 'superpuestas');
+  assert.ok(motor.agujas(1440 / 11).menor < 1e-9);
+});
+
+test('minutosAlArrastrar: el minutero va adonde está el dedo y la hora sigue a la de antes', () => {
+  comprobar('minutosAlArrastrar', [{ antes: 170, x: 1, y: 0 }], { grados: 90, M: 15, minutos: 195 }, 'de 2:50 al 3: pasa el 12, 3:15');
+  comprobar('minutosAlArrastrar', [{ antes: 10, x: 0, y: -1 }], { grados: 180, M: 30, minutos: 30 }, 'de 12:10 al 6: 12:30');
+  comprobar('minutosAlArrastrar', [{ antes: 5, x: -1, y: 0 }], { grados: 270, M: 45, minutos: 705 }, 'de 12:05 hacia atrás al 9: 11:45');
+  comprobar('minutosAlArrastrar', [{ antes: 718, x: 0, y: 1 }], { grados: 0, M: 0, minutos: 0 }, 'de 11:58 al 12: las 12:00');
+  comprobar('minutosAlArrastrar', [{ antes: 200, x: 0, y: 0 }], { minutos: 200 }, 'dedo en el centro');
+  // Propiedad: el minutero de la hora que da apunta al dedo, y la hora no salta más de media hora.
+  let s = 7; const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  for (let k = 0; k < 500; k++) {
+    const antes = Math.floor(r() * 720), a = r() * 2 * Math.PI, x = Math.sin(a), y = Math.cos(a);
+    const { minutos } = motor.minutosAlArrastrar({ antes, x, y });
+    const g = motor.agujas(minutos).minutero, objetivo = (a * 180 / Math.PI) % 360;
+    assert.ok(Math.min(Math.abs(g - objetivo), 360 - Math.abs(g - objetivo)) < 1e-6, `minutero ${g} ≠ ${objetivo}`);
+    const salto = Math.min(Math.abs(minutos - antes), 720 - Math.abs(minutos - antes));
+    assert.ok(salto <= 30 + 1e-9, `de ${antes} a ${minutos}`);
+  }
+});
