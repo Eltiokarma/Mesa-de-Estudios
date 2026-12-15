@@ -100,7 +100,7 @@
       m.position.set(...c); m.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...pl.n));
       cuerpo.add(m);
     }
-    // El rótulo va sobre la cara nueva del primer corte: la esquina de adelante y arriba, que en la vista de partida se
+    // El rótulo va encima de la cara nueva del primer corte: la esquina de adelante y arriba, que en la vista de partida se
     // ve siempre (la del último corte puede quedar atrás).
     const ult = (prof[u.orden[0]] || 0) > 1e-9 ? u.orden[0] : undefined;
     const k = ult === undefined ? -1 : r.caras.findIndex((f, j) => r.nuevas[j] && r.planos.some(pl => pl.vertice === ult
@@ -109,7 +109,7 @@
       if (k < 0) u.etq.style.visibility = 'hidden';
       else {
         const c = centro(r.caras[k].map(i => V[i])), pl = r.planos.find(x => x.vertice === ult);
-        h.moverEtiqueta(u.etq, new T.Vector3(...suma(suma(c, por(pl.n, 0.3)), [0, 0.5, 0])), 'cara nueva');
+        h.moverEtiqueta(u.etq, new T.Vector3(...suma(c, por(pl.n, 0.3))), 'cara nueva');
         u.etq.style.visibility = '';
       }
     }
