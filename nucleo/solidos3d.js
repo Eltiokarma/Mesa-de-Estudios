@@ -6,6 +6,10 @@
  *   poliedro(id) → { id, nombre, vertices: [[x, y, z]], caras: [[índices en orden, vistos desde afuera]] }
  *                  centrado en el promedio de sus vértices; el eje y apunta hacia arriba.
  *   conteo(poli) → { C, V, A }               aristas(poli) → [[i, j]]
+ *   familia(tipo, n) → poliedro              prisma, pirámide o bipirámide con base de n lados (3 a 12), mismas proporciones
+ *   vertice(n, m, s) → { piezas, rayos, suma, hueco, cierra, cerrado, solido }   m polígonos de n lados en un vértice,
+ *                                            doblados en una fracción s (0: planos con su hueco; 1: el hueco cerrado)
+ *   solidoDeVertice(n, m) → el poliedro regular de ese vértice (arista 1), con su ápice en el origen como el vértice cerrado
  *   reflejar(p, normal)                      reflejo de p en el plano por el origen con esa normal
  *   normalDe(inclinacion, giro)              normal unitaria (grados): se inclina desde la vertical y gira alrededor de ella
  *   esPlanoSimetria(poli, normal) → bool     el reflejo del sólido coincide con él (como conjunto de vértices)
@@ -108,6 +112,75 @@
     return lista;
   }
   const conteo = poli => ({ C: poli.caras.length, V: poli.vertices.length, A: aristas(poli).length });
+
+  // ---------- Familias con base de n lados (los juegos de Poliedros, 15 dic 2026) ----------
+  // Las mismas proporciones para todo n, para que al cambiar los lados de la base el sólido no salte de tamaño: base en
+  // una circunferencia de radio 1,5 (1,6 en pirámides y bipirámides) y el primer vértice hacia el frente (+z).
+  const BASE_NOM = { 3: 'triangular', 4: 'cuadrada', 5: 'pentagonal', 6: 'hexagonal', 7: 'heptagonal', 8: 'octogonal', 9: 'nonagonal', 10: 'decagonal', 12: 'dodecagonal' };
+  const FAMILIAS = {
+    prisma: { nombre: 'prisma', v: n => anillo(n, 1.5, -1.1).concat(anillo(n, 1.5, 1.1)) },
+    piramide: { nombre: 'pirámide', v: n => anillo(n, 1.6, -1.1).concat([[0, 1.5, 0]]) },
+    bipiramide: { nombre: 'bipirámide', v: n => anillo(n, 1.6, 0).concat([[0, 1.7, 0], [0, -1.7, 0]]) },
+  };
+  function familia(tipo, n) {
+    const F = FAMILIAS[tipo];
+    if (!F || !(n >= 3 && n <= 12 && Number.isInteger(n))) throw new Error(`familia desconocida: ${tipo} ${n}`);
+    const v0 = F.v(n), g = centro(v0), vertices = v0.map(p => resta(p, g).map(limpio));
+    return { id: `${tipo}-${n}`, nombre: `${F.nombre} ${BASE_NOM[n] ? `de base ${BASE_NOM[n]}` : `con base de ${n} lados`}`, vertices, caras: casco(vertices) };
+  }
+
+  // ---------- Polígonos regulares alrededor de un vértice, que se doblan en punta ----------
+  // m polígonos regulares de n lados (lado 1) con un vértice común O en el origen. El lado de cada pieza sale de O por
+  // un rayo; el rayo k forma un ángulo φ con la vertical hacia abajo y gira θk alrededor de ella (θ = 0: hacia el
+  // frente, +z). Dos rayos vecinos forman siempre el ángulo interior α del polígono:
+  //   cos α = cos²φ + sen²φ · cos β   (β: el giro entre rayos vecinos)
+  // Planos (φ = 90°) β = α y entre la primera pieza y la última queda un hueco de 360° − m·α, al frente. Al doblar
+  // (s de 0 a 1), φ baja hasta φc, donde β = 360°/m y el hueco se cierra: sen²φc = (1 − cos α) / (1 − cos(360°/m)).
+  // Solo se puede si m·α < 360°; si no, las piezas quedan planas (cierra: false).
+  function vertice(n, m, s = 0) {
+    const al = Math.PI * (n - 2) / n, total = m * al, cierra = total < 2 * Math.PI - 1e-9;
+    let fi = Math.PI / 2;
+    if (cierra) {
+      const fc = Math.asin(Math.sqrt((1 - Math.cos(al)) / (1 - Math.cos(2 * Math.PI / m))));
+      fi = Math.PI / 2 - Math.max(0, Math.min(1, s)) * (Math.PI / 2 - fc);
+    }
+    const sf = Math.sin(fi), cf = Math.cos(fi);
+    const be = Math.abs(sf) < 1e-12 ? al : Math.acos(Math.max(-1, Math.min(1, (Math.cos(al) - cf * cf) / (sf * sf))));
+    const hueco = 2 * Math.PI - m * be, th0 = hueco / 2;
+    const rayos = Array.from({ length: m + 1 }, (_, k) => { const t = th0 + k * be; return [sf * Math.sin(t), -cf, sf * Math.cos(t)].map(limpio); });
+    const piezas = [];
+    for (let k = 0; k < m; k++) {
+      const e1 = unit(rayos[k]), e2 = unit(resta(rayos[k + 1], por(e1, punto(rayos[k + 1], e1))));
+      let p = [0, 0, 0];
+      const f = [p];
+      for (let j = 0; j < n - 1; j++) { const d = 2 * Math.PI * j / n; p = suma(p, suma(por(e1, Math.cos(d)), por(e2, Math.sin(d)))); f.push(p.map(limpio)); }
+      piezas.push(f);
+    }
+    const g = x => x * 180 / Math.PI;
+    return { n, m, s, piezas, rayos, suma: g(total), hueco: cierra ? Math.max(0, g(hueco)) : 0, cierra, cerrado: cierra && s >= 1,
+      solido: cierra ? REGULAR_DE[`${n},${m}`] || null : null };
+  }
+  // El poliedro regular que arman m polígonos de n lados en cada vértice.
+  const REGULAR_DE = { '3,3': 'tetraedro', '4,3': 'cubo', '3,4': 'octaedro', '5,3': 'dodecaedro', '3,5': 'icosaedro' };
+  // Ese poliedro regular, de arista 1, colocado como el vértice cerrado: su vértice `apice` en el origen, el resto
+  // hacia abajo y una arista sobre el rayo de θ = 0 (el frente). Así las piezas cerradas son sus caras de ese vértice.
+  function solidoDeVertice(n, m) {
+    const id = REGULAR_DE[`${n},${m}`];
+    if (!id) return null;
+    const P = poliedro(id), V = P.vertices, ar = aristas(P), L = largo(resta(V[ar[0][0]], V[ar[0][1]]));
+    let W = V.map(p => por(p, 1 / L));
+    // El vértice 0 hacia arriba (+y) y después al origen.
+    const u = unit(W[0]), arriba = [0, 1, 0], eje = cruz(u, arriba), se = largo(eje);
+    if (se > 1e-12) { const e = por(eje, 1 / se), th = Math.atan2(se, punto(u, arriba)); W = W.map(p => rotar(p, [0, 0, 0], e, th)); }
+    else if (punto(u, arriba) < 0) W = W.map(p => [p[0], -p[1], -p[2]]);
+    const a0 = W[0];
+    W = W.map(p => resta(p, a0));
+    // Un vecino del ápice hacia el frente.
+    const vec = ar.filter(([a, b]) => a === 0 || b === 0).map(([a, b]) => (a === 0 ? b : a))[0], q = W[vec];
+    const giro = Math.atan2(q[0], q[2]);
+    W = W.map(p => rotar(p, [0, 0, 0], [0, 1, 0], -giro).map(limpio));
+    return { id, nombre: P.nombre, vertices: W, caras: P.caras, apice: 0 };
+  }
 
   // ---------- Simetría ----------
   function normalDe(inclinacion, giro) {
@@ -334,7 +407,8 @@
   }
 
   return {
-    poliedro, CATALOGO: Object.keys(CATALOGO), aristas, conteo, casco,
+    poliedro, CATALOGO: Object.keys(CATALOGO), aristas, conteo, casco, familia, FAMILIAS: Object.keys(FAMILIAS),
+    vertice, solidoDeVertice,
     normalDe, reflejar, esPlanoSimetria, planosSimetria,
     desarrollo, apoyar, rotar,
     region, revolucion, REGIONES: Object.keys(REGIONES),
