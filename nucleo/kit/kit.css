@@ -97,3 +97,8 @@
 /* El rótulo de una variable (.var.c-o…) conserva su tinte, pero sobre un fondo sólido: así se lee aunque caiga encima de
    un objeto de su mismo color (pedido de química, geometría y álgebra, ronda 4). */
 .kit-3d-etiquetas .kit-3d-etq.var{background:linear-gradient(color-mix(in srgb,currentColor 14%,transparent),color-mix(in srgb,currentColor 14%,transparent)),var(--card,#fff);border-bottom:0}
+/* fis-energia-3d (15 dic 2026): la leyenda de una columna de energía, un renglón por energía, cada uno de su color. */
+.kit-3d-etq.te3-leyenda{line-height:1.25;font-size:14px;padding:3px 6px;translate:0 -50%}
+.te3-l.borde{font-weight:400}
+.te3-l{display:block}
+.te3-l.c-o{color:var(--c-o)}.te3-l.c-i{color:var(--c-i)}.te3-l.c-h{color:var(--c-h)}.te3-l.c-f{color:var(--c-f)}

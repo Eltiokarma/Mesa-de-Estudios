@@ -17,7 +17,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-require('../../../nucleo/kit/kit.js');
+const Kit = require('../../../nucleo/kit/kit.js');
 const Teoria = require('../../../nucleo/teoria.js');
 const E = require('../../../nucleo/ecuacion.js');
 const def = require('./trabajo-y-energia.js');
@@ -184,12 +184,14 @@ test('lleva calidad 2 y sus reglas no encuentran nada en 400 semillas', () => {
   assert.deepEqual(p, [], p.join('\n'));
 });
 
-test('cada misión se cumple con un solo caso de la grilla (sin contar el avance) y no al abrir', () => {
+test('cada misión se cumple con un solo caso de la grilla (sin contar lo que se anima solo) y no al abrir', () => {
   for (const i of def.ideas) {
-    const ctl = i.juega.controles.filter(c => c.id !== 'u'), g = Teoria.grilla(ctl);
+    const anim = i.juega.controles.filter(c => c.auto), ctl = i.juega.controles.filter(c => !c.auto), g = Teoria.grilla(ctl);
     const ini = Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio]));
     assert.ok(!i.juega.mision.logrado(ini), `${i.id}: cumplida al abrir`);
-    assert.equal(g.filter(v => i.juega.mision.logrado(Object.assign({ u: 0 }, v))).length, 1, `${i.id}: más de un caso`);
+    // lo animado (el avance o el reloj) no cambia si la misión está cumplida: se prueba en su inicio y en su final
+    for (const a of anim) for (const x of [a.min, a.max]) assert.equal(g.filter(v => i.juega.mision.logrado(Object.assign({ [a.id]: x }, v))).length, 1, `${i.id}: más de un caso`);
+    if (!anim.length) assert.equal(g.filter(v => i.juega.mision.logrado(v)).length, 1, `${i.id}: más de un caso`);
   }
 });
 
@@ -214,8 +216,8 @@ test('ningún subíndice escrito con «_» en el texto que la app muestra tal cu
 
 const pisa = (a, b) => a.x0 < b.x1 - 0.5 && b.x0 < a.x1 - 0.5 && a.y0 < b.y1 - 0.5 && b.y0 < a.y1 - 0.5;
 test('todas las figuras caben con 4 de margen y ningún rótulo pisa a otro', () => {
-  const figs = [...def.ideas.flatMap(figurasDe), ...def.laboratorio.flatMap(m => Teoria.grilla(m.controles).slice(0, 60).map(v => m.dibujo(v)))];
-  assert.ok(figs.length > 300);
+  const figs = [...def.ideas.flatMap(figurasDe), ...def.laboratorio.filter(m => m.pieza === 'fis-estatica').flatMap(m => Teoria.grilla(m.controles).slice(0, 60).map(v => m.dibujo(v)))];
+  assert.ok(figs.length > 150);   // las del juego y las mesas son 3D desde el 15 dic (fis-energia-3d): las prueba la prueba de esa pieza
   for (const fg of figs) {
     const g = P.geometria(fg.datos, fg.estado || {}), s = P.dibujar(fg.datos, fg.estado || {}), nom = P.alt(fg.datos, fg.estado || {});
     assert.ok(!/NaN|undefined|Infinity/.test(s), `${nom}: NaN en el SVG`);
@@ -307,8 +309,13 @@ test('lector en frío: niveles sin «1.er piso» ambiguo, cada h = 0 con su nomb
   assert.ok(/coeficiente/.test(def.ideas[4].predice.datos.join(' ')), 'las dos rampas: el mismo μ_k, dicho');
   assert.ok(/sin rozamiento|No hay rozamiento/i.test(def.ideas[3].predice.pregunta + def.ideas[3].predice.datos.join(' ')), 'los toboganes: sin rozamiento');
   for (const i of [def.ideas[3], def.ideas[4], def.ideas[5]]) assert.ok(!i.juega.controles.some(c => c.etiqueta === 'Avance'), `${i.id}: el avance dice qué es`);
-  const j4 = Teoria.plano(def.ideas[3].juega.lectura({ h: 3.2, u: 0.17 }));
-  assert.ok(/796,8 J \+ 163,2 J = 960 J/.test(j4.replace(/⁠/g, '')), `el dibujo y la lectura usan el avance que se ve: ${j4}`);
+  // La lectura y la columna 3D dicen los mismos joules en cada cuadro, y suman justo E_M.
+  for (const reloj of [0, 0.35, 0.8, 1.2, 2]) {
+    const val = { h: 3.2, reloj }, j4 = Teoria.plano(def.ideas[3].juega.lectura(val)).replace(/⁠/g, ''), b = def.ideas[3].juega.dibujo(val).datos.barras[0];
+    const [Ec, Ep] = b.partes.map(p => p.v);
+    assert.equal(Ec + Ep, 960, 'la columna suma E_M');
+    assert.ok(j4.startsWith(`${Kit.formatear(Ep, 2)} J + ${Kit.formatear(Ec, 2)} J = 960 J`), `el dibujo y la lectura usan el mismo cuadro: ${j4}`);
+  }
   const col = def.ideas[3].lee.tarjetas[0].dibujo.datos.textos.map(t => t.texto);
   assert.ok(col.includes('aquí, a 2,4 m') && !col.some(t => /^h = /.test(t)), 'la columna dice la altura de ahora');
 });

@@ -42,10 +42,12 @@
  * Molde: docs/teoria.md y docs/molde-unidad.md. Fuente: docs/teoria/matriz/fisica.json (unidad 7) y la propuesta.
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  // El motor de plantillas/energia mueve las escenas 3D de «Juega» cuadro a cuadro (regla 1); la app lo carga antes (requiere).
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/energia/motor.js')) : fabrica(root.Kit, root.MotorEnergia);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, ME) {
   'use strict';
   const f = (n, d = 2) => Kit.formatear(n, d);
   const G = 10;
@@ -183,15 +185,105 @@
       areas: (o.areas || []).map(a => Object.assign({ color: 'o' }, a)), compacto: true };
   }
 
+  // ======================= Escenas 3D de «Juega» (escena 1.0, 15 dic 2026) =======================
+  // Pieza fis-energia-3d: algo se mueve de verdad y, al lado, la columna de cada energía con su color, que cambia en vivo.
+  // Cada cuadro sale del motor de plantillas/energia (regla 1): jalon, empujon, deslizar, rampaRoce y subida. Medidas en
+  // metros. Los colores son los de la unidad: W_F y E_PE naranja, E_PG carmín, calor turquesa, E_C y E_M en tinta.
+  const e3 = datos => ({ pieza: 'fis-energia-3d', datos, estado: {} });
+  // 1: la maleta rueda 5 m; la flecha F⃗ va por el asa y la punteada es su parte a lo largo del piso. La columna W crece
+  // mientras avanza, hasta el borde punteado: el trabajo al llegar a los 5 m.
+  const KF1 = 0.03;
+  function escena1(val) {
+    const j = ME.jalon({ F: val.F, angulo: val.ang, d: 5 }), s = j.en(val.x), c = COS[val.ang], sn = SEN[val.ang];
+    const asa = [s.x + (val.ang > 90 ? -0.21 : 0.21) + 0.5 * c, 0.56 + 0.5 * sn];   // pasado 90°, el asa sale de atrás
+    const flechas = [{ de: asa, a: [asa[0] + KF1 * val.F * c, asa[1] + KF1 * val.F * sn], color: 'c-o', rotulo: `F = ${val.F} N` }];
+    if (val.ang) flechas.push({ de: asa, a: [asa[0] + KF1 * j.Fpar, asa[1]], color: 'c-o', punteada: true, rotulo: N_(j.Fpar) });
+    return e3({ escena: 'maleta', vista: { giro: 22, inclinacion: 16 }, marco: [-0.9, 0, 7.6, 3.2], piso: { x0: -1, x1: 7.6, fondo: 2.2 },
+      marcas: [{ x: 0 }, { x: 5 }], cotas: [{ de: [0, 0.02, 1.25], a: [5, 0.02, 1.25], texto: 'd = 5 m' }], cuerpo: { forma: 'maleta', en: [s.x, 0], ang: 0, asa: val.ang, dice: 'La maleta: avanza a lo largo del piso.' }, flechas,
+      barras: [{ en: [6.7, 0, -0.5], k: 0.009, total: j.W, partes: [{ v: s.W, color: 'c-o', nombre: 'W' }], nombreTotal: 'a los 5 m' }],
+      alt: `La maleta jalada por el asa con ${val.F} N a ${val.ang}° del piso. Ya avanzó ${f(s.x)} m y tu jalón lleva ${f(s.W)} J de trabajo; a los 5 m serán ${f(j.W)} J.` });
+  }
+  // 2: el carrito parte del reposo; la flecha F⃗ empuja hasta la marca de d metros y desaparece al soltarlo. Las columnas W
+  // y E_C crecen juntas: el trabajo del empujón es la energía cinética que se lleva.
+  function escena2(val) {
+    const r = ME.empujon({ m: M2, F: val.F, d: val.d, piso: 5.6 }), s = r.en(val.reloj), x = s.x;
+    const atras = [x - 0.36, 0.75], vv = Math.max(0, s.v);
+    return e3({ escena: 'carrito', vista: { giro: 22, inclinacion: 16 }, marco: [-1.9, 0, 9.4, 2.9], piso: { x0: -2, x1: 7.2, fondo: 2.2 },
+      marcas: [{ x: 0.475, texto: '0 m' }, { x: val.d + 0.475, texto: `${val.d} m: lo sueltas` }],
+      cuerpo: { forma: 'carrito', en: [x + 0.475, 0], ang: 0, dice: 'El carrito de ladrillos: 20 kg.' },
+      flechas: [{ de: s.empuja ? [atras[0] - 0.035 * val.F, atras[1]] : atras, a: atras, color: 'c-o', rotulo: `F = ${val.F} N` },
+        { de: [x + 1.0, 1.0], a: [x + 1.0 + 0.3 * vv, 1.0], color: 'tinta', rotulo: `v = ${f(vv)} m/s` }],
+      barras: [{ en: [7.9, 0, -0.4], k: 0.012, partes: [{ v: s.W, color: 'c-o', nombre: 'W' }] }, { en: [9.1, 0, -0.4], k: 0.012, partes: [{ v: s.Ec, nombre: 'E_C' }] }],
+      alt: `El carrito de 20 kg empujado con ${val.F} N a lo largo de ${val.d} m. Ahora va a ${f(vv)} m/s: tu empujón lleva ${f(s.W)} J y su energía cinética es ${f(s.Ec)} J.` });
+  }
+  // 3: el edificio de pisos de 3 m, la maceta en su balcón y el plano translúcido de la referencia (h = 0). La columna
+  // E_PG nace en la referencia: sube si la maceta está encima y baja si está debajo.
+  function escena3(val) {
+    const h = val.b - val.ref, E = M3 * G * h;
+    return e3({ escena: 'edificio', vista: { giro: 30, inclinacion: 10 }, marco: [-0.6, 0, 8.6, 13.2], piso: { x0: -1, x1: 8.6, fondo: 6 },
+      edificio: { x0: 0, x1: 4.4, alto: 12, pisos: [3, 6, 9], fondo: 3 },
+      cuerpo: { forma: 'maceta', en: [3.7, val.b, 0.6], ang: 0, dice: 'La maceta de 2 kg: pesa 20 N.' },
+      plano: { y: val.ref, rotulo: `h = 0: ${NOMREF_CORTO[val.ref]}` },
+      cotas: [{ de: [5.2, val.ref, 0.6], a: [5.2, val.b, 0.6], texto: `h = ${f(h)} m` }],
+      barras: [{ en: [7.2, val.ref, 0.6], k: 0.025, partes: [{ v: E, color: 'c-h', nombre: 'E_PG' }] }],
+      alt: `La maceta de 2 kg en el balcón a ${val.b} m de la vereda, medida desde ${NOMREF[val.ref]}: h = ${f(h)} m y su energía potencial es ${f(E)} J.` });
+  }
+  // 4: el tobogán curvo sin rozamiento (h de alto, 1,2 h + 1,5 m de largo y 1,5 m de salida). El niño baja solo, en
+  // cámara lenta; la columna reparte E_PG y E_C y su alto total, E_M, no cambia (el borde punteado).
+  const tob4 = h => ME.deslizar({ m: M4, h, L: 1.2 * h + 1.5, piso: 1.5, forma: 'curva' });
+  // Lo que se ve en el cuadro: E_PG al joule y E_C lo que falta para E_M, para que la suma dé justo (dibujo y lectura).
+  function estado4(val) {
+    const r = tob4(val.h), s = r.en(val.reloj), Ep = Math.round(s.Ep), Ec = r.E - Ep;
+    return { r, s, Ep, Ec, v: Math.sqrt(2 * Ec / M4) };
+  }
+  function escena4(val) {
+    const { r, s, Ep, Ec, v } = estado4(val), L = r.L, pts = [];
+    for (let i = 0; i <= 24; i++) { const x = L * i / 24; pts.push([x, r.perfil.y(x)]); }
+    pts.push([L + 1.5, 0]);
+    const a = rad(s.ang), cen = [s.X - 0.1 * Math.sin(a), s.y + 0.35];
+    return e3({ escena: 'tobogan', vista: { giro: 24, inclinacion: 12 }, marco: [-1.6, 0, 13.4, 6.4], piso: { x0: -1.8, x1: 13.4, fondo: 3 },
+      pista: { puntos: pts, ancho: 0.8, tipo: 'tobogan' }, escalera: { x: 0, alto: val.h },
+      cuerpo: { forma: 'nino', en: [s.X, s.y], ang: s.ang, dice: 'El niño de 30 kg.' },
+      flechas: [{ de: cen, a: [cen[0] + 0.13 * v * Math.cos(a), cen[1] - 0.13 * v * Math.sin(a)], color: 'tinta', rotulo: `v = ${f(v)} m/s` }],
+      barras: [{ en: [12.4, 0, -0.4], k: 0.0024, total: r.E, nombreTotal: 'E_M', partes: [{ v: Ec, nombre: 'E_C' }, { v: Ep, color: 'c-h', nombre: 'E_PG' }] }],
+      alt: `El niño de 30 kg baja por un tobogán de ${f(val.h)} m sin rozamiento, a ${f(v)} m/s: energía potencial ${f(Ep)} J y cinética ${f(Ec)} J; suman ${f(r.E)} J, como arriba.` });
+  }
+  // 5: la rampa de tablones de 37° (h de alto). La caja baja en cámara lenta; el rozamiento f⃗ apunta rampa arriba y deja
+  // una franja turquesa donde ya calentó. La columna reparte E_PG, el calor y E_C; el borde es lo que tenía arriba.
+  const KF5 = 0.12;
+  function escena5(val) {
+    const r = ME.rampaRoce({ m: M5, h: val.h, mu: val.mu, angulo: 37 }), s = r.en(val.reloj), c = 0.8, sn = 0.6;
+    const baja = s.fase === 'baja' && val.reloj > 0, de = [s.X - 0.1 * c, s.y + 0.1 * sn + 0.02];
+    return e3({ escena: 'rampa', vista: { giro: 24, inclinacion: 14 }, marco: [-0.7, 0, 10.2, 5.8], piso: { x0: -0.8, x1: 8.8, fondo: 2.6 },
+      pista: { puntos: [[0, val.h], [val.h / 0.75, 0]], ancho: 1, tipo: 'tablon' },
+      cuerpo: { forma: 'caja', en: [s.X, s.y], ang: 37, dice: 'La caja de 2 kg.' },
+      rastro: { de: [0.02, val.h], a: val.mu ? [s.X, s.y] : [0.02, val.h], color: 'c-i', opacidad: 0.25 + val.mu },
+      flechas: [{ de, a: baja && val.mu ? [de[0] - KF5 * r.f * c, de[1] + KF5 * r.f * sn] : de, color: 'c-i', rotulo: `f = ${f(r.f)} N` }],
+      rotulos: [{ en: [val.h / 0.75 + 0.5, 0.35, 0.8], texto: 'θ = 37°' }, { en: [val.h / 1.5 + 0.9, val.h / 2 + 0.6, 0], texto: `μ_k = ${f(val.mu)}` }],
+      barras: [{ en: [9.3, 0, -0.4], k: 0.03, total: r.E, nombreTotal: 'arriba', partes: [{ v: s.Ec, nombre: 'E_C' }, { v: s.Q, color: 'c-i', nombre: 'calor' }, { v: s.Ep, color: 'c-h', nombre: 'E_PG' }] }],
+      alt: `La caja de 2 kg baja por una rampa de 37° y ${f(val.h)} m de alto con μk = ${f(val.mu)}: arriba tenía ${f(r.E)} J; ahora ${f(s.Ep)} J de potencial, ${f(s.Ec)} J de cinética y ${f(s.Q)} J ya son calor.` });
+  }
+  // 6: el montacargas sube 50 kg 10 m a rapidez constante, en cámara rápida. La columna W crece hasta 5000 J: lo que tarde
+  // en llenarse es el tiempo que elegiste.
+  function escena6(val) {
+    const r = ME.subida({ m: 50, h: 10, t: val.t }), s = r.en(val.reloj), x = 1.22, gancho = s.y + 0.85;
+    return e3({ escena: 'montacargas', vista: { giro: 26, inclinacion: 10 }, marco: [-3.8, 0, 5.4, 11.4], piso: { x0: -4, x1: 5.6, fondo: 3 },
+      torre: { x: 0, alto: 10, polea: [1, 10.46] }, motor: { x: -3 },
+      cuerpo: { forma: 'carga', en: [x, s.y], ang: 0, dice: 'El cemento: 50 kg, pesa 500 N.' },
+      cables: [{ de: [-2.85, 0.84], a: [0.82, 10.6] }, { de: [x, 10.46], a: [x, gancho] }],
+      flechas: [{ de: [x, gancho + 0.05], a: [x, gancho + 1.05], color: 'c-o', rotulo: 'F = 500 N' },
+        { de: [x + 0.75, s.y + 0.3], a: [x + 0.75, s.y + 0.3 + (s.llego ? 0 : 1.6 * r.v)], color: 'tinta', rotulo: `v = ${MS(r.v)}` }],
+      barras: [{ en: [4.3, 0, -0.4], k: 0.0008, total: 5000, nombreTotal: 'arriba', partes: [{ v: s.W, color: 'c-o', nombre: 'W' }] }],
+      rotulos: [{ en: [-3, 2.4, 0], texto: `P = ${W_(r.Putil)}` }, { en: [-3, 10.6, 0], texto: `t = ${f(Math.min(val.reloj, val.t))} s` }],
+      alt: `El montacargas sube 50 kg a 10 m en ${val.t} s: ${f(r.Putil)} W. A los ${f(Math.min(val.reloj, val.t))} s la carga está a ${f(s.y)} m y lleva ${f(s.W)} J.` });
+  }
+
   // ======================= 1: trabajo de una fuerza (la maleta de rueditas) =======================
   // Cambia: la fuerza y la inclinación del asa · Permanece: los 5 m que avanza · Progresa: la parte de F⃗ a lo largo del
   // piso, que se achica al inclinar · Se reserva: la fuerza de lado, a 90° (Predice: la mochila) y la que frena · Debe
   // verse: W = F · d · cos θ; a favor, positivo; en contra, negativo; de lado, cero.
-  // El juego dibuja solo la fuerza del asa, no un DCL: el peso y la normal, con su trabajo cero, delatarían la Predice
-  // (decisión 6 de la propuesta).
-  const juego1 = val => { const Fp = val.F * COS[val.ang];
-    return est(figJalon({ ang: val.ang, tF: `F = ${val.F} N`, tC: val.ang ? N_(Fp) : undefined, d: 'd = 5 m',
-      alt: `Una maleta jalada por el asa con ${val.F} N a ${val.ang}° del piso, a lo largo de 5 m: ${f(Fp)} N van a lo largo del piso.` })); };
+  // El juego (escena1, en 3D) dibuja solo la fuerza del asa, no un DCL: el peso y la normal, con su trabajo cero,
+  // delatarían la Predice (decisión 6 de la propuesta).
   function figMochila(o = {}) {
     const fl = [{ de: [124, 104], ang: 90, largo: 34, color: 'o', texto: 'F = 50 N', rumbo: [1, -0.3] },
       { de: [108, 128], ang: 270, largo: 22, color: 'h', texto: 'mg = 50 N', rumbo: [1, 0.2] },
@@ -646,7 +738,7 @@
     },
     ejemplos: EJEMPLOS_TRABAJO,
     juega: {
-      pieza: 'fis-estatica',
+      pieza: 'fis-energia-3d',
       consigna: 'En el terminal jalas tu maleta 5 m por el piso, tomada del asa. Elige con qué fuerza jalas y cuánto inclinas el asa.',
       mision: {
         texto: 'Haz que tu jalón haga un trabajo de 160 J.',
@@ -666,11 +758,12 @@
       controles: [
         { id: 'F', etiqueta: 'Jalón, F', color: 'c-o', min: 10, max: 50, paso: 10, inicio: 20, unidad: 'N', decimales: 0 },
         { id: 'ang', etiqueta: 'Ángulo del asa, θ', opciones: [{ valor: 0, texto: '0°' }, { valor: 37, texto: '37°' }, { valor: 53, texto: '53°' }], inicio: 0 },
+        { id: 'x', etiqueta: 'Lo que ya avanzó la maleta', min: 0, max: 5, paso: 0.1, inicio: 0, unidad: 'm', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
       ],
-      dibujo: juego1,
+      dibujo: escena1,
       // La lectura enuncia la relación: lo que va a lo largo del piso, por los 5 m.
       lectura: val => { const Fp = val.F * COS[val.ang]; return ['Por el piso van ', pj(N_(Fp)), `: W = ${f(Fp)} · 5 = ${J_(Fp * 5)}`]; },
-      resumen: { F: 40, ang: 37 },
+      resumen: { F: 40, ang: 37, x: 5 },
       minimo: 3,
     },
     predice: {
@@ -862,9 +955,6 @@
   }
   const v2 = val => Math.sqrt(2 * val.F * val.d / M2);
   const vTxt = v => (exacto(v) ? `v = ${MS(v)}` : `v ≈ ${MS(v)}`);
-  const juego2 = val => { const Wv = val.F * val.d, v = v2(val);
-    return est(figCarrito({ d: val.d, F: `F = ${val.F} N`, v: vTxt(v), barras: [{ n: 'W', v: Wv, c: 'o' }, { n: 'E_C', v: Wv, c: 'tinta' }],
-      alt: `Un carrito de 20 kg empujado desde el reposo con ${val.F} N a lo largo de ${val.d} m: el trabajo es ${Wv} J y sale con ${Wv} J de energía cinética.` })); };
   const PRED2 = figCarrito({ d: 3, persona: true, sinCota: true, v: 'v = 6 m/s', textos: [{ x: 312, y: 24, texto: 'del reposo a 6 m/s: W = ?', ancla: 'end', peso: 400 }],
     alt: 'El carrito de 20 kg, que debe pasar del reposo a 6 m/s. El trabajo que hace falta, con un signo de pregunta.' });
   const REVELA2 = figCarrito({ d: 3, sinCota: true, v: 'v = 6 m/s', barras: [{ n: '3 m/s', v: 90 }, { n: '6 m/s', v: 360 }], k: 0.33, bx0: 240, dx: 48,
@@ -1077,7 +1167,7 @@
     },
     ejemplos: EJEMPLOS_CINETICA,
     juega: {
-      pieza: 'fis-estatica',
+      pieza: 'fis-energia-3d',
       consigna: 'En la obra empujas desde el reposo un carrito de ladrillos de 20 kg; el piso casi no frena. Elige tu fuerza y la distancia.',
       mision: {
         texto: 'Haz que el carrito salga a 3 m/s.',
@@ -1096,11 +1186,12 @@
       controles: [
         { id: 'F', etiqueta: 'Empujón, F', color: 'c-o', min: 10, max: 40, paso: 10, inicio: 10, unidad: 'N', decimales: 0 },
         { id: 'd', etiqueta: 'Distancia, d', min: 1, max: 4, paso: 1, inicio: 2, unidad: 'm', decimales: 0 },
+        { id: 'reloj', etiqueta: 'Tiempo desde que empujas, t', min: 0, max: 7, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
       ],
-      dibujo: juego2,
+      dibujo: escena2,
       // La lectura enuncia la relación: el trabajo del empujón y la rapidez con que sale.
       lectura: val => { const v = v2(val); return [`W = ${val.F} · ${val.d} = ${J_(val.F * val.d)}: sale a ${exacto(v) ? '' : '≈ '}${MS(v)}`]; },
-      resumen: { F: 20, d: 2 },
+      resumen: { F: 20, d: 2, reloj: 7 },
       minimo: 3,
     },
     predice: {
@@ -1280,10 +1371,6 @@
     const b = o.barras ? barras(o.barras, { x0: o.bx0 || 268, dx: o.dx || 64, y: yAlt(o.base || 0), k: o.k || 0.4, w: 22 }) : { objetos: [], textos: [] };
     return { alto: 252, piso: { y: PISO3, x0: 8, x1: 226 }, objetos: [...objs, ...b.objetos], textos: [...txt, ...b.textos], lineas, cotas, flechas: o.flechas || [], alt: o.alt };
   }
-  const juego3 = val => { const h = val.b - val.ref, E = M3 * G * h;
-    return est(figEdificio({ macetas: [{ h: val.b }], refs: [val.ref], cota: [val.ref, val.b, `h = ${f(h)} m`], base: val.ref,
-      barras: [{ n: 'E_PG', v: E, c: 'h' }],
-      alt: `La maceta de 2 kg en el balcón a ${val.b} m de la vereda, medida desde ${NOMREF[val.ref]}: h = ${f(h)} m y su energía potencial es ${f(E)} J.` })); };
   const PRED3 = figEdificio({ macetas: [{ h: 9, t: 'antes' }, { h: 3, t: 'después' }], refs: [0, 12],
     flechas: [{ de: [262, 82], ang: 270, largo: 80, color: 'tinta', texto: 'cae', rumbo: [1, 0] }],
     textos: [{ x: 312, y: 24, texto: 'cambio de E_PG: ?', ancla: 'end', peso: 400 }],
@@ -1491,7 +1578,7 @@
     },
     ejemplos: EJEMPLOS_POTENCIAL,
     juega: {
-      pieza: 'fis-estatica',
+      pieza: 'fis-energia-3d',
       consigna: 'Una maceta de 2 kg está en un balcón de un edificio con pisos de 3 m. Elige el balcón y desde dónde mides.',
       mision: {
         texto: 'Haz que la maceta tenga una energía potencial de −60 J.',
@@ -1510,7 +1597,7 @@
         { id: 'b', etiqueta: 'Balcón', opciones: [{ valor: 3, texto: 'a 3 m' }, { valor: 6, texto: 'a 6 m' }, { valor: 9, texto: 'a 9 m' }], inicio: 6 },
         { id: 'ref', etiqueta: 'Referencia', opciones: [{ valor: 0, texto: 'Vereda' }, { valor: 3, texto: 'Balcón a 3 m' }, { valor: 12, texto: 'Azotea' }], inicio: 0 },
       ],
-      dibujo: juego3,
+      dibujo: escena3,
       // La lectura enuncia la relación: el peso por la altura sobre la referencia.
       lectura: val => { const h = val.b - val.ref, E = M3 * G * h; return [EPG, ` = 20 · ${en(h)} = ${J_(E)}: ${h > 0 ? 'sobre' : h < 0 ? 'bajo' : 'en'} ${NOMREF[val.ref]}`]; },
       resumen: { b: 6, ref: 0 },
@@ -1699,9 +1786,6 @@
     const c = columna(Epg, Ec, { v: Math.sqrt(2 * G * h * u), h: h * (1 - u) });
     return { alto: 236, piso: { y: PISO4, x0: 8, x1: 176 }, objetos: [Object.assign({ tipo: 'tobogan' }, tob), nino(tob, u), ...c.objetos], textos: [...c.textos, ...(o.textos || [])], alt: o.alt };
   }
-  const uVista = u => Math.round(u * 100) / 100;   // el avance con las dos cifras que muestra el control: dibujo y lectura usan el mismo
-  const juego4 = val => { const u = uVista(val.u), E = M4 * G * val.h;
-    return est(figTobogan({ h: val.h, u, alt: `Un niño de 30 kg baja por un tobogán de ${f(val.h)} m sin rozamiento. Arriba tiene ${f(E)} J; en este punto, ${f(E * (1 - u))} J de energía potencial y ${f(E * u)} J de cinética.` })); };
   // Dos toboganes de 4 m, uno recto y otro curvo, lado a lado (25 px por metro).
   function figDos(o = {}) {
     const ta = { de: [26, 110], a: [126, 210], forma: 'recta' }, tb = { de: [176, 110], a: [296, 210], forma: 'curva' };
@@ -1897,8 +1981,8 @@
     },
     ejemplos: EJEMPLOS_CONSERVACION,
     juega: {
-      pieza: 'fis-estatica',
-      consigna: 'Un niño de 30 kg se suelta desde lo alto de un tobogán sin rozamiento. Elige la altura y mira cómo baja.',
+      pieza: 'fis-energia-3d',
+      consigna: 'Un niño de 30 kg se suelta desde lo alto de un tobogán sin rozamiento. Elige la altura y mira cómo baja, en cámara lenta.',
       mision: {
         texto: 'Elige la altura para que el niño llegue abajo a 6 m/s.',
         // Una sola manera en la grilla: 1,8 m (540 J, ½ · 30 · 6² = 540).
@@ -1915,12 +1999,12 @@
       ],
       controles: [
         { id: 'h', etiqueta: 'Altura, h', opciones: [{ valor: 1.25, texto: '1,25 m' }, { valor: 1.8, texto: '1,8 m' }, { valor: 3.2, texto: '3,2 m' }, { valor: 5, texto: '5 m' }], inicio: 3.2 },
-        { id: 'u', etiqueta: 'Parte del camino (0 arriba, 1 abajo)', min: 0, max: 1, paso: 0.25, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+        { id: 'reloj', etiqueta: 'Tiempo desde que se suelta, t (en cámara lenta)', min: 0, max: 2, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.4, modo: 'repite' } },
       ],
-      dibujo: juego4,
-      // La lectura enuncia la relación: la suma no cambia.
-      lectura: val => { const u = uVista(val.u), E = M4 * G * val.h; return [`${J_(E * (1 - u))} + ${J_(E * u)} = ${J_(E)}, como arriba`]; },
-      resumen: { h: 3.2, u: 0.5 },
+      dibujo: escena4,
+      // La lectura enuncia la relación: la suma no cambia (con los mismos joules que la columna).
+      lectura: val => { const e = estado4(val); return [`${J_(e.Ep)} + ${J_(e.Ec)} = ${J_(e.r.E)}, como arriba`]; },
+      resumen: { h: 3.2, reloj: 0.9 },
       minimo: 3,
     },
     predice: {
@@ -2111,8 +2195,6 @@
     return { alto: 236, piso: { y: PISO5, x0: 8, x1: 176 }, objetos: [...rc.objetos, ...c.objetos], textos: [...c.textos, { x: 222, y: 112, texto: `μ_k = ${f(o.mu)}`, ancla: 'start', peso: 400 }],
       angulos: [{ c: [20, PISO5], de: 0, a: 37, r: 30, texto: 'θ = 37°' }], cotas: [{ de: [rc.top[0], rc.top[1]], a: [rc.top[0], PISO5], texto: `h = ${f(o.h)} m`, lado: -1, sep: 4 }], alt: o.alt };
   }
-  const juego5 = val => { const u = uVista(val.u), e = energia5(val.h, val.mu, u);
-    return est(figRampa5({ h: val.h, mu: val.mu, u, alt: `Una caja de 2 kg baja por una rampa de 37° y ${f(val.h)} m de alto con μk = ${f(val.mu)}: arriba tiene ${f(e.E)} J; abajo llegará con ${f(e.E - e.Qt)} J y ${f(e.Qt)} J se volverán calor.` })); };
   // Dos rampas de 3 m (30 px por metro), una de 37° y otra de 53°, con la caja arriba.
   function figDosRampas(o = {}) {
     const a = rampaCaja(16, 90, 37, 0, ''), b = rampaCaja(196, 90, 53, 0, '');
@@ -2329,8 +2411,8 @@
     },
     ejemplos: EJEMPLOS_ROCE,
     juega: {
-      pieza: 'fis-estatica',
-      consigna: 'Sueltas una caja de 2 kg desde lo alto de una rampa de tablones de 37°. Elige la altura y qué tan ásperos son.',
+      pieza: 'fis-energia-3d',
+      consigna: 'Sueltas una caja de 2 kg desde una rampa de tablones de 37°, en cámara lenta. Elige la altura y qué tan ásperos son.',
       mision: {
         texto: 'Haz que el rozamiento convierta justo 40 J en calor.',
         // Una sola manera en la grilla: 5 m con μk = 0,3 (100 J arriba; 40 J de calor).
@@ -2349,12 +2431,12 @@
       controles: [
         { id: 'h', etiqueta: 'Altura, h', min: 2, max: 5, paso: 1, inicio: 3, unidad: 'm', decimales: 0 },
         { id: 'mu', etiqueta: 'Tablones, μk', opciones: [{ valor: 0, texto: '0' }, { valor: 0.15, texto: '0,15' }, { valor: 0.3, texto: '0,3' }, { valor: 0.45, texto: '0,45' }], inicio: 0.15 },
-        { id: 'u', etiqueta: 'Parte del camino (0 arriba, 1 abajo)', min: 0, max: 1, paso: 0.25, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+        { id: 'reloj', etiqueta: 'Tiempo desde que la sueltas, t (en cámara lenta)', min: 0, max: 2.7, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.4, modo: 'repite' } },
       ],
-      dibujo: juego5,
+      dibujo: escena5,
       // La lectura enuncia la relación: lo de arriba se reparte entre la energía cinética y el calor.
       lectura: val => { const e = energia5(val.h, val.mu, 1); return [`Arriba ${J_(e.E)}; abajo, `, EC, ` = ${J_(e.E - e.Qt)} y calor ${J_(e.Qt)}`]; },
-      resumen: { h: 3, mu: 0.15, u: 0.5 },
+      resumen: { h: 3, mu: 0.15, reloj: 0.9 },
       minimo: 3,
     },
     predice: {
@@ -2520,9 +2602,6 @@
       flechas: fl, textos: [...(o.textos || []), ...(o.barras ? o.barras.textos : [])],
       cotas: o.cota === false ? [] : [{ de: [178, PISO6 - PX6 * 10], a: [178, PISO6], texto: '10 m', lado: -1, sep: 0 }], alt: o.alt };
   }
-  const juego6 = val => { const u = uVista(val.u), P = 5000 / val.t, v = 10 / val.t;
-    return est(figMontacargas({ u, v: `v = ${MS(v)}`, textos: [{ x: 312, y: 24, texto: `P = ${W_(P)}`, ancla: 'end' }, { x: 312, y: 48, texto: 'W = 5000 J', ancla: 'end', color: 'o' }],
-      alt: `El montacargas sube 50 kg a 10 m en ${val.t} s: 5000 J de trabajo, ${f(P)} W.` })); };
   // Las barras del motor, en watts: lo que consume (tinta), lo útil (naranja) y lo que se vuelve calor (turquesa).
   const barrasMotor = (cons, util, calor, k = 0.16) => barras([{ n: 'consume', v: cons || 0, c: 'tinta', t: cons ? W_(cons) : '?' }, { n: 'útil', v: util, c: 'o', t: W_(util) },
     { n: 'calor', v: calor || 0, c: 'i', t: calor ? W_(calor) : '?' }], { x0: 196, dx: 48, y: PISO6, k, w: 22 });
@@ -2724,8 +2803,8 @@
     },
     ejemplos: EJEMPLOS_POTENCIA,
     juega: {
-      pieza: 'fis-estatica',
-      consigna: 'El montacargas de la obra sube 50 kg de cemento 10 m, a rapidez constante. Elige cuánto tarda.',
+      pieza: 'fis-energia-3d',
+      consigna: 'El montacargas de la obra sube 50 kg de cemento 10 m, a rapidez constante. Elige cuánto tarda y mira la subida en cámara rápida.',
       mision: {
         texto: 'Haz que el motor desarrolle 125 W.',
         // Una sola manera en la grilla: 40 s (5000 J ÷ 40 s).
@@ -2741,12 +2820,12 @@
       ],
       controles: [
         { id: 't', etiqueta: 'Tiempo, t', opciones: [{ valor: 10, texto: '10 s' }, { valor: 20, texto: '20 s' }, { valor: 25, texto: '25 s' }, { valor: 40, texto: '40 s' }, { valor: 50, texto: '50 s' }], inicio: 20 },
-        { id: 'u', etiqueta: 'Parte de la subida (0 abajo, 1 arriba)', min: 0, max: 1, paso: 0.25, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+        { id: 'reloj', etiqueta: 'Reloj de la subida, en cámara rápida', min: 0, max: 50, paso: 1, inicio: 0, unidad: 's', decimales: 0, auto: { velocidad: 10, modo: 'repite' } },
       ],
-      dibujo: juego6,
+      dibujo: escena6,
       // La lectura enuncia la relación: el trabajo repartido en los segundos.
       lectura: val => [`5000 J en ${val.t} s: ${f(5000 / val.t)} J cada segundo`],
-      resumen: { t: 20, u: 0.5 },
+      resumen: { t: 20, reloj: 10 },
       minimo: 3,
     },
     predice: {
@@ -2918,14 +2997,14 @@
   const trabajoAsa = val => val.F * 5 * COS[val.ang];
   const guardado = (val, gs, claves) => gs.some(gg => claves.every(c => gg[c] === val[c]));
   const laboratorio = [
-    { id: 'cuerda-libre', titulo: 'La maleta y su asa', pieza: 'fis-estatica',
+    { id: 'cuerda-libre', titulo: 'La maleta y su asa', pieza: 'fis-energia-3d',
       consigna: 'La maleta avanza 5 m hacia la derecha. Jala el asa con la fuerza y hacia el lado que quieras.',
       controles: [
         { id: 'F', etiqueta: 'Jalón, F', color: 'c-o', min: 10, max: 50, paso: 10, inicio: 30, unidad: 'N', decimales: 0 },
         { id: 'ang', etiqueta: 'Ángulo, θ', opciones: [0, 37, 53, 90, 127, 143, 180].map(a => ({ valor: a, texto: `${a}°` })), inicio: 37 },
+        { id: 'x', etiqueta: 'Lo que ya avanzó la maleta', min: 0, max: 5, paso: 0.1, inicio: 0, unidad: 'm', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
       ],
-      dibujo: val => est(figJalon({ ang: val.ang, tF: `F = ${val.F} N`, tC: val.ang !== 90 && val.ang !== 0 && val.ang !== 180 ? N_(Math.abs(val.F * COS[val.ang])) : undefined, d: 'd = 5 m',
-        alt: `Una maleta que avanza 5 m; el asa jala con ${val.F} N a ${val.ang}° del avance: su trabajo es ${f(trabajoAsa(val))} J.` })),
+      dibujo: escena1,
       lectura: val => [`W = ${val.F} · 5 · cos ${val.ang}° = ${J_(trabajoAsa(val))}`],
       invitaciones: [
         { texto: 'Jala con 50 N y haz que tu jalón no haga ningún trabajo.', logrado: val => val.F === 50 && val.ang === 90,
@@ -2938,14 +3017,14 @@
           logrado: (val, gs) => Math.abs(trabajoAsa(val)) > 1e-9 && guardado(val, gs, ['F', 'ang']) && gs.some(gg => gg.F !== val.F && Math.abs(trabajoAsa(gg) - trabajoAsa(val)) < 1e-9),
           bien: 'Más fuerza, más inclinada: solo cuenta la parte a lo largo del camino.' },
       ] },
-    { id: 'rampa', titulo: 'La rampa con y sin rozamiento', pieza: 'fis-estatica',
+    { id: 'rampa', titulo: 'La rampa con y sin rozamiento', pieza: 'fis-energia-3d',
       consigna: 'La caja de 2 kg baja por la rampa de 37°. Cambia la altura y los tablones, y compara lo que llega abajo.',
       controles: [
         { id: 'h', etiqueta: 'Altura, h', min: 2, max: 5, paso: 1, inicio: 2, unidad: 'm', decimales: 0 },
         { id: 'mu', etiqueta: 'Tablones, μk', opciones: [{ valor: 0, texto: '0' }, { valor: 0.15, texto: '0,15' }, { valor: 0.3, texto: '0,3' }, { valor: 0.45, texto: '0,45' }], inicio: 0.3 },
-        { id: 'u', etiqueta: 'Parte del camino (0 arriba, 1 abajo)', min: 0, max: 1, paso: 0.25, inicio: 0, unidad: '', decimales: 2, auto: { velocidad: 0.25, modo: 'repite' } },
+        { id: 'reloj', etiqueta: 'Tiempo desde que la sueltas, t (en cámara lenta)', min: 0, max: 2.7, paso: 0.05, inicio: 0, unidad: 's', decimales: 2, auto: { velocidad: 0.4, modo: 'repite' } },
       ],
-      dibujo: juego5,
+      dibujo: escena5,
       lectura: val => { const e = energia5(val.h, val.mu, 1); return [`Arriba ${J_(e.E)}; abajo, `, EC, ` = ${J_(e.E - e.Qt)} y calor ${J_(e.Qt)}`]; },
       invitaciones: [
         { texto: 'Sin rozamiento, haz que la caja llegue abajo con 80 J.', logrado: val => val.mu === 0 && Math.abs(energia5(val.h, 0, 1).E - 80) < 1e-9,
@@ -2957,13 +3036,14 @@
         { texto: 'Guarda la misma altura con y sin rozamiento.', logrado: (val, gs) => guardado(val, gs, ['h', 'mu']) && gs.some(gg => gg.h === val.h && gg.mu !== val.mu && (gg.mu === 0 || val.mu === 0)),
           bien: 'Arriba tienen lo mismo; abajo, la diferencia es el calor.' },
       ] },
-    { id: 'empujon', titulo: 'El empujón y las barras', pieza: 'fis-estatica',
+    { id: 'empujon', titulo: 'El empujón y las barras', pieza: 'fis-energia-3d',
       consigna: 'Empujas desde el reposo el carrito de 20 kg. Cambia la fuerza y la distancia, y mira las barras y la rapidez.',
       controles: [
         { id: 'F', etiqueta: 'Empujón, F', color: 'c-o', min: 10, max: 40, paso: 10, inicio: 20, unidad: 'N', decimales: 0 },
         { id: 'd', etiqueta: 'Distancia, d', min: 1, max: 4, paso: 1, inicio: 1, unidad: 'm', decimales: 0 },
+        { id: 'reloj', etiqueta: 'Tiempo desde que empujas, t', min: 0, max: 7, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
       ],
-      dibujo: juego2,
+      dibujo: escena2,
       lectura: val => { const v = v2(val); return [`W = ${val.F} · ${val.d} = ${J_(val.F * val.d)}: sale a ${exacto(v) ? '' : '≈ '}${MS(v)}`]; },
       invitaciones: [
         { texto: 'Guarda dos empujones distintos que den la misma rapidez.', logrado: (val, gs) => guardado(val, gs, ['F', 'd']) && gs.some(gg => gg.F !== val.F && gg.F * gg.d === val.F * val.d),
@@ -3089,7 +3169,7 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas y la velocidad son vectores: llevan flecha (F⃗, v⃗) cuando se habla de la flecha; el trabajo, la energía y la potencia son números con signo, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/energia/motor.js', '/nucleo/kit/piezas/fis-energia-3d.js'],
     glosario: GLOSARIO,
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
