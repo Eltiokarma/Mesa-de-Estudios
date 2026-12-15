@@ -44,7 +44,7 @@
   const VISTA = { giro: 28, inclinacion: 18 };
   const SUBS = '₀₁₂₃₄₅₆₇₈₉';
   const bonita = t => String(t).replace(/([A-Za-z)])(\d+)/g, (x, a, d) => a + d.split('').map(c => SUBS[+c]).join(''));
-  const HALO = 0.44, SOBRE = 0.46;                      // radio del halo y altura del rótulo sobre su molécula
+  const HALO = 0.56, SOBRE = 0.56;                      // radio del halo y altura del rótulo sobre su molécula
 
   // Gira un vector como el grupo de three.js con rotation.set(a, b, c, 'XYZ'): primero z, después y, al final x.
   function euler(p, a, b, c) {
@@ -72,7 +72,7 @@
 
   // ---------- Respaldo plano ----------
   function plano(d) {
-    const W = 320, H = 280, E = 70, v = VISTA;
+    const W = 320, H = 280, E = 66, v = VISTA;
     const p2 = p => { const q = girar(p, v.giro, v.inclinacion); return [W / 2 + q[0] * E, H / 2 - q[1] * E, q[2]]; };
     const L = d.caja, vs = [-L, L], esquinas = [];
     for (const x of vs) for (const y of vs) for (const z of vs) esquinas.push([x, y, z]);

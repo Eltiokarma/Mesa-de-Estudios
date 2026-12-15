@@ -49,7 +49,7 @@
   }
 
   // ---------- Forma de cada molécula (unidades de la escena; el primer átomo en el centro) ----------
-  const RADIO = { H: 0.12, N: 0.19, O: 0.18 };
+  const RADIO = { H: 0.16, N: 0.25, O: 0.24 };
   const enlace = (a, b) => 0.78 * (RADIO[a] + RADIO[b]);
   const rad = g => g * Math.PI / 180;
   const FORMAS = (() => {
@@ -70,7 +70,7 @@
   const fr = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
 
   // ---------- Lugares en la caja: red de 3 × 3 × 3 con un temblor fijo, recorrida en zigzag ----------
-  const LADO = 1.55, PASO = 0.95;
+  const LADO = 1.5, PASO = 0.82;
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
     return () => { q = (q + 0x6D2B79F5) >>> 0; let z = q; z = Math.imul(z ^ (z >>> 15), z | 1); z ^= z + Math.imul(z ^ (z >>> 7), z | 61); return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
@@ -81,7 +81,7 @@
       const j = k % 2 ? 2 - j0 : j0;
       for (let i0 = 0; i0 < 3; i0++) {
         const i = (j0 + k) % 2 ? 2 - i0 : i0;
-        out.push([(i - 1) * PASO + (r() - 0.5) * 0.24, (j - 1) * PASO + (r() - 0.5) * 0.24, (k - 1) * PASO + (r() - 0.5) * 0.24]);
+        out.push([(i - 1) * PASO + (r() - 0.5) * 0.16, (j - 1) * PASO + (r() - 0.5) * 0.16, (k - 1) * PASO + (r() - 0.5) * 0.16]);
       }
     }
     return out;
@@ -123,7 +123,7 @@
     // Temblor y giro propio de cada molécula (agitación), fijos por molécula: no cambian las cuentas.
     const temblor = (id, base) => {
       const q = azar(id.split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7)), f = 0.8 + q(), fa = q() * 6.28, fb = q() * 6.28;
-      return { pos: [base[0] + 0.05 * Math.sin(f * t + fa), base[1] + 0.05 * Math.sin(1.3 * f * t + fb), base[2] + 0.05 * Math.cos(f * t + fa)],
+      return { pos: [base[0] + 0.04 * Math.sin(f * t + fa), base[1] + 0.04 * Math.sin(1.3 * f * t + fb), base[2] + 0.04 * Math.cos(f * t + fa)],
         giro: [q() * 6.28 + 0.4 * t * f, q() * 6.28 + 0.3 * t, q() * 6.28] };
     };
     const mezcla = (a, b, k) => a.map((z, i) => z + (b[i] - z) * k);
@@ -140,12 +140,14 @@
     }
     // Productos: los de un paquete nacen en el punto de encuentro (un poco separados) y van a los lugares que dejaron
     // los primeros reactivos de ese paquete.
+    const destino = {};
     for (let p = 0; p < C.veces; p++) {
       const u = fracc(p);
       if (u <= JUNTA) continue;
       const lugares = orden.filter(m => m.p === p).map(m => lugarDe[`${m.s}${m.i}`]), e = encuentro(p);
       for (let k = 0; k < R.p.c; k++) {
-        const id = `p${p * R.p.c + k}`, nace = [e[0] + (k - (R.p.c - 1) / 2) * 0.42, e[1], e[2]];
+        const id = `p${p * R.p.c + k}`; destino[id] = lugares[k];
+        const nace = [e[0] + (k - (R.p.c - 1) / 2) * 0.55, e[1], e[2]];
         const q = temblor(id, mezcla(nace, lugares[k], suave(fr(u, SUELTA, 1))));
         moleculas.push({ id, f: R.p.f, pos: q.pos, giro: q.giro, escala: u >= SUELTA ? 1 : fr(u, JUNTA, SUELTA), estado: u >= 1 ? 'producto' : 'nace' });
       }
@@ -159,7 +161,9 @@
     const sobra = s => fin && (s === 'h' ? C.sobraH : C.sobraX) > 0;
     ancla(enteras.filter(m => m.id[0] === 'h').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), sobra('h') ? `${R.h.b} sobra` : R.h.b);
     ancla(enteras.filter(m => m.id[0] === 'x').sort((a, b) => +a.id.slice(1) - +b.id.slice(1)), sobra('x') ? `${R.x.b} sobra` : R.x.b);
-    ancla(enteras.filter(m => m.id[0] === 'p').sort((a, b) => +b.id.slice(1) - +a.id.slice(1)), R.p.b);
+    // El del producto, sobre el que termina más adelante y arriba en la caja (a la vista desde la cámara de partida).
+    const delante = id => { const q = destino[id]; return q[2] + 0.3 * q[1]; };
+    ancla(enteras.filter(m => m.id[0] === 'p').sort((a, b) => delante(a.id) - delante(b.id) || +b.id.slice(1) - +a.id.slice(1)), R.p.b);
 
     const limTxt = C.lim === 'ambos' ? 'se acaban los dos a la vez' : `limita el ${C.lim === 'h' ? R.h.b : R.x.b}`;
     const alt = `Caja con ${h} moléculas de ${R.h.b} y ${x} de ${R.x.b}, que reaccionan según ${R.ec}, en cámara lenta. `

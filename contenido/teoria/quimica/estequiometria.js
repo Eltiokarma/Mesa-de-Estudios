@@ -1835,7 +1835,7 @@
         ],
       },
     ],
-    laboratorioIdeas: { 'caja-reactor': ['reactivo-limitante', 'exceso'], 'limitante-libre': ['reactivo-limitante'], 'hierro-azufre': ['exceso'], caliza: ['pureza-rendimiento'] },
+    laboratorioIdeas: { 'caja-reactor': ['reactivo-limitante'], 'limitante-libre': ['reactivo-limitante'], 'hierro-azufre': ['exceso'], caliza: ['pureza-rendimiento'] },
     ideas: [razon, via, limita, exceso, pureza, equivalente],
     _probar: { R, molmol, masaMasa, limCaso, masaLim, purRen, hierro, P1, P2, P3, P4, P5, P6, RAZ_FE, M_LIOH, AA, CV },
   };

@@ -82,9 +82,11 @@ test('un paquete a la vez: sus reactivos llegan juntos al punto de encuentro ant
   for (let veces = 1; veces <= 6; veces++) assert.ok(Q.T0 + veces * Q.dur(veces) <= Q.DURACION - 2);
 });
 
-test('todas las moléculas quedan dentro de la caja en todo instante', () => {
-  for (const c of CASOS) for (let t = 0; t <= Q.DURACION; t += 0.25) {
-    for (const m of Q.reactor(Object.assign({ t }, c.v)).datos.moleculas) {
+test('todas las moléculas quedan dentro de la caja en todo instante (toda la grilla de la mesa)', () => {
+  const vs = [];
+  for (const r of ['h2o', 'nh3']) for (let h = 1; h <= 9; h++) for (let x = 1; x <= 9; x++) vs.push({ r, h, x });
+  for (const v of vs) for (let t = 0; t <= Q.DURACION; t += 0.25) {
+    for (const m of Q.reactor(Object.assign({ t }, v)).datos.moleculas) {
       const r = Math.max(...Q.FORMAS[m.f].map(([e, p]) => Math.hypot(...p) + Q.RADIO[e]));
       for (const z of m.pos) assert.ok(Math.abs(z) + r <= Q.LADO, `${m.id} en ${m.pos}`);
     }
