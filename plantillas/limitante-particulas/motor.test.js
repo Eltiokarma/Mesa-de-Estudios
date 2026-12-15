@@ -114,6 +114,19 @@ test('el producto crece en recta con un reactivo y se aplana en el quiebre', () 
   }
 });
 
+test('la balanza del recipiente cerrado: la masa total no cambia en ningún paquete', () => {
+  const r = motor.reaccion({ reactivos: [[2, 'H2'], [1, 'O2']], productos: [[2, 'H2O']] });
+  assert.equal(motor.masa(r, { H2: 4, O2: 4 }), 4 * 2 + 4 * 32);
+  for (const [h, o] of [[4, 4], [10, 1], [7, 6], [2, 6]]) {
+    const ini = { H2: h, O2: o }, m0 = motor.masa(r, ini), P = motor.porParticulas(r, ini).veces;
+    for (let k = 0; k <= P; k++) assert.equal(motor.masa(r, motor.avance(r, ini, k)), m0, `${h} H₂ y ${o} O₂, paquete ${k}`);
+  }
+  const fes = motor.reaccion({ reactivos: [[1, 'Fe'], [1, 'S']], productos: [[1, 'FeS']] });
+  assert.equal(motor.masa(fes, { FeS: 2 }), 176);
+  const agua = motor.reaccion({ reactivos: [[2, 'H2O']], productos: [[2, 'H2'], [1, 'O2']] });
+  assert.equal(motor.masa(agua, motor.avance(agua, { H2O: 6 }, 3)), 108);   // los moles cambian (6 → 9); la masa, no
+});
+
 // 4. Errores de entrada
 test('errores de entrada', () => {
   assert.throws(() => motor.reaccion({ reactivos: [[1, 'N2'], [1, 'H2']], productos: [[2, 'NH3']] }), /balanceada/);
