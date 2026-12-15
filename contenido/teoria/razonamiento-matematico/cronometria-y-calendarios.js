@@ -39,10 +39,13 @@
  *   Duda que resuelve: «¿la hora es lo que pasó o hay que sumarle el inicio?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  // El motor de relojes (plantillas/relojes-calendarios/motor.js) calcula la mesa «El reloj de pared» (Mesa 1.0).
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/relojes-calendarios/motor.js'))
+    : fabrica(root.Kit, root.MotorRelojes);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MR) {
   'use strict';
   const PZ = 'rm-cronos';
   const f0 = v => Kit.formatear(v, 0);
@@ -1877,12 +1880,67 @@
   const IDEAS = [queHora, anguloAgujas, horaAngulo, adelantos, semana, bisiestos];
 
   // ====================================================================================================================
+  // ---------- Laboratorio: «El reloj de pared» (Mesa 1.0, 15 dic 2026) ----------
+  // El reloj del aula en 3D (rm-reloj-3d): se gira, el minutero se arrastra y el horario lo sigue solo; el reloj corre
+  // solo en cámara rápida. El control t son los minutos desde las 12:00 (0 a 720, una vuelta del horario). Todo lo
+  // calcula el motor de relojes (agujas, minutosAlArrastrar); la pieza dibuja los grados que recibe.
+  // Las demás mesas son los juegos de las seis ideas con el id de la idea (laboratorioJuegos), como antes de esta mesa:
+  // los casos guardados y los retos logrados en ellas no se pierden.
+  // Mientras corre solo, t pasa por valores con decimales: el reloj avanza de minuto en minuto, como uno de verdad, y la
+  // figura, el sector y la lectura dicen siempre la misma hora.
+  const reloj = t => {
+    const a = MR.agujas(Math.round(t));
+    return Object.assign(a, { hora: `${a.H === 0 ? 12 : a.H}:${String(Math.round(a.M)).padStart(2, '0')}` });
+  };
+  const mismoAngulo = (p, q) => p.t % 720 !== q.t % 720 && Math.abs(MR.agujas(p.t).menor - MR.agujas(q.t).menor) < 1e-9;
+  const mesaReloj = {
+    id: 'reloj-de-pared', titulo: 'El reloj de pared', pieza: 'rm-reloj-3d',
+    consigna: 'Gira el reloj con el dedo y arrastra la punta del minutero. El reloj también corre solo, en cámara rápida.',
+    controles: [
+      { id: 't', etiqueta: 'Minutos desde las 12:00', min: 0, max: 720, paso: 1, inicio: 180, unidad: 'min', decimales: 0,
+        auto: { velocidad: 4, modo: 'repite' } },
+    ],
+    // El dedo en la esfera: el motor da la hora con el minutero ahí, la más cercana a la de antes.
+    arrastres3d: [{ id: 'minutero', etiqueta: 'Punta del minutero', mover: (p, v) => ({ t: MR.minutosAlArrastrar({ antes: v.t, x: p.x, y: p.y }).minutos }) }],
+    dibujo: v => {
+      const a = reloj(v.t);
+      return { pieza: 'rm-reloj-3d', datos: { horario: a.horario, minutero: a.minutero, menor: a.menor, hora: a.hora, rotAngulo: `θ = ${num(a.menor)}°` }, estado: {} };
+    },
+    lectura: v => {
+      const a = reloj(v.t), [h, m] = a.hora.split(':');
+      return [I(h), ':', O(m), ' · ', I(`horario ${num(a.horario)}°`), ', ', O(`minutero ${num(a.minutero)}°`), ' · ', TH, ` = ${num(a.menor)}°`];
+    },
+    invitaciones: [
+      { texto: 'Pon el reloj a las 2:30 y mira dónde quedó el horario.',
+        logrado: v => v.t === 150,
+        bien: '105°, no 120°: el horario ya va a mitad de camino del 2 al 3.',
+        pista: 'Cuando sean las 2 y algo, lleva el minutero hasta el 6.' },
+      { texto: 'Junta las agujas entre las 4 y las 5.',
+        logrado: v => { const a = reloj(v.t); return a.H === 4 && a.menor < 3; },
+        bien: 'Las 4:22: el minutero tuvo que pasar el 4, porque el horario ya avanzó.',
+        pista: 'Pasadas las 4, lleva el minutero un poco más allá del 4.' },
+      { texto: 'Forma un ángulo casi recto, de 88° a 92°, sin que sea una hora en punto.',
+        logrado: v => { const a = reloj(v.t); return a.M !== 0 && Math.abs(a.menor - 90) <= 2; },
+        bien: 'Fuera de las 3:00 y las 9:00, el ángulo recto cae entre dos minutos.',
+        pista: 'Prueba un poco después de las 12:15 o de las 3:30.' },
+      { texto: 'Deja correr el reloj y páusalo con las agujas casi opuestas, de 178° a 180°.',
+        logrado: v => reloj(v.t).menor >= 178,
+        bien: 'Opuestas: entre las agujas hay media vuelta.',
+        pista: 'Mira el sector carmín: casi llega a media vuelta.' },
+      { texto: 'Guarda dos horas distintas con el mismo ángulo entre las agujas.',
+        logrado: (v, guardados) => guardados.some(p => guardados.some(q => mismoAngulo(p, q))),
+        bien: 'Sus horas suman 12:00: una es la otra vista en un espejo.',
+        pista: 'Guarda las 3:00 y busca otra hora con 90°.' },
+    ],
+  };
+
+  // ====================================================================================================================
   return {
     unidad: 'razonamiento-matematico.cronometria-y-calendarios',
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-cronos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-cronos.js', '/plantillas/relojes-calendarios/motor.js', '/nucleo/kit/piezas/rm-reloj-3d.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       P: 'las horas que pasaron desde el inicio del tramo',
@@ -1899,6 +1957,9 @@
       J: 'lo que dura todo el tramo: el día o la jornada',
     },
     glosario: GLOSARIO,
+    laboratorio: [mesaReloj],
+    laboratorioIdeas: { 'reloj-de-pared': ['angulo-agujas', 'hora-por-angulo'] },
+    laboratorioJuegos: 'id-de-idea',
     historia: {
       texto: 'En 1582 se cambió la regla de los años de 366 días: desde entonces, los años que terminan en 00 solo lo son si se dividen entre 400. Así, 1900 tuvo 365 días y 2000 tuvo 366. Con esa regla, el calendario se mantiene casi pegado a las estaciones, y cada fecha cae en un día de la semana que se puede calcular.',
       pregunta: '¿Por qué un mismo día cambia de lugar en la semana cada año?',

@@ -286,3 +286,33 @@ test('auditoría: el reloj que vuelve a marcar bien es de agujas, y la regla dic
   // «esfera» está en el glosario: es una palabra de doble sentido.
   assert.ok(def.glosario.some(g => g.termino === 'esfera'));
 });
+
+// ---------- Mesa 1.0: «El reloj de pared» (15 dic 2026) ----------
+test('mesa del reloj de pared: va primera, sus juegos conservan el id de la idea y lo que se ve sale del motor', () => {
+  const [mesa] = def.laboratorio;
+  assert.equal(mesa.id, 'reloj-de-pared');
+  assert.equal(mesa.pieza, 'rm-reloj-3d');
+  // Los juegos de las ideas siguen siendo mesas con el id de la idea (colección y retos guardados no se pierden).
+  assert.equal(def.laboratorioJuegos, 'id-de-idea');
+  assert.ok(!def.ideas.some(i => i.id === mesa.id));
+  // Casos a mano: 3:00 → 90°, 10:10 → 115°, 2:30 → 105° (no 120°).
+  for (const [t, hora, theta] of [[180, '3:00', 90], [610, '10:10', 115], [150, '2:30', 105]]) {
+    const d = mesa.dibujo({ t }).datos;
+    assert.equal(d.hora, hora); assert.equal(d.menor, theta); assert.equal(d.rotAngulo, `θ = ${theta}°`);
+    assert.match(plano(mesa.lectura({ t })), new RegExp(`^${hora} .*θ = ${theta}°$`));
+  }
+  // Arrastrar el minutero al 3 desde las 2:50 lleva a las 3:15; hacia atrás, al 9 desde las 12:05, a las 11:45.
+  const ar = mesa.arrastres3d[0];
+  assert.equal(ar.mover({ x: 1, y: 0 }, { t: 170 }).t, 195);
+  assert.equal(ar.mover({ x: -1, y: 0 }, { t: 5 }).t, 705);
+  // Reto de juntar las agujas entre las 4 y las 5: solo las 4:22 (1°); las 4:21 dan 4,5°.
+  const juntar = mesa.invitaciones.find(x => /Junta las agujas/.test(x.texto));
+  assert.deepEqual(Array.from({ length: 721 }, (_, t) => t).filter(t => juntar.logrado({ t })), [262]);
+  // «Fuera de las 3:00 y las 9:00, el ángulo recto cae entre dos minutos»: con minutos enteros, 90° exactos solo ahí.
+  assert.deepEqual(Array.from({ length: 720 }, (_, t) => t).filter(t => mesa.dibujo({ t }).datos.menor === 90).map(t => mesa.dibujo({ t }).datos.hora), ['3:00', '9:00']);
+  // Dos horas con el mismo ángulo (minutos enteros): siempre suman 12:00, como dice el «bien» del reto.
+  for (let a = 1; a < 720; a++) for (const b of [720 - a, (a + 37) % 720]) {
+    const mismo = mesa.invitaciones[4].logrado({ t: b }, [{ t: a }, { t: b }]);
+    if (mismo) assert.equal(a + b, 720, `${a} y ${b}`);
+  }
+});
