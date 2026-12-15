@@ -39,10 +39,12 @@
  *   Duda que resuelve: «¿la hora es lo que pasó o hay que sumarle el inicio?».
  */
 (function (root, fabrica) {
-  const def = fabrica(typeof module === 'object' && module.exports ? require('../../../nucleo/kit/kit.js') : root.Kit);
-  if (typeof module === 'object' && module.exports) module.exports = def;
+  const nodo = typeof module === 'object' && module.exports;
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/relojes-calendarios/motor.js'))
+    : fabrica(root.Kit, root.MotorRelojes);
+  if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, Motor) {
   'use strict';
   const PZ = 'rm-cronos';
   const f0 = v => Kit.formatear(v, 0);
@@ -107,6 +109,13 @@
     return { c, ops };
   }
   const fig = (datos, estado = {}) => ({ pieza: PZ, datos, estado });
+  // Los juegos (versión 1.0, 15 dic): la pieza viva rm-cronos-vivo, que el alumno arrastra o deja correr sola. Sus
+  // números salen del motor de la plantilla (plantillas/relojes-calendarios/motor.js): los grados de las agujas, los
+  // días, las semanas y los saltos de cada año. Las medidas del lienzo (para las manijas) las da la pieza.
+  const PZV = 'rm-cronos-vivo';
+  const figV = (datos, estado = {}) => ({ pieza: PZV, datos, estado });
+  const geoV = () => Kit.piezas[PZV].geo;
+  const ptoV = (cx, cy, r, g) => { const [x, y] = Kit.piezas[PZV].punto(cx, cy, r, g); return { x, y }; };
 
   // ====================================================================================================================
   // ---------- Idea 1: lo que pasó y lo que falta ----------
@@ -115,7 +124,18 @@
   // (Predice). · Debe verse: los dos tramos suman siempre el total.
   const SOL_J1 = Array.from({ length: 25 }, (_, t) => t).filter(t => t === 3 * (24 - t));
   if (SOL_J1.length !== 1 || SOL_J1[0] !== 18) throw new Error('juego de la idea 1: una sola hora');
-  const dibujoJ1 = v => fig({ escena: 'dia', t: v.t, papelHora: null, rotHora: hh(v.t), rotPaso: { t: `P = ${v.t} h`, papel: 'dato' }, rotFalta: { t: `F = ${24 - v.t} h`, papel: 'factor' }, rotTotal: 'un día: 24 h' });
+  // El juego: la hora corre sola por el día y el alumno la toma con el dedo. Debajo de lo que pasó van copias de lo que
+  // falta (o al revés, antes del mediodía): se ve cuántas veces cabe una parte en la otra.
+  const copiasJ1 = t => {
+    const Pv = t, Fv = 24 - t;
+    if (!(Pv > 0 && Fv > 0)) return '';
+    if (Math.abs(Pv - Fv) < 1e-9) return 'P = F';
+    const k = Pv >= Fv ? Pv / Fv : Fv / Pv;
+    return entero(k) ? (Pv >= Fv ? `P = ${f0(k)} × F` : `F = ${f0(k)} × P`) : '';
+  };
+  const dibujoJ1 = v => figV({ escena: 'dia', t: v.t, cielo: true, copias: v.t >= 12 ? 'F' : 'P', rotHora: hh(v.t), rotPaso: `P = ${num(v.t)} h`,
+    rotFalta: `F = ${num(24 - v.t)} h`, rotCopias: copiasJ1(v.t), rotTotal: 'un día: 24 h' });
+  const xJ1 = t => { const g = geoV(); return g.x0 + t / 24 * (g.x1 - g.x0); };
   // Datos que se repiten (herramientas, no el paso hecho).
   const D1_LET = 'P: horas que pasaron desde el inicio; F: horas que faltan hasta el final.';
   const D1_DIA = 'Un día: de 0:00 a 24:00, 24 horas.';
@@ -232,8 +252,8 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'La barra es un día entero. Mueve la hora y mira cómo cambian lo que pasó y lo que falta.',
+      pieza: PZV,
+      consigna: 'La barra es un día entero y la hora corre sola. Tómala con el dedo y mira lo que pasó y lo que falta.',
       mision: {
         texto: 'Busca la hora en que lo que pasó es el triple de lo que falta.',
         logrado: v => v.t === SOL_J1[0],
@@ -244,9 +264,12 @@
         { s: P, t: 'las horas que pasaron (naranja)' },
         { s: FA, t: 'las horas que faltan (turquesa)' },
       ],
-      controles: [{ id: 't', etiqueta: 'Hora', min: 0, max: 24, paso: 1, inicio: 6, decimales: 0, color: 'c-o' }],
+      controles: [{ id: 't', etiqueta: 'Hora', min: 0, max: 24, paso: 1, inicio: 6, decimales: 0, color: 'c-o', auto: { velocidad: 2, modo: 'repite' } }],
+      arrastres: [{ id: 'hora', etiqueta: 'La marca de la hora', color: 'c-o',
+        donde: v => ({ x: xJ1(v.t), y: geoV().dia.yB + geoV().dia.hB / 2 }),
+        mover: p => { const g = geoV(); return { t: 24 * (p.x - g.x0) / (g.x1 - g.x0) }; } }],
       dibujo: v => dibujoJ1(v),
-      lectura: v => [P, ` = ${v.t} h y `, FA, ` = ${24 - v.t} h: suman 24 h`],
+      lectura: v => [P, ` = ${num(v.t)} h y `, FA, ` = ${num(24 - v.t)} h: suman 24 h`],
       minimo: 3,
     },
     predice: {
@@ -464,6 +487,26 @@
   for (let h = 1; h <= 6; h++) for (const m of [0, 15, 30, 45]) if (angulo(h, m) === 75) SOL_J2.push([h, m]);
   if (SOL_J2.length !== 1 || SOL_J2[0][0] !== 3 || SOL_J2[0][1] !== 30) throw new Error('juego de la idea 2: una sola hora');
   const relojF = (h, m, o = {}) => fig({ escena: 'reloj', relojes: [Object.assign({ h, m, rotulo: hm(h, m) }, o)] });
+  // El reloj vivo: los grados de cada aguja y el ángulo menor, del motor. Los minutos pueden traer decimales mientras el
+  // reloj corre solo; la hora escrita los corta.
+  const hmV = (h, m) => `${((h + 11) % 12) + 1}:${String(Math.floor(m + 1e-9)).padStart(2, '0')}`;
+  function relojV(h, m, o = {}) {
+    const a = Motor.agujas(60 * (h % 12) + m);
+    return figV(Object.assign({ escena: 'reloj', horario: a.horario, minutero: a.minutero, menor: a.menor, rotHora: hmV(h, m), rotAngulo: `θ = ${gr(a.menor)}` }, o));
+  }
+  // Arrastrar el minutero: el dedo da una dirección (gradosDe) y desenrollar la deja en la vuelta más cercana a la hora
+  // que ya marcaba, así que pasar por las 12 cambia la hora. minutos(v): minutos desde las 12; valores(total): los
+  // controles; [desde, hasta]: los minutos permitidos.
+  const arrastreMinutero = (minutos, valores, desde, hasta) => ({
+    id: 'minutero', etiqueta: 'La punta del minutero', color: 'c-o',
+    donde: v => { const { cx, cy, R } = geoV().reloj; return ptoV(cx, cy, R * 0.84, Motor.agujas(minutos(v)).minutero); },
+    mover: (p, v) => {
+      const { cx, cy } = geoV().reloj;
+      if (Math.hypot(p.x - cx, p.y - cy) < 8) return {};
+      const total = Math.round(Motor.desenrollar(Motor.gradosDe(p.x - cx, p.y - cy) / 6, 60, minutos(v)));
+      return valores(Math.max(desde, Math.min(hasta, total)));
+    },
+  });
   const D2_VUELTAS = ['Minutero: una vuelta, 360°, en 60 min.', 'Horario: una vuelta, 360°, en 12 h.'];
   const D2_LET = 'H: la hora; M: los minutos; θ: el ángulo menor entre las agujas.';
   const D2_MENOR = 'Ángulo menor: el que no pasa de 180°; el mayor es 360° menos el menor.';
@@ -534,11 +577,11 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'Cambia la hora y los minutos del reloj del aula. El arco carmín marca el ángulo menor.',
+      pieza: PZV,
+      consigna: 'Arrastra el minutero del reloj del aula, o cambia la hora y los minutos. El arco carmín marca el ángulo menor.',
       mision: {
         texto: 'Haz que las agujas formen un ángulo de 75°.',
-        logrado: v => angulo(v.h, v.m) === 75,
+        logrado: v => Motor.angulo({ H: v.h, M: v.m }).menor === 75,
         bien: ['Las 3:30: el horario va entre el 3 y el 4.'],
       },
       voz: 'Mira dónde queda el horario.',
@@ -549,10 +592,12 @@
       ],
       controles: [
         { id: 'h', etiqueta: 'Hora H', min: 1, max: 6, paso: 1, inicio: 2, decimales: 0, color: 'c-i' },
-        { id: 'm', etiqueta: 'Minutos M', min: 0, max: 45, paso: 15, inicio: 0, decimales: 0, color: 'c-o' },
+        { id: 'm', etiqueta: 'Minutos M', min: 0, max: 59, paso: 1, inicio: 0, decimales: 0, color: 'c-o' },
       ],
-      dibujo: v => relojF(v.h, v.m, { arco: { t: gr(angulo(v.h, v.m)), papel: 'angulo' } }),
-      lectura: v => [`horario a ${gr(gH(v.h, v.m))}, minutero a ${gr(gM(v.m))}: `, TH, ` = ${gr(angulo(v.h, v.m))}`],
+      // Con el dedo, el minutero da vueltas y la hora cambia al pasar por las 12, entre la 1:00 y las 6:59.
+      arrastres: [arrastreMinutero(v => 60 * v.h + v.m, t => ({ h: Math.floor(t / 60), m: t % 60 }), 60, 6 * 60 + 59)],
+      dibujo: v => relojV(v.h, v.m),
+      lectura: v => { const a = Motor.agujas(60 * v.h + v.m); return [`horario a ${gr(a.horario)}, minutero a ${gr(a.minutero)}: `, TH, ` = ${gr(a.menor)}`]; },
       minimo: 4,
     },
     predice: {
@@ -566,7 +611,8 @@
         { id: 'mayor', texto: '230°', error: 'R-E10', siFuera: 'Ese es el ángulo de la otra vuelta, que pasa de 180°. Se pide el menor.' },
       ],
       dibujo: relojF(8, 20),
-      revelar: relojF(8, 20, { arco: { t: '130°', papel: 'seguro' }, fantasmaH: 8 }),
+      // Lo que revela gira solo: las agujas salen de las 8:00 y el horario se corre los 10° de los 20 minutos.
+      revelar: relojV(8, 20, { anima: { horario: Motor.agujas(8 * 60).horario, minutero: 0 }, fantasmaH: Motor.agujas(8 * 60).horario, rotAngulo: 'θ = 130°', anguloSeguro: true }),
       coincide: 'Coincide: el horario no está sobre el 8, sino 10° más allá, a un tercio del camino al 9.',
       noCoincide: 'Revisemos cuánto avanzó el horario en 20 minutos.',
     },
@@ -804,22 +850,24 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'Son las 3 y unos minutos. Avanza el minutero para que alcance al horario.',
+      pieza: PZV,
+      consigna: 'A las 3:00 el minutero sale a alcanzar al horario. Mira la carrera, o arrastra tú el minutero.',
       mision: {
         texto: 'Deja las agujas a menos de 3° una de la otra.',
-        logrado: v => angulo(3, v.m) < 3,
+        logrado: v => Motor.angulo({ H: 3, M: v.m }).menor < 3,
         bien: ['Las 3:16: a 2°. El minutero pasó el 3, pero el horario sigue delante.'],
       },
       voz: 'El horario también se mueve.',
       leyenda: [
-        { s: MM, t: 'los minutos (el minutero, naranja)' },
-        { s: 'horario', t: 'la aguja corta, en el 3 (turquesa)' },
+        { s: MM, t: 'el minutero y lo que giró (naranja)' },
+        { s: 'horario', t: 'la aguja corta y lo que giró (turquesa)' },
         { s: TH, t: 'el ángulo entre las agujas (carmín)' },
       ],
-      controles: [{ id: 'm', etiqueta: 'Minutos M', min: 0, max: 30, paso: 1, inicio: 0, decimales: 0, color: 'c-o' }],
-      dibujo: v => relojF(3, v.m, { arco: { t: gr(angulo(3, v.m)), papel: 'angulo' } }),
-      lectura: v => [`el minutero ganó ${gr(5.5 * v.m)}: `, TH, ` = ${gr(angulo(3, v.m))}`],
+      controles: [{ id: 'm', etiqueta: 'Minutos M', min: 0, max: 30, paso: 1, inicio: 0, decimales: 0, color: 'c-o', auto: { velocidad: 2.5, modo: 'repite' } }],
+      arrastres: [arrastreMinutero(v => 180 + v.m, t => ({ m: t - 180 }), 180, 210)],
+      // Las estelas: lo que giró cada aguja desde las 3:00. Lo que el minutero le ganó al horario es la diferencia.
+      dibujo: v => { const a = Motor.agujas(180 + v.m); return relojV(3, v.m, { estelas: { minutero: [0, a.minutero], horario: [Motor.agujas(180).horario, a.horario] } }); },
+      lectura: v => { const a = Motor.agujas(180 + v.m), a0 = Motor.agujas(180); return [`el minutero ganó ${gr(a.minutero - (a.horario - a0.horario))}: `, TH, ` = ${gr(a.menor)}`]; },
       minimo: 4,
     },
     predice: {
@@ -833,7 +881,9 @@
         { id: 'nunca', texto: 'Nunca: el horario siempre se escapa', error: 'R-E12', siFuera: 'El horario se escapa, pero más lento: el minutero le descuenta distancia cada minuto y termina alcanzándolo.' },
       ],
       dibujo: relojF(12, 0),
-      revelar: relojMix(1, 60, { fantasmaH: 1 }),
+      // Lo que revela gira solo: desde las 12:00, el minutero da una vuelta entera y alcanza al horario pasado el 1.
+      revelar: (() => { const a = Motor.agujas(60 + 60 / 11); return figV({ escena: 'reloj', horario: a.horario, minutero: 360 + a.minutero, menor: 0, fantasmaH: 30,
+        anima: { horario: 0, minutero: 0 }, rotHora: '1:05 y 5/11' }); })(),
       coincide: 'Coincide: se juntan a la 1:05 y 5/11 de minuto, un poco después de la 1:05.',
       noCoincide: 'Revisemos cuánto le gana el minutero al horario cada minuto.',
     },
@@ -997,6 +1047,14 @@
   // Minutos desde la medianoche → { h, m } para la pieza y «h:mm» para el texto (24 h).
   const deMin = x => { const y = ((Math.round(x) % 1440) + 1440) % 1440; return { h: Math.floor(y / 60), m: y % 60 }; };
   const hhm = x => { const { h, m } = deMin(x); return `${h}:${String(m).padStart(2, '0')}`; };
+  // El juego vivo: el celular, el reloj del puesto con la hora real punteada y la cinta de las horas reales. Lo que
+  // marca sale de horaMarcada del motor; las agujas, de agujas.
+  function puestoV(t, tipo) {
+    const r = Motor.horaMarcada({ inicio: 8 * 60, transcurrido: t, a: G_J4, cada: 1, tipo }), s = tipo === 'atrasa' ? -1 : 1;
+    const mk = Motor.agujas(r.marcada), re = Motor.agujas(r.real);
+    return figV({ escena: 'puesto', horario: mk.horario, minutero: mk.minutero, real: re.minutero, desfase: s * r.desfase, rotReal: hhm(r.real),
+      rotMarca: `reloj del puesto: ${hhm(r.marcada)}`, t, tMax: 10, bloques: Math.floor(t + 1e-9), rotBloque: `${s > 0 ? '+' : '−'}${G_J4}`, rotT0: '8:00', rotT1: '18:00' });
+  }
   const puestoF = (marca, real, o = {}) => { const a = deMin(marca); return fig({ escena: 'reloj', relojes: [Object.assign({ h: a.h, m: a.m, tinta: true, rotulo: 'reloj del puesto', celular: real === null ? undefined : { t: hhm(real) } }, o)] }); };
   const D4_LET = 'g: minutos que adelanta (o atrasa) por cada hora real; t: horas reales; A: adelanto (o atraso) acumulado.';
   const D4_VUELTA = 'La esfera del reloj da una vuelta en 12 h, 720 min.';
@@ -1078,21 +1136,25 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'A las 8:00 el reloj del puesto y el celular coincidían. El reloj adelanta 2 minutos por hora real.',
+      pieza: PZV,
+      consigna: 'A las 8:00 el reloj del puesto y el celular coincidían. El reloj adelanta 2 minutos por hora real. Prueba también uno que atrasa.',
       mision: {
         texto: 'Deja pasar horas hasta que el reloj vaya 12 minutos adelantado.',
-        logrado: v => G_J4 * v.t === 12,
+        logrado: v => v.tipo === 'adelanta' && Motor.horaMarcada({ inicio: 8 * 60, transcurrido: v.t, a: G_J4, cada: 1, tipo: 'adelanta' }).desfase === 12,
         bien: ['Seis horas reales: el celular marca las 14:00 y el reloj, las 14:12.'],
       },
       voz: 'Compara el reloj con el celular.',
       leyenda: [
-        { s: G, t: 'lo que adelanta por cada hora real' },
-        { s: TT, t: 'las horas reales que pasaron' },
+        { s: G, t: 'lo que gana o pierde cada hora: un bloque' },
+        { s: TT, t: 'las horas reales que pasaron (cinta naranja)' },
+        { s: A, t: 'lo acumulado: la cuña entre los minuteros' },
       ],
-      controles: [{ id: 't', etiqueta: 'Horas reales t', min: 0, max: 10, paso: 1, inicio: 0, decimales: 0, color: 'c-o' }],
-      dibujo: v => puestoF(8 * 60 + v.t * 60 + G_J4 * v.t, 8 * 60 + v.t * 60),
-      lectura: v => [A, ' = ', G, ' × ', TT, ` = 2 × ${v.t} = ${G_J4 * v.t} min de adelanto`],
+      controles: [
+        { id: 't', etiqueta: 'Horas reales t', min: 0, max: 10, paso: 1, inicio: 0, decimales: 0, color: 'c-o', auto: { velocidad: 0.8, modo: 'repite' } },
+        { id: 'tipo', etiqueta: 'El reloj', opciones: [{ valor: 'adelanta', texto: 'Adelanta' }, { valor: 'atrasa', texto: 'Atrasa' }] },
+      ],
+      dibujo: v => puestoV(v.t, v.tipo),
+      lectura: v => { const r = Motor.horaMarcada({ inicio: 8 * 60, transcurrido: v.t, a: G_J4, cada: 1, tipo: v.tipo }); return [A, ' = ', G, ' × ', TT, ` = 2 × ${num(v.t)} = ${num(r.desfase)} min de ${v.tipo === 'atrasa' ? 'atraso' : 'adelanto'}`]; },
       minimo: 3,
     },
     predice: {
@@ -1277,6 +1339,15 @@
   const SOL_J5 = Array.from({ length: 30 }, (_, d) => d).filter(d => d % 7 === 6 && d + 7 > 29);
   if (SOL_J5.length !== 1 || SOL_J5[0] !== 27) throw new Error('juego de la idea 5: un solo día');
   const mesJ5 = (D, o = {}) => fig(Object.assign({ escena: 'mes', titulo: 'Setiembre 2025', inicio: 0, dias: 30, marcas: [{ d: 1, papel: 'dato' }].concat(D > 0 ? [{ d: 1 + D, papel: 'seguro' }] : []) }, o));
+  // El juego vivo: la rueda de la semana (una vuelta por cada semana completa) junto a la hoja del mes. Las semanas, el
+  // residuo y la fecha salen del motor.
+  const INI_J5 = { a: 2025, m: 9, d: 1 };
+  function ruedaJ5(D) {
+    const k = Math.floor(D + 1e-9), s = Motor.semanas(k), f = Motor.sumarDias(INI_J5, k);
+    return figV({ escena: 'rueda', inicio: Motor.diaSemana(INI_J5).indice, D, vueltas: s.semanas, resto: s.resto,
+      rotVueltas: `${pl(s.semanas, 'semana', 'semanas')} y ${pl(s.resto, 'día', 'días')}`,
+      mes: { titulo: 'Setiembre 2025', dias: Motor.diasDelMes(9, 2025), inicio: Motor.diaSemana(INI_J5).indice }, diaMes: f.m === 9 ? f.d : null });
+  }
   const semF = (ini, o = {}) => fig(Object.assign({ escena: 'semana', inicio: ini, hoy: 'hoy' }, o));
   const D5_SEM = 'Una semana: 7 días.';
   const D5_LET = 'D: días que pasan; q: semanas completas; r: residuo de dividir D entre 7.';
@@ -1359,8 +1430,8 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'El 1 de setiembre de 2025 cayó lunes. Elige cuántos días pasan desde el 1 y mira dónde cae la marca.',
+      pieza: PZV,
+      consigna: 'El 1 de setiembre de 2025 cayó lunes. Los días pasan solos por la rueda; arrastra la ficha o cambia los días.',
       mision: {
         texto: 'Lleva la marca al último domingo del mes.',
         logrado: v => v.D === SOL_J5[0],
@@ -1369,11 +1440,22 @@
       voz: 'Mira en qué columna cae la marca.',
       leyenda: [
         { s: DD, t: 'los días que pasan desde el 1' },
-        { s: R, t: 'los días que sobran de las semanas completas' },
+        { s: Q, t: 'las semanas completas: un aro por vuelta' },
+        { s: R, t: 'los días que sobran: el arco turquesa' },
       ],
-      controles: [{ id: 'D', etiqueta: 'Días que pasan D', min: 0, max: 29, paso: 1, inicio: 3, decimales: 0, color: 'c-o' }],
-      dibujo: v => mesJ5(v.D),
-      lectura: v => [DD, ` = 7 × ${Math.floor(v.D / 7)} + ${v.D % 7}: `, R, ` = ${v.D % 7} → ${dia7(v.D)}`],
+      controles: [{ id: 'D', etiqueta: 'Días que pasan D', min: 0, max: 29, paso: 1, inicio: 3, decimales: 0, color: 'c-o', auto: { velocidad: 2.4, modo: 'repite' } }],
+      // La ficha se arrastra por el borde de la rueda; cada vuelta suma 7 días (desenrollar la deja en la vuelta más
+      // cercana a la que ya iba).
+      arrastres: [{ id: 'ficha', etiqueta: 'La ficha de la rueda', color: 'c-o',
+        donde: v => { const g = geoV().rueda; return ptoV(g.cx, g.cy, g.R + 4.5, (Motor.diaSemana(INI_J5).indice + v.D) * geoV().sector); },
+        mover: (p, v) => {
+          const g = geoV().rueda;
+          if (Math.hypot(p.x - g.cx, p.y - g.cy) < 8) return {};
+          const pos = Motor.gradosDe(p.x - g.cx, p.y - g.cy) / geoV().sector - Motor.diaSemana(INI_J5).indice;
+          return { D: Math.max(0, Math.min(29, Motor.desenrollar(pos, 7, v.D))) };
+        } }],
+      dibujo: v => ruedaJ5(v.D),
+      lectura: v => { const k = Math.floor(v.D + 1e-9), s = Motor.semanas(k); return [DD, ` = 7 × ${s.semanas} + ${s.resto}: `, R, ` = ${s.resto} → ${Motor.diaSemana(Motor.sumarDias(INI_J5, k)).nombre}`]; },
       minimo: 3,
     },
     predice: {
@@ -1387,7 +1469,9 @@
         { id: 'sentido', texto: 'Sábado', error: 'R-E19', siFuera: 'Retrocediste los días que sobran, pero «dentro de» va hacia adelante.' },
       ],
       dibujo: semF(0, { finRotulo: '?' }),
-      revelar: semF(0, { fin: 2, finRotulo: 'en 100 días', salto: { t: '+2', papel: 'factor' }, cuenta: { t: '100 = 7 × 14 + 2', papel: 'seguro' } }),
+      // Lo que revela gira solo: la ficha da sus 14 vueltas desde el lunes y avanza 2 días más.
+      revelar: (() => { const s = Motor.semanas(100); return figV({ escena: 'rueda', inicio: 0, D: 100, vueltas: s.semanas, resto: s.resto, anima: true,
+        rotCentro: `${s.semanas} vueltas`, rotVueltas: `100 = 7 × ${s.semanas} + ${s.resto}: ${Motor.DIAS[(0 + 100) % 7]}` }); })(),
       coincide: 'Coincide: 14 semanas completas devuelven al lunes, y los 2 días que sobran llevan al miércoles.',
       noCoincide: 'Revisemos qué pasa con las semanas completas y con los días que sobran.',
     },
@@ -1561,6 +1645,20 @@
   const cruza = (y, m) => (m <= 1 ? bis(y) : bis(y + 1));
   const filaAnio = (y, m, d, y0, o = {}) => Object.assign({ anio: y, dia: dia7(dow(y, m, d)), salto: y > y0 ? `+${diasEntre(y - 1, m, d, y, m, d) - 364}` : '', cruza: y > y0 && diasEntre(y - 1, m, d, y, m, d) === 366 }, o);
   const anioJ6 = n => fig({ escena: 'anios', fecha: '28 de julio, Fiestas Patrias', filasMax: 9, filas: Array.from({ length: n + 1 }, (_, k) => filaAnio(2025 + k, 6, 28, 2025, k === 0 ? { papel: 'dato' } : k === n ? { papel: 'seguro' } : {})) });
+  // El juego vivo: la línea de los años (del 28 de julio al siguiente, con sus 29 de febrero) y la rueda donde la fecha
+  // salta 1 o 2 días por año. Todo del motor: desdeFecha da el salto y los 29 de febrero de cada tramo.
+  const F6 = k => ({ a: 2025 + k, m: 7, d: 28 });
+  const TRAMOS6 = Array.from({ length: 8 }, (_, k) => {
+    const r = Motor.desdeFecha({ desde: F6(k), hasta: F6(k + 1) });
+    return { anio: 2025 + k, salto: r.resto, feb29: r.febreros29 ? Motor.diasEntre(F6(k), { a: 2026 + k, m: 2, d: 29 }) / r.dias : null };
+  });
+  const sumaSaltos6 = k => TRAMOS6.slice(0, k).reduce((x, t) => x + t.salto, 0);
+  function aniosJ6(n) {
+    const k = Math.min(8, Math.floor(n + 1e-9)), hoy = Motor.diaSemana(F6(k));
+    return figV({ escena: 'anios', anios: TRAMOS6, n, inicio: Motor.diaSemana(F6(0)).indice, dia: hoy.indice, siguiente: Motor.diaSemana(F6(Math.min(8, k + 1))).indice,
+      rotAnio: String(2025 + k), rot29: '29 feb', rotIni: '2025', rotFin: '2033',
+      rotInfo: [{ t: String(2025 + k), peso: 700 }, '28 de julio:', { t: hoy.nombre, peso: 700 }, { t: `saltos: ${sumaSaltos6(k)}`, color: 'i' }] });
+  }
   const SOL_J6 = Array.from({ length: 9 }, (_, n) => n).filter(n => n > 0 && dow(2025 + n, 6, 28) === dow(2025, 6, 28));
   if (dow(2025, 6, 28) !== 0 || SOL_J6.length !== 1 || SOL_J6[0] !== 6) throw new Error('juego de la idea 6: un solo año');
   const D6_REGLA = 'Bisiesto: divisible entre 4; los terminados en 00, solo si son divisibles entre 400.';
@@ -1628,8 +1726,8 @@
       ],
     },
     juega: {
-      pieza: PZ,
-      consigna: 'El 28 de julio de 2025 cayó lunes. Avanza los años y mira en qué día cae la misma fecha.',
+      pieza: PZV,
+      consigna: 'El 28 de julio de 2025 cayó lunes. Los años pasan solos: mira en qué día cae la misma fecha, o arrastra el año tú.',
       mision: {
         texto: 'Llega al primer año en que el 28 de julio vuelva a caer lunes.',
         logrado: v => v.n === SOL_J6[0],
@@ -1637,12 +1735,15 @@
       },
       voz: 'Mira la columna del salto.',
       leyenda: [
-        { s: 'Salto', t: 'los días que se corre la fecha' },
-        { s: '29 feb', t: 'dice «pasa» si hay 29 de febrero' },
+        { s: 'Salto', t: 'los días que se corre la fecha cada año' },
+        { s: '29 feb', t: 'el rombo: un 29 de febrero' },
       ],
-      controles: [{ id: 'n', etiqueta: 'Años después', min: 0, max: 8, paso: 1, inicio: 0, decimales: 0, color: 'c-o' }],
-      dibujo: v => anioJ6(v.n),
-      lectura: v => { const s = diasEntre(2025, 6, 28, 2025 + v.n, 6, 28) - 364 * v.n; return [`${pl(v.n, 'año', 'años')}, saltos que suman ${s}: `, `${dia7(s)}`]; },
+      controles: [{ id: 'n', etiqueta: 'Años después', min: 0, max: 8, paso: 1, inicio: 0, decimales: 0, color: 'c-o', auto: { velocidad: 0.65, modo: 'repite' } }],
+      arrastres: [{ id: 'anio', etiqueta: 'El año en la línea', color: 'c-o',
+        donde: v => { const g = geoV(); return { x: g.x0 + v.n / 8 * (g.x1 - g.x0), y: g.anios.yEje }; },
+        mover: p => { const g = geoV(); return { n: 8 * (p.x - g.x0) / (g.x1 - g.x0) }; } }],
+      dibujo: v => aniosJ6(v.n),
+      lectura: v => { const k = Math.floor(v.n + 1e-9), s = sumaSaltos6(k); return [`${pl(k, 'año', 'años')}, saltos que suman ${s}: `, `${Motor.diaSemana(F6(k)).nombre}`]; },
       minimo: 3,
     },
     predice: {
@@ -1882,7 +1983,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-cronos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-cronos.js', '/plantillas/relojes-calendarios/motor.js', '/nucleo/kit/piezas/rm-cronos-vivo.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       P: 'las horas que pasaron desde el inicio del tramo',
