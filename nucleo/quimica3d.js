@@ -165,7 +165,7 @@
     const alt = `Caja con ${h} moléculas de ${R.h.b} y ${x} de ${R.x.b}, que reaccionan según ${R.ec}, en cámara lenta. `
       + `En este instante: ${quedanH} ${R.h.b}, ${quedanX} ${R.x.b} y ${formado} ${R.p.b}. `
       + `Al final ${C.veces ? `se forman ${C.producto} ${R.p.b}` : `no se forma ${R.p.b}`}, ${limTxt}`
-      + `${C.sobraH ? ` y sobran ${C.sobraH} ${R.h.b}` : ''}${C.sobraX ? ` y sobran ${C.sobraX} ${R.x.b}` : ''}. Las bolitas son un modelo: su tamaño no es real.`;
+      + `${C.sobraH || C.sobraX ? ` y sobran ${[C.sobraH ? `${C.sobraH} ${R.h.b}` : '', C.sobraX ? `${C.sobraX} ${R.x.b}` : ''].filter(Boolean).join(' y ')}` : ''}. Las bolitas son un modelo: su tamaño no es real.`;
 
     return Object.assign({ receta: R, h, x, t, hechos, quedanH, quedanX, formado, fin }, C, {
       datos: { r, h, x, caja: LADO, formas: FORMAS, radios: RADIO, nombres: NOMBRES, moleculas, rotulos, ec: R.ec, alt },

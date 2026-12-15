@@ -32,11 +32,12 @@
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
-  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/balance-reacciones/motor.js'), require('../../../plantillas/mol-composicion/motor.js'))
-    : fabrica(root.Kit, root.MotorBalance, root.MotorMol);
+  const def = nodo ? fabrica(require('../../../nucleo/kit/kit.js'), require('../../../plantillas/balance-reacciones/motor.js'), require('../../../plantillas/mol-composicion/motor.js'),
+    require('../../../nucleo/quimica3d.js'))
+    : fabrica(root.Kit, root.MotorBalance, root.MotorMol, root.Quimica3D);
   if (nodo) module.exports = def;
   else root.Teoria.unidad(def);
-})(typeof self !== 'undefined' ? self : this, function (Kit, MB, MM) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, MB, MM, Q3) {
   'use strict';
   function azar(s) {
     let q = (s * 2654435761 + 12345) >>> 0;
@@ -1631,6 +1632,22 @@
   }
 
   // ---------- Laboratorio (docs/teoria.md §4b y 4g), sin preguntas ----------
+  // Mesa 3D (Mesa 1.0, 15 dic 2026, docs/3d.md): la caja donde reaccionan, animada. Las cuentas y las posiciones salen
+  // de nucleo/quimica3d.js (reactor, con los coeficientes del motor de balance); la figura, la lectura y los retos usan
+  // el mismo resultado. Los conteos van en violeta (cantidad); las moléculas, con la paleta de elementos.
+  const reac = v => Q3.reactor(v);
+  const nC = t => ({ v: 'c-f', t: String(t), m: 'cantidad' });
+  // Qué reactivo sobra solo: 'h', 'x' o '' (no sobra nada, o sobran los dos).
+  const sobraSolo = R => (R.sobraH > 0 && !R.sobraX ? 'h' : R.sobraX > 0 && !R.sobraH ? 'x' : '');
+  const lecturaReactor = v => {
+    const R = reac(v), c = R.receta, b = s => (s === 'h' ? c.h.b : c.x.b);
+    if (!R.fin) return ['Quedan ', nC(`${R.quedanH} ${c.h.b}`), ' y ', nC(`${R.quedanX} ${c.x.b}`), '; hay ', nC(`${R.formado} ${c.p.b}`)];
+    if (!R.veces) return [`No alcanza ni para una vez: falta ${b(R.lim)}`];
+    if (R.lim === 'ambos') return ['No sobra nada; se formaron ', nC(`${R.producto} ${c.p.b}`)];
+    // Con moléculas enteras, del limitante pueden quedar unas pocas que no completan otra vez la ecuación.
+    if (R.sobraH && R.sobraX) return ['Salen ', nC(`${R.producto} ${c.p.b}`), '; sobran ', nC(`${R.sobraH} ${c.h.b}`), ' y ', nC(`${R.sobraX} ${c.x.b}`), `: falta ${b(R.lim)}`];
+    return [`Limita el ${b(R.lim)}: sobran `, nC(`${R.lim === 'h' ? R.sobraX : R.sobraH} ${b(R.lim === 'h' ? 'x' : 'h')}`), ' y hay ', nC(`${R.producto} ${c.p.b}`)];
+  };
   // Mesa 1: dos ecuaciones con la misma lupa; cada bolita es 1 mol. Lo que sobra queda con aro (idea 3).
   const RECETAS = {
     nh3: { ec: NH3.txt, a: ['N2', 'N₂', 1], b: ['H2', 'H₂', 3], c: ['NH3', 'NH₃', 2] },
@@ -1672,8 +1689,8 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
-      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js'],
+    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/nucleo/quimica3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
+      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js', '/nucleo/kit/piezas/quim-reactor-3d.js'],
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa, en g', M: 'masa molar, en g/mol', 
       V: 'volumen de un gas', P: 'presión', T: 'temperatura', 'θ': 'lo que intercambia una unidad de la sustancia en la reacción', M_eq: 'masa equivalente, en g',
       n_A: 'moles de la sustancia dato', n_B: 'moles de la sustancia buscada',
@@ -1735,6 +1752,35 @@
     // guardada se lea sola.
     laboratorio: [
       {
+        id: 'caja-reactor', titulo: 'La caja donde reaccionan', pieza: 'quim-reactor-3d',
+        consigna: 'Gira la caja y elige cuántas moléculas hay. La reacción corre sola, en cámara lenta. Toca una molécula y te dice qué es.',
+        controles: [
+          { id: 'r', etiqueta: 'Ecuación', opciones: ['h2o', 'nh3'].map(valor => ({ valor, texto: Q3.receta(valor).ec })) },
+          { id: 'h', etiqueta: 'H₂', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 6, unidad: 'moléculas', decimales: 0 },
+          { id: 'x', etiqueta: 'O₂ o N₂', color: 'c-f', min: 1, max: 9, paso: 1, inicio: 2, unidad: 'moléculas', decimales: 0 },
+          { id: 't', etiqueta: 'tiempo', min: 0, max: 12, paso: 0.5, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1, modo: 'repite' } },
+        ],
+        dibujo: v => ({ datos: reac(v).datos, estado: {} }),
+        lectura: lecturaReactor,
+        invitaciones: [
+          { texto: 'Logra que no sobre nada y se formen al menos 4 moléculas de producto.',
+            logrado: v => { const R = reac(v); return !R.sobraH && !R.sobraX && R.producto >= 4; }, bien: 'Proporción justa: las moléculas van como los coeficientes.' },
+          { texto: 'Haz que limite el O₂ y que sobren al menos 3 H₂.',
+            logrado: v => { const R = reac(v); return v.r === 'h2o' && R.lim === 'x' && R.sobraH >= 3; }, bien: 'El O₂ se acabó: los H₂ con halo no tienen con quién reaccionar.' },
+          { texto: 'Con el amoniaco, que se acabe primero el reactivo del que hay más.',
+            logrado: v => { const R = reac(v); return v.r === 'nh3' && v.h > v.x && R.lim === 'h' && !R.sobraH; }, bien: 'Hay más H₂, pero cada N₂ pide tres.' },
+          { texto: 'Detén el tiempo cuando ya hay producto y aún quedan los dos reactivos.',
+            logrado: v => { const R = reac(v); return R.formado > 0 && R.quedanH > 0 && R.quedanX > 0; },
+            pista: 'Toca Pausa y mueve el tiempo con − y +.', bien: 'A mitad de camino, los reactivos conviven con el producto.' },
+          { texto: 'Guarda dos casos con el mismo producto y distinto reactivo que sobra.',
+            logrado: (v, g) => { const A = reac(v), sa = sobraSolo(A); return A.producto > 0 && sa !== ''
+              && g.some(x => x.r === v.r && x.h === v.h && x.x === v.x)
+              && g.some(x => { const B = reac(x); return x.r === v.r && B.producto === A.producto && sobraSolo(B) !== '' && sobraSolo(B) !== sa; }); },
+            testigo: [{ r: 'h2o', h: 4, x: 3, t: 0 }, { r: 'h2o', h: 6, x: 2, t: 0 }],
+            bien: 'El producto lo decide el limitante; lo que sobra no suma.' },
+        ],
+      },
+      {
         id: 'limitante-libre', titulo: 'Dos ecuaciones, un limitante', pieza: 'quim-particulas',
         consigna: 'Elige la ecuación y los moles del primer reactivo; el segundo cambia solo. Cada grupito de bolitas es 1 mol; lo que sobra lleva aro.',
         controles: [
@@ -1789,7 +1835,7 @@
         ],
       },
     ],
-    laboratorioIdeas: { 'limitante-libre': ['reactivo-limitante'], 'hierro-azufre': ['exceso'], caliza: ['pureza-rendimiento'] },
+    laboratorioIdeas: { 'caja-reactor': ['reactivo-limitante', 'exceso'], 'limitante-libre': ['reactivo-limitante'], 'hierro-azufre': ['exceso'], caliza: ['pureza-rendimiento'] },
     ideas: [razon, via, limita, exceso, pureza, equivalente],
     _probar: { R, molmol, masaMasa, limCaso, masaLim, purRen, hierro, P1, P2, P3, P4, P5, P6, RAZ_FE, M_LIOH, AA, CV },
   };
