@@ -256,3 +256,27 @@ test('papel.json: entre 5 y 10 problemas, con respuesta, pasos y verificación',
 for (const p of (papel && papel.problemas) || []) test(`papel ${p.id}: la respuesta coincide con el motor`, () => {
   for (const v of p.verificar) comprobar(v.fn, v.args, v.espera, p.id);
 });
+
+// 5. Para arrastrar lo que gira (la escena viva de la teoría, rm-cronos-vivo): desenrollar y gradosDe.
+test('desenrollar: el valor del mismo ciclo más cercano, sin saltar de vuelta', () => {
+  assert.equal(motor.desenrollar(5, 60, 0), 5);
+  assert.equal(motor.desenrollar(58, 60, 2), -2);          // el minutero pasa hacia atrás por las 12
+  assert.equal(motor.desenrollar(1, 60, 239), 241);         // de 3:59 a 4:01
+  assert.equal(motor.desenrollar(3, 7, 26), 24);            // la ficha en la tercera vuelta de la rueda
+  for (let k = 0; k < 500; k++) {
+    const p = 1 + (k % 13), x = (k * 37 % 101) - 50, c = (k * 53 % 211) - 100, r = motor.desenrollar(x, p, c);
+    assert.ok(Math.abs(((r - x) / p) - Math.round((r - x) / p)) < 1e-9, 'mismo ciclo');
+    assert.ok(Math.abs(r - c) <= p / 2 + 1e-9, 'el más cercano');
+  }
+  assert.throws(() => motor.desenrollar(1, 0, 1));
+});
+test('gradosDe: 0 arriba, 90 a la derecha, 180 abajo, 270 a la izquierda; deshace al minutero de agujas()', () => {
+  assert.equal(motor.gradosDe(0, -1), 0); assert.equal(motor.gradosDe(1, 0), 90);
+  assert.equal(motor.gradosDe(0, 1), 180); assert.equal(motor.gradosDe(-1, 0), 270);
+  for (let m = 0; m < 720; m += 7) {
+    const a = motor.agujas(m).minutero, r = a * Math.PI / 180;
+    const g = motor.gradosDe(Math.sin(r), -Math.cos(r));
+    assert.ok(Math.abs(g - a) < 1e-6 || Math.abs(g - a) > 359.999, `${m}: ${g} y ${a}`);
+  }
+  assert.throws(() => motor.gradosDe(0, 0));
+});

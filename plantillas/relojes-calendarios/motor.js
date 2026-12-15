@@ -86,6 +86,11 @@
  *   sumarDias(f, n)             la fecha { a, m, d } que cae n días después de f (n negativo: antes).
  *   reloj12(minutos)            { h (1 a 12), m (0 a 59, entero o con fracción), sufijo: 'a. m.' | 'p. m.' } de una hora
  *                               del día en minutos (se toma mod 1440).
+ *   desenrollar(x, periodo, cerca)  el valor que vale lo mismo que x en un ciclo de 'periodo' (x + k·periodo) y queda
+ *                               más cerca de 'cerca' (para arrastrar algo que da vueltas: el minutero sobre la esfera,
+ *                               la ficha sobre la rueda de la semana, sin saltar de vuelta).
+ *   gradosDe(x, y)              el ángulo de (x, y) medido desde las 12 en sentido horario, en [0, 360) (x a la derecha,
+ *                               y hacia abajo, como en la pantalla): 0 arriba, 90 a la derecha.
  *   fraccion(num, den)          { num, den, entero, resto } simplificada (num y den enteros; den > 0).
  *
  * Cada resultado que es la respuesta de una predicción trae 'errores' con lo que da cada error típico. Respaldos
@@ -381,6 +386,17 @@
     return { h: h24 % 12 === 0 ? 12 : h24 % 12, m: m < 0 ? 0 : m, sufijo: h24 < 12 ? 'a. m.' : 'p. m.' };
   }
 
-  return { DIAS, fraccion, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
+  // ---------- Para arrastrar lo que gira ----------
+  function desenrollar(x, periodo, cerca) {
+    numero(x, 'el valor'); numero(periodo, 'el periodo', { positivo: true }); numero(cerca, 'el valor cercano');
+    return limpio(x + periodo * Math.round((cerca - x) / periodo));
+  }
+  function gradosDe(x, y) {
+    numero(x, 'x'); numero(y, 'y');
+    if (Math.abs(x) < EPS && Math.abs(y) < EPS) throw new Error('el punto está en el centro: no tiene dirección');
+    return limpio(mod(Math.atan2(x, -y) * 180 / Math.PI, 360)) % 360;
+  }
+
+  return { DIAS, fraccion, desenrollar, gradosDe, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
     campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, sumarDias, reloj12 };
 });
