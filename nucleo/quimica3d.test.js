@@ -99,3 +99,16 @@ test('la forma de cada molécula tiene los átomos de su fórmula', () => {
     assert.deepEqual(cuenta, at, f);
   }
 });
+
+test('la balanza marca lo mismo en todo instante: la masa de lo que entró (caja cerrada)', () => {
+  // Masas molares a mano: H₂ 2, O₂ 32, N₂ 28 (H 1, O 16, N 14).
+  const M = { h2o: 32, nh3: 28 };
+  for (const c of CASOS) {
+    const m0 = c.v.h * 2 + c.v.x * M[c.v.r];
+    for (let t = 0; t <= Q.DURACION + 1e-9; t += 0.1) {
+      const R = Q.reactor(Object.assign({ t }, c.v));
+      assert.equal(R.masa, m0, `${JSON.stringify(c.v)} t = ${t}`);
+      assert.equal(R.datos.masa, `${m0} u`);
+    }
+  }
+});

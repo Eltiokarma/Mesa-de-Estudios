@@ -1689,7 +1689,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/nucleo/quimica3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
+    requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/plantillas/limitante-particulas/motor.js', '/nucleo/quimica3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
       '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js', '/nucleo/kit/piezas/quim-reactor-3d.js'],
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa, en g', M: 'masa molar, en g/mol', 
       V: 'volumen de un gas', P: 'presión', T: 'temperatura', 'θ': 'lo que intercambia una unidad de la sustancia en la reacción', M_eq: 'masa equivalente, en g',

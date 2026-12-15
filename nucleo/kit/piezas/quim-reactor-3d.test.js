@@ -75,3 +75,12 @@ test('animación: mientras corre un paquete la forma no cambia; cambia al aparec
   const formas = new Set(); for (let t = 0; t <= Q.DURACION; t += 1 / 30) formas.add(P.forma(caso(v, t)));
   assert.ok(formas.size <= 6, `${formas.size} formas`);
 });
+
+test('la balanza bajo la caja marca lo mismo al empezar y al terminar (caja cerrada)', () => {
+  // 6 H₂ y 2 O₂: 6 · 2 + 2 · 32 = 76 u, hecho a mano.
+  for (const t of [0, 2.5, Q.DURACION]) assert.match(P.dibujar(caso({ r: 'h2o', h: 6, x: 2 }, t)), />Balanza: 76 u</);
+  // 3 H₂ y 2 N₂: 3 · 2 + 2 · 28 = 62 u.
+  assert.match(P.alt(caso({ r: 'nh3', h: 3, x: 2 }, Q.DURACION)), /marca 62 u todo el tiempo/);
+  assert.equal((P.dibujar(caso({ r: 'h2o', h: 6, x: 2 }, 0)).match(/class="kit-balanza"/g) || []).length, 1);
+});
+

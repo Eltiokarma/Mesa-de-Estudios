@@ -10,7 +10,9 @@
  *       veces   cuántas veces ocurre la ecuación: el menor de h/coef(H₂) y x/coef(X), sin decimales;
  *       lim     'h', 'x' o 'ambos' (se acaban a la vez): el que tiene el menor cociente moléculas / coeficiente;
  *       sobraH, sobraX, producto: lo que queda al final; hechos, quedanH, quedanX, formado: lo que hay en el instante t.
- *       datos   lo que dibuja la pieza «quim-reactor-3d»: { formas, moleculas, caja, rotulos, alt }.
+ *       masa    lo que marca la balanza en el instante t, en u: la suma de lo que hay dentro, pesada por el motor de
+ *               Reactivo limitante con partículas (plantillas/limitante-particulas, masa). La caja está cerrada: no cambia.
+ *       datos   lo que dibuja la pieza «quim-reactor-3d»: { formas, moleculas, caja, rotulos, masa, alt }.
  *
  * Los coeficientes salen del motor de balance (plantillas/balance-reacciones/motor.js) y la composición de cada molécula
  * de su función atomos; aquí solo se cuentan paquetes y se ubican las moléculas en la caja.
@@ -24,10 +26,11 @@
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports;
   const motor = nodo ? () => require('../plantillas/balance-reacciones/motor.js') : () => root.MotorBalance;
-  const api = fabrica(motor);
+  const motorR = nodo ? () => require('../plantillas/limitante-particulas/motor.js') : () => root.MotorReaccion;
+  const api = fabrica(motor, motorR);
   if (nodo) module.exports = api;
   else root.Quimica3D = api;
-})(typeof self !== 'undefined' ? self : this, function (motor) {
+})(typeof self !== 'undefined' ? self : this, function (motor, motorR) {
   'use strict';
   const SUBS = '₀₁₂₃₄₅₆₇₈₉';
   const bonita = t => String(t).replace(/([A-Za-z)])(\d+)/g, (x, a, d) => a + d.split('').map(c => SUBS[+c]).join(''));
@@ -44,7 +47,8 @@
     const esp = [...e.reactivos, ...e.productos].map((s, k) => ({ f: s.f, b: bonita(s.f), c: cs[k], nombre: NOMBRES[s.f] || s.f, atomos: MB.atomos(s.f) }));
     const pieza = s => `${s.c === 1 ? '' : `${s.c} `}${s.b}`;
     const [h, x, p] = esp;
-    cache[r] = { id: r, h, x, p, ec: `${pieza(h)} + ${pieza(x)} → ${pieza(p)}` };
+    const mr = motorR().reaccion({ reactivos: [[h.c, h.f], [x.c, x.f]], productos: [[p.c, p.f]] });
+    cache[r] = { id: r, h, x, p, mr, ec: `${pieza(h)} + ${pieza(x)} → ${pieza(p)}` };
     return cache[r];
   }
 
@@ -154,6 +158,9 @@
     }
 
     const quedanH = h - hechos * R.h.c, quedanX = x - hechos * R.x.c, formado = hechos * R.p.c;
+    // La balanza pesa lo que hay dentro en este instante (motor de Reactivo limitante con partículas), en u.
+    const masa = Math.round(motorR().masa(R.mr, { [R.h.f]: quedanH, [R.x.f]: quedanX, [R.p.f]: formado }) * 1e6) / 1e6;
+    const masaTxt = `${String(masa).replace('.', ',')} u`;
     // Rótulos: uno por sustancia a la vista, sobre una de sus moléculas (la que más tarda en irse); el que sobra lo dice.
     const rotulos = [];
     const ancla = (lista, texto) => { if (lista.length) rotulos.push({ texto, de: lista[lista.length - 1].id }); };
@@ -169,10 +176,10 @@
     const alt = `Caja con ${h} moléculas de ${R.h.b} y ${x} de ${R.x.b}, que reaccionan según ${R.ec}, en cámara lenta. `
       + `En este instante: ${quedanH} ${R.h.b}, ${quedanX} ${R.x.b} y ${formado} ${R.p.b}. `
       + `Al final ${C.veces ? `se forman ${C.producto} ${R.p.b}` : `no se forma ${R.p.b}`}, ${limTxt}`
-      + `${C.sobraH || C.sobraX ? ` y sobran ${[C.sobraH ? `${C.sobraH} ${R.h.b}` : '', C.sobraX ? `${C.sobraX} ${R.x.b}` : ''].filter(Boolean).join(' y ')}` : ''}. Las bolitas son un modelo: su tamaño no es real.`;
+      + `${C.sobraH || C.sobraX ? ` y sobran ${[C.sobraH ? `${C.sobraH} ${R.h.b}` : '', C.sobraX ? `${C.sobraX} ${R.x.b}` : ''].filter(Boolean).join(' y ')}` : ''}. La caja está cerrada sobre una balanza, que marca ${masaTxt} todo el tiempo. Las bolitas son un modelo: su tamaño no es real.`;
 
-    return Object.assign({ receta: R, h, x, t, hechos, quedanH, quedanX, formado, fin }, C, {
-      datos: { r, h, x, caja: LADO, formas: FORMAS, radios: RADIO, nombres: NOMBRES, moleculas, rotulos, ec: R.ec, alt },
+    return Object.assign({ receta: R, h, x, t, hechos, quedanH, quedanX, formado, fin, masa }, C, {
+      datos: { r, h, x, caja: LADO, masa: masaTxt, formas: FORMAS, radios: RADIO, nombres: NOMBRES, moleculas, rotulos, ec: R.ec, alt },
     });
   }
 

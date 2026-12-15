@@ -1,7 +1,8 @@
 /*
  * Pieza «quim-reactor-3d» (Mesa 1.0, 15 dic 2026, docs/3d.md): una caja transparente con moléculas de dos reactivos que
  * reaccionan en cámara lenta, paquete por paquete; al final, lo que sobra queda con un halo. Se gira con el dedo, y
- * tocar una molécula dice qué es y en qué está. Va sobre la base común nucleo/kit/vivo3d.js.
+ * tocar una molécula dice qué es y en qué está. La caja está cerrada sobre una balanza que marca siempre lo mismo (idea
+ * tomada de la pieza quim-recipiente-3d de un intento anterior, 15 dic). Va sobre la base común nucleo/kit/vivo3d.js.
  *
  * Afirmación de la figura: las moléculas enteras que se ven son las que cuenta la lectura (cuántas quedan de cada
  * reactivo y cuántas se formaron); los átomos no se crean ni se pierden, solo se reacomodan. Las cuentas y las
@@ -16,13 +17,14 @@
  *   moleculas: [{ id, f: 'H2O', pos: [x, y, z], giro: [a, b, c] (rad, orden XYZ), escala: 0..1,
  *                 estado: 'reactivo' | 'reacciona' | 'nace' | 'producto' | 'sobra' }],
  *   rotulos:   [{ texto, de: id }],    // un rótulo por sustancia, sobre la molécula `de`
+ *   masa:      '136 u',                // lo que marca la balanza bajo la caja (el motor: siempre lo mismo, caja cerrada)
  *   r, h, x,   // la ecuación y cuántas moléculas de cada reactivo (para saber cuándo rearmar)
  *   alt,
  * }
  * Colores: los átomos con la paleta de elementos (nucleo/elementos.js), nunca con un color de variable («un dibujo es de
  * partículas o de variables, nunca de los dos», docs/etapa2/decisiones.md); los rótulos y el halo, en tinta.
  *
- * Presupuesto (docs/3d.md): una InstancedMesh por elemento y otra para los halos, más la caja: 5 mallas; a lo sumo
+ * Presupuesto (docs/3d.md): una InstancedMesh por elemento y otra para los halos, más la caja y la balanza: 7 mallas; a lo sumo
  * unos 80 átomos de 168 triángulos (14 × 10 caras; 10 × 7 en modo ahorro).
  * Animación (docs/3d.md §6): forma(datos) depende solo de la ecuación, de cuántas moléculas hay y de qué rótulos se
  * ven; mover reescribe las matrices de cada átomo y lleva los rótulos a su molécula, sin rearmar la escena.
@@ -72,7 +74,7 @@
 
   // ---------- Respaldo plano ----------
   function plano(d) {
-    const W = 320, H = 280, E = 66, v = VISTA;
+    const W = 320, H = 300, E = 62, v = VISTA;
     const p2 = p => { const q = girar(p, v.giro, v.inclinacion); return [W / 2 + q[0] * E, H / 2 - q[1] * E, q[2]]; };
     const L = d.caja, vs = [-L, L], esquinas = [];
     for (const x of vs) for (const y of vs) for (const z of vs) esquinas.push([x, y, z]);
@@ -88,7 +90,10 @@
     }
     atomos.sort((a, b) => a.c[2] - b.c[2]);
     const rotulos = d.rotulos.map(x => { const m = d.moleculas.find(y => y.id === x.de); return m ? { texto: x.texto, c: p2([m.pos[0], m.pos[1] + SOBRE, m.pos[2]]) } : null; }).filter(Boolean);
-    return { W, H, aristas, atomos, halos, rotulos };
+    const B = L + 0.25, yb = -L - 0.08;
+    const balanza = [[-B, yb, -B], [B, yb, -B], [B, yb, B], [-B, yb, B]].map(p2);
+    const masa = d.masa ? { texto: `Balanza: ${d.masa}`, c: p2([0, yb - 0.32, B]) } : null;
+    return { W, H, aristas, atomos, halos, rotulos, balanza, masa };
   }
   function dibujar(d) {
     const pl = plano(d), k = x => Math.round(x * 10) / 10;
@@ -96,9 +101,11 @@
     const ar = pl.aristas.map(([a, b]) => `<line x1="${k(a[0])}" y1="${k(a[1])}" x2="${k(b[0])}" y2="${k(b[1])}"/>`).join('');
     const at = pl.atomos.map(a => `<circle cx="${k(a.c[0])}" cy="${k(a.c[1])}" r="${k(a.r)}" fill="var(--el-${a.e}, ${fondo(a.e)})" stroke="currentColor" stroke-opacity="0.35" class="kit-atomo kit-el-${a.e}"/>`).join('');
     const ha = pl.halos.map(x => `<circle cx="${k(x.c[0])}" cy="${k(x.c[1])}" r="${k(x.r)}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" class="kit-halo"/>`).join('');
+    const ba = `<polygon points="${pl.balanza.map(c => `${k(c[0])},${k(c[1])}`).join(' ')}" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5" class="kit-balanza"/>`;
+    const ma = pl.masa ? `<text x="${k(pl.masa.c[0])}" y="${k(pl.masa.c[1])}" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle" class="kit-masa">${pl.masa.texto}</text>` : '';
     const ro = pl.rotulos.map(x => `<text x="${k(x.c[0])}" y="${k(x.c[1])}" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle" paint-order="stroke" stroke="var(--card, #fffaf6)" stroke-width="3">${x.texto}</text>`).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.W} ${pl.H}" width="${pl.W}" height="${pl.H}" role="img" aria-label="${alt(d).replace(/"/g, '&quot;')} Vista plana." class="kit-svg" font-family="inherit">`
-      + `<g class="kit-caja" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2">${ar}</g><g class="kit-atomos">${at}</g><g class="kit-halos">${ha}</g><g class="kit-rotulos">${ro}</g></svg>`;
+      + ba + ma + `<g class="kit-caja" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2">${ar}</g><g class="kit-atomos">${at}</g><g class="kit-halos">${ha}</g><g class="kit-rotulos">${ro}</g></svg>`;
   }
 
   // ---------- En vivo, sobre la base común ----------
@@ -139,7 +146,7 @@
       colocar(T, piv.userData, d, h);
       return true;
     },
-    distancia: 8.6, distMin: 4.5, distMax: 14,
+    distancia: 9.2, distMin: 4.5, distMax: 15,
     tocar(o, hit) {
       const u = o && o.userData && o.userData.dueno;
       if (!u || !hit || hit.instanceId === undefined) return '';
@@ -155,6 +162,12 @@
       const L = d.caja, caja = new T.BoxGeometry(2 * L, 2 * L, 2 * L);
       piv.add(new T.LineSegments(new T.EdgesGeometry(caja), new T.LineBasicMaterial({ color: new T.Color(tinta), transparent: true, opacity: 0.5 })));
       piv.add(new T.Mesh(caja, h.material(tinta, { transparent: true, opacity: 0.05, depthWrite: false, side: T.BackSide })));
+      // La balanza: un plato bajo la caja y su pie; el rótulo dice lo que marca (en tinta: es la lectura del aparato).
+      const plato = new T.Mesh(new T.BoxGeometry(2 * L + 0.5, 0.1, 2 * L + 0.5), h.material(h.oscuro() ? '#5a5066' : '#d9d0c7'));
+      plato.position.y = -L - 0.08; piv.add(plato);
+      const pie = new T.Mesh(new T.BoxGeometry(1.4, 0.32, 1.4), h.material(h.oscuro() ? '#433a4f' : '#bdb2a7'));
+      pie.position.y = -L - 0.29; piv.add(pie);
+      if (d.masa) u.masa = h.etiqueta(new T.Vector3(0, -L - 0.4, L + 0.25), `Balanza: ${d.masa}`);
       // Cuántos átomos de cada elemento pueden verse a la vez: todas las moléculas de reactivo y otras tantas de producto
       // (cada paquete deja menos moléculas de las que gasta).
       const cupo = {}, n = (d.h || 0) + (d.x || 0);

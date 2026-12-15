@@ -1878,6 +1878,7 @@
       "requiere": [
        "/plantillas/balance-reacciones/motor.js",
        "/plantillas/mol-composicion/motor.js",
+       "/plantillas/limitante-particulas/motor.js",
        "/nucleo/quimica3d.js",
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-particulas.js",
