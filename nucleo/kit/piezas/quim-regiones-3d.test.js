@@ -92,3 +92,40 @@ test('presupuesto: con 6 regiones, menos de 60 mallas y de 20 000 triángulos', 
     assert.ok(tri < 20000, `${tri} triángulos`);
   }
 });
+
+// Segunda vuelta (16 dic): moléculas reales, con el color y el símbolo de cada elemento y sus enlaces dobles.
+const realDe = (n, m, t, central, lig, ordenes) => Object.assign(datos(n, m, t), { central, ligandos: Array(n).fill(lig), ordenes });
+test('molécula real: color y símbolo de cada elemento, dobles con dos barras', () => {
+  const E = require('../../elementos.js');
+  const co2 = P.dibujar(realDe(2, 0, 100, 'C', 'O', [2, 2]));
+  assert.ok(co2.includes(`var(--el-O, ${E.color('O', 'claro')})`));
+  assert.ok(co2.includes(`var(--el-C, ${E.color('C', 'claro')})`));
+  assert.equal((co2.match(/<line /g) || []).length, 4);                     // dos dobles: cuatro barras
+  assert.equal((co2.match(/>O<\/text>/g) || []).length, 2);
+  const xe = P.dibujar(realDe(4, 2, 100, 'Xe', 'F', null));                 // el Xe no tiene color en la paleta: respaldo
+  assert.match(xe, />Xe<\/text>/);
+  assert.ok(!/NaN|undefined|Infinity/.test(xe));
+  assert.equal((P.dibujar(datos(4, 0, 100)).match(/<text /g) || []).length, 1);   // la genérica: solo el ángulo
+  assert.notEqual(P.forma(realDe(4, 2, 0, 'Xe', 'F')), P.forma(datos(4, 2, 0)));
+  assert.equal(P.forma(realDe(2, 0, 0, 'C', 'O', [2, 2])), P.forma(realDe(2, 0, 90, 'C', 'O', [2, 2])));
+});
+
+test('molécula real en vivo: mover lleva átomos, barras dobles y símbolos igual que armar de nuevo', () => {
+  const T = vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../../../app/vendor/three/three-mesa.min.js'), 'utf8')};THREE`, {});
+  const h = {
+    SEG: 8, material: () => new T.MeshBasicMaterial(), oscuro: () => false, varCss: (n, x) => x,
+    etiqueta: (p, t) => ({ p: p.clone(), t, style: {} }), moverEtiqueta: (el, p, t) => { el.p.copy(p); if (t !== undefined) el.t = t; },
+  };
+  const armar = d => { const g = new T.Group(); P.spec.construir(T, g, d, {}, h); return g; };
+  for (const d0 of [realDe(2, 0, 10, 'C', 'O', [2, 2]), realDe(4, 2, 10, 'Xe', 'F'), realDe(6, 0, 10, 'S', 'F')]) {
+    const g = armar(d0), fin = Object.assign({}, d0, datos(d0.enlaces.length, d0.pares.length, 90));
+    assert.equal(P.spec.mover(T, g, fin, {}, h), true);
+    const ref = armar(fin);
+    assert.equal(g.children.length, ref.children.length);
+    g.children.forEach((o, i) => assert.ok(o.position.distanceTo(ref.children[i].position) < 1e-9));
+    const a = g.userData.regiones.simbolos, b = ref.userData.regiones.simbolos;
+    assert.deepEqual(a.map(x => x.t), [d0.central, ...d0.ligandos]);
+    a.forEach((x, i) => assert.ok(x.p.distanceTo(b[i].p) < 1e-9));
+    assert.equal(a[0].style.fontFamily, Kit.trazo.SERIF);
+  }
+});

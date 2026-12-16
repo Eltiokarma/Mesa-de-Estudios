@@ -13,6 +13,11 @@
  *                                          // turquesa; empates: las parejas que miden lo mismo (se marca la que mejor se ve)
  *   texto:    '107,1°',                    // el rótulo del arco (opcional; sin él, los grados con un decimal)
  *   empujada: k,                           // opcional: la región corrida al empezar (índice en [pares…, enlaces…])
+ *   central:  'Xe',                        // opcional (segunda vuelta, 16 dic): una molécula real. Con central y
+ *   ligandos: ['F', 'F', …],               // ligandos, cada átomo lleva el color de su elemento (nucleo/elementos.js)
+ *   ordenes:  [2, 2],                      // y su símbolo encima (rótulo HTML); ordenes: enlaces dobles o triples
+ *                                          // (dos o tres barras). Sin ellos, la molécula genérica: central en tinta
+ *                                          // y átomos unidos en gris.
  *   vista:    { giro, inclinacion },       // opcional (25°, 15°)
  *   alt,
  * }
@@ -30,10 +35,11 @@
   const nodo = typeof module === 'object' && module.exports;
   const Kit = nodo ? require('../kit.js') : root.Kit;
   if (nodo) { require('../vivo3d.js'); require('../trazo.js'); }
-  const api = fabrica(Kit);
+  const El = nodo ? require('../../elementos.js') : root.Elementos;
+  const api = fabrica(Kit, El);
   Kit.registrar(api);
   if (nodo) module.exports = api;
-})(typeof self !== 'undefined' ? self : this, function (Kit) {
+})(typeof self !== 'undefined' ? self : this, function (Kit, El) {
   'use strict';
   const rad = g => g * Math.PI / 180;
   const L = 1.45, R_ARCO = 0.62, R_PAR = 0.74;
@@ -72,6 +78,13 @@
     return mejor;
   }
 
+  // Molécula real: símbolo del central y de cada átomo unido; color del elemento (respaldo para el que no tiene color en
+  // la paleta, como el Xe: el mismo gris violáceo de quim-molecula-3d).
+  const real = d => !!(d.central && d.ligandos && d.ligandos.length === d.enlaces.length);
+  const hexDe = (t, modo) => { try { return El.color(t, modo); } catch (err) { return modo === 'oscuro' ? '#c9bfd6' : '#6b5f78'; } };
+  const conColor = t => { try { El.color(t, 'claro'); return true; } catch (err) { return false; } };
+  const ordenDe = (d, i) => Math.max(1, Math.min(3, (d.ordenes && d.ordenes[i]) || 1));
+
   function alt(d) {
     if (d.alt) return d.alt;
     const n = d.enlaces.length, m = d.pares.length;
@@ -83,7 +96,7 @@
     const v = vistaDe(d), E = 62, W = 320, H = 260;
     const p2 = p => { const q = girar(p, v.giro, v.inclinacion); return [W / 2 + q[0] * E, H / 2 - q[1] * E, q[2]]; };
     const cosas = [];
-    d.enlaces.forEach((u, i) => { const a = p2(u.map(x => x * L)); cosas.push({ z: a[2] / 2, tipo: 'enlace', a }, { z: a[2], tipo: 'atomo', a, i }); });
+    d.enlaces.forEach((u, i) => { const a = p2(u.map(x => x * L)); cosas.push({ z: a[2] / 2, tipo: 'enlace', a, i }, { z: a[2], tipo: 'atomo', a, i }); });
     d.pares.forEach((u, i) => cosas.push({ z: p2(u.map(x => x * R_PAR))[2], tipo: 'par', a: p2(u.map(x => x * R_PAR)), i }));
     cosas.push({ z: 0, tipo: 'central', a: p2([0, 0, 0]) });
     cosas.sort((x, y) => x.z - y.z);
@@ -99,12 +112,19 @@
   function dibujar(d) {
     const T = Kit.trazo, n = x => T.n(x), pl = plano(d), c = pl.centro;
     let s = '';
+    const esReal = real(d), relleno = t => (conColor(t) ? `var(--el-${t}, ${hexDe(t, 'claro')})` : hexDe(t, 'claro'));
+    const simbolo = (x, y, t) => `<text x="${n(x)}" y="${n(y + 5)}" text-anchor="middle" font-weight="700" font-size="14" fill="#fff" style="font-family:${T.SERIF}">${t}</text>`;
     for (const o of pl.cosas) {
-      if (o.tipo === 'enlace') s += `<line x1="${n(c[0])}" y1="${n(c[1])}" x2="${n(o.a[0])}" y2="${n(o.a[1])}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;
-      else if (o.tipo === 'atomo') s += `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="15" fill="var(--muted, #716579)" stroke="var(--card, #fff)" stroke-width="1.5"/>`;
+      if (o.tipo === 'enlace') {
+        const k = ordenDe(d, o.i), dx = o.a[0] - c[0], dy = o.a[1] - c[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 4.5, ny = dx / l * 4.5;
+        for (let q = 0; q < k; q++) { const f = q - (k - 1) / 2; s += `<line x1="${n(c[0] + nx * f)}" y1="${n(c[1] + ny * f)}" x2="${n(o.a[0] + nx * f)}" y2="${n(o.a[1] + ny * f)}" stroke="currentColor" stroke-width="${k > 1 ? 2 : 3}" stroke-linecap="round"/>`; }
+      } else if (o.tipo === 'atomo') s += esReal
+        ? `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="15" fill="${relleno(d.ligandos[o.i])}" stroke="var(--card, #fff)" stroke-width="1.5"/>${simbolo(o.a[0], o.a[1], d.ligandos[o.i])}`
+        : `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="15" fill="var(--muted, #716579)" stroke="var(--card, #fff)" stroke-width="1.5"/>`;
       else if (o.tipo === 'par') s += `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="20" fill="var(--c-f)" fill-opacity="0.3" stroke="var(--c-f)" stroke-width="1.5"/>`
         + `<circle cx="${n(o.a[0] - 5)}" cy="${n(o.a[1])}" r="3" fill="var(--c-f)"/><circle cx="${n(o.a[0] + 5)}" cy="${n(o.a[1])}" r="3" fill="var(--c-f)"/>`;
-      else s += `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="19" fill="currentColor"/>`;
+      else s += esReal ? `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="19" fill="${relleno(d.central)}"/>${simbolo(o.a[0], o.a[1], d.central)}`
+        : `<circle cx="${n(o.a[0])}" cy="${n(o.a[1])}" r="19" fill="currentColor"/>`;
     }
     if (pl.arco) {
       s += `<polyline points="${pl.arco.pts.map(p => `${n(p[0])},${n(p[1])}`).join(' ')}" fill="none" stroke="var(--c-i)" stroke-width="3" stroke-linecap="round"/>`;
@@ -114,14 +134,19 @@
   }
 
   // ---------- En vivo, sobre nucleo/kit/vivo3d.js ----------
-  const forma = d => JSON.stringify([d.pares.length, d.enlaces.length, !!d.menor]);
+  const forma = d => JSON.stringify([d.pares.length, d.enlaces.length, !!d.menor, real(d) ? [d.central, d.ligandos, d.enlaces.map((_, i) => ordenDe(d, i))] : null]);
   // Lleva cada objeto a su lugar (lo usan construir y mover: así, mover deja la escena igual que armarla de nuevo).
   function ubicar(T, u, d, h) {
     const Y = new T.Vector3(0, 1, 0);
     d.enlaces.forEach((v, i) => {
-      const w = new T.Vector3(...v).normalize(), b = u.barras[i], a = u.atomos[i];
-      b.position.copy(w).multiplyScalar(L / 2); b.quaternion.setFromUnitVectors(Y, w);
+      const w = new T.Vector3(...v).normalize(), bs = u.barras[i], a = u.atomos[i];
+      // Doble o triple: barras paralelas, separadas hacia un costado del enlace.
+      let lado = new T.Vector3().crossVectors(w, new T.Vector3(0, 0, 1));
+      if (lado.length() < 0.1) lado = new T.Vector3().crossVectors(w, new T.Vector3(1, 0, 0));
+      lado.normalize().multiplyScalar(0.12);
+      bs.forEach((b, q) => { b.position.copy(w).multiplyScalar(L / 2).addScaledVector(lado, q - (bs.length - 1) / 2); b.quaternion.setFromUnitVectors(Y, w); });
       a.position.copy(w).multiplyScalar(L);
+      if (u.simbolos[i + 1]) h.moverEtiqueta(u.simbolos[i + 1], a.position);
     });
     d.pares.forEach((v, i) => {
       const w = new T.Vector3(...v).normalize(), p = u.pares[i];
@@ -163,16 +188,18 @@
       : o && o.userData && o.userData.tipo === 'atomo' ? 'Corriste un átomo: mira cómo vuelve a su lugar.' : ''),
     construir(T, grupo, d, e, h) {
       const tinta = h.varCss('--ink', '#2d2340'), gris = h.varCss('--muted', '#716579'), violeta = h.varCss('--c-f', '#6b3dbd'), turquesa = h.varCss('--c-i', '#07746e');
-      const u = { forma: forma(d), barras: [], atomos: [], pares: [], arco: null, rotulo: null };
+      const u = { forma: forma(d), barras: [], atomos: [], pares: [], arco: null, rotulo: null, simbolos: [] };
       grupo.userData = { regiones: u };
       const tocables = [];
-      grupo.add(new T.Mesh(new T.SphereGeometry(0.34, h.SEG, Math.round(h.SEG * 0.7)), h.material(tinta)));
+      const esReal = real(d), modo = h.oscuro() ? 'oscuro' : 'claro';
+      grupo.add(new T.Mesh(new T.SphereGeometry(0.34, h.SEG, Math.round(h.SEG * 0.7)), h.material(esReal ? hexDe(d.central, modo) : tinta)));
       const m = d.pares.length;
       d.enlaces.forEach((_, i) => {
-        const b = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, L, Math.max(8, h.SEG / 2)), h.material(tinta));
-        const a = new T.Mesh(new T.SphereGeometry(0.27, h.SEG, Math.round(h.SEG * 0.7)), h.material(gris));
+        const k = ordenDe(d, i), bs = [];
+        for (let q = 0; q < k; q++) bs.push(new T.Mesh(new T.CylinderGeometry(k > 1 ? 0.045 : 0.07, k > 1 ? 0.045 : 0.07, L, Math.max(8, h.SEG / 2)), h.material(tinta)));
+        const a = new T.Mesh(new T.SphereGeometry(0.27, h.SEG, Math.round(h.SEG * 0.7)), h.material(esReal ? hexDe(d.ligandos[i], modo) : gris));
         a.userData = { tipo: 'atomo', cual: i, k: m + i };
-        grupo.add(b, a); u.barras.push(b); u.atomos.push(a); tocables.push(a);
+        grupo.add(...bs, a); u.barras.push(bs); u.atomos.push(a); tocables.push(a);
       });
       d.pares.forEach((_, i) => {
         const nube = new T.Mesh(new T.SphereGeometry(0.34, h.SEG, Math.round(h.SEG * 0.7)), h.material(violeta, { transparent: true, opacity: 0.34, depthWrite: false }));
@@ -185,6 +212,12 @@
         u.arco.userData = { th: rad(d.menor.grados) };
         grupo.add(u.arco);
         u.rotulo = { base: new T.Vector3(), el: null };
+      }
+      // Los símbolos (texto real, en la serif de las ecuaciones, como en quim-molecula-3d), antes de ubicar: ubicar los
+      // lleva con su átomo.
+      if (esReal) {
+        const serif = el => { if (el && el.style && Kit.trazo) el.style.fontFamily = Kit.trazo.SERIF; return el; };
+        u.simbolos = [serif(h.etiqueta(new T.Vector3(0, 0, 0), d.central)), ...d.ligandos.map(t => serif(h.etiqueta(new T.Vector3(0, 0, 0), t)))];
       }
       ubicar(T, u, d, h);
       if (u.rotulo) u.rotulo.el = h.etiqueta(u.rotulo.base, textoDe(d), { color: 'c-i' });
