@@ -1861,17 +1861,21 @@
   // los retos cuentan lo mismo que se dibuja (regla 1). Cada corte entra animado; la cara nueva sale en naranja.
   const memoE = new Map();
   const cE = v => { const k = `${v.solido},${v.k},${v.q}`; if (!memoE.has(k)) memoE.set(k, S3().recortar(v.solido, v.k, v.q / 100).conteo); return memoE.get(k); };
-  const SOL_E = [['cubo', 'Cubo'], ['tetraedro', 'Tetraedro'], ['octaedro', 'Octaedro'], ['prisma-3', 'Prisma triangular'], ['piramide-4', 'Pirámide cuadrada']];
+  const SOL_E = [['cubo', 'Cubo'], ['tetraedro', 'Tetraedro'], ['octaedro', 'Octaedro'], ['dodecaedro', 'Dodecaedro'], ['icosaedro', 'Icosaedro'],
+    ['prisma-3', 'Prisma triangular'], ['prisma-5', 'Prisma pentagonal'], ['prisma-6', 'Prisma hexagonal'], ['piramide-4', 'Pirámide cuadrada'], ['piramide-5', 'Pirámide pentagonal']];
+  // Cuántas esquinas tiene cada sólido: el tope del control (no se cortan más de las que hay).
+  const ESQUINAS = Object.fromEntries(SOL_E.map(([id]) => [id, S3().poliedro(id).vertices.length]));
   const mismoCaso = (a, b) => a.solido === b.solido && a.k === b.k && a.q === b.q;
+  const delTodo = x => (x.solido === 'dodecaedro' || x.solido === 'icosaedro') && x.q === 50 && cE(x).V === 30;
   const mesaEsquinas3d = {
     id: 'esquinas-3d', titulo: 'Corta las esquinas', pieza: 'geo-esquinas-3d',
     consigna: 'Elige un sólido y córtale esquinas con − y +. Gíralo con el dedo: cada corte deja una cara nueva, en naranja.',
     controles: [
       { id: 'solido', etiqueta: 'Sólido', opciones: SOL_E.map(([valor, texto]) => ({ valor, texto })) },
-      { id: 'k', etiqueta: 'esquinas cortadas', min: 0, max: 8, paso: 1, inicio: 0, unidad: '', decimales: 0 },
+      { id: 'k', etiqueta: 'esquinas cortadas', min: 0, max: Math.max(...Object.values(ESQUINAS)), paso: 1, inicio: 0, unidad: '', decimales: 0, tope: v => ESQUINAS[v.solido] },
       { id: 'q', etiqueta: 'profundidad del corte', min: 10, max: 50, paso: 10, inicio: 30, unidad: '%', decimales: 0 },
     ],
-    dibujo: v => ({ datos: { solido: v.solido, k: v.k, q: v.q / 100 }, estado: {} }),
+    dibujo: v => ({ datos: { solido: v.solido, k: Math.min(v.k, ESQUINAS[v.solido]), q: v.q / 100 }, estado: {} }),
     lectura: v => { const { C, V, A } = cE(v); return [dO(`${C} caras`), ' + ', dI(`${V} vértices`), ' = ', dF(`${A} aristas`), ' + 2']; },
     invitaciones: [
       { texto: 'Corta el cubo hasta que tenga 10 vértices.',
@@ -1886,17 +1890,22 @@
         logrado: v => v.solido === 'tetraedro' && v.k >= 4 && v.q === 50,
         bien: '¡Queda un octaedro! Los cortes se tocan en la mitad de cada arista.',
         pista: 'Tetraedro, 4 esquinas y profundidad 50 %.' },
-      { texto: 'Corta del todo el octaedro. ¿Qué figura tienen las caras nuevas?',
-        logrado: v => v.solido === 'octaedro' && v.k >= 6 && v.q === 50,
-        bien: 'Cuadrados: en cada vértice se juntaban 4 caras. Quedan 14 caras, 12 vértices y 24 aristas.',
-        pista: 'Octaedro, sus 6 esquinas y profundidad 50 %.' },
+      { texto: 'Arma un balón: corta las 12 esquinas del icosaedro sin que los cortes se toquen.',
+        logrado: v => v.solido === 'icosaedro' && cE(v).V === 60,
+        bien: '12 pentágonos nuevos y 20 hexágonos: los 32 parches del balón clásico.',
+        pista: 'Icosaedro, sus 12 esquinas y profundidad por debajo del 50 %.' },
       { texto: 'Guarda dos sólidos cortados con las mismas aristas y distinto número de caras.',
         logrado: (v, guardados) => v.k > 0 && guardados.some(g => g.k > 0 && cE(g).A === cE(v).A && cE(g).C !== cE(v).C)
           && guardados.some(g => mismoCaso(g, v)),
         bien: 'Mismas aristas, otras caras: los vértices compensan. C + V = A + 2 en los dos.',
         pista: 'Prueba el cubo con 4 cortes y el octaedro con 3.' },
+      { texto: 'Corta del todo el dodecaedro y el icosaedro, y guarda los dos.',
+        logrado: (v, guardados) => delTodo(v) && guardados.some(g => delTodo(g) && g.solido !== v.solido) && guardados.some(g => mismoCaso(g, v)),
+        bien: 'Quedan iguales: 32 caras, 30 vértices y 60 aristas. Son conjugados y se encuentran.',
+        pista: 'Todas las esquinas y profundidad 50 %, en cada uno.' },
     ],
   };
+
 
   return {
     unidad: 'geometria.poliedros',
