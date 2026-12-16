@@ -57,3 +57,12 @@ test('girar la vista no cambia las cuentas, sí el dibujo', () => {
   assert.equal(P.alt(a), P.alt(b));
   assert.notEqual(P.dibujar(a), P.dibujar(b));
 });
+
+test('las mallas repetidas alcanzan para el sólido cortado más grande', () => {
+  const src = require('fs').readFileSync(require.resolve('./geo-esquinas-3d.js'), 'utf8');
+  const [, A, V] = /MAX_A = (\d+), MAX_V = (\d+)/.exec(src);
+  for (const id of S.CATALOGO) for (const q of [0.3, 0.5]) {
+    const r = S.recortar(id, 99, q);
+    assert.ok(r.conteo.A <= +A && r.conteo.V <= +V, `${id}: ${r.conteo.A} aristas, ${r.conteo.V} vértices`);
+  }
+});

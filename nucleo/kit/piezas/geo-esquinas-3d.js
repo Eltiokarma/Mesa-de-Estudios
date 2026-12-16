@@ -29,6 +29,7 @@
   const POLIGONO = { 3: 'triángulo', 4: 'cuadrilátero', 5: 'pentágono', 6: 'hexágono', 7: 'heptágono', 8: 'octágono', 9: 'eneágono', 10: 'decágono', 12: 'dodecágono' };
   const nombrePol = n => POLIGONO[n] || `polígono de ${n} lados`;
   const DUR = 520;
+  const MAX_A = 96, MAX_V = 64;
 
   // Profundidad de cada vértice para estos datos: { vértice: q }.
   function profundidades(d) {
@@ -129,8 +130,9 @@
       u.matNueva = h.material(nar, { side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
       u.matHoja = new T.MeshBasicMaterial({ color: new T.Color(h.varCss('--brand', '#7f5ae0')), transparent: true, opacity: 0.22, depthWrite: false, side: T.DoubleSide });
       u.hoja = new T.PlaneGeometry(1.5, 1.5);
-      u.tubos = new T.InstancedMesh(new T.CylinderGeometry(0.028, 0.028, 1, Math.max(6, h.SEG / 3)), h.material(vio), 64);
-      u.bolas = new T.InstancedMesh(new T.SphereGeometry(0.065, h.SEG / 2, h.SEG / 4), h.material(tur), 40);
+      // Capacidad: el dodecaedro y el icosaedro cortados llegan a 90 aristas y 60 vértices.
+      u.tubos = new T.InstancedMesh(new T.CylinderGeometry(0.028, 0.028, 1, Math.max(6, h.SEG / 3)), h.material(vio), MAX_A);
+      u.bolas = new T.InstancedMesh(new T.SphereGeometry(0.065, h.SEG / 2, h.SEG / 4), h.material(tur), MAX_V);
       // Sus instancias cambian en cada corte: sin recorte por cámara (la esfera que las envuelve se calcula una vez).
       for (const o of [u.tubos, u.bolas]) { o.userData.fija = true; o.frustumCulled = false; }
       // Lo que se reusa se libera cuando la base limpia el grupo (recorre sus hijos): cuelga, invisible, de un grupo propio.
