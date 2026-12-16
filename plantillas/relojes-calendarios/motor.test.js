@@ -310,3 +310,31 @@ test('gradosDe: 0 arriba, 90 a la derecha, 180 abajo, 270 a la izquierda; deshac
   }
   assert.throws(() => motor.gradosDe(0, 0));
 });
+
+// ---------- Mesa «El reloj de pared», segunda vuelta: el espejo, el sector y los relojes que se adelantan o atrasan ----------
+// Verificados a mano: en el espejo, 2:30 se lee 9:30 y 10:10 se lee 1:50 (suman 12:00); 12:00 y 6:00 se leen igual.
+test('espejo: la hora que se lee en el espejo suma 12:00 con la del reloj', () => {
+  for (const [t, e] of [[150, 570], [610, 110], [180, 540], [0, 0], [360, 360], [720, 0]]) comprobar('espejo', [t], { minutos: e }, `${t}`);
+  // La imagen en el espejo tiene las agujas reflejadas (360° − cada una): es justo el reloj de 720 − t.
+  for (let t = 0; t < 720; t += 13) {
+    const a = motor.agujas(t), b = motor.agujas(motor.espejo(t).minutos);
+    assert.ok(Math.abs((360 - a.minutero) % 360 - b.minutero) < 1e-9 && Math.abs((360 - a.horario) % 360 - b.horario) < 1e-9, `${t}`);
+    assert.equal(a.menor, b.menor);
+  }
+});
+test('sectorMenor: empieza en la aguja de atrás y abre el ángulo menor', () => {
+  comprobar('sectorMenor', [{ horario: 75, minutero: 180 }], { desde: 75, abre: 105 }, '2:30');
+  comprobar('sectorMenor', [{ horario: 305, minutero: 60 }], { desde: 305, abre: 115 }, '10:10');
+  comprobar('sectorMenor', [{ horario: 90, minutero: 0 }], { desde: 0, abre: 90 }, '3:00');
+  for (let t = 0; t < 720; t += 7) { const a = motor.agujas(t); assert.ok(Math.abs(motor.sectorMenor(a).abre - a.menor) < 1e-9); }
+});
+// Puestos en hora a las 12:00: el que se adelanta 4 min por hora marca 3:12 a las 3:00 reales (4 × 3 = 12) y 5:20 a las
+// 5:00; el que se atrasa 3 min por hora marca 3:48 a las 4:00 (3 × 4 = 12 menos); dos relojes, +2 y −2 por hora, se
+// separan 30 min a las 7:30 reales (4 × 7,5 = 30).
+test('horaMarcada con la mesa: el reloj que se adelanta y el que se atrasa', () => {
+  comprobar('horaMarcada', [{ inicio: 0, transcurrido: 3, a: 4, cada: 1, tipo: 'adelanta' }], { real: 180, desfase: 12, marcada: 192 }, '3:00 → 3:12');
+  comprobar('horaMarcada', [{ inicio: 0, transcurrido: 5, a: 4, cada: 1, tipo: 'adelanta' }], { desfase: 20, marcada: 320 }, '5:00 → 5:20');
+  comprobar('horaMarcada', [{ inicio: 0, transcurrido: 4, a: 3, cada: 1, tipo: 'atrasa' }], { desfase: 12, marcada: 228 }, '4:00 → 3:48');
+  const u = motor.horaMarcada({ inicio: 0, transcurrido: 7.5, a: 2, cada: 1, tipo: 'adelanta' }), v = motor.horaMarcada({ inicio: 0, transcurrido: 7.5, a: 2, cada: 1, tipo: 'atrasa' });
+  assert.equal(u.marcada - v.marcada, 30);
+});

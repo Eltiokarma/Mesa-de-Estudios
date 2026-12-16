@@ -92,6 +92,10 @@
  *   sumarDias(f, n)             la fecha { a, m, d } que cae n días después de f (n negativo: antes).
  *   reloj12(minutos)            { h (1 a 12), m (0 a 59, entero o con fracción), sufijo: 'a. m.' | 'p. m.' } de una hora
  *                               del día en minutos (se toma mod 1440).
+ *   espejo(minutos)             el reloj visto en un espejo (Mesa 1.0): la imagen se lee como un reloj que marca
+ *                               720 − minutos (mod 720). { minutos, horas: las dos horas leídas suman 12:00 }.
+ *   sectorMenor({ horario, minutero })  el sector del ángulo menor entre dos agujas (grados del reloj): { desde (la aguja
+ *                               donde empieza), abre (los grados, en sentido horario, de 0 a 180) }.
  *   desenrollar(x, periodo, cerca)  el valor que vale lo mismo que x en un ciclo de 'periodo' (x + k·periodo) y queda
  *                               más cerca de 'cerca' (para arrastrar algo que da vueltas: el minutero sobre la esfera,
  *                               la ficha sobre la rueda de la semana, sin saltar de vuelta).
@@ -402,6 +406,17 @@
     return { h: h24 % 12 === 0 ? 12 : h24 % 12, m: m < 0 ? 0 : m, sufijo: h24 < 12 ? 'a. m.' : 'p. m.' };
   }
 
+  // ---------- Mesa «El reloj de pared»: el espejo y el sector del ángulo menor ----------
+  function espejo(minutos) {
+    numero(minutos, 'los minutos');
+    return { minutos: limpio(mod(720 - mod(minutos, 720), 720)) };
+  }
+  function sectorMenor(o) {
+    const h = numero(o.horario, 'el horario'), m = numero(o.minutero, 'el minutero');
+    const dif = limpio(mod(m - h, 360));
+    return dif <= 180 ? { desde: limpio(mod(h, 360)), abre: dif } : { desde: limpio(mod(m, 360)), abre: limpio(360 - dif) };
+  }
+
   // ---------- Para arrastrar lo que gira ----------
   function desenrollar(x, periodo, cerca) {
     numero(x, 'el valor'); numero(periodo, 'el periodo', { positivo: true }); numero(cerca, 'el valor cercano');
@@ -414,5 +429,5 @@
   }
 
   return { DIAS, fraccion, desenrollar, gradosDe, posiciones, angulo, horaConAngulo, coincidencias, vuelveHoraCorrecta, horaMarcada, horaReal, dosRelojes,
-    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, minutosAlArrastrar, sumarDias, reloj12 };
+    campanadas, campanadasEn, esBisiesto, diasDelAnio, diasDelMes, bisiestos, diaSemana, diasEntre, semanas, desdeFecha, mes, agujas, minutosAlArrastrar, espejo, sectorMenor, sumarDias, reloj12 };
 });
