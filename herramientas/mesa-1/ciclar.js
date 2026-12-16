@@ -2,12 +2,13 @@
 /*
  * Graba una mesa recorriendo las opciones de uno de sus controles (Mesa 1.0, segunda vuelta, 16 dic 2026): para cada
  * opción, la elige sin mover la página y toma unos cuadros de la figura mientras se anima; al final, un giro con el dedo.
- *   node herramientas/mesa-1/ciclar.js <url> <carpeta> <etiqueta del control> [cuadros por opción=8] [ms=200]
+ *   node herramientas/mesa-1/ciclar.js <url> <carpeta> <etiqueta del control> [cuadros por opción=8] [ms=200] [botón]
+ *   [botón]: parte del aria-label de un botón (p. ej. «Más esquinas») que se aprieta una vez por cuadro tras cada opción.
  *   python3 herramientas/mesa-1/animar.py <carpeta> <nombre>   → el WebP animado para la mesa de revisión
  */
 'use strict';
 const { chromium } = require('playwright');
-const [url, dir, etiqueta, porOp = '8', ms = '200'] = process.argv.slice(2);
+const [url, dir, etiqueta, porOp = '8', ms = '200', boton] = process.argv.slice(2);
 if (!url || !dir || !etiqueta) { console.error('Uso: node herramientas/mesa-1/ciclar.js <url> <carpeta> <etiqueta> [cuadros] [ms]'); process.exit(1); }
 require('fs').mkdirSync(dir, { recursive: true });
 (async () => {
@@ -34,7 +35,10 @@ require('fs').mkdirSync(dir, { recursive: true });
   for (let i = 0; i < ops.length; i++) {
     await p.evaluate(i => document.querySelector(`[data-ciclar="${i}"]`).click(), i);
     await arriba();
-    for (let j = 0; j < Number(porOp); j++) { await p.waitForTimeout(Number(ms)); await cuadro(); }
+    for (let j = 0; j < Number(porOp); j++) {
+      if (boton) await p.evaluate(t => { const b = [...document.querySelectorAll('.te-controles button')].find(x => (x.getAttribute('aria-label') || '').includes(t)); if (b) b.click(); }, boton);
+      await p.waitForTimeout(Number(ms)); await cuadro();
+    }
   }
   const cv = await p.locator('canvas').first().boundingBox();
   if (cv) {
