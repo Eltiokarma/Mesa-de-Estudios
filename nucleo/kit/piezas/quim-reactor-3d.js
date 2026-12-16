@@ -17,6 +17,7 @@
  *   moleculas: [{ id, f: 'H2O', pos: [x, y, z], giro: [a, b, c] (rad, orden XYZ), escala: 0..1,
  *                 estado: 'reactivo' | 'reacciona' | 'nace' | 'producto' | 'sobra' }],
  *   rotulos:   [{ texto, de: id }],    // un rótulo por sustancia, sobre la molécula `de`
+ *   especies:  ['CH4', 'O2', 'CO2', 'H2O'],  // las fórmulas de la ecuación: qué elementos lleva la escena
  *   masa:      '136 u',                // lo que marca la balanza bajo la caja (el motor: siempre lo mismo, caja cerrada)
  *   r, h, x,   // la ecuación y cuántas moléculas de cada reactivo (para saber cuándo rearmar)
  *   alt,
@@ -171,8 +172,10 @@
       // Cuántos átomos de cada elemento pueden verse a la vez: todas las moléculas de reactivo y otras tantas de producto
       // (cada paquete deja menos moléculas de las que gasta).
       const cupo = {}, n = (d.h || 0) + (d.x || 0);
-      for (const f of Object.keys(d.formas)) for (const [el] of d.formas[f]) cupo[el] = 0;
-      for (const f of Object.keys(d.formas)) { const c = {}; for (const [el] of d.formas[f]) c[el] = (c[el] || 0) + 1; for (const el of Object.keys(c)) cupo[el] = Math.max(cupo[el], c[el]); }
+      // Solo los elementos de esta ecuación (d.especies): una InstancedMesh por elemento, de 2 a 3 por reacción.
+      const usadas = d.especies || Object.keys(d.formas);
+      for (const f of usadas) for (const [el] of d.formas[f]) cupo[el] = 0;
+      for (const f of usadas) { const c = {}; for (const [el] of d.formas[f]) c[el] = (c[el] || 0) + 1; for (const el of Object.keys(c)) cupo[el] = Math.max(cupo[el], c[el]); }
       const seg = h.ahorro ? 10 : 14, tocables = [];
       for (const el of Object.keys(cupo)) {
         if (!d.moleculas.length && !n) continue;
@@ -189,7 +192,20 @@
     },
   };
   // montar(el, { alTocar }) → { actualizar(datos, estado), acercar(f), inicio(), soltar(), enVivo } (nucleo/kit/vivo3d.js).
-  const montar = (el, op) => Kit.vivo3d.montar(el, SPEC, op);
+  // La nota de la última molécula tocada se borra cuando el alumno cambia la ecuación o las cantidades (segunda vuelta,
+  // 16 dic: quedaba a la vista y hablaba de una molécula que ya no estaba). Los cuadros de la animación no la borran.
+  const montar = (el, op) => {
+    const c = Kit.vivo3d.montar(el, SPEC, op);
+    let antes = null;
+    const actualizar = c.actualizar;
+    c.actualizar = (d, e) => {
+      const k = JSON.stringify([d.r, d.h, d.x]);
+      if (antes !== null && k !== antes && el.querySelector) { const n = el.querySelector('.kit-3d-nota'); if (n) n.textContent = ''; }
+      antes = k;
+      return actualizar(d, e);
+    };
+    return c;
+  };
 
   return { id: 'quim-reactor-3d', dibujar, alt, montar, plano, girar, euler, nota, forma, spec: SPEC };
 });
