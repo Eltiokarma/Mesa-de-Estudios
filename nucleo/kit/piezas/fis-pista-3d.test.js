@@ -1,6 +1,6 @@
 // Pruebas de la pieza «fis-pista-3d» (Mesa 1.0): el respaldo plano y el alt muestran lo que calcula el motor de la pista
-// (plantillas/energia/motor.js) a través de la mesa «La pista» de fisica.trabajo-y-energia; girar no cambia la figura;
-// el arrastre lee la altura del dedo; la escena cabe en el presupuesto de docs/3d.md.
+// (plantillas/energia/motor.js) a través de la mesa «La pista» de fisica.trabajo-y-energia, en cada una de sus pistas;
+// girar no cambia la figura; el arrastre lee la altura del dedo; la escena cabe en el presupuesto de docs/3d.md.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Kit = require('../kit.js');
@@ -9,38 +9,60 @@ const M = require('../../../plantillas/energia/motor.js');
 const U = require('../../../contenido/teoria/fisica/trabajo-y-energia.js');
 
 const mesa = U.laboratorio.find(m => m.id === 'pista');
-const datos = v => mesa.dibujo(Object.assign({ h: 4, mu: 0.2, m: 2, t: 0 }, v)).datos;
+const PISTAS = mesa.controles.find(c => c.id === 'pista').opciones.map(o => o.valor);
+const base = { pista: 'lomas', h: 4, mu: 0.2, m: 2, t: 0 };
+const datos = v => mesa.dibujo(Object.assign({}, base, v)).datos;
 
 test('se registra en el kit con su parte viva', () => {
   assert.equal(Kit.piezas['fis-pista-3d'], P);
   assert.equal(typeof P.montar, 'function');
 });
 
-test('la caja y las barras siguen al motor: Ep, Ec y calor suman m·g·h', () => {
-  for (const v of [{ t: 0 }, { t: 1.1 }, { t: 3.7, mu: 0.3 }, { t: 9, m: 5, h: 2.6 }]) {
-    const val = Object.assign({ h: 4, mu: 0.2, m: 2 }, v), e = M.pista(val).en(val.t), d = datos(val);
-    assert.ok(Math.abs(d.caja.x - e.x) < 1e-12 && Math.abs(d.caja.y - e.y) < 1e-12);
+test('seis pistas: las dos lomas y las cinco del motor', () => {
+  assert.deepEqual(PISTAS, ['lomas', ...M.FORMAS]);
+});
+
+test('la caja y las barras siguen al motor en cada pista: las energías suman m·g·h', () => {
+  for (const pista of PISTAS) for (const v of [{ t: 0 }, { t: 1.1 }, { t: 3.7, mu: 0.3 }, { t: 9, m: 5, h: 2.6 }]) {
+    const val = Object.assign({}, base, { pista }, v), e = M.pista({ forma: pista, m: val.m, h: val.h, mu: val.mu, hasta: 14 }).en(val.t), d = datos(val);
+    assert.ok(Math.abs(d.caja.x - e.x) < 1e-12 && Math.abs(d.caja.y - e.y) < 1e-12, `${pista}: la caja donde dice el motor`);
     const suma = d.barras.reduce((s, b) => s + b.alto, 0);
-    assert.ok(Math.abs(suma - val.h) < 1e-9, `las barras suman h (${suma})`);
-    assert.ok(Math.abs(d.barras[0].alto - e.y) < 1e-9, 'la barra de E_PG mide la altura de la caja');
+    assert.ok(Math.abs(suma - val.h) < 1e-9, `${pista}: las barras suman h (${suma})`);
+    assert.ok(Math.abs(d.barras[0].alto - e.y) < 1e-9, `${pista}: la barra de E_PG mide la altura de la caja`);
+    assert.equal(d.barras.length, pista === 'resorte' ? 4 : 3);
+    const js = d.barras.reduce((s, b) => s + parseInt(b.valor, 10), 0);
+    assert.equal(js, Math.round(val.m * 10 * val.h), `${pista}: los joules de los rótulos suman el total`);
   }
 });
 
-test('el respaldo dibuja la pista, la caja de prueba, la línea de partida y tres barras con sus joules', () => {
-  const s = P.dibujar(datos({ t: 1.1 }));
-  assert.match(s, /^<svg/);
-  assert.match(s, /class="kit-pista"/);
-  assert.match(s, /class="kit-caja" data-prueba="1"/);
-  assert.match(s, /class="kit-nivel"/);
-  assert.equal((s.match(/ J<\/text>/g) || []).length, 3);
-  assert.match(s, /μₖ = 0,2/);
+test('el respaldo dibuja cada pista, la caja de prueba, la línea de partida y sus barras con joules', () => {
+  for (const pista of PISTAS) {
+    const s = P.dibujar(datos({ pista, t: 1.1 }));
+    assert.match(s, /^<svg/);
+    assert.ok(!/NaN|undefined|Infinity/.test(s), `${pista}: sin NaN`);
+    assert.match(s, /class="kit-pista"/);
+    assert.match(s, /class="kit-caja" data-prueba="1"/);
+    assert.match(s, /class="kit-nivel"/);
+    assert.match(s, /class="kit-aspero"/);
+    assert.equal((s.match(/ J<\/text>/g) || []).length, pista === 'resorte' ? 4 : 3);
+  }
+  assert.match(P.dibujar(datos({})), /μₖ = 0,2/);
   assert.doesNotMatch(P.dibujar(datos({ mu: 0 })), /kit-aspero/);
+  assert.match(P.dibujar(datos({ pista: 'resorte' })), /class="kit-resorte"/);
+  assert.match(P.dibujar(datos({ pista: 'rizo' })), /R = 1,6 m/);
 });
 
 test('al empezar todo es potencial; al final, todo es calor', () => {
-  const d0 = datos({ t: 0 }), d1 = datos({ t: 12, mu: 0.5 });
-  assert.match(P.alt(d0), /potencial 80 J, cinética 0 J y calor 0 J/);
-  assert.match(P.alt(d1), /potencial 0 J, cinética 0 J y calor 80 J/);
+  assert.match(P.alt(datos({ t: 0 })), /potencial 80 J, cinética 0 J, calor 0 J: suman 80 J/);
+  assert.match(P.alt(datos({ t: 12, mu: 0.5 })), /potencial 0 J, cinética 0 J, calor 80 J/);
+  assert.match(P.alt(datos({ pista: 'meseta', h: 3.8, t: 12 })), /\(meseta\)/);
+});
+
+test('el resorte se encoge con la compresión que da el motor', () => {
+  const p = M.pista({ forma: 'resorte', m: 2, h: 4, mu: 0.2, hasta: 14 });
+  let t = 0, ee = 0; for (let x = 0; x < 6; x += 0.1) { const e = p.en(x); if (e.Ee > ee) { ee = e.Ee; t = Math.round(x * 10) / 10; } }
+  const d = datos({ pista: 'resorte', t }), libre = P.helice(datos({ pista: 'resorte', t: 0 }))[0][0], ahora = P.helice(d)[0][0];
+  assert.ok(ahora > libre + 0.3, `el extremo libre se movió ${ahora - libre} m`);
 });
 
 test('girar conserva el largo (la vista no cambia la figura)', () => {
@@ -48,6 +70,7 @@ test('girar conserva el largo (la vista no cambia la figura)', () => {
   assert.ok(Math.abs(Math.hypot(...g) - Math.hypot(...v)) < 1e-12);
   assert.equal(P.forma(datos({ t: 0 })), P.forma(datos({ t: 3, h: 2.2, m: 4 })), 'mover la caja no rearma la escena');
   assert.notEqual(P.forma(datos({ mu: 0 })), P.forma(datos({ mu: 0.4 })));
+  assert.notEqual(P.forma(datos({})), P.forma(datos({ pista: 'rizo' })), 'otra pista sí rearma');
 });
 
 test('arrastrar la caja: la altura del dedo sobre el plano de la pista, dentro de los límites', () => {
@@ -59,6 +82,6 @@ test('arrastrar la caja: la altura del dedo sobre el plano de la pista, dentro d
   assert.equal(P.arrastrar(null, { origin: { x: 0, y: 0, z: 5 }, direction: { x: 1, y: 0, z: 0 } }, d), null);
 });
 
-test('cabe en el presupuesto de docs/3d.md', () => {
-  assert.ok(P.mallas(datos({})) <= 60);
+test('cada pista cabe en el presupuesto de docs/3d.md', () => {
+  for (const pista of PISTAS) assert.ok(P.mallas(datos({ pista })) <= 60, pista);
 });
